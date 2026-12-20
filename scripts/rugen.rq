@@ -1,0 +1,11 @@
+SELECT DISTINCT ?site ?label ?location ?type ?typeLabel WHERE {
+ SERVICE wikibase:box {
+ ?site wdt:P625 ?location .
+ bd:serviceParam wikibase:cornerWest "Point(13.08 54.215)"^^geo:wktLiteral .
+ bd:serviceParam wikibase:cornerEast "Point(13.775 54.7)"^^geo:wktLiteral .
+ }
+ ?site rdfs:label ?label ; wdt:P31 ?type .
+ FILTER(LANG(?label)="de")
+ ?type rdfs:label ?typeLabel . FILTER(LANG(?typeLabel)="de")
+ FILTER(REGEX(str(?label),"grab|dolmen|megalith|burgwall|schanze|gräber|steinkiste|siedlungsplatz|wüstung|opferstein|menhir|runenstein|wallburg|steinkreis|hünen|turmhügel","i") || REGEX(str(?typeLabel),"archäolog|hügelgrab|burgwall|megalith|dolmen|gräberfeld|großsteingrab|wallburg|wüstung","i"))
+}

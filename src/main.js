@@ -1,0 +1,349 @@
+import './style.css'
+import { archaeology } from './sites.js'
+import {Landmark, ChevronRight, Database, createElement, Layers, Map, MapPin, MapPinned, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, Eye, EyeOff, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X, Trash2, Settings2, FileImage, Globe, Check, LocateFixed} from 'lucide'
+import { readDEM, dimensions } from './geo.js'
+import { viewer,readModel } from './viewer.js'
+import { save, demCredit } from './export.js'
+
+const icons={Landmark,ChevronRight,Globe,Layers, Map, MapPin, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X}
+const $=id=>document.getElementById(id)
+const dialog=document.querySelector('dialog')
+const mobile=matchMedia('(max-width:760px)')
+const panel=show=>document.querySelector('main').classList.toggle('collapsed',!show)
+panel(!mobile.matches)
+mobile.onchange=()=>panel(!mobile.matches)
+document.querySelectorAll('[data-icon]').forEach(i=>i.replaceWith(createElement(icons[i.dataset.icon])))
+$('closePanel').onclick=()=>panel(false)
+$('openPanel').onclick=()=>panel(true)
+$('close').onclick=()=>dialog.close()
+dialog.onclick=e=>{ if(e.target===dialog) {
+  const r=dialog.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close()
+}}
+let timer
+function notice(text,timeout=4000) {
+  clearTimeout(timer)
+  $('message').textContent=text
+  $('message').hidden=!text
+  if(timeout) timer=setTimeout(()=>notice('',0),timeout)
+}
+let busy=false
+async function run(action) {
+  if(busy) return
+  busy=true
+  try { await action() }
+  catch(e) { console.error(e); notice(e.message || 'This file could not be opened.',7000) }
+  finally { busy=false }
+}
+function modal(title,html='') {
+  $('dialogTitle').textContent=title
+  $('contents').innerHTML=html
+  if(!dialog.open) dialog.showModal()
+}
+function choice(icon,title,detail,action) {
+  const b=document.createElement('button')
+  b.className='choice'
+  const text=document.createElement('span')
+  text.textContent=title
+  const sub=document.createElement('small')
+  sub.textContent=detail
+  text.append(sub)
+  b.append(createElement(icon),text)
+  b.onclick=()=>{dialog.close(); run(action)}
+  $('contents').append(b)
+}
+function button(icon,title,action){
+  const b=document.createElement('button')
+  b.className='icon'
+  b.title=title
+  b.setAttribute('aria-label',title)
+  b.append(createElement(icon))
+  b.onclick=action
+  return b
+}
+function form(title,fields,submit,label='Apply') {
+  modal(title,'<form>'+fields+'<button class="primary">'+label+'</button></form>')
+  dialog.querySelector('form').onsubmit=e=>{
+    e.preventDefault()
+    const data=new FormData(e.target)
+    dialog.close()
+    run(()=>submit(data))
+  }
+}
+function editPin(p) {
+  form('Map pin','<label>Name<input name="name" type="text" required maxlength="45"></label>',data=>{
+    p.name=p.el.textContent=data.get('name').trim()||'Pin'
+  })
+  dialog.querySelector('input').value=p.name
+  choice(Trash2,'Delete pin','Remove this point from exports',()=>{
+    p.el.remove()
+    view.pins.splice(view.pins.indexOf(p),1)
+  })
+}
+let view
+try { view=viewer(editPin,cluster=>sites.browse(cluster)) }
+catch(e) { notice('Enable WebGL 2 and hardware acceleration to view terrain.',0); throw e }
+const sites=archaeology(view,modal,choice,notice,panel)
+const {settings}=view
+const native=window.webkit?.messageHandlers?.mapHistory
+if(native){
+  document.body.classList.add('native')
+  window.mapAction=id=>{
+    if(dialog.open)dialog.close()
+    if(id==='layers')panel(document.querySelector('main').classList.contains('collapsed'))
+    else $(id)?.click()
+  }
+}
+
+const regions=[
+  {id:'aarhus', name:'Aarhus Region', gain:12, maps:[{id:'aarhus',name:'Aarhus County',year:'c. 1900'},{id:'aarhus62',name:'Århus · Army Map Service',year:'1962'}]},
+  {id:'city',name:'Aarhus City Centre',gain:3, maps:[{id:'town',name:'Aarhus City Plan',year:'1873'},{id:'city',name:'Aarhus Street Plan',year:'c. 1900'}]},
+  {id:'bryrup',name:'Bryrup',gain:10,maps:[{id:'bryrup',name:'Skanderborg County',year:'c. 1900'},{id:'bryrup58',name:'Viborg & Esbjerg · AMS',year:'1958'}]},
+  {id:'rugen',name:'Rügen',gain:20,maps:[{id:'rugen29',name:'Special Charte · Hagenow',year:'1829'},{id:'rugen90',name:'Grosse Karte · Müller',year:'1890s–1900s'}]}
+]
+let d,map,visible=true
+function update() {
+  settings.blend=$('modern').checked && d?.modern ? +$('blend').value/100 : 0
+  $('modernOptions').hidden=!$('modern').checked
+  $('modernAlpha').textContent=$('blend').value+'%'
+  $('osmCredit').hidden=!settings.blend
+  $('ofmCredit').hidden=!d?.id
+  $('wmsCredit').hidden=!!d?.id
+  settings.shade=$('shade').checked
+  settings.contours=$('contours').checked
+  settings.gain=+$('gain').value
+  settings.opacity=visible && map ? +$('opacity').value/100 : 0
+  $('factor').textContent=settings.gain.toFixed(1)+'×'
+  $('alpha').textContent=Math.round(settings.opacity*100)+'%'
+  for (const id of ['opacity','gain','blend']) {
+    const input=$(id)
+    input.style.setProperty('--pct',(input.value-input.min)/(input.max-input.min)*100+'%')
+  }
+  $('eye').replaceChildren(createElement(visible && map?Eye:EyeOff))
+  $('eye').setAttribute('aria-pressed',!!(map && visible))
+  $('preview').style.opacity=visible?'1':'.35'
+  view.update()
+}
+for(const id of ['opacity','gain','blend','shade','contours']) $(id).oninput=()=>{
+  if (id==='opacity') visible=true
+  update()
+}
+$('eye').onclick=()=>{visible=!visible;update()}
+async function load(url) {
+  const response=await fetch(url)
+  if(!response.ok) throw Error('Could not load '+url)
+  return response
+}
+async function imageLayer(meta,blob,bounds,region) {
+  const img=await createImageBitmap(blob)
+  const canvas=document.createElement('canvas')
+  const scale=Math.min(1,(meta.modern?4096:3072)/Math.max(img.width,img.height))
+  canvas.width=Math.max(1,Math.round(img.width*scale))
+  canvas.height=Math.max(1,Math.round(img.height*scale))
+  const [w,s,e,n]=region
+  const [a,b,c,f]=bounds
+  const x=canvas.width/(e-w),y=canvas.height/(n-s)
+  const context=canvas.getContext('2d')
+  context.translate(((a+c)/2-w)*x,(n-(b+f)/2)*y)
+  // Rotate in local ground metres, accounting for unequal pixel spacing.
+  const {width,depth}=dimensions(region)
+  context.scale(canvas.width/width,canvas.height/depth)
+  context.rotate((meta.rotation||0)*Math.PI/180)
+  const sw=(c-a)*width/(e-w),sh=(f-b)*depth/(n-s)
+  context.drawImage(img,-sw/2,-sh/2,sw,sh)
+  img.close()
+  return {...meta,canvas}
+}
+async function presetMap(meta,bounds) {
+  return imageLayer(meta,await (await load('./'+meta.id+'.jpg')).blob(),bounds,bounds)
+}
+function showMap(layer) {
+  map=layer
+  visible=true
+  view.setImage(map?.canvas)
+  $('title').textContent=map?.name||'Import historic map'
+  $('year').textContent=map?.year||''
+  $('preview').hidden=!map
+  $('preview').src=map ? (map.id?'./'+map.id+'.jpg':map.canvas.toDataURL('image/jpeg',.65)) : './mark.svg'
+  $('opacity').disabled=$('eye').disabled=!map
+  if (+$('opacity').value===0) $('opacity').value=75
+  update()
+}
+function showRegion(data,layer) {
+  $('gain').value=data.gain
+  settings.gain=+$('gain').value
+  data.interval=view.setDEM(data)
+  d=data
+  sites.region(data)
+  $('modern').checked=false
+  $('modern').disabled=false
+  native?.postMessage(d.name)
+  document.querySelector('#region span').textContent=d.name
+  $('demName').textContent=d.coastal?'Copernicus DEM · 30 m':d.nx+' × '+d.ny+' · GeoTIFF'
+  $('contours').title=d.interval+' m interval'
+  refreshModels()
+  showMap(layer)
+  notice('',0)
+}
+async function preset(r) {
+  notice('Loading '+r.name+'…',0)
+  const data=await readDEM(await (await load('./'+r.id+'.tif')).arrayBuffer())
+  showRegion({...r,...data,coastal:true},await presetMap(r.maps[0],data.bounds))
+}
+async function modernMap(){
+  const target=d
+  if(!target)return
+  if(!target.id&&!target.modern){
+    modal('Modern map','<p>For imported terrain, the modern map service at terrestris receives the region bounds. Your terrain and map files stay on this device.</p>')
+    $('modern').checked=false
+    choice(Globe,'Request modern map','Send only this region’s bounding box and image dimensions',()=>{
+      if(d!==target)return
+      $('modern').checked=true
+      return requestModern(target)
+    })
+    return
+  }
+  return requestModern(target)
+}
+async function requestModern(target){
+  if(!$('modern').checked || target.modern)return update()
+  $('modern').disabled=true
+  try {
+    const {width,depth,bounds,id}=target
+    const scale=1700/Math.max(width,depth)
+    const url=id?'./'+id+'-modern.webp':'https://ows.terrestris.de/osm/service?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OSM-WMS&STYLES=&SRS=EPSG:4326&BBOX='+bounds.join(',')+'&WIDTH='+Math.max(1,Math.round(scale*width))+'&HEIGHT='+Math.max(1,Math.round(scale*depth))+'&FORMAT=image/jpeg'
+    const result=await imageLayer({modern:true},await (await load(url)).blob(),bounds,bounds)
+    if(d!==target)return
+    view.setImage(result.canvas,'modern')
+    target.modern=true
+  } catch {
+    if(d===target){$('modern').checked=false;notice('Modern map unavailable for this extent.')}
+  } finally {
+    if(d===target){$('modern').disabled=false;update()}
+  }
+}
+$('modern').onchange=modernMap
+function changeRegion(action) {
+  if(!view.models.length&&!view.pins.length&&!view.measure.length&&!d?.maps.some(m=>!m.id)&&(!d||d.id)) return action()
+  modal('Replace the current region?','<p>Switching regions clears imported data, pins and measurements from this session.</p>')
+  choice(Check,'Replace region','Open the new terrain',action)
+}
+$('region').onclick=()=>{
+  modal('Region')
+  regions.forEach(r=>choice(r.id===d?.id?Check:Mountain,r.name,(r.id==='rugen'?'Germany':'Denmark')+' · '+r.maps.map(m=>m.year).join(' and '),()=>r.id===d?.id?view.reset():changeRegion(()=>preset(r))))
+  choice(Plus,'Import region','Open a local elevation GeoTIFF',()=>file('dem'))
+}
+$('mapSelect').onclick=()=>{
+  if(!d)return
+  modal('Historic map')
+  for(const m of d.maps) choice((m.id?m.id===map?.id:m===map)?Check:Map,m.name,m.year||'Imported overlay',async()=>showMap(m.id?await presetMap(m,d.bounds):m))
+  if(map?.file) choice(Settings2,'Adjust alignment','Edit the bounds or rotation of the current scan',()=>align(map.file,map))
+  choice(Plus,'Import historic map','Fit a scan or enter its geographic bounds',()=>file('map'))
+}
+function align(file,previous) {
+  const edges=previous?.bounds||d.bounds
+  const fields=['West','South','East','North'].map((l,i)=>'<label>'+l+'<input type="number" step="any" name="'+i+'" required value="'+edges[i]+'"></label>').join('')
+  form('Align historic map','<p>Enter WGS 84 edges in decimal degrees or keep the region bounds. Rotation turns the fitted image clockwise around its centre.</p>'+fields+'<label>Rotation (°)<input type="number" step="any" name="rotation" value="'+(previous?.rotation||0)+'"></label>',async data=>{
+    const b=[0,1,2,3].map(i=>+data.get(i))
+    dimensions(b)
+    if(b[2]<=d.bounds[0]||b[0]>=d.bounds[2]||b[3]<=d.bounds[1]||b[1]>=d.bounds[3]) throw Error('This image is outside the terrain.')
+    const m=await imageLayer({name:file.name,file,bounds:b,rotation:+data.get('rotation')},file,b,d.bounds)
+    if(previous) d.maps.splice(d.maps.indexOf(previous),1,m)
+    else d.maps.push(m)
+    showMap(m)
+  },'Apply overlay')
+}
+function file(kind) {
+  const input=$('file')
+  input.value=''
+  input.accept={dem:'.tif,.tiff',map:'.jpg,.jpeg,.png,.webp',model:'.glb,.gltf,.stl,.obj,.ply'}[kind]
+  input.onchange=()=>run(async()=>{
+    const f=input.files[0]
+    input.value=''
+    if(!f) return
+    if(f.size>150*1024*1024) throw Error('Select a file under 150 MB.')
+    if(kind==='map') return align(f)
+    if(kind==='dem') return changeRegion(async()=>{
+      notice('Reading elevations…',0)
+      const data=await readDEM(await f.arrayBuffer())
+      showRegion({...data,gain:1,name:f.name.replace(/\.tiff?$/i,''),maps:[]},null)
+    })
+    if(!d) throw Error('Open a terrain region first.')
+    const model=await readModel(f)
+    view.addModel(model)
+    refreshModels()
+    notice('Model centred and scaled to the view. Adjust its size and location in Layers.')
+  })
+  input.click()
+}
+$('import').onclick=()=>{
+  modal('Import','<p>Files stay in this browser session. Up to 150 MB per file.</p>')
+  choice(Mountain,'Terrain DEM','North-up GeoTIFF in metres · WGS 84, ETRS89, UTM or Web Mercator',()=>file('dem'))
+  if(!d)return
+  choice(Map,'Historic map','JPG, PNG or WebP · bounds and rotation',()=>file('map'))
+  choice(Box,'3D model','GLB, embedded glTF, OBJ, STL or PLY',()=>file('model'))
+}
+$('addModel').onclick=()=>file('model')
+function editModel(m) {
+  form('Model settings',`<label>Longest side (m)<input type="number" required min=".001" step="any" name="size" value="${m.size}"></label>
+    <label>Rotation (°)<input type="number" required step="any" name="angle" value="${m.angle}"></label>
+    <label>Model up axis<select name="axis"><option>Y</option><option ${m.zUp?'selected':''}>Z</option></select></label>`,data=>{
+      m.size=+data.get('size')
+      m.angle=+data.get('angle')
+      m.zUp=data.get('axis')==='Z'
+      view.arrange(m)
+    })
+  choice(LocateFixed,'Place on terrain','Click a position on the map',()=>{
+    settings.selected=m
+    view.tool('place')
+    if(mobile.matches) panel(false)
+  })
+  choice(Trash2,'Remove model','Remove from the scene',()=>{view.removeModel(m);refreshModels()})
+}
+function refreshModels(){
+  $('count').textContent=view.models.length
+  $('models').replaceChildren()
+  for(const m of view.models){
+    const row=document.createElement('div')
+    row.className='model'
+    const title=document.createElement('span')
+    title.textContent=m.name
+    row.append(title,button(m.hidden?EyeOff:Eye,'Toggle model',()=>{m.hidden=!m.hidden;view.update();refreshModels()}),
+      button(Settings2,'Model settings',()=>editModel(m)))
+    $('models').append(row)
+  }
+}
+$('export').onclick=()=>{
+  if(!d)return
+  modal('Export','<p>Export the working grid or geographic features. Camera settings, visual exaggeration and 3D objects are excluded.</p>')
+  const option=(icon,title,description,kind)=>choice(icon,title,description,()=>save(kind,d,map,view))
+  choice(Database,'Archaeology · GeoPackage','All regions · sites, finds and events',sites.database)
+  option(Mountain,'Elevation GeoTIFF',d.nx+' × '+d.ny+' · metres · WGS 84','dem')
+  if(map) option(FileImage,'Historic map GeoTIFF','Aligned RGB image for GIS · white outside map','raster')
+  option(MapPinned,'GeoJSON','Region boundary, pins and completed measurement','geojson')
+  option(MapPin,'Google My Maps · KML','Import the boundary, pins and measurement into My Maps','kml')
+  if(map) option(Globe,'Google Earth · KMZ','Historic image draped on Google Earth terrain','kmz')
+}
+$('sources').onclick=$('demInfo').onclick=()=>{
+  modal('Data sources',`<p><b>Current terrain</b><br>${d?d.nx+' × '+d.ny+' cells · '+d.min.toFixed(1)+' to '+d.max.toFixed(1)+' m<br>'+d.interval+' m contour interval · WGS 84':'Loading'}</p>
+  <p><b>Bundled elevation</b><br><a href="https://registry.opendata.aws/copernicus-dem/" target="_blank">Copernicus GLO-30</a> is a modern surface model, including vegetation and buildings. Display relief is smoothed and sea-level areas are tinted blue. Elevation data ${demCredit}</p>
+  <p><b>Archaeology</b><br><a href="https://kulturarv.slks.dk/data" target="_blank">Fund og Fortidsminder</a> · SLKS, CC0. Rügen uses public <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a> (ODbL) and Wikidata (CC0). Snapshot 20 December 2026. Locations may be approximate or grouped. Records do not grant access to land.</p>
+  <p><b>Modern map</b><br>Bundled regions use <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a>, © OpenMapTiles and © OpenStreetMap contributors. Imported terrain uses © OpenStreetMap contributors, © Natural Earth Data, © GEBCO Bathymetric Compilation Group 2019, © <a href="https://terrestris.de/produkte/free-osm-wms/" target="_blank">terrestris</a>. Bundled images are snapshots.</p>
+  <p><b>Historic sheets</b><br><a href="https://commons.wikimedia.org/wiki/File:Aarhus_Amt.jpg" target="_blank">Frems Amtskort over Danmark</a>, c. 1900, public domain. County alignment uses 15 landmarks with about 122 m RMS error.</p>
+  <p><a href="https://commons.wikimedia.org/wiki/File:Århus_1873.JPG" target="_blank">Århus 1873</a>, scan by Sten Porse, cropped and georeferenced under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">CC BY-SA 3.0</a>. Both city plans use two church landmarks. All alignments are approximate.</p>
+  <p>Bryrup uses <a href="https://commons.wikimedia.org/wiki/File:Skanderborg_Amt.jpg" target="_blank">Skanderborg Amt</a>. Additional Danish sheets from the <a href="https://maps.lib.utexas.edu/maps/ams/northern_europe/" target="_blank">US Army Map Service</a> were printed in 1958 and 1962. Rügen uses the 1829 Hagenow and c. 1900 Müller sheets. Inset drawings over water are separate maps.</p>`)
+}
+$('help').onclick=()=>modal('Viewer guide',`<p><b>Explore</b><br>Drag to orbit, right-drag to pan and scroll to zoom. On touchscreens, pinch or drag with two fingers. The compass faces north when clicked. Use 2D for a flat overhead view.</p>
+<p><b>Compare maps</b><br>Switch to Aarhus City Centre in the header to compare 1873 and c. 1900. Select a map in Layers, then adjust opacity and relief. Use 1× for natural elevation.</p>
+<p><b>Compare with today</b><br>Switch on Modern map and adjust its opacity. Open Archaeology to search, filter and download the database. Numbered circles group sites near each other on screen. Select a record to centre it.</p>
+<p><b>Measure and mark</b><br>Select two points for horizontal distance. Click A or B to clear. Select Pin and click the terrain to add a marker. Click its name to edit or delete it. Press Escape to return to navigation.</p>
+<p><b>Import and export</b><br>Load terrain first, then a map or model. The model settings control scale, orientation and placement. Export before reloading or replacing the region. All files are local to this session.</p>`)
+$('expand').onclick=async()=>{
+  if(document.fullscreenElement) return document.exitFullscreen()
+  try { await document.documentElement.requestFullscreen() }
+  catch { panel(document.querySelector('main').classList.contains('collapsed')) }
+}
+window.onkeydown=e=>{
+  if(!dialog.open && e.key==='Escape') view.tool(settings.flat?'pan':'orbit')
+}
+run(()=>preset(regions[0]))

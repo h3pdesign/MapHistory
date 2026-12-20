@@ -1,0 +1,10 @@
+[out:json][timeout:60][bbox:54.215,13.08,54.7,13.775];
+(
+  nwr[historic~"^(archaeological_site|tomb|ruins|ringfort|megalith|fort|castle|castle_wall|city_gate|citywalls)$"];
+  nwr[archaeological_site];
+  nwr[site_type];
+  nwr[megalith_type];
+  nwr[tomb];
+  nwr["ruins:historic"=archaeological_site];
+);
+out center tags;
