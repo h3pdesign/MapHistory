@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ChevronLeft,ChevronRight,Play,Pause,RotateCcw,Swords,Music,Hand,Plus,Minus,Scan} from 'lucide'
+import {createElement,ArrowLeft,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Music,Hand,X,Plus,Minus,Scan} from 'lucide'
 import {mapDetail} from './mapDetail.js'
 import {demCredit} from './export.js'
 import './waterloo.css'
@@ -29,12 +29,6 @@ const phases=[
 // Intermediate keys show reversals within a phase, not measured positions.
 const armies=['Anglo-Allied','French','Prussian']
 const colours=['#be392b','#154e9e','#126749']
-const symbols={
-  Infantry:'<rect x="-18" y="-6" width="36" height="12"/>',
-  Cavalry:'<rect x="-9" y="-9" width="18" height="18"/><path d="M-8 8L8 -8" fill="none"/>',
-  Artillery:'<path d="M-18 -5v10M18 -5v10M-18 0H18" stroke="currentColor" stroke-width="4"/><circle cx="-11" r="4"/><circle r="4"/><circle cx="11" r="4"/>',
-  Square:'<path fill-rule="evenodd" d="M-11 -11h22v22h-22Z M-5 -5v10h10v-10Z"/>'
-}
 const units=[
   [0,'Infantry','Guards at Hougoumont',[[0,390,350],[1,384,365],[2,391,353],[12,391,353],[13,430,449]]],
   [0,'Infantry','King’s German Legion',[[0,542,248],[9,542,248],[10,506,185],[12,506,185],[13,553,342]]],
@@ -65,42 +59,54 @@ const units=[
 // Campaign complements, including parent formations. Never sum overlapping units.
 // Loss arrays are killed, wounded, missing. Single totals include other categories.
 const records={
-  'Guards at Hougoumont':['Lt Col Macdonell · Guards detachment'],
-  'King’s German Legion':['Major Baring',390,[45,129,29],'2nd Light Battalion'],
-  'Nassau at Papelotte':['Prince of Saxe-Weimar'],
-  'Picton’s division':['Gen Picton (initial)',7548,[363,2521,36]],
-  'British Foot Guards':['Gen Cooke',4416,[296,1356,5],'1st Division'],
-  'Alten’s division':['Gen Alten',7473,[622,1915,506]],
-  'Clinton’s division':['Gen Clinton',7534,[233,1146,120]],
-  'Allied ridge batteries':['Wellington · army command'],
-  'Union Brigade':['Gen Ponsonby (initial)',1119,[268,310,38]],
-  'Household Brigade':['Gen Somerset',1213,[118,281,247]],
-  'Jérôme’s division':['Prince Jérôme',7878],
-  'Reille’s II Corps':['Gen Reille',22731],
-  'Grand Battery':['Napoleon · army command'],
-  'D’Erlon · left columns':['Gen d’Erlon',19357,null,'I Corps · both wings'],
-  'D’Erlon · right columns':['Gen d’Erlon',19357,null,'I Corps · both wings'],
-  'French right cavalry':['Napoleon · army command'],
-  'Milhaud’s cuirassiers':['Gen Milhaud · Marshal Ney’s charges',2982,null,'IV Cavalry Corps'],
-  'Kellermann’s cavalry':['Gen Kellermann · Marshal Ney’s charges',3702,null,'III Cavalry Corps'],
-  'Lobau’s VI Corps':['Gen Lobau',9295],
-  'Young Guard':['Gen Duhesme',4283,1576],
-  'Imperial Guard · assault':['Marshal Ney · assault'],
-  'Bülow’s IV Corps':['Gen Bülow',32000,[1154,4020,1178]],
-  'Prussian batteries':['Blücher · army command'],
-  'Pirch’s II Corps':['Gen Pirch I',33000,[37,195,97]],
-  'Zieten’s I Corps':['Gen Zieten',32500,317]
+  'Guards at Hougoumont':['HOU','Lt Col Macdonell · Guards detachment'],
+  'King’s German Legion':['KGL','Major Baring',390,[45,129,29],'2nd Light Battalion'],
+  'Nassau at Papelotte':['NAS','Prince of Saxe-Weimar'],
+  'Picton’s division':['PIC','Gen Picton (initial)',7548,[363,2521,36]],
+  'British Foot Guards':['FG','Gen Cooke',4416,[296,1356,5],'1st Division'],
+  'Alten’s division':['ALT','Gen Alten',7473,[622,1915,506]],
+  'Clinton’s division':['CLI','Gen Clinton',7534,[233,1146,120]],
+  'Allied ridge batteries':['AB','Wellington · army command'],
+  'Union Brigade':['UB','Gen Ponsonby (initial)',1119,[268,310,38]],
+  'Household Brigade':['HB','Gen Somerset',1213,[118,281,247]],
+  'Jérôme’s division':['JÉR','Prince Jérôme',7878],
+  'Reille’s II Corps':['F-II','Gen Reille',22731],
+  'Grand Battery':['GB','Napoleon · army command'],
+  'D’Erlon · left columns':['I-L','Gen d’Erlon',19357,null,'I Corps · both wings'],
+  'D’Erlon · right columns':['I-R','Gen d’Erlon',19357,null,'I Corps · both wings'],
+  'French right cavalry':['RC','Napoleon · army command'],
+  'Milhaud’s cuirassiers':['MIL','Gen Milhaud · Marshal Ney’s charges',2982,null,'IV Cavalry Corps'],
+  'Kellermann’s cavalry':['KEL','Gen Kellermann · Marshal Ney’s charges',3702,null,'III Cavalry Corps'],
+  'Lobau’s VI Corps':['VI','Gen Lobau',9295],
+  'Young Guard':['YG','Gen Duhesme',4283,1576],
+  'Imperial Guard · assault':['IG','Marshal Ney · assault'],
+  'Bülow’s IV Corps':['P-IV','Gen Bülow',32000,[1154,4020,1178]],
+  'Prussian batteries':['PB','Blücher · army command'],
+  'Pirch’s II Corps':['P-II','Gen Pirch I',33000,[37,195,97]],
+  'Zieten’s I Corps':['P-I','Gen Zieten',32500,317]
 }
 const number=n=>n==null?'—':n.toLocaleString('en-US')
 function report([army,,name]){
-  const [leader,strength,losses,scope]=records[name]
+  const [code,leader,strength,losses,scope]=records[name]
   const split=Array.isArray(losses)
   const total=split?losses.reduce((a,b)=>a+b):losses
   const period=army===2?'18 June':'Campaign'
   const detail=split?'<br>'+losses.map((n,i)=>number(n)+' '+['killed','wounded','missing'][i]).join(' · '):''
   const figures=(scope?scope+' · ':'')+(strength?number(strength)+' campaign troops':'Strength unavailable')
   const lossText=total?period+' casualties '+number(total)+detail:'Casualties unavailable'
-  return {leader,strength:number(strength),loss:number(total),figures,lossText}
+  return {code,leader,strength:number(strength),loss:number(total),figures,lossText}
+}
+// Keep the troop type legible beside the unit code when infantry forms square.
+function unitGlyph(type,code){
+  const insignia={
+    Infantry:'',
+    Cavalry:'<path d="M-19 6l12 -12M-6 -8v16"/>',
+    Square:'<rect x="-18" y="-5" width="10" height="10" fill="none"/>',
+    Artillery:'<path d="M-20 0h14"/><circle cx="-16" r="2"/><circle cx="-10" r="2"/>'
+  }[type]
+  return `<rect x="-21" y="-9" width="42" height="18" rx="2"/>
+    <g stroke="white" stroke-width="1.6">${insignia}</g>
+    <text x="${insignia?7:0}" y="4">${code}</text>`
 }
 const places=[[390,397,'Hougoumont'],[547,276,'La Haye Sainte'],[768,164,'Papelotte'],[722,582,'Plancenoit'],[553,420,'La Belle Alliance'],[552,110,'Mont-Saint-Jean']]
 // Phase intervals describe sectors of engagement, not individual volleys.
@@ -162,7 +168,7 @@ export function createBattle(){
       <button id="battleMusic" aria-label="Music · The British Grenadiers" title="The British Grenadiers · US Army Strings" aria-pressed="false">${icon(Music)}</button>
       <button id="battleMode" aria-pressed="false">3D terrain</button>
       <button id="plateOnly" aria-pressed="false">Original map</button></div>
-    <div class="field"><div class="battleInfo" hidden></div></div>
+    <div class="field"><div class="battleInfo" hidden><button aria-label="Close troop details" hidden>${icon(X)}</button><div class="unitReport"></div></div></div>
     <div class="field reliefField" hidden>
       <div class="reliefTools">
         <label>Relief <select id="battleGain"><option>1</option><option selected>4</option><option>8</option><option>12</option><option>16</option></select>×</label>
@@ -174,14 +180,28 @@ export function createBattle(){
         <button aria-label="Reset terrain">${icon(Scan)}</button>
       </div>
     </div>
+    <details class="battleLegend" ${matchMedia('(min-width:1100px) and (min-height:690px)').matches?'open':''}>
+      <summary>Map legend <span class="keySwatches" aria-hidden="true">${colours.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${icon(ChevronDown)}</summary>
+      <div class="keyContent">
+        <div class="armyKey">${armies.map((name,i)=>`<span><i style="background:${colours[i]}"></i>${name}</span>`).join('')}</div>
+        <div class="battleKey">${[['Infantry','PIC'],['Cavalry','UB'],['Artillery','GB'],['Square','FG']].map(([type,code])=>`<span><svg class="glyph" viewBox="-22 -10 44 20" aria-hidden="true">${unitGlyph(type,code)}</svg>${type}</span>`).join('')}</div>
+        <div class="actionKey">
+          <label><input type="checkbox" id="showActions" checked>Show battle actions</label>
+          <div class="battleKey">
+            <span><b>➤</b>Moving</span><span><i></i>Engaging</span>
+            <span><i class="shot"></i>Firing</span><span>${icon(Swords)}Fighting</span>
+            <span><em></em>Gunfire</span><span><em class="trail"></em>Past route</span>
+          </div>
+        </div>
+        <div class="keyHint"></div>
+      </div>
+    </details>
     <div class="battlePanel">
       <label class="markerPicker">Markers <select id="unitMode"><option>Activity</option><option>Commanders</option><option>Troops</option><option>Casualties</option></select></label>
       <div class="markerNote"></div>
+      <p class="troopHint">Click a unit to keep its report open.</p>
       <div class="battleKicker">Battle phases · approximate times</div>
       <div class="phaseList">${phases.map(([time,name],i)=>`<button data-phase="${i}"><time>${time}</time>${name}</button>`).join('')}</div>
-      <div class="battleKey">${armies.map((name,i)=>`<span><i style="background:${colours[i]}"></i>${name}</span>`).join('')}</div>
-      <div class="battleKey">${Object.entries(symbols).map(([name,s])=>`<span><svg viewBox="-21 -14 42 28" aria-hidden="true">${s}</svg>${name}</span>`).join('')}</div>
-      <div class="battleKey actionKey"><label><input type="checkbox" id="showActions" checked>Action</label><span>${icon(Swords)} Fighting</span><span><b>➝</b> Gunfire</span></div>
       <details><summary>Sources and interpretation</summary>
       <p>Commanders identify initial commands or the indicated operation. Picton and Ponsonby died in battle. Arrows follow interpolated moves. Engagements indicate participation in a sector.</p>
       <p><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle">Campaign order of battle</a> gives paper strengths and campaign losses, including earlier fighting. Allied losses cover 16–19 June. Young Guard losses include prisoners. <a target="_blank" rel="noopener" href="https://recursos.march.es/culturales/documentos/conferencias/4_54644.pdf?v=459375812#page=99">Prussian losses</a> cover Waterloo only. Parent units overlap. Never add the markers. A dash means unavailable.</p>
@@ -237,7 +257,7 @@ export function createBattle(){
         ${clashes.map(([,,, ,name])=>`<g class="clash"><title>Fighting · ${name}</title><circle r="14"/><circle r="11"/><g transform="translate(-8 -8)">${icon(Swords)}</g></g>`).join('')}
       </g>
       ${places.map(([x,y,name])=>`<text x="${x}" y="${y}">${name}</text>`).join('')}
-      ${units.map(([army,type,name])=>`<g role="button" tabindex="0" aria-label="${name}" color="${colours[army]}"><rect x="-22" y="-16" width="44" height="32" fill="transparent" stroke="none"/><g class="glyph">${symbols[type]}</g><g class="flags" aria-hidden="true"><path class="moving" fill="#163d39" d="M11 0L-7 -7 -4 0 -7 7Z"/><circle class="engaged" cx="-15" cy="-10" r="6" fill="#c63709"/></g><g class="tag" aria-hidden="true"><line stroke="currentColor" stroke-width="2"/><rect height="18" y="-9" rx="5"/><text y="4"></text></g></g>`).join('')}
+      ${units.map(([army,,name])=>`<g role="button" tabindex="0" aria-label="${name}" color="${colours[army]}"><g class="unitBadge"><line stroke="currentColor" stroke-width="2"/><g class="badgeBody"><rect x="-22" y="-10" width="44" height="20" fill="transparent" stroke="none"/><g class="glyph" aria-hidden="true"></g><g class="flags" aria-hidden="true"><path class="moving" fill="#163d39" d="M11 0L-7 -7 -4 0 -7 7Z"/><circle class="engaged" cx="-19" cy="-12" r="5" fill="#c63709"/></g></g></g><g class="tag" aria-hidden="true"><line stroke="currentColor" stroke-width="2"/><rect height="18" y="-9" rx="5"/><text y="4"></text></g></g>`).join('')}
     </svg>`
   mapDetail(field,scene,5172/3024,5172)
   const layer=get('.formations'),info=get('.battleInfo')
@@ -296,6 +316,7 @@ export function createBattle(){
       Troops:'Campaign strength · parent units overlap · — unavailable',
       Casualties:'Final losses · campaign totals except Prussia (18 June) · — unavailable'
     }[mode]
+    get('.keyHint').textContent=mode==='Activity'?'Click a code for the full unit report.':get('.markerNote').textContent
     layer.classList.toggle('hasTags',mode!=='Activity')
     if(layer.style.display)original(false)
     nodes.forEach((node,i)=>{
@@ -311,42 +332,82 @@ export function createBattle(){
   picker.onchange=()=>{markers();draw(t-start)}
   // Keep the unit anchored. Offset only overlapping tags and draw a leader back to the position.
   function placeTag(node,[x,y],boxes){
-    const tag=node.querySelector('.tag')
+    const activity=picker.value==='Activity'
+    const tag=node.querySelector(activity?'.unitBadge':'.tag')
     const [line,rect,label]=tag.children
-    const radius=Number(rect.getAttribute('width'))/2
-    let dy=0
-    for(let n=0;n<units.length*2;n++){
+    const radius=activity?21:Number(rect.getAttribute('width'))/2
+    let dx=0,dy=0
+    const columns=activity?[0,-45,45]:[0]
+    search: for(let n=0;n<units.length*2;n++){
       dy=(n%2?1:-1)*Math.ceil(n/2)*21
-      if(!boxes.some(b=>Math.abs(x-b.x)<radius+b.radius+2&&Math.abs(y+dy-b.y)<20))break
+      for(const offset of columns){
+        if(!boxes.some(b=>Math.abs(x+offset-b.x)<radius+b.radius+2&&Math.abs(y+dy-b.y)<20)){
+          dx=offset
+          break search
+        }
+      }
     }
-    boxes.push({x,y:y+dy,radius})
+    boxes.push({x:x+dx,y:y+dy,radius})
+    line.setAttribute('x2',dx)
     line.setAttribute('y2',dy)
+    if(activity){
+      rect.setAttribute('transform','translate('+dx+' '+dy+')')
+      return
+    }
     rect.setAttribute('y',dy-9)
     label.setAttribute('y',dy+4)
   }
   markers()
+  const closeReport=info.querySelector('button'),reportBody=info.querySelector('.unitReport')
+  let pinned=false
+  closeReport.onclick=()=>select(-1)
   function select(i){
     if(selected>=0)nodes[selected].classList.remove('tracked')
     selected=i
     if(i<0)pinned=false
     info.hidden=i<0
+    closeReport.hidden=!pinned
     if(i>=0){
       const [army,,name]=units[i]
-      const {leader,figures,lossText}=reports[i]
+      const {code,leader,figures,lossText}=reports[i]
       const node=nodes[i]
       node.classList.add('tracked')
-      info.innerHTML='<strong>'+name+' · '+node.dataset.type+'</strong><br>'+armies[army]+' · '+leader+'<br><b>'+node.dataset.activity+'</b><br>'+figures+'<br>'+lossText
+      const officer=pinned&&leader.endsWith(' · army command')?'':' · '+leader
+      const heading='<strong>'+code+' · '+name+'</strong><br>'+armies[army]+' · '+node.dataset.type+officer
+      const activity='<br><b>'+node.dataset.activity+'</b>'
+      const areas=Object.keys(sectors).filter(area=>sectors[area].includes(name))
+      const command=['Wellington','Napoleon','Blücher'][army]
+      const extra=pinned?'<hr>Army command · '+command+(areas.length?'<br>Actions · '+areas.join(' / '):''):''
+      reportBody.innerHTML=heading+activity+'<br>'+figures+'<br>'+lossText+extra
       info.style.borderLeftColor=colours[army]
     }
   }
-  let pinned=false
+  function pin(i){pinned=true;select(i)}
   nodes.forEach((node,i)=>{
-    node.onclick=()=>{pinned=true;select(i)}
+    node.onclick=()=>pin(i)
     node.onpointerenter=e=>{if(e.pointerType==='mouse'&&!pinned)select(i)}
-    node.onfocus=()=>select(i)
-    node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i)}}
+    node.onfocus=()=>{if(!pinned)select(i)}
+    node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pin(i)}}
   })
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.field')&&!e.target.closest('[role=button],button'))select(-1)})
+  // In hand mode the canvas owns the drag. Hit-test only a stationary click.
+  let press
+  el.addEventListener('pointerdown',e=>{
+    press=e.button===0&&e.isPrimary&&e.target.closest('.field')&&!e.target.closest('button,[role=button],.battleInfo,.reliefTools')?e:null
+  })
+  el.addEventListener('pointerup',e=>{
+    if(!press||press.pointerId!==e.pointerId)return
+    const distance=Math.hypot(e.clientX-press.clientX,e.clientY-press.clientY)
+    press=null
+    if(distance>5)return
+    if(el.classList.contains('handMode')){
+      el.classList.add('hitTest')
+      const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[role=button]')
+      el.classList.remove('hitTest')
+      const i=nodes.indexOf(target)
+      if(i>=0)return pin(i)
+    }
+    select(-1)
+  })
   function transport(){
     play.innerHTML=icon(frame?Pause:t===end+start?RotateCcw:Play)
     play.setAttribute('aria-label',frame?'Pause':t===end+start?'Replay':'Play')
@@ -387,7 +448,7 @@ export function createBattle(){
       if(!pos){if(i===selected)select(-1);return}
       const point=screen(pos)
       node.setAttribute('transform','translate('+point.join(' ')+')')
-      if(picker.value!=='Activity')placeTag(node,point,boxes)
+      placeTag(node,point,boxes)
       const type=units[i][4]&&t>=7&&t<11?'Square':units[i][1]
       const name=units[i][2]
       const next=position(route,Math.min(13,t+.001))
@@ -397,7 +458,7 @@ export function createBattle(){
       const activity=[moving?'Moving':'',fight?'Engaging · '+fight[4]:firing?'Firing':''].filter(Boolean).join(' · ')||'Holding'
       if(moving){
         const [a,b]=point,[c,d]=screen(next)
-        node.querySelector('.moving').setAttribute('transform','translate(15 -11) rotate('+Math.atan2(d-b,c-a)*180/Math.PI+')')
+        node.querySelector('.moving').setAttribute('transform','translate(19 -14) rotate('+Math.atan2(d-b,c-a)*180/Math.PI+')')
       }
       if(node.dataset.type!==type||node.dataset.activity!==activity){
         node.dataset.activity=activity
@@ -405,8 +466,10 @@ export function createBattle(){
         node.classList.toggle('advancing',!!moving)
         node.classList.toggle('fighting',!!fight)
         node.classList.toggle('firing',firing)
-        node.dataset.type=type
-        node.querySelector(".glyph").innerHTML=symbols[type]
+        if(node.dataset.type!==type){
+          node.dataset.type=type
+          node.querySelector('.glyph').innerHTML=unitGlyph(type,reports[i].code)
+        }
         if(i===selected)select(i)
       }
     })
@@ -445,7 +508,7 @@ export function createBattle(){
     }catch(error){
       console.error(error)
       info.hidden=false
-      info.textContent='Unable to load 3D terrain. The 2D plan remains available.'
+      reportBody.textContent='Unable to load 3D terrain. The 2D plan remains available.'
     }finally{
       mode.disabled=false
       mode.textContent=relief.hidden?'3D terrain':'2D map'
@@ -504,6 +567,7 @@ export function createBattle(){
   list.forEach((b,i)=>b.onclick=()=>seek(i))
   get('#backBattle').onclick=()=>el.close()
   el.onclose=()=>{
+    select(-1)
     song.pause()
     music.setAttribute('aria-pressed','false')
     pause()
