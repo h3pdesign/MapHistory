@@ -272,7 +272,7 @@ export function createAtlas(){
       title.textContent=p.name+' · '+formatDate(p.date)
       const [x,y]=point(active)
       box.append(title,document.createElement('br'),journeys[p.journey_id][0]+' · '+Math.abs(y).toFixed(2)+'° '+(y<0?'S':'N')+' · '+Math.abs(x).toFixed(2)+'° '+(x<0?'W':'O'))
-    }else box.textContent=stops.length?'Wähle eine Station auf der Karte oder in der Liste. Mit zwei Fingern bewegen oder zoomen.':'Schalte eine Reise ein, um ihre Stationen zu sehen.'
+    }else box.textContent=stops.length?'Wähle eine Station auf der Karte oder in der Liste. Scrollen zum Zoomen, Umschalt + Scrollen zum Drehen des Globus.':'Schalte eine Reise ein, um ihre Stationen zu sehen.'
     draw()
   }
   function focus(f){

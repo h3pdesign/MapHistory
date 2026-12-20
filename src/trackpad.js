@@ -1,18 +1,19 @@
-// Browsers expose swipes and mouse wheels through the same event. Keep a
-// smooth scroll classified as a swipe even when momentum produces large deltas.
 export function trackpad(canvas,{swipe,rotate,zoom}) {
-  let lastSwipe=-Infinity,gesture
+  let gesture
   canvas.addEventListener('wheel',e=>{
     if(e.cancelable)e.preventDefault()
     e.stopImmediatePropagation() // OrbitControls also listens for wheel zoom.
     if(gesture)return
-    const pixel=e.deltaMode===0
-    const smooth=pixel&&(e.deltaX!==0||Math.abs(e.deltaY)<48||e.timeStamp-lastSwipe<150)
-    if(!e.ctrlKey&&!e.metaKey&&(smooth||e.shiftKey)){
-      lastSwipe=e.timeStamp
-      swipe(-e.deltaX,-e.deltaY,e.shiftKey)
+    const unit=e.deltaMode===0?1:e.deltaMode===1?16:100
+    const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY)
+    if(e.shiftKey&&!e.ctrlKey&&!e.metaKey){
+      // Some browsers move Shift + wheel scrolling onto the horizontal axis.
+      const delta=(horizontal?e.deltaX:e.deltaY)*unit
+      rotate(Math.max(-150,Math.min(150,delta))*.15)
+    }else if(horizontal&&e.deltaMode===0&&!e.ctrlKey&&!e.metaKey){
+      swipe(-e.deltaX,-e.deltaY)
     }else{
-      const dy=e.deltaY*(pixel?1:e.deltaMode===1?16:100)
+      const dy=e.deltaY*unit
       zoom(Math.exp(-Math.max(-150,Math.min(150,dy))*(e.ctrlKey ? .012 : .004)))
     }
   },{capture:true,passive:false})

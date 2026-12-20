@@ -116,9 +116,9 @@ export function viewer(editPin,openSites) {
   }
   trackpad(canvas,{
     zoom,
-    swipe(dx,dy,shift){
+    swipe(dx,dy){
       if(!d)return
-      if(settings.flat||settings.tool!=='orbit'||shift)return controls.pan(dx,dy)
+      if(settings.flat||settings.tool!=='orbit')return controls.pan(dx,dy)
       const radians=Math.PI/host.clientHeight
       if(dx)controls.rotateLeft(dx*radians)
       if(dy)controls.rotateUp(dy*radians)
