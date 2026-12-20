@@ -6,16 +6,28 @@
 
 The viewer requires WebGL 2. Run `npm ci` on a fresh checkout, then `npm run dev` and open the localhost URL. Use `npm test` for the data and picking tests, `npm run build` for a static build and `npm run preview` to serve it. Serve the contents of `dist` over HTTP. The Pages workflow builds and deploys main. The app has no API keys or upload service. Imports and annotations live in the current tab until a reload or region change.
 
+## Mac app
+
+Run `npm ci`, then open `MapHistory.xcodeproj` and run the MapHistory scheme on macOS 26 or newer. Xcode builds the same Vite viewer and bundles its data for offline use. The build script looks for npm on PATH and in the two standard Homebrew locations. The project uses local ad hoc signing. Regenerate the project with XcodeGen only after changing `project.yml`.
+
+## Georg Forster
+
+Open [Georg Forster’s atlas](https://h3pdesign.github.io/MapHistory/#forster) or select the globe in the toolbar. Switch between **Weltkarte** and **Globus**. Drag to move, use the wheel or zoom buttons and choose **Zeigen** to frame a journey. Select a point or step through the list for dates and coordinates. GeoJSON export includes only enabled layers.
+
+The [WGS 84 dataset](public/forster.geojson) expands the 58 supplied station entries to 94 visits and observations. It preserves repeated calls at the same place. Routes for the Resolution, Russia and the Rhine journey are schematic, split at the antimeridian. Grey biographical places are individual points. Year-only dates indicate limited precision. Coordinates represent approximate locations and the lines between them are illustrative.
+
+Sources include Andrea Wulf, *Der Reisende* (2026), chapters 1–22, the [Captain Cook Society chronology](https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage) and the [National Library of Australia journal catalogue](https://help.nla.gov.au/sites/default/files/blogs/m_722_captain_james_cook.pdf). The Spithead arrival is dated 30 July 1775. The Rhine journey begins on 25 March 1790 and reaches Paris on 1 July. Modern coastlines use [Natural Earth 1:50m land](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/), rendered with D3 Geo.
+
 ## Explore the maps
 
 1. Drag to orbit, right-drag to pan and scroll to zoom. On touchscreens, pinch or drag with two fingers. The compass faces north when clicked. **2D** flattens the mesh and keeps the shading controls available.
 2. Use **Layers** to fade the map, show hillshading or contours and set vertical exaggeration. The regional default is 12× to make low relief visible. Select 1× for natural proportions. The scale bar refers to a horizontal screen line. Coordinates and elevation follow the pointer, defaulting to the centre of the dataset.
-3. Choose **Aarhus City Centre** in the header, then click the historic map thumbnail to switch between 1873 and circa 1900. Both plans use the same modern elevation grid.
+3. Click the **Historic map** thumbnail to switch sheets. Aarhus Region covers 1821, 1823, circa 1900 and 1962. Aarhus City Centre covers 1670, 1796, 1858, 1873 and circa 1900. Outside a partial sheet the terrain remains visible.
 4. Choose **Measure** and click two points for horizontal great-circle distance. Click A or B to clear. Choose **Pin** and click a point, then click the label to rename or delete it.
 
 ## Archaeological records
 
-Turn on **Archaeology** to display sites. Click the label to browse, search by original name, category or number, filter, and open the symbol legend. Zoom in to separate clusters. The symbol and fill identify the category. Its outer ring identifies the period. A dark numbered circle groups multiple categories. The first recorded category is used unless a category is selected. Record details list all distinct feature and date combinations.
+Turn on **Archaeology** to display sites. Use **Site legend** on the map to toggle categories, or select **None** and check only the categories you want. Click **Archaeology** to browse records, search by name or number, and filter by period. Zoom in to separate clusters. Symbol and fill identify the first matching category. The outer ring identifies the period across all finds at the site. A dark numbered circle groups multiple categories. Record details list all distinct feature and date combinations.
 
 The [GeoPackage](public/archaeology.gpkg) contains 4,194 location records, 5,635 associated entries and 11,467 event records in the 20 December 2026 snapshot. Open it in QGIS, or use SQLite and join `sites.key` to `finds.site_key` and `events.site_key`. The app uses a compact index generated from the same records. Source identifiers refer to records, so several records can describe one site or a group of monuments.
 
@@ -67,7 +79,8 @@ My Maps [does not support raster ground overlays](https://support.google.com/map
 
 - [Aarhus Amt](https://commons.wikimedia.org/wiki/File:Aarhus_Amt.jpg), Frems Amtskort over Danmark, Generalstabens Topografiske Afdeling, circa 1900, public domain. The regional sheet uses an affine least-squares fit to 15 church locations from Danish Wikipedia. The roughly 122 m RMS residual describes the fit at those points. Independent positional accuracy is unknown. The inset provides the second city plan.
 - [Århus 1873](https://commons.wikimedia.org/wiki/File:Århus_1873.JPG), scan by Sten Porse from J. P. Trap, 1879. The cropped and georeferenced adaptation in `public/town.jpg` is distributed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Keep the credit and licence with derivative images.
-- City sheets use a two-landmark similarity transform based on [Aarhus Cathedral](https://da.wikipedia.org/wiki/Aarhus_Domkirke) and [Vor Frue Kirke](https://da.wikipedia.org/wiki/Vor_Frue_Kirke_(Aarhus)). Both city alignments are approximate. Use these maps for exploration only.
+- City sheets use a two-landmark similarity transform based on [Aarhus Cathedral](https://da.wikipedia.org/wiki/Aarhus_Domkirke) and [Vor Frue Kirke](https://da.wikipedia.org/wiki/Vor_Frue_Kirke_(Aarhus)). All city alignments are approximate. P.H. Resen’s [1670 illustrated view](https://commons.wikimedia.org/wiki/File:Aarhus,_1670.jpg) from *Atlas Danicus* is especially schematic. It and the [1796 plan](https://commons.wikimedia.org/wiki/File:Aarhus,_1796.jpg) reproduced in 1905 are public domain.
+- Klimadatastyrelsen via historiskekort.dk, cropped and georeferenced under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Generalkvartermesterstaben [1821, C. Hielte](https://commons.wikimedia.org/wiki/File:Århus_%281821-1846%29.jpg) and [1823](https://commons.wikimedia.org/wiki/File:Århus_%281823-1848%29.jpg) use six church landmarks, with RMS residuals of about 22 m and 19 m respectively at those landmarks. [Århus Bygrunde, 1858](https://commons.wikimedia.org/wiki/File:Århus_Bygrunde_%281858-1870%29.jpg) was surveyed by A. Hecht for Trap. The dates identify the initial survey years. These three sheets cover only part of their respective views.
 
 - Additional [US Army Map Service sheets](https://maps.lib.utexas.edu/maps/ams/northern_europe/) cover Aarhus (NO 32-12, printed 1962) and Bryrup (NO 32-11 and NN 32-2, printed 1958), aligned by the printed European Datum UTM grid. Bryrup also includes [Skanderborg Amt](https://commons.wikimedia.org/wiki/File:Skanderborg_Amt.jpg), circa 1900, fitted to eight church locations with roughly 320 m RMS residual.
 - Rügen includes [Friedrich von Hagenow, 1829](https://commons.wikimedia.org/wiki/File:Special_Charte_der_Insel_Rügen_-_1829.png) and [Gustav Müller, 1890s–1900s](https://commons.wikimedia.org/wiki/File:Grosse_Karte_der_Insel_Rügen_-_bearbeitet_von_Gust._Müller..._-_btv1b532428551.jpg). These public-domain sheets were warped against coastal landmarks. Decorative elements and inset maps over water are separate from the main geography. Rügen elevation was resampled to roughly 50 m for interactive viewing. Additional Copernicus source tiles are N54 E013, N55 E009 and N56 E009.

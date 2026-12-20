@@ -1,0 +1,36 @@
+name: MapHistory
+options:
+  deploymentTarget:
+    macOS: '26.0'
+targets:
+  MapHistory:
+    type: application
+    platform: macOS
+    sources:
+      - Mac
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.h3pdesign.MapHistory
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+        SWIFT_VERSION: 6.0
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_IDENTITY: '-'
+        CODE_SIGN_STYLE: Manual
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    postBuildScripts:
+      - name: Bundle MapHistory viewer
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+          cd "$SRCROOT"
+          npm run build
+          ditto dist "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/dist"
+schemes:
+  MapHistory:
+    build:
+      targets:
+        MapHistory: all

@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import { inBounds,filterSites } from './sites.js'
+import { inBounds,filterSites,matchingCategory } from './sites.js'
 import { period,sitePeriod,badge,category,shapes,colors } from './symbols.js'
 import {readDEM} from './geo.js'
 
@@ -22,6 +22,16 @@ test('Period boundaries and ambiguous dates retain uncertainty',()=>{
   const mixed={items:[['Begravelse','Rundhøj',-1700,-501],['Bosættelse','Hus',750,1066]]}
   assert.equal(sitePeriod(mixed),'Broad or multiple')
   assert.equal(filterSites([mixed],'','Burial','Viking Age',false).length,0)
+})
+test('Legend filters match category and period on the same find and count each site once',()=>{
+  const site={items:[['Begravelse','Rundhøj',-1700,-501],['Bosættelse','Hus',750,1066]]}
+  const chosen=new Set(['Settlement','Burial'])
+  assert.equal(filterSites([site],'',chosen,'',false).length,1)
+  assert.equal(matchingCategory(site,chosen,'Viking Age'),'Settlement')
+  chosen.delete('Settlement')
+  assert.equal(filterSites([site],'',chosen,'Viking Age',false).length,0)
+  assert.equal(filterSites([site],'',new Set(),'',false).length,0)
+  assert.equal(matchingCategory({items:[]},new Set(['Other sites']),'Undated'),'Other sites')
 })
 test('Both Aarhus views, Bryrup and Rügen have terrain, modern map and records',async()=>{
   for(const key of ['aarhus','city','bryrup','rugen']){

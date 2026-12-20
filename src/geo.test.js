@@ -50,3 +50,32 @@ test('terrain picking matches Three.js triangle intersections at multiple angles
     }
   }
 })
+
+test('Forster journeys preserve station order, endpoints and date-line splits',async()=>{
+  const {features}=JSON.parse(await readFile(new URL('../public/forster.geojson',import.meta.url)))
+  assert.equal(new Set(features.map(f=>f.properties.id)).size,features.length)
+  for(const id of ['resolution','rhein','russland','leben']){
+    const trip=features.filter(f=>f.properties.journey_id===id)
+    const stops=trip.filter(f=>f.geometry.type==='Point')
+    assert.ok(stops.length)
+    stops.forEach(({properties,geometry},i)=>{
+      assert.equal(properties.sequence,i+1)
+      assert.match(properties.date,/^\d{4}(-\d{2}){0,2}$/)
+      const [x,y]=geometry.coordinates
+      assert.ok(Math.abs(x)<=180 && Math.abs(y)<=90)
+    })
+    if(id==='leben')continue
+    const parts=trip.find(f=>f.geometry.type==='MultiLineString').geometry.coordinates
+    assert.deepEqual(parts[0][0],stops[0].geometry.coordinates)
+    assert.deepEqual(parts.at(-1).at(-1),stops.at(-1).geometry.coordinates)
+    if(id==='resolution')assert.ok(parts.length>1)
+    parts.forEach((part,index)=>{
+      if(index){
+        const [x,y]=parts[index-1].at(-1)
+        assert.equal(Math.abs(x),180)
+        assert.deepEqual(part[0],[-x,y])
+      }
+      for(let i=1;i<part.length;i++)assert.ok(Math.abs(part[i][0]-part[i-1][0])<=180)
+    })
+  }
+})

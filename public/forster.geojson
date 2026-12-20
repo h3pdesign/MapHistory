@@ -1,0 +1,2720 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.14,
+     50.37
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-001",
+    "journey_id": "resolution",
+    "sequence": 1,
+    "name": "Plymouth",
+    "date": "1772-07-13",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -16.91,
+     32.65
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-002",
+    "journey_id": "resolution",
+    "sequence": 2,
+    "name": "Funchal · Madeira",
+    "date": "1772-07-29",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -23.6,
+     15.0
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-003",
+    "journey_id": "resolution",
+    "sequence": 3,
+    "name": "Praia · Kapverden",
+    "date": "1772-08-13",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.42,
+     -33.92
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-004",
+    "journey_id": "resolution",
+    "sequence": 4,
+    "name": "Kapstadt · Tafelbucht",
+    "date": "1772-10-30",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     39.58,
+     -66.55
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-005",
+    "journey_id": "resolution",
+    "sequence": 5,
+    "name": "Erste Polarkreisquerung",
+    "date": "1773-01-17",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     166.65,
+     -45.75
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-006",
+    "journey_id": "resolution",
+    "sequence": 6,
+    "name": "Dusky Sound",
+    "date": "1773-03-27",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.24,
+     -41.09
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-007",
+    "journey_id": "resolution",
+    "sequence": 7,
+    "name": "Ship Cove · Neuseeland",
+    "date": "1773-05-18",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -149.5,
+     -17.5
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-008",
+    "journey_id": "resolution",
+    "sequence": 8,
+    "name": "Tahiti · Matavai",
+    "date": "1773-08-26",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-resolution-x8-2",
+    "name": "Huahine",
+    "date": "1773-09-02",
+    "journey_id": "resolution",
+    "accuracy": "approximate",
+    "sequence": 9,
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -151.03,
+     -16.73
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-resolution-x8-3",
+    "name": "Raiatea",
+    "date": "1773-09",
+    "journey_id": "resolution",
+    "accuracy": "approximate",
+    "sequence": 10,
+    "date_precision": "month",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -151.44,
+     -16.82
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-resolution-x8-7",
+    "name": "ʻEua · Tonga",
+    "date": "1773-10-02",
+    "journey_id": "resolution",
+    "accuracy": "approximate",
+    "sequence": 11,
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -174.94,
+     -21.36
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -175.2,
+     -21.13
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-009",
+    "journey_id": "resolution",
+    "sequence": 12,
+    "name": "Tongatapu · Tonga",
+    "date": "1773-10-03",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.2,
+     -41.2
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-010",
+    "journey_id": "resolution",
+    "sequence": 13,
+    "name": "Queen Charlotte Sound",
+    "date": "1773-11",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-resolution-x10-2",
+    "name": "Polarkreis im Südpazifik",
+    "date": "1773-12-20",
+    "journey_id": "resolution",
+    "accuracy": "approximate",
+    "sequence": 14,
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -148,
+     -66.55
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-resolution-x10-8",
+    "name": "Dritte Polarkreisquerung",
+    "date": "1774-01-26",
+    "journey_id": "resolution",
+    "accuracy": "approximate",
+    "sequence": 15,
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -109.52,
+     -66.55
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.9,
+     -71.16667
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-011",
+    "journey_id": "resolution",
+    "sequence": 16,
+    "name": "Südlichster Punkt · 71°10′ S",
+    "date": "1774-01-30",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -109.35,
+     -27.12
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-012",
+    "journey_id": "resolution",
+    "sequence": 17,
+    "name": "Rapa Nui · Hanga Roa",
+    "date": "1774-03-14",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -139.14,
+     -9.94
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-013",
+    "journey_id": "resolution",
+    "sequence": 18,
+    "name": "Vaitahu · Marquesas",
+    "date": "1774-04-08",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -149.57,
+     -17.55
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-014",
+    "journey_id": "resolution",
+    "sequence": 19,
+    "name": "Tahiti",
+    "date": "1774-04",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -151.03,
+     -16.73
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-015",
+    "journey_id": "resolution",
+    "sequence": 20,
+    "name": "Huahine",
+    "date": "1774-05",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -169.92,
+     -19.05
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-016",
+    "journey_id": "resolution",
+    "sequence": 21,
+    "name": "Niue",
+    "date": "1774-06-21",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -174.8,
+     -20.25
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-017",
+    "journey_id": "resolution",
+    "sequence": 22,
+    "name": "Nomuka · Tonga",
+    "date": "1774-06-27",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     167.78,
+     -16.53
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-018",
+    "journey_id": "resolution",
+    "sequence": 23,
+    "name": "Malakula · Port Sandwich",
+    "date": "1774-07-22",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-resolution-x18-5",
+    "name": "Erromango",
+    "date": "1774-08",
+    "journey_id": "resolution",
+    "accuracy": "approximate",
+    "sequence": 24,
+    "date_precision": "month",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.05,
+     -18.82
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     169.49,
+     -19.52
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-019",
+    "journey_id": "resolution",
+    "sequence": 25,
+    "name": "Tanna · Port Resolution",
+    "date": "1774-08-05",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     164.5,
+     -20.3
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-020",
+    "journey_id": "resolution",
+    "sequence": 26,
+    "name": "Balade · Neukaledonien",
+    "date": "1774-09-05",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     167.95,
+     -29.03
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-021",
+    "journey_id": "resolution",
+    "sequence": 27,
+    "name": "Norfolkinsel",
+    "date": "1774-10-10",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.2,
+     -41.2
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-022",
+    "journey_id": "resolution",
+    "sequence": 28,
+    "name": "Queen Charlotte Sound",
+    "date": "1774-10",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-resolution-x22-5",
+    "name": "Christmas Sound · Feuerland",
+    "date": "1774-12-20",
+    "journey_id": "resolution",
+    "accuracy": "approximate",
+    "sequence": 29,
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -70.3,
+     -55.4
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -67.29,
+     -55.98
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-023",
+    "journey_id": "resolution",
+    "sequence": 30,
+    "name": "Kap Hoorn",
+    "date": "1774-12-29",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -37.1,
+     -54.1
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-024",
+    "journey_id": "resolution",
+    "sequence": 31,
+    "name": "Südgeorgien · Possession Bay",
+    "date": "1775-01-17",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -26.5,
+     -57.8
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-025",
+    "journey_id": "resolution",
+    "sequence": 32,
+    "name": "Südliche Sandwichinseln",
+    "date": "1775-02",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.42,
+     -33.92
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-026",
+    "journey_id": "resolution",
+    "sequence": 33,
+    "name": "Kapstadt · Tafelbucht",
+    "date": "1775-03-22",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.72,
+     -15.95
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-027",
+    "journey_id": "resolution",
+    "sequence": 34,
+    "name": "St. Helena",
+    "date": "1775-05-15",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -14.36,
+     -7.95
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-028",
+    "journey_id": "resolution",
+    "sequence": 35,
+    "name": "Ascension",
+    "date": "1775-05-28",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-resolution-x28-5",
+    "name": "Faial · Azoren",
+    "date": "1775-07-14",
+    "journey_id": "resolution",
+    "accuracy": "approximate",
+    "sequence": 36,
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -28.63,
+     38.53
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.11,
+     50.75
+    ]
+   },
+   "properties": {
+    "id": "gf-resolution-029",
+    "journey_id": "resolution",
+    "sequence": 37,
+    "name": "Spithead · Portsmouth",
+    "date": "1775-07-30",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-resolution",
+    "journey_id": "resolution",
+    "name": "HMS Resolution",
+    "accuracy": "schematic",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -4.14,
+       50.37
+      ],
+      [
+       -9.8,
+       43.2
+      ],
+      [
+       -16.91,
+       32.65
+      ],
+      [
+       -23.6,
+       15.0
+      ],
+      [
+       -25,
+       0
+      ],
+      [
+       -18,
+       -16
+      ],
+      [
+       -5,
+       -28
+      ],
+      [
+       9,
+       -34
+      ],
+      [
+       18.42,
+       -33.92
+      ],
+      [
+       16,
+       -45
+      ],
+      [
+       10,
+       -54
+      ],
+      [
+       17,
+       -58
+      ],
+      [
+       22,
+       -51
+      ],
+      [
+       32,
+       -55
+      ],
+      [
+       39.58,
+       -66.55
+      ],
+      [
+       46,
+       -64
+      ],
+      [
+       57,
+       -50
+      ],
+      [
+       81,
+       -49
+      ],
+      [
+       94,
+       -57
+      ],
+      [
+       103,
+       -61.8
+      ],
+      [
+       122,
+       -59
+      ],
+      [
+       144,
+       -58
+      ],
+      [
+       162,
+       -51
+      ],
+      [
+       166.65,
+       -45.75
+      ],
+      [
+       166.1,
+       -44.3
+      ],
+      [
+       171.5,
+       -40.3
+      ],
+      [
+       173.4,
+       -40.4
+      ],
+      [
+       174.24,
+       -41.09
+      ],
+      [
+       175,
+       -42
+      ],
+      [
+       180,
+       -41.28571
+      ]
+     ],
+     [
+      [
+       -180,
+       -41.28571
+      ],
+      [
+       -178,
+       -41
+      ],
+      [
+       -151,
+       -42
+      ],
+      [
+       -133,
+       -35
+      ],
+      [
+       -134,
+       -23
+      ],
+      [
+       -145,
+       -17
+      ],
+      [
+       -149.5,
+       -17.5
+      ],
+      [
+       -151.03,
+       -16.73
+      ],
+      [
+       -151.44,
+       -16.82
+      ],
+      [
+       -174.94,
+       -21.36
+      ],
+      [
+       -175.2,
+       -21.13
+      ],
+      [
+       -180,
+       -30.92059
+      ]
+     ],
+     [
+      [
+       180,
+       -30.92059
+      ],
+      [
+       178,
+       -35
+      ],
+      [
+       176,
+       -41.8
+      ],
+      [
+       174.8,
+       -41.8
+      ],
+      [
+       174.2,
+       -41.2
+      ],
+      [
+       175,
+       -42
+      ],
+      [
+       179,
+       -48
+      ],
+      [
+       180,
+       -48.5625
+      ]
+     ],
+     [
+      [
+       -180,
+       -48.5625
+      ],
+      [
+       -165,
+       -57
+      ],
+      [
+       -148,
+       -66.55
+      ],
+      [
+       -143,
+       -67.5
+      ],
+      [
+       -137,
+       -60
+      ],
+      [
+       -131,
+       -49
+      ],
+      [
+       -118,
+       -47
+      ],
+      [
+       -109,
+       -55
+      ],
+      [
+       -109.52,
+       -66.55
+      ],
+      [
+       -106.9,
+       -71.16667
+      ],
+      [
+       -100,
+       -60
+      ],
+      [
+       -96,
+       -48
+      ],
+      [
+       -101,
+       -38
+      ],
+      [
+       -109.35,
+       -27.12
+      ],
+      [
+       -139.14,
+       -9.94
+      ],
+      [
+       -149.57,
+       -17.55
+      ],
+      [
+       -151.03,
+       -16.73
+      ],
+      [
+       -169.92,
+       -19.05
+      ],
+      [
+       -174.8,
+       -20.25
+      ],
+      [
+       -180,
+       -18.625
+      ]
+     ],
+     [
+      [
+       180,
+       -18.625
+      ],
+      [
+       178,
+       -18
+      ],
+      [
+       167.78,
+       -16.53
+      ],
+      [
+       169.05,
+       -18.82
+      ],
+      [
+       169.49,
+       -19.52
+      ],
+      [
+       164.5,
+       -20.3
+      ],
+      [
+       163.8,
+       -21
+      ],
+      [
+       166.9,
+       -23
+      ],
+      [
+       167.95,
+       -29.03
+      ],
+      [
+       172.9,
+       -38.5
+      ],
+      [
+       173,
+       -40.3
+      ],
+      [
+       174.2,
+       -41.2
+      ],
+      [
+       175.5,
+       -42
+      ],
+      [
+       180,
+       -44.17241
+      ]
+     ],
+     [
+      [
+       -180,
+       -44.17241
+      ],
+      [
+       -170,
+       -49
+      ],
+      [
+       -149,
+       -53
+      ],
+      [
+       -130,
+       -54
+      ],
+      [
+       -110,
+       -54
+      ],
+      [
+       -89,
+       -53
+      ],
+      [
+       -76,
+       -53
+      ],
+      [
+       -70.3,
+       -55.4
+      ],
+      [
+       -70,
+       -56
+      ],
+      [
+       -67.29,
+       -55.98
+      ],
+      [
+       -64,
+       -55
+      ],
+      [
+       -59,
+       -56
+      ],
+      [
+       -49,
+       -59
+      ],
+      [
+       -41,
+       -55
+      ],
+      [
+       -37.1,
+       -54.1
+      ],
+      [
+       -35,
+       -55
+      ],
+      [
+       -32,
+       -60
+      ],
+      [
+       -27,
+       -60
+      ],
+      [
+       -26.5,
+       -57.8
+      ],
+      [
+       -21,
+       -59
+      ],
+      [
+       -14,
+       -58
+      ],
+      [
+       0,
+       -55
+      ],
+      [
+       15,
+       -54
+      ],
+      [
+       21,
+       -49
+      ],
+      [
+       16,
+       -38
+      ],
+      [
+       18.42,
+       -33.92
+      ],
+      [
+       -5.72,
+       -15.95
+      ],
+      [
+       -14.36,
+       -7.95
+      ],
+      [
+       -20,
+       1
+      ],
+      [
+       -32,
+       14
+      ],
+      [
+       -35,
+       30
+      ],
+      [
+       -28.63,
+       38.53
+      ],
+      [
+       -11,
+       48
+      ],
+      [
+       -5,
+       49.8
+      ],
+      [
+       -1.11,
+       50.75
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.27,
+     50.0
+    ]
+   },
+   "properties": {
+    "id": "gf-rhein-001",
+    "journey_id": "rhein",
+    "sequence": 1,
+    "name": "Mainz",
+    "date": "1790-03-25",
+    "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.59,
+     50.36
+    ]
+   },
+   "properties": {
+    "id": "gf-rhein-002",
+    "journey_id": "rhein",
+    "sequence": 2,
+    "name": "Koblenz",
+    "date": "1790",
+    "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-rhein-x2-5",
+    "name": "Bonn",
+    "date": "1790",
+    "journey_id": "rhein",
+    "accuracy": "approximate",
+    "sequence": 3,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1,
+     50.74
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.96,
+     50.94
+    ]
+   },
+   "properties": {
+    "id": "gf-rhein-003",
+    "journey_id": "rhein",
+    "sequence": 4,
+    "name": "Köln",
+    "date": "1790",
+    "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.77,
+     51.23
+    ]
+   },
+   "properties": {
+    "id": "gf-rhein-004",
+    "journey_id": "rhein",
+    "sequence": 5,
+    "name": "Düsseldorf",
+    "date": "1790",
+    "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.08,
+     50.78
+    ]
+   },
+   "properties": {
+    "id": "gf-rhein-005",
+    "journey_id": "rhein",
+    "sequence": 6,
+    "name": "Aachen",
+    "date": "1790",
+    "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.57,
+     50.64
+    ]
+   },
+   "properties": {
+    "id": "gf-rhein-006",
+    "journey_id": "rhein",
+    "sequence": 7,
+    "name": "Lüttich",
+    "date": "1790",
+    "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.7,
+     50.88
+    ]
+   },
+   "properties": {
+    "id": "gf-rhein-007",
+    "journey_id": "rhein",
+    "sequence": 8,
+    "name": "Löwen",
+    "date": "1790",
+    "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.35,
+     50.85
+    ]
+   },
+   "properties": {
+    "id": "gf-rhein-008",
+    "journey_id": "rhein",
+    "sequence": 9,
+    "name": "Brüssel",
+    "date": "1790",
+    "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.06,
+     50.63
+    ]
+   },
+   "properties": {
+    "id": "gf-rhein-009",
+    "journey_id": "rhein",
+    "sequence": 10,
+    "name": "Lille",
+    "date": "1790",
+    "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.38,
+     51.04
+    ]
+   },
+   "properties": {
+    "id": "gf-rhein-010",
+    "journey_id": "rhein",
+    "sequence": 11,
+    "name": "Dünkirchen",
+    "date": "1790",
+    "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.4,
+     51.22
+    ]
+   },
+   "properties": {
+    "id": "gf-rhein-011",
+    "journey_id": "rhein",
+    "sequence": 12,
+    "name": "Antwerpen",
+    "date": "1790",
+    "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.48,
+     51.92
+    ]
+   },
+   "properties": {
+    "id": "gf-rhein-012",
+    "journey_id": "rhein",
+    "sequence": 13,
+    "name": "Rotterdam",
+    "date": "1790",
+    "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.31,
+     52.08
+    ]
+   },
+   "properties": {
+    "id": "gf-rhein-013",
+    "journey_id": "rhein",
+    "sequence": 14,
+    "name": "Den Haag",
+    "date": "1790",
+    "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-rhein-x13-2",
+    "name": "Leiden",
+    "date": "1790",
+    "journey_id": "rhein",
+    "accuracy": "approximate",
+    "sequence": 15,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.49,
+     52.16
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-rhein-x13-5",
+    "name": "Haarlem",
+    "date": "1790",
+    "journey_id": "rhein",
+    "accuracy": "approximate",
+    "sequence": 16,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.64,
+     52.38
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.9,
+     52.37
+    ]
+   },
+   "properties": {
+    "id": "gf-rhein-014",
+    "journey_id": "rhein",
+    "sequence": 17,
+    "name": "Amsterdam",
+    "date": "1790",
+    "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.13,
+     51.51
+    ]
+   },
+   "properties": {
+    "id": "gf-rhein-015",
+    "journey_id": "rhein",
+    "sequence": 18,
+    "name": "London",
+    "date": "1790",
+    "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-rhein-x15-1",
+    "name": "Kew",
+    "date": "1790",
+    "journey_id": "rhein",
+    "accuracy": "approximate",
+    "sequence": 19,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.29,
+     51.48
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-rhein-x15-2",
+    "name": "Bath",
+    "date": "1790",
+    "journey_id": "rhein",
+    "accuracy": "approximate",
+    "sequence": 20,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.36,
+     51.38
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-rhein-x15-22",
+    "name": "Bristol",
+    "date": "1790",
+    "journey_id": "rhein",
+    "accuracy": "approximate",
+    "sequence": 21,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.59,
+     51.45
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-rhein-x15-25",
+    "name": "Birmingham",
+    "date": "1790",
+    "journey_id": "rhein",
+    "accuracy": "approximate",
+    "sequence": 22,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.89,
+     52.48
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-rhein-x15-3",
+    "name": "Derbyshire",
+    "date": "1790",
+    "journey_id": "rhein",
+    "accuracy": "approximate",
+    "sequence": 23,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.6,
+     53.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-rhein-x15-4",
+    "name": "Dover",
+    "date": "1790",
+    "journey_id": "rhein",
+    "accuracy": "approximate",
+    "sequence": 24,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.31,
+     51.13
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-rhein-x15-5",
+    "name": "Calais",
+    "date": "1790",
+    "journey_id": "rhein",
+    "accuracy": "approximate",
+    "sequence": 25,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.86,
+     50.95
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.35,
+     48.86
+    ]
+   },
+   "properties": {
+    "id": "gf-rhein-016",
+    "journey_id": "rhein",
+    "sequence": 26,
+    "name": "Paris",
+    "date": "1790-07-01",
+    "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-rhein-x17",
+    "name": "Mainz · Rückkehr",
+    "date": "1790-07-11",
+    "journey_id": "rhein",
+    "accuracy": "approximate",
+    "sequence": 27,
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.27,
+     50
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-rhein",
+    "journey_id": "rhein",
+    "name": "Mit Alexander von Humboldt",
+    "accuracy": "schematic",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       8.27,
+       50.0
+      ],
+      [
+       7.59,
+       50.36
+      ],
+      [
+       7.1,
+       50.74
+      ],
+      [
+       6.96,
+       50.94
+      ],
+      [
+       6.77,
+       51.23
+      ],
+      [
+       6.08,
+       50.78
+      ],
+      [
+       5.57,
+       50.64
+      ],
+      [
+       4.7,
+       50.88
+      ],
+      [
+       4.35,
+       50.85
+      ],
+      [
+       3.06,
+       50.63
+      ],
+      [
+       2.38,
+       51.04
+      ],
+      [
+       4.4,
+       51.22
+      ],
+      [
+       4.48,
+       51.92
+      ],
+      [
+       4.31,
+       52.08
+      ],
+      [
+       4.49,
+       52.16
+      ],
+      [
+       4.64,
+       52.38
+      ],
+      [
+       4.9,
+       52.37
+      ],
+      [
+       4.5,
+       52.7
+      ],
+      [
+       1.2,
+       51.9
+      ],
+      [
+       -0.13,
+       51.51
+      ],
+      [
+       -0.29,
+       51.48
+      ],
+      [
+       -2.36,
+       51.38
+      ],
+      [
+       -2.59,
+       51.45
+      ],
+      [
+       -1.89,
+       52.48
+      ],
+      [
+       -1.6,
+       53.1
+      ],
+      [
+       1.31,
+       51.13
+      ],
+      [
+       1.86,
+       50.95
+      ],
+      [
+       2.35,
+       48.86
+      ],
+      [
+       8.27,
+       50
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.72,
+     54.29
+    ]
+   },
+   "properties": {
+    "id": "gf-russland-001",
+    "journey_id": "russland",
+    "sequence": 1,
+    "name": "Nassenhuben",
+    "date": "1765-03-05",
+    "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.31,
+     59.93
+    ]
+   },
+   "properties": {
+    "id": "gf-russland-002",
+    "journey_id": "russland",
+    "sequence": 2,
+    "name": "St. Petersburg",
+    "date": "1765",
+    "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-russland-x2-1",
+    "name": "Moskau",
+    "date": "1765",
+    "journey_id": "russland",
+    "accuracy": "approximate",
+    "sequence": 3,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     37.62,
+     55.75
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-russland-x2-2",
+    "name": "Saratow",
+    "date": "1765",
+    "journey_id": "russland",
+    "accuracy": "approximate",
+    "sequence": 4,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     46.03,
+     51.53
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     44.5,
+     48.7
+    ]
+   },
+   "properties": {
+    "id": "gf-russland-003",
+    "journey_id": "russland",
+    "sequence": 5,
+    "name": "Zarizyn · heute Wolgograd",
+    "date": "1765",
+    "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-russland-x3-1",
+    "name": "Eltonsee",
+    "date": "1765",
+    "journey_id": "russland",
+    "accuracy": "approximate",
+    "sequence": 6,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     46.68,
+     49.13
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-russland-x3-2",
+    "name": "Ryn-Wüste · Region",
+    "date": "1765",
+    "journey_id": "russland",
+    "accuracy": "approximate",
+    "sequence": 7,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     47.6,
+     48.65
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-russland-x3-3",
+    "name": "Saratow · Rückweg",
+    "date": "1765",
+    "journey_id": "russland",
+    "accuracy": "approximate",
+    "sequence": 8,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     46.03,
+     51.53
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-russland-x3-4",
+    "name": "Moskau · Rückweg",
+    "date": "1765",
+    "journey_id": "russland",
+    "accuracy": "approximate",
+    "sequence": 9,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     37.62,
+     55.75
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.31,
+     59.93
+    ]
+   },
+   "properties": {
+    "id": "gf-russland-004",
+    "journey_id": "russland",
+    "sequence": 10,
+    "name": "St. Petersburg · Rückkehr",
+    "date": "1765-10",
+    "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-russland-x4-5",
+    "name": "St. Petersburg · Abreise",
+    "date": "1766",
+    "journey_id": "russland",
+    "accuracy": "approximate",
+    "sequence": 11,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.31,
+     59.93
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.13,
+     51.51
+    ]
+   },
+   "properties": {
+    "id": "gf-russland-005",
+    "journey_id": "russland",
+    "sequence": 12,
+    "name": "London",
+    "date": "1766-10-04",
+    "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-russland",
+    "journey_id": "russland",
+    "name": "Mit Reinhold Forster",
+    "accuracy": "schematic",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       18.72,
+       54.29
+      ],
+      [
+       20.5,
+       54.7
+      ],
+      [
+       24.1,
+       56.94
+      ],
+      [
+       26.7,
+       57.8
+      ],
+      [
+       30.31,
+       59.93
+      ],
+      [
+       37.62,
+       55.75
+      ],
+      [
+       44,
+       56.3
+      ],
+      [
+       49,
+       54
+      ],
+      [
+       46.03,
+       51.53
+      ],
+      [
+       44.5,
+       48.7
+      ],
+      [
+       44.9,
+       48.2
+      ],
+      [
+       46.68,
+       49.13
+      ],
+      [
+       47.6,
+       48.65
+      ],
+      [
+       46.03,
+       51.53
+      ],
+      [
+       49,
+       54
+      ],
+      [
+       44,
+       56.3
+      ],
+      [
+       37.62,
+       55.75
+      ],
+      [
+       30.31,
+       59.93
+      ],
+      [
+       30.31,
+       59.93
+      ],
+      [
+       23,
+       59.7
+      ],
+      [
+       19,
+       57.4
+      ],
+      [
+       15,
+       55.3
+      ],
+      [
+       11.3,
+       55.8
+      ],
+      [
+       11.2,
+       56.5
+      ],
+      [
+       10.8,
+       57.9
+      ],
+      [
+       8,
+       57.8
+      ],
+      [
+       3,
+       54
+      ],
+      [
+       1.4,
+       51.7
+      ],
+      [
+       -0.13,
+       51.51
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.59,
+     53.39
+    ]
+   },
+   "properties": {
+    "id": "gf-leben-001",
+    "journey_id": "leben",
+    "sequence": 1,
+    "name": "Warrington",
+    "date": "1768",
+    "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.13,
+     51.51
+    ]
+   },
+   "properties": {
+    "id": "gf-leben-002",
+    "journey_id": "leben",
+    "sequence": 2,
+    "name": "London",
+    "date": "1770",
+    "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-leben-x2-5",
+    "name": "Dieppe",
+    "date": "1777",
+    "journey_id": "leben",
+    "accuracy": "approximate",
+    "sequence": 3,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.08,
+     49.93
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.35,
+     48.86
+    ]
+   },
+   "properties": {
+    "id": "gf-leben-003",
+    "journey_id": "leben",
+    "sequence": 4,
+    "name": "Paris",
+    "date": "1777",
+    "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.4,
+     52.52
+    ]
+   },
+   "properties": {
+    "id": "gf-leben-004",
+    "journey_id": "leben",
+    "sequence": 5,
+    "name": "Berlin",
+    "date": "1778",
+    "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.49,
+     51.31
+    ]
+   },
+   "properties": {
+    "id": "gf-leben-005",
+    "journey_id": "leben",
+    "sequence": 6,
+    "name": "Kassel",
+    "date": "1779",
+    "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-leben-x5-1",
+    "name": "Göttingen",
+    "date": "1784",
+    "journey_id": "leben",
+    "accuracy": "approximate",
+    "sequence": 7,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.93,
+     51.54
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-leben-x5-2",
+    "name": "Leipzig",
+    "date": "1784",
+    "journey_id": "leben",
+    "accuracy": "approximate",
+    "sequence": 8,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.37,
+     51.34
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-leben-x5-3",
+    "name": "Dresden",
+    "date": "1784",
+    "journey_id": "leben",
+    "accuracy": "approximate",
+    "sequence": 9,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.74,
+     51.05
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-leben-x5-4",
+    "name": "Prag",
+    "date": "1784",
+    "journey_id": "leben",
+    "accuracy": "approximate",
+    "sequence": 10,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.42,
+     50.08
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-leben-x5-5",
+    "name": "Wien",
+    "date": "1784",
+    "journey_id": "leben",
+    "accuracy": "approximate",
+    "sequence": 11,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.37,
+     48.21
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-leben-x5-6",
+    "name": "Warschau",
+    "date": "1784",
+    "journey_id": "leben",
+    "accuracy": "approximate",
+    "sequence": 12,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.01,
+     52.23
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-leben-x5-7",
+    "name": "Grodno",
+    "date": "1784",
+    "journey_id": "leben",
+    "accuracy": "approximate",
+    "sequence": 13,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.83,
+     53.68
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.28,
+     54.69
+    ]
+   },
+   "properties": {
+    "id": "gf-leben-006",
+    "journey_id": "leben",
+    "sequence": 14,
+    "name": "Vilnius",
+    "date": "1784",
+    "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.27,
+     50.0
+    ]
+   },
+   "properties": {
+    "id": "gf-leben-007",
+    "journey_id": "leben",
+    "sequence": 15,
+    "name": "Mainz",
+    "date": "1788",
+    "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.35,
+     48.86
+    ]
+   },
+   "properties": {
+    "id": "gf-leben-008",
+    "journey_id": "leben",
+    "sequence": 16,
+    "name": "Paris",
+    "date": "1793",
+    "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
+    "accuracy": "approximate",
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-leben-x8-5",
+    "name": "Travers",
+    "date": "1793",
+    "journey_id": "leben",
+    "accuracy": "approximate",
+    "sequence": 17,
+    "date_precision": "year",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.67,
+     46.94
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gf-leben-x9",
+    "name": "Paris · Tod",
+    "date": "1794-01-10",
+    "journey_id": "leben",
+    "accuracy": "approximate",
+    "sequence": 18,
+    "date_precision": "day",
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.35,
+     48.86
+    ]
+   }
+  }
+ ]
+}

@@ -3,6 +3,14 @@ import { geoTIFF, distance } from './geo.js'
 
 export const demCredit='produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.'
 export const mapCredit='Århus 1873, scan by Sten Porse, cropped and georeferenced. CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ https://commons.wikimedia.org/wiki/File:Århus_1873.JPG'
+const surveyCredit='Klimadatastyrelsen, cropped and georeferenced. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://commons.wikimedia.org/wiki/File:'
+const aarhusCredits={
+  city1670:'P.H. Resen, Atlas Danicus, 1670. Public domain. Approximate illustration. https://commons.wikimedia.org/wiki/File:Aarhus,_1670.jpg',
+  city1796:'Aarhus 1796, reproduced in Aarhus Byens udvikling og historie (1905). Public domain. https://commons.wikimedia.org/wiki/File:Aarhus,_1796.jpg',
+  aarhus1821:'Aarhus 1821, C. Hielte, Generalkvartermesterstaben, '+surveyCredit+'%C3%85rhus_(1821-1846).jpg',
+  aarhus1823:'Aarhus 1823, Generalkvartermesterstaben, '+surveyCredit+'%C3%85rhus_(1823-1848).jpg',
+  city1858:'Aarhus 1858, A. Hecht, Trap, '+surveyCredit+'%C3%85rhus_Bygrunde_(1858-1870).jpg'
+}
 const xml = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const doc = body => '<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document>'+body+'</Document></kml>'
 
@@ -51,7 +59,7 @@ export async function save(format,d,map,view) {
   if(format==='kml') return download(asKML(collection),prefix+'.kml','application/vnd.google-earth.kml+xml')
   if(format==='dem') return download(geoTIFF(d.values,d.nx,d.ny,d.bounds,d.coastal?demCredit:''),prefix+'-dem.tif','image/tiff')
   const canvas=map.canvas
-  const credit=map.id==='town'?mapCredit:({aarhus62:'US Army Map Service, Arhus 1962',bryrup58:'US Army Map Service, Viborg and Esbjerg 1958',rugen29:'Special Charte der Insel Ruegen, Friedrich von Hagenow, 1829',rugen90:'Grosse Karte der Insel Ruegen, Gustav Mueller, 1890s-1900s'})[map.id]||(map.id?'Frems Amtskort over Danmark, c. 1900. Public domain.':'')
+  const credit=map.id==='town'?mapCredit:aarhusCredits[map.id]||({aarhus62:'US Army Map Service, Arhus 1962',bryrup58:'US Army Map Service, Viborg and Esbjerg 1958',rugen29:'Special Charte der Insel Ruegen, Friedrich von Hagenow, 1829',rugen90:'Grosse Karte der Insel Ruegen, Gustav Mueller, 1890s-1900s'})[map.id]||(map.id?'Frems Amtskort over Danmark, c. 1900. Public domain.':'')
   if(format==='raster'){
     const {width,height}=canvas
     const pixels=canvas.getContext('2d').getImageData(0,0,width,height).data

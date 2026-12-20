@@ -1,0 +1,153 @@
+import SwiftUI
+import WebKit
+
+@main
+struct MapHistoryApp: App {
+    var body: some Scene {
+        WindowGroup {
+            MapWindow()
+        }
+        .defaultSize(width: 1320, height: 900)
+        .windowToolbarStyle(.unified)
+    }
+}
+
+struct MapWindow: View {
+    @State private var session = MapSession()
+    var body: some View {
+        MapCanvas(session: session)
+            .frame(minWidth: 850, minHeight: 610)
+            .navigationTitle("MapHistory")
+            .toolbar {
+                ToolbarItem(placement: .navigation) {
+                    Button("Layers", systemImage: "sidebar.left") { session.send("layers") }
+                        .keyboardShortcut("l", modifiers: [.command, .option])
+                }
+                ToolbarItem(placement: .principal) {
+                    Button(session.region, systemImage: "map") { session.send("region") }
+                        .labelStyle(.titleAndIcon)
+                        .buttonStyle(.glass)
+                }
+                ToolbarItem {
+                    Button("Georg Forster", systemImage: "globe.europe.africa") { session.send("forster") }
+                }
+                ToolbarItem {
+                    Button("Archaeology", systemImage: "building.columns") { session.send("browse") }
+                        .keyboardShortcut("f")
+                }
+                ToolbarSpacer(.fixed)
+                ToolbarItemGroup {
+                    Button("Import", systemImage: "square.and.arrow.down") { session.send("import") }
+                        .keyboardShortcut("o")
+                    Button("Export", systemImage: "square.and.arrow.up") { session.send("export") }
+                        .keyboardShortcut("e")
+                }
+                ToolbarItem {
+                    Button("Viewer guide", systemImage: "questionmark.circle") { session.send("help") }
+                }
+            }
+    }
+}
+
+struct MapCanvas: NSViewRepresentable {
+    let session: MapSession
+
+    func makeNSView(context: Context) -> WKWebView {
+        let config = WKWebViewConfiguration()
+        config.setURLSchemeHandler(session, forURLScheme: "maphistory")
+        config.userContentController.add(session, name: "mapHistory")
+        let view = WKWebView(frame: .zero, configuration: config)
+        session.browser = view
+        view.navigationDelegate = session
+        view.uiDelegate = session
+        view.load(URLRequest(url: URL(string: "maphistory://app/index.html")!))
+        return view
+    }
+
+    func updateNSView(_ view: WKWebView, context: Context) {}
+}
+
+@MainActor @Observable
+final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
+    var region = "Choose region"
+    weak var browser: WKWebView?
+
+    func send(_ action: String) {
+        browser?.callAsyncJavaScript("window.mapAction(action)", arguments: ["action": action],
+                                     in: nil, in: .page, completionHandler: nil)
+    }
+
+    // Only the packaged viewer can load in the window or access the save bridge.
+    func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
+                 decisionHandler: @escaping @MainActor (WKNavigationActionPolicy) -> Void) {
+        guard let url = action.request.url else { decisionHandler(.cancel); return }
+        if url.scheme == "maphistory", url.host == "app" {
+            decisionHandler(.allow)
+        } else {
+            if action.navigationType == .linkActivated, url.scheme == "https" {
+                NSWorkspace.shared.open(url)
+            }
+            decisionHandler(.cancel)
+        }
+    }
+
+    func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
+        let mime = ["html":"text/html","css":"text/css","js":"text/javascript","woff2":"font/woff2",
+                    "json":"application/json","geojson":"application/geo+json","jpg":"image/jpeg","webp":"image/webp","svg":"image/svg+xml",
+                    "tif":"image/tiff","gpkg":"application/geopackage+sqlite3"]
+        guard let url = task.request.url, url.host == "app",
+              let type = mime[url.pathExtension],
+              let root = Bundle.main.resourceURL?.appendingPathComponent("dist"),
+              let file = URL(string: url.path, relativeTo: root.appendingPathComponent(""))?.path,
+              !file.contains("..") else {
+            task.didFailWithError(URLError(.badURL))
+            return
+        }
+        let resource = root.appendingPathComponent(file).standardizedFileURL
+        guard resource.path.hasPrefix(root.path + "/"),
+              let bytes = try? Data(contentsOf: resource, options: .mappedIfSafe) else {
+            task.didFailWithError(URLError(.fileDoesNotExist))
+            return
+        }
+        // Fetch checks response.ok, which is false for a plain URLResponse with status 0.
+        guard let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil,
+                                             headerFields: ["Content-Type": type, "Content-Length": String(bytes.count)]) else {
+            task.didFailWithError(URLError(.badServerResponse))
+            return
+        }
+        task.didReceive(response)
+        task.didReceive(bytes)
+        task.didFinish()
+    }
+
+    func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
+
+    func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping @MainActor ([URL]?) -> Void) {
+        guard let window = webView.window else { completionHandler(nil); return }
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = false
+        panel.allowsMultipleSelection = false
+        panel.beginSheetModal(for: window) { answer in
+            completionHandler(answer == .OK ? panel.urls : nil)
+        }
+    }
+
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard message.frameInfo.isMainFrame, message.frameInfo.request.url?.scheme == "maphistory" else { return }
+        if let name = message.body as? String {
+            region = name
+            return
+        }
+        guard let file = message.body as? [String:String], let name = file["name"],
+              let encoded = file["data"], let bytes = Data(base64Encoded: encoded),
+              let window = browser?.window else { return }
+        let panel = NSSavePanel()
+        panel.nameFieldStringValue = (name as NSString).lastPathComponent
+        panel.beginSheetModal(for: window) { response in
+            guard response == .OK, let url = panel.url else { return }
+            do { try bytes.write(to: url, options: .atomic) }
+            catch { NSApp.presentError(error) }
+        }
+    }
+}

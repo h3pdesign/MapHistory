@@ -193,8 +193,9 @@ export function viewer(editPin,openSites) {
     ctx.setTransform(ratio,0,0,ratio,0,0)
     ctx.clearRect(0,0,w,h)
     const cells=new Map()
-    const radius=T.MathUtils.clamp(10+2.2*Math.log2(camera.zoom),8,22)
-    const cellSize=radius*2.7+Math.max(0,20-10*camera.zoom)
+    const level=Math.log2(camera.zoom)
+    const radius=T.MathUtils.clamp(7.5+2.6*level,7,22)
+    const cellSize=Math.max(radius*2.4,52-7*level)
     for(const site of sites) {
       const p=position(site).project(camera)
       const x=(p.x+1)*w/2,y=(1-p.y)*h/2
@@ -206,20 +207,41 @@ export function viewer(editPin,openSites) {
       c.y+=y
       c.group.push(site)
     }
-    clusters=[...cells.values()].sort((a,b)=>Number(a.group[0]===selected)-Number(b.group[0]===selected))
     ctx.textAlign='center'
     ctx.textBaseline='middle'
-    ctx.font='600 11px system-ui'
-    for(const c of clusters){
+    ctx.font='700 11px system-ui'
+    const countRadius=size=>Math.max(radius,9,Math.ceil(ctx.measureText(String(size)).width/2)+3.5)
+    clusters=[]
+    // Neighbouring cells can place their centroids on the same border.
+    // Merge those groups without shifting the separately highlighted site.
+    for(const c of cells.values()){
       const size=c.group.length
       c.x/=size
       c.y/=size
+      if(c.group[0]===selected)continue
+      c.radius=size>1?countRadius(size):radius
+      for(let i=clusters.length-1;i>=0;i--){
+        const other=clusters[i]
+        if((other.x-c.x)**2+(other.y-c.y)**2 >= (other.radius+c.radius+3)**2)continue
+        c.group.push(...other.group)
+        const fraction=other.group.length/c.group.length
+        c.x+=(other.x-c.x)*fraction
+        c.y+=(other.y-c.y)*fraction
+        c.radius=countRadius(c.group.length)
+        clusters.splice(i,1)
+        i=clusters.length
+      }
+      clusters.push(c)
+    }
+    const focus=cells.get('selected')
+    if(focus)clusters.push({...focus,radius:radius+5})
+    for(const c of clusters){
+      const size=c.group.length
       const active=c.group[0]===selected
-      c.radius=active?radius+5:size>1?Math.max(radius+1,12+Math.log2(size)):radius
       ctx.save()
       ctx.translate(c.x,c.y)
       ctx.strokeStyle='#fff'
-      ctx.lineWidth=active?3:1.6
+      ctx.lineWidth=active?3:1.25
       if(active){
         ctx.beginPath()
         ctx.arc(0,0,c.radius+4,0,2*Math.PI)
@@ -235,7 +257,7 @@ export function viewer(editPin,openSites) {
         ctx.fill()
         ctx.stroke()
         ctx.fillStyle='#fff'
-        ctx.fillText(size,0,0)
+        ctx.fillText(size,0,.5)
       } else drawSymbol(ctx,c.group[0],c.radius)
       ctx.restore()
     }

@@ -1,0 +1,43 @@
+#atlas{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:#f3f5ef;color:#1f3833}
+#atlas[open]{display:grid;grid-template-columns:306px 1fr;grid-template-rows:66px minmax(0,1fr)}
+.atlasBar{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 20px;background:#fff;border-bottom:1px solid var(--line)}
+.atlasBar h1{font-size:20px;letter-spacing:-.6px}
+.atlasBar small{margin-left:14px;font-size:13px;font-weight:450;letter-spacing:0;color:#52655e}
+#atlas button{min-height:34px;min-width:32px;font-size:13px}
+.projections,.stepper,.stopHeading,.voyageList>div{display:flex;align-items:center;gap:5px}
+.projections{background:#edf1ef;padding:4px;border-radius:12px}
+.projections button{padding:0 12px}
+.projections button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #142c2420;color:var(--accent)}
+.atlasMap{grid-column:2;grid-row:2;min-height:0;min-width:0;position:relative;background:radial-gradient(ellipse at center,#d5ded4,#f6f7f3 80%)}
+.atlasMap canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none;position:absolute;inset:0}
+.atlasMap canvas:active{cursor:grabbing}
+.atlasZoom{position:absolute;bottom:36px;right:16px;overflow:hidden}
+.atlasZoom button{width:40px;height:40px}
+.atlasZoom button+button{border-top:1px solid var(--line)}
+.mapFoot{position:absolute;bottom:10px;left:12px;font-size:11px;color:#425650;pointer-events:none}
+.atlasPanel{grid-column:1;grid-row:2;background:#fff;overflow:auto;padding:16px 18px;font-size:13px;border-right:1px solid var(--line)}
+.voyageList>div{padding:9px 0;border-bottom:1px solid var(--line)}
+.voyageList label{display:grid;grid-template-columns:18px auto;gap:4px 10px;margin:0;cursor:pointer;flex:1;font-weight:600}
+.voyageList small{grid-column:2;font-weight:450;color:#65736e;font-variant-numeric:tabular-nums}
+#atlas input[type=checkbox]{appearance:auto;width:17px;height:17px;grid-row:1/3;background:none;margin:0;padding:0}
+#atlas input:before{display:none}
+#atlas .voyageList button{padding:0 7px;font-size:12px;color:var(--accent)}
+.stopCard{margin:18px 0;padding:14px;background:#eff5f1;border-radius:12px}
+.stopHeading{justify-content:space-between}
+.stepper{margin:12px -7px}
+#atlas select{min-width:0;flex:1;font-size:12px}
+#stopInfo,.atlasPanel details{font-size:12px;line-height:1.55;color:#455955}
+.atlasPanel summary{cursor:pointer;font-weight:600}
+#saveRoute{margin-top:16px;width:100%;border:1px solid #cad6ce;color:var(--accent)}
+@media(max-width:970px){.atlasBar small{display:none}}
+@media(max-width:760px){
+  #atlas[open]{grid-template-columns:100%;grid-template-rows:56px minmax(180px,55%) minmax(0,1fr)}
+  .atlasBar{padding:0 10px;gap:6px}.atlasBar h1{font-size:17px}
+  .projections span{display:none}
+  .atlasMap{grid-column:1}.atlasPanel{grid-row:3;grid-column:1;padding:8px 14px}
+  .mapFoot{font-size:9px;bottom:6px}
+  .atlasZoom{bottom:24px;right:8px}
+  .atlasZoom button{width:33px;height:34px}
+  .voyageList>div{padding:4px 0}
+  .stopCard{margin:10px 0}
+}
