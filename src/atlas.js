@@ -1,4 +1,4 @@
-import {geoNaturalEarth1,geoOrthographic,geoPath,geoGraticule10,geoDistance} from 'd3-geo'
+import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPath,geoGraticule10,geoDistance} from 'd3-geo'
 import {createElement,Globe,Map,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
@@ -68,6 +68,12 @@ export function createAtlas(){
         <label><img src="./roberts1784.webp" alt=""><span>Seekarte von 1784<small>Henry Roberts</small></span><input type="checkbox" role="switch" id="oldSheet" checked aria-label="Historische Seekarte"></label>
         <label for="oldAlpha">Deckkraft <output id="oldValue"></output></label>
         <input id="oldAlpha" type="range" min="0" max="100" value="60">
+        <label for="atlasHeight">Geländeüberhöhung <output id="atlasGain"></output></label>
+        <input id="atlasHeight" type="range" min="0" max="8" step="1" value="3">
+        <div id="mapTilt">
+          <label for="tiltAngle">Neigung <output id="tiltValue"></output></label>
+          <input id="tiltAngle" type="range" min="0" max="55" step="5" value="0">
+        </div>
         <small hidden id="sheetError">Nur die Vektorkarte ist verfügbar.</small>
       </div>
       <div class="cookHeading"><div class="atlasHeading">Cooks Weltreisen</div><button id="allCook">Alle drei</button></div>
@@ -86,6 +92,7 @@ export function createAtlas(){
       <details>
         <summary>Quellen und Genauigkeit</summary>
         <p><a href="https://commons.wikimedia.org/wiki/File:A_general_chart_exhibiting_the_discoveries_made_by_captain_James_Cook_in_this_and_his_two_preceedings_voyages.jpg" target="_blank" rel="noopener">Henry Roberts, A General Chart, 1784</a>. Stich von William Palmer, Bibliothèque nationale de France, gemeinfrei. Das Gradnetz wurde entzerrt. Auf dem Stich bleiben die gedruckten Kurse auch bei ausgeschalteten Farblinien sichtbar. Jenseits von 72° Breite bleibt das heutige Relief sichtbar.</p>
+        <p>Heutige Landhöhen aus <a target="_blank" rel="noopener" href="https://www.generic-mapping-tools.org/remote-datasets/earth-relief.html">IGPP Earth Relief · SRTM15+ V2.7</a> (Tozer et al., 2019). Bei 0× bleibt nur die Kartengrafik sichtbar.</p>
         <p>Georg Forster nahm nur an der zweiten Reise teil. Die Routen folgen dem jeweiligen Führungsschiff. Nach Cooks Tod am 14. Februar 1779 setzten Charles Clerke und später John Gore die dritte Reise fort.</p>
         <p>Die Linien verbinden ausgewählte Stationen. Der Verlauf dazwischen ist geschätzt. Die Punkte markieren auch Sichtungen und Positionen auf See. Die historischen Küsten können vom heutigen Verlauf abweichen.</p>
         <p>Andrea Wulf, <i>Der Reisende</i> (2026), Kap. 1–22. Ergänzt durch die Chronologien der Captain Cook Society (<a target="_blank" rel="noopener" href="https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage">1. Reise</a>, <a target="_blank" rel="noopener" href="https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage">2. Reise</a>, <a target="_blank" rel="noopener" href="https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage">3. Reise</a>) und die <a target="_blank" rel="noopener" href="https://help.nla.gov.au/sites/default/files/blogs/m_722_captain_james_cook.pdf">Beschreibung des Schiffsjournals</a>.</p>
@@ -102,9 +109,14 @@ export function createAtlas(){
   const select=el.querySelector('select')
   const host=el.querySelector('.atlasMap')
   const popup=get('entry')
+  const gain=get('atlasHeight'),angle=get('tiltAngle')
   const alpha=get('oldAlpha'),old=get('oldSheet')
   let paint,preview,pinned=false,blend=0
   function sheet(){
+    get('tiltValue').textContent=angle.value+'°'
+    angle.style.setProperty('--pct',Number(angle.value)/55*100+'%')
+    get('atlasGain').textContent=gain.value+'×'
+    gain.style.setProperty('--pct',Number(gain.value)/8*100+'%')
     alpha.disabled=!old.checked
     blend=old.checked?Number(alpha.value)/100:0
     get('oldValue').textContent=Math.round(blend*100)+'%'
@@ -112,7 +124,7 @@ export function createAtlas(){
     alpha.style.setProperty('--pct',alpha.value+'%')
     draw()
   }
-  alpha.oninput=old.onchange=sheet
+  angle.oninput=gain.oninput=alpha.oninput=old.onchange=sheet
   const sphere={type:'Sphere'},grid=geoGraticule10()
   const enabled=new Set(Object.keys(journeys))
   let earth,data,stops=[],lines=[],hits=[],active,globe=false,lon,lat,zoom,scale,frame
@@ -127,14 +139,19 @@ export function createAtlas(){
     }
     ctx.setTransform(dpr,0,0,dpr,0,0)
     ctx.clearRect(0,0,w,h)
-    const projection=globe?geoOrthographic():geoNaturalEarth1()
+    const tilt=globe?0:Number(angle.value)*Math.PI/180
+    // Use the same orthographic foreshortening for the vector overlays.
+    const projection=globe?geoOrthographic():!tilt?geoNaturalEarth1():geoProjection((lambda,phi)=>{
+      const [x,y]=geoNaturalEarth1Raw(lambda,phi)
+      return [x,y*Math.cos(tilt)]
+    })
     const pad=Math.min(45,w*.045,h*.065)
     projection.fitExtent([[pad,pad],[w-pad,h-pad-12]],sphere)
     scale=projection.scale()*zoom
     projection.scale(scale).clipExtent([[0,0],[w,h]])
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
-    paint?.({w,h,dpr,globe,lon,lat,projection,blend})
+    paint?.({w,h,dpr,globe,lon,lat,projection,blend,tilt,gain:Number(gain.value)})
     const path=geoPath(projection,ctx)
     function stroke(shape,ink,width,fill){
       ctx.beginPath();path(shape)
@@ -366,6 +383,7 @@ export function createAtlas(){
   }
   function changeProjection(isGlobe){
     globe=isGlobe
+    get('mapTilt').hidden=globe
     host.classList.toggle("isGlobe",globe)
     get('world').setAttribute('aria-pressed',!globe)
     get('globe').setAttribute('aria-pressed',globe)
@@ -389,7 +407,8 @@ export function createAtlas(){
   function move(dx,dy){
     hideEntry()
     lon=(lon-dx*57.3/scale+540)%360-180
-    lat=clamp(lat+dy*57.3/scale,-90,90)
+    const verticalScale=globe?scale:scale*Math.cos(Number(angle.value)*Math.PI/180)
+    lat=clamp(lat+dy*57.3/verticalScale,-90,90)
     draw()
   }
   canvas.onkeydown=e=>{
@@ -441,7 +460,7 @@ export function createAtlas(){
   async function prepare(){
     const surface=createSurface(host).catch(()=>{
       old.checked=false
-      old.disabled=true
+      old.disabled=gain.disabled=true
       get('sheetError').hidden=false
     })
     const [land,features,renderSurface]=await Promise.all([load('./land.json'),load('./forster.geojson'),surface])

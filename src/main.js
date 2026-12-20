@@ -85,10 +85,11 @@ async function openBattle(){
   try{
     battle??=(await import('./waterloo.js')).createBattle()
     battle.showModal()
+    if(location.hash==='#waterloo-3d')battle.querySelector('#battleMode').click()
   }catch(e){notice(e.message,7000)}
 }
 $('waterloo').onclick=openBattle
-if(location.hash==='#waterloo')openBattle()
+if(['#waterloo','#waterloo-3d'].includes(location.hash))openBattle()
 async function openAtlas(){
   try{
     atlas??=(await import('./atlas.js')).createAtlas()

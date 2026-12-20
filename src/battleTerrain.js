@@ -1,0 +1,104 @@
+import * as T from 'three'
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {makeTerrain} from './terrain.js'
+import {readDEM} from './geo.js'
+import {trackpad} from './trackpad.js'
+
+// Least-squares fit from the 1200 × 702 plan to WGS 84 using the five
+// landmarks listed in the README. Use the same fit for the ink and troops.
+const a=.000103592739,b=.000000601309162,c=4.35482766
+const d=-.000000912686819,e=-.0000642089824,f=50.6941549
+const det=a*e-b*d
+
+export async function battleTerrain(host,image,refresh){
+  const res=await fetch('./waterloo.tif')
+  if(!res.ok)throw Error('Missing Waterloo elevation')
+  const [data]=await Promise.all([readDEM(await res.arrayBuffer()),image.decode()])
+  const {width,depth,nx,ny,min,max,bounds:[west,south,east,north]}=data
+  const terrain=makeTerrain(data)
+  const {mesh,rim,shadow}=terrain
+  const {uv,position}=mesh.geometry.attributes
+  // The material samples the original full-resolution plan without a second raster warp.
+  for(let i=0;i<uv.count;i++){
+    const lon=west+uv.getX(i)*(east-west)-c
+    const lat=south+uv.getY(i)*(north-south)-f
+    uv.setXY(i,(e*lon-b*lat)/det/1200,1-(a*lat-d*lon)/det/702)
+  }
+  const renderer=new T.WebGLRenderer({antialias:true,alpha:true})
+  const canvas=renderer.domElement
+  canvas.setAttribute('aria-label','Waterloo terrain. Drag to orbit, right-drag to pan, scroll to zoom.')
+  host.prepend(canvas)
+  const scene=new T.Scene()
+  scene.add(mesh,rim,shadow)
+  mesh.material.uniforms.enhanceInk.value=true
+  terrain.setImage(image,Math.min(16,renderer.capabilities.getMaxAnisotropy()))
+  const camera=new T.OrthographicCamera(-1,1,1,-1,1,width*10)
+  const controls=new OrbitControls(camera,canvas)
+  controls.minPolarAngle=.001
+  controls.maxPolarAngle=1.27
+  controls.minZoom=.55
+  controls.maxZoom=14
+  controls.maxTargetRadius=width
+  const settings={gain:4,shade:true,opacity:1,contours:false}
+  let w,h,pending
+  function redraw(){
+    if(pending)return
+    pending=requestAnimationFrame(()=>{
+      pending=null
+      if(!host.clientWidth||!w||!h)return
+      renderer.render(scene,camera)
+      refresh()
+    })
+  }
+  function resize(){
+    w=host.clientWidth;h=host.clientHeight
+    if(!w||!h)return
+    renderer.setPixelRatio(Math.min(2,devicePixelRatio))
+    renderer.setSize(w,h,false)
+    const unit=Math.max((width+.23*depth)/(w*.96),(.79*depth+.18*width+600)/(h*.94))
+    Object.assign(camera,{left:-w*unit/2,right:w*unit/2,top:h*unit/2,bottom:-h*unit/2})
+    camera.updateProjectionMatrix()
+    redraw()
+  }
+  new ResizeObserver(resize).observe(host)
+  controls.addEventListener('change',redraw)
+  function reset(){
+    controls.target.set(0,(max-min)*settings.gain*.44,0)
+    camera.position.setFromSphericalCoords(width*4,.78,.26).add(controls.target)
+    camera.zoom=1
+    controls.update()
+    resize()
+  }
+  function zoom(k){
+    camera.zoom=T.MathUtils.clamp(camera.zoom*k,controls.minZoom,controls.maxZoom)
+    camera.updateProjectionMatrix()
+    redraw()
+  }
+  trackpad(canvas,{zoom,rotate:deg=>controls.rotateLeft(-deg*Math.PI/180),
+    swipe:(dx,dy)=>{controls.rotateLeft(dx*Math.PI/h);controls.rotateUp(dy*Math.PI/h)}})
+  canvas.ondblclick=()=>zoom(camera.zoom>1?1/camera.zoom:2.5)
+  function set(gain,contours){
+    settings.gain=gain
+    settings.contours=contours
+    terrain.update(settings)
+    redraw()
+  }
+  set(4,false)
+  reset()
+
+  const point=new T.Vector3()
+  function project([x,y]){
+    const u=(a*x+b*y+c-west)/(east-west),v=(north-d*x-e*y-f)/(north-south)
+    // Interpolate on the same pair of triangles as the rendered terrain.
+    const col=T.MathUtils.clamp(u*(nx-1),0,nx-1)
+    const row=T.MathUtils.clamp(v*(ny-1),0,ny-1)
+    const i=Math.min(nx-2,Math.floor(col)),j=Math.min(ny-2,Math.floor(row))
+    const dx=col-i,dy=row-j,k=j*nx+i
+    const height=dx+dy<=1
+      ?position.getY(k)*(1-dx-dy)+position.getY(k+1)*dx+position.getY(k+nx)*dy
+      :position.getY(k+nx+1)*(dx+dy-1)+position.getY(k+1)*(1-dy)+position.getY(k+nx)*(1-dx)
+    point.set((u-.5)*width,(height-min)*settings.gain,(v-.5)*depth).project(camera)
+    return [(point.x+1)*w/2,(1-point.y)*h/2]
+  }
+  return {project,resize,reset,zoom,set}
+}

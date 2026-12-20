@@ -2,7 +2,7 @@ import {createElement,Minus,Plus,Scan,X} from 'lucide'
 import './mapDetail.css'
 
 // A single transform keeps the scan, labels and moving formations registered.
-export function mapDetail(host,scene,ratio){
+export function mapDetail(host,scene,ratio,scanWidth){
   host.classList.add('mapDetail')
   host.tabIndex=0
   host.setAttribute('aria-label','Map detail. Scroll or pinch to zoom, drag to move. Use plus, minus, arrows or Home.')
@@ -13,16 +13,21 @@ export function mapDetail(host,scene,ratio){
   const pointers=new Map()
   let x=0,y=0,z=1,w,h,tap,start,gesture,lastTouch=-Infinity
   function redraw(){
-    w=Math.min(host.clientWidth,host.clientHeight*ratio)
+    w=Math.min(host.clientWidth,host.clientHeight*ratio,scanWidth?scanWidth/window.devicePixelRatio:Infinity)
     h=w/ratio
     const limit=(v,d)=>Math.sign(v)*Math.min(Math.abs(v),Math.max(0,d/2))
     x=limit(x,w*z-host.clientWidth)
     y=limit(y,h*z-host.clientHeight)
-    Object.assign(scene.style,{width:w+'px',height:h+'px',transform:'translate(-50%,-50%) translate('+x+'px,'+y+'px) scale('+z+')'})
+    // Size the actual image at each zoom so WebKit redraws it at that resolution.
+    const dpr=window.devicePixelRatio
+    const px=v=>Math.round(v*dpr)/dpr+'px'
+    Object.assign(scene.style,{width:px(w*z),height:px(h*z),
+      left:px((host.clientWidth-w*z)/2+x),top:px((host.clientHeight-h*z)/2+y)})
+    if(scanWidth)scene.classList.toggle('overviewScan',w*z*dpr<scanWidth*.75)
     host.style.cursor=z>1?'grab':'zoom-in'
   }
   function zoom(factor,ax=0,ay=0){
-    const next=Math.min(12,Math.max(1,z*factor))
+    const next=Math.min(Math.max(12,nativeZoom()),Math.max(1,z*factor))
     x=ax+(x-ax)*next/z
     y=ay+(y-ay)*next/z
     z=next
@@ -32,11 +37,20 @@ export function mapDetail(host,scene,ratio){
     const r=host.getBoundingClientRect()
     return [e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2]
   }
+  const nativeZoom=()=>scanWidth&&w?scanWidth/(w*window.devicePixelRatio):1
   const reset=()=>zoom(1/z)
   for(const [icon,title,action] of [[Plus,'Zoom in',()=>zoom(1.5)],[Minus,'Zoom out',()=>zoom(1/1.5)],[Scan,'Fit map',reset]]){
     const b=document.createElement('button')
     b.title=title;b.setAttribute('aria-label',title)
     b.append(createElement(icon));b.onclick=action;controls.append(b)
+  }
+  if(scanWidth){
+    const button=document.createElement('button')
+    button.textContent='1:1'
+    button.title='Actual pixels'
+    button.setAttribute('aria-label',button.title)
+    button.onclick=()=>zoom(nativeZoom()/z)
+    controls.insertBefore(button,controls.lastElementChild)
   }
   const resize=new ResizeObserver(redraw)
   resize.observe(host)

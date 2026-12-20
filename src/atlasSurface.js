@@ -3,7 +3,7 @@ import {geoNaturalEarth1} from 'd3-geo'
 
 // Match D3's screen coordinates, so the routes remain sharp above either surface.
 function flatMap(){
-  const geometry=new T.PlaneGeometry(1,1,360,180)
+  const geometry=new T.PlaneGeometry(1,1,720,360)
   const project=geoNaturalEarth1().translate([0,0]).scale(1)
   const {uv,position}=geometry.attributes
   for(let i=0;i<position.count;i++){
@@ -22,7 +22,8 @@ export async function createSurface(host){
     texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
     return texture
   }
-  const [relief,chart]=await Promise.all([load('earth-relief.webp'),load('roberts1784.webp')])
+  const [relief,chart,heights]=await Promise.all([load('earth-relief.webp'),load('roberts1784.webp'),load('earth-height.png')])
+  heights.colorSpace=T.NoColorSpace
   const surface=renderer.domElement
   surface.className='atlasSurface'
   surface.setAttribute('aria-hidden','true')
@@ -30,19 +31,29 @@ export async function createSurface(host){
   const scene=new T.Scene()
   const camera=new T.OrthographicCamera(-1,1,1,-1,.1,6)
   camera.position.z=3
-  const uniforms={relief:{value:relief},chart:{value:chart},blend:{value:0},offset:{value:0},roundEarth:{value:false}}
+  const uniforms={heights:{value:heights},gain:{value:0},scale:{value:1},relief:{value:relief},chart:{value:chart},blend:{value:0},offset:{value:0},roundEarth:{value:false}}
   const material=new T.ShaderMaterial({
     uniforms,
     vertexShader:`
+      uniform sampler2D heights;
+      uniform float gain,offset,scale;
+      uniform bool roundEarth;
       varying vec2 coord;
       varying vec3 normalView;
       void main(){
         coord=uv;
         normalView=normalMatrix*normal;
-        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+        // Each stored level is 32 metres. Both meshes use Earth radii as units.
+        float rise=texture2D(heights,uv+vec2(offset,0.)).r*8160.*gain/6371000.;
+        vec4 view=modelViewMatrix*vec4(position,1.);
+        view.xyz+=normalView*rise;
+        // Limit parallax against the independent D3 overlay to one CSS pixel.
+        view.xy-=normalView.xy*max(0.,rise-1./scale);
+        gl_Position=projectionMatrix*view;
       }`,
     fragmentShader:`
-      uniform sampler2D relief,chart;
+      uniform sampler2D relief,chart,heights;
+      uniform float gain;
       uniform float blend,offset;
       uniform bool roundEarth;
       varying vec2 coord;
@@ -63,6 +74,14 @@ export async function createSurface(host){
         base=mix(base,polar,blend*(1.-smoothstep(0.,.065,margin)));
         vec3 color=mix(base,ink,amount);
         color*=1.-amount*(1.-amount)*2.5*max(0.,.83-ink.g);
+        // Central differences on the 0.1 degree height grid. East-west
+        // distances decrease with latitude. Leave the engraved sea untouched.
+        vec2 stepUV=vec2(1./3600.,1./1800.);
+        float east=texture2D(heights,uv+vec2(stepUV.x,0.)).r-texture2D(heights,uv-vec2(stepUV.x,0.)).r;
+        float north=texture2D(heights,uv+vec2(0.,stepUV.y)).r-texture2D(heights,uv-vec2(0.,stepUV.y)).r;
+        vec2 slope=vec2(east/max(.15,sin(uv.y*3.141593)),north)*gain*8160./22240.;
+        float lightSlope=dot(normalize(vec3(-slope,1.)),normalize(vec3(-.72,.63,.58)));
+        color*=clamp(1.+.66*(lightSlope-.518),.72,1.23);
         if(roundEarth){
           vec3 n=normalize(normalView);
           float light=dot(n,normalize(vec3(-.48,.55,.88)));
@@ -74,12 +93,12 @@ export async function createSurface(host){
         gl_FragColor=vec4(color,1.);
       }`
   })
-  const sphere=new T.SphereGeometry(1,256,160)
+  const sphere=new T.SphereGeometry(1,720,360)
   const flat=flatMap()
   const mesh=new T.Mesh(sphere,material)
   scene.add(mesh)
   let width,height,ratio
-  return function paint({w,h,dpr,globe,lon,lat,projection,blend}){
+  return function paint({w,h,dpr,globe,lon,lat,projection,blend,gain,tilt}){
     if(w!==width||h!==height||dpr!==ratio){
       width=w;height=h;ratio=dpr
       renderer.setPixelRatio(dpr)
@@ -91,9 +110,11 @@ export async function createSurface(host){
     camera.updateProjectionMatrix()
     mesh.geometry=globe?sphere:flat
     const rad=Math.PI/180
-    mesh.rotation.set(globe?lat*rad:0,globe?-(90+lon)*rad:0,0,'XYZ')
+    mesh.rotation.set(globe?lat*rad:-tilt,globe?-(90+lon)*rad:0,0,'XYZ')
     uniforms.roundEarth.value=globe
     uniforms.offset.value=globe?0:lon/360
+    uniforms.gain.value=gain
+    uniforms.scale.value=scale
     uniforms.blend.value=blend
     renderer.render(scene,camera)
   }

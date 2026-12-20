@@ -1,5 +1,6 @@
-import {createElement,ArrowLeft,ChevronLeft,ChevronRight,Play,Pause,RotateCcw} from 'lucide'
+import {createElement,ArrowLeft,ChevronLeft,ChevronRight,Play,Pause,RotateCcw,Swords,Plus,Minus,Scan} from 'lucide'
 import {mapDetail} from './mapDetail.js'
+import {demCredit} from './export.js'
 import './waterloo.css'
 
 const phases=[
@@ -56,6 +57,20 @@ const units=[
   [2,'Infantry','Zieten’s I Corps',[[10,1048,158],[11,829,190],[12,783,245],[13,751,413]]]
 ]
 const places=[[390,397,'Hougoumont'],[547,276,'La Haye Sainte'],[768,164,'Papelotte'],[722,582,'Plancenoit'],[553,420,'La Belle Alliance'],[552,110,'Mont-Saint-Jean']]
+// Phase intervals describe sectors of engagement, not individual volleys.
+const clashes=[
+  [1,12.25,382,378,'Hougoumont'],[2,2.7,384,333,'North gate'],
+  [3.8,5.5,643,219,'Allied left'],[4.6,6.2,681,294,'Cavalry counterattack'],
+  [6.85,9.7,452,245,'Cavalry against squares'],[8,9.3,794,459,'Eastern flank'],
+  [9,12.95,725,547,'Plancenoit'],[9.2,10.4,522,249,'La Haye Sainte'],
+  [11,12.4,762,217,'Papelotte'],[11.2,12.25,467,223,'Guard repulsed']
+]
+const barrages=[
+  [1,2.8,'Grand Battery',[394,360]],[3,4.2,'Grand Battery',[602,192]],
+  [3.6,5,'Allied ridge batteries',[644,303]],[6.4,9.6,'Allied ridge batteries',[486,327]],
+  [7.6,9.5,'Prussian batteries',[763,430]],[9.5,12.6,'Prussian batteries',[714,510]],
+  [10,11.9,'Grand Battery',[525,177]],[11,12.2,'Allied ridge batteries',[484,290]]
+].map(([from,to,name,target])=>[from,to,units.find(u=>u[2]===name),target])
 function position(path,t){
   const next=path.findIndex(([phase])=>phase>t)
   if(next===0)return null
@@ -71,17 +86,43 @@ export function createBattle(){
   el.setAttribute('aria-label','Battle of Waterloo')
   const icon=i=>createElement(i).outerHTML
   el.innerHTML=`
+    <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+      <filter id="plateInk" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+        <feConvolveMatrix order="3" kernelMatrix="0 -0.5 0 -0.5 3 -0.5 0 -0.5 0" preserveAlpha="true"/>
+        <feComponentTransfer>
+          <feFuncR type="gamma" amplitude="1.02" exponent="1.85" offset="0"/>
+          <feFuncG type="gamma" amplitude="1.02" exponent="1.85" offset="0"/>
+          <feFuncB type="gamma" amplitude="1.02" exponent="1.65" offset="0"/>
+        </feComponentTransfer>
+      </filter>
+    </svg>
     <div class="battleTop"><button aria-label="Back to terrain" id="backBattle">${icon(ArrowLeft)}</button>
       <h1>Waterloo</h1><span>18 June 1815</span><div class="spacer"></div>
+      <button id="battleMode" aria-pressed="false">3D terrain</button>
       <button id="plateOnly" aria-pressed="false">Original map</button></div>
     <div class="field"><div class="battleInfo" hidden></div></div>
+    <div class="field reliefField" hidden>
+      <div class="reliefTools">
+        <label>Relief <select id="battleGain"><option>1</option><option selected>4</option><option>8</option><option>12</option><option>16</option></select>×</label>
+        <label><input id="battleContours" type="checkbox">Contours</label>
+      </div>
+      <div class="detailControls">
+        <button aria-label="Zoom in">${icon(Plus)}</button>
+        <button aria-label="Zoom out">${icon(Minus)}</button>
+        <button aria-label="Reset terrain">${icon(Scan)}</button>
+      </div>
+    </div>
     <div class="battlePanel">
       <div class="battleKicker">Battle phases · approximate times</div>
       <div class="phaseList">${phases.map(([time,name],i)=>`<button data-phase="${i}"><time>${time}</time>${name}</button>`).join('')}</div>
       <div class="battleKey">${armies.map((name,i)=>`<span><i style="background:${colours[i]}"></i>${name}</span>`).join('')}</div>
       <div class="battleKey">${Object.entries(symbols).map(([name,s])=>`<span><svg viewBox="-21 -14 42 28" aria-hidden="true">${s}</svg>${name}</span>`).join('')}</div>
+      <div class="battleKey actionKey"><label><input type="checkbox" id="showActions" checked>Action</label><span>${icon(Swords)} Fighting</span><span><b>➝</b> Gunfire</span></div>
       <details><summary>Sources and interpretation</summary>
       <p>Selected formations, schematic movements and compressed time. Dashed trails show recent movement. Symbols do not show troop strength. The printed positions on the <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Plan_of_the_Battle_Field_of_Waterloo.jpg">1908 plan</a> remain fixed. Select Original map to inspect them.</p>
+      <p>Crossed swords show areas of fighting. Dashed gold lines indicate approximate directions of artillery fire. These are interpretive cues, not recorded shots.</p>
+      <p>3D uses modern <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a> elevations, including later changes to the battlefield. Five landmarks give an approximate fit (39 m RMS). Drag to orbit, right-drag to pan, scroll to zoom, Shift + scroll to rotate.</p>
+      <p>DEM ${demCredit}</p>
       <p>Symbols adapted from <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:PLAN_DU_CHAMP_DE_BATAILLE_DE_WATERLOO_(W.B._CRAAN,_1816).jpg">Craan’s 1816 key</a>, with a diagonal for cavalry and a hollow square for defensive formations. Army colours follow the 1908 plate.</p>
       <p>Timing varies between accounts. See <a target="_blank" rel="noopener" href="https://library.brown.edu/cds/askb/waterloo/battle.html">Brown University</a> and the <a target="_blank" rel="noopener" href="https://www.nam.ac.uk/explore/battle-waterloo">National Army Museum</a>.</p></details>
     </div>
@@ -94,18 +135,50 @@ export function createBattle(){
   document.body.append(el)
   const get=s=>el.querySelector(s)
   const field=get('.field'),scene=document.createElement('div')
-  scene.innerHTML=`<img alt="Plan of the battle field of Waterloo, 1908" src="./waterloo.webp" draggable="false">
-    <svg viewBox="0 0 1200 702" class="formations">
+  scene.innerHTML=`<img alt="Plan of the battle field of Waterloo, 1908" src="./waterloo.jpg" draggable="false">
+    <svg viewBox="0 0 1200 702" preserveAspectRatio="none" class="formations">
       <g class="marches">${units.map(([army])=>`<path stroke="${colours[army]}"/>`).join('')}</g>
+      <g class="combat">
+        ${barrages.map(([, ,unit])=>`<g class="fire"><title>${unit[2]} · artillery fire</title><path/><path/><circle r="5"/></g>`).join('')}
+        ${clashes.map(([,,, ,name])=>`<g class="clash"><title>Fighting · ${name}</title><circle r="14"/><circle r="11"/><g transform="translate(-8 -8)">${icon(Swords)}</g></g>`).join('')}
+      </g>
       ${places.map(([x,y,name])=>`<text x="${x}" y="${y}">${name}</text>`).join('')}
       ${units.map(([army,type,name])=>`<g role="button" tabindex="0" aria-label="${name}" color="${colours[army]}"><rect x="-22" y="-16" width="44" height="32" fill="transparent" stroke="none"/><g>${symbols[type]}</g></g>`).join('')}
     </svg>`
-  mapDetail(field,scene,1200/702)
+  mapDetail(field,scene,5172/3024,5172)
   const layer=get('.formations'),info=get('.battleInfo')
+  const relief=get('.reliefField'),mode=get('#battleMode')
+  const labels=layer.querySelectorAll('text')
+  const fights=layer.querySelectorAll('.clash'),fire=layer.querySelectorAll('.fire')
+  let terrain
+  const screen=p=>relief.hidden?p:terrain.project(p)
+  function action(){
+    clashes.forEach(([from,to,x,y],i)=>{
+      const g=fights[i]
+      g.style.display=t>=from&&t<to?'':'none'
+      if(g.style.display)return
+      g.setAttribute('transform','translate('+screen([x,y]).join(' ')+')')
+      g.children[1].setAttribute('r',14+3*Math.sin(t*22))
+    })
+    barrages.forEach(([from,to,unit,target],i)=>{
+      const g=fire[i]
+      g.style.display=t>=from&&t<to?'':'none'
+      if(g.style.display)return
+      const start=screen(position(unit[3],t)),end=screen(target)
+      const path='M'+start.join(' ')+'L'+end.join(' ')
+      const [,outline,line,shot]=g.children
+      outline.setAttribute('d',path)
+      line.setAttribute('d',path)
+      const k=(t*4)%1
+      shot.setAttribute('cx',start[0]+(end[0]-start[0])*k)
+      shot.setAttribute('cy',start[1]+(end[1]-start[1])*k)
+    })
+  }
+  get('#showActions').onchange=e=>{get('.combat').style.display=e.target.checked?'':'none'}
   const trails=layer.querySelectorAll('.marches path')
   const nodes=[...layer.querySelectorAll('[role=button]')]
   const list=[...el.querySelectorAll('[data-phase]')]
-  const play=get('#playBattle'),range=get('input'),speed=get('select'),end=phases.length-1
+  const play=get('#playBattle'),range=get('.transport input'),speed=get('.transport select'),end=phases.length-1
   let t=0,phase=-1,frame=0,last,selected=-1
   function select(i){
     selected=i
@@ -122,7 +195,7 @@ export function createBattle(){
     node.onfocus=()=>select(i)
     node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i)}}
   })
-  field.addEventListener('pointerdown',e=>{if(!e.target.closest('[role=button]'))select(-1)})
+  el.addEventListener('pointerdown',e=>{if(!e.target.closest('[role=button]'))select(-1)})
   function transport(){
     play.innerHTML=icon(frame?Pause:t===end?RotateCcw:Play)
     play.setAttribute('aria-label',frame?'Pause':t===end?'Replay':'Play')
@@ -149,17 +222,18 @@ export function createBattle(){
       get('#nextPhase').disabled=t===end
       transport()
     }
+    action()
     nodes.forEach((node,i)=>{
       const route=units[i][3]
       const pos=position(route,t)
       const prev=position(route,Math.max(0,t-.35))
       const trail=trails[i]
       if(prev&&pos&&Math.hypot(pos[0]-prev[0],pos[1]-prev[1])>20){
-        trail.setAttribute('d','M'+prev.join(' ')+'L'+pos.join(' '))
+        trail.setAttribute('d','M'+screen(prev).join(' ')+'L'+screen(pos).join(' '))
       }else trail.removeAttribute('d')
       node.style.display=pos?'':'none'
       if(!pos){if(i===selected)select(-1);return}
-      node.setAttribute('transform','translate('+pos.join(' ')+')')
+      node.setAttribute('transform','translate('+screen(pos).join(' ')+')')
       const type=units[i][4]&&t>=7&&t<11?'Square':units[i][1]
       if(node.dataset.type!==type){
         node.dataset.type=type
@@ -167,6 +241,53 @@ export function createBattle(){
         if(i===selected)select(i)
       }
     })
+  }
+  function refresh(){
+    if(!relief.hidden)layer.setAttribute('viewBox','0 0 '+relief.clientWidth+' '+relief.clientHeight)
+    else layer.setAttribute('viewBox','0 0 1200 702')
+    labels.forEach((label,i)=>{
+      const [x,y]=screen(places[i])
+      label.setAttribute('x',x)
+      label.setAttribute('y',y+(relief.hidden?0:[18,15,-14,18,18,-16][i]))
+    })
+    draw(t)
+  }
+  mode.onclick=async()=>{
+    mode.disabled=true
+    const active=relief.hidden
+    try{
+      if(!terrain){
+        mode.textContent='Loading…'
+        const {battleTerrain}=await import('./battleTerrain.js')
+        terrain=await battleTerrain(relief,get('.field img'),refresh)
+      }
+      field.hidden=active
+      relief.hidden=!active
+      mode.setAttribute('aria-pressed',active)
+      select(-1)
+      if(active){
+        relief.append(info,layer)
+        terrain.resize()
+      }else{
+        field.append(info)
+        scene.append(layer)
+        refresh()
+      }
+    }catch(error){
+      console.error(error)
+      info.hidden=false
+      info.textContent='Unable to load 3D terrain. The 2D plan remains available.'
+    }finally{
+      mode.disabled=false
+      mode.textContent=relief.hidden?'3D terrain':'2D map'
+    }
+  }
+  const [plus,minus,reset]=relief.querySelectorAll('button')
+  plus.onclick=()=>terrain.zoom(1.4)
+  minus.onclick=()=>terrain.zoom(1/1.4)
+  reset.onclick=()=>terrain.reset()
+  get('#battleGain').onchange=get('#battleContours').onchange=()=>{
+    terrain.set(+get('#battleGain').value,get('#battleContours').checked)
   }
   function pause(){cancelAnimationFrame(frame);frame=0;transport()}
   function tick(now){
@@ -199,7 +320,7 @@ export function createBattle(){
   get('#backBattle').onclick=()=>el.close()
   el.onclose=()=>{
     pause()
-    if(location.hash==='#waterloo')history.replaceState(null,'',location.pathname+location.search)
+    if(location.hash.startsWith('#waterloo'))history.replaceState(null,'',location.pathname+location.search)
   }
   draw(0)
   return el

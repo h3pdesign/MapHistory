@@ -96,7 +96,7 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
 
     func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
         let mime = ["html":"text/html","css":"text/css","js":"text/javascript","woff2":"font/woff2",
-                    "json":"application/json","geojson":"application/geo+json","jpg":"image/jpeg","webp":"image/webp","svg":"image/svg+xml",
+                    "json":"application/json","geojson":"application/geo+json","jpg":"image/jpeg","png":"image/png","webp":"image/webp","svg":"image/svg+xml",
                     "tif":"image/tiff","gpkg":"application/geopackage+sqlite3"]
         guard let url = task.request.url, url.host == "app",
               let type = mime[url.pathExtension],

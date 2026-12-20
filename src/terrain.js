@@ -42,7 +42,7 @@ varying float height;
 uniform sampler2D chart, modern;
 uniform float blend;
 uniform float opacity, low, high, interval;
-uniform bool shade, contours, coastal;
+uniform bool shade, contours, coastal, enhanceInk;
 void main(){
   float t = clamp((height-low)/max(1.,high-low),0.,1.);
   vec3 land = mix(vec3(.39,.55,.37),vec3(.77,.78,.50),smoothstep(.06,.68,t));
@@ -50,6 +50,13 @@ void main(){
   float water = coastal ? 1.-smoothstep(.05,1.3,height) : 0.;
   vec3 base = mix(land,vec3(.24,.56,.67),water);
   vec4 ink = texture2D(chart,tex);
+  if(enhanceInk){
+    // Sample one screen pixel to each side so fine ink survives minification.
+    vec2 dx=dFdx(tex), dy=dFdy(tex);
+    vec3 avg=.25*(texture2D(chart,tex+dx).rgb+texture2D(chart,tex-dx).rgb+
+                  texture2D(chart,tex+dy).rgb+texture2D(chart,tex-dy).rgb);
+    ink.rgb=pow(clamp(ink.rgb+(ink.rgb-avg)*1.6,0.,1.),vec3(1.8,1.8,1.6));
+  }
   float amount = ink.a*opacity;
   // Preserve dark lettering as the terrain colours show through pale paper.
   vec3 color = mix(base,ink.rgb,amount);
@@ -128,7 +135,7 @@ export function makeTerrain(d) {
     gain:{value:1}, low:{value:min}, high:{value:max}, opacity:{value:0},
     modern:{value:null}, blend:{value:0}, chart:{value:null}, contours:{value:false}, shade:{value:true},
     interval:{value:10**Math.round(Math.log10(Math.max(1,(max-min)/12)))},
-    coastal:{value:!!d.coastal}
+    coastal:{value:!!d.coastal},enhanceInk:{value:false}
   }
   const mesh = new T.Mesh(grid,new T.ShaderMaterial({uniforms,vertexShader:vertex,fragmentShader:fragment}))
   const rim = sides(d,points)
