@@ -111,9 +111,7 @@ if(native){
 const regions=[
   {id:'aarhus', name:'Aarhus Region', gain:12, maps:[
     {id:'aarhus',name:'Aarhus County',year:'c. 1900'},
-    {id:'aarhus62',name:'Århus · Army Map Service',year:'1962'},
-    {id:'aarhus1821',name:'Egnen om Aarhuus',year:'1821',partial:true},
-    {id:'aarhus1823',name:'Aarhus og Omegn',year:'1823',partial:true}
+    {id:'aarhus62',name:'Århus · Army Map Service',year:'1962'}
   ]},
   {id:'city',name:'Aarhus City Centre',gain:3, maps:[
     {id:'town',name:'Aarhus City Plan',year:'1873'},
@@ -257,13 +255,18 @@ function changeRegion(action) {
 $('region').onclick=()=>{
   modal('Region')
   regions.forEach(r=>choice(r.id===d?.id?Check:Mountain,r.name,(r.id==='rugen'?'Germany':'Denmark')+' · '+r.maps.map(m=>m.year).join(', '),()=>r.id===d?.id?view.reset():changeRegion(()=>preset(r))))
-  choice(Globe,'Georg Forster','Weltkarte und Globus · 1765–1794',openAtlas)
+  choice(Globe,'Georg Forster & James Cook','Weltkarte und Globus · 1765–1794',openAtlas)
   choice(Plus,'Import region','Open a local elevation GeoTIFF',()=>file('dem'))
 }
 $('mapSelect').onclick=()=>{
   if(!d)return
   modal('Historic map')
   for(const m of d.maps) choice((m.id?m.id===map?.id:m===map)?Check:Map,m.name,(m.year||'Imported overlay')+(m.partial?' · Partial coverage':'')+(m.id==='city1670'?' · Approximate illustration':''),async()=>showMap(m.id?await presetMap(m,d.bounds):m))
+  if(d.id==='aarhus')choice(Globe,'Find regional sheets','Danish survey maps · External archives',()=>modal('Regional surveys of Aarhus',`
+    <p><a href="https://historiskekort.dataforsyningen.dk/kort?geometri=POINT(10.179%2056.1515)" target="_blank" rel="noopener">Search Historiske Kort around Aarhus ↗</a></p>
+    <p><b><a href="https://datafordeler.dk/dataoversigt/historiske-kort-og-data/lave-maalebordsblade-wms/" target="_blank" rel="noopener">Lave målebordsblade</a> · 1:20,000</b><br>1901–1971. Look for streams, field boundaries and roads before urban expansion.</p>
+    <p><b><a href="https://datafordeler.dk/dataoversigt/historiske-kort-og-data/danmarks-topografiske-kortvaerk-historisk-wms/" target="_blank" rel="noopener">4 cm maps</a> · 1:25,000</b><br>1953–1976 and 1980–2001. Compare suburban growth and changes around the harbour.</p>
+    <p>These are series dates. Local editions vary. To use a downloaded scan, crop the margins and choose Import historic map. Enter the sheet bounds to align it with the terrain.</p>`))
   if(map?.file) choice(Settings2,'Adjust alignment','Edit the bounds or rotation of the current scan',()=>align(map.file,map))
   choice(Plus,'Import historic map','Fit a scan or enter its geographic bounds',()=>file('map'))
 }
@@ -358,11 +361,11 @@ $('sources').onclick=$('demInfo').onclick=()=>{
   <p><b>Modern map</b><br>Bundled regions use <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a>, © OpenMapTiles and © OpenStreetMap contributors. Imported terrain uses © OpenStreetMap contributors, © Natural Earth Data, © GEBCO Bathymetric Compilation Group 2019, © <a href="https://terrestris.de/produkte/free-osm-wms/" target="_blank">terrestris</a>. Bundled images are snapshots.</p>
   <p><b>Historic sheets</b><br><a href="https://commons.wikimedia.org/wiki/File:Aarhus_Amt.jpg" target="_blank">Frems Amtskort over Danmark</a>, c. 1900, public domain. County alignment uses 15 landmarks with about 122 m RMS error.</p>
   <p>Public domain · P.H. Resen’s <a href="https://commons.wikimedia.org/wiki/File:Aarhus,_1670.jpg" target="_blank">1670 illustration</a> and the <a href="https://commons.wikimedia.org/wiki/File:Aarhus,_1796.jpg" target="_blank">1796 plan</a>. City sheets use two church landmarks. All alignments are approximate.</p>
-  <p>Klimadatastyrelsen · Generalkvartermesterstaben <a href="https://commons.wikimedia.org/wiki/File:Århus_(1821-1846).jpg" target="_blank">1821, C. Hielte</a> and <a href="https://commons.wikimedia.org/wiki/File:Århus_(1823-1848).jpg" target="_blank">1823</a>, Trap <a href="https://commons.wikimedia.org/wiki/File:Århus_Bygrunde_(1858-1870).jpg" target="_blank">1858, A. Hecht</a>. Cropped and georeferenced under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p>
+  <p>Klimadatastyrelsen · Trap <a href="https://commons.wikimedia.org/wiki/File:Århus_Bygrunde_(1858-1870).jpg" target="_blank">1858, A. Hecht</a>. Cropped and georeferenced under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p>
   <p><a href="https://commons.wikimedia.org/wiki/File:Århus_1873.JPG" target="_blank">Århus 1873</a>, scan by Sten Porse, cropped and georeferenced under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">CC BY-SA 3.0</a>.</p>
   <p>Bryrup uses <a href="https://commons.wikimedia.org/wiki/File:Skanderborg_Amt.jpg" target="_blank">Skanderborg Amt</a>. Additional Danish sheets from the <a href="https://maps.lib.utexas.edu/maps/ams/northern_europe/" target="_blank">US Army Map Service</a> were printed in 1958 and 1962. Rügen uses the 1829 Hagenow and c. 1900 Müller sheets. Inset drawings over water are separate maps.</p>`)
 }
-$('help').onclick=()=>modal('Viewer guide',`<p><b>Explore</b><br>Drag to orbit, right-drag to pan and scroll to zoom. On touchscreens, pinch or drag with two fingers. The compass faces north when clicked. Use 2D for a flat overhead view.</p>
+$('help').onclick=()=>modal('Viewer guide',`<p><b>Explore</b><br>Drag to orbit, right-drag to pan or use the mouse wheel to zoom. On a trackpad, swipe with two fingers to orbit, hold Shift or choose Pan to move, and pinch to zoom. In Safari you can also twist to rotate. On touchscreens, pinch or drag with two fingers. The compass faces north when clicked. Use 2D for a flat overhead view.</p>
 <p><b>Compare maps</b><br>Choose a region, then click the historic map thumbnail in Layers to change the year. Areas outside a partial sheet show the terrain. Use 1× for natural elevation.</p>
 <p><b>Archaeology</b><br>Turn on the layer and use Site legend on the map to select categories. Choose None first to isolate a category. Click Archaeology in Layers to search and filter by period.</p>
 <p><b>Compare with today</b><br>Switch on Modern map and adjust its opacity. Open Archaeology to search, filter and download the database. Numbered circles group sites near each other on screen. Select a record to centre it.</p>

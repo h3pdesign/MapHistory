@@ -7,8 +7,6 @@ const surveyCredit='Klimadatastyrelsen, cropped and georeferenced. CC BY 4.0 htt
 const aarhusCredits={
   city1670:'P.H. Resen, Atlas Danicus, 1670. Public domain. Approximate illustration. https://commons.wikimedia.org/wiki/File:Aarhus,_1670.jpg',
   city1796:'Aarhus 1796, reproduced in Aarhus Byens udvikling og historie (1905). Public domain. https://commons.wikimedia.org/wiki/File:Aarhus,_1796.jpg',
-  aarhus1821:'Aarhus 1821, C. Hielte, Generalkvartermesterstaben, '+surveyCredit+'%C3%85rhus_(1821-1846).jpg',
-  aarhus1823:'Aarhus 1823, Generalkvartermesterstaben, '+surveyCredit+'%C3%85rhus_(1823-1848).jpg',
   city1858:'Aarhus 1858, A. Hecht, Trap, '+surveyCredit+'%C3%85rhus_Bygrunde_(1858-1870).jpg'
 }
 const xml = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')

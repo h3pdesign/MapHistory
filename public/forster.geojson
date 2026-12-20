@@ -2809,6 +2809,2270 @@
      48.86
     ]
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.14,
+     50.37
+    ]
+   },
+   "properties": {
+    "id": "cook-1-001",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 1,
+    "name": "Plymouth",
+    "date": "1768-08",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "description": "Die Endeavour verlässt England. Auf Tahiti soll James Cook den Durchgang der Venus vor der Sonne beobachten. Die Naturforscher Joseph Banks und Daniel Solander reisen mit."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -16.91,
+     32.65
+    ]
+   },
+   "properties": {
+    "id": "cook-1-002",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 2,
+    "name": "Funchal · Madeira",
+    "date": "1768-09-12",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Auf Madeira ergänzt die Besatzung die Vorräte. Banks und Solander nutzen den Aufenthalt, um Pflanzen der Insel zu sammeln."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -43.16,
+     -22.91
+    ]
+   },
+   "properties": {
+    "id": "cook-1-003",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 3,
+    "name": "Rio de Janeiro",
+    "date": "1768-11-13",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "In der Guanabara-Bucht wird das Schiff instand gesetzt. Der portugiesische Vizekönig schränkt den Landgang der Reisenden ein."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -65.25,
+     -54.8
+    ]
+   },
+   "properties": {
+    "id": "cook-1-004",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 4,
+    "name": "Bahía Buen Suceso · Feuerland",
+    "date": "1769-01-15",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "In der Le-Maire-Straße geht Cook mit Banks und Solander an Land. Sie treffen auf Bewohner Feuerlands, bevor das Schiff Kap Hoorn umrundet."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -149.5,
+     -17.5
+    ]
+   },
+   "properties": {
+    "id": "cook-1-005",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 5,
+    "name": "Tahiti · Matavai",
+    "date": "1769-04-13",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Am Ufer der Bucht errichtet die Mannschaft das befestigte Observatorium Fort Venus. Hier warten Cook und der Astronom Charles Green auf den Venustransit."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -149.5,
+     -17.5
+    ]
+   },
+   "properties": {
+    "id": "cook-1-006",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 6,
+    "name": "Tahiti · Venustransit",
+    "date": "1769-06-03",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Cook und Green messen, wann die Venus vor die Sonnenscheibe tritt und sie wieder verlässt. Ihre Messungen sollen helfen, die Entfernung zwischen Erde und Sonne zu bestimmen."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -151.03,
+     -16.73
+    ]
+   },
+   "properties": {
+    "id": "cook-1-007",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 7,
+    "name": "Huahine · Fare",
+    "date": "1769-07-17",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Der polynesische Navigator und Priester Tupaia ist auf Tahiti an Bord gekommen. Auf Huahine vermittelt er zwischen den Reisenden und den Inselbewohnern."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -151.38,
+     -16.83
+    ]
+   },
+   "properties": {
+    "id": "cook-1-008",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 8,
+    "name": "Raiatea · Opoa",
+    "date": "1769-07-20",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Die Endeavour ankert vor Opoa auf Raiatea, Tupaias Heimatinsel. Von den Gesellschaftsinseln führt die Reise weiter auf der Suche nach einem südlichen Kontinent."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     178.03,
+     -38.69
+    ]
+   },
+   "properties": {
+    "id": "cook-1-009",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 9,
+    "name": "Tūranganui-a-Kiwa · Gisborne",
+    "date": "1769-10",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "description": "An der Ostküste von Aotearoa kommt es zu gewaltsamen Begegnungen. Mitglieder der Expedition erschießen mehrere Māori. Tupaia kann sich mit den Māori verständigen."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     175.8,
+     -36.84
+    ]
+   },
+   "properties": {
+    "id": "cook-1-010",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 10,
+    "name": "Mercury Bay",
+    "date": "1769-11-09",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Cook und Green beobachten den Merkur vor der Sonne. Der englische Name der Bucht erinnert an diese Messung."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.24,
+     -41.09
+    ]
+   },
+   "properties": {
+    "id": "cook-1-011",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 11,
+    "name": "Ship Cove · Neuseeland",
+    "date": "1770-01",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "description": "Die Mannschaft reinigt den Rumpf der Endeavour. Von einer Anhöhe aus sieht Cook die Meeresstraße zwischen den beiden Hauptinseln."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     149.98,
+     -38.1
+    ]
+   },
+   "properties": {
+    "id": "cook-1-012",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 12,
+    "name": "Point Hicks",
+    "date": "1770-04-19",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Nach der Überquerung der Tasmansee sichtet die Wache die australische Küste. Cook benennt eine Landspitze nach Leutnant Zachary Hicks."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     151.22,
+     -34
+    ]
+   },
+   "properties": {
+    "id": "cook-1-013",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 13,
+    "name": "Kamay · Botany Bay",
+    "date": "1770-04-29",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Als Gweagal der Landung entgegentreten, gibt Cook Schüsse ab. Banks und Solander sammeln in den folgenden Tagen zahlreiche Pflanzen in der Bucht."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.59,
+     -15.78
+    ]
+   },
+   "properties": {
+    "id": "cook-1-014",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 14,
+    "name": "Endeavour Reef",
+    "date": "1770-06-11",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Die Endeavour läuft nachts auf ein Korallenriff. Um den Tiefgang zu verringern, wirft die Besatzung unter anderem Kanonen über Bord."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.25,
+     -15.46
+    ]
+   },
+   "properties": {
+    "id": "cook-1-015",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 15,
+    "name": "Endeavour River",
+    "date": "1770-06",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "description": "An der Flussmündung beim heutigen Cooktown wird das beschädigte Schiff auf die Seite gelegt. Die Reparaturen dauern mehrere Wochen."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.39,
+     -10.73
+    ]
+   },
+   "properties": {
+    "id": "cook-1-016",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 16,
+    "name": "Possession Island",
+    "date": "1770-08-22",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Cook erhebt für die britische Krone Anspruch auf die Ostküste Australiens. Die Expedition durchquert anschließend die Torresstraße."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.9,
+     -10.5
+    ]
+   },
+   "properties": {
+    "id": "cook-1-017",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 17,
+    "name": "Sawu",
+    "date": "1770-09-18",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Auf der Insel südlich von Flores beschafft die Besatzung frische Lebensmittel für die Fahrt nach Java."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.8,
+     -6.1
+    ]
+   },
+   "properties": {
+    "id": "cook-1-018",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 18,
+    "name": "Batavia · Jakarta",
+    "date": "1770-10-11",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "In Batavia wird der Rumpf gründlich repariert. Malaria und Ruhr fordern viele Opfer. Auch Tupaia stirbt hier."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.42,
+     -33.92
+    ]
+   },
+   "properties": {
+    "id": "cook-1-019",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 19,
+    "name": "Kapstadt · Tafelbucht",
+    "date": "1771-03-14",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Nach den vielen Todesfällen auf der Fahrt über den Indischen Ozean kann sich die Besatzung am Kap erholen. Die Endeavour bleibt einen Monat."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.72,
+     -15.95
+    ]
+   },
+   "properties": {
+    "id": "cook-1-020",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 20,
+    "name": "St. Helena",
+    "date": "1771-05-01",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Die Endeavour ankert vor Jamestown. Banks erkundet das Inselinnere, während die Besatzung Vorräte für den letzten Abschnitt nach England übernimmt."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.41,
+     51.22
+    ]
+   },
+   "properties": {
+    "id": "cook-1-021",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "sequence": 21,
+    "name": "Deal · The Downs",
+    "date": "1771-07-13",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Fast drei Jahre nach der Abfahrt ankert die Endeavour vor der Küste Kents. Cook geht in Deal an Land."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -4.14,
+       50.37
+      ],
+      [
+       -6,
+       48
+      ],
+      [
+       -11,
+       43
+      ],
+      [
+       -16.91,
+       32.65
+      ],
+      [
+       -24,
+       16
+      ],
+      [
+       -26,
+       0
+      ],
+      [
+       -36,
+       -17
+      ],
+      [
+       -42,
+       -23.3
+      ],
+      [
+       -43.16,
+       -22.91
+      ],
+      [
+       -45,
+       -30
+      ],
+      [
+       -58,
+       -48
+      ],
+      [
+       -64.8,
+       -54.7
+      ],
+      [
+       -65.25,
+       -54.8
+      ],
+      [
+       -65,
+       -56.5
+      ],
+      [
+       -73,
+       -60.16
+      ],
+      [
+       -101,
+       -51
+      ],
+      [
+       -125,
+       -37
+      ],
+      [
+       -138.8,
+       -18.8
+      ],
+      [
+       -149.5,
+       -17.5
+      ],
+      [
+       -149.5,
+       -17.5
+      ],
+      [
+       -151.03,
+       -16.73
+      ],
+      [
+       -151.38,
+       -16.83
+      ],
+      [
+       -153,
+       -17
+      ],
+      [
+       -157,
+       -34
+      ],
+      [
+       -170,
+       -40
+      ],
+      [
+       -180,
+       -38.81818
+      ]
+     ],
+     [
+      [
+       180,
+       -38.81818
+      ],
+      [
+       179,
+       -38.7
+      ],
+      [
+       178.03,
+       -38.69
+      ],
+      [
+       178.55,
+       -38.72
+      ],
+      [
+       178.5,
+       -38.1
+      ],
+      [
+       178.7,
+       -37.4
+      ],
+      [
+       177.4,
+       -37.2
+      ],
+      [
+       175.8,
+       -36.84
+      ],
+      [
+       175.5,
+       -35.4
+      ],
+      [
+       172.7,
+       -34.2
+      ],
+      [
+       171.9,
+       -34.6
+      ],
+      [
+       174,
+       -38.5
+      ],
+      [
+       173.5,
+       -39.4
+      ],
+      [
+       174.6,
+       -40.6
+      ],
+      [
+       174.24,
+       -41.09
+      ],
+      [
+       174.6,
+       -41.3
+      ],
+      [
+       174.9,
+       -41.8
+      ],
+      [
+       175.5,
+       -42
+      ],
+      [
+       173.6,
+       -44
+      ],
+      [
+       170.8,
+       -46.5
+      ],
+      [
+       168,
+       -47.6
+      ],
+      [
+       166,
+       -46.4
+      ],
+      [
+       166.7,
+       -44.3
+      ],
+      [
+       170.5,
+       -41.8
+      ],
+      [
+       172.4,
+       -40.4
+      ],
+      [
+       174,
+       -40.5
+      ],
+      [
+       170,
+       -39.8
+      ],
+      [
+       158,
+       -39
+      ],
+      [
+       149.98,
+       -38.1
+      ],
+      [
+       150.7,
+       -36
+      ],
+      [
+       151.22,
+       -34
+      ],
+      [
+       152.8,
+       -32.8
+      ],
+      [
+       153.9,
+       -30.1
+      ],
+      [
+       153.9,
+       -28
+      ],
+      [
+       153.5,
+       -24
+      ],
+      [
+       150.4,
+       -21.6
+      ],
+      [
+       147,
+       -18.8
+      ],
+      [
+       145.59,
+       -15.78
+      ],
+      [
+       145.25,
+       -15.46
+      ],
+      [
+       145.6,
+       -15.1
+      ],
+      [
+       145,
+       -14.5
+      ],
+      [
+       144.5,
+       -14
+      ],
+      [
+       144.1,
+       -13.7
+      ],
+      [
+       143.4,
+       -11.7
+      ],
+      [
+       142.6,
+       -10.55
+      ],
+      [
+       142.39,
+       -10.73
+      ],
+      [
+       139,
+       -9.6
+      ],
+      [
+       137,
+       -9.4
+      ],
+      [
+       136,
+       -8.5
+      ],
+      [
+       135,
+       -6.8
+      ],
+      [
+       134.6,
+       -7.2
+      ],
+      [
+       132,
+       -8.6
+      ],
+      [
+       130,
+       -9
+      ],
+      [
+       124,
+       -11.2
+      ],
+      [
+       121.9,
+       -10.5
+      ],
+      [
+       114,
+       -11
+      ],
+      [
+       105,
+       -7.4
+      ],
+      [
+       105.47,
+       -6.35
+      ],
+      [
+       106,
+       -5.7
+      ],
+      [
+       106.7,
+       -5.85
+      ],
+      [
+       106.8,
+       -6.1
+      ],
+      [
+       106.65,
+       -5.84
+      ],
+      [
+       105.9,
+       -5.67
+      ],
+      [
+       105.47,
+       -6.35
+      ],
+      [
+       105.2,
+       -6.65
+      ],
+      [
+       100,
+       -11
+      ],
+      [
+       85,
+       -23
+      ],
+      [
+       52,
+       -35
+      ],
+      [
+       32,
+       -36
+      ],
+      [
+       19,
+       -35.5
+      ],
+      [
+       18,
+       -34.5
+      ],
+      [
+       18.42,
+       -33.92
+      ],
+      [
+       -5.72,
+       -15.95
+      ],
+      [
+       -21,
+       1
+      ],
+      [
+       -28,
+       23
+      ],
+      [
+       -22,
+       39
+      ],
+      [
+       -8,
+       49
+      ],
+      [
+       -4,
+       49.8
+      ],
+      [
+       0.8,
+       50.8
+      ],
+      [
+       1.5,
+       51.1
+      ],
+      [
+       1.41,
+       51.22
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "cook-1-route",
+    "journey_id": "endeavour",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage",
+    "reference": "Captain Cook Society · 1. Reise",
+    "name": "1. Reise · Endeavour",
+    "accuracy": "schematic"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.14,
+     50.37
+    ]
+   },
+   "properties": {
+    "id": "cook-3-001",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 1,
+    "name": "Plymouth",
+    "date": "1776-07-12",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Cook sticht erneut mit der Resolution in See. Die Suche nach einer Nordwestpassage soll diesmal vom Pazifik aus beginnen. Charles Clerke folgt mit der Discovery."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -16.24,
+     28.47
+    ]
+   },
+   "properties": {
+    "id": "cook-3-002",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 2,
+    "name": "Santa Cruz · Teneriffa",
+    "date": "1776-08-01",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Die Resolution nimmt auf Teneriffa Vorräte an Bord, bevor sie den Atlantik nach Süden durchquert."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.42,
+     -33.92
+    ]
+   },
+   "properties": {
+    "id": "cook-3-003",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 3,
+    "name": "Kapstadt · Tafelbucht",
+    "date": "1776-10",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "description": "Cook lässt die Resolution überholen. Im November trifft die Discovery mit Charles Clerke ein. Beide Schiffe nehmen Kurs auf den südlichen Indischen Ozean."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69,
+     -48.67
+    ]
+   },
+   "properties": {
+    "id": "cook-3-004",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 4,
+    "name": "Kerguelen · Christmas Harbour",
+    "date": "1776-12-25",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Am Weihnachtstag geht Cook in der Baie de l’Oiseau an Land. Eine Inschrift erinnert an die französische Expedition von 1773."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.33,
+     -43.35
+    ]
+   },
+   "properties": {
+    "id": "cook-3-005",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 5,
+    "name": "Tasmanien · Adventure Bay",
+    "date": "1777-01-26",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "In der Bucht auf Bruny Island sammelt die Mannschaft Holz und Wasser. Hier begegnen die Reisenden indigenen Bewohnern Tasmaniens."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     174.24,
+     -41.09
+    ]
+   },
+   "properties": {
+    "id": "cook-3-006",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 6,
+    "name": "Ship Cove · Neuseeland",
+    "date": "1777-02-12",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Cook kehrt in den Queen Charlotte Sound zurück. Er erkundigt sich bei Māori nach den Umständen, unter denen 1773 zehn Männer der Adventure ums Leben kamen."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -174.35,
+     -19.8
+    ]
+   },
+   "properties": {
+    "id": "cook-3-007",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 7,
+    "name": "Lifuka · Tonga",
+    "date": "1777-05-17",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Auf Lifuka empfangen die Gastgeber die Besucher mit Festen und Tänzen. Die Expedition bleibt mehrere Wochen im Inselreich Tonga."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -175.2,
+     -21.13
+    ]
+   },
+   "properties": {
+    "id": "cook-3-008",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 8,
+    "name": "Tongatapu · Tonga",
+    "date": "1777-06-10",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Die Schiffe ankern vor dem heutigen Nukuʻalofa. Cook trifft hochrangige Vertreter Tongas und beobachtet Zeremonien."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -149.5,
+     -17.5
+    ]
+   },
+   "properties": {
+    "id": "cook-3-009",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 9,
+    "name": "Tahiti · Matavai",
+    "date": "1777-08-23",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Nach einem ersten Aufenthalt an der Südostküste segeln beide Schiffe in die Matavai-Bucht. Cook kennt den Ankerplatz von seinen beiden früheren Reisen."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -151.03,
+     -16.73
+    ]
+   },
+   "properties": {
+    "id": "cook-3-010",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 10,
+    "name": "Huahine · Fare",
+    "date": "1777-10-12",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Mai, in europäischen Berichten Omai genannt, ist aus England zurückgekehrt. Die Besatzung hilft ihm, auf Huahine ein Haus und einen Garten anzulegen."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -157.4,
+     1.9
+    ]
+   },
+   "properties": {
+    "id": "cook-3-011",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 11,
+    "name": "Kiritimati",
+    "date": "1777-12-24",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Die Schiffe erreichen das Atoll kurz vor Weihnachten. Ende Dezember beobachtet die Expedition hier eine Sonnenfinsternis."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -159.66,
+     21.96
+    ]
+   },
+   "properties": {
+    "id": "cook-3-012",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 12,
+    "name": "Waimea · Kauaʻi",
+    "date": "1778-01-20",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "In Waimea geht Cook auf Kauaʻi an Land. Die Besatzungen tauschen mit den Bewohnern des hawaiischen Archipels Waren gegen Lebensmittel."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -124.3,
+     44.76
+    ]
+   },
+   "properties": {
+    "id": "cook-3-013",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 13,
+    "name": "Cape Foulweather · Oregon",
+    "date": "1778-03-07",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Nach der Überfahrt von Hawaiʻi kommt die nordamerikanische Küste in Sicht. Wind und Seegang erschweren die Suche nach einer Einfahrt ins Landesinnere."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -126.62,
+     49.6
+    ]
+   },
+   "properties": {
+    "id": "cook-3-014",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 14,
+    "name": "Nootka Sound",
+    "date": "1778-03-30",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Im Gebiet der Nuu-chah-nulth werden die Schiffe ausgebessert. Die Besatzungen erwerben im Handel unter anderem Seeotterfelle."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -147,
+     60.4
+    ]
+   },
+   "properties": {
+    "id": "cook-3-015",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 15,
+    "name": "Prince William Sound",
+    "date": "1778-05",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "description": "Die Schiffe erkunden die verzweigte Bucht an der Küste Alaskas. Die erhoffte Verbindung zum Atlantik finden sie hier nicht."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -151.5,
+     60.6
+    ]
+   },
+   "properties": {
+    "id": "cook-3-016",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 16,
+    "name": "Cook Inlet",
+    "date": "1778-05",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "description": "Die Expedition folgt dem langen Meeresarm nach Nordosten bis in die Nähe des heutigen Anchorage. Anfang Juni kehren die Schiffe um."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -166.54,
+     53.88
+    ]
+   },
+   "properties": {
+    "id": "cook-3-017",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 17,
+    "name": "Unalaska · Aleuten",
+    "date": "1778-06",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "description": "Die Schiffe gelangen durch die Inselkette der Aleuten ins Beringmeer. In der Bucht begegnen die Reisenden Unangan."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -168.9,
+     65.75
+    ]
+   },
+   "properties": {
+    "id": "cook-3-018",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 18,
+    "name": "Beringstraße",
+    "date": "1778-08",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "description": "Zwischen Alaska und Tschukotka wechseln die Schiffe von der amerikanischen zur asiatischen Küste. Dann fahren sie weiter nach Norden."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -161.85,
+     70.34
+    ]
+   },
+   "properties": {
+    "id": "cook-3-019",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 19,
+    "name": "Icy Cape",
+    "date": "1778-08",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "description": "Vor der Nordküste Alaskas versperrt Packeis den Weg nach Osten. Die Schiffe müssen die Suche für dieses Jahr abbrechen."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -166.54,
+     53.88
+    ]
+   },
+   "properties": {
+    "id": "cook-3-020",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 20,
+    "name": "Unalaska · Rückkehr",
+    "date": "1778-10-02",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Auf Unalaska trifft Cook im Oktober den russischen Pelzhändler Gerassim Ismailow. Die beiden tauschen geografische Informationen aus."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -155.93,
+     19.48
+    ]
+   },
+   "properties": {
+    "id": "cook-3-021",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 21,
+    "name": "Kealakekua Bay · Hawaiʻi",
+    "date": "1779-01-17",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Beide Schiffe ankern in der Bucht. Nach dem Aufbruch Anfang Februar zwingt ein beschädigter Mast der Resolution sie zur Umkehr."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -155.93,
+     19.48
+    ]
+   },
+   "properties": {
+    "id": "cook-3-022",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 22,
+    "name": "Kealakekua Bay · Cooks Tod",
+    "date": "1779-02-14",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Cook versucht, Kalaniʻōpuʻu als Geisel an Bord zu bringen, um die Rückgabe eines Bootes zu erzwingen. Bei den Kämpfen wird Cook getötet. Charles Clerke übernimmt die Leitung."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     158.65,
+     53.01
+    ]
+   },
+   "properties": {
+    "id": "cook-3-023",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 23,
+    "name": "Awatscha-Bucht · Kamtschatka",
+    "date": "1779-04",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "description": "Unter Clerkes Kommando erreicht die Expedition die Küste Kamtschatkas. Russische Helfer unterstützen die Versorgung für einen zweiten Vorstoß nach Norden."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -168.9,
+     65.75
+    ]
+   },
+   "properties": {
+    "id": "cook-3-024",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 24,
+    "name": "Beringstraße · Zweiter Versuch",
+    "date": "1779-07",
+    "accuracy": "approximate",
+    "date_precision": "month",
+    "description": "Clerke führt beide Schiffe erneut durch die Beringstraße. Eis verhindert auch diesmal die Weiterfahrt. Im Juli kehren die Schiffe nach Süden zurück."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     158.65,
+     53.01
+    ]
+   },
+   "properties": {
+    "id": "cook-3-025",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 25,
+    "name": "Kamtschatka · Kommandoübergabe",
+    "date": "1779-08-25",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Charles Clerke ist am 22. August vor Kamtschatka gestorben. John Gore übernimmt die Resolution und die Leitung der Expedition. James King führt die Discovery."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.55,
+     22.16
+    ]
+   },
+   "properties": {
+    "id": "cook-3-026",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 26,
+    "name": "Macau",
+    "date": "1779-12-01",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Nach der Fahrt an Japan und Taiwan vorbei ankern die Schiffe vor Macau. Der Verkauf der in Nordamerika erworbenen Seeotterfelle bringt hohe Erlöse."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     105.26,
+     -6.5
+    ]
+   },
+   "properties": {
+    "id": "cook-3-027",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 27,
+    "name": "Sundastraße · Panaitan",
+    "date": "1780-02-12",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Vor der Insel Panaitan zwischen Java und Sumatra legen die Schiffe einen Halt ein. Danach folgt die Überquerung des Indischen Ozeans."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.43,
+     -34.19
+    ]
+   },
+   "properties": {
+    "id": "cook-3-028",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 28,
+    "name": "Simon’s Town · False Bay",
+    "date": "1780-04-12",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Die Schiffe ankern in der False Bay auf der Ostseite der Kaphalbinsel. Hier wird das Ruder der Resolution repariert."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.3,
+     58.96
+    ]
+   },
+   "properties": {
+    "id": "cook-3-029",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 29,
+    "name": "Stromness · Orkney",
+    "date": "1780-08-22",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Stürme verhindern die Einfahrt in den Ärmelkanal. Die Schiffe umfahren Irland und Schottland im Westen und suchen auf den Orkneyinseln Schutz."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.02,
+     51.49
+    ]
+   },
+   "properties": {
+    "id": "cook-3-030",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "sequence": 30,
+    "name": "Deptford · Themse",
+    "date": "1780-10-07",
+    "accuracy": "approximate",
+    "date_precision": "day",
+    "description": "Die Resolution beendet die Reise unter John Gore in Deptford, die Discovery unter James King in Woolwich. Die Besatzungen werden ausgezahlt."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -4.14,
+       50.37
+      ],
+      [
+       -7,
+       48
+      ],
+      [
+       -11,
+       42
+      ],
+      [
+       -16.24,
+       28.47
+      ],
+      [
+       -23,
+       13
+      ],
+      [
+       -27,
+       0
+      ],
+      [
+       -32,
+       -17
+      ],
+      [
+       -15,
+       -31
+      ],
+      [
+       12,
+       -35
+      ],
+      [
+       18.42,
+       -33.92
+      ],
+      [
+       18,
+       -34.5
+      ],
+      [
+       23,
+       -37
+      ],
+      [
+       50,
+       -47.7
+      ],
+      [
+       68,
+       -48
+      ],
+      [
+       69,
+       -48.67
+      ],
+      [
+       71,
+       -48
+      ],
+      [
+       87,
+       -49
+      ],
+      [
+       125,
+       -48
+      ],
+      [
+       146.9,
+       -44
+      ],
+      [
+       147.6,
+       -43.4
+      ],
+      [
+       147.33,
+       -43.35
+      ],
+      [
+       164,
+       -41
+      ],
+      [
+       172.5,
+       -40.3
+      ],
+      [
+       174.24,
+       -41.09
+      ],
+      [
+       174.6,
+       -41.3
+      ],
+      [
+       175.5,
+       -41.9
+      ],
+      [
+       180,
+       -41.08571
+      ]
+     ],
+     [
+      [
+       -180,
+       -41.08571
+      ],
+      [
+       -174,
+       -40
+      ],
+      [
+       -158,
+       -22
+      ],
+      [
+       -158,
+       -18
+      ],
+      [
+       -169.9,
+       -19
+      ],
+      [
+       -174.8,
+       -20.25
+      ],
+      [
+       -174.35,
+       -19.8
+      ],
+      [
+       -175.2,
+       -21.13
+      ],
+      [
+       -174.94,
+       -21.36
+      ],
+      [
+       -158,
+       -27
+      ],
+      [
+       -149.5,
+       -23.4
+      ],
+      [
+       -149.1,
+       -17.75
+      ],
+      [
+       -149.5,
+       -17.5
+      ],
+      [
+       -151.03,
+       -16.73
+      ],
+      [
+       -151.44,
+       -16.82
+      ],
+      [
+       -157.4,
+       1.9
+      ],
+      [
+       -159.66,
+       21.96
+      ],
+      [
+       -160.2,
+       21.9
+      ],
+      [
+       -151,
+       33
+      ],
+      [
+       -132,
+       43
+      ],
+      [
+       -124.3,
+       44.76
+      ],
+      [
+       -125.5,
+       47
+      ],
+      [
+       -126.62,
+       49.6
+      ],
+      [
+       -127.35,
+       49.5
+      ],
+      [
+       -129.8,
+       51
+      ],
+      [
+       -134,
+       54
+      ],
+      [
+       -138,
+       58
+      ],
+      [
+       -146,
+       59.7
+      ],
+      [
+       -147,
+       60.4
+      ],
+      [
+       -147.7,
+       59
+      ],
+      [
+       -151,
+       58.8
+      ],
+      [
+       -152.5,
+       59.4
+      ],
+      [
+       -151.5,
+       60.6
+      ],
+      [
+       -152.55,
+       59.25
+      ],
+      [
+       -151.3,
+       58.55
+      ],
+      [
+       -151.55,
+       57.5
+      ],
+      [
+       -153.6,
+       56.35
+      ],
+      [
+       -156,
+       56.15
+      ],
+      [
+       -161.5,
+       54.4
+      ],
+      [
+       -165,
+       54.1
+      ],
+      [
+       -165.5,
+       54.5
+      ],
+      [
+       -166.54,
+       53.88
+      ],
+      [
+       -166,
+       54.5
+      ],
+      [
+       -159,
+       58.4
+      ],
+      [
+       -165,
+       58
+      ],
+      [
+       -169,
+       60
+      ],
+      [
+       -167,
+       63
+      ],
+      [
+       -166.8,
+       64.5
+      ],
+      [
+       -168.9,
+       65.75
+      ],
+      [
+       -168,
+       68.5
+      ],
+      [
+       -161.85,
+       70.34
+      ],
+      [
+       -171,
+       70
+      ],
+      [
+       -175,
+       68
+      ],
+      [
+       -171,
+       67.1
+      ],
+      [
+       -168.9,
+       65.75
+      ],
+      [
+       -166,
+       64
+      ],
+      [
+       -168.5,
+       59
+      ],
+      [
+       -166.54,
+       53.88
+      ],
+      [
+       -165,
+       49
+      ],
+      [
+       -151,
+       30
+      ],
+      [
+       -156,
+       21
+      ],
+      [
+       -154.6,
+       19.5
+      ],
+      [
+       -155.7,
+       18.7
+      ],
+      [
+       -156.15,
+       19.1
+      ],
+      [
+       -155.93,
+       19.48
+      ],
+      [
+       -156.3,
+       20
+      ],
+      [
+       -155.93,
+       19.48
+      ],
+      [
+       -160,
+       22
+      ],
+      [
+       -176,
+       35
+      ],
+      [
+       -180,
+       37.47619
+      ]
+     ],
+     [
+      [
+       180,
+       37.47619
+      ],
+      [
+       163,
+       48
+      ],
+      [
+       158.65,
+       53.01
+      ],
+      [
+       159.3,
+       52.65
+      ],
+      [
+       162.7,
+       53.4
+      ],
+      [
+       164,
+       55
+      ],
+      [
+       173,
+       59
+      ],
+      [
+       180,
+       60.75
+      ]
+     ],
+     [
+      [
+       -180,
+       60.75
+      ],
+      [
+       -179,
+       61
+      ],
+      [
+       -169.4,
+       62.43
+      ],
+      [
+       -168.1,
+       63.85
+      ],
+      [
+       -168.9,
+       65.75
+      ],
+      [
+       -169,
+       70.55
+      ],
+      [
+       -168.9,
+       65.75
+      ],
+      [
+       -168.1,
+       63.85
+      ],
+      [
+       -169.4,
+       62.43
+      ],
+      [
+       -180,
+       60.54545
+      ]
+     ],
+     [
+      [
+       180,
+       60.54545
+      ],
+      [
+       178,
+       60
+      ],
+      [
+       167,
+       56
+      ],
+      [
+       162.8,
+       53
+      ],
+      [
+       159.3,
+       52.65
+      ],
+      [
+       158.65,
+       53.01
+      ],
+      [
+       159.35,
+       52.25
+      ],
+      [
+       157.5,
+       49.5
+      ],
+      [
+       155,
+       47
+      ],
+      [
+       143,
+       39
+      ],
+      [
+       141,
+       34
+      ],
+      [
+       141,
+       25
+      ],
+      [
+       123,
+       21
+      ],
+      [
+       115,
+       21
+      ],
+      [
+       113.55,
+       22.16
+      ],
+      [
+       110,
+       15
+      ],
+      [
+       110.6,
+       11.3
+      ],
+      [
+       108.4,
+       9
+      ],
+      [
+       106.6,
+       8.5
+      ],
+      [
+       105,
+       1
+      ],
+      [
+       104.85,
+       -1.7
+      ],
+      [
+       105.1,
+       -2.08
+      ],
+      [
+       105.42,
+       -2.26
+      ],
+      [
+       105.78,
+       -2.53
+      ],
+      [
+       105.9,
+       -2.8
+      ],
+      [
+       106.15,
+       -2.98
+      ],
+      [
+       106.5,
+       -3.3
+      ],
+      [
+       106.55,
+       -4.25
+      ],
+      [
+       106.4,
+       -5.6
+      ],
+      [
+       105.26,
+       -6.5
+      ],
+      [
+       88,
+       -18
+      ],
+      [
+       53,
+       -33
+      ],
+      [
+       24,
+       -36
+      ],
+      [
+       18.7,
+       -34.5
+      ],
+      [
+       18.43,
+       -34.19
+      ],
+      [
+       18.5,
+       -34.6
+      ],
+      [
+       17.7,
+       -34.5
+      ],
+      [
+       -7,
+       -18
+      ],
+      [
+       -22,
+       3
+      ],
+      [
+       -30,
+       28
+      ],
+      [
+       -18,
+       43
+      ],
+      [
+       -8,
+       49
+      ],
+      [
+       -13,
+       53
+      ],
+      [
+       -9,
+       58.8
+      ],
+      [
+       -5,
+       59.1
+      ],
+      [
+       -3.3,
+       58.96
+      ],
+      [
+       -2,
+       58.7
+      ],
+      [
+       1.2,
+       55
+      ],
+      [
+       1.9,
+       52.6
+      ],
+      [
+       1.3,
+       51.55
+      ],
+      [
+       0.5,
+       51.5
+      ],
+      [
+       -0.02,
+       51.49
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "cook-3-route",
+    "journey_id": "discovery",
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage",
+    "reference": "Captain Cook Society · 3. Reise",
+    "name": "3. Reise · Resolution & Discovery",
+    "accuracy": "schematic"
+   }
   }
  ]
 }

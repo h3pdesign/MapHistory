@@ -51,10 +51,10 @@ test('terrain picking matches Three.js triangle intersections at multiple angles
   }
 })
 
-test('Forster journeys preserve station order, endpoints and date-line splits',async()=>{
+test('Cook and Forster journeys preserve station order, endpoints and date-line splits',async()=>{
   const {features}=JSON.parse(await readFile(new URL('../public/forster.geojson',import.meta.url)))
   assert.equal(new Set(features.map(f=>f.properties.id)).size,features.length)
-  for(const id of ['resolution','rhein','russland','leben']){
+  for(const id of ['endeavour','resolution','discovery','rhein','russland','leben']){
     const trip=features.filter(f=>f.properties.journey_id===id)
     const stops=trip.filter(f=>f.geometry.type==='Point')
     assert.ok(stops.length)
@@ -69,7 +69,17 @@ test('Forster journeys preserve station order, endpoints and date-line splits',a
     const parts=trip.find(f=>f.geometry.type==='MultiLineString').geometry.coordinates
     assert.deepEqual(parts[0][0],stops[0].geometry.coordinates)
     assert.deepEqual(parts.at(-1).at(-1),stops.at(-1).geometry.coordinates)
-    if(id==='resolution')assert.ok(parts.length>1)
+    const years={endeavour:['1768','1771'],resolution:['1772','1775'],discovery:['1776','1780']}[id]
+    if(years){
+      assert.ok(parts.length>1)
+      assert.deepEqual([stops[0],stops.at(-1)].map(f=>f.properties.date.slice(0,4)),years)
+      // A month-only date can follow a dated visit in the same month.
+      stops.slice(1).forEach(({properties:{date}},i)=>{
+        const prev=stops[i].properties.date
+        const precision=Math.min(prev.length,date.length)
+        assert.ok(date.slice(0,precision)>=prev.slice(0,precision))
+      })
+    }
     parts.forEach((part,index)=>{
       if(index){
         const [x,y]=parts[index-1].at(-1)

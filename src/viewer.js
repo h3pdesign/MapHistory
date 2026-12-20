@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {trackpad} from './trackpad.js'
 import {drawSymbol} from './symbols.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { makeTerrain, hitGrid } from './terrain.js'
@@ -113,6 +114,19 @@ export function viewer(editPin,openSites) {
     camera.updateProjectionMatrix()
     request()
   }
+  trackpad(canvas,{
+    zoom,
+    swipe(dx,dy,shift){
+      if(!d)return
+      if(settings.flat||settings.tool!=='orbit'||shift)return controls.pan(dx,dy)
+      const radians=Math.PI/host.clientHeight
+      if(dx)controls.rotateLeft(dx*radians)
+      if(dy)controls.rotateUp(dy*radians)
+    },
+    rotate(degrees){
+      if(d&&!settings.flat)controls.rotateLeft(-degrees*Math.PI/180)
+    }
+  })
   $('plus').onclick=()=>zoom(1.3)
   $('minus').onclick=()=>zoom(1/1.3)
   $('reset').onclick=reset

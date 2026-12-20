@@ -29,7 +29,7 @@ struct MapWindow: View {
                         .buttonStyle(.glass)
                 }
                 ToolbarItem {
-                    Button("Georg Forster", systemImage: "globe.europe.africa") { session.send("forster") }
+                    Button("Forster & Cook", systemImage: "globe.europe.africa") { session.send("forster") }
                 }
                 ToolbarItem {
                     Button("Archaeology", systemImage: "building.columns") { session.send("browse") }

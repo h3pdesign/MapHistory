@@ -2,14 +2,23 @@ import {geoNaturalEarth1,geoOrthographic,geoPath,geoGraticule10,geoDistance} fro
 import {createElement,Globe,Map,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
+import {trackpad} from './trackpad.js'
 import './atlas.css'
 
 const journeys={
-  resolution:['HMS Resolution','1772–1775','#e55511',135,-25,1],
+  endeavour:['1. Reise · Endeavour','1768–1771','#0063cd',165,-18,1],
+  resolution:['2. Reise · Resolution','1772–1775 · mit Forster','#d54a08',135,-25,1],
+  discovery:['3. Reise · Resolution','1776–1780','#b20a71',-170,30,1],
   rhein:['Mit Humboldt','1790','#008256',3,50.9,19],
   russland:['Russlandreise','1765–1766','#7941bf',23,54,5.6],
   leben:['Lebensstationen','1768–1794','#536375',11,50,9]
 }
+const cook={
+  endeavour:{dash:[8,5],symbol:'M0 -6L6 0L0 6L-6 0Z',ships:'HMS Endeavour'},
+  resolution:{dash:[],symbol:'M5 0A5 5 0 1 1-5 0A5 5 0 1 1 5 0',ships:'Resolution & Adventure'},
+  discovery:{dash:[2,5],symbol:'M0 -6L6 5H-6Z',ships:'Resolution & Discovery'}
+}
+const markers=Object.fromEntries(Object.entries(cook).map(([id,v])=>[id,new Path2D(v.symbol)]))
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
 const formatDate=date=>date.split('-').reverse().join('.')
 const point=f=>f.geometry.coordinates
@@ -22,7 +31,7 @@ export function createAtlas(){
   el.innerHTML=`
     <div class="atlasBar">
       <button id="leave" aria-label="Zurück zum Gelände" title="Zurück zum Gelände"></button>
-      <h1 id="atlasTitle">Georg Forster</h1><small>Reiseatlas &nbsp; / &nbsp; 1765–1794</small>
+      <h1 id="atlasTitle">Forster &amp; Cook</h1><small>Reiseatlas &nbsp; / &nbsp; 1765–1794</small>
       <div class="spacer"></div>
       <div class="projections">
         <button id="world" aria-label="Weltkarte"><span>Weltkarte</span></button>
@@ -61,8 +70,10 @@ export function createAtlas(){
         <input id="oldAlpha" type="range" min="0" max="100" value="60">
         <small hidden id="sheetError">Nur die Vektorkarte ist verfügbar.</small>
       </div>
-      <div class="atlasHeading">Reisen</div>
-      <div class="voyageList"></div>
+      <div class="cookHeading"><div class="atlasHeading">Cooks Weltreisen</div><button id="allCook">Alle drei</button></div>
+      <div class="voyageList" id="cookList"></div>
+      <div class="atlasHeading">Weitere Reisen Forsters</div>
+      <div class="voyageList" id="forsterList"></div>
       <div class="stopCard">
         <div class="stopHeading"><strong>Stationen</strong><small id="stopCount"></small></div>
         <div class="stepper">
@@ -74,9 +85,10 @@ export function createAtlas(){
       </div>
       <details>
         <summary>Quellen und Genauigkeit</summary>
-        <p><a href="https://commons.wikimedia.org/wiki/File:A_general_chart_exhibiting_the_discoveries_made_by_captain_James_Cook_in_this_and_his_two_preceedings_voyages.jpg" target="_blank" rel="noopener">Henry Roberts, A General Chart, 1784</a>. Stich von William Palmer, Bibliothèque nationale de France, gemeinfrei. Das Gradnetz wurde entzerrt. Die historische Karte zeigt alle drei Reisen Cooks, die orange Route nur Forsters Reise. Jenseits von 72° Breite bleibt das heutige Relief sichtbar.</p>
+        <p><a href="https://commons.wikimedia.org/wiki/File:A_general_chart_exhibiting_the_discoveries_made_by_captain_James_Cook_in_this_and_his_two_preceedings_voyages.jpg" target="_blank" rel="noopener">Henry Roberts, A General Chart, 1784</a>. Stich von William Palmer, Bibliothèque nationale de France, gemeinfrei. Das Gradnetz wurde entzerrt. Auf dem Stich bleiben die gedruckten Kurse auch bei ausgeschalteten Farblinien sichtbar. Jenseits von 72° Breite bleibt das heutige Relief sichtbar.</p>
+        <p>Georg Forster nahm nur an der zweiten Reise teil. Die Routen folgen dem jeweiligen Führungsschiff. Nach Cooks Tod am 14. Februar 1779 setzten Charles Clerke und später John Gore die dritte Reise fort.</p>
         <p>Die Linien verbinden ausgewählte Stationen. Der Verlauf dazwischen ist geschätzt. Die Punkte markieren auch Sichtungen und Positionen auf See. Die historischen Küsten können vom heutigen Verlauf abweichen.</p>
-        <p>Andrea Wulf, <i>Der Reisende</i> (2026), Kap. 1–22. Ergänzt durch die <a target="_blank" rel="noopener" href="https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage">Chronologie der Captain Cook Society</a> und die <a target="_blank" rel="noopener" href="https://help.nla.gov.au/sites/default/files/blogs/m_722_captain_james_cook.pdf">Beschreibung des Schiffsjournals</a>.</p>
+        <p>Andrea Wulf, <i>Der Reisende</i> (2026), Kap. 1–22. Ergänzt durch die Chronologien der Captain Cook Society (<a target="_blank" rel="noopener" href="https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage">1. Reise</a>, <a target="_blank" rel="noopener" href="https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage">2. Reise</a>, <a target="_blank" rel="noopener" href="https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage">3. Reise</a>) und die <a target="_blank" rel="noopener" href="https://help.nla.gov.au/sites/default/files/blogs/m_722_captain_james_cook.pdf">Beschreibung des Schiffsjournals</a>.</p>
         <p><a target="_blank" rel="noopener" href="https://www.naturalearthdata.com/">Natural Earth</a> · Relief und Landflächen 1:50 Mio.</p>
       </details>
       <button id="saveRoute">GeoJSON exportieren</button>
@@ -139,9 +151,11 @@ export function createAtlas(){
     if(blend<.8)stroke(grid,'#233c3c35',.6)
     ctx.lineJoin=ctx.lineCap='round'
     for(const f of lines){
+      ctx.setLineDash(cook[f.properties.journey_id]?.dash||[])
       stroke(f,'#ffffe9d9',4.1)
       stroke(f,color(f),2.15)
     }
+    ctx.setLineDash([])
     hits=[]
     for(const f of stops){
       if(globe&&geoDistance(point(f),[lon,lat])>Math.PI/2)continue
@@ -151,10 +165,13 @@ export function createAtlas(){
     }
     hits.sort((a,b)=>Number(b.f===active)-Number(a.f===active))
     for(const {x,y,f} of [...hits].reverse()){
-      ctx.beginPath()
-      ctx.arc(x,y,f===active?7:4.2,0,Math.PI*2)
-      ctx.fillStyle=color(f);ctx.fill()
-      ctx.lineWidth=f===active?2.5:1.5;ctx.strokeStyle='white';ctx.stroke()
+      const marker=markers[f.properties.journey_id]||markers.resolution
+      const size=f===active?1.45:.9
+      ctx.save()
+      ctx.translate(x,y);ctx.scale(size,size)
+      ctx.fillStyle=color(f);ctx.fill(marker)
+      ctx.lineWidth=1.6;ctx.strokeStyle='white';ctx.stroke(marker)
+      ctx.restore()
     }
     // Reserve room for controls and fit each label around earlier place names.
     const boxes=[[w-66,h-180,w,h],[0,h-31,w,h]]
@@ -233,7 +250,7 @@ export function createAtlas(){
     if(id){
       const trip=journeys[id]
       lon=trip[3];lat=trip[4];zoom=trip[5]
-      if(globe&&id!=='resolution')zoom*=.45
+      if(globe&&zoom>1)zoom*=.45
     }else{lon=globe?155:135;lat=globe?-24:0;zoom=1}
     if(!globe&&zoom===1)lat=0
     active=null
@@ -255,7 +272,7 @@ export function createAtlas(){
       title.textContent=p.name+' · '+formatDate(p.date)
       const [x,y]=point(active)
       box.append(title,document.createElement('br'),journeys[p.journey_id][0]+' · '+Math.abs(y).toFixed(2)+'° '+(y<0?'S':'N')+' · '+Math.abs(x).toFixed(2)+'° '+(x<0?'W':'O'))
-    }else box.textContent=stops.length?'Wähle eine Station auf der Karte oder in der Liste. Ziehen bewegt die Karte.':'Schalte eine Reise ein, um ihre Stationen zu sehen.'
+    }else box.textContent=stops.length?'Wähle eine Station auf der Karte oder in der Liste. Mit zwei Fingern bewegen oder zoomen.':'Schalte eine Reise ein, um ihre Stationen zu sehen.'
     draw()
   }
   function focus(f){
@@ -269,20 +286,44 @@ export function createAtlas(){
   }
   function update(){
     hideEntry()
-    const visible=data.features.filter(f=>enabled.has(f.properties.journey_id))
+    const visible=[]
+    select.replaceChildren(new Option('Station wählen','-1'))
+    let index=0
+    for(const [id,[name]] of Object.entries(journeys)){
+      const checked=enabled.has(id)
+      get('layer-'+id).checked=checked
+      if(!checked)continue
+      const group=document.createElement('optgroup')
+      group.label=name
+      for(const f of data.features){
+        const p=f.properties
+        if(p.journey_id!==id)continue
+        visible.push(f)
+        if(f.geometry.type==='Point')group.append(new Option(p.name+' · '+formatDate(p.date),String(index++)))
+      }
+      select.append(group)
+    }
     stops=visible.filter(f=>f.geometry.type==='Point')
     lines=visible.filter(f=>f.geometry.type==='MultiLineString')
-    select.replaceChildren(new Option('Station wählen','-1'))
-    stops.forEach((f,i)=>select.add(new Option(f.properties.name+' · '+formatDate(f.properties.date),String(i))))
+    // Draw the solid route beneath broken strokes on shared passages.
+    lines.sort((a,b)=>Number(b.properties.journey_id==='resolution')-Number(a.properties.journey_id==='resolution'))
     if(!stops.includes(active))active=null
     get('saveRoute').disabled=!visible.length
-    get('saveRoute').onclick=()=>download(JSON.stringify({type:'FeatureCollection',features:visible}),'Georg-Forster.geojson','application/geo+json')
+    get('saveRoute').onclick=()=>download(JSON.stringify({type:'FeatureCollection',features:visible}),'Cook-Forster.geojson','application/geo+json')
     describe()
   }
+  function isolate(ids){
+    enabled.clear()
+    ids.forEach(id=>enabled.add(id))
+    update()
+    overview(ids.length===1?ids[0]:null)
+  }
+  get('allCook').onclick=()=>isolate(Object.keys(cook))
   for(const [id,[name,dates,ink]] of Object.entries(journeys)){
     const row=document.createElement('div')
     const label=document.createElement('label')
     const check=document.createElement('input')
+    check.id='layer-'+id
     check.type='checkbox';check.checked=true;check.style.accentColor=ink
     check.onchange=()=>{
       if(check.checked)enabled.add(id)
@@ -290,16 +331,38 @@ export function createAtlas(){
       update()
       if(enabled.size===1)overview([...enabled][0])
     }
-    label.append(check,name)
+    const voyage=cook[id]
+    label.append(check)
+    if(voyage){
+      const sample=document.createElement('span')
+      sample.innerHTML=`<svg width="35" height="16" viewBox="-18 -8 36 16" aria-hidden="true"><path d="M-18 0H18" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="${voyage.dash.join(' ')||'none'}"/><path d="${voyage.symbol}" fill="${ink}" stroke="white"/></svg>`
+      label.append(sample)
+      label.title=name+' · '+voyage.ships
+    }
+    label.append(voyage?name.split(' · ')[0]:name)
     const date=document.createElement('small');date.textContent=dates
     label.append(date)
+    if(voyage){
+      const ships=document.createElement('small')
+      ships.textContent=voyage.ships
+      label.append(ships)
+    }
     const btn=document.createElement('button')
     btn.append(createElement(Scan))
     btn.title=name+' zentrieren'
     btn.setAttribute('aria-label',btn.title)
     btn.onclick=()=>{check.checked=true;enabled.add(id);update();overview(id)}
-    row.append(label,btn)
-    el.querySelector('.voyageList').append(row)
+    row.append(label)
+    if(voyage){
+      const only=document.createElement('button')
+      only.textContent='Nur'
+      only.title='Nur '+name+' anzeigen'
+      only.setAttribute('aria-label',only.title)
+      only.onclick=()=>isolate([id])
+      row.append(only)
+    }
+    row.append(btn)
+    get(voyage?'cookList':'forsterList').append(row)
   }
   function changeProjection(isGlobe){
     globe=isGlobe
@@ -318,7 +381,11 @@ export function createAtlas(){
   function magnify(k){if(!pinned)hideEntry();zoom=clamp(zoom*k,1,80);draw()}
   get('near').onclick=()=>magnify(1.5)
   get('far').onclick=()=>magnify(1/1.5)
-  canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-clamp(e.deltaY,-150,150)*.004))}
+  trackpad(canvas,{
+    swipe:(dx,dy)=>move(dx,dy),
+    rotate:degrees=>{if(globe)move(-degrees*scale/57.3,0)},
+    zoom:magnify
+  })
   function move(dx,dy){
     hideEntry()
     lon=(lon-dx*57.3/scale+540)%360-180
