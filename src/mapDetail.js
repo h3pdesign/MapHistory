@@ -15,7 +15,8 @@ export function mapDetail(host,scene,ratio,scanWidth){
   function redraw(){
     w=Math.min(host.clientWidth,host.clientHeight*ratio,scanWidth?scanWidth/window.devicePixelRatio:Infinity)
     h=w/ratio
-    const limit=(v,d)=>Math.sign(v)*Math.min(Math.abs(v),Math.max(0,d/2))
+    const margin=host.closest('.handMode')?Math.min(w*z,h*z)*.4:0
+    const limit=(v,d)=>Math.sign(v)*Math.min(Math.abs(v),Math.max(0,d/2)+margin)
     x=limit(x,w*z-host.clientWidth)
     y=limit(y,h*z-host.clientHeight)
     // Size the actual image at each zoom so WebKit redraws it at that resolution.
@@ -38,7 +39,7 @@ export function mapDetail(host,scene,ratio,scanWidth){
     return [e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2]
   }
   const nativeZoom=()=>scanWidth&&w?scanWidth/(w*window.devicePixelRatio):1
-  const reset=()=>zoom(1/z)
+  const reset=()=>{x=y=0;zoom(1/z)}
   for(const [icon,title,action] of [[Plus,'Zoom in',()=>zoom(1.5)],[Minus,'Zoom out',()=>zoom(1/1.5)],[Scan,'Fit map',reset]]){
     const b=document.createElement('button')
     b.title=title;b.setAttribute('aria-label',title)

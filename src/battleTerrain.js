@@ -100,5 +100,9 @@ export async function battleTerrain(host,image,refresh){
     point.set((u-.5)*width,(height-min)*settings.gain,(v-.5)*depth).project(camera)
     return [(point.x+1)*w/2,(1-point.y)*h/2]
   }
-  return {project,resize,reset,zoom,set}
+  function panMode(active){
+    controls.mouseButtons.LEFT=active?T.MOUSE.PAN:T.MOUSE.ROTATE
+    canvas.setAttribute('aria-label','Waterloo terrain. Drag to '+(active?'pan':'orbit')+', right-drag to pan, scroll to zoom.')
+  }
+  return {project,resize,reset,zoom,set,panMode}
 }

@@ -84,3 +84,29 @@
   .reliefField .formations text{font-size:11px}
   .reliefField [role=button]>g{transform:scale(.7)}
 }
+#battleMusic[aria-pressed=true],#battle .detailControls [aria-pressed=true]{background:#194c43;color:white;border-radius:50%}
+#battle.handMode .field,#battle.handMode canvas{cursor:grab!important}
+#battle.handMode .field:active,#battle.handMode canvas:active{cursor:grabbing!important}
+#battle.handMode .formations [role=button]{pointer-events:none}
+.markerPicker{display:flex;align-items:center;gap:12px;margin:0 6px;font-size:12px;font-weight:650}
+.markerPicker select{flex:1;min-width:0;font:inherit;padding:6px;border:1px solid var(--line);border-radius:7px;background:#fffdf6}
+.markerNote{margin:7px 6px 16px;font-size:11px;line-height:1.45;color:#475c56}
+.markerNote i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c63709}
+.markerNote i+i{background:#ffbf22}
+.battleInfo{line-height:1.5;max-width:calc(100% - 24px);font-weight:450}
+.battleInfo strong{font-size:14px}
+.battleInfo b{color:#8e310d}
+.formations .tracked{stroke:#ffdd75;stroke-width:3}
+.flags,.tag{pointer-events:none;stroke-width:1.6;stroke:white}
+.formations:not(.hasTags) .tag,.hasTags .glyph,.hasTags .flags,.hideActions :is(.flags,.combat),.formations [role=button]:not(.advancing) .moving,.formations [role=button]:not(.fighting,.firing) .engaged{display:none}
+.firing .engaged{fill:#ffbf22;stroke:#592f02}
+#battle .tag text{font:700 12px system-ui;fill:white;stroke:none}
+@media(max-width:850px){
+  #battleMusic{width:30px;height:30px;flex-shrink:0}
+  .battleInfo{font-size:10px;padding:5px 8px;top:5px;left:5px;line-height:1.35}
+  .battleInfo strong{font-size:11px}
+  .field .detailControls{grid-template-columns:repeat(2,32px)}
+  .reliefField [role=button]>.tag{transform:scale(.9)}
+}
+.formations .tag{pointer-events:visiblePainted}
+#battle.handMode .tag{pointer-events:none}
