@@ -32,6 +32,9 @@ struct MapWindow: View {
                     Button("Forster & Cook", systemImage: "globe.europe.africa") { session.send("forster") }
                 }
                 ToolbarItem {
+                    Button("Waterloo", systemImage: "flag") { session.send("waterloo") }
+                }
+                ToolbarItem {
                     Button("Archaeology", systemImage: "building.columns") { session.send("browse") }
                         .keyboardShortcut("f")
                 }

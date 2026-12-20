@@ -5,6 +5,8 @@ export const demCredit='produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2
 export const mapCredit='Århus 1873, scan by Sten Porse, cropped and georeferenced. CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ https://commons.wikimedia.org/wiki/File:Århus_1873.JPG'
 const surveyCredit='Klimadatastyrelsen, cropped and georeferenced. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://commons.wikimedia.org/wiki/File:'
 const aarhusCredits={
+  aarhus1922:'O. Jørgensen, Aarhus Vandværk 1872–1922, 1922. Waterworks on 1875 survey, cropped and georeferenced. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ https://aarhuswiki.dk/wiki/Fil:Generalstabens_Kaart_over_Danmark_Aarhus_og_Omegn_1875_1922_wiki.jpg',
+  city1915:'Aarhus nye Turistforening, Kort over Aarhus By og Skove, 1915. Cropped and georeferenced. https://aarhuswiki.dk/wiki/Fil:Aarhus_bykort_1915.jpg',
   city1670:'P.H. Resen, Atlas Danicus, 1670. Public domain. Approximate illustration. https://commons.wikimedia.org/wiki/File:Aarhus,_1670.jpg',
   city1796:'Aarhus 1796, reproduced in Aarhus Byens udvikling og historie (1905). Public domain. https://commons.wikimedia.org/wiki/File:Aarhus,_1796.jpg',
   city1858:'Aarhus 1858, A. Hecht, Trap, '+surveyCredit+'%C3%85rhus_Bygrunde_(1858-1870).jpg'

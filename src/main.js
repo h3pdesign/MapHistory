@@ -80,7 +80,15 @@ function editPin(p) {
     view.pins.splice(view.pins.indexOf(p),1)
   })
 }
-let atlas
+let atlas,battle
+async function openBattle(){
+  try{
+    battle??=(await import('./waterloo.js')).createBattle()
+    battle.showModal()
+  }catch(e){notice(e.message,7000)}
+}
+$('waterloo').onclick=openBattle
+if(location.hash==='#waterloo')openBattle()
 async function openAtlas(){
   try{
     atlas??=(await import('./atlas.js')).createAtlas()
@@ -98,6 +106,11 @@ const native=window.webkit?.messageHandlers?.mapHistory
 if(native){
   document.body.classList.add('native')
   window.mapAction=id=>{
+    document.querySelector('.scanDialog[open]')?.close()
+    if(battle?.open){
+      battle.close()
+      if(id==='waterloo')return
+    }
     if(atlas?.visible){
       atlas.close()
       if(id==='forster')return
@@ -111,11 +124,13 @@ if(native){
 const regions=[
   {id:'aarhus', name:'Aarhus Region', gain:12, maps:[
     {id:'aarhus',name:'Aarhus County',year:'c. 1900'},
+    {id:'aarhus1922',name:'Aarhus Vandværk · 1875 survey',year:'1922',partial:true},
     {id:'aarhus62',name:'Århus · Army Map Service',year:'1962'}
   ]},
   {id:'city',name:'Aarhus City Centre',gain:3, maps:[
     {id:'town',name:'Aarhus City Plan',year:'1873'},
     {id:'city',name:'Aarhus Street Plan',year:'c. 1900'},
+    {id:'city1915',name:'Aarhus By og Skove',year:'1915',webp:true},
     {id:'city1670',name:'Resen · Bird’s-eye view',year:'1670',partial:true},
     {id:'city1796',name:'Grundrids af Aarhuus',year:'1796',partial:true},
     {id:'city1858',name:'Aarhuus Kjøbstad',year:'1858',partial:true}
@@ -176,7 +191,7 @@ async function imageLayer(meta,blob,bounds,region) {
   img.close()
   return {...meta,canvas}
 }
-const sheetURL=meta=>'./'+meta.id+(meta.partial?'.webp':'.jpg')
+const sheetURL=meta=>'./'+meta.id+(meta.partial||meta.webp?'.webp':'.jpg')
 async function presetMap(meta,bounds) {
   return imageLayer(meta,await (await load(sheetURL(meta))).blob(),bounds,bounds)
 }
@@ -189,6 +204,7 @@ function showMap(layer) {
   $('preview').hidden=!map
   $('preview').src=map ? (map.id?sheetURL(map):map.canvas.toDataURL('image/jpeg',.65)) : './mark.svg'
   $('mapCount').textContent=d.maps.length>1?d.maps.length+' maps':''
+  $('inspect').disabled=!map
   $('opacity').disabled=$('eye').disabled=!map
   if (+$('opacity').value===0) $('opacity').value=75
   update()
@@ -256,12 +272,19 @@ $('region').onclick=()=>{
   modal('Region')
   regions.forEach(r=>choice(r.id===d?.id?Check:Mountain,r.name,(r.id==='rugen'?'Germany':'Denmark')+' · '+r.maps.map(m=>m.year).join(', '),()=>r.id===d?.id?view.reset():changeRegion(()=>preset(r))))
   choice(Globe,'Georg Forster & James Cook','Weltkarte und Globus · 1765–1794',openAtlas)
+  choice(Landmark,'Waterloo · 1815','Belgium · Animated battle map',openBattle)
   choice(Plus,'Import region','Open a local elevation GeoTIFF',()=>file('dem'))
 }
+async function inspect(){
+  const {inspectMap}=await import('./mapDetail.js')
+  inspectMap(map)
+}
+$('inspect').onclick=()=>run(inspect)
 $('mapSelect').onclick=()=>{
   if(!d)return
   modal('Historic map')
   for(const m of d.maps) choice((m.id?m.id===map?.id:m===map)?Check:Map,m.name,(m.year||'Imported overlay')+(m.partial?' · Partial coverage':'')+(m.id==='city1670'?' · Approximate illustration':''),async()=>showMap(m.id?await presetMap(m,d.bounds):m))
+  if(map)choice(Maximize,'Inspect current map','Scroll or pinch to zoom · Double-click for detail',inspect)
   if(d.id==='aarhus')choice(Globe,'Find regional sheets','Danish survey maps · External archives',()=>modal('Regional surveys of Aarhus',`
     <p><a href="https://historiskekort.dataforsyningen.dk/kort?geometri=POINT(10.179%2056.1515)" target="_blank" rel="noopener">Search Historiske Kort around Aarhus ↗</a></p>
     <p><b><a href="https://datafordeler.dk/dataoversigt/historiske-kort-og-data/lave-maalebordsblade-wms/" target="_blank" rel="noopener">Lave målebordsblade</a> · 1:20,000</b><br>1901–1971. Look for streams, field boundaries and roads before urban expansion.</p>
@@ -360,13 +383,15 @@ $('sources').onclick=$('demInfo').onclick=()=>{
   <p><b>Archaeology</b><br><a href="https://kulturarv.slks.dk/data" target="_blank">Fund og Fortidsminder</a> · SLKS, CC0. Rügen uses public <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a> (ODbL) and Wikidata (CC0). Snapshot 20 December 2026. Locations may be approximate or grouped. Records do not grant access to land.</p>
   <p><b>Modern map</b><br>Bundled regions use <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a>, © OpenMapTiles and © OpenStreetMap contributors. Imported terrain uses © OpenStreetMap contributors, © Natural Earth Data, © GEBCO Bathymetric Compilation Group 2019, © <a href="https://terrestris.de/produkte/free-osm-wms/" target="_blank">terrestris</a>. Bundled images are snapshots.</p>
   <p><b>Historic sheets</b><br><a href="https://commons.wikimedia.org/wiki/File:Aarhus_Amt.jpg" target="_blank">Frems Amtskort over Danmark</a>, c. 1900, public domain. County alignment uses 15 landmarks with about 122 m RMS error.</p>
+  <p><a href="https://aarhuswiki.dk/wiki/Fil:Generalstabens_Kaart_over_Danmark_Aarhus_og_Omegn_1875_1922_wiki.jpg" target="_blank">Aarhus Vandværk</a> · O. Jørgensen, 1922. Water mains and pressure zones on an 1875 survey. Cropped and georeferenced from AarhusWiki under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>. Nine landmarks, about 91 m RMS residual.</p>
+  <p><a href="https://aarhuswiki.dk/wiki/Fil:Aarhus_bykort_1915.jpg" target="_blank">Aarhus By og Skove</a> · Aarhus nye Turistforening, 1915, via AarhusWiki. City centre detail.</p>
   <p>Public domain · P.H. Resen’s <a href="https://commons.wikimedia.org/wiki/File:Aarhus,_1670.jpg" target="_blank">1670 illustration</a> and the <a href="https://commons.wikimedia.org/wiki/File:Aarhus,_1796.jpg" target="_blank">1796 plan</a>. City sheets use two church landmarks. All alignments are approximate.</p>
   <p>Klimadatastyrelsen · Trap <a href="https://commons.wikimedia.org/wiki/File:Århus_Bygrunde_(1858-1870).jpg" target="_blank">1858, A. Hecht</a>. Cropped and georeferenced under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p>
   <p><a href="https://commons.wikimedia.org/wiki/File:Århus_1873.JPG" target="_blank">Århus 1873</a>, scan by Sten Porse, cropped and georeferenced under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">CC BY-SA 3.0</a>.</p>
   <p>Bryrup uses <a href="https://commons.wikimedia.org/wiki/File:Skanderborg_Amt.jpg" target="_blank">Skanderborg Amt</a>. Additional Danish sheets from the <a href="https://maps.lib.utexas.edu/maps/ams/northern_europe/" target="_blank">US Army Map Service</a> were printed in 1958 and 1962. Rügen uses the 1829 Hagenow and c. 1900 Müller sheets. Inset drawings over water are separate maps.</p>`)
 }
 $('help').onclick=()=>modal('Viewer guide',`<p><b>Explore</b><br>Scroll to zoom. Hold Shift and scroll to rotate the 3D terrain or globe. Drag to orbit and tilt. Right-drag or choose Pan to move. On a trackpad, swipe sideways to turn or pinch to zoom. Safari also supports twisting to rotate. On touchscreens, pinch or drag with two fingers. The compass faces north when clicked. Use 2D for a flat overhead view.</p>
-<p><b>Compare maps</b><br>Choose a region, then click the historic map thumbnail in Layers to change the year. Areas outside a partial sheet show the terrain. Use 1× for natural elevation.</p>
+<p><b>Compare maps</b><br>Choose a region, then click the historic map thumbnail in Layers to change the year. Choose Inspect current map to see the sheet on its own. Scroll or pinch to zoom, drag to move and double-click or double-tap to toggle detail. Areas outside a partial sheet show the terrain. Use 1× for natural elevation.</p>
 <p><b>Archaeology</b><br>Turn on the layer and use Site legend on the map to select categories. Choose None first to isolate a category. Click Archaeology in Layers to search and filter by period.</p>
 <p><b>Compare with today</b><br>Switch on Modern map and adjust its opacity. Open Archaeology to search, filter and download the database. Numbered circles group sites near each other on screen. Select a record to centre it.</p>
 <p><b>Measure and mark</b><br>Select two points for horizontal distance. Click A or B to clear. Select Pin and click the terrain to add a marker. Click its name to edit or delete it. Press Escape to return to navigation.</p>

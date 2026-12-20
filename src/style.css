@@ -19,7 +19,7 @@ header{height:var(--head);display:flex;align-items:center;gap:12px;padding:0 var
 #region,.primary,.outline{padding:0 15px;height:38px;font-size:13px;letter-spacing:-.1px}
 #region{padding:0 10px;font-size:14px;min-width:0}
 #region span,#title,#demName,.model span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:950px){#forster span{display:none}#forster{padding:0 8px;flex:none}}
+@media(max-width:1090px){#forster span,#waterloo span{display:none}#forster,#waterloo{padding:0 8px;flex:none}}
 #region svg:first-child{color:var(--accent)}
 #export svg:last-child,#region svg:last-child,.map-name svg{width:15px;height:15px}
 .primary{background:var(--accent);color:white}
@@ -37,6 +37,7 @@ section{padding:18px 19px;border-top:1px solid var(--line)}
 h2{font-size:14px;font-weight:640;letter-spacing:-.23px;margin:0;height:21px}
 h2>svg{color:var(--accent)}
 h2 button{margin-left:auto}
+#eye{margin-left:0}
 #demInfo svg{width:16px}
 #mapSelect{display:block;position:relative;border:1px solid #dce1dc;margin-top:14px;width:100%;overflow:hidden}
 #preview{width:100%;height:clamp(72px,11vh,116px);display:block;object-fit:cover;object-position:50% 50%}
@@ -119,7 +120,7 @@ input[type=text],input[type=number],select{padding:8px;border:1px solid #c9d2cd;
 @media(max-width:760px){
   :root{--panel:0px;--head:58px;--pad:12px;--column:min(300px,87vw)}
   .brand{font-size:0;gap:0;padding:0 8px 0 0}.brand img{width:29px;height:29px}
-  header{gap:5px}#import span,#export span,#export svg:last-child,#region svg:first-child{display:none}
+  #waterloo{display:none}header{gap:5px}#import span,#export span,#export svg:last-child,#region svg:first-child{display:none}
   #import,#export{padding:0;width:36px;flex:none;height:35px}
   #region{font-size:13px;padding:0 4px;gap:4px}
   #compass svg{width:48px;height:48px}
