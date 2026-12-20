@@ -88,7 +88,7 @@ async function openAtlas(){
   }catch(e){notice(e.message,7000)}
 }
 $('forster').onclick=openAtlas
-if(location.hash==='#forster')openAtlas()
+if(['#forster','#forster-globe'].includes(location.hash))openAtlas()
 let view
 try { view=viewer(editPin,cluster=>sites.browse(cluster)) }
 catch(e) { notice('Enable WebGL 2 and hardware acceleration to view terrain.',0); throw e }

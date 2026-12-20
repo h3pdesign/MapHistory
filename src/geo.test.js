@@ -60,6 +60,7 @@ test('Forster journeys preserve station order, endpoints and date-line splits',a
     assert.ok(stops.length)
     stops.forEach(({properties,geometry},i)=>{
       assert.equal(properties.sequence,i+1)
+      assert.ok(properties.description?.trim(),properties.name+' needs a station entry')
       assert.match(properties.date,/^\d{4}(-\d{2}){0,2}$/)
       const [x,y]=geometry.coordinates
       assert.ok(Math.abs(x)<=180 && Math.abs(y)<=90)

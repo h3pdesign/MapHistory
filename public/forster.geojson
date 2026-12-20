@@ -19,7 +19,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Mit siebzehn Jahren läuft Georg Forster an Bord der Resolution aus. Sein Vater Reinhold leitet die naturkundlichen Untersuchungen. Die Adventure begleitet das Schiff."
    }
   },
   {
@@ -40,7 +41,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Vor Funchal ankern beide Schiffe zum ersten Mal seit der Abfahrt aus England. Nach wenigen Tagen führt der Kurs weiter zu den Kapverden."
    }
   },
   {
@@ -49,7 +51,7 @@
     "type": "Point",
     "coordinates": [
      -23.6,
-     15.0
+     15
     ]
    },
    "properties": {
@@ -61,7 +63,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "In der Bucht von Praia auf Santiago ergänzt die Expedition ihre Vorräte. Auf der Fahrt nach Süden überquert sie den Äquator."
    }
   },
   {
@@ -82,7 +85,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Am Fuß des Tafelbergs bereitet sich die Besatzung auf das Südpolarmeer vor. Der schwedische Naturforscher Anders Sparrman schließt sich den Forsters an."
    }
   },
   {
@@ -103,7 +107,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Die Schiffe überqueren den südlichen Polarkreis. Das dichter werdende Eis zwingt Cook, vorerst nach Nordosten abzudrehen."
    }
   },
   {
@@ -124,7 +129,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Nach vier Monaten auf See findet die Resolution im Fjord Schutz. Während die Mannschaft das Schiff instand setzt, sammeln die Forsters Pflanzen und beobachten Tiere."
    }
   },
   {
@@ -145,7 +151,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "In der Bucht von Meretoto trifft die Resolution die im Nebel verlorene Adventure wieder. Beide Schiffe bereiten die Fahrt in den tropischen Pazifik vor."
    }
   },
   {
@@ -166,7 +173,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Nach dem Aufenthalt an Tahitis Ostküste ankert Cook in der Matavai-Bucht. Hier hatte seine erste Expedition 1769 den Venusdurchgang beobachtet."
    }
   },
   {
@@ -180,7 +188,8 @@
     "sequence": 9,
     "date_precision": "day",
     "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
-    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage"
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "description": "Vor Fare gehen die Schiffe vor Anker. Von hier reist Mai auf der Adventure mit nach England."
    },
    "geometry": {
     "type": "Point",
@@ -201,7 +210,8 @@
     "sequence": 10,
     "date_precision": "month",
     "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
-    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage"
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "description": "Nach Huahine läuft die Expedition Raiatea an. Die Insel gehört zu den westlichen Gesellschaftsinseln. Mitte September setzen die Schiffe ihre Fahrt nach Westen fort."
    },
    "geometry": {
     "type": "Point",
@@ -222,7 +232,8 @@
     "sequence": 11,
     "date_precision": "day",
     "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
-    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage"
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "description": "An der Küste von ʻEua beginnt der erste Aufenthalt der Expedition in Tonga. Von hier ist bereits die Nachbarinsel Tongatapu zu sehen."
    },
    "geometry": {
     "type": "Point",
@@ -250,7 +261,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Auf Tongatapu begegnen die Forsters einer intensiv bewirtschafteten Insellandschaft. Wenige Tage später nehmen die Schiffe Kurs auf Neuseeland."
    }
   },
   {
@@ -271,7 +283,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "month",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Nach einem Sturm erreicht die Resolution den vereinbarten Treffpunkt ohne die Adventure. Die beiden Schiffe werden einander auf dieser Reise nicht mehr begegnen."
    }
   },
   {
@@ -285,7 +298,8 @@
     "sequence": 14,
     "date_precision": "day",
     "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
-    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage"
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "description": "Im Dezember quert die Resolution den Polarkreis erneut, diesmal im Pazifik. Kurz darauf versperrt Treibeis den Weg nach Süden."
    },
    "geometry": {
     "type": "Point",
@@ -306,7 +320,8 @@
     "sequence": 15,
     "date_precision": "day",
     "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
-    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage"
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "description": "Nach einem Bogen nach Norden dringt Cook bei etwa 109° westlicher Länge ein drittes Mal über den Polarkreis vor."
    },
    "geometry": {
     "type": "Point",
@@ -334,7 +349,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Bei 71°10′ südlicher Breite und 106°54′ westlicher Länge endet der Vorstoß ins Eis. Weiter nach Süden gelangt die Resolution auf dieser Reise nicht."
    }
   },
   {
@@ -355,7 +371,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Die Resolution ankert vor Hanga Roa. Die steinernen Figuren und die Plattformen von Rapa Nui beschäftigen die Reisenden auch nach ihrer Abfahrt."
    }
   },
   {
@@ -376,7 +393,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "In der Bucht von Vaitahu auf Tahuata kommt es beim Handel zu tödlicher Gewalt. Ein Inselbewohner wird nach dem Diebstahl eines Eisenstücks erschossen."
    }
   },
   {
@@ -397,7 +415,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "month",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Zum zweiten Mal erreicht Forster Tahiti. Im April und Mai 1774 erlebt die Expedition unter anderem die Versammlung einer großen Kanuflotte."
    }
   },
   {
@@ -418,7 +437,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "month",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Nach dem zweiten Aufenthalt auf Tahiti kehrt die Resolution nach Huahine zurück. Die Fahrt führt danach noch einmal nach Raiatea."
    }
   },
   {
@@ -439,7 +459,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Bewohner von Niue widersetzen sich der Landung der Fremden. Der Aufenthalt ist kurz, die Resolution segelt weiter nach Tonga."
    }
   },
   {
@@ -460,7 +481,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Beim zweiten Besuch in Tonga ankert Cook vor Nomuka. Die Insel liegt nördlich von Tongatapu, wo die Expedition im Vorjahr Halt gemacht hatte."
    }
   },
   {
@@ -481,7 +503,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "In Port Sandwich an der Südostküste von Malakula beginnt die Erkundung mehrerer Inseln des heutigen Vanuatu."
    }
   },
   {
@@ -495,7 +518,8 @@
     "sequence": 24,
     "date_precision": "month",
     "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
-    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage"
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "description": "Ein Landungsversuch auf Erromango endet in einem gewaltsamen Zusammenstoß. Am nächsten Tag erreicht die Resolution Tanna."
    },
    "geometry": {
     "type": "Point",
@@ -523,7 +547,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Der Ankerplatz trägt heute den Namen des Schiffs. Während des Aufenthalts auf Tanna beobachten die Forsters den tätigen Vulkan Yasur."
    }
   },
   {
@@ -544,7 +569,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Durch eine Passage im Riff erreicht Cook die Küste bei Balade. Die Expedition bleibt mehrere Tage im Norden des heutigen Neukaledoniens."
    }
   },
   {
@@ -565,7 +591,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Auf dem Weg nach Neuseeland kommt die Norfolkinsel in Sicht. Die hohen, gerade gewachsenen Araukarien fallen der Besatzung besonders auf."
    }
   },
   {
@@ -586,7 +613,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "month",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Zum dritten Mal auf dieser Reise macht die Resolution im Queen Charlotte Sound Halt. Im November beginnt die lange Fahrt ostwärts durch den Südpazifik."
    }
   },
   {
@@ -600,7 +628,8 @@
     "sequence": 29,
     "date_precision": "day",
     "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
-    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage"
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "description": "Die Mannschaft verbringt Weihnachten in einer geschützten Bucht Feuerlands. Hier begegnen die Reisenden den Menschen, die in Kanus zwischen den Inseln unterwegs sind."
    },
    "geometry": {
     "type": "Point",
@@ -628,7 +657,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Die Resolution rundet das südliche Ende des südamerikanischen Archipels. Von hier führt die Suche nach Land in den Südatlantik."
    }
   },
   {
@@ -649,7 +679,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "An der Nordküste Südgeorgiens gehen Mitglieder der Expedition in der Possession Bay an Land. Wenige Tage später erkennt Cook, dass es sich um eine Insel handelt."
    }
   },
   {
@@ -670,7 +701,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "month",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Die Expedition sichtet weitere eisbedeckte Inseln. Bald danach gibt Cook die Suche nach einem bewohnbaren Südkontinent auf und steuert das Kap der Guten Hoffnung an."
    }
   },
   {
@@ -691,7 +723,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Mehr als zwei Jahre nach dem ersten Besuch liegt die Resolution wieder in der Tafelbucht. Post aus Europa und Nachrichten über die Adventure erreichen die Reisenden."
    }
   },
   {
@@ -712,7 +745,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Auf der Heimreise macht die Resolution in der britischen Versorgungsstation im Südatlantik Halt. Nach sechs Tagen geht es weiter nach Ascension."
    }
   },
   {
@@ -733,7 +767,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "In der Cross Bay vor Ascension ankert die Resolution kurz vor der Überquerung des Äquators. Nächste Inselstation der Heimreise sind die Azoren."
    }
   },
   {
@@ -747,7 +782,8 @@
     "sequence": 36,
     "date_precision": "day",
     "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
-    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage"
+    "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
+    "description": "Vor Faial liegt die Resolution zum letzten Mal vor der Rückkehr nach England vor Anker. Am 19. Juli beginnt die letzte Etappe."
    },
    "geometry": {
     "type": "Point",
@@ -775,7 +811,8 @@
     "source": "https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 3–11",
+    "description": "Nach drei Jahren erreicht die Resolution die Reede vor Portsmouth. Georg und Reinhold Forster gehen an Land und reisen mit Cook nach London."
    }
   },
   {
@@ -805,7 +842,7 @@
       ],
       [
        -23.6,
-       15.0
+       15
       ],
       [
        -25,
@@ -1287,7 +1324,7 @@
     "type": "Point",
     "coordinates": [
      8.27,
-     50.0
+     50
     ]
    },
    "properties": {
@@ -1299,7 +1336,8 @@
     "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Georg Forster und der junge Alexander von Humboldt verlassen Mainz. Aus den Reiseaufzeichnungen entstehen später die Ansichten vom Niederrhein."
    }
   },
   {
@@ -1320,7 +1358,8 @@
     "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Am Zusammenfluss von Rhein und Mosel besucht Forster die Festung Ehrenbreitstein. Die Aussicht auf das Rheintal gehört zu den frühen Motiven seines Reiseberichts."
    }
   },
   {
@@ -1333,7 +1372,8 @@
     "accuracy": "approximate",
     "sequence": 3,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "In Bonn nehmen die beiden Naturforscher die naturhistorischen Sammlungen in Augenschein."
    },
    "geometry": {
     "type": "Point",
@@ -1361,7 +1401,8 @@
     "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Forster sieht den Kölner Dom als unvollendeten Bau. Sein Bericht beschreibt, wie die gotische Architektur auf den Betrachter wirkt."
    }
   },
   {
@@ -1382,7 +1423,8 @@
     "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Die Gemäldegalerie mit flämischen, niederländischen und italienischen Werken gehört zu den wichtigsten Kunststationen der Reise."
    }
   },
   {
@@ -1403,7 +1445,8 @@
     "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Von Düsseldorf führt der Weg vom Rhein weg nach Westen. Aachen bildet den Übergang zur nächsten Etappe nach Lüttich."
    }
   },
   {
@@ -1424,7 +1467,8 @@
     "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Im Tal der Maas erreichen die Reisenden Lüttich. Die politischen Umbrüche im Fürstbistum fallen in die Zeit ihrer Reise."
    }
   },
   {
@@ -1445,7 +1489,8 @@
     "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Auf der Strecke zwischen Lüttich und Brüssel liegt die Universitätsstadt Löwen im damaligen Brabant."
    }
   },
   {
@@ -1466,7 +1511,8 @@
     "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Brüssel wird zum Ausgangspunkt eines Abstechers ins revolutionäre Frankreich. Die Reisenden wollen Gerüchten über eine Gegenrevolution nachgehen."
    }
   },
   {
@@ -1487,7 +1533,8 @@
     "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Trotz der Warnungen vor Unruhen reisen Forster und Humboldt nach Lille. Der Abstecher gibt ihnen einen ersten Eindruck von Frankreich nach 1789."
    }
   },
   {
@@ -1508,7 +1555,8 @@
     "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "An der französischen Nordseeküste erreicht die Reise Dünkirchen. Anschließend führt der Weg zurück in die südlichen Niederlande."
    }
   },
   {
@@ -1529,7 +1577,8 @@
     "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Über die Hafenstadt an der Schelde führt die Reise weiter nach Norden, in Richtung Rotterdam."
    }
   },
   {
@@ -1550,7 +1599,8 @@
     "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Rotterdam ist eine der ersten großen Hafenstädte der niederländischen Etappe. Zwischen den Städten reisen die beiden auch auf Kanälen."
    }
   },
   {
@@ -1571,7 +1621,8 @@
     "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Auf der Strecke durch Holland beobachtet Forster, wie Kanäle, Deiche und Windmühlen die Landschaft prägen."
    }
   },
   {
@@ -1584,7 +1635,8 @@
     "accuracy": "approximate",
     "sequence": 15,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Im botanischen Garten der Universität finden die beiden Reisenden Gelegenheit, die Pflanzensammlungen zu studieren."
    },
    "geometry": {
     "type": "Point",
@@ -1604,7 +1656,8 @@
     "accuracy": "approximate",
     "sequence": 16,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "In Haarlem besuchen Forster und Humboldt eine Tulpenausstellung. Die Reise fällt mitten in die niederländische Blütezeit der Tulpen im Frühjahr."
    },
    "geometry": {
     "type": "Point",
@@ -1632,7 +1685,8 @@
     "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Amsterdam gehört zu den letzten Stationen in Holland. Am 5. Mai gehen die Reisenden an der niederländischen Küste an Bord eines Schiffs nach England."
    }
   },
   {
@@ -1653,7 +1707,8 @@
     "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Forster wohnt bei seiner Schwester Virginia. In London trifft er William Hodges wieder, der auf der Resolution als Maler mitgereist war."
    }
   },
   {
@@ -1666,7 +1721,8 @@
     "accuracy": "approximate",
     "sequence": 19,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Die königlichen Gärten in Kew stehen für den Austausch botanischer Kenntnisse zwischen den britischen Expeditionen und den Sammlungen in London."
    },
    "geometry": {
     "type": "Point",
@@ -1686,7 +1742,8 @@
     "accuracy": "approximate",
     "sequence": 20,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Nach etwa einem Monat in London brechen die beiden nach Westen auf. Die Kurstadt Bath liegt auf dem Weg nach Bristol."
    },
    "geometry": {
     "type": "Point",
@@ -1706,7 +1763,8 @@
     "accuracy": "approximate",
     "sequence": 21,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Die Hafenstadt im Südwesten Englands ist eine Station zwischen Bath und den Fabriken der englischen Midlands."
    },
    "geometry": {
     "type": "Point",
@@ -1726,7 +1784,8 @@
     "accuracy": "approximate",
     "sequence": 22,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "In der Soho Manufactory und der Münzstätte beobachten Forster und Humboldt die arbeitsteilige industrielle Produktion."
    },
    "geometry": {
     "type": "Point",
@@ -1746,7 +1805,8 @@
     "accuracy": "approximate",
     "sequence": 23,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Im Peak District erkunden die beiden Reisenden bewaldete Täler und Hochmoore. Der Punkt steht für die Region."
    },
    "geometry": {
     "type": "Point",
@@ -1766,7 +1826,8 @@
     "accuracy": "approximate",
     "sequence": 24,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Von Dover setzen Forster und Humboldt über den Ärmelkanal. Die englische Etappe ihrer Reise geht zu Ende."
    },
    "geometry": {
     "type": "Point",
@@ -1786,7 +1847,8 @@
     "accuracy": "approximate",
     "sequence": 25,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Nach der Landung in Calais fahren die Reisenden mit der Postkutsche durch Nordfrankreich nach Paris."
    },
    "geometry": {
     "type": "Point",
@@ -1814,7 +1876,8 @@
     "source": "https://openscience.ub.uni-mainz.de/server/api/core/bitstreams/09533a5a-db95-4346-aa16-cb55e8d93e16/content",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "In Paris laufen die Vorbereitungen für das Föderationsfest. Forster und Humboldt helfen auf dem Marsfeld bei den Erdarbeiten."
    }
   },
   {
@@ -1827,7 +1890,8 @@
     "accuracy": "approximate",
     "sequence": 27,
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 19",
+    "description": "Fünf Tage nach der Abreise aus Paris erreicht Forster Mainz. Die Reise mit Humboldt hat fast vier Monate gedauert."
    },
    "geometry": {
     "type": "Point",
@@ -1852,7 +1916,7 @@
      [
       [
        8.27,
-       50.0
+       50
       ],
       [
        7.59,
@@ -1988,7 +2052,8 @@
     "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2",
+    "description": "Der zehnjährige Georg bricht mit seinem Vater Reinhold auf. Ihr Ziel sind die Siedlungen deutscher Auswanderer an der Wolga."
    }
   },
   {
@@ -2009,7 +2074,8 @@
     "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2",
+    "description": "In der russischen Hauptstadt beginnt der amtliche Teil von Reinhold Forsters Auftrag. Die weitere Reise führt über Moskau an die Wolga."
    }
   },
   {
@@ -2022,7 +2088,8 @@
     "accuracy": "approximate",
     "sequence": 3,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2",
+    "description": "Von Moskau aus ziehen Vater und Sohn weiter nach Osten. Die nächste große Station ist die Garnisonsstadt Saratow."
    },
    "geometry": {
     "type": "Point",
@@ -2042,7 +2109,8 @@
     "accuracy": "approximate",
     "sequence": 4,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2",
+    "description": "Saratow ist Verwaltungssitz der Siedlungen an der unteren Wolga. Reinhold soll die Lebensbedingungen der Kolonisten untersuchen."
    },
    "geometry": {
     "type": "Point",
@@ -2070,7 +2138,8 @@
     "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2",
+    "description": "Bei Zarizyn, dem heutigen Wolgograd, erreichen die Forsters den südlichen Teil ihrer Wolgareise. Von hier erkunden sie die Steppe."
    }
   },
   {
@@ -2083,7 +2152,8 @@
     "accuracy": "approximate",
     "sequence": 6,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2",
+    "description": "Am salzhaltigen Eltonsee beobachten Vater und Sohn Vögel. Zu ihren Funden gehört die schwarz gefärbte Mohrenlerche."
    },
    "geometry": {
     "type": "Point",
@@ -2103,7 +2173,8 @@
     "accuracy": "approximate",
     "sequence": 7,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2",
+    "description": "Die Reise führt bis zu den Sanddünen im Norden des Kaspischen Tieflands. Der Punkt markiert die Region, der genaue Weg ist unsicher."
    },
    "geometry": {
     "type": "Point",
@@ -2123,7 +2194,8 @@
     "accuracy": "approximate",
     "sequence": 8,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2",
+    "description": "Auf dem Rückweg durch das Wolgagebiet kommen die Forsters erneut nach Saratow. Ihre Beobachtungen bilden die Grundlage für Reinholds Bericht."
    },
    "geometry": {
     "type": "Point",
@@ -2143,7 +2215,8 @@
     "accuracy": "approximate",
     "sequence": 9,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2",
+    "description": "Über Moskau kehren die Reisenden aus dem Wolgagebiet nach St. Petersburg zurück."
    },
    "geometry": {
     "type": "Point",
@@ -2171,7 +2244,8 @@
     "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
     "accuracy": "approximate",
     "date_precision": "month",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2",
+    "description": "Ende Oktober treffen Vater und Sohn in der Hauptstadt ein. Reinholds kritischer Bericht über die Siedlungen führt zu einem langen Streit mit den Behörden."
    }
   },
   {
@@ -2184,7 +2258,8 @@
     "accuracy": "approximate",
     "sequence": 11,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2",
+    "description": "Nach Monaten ohne die erhoffte Bezahlung entschließt sich Reinhold, mit Georg nach England zu gehen. Die Seeroute ist schematisch."
    },
    "geometry": {
     "type": "Point",
@@ -2212,7 +2287,8 @@
     "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
     "accuracy": "approximate",
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 1–2",
+    "description": "Vater und Sohn gehen in London von Bord. Georg ist fast zwölf Jahre alt und beginnt in England einen neuen Lebensabschnitt."
    }
   },
   {
@@ -2366,7 +2442,8 @@
     "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "An der Akademie in Warrington unterrichtet Reinhold Forster. Georg hilft seinem Vater bei naturkundlichen und sprachlichen Arbeiten."
    }
   },
   {
@@ -2387,7 +2464,8 @@
     "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "In London arbeitet der junge Forster an Übersetzungen. Zu seinen frühen Themen gehören die Reisen des schwedischen Naturforschers Pehr Kalm."
    }
   },
   {
@@ -2400,7 +2478,8 @@
     "accuracy": "approximate",
     "sequence": 3,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "Mit dem Schiff erreicht Forster die normannische Küste. Von Dieppe reist er durch das französische Hinterland nach Paris."
    },
    "geometry": {
     "type": "Point",
@@ -2428,7 +2507,8 @@
     "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "Nach dem Erscheinen seines englischen Reiseberichts sucht Forster in Paris den Austausch mit französischen Gelehrten."
    }
   },
   {
@@ -2449,7 +2529,8 @@
     "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "In Berlin wohnt Forster bei dem Verleger Spener. Hier knüpft er Kontakte und bespricht die Übersetzung naturgeschichtlicher Werke."
    }
   },
   {
@@ -2470,7 +2551,8 @@
     "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "Am Collegium Carolinum unterrichtet Forster Naturgeschichte. Kassel wird für mehrere Jahre sein Lebensmittelpunkt."
    }
   },
   {
@@ -2483,7 +2565,8 @@
     "accuracy": "approximate",
     "sequence": 7,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "Bei seinen Aufenthalten in Göttingen ist Forster häufig zu Gast bei der Familie Heyne. Hier lernt er seine spätere Frau Therese näher kennen."
    },
    "geometry": {
     "type": "Point",
@@ -2503,7 +2586,8 @@
     "accuracy": "approximate",
     "sequence": 8,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "In Leipzig trifft Forster seinen Vater wieder und besucht mit seinem Verleger die Buchmesse."
    },
    "geometry": {
     "type": "Point",
@@ -2523,7 +2607,8 @@
     "accuracy": "approximate",
     "sequence": 9,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "Auf der Reise nach Wilna bleibt Forster mehrere Wochen in Dresden. Neben den Begegnungen mit Gelehrten beschäftigt ihn die Gemäldesammlung."
    },
    "geometry": {
     "type": "Point",
@@ -2543,7 +2628,8 @@
     "accuracy": "approximate",
     "sequence": 10,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "Von Dresden aus reist Forster für einige Tage nach Prag, bevor er seinen Weg nach Wien fortsetzt."
    },
    "geometry": {
     "type": "Point",
@@ -2563,7 +2649,8 @@
     "accuracy": "approximate",
     "sequence": 11,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "In Wien besucht Forster Gelehrte und naturkundliche Sammlungen. Der Aufenthalt dauert länger als geplant, obwohl man ihn in Wilna erwartet."
    },
    "geometry": {
     "type": "Point",
@@ -2583,7 +2670,8 @@
     "accuracy": "approximate",
     "sequence": 12,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "Nach dem Aufenthalt in Wien führt die Reise durch Warschau. Bis zur neuen Professur in Wilna liegt noch eine lange Landstrecke vor ihm."
    },
    "geometry": {
     "type": "Point",
@@ -2603,7 +2691,8 @@
     "accuracy": "approximate",
     "sequence": 13,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "In Grodno tagt während Forsters Besuch der polnisch-litauische Reichstag. Anschließend setzt er die Reise nach Wilna fort."
    },
    "geometry": {
     "type": "Point",
@@ -2631,7 +2720,8 @@
     "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "An der Universität im heutigen Vilnius übernimmt Forster die Professur für Naturgeschichte."
    }
   },
   {
@@ -2640,7 +2730,7 @@
     "type": "Point",
     "coordinates": [
      8.27,
-     50.0
+     50
     ]
    },
    "properties": {
@@ -2652,7 +2742,8 @@
     "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "Forster übernimmt die Leitung der Universitätsbibliothek. Von Mainz aus startet er 1790 mit Alexander von Humboldt zur Reise an den Niederrhein."
    }
   },
   {
@@ -2673,7 +2764,8 @@
     "source": "https://lagis.hessen.de/de/personen/hessische-biografie/alle-eintraege/9239",
     "accuracy": "approximate",
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "Als Abgeordneter der Mainzer Republik reist Forster zum französischen Nationalkonvent. Die Rückkehr nach Mainz wird ihm durch die politischen Ereignisse verwehrt."
    }
   },
   {
@@ -2686,7 +2778,8 @@
     "accuracy": "approximate",
     "sequence": 17,
     "date_precision": "year",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "Im Schweizer Jura trifft Forster seine Familie noch einmal. Für wenige Tage kommen sie in einer abgelegenen Pension in Travers zusammen."
    },
    "geometry": {
     "type": "Point",
@@ -2706,7 +2799,8 @@
     "accuracy": "approximate",
     "sequence": 18,
     "date_precision": "day",
-    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22"
+    "reference": "Andrea Wulf, Der Reisende (2026), Kap. 2, 12–18, 21–22",
+    "description": "Georg Forster stirbt mit 39 Jahren in Paris. Seine Frau Therese beginnt nach seinem Tod, sich um seinen schriftlichen Nachlass zu kümmern."
    },
    "geometry": {
     "type": "Point",
