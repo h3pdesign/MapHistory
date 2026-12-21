@@ -430,7 +430,8 @@ $('export').onclick=()=>{
   if(map) option(Globe,'Google Earth · KMZ','Historic image draped on Google Earth terrain','kmz')
 }
 $('sources').onclick=$('demInfo').onclick=()=>{
-  modal('Data sources',`<p><b>Current terrain</b><br>${d?d.nx+' × '+d.ny+ ' '+t('cells')+' · '+d.min.toFixed(1)+ ' '+t('to')+' '+d.max.toFixed(1)+' m<br>'+d.interval+' '+t('m contour interval')+' · WGS 84':'Loading'}</p>
+  modal('Data sources',`<p><a href="https://h3pdesign.github.io/MapHistory/privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+  <p><b>Current terrain</b><br>${d?d.nx+' × '+d.ny+ ' '+t('cells')+' · '+d.min.toFixed(1)+ ' '+t('to')+' '+d.max.toFixed(1)+' m<br>'+d.interval+' '+t('m contour interval')+' · WGS 84':'Loading'}</p>
   <p><b>Bundled elevation</b><br><a href="https://registry.opendata.aws/copernicus-dem/" target="_blank">Copernicus GLO-30</a> is a modern surface model, including vegetation and buildings. Display relief is smoothed and sea-level areas are tinted blue. Elevation data ${demCredit}</p>
   <p><b>Archaeology</b><br><a href="https://kulturarv.slks.dk/data" target="_blank">Fund og Fortidsminder</a> · SLKS, CC0. Rügen uses public <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a> (ODbL) and Wikidata (CC0). Snapshot 20 December 2026. Locations may be approximate or grouped. Records do not grant access to land.</p>
   <p><b>Modern map</b><br>Bundled regions use <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a>, © OpenMapTiles and © OpenStreetMap contributors. Imported terrain uses © OpenStreetMap contributors, © Natural Earth Data, © GEBCO Bathymetric Compilation Group 2019, © <a href="https://terrestris.de/produkte/free-osm-wms/" target="_blank">terrestris</a>. Bundled images are snapshots.</p>
