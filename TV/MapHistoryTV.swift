@@ -9,23 +9,33 @@ struct MapHistoryTV: App {
 
 private struct Earth: View {
     let center: Position
-    let flat, historic: Bool
+    let flat: Bool
+    let chart:Int
     let zoom: Double
     let entries: [Entry]
     let selected: Int
     let paths: [[Position]]
-    private static let maps = ["earth-relief","sharpe1847"].map { name in
-        Bundle.main.path(forResource:name,ofType:"webp").flatMap { UIImage(contentsOfFile:$0) } ?? UIImage()
+    nonisolated private static func map(_ chart:Int)->UIImage? {
+        if chart==2 {return CollectionFiles.image("roberts1784.webp",limit:6144)}
+        let name=chart==1 ? "sharpe1847":"earth-relief"
+        return Bundle.main.path(forResource:name,ofType:"webp").flatMap { UIImage(contentsOfFile:$0) }
     }
+    @State private var image:UIImage?
     var body: some View {
         GeometryReader { geo in
             let size=geo.size
             let rad=Double.pi/180
             let cy=center.y*rad
-            Rectangle().fill(.white)
-                .colorEffect(ShaderLibrary.atlasEarth(
-                    .float2(size),.float2(Float(center.x*rad),Float(cy)),.float(Float(zoom)),
-                    .float(flat ? 1:0),.float(historic ? 1:0),.image(Image(uiImage: Self.maps[historic ? 1:0]))))
+            if let image {
+                if !flat,let dem=Elevation.globe {
+                    TerrainModel(image:image,dem:dem,camera:TerrainCamera(center:CGPoint(x:center.x*rad,y:cy),zoom:zoom,globe:true,chart:chart))
+                } else {
+                    Rectangle().fill(.white)
+                        .colorEffect(ShaderLibrary.atlasEarth(
+                            .float2(size),.float2(Float(center.x*rad),Float(cy)),.float(Float(zoom)),
+                            .float(flat ? 1:0),.float(Float(chart)),.image(Image(uiImage:image))))
+                }
+            }
             Canvas { ctx, size in
                 let radius=min(size.width,size.height)*0.46*zoom
                 func project(_ p: Position) -> CGPoint? {
@@ -39,7 +49,9 @@ private struct Earth: View {
                         x1=cos(y)*sin(dx)
                         y1=sin(cy)*cos(y)*cos(dx)-cos(cy)*sin(y)
                     }
-                    return CGPoint(x:size.width/2+x1*radius,y:size.height/2+y1*radius)
+                    let grid=flat ? nil:Elevation.globe
+                    let r=radius*(1+(grid?.height(0.5+p.x/360,0.5-p.y/180) ?? 0)*(grid?.grid.rise ?? 0))
+                    return CGPoint(x:size.width/2+x1*r,y:size.height/2+y1*r)
                 }
                 for points in paths {
                     var path=Path()
@@ -67,6 +79,12 @@ private struct Earth: View {
                 if entries.indices.contains(selected){marker(entries[selected].position,active:true)}
             }
         }.clipped()
+        .task(id:chart){
+            image=nil
+            let id=chart
+            let next=await Task.detached {Earth.map(id)}.value
+            if !Task.isCancelled {image=next}
+        }
     }
 }
 
@@ -82,7 +100,7 @@ struct AtlasTV: View {
     @State private var playing=false
     @State private var full=false
     @State private var flat=false
-    @State private var historic=false
+    @State private var chart=2
     @State private var zoom=1.0
     @State private var failed=false
     @AppStorage("languageDE") private var de=Locale.preferredLanguages.first?.hasPrefix("de")==true
@@ -122,7 +140,7 @@ struct AtlasTV: View {
             RadialGradient(colors:[Color(red:0.11,green:0.31,blue:0.34),Color(red:0.025,green:0.09,blue:0.14)],center:.center,startRadius:20,endRadius:1500).ignoresSafeArea()
             HStack(spacing:45){
                 if !full { controls.frame(width:690) }
-                Earth(center:current?.position ?? Position(x:30,y:28),flat:flat,historic:historic,zoom:zoom,entries:entries,selected:selected,paths:routes)
+                Earth(center:current?.position ?? Position(x:30,y:28),flat:flat,chart:chart,zoom:zoom,entries:entries,selected:selected,paths:routes)
                     .overlay(alignment:.bottom){
                         if full,let e=current {
                             Text(e.date+"   ·   "+e.title).font(.headline).padding().background(.ultraThinMaterial,in:Capsule())
@@ -204,12 +222,12 @@ struct AtlasTV: View {
                 }
                 HStack(spacing:24){
                     Button {flat.toggle()} label:{Image(systemName:flat ? "globe":"map")}
-                    Button {historic.toggle()} label:{Text(historic ? tr("Relief","Relief"):"1847")}
+                    Button(["Relief","1847","1784"][chart]){chart=(chart+2)%3}
                     Button {zoom=zoom>=4 ? 1:zoom*2} label:{Text("\(Int(zoom))×")}
                     Button {full=true} label:{Image(systemName:"arrow.up.left.and.arrow.down.right")}
                     Button(de ? "EN":"DE"){de.toggle();load()}
                 }
-                Text(historic ? "Lowry & Sharpe · 1847" : "Natural Earth · MapHistory").font(.system(size:20)).foregroundStyle(.secondary)
+                Text(["Natural Earth · MapHistory","Lowry & Sharpe · 1847","Henry Roberts · 1784"][chart]+(chart==0 ? "":tr(" · Modern polar relief"," · Modernes Polarrelief"))).font(.system(size:20)).foregroundStyle(.secondary)
             }
         }
     }

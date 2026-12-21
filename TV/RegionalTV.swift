@@ -7,17 +7,9 @@ private struct Region: Decodable,Identifiable {
     }
     let id:String
     let title:[String]
-    let aspect:Double
+    let aspect,rise:Double
     let nx,ny:Int
     let layers:[Sheet]
-    func relief() -> UIImage? {
-        guard let data=try? Data(contentsOf:CollectionFiles.url(id+".gray")),data.count==nx*ny,
-              let source=CGDataProvider(data:data as CFData),
-              let image=CGImage(width:nx,height:ny,bitsPerComponent:8,bitsPerPixel:8,bytesPerRow:nx,
-                space:CGColorSpaceCreateDeviceGray(),bitmapInfo:[],provider:source,decode:nil,shouldInterpolate:true,intent:.defaultIntent)
-        else {return nil}
-        return UIImage(cgImage:image)
-    }
 }
 private struct Site:Decodable {
     let x,y:Double
@@ -33,7 +25,8 @@ struct RegionalTV: View {
     @State private var site=0
     @State private var sites=[Site]()
     @State private var image:UIImage?
-    @State private var dem:UIImage?
+    @State private var dem:Elevation?
+    @State private var angle = -Double.pi/20
     @State private var terrain=true
     @State private var archaeology=false
     @State private var full=false
@@ -46,7 +39,8 @@ struct RegionalTV: View {
     private func load(_ region:Region){
         site=0;layer=0;x=0.5;y=0.5;zoom=1
         sites=CollectionFiles.read(region.id) ?? []
-        dem=region.relief()
+        angle = -Double.pi/20
+        dem=Elevation(region.id,.init(nx:region.nx,ny:region.ny,rise:region.rise))
     }
     private func select(_ i:Int){
         guard sites.indices.contains(i) else {return}
@@ -62,6 +56,9 @@ struct RegionalTV: View {
                         Button(region.title[lang]){picker="regions"}
                         Button(sheet.title[lang]+" "+sheet.year[lang]){picker="maps"}.lineLimit(1)
                         Button(terrain ? "2D":"3D"){terrain.toggle()}
+                        if terrain {
+                            Button {angle=(angle+Double.pi/6).truncatingRemainder(dividingBy:2*Double.pi)} label:{Image(systemName:"rotate.right")}
+                        }
                         Button(tr("Sites","Fundorte")){
                             archaeology.toggle()
                             if archaeology {select(site)} else {x=0.5;y=0.5;zoom=1}
@@ -73,28 +70,37 @@ struct RegionalTV: View {
                     let size=geo.size
                     let w=min(size.width,size.height*region.aspect)*zoom
                     let h=w/region.aspect
+                    let camera=TerrainCamera(center:CGPoint(x:x,y:y),aspect:region.aspect,zoom:zoom,yaw:angle)
                     ZStack {
                         if let image,let dem {
-                            ZStack {
-                                Color(red:0.68,green:0.7,blue:0.56)
-                                Image(uiImage:image).resizable()
-                                if archaeology {
-                                    Canvas { ctx,_ in
-                                        for (i,p) in sites.enumerated() where i != site {
-                                            let dot=Path(ellipseIn:CGRect(x:p.x*w-4,y:p.y*h-4,width:8,height:8))
-                                            ctx.fill(dot,with:.color(.indigo));ctx.stroke(dot,with:.color(.white),lineWidth:1)
-                                        }
-                                        if sites.indices.contains(site){
-                                            let p=sites[site]
-                                            let mark=Path(ellipseIn:CGRect(x:p.x*w-14,y:p.y*h-14,width:28,height:28))
-                                            ctx.fill(mark,with:.color(.orange));ctx.stroke(mark,with:.color(.white),lineWidth:4)
-                                        }
+                            if terrain {
+                                TerrainModel(image:image,dem:dem,camera:camera)
+                            } else {
+                                ZStack {
+                                    Color(red:0.68,green:0.7,blue:0.56)
+                                    Image(uiImage:image).resizable()
+                                }.frame(width:w,height:h)
+                                .position(x:size.width/2+(0.5-x)*w,y:size.height/2+(0.5-y)*h)
+                            }
+                            if archaeology {
+                                let raised=terrain
+                                Canvas { ctx,_ in
+                                    func location(_ p:Site)->CGPoint {
+                                        if raised {return camera.project(p.x,p.y,in:size,on:dem)}
+                                        return CGPoint(x:size.width/2+(p.x-camera.center.x)*w,y:size.height/2+(p.y-camera.center.y)*h)
+                                    }
+                                    for (i,p) in sites.enumerated() where i != site {
+                                        let point=location(p)
+                                        let dot=Path(ellipseIn:CGRect(x:point.x-4,y:point.y-4,width:8,height:8))
+                                        ctx.fill(dot,with:.color(.indigo));ctx.stroke(dot,with:.color(.white),lineWidth:1)
+                                    }
+                                    if sites.indices.contains(site){
+                                        let point=location(sites[site])
+                                        let mark=Path(ellipseIn:CGRect(x:point.x-14,y:point.y-14,width:28,height:28))
+                                        ctx.fill(mark,with:.color(.orange));ctx.stroke(mark,with:.color(.white),lineWidth:4)
                                     }
                                 }
-                            }.frame(width:w,height:h)
-                            .layerEffect(ShaderLibrary.regionalRelief(.float2(CGSize(width:w,height:h)),.image(Image(uiImage:dem))),maxSampleOffset:CGSize(width:0,height:0.02*h),isEnabled:terrain)
-                            .rotation3DEffect(.degrees(terrain ? 24:0),axis:(x:1,y:0,z:0),perspective:0.25)
-                            .position(x:size.width/2+(0.5-x)*w,y:size.height/2+(0.5-y)*h*(terrain ? 0.914:1))
+                            }
                         } else {ProgressView().position(x:size.width/2,y:size.height/2)}
                     }.frame(width:size.width,height:size.height).clipped()
                 }
@@ -115,13 +121,17 @@ struct RegionalTV: View {
                     Color.clear.contentShape(Rectangle()).focusable()
                         .onTapGesture {zoom=zoom>=3 ? 1:zoom+1;if zoom==1{x=0.5;y=0.5}}
                         .onMoveCommand { direction in
+                            var dx=0.0,dy=0.0
                             switch direction {
-                            case .left:x=max(0,x-0.18/zoom)
-                            case .right:x=min(1,x+0.18/zoom)
-                            case .up:y=max(0,y-0.18/zoom)
-                            case .down:y=min(1,y+0.18/zoom)
+                            case .left:dx = -1
+                            case .right:dx=1
+                            case .up:dy = -1
+                            case .down:dy=1
                             default:break
                             }
+                            let a=terrain ? angle:0
+                            x=min(1,max(0,x+(dx*cos(a)+dy*sin(a))*0.18/zoom))
+                            y=min(1,max(0,y+(dy*cos(a)-dx*sin(a))*0.18/zoom))
                         }.onExitCommand {full=false}
                 }
             }

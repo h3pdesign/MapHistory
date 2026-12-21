@@ -31,27 +31,42 @@ private struct Battlefield:View {
     let time:Double
     let selected:Int?
     let map:UIImage
+    let terrain:Bool
+    let angle:Double
     var body: some View {
-        Image(uiImage:map).resizable().brightness(-0.115).contrast(1.18)
-            .overlay {
-                Canvas {ctx,size in
-                    ctx.scaleBy(x:size.width/1200,y:size.height/702)
+        let dem=terrain ? Elevation.waterloo:nil
+        let camera=TerrainCamera(aspect:1200.0/702,yaw:angle)
+        ZStack {
+            Group {
+                if let dem {TerrainModel(image:map,dem:dem,camera:camera)}
+                else {Image(uiImage:map).resizable()}
+            }.brightness(-0.115).contrast(1.18)
+            Canvas {ctx,size in
+                    let k=size.width/1200
+                    ctx.scaleBy(x:k,y:k)
+                    func project(_ p:CGPoint)->CGPoint {
+                        guard let dem else {return p}
+                        let point=camera.project(p.x/1200,p.y/702,in:size,on:dem)
+                        return CGPoint(x:point.x/k,y:point.y/k)
+                    }
                     for a in battle.battles where a[0]<=time && time<a[1] {
-                        let spot=Path(ellipseIn:CGRect(x:a[2]-25,y:a[3]-25,width:50,height:50))
+                        let center=project(CGPoint(x:a[2],y:a[3]))
+                        let spot=Path(ellipseIn:CGRect(x:center.x-25,y:center.y-25,width:50,height:50))
                         ctx.fill(spot,with:.color(.orange.opacity(0.55)))
                         ctx.stroke(spot,with:.color(.red),lineWidth:3)
                     }
                     for a in battle.fire where a[0]<=time && time<a[1] {
                         guard let point=battle.troops[Int(a[2])].position(time) else {continue}
                         var line=Path()
-                        line.move(to:point);line.addLine(to:CGPoint(x:a[3],y:a[4]))
+                        line.move(to:project(point));line.addLine(to:project(CGPoint(x:a[3],y:a[4])))
                         ctx.stroke(line,with:.color(.orange),style:StrokeStyle(lineWidth:5,dash:[8,5]))
                     }
                     for (i,troop) in battle.troops.enumerated() {
-                        guard let point=troop.position(time) else {continue}
+                        guard let raw=troop.position(time) else {continue}
+                        let point=project(raw)
                         let color=[Color(red:0.72,green:0.15,blue:0.12),Color(red:0.05,green:0.25,blue:0.58),Color(red:0.04,green:0.37,blue:0.25)][troop.army]
                         if let previous=troop.position(time-0.45) {
-                            var trail=Path();trail.move(to:previous);trail.addLine(to:point)
+                            var trail=Path();trail.move(to:project(previous));trail.addLine(to:point)
                             ctx.stroke(trail,with:.color(color),style:StrokeStyle(lineWidth:3,dash:[5,4]))
                         }
                         let badge=Path(roundedRect:CGRect(x:point.x-23,y:point.y-11,width:46,height:22),cornerRadius:2)
@@ -69,6 +84,8 @@ struct WaterlooTV:View {
     private static let data:Battle?=CollectionFiles.read("waterloo")
     @AppStorage("languageDE") private var de=Locale.preferredLanguages.first?.hasPrefix("de")==true
     @State private var map:UIImage?
+    @State private var terrain=true
+    @State private var angle = -Double.pi/30
     @FocusState private var phasesFocused:Bool
     @State private var progress=0.0
     @State private var playing=false
@@ -97,6 +114,10 @@ struct WaterlooTV:View {
                         Text(tr("18 June 1815","18. Juni 1815")).foregroundStyle(.secondary)
                         Spacer()
                         Button(tr("Phases","Phasen")){playing=false;picker="phase"}.focused($phasesFocused)
+                        Button(terrain ? "2D":"3D"){terrain.toggle()}
+                        if terrain {
+                            Button {angle=(angle+Double.pi/6).truncatingRemainder(dividingBy:2*Double.pi)} label:{Image(systemName:"rotate.right")}
+                        }
                         Button(tr("Troops","Truppen")){playing=false;picker="army"}
                         Button {
                             if music != nil {music?.stop();music=nil}
@@ -110,7 +131,7 @@ struct WaterlooTV:View {
                 }
                 HStack(spacing:32){
                     if let map {
-                        Battlefield(battle:battle,time:progress+battle.start,selected:selected,map:map)
+                        Battlefield(battle:battle,time:progress+battle.start,selected:selected,map:map,terrain:terrain,angle:angle)
                     } else {ProgressView().frame(maxWidth:.infinity)}
                     if !full {story(battle,phase).frame(width:490)}
                 }.frame(maxHeight:.infinity)
@@ -130,6 +151,8 @@ struct WaterlooTV:View {
                 if full {
                     Color.clear.contentShape(Rectangle()).focusable()
                         .onMoveCommand {d in
+                            if terrain && d == .up {angle+=Double.pi/12}
+                            if terrain && d == .down {angle-=Double.pi/12}
                             if d == .right {seek(index+1)}
                             if d == .left {seek(index-1)}
                         }.onExitCommand {full=false}.onTapGesture {toggle()}

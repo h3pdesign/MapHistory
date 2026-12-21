@@ -23,9 +23,9 @@ Run `python3 scripts/history.py` to rebuild [the event database](public/history/
 Run `npm ci` before building the MapHistoryTV scheme for tvOS 18 or later. The build packages the shared battle data, regional sheets, elevation grids and sites alongside the two SQLite archives. The four collections run offline in English and German.
 
 - **History of the World** opens in Egypt. Select the region button to change collections.
-- **Discovering the World** opens the expedition list directly. In either atlas, use Play/Pause to advance through entries, switch between globe and map, or compare relief with the 1847 chart.
-- **Waterloo** has 18 phases, a troop list, optional music and animated movements. Select a formation to highlight it and read campaign figures. Figures for parent formations overlap, and losses are historical totals rather than live estimates.
-- **Maps and terrain** covers Aarhus, central Aarhus, Bryrup and Rügen. Choose a sheet, toggle relief or browse archaeological records. In full screen use the arrows to pan and Select to cycle zoom levels. The regional viewer uses shaded, displaced relief. Free orbit, local imports and GIS export remain in the Mac and web editions.
+- **Discovering the World** opens the expedition list directly. In either atlas, use Play/Pause to advance through entries, switch between globe and map, or press the chart button to cycle through Roberts (1784), Lowry & Sharpe (1847) and modern relief. Both atlases open on the 1784 globe.
+- **Waterloo** opens on a 3D elevation mesh. Rotate it with the curved arrow or use Up and Down in full screen. Select **2D** for the original plan. It has 18 phases, a troop list, optional music and animated movements. Select a formation to highlight it and read campaign figures. Figures for parent formations overlap, and losses are historical totals rather than live estimates.
+- **Maps and terrain** covers Aarhus, central Aarhus, Bryrup and Rügen. Choose a sheet, toggle relief or browse archaeological records. In full screen use the arrows to pan and Select to cycle zoom levels. The regional viewer opens in 3D. Use the curved arrow to turn the terrain or choose **2D** for a flat sheet. Continuous free orbit, local imports and GIS export remain in the Mac and web editions.
 
 Press Back to leave full screen or return to the collections.
 
