@@ -3,7 +3,7 @@ import SwiftUI
 @main
 struct MapHistoryTV: App {
     var body: some Scene {
-        WindowGroup { AtlasTV().preferredColorScheme(.dark) }
+        WindowGroup { CollectionHome().preferredColorScheme(.dark) }
     }
 }
 
@@ -70,7 +70,8 @@ private struct Earth: View {
     }
 }
 
-private struct AtlasTV: View {
+struct AtlasTV: View {
+    let discovery: Bool
     @State private var area="E"
     @State private var selected=0
     @State private var entries=[Entry]()
@@ -98,7 +99,9 @@ private struct AtlasTV: View {
         failed=false
         do {
             voyages=try Archive.voyages(de:de)
-            voyage=voyages.first{$0.id==voyage?.id}
+            if discovery {
+                voyage=voyages.first{$0.id==voyage?.id} ?? voyages.first
+            }
             (entries,routes)=try Archive.load(area:area,voyage:voyage?.id,de:de)
             failed=entries.isEmpty
         } catch {failed=true}
@@ -140,7 +143,11 @@ private struct AtlasTV: View {
                 .onTapGesture {full=false}
             }
         }
-        .onAppear {load()}
+        .onAppear {
+            load()
+            if discovery {chooser=true}
+        }
+        .onDisappear {playing=false}
         .onPlayPauseCommand {toggle()}
         .task(id:playing) {
             guard playing else {return}
@@ -152,17 +159,20 @@ private struct AtlasTV: View {
         }
         .sheet(isPresented:$chooser) {
             List {
-                Section(tr("History of the World","Weltgeschichte")){
-                    ForEach(keys.indices,id:\.self) { i in
-                        Button(names[i]){area=keys[i];voyage=nil;load();chooser=false}
+                if !discovery {
+                    Section(tr("History of the World","Weltgeschichte")){
+                        ForEach(keys.indices,id:\.self) { i in
+                            Button(names[i]){area=keys[i];voyage=nil;load();chooser=false}
+                        }
                     }
-                }
-                Section("Discovering the World"){
-                    ForEach(voyages){ item in
-                        Button {voyage=item;load();chooser=false} label:{
-                            VStack(alignment:.leading){
-                                Text(item.date+" · "+item.title)
-                                Text(item.people).font(.caption)
+                } else {
+                    Section("Discovering the World"){
+                        ForEach(voyages){ item in
+                            Button {voyage=item;load();chooser=false} label:{
+                                VStack(alignment:.leading){
+                                    Text(item.date+" · "+item.title)
+                                    Text(item.people).font(.caption)
+                                }
                             }
                         }
                     }

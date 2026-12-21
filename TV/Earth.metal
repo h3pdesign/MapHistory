@@ -23,3 +23,17 @@ using namespace metal;
     half3 rgb=(uv.y<0||uv.y>1)?half3(.52,.63,.63):chart.sample(sampling,uv).rgb;
     return half4(rgb*half(light),1);
 }
+
+#include <SwiftUI/SwiftUI_Metal.h>
+// Apply the same DEM displacement to the printed sheet and site markers.
+[[ stitchable ]] half4 regionalRelief(float2 p, SwiftUI::Layer layer, float2 size, texture2d<half> dem) {
+    constexpr sampler s(filter::linear, address::clamp_to_edge);
+    float2 uv=p/size;
+    float2 delta=float2(1.f/dem.get_width(),1.f/dem.get_height());
+    float rise=float(dem.sample(s,uv).r);
+    float east=float(dem.sample(s,uv+float2(delta.x,0)).r-dem.sample(s,uv-float2(delta.x,0)).r);
+    float south=float(dem.sample(s,uv+float2(0,delta.y)).r-dem.sample(s,uv-float2(0,delta.y)).r);
+    half4 color=layer.sample(p+float2(0,(rise-.5f)*size.y*.035f));
+    color.rgb*=half(clamp(1.f+3.f*(east+south),.68f,1.22f));
+    return color;
+}

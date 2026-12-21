@@ -20,7 +20,14 @@ Run `python3 scripts/history.py` to rebuild [the event database](public/history/
 
 ## Apple TV
 
-Run the MapHistoryTV scheme on tvOS 18 or later. This native edition presents the timeline and expeditions using the two bundled SQLite archives. Select the current region to choose another collection or a journey. The remote’s Play/Pause button controls progression. Switch between relief and the 1847 chart, flat map and globe. In full screen use left/right to step, up/down to zoom and Back to return. The terrain workbench, Waterloo and imports remain in the web and Mac editions.
+Run `npm ci` before building the MapHistoryTV scheme for tvOS 18 or later. The build packages the shared battle data, regional sheets, elevation grids and sites alongside the two SQLite archives. The four collections run offline in English and German.
+
+- **History of the World** opens in Egypt. Select the region button to change collections.
+- **Discovering the World** opens the expedition list directly. In either atlas, use Play/Pause to advance through entries, switch between globe and map, or compare relief with the 1847 chart.
+- **Waterloo** has 18 phases, a troop list, optional music and animated movements. Select a formation to highlight it and read campaign figures. Figures for parent formations overlap, and losses are historical totals rather than live estimates.
+- **Maps and terrain** covers Aarhus, central Aarhus, Bryrup and Rügen. Choose a sheet, toggle relief or browse archaeological records. In full screen use the arrows to pan and Select to cycle zoom levels. The regional viewer uses shaded, displaced relief. Free orbit, local imports and GIS export remain in the Mac and web editions.
+
+Press Back to leave full screen or return to the collections.
 
 ## Discovering the World
 
