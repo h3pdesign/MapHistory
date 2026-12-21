@@ -1,12 +1,13 @@
+import {placeCard} from './placeCard.js'
 import {catalogue,dates,loadExpedition,localRoute} from './catalogue.js'
 import {language,onLanguage,translateTemplate,languageButton} from './i18n.js'
 import english from './atlas.en.json'
 import labels from './atlas-ui.en.json'
 const tr=text=>language==='en'&&Object.hasOwn(labels,text)?labels[text]:text
 import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPath,geoGraticule10,geoDistance} from 'd3-geo'
-import {voyageTrack,expeditionLeader} from './voyage.js'
+import {courseSections,voyageTrack,expeditionLeader} from './voyage.js'
 import {periodMusic} from './periodMusic.js'
-import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Sailboat,Footprints,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ChevronLeft,ChevronRight,Download} from 'lucide'
+import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {trackpad} from './trackpad.js'
@@ -21,10 +22,11 @@ const journeys={
   leben:['Lebensstationen','1768–1794','#536375',11,50,9]
 }
 const cook={
-  endeavour:{dash:[8,5],symbol:'M0 -6L6 0L0 6L-6 0Z',ships:'HMS Endeavour'},
+  endeavour:{dash:[],symbol:'M0 -6L6 0L0 6L-6 0Z',ships:'HMS Endeavour'},
   resolution:{dash:[],symbol:'M5 0A5 5 0 1 1-5 0A5 5 0 1 1 5 0',ships:'Resolution & Adventure'},
-  discovery:{dash:[2,5],symbol:'M0 -6L6 5H-6Z',ships:'Resolution & Discovery'}
+  discovery:{dash:[],symbol:'M0 -6L6 5H-6Z',ships:'Resolution & Discovery'}
 }
+const landMarker=new Path2D('M-5 -5H5V5H-5Z')
 const markers=Object.fromEntries(Object.entries(cook).map(([id,v])=>[id,new Path2D(v.symbol)]))
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
 function formatDate(date){
@@ -57,6 +59,7 @@ export function createAtlas(){
       <canvas class="routeCanvas" tabindex="0" aria-label="Reisekarte. Mit Pfeiltasten bewegen und mit Plus oder Minus zoomen."></canvas>
       <button class="archiveOpen" id="archiveOpen">Expeditionen</button>
       <button id="tripStart">Reise abspielen</button>
+      <div id="routeKey" hidden></div>
       <button id="tripPin" hidden></button>
       <div class="windRose" aria-hidden="true">
         <svg viewBox="-35 -44 70 80">
@@ -69,8 +72,7 @@ export function createAtlas(){
       </div>
       <article id="entry" hidden>
         <button id="dismiss" aria-label="Eintrag schließen"></button>
-        <div class="entryMeta"></div><h3></h3><p></p><div class="entrySource"></div>
-        <button id="otherVisit"></button>
+        <div class="placePicker"></div><div class="placeBody"></div>
       </article>
       <div class="atlasZoom card"><button id="expandAtlas"></button>
         <button id="near" aria-label="Vergrößern"></button>
@@ -222,11 +224,30 @@ export function createAtlas(){
   })
   function modeLabels(){
     screenLabel()
+    get('routeKey').textContent=language==='de'?'━━ See   ┅┅ Land / Eis   ··· Hafen   ┅· Fluss':'━━ Sea   ┅┅ Land / ice   ··· Port   ┅· River'
     get('atlasTitle').textContent=historical?(language==='de'?'Weltgeschichte':'History of the World'):'Discovering the World'
     get('switchAtlas').textContent=historical?'↗ Discovering the World':language==='de'?'↗ Weltgeschichte':'↗ History of the World'
   }
+  let flight
+  function cancelFlight(){cancelAnimationFrame(flight)}
+  for(const event of ['pointerdown','wheel','keydown'])el.addEventListener(event,cancelFlight,true)
   function historyCamera(x,y,k){
-    lon=x;lat=y;zoom=k;draw()
+    cancelFlight()
+    if(!Number.isFinite(lon)||!historical||matchMedia('(prefers-reduced-motion: reduce)').matches){
+      lon=x;lat=y;zoom=k;draw();return
+    }
+    const start=performance.now(),from=lon,north=lat,z=zoom
+    const dx=((x-from+540)%360)-180
+    const duration=Math.min(1050,320+Math.hypot(dx,y-north)*6)
+    function move(now){
+      const t=clamp((now-start)/duration,0,1),u=t*t*(3-2*t)
+      lon=((from+dx*u+540)%360)-180
+      lat=north+(y-north)*u
+      zoom=z+(k-z)*u
+      draw()
+      if(t<1)flight=requestAnimationFrame(move)
+    }
+    flight=requestAnimationFrame(move)
   }
   async function setMode(next){
     if(next===historical)return
@@ -237,6 +258,7 @@ export function createAtlas(){
     endTrip()
     hideEntry()
     active=null
+    cancelFlight()
     historical=next
     el.classList.toggle('historical',next)
     modeLabels()
@@ -293,9 +315,21 @@ export function createAtlas(){
     }
     if(blend<.8)stroke(grid,'#233c3c35',.6)
     ctx.lineJoin=ctx.lineCap='round'
+    const key=get('routeKey')
+    key.hidden=historical?!comparison:!lines.length
+    function route(geometry,ink,width){
+      for(const part of courseSections(geometry)){
+        const dash={land:[11,6],polar:[11,6],port:[1,4],river:[6,3,1,3]}
+        ctx.setLineDash(dash[part.mode]||[])
+        ctx.beginPath();path(part)
+        ctx.lineWidth=width+1.7;ctx.strokeStyle='#ffffe9ce';ctx.stroke()
+        ctx.lineWidth=width;ctx.strokeStyle=ink;ctx.stroke()
+      }
+      ctx.setLineDash([])
+    }
     if(historical){
       hits=[]
-      if(comparison)for(const f of lines)stroke(f,color(f),2)
+      if(comparison)for(const f of lines)route(f.geometry,color(f),1.8)
       chronicle.render(projection,globe?[lon,lat]:null,w,h,comparison?lines.length:0)
       return
     }
@@ -304,17 +338,12 @@ export function createAtlas(){
       stroke(lines[0],'#19373dbf',3.3)
       stroke(lines[0],'#fff9de',1.8)
       ctx.setLineDash([])
-      stroke(tour.sample.trail,'#fffde4',5)
-      stroke(tour.sample.trail,color(active),3)
+      route(tour.sample.trail,color(active),3)
       const location=tour.sample.location
       const [x,y]=projection(location)
       pin.hidden=(globe&&geoDistance(location,[lon,lat])>Math.PI/2)||x<0||x>w||y<0||y>h
       pin.style.transform='translate('+(x-18)+'px,'+(y-18)+'px)'
-    }else for(const f of lines){
-      ctx.setLineDash(cook[f.properties.journey_id]?.dash||[])
-      stroke(f,'#ffffe9d9',4.1)
-      stroke(f,color(f),2.15)
-    }
+    }else for(const f of lines)route(f.geometry,color(f),comparison?1.85:2.2)
     ctx.setLineDash([])
     hits=[]
     for(const f of stops){
@@ -324,8 +353,9 @@ export function createAtlas(){
       hits.push({x,y,f})
     }
     hits.sort((a,b)=>Number(b.f===active)-Number(a.f===active))
+    const landIds=new Set(lines.filter(f=>f.geometry.modes?.some(m=>m.mode==='land'||m.mode==='polar')).map(f=>f.properties.journey_id))
     for(const {x,y,f} of [...hits].reverse()){
-      const marker=markers[f.properties.journey_id]||markers.resolution
+      const marker=landIds.has(f.properties.journey_id)?landMarker:markers[f.properties.journey_id]||markers.resolution
       const size=f===active?1.45:comparison&&!tour&&zoom<2?.55:.9
       ctx.save()
       ctx.translate(x,y);ctx.scale(size,size)
@@ -381,28 +411,28 @@ export function createAtlas(){
     popup.style.left=clamp(left,8,maxX)+'px'
     popup.style.top=clamp(top,8,maxY)+'px'
   }
+  new ResizeObserver(()=>{if(pinned)placeEntry()}).observe(popup)
   function entry(f,lock){
     if(f===preview&&lock===pinned)return
     preview=f;pinned=lock
-    const p=f.properties
     popup.classList.toggle('pinned',lock)
     popup.style.setProperty('--ink',color(f))
-    popup.querySelector('.entryMeta').textContent=tr(currentJourney(p.journey_id)[0])+' · '+formatDate(p.date)
-    popup.querySelector('h3').textContent=p.name
-    popup.querySelector('p').textContent=p.description
-    const source=popup.querySelector('.entrySource')
-    source.textContent=lock?p.reference:tr('Zum Öffnen auf den Punkt klicken')
-    if(lock&&p.source){
-      const link=document.createElement('a')
-      link.href=p.source;link.target='_blank';link.rel='noopener'
-      link.textContent=tr('Quelle ↗')
-      source.append(' · ',link)
-    }
-    const visits=stops.filter(s=>point(s)[0]===point(f)[0]&&point(s)[1]===point(f)[1])
-    const other=get('otherVisit')
-    other.hidden=visits.length<2
-    other.textContent=language==='de'?'Besuch '+(visits.indexOf(f)+1)+' von '+visits.length+' · Weiter →':'Visit '+(visits.indexOf(f)+1)+' of '+visits.length+' · Next →'
-    other.onclick=()=>focus(visits[(visits.indexOf(f)+1)%visits.length])
+    const visits=lock?stops.filter(s=>geoDistance(point(s),point(f))<.00015):[f]
+    placeCard(popup,visits,f,s=>formatDate(s.properties.date)+' · '+tr(currentJourney(s.properties.journey_id)[0]),focus,(section,item)=>{
+      const p=item.properties
+      section.innerHTML='<div class="entryMeta"></div><h3></h3><p></p><div class="entrySource"></div>'
+      section.querySelector('.entryMeta').textContent=tr(currentJourney(p.journey_id)[0])+' · '+formatDate(p.date)
+      section.querySelector('h3').textContent=p.name
+      section.querySelector('p').textContent=p.description
+      const source=section.querySelector('.entrySource')
+      source.textContent=lock?p.reference:tr('Zum Öffnen auf den Punkt klicken')
+      if(lock&&p.source){
+        const link=document.createElement('a')
+        link.href=p.source;link.target='_blank';link.rel='noopener'
+        link.textContent=tr('Quelle ↗')
+        source.append(' · ',link)
+      }
+    })
     get('dismiss').hidden=!lock
     popup.hidden=false
     if(!lock)placeEntry()
@@ -488,7 +518,7 @@ export function createAtlas(){
     }
     stops=visible.filter(f=>f.geometry.type==='Point')
     lines=visible.filter(f=>f.geometry.type==='MultiLineString')
-    // Draw the solid route beneath broken strokes on shared passages.
+    // Keep a consistent stacking order on shared passages.
     lines.sort((a,b)=>Number(b.properties.journey_id==='resolution')-Number(a.properties.journey_id==='resolution'))
     if(!stops.includes(active))active=null
     get('saveRoute').disabled=!visible.length
@@ -690,12 +720,19 @@ export function createAtlas(){
     tour.time=clamp(time,0,end)
     const i=Math.floor(tour.time)
     tour.sample=tour.at(tour.time)
+    if(tour.mode!==tour.sample.mode){
+      tour.mode=tour.sample.mode
+      pin.replaceChildren(createElement(tour.mode==='port'?Anchor:['land','polar'].includes(tour.mode)?Footprints:Sailboat))
+    }
     progress.value=tour.time
     progress.style.setProperty('--pct',tour.time/end*100+'%')
     get('tripPrev').disabled=tour.time===0
     get('tripNext').disabled=tour.time===end
     const [x,y]=tour.sample.location
-    get('tripLocation').textContent=coord(y,1)+'° '+(y<0?'S':'N')+' · '+coord(x,1)+'° '+(x<0?'W':east())+' · ≈ '+tour.sample.km.toLocaleString(language)+' km'
+    if(!animation||!tour.lastReadout||performance.now()-tour.lastReadout>=100||tour.time===end){
+      tour.lastReadout=performance.now()
+      get('tripLocation').textContent=coord(y,1)+'° '+(y<0?'S':'N')+' · '+coord(x,1)+'° '+(x<0?'W':east())+' · ≈ '+tour.sample.km.toLocaleString(language)+' km'
+    }
     if(active!==stops[i]){
       active=stops[i]
       const p=active.properties
@@ -724,7 +761,7 @@ export function createAtlas(){
     centreTrip()
   }
   function tick(now){
-    const dt=clamp(now-lastTick,0,200)
+    const dt=clamp(now-lastTick,0,80)
     lastTick=now
     setTime(tour.time+dt*Number(get('tripSpeed').value)/6500)
     if(tour.time===stops.length-1){
@@ -774,7 +811,6 @@ export function createAtlas(){
     progress.max=stops.length-1
     follow.setAttribute('aria-pressed','true')
     el.style.setProperty('--tripInk',color(stops[0]))
-    pin.replaceChildren(createElement(cook[id]||record&&row.kind!=='land'?Sailboat:Footprints))
     buildChapters()
     panel.scrollTop=0
     zoom=tripZoom(id)
@@ -944,7 +980,10 @@ export function createAtlas(){
       old.disabled=gain.disabled=true
       get('sheetError').hidden=false
     })
-    const [land,features,renderSurface]=await Promise.all([load('./land.json'),load('./forster.geojson'),surface])
+    const [land,features,renderSurface,core]=await Promise.all([load('./land.json'),load('./forster.geojson'),surface,load('./atlas-core.json')])
+    for(const f of features.features){
+      if(f.geometry.type==='MultiLineString'&&core[f.properties.journey_id])f.geometry=core[f.properties.journey_id]
+    }
     earth=land
     data=features
     original=data.features.map(f=>f.properties)
@@ -1008,6 +1047,7 @@ export function createAtlas(){
         }
       }
       if(!globe&&location.hash!=='#forster-map')changeProjection(true)
+      modeLabels()
       await setMode(historyMode)
       draw()
     }

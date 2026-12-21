@@ -1,3 +1,4 @@
+import {placeCard} from './placeCard.js'
 import {geoDistance} from 'd3-geo'
 import {language,onLanguage} from './i18n.js'
 import {download} from './export.js'
@@ -22,12 +23,13 @@ const make=(tag,label='')=>Object.assign(document.createElement(tag),{textConten
 const cache=new Map()
 async function read(id){
   if(cache.has(id))return cache.get(id)
-  const response=await fetch('./history/'+id+'.json')
-  if(!response.ok)throw Error(id)
-  const result=await response.json()
+  const request=fetch('./history/'+id+'.json').then(response=>{
+    if(!response.ok)throw Error(id)
+    return response.json()
+  }).catch(error=>{cache.delete(id);throw error})
   if(cache.size>=18)cache.delete(cache.keys().next().value)
-  cache.set(id,result)
-  return result
+  cache.set(id,request)
+  return request
 }
 
 export function historyLayer(el,camera,draw,journeys,clear){
@@ -53,7 +55,7 @@ export function historyLayer(el,camera,draw,journeys,clear){
   markers.className='historyMarkers'
   card.className='eventCard'
   card.hidden=true
-  card.innerHTML='<button id="hideEvent">×</button><small></small><h2></h2><p></p><a target="_blank" rel="noopener"></a><button id="samePlace"></button>'
+  card.innerHTML='<button id="hideEvent">×</button><div class="placePicker"></div><div class="placeBody"></div>'
   map.append(markers,card)
   const q=id=>el.querySelector('#'+id)
   const area=q('historyArea'),kind=q('historyKind'),search=q('historySearch'),major=q('majorEvents')
@@ -134,24 +136,30 @@ export function historyLayer(el,camera,draw,journeys,clear){
     const c=categories[row[3]]
     card.hidden=false
     card.style.setProperty('--tone',c[2])
-    card.querySelector('small').textContent=date(row)+' · '+place(row)+' · '+t(...c)
-    card.querySelector('h2').textContent=title(row)
-    const more=q('samePlace')
-    more.hidden=group.length<2
-    more.textContent=(group.indexOf(row)+1)+' / '+group.length+t(' · Next here →',' · Weiter hier →')
-    more.onclick=()=>{stop();choose(group[(group.indexOf(row)+1)%group.length],group)}
-    const p=card.querySelector('p'),a=card.querySelector('a')
-    a.hidden=true
+    q('hideEvent').setAttribute('aria-label',t('Close','Schließen'))
+    card.onpointerdown=stop
+    placeCard(card,group,row,item=>date(item)+' · '+title(item),item=>{
+      stop()
+      choose(item,group,false)
+    },note)
+  }
+  async function note(section,row){
+    section.innerHTML='<small></small><h2></h2><p></p><a target="_blank" rel="noopener" hidden></a>'
+    const c=categories[row[3]]
+    section.style.setProperty('--tone',c[2])
+    section.querySelector('small').textContent=date(row)+' · '+place(row)+' · '+t(...c)
+    section.querySelector('h2').textContent=title(row)
+    const p=section.querySelector('p'),a=section.querySelector('a')
     p.textContent='…'
     try{
       const data=await read('notes-'+row.batch)
-      if(selected!==row)return
+      if(!section.isConnected)return
       const [en,de,url,vision]=data[row.offset]
       p.textContent=t(en,de)
       a.hidden=false
       a.href=url
       a.textContent=(vision?'History Vision · ':'')+new URL(url).hostname.replace(/^www\./,'')+' ↗'
-    }catch{if(selected===row)p.textContent=t('Entry unavailable','Eintrag nicht verfügbar')}
+    }catch{p.textContent=t('Entry unavailable','Eintrag nicht verfügbar')}
   }
   function histogram(){
     const bars=q('eraBars')

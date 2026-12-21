@@ -69,3 +69,17 @@ test('regional playback includes whole journeys in departure order',async()=>{
   assert.equal((await searchRoutes(rows,'vespucci',1492,1600)).length,2)
   assert.ok(rows.every((r,i)=>!i||r.year>=rows[i-1].year))
 })
+
+test('both atlases use continuous, mode-specific routes at Gibraltar',async()=>{
+  const {courseSections}=await import('./voyage.js')
+  const sections=async id=>{
+    const row=rows.find(r=>r.id===id)
+    const record=(await read('routes-'+row.page))[id]
+    return courseSections(localRoute(row,record).line.geometry)
+  }
+  const pytheas=await sections('pytheas')
+  assert.ok(pytheas.some(s=>s.mode==='sea'&&s.coordinates.some(([x,y])=>x<-5&&x>-6&&y>35.8&&y<36.1)))
+  const mixed=await sections('jubayr')
+  for(const mode of ['sea','land'])assert.ok(mixed.some(s=>s.mode===mode))
+  mixed.slice(1).forEach((s,i)=>assert.deepEqual(s.coordinates[0],mixed[i].coordinates.at(-1)))
+})

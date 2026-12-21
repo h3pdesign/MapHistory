@@ -50,8 +50,11 @@ private struct Earth: View {
                         else {path.move(to:point)}
                         last=point
                     }
-                    ctx.stroke(path,with:.color(.white),lineWidth:6)
-                    ctx.stroke(path,with:.color(.indigo),lineWidth:3)
+                    let mode = points.first?.mode ?? "sea"
+                    let land = mode == "land" || mode == "polar"
+                    let dash: [CGFloat] = land ? [14,8] : mode == "port" ? [2,5] : []
+                    ctx.stroke(path,with:.color(.white),style:StrokeStyle(lineWidth:6,dash:dash))
+                    ctx.stroke(path,with:.color(land ? .brown : .indigo),style:StrokeStyle(lineWidth:3,dash:dash))
                 }
                 func marker(_ p: Position, active: Bool) {
                     guard let point=project(p) else {return}

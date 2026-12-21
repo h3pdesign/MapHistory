@@ -177,6 +177,6 @@ export function localRoute(row,record){
     type:'Feature',geometry:{type:'Point',coordinates:[lon,lat]},
     properties:{...properties,id:row.id+'-'+(i+1),sequence:i+1,name:text(en,de),date,description:text(enNote,deNote)}
   }))
-  const line={type:'Feature',geometry:{type:'MultiLineString',coordinates:record.path},properties:{...properties,name:row[language]}}
+  const line={type:'Feature',geometry:{type:'MultiLineString',coordinates:record.path,modes:record.modes},properties:{...properties,name:row[language]}}
   return {points,line}
 }

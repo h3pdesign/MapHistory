@@ -28,11 +28,6 @@
 #atlas .historyMarkers button{position:absolute;pointer-events:auto;color:white;width:30px;height:30px;min-width:0;min-height:0;border:2px solid #fff9e6;box-shadow:0 2px 6px #051e2b80;border-radius:50%;font-weight:700}
 .historyMarkers button:is(:hover,.chosen,:focus-visible){outline:3px solid #ebb954;z-index:1}
 .eventCard{position:absolute;top:15px;right:16px;background:#fffdf6;width:min(315px,82%);border-radius:12px;border-top:4px solid var(--tone);padding:14px 18px;font-size:13px;line-height:1.5;box-shadow:0 8px 36px #00182152;max-height:70%;overflow:auto;z-index:2}
-.eventCard h2{font:22px Georgia,serif;margin:6px 0}
-.eventCard small{color:var(--tone);font-weight:650}
-.eventCard p{margin:6px 0}
-.eventCard a,#samePlace{font-size:12px;color:#165249}
-#hideEvent{float:right}
 @media(max-width:760px){
  #atlas[open].historical:not(.immersive){grid-template-rows:56px minmax(150px,43%) 122px minmax(0,1fr)}
  .historical .atlasPanel{grid-row:4}

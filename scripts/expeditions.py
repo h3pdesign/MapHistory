@@ -72,7 +72,28 @@ def records():
         assert len(stops)>=2 and stops[0][:2]==points[0] and stops[-1][:2]==points[-1]
         yield [key,int(year),years,kind,people,title_en,title_de,source],stops,[points]
 
+def course(path,kind,changes,stops):
+    # Each override replaces one original outgoing leg with (mode, arrival)
+    # pairs. Keep numbered visits and split the display path at the date line.
+    points=sum(path,[])
+    result=[[points[0]]]
+    modes=[]
+    index=0
+    for i,end in enumerate(points[1:]):
+        for mode,point in changes.get(str(i),[[kind,end]]):
+            if not modes or modes[-1]['mode']!=mode:
+                modes.append(dict(start=index,mode=mode))
+            if abs(result[-1][-1][0]-point[0])==360:
+                result.append([])
+            result[-1].append(point)
+            index+=1
+    visits=iter(sum(result,[]))
+    assert all(stop[:2] in visits for stop in stops)
+    return dict(type='MultiLineString',coordinates=result,modes=modes)
+
 def compile_archive(db):
+    changes=json.loads((ROOT/'data/courses.json').read_text())
+    core={}
     db.executescript("""
     CREATE TABLE expeditions(id TEXT PRIMARY KEY, start_year INTEGER, dates TEXT, mode TEXT,
       people TEXT, title_en TEXT, title_de TEXT, source TEXT, geometry_geojson TEXT);
@@ -85,7 +106,10 @@ def compile_archive(db):
     index,chunk,files=[],{},[]
     for meta,stops,path in sorted(records(),key=lambda r:r[0][1]):
         key,year,years,kind,people,en,de,source=meta
-        db.execute('INSERT INTO expeditions VALUES(?,?,?,?,?,?,?,?,?)',[*meta,json.dumps(dict(type='MultiLineString',coordinates=path))])
+        geometry=course(path,kind,changes.get(key,{}),stops)
+        if key in builtins:
+            core[key]=geometry
+        db.execute('INSERT INTO expeditions VALUES(?,?,?,?,?,?,?,?,?)',[*meta,json.dumps(geometry)])
         db.executemany('INSERT INTO stops VALUES(?,?,?,?,?,?,?,?,?,?)',([key,i,*p] for i,p in enumerate(stops,1)))
         places=' '.join(' '.join(p[3:5]) for p in stops)
         notes=' '.join(' '.join(p[5:7]) for p in stops)
@@ -93,7 +117,7 @@ def compile_archive(db):
         shard=None
         if key not in builtins:
             shard=len(files)
-            chunk[key]=dict(stops=[p[:-1] for p in stops],path=path,source=source,credit=urlparse(source).hostname.removeprefix('www.'))
+            chunk[key]=dict(stops=[p[:-1] for p in stops],path=geometry['coordinates'],modes=geometry['modes'],source=source,credit=urlparse(source).hostname.removeprefix('www.'))
             if len(chunk)==8:
                 files.append(chunk)
                 chunk={}
@@ -101,6 +125,7 @@ def compile_archive(db):
         areas=[i for i,(_,_,w,s,e,n) in enumerate(regions)
                if any(s<=y<=n and (w<=x<=e if w<=e else x>=w or x<=e) for x,y,*_ in stops)]
         index.append(dict(id=key,areas=areas,year=year,years=years,kind=kind,people=people,en=en,de=de,count=len(stops),page=shard,terms=terms))
+    write('../atlas-core.json',core)
     if chunk: files.append(chunk)
     for i,chunk in enumerate(files):write(f'routes-{i}.json',chunk)
     for i in range(0,len(index),128):write(f'index-{i//128}.json',index[i:i+128])

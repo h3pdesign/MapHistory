@@ -3,6 +3,7 @@ import SQLite3
 
 struct Position: Equatable {
     let x,y: Double
+    var mode = "sea"
 }
 
 struct Entry: Identifiable {
@@ -55,10 +56,15 @@ struct Archive {
             try query("expeditions","SELECT sequence,longitude,latitude,date_label,name_en,name_de,description_en,description_de,source FROM stops WHERE expedition_id=? ORDER BY sequence",voyage) { s in
                 items.append(Entry(id:text(s,0),position:Position(x:sqlite3_column_double(s,1),y:sqlite3_column_double(s,2)),date:text(s,3),title:text(s,4+localized),place:"",note:text(s,6+localized),source:text(s,8)))
             }
-            struct Geometry: Decodable { let coordinates: [[[Double]]] }
+            struct Leg: Decodable { let start: Int; let mode: String }
+            struct Geometry: Decodable { let coordinates: [[[Double]]]; let modes: [Leg] }
             try query("expeditions","SELECT geometry_geojson FROM expeditions WHERE id=?",voyage) { s in
                 if let geometry = try? JSONDecoder().decode(Geometry.self,from:Data(text(s,0).utf8)) {
-                    paths=geometry.coordinates.map { $0.compactMap { $0.count<2 ? nil : Position(x:$0[0],y:$0[1]) } }
+                    let points = geometry.coordinates.flatMap { $0 }
+                    for (i,leg) in geometry.modes.enumerated() {
+                        let end = i+1 < geometry.modes.count ? geometry.modes[i+1].start : points.count-1
+                        paths.append(points[leg.start...end].map { Position(x:$0[0],y:$0[1],mode:leg.mode) })
+                    }
                 }
             }
         } else {

@@ -25,7 +25,9 @@ export function voyageTrack(line,stops){
     let j=from
     while(j<to&&distance[j+1]<=travelled)j++
     const location=j===to?points[j]:arcs[j]((travelled-distance[j])/arcs[j].distance)
-    return {location,km:Math.round(travelled*6371),trail:{type:'LineString',coordinates:[...points.slice(0,j+1),location]}}
+    const modes=line.geometry.modes
+    const mode=modes?.findLast(m=>m.start<=j)?.mode||'sea'
+    return {location,mode,km:Math.round(travelled*6371),trail:{modes,type:'LineString',coordinates:[...points.slice(0,j+1),location]}}
   }
 }
 
@@ -36,4 +38,20 @@ export function expeditionLeader(id,date){
   if(id==='endeavour')return 'HMS Endeavour · James Cook'
   const leader=date>='1779-08-22'?'John Gore':date>='1779-02-14'?'Charles Clerke':'James Cook'
   return 'HMS Resolution · '+leader
+}
+
+// Offsets refer to flattened vertices, including both sides of the date line.
+const sections=new WeakMap()
+export function courseSections(geometry){
+  if(sections.has(geometry))return sections.get(geometry)
+  const points=geometry.type==='LineString'?geometry.coordinates:geometry.coordinates.flat()
+  const modes=geometry.modes||[{start:0,mode:'sea'}]
+  const parts=[]
+  for(const [i,{start,mode}] of modes.entries()){
+    if(start>=points.length-1)break
+    const end=modes[i+1]?.start??points.length-1
+    parts.push({mode,type:'LineString',coordinates:points.slice(start,end+1)})
+  }
+  sections.set(geometry,parts)
+  return parts
 }

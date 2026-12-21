@@ -32,6 +32,70 @@ export async function createSurface(host){
   const camera=new T.OrthographicCamera(-1,1,1,-1,.1,6)
   camera.position.z=3
   const uniforms={meridian:{value:150},heights:{value:heights},gain:{value:0},scale:{value:1},relief:{value:relief},chart:{value:chart},blend:{value:0},offset:{value:0},roundEarth:{value:false}}
+  // Two by two tiles per visible layer, with a shared two-request limit.
+  // Keep the overview bound until a detail tile is actually ready.
+  const slots=[],pending=new Set(),failed=new Set()
+  let shader='',wanted=[],signature='',timer
+  for(const [layer,rows] of [['earth',5],['chart',4]]){
+    let sample=''
+    for(let i=0;i<4;i++){
+      const id=layer+i
+      const tile={value:null},key={value:new T.Vector2(-1,-1)}
+      slots.push({layer,tile,key})
+      uniforms[id]=tile
+      uniforms[id+'Key']=key
+      shader+='uniform sampler2D '+id+'; uniform vec2 '+id+'Key;\n'
+      sample+=`if(all(equal(cell,${id}Key)))return mix(low,textureGrad(${id},local,dx,dy).rgb,weight);\n`
+    }
+    shader+=`vec3 ${layer}Detail(vec2 p,vec3 low){
+      vec2 xy=vec2(10.*p.x,${rows}.*(1.-p.y));
+      vec2 cell=floor(xy);
+      cell.x=mod(cell.x,10.);
+      vec2 local=vec2(fract(xy.x),1.-fract(xy.y));
+      vec2 dx=dFdx(xy)*vec2(1.,-1.),dy=dFdy(xy)*vec2(1.,-1.);
+      vec2 edge=min(local,1.-local);
+      float weight=smoothstep(0.,.004,min(edge.x,edge.y));
+      ${sample}
+      return low;
+    }\n`
+  }
+  function pump(){
+    if(timer)return
+    for(const {layer,x,y,url} of wanted){
+      if(pending.size>=2)return
+      if(pending.has(url)||failed.has(url)||slots.some(s=>s.url===url))continue
+      pending.add(url)
+      load(url).then(texture=>{
+        const slot=slots.find(s=>s.layer===layer&&!wanted.some(t=>t.url===s.url))
+        if(!slot||!wanted.some(t=>t.url===url)){texture.dispose();return}
+        texture.wrapS=T.ClampToEdgeWrapping
+        slot.tile.value?.dispose()
+        slot.tile.value=texture
+        slot.key.value.set(x,y)
+        slot.url=url
+        renderer.render(scene,camera)
+      }).catch(()=>failed.add(url)).finally(()=>{pending.delete(url);pump()})
+    }
+  }
+  function detail(lon,lat,pixels,blend){
+    const next=[]
+    function add(layer,rows,meridian,span){
+      const left=Math.floor((lon-meridian+180)/36-.5)
+      const top=T.MathUtils.clamp(Math.floor((.5-lat/span)*rows-.5),0,rows-2)
+      for(let y=top;y<top+2;y++)for(let col=left;col<left+2;col++){
+        const x=T.MathUtils.euclideanModulo(col,10)
+        next.push({layer,x,y,url:`atlas-detail/${layer}-${x}-${y}.webp`})
+      }
+    }
+    if(pixels>4500&&(blend<1||Math.abs(lat)>60))add('earth',5,0,180)
+    if(pixels>6200&&blend>0&&uniforms.meridian.value===150)add('chart',4,150,144)
+    const id=next.map(t=>t.url).join()
+    if(id===signature)return
+    signature=id
+    wanted=next
+    clearTimeout(timer)
+    timer=setTimeout(()=>{timer=null;pump()},160)
+  }
   const material=new T.ShaderMaterial({
     uniforms,
     vertexShader:`
@@ -52,6 +116,7 @@ export async function createSurface(host){
         gl_Position=projectionMatrix*view;
       }`,
     fragmentShader:`
+      ${shader}
       uniform sampler2D relief,chart,heights;
       uniform float gain;
       uniform float blend,offset,meridian;
@@ -61,13 +126,13 @@ export async function createSurface(host){
       void main(){
         // Textures contain display colours. Keep their ink and paper in display space.
         vec2 uv=coord+vec2(offset,0.);
-        vec3 base=texture2D(relief,uv).rgb;
+        vec3 base=earthDetail(uv,texture2D(relief,uv).rgb);
         float ocean=smoothstep(.03,.16,base.b-base.r);
         float depth=clamp((base.g-.43)*3.1,0.,1.);
         base=mix(base,mix(vec3(.045,.20,.25),vec3(.26,.64,.65),depth),ocean);
         // Roberts runs from 30° W eastward to 330° E, between 72° S and 72° N.
         vec2 sheet=vec2(uv.x-meridian/360.,(uv.y-.1)/.8);
-        vec3 ink=texture2D(chart,sheet).rgb;
+        vec3 ink=meridian==0.?texture2D(chart,sheet).rgb:chartDetail(sheet,texture2D(chart,sheet).rgb);
         float margin=min(sheet.y,1.-sheet.y);
         float amount=blend*smoothstep(0.,.045,margin);
         vec3 polar=vec3(.92,.855,.72)*(.32+.8*base.g);
@@ -129,6 +194,7 @@ export async function createSurface(host){
     uniforms.gain.value=gain
     uniforms.scale.value=scale
     uniforms.blend.value=blend
+    detail(lon,lat,scale*dpr*2*Math.PI,blend)
     renderer.render(scene,camera)
   }
   return Object.assign(paint,{setChart,maxSize:renderer.capabilities.maxTextureSize})

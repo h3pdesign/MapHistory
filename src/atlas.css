@@ -64,8 +64,6 @@
 .entrySource{font-size:10px;line-height:1.55;margin-top:12px;color:#68756f}
 #atlas #dismiss{position:absolute;right:4px;top:4px}
 #atlas #dismiss svg{width:16px}
-#atlas #otherVisit{margin-top:9px;min-height:26px;font-size:12px;color:var(--accent)}
-#entry:not(.pinned) #otherVisit{display:none}
 .entrySource a{white-space:nowrap}
 @media(max-width:970px){.atlasBar small{display:none}.windRose{left:10px;top:10px}.windRose svg{width:43px;height:52px}}
 @media(max-width:760px){
@@ -193,7 +191,8 @@
 #atlas .voyageActions button,.pickTools button{background:#e2eee8;color:#11594f;font-size:12px;padding:7px;flex:1}
 #atlas .voyageActions button:first-child,.pickTools button:first-child{color:white;background:#165249;flex:1.55}
 .pickTools{padding:10px 16px 0}
-#expeditions .archiveItem input{appearance:auto;width:18px;height:18px;flex:none;accent-color:#165249;cursor:pointer;background:none}
+#expeditions .archiveItem input{appearance:auto;width:18px;height:18px;flex:none;margin:0;padding:0;border-radius:0;accent-color:#165249;cursor:pointer;background:none}
+#expeditions .archiveItem input::before{content:none;display:none}
 .archiveItem:has(:checked){background:#e2eee8}
 .archiveItem .archiveRow{min-width:0}
 .pickTools button{min-height:36px}
@@ -203,3 +202,25 @@
 #atlas[open].immersive{grid-template-columns:100%;grid-template-rows:100%}
 #atlas.immersive .atlasMap{grid-column:1;grid-row:1}
 #atlas.immersive :is(.atlasBar,.atlasPanel,.voyagePlayer,#tripStart,#archiveOpen,.historyDock){display:none}
+
+/* Shared reading layout for event clusters and repeated visits. */
+#atlas :is(.eventCard,#entry){
+  width:min(366px,100% - 16px);padding:19px 20px;border-radius:16px;
+  box-shadow:0 12px 36px #071d2840,0 0 0 1px #13373933;
+  overflow-wrap:anywhere;overscroll-behavior:contain
+}
+#atlas :is(#dismiss,#hideEvent){position:absolute;inset:10px 10px auto auto;display:grid;place-items:center;
+  border-radius:50%;background:#738c871f;font:20px/1 system-ui;min-height:30px;min-width:30px;padding:0}
+#atlas .placeBody section{display:grid;gap:10px;min-width:0;border:0;padding:0}
+#atlas .placeBody section+section{margin-top:18px;border-top:1px solid #81918d66;padding-top:18px}
+#atlas .placeBody :is(small,.entryMeta){display:block;font:650 11.5px/1.5 system-ui;letter-spacing:.025em;padding-right:25px;color:var(--tone,#42605a)}
+#atlas .placeBody :is(h2,h3){display:block;height:auto;margin:0;padding:0;font:normal 24px/1.18 var(--serif);letter-spacing:-.4px;text-wrap:pretty}
+#atlas .placeBody p{margin:0;font:normal 14px/1.55 system-ui}
+#atlas .placeBody :is(.entrySource,a){font:500 12px/1.45 system-ui;margin:0;color:inherit;text-underline-offset:3px}
+#atlas .placeBody a{justify-self:start}
+#atlas .placePicker:not([hidden]){display:flex;align-items:center;gap:6px;padding:0 27px 13px 0;margin:0 0 14px;border-bottom:1px solid #80968f55}
+#atlas .placePicker select{flex:1;min-width:0;width:0;text-overflow:ellipsis;font-size:12px}
+#atlas .placePicker button{padding:0 8px;font-size:12px;background:#1a5559;color:white;border-radius:9px}
+#atlas .placePicker button[aria-pressed=true]{background:#087567}
+@media(max-width:650px){#atlas :is(.eventCard,#entry){padding:14px;max-width:calc(100% - 16px)}#atlas .placeBody :is(h2,h3){font-size:21px}}
+#routeKey{position:absolute;bottom:32px;left:12px;padding:7px 11px;background:#102e36ed;color:#fff8e4;white-space:pre;font:600 11px/1.35 system-ui;pointer-events:none;border:1px solid #fff3;border-radius:9px}
