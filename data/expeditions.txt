@@ -1,0 +1,972 @@
+hanno|-500|c. 500 BCE|sea|Hanno|Carthage and the Atlantic coast|Karthago und die Atlantikküste|https://www.livius.org/articles/person/hanno-1-the-navigator/
+10.33 36.85 Carthage~Karthago||A Greek text preserves an account attributed to the Carthaginian navigator. Its date is disputed.|Ein griechischer Text überliefert einen Bericht des karthagischen Seefahrers. Die Datierung ist umstritten.
+9 38
+-5.5 36 Strait of Gibraltar~Straße von Gibraltar||The account takes the fleet through the Pillars of Heracles into the Atlantic.|Dem Bericht zufolge erreicht die Flotte durch die Säulen des Herakles den Atlantik.
+-6.1 35.2 Lixus||An encounter with the Lixites supplies interpreters. Identifications farther south are uncertain.|Bei den Lixiten findet die Expedition Dolmetscher. Die weiteren Orte im Süden sind unsicher.
+
+pytheas|-325|c. 325 BCE|sea|Pytheas|The North Atlantic and the search for Thule|Nordatlantik und die Suche nach Thule|https://www.worldhistory.org/article/1078/on-the-ocean-the-famous-voyage-of-pytheas/
+5.37 43.3 Massalia||Pytheas came from modern Marseille. His own account survives only in quotations by later authors.|Pytheas stammte aus dem heutigen Marseille. Sein Bericht ist nur in späteren Zitaten erhalten.
+1 40
+-5.7 36
+-9.7 38
+-9.8 44
+-5.6 50.1 Cornwall||The tin trade features in ancient accounts of Britain. The route from the Mediterranean is conjectural.|Antike Berichte über Britannien erwähnen den Zinnhandel. Die Route vom Mittelmeer ist hypothetisch.
+-6.8 52
+-8.5 56
+-4.6 58.6 Northern Britain~Nordbritannien||The northern voyage is associated with long summer days. The location of Thule remains disputed and is not plotted.|Die Nordfahrt wird mit langen Sommertagen verbunden. Die Lage Thules ist umstritten und bleibt offen.
+
+nearchus|-325|325–324 BCE|sea|Nearchus · Onesicritus|From the Indus to the Persian Gulf|Vom Indus zum Persischen Golf|https://www.livius.org/articles/person/nearchus
+67.45 24.05 Indus delta~Indusdelta||Alexander’s fleet begins its coastal voyage west. The ancient river mouths have shifted.|Alexanders Flotte beginnt die Küstenfahrt nach Westen. Die antiken Flussmündungen haben sich verlagert.
+62.4 25.1 Makran||Shortages of fresh water and provisions trouble the crews along the coast of Gedrosia.|An der Küste Gedrosiens fehlt es den Mannschaften an Trinkwasser und Vorräten.
+57 25.4
+56.3 27.1 Hormuz~Hormus||Near the strait the sailors regain contact with Alexander’s army in Carmania.|Nahe der Meerenge nehmen die Seeleute wieder Kontakt zu Alexanders Heer in Karmanien auf.
+54 26
+50 28
+48.5 30.1 Head of the Gulf~Nordende des Golfs||River channels connect the sea passage to the inland waterways of Susiana.|Flussarme verbinden die Seeroute mit den Binnengewässern Susianas.
+
+zhang|-138|138–126 BCE|land|Zhang Qian|An embassy to the Yuezhi|Gesandtschaft zu den Yuezhi|wiki:Zhang_Qian
+108.94 34.27 Chang’an||The Han court sends Zhang Qian west to seek an alliance against the Xiongnu.|Der Han-Hof entsendet Zhang Qian nach Westen, um ein Bündnis gegen die Xiongnu zu schließen.
+94.66 40.14 Hexi corridor~Hexi-Korridor||The mission is interrupted by years in Xiongnu captivity. The marker represents the western corridor only.|Jahrelange Gefangenschaft bei den Xiongnu unterbricht die Mission. Der Punkt steht nur für den westlichen Korridor.
+76 40
+71.8 40.4 Ferghana~Ferghana||After escaping, the envoy reaches Dayuan and obtains help to travel farther west.|Nach seiner Flucht erreicht der Gesandte Dayuan und erhält Hilfe für die Weiterreise.
+66.9 39.65 Sogdiana~Sogdien||The route leads through Central Asian trading regions towards the Yuezhi.|Der Weg führt durch zentralasiatische Handelsgebiete zu den Yuezhi.
+66.9 36.76 Bactria~Baktrien||Zhang reports on Daxia. He returns to China without securing the proposed military alliance.|Zhang berichtet über Daxia. Er kehrt ohne das erhoffte Militärbündnis nach China zurück.
+
+egeria|381|381–384|land|Egeria|A pilgrim’s Sinai itinerary|Pilgerreise zum Sinai|wiki:Egeria_%28pilgrim%29
+35.23 31.78 Jerusalem||Egeria’s letters describe worship and the practicalities of pilgrimage in late antiquity.|Egerias Briefe beschreiben Gottesdienste und den Alltag spätantiker Pilgerreisen.
+32.55 29.97 Clysma||The Red Sea port is one of the geographical anchors of the Egyptian itinerary.|Der Hafen am Roten Meer ist ein geografischer Bezugspunkt der Ägyptenreise.
+33.97 28.54 Sinai||The pilgrim describes climbing the mountain with local religious guides. The line links selected places only.|Die Pilgerin schildert den Aufstieg mit ortskundigen Geistlichen. Die Linie verbindet nur ausgewählte Orte.
+
+faxian|399|399–412|land|Faxian|Buddhist texts across Asia|Buddhistische Schriften auf dem Weg durch Asien|wiki:Faxian
+108.94 34.27 Chang’an|399|Faxian leaves to obtain monastic rules and other Buddhist texts.|Faxian bricht auf, um Ordensregeln und weitere buddhistische Texte zu beschaffen.
+94.66 40.14 Dunhuang||The travellers cross desert country on the way to the Tarim Basin.|Auf dem Weg ins Tarimbecken durchqueren die Reisenden Wüstengebiete.
+79.93 37.11 Khotan||Faxian describes a procession of images in the Buddhist kingdom.|Faxian beschreibt eine Prozession mit Bildnissen im buddhistischen Königreich.
+72 35
+85.13 25.61 Pataliputra||The monk studies Sanskrit and copies manuscripts in the Ganges valley.|Der Mönch studiert Sanskrit und kopiert Handschriften im Gangestal.
+87.92 22.3 Tamralipti||From the Bengal coast the journey continues by sea to Sri Lanka.|Von der Küste Bengalens führt die Reise über das Meer nach Sri Lanka.
+84 10
+80.4 8.35 Anuradhapura||Faxian spends two years on the island before sailing back towards China.|Faxian verbringt zwei Jahre auf der Insel, bevor er zur Rückreise nach China aufbricht.
+
+xuanzang|629|629–645|land|Xuanzang|Across Central Asia to Nalanda|Durch Zentralasien nach Nalanda|wiki:Xuanzang
+108.94 34.27 Chang’an|629|Xuanzang sets out to study Buddhist teachings in South Asia.|Xuanzang zieht aus, um in Südasien buddhistische Lehren zu studieren.
+89.2 42.95 Turfan||The ruler of Gaochang helps supply the onward journey.|Der Herrscher von Gaochang unterstützt die Weiterreise mit Vorräten.
+82.96 41.72 Kucha||The oasis is a centre of Buddhist scholarship on the northern Silk Road.|Die Oase ist ein Zentrum buddhistischer Gelehrsamkeit an der nördlichen Seidenstraße.
+75.2 42.8
+66.98 39.65 Samarkand~Samarkand||The pilgrim records the trading city and its religious communities.|Der Pilger beschreibt die Handelsstadt und ihre religiösen Gemeinschaften.
+66.9 36.76
+67.82 34.83 Bamiyan||His account describes the monumental Buddhas of the valley.|Sein Bericht beschreibt die monumentalen Buddhafiguren des Tals.
+71.6 34
+85.44 25.14 Nalanda||Xuanzang studies with Śīlabhadra. He takes manuscripts to China on his return.|Xuanzang studiert bei Śīlabhadra. Auf dem Rückweg bringt er Handschriften nach China.
+
+fadlan|921|921–922|land|Ahmad ibn Fadlan|An embassy to Volga Bulgaria|Gesandtschaft zu den Wolgabulgaren|wiki:Ahmad_ibn_Fadlan
+44.37 33.31 Baghdad~Bagdad|921|Ibn Fadlan joins a diplomatic mission sent by the Abbasid caliph.|Ibn Fadlan nimmt an einer Gesandtschaft des abbasidischen Kalifen teil.
+64.42 39.77 Bukhara~Buchara||The embassy visits the Samanid court on its way north.|Auf dem Weg nach Norden besucht die Gesandtschaft den Hof der Samaniden.
+59.15 42.56 Khwarazm~Choresm||The travellers wait out the severe winter before crossing the steppe.|Die Reisenden warten den harten Winter ab, bevor sie die Steppe durchqueren.
+49.05 54.97 Bolghar~Bolgar|922|Ibn Fadlan describes the Volga Bulgars and traders he calls the Rus.|Ibn Fadlan beschreibt die Wolgabulgaren und Händler, die er Rus nennt.
+
+vinland|1000|c. 1000|sea|Leif Erikson · Norse crews|Vinland in the sagas|Vinland in den Sagas|https://parks.canada.ca/lhn-nhs/nl/meadows/culture/saga
+-45.5 61.16 Greenland~Grönland||Norse sagas tell of voyages west from Greenland. The sequence and personal attributions vary.|Nordische Sagas erzählen von Fahrten aus Grönland nach Westen. Reihenfolge und Zuschreibungen variieren.
+-64 63 Helluland?||Southern Baffin Island is one proposed identification of the land of flat stones.|Der Süden der Baffininsel ist eine mögliche Lage des Landes der flachen Steine.
+-60 56 Markland?||The wooded coast in the accounts is often associated with Labrador.|Die bewaldete Küste in den Berichten wird oft mit Labrador verbunden.
+-55.53 51.6 L’Anse aux Meadows||Archaeology confirms a Norse presence here. It cannot identify an individual visitor or the precise route.|Archäologische Funde belegen die Anwesenheit von Nordleuten. Einzelne Besucher und die genaue Route bleiben unbekannt.
+
+jubayr|1183|1183–1185|land|Ibn Jubayr|Pilgrimage from al-Andalus|Pilgerreise aus al-Andalus|wiki:Ibn_Jubayr
+-3.6 37.18 Granada|1183|Ibn Jubayr begins a journey later described in his travel account, the Rihla.|Ibn Jubayr beginnt die später in seiner Rihla beschriebene Reise.
+-5.32 35.89 Ceuta||He embarks on a Genoese vessel bound for Egypt.|Er geht an Bord eines genuesischen Schiffs nach Ägypten.
+8 38
+20 34
+29.9 31.2 Alexandria||The traveller describes customs inspections and public services at the port.|Der Reisende schildert Zollkontrollen und öffentliche Einrichtungen am Hafen.
+31.23 30.04 Cairo~Kairo||The road south follows the Nile before crossing to the Red Sea.|Der Weg nach Süden folgt dem Nil und führt dann zum Roten Meer.
+36.3 22.3
+39.83 21.42 Mecca~Mekka||A long stay allows him to describe the sanctuary and the rites of pilgrimage.|Ein längerer Aufenthalt ermöglicht ihm, das Heiligtum und die Pilgerriten zu beschreiben.
+
+polo|1271|1271–1275|land|Marco, Niccolò & Maffeo Polo|From Venice to the Yuan court|Von Venedig zum Yuan-Hof|https://www.worldhistory.org/Marco_Polo/
+12.34 45.44 Venice~Venedig|1271|Marco joins his father and uncle on their return journey to Asia.|Marco begleitet Vater und Onkel auf ihrer Rückreise nach Asien.
+19 38
+24 34
+35.07 32.92 Acre~Akkon||Contacts in the eastern Mediterranean link the merchants to the papal court.|Kontakte im östlichen Mittelmeer verbinden die Kaufleute mit dem päpstlichen Hof.
+56.48 27.09 Hormuz~Hormus||The Polos continue overland rather than embarking on an Indian Ocean vessel.|Die Polos setzen die Reise über Land fort und verzichten auf die Seefahrt über den Indischen Ozean.
+70.8 37.1 Badakhshan~Badachschan||The narrative describes the mountain country on the approach to the Pamirs.|Die Erzählung beschreibt das Bergland vor dem Pamir.
+75.99 39.47 Kashgar~Kaschgar||Oasis routes lead east around the Taklamakan. The exact itinerary is debated.|Oasenwege führen östlich um die Taklamakan. Die genaue Route ist umstritten.
+116.18 42.36 Shangdu||The journey brings the family to the court of Kublai Khan. The marker represents his summer capital.|Die Familie erreicht den Hof Kublai Khans. Der Punkt bezeichnet seine Sommerresidenz.
+
+sauma|1287|1287–1288|land|Rabban Bar Sauma|A Mongol embassy to Europe|Mongolische Gesandtschaft nach Europa|wiki:Rabban_Bar_Sauma
+46.29 38.08 Tabriz~Täbris||The Christian monk represents the Ilkhan Arghun in negotiations with European rulers.|Der christliche Mönch vertritt den Ilchan Arghun bei Verhandlungen mit europäischen Herrschern.
+28.98 41.01 Constantinople~Konstantinopel|1287|He visits Byzantine churches and meets Emperor Andronikos II.|Er besucht byzantinische Kirchen und trifft Kaiser Andronikos II.
+25 35
+16 37
+12.5 41.9 Rome~Rom||The envoy reaches Rome during a vacancy of the papacy.|Der Gesandte erreicht Rom während einer Sedisvakanz.
+2.35 48.86 Paris||Philip IV receives the diplomatic party.|Philipp IV. empfängt die Gesandtschaft.
+-0.58 44.84 Bordeaux||Here Bar Sauma meets Edward I of England before returning towards Rome.|Hier trifft Bar Sauma Eduard I. von England, bevor er nach Rom zurückkehrt.
+
+battuta|1352|1352–1353|land|Ibn Battuta|Across the Sahara to Mali|Durch die Sahara nach Mali|https://orias.berkeley.edu/resources-teachers/travels-ibn-battuta/journey/journey-mali-1350-1351
+-4.27 31.28 Sijilmasa~Sidschilmasa|1352|A caravan carries the Moroccan traveller south across the Sahara.|Eine Karawane bringt den marokkanischen Reisenden nach Süden durch die Sahara.
+-5.01 23.6 Taghaza||Ibn Battuta describes the salt mines and buildings made of salt slabs.|Ibn Battuta schildert die Salzminen und Häuser aus Salzplatten.
+-7.03 17.3 Oualata||The caravan reaches the northern trading towns of the Mali Empire.|Die Karawane erreicht die nördlichen Handelsorte des Malireichs.
+-3.01 16.77 Timbuktu~Timbuktu||After a stay at the royal court, whose location is disputed, he visits Timbuktu.|Nach einem Aufenthalt am Königshof, dessen Lage umstritten ist, besucht er Timbuktu.
+-0.04 16.27 Gao|1353|The river journey on the Niger leads to Gao before the return across the desert.|Die Fahrt auf dem Niger führt vor dem Rückweg durch die Wüste nach Gao.
+
+zheng|1405|1405–1407|sea|Zheng He · Wang Jinghong|First Ming fleet to India|Erste Ming-Flotte nach Indien|https://www.worldhistory.org/article/1334/the-seven-voyages-of-zheng-he/
+121.1 31.5 Liujiagang|1405|The Ming fleet sails from the lower Yangtze region on its first major expedition.|Die Ming-Flotte bricht aus dem unteren Jangtsegebiet zu ihrer ersten großen Fahrt auf.
+121 23
+109.2 13.8 Champa||The fleet follows established trading routes along the coast of present-day Vietnam.|Die Flotte folgt bestehenden Handelswegen an der Küste des heutigen Vietnam.
+111 -4
+112.6 -6.9 Java||Ports on Java connect traders from across maritime Southeast Asia.|Die Häfen Javas verbinden Händler aus dem südostasiatischen Inselraum.
+105 -2
+104 1
+101 3
+95 6
+80.2 6 Sri Lanka||The voyage crosses the Bay of Bengal using the seasonal winds.|Die Flotte nutzt die jahreszeitlichen Winde für die Überquerung des Golfs von Bengalen.
+76 7
+75.78 11.25 Calicut · Kozhikode||The fleet reaches the Malabar coast, a centre of the Indian Ocean pepper trade.|Die Flotte erreicht die Malabarküste, ein Zentrum des Pfefferhandels im Indischen Ozean.
+
+nikitin|1466|c. 1466–1472|land|Afanasy Nikitin|Beyond three seas|Jenseits dreier Meere|wiki:A_Journey_Beyond_the_Three_Seas
+35.91 56.86 Tver~Twer||The merchant leaves the upper Volga. Dates in the surviving account are debated.|Der Kaufmann verlässt die obere Wolga. Die Datierung des Berichts ist umstritten.
+48.03 46.35 Astrakhan~Astrachan||Robbery on the lower Volga disrupts the trading venture.|Ein Überfall an der unteren Wolga durchkreuzt die Handelspläne.
+49.87 40.41 Baku||Nikitin reaches the western Caspian coast.|Nikitin erreicht die Westküste des Kaspischen Meeres.
+56.48 27.1 Hormuz~Hormus||At the Gulf he takes ship with a horse intended for sale in India.|Am Golf schifft er sich mit einem für Indien bestimmten Pferd ein.
+72.93 18.56 Chaul||The Indian journey begins on the Konkan coast.|Die Indienreise beginnt an der Konkanküste.
+77.52 17.91 Bidar||His account describes the Bahmani capital and its markets.|Sein Bericht beschreibt die Hauptstadt der Bahmani und ihre Märkte.
+
+dias|1487|1487–1488|sea|Bartolomeu Dias|Around southern Africa|Um das südliche Afrika|wiki:Bartolomeu_Dias
+-9.14 38.7 Lisbon~Lissabon|1487|The Portuguese expedition follows the Atlantic coast of Africa.|Die portugiesische Expedition folgt der Atlantikküste Afrikas.
+-19 15
+-7 -4
+14.49 -22.95 Walvis Bay~Walfischbucht||The fleet passes the coast of present-day Namibia.|Die Flotte passiert die Küste des heutigen Namibia.
+16 -36
+23 -36
+22.14 -34.18 Mossel Bay|1488|After storms offshore the sailors find they have rounded the southern coast.|Nach Stürmen auf See erkennen die Seeleute, dass sie die Südküste umrundet haben.
+21 -35.6
+18.47 -34.36 Cape of Good Hope~Kap der Guten Hoffnung|1488|The promontory is sighted on the westbound return voyage.|Die Seefahrer sichten das Kap auf der Rückfahrt nach Westen.
+
+columbus|1492|1492–1493|sea|Christopher Columbus · Cristóbal Colón · Martín Alonso Pinzón|First Atlantic voyage · Santa María, Niña, Pinta|Erste Atlantikfahrt · Kolumbus|https://www.loc.gov/static/research-centers/rare-book-and-special-collections/documents/Henry%20Harrisse.pdf#page=12
+-6.89 37.23 Palos de la Frontera|1492-08-03|Three ships leave Andalusia seeking a western route to Asia. The Pinzón brothers command Pinta and Niña.|Drei Schiffe verlassen Andalusien auf der Suche nach einem Westweg nach Asien. Die Brüder Pinzón führen Pinta und Niña.
+-17.11 28.09 La Gomera|1492-09-06|After repairs and provisioning in the Canaries the fleet heads west across the Atlantic.|Nach Reparaturen und Versorgung auf den Kanaren nimmt die Flotte Westkurs über den Atlantik.
+-30 27
+-48 25
+-65 24
+-74.48 24.05 Guanahaní? · Bahamas|1492-10-12|The crews encounter Lucayan people. The island Columbus calls San Salvador has several proposed locations. This is one candidate.|Die Besatzungen treffen auf die Lucayan. Für das von Kolumbus San Salvador genannte Eiland gibt es mehrere mögliche Orte. Hier ist einer davon markiert.
+-76.15 21.08 Cuba~Kuba|1492-10-28|The fleet reaches the northern coast of Cuba. Columbus continues to interpret the islands as part of Asia.|Die Flotte erreicht die Nordküste Kubas. Kolumbus hält die Inseln weiter für einen Teil Asiens.
+-74 20.55
+-72.15 19.76 Hispaniola · La Navidad|1492-12|Santa María runs aground. The crew uses timbers for a fortified settlement on Taíno land. The marker is approximate.|Die Santa María läuft auf Grund. Mit ihrem Holz baut die Besatzung eine Befestigung auf Taíno-Gebiet. Die Lage ist angenähert.
+-67 20
+-51 33
+-25.1 36.97 Santa Maria · Azores~Santa Maria · Azoren|1493-02|Storms scatter the returning vessels. Niña reaches the Azores.|Stürme trennen die heimkehrenden Schiffe. Die Niña erreicht die Azoren.
+-9.15 38.69 Lisbon~Lissabon|1493-03|Columbus puts into the Tagus before returning to Spain.|Kolumbus läuft vor der Rückkehr nach Spanien in den Tejo ein.
+-9.6 36.8
+-6.89 37.23 Palos de la Frontera|1493-03-15|Niña and Pinta return. Further voyages bring colonisation, enslavement and dispossession to Caribbean communities.|Niña und Pinta kehren zurück. Weitere Fahrten bringen den karibischen Gemeinschaften Kolonisierung, Versklavung und Landverlust.
+
+gama|1497|1497–1498|sea|Vasco da Gama · Paulo da Gama|Atlantic to the Malabar coast|Vom Atlantik zur Malabarküste|https://www.worldhistory.org/Vasco_da_Gama/
+-9.15 38.69 Lisbon~Lissabon|1497|The expedition sails from the Tagus. São Gabriel is the flagship.|Die Expedition verlässt den Tejo. Die São Gabriel ist das Flaggschiff.
+-20 23
+-23.6 15 Santiago · Cape Verde~Santiago · Kap Verde||The ships prepare for a long offshore passage in the Atlantic.|Die Schiffe bereiten sich auf die lange Atlantikpassage fern der Küste vor.
+-30 -10
+-15 -28
+17.97 -32.72 St Helena Bay~St.-Helena-Bucht|1497|The ships make landfall north of the Cape after months at sea.|Nach Monaten auf See erreichen die Schiffe Land nördlich des Kaps.
+17 -35
+22 -36
+33 -30
+41 -17
+40.74 -15.04 Mozambique Island~Ilha de Moçambique|1498|The expedition encounters long-established Indian Ocean trading networks.|Die Expedition trifft auf etablierte Handelsnetze des Indischen Ozeans.
+40.12 -3.22 Malindi|1498|A pilot boards here to guide the crossing. The pilot’s identity remains disputed.|Ein Lotse führt die Flotte über den Ozean. Seine Identität bleibt umstritten.
+75.78 11.25 Calicut · Kozhikode|1498-05|The ships reach the coast of Kerala and negotiations begin with the Zamorin.|Die Schiffe erreichen Kerala. Verhandlungen mit dem Zamorin beginnen.
+
+cabral|1500|1500–1501|sea|Pedro Álvares Cabral · Pêro Vaz de Caminha|Brazil and the Indian Ocean|Brasilien und der Indische Ozean|wiki:Pedro_%C3%81lvares_Cabral
+-9.15 38.69 Lisbon~Lissabon|1500|A Portuguese fleet sails for India.|Eine portugiesische Flotte bricht nach Indien auf.
+-24 15
+-39.02 -16.34 Porto Seguro|1500-04|Caminha records encounters with Indigenous inhabitants of the Brazilian coast.|Caminha schildert Begegnungen mit der indigenen Bevölkerung an Brasiliens Küste.
+-16 -32
+18 -37
+32 -31
+42 -12
+40.12 -3.22 Malindi||Surviving ships regroup along the East African trade route.|Überlebende Schiffe sammeln sich an der ostafrikanischen Handelsroute.
+75.78 11.25 Calicut · Kozhikode|1500|Conflict over the Portuguese trading post leads to bombardment of the port.|Der Konflikt um die portugiesische Niederlassung führt zur Beschießung des Hafens.
+76.26 9.97 Kochi||The fleet acquires spices before the return passage.|Die Flotte lädt vor der Heimfahrt Gewürze.
+
+magellan|1519|1519–1522|sea|Ferdinand Magellan · Juan Sebastián Elcano · Antonio Pigafetta|First circumnavigation · Victoria|Erste Weltumsegelung · Victoria|wiki:Timeline_of_the_Magellan_expedition
+-6.36 36.78 Sanlúcar de Barrameda|1519-09-20|Five vessels begin the ocean passage to the Spice Islands. Pigafetta keeps an account.|Fünf Schiffe beginnen die Fahrt zu den Gewürzinseln. Pigafetta führt Aufzeichnungen.
+-18 17
+-30 -6
+-43.16 -22.92 Rio de Janeiro|1519-12|The fleet provisions in Guanabara Bay.|Die Flotte ergänzt ihre Vorräte in der Guanabara-Bucht.
+-51 -34
+-59 -43
+-67.72 -49.31 Puerto San Julián|1520|The expedition winters here. Magellan suppresses a mutiny.|Die Expedition überwintert hier. Magellan schlägt eine Meuterei nieder.
+-68 -52.5
+-71 -53.7 Strait of Magellan~Magellanstraße|1520-10|The ships navigate a complex channel between Patagonia and Tierra del Fuego.|Die Schiffe durchfahren einen gewundenen Kanal zwischen Patagonien und Feuerland.
+-75 -52.5
+-80 -30
+-115 -12
+-154 -8
+178 8
+144.7 13.45 Guam|1521-03|After a long crossing the starving crews encounter CHamoru islanders. The meeting turns violent.|Nach langer Überfahrt treffen die hungernden Mannschaften auf CHamoru. Die Begegnung endet gewaltsam.
+125.7 10.7
+124.01 10.31 Mactan|1521-04-27|Magellan dies fighting the forces of Lapulapu. The expedition continues under new commanders.|Magellan fällt im Kampf gegen die Truppen Lapulapus. Andere Befehlshaber setzen die Expedition fort.
+123 8
+119 7
+125 3
+127.4 0.68 Tidore|1521-11|The surviving vessels take on cloves. Elcano commands Victoria on the voyage home.|Die verbliebenen Schiffe laden Gewürznelken. Elcano führt die Victoria auf der Heimfahrt.
+126 -4
+127 -9
+122 -11
+93 -33
+40 -37
+18.5 -35 Cape of Good Hope~Kap der Guten Hoffnung|1522|Victoria rounds southern Africa on a long passage without regular resupply.|Die Victoria umrundet das südliche Afrika auf einer langen Fahrt ohne regelmäßige Versorgung.
+-4 -21
+-22 4
+-23.6 15 Santiago · Cape Verde~Santiago · Kap Verde|1522-07|Some crew members are detained while seeking supplies.|Bei der Beschaffung von Vorräten werden Besatzungsmitglieder festgehalten.
+-6.36 36.78 Sanlúcar de Barrameda|1522-09-06|Victoria returns with eighteen of the expedition’s men aboard, completing the circumnavigation.|Die Victoria kehrt mit achtzehn Männern der Expedition zurück und vollendet die Weltumsegelung.
+
+estevanico|1528|1528–1536|land|Estevanico · Álvar Núñez Cabeza de Vaca · Andrés Dorantes · Alonso del Castillo|Survivors of the Narváez expedition|Überlebende der Narváez-Expedition|wiki:%C3%81lvar_N%C3%BA%C3%B1ez_Cabeza_de_Vaca
+-82.6 27.7 Tampa Bay|1528|The Narváez expedition lands in Florida. Estevanico is an enslaved man from Morocco.|Die Narváez-Expedition landet in Florida. Estevanico ist ein versklavter Mann aus Marokko.
+-84.4 30.1 Apalachee||Survivors build makeshift vessels on the Gulf coast.|Überlebende bauen an der Golfküste behelfsmäßige Boote.
+-89 28
+-94.8 29.3 Texas coast~Küste von Texas||The survivors depend on Indigenous communities. The location of the island of shipwreck is disputed.|Die Überlebenden sind auf indigene Gemeinschaften angewiesen. Die Lage der Insel des Schiffbruchs ist umstritten.
+-106 30
+-107.4 24.8 Culiacán|1536|Four men reach Spanish settlements after years of travel. The inland line is highly conjectural.|Nach jahrelanger Reise erreichen vier Männer spanische Siedlungen. Der Landweg ist sehr unsicher.
+
+orellana|1541|1541–1542|river|Francisco de Orellana · Gaspar de Carvajal|From the Andes down the Amazon|Von den Anden den Amazonas hinab|wiki:Francisco_de_Orellana
+-78.47 -0.18 Quito|1541|Orellana joins Gonzalo Pizarro’s expedition east of the Andes.|Orellana schließt sich Gonzalo Pizarros Expedition östlich der Anden an.
+-76.98 -0.46 Napo||A search for food takes a separate party downstream. Carvajal writes about the voyage.|Eine Gruppe fährt auf Nahrungssuche flussabwärts. Carvajal berichtet über die Fahrt.
+-72.7 -3.45 Upper Amazon~Oberer Amazonas|1542|The Napo flows into the larger river near present-day Iquitos.|Nahe dem heutigen Iquitos mündet der Napo in den größeren Fluss.
+-65 -3.3
+-59.9 -3.14 Rio Negro||Carvajal describes a dark tributary and populated riverbanks.|Carvajal beschreibt einen dunklen Nebenfluss und besiedelte Ufer.
+-54.7 -2.4
+-49.5 0.3 Amazon estuary~Amazonasmündung|1542|The vessels reach the Atlantic. This line links river regions without tracing individual channels.|Die Boote erreichen den Atlantik. Die Linie verbindet Flussregionen ohne einzelne Arme nachzuzeichnen.
+
+drake|1577|1577–1580|sea|Francis Drake|Golden Hind around the world|Mit der Golden Hind um die Welt|wiki:Timeline_of_Francis_Drake%27s_circumnavigation
+-4.14 50.37 Plymouth|1577|Drake sails on a voyage that combines raiding with navigation and trade.|Drakes Reise verbindet Kaperfahrten, Navigation und Handel.
+-23 15
+-42 -24
+-60 -43
+-71 -53.7 Strait of Magellan~Magellanstraße|1578|The ships pass through the strait before storms scatter the fleet.|Die Schiffe durchfahren die Meerenge, bevor Stürme die Flotte zerstreuen.
+-77 -51
+-76 -28
+-78 -12
+-90 12
+-115 25
+-123 38 California coast~Kalifornische Küste|1579|The crew repairs Golden Hind on the Pacific coast. The precise anchorage is disputed.|Die Mannschaft repariert die Golden Hind an der Pazifikküste. Der genaue Ankerplatz ist umstritten.
+-160 20
+160 10
+127.4 0.8 Ternate|1579|Drake negotiates with the sultan and takes on cloves.|Drake verhandelt mit dem Sultan und lädt Gewürznelken.
+125 -6
+120 -10
+65 -25
+19 -36
+18.5 -34.4 Cape of Good Hope~Kap der Guten Hoffnung|1580|The return voyage takes the ship around southern Africa.|Die Rückfahrt führt um das südliche Afrika.
+-12 -5
+-21 17
+-11 45
+-4.14 50.37 Plymouth|1580|Golden Hind returns after nearly three years.|Die Golden Hind kehrt nach fast drei Jahren zurück.
+
+barreto|1595|1595–1596|sea|Isabel Barreto · Álvaro de Mendaña · Pedro Fernández de Quirós|Across the Pacific to Manila|Über den Pazifik nach Manila|wiki:Isabel_Barreto
+-77.15 -12.06 Callao|1595|The expedition leaves Peru intending to found a Spanish colony in the Solomon Islands.|Die Expedition verlässt Peru mit dem Ziel, auf den Salomonen eine spanische Kolonie zu gründen.
+-139 -9.9 Marquesas||Encounters with islanders are marked by violence by the newcomers.|Bei den Begegnungen mit Inselbewohnern üben die Neuankömmlinge Gewalt aus.
+165.8 -10.7 Nendö · Santa Cruz||After Mendaña’s death Barreto assumes authority over the expedition. Quirós serves as chief pilot.|Nach Mendañas Tod übernimmt Barreto die Leitung der Expedition. Quirós ist oberster Steuermann.
+155 1
+135 13
+125 13
+120.97 14.6 Manila|1596|The survivors reach the Philippines after a disastrous crossing.|Die Überlebenden erreichen nach einer verlustreichen Überfahrt die Philippinen.
+
+barentsz|1596|1596–1597|sea|Willem Barentsz · Jacob van Heemskerck · Gerrit de Veer|The Northeast Passage|Nordostpassage|wiki:Willem_Barentsz
+4.9 52.38 Amsterdam|1596|Dutch mariners set out to find a northern sea route to Asia.|Niederländische Seefahrer suchen einen nördlichen Seeweg nach Asien.
+1 60
+9 70
+19.1 74.45 Bear Island~Bäreninsel||The crew names the island after an encounter with a polar bear.|Eine Begegnung mit einem Eisbären gibt der Insel ihren Namen.
+11.5 78 Spitsbergen~Spitzbergen||The ships explore the western side of Svalbard.|Die Schiffe erkunden die Westseite Spitzbergens.
+25 74
+68 77.5
+68.35 76.25 Novaya Zemlya~Nowaja Semlja||Ice traps the ship. The crew builds a winter shelter known as Het Behouden Huys.|Eis schließt das Schiff ein. Die Besatzung baut das Winterquartier Het Behouden Huys.
+65 77.6
+57 75 Barents Sea~Barentssee|1597|Barentsz dies during the retreat in open boats. This marker represents the region.|Barentsz stirbt beim Rückzug in offenen Booten. Der Punkt bezeichnet die Region.
+
+hudson|1610|1610–1611|sea|Henry Hudson · Abacuk Prickett|Discovery and the Northwest Passage|Discovery und die Nordwestpassage|wiki:Henry_Hudson
+-0.1 51.5 London|1610|Discovery leaves England in search of a way through northern North America.|Die Discovery sucht eine Durchfahrt durch den Norden Nordamerikas.
+2 52
+0 59
+-25 64
+-46 59
+-65 61 Hudson Strait~Hudsonstraße||A channel between Baffin Island and Labrador leads into a vast inland sea.|Der Kanal zwischen Baffininsel und Labrador führt in ein weites Binnenmeer.
+-78 62
+-84 58 Hudson Bay~Hudsonbai||The crew follows the eastern side of the bay southward.|Die Mannschaft folgt der Ostseite der Bucht nach Süden.
+-79 52 James Bay|1611|After wintering, mutineers set Hudson and companions adrift. Their fate and exact last position remain unknown.|Nach der Überwinterung setzen Meuterer Hudson und Begleiter aus. Ihr Schicksal und die letzte Position bleiben unbekannt.
+
+hartog|1616|1616|sea|Dirk Hartog|Eendracht in the Indian Ocean|Eendracht im Indischen Ozean|wiki:Dirk_Hartog
+18.43 -33.9 Table Bay~Tafelbucht||Hartog sails east from the Cape using the westerly winds.|Hartog nutzt die Westwinde für die Fahrt vom Kap nach Osten.
+22 -37
+86 -38
+112.98 -25.48 Cape Inscription|1616-10|The crew leaves an inscribed pewter plate on the island now named after Hartog, off Shark Bay.|Die Mannschaft hinterlässt einen beschrifteten Zinnteller auf der heute nach Hartog benannten Insel vor der Shark Bay.
+112 -16
+105 -7
+106.15 -6.03 Banten||The ship continues towards the Dutch trading network on Java.|Das Schiff setzt die Fahrt zu den niederländischen Handelsplätzen auf Java fort.
+
+tasman|1642|1642–1643|sea|Abel Tasman · Frans Visscher|Heemskerck and Zeehaen|Heemskerck und Zeehaen|https://teara.govt.nz/en/biographies/1t17/tasman-abel-janszoon/print
+106.85 -6.12 Batavia|1642|The Dutch East India Company sends two vessels to investigate southern lands.|Die niederländische Ostindien-Kompanie entsendet zwei Schiffe zur Erkundung südlicher Länder.
+104 -7
+57.7 -20.35 Mauritius||The ships refit and turn south towards the westerlies.|Die Schiffe werden ausgerüstet und nehmen Kurs nach Süden zu den Westwinden.
+64 -45
+110 -48
+145 -42 Tasmania~Tasmanien|1642-11|The expedition sights the western coast of Lutruwita, which Tasman names after Van Diemen.|Die Expedition sichtet die Westküste Lutruwitas. Tasman benennt das Land nach Van Diemen.
+146 -44
+169 -42
+172.8 -40.8 Golden Bay · Mohua|1642-12|An encounter with Māori ends in the deaths of four members of the expedition.|Bei einer Begegnung mit Māori sterben vier Expeditionsmitglieder.
+171 -34
+-175.2 -21.2 Tongatapu|1643|The crews obtain water and food in Tonga.|Die Besatzungen erhalten auf Tonga Wasser und Nahrung.
+
+dezhnev|1648|1648|sea|Semyon Dezhnev · Fedot Popov|From the Kolyma to the Anadyr|Von der Kolyma zum Anadyr|wiki:Semyon_Dezhnev
+161.4 69.5 Kolyma~Kolyma||A flotilla of kochi sails east from the Siberian river mouth.|Eine Flottille von Kotschen segelt von der sibirischen Flussmündung nach Osten.
+172 70.7
+-173 69.5
+-169.6 66.1 Cape Dezhnev~Kap Deschnjow||Several vessels round the eastern tip of Asia decades before Bering’s voyage.|Mehrere Schiffe umrunden die Ostspitze Asiens Jahrzehnte vor Berings Fahrt.
+-171 63.5
+-177.5 64.7 Anadyr||Survivors reach the Anadyr region after storms and shipwreck. The landfall is uncertain.|Überlebende erreichen nach Stürmen und Schiffbruch das Anadyrgebiet. Der genaue Landungsort ist ungewiss.
+
+merian|1699|1699–1701|sea|Maria Sibylla Merian · Dorothea Maria Graff|Insects and plants in Suriname|Insekten und Pflanzen in Suriname|wiki:Maria_Sibylla_Merian
+4.9 52.38 Amsterdam|1699|Merian and her daughter leave to study insects and their host plants.|Merian und ihre Tochter brechen zur Untersuchung von Insekten und ihren Futterpflanzen auf.
+2 51
+-6 49
+-20 23
+-55.16 5.85 Paramaribo||Indigenous and enslaved people contribute knowledge to the research in the Dutch colony.|Indigene und versklavte Menschen tragen mit ihrem Wissen zur Forschung in der niederländischen Kolonie bei.
+-30 31
+-6 49
+2 51
+4.9 52.38 Amsterdam|1701|Merian returns with material for her illustrated work on metamorphosis.|Merian bringt Material für ihr illustriertes Werk über die Metamorphose zurück.
+
+bering|1741|1741–1742|sea|Vitus Bering · Georg Wilhelm Steller|St Peter in the North Pacific|St. Peter im Nordpazifik|wiki:Great_Northern_Expedition
+158.65 53.02 Petropavlovsk~Petropawlowsk|1741|St Peter and St Paul sail east and lose contact in fog.|St. Peter und St. Paul fahren nach Osten und verlieren im Nebel den Kontakt.
+177 47
+-155 52
+-144.4 59.9 Kayak Island||Steller spends a few hours collecting and recording observations ashore in Alaska.|Steller sammelt und dokumentiert während weniger Stunden an Land in Alaska.
+-163 53
+-177 51
+166.4 55 Bering Island~Beringinsel|1741-12|The ship is wrecked and Bering dies during the winter.|Das Schiff strandet und Bering stirbt während der Überwinterung.
+158.65 53.02 Petropavlovsk~Petropawlowsk|1742|Survivors build a smaller vessel from the wreck and reach Kamchatka.|Überlebende bauen aus Wrackteilen ein kleineres Schiff und erreichen Kamtschatka.
+
+baret|1767|1767–1775|sea|Jeanne Baret · Philibert Commerson · Louis Antoine de Bougainville|Botany aboard Étoile|Botanik auf der Étoile|wiki:Jeanne_Baret
+-1.15 46.15 Rochefort|1767|Baret sails as Commerson’s assistant disguised as a man.|Baret fährt als Mann verkleidet als Assistentin Commersons mit.
+-20 20
+-43.17 -22.91 Rio de Janeiro||Baret works on plant collections in Brazil.|Baret arbeitet an Pflanzensammlungen in Brasilien.
+-54 -37
+-68 -52.5
+-71 -53.7
+-75 -52.6
+-149.5 -17.5 Tahiti|1768|Accounts of how the crew learned Baret’s identity differ.|Die Berichte darüber, wie die Besatzung Barets Identität erfuhr, widersprechen sich.
+170 -15
+153 -8
+145 -1
+130 0
+115 -6
+105 -6
+57.5 -20.16 Mauritius||Baret and Commerson leave the voyage here and continue collecting.|Baret und Commerson verlassen hier die Expedition und sammeln weiter.
+28 -36
+17 -36
+-17 1
+-20 34
+-5 47
+-1.2 46.2 France · Atlantic coast~Frankreich · Atlantikküste|1775|Baret later returns to France, completing a circumnavigation. Her return port and route are schematic.|Baret kehrt später nach Frankreich zurück und vollendet eine Weltumsegelung. Rückweg und Hafen sind schematisch.
+
+tupaia|1769|1769–1770|sea|Tupaia · Taiata · James Cook|A Polynesian navigator aboard Endeavour|Polynesische Navigation auf der Endeavour|wiki:Tupaia_%28navigator%29
+-149.5 -17.52 Tahiti|1769|Tupaia boards Endeavour with Taiata and shares his knowledge of Pacific islands.|Tupaia geht mit Taiata an Bord der Endeavour und teilt sein Wissen über pazifische Inseln.
+-151.5 -16.84 Raiatea||The voyage visits Tupaia’s home island.|Das Schiff besucht Tupaias Heimatinsel.
+-157 -36
+178.02 -38.67 Tūranganui-a-Kiwa||Tupaia communicates with Māori, drawing on linguistic ties across Polynesia.|Tupaia verständigt sich dank sprachlicher Verbindungen in Polynesien mit Māori.
+179 -34
+173 -33
+151.2 -34 Kamay|1770|The linguistic connections that helped in Aotearoa do not extend to this Australian coast.|Die sprachlichen Verbindungen, die in Aotearoa halfen, reichen nicht bis zu dieser australischen Küste.
+154 -25
+146 -15
+142 -10.5
+124 -11
+105 -7
+106.85 -6.12 Batavia|1770|Both Tupaia and Taiata die in Batavia.|Tupaia und Taiata sterben in Batavia.
+
+godin|1769|1769–1770|river|Isabel Godin des Odonais|An Amazon crossing to reunite a family|Über den Amazonas zur Familie|wiki:Isabel_Godin_des_Odonais
+-78.65 -1.67 Riobamba|1769|Isabel sets out from the Andes to rejoin her husband after years apart.|Isabel bricht aus den Anden auf, um nach Jahren der Trennung ihren Mann wiederzusehen.
+-77.99 -1.47 Canelos||The party follows the Bobonaza river system. Most of her companions die en route.|Die Gruppe folgt dem Flusssystem des Bobonaza. Die meisten Begleiter sterben unterwegs.
+-75 -4
+-70 -4
+-65 -3
+-59 -3
+-52 -1 Lower Amazon~Unterer Amazonas||Indigenous rescuers help Godin survive and continue downstream. The line represents the river corridor.|Indigene Helfer retten Godin und ermöglichen ihre Weiterreise. Die Linie bezeichnet den Flusskorridor.
+-49.5 0
+-51 4
+-52.33 4.94 Cayenne|1770|She is reunited with Jean Godin in French Guiana.|In Französisch-Guayana trifft sie Jean Godin wieder.
+
+bruce|1769|1769–1770|land|James Bruce|To the Blue Nile headwaters|Zu den Quellen des Blauen Nils|wiki:James_Bruce
+39.47 15.61 Massawa|1769|Bruce travels inland from the Red Sea coast.|Bruce zieht von der Küste des Roten Meeres ins Landesinnere.
+37.47 12.61 Gondar|1770|Contacts at the Ethiopian court facilitate his journey.|Kontakte am äthiopischen Hof erleichtern die Reise.
+37.26 11.98 Lake Tana~Tanasee||The lake feeds the Blue Nile through its southern outlet.|Der See speist den Blauen Nil über seinen südlichen Abfluss.
+37.2 10.97 Gish Abay||Bruce visits springs known locally and described by earlier visitors, including Pedro Páez.|Bruce besucht die vor Ort bekannten Quellen, die schon frühere Besucher wie Pedro Páez beschrieben hatten.
+
+laperouse|1785|1785–1788|sea|Jean-François de La Pérouse · Fleuriot de Langle|Boussole and Astrolabe · Pacific survey|Boussole und Astrolabe · Pazifikvermessung|wiki:Jean-Fran%C3%A7ois_de_Galaup%2C_comte_de_Lap%C3%A9rouse
+-4.49 48.39 Brest|1785|Two French ships leave on a scientific and geographical expedition.|Zwei französische Schiffe brechen zu einer Forschungs- und Vermessungsfahrt auf.
+-23 15
+-39 -25
+-65 -56.6
+-73 -57
+-77 -36
+-109.35 -27.12 Rapa Nui|1786|The expedition makes observations and drawings during a brief visit.|Die Expedition fertigt bei einem kurzen Besuch Zeichnungen und Beobachtungen an.
+-156 20
+-137.6 58.6 Lituya Bay|1786|Powerful tidal currents overturn boats, killing expedition members.|Starke Gezeitenströme bringen Boote zum Kentern. Expeditionsmitglieder ertrinken.
+-129 43
+-121.9 36.6 Monterey||The visitors document the Spanish mission system in California.|Die Besucher dokumentieren das spanische Missionssystem in Kalifornien.
+-157 24
+159 20
+120 20
+113.55 22.2 Macau||The expedition crosses the Pacific to trade and resupply.|Die Expedition überquert den Pazifik zum Handel und zur Versorgung.
+122 15
+128 31
+140 49
+158.65 53.02 Kamchatka~Kamtschatka|1787|Barthélemy de Lesseps carries expedition records back to Europe overland.|Barthélemy de Lesseps bringt Expeditionsberichte über Land nach Europa.
+174 15
+-170 -14
+175 -23
+151.2 -34 Botany Bay|1788|The last dispatches reach Europe from this anchorage.|Die letzten Nachrichten nach Europa stammen von diesem Ankerplatz.
+161 -22
+166.85 -11.65 Vanikoro||Wreck evidence places both ships here. Their final course from Australia remains uncertain.|Wrackfunde belegen beide Schiffe hier. Ihr letzter Kurs von Australien aus ist ungewiss.
+
+mackenzie|1793|1793|land|Alexander Mackenzie · Alexander MacKay|Crossing to the Pacific|Querung zum Pazifik|wiki:Alexander_Mackenzie_%28explorer%29
+-117.3 56.15 Fort Fork||The party follows the Peace River towards the mountains.|Die Gruppe folgt dem Peace River zu den Bergen.
+-123 56.1 Peace River~Peace River||River travel gives way to arduous portages across the divide.|Auf die Flussfahrt folgen mühsame Tragestrecken über die Wasserscheide.
+-123.8 53.2 Fraser River||Advice from Indigenous communities leads the party onto established overland trails.|Hinweise indigener Gemeinschaften führen die Gruppe auf bestehende Landwege.
+-126.8 52.37 Bella Coola||Nuxalk territory opens onto the network of Pacific inlets.|Das Gebiet der Nuxalk führt zu den Meeresarmen der Pazifikküste.
+-127.5 52.38 Dean Channel|1793-07|Mackenzie marks the party’s arrival on a coastal rock.|Mackenzie vermerkt die Ankunft auf einem Küstenfelsen.
+
+park|1795|1795–1797|land|Mungo Park · Johnson · Demba|First journey to the Niger|Erste Reise zum Niger|wiki:Mungo_Park_%28explorer%29
+-14.9 13.5 Pisania|1795|Park leaves the Gambia with an interpreter and a servant. The marker is regional.|Park verlässt den Gambia mit einem Dolmetscher und einem Diener. Der Punkt steht für die Region.
+-9.5 14.5 Kaarta||War and captivity disrupt the eastward journey.|Krieg und Gefangenschaft unterbrechen die Reise nach Osten.
+-6.26 13.43 Ségou|1796|Park observes the Niger flowing east, long known to communities along its banks.|Park sieht, dass der Niger nach Osten fließt, wie die Menschen an seinen Ufern längst wissen.
+-9 12.5 Manding||A local trader shelters Park through a prolonged illness during his return.|Ein ortskundiger Händler gewährt Park bei langer Krankheit auf dem Rückweg Unterkunft.
+
+humboldt|1799|1799–1804|land|Alexander von Humboldt · Aimé Bonpland|The Americas · selected field stations|Amerika · ausgewählte Forschungsorte|wiki:Alexander_von_Humboldt
+-8.4 43.36 A Coruña|1799|Humboldt and Bonpland sail for the Spanish Americas.|Humboldt und Bonpland segeln nach Spanisch-Amerika.
+-16.64 28.27 Tenerife~Teneriffa||The travellers ascend Teide before crossing the Atlantic.|Die Reisenden besteigen vor der Atlantiküberquerung den Teide.
+-64.18 10.46 Cumaná||Their fieldwork begins on the Venezuelan coast.|Die Feldforschung beginnt an der venezolanischen Küste.
+-67 5.66 Atures|1800|River journeys and portages take them up the Orinoco.|Flussfahrten und Tragestrecken führen sie den Orinoco hinauf.
+-66.5 2.8 Casiquiare||They investigate the natural water connection between the Orinoco and Amazon basins.|Sie untersuchen die natürliche Wasserverbindung zwischen Orinoco und Amazonas.
+-63.55 8.13 Angostura||The travellers return downriver to present-day Ciudad Bolívar.|Die Reisenden fahren flussabwärts zum heutigen Ciudad Bolívar.
+-82.36 23.13 Havana~Havanna||Cuba becomes a base for observations of geography and the plantation economy.|Kuba wird zum Ausgangspunkt für Beobachtungen zur Geografie und Plantagenwirtschaft.
+-75.5 10.4
+-74.07 4.71 Bogotá|1801|The travellers meet botanist José Celestino Mutis.|Die Reisenden treffen den Botaniker José Celestino Mutis.
+-78.82 -1.47 Chimborazo|1802|With Carlos Montúfar they climb high on the volcano but do not reach the summit.|Mit Carlos Montúfar steigen sie weit am Vulkan auf, erreichen aber nicht den Gipfel.
+-77.04 -12.05 Lima||Humboldt makes astronomical observations in Peru.|Humboldt führt in Peru astronomische Beobachtungen durch.
+-83 0
+-99.9 16.85
+-99.13 19.43 Mexico City~Mexiko-Stadt|1803|The researchers study mining, geography and colonial administration.|Die Forscher untersuchen Bergbau, Geografie und Kolonialverwaltung.
+-96 19
+-83 23
+-78 27
+-75.16 39.95 Philadelphia|1804|A visit to the United States precedes their return to Europe.|Ein Besuch der Vereinigten Staaten geht der Rückreise nach Europa voraus.
+
+bungaree|1802|1802–1803|sea|Bungaree · Matthew Flinders|Investigator · around Australia|Investigator · um Australien|wiki:Bungaree
+151.21 -33.86 Sydney|1802|Bungaree, a Kuringgai man, joins Flinders as a cultural intermediary.|Bungaree, ein Kuringgai, begleitet Flinders als kultureller Vermittler.
+154 -26
+150.5 -23.5 Keppel Bay||The expedition surveys the Queensland coast.|Die Expedition vermisst die Küste Queenslands.
+146 -15
+142.3 -10.5 Torres Strait~Torresstraße||The ship threads the reefs on the passage west.|Auf dem Westkurs passiert das Schiff zahlreiche Riffe.
+140 -16 Gulf of Carpentaria~Golf von Carpentaria||Bungaree facilitates encounters during the coastal survey.|Bungaree vermittelt bei Begegnungen während der Küstenvermessung.
+136 -10
+123.6 -10.15 Timor|1803|The crew seeks supplies as the ship deteriorates.|Die Mannschaft sucht Vorräte, während der Zustand des Schiffes schlechter wird.
+110 -17
+110 -36
+146 -45
+151.21 -33.86 Sydney|1803|The return completes Bungaree’s documented circumnavigation of Australia.|Mit der Rückkehr vollendet Bungaree seine dokumentierte Umsegelung Australiens.
+
+sacagawea|1805|1805–1806|land|Sacagawea · Meriwether Lewis · William Clark · York|Corps of Discovery to the Pacific|Corps of Discovery zum Pazifik|https://www.nps.gov/lewi/learn/historyculture/sacagawea.htm
+-101.39 47.32 Fort Mandan|1805|Sacagawea joins with her infant son and Toussaint Charbonneau. She interprets during the journey.|Sacagawea bricht mit ihrem kleinen Sohn und Toussaint Charbonneau auf. Sie dolmetscht unterwegs.
+-111.3 47.5 Great Falls||The party carries boats and supplies around the falls of the Missouri.|Die Gruppe trägt Boote und Vorräte um die Wasserfälle des Missouri.
+-112.7 45.0 Camp Fortunate||Sacagawea recognises her brother Cameahwait during negotiations for horses with the Shoshone.|Bei Verhandlungen mit den Shoshone über Pferde erkennt Sacagawea ihren Bruder Cameahwait.
+-115 46.6 Lolo Trail||The expedition crosses the mountains on Indigenous trails.|Die Expedition überquert die Berge auf indigenen Wegen.
+-117 46.4
+-119 46
+-123.88 46.13 Fort Clatsop|1805-12|The party builds winter quarters near the mouth of the Columbia.|Die Gruppe baut nahe der Columbiamündung ihr Winterquartier.
+
+darwin|1831|1831–1836|sea|Charles Darwin · Robert FitzRoy|HMS Beagle · natural history and survey|HMS Beagle · Naturkunde und Vermessung|wiki:Second_voyage_of_HMS_Beagle
+-4.14 50.37 Plymouth|1831-12-27|The survey ship sails with Darwin as a naturalist.|Das Vermessungsschiff läuft mit Darwin als Naturforscher aus.
+-23.6 15 Santiago · Cape Verde~Santiago · Kap Verde|1832|Darwin studies volcanic rocks and a raised layer of marine shells.|Darwin untersucht vulkanisches Gestein und eine angehobene Schicht mit Muscheln.
+-38.5 -12.98 Salvador · Bahia||The tropical forest makes a lasting impression on Darwin.|Der tropische Wald beeindruckt Darwin nachhaltig.
+-50 -33
+-62.1 -38.9 Punta Alta||Darwin collects fossil bones of large extinct mammals.|Darwin sammelt fossile Knochen großer ausgestorbener Säugetiere.
+-64 -48
+-68 -55 Tierra del Fuego~Feuerland||FitzRoy brings three Fuegians back from England after taking them away on the previous voyage.|FitzRoy bringt drei auf der vorigen Reise mitgenommene Feuerländer aus England zurück.
+-74 -55
+-76 -40
+-73.05 -36.83 Concepción|1835|Darwin examines the effects of a major earthquake on the coast.|Darwin untersucht die Folgen eines schweren Erdbebens an der Küste.
+-80 -10
+-89.55 -0.85 Galápagos|1835-09|Differences between island populations become important to Darwin’s later thinking.|Unterschiede zwischen Inselpopulationen beschäftigen Darwin später besonders.
+-149.5 -17.52 Tahiti||Beagle crosses the Pacific to the Society Islands.|Die Beagle überquert den Pazifik zu den Gesellschaftsinseln.
+174.1 -35.25 Bay of Islands||The crew visits northern Aotearoa New Zealand.|Die Besatzung besucht den Norden Aotearoas.
+172 -33
+151.21 -33.86 Sydney|1836|Darwin makes an inland excursion to the Blue Mountains.|Darwin unternimmt einen Ausflug ins Landesinnere zu den Blue Mountains.
+146 -45
+114 -36
+96.85 -12.1 Cocos Islands~Kokosinseln||The atoll offers evidence for Darwin’s ideas on coral reefs.|Das Atoll liefert Hinweise für Darwins Überlegungen zu Korallenriffen.
+21 -36
+18.43 -33.91 Cape Town~Kapstadt||Darwin meets astronomer John Herschel at the Cape.|Darwin trifft am Kap den Astronomen John Herschel.
+-15 -8
+-38 -13
+-28 38
+-5.06 50.15 Falmouth|1836-10-02|Darwin lands in Cornwall after nearly five years away.|Nach fast fünf Jahren geht Darwin in Cornwall an Land.
+
+franklin|1845|1845–1848|polar|John Franklin · Francis Crozier · James Fitzjames|Northwest Passage · HMS Erebus & HMS Terror|Nordwestpassage · HMS Erebus & HMS Terror|https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/histoire-history/expedition
+0.29 51.45 Greenhithe|1845-05-19|Erebus and Terror leave the Thames to chart the remaining gaps in the Northwest Passage. The two ships carry 134 officers and men at departure.|Erebus und Terror verlassen die Themse, um die verbliebenen Lücken der Nordwestpassage zu kartieren. Beim Auslaufen sind 134 Männer an Bord.
+1.6 51.5
+1 59
+-6.7 59.9
+-26 60
+-45 58
+-54 62
+-53.6 69 Whalefish Islands · Disko Bay~Walfischinseln · Diskobucht|1845-07|The supply vessel takes letters and men back to Britain. The expedition continues with 129 men.|Das Versorgungsschiff bringt Briefe und Männer nach Großbritannien zurück. Die Expedition setzt die Reise mit 129 Mann fort.
+-62 73 Baffin Bay~Baffinbucht|1845-07|Whalers encounter the ships before they disappear from European view. Later Inuit testimony becomes essential to reconstructing the expedition.|Walfänger begegnen den Schiffen. Spätere Berichte der Inuit werden für die Rekonstruktion entscheidend.
+-78 74.2
+-91.92 74.72 Beechey Island|1845–1846|The crews spend the first winter here. Searchers find three expedition graves in 1850. The intervening track is schematic.|Hier verbringen die Besatzungen den ersten Winter. Suchmannschaften finden 1850 drei Gräber. Die Verbindungslinie ist schematisch.
+-95 74.35
+-96.7 73
+-97.6 71.4
+-98.7 70.08 Victoria Strait~Victoriastraße|1846-09|Ice traps the ships northwest of King William Island. The marker indicates the general area, not either wreck site.|Das Eis schließt die Schiffe nordwestlich der King-William-Insel ein. Der Punkt bezeichnet das Gebiet, keine Wrackstelle.
+-98.65 70.0 Icebound · Franklin dies~Im Eis · Franklins Tod|1847-06-11|Franklin dies. The surviving note records the date but gives no cause. Crozier takes command.|Franklin stirbt. Die erhaltene Nachricht nennt den Tag, aber keine Ursache. Crozier übernimmt das Kommando.
+-98.68 69.95 Abandonment~Aufgabe der Schiffe|1848-04-22|The crews leave both ships. The short line to Victory Point represents movement on foot. Subsequent ship movements are uncertain.|Die Besatzungen verlassen beide Schiffe. Die kurze Linie zum Victory Point zeigt den Fußweg. Die späteren Schiffsbewegungen sind ungewiss.
+-98.4 69.63 Victory Point|1848-04-25|Crozier and Fitzjames report 105 survivors and plans to walk south. No confirmed survivor returned. Inuit knowledge helped locate Erebus in 2014 and Terror in 2016.|Crozier und Fitzjames melden 105 Überlebende und den geplanten Marsch nach Süden. Kein Überlebender kehrte nachweislich zurück. Wissen der Inuit half 2014 und 2016 bei der Suche nach den Wracks.
+
+pfeiffer|1846|1846–1848|sea|Ida Pfeiffer|First journey around the world|Erste Weltreise|wiki:Ida_Laura_Pfeiffer
+16.37 48.21 Vienna~Wien|1846|Pfeiffer begins an independently organised journey around the world.|Pfeiffer beginnt eine selbst organisierte Weltreise.
+9.99 53.55 Hamburg||A sailing vessel takes her across the Atlantic.|Ein Segelschiff bringt sie über den Atlantik.
+1 52
+-6 49
+-22 12
+-43.17 -22.91 Rio de Janeiro||Pfeiffer travels in Brazil before continuing around Cape Horn.|Pfeiffer bereist Brasilien und fährt dann um Kap Hoorn.
+-55 -41
+-68 -57
+-78 -50
+-71.6 -33.05 Valparaíso||From Chile the journey turns into the Pacific.|Von Chile führt die Reise in den Pazifik.
+-149.57 -17.54 Tahiti|1847|She records life in the Society Islands under growing French influence.|Sie beschreibt das Leben auf den Gesellschaftsinseln unter wachsendem französischem Einfluss.
+170 0
+130 18
+114.16 22.28 Hong Kong~Hongkong||The next stages take Pfeiffer through Asia and back to Europe. This track ends with the Pacific passage.|Weitere Etappen führen durch Asien zurück nach Europa. Die dargestellte Route endet nach der Pazifiküberquerung.
+
+livingstone|1853|1853–1856|land|David Livingstone · Sekeletu · Kololo|Linyanti, Luanda and the Zambezi|Linyanti, Luanda und der Sambesi|https://livingstoneonline.org/node/164
+23.95 -18.3 Linyanti|1853|Sekeletu provides goods and Kololo companions for a proposed trading route to the Atlantic. This point represents the historic settlement area.|Sekeletu stellt Waren und Kololo-Begleiter für einen geplanten Handelsweg zum Atlantik. Der Punkt steht für das historische Siedlungsgebiet.
+23.2 -15.25 Barotse floodplain~Barotse-Überschwemmungsebene||The party follows the upper Zambezi before crossing towards Angola.|Die Gruppe folgt dem oberen Sambesi und zieht dann in Richtung Angola.
+22.9 -11.8
+17.3 -9.3
+13.23 -8.84 Luanda|1854-05|The group reaches the Atlantic after a difficult journey. Livingstone decides to accompany his companions home.|Nach einer schwierigen Reise erreicht die Gruppe den Atlantik. Livingstone beschließt, seine Begleiter nach Hause zu begleiten.
+18 -9
+23 -12
+23.2 -15.25
+23.95 -18.3 Linyanti · Return~Linyanti · Rückkehr|1855|Sekeletu again supplies people and ivory for an eastward journey.|Sekeletu unterstützt die Reise nach Osten erneut mit Begleitern und Elfenbein.
+25.86 -17.92 Mosi-oa-Tunya|1855-11|Local guides bring Livingstone to the falls. He gives the already known landmark the English name Victoria Falls.|Ortskundige Führer bringen Livingstone zu den Wasserfällen. Er gibt der längst bekannten Landmarke den englischen Namen Victoria Falls.
+29 -16
+33.59 -16.16 Tete|1856-03|The travellers reach the Portuguese trading settlement on the lower Zambezi.|Die Reisenden erreichen die portugiesische Handelsniederlassung am unteren Sambesi.
+35.4 -17.5
+36.89 -17.88 Quelimane|1856-05|Livingstone reaches the Indian Ocean coast in present-day Mozambique.|Livingstone erreicht die Küste des Indischen Ozeans im heutigen Mosambik.
+
+rae|1853|1853–1854|polar|John Rae · Inuit witnesses|News of Franklin · Northwest Passage|Nachrichten von Franklin · Nordwestpassage|https://www.rmg.co.uk/collections/library/rmgl-14511
+-92.09 62.81 Churchill|1853|Rae travels north to survey the remaining coastline.|Rae reist nach Norden, um weitere Küstenabschnitte zu vermessen.
+-86.23 66.53 Naujaat · Repulse Bay||The expedition winters at the Arctic Circle.|Die Expedition überwintert am Polarkreis.
+-89.8 68.54 Pelly Bay · Kugaaruk|1854|Inuit accounts and objects provide evidence of Franklin’s men travelling south. The point denotes the region.|Berichte und Gegenstände der Inuit geben Hinweise auf Franklins Männer beim Marsch nach Süden. Der Punkt bezeichnet die Region.
+-95.1 69.4 Rae Strait~Raestraße|1854|The survey clarifies the channel east of King William Island.|Die Vermessung klärt den Verlauf des Kanals östlich der King-William-Insel.
+
+wallace|1854|1854–1862|sea|Alfred Russel Wallace · Ali|Natural history in the Malay Archipelago|Naturkunde im Malaiischen Archipel|wiki:Alfred_Russel_Wallace
+103.85 1.29 Singapore~Singapur|1854|Wallace begins years of collecting across island Southeast Asia. This track selects field regions.|Wallace beginnt seine mehrjährige Sammeltätigkeit in Südostasien. Die Route zeigt ausgewählte Forschungsregionen.
+110.35 1.55 Sarawak||Ali joins Wallace and becomes an important collector of birds.|Ali schließt sich Wallace an und wird ein wichtiger Vogelsammler.
+109 -4
+115 -6
+119.4 -5.14 Makassar|1856|Collections on Sulawesi reveal unusual patterns of animal distribution.|Sammlungen auf Sulawesi zeigen auffällige Verbreitungsmuster der Tierwelt.
+126 -6
+134.5 -6.2 Aru Islands~Aru-Inseln|1857|The local bird trade and forest expeditions bring birds of paradise into the collection.|Vogelhandel und Waldexkursionen bringen Paradiesvögel in die Sammlung.
+129 -4
+127.37 0.79 Ternate|1858|Wallace sends Darwin his essay on natural selection from the Moluccas.|Wallace schickt Darwin von den Molukken seinen Aufsatz über natürliche Selektion.
+
+burke|1860|1860–1861|land|Robert Burke · William Wills · John King · Charles Gray|Australian interior and Cooper Creek|Australisches Inland und Cooper Creek|wiki:Burke_and_Wills_expedition
+144.96 -37.81 Melbourne|1860|The expedition leaves Royal Park to cross the continent.|Die Expedition verlässt den Royal Park zur Kontinentquerung.
+142.42 -32.39 Menindee||A smaller advance group heads north.|Eine kleinere Vorhut zieht nach Norden.
+141.08 -27.62 Cooper Creek||The expedition establishes a depot before four men set out for the Gulf.|Vor dem Aufbruch von vier Männern zum Golf richtet die Expedition ein Depot ein.
+140.9 -17.7 Gulf lowlands~Küstentiefland|1861|Wetlands prevent a clear view of the open sea. The party turns south.|Feuchtgebiete verhindern den freien Blick aufs Meer. Die Gruppe kehrt um.
+141.08 -27.62 Cooper Creek|1861|Only King survives the return party, with help from Yandruwandha people.|Nur King überlebt aus der Gruppe, unterstützt von Yandruwandha.
+
+nain|1865|1865–1866|land|Nain Singh Rawat|Surveying a route to Lhasa|Vermessung auf dem Weg nach Lhasa|wiki:Nain_Singh
+85.32 27.72 Kathmandu|1865|The Indian surveyor prepares to enter Tibet disguised as a pilgrim.|Der indische Vermesser bereitet sich darauf vor, als Pilger verkleidet Tibet zu betreten.
+85.99 28.36 Himalayan frontier~Himalayagrenze||He counts paces to estimate distance. The pass is represented approximately.|Er zählt Schritte zur Entfernungsmessung. Der Pass ist nur ungefähr verortet.
+88.88 29.27 Shigatse~Shigatse||The survey follows the settlements of the Tsangpo valley.|Die Vermessung folgt den Siedlungen des Tsangpo-Tals.
+91.13 29.65 Lhasa|1866|Nain Singh makes astronomical observations to establish the city’s position.|Nain Singh bestimmt die Lage der Stadt durch astronomische Beobachtungen.
+
+bird|1878|1878|land|Isabella Bird · Itō|Northern Japan and Hokkaidō|Nordjapan und Hokkaidō|wiki:Unbeaten_Tracks_in_Japan
+139.65 35.45 Yokohama||Bird begins her journey in Japan and travels with an interpreter.|Bird beginnt ihre Japanreise und reist mit einem Dolmetscher.
+139.6 36.75 Nikkō||Letters describe shrines and travel conditions away from the ports.|Briefe schildern Schreine und Reisebedingungen fernab der Häfen.
+140.74 40.82 Aomori||The northern road reaches the Tsugaru Strait.|Die Nordroute erreicht die Tsugarustraße.
+140.73 41.77 Hakodate||Bird crosses to Hokkaidō.|Bird setzt nach Hokkaidō über.
+142.13 42.64 Biratori||Her account of Ainu hosts reflects the perspective of a visiting British writer.|Ihre Schilderung der Ainu-Gastgeber spiegelt die Sicht einer britischen Besucherin.
+
+greenland|1888|1888|polar|Fridtjof Nansen · Samuel Balto · Ole Ravna · Otto Sverdrup|Crossing the Greenland ice sheet|Querung des grönländischen Inlandeises|wiki:Samuel_Balto
+-40.8 64.32 Umivik||The six-person party includes Sámi skiers Balto and Ravna. They start on the east coast.|Zur sechsköpfigen Gruppe gehören die samischen Skiläufer Balto und Ravna. Sie starten an der Ostküste.
+-46.1 64.9 Greenland ice sheet~Grönländisches Inlandeis||The group hauls sledges across the ice. The line represents the broad direction.|Die Gruppe zieht Schlitten über das Eis. Die Linie zeigt die grobe Richtung.
+-50.2 64.2 Ameralik||At the western fjord the team leaves the inland ice.|Am westlichen Fjord verlässt die Gruppe das Inlandeis.
+-51.74 64.18 Nuuk||The party winters on the west coast before returning to Europe.|Die Gruppe überwintert vor der Rückkehr nach Europa an der Westküste.
+
+bly|1889|1889–1890|land|Nellie Bly · Elizabeth Jane Cochrane|Around the world in 72 days|In 72 Tagen um die Welt|wiki:Around_the_World_in_Seventy-Two_Days
+-74 40.7 New York|1889-11-14|The journalist sets out to beat the fictional journey of Phileas Fogg.|Die Journalistin will die fiktive Reisezeit von Phileas Fogg unterbieten.
+-1.4 50.9 Southampton||An Atlantic steamer brings Bly to England.|Ein Atlantikdampfer bringt Bly nach England.
+2.3 49.9 Amiens||Bly visits Jules Verne and his wife Honorine.|Bly besucht Jules Verne und seine Frau Honorine.
+17.94 40.64 Brindisi||She catches a steamer for the route via Suez.|Sie erreicht den Dampfer für die Route über Suez.
+32.3 31.3
+32.55 29.96 Suez||The canal connects the Mediterranean and Red Sea stages.|Der Kanal verbindet Mittelmeer und Rotes Meer.
+43.3 12.5
+79.86 6.93 Colombo||A wait for the next ship puts the schedule under pressure.|Die Wartezeit auf das nächste Schiff gefährdet den Zeitplan.
+95 6
+103.85 1.28 Singapore~Singapur||Bly changes latitude and climate on the steamship route through Asia.|Bly durchquert auf der Dampferroute durch Asien verschiedene Klimazonen.
+114.16 22.28 Hong Kong~Hongkong||She learns of Elizabeth Bisland’s rival journey in the opposite direction.|Sie erfährt von Elizabeth Bislands konkurrierender Reise in Gegenrichtung.
+122 24
+139.64 35.45 Yokohama||The final ocean crossing begins in Japan.|Die letzte Ozeanüberquerung beginnt in Japan.
+-122.42 37.8 San Francisco|1890-01|Bly boards a fast train across the United States.|Bly steigt in einen schnellen Zug durch die Vereinigten Staaten.
+-74.05 40.72 Jersey City|1890-01-25|The journey ends after just over 72 days.|Nach gut 72 Tagen endet die Reise.
+
+kingsley|1894|1894–1895|river|Mary Kingsley|Gabon and Mount Cameroon|Gabun und Kamerunberg|wiki:Mary_Kingsley
+9.45 0.39 Libreville||Kingsley travels in West Central Africa collecting fish and recording observations.|Kingsley sammelt in Westzentralafrika Fische und hält Beobachtungen fest.
+10.24 -0.7 Lambaréné||Canoe travel on the Ogooué depends on local pilots and paddlers.|Die Kanufahrt auf dem Ogooué ist auf ortskundige Steuerleute und Paddler angewiesen.
+10.75 -0.1 Lake region~Seenregion||The marker represents inland fieldwork, not a precise campsite.|Der Punkt bezeichnet das Forschungsgebiet im Landesinneren, keinen bestimmten Lagerplatz.
+9.1 0.5
+8.8 3.8
+9.17 4.2 Mount Cameroon~Kamerunberg|1895|Kingsley climbs the volcano during the later part of the journey.|Kingsley besteigt den Vulkan im späteren Verlauf der Reise.
+
+nansen|1895|1895–1896|polar|Fridtjof Nansen · Hjalmar Johansen|From Fram to Franz Josef Land|Von der Fram nach Franz-Josef-Land|https://frammuseum.no/en/polar-history/explorers/fredrik-hjalmar-johansen-1867-1913-2/
+102 84.07 Fram|1895-03|Nansen and Johansen leave the drifting ship with dogs and sledges.|Nansen und Johansen verlassen das driftende Schiff mit Hunden und Schlitten.
+95 86.23 Farthest north~Nördlichster Punkt|1895-04|Broken ice and drift force the pair to abandon the attempt on the pole.|Brüchiges Eis und Drift zwingen das Duo, den Polversuch aufzugeben.
+55.6 81.2 Jackson Island~Jackson-Insel||They build a winter shelter of stones and animal hides.|Sie bauen aus Steinen und Tierhäuten ein Winterquartier.
+50.1 79.95 Cape Flora~Kap Flora|1896-06|A chance meeting with Frederick Jackson brings the journey to safety.|Eine zufällige Begegnung mit Frederick Jackson bringt die Reisenden in Sicherheit.
+
+gjoa|1903|1903–1906|polar|Roald Amundsen · Godfred Hansen · Netsilik Inuit|Gjøa · Northwest Passage|Gjøa · Nordwestpassage|https://frammuseum.no/en/polar-history/expeditions/the-gjoa-expedition-1903-1906/
+10.73 59.91 Kristiania · Oslo|1903|A crew of seven leaves Norway in the small vessel Gjøa.|Eine siebenköpfige Besatzung verlässt Norwegen mit der kleinen Gjøa.
+8 57.4
+0 60
+-43 58
+-54 65
+-62 73
+-78 74.3
+-91.9 74.72 Beechey Island||The expedition visits the site of Franklin’s first winter.|Die Expedition besucht Franklins erstes Winterlager.
+-96 74
+-96 72
+-95 70
+-95.88 68.63 Gjoa Haven · Uqsuqtuuq|1903–1905|Two winters allow magnetic observations and exchanges of Arctic knowledge with Netsilik Inuit.|Zwei Winter ermöglichen magnetische Messungen und den Austausch mit Netsilik-Inuit.
+-98 68.4
+-106 68.8
+-112 68
+-117 68.6
+-122 70
+-130 70.5
+-138.9 69.6 King Point|1905–1906|Ice forces a third winter near the Yukon coast.|Eis erzwingt einen dritten Winter an der Küste des Yukon.
+-157 72
+-168 69
+-168.9 66 Bering Strait~Beringstraße|1906|The passage into the Pacific completes the first documented transit by ship.|Mit der Durchfahrt zum Pazifik gelingt die erste dokumentierte Durchquerung per Schiff.
+-165.4 64.5 Nome|1906|Gjøa enters the Alaskan port.|Die Gjøa erreicht den Hafen in Alaska.
+
+henson|1909|1909|polar|Matthew Henson · Robert Peary · Ootah · Egingwah · Seegloo · Ooqueah|A disputed North Pole claim|Ein umstrittener Nordpolanspruch|https://www.smithsonianmag.com/history/who-discovered-the-north-pole-116633746/
+-70.7 82.45 Cape Columbia~Kap Columbia||The expedition heads from Ellesmere Island onto the sea ice.|Die Expedition zieht von der Ellesmere-Insel auf das Meereis.
+-70 87.8 Arctic Ocean~Nordpolarmeer||The last support group turns back. Four Inughuit, Henson and Peary continue.|Die letzte Unterstützungsgruppe kehrt um. Vier Inughuit, Henson und Peary ziehen weiter.
+-70 90 Claimed pole~Beanspruchter Pol|1909-04-06|The party reported reaching the pole. The claim is disputed. This symbol marks the target only.|Die Gruppe meldete das Erreichen des Pols. Der Anspruch ist umstritten. Der Punkt bezeichnet nur das Ziel.
+
+amundsen|1911|1911–1912|polar|Roald Amundsen · Bjaaland · Hanssen · Hassel · Wisting|From Framheim to the South Pole|Von Framheim zum Südpol|https://frammuseum.no/en/polar-history/expeditions/the-third-fram-expedition-1910-1914/
+-163.6 -78.63 Framheim|1911-10|Five skiers leave the Bay of Whales base with dog teams.|Fünf Skiläufer verlassen das Lager an der Bucht der Wale mit Hundegespannen.
+-164 -82 Ross Ice Shelf~Ross-Schelfeis||Supply depots marked on the outward route support the return journey.|Markierte Vorratsdepots sichern die Rückreise.
+-163 -85.5 Axel Heiberg Glacier~Axel-Heiberg-Gletscher||The party ascends to the polar plateau through the mountains.|Die Gruppe steigt durch die Berge auf das Polarplateau.
+0 -90 South Pole~Südpol|1911-12-14|The five reach the geographic pole. All return to Framheim in January 1912.|Die fünf erreichen den geografischen Pol. Alle kehren im Januar 1912 nach Framheim zurück.
+
+scott|1911|1911–1912|polar|Robert Falcon Scott · Wilson · Bowers · Oates · Evans|Terra Nova · polar party|Terra Nova · Polgruppe|https://www.rmg.co.uk/stories/maritime-history/captain-robert-falcon-scott
+166.4 -77.64 Cape Evans~Kap Evans|1911|Scott’s party starts from the expedition base on Ross Island.|Scotts Gruppe startet vom Expeditionsstützpunkt auf der Ross-Insel.
+169 -81
+171 -83.8 Beardmore Glacier~Beardmore-Gletscher||The ascent takes the party from the Ross Ice Shelf to the plateau.|Der Aufstieg führt vom Ross-Schelfeis auf das Plateau.
+0 -90 South Pole~Südpol|1912-01-17|The party finds evidence of Amundsen’s earlier arrival.|Die Gruppe findet Spuren von Amundsens früherer Ankunft.
+171 -84.5
+169 -82
+169 -79.67 Last camp~Letztes Lager|1912-03|The three remaining men die in their tent short of One Ton Depot. The location is approximate.|Die drei verbliebenen Männer sterben vor dem One Ton Depot in ihrem Zelt. Die Position ist angenähert.
+
+mawson|1912|1912–1913|polar|Douglas Mawson · Xavier Mertz · Belgrave Ninnis|Far Eastern Party|Östliche Schlittengruppe|wiki:Far_Eastern_Party
+142.67 -67 Cape Denison~Kap Denison|1912-11|Three men leave the Australasian Antarctic Expedition’s base.|Drei Männer verlassen das Lager der Australasiatischen Antarktisexpedition.
+153 -68.8 Ninnis Glacier region~Region des Ninnis-Gletschers|1912-12|Ninnis falls into a crevasse with a sledge and vital supplies. The location shown is regional.|Ninnis stürzt mit Schlitten und lebenswichtigen Vorräten in eine Spalte. Die Markierung zeigt die Region.
+146 -68 Return across the ice~Rückweg über das Eis|1913-01|Mertz dies on the return. Mawson continues alone.|Mertz stirbt auf dem Rückweg. Mawson zieht allein weiter.
+142.67 -67 Cape Denison~Kap Denison|1913-02|Mawson reaches the base after the relief ship has sailed.|Mawson erreicht das Lager nach der Abfahrt des Versorgungsschiffs.
+
+shackleton|1914|1914–1916|polar|Ernest Shackleton · Frank Worsley · Tom Crean|Endurance and James Caird|Endurance und James Caird|https://www.rmg.co.uk/stories/maritime-history/sir-ernest-shackleton
+-36.5 -54.28 South Georgia~Südgeorgien|1914-12|Endurance sails for the Weddell Sea to attempt an Antarctic crossing.|Die Endurance fährt zum Weddellmeer. Geplant ist eine Durchquerung der Antarktis.
+-31.5 -76.57 Weddell Sea~Weddellmeer|1915-01|The ship is beset by ice. The long drift begins.|Eis schließt das Schiff ein. Die lange Drift beginnt.
+-45 -72
+-52 -68.65 Loss of Endurance~Untergang der Endurance|1915-11|Ice crushes the vessel. The crew camps on the moving pack.|Das Eis zerdrückt das Schiff. Die Besatzung lagert auf dem treibenden Packeis.
+-54.86 -61.1 Elephant Island~Elephant Island|1916-04|Twenty-two men wait while six leave in the open boat James Caird to seek help.|22 Männer warten, während sechs im offenen Boot James Caird Hilfe holen.
+-37.3 -54.15 King Haakon Bay|1916-05|Worsley’s navigation brings the boat to South Georgia’s southern coast.|Worsleys Navigation bringt das Boot an die Südküste Südgeorgiens.
+-36.72 -54.16 Stromness|1916-05|Shackleton, Crean and Worsley cross the island on foot. The men on Elephant Island are rescued in August.|Shackleton, Crean und Worsley überqueren die Insel zu Fuß. Im August werden die Männer auf Elephant Island gerettet.
+
+davidneel|1923|1923–1924|land|Alexandra David-Néel · Aphur Yongden|Through eastern Tibet to Lhasa|Durch Osttibet nach Lhasa|https://tricycle.org/magazine/alexandra-david-neel-tibet/
+98.9 28.5 Yunnan|1923|The pair begin their approach from southwest China travelling as pilgrims.|Das Duo beginnt den Weg aus Südwestchina als Pilger.
+97 29 Eastern Tibet~Osttibet||They cross high passes during winter. The markers indicate broad regions only.|Sie überqueren im Winter hohe Pässe. Die Punkte bezeichnen nur Großregionen.
+91.13 29.65 Lhasa|1924|David-Néel and Yongden enter Lhasa and visit the city in disguise.|David-Néel und Yongden erreichen Lhasa und besuchen die Stadt inkognito.
+
+kon-tiki|1947|1947|sea|Thor Heyerdahl · Erik Hesselberg · crew|Kon-Tiki · balsa raft|Kon-Tiki · Balsafloß|wiki:Kon-Tiki_expedition
+-77.15 -12.06 Callao|1947-04-28|Six men leave Peru on a balsa raft to test an ocean crossing.|Sechs Männer verlassen Peru auf einem Balsafloß, um eine Ozeanüberquerung zu erproben.
+-111 -10 South Pacific~Südpazifik||Currents and trade winds carry the raft west. This point illustrates the crossing.|Strömungen und Passatwinde tragen das Floß nach Westen. Der Punkt veranschaulicht die Überfahrt.
+-142.4 -16.04 Raroia|1947-08-07|The raft strikes the reef. The crossing alone cannot establish the history of Polynesian settlement.|Das Floß läuft auf das Riff. Die Fahrt allein belegt nicht die Besiedlungsgeschichte Polynesiens.
+
+everest|1953|1953|land|Tenzing Norgay · Edmund Hillary · John Hunt|Everest · southern route|Everest · Südroute|wiki:1953_British_Mount_Everest_expedition
+86.852 28.002 Khumbu base camp~Khumbu-Basislager||Sherpa climbers and the wider expedition establish a chain of camps.|Sherpa-Bergsteiger und das weitere Expeditionsteam errichten eine Lagerkette.
+86.892 27.987 Western Cwm||The route crosses the icefall and follows the glacial valley.|Die Route quert den Eisbruch und folgt dem Gletschertal.
+86.933 27.975 South Col~Südsattel||The team establishes a high camp below the southeast ridge.|Das Team errichtet ein Hochlager unter dem Südostgrat.
+86.925 27.988 Everest · Chomolungma|1953-05-29|Tenzing Norgay and Edmund Hillary make the first confirmed ascent. The line is historical, not a climbing guide.|Tenzing Norgay und Edmund Hillary gelingt die erste bestätigte Besteigung. Die Linie ist historisch und keine Tourenbeschreibung.
+
+ra|1970|1970|sea|Thor Heyerdahl · Ra II crew|Ra II · across the Atlantic|Ra II · über den Atlantik|wiki:Thor_Heyerdahl
+-9.24 32.3 Safi|1970-05|Ra II leaves Morocco in a papyrus boat built by Aymara specialists.|Die von Aymara-Fachleuten gebaute Ra II verlässt Marokko.
+-35 20 Atlantic~Atlantik||The crew tests the behaviour of reeds on an ocean passage. The point is illustrative.|Die Besatzung erprobt das Verhalten des Schilfboots auf See. Der Punkt dient der Veranschaulichung.
+-59.61 13.1 Barbados|1970-07|The crew reaches the Caribbean after the earlier Ra attempt had ended at sea.|Die Besatzung erreicht die Karibik, nachdem der erste Versuch mit der Ra auf See endete.
+
+hokulea|1976|1976|sea|Mau Piailug · Hōkūleʻa crew|Wayfinding from Hawaiʻi to Tahiti|Navigation von Hawaiʻi nach Tahiti|https://hokulea.com/polynesian-voyaging-society-honors-the-50th-anniversary-of-hokule%CA%BBas-1976-maiden-voyage-to-tahiti/
+-156.99 21.1 Maui|1976-05|The double-hulled canoe begins its voyage with Satawalese navigator Mau Piailug.|Das Doppelrumpfkanu beginnt seine Reise mit dem Navigator Mau Piailug aus Satawal.
+-150 0 Equatorial Pacific~Äquatorialpazifik||Stars, swells and other natural signs guide navigation without modern instruments. This crossing point is illustrative.|Sterne, Dünung und andere Naturzeichen dienen der Navigation ohne moderne Instrumente. Dieser Querungspunkt ist schematisch.
+-149.57 -17.54 Papeʻete|1976-06|The arrival in Tahiti becomes a landmark in the revival of Polynesian voyaging.|Die Ankunft auf Tahiti wird zu einem Meilenstein der Wiederbelebung polynesischer Seefahrt.
+
+columbus-2|1493|1493–1496|sea|Christopher Columbus · Cristóbal Colón · Diego Álvarez Chanca|Second voyage · The colony on Hispaniola|Kolumbus II · Die Kolonie auf Hispaniola|wiki:Voyages_of_Christopher_Columbus
+-6.3 36.53 Cádiz|1493-09-25|Seventeen vessels carry settlers, livestock and supplies for a colony.|Siebzehn Schiffe bringen Siedler, Vieh und Vorräte für eine Kolonie.
+-17 28
+-35 18
+-61.36 15.42 Dominica|1493-11-03|The fleet sights the mountainous island known to the Kalinago as Waitukubuli.|Die Flotte sichtet die gebirgige Insel, die die Kalinago Waitukubuli nennen.
+-64 18.5
+-67.2 18.48 Borikén · Puerto Rico|1493-11|After passing the Virgin Islands the fleet reaches Taíno territory.|Nach den Jungferninseln erreicht die Flotte das Gebiet der Taíno.
+-69 20
+-72.15 19.76 La Navidad|1493-11|The settlement has been destroyed and the men left behind are dead.|Die Siedlung ist zerstört, die zurückgelassenen Männer sind tot.
+-71.08 19.89 La Isabela|1494|A new colonial base takes shape. Spanish demands for food and tribute bring violence and hunger.|Ein neuer Kolonialstützpunkt entsteht. Spanische Forderungen nach Nahrung und Tribut bringen Gewalt und Hunger.
+-73.8 20.25
+-74.4 19.7 Cuba~Kuba|1494|Columbus follows the southern coast of Cuba westward.|Kolumbus folgt der Südküste Kubas nach Westen.
+-77.2 18.46 Jamaica~Jamaika|1494-05|Taíno canoe crews approach the Spanish ships off the north coast.|Vor der Nordküste nähern sich Taíno in Kanus den spanischen Schiffen.
+-74 19
+-73.7 20.3
+-71.08 19.89 La Isabela|1496-03|After further campaigning on Hispaniola, Columbus leaves for Spain.|Nach weiteren Feldzügen auf Hispaniola bricht Kolumbus nach Spanien auf.
+-50 30
+-6.3 36.53 Cádiz|1496-06|The return crossing ends in Andalusia.|Die Rückfahrt endet in Andalusien.
+
+columbus-3|1498|1498–1500|sea|Christopher Columbus · Cristóbal Colón|Third voyage · Trinidad and the Orinoco|Kolumbus III · Trinidad und Orinoco|wiki:Voyages_of_Christopher_Columbus
+-6.36 36.78 Sanlúcar de Barrameda|1498-05-30|Six ships leave the Guadalquivir. The fleet later splits into two groups.|Sechs Schiffe verlassen den Guadalquivir. Später teilt sich die Flotte.
+-17 28
+-23.5 15 Santiago · Cape Verde~Santiago · Kap Verde|1498-07|Columbus takes three vessels on a more southerly crossing.|Kolumbus wählt mit drei Schiffen eine südlichere Passage.
+-32 9
+-60.95 10.1 Trinidad|1498-07-31|The crew sights the island after weeks of heat and dwindling water supplies.|Nach Wochen der Hitze mit schwindenden Wasservorräten sichtet die Besatzung die Insel.
+-61.85 9.99
+-62 10.5 Gulf of Paria~Golf von Paria|1498-08|Fresh water from the Orinoco suggests a vast landmass beyond the gulf.|Das Süßwasser des Orinoco lässt auf eine riesige Landmasse jenseits des Golfs schließen.
+-61.8 11
+-64 11.6
+-69.88 18.47 Santo Domingo|1500|Francisco de Bobadilla arrests Columbus and his brothers after complaints about their government.|Nach Beschwerden über ihre Herrschaft lässt Francisco de Bobadilla Kolumbus und seine Brüder verhaften.
+-67.9 18
+-68 20
+-45 33
+-6.3 36.53 Cádiz|1500|Columbus returns to Spain as a prisoner.|Kolumbus kehrt als Gefangener nach Spanien zurück.
+
+columbus-4|1502|1502–1504|sea|Christopher Columbus · Cristóbal Colón · Hernando Colón|Fourth voyage · Central America|Kolumbus IV · Mittelamerika|wiki:Voyages_of_Christopher_Columbus
+-6.3 36.53 Cádiz|1502-05|Columbus sails with his son Hernando in search of a strait to Asia.|Kolumbus sucht mit seinem Sohn Hernando eine Meerenge nach Asien.
+-16 28
+-61.1 14.6 Martinique|1502-06|The fleet takes on water in the Lesser Antilles.|Die Flotte nimmt auf den Kleinen Antillen Wasser auf.
+-69.88 18.47 Santo Domingo|1502-06|Denied the harbour, the ships seek shelter from a hurricane along the coast.|Die Einfahrt in den Hafen wird verweigert. Die Schiffe suchen an der Küste Schutz vor einem Hurrikan.
+-74 17
+-79 18.7
+-85.9 16.47 Guanaja|1502-07|The crew intercepts a large Maya trading canoe carrying goods along the coast.|Die Besatzung hält ein großes Maya-Handelskanu mit Waren für den Küstenhandel an.
+-83 16
+-82.8 14
+-82.95 10 Limón · Cariari|1502-09|The ships anchor off what is now Costa Rica.|Die Schiffe ankern vor dem heutigen Costa Rica.
+-81 9.3
+-79.65 9.55 Portobelo|1502-11|Columbus gives this sheltered harbour its Spanish name. No strait opens to the west.|Kolumbus gibt dem geschützten Hafen seinen spanischen Namen. Eine Durchfahrt nach Westen findet sich nicht.
+-80 17
+-78.5 18.7
+-77.2 18.44 St Ann’s Bay · Jamaica~St Ann’s Bay · Jamaika|1503-06|Two leaking ships are beached. The survivors spend a year waiting for rescue.|Zwei undichte Schiffe werden auf den Strand gesetzt. Die Überlebenden warten ein Jahr auf Rettung.
+-75 18.7
+-74.8 17.5
+-69.88 18.47 Santo Domingo|1504-08|A relief vessel brings the stranded company back to Hispaniola.|Ein Rettungsschiff bringt die Gestrandeten nach Hispaniola zurück.
+-67.9 18
+-68 20
+-45 33
+-6.36 36.78 Sanlúcar de Barrameda|1504-11|The fourth and last Atlantic voyage ends at the mouth of the Guadalquivir.|Die vierte und letzte Atlantikfahrt endet an der Mündung des Guadalquivir.
+
+vespucci|1499|1499–1500|sea|Amerigo Vespucci · Alonso de Ojeda · Juan de la Cosa|South America under the Spanish flag|Südamerika unter spanischer Flagge|wiki:Amerigo_Vespucci
+-6.23 36.6 El Puerto de Santa María|1499-05|Ojeda leads the expedition. Accounts differ about when the ships separated.|Ojeda leitet die Fahrt. Wann sich die Schiffe trennten, ist umstritten.
+-17 28
+-40 9
+-54 5 Guiana coast~Küste Guayanas|1499|The landfall is uncertain. This reconstruction follows the broad coastal passage.|Der Ort der Landung ist unsicher. Die Rekonstruktion zeigt den ungefähren Küstenverlauf.
+-49 0.6 Amazon estuary~Amazonasmündung|1499|Vespucci describes fresh water far offshore. Identification of the rivers remains uncertain.|Vespucci beschreibt Süßwasser weit vor der Küste. Die Zuordnung der Flüsse bleibt unsicher.
+-53 5
+-60 9
+-61.9 9.98
+-62 10.5 Gulf of Paria~Golf von Paria|1499|The account traces a northwestward passage towards present-day Venezuela.|Der Bericht beschreibt eine Fahrt nach Nordwesten zum heutigen Venezuela.
+-61.8 11
+-65 11.6
+-69.88 18.47 Hispaniola|1499|The ships seek repairs and supplies at the Spanish colony.|Die Schiffe suchen in der spanischen Kolonie Vorräte und Reparaturmöglichkeiten.
+-67.9 18
+-68 20
+-73 23 Bahamas||Vespucci’s account records a raid in which hundreds of Lucayans were captured for enslavement. The marker represents the archipelago.|Vespuccis Bericht beschreibt einen Raubzug, bei dem Hunderte Lucayan versklavt wurden. Die Markierung steht für die Inselgruppe.
+-45 35
+-6.3 36.53 Cádiz Bay~Bucht von Cádiz|1500|The expedition returns to Spain. The exact chronology is debated.|Die Expedition kehrt nach Spanien zurück. Der genaue Zeitablauf ist umstritten.
+
+vespucci-2|1501|1501–1502|sea|Amerigo Vespucci · Gonçalo Coelho|Portuguese survey of Brazil|Portugiesische Erkundung Brasiliens|wiki:Amerigo_Vespucci
+-9.15 38.69 Lisbon~Lissabon|1501-05|Portugal sends three ships to investigate the coast reported by Cabral.|Portugal entsendet drei Schiffe zur Erkundung der von Cabral gemeldeten Küste.
+-18 25
+-17.45 14.68 Cap-Vert|1501|On the African coast the expedition encounters ships returning from India.|An der afrikanischen Küste trifft die Expedition auf Schiffe auf der Rückfahrt aus Indien.
+-34.97 -5.8 Northeast Brazil~Nordostbrasilien|1501-08|The fleet reaches the Brazilian coast near six degrees south. The exact site is uncertain.|Die Flotte erreicht die brasilianische Küste nahe sechs Grad südlicher Breite. Die genaue Stelle ist unsicher.
+-34.55 -8
+-38.5 -13.05 Bahia|1501|The ships follow the coastline south past the great bay of Todos os Santos.|Die Schiffe folgen der Küste nach Süden entlang der großen Bucht Todos os Santos.
+-38 -18
+-41.8 -23.2
+-43.15 -22.96 Guanabara Bay~Guanabara-Bucht|1502|The coast near today’s Rio de Janeiro appears in reconstructions of the voyage. The southern limit remains disputed and is omitted here.|Rekonstruktionen zeigen die Küste beim heutigen Rio de Janeiro. Der umstrittene südlichste Punkt bleibt hier ausgespart.
+-30 -30
+-12 -14
+-22 23
+-9.15 38.69 Lisbon~Lissabon|1502|The return arc is schematic. Letters describing the journey circulate widely in print.|Die Rückfahrt ist schematisch. Reisebriefe verbreiten sich in gedruckter Form.
+
+bounty|1787|1787–1789|sea|William Bligh · Fletcher Christian · David Nelson|HMS Bounty I · Breadfruit and mutiny|HMS Bounty I · Brotfrucht und Meuterei|wiki:Mutiny_on_the_Bounty
+-1.08 50.77 Spithead|1787-12-23|Bounty sails for Tahiti to collect breadfruit intended as cheap food for enslaved people on Caribbean plantations.|Die Bounty soll auf Tahiti Brotfruchtbäume als billige Nahrungsquelle für versklavte Menschen auf karibischen Plantagen holen.
+-6 49
+-12 42
+-16.24 28.47 Santa Cruz de Tenerife|1788-01|Bligh takes on water and provisions before crossing the equator.|Bligh ergänzt Wasser und Vorräte vor der Überquerung des Äquators.
+-30 -8
+-45 -34
+-60 -55
+-67 -57 Cape Horn~Kap Hoorn|1788-04|Repeated gales block the westward passage. Bligh reverses course and heads for Africa.|Stürme verhindern die Westpassage. Bligh kehrt um und hält auf Afrika zu.
+-45 -51
+-12 -41
+18.42 -33.9 Table Bay~Tafelbucht|1788-05|The crew repairs the ship and recuperates at the Cape before taking the long eastern route.|Am Kap erholt sich die Mannschaft und setzt das Schiff für den weiten Ostkurs instand.
+18 -36
+60 -42
+105 -44
+146 -45
+147.35 -43.36 Adventure Bay · Tasmania~Adventure Bay · Tasmanien|1788-08|The crew gathers wood and water on Bruny Island. Bligh had visited with Cook.|Die Mannschaft sammelt Holz und Wasser auf Bruny Island. Bligh war schon mit Cook hier.
+155 -47
+166 -49
+179 -49
+-170 -36
+-149.5 -17.5 Matavai Bay · Tahiti~Matavai-Bucht · Tahiti|1788-10-26|Working with Tahitians, the gardeners raise more than a thousand breadfruit plants. The ship stays for five months.|Mit tahitianischer Hilfe ziehen die Gärtner über tausend Brotfruchtpflanzen heran. Das Schiff bleibt fünf Monate.
+-150 -17
+-174.3 -19.9 Nomuka · Tonga|1789-04|A search for supplies leads to a dispute over missing equipment.|Bei der Versorgung kommt es zum Streit um verschwundene Ausrüstung.
+-175.05 -20.25 South of Tofua · Mutiny~Südlich von Tofua · Meuterei|1789-04-28|Christian seizes Bounty. Bligh and eighteen others are put into the launch. Follow the two separate routes in the archive.|Christian übernimmt die Bounty. Bligh und achtzehn weitere Männer werden in der Barkasse ausgesetzt. Beide Wege sind im Archiv einzeln abspielbar.
+
+bounty-launch|1789|1789|sea|William Bligh · John Norton · John Fryer|HMS Bounty II · Open boat to Timor|HMS Bounty II · Im offenen Boot nach Timor|wiki:Mutiny_on_the_Bounty
+-175.05 -20.25 South of Tofua~Südlich von Tofua|1789-04-28|Nineteen men share a crowded open boat with little food and water.|Neunzehn Männer teilen sich ein überfülltes offenes Boot mit wenig Nahrung und Wasser.
+-175.06 -19.75 Tofua|1789-05-02|Quartermaster John Norton is killed as the party flees the shore. Bligh decides to make for Timor.|Beim Rückzug vom Ufer wird Quartiermeister John Norton getötet. Bligh beschließt, Timor anzusteuern.
+-179 -18 Fiji waters~Gewässer vor Fidschi|1789-05|The launch passes through islands and reefs. Bligh limits provisions to tiny daily rations.|Die Barkasse passiert Inseln und Riffe. Bligh teilt winzige Tagesrationen zu.
+175 -16
+167 -14 Banks Islands~Banksinseln|1789-05|The men sight islands in today’s Vanuatu before crossing the Coral Sea.|Vor der Überquerung des Korallenmeers sehen die Männer Inseln des heutigen Vanuatu.
+155 -13
+143.45 -12.62 Restoration Island|1789-05-29|Inside the Great Barrier Reef the exhausted men can finally eat shellfish and rest ashore.|Hinter dem Great Barrier Reef können die Erschöpften endlich Muscheln essen und an Land ruhen.
+142.7 -10.6
+142.03 -10.6 Torres Strait~Torresstraße|1789-06|The launch clears the northern tip of Australia and heads west.|Die Barkasse umrundet die Nordspitze Australiens und hält nach Westen.
+130 -10
+123.58 -10.16 Kupang · Timor|1789-06-14|All eighteen survivors of Tofua reach the Dutch settlement after nearly seven weeks in the launch.|Alle achtzehn Überlebenden von Tofua erreichen nach fast sieben Wochen in der Barkasse die niederländische Siedlung.
+
+bounty-pitcairn|1789|1789–1790|sea|Fletcher Christian · John Adams · Mauatua|HMS Bounty III · Passage to Pitcairn|HMS Bounty III · Fahrt nach Pitcairn|wiki:Mutiny_on_the_Bounty
+-175.05 -20.25 South of Tofua~Südlich von Tofua|1789-04-28|With the launch gone, Christian turns east in search of a refuge for Bounty.|Nach dem Aussetzen der Barkasse sucht Christian im Osten einen Zufluchtsort für die Bounty.
+-149.48 -23.38 Tubuai|1789-05|The first attempt to land leads to fighting with islanders.|Der erste Landungsversuch führt zu Kämpfen mit den Inselbewohnern.
+-149.5 -17.5 Matavai · Tahiti|1789-06|Christian returns to obtain supplies and recruits for a settlement.|Christian kehrt zurück, um Vorräte und Menschen für eine Siedlung zu gewinnen.
+-149.48 -23.38 Tubuai|1789-06|The newcomers build Fort George. After further bloodshed they abandon the settlement in September.|Die Neuankömmlinge errichten Fort George. Nach weiteren blutigen Kämpfen geben sie die Siedlung im September auf.
+-149.5 -17.5 Matavai · Tahiti|1789-09|Sixteen crew members stay behind. Nine mutineers depart with Polynesian men and women and a child. Some are taken against their will.|Sechzehn Seeleute bleiben zurück. Neun Meuterer fahren mit polynesischen Männern, Frauen und einem Kind weiter. Einige werden gegen ihren Willen mitgenommen.
+-130.09 -25.07 Bounty Bay · Pitcairn~Bounty-Bucht · Pitcairn|1790-01|The wandering search is abbreviated here. The settlers strip and burn Bounty, cutting off their means of departure.|Die lange Suche ist hier verkürzt. Die Siedler räumen die Bounty aus und verbrennen sie. Damit verlieren sie ihre Möglichkeit zur Abreise.
+
+cabot|1497|1497|sea|John Cabot · Giovanni Caboto|Matthew · North Atlantic crossing|Matthew · Über den Nordatlantik|https://www.pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?id=1036
+-2.6 51.45 Bristol|1497-05|Cabot sails under an English patent in search of a western passage to Asia.|Cabot sucht mit englischem Freibrief eine Westpassage nach Asien.
+-5.8 51.2
+-11 50.8 Atlantic off Ireland~Atlantik vor Irland||Matthew leaves European coastal waters. The line represents a possible crossing.|Die Matthew verlässt die europäischen Küstengewässer. Die Linie zeigt eine mögliche Überfahrt.
+-53 48.7 Cape Bonavista?~Kap Bonavista?|1497-06-24|Newfoundland is one possible landfall. The actual location remains disputed.|Neufundland ist eine mögliche Landungsstelle. Der genaue Ort ist umstritten.
+-15 49
+-5.8 51.2
+-2.6 51.45 Bristol|1497-08|Cabot brings news of land across the Atlantic to England.|Cabot bringt Nachricht von Land jenseits des Atlantiks nach England.
+
+ponce|1513|1513|sea|Juan Ponce de León · Antón de Alaminos|Florida and the Gulf Stream|Florida und der Golfstrom|https://www.pbchistoryonline.org/page/explorers-of-florida
+-66.1 18.47 Puerto Rico||The ships leave the Spanish colony and sail through the Bahamas.|Die Schiffe verlassen die spanische Kolonie und durchqueren die Bahamas.
+-74 24
+-80.9 29.5 Florida|1513-04|Ponce names the land La Florida. The landing site on the east coast is disputed.|Ponce nennt das Land La Florida. Die Landungsstelle an der Ostküste ist umstritten.
+-79.95 26 Gulf Stream~Golfstrom||A strong northward current slows the southbound ships.|Eine starke Nordströmung bremst die Fahrt nach Süden.
+-80 25
+-81.8 24.4 Florida Keys||The expedition rounds the islands towards the Gulf of Mexico.|Die Expedition umrundet die Inseln zum Golf von Mexiko.
+-82.9 24.63 Dry Tortugas||The sailors name these islands for their abundance of turtles.|Die Seeleute benennen die Inseln nach den zahlreichen Schildkröten.
+
+balboa|1513|1513|land|Vasco Núñez de Balboa · Francisco Pizarro|Crossing the Isthmus of Panama|Über die Landenge von Panama|wiki:Vasco_Núñez_de_Balboa
+-77.02 8.22 Santa María la Antigua|1513-09|Spanish soldiers and Indigenous companions leave the Caribbean settlement.|Spanische Soldaten und indigene Begleiter verlassen die karibische Siedlung.
+-77.75 9 Careta||Local alliances and guides enable the march into the interior.|Lokale Bündnisse und ortskundige Führer ermöglichen den Marsch ins Landesinnere.
+-78 8.65 Darién|1513-09-25|After violent clashes the party sees the Pacific from the heights. The ridge is approximate.|Nach gewaltsamen Zusammenstößen sieht die Gruppe von der Höhe den Pazifik. Die Lage des Kamms ist angenähert.
+-78.3 8.3 Gulf of San Miguel~Golf von San Miguel|1513-09-29|Balboa claims the sea for Castile despite the presence of established coastal communities.|Balboa beansprucht das Meer für Kastilien, ungeachtet der ansässigen Küstengemeinschaften.
+
+alvares|1513|1513|sea|Jorge Álvares|Malacca to Ming China|Von Malakka ins China der Ming|https://www.icm.gov.mo/rc/viewer/pdfViewerParts/40015/3798
+102.25 2.19 Malacca~Malakka||Álvares joins an Asian maritime trading network already linking Malacca with China.|Álvares nutzt ein asiatisches Handelsnetz, das Malakka bereits mit China verbindet.
+103.8 1.18 Singapore Strait~Straße von Singapur||This narrow channel opens into the South China Sea. The sailing line is schematic.|Die schmale Meerenge führt ins Südchinesische Meer. Die Route ist schematisch.
+105 3
+113.82 22.3 Tamão?||The trading voyage reaches the Pearl River estuary. The identity of the island called Tamão remains debated.|Die Handelsfahrt erreicht die Perlflussmündung. Welche Insel Tamão hieß, bleibt umstritten.
+
+verrazzano|1524|1524|sea|Giovanni da Verrazzano|La Dauphine · Atlantic seaboard|La Dauphine · Atlantikküste|https://nationalhumanitiescenter.org/pds/amerbegin/contact/text4/verrazzano.pdf
+-16.9 32.65 Madeira|1524-01|Verrazzano sails west in French service seeking a route to Asia.|Verrazzano sucht in französischen Diensten einen Westweg nach Asien.
+-40 29
+-77.95 33.8 Cape Fear region~Region Cape Fear|1524-03|Land appears near the coast of present-day North Carolina. The precise site is uncertain.|Land erscheint vor dem heutigen North Carolina. Der genaue Ort ist unsicher.
+-75 35
+-73.8 39
+-74.04 40.62 New York Bay~Bucht von New York|1524-04|The account describes a sheltered harbour and people approaching in boats.|Der Bericht beschreibt einen geschützten Hafen und Menschen, die sich in Booten nähern.
+-73.8 40.4
+-71.4 41.48 Narragansett Bay~Narragansett-Bucht|1524|The crew stays for about two weeks and trades with local communities.|Die Besatzung bleibt etwa zwei Wochen und handelt mit der örtlichen Bevölkerung.
+
+cartier|1534|1534|sea|Jacques Cartier · Domagaya · Taignoagny|First voyage · Gulf of St Lawrence|Erste Reise · Sankt-Lorenz-Golf|https://www.historymuseum.ca/virtual-museum-of-new-france/the-explorers/jacques-cartier-1534-1542/
+-2.03 48.65 Saint-Malo|1534-04|Two ships leave Brittany to search for a way through North America.|Zwei Schiffe verlassen die Bretagne auf der Suche nach einer Durchfahrt durch Nordamerika.
+-6 49
+-52 49
+-55.4 51.9 Strait of Belle Isle~Belle-Isle-Straße||Cartier enters the gulf between Labrador and Newfoundland.|Cartier erreicht zwischen Labrador und Neufundland den Golf.
+-58 50
+-60 47
+-63 46.7
+-65.4 47.9 Chaleur Bay~Chaleur-Bucht|1534-07|Mi’kmaq traders approach the ships in canoes.|Mi’kmaq kommen in Kanus zum Handel an die Schiffe.
+-64 48.3
+-64.48 48.85 Gaspé|1534-07|Donnacona objects to a cross erected for the French king. Cartier takes his sons Domagaya and Taignoagny to France.|Donnacona widerspricht dem Kreuz für den französischen König. Cartier nimmt dessen Söhne Domagaya und Taignoagny nach Frankreich mit.
+
+cartier-2|1535|1535–1536|river|Jacques Cartier · Domagaya · Taignoagny · Donnacona|Second voyage · St Lawrence River|Zweite Reise · Sankt-Lorenz-Strom|https://www.historymuseum.ca/virtual-museum-of-new-france/the-explorers/jacques-cartier-1534-1542/
+-69.72 48.14 Tadoussac|1535-09|Returning from France, Domagaya and Taignoagny help Cartier navigate upriver.|Nach ihrer Rückkehr aus Frankreich helfen Domagaya und Taignoagny Cartier bei der Fahrt flussaufwärts.
+-71.2 46.82 Stadacona|1535-09|Donnacona receives the newcomers near today’s Québec City.|Donnacona empfängt die Ankömmlinge beim heutigen Québec.
+-72.55 46.34
+-73.55 45.51 Hochelaga|1535-10-02|Cartier visits a fortified Iroquoian settlement on the island of Montréal.|Cartier besucht eine befestigte irokesische Siedlung auf der Insel Montréal.
+-72.55 46.34
+-71.2 46.82 Stadacona|1535–1536|Domagaya shares a remedy for scurvy. In spring Cartier abducts Donnacona and others to France.|Domagaya zeigt ein Mittel gegen Skorbut. Im Frühjahr verschleppt Cartier Donnacona und weitere Menschen nach Frankreich.
+
+desoto|1539|1539–1542|land|Hernando de Soto · Juan Ortiz|Across the American Southeast|Durch den Südosten Nordamerikas|https://npgallery.nps.gov/GetAsset/82a0e0e5-d1f5-4a91-8e81-f8259f8d1dbc/original.pdf
+-82.6 27.6 Tampa Bay|1539-05|The invading force lands in Florida. Juan Ortiz becomes an interpreter.|Das Invasionsheer landet in Florida. Juan Ortiz wird Dolmetscher.
+-84.27 30.44 Anhaica|1539|The army occupies the Apalachee town for the winter.|Das Heer besetzt den Ort der Apalachee für den Winter.
+-80.1 34.3 Cofitachequi|1540|The expedition seizes pearls and takes the local ruler hostage. The location is approximate.|Die Expedition raubt Perlen und nimmt die Herrscherin als Geisel. Die Lage ist angenähert.
+-83 35.8
+-87.5 32 Mabila?|1540-10|A battle destroys the fortified town. Its exact position is unknown.|Eine Schlacht zerstört den befestigten Ort. Seine genaue Lage ist unbekannt.
+-90.3 34.9 Mississippi|1541-05|The army reaches the river and builds boats to cross it.|Das Heer erreicht den Fluss und baut Boote für die Überquerung.
+-92.5 34
+-91.2 33.3 Lower Mississippi~Unterer Mississippi|1542-05|De Soto dies near the river. The surviving force continues under Moscoso.|De Soto stirbt nahe dem Fluss. Die Überlebenden ziehen unter Moscoso weiter.
+
+coronado|1540|1540–1541|land|Francisco Vázquez de Coronado · El Turco|Cíbola to Quivira|Von Cíbola nach Quivira|https://www.nps.gov/coro/planyourvisit/historiacultural.htm
+-107.4 24.8 Culiacán|1540|An advance party heads north ahead of the main army.|Eine Vorhut zieht dem Hauptheer nach Norden voraus.
+-110 31
+-108.98 34.93 Hawikku|1540-07|Spanish troops attack this Zuni pueblo, one of the towns they call Cíbola.|Spanische Truppen greifen dieses Zuni-Pueblo an, einen der Orte, die sie Cíbola nennen.
+-106.6 35.32 Tiguex|1540–1541|Demands for food and shelter lead to war with Tiwa communities along the Rio Grande.|Forderungen nach Nahrung und Unterkunft führen zum Krieg mit Tiwa-Gemeinden am Rio Grande.
+-101.6 34.9
+-98.3 38.3 Quivira|1541|A guide called El Turco leads the party onto the plains. They encounter Wichita settlements in present-day Kansas.|Ein El Turco genannter Führer leitet die Gruppe in die Prärie. Im heutigen Kansas trifft sie auf Wichita-Siedlungen.
+
+cabrillo|1542|1542–1543|sea|Juan Rodríguez Cabrillo · Bartolomé Ferrelo|California coast · San Salvador|Kaliforniens Küste · San Salvador|https://www.nps.gov/articles/cabrillo.htm
+-104.68 19.19 Navidad|1542-06|The ships leave western Mexico under orders to examine the northern coast.|Die Schiffe verlassen Westmexiko mit dem Auftrag, die nördliche Küste zu erkunden.
+-110 22.5
+-115 27
+-117.23 32.68 San Diego Bay~Bucht von San Diego|1542-09-28|The fleet anchors in Kumeyaay territory. Cabrillo calls the harbour San Miguel.|Die Flotte ankert im Gebiet der Kumeyaay. Cabrillo nennt den Hafen San Miguel.
+-118.5 33.5
+-119.75 34.2 Santa Barbara Channel~Santa-Barbara-Kanal|1542|The expedition encounters Chumash communities with a flourishing maritime trade.|Die Expedition trifft auf Chumash-Gemeinschaften mit regem Seehandel.
+-121 34.4
+-122.5 37 California coast~Kalifornische Küste|1542-11|Rough weather forces the ships back towards the islands. The northern extent of this leg is approximate.|Schweres Wetter zwingt die Schiffe zurück zu den Inseln. Die Nordgrenze dieser Etappe ist angenähert.
+-121.2 34.2
+-120.15 34 Channel Islands~Kanalinseln Kaliforniens|1543-01|Cabrillo dies after an injury. Ferrelo assumes command. The island is uncertain.|Cabrillo stirbt nach einer Verletzung. Ferrelo übernimmt das Kommando. Die genaue Insel ist ungewiss.
+
+mendana|1567|1567–1568|sea|Álvaro de Mendaña · Hernando Gallego · Pedro de Ortega|First Pacific expedition · Solomon Islands|Erste Pazifikfahrt · Salomonen|wiki:Álvaro_de_Mendaña_de_Neira
+-77.15 -12.06 Callao|1567-11|Two ships leave Peru in search of lands to the west.|Zwei Schiffe verlassen Peru auf der Suche nach Land im Westen.
+-130 -9
+-179 -7
+159 -7.7 Santa Isabel|1568-02|The expedition reaches the Solomon Islands and builds a smaller vessel to explore the coasts.|Die Expedition erreicht die Salomonen und baut ein kleineres Schiff zur Küstenerkundung.
+160.2 -9.1 Florida Islands~Florida-Inseln|1568|Small-boat surveys extend the expedition’s knowledge of the island group.|Erkundungsfahrten im kleinen Schiff erweitern die Kenntnis der Inselgruppe.
+160 -9.4 Guadalcanal|1568|The Spaniards visit the north coast. Demands for provisions fuel clashes with islanders.|Die Spanier besuchen die Nordküste. Forderungen nach Vorräten führen zu Konflikten mit den Inselbewohnern.
+
+frobisher|1576|1576|sea|Martin Frobisher|Gabriel · Northwest Passage|Gabriel · Nordwestpassage|https://www.rmg.co.uk/stories/maritime-history/martin-frobisher-north-west-passage-expedition-1576-78
+0.02 51.49 Greenwich|1576-06|Frobisher heads north with two small ships and a pinnace.|Frobisher fährt mit zwei kleinen Schiffen und einer Pinasse nach Norden.
+1.6 51.5
+1 59
+-4 60
+-44 59 Southern Greenland~Südgrönland|1576-07|Ice and storms break up the expedition. Gabriel continues west.|Eis und Stürme trennen die Schiffe. Die Gabriel fährt weiter nach Westen.
+-60 61.5
+-65 62.4 Frobisher Bay~Frobisher-Bucht|1576-08|Frobisher mistakes the bay for a passage to Asia. Five sailors disappear and he abducts an Inuk.|Frobisher hält die Bucht für eine Durchfahrt nach Asien. Fünf Seeleute verschwinden und er entführt einen Inuk.
+-60 61.5
+-44 58
+-6 49
+1.6 51.5
+0 51.5 London|1576-10|A black stone brought home raises mistaken hopes of gold and prompts further voyages.|Ein mitgebrachter schwarzer Stein weckt falsche Hoffnungen auf Gold und löst weitere Fahrten aus.

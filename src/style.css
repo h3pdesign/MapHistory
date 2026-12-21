@@ -199,3 +199,7 @@ body.native{--head:0px}
 #legend .siteKey{margin:12px 0}
 @media(max-width:760px){#siteLegend{bottom:134px}#siteLegend .siteKey{max-height:calc(100dvh - var(--head) - 250px)}}
 @media(max-height:460px){#siteLegend{bottom:54px;z-index:1}#siteLegend .siteKey{max-height:calc(100dvh - var(--head) - 118px)}}
+button.languageChoice,#atlas button.languageChoice,#battle button.languageChoice{padding:0 6px;min-width:32px;height:32px;border:1px solid #26413936;border-radius:8px;font-size:12px;font-weight:650;color:#10584a}
+#preview.imported{object-fit:contain;background:#e4e6dc}
+@media(max-width:1300px){#forster span{display:none}#forster{padding:0 8px;flex:none}}
+@media(max-width:460px){header .brand{display:none}.tools button{padding-inline:7px}.tools button span{font-size:11px}}

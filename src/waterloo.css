@@ -148,3 +148,9 @@
   .battleLegend summary{padding:7px 10px;font-size:12px;gap:6px}
   .battleLegend:not([open]) .keySwatches{display:none}
 }
+@media(max-width:480px){
+  .battleTop h1{font-size:17px}
+  .battleTop{padding:0 4px;gap:3px}
+  .battleTop button{min-width:27px}
+  #battleMode,#plateOnly{padding:0 4px;font-size:10px}
+}

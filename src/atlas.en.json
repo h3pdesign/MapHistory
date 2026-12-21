@@ -1,0 +1,490 @@
+{
+  "gf-resolution-001": {
+    "description": "Georg Forster sets sail aboard Resolution at seventeen. His father Reinhold directs the natural history research. Adventure accompanies the ship."
+  },
+  "gf-resolution-002": {
+    "description": "Both ships anchor off Funchal for the first time since leaving England. A few days later they sail for Cape Verde."
+  },
+  "gf-resolution-003": {
+    "description": "The expedition replenishes its stores in Praia Bay on Santiago. It crosses the equator on the voyage south.",
+    "name": "Praia · Cape Verde"
+  },
+  "gf-resolution-004": {
+    "description": "At the foot of Table Mountain the crew prepares for the Southern Ocean. Swedish naturalist Anders Sparrman joins the Forsters.",
+    "name": "Cape Town · Table Bay"
+  },
+  "gf-resolution-005": {
+    "description": "The ships cross the Antarctic Circle. Thickening ice forces Cook to turn northeast for the time being.",
+    "name": "First Antarctic Circle crossing"
+  },
+  "gf-resolution-006": {
+    "description": "After four months at sea, Resolution finds shelter in the fjord. While the crew repairs the ship, the Forsters collect plants and observe wildlife."
+  },
+  "gf-resolution-007": {
+    "description": "In Meretoto Bay, Resolution rejoins Adventure after losing sight of her in fog. Both ships prepare to sail into the tropical Pacific.",
+    "name": "Ship Cove · New Zealand"
+  },
+  "gf-resolution-008": {
+    "description": "After a stay on Tahiti’s east coast, Cook anchors in Matavai Bay. His first expedition observed the transit of Venus here in 1769."
+  },
+  "gf-resolution-x8-2": {
+    "description": "The ships anchor off Fare. Mai leaves here aboard Adventure for England."
+  },
+  "gf-resolution-x8-3": {
+    "description": "From Huahine the expedition sails to Raiatea in the western Society Islands. The ships continue west in mid-September."
+  },
+  "gf-resolution-x8-7": {
+    "description": "The expedition makes its first stop in Tonga off the coast of ʻEua. The neighbouring island of Tongatapu is already visible."
+  },
+  "gf-resolution-009": {
+    "description": "On Tongatapu the Forsters encounter an intensively cultivated landscape. A few days later the ships set course for New Zealand."
+  },
+  "gf-resolution-010": {
+    "description": "After a storm, Resolution reaches the agreed meeting place without Adventure. The ships never meet again on this voyage."
+  },
+  "gf-resolution-x10-2": {
+    "description": "In December Resolution crosses the Antarctic Circle again, this time in the Pacific. Drift ice soon blocks the way south.",
+    "name": "Antarctic Circle · South Pacific"
+  },
+  "gf-resolution-x10-8": {
+    "description": "After looping north, Cook crosses the Antarctic Circle a third time at about 109° west.",
+    "name": "Third Antarctic Circle crossing"
+  },
+  "gf-resolution-011": {
+    "description": "The push into the ice ends at 71°10′ south, 106°54′ west. Resolution goes no farther south on this voyage.",
+    "name": "Southernmost point · 71°10′ S"
+  },
+  "gf-resolution-012": {
+    "description": "Resolution anchors off Hanga Roa. The travellers continue to ponder the stone figures and platforms of Rapa Nui long after they leave."
+  },
+  "gf-resolution-013": {
+    "description": "Trading in Vaitahu Bay on Tahuata turns violent. An islander is shot dead after a piece of iron is stolen."
+  },
+  "gf-resolution-014": {
+    "description": "Forster reaches Tahiti for the second time. In April and May 1774 the expedition witnesses the gathering of a large canoe fleet."
+  },
+  "gf-resolution-015": {
+    "description": "After a second stay on Tahiti, Resolution returns to Huahine and then sails once more to Raiatea."
+  },
+  "gf-resolution-016": {
+    "description": "The people of Niue resist the strangers’ landing. After a brief stay, Resolution sails on to Tonga."
+  },
+  "gf-resolution-017": {
+    "description": "On his second visit to Tonga, Cook anchors off Nomuka, north of Tongatapu where the expedition stopped the year before."
+  },
+  "gf-resolution-018": {
+    "description": "At Port Sandwich on Malakula’s southeast coast, the expedition begins exploring several islands of present-day Vanuatu."
+  },
+  "gf-resolution-x18-5": {
+    "description": "An attempted landing on Erromango ends in a violent clash. Resolution reaches Tanna the next day."
+  },
+  "gf-resolution-019": {
+    "description": "The anchorage now bears the ship’s name. During their stay on Tanna the Forsters observe the active volcano Yasur."
+  },
+  "gf-resolution-020": {
+    "description": "Cook passes through the reef to reach the coast near Balade. The expedition spends several days in the north of present-day New Caledonia.",
+    "name": "Balade · New Caledonia"
+  },
+  "gf-resolution-021": {
+    "description": "Norfolk Island comes into view on the way to New Zealand. The crew is struck by its tall, straight Norfolk Island pines.",
+    "name": "Norfolk Island"
+  },
+  "gf-resolution-022": {
+    "description": "Resolution calls at Queen Charlotte Sound for the third time on this voyage. In November the long passage east across the South Pacific begins."
+  },
+  "gf-resolution-x22-5": {
+    "description": "The crew spends Christmas in a sheltered bay in Tierra del Fuego. The travellers meet people who paddle between the islands in canoes.",
+    "name": "Christmas Sound · Tierra del Fuego"
+  },
+  "gf-resolution-023": {
+    "description": "Resolution rounds the southern end of the South American archipelago. The search for land continues in the South Atlantic.",
+    "name": "Cape Horn"
+  },
+  "gf-resolution-024": {
+    "description": "Members of the expedition land at Possession Bay on South Georgia’s north coast. A few days later Cook realises it is an island.",
+    "name": "South Georgia · Possession Bay"
+  },
+  "gf-resolution-025": {
+    "description": "The expedition sights more ice-covered islands. Soon afterwards Cook abandons the search for a habitable southern continent and sails for the Cape of Good Hope.",
+    "name": "South Sandwich Islands"
+  },
+  "gf-resolution-026": {
+    "description": "More than two years after the first visit, Resolution is back in Table Bay. Mail from Europe and news of Adventure reach the travellers.",
+    "name": "Cape Town · Table Bay"
+  },
+  "gf-resolution-027": {
+    "description": "On the homeward voyage Resolution calls at the British supply station in the South Atlantic. Six days later the ship sails for Ascension."
+  },
+  "gf-resolution-028": {
+    "description": "Resolution anchors in Cross Bay off Ascension shortly before crossing the equator. The next islands on the homeward route are the Azores."
+  },
+  "gf-resolution-x28-5": {
+    "description": "Off Faial, Resolution anchors for the last time before returning to England. The final leg begins on 19 July.",
+    "name": "Faial · Azores"
+  },
+  "gf-resolution-029": {
+    "description": "After three years Resolution reaches the anchorage off Portsmouth. Georg and Reinhold Forster go ashore and travel to London with Cook."
+  },
+  "gf-rhein-001": {
+    "description": "Georg Forster and the young Alexander von Humboldt leave Mainz. Forster’s notes later form the basis of his Views of the Lower Rhine."
+  },
+  "gf-rhein-002": {
+    "description": "At the confluence of the Rhine and Moselle, Forster visits Ehrenbreitstein Fortress. The view of the Rhine valley is an early theme in his account."
+  },
+  "gf-rhein-x2-5": {
+    "description": "In Bonn the two naturalists examine the natural history collections."
+  },
+  "gf-rhein-003": {
+    "description": "Forster sees Cologne Cathedral still unfinished. His account describes the effect of Gothic architecture on the viewer.",
+    "name": "Cologne"
+  },
+  "gf-rhein-004": {
+    "description": "The gallery of Flemish, Dutch and Italian paintings is one of the most important art collections on the journey."
+  },
+  "gf-rhein-005": {
+    "description": "From Düsseldorf they turn west away from the Rhine. Aachen marks the transition to the next leg towards Liège."
+  },
+  "gf-rhein-006": {
+    "description": "The travellers reach Liège in the Meuse valley during political upheaval in the prince-bishopric.",
+    "name": "Liège"
+  },
+  "gf-rhein-007": {
+    "description": "Between Liège and Brussels lies the university town of Leuven, then in Brabant.",
+    "name": "Leuven"
+  },
+  "gf-rhein-008": {
+    "description": "From Brussels the travellers make a detour into revolutionary France to investigate rumours of a counter-revolution.",
+    "name": "Brussels"
+  },
+  "gf-rhein-009": {
+    "description": "Despite warnings of unrest, Forster and Humboldt travel to Lille. The detour gives them a first impression of France after 1789."
+  },
+  "gf-rhein-010": {
+    "description": "The travellers reach Dunkirk on France’s North Sea coast before returning to the Southern Netherlands.",
+    "name": "Dunkirk"
+  },
+  "gf-rhein-011": {
+    "description": "From this port on the Scheldt the journey continues north towards Rotterdam.",
+    "name": "Antwerp"
+  },
+  "gf-rhein-012": {
+    "description": "Rotterdam is one of the first major ports on the Dutch leg. The travellers sometimes use canals to travel between towns."
+  },
+  "gf-rhein-013": {
+    "description": "Travelling through Holland, Forster observes how canals, dykes and windmills shape the landscape.",
+    "name": "The Hague"
+  },
+  "gf-rhein-x13-2": {
+    "description": "At the university’s botanical garden the travellers study the plant collections."
+  },
+  "gf-rhein-x13-5": {
+    "description": "Forster and Humboldt visit a tulip exhibition in Haarlem at the height of the Dutch spring flowering season."
+  },
+  "gf-rhein-014": {
+    "description": "Amsterdam is one of the last stops in Holland. On 5 May the travellers board a ship for England on the Dutch coast."
+  },
+  "gf-rhein-015": {
+    "description": "Forster stays with his sister Virginia. In London he meets William Hodges again, the artist who sailed aboard Resolution."
+  },
+  "gf-rhein-x15-1": {
+    "description": "The Royal Gardens at Kew illustrate the exchange of botanical knowledge between British expeditions and the London collections."
+  },
+  "gf-rhein-x15-2": {
+    "description": "After about a month in London the two head west. The spa town of Bath lies on the way to Bristol."
+  },
+  "gf-rhein-x15-22": {
+    "description": "This port in southwest England is a stop between Bath and the factories of the English Midlands."
+  },
+  "gf-rhein-x15-25": {
+    "description": "At the Soho Manufactory and the mint, Forster and Humboldt observe the division of labour in industrial production."
+  },
+  "gf-rhein-x15-3": {
+    "description": "The travellers explore wooded valleys and upland bogs in the Peak District. The marker represents the region."
+  },
+  "gf-rhein-x15-4": {
+    "description": "Forster and Humboldt cross the English Channel from Dover, ending the English leg of their journey."
+  },
+  "gf-rhein-x15-5": {
+    "description": "After landing at Calais, the travellers take the mail coach through northern France to Paris."
+  },
+  "gf-rhein-016": {
+    "description": "Paris is preparing for the Fête de la Fédération. Forster and Humboldt help with earthworks on the Champ de Mars."
+  },
+  "gf-rhein-x17": {
+    "description": "Forster reaches Mainz five days after leaving Paris. The journey with Humboldt has lasted almost four months.",
+    "name": "Mainz · Return"
+  },
+  "gf-russland-001": {
+    "description": "Ten-year-old Georg sets out with his father Reinhold for the settlements of German emigrants on the Volga."
+  },
+  "gf-russland-002": {
+    "description": "The official part of Reinhold Forster’s assignment begins in the Russian capital. The route continues via Moscow to the Volga."
+  },
+  "gf-russland-x2-1": {
+    "description": "Father and son travel east from Moscow. Their next major stop is the garrison town of Saratov.",
+    "name": "Moscow"
+  },
+  "gf-russland-x2-2": {
+    "description": "Saratov administers the settlements on the lower Volga. Reinhold has been asked to investigate the settlers’ living conditions.",
+    "name": "Saratov"
+  },
+  "gf-russland-003": {
+    "description": "At Tsaritsyn, now Volgograd, the Forsters reach the southern part of their Volga journey. From here they explore the steppe.",
+    "name": "Tsaritsyn · Now Volgograd"
+  },
+  "gf-russland-x3-1": {
+    "description": "Father and son observe birds at the salt lake. Among their finds is the black lark.",
+    "name": "Lake Elton"
+  },
+  "gf-russland-x3-2": {
+    "description": "The journey reaches the sand dunes in the northern Caspian Depression. The marker indicates the region. The exact route is uncertain.",
+    "name": "Ryn Desert · Region"
+  },
+  "gf-russland-x3-3": {
+    "description": "The Forsters pass through Saratov again on their way back through the Volga region. Their observations form the basis of Reinhold’s report.",
+    "name": "Saratov · Return journey"
+  },
+  "gf-russland-x3-4": {
+    "description": "The travellers return from the Volga region to St Petersburg via Moscow.",
+    "name": "Moscow · Return journey"
+  },
+  "gf-russland-004": {
+    "description": "Father and son reach the capital in late October. Reinhold’s critical report on the settlements leads to a prolonged dispute with the authorities.",
+    "name": "St Petersburg · Return"
+  },
+  "gf-russland-x4-5": {
+    "description": "After months without the expected payment, Reinhold decides to take Georg to England. The sea route is schematic.",
+    "name": "St Petersburg · Departure"
+  },
+  "gf-russland-005": {
+    "description": "Father and son disembark in London. Georg is almost twelve and begins a new chapter of his life in England."
+  },
+  "gf-leben-001": {
+    "description": "Reinhold Forster teaches at Warrington Academy. Georg helps his father with natural history and language studies."
+  },
+  "gf-leben-002": {
+    "description": "In London the young Forster works on translations. His early subjects include the travels of Swedish naturalist Pehr Kalm."
+  },
+  "gf-leben-x2-5": {
+    "description": "Forster reaches the Normandy coast by ship. From Dieppe he travels inland through France to Paris."
+  },
+  "gf-leben-003": {
+    "description": "After publishing his travel account in English, Forster seeks out French scholars in Paris."
+  },
+  "gf-leben-004": {
+    "description": "In Berlin Forster stays with the publisher Spener. He makes new contacts and discusses translating works of natural history."
+  },
+  "gf-leben-005": {
+    "description": "Forster teaches natural history at the Collegium Carolinum. Kassel becomes his home for several years."
+  },
+  "gf-leben-x5-1": {
+    "description": "During his stays in Göttingen, Forster often visits the Heyne family. Here he gets to know his future wife Therese."
+  },
+  "gf-leben-x5-2": {
+    "description": "Forster meets his father again in Leipzig and visits the book fair with his publisher."
+  },
+  "gf-leben-x5-3": {
+    "description": "On his way to Vilnius, Forster spends several weeks in Dresden. He meets scholars and takes an interest in the paintings collection."
+  },
+  "gf-leben-x5-4": {
+    "description": "From Dresden, Forster visits Prague for a few days before continuing to Vienna.",
+    "name": "Prague"
+  },
+  "gf-leben-x5-5": {
+    "description": "Forster visits scholars and natural history collections in Vienna. He stays longer than planned, although he is expected in Vilnius.",
+    "name": "Vienna"
+  },
+  "gf-leben-x5-6": {
+    "description": "After Vienna the route passes through Warsaw. A long overland journey still separates Forster from his new professorship in Vilnius.",
+    "name": "Warsaw"
+  },
+  "gf-leben-x5-7": {
+    "description": "The Polish–Lithuanian parliament is meeting in Grodno during Forster’s visit. He continues to Vilnius."
+  },
+  "gf-leben-006": {
+    "description": "Forster takes up the chair of natural history at the university in present-day Vilnius."
+  },
+  "gf-leben-007": {
+    "description": "Forster becomes head of the university library. In 1790 he sets off from Mainz with Alexander von Humboldt for the Lower Rhine."
+  },
+  "gf-leben-008": {
+    "description": "Forster travels to the French National Convention as a representative of the Republic of Mainz. Political events prevent his return to Mainz."
+  },
+  "gf-leben-x8-5": {
+    "description": "In the Swiss Jura, Forster meets his family once more. They spend a few days together at a secluded guesthouse in Travers."
+  },
+  "gf-leben-x9": {
+    "description": "Georg Forster dies in Paris at the age of 39. His wife Therese begins to look after his literary estate.",
+    "name": "Paris · Death"
+  },
+  "cook-1-001": {
+    "description": "Endeavour leaves England. James Cook is to observe the transit of Venus across the Sun from Tahiti. Naturalists Joseph Banks and Daniel Solander join the voyage."
+  },
+  "cook-1-002": {
+    "description": "The crew replenishes supplies on Madeira. Banks and Solander collect plants on the island."
+  },
+  "cook-1-003": {
+    "description": "The ship undergoes repairs in Guanabara Bay. The Portuguese viceroy restricts the travellers’ access to the shore."
+  },
+  "cook-1-004": {
+    "description": "Cook lands with Banks and Solander in the Strait of Le Maire. They meet people from Tierra del Fuego before rounding Cape Horn.",
+    "name": "Bahía Buen Suceso · Tierra del Fuego"
+  },
+  "cook-1-005": {
+    "description": "The crew builds a fortified observatory, Fort Venus, on the shore of the bay. Cook and astronomer Charles Green await the transit of Venus."
+  },
+  "cook-1-006": {
+    "description": "Cook and Green time the passage of Venus onto and off the Sun’s disc. Their measurements are intended to help determine the distance from Earth to the Sun.",
+    "name": "Tahiti · Transit of Venus"
+  },
+  "cook-1-007": {
+    "description": "Tupaia, a Polynesian navigator and priest, joined the ship in Tahiti. On Huahine he mediates between the travellers and the islanders."
+  },
+  "cook-1-008": {
+    "description": "Endeavour anchors off Opoa on Raiatea, Tupaia’s home island. From the Society Islands the search for a southern continent continues."
+  },
+  "cook-1-009": {
+    "description": "Violent encounters take place on the east coast of Aotearoa. Members of the expedition shoot and kill several Māori. Tupaia can communicate with Māori."
+  },
+  "cook-1-010": {
+    "description": "Cook and Green observe Mercury passing across the Sun. The bay’s English name commemorates the observation."
+  },
+  "cook-1-011": {
+    "description": "The crew cleans Endeavour’s hull. From high ground Cook sees the strait separating the two main islands.",
+    "name": "Ship Cove · New Zealand"
+  },
+  "cook-1-012": {
+    "description": "After crossing the Tasman Sea the lookout sights the Australian coast. Cook names a headland after Lieutenant Zachary Hicks."
+  },
+  "cook-1-013": {
+    "description": "When Gweagal people oppose the landing, Cook fires shots. Over the following days Banks and Solander collect many plants around the bay."
+  },
+  "cook-1-014": {
+    "description": "Endeavour runs aground on a coral reef at night. The crew throws cannons and other heavy objects overboard to reduce the ship’s draught."
+  },
+  "cook-1-015": {
+    "description": "The damaged ship is heeled over at the river mouth near present-day Cooktown. Repairs take several weeks."
+  },
+  "cook-1-016": {
+    "description": "Cook claims Australia’s east coast for the British Crown. The expedition then passes through Torres Strait."
+  },
+  "cook-1-017": {
+    "description": "On this island south of Flores, the crew obtains fresh food for the voyage to Java."
+  },
+  "cook-1-018": {
+    "description": "The hull undergoes extensive repairs in Batavia. Malaria and dysentery claim many lives. Tupaia also dies here."
+  },
+  "cook-1-019": {
+    "description": "After many deaths on the crossing of the Indian Ocean, the crew recuperates at the Cape. Endeavour stays for a month.",
+    "name": "Cape Town · Table Bay"
+  },
+  "cook-1-020": {
+    "description": "Endeavour anchors off Jamestown. Banks explores the interior while the crew takes on supplies for the last leg to England."
+  },
+  "cook-1-021": {
+    "description": "Nearly three years after leaving England, Endeavour anchors off the Kent coast. Cook goes ashore at Deal."
+  },
+  "cook-3-001": {
+    "description": "Cook sets sail again aboard Resolution. This time the search for a Northwest Passage will begin in the Pacific. Charles Clerke follows aboard Discovery."
+  },
+  "cook-3-002": {
+    "description": "Resolution takes on supplies in Tenerife before sailing south across the Atlantic.",
+    "name": "Santa Cruz · Tenerife"
+  },
+  "cook-3-003": {
+    "description": "Cook has Resolution overhauled. Discovery arrives in November with Charles Clerke. Both ships head for the southern Indian Ocean.",
+    "name": "Cape Town · Table Bay"
+  },
+  "cook-3-004": {
+    "description": "On Christmas Day Cook lands in the Baie de l’Oiseau. An inscription commemorates the French expedition of 1773."
+  },
+  "cook-3-005": {
+    "description": "The crew collects wood and water in the bay on Bruny Island. Here the travellers meet Indigenous Tasmanians.",
+    "name": "Tasmania · Adventure Bay"
+  },
+  "cook-3-006": {
+    "description": "Cook returns to Queen Charlotte Sound. He asks Māori about the circumstances in which ten men from Adventure died in 1773.",
+    "name": "Ship Cove · New Zealand"
+  },
+  "cook-3-007": {
+    "description": "On Lifuka the hosts welcome the visitors with feasts and dances. The expedition spends several weeks in Tonga."
+  },
+  "cook-3-008": {
+    "description": "The ships anchor off present-day Nukuʻalofa. Cook meets senior Tongan leaders and observes ceremonies."
+  },
+  "cook-3-009": {
+    "description": "After stopping on the southeast coast, both ships sail into Matavai Bay. Cook knows the anchorage from his two earlier voyages."
+  },
+  "cook-3-010": {
+    "description": "Mai, called Omai in European accounts, has returned from England. The crew helps him build a house and establish a garden on Huahine."
+  },
+  "cook-3-011": {
+    "description": "The ships reach the atoll shortly before Christmas. The expedition observes a solar eclipse here in late December."
+  },
+  "cook-3-012": {
+    "description": "Cook lands at Waimea on Kauaʻi. The crews exchange goods for food with people of the Hawaiian archipelago."
+  },
+  "cook-3-013": {
+    "description": "After the passage from Hawaiʻi, the North American coast comes into view. Wind and swell hamper the search for a route inland."
+  },
+  "cook-3-014": {
+    "description": "The ships undergo repairs in Nuu-chah-nulth territory. The crews trade for sea otter pelts and other goods."
+  },
+  "cook-3-015": {
+    "description": "The ships explore the many arms of the sound on the Alaskan coast. They find no passage to the Atlantic here."
+  },
+  "cook-3-016": {
+    "description": "The expedition follows the long inlet northeast to near present-day Anchorage. The ships turn back in early June."
+  },
+  "cook-3-017": {
+    "description": "The ships pass through the Aleutian Islands into the Bering Sea. The travellers meet Unangan people in the bay.",
+    "name": "Unalaska · Aleutian Islands"
+  },
+  "cook-3-018": {
+    "description": "Between Alaska and Chukotka, the ships cross from the American to the Asian coast before continuing north.",
+    "name": "Bering Strait"
+  },
+  "cook-3-019": {
+    "description": "Off Alaska’s north coast, pack ice blocks the route east. The ships abandon the search for the year."
+  },
+  "cook-3-020": {
+    "description": "In October Cook meets Russian fur trader Gerasim Izmailov on Unalaska. They exchange geographical information.",
+    "name": "Unalaska · Return"
+  },
+  "cook-3-021": {
+    "description": "Both ships anchor in the bay. After they leave in early February, damage to a mast on Resolution forces them to return."
+  },
+  "cook-3-022": {
+    "description": "Cook tries to take Kalaniʻōpuʻu aboard as a hostage to force the return of a boat. Cook is killed in the fighting. Charles Clerke takes command.",
+    "name": "Kealakekua Bay · Cook’s death"
+  },
+  "cook-3-023": {
+    "description": "Under Clerke’s command the expedition reaches the coast of Kamchatka. Russians help provision the ships for a second push north.",
+    "name": "Avacha Bay · Kamchatka"
+  },
+  "cook-3-024": {
+    "description": "Clerke leads both ships through the Bering Strait again. Once more ice blocks their path. In July the ships turn south.",
+    "name": "Bering Strait · Second attempt"
+  },
+  "cook-3-025": {
+    "description": "Charles Clerke died off Kamchatka on 22 August. John Gore takes command of Resolution and the expedition. James King commands Discovery.",
+    "name": "Kamchatka · Change of command"
+  },
+  "cook-3-026": {
+    "description": "After sailing past Japan and Taiwan the ships anchor off Macau. Sea otter pelts acquired in North America fetch high prices."
+  },
+  "cook-3-027": {
+    "description": "The ships stop off Panaitan between Java and Sumatra before crossing the Indian Ocean.",
+    "name": "Sunda Strait · Panaitan"
+  },
+  "cook-3-028": {
+    "description": "The ships anchor in False Bay east of the Cape Peninsula. Resolution’s rudder is repaired here."
+  },
+  "cook-3-029": {
+    "description": "Storms prevent the ships from entering the English Channel. They sail west of Ireland and Scotland and seek shelter in the Orkney Islands."
+  },
+  "cook-3-030": {
+    "description": "Resolution ends the voyage at Deptford under John Gore, and Discovery at Woolwich under James King. The crews receive their pay.",
+    "name": "Deptford · Thames"
+  }
+}

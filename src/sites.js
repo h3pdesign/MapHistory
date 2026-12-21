@@ -1,10 +1,11 @@
+import {language,t,onLanguage,translateTemplate} from './i18n.js'
 import { LocateFixed, ArrowLeft } from 'lucide'
 import { download } from './export.js'
 
 const $=id=>document.getElementById(id)
 import {colors,periods,period,sitePeriod,shapes,category,badge,icon} from './symbols.js'
-const fmt=y=>y==null?'?':y<0?-y+' BCE':y===0?'0':y+' CE'
-const range=item=>item[2]==null && item[3]==null?period(item):period(item)+' · '+fmt(item[2])+' – '+fmt(item[3])
+const fmt=y=>y==null?'?':y<0?-y+' '+t('BCE'):y===0?'0':y+' '+t('CE')
+const range=item=>item[2]==null && item[3]==null?t(period(item)):t(period(item))+' · '+fmt(item[2])+' – '+fmt(item[3])
 const title=r=>r.name||r.items[0]?.[1]||r.status
 const known=r=>!['Administrativ, uvis anlæg','Ikke-kulturhistorisk'].includes(r.status)
 const categoriesFor=records=>new Set(records.flatMap(r=>r.items.length?r.items.map(category):['Other sites']))
@@ -15,6 +16,7 @@ function renderLegend(container,options,onChange) {
     <p>Click a number to see the records. Dark green groups combine categories. A white border means different periods.</p>
     <div class="categoryTitle"><strong>Category · symbol and fill</strong></div><div class="shapeKey"></div>
     <strong>Period · outer ring</strong><div class="periodKey"></div>`
+  translateTemplate(container)
   for(const c of Object.keys(shapes)){
     if(!options.has(c))continue
     const label=document.createElement(onChange?'label':'span')
@@ -26,12 +28,12 @@ function renderLegend(container,options,onChange) {
       input.onchange=onChange
       label.append(input)
     }
-    label.append(icon(c,colors[c]),c)
+    label.append(icon(c,colors[c]),t(c))
     container.querySelector('.shapeKey').append(label)
   }
   if(onChange)for(const text of ['All','None']){
     const button=document.createElement('button')
-    button.textContent=text
+    button.textContent=t(text)
     button.onclick=()=>{
       for(const input of container.querySelectorAll('input'))input.checked=text==='All'
       onChange()
@@ -42,7 +44,7 @@ function renderLegend(container,options,onChange) {
     const label=document.createElement('span')
     const dot=document.createElement('i')
     dot.style.borderColor=color
-    label.append(dot,k+(a==null?'':a===-250000?' · before 3950 BCE':b===Infinity?' · from 1661': ' · '+fmt(a)+' – '+fmt(b)))
+    label.append(dot,t(k)+(a==null?'':a===-250000?' · '+t('before 3950 BCE'):b===Infinity?' · '+t('from 1661'): ' · '+fmt(a)+' – '+fmt(b)))
     container.querySelector('.periodKey').append(label)
   }
 }
@@ -60,7 +62,7 @@ export function filterSites(records,query,type,era,all) {
   const needle=query.trim().toLowerCase()
   return records.filter(r=>{
     if(!all&&!known(r))return false
-    if(needle && ![r.name,r.key,r.ref,r.status,...r.items.flatMap(i=>[i[0],i[1],category(i)])].join(' ').toLowerCase().includes(needle))return false
+    if(needle && ![r.name,r.key,r.ref,r.status,...r.items.flatMap(i=>[i[0],i[1],category(i),t(category(i))])].join(' ').toLowerCase().includes(needle))return false
     if(!era && !type)return true
     return !!matchingCategory(r,type,era)
   })
@@ -90,12 +92,19 @@ export function archaeology(view,modal,choice,notice,panel) {
     }
     for(const input of key.querySelectorAll('input'))input.checked=!type||(type instanceof Set?type.has(input.value):type===input.value)
     view.setSites(active?filtered:[],selected)
-    $('siteCount').textContent=filtered.length.toLocaleString('en')
+    $('siteCount').textContent=filtered.length.toLocaleString(language)
     $('legendCount').textContent=$('siteCount').textContent
     $('siteCredit').hidden=!active
     $('siteLegend').hidden=!active
-    $('siteCredit').textContent=local.some(r=>r.region==='rugen')?'© OpenStreetMap contributors · ODbL · Wikidata':'Fund og Fortidsminder · SLKS'
+    $('siteCredit').textContent=local.some(r=>r.region==='rugen')?t('© OpenStreetMap contributors · ODbL · Wikidata'):'Fund og Fortidsminder · SLKS'
   }
+  onLanguage(()=>{
+    if(!current)return
+    renderLegend(key,categoriesFor(local),chooseCategories)
+    for(const input of key.querySelectorAll('input'))input.checked=!type||(type instanceof Set?type.has(input.value):type===input.value)
+    $('legendCount').textContent=$('siteCount').textContent=filtered.length.toLocaleString(language)
+    if(local.some(r=>r.region==='rugen'))$('siteCredit').textContent=t('© OpenStreetMap contributors · ODbL · Wikidata')
+  })
   async function region(d) {
     current=d
     $('sites').disabled=$('browse').disabled=true
@@ -117,21 +126,21 @@ export function archaeology(view,modal,choice,notice,panel) {
     $('siteTitle').textContent=title(r)
     function add(text){
       const p=document.createElement('p')
-      p.textContent=text
+      p.textContent=t(text)
       $('siteInfo').append(p)
     }
     add([r.key,r.ref,r.status].filter(Boolean).join(' · '))
-    add(r.lat.toFixed(5)+'° N, '+r.lon.toFixed(5)+'° E')
-    if(r.protection)add('Protection ID '+r.protection)
-    for(const i of r.items)add(category(i)+' · '+i[1]+' · '+range(i))
+    add(r.lat.toFixed(5)+'° N, '+r.lon.toFixed(5)+'° '+(language==='de'?'O':'E'))
+    if(r.protection)add(t('Protection ID')+' '+r.protection)
+    for(const i of r.items)add(t(category(i))+' · '+i[1]+' · '+range(i))
     if(r.period)add('Period attribution · Landschaftspflegeverband Rügen, Heilige Stätten')
-    if(r.source==='SLKS')add(r.events+' recorded events · Source date '+r.date)
-    else add('Source date '+r.date+' · Location may represent a group or the centre of an area.')
+    if(r.source==='SLKS')add(r.events+' '+t('recorded events · Source date')+' '+r.date)
+    else add(t('Source date')+' '+r.date+' · '+t('Location may represent a group or the centre of an area.'))
     const link=document.createElement('a')
     link.href=r.url
     link.target='_blank'
     link.rel='noopener'
-    link.textContent=r.source==='SLKS'?'Search Kulturarvskortet by system number':r.source==='OSM'?'Open OpenStreetMap record':'Open Wikidata record'
+    link.textContent=t(r.source==='SLKS'?'Search Kulturarvskortet by system number':r.source==='OSM'?'Open OpenStreetMap record':'Open Wikidata record')
     $('siteInfo').append(link)
     choice(LocateFixed,'Show on map','Centre on this record',()=>{
       $('sites').checked=true
@@ -165,12 +174,13 @@ export function archaeology(view,modal,choice,notice,panel) {
       'Partial public inventory · © OpenStreetMap contributors (ODbL) and Wikidata. Includes nearby coasts.':
       'Fund og Fortidsminder · Periods match individual finds. Broad dates stay separate. The GeoPackage covers all regions.'
     if(!base.length)$('siteNote').textContent='No records in this extent. The database covers the Aarhus, Bryrup and Rügen map areas.'
+    $('siteNote').textContent=t($('siteNote').textContent)
     const options=categoriesFor(base)
     renderLegend($('legend').querySelector('.siteKey'),options)
-    for(const c of Object.keys(shapes))if(options.has(c))$('category').add(new Option(c,c))
-    for(const k of Object.keys(periods))$('era').add(new Option(k,k))
+    for(const c of Object.keys(shapes))if(options.has(c))$('category').add(new Option(t(c),c))
+    for(const k of Object.keys(periods))$('era').add(new Option(t(k),k))
     $('query').value=cluster?'':query
-    if(!cluster&&type instanceof Set)$('category').add(new Option('Selected categories ('+type.size+')','selection'))
+    if(!cluster&&type instanceof Set)$('category').add(new Option(t('Selected categories')+' ('+type.size+')','selection'))
     $('category').value=cluster?'':type instanceof Set?'selection':type
     const selectedType=()=>$('category').value==='selection'?type:$('category').value
     $('era').value=cluster?'':period
@@ -178,7 +188,7 @@ export function archaeology(view,modal,choice,notice,panel) {
     let matches
     function search(){
       matches=filterSites(base,$('query').value,selectedType(),$('era').value,$('include').checked)
-      $('summary').textContent=matches.length.toLocaleString('en')+' of '+base.length.toLocaleString('en')+' records'
+      $('summary').textContent=matches.length.toLocaleString(language)+' '+t('of')+' '+base.length.toLocaleString(language)+' '+t('records')
       $('results').replaceChildren()
       let offset=0
       function more(){
@@ -189,7 +199,7 @@ export function archaeology(view,modal,choice,notice,panel) {
           const sub=document.createElement('small')
           label.textContent=title(r)
           const {shape,color,era,ring}=badge(r,matchingCategory(r,selectedType(),$('era').value))
-          sub.textContent=r.key+' · '+era
+          sub.textContent=r.key+' · '+t(era)
           const text=document.createElement('div')
           text.append(label,sub)
           b.append(icon(shape,color,ring),text)
@@ -199,7 +209,7 @@ export function archaeology(view,modal,choice,notice,panel) {
         offset+=50
         if(offset<matches.length){
           const b=document.createElement('button')
-          b.id='more';b.textContent='Load more';b.onclick=more
+          b.id='more';b.textContent=t('Load more');b.onclick=more
           $('results').append(b)
         }
       }

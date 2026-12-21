@@ -1,5 +1,12 @@
+import {catalogue,dates,loadExpedition,localRoute} from './catalogue.js'
+import {language,onLanguage,translateTemplate,languageButton} from './i18n.js'
+import english from './atlas.en.json'
+import labels from './atlas-ui.en.json'
+const tr=text=>language==='en'&&Object.hasOwn(labels,text)?labels[text]:text
 import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPath,geoGraticule10,geoDistance} from 'd3-geo'
-import {createElement,Globe,Map,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ChevronLeft,ChevronRight,Download} from 'lucide'
+import {voyageTrack,expeditionLeader} from './voyage.js'
+import {periodMusic} from './periodMusic.js'
+import {createElement,Play,Pause,Music,LocateFixed,Sailboat,Footprints,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {trackpad} from './trackpad.js'
@@ -20,7 +27,14 @@ const cook={
 }
 const markers=Object.fromEntries(Object.entries(cook).map(([id,v])=>[id,new Path2D(v.symbol)]))
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
-const formatDate=date=>date.split('-').reverse().join('.')
+function formatDate(date){
+  if(!/^\d{4}(-\d{2}){0,2}$/.test(date))return dates(date)
+  const [year,month,day]=date.split('-')
+  if(language==='de'||!month)return date.split('-').reverse().join('.')
+  return new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'short',day:day?'numeric':undefined,timeZone:'UTC'}).format(new Date(Date.UTC(+year,month-1,day||1)))
+}
+const coord=(v,digits)=>Math.abs(v).toLocaleString(language,{minimumFractionDigits:digits,maximumFractionDigits:digits})
+const east=()=>language==='de'?'O':'E'
 const point=f=>f.geometry.coordinates
 
 export function createAtlas(){
@@ -31,7 +45,7 @@ export function createAtlas(){
   el.innerHTML=`
     <div class="atlasBar">
       <button id="leave" aria-label="Zurück zum Gelände" title="Zurück zum Gelände"></button>
-      <h1 id="atlasTitle">Forster &amp; Cook</h1><small>Reiseatlas &nbsp; / &nbsp; 1765–1794</small>
+      <h1 id="atlasTitle">Discovering the World</h1><small>Reiseatlas</small>
       <div class="spacer"></div>
       <div class="projections">
         <button id="world" aria-label="Weltkarte"><span>Weltkarte</span></button>
@@ -41,6 +55,9 @@ export function createAtlas(){
     <div class="atlasMap">
       <div id="atlasLoading" role="status">Reiseatlas wird geladen …</div>
       <canvas class="routeCanvas" tabindex="0" aria-label="Reisekarte. Mit Pfeiltasten bewegen und mit Plus oder Minus zoomen."></canvas>
+      <button class="archiveOpen" id="archiveOpen">Expeditionen</button>
+      <button id="tripStart">Reise abspielen</button>
+      <button id="tripPin" hidden></button>
       <div class="windRose" aria-hidden="true">
         <svg viewBox="-35 -44 70 80">
           <circle r="26"/><circle r="20" stroke-dasharray="1 3"/>
@@ -63,9 +80,20 @@ export function createAtlas(){
       <div class="mapFoot"><span id="credit"></span> · Natural Earth · Routen schematisch</div>
     </div>
     <div class="atlasPanel">
+      <div class="tripList">
+        <div class="atlasHeading">Reiseverlauf</div>
+        <div class="tripKey"><span>Zurückgelegt</span><span>Weitere Route</span></div>
+        <div id="tripChapters"></div>
+        <p>Die Etappen dauern in der Animation gleich lang. Positionen und Entfernungen folgen der schematischen Route. Die Daten gelten für die Stationen.</p>
+      </div>
       <div class="atlasHeading">Kartengrundlage</div>
       <div class="sheetControl">
-        <label><img src="./roberts1784.webp" alt=""><span>Seekarte von 1784<small>Henry Roberts</small></span><input type="checkbox" role="switch" id="oldSheet" checked aria-label="Historische Seekarte"></label>
+        <label><img src="./roberts1784.webp" alt=""><span>Historische Seekarte<small id="chartCredit">Henry Roberts</small></span><input type="checkbox" role="switch" id="oldSheet" checked aria-label="Historische Seekarte"></label>
+        <select id="chartChoice" aria-label="Historische Seekarte">
+          <option value="roberts1784">1784 · Roberts</option>
+          <option value="roberts-detail">1784 · Roberts · 8K</option>
+          <option value="sharpe1847">1847 · Lowry &amp; Sharpe</option>
+        </select>
         <label for="oldAlpha">Deckkraft <output id="oldValue"></output></label>
         <input id="oldAlpha" type="range" min="0" max="100" value="60">
         <label for="atlasHeight">Geländeüberhöhung <output id="atlasGain"></output></label>
@@ -76,11 +104,12 @@ export function createAtlas(){
         </div>
         <small hidden id="sheetError">Nur die Vektorkarte ist verfügbar.</small>
       </div>
-      <div class="cookHeading"><div class="atlasHeading">Cooks Weltreisen</div><button id="allCook">Alle drei</button></div>
+      <div class="atlasLayers">
+      <div id="comparison" hidden></div><div id="baseJourneys"><div class="cookHeading"><div class="atlasHeading">Cooks Weltreisen</div><button id="allCook">Alle drei</button></div>
       <div class="voyageList" id="cookList"></div>
       <div class="atlasHeading">Weitere Reisen Forsters</div>
       <div class="voyageList" id="forsterList"></div>
-      <div class="stopCard">
+      </div><div class="stopCard">
         <div class="stopHeading"><strong>Stationen</strong><small id="stopCount"></small></div>
         <div class="stepper">
           <button id="previous" aria-label="Vorige Station"></button>
@@ -89,24 +118,47 @@ export function createAtlas(){
         </div>
         <div id="stopInfo" aria-live="polite"></div>
       </div>
+      </div>
       <details>
         <summary>Quellen und Genauigkeit</summary>
         <p><a href="https://commons.wikimedia.org/wiki/File:A_general_chart_exhibiting_the_discoveries_made_by_captain_James_Cook_in_this_and_his_two_preceedings_voyages.jpg" target="_blank" rel="noopener">Henry Roberts, A General Chart, 1784</a>. Stich von William Palmer, Bibliothèque nationale de France, gemeinfrei. Das Gradnetz wurde entzerrt. Auf dem Stich bleiben die gedruckten Kurse auch bei ausgeschalteten Farblinien sichtbar. Jenseits von 72° Breite bleibt das heutige Relief sichtbar.</p>
+        <p><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:World_on_Mercator%27s_projection,_1847.jpg">J. W. Lowry &amp; J. Sharpe, 1847 · David Rumsey 2175.003</a>. <span>Die Seekarten zeigen ihre jeweilige Zeit. Grenzen und Küsten passen nicht zu jeder Reise.</span></p>
         <p>Heutige Landhöhen aus <a target="_blank" rel="noopener" href="https://www.generic-mapping-tools.org/remote-datasets/earth-relief.html">IGPP Earth Relief · SRTM15+ V2.7</a> (Tozer et al., 2019). Bei 0× bleibt nur die Kartengrafik sichtbar.</p>
         <p>Georg Forster nahm nur an der zweiten Reise teil. Die Routen folgen dem jeweiligen Führungsschiff. Nach Cooks Tod am 14. Februar 1779 setzten Charles Clerke und später John Gore die dritte Reise fort.</p>
+        <p>Musik · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:British_Grenadiers.ogg">The British Grenadiers</a>, US Army Strings (2007). Die Musik dient der Begleitung. Ein Bezug zu den Schiffen ist nicht belegt.</p>
         <p>Die Linien verbinden ausgewählte Stationen. Der Verlauf dazwischen ist geschätzt. Die Punkte markieren auch Sichtungen und Positionen auf See. Die historischen Küsten können vom heutigen Verlauf abweichen.</p>
         <p>Andrea Wulf, <i>Der Reisende</i> (2026), Kap. 1–22. Ergänzt durch die Chronologien der Captain Cook Society (<a target="_blank" rel="noopener" href="https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage">1. Reise</a>, <a target="_blank" rel="noopener" href="https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage">2. Reise</a>, <a target="_blank" rel="noopener" href="https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage">3. Reise</a>) und die <a target="_blank" rel="noopener" href="https://help.nla.gov.au/sites/default/files/blogs/m_722_captain_james_cook.pdf">Beschreibung des Schiffsjournals</a>.</p>
         <p><a target="_blank" rel="noopener" href="https://www.naturalearthdata.com/">Natural Earth</a> · Relief und Landflächen 1:50 Mio.</p>
       </details>
       <button id="saveRoute">GeoJSON exportieren</button>
-    </div>`
+    </div>
+    <section class="voyagePlayer" hidden aria-label="Reise abspielen">
+      <div class="voyageTools">
+        <select id="tripChoice" aria-label="Reise auswählen"></select>
+        <button id="tripPrev" aria-label="Zur vorigen Station"></button>
+        <button id="tripPlay"></button>
+        <button id="tripNext" aria-label="Zur nächsten Station"></button>
+        <input id="tripTime" aria-label="Reiseverlauf" type="range" min="0" step=".001" value="0">
+        <select id="tripSpeed" aria-label="Geschwindigkeit"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+        <button id="tripFollow" aria-label="Position folgen" title="Position folgen" aria-pressed="true"></button>
+        <button id="tripMusic" aria-label="Musik · The British Grenadiers" title="The British Grenadiers · US Army Strings" aria-pressed="false"></button>
+        <button id="tripExit" title="Zurück zum Atlas" aria-label="Zurück zum Atlas"></button>
+      </div>
+      <div class="tripStory">
+        <div class="tripFacts"><div id="queuePosition" hidden></div><div id="tripExpedition"></div><div id="tripLeader"></div><div id="tripLocation"></div><div id="tripTarget"></div></div>
+        <div><h2 id="tripTitle"></h2><p id="tripText"></p><span id="tripReference"></span> <a id="tripSource" target="_blank" rel="noopener"></a></div>
+      </div>
+    </section>
+    `
   document.body.append(el)
   const get=id=>el.querySelector('#'+id)
-  for(const [id,icon] of Object.entries({dismiss:X,leave:ArrowLeft,globe:Globe,world:Map,near:Plus,far:Minus,home:RotateCcw,previous:ChevronLeft,next:ChevronRight,saveRoute:Download})){
+  for(const [id,icon] of Object.entries({tripStart:Play,tripPrev:ChevronLeft,tripNext:ChevronRight,tripMusic:Music,tripFollow:LocateFixed,tripExit:X,dismiss:X,leave:ArrowLeft,globe:Globe,world:MapIcon,near:Plus,far:Minus,home:RotateCcw,previous:ChevronLeft,next:ChevronRight,saveRoute:Download})){
     get(id).prepend(createElement(icon))
   }
+  const translateStatic=translateTemplate(el,tr)
+  languageButton(el.querySelector('.atlasBar'))
   const canvas=el.querySelector('canvas'),ctx=canvas.getContext('2d')
-  const select=el.querySelector('select')
+  const select=el.querySelector('.stepper select')
   const host=el.querySelector('.atlasMap')
   const popup=get('entry')
   const gain=get('atlasHeight'),angle=get('tiltAngle')
@@ -120,15 +172,36 @@ export function createAtlas(){
     alpha.disabled=!old.checked
     blend=old.checked?Number(alpha.value)/100:0
     get('oldValue').textContent=Math.round(blend*100)+'%'
-    get('credit').textContent=blend?'Roberts 1784':'Relief'
+    get('credit').textContent=blend?(get('chartChoice').value==='sharpe1847'?'Lowry & Sharpe 1847':'Roberts 1784'):'Relief'
     alpha.style.setProperty('--pct',alpha.value+'%')
     draw()
+  }
+  const chartChoice=get('chartChoice')
+  let selectedChart=chartChoice.value
+  chartChoice.onchange=async()=>{
+    chartChoice.disabled=true
+    try{
+      await paint.setChart(chartChoice.value)
+      selectedChart=chartChoice.value
+      get('chartCredit').textContent=selectedChart==='sharpe1847'?'Lowry & Sharpe':'Henry Roberts'
+      el.querySelector('.sheetControl img').src='./'+(selectedChart==='sharpe1847'?selectedChart:'roberts1784')+'.webp'
+      old.checked=true
+      if(+alpha.value===0)alpha.value=75
+      get('sheetError').hidden=true
+      sheet()
+    }catch{
+      chartChoice.value=selectedChart
+      get('sheetError').textContent=tr('Karte konnte nicht geladen werden.')
+      get('sheetError').hidden=false
+    }finally{chartChoice.disabled=false}
   }
   angle.oninput=gain.oninput=alpha.oninput=old.onchange=sheet
   const sphere={type:'Sphere'},grid=geoGraticule10()
   const enabled=new Set(Object.keys(journeys))
-  let earth,data,stops=[],lines=[],hits=[],active,globe=false,lon,lat,zoom,scale,frame
-  const color=f=>journeys[f.properties.journey_id][2]
+  let earth,data,original,stops=[],lines=[],hits=[],active,globe=false,lon,lat,zoom,scale,frame
+  let comparison
+  const currentJourney=id=>journeys[id]||comparison?.legend.get(id)||[tour.row[language],tour.row.years,tour.ink]
+  const color=f=>currentJourney(f.properties.journey_id)[2]
   function render(){
     frame=0
     const w=canvas.clientWidth,h=canvas.clientHeight
@@ -167,7 +240,18 @@ export function createAtlas(){
     }
     if(blend<.8)stroke(grid,'#233c3c35',.6)
     ctx.lineJoin=ctx.lineCap='round'
-    for(const f of lines){
+    if(tour){
+      ctx.setLineDash([4,6])
+      stroke(lines[0],'#19373dbf',3.3)
+      stroke(lines[0],'#fff9de',1.8)
+      ctx.setLineDash([])
+      stroke(tour.sample.trail,'#fffde4',5)
+      stroke(tour.sample.trail,color(active),3)
+      const location=tour.sample.location
+      const [x,y]=projection(location)
+      pin.hidden=(globe&&geoDistance(location,[lon,lat])>Math.PI/2)||x<0||x>w||y<0||y>h
+      pin.style.transform='translate('+(x-18)+'px,'+(y-18)+'px)'
+    }else for(const f of lines){
       ctx.setLineDash(cook[f.properties.journey_id]?.dash||[])
       stroke(f,'#ffffe9d9',4.1)
       stroke(f,color(f),2.15)
@@ -183,18 +267,24 @@ export function createAtlas(){
     hits.sort((a,b)=>Number(b.f===active)-Number(a.f===active))
     for(const {x,y,f} of [...hits].reverse()){
       const marker=markers[f.properties.journey_id]||markers.resolution
-      const size=f===active?1.45:.9
+      const size=f===active?1.45:comparison&&!tour&&zoom<2?.55:.9
       ctx.save()
       ctx.translate(x,y);ctx.scale(size,size)
-      ctx.fillStyle=color(f);ctx.fill(marker)
+      ctx.fillStyle=tour&&f.properties.sequence>active.properties.sequence?'#38515a':color(f);ctx.fill(marker)
       ctx.lineWidth=1.6;ctx.strokeStyle='white';ctx.stroke(marker)
       ctx.restore()
     }
     // Reserve room for controls and fit each label around earlier place names.
     const boxes=[[w-66,h-180,w,h],[0,h-31,w,h]]
     boxes.push([0,0,83,98])
+    if(!tour)boxes.push([w-340,0,w,100])
+    else if(!pin.hidden){
+      const [x,y]=projection(tour.sample.location)
+      boxes.push([x-18,y-18,x+18,y+18])
+    }
     const labelled=new Set()
     for(const {x,y,f} of hits){
+      if(comparison&&!tour&&zoom<2&&f!==active)continue
       ctx.font=(f===active?'bold 13px':'600 11px')+' system-ui'
       const name=f.properties.name.split(' · ')[0],width=ctx.measureText(name).width
       if(labelled.has(name))continue
@@ -221,7 +311,7 @@ export function createAtlas(){
   }
   function placeEntry(){
     if(!preview)return
-    const spot=hits.find(p=>p.f===preview)
+    const spot=tour&&preview===active&&!pin.hidden?{x:pin.offsetLeft+new DOMMatrix(pin.style.transform).e+18,y:pin.offsetTop+new DOMMatrix(pin.style.transform).f+18}:hits.find(p=>p.f===preview)
     if(!spot){hideEntry();return}
     const {x,y}=spot
     const w=popup.offsetWidth,h=popup.offsetHeight
@@ -238,21 +328,21 @@ export function createAtlas(){
     const p=f.properties
     popup.classList.toggle('pinned',lock)
     popup.style.setProperty('--ink',color(f))
-    popup.querySelector('.entryMeta').textContent=journeys[p.journey_id][0]+' · '+formatDate(p.date)
+    popup.querySelector('.entryMeta').textContent=tr(currentJourney(p.journey_id)[0])+' · '+formatDate(p.date)
     popup.querySelector('h3').textContent=p.name
     popup.querySelector('p').textContent=p.description
     const source=popup.querySelector('.entrySource')
-    source.textContent=lock?p.reference:'Zum Öffnen auf den Punkt klicken'
+    source.textContent=lock?p.reference:tr('Zum Öffnen auf den Punkt klicken')
     if(lock&&p.source){
       const link=document.createElement('a')
       link.href=p.source;link.target='_blank';link.rel='noopener'
-      link.textContent='Quelle ↗'
+      link.textContent=tr('Quelle ↗')
       source.append(' · ',link)
     }
     const visits=stops.filter(s=>point(s)[0]===point(f)[0]&&point(s)[1]===point(f)[1])
     const other=get('otherVisit')
     other.hidden=visits.length<2
-    other.textContent='Besuch '+(visits.indexOf(f)+1)+' von '+visits.length+' · Weiter →'
+    other.textContent=language==='de'?'Besuch '+(visits.indexOf(f)+1)+' von '+visits.length+' · Weiter →':'Visit '+(visits.indexOf(f)+1)+' of '+visits.length+' · Next →'
     other.onclick=()=>focus(visits[(visits.indexOf(f)+1)%visits.length])
     get('dismiss').hidden=!lock
     popup.hidden=false
@@ -264,7 +354,13 @@ export function createAtlas(){
   })
   function overview(id){
     hideEntry()
-    if(id){
+    if(comparison&&!tour){
+      const [,,west,south,east,north]=comparison.area||['','',-180,-90,180,90]
+      const width=east-west+(west>east?360:0)
+      lon=((west+width/2+540)%360)-180
+      lat=(south+north)/2
+      zoom=clamp((globe?85:150)/Math.max(width,north-south),1,4)
+    }else if(id){
       const trip=journeys[id]
       lon=trip[3];lat=trip[4];zoom=trip[5]
       if(globe&&zoom>1)zoom*=.45
@@ -288,12 +384,17 @@ export function createAtlas(){
       title.style.color=color(active)
       title.textContent=p.name+' · '+formatDate(p.date)
       const [x,y]=point(active)
-      box.append(title,document.createElement('br'),journeys[p.journey_id][0]+' · '+Math.abs(y).toFixed(2)+'° '+(y<0?'S':'N')+' · '+Math.abs(x).toFixed(2)+'° '+(x<0?'W':'O'))
-    }else box.textContent=stops.length?'Wähle eine Station auf der Karte oder in der Liste. Scrollen zum Zoomen, Umschalt + Scrollen zum Drehen des Globus.':'Schalte eine Reise ein, um ihre Stationen zu sehen.'
+      box.append(title,document.createElement('br'),tr(currentJourney(p.journey_id)[0])+' · '+coord(y,2)+'° '+(y<0?'S':'N')+' · '+coord(x,2)+'° '+(x<0?'W':east()))
+    }else box.textContent=tr(stops.length?'Wähle eine Station auf der Karte oder in der Liste. Scrollen zum Zoomen, Umschalt + Scrollen zum Drehen des Globus.':'Schalte eine Reise ein, um ihre Stationen zu sehen.')
     draw()
   }
   function focus(f){
     if(!f)return
+    if(tour){
+      seek(stops.indexOf(f))
+      entry(f,true)
+      return
+    }
     active=f
     lon=point(f)[0]
     lat=point(f)[1]
@@ -304,15 +405,20 @@ export function createAtlas(){
   function update(){
     hideEntry()
     const visible=[]
-    select.replaceChildren(new Option('Station wählen','-1'))
+    select.replaceChildren(new Option(tr('Station wählen'),'-1'))
     let index=0
-    for(const [id,[name]] of Object.entries(journeys)){
-      const checked=enabled.has(id)
-      get('layer-'+id).checked=checked
+    const comparing=comparison&&!tour
+    get('baseJourneys').hidden=!!comparing
+    get('comparison').hidden=!comparing
+    get('tripStart').disabled=false
+    const groups=comparing?comparisonGroups():Object.entries(journeys)
+    for(const [id,[name]] of groups){
+      const checked=comparing?!comparison.excluded.has(id):enabled.has(id)
+      if(!comparing)get('layer-'+id).checked=checked
       if(!checked)continue
       const group=document.createElement('optgroup')
-      group.label=name
-      for(const f of data.features){
+      group.label=tr(name)
+      for(const f of (comparing?comparison.features.get(id):data.features)){
         const p=f.properties
         if(p.journey_id!==id)continue
         visible.push(f)
@@ -326,7 +432,7 @@ export function createAtlas(){
     lines.sort((a,b)=>Number(b.properties.journey_id==='resolution')-Number(a.properties.journey_id==='resolution'))
     if(!stops.includes(active))active=null
     get('saveRoute').disabled=!visible.length
-    get('saveRoute').onclick=()=>download(JSON.stringify({type:'FeatureCollection',features:visible}),'Cook-Forster.geojson','application/geo+json')
+    get('saveRoute').onclick=()=>download(JSON.stringify({type:'FeatureCollection',features:visible}),comparing?'Expeditions.geojson':'Cook-Forster.geojson','application/geo+json')
     describe()
   }
   function isolate(ids){
@@ -336,63 +442,357 @@ export function createAtlas(){
     overview(ids.length===1?ids[0]:null)
   }
   get('allCook').onclick=()=>isolate(Object.keys(cook))
-  for(const [id,[name,dates,ink]] of Object.entries(journeys)){
-    const row=document.createElement('div')
-    const label=document.createElement('label')
-    const check=document.createElement('input')
-    check.id='layer-'+id
-    check.type='checkbox';check.checked=true;check.style.accentColor=ink
-    check.onchange=()=>{
-      if(check.checked)enabled.add(id)
-      else enabled.delete(id)
+  function journeyRows(){
+    get('cookList').replaceChildren()
+    get('forsterList').replaceChildren()
+    for(const [id,[name,dates,ink]] of Object.entries(journeys)){
+      const row=document.createElement('div')
+      const label=document.createElement('label')
+      const check=document.createElement('input')
+      check.id='layer-'+id
+      check.type='checkbox';check.checked=true;check.style.accentColor=ink
+      check.onchange=()=>{
+        if(check.checked)enabled.add(id)
+        else enabled.delete(id)
+        update()
+        if(enabled.size===1)overview([...enabled][0])
+      }
+      const voyage=cook[id]
+      label.append(check)
+      if(voyage){
+        const sample=document.createElement('span')
+        sample.innerHTML=`<svg width="35" height="16" viewBox="-18 -8 36 16" aria-hidden="true"><path d="M-18 0H18" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="${voyage.dash.join(' ')||'none'}"/><path d="${voyage.symbol}" fill="${ink}" stroke="white"/></svg>`
+        label.append(sample)
+        label.title=tr(name)+' · '+voyage.ships
+      }
+      label.append(tr(voyage?name.split(' · ')[0]:name))
+      const date=document.createElement('small');date.textContent=tr(dates)
+      label.append(date)
+      if(voyage){
+        const ships=document.createElement('small')
+        ships.textContent=voyage.ships
+        label.append(ships)
+      }
+      const btn=document.createElement('button')
+      btn.append(createElement(Scan))
+      btn.title=language==='de'?name+' zentrieren':'Centre '+tr(name)
+      btn.setAttribute('aria-label',btn.title)
+      btn.onclick=()=>{check.checked=true;enabled.add(id);update();overview(id)}
+      row.append(label)
+      if(voyage){
+        const only=document.createElement('button')
+        only.textContent=tr('Nur')
+        only.title=language==='de'?'Nur '+name+' anzeigen':'Show only '+tr(name)
+        only.setAttribute('aria-label',only.title)
+        only.onclick=()=>isolate([id])
+        row.append(only)
+      }
+      row.append(btn)
+      get(voyage?'cookList':'forsterList').append(row)
+    }
+  }
+  const player=el.querySelector('.voyagePlayer'),panel=el.querySelector('.atlasPanel')
+  const choice=get('tripChoice'),progress=get('tripTime'),play=get('tripPlay'),follow=get('tripFollow')
+  const pin=get('tripPin'),chapters=get('tripChapters')
+  const stopMusic=periodMusic(get('tripMusic'),()=>el.open&&!player.hidden)
+  const tourNames={
+    resolution:'2. Reise · Cook & Forster',endeavour:'1. Reise · Cook',discovery:'3. Reise · Cook',
+    russland:'Forster · Russland',rhein:'Forster & Humboldt'
+  }
+
+  let tour,restore,animation=0,lastTick,queue=[],queueIndex=0,advanceTimer,request=0
+  const queueInfo=get('queuePosition')
+  function queueLabel(){
+    queueInfo.hidden=queue.length<2
+    queueInfo.textContent=tr('Expedition')+' '+(queueIndex+1)+' / '+queue.length
+  }
+  function showArchiveRoute(){
+    const {row,record}=tour
+    const {points,line}=localRoute(row,record)
+    stops=points
+    lines=[line]
+    active=null
+    if(queue.length<2)choice.add(new Option(dates(row.years)+' · '+row[language],row.id))
+    get('saveRoute').disabled=false
+    get('saveRoute').onclick=()=>download(JSON.stringify({type:'FeatureCollection',features:[line,...points]}),row.id+'.geojson','application/geo+json')
+  }
+  async function playArchive(selection,index=0){
+    const token=++request,row=selection[index]
+    pauseTrip()
+    try{
+      const record=row.page===null?null:await loadExpedition(row)
+      if(token!==request||!el.open)return
+      queue=selection
+      queueIndex=index
+      startTrip(row.id,null,row,record)
+    }catch(error){
+      console.error(error)
+      get('atlasLoading').hidden=false
+      get('atlasLoading').textContent=tr('Reisekarte konnte nicht geladen werden.')
+    }
+  }
+  async function showRoutes(rows,area){
+    endTrip()
+    const token=++request,batches=new Map()
+    get('atlasLoading').hidden=false
+    try{
+      const records=new Map(await Promise.all(rows.filter(r=>r.page!==null).map(async r=>[r.id,await loadExpedition(r,batches)])))
+      if(token!==request||!el.open)return
+      comparison={rows,area,records,legend:new Map(),features:new Map(),excluded:new Set()}
+      active=null
       update()
-      if(enabled.size===1)overview([...enabled][0])
+      overview()
+      get('comparison').scrollIntoView({block:'nearest'})
+    }catch(error){
+      console.error(error)
+      get('atlasLoading').textContent=tr('Reisekarte konnte nicht geladen werden.')
+      return
     }
-    const voyage=cook[id]
-    label.append(check)
-    if(voyage){
-      const sample=document.createElement('span')
-      sample.innerHTML=`<svg width="35" height="16" viewBox="-18 -8 36 16" aria-hidden="true"><path d="M-18 0H18" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="${voyage.dash.join(' ')||'none'}"/><path d="${voyage.symbol}" fill="${ink}" stroke="white"/></svg>`
-      label.append(sample)
-      label.title=name+' · '+voyage.ships
+    get('atlasLoading').hidden=true
+  }
+  function comparisonGroups(){
+    const {rows,records,features,legend,excluded,area}=comparison
+    const box=get('comparison'),reset=document.createElement('button')
+    reset.textContent=language==='de'?'← Cook und Forster':'← Cook and Forster'
+    reset.onclick=()=>{comparison=null;active=null;update();overview()}
+    const heading=document.createElement('strong')
+    heading.textContent=(area?area[language==='de'?1:0]+' · ':'')+(rows.length-excluded.size)+' / '+rows.length
+    const list=document.createElement('div')
+    list.className='compareList'
+    list.scrollTop=0
+    const previous=box.querySelector('.compareList')?.scrollTop||0
+    box.replaceChildren(reset,heading,list)
+    for(const [i,row] of rows.entries()){
+      const {id}=row,record=records.get(id)
+      const title=dates(row.years)+' · '+row[language]
+      const ink=journeys[id]?.[2]||'hsl('+Math.round(i*137.508%360)+' 75% 34%)'
+      legend.set(id,[title,row.years,ink])
+      if(record){
+        const {points,line}=localRoute(row,record)
+        features.set(id,[line,...points])
+      }else features.set(id,data.features.filter(f=>f.properties.journey_id===id))
+      const label=document.createElement('label'),check=document.createElement('input'),name=document.createElement('span')
+      check.type='checkbox'
+      check.checked=!excluded.has(id)
+      check.style.accentColor=ink
+      check.onchange=()=>{
+        if(check.checked)excluded.delete(id)
+        else excluded.add(id)
+        active=null
+        update()
+        get('comparison').querySelectorAll('input')[i].focus({preventScroll:true})
+      }
+      name.textContent=title+' · '+row.people
+      label.append(check,name)
+      list.append(label)
     }
-    label.append(voyage?name.split(' · ')[0]:name)
-    const date=document.createElement('small');date.textContent=dates
-    label.append(date)
-    if(voyage){
-      const ships=document.createElement('small')
-      ships.textContent=voyage.ships
-      label.append(ships)
+    list.scrollTop=previous
+    get('tripStart').disabled=rows.length===excluded.size
+    return legend
+  }
+  const browse=catalogue(playArchive,showRoutes)
+  get('archiveOpen').onclick=()=>{pauseTrip();browse()}
+
+  function transport(){
+    const end=tour.time===stops.length-1
+    play.replaceChildren(createElement(animation?Pause:end?RotateCcw:Play))
+    play.title=tr(animation?'Pause':end?'Wiederholen':'Abspielen')
+    play.setAttribute('aria-label',play.title)
+  }
+  function pauseTrip(){
+    clearTimeout(advanceTimer)
+    cancelAnimationFrame(animation)
+    animation=0
+    if(tour)transport()
+  }
+  function centreTrip(){
+    if(follow.getAttribute('aria-pressed')==='true'){
+      ;[lon,lat]=tour.sample.location
     }
-    const btn=document.createElement('button')
-    btn.append(createElement(Scan))
-    btn.title=name+' zentrieren'
-    btn.setAttribute('aria-label',btn.title)
-    btn.onclick=()=>{check.checked=true;enabled.add(id);update();overview(id)}
-    row.append(label)
-    if(voyage){
-      const only=document.createElement('button')
-      only.textContent='Nur'
-      only.title='Nur '+name+' anzeigen'
-      only.setAttribute('aria-label',only.title)
-      only.onclick=()=>isolate([id])
-      row.append(only)
+    draw()
+  }
+  function setTime(time){
+    const end=stops.length-1
+    tour.time=clamp(time,0,end)
+    const i=Math.floor(tour.time)
+    tour.sample=tour.at(tour.time)
+    progress.value=tour.time
+    progress.style.setProperty('--pct',tour.time/end*100+'%')
+    get('tripPrev').disabled=tour.time===0
+    get('tripNext').disabled=tour.time===end
+    const [x,y]=tour.sample.location
+    get('tripLocation').textContent=coord(y,1)+'° '+(y<0?'S':'N')+' · '+coord(x,1)+'° '+(x<0?'W':east())+' · ≈ '+tour.sample.km.toLocaleString(language)+' km'
+    if(active!==stops[i]){
+      active=stops[i]
+      const p=active.properties
+      const title=formatDate(p.date)+' · '+p.name
+      get('tripTitle').textContent=title
+      get('tripExpedition').textContent=tour.row?dates(tour.row.years)+' · '+tour.row[language]:''
+      get('tripLeader').textContent=tour.record?tour.row.people:expeditionLeader(tour.id,p.date)
+      get('tripText').textContent=p.description
+      const source=get('tripSource')
+      get('tripReference').textContent=p.reference
+      source.textContent=p.source?tr('Quelle ↗'):''
+      if(p.source)source.href=p.source
+      else source.removeAttribute('href')
+      const target=i===end?tr('Ziel erreicht'):tr('Weiter nach')+' '+stops[i+1].properties.name
+      get('tripTarget').textContent=(i+1)+' / '+stops.length+' · '+target
+      pin.title=title+' · '+tr('Eintrag öffnen')
+      pin.setAttribute('aria-label',pin.title)
+      progress.setAttribute('aria-valuetext',title)
+      chapters.querySelector('[aria-current]')?.removeAttribute('aria-current')
+      const row=chapters.children[i]
+      row.setAttribute('aria-current','step')
+      const bounds=panel.getBoundingClientRect(),r=row.getBoundingClientRect()
+      if(r.bottom>bounds.bottom||r.top<bounds.top)panel.scrollTop+=r.top-bounds.top-40
+      describe()
     }
-    row.append(btn)
-    get(voyage?'cookList':'forsterList').append(row)
+    centreTrip()
+  }
+  function tick(now){
+    const dt=clamp(now-lastTick,0,200)
+    lastTick=now
+    setTime(tour.time+dt*Number(get('tripSpeed').value)/6500)
+    if(tour.time===stops.length-1){
+      pauseTrip()
+      if(queueIndex+1<queue.length)advanceTimer=setTimeout(()=>playArchive(queue,queueIndex+1),3500/Number(get('tripSpeed').value))
+    }
+    else animation=requestAnimationFrame(tick)
+  }
+  function resumeTrip(){
+    clearTimeout(advanceTimer)
+    hideEntry()
+    if(tour.time===stops.length-1)setTime(0)
+    lastTick=performance.now()
+    animation=requestAnimationFrame(tick)
+    transport()
+  }
+  function seek(time){
+    pauseTrip()
+    hideEntry()
+    follow.setAttribute('aria-pressed','true')
+    setTime(time)
+    transport()
+  }
+  function journeyChoices(){
+    choice.replaceChildren()
+    if(queue.length>1){
+      for(const row of queue)choice.add(new Option(dates(row.years)+' · '+row[language],row.id))
+    }else for(const [id,title] of Object.entries(tourNames))choice.add(new Option(tr(title),id))
+  }
+  function startTrip(id,initial,row=null,record=null){
+    request++
+    get('atlasLoading').hidden=true
+    if(!row){queue=[];queueIndex=0}
+    queueLabel()
+    journeyChoices()
+    pauseTrip()
+    if(!tour)restore={enabled:[...enabled],active,lon,lat,zoom,globe,scroll:panel.scrollTop}
+    hideEntry()
+    tour={id,row,record,ink:row?.kind==='polar'?'#006094':row?.kind==='land'?'#8f3c7c':'#bd480e'}
+    if(record)showArchiveRoute()
+    else isolate([id])
+    tour.at=voyageTrack(lines[0],stops)
+    el.classList.add('touring')
+    player.hidden=false
+    get('tripStart').hidden=true
+    choice.value=id
+    progress.max=stops.length-1
+    follow.setAttribute('aria-pressed','true')
+    el.style.setProperty('--tripInk',color(stops[0]))
+    pin.replaceChildren(createElement(cook[id]||record&&row.kind!=='land'?Sailboat:Footprints))
+    buildChapters()
+    panel.scrollTop=0
+    zoom=tripZoom(id)
+    setTime(Math.max(0,stops.indexOf(initial)))
+    if(tour.time===stops.length-1)transport()
+    else resumeTrip()
+  }
+  function buildChapters(){
+    chapters.replaceChildren(...stops.map((f,i)=>{
+      const row=document.createElement('button'),date=document.createElement('time')
+      date.textContent=formatDate(f.properties.date)
+      row.append(date,f.properties.name)
+      row.onclick=()=>seek(i)
+      return row
+    }))
+  }
+  function tripZoom(id){
+    if(!journeys[id]){
+      const extent=Math.max(...stops.map(f=>geoDistance(point(f),point(stops[0]))))
+      return clamp(1.2/Math.max(.02,extent),1.1,50)*(globe?1:1.55)
+    }
+    return cook[id]?(globe?1.15:2.1):journeys[id][5]*(globe ? .45 : 1)
+  }
+  function endTrip(){
+    request++
+    queue=[]
+    if(!tour)return
+    pauseTrip()
+    stopMusic()
+    tour=null
+    el.classList.remove('touring')
+    player.hidden=pin.hidden=true
+    get('tripStart').hidden=false
+    chapters.replaceChildren()
+    enabled.clear()
+    restore.enabled.forEach(id=>enabled.add(id))
+    update()
+    if(comparison)overview()
+    else if(restore.globe===globe){
+      ;({lon,lat,zoom,active}=restore)
+      describe()
+    }else overview()
+    panel.scrollTop=restore.scroll
+  }
+  get('tripStart').onclick=()=>{
+    const current=active?.properties.journey_id
+    if(comparison){
+      const rows=comparison.rows.filter(r=>!comparison.excluded.has(r.id))
+      return playArchive(rows,Math.max(0,rows.findIndex(r=>r.id===current)))
+    }
+    const id=tourNames[current]?current:Object.keys(tourNames).find(k=>enabled.has(k))||'resolution'
+    startTrip(id,active)
+  }
+  choice.onchange=()=>{
+    if(queue.length>1)playArchive(queue,choice.selectedIndex)
+    else if(tourNames[choice.value])startTrip(choice.value)
+  }
+  get('tripExit').onclick=endTrip
+  get('tripPrev').onclick=()=>seek(Math.ceil(tour.time)-1)
+  get('tripNext').onclick=()=>seek(Math.floor(tour.time)+1)
+  progress.oninput=()=>seek(+progress.value)
+  play.onclick=()=>animation?pauseTrip():resumeTrip()
+  follow.onclick=()=>{
+    follow.setAttribute('aria-pressed',follow.getAttribute('aria-pressed')!=='true')
+    centreTrip()
+  }
+  pin.onclick=()=>{
+    pauseTrip()
+    entry(active,true)
+    draw()
   }
   function changeProjection(isGlobe){
+    const changed=isGlobe!==globe
     globe=isGlobe
     get('mapTilt').hidden=globe
     host.classList.toggle("isGlobe",globe)
     get('world').setAttribute('aria-pressed',!globe)
     get('globe').setAttribute('aria-pressed',globe)
-    if(active){zoom=1;focus(active)}
+    if(tour){
+      if(changed)zoom=clamp(zoom*(globe ? .5 : 2),1,80)
+      centreTrip()
+    }else if(active){zoom=1;focus(active)}
     else overview(enabled.size===1?[...enabled][0]:null)
   }
   get('globe').onclick=()=>changeProjection(true)
   get('world').onclick=()=>changeProjection(false)
-  get('home').onclick=()=>overview()
+  get('home').onclick=()=>{
+    if(!tour)return overview()
+    zoom=tripZoom(tour.id)
+    follow.setAttribute('aria-pressed','true')
+    centreTrip()
+  }
   select.onchange=()=>select.value==='-1'?overview():focus(stops[+select.value])
   get('next').onclick=()=>focus(stops[stops.indexOf(active)+1])
   get('previous').onclick=()=>focus(stops[stops.indexOf(active)-1])
@@ -405,6 +805,7 @@ export function createAtlas(){
     zoom:magnify
   })
   function move(dx,dy){
+    if(tour)follow.setAttribute('aria-pressed','false')
     hideEntry()
     lon=(lon-dx*57.3/scale+540)%360-180
     const verticalScale=globe?scale:scale*Math.cos(Number(angle.value)*Math.PI/180)
@@ -451,10 +852,10 @@ export function createAtlas(){
     drag=null
   }
   get('leave').onclick=()=>el.close()
-  el.onclose=()=>{hideEntry();if(location.hash.startsWith('#forster')&&!window.webkit?.messageHandlers?.mapHistory)history.replaceState(null,'',location.pathname+location.search)}
+  el.onclose=()=>{document.querySelector('#expeditions[open]')?.close();endTrip();hideEntry();if(location.hash.startsWith('#forster')&&!window.webkit?.messageHandlers?.mapHistory)history.replaceState(null,'',location.pathname+location.search)}
   async function load(url){
     const res=await fetch(url)
-    if(!res.ok)throw Error('Reisekarte konnte nicht geladen werden.')
+    if(!res.ok)throw Error(tr('Reisekarte konnte nicht geladen werden.'))
     return res.json()
   }
   async function prepare(){
@@ -466,11 +867,42 @@ export function createAtlas(){
     const [land,features,renderSurface]=await Promise.all([load('./land.json'),load('./forster.geojson'),surface])
     earth=land
     data=features
+    original=data.features.map(f=>f.properties)
+    localizeData()
     paint=renderSurface
+    chartChoice.disabled=!paint
+    chartChoice.options[1].disabled=!paint||paint.maxSize<8192
     sheet()
     update()
-    changeProjection(location.hash==='#forster-globe')
+    changeProjection(location.hash!=='#forster-map')
   }
+  function localizeData(){
+    data.features.forEach((f,i)=>{
+      const p=original[i]
+      f.properties=language==='de'?p:{...p,name:tr(p.name),...english[p.id],
+        reference:p.reference.replace('Kap.','ch.').replace('1. Reise','First voyage').replace('3. Reise','Third voyage')}
+    })
+  }
+  onLanguage(()=>{
+    el.lang=language
+    translateStatic()
+    journeyRows()
+    journeyChoices()
+    if(!data)return
+    const saved=stops.indexOf(preview),locked=pinned
+    localizeData()
+    update()
+    if(tour){
+      if(tour.record)showArchiveRoute()
+      queueLabel()
+      choice.value=tour.id
+      buildChapters()
+      active=null
+      setTime(tour.time)
+      transport()
+    }
+    if(locked&&stops[saved])entry(stops[saved],true)
+  })
   let loading
   return {
     get visible(){return el.open},
@@ -494,6 +926,7 @@ export function createAtlas(){
           el.removeAttribute('aria-busy')
         }
       }
+      if(!globe&&location.hash!=='#forster-map')changeProjection(true)
       draw()
     }
   }

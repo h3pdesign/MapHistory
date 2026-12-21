@@ -1,0 +1,152 @@
+import {createElement,Play,X,Search,Download} from 'lucide'
+import {language,onLanguage} from './i18n.js'
+import {download} from './export.js'
+
+const text=(en,de)=>language==='de'?de:en
+export const dates=years=>language==='de'?years.replace('BCE','v. Chr.').replace('c. ','ca. '):years
+const periods=[
+  [-Infinity,'All periods','Alle Epochen'],[-10000,'Antiquity · before 500','Antike · vor 500'],
+  [500,'500–1491','500–1491'],[1492,'1492–1599','1492–1599'],[1600,'1600–1699','1600–1699'],
+  [1700,'1700–1799','1700–1799'],[1800,'1800–1899','1800–1899'],[1900,'Since 1900','Ab 1900']
+]
+export async function searchRoutes(rows,query,min,max,cancelled=()=>false,area=-1,mode=""){
+  const words=query.toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').replaceAll('ß','ss').trim().split(/\s+/)
+  const result=[]
+  let start=performance.now()
+  for(let i=0;i<rows.length;i++){
+    const row=rows[i]
+    if((area<0||row.areas.includes(area))&&(!mode||row.kind===mode)&&row.year>=min&&row.year<max&&words.every(w=>row.terms.includes(w)))result.push(row)
+    if(i%128===0&&performance.now()-start>4){
+      await new Promise(resolve=>setTimeout(resolve,0))
+      if(cancelled())return []
+      start=performance.now()
+    }
+  }
+  return result
+}
+async function load(file){
+  const response=await fetch('./expeditions/'+file)
+  if(!response.ok)throw Error(file)
+  return response
+}
+
+export function catalogue(openRoute,showRoutes){
+  const dialog=document.createElement('dialog')
+  dialog.id='expeditions'
+  const icon=i=>createElement(i).outerHTML
+  dialog.innerHTML=`
+    <div class="archiveTop"><h2></h2><button class="archiveClose">${icon(X)}</button></div>
+    <div class="archiveFilters"><label>${icon(Search)}<input type="search"></label><select id="periodFilter"></select><select id="areaFilter"></select><select id="modeFilter"></select></div>
+    <div class="archiveTools"><span role="status"></span><button class="archiveMap"></button><button class="archivePlay">${icon(Play)}<span></span></button></div>
+    <div class="archiveResults"></div>
+    <div class="archiveFoot"><button class="archiveDB">${icon(Download)} SQLite</button><small></small></div>`
+  document.body.append(dialog)
+  const q=s=>dialog.querySelector(s)
+  const input=q('input'),period=q('select'),list=q('.archiveResults'),status=q('[role=status]'),play=q('.archivePlay')
+  const area=q('#areaFilter'),mode=q('#modeFilter'),map=q('.archiveMap')
+  let regions=[]
+  function filters(){
+    const a=area.value||'-1',m=mode.value
+    area.replaceChildren(new Option(text('All regions','Alle Regionen'),'-1'),...regions.map(([en,de],i)=>new Option(text(en,de),i)))
+    area.value=a
+    area.setAttribute('aria-label',text('Region of stop','Region der Station'))
+    mode.replaceChildren(...[['','All types','Alle Arten'],['sea','Sea','Seefahrt'],['river','River','Fluss'],['land','Land','Landweg'],['polar','Polar','Polarreise']].map(([key,en,de])=>new Option(text(en,de),key)))
+    mode.value=m
+    mode.setAttribute('aria-label',text('Journey type','Reiseart'))
+    map.textContent=text('Show on map','Auf Karte zeigen')
+  }
+  let rows,matches=[],revision=0,offset=0
+  function page(){
+    q('.moreRoutes')?.remove()
+    const fragment=document.createDocumentFragment()
+    for(const row of matches.slice(offset,offset+24)){
+      const button=document.createElement('button')
+      button.className='archiveRow'
+      button.innerHTML='<time></time><span><strong></strong><small></small></span>'+icon(Play)
+      button.querySelector('time').textContent=dates(row.years)
+      button.querySelector('strong').textContent=row.people
+      button.querySelector('small').textContent=row[language]+' · '+row.count+text(' stops',' Stationen')
+      button.onclick=()=>{dialog.close();openRoute([row])}
+      fragment.append(button)
+    }
+    offset+=24
+    if(offset<matches.length){
+      const more=document.createElement('button')
+      more.className='moreRoutes'
+      more.textContent=text('More expeditions','Weitere Expeditionen')
+      more.onclick=page
+      fragment.append(more)
+    }
+    list.append(fragment)
+  }
+  async function search(){
+    if(!rows)return
+    const token=++revision,i=period.selectedIndex
+    map.disabled=play.disabled=true
+    const result=await searchRoutes(rows,input.value,periods[i][0],i?periods[i+1]?.[0]??Infinity:Infinity,()=>revision!==token,+area.value,mode.value)
+    if(token!==revision)return
+    matches=result
+    status.textContent=matches.length+' / '+rows.length+text(' journeys',' Reisen')
+    list.replaceChildren()
+    list.scrollTop=offset=0
+    map.disabled=play.disabled=!matches.length
+    if(matches.length)page()
+    else list.textContent=text('No matching journeys. Try another name or period.','Keine passenden Reisen. Anderen Namen oder Zeitraum versuchen.')
+  }
+  onLanguage(()=>{
+    filters()
+    dialog.lang=language
+    q('h2').textContent=text('Expeditions','Expeditionen')
+    dialog.setAttribute('aria-label',q('h2').textContent)
+    q('.archiveClose').setAttribute('aria-label',text('Close','Schließen'))
+    input.placeholder=text('Person, ship, place or year','Person, Schiff, Ort oder Jahr')
+    input.setAttribute('aria-label',input.placeholder)
+    const previous=period.value||'0'
+    period.replaceChildren(...periods.map(([,en,de],i)=>new Option(text(en,de),i)))
+    period.value=previous
+    period.setAttribute('aria-label',text('Period of departure','Epoche des Aufbruchs'))
+    q('.archivePlay span').textContent=text('Play selection','Auswahl abspielen')
+    q('.archiveFoot small').textContent=text('By departure year. Regions match stops in approximate areas. Routes are schematic.','Nach Startjahr. Regionen filtern nach Stationen in ungefähren Gebieten. Schematische Routen.')
+    if(dialog.open)search()
+  })
+  input.oninput=period.onchange=area.onchange=mode.onchange=search
+  map.onclick=()=>{dialog.close();showRoutes(matches,regions[+area.value])}
+  play.onclick=()=>{dialog.close();openRoute(matches)}
+  q('.archiveClose').onclick=()=>dialog.close()
+  q('.archiveDB').onclick=async()=>{
+    try{download(await (await load('expeditions.sqlite')).blob(),'MapHistory-expeditions.sqlite','application/vnd.sqlite3')}
+    catch{status.textContent=text('Download failed','Download fehlgeschlagen')}
+  }
+  return async()=>{
+    dialog.showModal()
+    input.focus()
+    if(!rows){
+      map.disabled=play.disabled=true
+      status.textContent=text('Loading…','Laden …')
+      try{
+        const manifest=await (await load('manifest.json')).json()
+        const pages=manifest.pages
+        regions=manifest.regions
+        filters()
+        const index=[]
+        for(let i=0;i<pages;i++)index.push(...await (await load('index-'+i+'.json')).json())
+        rows=index
+      }catch{status.textContent=text('Archive unavailable','Archiv nicht verfügbar');return}
+    }
+    search()
+  }
+}
+
+export async function loadExpedition(row,batches=new Map()){
+  if(!batches.has(row.page))batches.set(row.page,load('routes-'+row.page+'.json').then(r=>r.json()))
+  return (await batches.get(row.page))[row.id]
+}
+export function localRoute(row,record){
+  const properties={journey_id:row.id,accuracy:'schematic',source:record.source,reference:record.credit}
+  const points=record.stops.map(([lon,lat,date,en,de,enNote,deNote],i)=>({
+    type:'Feature',geometry:{type:'Point',coordinates:[lon,lat]},
+    properties:{...properties,id:row.id+'-'+(i+1),sequence:i+1,name:text(en,de),date,description:text(enNote,deNote)}
+  }))
+  const line={type:'Feature',geometry:{type:'MultiLineString',coordinates:record.path},properties:{...properties,name:row[language]}}
+  return {points,line}
+}

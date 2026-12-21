@@ -31,7 +31,7 @@ export async function createSurface(host){
   const scene=new T.Scene()
   const camera=new T.OrthographicCamera(-1,1,1,-1,.1,6)
   camera.position.z=3
-  const uniforms={heights:{value:heights},gain:{value:0},scale:{value:1},relief:{value:relief},chart:{value:chart},blend:{value:0},offset:{value:0},roundEarth:{value:false}}
+  const uniforms={meridian:{value:150},heights:{value:heights},gain:{value:0},scale:{value:1},relief:{value:relief},chart:{value:chart},blend:{value:0},offset:{value:0},roundEarth:{value:false}}
   const material=new T.ShaderMaterial({
     uniforms,
     vertexShader:`
@@ -54,7 +54,7 @@ export async function createSurface(host){
     fragmentShader:`
       uniform sampler2D relief,chart,heights;
       uniform float gain;
-      uniform float blend,offset;
+      uniform float blend,offset,meridian;
       uniform bool roundEarth;
       varying vec2 coord;
       varying vec3 normalView;
@@ -66,7 +66,7 @@ export async function createSurface(host){
         float depth=clamp((base.g-.43)*3.1,0.,1.);
         base=mix(base,mix(vec3(.045,.20,.25),vec3(.26,.64,.65),depth),ocean);
         // Roberts runs from 30° W eastward to 330° E, between 72° S and 72° N.
-        vec2 sheet=vec2(uv.x-150./360.,(uv.y-.1)/.8);
+        vec2 sheet=vec2(uv.x-meridian/360.,(uv.y-.1)/.8);
         vec3 ink=texture2D(chart,sheet).rgb;
         float margin=min(sheet.y,1.-sheet.y);
         float amount=blend*smoothstep(0.,.045,margin);
@@ -98,7 +98,20 @@ export async function createSurface(host){
   const mesh=new T.Mesh(sphere,material)
   scene.add(mesh)
   let width,height,ratio
-  return function paint({w,h,dpr,globe,lon,lat,projection,blend,gain,tilt}){
+  let change=0
+  async function setChart(name){
+    const revision=++change
+    const next=name==='roberts1784'?chart:await load(name+'.webp')
+    if(change!==revision){
+      if(next!==chart)next.dispose()
+      return
+    }
+    const previous=uniforms.chart.value
+    uniforms.chart.value=next
+    uniforms.meridian.value=name==='sharpe1847'?0:150
+    if(previous!==chart)previous.dispose()
+  }
+  function paint({w,h,dpr,globe,lon,lat,projection,blend,gain,tilt}){
     if(w!==width||h!==height||dpr!==ratio){
       width=w;height=h;ratio=dpr
       renderer.setPixelRatio(dpr)
@@ -118,4 +131,5 @@ export async function createSurface(host){
     uniforms.blend.value=blend
     renderer.render(scene,camera)
   }
+  return Object.assign(paint,{setChart,maxSize:renderer.capabilities.maxTextureSize})
 }

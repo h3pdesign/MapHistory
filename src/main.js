@@ -1,3 +1,4 @@
+import {language,t,onLanguage,languageButton,translateTemplate,setLanguage} from './i18n.js'
 import './style.css'
 import { archaeology } from './sites.js'
 import {Landmark, ChevronRight, Database, createElement, Layers, Map, MapPin, MapPinned, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, Eye, EyeOff, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X, Trash2, Settings2, FileImage, Globe, Check, LocateFixed} from 'lucide'
@@ -8,6 +9,10 @@ import { save, demCredit } from './export.js'
 const icons={Landmark,ChevronRight,Globe,Layers, Map, MapPin, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X}
 const $=id=>document.getElementById(id)
 const dialog=document.querySelector('dialog')
+document.documentElement.lang=language
+const renderLabels=translateTemplate(document.body)
+languageButton(document.querySelector('header'))
+window.setMapLanguage=setLanguage
 const mobile=matchMedia('(max-width:760px)')
 const panel=show=>document.querySelector('main').classList.toggle('collapsed',!show)
 panel(!mobile.matches)
@@ -23,7 +28,7 @@ dialog.onclick=e=>{ if(e.target===dialog) {
 let timer
 function notice(text,timeout=4000) {
   clearTimeout(timer)
-  $('message').textContent=text
+  $('message').textContent=t(text)
   $('message').hidden=!text
   if(timeout) timer=setTimeout(()=>notice('',0),timeout)
 }
@@ -36,17 +41,18 @@ async function run(action) {
   finally { busy=false }
 }
 function modal(title,html='') {
-  $('dialogTitle').textContent=title
+  $('dialogTitle').textContent=t(title)
   $('contents').innerHTML=html
+  translateTemplate($('contents'))
   if(!dialog.open) dialog.showModal()
 }
 function choice(icon,title,detail,action) {
   const b=document.createElement('button')
   b.className='choice'
   const text=document.createElement('span')
-  text.textContent=title
+  text.textContent=t(title)
   const sub=document.createElement('small')
-  sub.textContent=detail
+  sub.textContent=t(detail)
   text.append(sub)
   b.append(createElement(icon),text)
   b.onclick=()=>{dialog.close(); run(action)}
@@ -55,8 +61,8 @@ function choice(icon,title,detail,action) {
 function button(icon,title,action){
   const b=document.createElement('button')
   b.className='icon'
-  b.title=title
-  b.setAttribute('aria-label',title)
+  b.title=t(title)
+  b.setAttribute('aria-label',t(title))
   b.append(createElement(icon))
   b.onclick=action
   return b
@@ -72,7 +78,7 @@ function form(title,fields,submit,label='Apply') {
 }
 function editPin(p) {
   form('Map pin','<label>Name<input name="name" type="text" required maxlength="45"></label>',data=>{
-    p.name=p.el.textContent=data.get('name').trim()||'Pin'
+    p.name=p.el.textContent=data.get('name').trim()||t('Pin')
   })
   dialog.querySelector('input').value=p.name
   choice(Trash2,'Delete pin','Remove this point from exports',()=>{
@@ -97,7 +103,7 @@ async function openAtlas(){
   }catch(e){notice(e.message,7000)}
 }
 $('forster').onclick=openAtlas
-if(['#forster','#forster-globe'].includes(location.hash))openAtlas()
+if(['#forster','#forster-globe','#forster-map'].includes(location.hash))openAtlas()
 let view
 try { view=viewer(editPin,cluster=>sites.browse(cluster)) }
 catch(e) { notice('Enable WebGL 2 and hardware acceleration to view terrain.',0); throw e }
@@ -151,7 +157,7 @@ function update() {
   settings.contours=$('contours').checked
   settings.gain=+$('gain').value
   settings.opacity=visible && map ? +$('opacity').value/100 : 0
-  $('factor').textContent=settings.gain.toFixed(1)+'×'
+  $('factor').textContent=settings.gain.toLocaleString(language,{minimumFractionDigits:1})+'×'
   $('alpha').textContent=Math.round(settings.opacity*100)+'%'
   for (const id of ['opacity','gain','blend']) {
     const input=$(id)
@@ -169,25 +175,39 @@ for(const id of ['opacity','gain','blend','shade','contours']) $(id).oninput=()=
 $('eye').onclick=()=>{visible=!visible;update()}
 async function load(url) {
   const response=await fetch(url)
-  if(!response.ok) throw Error('Could not load '+url)
+  if(!response.ok) throw Error(t('Could not load')+' '+url)
   return response
 }
 async function imageLayer(meta,blob,bounds,region) {
   const img=await createImageBitmap(blob)
   const canvas=document.createElement('canvas')
+  const {width,depth}=dimensions(region)
   const scale=Math.min(1,(meta.modern?4096:3072)/Math.max(img.width,img.height))
   canvas.width=Math.max(1,Math.round(img.width*scale))
   canvas.height=Math.max(1,Math.round(img.height*scale))
+  if(meta.file){
+    // Use square ground pixels so rotated and partial scans retain their proportions in detail view.
+    const density=Math.min(4096/Math.max(width,depth),Math.max(img.width/width,img.height/depth))
+    canvas.width=Math.max(1,Math.round(width*density))
+    canvas.height=Math.max(1,Math.round(depth*density))
+  }
   const [w,s,e,n]=region
   const [a,b,c,f]=bounds
   const x=canvas.width/(e-w),y=canvas.height/(n-s)
   const context=canvas.getContext('2d')
   context.translate(((a+c)/2-w)*x,(n-(b+f)/2)*y)
   // Rotate in local ground metres, accounting for unequal pixel spacing.
-  const {width,depth}=dimensions(region)
+  context.imageSmoothingQuality='high'
   context.scale(canvas.width/width,canvas.height/depth)
   context.rotate((meta.rotation||0)*Math.PI/180)
-  const sw=(c-a)*width/(e-w),sh=(f-b)*depth/(n-s)
+  let sw=(c-a)*width/(e-w),sh=(f-b)*depth/(n-s)
+  if(meta.fit){
+    const radians=meta.rotation*Math.PI/180
+    const cos=Math.abs(Math.cos(radians)),sin=Math.abs(Math.sin(radians))
+    const ratio=Math.min(sw/(cos*img.width+sin*img.height),sh/(sin*img.width+cos*img.height))
+    sw=img.width*ratio
+    sh=img.height*ratio
+  }
   context.drawImage(img,-sw/2,-sh/2,sw,sh)
   img.close()
   return {...meta,canvas}
@@ -196,15 +216,27 @@ const sheetURL=meta=>'./'+meta.id+(meta.partial||meta.webp?'.webp':'.jpg')
 async function presetMap(meta,bounds) {
   return imageLayer(meta,await (await load(sheetURL(meta))).blob(),bounds,bounds)
 }
+function thumbnail(canvas){
+  const small=document.createElement('canvas')
+  const scale=Math.min(1,640/Math.max(canvas.width,canvas.height))
+  small.width=Math.max(1,Math.round(canvas.width*scale))
+  small.height=Math.max(1,Math.round(canvas.height*scale))
+  small.getContext('2d').drawImage(canvas,0,0,small.width,small.height)
+  return small.toDataURL('image/png')
+}
+function mapLabels(){
+  $('title').textContent=map?.file?map.name:t(map?.name||'Import historic map')
+  $('year').textContent=t(map?.year||'')
+  $('mapCount').textContent=d.maps.length>1?d.maps.length+' '+t('maps'):''
+}
 function showMap(layer) {
   map=layer
   visible=true
   view.setImage(map?.canvas)
-  $('title').textContent=map?.name||'Import historic map'
-  $('year').textContent=map?.year||''
+  mapLabels()
+  $('preview').classList.toggle('imported',!!map?.file)
   $('preview').hidden=!map
-  $('preview').src=map ? (map.id?sheetURL(map):map.canvas.toDataURL('image/jpeg',.65)) : './mark.svg'
-  $('mapCount').textContent=d.maps.length>1?d.maps.length+' maps':''
+  $('preview').src=map ? (map.id?sheetURL(map):thumbnail(map.canvas)) : './mark.svg'
   $('inspect').disabled=!map
   $('opacity').disabled=$('eye').disabled=!map
   if (+$('opacity').value===0) $('opacity').value=75
@@ -218,16 +250,27 @@ function showRegion(data,layer) {
   sites.region(data)
   $('modern').checked=false
   $('modern').disabled=false
-  native?.postMessage(d.name)
-  document.querySelector('#region span').textContent=d.name
+  regionLabels()
   $('demName').textContent=d.coastal?'Copernicus DEM · 30 m':d.nx+' × '+d.ny+' · GeoTIFF'
-  $('contours').title=d.interval+' m interval'
+
   refreshModels()
   showMap(layer)
   notice('',0)
 }
+function regionLabels(){
+  const name=d.id?t(d.name):d.name
+  native?.postMessage(name)
+  document.querySelector('#region span').textContent=name
+  $('contours').title=d.interval+' '+t('m interval')
+}
+onLanguage(()=>{
+  renderLabels()
+  document.title=t('MapHistory · 3D terrain viewer')
+  native?.postMessage({language})
+  if(d){regionLabels();mapLabels();refreshModels();update()}
+})
 async function preset(r) {
-  notice('Loading '+r.name+'…',0)
+  notice(t('Loading')+' '+t(r.name)+'…',0)
   const data=await readDEM(await (await load('./'+r.id+'.tif')).arrayBuffer())
   showRegion({...r,...data,coastal:true},await presetMap(r.maps[0],data.bounds))
 }
@@ -271,8 +314,8 @@ function changeRegion(action) {
 }
 $('region').onclick=()=>{
   modal('Region')
-  regions.forEach(r=>choice(r.id===d?.id?Check:Mountain,r.name,(r.id==='rugen'?'Germany':'Denmark')+' · '+r.maps.map(m=>m.year).join(', '),()=>r.id===d?.id?view.reset():changeRegion(()=>preset(r))))
-  choice(Globe,'Georg Forster & James Cook','Weltkarte und Globus · 1765–1794',openAtlas)
+  regions.forEach(r=>choice(r.id===d?.id?Check:Mountain,r.name,t(r.id==='rugen'?'Germany':'Denmark')+' · '+r.maps.map(m=>t(m.year)).join(', '),()=>r.id===d?.id?view.reset():changeRegion(()=>preset(r))))
+  choice(Globe,'Discovering the World','Globe and world map · Expeditions',openAtlas)
   choice(Landmark,'Waterloo · 1815','Belgium · Animated battle map',openBattle)
   choice(Plus,'Import region','Open a local elevation GeoTIFF',()=>file('dem'))
 }
@@ -284,7 +327,7 @@ $('inspect').onclick=()=>run(inspect)
 $('mapSelect').onclick=()=>{
   if(!d)return
   modal('Historic map')
-  for(const m of d.maps) choice((m.id?m.id===map?.id:m===map)?Check:Map,m.name,(m.year||'Imported overlay')+(m.partial?' · Partial coverage':'')+(m.id==='city1670'?' · Approximate illustration':''),async()=>showMap(m.id?await presetMap(m,d.bounds):m))
+  for(const m of d.maps) choice((m.id?m.id===map?.id:m===map)?Check:Map,m.name,t(m.year||'Imported overlay')+(m.partial?' · '+t('Partial coverage'):'')+(m.id==='city1670'?' · '+t('Approximate illustration'):''),async()=>showMap(m.id?await presetMap(m,d.bounds):m))
   if(map)choice(Maximize,'Inspect current map','Scroll or pinch to zoom · Double-click for detail',inspect)
   if(d.id==='aarhus')choice(Globe,'Find regional sheets','Danish survey maps · External archives',()=>modal('Regional surveys of Aarhus',`
     <p><a href="https://historiskekort.dataforsyningen.dk/kort?geometri=POINT(10.179%2056.1515)" target="_blank" rel="noopener">Search Historiske Kort around Aarhus ↗</a></p>
@@ -297,15 +340,21 @@ $('mapSelect').onclick=()=>{
 function align(file,previous) {
   const edges=previous?.bounds||d.bounds
   const fields=['West','South','East','North'].map((l,i)=>'<label>'+l+'<input type="number" step="any" name="'+i+'" required value="'+edges[i]+'"></label>').join('')
-  form('Align historic map','<p>Enter WGS 84 edges in decimal degrees or keep the region bounds. Rotation turns the fitted image clockwise around its centre.</p>'+fields+'<label>Rotation (°)<input type="number" step="any" name="rotation" value="'+(previous?.rotation||0)+'"></label>',async data=>{
+  form('Align historic map','<p>Fit the scan inside the region without stretching. For a georeferenced sheet, turn this off and enter its WGS 84 edges in decimal degrees.</p><label>Keep image proportions<input name="fit" type="checkbox" '+(previous&&!previous.fit?'':'checked')+'></label>'+fields+'<label>Rotation (°)<input type="number" step="any" name="rotation" value="'+(previous?.rotation||0)+'"></label>',async data=>{
     const b=[0,1,2,3].map(i=>+data.get(i))
     dimensions(b)
     if(b[2]<=d.bounds[0]||b[0]>=d.bounds[2]||b[3]<=d.bounds[1]||b[1]>=d.bounds[3]) throw Error('This image is outside the terrain.')
-    const m=await imageLayer({name:file.name,file,bounds:b,rotation:+data.get('rotation')},file,b,d.bounds)
+    const m=await imageLayer({name:file.name,file,fit:data.has('fit'),bounds:b,rotation:+data.get('rotation')},file,b,d.bounds)
     if(previous) d.maps.splice(d.maps.indexOf(previous),1,m)
     else d.maps.push(m)
+    $('modern').checked=false
+    $('opacity').value=100
     showMap(m)
   },'Apply overlay')
+  const fit=dialog.querySelector('[name=fit]')
+  for(const input of dialog.querySelectorAll('input[type=number]:not([name=rotation])')){
+    input.oninput=()=>{fit.checked=false}
+  }
 }
 function file(kind) {
   const input=$('file')
@@ -372,14 +421,14 @@ $('export').onclick=()=>{
   modal('Export','<p>Export the working grid or geographic features. Camera settings, visual exaggeration and 3D objects are excluded.</p>')
   const option=(icon,title,description,kind)=>choice(icon,title,description,()=>save(kind,d,map,view))
   choice(Database,'Archaeology · GeoPackage','All regions · sites, finds and events',sites.database)
-  option(Mountain,'Elevation GeoTIFF',d.nx+' × '+d.ny+' · metres · WGS 84','dem')
+  option(Mountain,'Elevation GeoTIFF',d.nx+' × '+d.ny+' · '+t('metres')+' · WGS 84','dem')
   if(map) option(FileImage,'Historic map GeoTIFF','Aligned RGB image for GIS · white outside map','raster')
   option(MapPinned,'GeoJSON','Region boundary, pins and completed measurement','geojson')
   option(MapPin,'Google My Maps · KML','Import the boundary, pins and measurement into My Maps','kml')
   if(map) option(Globe,'Google Earth · KMZ','Historic image draped on Google Earth terrain','kmz')
 }
 $('sources').onclick=$('demInfo').onclick=()=>{
-  modal('Data sources',`<p><b>Current terrain</b><br>${d?d.nx+' × '+d.ny+' cells · '+d.min.toFixed(1)+' to '+d.max.toFixed(1)+' m<br>'+d.interval+' m contour interval · WGS 84':'Loading'}</p>
+  modal('Data sources',`<p><b>Current terrain</b><br>${d?d.nx+' × '+d.ny+ ' '+t('cells')+' · '+d.min.toFixed(1)+ ' '+t('to')+' '+d.max.toFixed(1)+' m<br>'+d.interval+' '+t('m contour interval')+' · WGS 84':'Loading'}</p>
   <p><b>Bundled elevation</b><br><a href="https://registry.opendata.aws/copernicus-dem/" target="_blank">Copernicus GLO-30</a> is a modern surface model, including vegetation and buildings. Display relief is smoothed and sea-level areas are tinted blue. Elevation data ${demCredit}</p>
   <p><b>Archaeology</b><br><a href="https://kulturarv.slks.dk/data" target="_blank">Fund og Fortidsminder</a> · SLKS, CC0. Rügen uses public <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a> (ODbL) and Wikidata (CC0). Snapshot 20 December 2026. Locations may be approximate or grouped. Records do not grant access to land.</p>
   <p><b>Modern map</b><br>Bundled regions use <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a>, © OpenMapTiles and © OpenStreetMap contributors. Imported terrain uses © OpenStreetMap contributors, © Natural Earth Data, © GEBCO Bathymetric Compilation Group 2019, © <a href="https://terrestris.de/produkte/free-osm-wms/" target="_blank">terrestris</a>. Bundled images are snapshots.</p>

@@ -1,3 +1,4 @@
+import {language,t,onLanguage} from './i18n.js'
 import * as T from 'three'
 import {trackpad} from './trackpad.js'
 import {drawSymbol} from './symbols.js'
@@ -57,7 +58,7 @@ export function viewer(editPin,openSites) {
   const host=$('view')
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true})
   const canvas=renderer.domElement
-  canvas.setAttribute('aria-label','Interactive terrain')
+  onLanguage(()=>canvas.setAttribute('aria-label',t('Interactive terrain')))
   host.prepend(canvas)
   const scene=new T.Scene()
   const camera=new T.OrthographicCamera(-1,1,1,-1,.1,100000)
@@ -149,11 +150,12 @@ export function viewer(editPin,openSites) {
     canvas.classList.toggle('placing',['measure','pin','place'].includes(name))
     hint()
   }
+  onLanguage(hint)
   function hint(){
     const message={pin:'Click the terrain to drop a pin',place:'Click the terrain to place the model',
-      measure:measure.length===2?metres(distance(...measure.map(p=>p.coord)))+' · Click to start again':
+      measure:measure.length===2?metres(distance(...measure.map(p=>p.coord)))+' · '+t('Click to start again'):
         measure.length?'Choose the end point':'Choose the start point'}[settings.tool]
-    $('hint').textContent=message||''
+    $('hint').textContent=t(message||'')
     $('hint').hidden=!message
   }
   document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>tool(b.dataset.tool))
@@ -304,7 +306,7 @@ export function viewer(editPin,openSites) {
     }
     const p=pick(e)
     if (!p) return
-    if (settings.tool==='pin') marker(p,'Pin '+(pins.length+1),pins)
+    if (settings.tool==='pin') marker(p,t('Pin')+' '+(pins.length+1),pins)
     if (settings.tool==='measure') {
       if (measure.length===2) clearMeasure()
       marker(p,measure.length?'B':'A',measure)
@@ -334,7 +336,7 @@ export function viewer(editPin,openSites) {
     $('scale').innerHTML='<span>'+metres(length)+'</span>'
     const point=(hover && pick(hover)) || readAt(.5,.5)
     const [lon,lat]=point.coord
-    $('coords').textContent=Math.abs(lat).toFixed(4)+'° '+(lat<0?'S':'N')+'   '+Math.abs(lon).toFixed(4)+'° '+(lon<0?'W':'E')
+    $('coords').textContent=Math.abs(lat).toFixed(4)+'° '+(lat<0?'S':'N')+'   '+Math.abs(lon).toFixed(4)+'° '+(lon<0?'W':language==='de'?'O':'E')
     $('alt').textContent=Number.isFinite(point.z)?Math.round(point.z)+' m':'—'
     line.style.display=measure.length===2?'block':'none'
     for (const p of [...pins,...measure]) {

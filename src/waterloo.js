@@ -1,3 +1,5 @@
+import {language,t as tr,onLanguage,languageButton,translateTemplate} from './i18n.js'
+import {periodMusic} from './periodMusic.js'
 import {createElement,ArrowLeft,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Music,Hand,X,Plus,Minus,Scan} from 'lucide'
 import {mapDetail} from './mapDetail.js'
 import {demCredit} from './export.js'
@@ -85,15 +87,15 @@ const records={
   'Pirch’s II Corps':['P-II','Gen Pirch I',33000,[37,195,97]],
   'Zieten’s I Corps':['P-I','Gen Zieten',32500,317]
 }
-const number=n=>n==null?'—':n.toLocaleString('en-US')
+const number=n=>n==null?'—':n.toLocaleString(language)
 function report([army,,name]){
   const [code,leader,strength,losses,scope]=records[name]
   const split=Array.isArray(losses)
   const total=split?losses.reduce((a,b)=>a+b):losses
   const period=army===2?'18 June':'Campaign'
-  const detail=split?'<br>'+losses.map((n,i)=>number(n)+' '+['killed','wounded','missing'][i]).join(' · '):''
-  const figures=(scope?scope+' · ':'')+(strength?number(strength)+' campaign troops':'Strength unavailable')
-  const lossText=total?period+' casualties '+number(total)+detail:'Casualties unavailable'
+  const detail=split?'<br>'+losses.map((n,i)=>number(n)+' '+tr(['killed','wounded','missing'][i])).join(' · '):''
+  const figures=(scope?tr(scope)+' · ':'')+(strength?number(strength)+' '+tr('campaign troops'):tr('Strength unavailable'))
+  const lossText=total?tr(period)+' '+tr('casualties')+' '+number(total)+detail:tr('Casualties unavailable')
   return {code,leader,strength:number(strength),loss:number(total),figures,lossText}
 }
 // Keep the troop type legible beside the unit code when infantry forms square.
@@ -221,32 +223,7 @@ export function createBattle(){
     </div>`
   document.body.append(el)
   const get=s=>el.querySelector(s)
-  const music=get('#battleMusic'),song=new Audio()
-  song.loop=true
-  song.volume=.32
-  song.onpause=()=>{
-    music.title='The British Grenadiers · US Army Strings'
-    music.setAttribute('aria-pressed','false')
-  }
-  music.onclick=async()=>{
-    if(!song.paused){song.pause();return}
-    music.disabled=true
-    try{
-      // Blob playback also supports the Mac app's local URL scheme without range requests.
-      if(!song.src){
-        const response=await fetch('./grenadiers.mp3')
-        if(!response.ok)throw Error('Music unavailable')
-        song.src=URL.createObjectURL(await response.blob())
-      }
-      if(!el.open)return
-      await song.play()
-      music.title='Pause music · The British Grenadiers'
-      music.setAttribute('aria-pressed','true')
-    }catch{
-      music.title='Music unavailable · try again'
-      music.setAttribute('aria-pressed','false')
-    }finally{music.disabled=false}
-  }
+  const stopMusic=periodMusic(get('#battleMusic'),()=>el.open)
   const field=get('.field'),scene=document.createElement('div')
   scene.innerHTML=`<img alt="Plan of the battle field of Waterloo, 1908" src="./waterloo.jpg" draggable="false">
     <svg viewBox="0 0 1200 702" preserveAspectRatio="none" class="formations">
@@ -272,7 +249,7 @@ export function createBattle(){
       const morning=t<0
       g.style.display=morning||t>13?'':'none'
       if(g.style.display)return
-      const caption=morning?(i?'Wavre approach':'Genappe road'):(i?'Prussian pursuit':'French retreat')
+      const caption=tr(morning?(i?'Wavre approach':'Genappe road'):(i?'Prussian pursuit':'French retreat'))
       if(g.lastElementChild.textContent!==caption)g.lastElementChild.textContent=caption
       const x=morning?(i?1080-(t+2)*45:562):(i?640:524)
       const y=morning?(i?350:600-(t+2)*45):440+(t-13)*79-i*47
@@ -307,18 +284,19 @@ export function createBattle(){
   const list=[...el.querySelectorAll('[data-phase]')]
   const play=get('#playBattle'),range=get('.transport input'),speed=get('.transport select'),end=phases.length-1
   let t=start,phase=-1,frame=0,last,selected=-1
-  const reports=units.map(report),picker=get('#unitMode')
+  let reports=units.map(report)
+  const picker=get('#unitMode')
   function markers(){
     const mode=picker.value
-    get('.markerNote').innerHTML={
-      Activity:'➤ Moving · <i></i> Engaging · <i></i> Firing',
+    get('.markerNote').innerHTML=tr({
+      Activity:'➤ '+tr('Moving')+' · <i></i> '+tr('Engaging')+' · <i></i> '+tr('Firing'),
       Commanders:'Initial command or assault leader',
       Troops:'Campaign strength · parent units overlap · — unavailable',
       Casualties:'Final losses · campaign totals except Prussia (18 June) · — unavailable'
-    }[mode]
-    get('.keyHint').textContent=mode==='Activity'?'Click a code for the full unit report.':get('.markerNote').textContent
+    }[mode])
+    get('.keyHint').textContent=mode==='Activity'?tr('Click a code for the full unit report.'):get('.markerNote').textContent
     layer.classList.toggle('hasTags',mode!=='Activity')
-    if(layer.style.display)original(false)
+
     nodes.forEach((node,i)=>{
       const {leader,strength,loss}=reports[i]
       const text=mode==='Commanders'?leader.split(' · ')[0].split(' (')[0].replace(/^(Gen |Lt Col |Prince (of )?|Major |Marshal )/,''):mode==='Troops'?strength:loss
@@ -329,7 +307,7 @@ export function createBattle(){
       tag.lastElementChild.textContent=text
     })
   }
-  picker.onchange=()=>{markers();draw(t-start)}
+  picker.onchange=()=>{if(layer.style.display)original(false);markers();draw(t-start)}
   // Keep the unit anchored. Offset only overlapping tags and draw a leader back to the position.
   function placeTag(node,[x,y],boxes){
     const activity=picker.value==='Activity'
@@ -372,12 +350,12 @@ export function createBattle(){
       const {code,leader,figures,lossText}=reports[i]
       const node=nodes[i]
       node.classList.add('tracked')
-      const officer=pinned&&leader.endsWith(' · army command')?'':' · '+leader
-      const heading='<strong>'+code+' · '+name+'</strong><br>'+armies[army]+' · '+node.dataset.type+officer
+      const officer=pinned&&leader.endsWith(' · army command')?'':' · '+tr(leader)
+      const heading='<strong>'+code+' · '+tr(name)+'</strong><br>'+tr(armies[army])+' · '+tr(node.dataset.type)+officer
       const activity='<br><b>'+node.dataset.activity+'</b>'
       const areas=Object.keys(sectors).filter(area=>sectors[area].includes(name))
       const command=['Wellington','Napoleon','Blücher'][army]
-      const extra=pinned?'<hr>Army command · '+command+(areas.length?'<br>Actions · '+areas.join(' / '):''):''
+      const extra=pinned?'<hr>'+tr('Army command')+' · '+command+(areas.length?'<br>'+tr('Actions')+' · '+areas.map(tr).join(' / '):''):''
       reportBody.innerHTML=heading+activity+'<br>'+figures+'<br>'+lossText+extra
       info.style.borderLeftColor=colours[army]
     }
@@ -410,7 +388,7 @@ export function createBattle(){
   })
   function transport(){
     play.innerHTML=icon(frame?Pause:t===end+start?RotateCcw:Play)
-    play.setAttribute('aria-label',frame?'Pause':t===end+start?'Replay':'Play')
+    play.setAttribute('aria-label',tr(frame?'Pause':t===end+start?'Replay':'Play'))
   }
   function draw(value){
     t=Math.min(end,Math.max(0,value))+start
@@ -420,7 +398,7 @@ export function createBattle(){
     const index=Math.floor(t-start)
     if(index!==phase){
       phase=index
-      const [time,name,note]=phases[phase]
+      const [time,name,note]=phases[phase].map(tr)
       list.forEach((b,i)=>b.setAttribute('aria-current',i===phase))
       if(frame){
         const panel=get('.battlePanel'),btn=list[phase]
@@ -455,14 +433,14 @@ export function createBattle(){
       const moving=next&&(next[0]!==pos[0]||next[1]!==pos[1])
       const fight=clashes.find(([from,to,,,sector])=>t>=from&&t<to&&t>=(joins[name]??0)&&sectors[sector].includes(name))
       const firing=barrages.some(([from,to,u])=>u===units[i]&&t>=from&&t<to)
-      const activity=[moving?'Moving':'',fight?'Engaging · '+fight[4]:firing?'Firing':''].filter(Boolean).join(' · ')||'Holding'
+      const activity=[moving?tr('Moving'):'',fight?tr('Engaging')+' · '+tr(fight[4]):firing?tr('Firing'):''].filter(Boolean).join(' · ')||tr('Holding')
       if(moving){
         const [a,b]=point,[c,d]=screen(next)
         node.querySelector('.moving').setAttribute('transform','translate(19 -14) rotate('+Math.atan2(d-b,c-a)*180/Math.PI+')')
       }
       if(node.dataset.type!==type||node.dataset.activity!==activity){
         node.dataset.activity=activity
-        node.setAttribute('aria-description',[reports[i].leader,activity,reports[i].figures,reports[i].lossText.replace('<br>',' · ')].join(' · '))
+        node.setAttribute('aria-description',[tr(reports[i].leader),activity,reports[i].figures,reports[i].lossText.replace('<br>',' · ')].join(' · '))
         node.classList.toggle('advancing',!!moving)
         node.classList.toggle('fighting',!!fight)
         node.classList.toggle('firing',firing)
@@ -489,7 +467,7 @@ export function createBattle(){
     const active=relief.hidden
     try{
       if(!terrain){
-        mode.textContent='Loading…'
+        mode.textContent=tr('Loading…')
         const {battleTerrain}=await import('./battleTerrain.js')
         terrain=await battleTerrain(relief,get('.field img'),refresh)
       }
@@ -508,10 +486,10 @@ export function createBattle(){
     }catch(error){
       console.error(error)
       info.hidden=false
-      reportBody.textContent='Unable to load 3D terrain. The 2D plan remains available.'
+      reportBody.textContent=tr('Unable to load 3D terrain. The 2D plan remains available.')
     }finally{
       mode.disabled=false
-      mode.textContent=relief.hidden?'3D terrain':'2D map'
+      mode.textContent=tr(relief.hidden?'3D terrain':'2D map')
     }
   }
   const [plus,minus,reset]=relief.querySelectorAll('button')
@@ -568,11 +546,25 @@ export function createBattle(){
   get('#backBattle').onclick=()=>el.close()
   el.onclose=()=>{
     select(-1)
-    song.pause()
-    music.setAttribute('aria-pressed','false')
+    stopMusic()
     pause()
     if(location.hash.startsWith('#waterloo'))history.replaceState(null,'',location.pathname+location.search)
   }
-  draw(0)
+  for(const option of picker.options)option.value=option.textContent
+  const renderLabels=translateTemplate(el)
+  languageButton(get('.battleTop'))
+  onLanguage(()=>{
+    renderLabels()
+    el.setAttribute('aria-label',tr('Battle of Waterloo'))
+    mode.textContent=tr(relief.hidden?'3D terrain':'2D map')
+    reports=units.map(report)
+    nodes.forEach(node=>delete node.dataset.activity)
+    fights.forEach((g,i)=>g.querySelector('title').textContent=tr('Fighting')+' · '+tr(clashes[i][4]))
+    fire.forEach((g,i)=>g.querySelector('title').textContent=tr(barrages[i][2][2])+' · '+tr('artillery fire'))
+    markers()
+    phase=-1
+    draw(t-start)
+    if(terrain)syncHand()
+  })
   return el
 }

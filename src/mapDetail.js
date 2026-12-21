@@ -1,3 +1,4 @@
+import {translateTemplate} from './i18n.js'
 import {createElement,Minus,Plus,Scan,X} from 'lucide'
 import './mapDetail.css'
 
@@ -129,6 +130,7 @@ export function inspectMap(map){
   document.body.append(dialog)
   const {canvas}=map
   const stop=mapDetail(host,canvas,canvas.width/canvas.height)
+  translateTemplate(dialog)
   dialog.onclose=()=>{stop();canvas.remove();dialog.remove()}
   dialog.showModal()
 }

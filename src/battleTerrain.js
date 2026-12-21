@@ -1,3 +1,4 @@
+import {t} from './i18n.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {makeTerrain} from './terrain.js'
@@ -102,7 +103,7 @@ export async function battleTerrain(host,image,refresh){
   }
   function panMode(active){
     controls.mouseButtons.LEFT=active?T.MOUSE.PAN:T.MOUSE.ROTATE
-    canvas.setAttribute('aria-label','Waterloo terrain. Drag to '+(active?'pan':'orbit')+', right-drag to pan, scroll to zoom.')
+    canvas.setAttribute('aria-label',t('Waterloo terrain. Drag to '+(active?'pan':'orbit')+', right-drag to pan, scroll to zoom.'))
   }
   return {project,resize,reset,zoom,set,panMode}
 }

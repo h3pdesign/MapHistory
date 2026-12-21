@@ -20,7 +20,7 @@ struct MapWindow: View {
             .navigationTitle("MapHistory")
             .toolbar {
                 ToolbarItem(placement: .navigation) {
-                    Button("Layers", systemImage: "sidebar.left") { session.send("layers") }
+                    Button(session.language == "de" ? "Ebenen" : "Layers", systemImage: "sidebar.left") { session.send("layers") }
                         .keyboardShortcut("l", modifiers: [.command, .option])
                 }
                 ToolbarItem(placement: .principal) {
@@ -29,14 +29,18 @@ struct MapWindow: View {
                         .buttonStyle(.glass)
                 }
                 ToolbarItem {
-                    Button("Forster & Cook", systemImage: "globe.europe.africa") { session.send("forster") }
+                    Button("Discovering the World", systemImage: "globe.europe.africa") { session.send("forster") }
                 }
                 ToolbarItem {
                     Button("Waterloo", systemImage: "flag") { session.send("waterloo") }
                 }
                 ToolbarItem {
-                    Button("Archaeology", systemImage: "building.columns") { session.send("browse") }
+                    Button(session.language == "de" ? "Archäologie" : "Archaeology", systemImage: "building.columns") { session.send("browse") }
                         .keyboardShortcut("f")
+                }
+                ToolbarItem {
+                    Button(session.language.uppercased()) { session.switchLanguage() }
+                        .help(session.language == "de" ? "Switch to English" : "Auf Deutsch wechseln")
                 }
                 ToolbarSpacer(.fixed)
                 ToolbarItemGroup {
@@ -46,7 +50,7 @@ struct MapWindow: View {
                         .keyboardShortcut("e")
                 }
                 ToolbarItem {
-                    Button("Viewer guide", systemImage: "questionmark.circle") { session.send("help") }
+                    Button(session.language == "de" ? "Anleitung" : "Viewer guide", systemImage: "questionmark.circle") { session.send("help") }
                 }
             }
     }
@@ -59,6 +63,8 @@ struct MapCanvas: NSViewRepresentable {
         let config = WKWebViewConfiguration()
         config.setURLSchemeHandler(session, forURLScheme: "maphistory")
         config.userContentController.add(session, name: "mapHistory")
+        let initialLanguage = session.language == "de" ? "de" : "en"
+        config.userContentController.addUserScript(WKUserScript(source: "window.mapHistoryLanguage = '\(initialLanguage)'", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         let view = WKWebView(frame: .zero, configuration: config)
         session.browser = view
         view.navigationDelegate = session
@@ -72,7 +78,11 @@ struct MapCanvas: NSViewRepresentable {
 
 @MainActor @Observable
 final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
-    var region = "Choose region"
+    var language = UserDefaults.standard.string(forKey: "atlasLanguage") ?? (Locale.preferredLanguages.first?.hasPrefix("de") == true ? "de" : "en")
+    var region = Locale.preferredLanguages.first?.hasPrefix("de") == true ? "Region wählen" : "Choose region"
+    func switchLanguage() {
+        browser?.callAsyncJavaScript("window.setMapLanguage(next)", arguments: ["next": language == "de" ? "en" : "de"], in: nil, in: .page, completionHandler: nil)
+    }
     weak var browser: WKWebView?
 
     func send(_ action: String) {
@@ -97,7 +107,7 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
         let mime = ["html":"text/html","css":"text/css","js":"text/javascript","woff2":"font/woff2",
                     "json":"application/json","geojson":"application/geo+json","jpg":"image/jpeg","png":"image/png","webp":"image/webp","svg":"image/svg+xml",
-                    "mp3":"audio/mpeg","tif":"image/tiff","gpkg":"application/geopackage+sqlite3"]
+                    "sqlite":"application/vnd.sqlite3","mp3":"audio/mpeg","tif":"image/tiff","gpkg":"application/geopackage+sqlite3"]
         guard let url = task.request.url, url.host == "app",
               let type = mime[url.pathExtension],
               let root = Bundle.main.resourceURL?.appendingPathComponent("dist"),
@@ -138,6 +148,11 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         guard message.frameInfo.isMainFrame, message.frameInfo.request.url?.scheme == "maphistory" else { return }
+        if let data = message.body as? [String:String], let value = data["language"], ["en","de"].contains(value) {
+            language = value
+            UserDefaults.standard.set(value, forKey: "atlasLanguage")
+            return
+        }
         if let name = message.body as? String {
             region = name
             return
