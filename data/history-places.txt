@@ -1,0 +1,108 @@
+AbuSimbel 31.626 22.337 Abu Simbel
+Abydos 31.908 26.185 Abydos
+Academy 23.708 37.994 Athens · Academy~Athen · Akademie
+Actium 20.714 38.94 Actium
+Adrianople 26.56 41.72 Adrianople~Adrianopel
+Aegates 12.26 37.98 Aegates~Ägatische Inseln
+Aigai 22.32 40.48 Aigai
+Alesia 4.5 47.54 Alesia
+Alexandria 29.91 31.2 Alexandria
+Amarna 30.9 27.65 Amarna
+Andros 24.83 37.8 Strofilas
+Antikythera 23.31 35.89 Antikythera
+Arpinum 13.61 41.65 Arpinum
+Athens 23.726 37.974 Athens~Athen
+Attica 23.56 38.05 Attica~Attika
+Avaris 31.824 30.786 Avaris~Auaris
+Babylon 44.42 32.54 Babylon
+Brindisi 17.94 40.64 Brindisi
+Cairo 31.26 30.05 Cairo~Kairo
+Cannae 16.13 41.31 Cannae
+Capua 14.25 41.09 Capua
+Carthage 10.32 36.85 Carthage~Karthago
+Chaeronea 22.85 38.49 Chaeronea~Chaironeia
+Circus 12.486 41.886 Circus Maximus
+Colosseum 12.492 41.89 Rome · Colosseum~Rom · Kolosseum
+Constantinople 28.976 41.01 Constantinople~Konstantinopel
+Corinth 22.88 37.91 Corinth~Korinth
+Dahshur 31.209 29.79 Dahshur~Dahschur
+DeirBahari 32.606 25.738 Deir el-Bahari
+Delos 25.27 37.4 Delos
+Dimini 22.89 39.36 Dimini
+Faiyum 30.67 29.47 Lake Qarun~Qarun-See
+Forum 12.485 41.892 Forum Romanum
+Fustat 31.235 30.007 Fustat
+Gaugamela 43.45 36.56 Gaugamela
+Giza 31.14 29.978 Giza~Gizeh
+Granicus 27.3 40.33 Granicus~Granikos
+Hippo 7.748 36.88 Hippo Regius
+Imbaba 31.2 30.08 Imbaba
+Issus 36.19 36.84 Issus~Issos
+Jerusalem 35.235 31.778 Jerusalem
+Kadesh 36.519 34.556 Kadesh~Kadesch
+Kalkriese 8.13 52.41 Kalkriese
+Karnak 32.658 25.719 Karnak
+Kings 32.601 25.741 Valley of the Kings~Tal der Könige
+Knossos 25.163 35.298 Knossos
+Kos 27.26 36.89 Kos
+Lahun 30.97 29.24 Lahun
+Leuctra 23.18 38.26 Leuctra~Leuktra
+Maghagha 30.84 28.65 Maghagha
+Marathon 23.97 38.12 Marathon
+Medina 32.601 25.728 Deir el-Medina
+Megiddo 35.18 32.58 Megiddo
+Memphis 31.25 29.85 Memphis
+Messina 15.55 38.19 Messana
+Milan 9.18 45.46 Milan~Mailand
+Milvian 12.467 41.936 Ponte Milvio
+Mycenae 22.754 37.73 Mycenae~Mykene
+Nekhen 32.778 25.098 Nekhen · Hierakonpolis
+Nicaea 29.72 40.43 Nicaea~Nicäa
+Nola 14.53 40.93 Nola
+Olympia 21.63 37.64 Olympia
+Pantheon 12.477 41.899 Rome · Pantheon~Rom · Pantheon
+Pella 22.52 40.76 Pella
+Pelusium 32.545 31.04 Pelusium
+Pharos 29.885 31.214 Pharos
+Pharsalus 22.38 39.3 Pharsalus~Pharsalos
+Philippi 24.29 41.01 Philippi
+Piraeus 23.64 37.94 Piraeus~Piräus
+Plataea 23.27 38.22 Plataea~Plataiai
+Pompeii 14.49 40.75 Pompeii~Pompeji
+Pompey 12.477 41.895 Curia Pompeia
+PortSaid 32.31 31.26 Port Said
+Pydna 22.59 40.37 Pydna
+Rashid 30.39 31.44 Rashid · Rosetta~Raschid · Rosette
+Ravenna 12.2 44.42 Ravenna
+Rome 12.49 41.89 Rome~Rom
+Rubicon 12.4 44.1 Rubicon~Rubikon
+Salamis 23.55 37.95 Salamis
+Saqqara 31.217 29.871 Saqqara~Sakkara
+Sardis 28.04 38.49 Sardis~Sardes
+Sesklo 22.84 39.36 Sesklo
+Siwa 25.54 29.2 Siwa
+Sophia 28.98 41.009 Hagia Sophia
+Sparta 22.43 37.08 Sparta
+Stagira 23.795 40.59 Stagira~Stageira
+Syracuse 15.29 37.07 Syracuse~Syrakus
+Thebes 32.64 25.7 Thebes · Luxor~Theben · Luxor
+Thera 25.4 36.35 Akrotiri · Thera
+Thermopylae 22.536 38.796 Thermopylae~Thermopylen
+Thessaloniki 22.94 40.63 Thessaloniki
+Trasimene 12.06 43.18 Lake Trasimene~Trasimenischer See
+Trebia 9.64 45.01 Trebia
+Tyre 35.2 33.27 Tyre~Tyros
+Vesuvius 14.43 40.82 Vesuvius~Vesuv
+Wall -2.33 55.01 Housesteads
+Zama 9.28 36.11 Zama
+Marmotta 12.28 42.1 La Marmotta
+Malta 14.44 35.89 Malta
+Gozo 14.269 36.047 Gozo
+Runnymede -0.56 51.445 Runnymede
+Mainz 8.27 50 Mainz
+Venice 12.34 45.44 Venice~Venedig
+Vienna 16.37 48.21 Vienna~Wien
+Lisbon -9.14 38.72 Lisbon~Lissabon
+Paris 2.369 48.853 Paris
+Waterloo 4.41 50.68 Waterloo
+Berlin 13.399 52.554 Berlin

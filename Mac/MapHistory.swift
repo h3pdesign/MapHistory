@@ -29,6 +29,9 @@ struct MapWindow: View {
                         .buttonStyle(.glass)
                 }
                 ToolbarItem {
+                    Button(session.language == "de" ? "Weltgeschichte" : "History of the World", systemImage: "clock.arrow.circlepath") { session.send("historyWorld") }
+                }
+                ToolbarItem {
                     Button("Discovering the World", systemImage: "globe.europe.africa") { session.send("forster") }
                 }
                 ToolbarItem {
@@ -151,6 +154,10 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
         if let data = message.body as? [String:String], let value = data["language"], ["en","de"].contains(value) {
             language = value
             UserDefaults.standard.set(value, forKey: "atlasLanguage")
+            return
+        }
+        if let command = message.body as? [String:String], let value = command["fullscreen"], let window = browser?.window {
+            if window.styleMask.contains(.fullScreen) != (value == "on") { window.toggleFullScreen(nil) }
             return
         }
         if let name = message.body as? String {

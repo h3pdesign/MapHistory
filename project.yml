@@ -13,13 +13,21 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: de.h3pdesign.MapHistory
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: 0.1.0
+        MARKETING_VERSION: 1.0.0
         CURRENT_PROJECT_VERSION: 1
         SWIFT_VERSION: 6.0
         ENABLE_HARDENED_RUNTIME: YES
-        CODE_SIGN_IDENTITY: '-'
-        CODE_SIGN_STYLE: Manual
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_USER_SELECTED_FILES: readwrite
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: CS727NF72U
         ENABLE_USER_SCRIPT_SANDBOXING: NO
+      configs:
+        Debug:
+          CODE_SIGN_IDENTITY: '-'
+          CODE_SIGN_STYLE: Manual
     postBuildScripts:
       - name: Bundle MapHistory viewer
         basedOnDependencyAnalysis: false
@@ -29,7 +37,54 @@ targets:
           cd "$SRCROOT"
           npm run build
           ditto dist "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/dist"
+  MapHistoryTV:
+    type: application
+    platform: tvOS
+    deploymentTarget: '18.0'
+    sources:
+      - TV
+      - path: public/history/events.sqlite
+        buildPhase: resources
+      - path: public/expeditions/expeditions.sqlite
+        buildPhase: resources
+      - path: public/earth-relief.webp
+        buildPhase: resources
+      - path: public/sharpe1847.webp
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.h3pdesign.MapHistory
+        INFOPLIST_KEY_CFBundleDisplayName: MapHistory
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: App Icon & Top Shelf Image
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+        SWIFT_VERSION: 6.0
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: CS727NF72U
+  MapHistoryTVTests:
+    type: bundle.ui-testing
+    platform: tvOS
+    deploymentTarget: '18.0'
+    sources:
+      - TVTests
+    dependencies:
+      - target: MapHistoryTV
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.h3pdesign.MapHistory.tv.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: 6.0
 schemes:
+  MapHistoryTV:
+    build:
+      targets:
+        MapHistoryTV: all
+    test:
+      targets: [MapHistoryTVTests]
+    archive:
+      config: Release
   MapHistory:
     build:
       targets:

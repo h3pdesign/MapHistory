@@ -37,13 +37,25 @@ export function catalogue(openRoute,showRoutes){
   dialog.innerHTML=`
     <div class="archiveTop"><h2></h2><button class="archiveClose">${icon(X)}</button></div>
     <div class="archiveFilters"><label>${icon(Search)}<input type="search"></label><select id="periodFilter"></select><select id="areaFilter"></select><select id="modeFilter"></select></div>
-    <div class="archiveTools"><span role="status"></span><button class="archiveMap"></button><button class="archivePlay">${icon(Play)}<span></span></button></div>
+    <div class="pickTools"><button class="allMap" disabled></button><button class="pickMatches"></button><button class="clearPicked"></button></div><div class="archiveTools"><span role="status"></span><button class="archiveMap"></button><button class="archivePlay">${icon(Play)}<span></span></button></div>
     <div class="archiveResults"></div>
     <div class="archiveFoot"><button class="archiveDB">${icon(Download)} SQLite</button><small></small></div>`
   document.body.append(dialog)
   const q=s=>dialog.querySelector(s)
   const input=q('input'),period=q('select'),list=q('.archiveResults'),status=q('[role=status]'),play=q('.archivePlay')
   const area=q('#areaFilter'),mode=q('#modeFilter'),map=q('.archiveMap')
+  const picked=new Set()
+  const selection=()=>picked.size?rows.filter(r=>picked.has(r.id)):matches
+  function actions(){
+    const n=picked.size||matches.length
+    play.disabled=map.disabled=!n
+    q('.clearPicked').disabled=!picked.size
+    q('.pickMatches').disabled=!matches.length
+    status.textContent=matches.length+' / '+rows.length+text(' journeys',' Reisen')
+    map.textContent=(picked.size?text('Show selected','Auswahl zeigen'):text('Show on map','Auf Karte zeigen'))+' · '+n
+    q('.archivePlay span').textContent=text('Play','Abspielen')+' · '+n
+    q('.clearPicked').textContent=text('Clear selection','Auswahl löschen')+' ('+picked.size+')'
+  }
   let regions=[]
   function filters(){
     const a=area.value||'-1',m=mode.value
@@ -67,7 +79,19 @@ export function catalogue(openRoute,showRoutes){
       button.querySelector('strong').textContent=row.people
       button.querySelector('small').textContent=row[language]+' · '+row.count+text(' stops',' Stationen')
       button.onclick=()=>{dialog.close();openRoute([row])}
-      fragment.append(button)
+      const item=document.createElement('div'),check=document.createElement('input')
+      item.className='archiveItem'
+      check.type='checkbox'
+      check.checked=picked.has(row.id)
+      check.setAttribute('aria-label',dates(row.years)+' · '+row[language]+' · '+row.people)
+      check.onchange=()=>{
+        if(check.checked)picked.add(row.id)
+        else picked.delete(row.id)
+        actions()
+      }
+      button.title=text('Play only this expedition','Nur diese Expedition abspielen')
+      item.append(check,button)
+      fragment.append(item)
     }
     offset+=24
     if(offset<matches.length){
@@ -86,10 +110,9 @@ export function catalogue(openRoute,showRoutes){
     const result=await searchRoutes(rows,input.value,periods[i][0],i?periods[i+1]?.[0]??Infinity:Infinity,()=>revision!==token,+area.value,mode.value)
     if(token!==revision)return
     matches=result
-    status.textContent=matches.length+' / '+rows.length+text(' journeys',' Reisen')
+    actions()
     list.replaceChildren()
     list.scrollTop=offset=0
-    map.disabled=play.disabled=!matches.length
     if(matches.length)page()
     else list.textContent=text('No matching journeys. Try another name or period.','Keine passenden Reisen. Anderen Namen oder Zeitraum versuchen.')
   }
@@ -105,21 +128,25 @@ export function catalogue(openRoute,showRoutes){
     period.replaceChildren(...periods.map(([,en,de],i)=>new Option(text(en,de),i)))
     period.value=previous
     period.setAttribute('aria-label',text('Period of departure','Epoche des Aufbruchs'))
-    q('.archivePlay span').textContent=text('Play selection','Auswahl abspielen')
+    q('.allMap').textContent=text('Show all on map','Alle auf Karte zeigen')
+    q('.pickMatches').textContent=text('Select results','Treffer auswählen')
+    q('.clearPicked').textContent=text('Clear selection','Auswahl löschen')
     q('.archiveFoot small').textContent=text('By departure year. Regions match stops in approximate areas. Routes are schematic.','Nach Startjahr. Regionen filtern nach Stationen in ungefähren Gebieten. Schematische Routen.')
     if(dialog.open)search()
   })
   input.oninput=period.onchange=area.onchange=mode.onchange=search
-  map.onclick=()=>{dialog.close();showRoutes(matches,regions[+area.value])}
-  play.onclick=()=>{dialog.close();openRoute(matches)}
+  q('.pickMatches').onclick=()=>{matches.forEach(r=>picked.add(r.id));search()}
+  q('.clearPicked').onclick=()=>{picked.clear();search()}
+  map.onclick=()=>{dialog.close();showRoutes(selection(),picked.size?undefined:regions[+area.value])}
+  q('.allMap').onclick=()=>{dialog.close();showRoutes(rows)}
+  play.onclick=()=>{dialog.close();openRoute(selection())}
   q('.archiveClose').onclick=()=>dialog.close()
   q('.archiveDB').onclick=async()=>{
     try{download(await (await load('expeditions.sqlite')).blob(),'MapHistory-expeditions.sqlite','application/vnd.sqlite3')}
     catch{status.textContent=text('Download failed','Download fehlgeschlagen')}
   }
-  return async()=>{
-    dialog.showModal()
-    input.focus()
+  return async(all=false)=>{
+    if(!all)dialog.showModal()
     if(!rows){
       map.disabled=play.disabled=true
       status.textContent=text('Loading…','Laden …')
@@ -131,8 +158,11 @@ export function catalogue(openRoute,showRoutes){
         const index=[]
         for(let i=0;i<pages;i++)index.push(...await (await load('index-'+i+'.json')).json())
         rows=index
-      }catch{status.textContent=text('Archive unavailable','Archiv nicht verfügbar');return}
+        q('.allMap').disabled=false
+      }catch{if(!dialog.open)dialog.showModal();status.textContent=text('Archive unavailable','Archiv nicht verfügbar');return}
     }
+    if(all)return showRoutes(rows)
+    input.focus()
     search()
   }
 }

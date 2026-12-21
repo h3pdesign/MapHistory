@@ -188,3 +188,18 @@
   .archiveTools span[role]{flex-basis:100%}
   .archiveTools button{font-size:12px;padding:8px}
 }
+.voyageActions,.pickTools,.archiveItem{display:flex;align-items:center;gap:8px}
+.voyageActions{margin:0 0 16px}
+#atlas .voyageActions button,.pickTools button{background:#e2eee8;color:#11594f;font-size:12px;padding:7px;flex:1}
+#atlas .voyageActions button:first-child,.pickTools button:first-child{color:white;background:#165249;flex:1.55}
+.pickTools{padding:10px 16px 0}
+#expeditions .archiveItem input{appearance:auto;width:18px;height:18px;flex:none;accent-color:#165249;cursor:pointer;background:none}
+.archiveItem:has(:checked){background:#e2eee8}
+.archiveItem .archiveRow{min-width:0}
+.pickTools button{min-height:36px}
+@media(max-width:600px){.pickTools{padding:8px 10px 0;gap:4px}.pickTools button{font-size:11px;padding:4px}}
+#atlas #switchAtlas{width:100%;margin-bottom:16px;background:#e6ede8;color:#11594f}
+#atlas.historical :is(.atlasLayers,.atlasBar small,#saveRoute,#archiveOpen,#tripStart,.atlasPanel>details){display:none}
+#atlas[open].immersive{grid-template-columns:100%;grid-template-rows:100%}
+#atlas.immersive .atlasMap{grid-column:1;grid-row:1}
+#atlas.immersive :is(.atlasBar,.atlasPanel,.voyagePlayer,#tripStart,#archiveOpen,.historyDock){display:none}

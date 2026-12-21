@@ -203,3 +203,5 @@ button.languageChoice,#atlas button.languageChoice,#battle button.languageChoice
 #preview.imported{object-fit:contain;background:#e4e6dc}
 @media(max-width:1300px){#forster span{display:none}#forster{padding:0 8px;flex:none}}
 @media(max-width:460px){header .brand{display:none}.tools button{padding-inline:7px}.tools button span{font-size:11px}}
+@media(max-width:1490px){#historyWorld span{display:none}#historyWorld{padding:0 8px;flex:none}}
+@media(max-width:510px){header{padding-inline:6px;gap:3px}header .outline,header #region{padding:0 5px}#help{margin:0}}

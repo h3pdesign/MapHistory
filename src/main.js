@@ -96,13 +96,15 @@ async function openBattle(){
 }
 $('waterloo').onclick=openBattle
 if(['#waterloo','#waterloo-3d'].includes(location.hash))openBattle()
-async function openAtlas(){
+async function openAtlas(historyMode=false){
   try{
     atlas??=(await import('./atlas.js')).createAtlas()
-    await atlas.open()
+    await atlas.open(historyMode)
   }catch(e){notice(e.message,7000)}
 }
-$('forster').onclick=openAtlas
+$('forster').onclick=()=>openAtlas()
+$('historyWorld').onclick=()=>openAtlas(true)
+if(location.hash==='#history')openAtlas(true)
 if(['#forster','#forster-globe','#forster-map'].includes(location.hash))openAtlas()
 let view
 try { view=viewer(editPin,cluster=>sites.browse(cluster)) }
@@ -119,8 +121,8 @@ if(native){
       if(id==='waterloo')return
     }
     if(atlas?.visible){
+      if(id==='forster'||id==='historyWorld'){openAtlas(id==='historyWorld');return}
       atlas.close()
-      if(id==='forster')return
     }
     if(dialog.open)dialog.close()
     if(id==='layers')panel(document.querySelector('main').classList.contains('collapsed'))
