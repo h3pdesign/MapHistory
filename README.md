@@ -2,6 +2,8 @@
 
 [Open MapHistory](https://h3pdesign.github.io/MapHistory/) to explore Aarhus, Bryrup and Rügen in 3D. Choose a region from the toolbar, select a historic sheet in Layers, and fade in the modern map.
 
+[Join the public TestFlight beta](https://testflight.apple.com/join/uv3X4rk4) for Mac (macOS 26 or later) and Apple TV (tvOS 18 or later). For Apple TV, open the link on an iPhone or iPad signed in to the same App Store account, then install MapHistory from TestFlight on the Apple TV.
+
 ## Run locally
 
 The viewer requires WebGL 2. Run `npm ci` on a fresh checkout, then `npm run dev` and open the localhost URL. Use `npm test` for the data and picking tests, `npm run build` for a static build and `npm run preview` to serve it. Serve the contents of `dist` over HTTP. The Pages workflow builds and deploys main. The app has no API keys or upload service. Imports and annotations live in the current tab until a reload or region change.

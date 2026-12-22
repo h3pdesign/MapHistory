@@ -2,12 +2,12 @@ import {regions} from './regions.js'
 import {language,t,onLanguage,languageButton,translateTemplate,setLanguage} from './i18n.js'
 import './style.css'
 import { archaeology } from './sites.js'
-import {Landmark, ChevronRight, Database, createElement, Layers, Map, MapPin, MapPinned, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, Eye, EyeOff, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X, Trash2, Settings2, FileImage, Globe, Check, LocateFixed} from 'lucide'
+import {Landmark, ChevronRight, Database, createElement, Layers, Map, MapPin, MapPinned, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, Eye, EyeOff, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X, Trash2, Settings2, FileImage, Globe, Check, LocateFixed, FlaskConical} from 'lucide'
 import { readDEM, dimensions } from './geo.js'
 import { viewer,readModel } from './viewer.js'
 import { save, demCredit } from './export.js'
 
-const icons={Landmark,ChevronRight,Globe,Layers, Map, MapPin, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X}
+const icons={FlaskConical,Landmark,ChevronRight,Globe,Layers, Map, MapPin, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X}
 const $=id=>document.getElementById(id)
 const dialog=document.querySelector('dialog')
 document.documentElement.lang=language
@@ -432,7 +432,7 @@ $('help').onclick=()=>modal('Viewer guide',`<p><b>Explore</b><br>Scroll to zoom.
 <p><b>Archaeology</b><br>Turn on the layer and use Site legend on the map to select categories. Choose None first to isolate a category. Click Archaeology in Layers to search and filter by period.</p>
 <p><b>Compare with today</b><br>Switch on Modern map and adjust its opacity. Open Archaeology to search, filter and download the database. Numbered circles group sites near each other on screen. Select a record to centre it.</p>
 <p><b>Measure and mark</b><br>Select two points for horizontal distance. Click A or B to clear. Select Pin and click the terrain to add a marker. Click its name to edit or delete it. Press Escape to return to navigation.</p>
-<p><b>Import and export</b><br>Load terrain first, then a map or model. The model settings control scale, orientation and placement. Export before reloading or replacing the region. All files are local to this session.</p>`)
+<p><b>Import and export</b><br>Load terrain first, then a map or model. The model settings control scale, orientation and placement. Export before reloading or replacing the region. All files are local to this session.</p>${native?'':`<p><b>Mac and Apple TV beta</b><br><a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">Join on TestFlight</a></p>`}`)
 $('expand').onclick=async()=>{
   if(document.fullscreenElement) return document.exitFullscreen()
   try { await document.documentElement.requestFullscreen() }
