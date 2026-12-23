@@ -1,13 +1,17 @@
 import {t,onLanguage} from '../i18n.js'
 
-// Map colours for all battles. Each tone maps the scan from ink to paper and
+const plain=[[235,239,228],[241,237,218],[229,216,188],[207,187,157],[178,157,134]]
+
+// Map colours for all battles and the research relief. Each tone maps the scan from ink to paper and
 // keeps part of its own colour, so printed troop positions stay readable.
+// `land` holds the elevation tints from low to high ground. They vary mainly in
+// lightness and stay paler than the site symbols.
 export const tones=[
-  {id:'green',name:'Green',paper:[.73,.84,.69],ink:[.05,.19,.13],colour:.6,desk:['#dfeade','#a3bba6']},
-  {id:'parchment',name:'Parchment',paper:[.98,.94,.85],ink:[.22,.17,.12],colour:.6,desk:['#eee6d4','#c0b392']},
-  {id:'blue',name:'Blue',paper:[.74,.83,.89],ink:[.08,.14,.22],colour:.55,desk:['#e0e9ee','#a5b8c4']},
-  {id:'grey',name:'Grey',paper:[.91,.91,.9],ink:[.13,.14,.15],colour:.45,desk:['#ececea','#bcbfbd']},
-  {id:'original',name:'Original colours',desk:['#eee6d4','#c0b392']}
+  {id:'green',name:'Green',paper:[.73,.84,.69],ink:[.05,.19,.13],colour:.6,desk:['#dfeade','#a3bba6'],land:[[224,235,216],[203,221,192],[175,201,166],[145,178,142],[115,151,118]]},
+  {id:'parchment',name:'Parchment',paper:[.98,.94,.85],ink:[.22,.17,.12],colour:.6,desk:['#eee6d4','#c0b392'],land:plain},
+  {id:'blue',name:'Blue',paper:[.74,.83,.89],ink:[.08,.14,.22],colour:.55,desk:['#e0e9ee','#a5b8c4'],land:[[196,213,224],[178,199,213],[157,181,198],[133,161,181],[108,138,160]]},
+  {id:'grey',name:'Grey',paper:[.91,.91,.9],ink:[.13,.14,.15],colour:.45,desk:['#ececea','#bcbfbd'],land:[[238,238,236],[222,223,221],[201,203,201],[177,180,178],[151,155,153]]},
+  {id:'original',name:'Original colours',desk:['#eee6d4','#c0b392'],land:plain}
 ]
 const key='maphistory.battleTone',listeners=new Set()
 let saved

@@ -9,6 +9,7 @@ import {trackpad} from './trackpad.js'
 import {download,demCredit} from './export.js'
 import {groups,bases,coarse,parseCSV,toCSV,fromRegister,fromCatalogue,fromAtlas,readAtlas,selectSites,temporalSum,weightClass,classes,niceStep} from './researchData.js'
 import {studyRegions} from './regions.js'
+import {tone,onTone,tonePicker} from './battles/tones.js'
 import './research.css'
 
 const tr=s=>language==='de'&&Object.hasOwn(de,s)?de[s]:t(s)
@@ -60,10 +61,8 @@ function loadImage(url) {
 
 // Neutral relief for thematic mapping, lit from the north-west at 45°.
 const reliefFactor=6
-// Elevation tints vary mainly in lightness and stay paler than the symbols.
-const ramp=[[235,239,228],[241,237,218],[229,216,188],[207,187,157],[178,157,134]]
 function rampColour(f) {
-  const x=T.MathUtils.clamp(f,0,1)*(ramp.length-1),i=Math.min(ramp.length-2,Math.floor(x))
+  const ramp=tone.land,x=T.MathUtils.clamp(f,0,1)*(ramp.length-1),i=Math.min(ramp.length-2,Math.floor(x))
   return ramp[i].map((v,k)=>v+(ramp[i+1][k]-v)*(x-i))
 }
 // Quarries and single peaks should not use up the scale.
@@ -530,7 +529,7 @@ export function createResearch() {
   const tinted=()=>model.grid&&$('tinted').checked
   const tintBar=(w,id)=>{
     const [low,high]=elevationRange(model)
-    return `<defs><linearGradient id="${id}">${ramp.map((c,i)=>`<stop offset="${i/(ramp.length-1)}" stop-color="rgb(${c})"/>`).join('')}</linearGradient></defs>
+    return `<defs><linearGradient id="${id}">${tone.land.map((c,i)=>`<stop offset="${i/(tone.land.length-1)}" stop-color="rgb(${c})"/>`).join('')}</linearGradient></defs>
       <rect x=".5" y=".5" width="${w-1}" height="9" fill="url(#${id})" stroke="#8a9096" stroke-width=".6"/><text y="22">≤ ${num(low)} m</text><text x="${w}" y="22" text-anchor="end">≥ ${num(high)} m</text>`
   }
 
@@ -911,6 +910,8 @@ export function createResearch() {
   $('span').onchange=$('vague').onchange=$('restricted').onchange=refresh
   for(const id of ['network','p','size','paths'])$(id).oninput=()=>{keys();draw()}
   $('contours').onchange=$('tinted').onchange=$('water').onchange=()=>updateBase()
+  $('tintKey').after(tonePicker().label)
+  onTone(()=>{if(model)updateBase()})
   $('gain').oninput=()=>{keys();relief?.gain(+$('gain').value)}
   for(const b of el.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode)
   for(const b of el.querySelectorAll('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;panel()}
@@ -1032,7 +1033,7 @@ export function createResearch() {
     // #research?region=FAL opens a study region directly.
     const wanted=location.hash.match(/^#research\?region=([\w-]+)$/)?.[1]
     if(wanted!==current&&(Object.hasOwn(studyRegions,wanted)||registers.some(r=>r.id===wanted)))return preset(wanted)
-    if(!current&&!loading)return preset('ALT')
+    if(!current&&!loading)return preset(Object.keys(studyRegions)[0])
     draw();drawChart()
   }})
 }
