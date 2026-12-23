@@ -157,3 +157,14 @@
   .battleTop button{min-width:27px}
   #battleMode,#plateOnly{padding:0 4px;font-size:10px}
 }
+
+.battleTop [hidden]{display:none}
+#battleChoice{width:auto;height:36px;padding-block:0;font-weight:inherit;letter-spacing:inherit;cursor:pointer}
+.battleTotals div{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:10px 0}
+.battleTotals b{margin-left:-2px}
+.battleTotals i{width:12px;height:12px;border-radius:3px;align-self:center}
+.battleTotals span:nth-of-type(odd){color:var(--muted)}
+/* The 1852 plates are densely engraved on pink paper. Calm them so the troops stand out. */
+.engraved .field img,.engraved .field .overviewScan img{filter:sepia(.45) saturate(.6) contrast(.92) brightness(1.1)}
+.phaseList time{flex:none}
+.engraved .reliefField canvas{filter:sepia(.35) saturate(.75)}

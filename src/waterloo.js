@@ -1,17 +1,22 @@
-import {language,t as tr,onLanguage,languageButton,translateTemplate} from './i18n.js'
+import {language,t as tr,extraTexts,onLanguage,languageButton,translateTemplate} from './i18n.js'
 import {periodMusic} from './periodMusic.js'
 import {createElement,ArrowLeft,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Music,Hand,X,Plus,Minus,Scan} from 'lucide'
 import {mapDetail} from './mapDetail.js'
 import {demCredit} from './export.js'
 import './waterloo.css'
 
-import {start,phases,armies,colours,units,records,places,clashes,sectors,joins,barrages} from './waterlooData.js'
-
-const number=n=>n==null?'—':n.toLocaleString(language)
-function report([army,,name]){
+// Play one battle of the Napoleonic theme. Data modules live in src/battles.
+const number=n=>n==null?'—':typeof n==='string'?tr(n):n.toLocaleString(language)
+function report([army,,name],{records,campaign}){
   const [code,leader,strength,losses,scope]=records[name]
   const split=Array.isArray(losses)
   const total=split?losses.reduce((a,b)=>a+b):losses
+  if(!campaign){
+    const known=(value,label,missing)=>value?tr(label)+' '+number(value):tr(missing)
+    return {code,leader,strength:number(strength),loss:number(losses),
+      figures:known(strength,'Strength','Strength unavailable'),
+      lossText:known(losses,'Losses','Casualties unavailable')+(scope?'<br>'+tr(scope):'')}
+  }
   const period=army===2?'18 June':'Campaign'
   const detail=split?'<br>'+losses.map((n,i)=>number(n)+' '+tr(['killed','wounded','missing'][i])).join(' · '):''
   const figures=(scope?tr(scope)+' · ':'')+(strength?number(strength)+' '+tr('campaign troops'):tr('Strength unavailable'))
@@ -30,8 +35,11 @@ function unitGlyph(type,code){
     <g stroke="white" stroke-width="1.6">${insignia}</g>
     <text x="${insignia?7:0}" y="4">${code}</text>`
 }
-function position(path,t){
-  if(t<0||t>13)return null
+// Waterloo ends at phase 13 for most routes. Later phases show direction arrows only.
+const lastKey=unit=>unit[5]??13
+function position(unit,t){
+  const path=unit[3]
+  if(t<0||t>lastKey(unit))return null
   const next=path.findIndex(([phase])=>phase>t)
   if(next===0)return null
   if(next<0)return path.at(-1).slice(1)
@@ -40,10 +48,26 @@ function position(path,t){
   return [x+(u-x)*k,y+(v-y)*k]
 }
 
-export function createBattle(){
+// The new battles share one kind of plan and one way of registering it.
+const planSources=({plan,links,notes})=>`
+      <p>Selected formations, schematic movements and compressed time. Positions are interpreted from the accounts below and the printed plan. They are not measured. Symbols do not show troop strength.</p>
+      ${notes.map(note=>`<p>${note}</p>`).join('')}
+      <p>Accounts ·${links.map(([name,url])=>` <a target="_blank" rel="noopener" href="${url}">${name}</a>`).join(' ·')}</p>
+      <p>Plan · A. K. Johnston, <a target="_blank" rel="noopener" href="https://www.davidrumsey.com/luna/servlet/detail/${plan.sheet}">Atlas to Alison’s History of Europe</a>, Edinburgh 1852. Scan © Cartography Associates, David Rumsey Map Collection.</p>
+      <p>3D uses modern <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a> elevations. Modern lakes, quarries and embankments are included. Landmarks used for the fit: <b>${plan.landmarks}</b>. Average error: <b>${plan.rms}</b> m.</p>
+      <p>DEM ${demCredit}</p>`
+const totalsTable=({totals,colours})=>`<details class="battleTotals" open><summary>Forces and losses</summary>
+      ${totals.map(([name,strength,losses],i)=>`<div><i style="background:${colours[i]}"></i><b>${name}</b><span>Strength</span><span>${strength}</span><span>Losses</span><span>${losses}</span></div>`).join('')}</details>`
+
+export function createBattle(data,battles,choose){
+  const {start,phases,armies,colours,units,places,clashes,sectors,joins,barrages}=data
+  const height=data.plan.height
+  const {date}=battles.find(b=>b.id===data.id)
+  extraTexts({...data.de,[date[0]]:date[1]})
   const el=document.createElement('dialog')
   el.id='battle'
-  el.setAttribute('aria-label','Battle of Waterloo')
+  el.classList.toggle('engraved',!data.campaign)
+  el.setAttribute('aria-label',data.title)
   const icon=i=>createElement(i).outerHTML
   el.innerHTML=`
     <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -56,15 +80,15 @@ export function createBattle(){
         </feComponentTransfer>
       </filter>
     </svg>
-    <div class="battleTop"><button aria-label="Back to terrain" id="backBattle">${icon(ArrowLeft)}</button>
-      <h1>Waterloo</h1><span>18 June 1815</span><div class="spacer"></div>
-      <button id="battleMusic" aria-label="Music · The British Grenadiers" title="The British Grenadiers · US Army Strings" aria-pressed="false">${icon(Music)}</button>
+    <div class="battleTop"><button aria-label="All battles" title="All battles" id="backBattle">${icon(ArrowLeft)}</button>
+      <h1><select id="battleChoice" aria-label="Battle">${battles.map(b=>`<option value="${b.id}"${b.id===data.id?' selected':''}>${b.year} · ${b.name[0]}</option>`).join('')}</select></h1><span>${date[0]}</span><div class="spacer"></div>
+      <button id="battleMusic" ${data.music?'':'hidden'} aria-label="Music · The British Grenadiers" title="The British Grenadiers · US Army Strings" aria-pressed="false">${icon(Music)}</button>
       <button id="battleMode" aria-pressed="false">3D terrain</button>
       <button id="plateOnly" aria-pressed="false">Original map</button></div>
     <div class="field"><div class="battleInfo" hidden><button aria-label="Close troop details" hidden>${icon(X)}</button><div class="unitReport"></div></div></div>
     <div class="field reliefField" hidden>
       <div class="reliefTools">
-        <label>Relief <select id="battleGain"><option>1</option><option selected>4</option><option>8</option><option>12</option><option>16</option></select>×</label>
+        <label>Relief <select id="battleGain">${[1,4,8,12,16].map(n=>`<option${n===data.gain?' selected':''}>${n}</option>`).join('')}</select>×</label>
         <label><input id="battleContours" type="checkbox">Contours</label>
       </div>
       <div class="detailControls">
@@ -77,7 +101,7 @@ export function createBattle(){
       <summary>Map legend <span class="keySwatches" aria-hidden="true">${colours.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${icon(ChevronDown)}</summary>
       <div class="keyContent">
         <div class="armyKey">${armies.map((name,i)=>`<span><i style="background:${colours[i]}"></i>${name}</span>`).join('')}</div>
-        <div class="battleKey">${[['Infantry','PIC'],['Cavalry','UB'],['Artillery','GB'],['Square','FG']].map(([type,code])=>`<span><svg class="glyph" viewBox="-22 -10 44 20" aria-hidden="true">${unitGlyph(type,code)}</svg>${type}</span>`).join('')}</div>
+        <div class="battleKey">${data.samples.map(([type,code])=>`<span><svg class="glyph" viewBox="-22 -10 44 20" aria-hidden="true">${unitGlyph(type,code)}</svg>${type}</span>`).join('')}</div>
         <div class="actionKey">
           <label><input type="checkbox" id="showActions" checked>Show battle actions</label>
           <div class="battleKey">
@@ -95,16 +119,9 @@ export function createBattle(){
       <p class="troopHint">Click a unit to keep its report open.</p>
       <div class="battleKicker">Battle phases · approximate times</div>
       <div class="phaseList">${phases.map(([time,name],i)=>`<button data-phase="${i}"><time>${time}</time>${name}</button>`).join('')}</div>
+      ${data.totals?totalsTable(data):''}
       <details><summary>Sources and interpretation</summary>
-      <p>Commanders identify initial commands or the indicated operation. Picton and Ponsonby died in battle. Arrows follow interpolated moves. Engagements indicate participation in a sector.</p>
-      <p><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle">Campaign order of battle</a> gives paper strengths and campaign losses, including earlier fighting. Allied losses cover 16–19 June. Young Guard losses include prisoners. <a target="_blank" rel="noopener" href="https://recursos.march.es/culturales/documentos/conferencias/4_54644.pdf?v=459375812#page=99">Prussian losses</a> cover Waterloo only. Parent units overlap. Never add the markers. A dash means unavailable.</p>
-      <p>Morning and pursuit follow the <a target="_blank" rel="noopener" href="https://erenow.org/ww/waterloo-battlefield-guide/15.php">battlefield chronology</a> and <a target="_blank" rel="noopener" href="https://www.encyclopaedia.com/wp-content/uploads/2025/09/95-40.pdf#page=198">Creasy’s account</a>. Music · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:British_Grenadiers.ogg">The British Grenadiers</a>, US Army Strings, 2007. A modern performance of a traditional march, public domain in the US.</p>
-      <p>Selected formations, schematic movements and compressed time. Dashed trails show recent movement. Symbols do not show troop strength. The printed positions on the <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Plan_of_the_Battle_Field_of_Waterloo.jpg">1908 plan</a> remain fixed. Select Original map to inspect them.</p>
-      <p>Crossed swords show areas of fighting. Dashed gold lines indicate approximate directions of artillery fire. These are interpretive cues, not recorded shots.</p>
-      <p>3D uses modern <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a> elevations, including later changes to the battlefield. Five landmarks give an approximate fit (39 m RMS). Drag to orbit, right-drag to pan, scroll to zoom, Shift + scroll to rotate.</p>
-      <p>DEM ${demCredit}</p>
-      <p>Symbols adapted from <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:PLAN_DU_CHAMP_DE_BATAILLE_DE_WATERLOO_(W.B._CRAAN,_1816).jpg">Craan’s 1816 key</a>, with a diagonal for cavalry and a hollow square for defensive formations. Army colours follow the 1908 plate.</p>
-      <p>Timing varies between accounts. See <a target="_blank" rel="noopener" href="https://library.brown.edu/cds/askb/waterloo/battle.html">Brown University</a> and the <a target="_blank" rel="noopener" href="https://www.nam.ac.uk/explore/battle-waterloo">National Army Museum</a>.</p></details>
+      ${data.sources||planSources(data)}</details>
     </div>
     <div class="battlePlayer">
       <div class="transport"><button id="prevPhase" aria-label="Previous phase">${icon(ChevronLeft)}</button><button id="playBattle"></button><button id="nextPhase" aria-label="Next phase">${icon(ChevronRight)}</button>
@@ -116,9 +133,9 @@ export function createBattle(){
   const get=s=>el.querySelector(s)
   const stopMusic=periodMusic(get('#battleMusic'),()=>el.open)
   const field=get('.field'),scene=document.createElement('div')
-  scene.innerHTML=`<img alt="Plan of the battle field of Waterloo, 1908" src="./waterloo.jpg" draggable="false">
-    <svg viewBox="0 0 1200 702" preserveAspectRatio="none" class="formations">
-      <g class="pursuit" pointer-events="none">${['French retreat','Prussian pursuit'].map((name,i)=>`<g><path fill="${colours[i+1]}" stroke="white" d="M-5 -25h10v30h8L0 25 -13 5h8Z"/><text y="-31">${name}</text></g>`).join('')}</g>
+  scene.innerHTML=`<img alt="${data.plan.alt}" src="${data.plan.image}" draggable="false">
+    <svg viewBox="0 0 1200 ${height}" preserveAspectRatio="none" class="formations">
+      <g class="pursuit" pointer-events="none">${(data.campaign?['French retreat','Prussian pursuit']:[]).map((name,i)=>`<g><path fill="${colours[i+1]}" stroke="white" d="M-5 -25h10v30h8L0 25 -13 5h8Z"/><text y="-31">${name}</text></g>`).join('')}</g>
       <g class="marches">${units.map(([army])=>`<path stroke="${colours[army]}"/>`).join('')}</g>
       <g class="combat">
         ${barrages.map(([, ,unit])=>`<g class="fire"><title>${unit[2]} · artillery fire</title><path/><path/><circle r="5"/></g>`).join('')}
@@ -127,7 +144,7 @@ export function createBattle(){
       ${places.map(([x,y,name])=>`<text x="${x}" y="${y}">${name}</text>`).join('')}
       ${units.map(([army,,name])=>`<g role="button" tabindex="0" aria-label="${name}" color="${colours[army]}"><g class="unitBadge"><line stroke="currentColor" stroke-width="2"/><g class="badgeBody"><rect x="-22" y="-10" width="44" height="20" fill="transparent" stroke="none"/><g class="glyph" aria-hidden="true"></g><g class="flags" aria-hidden="true"><path class="moving" fill="#163d39" d="M11 0L-7 -7 -4 0 -7 7Z"/><circle class="engaged" cx="-19" cy="-12" r="5" fill="#c63709"/></g></g></g><g class="tag" aria-hidden="true"><line stroke="currentColor" stroke-width="2"/><rect height="18" y="-9" rx="5"/><text y="4"></text></g></g>`).join('')}
     </svg>`
-  mapDetail(field,scene,5172/3024,5172)
+  const stopDetail=mapDetail(field,scene,data.plan.ratio,data.plan.scan)
   const layer=get('.formations'),info=get('.battleInfo')
   const relief=get('.reliefField'),mode=get('#battleMode')
   const labels=layer.querySelectorAll(':scope > text')
@@ -159,7 +176,7 @@ export function createBattle(){
       const g=fire[i]
       g.style.display=t>=from&&t<to?'':'none'
       if(g.style.display)return
-      const start=screen(position(unit[3],t)),end=screen(target)
+      const start=screen(position(unit,t)),end=screen(target)
       const path='M'+start.join(' ')+'L'+end.join(' ')
       const [,outline,line,shot]=g.children
       outline.setAttribute('d',path)
@@ -175,22 +192,22 @@ export function createBattle(){
   const list=[...el.querySelectorAll('[data-phase]')]
   const play=get('#playBattle'),range=get('.transport input'),speed=get('.transport select'),end=phases.length-1
   let t=start,phase=-1,frame=0,last,selected=-1
-  let reports=units.map(report)
+  let reports=units.map(unit=>report(unit,data))
   const picker=get('#unitMode')
   function markers(){
     const mode=picker.value
     get('.markerNote').innerHTML=tr({
       Activity:'➤ '+tr('Moving')+' · <i></i> '+tr('Engaging')+' · <i></i> '+tr('Firing'),
       Commanders:'Initial command or assault leader',
-      Troops:'Campaign strength · parent units overlap · — unavailable',
-      Casualties:'Final losses · campaign totals except Prussia (18 June) · — unavailable'
+      Troops:data.strengthNote||'Campaign strength · parent units overlap · — unavailable',
+      Casualties:data.campaign?'Final losses · campaign totals except Prussia (18 June) · — unavailable':'Losses where a source gives them · — unavailable'
     }[mode])
     get('.keyHint').textContent=mode==='Activity'?tr('Click a code for the full unit report.'):get('.markerNote').textContent
     layer.classList.toggle('hasTags',mode!=='Activity')
 
     nodes.forEach((node,i)=>{
       const {leader,strength,loss}=reports[i]
-      const text=mode==='Commanders'?leader.split(' · ')[0].split(' (')[0].replace(/^(Gen |Lt Col |Prince (of )?|Major |Marshal )/,''):mode==='Troops'?strength:loss
+      const text=mode==='Commanders'?(data.campaign?leader:tr(leader)).split(' · ')[0].split(' (')[0].replace(/^(Gen |Lt Col |Prince (of )?|Major |Marshal |Archduke |Grand Duke |Crown Prince |General |Marschall |Fürst |Erzherzog |Großfürst |Kronprinz |Erbprinz (von )?)/,''):mode==='Troops'?strength:loss
       const tag=node.querySelector('.tag')
       const width=Math.max(26,text.length*7+10)
       tag.children[1].setAttribute('width',width)
@@ -245,7 +262,7 @@ export function createBattle(){
       const heading='<strong>'+code+' · '+tr(name)+'</strong><br>'+tr(armies[army])+' · '+tr(node.dataset.type)+officer
       const activity='<br><b>'+node.dataset.activity+'</b>'
       const areas=Object.keys(sectors).filter(area=>sectors[area].includes(name))
-      const command=['Wellington','Napoleon','Blücher'][army]
+      const command=tr(data.commands[army])
       const extra=pinned?'<hr>'+tr('Army command')+' · '+command+(areas.length?'<br>'+tr('Actions')+' · '+areas.map(tr).join(' / '):''):''
       reportBody.innerHTML=heading+activity+'<br>'+figures+'<br>'+lossText+extra
       info.style.borderLeftColor=colours[army]
@@ -306,7 +323,7 @@ export function createBattle(){
     action()
     const boxes=[]
     nodes.forEach((node,i)=>{
-      const route=units[i][3]
+      const route=units[i]
       const pos=position(route,t)
       const prev=position(route,t-.35)
       const trail=trails[i]
@@ -318,9 +335,10 @@ export function createBattle(){
       const point=screen(pos)
       node.setAttribute('transform','translate('+point.join(' ')+')')
       placeTag(node,point,boxes)
-      const type=units[i][4]&&t>=7&&t<11?'Square':units[i][1]
+      const square=units[i][4]
+      const type=square&&t>=(square[0]??7)&&t<(square[1]??11)?'Square':units[i][1]
       const name=units[i][2]
-      const next=position(route,Math.min(13,t+.001))
+      const next=position(route,Math.min(lastKey(route),t+.001))
       const moving=next&&(next[0]!==pos[0]||next[1]!==pos[1])
       const fight=clashes.find(([from,to,,,sector])=>t>=from&&t<to&&t>=(joins[name]??0)&&sectors[sector].includes(name))
       const firing=barrages.some(([from,to,u])=>u===units[i]&&t>=from&&t<to)
@@ -345,11 +363,11 @@ export function createBattle(){
   }
   function refresh(){
     if(!relief.hidden)layer.setAttribute('viewBox','0 0 '+relief.clientWidth+' '+relief.clientHeight)
-    else layer.setAttribute('viewBox','0 0 1200 702')
+    else layer.setAttribute('viewBox','0 0 1200 '+height)
     labels.forEach((label,i)=>{
       const [x,y]=screen(places[i])
       label.setAttribute('x',x)
-      label.setAttribute('y',y+(relief.hidden?0:[18,15,-14,18,18,-16][i]))
+      label.setAttribute('y',y+(relief.hidden?0:data.labelOffsets?.[i]??0))
     })
     draw(t-start)
   }
@@ -360,7 +378,8 @@ export function createBattle(){
       if(!terrain){
         mode.textContent=tr('Loading…')
         const {battleTerrain}=await import('./battleTerrain.js')
-        terrain=await battleTerrain(relief,get('.field img'),refresh)
+        terrain=await battleTerrain(relief,get('.field img'),refresh,data)
+        if(!el.isConnected)return terrain.dispose()
       }
       field.hidden=active
       relief.hidden=!active
@@ -439,16 +458,16 @@ export function createBattle(){
     select(-1)
     stopMusic()
     pause()
-    if(location.hash.startsWith('#waterloo'))history.replaceState(null,'',location.pathname+location.search)
   }
   for(const option of picker.options)option.value=option.textContent
   const renderLabels=translateTemplate(el)
-  languageButton(get('.battleTop'))
-  onLanguage(()=>{
+  get('#battleChoice').onchange=e=>choose(e.target.value,!relief.hidden)
+  const stopButton=languageButton(get('.battleTop'))
+  const stopLabels=onLanguage(()=>{
     renderLabels()
-    el.setAttribute('aria-label',tr('Battle of Waterloo'))
+    el.setAttribute('aria-label',tr(data.title))
     mode.textContent=tr(relief.hidden?'3D terrain':'2D map')
-    reports=units.map(report)
+    reports=units.map(unit=>report(unit,data))
     nodes.forEach(node=>delete node.dataset.activity)
     fights.forEach((g,i)=>g.querySelector('title').textContent=tr('Fighting')+' · '+tr(clashes[i][4]))
     fire.forEach((g,i)=>g.querySelector('title').textContent=tr(barrages[i][2][2])+' · '+tr('artillery fire'))
@@ -457,5 +476,14 @@ export function createBattle(){
     draw(t-start)
     if(terrain)syncHand()
   })
+  el.destroy=()=>{
+    stopMusic()
+    pause()
+    stopButton()
+    stopLabels()
+    stopDetail()
+    terrain?.dispose()
+    el.remove()
+  }
   return el
 }

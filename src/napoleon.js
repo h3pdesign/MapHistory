@@ -1,0 +1,68 @@
+import {createElement,ArrowLeft} from 'lucide'
+import {t,language,onLanguage,languageButton} from './i18n.js'
+import {battles,loadBattle} from './battles/index.js'
+import {createBattle} from './waterloo.js'
+import './napoleon.css'
+
+// One overview for all battles. Only the battle on screen keeps its plan and terrain in memory.
+export function createNapoleon(notice){
+  const el=document.createElement('dialog')
+  el.id='battles'
+  el.innerHTML=`<div class="battleTop"><button data-back>${createElement(ArrowLeft).outerHTML}</button><h1></h1><span>1800–1815</span><div class="spacer"></div></div><div class="page"><p></p><div class="cards"></div></div>`
+  document.body.append(el)
+  const back=el.querySelector('[data-back]'),cards=el.querySelector('.cards')
+  let current,request=0
+  const setHash=hash=>history.replaceState(null,'',location.pathname+location.search+hash)
+
+  languageButton(el.querySelector('.battleTop'))
+  onLanguage(()=>{
+    const i=language==='de'?1:0
+    el.setAttribute('aria-label',t('Napoleonic Battles'))
+    el.querySelector('h1').textContent=t('Napoleonic Battles')
+    el.querySelector('p').textContent=t('Nine battles on printed plans and real terrain. Choose one to follow it phase by phase.')
+    back.title=t('Back to terrain')
+    back.setAttribute('aria-label',back.title)
+    cards.innerHTML=battles.map(b=>`<button data-battle="${b.id}"><img src="./battles/${b.id}-thumb.webp" alt="" loading="lazy"><span class="when">${b.date[i]}</span><strong>${b.name[i]}</strong><span>${b.place[i]}</span><span>${b.sides[i]}</span><span class="outcome">${b.outcome[i]}</span></button>`).join('')
+  })
+
+  function overview(){
+    if(!el.open)el.showModal()
+    setHash('#battles')
+  }
+  async function show(id,relief=false){
+    const turn=++request
+    if(!el.open)overview()
+    try{
+      if(current?.id!==id){
+        const data=await loadBattle(id)
+        if(turn!==request||!el.open)return
+        current?.view.destroy()
+        const view=createBattle(data,battles,show)
+        view.addEventListener('close',()=>{if(el.open)setHash('#battles')})
+        current={id,view}
+      }
+      const {view}=current
+      if(!view.open)view.showModal()
+      setHash('#'+id)
+      if(relief&&view.querySelector('.reliefField').hidden)view.querySelector('#battleMode').click()
+    }catch(error){
+      console.error(error)
+      if(current)current.view.querySelector('#battleChoice').value=current.id
+      notice(error.message,7000)
+    }
+  }
+  function close(){
+    request++
+    if(el.open)el.close()
+  }
+  cards.onclick=e=>{
+    const card=e.target.closest('[data-battle]')
+    if(card)show(card.dataset.battle)
+  }
+  back.onclick=close
+  el.onclose=()=>{
+    if(current?.view.open)current.view.close()
+    setHash('')
+  }
+  return {overview,show,close,get open(){return el.open}}
+}

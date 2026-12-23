@@ -90,15 +90,17 @@ function editPin(p) {
   })
 }
 let atlas,battle,research,questions
-async function openBattle(){
+async function openBattles(id,relief){
   try{
-    battle??=(await import('./waterloo.js')).createBattle()
-    battle.showModal()
-    if(location.hash==='#waterloo-3d')battle.querySelector('#battleMode').click()
+    battle??=(await import('./napoleon.js')).createNapoleon(notice)
+    if(id)await battle.show(id,relief)
+    else battle.overview()
   }catch(e){notice(e.message,7000)}
 }
-$('waterloo').onclick=openBattle
-if(['#waterloo','#waterloo-3d'].includes(location.hash))openBattle()
+$('waterloo').onclick=()=>openBattles()
+const battleLink=location.hash.match(/^#(marengo|austerlitz|jena|eylau|wagram|salamanca|borodino|leipzig|waterloo)(-3d)?$/)
+if(battleLink)openBattles(battleLink[1],!!battleLink[2])
+if(location.hash==='#battles')openBattles()
 async function openAtlas(historyMode=false){
   try{
     atlas??=(await import('./atlas.js')).createAtlas()
@@ -329,7 +331,7 @@ $('region').onclick=()=>{
   modal('Region')
   regions.forEach(r=>choice(r.id===d?.id?Check:Mountain,r.name,t(r.id==='rugen'?'Germany':'Denmark')+' · '+r.maps.map(m=>t(m.year)).join(', '),()=>r.id===d?.id?view.reset():changeRegion(()=>preset(r))))
   choice(Globe,'Discovering the World','Globe and world map · Expeditions',openAtlas)
-  choice(Landmark,'Waterloo · 1815','Belgium · Animated battle map',openBattle)
+  choice(Landmark,'Napoleonic Battles','1800–1815 · Nine animated battle maps',()=>openBattles())
   choice(Microscope,'Research view','Dated sites, time slices and figures for publication',openResearch)
   choice(BookOpenText,'Research questions','Social hierarchy in the Neolithic · Tests and results',openQuestions)
   choice(Plus,'Import region','Open a local elevation GeoTIFF',()=>file('dem'))

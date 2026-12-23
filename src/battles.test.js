@@ -1,0 +1,33 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {existsSync,readFileSync,statSync} from 'node:fs'
+import {battles} from './battles/index.js'
+
+const main=readFileSync('src/main.js','utf8')
+for(const entry of battles){
+  test(entry.id+' has consistent battle data',async()=>{
+    const {default:b}=await import(`./battles/${entry.id}.js`)
+    assert.equal(b.id,entry.id)
+    assert.ok(main.includes(entry.id),'direct link')
+    for(const file of [b.plan.image,`./battles/${b.id}-thumb.webp`])assert.ok(existsSync('public/'+file),file)
+    for(const key of ['name','date','place','sides','outcome'])assert.ok(entry[key].length===2&&entry[key].every(Boolean),key)
+    const inside=(x,y)=>x>=0&&x<=1200&&y>=0&&y<=b.plan.height
+    const names=b.units.map(u=>u[2])
+    assert.equal(new Set(names).size,names.length)
+    if(b.grid){
+      assert.equal(statSync('public/'+b.grid.file).size,2*b.grid.nx*b.grid.ny)
+      for(const [en,de] of Object.entries(b.de))assert.ok(en&&de&&en!=='undefined',en)
+      for(const [,,,path,,until] of b.units){
+        path.forEach(([t,x,y],i)=>assert.ok(inside(x,y)&&t<b.phases.length&&(!i||t>path[i-1][0])))
+        assert.ok(until<b.phases.length)
+      }
+    }
+    for(const [from,to,x,y,sector] of b.clashes){
+      assert.ok(from<to&&inside(x,y),sector)
+      assert.ok(b.sectors[sector].every(name=>names.includes(name)),sector)
+    }
+    for(const [from,to,unit,target] of b.barrages){
+      assert.ok(from<to&&inside(...target)&&unit[3][0][0]<=from&&to<=(unit[5]??13)+.001,unit[2])
+    }
+  })
+}
