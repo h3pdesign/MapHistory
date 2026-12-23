@@ -3,8 +3,9 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {createElement,ArrowLeft,FolderOpen,Download,Plus,Minus,Maximize,ChevronLeft,ChevronRight,Play,Pause,X} from 'lucide'
 import {language,t,onLanguage,languageButton,translateTemplate} from './i18n.js'
 import de from './research.de.json' with {type:'json'}
-import {readDEM} from './geo.js'
+import {readDEM,readDetail} from './geo.js'
 import {makeTerrain} from './terrain.js'
+import {createSurface,fromGrid,sideMaterial} from './relief.js'
 import {trackpad} from './trackpad.js'
 import {download,demCredit} from './export.js'
 import {groups,bases,coarse,parseCSV,toCSV,fromRegister,fromCatalogue,fromAtlas,readAtlas,selectSites,temporalSum,weightClass,classes,niceStep} from './researchData.js'
@@ -253,47 +254,85 @@ export function createResearch() {
     draw()
   }
 
-  // 3D uses the same terrain mesh as the main viewer, without its decorative side.
+  // One WebGL canvas below the symbols shows the relief of the map and the 3D terrain.
+  let surface
+  try{
+    surface=createSurface()
+    $('stage').prepend(surface.canvas)
+    surface.canvas.addEventListener('webglcontextrestored',()=>{if(relief&&mode==='terrain')relief.request();else draw()})
+  }catch{}
+  // An atlas brings its own shaded relief and water levels. It keeps the plain image, as do browsers without WebGL 2.
+  const plain=()=>!surface||!!model.shade||!!model.water.length
+  const mapRatio=()=>Math.min(3,Math.max(1,devicePixelRatio))
+  function drawSurface(ratio=mapRatio()) {
+    const [x,y,right,bottom]=surface.fit(box,ratio)
+    surface.uniforms.interval.value=$('contours').checked?interval():0
+    surface.drawMap([...unproject(x,y),...unproject(right,bottom)])
+  }
+  // Closer views carry a finer contour interval.
+  function interval() {
+    const step=contourStep(model)
+    if(plain()||mode==='terrain'||view.k<2.5)return step
+    return Math.min(step,Math.max(5,niceStep(step*12/(view.k<6?2:view.k<14?4:8),12)))
+  }
+
+  // 3D uses the same terrain mesh as the main viewer.
   function openRelief() {
-    const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})
-    const canvas=renderer.domElement
-    canvas.setAttribute('aria-hidden','true')
-    $('stage').prepend(canvas)
+    const {renderer,canvas}=surface
     const scene=new T.Scene(),camera=new T.OrthographicCamera()
-    const surface=$('map')
-    const controls=new OrbitControls(camera,surface)
+    const controls=new OrbitControls(camera,$('map'))
     Object.assign(controls,{minPolarAngle:.001,maxPolarAngle:1.35,minZoom:.5,maxZoom:30})
-    const terrain=makeTerrain({...model.grid,coastal:model.coastal})
+    const terrain=makeTerrain({...model.grid,coastal:model.coastal,smoothing:1})
+    const side=sideMaterial()
     terrain.rim.material.dispose()
-    terrain.rim.material=new T.MeshBasicMaterial({color:0xc9cccb,side:T.DoubleSide})
-    terrain.shadow.visible=false
-    scene.add(terrain.mesh,terrain.rim)
+    terrain.rim.material=side
+    const drape=terrain.mesh.material
+    if(!plain())terrain.mesh.material=surface.material
+    scene.add(terrain.mesh,terrain.rim,terrain.shadow)
     const {width,depth,nx,ny,min,max}=model.grid
-    const size=Math.max(width,depth),heights=terrain.mesh.geometry.attributes.position
+    const size=Math.max(width,depth),foot=size*.036,heights=terrain.mesh.geometry.attributes.position
     const settings={gain:+$('gain').value,shade:false,contours:false,opacity:1,flat:false}
+    const phi=.86,theta=.35
     let pending
     const point=new T.Vector3()
+    const screen=()=>{point.project(camera);return [box.x+(point.x+1)*box.w/2,box.y+(1-point.y)*box.h/2]}
+    // Extent of the whole block on the screen in the opening view.
+    function frame() {
+      const top=(max-min)*settings.gain,xs=[],ys=[]
+      for(const x of [-width/2,width/2])for(const z of [-depth/2,depth/2]){
+        xs.push(x*Math.cos(theta)-z*Math.sin(theta))
+        for(const y of [-foot,top])ys.push(y*Math.sin(phi)-(x*Math.sin(theta)+z*Math.cos(theta))*Math.cos(phi))
+      }
+      const [low,high]=[Math.min(...ys),Math.max(...ys)]
+      return {w:Math.max(...xs)-Math.min(...xs),h:high-low,middle:(high+low)/2/Math.sin(phi)}
+    }
     const self={
       canvas,
       project(u,v){
         const i=T.MathUtils.clamp(Math.round(u*(nx-1)),0,nx-1),j=T.MathUtils.clamp(Math.round(v*(ny-1)),0,ny-1)
-        point.set((u-.5)*width,(heights.getY(j*nx+i)-min)*settings.gain,(v-.5)*depth).project(camera)
-        return [box.x+(point.x+1)*box.w/2,box.y+(1-point.y)*box.h/2]
+        point.set((u-.5)*width,(heights.getY(j*nx+i)-min)*settings.gain,(v-.5)*depth)
+        return screen()
       },
-      render(){renderer.render(scene,camera)},
+      // A point on the lower edge of the block.
+      projectFoot(u,v){point.set((u-.5)*width,-foot,(v-.5)*depth);return screen()},
+      render(ratio=Math.min(2,devicePixelRatio)){
+        surface.fit(box,ratio)
+        surface.uniforms.interval.value=$('contours').checked?interval():0
+        surface.uniforms.gain.value=settings.gain
+        surface.uniforms.top.value=max
+        Object.assign(side.uniforms,{gain:{value:settings.gain},base:{value:min},interval:{value:contourStep(model)},foot:{value:foot}})
+        renderer.render(scene,camera)
+      },
       request(){pending??=requestAnimationFrame(()=>{pending=null;if(relief===self&&mode==='terrain'){self.render();draw()}})},
       resize(){
-        Object.assign(canvas.style,{left:box.x+'px',top:box.y+'px'})
-        renderer.setPixelRatio(Math.min(2,devicePixelRatio))
-        renderer.setSize(box.w,box.h)
-        const unit=Math.max((width*.9+depth*.4)/(box.w*.95),(depth*.75+width*.3+(max-min)*settings.gain)/(box.h*.95))
+        const {w,h}=frame(),unit=Math.max(w/Math.max(40,box.w-70),h/Math.max(40,box.h-90))
         Object.assign(camera,{left:-box.w*unit/2,right:box.w*unit/2,top:box.h*unit/2,bottom:-box.h*unit/2,near:size*.01,far:size*15})
         camera.updateProjectionMatrix()
         self.request()
       },
       reset(){
-        controls.target.set(0,(max-min)*settings.gain*.3,0)
-        camera.position.setFromSphericalCoords(size*5,.8,.35).add(controls.target)
+        controls.target.set(0,frame().middle,0)
+        camera.position.setFromSphericalCoords(size*5,phi,theta).add(controls.target)
         camera.zoom=1
         controls.update()
         self.resize()
@@ -304,15 +343,13 @@ export function createResearch() {
       azimuth:()=>controls.getAzimuthalAngle(),
       rotate:degrees=>controls.rotateLeft(-degrees*Math.PI/180),
       swipe:(dx,dy)=>{controls.rotateLeft(dx*Math.PI/box.h);controls.rotateUp(dy*Math.PI/box.h)},
-      show(on){canvas.hidden=!on;controls.enabled=on},
+      show(on){controls.enabled=on},
       dispose(){
         cancelAnimationFrame(pending)
         controls.dispose()
         terrain.setImage(null)
-        for(const o of [terrain.mesh,terrain.rim,terrain.shadow]){o.geometry.dispose();o.material.dispose()}
-        renderer.dispose()
-        renderer.forceContextLoss()
-        canvas.remove()
+        for(const o of [terrain.mesh,terrain.rim,terrain.shadow])o.geometry.dispose()
+        for(const m of [drape,side,terrain.shadow.material])m.dispose()
       }
     }
     controls.addEventListener('change',self.request)
@@ -323,7 +360,8 @@ export function createResearch() {
     if(next==='terrain'){
       if(!model?.grid)return
       try{
-        if(!relief){relief=openRelief();relief.image(composite());relief.reset()}
+        if(!surface)throw Error()
+        if(!relief){relief=openRelief();if(plain())relief.image(composite());relief.reset()}
       }catch{notice('Enable WebGL 2 and hardware acceleration to view terrain.');return}
     }
     mode=next
@@ -349,6 +387,18 @@ export function createResearch() {
   }
   async function updateBase() {
     const mine=++ticket,target=model
+    if(target.grid&&!plain()){
+      const {uniforms}=surface,[low,high]=elevationRange(target)
+      uniforms.low.value=low
+      uniforms.high.value=high
+      // Low country needs a stronger light than hills.
+      uniforms.stress.value=reliefFactor*T.MathUtils.clamp((250/(high-low))**.4,.7,1.6)
+      uniforms.tinted.value=$('tinted').checked
+      tone.land.forEach((c,i)=>uniforms.ramp.value[i].set(...c.map(v=>v/255)))
+      keys()
+      relief?.request()
+      return draw()
+    }
     const canvas=await basemap(target,$('contours').checked,$('tinted').checked)
     const level=target.water[$('water').value]
     const water=level?await loadImage(level.png):null
@@ -430,6 +480,25 @@ export function createResearch() {
     return `<g transform="translate(${x} ${y}) rotate(${angle})" ${font}><path d="M0 -15L5.5 7L0 3.5L-5.5 7Z" fill="#191919" stroke="#fff" stroke-width=".8"/><text y="19" font-size="11" font-weight="600" text-anchor="middle" fill="#191919" stroke="#fff" stroke-width="3" paint-order="stroke">N</text></g>`
   }
   const subtitle=()=>num(sites.filter(s=>slice<0||weight(s)).length)+' '+tr('sites')+(model.crs?' · '+model.crs:'')
+  // Coordinates along the lower edges of the block that face the viewer.
+  function blockScale() {
+    const parts=[],angle=relief.azimuth(),[west,south,east,north]=model.bounds
+    const inside=([x,y])=>x>box.x+22&&x<box.x+box.w-22&&y>box.y+12&&y<box.y+box.h-30
+    for(const axis of [0,1]){
+      const facing=axis?Math.sin(angle):Math.cos(angle),fixed=facing>=0?1:0
+      if(Math.abs(facing)<.12)continue
+      const [a,b]=axis?[south,north]:[west,east]
+      const at=(v,out)=>{const t=(v-a)/(b-a);return axis?relief.projectFoot(fixed?1+out:-out,1-t):relief.projectFoot(t,fixed?1+out:-out)}
+      // As many labels as fit along the edge.
+      const [p,q]=at(a,0),[r,s]=at(b,0),step=niceStep(b-a,T.MathUtils.clamp(Math.hypot(p-r,q-s)/(axis?60:85),1.2,8))
+      for(let i=Math.ceil(a/step);i*step<=b;i++){
+        const [x,y]=at(i*step,0),[u,v]=at(i*step,.05),l=Math.hypot(u-x,v-y)||1,dx=(u-x)/l,dy=(v-y)/l
+        if(!inside([x+dx*30,y+dy*20]))continue
+        parts.push(`<path d="M${x} ${y}L${x+dx*6} ${y+dy*6}" stroke="#191919" stroke-width=".8"/><text stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" x="${x+dx*12}" y="${y+dy*14+5}" text-anchor="${dx>.35?'start':dx<-.35?'end':'middle'}">${label(i*step,axis,step)}</text>`)
+      }
+    }
+    return parts
+  }
   function drawFrame() {
     const parts=[],{x,y,w,h}=box,band=4
     if(mode==='map'){
@@ -455,7 +524,7 @@ export function createResearch() {
       parts.push(`<path d="${steps[0].flatMap(u=>steps[1].map(v=>`M${u-4} ${v}h8M${u} ${v-4}v8`)).join('')}" stroke="#191919" stroke-opacity=".45" stroke-width=".8"/>`)
       parts.push(`<rect x="${x-band}" y="${y-band}" width="${w+2*band}" height="${h+2*band}" fill="none" stroke="#191919" stroke-width=".8"/>`)
       parts.push(scaleBar(x+20,y+h-18,Math.min(150,w/3)))
-    }
+    }else parts.push(...blockScale(),`<text x="${x+16}" y="${y+h-16}" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${esc(tr('Vertical exaggeration'))} ${$('gain').value}×</text>`)
     return `<g ${font} font-size="10.5" fill="#444">${parts.join('')}</g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#191919" stroke-width=".8"/>
       <g ${font}><text x="${x-band}" y="${y-28}" font-size="15" font-weight="650" fill="#191919">${esc(tr(model.name))}, ${esc($('slice').textContent)}</text><text x="${x-band}" y="${y-12}" font-size="11" fill="#555">${esc(subtitle())}</text></g>`+
       northArrow(x+w-24,y+28,mode==='map'?0:relief.azimuth()*180/Math.PI)
@@ -464,6 +533,12 @@ export function createResearch() {
     if(!model||!W)return
     fit()
     $('base').style.display=mode==='map'?'':'none'
+    if(surface){
+      const shown=mode==='terrain'||!!model.grid&&!plain()
+      surface.canvas.hidden=!shown
+      if(shown&&mode==='map')drawSurface()
+      if(model.grid)$('interval').textContent=num(interval())+' m'
+    }
     const image=$('base').firstElementChild
     if(image&&mode==='map'){
       const [x,y]=mapPoint(0,0),[a,b]=mapPoint(1,1)
@@ -565,7 +640,7 @@ export function createResearch() {
     $('count').textContent=num(sites.length)+' '+tr('of')+' '+num(total)+' '+tr('sites meet the dating rule')
     if(model.kind==='atlas')$('count').textContent=num(sites.length)+' '+tr('sites')
     $('gainValue').textContent=$('gain').value+'×'
-    $('interval').textContent=model.grid?num(contourStep(model))+' m':''
+    $('interval').textContent=model.grid?num(interval())+' m':''
   }
   const edgeKey=kind=>{
     const [stroke,dash,name]=evidence[kind]||evidence.hypothetical
@@ -633,8 +708,9 @@ export function createResearch() {
     return `<h2>${esc(tr('Dating and reading'))}</h2>${list(method)}
       ${excluded.length?`<h2>${esc(tr('Not on the map'))}</h2>${list(excluded)}`:''}
       <h2>${esc(tr('Map'))}</h2><dl>${row('Coordinates',esc(model.crs))}${row('Terrain',esc(tr(model.terrainSource||'No terrain model')))}
+      ${model.spacing?row('Grid spacing',num(model.spacing)+' m')+row('Water',esc(tr('Copernicus water body mask, modern lakes and rivers'))):''}
       ${land&&model.geographic?row('Overview map','Natural Earth'):''}
-      ${model.grid&&!model.shade?row('Hillshading',`315° / 45°, ${reliefFactor}×`):''}</dl>
+      ${model.grid&&!model.shade?row('Hillshading',plain()?`315° / 45°, ${reliefFactor}×`:esc(tr('Main light 315° / 45°, with softer light from west and north. Its strength adapts to the scale.'))):''}</dl>
       ${model.coastal?`<p>${esc(tr('Modern coastline and modern surface. Prehistoric shorelines differ.'))}</p>`:''}
       <h2>${esc(tr('Sources'))}</h2>${list(model.sources.map(s=>`${link(s.url,s.title)}<br><small>${esc([s.restricted&&tr('Restricted source'),s.rights,s.date].filter(Boolean).join(' · '))}</small>`))}
       <p>${esc(tr('Files you open stay on this device.'))} ${esc(tr('The bundled study regions come from a GeoPackage database. Export it for QGIS or PostGIS. Its OpenStreetMap records are licensed under the ODbL.'))}</p>`
@@ -731,6 +807,11 @@ export function createResearch() {
     ticket++
     model=next
     baseCanvas=waterImage=null
+    if(model.grid&&!plain()){
+      surface.field(fromGrid(model.grid,model.coastal),model)
+      const [low,high]=elevationRange(model)
+      $('gain').value=T.MathUtils.clamp(Math.round(.022*Math.max(model.width,model.depth)/(high-low)),2,20)
+    }else $('gain').value=6
     $('base').innerHTML=''
     selected=null;slice=-1;query='';tab='sites'
     for(const g of groups)visible.add(g)
@@ -748,6 +829,20 @@ export function createResearch() {
     refresh()
     await updateBase()
   }
+  // The detailed grid takes longer to load, so it replaces the overview once it is there.
+  async function refine(id,target) {
+    try{
+      const response=await fetch(`./research/${id}-detail.tif`)
+      if(!response.ok)return
+      const detail=await readDetail(await response.arrayBuffer())
+      if(model!==target)return
+      surface.field(detail,target)
+      target.spacing=target.width/detail.nx
+      panel()
+      relief?.request()
+      draw()
+    }catch{}
+  }
   let current,loading=0
   async function preset(id) {
     const register=registers.find(r=>r.id===id),mine=++loading
@@ -763,6 +858,7 @@ export function createResearch() {
       $('dataset').value=id
       await show(next)
       if(mine===loading)notice('')
+      if(!register&&surface)refine(id,next)
     }catch(e){if(mine===loading){$('dataset').value=current;notice(e.message)}}
   }
   let imported
@@ -803,7 +899,7 @@ export function createResearch() {
     }
     return lines
   }
-  function figure() {
+  function figure(picture=true) {
     draw()
     // Everything aligns with the neat line, so narrow regions leave no empty margins.
     const width=Math.max(box.w,560),left=box.x,right=left+width,inset=model.geographic&&land?150:0
@@ -839,7 +935,7 @@ export function createResearch() {
       'n = '+num(drawn.length)+(model.kind==='atlas'?'':`; ${tr('longest dating interval')} ${num(+$('span').value)} ${tr('years')}`),
       tr('Coordinates')+': '+model.crs,
       model.terrainSource&&tr('Terrain')+': '+tr(model.terrainSource)+(mode==='terrain'?`, ${$('gain').value}× ${tr('exaggerated')}`:''),
-      $('contours').checked&&tr('Contour lines')+': '+num(contourStep(model))+' m',
+      $('contours').checked&&tr('Contour lines')+': '+num(interval())+' m',
       inset&&tr('Overview map')+': Natural Earth',
       model.kind!=='atlas'&&tr('Sources')+': '+model.sources.filter(s=>closed||!s.restricted).map(s=>[s.title,s.rights,s.date].filter(Boolean).join(', ')).join('; ')
     ].filter(Boolean).join('. ').replace(/\.?$/,'.')
@@ -853,16 +949,20 @@ export function createResearch() {
     const notes=below+(chartHeight?chartHeight+42:0)
     const lines=wrap(note,Math.floor(width/5.2))
     const top=box.y-52,height=notes+lines.length*14+8-top
+    const x0=left-margin.left,w=width+margin.left+margin.right
     const map=$('map').cloneNode(true)
     map.querySelector('[data-id=base]').style.display=''
     map.querySelector('[data-id=data]').innerHTML=drawData(true)
-    if(mode==='terrain'){
-      relief.render()
-      map.querySelector('[data-id=base]').innerHTML=`<image x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" href="${relief.canvas.toDataURL('image/png')}"/>`
+    if(picture&&(mode==='terrain'||model.grid&&!plain())){
+      // Same resolution as the 300 dpi export.
+      const ratio=Math.min(300/96,8000/w,4096/Math.max(box.w,box.h)),paint=r=>mode==='terrain'?relief.render(r):drawSurface(r)
+      paint(ratio)
+      const href=surface.canvas.toDataURL('image/png')
+      paint()
+      map.querySelector('[data-id=base]').innerHTML=`<image x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" preserveAspectRatio="none" href="${href}"/>`
     }
     for(const node of map.querySelectorAll('[data-id],[data-site]')){node.removeAttribute('data-id');node.removeAttribute('data-site')}
     const part=letter=>chartHeight?`<tspan font-weight="650">(${letter})</tspan> `:''
-    const x0=left-margin.left,w=width+margin.left+margin.right
     return {width:w,height,name:(tr(model.name)+(closed?'-RESTRICTED':'')+'-'+(slice<0?'all':model.slices[slice].map(Math.abs).join('-'))).replace(/[^\p{L}\p{N}-]+/gu,'-'),
       svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${height}" viewBox="${x0} ${top} ${w} ${height}"><rect x="${x0}" y="${top}" width="${w}" height="${height}" fill="#fff"/>
       ${new XMLSerializer().serializeToString(map).replace(/^<svg[^>]*>/,'<g>').replace(/<\/svg>$/,'</g>')}
@@ -885,7 +985,7 @@ export function createResearch() {
         slice_from:slice<0?'':model.slices[slice][0],slice_to:slice<0?'':model.slices[slice][1],[model.kind==='atlas'?'probability':'aoristic_weight']:slice<0?'':weight(s).toFixed(4),
         dating:s.used.filter(f=>f.interval).map(f=>f.interval.join('..')).join('; '),dating_basis:basisAt(s)||'',restricted:s.restricted?'yes':'',source:s.source}))
       if(!rows.length)return notice('No sites to export.')
-      return download('\uFEFF'+toCSV(rows),figure().name+'.csv','text/csv')
+      return download('\uFEFF'+toCSV(rows),figure(false).name+'.csv','text/csv')
     }
     const f=figure()
     if(kind==='svg')return download(f.svg,f.name+'.svg','image/svg+xml')
