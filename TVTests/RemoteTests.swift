@@ -65,6 +65,31 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:10))
     }
 
+    /// Many events share the exact position of Alexandria, so all of them must open from the card and in full screen.
+    func testSharedPlace() {
+        let app=launch("history",["-find","Alexandria"])
+        let first=app.buttons.matching(NSPredicate(format:"label CONTAINS 'Foundation of Alexandria'")).firstMatch
+        focus(first,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label ENDSWITH ' events here'")).firstMatch.waitForExistence(timeout:10))
+        snapshot("Events at one place")
+        remote.press(.right)
+        let rows=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'here '"))
+        focus(rows.element(boundBy:3),.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH '4 / '")).firstMatch.waitForExistence(timeout:10))
+        snapshot("Another event at one place")
+        focus(app.buttons["Full screen"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.descendants(matching:.any)["fullMap"].firstMatch.waitForExistence(timeout:10))
+        var seen=Set<String>()
+        let counter=app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Select shows the next'")).firstMatch
+        XCTAssertTrue(counter.waitForExistence(timeout:10))
+        for _ in 0..<4 {seen.insert(counter.label);remote.press(.select);sleep(1)}
+        XCTAssertEqual(seen.count,4)
+        snapshot("One place in full screen")
+    }
+
     func testExpeditions() {
         let app=launch("expeditions/0")
         focus(app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Select Hanno'")).firstMatch,.down,in:app)

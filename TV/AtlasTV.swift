@@ -443,25 +443,55 @@ private struct EventCard: View {
     var body: some View {
         let kind=EventKind.named(event.category),i=group.firstIndex { $0.id==event.id } ?? 0
         Card(tone:kind.color) {
-            Text([event.date(tr),tr(event.place),tr(kind.name)].filter { !$0.isEmpty }.joined(separator:" · ")).font(.caption24).foregroundStyle(kind.color)
+            HStack(spacing:12) {
+                Text([event.date(tr),tr(event.place),tr(kind.name)].filter { !$0.isEmpty }.joined(separator:" · ")).font(.caption24).foregroundStyle(kind.color)
+                Spacer(minLength:0)
+                if interactive {IconButton(title:tr("Close","Schließen"),icon:"xmark",action:close)}
+            }
             Text(tr(event.title)).font(.story(36)).fixedSize(horizontal:false,vertical:true)
             Text(tr(event.note)).font(.copy).lineSpacing(4).fixedSize(horizontal:false,vertical:true)
             Text([event.source,URL(string:event.url)?.host()?.replacing(/^www\./,with:"") ?? ""].filter { !$0.isEmpty }.joined(separator:" · ")).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(1)
-            if interactive {
-                HStack(spacing:12) {
-                    if !event.route.isEmpty {
-                        Button(action:follow) {Label(tr("Follow the journey","Reise verfolgen"),systemImage:"play.fill")}.buttonStyle(.tv(.prominent))
+            if interactive,!event.route.isEmpty {
+                Button(action:follow) {Label(tr("Follow the journey","Reise verfolgen"),systemImage:"play.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
+            }
+            if group.count>1 {
+                Divider().padding(.vertical,4)
+                HStack {
+                    Text(tr("\(group.count) events here","\(group.count) Ereignisse hier")).font(.caption24)
+                    Spacer()
+                    Text(interactive ? "\(i+1) / \(group.count)":tr("\(i+1) / \(group.count) · Select shows the next","\(i+1) / \(group.count) · Auswahl zeigt das nächste")).font(.system(size:20)).monospacedDigit().foregroundStyle(Color.quiet)
+                }
+                if interactive {
+                    ScrollViewReader { scroll in
+                        ScrollView {
+                            LazyVStack(spacing:4) {
+                                ForEach(group) { other in
+                                    Button {pick(other)} label: {row(other)}
+                                        .buttonStyle(.tv(.row,on:other.id==event.id)).id(other.id)
+                                        .accessibilityIdentifier("here \(other.id)")
+                                }
+                            }.padding(8)
+                        }.frame(height:min(250,Double(group.count)*66+16))
+                            .onChange(of:event.id,initial:true) {scroll.scrollTo(event.id,anchor:.center)}
                     }
-                    if group.count>1 {
-                        IconButton(title:tr("Previous here","Vorheriges hier"),icon:"chevron.left") {pick(group[max(0,i-1)])}
-                        Text("\(i+1) / \(group.count)").font(.small).monospacedDigit()
-                        IconButton(title:tr("Next here","Nächstes hier"),icon:"chevron.right") {pick(group[min(group.count-1,i+1)])}
+                }else {
+                    // The map keeps the remote in full screen, so show the neighbours of the open event.
+                    let from=max(0,min(group.count-5,i-2))
+                    ForEach(group[from..<min(group.count,from+5)]) { other in
+                        row(other).padding(.horizontal,12).padding(.vertical,5)
+                            .background(other.id==event.id ? Color.accent.opacity(0.14):.clear,in:RoundedRectangle(cornerRadius:8))
                     }
-                    Spacer(minLength:0)
-                    IconButton(title:tr("Close","Schließen"),icon:"xmark",action:close)
-                }.padding(.top,6)
+                }
             }
         }.frame(width:560).focusSection()
+    }
+    private func row(_ other:Event)->some View {
+        HStack(spacing:12) {
+            Circle().fill(EventKind.named(other.category).color).frame(width:12,height:12)
+            Text(tr(other.title)).lineLimit(1)
+            Spacer(minLength:8)
+            Text(other.date(tr)).monospacedDigit().foregroundStyle(Color.quiet).lineLimit(1).fixedSize()
+        }.font(.system(size:21)).frame(maxWidth:.infinity,alignment:.leading)
     }
 }
 
