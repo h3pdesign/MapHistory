@@ -10,6 +10,7 @@ import {periodMusic} from './periodMusic.js'
 import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
+import {romanMap} from './romanMap.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import './atlas.css'
@@ -34,6 +35,7 @@ const charts={
   roberts1784:roberts,
   'roberts-detail':roberts,
   sharpe1847:{author:'Lowry & Sharpe',credit:'Lowry & Sharpe 1847',file:'World_on_Mercator%27s_projection,_1847.jpg'},
+  rome200:{author:'Itiner-e · Pleiades · AWMC',credit:'Itiner-e · Pleiades · AWMC',source:'https://github.com/h3pdesign/MapHistory#roman-empire',vector:true},
   spruner500:{author:'Karl von Spruner',credit:'Spruner · 500',file:'K.v._Spruner%27s_histor._Atlas_N%C2%BA_3_-_Europa_im_Anfange_des_VI._Jahrhunderts.jpg',bounds:[-24,25,66,72],detail:true},
   janvier1762:{author:'Jean Janvier',credit:'Janvier 1762',source:'https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~327995~90096530',bounds:[-34,28,76,74],detail:true},
   europe1812:{author:'Andriveau-Goujon',credit:'Andriveau-Goujon · 1812',source:'https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~202831~3001102',bounds:[-24,28,56,66],detail:true},
@@ -139,6 +141,7 @@ export function createAtlas(){
             <option value="sharpe1847">1847 · Lowry &amp; Sharpe</option>
           </optgroup>
           <optgroup label="Europa">
+            <option value="rome200">200 · Römisches Reich</option>
             <option value="spruner500">500 · Spruner</option>
             <option value="janvier1762">1762 · Janvier</option>
             <option value="europe1812">1812 · Andriveau-Goujon</option>
@@ -210,14 +213,39 @@ export function createAtlas(){
     draw()
   }
   const chartChoice=get('chartChoice')
-  let selectedChart=chartChoice.value
+  const rome=romanMap(()=>draw())
+  // The Roman map is drawn over the relief, so the last scanned sheet stays loaded.
+  let selectedChart=chartChoice.value,scan=selectedChart,automatic=false
+  function selectChart(name){
+    chartChoice.value=selectedChart=name
+    if(!charts[name].vector)scan=name
+    get('chartCredit').textContent=charts[name].author
+    el.querySelector('.sheetControl img').src='./'+(name==='roberts-detail'?'roberts1784':name)+'.webp'
+  }
+  // The Roman world opens with its map unless another sheet is already on.
+  async function regionChart(){
+    const roman=()=>historical&&get('historyArea').value==='R'
+    if(!roman()){
+      if(!automatic)return
+      automatic=old.checked=false
+      selectChart(scan)
+      sheet()
+    }else if(!old.checked){
+      try{await rome.load()}catch{return}
+      if(!roman()||old.checked||chartChoice.disabled)return
+      selectChart('rome200')
+      automatic=old.checked=true
+      sheet()
+    }
+  }
+  el.addEventListener('change',e=>{if(e.target.id==='historyArea')regionChart()})
   chartChoice.onchange=async()=>{
     chartChoice.disabled=true
     try{
-      await paint.setChart(chartChoice.value,charts[chartChoice.value])
-      selectedChart=chartChoice.value
-      get('chartCredit').textContent=charts[selectedChart].author
-      el.querySelector('.sheetControl img').src='./'+(selectedChart==='roberts-detail'?'roberts1784':selectedChart)+'.webp'
+      const name=chartChoice.value
+      await (charts[name].vector?rome.load():paint.setChart(name,charts[name]))
+      automatic=false
+      selectChart(name)
       old.checked=true
       if(+alpha.value===0)alpha.value=75
       get('sheetError').hidden=true
@@ -304,8 +332,10 @@ export function createAtlas(){
       chartBefore=old.checked
       old.checked=false
       chronicle.open()
+      regionChart()
     }else{
       chronicle.close()
+      regionChart()
       old.checked=chartBefore
       overview()
     }
@@ -337,7 +367,8 @@ export function createAtlas(){
     projection.scale(scale).clipExtent([[0,0],[w,h]])
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
-    paint?.({w,h,dpr,globe,lon,lat,projection,blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1})
+    const roman=blend&&charts[selectedChart].vector&&{projection,globe,lon,lat,tilt,w,h,alpha:blend}
+    paint?.({w,h,dpr,globe,lon,lat,projection,blend:roman?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1})
     const path=geoPath(projection,ctx)
     function stroke(shape,ink,width,fill){
       ctx.beginPath();path(shape)
@@ -350,9 +381,10 @@ export function createAtlas(){
     }else{
       stroke(sphere,'#ffe7b077',1)
     }
-    if(paint&&zoom>1.8&&blend<.3)streams(projection,w,h)
-    if(blend<.8)stroke(grid,'#233c3c35',.6)
+    if(paint&&zoom>1.8&&(roman||blend<.3))streams(projection,w,h)
+    if(roman||blend<.8)stroke(grid,'#233c3c35',.6)
     ctx.lineJoin=ctx.lineCap='round'
+    if(roman)rome.base(ctx,roman)
     const key=get('routeKey')
     key.hidden=historical?!comparison:!lines.length
     function route(geometry,ink,width){
@@ -368,9 +400,11 @@ export function createAtlas(){
     if(historical){
       hits=[]
       if(comparison)for(const f of lines)route(f.geometry,color(f),1.8)
-      chronicle.render(projection,globe?[lon,lat]:null,w,h,comparison?lines.length:0,zoom,ctx)
+      const boxes=chronicle.render(projection,globe?[lon,lat]:null,w,h,comparison?lines.length:0,zoom,ctx)
+      if(roman)rome.places(ctx,roman,boxes)
       return
     }
+    if(roman)rome.places(ctx,roman)
     if(tour){
       ctx.setLineDash([4,6])
       stroke(lines[0],'#19373dbf',3.3)
