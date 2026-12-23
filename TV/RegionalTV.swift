@@ -170,7 +170,7 @@ struct RegionalTV: View {
                 HStack(spacing:12) {
                     Button(tr("Map","Karte")) {tab=0}.buttonStyle(.tv(on:tab==0))
                     Button(tr("Sites","Fundorte")) {tab=1;model.showSites=true}.buttonStyle(.tv(on:tab==1))
-                    Button(tr("Tools","Werkzeuge")) {tab=2}.buttonStyle(.tv(on:tab==2))
+                    Button(tr("Tools","Tools")) {tab=2}.buttonStyle(.tv(on:tab==2))
                     Spacer(minLength:0)
                     IconButton(title:tr("Full screen","Vollbild"),icon:"arrow.up.left.and.arrow.down.right") {model.tool = .none;full=true}
                 }
