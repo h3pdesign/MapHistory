@@ -125,6 +125,7 @@ struct CollectionHome: View {
                 VStack(alignment:.leading,spacing:44) {
                     StartHeader(tr:tr,credits:$credits) {path.append(.history(area:"A",query:$0))}
                     ForEach(Section.all) { SectionRow(section:$0,tr:tr) }.padding(.horizontal,90)
+                    Text("© 2026 Hilthart Pedersen").font(.small).foregroundStyle(Color.quiet).padding(.horizontal,90)
                 }.padding(.bottom,56)
             }
             .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
@@ -134,6 +135,7 @@ struct CollectionHome: View {
             ScrollView {
                 VStack(alignment:.leading,spacing:8) {
                     Text(tr("Sources","Quellen")).font(.system(size:44,weight:.bold)).padding(16)
+                    Reading {Text(tr("© 2026 Hilthart Pedersen · design, texts and code. The maps, data and pictures named below belong to their own rights holders.","© 2026 Hilthart Pedersen · Gestaltung, Texte und Code. Für die unten genannten Karten, Daten und Bilder gelten die Rechte ihrer jeweiligen Inhaber."))}
                     ForEach(Self.sources,id:\.self) { source in Reading {Text(source)} }
                 }.frame(maxWidth:1300)
             }.foregroundStyle(Color.ink).padding(60)
