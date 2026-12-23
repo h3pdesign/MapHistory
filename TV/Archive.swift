@@ -68,7 +68,7 @@ struct Archive {
                 }
             }
         } else {
-            try query("events","SELECT id,longitude,latitude,year,approximate,title_en,title_de,place_en,place_de,description_en,description_de,source_url FROM events WHERE instr(groups_text,?)>0 ORDER BY year,id",area) { s in
+            try query("events","SELECT id,longitude,latitude,year,approximate,title_en,title_de,place_en,place_de,description_en,description_de,source_url FROM events WHERE importance>0 AND category<>'x' AND instr(groups_text,?)>0 ORDER BY year,id",area) { s in
                 let year=Int(sqlite3_column_int(s,3))
                 let prefix=sqlite3_column_int(s,4)==1 ? (de ? "ca. " : "c. ") : ""
                 let date=prefix+String(abs(year))+(year<0 ? (de ? " v. Chr." : " BCE") : (de ? " n. Chr." : " CE"))

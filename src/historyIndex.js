@@ -1,0 +1,80 @@
+// Pure helpers for the event index. The whole index stays in memory, so these
+// run on every filter change and have to stay quick for tens of thousands of rows.
+const rad=Math.PI/180
+export const byRank=(a,b)=>b[4]-a[4]||a[0]-b[0]
+
+// First row at or after a year, in rows sorted by year.
+export function firstFrom(rows,year){
+  let lo=0,hi=rows.length
+  while(lo<hi){
+    const mid=lo+hi>>1
+    if(rows[mid][0]<year)lo=mid+1
+    else hi=mid
+  }
+  return lo
+}
+
+// Group rows on the sphere, most important first, so that no two groups lie
+// closer than the given angle. The result depends only on the zoom step and
+// not on the view, which keeps markers still while the globe turns.
+export function cluster(ranked,angle){
+  const size=2*Math.sin(Math.min(angle,Math.PI)/2),cells=new Map(),groups=[]
+  for(const row of ranked){
+    const c=Math.cos(row[6]*rad)
+    const v=[c*Math.cos(row[5]*rad),c*Math.sin(row[5]*rad),Math.sin(row[6]*rad)]
+    const [i,j,k]=v.map(n=>Math.floor((n+1)/size))
+    let best,near=size*size
+    for(let a=i-1;a<=i+1;a++)for(let b=j-1;b<=j+1;b++)for(let d=k-1;d<=k+1;d++){
+      for(const group of cells.get(a+','+b+','+d)||[]){
+        const gap=(group.v[0]-v[0])**2+(group.v[1]-v[1])**2+(group.v[2]-v[2])**2
+        if(gap<near){near=gap;best=group}
+      }
+    }
+    if(best){best.items.push(row);continue}
+    const group={v,point:[row[5],row[6]],items:[row]}
+    const key=i+','+j+','+k
+    if(!cells.has(key))cells.set(key,[])
+    cells.get(key).push(group)
+    groups.push(group)
+  }
+  return groups
+}
+
+// Zoom steps of half a power of two let one grouping serve a range of scales.
+export const zoomStep=(scale,gap)=>2**(Math.ceil(2*Math.log2(gap/scale))/2)
+
+// Long spans give recent centuries more room. Short spans are linear.
+export function timeScale(lo,hi,width){
+  const end=Math.max(hi,lo+1),long=end-lo>2500
+  const warp=long?y=>-Math.log(end+60-y):y=>y
+  const a=warp(lo),b=warp(end)
+  const x=year=>(warp(year)-a)/(b-a)*width
+  x.invert=px=>{
+    const u=a+(b-a)*px/width
+    return Math.max(lo,Math.min(end,Math.round(long?end+60-Math.exp(-u):u)))
+  }
+  return x
+}
+
+export function ticks(lo,hi,x,gap=70){
+  const out=[]
+  const years=hi-lo>2500?[-9000,-6000,-4000,-3000,-2000,-1000,-1,500,1000,1500,1800,1900,2000]:[]
+  if(!years.length){
+    const raw=(hi-lo)/8,base=10**Math.floor(Math.log10(Math.max(raw,1)))
+    const step=Math.max(1,[1,2,5,10].map(n=>n*base).find(n=>n>=raw)||base)
+    for(let y=Math.ceil(lo/step)*step;y<=hi;y+=step)years.push(y||1)
+  }
+  for(const y of years)if(y>=lo&&y<=hi&&(!out.length||x(y)-x(out.at(-1))>=gap))out.push(y)
+  return out
+}
+
+// Name the most important events that fit without touching.
+export function pickLabels(ranked,x,width,room=136){
+  const taken=[]
+  for(const row of ranked){
+    if(taken.length>=width/room)break
+    const left=Math.max(0,Math.min(width-room,x(row[0])-room/2))
+    if(taken.every(t=>Math.abs(t.left-left)>=room))taken.push({row,left})
+  }
+  return taken
+}

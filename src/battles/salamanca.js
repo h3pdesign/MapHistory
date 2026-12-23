@@ -1,0 +1,47 @@
+import {battle} from './build.js'
+const B=0,F=1
+export default battle({
+  id:'salamanca',title:['Battle of Salamanca','Schlacht bei Salamanca'],colours:['#b03328','#154e9e'],commands:['Wellington','Marmont'],music:true,
+  plan:{height:878,landmarks:11,rms:190,sheet:'RUMSEY~8~1~317689~90086540'},grid:{nx:420,ny:310,width:17175,depth:12688,gain:8},
+  armies:[['Anglo-Portuguese and Spanish','Briten, Portugiesen und Spanier'],['French','Franzosen']],
+  phases:[
+    ['08:00',['Race for the hills','Wettlauf zu den Hügeln'],['Both armies race for two steep hills called the Arapiles. The French seize the Greater Arapile and the Allies hold the Lesser. North is to the right on this plan.','Beide Heere eilen zu zwei steilen Hügeln, den Arapiles. Die Franzosen besetzen den großen, die Verbündeten halten den kleinen. Norden liegt auf diesem Plan rechts.']],
+    ['12:00',['Wellington waits','Wellington wartet'],['Wellington hides most of his army behind the ridge and prepares to retreat if necessary. Pakenham’s 3rd Division marches through Salamanca to the hidden right flank.','Wellington verbirgt den größten Teil seines Heeres hinter dem Höhenzug und hält sich den Rückzug offen. Pakenhams 3. Division marschiert durch Salamanca zur verdeckten rechten Flanke.']],
+    ['14:00',['Marmont stretches his line','Marmont dehnt seine Linie'],['Marmont believes the Allies are leaving and sends his left wing west to cut them off. Gaps open between Thomières, Maucune and the centre.','Marmont glaubt an einen Abzug und schickt seinen linken Flügel nach Westen, um den Weg abzuschneiden. Zwischen Thomières, Maucune und der Mitte entstehen Lücken.']],
+    ['15:30',['Marmont is hit','Marmont wird getroffen'],['Wellington orders a full attack. A shell badly wounds Marmont and his successor Bonnet falls wounded within the hour. Clausel takes command.','Wellington befiehlt den Angriff. Eine Granate verwundet Marmont schwer, binnen einer Stunde fällt auch sein Nachfolger Bonnet verwundet aus. Clausel übernimmt.']],
+    ['16:45',['Pakenham’s ambush','Pakenhams Überfall'],['The 3rd Division and D’Urban’s Portuguese cavalry strike the head of Thomières’s marching division. Thomières is killed and his division is destroyed.','Die 3. Division und D’Urbans portugiesische Reiter treffen die Spitze von Thomières’ marschierender Division. Thomières fällt, seine Division wird vernichtet.']],
+    ['17:00',['Leith and Le Marchant','Leith und Le Marchant'],['Leith’s 5th Division breaks Maucune’s squares. Le Marchant’s heavy cavalry rides down the survivors and he is killed at the height of the charge.','Leiths 5. Division durchbricht Maucunes Karrees. Le Marchants schwere Reiterei überrennt die Reste, er selbst fällt auf dem Höhepunkt der Attacke.']],
+    ['17:30',['Setback in the centre','Rückschlag in der Mitte'],['Cole’s 4th Division is stopped and Pack’s Portuguese are thrown off the Greater Arapile.','Coles 4. Division bleibt liegen, Packs Portugiesen werden vom großen Arapil geworfen.']],
+    ['18:30',['Clausel strikes back','Clausel schlägt zurück'],['Clausel counterattacks through the gap between the hills. Clinton’s 6th Division and Portuguese troops stop him.','Clausel greift durch die Lücke zwischen den Hügeln an. Clintons 6. Division und portugiesische Truppen halten ihn auf.']],
+    ['19:30',['Ferey’s rearguard','Fereys Nachhut'],['Ferey’s division holds the edge of the forest at nightfall and lets the wreck of the army escape. Ferey is killed.','Fereys Division hält bei Einbruch der Nacht den Waldrand und deckt die Flucht der Reste. Ferey fällt.']],
+    ['21:00',['Escape through the forest','Flucht durch den Wald'],['The French flee south-east towards Alba de Tormes, where the crossing has been left unguarded. Wellington enters Madrid three weeks later.','Die Franzosen fliehen nach Südosten in Richtung Alba de Tormes, wo der Übergang unbewacht ist. Drei Wochen später zieht Wellington in Madrid ein.']]
+  ],
+  units:[
+    {army:B,type:'Infantry',code:'3D',name:['3rd Division','3. Division'],leader:'Gen Pakenham',path:[[0,960,195],[0.6,680,85],[1.4,455,185],[2,450,190],[3,340,210],[4,215,260],[4.5,185,350],[5,220,410],[6,240,470],[8,250,570],[9,260,640]]},
+    {army:B,type:'Cavalry',code:'DU',name:['D’Urban’s cavalry','Reiterei D’Urban'],leader:'Gen D’Urban',path:[[0,1000,215],[0.6,710,110],[1.4,430,205],[2,430,205],[3,310,225],[4,195,245],[4.5,150,370],[6,190,470],[9,220,610]]},
+    {army:B,type:'Infantry',code:'5D',name:['5th Division','5. Division'],leader:'Gen Leith',path:[[0,560,440],[1.5,330,390],[4,305,405],[5,265,450],[6,265,510],[8,290,600],[9,300,640]]},
+    {army:B,type:'Infantry',code:'4D',name:['4th Division','4. Division'],leader:'Gen Cole',path:[[0,370,480],[2,335,475],[5,325,490],[6,320,555],[6.6,335,500],[7,335,500],[8,330,600],[9,340,630]]},
+    {army:B,type:'Infantry',code:'6D',name:['6th Division','6. Division'],leader:'Gen Clinton',path:[[0,520,440],[2,375,485],[6,360,500],[7,345,540],[8,350,640],[9,370,660]]},
+    {army:B,type:'Infantry',code:'PCK',name:['Pack’s Portuguese brigade','Portugiesische Brigade Pack'],leader:'Gen Pack',path:[[0,405,515],[5.5,405,518],[6,395,565],[6.5,405,520],[8,400,590]]},
+    {army:B,type:'Infantry',code:'1D',name:['1st Division','1. Division'],leader:'Gen Campbell',path:[[0,450,490],[6,450,490],[8,440,600]]},
+    {army:B,type:'Infantry',code:'LD',name:['Light Division','Leichte Division'],leader:'Gen Alten',path:[[0,590,440],[6,590,440],[8,480,600],[9,480,640]]},
+    {army:B,type:'Cavalry',code:'LM',name:['Le Marchant’s heavy brigade','Schwere Brigade Le Marchant'],leader:'Gen Le Marchant',path:[[1,420,420],[2,350,385],[4.8,310,400],[5.4,235,470],[6,290,540],[9,290,590]]},
+    {army:B,type:'Infantry',code:'ESP',name:['Spanish division','Spanische Division'],leader:'Carlos de España',loss:6,path:[[1,285,320],[9,290,330]]},
+    {army:B,type:'Artillery',code:'AB',name:['Allied battery','Batterie der Verbündeten'],leader:'Wellington · army command',path:[[2.5,265,325],[7,265,325],[8,300,560]]},
+    {army:F,type:'Infantry',code:'THO',name:['Thomières’s division','Division Thomières'],leader:'Gen Thomières',strength:4500,loss:2130,path:[[0,650,700],[1,480,640],[2,330,580],[3,230,420],[4,180,345],[5,225,470]],until:5.4},
+    {army:F,type:'Infantry',code:'MAU',name:['Maucune’s division','Division Maucune'],leader:'Gen Maucune',loss:['>2,000','>2.000'],path:[[0,600,690],[1,440,640],[2,290,510],[3,245,455],[5,250,480],[6,300,650],[9,330,760]]},
+    {army:F,type:'Infantry',code:'BRE',name:['Brennier’s division','Division Brennier'],leader:'Gen Brennier',loss:['≈1,200','≈1.200'],path:[[0,640,720],[1,460,665],[2,360,620],[4,275,535],[5.5,295,570],[7,290,660],[9,310,790]]},
+    {army:F,type:'Infantry',code:'CLA',name:['Clausel’s division','Division Clausel'],leader:'Gen Clausel',loss:['≈1,200','≈1.200'],path:[[0,590,650],[1,420,630],[3,340,565],[6,330,575],[7,350,530],[7.6,380,650],[9,410,770]]},
+    {army:F,type:'Infantry',code:'BON',name:['Bonnet’s division','Division Bonnet'],leader:'Gen Bonnet',strength:6500,loss:['>2,000','>2.000'],scope:['Infantry on 7 July','Infanterie am 7. Juli'],path:[[0,500,580],[0.5,395,595],[3,395,605],[6,392,595],[7,385,555],[7.6,410,650],[9,440,780]]},
+    {army:F,type:'Infantry',code:'FER',name:['Ferey’s division','Division Ferey'],leader:'Gen Ferey',loss:['≈1,200','≈1.200'],path:[[0,620,680],[2,440,660],[6,380,650],[8,385,680],[9,420,740]]},
+    {army:F,type:'Infantry',code:'SAR',name:['Sarrut’s division','Division Sarrut'],leader:'Gen Sarrut',path:[[0,690,700],[2,470,670],[6,300,610],[7,320,680],[9,360,800]]},
+    {army:F,type:'Infantry',code:'FOY',name:['Foy’s division','Division Foy'],leader:'Gen Foy',path:[[0,590,590],[6,560,610],[8,520,690],[9,490,760]]},
+    {army:F,type:'Artillery',code:'FA',name:['Guns on the Greater Arapile','Geschütze auf dem großen Arapil'],leader:'Marmont · army command',path:[[1,392,582],[7,392,582],[8,420,680],[9,450,770]]}
+  ],
+  places:[[335,470,['Arapiles village','Dorf Arapiles']],[418,545,['Lesser Arapile','Kleiner Arapil']],[430,582,['Greater Arapile','Großer Arapil']],[120,325,'Miranda de Azán'],[600,668,'Calvarrasa de Arriba'],[660,70,'Salamanca']],
+  fights:[[0,1.5,590,612,['Nuestra Señora de la Peña','Nuestra Señora de la Peña'],'FOY LD'],[4,5.1,185,370,['Pakenham’s attack','Pakenhams Angriff'],'3D DU THO'],[5,6,250,475,['Heavy cavalry charge','Attacke der schweren Reiter'],'5D LM MAU BRE'],[5.4,6.6,325,555,['Cole’s attack','Coles Angriff'],'4D CLA SAR'],[5.7,6.5,393,575,['Greater Arapile','Am großen Arapil'],'PCK BON'],[6.7,7.6,350,540,['Clausel’s counterattack','Clausels Gegenangriff'],'4D 6D CLA BON'],[7.8,8.8,375,665,['Edge of the forest','Am Waldrand'],'6D 1D FER']],
+  barrages:[[2,5.5,'FA',[345,485]],[3.4,5,'AB',[195,375]]],
+  totals:[[['Anglo-Portuguese and Spanish','Briten, Portugiesen und Spanier'],['48,000 and 60 guns','48.000 und 60 Geschütze'],['5,172 (3,129 British, 2,037 Portuguese, 6 Spanish)','5.172 (3.129 Briten, 2.037 Portugiesen, 6 Spanier)']],[['French','Franzosen'],['50,000 and 78 guns','50.000 und 78 Geschütze'],['about 14,000, including 7,000 prisoners','rund 14.000, davon 7.000 Gefangene']]],
+  notes:[['Clock times in the afternoon are approximate. Accounts differ by up to an hour.','Die Uhrzeiten am Nachmittag sind ungefähr. Die Berichte weichen um bis zu eine Stunde ab.']],
+  links:[['National Army Museum','https://www.nam.ac.uk/explore/battle-salamanca'],['History of War','https://www.historyofwar.org/articles/battles_salamanca.html']]
+})

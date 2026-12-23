@@ -6,7 +6,7 @@ import {Landmark, ChevronRight, Database, createElement, Layers, Map, MapPin, Ma
 import { readDEM, dimensions } from './geo.js'
 import { viewer,readModel } from './viewer.js'
 import { save, demCredit } from './export.js'
-import { Microscope } from 'lucide'
+import { Microscope,BookOpenText } from 'lucide'
 
 const icons={History,FlaskConical,Landmark,ChevronRight,Globe,Layers, Map, MapPin, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X}
 const $=id=>document.getElementById(id)
@@ -19,7 +19,7 @@ const mobile=matchMedia('(max-width:760px)')
 const panel=show=>document.querySelector('main').classList.toggle('collapsed',!show)
 panel(!mobile.matches)
 mobile.onchange=()=>panel(!mobile.matches)
-icons.Microscope=Microscope
+Object.assign(icons,{Microscope,BookOpenText})
 document.querySelectorAll('[data-icon]').forEach(i=>i.replaceWith(createElement(icons[i.dataset.icon])))
 $('closePanel').onclick=()=>panel(false)
 $('openPanel').onclick=()=>panel(true)
@@ -89,16 +89,18 @@ function editPin(p) {
     view.pins.splice(view.pins.indexOf(p),1)
   })
 }
-let atlas,battle,research
-async function openBattle(){
+let atlas,battle,research,questions
+async function openBattles(id,relief){
   try{
-    battle??=(await import('./waterloo.js')).createBattle()
-    battle.showModal()
-    if(location.hash==='#waterloo-3d')battle.querySelector('#battleMode').click()
+    battle??=(await import('./napoleon.js')).createNapoleon(notice)
+    if(id)await battle.show(id,relief)
+    else battle.overview()
   }catch(e){notice(e.message,7000)}
 }
-$('waterloo').onclick=openBattle
-if(['#waterloo','#waterloo-3d'].includes(location.hash))openBattle()
+$('waterloo').onclick=()=>openBattles()
+const battleLink=location.hash.match(/^#(marengo|austerlitz|jena|eylau|wagram|salamanca|borodino|leipzig|waterloo)(-3d)?$/)
+if(battleLink)openBattles(battleLink[1],!!battleLink[2])
+if(location.hash==='#battles')openBattles()
 async function openAtlas(historyMode=false){
   try{
     atlas??=(await import('./atlas.js')).createAtlas()
@@ -107,6 +109,15 @@ async function openAtlas(historyMode=false){
 }
 $('forster').onclick=()=>openAtlas()
 $('historyWorld').onclick=()=>openAtlas(true)
+async function openQuestions(){
+  try{
+    questions??=(await import('./questions.js')).createQuestions()
+    questions.start()
+  }catch(e){notice(e.message,7000)}
+}
+$('questionsView').onclick=openQuestions
+addEventListener('hashchange',()=>{if(location.hash==='#questions')openQuestions()})
+if(location.hash==='#questions')openQuestions()
 if(location.hash==='#history')openAtlas(true)
 if(['#forster','#forster-globe','#forster-map'].includes(location.hash))openAtlas()
 async function openResearch(){
@@ -129,6 +140,10 @@ if(native){
   document.body.classList.add('native')
   window.mapAction=id=>{
     document.querySelector('.scanDialog[open]')?.close()
+    if(questions?.open){
+      questions.close()
+      if(id==='questionsView')return
+    }
     if(research?.open){
       research.close()
       if(id==='researchView')return
@@ -318,8 +333,9 @@ $('region').onclick=()=>{
   modal('Region')
   regions.forEach(r=>choice(r.id===d?.id?Check:Mountain,r.name,t(r.id==='rugen'?'Germany':'Denmark')+' · '+r.maps.map(m=>t(m.year)).join(', '),()=>r.id===d?.id?view.reset():changeRegion(()=>preset(r))))
   choice(Globe,'Discovering the World','Globe and world map · Expeditions',openAtlas)
-  choice(Landmark,'Waterloo · 1815','Belgium · Animated battle map',openBattle)
+  choice(Landmark,'Napoleonic Battles','1800–1815 · Nine animated battle maps',()=>openBattles())
   choice(Microscope,'Research view','Dated sites, time slices and figures for publication',openResearch)
+  choice(BookOpenText,'Research questions','Social hierarchy in the Neolithic · Tests and results',openQuestions)
   choice(Plus,'Import region','Open a local elevation GeoTIFF',()=>file('dem'))
 }
 async function inspect(){

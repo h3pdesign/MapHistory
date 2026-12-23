@@ -11,27 +11,40 @@ const a=.000103592739,b=.000000601309162,c=4.35482766
 const d=-.000000912686819,e=-.0000642089824,f=50.6941549
 const det=a*e-b*d
 
-export async function battleTerrain(host,image,refresh){
-  const res=await fetch('./waterloo.tif')
-  if(!res.ok)throw Error('Missing Waterloo elevation')
-  const [data]=await Promise.all([readDEM(await res.arrayBuffer()),image.decode()])
-  const {width,depth,nx,ny,min,max,bounds:[west,south,east,north]}=data
+// The other battles store heights on the grid of the printed plan itself, as
+// little-endian 16-bit decimetres, so plan and terrain share one rectangle.
+function planGrid(buffer,{nx,ny,width,depth}){
+  const view=new DataView(buffer),values=new Float32Array(nx*ny)
+  let min=Infinity,max=-Infinity
+  for(let i=0;i<values.length;i++){
+    const z=values[i]=view.getInt16(2*i,true)/10
+    min=Math.min(min,z);max=Math.max(max,z)
+  }
+  return {nx,ny,width,depth,values,min,max}
+}
+
+export async function battleTerrain(host,image,refresh,{grid,gain,plan,title}){
+  const res=await fetch(grid?.file||'./waterloo.tif')
+  if(!res.ok)throw Error('Missing battlefield elevation')
+  const buffer=await res.arrayBuffer()
+  const [data]=await Promise.all([grid?planGrid(buffer,grid):readDEM(buffer),image.decode()])
+  const {width,depth,nx,ny,min,max,bounds:[west,south,east,north]=[]}=data
   const terrain=makeTerrain(data)
   const {mesh,rim,shadow}=terrain
   const {uv,position}=mesh.geometry.attributes
   // The material samples the original full-resolution plan without a second raster warp.
-  for(let i=0;i<uv.count;i++){
+  if(!grid)for(let i=0;i<uv.count;i++){
     const lon=west+uv.getX(i)*(east-west)-c
     const lat=south+uv.getY(i)*(north-south)-f
     uv.setXY(i,(e*lon-b*lat)/det/1200,1-(a*lat-d*lon)/det/702)
   }
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true})
   const canvas=renderer.domElement
-  canvas.setAttribute('aria-label','Waterloo terrain. Drag to orbit, right-drag to pan, scroll to zoom.')
+  canvas.setAttribute('aria-label',title)
   host.prepend(canvas)
   const scene=new T.Scene()
   scene.add(mesh,rim,shadow)
-  mesh.material.uniforms.enhanceInk.value=true
+  mesh.material.uniforms.enhanceInk.value=!grid
   terrain.setImage(image,Math.min(16,renderer.capabilities.getMaxAnisotropy()))
   const camera=new T.OrthographicCamera(-1,1,1,-1,1,width*10)
   const controls=new OrbitControls(camera,canvas)
@@ -40,7 +53,7 @@ export async function battleTerrain(host,image,refresh){
   controls.minZoom=.55
   controls.maxZoom=14
   controls.maxTargetRadius=width
-  const settings={gain:4,shade:true,opacity:1,contours:false}
+  const settings={gain,shade:true,opacity:1,contours:false}
   let w,h,pending
   function redraw(){
     if(pending)return
@@ -61,7 +74,8 @@ export async function battleTerrain(host,image,refresh){
     camera.updateProjectionMatrix()
     redraw()
   }
-  new ResizeObserver(resize).observe(host)
+  const observer=new ResizeObserver(resize)
+  observer.observe(host)
   controls.addEventListener('change',redraw)
   function reset(){
     controls.target.set(0,(max-min)*settings.gain*.44,0)
@@ -84,12 +98,13 @@ export async function battleTerrain(host,image,refresh){
     terrain.update(settings)
     redraw()
   }
-  set(4,false)
+  set(gain,false)
   reset()
 
   const point=new T.Vector3()
   function project([x,y]){
-    const u=(a*x+b*y+c-west)/(east-west),v=(north-d*x-e*y-f)/(north-south)
+    const u=grid?x/1200:(a*x+b*y+c-west)/(east-west)
+    const v=grid?y/plan.height:(north-d*x-e*y-f)/(north-south)
     // Interpolate on the same pair of triangles as the rendered terrain.
     const col=T.MathUtils.clamp(u*(nx-1),0,nx-1)
     const row=T.MathUtils.clamp(v*(ny-1),0,ny-1)
@@ -103,7 +118,14 @@ export async function battleTerrain(host,image,refresh){
   }
   function panMode(active){
     controls.mouseButtons.LEFT=active?T.MOUSE.PAN:T.MOUSE.ROTATE
-    canvas.setAttribute('aria-label',t('Waterloo terrain. Drag to '+(active?'pan':'orbit')+', right-drag to pan, scroll to zoom.'))
+    canvas.setAttribute('aria-label',t(title)+' · '+t('3D terrain. Drag to '+(active?'pan':'orbit')+', right-drag to pan, scroll to zoom.'))
   }
-  return {project,resize,reset,zoom,set,panMode}
+  function dispose(){
+    observer.disconnect()
+    cancelAnimationFrame(pending)
+    controls.dispose()
+    renderer.dispose()
+    renderer.forceContextLoss()
+  }
+  return {project,resize,reset,zoom,set,panMode,dispose}
 }

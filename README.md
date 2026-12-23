@@ -14,21 +14,23 @@ Run `npm ci`, then open `MapHistory.xcodeproj` and run the MapHistory scheme on 
 
 ## History of the World
 
-[Open the historical globe](https://h3pdesign.github.io/MapHistory/#history). It starts in Egypt. Choose a civilisation or region, search in English or German, filter by topic or highlights, and select a marker. Numbered circles group nearby events. Use the list to select an entry or **Show all** to read the entire group. The same controls appear for repeated visits in Discovering the World. Select a density bar to narrow the timeline or inspect a single event. **All years** restores the full time range. Start playback to follow events chronologically. An expedition overlay is an independent comparison layer and stays visible across years. Both projections have a full-screen button above the zoom controls.
+[Open the historical globe](https://h3pdesign.github.io/MapHistory/#history). It starts in Egypt. Choose a civilisation or region, search in English or German, filter by topic or highlights, and select a marker. Each marker shows the most important event nearby, and its number counts the group. Zoom in to separate smaller events. Use the list to select an entry or **Show all** to read the entire group. The same controls appear for repeated visits in Discovering the World. The timeline has one lane for each category. Drag on the strip below it to choose years, move the window or pull its edges. Arrow, plus and minus keys do the same. **All years** restores the full time range. Start playback to follow events chronologically. The expeditions of Discovering the World appear as events too: select one to see its route on the globe, or **Follow the journey** to play it. Routes added with **Expedition routes** stay visible across years. Both projections have a full-screen button above the zoom controls.
 
-The initial selection includes 301 events, with overlapping Egyptian, Greek, Roman, Mediterranean and European groups. The dates follow historical numbering without a year zero. Some points represent sites of evidence or representative locations. Entries identify known uncertainties and link to further reading. The European additions cite museums, universities, archives and similar institutions. The History Vision import uses dated source references for 72 records, with independently written summaries and approximate places. The web timeline adapts its overview, focus and details design.
+The database holds 1,398 events and 90 expeditions, with overlapping Egyptian, Greek, Roman, Mediterranean and European groups. The dates follow historical numbering without a year zero. Some points represent sites of evidence or representative locations. Entries identify known uncertainties and name their source: museums, universities, journals, UNESCO and reference works. Only 52 of the first entries still link to Wikipedia. For the approximate reigns of Egyptian kings, the linked chronology supports the dates rather than every detail of the summary. Many European and prehistoric records come from the History Vision chronology, with German texts, categories and approximate places added here.
 
-Under **Base map**, choose one of five public domain sheets of Europe to lay over the globe or flat map. Each sheet was aligned to modern coordinates with control points on coasts and cities, then clipped at its printed edge. Older coastlines can still differ from modern positions, especially in eastern Europe.
+Under **Base map**, choose one of five public domain sheets of Europe to lay over the globe or flat map. Each sheet was aligned to modern coordinates with control points on coasts and cities, then clipped at its printed edge. Older coastlines can still differ from modern positions, especially in eastern Europe. Zooming in replaces a sheet with its 8K version where the graphics hardware supports it.
 
 | Shows | Sheet |
 | --- | --- |
 | c. 500 | [Karl von Spruner, historical atlas no. 3](https://commons.wikimedia.org/wiki/File:K.v._Spruner%27s_histor._Atlas_N%C2%BA_3_-_Europa_im_Anfange_des_VI._Jahrhunderts.jpg), a 19th-century reconstruction |
-| 1762 | [Jean Janvier, L’Europe divisée en ses principaux États](https://commons.wikimedia.org/wiki/File:1762_Janvier_Map_of_Europe_-_Geographicus_-_Europe-janvier-1762.jpg) |
-| 1812 | [Andriveau-Goujon, Europe en 1812](https://commons.wikimedia.org/wiki/File:Europe_en_1812_(c._1854).jpg), printed around 1854 |
+| 1762 | [Jean Janvier, L’Europe divisée en ses principaux États](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~327995~90096530), David Rumsey 13420.007 |
+| 1812 | [Andriveau-Goujon, Europe en 1812](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~202831~3001102), printed around 1838, David Rumsey |
 | 1844 | [Society for the Diffusion of Useful Knowledge, Europe](https://commons.wikimedia.org/wiki/File:1844_SDUK_Map_EUROPE_From_The_Society_for_the_Diffusion_of_Useful_Knowledge_London.jpg) |
-| 1913 | [Edward Stanford, London Atlas](https://commons.wikimedia.org/wiki/File:Europe_North_Africa_Middle_East_1913_Stanfords.jpg), brightened |
+| 1912 | [Rand McNally, New Library Atlas Map of Europe](https://www.loc.gov/item/2007627462/), Library of Congress |
 
-Run `python3 scripts/history.py` to rebuild [the event database](public/history/events.sqlite) and web pages from the three history files under `data`. Pass `--vision PATH_TO_HISTORY_SQLITE` to refresh the source snapshot from a local History Vision database in read-only mode. The database uses [FTS5](https://sqlite.org/fts5.html) for text and [R*Tree](https://sqlite.org/rtree.html) for geographic and temporal bounds. Static clients use chronological pages of 64 summaries, request notes separately and present 24 results at a time. Broad queries still scan matching summary pages. For a substantially larger corpus, serve indexed queries and precomputed density counts instead of transferring every matching summary.
+Run `python3 scripts/history.py` to rebuild [the event database](public/history/events.sqlite) and web pages. `data/history.txt` holds the first events and `data/chronology.txt` the larger set with sources. Both use `data/history-places.txt`. In `chronology.txt`, a lowercase category marks a smaller event, uppercase a notable one and `!` a highlight. Pass `--vision PATH_TO_HISTORY_SQLITE` to refresh the source snapshot from a local History Vision database in read-only mode.
+
+The database uses [FTS5](https://sqlite.org/fts5.html) for text and [R*Tree](https://sqlite.org/rtree.html) for geographic and temporal bounds. The web viewer loads the compact index once (about 60 KB compressed), filters and groups it in memory, and requests descriptions in pages of 64. Grouping is tested with 50,000 events. This needs no server and works offline in the Mac app. Far beyond that size, query the SQLite file in a worker instead.
 
 ## Research view
 
@@ -54,6 +56,10 @@ Add `?region=` and `ALT`, `SJA`, `WES`, `ORK`, `FAL`, `WDE`, `aarhus` or `bryrup
 For a catalogue, the outline of a symbol shows how the site is dated: black for radiocarbon, broken for a typological frame that is assumed and not measured. The chart separates both. A dotted ring marks locations known only to 5 km or worse. Records whose source has a restricted `access_class` stay hidden until you switch them on, and figures and file names then say so.
 
 Files marked as synthetic are refused. A record counts if at least half of its dating interval lies in the period and the interval does not exceed the selected limit. The aoristic weight is the share of that interval within a slice. It assumes that every year is equally likely and is not a probability of use. Density also reflects survey intensity and preservation. Keep protected coordinates out of this repository, since the website is public.
+
+## Research questions
+
+[Open the research questions](https://h3pdesign.github.io/MapHistory/#questions) for ten tests on how social hierarchy became established in the Neolithic, in German and English. Each question shows its expectation, an alternative explanation, the figure, the finding and its limits. The folder [forschungsfragen](forschungsfragen/README.md) holds the rules, data, scripts and results. Rebuild with `python3 forschungsfragen/auswerten.py` (NumPy, pandas, SciPy), then `node forschungsfragen/bericht.js`. Texts live in `forschungsfragen/fragen.json` and take their numbers from the results.
 
 ## Apple TV
 
@@ -100,9 +106,30 @@ The [WGS 84 dataset](public/forster.geojson) includes 94 Forster entries and 51 
 
 Sources include Andrea Wulf, *Der Reisende* (2026), chapters 1–22, the [Captain Cook Society chronology](https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage) and the [National Library of Australia journal catalogue](https://help.nla.gov.au/sites/default/files/blogs/m_722_captain_james_cook.pdf). The Spithead arrival is dated 30 July 1775. The Rhine journey begins on 25 March 1790 and reaches Paris on 1 July. Modern coastlines use [Natural Earth 1:50m land](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/), rendered with D3 Geo.
 
+## Napoleonic Battles
+
+[Open the nine battles](https://h3pdesign.github.io/MapHistory/#battles) or choose **Napoleon** in the top bar or **Napoleonic Battles** in the region picker. The overview leads to Marengo (1800), Austerlitz (1805), Jena (1806), Eylau (1807), Wagram (1809), Salamanca (1812), Borodino (1812), Leipzig (1813) and Waterloo (1815). The list in the top bar switches between them. Each battle has its own link, such as [#austerlitz](https://h3pdesign.github.io/MapHistory/#austerlitz), and opens in 3D with [#austerlitz-3d](https://h3pdesign.github.io/MapHistory/#austerlitz-3d). The Apple TV app has Waterloo only.
+
+The eight plans added to Waterloo come from A. K. Johnston, *Atlas to Alison’s History of Europe* (Edinburgh 1852), in the [David Rumsey Map Collection](https://www.davidrumsey.com/). The maps are in the public domain. The scans are © Cartography Associates, so check the collection’s terms before reusing the files in `public/battles`. Each plate was straightened on its printed border and fitted to WGS 84 with villages and bridges:
+
+| Battle | Landmarks | Average error (RMS) |
+| --- | --- | --- |
+| Marengo | 7 | 243 m |
+| Austerlitz | 19 | 230 m |
+| Jena | 23 | 303 m |
+| Eylau | 8 | 292 m |
+| Wagram | 22 | 354 m |
+| Salamanca | 11 | 190 m |
+| Borodino | 12 | 315 m |
+| Leipzig | 20 | 207 m |
+
+The `.dem` files hold modern [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/) heights on the grid of the plan, as little-endian 16-bit decimetres from the top left. Formation paths are schematic. They follow the accounts linked under **Sources and interpretation** and the printed positions, and are not measured. A dash marks a strength or loss that the sources do not give. Times are approximate.
+
+To add a battle, create `src/battles/<id>.js` in the compact form of the existing files, list it in `src/battles/index.js` and `src/main.js`, and add `<id>.webp` (3,600 px wide), `<id>-thumb.webp` and `<id>.dem` to `public/battles`. `npm test` checks the data.
+
 ## Waterloo
 
-[Open the battle of Waterloo](https://h3pdesign.github.io/MapHistory/#waterloo) or choose Waterloo from the region picker. Select any of 18 phases, scrub the timeline or play the day at adjustable speed. Hover or tap a formation for command, activity and figures. Click to follow it and click the background to release it. Use the hand button to pan with the left mouse button in either view. The music button plays [The British Grenadiers](https://commons.wikimedia.org/wiki/File:British_Grenadiers.ogg), a 2007 US Army Strings performance (public domain in the US, transcoded to MP3). Music is off by default and stops on leaving Waterloo.
+[Open the battle of Waterloo](https://h3pdesign.github.io/MapHistory/#waterloo) or choose Waterloo in **Napoleonic Battles**. Select any of 18 phases, scrub the timeline or play the day at adjustable speed. Hover or tap a formation for command, activity and figures. Click to follow it and click the background to release it. Use the hand button to pan with the left mouse button in either view. The music button plays [The British Grenadiers](https://commons.wikimedia.org/wiki/File:British_Grenadiers.ogg), a 2007 US Army Strings performance (public domain in the US, transcoded to MP3). Music is off by default and stops on leaving Waterloo.
 
 **Markers** switches between activity, command, campaign strength and final casualties. Figures come from the [campaign order of battle](https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle) and [Prussian losses at Waterloo](https://recursos.march.es/culturales/documentos/conferencias/4_54644.pdf?v=459375812#page=99). A dash indicates missing data. Some symbols share a parent formation. Avoid adding counts or treating them as running totals. Command names refer to initial assignments or the operation shown. The [battlefield chronology](https://erenow.org/ww/waterloo-battlefield-guide/15.php) informs the approximate times. Morning and pursuit arrows show directions only. The original map switch hides the animation and labels.
 

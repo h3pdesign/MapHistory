@@ -1,0 +1,686 @@
+region,site_id,label,site_type,context_type,lab_code,age_bp,sigma_bp,material,source_id
+SHO,SHO_001,Albersdorf Brutkamp LA5,grave,grave,KIA-41835,4865,30,charcoal,BROZIO_2024
+SHO,SHO_001,Albersdorf Brutkamp LA5,grave,grave,KIA-41836,4475,30,charcoal,BROZIO_2024
+SHO,SHO_001,Albersdorf Brutkamp LA5,grave,grave,KIA-41837,4770,30,charcoal,BROZIO_2024
+SHO,SHO_001,Albersdorf Brutkamp LA5,grave,grave,KIA-41838,4690,35,charcoal,BROZIO_2024
+SHO,SHO_001,Albersdorf Brutkamp LA5,grave,grave,KIA-42398,3715,35,charcoal,BROZIO_2024
+SHO,SHO_001,Albersdorf Brutkamp LA5,grave,grave,KIA-42399,3745,40,charcoal,BROZIO_2024
+SHO,SHO_001,Albersdorf Brutkamp LA5,grave,grave,KIA-41840,4745,35,grain,BROZIO_2024
+SHO,SHO_002,Albersdorf Dieksknöll,enclosure,enclosure,KIA-42585,4765,30,charcoal,BROZIO_2024
+SHO,SHO_002,Albersdorf Dieksknöll,enclosure,enclosure,KIA-42586,4670,25,plant remains,BROZIO_2024
+SHO,SHO_002,Albersdorf Dieksknöll,enclosure,enclosure,KIA-42587,4850,25,plant remains,BROZIO_2024
+SHO,SHO_002,Albersdorf Dieksknöll,enclosure,enclosure,KIA-42600,4750,30,plant remains,BROZIO_2024
+SHO,SHO_002,Albersdorf Dieksknöll,enclosure,enclosure,KIA-42601,4155,30,plant remains,BROZIO_2024
+SHO,SHO_002,Albersdorf Dieksknöll,enclosure,enclosure,KIA-42602,4165,30,plant remains,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,grave,grave,KIA-47594,4830,25,charcoal,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,grave,grave,KIA-47595,4765,25,charcoal,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,grave,grave,KIA-47596,3945,25,charcoal,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,grave,grave,KIA-47597,4850,25,charcoal,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,grave,grave,KIA-47600,4930,25,charcoal,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,grave,grave,KIA-47603,4850,30,charcoal,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,grave,grave,KIA-47604,4965,40,charcoal,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,grave,grave,KIA-47605,5090,25,charcoal,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,grave,grave,KIA-47606,4475,30,charcoal,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,grave,grave,Poz-65192,4690,35,charcoal,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,grave,grave,KIA-49487,5020,35,plant remains,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,grave,grave,KIA-49488,5240,35,plant remains,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,grave,grave,KIA-49489,5150,35,plant remains,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,grave,grave,KIA-49490,5200,45,plant remains,BROZIO_2024
+SHO,SHO_004,Albersdorf LA65,enclosure,enclosure,KIA-46424,4000,50,plant remains,BROZIO_2024
+SHO,SHO_005,Albersdorf LA67,enclosure,enclosure,KIA-46421,5190,55,plant remains,BROZIO_2024
+SHO,SHO_006,Albersdorf LA68,enclosure,enclosure,KIA-46426,4370,30,plant remains,BROZIO_2024
+SHO,SHO_007,Albersdorf LA69,enclosure,enclosure,KIA-46427,4555,45,plant remains,BROZIO_2024
+SHO,SHO_008,Bad Oldesloe,settlement,settlement,Poz-65053,5050,30,grain,BROZIO_2024
+SHO,SHO_009,Bad Segeberg LA94,enclosure,enclosure,Poz-65235,4485,35,grain,BROZIO_2024
+SHO,SHO_009,Bad Segeberg LA94,enclosure,enclosure,Poz-61023,4535,35,seed,BROZIO_2024
+SHO,SHO_009,Bad Segeberg LA94,enclosure,enclosure,Poz-61025,4515,35,seed,BROZIO_2024
+SHO,SHO_009,Bad Segeberg LA94,enclosure,enclosure,Poz-61026,4690,40,seed,BROZIO_2024
+SHO,SHO_009,Bad Segeberg LA94,enclosure,enclosure,Poz-65234,4655,35,seed,BROZIO_2024
+SHO,SHO_010,Bark,pit alignment (also fire),other,MAMS-22199,3400,21,grain,BROZIO_2024
+SHO,SHO_011,Bebensee LA77,n.a,other,UtC-4010,4622,40,bone,BROZIO_2024
+SHO,SHO_011,Bebensee LA77,settlement,settlement,UtC-2062,4730,50,food remains,BROZIO_2024
+SHO,SHO_011,Bebensee LA77,settlement,settlement,UtC-2063,4930,80,food remains,BROZIO_2024
+SHO,SHO_011,Bebensee LA77,settlement,settlement,UtC-2064,5240,50,food remains,BROZIO_2024
+SHO,SHO_011,Bebensee LA77,settlement,settlement,UtC-2880,4810,60,food remains,BROZIO_2024
+SHO,SHO_011,Bebensee LA77,settlement,settlement,UtC-2881,4920,60,food remains,BROZIO_2024
+SHO,SHO_011,Bebensee LA77,settlement,settlement,UtC-2882,4770,50,food remains,BROZIO_2024
+SHO,SHO_011,Bebensee LA77,n.a,other,Hv-19203,5050,150,miscellaneous,BROZIO_2024
+SHO,SHO_011,Bebensee LA77,n.a,other,UtC-4008,4785,42,miscellaneous,BROZIO_2024
+SHO,SHO_011,Bebensee LA77,n.a,other,UtC-4009,4784,51,miscellaneous,BROZIO_2024
+SHO,SHO_011,Bebensee LA77,n.a,other,UtC-4007,4584,50,plant remains,BROZIO_2024
+SHO,SHO_012,Bissee,burial mound,grave,KI-3208,4850,110,charcoal,BROZIO_2024
+SHO,SHO_013,Blekendorf LA110,settlement,settlement,Poz-65056,3930,35,bone,BROZIO_2024
+SHO,SHO_014,Hamburg-Boberg,n.a,other,OxA-5118,3595,50,bone,BROZIO_2024
+SHO,SHO_014,Hamburg-Boberg,n.a,other,OxA-5119,3780,50,bone,BROZIO_2024
+SHO,SHO_014,Hamburg-Boberg,n.a,other,OxA-5117,4745,60,charcoal,BROZIO_2024
+SHO,SHO_014,Hamburg-Boberg,settlement,settlement,OxA-4804,5360,55,food remains,BROZIO_2024
+SHO,SHO_014,Hamburg-Boberg,settlement,settlement,OxA-4806,5310,55,food remains,BROZIO_2024
+SHO,SHO_015,Borgstedt,settlement,settlement,Poz-62810,3660,35,charcoal,BROZIO_2024
+SHO,SHO_015,Borgstedt,grave,grave,Poz-62856,4670,35,food remains,BROZIO_2024
+SHO,SHO_015,Borgstedt,settlement,settlement,Poz-62796,4510,35,food remains,BROZIO_2024
+SHO,SHO_015,Borgstedt,settlement,settlement,Poz-62797,4450,35,food remains,BROZIO_2024
+SHO,SHO_015,Borgstedt,settlement,settlement,Poz-62798,4550,40,food remains,BROZIO_2024
+SHO,SHO_015,Borgstedt,settlement,settlement,Poz-62812,4020,35,food remains,BROZIO_2024
+SHO,SHO_015,Borgstedt,settlement,settlement,Poz-62813,4650,40,food remains,BROZIO_2024
+SHO,SHO_016,Borgstedt LA26,grave,grave,Poz-65328,3695,30,charcoal,BROZIO_2024
+SHO,SHO_017,Borgstedt LA28,grave,grave,KIA-47609,5075,30,charcoal,BROZIO_2024
+SHO,SHO_018,Borgstedt LA31,grave,grave,Poz-65334,3745,30,seed,BROZIO_2024
+SHO,SHO_019,Borgstedt LA56,grave,grave,KIA-47607,5150,30,charcoal,BROZIO_2024
+SHO,SHO_019,Borgstedt LA56,grave,grave,KIA-47608,4900,30,charcoal,BROZIO_2024
+SHO,SHO_020,Borgstedt LA69,grave,grave,Poz-65331,4650,35,charcoal,BROZIO_2024
+SHO,SHO_021,Bredenbek Glinde,Grave (mound),grave,KIA-42858,3305,33,charcoal,BROZIO_2024
+SHO,SHO_022,Brekendorf,settlement,settlement,KIA-39880,3415,35,grain,BROZIO_2024
+SHO,SHO_022,Brekendorf,settlement,settlement,KIA-39982,3310,30,grain,BROZIO_2024
+SHO,SHO_022,Brekendorf,settlement,settlement,KIA-39984,3270,30,grain,BROZIO_2024
+SHO,SHO_022,Brekendorf,settlement,settlement,MAMS-15170,3265,26,grain,BROZIO_2024
+SHO,SHO_022,Brekendorf,settlement,settlement,MAMS-15917,3364,24,nutshell,BROZIO_2024
+SHO,SHO_022,Brekendorf,settlement,settlement,MAMS-15918,3301,23,nutshell,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,enclosure,enclosure,Poz-60711,4589,83,charcoal,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,enclosure,enclosure,Poz-60712,5382,37,charcoal,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,enclosure,enclosure,Poz-60713,4843,35,charcoal,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,enclosure,enclosure,Poz-60715,4976,35,charcoal,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,enclosure,enclosure,Poz-60717,4435,36,charcoal,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,enclosure,enclosure,Poz-60718,3632,34,charcoal,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,enclosure,enclosure,Poz-60719,4413,34,charcoal,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,enclosure,enclosure,Poz-60722,5386,45,charcoal,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,enclosure,enclosure,Poz-60725,5024,34,charcoal,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,enclosure,enclosure,Poz-65337,4480,30,charcoal,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,enclosure,enclosure,Poz-65340,4565,35,charcoal,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,settlement,settlement,KIA-49445,4535,50,charcoal,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,enclosure,enclosure,Poz-62815,3320,35,food remains,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,enclosure,enclosure,Poz-62848,3340,30,food remains,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,settlement,settlement,Poz-62849,4370,50,food remains,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,settlement,settlement,Poz-62850,4470,30,food remains,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,settlement,settlement,Poz-62851,4415,35,food remains,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,settlement,settlement,Poz-62852,4505,35,food remains,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,settlement,settlement,Poz-62854,4510,30,food remains,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,settlement,settlement,Poz-62855,4440,35,food remains,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,enclosure,enclosure,Poz-60707,4467,37,grain,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,enclosure,enclosure,Poz-60708,4478,35,grain,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,enclosure,enclosure,Poz-60709,4442,33,grain,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,settlement,settlement,Poz-60723,4488,35,grain,BROZIO_2024
+SHO,SHO_023,Büdelsdorf LA1,settlement,settlement,Poz-60726,4471,36,grain,BROZIO_2024
+SHO,SHO_024,Duvensee,n.a,other,OxA-5122,4120,60,seed,BROZIO_2024
+SHO,SHO_025,Fedderingen Wurth,n.a,other,OxA-5120,3965,60,charcoal,BROZIO_2024
+SHO,SHO_025,Fedderingen Wurth,n.a,other,OxA-5121,3850,55,charcoal,BROZIO_2024
+SHO,SHO_026,Flintbek,settlement,settlement,KI-3072,5280,120,bone,BROZIO_2024
+SHO,SHO_026,Flintbek,settlement,settlement,KI-3630,3620,60,charcoal,BROZIO_2024
+SHO,SHO_026,Flintbek,settlement,settlement,KI-3632,3790,70,charcoal,BROZIO_2024
+SHO,SHO_026,Flintbek,settlement,settlement,KI-3647,3470,60,charcoal,BROZIO_2024
+SHO,SHO_026,Flintbek,settlement,settlement,KI-3655,3460,55,charcoal,BROZIO_2024
+SHO,SHO_026,Flintbek,single grave,grave,KI-2007,4075,50,nicht angegeben,BROZIO_2024
+SHO,SHO_026,Flintbek,single grave,grave,KI-2009,4290,100,nicht angegeben,BROZIO_2024
+SHO,SHO_027,Flintbek LA18,grave,grave,KIA-43281,5155,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,collective burial,grave,KIA-36398,4700,29,bone,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,collective burial,grave,KIA-36399,4737,24,bone,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,collective burial,grave,KIA-40095,4816,26,bone,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,collective burial,grave,KIA-40096,4863,23,bone,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,collective burial,grave,KIA-39915,4626,26,food remains,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41735,4720,40,bone,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41581,4675,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41583,4725,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41584,4620,40,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41585,4645,35,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41586,4595,35,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41587,4665,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41588,4670,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41589,3715,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41590,3640,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41591,4615,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41593,4650,35,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41594,4660,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41595,5010,35,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41596,4760,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41597,4700,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41598,4540,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41599,4620,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41600,4795,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41603,4705,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41604,4860,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41605,4585,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-41606,4705,25,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,KIA-43278,4945,35,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,"KIA-41601,1",4565,40,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,"KIA-41601,2",4630,30,charcoal,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,grave,grave,"KIA-41602,1",4615,35,charcoal,BROZIO_2024
+SHO,SHO_029,Flintbek LA37,grave,grave,KIA-41718,5065,30,bone,BROZIO_2024
+SHO,SHO_030,Flintbek LA57,grave,grave,KIA-43280,4690,25,charcoal,BROZIO_2024
+SHO,SHO_031,Fuchsberg,settlement,settlement,KN-1598,4680,60,nicht angegeben,BROZIO_2024
+SHO,SHO_031,Fuchsberg,settlement,settlement,KN-1640,4570,40,nicht angegeben,BROZIO_2024
+SHO,SHO_032,Gönnebek,settlement,settlement,MAMS-22193,3675,22,grain,BROZIO_2024
+SHO,SHO_032,Gönnebek,settlement,settlement,MAMS-22194,3553,21,grain,BROZIO_2024
+SHO,SHO_033,Heidmoor,miscellaneous,other,,3715,150,charcoal,BROZIO_2024
+SHO,SHO_033,Heidmoor,settlement,settlement,H-29146,5140,115,nicht angegeben,BROZIO_2024
+SHO,SHO_033,Heidmoor,settlement,settlement,H-30145,5020,105,nicht angegeben,BROZIO_2024
+SHO,SHO_033,Heidmoor,settlement,settlement,Y-443.h,4210,80,nicht angegeben,BROZIO_2024
+SHO,SHO_034,Hemmingstedt LA2,settlement,settlement,"KIA -50448,1",4570,30,grain,BROZIO_2024
+SHO,SHO_034,Hemmingstedt LA2,settlement,settlement,"KIA -50448,2",4590,30,grain,BROZIO_2024
+SHO,SHO_034,Hemmingstedt LA2,settlement,settlement,KIA -50447,4915,30,nutshell,BROZIO_2024
+SHO,SHO_035,Kiel-Ellerbek,n.a,other,KI-152,5170,110,wood,BROZIO_2024
+SHO,SHO_036,Klein Neudorf,settlement,settlement,"KI-1431,01",3260,65,nicht angegeben,BROZIO_2024
+SHO,SHO_036,Klein Neudorf,settlement,settlement,"KI-1431,02",3430,55,nicht angegeben,BROZIO_2024
+SHO,SHO_037,Klein-Meinsdorf,settlement,settlement,KIA-4757,5110,30,food remains,BROZIO_2024
+SHO,SHO_038,Matzwitz LA33,burial mound,grave,KIA-13351,4230,30,bone,BROZIO_2024
+SHO,SHO_038,Matzwitz LA33,burial mound,grave,KIA-13352,4160,30,bone,BROZIO_2024
+SHO,SHO_038,Matzwitz LA33,burial mound,grave,KIA-13353,4140,30,bone,BROZIO_2024
+SHO,SHO_038,Matzwitz LA33,burial mound,grave,KIA-13354,4095,35,bone,BROZIO_2024
+SHO,SHO_039,Neukirchen-Sütel,settlement,settlement,H-1283,4490,60,charcoal,BROZIO_2024
+SHO,SHO_040,Neustadt LA158,settlement,settlement,Poz-65275,5320,40,food remains,BROZIO_2024
+SHO,SHO_040,Neustadt LA158,settlement,settlement,Poz-65020,5065,35,seed,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,single grave,grave,KIA-41331,4230,20,bone,BROZIO_2024
+SHO,SHO_042,Oldenburg LA191,settlement,settlement,Poz-65216,4430,35,grain,BROZIO_2024
+SHO,SHO_042,Oldenburg LA191,settlement,settlement,Poz-65217,4395,35,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,KIA-41291,4525,20,bone,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,KIA-44157,4595,25,bone,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,KIA-49465,4635,25,bone,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,KIA-49466,4355,25,bone,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,KIA-49468,5095,40,bone,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-62795,3840,90,bone,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-65276,4455,35,bone,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,KIA-49697,3495,25,charcoal,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,KIA-49997,3680,40,charcoal,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-65321,4405,30,charcoal,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,KIA-40888,4480,25,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-62783,4560,60,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-62784,4450,40,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-62785,4480,40,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-62786,4430,40,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-62787,4450,35,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-62788,4440,35,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-62790,4445,35,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-62791,4380,40,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-62793,4335,35,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-62794,4410,40,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-65015,4405,35,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-65016,4375,35,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-65017,4380,35,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-65021,4385,35,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-65022,4420,35,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-65322,4280,30,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-65323,4305,30,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-65324,4340,35,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-65326,4380,30,grain,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,KIA-49696,3395,25,plant remains,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,KIA-49698,3840,40,seed,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,KIA-49699,3610,45,seed,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,KIA-49700,4020,35,seed,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-62792,4390,40,seed,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,Poz-65327,4425,35,seed,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,KIA-42093,4365,30,wood,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,KIA-49562,4435,30,wood,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,KIA-49563,4385,30,wood,BROZIO_2024
+SHO,SHO_041,Oldenburg LA77,settlement,settlement,KIA-49564,4425,30,wood,BROZIO_2024
+SHO,SHO_043,Oldendorf,n.a,other,GrN-6276,4300,60,nicht angegeben,BROZIO_2024
+SHO,SHO_043,Oldendorf,n.a,other,GrN-6777.a,4355,55,nicht angegeben,BROZIO_2024
+SHO,SHO_044,Rastorf,Grave,grave,GrN-10754,3520,70,bone,BROZIO_2024
+SHO,SHO_045,Rastorf LA1,collective burial,grave,GrN-10346,4710,45,charcoal,BROZIO_2024
+SHO,SHO_045,Rastorf LA1,collective burial,grave,GrN-19754,3520,70,charcoal,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,collective burial,grave,KIA-33382,4535,35,bone,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,settlement,settlement,KIA-34020,4945,30,charcoal,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,single grave,grave,KIA-34018,4755,25,charcoal,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,grave,grave,Poz-62985,4445,35,nicht angegeben,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,settlement,settlement,KIA-49765,5210,55,grain,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,settlement,settlement,Poz-60535,4640,30,grain,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,settlement,settlement,Poz-62986,4710,40,plant remains,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,settlement,settlement,Poz-65219,4580,35,plant remains,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,settlement,settlement,Poz-65218,4540,40,seed,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,settlement,settlement,Poz-65221,4590,30,seed,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,settlement,settlement,Poz-65227,4550,40,seed,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,settlement,settlement,Poz-65229,4575,35,seed,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,settlement,settlement,Poz-61049,4605,35,seed.fruit,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,settlement,settlement,Poz-65220,4590,40,seed.fruit,BROZIO_2024
+SHO,SHO_047,Rastorf LA73,enclosure,enclosure,KIA-34019,4690,30,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2189,5360,65,bone,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2279,5370,95,bone,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-1497,4920,60,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-1711,5220,50,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2100,5300,45,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2118,5330,70,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2120,5270,50,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2135,5370,50,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2152,5330,75,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2196,5160,55,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2214,5280,60,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2215,5230,70,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2231,5380,65,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2467,4710,60,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2485,4490,55,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2503,5230,60,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2783,5190,55,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2784,4870,60,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2808,5380,60,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2814,5000,60,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2816,5310,60,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2818,5210,60,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2827,5240,55,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2830,4790,70,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2833,4910,60,charcoal,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,UtC-5849,5270,60,food remains,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,UtC-5850,5204,39,food remains,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,UtC-5851,5127,42,food remains,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,UtC-5853,5180,60,food remains,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,UtC-5855,5000,60,food remains,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,UtC-5856,5369,49,food remains,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-1500,5380,40,nicht angegeben,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2148,5350,75,nicht angegeben,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2334,5340,50,nicht angegeben,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2345,5330,55,nicht angegeben,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2103,4890,65,peat,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-1498,5080,40,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-1962,4400,50,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2101,5340,40,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2104,4560,65,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2105,4340,40,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2137,4880,75,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2138,5270,75,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2147,5340,75,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2150,5230,65,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2153,5180,65,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2180,5390,75,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2188,5210,70,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2239,5010,60,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2247,5080,65,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2278,5390,65,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2314,5050,65,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2339,5140,55,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2344,5130,55,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2484,4480,55,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2776,4790,60,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2782,4190,55,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2815,5250,70,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2825,4950,60,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2829,4510,55,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2831,4820,75,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2832,4490,60,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2834,4810,60,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2836,4510,70,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2839,3910,120,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2840,4500,50,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2841,4530,60,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2842,4820,130,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-2843,4910,70,wood,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,settlement,settlement,KN-3894,4980,70,wood,BROZIO_2024
+SHO,SHO_049,Sachsenwald LA913,grave,grave,KIA-44925,4960,35,plant remains,BROZIO_2024
+SHO,SHO_050,Schlamersdorf,settlement,settlement,KI-3024,5320,65,charcoal,BROZIO_2024
+SHO,SHO_050,Schlamersdorf,settlement,settlement,KI-3030,5250,75,peat,BROZIO_2024
+SHO,SHO_051,Schuby,Grave,grave,GrN-7202,3300,55,nicht angegeben,BROZIO_2024
+SHO,SHO_052,Seedorf,n.a,other,OxA-4015,3790,70,charcoal,BROZIO_2024
+SHO,SHO_052,Seedorf,n.a,other,OxA-4016,5160,70,miscellaneous,BROZIO_2024
+SHO,SHO_053,Seedorf LA245,settlement,settlement,KIA-277,4310,30,food remains,BROZIO_2024
+SHO,SHO_053,Seedorf LA245,settlement,settlement,KIA-278,4310,50,food remains,BROZIO_2024
+SHO,SHO_053,Seedorf LA245,settlement,settlement,KIA-279,4220,40,food remains,BROZIO_2024
+SHO,SHO_053,Seedorf LA245,settlement,settlement,KIA-283,4350,40,food remains,BROZIO_2024
+SHO,SHO_053,Seedorf LA245,settlement,settlement,KIA-284,4240,40,food remains,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,AAR-1459,5110,90,bone,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,AAR-4995,4665,50,bone,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,AAR-4996,4630,50,bone,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,AAR-4999,4910,50,bone,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KN-2267,5180,65,charcoal,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KN-2268,5070,80,charcoal,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KN-2269,5060,65,charcoal,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KN-2270,4750,110,charcoal,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KN-2271,5170,70,charcoal,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KN-2272,4990,75,charcoal,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KIA-258,5140,70,food remains,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KIA-259,4970,50,food remains,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KIA-260,4840,20,food remains,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,UtC-5857,5166,40,food remains,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,UtC-5858,4842,40,food remains,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,UtC-5859,4969,41,food remains,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KN-2111,5150,60,wood,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KN-2403,4600,60,wood,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KN-2404,4590,45,wood,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KN-2405,4910,55,wood,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KN-2425,5250,55,wood,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KN-2426,4700,60,wood,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KN-2480,4610,55,wood,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,KN-2481,4580,60,wood,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,settlement,settlement,Poz-65277,4745,35,bone,BROZIO_2024
+SHO,SHO_055,Stellmoor,n.a,other,OxA-2872,5110,70,bone,BROZIO_2024
+SHO,SHO_056,Stolpe.Delpenau LA17,settlement,settlement,KIA-44926,3920,80,grain,BROZIO_2024
+SHO,SHO_056,Stolpe.Delpenau LA17,settlement,settlement,KIA-44927,3790,25,grain,BROZIO_2024
+SHO,SHO_056,Stolpe.Delpenau LA17,settlement,settlement,KIA-44928,4150,30,grain,BROZIO_2024
+SHO,SHO_056,Stolpe.Delpenau LA17,settlement,settlement,KIA-44929,3840,25,grain,BROZIO_2024
+SHO,SHO_057,Heringsdorf-Süssau,settlement,settlement,Poz-65236,4490,40,grain,BROZIO_2024
+SHO,SHO_057,Heringsdorf-Süssau,settlement,settlement,Poz-65237,4800,35,seed,BROZIO_2024
+SHO,SHO_058,Todesfelde,settlement,settlement,KIA-49884,3500,25,grain,BROZIO_2024
+SHO,SHO_058,Todesfelde,settlement,settlement,KIA-49885,3610,30,grain,BROZIO_2024
+SHO,SHO_058,Todesfelde,settlement (house),settlement,KIA-49882,3590,30,grain,BROZIO_2024
+SHO,SHO_058,Todesfelde,settlement (house),settlement,KIA-49883,3670,25,grain,BROZIO_2024
+SHO,SHO_058,Todesfelde,settlement (house),settlement,KIA-49887,3605,30,grain,BROZIO_2024
+SHO,SHO_058,Todesfelde,settlement (house),settlement,KIA-49889,3910,30,grain,BROZIO_2024
+SHO,SHO_058,Todesfelde,settlement (house),settlement,KIA-49890,3505,30,grain,BROZIO_2024
+SHO,SHO_058,Todesfelde,settlement (house),settlement,KIA-49891,3755,40,grain,BROZIO_2024
+SHO,SHO_058,Todesfelde,settlement (house),settlement,KIA-49894,3400,25,grain,BROZIO_2024
+SHO,SHO_058,Todesfelde,settlement (pit),settlement,KIA-49888,3785,30,grain,BROZIO_2024
+SHO,SHO_058,Todesfelde,settlement (house),settlement,KIA-49881,3560,35,nutshell,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-408,4100,40,wood,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,AAR-4998,5165,45,bone,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-4216,5270,40,bone,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-7127,5325,45,bone,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-7128,5085,35,bone,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-7129,5295,35,bone,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-9824,5047,53,bone,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KI-4125,4070,50,charcoal,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,AAR-2783,5395,60,food remains,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-4217,5165,40,food remains,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-4218,5010,40,food remains,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-4219,5180,40,food remains,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-4220,5390,40,food remains,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-6991,5305,38,food remains,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-6993,5340,32,food remains,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-6996,5055,30,food remains,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-6999,5230,38,food remains,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-7000,5295,44,food remains,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-7002,5200,56,food remains,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,Poz-65238,4240,40,grain,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,Poz-65239,4305,35,grain,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KI-4060,4150,45,seed,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KI-4061,4150,40,seed,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KI-4236,5200,40,seed,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KI-4240,5270,40,seed,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KI-4288,5230,55,seed,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KI-4289,5360,50,seed,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KI-4235.M,5180,40,seed,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-3307,4920,50,wood,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-3308,4940,30,wood,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-3309,4920,30,wood,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-7001,5305,39,wood,BROZIO_2024
+SHO,SHO_059,Wangels LA505,settlement,settlement,KIA-8448,5337,30,wood,BROZIO_2024
+SHO,SHO_060,Wangels LA519,grave,grave,Poz-65062,4220,30,bone,BROZIO_2024
+SHO,SHO_061,Wangels LA69,settlement,settlement,Poz-65019,4190,35,bone,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62684,4750,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62685,4630,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62686,4680,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62687,4615,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62688,4550,60,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62689,4550,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62690,4695,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62696,3575,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62698,4400,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62699,4430,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62700,4395,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62702,4440,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62703,4500,80,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62704,4520,40,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62705,4455,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62706,4510,50,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62707,3855,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62708,4425,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62709,4450,40,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62710,4450,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62712,4465,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62713,4780,40,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62715,4710,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62717,4460,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62718,4625,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62719,4490,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62720,4910,40,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62723,4880,40,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62724,3600,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62725,4420,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62727,4490,40,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62729,4500,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62770,4685,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62771,4405,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62772,4760,40,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62773,4620,40,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62776,4475,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62777,3620,35,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62778,4450,110,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62780,4550,40,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62781,4640,40,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62782,4480,40,charcoal,BROZIO_2024
+SHO,SHO_061,Wangels LA69,grave,grave,Poz-62726,3660,35,plant remains,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,KIA-30819,4700,30,food remains,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,KIA-30914,4188,38,wood,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,KIA-30915,4150,29,wood,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,KIA-39183,4155,30,wood,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,KIA-39184,4165,25,wood,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,KIA-39185,4170,25,wood,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,KIA-39186,4200,25,wood,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,KIA-39187,4180,25,wood,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,KIA-39188,4195,25,wood,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,KIA-39189,4175,25,wood,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65185,4180,30,charcoal,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65186,4215,35,charcoal,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65187,4160,30,charcoal,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65240,4030,35,grain,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65243,4165,35,grain,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65253,4400,35,grain,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65254,4065,35,grain,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,KIA-41626,4095,30,plant remains,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,KIA-47701,3480,70,plant remains,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,KIA-47702,4540,50,plant remains,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,KIA-47703,5360,45,plant remains,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,KIA-47704,4775,50,plant remains,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65244,4645,35,seed,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65245,4730,35,seed,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65246,4880,35,seed,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65247,4490,35,seed,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65248,4665,30,seed,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65249,4585,35,seed,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65250,4495,35,seed,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65251,4195,35,seed,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65184,3580,30,seed.fruit,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65190,4210,30,seed.fruit,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,Poz-65191,4345,30,seed.fruit,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,settlement,settlement,KIA-42094,4735,40,wood,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KlA-47594,4829,27,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KlA-47604,4966,38,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KlA-47597 (B),4840,25,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KlA-47597 (A),4850,25,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KlA-47600 (B),4870,30,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KlA-47600 (A),4930,25,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KlA-49487 (B),5020,35,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KlA-47605 (A),5030,35,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KlA-47605 (B),5090,25,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KlA-49487 (A),5110,35,,BROZIO_2024
+SHO,SHO_063,Alt Duvenstedt LA121,,other,AAR-2243,4420,70,,BROZIO_2024
+SHO,SHO_012,Bissee,,other,Kl-3208,4850,110,,BROZIO_2024
+SHO,SHO_021,Bredenbek Glinde,,other,KlA-42858,3305,33,,BROZIO_2024
+SHO,SHO_022,Brekendorf,,other,KlA-39982,3310,30,,BROZIO_2024
+SHO,SHO_022,Brekendorf,,other,KlA-39984,3270,30,,BROZIO_2024
+SHO,SHO_022,Brekendorf,,other,KlA-39880,3415,35,,BROZIO_2024
+SHO,SHO_022,Brekendorf,,other,KlA-46491,3490,35,,BROZIO_2024
+SHO,SHO_025,Fedderingen Wurth,,other,KN-5728,3665,40,,BROZIO_2024
+SHO,SHO_026,Flintbek,,other,Kl-3072,5280,120,,BROZIO_2024
+SHO,SHO_026,Flintbek,,other,Kl-2007,4075,50,,BROZIO_2024
+SHO,SHO_026,Flintbek,,other,Kl-3630,3620,60,,BROZIO_2024
+SHO,SHO_026,Flintbek,,other,Kl-3632,3790,70,,BROZIO_2024
+SHO,SHO_026,Flintbek,,other,Kl-3647,3470,60,,BROZIO_2024
+SHO,SHO_026,Flintbek,,other,Kl-3655,3460,55,,BROZIO_2024
+SHO,SHO_026,Flintbek,,other,Kl-2009,4290,100,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-36398,4700,29,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41590,3638,29,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41589,3714,29,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41598,4539,30,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41605,4584,28,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41586,4596,33,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41591,4613,29,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41592,4615,32,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41584,4619,39,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41599,4620,30,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41602,4630,28,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41601,4631,29,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41585,4644,35,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41593,4648,33,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41594,4662,32,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41587,4663,30,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41588,4672,28,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41581,4674,32,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41597,4702,28,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41603,4703,31,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41606,4705,27,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41583,4727,29,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41596,4760,28,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41600,4794,30,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41604,4860,28,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-41595,5009,37,,BROZIO_2024
+SHO,SHO_028,Flintbek LA3,,other,KlA-39915,4626,26,,BROZIO_2024
+SHO,SHO_014,Hamburg-Boberg,,other,OxA-4805,5270,60,,BROZIO_2024
+SHO,SHO_057,Heringsdorf-Süssau,,other,KN-1425,3770,80,,BROZIO_2024
+SHO,SHO_057,Heringsdorf-Süssau,,other,KN-1491,3950,40,,BROZIO_2024
+SHO,SHO_057,Heringsdorf-Süssau,,other,KN-1458,4160,45,,BROZIO_2024
+SHO,SHO_057,Heringsdorf-Süssau,,other,KN-1507,4370,45,,BROZIO_2024
+SHO,SHO_057,Heringsdorf-Süssau,,other,KN-1508,4390,40,,BROZIO_2024
+SHO,SHO_057,Heringsdorf-Süssau,,other,KN-1512,4400,40,,BROZIO_2024
+SHO,SHO_057,Heringsdorf-Süssau,,other,KN-1494,4410,40,,BROZIO_2024
+SHO,SHO_035,Kiel-Ellerbek,,other,Kl-152,5170,110,,BROZIO_2024
+SHO,SHO_036,Klein Neudorf,,other,Kl-1431 (A),3260,65,,BROZIO_2024
+SHO,SHO_036,Klein Neudorf,,other,Kl-1431 (B),3430,55,,BROZIO_2024
+SHO,SHO_037,Klein-Meinsdorf,,other,KlA-4757,5110,30,,BROZIO_2024
+SHO,SHO_038,Matzwitz LA33,,other,KlA-13354,4095,35,,BROZIO_2024
+SHO,SHO_038,Matzwitz LA33,,other,KlA-13353,4140,30,,BROZIO_2024
+SHO,SHO_038,Matzwitz LA33,,other,KlA-13352,4160,30,,BROZIO_2024
+SHO,SHO_038,Matzwitz LA33,,other,KlA-13351,4230,30,,BROZIO_2024
+SHO,SHO_039,Neukirchen-Sütel,,other,H-922/1283,4490,60,,BROZIO_2024
+SHO,SHO_064,Neustadt LA156,,other,KlA-30377,5182,31,,BROZIO_2024
+SHO,SHO_064,Neustadt LA156,,other,KlA-30379,5190,29,,BROZIO_2024
+SHO,SHO_064,Neustadt LA156,,other,KlA-21966,5288,31,,BROZIO_2024
+SHO,SHO_065,Oldenburg-Dannau,,other,KN-1506,4400,40,,BROZIO_2024
+SHO,SHO_043,Oldendorf,,other,GrN-6503,4625,60,,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,,other,KlA-33382,4535,35,,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,,other,KlA-34018,4755,25,,BROZIO_2024
+SHO,SHO_046,Rastorf LA6,,other,KlA-34020,4945,30,,BROZIO_2024
+SHO,SHO_047,Rastorf LA73,,other,KlA-34019,4690,30,,BROZIO_2024
+SHO,SHO_048,Rosenhof LA58,,other,KN-1496,3770,40,,BROZIO_2024
+SHO,SHO_050,Schlamersdorf,,other,Kl-3024,5320,65,,BROZIO_2024
+SHO,SHO_053,Seedorf LA245,,other,KlA-277,4310,30,,BROZIO_2024
+SHO,SHO_053,Seedorf LA245,,other,KlA-278,4310,50,,BROZIO_2024
+SHO,SHO_053,Seedorf LA245,,other,KlA-279,4220,40,,BROZIO_2024
+SHO,SHO_053,Seedorf LA245,,other,KlA-283,4350,40,,BROZIO_2024
+SHO,SHO_053,Seedorf LA245,,other,KlA-284,4240,40,,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,,other,KlA-260,4840,20,,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,,other,KlA-259,4970,50,,BROZIO_2024
+SHO,SHO_054,Siggeneben LA12,,other,KlA-258,5140,70,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,Kl-4125,4070,50,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,Kl-4060,4150,45,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,Kl-4061,4150,40,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,Kl-4235,5180,40,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,Kl-4236,5200,40,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,Kl-4240,5270,40,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,Kl-4288,5230,55,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,Kl-4289,5360,50,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-9824,5047,53,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-4216,5270,40,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-7127,5325,45,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-7128,5085,35,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-7129,5295,35,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-4218,5010,40,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-4219,5180,40,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-4220,5390,40,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-6991,5305,38,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-6993,5340,32,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-6996,5055,30,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-6999,5230,38,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-7000,5295,44,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-7002,5200,56,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-3307,4920,50,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-3308,4940,30,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-3309,4920,30,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-408,4100,40,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-7001,5305,39,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,KlA-8448,5337,30,,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,,other,KlA-30819,4700,30,,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,,other,KlA-30914,4188,38,,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,,other,KlA-30915,4150,29,,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,,other,KlA-39183,4155,30,,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,,other,KlA-39184,4165,25,,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,,other,KlA-39185,4170,25,,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,,other,KlA-39186,4200,25,,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,,other,KlA-39187,4180,25,,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,,other,KlA-39188,4195,25,,BROZIO_2024
+SHO,SHO_062,Wolkenwehe LA154,,other,KlA-39189,4175,25,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KIA-47597/1,4850,25,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KIA-47597/2,4840,25,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KIA-47605/1,5030,35,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KIA-47605/2,5090,25,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KIA-47600/1,4930,25,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KIA-49487/1,5110,35,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KIA-47600/2,4870,30,,BROZIO_2024
+SHO,SHO_003,Albersdorf LA56,,other,KIA-49487/2,5020,35,,BROZIO_2024
+SHO,SHO_012,Bissee,,other,Ki-3208,4850,110,,BROZIO_2024
+SHO,SHO_022,Brekendorf,,other,KIA-46491,3490,35,,BROZIO_2024
+SHO,SHO_035,Kiel-Ellerbek,,other,Ki-152,5170,110,,BROZIO_2024
+SHO,SHO_026,Flintbek,,other,Ki-3632,3790,70,,BROZIO_2024
+SHO,SHO_026,Flintbek,,other,KIA-41602,4630,28,,BROZIO_2024
+SHO,SHO_026,Flintbek,,other,Ki-3647,3470,60,,BROZIO_2024
+SHO,SHO_026,Flintbek,,other,Ki-3655,3460,55,,BROZIO_2024
+SHO,SHO_026,Flintbek,,other,Ki-3630,3620,60,,BROZIO_2024
+SHO,SHO_026,Flintbek,,other,KIA-41601,4631,29,,BROZIO_2024
+SHO,SHO_026,Flintbek,,other,Ki-2007,4075,50,,BROZIO_2024
+SHO,SHO_026,Flintbek,,other,Ki-2009,4290,100,,BROZIO_2024
+SHO,SHO_026,Flintbek,,other,Ki-3072,5280,120,,BROZIO_2024
+SHO,SHO_031,Fuchsberg,,other,KN-?1,4860,80,,BROZIO_2024
+SHO,SHO_057,Heringsdorf-Süssau,,other,KN-I.494,4410,40,,BROZIO_2024
+SHO,SHO_057,Heringsdorf-Süssau,,other,KN-I.512,4400,40,,BROZIO_2024
+SHO,SHO_057,Heringsdorf-Süssau,,other,KN-I.508,4390,40,,BROZIO_2024
+SHO,SHO_057,Heringsdorf-Süssau,,other,KN-I.425,3770,80,,BROZIO_2024
+SHO,SHO_057,Heringsdorf-Süssau,,other,KN-I.507,4370,45,,BROZIO_2024
+SHO,SHO_057,Heringsdorf-Süssau,,other,KN-I.491,3950,40,,BROZIO_2024
+SHO,SHO_057,Heringsdorf-Süssau,,other,KN-I.458,4160,45,,BROZIO_2024
+SHO,SHO_036,Klein Neudorf,,other,"Ki-1431,01",3260,65,,BROZIO_2024
+SHO,SHO_036,Klein Neudorf,,other,"Ki-1431,02",3430,55,,BROZIO_2024
+SHO,SHO_039,Neukirchen-Sütel,,other,H 922-1283,4490,60,,BROZIO_2024
+SHO,SHO_064,Neustadt LA156,,other,Ki-30379,5190,29,,BROZIO_2024
+SHO,SHO_064,Neustadt LA156,,other,KIA-30377,5182,31,,BROZIO_2024
+SHO,SHO_064,Neustadt LA156,,other,KIA-30379,5190,29,,BROZIO_2024
+SHO,SHO_064,Neustadt LA156,,other,KIA-30592,5354,31,,BROZIO_2024
+SHO,SHO_064,Neustadt LA156,,other,KIA-21966,5288,31,,BROZIO_2024
+SHO,SHO_050,Schlamersdorf,,other,Ki-3024,5320,65,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,Ki-4125,4070,50,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,Ki-4060,4150,45,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,Ki-4061,4150,40,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,Ki-4289,5360,50,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,Ki-4235M,5180,40,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,Ki-4236,5200,40,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,Ki-4240,5270,40,,BROZIO_2024
+SHO,SHO_059,Wangels LA505,,other,Ki-4288,5230,55,,BROZIO_2024
+SHO,SHO_066,Bistoft LA11,settlement,settlement,KI-1231,4610,120,charcoal,BROZIO_2024
+SHO,SHO_066,Bistoft LA11,settlement,settlement,KI-1285,5180,60,wood,BROZIO_2024
+SHO,SHO_066,Bistoft LA11,settlement,settlement,"KI-921,01",4700,65,wood,BROZIO_2024
+SHO,SHO_066,Bistoft LA11,settlement,settlement,Poz-65055,5060,35,bone,BROZIO_2024
+SHO,SHO_066,Bistoft LA11,settlement,settlement,Poz-65274,4960,35,bone,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,settlement,settlement,KN-1052,4350,40,charcoal,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,settlement,settlement,KN-1865,4130,70,charcoal,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,settlement,settlement,KN-1933,4440,55,charcoal,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,settlement,settlement,KN-2946,4620,55,peat,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,settlement,settlement,Hv-5591,4305,110,wood,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,settlement,settlement,Hv-5594,4385,120,wood,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,settlement,settlement,KI-775,3760,55,wood,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,settlement,settlement,KI-776,4700,75,wood,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,settlement,settlement,KN-1112,4020,55,wood,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,settlement,settlement,KN-1113,3340,100,wood,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,settlement,settlement,KN-1859,4330,70,wood,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,settlement,settlement,KN-1866,4440,60,wood,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,settlement,settlement,KN-1932,3520,55,wood,BROZIO_2024
+SHO,SHO_068,Flensburg,Grave,grave,GrN-10756,3445,45,bone,BROZIO_2024
+SHO,SHO_068,Flensburg,Grave,grave,GrN-10757,3320,70,nicht angegeben,BROZIO_2024
+SHO,SHO_068,Flensburg,Grave (mound),grave,GrN-10758,3210,90,nicht angegeben,BROZIO_2024
+SHO,SHO_069,Handewitt,burial mound,grave,GrN-7211,3220,90,wood,BROZIO_2024
+SHO,SHO_070,Nebel,collective burial,grave,KIA-17089,4005,28,nicht angegeben,BROZIO_2024
+SHO,SHO_071,Rude,n.a,other,K-4125,4810,85,bone,BROZIO_2024
+SHO,SHO_072,Südensee,settlement,settlement,GrN-6589,4815,65,wood,BROZIO_2024
+SHO,SHO_072,Südensee,settlement,settlement,GrN-6591,4710,85,wood,BROZIO_2024
+SHO,SHO_072,Südensee,settlement,settlement,GrN-6592,4800,85,wood,BROZIO_2024
+SHO,SHO_072,Südensee,settlement,settlement,KN-138,4740,75,wood,BROZIO_2024
+SHO,SHO_072,Südensee,settlement,settlement,KN-666,4610,60,wood,BROZIO_2024
+SHO,SHO_072,Südensee,settlement,settlement,KN-667,4830,70,wood,BROZIO_2024
+SHO,SHO_073,Tastrup LA29,settlement,settlement,Poz-65317,4660,50,grain,BROZIO_2024
+SHO,SHO_073,Tastrup LA29,settlement,settlement,Poz-65318,4310,35,grain,BROZIO_2024
+SHO,SHO_073,Tastrup LA29,settlement,settlement,Poz-65319,4595,35,grain,BROZIO_2024
+SHO,SHO_066,Bistoft LA11,,other,Kl-1231,4610,120,,BROZIO_2024
+SHO,SHO_066,Bistoft LA11,,other,Kl-1285,5180,60,,BROZIO_2024
+SHO,SHO_066,Bistoft LA11,,other,Kl-921,4700,65,,BROZIO_2024
+SHO,SHO_070,Nebel,,other,KlA-17089,4005,28,,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,,other,Kl-775,3760,55,,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,,other,Kl-776,4700,75,,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,,other,KN-152,4350,40,,BROZIO_2024
+SHO,SHO_074,Südensee-Damm,,other,Y-472,4960,50,,BROZIO_2024
+SHO,SHO_066,Bistoft LA11,,other,Ki-1231,4610,120,,BROZIO_2024
+SHO,SHO_066,Bistoft LA11,,other,"KIA-921,01",4700,65,,BROZIO_2024
+SHO,SHO_066,Bistoft LA11,,other,Ki-1285,5180,60,,BROZIO_2024
+SHO,SHO_066,Bistoft LA11,,other,"Kl-921,01",4700,65,,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,,other,Ki-776,4700,75,,BROZIO_2024
+SHO,SHO_067,Neukirchen-Bostholm,,other,Ki-775,3760,55,,BROZIO_2024

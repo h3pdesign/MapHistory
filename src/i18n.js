@@ -9,11 +9,18 @@ function preferred(){
   return navigator.language.startsWith('de')?'de':'en'
 }
 export let language=preferred()
-export const t=text=>language==='de'&&Object.hasOwn(de,text)?de[text]:text
+// German text that arrives with a battle, kept apart from the shared dictionary.
+let extra={}
+export function extraTexts(texts={}){extra=texts}
+export function t(text){
+  if(language!=='de')return text
+  return Object.hasOwn(extra,text)?extra[text]:Object.hasOwn(de,text)?de[text]:text
+}
 const listeners=new Set()
 export function onLanguage(fn){
   listeners.add(fn)
   fn()
+  return ()=>listeners.delete(fn)
 }
 export function setLanguage(next){
   if(next!=='de'&&next!=='en')return
@@ -49,7 +56,7 @@ export function languageButton(host){
   button.className='languageChoice'
   button.onclick=()=>setLanguage(language==='de'?'en':'de')
   host.append(button)
-  onLanguage(()=>{
+  return onLanguage(()=>{
     button.textContent=language.toUpperCase()
     button.title=language==='de'?'Switch to English':'Auf Deutsch wechseln'
     button.setAttribute('aria-label',button.title)

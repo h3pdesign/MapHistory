@@ -1,0 +1,43 @@
+import {battle} from './build.js'
+const F=0,P=1
+export default battle({
+  id:'jena',title:['Battle of Jena','Schlacht bei Jena'],colours:['#154e9e','#5a3560'],commands:['Napoleon','Hohenlohe'],
+  plan:{height:870,landmarks:23,rms:303,sheet:'RUMSEY~8~1~317659~90086509'},grid:{nx:420,ny:307,width:22375,depth:16378,gain:4},
+  armies:[['French','Franzosen'],['Prussian and Saxon','Preußen und Sachsen']],
+  phases:[
+    [['Night','Nacht'],['On the Landgrafenberg','Auf dem Landgrafenberg'],['Lannes and the Guard crowd onto the plateau above Jena in the dark. Guns are hauled up a widened track. Napoleon thinks he faces the main Prussian army, which is in fact near Auerstedt.','Lannes und die Garde drängen sich im Dunkeln auf der Hochfläche über Jena. Geschütze werden einen verbreiterten Weg hinaufgezogen. Napoleon glaubt, das preußische Hauptheer vor sich zu haben. Es steht jedoch bei Auerstedt.']],
+    ['06:30',['Attack in the fog','Angriff im Nebel'],['Suchet and Gazan advance blind against Tauentzien’s outposts between Closewitz and Cospeda.','Suchet und Gazan gehen fast ohne Sicht gegen Tauentziens Vorposten zwischen Closewitz und Cospeda vor.']],
+    ['09:00',['Room to deploy','Platz zum Aufmarsch'],['Closewitz is in French hands. Tauentzien counterattacks, then withdraws towards Hohenlohe’s main force. The French gain space on the plateau.','Closewitz ist in französischer Hand. Tauentzien greift noch einmal an und weicht dann zu Hohenlohes Hauptmacht aus. Die Franzosen gewinnen Raum auf der Hochfläche.']],
+    ['10:00',['Holtzendorff on the flank','Holtzendorff an der Flanke'],['Holtzendorff’s 5,000 Prussians meet Soult near Rödigen and are driven north to Nerkewitz. Augereau climbs towards Isserstedt on the other wing.','Holtzendorffs 5.000 Preußen treffen bei Rödigen auf Soult und werden nach Nerkewitz abgedrängt. Auf dem anderen Flügel steigt Augereau in Richtung Isserstedt auf.']],
+    ['11:00',['Ney attacks alone','Ney greift allein an'],['Ney arrives with about 3,000 men and charges without orders at Vierzehnheiligen. His troops form squares until cavalry and Lannes come to their aid.','Ney trifft mit etwa 3.000 Mann ein und greift ohne Befehl bei Vierzehnheiligen an. Seine Truppen bilden Karrees, bis Reiterei und Lannes ihnen helfen.']],
+    ['12:00',['Grawert stands in the open','Grawert steht im Freien'],['Grawert’s Prussian lines halt before Vierzehnheiligen and wait for Rüchel. French skirmishers and guns fire on them from cover.','Grawerts preußische Linien halten vor Vierzehnheiligen und warten auf Rüchel. Französische Schützen und Geschütze beschießen sie aus der Deckung.']],
+    ['12:30',['General advance','Allgemeiner Angriff'],['With 96,000 men now at hand, Napoleon orders all corps forward. Augereau has taken Isserstedt and Soult presses from the right.','Napoleon verfügt nun über 96.000 Mann und lässt alle Korps vorrücken. Augereau hat Isserstedt genommen, Soult drückt von rechts.']],
+    ['13:30',['Rüchel at Kapellendorf','Rüchel bei Kapellendorf'],['Rüchel’s 15,000 men finally form up near Kapellendorf. Hohenlohe’s line is already falling back.','Rüchels 15.000 Mann marschieren endlich bei Kapellendorf auf. Hohenlohes Linie weicht bereits zurück.']],
+    ['14:30',['The line breaks','Die Linie bricht'],['Repeated cavalry charges turn the Prussian retreat into flight. The Saxons on the right are cut off.','Immer neue Reiterangriffe machen aus dem preußischen Rückzug eine Flucht. Die Sachsen auf dem rechten Flügel werden abgeschnitten.']],
+    ['15:00',['Rüchel is defeated','Rüchel wird geschlagen'],['Rüchel attacks uphill against the whole French army and is routed within a short time.','Rüchel greift bergauf gegen das gesamte französische Heer an und wird in kurzer Zeit geschlagen.']],
+    ['18:00',['Pursuit to Weimar','Verfolgung bis Weimar'],['Murat’s cavalry ends its pursuit at Weimar. On the same day Davout defeats the main Prussian army at Auerstedt, north of this map.','Murats Reiterei beendet die Verfolgung in Weimar. Am selben Tag schlägt Davout nördlich dieser Karte das preußische Hauptheer bei Auerstedt.']]
+  ],
+  units:[
+    {army:F,type:'Infantry',code:'SUC',name:['Suchet’s division','Division Suchet'],leader:'Marshal Lannes · Gen Suchet',path:[[0,925,440],[1,905,405],[2,850,385],[4,790,385],[5,765,385],[6,745,385],[7,690,390],[8,610,395],[9,550,440],[10,340,540]]},
+    {army:F,type:'Infantry',code:'GAZ',name:['Gazan’s division','Division Gazan'],leader:'Marshal Lannes · Gen Gazan',path:[[0,890,455],[1,860,425],[2,830,415],[4,775,415],[6,750,425],[7,700,430],[8,620,440],[9,550,480],[10,350,580]]},
+    {army:F,type:'Infantry',code:'IV',name:['Soult’s IV Corps','IV. Korps Soult'],leader:'Marshal Soult · Gen Saint-Hilaire',path:[[0,1010,530],[1,990,440],[2,940,360],[3,975,290],[4,880,290],[6,800,330],[8,620,340],[10,420,440]]},
+    {army:F,type:'Infantry',code:'VII',name:['Augereau’s VII Corps','VII. Korps Augereau'],leader:'Marshal Augereau',path:[[0,870,560],[1,830,540],[3,820,500],[5,750,490],[6,710,480],[8,600,500],[9,530,520],[10,320,610]]},
+    {army:F,type:'Infantry',code:'VI',name:['Ney’s VI Corps','VI. Korps Ney'],leader:'Marshal Ney',strength:3000,scope:['First arrivals','Zuerst eingetroffen'],path:[[2.3,1000,490],[3,900,430],[4,760,405],[6,735,410],[8,590,430],[9,540,460],[10,310,560]],square:[4,5]},
+    {army:F,type:'Cavalry',code:'MU',name:['Murat’s cavalry','Reiterei Murat'],leader:'Marshal Murat',path:[[4,1000,480],[6,830,430],[7,740,440],[8,600,440],[9,500,500],[10,60,680]]},
+    {army:F,type:'Infantry',code:'IG',name:['Imperial Guard','Kaisergarde'],leader:'Marshal Lefebvre',path:[[0,935,485],[5,900,470],[6,840,430],[8,740,440],[10,640,450]]},
+    {army:F,type:'Artillery',code:'FB',name:['French battery','Französische Batterie'],leader:'Napoleon · army command',scope:['25 guns','25 Geschütze'],path:[[1,890,430],[2,840,400],[6,790,400],[8,650,420]]},
+    {army:P,type:'Infantry',code:'TAU',name:['Tauentzien’s advance guard','Vorhut Tauentzien'],leader:'Gen Tauentzien',strength:6000,path:[[0,840,400],[1,840,400],[2,780,390],[3,700,400],[4,610,410],[7,590,420],[8,500,440],[10,250,330]]},
+    {army:P,type:'Infantry',code:'HOL',name:['Holtzendorff’s detachment','Abteilung Holtzendorff'],leader:'Gen Holtzendorff',strength:5000,path:[[0,1000,240],[2,970,240],[3,950,275],[4,860,210],[5,820,200],[7,700,130],[10,560,60]]},
+    {army:P,type:'Infantry',code:'GRA',name:['Grawert’s division','Division Grawert'],leader:'Prince Hohenlohe · Gen Grawert',path:[[0,575,480],[2,580,440],[4,690,385],[5,705,385],[6,700,385],[7,650,400],[8,560,410],[10,300,260]]},
+    {army:P,type:'Infantry',code:'SAX',name:['Saxon brigades','Sächsische Brigaden'],leader:'Prince Hohenlohe',path:[[0,640,520],[4,690,510],[6,680,520],[8,600,530],[9,560,545]],until:9.5},
+    {army:P,type:'Cavalry',code:'PC',name:['Prussian and Saxon cavalry','Preußische und sächsische Reiterei'],leader:'Prince Hohenlohe',path:[[0,600,450],[3,680,430],[5,700,430],[7,650,440],[8,560,460],[10,330,280]]},
+    {army:P,type:'Artillery',code:'PB',name:['Prussian batteries','Preußische Batterien'],leader:'Prince Hohenlohe',path:[[3,640,370],[4,700,360],[6,690,360],[8,560,380]],until:8.6},
+    {army:P,type:'Infantry',code:'RÜC',name:['Rüchel’s corps','Korps Rüchel'],leader:'Gen Rüchel',strength:15000,path:[[0,130,650],[3,130,650],[5,330,570],[7,490,500],[8,530,475],[9,520,480],[10,120,560]]}
+  ],
+  places:[[1027,580,'Jena'],[739,382,'Vierzehnheiligen'],[909,385,'Closewitz'],[727,512,'Isserstedt'],[509,525,'Kapellendorf'],[55,720,'Weimar']],
+  fights:[[1,2.6,865,405,['Closewitz and Cospeda','Closewitz und Cospeda'],'SUC GAZ TAU'],[2.8,3.9,960,280,['Rödigen','Rödigen'],'IV HOL'],[3.8,6.9,728,400,['Vierzehnheiligen','Vierzehnheiligen'],'VI SUC GAZ GRA PC'],[5,8,700,500,['Isserstedt','Isserstedt'],'VII SAX'],[7.6,8.8,590,420,['Prussian retreat','Preußischer Rückzug'],'MU SUC IV GRA PC TAU'],[8.7,9.8,530,485,['Kapellendorf','Kapellendorf'],'MU VII GAZ RÜC']],
+  barrages:[[2,6.8,'FB',[715,395]],[4,7,'PB',[790,410]]],
+  totals:[[['French','Franzosen'],['about 96,000 by 12:30','rund 96.000 um 12:30 Uhr'],['5,000 to 6,000','5.000 bis 6.000']],[['Prussian and Saxon','Preußen und Sachsen'],['about 54,000 with Rüchel','rund 54.000 mit Rüchel'],['about 26,000, including 15,000 prisoners','rund 26.000, davon 15.000 Gefangene']]],
+  notes:[['Auerstedt was fought about 20 kilometres to the north and lies outside this plan.','Auerstedt liegt rund 20 Kilometer nördlich und außerhalb dieses Plans.']],
+  links:[['World History Encyclopedia','https://www.worldhistory.org/article/2256/battles-of-jena-and-auerstedt/'],['History of War','https://www.historyofwar.org/articles/battles_jena.html']]
+})
