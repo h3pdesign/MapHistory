@@ -44,7 +44,7 @@ uniform float blend;
 uniform float opacity, low, high, interval;
 uniform bool shade, contours, coastal, enhanceInk;
 uniform vec3 tonePaper, toneInk;
-uniform float toneColour;
+uniform float toneColour, dim;
 void main(){
   float t = clamp((height-low)/max(1.,high-low),0.,1.);
   vec3 land = mix(vec3(.39,.55,.37),vec3(.77,.78,.50),smoothstep(.06,.68,t));
@@ -64,6 +64,7 @@ void main(){
     vec3 grain=mix(vec3(dot(ink.rgb,vec3(.2126,.7152,.0722))),ink.rgb,toneColour);
     ink.rgb=toneInk+(tonePaper*mix(.86,1.12,t)-toneInk)*grain;
   }
+  ink.rgb*=dim;
   float amount = ink.a*opacity;
   // Preserve dark lettering as the terrain colours show through pale paper.
   vec3 color = mix(base,ink.rgb,amount);
@@ -143,7 +144,7 @@ export function makeTerrain(d) {
     modern:{value:null}, blend:{value:0}, chart:{value:null}, contours:{value:false}, shade:{value:true},
     interval:{value:10**Math.round(Math.log10(Math.max(1,(max-min)/12)))},
     coastal:{value:!!d.coastal},enhanceInk:{value:false},
-    tonePaper:{value:new T.Vector3()},toneInk:{value:new T.Vector3()},toneColour:{value:-1}
+    tonePaper:{value:new T.Vector3()},toneInk:{value:new T.Vector3()},toneColour:{value:-1},dim:{value:1}
   }
   const mesh = new T.Mesh(grid,new T.ShaderMaterial({uniforms,vertexShader:vertex,fragmentShader:fragment}))
   const rim = sides(d,points)
