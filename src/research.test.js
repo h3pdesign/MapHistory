@@ -67,6 +67,8 @@ test('Dating basis, restricted sources and vague locations stay distinguishable'
   assert.equal(group('monument passage_grave'),'Burial')
   assert.equal(group('monument stone_circle'),'Ritual')
   assert.equal(group('monument megalithic_structure'),'Other or unspecified')
+  assert.equal(group('stray_find'),'Stray finds')
+  assert.equal(group('stone_cist'),'Burial')
   const tables=catalogue()
   tables.sources.push({source_id:'R',citation:'Paper',rights:'',access_class:'restricted_research'})
   tables.contexts=[
@@ -101,4 +103,18 @@ test('Synthetic data are refused',()=>{
   assert.deepEqual(temporalSum(model,selectSites(model)),[.4])
   atlas.meta.data_status='SYNTHETIC_TEST_ONLY'
   assert.throws(()=>fromAtlas(readAtlas(html(atlas))),/synthetic/)
+})
+test('Bundled study regions are open, dated and inside their terrain',async()=>{
+  for(const id of ['ALT','SJA','WES','ORK','FAL','WDE']){
+    const tables=JSON.parse(await asset(`research/${id}.json`))
+    assert.ok(tables.sources.every(s=>s.access_class==='open'&&s.rights),id)
+    const file=await asset(`research/${id}.tif`)
+    const model=fromCatalogue(tables,await readDEM(file.buffer.slice(file.byteOffset,file.byteOffset+file.byteLength)),id,'credit')
+    assert.equal(model.outside+model.unlocated,0,id)
+    assert.ok(model.sources.some(s=>s.rights==='credit'),id)
+    const sites=selectSites(model)
+    assert.ok(sites.length>40&&sites.every(s=>s.basis&&!s.restricted),id)
+  }
+  const database=await asset('research/regions.gpkg')
+  assert.equal(database.toString('latin1',68,72),'GPKG')
 })

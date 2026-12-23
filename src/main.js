@@ -127,7 +127,9 @@ async function openResearch(){
   }catch(e){notice(e.message,7000)}
 }
 $('researchView').onclick=openResearch
-if(location.hash==='#research')openResearch()
+const researchLink=()=>{if(/^#research(\?|$)/.test(location.hash))openResearch()}
+addEventListener('hashchange',researchLink)
+researchLink()
 let view
 try { view=viewer(editPin,cluster=>sites.browse(cluster)) }
 catch(e) { notice('Enable WebGL 2 and hardware acceleration to view terrain.',0); throw e }
