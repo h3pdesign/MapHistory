@@ -6,7 +6,7 @@ import de from './research.de.json' with {type:'json'}
 import {readDEM,readDetail} from './geo.js'
 import {makeTerrain} from './terrain.js'
 import {createSurface,fromGrid,sideMaterial} from './relief.js'
-import {trackpad} from './trackpad.js'
+import {dragMoves,trackpad} from './trackpad.js'
 import {download,demCredit} from './export.js'
 import {groups,bases,coarse,parseCSV,toCSV,fromRegister,fromCatalogue,fromAtlas,readAtlas,selectSites,temporalSum,weightClass,classes,niceStep} from './researchData.js'
 import {studyRegions} from './regions.js'
@@ -211,12 +211,13 @@ export function createResearch() {
     $('map').setAttribute('viewBox',`0 0 ${W} ${H}`)
     fit()
   }
-  // The neat line hugs the mapped area and grows with it until the stage is full.
+  // The neat line hugs the mapped area, moves with it and ends at the edge of the stage.
   function fit() {
     box=room
     if(model&&mode==='map'){
-      const m=mpp(),w=Math.min(room.w,model.width/m),h=Math.min(room.h,model.depth/m)
-      box={x:room.x+(room.w-w)/2,y:room.y+(room.h-h)/2,w,h}
+      const [left,top]=mapPoint(0,0),[right,bottom]=mapPoint(1,1)
+      const x=Math.max(room.x,left),y=Math.max(room.y,top)
+      box={x,y,w:Math.min(room.x+room.w,right)-x,h:Math.min(room.y+room.h,bottom)-y}
     }
     const clip=el.querySelector('#researchClip rect')
     for(const [k,v] of Object.entries({x:box.x,y:box.y,width:box.w,height:box.h}))clip.setAttribute(k,v)
@@ -224,17 +225,18 @@ export function createResearch() {
   const mpp=()=>1/(Math.min(room.w/model.width,room.h/model.depth)*view.k)
   function limits() {
     const m=mpp()
-    const lx=Math.max(0,(model.width/m-room.w)/2),ly=Math.max(0,(model.depth/m-room.h)/2)
+    // The margin lets the map move by hand even when all of it is visible.
+    const lx=Math.max(0,(model.width/m-room.w)/2)+room.w*.4,ly=Math.max(0,(model.depth/m-room.h)/2)+room.h*.4
     view.x=T.MathUtils.clamp(view.x,-lx,lx)
     view.y=T.MathUtils.clamp(view.y,-ly,ly)
   }
   const mapPoint=(u,v)=>{
     const m=mpp()
-    return [box.x+box.w/2+view.x+(u-.5)*model.width/m,box.y+box.h/2+view.y+(v-.5)*model.depth/m]
+    return [room.x+room.w/2+view.x+(u-.5)*model.width/m,room.y+room.h/2+view.y+(v-.5)*model.depth/m]
   }
   const unproject=(x,y)=>{
     const m=mpp()
-    return [(x-box.x-box.w/2-view.x)*m/model.width+.5,(y-box.y-box.h/2-view.y)*m/model.depth+.5]
+    return [(x-room.x-room.w/2-view.x)*m/model.width+.5,(y-room.y-room.h/2-view.y)*m/model.depth+.5]
   }
   const project=(u,v)=>mode==='map'?mapPoint(u,v):relief.project(u,v)
   const native=(u,v)=>[model.bounds[0]+u*(model.bounds[2]-model.bounds[0]),model.bounds[3]-v*(model.bounds[3]-model.bounds[1])]
@@ -281,7 +283,8 @@ export function createResearch() {
     const {renderer,canvas}=surface
     const scene=new T.Scene(),camera=new T.OrthographicCamera()
     const controls=new OrbitControls(camera,$('map'))
-    Object.assign(controls,{minPolarAngle:.001,maxPolarAngle:1.35,minZoom:.5,maxZoom:30})
+    dragMoves(controls)
+    Object.assign(controls,{maxTargetRadius:Math.max(model.grid.width,model.grid.depth),minPolarAngle:.001,maxPolarAngle:1.35,minZoom:.5,maxZoom:30})
     const terrain=makeTerrain({...model.grid,coastal:model.coastal,smoothing:1})
     const side=sideMaterial()
     terrain.rim.material.dispose()
@@ -328,6 +331,7 @@ export function createResearch() {
         const {w,h}=frame(),unit=Math.max(w/Math.max(40,box.w-70),h/Math.max(40,box.h-90))
         Object.assign(camera,{left:-box.w*unit/2,right:box.w*unit/2,top:box.h*unit/2,bottom:-box.h*unit/2,near:size*.01,far:size*15})
         camera.updateProjectionMatrix()
+        controls.panSpeed=W/box.w // The camera covers the frame, not the whole element.
         self.request()
       },
       reset(){

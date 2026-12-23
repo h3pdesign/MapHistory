@@ -105,7 +105,7 @@ test('Synthetic data are refused',()=>{
   assert.throws(()=>fromAtlas(readAtlas(html(atlas))),/synthetic/)
 })
 test('Bundled study regions are open, dated and inside their terrain',async()=>{
-  for(const id of ['ALT','SJA','WES','ORK','FAL','WDE']){
+  for(const id of ['ALT','SJA','WES','ORK','FAL','WDE','RUG']){
     const tables=JSON.parse(await asset(`research/${id}.json`))
     assert.ok(tables.sources.every(s=>s.access_class==='open'&&s.rights),id)
     const file=await asset(`research/${id}.tif`)

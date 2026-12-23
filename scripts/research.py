@@ -1,11 +1,12 @@
 """Import ArchaeoScape region folders into the public research database.
 
-Usage: python scripts/research.py FOLDER   (needs numpy and rasterio)
+Usage: python scripts/research.py FOLDER [--add]   (needs numpy and rasterio)
 
 FOLDER holds one subfolder per region with sources, sites, contexts, c14 and, if
 available, artifacts as CSV, and dtm.tif. Writes public/research/regions.gpkg, an OGC GeoPackage, and from it one
 JSON index and one terrain grid per region for the browser. Rows from restricted
 sources are left out, because this repository and its website are public.
+With --add the regions in FOLDER join the existing database instead of replacing it.
 """
 from pathlib import Path
 import csv, datetime, json, sqlite3, struct, sys
@@ -14,7 +15,7 @@ from rasterio.warp import Resampling, calculate_default_transform, reproject, tr
 
 data = Path(sys.argv[1])
 out = Path(__file__).resolve().parents[1] / 'public' / 'research'
-names = {'ALT':'Altmark', 'SJA':'Zealand', 'WES':'Wessex', 'ORK':'Orkney', 'FAL':'Falbygden', 'WDE':'Western German corridor'}
+names = {'ALT':'Altmark', 'SJA':'Zealand', 'WES':'Wessex', 'ORK':'Orkney', 'FAL':'Falbygden', 'WDE':'Western German corridor', 'RUG':'Rügen'}
 
 schema = """
 PRAGMA application_id=0x47504B47;
@@ -145,11 +146,12 @@ def index(db, region):
 
 out.mkdir(exist_ok=True)
 dest = out/'regions.gpkg'
-dest.unlink(missing_ok=True)
+add = '--add' in sys.argv[2:]
+if not add: dest.unlink(missing_ok=True)
 db = sqlite3.connect(dest)
-db.executescript(schema)
+if not add: db.executescript(schema)
 db.execute('PRAGMA foreign_keys=ON')
-db.executemany('INSERT INTO gpkg_spatial_ref_sys VALUES(?,?,?,?,?,?)', [
+if not add: db.executemany('INSERT INTO gpkg_spatial_ref_sys VALUES(?,?,?,?,?,?)', [
     ('Undefined cartesian SRS', -1, 'NONE', -1, 'undefined', None), ('Undefined geographic SRS', 0, 'NONE', 0, 'undefined', None),
     ('WGS 84 geodetic', 4326, 'EPSG', 4326, wkt, None)])
 regions = [r for r in names if (data/r).is_dir()]
@@ -157,12 +159,16 @@ for region in regions: load(db, region)
 stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
 points = [struct.unpack('<dd', g[13:29]) for g, in db.execute('SELECT geom FROM site')]
 xs, ys = zip(*points)
-db.execute('INSERT INTO gpkg_contents VALUES(?,?,?,?,?,?,?,?,?,?)', ('site','features','Sites','Archaeological sites with positional accuracy',stamp,min(xs),min(ys),max(xs),max(ys),4326))
-db.executemany('INSERT INTO gpkg_contents(table_name,data_type,identifier,description,last_change) VALUES(?,?,?,?,?)', [
-    ('region','attributes','Regions','Study regions',stamp), ('source','attributes','Sources','Citations and licences. Every row in the database names its source.',stamp),
-    ('context','attributes','Contexts','Dated contexts. Negative years are BCE, there is no year zero.',stamp),
-    ('radiocarbon_date','attributes','Radiocarbon dates','Uncalibrated ages in years BP',stamp), ('artifact','attributes','Artefacts','Artefact types by context',stamp)])
-db.execute("INSERT INTO gpkg_geometry_columns VALUES('site','geom','POINT',4326,0,0)")
+if add:
+    db.execute('UPDATE gpkg_contents SET last_change=?', [stamp])
+    db.execute("UPDATE gpkg_contents SET min_x=?,min_y=?,max_x=?,max_y=? WHERE table_name='site'", [min(xs), min(ys), max(xs), max(ys)])
+else:
+    db.execute('INSERT INTO gpkg_contents VALUES(?,?,?,?,?,?,?,?,?,?)', ('site','features','Sites','Archaeological sites with positional accuracy',stamp,min(xs),min(ys),max(xs),max(ys),4326))
+    db.executemany('INSERT INTO gpkg_contents(table_name,data_type,identifier,description,last_change) VALUES(?,?,?,?,?)', [
+        ('region','attributes','Regions','Study regions',stamp), ('source','attributes','Sources','Citations and licences. Every row in the database names its source.',stamp),
+        ('context','attributes','Contexts','Dated contexts. Negative years are BCE, there is no year zero.',stamp),
+        ('radiocarbon_date','attributes','Radiocarbon dates','Uncalibrated ages in years BP',stamp), ('artifact','attributes','Artefacts','Artefact types by context',stamp)])
+    db.execute("INSERT INTO gpkg_geometry_columns VALUES('site','geom','POINT',4326,0,0)")
 db.commit()
 assert db.execute('PRAGMA integrity_check').fetchone()[0] == 'ok' and not db.execute('PRAGMA foreign_key_check').fetchall()
 for region in regions:

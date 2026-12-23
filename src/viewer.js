@@ -1,6 +1,6 @@
 import {language,t,onLanguage} from './i18n.js'
 import * as T from 'three'
-import {trackpad} from './trackpad.js'
+import {dragMoves,trackpad} from './trackpad.js'
 import {drawSymbol} from './symbols.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { makeTerrain, hitGrid } from './terrain.js'
@@ -71,7 +71,7 @@ export function viewer(editPin,openSites) {
   const sun=new T.DirectionalLight(0xfff6df,2.1)
   sun.position.set(-5,9,-3)
   scene.add(sun,new T.HemisphereLight(0xffffff,0xaaa996,1.8))
-  const settings={flat:false,tool:'orbit',opacity:.75,gain:15,shade:true,contours:false}
+  const settings={flat:false,tool:'pan',opacity:.75,gain:15,shade:true,contours:false}
   let terrain,d,span,unit=1,pending=false,hover,down,dirty=false
   const models=[], pins=[], measure=[]
   const raycaster=new T.Raycaster()
@@ -119,7 +119,7 @@ export function viewer(editPin,openSites) {
     zoom,
     swipe(dx,dy){
       if(!d)return
-      if(settings.flat||settings.tool!=='orbit')return controls.pan(dx,dy)
+      if(settings.flat)return controls.pan(dx,dy)
       const radians=Math.PI/host.clientHeight
       if(dx)controls.rotateLeft(dx*radians)
       if(dy)controls.rotateUp(dy*radians)
@@ -137,15 +137,14 @@ export function viewer(editPin,openSites) {
     settings.flat=value
     $('flat').textContent=value?'3D':'2D'
     controls.enableRotate=!value
-    tool(value?'pan':'orbit')
+    tool('pan')
     update()
     reset()
   }
   function tool(name) {
     if(name==='orbit' && settings.flat) return flat(false)
     settings.tool=name
-    controls.mouseButtons.LEFT=name==='orbit'?T.MOUSE.ROTATE:T.MOUSE.PAN
-    controls.touches.ONE=name==='orbit'?T.TOUCH.ROTATE:T.TOUCH.PAN
+    dragMoves(controls,name!=='orbit')
     document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===name))
     canvas.classList.toggle('placing',['measure','pin','place'].includes(name))
     hint()
@@ -315,7 +314,7 @@ export function viewer(editPin,openSites) {
     if (settings.tool==='place') {
       settings.selected.point=p
       update()
-      tool(settings.flat?'pan':'orbit')
+      tool('pan')
     }
   }
   function render() {
@@ -375,7 +374,7 @@ export function viewer(editPin,openSites) {
     models.splice(models.indexOf(m),1)
     if (settings.selected===m) {
       settings.selected=null
-      tool(settings.flat?'pan':'orbit')
+      tool('pan')
     }
     request()
   }
@@ -410,6 +409,6 @@ export function viewer(editPin,openSites) {
     terrain.setImage(image,Math.min(8,renderer.capabilities.getMaxAnisotropy()),layer)
     request()
   }
-  tool('orbit')
+  tool('pan')
   return { setDEM,setSites,setImage,settings,update,request,reset,tool,models,addModel,removeModel,arrange,pins,measure,clearMeasure }
 }
