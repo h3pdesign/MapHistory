@@ -72,7 +72,7 @@ struct TerrainCamera: Equatable {
 }
 
 /// Layers above the bare terrain, named as in the web viewer.
-/// Map colours for all battles and the research relief. Each one maps the scan from ink to paper and keeps part of its own colour,
+/// Map colours for all battles, the research relief and the globe of History of the World. Each one maps the scan from ink to paper and keeps part of its own colour,
 /// so printed troop positions stay readable. Port of src/battles/tones.js.
 struct BattleTone: Equatable,Identifiable {
     let id:String
@@ -83,6 +83,8 @@ struct BattleTone: Equatable,Identifiable {
     let desk:[Color]
     /// Row of the elevation tints for the research relief in Earth.metal.
     let land:Float
+    /// Globe of History of the World: land in shade and light, then deep and shallow sea. Empty keeps its colours.
+    var globe:[SIMD3<Float>]=[]
     /// The printed colours, a little darker.
     static let original=BattleTone(id:"original",name:["Original colours","Originalfarben"],paper:[0.88,0.88,0.88],ink:.zero,share:-1,desk:[Color(hex:"#ddd4c0"),Color(hex:"#aea07f")],land:4)
     /// The scan as it is, for the original map.
@@ -90,10 +92,10 @@ struct BattleTone: Equatable,Identifiable {
     /// The first one is the default.
     static let all=[
         original,
-        BattleTone(id:"green",name:["Green","Grün"],paper:[0.73,0.84,0.69],ink:[0.05,0.19,0.13],share:0.6,desk:[Color(hex:"#dfeade"),Color(hex:"#a3bba6")],land:0),
-        BattleTone(id:"parchment",name:["Parchment","Pergament"],paper:[0.98,0.94,0.85],ink:[0.22,0.17,0.12],share:0.6,desk:[Color(hex:"#eee6d4"),Color(hex:"#c0b392")],land:1),
-        BattleTone(id:"blue",name:["Blue","Blau"],paper:[0.74,0.83,0.89],ink:[0.08,0.14,0.22],share:0.55,desk:[Color(hex:"#e0e9ee"),Color(hex:"#a5b8c4")],land:2),
-        BattleTone(id:"grey",name:["Grey","Grau"],paper:[0.91,0.91,0.9],ink:[0.13,0.14,0.15],share:0.45,desk:[Color(hex:"#ececea"),Color(hex:"#bcbfbd")],land:3)]
+        BattleTone(id:"green",name:["Green","Grün"],paper:[0.73,0.84,0.69],ink:[0.05,0.19,0.13],share:0.6,desk:[Color(hex:"#dfeade"),Color(hex:"#a3bba6")],land:0,globe:[[0.13,0.27,0.19],[0.75,0.85,0.68],[0.10,0.25,0.25],[0.36,0.57,0.53]]),
+        BattleTone(id:"parchment",name:["Parchment","Pergament"],paper:[0.98,0.94,0.85],ink:[0.22,0.17,0.12],share:0.6,desk:[Color(hex:"#eee6d4"),Color(hex:"#c0b392")],land:1,globe:[[0.36,0.28,0.19],[0.88,0.82,0.69],[0.25,0.35,0.35],[0.56,0.66,0.61]]),
+        BattleTone(id:"blue",name:["Blue","Blau"],paper:[0.74,0.83,0.89],ink:[0.08,0.14,0.22],share:0.55,desk:[Color(hex:"#e0e9ee"),Color(hex:"#a5b8c4")],land:2,globe:[[0.21,0.30,0.38],[0.75,0.82,0.87],[0.08,0.19,0.30],[0.32,0.51,0.63]]),
+        BattleTone(id:"grey",name:["Grey","Grau"],paper:[0.91,0.91,0.9],ink:[0.13,0.14,0.15],share:0.45,desk:[Color(hex:"#ececea"),Color(hex:"#bcbfbd")],land:3,globe:[[0.29,0.30,0.30],[0.83,0.83,0.81],[0.23,0.27,0.29],[0.52,0.57,0.59]])]
     static let key="battleTone"
     static func named(_ id:String)->BattleTone {all.first { $0.id==id } ?? all[0]}
 }
@@ -111,7 +113,7 @@ extension View {
     func battleToned(_ active:Bool=true)->some View {modifier(BattleToned(active:active))}
 }
 
-/// Choice of the map colour, shared by the battles and the research map.
+/// Choice of the map colour, shared by the battles, the research map and History of the World.
 struct TonePicker: View {
     let tr:Lang
     @AppStorage(BattleTone.key) private var tone=""

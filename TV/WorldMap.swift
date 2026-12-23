@@ -82,6 +82,48 @@ struct WorldProjection {
     }
 }
 
+/// Outlines of the land, thinned for each zoom so that drawing stays quick.
+enum Coast {
+    private static let rings:[[Position]]={
+        let raw=(try? JSONDecoder().decode([[Double]].self,from:Data(contentsOf:CollectionFiles.url("coast.json")))) ?? []
+        return raw.map { r in stride(from:0,to:r.count-1,by:2).map { Position(x:r[$0],y:r[$0+1]) } }
+    }()
+    private typealias Box=(west:Double,east:Double,south:Double,north:Double)
+    private static func box(_ r:[Position])->Box {(r.map(\.x).min() ?? 0,r.map(\.x).max() ?? 0,r.map(\.y).min() ?? 0,r.map(\.y).max() ?? 0)}
+    private static let fine=rings.map { ($0,box($0)) }
+    private static let coarse=fine.compactMap { ring,b->([Position],Box)? in
+        guard max(b.east-b.west,b.north-b.south)>0.6 else {return nil}
+        var out:[Position]=[]
+        for p in ring where out.last.map({ hypot($0.x-p.x,$0.y-p.y)>0.3 }) ?? true {out.append(p)}
+        if let first=ring.first {out.append(first)}
+        return (out,b)
+    }
+    static func path(_ projection:WorldProjection)->Path {
+        let view=projection.view,reach=projection.size.width/projection.radius*180/Double.pi*0.62
+        let wide=reach/max(0.2,cos(min(80,abs(view.lat)+reach/2)*Double.pi/180)),all=reach>70 || view.flat && view.zoom<2.5
+        var path=Path()
+        for (ring,box) in view.zoom<5 ? coarse:fine {
+            if !all {
+                if box.north<view.lat-reach || box.south>view.lat+reach {continue}
+                let middle=remainder((box.west+box.east)/2-view.lon,360)
+                if abs(middle)-(box.east-box.west)/2>wide {continue}
+            }
+            var points=ring
+            if !all,ring.count>200 {
+                points=[]
+                // Skip long stretches that lie outside the view.
+                for p in ring {
+                    let near=abs(p.y-view.lat)<reach && abs(remainder(p.x-view.lon,360))<wide
+                    if near {points.append(p)}
+                    else if !points.isEmpty {path.addPath(projection.path(points));points=[]}
+                }
+            }
+            if points.count>1 {path.addPath(projection.path(points))}
+        }
+        return path
+    }
+}
+
 /// The camera above the globe or world map. It glides to new places.
 @MainActor @Observable
 final class WorldCamera {
@@ -160,6 +202,7 @@ struct WorldMap: View {
     let camera:WorldCamera
     let chart:Chart
     let opacity,gain:Double
+    var tone:BattleTone?
     let marks:(inout GraphicsContext,WorldProjection)->Void
     @State private var relief:UIImage?
     @State private var sheet:UIImage?
@@ -174,7 +217,7 @@ struct WorldMap: View {
             GeometryReader { geo in
                 if let relief,let dem=Elevation.globe {
                     let projection=WorldProjection(size:geo.size,view:view,gain:gain)
-                    WorldMesh(images:[sheet,relief,tiles],dem:dem,projection:projection,chart:sheet==nil ? .relief:chart,opacity:opacity,
+                    WorldMesh(images:[sheet,relief,tiles],dem:dem,projection:projection,chart:sheet==nil ? .relief:chart,opacity:opacity,tone:tone,
                               tiles:tiles==nil ? nil:tileOrigin.map { (Double($0.column),Double($0.row)) })
                     Canvas { ctx,_ in marks(&ctx,projection) }
                         .accessibilityHidden(true)
@@ -208,6 +251,7 @@ private struct WorldMesh: UIViewRepresentable {
     let projection:WorldProjection
     let chart:Chart
     let opacity:Double
+    let tone:BattleTone?
     let tiles:(Double,Double)?
     func makeUIView(context:Context)->MeshView {MeshView()}
     func updateUIView(_ view:MeshView,context:Context) {
@@ -217,8 +261,11 @@ private struct WorldMesh: UIViewRepresentable {
         let bounds=SIMD4(Float((b[0]+b[2])/720+0.5),Float(0.5-(b[1]+b[3])/360),Float((b[2]-b[0])/360),Float((b[3]-b[1])/180))
         let detail=SIMD4(Float(tiles?.0 ?? 0),Float(tiles?.1 ?? 0),tiles==nil ? 0:1,Float(p.gain))
         let focus=SIMD4(Float(p.view.lon)*rad,Float(p.view.lat)*rad,p.view.flat ? 1:0,Float(dem.relief*p.gain))
+        let ground=tone?.globe ?? [],colours=(0..<4).map { ground.isEmpty ? SIMD3<Float>.zero:ground[$0] }
+        // The web shader measures the scale in its own smaller pixels.
+        let extra:[Float]=[ground.isEmpty ? 0:1,tone?.id==BattleTone.original.id ? 0.88:1,Float(p.radius/1.5),0]
         view.show(MeshScene(pipeline:"world",images:images,dem:dem,columns:720,rows:360) { size,cols,rows in
-            [SIMD4(cols,rows,Float(2*p.radius/size.width),Float(2*p.radius/size.height)),focus,sheet,bounds,detail]
+            [SIMD4(cols,rows,Float(2*p.radius/size.width),Float(2*p.radius/size.height)),focus,sheet,bounds,detail]+zip(colours,extra).map { SIMD4($0,$1) }
         })
     }
 }

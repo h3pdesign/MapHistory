@@ -51,6 +51,11 @@ for(const sheet of ['spruner500','janvier1762','europe1812','sduk1844','rand1912
   await copy(sheet+'-detail.webp')
 }
 for(const file of await readdir('public/atlas-detail'))if(file.startsWith('earth'))await copy('atlas-detail/'+file,file)
+// Coastlines as rings of longitude and latitude, to two decimals.
+const rings=[],walk=c=>typeof c[0][0]==='number'?rings.push(c.flatMap(([x,y])=>[+x.toFixed(2),+y.toFixed(2)])):c.forEach(walk)
+const earth=await load('public/land.json')
+for(const g of earth.features?.map(f=>f.geometry)||earth.geometries||[earth.geometry||earth])walk(g.coordinates)
+await save('coast',rings)
 const {pages,regions:areas}=await load('public/expeditions/manifest.json')
 const index=(await Promise.all(Array.from({length:pages},(_,i)=>load('public/expeditions/index-'+i+'.json')))).flat()
 const english=await load('src/atlas.en.json')
