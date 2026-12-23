@@ -33,11 +33,11 @@ const charts={
   roberts1784:roberts,
   'roberts-detail':roberts,
   sharpe1847:{author:'Lowry & Sharpe',credit:'Lowry & Sharpe 1847',file:'World_on_Mercator%27s_projection,_1847.jpg'},
-  spruner500:{author:'Karl von Spruner',credit:'Spruner · 500',file:'K.v._Spruner%27s_histor._Atlas_N%C2%BA_3_-_Europa_im_Anfange_des_VI._Jahrhunderts.jpg',bounds:[-24,25,66,72]},
-  janvier1762:{author:'Jean Janvier',credit:'Janvier 1762',file:'1762_Janvier_Map_of_Europe_-_Geographicus_-_Europe-janvier-1762.jpg',bounds:[-34,28,76,74]},
-  europe1812:{author:'Andriveau-Goujon',credit:'Andriveau-Goujon · 1812',file:'Europe_en_1812_(c._1854).jpg',bounds:[-24,28,56,66]},
-  sduk1844:{author:'SDUK',credit:'SDUK 1844',file:'1844_SDUK_Map_EUROPE_From_The_Society_for_the_Diffusion_of_Useful_Knowledge_London.jpg',bounds:[-34,28,72,74]},
-  stanford1913:{author:'Edward Stanford',credit:'Stanford 1913',file:'Europe_North_Africa_Middle_East_1913_Stanfords.jpg',bounds:[-25,14,66,74]}
+  spruner500:{author:'Karl von Spruner',credit:'Spruner · 500',file:'K.v._Spruner%27s_histor._Atlas_N%C2%BA_3_-_Europa_im_Anfange_des_VI._Jahrhunderts.jpg',bounds:[-24,25,66,72],detail:true},
+  janvier1762:{author:'Jean Janvier',credit:'Janvier 1762',source:'https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~327995~90096530',bounds:[-34,28,76,74],detail:true},
+  europe1812:{author:'Andriveau-Goujon',credit:'Andriveau-Goujon · 1812',source:'https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~202831~3001102',bounds:[-24,28,56,66],detail:true},
+  sduk1844:{author:'SDUK',credit:'SDUK 1844',file:'1844_SDUK_Map_EUROPE_From_The_Society_for_the_Diffusion_of_Useful_Knowledge_London.jpg',bounds:[-34,28,72,74],detail:true},
+  rand1912:{author:'Rand McNally',credit:'Rand McNally 1912',source:'https://www.loc.gov/item/2007627462/',bounds:[-34,28,74,74],detail:true}
 }
 const landMarker=new Path2D('M-5 -5H5V5H-5Z')
 const markers=Object.fromEntries(Object.entries(cook).map(([id,v])=>[id,new Path2D(v.symbol)]))
@@ -115,7 +115,7 @@ export function createAtlas(){
             <option value="janvier1762">1762 · Janvier</option>
             <option value="europe1812">1812 · Andriveau-Goujon</option>
             <option value="sduk1844">1844 · SDUK</option>
-            <option value="stanford1913">1913 · Stanford</option>
+            <option value="rand1912">1912 · Rand McNally</option>
           </optgroup>
         </select>
         <small><a id="chartSource" target="_blank" rel="noopener">Quelle ↗</a></small>
@@ -199,7 +199,7 @@ export function createAtlas(){
     get('oldValue').textContent=Math.round(blend*100)+'%'
     const chart=charts[get('chartChoice').value]
     get('credit').textContent=blend?chart.credit:'Relief'
-    get('chartSource').href=commons+chart.file
+    get('chartSource').href=chart.source||commons+chart.file
     alpha.style.setProperty('--pct',alpha.value+'%')
     draw()
   }
@@ -208,7 +208,7 @@ export function createAtlas(){
   chartChoice.onchange=async()=>{
     chartChoice.disabled=true
     try{
-      await paint.setChart(chartChoice.value,charts[chartChoice.value].bounds)
+      await paint.setChart(chartChoice.value,charts[chartChoice.value])
       selectedChart=chartChoice.value
       get('chartCredit').textContent=charts[selectedChart].author
       el.querySelector('.sheetControl img').src='./'+(selectedChart==='roberts-detail'?'roberts1784':selectedChart)+'.webp'

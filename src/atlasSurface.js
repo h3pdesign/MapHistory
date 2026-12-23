@@ -35,7 +35,7 @@ export async function createSurface(host){
   // Two by two tiles per visible layer, with a shared two-request limit.
   // Keep the overview bound until a detail tile is actually ready.
   const slots=[],pending=new Set(),failed=new Set()
-  let shader='',wanted=[],signature='',timer
+  let shader='',wanted=[],signature='',timer,large
   for(const [layer,rows] of [['earth',5],['chart',4]]){
     let sample=''
     for(let i=0;i<4;i++){
@@ -77,7 +77,19 @@ export async function createSurface(host){
       }).catch(()=>failed.add(url)).finally(()=>{pending.delete(url);pump()})
     }
   }
+  // Swap in the 8K version of a regional sheet once the standard one would look soft.
+  function enlarge(){
+    const url=large,revision=change
+    large=null
+    load(url).then(texture=>{
+      if(change!==revision){texture.dispose();return}
+      uniforms.chart.value.dispose()
+      uniforms.chart.value=texture
+      renderer.render(scene,camera)
+    }).catch(()=>{})
+  }
   function detail(lon,lat,pixels,blend){
+    if(large&&blend>0&&pixels>9000)enlarge()
     const next=[]
     function add(layer,rows,meridian,span){
       const left=Math.floor((lon-meridian+180)/36-.5)
@@ -182,13 +194,14 @@ export async function createSurface(host){
   let width,height,ratio
   let change=0
   // Bounds are west, south, east and north in degrees. World charts have none.
-  async function setChart(name,bounds){
+  async function setChart(name,{bounds,detail}={}){
     const revision=++change
     const next=name==='roberts1784'?chart:await load(name+'.webp')
     if(change!==revision){
       if(next!==chart)next.dispose()
       return
     }
+    large=detail&&renderer.capabilities.maxTextureSize>=8192?name+'-detail.webp':null
     const previous=uniforms.chart.value
     uniforms.chart.value=next
     uniforms.meridian.value=bounds||name==='sharpe1847'?0:150
