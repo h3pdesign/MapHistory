@@ -1,0 +1,594 @@
+import SwiftUI
+
+struct BattleInfo: Decodable,Identifiable {
+    let id:String
+    let year:Int
+    let name,date,place,sides,outcome:[String]
+    static let all:[BattleInfo]=CollectionFiles.read("battles") ?? []
+}
+
+struct Battle: Decodable {
+    struct Army:Decodable {let name,command:[String];let color:String}
+    struct Phase:Decodable {let time,name,note:[String]}
+    struct Troop:Decodable {
+        let army:Int
+        let type,code:String
+        let kind,name,leader:[String]
+        let path:[[Double]]
+        let until:Double
+        let square:[Double]?
+        let strength,loss:Int?
+        let losses:[Int]?
+        let lossText,scope:[String]?
+        let areas:[[String]]
+        func position(_ t:Double)->CGPoint? {
+            guard t>=0,t<=until,let a=path.last(where:{ $0[0]<=t }) else {return nil}
+            guard let b=path.first(where:{ $0[0]>t }) else {return CGPoint(x:a[1],y:a[2])}
+            let u=(t-a[0])/(b[0]-a[0])
+            return CGPoint(x:a[1]+u*(b[1]-a[1]),y:a[2]+u*(b[2]-a[2]))
+        }
+        func inSquare(_ t:Double)->Bool {square.map { t>=$0[0] && t<$0[1] } ?? false}
+    }
+    struct Place:Decodable {let x,y,drop:Double;let name:[String]}
+    struct Clash:Decodable {
+        struct Unit:Decodable {let unit:Int;let from:Double}
+        let from,to,x,y:Double
+        let name:[String]
+        let units:[Unit]
+    }
+    struct Fire:Decodable {let from,to:Double;let unit:Int;let x,y:Double}
+    struct Notes:Decodable {let strength,loss:[String]}
+    let start,gain,height:Double
+    let campaign,music:Bool
+    let image:String
+    let grid:Elevation.Grid
+    let sources:[[String]]
+    let armies:[Army]
+    let phases:[Phase]
+    let troops:[Troop]
+    let places:[Place]
+    let clashes:[Clash]
+    let fire:[Fire]
+    let totals:[[[String]]]
+    let notes:Notes
+
+    func activity(_ i:Int,_ t:Double)->(moving:CGPoint?,fight:Clash?,firing:Bool) {
+        let unit=troops[i]
+        var moving:CGPoint?
+        if let now=unit.position(t),let next=unit.position(min(unit.until,t+0.001)),next != now {moving=next}
+        let fight=clashes.first { c in t>=c.from && t<c.to && c.units.contains { $0.unit==i && t>=$0.from } }
+        return (moving,fight,fire.contains { $0.unit==i && t>=$0.from && t<$0.to })
+    }
+}
+
+@MainActor @Observable
+final class BattleModel {
+    enum Markers:Int,CaseIterable {case activity,commanders,troops,losses}
+    let camera=SheetCamera()
+    private(set) var info:BattleInfo
+    private(set) var battle:Battle?
+    private(set) var dem:Elevation?
+    private(set) var progress=0.0
+    var playing=false
+    var speed=1.0
+    var selected:Int?
+    var markers=Markers.activity
+    var actions=true
+    var original=false {didSet {if original {playing=false;selected=nil}}}
+    var contours=false
+    var gain=4.0 {didSet {camera.set(gain:gain)}}
+
+    init(_ info:BattleInfo) {self.info=info}
+    var time:Double {progress+(battle?.start ?? 0)}
+    var phase:Int {Int(progress)}
+    var end:Double {Double((battle?.phases.count ?? 1)-1)}
+
+    func open(_ next:BattleInfo?=nil) {
+        let raised=battle==nil || camera.raised
+        if let next {info=next}
+        else if battle != nil {return}
+        playing=false;progress=0;selected=nil;original=false
+        battle=CollectionFiles.read("battle-"+info.id)
+        guard let battle else {return}
+        dem=Elevation("battle-"+info.id,battle.grid)
+        camera.open(aspect:1200/battle.height,gain:battle.gain,raised:raised)
+        gain=battle.gain
+        if !battle.music {Music.shared.stop()}
+    }
+    func seek(_ value:Double) {playing=false;original=false;progress=min(end,max(0,value))}
+    func step(_ by:Int) {seek(by>0 ? floor(progress)+1:ceil(progress)-1)}
+    func toggle() {
+        original=false
+        if !playing,progress>=end {progress=0}
+        playing.toggle()
+    }
+    func tick(_ dt:Double,_ input:PadInput) {
+        if input.step != 0 {step(input.step)}
+        if playing {
+            progress=min(end,progress+dt*speed/5.5)
+            if progress>=end {playing=false}
+        }
+        camera.advance(dt,input)
+    }
+    func project(_ p:CGPoint,in size:CGSize)->CGPoint? {
+        guard let battle,let dem else {return nil}
+        return camera.view.project(p.x/1200,p.y/battle.height,in:size,on:dem)
+    }
+    /// Select the formation under the crosshair, or clear the selection.
+    func pick(in size:CGSize)->Bool {
+        guard let battle,!original else {return false}
+        let gaps=battle.troops.enumerated().compactMap { i,unit -> (Int,Double)? in
+            guard let raw=unit.position(time),let p=project(raw,in:size) else {return nil}
+            return (i,hypot(p.x-size.width/2,p.y-size.height/2))
+        }
+        guard let best=gaps.min(by:{ $0.1<$1.1 }),best.1<56 else {return false}
+        selected=best.0
+        return true
+    }
+}
+
+/// All battles of the theme, as cards.
+struct BattlesTV: View {
+    @AppStorage("languageDE") private var de=Lang.preferred
+    private var tr:Lang {Lang(de:de)}
+    var body: some View {
+        ScrollView {
+            VStack(alignment:.leading,spacing:14) {
+                HStack(alignment:.firstTextBaseline,spacing:24) {
+                    Text(tr("Napoleonic Battles","Napoleonische Schlachten")).font(.system(size:44,weight:.bold))
+                    Text("1800–1815").font(.label).foregroundStyle(Color.quiet)
+                }
+                Text(tr("Nine battles on printed plans and real terrain. Choose one to follow it phase by phase.","Neun Schlachten auf gedruckten Plänen und echtem Gelände. Eine auswählen und Phase für Phase verfolgen.")).font(.copy).foregroundStyle(Color.quiet)
+                TonePicker(tr:tr).frame(width:520).padding(.bottom,20)
+                LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:40,alignment:.top),count:3),spacing:44) {
+                    ForEach(BattleInfo.all) { battle in
+                        NavigationLink(value:Destination.battle(battle.id)) {
+                            CoverCard(image:battle.id+"-thumb.webp",kicker:tr(battle.date),title:tr(battle.name),text:[tr(battle.place),tr(battle.outcome)],toned:true)
+                        }.buttonStyle(CoverButton()).accessibilityLabel(tr(battle.name))
+                    }
+                }
+            }.padding(.horizontal,90).padding(.vertical,60)
+        }.foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+    }
+}
+
+struct BattleTV: View {
+    @State private var model:BattleModel
+    @State private var full=false
+    @State private var tab=0
+    @State private var stage=CGSize(width:1300,height:700)
+    @State private var image:UIImage?
+    @AppStorage("languageDE") private var de=Lang.preferred
+    private var tr:Lang {Lang(de:de)}
+
+    init(_ battle:BattleInfo) {_model=State(initialValue:BattleModel(battle))}
+
+    var body: some View {
+        Workspace(full:full) {
+            VStack(alignment:.leading,spacing:14) {
+                VStack(alignment:.leading,spacing:4) {
+                    Text(tr(model.info.name)).font(.system(size:36,weight:.bold))
+                    Text(tr(model.info.date)+" · "+tr(model.info.place)).font(.small).foregroundStyle(Color.quiet).lineLimit(1).minimumScaleFactor(0.7)
+                }
+                HStack(spacing:10) {
+                    ForEach(Array([tr("Phases","Phasen"),tr("Units","Truppen"),tr("Map","Karte"),"Info"].enumerated()),id:\.offset) { i,name in
+                        Button(name) {tab=i}.buttonStyle(.tv(on:tab==i))
+                    }
+                }
+                if let battle=model.battle {
+                    switch tab {
+                    case 1: UnitList(model:model,battle:battle,tr:tr)
+                    case 2: BattleSettings(model:model,tr:tr) {full=true}
+                    case 3: BattleSources(model:model,battle:battle,tr:tr)
+                    default: PhaseList(model:model,battle:battle,tr:tr)
+                    }
+                }else {Text(tr("Battle unavailable","Schlacht nicht verfügbar"))}
+            }
+        } stage: {
+            Battlefield(model:model,image:image,crosshair:full && !model.playing,tr:tr)
+                .onGeometryChange(for:CGSize.self) { $0.size } action: { stage=$0 }
+                .overlay(alignment:.topTrailing) {
+                    if let battle=model.battle,let i=model.selected {
+                        UnitCard(model:model,battle:battle,index:i,tr:tr,interactive:!full).padding(28).padding(.top,full ? 30:0)
+                    }
+                }
+                .overlay(alignment:.bottom) {
+                    if full {
+                        if model.playing || model.progress>0,let phase=model.battle?.phases[model.phase] {
+                            Hint(text:tr(phase.time)+" · "+tr(phase.name))
+                        }else {Hint(text:hint)}
+                    }
+                }
+                .mapRemote(full) { model.camera.nudge($0,$1) } select: {
+                    if !model.pick(in:stage) {
+                        if model.camera.target.zoom>=SheetCamera.zooms.upperBound*0.99 {model.camera.reset()} else {model.camera.zoom(by:1.7)}
+                    }
+                } hold: {model.camera.zoom(by:1/1.7)} exit: {
+                    if model.selected != nil {model.selected=nil} else {full=false}
+                }
+        } dock: {
+            if let battle=model.battle {BattleDock(model:model,battle:battle,tr:tr)}
+        }
+        .onFrame(full:full,turns:model.camera.raised) { dt,input in
+            if input.toggleFull {full.toggle()}
+            model.tick(dt,input)
+        }
+        .onAppear {model.open()}
+        .onDisappear {model.playing=false;Music.shared.stop()}
+        .onPlayPauseCommand {model.toggle()}
+        .task(id:model.battle?.image) {
+            image=nil
+            guard let file=model.battle?.image else {return}
+            let next=await Task.detached {CollectionFiles.image(file)}.value
+            if !Task.isCancelled {image=next}
+        }
+    }
+    private var hint:String {
+        GamePads.shared.connected ?
+            tr("Right stick moves · Left stick turns · Triggers zoom · A selects · Y closes","Rechter Stick bewegt · Linker Stick dreht · Trigger zoomen · A wählt aus · Y schließt"):
+            tr("Arrows move · Select a unit or zoom in · Hold to zoom out · Play to start","Pfeile bewegen · Einheit wählen oder vergrößern · Halten verkleinert · Play startet")
+    }
+}
+
+private struct Battlefield: View {
+    let model:BattleModel
+    let image:UIImage?
+    let crosshair:Bool
+    let tr:Lang
+    @AppStorage(BattleTone.key) private var tone=""
+    private static let badge=CGSize(width:62,height:28)
+    var body: some View {
+        let colours=model.original ? BattleTone.untouched:BattleTone.named(tone)
+        ZStack {
+            EllipticalGradient(colors:colours.desk)
+            if let battle=model.battle,let dem=model.dem {
+                let view=model.camera.view
+                TerrainModel(image:image,dem:dem,camera:view,layers:TerrainLayers(
+                    shade:view.pitch>0,contours:model.contours ? max(1,niceStep(dem.grid.max-dem.grid.min,12)):0,coastal:false,paper:model.original ? .plain:battle.campaign ? .battle:.plate,tone:colours))
+                Canvas { ctx,size in
+                    func point(_ x:Double,_ y:Double)->CGPoint {view.project(x/1200,y/battle.height,in:size,on:dem)}
+                    if !model.original {draw(&ctx,size,battle,point)}
+                    if crosshair {drawCrosshair(&ctx,size)}
+                }.accessibilityHidden(true)
+            }
+            if image==nil {ProgressView()}
+        }
+    }
+    private func draw(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ point:(Double,Double)->CGPoint) {
+        let t=model.time,colors=battle.armies.map { Color(hex:$0.color) }
+        for unit in battle.troops {
+            guard let a=unit.position(t-0.35),let b=unit.position(t),hypot(a.x-b.x,a.y-b.y)>20 else {continue}
+            var path=Path()
+            path.move(to:point(a.x,a.y));path.addLine(to:point(b.x,b.y))
+            ctx.stroke(path,with:.color(.white.opacity(0.7)),style:StrokeStyle(lineWidth:6,dash:[9,7]))
+            ctx.stroke(path,with:.color(colors[unit.army]),style:StrokeStyle(lineWidth:4,dash:[9,7]))
+        }
+        if model.actions {
+            for fire in battle.fire where t>=fire.from && t<fire.to {
+                guard let raw=battle.troops[fire.unit].position(t) else {continue}
+                let a=point(raw.x,raw.y),b=point(fire.x,fire.y),k=(t*4).truncatingRemainder(dividingBy:1),u=k<0 ? k+1:k
+                var line=Path()
+                line.move(to:a);line.addLine(to:b)
+                ctx.stroke(line,with:.color(Color(hex:"#5b3a00").opacity(0.8)),style:StrokeStyle(lineWidth:7,dash:[12,8]))
+                ctx.stroke(line,with:.color(.gold),style:StrokeStyle(lineWidth:4,dash:[12,8]))
+                ctx.fill(Path(ellipseIn:CGRect(x:a.x+(b.x-a.x)*u-8,y:a.y+(b.y-a.y)*u-8,width:16,height:16)),with:.color(Color(hex:"#7a2500")))
+            }
+            for clash in battle.clashes where t>=clash.from && t<clash.to {
+                let p=point(clash.x,clash.y),r=25+4*sin(t*22)
+                let ring=Path(ellipseIn:CGRect(x:p.x-r,y:p.y-r,width:2*r,height:2*r))
+                ctx.fill(ring,with:.color(Color(hex:"#ffcf5c").opacity(0.55)))
+                ctx.stroke(ring,with:.color(Color(hex:"#c63709")),lineWidth:3)
+                var swords=Path()
+                for s in [-1.0,1] {
+                    swords.move(to:CGPoint(x:p.x-s*12,y:p.y-12));swords.addLine(to:CGPoint(x:p.x+s*10,y:p.y+10))
+                    swords.move(to:CGPoint(x:p.x+s*3,y:p.y+11));swords.addLine(to:CGPoint(x:p.x+s*11,y:p.y+3))
+                }
+                ctx.stroke(swords,with:.color(Color(hex:"#8f1d00")),style:StrokeStyle(lineWidth:3.5,lineCap:.round))
+            }
+        }
+        for place in battle.places {
+            let p=point(place.x,place.y)
+            let label=ctx.resolve(Text(tr(place.name)).font(.system(size:19,weight:.semibold)).foregroundStyle(Color.ink)),s=label.measure(in:size)
+            let box=CGRect(x:p.x-s.width/2-7,y:p.y-s.height/2-2,width:s.width+14,height:s.height+4).offsetBy(dx:0,dy:model.camera.raised ? place.drop:0)
+            ctx.fill(Path(roundedRect:box,cornerRadius:6),with:.color(.white.opacity(0.72)))
+            ctx.draw(label,at:CGPoint(x:box.midX,y:box.midY))
+        }
+        if battle.campaign {directions(&ctx,t,colors,point)}
+        units(&ctx,battle,t,colors,point)
+    }
+    /// The approach before Waterloo and the pursuit after it lead off the plan.
+    private func directions(_ ctx:inout GraphicsContext,_ t:Double,_ colors:[Color],_ point:(Double,Double)->CGPoint) {
+        guard t<0 || t>13 else {return}
+        let names=t<0 ? [tr("Genappe road","Straße nach Genappe"),tr("Wavre approach","Aus Wavre")]:[tr("French retreat","Französischer Rückzug"),tr("Prussian pursuit","Preußische Verfolgung")]
+        for i in 0..<2 {
+            let x=t<0 ? (i==1 ? 1080-(t+2)*45:562):(i==1 ? 640.0:524)
+            let y=t<0 ? (i==1 ? 350:600-(t+2)*45):440+(t-13)*79-Double(i)*47
+            let from=point(x,y),to=t<0 ? (i==1 ? point(x-10,y):point(x,y-10)):point(x,y+10)
+            var arrow=Path()
+            arrow.move(to:CGPoint(x:34,y:0))
+            for (a,b) in [(6.0,-18.0),(6,-8),(-32,-8),(-32,8),(6,8),(6,18)] {arrow.addLine(to:CGPoint(x:a,y:b))}
+            arrow.closeSubpath()
+            let angle=atan2(to.y-from.y,to.x-from.x)
+            let placed=arrow.applying(CGAffineTransform(rotationAngle:angle).concatenating(CGAffineTransform(translationX:from.x,y:from.y)))
+            ctx.fill(placed,with:.color(colors[i+1]));ctx.stroke(placed,with:.color(.white),lineWidth:2)
+            let label=ctx.resolve(Text(names[i]).font(.system(size:20,weight:.semibold)).foregroundStyle(colors[i+1])),s=label.measure(in:CGSize(width:500,height:60))
+            let box=CGRect(x:from.x-s.width/2-8,y:from.y-62,width:s.width+16,height:s.height+4)
+            ctx.fill(Path(roundedRect:box,cornerRadius:6),with:.color(.white.opacity(0.88)))
+            ctx.draw(label,at:CGPoint(x:box.midX,y:box.midY))
+        }
+    }
+    private func units(_ ctx:inout GraphicsContext,_ battle:Battle,_ t:Double,_ colors:[Color],_ point:(Double,Double)->CGPoint) {
+        var boxes:[CGRect]=[]
+        let flags=model.markers == .activity
+        for (i,unit) in battle.troops.enumerated() {
+            guard let raw=unit.position(t) else {continue}
+            let at=point(raw.x,raw.y),color=colors[unit.army],active=i==model.selected
+            let label=ctx.resolve(Text(caption(unit)).font(.system(size:18,weight:.bold)).foregroundStyle(.white))
+            let glyph=flags && (unit.type != "Infantry" || unit.inSquare(t))
+            let w=max(Self.badge.width,label.measure(in:CGSize(width:400,height:50)).width+(glyph ? 42:20)),h=Self.badge.height
+            // Keep the unit anchored. Move only overlapping badges and draw a leader back to the position.
+            var box=CGRect(x:at.x-w/2,y:at.y-h/2,width:w,height:h)
+            search: for n in 0..<battle.troops.count*2 {
+                let dy=Double(n%2==1 ? 1:-1)*Double((n+1)/2)*(h+3)
+                for dx in flags ? [0,-w-3,w+3]:[0] {
+                    let next=CGRect(x:at.x-w/2+dx,y:at.y-h/2+dy,width:w,height:h)
+                    if !boxes.contains(where:{ $0.intersects(next.insetBy(dx:-1,dy:-1)) }) {box=next;break search}
+                }
+            }
+            boxes.append(box)
+            if box.midX != at.x || box.midY != at.y {
+                var line=Path()
+                line.move(to:at);line.addLine(to:CGPoint(x:box.midX,y:box.midY))
+                ctx.stroke(line,with:.color(color),lineWidth:3)
+                ctx.fill(Path(ellipseIn:CGRect(x:at.x-5,y:at.y-5,width:10,height:10)),with:.color(color))
+            }
+            let shape=Path(roundedRect:box,cornerRadius:4)
+            if active {ctx.fill(Path(roundedRect:box.insetBy(dx:-6,dy:-6),cornerRadius:9),with:.color(.gold))}
+            ctx.fill(shape,with:.color(color))
+            ctx.stroke(shape,with:.color(.white),lineWidth:2)
+            if glyph {insignia(&ctx,unit.inSquare(t) ? "Square":unit.type,CGPoint(x:box.minX+17,y:box.midY))}
+            ctx.draw(label,at:CGPoint(x:box.midX+(glyph ? 12:0),y:box.midY))
+            guard flags else {continue}
+            let state=battle.activity(i,t)
+            if let next=state.moving {
+                let to=point(next.x,next.y)
+                let arrow=Path { $0.addLines([CGPoint(x:14,y:0),CGPoint(x:-9,y:-9),CGPoint(x:-5,y:0),CGPoint(x:-9,y:9)]);$0.closeSubpath() }
+                    .applying(CGAffineTransform(rotationAngle:atan2(to.y-at.y,to.x-at.x)).concatenating(CGAffineTransform(translationX:box.maxX,y:box.minY-3)))
+                ctx.fill(arrow,with:.color(Color(hex:"#163d39")));ctx.stroke(arrow,with:.color(.white),lineWidth:1.5)
+            }
+            if state.fight != nil || state.firing {
+                let dot=Path(ellipseIn:CGRect(x:box.minX-7,y:box.minY-8,width:15,height:15))
+                ctx.fill(dot,with:.color(state.fight != nil ? Color(hex:"#c63709"):.gold));ctx.stroke(dot,with:.color(.white),lineWidth:2)
+            }
+        }
+    }
+    private func insignia(_ ctx:inout GraphicsContext,_ type:String,_ p:CGPoint) {insigniaMark(&ctx,type,p)}
+    private func caption(_ unit:Battle.Troop)->String {
+        switch model.markers {
+        case .activity: unit.code
+        case .commanders: BattleText.surname(tr(unit.leader))
+        case .troops: unit.strength.map(tr.number) ?? "—"
+        case .losses: unit.loss.map(tr.number) ?? unit.lossText.map { tr($0) } ?? "—"
+        }
+    }
+}
+
+private func insigniaMark(_ ctx:inout GraphicsContext,_ type:String,_ p:CGPoint) {
+    var path=Path()
+    switch type {
+    case "Cavalry": path.move(to:CGPoint(x:p.x-9,y:p.y+8));path.addLine(to:CGPoint(x:p.x+9,y:p.y-8))
+    case "Square": path.addRect(CGRect(x:p.x-7,y:p.y-7,width:14,height:14))
+    case "Artillery":
+        path.move(to:CGPoint(x:p.x-11,y:p.y-2));path.addLine(to:CGPoint(x:p.x+10,y:p.y-2))
+        for x in [-6.0,5] {path.addEllipse(in:CGRect(x:p.x+x-3.5,y:p.y,width:7,height:7))}
+    default: return
+    }
+    ctx.stroke(path,with:.color(.white),lineWidth:2.4)
+}
+
+private enum BattleText {
+    static func surname(_ leader:String)->String {
+        let name=leader.components(separatedBy:" · ")[0].components(separatedBy:" (")[0]
+        return name.replacing(/^(Gen |General |Lt Col |Oberstleutnant |Prince (of )?|Major |Marshal |Archduke |Grand Duke |Crown Prince |Marschall |Fürst |Erzherzog |Großfürst |Kronprinz |Erbprinz (von )?)/,with:"")
+    }
+}
+
+// Panels ------------------------------------------------------------------------
+
+private struct PhaseList: View {
+    let model:BattleModel
+    let battle:Battle
+    let tr:Lang
+    var body: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(alignment:.leading,spacing:6) {
+                    Text(tr("Approximate times","Ungefähre Zeiten")).font(.small).foregroundStyle(Color.quiet)
+                    ForEach(battle.phases.indices,id:\.self) { i in
+                        Button {model.seek(Double(i))} label: {
+                            HStack(alignment:.firstTextBaseline,spacing:16) {
+                                Text(tr(battle.phases[i].time)).font(.small).monospacedDigit().frame(width:92,alignment:.leading).opacity(0.75)
+                                Text(tr(battle.phases[i].name))
+                                Spacer(minLength:0)
+                            }
+                        }.buttonStyle(.tv(.row,on:model.phase==i)).id(i)
+                    }
+                }.padding(.vertical,8).padding(.horizontal,14).padding(.bottom,60)
+            }.padding(.horizontal,-14)
+            .onChange(of:model.phase) { _,i in withAnimation {proxy.scrollTo(i,anchor:.center)} }
+        }
+    }
+}
+
+private struct UnitList: View {
+    let model:BattleModel
+    let battle:Battle
+    let tr:Lang
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment:.leading,spacing:6) {
+                ForEach(battle.armies.indices,id:\.self) { a in
+                    Heading(text:tr(battle.armies[a].name))
+                    ForEach(battle.troops.indices.filter { battle.troops[$0].army==a },id:\.self) { i in
+                        let unit=battle.troops[i]
+                        Button {model.selected=model.selected==i ? nil:i} label: {
+                            HStack(spacing:14) {
+                                Text(unit.code).font(.system(size:19,weight:.bold)).foregroundStyle(.white).frame(width:66,height:32)
+                                    .background(Color(hex:battle.armies[a].color),in:RoundedRectangle(cornerRadius:4))
+                                    .overlay {RoundedRectangle(cornerRadius:4).strokeBorder(.white,lineWidth:1.5)}
+                                Text(tr(unit.name))
+                                Spacer(minLength:0)
+                            }
+                        }.buttonStyle(.tv(.row,on:model.selected==i))
+                    }
+                }
+            }.padding(.vertical,8).padding(.horizontal,14).padding(.bottom,60)
+        }.padding(.horizontal,-14)
+    }
+}
+
+private struct BattleSettings: View {
+    @Bindable var model:BattleModel
+    let tr:Lang
+    let start:()->Void
+    @AppStorage("languageDE") private var de=Lang.preferred
+    var body: some View {
+        ScrollView {
+            VStack(alignment:.leading,spacing:12) {
+                Button(action:start) {Label(tr("Full screen","Vollbild"),systemImage:"arrow.up.left.and.arrow.down.right")}.buttonStyle(.tv)
+                Choice(title:tr("Battle","Schlacht"),value:Binding(get:{model.info.id},set:{ id in model.open(BattleInfo.all.first { $0.id==id }) }),
+                       options:BattleInfo.all.map { ($0.id,"\($0.year) · "+tr($0.name)) })
+                Choice(title:tr("View","Ansicht"),value:Binding(get:{model.camera.raised},set:{model.camera.set(raised:$0)}),options:[(true,tr("3D terrain","3D-Gelände")),(false,tr("2D map","2D-Karte"))])
+                TonePicker(tr:tr)
+                Choice(title:tr("Markers","Symbole"),value:$model.markers,options:[
+                    (.activity,tr("Activity","Aktivität")),(.commanders,tr("Commanders","Befehlshaber")),(.troops,tr("Troops","Truppenstärke")),(.losses,tr("Casualties","Verluste"))])
+                if let note {Text(note).font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)}
+                Choice(title:tr("Relief","Überhöhung"),value:$model.gain,options:[1,4,8,12,16].map { (Double($0),"\($0)×") }).disabled(!model.camera.raised)
+                Switch(title:tr("Contours","Höhenlinien"),on:$model.contours)
+                Switch(title:tr("Battle actions","Kampfhandlungen"),on:$model.actions)
+                Switch(title:tr("Original map","Originalkarte"),on:$model.original)
+                HStack(spacing:12) {
+                    IconButton(title:tr("Zoom in","Vergrößern"),icon:"plus") {model.camera.zoom(by:1.5)}
+                    IconButton(title:tr("Zoom out","Verkleinern"),icon:"minus") {model.camera.zoom(by:1/1.5)}
+                    IconButton(title:tr("Turn left","Nach links drehen"),icon:"rotate.left") {model.camera.turn(by:-Double.pi/8)}.disabled(!model.camera.raised)
+                    IconButton(title:tr("Turn right","Nach rechts drehen"),icon:"rotate.right") {model.camera.turn(by:Double.pi/8)}.disabled(!model.camera.raised)
+                    IconButton(title:tr("Reset view","Ansicht zurücksetzen"),icon:"arrow.counterclockwise") {model.camera.reset()}
+                }.padding(.top,6)
+                Heading(text:tr("Language","Sprache"))
+                Button(de ? "English":"Deutsch") {de.toggle()}.buttonStyle(.tv)
+            }.padding(.vertical,8).padding(.horizontal,14).padding(.bottom,60)
+        }.padding(.horizontal,-14)
+    }
+    private var note:String? {
+        switch model.markers {
+        case .activity: nil
+        case .commanders: tr("Initial command or assault leader","Anfänglicher Befehlshaber oder Angriffsleiter")
+        case .troops: model.battle.map { tr($0.notes.strength) }
+        case .losses: model.battle.map { tr($0.notes.loss) }
+        }
+    }
+}
+
+private struct BattleSources: View {
+    let model:BattleModel
+    let battle:Battle
+    let tr:Lang
+    var body: some View {
+        ScrollView {
+            VStack(alignment:.leading,spacing:8) {
+                Reading {
+                    Text(tr("Map legend","Legende")).font(.label)
+                    ForEach(battle.armies.indices,id:\.self) { i in
+                        HStack(spacing:12) {
+                            RoundedRectangle(cornerRadius:4).fill(Color(hex:battle.armies[i].color)).frame(width:46,height:24)
+                            Text(tr(battle.armies[i].name)+" · "+tr(battle.armies[i].command))
+                        }
+                    }
+                    ForEach([("Cavalry",["Cavalry","Kavallerie"]),("Artillery",["Artillery","Artillerie"]),("Square",["Square","Karree"])],id:\.0) { type,name in
+                        HStack(spacing:12) {
+                            Canvas { ctx,size in insigniaMark(&ctx,type,CGPoint(x:size.width/2,y:size.height/2)) }.frame(width:46,height:24).background(Color.night,in:RoundedRectangle(cornerRadius:4))
+                            Text(tr(name))
+                        }
+                    }
+                    Text(tr("Arrow · moving    Red dot · engaging    Gold dot · firing    Crossed swords · fighting","Pfeil · bewegt sich    Roter Punkt · im Gefecht    Goldener Punkt · feuert    Schwerter · Kampf"))
+                }
+                if !battle.totals.isEmpty {
+                    Reading {
+                        Text(tr("Forces and losses","Stärken und Verluste")).font(.label)
+                        ForEach(battle.totals.indices,id:\.self) { i in
+                            VStack(alignment:.leading,spacing:2) {
+                                Text(tr(battle.totals[i][0])).fontWeight(.semibold).foregroundStyle(Color(hex:battle.armies[i].color))
+                                Text(tr("Strength","Stärke")+" · "+tr(battle.totals[i][1]))
+                                Text(tr("Losses","Verluste")+" · "+tr(battle.totals[i][2]))
+                            }.padding(.top,4)
+                        }
+                    }
+                }
+                ForEach(battle.sources.indices,id:\.self) { i in Reading {Text(tr(battle.sources[i]))} }
+            }.padding(.vertical,8).padding(.horizontal,14).padding(.bottom,60)
+        }.padding(.horizontal,-14)
+    }
+}
+
+private struct UnitCard: View {
+    let model:BattleModel
+    let battle:Battle
+    let index:Int
+    let tr:Lang
+    let interactive:Bool
+    var body: some View {
+        let unit=battle.troops[index],army=battle.armies[unit.army],color=Color(hex:army.color),t=model.time
+        let state=battle.activity(index,t)
+        let doing=[state.moving != nil ? tr("Moving","In Bewegung"):nil,
+                   state.fight.map { tr("Engaging","Im Gefecht")+" · "+tr($0.name) } ?? (state.firing ? tr("Firing","Feuert"):nil)].compactMap { $0 }
+        Card(tone:color) {
+            Text(tr(army.name)+" · "+(unit.inSquare(t) ? tr("Square","Karree"):tr(unit.kind))).font(.caption24).foregroundStyle(color)
+            Text(unit.code+" · "+tr(unit.name)).font(.story(34)).fixedSize(horizontal:false,vertical:true)
+            Text(tr(unit.leader)).font(.copy)
+            Text(unit.position(t)==nil ? tr("Not on the map in this phase","In dieser Phase nicht auf der Karte"):doing.isEmpty ? tr("Holding","Hält Position"):doing.joined(separator:" · ")).font(.label).foregroundStyle(Color.accent)
+            VStack(alignment:.leading,spacing:4) {
+                if let scope=unit.scope {Text(tr(scope))}
+                Text((battle.campaign ? tr("Campaign strength","Feldzugsstärke"):tr("Strength","Stärke"))+" "+(unit.strength.map(tr.number) ?? "—"))
+                Text((battle.campaign ? (unit.army==2 ? tr("Losses on 18 June","Verluste am 18. Juni"):tr("Campaign losses","Feldzugsverluste")):tr("Losses","Verluste"))+" "+(unit.loss.map(tr.number) ?? unit.lossText.map { tr($0) } ?? "—"))
+                if let losses=unit.losses,losses.count==3 {
+                    Text("\(tr.number(losses[0])) \(tr("killed","gefallen")) · \(tr.number(losses[1])) \(tr("wounded","verwundet")) · \(tr.number(losses[2])) \(tr("missing","vermisst"))")
+                }
+                Text(tr("Army command","Oberbefehl")+" · "+tr(army.command))
+                if !unit.areas.isEmpty {Text(tr("Actions","Einsätze")+" · "+unit.areas.map { tr($0) }.joined(separator:" / "))}
+            }.font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
+            if interactive {
+                HStack {
+                    Spacer()
+                    IconButton(title:tr("Close","Schließen"),icon:"xmark") {model.selected=nil}
+                }
+            }
+        }.frame(width:500).focusSection()
+    }
+}
+
+private struct BattleDock: View {
+    @Bindable var model:BattleModel
+    let battle:Battle
+    let tr:Lang
+    var body: some View {
+        let phase=battle.phases[model.phase]
+        VStack(alignment:.leading,spacing:14) {
+            HStack(spacing:14) {
+                IconButton(title:tr("Previous phase","Vorherige Phase"),icon:"backward.end.fill") {model.step(-1)}
+                Button {model.toggle()} label: {Image(systemName:model.playing ? "pause.fill":model.progress>=model.end ? "arrow.counterclockwise":"play.fill").frame(width:44)}
+                    .buttonStyle(.tv(.prominent)).accessibilityLabel(model.playing ? "Pause":tr("Play","Abspielen"))
+                IconButton(title:tr("Next phase","Nächste Phase"),icon:"forward.end.fill") {model.step(1)}
+                ProgressView(value:model.progress,total:max(1,model.end)).tint(.accent)
+                Text("\(model.phase+1) / \(battle.phases.count)").font(.small).monospacedDigit()
+                Choice(title:tr("Speed","Tempo"),value:$model.speed,options:[(0.5,"½×"),(1,"1×"),(2,"2×"),(4,"4×")]).frame(width:220)
+                if battle.music {
+                    IconButton(title:tr("Music","Musik")+" · The British Grenadiers",icon:"music.note",on:Music.shared.playing) {Music.shared.toggle()}
+                }
+            }
+            VStack(alignment:.leading,spacing:8) {
+                Text(tr(phase.time)+" · "+tr(phase.name)).font(.story(32)).lineLimit(1).minimumScaleFactor(0.7)
+                Text(tr(phase.note)).font(.copy).lineLimit(3).minimumScaleFactor(0.8)
+            }.frame(height:142,alignment:.top)
+        }
+    }
+}

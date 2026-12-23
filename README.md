@@ -69,14 +69,19 @@ Files marked as synthetic are refused. A record counts if at least half of its d
 
 ## Apple TV
 
-Run `npm ci` before building the MapHistoryTV scheme for tvOS 18 or later. The build packages the shared battle data, regional sheets, elevation grids and sites alongside the two SQLite archives. The four collections run offline in English and German.
+Run `npm ci` before building the MapHistoryTV scheme for tvOS 18 or later. The build packages the battles, regional sheets, elevation grids, study regions and questions alongside the two SQLite archives. Everything runs offline in English and German. The start page follows the website, with search, key figures and the same five sections.
 
-- **History of the World** opens in Egypt. Select the region button to change collections.
-- **Discovering the World** opens the expedition list directly. In either atlas, use Play/Pause to advance through entries, switch between globe and map, or press the chart button to cycle through Roberts (1784), Lowry & Sharpe (1847) and modern relief. Both atlases open on the 1784 globe.
-- **Waterloo** opens on a 3D elevation mesh. Rotate it with the curved arrow or use Up and Down in full screen. Select **2D** for the original plan. It has 18 phases, a troop list, optional music and animated movements. Select a formation to highlight it and read campaign figures. Figures for parent formations overlap, and losses are historical totals rather than live estimates.
-- **Maps and terrain** covers Aarhus, central Aarhus, Bryrup and Rügen. Choose a sheet, toggle relief or browse archaeological records. In full screen use the arrows to pan and Select to cycle zoom levels. The regional viewer opens in 3D. Use the curved arrow to turn the terrain or choose **2D** for a flat sheet. Continuous free orbit, local imports and GIS export remain in the Mac and web editions.
+- **History of the World** has all events with search, regions, coloured topics, timeline and playback, on the globe or the flat map.
+- **Discovering the World** has all journeys with search, filters, stations and music, and Cook's life and voyages.
+- **Napoleonic Battles** has all nine battles on 3D terrain, with phases, units, animated movements and the **Map colours** choice.
+- **Maps and terrain** has the regional sheets with relief, contours, sites and tools for measuring and pins. Pins last until you change the region.
+- **Research** has the study regions with dating filters and the chart of records over time, and the research questions.
 
-Press Back to leave full screen or return to the collections.
+**Siri Remote.** Play/Pause starts and stops playback. Choose the full screen button, then use the arrows to move the map and Select to pick what is under the crosshair. Back returns to the panel.
+
+**Game controller.** In full screen the right stick moves the map, the left stick turns and tilts the terrain, and the triggers zoom. On the globe both sticks move the map. A selects, Y closes the full screen, and L1 and R1 go to the previous and next entry.
+
+Opening your own files, least-cost paths, water levels and all exports remain in the Mac and web editions, because tvOS has no file access. Sources appear as text, because tvOS has no web browser.
 
 ## Discovering the World
 
@@ -114,7 +119,7 @@ Sources include Andrea Wulf, *Der Reisende* (2026), chapters 1–22, the [Captai
 
 ## Napoleonic Battles
 
-[Open the nine battles](https://h3pdesign.github.io/MapHistory/#battles) or choose the **Battles** tab. The overview leads to Marengo (1800), Austerlitz (1805), Jena (1806), Eylau (1807), Wagram (1809), Salamanca (1812), Borodino (1812), Leipzig (1813) and Waterloo (1815). The list in the top bar switches between them. Each battle has its own link, such as [#austerlitz](https://h3pdesign.github.io/MapHistory/#austerlitz), and opens in 3D with [#austerlitz-3d](https://h3pdesign.github.io/MapHistory/#austerlitz-3d). **Map colours** sets the plans to their original colours, slightly darkened (the default), green, parchment, blue or grey in 2D, in 3D and on the overview. **Original map** still shows the untouched scan. The Apple TV app has Waterloo only.
+[Open the nine battles](https://h3pdesign.github.io/MapHistory/#battles) or choose the **Battles** tab. The overview leads to Marengo (1800), Austerlitz (1805), Jena (1806), Eylau (1807), Wagram (1809), Salamanca (1812), Borodino (1812), Leipzig (1813) and Waterloo (1815). The list in the top bar switches between them. Each battle has its own link, such as [#austerlitz](https://h3pdesign.github.io/MapHistory/#austerlitz), and opens in 3D with [#austerlitz-3d](https://h3pdesign.github.io/MapHistory/#austerlitz-3d). **Map colours** sets the plans to their original colours, slightly darkened (the default), green, parchment, blue or grey in 2D, in 3D and on the overview. **Original map** still shows the untouched scan.
 
 The eight plans added to Waterloo come from A. K. Johnston, *Atlas to Alison’s History of Europe* (Edinburgh 1852), in the [David Rumsey Map Collection](https://www.davidrumsey.com/). The maps are in the public domain. The scans are © Cartography Associates, so check the collection’s terms before reusing the files in `public/battles`. Each plate was straightened on its printed border and fitted to WGS 84 with villages and bridges:
 

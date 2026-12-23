@@ -1,0 +1,330 @@
+import AVFoundation
+import SwiftUI
+
+@MainActor @Observable
+final class Music {
+    static let shared=Music()
+    private(set) var playing=false
+    @ObservationIgnored private var player:AVAudioPlayer?
+    func toggle() {
+        if playing {return stop()}
+        player=player ?? (try? AVAudioPlayer(contentsOf:CollectionFiles.url("grenadiers.mp3")))
+        player?.numberOfLoops = -1
+        player?.volume=0.4
+        playing=player?.play() ?? false
+    }
+    func stop() {player?.pause();playing=false}
+}
+
+/// State of History of the World and Discovering the World, which share one map.
+@MainActor @Observable
+final class AtlasModel {
+    struct Area:Identifiable {let id:String;let name:[String];let lon,lat,zoom:Double}
+    static let areas=[
+        Area(id:"E",name:["Egypt","Ägypten"],lon:31,lat:27,zoom:6),Area(id:"G",name:["Greek world","Griechische Welt"],lon:26,lat:37,zoom:5),
+        Area(id:"R",name:["Roman world","Römische Welt"],lon:15,lat:41,zoom:4),Area(id:"M",name:["Mediterranean","Mittelmeer"],lon:19,lat:37,zoom:3.8),
+        Area(id:"U",name:["Europe","Europa"],lon:14,lat:47,zoom:3),Area(id:"A",name:["All regions","Alle Regionen"],lon:20,lat:36,zoom:2)]
+    static let periods:[(from:Int,to:Int,name:[String])]=[
+        (.min,.max,["All periods","Alle Epochen"]),(-10000,500,["Before 500","Vor 500"]),(500,1492,["500–1491","500–1491"]),(1492,1600,["1492–1599","1492–1599"]),
+        (1600,1700,["1600–1699","1600–1699"]),(1700,1800,["1700–1799","1700–1799"]),(1800,1900,["1800–1899","1800–1899"]),(1900,.max,["Since 1900","Ab 1900"])]
+    static let kinds:[(id:String,name:[String])]=[("",["All types","Alle Arten"]),("sea",["Sea","Seefahrt"]),("river",["River","Fluss"]),("land",["Land","Landweg"]),("polar",["Polar","Polarreise"])]
+    private static let inks=["endeavour":"#0063cd","resolution":"#d54a08","discovery":"#b20a71","rhein":"#008256","russland":"#7941bf"]
+    static let cook=["endeavour","resolution","discovery"]
+
+    let camera=WorldCamera()
+    var discovery:Bool
+    var chart:Chart
+    var opacity=0.75
+    var gain=3.0
+    private(set) var failed=false
+
+    /// Journeys to show first: nil for Cook and Forster, otherwise a type or an empty text for all.
+    @ObservationIgnored private var journeys:String?
+
+    init(area:String,chart:String,query:String) {
+        discovery=false
+        self.chart=chart.isEmpty ? .relief:.named(chart)
+        self.area=area
+        eventQuery=query
+    }
+    init(journeys:String?) {
+        discovery=true
+        chart = .named("roberts1784")
+        self.journeys=journeys
+        tripKind=journeys ?? ""
+    }
+
+    func start() {
+        guard events.isEmpty,!failed else {return}
+        do {
+            events=try Archive.events()
+            expeditions=try Archive.expeditions()
+        }catch {failed=true;return}
+        filterEvents()
+        filterExpeditions()
+        if discovery {if journeys==nil {showCook()} else {show(found)}} else {home(jump:true)}
+    }
+
+    // History ----------------------------------------------------------------
+    @ObservationIgnored private var events:[Event]=[]
+    var area="E" {didSet {if area != oldValue {range=nil;closeEvent();filterEvents();home()}}}
+    var kind="" {didSet {closeEvent();filterEvents()}}
+    var highlights=false {didSet {closeEvent();filterEvents()}}
+    var eventQuery="" {didSet {if eventQuery != oldValue {closeEvent();filterEvents()}}}
+    private(set) var range:(Int,Int)?
+    private(set) var scope:[Event]=[]
+    private(set) var rows:[Event]=[]
+    private(set) var ranked:[Event]=[]
+    private(set) var placeCount=0
+    private(set) var selected:Event?
+    private(set) var group:[Event]=[]
+    var playing=false {didSet {elapsed=0}}
+    @ObservationIgnored private var elapsed=0.0
+    @ObservationIgnored private var clusters:[Int:[Cluster]]=[:]
+
+    var extent:(Int,Int) {(scope.first?.year ?? -1,scope.last?.year ?? 1)}
+    var span:(Int,Int) {range ?? extent}
+    var index:Int? {selected.flatMap { s in rows.firstIndex { $0.id==s.id } }}
+
+    func home(jump:Bool=false) {
+        if discovery {return overview()}
+        guard let a=Self.areas.first(where:{ $0.id==area }) else {return}
+        if jump {camera.jump(lon:a.lon,lat:a.lat,zoom:a.zoom)} else {camera.fly(lon:a.lon,lat:a.lat,zoom:a.zoom)}
+    }
+    private func filterEvents() {
+        playing=false
+        scope=events.filter { (area=="A" || $0.groups.contains(area)) && (kind.isEmpty || $0.category==kind) && (!highlights || $0.importance==2) && Archive.matches($0.terms,eventQuery) }
+        if let r=range,scope.isEmpty || r.1<extent.0 || r.0>extent.1 {range=nil}
+        slice()
+    }
+    private func slice() {
+        let (low,high)=span
+        rows=range==nil ? scope:scope.filter { $0.year>=low && $0.year<=high }
+        ranked=rows.sorted { ($1.importance,$0.year)<($0.importance,$1.year) }
+        placeCount=Set(rows.map(\.position)).count
+        clusters=[:]
+        if selected != nil,index==nil {closeEvent()}
+    }
+    /// Move or resize the visible years, measured on the strip that shows them.
+    func shift(_ by:Double=0,zoom:Double=1) {
+        guard !scope.isEmpty else {return}
+        playing=false
+        let x=TimeScale(extent.0,extent.1,width:1000),a=x(span.0),b=x(span.1),size=min(1000,max(8,(b-a)*zoom))
+        var centre=(a+b)/2
+        if zoom<1,range==nil,let selected {centre=x(selected.year)}
+        let from=max(0,min(1000-size,centre-size/2+by*(b-a)))
+        let low=x.invert(from),high=x.invert(from+size)
+        range=low<=extent.0 && high>=extent.1 || high<=low ? nil:(low==0 ? 1:low,high==0 ? -1:high)
+        slice()
+    }
+    func allYears() {range=nil;slice()}
+
+    func choose(_ event:Event,near:[Event]?=nil,centre:Bool=true) {
+        selected=event
+        group=near ?? rows.filter { $0.position==event.position }
+        if event.route.isEmpty {
+            if trail {shown=[];trail=false}
+        }else if let e=expeditions.first(where:{ $0.id==event.route }),let route=try? Archive.route(e) {
+            shown=[route];excluded=[];trail=true
+        }
+        guard centre else {return}
+        let zoom=event.category=="x" ? 1.7:max(4,Self.areas.first { $0.id==area }?.zoom ?? 4)
+        camera.fly(lon:event.position.x,lat:event.position.y,zoom:zoom)
+    }
+    func closeEvent() {
+        selected=nil;group=[]
+        if trail {shown=[];trail=false}
+    }
+    func stepEvent(_ by:Int) {
+        guard !rows.isEmpty else {return}
+        choose(rows[min(rows.count-1,max(0,(index ?? (by>0 ? -1:rows.count))+by))])
+    }
+    func groups(_ projection:WorldProjection)->[Cluster] {
+        // Steps of half a power of two let one grouping serve a range of scales.
+        let step=Int((2*log2(46/projection.radius)).rounded(.up))
+        if let ready=clusters[step] {return ready}
+        let made=cluster(ranked,angle:pow(2,Double(step)/2))
+        clusters[step]=made
+        return made
+    }
+
+    // Expeditions --------------------------------------------------------------
+    private(set) var expeditions:[Expedition]=[]
+    var tripQuery="" {didSet {if tripQuery != oldValue {filterExpeditions()}}}
+    var period=0 {didSet {filterExpeditions()}}
+    var tripArea = -1 {didSet {filterExpeditions()}}
+    var tripKind="" {didSet {filterExpeditions()}}
+    private(set) var found:[Expedition]=[]
+    var picked=Set<String>()
+    private(set) var shown:[Route]=[]
+    private(set) var life=false
+    var excluded=Set<String>()
+    private(set) var trail=false
+    private(set) var station:Int?
+
+    var selection:[Expedition] {picked.isEmpty ? found:expeditions.filter { picked.contains($0.id) }}
+    var visibleRoutes:[Route] {shown.filter { !excluded.contains($0.id) }}
+    var stations:[(route:Route?,stop:Stop)] {
+        visibleRoutes.flatMap { r in r.stops.map { (r,$0) } }+(life && !excluded.contains("life") ? Archive.life.map { (nil,$0) }:[])
+    }
+    func color(_ id:String)->Color {
+        if id=="life" {return Color(hex:"#536375")}
+        if let ink=Self.inks[id] {return Color(hex:ink)}
+        let i=Double(shown.firstIndex { $0.id==id } ?? 0)
+        return Color(hue:(i*137.508).truncatingRemainder(dividingBy:360)/360,saturation:0.857,brightness:0.595)
+    }
+    private func filterExpeditions() {
+        let p=Self.periods[period]
+        found=expeditions.filter { $0.year>=p.from && $0.year<p.to && (tripArea<0 || $0.areas.contains(tripArea)) && (tripKind.isEmpty || $0.kind==tripKind) && Archive.matches($0.terms,tripQuery) }
+    }
+    func show(_ list:[Expedition]) {
+        endTour()
+        shown=list.compactMap { try? Archive.route($0) }
+        life=false;trail=false;station=nil;excluded=[]
+        if discovery {overview()}
+    }
+    func showCook() {
+        show(expeditions.filter { Self.inks[$0.id] != nil })
+        life=true
+        overview()
+    }
+    func clearRoutes() {shown=[];life=false;trail=false;station=nil}
+    func overview() {
+        if tour != nil {return recentre()}
+        station=nil
+        let flat=camera.view.flat
+        if life {return camera.fly(lon:flat ? 135:155,lat:flat ? 0:-24,zoom:1)}
+        let routes=visibleRoutes
+        guard let first=routes.first?.stops.first?.position,routes.count<12 else {return camera.fly(lon:20,lat:flat ? 0:20,zoom:1)}
+        // Centre the journeys and leave room for their farthest stop.
+        let all=routes.flatMap(\.stops).map(\.position),sum=all.reduce(SIMD3<Double>.zero) { $0+$1.vector }
+        let centre=(sum*sum).sum()<1e-3 ? first:Position(sum)
+        let reach=all.map { centre.distance(to:$0) }.max() ?? 1
+        camera.fly(lon:centre.x,lat:flat && reach>0.8 ? 0:centre.y,zoom:min(20,max(1,(flat ? 1.5:0.85)/max(0.02,reach))))
+    }
+    func chooseStation(_ i:Int) {
+        guard stations.indices.contains(i) else {return}
+        station=i
+        let p=stations[i].stop.position
+        camera.fly(lon:p.x,lat:p.y,zoom:max(camera.target.zoom,camera.view.flat ? 2.5:1.5))
+    }
+    func stepStation(_ by:Int) {
+        guard !stations.isEmpty else {return}
+        chooseStation(min(stations.count-1,max(0,(station ?? (by>0 ? -1:stations.count))+by)))
+    }
+
+    // Tour ---------------------------------------------------------------------
+    struct Tour {
+        let queue:[Expedition]
+        let index:Int
+        let track:VoyageTrack
+        let ink:Color
+        var time=0.0
+        var route:Route {track.route}
+        var end:Double {Double(route.stops.count-1)}
+        var stop:Int {min(route.stops.count-1,Int(time))}
+    }
+    private(set) var tour:Tour?
+    var speed=1.0
+    var follow=true {didSet {if follow {recentre()}}}
+    @ObservationIgnored private var fromHistory=false
+
+    func play(_ queue:[Expedition],at i:Int=0) {
+        guard queue.indices.contains(i),let route=try? Archive.route(queue[i]),let track=VoyageTrack(route) else {return}
+        if !discovery {fromHistory=true;discovery=true}
+        let kind=queue[i].kind
+        tour=Tour(queue:queue,index:i,track:track,ink:Color(hex:Self.inks[route.id] ?? (kind=="polar" ? "#006094":kind=="land" ? "#8f3c7c":"#bd480e")))
+        follow=true
+        recentre()
+        playing=route.stops.count>1
+    }
+    private func recentre() {
+        guard let tour else {return}
+        let stops=tour.route.stops.map(\.position),flat=camera.view.flat
+        let reach=stops.map { stops[0].distance(to:$0) }.max() ?? 1
+        let zoom=Self.cook.contains(tour.route.id) ? (flat ? 2.1:1.15):min(40,max(1.1,1.2/max(0.02,reach)))*(flat ? 1.55:1)
+        let p=tour.track.sample(tour.time).location
+        camera.fly(lon:p.x,lat:p.y,zoom:zoom,duration:0.8)
+    }
+    func seek(_ time:Double) {
+        guard var t=tour else {return}
+        playing=false
+        t.time=min(t.end,max(0,time))
+        tour=t
+        let p=t.track.sample(t.time).location
+        camera.fly(lon:p.x,lat:p.y,zoom:camera.target.zoom)
+    }
+    func endTour() {
+        guard tour != nil else {return}
+        tour=nil
+        playing=false
+        Music.shared.stop()
+        if fromHistory {
+            fromHistory=false;discovery=false
+            if let selected {choose(selected)}
+        }else {overview()}
+    }
+
+    // Shared controls ------------------------------------------------------------
+    func step(_ by:Int) {
+        if let tour {seek(by>0 ? floor(tour.time)+1:ceil(tour.time)-1)}
+        else {playing=false;if discovery {stepStation(by)} else {stepEvent(by)}}
+    }
+    func toggle() {
+        if var t=tour {
+            if !playing && t.time>=t.end {t.time=0;tour=t}
+            playing.toggle()
+        }else if discovery {
+            let routes=visibleRoutes.map(\.expedition),current=station.flatMap { stations[$0].route?.id }
+            play(routes,at:routes.firstIndex { $0.id==current } ?? 0)
+        }else if playing {playing=false}
+        else {
+            if index==rows.count-1 {selected=nil}
+            stepEvent(1)
+            playing=true
+        }
+    }
+    func tick(_ dt:Double,_ input:PadInput) {
+        if input.step != 0 {step(input.step)}
+        if input.move != .zero,tour != nil,follow {follow=false}
+        if playing {
+            if var t=tour {
+                if t.time<t.end {
+                    t.time=min(t.end,t.time+dt*speed/6.5)
+                    tour=t
+                    elapsed=0
+                    if follow {
+                        let p=t.track.sample(t.time).location
+                        // Let the opening flight finish before locking on to the traveller.
+                        if t.time>0.15 {camera.jump(lon:p.x,lat:p.y)}
+                    }
+                }else {
+                    elapsed+=dt
+                    if t.index+1>=t.queue.count {playing=false}
+                    else if elapsed>3.5/speed {play(t.queue,at:t.index+1)}
+                }
+            }else {
+                elapsed+=dt
+                if elapsed>4.5 {
+                    elapsed=0
+                    if index==rows.count-1 {playing=false} else {stepEvent(1)}
+                }
+            }
+        }
+        camera.advance(dt,input)
+    }
+    /// Open whatever lies under the crosshair. Returns false over empty map.
+    func pick(_ projection:WorldProjection)->Bool {
+        let centre=CGPoint(x:projection.size.width/2,y:projection.size.height/2)
+        func near(_ p:Position)->Double {projection.point(p).map { hypot($0.x-centre.x,$0.y-centre.y) } ?? .infinity}
+        if discovery {
+            guard let best=stations.indices.min(by:{ near(stations[$0].stop.position)<near(stations[$1].stop.position) }),near(stations[best].stop.position)<60 else {return false}
+            station=best
+            return true
+        }
+        guard let best=groups(projection).min(by:{ near($0.point)<near($1.point) }),near(best.point)<60 else {return false}
+        playing=false
+        choose(best.items[0],near:best.items.sorted { $0.year<$1.year },centre:false)
+        return true
+    }
+}
