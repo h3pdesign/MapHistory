@@ -4,7 +4,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {makeTerrain} from './terrain.js'
 import {readDEM} from './geo.js'
 import {tone,onTone} from './battles/tones.js'
-import {trackpad} from './trackpad.js'
+import {dragMoves,trackpad} from './trackpad.js'
 
 // Least-squares fit from the 1200 × 702 plan to WGS 84 using the five
 // landmarks listed in the README. Use the same fit for the ink and troops.
@@ -130,8 +130,8 @@ export async function battleTerrain(host,image,refresh,{grid,gain,plan,title}){
     return [(point.x+1)*w/2,(1-point.y)*h/2]
   }
   function panMode(active){
-    controls.mouseButtons.LEFT=active?T.MOUSE.PAN:T.MOUSE.ROTATE
-    canvas.setAttribute('aria-label',t(title)+' · '+t('3D terrain. Drag to '+(active?'pan':'orbit')+', right-drag to pan, scroll to zoom.'))
+    dragMoves(controls,active)
+    canvas.setAttribute('aria-label',t(title)+' · '+t(active?'3D terrain. Drag to move, right-drag to rotate, scroll to zoom.':'3D terrain. Drag to orbit, right-drag to pan, scroll to zoom.'))
   }
   function dispose(){
     observer.disconnect()

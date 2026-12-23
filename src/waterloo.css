@@ -56,8 +56,9 @@
   .battlePlayer{min-height:0;max-height:135px;overflow:auto}
 }
 #battleMode{width:auto;padding:0 12px;font-size:12px;background:var(--accent);border-color:var(--accent);color:white}
-.reliefField{position:relative;overflow:hidden;min-width:0;min-height:0;background:radial-gradient(ellipse,#fdfcf7,#d8dacf)}
+.reliefField{position:relative;touch-action:none;overflow:hidden;min-width:0;min-height:0;background:radial-gradient(ellipse,#fdfcf7,#d8dacf)}
 .reliefField canvas{display:block;width:100%;height:100%;cursor:grab}
+.reliefField canvas:active{cursor:grabbing}
 .reliefField .formations{pointer-events:none}
 .reliefField .formations text{font-size:14px}
 .reliefField [role=button]{pointer-events:all}
@@ -83,9 +84,6 @@
   .reliefField [role=button]>g{transform:scale(.7)}
 }
 #battleMusic[aria-pressed=true],#battle .detailControls [aria-pressed=true]{background:var(--accent);color:white}
-#battle.handMode .field,#battle.handMode canvas{cursor:grab!important}
-#battle.handMode .field:active,#battle.handMode canvas:active{cursor:grabbing!important}
-#battle.handMode:not(.hitTest) .formations [role=button]{pointer-events:none}
 .markerPicker{display:flex;align-items:center;gap:12px;margin:0 6px;font-size:12px;font-weight:650}
 .markerPicker select{flex:1;min-width:0;font:inherit;padding-block:7px}
 .markerNote{margin:7px 6px 16px;font-size:11px;line-height:1.45;color:var(--muted)}
@@ -107,7 +105,6 @@
   .reliefField [role=button]>.tag{transform:scale(.9)}
 }
 .formations .tag{pointer-events:visiblePainted}
-#battle.handMode:not(.hitTest) .tag{pointer-events:none}
 
 .troopHint{margin:-8px 6px 16px;font-size:11px;color:var(--muted)}
 .battleInfo button{pointer-events:auto;float:right;margin:-3px -6px 0 8px;width:25px;height:25px;border-radius:50%;background:var(--tint)}

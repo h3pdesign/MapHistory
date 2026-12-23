@@ -12,11 +12,11 @@ export function mapDetail(host,scene,ratio,scanWidth){
   controls.className='detailControls'
   host.append(scene,controls)
   const pointers=new Map()
-  let x=0,y=0,z=1,w,h,tap,start,gesture,lastTouch=-Infinity
+  let x=0,y=0,z=1,w,h,tap,start,moved=0,gesture,lastTouch=-Infinity
   function redraw(){
     w=Math.min(host.clientWidth,host.clientHeight*ratio,scanWidth?scanWidth/window.devicePixelRatio:Infinity)
     h=w/ratio
-    const margin=host.closest('.handMode')?Math.min(w*z,h*z)*.4:0
+    const margin=Math.min(w*z,h*z)*.4
     const limit=(v,d)=>Math.sign(v)*Math.min(Math.abs(v),Math.max(0,d/2)+margin)
     x=limit(x,w*z-host.clientWidth)
     y=limit(y,h*z-host.clientHeight)
@@ -26,7 +26,6 @@ export function mapDetail(host,scene,ratio,scanWidth){
     Object.assign(scene.style,{width:px(w*z),height:px(h*z),
       left:px((host.clientWidth-w*z)/2+x),top:px((host.clientHeight-h*z)/2+y)})
     if(scanWidth)scene.classList.toggle('overviewScan',w*z*dpr<scanWidth*.75)
-    host.style.cursor=z>1?'grab':'zoom-in'
   }
   function zoom(factor,ax=0,ay=0){
     const next=Math.min(Math.max(12,nativeZoom()),Math.max(1,z*factor))
@@ -72,6 +71,7 @@ export function mapDetail(host,scene,ratio,scanWidth){
   function detail(e){if(z>1)reset();else zoom(3,...local(e))}
   host.ondblclick=e=>{if(e.timeStamp-lastTouch>500&&!e.target.closest('button,[role=button]'))detail(e)}
   host.onpointerdown=e=>{
+    if(e.isPrimary)moved=0
     if(e.button!==0||e.target.closest('button'))return
     // Capture on the symbol for taps, but include that finger in pinch and drag.
     const symbol=e.target.closest('[role=button]')
@@ -86,6 +86,7 @@ export function mapDetail(host,scene,ratio,scanWidth){
     if(!from)return
     const to=local(e)
     pointers.set(e.pointerId,to)
+    moved+=distance(from,to)
     if(start&&distance(start,to)>6)start=null
     if(pointers.size===2){
       const other=[...pointers.values()].find(p=>p!==to)
@@ -104,6 +105,8 @@ export function mapDetail(host,scene,ratio,scanWidth){
     }
     start=null
   }
+  // A drag that starts on a symbol moves the map and does not select it.
+  host.addEventListener('click',e=>{if(moved>6&&e.target.closest('[role=button]'))e.stopPropagation()},true)
   host.onlostpointercapture=host.onpointercancel=e=>{pointers.delete(e.pointerId)}
   host.onkeydown=e=>{
     const shift={ArrowLeft:[50,0],ArrowRight:[-50,0],ArrowUp:[0,50],ArrowDown:[0,-50]}[e.key]
