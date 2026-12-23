@@ -1,96 +1,212 @@
 #include <metal_stdlib>
 using namespace metal;
 
-// Inverse orthographic projection. Screen y grows downward, texture north is at the top.
-[[ stitchable ]] half4 atlasEarth(float2 position, half4 color, float2 size, float2 center,
-                                   float scale, float flat, float historic, texture2d<half> chart) {
-    float2 q = (position - size * 0.5f) / (min(size.x,size.y)*0.46f*scale);
-    float phi,lambda,light=1;
-    if(flat>0.5f){
-        lambda = center.x + q.x*M_PI_F;
-        phi = center.y - q.y*M_PI_F;
-        if(abs(phi)>M_PI_F/2) return half4(0);
-    }else{
-        float d=dot(q,q);
-        if(d>1) return half4(0);
-        float z=sqrt(max(0.0f,1-d));
-        phi=asin(clamp(z*sin(center.y)-q.y*cos(center.y),-1.f,1.f));
-        lambda=center.x+atan2(q.x,z*cos(center.y)+q.y*sin(center.y));
-        light=0.63f+0.37f*z-0.09f*(q.x+q.y);
-    }
-    float2 uv=float2(fract(0.5f+lambda/(2*M_PI_F)-(historic>1.5f ? 150.f/360.f:0.f)),0.5f-phi/(M_PI_F*(historic>0.5f?0.8f:1.0f)));
-    constexpr sampler sampling(filter::linear, address::clamp_to_edge);
-    half3 rgb=(uv.y<0||uv.y>1)?half3(.52,.63,.63):chart.sample(sampling,uv).rgb;
-    return half4(rgb*half(light),1);
+constexpr sampler globeSampler(filter::linear,mip_filter::linear,s_address::repeat,t_address::clamp_to_edge,max_anisotropy(8));
+constexpr sampler sheetSampler(filter::linear,mip_filter::linear,address::clamp_to_edge,max_anisotropy(8));
+constexpr sampler heightSampler(filter::linear,s_address::repeat,t_address::clamp_to_edge);
+constexpr sampler gridSampler(filter::linear,address::clamp_to_edge);
+
+// Each row of the grid is a strip, joined by two repeated vertices at either end.
+static float2 gridPoint(uint id,float2 cells) {
+    uint count=uint(cells.x)*2+4;
+    uint j=clamp(id%count,1u,count-2)-1;
+    return float2(j/2,id/count+j%2)/cells;
 }
 
-struct Camera {
-    float4 grid; // columns, rows, clip scale x and y
-    float4 focus; // center, aspect, elevation scale
-    float4 rotation; // tilt, yaw, elevation reference, projection / chart
+// World atlas ---------------------------------------------------------------
+
+struct World {
+    float4 grid;    // columns, rows, clip scale x and y
+    float4 focus;   // longitude, latitude, flat map, elevation scale
+    float4 sheet;   // cosine of the tilt, opacity, first meridian, 0 none / 1 world / 2 regional
+    float4 bounds;  // centre and size of a regional sheet in texture coordinates
+    float4 detail;  // first column and row of the relief tiles, available, exaggeration
 };
-struct SurfacePoint {
+struct WorldPoint {
     float4 position [[position]];
     float2 uv;
-    float light;
-    float mode [[flat]];
+    float3 normal;
 };
 
-vertex SurfacePoint terrainVertex(uint id [[vertex_id]],constant Camera &cam [[buffer(0)]],
-                                  texture2d<float> dem [[texture(0)]]) {
-    uint count=uint(cam.grid.x)*2+4;
-    uint j=clamp(id%count,1u,count-2)-1;
-    float2 uv=float2(j/2,id/count+j%2)/cam.grid.xy;
-    float2 dims=float2(dem.get_width(),dem.get_height());
-    float2 q=(uv*(dims-1)+0.5f)/dims;
-    constexpr sampler s(filter::linear,address::clamp_to_edge);
-    float h=dem.sample(s,q,level(0)).r;
-    float2 step=1.f/dims;
-    float east=dem.sample(s,q+float2(step.x,0),level(0)).r-dem.sample(s,q-float2(step.x,0),level(0)).r;
-    float south=dem.sample(s,q+float2(0,step.y),level(0)).r-dem.sample(s,q-float2(0,step.y),level(0)).r;
-    float3 pos;
-    float light;
-    float mode=cam.rotation.w;
-    if(mode>0) {
-        float lon=(uv.x-.5f)*2*M_PI_F-cam.focus.x;
-        float lat=(.5f-uv.y)*M_PI_F;
-        float cy=cos(cam.focus.y),sy=sin(cam.focus.y);
-        float3 n=float3(cos(lat)*sin(lon),sin(lat)*cy-cos(lat)*cos(lon)*sy,
-                        sin(lat)*sy+cos(lat)*cos(lon)*cy);
-        pos=n*(1+h*cam.focus.w);
-        light=.70f+.30f*n.z-.115f*n.x+.095f*n.y+clamp(.65f*(east+south),-.16f,.14f);
-        if(mode>1)uv.y=(uv.y-.1f)/.8f;
-        if(mode>2)uv.x-=150.f/360.f;
-    } else {
-        float2 delta=(uv-cam.focus.xy)*float2(cam.focus.z,1);
-        float tilt=cam.rotation.x,yaw=cam.rotation.y;
-        float along=dot(delta,float2(sin(yaw),cos(yaw)));
-        float rise=(h-cam.rotation.z)*cam.focus.w;
-        pos=float3(dot(delta,float2(cos(yaw),-sin(yaw))),
-                   rise*sin(tilt)-along*cos(tilt),along*sin(tilt)+rise*cos(tilt));
-        float2 gradient=float2(east,south)*dims*.5f*cam.focus.w/float2(cam.focus.z,1);
-        float3 normal=normalize(float3(-gradient,1));
-        light=clamp(.72f+.47f*dot(normal,normalize(float3(-.5f,-.6f,.68f))),.64f,1.15f);
-    }
-    return {float4(pos.xy*cam.grid.zw,.5f-pos.z*.2f,1),uv,light,mode};
+// Natural Earth projection, matching the web map and WorldCamera.project.
+static float2 naturalEarth(float lambda,float phi) {
+    float a=phi*phi,b=a*a;
+    return float2(lambda*(.8707f-.131979f*a+b*(-.013791f+b*(.003971f*a-.001529f*b))),
+                  phi*(1.007226f+a*(.015085f+b*(-.044475f+.028874f*a-.005916f*b))));
 }
 
-fragment half4 terrainInk(SurfacePoint p [[stage_in]],texture2d<half> ink [[texture(0)]],
-                            texture2d<half> relief [[texture(1)]]) {
-    constexpr sampler globe(filter::linear,mip_filter::linear,s_address::repeat,t_address::clamp_to_edge);
-    constexpr sampler map(filter::linear,mip_filter::linear,address::clamp_to_edge);
-    half4 color=p.mode>0 ? ink.sample(globe,p.uv):ink.sample(map,p.uv);
-    // The historic sheets end at 72 degrees. Reveal modern relief at
-    // the poles without stretching the engravings beyond their coverage.
-    if(p.mode>1){
-        float2 uv=float2(p.uv.x+(p.mode>2 ? 150.f/360.f:0.f),.1f+.8f*p.uv.y);
-        half3 terrain=relief.sample(globe,uv).rgb;
-        half luminance=dot(terrain,half3(.24,.65,.11));
-        half3 paper=p.mode>2 ? half3(.91,.83,.70):half3(.96,.91,.80);
-        half3 cap=paper*(.55h+.51h*luminance);
-        half edge=half(smoothstep(0.f,.045f,min(p.uv.y,1-p.uv.y)));
-        color=mix(half4(cap,1),color,edge);
+vertex WorldPoint worldVertex(uint id [[vertex_id]],constant World &w [[buffer(0)]],texture2d<float> dem [[texture(0)]]) {
+    float2 uv=gridPoint(id,w.grid.xy);
+    float lat=(.5f-uv.y)*M_PI_F,lon=(uv.x-.5f)*2*M_PI_F;
+    if(w.focus.z>.5f) {
+        float2 p=naturalEarth(lon,lat)-float2(0,naturalEarth(0,w.focus.y).y);
+        return {float4(p.x*w.grid.z,p.y*w.sheet.x*w.grid.w,.5f,1),float2(uv.x+w.focus.x/(2*M_PI_F),uv.y),float3(0,0,1)};
     }
-    color.rgb+=half3(.68,.70,.56)*(1-color.a);
-    return half4(color.rgb*half(p.light),1);
+    lon-=w.focus.x;
+    float cy=cos(w.focus.y),sy=sin(w.focus.y);
+    float3 n=float3(cos(lat)*sin(lon),sin(lat)*cy-cos(lat)*cos(lon)*sy,sin(lat)*sy+cos(lat)*cos(lon)*cy);
+    float3 p=n*(1+dem.sample(heightSampler,uv,level(0)).r*w.focus.w);
+    return {float4(p.xy*w.grid.zw,.5f-p.z*.2f,1),uv,n};
+}
+
+// Port of the web shader in src/atlasSurface.js. Keep the two in step.
+fragment float4 worldInk(WorldPoint p [[stage_in]],constant World &w [[buffer(0)]],
+                         texture2d<float> chart [[texture(0)]],texture2d<float> relief [[texture(1)]],
+                         texture2d<float> tiles [[texture(2)]],texture2d<float> heights [[texture(3)]]) {
+    float2 uv=p.uv;
+    bool regional=w.sheet.w>1.5f;
+    float blend=w.sheet.w>.5f ? w.sheet.y:0;
+    float3 base=relief.sample(globeSampler,uv).rgb;
+    float2 cell=float2(10*fract(uv.x)-w.detail.x,5*uv.y-w.detail.y);
+    cell.x=cell.x-10*floor(cell.x/10);
+    cell/=float2(3,2);
+    float2 edge=min(cell,1-cell);
+    float3 sharp=tiles.sample(sheetSampler,cell,gradient2d(dfdx(uv)*float2(10.f/3,2.5f),dfdy(uv)*float2(10.f/3,2.5f))).rgb;
+    base=mix(base,sharp,w.detail.z*smoothstep(0.f,.004f,min(edge.x,edge.y)));
+
+    float ocean=smoothstep(.03f,.16f,base.b-base.r);
+    float depth=clamp((base.g-.43f)*3.1f,0.f,1.f);
+    float cover=regional ? 0:blend;
+    // The relief's land is close to white. Deepen it where no chart covers it.
+    float3 land=mix(pow(base,float3(1.65f))*float3(.88f,.87f,.84f),base,cover);
+    float3 shallow=mix(float3(.22f,.55f,.57f),float3(.26f,.64f,.65f),cover);
+    float3 polar=float3(.92f,.855f,.72f)*(.32f+.8f*base.g);
+    base=mix(land,mix(float3(.045f,.20f,.25f),shallow,depth),ocean);
+
+    float3 color=base;
+    if(blend>0) {
+        float4 ink;
+        float amount;
+        if(regional) {
+            float2 sheet=float2(fract(uv.x-w.bounds.x+.5f)-.5f,uv.y-w.bounds.y)/w.bounds.zw+.5f;
+            ink=chart.sample(sheetSampler,sheet);
+            float2 inside=step(abs(sheet-.5f),.5f);
+            amount=blend*ink.a*inside.x*inside.y;
+            ink.rgb/=max(ink.a,.001f);
+        }else{
+            // World sheets cover 72° S to 72° N. Modern relief shows at the poles.
+            float2 sheet=float2(uv.x-w.sheet.z,(uv.y-.1f)/.8f);
+            ink=chart.sample(globeSampler,sheet);
+            float margin=min(sheet.y,1-sheet.y);
+            amount=blend*smoothstep(0.f,.045f,margin);
+            base=mix(base,polar,blend*(1-smoothstep(0.f,.065f,margin)));
+        }
+        color=mix(base,ink.rgb,amount);
+        color*=1-amount*(1-amount)*2.5f*max(0.f,.83f-ink.g);
+    }
+    float2 s=float2(1.f/3600,1.f/1800);
+    float east=heights.sample(heightSampler,uv+float2(s.x,0)).r-heights.sample(heightSampler,uv-float2(s.x,0)).r;
+    float north=heights.sample(heightSampler,uv-float2(0,s.y)).r-heights.sample(heightSampler,uv+float2(0,s.y)).r;
+    float2 slope=float2(east/max(.15f,sin(uv.y*M_PI_F)),north)*w.detail.w*8160/22240;
+    float facing=dot(normalize(float3(-slope,1)),normalize(float3(-.72f,.63f,.58f)));
+    color*=clamp(1+.66f*(facing-.518f),.72f,1.23f);
+    if(w.focus.z<.5f) {
+        float3 n=normalize(p.normal);
+        float light=dot(n,normalize(float3(-.48f,.55f,.88f)));
+        color*=.58f+.52f*smoothstep(-.45f,1.f,light);
+        color+=float3(.23f,.41f,.42f)*pow(1-clamp(n.z,0.f,1.f),3.f);
+        color+=float3(.055f,.042f,.026f)*pow(max(light,0.f),10.f);
+    }
+    return float4(color,1);
+}
+
+// Regional terrain ----------------------------------------------------------
+
+struct Terrain {
+    float4 grid;      // columns, rows, clip scale x and y
+    float4 focus;     // centre, aspect, elevation scale
+    float4 rotation;  // tilt, yaw, elevation reference, slope for shading
+    float4 layers;    // sheet opacity, modern map opacity (research: tint range in metres), hillshading, 0 terrain / 1 battle plan / 2 research / 3 plate
+    float4 heights;   // lowest and highest metre, contour interval, coastal
+    float4 paper;     // battle map colour of the paper, share of the printed colour or -1
+    float4 ink;       // battle map colour of the ink, row of the elevation tints
+};
+struct TerrainPoint {
+    float4 position [[position]];
+    float2 uv;
+};
+
+vertex TerrainPoint terrainVertex(uint id [[vertex_id]],constant Terrain &t [[buffer(0)]],texture2d<float> dem [[texture(0)]]) {
+    float2 uv=gridPoint(id,t.grid.xy);
+    float2 dims=float2(dem.get_width(),dem.get_height());
+    float h=dem.sample(gridSampler,(uv*(dims-1)+.5f)/dims,level(0)).r;
+    float2 delta=(uv-t.focus.xy)*float2(t.focus.z,1);
+    float tilt=t.rotation.x,yaw=t.rotation.y;
+    float along=dot(delta,float2(sin(yaw),cos(yaw)));
+    float rise=(h-t.rotation.z)*t.focus.w;
+    float3 pos=float3(dot(delta,float2(cos(yaw),-sin(yaw))),rise*sin(tilt)-along*cos(tilt),along*sin(tilt)+rise*cos(tilt));
+    return {float4(pos.xy*t.grid.zw,.5f-pos.z*.2f,1),uv};
+}
+
+// Elevation tints of the research relief from low to high ground, for each map colour: green, plain, blue, grey, original.
+constant float3 landTints[5][5]={
+    {float3(224,235,216),float3(203,221,192),float3(175,201,166),float3(145,178,142),float3(115,151,118)},
+    {float3(235,239,228),float3(241,237,218),float3(229,216,188),float3(207,187,157),float3(178,157,134)},
+    {float3(196,213,224),float3(178,199,213),float3(157,181,198),float3(133,161,181),float3(108,138,160)},
+    {float3(238,238,236),float3(222,223,221),float3(201,203,201),float3(177,180,178),float3(151,155,153)},
+    {float3(207,210,201),float3(212,209,192),float3(202,190,165),float3(182,165,138),float3(157,138,118)}
+};
+
+// Colours and light follow src/terrain.js, the research relief src/research.js.
+fragment float4 terrainInk(TerrainPoint p [[stage_in]],constant Terrain &t [[buffer(0)]],
+                           texture2d<float> chart [[texture(0)]],texture2d<float> modern [[texture(1)]],
+                           texture2d<float> dem [[texture(3)]]) {
+    float2 dims=float2(dem.get_width(),dem.get_height()),q=(p.uv*(dims-1)+.5f)/dims,s=1/dims;
+    float h=dem.sample(gridSampler,q).r;
+    float east=dem.sample(gridSampler,q+float2(s.x,0)).r-dem.sample(gridSampler,q-float2(s.x,0)).r;
+    float south=dem.sample(gridSampler,q+float2(0,s.y)).r-dem.sample(gridSampler,q-float2(0,s.y)).r;
+    float2 slope=float2(east,south)*dims*.5f*t.rotation.w/float2(t.focus.z,1);
+    float metres=mix(t.heights.x,t.heights.y,h);
+    float water=t.heights.w>.5f ? 1-smoothstep(.05f,1.3f,metres):0;
+    float line=0,index=0;
+    if(t.heights.z>0) {
+        float z=metres/t.heights.z,width=max(.001f,fwidth(z)*1.1f);
+        line=(1-smoothstep(0.f,width,abs(fract(z+.5f)-.5f)))*(1-water);
+        index=step(abs(z-5*round(z/5)),.5f);
+    }
+    if(t.layers.w>1.5f && t.layers.w<2.5f) {
+        float light=(1+(slope.x+slope.y)*.7071f)/sqrt(1+dot(slope,slope));
+        float g=clamp(.52f+.45f*(.5f+.51f*light),.62f,1.f);
+        float3 paper=float3(g,g,g*.985f);
+        // Pale elevation tints between the metres in the first two layer slots.
+        if(t.layers.y>t.layers.x) {
+            float x=clamp((metres-t.layers.x)/(t.layers.y-t.layers.x),0.f,1.f)*4;
+            int i=min(3,int(x));
+            constant float3 *ramp=landTints[int(t.ink.w)];
+            paper=min(1.f,mix(ramp[i],ramp[i+1],x-i)/255*(.42f+.632f*g));
+        }
+        float3 color=mix(paper,float3(.855f,.89f,.914f),water);
+        return float4(mix(color,float3(.50f,.41f,.30f),line*mix(.35f,.65f,index)),1);
+    }
+    float3 land=mix(float3(.39f,.55f,.37f),float3(.77f,.78f,.50f),smoothstep(.06f,.68f,h));
+    land=mix(land,float3(.98f,.91f,.72f),smoothstep(.6f,1.f,h));
+    float3 base=mix(land,float3(.24f,.56f,.67f),water);
+    float4 ink=chart.sample(sheetSampler,p.uv);
+    ink.rgb/=max(ink.a,.001f);
+    if(t.layers.w>.5f && t.layers.w<1.5f)ink.rgb=pow(ink.rgb,float3(1.8f,1.8f,1.6f));
+    // Recolour the battle scan. Low ground is a little darker than high ground.
+    if(t.paper.w>=0) {
+        float3 grain=mix(float3(dot(ink.rgb,float3(.2126f,.7152f,.0722f))),ink.rgb,t.paper.w);
+        ink.rgb=t.ink.rgb+(t.paper.rgb*mix(.86f,1.12f,h)-t.ink.rgb)*grain;
+    } else ink.rgb*=t.paper.rgb;
+    float opacity=t.layers.x;
+    float3 color=mix(base,ink.rgb,ink.a*opacity);
+    // Keep dark lettering while the terrain shows through pale paper.
+    color*=mix(float3(1),ink.rgb,opacity*(1-opacity)*ink.a*1.6f);
+    if(t.layers.y>0)color=mix(color,modern.sample(sheetSampler,p.uv).rgb,t.layers.y);
+    if(t.layers.z>.5f) {
+        float3 n=normalize(float3(-slope.x,1,-slope.y));
+        float shadow=clamp(.54f+.68f*dot(n,normalize(float3(-.72f,.8f,-.52f)))+.1f*n.y,.34f,1.22f);
+        color*=mix(shadow,1.f,water);
+    }
+    color*=1-.52f*line;
+    return float4(color,1);
+}
+
+// Battle map colours for the pictures of the overview. Colours of src/battles/tones.js.
+[[ stitchable ]] half4 battleTone(float2 position,half4 color,float3 paper,float3 ink,float share,float lift) {
+    if(share<0)return half4(color.rgb*half3(paper),color.a);
+    float3 c=clamp(float3(color.rgb)*lift,0.f,1.f);
+    float3 grain=mix(float3(dot(c,float3(.2126f,.7152f,.0722f))),c,share);
+    return half4(half3(ink+(paper-ink)*grain)*color.a,color.a);
 }

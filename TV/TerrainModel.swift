@@ -1,106 +1,335 @@
-import SwiftUI
 import MetalKit
+import SwiftUI
 
-// One normalized elevation grid drives both the Metal mesh and its SwiftUI pins.
+/// A normalized elevation grid that drives both the Metal mesh and the marks above it.
 final class Elevation: Sendable {
-    struct Grid: Decodable { let nx,ny:Int; let rise:Double }
+    struct Grid: Decodable { let nx,ny:Int; let min,max,depth:Double }
     let grid:Grid
-    let bytes:Data
+    let levels:[UInt16]
+
     init?(_ name:String,_ grid:Grid) {
-        guard let data=try? Data(contentsOf:CollectionFiles.url(name+".gray")),
-              data.count==grid.nx*grid.ny else {return nil}
+        guard let data=try? Data(contentsOf:CollectionFiles.url(name+".levels")),data.count==2*grid.nx*grid.ny else {return nil}
         self.grid=grid
-        bytes=data
+        levels=data.withUnsafeBytes { raw in (0..<grid.nx*grid.ny).map { UInt16(littleEndian:raw.loadUnaligned(fromByteOffset:2*$0,as:UInt16.self)) } }
     }
-    private init(grid:Grid,data:Data){self.grid=grid;self.bytes=data}
+    private init(grid:Grid,levels:[UInt16]) {self.grid=grid;self.levels=levels}
+
+    /// World relief. Each stored level is 32 metres and depth is the radius of the Earth.
     static let globe:Elevation? = {
         guard let image=UIImage(contentsOfFile:CollectionFiles.url("earth-height.png").path)?.cgImage else {return nil}
         let w=image.width,h=image.height
-        var data=Data(count:w*h)
-        let ok=data.withUnsafeMutableBytes { raw -> Bool in
+        var bytes=[UInt8](repeating:0,count:w*h)
+        let ok=bytes.withUnsafeMutableBytes { raw -> Bool in
             guard let context=CGContext(data:raw.baseAddress,width:w,height:h,bitsPerComponent:8,bytesPerRow:w,space:CGColorSpaceCreateDeviceGray(),bitmapInfo:0) else {return false}
             context.draw(image,in:CGRect(x:0,y:0,width:w,height:h))
             return true
         }
-        // 32 metres per level, with gentle exaggeration for the TV screen.
-        return ok ? Elevation(grid:Grid(nx:w,ny:h,rise:3*8160/6371000),data:data):nil
+        return ok ? Elevation(grid:Grid(nx:w,ny:h,min:0,max:8160,depth:6371000),levels:bytes.map { UInt16($0)*257 }):nil
     }()
-    static let waterloo:Elevation? = {
-        guard let grid:Grid=CollectionFiles.read("battleGrid") else {return nil}
-        return Elevation("waterloo",grid)
-    }()
+
+    /// Height of the full range as a share of the map's depth, before exaggeration.
+    var relief:Double {(grid.max-grid.min)/grid.depth}
+
     func height(_ u:Double,_ v:Double)->Double {
         let x=min(1,max(0,u))*Double(grid.nx-1),y=min(1,max(0,v))*Double(grid.ny-1)
         let a=Int(x),b=min(a+1,grid.nx-1),row=Int(y),dx=x-Double(a),dy=y-Double(row)
         func sample(_ j:Int)->Double {
             let k=j*grid.nx
-            return Double(bytes[k+a])*(1-dx)+Double(bytes[k+b])*dx
+            return Double(levels[k+a])*(1-dx)+Double(levels[k+b])*dx
         }
-        return (sample(row)*(1-dy)+sample(min(row+1,grid.ny-1))*dy)/255
+        return (sample(row)*(1-dy)+sample(min(row+1,grid.ny-1))*dy)/65535
     }
+    func metres(_ u:Double,_ v:Double)->Double {grid.min+height(u,v)*(grid.max-grid.min)}
 }
 
+/// View of a regional sheet. A pitch of zero is the flat map.
 struct TerrainCamera: Equatable {
     var center=CGPoint(x:0.5,y:0.5)
     var aspect=1.0
     var zoom=1.0
     var pitch=0.60
     var yaw=0.0
-    var globe=false
-    var chart=0
+    var gain=1.0
 
     func scale(_ size:CGSize)->Double {
-        if globe {return min(size.width,size.height)*0.46*zoom}
         let w=aspect*abs(cos(yaw))+abs(sin(yaw))
-        let h=(abs(cos(yaw))+aspect*abs(sin(yaw)))*cos(pitch)+0.13
+        let h=(abs(cos(yaw))+aspect*abs(sin(yaw)))*cos(pitch)+0.23*sin(pitch)
         return min(size.width/w,size.height/h)*zoom
     }
     func project(_ u:Double,_ v:Double,in size:CGSize,on dem:Elevation)->CGPoint {
         let x=(u-center.x)*aspect,y=v-center.y
-        let z=(dem.height(u,v)-dem.height(center.x,center.y))*dem.grid.rise
+        let z=pitch==0 ? 0:(dem.height(u,v)-dem.height(center.x,center.y))*dem.relief*gain
         let k=scale(size)
         return CGPoint(x:size.width/2+k*(x*cos(yaw)-y*sin(yaw)),
                        y:size.height/2+k*((x*sin(yaw)+y*cos(yaw))*cos(pitch)-z*sin(pitch)))
     }
+    /// Move the centre by a share of the visible width, following the current turn of the map.
+    mutating func pan(_ dx:Double,_ dy:Double) {
+        let a=yaw,step=1/zoom
+        center.x=min(1,max(0,center.x+(dx*cos(a)+dy*sin(a))*step/max(1,aspect)))
+        center.y=min(1,max(0,center.y+(dy*cos(a)-dx*sin(a))*step))
+    }
 }
 
-struct TerrainModel:UIViewRepresentable {
-    let image:UIImage
+/// Layers above the bare terrain, named as in the web viewer.
+/// Map colours for all battles and the research relief. Each one maps the scan from ink to paper and keeps part of its own colour,
+/// so printed troop positions stay readable. Port of src/battles/tones.js.
+struct BattleTone: Equatable,Identifiable {
+    let id:String
+    let name:[String]
+    let paper,ink:SIMD3<Float>
+    /// Share of the printed colour that stays. With -1 the scan keeps its colours and the paper colour only darkens it.
+    let share:Float
+    let desk:[Color]
+    /// Row of the elevation tints for the research relief in Earth.metal.
+    let land:Float
+    /// The printed colours, a little darker.
+    static let original=BattleTone(id:"original",name:["Original colours","Originalfarben"],paper:[0.88,0.88,0.88],ink:.zero,share:-1,desk:[Color(hex:"#ddd4c0"),Color(hex:"#aea07f")],land:4)
+    /// The scan as it is, for the original map.
+    static let untouched=BattleTone(id:"untouched",name:original.name,paper:.one,ink:.zero,share:-1,desk:[Color(hex:"#eee6d4"),Color(hex:"#c0b392")],land:1)
+    /// The first one is the default.
+    static let all=[
+        original,
+        BattleTone(id:"green",name:["Green","Grün"],paper:[0.73,0.84,0.69],ink:[0.05,0.19,0.13],share:0.6,desk:[Color(hex:"#dfeade"),Color(hex:"#a3bba6")],land:0),
+        BattleTone(id:"parchment",name:["Parchment","Pergament"],paper:[0.98,0.94,0.85],ink:[0.22,0.17,0.12],share:0.6,desk:[Color(hex:"#eee6d4"),Color(hex:"#c0b392")],land:1),
+        BattleTone(id:"blue",name:["Blue","Blau"],paper:[0.74,0.83,0.89],ink:[0.08,0.14,0.22],share:0.55,desk:[Color(hex:"#e0e9ee"),Color(hex:"#a5b8c4")],land:2),
+        BattleTone(id:"grey",name:["Grey","Grau"],paper:[0.91,0.91,0.9],ink:[0.13,0.14,0.15],share:0.45,desk:[Color(hex:"#ececea"),Color(hex:"#bcbfbd")],land:3)]
+    static let key="battleTone"
+    static func named(_ id:String)->BattleTone {all.first { $0.id==id } ?? all[0]}
+}
+
+private struct BattleToned: ViewModifier {
+    let active:Bool
+    @AppStorage(BattleTone.key) private var tone=""
+    func body(content:Content)->some View {
+        let t=BattleTone.named(tone)
+        content.colorEffect(ShaderLibrary.battleTone(.float3(t.paper.x,t.paper.y,t.paper.z),.float3(t.ink.x,t.ink.y,t.ink.z),.float(t.share),.float(1.1)),isEnabled:active)
+    }
+}
+extension View {
+    /// Shows a battle picture in the chosen map colour.
+    func battleToned(_ active:Bool=true)->some View {modifier(BattleToned(active:active))}
+}
+
+/// Choice of the map colour, shared by the battles and the research map.
+struct TonePicker: View {
+    let tr:Lang
+    @AppStorage(BattleTone.key) private var tone=""
+    var body: some View {
+        Choice(title:tr("Map colours","Kartenfarbe"),value:Binding(get:{BattleTone.named(tone).id},set:{tone=$0}),options:BattleTone.all.map { ($0.id,tr($0.name)) })
+    }
+}
+
+struct TerrainLayers: Equatable {
+    enum Paper:Float { case terrain=0,battle,research,plate,plain }
+    var opacity=1.0
+    var modern=0.0
+    var shade=true
+    var contours=0.0
+    var coastal=true
+    var paper=Paper.terrain
+    /// Lowest and highest metre of the elevation tints, for the research relief.
+    var tint:[Double]=[]
+    var tone=BattleTone.untouched
+}
+
+/// The camera above a regional sheet, shared by the terrain, battle and research maps.
+@MainActor @Observable
+final class SheetCamera {
+    private(set) var view=TerrainCamera()
+    @ObservationIgnored private var flight:(from:TerrainCamera,to:TerrainCamera,time:Double,duration:Double)?
+    @ObservationIgnored private var home=TerrainCamera()
+    static let zooms=0.8...24.0
+    static let turn = -Double.pi/16
+
+    var target:TerrainCamera {flight?.to ?? view}
+    var raised:Bool {target.pitch>0}
+    func open(aspect:Double,gain:Double,raised:Bool=true) {
+        home=TerrainCamera(aspect:aspect,pitch:raised ? 0.62:0,yaw:raised ? Self.turn:0,gain:gain)
+        view=home
+        flight=nil
+    }
+    func fly(_ duration:Double=0.45,_ change:(inout TerrainCamera)->Void) {
+        var to=target
+        change(&to)
+        to.zoom=min(Self.zooms.upperBound,max(Self.zooms.lowerBound,to.zoom))
+        if UIAccessibility.isReduceMotionEnabled {view=to;flight=nil;return}
+        flight=(view,to,0,duration)
+    }
+    func reset() {fly { $0.center=home.center;$0.zoom=1;$0.yaw=$0.pitch==0 ? 0:Self.turn }}
+    func set(raised:Bool) {
+        home.pitch=raised ? 0.62:0
+        fly(0.6) { $0.pitch=raised ? 0.62:0;$0.yaw=raised ? Self.turn:0 }
+    }
+    func set(gain:Double) {home.gain=gain;fly { $0.gain=gain }}
+    func zoom(by k:Double) {fly { $0.zoom*=k }}
+    func turn(by angle:Double) {fly { $0.yaw+=angle }}
+    func nudge(_ dx:Double,_ dy:Double) {fly(0.3) { $0.pan(dx*0.18,dy*0.18) }}
+    func center(_ u:Double,_ v:Double,zoom:Double) {fly { $0.center=CGPoint(x:u,y:v);$0.zoom=max($0.zoom,zoom) }}
+
+    func advance(_ dt:Double,_ input:PadInput) {
+        if input.move != .zero || input.turn != .zero || input.zoom != 0 {
+            var next=target
+            next.pan(input.move.dx*dt*0.7,input.move.dy*dt*0.7)
+            next.zoom=min(Self.zooms.upperBound,max(Self.zooms.lowerBound,next.zoom*exp(input.zoom*dt*1.6)))
+            if next.pitch>0 {
+                next.yaw+=input.turn.dx*dt*1.6
+                next.pitch=min(1.2,max(0.12,next.pitch+input.turn.dy*dt))
+            }
+            flight=nil
+            if next != view {view=next}
+        }else if var f=flight {
+            f.time+=dt
+            let t=min(1,f.time/f.duration),u=t*t*(3-2*t)
+            func mix(_ a:Double,_ b:Double)->Double {a+(b-a)*u}
+            view.center=CGPoint(x:mix(f.from.center.x,f.to.center.x),y:mix(f.from.center.y,f.to.center.y))
+            view.zoom=f.from.zoom*pow(f.to.zoom/f.from.zoom,u)
+            view.pitch=t<1 ? mix(f.from.pitch,f.to.pitch):f.to.pitch
+            view.yaw=mix(f.from.yaw,f.to.yaw)
+            view.gain=mix(f.from.gain,f.to.gain)
+            flight=t<1 ? f:nil
+        }
+    }
+}
+
+/// Group points of a sheet that lie closer than the given size, in order of importance.
+func flatClusters(_ points:[CGPoint],size:Double)->[[Int]] {
+    var cells:[SIMD2<Int>:[Int]]=[:],groups:[[Int]]=[]
+    for (i,p) in points.enumerated() {
+        let key=SIMD2(Int(p.x/size),Int(p.y/size))
+        var best:Int?,near=size
+        for a in -1...1 {for b in -1...1 {
+            for g in cells[key &+ SIMD2(a,b)] ?? [] {
+                let q=points[groups[g][0]],gap=hypot(q.x-p.x,q.y-p.y)
+                if gap<near {near=gap;best=g}
+            }
+        }}
+        if let best {groups[best].append(i);continue}
+        cells[key,default:[]].append(groups.count)
+        groups.append([i])
+    }
+    return groups
+}
+
+/// Round distances and contour steps to 1, 2 or 5 times a power of ten.
+func niceStep(_ span:Double,_ count:Double)->Double {
+    let raw=span/count,k=pow(10,floor(log10(raw)))
+    return ([1,2,5,10].first { $0*k>=raw } ?? 10)*k
+}
+
+/// Scale bar and north arrow of a sheet.
+struct SheetKey: View {
+    let camera:SheetCamera
+    let depth:Double
+    let size:CGSize
+    let tr:Lang
+    var body: some View {
+        let view=camera.view,k=view.scale(size)/depth,metres=niceStep(230/k,2.5)
+        HStack(alignment:.bottom,spacing:22) {
+            VStack(alignment:.leading,spacing:4) {
+                Text(metres>=1000 ? tr.number(metres/1000)+" km":tr.number(metres)+" m")
+                Rectangle().fill(Color.ink).frame(width:max(1,metres*k),height:5)
+            }
+            VStack(spacing:0) {
+                Image(systemName:"location.north.fill")
+                Text("N")
+            }.rotationEffect(.radians(view.yaw))
+        }
+        .font(.system(size:19,weight:.semibold)).foregroundStyle(Color.ink)
+        .padding(.horizontal,16).padding(.vertical,10).background(.white.opacity(0.88),in:RoundedRectangle(cornerRadius:12))
+        .accessibilityHidden(true)
+    }
+}
+
+/// Marks the centre of the map, where the remote selects.
+func drawCrosshair(_ ctx:inout GraphicsContext,_ size:CGSize) {
+    let c=CGPoint(x:size.width/2,y:size.height/2)
+    var path=Path(ellipseIn:CGRect(x:c.x-22,y:c.y-22,width:44,height:44))
+    for (dx,dy) in [(1.0,0.0),(-1,0),(0,1),(0,-1)] {
+        path.move(to:CGPoint(x:c.x+dx*14,y:c.y+dy*14));path.addLine(to:CGPoint(x:c.x+dx*32,y:c.y+dy*32))
+    }
+    ctx.stroke(path,with:.color(.black.opacity(0.45)),lineWidth:6)
+    ctx.stroke(path,with:.color(.white),lineWidth:3)
+}
+
+struct TerrainModel: UIViewRepresentable {
+    let image:UIImage?
+    var modern:UIImage?
     let dem:Elevation
     let camera:TerrainCamera
+    var layers=TerrainLayers()
 
-    func makeUIView(context:Context)->MeshView {MeshView(frame:.zero,device:MTLCreateSystemDefaultDevice())}
-    func updateUIView(_ view:MeshView,context:Context){view.update(self)}
+    func makeUIView(context:Context)->MeshView {MeshView()}
+    func updateUIView(_ view:MeshView,context:Context) {
+        let c=camera,l=layers,dem=dem,grid=dem.grid
+        let cover=l.paper == .research ? (l.tint.first ?? 0,l.tint.last ?? 0):(image==nil ? 0:l.opacity,modern==nil ? 0:l.modern)
+        view.show(MeshScene(pipeline:"terrain",images:[image,modern,nil],dem:dem,columns:min(grid.nx-1,720),rows:min(grid.ny-1,720)) { size,cols,rows in
+            let k=c.scale(size),rise=dem.relief*c.gain
+            return [SIMD4(cols,rows,Float(2*k/size.width),Float(2*k/size.height)),
+                    SIMD4(Float(c.center.x),Float(c.center.y),Float(c.aspect),c.pitch==0 ? 0:Float(rise)),
+                    SIMD4(Float(c.pitch),Float(c.yaw),Float(dem.height(c.center.x,c.center.y)),Float(l.paper == .research ? 6*dem.relief:rise)),
+                    SIMD4(Float(cover.0),Float(cover.1),l.shade ? 1:0,l.paper.rawValue),
+                    SIMD4(Float(grid.min),Float(grid.max),Float(l.contours),l.coastal ? 1:0),
+                    // The 1852 paper is darker than the Waterloo sheet.
+                    SIMD4(l.tone.paper*(l.paper == .plate && l.tone.share>=0 ? 1.12:1),l.tone.share),SIMD4(l.tone.ink,l.tone.land)]
+        })
+    }
 }
 
+struct MeshScene {
+    let pipeline:String
+    let images:[UIImage?]
+    let dem:Elevation
+    let columns,rows:Int
+    let uniforms:(CGSize,Float,Float)->[SIMD4<Float>]
+}
+
+/// Draws one scene when something changes. Nothing runs between updates.
 final class MeshView: MTKView {
-    private var model:TerrainModel?
-    private var ink:MTLTexture?, heights:MTLTexture?
-    private lazy var polarRelief:MTLTexture? = {
-        guard let file=Bundle.main.url(forResource:"earth-relief",withExtension:"webp"),
-              let source=CGImageSourceCreateWithURL(file as CFURL,nil),
-              let image=CGImageSourceCreateThumbnailAtIndex(source,0,[
-                kCGImageSourceCreateThumbnailFromImageAlways:true,
-                kCGImageSourceThumbnailMaxPixelSize:2048
-              ] as CFDictionary) else {return nil}
-        return texture(image)
+    private var scene:MeshScene?
+    private var textures:[MTLTexture?]=[nil,nil,nil]
+    private var heights:MTLTexture?
+    private var pipelines:[String:MTLRenderPipelineState]=[:]
+    private let queue:MTLCommandQueue?
+    private var depth:MTLDepthStencilState?
+    private lazy var blank:MTLTexture? = {
+        let desc=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.rgba8Unorm,width:1,height:1,mipmapped:false)
+        let texture=device?.makeTexture(descriptor:desc)
+        texture?.replace(region:MTLRegionMake2D(0,0,1,1),mipmapLevel:0,withBytes:[UInt8](repeating:0,count:4),bytesPerRow:4)
+        return texture
     }()
-    private lazy var queue=device?.makeCommandQueue()
-    private lazy var depth:MTLDepthStencilState? = {
+
+    init() {
+        let device=MTLCreateSystemDefaultDevice()
+        queue=device?.makeCommandQueue()
+        super.init(frame:.zero,device:device)
+        isPaused=true
+        enableSetNeedsDisplay=true
+        isOpaque=false
+        backgroundColor = .clear
+        clearColor=MTLClearColorMake(0,0,0,0)
+        depthStencilPixelFormat = .depth32Float
+        sampleCount=4
+        isUserInteractionEnabled=false
         let d=MTLDepthStencilDescriptor()
         d.depthCompareFunction = .less
         d.isDepthWriteEnabled=true
-        return device?.makeDepthStencilState(descriptor:d)
-    }()
-    private lazy var pipeline:MTLRenderPipelineState? = {
+        depth=device?.makeDepthStencilState(descriptor:d)
+    }
+    required init(coder:NSCoder) {fatalError("MeshView is created in code")}
+
+    private func pipeline(_ name:String)->MTLRenderPipelineState? {
+        if let ready=pipelines[name] {return ready}
         guard let device,let library=device.makeDefaultLibrary() else {return nil}
         let d=MTLRenderPipelineDescriptor()
-        d.vertexFunction=library.makeFunction(name:"terrainVertex")
-        d.fragmentFunction=library.makeFunction(name:"terrainInk")
+        d.vertexFunction=library.makeFunction(name:name+"Vertex")
+        d.fragmentFunction=library.makeFunction(name:name+"Ink")
         d.colorAttachments[0].pixelFormat=colorPixelFormat
         d.depthAttachmentPixelFormat=depthStencilPixelFormat
-        return try? device.makeRenderPipelineState(descriptor:d)
-    }()
+        d.rasterSampleCount=sampleCount
+        pipelines[name]=try? device.makeRenderPipelineState(descriptor:d)
+        return pipelines[name]
+    }
 
     // Normalize WebP and JPEG byte order and alpha before uploading. Some
     // scans decode as RGBX, whose unused byte is not a valid alpha channel.
@@ -123,55 +352,44 @@ final class MeshView: MTKView {
         return texture
     }
 
-    func update(_ next:TerrainModel) {
-        guard let device else {return}
-        if model==nil {
-            isPaused=true
-            enableSetNeedsDisplay=true
-            isOpaque=false
-            backgroundColor = .clear
-            clearColor=MTLClearColorMake(0,0,0,0)
-            depthStencilPixelFormat = .depth32Float
-            isUserInteractionEnabled=false
-        }
-        if model?.dem !== next.dem {
+    func show(_ next:MeshScene) {
+        if scene?.dem !== next.dem {
             let grid=next.dem.grid
-            let desc=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.r8Unorm,width:grid.nx,height:grid.ny,mipmapped:false)
+            let desc=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.r16Unorm,width:grid.nx,height:grid.ny,mipmapped:false)
             desc.usage = .shaderRead
             desc.storageMode = .shared
-            heights=device.makeTexture(descriptor:desc)
-            next.dem.bytes.withUnsafeBytes { buf in
-                if let p=buf.baseAddress {
-                    heights?.replace(region:MTLRegionMake2D(0,0,grid.nx,grid.ny),mipmapLevel:0,withBytes:p,bytesPerRow:grid.nx)
-                }
+            heights=device?.makeTexture(descriptor:desc)
+            next.dem.levels.withUnsafeBytes {
+                heights?.replace(region:MTLRegionMake2D(0,0,grid.nx,grid.ny),mipmapLevel:0,withBytes:$0.baseAddress!,bytesPerRow:2*grid.nx)
             }
         }
-        if model?.image !== next.image,let cg=next.image.cgImage {
-            ink=texture(cg)
-        } else if model?.camera==next.camera && model?.dem===next.dem {return}
-        model=next
+        for (i,image) in next.images.enumerated() where scene==nil || scene?.images[i] !== image {
+            textures[i]=image?.cgImage.flatMap(texture)
+        }
+        scene=next
+        setNeedsDisplay()
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
         setNeedsDisplay()
     }
 
     override func draw(_ rect:CGRect) {
         let size=bounds.size
-        guard size.width>0,size.height>0,let model,let ink,let heights,let pipeline,let depth,
+        guard size.width>0,size.height>0,let scene,let heights,let pipeline=pipeline(scene.pipeline),let depth,
               let pass=currentRenderPassDescriptor,let drawable=currentDrawable,
               let command=queue?.makeCommandBuffer(),let encoder=command.makeRenderCommandEncoder(descriptor:pass) else {return}
-        let c=model.camera,grid=model.dem.grid,k=c.scale(size)
-        let cols=min(grid.nx-1,720),rows=min(grid.ny-1,c.globe ? 360:720)
-        let reference=c.globe ? 0:model.dem.height(c.center.x,c.center.y)
-        var uniforms=(SIMD4<Float>(Float(cols),Float(rows),Float(2*k/size.width),Float(2*k/size.height)),
-                      SIMD4<Float>(Float(c.center.x),Float(c.center.y),Float(c.aspect),Float(grid.rise)),
-                      SIMD4<Float>(Float(c.pitch),Float(c.yaw),Float(reference),c.globe ? Float(1+c.chart):0))
+        let uniforms=scene.uniforms(size,Float(scene.columns),Float(scene.rows))
+        let length=MemoryLayout<SIMD4<Float>>.stride*uniforms.count
         encoder.setRenderPipelineState(pipeline)
         encoder.setDepthStencilState(depth)
-        encoder.setVertexBytes(&uniforms,length:MemoryLayout.size(ofValue:uniforms),index:0)
+        encoder.setVertexBytes(uniforms,length:length,index:0)
+        encoder.setFragmentBytes(uniforms,length:length,index:0)
         encoder.setVertexTexture(heights,index:0)
-        encoder.setFragmentTexture(ink,index:0)
-        encoder.setFragmentTexture(c.globe && c.chart>0 ? polarRelief ?? ink:ink,index:1)
-        // Each row is a strip, joined by two repeated vertices at either end.
-        encoder.drawPrimitives(type:.triangleStrip,vertexStart:0,vertexCount:rows*(2*cols+4))
+        for i in 0..<3 {encoder.setFragmentTexture(textures[i] ?? blank,index:i)}
+        encoder.setFragmentTexture(heights,index:3)
+        encoder.drawPrimitives(type:.triangleStrip,vertexStart:0,vertexCount:scene.rows*(2*scene.columns+4))
         encoder.endEncoding()
         command.present(drawable)
         command.commit()

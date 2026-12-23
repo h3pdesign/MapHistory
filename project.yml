@@ -42,7 +42,8 @@ targets:
     platform: tvOS
     deploymentTarget: '18.0'
     sources:
-      - TV
+      - path: TV
+        excludes: [Info.plist]
       - path: public/history/events.sqlite
         buildPhase: resources
       - path: public/expeditions/expeditions.sqlite
@@ -67,6 +68,7 @@ targets:
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: App Icon & Top Shelf Image
         GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: TV/Info.plist
         MARKETING_VERSION: 1.0.0
         CURRENT_PROJECT_VERSION: 4
         SWIFT_VERSION: 6.0

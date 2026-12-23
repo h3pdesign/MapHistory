@@ -1,0 +1,541 @@
+import SwiftUI
+
+struct AtlasTV: View {
+    @State private var model:AtlasModel
+    @State private var full=false
+    @State private var tab=0
+    @State private var stage=CGSize(width:1300,height:700)
+    @AppStorage("languageDE") private var de=Lang.preferred
+    private var tr:Lang {Lang(de:de)}
+
+    init(area:String,chart:String,query:String) {_model=State(initialValue:AtlasModel(area:area,chart:chart,query:query))}
+    /// With a type of journey, or an empty text for all of them, the archive opens in place of Cook and Forster.
+    init(journeys:String?) {_model=State(initialValue:AtlasModel(journeys:journeys))}
+
+    var body: some View {
+        Workspace(full:full) {
+            VStack(alignment:.leading,spacing:14) {
+                header
+                if model.failed {
+                    ContentUnavailableView(tr("Archive unavailable","Archiv nicht verfügbar"),systemImage:"exclamationmark.triangle")
+                }else if tab==1 {
+                    MapSettings(model:model,tr:tr)
+                }else if model.tour != nil {
+                    TourChapters(model:model,tr:tr)
+                }else if model.discovery {
+                    if tab==2 {ShownJourneys(model:model,tr:tr)} else {JourneyFinder(model:model,tr:tr)}
+                }else {
+                    EventBrowser(model:model,tr:tr)
+                }
+            }
+        } stage: {
+            AtlasMap(model:model,crosshair:full)
+                .onGeometryChange(for:CGSize.self) { $0.size } action: { stage=$0 }
+                .overlay(alignment:.topTrailing) {card.padding(28).padding(.top,full ? 30:8)}
+                .overlay(alignment:.bottom) {if full {Hint(text:hint)}}
+                .overlay(alignment:.bottomTrailing) {if !full {credit}}
+                .mapRemote(full) { model.camera.nudge($0,$1) } select: {
+                    let projection=WorldProjection(size:stage,view:model.camera.view,gain:model.gain)
+                    if !model.pick(projection) {
+                        if model.camera.target.zoom>=WorldView.zooms.upperBound {model.home()} else {model.camera.zoom(by:1.7)}
+                    }
+                } hold: {
+                    model.camera.zoom(by:1/1.7)
+                } exit: {full=false}
+        } dock: {
+            if model.tour != nil {TourPlayer(model:model,tr:tr)}
+            else if model.discovery {StationDock(model:model,tr:tr)}
+            else {EraDock(model:model,tr:tr)}
+        }
+        .onFrame(full:full) { dt,input in
+            if input.toggleFull {full.toggle()}
+            model.tick(dt,input)
+        }
+        .onAppear {model.start()}
+        .onDisappear {model.playing=false;Music.shared.stop()}
+        .onPlayPauseCommand {model.toggle()}
+        .onExitCommand(perform:model.tour != nil && !full ? { model.endTour() }:nil)
+        .onChange(of:model.discovery) {tab=0}
+    }
+
+    private var hint:String {
+        GamePads.shared.connected ?
+            tr("Sticks move · Triggers zoom · L1/R1 previous and next · A opens · Y closes","Sticks bewegen · Trigger zoomen · L1/R1 zurück und weiter · A öffnet · Y schließt"):
+            tr("Arrows move · Select opens or zooms in · Hold to zoom out · Back to return","Pfeile bewegen · Auswahl öffnet oder vergrößert · Halten verkleinert · Zurück")
+    }
+    private var credit:some View {
+        Text((model.chart.id.isEmpty ? "":model.chart.credit+" · ")+"Natural Earth"+(model.shown.isEmpty ? "":tr(" · Schematic routes"," · Schematische Routen")))
+            .font(.system(size:19)).foregroundStyle(.white.opacity(0.85)).padding(.horizontal,14).padding(.vertical,6)
+            .background(Color.night.opacity(0.6),in:Capsule()).padding(16)
+    }
+    private var header:some View {
+        VStack(alignment:.leading,spacing:16) {
+            Text(model.discovery ? "Discovering the World":tr("History of the World","Weltgeschichte")).font(.system(size:36,weight:.bold))
+            HStack(spacing:12) {
+                Button(model.discovery ? tr("Journeys","Reisen"):tr("Events","Ereignisse")) {tab=0}.buttonStyle(.tv(on:tab==0))
+                if model.discovery && model.tour==nil {
+                    Button(tr("Shown","Gezeigt")) {tab=2}.buttonStyle(.tv(on:tab==2))
+                }
+                Button(tr("Map","Karte")) {tab=1}.buttonStyle(.tv(on:tab==1))
+                Spacer(minLength:0)
+                IconButton(title:tr("Full screen","Vollbild"),icon:"arrow.up.left.and.arrow.down.right") {full=true}
+            }
+        }
+    }
+    @ViewBuilder private var card:some View {
+        if !model.discovery,let event=model.selected {
+            EventCard(event:event,group:model.group,tr:tr,interactive:!full) { model.choose($0,near:model.group,centre:false) } follow: {
+                if let e=model.expeditions.first(where:{ $0.id==event.route }) {model.play([e])}
+            } close: {model.closeEvent()}
+        }else if model.discovery,model.tour==nil,let i=model.station,model.stations.indices.contains(i) {
+            let (route,stop)=model.stations[i]
+            StopCard(stop:stop,journey:route.map { tr($0.expedition.title) } ?? tr("Georg Forster’s life","Georg Forsters Leben"),color:model.color(route?.id ?? "life"),tr:tr)
+        }else if full,let tour=model.tour {
+            let stop=tour.route.stops[tour.stop]
+            StopCard(stop:stop,journey:tr(tour.route.expedition.title),color:tour.ink,tr:tr)
+        }
+    }
+}
+
+private struct AtlasMap: View {
+    let model:AtlasModel
+    let crosshair:Bool
+    @AppStorage("languageDE") private var de=Lang.preferred
+    var body: some View {
+        let tour=model.tour,sample=tour.map { $0.track.sample($0.time) }
+        let routes=model.visibleRoutes,colors=Dictionary(uniqueKeysWithValues:routes.map { ($0.id,model.color($0.id)) })
+        let selected=model.selected,history = !model.discovery,groups=model.ranked.count,station=model.station
+        WorldMap(camera:model.camera,chart:model.chart,opacity:model.opacity,gain:model.gain) { ctx,projection in
+            func stroke(_ legs:[Leg],_ color:Color,_ width:Double) {
+                for leg in legs {
+                    let path=projection.path(leg.points)
+                    ctx.stroke(path,with:.color(Color(hex:"#ffffe9").opacity(0.8)),style:StrokeStyle(lineWidth:width+3,lineCap:.round,lineJoin:.round,dash:leg.dash))
+                    ctx.stroke(path,with:.color(color),style:StrokeStyle(lineWidth:width,lineCap:.round,lineJoin:.round,dash:leg.dash))
+                }
+            }
+            if let tour,let sample {
+                let whole=projection.path(tour.route.points)
+                ctx.stroke(whole,with:.color(Color(hex:"#19373d").opacity(0.75)),style:StrokeStyle(lineWidth:5,dash:[7,10]))
+                ctx.stroke(whole,with:.color(Color(hex:"#fff9de")),style:StrokeStyle(lineWidth:2.5,dash:[7,10]))
+                stroke(sample.done,tour.ink,4.5)
+                stops(ctx:&ctx,projection,tour.route.stops.enumerated().map { ($1,$0<=tour.stop ? tour.ink:Color(hex:"#38515a"),$0==tour.stop) },names:true)
+                if let p=projection.point(sample.location) {
+                    let icon=sample.mode=="port" ? "anchor":["land","polar"].contains(sample.mode) ? "figure.walk":"sailboat.fill"
+                    mark(&ctx,at:p,size:46,color:tour.ink,icon:UIImage(systemName:icon)==nil ? "sailboat.fill":icon,ring:.gold)
+                }
+            }else {
+                for route in routes {stroke(route.legs,colors[route.id] ?? .accent,routes.count>12 ? 2.5:3.5)}
+                if history {
+                    if groups>0 {events(&ctx,projection,selected)}
+                }else {
+                    let all=model.stations
+                    stops(ctx:&ctx,projection,all.enumerated().map { ($1.stop,colors[$1.route?.id ?? ""] ?? Color(hex:"#536375"),$0==station) },names:routes.count<4 || projection.view.zoom>2)
+                }
+            }
+            if crosshair {drawCrosshair(&ctx,projection.size)}
+        }
+    }
+    private func mark(_ ctx:inout GraphicsContext,at p:CGPoint,size:Double,color:Color,icon:String,ring:Color?=nil) {
+        let box=CGRect(x:p.x-size/2,y:p.y-size/2,width:size,height:size)
+        if let ring {ctx.fill(Path(ellipseIn:box.insetBy(dx:-6,dy:-6)),with:.color(ring))}
+        ctx.fill(Path(ellipseIn:box.insetBy(dx:-2,dy:-2)),with:.color(.white))
+        ctx.fill(Path(ellipseIn:box),with:.color(color))
+        var image=ctx.resolve(Image(systemName:icon))
+        image.shading = .color(.white)
+        let k=size*0.58/max(image.size.width,image.size.height)
+        ctx.draw(image,in:CGRect(x:p.x-image.size.width*k/2,y:p.y-image.size.height*k/2,width:image.size.width*k,height:image.size.height*k))
+    }
+    private func events(_ ctx:inout GraphicsContext,_ projection:WorldProjection,_ selected:Event?) {
+        var chosen:(CGPoint,Event,Int)?
+        for group in model.groups(projection).reversed() {
+            let active=selected.flatMap { s in group.items.first { $0.id==s.id } },event=active ?? group.items[0]
+            guard let p=projection.point(active?.position ?? group.point),projection.visible(p,margin:30) else {continue}
+            if let active {chosen=(p,active,group.items.count);continue}
+            draw(&ctx,p,event,group.items.count)
+        }
+        if let (p,event,count)=chosen {draw(&ctx,p,event,count,ring:.gold)}
+    }
+    private func draw(_ ctx:inout GraphicsContext,_ p:CGPoint,_ event:Event,_ count:Int,ring:Color?=nil) {
+        let kind=EventKind.named(event.category),size=[24.0,30,36][min(2,event.importance)]
+        mark(&ctx,at:p,size:size,color:kind.color,icon:kind.icon,ring:ring)
+        guard count>1 else {return}
+        let label=ctx.resolve(Text(count>99 ? "99+":"\(count)").font(.system(size:16,weight:.semibold)).foregroundStyle(Color.ink)),w=label.measure(in:projectionless).width+12
+        let box=CGRect(x:p.x+size*0.22,y:p.y-size*0.5-13,width:max(22,w),height:21)
+        ctx.fill(Path(roundedRect:box,cornerRadius:10.5),with:.color(.white))
+        ctx.draw(label,at:CGPoint(x:box.midX,y:box.midY))
+    }
+    private var projectionless:CGSize {CGSize(width:200,height:50)}
+
+    /// Stops with place names fitted around each other.
+    private func stops(ctx:inout GraphicsContext,_ projection:WorldProjection,_ list:[(stop:Stop,color:Color,active:Bool)],names:Bool) {
+        let placed=list.compactMap { item in projection.point(item.stop.position).flatMap { projection.visible($0) ? (item,$0):nil } }
+        for (item,p) in placed.sorted(by:{ !$0.0.active && $1.0.active }) {
+            let r=item.active ? 12.0:names ? 7.5:5
+            let dot=Path(ellipseIn:CGRect(x:p.x-r,y:p.y-r,width:2*r,height:2*r))
+            ctx.fill(dot,with:.color(item.color))
+            ctx.stroke(dot,with:.color(item.active ? .gold:.white),lineWidth:item.active ? 4:2)
+        }
+        var boxes:[CGRect]=[],used=Set<String>()
+        for (item,p) in placed.sorted(by:{ $0.0.active && !$1.0.active }) where names || item.active {
+            let name=(de ? item.stop.name[1]:item.stop.name[0]).components(separatedBy:" · ")[0]
+            guard !used.contains(name) else {continue}
+            let font=Font.system(size:item.active ? 24:20,weight:item.active ? .bold:.semibold)
+            let label=ctx.resolve(Text(name).font(font).foregroundStyle(item.active ? Color(hex:"#ffe89a"):.white)),size=label.measure(in:projection.size)
+            for (x,y) in [(p.x+17,p.y-size.height/2),(p.x-size.width-17,p.y-size.height/2),(p.x-size.width/2,p.y-size.height-15),(p.x-size.width/2,p.y+15)] {
+                let box=CGRect(x:x,y:y,width:size.width,height:size.height)
+                if x<4 || box.maxX>projection.size.width-4 || y<4 || boxes.contains(where:{ $0.intersects(box.insetBy(dx:-6,dy:-3)) }) {continue}
+                boxes.append(box);used.insert(name)
+                var halo=ctx
+                halo.addFilter(.shadow(color:Color(hex:"#122e36"),radius:3))
+                halo.draw(label,in:box);halo.draw(label,in:box)
+                break
+            }
+        }
+    }
+}
+
+// Panels ----------------------------------------------------------------------
+
+struct SearchField: View {
+    let prompt:String
+    @Binding var text:String
+    var body: some View {
+        TextField(prompt,text:$text).font(.label).autocorrectionDisabled()
+            .overlay {Capsule().strokeBorder(Color.edge,lineWidth:1.5).allowsHitTesting(false)}
+            .overlay(alignment:.trailing) {Image(systemName:"magnifyingglass").foregroundStyle(.secondary).padding(.trailing,22).allowsHitTesting(false)}
+            .accessibilityIdentifier("search")
+    }
+}
+
+private struct EventBrowser: View {
+    @Bindable var model:AtlasModel
+    let tr:Lang
+    var body: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(alignment:.leading,spacing:10) {
+                    Choice(title:tr("Region","Region"),value:$model.area,options:AtlasModel.areas.map { ($0.id,tr($0.name)) })
+                    SearchField(prompt:tr("Event, person or place","Ereignis, Person oder Ort"),text:$model.eventQuery)
+                    Flow(spacing:10) {
+                        Button(tr("All","Alle")) {model.kind=""}.buttonStyle(.tv(on:model.kind.isEmpty))
+                        ForEach(EventKind.all) { kind in
+                            Button {model.kind=model.kind==kind.id ? "":kind.id} label: {
+                                HStack(spacing:10) {Badge(icon:kind.icon,color:kind.color);Text(tr(kind.name))}
+                            }.buttonStyle(.tv(on:model.kind==kind.id))
+                        }
+                    }.accessibilityElement(children:.contain).accessibilityLabel(tr("Topics","Themen"))
+                    Switch(title:tr("Highlights only","Nur Höhepunkte"),on:$model.highlights)
+                    Text("\(tr.number(model.rows.count)) \(tr("events","Ereignisse")) · \(tr.number(model.placeCount)) \(tr("places","Orte"))").font(.small).foregroundStyle(Color.quiet).padding(.vertical,6)
+                    ForEach(model.rows) { event in
+                        let kind=EventKind.named(event.category)
+                        Button {model.playing=false;model.choose(event)} label: {
+                            HStack(alignment:.top,spacing:16) {
+                                Badge(icon:kind.icon,color:kind.color)
+                                VStack(alignment:.leading,spacing:3) {
+                                    Text(tr(event.title))
+                                    Text(event.date(tr)+" · "+tr(event.place)).font(.small).opacity(0.75).lineLimit(1)
+                                }
+                                Spacer(minLength:0)
+                            }
+                        }.buttonStyle(.tv(.row,on:model.selected?.id==event.id)).id(event.id)
+                    }
+                }.padding(.vertical,8).padding(.horizontal,14).padding(.bottom,60)
+            }.padding(.horizontal,-14)
+            .onChange(of:model.selected?.id) { _,id in
+                if let id {proxy.scrollTo(id,anchor:.center)}
+            }
+        }
+    }
+}
+
+private struct MapSettings: View {
+    @Bindable var model:AtlasModel
+    let tr:Lang
+    @AppStorage("languageDE") private var de=Lang.preferred
+    var body: some View {
+        ScrollView {
+            VStack(alignment:.leading,spacing:12) {
+                Choice(title:tr("View","Ansicht"),value:Binding(get:{model.camera.view.flat},set:{model.camera.set(flat:$0);model.home()}),
+                       options:[(false,tr("Globe","Globus")),(true,tr("World map","Weltkarte"))])
+                Heading(text:tr("Base map","Kartengrundlage"))
+                Choice(title:tr("Historical map","Historische Karte"),value:Binding(get:{model.chart.id},set:{ id in
+                    model.chart = .named(id)
+                    // The regional sheets would sit out of sight behind the globe.
+                    if let b=model.chart.bounds,model.tour==nil,!model.chart.id.isEmpty,WorldProjection(size:CGSize(width:1,height:1),view:model.camera.view,gain:0).point(Position(x:(b[0]+b[2])/2,y:50))==nil {
+                        model.camera.fly(lon:15,lat:48,zoom:3)
+                    }
+                }),options:Chart.all.map { ($0.id,tr($0.name)) })
+                Choice(title:tr("Opacity","Deckkraft"),value:$model.opacity,options:[0.25,0.5,0.6,0.75,1].map { ($0,"\(Int($0*100)) %") }).disabled(model.chart.id.isEmpty)
+                Choice(title:tr("Relief","Überhöhung"),value:$model.gain,options:[0,1,2,3,4,6,8].map { (Double($0),"\($0)×") })
+                if model.camera.view.flat {
+                    Choice(title:tr("Tilt","Neigung"),value:Binding(get:{model.camera.view.tilt},set:{model.camera.set(tilt:$0)}),options:[0,15,30,45,55].map { (Double($0),"\($0)°") })
+                }
+                HStack(spacing:12) {
+                    IconButton(title:tr("Zoom in","Vergrößern"),icon:"plus") {model.camera.zoom(by:1.5)}
+                    IconButton(title:tr("Zoom out","Verkleinern"),icon:"minus") {model.camera.zoom(by:1/1.5)}
+                    IconButton(title:tr("Reset view","Ansicht zurücksetzen"),icon:"arrow.counterclockwise") {model.home()}
+                }.padding(.top,6)
+                if !model.discovery {
+                    Heading(text:tr("Expedition routes","Expeditionsrouten"))
+                    HStack(spacing:12) {
+                        Button(tr("Show all 90","Alle 90 zeigen")) {model.show(model.expeditions)}.buttonStyle(.tv(on:model.shown.count>1))
+                        Button(tr("Remove","Entfernen")) {model.clearRoutes()}.buttonStyle(.tv).disabled(model.shown.isEmpty)
+                    }
+                }
+                Heading(text:tr("Language","Sprache"))
+                Button(de ? "English":"Deutsch") {de.toggle()}.buttonStyle(.tv)
+            }.padding(.vertical,8).padding(.horizontal,14).padding(.bottom,60)
+        }.padding(.horizontal,-14)
+    }
+}
+
+private struct JourneyFinder: View {
+    @Bindable var model:AtlasModel
+    let tr:Lang
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment:.leading,spacing:10) {
+                let n=model.selection.count
+                HStack(spacing:12) {
+                    Button {model.play(model.selection)} label: {Label(tr("Play","Abspielen")+" · \(n)",systemImage:"play.fill")}.buttonStyle(.tv(.prominent))
+                    Button {model.show(model.selection)} label: {Label(tr("Show","Zeigen")+" · \(n)",systemImage:"map")}.buttonStyle(.tv)
+                }.disabled(n==0)
+                HStack(spacing:12) {
+                    Button(tr("Select results","Treffer wählen")) {model.picked.formUnion(model.found.map(\.id))}.disabled(model.found.isEmpty)
+                    Button(tr("Clear","Löschen")+" (\(model.picked.count))") {model.picked=[]}.disabled(model.picked.isEmpty)
+                }.buttonStyle(.tv)
+                SearchField(prompt:tr("Person, ship, place or year","Person, Schiff, Ort, Jahr"),text:$model.tripQuery)
+                Choice(title:tr("Period","Epoche"),value:$model.period,options:AtlasModel.periods.indices.map { ($0,tr(AtlasModel.periods[$0].name)) })
+                Choice(title:tr("Region","Region"),value:$model.tripArea,options:[(-1,tr("All regions","Alle Regionen"))]+Archive.areas.indices.map { ($0,tr(Archive.areas[$0])) })
+                Choice(title:tr("Type","Art"),value:$model.tripKind,options:AtlasModel.kinds.map { ($0.id,tr($0.name)) })
+                Text("\(model.found.count) / \(model.expeditions.count) \(tr("journeys","Reisen"))").font(.small).foregroundStyle(Color.quiet).padding(.vertical,6)
+                ForEach(model.found) { trip in
+                    let picked=model.picked.contains(trip.id)
+                    HStack(spacing:8) {
+                        Button {if picked {model.picked.remove(trip.id)} else {model.picked.insert(trip.id)}} label: {
+                            Image(systemName:picked ? "checkmark.square.fill":"square").font(.system(size:28))
+                        }.buttonStyle(.tv(.row,on:picked)).accessibilityLabel(tr("Select","Auswählen")+" "+trip.people+", "+tr(trip.title))
+                        Button {model.play([trip])} label: {
+                            HStack {
+                                VStack(alignment:.leading,spacing:3) {
+                                    Text(trip.people)
+                                    Text(tr.date(trip.dates)+" · "+tr(trip.title)).font(.small).opacity(0.75)
+                                }
+                                Spacer(minLength:0)
+                            }
+                        }.buttonStyle(.tv(.row))
+                    }
+                }
+            }.padding(.vertical,8).padding(.horizontal,14).padding(.bottom,60)
+        }.padding(.horizontal,-14)
+    }
+}
+
+private struct ShownJourneys: View {
+    @Bindable var model:AtlasModel
+    let tr:Lang
+    private func binding(_ id:String)->Binding<Bool> {
+        Binding(get:{!model.excluded.contains(id)},set:{if $0 {model.excluded.remove(id)} else {model.excluded.insert(id)}})
+    }
+    var body: some View {
+        ScrollView {
+            LazyVStack(alignment:.leading,spacing:10) {
+                HStack(spacing:12) {
+                    Button("Cook & Forster") {model.showCook()}
+                    Button(tr("All 90","Alle 90")) {model.show(model.expeditions)}
+                }.buttonStyle(.tv)
+                if model.life {
+                    Button(tr("Cook’s three voyages only","Nur Cooks drei Reisen")) {model.excluded=["rhein","russland","life"]}.buttonStyle(.tv)
+                }
+                Text(tr("On the map","Auf der Karte")+" · \(model.visibleRoutes.count) / \(model.shown.count)").font(.small).foregroundStyle(Color.quiet).padding(.vertical,6)
+                ForEach(model.shown) { route in
+                    Switch(title:tr.date(route.expedition.dates)+" · "+tr(route.expedition.title),on:binding(route.id),color:model.color(route.id))
+                }
+                if model.life {Switch(title:tr("Places in Forster’s life","Lebensstationen Forsters"),on:binding("life"),color:model.color("life"))}
+            }.padding(.vertical,8).padding(.horizontal,14).padding(.bottom,60)
+        }.padding(.horizontal,-14)
+    }
+}
+
+private struct TourChapters: View {
+    let model:AtlasModel
+    let tr:Lang
+    var body: some View {
+        if let tour=model.tour {
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(alignment:.leading,spacing:8) {
+                        if tour.queue.count>1 {Text("\(tr("Expedition","Expedition")) \(tour.index+1) / \(tour.queue.count)").font(.small).foregroundStyle(Color.quiet)}
+                        Text(tr(tour.route.expedition.title)).font(.story(32)).fixedSize(horizontal:false,vertical:true)
+                        Text(tour.route.expedition.people).font(.small).foregroundStyle(Color.quiet)
+                        ForEach(Array(tour.route.stops.enumerated()),id:\.element.id) { i,stop in
+                            Button {model.seek(Double(i))} label: {
+                                VStack(alignment:.leading,spacing:2) {
+                                    Text(tr.date(stop.date)).font(.small).opacity(0.75)
+                                    Text(tr(stop.name))
+                                }.frame(maxWidth:.infinity,alignment:.leading)
+                            }.buttonStyle(.tv(.row,on:i==tour.stop)).id(i)
+                        }
+                    }.padding(.vertical,8).padding(.horizontal,14).padding(.bottom,60)
+                }.padding(.horizontal,-14)
+                .onChange(of:tour.stop) { _,i in withAnimation {proxy.scrollTo(i,anchor:.center)} }
+            }
+        }
+    }
+}
+
+// Cards -------------------------------------------------------------------------
+
+private struct EventCard: View {
+    let event:Event
+    let group:[Event]
+    let tr:Lang
+    let interactive:Bool
+    let pick:(Event)->Void
+    let follow,close:()->Void
+    var body: some View {
+        let kind=EventKind.named(event.category),i=group.firstIndex { $0.id==event.id } ?? 0
+        Card(tone:kind.color) {
+            Text([event.date(tr),tr(event.place),tr(kind.name)].filter { !$0.isEmpty }.joined(separator:" · ")).font(.caption24).foregroundStyle(kind.color)
+            Text(tr(event.title)).font(.story(36)).fixedSize(horizontal:false,vertical:true)
+            Text(tr(event.note)).font(.copy).lineSpacing(4).fixedSize(horizontal:false,vertical:true)
+            Text([event.source,URL(string:event.url)?.host()?.replacing(/^www\./,with:"") ?? ""].filter { !$0.isEmpty }.joined(separator:" · ")).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(1)
+            if interactive {
+                HStack(spacing:12) {
+                    if !event.route.isEmpty {
+                        Button(action:follow) {Label(tr("Follow the journey","Reise verfolgen"),systemImage:"play.fill")}.buttonStyle(.tv(.prominent))
+                    }
+                    if group.count>1 {
+                        IconButton(title:tr("Previous here","Vorheriges hier"),icon:"chevron.left") {pick(group[max(0,i-1)])}
+                        Text("\(i+1) / \(group.count)").font(.small).monospacedDigit()
+                        IconButton(title:tr("Next here","Nächstes hier"),icon:"chevron.right") {pick(group[min(group.count-1,i+1)])}
+                    }
+                    Spacer(minLength:0)
+                    IconButton(title:tr("Close","Schließen"),icon:"xmark",action:close)
+                }.padding(.top,6)
+            }
+        }.frame(width:560).focusSection()
+    }
+}
+
+private struct StopCard: View {
+    let stop:Stop
+    let journey:String
+    let color:Color
+    let tr:Lang
+    var body: some View {
+        Card(tone:color) {
+            Text(tr.date(stop.date)+" · "+journey).font(.caption24).foregroundStyle(color)
+            Text(tr(stop.name)).font(.story(36)).fixedSize(horizontal:false,vertical:true)
+            Text(tr(stop.note)).font(.copy).lineSpacing(4).fixedSize(horizontal:false,vertical:true)
+            Text([tr.position(stop.position,digits:2),URL(string:stop.source)?.host() ?? ""].filter { !$0.isEmpty }.joined(separator:" · ")).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(1)
+        }.frame(width:560)
+    }
+}
+
+// Docks -------------------------------------------------------------------------
+
+private struct Transport: View {
+    let model:AtlasModel
+    let tr:Lang
+    var body: some View {
+        HStack(spacing:12) {
+            IconButton(title:tr("Previous","Zurück"),icon:"backward.end.fill") {model.step(-1)}
+            Button {model.toggle()} label: {Image(systemName:model.playing ? "pause.fill":"play.fill").frame(width:44)}
+                .buttonStyle(.tv(.prominent)).accessibilityLabel(model.playing ? "Pause":tr("Play","Abspielen"))
+            IconButton(title:tr("Next","Weiter"),icon:"forward.end.fill") {model.step(1)}
+        }
+    }
+}
+
+private struct EraDock: View {
+    let model:AtlasModel
+    let tr:Lang
+    var body: some View {
+        VStack(alignment:.leading,spacing:12) {
+            HStack(spacing:12) {
+                Text(tr.year(model.span.0)+" – "+tr.year(model.span.1)).font(.system(size:28,weight:.semibold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
+                Spacer(minLength:8)
+                if model.range != nil {
+                    Button(tr("All years","Alle Jahre")) {model.allYears()}.buttonStyle(.tv)
+                    IconButton(title:tr("Earlier years","Frühere Jahre"),icon:"chevron.left") {model.shift(-0.4)}
+                    IconButton(title:tr("Later years","Spätere Jahre"),icon:"chevron.right") {model.shift(0.4)}
+                }
+                IconButton(title:tr("Fewer years","Weniger Jahre"),icon:"plus.magnifyingglass") {model.shift(zoom:0.5)}
+                IconButton(title:tr("More years","Mehr Jahre"),icon:"minus.magnifyingglass") {model.shift(zoom:2)}.disabled(model.range==nil)
+                Transport(model:model,tr:tr).padding(.leading,14)
+            }
+            EraLanes(ranked:model.ranked,span:model.span,selected:model.selected?.year,tr:tr).frame(height:190)
+            EraOverview(scope:model.scope,extent:model.extent,span:model.span).frame(height:36)
+        }
+    }
+}
+
+private struct RouteKey: View {
+    let tr:Lang
+    var body: some View {
+        HStack(spacing:26) {
+            ForEach([("sea",["Sea","See"]),("land",["Land or ice","Land oder Eis"]),("port",["Port","Hafen"]),("river",["River","Fluss"])],id:\.0) { mode,name in
+                HStack(spacing:10) {
+                    Path { $0.move(to:CGPoint(x:0,y:8));$0.addLine(to:CGPoint(x:54,y:8)) }
+                        .stroke(Color.ink,style:StrokeStyle(lineWidth:4,lineCap:.round,dash:Leg(mode:mode,points:[]).dash)).frame(width:54,height:16)
+                    Text(tr(name))
+                }
+            }
+        }.font(.small).foregroundStyle(Color.quiet)
+    }
+}
+
+private struct StationDock: View {
+    let model:AtlasModel
+    let tr:Lang
+    var body: some View {
+        VStack(alignment:.leading,spacing:16) {
+            HStack(spacing:20) {
+                Transport(model:model,tr:tr).disabled(model.stations.isEmpty)
+                VStack(alignment:.leading,spacing:3) {
+                    if let i=model.station,model.stations.indices.contains(i) {
+                        Text(tr(model.stations[i].stop.name)).font(.label)
+                        Text("\(tr("Station","Station")) \(i+1) / \(model.stations.count)").font(.small).foregroundStyle(Color.quiet)
+                    }else {
+                        Text(tr("Play the journeys, or step through their stations","Reisen abspielen oder Stationen einzeln ansehen")).font(.label)
+                        Text("\(model.visibleRoutes.count) \(tr("journeys","Reisen")) · \(model.stations.count) \(tr("stations","Stationen"))").font(.small).foregroundStyle(Color.quiet)
+                    }
+                }.lineLimit(1).minimumScaleFactor(0.75)
+                Spacer()
+                IconButton(title:tr("Whole view","Gesamtansicht"),icon:"arrow.counterclockwise") {model.overview()}
+            }
+            RouteKey(tr:tr)
+        }
+    }
+}
+
+private struct TourPlayer: View {
+    @Bindable var model:AtlasModel
+    let tr:Lang
+    var body: some View {
+        if let tour=model.tour {
+            let stop=tour.route.stops[tour.stop],sample=tour.track.sample(tour.time)
+            VStack(alignment:.leading,spacing:14) {
+                HStack(spacing:14) {
+                    Transport(model:model,tr:tr)
+                    ProgressView(value:tour.time,total:max(1,tour.end)).tint(tour.ink)
+                    Choice(title:tr("Speed","Tempo"),value:$model.speed,options:[(0.5,"½×"),(1,"1×"),(2,"2×"),(4,"4×")]).frame(width:220)
+                    IconButton(title:tr("Follow position","Position folgen"),icon:"location.fill",on:model.follow) {model.follow.toggle()}
+                    IconButton(title:tr("Music","Musik")+" · The British Grenadiers",icon:"music.note",on:Music.shared.playing) {Music.shared.toggle()}
+                    IconButton(title:tr("Back to the atlas","Zurück zum Atlas"),icon:"xmark") {model.endTour()}
+                }
+                HStack(alignment:.top,spacing:36) {
+                    VStack(alignment:.leading,spacing:8) {
+                        Text(tr.date(stop.date)+" · "+tr(stop.name)).font(.story(32)).lineLimit(1).minimumScaleFactor(0.7)
+                        Text(tr(stop.note)).font(.copy).lineLimit(4).minimumScaleFactor(0.8)
+                    }.frame(maxWidth:.infinity,alignment:.leading)
+                    VStack(alignment:.leading,spacing:8) {
+                        Text("\(tour.stop+1) / \(tour.route.stops.count) · "+(tour.stop+1<tour.route.stops.count ? tr("Next","Weiter nach")+" "+tr(tour.route.stops[tour.stop+1].name):tr("Destination reached","Ziel erreicht")))
+                        Text(tr.position(sample.location)+" · ≈ "+tr.number(sample.km)+" km").monospacedDigit()
+                    }.font(.small).foregroundStyle(Color.quiet).frame(width:360,alignment:.leading)
+                }.frame(height:170,alignment:.top)
+            }
+        }
+    }
+}
