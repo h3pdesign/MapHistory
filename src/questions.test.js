@@ -17,8 +17,8 @@ test('Every question has a figure and texts whose numbers exist in both language
 })
 test('Verdicts follow the fixed rules',()=>{
   const {F1,F2,F3,F4,F5,F6,F7,F8,F9,F10}=results
-  const supported={F1:F1.p<.05&&F1.intervall[0]>0,F2:F2.p<.05&&F2.abstand_m>F2.null_mittel,F3:F3.p<.05&&F3.median_m<F3.null_mittel,F4:F4.p<.05&&F4.differenz>0,F5:F5.p<.05&&F5.differenz<0,F6:F6.p<.05,F7:F7.p<.05&&F7.intervall[0]>0,F8:F8.p<.05&&F8.differenz>F8.null_mittel,F9:F9.p<.05&&F9.differenz>0,F10:F10.p<.05}
-  assert.equal(content.fragen.find(q=>q.id==='F7').ergebnis==='gegen',F7.p<.05&&F7.intervall[1]<0)
+  const supported={F1:F1.p<.05&&F1.intervall[0]>0,F2:F2.p<.05&&F2.abstand_m>F2.null_mittel,F3:F3.p<.05&&F3.median_m<F3.null_mittel,F4:F4.p<.05&&F4.differenz>0,F5:F5.p<.05&&F5.differenz<0,F6:F6.p<.05,F7:F7.p<.05&&F7.intervall[0]>0,F8:F8.p<.05&&F8.intervall[0]>0,F9:F9.p<.05&&F9.differenz>0,F10:F10.p<.05}
+  for(const [id,e] of [['F7',F7],['F8',F8]])assert.equal(content.fragen.find(q=>q.id===id).ergebnis==='gegen',e.p<.05&&e.intervall[1]<0,id)
   for(const q of content.fragen)assert.equal(q.ergebnis==='gestuetzt',supported[q.id],q.id)
 })
 test('Published dates use open sources only',async()=>{

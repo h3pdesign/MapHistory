@@ -4,11 +4,11 @@ Erzeugt mit `bericht.js`. Änderungen am Text gehören in `fragen.json`.
 
 **Wie etablierte sich soziale Hierarchie in der Jungsteinzeit?**
 
-Grundlage ist die Dissertation „Soziale Räume und Strukturen“. Sie setzt Hierarchie nicht voraus, sondern fragt, wie soziale Unterschiede zwischen 4000 und 1700 v. Chr. entstanden, sich verfestigten oder wieder aufgehoben wurden. Zehn Teilfragen übersetzen das in Prüfungen an realen, offenen Daten. F7 bis F10 erweitern die Prüfung um Rügen, Mecklenburg-Vorpommern und Schleswig-Holstein. Die Regeln standen vor der Auswertung fest.
+Grundlage ist die Dissertation „Soziale Räume und Strukturen“. Sie setzt Hierarchie nicht voraus, sondern fragt, wie soziale Unterschiede zwischen 4000 und 1700 v. Chr. entstanden, sich verfestigten oder wieder aufgehoben wurden. Zehn Teilfragen übersetzen das in Prüfungen an realen, offenen Daten. F7 bis F10 erweitern die Prüfung um Rügen, Westmecklenburg, Jütland und Schleswig-Holstein. Die Regeln standen vor der Auswertung fest.
 
 ## Antwort auf die Leitfrage
 
-Eine feste, überregionale Hierarchie lässt sich mit diesen Daten nicht nachweisen. Vier Befunde sind für die Leitfrage aber wichtig.
+Eine feste, überregionale Hierarchie lässt sich mit diesen Daten nicht nachweisen. Drei Befunde sind für die Leitfrage aber wichtig.
 
 In Falbygden wurden die Gräber kleiner und zugleich ungleicher: Die jüngeren Steinkisten unterscheiden sich in der Größe stärker voneinander als die älteren Ganggräber. Das passt zu wachsenden Unterschieden zwischen Grabgemeinschaften, beweist aber keinen Rang.
 
@@ -16,7 +16,7 @@ Die Steinkisten liegen auffällig nahe bei den alten Ganggräbern. Alte Monument
 
 Die fünf ausgewerteten Regionen verlaufen zeitlich verschieden. Einen gemeinsamen Zeitpunkt, an dem sich Hierarchie überall durchsetzte, stützen die Daten nicht.
 
-Auf Rügen sind die Großdolmen auffallend gleich groß, deutlich einheitlicher als auf dem Festland. Das passt eher zu gemeinsamen Bauregeln als zu Gruppen, die einander durch größere Gräber übertreffen wollten.
+Der Bauaufwand liefert außerhalb von Falbygden kein klares Zeichen: Auf Rügen ist er nicht nachweisbar ungleicher verteilt als in Westmecklenburg, und in Jütland wächst die Ungleichheit der Grabhügel zur Bronzezeit hin nicht nachweisbar.
 
 | | Frage | Ergebnis | p | p, gemeinsam korrigiert |
 |---|---|---|---|---|
@@ -26,10 +26,10 @@ Auf Rügen sind die Großdolmen auffallend gleich groß, deutlich einheitlicher 
 | F4 | Blieben Grabmonumente länger in Gebrauch als Siedlungen? | nicht nachgewiesen | 0,385 | 0,536 |
 | F5 | Konzentrieren sich Streitäxte und Dolche stärker als Beile? | nicht nachgewiesen | 0,179 | 0,536 |
 | F6 | Verlief der Wandel in allen Regionen gleich? | regionale Pfade gestützt | 0,003 | 0,010 |
-| F7 | Heben sich auf Rügen einzelne Großdolmen durch ihre Größe ab? | spricht gegen die Erwartung | 0,002 | 0,010 |
-| F8 | Wurden größere Gräber eher weitergenutzt? | nicht nachgewiesen | 0,704 | 1,000 |
+| F7 | War der Bauaufwand der Großsteingräber auf Rügen ungleicher verteilt? | nicht nachgewiesen | 0,908 | 1,000 |
+| F8 | Wurde der Aufwand für Grabhügel zur Bronzezeit hin ungleicher? | nicht nachgewiesen | 0,434 | 1,000 |
 | F9 | Blieben Gräber in Schleswig-Holstein länger in Gebrauch als Siedlungen? | nicht nachgewiesen | 0,864 | 1,000 |
-| F10 | Folgt Schleswig-Holstein einem eigenen zeitlichen Verlauf? | nicht nachgewiesen | 0,104 | 0,312 |
+| F10 | Folgt Schleswig-Holstein einem eigenen zeitlichen Verlauf? | nicht nachgewiesen | 0,104 | 0,416 |
 
 ## F1: Wurde der Bauaufwand für Gräber ungleicher?
 
@@ -151,45 +151,45 @@ Bezug zum Manuskript: 1.3 H5
 
 Gegenproben: ohne Muscheln, Speisereste und Torf: p = 0,005; nur Genauigkeit bis ± 60: p = 0,005.
 
-## F7: Heben sich auf Rügen einzelne Großdolmen durch ihre Größe ab?
+## F7: War der Bauaufwand der Großsteingräber auf Rügen ungleicher verteilt?
 
 Bezug zum Manuskript: 1.3 H4, H5, 2.7 (1)
 
-**Erwartung bei Hierarchie:** Bei Hierarchie unterscheiden sich die Großdolmen auf Rügen stärker in der Größe als die auf dem Festland Mecklenburg-Vorpommerns.
+**Erwartung bei Hierarchie:** Bei Hierarchie heben sich in der dichten Gräberlandschaft Rügens einzelne Gräber durch ihren Aufwand ab. Die Arbeitsstunden sind dort ungleicher verteilt als in Westmecklenburg.
 
-**Gegenerklärung:** Das Festland umfasst viele Landschaften, Rügen nur eine. Schon das macht die Größen auf dem Festland uneinheitlicher.
+**Gegenerklärung:** Auf Rügen stehen fast nur Großdolmen, in Westmecklenburg verschiedene Grabtypen. Schon diese Mischung verändert die Streuung.
 
-**Befund:** Nein, das Gegenteil trifft zu. Der Gini-Koeffizient der Kammerlänge liegt auf Rügen bei 0,07, auf dem Festland bei 0,16 (Differenz -0,09, 95 %: -0,13 bis -0,05, p = 0,002). Der Median beträgt in beiden Gebieten 4,0 m, die längste Kammer 5,4 gegen 7,0 m.
+**Befund:** Nicht nachgewiesen. Der Gini-Koeffizient der Arbeitsstunden liegt auf Rügen bei 0,44, in Westmecklenburg bei 0,46 (Differenz -0,01, 95 %: -0,16 bis 0,14, p = 0,908). Der Median beträgt 12419 gegen 10633 Stunden, das aufwendigste Grab 57431 gegen 73887.
 
 ![F7](ergebnisse/abbildungen/F7.svg)
 
-*Kammerlängen und Lorenzkurven der Großdolmen auf dem Festland und auf Rügen. Je weiter die Kurve unter der Diagonale liegt, desto ungleicher.*
+*Arbeitsstunden je Großsteingrab und Lorenzkurven für Westmecklenburg und Rügen. Je weiter die Kurve unter der Diagonale liegt, desto ungleicher.*
 
-**Bedeutung:** Rügen hatte sehr viele Großsteingräber, aber unter den vermessenen kein herausragendes. Das spricht für gemeinsame Bauregeln und gegen einen Wettbewerb über die Kammergröße. Rang kann sich trotzdem in Beigaben, Bestattungen oder im Hünenbett gezeigt haben.
+**Bedeutung:** In beiden Gebieten gibt es wenige sehr aufwendige Gräber, auf Rügen etwa Nobbin und Dummertevitz. Rügen ist darin kein Sonderfall gegenüber Westmecklenburg. Gegenüber dem Elbe-Weser-Dreieck ist der Aufwand auf Rügen ungleicher verteilt (Gini dort 0,29). Das ist nur eine Gegenprobe und als Hinweis zu lesen.
 
-**Grenzen:** Gemessen sind 18 Großdolmen auf Rügen und 39 auf dem Festland. Gelistet sind dort 298 und 829 Gräber aller Typen, die meisten auf Rügen sind zerstört. Die Maße stammen aus Wikipedia-Artikeln, die vor allem Schuldt und Sprockhoff auswerten, und sind nicht an den Originalen geprüft.
+**Grenzen:** Berechenbar sind nur 21 Gräber auf Rügen und 25 in Westmecklenburg, die übrigen sind zu stark zerstört. Die Arbeitsstunden sind Schätzungen aus Steingewichten, Transport und Hügel. Die Autoren nennen sie selbst Näherungswerte. Das Intervall ist breit, ein mäßiger Unterschied bliebe unentdeckt.
 
-Gegenproben: mit geschätzten und historischen Maßen: p = 0,011; alle Grabtypen: p < 0,001; Kammerfläche: p = 0,003.
+Gegenproben: gegen das Elbe-Weser-Dreieck: p = 0,012; Aufwand ohne Hügel: p = 0,946; ohne Ganggräber: p = 0,398.
 
-## F8: Wurden größere Gräber eher weitergenutzt?
+## F8: Wurde der Aufwand für Grabhügel zur Bronzezeit hin ungleicher?
 
-Bezug zum Manuskript: 1.3 H1, 7.9
+Bezug zum Manuskript: 1.3 H4, 2.7 (1)
 
-**Erwartung bei Hierarchie:** Blieben große Gräber Bezugspunkte, liegen Funde der Kugelamphoren- und Einzelgrabkultur oder der älteren Bronzezeit häufiger in langen Kammern.
+**Erwartung bei Hierarchie:** Verfestigt sich Hierarchie, ist der Aufwand für Hügel der älteren Bronzezeit (1750–1100 v. Chr.) ungleicher verteilt als für Hügel der Einzelgrabkultur (2800–2300 v. Chr.).
 
-**Gegenerklärung:** Ganggräber sind länger und jünger als Urdolmen. Nachnutzung könnte am Grabtyp, an der Zugänglichkeit oder an der Erhaltung hängen.
+**Gegenerklärung:** Viele Hügel wurden später erhöht oder abgepflügt. Die heutige Größe zeigt dann nicht den Aufwand der ersten Bestattung.
 
-**Befund:** Nicht nachgewiesen. Kammern mit späteren Funden sind im Mittel 1,1 m länger (4,9 gegen 3,8 m). Das entspricht aber dem, was die Grabtypen allein erwarten lassen (1,0 m, p = 0,704).
+**Befund:** Für Jütland nicht nachgewiesen. Der Gini-Koeffizient der Arbeitsstunden liegt bei 0,45 für die Einzelgrabkultur und 0,49 für die ältere Bronzezeit (Differenz 0,04, 95 %: -0,04 bis 0,10, p = 0,434). Der Median steigt von 2279 auf 3938 Stunden.
 
 ![F8](ergebnisse/abbildungen/F8.svg)
 
-*Links: Kammerlängen ausgegrabener Gräber nach Typ, mit und ohne spätere Funde. Rechts: beobachteter Unterschied gegen 4.999 zufällige Zuordnungen innerhalb der Typen.*
+*Arbeitsstunden je Grabhügel in Jütland und Lorenzkurven. Der letzte Balken fasst alle größeren Hügel zusammen.*
 
-**Bedeutung:** Spätere Gruppen nutzten viele alte Gräber, wählten sie aber nicht erkennbar nach der Größe aus. Spätere Funde gibt es in 35 der untersuchten Kammern, in 29 fehlen sie. Auf Rügen haben 7 von 14 Gräbern spätere Funde. Zwei 14C-Daten aus Lancken-Granitz (Bln-991 und Bln-992, etwa 2850–2150 und 2650–2050 v. Chr.) passen dazu.
+**Bedeutung:** Die Hügel der älteren Bronzezeit sind im Median größer, der Abstand zwischen kleinen und großen aber nicht nachweisbar gewachsen. Schon die Hügel der Einzelgrabkultur unterscheiden sich stark. Nimmt man alle Regionen zusammen, ist die Bronzezeit ungleicher (p = 0,001). Dann mischen sich aber Landschaften mit verschiedenen Hügelsitten.
 
-**Grenzen:** Nennt die Beschreibung keine späteren Funde, zählt das Grab als nicht weitergenutzt. Die Einstufung beruht auf den Fundangaben in Wikipedia-Artikeln, nicht auf den Inventaren selbst.
+**Grenzen:** Verglichen sind 648 Hügel der Einzelgrabkultur (alle nach Hübner 2005) und 180 der älteren Bronzezeit (nach Aner und Kersten). Zwei Katalogwerke können verschieden messen. Viele Volumen wiederholen sich, die Maße sind offenbar gerundet. Der Vergleich reicht über das Ende der Dissertation (1700 v. Chr.) hinaus.
 
-Gegenproben: ohne fundleere Gräber: p = 0,486; nur Großdolmen: p = 0,750; ohne Trennung nach Grabtyp: p = 0,039.
+Gegenproben: alle Regionen: p = 0,001; nur Periode I und II: p = 0,546; gleiche Hügel nur einmal: p = 0,441.
 
 ## F9: Blieben Gräber in Schleswig-Holstein länger in Gebrauch als Siedlungen?
 
@@ -209,7 +209,7 @@ Bezug zum Manuskript: 1.3 H1, 1.11 H4, 2.7 (5)
 
 **Grenzen:** Nur 7 Gräber haben mindestens drei Daten. Der Test findet deshalb nur sehr große Unterschiede. Die Gegenprobe ohne Holz und Holzkohle beruht auf noch weniger Gräbern und ist nicht belastbar.
 
-Gegenproben: ohne Holz und Holzkohle: p = 0,042; nur Genauigkeit bis ± 60: p = 0,451.
+Gegenproben: ohne Holz und Holzkohle: p = 0,048; nur Genauigkeit bis ± 60: p = 0,445.
 
 ## F10: Folgt Schleswig-Holstein einem eigenen zeitlichen Verlauf?
 
@@ -239,6 +239,7 @@ Gegenproben: ohne Muscheln, Speisereste und Torf: p = 0,065; nur Genauigkeit b
 - **Verwandtschaft und Vererbung:** Offene aDNA- und Isotopendaten sind noch nicht eingearbeitet.
 - **Altmark:** Zu wenige offene 14C-Daten. Gesperrte Angaben sind nicht verwendet.
 - **Rügen im Zeitverlauf:** p3k14c enthält aus dieser Zeit nur 20 Daten von sechs Fundplätzen der Insel, davon zwei aus den Gräbern von Lancken-Granitz.
+- **Nachnutzung großer Gräber:** Es fehlt eine offene Fachquelle, die spätere Funde je Großsteingrab nennt.
 
 ## Quellen
 
@@ -250,4 +251,5 @@ Gegenproben: ohne Muscheln, Speisereste und Torf: p = 0,065; nur Genauigkeit b
 - [Crema u. a. 2016, PLoS ONE 11(4), e0154809](https://doi.org/10.1371/journal.pone.0154809)
 - [Reimer u. a. 2020 (IntCal20), Radiocarbon 62](https://doi.org/10.1017/RDC.2020.41)
 - [Brozio u. a. 2024, Begleitdaten, Zenodo 10535170 (CC BY 4.0)](https://zenodo.org/records/10535170)
-- [Wikipedia: Liste der Großsteingräber in Mecklenburg-Vorpommern und Einzelartikel (CC BY-SA 4.0), dort nach Schuldt und Sprockhoff](https://de.wikipedia.org/wiki/Liste_der_Großsteingräber_in_Mecklenburg-Vorpommern)
+- [Laabs und Wunderlich 2025, Bauaufwand nordeuropäischer Grabmonumente (Universität Kiel), Zenodo 11357874 (CC BY 4.0)](https://zenodo.org/records/11357874)
+- [Wunderlich, Müller und Behrens 2024, Open Archaeology 10(1), Methode der Aufwandsberechnung](https://doi.org/10.1515/opar-2022-0357)

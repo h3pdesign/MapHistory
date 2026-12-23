@@ -4,23 +4,23 @@
     "en": "How did social hierarchy become established in the Neolithic?"
   },
   "einleitung": {
-    "de": "Grundlage ist die Dissertation „Soziale Räume und Strukturen“. Sie setzt Hierarchie nicht voraus, sondern fragt, wie soziale Unterschiede zwischen 4000 und 1700 v. Chr. entstanden, sich verfestigten oder wieder aufgehoben wurden. Zehn Teilfragen übersetzen das in Prüfungen an realen, offenen Daten. F7 bis F10 erweitern die Prüfung um Rügen, Mecklenburg-Vorpommern und Schleswig-Holstein. Die Regeln standen vor der Auswertung fest.",
-    "en": "The basis is the dissertation “Soziale Räume und Strukturen” (Social Spaces and Structures). It does not presuppose hierarchy but asks how social differences arose, hardened or dissolved between 4000 and 1700 BCE. Ten questions turn this into tests on real, open data. F7 to F10 extend the tests to Rügen, Mecklenburg-Vorpommern and Schleswig-Holstein. The rules were fixed before the analysis."
+    "de": "Grundlage ist die Dissertation „Soziale Räume und Strukturen“. Sie setzt Hierarchie nicht voraus, sondern fragt, wie soziale Unterschiede zwischen 4000 und 1700 v. Chr. entstanden, sich verfestigten oder wieder aufgehoben wurden. Zehn Teilfragen übersetzen das in Prüfungen an realen, offenen Daten. F7 bis F10 erweitern die Prüfung um Rügen, Westmecklenburg, Jütland und Schleswig-Holstein. Die Regeln standen vor der Auswertung fest.",
+    "en": "The basis is the dissertation “Soziale Räume und Strukturen” (Social Spaces and Structures). It does not presuppose hierarchy but asks how social differences arose, hardened or dissolved between 4000 and 1700 BCE. Ten questions turn this into tests on real, open data. F7 to F10 extend the tests to Rügen, western Mecklenburg, Jutland and Schleswig-Holstein. The rules were fixed before the analysis."
   },
   "fazit": {
     "de": [
-      "Eine feste, überregionale Hierarchie lässt sich mit diesen Daten nicht nachweisen. Vier Befunde sind für die Leitfrage aber wichtig.",
+      "Eine feste, überregionale Hierarchie lässt sich mit diesen Daten nicht nachweisen. Drei Befunde sind für die Leitfrage aber wichtig.",
       "In Falbygden wurden die Gräber kleiner und zugleich ungleicher: Die jüngeren Steinkisten unterscheiden sich in der Größe stärker voneinander als die älteren Ganggräber. Das passt zu wachsenden Unterschieden zwischen Grabgemeinschaften, beweist aber keinen Rang.",
       "Die Steinkisten liegen auffällig nahe bei den alten Ganggräbern. Alte Monumente könnten also genutzt worden sein, um Zugehörigkeit oder Ansprüche zu begründen. Derselbe Untergrund und dasselbe Baumaterial können das Muster ebenfalls erklären.",
       "Die fünf ausgewerteten Regionen verlaufen zeitlich verschieden. Einen gemeinsamen Zeitpunkt, an dem sich Hierarchie überall durchsetzte, stützen die Daten nicht.",
-      "Auf Rügen sind die Großdolmen auffallend gleich groß, deutlich einheitlicher als auf dem Festland. Das passt eher zu gemeinsamen Bauregeln als zu Gruppen, die einander durch größere Gräber übertreffen wollten."
+      "Der Bauaufwand liefert außerhalb von Falbygden kein klares Zeichen: Auf Rügen ist er nicht nachweisbar ungleicher verteilt als in Westmecklenburg, und in Jütland wächst die Ungleichheit der Grabhügel zur Bronzezeit hin nicht nachweisbar."
     ],
     "en": [
-      "These data do not demonstrate a fixed, supra-regional hierarchy. Four findings still matter for the main question.",
+      "These data do not demonstrate a fixed, supra-regional hierarchy. Three findings still matter for the main question.",
       "In Falbygden graves became smaller and at the same time more unequal: the later stone cists differ more in size than the older passage graves. This fits growing differences between burial communities but does not prove rank.",
       "The stone cists lie strikingly close to the old passage graves. Old monuments may have been used to support belonging or claims. The same bedrock and building material could also explain the pattern.",
       "The five regions analysed follow different courses through time. The data do not support a single moment at which hierarchy took hold everywhere.",
-      "On Rügen the great dolmens are strikingly similar in size, much more uniform than on the mainland. This fits shared building rules better than groups trying to outdo each other with larger tombs."
+      "Building effort gives no clear signal outside Falbygden: on Rügen it is not demonstrably more unequal than in western Mecklenburg, and in Jutland the inequality of burial mounds does not demonstrably grow towards the Bronze Age."
     ]
   },
   "fragen": [
@@ -231,69 +231,69 @@
     {
       "id": "F7",
       "region": null,
-      "ergebnis": "gegen",
+      "ergebnis": "offen",
       "bezug": "1.3 H4, H5, 2.7 (1)",
       "titel": {
-        "de": "Heben sich auf Rügen einzelne Großdolmen durch ihre Größe ab?",
-        "en": "Do single great dolmens on Rügen stand out by size?"
+        "de": "War der Bauaufwand der Großsteingräber auf Rügen ungleicher verteilt?",
+        "en": "Was building effort for megalithic tombs more unequal on Rügen?"
       },
       "erwartung": {
-        "de": "Bei Hierarchie unterscheiden sich die Großdolmen auf Rügen stärker in der Größe als die auf dem Festland Mecklenburg-Vorpommerns.",
-        "en": "With hierarchy, great dolmens on Rügen differ more in size than those on the mainland of Mecklenburg-Vorpommern."
+        "de": "Bei Hierarchie heben sich in der dichten Gräberlandschaft Rügens einzelne Gräber durch ihren Aufwand ab. Die Arbeitsstunden sind dort ungleicher verteilt als in Westmecklenburg.",
+        "en": "With hierarchy, single tombs in the dense tomb landscape of Rügen stand out by effort. Working hours are more unequal there than in western Mecklenburg."
       },
       "gegen": {
-        "de": "Das Festland umfasst viele Landschaften, Rügen nur eine. Schon das macht die Größen auf dem Festland uneinheitlicher.",
-        "en": "The mainland covers many landscapes, Rügen only one. That alone makes sizes on the mainland more varied."
+        "de": "Auf Rügen stehen fast nur Großdolmen, in Westmecklenburg verschiedene Grabtypen. Schon diese Mischung verändert die Streuung.",
+        "en": "Rügen has almost only great dolmens, western Mecklenburg a mix of tomb types. That mix alone changes the spread."
       },
       "befund": {
-        "de": "Nein, das Gegenteil trifft zu. Der Gini-Koeffizient der Kammerlänge liegt auf Rügen bei {F7.gini_jung:2}, auf dem Festland bei {F7.gini_alt:2} (Differenz {F7.differenz:2}, 95 %: {F7.intervall.0:2} bis {F7.intervall.1:2}, {F7.p:p}). Der Median beträgt in beiden Gebieten {F7.median.ruegen:1} m, die längste Kammer {F7.laengste.ruegen:1} gegen {F7.laengste.festland:1} m.",
-        "en": "No, the opposite holds. The Gini coefficient of chamber length is {F7.gini_jung:2} on Rügen and {F7.gini_alt:2} on the mainland (difference {F7.differenz:2}, 95 %: {F7.intervall.0:2} to {F7.intervall.1:2}, {F7.p:p}). The median is {F7.median.ruegen:1} m in both areas, the longest chamber {F7.laengste.ruegen:1} against {F7.laengste.festland:1} m."
+        "de": "Nicht nachgewiesen. Der Gini-Koeffizient der Arbeitsstunden liegt auf Rügen bei {F7.gini_jung:2}, in Westmecklenburg bei {F7.gini_alt:2} (Differenz {F7.differenz:2}, 95 %: {F7.intervall.0:2} bis {F7.intervall.1:2}, {F7.p:p}). Der Median beträgt {F7.median.ruegen:abs} gegen {F7.median.westmecklenburg:abs} Stunden, das aufwendigste Grab {F7.groesster.ruegen:abs} gegen {F7.groesster.westmecklenburg:abs}.",
+        "en": "Not demonstrated. The Gini coefficient of working hours is {F7.gini_jung:2} on Rügen and {F7.gini_alt:2} in western Mecklenburg (difference {F7.differenz:2}, 95 %: {F7.intervall.0:2} to {F7.intervall.1:2}, {F7.p:p}). The median is {F7.median.ruegen:abs} against {F7.median.westmecklenburg:abs} hours, the most costly tomb {F7.groesster.ruegen:abs} against {F7.groesster.westmecklenburg:abs}."
       },
       "bedeutung": {
-        "de": "Rügen hatte sehr viele Großsteingräber, aber unter den vermessenen kein herausragendes. Das spricht für gemeinsame Bauregeln und gegen einen Wettbewerb über die Kammergröße. Rang kann sich trotzdem in Beigaben, Bestattungen oder im Hünenbett gezeigt haben.",
-        "en": "Rügen had very many megalithic tombs, but none of the measured ones stands out. This points to shared building rules and against competition through chamber size. Rank may still have shown in grave goods, burials or the long mound."
+        "de": "In beiden Gebieten gibt es wenige sehr aufwendige Gräber, auf Rügen etwa Nobbin und Dummertevitz. Rügen ist darin kein Sonderfall gegenüber Westmecklenburg. Gegenüber dem Elbe-Weser-Dreieck ist der Aufwand auf Rügen ungleicher verteilt (Gini dort {F7.varianten.gegen das Elbe-Weser-Dreieck.gini_alt:2}). Das ist nur eine Gegenprobe und als Hinweis zu lesen.",
+        "en": "Both areas have a few very costly tombs, on Rügen for example Nobbin and Dummertevitz. In this respect Rügen is no exception compared with western Mecklenburg. Compared with the Elbe–Weser triangle, effort on Rügen is more unequal (Gini there {F7.varianten.gegen das Elbe-Weser-Dreieck.gini_alt:2}). This is only a robustness check and should be read as a hint."
       },
       "grenzen": {
-        "de": "Gemessen sind {F7.n_jung} Großdolmen auf Rügen und {F7.n_alt} auf dem Festland. Gelistet sind dort {F7.gelistet.ruegen} und {F7.gelistet.festland} Gräber aller Typen, die meisten auf Rügen sind zerstört. Die Maße stammen aus Wikipedia-Artikeln, die vor allem Schuldt und Sprockhoff auswerten, und sind nicht an den Originalen geprüft.",
-        "en": "{F7.n_jung} great dolmens are measured on Rügen and {F7.n_alt} on the mainland. {F7.gelistet.ruegen} and {F7.gelistet.festland} tombs of all types are listed there, most of those on Rügen destroyed. The dimensions come from Wikipedia articles that mainly use Schuldt and Sprockhoff, and were not checked against the originals."
+        "de": "Berechenbar sind nur {F7.n_jung} Gräber auf Rügen und {F7.n_alt} in Westmecklenburg, die übrigen sind zu stark zerstört. Die Arbeitsstunden sind Schätzungen aus Steingewichten, Transport und Hügel. Die Autoren nennen sie selbst Näherungswerte. Das Intervall ist breit, ein mäßiger Unterschied bliebe unentdeckt.",
+        "en": "Effort can be calculated for only {F7.n_jung} tombs on Rügen and {F7.n_alt} in western Mecklenburg, the others are too badly destroyed. The hours are estimates from stone weights, transport and mound. The authors themselves call them approximate. The interval is wide, so a moderate difference would go unnoticed."
       },
       "abbildung": {
-        "de": "Kammerlängen und Lorenzkurven der Großdolmen auf dem Festland und auf Rügen. Je weiter die Kurve unter der Diagonale liegt, desto ungleicher.",
-        "en": "Chamber lengths and Lorenz curves of great dolmens on the mainland and on Rügen. The further a curve lies below the diagonal, the more unequal."
+        "de": "Arbeitsstunden je Großsteingrab und Lorenzkurven für Westmecklenburg und Rügen. Je weiter die Kurve unter der Diagonale liegt, desto ungleicher.",
+        "en": "Working hours per megalithic tomb and Lorenz curves for western Mecklenburg and Rügen. The further a curve lies below the diagonal, the more unequal."
       }
     },
     {
       "id": "F8",
       "region": null,
       "ergebnis": "offen",
-      "bezug": "1.3 H1, 7.9",
+      "bezug": "1.3 H4, 2.7 (1)",
       "titel": {
-        "de": "Wurden größere Gräber eher weitergenutzt?",
-        "en": "Were larger tombs more likely to stay in use?"
+        "de": "Wurde der Aufwand für Grabhügel zur Bronzezeit hin ungleicher?",
+        "en": "Did effort for burial mounds become more unequal towards the Bronze Age?"
       },
       "erwartung": {
-        "de": "Blieben große Gräber Bezugspunkte, liegen Funde der Kugelamphoren- und Einzelgrabkultur oder der älteren Bronzezeit häufiger in langen Kammern.",
-        "en": "If large tombs remained points of reference, finds of the Globular Amphora and Single Grave cultures or the Early Bronze Age occur more often in long chambers."
+        "de": "Verfestigt sich Hierarchie, ist der Aufwand für Hügel der älteren Bronzezeit (1750–1100 v. Chr.) ungleicher verteilt als für Hügel der Einzelgrabkultur (2800–2300 v. Chr.).",
+        "en": "If hierarchy hardens, effort for mounds of the Early Bronze Age (1750–1100 BCE) is more unequal than for mounds of the Single Grave culture (2800–2300 BCE)."
       },
       "gegen": {
-        "de": "Ganggräber sind länger und jünger als Urdolmen. Nachnutzung könnte am Grabtyp, an der Zugänglichkeit oder an der Erhaltung hängen.",
-        "en": "Passage graves are longer and later than simple dolmens. Reuse could depend on type, access or preservation."
+        "de": "Viele Hügel wurden später erhöht oder abgepflügt. Die heutige Größe zeigt dann nicht den Aufwand der ersten Bestattung.",
+        "en": "Many mounds were later enlarged or ploughed down. Their present size then does not show the effort for the first burial."
       },
       "befund": {
-        "de": "Nicht nachgewiesen. Kammern mit späteren Funden sind im Mittel {F8.differenz:1} m länger ({F8.mittel_ja:1} gegen {F8.mittel_nein:1} m). Das entspricht aber dem, was die Grabtypen allein erwarten lassen ({F8.null_mittel:1} m, {F8.p:p}).",
-        "en": "Not demonstrated. Chambers with later finds are {F8.differenz:1} m longer on average ({F8.mittel_ja:1} against {F8.mittel_nein:1} m). But that is what tomb type alone would lead us to expect ({F8.null_mittel:1} m, {F8.p:p})."
+        "de": "Für Jütland nicht nachgewiesen. Der Gini-Koeffizient der Arbeitsstunden liegt bei {F8.gini_alt:2} für die Einzelgrabkultur und {F8.gini_jung:2} für die ältere Bronzezeit (Differenz {F8.differenz:2}, 95 %: {F8.intervall.0:2} bis {F8.intervall.1:2}, {F8.p:p}). Der Median steigt von {F8.median.einzelgrab:abs} auf {F8.median.bronzezeit:abs} Stunden.",
+        "en": "Not demonstrated for Jutland. The Gini coefficient of working hours is {F8.gini_alt:2} for the Single Grave culture and {F8.gini_jung:2} for the Early Bronze Age (difference {F8.differenz:2}, 95 %: {F8.intervall.0:2} to {F8.intervall.1:2}, {F8.p:p}). The median rises from {F8.median.einzelgrab:abs} to {F8.median.bronzezeit:abs} hours."
       },
       "bedeutung": {
-        "de": "Spätere Gruppen nutzten viele alte Gräber, wählten sie aber nicht erkennbar nach der Größe aus. Spätere Funde gibt es in {F8.n_ja} der untersuchten Kammern, in {F8.n_nein} fehlen sie. Auf Rügen haben {F8.ruegen.spaet} von {F8.ruegen.n} Gräbern spätere Funde. Zwei 14C-Daten aus Lancken-Granitz (Bln-991 und Bln-992, etwa 2850–2150 und 2650–2050 v. Chr.) passen dazu.",
-        "en": "Later groups used many old tombs but did not visibly choose them by size. Later finds occur in {F8.n_ja} of the chambers studied and are missing in {F8.n_nein}. On Rügen, {F8.ruegen.spaet} of {F8.ruegen.n} tombs have later finds. Two radiocarbon dates from Lancken-Granitz (Bln-991 and Bln-992, about 2850–2150 and 2650–2050 BCE) fit this."
+        "de": "Die Hügel der älteren Bronzezeit sind im Median größer, der Abstand zwischen kleinen und großen aber nicht nachweisbar gewachsen. Schon die Hügel der Einzelgrabkultur unterscheiden sich stark. Nimmt man alle Regionen zusammen, ist die Bronzezeit ungleicher ({F8.varianten.alle Regionen.p:p}). Dann mischen sich aber Landschaften mit verschiedenen Hügelsitten.",
+        "en": "Mounds of the Early Bronze Age are larger at the median, but the gap between small and large ones has not demonstrably grown. Mounds of the Single Grave culture already differ strongly. With all regions combined the Bronze Age is more unequal ({F8.varianten.alle Regionen.p:p}), but this mixes landscapes with different mound customs."
       },
       "grenzen": {
-        "de": "Nennt die Beschreibung keine späteren Funde, zählt das Grab als nicht weitergenutzt. Die Einstufung beruht auf den Fundangaben in Wikipedia-Artikeln, nicht auf den Inventaren selbst.",
-        "en": "If the description names no later finds, the tomb counts as not reused. The classification rests on finds reported in Wikipedia articles, not on the inventories themselves."
+        "de": "Verglichen sind {F8.n_alt} Hügel der Einzelgrabkultur (alle nach Hübner 2005) und {F8.n_jung} der älteren Bronzezeit (nach Aner und Kersten). Zwei Katalogwerke können verschieden messen. Viele Volumen wiederholen sich, die Maße sind offenbar gerundet. Der Vergleich reicht über das Ende der Dissertation (1700 v. Chr.) hinaus.",
+        "en": "The comparison uses {F8.n_alt} Single Grave mounds (all after Hübner 2005) and {F8.n_jung} of the Early Bronze Age (after Aner and Kersten). Two catalogues may measure differently. Many volumes repeat, so the dimensions appear to be rounded. The comparison extends beyond the end of the dissertation period (1700 BCE)."
       },
       "abbildung": {
-        "de": "Links: Kammerlängen ausgegrabener Gräber nach Typ, mit und ohne spätere Funde. Rechts: beobachteter Unterschied gegen {perm} zufällige Zuordnungen innerhalb der Typen.",
-        "en": "Left: chamber lengths of excavated tombs by type, with and without later finds. Right: observed difference against {perm} random allocations within types."
+        "de": "Arbeitsstunden je Grabhügel in Jütland und Lorenzkurven. Der letzte Balken fasst alle größeren Hügel zusammen.",
+        "en": "Working hours per burial mound in Jutland and Lorenz curves. The last bar combines all larger mounds."
       }
     },
     {
@@ -425,6 +425,16 @@
         "Rügen through time",
         "For this period p3k14c holds only 20 dates from six sites on the island, two of them from the Lancken-Granitz tombs."
       ]
+    },
+    {
+      "de": [
+        "Nachnutzung großer Gräber",
+        "Es fehlt eine offene Fachquelle, die spätere Funde je Großsteingrab nennt."
+      ],
+      "en": [
+        "Later use of large tombs",
+        "An open specialist source listing later finds per megalithic tomb is missing."
+      ]
     }
   ],
   "quellen": [
@@ -461,8 +471,12 @@
       "https://zenodo.org/records/10535170"
     ],
     [
-      "Wikipedia: Liste der Großsteingräber in Mecklenburg-Vorpommern und Einzelartikel (CC BY-SA 4.0), dort nach Schuldt und Sprockhoff",
-      "https://de.wikipedia.org/wiki/Liste_der_Großsteingräber_in_Mecklenburg-Vorpommern"
+      "Laabs und Wunderlich 2025, Bauaufwand nordeuropäischer Grabmonumente (Universität Kiel), Zenodo 11357874 (CC BY 4.0)",
+      "https://zenodo.org/records/11357874"
+    ],
+    [
+      "Wunderlich, Müller und Behrens 2024, Open Archaeology 10(1), Methode der Aufwandsberechnung",
+      "https://doi.org/10.1515/opar-2022-0357"
     ]
   ]
 }
