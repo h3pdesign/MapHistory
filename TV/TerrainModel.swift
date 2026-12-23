@@ -42,6 +42,32 @@ final class Elevation: Sendable {
     func metres(_ u:Double,_ v:Double)->Double {grid.min+height(u,v)*(grid.max-grid.min)}
 }
 
+/// Finer heights and water of a study region, which only the shader needs.
+final class Relief: Sendable {
+    struct Shape: Decodable,Sendable {let nx,ny:Int;let unit:Double}
+    let shape:Shape
+    let heights:[Int16]
+    let water:[UInt8]
+
+    init?(_ name:String,_ shape:Shape) {
+        let n=shape.nx*shape.ny
+        guard let packed=try? Data(contentsOf:CollectionFiles.url(name+".relief")),
+              let data=try? (packed as NSData).decompressed(using:.zlib),data.length==3*n else {return nil}
+        self.shape=shape
+        let raw=data.bytes.assumingMemoryBound(to:UInt8.self),nx=shape.nx
+        heights=[Int16](unsafeUninitializedCapacity:n) { out,count in
+            var last:Int16=0
+            for i in 0..<n {
+                if i%nx==0 {last=0}
+                last=last &+ Int16(bitPattern:UInt16(raw[i])|UInt16(raw[n+i])<<8)
+                out[i]=last
+            }
+            count=n
+        }
+        water=[UInt8](UnsafeBufferPointer(start:raw+2*n,count:n))
+    }
+}
+
 /// View of a regional sheet. A pitch of zero is the flat map.
 struct TerrainCamera: Equatable {
     var center=CGPoint(x:0.5,y:0.5)
@@ -260,12 +286,17 @@ struct TerrainModel: UIViewRepresentable {
     let dem:Elevation
     let camera:TerrainCamera
     var layers=TerrainLayers()
+    /// Draws the sharp relief of the research map once it is loaded.
+    var relief:Relief?
 
     func makeUIView(context:Context)->MeshView {MeshView()}
     func updateUIView(_ view:MeshView,context:Context) {
-        let c=camera,l=layers,dem=dem,grid=dem.grid
+        let c=camera,l=layers,dem=dem,grid=dem.grid,shape=relief?.shape,pen=Float(max(1,view.contentScaleFactor)*1.5)
+        // Low country needs a stronger light than hills.
+        let spread=max(1,(l.tint.last ?? grid.max)-(l.tint.first ?? grid.min)),stress=6*min(1.6,max(0.7,pow(250/spread,0.4)))
+        let mips=shape.map { floor(log2(Double(max($0.nx,$0.ny))))+1 } ?? 1
         let cover=l.paper == .research ? (l.tint.first ?? 0,l.tint.last ?? 0):(image==nil ? 0:l.opacity,modern==nil ? 0:l.modern)
-        view.show(MeshScene(pipeline:"terrain",images:[image,modern,nil],dem:dem,columns:min(grid.nx-1,720),rows:min(grid.ny-1,720)) { size,cols,rows in
+        view.show(MeshScene(pipeline:relief==nil ? "terrain":"research",images:[image,modern,nil],relief:relief,dem:dem,columns:min(grid.nx-1,720),rows:min(grid.ny-1,720)) { size,cols,rows in
             let k=c.scale(size),rise=dem.relief*c.gain
             return [SIMD4(cols,rows,Float(2*k/size.width),Float(2*k/size.height)),
                     SIMD4(Float(c.center.x),Float(c.center.y),Float(c.aspect),c.pitch==0 ? 0:Float(rise)),
@@ -273,7 +304,9 @@ struct TerrainModel: UIViewRepresentable {
                     SIMD4(Float(cover.0),Float(cover.1),l.shade ? 1:0,l.paper.rawValue),
                     SIMD4(Float(grid.min),Float(grid.max),Float(l.contours),l.coastal ? 1:0),
                     // The 1852 paper is darker than the Waterloo sheet.
-                    SIMD4(l.tone.paper*(l.paper == .plate && l.tone.share>=0 ? 1.12:1),l.tone.share),SIMD4(l.tone.ink,l.tone.land)]
+                    SIMD4(l.tone.paper*(l.paper == .plate && l.tone.share>=0 ? 1.12:1),l.tone.share),SIMD4(l.tone.ink,l.tone.land),
+                    SIMD4(Float(grid.depth*c.aspect),Float(grid.depth),Float((shape?.unit ?? 0)*32767),pen),
+                    SIMD4(Float(stress),Float(c.gain),Float(grid.max),Float(mips))]
         })
     }
 }
@@ -281,6 +314,7 @@ struct TerrainModel: UIViewRepresentable {
 struct MeshScene {
     let pipeline:String
     let images:[UIImage?]
+    var relief:Relief?
     let dem:Elevation
     let columns,rows:Int
     let uniforms:(CGSize,Float,Float)->[SIMD4<Float>]
@@ -291,6 +325,7 @@ final class MeshView: MTKView {
     private var scene:MeshScene?
     private var textures:[MTLTexture?]=[nil,nil,nil]
     private var heights:MTLTexture?
+    private var detail:[MTLTexture?]=[]
     private var pipelines:[String:MTLRenderPipelineState]=[:]
     private let queue:MTLCommandQueue?
     private var depth:MTLDepthStencilState?
@@ -324,7 +359,7 @@ final class MeshView: MTKView {
         if let ready=pipelines[name] {return ready}
         guard let device,let library=device.makeDefaultLibrary() else {return nil}
         let d=MTLRenderPipelineDescriptor()
-        d.vertexFunction=library.makeFunction(name:name+"Vertex")
+        d.vertexFunction=library.makeFunction(name:name=="research" ? "terrainVertex":name+"Vertex")
         d.fragmentFunction=library.makeFunction(name:name+"Ink")
         d.colorAttachments[0].pixelFormat=colorPixelFormat
         d.depthAttachmentPixelFormat=depthStencilPixelFormat
@@ -354,6 +389,22 @@ final class MeshView: MTKView {
         return texture
     }
 
+    private func texture<T>(_ format:MTLPixelFormat,_ shape:Relief.Shape,_ values:[T],_ stride:Int)->MTLTexture? {
+        let desc=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:format,width:shape.nx,height:shape.ny,mipmapped:true)
+        desc.storageMode = .shared
+        // Generating the smaller copies renders into them.
+        desc.usage=[.shaderRead,.renderTarget]
+        guard let texture=device?.makeTexture(descriptor:desc),let command=queue?.makeCommandBuffer(),
+              let blit=command.makeBlitCommandEncoder() else {return nil}
+        values.withUnsafeBytes {
+            texture.replace(region:MTLRegionMake2D(0,0,shape.nx,shape.ny),mipmapLevel:0,withBytes:$0.baseAddress!,bytesPerRow:stride*shape.nx)
+        }
+        blit.generateMipmaps(for:texture)
+        blit.endEncoding()
+        command.commit()
+        return texture
+    }
+
     func show(_ next:MeshScene) {
         if scene?.dem !== next.dem {
             let grid=next.dem.grid
@@ -364,6 +415,11 @@ final class MeshView: MTKView {
             next.dem.levels.withUnsafeBytes {
                 heights?.replace(region:MTLRegionMake2D(0,0,grid.nx,grid.ny),mipmapLevel:0,withBytes:$0.baseAddress!,bytesPerRow:2*grid.nx)
             }
+        }
+        if scene?.relief !== next.relief {
+            detail=next.relief.map { r in
+                [texture(.r16Snorm,r.shape,r.heights,2),texture(.r8Unorm,r.shape,r.water,1)]
+            } ?? []
         }
         for (i,image) in next.images.enumerated() where scene==nil || scene?.images[i] !== image {
             textures[i]=image?.cgImage.flatMap(texture)
@@ -390,6 +446,7 @@ final class MeshView: MTKView {
         encoder.setFragmentBytes(uniforms,length:length,index:0)
         encoder.setVertexTexture(heights,index:0)
         for i in 0..<3 {encoder.setFragmentTexture(textures[i] ?? blank,index:i)}
+        for (i,texture) in detail.enumerated() {encoder.setFragmentTexture(texture ?? blank,index:i+1)}
         encoder.setFragmentTexture(heights,index:3)
         encoder.drawPrimitives(type:.triangleStrip,vertexStart:0,vertexCount:scene.rows*(2*scene.columns+4))
         encoder.endEncoding()

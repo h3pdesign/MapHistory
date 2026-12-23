@@ -5,6 +5,7 @@ constexpr sampler globeSampler(filter::linear,mip_filter::linear,s_address::repe
 constexpr sampler sheetSampler(filter::linear,mip_filter::linear,address::clamp_to_edge,max_anisotropy(8));
 constexpr sampler heightSampler(filter::linear,s_address::repeat,t_address::clamp_to_edge);
 constexpr sampler gridSampler(filter::linear,address::clamp_to_edge);
+constexpr sampler gridMips(filter::linear,mip_filter::nearest,address::clamp_to_edge);
 
 // Each row of the grid is a strip, joined by two repeated vertices at either end.
 static float2 gridPoint(uint id,float2 cells) {
@@ -132,6 +133,8 @@ struct Terrain {
     float4 heights;   // lowest and highest metre, contour interval, coastal
     float4 paper;     // battle map colour of the paper, share of the printed colour or -1
     float4 ink;       // battle map colour of the ink, row of the elevation tints
+    float4 relief;    // research relief: width and depth in metres, metres per texture unit, line width
+    float4 light;     // research relief: strength, exaggeration, highest metre, mipmap levels
 };
 struct TerrainPoint {
     float4 position [[position]];
@@ -213,6 +216,92 @@ fragment float4 terrainInk(TerrainPoint p [[stage_in]],constant Terrain &t [[buf
     }
     color*=1-.52f*line;
     return float4(color,1);
+}
+
+// Sharp research relief. Port of src/relief.js. Keep the two in step.
+struct Relief {
+    texture2d<float> heights;
+    float unit;
+    float2 metres;
+
+    float texel(int2 at,uint level) const {
+        int2 size=int2(heights.get_width(level),heights.get_height(level));
+        return heights.read(uint2(clamp(at,int2(0),size-1)),level).r*unit;
+    }
+    // Height and slope from a cubic B-spline, which has no visible cell edges.
+    float3 spline(float2 p,uint level) const {
+        float2 size=float2(heights.get_width(level),heights.get_height(level)),q=p*size-.5f,f=fract(q),g=1-f;
+        int2 base=int2(floor(q));
+        float4 wx=float4(g.x*g.x*g.x,4-6*f.x*f.x+3*f.x*f.x*f.x,4-6*g.x*g.x+3*g.x*g.x*g.x,f.x*f.x*f.x)/6;
+        float4 wy=float4(g.y*g.y*g.y,4-6*f.y*f.y+3*f.y*f.y*f.y,4-6*g.y*g.y+3*g.y*g.y*g.y,f.y*f.y*f.y)/6;
+        float4 dx=float4(-g.x*g.x,f.x*(3*f.x-4),g.x*(4-3*g.x),f.x*f.x)*.5f;
+        float4 dy=float4(-g.y*g.y,f.y*(3*f.y-4),g.y*(4-3*g.y),f.y*f.y)*.5f;
+        float3 sum=0;
+        for(int j=0;j<4;j++)for(int i=0;i<4;i++)sum+=texel(base+int2(i-1,j-1),level)*float3(wx[i]*wy[j],dx[i]*wy[j],wx[i]*dy[j]);
+        sum.yz*=size/metres;
+        return sum;
+    }
+    float3 surface(float2 p,float level,float last) const {
+        uint a=uint(level);
+        float f=fract(level);
+        float3 s=spline(p,a);
+        return f>.01f && a+1<=uint(last) ? mix(s,spline(p,a+1),f):s;
+    }
+    float coarse(float2 p,float level) const {return heights.sample(gridMips,p,metal::level(level)).r*unit;}
+};
+
+fragment float4 researchInk(TerrainPoint p [[stage_in]],constant Terrain &t [[buffer(0)]],
+                            texture2d<float> heights [[texture(1)]],texture2d<float> water [[texture(2)]]) {
+    float2 place=p.uv,size=float2(heights.get_width(),heights.get_height()),metres=t.relief.xy;
+    Relief r={heights,t.relief.z,metres};
+    float pen=t.relief.w,gain=t.light.y,last=t.light.w-1;
+    // Cells per screen pixel choose the level, a little on the sharp side.
+    float2 across=dfdx(place)*size,down=dfdy(place)*size;
+    float rate=sqrt(max(length(across)*length(down),1e-8f));
+    float level=clamp(log2(rate)-.35f,0.f,last);
+    float3 s=r.surface(place,level,last);
+    float cell=metres.x/size.x*exp2(level);
+
+    float3 colour=float3(.93f,.93f,.915f);
+    if(t.layers.y>t.layers.x) {
+        float x=clamp((s.x-t.layers.x)/(t.layers.y-t.layers.x),0.f,1.f)*4;
+        int i=min(3,int(x));
+        constant float3 *ramp=landTints[int(t.ink.w)];
+        colour=mix(ramp[i],ramp[i+1],x-i)/255;
+    }
+    // Main light from the north-west, softer light from west and north.
+    float factor=t.light.x*pow(cell/100,.3f);
+    float3 n=normalize(float3(-s.yz*factor,1));
+    float light=(.62f*max(0.f,dot(n,float3(-.5f,-.5f,.7071f)))+.19f*max(0.f,dot(n,float3(-.7071f,0,.7071f)))+.19f*max(0.f,dot(n,float3(0,-.7071f,.7071f))))/.7071f;
+    float shade=light<1 ? mix(.5f,1.f,pow(light,.9f)):1+.42f*(light-1);
+    // Ridges stand out against their surroundings and valleys recede.
+    float rise=(s.x-r.coarse(place,min(last,floor(level)+4)))*factor/(cell*16);
+    shade*=1+.16f*clamp(rise*1.6f,-1.f,1.f);
+    if(t.focus.w>0) {
+        // Cast shadow with the exaggeration of the model.
+        float cover=0,reach=max(cell*4,(t.light.z-s.x)*gain*1.3f);
+        for(int k=1;k<=16;k++) {
+            float d=reach*pow(k/16.f,2.f)+cell*2;
+            float over=r.coarse(place+float2(-.7071f)*d/metres,min(last,floor(level)+1+k/6));
+            cover=max(cover,((over-s.x)*gain-d*.8f)/(d*.35f+cell*2));
+        }
+        shade*=1-.26f*clamp(cover,0.f,1.f);
+    }
+    colour*=shade*mix(float3(.95f,.985f,1.045f),float3(1),smoothstep(.55f,1.f,shade));
+
+    float z=t.heights.z>0 ? r.surface(place,min(level+1.3f,last),last).x/t.heights.z:0,width=max(fwidth(z),.002f);
+    if(t.heights.z>0) {
+        // Slightly generalised, because the surface model includes trees and houses.
+        float line=round(z);
+        bool index=abs(line-5*round(line/5))<.5f;
+        float near=abs(z-line)/width,half_=pen*(index ? .75f:.45f);
+        colour=mix(colour,float3(.36f,.27f,.17f),(1-smoothstep(half_-.5f,half_+.5f,near))*(index ? .62f:.4f));
+    }
+    float wet=water.sample(sheetSampler,place).r,edge=fwidth(wet),soft=clamp(max(edge*.7f,rate*.25f),.02f,.5f);
+    float sea=smoothstep(.5f-soft,.5f+soft,wet),shore=1-smoothstep(0.f,max(edge*pen*1.1f,.02f),abs(wet-.5f));
+    colour=mix(colour,float3(.765f,.835f,.88f),sea);
+    colour=mix(colour,float3(.36f,.49f,.57f),shore*.6f);
+    return float4(min(colour,1.f),1);
 }
 
 // Battle map colours for the pictures of the overview. Colours of src/battles/tones.js.

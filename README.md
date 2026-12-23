@@ -75,7 +75,7 @@ Run `npm ci` before building the MapHistoryTV scheme for tvOS 18 or later. The b
 - **Discovering the World** has all journeys with search, filters, stations and music, and Cook's life and voyages.
 - **Napoleonic Battles** has all nine battles on 3D terrain, with phases, units, animated movements and the **Map colours** choice.
 - **Maps and terrain** has the regional sheets with relief, contours, sites and tools for measuring and pins. Pins last until you change the region.
-- **Research** has the study regions with dating filters and the chart of records over time, and the research questions.
+- **Research** has the study regions on the detailed 2D and 3D relief of the website, with dating filters and the chart of records over time, and the research questions.
 
 **Siri Remote.** Play/Pause starts and stops playback. Choose the full screen button, then use the arrows to move the map and Select to pick what is under the crosshair. Back returns to the panel.
 

@@ -29,6 +29,7 @@ struct Study: Decodable {
         let finds:[Find]
     }
     let region:Region
+    let relief:Relief.Shape
     let register,coastal:Bool
     let low,high:Double
     let undated:Int
@@ -61,6 +62,7 @@ private final class ResearchModel {
     private(set) var region:Region?
     private(set) var dem:Elevation?
     private(set) var study:Study?
+    private(set) var relief:Relief?
     private(set) var hasBases=false
     private(set) var hasVague=false
     var total:Int {study?.sites.count ?? 0}
@@ -86,12 +88,25 @@ private final class ResearchModel {
     func open(_ id:String) {
         guard region?.id != id,let data:Study=CollectionFiles.read("research-"+id) else {return}
         let raised=region != nil && camera.raised
-        region=data.region;dem=data.region.elevation;study=data;selected=nil;playing=false;slice = -1
+        region=data.region;dem=data.region.elevation;study=data;relief=nil;selected=nil;playing=false;slice = -1
         hasBases=data.sites.contains { $0.finds.contains { $0.basis != nil } }
         hasVague=data.sites.contains(where:\.vague)
         hidden=[];hiddenBases=[];vague=true
+        gain=min(20,max(2,(0.022*data.region.depth*max(1,data.region.aspect)/(data.high-data.low)).rounded()))
         camera.open(aspect:data.region.aspect,gain:gain,raised:raised)
         filter()
+        // The finer grid takes longer to load, so it replaces the overview once it is there.
+        Task {
+            let fine=await Task.detached {Relief(id,data.relief)}.value
+            if region?.id==id {relief=fine}
+        }
+    }
+    /// Closer views of the flat map carry a finer contour interval.
+    var interval:Double {
+        guard let step=region?.step else {return 0}
+        let zoom=camera.view.zoom
+        guard relief != nil,!camera.raised,zoom>=2.5 else {return step}
+        return min(step,max(5,niceStep(step*12/(zoom<6 ? 2:zoom<14 ? 4:8),12)))
     }
     private func filter() {
         items=(study?.sites ?? []).compactMap { s in
@@ -264,9 +279,9 @@ private struct ResearchMap: View {
     var body: some View {
         ZStack {
             Color(hex:"#f4f5f4")
-            if let region=model.region,let dem=model.dem {
+            if let dem=model.dem {
                 let view=model.camera.view
-                TerrainModel(image:nil,dem:dem,camera:view,layers:TerrainLayers(contours:model.contours ? region.step:0,coastal:model.study?.coastal ?? true,paper:.research,tint:model.tint,tone:.named(tone)))
+                TerrainModel(image:nil,dem:dem,camera:view,layers:TerrainLayers(contours:model.contours ? model.interval:0,coastal:model.study?.coastal ?? true,paper:.research,tint:model.tint,tone:.named(tone)),relief:model.relief)
                 Canvas { ctx,size in
                     // One path for each colour, weight and basis keeps 1,800 symbols fast.
                     let radius=model.items.count>800 ? 5.0:model.items.count>250 ? 6.5:8
@@ -342,10 +357,10 @@ private struct ResearchSettings: View {
                 }
                 Heading(text:tr("Terrain","Gelände"))
                 Choice(title:tr("View","Ansicht"),value:Binding(get:{model.camera.raised},set:{model.camera.set(raised:$0)}),options:[(false,tr("Map","Karte")),(true,tr("3D terrain","3D-Gelände"))])
-                Choice(title:tr("Relief","Überhöhung"),value:$model.gain,options:[1,3,6,10,15,20].map { (Double($0),"\($0)×") }).disabled(!model.camera.raised)
+                Choice(title:tr("Relief","Überhöhung"),value:$model.gain,options:Set([1,2,3,4,6,8,10,12,15,20,Int(model.gain)]).sorted().map { (Double($0),"\($0)×") }).disabled(!model.camera.raised)
                 Switch(title:tr("Elevation tints","Höhenstufen")+(model.study.map { " · \(Int($0.low))–\(Int($0.high)) m" } ?? ""),on:$model.tinted)
                 TonePicker(tr:tr).disabled(!model.tinted)
-                Switch(title:tr("Contour lines","Höhenlinien")+(model.region.map { " · \(Int($0.step)) m" } ?? ""),on:$model.contours)
+                Switch(title:tr("Contour lines","Höhenlinien")+" · \(Int(model.interval)) m",on:$model.contours)
                 HStack(spacing:12) {
                     IconButton(title:tr("Zoom in","Vergrößern"),icon:"plus") {model.camera.zoom(by:1.5)}
                     IconButton(title:tr("Zoom out","Verkleinern"),icon:"minus") {model.camera.zoom(by:1/1.5)}
@@ -425,7 +440,7 @@ private struct ResearchMethod: View {
                     tr("The aoristic weight is the share of the dating interval within a 100-year slice. It assumes that every year is equally likely. It is not a probability of use.","Das aoristische Gewicht ist der Anteil der Datierungsspanne, der in eine Zeitscheibe von 100 Jahren fällt. Es setzt voraus, dass jedes Jahr gleich wahrscheinlich ist. Es ist keine Nutzungswahrscheinlichkeit."),
                     tr("With several records at a site, the largest weight counts on the map. The chart adds all records.","Bei mehreren Einträgen an einem Fundplatz zählt auf der Karte das größte Gewicht. Das Diagramm summiert alle Einträge."),
                     tr("Density on the map also reflects survey intensity, building work and preservation.","Die Dichte auf der Karte hängt auch von Prospektion, Bautätigkeit und Erhaltung ab."),
-                    tr("Terrain · Copernicus DEM GLO-30, surface model, 30 m. Hillshading from the north-west. Modern coastline and modern surface. Prehistoric shorelines differ.","Gelände · Copernicus DEM GLO-30, Oberflächenmodell, 30 m. Schummerung aus Nordwesten. Heutige Küste und heutige Oberfläche. Vorgeschichtliche Küsten verliefen anders."),
+                    tr("Terrain · Copernicus DEM GLO-30, surface model, 30 m. Water · Copernicus water body mask, modern lakes and rivers. Main light from the north-west, with softer light from west and north. Its strength adapts to the scale. Modern coastline and modern surface. Prehistoric shorelines differ.","Gelände · Copernicus DEM GLO-30, Oberflächenmodell, 30 m. Wasser · Copernicus-Wassermaske, heutige Seen und Flüsse. Hauptlicht aus Nordwesten, weicheres Licht aus Westen und Norden. Die Stärke passt sich dem Maßstab an. Heutige Küste und heutige Oberfläche. Vorgeschichtliche Küsten verliefen anders."),
                     tr("Black outlines mark radiocarbon dates. Broken outlines mark a typological frame: a range assumed for the type of monument, not a measurement. The chart shows both parts separately.","Schwarze Umrisse stehen für C14-Daten. Gestrichelte Umrisse stehen für einen typologischen Rahmen, also eine für den Denkmaltyp angenommene Spanne und keine Messung. Das Diagramm zeigt beide Anteile getrennt."),
                     tr("A dotted ring marks a location known only to about 5 km or worse. The symbol stands for a district.","Ein gepunkteter Ring kennzeichnet eine Lage, die nur auf etwa 5 km oder gröber bekannt ist. Das Symbol steht dann für eine Gegend.")
                 ]+((study?.undated ?? 0)>0 ? [tr("Sites without a date","Fundplätze ohne Datierung")+" · \(study!.undated)"]:[])+(study?.sources ?? [])).enumerated()),id:\.offset) { _,text in Reading {Text(text)} }
