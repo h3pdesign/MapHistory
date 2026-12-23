@@ -337,7 +337,7 @@ export function createAtlas(){
     projection.scale(scale).clipExtent([[0,0],[w,h]])
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
-    paint?.({w,h,dpr,globe,lon,lat,projection,blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,shade:historical&&tone.dim||1})
+    paint?.({w,h,dpr,globe,lon,lat,projection,blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1})
     const path=geoPath(projection,ctx)
     function stroke(shape,ink,width,fill){
       ctx.beginPath();path(shape)
@@ -349,8 +349,8 @@ export function createAtlas(){
       stroke(earth,'#8e9e84',.7,'#dfd4b8')
     }else{
       stroke(sphere,'#ffe7b077',1)
-      if(zoom>(historical?1.6:3)&&blend<.95)stroke(earth,historical?'#1b3a3080':'#2d473c66',.7)
     }
+    if(paint&&zoom>1.8&&blend<.3)streams(projection,w,h)
     if(blend<.8)stroke(grid,'#233c3c35',.6)
     ctx.lineJoin=ctx.lineCap='round'
     const key=get('routeKey')
@@ -427,6 +427,35 @@ export function createAtlas(){
       }
     }
     placeEntry()
+  }
+  // Rivers appear by rank while zooming in.
+  let rivers
+  function streams(projection,w,h){
+    if(!rivers){
+      rivers=[]
+      load('./earth/rivers.json').then(found=>{
+        rivers=found.map(([rank,coordinates])=>{
+          const [x,y]=coordinates[0][coordinates[0].length>>1]
+          let reach=0
+          for(const line of coordinates)for(const p of line)reach=Math.max(reach,geoDistance(p,[x,y]))
+          return {rank,middle:[x,y],reach,shape:{type:'MultiLineString',coordinates}}
+        })
+        draw()
+      }).catch(()=>{})
+    }
+    const most=2+2.6*Math.log2(zoom),view=Math.hypot(w,h)/2/scale,seen=globe?Math.asin(Math.min(1,view)):view*1.6
+    const path=geoPath(projection,ctx)
+    ctx.lineJoin=ctx.lineCap='round'
+    ctx.strokeStyle=historical&&tone.globe?`rgb(${tone.globe[3].map(c=>Math.round(c*205))})`:'#2f7480'
+    for(const {rank,middle,reach,shape} of rivers){
+      if(rank>most)break
+      if(geoDistance(middle,[lon,lat])>seen+reach)continue
+      ctx.beginPath();path(shape)
+      ctx.globalAlpha=.85*Math.min(1,most-rank+.25)
+      ctx.lineWidth=Math.min(2.2,.55+.16*(most-rank))
+      ctx.stroke()
+    }
+    ctx.globalAlpha=1
   }
   function draw(){if(!frame)frame=requestAnimationFrame(render)}
   new ResizeObserver(draw).observe(canvas)
@@ -946,7 +975,7 @@ export function createAtlas(){
   select.onchange=()=>select.value==='-1'?overview():focus(stops[+select.value])
   get('next').onclick=()=>focus(stops[stops.indexOf(active)+1])
   get('previous').onclick=()=>focus(stops[stops.indexOf(active)-1])
-  function magnify(k){if(!pinned)hideEntry();zoom=clamp(zoom*k,1,80);draw()}
+  function magnify(k){if(!pinned)hideEntry();zoom=clamp(zoom*k,1,historical?240:80);draw()}
   get('near').onclick=()=>magnify(1.5)
   get('far').onclick=()=>magnify(1/1.5)
   trackpad(canvas,{
@@ -1013,7 +1042,7 @@ export function createAtlas(){
     return res.json()
   }
   async function prepare(){
-    const surface=createSurface(host).catch(()=>{
+    const surface=createSurface(host,()=>draw()).catch(()=>{
       old.checked=false
       old.disabled=gain.disabled=true
       get('sheetError').hidden=false
