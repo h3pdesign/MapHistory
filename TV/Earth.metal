@@ -21,6 +21,7 @@ struct World {
     float4 sheet;   // cosine of the tilt, opacity, first meridian, 0 none / 1 world / 2 regional
     float4 bounds;  // centre and size of a regional sheet in texture coordinates
     float4 detail;  // first column and row of the relief tiles, available, exaggeration
+    float4 tones[4]; // map colours: land in shade and light, deep and shallow sea; w holds 1 if used, the darkening and the scale
 };
 struct WorldPoint {
     float4 position [[position]];
@@ -71,7 +72,18 @@ fragment float4 worldInk(WorldPoint p [[stage_in]],constant World &w [[buffer(0)
     float3 land=mix(pow(base,float3(1.65f))*float3(.88f,.87f,.84f),base,cover);
     float3 shallow=mix(float3(.22f,.55f,.57f),float3(.26f,.64f,.65f),cover);
     float3 polar=float3(.92f,.855f,.72f)*(.32f+.8f*base.g);
-    base=mix(land,mix(float3(.045f,.20f,.25f),shallow,depth),ocean);
+    float3 deep=float3(.045f,.20f,.25f);
+    if(w.tones[0].w>.5f) {
+        // Keep the relief's light and shade and a little of its own colour.
+        float light=smoothstep(.12f,.86f,dot(land,float3(.2126f,.7152f,.0722f)));
+        // Close up the relief is coarser than the screen, so soften it.
+        float near=smoothstep(2000.f,8000.f,w.tones[2].w);
+        light=mix(light,.7f,.45f*near);
+        land=mix(land,mix(w.tones[0].rgb,w.tones[1].rgb,light),(.8f+.12f*near)*(1-cover));
+        deep=mix(w.tones[2].rgb,deep,cover);
+        shallow=mix(w.tones[3].rgb,shallow,cover);
+    }
+    base=mix(land,mix(deep,shallow,depth),ocean)*mix(w.tones[1].w,1.f,cover);
 
     float3 color=base;
     if(blend>0) {

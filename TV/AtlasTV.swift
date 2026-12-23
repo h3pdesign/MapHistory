@@ -101,11 +101,15 @@ private struct AtlasMap: View {
     let model:AtlasModel
     let crosshair:Bool
     @AppStorage("languageDE") private var de=Lang.preferred
+    @AppStorage(BattleTone.key) private var tone=""
     var body: some View {
         let tour=model.tour,sample=tour.map { $0.track.sample($0.time) }
         let routes=model.visibleRoutes,colors=Dictionary(uniqueKeysWithValues:routes.map { ($0.id,model.color($0.id)) })
         let selected=model.selected,history = !model.discovery,groups=model.ranked.count,station=model.station
-        WorldMap(camera:model.camera,chart:model.chart,opacity:model.opacity,gain:model.gain) { ctx,projection in
+        WorldMap(camera:model.camera,chart:model.chart,opacity:model.opacity,gain:model.gain,tone:history ? .named(tone):nil) { ctx,projection in
+            if history,projection.view.zoom>1.6,model.chart.id.isEmpty || model.opacity<0.95 {
+                ctx.stroke(Coast.path(projection),with:.color(Color(hex:"#1b3a30").opacity(0.5)),lineWidth:1)
+            }
             func stroke(_ legs:[Leg],_ color:Color,_ width:Double) {
                 for leg in legs {
                     let path=projection.path(leg.points)
@@ -145,26 +149,68 @@ private struct AtlasMap: View {
         let k=size*0.58/max(image.size.width,image.size.height)
         ctx.draw(image,in:CGRect(x:p.x-image.size.width*k/2,y:p.y-image.size.height*k/2,width:image.size.width*k,height:image.size.height*k))
     }
+    /// Groups show their count in a ring split by topic. Minor events are plain dots. Sizes follow the web at one and a half times.
     private func events(_ ctx:inout GraphicsContext,_ projection:WorldProjection,_ selected:Event?) {
-        var chosen:(CGPoint,Event,Int)?
+        var shown:[(p:CGPoint,event:Event,half:Double,weight:Double,chosen:Bool)]=[]
         for group in model.groups(projection).reversed() {
-            let active=selected.flatMap { s in group.items.first { $0.id==s.id } },event=active ?? group.items[0]
+            let active=selected.flatMap { s in group.items.first { $0.id==s.id } },event=active ?? group.items[0],count=group.items.count
             guard let p=projection.point(active?.position ?? group.point),projection.visible(p,margin:30) else {continue}
-            if let active {chosen=(p,active,group.items.count);continue}
-            draw(&ctx,p,event,group.items.count)
+            let size=active != nil ? 40:count>1 ? 31+2.4*log2(Double(count)):[20.0,31,37][min(2,event.importance)]
+            shown.append((p,event,size/2,active != nil ? 1e9:Double(event.importance)*1e4+Double(count),active != nil))
+            if active != nil {continue}
+            if count>1 {ring(&ctx,p,size,group)}
+            else if event.importance==0 {dot(&ctx,p,size,EventKind.named(event.category).color)}
+            else {mark(&ctx,at:p,size:size,color:EventKind.named(event.category).color,icon:EventKind.named(event.category).icon)}
         }
-        if let (p,event,count)=chosen {draw(&ctx,p,event,count,ring:.gold)}
+        if let s=shown.first(where:\.chosen) {
+            let kind=EventKind.named(s.event.category)
+            mark(&ctx,at:s.p,size:2*s.half,color:kind.color,icon:kind.icon,ring:.gold)
+        }
+        names(&ctx,projection,shown.sorted { $0.weight>$1.weight })
     }
-    private func draw(_ ctx:inout GraphicsContext,_ p:CGPoint,_ event:Event,_ count:Int,ring:Color?=nil) {
-        let kind=EventKind.named(event.category),size=[24.0,30,36][min(2,event.importance)]
-        mark(&ctx,at:p,size:size,color:kind.color,icon:kind.icon,ring:ring)
-        guard count>1 else {return}
-        let label=ctx.resolve(Text(count>99 ? "99+":"\(count)").font(.system(size:16,weight:.semibold)).foregroundStyle(Color.ink)),w=label.measure(in:projectionless).width+12
-        let box=CGRect(x:p.x+size*0.22,y:p.y-size*0.5-13,width:max(22,w),height:21)
-        ctx.fill(Path(roundedRect:box,cornerRadius:10.5),with:.color(.white))
-        ctx.draw(label,at:CGPoint(x:box.midX,y:box.midY))
+    private func dot(_ ctx:inout GraphicsContext,_ p:CGPoint,_ size:Double,_ color:Color) {
+        let box=CGRect(x:p.x-size/2,y:p.y-size/2,width:size,height:size)
+        ctx.fill(Path(ellipseIn:box),with:.color(.white))
+        ctx.fill(Path(ellipseIn:box.insetBy(dx:2.2,dy:2.2)),with:.color(color))
     }
-    private var projectionless:CGSize {CGSize(width:200,height:50)}
+    private func ring(_ ctx:inout GraphicsContext,_ p:CGPoint,_ size:Double,_ group:Cluster) {
+        func circle(_ r:Double)->Path {Path(ellipseIn:CGRect(x:p.x-r,y:p.y-r,width:2*r,height:2*r))}
+        let r=size/2
+        ctx.fill(circle(r+1.5),with:.color(.white))
+        for part in group.mix {
+            var slice=Path()
+            slice.move(to:p)
+            slice.addArc(center:p,radius:r,startAngle:.degrees(part.from*360-90),endAngle:.degrees(part.to*360-90),clockwise:false)
+            ctx.fill(slice,with:.color(part.color))
+        }
+        ctx.fill(circle(r-5),with:.color(.white))
+        let n=group.items.count
+        ctx.draw(Text(n>999 ? "999+":"\(n)").font(.system(size:n>99 ? 15:17,weight:.bold)).foregroundStyle(Color.ink),at:p)
+    }
+    /// Names the places of the most important markers wherever the text fits.
+    private func names(_ ctx:inout GraphicsContext,_ projection:WorldProjection,_ shown:[(p:CGPoint,event:Event,half:Double,weight:Double,chosen:Bool)]) {
+        let size=projection.size
+        var boxes=shown.map { CGRect(x:$0.p.x-$0.half-3,y:$0.p.y-$0.half-3,width:2*$0.half+6,height:2*$0.half+6) }
+        // Keep clear of the credit line.
+        boxes.append(CGRect(x:size.width-300,y:size.height-60,width:300,height:60))
+        if crosshair {boxes.append(CGRect(x:size.width/2-30,y:size.height/2-30,width:60,height:60))}
+        for s in shown {
+            if s.event.importance==0,projection.view.zoom<9,!s.chosen {continue}
+            let name=(de ? s.event.place[1]:s.event.place[0]).components(separatedBy:" · ")[0],short=name.count>24 ? name.prefix(23)+"…":Substring(name)
+            guard !short.isEmpty else {continue}
+            let font=Font.system(size:19,weight:s.chosen || s.event.importance==2 ? .bold:.semibold)
+            let label=ctx.resolve(Text(short).font(font).foregroundStyle(Color(hex:"#16302a"))),t=label.measure(in:size)
+            for (x,y) in [(s.p.x+s.half+8,s.p.y-t.height/2),(s.p.x-s.half-8-t.width,s.p.y-t.height/2),(s.p.x-t.width/2,s.p.y+s.half+4),(s.p.x-t.width/2,s.p.y-s.half-4-t.height)] {
+                let box=CGRect(x:x,y:y,width:t.width,height:t.height),room=box.insetBy(dx:-4,dy:0)
+                if room.minX<4 || room.maxX>size.width-4 || room.minY<4 || room.maxY>size.height-4 || boxes.contains(where:{ $0.intersects(room) }) {continue}
+                boxes.append(room)
+                let halo=ctx.resolve(Text(short).font(font).foregroundStyle(Color(hex:"#f7fbf4").opacity(0.85)))
+                for (dx,dy) in [(-2.0,0.0),(2,0),(0,-2),(0,2),(-1.4,-1.4),(1.4,1.4),(-1.4,1.4),(1.4,-1.4)] {ctx.draw(halo,in:box.offsetBy(dx:dx,dy:dy))}
+                ctx.draw(label,in:box)
+                break
+            }
+        }
+    }
 
     /// Stops with place names fitted around each other.
     private func stops(ctx:inout GraphicsContext,_ projection:WorldProjection,_ list:[(stop:Stop,color:Color,active:Bool)],names:Bool) {
@@ -265,6 +311,7 @@ private struct MapSettings: View {
                         model.camera.fly(lon:15,lat:48,zoom:3)
                     }
                 }),options:Chart.all.map { ($0.id,tr($0.name)) })
+                if !model.discovery {TonePicker(tr:tr)}
                 Choice(title:tr("Opacity","Deckkraft"),value:$model.opacity,options:[0.25,0.5,0.6,0.75,1].map { ($0,"\(Int($0*100)) %") }).disabled(model.chart.id.isEmpty)
                 Choice(title:tr("Relief","Überhöhung"),value:$model.gain,options:[0,1,2,3,4,6,8].map { (Double($0),"\($0)×") })
                 if model.camera.view.flat {

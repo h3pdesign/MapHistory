@@ -52,7 +52,28 @@ struct TimeScale {
     }
 }
 
-struct Cluster {let point:Position;var items:[Event]}
+struct Cluster {
+    let point:Position
+    var items:[Event]
+
+    /// Share of each topic, largest first, as parts of a full turn.
+    var mix:[(color:Color,from:Double,to:Double)] {
+        var counts:[String:Int]=[:],order:[String]=[]
+        for e in items {if counts[e.category]==nil {order.append(e.category)};counts[e.category,default:0]+=1}
+        var at=0
+        return order.enumerated().sorted { (counts[$1.element]!,$0.offset)<(counts[$0.element]!,$1.offset) }.map { _,id in
+            let from=at
+            at+=counts[id]!
+            return (EventKind.named(id).color,Double(from)/Double(items.count),Double(at)/Double(items.count))
+        }
+    }
+    /// Middle of the group on the sphere and the angle from there to its farthest event.
+    var spread:(point:Position,angle:Double) {
+        let vectors=items.map(\.position.vector),sum=vectors.reduce(.zero,+),length=max(1e-9,(sum*sum).sum().squareRoot()),m=sum/length
+        let far=vectors.map { v in let d=v-m;return (d*d).sum().squareRoot() }.max() ?? 0
+        return (Position(x:atan2(m.y,m.x)*180/Double.pi,y:asin(max(-1,min(1,m.z)))*180/Double.pi),2*asin(min(1,far/2)))
+    }
+}
 
 /// Group events on the sphere, most important first, so that no two groups lie closer than the angle.
 func cluster(_ ranked:[Event],angle:Double)->[Cluster] {

@@ -141,7 +141,7 @@ final class AtlasModel {
     }
     func groups(_ projection:WorldProjection)->[Cluster] {
         // Steps of half a power of two let one grouping serve a range of scales.
-        let step=Int((2*log2(46/projection.radius)).rounded(.up))
+        let step=Int((2*log2(66/projection.radius)).rounded(.up))
         if let ready=clusters[step] {return ready}
         let made=cluster(ranked,angle:pow(2,Double(step)/2))
         clusters[step]=made
@@ -324,7 +324,17 @@ final class AtlasModel {
         }
         guard let best=groups(projection).min(by:{ near($0.point)<near($1.point) }),near(best.point)<60 else {return false}
         playing=false
-        choose(best.items[0],near:best.items.sorted { $0.year<$1.year },centre:false)
+        // Open a large group on the map first. Places that never separate go to the card.
+        let chosen=selected.flatMap { s in best.items.first { $0.id==s.id } }
+        if best.items.count>12,chosen==nil {
+            let (point,angle)=best.spread,zoom=projection.view.zoom
+            let closer=min(WorldView.zooms.upperBound,zoom*max(1.8,min(6,0.34*min(projection.size.width,projection.size.height)/max(1e-6,angle*projection.radius))))
+            if angle*projection.radius*closer/zoom>90 {
+                camera.fly(lon:point.x,lat:point.y,zoom:closer)
+                return true
+            }
+        }
+        choose(chosen ?? best.items[0],near:best.items.sorted { $0.year<$1.year },centre:false)
         return true
     }
 }
