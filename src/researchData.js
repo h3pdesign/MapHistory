@@ -160,7 +160,7 @@ export function fromCatalogue(tables,dem,name,terrainCredit) {
     const own=contexts.get(r.site_id)||[]
     const finds=own.map(c=>({group:groupOf(c.context_type||'',r.site_type||''),
       name:describe(c.context_type,r.site_type,c.phase_event,...(objects.get(c.context_id)||[]).map(a=>a.artifact_type)),interval:interval(c.valid_from,c.valid_to),
-      basis:basisOf(c.dating_basis),basisText:c.dating_basis,restricted:restricted(c)||restricted(r)}))
+      basis:basisOf(c.dating_basis),basisText:c.dating_basis,locator:c.source_locator,restricted:restricted(c)||restricted(r)}))
     // The span of a site can be derived from any of its contexts, so it inherits their restriction.
     if(!finds.some(f=>f.interval))finds.push({group:group(r.site_type||''),name:describe(r.site_type),interval:interval(r.valid_from,r.valid_to),
       basis:null,restricted:restricted(r)||own.some(restricted)})
@@ -168,7 +168,7 @@ export function fromCatalogue(tables,dem,name,terrainCredit) {
     return [{id:r.site_id,label:r.label||r.site_id,x:lon,y:lat,accuracy:number(r.accuracy_m),finds,
       source:source?.citation||r.source_id,url:/^https:/.test(r.source_record_id||'')?r.source_record_id:source?.url,
       notes:[r.location_status==='approximate'&&'Approximate location',r.preservation,r.survey_status].filter(Boolean),
-      dates:(dates.get(r.site_id)||[]).map(d=>({lab:d.lab_code,bp:d.age_bp,sigma:d.sigma_bp,note:d.material,restricted:restricted(d)||restricted(r)}))}]
+      dates:(dates.get(r.site_id)||[]).map(d=>({lab:d.lab_code,bp:d.age_bp,sigma:d.sigma_bp,note:[d.material,d.source_locator].filter(Boolean).join(' · '),restricted:restricted(d)||restricted(r)}))}]
   })
   if(!located.length)throw Error('No sites with coordinates in this catalogue.')
   let frame=dem

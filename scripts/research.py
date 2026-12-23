@@ -133,8 +133,8 @@ def index(db, region):
         sites=[{**{k:v for k,v in s.items() if k != 'geom'}, 'x':round(struct.unpack('<d', s['geom'][13:21])[0], 6),
                 'y':round(struct.unpack('<d', s['geom'][21:29])[0], 6), 'epsg':4326}
                for s in read('SELECT geom,site_id,label,site_type,source_id,source_record_id,accuracy_m,location_status,survey_status FROM site WHERE region_id=?1 ORDER BY fid')],
-        contexts=read(f'SELECT context_id,site_id,context_type,phase_event,valid_from,valid_to,dating_basis,source_id FROM context WHERE site_id IN {own} ORDER BY fid'),
-        c14=read(f'SELECT context_id,lab_code,age_bp,sigma_bp,material,source_id FROM radiocarbon_date WHERE context_id IN (SELECT context_id FROM context WHERE site_id IN {own}) ORDER BY fid'))
+        contexts=read(f'SELECT context_id,site_id,context_type,phase_event,valid_from,valid_to,dating_basis,source_id,source_locator FROM context WHERE site_id IN {own} ORDER BY fid'),
+        c14=read(f'SELECT context_id,lab_code,age_bp,sigma_bp,material,source_id,source_locator FROM radiocarbon_date WHERE context_id IN (SELECT context_id FROM context WHERE site_id IN {own}) ORDER BY fid'))
     objects = read(f'SELECT context_id,artifact_type,source_id FROM artifact WHERE context_id IN (SELECT context_id FROM context WHERE site_id IN {own}) ORDER BY fid')
     if objects: tables['artifacts'] = objects
     used = {r['source_id'] for t in tables.values() for r in t}

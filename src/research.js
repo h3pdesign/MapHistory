@@ -594,7 +594,7 @@ export function createResearch() {
     return `<button class="close" data-clear aria-label="${esc(tr('Back to the list'))}">${icon(X)}</button><h2>${esc(s.label)}</h2><dl>
       ${row('Identifier',esc(s.id))}${row('Position',position+'<br><small>'+esc(s.accuracy?'± '+metres(s.accuracy):tr('Accuracy not recorded'))+'</small>')}
       ${row('Notes',s.notes.map(n=>esc(tr(n))).join('<br>'))}${row('Source',link(s.url,s.source))}</dl>
-      <h3>${esc(tr('Dated records'))}</h3><table><tbody>${s.used.map(f=>`<tr><td>${esc(naming(f)||'—')}${f.basis?`<br><small><b>${esc(tr(f.basis))}</b>${f.basisText?': '+esc(f.basisText):''}</small>`:''}${f.restricted?`<br><small>${esc(tr('Restricted source'))}</small>`:''}</td><td class="n">${f.interval?esc(span(f.interval)):'—'}</td></tr>`).join('')}</tbody></table>
+      <h3>${esc(tr('Dated records'))}</h3><table><tbody>${s.used.map(f=>`<tr><td>${esc(naming(f)||'—')}${f.basis?`<br><small><b>${esc(tr(f.basis))}</b>${f.basisText?': '+esc(f.basisText):''}</small>`:''}${f.locator?`<br><small>${link(f.locator,f.locator)}</small>`:''}${f.restricted?`<br><small>${esc(tr('Restricted source'))}</small>`:''}</td><td class="n">${f.interval?esc(span(f.interval)):'—'}</td></tr>`).join('')}</tbody></table>
       ${s.dates.length?`<h3>${esc(tr(model.kind==='atlas'?'Radiocarbon dates':'Radiocarbon dates, uncalibrated'))}</h3><table><tbody>${s.dates.map(d=>`<tr><td>${esc(d.lab)}<br><small>${esc(d.note)}</small></td><td class="n">${esc(d.bp)} ± ${esc(d.sigma)} BP</td></tr>`).join('')}</tbody></table>`:''}
       <h3>${esc(weightName())}</h3>${spark(s)}`
   }
