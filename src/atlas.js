@@ -26,6 +26,19 @@ const cook={
   resolution:{dash:[],symbol:'M5 0A5 5 0 1 1-5 0A5 5 0 1 1 5 0',ships:'Resolution & Adventure'},
   discovery:{dash:[],symbol:'M0 -6L6 5H-6Z',ships:'Resolution & Discovery'}
 }
+// Regional sheets list west, south, east and north in degrees.
+const commons='https://commons.wikimedia.org/wiki/File:'
+const roberts={author:'Henry Roberts',credit:'Roberts 1784',file:'A_general_chart_exhibiting_the_discoveries_made_by_captain_James_Cook_in_this_and_his_two_preceedings_voyages.jpg'}
+const charts={
+  roberts1784:roberts,
+  'roberts-detail':roberts,
+  sharpe1847:{author:'Lowry & Sharpe',credit:'Lowry & Sharpe 1847',file:'World_on_Mercator%27s_projection,_1847.jpg'},
+  spruner500:{author:'Karl von Spruner',credit:'Spruner · 500',file:'K.v._Spruner%27s_histor._Atlas_N%C2%BA_3_-_Europa_im_Anfange_des_VI._Jahrhunderts.jpg',bounds:[-24,25,66,72]},
+  janvier1762:{author:'Jean Janvier',credit:'Janvier 1762',file:'1762_Janvier_Map_of_Europe_-_Geographicus_-_Europe-janvier-1762.jpg',bounds:[-34,28,76,74]},
+  europe1812:{author:'Andriveau-Goujon',credit:'Andriveau-Goujon · 1812',file:'Europe_en_1812_(c._1854).jpg',bounds:[-24,28,56,66]},
+  sduk1844:{author:'SDUK',credit:'SDUK 1844',file:'1844_SDUK_Map_EUROPE_From_The_Society_for_the_Diffusion_of_Useful_Knowledge_London.jpg',bounds:[-34,28,72,74]},
+  stanford1913:{author:'Edward Stanford',credit:'Stanford 1913',file:'Europe_North_Africa_Middle_East_1913_Stanfords.jpg',bounds:[-25,14,66,74]}
+}
 const landMarker=new Path2D('M-5 -5H5V5H-5Z')
 const markers=Object.fromEntries(Object.entries(cook).map(([id,v])=>[id,new Path2D(v.symbol)]))
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
@@ -90,12 +103,22 @@ export function createAtlas(){
       </div>
       <div class="atlasHeading">Kartengrundlage</div>
       <div class="sheetControl">
-        <label><img src="./roberts1784.webp" alt=""><span>Historische Seekarte<small id="chartCredit">Henry Roberts</small></span><input type="checkbox" role="switch" id="oldSheet" checked aria-label="Historische Seekarte"></label>
-        <select id="chartChoice" aria-label="Historische Seekarte">
-          <option value="roberts1784">1784 · Roberts</option>
-          <option value="roberts-detail">1784 · Roberts · 8K</option>
-          <option value="sharpe1847">1847 · Lowry &amp; Sharpe</option>
+        <label><img src="./roberts1784.webp" alt=""><span>Historische Karte<small id="chartCredit">Henry Roberts</small></span><input type="checkbox" role="switch" id="oldSheet" checked aria-label="Historische Karte"></label>
+        <select id="chartChoice" aria-label="Historische Karte">
+          <optgroup label="Welt">
+            <option value="roberts1784">1784 · Roberts</option>
+            <option value="roberts-detail">1784 · Roberts · 8K</option>
+            <option value="sharpe1847">1847 · Lowry &amp; Sharpe</option>
+          </optgroup>
+          <optgroup label="Europa">
+            <option value="spruner500">500 · Spruner</option>
+            <option value="janvier1762">1762 · Janvier</option>
+            <option value="europe1812">1812 · Andriveau-Goujon</option>
+            <option value="sduk1844">1844 · SDUK</option>
+            <option value="stanford1913">1913 · Stanford</option>
+          </optgroup>
         </select>
+        <small><a id="chartSource" target="_blank" rel="noopener">Quelle ↗</a></small>
         <label for="oldAlpha">Deckkraft <output id="oldValue"></output></label>
         <input id="oldAlpha" type="range" min="0" max="100" value="60">
         <label for="atlasHeight">Geländeüberhöhung <output id="atlasGain"></output></label>
@@ -174,7 +197,9 @@ export function createAtlas(){
     alpha.disabled=!old.checked
     blend=old.checked?Number(alpha.value)/100:0
     get('oldValue').textContent=Math.round(blend*100)+'%'
-    get('credit').textContent=blend?(get('chartChoice').value==='sharpe1847'?'Lowry & Sharpe 1847':'Roberts 1784'):'Relief'
+    const chart=charts[get('chartChoice').value]
+    get('credit').textContent=blend?chart.credit:'Relief'
+    get('chartSource').href=commons+chart.file
     alpha.style.setProperty('--pct',alpha.value+'%')
     draw()
   }
@@ -183,10 +208,10 @@ export function createAtlas(){
   chartChoice.onchange=async()=>{
     chartChoice.disabled=true
     try{
-      await paint.setChart(chartChoice.value)
+      await paint.setChart(chartChoice.value,charts[chartChoice.value].bounds)
       selectedChart=chartChoice.value
-      get('chartCredit').textContent=selectedChart==='sharpe1847'?'Lowry & Sharpe':'Henry Roberts'
-      el.querySelector('.sheetControl img').src='./'+(selectedChart==='sharpe1847'?selectedChart:'roberts1784')+'.webp'
+      get('chartCredit').textContent=charts[selectedChart].author
+      el.querySelector('.sheetControl img').src='./'+(selectedChart==='roberts-detail'?'roberts1784':selectedChart)+'.webp'
       old.checked=true
       if(+alpha.value===0)alpha.value=75
       get('sheetError').hidden=true
