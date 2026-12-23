@@ -314,7 +314,7 @@ private struct JourneyFinder: View {
                     HStack(spacing:8) {
                         Button {if picked {model.picked.remove(trip.id)} else {model.picked.insert(trip.id)}} label: {
                             Image(systemName:picked ? "checkmark.square.fill":"square").font(.system(size:28))
-                        }.buttonStyle(.tv(.row,on:picked)).accessibilityLabel(tr("Select","Auswählen")+" "+tr(trip.title))
+                        }.buttonStyle(.tv(.row,on:picked)).accessibilityLabel(tr("Select","Auswählen")+" "+trip.people+", "+tr(trip.title))
                         Button {model.play([trip])} label: {
                             HStack {
                                 VStack(alignment:.leading,spacing:3) {
