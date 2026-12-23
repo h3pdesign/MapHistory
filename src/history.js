@@ -77,7 +77,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   const scrub=q('eventScrub'),play=q('eraPlay'),results=q('historyResults'),count=q('historyCount')
   for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
   const lanes=q('eraLanes'),overview=q('eraOverview')
-  let range=null,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null,topic=''
+  let range=null,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,listed=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null,topic=''
   function home(){
     camera(...areas[area.value].slice(2))
   }
@@ -125,23 +125,26 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   function closeCard(){
     card.hidden=true
-    selected=null
+    selected=listed=null
     dropTrail()
     paintLanes()
     draw()
+  }
+  function line(b,row){
+    const c=categories[row[3]],badge=make('span'),text=make('span',title(row))
+    b.className='historyRow'
+    b.style.setProperty('--tone',c[2])
+    badge.className='historyBadge'
+    badge.append(createElement(c[3]))
+    text.append(make('small',date(row)+' · '+place(row)))
+    b.append(badge,text)
   }
   function list(){
     results.replaceChildren()
     const slice=rows.slice(page*24,page*24+24)
     for(const row of slice){
-      const b=make('button'),c=categories[row[3]]
-      const badge=make('span'),text=make('span',title(row))
-      b.className='historyRow'
-      b.style.setProperty('--tone',c[2])
-      badge.className='historyBadge'
-      badge.append(createElement(c[3]))
-      text.append(make('small',date(row)+' · '+place(row)))
-      b.append(badge,text)
+      const b=make('button')
+      line(b,row)
       b.setAttribute('aria-current',String(row===selected))
       b.onclick=()=>{stop();choose(row)}
       results.append(b)
@@ -161,6 +164,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   async function choose(row,near=null,centre=true){
     if(!row)return
     selected=row
+    listed=null
     group=near||rows.filter(r=>r[5]===row[5]&&r[6]===row[6])
     page=Math.floor(row.index/24)
     list()
@@ -175,14 +179,17 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(centre)camera(row[5],row[6],journey?1.7:Math.max(4,areas[area.value][4]))
     draw()
     const c=categories[row[3]]
-    card.hidden=false
     card.style.setProperty('--tone',c[2])
+    showCard(group,row)
+  }
+  function showCard(group,row){
+    card.hidden=false
     q('hideEvent').setAttribute('aria-label',t('Close','Schließen'))
     card.onpointerdown=stop
     placeCard(card,group,row,item=>date(item)+' · '+title(item),item=>{
       stop()
       choose(item,group,false)
-    },note)
+    },note,line)
   }
   async function note(section,row){
     section.innerHTML='<small></small><h2></h2><p></p><button class="followRoute" hidden></button><a target="_blank" rel="noopener" hidden></a>'
@@ -314,7 +321,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     ranked=[...rows].sort(byRank)
     placeCount=new Set(rows.map(r=>r[5]+','+r[6])).size
     levels.clear()
-    if(selected&&rows[selected.index]!==selected)closeCard()
+    if(listed||selected&&rows[selected.index]!==selected)closeCard()
     page=selected?Math.floor(selected.index/24):0
     heading()
     list()
@@ -414,19 +421,25 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   new ResizeObserver(()=>{if(visible){paintLanes();paintOverview()}}).observe(dock)
   const pool=[],levels=new Map()
   let zoom=1
-  // Open a large group on the map first. Places that never separate go to the card.
+  // A group opens as a list. The map also moves closer where that separates a large one.
   function open(button){
     stop()
     tip.hidden=true
     const items=button.group,{point,angle}=spread(items)
-    const closer=Math.min(60,zoom*Math.max(1.8,Math.min(6,.34*Math.min(map.clientWidth,map.clientHeight)/(angle*button.scale))))
-    if(items.length>12&&!items.includes(selected)&&angle*button.scale*closer/zoom>60)return camera(...point,closer)
-    choose(items.includes(selected)?selected:items[0],[...items].sort((a,b)=>a.index-b.index),false)
+    const closer=Math.min(160,zoom*Math.max(1.8,Math.min(6,.34*Math.min(map.clientWidth,map.clientHeight)/(angle*button.scale))))
+    if(items.length===1)return choose(items[0],null,false)
+    const ordered=[...items].sort((a,b)=>a.index-b.index)
+    if(items.includes(selected))return choose(selected,ordered,false)
+    closeCard()
+    listed=ordered
+    card.style.removeProperty('--tone')
+    showCard(ordered)
+    if(items.length>12&&angle*button.scale*closer/zoom>60)camera(...point,closer)
   }
   function hint(button){
     const r=button.row,n=button.group.length
     tip.replaceChildren(make('small',date(r)+' · '+place(r)),make('strong',title(r)))
-    if(n>1)tip.append(make('small',t('and '+(n-1)+' more nearby','und '+(n-1)+' weitere in der Nähe')))
+    if(n>1)tip.append(make('small',t('and '+(n-1)+' more nearby · click for the list','und '+(n-1)+' weitere in der Nähe · Klick öffnet die Liste')))
     tip.style.setProperty('--tone',categories[r[3]][2])
     tip.hidden=false
     const {x,y}=button.spot,w=tip.offsetWidth,h=tip.offsetHeight
@@ -477,6 +490,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       }else{
         b.style.background=c[2]
         b.replaceChildren(...(r[4]||chosen?[createElement(c[3])]:[]))
+        if(chosen&&items.length>1)b.append(make('b',String(items.length)))
       }
     }
     for(;i<pool.length;i++)pool[i].hidden=true
@@ -539,7 +553,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   onLanguage(()=>{
     labels()
-    if(visible){list();heading();paintLanes();if(selected)choose(selected,group,false);else draw()}
+    if(visible){list();heading();paintLanes();if(selected)choose(selected,group,false);else{if(listed)showCard(listed);draw()}}
   })
   return {render,home,open(){visible=true;home();filter()},close(){stop();visible=false;version++;closeCard()}}
 }

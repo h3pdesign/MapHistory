@@ -1,0 +1,222 @@
+"""Build the relief of the globe: shaded terrain, coastlines, sea depth and land cover.
+
+Usage: python3 scripts/earth.py SOURCES [LEVEL ...]   (needs NumPy, SciPy, Pillow and OpenCV)
+
+SOURCES holds
+  t/ZOOM/X-Y.png  Terrain Tiles in Terrarium encoding, zoom 6 for the world, zoom 7
+                  for 37° W to 91° E and 1° S to 73° N, zoom 8 for 19° W to 64° E and 8° N to 73° N,
+                  zoom 9 for 10° W to 46° E and 28° N to 48° N, from
+                  https://elevation-tiles-prod.s3.amazonaws.com/terrarium/ZOOM/X/Y.png
+  g/              basemap_data_hires from PyPI, unpacked (GSHHG shorelines, LGPL)
+  rivers_lake_centerlines.json, rivers_europe.json
+                  Natural Earth 1:10m, from https://github.com/nvkelso/natural-earth-vector
+  lc/             NE2_HR_LC.zip from https://naturalearth.s3.amazonaws.com/10m_raster/, unpacked
+
+LEVEL is world, rivers, 0, 1, 2, 3 or 4. Without one, everything is built. Each tile stacks two grey
+pictures with a two pixel border: shaded relief above, distance to the shore below.
+"""
+import json, math, os, sys
+from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
+from pathlib import Path
+import cv2
+import numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+
+Image.MAX_IMAGE_PIXELS = None
+source, out = Path(sys.argv[1]), Path(__file__).parent.parent / 'public'
+SIZE, BORDER, REACH = 1080, 2, 8
+# Degrees per tile, elevation zoom and the area west, south, east, north.
+LEVELS = {0: (36, 6, (-180, -90, 180, 90)), 1: (18, 7, (-36, 0, 90, 72)), 2: (9, 8, (-18, 9, 63, 72)), 3: (4.5, 8, (-13.5, 13.5, 63, 63)),
+          4: (2.25, 9, (-9, 29.25, 45, 47.25))}
+
+
+@lru_cache(600)
+def terrarium(z, x, y):
+    n = 2 ** z
+    a = np.asarray(Image.open(source / f't/{z}/{x % n}-{min(n - 1, max(0, y))}.png').convert('RGB'), np.float32)
+    return a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
+
+
+def elevation(west, north, step, nx, ny, z):
+    """Heights at cell centres on a longitude and latitude grid."""
+    n = 256 * 2 ** z
+    lon = west + (np.arange(nx) + .5) * step
+    lat = np.radians(np.clip(north - (np.arange(ny) + .5) * step, -85, 85))
+    x = (lon + 180) / 360 * n - .5
+    y = (1 - np.arcsinh(np.tan(lat)) / math.pi) / 2 * n - .5
+    x0, x1 = int((x[0] - 4) // 256), int((x[-1] + 4) // 256)
+    y0, y1 = int((y[0] - 4) // 256), int((y[-1] + 4) // 256)
+    mosaic = np.block([[terrarium(z, i, j) for i in range(x0, x1 + 1)] for j in range(y0, y1 + 1)])
+    # Average source cells that are smaller than the target.
+    ratio = (abs(y[-1] - y[0]) / (ny - 1), (x[-1] - x[0]) / (nx - 1))
+    mosaic = nd.gaussian_filter(mosaic, [max(.35, .42 * r) if r > 1 else .35 for r in ratio])
+    grid = np.meshgrid(y - y0 * 256, x - x0 * 256, indexing='ij')
+    return nd.map_coordinates(mosaic, grid, order=3, mode='nearest')
+
+
+def shade(z, step, north):
+    """Main light from the north-west, softer light from west and north, as in src/relief.js."""
+    cell = step * 111195
+    lat = north - (np.arange(z.shape[0]) + .5) * step
+    dy, dx = np.gradient(z, cell)
+    dx /= np.maximum(.12, np.cos(np.radians(lat)))[:, None]
+    factor = 6 * (cell / 100) ** .3 * np.where(z < 0, .6, 1)
+    sx, sy = -dx * factor, -dy * factor
+    length = np.sqrt(sx * sx + sy * sy + 1)
+    light = sum(w * np.maximum(0, (sx * a + sy * b + .7071) / length) for w, a, b in ((.62, -.5, -.5), (.19, -.7071, 0), (.19, 0, -.7071))) / .7071
+    value = np.where(light < 1, .5 + .5 * np.power(light, .9), 1 + .42 * (light - 1))
+    rise = (z - nd.gaussian_filter(z, 7)) * factor / (cell * 16)
+    value *= 1 + .16 * np.clip(rise * 1.6, -1, 1)
+    # The elevation tiles end at 85° north and south.
+    return 1 + (value - 1) * np.clip((84.5 - abs(lat)) / 2, 0, 1)[:, None]
+
+
+def shorelines():
+    folder = source / 'g/mpl_toolkits/basemap_data'
+    raw = np.memmap(folder / 'gshhs_f.dat', '<f4', 'r').reshape(-1, 2)
+    rows = [line.split() for line in open(folder / 'gshhsmeta_f.dat')]
+    found = []
+    for kind, area, count, south, north, start, *_ in rows:
+        at = int(start) // 8
+        points = np.array(raw[at:at + int(count)])
+        found.append((int(kind), float(area), float(south), float(north), points, points[:, 0].min(), points[:, 0].max()))
+    return found
+
+
+shores = None
+
+
+def coast(west, north, step, nx, ny):
+    """Signed distance to the shore in cells, positive on land."""
+    k = 4
+    global shores
+    if shores is None: shores = shorelines()
+    east, south = west + nx * step, north - ny * step
+    least = (step * 111) ** 2 * .15
+    canvas = np.zeros((ny * k, nx * k), np.uint8)
+    for kinds, fill in (((1, 5), 1), ((2,), 0), ((3,), 1)):
+        for kind, area, low, high, points, first, last in shores:
+            if kind not in kinds or area < least or high < south or low > north: continue
+            # Lake Nasser did not exist before 1964.
+            if kind == 2 and area > 100 and 30 < points[0, 0] < 33.6 and 20 < low < 24.2: continue
+            for shift in (-360, 0, 360):
+                if last + shift < west or first + shift > east: continue
+                x = points[:, 0] + shift
+                p = np.stack([(x - west) / step * k, (north - points[:, 1]) / step * k], 1)
+                p = np.clip(p, -40, [nx * k + 40, ny * k + 40]).round()
+                p = p[np.r_[True, np.any(np.diff(p, axis=0), axis=1)]]
+                if kind == 5 and last - first > 300:
+                    foot = (90 + north) / step * k + 60
+                    p = np.r_[p, [[p[-1, 0], foot], [p[0, 0], foot]]]
+                if len(p) > 2: cv2.fillPoly(canvas, [p.astype(np.int32)], fill)
+    land = canvas > 0
+    limit = 2 * REACH
+    inside = cv2.distanceTransform(canvas, cv2.DIST_L2, 5)
+    outside = cv2.distanceTransform(1 - canvas, cv2.DIST_L2, 5)
+    distance = np.clip(np.where(land, inside - .5, .5 - outside) / k, -limit, limit)
+    if land.all(): distance[:] = limit
+    if not land.any(): distance[:] = -limit
+    return distance.reshape(ny, k, nx, k).mean((1, 3))
+
+
+def grey(values): return np.clip(np.round(values * 255), 0, 255).astype(np.uint8)
+def tone(values): return grey((values - .4) / 1.1)
+def edge(values): return grey(.5 + values / (2 * REACH))
+
+
+def tile(job):
+    level, col, row = job
+    size, z, (west, _, _, north) = LEVELS[level]
+    step = size / SIZE
+    margin = 16
+    n = SIZE + 2 * margin
+    left, top = west + col * size - margin * step, north - row * size + margin * step
+    distance = coast(left, top, step, n, n)
+    cut = slice(margin - BORDER, n - margin + BORDER)
+    # Open sea needs no finer tile.
+    if level and distance[cut, cut].max() < 0: return None
+    relief = shade(elevation(left, top, step, n, n, z), step, top)
+    stack = np.concatenate([tone(relief)[cut, cut], edge(distance)[cut, cut]])
+    Image.fromarray(stack).save(out / f'earth/{level}-{col}-{row}.webp', quality=74, method=6)
+    return f'{level}-{col}-{row}'
+
+
+def world():
+    nx, ny = 5400, 2700
+    step = 360 / nx
+    z = elevation(-180 - 32 * step, 90, step, nx + 64, ny, 6)
+    distance = np.concatenate([coast(-180 + i * 90, 90, step, nx // 4, ny) for i in range(4)], 1)
+    Image.fromarray(tone(shade(z, step, 90))[:, 32:-32]).save(out / 'earth/shade.webp', quality=80, method=6)
+    Image.fromarray(edge(distance)).save(out / 'earth/shore.webp', quality=88, method=6)
+    # Sea from shallow to deep. Land counts as shallow, so that no dark rim appears.
+    depth = np.where(distance > 0, 0, np.maximum(0, -z[:, 32:-32]))
+    depth = 1 - np.sqrt(np.minimum(depth, 7000) / 7000)
+    polar = np.clip((abs(90 - (np.arange(ny) + .5) * step) - 82) / 2.5, 0, 1)[:, None]
+    depth = np.where(distance > 0, 1, depth + (.35 - depth) * polar)
+    depth = nd.gaussian_filter(depth, 1, mode=('nearest', 'wrap'))
+    Image.fromarray(grey(depth)).resize((3600, 1800), Image.LANCZOS).save(out / 'earth/sea.webp', quality=80, method=6)
+    # Land cover continues beyond the coast, because the picture's own shore is coarser.
+    cover = Image.open(source / 'lc/NE2_HR_LC.tif').resize((4096, 2048), Image.BOX)
+    colour = np.asarray(cover, np.float32)
+    known = (colour.min(-1) < 250).astype(np.float32)
+    known = nd.minimum_filter(known, 3)
+    total, weight = colour * known[..., None], known
+    filled, have = total.copy(), weight.copy()
+    for sigma in (1.5, 4, 12):
+        soft = nd.gaussian_filter(weight, sigma, mode=('nearest', 'wrap'))
+        blur = np.stack([nd.gaussian_filter(total[..., i], sigma, mode=('nearest', 'wrap')) for i in range(3)], -1)
+        fill = (have == 0) & (soft > .002)
+        filled[fill] = blur[fill] / soft[fill][:, None]
+        have[fill] = 1
+    filled[have == 0] = colour[have == 0]
+    Image.fromarray(np.clip(filled, 0, 255).astype(np.uint8)).save(out / 'earth/cover.webp', quality=82, method=6)
+
+
+def simplify(points, tolerance=.004):
+    keep, stack = {0, len(points) - 1}, [(0, len(points) - 1)]
+    while stack:
+        a, b = stack.pop()
+        if b - a < 2: continue
+        p, line = points[a + 1:b] - points[a], points[b] - points[a]
+        along = np.clip(p @ line / max(line @ line, 1e-12), 0, 1)
+        away = np.hypot(*(p - along[:, None] * line).T)
+        if away.max() > tolerance:
+            middle = a + 1 + int(away.argmax())
+            keep.add(middle)
+            stack += [(a, middle), (middle, b)]
+    return points[sorted(keep)]
+
+
+def rivers():
+    found = []
+    for name in ('rivers_lake_centerlines', 'rivers_europe'):
+        for feature in json.load(open(source / f'{name}.json'))['features']:
+            shape, about = feature['geometry'], feature['properties']
+            if not shape or not shape['coordinates']: continue
+            lines = shape['coordinates'] if shape['type'] == 'MultiLineString' else [shape['coordinates']]
+            x, y = lines[0][0][:2]
+            # Lakes are drawn from the shorelines. Only the Nile runs through what is now Lake Nasser.
+            nile = 30 < x < 33.6 and 20 < y < 24.3
+            if 'Canal' in about['featurecla'] or 'Lake' in about['featurecla'] and not nile: continue
+            rank = about['scalerank'] if name != 'rivers_europe' else max(8, about['scalerank'])
+            found.append((rank, [simplify(np.array(line)[:, :2]).round(3).tolist() for line in lines]))
+    found.sort(key=lambda river: river[0])
+    (out / 'earth/rivers.json').write_text(json.dumps(found, separators=(',', ':')))
+    print(len(found), 'rivers', sum(len(line) for _, lines in found for line in lines), 'points')
+
+
+if __name__ == '__main__':
+    wanted = sys.argv[2:] or ['world', 'rivers', '0', '1', '2', '3', '4']
+    (out / 'earth').mkdir(exist_ok=True)
+    if 'world' in wanted: world()
+    if 'rivers' in wanted: rivers()
+    jobs = []
+    for level, (size, _, (west, south, east, north)) in LEVELS.items():
+        if str(level) in wanted:
+            jobs += [(level, c, r) for r in range(round((north - south) / size)) for c in range(round((east - west) / size))]
+    if jobs:
+        with ProcessPoolExecutor(4, initializer=cv2.setNumThreads, initargs=(1,)) as pool: list(pool.map(tile, jobs, chunksize=2))
+    index = {level: {'size': size, 'west': area[0], 'north': area[3], 'tiles': sorted(p.stem[2:] for p in (out / 'earth').glob(f'{level}-*.webp'))} for level, (size, _, area) in LEVELS.items()}
+    (out / 'earth/index.json').write_text(json.dumps(list(index.values()), separators=(',', ':')))

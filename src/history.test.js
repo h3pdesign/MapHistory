@@ -76,3 +76,11 @@ test('a group reports its topics and how far it reaches',()=>{
   assert.ok(Math.abs(angle-2*Math.PI/180)<1e-9)
   assert.ok(spread([row('b',23.7,38),row('p',23.7,38)]).angle<1e-6)
 })
+test('every relief tile listed for the globe exists',async()=>{
+  const folder=new URL('../public/earth/',import.meta.url),files=new Set(await readdir(folder))
+  const levels=JSON.parse(await readFile(new URL('index.json',folder)))
+  for(const [i,{size,tiles}] of levels.entries()){
+    assert.ok(tiles.length&&(!i||size===levels[i-1].size/2))
+    for(const id of tiles)assert.ok(files.has(i+'-'+id+'.webp'))
+  }
+})

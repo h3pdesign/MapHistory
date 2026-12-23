@@ -222,9 +222,14 @@
 #atlas .placeBody p{margin:0;font:inherit;font-size:14px;line-height:1.55}
 #atlas .placeBody :is(.entrySource,a){font:inherit;font-size:12px;line-height:1.45;font-weight:500;margin:0;color:var(--muted);text-underline-offset:3px}
 #atlas .placeBody a{justify-self:start}
-#atlas .placePicker:not([hidden]){display:flex;align-items:center;gap:6px;padding:0 27px 13px 0;margin:0 0 14px;border-bottom:1px solid #80968f55}
-#atlas .placePicker select{flex:1;min-width:0;width:0;text-overflow:ellipsis;font-size:12px}
-#atlas .placePicker button{padding:0 8px;font-size:12px;background:var(--accent);color:white;border-radius:8px}
-#atlas .placePicker button[aria-pressed=true]{background:var(--accent)}
-@media(max-width:650px){#atlas :is(.eventCard,#entry){padding:14px;max-width:calc(100% - 16px)}#atlas .placeBody :is(h2,h3){font-size:21px}}
+#atlas .placePicker:not([hidden]){flex:none;display:flex;align-items:center;gap:4px;min-height:34px;padding:0 30px 11px 0;margin:-4px 0 10px;box-sizing:content-box;border-bottom:1px solid var(--line);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+#atlas .placePicker button{padding:0 6px;font-size:12px}
+#atlas .placePicker .placeAll{gap:6px;margin-right:auto;padding:0 11px;background:var(--tint);color:var(--accent);font-weight:600}
+#atlas .placePicker svg{width:16px;height:16px}
+#atlas :is(.eventCard,#entry):not([hidden]){display:flex;flex-direction:column;overflow:hidden}
+#atlas .placeBody{overflow:auto;overscroll-behavior:contain;min-height:0;margin:0 -20px -19px;padding:0 20px 19px;scrollbar-width:thin}
+#atlas .placeList{display:grid;gap:2px;margin:0 -10px}
+#atlas .placeList button{width:100%;justify-content:start;text-align:left;padding:6px 10px;line-height:1.35}
+#atlas .placeList [aria-current]{background:var(--tint);color:var(--accent)}
+@media(max-width:650px){#atlas .placeBody{margin:0 -14px -14px;padding:0 14px 14px}#atlas :is(.eventCard,#entry){padding:14px;max-width:calc(100% - 16px)}#atlas .placeBody :is(h2,h3){font-size:21px}}
 #routeKey{position:absolute;bottom:42px;left:12px;padding:7px 11px;background:#0d2b35d9;color:#fff;white-space:pre;font-size:11px;font-weight:600;line-height:1.35;pointer-events:none;border-radius:8px}
