@@ -51,7 +51,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   panel.innerHTML=`
     <div class="atlasHeading"></div><select id="historyArea"></select>
     <input type="search" id="historySearch">
-    <select id="historyKind"></select>
+    <div class="topics" role="group"></div>
     <label><input id="majorEvents" type="checkbox"><span></span></label>
     <div class="linkTrips"><button id="historyRoutes"></button><button id="clearRoutes" hidden></button></div>
     <div id="historyCount" role="status"></div><div id="historyResults"></div>
@@ -70,11 +70,11 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   card.innerHTML='<button id="hideEvent"></button><div class="placePicker"></div><div class="placeBody"></div>'
   map.append(markers,card)
   const q=id=>el.querySelector('#'+id)
-  const area=q('historyArea'),kind=q('historyKind'),search=q('historySearch'),major=q('majorEvents')
+  const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents')
   const scrub=q('eventScrub'),play=q('eraPlay'),results=q('historyResults'),count=q('historyCount')
   for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
   const lanes=q('eraLanes'),overview=q('eraOverview')
-  let range=null,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null
+  let range=null,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null,topic=''
   function home(){
     camera(...areas[area.value].slice(2))
   }
@@ -93,18 +93,24 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     q('clearRoutes').hidden=!n
   }
   function labels(){
-    const a=area.value||'E',k=kind.value
+    const a=area.value||'E'
     area.replaceChildren(...Object.entries(areas).map(([v,n])=>new Option(t(...n),v)))
     area.value=a
-    kind.replaceChildren(new Option(t('All categories','Alle Kategorien'),''),...Object.entries(categories).map(([v,c])=>new Option(t(...c),v)))
-    kind.value=k
+    topics.setAttribute('aria-label',t('Topics','Themen'))
+    topics.replaceChildren(...[['',['All','Alle']],...Object.entries(categories)].map(([id,[en,de,tone,icon]])=>{
+      const button=make('button',t(en,de))
+      button.dataset.topic=id
+      button.setAttribute('aria-pressed',id===topic)
+      if(icon){button.style.setProperty('--tone',tone);button.prepend(createElement(icon))}
+      return button
+    }))
     panel.firstElementChild.textContent=t('Civilisation & region','Kulturraum & Region')
     search.placeholder=t('Event, person or place','Ereignis, Person oder Ort')
     panel.querySelector('label span').textContent=t('Highlights only','Nur Höhepunkte')
     panel.querySelector(':scope>small').textContent=t('Selected events · approximate locations. Drag on the lower strip to choose years.','Auswahl · ungefähre Orte. Ziehen Sie auf dem unteren Streifen, um Jahre zu wählen.')
     q('historyDB').textContent=t('Download SQLite','SQLite laden')
     routeLabel(routeCount)
-    for(const [id,label] of Object.entries({historyArea:panel.firstElementChild.textContent,historyKind:kind.options[0].text,historySearch:search.placeholder,eraPrev:t('Previous event','Vorheriges Ereignis'),eraNext:t('Next event','Nächstes Ereignis'),eventScrub:t('Timeline','Zeitleiste'),eraOverview:t('Visible years: arrow keys move, plus and minus zoom','Sichtbare Jahre: Pfeiltasten verschieben, Plus und Minus zoomen'),hideEvent:t('Close','Schließen'),clearRoutes:t('Remove routes','Routen entfernen')})){
+    for(const [id,label] of Object.entries({historyArea:panel.firstElementChild.textContent,historySearch:search.placeholder,eraPrev:t('Previous event','Vorheriges Ereignis'),eraNext:t('Next event','Nächstes Ereignis'),eventScrub:t('Timeline','Zeitleiste'),eraOverview:t('Visible years: arrow keys move, plus and minus zoom','Sichtbare Jahre: Pfeiltasten verschieben, Plus und Minus zoomen'),hideEvent:t('Close','Schließen'),clearRoutes:t('Remove routes','Routen entfernen')})){
       q(id).setAttribute('aria-label',label)
     }
     q('eraReset').textContent=t('All years','Alle Jahre')
@@ -333,7 +339,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     try{
       const all=await records()
       if(token!==version)return
-      scope=all.filter(r=>(area.value==='A'||r[2].includes(area.value))&&(!kind.value||kind.value===r[3])&&(!major.checked||r[4]===2)&&terms.every(w=>r.text.includes(w)))
+      scope=all.filter(r=>(area.value==='A'||r[2].includes(area.value))&&(!topic||topic===r[3])&&(!major.checked||r[4]===2)&&terms.every(w=>r.text.includes(w)))
       if(range&&(!scope.length||range[1]<extent()[0]||range[0]>extent()[1]))range=null
       slice()
       results.scrollTop=0
@@ -441,7 +447,14 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     for(;i<pool.length;i++)pool[i].hidden=true
   }
   area.onchange=()=>{range=null;home();filter()}
-  kind.onchange=major.onchange=search.oninput=filter
+  topics.onclick=e=>{
+    const button=e.target.closest('button')
+    if(!button)return
+    topic=button.dataset.topic===topic?'':button.dataset.topic
+    for(const b of topics.children)b.setAttribute('aria-pressed',b.dataset.topic===topic)
+    filter()
+  }
+  major.onchange=search.oninput=filter
   q('eraReset').onclick=()=>{stop();range=null;slice()}
   q('eraPrev').onclick=()=>{stop();choose(rows[(selected?.index??0)-1])}
   q('eraNext').onclick=()=>{stop();choose(rows[(selected?.index??-1)+1])}

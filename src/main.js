@@ -2,13 +2,15 @@ import {regions} from './regions.js'
 import {language,t,onLanguage,languageButton,translateTemplate,setLanguage} from './i18n.js'
 import './style.css'
 import { archaeology } from './sites.js'
-import {Landmark, ChevronRight, Database, createElement, Layers, Map, MapPin, MapPinned, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, Eye, EyeOff, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X, Trash2, Settings2, FileImage, Globe, Check, LocateFixed, FlaskConical, History} from 'lucide'
+import {Landmark, ChevronRight, Database, createElement, Layers, Map, MapPin, MapPinned, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, Eye, EyeOff, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X, Trash2, Settings2, FileImage, Globe, Check, LocateFixed, FlaskConical} from 'lucide'
 import { readDEM, dimensions } from './geo.js'
 import { viewer,readModel } from './viewer.js'
 import { save, demCredit } from './export.js'
-import { Microscope,BookOpenText } from 'lucide'
+import { BookOpenText } from 'lucide'
+import {markSection,sectionTabs,studyTabs} from './sections.js'
+import {links,sectionOf} from './links.js'
 
-const icons={History,FlaskConical,Landmark,ChevronRight,Globe,Layers, Map, MapPin, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X}
+const icons={FlaskConical,Landmark,ChevronRight,Globe,Layers, Map, MapPin, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X}
 const $=id=>document.getElementById(id)
 const dialog=document.querySelector('dialog')
 document.documentElement.lang=language
@@ -19,7 +21,6 @@ const mobile=matchMedia('(max-width:760px)')
 const panel=show=>document.querySelector('main').classList.toggle('collapsed',!show)
 panel(!mobile.matches)
 mobile.onchange=()=>panel(!mobile.matches)
-Object.assign(icons,{Microscope,BookOpenText})
 document.querySelectorAll('[data-icon]').forEach(i=>i.replaceWith(createElement(icons[i.dataset.icon])))
 $('closePanel').onclick=()=>panel(false)
 $('openPanel').onclick=()=>panel(true)
@@ -90,72 +91,127 @@ function editPin(p) {
   })
 }
 let atlas,battle,research,questions
-async function openBattles(id,relief){
-  try{
-    battle??=(await import('./napoleon.js')).createNapoleon(notice)
-    if(id)await battle.show(id,relief)
-    else battle.overview()
-  }catch(e){notice(e.message,7000)}
-}
-$('waterloo').onclick=()=>openBattles()
-const battleLink=location.hash.match(/^#(marengo|austerlitz|jena|eylau|wagram|salamanca|borodino|leipzig|waterloo)(-3d)?$/)
-if(battleLink)openBattles(battleLink[1],!!battleLink[2])
-if(location.hash==='#battles')openBattles()
-async function openAtlas(historyMode=false){
-  try{
-    atlas??=(await import('./atlas.js')).createAtlas()
-    await atlas.open(historyMode)
-  }catch(e){notice(e.message,7000)}
-}
-$('forster').onclick=()=>openAtlas()
-$('historyWorld').onclick=()=>openAtlas(true)
-async function openQuestions(){
-  try{
-    questions??=(await import('./questions.js')).createQuestions()
-    questions.start()
-  }catch(e){notice(e.message,7000)}
-}
-$('questionsView').onclick=openQuestions
-addEventListener('hashchange',()=>{if(location.hash==='#questions')openQuestions()})
-if(location.hash==='#questions')openQuestions()
-if(location.hash==='#history')openAtlas(true)
-if(['#forster','#forster-globe','#forster-map'].includes(location.hash))openAtlas()
-async function openResearch(){
-  try{
-    research??=(await import('./research.js')).createResearch()
+const native=window.webkit?.messageHandlers?.mapHistory
+const openers={
+  async battles(link){
+    if(!battle){
+      battle=(await import('./napoleon.js')).createNapoleon(notice,el=>adopt(el,'.battleTop'))
+      adopt(document.querySelector('#battles'),'.battleTop')
+    }
+    const [id,relief]=link.slice(1).split('-')
+    if(id&&id!=='battles')return battle.show(id,!!relief)
+    document.querySelector('#battle[open]')?.close()
+    battle.overview()
+  },
+  history:()=>openAtlas(true),
+  expeditions:()=>openAtlas(false),
+  async research(){
+    research??=adopt((await import('./research.js')).createResearch(),'header')
     await research.start()
-  }catch(e){notice(e.message,7000)}
+  },
+  async questions(){
+    questions??=adopt((await import('./questions.js')).createQuestions(),'header')
+    questions.start()
+  }
 }
-$('researchView').onclick=openResearch
-if(location.hash==='#research')openResearch()
+async function openAtlas(historyMode){
+  if(!atlas){
+    atlas=(await import('./atlas.js')).createAtlas()
+    adopt(document.querySelector('#atlas'),'.atlasBar')
+  }
+  await atlas.open(historyMode)
+}
+const views=()=>[...document.querySelectorAll('dialog.view')]
+const setLink=hash=>{if(!native&&location.hash!==hash)history.replaceState(null,'',hash)}
+let section
+function enter(id){
+  section=id
+  markSection(id)
+  if(id==='maps')startMaps()
+}
+// Adds the shared tabs to a view and returns to the maps when it closes on its own.
+function adopt(el,bar){
+  el.classList.add('view')
+  el.addEventListener('close',()=>{
+    if(opening||views().some(v=>v.open))return
+    enter('maps')
+    setLink(links.maps)
+  })
+  el.addEventListener('modechange',()=>{
+    const id=el.classList.contains('historical')?'history':'expeditions'
+    if(!el.open||section===id)return
+    enter(id)
+    setLink(links[id])
+  })
+  if(native)return el
+  el.classList.add('tabbed')
+  // Opening a view would otherwise put the focus ring on its first tab.
+  el.tabIndex=-1
+  const open=el.showModal
+  el.showModal=()=>{
+    if(el.open)return
+    open.call(el)
+    el.focus()
+  }
+  el.querySelector(bar).prepend(document.querySelector('header .brand').cloneNode(true),sectionTabs(go))
+  if(el.id==='atlas'){
+    const title=el.querySelector('#atlasTitle')
+    title.className='panelTitle'
+    el.querySelector('.atlasPanel').prepend(title)
+  }
+  if(el.id==='research')el.querySelector('.controls').prepend(studyTabs(go))
+  if(el.id==='questions')el.querySelector('header').after(studyTabs(go))
+  return el
+}
+let request=0,opening=0
+const dialogs={history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],maps:[]}
+async function go(id,link=links[id]){
+  const turn=++request,previous=section
+  enter(id)
+  setLink(link)
+  opening++
+  try{ await openers[id]?.(link) }
+  catch(e){
+    notice(e.message,7000)
+    if(turn===request&&previous&&views().some(v=>v.open)){enter(previous);setLink(links[previous])}
+    return
+  }finally{ opening-- }
+  if(turn!==request)return
+  for(const v of views())if(v.open&&!dialogs[id].includes(v.id))v.close()
+}
+addEventListener('hashchange',()=>{
+  const id=sectionOf(location.hash)
+  if(id)go(id,location.hash)
+})
+if(!native){
+  document.body.classList.add('sectioned')
+  document.querySelector('header .brand').after(sectionTabs(go))
+}
+let mapsReady=false,mapsStarted=false
+function startMaps(){
+  if(!mapsReady||mapsStarted)return
+  mapsStarted=true
+  run(()=>preset(regions[0]))
+}
+// The website opens on the world history. The Mac app keeps the regional maps behind its toolbar.
+const first=sectionOf(location.hash)||(native?'maps':'history')
+go(first,location.hash||links[first])
 let view
 try { view=viewer(editPin,cluster=>sites.browse(cluster)) }
 catch(e) { notice('Enable WebGL 2 and hardware acceleration to view terrain.',0); throw e }
 const sites=archaeology(view,modal,choice,notice,panel)
 const {settings}=view
-const native=window.webkit?.messageHandlers?.mapHistory
 if(native){
   document.body.classList.add('native')
   window.mapAction=id=>{
+    const target={historyWorld:'history',forster:'expeditions',waterloo:'battles',researchView:'research',questionsView:'questions'}[id]
     document.querySelector('.scanDialog[open]')?.close()
-    if(questions?.open){
-      questions.close()
-      if(id==='questionsView')return
-    }
-    if(research?.open){
-      research.close()
-      if(id==='researchView')return
-    }
-    if(battle?.open){
-      battle.close()
-      if(id==='waterloo')return
-    }
-    if(atlas?.visible){
-      if(id==='forster'||id==='historyWorld'){openAtlas(id==='historyWorld');return}
-      atlas.close()
-    }
+    const again=target&&dialogs[target][0]!=='atlas'&&views().some(v=>v.open&&dialogs[target].includes(v.id))
+    if(!['history','expeditions'].includes(target)||!atlas?.visible)for(const v of views())if(v.open)v.close()
     if(dialog.open)dialog.close()
-    if(id==='layers')panel(document.querySelector('main').classList.contains('collapsed'))
+    if(again)return
+    if(target)go(target)
+    else if(id==='layers')panel(document.querySelector('main').classList.contains('collapsed'))
     else $(id)?.click()
   }
 }
@@ -330,10 +386,7 @@ function changeRegion(action) {
 $('region').onclick=()=>{
   modal('Region')
   regions.forEach(r=>choice(r.id===d?.id?Check:Mountain,r.name,t(r.id==='rugen'?'Germany':'Denmark')+' · '+r.maps.map(m=>t(m.year)).join(', '),()=>r.id===d?.id?view.reset():changeRegion(()=>preset(r))))
-  choice(Globe,'Discovering the World','Globe and world map · Expeditions',openAtlas)
-  choice(Landmark,'Napoleonic Battles','1800–1815 · Nine animated battle maps',()=>openBattles())
-  choice(Microscope,'Research view','Dated sites, time slices and figures for publication',openResearch)
-  choice(BookOpenText,'Research questions','Social hierarchy in the Neolithic · Tests and results',openQuestions)
+  if(native)choice(BookOpenText,'Research questions','Social hierarchy in the Neolithic · Tests and results',()=>go('questions'))
   choice(Plus,'Import region','Open a local elevation GeoTIFF',()=>file('dem'))
 }
 async function inspect(){
@@ -473,4 +526,5 @@ window.onkeydown=e=>{
   if(atlas?.visible)return
   if(!dialog.open && e.key==='Escape') view.tool(settings.flat?'pan':'orbit')
 }
-run(()=>preset(regions[0]))
+mapsReady=true
+if(native||section==='maps')startMaps()

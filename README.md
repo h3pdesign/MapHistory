@@ -1,8 +1,12 @@
 # MapHistory
 
-[Open MapHistory](https://h3pdesign.github.io/MapHistory/) to explore Aarhus, Bryrup and Rügen in 3D. Choose a region from the toolbar, select a historic sheet in Layers, and fade in the modern map.
+[Open MapHistory](https://h3pdesign.github.io/MapHistory/#maps) to explore Aarhus, Bryrup and Rügen in 3D. Open **Maps**, choose a region from the toolbar, select a historic sheet in Layers, and fade in the modern map.
 
 [Join the public TestFlight beta](https://testflight.apple.com/join/uv3X4rk4) for Mac (macOS 26 or later) and Apple TV (tvOS 18 or later). For Apple TV, open the link on an iPhone or iPad signed in to the same App Store account, then install MapHistory from TestFlight on the Apple TV.
+
+## Sections
+
+Five tabs lead to everything on the website: **History** (History of the World), **Expeditions** (Discovering the World), **Battles** (the Napoleonic battles), **Maps** (regional terrain, import and export) and **Research** (site map and questions). The website opens on History. Add `#history`, `#forster`, `#battles`, `#maps`, `#research` or `#questions` to the address for a direct link. The Mac app uses its own toolbar.
 
 ## Run locally
 
@@ -96,7 +100,7 @@ Sources include Andrea Wulf, *Der Reisende* (2026), chapters 1–22, the [Captai
 
 ## Napoleonic Battles
 
-[Open the nine battles](https://h3pdesign.github.io/MapHistory/#battles) or choose **Napoleon** in the top bar or **Napoleonic Battles** in the region picker. The overview leads to Marengo (1800), Austerlitz (1805), Jena (1806), Eylau (1807), Wagram (1809), Salamanca (1812), Borodino (1812), Leipzig (1813) and Waterloo (1815). The list in the top bar switches between them. Each battle has its own link, such as [#austerlitz](https://h3pdesign.github.io/MapHistory/#austerlitz), and opens in 3D with [#austerlitz-3d](https://h3pdesign.github.io/MapHistory/#austerlitz-3d). The Apple TV app has Waterloo only.
+[Open the nine battles](https://h3pdesign.github.io/MapHistory/#battles) or choose the **Battles** tab. The overview leads to Marengo (1800), Austerlitz (1805), Jena (1806), Eylau (1807), Wagram (1809), Salamanca (1812), Borodino (1812), Leipzig (1813) and Waterloo (1815). The list in the top bar switches between them. Each battle has its own link, such as [#austerlitz](https://h3pdesign.github.io/MapHistory/#austerlitz), and opens in 3D with [#austerlitz-3d](https://h3pdesign.github.io/MapHistory/#austerlitz-3d). The Apple TV app has Waterloo only.
 
 The eight plans added to Waterloo come from A. K. Johnston, *Atlas to Alison’s History of Europe* (Edinburgh 1852), in the [David Rumsey Map Collection](https://www.davidrumsey.com/). The maps are in the public domain. The scans are © Cartography Associates, so check the collection’s terms before reusing the files in `public/battles`. Each plate was straightened on its printed border and fitted to WGS 84 with villages and bridges:
 

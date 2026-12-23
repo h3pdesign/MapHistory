@@ -2,10 +2,11 @@ import {createElement,ArrowLeft} from 'lucide'
 import {t,language,onLanguage,languageButton} from './i18n.js'
 import {battles,loadBattle} from './battles/index.js'
 import {createBattle} from './waterloo.js'
+import {sectionOf} from './links.js'
 import './napoleon.css'
 
 // One overview for all battles. Only the battle on screen keeps its plan and terrain in memory.
-export function createNapoleon(notice){
+export function createNapoleon(notice,adopt){
   const el=document.createElement('dialog')
   el.id='battles'
   el.innerHTML=`<div class="battleTop"><button data-back>${createElement(ArrowLeft).outerHTML}</button><h1></h1><span>1800–1815</span><div class="spacer"></div></div><div class="page"><p></p><div class="cards"></div></div>`
@@ -39,6 +40,7 @@ export function createNapoleon(notice){
         current?.view.destroy()
         const view=createBattle(data,battles,show)
         view.addEventListener('close',()=>{if(el.open)setHash('#battles')})
+        adopt(view)
         current={id,view}
       }
       const {view}=current
@@ -62,7 +64,7 @@ export function createNapoleon(notice){
   back.onclick=close
   el.onclose=()=>{
     if(current?.view.open)current.view.close()
-    setHash('')
+    if(sectionOf(location.hash)==='battles')setHash('')
   }
   return {overview,show,close,get open(){return el.open}}
 }

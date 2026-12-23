@@ -1,0 +1,79 @@
+/* One header and one set of tabs for all views. The Mac app has its own toolbar and skips this. */
+:root{--tabs:0px}
+.sections{display:flex;align-items:stretch;align-self:stretch;gap:2px;flex:none}
+.sections:not(#_#_) button{position:relative;width:auto;height:auto;min-height:0;min-width:0;padding:0 11px;gap:7px;border:0;border-radius:0;background:none;color:var(--muted);font-size:13px;font-weight:550;white-space:nowrap}
+.sections:not(#_#_) button:hover{background:none;color:#116654}
+.sections:not(#_#_) [aria-current]{color:#116654;font-weight:640}
+.sections [aria-current]:after{content:'';position:absolute;inset:auto 9px 0;height:3px;border-radius:3px 3px 0 0;background:#116654}
+.sections svg{width:17px;height:17px}
+.sections span,.battleTop .sections span{border:0;padding:0;font-size:inherit;color:inherit;display:inline}
+.sectioned .brand{flex:none}
+.tabbed :is(#leave,[data-id=back],[data-back]):not(#_),#atlas.tabbed #switchAtlas,.tabbed .atlasBar small{display:none}
+.tabbed :is(.atlasBar,.battleTop,header){padding:0 var(--pad)!important;gap:12px}
+.tabbed:focus{outline:0}
+.tabbed#battles .battleTop :is(h1,h1+span){display:none}
+#atlas.tabbed:not(.touring) #archiveOpen{display:none}
+#atlas.historical .atlasPanel>details.baseMap:not(#_){display:block}
+.panelTitle{font-size:18px;font-weight:660;letter-spacing:-.4px;line-height:1.2;margin:0 0 16px!important}
+#research.tabbed header h1,#questions.tabbed header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:761px){
+#research.tabbed[open]{grid-template-rows:var(--head) minmax(0,1fr) 138px}
+#questions.tabbed[open]{grid-template:var(--head) auto minmax(0,1fr)/268px minmax(0,1fr)}
+#questions.tabbed .studies{grid-area:2/1;border-right:1px solid var(--line)}
+#questions.tabbed>nav{grid-area:3/1}
+#questions.tabbed .page{grid-area:2/2/4/3}
+#atlas.tabbed[open]:not(.immersive){grid-template-rows:var(--head) minmax(0,1fr)}
+#atlas.tabbed[open].historical:not(.immersive){grid-template-rows:var(--head) minmax(0,1fr) 220px}
+#atlas.tabbed[open].touring:not(.immersive){grid-template-rows:var(--head) minmax(0,1fr) 208px}
+}
+@media(min-width:851px){#battle.tabbed[open]{grid-template-rows:var(--head) minmax(0,1fr) auto}}
+@media(max-width:760px){#questions.tabbed[open]{grid-template-rows:var(--head) auto auto minmax(0,1fr)}}
+.studies{display:flex;padding:12px 14px}
+.studies button{flex:1;height:32px!important;border:1px solid #c6cbcf!important;border-radius:8px 0 0 8px!important;font-size:12.5px;justify-content:center}
+.studies button+button{border-left:0!important;border-radius:0 8px 8px 0!important}
+#research .studies [aria-current],#questions .studies [aria-current]{background:var(--accent);color:#fff}
+
+/* Base map: always at the foot of the panel, open on demand. */
+.baseMap{position:sticky;bottom:-21px;margin:18px -20px -21px;padding:0 20px;background:#fff;border-top:1px solid var(--line);z-index:1}
+.baseMap>summary{display:flex;align-items:center;gap:9px;height:48px;list-style:none;color:var(--text);font-size:13px;font-weight:650}
+.baseMap>summary::-webkit-details-marker{display:none}
+.baseMap>summary small{margin-left:auto;font-weight:450;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.baseMap>summary svg{width:16px;height:16px;color:var(--muted);transition:transform .15s}
+.baseMap>summary svg:first-child{color:var(--accent)}
+.baseMap[open]>summary svg:last-child{transform:rotate(180deg)}
+.baseMap .sheetControl{margin:0;padding-bottom:20px}
+.atlasPanel>details:not(.baseMap){margin-top:18px}
+
+/* Topics double as the colour key for markers and timeline lanes. */
+.topics{display:flex;flex-wrap:wrap;gap:6px}
+#atlas .topics button{min-height:30px;padding:0 10px 0 8px;gap:6px;border:1px solid var(--edge);border-radius:15px;font-size:12px;font-weight:550}
+.topics svg{width:14px;height:14px;color:var(--tone);stroke-width:2.2}
+#atlas .topics [aria-pressed=true]{background:var(--tone,var(--accent));border-color:transparent;color:#fff}
+.topics [aria-pressed=true] svg{color:#fff}
+
+@media(max-width:1280px){.sectioned #beta{display:none}.sectioned #import span,.sectioned #export span{display:none}}
+@media(max-width:1120px){
+  .tabbed .brand,.sectioned .brand{font-size:0;gap:0;padding-right:12px}
+  .sections svg{display:none}
+}
+@media(max-width:900px){
+  :root:has(.sections){--tabs:calc(56px + env(safe-area-inset-bottom))}
+  .sectioned main{height:calc(100dvh - var(--head) - var(--tabs))}
+  .tabbed[open]:not(.immersive){padding-bottom:var(--tabs)!important}
+  .sections{position:fixed;inset:auto 0 0;height:var(--tabs);padding:0 4px env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);z-index:5;gap:0}
+  .sections:not(#_#_) button{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;padding:0;font-size:11px}
+  .sections svg{display:block;width:20px;height:20px}
+  .sections [aria-current]:after{inset:0 22% auto;border-radius:0 0 3px 3px}
+  .immersive .sections{display:none}
+  .tabbed .brand,.sectioned .brand{border:0;padding:0}
+  .tabbed .brand img{width:29px;height:29px}
+}
+#battle.tabbed .battleTop>:is(span,button){white-space:nowrap;flex:none}
+@media(max-width:1180px){#battle.tabbed .battleTop>span{display:none}}
+@media(max-width:560px){
+  #battle.tabbed :is(.brand,.spacer,.languageChoice){display:none}
+  #battle.tabbed .battleTop{padding:0 6px!important;gap:5px}
+  #battle.tabbed .battleTop h1{flex:1;min-width:0}
+  #battle.tabbed #battleChoice{width:100%;font-size:14px;padding-left:8px}
+  #battle.tabbed :is(#battleMode,#plateOnly){font-size:11px;padding:0 6px}
+}
