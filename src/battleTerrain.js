@@ -47,9 +47,10 @@ export async function battleTerrain(host,image,refresh,{grid,gain,plan,title}){
   scene.add(mesh,rim,shadow)
   mesh.material.uniforms.enhanceInk.value=!grid
   terrain.setImage(image,Math.min(16,renderer.capabilities.getMaxAnisotropy()))
-  function tint({paper,ink,colour}){
+  function tint({paper,ink,colour,dim=1}){
     const {tonePaper,toneInk,toneColour}=mesh.material.uniforms
     toneColour.value=paper?colour:-1
+    mesh.material.uniforms.dim.value=dim
     if(paper){
       // The pink 1852 paper is darker than the Waterloo sheet.
       tonePaper.value.fromArray(paper).multiplyScalar(grid?1.12:1)
