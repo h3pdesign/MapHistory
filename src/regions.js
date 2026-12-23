@@ -15,3 +15,5 @@ export const regions=[
   {id:'bryrup',name:'Bryrup',gain:10,maps:[{id:'bryrup',name:'Skanderborg County',year:'c. 1900'},{id:'bryrup58',name:'Viborg & Esbjerg · AMS',year:'1958'}]},
   {id:'rugen',name:'Rügen',gain:20,maps:[{id:'rugen29',name:'Special Charte · Hagenow',year:'1829'},{id:'rugen90',name:'Grosse Karte · Müller',year:'1890s–1900s'}]}
 ]
+// Regions of the research view, by the file name of their data.
+export const studyRegions={ALT:'Altmark',SJA:'Zealand',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Western German corridor'}

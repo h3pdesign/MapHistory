@@ -6,7 +6,7 @@
 
 ## Sections
 
-The start page lists every region, battle, map and study. Select the MapHistory logo to return to it. Five tabs lead to the sections: **History** (History of the World), **Expeditions** (Discovering the World), **Battles** (the Napoleonic battles), **Maps** (regional terrain, import and export) and **Research** (site map and questions). Add `#history`, `#forster`, `#battles`, `#maps`, `#research` or `#questions` to the address for a direct link. The Mac app uses its own toolbar.
+The start page searches the history of the world and lists every region, battle, map and study. The **Start** tab or the MapHistory logo returns to it. Five more tabs lead to the sections: **History** (History of the World), **Expeditions** (Discovering the World), **Battles** (the Napoleonic battles), **Maps** (regional terrain, import and export) and **Research** (site map and questions). Add `#history`, `#forster`, `#battles`, `#maps`, `#research` or `#questions` to the address for a direct link. The Mac app opens on the same start page and has a house button for it in its toolbar.
 
 ## Run locally
 
