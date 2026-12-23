@@ -1,62 +1,239 @@
-// Package only the TV viewer's offline layers, using the web atlas source data.
-import {mkdir,readFile,writeFile,copyFile} from 'node:fs/promises'
-import {regions} from '../src/regions.js'
-import {category,sitePeriod} from '../src/symbols.js'
+// Package the TV viewer's offline layers from the same sources as the web app.
+import {mkdir,readdir,readFile,writeFile,copyFile} from 'node:fs/promises'
+import {regions,studyRegions} from '../src/regions.js'
+import {category,colors,period,periods,shapes as pictograms,sitePeriod} from '../src/symbols.js'
 import {readDEM} from '../src/geo.js'
-import {start,phases,units,records,clashes,barrages} from '../src/waterlooData.js'
+import {battles,loadBattle} from '../src/battles/index.js'
+import {demCredit} from '../src/export.js'
+import {bases,coarse,fromCatalogue,fromRegister,groups} from '../src/researchData.js'
+import {chart,fill,pValue} from '../src/questionCharts.js'
 
 const out=process.argv[2]
 if(!out)throw Error('Missing TV resources directory')
 await mkdir(out,{recursive:true})
-const copy=file=>copyFile('public/'+file,out+'/'+file)
+const copy=(file,name=file)=>copyFile('public/'+file,out+'/'+name)
 const save=(name,data)=>writeFile(out+'/'+name+'.json',JSON.stringify(data))
-const de=JSON.parse(await readFile('src/de.json'))
+const load=async file=>JSON.parse(await readFile(file))
+const dem=async file=>{
+  const data=await readFile(file)
+  return readDEM(data.buffer.slice(data.byteOffset,data.byteOffset+data.length))
+}
+const de=await load('src/de.json')
 const pair=s=>[s,de[s]||s]
-const sites=JSON.parse(await readFile('public/sites.json'))
-const collection=[]
-await copy('earth-height.png')
-await copy('roberts1784.webp')
-for(const {id,name,maps,gain} of regions){
-  const file=await readFile('public/'+id+'.tif')
-  const {nx,ny,width,depth,values,min,max,bounds:[w,s,e,n]}=await readDEM(file.buffer.slice(file.byteOffset,file.byteOffset+file.length))
+
+// Heights are stored as 16-bit levels between the lowest and highest cell.
+const levels=(values,min,max)=>Uint16Array.from(values,x=>Number.isFinite(x)?Math.round(65535*(x-min)/(max-min)):0)
+// The same display smoothing as the web terrain, so contours stay even.
+function smooth({values,nx,ny}){
+  const radius=Math.max(1,Math.round(Math.max(nx,ny)/350))
+  let src=values
+  for(let pass=0;pass<4;pass++){
+    const next=new Float32Array(values.length)
+    for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){
+      let sum=0,count=0
+      for(let k=-radius;k<=radius;k++){
+        const i=pass%2?x:x+k,j=pass%2?y+k:y
+        if(i<0||i>=nx||j<0||j>=ny)continue
+        const z=src[j*nx+i]
+        if(Number.isFinite(z)){sum+=z;count++}
+      }
+      next[y*nx+x]=count?sum/count:NaN
+    }
+    src=next
+  }
+  return src
+}
+
+// World atlas
+for(const file of ['earth-height.png','roberts1784.webp','grenadiers.mp3'])await copy(file)
+for(const sheet of ['spruner500','janvier1762','europe1812','sduk1844','rand1912']){
+  await copy(sheet+'.webp')
+  await copy(sheet+'-detail.webp')
+}
+for(const file of await readdir('public/atlas-detail'))if(file.startsWith('earth'))await copy('atlas-detail/'+file,file)
+const {pages,regions:areas}=await load('public/expeditions/manifest.json')
+const index=(await Promise.all(Array.from({length:pages},(_,i)=>load('public/expeditions/index-'+i+'.json')))).flat()
+const english=await load('src/atlas.en.json')
+const life=(await load('public/forster.geojson')).features.filter(f=>f.properties.journey_id==='leben')
+await save('expeditions',{
+  areas:areas.map(a=>a.slice(0,2)),
+  rows:index.map(({id,areas,year,kind,count,terms})=>({id,areas,year,kind,count,terms})),
+  life:life.map(({geometry:{coordinates:[x,y]},properties:p})=>({x,y,date:p.date,source:p.source||'',name:pair(p.name),note:[english[p.id]?.description||p.description,p.description]}))
+})
+
+// Regional terrain and archaeology
+const sites=await load('public/sites.json')
+const collection=[],registers=[]
+const range=item=>item[2]==null&&item[3]==null?null:item.slice(2,4)
+for(const region of regions){
+  const {id,name,maps,gain}=region
+  const field=await dem('public/'+id+'.tif')
+  const {nx,ny,width,depth,min,max,bounds}=field,[w,s,e,n]=bounds
   const layers=maps.map(m=>({file:m.id+(m.partial||m.webp?'.webp':'.jpg'),title:pair(m.name),year:pair(m.year)}))
-  layers.push({file:id+'-modern.webp',title:pair('Modern map'),year:['','']})
   for(const layer of layers)await copy(layer.file)
-  await writeFile(out+'/'+id+'.gray',Uint8Array.from(values,x=>Number.isFinite(x)?Math.round(255*(x-min)/(max-min)):0))
-  collection.push({id,title:pair(name),aspect:width/depth,nx,ny,rise:gain*(max-min)/depth,layers})
+  await copy(id+'-modern.webp')
+  await writeFile(out+'/'+id+'.levels',levels(smooth(field),min,max))
+  collection.push({id,title:pair(name),nx,ny,width,depth,min,max,bounds,gain,layers})
   await save(id,sites.filter(r=>r.lon>=w&&r.lon<=e&&r.lat>=s&&r.lat<=n).map(r=>({
     x:(r.lon-w)/(e-w),y:(n-r.lat)/(n-s),name:r.name||r.items[0]?.[1]||r.ref||r.key,
-    source:r.source+' · '+(r.ref||r.key),period:pair(sitePeriod(r)),kind:pair(r.items.length?category(r.items[0]):'Other sites')
+    source:r.source+' · '+(r.ref||r.key),period:sitePeriod(r),
+    cultural:!['Administrativ, uvis anlæg','Ikke-kulturhistorisk'].includes(r.status),
+    items:r.items.map(item=>({category:category(item),type:item[1],period:period(item),years:range(item)}))
   })))
+  if(!['aarhus','bryrup'].includes(id))continue
+  registers.push([collection.at(-1),fromRegister(sites,region,field,demCredit)])
 }
 await save('regions',collection)
-// Sample the same five-landmark registration as the web battle. The
-// printed margins outside the survey fade to the reference plane.
-const tif=await readFile('public/waterloo.tif')
-const field=await readDEM(tif.buffer.slice(tif.byteOffset,tif.byteOffset+tif.length))
-const {nx,ny,values,min,max,bounds:[w,s,e,n]}=field
-const cols=320,rows=188
-const heights=new Uint8Array(cols*rows)
-for(let i=0;i<heights.length;i++){
-  const x=i%cols/(cols-1)*1200,y=Math.floor(i/cols)/(rows-1)*702
-  const lon=.000103592739*x+.000000601309162*y+4.35482766
-  const lat=-.000000912686819*x-.0000642089824*y+50.6941549
-  const u=(lon-w)/(e-w)*(nx-1),v=(n-lat)/(n-s)*(ny-1)
-  const weight=Math.max(0,Math.min(1,u/6,v/6,(nx-1-u)/6,(ny-1-v)/6))
-  const z=values[Math.round(v)*nx+Math.round(u)]
-  heights[i]=weight&&Number.isFinite(z)?Math.round(128+weight*(255*(z-min)/(max-min)-128)):128
+
+// Research view: six study regions and the two Danish registers
+const studies=[]
+const words=await load('src/research.de.json')
+const term=s=>[s,s.split(' · ').map(w=>words[w]||w).join(' · ')]
+for(const [id,name] of Object.entries(studyRegions)){
+  const field=await dem('public/research/'+id+'.tif'),{nx,ny,width,depth,min,max,bounds}=field
+  await writeFile(out+'/'+id+'.levels',levels(smooth(field),min,max))
+  studies.push([{id,title:term(name),nx,ny,width,depth,min,max,bounds,gain:6,layers:[]},fromCatalogue(await load('public/research/'+id+'.json'),field,name,demCredit)])
 }
-await writeFile(out+'/waterloo.gray',heights)
-await save('battleGrid',{nx:cols,ny:rows,rise:4*(max-min)/(.0000642089824*702*111132)})
-await copy('waterloo.jpg')
-await copy('grenadiers.mp3')
-await save('waterloo',{
-  start,phases:phases.map(([time,name,note])=>({time:pair(time),name:pair(name),note:pair(note)})),
-  troops:units.map(([army,type,name,path,square])=>{
-    const [code,leader,strength,loss,scope]=records[name]
-    return {army,type,name:pair(name),path,square:!!square,code,leader:pair(leader),strength,
-      scope:scope&&pair(scope),loss:Array.isArray(loss)?loss.reduce((a,b)=>a+b):loss}
-  }),
-  battles:clashes.map(c=>c.slice(0,4)),
-  fire:barrages.map(([from,to,unit,[x,y]])=>[from,to,units.indexOf(unit),x,y])
+for(const [region,{kind,sites:own,coastal,undated,sources}] of [...studies,...registers]){
+  // Quarries and single peaks should not use up the elevation tints.
+  const file=await readFile(out+'/'+region.id+'.levels')
+  const heights=Array.from({length:Math.floor(file.length/74)},(_,i)=>file.readUInt16LE(74*i))
+  const z=heights.map(h=>region.min+h/65535*(region.max-region.min)).filter(v=>!(coastal&&v<=.3)).sort((a,b)=>a-b)
+  const low=Math.round(z[Math.floor(.01*(z.length-1))]),high=Math.max(low+1,Math.round(z[Math.floor(.99*(z.length-1))]))
+  const cited=[...new Set(own.map(s=>s.source))]
+  await save('research-'+region.id,{region,register:kind==='register',coastal,low,high,undated:undated||0,cited,
+    sources:sources.map(s=>[s.title,s.rights,s.date].filter(Boolean).join(' · ')),
+    sites:own.map(({id,label,ref,named,u,v,x,y,finds,accuracy,source,dates})=>({id,label,ref:ref||'',named:named??true,u,v,lon:x,lat:y,
+      accuracy,vague:accuracy>=coarse,cited:cited.indexOf(source),
+      dates:dates.filter(d=>!d.restricted).map(d=>[d.lab,d.bp+' ± '+d.sigma+' BP',d.note]),
+      finds:finds.filter(f=>f.interval&&!f.restricted).map(f=>({group:groups.indexOf(f.group),basis:f.basis?bases.indexOf(f.basis):null,
+        evidence:f.basisText||null,type:f.type||'',name:term(f.name),from:f.interval[0],to:f.interval[1]}))}))
+  })
+}
+await save('start',{entries:(await load('public/history/manifest.json')).count})
+await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
+for(const id of ['header','history','expeditions','battles','maps','research'])await copy('start/'+id+'.webp','start-'+id+'.webp')
+await save('symbols',{
+  categories:Object.entries(colors).map(([id,color])=>({id,title:pair(id),color,shape:pictograms[id]})),
+  periods:Object.entries(periods).map(([id,[,,color]])=>({id,title:pair(id),color}))
+})
+
+// Napoleonic battles
+// Waterloo samples the same five-landmark registration as the web battle. The
+// printed margins outside the survey fade to the reference plane.
+async function waterlooGrid(){
+  const field=await dem('public/waterloo.tif')
+  const {nx,ny,min,max,bounds:[w,s,e,n]}=field,values=smooth(field)
+  const cols=320,rows=188
+  const heights=new Uint16Array(cols*rows)
+  for(let i=0;i<heights.length;i++){
+    const x=i%cols/(cols-1)*1200,y=Math.floor(i/cols)/(rows-1)*702
+    const lon=.000103592739*x+.000000601309162*y+4.35482766
+    const lat=-.000000912686819*x-.0000642089824*y+50.6941549
+    const u=(lon-w)/(e-w)*(nx-1),v=(n-lat)/(n-s)*(ny-1)
+    const weight=Math.max(0,Math.min(1,u/6,v/6,(nx-1-u)/6,(ny-1-v)/6))
+    const z=values[Math.round(v)*nx+Math.round(u)]
+    heights[i]=weight&&Number.isFinite(z)?Math.round(32768+weight*(65535*(z-min)/(max-min)-32768)):32768
+  }
+  return [{nx:cols,ny:rows,min,max,depth:.0000642089824*702*111132},heights]
+}
+// The other plans carry their heights as little-endian decimetres on their own grid.
+async function planGrid({file,nx,ny,width,depth}){
+  const data=await readFile(file.replace('./','public/')),values=new Float32Array(nx*ny)
+  let min=Infinity,max=-Infinity
+  for(let i=0;i<values.length;i++){
+    const z=values[i]=data.readInt16LE(2*i)/10
+    min=Math.min(min,z);max=Math.max(max,z)
+  }
+  return [{nx,ny,min,max,depth},levels(smooth({values,nx,ny}),min,max)]
+}
+await copy('waterloo.jpg','battle-waterloo.jpg')
+await save('battles',battles.map(({id,year,...b})=>({id,year,...b})))
+for(const {id} of battles){
+  const data=await loadBattle(id),{phases,units,records,clashes,sectors,joins,barrages,plan}=data
+  const say=text=>[text,data.de?.[text]||de[text]||text]
+  const image=id==='waterloo'?'battle-waterloo.jpg':id+'.webp'
+  if(data.grid)await copy('battles/'+image,image)
+  await copy('battles/'+id+'-thumb.webp',id+'-thumb.webp')
+  const [grid,heights]=await(data.grid?planGrid(data.grid):waterlooGrid())
+  await writeFile(out+'/battle-'+id+'.levels',heights)
+  // Sources arrive as short HTML. Translate each run of text, as the web app does, and drop the links.
+  const plain=html=>[...html.matchAll(/<p>(.*?)<\/p>/gs)].map(([,p])=>[0,1].map(i=>p.split(/<[^>]*>/).map(part=>{
+    const key=part.trim().replaceAll('&amp;','&')
+    return key?part.replace(part.trim(),()=>say(key)[i]):part
+  }).join('').replace(/ (Drag to orbit|Zum Drehen ziehen|Ziehen).*$/,'').trim()))
+  const sources=data.sources?plain(data.sources):[
+    say('Selected formations, schematic movements and compressed time. Positions are interpreted from the accounts below and the printed plan. They are not measured. Symbols do not show troop strength.'),
+    ...data.notes.map(say),
+    say('Accounts ·').map(s=>s+' '+data.links.map(l=>l[0]).join(' · ')),
+    say('Plan · A. K. Johnston,').map((s,i)=>s+' Atlas to Alison’s History of Europe'+say(', Edinburgh 1852. Scan © Cartography Associates, David Rumsey Map Collection.')[i]),
+    say('3D uses modern').map((s,i)=>s+' Copernicus GLO-30 '+say('elevations. Modern lakes, quarries and embankments are included. Landmarks used for the fit:')[i]+' '+plan.landmarks+say('. Average error:')[i]+' '+plan.rms+' m.'),
+    say('DEM '+demCredit)
+  ]
+  const names=units.map(u=>u[2])
+  await save('battle-'+id,{
+    start:data.start,campaign:!!data.campaign,music:!!data.music,gain:data.gain,height:plan.height,image,grid,sources,
+    armies:data.armies.map((name,i)=>({name:say(name),color:data.colours[i],command:say(data.commands[i])})),
+    phases:phases.map(([time,name,note])=>({time:say(time),name:say(name),note:say(note)})),
+    troops:units.map(([army,type,name,path,square,until])=>{
+      const [code,leader,strength,loss,scope]=records[name]
+      return {army,type,kind:say(type),name:say(name),path,until:until??13,code,leader:say(leader),strength,
+        square:square?[square[0]??7,square[1]??11]:null,scope:scope&&say(scope),
+        loss:Array.isArray(loss)?loss.reduce((a,b)=>a+b):typeof loss==='number'?loss:null,
+        lossText:typeof loss==='string'?say(loss):null,losses:Array.isArray(loss)?loss:null,
+        areas:Object.keys(sectors).filter(area=>sectors[area].includes(name)).map(say)}
+    }),
+    places:data.places.map(([x,y,name],i)=>({x,y,name:say(name),drop:data.labelOffsets?.[i]??0})),
+    clashes:clashes.map(([from,to,x,y,name])=>({from,to,x,y,name:say(name),
+      units:sectors[name].map(unit=>({unit:names.indexOf(unit),from:joins[unit]??0}))})),
+    fire:barrages.map(([from,to,unit,[x,y]])=>({from,to,unit:units.indexOf(unit),x,y})),
+    totals:(data.totals||[]).map(row=>row.map(say)),
+    notes:{strength:say(data.strengthNote||'Campaign strength · parent units overlap · — unavailable'),
+      loss:say(data.campaign?'Final losses · campaign totals except Prussia (18 June) · — unavailable':'Losses where a source gives them · — unavailable')}
+  })
+}
+
+// Research questions. The web figures are plain SVG, reduced here to shapes the TV can draw.
+function shapes(svg){
+  const list=[]
+  const decode=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')
+  const [,,,height]=svg.match(/viewBox="([\d.-]+) ([\d.-]+) ([\d.-]+) ([\d.-]+)"/).slice(1).map(Number)
+  const body=svg.slice(svg.indexOf('>')+1).replace(/<title>.*?<\/title>/g,'')
+  for(const [,tag,source,content] of body.matchAll(/<(rect|line|circle|path|text)\b([^>]*?)\/?>([^<]*)/g)){
+    const a=Object.fromEntries([...source.matchAll(/([\w-]+)="([^"]*)"/g)].map(m=>[m[1],m[2]]))
+    const v=k=>+(a[k]??0)
+    const style={fill:a.fill,stroke:a.stroke,width:a['stroke-width']&&+a['stroke-width'],opacity:a['fill-opacity']&&+a['fill-opacity'],
+      dash:a['stroke-dasharray']&&a['stroke-dasharray'].split(/[ ,]+/).map(Number)}
+    if(tag==='rect')list.push({kind:'rect',box:[v('x'),v('y'),v('width'),v('height'),v('rx')],...style})
+    if(tag==='circle')list.push({kind:'circle',box:[v('cx'),v('cy'),v('r')],...style})
+    if(tag==='line')list.push({kind:'path',points:[[v('x1'),v('y1')],[v('x2'),v('y2')]],...style,fill:'none'})
+    if(tag==='text')list.push({kind:'text',box:[v('x'),v('y')],text:decode(content),anchor:a['text-anchor'],bold:!!a['font-weight'],halo:a.stroke==='#fff',fill:a.fill})
+    if(tag==='path'){
+      const points=[]
+      for(const [,command,data] of a.d.matchAll(/([MLlZ])([^MLlZ]*)/g)){
+        if(command==='Z')continue
+        const [x,y]=data.trim().split(/[ ,]+/).map(Number),last=points.at(-1)
+        points.push(command==='l'?[last[0]+x,last[1]+y]:[x,y])
+      }
+      if(points.flat().some(p=>!Number.isFinite(p)))throw Error('Unsupported path in a research figure')
+      list.push({kind:'path',points,closed:/Z\s*$/.test(a.d),...style})
+    }
+  }
+  return {height,shapes:list}
+}
+const content=await load('forschungsfragen/fragen.json')
+const results=await load('forschungsfragen/ergebnisse/ergebnisse.json')
+const checks=Function('return '+(await readFile('src/questions.js','utf8')).match(/const checks=(\{.*?\})\s*\n/s)[1])()
+const method=[...(await readFile('src/questions.js','utf8')).matchAll(/methodText:'([^']*)'/g)].map(m=>m[1]).reverse()
+if(method.length!==2)throw Error('Method text of the research questions not found')
+const both=o=>['en','de'].map(lang=>fill(o[lang],results,lang))
+await save('questions',{
+  lead:both(content.leitfrage),intro:both(content.einleitung),method,summary:[content.fazit.en,content.fazit.de],
+  questions:content.fragen.map(q=>({id:q.id,result:q.id==='F6'?'paths':{gestuetzt:'supported',gegen:'against',offen:'open'}[q.ergebnis],
+    region:[...studies,...registers].some(([r])=>r.id===q.region)?q.region:null,reference:q.bezug,
+    title:both(q.titel),expected:both(q.erwartung),alternative:both(q.gegen),finding:both(q.befund),caption:both(q.abbildung),
+    meaning:both(q.bedeutung),limits:both(q.grenzen),
+    checks:Object.entries(results[q.id].varianten).map(([k,v])=>({name:[checks[k]||k,k],p:['en','de'].map(lang=>pValue(v.p,lang))})),p:['en','de'].map(lang=>pValue(results[q.id].p_gemeinsam,lang)),
+    charts:['en','de'].map(lang=>shapes(chart(q.id,results,lang)))})),
+  gaps:content.luecken.map(l=>[l.en,l.de]),sources:content.quellen.map(q=>q[0])
 })

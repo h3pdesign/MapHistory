@@ -1,93 +1,142 @@
 import XCTest
 
+/// Drives the app with the Siri Remote. -open jumps to an entry of the start page in debug builds.
+@MainActor
 final class RemoteTests: XCTestCase {
-    @MainActor
-    func testRemoteNavigation() {
-        let app = XCUIApplication()
-        app.launchArguments = ["-languageDE","NO"]
+    private let remote=XCUIRemote.shared
+
+    private func launch(_ entry:String="",_ more:[String]=[]) -> XCUIApplication {
+        continueAfterFailure=false
+        let app=XCUIApplication()
+        app.launchArguments=["-languageDE","NO","-battleTone","original","-open",entry]+more
         app.launch()
-        let remote = XCUIRemote.shared
-        XCTAssertTrue(app.buttons["History of the World"].waitForExistence(timeout:15))
-        remote.press(.select)
-        XCTAssertTrue(app.buttons["Egypt"].waitForExistence(timeout:15))
-        remote.press(.select)
-        let greek = app.buttons["Greek world"]
-        XCTAssertTrue(greek.waitForExistence(timeout:8))
-        if !greek.hasFocus { remote.press(.down) }
-        remote.press(.select)
-        XCTAssertTrue(app.staticTexts["Early farmers on Crete"].waitForExistence(timeout:8))
-        // Wait for the collection sheet to release remote focus.
-        XCTAssertTrue(greek.wait(for:\.hasFocus, toEqual:true, timeout:8))
-        remote.press(.playPause)
-        XCTAssertTrue(app.buttons["pause.fill"].waitForExistence(timeout:5))
-        XCTAssertTrue(app.staticTexts["Fire at Sesklo"].waitForExistence(timeout:10))
-        remote.press(.playPause)
+        return app
+    }
+    private func snapshot(_ name:String) {
+        let item=XCTAttachment(screenshot:XCUIScreen.main.screenshot())
+        item.name=name
+        item.lifetime = .keepAlways
+        add(item)
+    }
+    /// Walks the focus to an element. Long lists load their rows late, so it follows `direction` until the element exists.
+    private func focus(_ element:XCUIElement,_ direction:XCUIRemote.Button,in app:XCUIApplication,line:UInt=#line) {
+        let current=app.descendants(matching:.any).matching(NSPredicate(format:"hasFocus == true")).firstMatch
+        XCTAssertTrue(current.waitForExistence(timeout:30),"Nothing has the focus",line:line)
+        for _ in 0..<20 {
+            guard element.exists else {remote.press(direction);continue}
+            if element.hasFocus {return}
+            let from=current.frame,to=element.frame
+            if to.minY>=from.maxY-4 {remote.press(.down)}
+            else if to.maxY<=from.minY+4 {remote.press(.up)}
+            else {remote.press(to.midX>from.midX ? .right:.left)}
+            usleep(400_000)
+        }
+        XCTAssertTrue(element.exists && element.hasFocus,"No focus on \(element)",line:line)
     }
 
-    @MainActor
-    func testThemes() {
-        let app=XCUIApplication()
-        app.launchArguments=["-languageDE","NO"]
-        app.launch()
-        let remote=XCUIRemote.shared
-        func snapshot(_ name:String) {
-            let item=XCTAttachment(screenshot:XCUIScreen.main.screenshot())
-            item.name=name
-            item.lifetime = .keepAlways
-            add(item)
-        }
-        guard app.buttons["Waterloo"].waitForExistence(timeout:15) else {XCTFail(app.debugDescription);return}
-        snapshot("Collections")
-        remote.press(.down)
+    func testStartPage() {
+        let app=launch()
+        focus(app.buttons["history"],.down,in:app)
+        for section in ["expeditions","battles","maps","research"] {focus(app.buttons[section],.down,in:app)}
+        snapshot("Start page")
         remote.press(.select)
-        XCTAssertTrue(app.staticTexts["Morning preparations"].waitForExistence(timeout:8))
-        if !app.buttons["Phases"].hasFocus {remote.press(.up)}
-        XCTAssertTrue(app.buttons["Phases"].hasFocus)
+        XCTAssertTrue(app.staticTexts["Site map"].waitForExistence(timeout:30))
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["research"].waitForExistence(timeout:15))
+    }
+
+    func testHistory() {
+        let app=launch("history")
+        focus(app.buttons["Battles"],.down,in:app)
         remote.press(.select)
-        guard app.buttons.matching(NSPredicate(format:"label CONTAINS 'Deployment'")).firstMatch.waitForExistence(timeout:6) else {XCTFail(app.debugDescription);return}
-        remote.press(.down)
-        remote.press(.down)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS ' events · '")).firstMatch.waitForExistence(timeout:10))
+        remote.press(.playPause)
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout:10))
+        remote.press(.playPause)
+        snapshot("History")
+        focus(app.buttons["Full screen"],.up,in:app)
         remote.press(.select)
-        XCTAssertTrue(app.staticTexts["Deployment"].waitForExistence(timeout:6))
-        XCTAssertTrue(app.buttons["2D"].exists)
-        snapshot("Waterloo")
+        let map=app.descendants(matching:.any)["fullMap"].firstMatch
+        XCTAssertTrue(map.waitForExistence(timeout:10))
         remote.press(.right)
         remote.press(.select)
-        XCTAssertTrue(app.buttons["3D"].waitForExistence(timeout:4))
-        remote.press(.select)
-        XCTAssertTrue(app.buttons["2D"].waitForExistence(timeout:4))
+        snapshot("History full screen")
         remote.press(.menu)
-        XCTAssertTrue(app.buttons["Maps and terrain"].waitForExistence(timeout:8))
-        if app.buttons["History of the World"].hasFocus {remote.press(.down)}
-        if !app.buttons["Maps and terrain"].hasFocus {remote.press(.right)}
+        XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:10))
+    }
+
+    func testExpeditions() {
+        let app=launch("expeditions/0")
+        focus(app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Select Hanno'")).firstMatch,.down,in:app)
         remote.press(.select)
-        XCTAssertTrue(app.buttons["Sites"].waitForExistence(timeout:8))
-        sleep(2)
-        XCTAssertTrue(app.buttons["2D"].exists)
-        snapshot("Regional")
+        focus(app.buttons["Play · 1"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout:15))
+        snapshot("Expedition")
         remote.press(.menu)
-        XCTAssertTrue(app.buttons["Discovering the World"].waitForExistence(timeout:8))
-        if app.buttons["History of the World"].hasFocus {remote.press(.right)}
-        if !app.buttons["Discovering the World"].hasFocus {remote.press(.up)}
+        XCTAssertTrue(app.buttons["Shown"].waitForExistence(timeout:10))
+    }
+
+    func testBattles() {
+        let app=launch("battles/8")
+        focus(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Hougoumont'")).firstMatch,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Hougoumont'")).firstMatch.waitForExistence(timeout:10))
+        remote.press(.playPause)
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout:10))
+        snapshot("Waterloo")
+        remote.press(.playPause)
+        focus(app.buttons["Map"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Map colours'")).firstMatch.waitForExistence(timeout:10))
+    }
+
+    func testMaps() {
+        let app=launch("maps")
+        focus(app.buttons["Sites"],.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Categories"].waitForExistence(timeout:10))
+        snapshot("Maps")
+        focus(app.buttons["Tools"],.right,in:app)
+        remote.press(.select)
+        focus(app.buttons["Measure two points"],.down,in:app)
+        remote.press(.select)
+        remote.press(.select)
+        for _ in 0..<3 {remote.press(.right)}
+        sleep(1)
+        remote.press(.select)
+        snapshot("Measuring")
+        remote.press(.menu)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label ENDSWITH ' km' OR label ENDSWITH ' m'")).firstMatch.waitForExistence(timeout:10))
+    }
+
+    func testResearch() {
+        let app=launch("research")
+        XCTAssertTrue(app.staticTexts["Site map"].waitForExistence(timeout:30))
+        remote.press(.playPause)
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout:10))
+        remote.press(.playPause)
+        snapshot("Research")
+        focus(app.buttons["Research questions"],.down,in:app)
+        remote.press(.select)
+        let question=app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'F1 '")).firstMatch
+        focus(question,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Limits"].waitForExistence(timeout:10))
+        snapshot("Question")
+    }
+
+    /// Holds the sticks of a simulated controller. The map must move in full screen.
+    func testController() {
+        let app=launch("maps",["-padDemo","0.4,0,0.6,0,0.2"])
+        focus(app.buttons["Full screen"],.right,in:app)
+        let place=app.staticTexts.matching(NSPredicate(format:"label CONTAINS '° N' OR label CONTAINS '°N'")).firstMatch
+        let before=place.exists ? place.label:""
         remote.press(.select)
         sleep(2)
-        snapshot("Discovery")
-        remote.press(.select)
-        XCTAssertTrue(app.staticTexts["MAPHISTORY   /   DISCOVERING THE WORLD"].waitForExistence(timeout:8))
-        XCTAssertTrue(app.buttons["1784"].waitForExistence(timeout:5))
-        sleep(2)
-        snapshot("Globe")
-        remote.press(.down)
-        remote.press(.down)
-        if !app.buttons["1784"].hasFocus {remote.press(.right)}
-        XCTAssertTrue(app.buttons["1784"].hasFocus)
-        remote.press(.select)
-        XCTAssertTrue(app.buttons["1847"].waitForExistence(timeout:5))
-        sleep(2)
-        snapshot("Sharpe")
-        remote.press(.select)
-        XCTAssertTrue(app.buttons["Relief"].waitForExistence(timeout:5))
-        sleep(2)
-        snapshot("Modern")
+        snapshot("Controller")
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:10))
+        XCTAssertNotEqual(place.label,before)
     }
 }

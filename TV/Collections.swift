@@ -7,10 +7,15 @@ enum CollectionFiles {
     }
     static func read<T:Decodable>(_ name:String) -> T? {
         guard let data=try? Data(contentsOf:url(name+".json")) else {return nil}
-        return try? JSONDecoder().decode(T.self,from:data)
+        do {return try JSONDecoder().decode(T.self,from:data)}
+        catch {
+            assertionFailure("\(name).json: \(error)")
+            return nil
+        }
     }
-    static func image(_ file:String,limit:Int=4096) -> UIImage? {
-        guard let source=CGImageSourceCreateWithURL(url(file) as CFURL,nil),
+    static func image(_ file:String,limit:Int=4096) -> UIImage? {image(at:url(file),limit:limit)}
+    static func image(at url:URL,limit:Int) -> UIImage? {
+        guard let source=CGImageSourceCreateWithURL(url as CFURL,nil),
               let image=CGImageSourceCreateThumbnailAtIndex(source,0,[
                 kCGImageSourceCreateThumbnailFromImageAlways:true,
                 kCGImageSourceThumbnailMaxPixelSize:limit,
@@ -20,79 +25,193 @@ enum CollectionFiles {
     }
 }
 
+/// A place in the app that the start page or another view can open directly.
+enum Destination: Hashable {
+    case history(area:String,chart:String="",query:String=""),expeditions(String?),battles,battle(String),maps(String?),research(String?),questions
+
+    @MainActor @ViewBuilder var page:some View {
+        switch self {
+        case .history(let area,let chart,let query): AtlasTV(area:area,chart:chart,query:query)
+        case .expeditions(let type): AtlasTV(journeys:type)
+        case .battles: BattlesTV()
+        case .battle(let id): if let battle=BattleInfo.all.first(where:{ $0.id==id }) {BattleTV(battle)}
+        case .maps(let id): RegionalTV(start:id)
+        case .research(let id): if let id {ResearchTV(start:id)} else {ResearchTV()}
+        case .questions: QuestionsTV()
+        }
+    }
+}
+
+/// The sections of the start page, in the order and with the entries of the website (src/start.js).
+struct Section: Identifiable {
+    struct Entry:Identifiable {let title:[String];let route:Destination;var id:Destination {route}}
+    let id:String
+    var kicker:[String]?=nil
+    let title:[String]
+    var lead:[String]?=nil
+    let text:[String]
+    let route:Destination
+    let entries:[Entry]
+
+    @MainActor static let all:[Section]=[history,expeditions,battles,maps,research]
+
+    @MainActor private static var history:Section {
+        let sheets:[(String,[String])]=[("spruner500",["Map c. 500","Karte ca. 500"]),("janvier1762",["Map 1762","Karte 1762"]),("europe1812",["Map 1812","Karte 1812"]),
+                                        ("sduk1844",["Map 1844","Karte 1844"]),("rand1912",["Map 1912","Karte 1912"])]
+        let regions=AtlasModel.areas.map { Entry(title:$0.name,route:.history(area:$0.id)) }
+        let maps=sheets.map { Entry(title:$0.1,route:.history(area:"U",chart:$0.0)) }
+        return Section(id:"history",title:["History of the World","Weltgeschichte"],
+                       text:["Battles, politics, nature, inventions, people and culture on a globe with a timeline.","Schlachten, Politik, Natur, Erfindungen, Menschen und Kultur auf einem Globus mit Zeitleiste."],
+                       route:.history(area:"E"),entries:regions+maps)
+    }
+    @MainActor private static var expeditions:Section {
+        let journeys=[Entry(title:["Cook and Forster","Cook und Forster"],route:.expeditions(nil)),Entry(title:["All expeditions","Alle Expeditionen"],route:.expeditions(""))]
+        let types=AtlasModel.kinds.dropFirst().map { Entry(title:$0.name,route:.expeditions($0.id)) }
+        return Section(id:"expeditions",title:["Discovering the World","Discovering the World"],
+                       text:["Voyages by sea, river, land and ice. Follow a journey stop by stop or compare several.","Reisen über See, Flüsse, Land und Eis. Einer Reise von Station zu Station folgen oder mehrere vergleichen."],
+                       route:.expeditions(nil),entries:journeys+types)
+    }
+    private static var battles:Section {
+        Section(id:"battles",title:["Napoleonic Battles","Napoleonische Schlachten"],
+                text:["Printed plans and real terrain, animated phase by phase.","Gedruckte Pläne und echtes Gelände, Phase für Phase animiert."],
+                route:.battles,entries:BattleInfo.all.map { b in Entry(title:b.name.map { "\(b.year) "+$0 },route:.battle(b.id)) })
+    }
+    private static var maps:Section {
+        Section(id:"maps",title:["Regional maps in 3D","Regionale Karten in 3D"],
+                text:["Old map sheets on terrain, archaeological sites and measuring.","Alte Kartenblätter auf Gelände, archäologische Fundorte und Messen."],
+                route:.maps(nil),entries:Region.all.map { Entry(title:$0.title,route:.maps($0.id)) })
+    }
+    private static var research:Section {
+        let results=[Entry(title:["Questions and findings","Fragen und Befunde"],route:.questions),Entry(title:["Map of dated sites","Karte datierter Fundorte"],route:.research(nil))]
+        return Section(id:"research",kicker:["Research · PhD project","Forschung · Promotionsprojekt"],title:["Social Spaces and Structures","Soziale Räume und Strukturen"],
+                       lead:["How did social hierarchy become established in the Neolithic?","Wie etablierte sich soziale Hierarchie in der Jungsteinzeit?"],
+                       text:["The dissertation follows social differences between 4000 and 1701 BCE. Dated sites and test questions examine it with open data.","Die Dissertation verfolgt soziale Unterschiede zwischen 4000 und 1701 v. Chr. Datierte Fundorte und Prüffragen untersuchen sie mit offenen Daten."],
+                       route:.research(nil),entries:results+Study.all.filter { !$0.register }.map { Entry(title:$0.title,route:.research($0.id)) })
+    }
+}
+
 struct CollectionHome: View {
-    @AppStorage("languageDE") private var de=Locale.preferredLanguages.first?.hasPrefix("de")==true
+    /// Debug builds can open an entry directly, for example with -open battles/3.
+    private static var start:[Destination] {
+        #if DEBUG
+        let parts=(UserDefaults.standard.string(forKey:"open") ?? "").split(separator:"/")
+        if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
+            return [parts.count>1 ? Int(parts[1]).map { section.entries[$0].route } ?? section.route:section.route]
+        }
+        #endif
+        return []
+    }
+    @AppStorage("languageDE") private var de=Lang.preferred
     @State private var credits=false
-    private var titles:[String] {
-        de ? ["Weltgeschichte","Discovering the World","Waterloo","Karten und Gelände"] :
-             ["History of the World","Discovering the World","Waterloo","Maps and terrain"]
-    }
-    private var captions:[String] {
-        de ? ["Ägypten, Griechenland und Rom","90 Expeditionen · 566 Stationen","18. Juni 1815 · 18 Phasen","Aarhus, Bryrup und Rügen"] :
-             ["Egypt, Greece and Rome","90 expeditions · 566 stops","18 June 1815 · 18 phases","Aarhus, Bryrup and Rügen"]
-    }
+    @State private var path=CollectionHome.start
+    private var tr:Lang {Lang(de:de)}
     private static let sources=[
         "github.com/h3pdesign/MapHistory · README · Sources, licences and map alignment",
         "Copernicus GLO-30 · produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.",
+        "World atlas · Natural Earth II. Henry Roberts, 1784. Lowry & Sharpe, 1847. Karl von Spruner, c. 500. SDUK, 1844. Rand McNally, 1912, Library of Congress.",
+        "Jean Janvier, 1762 · Andriveau-Goujon, 1812 · scans © Cartography Associates, David Rumsey Map Collection.",
+        "Napoleonic battles · A. K. Johnston, Atlas to Alison’s History of Europe, Edinburgh 1852. Scans © Cartography Associates, David Rumsey Map Collection. Waterloo · J. W. Haweis, 1908.",
         "Aarhus Vandværk · O. Jørgensen, 1922 · AarhusWiki. Århus Bygrunde · A. Hecht, 1858 · Klimadatastyrelsen. Cropped and georeferenced · creativecommons.org/licenses/by/4.0/",
         "Århus 1873 · scan by Sten Porse · Wikimedia Commons. Cropped and georeferenced · creativecommons.org/licenses/by-sa/3.0/",
         "Aarhus nye Turistforening, 1915 · AarhusWiki. P. H. Resen, 1670 · Atlas Danicus. Frems Amtskort · Generalstabens Topografiske Afdeling. US Army Map Service · 1958, 1962.",
         "Rügen · Friedrich von Hagenow, 1829 · Gustav Müller, 1890s–1900s. © OpenStreetMap contributors · openstreetmap.org/copyright · ODbL. Wikidata · CC0. OpenFreeMap · © OpenMapTiles.",
+        "Study regions · Hotham, The Megalith Highway 2026 (© OpenStreetMap contributors, ODbL). p3k14c, Bird et al. 2022. XRONOS, Roe et al. 2025. © Historic England 2026, contains Ordnance Survey data © Crown copyright and database right 2026. Bilotti 2024, Riksantikvarieämbetet.",
         "Fund og Fortidsminder · SLKS · CC0. Coordinates are approximate. Site records do not grant access.",
-        "Natural Earth II · Lowry & Sharpe, 1847. Waterloo · J. W. Haweis, 1908. The British Grenadiers · US Army Strings."
+        "The British Grenadiers · US Army Strings."
     ]
-    private static let covers=[UIImage(contentsOfFile:Bundle.main.path(forResource:"earth-relief",ofType:"webp") ?? ""),
-                               UIImage(contentsOfFile:Bundle.main.path(forResource:"sharpe1847",ofType:"webp") ?? ""),
-                               CollectionFiles.image("waterloo.jpg",limit:1100),CollectionFiles.image("aarhus.jpg",limit:1100)]
     var body: some View {
-        NavigationStack {
-            VStack(alignment:.leading,spacing:44){
-                HStack {
-                    Text("MapHistory").font(.system(size:72,weight:.medium,design:.serif))
-                    Spacer()
-                    Text(de ? "SAMMLUNGEN":"COLLECTIONS").font(.headline).tracking(5).foregroundStyle(.mint)
-                }
-                Grid(horizontalSpacing:50,verticalSpacing:42){
-                    ForEach(0..<2,id:\.self){ row in
-                        GridRow {forEachCard(row)}
-                    }
-                }
-                HStack(spacing:32) {
-                    Button(de ? "English":"Deutsch"){de.toggle()}
-                    Button(de ? "Quellen":"Sources"){credits=true}
-                }
-                .sheet(isPresented:$credits){
-                    List {
-                        Section(de ? "Karten und Gelände":"Maps and terrain"){
-                            ForEach(Self.sources,id:\.self) { source in
-                                Text(source).font(.system(size:26)).padding(.vertical,8).focusable()
-                            }
-                        }
-                    }
-                }
-            }.frame(maxWidth:1620).navigationDestination(for:Int.self){ id in
-                switch id {
-                case 0: AtlasTV(discovery:false)
-                case 1: AtlasTV(discovery:true)
-                case 2: WaterlooTV()
-                default: RegionalTV()
-                }
+        NavigationStack(path:$path) {
+            ScrollView {
+                VStack(alignment:.leading,spacing:44) {
+                    StartHeader(tr:tr,credits:$credits) {path.append(.history(area:"A",query:$0))}
+                    ForEach(Section.all) { SectionRow(section:$0,tr:tr) }.padding(.horizontal,90)
+                }.padding(.bottom,56)
             }
+            .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+            .navigationDestination(for:Destination.self) { $0.page }
+        }
+        .sheet(isPresented:$credits) {
+            ScrollView {
+                VStack(alignment:.leading,spacing:8) {
+                    Text(tr("Sources","Quellen")).font(.system(size:44,weight:.bold)).padding(16)
+                    ForEach(Self.sources,id:\.self) { source in Reading {Text(source)} }
+                }.frame(maxWidth:1300)
+            }.foregroundStyle(Color.ink).padding(60)
         }
     }
-    private func forEachCard(_ row:Int) -> some View {
-        ForEach(row*2..<row*2+2,id:\.self){ i in
-            NavigationLink(value:i) {
-                ZStack(alignment:.bottomLeading){
-                    Image(uiImage:Self.covers[i] ?? UIImage()).resizable().scaledToFill()
-                        .frame(width:780,height:285).clipped()
-                    LinearGradient(colors:[.black.opacity(0.06),Color(red:0.01,green:0.09,blue:0.12).opacity(0.96)],startPoint:.top,endPoint:.bottom)
-                    VStack(alignment:.leading,spacing:8){
-                        Text(titles[i]).font(.system(size:48,weight:.medium,design:.serif))
-                        Text(captions[i]).font(.system(size:29)).foregroundStyle(.white.opacity(0.9))
-                    }.padding(35)
-                }.frame(width:780,height:285).foregroundStyle(.white)
-            }.buttonStyle(.card).accessibilityLabel(titles[i])
+}
+
+/// Header picture with the search of the history archive and key figures.
+private struct StartHeader: View {
+    let tr:Lang
+    @Binding var credits:Bool
+    let search:(String)->Void
+    private static let entries=(CollectionFiles.read("start") as [String:Int]?)?["entries"] ?? 0
+    @State private var query=""
+    @State private var picture:UIImage?
+    @AppStorage("languageDE") private var de=Lang.preferred
+    var body: some View {
+        VStack(alignment:.leading,spacing:20) {
+            HStack(spacing:16) {
+                Text("MapHistory").font(.system(size:32,weight:.bold))
+                Spacer()
+                Button(de ? "English":"Deutsch") {de.toggle()}.buttonStyle(.tv)
+                Button(tr("Sources","Quellen")) {credits=true}.buttonStyle(.tv)
+            }.focusSection()
+            Text(tr("The history of the world, on maps","Die Geschichte der Welt auf Karten")).font(.story(60)).padding(.top,24)
+            Text(tr("Follow events, expeditions and battles across globes, historical maps and real terrain.","Ereignisse, Expeditionen und Schlachten auf Globen, historischen Karten und echtem Gelände verfolgen.")).font(.copy).foregroundStyle(Color.quiet)
+            HStack(alignment:.center,spacing:56) {
+                SearchField(prompt:tr("Event, person or place","Ereignis, Person oder Ort"),text:$query)
+                    .onSubmit {
+                        let text=query.trimmingCharacters(in:.whitespaces)
+                        if !text.isEmpty {search(text)}
+                    }.frame(width:620)
+                figure(tr.number(Self.entries),tr("events and journeys","Ereignisse und Reisen"))
+                figure(tr.number(BattleInfo.all.count),tr("animated battles","animierte Schlachten"))
+                figure(tr.number(Region.all.reduce(0) { $0+$1.layers.count }),tr("regional map sheets","regionale Kartenblätter"))
+            }.focusSection()
+        }
+        .padding(.horizontal,90).padding(.top,50).padding(.bottom,40)
+        .background {
+            ZStack {
+                if let picture {Color.clear.overlay {Image(uiImage:picture).resizable().scaledToFill()}.clipped()}
+                LinearGradient(colors:[.white.opacity(0.94),.white.opacity(0.86),.white.opacity(0.35)],startPoint:.leading,endPoint:.trailing)
+            }
+        }
+        .task {picture=await Task.detached {CollectionFiles.image("start-header.webp",limit:1920)}.value}
+    }
+    private func figure(_ value:String,_ name:String)->some View {
+        VStack(alignment:.leading,spacing:2) {
+            Text(value).font(.system(size:36,weight:.bold)).monospacedDigit()
+            Text(name).font(.small)
+        }.accessibilityElement(children:.combine)
+    }
+}
+
+private struct SectionRow: View {
+    let section:Section
+    let tr:Lang
+    @State private var cover:UIImage?
+    var body: some View {
+        HStack(alignment:.top,spacing:48) {
+            NavigationLink(value:section.route) {
+                Color.tint.frame(width:480,height:270).overlay {if let cover {Image(uiImage:cover).resizable().scaledToFill().battleToned(section.id=="battles")}}.clipped()
+            }.buttonStyle(CoverButton()).accessibilityLabel(tr(section.title)).accessibilityIdentifier(section.id)
+            VStack(alignment:.leading,spacing:10) {
+                if let kicker=section.kicker {Text(tr(kicker)).font(.caption24).foregroundStyle(Color.accent)}
+                Text(tr(section.title)).font(.story(42))
+                if let lead=section.lead {Text(tr(lead)).font(.label)}
+                Text(tr(section.text)).font(.copy).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
+                Flow(spacing:14) {
+                    ForEach(section.entries) { entry in
+                        NavigationLink(tr(entry.title),value:entry.route).buttonStyle(.tv).accessibilityIdentifier(section.id+"-entry")
+                    }
+                }.padding(.top,10)
+            }.frame(maxWidth:.infinity,alignment:.leading)
+        }.focusSection()
+        .task {
+            let file="start-"+section.id+".webp"
+            cover=await Task.detached {CollectionFiles.image(file,limit:1100)}.value
         }
     }
 }
