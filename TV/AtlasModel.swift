@@ -60,6 +60,9 @@ final class AtlasModel {
             events=try Archive.events()
             expeditions=try Archive.expeditions()
         }catch {failed=true;return}
+        #if DEBUG
+        eventQuery=UserDefaults.standard.string(forKey:"find") ?? eventQuery
+        #endif
         filterEvents()
         filterExpeditions()
         if discovery {if journeys==nil {showCook()} else {show(found)}} else {home(jump:true)}
@@ -324,9 +327,14 @@ final class AtlasModel {
         }
         guard let best=groups(projection).min(by:{ near($0.point)<near($1.point) }),near(best.point)<60 else {return false}
         playing=false
+        // Selecting an open group again shows its next event, so events that share one place can all be reached.
+        if let selected,best.items.count>1,best.items.contains(where:{ $0.id==selected.id }) {
+            let all=best.items.sorted { ($0.year,$0.id)<($1.year,$1.id) },i=all.firstIndex { $0.id==selected.id } ?? 0
+            choose(all[(i+1)%all.count],near:all,centre:false)
+            return true
+        }
         // Open a large group on the map first. Places that never separate go to the card.
-        let chosen=selected.flatMap { s in best.items.first { $0.id==s.id } }
-        if best.items.count>12,chosen==nil {
+        if best.items.count>12 {
             let (point,angle)=best.spread,zoom=projection.view.zoom
             let closer=min(WorldView.zooms.upperBound,zoom*max(1.8,min(6,0.34*min(projection.size.width,projection.size.height)/max(1e-6,angle*projection.radius))))
             if angle*projection.radius*closer/zoom>90 {
@@ -334,7 +342,8 @@ final class AtlasModel {
                 return true
             }
         }
-        choose(chosen ?? best.items[0],near:best.items.sorted { $0.year<$1.year },centre:false)
+        let all=best.items.sorted { ($0.year,$0.id)<($1.year,$1.id) }
+        choose(all.count>1 ? all[0]:best.items[0],near:all,centre:false)
         return true
     }
 }
