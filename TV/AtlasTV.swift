@@ -490,7 +490,7 @@ private struct EventCard: View {
             Circle().fill(EventKind.named(other.category).color).frame(width:12,height:12)
             Text(tr(other.title)).lineLimit(1)
             Spacer(minLength:8)
-            Text(other.date(tr)).monospacedDigit().foregroundStyle(Color.quiet).lineLimit(1).fixedSize()
+            Text(other.date(tr)).monospacedDigit().opacity(0.7).lineLimit(1).fixedSize()
         }.font(.system(size:21)).frame(maxWidth:.infinity,alignment:.leading)
     }
 }
