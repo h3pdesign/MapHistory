@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
 import {geoDistance} from 'd3-geo'
-import {byRank,cluster,firstFrom,pickLabels,ticks,timeScale,zoomStep} from './historyIndex.js'
+import {byRank,cluster,firstFrom,mix,pickLabels,spread,ticks,timeScale,zoomStep} from './historyIndex.js'
 const read=async id=>JSON.parse(await readFile(new URL('../public/history/'+id+'.json',import.meta.url)))
 async function records(){
   const {pages}=await read('manifest')
@@ -67,4 +67,12 @@ test('the time scale covers the range and reads back years',()=>{
   const labels=pickLabels([[1800],[1801],[1810]],timeScale(1789,1815,900),900)
   assert.deepEqual(labels.map(l=>l.row[0]),[1800,1810])
   assert.equal(firstFrom([[-5],[1],[1],[7]],1),1)
+})
+test('a group reports its topics and how far it reaches',()=>{
+  const row=(kind,x,y)=>[0,0,'',kind,1,x,y]
+  assert.deepEqual(mix([row('p',0,0),row('b',0,0),row('b',0,0),row('b',0,0)]),[['b',0,.75],['p',.75,1]])
+  const {point,angle}=spread([row('b',178,0),row('b',-178,0)])
+  assert.ok(Math.abs(Math.abs(point[0])-180)<1e-9&&Math.abs(point[1])<1e-9)
+  assert.ok(Math.abs(angle-2*Math.PI/180)<1e-9)
+  assert.ok(spread([row('b',23.7,38),row('p',23.7,38)]).angle<1e-6)
 })

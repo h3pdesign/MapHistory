@@ -31,6 +31,9 @@
 .sheetControl label{cursor:pointer;font-size:13px;font-weight:620;gap:11px}
 .sheetControl img{width:62px;height:44px;border-radius:7px;object-fit:cover;border:1px solid #74522a30}
 .sheetControl small{display:block;color:var(--muted);font-size:11px;font-weight:450;margin-top:3px}
+.sheetControl .tonePicker{display:flex;align-items:center;margin:0 0 14px;font-size:12px;white-space:nowrap}
+.sheetControl .tonePicker select{flex:1;min-width:0}
+#atlas:not(.historical) .tonePicker{display:none}
 .sheetControl label[for]{font-size:12px;font-weight:500;margin-top:10px}
 .sheetControl input[type=range]{margin-top:8px}
 .sheetControl input:disabled{opacity:.5}

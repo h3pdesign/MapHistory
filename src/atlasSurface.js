@@ -31,7 +31,7 @@ export async function createSurface(host){
   const scene=new T.Scene()
   const camera=new T.OrthographicCamera(-1,1,1,-1,.1,6)
   camera.position.z=3
-  const uniforms={meridian:{value:150},bounds:{value:new T.Vector4()},heights:{value:heights},gain:{value:0},scale:{value:1},relief:{value:relief},chart:{value:chart},blend:{value:0},offset:{value:0},roundEarth:{value:false}}
+  const uniforms={meridian:{value:150},bounds:{value:new T.Vector4()},heights:{value:heights},gain:{value:0},scale:{value:1},relief:{value:relief},chart:{value:chart},blend:{value:0},offset:{value:0},toned:{value:false},shade:{value:1},tones:{value:[0,1,2,3].map(()=>new T.Vector3())},roundEarth:{value:false}}
   // Two by two tiles per visible layer, with a shared two-request limit.
   // Keep the overview bound until a detail tile is actually ready.
   const slots=[],pending=new Set(),failed=new Set()
@@ -130,10 +130,11 @@ export async function createSurface(host){
     fragmentShader:`
       ${shader}
       uniform sampler2D relief,chart,heights;
-      uniform float gain;
+      uniform float gain,scale,shade;
       uniform float blend,offset,meridian;
       uniform vec4 bounds;
-      uniform bool roundEarth;
+      uniform bool roundEarth,toned;
+      uniform vec3 tones[4];
       varying vec2 coord;
       varying vec3 normalView;
       void main(){
@@ -147,7 +148,18 @@ export async function createSurface(host){
         // The relief's land is close to white. Deepen it where no chart covers it.
         vec3 land=mix(pow(base,vec3(1.65))*vec3(.88,.87,.84),base,cover);
         vec3 shallow=mix(vec3(.22,.55,.57),vec3(.26,.64,.65),cover);
-        base=mix(land,mix(vec3(.045,.20,.25),shallow,depth),ocean);
+        vec3 deep=vec3(.045,.20,.25);
+        if(toned){
+          // Keep the relief's light and shade and a little of its own colour.
+          float light=smoothstep(.12,.86,dot(land,vec3(.2126,.7152,.0722)));
+          // Close up the relief is coarser than the screen, so soften it.
+          float near=smoothstep(2000.,8000.,scale);
+          light=mix(light,.7,.45*near);
+          land=mix(land,mix(tones[0],tones[1],light),(.8+.12*near)*(1.-cover));
+          deep=mix(tones[2],deep,cover);
+          shallow=mix(tones[3],shallow,cover);
+        }
+        base=mix(land,mix(deep,shallow,depth),ocean)*mix(shade,1.,cover);
         // Roberts runs from 30° W eastward to 330° E, between 72° S and 72° N.
         vec2 sheet=vec2(uv.x-meridian/360.,(uv.y-.1)/.8);
         vec3 ink;
@@ -209,7 +221,7 @@ export async function createSurface(host){
     uniforms.bounds.value.set((west+east)/720+.5,(south+north)/360+.5,(east-west)/360,(north-south)/180)
     if(previous!==chart)previous.dispose()
   }
-  function paint({w,h,dpr,globe,lon,lat,projection,blend,gain,tilt}){
+  function paint({w,h,dpr,globe,lon,lat,projection,blend,gain,tilt,tone,shade=1}){
     if(w!==width||h!==height||dpr!==ratio){
       width=w;height=h;ratio=dpr
       renderer.setPixelRatio(dpr)
@@ -227,6 +239,9 @@ export async function createSurface(host){
     uniforms.gain.value=gain
     uniforms.scale.value=scale
     uniforms.blend.value=blend
+    uniforms.toned.value=!!tone
+    uniforms.shade.value=shade
+    tone?.forEach((c,i)=>uniforms.tones.value[i].set(...c))
     detail(lon,lat,scale*dpr*2*Math.PI,blend)
     renderer.render(scene,camera)
   }
