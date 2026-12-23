@@ -2,6 +2,7 @@ import {language,t as tr,extraTexts,onLanguage,languageButton,translateTemplate}
 import {periodMusic} from './periodMusic.js'
 import {createElement,ArrowLeft,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Music,Hand,X,Plus,Minus,Scan} from 'lucide'
 import {mapDetail} from './mapDetail.js'
+import {tonePicker,onTone} from './battles/tones.js'
 import {demCredit} from './export.js'
 import './waterloo.css'
 
@@ -461,6 +462,9 @@ export function createBattle(data,battles,choose){
   }
   for(const option of picker.options)option.value=option.textContent
   const renderLabels=translateTemplate(el)
+  const tones=tonePicker()
+  get('.battlePanel').prepend(tones.label)
+  const stopTone=onTone(()=>{if(layer.style.display)original(false)})
   get('#battleChoice').onchange=e=>choose(e.target.value,!relief.hidden)
   const stopButton=languageButton(get('.battleTop'))
   const stopLabels=onLanguage(()=>{
@@ -482,6 +486,8 @@ export function createBattle(data,battles,choose){
     stopButton()
     stopLabels()
     stopDetail()
+    tones.stop()
+    stopTone()
     terrain?.dispose()
     el.remove()
   }

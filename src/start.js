@@ -1,6 +1,7 @@
 import {createElement,ArrowRight,Search} from 'lucide'
 import {language,onLanguage,languageButton,t as label} from './i18n.js'
 import {battles} from './battles/index.js'
+import './battles/tones.js'
 import {regions,studyRegions} from './regions.js'
 import german from './research.de.json'
 import {links,sectionOf} from './links.js'
