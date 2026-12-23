@@ -14,3 +14,5 @@ Leitfrage: Wie etablierte sich soziale Hierarchie in der Jungsteinzeit (4000–1
 | F6 | Verlief der Wandel in allen Regionen gleich? | gemeinsamer Verlauf spräche für einen überregionalen Prozess, verschiedene Verläufe für regionale Pfade (H5) | Summenkalibration je Region; Zuordnung der Fundplätze zu Regionen permutiert (nach Crema u. a. 2016) | regionale Pfade, wenn mindestens eine Region abweicht, p < 0,05 nach Holm |
 
 Alle Tests zweiseitig, 4999 Permutationen (F6: 1999), Startwert 20261223. Die sechs p-Werte werden zusätzlich gemeinsam nach Holm korrigiert. Ein p-Wert über 0,05 heißt „nicht nachgewiesen“, nicht „widerlegt“.
+
+Nach der ersten Auswertung ergänzt, ohne die Regeln zu ändern: die Gegenproben „nur Steinkisten bis 5 km von einem Ganggrab“ (F1) und „ohne Abstände bis 150 m“ (F3). Alle Gegenproben sind beschreibend und nicht in die gemeinsame Korrektur einbezogen.

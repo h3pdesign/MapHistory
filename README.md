@@ -33,6 +33,10 @@ For a catalogue, the outline of a symbol shows how the site is dated: black for 
 
 Files marked as synthetic are refused. A record counts if at least half of its dating interval lies in the period and the interval does not exceed the selected limit. The aoristic weight is the share of that interval within a slice. It assumes that every year is equally likely and is not a probability of use. Density also reflects survey intensity and preservation. Keep protected coordinates out of this repository, since the website is public.
 
+## Research questions
+
+[Open the research questions](https://h3pdesign.github.io/MapHistory/#questions) for six tests on how social hierarchy became established in the Neolithic, in German and English. Each question shows its expectation, an alternative explanation, the figure, the finding and its limits. The folder [forschungsfragen](forschungsfragen/README.md) holds the rules, data, scripts and results. Rebuild with `python3 forschungsfragen/auswerten.py` (NumPy, pandas, SciPy), then `node forschungsfragen/bericht.js`. Texts live in `forschungsfragen/fragen.json` and take their numbers from the results.
+
 ## Apple TV
 
 Run `npm ci` before building the MapHistoryTV scheme for tvOS 18 or later. The build packages the shared battle data, regional sheets, elevation grids and sites alongside the two SQLite archives. The four collections run offline in English and German.
