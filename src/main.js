@@ -107,6 +107,15 @@ async function openAtlas(historyMode=false){
 }
 $('forster').onclick=()=>openAtlas()
 $('historyWorld').onclick=()=>openAtlas(true)
+async function openQuestions(){
+  try{
+    questions??=(await import('./questions.js')).createQuestions()
+    questions.start()
+  }catch(e){notice(e.message,7000)}
+}
+$('questionsView').onclick=openQuestions
+addEventListener('hashchange',()=>{if(location.hash==='#questions')openQuestions()})
+if(location.hash==='#questions')openQuestions()
 if(location.hash==='#history')openAtlas(true)
 if(['#forster','#forster-globe','#forster-map'].includes(location.hash))openAtlas()
 async function openResearch(){
@@ -117,15 +126,6 @@ async function openResearch(){
 }
 $('researchView').onclick=openResearch
 if(location.hash==='#research')openResearch()
-async function openQuestions(){
-  try{
-    questions??=(await import('./questions.js')).createQuestions()
-    questions.start()
-  }catch(e){notice(e.message,7000)}
-}
-$('questionsView').onclick=openQuestions
-addEventListener('hashchange',()=>{if(location.hash==='#questions')openQuestions()})
-if(location.hash==='#questions')openQuestions()
 let view
 try { view=viewer(editPin,cluster=>sites.browse(cluster)) }
 catch(e) { notice('Enable WebGL 2 and hardware acceleration to view terrain.',0); throw e }
