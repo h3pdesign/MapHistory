@@ -16,4 +16,4 @@ export const regions=[
   {id:'rugen',name:'Rügen',gain:20,maps:[{id:'rugen29',name:'Special Charte · Hagenow',year:'1829'},{id:'rugen90',name:'Grosse Karte · Müller',year:'1890s–1900s'}]}
 ]
 // Regions of the research view, by the file name of their data.
-export const studyRegions={ALT:'Altmark',SJA:'Zealand',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Western German corridor'}
+export const studyRegions={SJA:'Zealand',ALT:'Altmark',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Western German corridor'}
