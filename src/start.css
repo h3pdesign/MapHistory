@@ -21,7 +21,7 @@
 .sectionCards section{grid-column:span 3;display:flex;flex-direction:column;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .sectionCards .research{grid-column:1/-1;flex-direction:row}
 .research .cover{flex:0 0 38%;height:auto}
-.research .cover img{object-position:12% 50%}
+.research .cover img{object-position:50% 45%}
 .research .about{flex:1;padding:26px 30px 28px}
 .kicker{margin-bottom:7px;font-size:12.5px;font-weight:620;color:var(--accent)}
 #start .research h2{font:normal 25px/1.2 var(--serif)}
