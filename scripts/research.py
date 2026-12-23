@@ -2,15 +2,15 @@
 
 Usage: python scripts/research.py FOLDER   (needs numpy and rasterio)
 
-FOLDER holds one subfolder per region with sources, sites, contexts and c14 as CSV
-and dtm.tif. Writes public/research/regions.gpkg, an OGC GeoPackage, and from it one
+FOLDER holds one subfolder per region with sources, sites, contexts, c14 and, if
+available, artifacts as CSV, and dtm.tif. Writes public/research/regions.gpkg, an OGC GeoPackage, and from it one
 JSON index and one terrain grid per region for the browser. Rows from restricted
 sources are left out, because this repository and its website are public.
 """
 from pathlib import Path
 import csv, datetime, json, sqlite3, struct, sys
 import numpy as np, rasterio
-from rasterio.warp import Resampling, calculate_default_transform, reproject
+from rasterio.warp import Resampling, calculate_default_transform, reproject, transform as project
 
 data = Path(sys.argv[1])
 out = Path(__file__).resolve().parents[1] / 'public' / 'research'
@@ -39,10 +39,13 @@ CREATE TABLE context(fid INTEGER PRIMARY KEY,context_id TEXT NOT NULL UNIQUE,sit
 CREATE TABLE radiocarbon_date(fid INTEGER PRIMARY KEY,date_id TEXT NOT NULL UNIQUE,context_id TEXT NOT NULL REFERENCES context(context_id),
   lab_code TEXT NOT NULL,age_bp INTEGER NOT NULL,sigma_bp INTEGER NOT NULL CHECK(sigma_bp>0),material TEXT,species TEXT,
   calibration_curve TEXT,reservoir_note TEXT,old_wood_note TEXT,source_id TEXT NOT NULL REFERENCES source(source_id),source_locator TEXT);
+CREATE TABLE artifact(fid INTEGER PRIMARY KEY,artifact_id TEXT NOT NULL UNIQUE,context_id TEXT NOT NULL REFERENCES context(context_id),
+  material TEXT,artifact_type TEXT NOT NULL,quantity INTEGER,observation TEXT,source_id TEXT NOT NULL REFERENCES source(source_id),source_locator TEXT);
 CREATE INDEX site_region ON site(region_id);
 CREATE INDEX context_site ON context(site_id);
 CREATE INDEX context_span ON context(valid_from,valid_to);
 CREATE INDEX date_context ON radiocarbon_date(context_id);
+CREATE INDEX artifact_context ON artifact(context_id);
 """
 wkt = ('GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563]],PRIMEM["Greenwich",0],'
        'UNIT["degree",0.0174532925199433],AUTHORITY["EPSG","4326"]]')
@@ -70,8 +73,8 @@ def load(db, region):
     sites = {}
     for s in filter(public, rows(region, 'sites')):
         if s['x'] is None or s['location_status'] not in ('known','approximate'): continue
-        if s['epsg'] != '4326': sys.exit(s['site_id']+': coordinates must use EPSG 4326')
         x, y = float(s['x']), float(s['y'])
+        if s['epsg'] != '4326': (x,), (y,) = project('EPSG:'+s['epsg'], 'EPSG:4326', [x], [y])
         # GeoPackage header (little endian, no envelope), then a WKB point.
         s['geom'] = struct.pack('<2sBBi', b'GP', 0, 1, 4326)+struct.pack('<BIdd', 1, 1, x, y)
         insert(db, 'site', s)
@@ -88,6 +91,8 @@ def load(db, region):
             if not db.execute('SELECT 1 FROM context WHERE context_id=?', [d['context_id']]).fetchone():
                 insert(db, 'context', dict(context_id=d['context_id'], site_id=c['site_id'], context_type='unspecified', source_id=d['source_id']))
         insert(db, 'radiocarbon_date', d)
+    for a in filter(public, rows(region, 'artifacts')):
+        if a['context_id'] in contexts and public(contexts[a['context_id']]): insert(db, 'artifact', a)
 
 
 def terrain(region):
@@ -127,9 +132,11 @@ def index(db, region):
     tables = dict(
         sites=[{**{k:v for k,v in s.items() if k != 'geom'}, 'x':round(struct.unpack('<d', s['geom'][13:21])[0], 6),
                 'y':round(struct.unpack('<d', s['geom'][21:29])[0], 6), 'epsg':4326}
-               for s in read('SELECT geom,site_id,label,site_type,source_id,accuracy_m,location_status,survey_status FROM site WHERE region_id=?1 ORDER BY fid')],
+               for s in read('SELECT geom,site_id,label,site_type,source_id,source_record_id,accuracy_m,location_status,survey_status FROM site WHERE region_id=?1 ORDER BY fid')],
         contexts=read(f'SELECT context_id,site_id,context_type,phase_event,valid_from,valid_to,dating_basis,source_id FROM context WHERE site_id IN {own} ORDER BY fid'),
         c14=read(f'SELECT context_id,lab_code,age_bp,sigma_bp,material,source_id FROM radiocarbon_date WHERE context_id IN (SELECT context_id FROM context WHERE site_id IN {own}) ORDER BY fid'))
+    objects = read(f'SELECT context_id,artifact_type,source_id FROM artifact WHERE context_id IN (SELECT context_id FROM context WHERE site_id IN {own}) ORDER BY fid')
+    if objects: tables['artifacts'] = objects
     used = {r['source_id'] for t in tables.values() for r in t}
     tables['sources'] = [dict(s) for s in db.execute('SELECT source_id,citation,url,rights,access_class,source_date,retrieved_date FROM source ORDER BY fid') if s['source_id'] in used]
     (out/(region+'.json')).write_text(json.dumps(tables, ensure_ascii=False, separators=(',',':'))+'\n')
@@ -154,7 +161,7 @@ db.execute('INSERT INTO gpkg_contents VALUES(?,?,?,?,?,?,?,?,?,?)', ('site','fea
 db.executemany('INSERT INTO gpkg_contents(table_name,data_type,identifier,description,last_change) VALUES(?,?,?,?,?)', [
     ('region','attributes','Regions','Study regions',stamp), ('source','attributes','Sources','Citations and licences. Every row in the database names its source.',stamp),
     ('context','attributes','Contexts','Dated contexts. Negative years are BCE, there is no year zero.',stamp),
-    ('radiocarbon_date','attributes','Radiocarbon dates','Uncalibrated ages in years BP',stamp)])
+    ('radiocarbon_date','attributes','Radiocarbon dates','Uncalibrated ages in years BP',stamp), ('artifact','attributes','Artefacts','Artefact types by context',stamp)])
 db.execute("INSERT INTO gpkg_geometry_columns VALUES('site','geom','POINT',4326,0,0)")
 db.commit()
 assert db.execute('PRAGMA integrity_check').fetchone()[0] == 'ok' and not db.execute('PRAGMA foreign_key_check').fetchall()

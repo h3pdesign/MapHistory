@@ -67,6 +67,8 @@ test('Dating basis, restricted sources and vague locations stay distinguishable'
   assert.equal(group('monument passage_grave'),'Burial')
   assert.equal(group('monument stone_circle'),'Ritual')
   assert.equal(group('monument megalithic_structure'),'Other or unspecified')
+  assert.equal(group('stray_find'),'Stray finds')
+  assert.equal(group('stone_cist'),'Burial')
   const tables=catalogue()
   tables.sources.push({source_id:'R',citation:'Paper',rights:'',access_class:'restricted_research'})
   tables.contexts=[

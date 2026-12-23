@@ -6,7 +6,7 @@ import {category} from './symbols.js'
 export const PERIOD=[-4000,-1701]
 export const SLICES=Array.from({length:23},(_,i)=>[PERIOD[0]+i*100,PERIOD[0]+i*100+99])
 
-export const groups=['Burial','Settlement','Ritual','Other or unspecified']
+export const groups=['Burial','Settlement','Ritual','Stray finds','Other or unspecified']
 // How a dating interval was obtained, from the strongest to the weakest basis.
 export const bases=['Radiocarbon','Other dating evidence','Typological frame']
 // From this positional error a point only stands for a district, not for a place.
@@ -34,10 +34,11 @@ export function basisOf(text) {
 
 export function group(category,type='') {
   category=category.replaceAll('_',' ')
-  if(/begravelse|graves?\b|burial|megalitgrav|grab\b|gräber|cemetery|barrow|tumulus|mound|bestattung|friedhof|dolmen|dysse|megalith(?!ic structure)|cairn|tomb|gånggrift|hällkista/i.test(category+' '+type))return groups[0]
+  if(/begravelse|graves?\b|burial|megalitgrav|grab\b|gräber|cemetery|barrow|tumulus|mound|bestattung|friedhof|dolmen|dysse|megalith(?!ic structure)|cairn|tomb|gånggrift|\bcist\b|hällkista/i.test(category+' '+type))return groups[0]
   if(/bosættelse|settlement|siedlung|house|haus|midden/i.test(category))return groups[1]
-  if(/tro og tradition|ritual|votiv|hoard|deposit|sanctuary|henge|stone circle|kult|enclosure/i.test(category))return groups[2]
-  return groups[3]
+  if(/stray find|find spot/i.test(category))return groups[3]
+  if(/tro og tradition|ritual|votiv|hoard|deposit|sanctuary|henge|stone circle|cursus|kult|enclosure/i.test(category))return groups[2]
+  return groups[4]
 }
 
 export function number(value) {
@@ -129,7 +130,12 @@ export function fromRegister(records,region,dem,terrainCredit) {
       ...(terrainCredit?[{title:'Copernicus DEM GLO-30',rights:terrainCredit}]:[])]}
 }
 
-const describe=(...parts)=>[...new Set(parts)].filter(p=>p&&!['unspecified','monument'].includes(p)).map(p=>p.replaceAll('_',' ')).join(' · ')
+// The context says what was found. The type of the site only fills in where it does not.
+function groupOf(context,site) {
+  const own=group(context)
+  return own===groups[4]?group(site):own
+}
+const describe=(...parts)=>[...new Set(parts)].filter(p=>p&&!['unspecified','monument','stray_find','find_spot'].includes(p)).map(p=>p.replaceAll('_',' ')).join(' · ')
 
 // ArchaeoScape catalogue folder: the CSV tables accepted by catalog.py.
 export function fromCatalogue(tables,dem,name,terrainCredit) {
@@ -144,6 +150,7 @@ export function fromCatalogue(tables,dem,name,terrainCredit) {
   const siteOf=new Map((tables.contexts||[]).map(c=>[c.context_id,c.site_id]))
   const restricted=r=>/restricted|confidential/.test(sources.get(r.source_id)?.access_class||'')
   const dates=Map.groupBy(tables.c14||[],d=>siteOf.get(d.context_id))
+  const objects=Map.groupBy((tables.artifacts||[]).filter(a=>!restricted(a)),a=>a.context_id)
   let unlocated=0
   const located=tables.sites.flatMap(r=>{
     const x=number(r.x),y=number(r.y),epsg=number(r.epsg)
@@ -151,15 +158,15 @@ export function fromCatalogue(tables,dem,name,terrainCredit) {
     const [lon,lat]=lonLat(x,y,epsg)
     if(![lon,lat].every(Number.isFinite))throw Error('sites.csv: check the coordinates of '+r.site_id)
     const own=contexts.get(r.site_id)||[]
-    const finds=own.map(c=>({group:group(c.context_type+' '+(r.site_type||''),c.phase_event),
-      name:describe(c.context_type,r.site_type,c.phase_event),interval:interval(c.valid_from,c.valid_to),
+    const finds=own.map(c=>({group:groupOf(c.context_type||'',r.site_type||''),
+      name:describe(c.context_type,r.site_type,c.phase_event,...(objects.get(c.context_id)||[]).map(a=>a.artifact_type)),interval:interval(c.valid_from,c.valid_to),
       basis:basisOf(c.dating_basis),basisText:c.dating_basis,restricted:restricted(c)||restricted(r)}))
     // The span of a site can be derived from any of its contexts, so it inherits their restriction.
     if(!finds.some(f=>f.interval))finds.push({group:group(r.site_type||''),name:describe(r.site_type),interval:interval(r.valid_from,r.valid_to),
       basis:null,restricted:restricted(r)||own.some(restricted)})
     const source=sources.get(r.source_id)
     return [{id:r.site_id,label:r.label||r.site_id,x:lon,y:lat,accuracy:number(r.accuracy_m),finds,
-      source:source?.citation||r.source_id,url:source?.url,
+      source:source?.citation||r.source_id,url:/^https:/.test(r.source_record_id||'')?r.source_record_id:source?.url,
       notes:[r.location_status==='approximate'&&'Approximate location',r.preservation,r.survey_status].filter(Boolean),
       dates:(dates.get(r.site_id)||[]).map(d=>({lab:d.lab_code,bp:d.age_bp,sigma:d.sigma_bp,note:d.material,restricted:restricted(d)||restricted(r)}))}]
   })
@@ -232,7 +239,7 @@ export function fromAtlas(data) {
     water:(data.terrain.water||[]).map(x=>({level:x.level,png:image(x.png)})).filter(x=>x.png),
     slices:data.slices||[],networks,paths:data.paths||{},unlocated:data.sites.length-usable.length,outside:usable.length-within.length,
     sites:within.map(r=>place({id:r.id,label:r.label,x:r.x,y:r.y,accuracy:null,p:r.p,basis:r.basis,source:'ArchaeoScape',
-      finds:[{group:groups[3],name:'',interval:interval(r.valid_from,r.valid_to)}],notes:[],
+      finds:[{group:groups[4],name:'',interval:interval(r.valid_from,r.valid_to)}],notes:[],
       dates:(r.dates||[]).map(d=>({lab:d.lab,bp:d.bp,sigma:d.sigma,note:d.hpd95}))},bounds)),
     results:{evidence:data.evidence||[],inequality:data.inequality||[]},caveats:data.meta.caveats||[],
     terrainSource:'ArchaeoScape '+data.meta.version,

@@ -23,7 +23,7 @@ const naming=f=>f.name.split(' · ').map(tr).join(' · ')
 const studyRegions={ALT:'Altmark',SJA:'Zealand',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Western German corridor'}
 const registers=[{id:'aarhus',name:'Aarhus'},{id:'bryrup',name:'Bryrup'}]
 // Colour repeats the symbol shape. Validated for colour vision deficiency.
-const colours={Burial:'#eb6834',Settlement:'#2a78d6',Ritual:'#1baf7a','Other or unspecified':'#80868b'}
+const colours={Burial:'#eb6834',Settlement:'#2a78d6',Ritual:'#1baf7a','Stray finds':'#5f6368','Other or unspecified':'#80868b'}
 const tint=[.22,.55,.95]
 const evidence={
   direct_material:['#191919','','Direct material evidence'],
@@ -37,6 +37,7 @@ const outline={
   Burial:r=>`M0 ${-r*1.2}L${r*1.12} ${r*.8}H${-r*1.12}Z`,
   Settlement:r=>`M${-r*.9} ${-r*.9}H${r*.9}V${r*.9}H${-r*.9}Z`,
   Ritual:r=>`M0 ${-r*1.3}L${r*1.3} 0L0 ${r*1.3}L${-r*1.3} 0Z`,
+  'Stray finds':r=>{const a=r*1.05,b=r*.38;return `M${-b} ${-a}H${b}V${-b}H${a}V${b}H${b}V${a}H${-b}V${b}H${-a}V${-b}H${-b}Z`},
   'Other or unspecified':r=>`M${-r} 0A${r} ${r} 0 1 1 ${r} 0A${r} ${r} 0 1 1 ${-r} 0Z`
 }
 const font='font-family="Inter Variable, Inter, Helvetica, Arial, sans-serif"'
@@ -368,7 +369,7 @@ export function createResearch() {
   function radius(s) {
     const net=model.networks[$('network').value],measure=$('size').value
     const values=measure&&net?.centrality?.[s.id]?.[measure]
-    if(!values)return sites.length>250?4:5
+    if(!values)return sites.length>800?3:sites.length>250?4:5
     const own=slice<0?Math.max(...values):values[slice]
     const top=Math.max(1e-9,...Object.values(net.centrality).flatMap(c=>c[measure]))
     return 3+11*Math.sqrt(Math.max(0,own)/top)
@@ -400,8 +401,9 @@ export function createResearch() {
       const active=selected===e.s||selected===e.t
       parts.push(`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${u.toFixed(1)}" y2="${v.toFixed(1)}" stroke="${stroke}" stroke-width="${active?2:1.1}" stroke-opacity="${(.25+.65*e.now).toFixed(2)}" stroke-dasharray="${dash||'none'}"/>`)
     }
-    // Weakly dated sites go underneath.
-    const order=[...sites].sort((a,b)=>levelOf(a)-levelOf(b))
+    // Assumed frames and weakly dated sites go underneath.
+    const rank=s=>levelOf(s)+(basisAt(s)===bases[2]?0:3)
+    const order=[...sites].sort((a,b)=>rank(a)-rank(b))
     for(const s of order){
       if(slice>=0&&!weight(s))continue
       const [x,y]=project(s.u,s.v)
@@ -689,8 +691,8 @@ export function createResearch() {
   }
   function groupKeys() {
     $('groups').innerHTML=groups.map(g=>`<label class="check"><input type="checkbox" value="${g}" ${visible.has(g)?'checked':''}>${glyph(symbol(g,5.5,2))}${esc(tr(g))}<span></span></label>`).join('')
-    $('bases').innerHTML=bases.map(b=>`<label class="check"><input type="checkbox" value="${b}" ${basis.has(b)?'checked':''}>${glyph(symbol(groups[3],5.5,2,b))}${esc(tr(b))}<span></span></label>`).join('')
-    $('vagueKey').innerHTML=glyph(symbol(groups[3],4,2)+vagueRing(4))
+    $('bases').innerHTML=bases.map(b=>`<label class="check"><input type="checkbox" value="${b}" ${basis.has(b)?'checked':''}>${glyph(symbol(groups[4],5.5,2,b))}${esc(tr(b))}<span></span></label>`).join('')
+    $('vagueKey').innerHTML=glyph(symbol(groups[4],4,2)+vagueRing(4))
   }
   function options(select,items) {
     select.replaceChildren(...items.map(([value,text])=>new Option(text,value)))
@@ -776,7 +778,7 @@ export function createResearch() {
       else{
         const tables={},dem=files.find(f=>/\.tiff?$/i.test(f.name))
         for(const f of files){
-          const name=f.name.match(/^(sources|sites|contexts|c14|relationships)\.csv$/i)?.[1].toLowerCase()
+          const name=f.name.match(/^(sources|sites|contexts|c14|artifacts|relationships)\.csv$/i)?.[1].toLowerCase()
           if(name)tables[name]=parseCSV(await f.text())
         }
         const ids=[...new Set((tables.sites||[]).map(s=>s.region_id).filter(Boolean))]
@@ -822,8 +824,8 @@ export function createResearch() {
       return a>=box.x&&a<=box.x+box.w&&b>=box.y&&b<=box.y+box.h
     })
     for(const g of groups)if(model.kind!=='atlas'&&drawn.some(s=>s.group===g))add(symbol(g,5,2),tr(g))
-    for(const b of bases)if(drawn.some(s=>basisAt(s)===b))add(symbol(groups[3],5,2,b),tr(b))
-    if(drawn.some(s=>s.accuracy>=coarse))add(symbol(groups[3],4,2)+vagueRing(4),tr('Location only ± 5 km or worse'))
+    for(const b of bases)if(drawn.some(s=>basisAt(s)===b))add(symbol(groups[4],5,2,b),tr(b))
+    if(drawn.some(s=>s.accuracy>=coarse))add(symbol(groups[4],4,2)+vagueRing(4),tr('Location only ± 5 km or worse'))
     if(slice>=0){
       for(const [i,text] of classLabels().entries())add(symbol('Other or unspecified',5,i),(i?'':weightName()+' ')+text)
     }
@@ -1012,7 +1014,7 @@ export function createResearch() {
   new ResizeObserver(()=>{if(!el.open)return;layout();if(model)limits();relief?.resize();draw();drawChart()}).observe($('stage'))
   el.addEventListener('close',()=>{
     play(false)
-    if(location.hash==='#research')history.replaceState(null,'',location.pathname+location.search)
+    if(/^#research(\?|$)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)
   })
   onLanguage(()=>{
     relabel()
@@ -1027,6 +1029,9 @@ export function createResearch() {
   return Object.assign(el,{start(){
     if(!el.open)el.showModal()
     layout()
+    // #research?region=FAL opens a study region directly.
+    const wanted=location.hash.match(/^#research\?region=([\w-]+)$/)?.[1]
+    if(wanted!==current&&(Object.hasOwn(studyRegions,wanted)||registers.some(r=>r.id===wanted)))return preset(wanted)
     if(!current&&!loading)return preset('ALT')
     draw();drawChart()
   }})
