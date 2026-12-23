@@ -106,3 +106,123 @@ Lisbon -9.14 38.72 Lisbon~Lissabon
 Paris 2.369 48.853 Paris
 Waterloo 4.41 50.68 Waterloo
 Berlin 13.399 52.554 Berlin
+Otztal 10.84 46.779 Ötztal Alps~Ötztaler Alpen
+Newgrange -6.475 53.695 Newgrange
+Stonehenge -1.826 51.179 Stonehenge
+Nebra 11.52 51.283 Nebra
+Tollense 13.3 53.7 Tollense valley~Tollensetal
+Hallstatt 13.65 47.56 Hallstatt
+Richborough 1.332 51.294 Richborough
+Sarmizegetusa 23.31 45.622 Sarmizegetusa Regia
+Chalons 4.36 48.96 Châlons-en-Champagne
+Reims 4.034 49.254 Reims
+Guadalete -5.93 36.6 Guadalete
+Tours 0.57 46.83 Between Tours and Poitiers~Zwischen Tours und Poitiers
+Lindisfarne -1.8 55.669 Lindisfarne
+Verdun 5.38 49.16 Verdun
+Velehrad 17.394 49.105 Velehrad
+Thingvellir -21.12 64.256 Þingvellir
+Cordoba -4.78 37.88 Córdoba
+Lechfeld 10.9 48.3 Lechfeld
+Jelling 9.42 55.756 Jelling
+Kyiv 30.52 50.45 Kyiv~Kyjiw
+Esztergom 18.74 47.8 Esztergom
+Hastings 0.488 50.912 Battle, near Hastings~Battle bei Hastings
+Canossa 10.456 44.576 Canossa
+Toledo -4.024 39.857 Toledo
+Bologna 11.343 44.494 Bologna
+Clermont 3.086 45.779 Clermont
+NotreDame 2.35 48.853 Paris · Notre-Dame
+Legnica 16.22 51.146 Legnica~Liegnitz
+Florence 11.257 43.771 Florence~Florenz
+Rutli 8.593 46.969 Rütli
+Bannockburn -3.94 56.09 Bannockburn
+Prague 14.424 50.086 Prague~Prag
+Lubeck 10.686 53.867 Lübeck
+Kosovo 21.12 42.69 Kosovo field~Amselfeld
+Kalmar 16.355 56.658 Kalmar
+Grunwald 20.12 53.49 Grunwald
+Constance 9.176 47.663 Constance~Konstanz
+Agincourt 2.14 50.46 Agincourt~Azincourt
+Rouen 1.088 49.443 Rouen
+FlorenceDome 11.256 43.773 Florence · Cathedral~Florenz · Dom
+Vinci 10.924 43.787 Vinci
+Granada -3.588 37.176 Granada
+Wittenberg 12.645 51.867 Wittenberg
+Mohacs 18.65 45.94 Mohács
+Frombork 19.68 54.357 Frombork~Frauenburg
+Augsburg 10.898 48.371 Augsburg
+Stratford -1.708 52.194 Stratford-upon-Avon
+Lublin 22.568 51.247 Lublin
+Lepanto 21.2 38.23 Gulf of Patras~Golf von Patras
+ParisLouvre 2.341 48.86 Paris · Louvre
+Gravelines 2.1 51.02 Off Gravelines~Vor Gravelines
+PragueCastle 14.4 50.09 Prague Castle~Prager Burg
+Stockholm 18.09 59.32 Stockholm
+Munster 7.628 51.962 Münster
+Whitehall -0.126 51.505 London · Whitehall
+London -0.086 51.51 London
+Eisenach 10.323 50.971 Eisenach
+Cambridge 0.117 52.207 Cambridge
+Petersburg 30.317 59.95 Saint Petersburg~Sankt Petersburg
+Poltava 34.55 49.63 Poltava~Poltawa
+Salzburg 13.043 47.8 Salzburg
+Glasgow -4.25 55.86 Glasgow
+Laki -18.24 64.07 Laki
+Versailles 2.12 48.805 Versailles
+Warsaw 21.014 52.248 Warsaw~Warschau
+Concorde 2.321 48.866 Paris · Place de la Concorde
+Berkeley -2.457 51.692 Berkeley
+Como 9.083 45.81 Como
+Trafalgar -6.26 36.29 Off Cape Trafalgar~Vor Kap Trafalgar
+Austerlitz 16.76 49.13 Austerlitz
+Borodino 35.82 55.52 Borodino
+Leipzig 12.41 51.312 Leipzig
+Darlington -1.55 54.53 Darlington
+Brussels 4.352 50.847 Brussels~Brüssel
+Dublin -6.26 53.35 Dublin
+Paulskirche 8.681 50.111 Frankfurt · St Paul’s Church~Frankfurt · Paulskirche
+HydePark -0.17 51.503 London · Hyde Park
+Sevastopol 33.52 44.6 Sevastopol~Sewastopol
+DownHouse 0.053 51.331 Down House
+Turin 7.686 45.069 Turin
+Geneva 6.143 46.204 Geneva~Genf
+WarsawCurie 21.009 52.251 Warsaw · New Town~Warschau · Neustadt
+Mannheim 8.466 49.487 Mannheim
+Eiffel 2.294 48.858 Paris · Eiffel Tower~Paris · Eiffelturm
+Wurzburg 9.93 49.8 Würzburg
+Olympic 23.741 37.968 Athens · Panathenaic Stadium~Athen · Panathinaiko-Stadion
+Bern 7.447 46.948 Bern
+Helsinki 24.945 60.17 Helsinki
+Sarajevo 18.429 43.858 Sarajevo
+VerdunFort 5.43 49.21 Verdun battlefield~Schlachtfeld von Verdun
+DublinGPO -6.261 53.349 Dublin · General Post Office~Dublin · Hauptpostamt
+Petrograd 30.314 59.94 Petrograd · Winter Palace~Petrograd · Winterpalast
+Compiegne 2.906 49.427 Compiègne
+Weimar 11.329 50.975 Weimar
+Paddington -0.173 51.517 London · St Mary’s Hospital
+Reichstag 13.376 52.519 Berlin · Reichstag
+Guernica -2.677 43.315 Guernica~Gernika
+Westerplatte 18.67 54.407 Westerplatte
+Dunkirk 2.377 51.05 Dunkirk~Dünkirchen
+Stalingrad 44.516 48.708 Stalingrad
+WarsawGhetto 20.994 52.249 Warsaw Ghetto~Warschauer Ghetto
+Omaha -0.86 49.37 Omaha Beach
+Auschwitz 19.178 50.036 Auschwitz-Birkenau
+Yalta 34.144 44.468 Yalta~Jalta
+Tempelhof 13.402 52.473 Berlin · Tempelhof
+CambridgeLab 0.119 52.204 Cambridge · Cavendish Laboratory
+Zeeland 3.9 51.65 Zeeland
+Budapest 19.046 47.507 Budapest
+Bernauer 13.39 52.535 Berlin · Bernauer Strasse~Berlin · Bernauer Straße
+Wenceslas 14.427 50.081 Prague · Wenceslas Square~Prag · Wenzelsplatz
+LisbonCarmo -9.141 38.712 Lisbon · Largo do Carmo~Lissabon · Largo do Carmo
+Gdansk 18.65 54.36 Gdańsk~Danzig
+Chernobyl 30.099 51.389 Chernobyl~Tschernobyl
+Vilnius 25.287 54.686 Vilnius
+Maastricht 5.7 50.847 Maastricht
+Srebrenica 19.3 44.106 Srebrenica
+Belfast -5.93 54.597 Belfast
+Frankfurt 8.674 50.11 Frankfurt
+CERN 6.055 46.234 CERN
+MessinaPort 15.56 38.19 Messina
