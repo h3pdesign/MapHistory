@@ -4,8 +4,8 @@
     "en": "How did social hierarchy become established in the Neolithic?"
   },
   "einleitung": {
-    "de": "Grundlage ist die Dissertation „Soziale Räume und Strukturen“. Sie setzt Hierarchie nicht voraus, sondern fragt, wie soziale Unterschiede zwischen 4000 und 1700 v. Chr. entstanden, sich verfestigten oder wieder aufgehoben wurden. Zehn Teilfragen übersetzen das in Prüfungen an realen, offenen Daten. F7 bis F10 erweitern die Prüfung um Rügen, Westmecklenburg, Jütland und Schleswig-Holstein. Die Regeln standen vor der Auswertung fest.",
-    "en": "The basis is the dissertation “Soziale Räume und Strukturen” (Social Spaces and Structures). It does not presuppose hierarchy but asks how social differences arose, hardened or dissolved between 4000 and 1700 BCE. Ten questions turn this into tests on real, open data. F7 to F10 extend the tests to Rügen, western Mecklenburg, Jutland and Schleswig-Holstein. The rules were fixed before the analysis."
+    "de": "Grundlage ist die Dissertation „Soziale Räume und Strukturen“. Sie setzt Hierarchie nicht voraus, sondern fragt, wie soziale Unterschiede zwischen 4000 und 1700 v. Chr. entstanden, sich verfestigten oder wieder aufgehoben wurden. Elf Teilfragen übersetzen das in Prüfungen an realen, offenen Daten. F7 bis F11 erweitern die Prüfung um Rügen, Westmecklenburg, Jütland und Schleswig-Holstein mit den Gräbern von Flintbek. Die Regeln standen vor der Auswertung fest.",
+    "en": "The basis is the dissertation “Soziale Räume und Strukturen” (Social Spaces and Structures). It does not presuppose hierarchy but asks how social differences arose, hardened or dissolved between 4000 and 1700 BCE. Eleven questions turn this into tests on real, open data. F7 to F11 extend the tests to Rügen, western Mecklenburg, Jutland and Schleswig-Holstein with the graves of Flintbek. The rules were fixed before the analysis."
   },
   "fazit": {
     "de": [
@@ -13,14 +13,16 @@
       "In Falbygden wurden die Gräber kleiner und zugleich ungleicher: Die jüngeren Steinkisten unterscheiden sich in der Größe stärker voneinander als die älteren Ganggräber. Das passt zu wachsenden Unterschieden zwischen Grabgemeinschaften, beweist aber keinen Rang.",
       "Die Steinkisten liegen auffällig nahe bei den alten Ganggräbern. Alte Monumente könnten also genutzt worden sein, um Zugehörigkeit oder Ansprüche zu begründen. Derselbe Untergrund und dasselbe Baumaterial können das Muster ebenfalls erklären.",
       "Die fünf ausgewerteten Regionen verlaufen zeitlich verschieden. Einen gemeinsamen Zeitpunkt, an dem sich Hierarchie überall durchsetzte, stützen die Daten nicht.",
-      "Der Bauaufwand liefert außerhalb von Falbygden kein klares Zeichen: Auf Rügen ist er nicht nachweisbar ungleicher verteilt als in Westmecklenburg, und in Jütland wächst die Ungleichheit der Grabhügel zur Bronzezeit hin nicht nachweisbar."
+      "Der Bauaufwand liefert außerhalb von Falbygden kein klares Zeichen: Auf Rügen ist er nicht nachweisbar ungleicher verteilt als in Westmecklenburg, und in Jütland wächst die Ungleichheit der Grabhügel zur Bronzezeit hin nicht nachweisbar.",
+      "In Flintbek stammt der meiste Bernstein aus zwei Gräbern. Dass er stärker konzentriert ist als Keramik, lässt sich mit 19 Grabanlagen aber nicht sichern."
     ],
     "en": [
       "These data do not demonstrate a fixed, supra-regional hierarchy. Three findings still matter for the main question.",
       "In Falbygden graves became smaller and at the same time more unequal: the later stone cists differ more in size than the older passage graves. This fits growing differences between burial communities but does not prove rank.",
       "The stone cists lie strikingly close to the old passage graves. Old monuments may have been used to support belonging or claims. The same bedrock and building material could also explain the pattern.",
       "The five regions analysed follow different courses through time. The data do not support a single moment at which hierarchy took hold everywhere.",
-      "Building effort gives no clear signal outside Falbygden: on Rügen it is not demonstrably more unequal than in western Mecklenburg, and in Jutland the inequality of burial mounds does not demonstrably grow towards the Bronze Age."
+      "Building effort gives no clear signal outside Falbygden: on Rügen it is not demonstrably more unequal than in western Mecklenburg, and in Jutland the inequality of burial mounds does not demonstrably grow towards the Bronze Age.",
+      "At Flintbek most amber comes from two tombs. With 19 monuments, however, it cannot be established that it is more concentrated than pottery."
     ]
   },
   "fragen": [
@@ -363,17 +365,51 @@
         "de": "Verlauf der 14C-Daten je Region (Linie) gegen den Bereich, der bei gleichem Verlauf zu erwarten wäre (grau, 95 %).",
         "en": "Course of radiocarbon dates per region (line) against the range expected under a common course (grey, 95 %)."
       }
+    },
+    {
+      "id": "F11",
+      "region": null,
+      "ergebnis": "offen",
+      "bezug": "1.3 H2, 1.11 H1",
+      "titel": {
+        "de": "Häuft sich Bernstein in wenigen Gräbern von Flintbek?",
+        "en": "Is amber concentrated in a few graves at Flintbek?"
+      },
+      "erwartung": {
+        "de": "Bei Hierarchie konzentrieren sich seltene Güter wie Bernstein stärker auf einzelne Grabanlagen als gewöhnliche Funde wie Keramik.",
+        "en": "With hierarchy, rare goods such as amber are more concentrated in single monuments than ordinary finds such as pottery."
+      },
+      "gegen": {
+        "de": "Perlen einer Kette gelangten zusammen ins Grab. Eine einzige Kette kann eine Anlage reich erscheinen lassen. Lange genutzte Gräber sammelten außerdem mehr Funde an.",
+        "en": "Beads of one necklace entered the grave together. A single necklace can make a monument look rich. Tombs in long use also gathered more finds."
+      },
+      "befund": {
+        "de": "Nicht nachgewiesen. Der Gini-Koeffizient liegt für Bernstein bei {F11.gini_selten:2}, für Keramik bei {F11.gini_haeufig:2} (Differenz {F11.differenz:2}, 95 %: {F11.intervall.0:2} bis {F11.intervall.1:2}, {F11.p:p}). Aus der Anlage LA 6 stammen {F11.erste.stueck} von {F11.summe.bernstein} Bernsteinstücken ({F11.erste.anteil:0} %), aus LA 5 weitere {F11.zweite.stueck}.",
+        "en": "Not demonstrated. The Gini coefficient is {F11.gini_selten:2} for amber and {F11.gini_haeufig:2} for pottery (difference {F11.differenz:2}, 95 %: {F11.intervall.0:2} to {F11.intervall.1:2}, {F11.p:p}). Monument LA 6 yielded {F11.erste.stueck} of {F11.summe.bernstein} pieces of amber ({F11.erste.anteil:0} %), LA 5 another {F11.zweite.stueck}."
+      },
+      "bedeutung": {
+        "de": "Bernstein war kein Vorrecht einzelner Anlagen: {F11.mit_bernstein} von {F11.n} enthielten mindestens ein Stück. Große Mengen kommen aber fast nur aus zwei Gräbern. Nach Gewicht ({F11.varianten.Gewicht statt Stückzahl.p:p}) und im Vergleich mit Steinartefakten ({F11.varianten.Steinartefakte statt Keramik.p:p}) ist Bernstein stärker konzentriert. Das sind Hinweise auf ungleiche Ausstattung, aber keine Bestätigung, denn ohne LA 6 verschwindet der Unterschied zur Keramik ({F11.varianten.ohne LA 6.p:p}).",
+        "en": "Amber was no privilege of single monuments: {F11.mit_bernstein} of {F11.n} held at least one piece. Large amounts, however, come almost only from two tombs. By weight ({F11.varianten.Gewicht statt Stückzahl.p:p}) and compared with stone artefacts ({F11.varianten.Steinartefakte statt Keramik.p:p}) amber is more concentrated. These are hints at unequal equipment but no confirmation, because without LA 6 the difference from pottery disappears ({F11.varianten.ohne LA 6.p:p})."
+      },
+      "grenzen": {
+        "de": "Gezählt ist je Grabanlage, nicht je Bestattung. Wer den Bernstein trug, ist unbekannt. In LA 6 lagen 37 Perlen laut Fundnotiz dicht beieinander, vermutlich ein Schmuckstück. Funde aus Kammer, Hügel und Gruben sind nicht getrennt, auch jüngere und ältere Keramik ist enthalten. Mit 19 Anlagen aus einer einzigen Kleinregion bleibt die Prüfung unsicher.",
+        "en": "The count is per monument, not per burial. Who wore the amber is unknown. In LA 6, according to the find notes, 37 beads lay close together, probably one ornament. Finds from chamber, mound and pits are not separated, and earlier and later pottery is included. With 19 monuments from one small area the test remains uncertain."
+      },
+      "abbildung": {
+        "de": "Links: Anteil jeder Grabanlage an allen Bernstein- und Keramikfunden, geordnet nach Bernstein. Rechts: beobachteter Unterschied der Gini-Koeffizienten gegen {perm} zufällige Vertauschungen.",
+        "en": "Left: share of each monument in all amber and pottery finds, ordered by amber. Right: observed difference in Gini coefficients against {perm} random swaps."
+      }
     }
   ],
   "luecken": [
     {
       "de": [
         "Seltene Güter in Gräbern (H2)",
-        "Es fehlen Grabinventare mit Beigaben je Bestattung."
+        "Flintbek (F11) zeigt Beigaben je Grabanlage. Für die Unterschiede zwischen Verstorbenen fehlen Inventare je Bestattung."
       ],
       "en": [
         "Rare goods in graves (H2)",
-        "Grave inventories with goods per burial are missing."
+        "Flintbek (F11) shows goods per monument. Inventories per burial are missing, so differences between the dead cannot be tested."
       ]
     },
     {
@@ -477,6 +513,14 @@
     [
       "Wunderlich, Müller und Behrens 2024, Open Archaeology 10(1), Methode der Aufwandsberechnung",
       "https://doi.org/10.1515/opar-2022-0357"
+    ],
+    [
+      "Mischka 2020, Flintbek: Merkmalsaufnahmen und 14C-Daten, Zenodo 6907423 (CC BY 4.0)",
+      "https://zenodo.org/records/6907423"
+    ],
+    [
+      "Mischka 2014, Flintbek and the absolute chronology of megalithic graves, Frühe Monumentalität 4, 125–143 (CC BY 4.0)",
+      "https://zenodo.org/records/1185286"
     ]
   ]
 }

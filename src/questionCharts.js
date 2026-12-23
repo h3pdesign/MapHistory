@@ -4,11 +4,11 @@ const words={
   de:{passage_grave:'Ganggräber',stone_cist:'Steinkisten',vergleich:'andere Denkmäler',graves:'Anzahl Gräber',length:'Kammerlänge in m',share:'Anteil der Gräber',sum:'Anteil an der Gesamtlänge',
     observed:'beobachtet',random:'Zufall',dist:'Abstand in m',median:'Median des Abstands in m',cum:'Anteil der Denkmäler',near:'Abstand zum nächsten Ganggrab in m',grave:'Gräber',settlement:'Siedlungen',enclosure:'Erdwerke',
     span:'Spanne von drei Daten in Jahren',spanDiff:'Gräber minus Siedlungen in Jahren',axes:'Beile',battle_axe:'Streitäxte',dagger:'Dolche',fields:'Unterschied der belegten Felder',bce:'v. Chr.',n:'n',
-    more:'mehr als erwartet',less:'weniger als erwartet',sites:'Fundplätze',dates:'Daten',quarter:'längstes Viertel',other:'übrige',SJA:'Seeland',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Westdeutscher Korridor',SHO:'Schleswig-Holstein',westmecklenburg:'Westmecklenburg',ruegen:'Rügen',einzelgrab:'Einzelgrabkultur',bronzezeit:'Ältere Bronzezeit',hours:'Arbeitsstunden in Tausend',hour:'Std.',hourSum:'Anteil an allen Arbeitsstunden'},
+    more:'mehr als erwartet',less:'weniger als erwartet',sites:'Fundplätze',dates:'Daten',quarter:'längstes Viertel',other:'übrige',SJA:'Seeland',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Westdeutscher Korridor',SHO:'Schleswig-Holstein',westmecklenburg:'Westmecklenburg',ruegen:'Rügen',einzelgrab:'Einzelgrabkultur',bronzezeit:'Ältere Bronzezeit',hours:'Arbeitsstunden in Tausend',hour:'Std.',hourSum:'Anteil an allen Arbeitsstunden',amber:'Bernstein',pottery:'Keramik',finds:'Anteil an allen Funden',giniDiff:'Gini Bernstein minus Gini Keramik'},
   en:{passage_grave:'Passage graves',stone_cist:'Stone cists',vergleich:'other monuments',graves:'Number of graves',length:'Chamber length in m',share:'Share of graves',sum:'Share of total length',
     observed:'observed',random:'chance',dist:'Distance in m',median:'Median distance in m',cum:'Share of monuments',near:'Distance to nearest passage grave in m',grave:'Graves',settlement:'Settlements',enclosure:'Enclosures',
     span:'Span of three dates in years',spanDiff:'Graves minus settlements in years',axes:'Work axes',battle_axe:'Battle axes',dagger:'Daggers',fields:'Difference in occupied squares',bce:'BCE',n:'n',
-    more:'more than expected',less:'fewer than expected',sites:'sites',dates:'dates',quarter:'longest quarter',other:'others',SJA:'Zealand',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Western German corridor',SHO:'Schleswig-Holstein',westmecklenburg:'Western Mecklenburg',ruegen:'Rügen',einzelgrab:'Single Grave culture',bronzezeit:'Early Bronze Age',hours:'Working hours in thousands',hour:'hrs',hourSum:'Share of all working hours'}
+    more:'more than expected',less:'fewer than expected',sites:'sites',dates:'dates',quarter:'longest quarter',other:'others',SJA:'Zealand',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Western German corridor',SHO:'Schleswig-Holstein',westmecklenburg:'Western Mecklenburg',ruegen:'Rügen',einzelgrab:'Single Grave culture',bronzezeit:'Early Bronze Age',hours:'Working hours in thousands',hour:'hrs',hourSum:'Share of all working hours',amber:'Amber',pottery:'Pottery',finds:'Share of all finds',giniDiff:'Gini of amber minus Gini of pottery'}
 }
 const W=760
 const f=n=>+n.toFixed(1)
@@ -127,6 +127,15 @@ const charts={
       out.push(path(j.map((_,n)=>at(e.spd[k],n)),`fill="none" stroke="${ink}" stroke-width="1.6"`))
     })
     return wrap(70+88*ids.length,'F6',out.join(''))
+  },
+  F11(e,t,lang) {
+    const rows=e.anlagen,p=panel([90,40,310,rows.length*15],[0,70],[0,rows.length],{xt:t.finds,x:7,y:0,xf:v=>v+' %'}),out=[p.svg,key(90,20,[[t.amber,young],[t.pottery,old]])]
+    rows.forEach(([site,,amber,pottery],i)=>{
+      const y=p.Y(rows.length-i-.5),a=100*amber/e.summe.bernstein,b=100*pottery/e.summe.keramik
+      out.push(text(82,y+4,'LA '+site,'text-anchor="end"'),line(p.X(a),y,p.X(b),y,`stroke="${grid}" stroke-width="3"`))
+      for(const [v,n,name,c] of [[b,pottery,t.pottery,old],[a,amber,t.amber,young]])out.push(`<circle cx="${f(p.X(v))}" cy="${f(y)}" r="4.5" fill="${c}" stroke="#fff"><title>LA ${site}, ${name}: ${n} (${num(lang,1)(v)} %)</title></circle>`)
+    })
+    return wrap(375,'F11',out.join('')+chance([470,40,260,285],e.histogramm,e.differenz,e.null_95,t,lang,t.giniDiff,2))
   }
 }
 Object.assign(charts,{F7:charts.F1,F8:charts.F1,F9:charts.F4,F10:charts.F6})
