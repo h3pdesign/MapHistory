@@ -6,10 +6,13 @@ struct Chart: Identifiable, Equatable {
     let name: [String]
     var meridian=0.0
     var bounds: [Double]?
+    /// Drawn as lines over the relief instead of a scan.
+    var vector=false
     static let relief=Chart(id:"",credit:"Natural Earth · MapHistory",name:["Relief only","Nur Relief"])
     static let all=[relief,
         Chart(id:"roberts1784",credit:"Henry Roberts · 1784",name:["1784 · Roberts","1784 · Roberts"],meridian:150),
         Chart(id:"sharpe1847",credit:"Lowry & Sharpe · 1847",name:["1847 · Lowry & Sharpe","1847 · Lowry & Sharpe"]),
+        Chart(id:"rome200",credit:"Itiner-e · Pleiades · AWMC",name:["200 · Roman Empire","200 · Römisches Reich"],vector:true),
         Chart(id:"spruner500",credit:"Karl von Spruner",name:["c. 500 · Spruner","ca. 500 · Spruner"],bounds:[-24,25,66,72]),
         Chart(id:"janvier1762",credit:"Jean Janvier · 1762 · David Rumsey Map Collection",name:["1762 · Janvier","1762 · Janvier"],bounds:[-34,28,76,74]),
         Chart(id:"europe1812",credit:"Andriveau-Goujon · David Rumsey Map Collection",name:["1812 · Andriveau-Goujon","1812 · Andriveau-Goujon"],bounds:[-24,28,56,66]),
@@ -19,7 +22,7 @@ struct Chart: Identifiable, Equatable {
 
     func image(detail:Bool)->UIImage? {
         switch id {
-        case "": nil
+        case "","rome200": nil
         case "sharpe1847": Bundle.main.path(forResource:id,ofType:"webp").flatMap { UIImage(contentsOfFile:$0) }
         // Keep the sharper sheets within the memory of the smallest Apple TV.
         default: CollectionFiles.image(detail && bounds != nil ? id+"-detail.webp":id+".webp",limit:6144)

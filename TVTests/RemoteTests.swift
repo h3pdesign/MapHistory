@@ -65,6 +65,19 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:10))
     }
 
+    /// The Roman world opens with its own map, and leaves it when another region is chosen.
+    func testRomanMap() {
+        let app=launch("history/2")
+        let credit=app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Itiner-e'")).firstMatch
+        XCTAssertTrue(credit.waitForExistence(timeout:30))
+        sleep(2)
+        snapshot("Roman Empire")
+        focus(app.buttons["Map"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Red dots are'")).firstMatch.waitForExistence(timeout:10))
+        snapshot("Roman Empire settings")
+    }
+
     /// Many events share the exact position of Alexandria, so all of them must open from the card and in full screen.
     func testSharedPlace() {
         let app=launch("history",["-find","Alexandria"])

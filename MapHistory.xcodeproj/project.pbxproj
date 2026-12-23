@@ -24,6 +24,7 @@
 		BFA527468A83382042E8D87D /* MapHistoryTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = D943E6F203C95809FDCE04E8 /* MapHistoryTV.swift */; };
 		C7311D2F79FC47ED76DAE259 /* sharpe1847.webp in Resources */ = {isa = PBXBuildFile; fileRef = 1FE52F5F06E1A92C361226F9 /* sharpe1847.webp */; };
 		CBA1A6BDC04DE9EEF33E67A8 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A50D46587A230C19B58B10A /* Theme.swift */; };
+		D6284A929C2FBF0D38FC4F16 /* RomanMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 280F9362D62C18898AF0D80D /* RomanMap.swift */; };
 		D6EBC2607E936D024654D8E5 /* expeditions.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = A70C49BED8CD27D970DF718C /* expeditions.sqlite */; };
 		E591A464D3B5225B9FAC79B4 /* MapHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A272BEC276DCA570433A3A23 /* MapHistory.swift */; };
 		ED5859D4246190E6F4410BBE /* TerrainModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1E1E0718D7ED072DD24A09 /* TerrainModel.swift */; };
@@ -46,6 +47,7 @@
 		032374E566C6058ADDAEBDC9 /* AtlasModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtlasModel.swift; sourceTree = "<group>"; };
 		1A2A88E821F60CD82F113701 /* ResearchTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResearchTV.swift; sourceTree = "<group>"; };
 		1FE52F5F06E1A92C361226F9 /* sharpe1847.webp */ = {isa = PBXFileReference; path = sharpe1847.webp; sourceTree = "<group>"; };
+		280F9362D62C18898AF0D80D /* RomanMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RomanMap.swift; sourceTree = "<group>"; };
 		2BFD3CDFFA30716ECDC55B80 /* WorldMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorldMap.swift; sourceTree = "<group>"; };
 		3A50D46587A230C19B58B10A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		3C9805C8FDAF304C33D5386B /* Input.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Input.swift; sourceTree = "<group>"; };
@@ -145,6 +147,7 @@
 				AB8DC45E3F340AE13EB12451 /* QuestionsTV.swift */,
 				66909B0A23B7027246626B5B /* RegionalTV.swift */,
 				1A2A88E821F60CD82F113701 /* ResearchTV.swift */,
+				280F9362D62C18898AF0D80D /* RomanMap.swift */,
 				BC1E1E0718D7ED072DD24A09 /* TerrainModel.swift */,
 				3A50D46587A230C19B58B10A /* Theme.swift */,
 				7684E21EEE28CDDEB8FE5D50 /* Timeline.swift */,
@@ -359,6 +362,7 @@
 				1C0F39A5E661211A3706F583 /* QuestionsTV.swift in Sources */,
 				AC1469655AB4CF7494957894 /* RegionalTV.swift in Sources */,
 				519F73F5545F6C80740D627D /* ResearchTV.swift in Sources */,
+				D6284A929C2FBF0D38FC4F16 /* RomanMap.swift in Sources */,
 				ED5859D4246190E6F4410BBE /* TerrainModel.swift in Sources */,
 				CBA1A6BDC04DE9EEF33E67A8 /* Theme.swift in Sources */,
 				7CF0A1F94FE739792EEB3E1C /* Timeline.swift in Sources */,
