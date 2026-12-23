@@ -4,7 +4,7 @@ Erzeugt mit `bericht.js`. Änderungen am Text gehören in `fragen.json`.
 
 **Wie etablierte sich soziale Hierarchie in der Jungsteinzeit?**
 
-Grundlage ist die Dissertation „Soziale Räume und Strukturen“. Sie setzt Hierarchie nicht voraus, sondern fragt, wie soziale Unterschiede zwischen 4000 und 1700 v. Chr. entstanden, sich verfestigten oder wieder aufgehoben wurden. Zehn Teilfragen übersetzen das in Prüfungen an realen, offenen Daten. F7 bis F10 erweitern die Prüfung um Rügen, Westmecklenburg, Jütland und Schleswig-Holstein. Die Regeln standen vor der Auswertung fest.
+Grundlage ist die Dissertation „Soziale Räume und Strukturen“. Sie setzt Hierarchie nicht voraus, sondern fragt, wie soziale Unterschiede zwischen 4000 und 1700 v. Chr. entstanden, sich verfestigten oder wieder aufgehoben wurden. Elf Teilfragen übersetzen das in Prüfungen an realen, offenen Daten. F7 bis F11 erweitern die Prüfung um Rügen, Westmecklenburg, Jütland und Schleswig-Holstein mit den Gräbern von Flintbek. Die Regeln standen vor der Auswertung fest.
 
 ## Antwort auf die Leitfrage
 
@@ -18,6 +18,8 @@ Die fünf ausgewerteten Regionen verlaufen zeitlich verschieden. Einen gemeinsam
 
 Der Bauaufwand liefert außerhalb von Falbygden kein klares Zeichen: Auf Rügen ist er nicht nachweisbar ungleicher verteilt als in Westmecklenburg, und in Jütland wächst die Ungleichheit der Grabhügel zur Bronzezeit hin nicht nachweisbar.
 
+In Flintbek stammt der meiste Bernstein aus zwei Gräbern. Dass er stärker konzentriert ist als Keramik, lässt sich mit 19 Grabanlagen aber nicht sichern.
+
 | | Frage | Ergebnis | p | p, gemeinsam korrigiert |
 |---|---|---|---|---|
 | F1 | Wurde der Bauaufwand für Gräber ungleicher? | Befund stützt die Erwartung | < 0,001 | 0,002 |
@@ -29,7 +31,8 @@ Der Bauaufwand liefert außerhalb von Falbygden kein klares Zeichen: Auf Rügen 
 | F7 | War der Bauaufwand der Großsteingräber auf Rügen ungleicher verteilt? | nicht nachgewiesen | 0,908 | 1,000 |
 | F8 | Wurde der Aufwand für Grabhügel zur Bronzezeit hin ungleicher? | nicht nachgewiesen | 0,434 | 1,000 |
 | F9 | Blieben Gräber in Schleswig-Holstein länger in Gebrauch als Siedlungen? | nicht nachgewiesen | 0,864 | 1,000 |
-| F10 | Folgt Schleswig-Holstein einem eigenen zeitlichen Verlauf? | nicht nachgewiesen | 0,104 | 0,416 |
+| F10 | Folgt Schleswig-Holstein einem eigenen zeitlichen Verlauf? | nicht nachgewiesen | 0,104 | 0,520 |
+| F11 | Häuft sich Bernstein in wenigen Gräbern von Flintbek? | nicht nachgewiesen | 0,105 | 0,520 |
 
 ## F1: Wurde der Bauaufwand für Gräber ungleicher?
 
@@ -231,9 +234,29 @@ Bezug zum Manuskript: 1.3 H5
 
 Gegenproben: ohne Muscheln, Speisereste und Torf: p = 0,065; nur Genauigkeit bis ± 60: p = 0,097.
 
+## F11: Häuft sich Bernstein in wenigen Gräbern von Flintbek?
+
+Bezug zum Manuskript: 1.3 H2, 1.11 H1
+
+**Erwartung bei Hierarchie:** Bei Hierarchie konzentrieren sich seltene Güter wie Bernstein stärker auf einzelne Grabanlagen als gewöhnliche Funde wie Keramik.
+
+**Gegenerklärung:** Perlen einer Kette gelangten zusammen ins Grab. Eine einzige Kette kann eine Anlage reich erscheinen lassen. Lange genutzte Gräber sammelten außerdem mehr Funde an.
+
+**Befund:** Nicht nachgewiesen. Der Gini-Koeffizient liegt für Bernstein bei 0,84, für Keramik bei 0,67 (Differenz 0,17, 95 %: -0,13 bis 0,31, p = 0,105). Aus der Anlage LA 6 stammen 193 von 305 Bernsteinstücken (63 %), aus LA 5 weitere 54.
+
+![F11](ergebnisse/abbildungen/F11.svg)
+
+*Links: Anteil jeder Grabanlage an allen Bernstein- und Keramikfunden, geordnet nach Bernstein. Rechts: beobachteter Unterschied der Gini-Koeffizienten gegen 4.999 zufällige Vertauschungen.*
+
+**Bedeutung:** Bernstein war kein Vorrecht einzelner Anlagen: 15 von 19 enthielten mindestens ein Stück. Große Mengen kommen aber fast nur aus zwei Gräbern. Nach Gewicht (p = 0,002) und im Vergleich mit Steinartefakten (p = 0,002) ist Bernstein stärker konzentriert. Das sind Hinweise auf ungleiche Ausstattung, aber keine Bestätigung, denn ohne LA 6 verschwindet der Unterschied zur Keramik (p = 0,599).
+
+**Grenzen:** Gezählt ist je Grabanlage, nicht je Bestattung. Wer den Bernstein trug, ist unbekannt. In LA 6 lagen 37 Perlen laut Fundnotiz dicht beieinander, vermutlich ein Schmuckstück. Funde aus Kammer, Hügel und Gruben sind nicht getrennt, auch jüngere und ältere Keramik ist enthalten. Mit 19 Anlagen aus einer einzigen Kleinregion bleibt die Prüfung unsicher.
+
+Gegenproben: Gewicht statt Stückzahl: p = 0,002; Steinartefakte statt Keramik: p = 0,002; ohne LA 6: p = 0,599; ohne Ganggräber: p = 0,017.
+
 ## Mit den vorhandenen Daten noch nicht prüfbar
 
-- **Seltene Güter in Gräbern (H2):** Es fehlen Grabinventare mit Beigaben je Bestattung.
+- **Seltene Güter in Gräbern (H2):** Flintbek (F11) zeigt Beigaben je Grabanlage. Für die Unterschiede zwischen Verstorbenen fehlen Inventare je Bestattung.
 - **Vermittelnde Orte im Netzwerk (H3):** Es fehlen belegte Beziehungen zwischen Fundplätzen, etwa Rohstoffherkunft.
 - **Dauerhafte Rangpositionen (H6):** Braucht dieselben Beziehungen in mehreren Zeitschnitten.
 - **Verwandtschaft und Vererbung:** Offene aDNA- und Isotopendaten sind noch nicht eingearbeitet.
@@ -253,3 +276,5 @@ Gegenproben: ohne Muscheln, Speisereste und Torf: p = 0,065; nur Genauigkeit b
 - [Brozio u. a. 2024, Begleitdaten, Zenodo 10535170 (CC BY 4.0)](https://zenodo.org/records/10535170)
 - [Laabs und Wunderlich 2025, Bauaufwand nordeuropäischer Grabmonumente (Universität Kiel), Zenodo 11357874 (CC BY 4.0)](https://zenodo.org/records/11357874)
 - [Wunderlich, Müller und Behrens 2024, Open Archaeology 10(1), Methode der Aufwandsberechnung](https://doi.org/10.1515/opar-2022-0357)
+- [Mischka 2020, Flintbek: Merkmalsaufnahmen und 14C-Daten, Zenodo 6907423 (CC BY 4.0)](https://zenodo.org/records/6907423)
+- [Mischka 2014, Flintbek and the absolute chronology of megalithic graves, Frühe Monumentalität 4, 125–143 (CC BY 4.0)](https://zenodo.org/records/1185286)

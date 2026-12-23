@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Schritt 2: die zehn Fragen nach REGELN.md auswerten. Liest daten/, schreibt ergebnisse/ergebnisse.json.
+"""Schritt 2: die elf Fragen nach REGELN.md auswerten. Liest daten/, schreibt ergebnisse/ergebnisse.json.
 
 Benötigt numpy, pandas und scipy. Laufzeit unter einer Minute.
 """
@@ -299,6 +299,29 @@ def f8(k):
                     'gleiche Hügel nur einmal': paar(j.drop_duplicates(['name', 'kennung', 'huegel_m3', 'periode']))})
 
 
+# --- F11: Bernstein in Flintbek ------------------------------------------------
+def f11(t):
+    def lauf(t, selten='bernstein', haeufig='keramik'):
+        a, b = (t[c].values / t[c].sum() for c in (selten, haeufig))
+        n, null, boot = len(t), [], []
+        for _ in range(N_PERM):
+            tausch = rng.random(n) < .5
+            null.append(gini(np.where(tausch, b, a)) - gini(np.where(tausch, a, b)))
+        while len(boot) < N_PERM:
+            i = rng.integers(n, size=n)
+            if a[i].sum() > 0:
+                boot.append(gini(a[i]) - gini(b[i]))
+        d = gini(a) - gini(b)
+        return null, dict(gini_selten=gini(a), gini_haeufig=gini(b), n=n, differenz=d, intervall=np.percentile(boot, [2.5, 97.5]), **null_info(null), p=p_wert(null, d))
+    null, haupt = lauf(t)
+    top = t.sort_values(['bernstein', 'keramik'], ascending=False)
+    return dict(**haupt, histogramm=hist(null, haupt['differenz']), summe=dict(bernstein=t.bernstein.sum(), keramik=t.keramik.sum()), mit_bernstein=(t.bernstein > 0).sum(),
+                erste=dict(stueck=top.bernstein.iloc[0], anteil=100 * top.bernstein.iloc[0] / t.bernstein.sum()), zweite=dict(stueck=top.bernstein.iloc[1]),
+                anlagen=[[x.la, x.bauform, x.bernstein, x.keramik] for x in top.itertuples()],
+                varianten={'Gewicht statt Stückzahl': lauf(t, 'bernstein_g', 'keramik_g')[1], 'Steinartefakte statt Keramik': lauf(t, haeufig='stein')[1],
+                           'ohne LA 6': lauf(t[t.la.ne('6')])[1], 'ohne Ganggräber': lauf(t[t.bauform.ne('Ganggrab')])[1]})
+
+
 if __name__ == '__main__':
     g, v, f, c14 = (lies(n + '.csv') for n in ('graeber-falbygden', 'vergleichsdenkmaeler-falbygden', 'einzelfunde-falbygden', 'c14'))
     g['mindestmass'] = g.mindestmass.astype(bool)
@@ -308,10 +331,11 @@ if __name__ == '__main__':
     k, sho = lies('bauaufwand-kiel.csv'), lies('c14-schleswig-holstein.csv')
     sechs = f6(pd.concat([c14, sho]), kurve, REGIONEN + ['SHO'])
     e |= dict(F7=f7(k), F8=f8(k), F9=f4(sho, kurve, ['SHO']), F10={**sechs, 'p': sechs['p_holm']['SHO'], 'varianten': {k: {**v, 'p': v['p_holm']['SHO']} for k, v in sechs['varianten'].items()}})
+    e['F11'] = f11(lies('flintbek-funde.csv'))
     for gruppe in (list(e)[:6], list(e)[6:]):
         for k, p in zip(gruppe, holm([e[k]['p'] for k in gruppe])):
             e[k]['p_gemeinsam'] = p
     json.dump(rund(dict(stand='2026-12-23', startwert=SEED, **e), 4), open(HIER / 'ergebnisse/ergebnisse.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    weg = {'laengen', 'lorenz', 'punkte', 'histogramm', 'x', 'kurven', 'plaetze', 'jahre', 'spd', 'lo', 'hi'}
+    weg = {'laengen', 'lorenz', 'punkte', 'histogramm', 'x', 'kurven', 'plaetze', 'jahre', 'spd', 'lo', 'hi', 'anlagen'}
     for k in e:
         print(k, json.dumps(rund({a: b for a, b in e[k].items() if a not in weg}), ensure_ascii=False, indent=1))
