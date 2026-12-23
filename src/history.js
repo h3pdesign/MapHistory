@@ -494,9 +494,10 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       }
     }
     for(;i<pool.length;i++)pool[i].hidden=true
-    names(ctx,shown,w,h)
+    return names(ctx,shown,w,h)
   }
   // Name the places of the most important markers wherever the text fits.
+  // Returns the areas in use so that a map below can keep its names clear of them.
   function names(ctx,shown,w,h){
     const boxes=shown.map(({x,y,half})=>[x-half-2,y-half-2,x+half+2,y+half+2])
     boxes.push([0,0,90,100],[w-70,h-210,w,h],[0,h-36,250,h])
@@ -517,6 +518,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       }
     }
     ctx.textBaseline='alphabetic'
+    return boxes
   }
   area.onchange=()=>{range=null;home();filter()}
   topics.onclick=e=>{
