@@ -32,6 +32,19 @@ Run `python3 scripts/history.py` to rebuild [the event database](public/history/
 
 The database uses [FTS5](https://sqlite.org/fts5.html) for text and [R*Tree](https://sqlite.org/rtree.html) for geographic and temporal bounds. The web viewer loads the compact index once (about 60 KB compressed), filters and groups it in memory, and requests descriptions in pages of 64. Grouping is tested with 50,000 events. This needs no server and works offline in the Mac app. Far beyond that size, query the SQLite file in a worker instead.
 
+## Research view
+
+[Open the research view](https://h3pdesign.github.io/MapHistory/#research) for a neutral thematic map of dated sites between 4000 and 1701 BCE. It has a coordinate frame, scale, 100-year slices, a site table and a 3D terrain. The rest of MapHistory keeps its look. Export a figure as SVG or 300 dpi PNG with its legend, sources and settings, or the filtered sites as CSV.
+
+The bundled datasets are the Danish register records for Aarhus and Bryrup. **Open data** reads files locally and uploads nothing:
+
+- An [ArchaeoScape](src/researchData.js) catalogue. Select `sources.csv` and `sites.csv` together, with `contexts.csv`, `c14.csv`, `relationships.csv` and a terrain GeoTIFF if available. Site coordinates may use EPSG 4326, 4258, 3857, 27700, 3006, WGS 84 UTM or ETRS89 UTM. The terrain must meet the requirements under [Bring your own data](#bring-your-own-data).
+- A finished ArchaeoScape atlas (`index.html`) with its networks, least-cost paths, water levels and test results.
+
+For a catalogue, the outline of a symbol shows how the site is dated: black for radiocarbon, broken for a typological frame that is assumed and not measured. The chart separates both. A dotted ring marks locations known only to 5 km or worse. Records whose source has a restricted `access_class` stay hidden until you switch them on, and figures and file names then say so.
+
+Files marked as synthetic are refused. A record counts if at least half of its dating interval lies in the period and the interval does not exceed the selected limit. The aoristic weight is the share of that interval within a slice. It assumes that every year is equally likely and is not a probability of use. Density also reflects survey intensity and preservation. Keep protected coordinates out of this repository, since the website is public.
+
 ## Apple TV
 
 Run `npm ci` before building the MapHistoryTV scheme for tvOS 18 or later. The build packages the shared battle data, regional sheets, elevation grids and sites alongside the two SQLite archives. The four collections run offline in English and German.

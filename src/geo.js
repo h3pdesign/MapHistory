@@ -74,7 +74,8 @@ export async function readDEM(buffer) {
     }
   }
   if (!Number.isFinite(min) || max-min > 30000) throw Error('Check the DEM elevations, units and NoData metadata.')
-  return { nx, ny, values, min, max, bounds, ...size }
+  const source = (await image.getGDALMetadata())?.source
+  return { nx, ny, values, min, max, bounds, ...size, ...(source && { source: String(source) }) }
 }
 
 export function geoTIFF(values, width, height, [w,s,e,n], credit = '') {
