@@ -1,0 +1,1569 @@
+id,name,kennung,typ,region,periode,beginn_bce,ende_bce,huegel_m3,aufwand_ohne_huegel_ph,aufwand_ph,beleg
+1000_10,Flensburg,LA 51,Grabhügel,übrige,Periode III,1300,1100,1909.97,0,1852.7,Aner/Kersten 1978
+1000_100,Sehestedt,LA 19,Grabhügel,übrige,Periode II,1500,1300,32474.68,0,31501.1,Aner/Kersten 1978
+1000_1000,Tømmerby,Dalsgǻrd A,Grabhügel,Jütland,Periode II,1500,1300,2850.94,0,2765.5,Aner/Kersten 2001
+1000_1001,Tømmerby,Kaerup-Frsøtrup A,Grabhügel,Jütland,Periode II,1500,1300,7411.37,0,7189.2,Aner/Kersten 2001
+1000_1002,Tømmerby,Langvad,Grabhügel,Jütland,Periode I,1750,1500,2349.05,0,2278.6,Aner/Kersten 2001
+1000_1003,Tømmerby,Langvad,Grabhügel,Jütland,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 2001
+1000_1005,Torup,Sverkilstrup,Grabhügel,übrige,Periode II-III,1500,1100,10875.51,0,10549.5,Aner/Kersten 1973
+1000_1006,Torup,Torpmagle,Grabhügel,übrige,Periode II,1500,1300,22807.97,0,22124.2,Aner/Kersten 1973
+1000_1008,Tvis,Sommerdal,Grabhügel,Jütland,Periode III,1300,1100,6446.02,0,6252.8,Aner/Kersten 1995
+1000_1009,Udby,Løserup,Grabhügel,übrige,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 1976
+1000_101,Fockbek,LA 14,Grabhügel,übrige,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 1978
+1000_1010,Udby,Skallerup,Grabhügel,übrige,Periode III,1300,1100,21755.31,0,21103.1,Aner/Kersten 1976
+1000_1012,Ulkebøl,Sønderskov,Grabhügel,übrige,Periode III,1300,1100,150.31,0,145.8,Aner/Kersten 1981
+1000_1013,Vallensbaek,Vallensbaek F,Grabhügel,übrige,Periode II-III,1500,1100,5568.35,0,5401.4,Aner/Kersten 1973
+1000_1014,Vamdrup,Vamdrup A,Grabhügel,Jütland,Periode II,1500,1300,4059.33,0,3937.6,Aner/Kersten 1986
+1000_1016,Vamdrup,Vester-Vamdrup A,Grabhügel,Jütland,Periode II,1500,1300,5996.38,0,5816.6,Aner/Kersten 1986
+1000_1019,Vamdrup,Vester-Vamdrup A,Grabhügel,Jütland,Periode II,1500,1300,29842.63,0,28947.9,Aner/Kersten 1986
+1000_1020,Vamdrup,Vester-Throsted A,Grabhügel,Jütland,Periode II,1500,1300,35256.56,0,34199.6,Aner/Kersten 1986
+1000_1023,Vedsted,Arnitlund,Grabhügel,Jütland,Periode II,1500,1300,3419.65,0,3317.1,Aner/Kersten 1984
+1000_1025,Vedsted,Over-Jerstal,Grabhügel,Jütland,Periode I,1750,1500,2349.05,0,2278.6,Aner/Kersten 1984
+1000_1026,Vejen,Skodborghus,Grabhügel,Jütland,Periode III,1300,1100,1529.16,0,1483.3,Aner/Kersten 1986
+1000_1028,Veksø,Veksø A,Grabhügel,Jütland,Periode III,1300,1100,2349.05,0,2278.6,Aner/Kersten 1973
+1000_1029,Vellerup,Vellerup,Grabhügel,übrige,Periode II,1500,1300,16975.75,0,16466.8,Aner/Kersten 1973
+1000_103,Nebel,LA 90,Grabhügel,übrige,Periode II,1500,1300,4774.18,0,4631.1,Aner/Kersten 1979
+1000_1030,Vester-Marie,Sosegård B,Grabhügel,übrige,Periode III,1300,1100,3126.6,0,3032.9,Aner/Kersten 1977
+1000_1033,Vester-Vandet,Skǻrupgǻrd B,Grabhügel,Jütland,Periode III,1300,1100,2349.05,0,2278.6,Aner/Kersten 2001
+1000_1034,Vester-Vandet,Skǻrupgǻrd,Grabhügel,Jütland,Periode III,1300,1100,1712.54,0,1661.2,Aner/Kersten 2001
+1000_1035,Vestervig,Foldbjerg,Grabhügel,Jütland,Periode III,1300,1100,9622.09,0,9333.6,Aner/Kersten 2001
+1000_1037,Viby,Bøgebjerg,Grabhügel,Jütland,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 1977
+1000_1039,Vigsø,Tovsgǻrd A,Grabhügel,Jütland,Periode III,1300,1100,2850.94,0,2765.5,Aner/Kersten 2001
+1000_104,Nebel,LA 91,Grabhügel,übrige,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 1979
+1000_1040,Visby,Nørre-Hedegård,Grabhügel,Jütland,Periode III,1300,1100,3126.6,0,3032.9,Aner/Kersten 2001
+1000_1041,Visby,Nørre-Hedegård,Grabhügel,Jütland,Periode III,1300,1100,2850.94,0,2765.5,Aner/Kersten 2001
+1000_1042,Visby,Visby B,Grabhügel,Jütland,Periode III,1300,1100,2850.94,0,2765.5,Aner/Kersten 2001
+1000_1047,Vorbasse,Lille-Almstok,Grabhügel,Jütland,Periode III,1300,1100,4059.33,0,3937.6,Aner/Kersten 1986
+1000_1049,Vorgod,Barde,Grabhügel,Jütland,Periode II,1500,1300,16975.75,0,16466.8,Aner/Kersten 1995
+1000_1050,Waren,Hallalit,Grabhügel,übrige,Periode III,1300,1100,7411.37,0,7189.2,Schubart 1972
+1000_1051,Ydby,Sinnerup,Grabhügel,Jütland,Periode III,1300,1100,696.04,0,675.2,Aner/Kersten 2001
+1000_1052,Altencelle,Altencelle 1,Grabhügel,übrige,Periode I,1750,1500,1615.5,0,1567.1,Laux 1971
+1000_1053,Altenhagen,Altenhagen D1,Grabhügel,übrige,Periode II,1500,1300,1114.74,0,1081.3,Laux 1971
+1000_1054,Altenhagen,Altenhagen F,Grabhügel,übrige,Periode I,1750,1500,2561.91,0,2485.1,Laux 1971
+1000_1055,Altenhagen,Altenhagen A,Grabhügel,übrige,Periode I,1750,1500,2591.93,0,2514.2,Laux 1971
+1000_1059,Baven,Baven A1,Grabhügel,übrige,Periode I,1750,1500,6446.02,0,6252.8,Laux 1971
+1000_106,Nebel,LA 96,Grabhügel,übrige,Periode III,1300,1100,5996.38,0,5816.6,Aner/Kersten 1979
+1000_1061,Behringen,Behringen C,Grabhügel,übrige,Periode I,1750,1500,238.7,0,231.5,Laux 1971
+1000_1062,Behringen,Behringen B,Grabhügel,übrige,Periode II,1500,1300,926.38,0,898.6,Laux 1971
+1000_1070,Bleckmar,Bleckmar A1,Grabhügel,übrige,Periode III,1300,1100,4407.01,0,4274.9,Laux 1971
+1000_1073,Bleckmar,Bleckmar D,Grabhügel,übrige,Periode I,1750,1500,805.75,0,781.6,Laux 1971
+1000_1075,Bleckmar,Bleckmar G3,Grabhügel,übrige,Periode II,1500,1300,2591.93,0,2514.2,Laux 1971
+1000_1077,Bockel,Bockel B,Grabhügel,übrige,Periode I,1750,1500,3859.77,0,3744.1,Laux 1971
+1000_1078,Boitzen,Ehestorf,Grabhügel,übrige,Periode II,1500,1300,1529.16,0,1483.3,Laux 1971
+1000_108,Nebel,LA 108,Grabhügel,übrige,Periode I,1750,1500,1909.97,0,1852.7,Aner/Kersten 1979
+1000_1084,Bonstorf,Bonstorf A1,Grabhügel,übrige,Periode II,1500,1300,1425.81,0,1383.1,Laux 1971
+1000_1091,Deutsch-Evern,Deutsch-Evern B1,Grabhügel,übrige,Periode III,1300,1100,4059.33,0,3937.6,Laux 1971
+1000_1093,Dohnsen,Dohnsen F 1,Grabhügel,übrige,Periode I,1750,1500,2349.05,0,2278.6,Laux 1971
+1000_1095,Dohnsen,Dohnsen G,Grabhügel,übrige,Periode III,1300,1100,238.7,0,231.5,Laux 1971
+1000_1099,Dohnsen,Dohnsen,Grabhügel,übrige,Periode I,1750,1500,356.42,0,345.7,Laux 1971
+1000_1100,Dorfmark,Dorfmark C1,Grabhügel,übrige,Periode I,1750,1500,2349.05,0,2278.6,Laux 1971
+1000_1110,Hagen,Hagen C,Grabhügel,übrige,Periode I,1750,1500,1202.8,0,1166.7,Laux 1971
+1000_1117,Hohne,Hohne D,Grabhügel,übrige,Periode III,1300,1100,1058.61,0,1026.9,Laux 1971
+1000_1118,Hohne,Hohne H,Grabhügel,übrige,Periode I,1750,1500,1114.74,0,1081.3,Laux 1971
+1000_1119,Hohne,Hohne B,Grabhügel,übrige,Periode II,1500,1300,2396.46,0,2324.6,Laux 1971
+1000_112,Nebel,LA 127,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1979
+1000_1120,Hohne,Hohne F,Grabhügel,übrige,Periode II,1500,1300,2850.94,0,2765.5,Laux 1971
+1000_1121,Hohne,Hohne K,Grabhügel,übrige,Periode I,1750,1500,1459.71,0,1415.9,Laux 1971
+1000_1122,Hollenstedt,Hollenstedt,Grabhügel,übrige,Periode II,1500,1300,2850.94,0,2765.5,Laux 1971
+1000_1127,Kolkhagen,Kolkhagen G1,Grabhügel,übrige,Periode II,1500,1300,1909.97,0,1852.7,Laux 1971
+1000_1129,Manhorn,Manhorn 1,Grabhügel,übrige,Periode I,1750,1500,4580.77,0,4443.4,Laux 1971
+1000_1131,Manhorn,Manhorn A,Grabhügel,übrige,Periode III,1300,1100,2959.24,0,2870.5,Laux 1971
+1000_1134,Marmstorf,Hamburg-Marmstorf E,Grabhügel,übrige,Periode III,1300,1100,1202.8,0,1166.7,Laux 1971
+1000_1139,Revenahe,Revenahe A1,Grabhügel,übrige,Periode I,1750,1500,3730.39,0,3618.6,Laux 1971
+1000_1148,Wardböhmen,Wardböhmen H1,Grabhügel,übrige,Periode II,1500,1300,1885.46,0,1828.9,Laux 1971
+1000_1150,Wardböhmen,Wardböhmen A1,Grabhügel,übrige,Periode II,1500,1300,1202.8,0,1166.7,Laux 1971
+1000_1151,Wardböhmen,Wardböhmen E1,Grabhügel,übrige,Periode III,1300,1100,2797.94,0,2714.1,Laux 1971
+1000_1152,Wardböhmen,Wardböhmen T,Grabhügel,übrige,Periode III,1300,1100,412.57,0,400.2,Laux 1971
+1000_1153,Wardböhmen,Wardböhmen S,Grabhügel,übrige,Periode II,1500,1300,1202.8,0,1166.7,Laux 1971
+1000_1154,Wardböhmen,Wardböhmen K2,Grabhügel,übrige,Periode II,1500,1300,4407.01,0,4274.9,Laux 1971
+1000_1156,Wardböhmen,Wardböhmen C1,Grabhügel,übrige,Periode I,1750,1500,901.35,0,874.3,Laux 1971
+1000_1157,Wardböhmen,Wardböhmen D1,Grabhügel,übrige,Periode II,1500,1300,1615.5,0,1567.1,Laux 1971
+1000_1159,Wardböhmen,Wardböhmen N4,Grabhügel,übrige,Periode III,1300,1100,4774.18,0,4631.1,Laux 1971
+1000_116,Nebel,LA 161,Grabhügel,übrige,Periode II,1500,1300,4407.01,0,4274.9,Aner/Kersten 1979
+1000_1160,Wardböhmen,Wardböhmen I,Grabhügel,übrige,Periode III,1300,1100,1058.61,0,1026.9,Laux 1971
+1000_1162,Wardböhmen,Wardböhmen E1,Grabhügel,übrige,Periode III,1300,1100,2850.94,0,2765.5,Laux 1971
+1000_1164,Wardböhmen,Wardböhmen Q1,Grabhügel,übrige,Periode I,1750,1500,2662.92,0,2583.1,Laux 1971
+1000_1169,Große Heide,Oldenstedt,Grabhügel,übrige,Periode II,1500,1300,2850.94,0,2765.5,Geschwinde 2000
+1000_117,Nebel,LA 173,Grabhügel,übrige,Periode III,1300,1100,4407.01,0,4274.9,Aner/Kersten 1979
+1000_1170,Große Heide,Oldenstedt,Grabhügel,übrige,Periode III,1300,1100,2121.97,0,2058.4,Geschwinde 2000
+1000_1173,Wittenwater,Wittenwater,Grabhügel,übrige,Periode III,1300,1100,2850.94,0,2765.5,Hage 2009
+1000_118,Nebel,LA 178,Grabhügel,übrige,Periode I,1750,1500,2349.05,0,2278.6,Aner/Kersten 1979
+1000_1180,Frielingen,Frielingen,Grabhügel,übrige,Periode II,1400,1300,988.47,0,958.8,Görner 2002
+1000_1181,Frielingen,Frielingen,Grabhügel,übrige,Periode II,1400,1300,507.45,0,492.2,Görner 2002
+1000_1182,Frielingen,Frielingen,Grabhügel,übrige,Periode II,1500,1400,926.38,0,898.6,Görner 2002
+1000_1189,Agernæs Møllegård,1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,86.97,0,84.4,kulturarv.dk [14.01.2022]
+1000_119,Nebel,LA 190,Grabhügel,übrige,Periode II,1500,1300,4774.18,0,4631.1,Aner/Kersten 1979
+1000_1190,Brandsbølmark,Brandsbølmark 1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,696.04,0,675.2,kulturarv.dk [14.01.2022]
+1000_1191,Brandsbølmark,Brandsbølmark 2,Grabhügel,übrige,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,kulturarv.dk [14.01.2022]
+1000_121,Nebel,LA 203,Grabhügel,übrige,Periode II,1500,1300,4774.18,0,4631.1,Aner/Kersten 1979
+1000_123,Nebel,LA 206,Grabhügel,übrige,Periode III,1300,1100,4059.33,0,3937.6,Aner/Kersten 1979
+1000_13,Kleinwohlstrup,LA 16,Grabhügel,übrige,Periode I,1750,1500,5568.35,0,5401.4,Aner/Kersten 1978
+1000_131,Norddorf,LA 16,Grabhügel,übrige,Periode III,1300,1100,2349.05,0,2278.6,Aner/Kersten 1979
+1000_133,Norddorf,LA 27,Grabhügel,übrige,Periode I,1750,1500,696.04,0,675.2,Aner/Kersten 1979
+1000_141,Süderende,LA 8,Grabhügel,übrige,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 1979
+1000_142,Hedehusum,LA 1,Grabhügel,übrige,Periode III,1300,1100,356.42,0,345.7,Aner/Kersten 1979
+1000_144,Hedehusum,LA 3,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1979
+1000_145,Hedehusum,LA 4,Grabhügel,übrige,Periode III,1300,1100,18793.17,0,18229.8,Aner/Kersten 1979
+1000_151,Utersum,LA 12,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1979
+1000_152,Utersum,LA 15,Grabhügel,übrige,Periode II,1500,1300,29842.63,0,28947.9,Aner/Kersten 1979
+1000_154,Kampen,LA 9,Grabhügel,Jütland,Periode II,1500,1300,926.38,0,898.6,Aner/Kersten 1979
+1000_155,Kampen,LA 10,Grabhügel,Jütland,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 1979
+1000_156,Kampen,LA 11,Grabhügel,Jütland,Periode II,1500,1300,6446.02,0,6252.8,Aner/Kersten 1979
+1000_157,Kampen,LA 12,Grabhügel,Jütland,Periode II,1500,1300,13700.35,0,13289.6,Aner/Kersten 1979
+1000_159,Kampen,LA 15,Grabhügel,Jütland,Periode II,1500,1300,6446.02,0,6252.8,Aner/Kersten 1979
+1000_161,Kampen,LA 21,Grabhügel,Jütland,Periode III,1300,1100,356.42,0,345.7,Aner/Kersten 1979
+1000_163,Kampen,LA 55,Grabhügel,Jütland,Periode II,1500,1300,2850.94,0,2765.5,Aner/Kersten 1979
+1000_167,Kampen,LA 91,Grabhügel,Jütland,Periode I,1750,1500,8468.86,0,8215.0,Aner/Kersten 1979
+1000_174,Kampen,LA 115,Grabhügel,Jütland,Periode II,1500,1300,6446.02,0,6252.8,Aner/Kersten 1979
+1000_176,Kampen,LA 121,Grabhügel,Jütland,Periode III,1300,1100,8468.86,0,8215.0,Aner/Kersten 1979
+1000_179,Kampen,LA 126,Grabhügel,Jütland,Periode II,1500,1300,2850.94,0,2765.5,Aner/Kersten 1979
+1000_184,Keitum,LA 20,Grabhügel,Jütland,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1979
+1000_185,Keitum,LA 21,Grabhügel,Jütland,Periode III,1300,1100,1712.54,0,1661.2,Aner/Kersten 1979
+1000_186,Keitum,LA 42,Grabhügel,Jütland,Periode III,1300,1100,926.38,0,898.6,Aner/Kersten 1979
+1000_187,Keitum,LA 47,Grabhügel,Jütland,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 1979
+1000_188,Keitum,LA 48,Grabhügel,Jütland,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1979
+1000_189,Keitum,LA 52,Grabhügel,Jütland,Periode II,1500,1300,7411.37,0,7189.2,Aner/Kersten 1979
+1000_190,Keitum,LA 64,Grabhügel,Jütland,Periode III,1300,1100,14475.57,0,14041.6,Aner/Kersten 1979
+1000_191,Keitum,LA 69,Grabhügel,Jütland,Periode I,1750,1500,1909.97,0,1852.7,Aner/Kersten 1979
+1000_195,Morsum,LA 8,Grabhügel,Jütland,Periode II,1500,1300,1909.97,0,1852.7,Aner/Kersten 1979
+1000_196,Morsum,LA 9,Grabhügel,Jütland,Periode III,1300,1100,1058.61,0,1026.9,Aner/Kersten 1979
+1000_197,Morsum,LA 10,Grabhügel,Jütland,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1979
+1000_198,Morsum,LA 11,Grabhügel,Jütland,Periode III,1300,1100,1909.97,0,1852.7,Aner/Kersten 1979
+1000_199,Morsum,LA 12,Grabhügel,Jütland,Periode III,1300,1100,2850.94,0,2765.5,Aner/Kersten 1979
+1000_200,Morsum,LA 14,Grabhügel,Jütland,Periode III,1300,1100,696.04,0,675.2,Aner/Kersten 1979
+1000_201,Morsum,LA 16,Grabhügel,Jütland,Periode III,1300,1100,4407.01,0,4274.9,Aner/Kersten 1979
+1000_202,Morsum,LA 22,Grabhügel,Jütland,Periode I,1750,1500,2850.94,0,2765.5,Aner/Kersten 1979
+1000_206,Morsum,LA 351,Grabhügel,Jütland,Periode III,1300,1100,3419.65,0,3317.1,Aner/Kersten 1979
+1000_209,Tinnum,LA 10,Grabhügel,Jütland,Periode I,1750,1500,6446.02,0,6252.8,Aner/Kersten 1979
+1000_214,Tinnum,LA 34,Grabhügel,Jütland,Periode III,1300,1100,1202.8,0,1166.7,Aner/Kersten 1979
+1000_215,Tinnum,LA 25,Grabhügel,Jütland,Periode III,1300,1100,7411.37,0,7189.2,Aner/Kersten 1979
+1000_216,Tinnum,LA 38,Grabhügel,Jütland,Periode III,1300,1100,3419.65,0,3317.1,Aner/Kersten 1979
+1000_218,Tinnum,LA 43,Grabhügel,Jütland,Periode I,1750,1500,4059.33,0,3937.6,Aner/Kersten 1979
+1000_22,Gottrupel,LA 18,Grabhügel,übrige,Periode II,1500,1300,1202.8,0,1166.7,Aner/Kersten 1978
+1000_227,Wenningstedt,LA 14,Grabhügel,Jütland,Periode III,1300,1100,1529.16,0,1483.3,Aner/Kersten 1979
+1000_228,Wenningstedt,LA 16,Grabhügel,Jütland,Periode III,1300,1100,1529.16,0,1483.3,Aner/Kersten 1979
+1000_229,Wenningstedt,LA 18,Grabhügel,Jütland,Periode III,1300,1100,7411.37,0,7189.2,Aner/Kersten 1979
+1000_23,Handewitt,LA 10,Grabhügel,übrige,Periode III,1300,1100,9622.09,0,9333.6,Aner/Kersten 1978
+1000_231,Wenningstedt,LA 62,Grabhügel,Jütland,Periode I,1750,1500,1909.97,0,1852.7,Aner/Kersten 1979
+1000_232,Westerland,LA 8,Grabhügel,Jütland,Periode III,1300,1100,14149.26,0,13725.1,Aner/Kersten 1979
+1000_235,Ahrenviöl,LA 2,Grabhügel,übrige,Periode III,1300,1100,6917.51,0,6710.1,Aner/Kersten 1979
+1000_239,Breklum,LA 5,Grabhügel,übrige,Periode III,1300,1100,13700.35,0,13289.6,Aner/Kersten 1979
+1000_242,Drelsdorf,LA 33,Grabhügel,übrige,Periode III,1300,1100,3126.6,0,3032.9,Aner/Kersten 1979
+1000_250,Ramstedt,LA 1,Grabhügel,übrige,Periode II,1500,1300,18793.17,0,18229.8,Aner/Kersten 1979
+1000_251,Ramstedt,LA 22,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1979
+1000_257,Arkebek,Arkebek,Grabhügel,übrige,Periode III,1300,1100,10875.51,0,10549.5,Aner/Kersten 1991
+1000_262,Gaushorn,LA 11,Grabhügel,übrige,Periode II,1500,1300,10875.51,0,10549.5,Aner/Kersten 1991
+1000_267,Glüsing,Glüsing,Grabhügel,übrige,Periode I,1750,1500,38192.91,0,37047.9,Aner/Kersten 1991
+1000_268,Glüsing,LA 17,Grabhügel,übrige,Periode II,1500,1300,4059.33,0,3937.6,Aner/Kersten 1991
+1000_270,Ostrohe,LA 3,Grabhügel,übrige,Periode II,1500,1300,3419.65,0,3317.1,Aner/Kersten 1991
+1000_271,Hemmingstedt,LA 9,Grabhügel,übrige,Periode II,1500,1300,29842.63,0,28947.9,Aner/Kersten 1991
+1000_272,Hövede,Hövede,Grabhügel,übrige,Periode II,1500,1300,41288.42,0,40050.6,Aner/Kersten 1991
+1000_273,Hövede,Hövede,Grabhügel,übrige,Periode II,1500,1300,18793.17,0,18229.8,Aner/Kersten 1991
+1000_274,Hövede,Hövede,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1991
+1000_275,Hövede,Hövede,Grabhügel,übrige,Periode III,1300,1100,3419.65,0,3317.1,Aner/Kersten 1991
+1000_276,Kuden,Kuden,Grabhügel,übrige,Periode II,1500,1300,805.75,0,781.6,Aner/Kersten 1991
+1000_277,Pahlkrug,LA 1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Aner/Kersten 1991
+1000_278,Quickborn,Quickborn,Grabhügel,übrige,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 1991
+1000_279,Schafstedt,LA 20,Grabhügel,übrige,Periode I,1750,1500,16975.75,0,16466.8,Aner/Kersten 1991
+1000_280,Schalkholz,Schalkholz,Grabhügel,übrige,Periode III,1300,1100,35256.56,0,34199.6,Aner/Kersten 1991
+1000_281,Süderheistedt,Süderhastedt,Grabhügel,übrige,Periode III,1300,1100,21139.77,0,20506.0,Aner/Kersten 1991
+1000_282,Süderheistedt,Süderheistedt,Grabhügel,übrige,Periode III,1300,1100,10875.51,0,10549.5,Aner/Kersten 1991
+1000_283,Tensbüttel,LA 55,Grabhügel,übrige,Periode I,1750,1500,5568.35,0,5401.4,Aner/Kersten 1991
+1000_284,Windbergen,Windbergen,Grabhügel,übrige,Periode III,1300,1100,1909.97,0,1852.7,Aner/Kersten 1991
+1000_285,Besdorf,LA 21,Grabhügel,übrige,Periode II,1500,1300,356.42,0,345.7,Aner/Kersten 1993
+1000_286,Drage,Drage,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1993
+1000_287,Drage,LA 5,Grabhügel,übrige,Periode II-III,1500,1100,9622.09,0,9333.6,Aner/Kersten 1993
+1000_288,Drage,LA 6,Grabhügel,übrige,Periode II,1500,1300,1909.97,0,1852.7,Aner/Kersten 1993
+1000_289,Drage,LA 9,Grabhügel,übrige,Periode III,1300,1100,696.04,0,675.2,Aner/Kersten 1993
+1000_292,Hohenaspe,LA 9,Grabhügel,übrige,Periode I,1750,1500,2349.05,0,2278.6,Aner/Kersten 1993
+1000_294,Hohenlockstedt,LA 70,Grabhügel,übrige,Periode II,1500,1300,3419.65,0,3317.1,Aner/Kersten 1993
+1000_297,Hohenlockstedt,LA 74,Grabhügel,übrige,Periode I,1750,1500,4774.18,0,4631.1,Aner/Kersten 1993
+1000_298,Hohenlockstedt,LA 74,Grabhügel,übrige,Periode I,1750,1500,4774.18,0,4631.1,Aner/Kersten 1993
+1000_300,Hohenlockstedt,LA 81,Grabhügel,übrige,Periode II,1500,1300,6446.02,0,6252.8,Aner/Kersten 1993
+1000_301,Hohenlockstedt,LA 82,Grabhügel,übrige,Periode I,1750,1500,1909.97,0,1852.7,Aner/Kersten 1993
+1000_303,Eversdorf,LA 9,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1993
+1000_304,Eversdorf,LA 10,Grabhügel,übrige,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 1993
+1000_306,Kaaks,LA 14,Grabhügel,übrige,Periode II,1500,1300,1909.97,0,1852.7,Aner/Kersten 1993
+1000_310,Looft,LA 1,Grabhügel,übrige,Periode II,1500,1300,926.38,0,898.6,Aner/Kersten 1993
+1000_311,Looft,LA 6,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1993
+1000_313,Mühlenbarbek,LA 1-6,Grabhügel,übrige,Periode III,1300,1100,696.04,0,675.2,Aner/Kersten 1993
+1000_315,Wrack,LA 15,Grabhügel,übrige,Periode III,1300,1100,1202.8,0,1166.7,Aner/Kersten 1993
+1000_316,Oldenborstel,LA 12,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1993
+1000_317,Ottenbüttel,LA 20,Grabhügel,übrige,Periode II,1500,1300,51568.15,0,50022.1,Aner/Kersten 1993
+1000_32,Harrislee,LA 32,Grabhügel,Jütland,Periode II,1500,1300,18793.17,0,18229.8,Aner/Kersten 1978
+1000_320,Peissen,LA 3,Grabhügel,übrige,Einzelgrabkultur,2800,2300,7411.37,0,7189.2,Aner/Kersten 1993
+1000_322,Pöschendorf,LA 8,Grabhügel,übrige,Periode II,1500,1300,4059.33,0,3937.6,Aner/Kersten 1993
+1000_325,Puls,LA 47,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1993
+1000_327,Reher,Reher,Grabhügel,übrige,Periode I,1750,1500,1058.61,0,1026.9,Aner/Kersten 1993
+1000_33,Harrislee,LA 33,Grabhügel,Jütland,Periode III,1300,1100,7411.37,0,7189.2,Aner/Kersten 1978
+1000_330,Reher,LA 23,Grabhügel,übrige,Periode III,1300,1100,3419.65,0,3317.1,Aner/Kersten 1993
+1000_331,Reher,LA 38,Grabhügel,übrige,Periode III,1300,1100,238.7,0,231.5,Aner/Kersten 1993
+1000_332,Reher,Reher,Grabhügel,übrige,Periode I,1750,1500,696.04,0,675.2,Aner/Kersten 1993
+1000_335,Vaale,Vaale,Grabhügel,übrige,Periode II,1500,1300,2850.94,0,2765.5,Aner/Kersten 1993
+1000_336,Vaale,Vaale,Grabhügel,übrige,Periode II,1500,1300,1202.8,0,1166.7,Aner/Kersten 1993
+1000_337,Warringholz,LA 19,Grabhügel,übrige,Periode II,1500,1300,507.45,0,492.2,Aner/Kersten 1993
+1000_339,Bargstedt,LA 2,Grabhügel,übrige,Periode I,1750,1500,5568.35,0,5401.4,Aner/Kersten 2005
+1000_342,Bendorf,LA 16,Grabhügel,übrige,Periode III,1300,1100,238.7,0,231.5,Aner/Kersten 2005
+1000_344,Flintbek,LA 1,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 2005
+1000_347,Flintbek,LA 60,Grabhügel,übrige,Periode II,1500,1300,21755.31,0,21103.1,Aner/Kersten 2005
+1000_348,Flintbek,LA 122,Grabhügel,übrige,Periode II,1500,1300,16112.75,0,15629.7,Aner/Kersten 2005
+1000_35,Kluesries,LA 3,Grabhügel,Jütland,Periode II,1500,1300,10875.51,0,10549.5,Aner/Kersten 1978
+1000_352,Grevenkrug,LA 2,Grabhügel,übrige,Periode III,1300,1100,200.09,0,194.1,Aner/Kersten 2005
+1000_353,Grevenkrug,LA 2,Grabhügel,übrige,Periode III,1300,1100,542.05,0,525.8,Aner/Kersten 2005
+1000_354,Grevenkrug,LA 3,Grabhügel,übrige,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Aner/Kersten 2005
+1000_358,Hademarschen,LA 24,Grabhügel,übrige,Periode III,1300,1100,1202.8,0,1166.7,Aner/Kersten 2005
+1000_360,Hademarschen,LA 31,Grabhügel,übrige,Periode II,1500,1300,1529.16,0,1483.3,Aner/Kersten 2005
+1000_361,Jahrsdorf,LA 38,Grabhügel,übrige,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 2005
+1000_366,Nortorf,LA 3,Grabhügel,übrige,Periode III,1300,1100,2591.93,0,2514.2,Aner/Kersten 2005
+1000_367,Schülp,LA 33,Grabhügel,übrige,Periode II-III,1500,1100,14475.57,0,14041.6,Aner/Kersten 2005
+1000_368,Schülp,LA 35,Grabhügel,übrige,Periode I,1750,1500,10875.51,0,10549.5,Aner/Kersten 2005
+1000_369,Liesbüttel,LA 22,Grabhügel,übrige,Periode II,1500,1300,1202.8,0,1166.7,Aner/Kersten 2005
+1000_372,Jarsdorf,LA 96,Grabhügel,übrige,Periode III,1300,1100,696.04,0,675.2,Aner/Kersten 2005
+1000_374,Jarsdorf,LA 15,Grabhügel,übrige,Periode II,1500,1300,9622.09,0,9333.6,Aner/Kersten 2005
+1000_376,Jarsdorf,LA 18,Grabhügel,übrige,Periode II,1500,1300,4774.18,0,4631.1,Aner/Kersten 2005
+1000_378,Jarsdorf,LA 19,Grabhügel,übrige,Periode II,1500,1300,2850.94,0,2765.5,Aner/Kersten 2005
+1000_379,Jarsdorf,LA 24,Grabhügel,übrige,Periode II,1500,1300,1529.16,0,1483.3,Aner/Kersten 2005
+1000_38,Janneby,LA 17,Grabhügel,übrige,Periode II,1500,1300,10875.51,0,10549.5,Aner/Kersten 1978
+1000_382,Thaden,LA 49,Grabhügel,übrige,Periode II,1500,1300,2850.94,0,2765.5,Aner/Kersten 2005
+1000_383,Gadeland,LA 65,Grabhügel,übrige,Periode II,1500,1300,6446.02,0,6252.8,Aner/Kersten 2005
+1000_384,Gadeland,LA 8,Grabhügel,übrige,Periode II,1500,1300,32474.68,0,31501.1,Aner/Kersten 2005
+1000_385,Gadeland,LA 2,Grabhügel,übrige,Periode II,1500,1300,10875.51,0,10549.5,Aner/Kersten 2005
+1000_386,Gadeland,LA 3,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 2005
+1000_387,Perdöl,LA 15,Grabhügel,übrige,Periode II,1500,1300,7928.41,0,7690.7,Aner/Kersten 2017
+1000_39,Maasbüll,LA 7,Grabhügel,übrige,Periode II,1500,1300,7701.88,0,7471.0,Aner/Kersten 1978
+1000_394,Bösdorf,LA 12,Grabhügel,übrige,Periode I,1750,1500,8468.86,0,8215.0,Aner/Kersten 2017
+1000_395,Helenenruhe,LA 2,Grabhügel,übrige,Periode II,1500,1300,4335.88,0,4205.9,Aner/Kersten 2017
+1000_4,Flensburg,LA 8,Grabhügel,übrige,Periode I,1750,1500,2349.05,0,2278.6,Aner/Kersten 1978
+1000_40,Maasbüll,LA 25,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1978
+1000_400,Neuwühren,LA 11a,Grabhügel,übrige,Periode II,1500,1300,1359.48,0,1318.7,Aner/Kersten 2017
+1000_403,Schipphorst,LA 2,Grabhügel,übrige,Periode II-III,1500,1100,44546.78,0,43211.3,Aner/Kersten 2017
+1000_404,Sierhagen,LA 66.X,Grabhügel,übrige,Periode I,1750,1500,507.45,0,492.2,Aner/Kersten 2017
+1000_405,Bosau,LA 4,Grabhügel,übrige,Periode I,1750,1500,9622.09,0,9333.6,Aner/Kersten 2017
+1000_406,Brackrade,LA 173,Grabhügel,übrige,Periode III,1300,1100,20735.85,0,20114.2,Aner/Kersten 2017
+1000_407,Neudorf,LA 27 oder 28,Grabhügel,übrige,Periode I,1750,1500,5568.35,0,5401.4,Aner/Kersten 2017
+1000_408,Antoinettenhof,LA 22,Grabhügel,übrige,Periode II,1500,1300,7411.37,0,7189.2,Aner/Kersten 2017
+1000_409,Oldenburg in Holstein,LA 6,Grabhügel,übrige,Einzelgrabkultur,2800,2300,12233.65,0,11866.9,Aner/Kersten 2017
+1000_41,Maasbüll,LA 26,Grabhügel,übrige,Periode II,1500,1300,25013.69,0,24263.8,Aner/Kersten 1978
+1000_410,Oldenburg in Holstein,LA 9,Grabhügel,übrige,Periode III,1300,1100,38192.91,0,37047.9,Aner/Kersten 2017
+1000_411,Weissenhaus,LA 168,Grabhügel,übrige,Periode II-III,1500,1100,3126.6,0,3032.9,Aner/Kersten 2017
+1000_413,Siems,LA 5,Grabhügel,übrige,Periode III,1300,1100,2349.05,0,2278.6,Aner/Kersten 2017
+1000_414,Schoolbek,LA 141,Grabhügel,übrige,Periode II,1500,1300,2121.97,0,2058.4,Aner/Kersten 1978
+1000_42,Frörup,LA 14,Grabhügel,übrige,Periode II,1500,1300,4059.33,0,3937.6,Aner/Kersten 1978
+1000_46,Barderup,LA 27,Grabhügel,übrige,Periode III,1300,1100,2850.94,0,2765.5,Aner/Kersten 1978
+1000_48,Munkwolstrup,LA 74,Grabhügel,übrige,Periode II,1500,1300,38192.91,0,37047.9,Aner/Kersten 1978
+1000_49,Sieverstedt,LA 6,Grabhügel,übrige,Periode II,1500,1300,4059.33,0,3937.6,Aner/Kersten 1978
+1000_52,Süderschmedeby,LA 20,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1978
+1000_53,Süderschmedeby,LA 25,Grabhügel,übrige,Periode II,1500,1300,4059.33,0,3937.6,Aner/Kersten 1978
+1000_55,Sörup,LA 15,Grabhügel,übrige,Periode III,1300,1100,7411.37,0,7189.2,Aner/Kersten 1978
+1000_56,Sörup,LA 16,Grabhügel,übrige,Periode I,1750,1500,7411.37,0,7189.2,Aner/Kersten 1978
+1000_57,Sörup,LA 18,Grabhügel,übrige,Periode I,1750,1500,2850.94,0,2765.5,Aner/Kersten 1978
+1000_58,Boltoft,LA 29,Grabhügel,übrige,Periode II,1500,1300,1202.8,0,1166.7,Aner/Kersten 1978
+1000_587,Travenbrück-Tralau,62-092-032,Grabhügel,übrige,Periode I,1750,1500,41288.42,0,40050.6,Aner/Kersten 2017
+1000_59,Keelbek,LA 36,Grabhügel,übrige,Periode III,1300,1100,10875.51,0,10549.5,Aner/Kersten 1978
+1000_6,Flensburg,LA 21,Grabhügel,übrige,Periode III,1300,1100,2850.94,0,2765.5,Aner/Kersten 1978
+1000_61,Tarp,LA 48,Grabhügel,übrige,Periode III,1300,1100,18793.17,0,18229.8,Aner/Kersten 1978
+1000_63,Wanderup,LA 16,Grabhügel,übrige,Periode III,1300,1100,10875.51,0,10549.5,Aner/Kersten 1978
+1000_64,Dannewerk,LA 3,Grabhügel,übrige,Periode II,1500,1300,18793.17,0,18229.8,Aner/Kersten 1978
+1000_69,Fahrdorf,Fahrdorf,Grabhügel,übrige,Periode II,1500,1300,6917.51,0,6710.1,Aner/Kersten 1978
+1000_7,Flensburg,LA 22,Grabhügel,übrige,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Aner/Kersten 1978
+1000_700,Agerskov,Vellerup,Grabhügel,Jütland,Periode I,1750,1500,13700.35,0,13289.6,Aner/Kersten 1984
+1000_701,Agger,Vester-Agger,Grabhügel,Jütland,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 2001
+1000_704,Allindemagle,Estrup C,Grabhügel,übrige,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 1976
+1000_705,Årby,Asnaes A,Grabhügel,übrige,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 1976
+1000_706,Arnborg,Hjøllund A,Grabhügel,Jütland,Periode II,1500,1300,4774.18,0,4631.1,Aner/Kersten 1995
+1000_707,Arrild,Vestergård,Grabhügel,Jütland,Periode III,1300,1100,1909.97,0,1852.7,Aner/Kersten 1981
+1000_709,Asp,Kirketoft A,Grabhügel,Jütland,Periode II,1500,1300,10875.51,0,10549.5,Aner/Kersten 1995
+1000_71,Hüsby,LA 21,Grabhügel,übrige,Periode II,1500,1300,15279.41,0,14821.3,Aner/Kersten 1978
+1000_710,Assing,Bukjear A,Grabhügel,Jütland,Periode III,1300,1100,7411.37,0,7189.2,Aner/Kersten 1995
+1000_715,Baekke,Skødegård,Grabhügel,Jütland,Periode III,1300,1100,11541.48,0,11195.5,Aner/Kersten 1986
+1000_716,Bedsted,Arndrup,Grabhügel,Jütland,Periode III,1300,1100,6446.02,0,6252.8,Aner/Kersten 1981
+1000_717,Bedsted,Bedsted A,Grabhügel,Jütland,Periode III,1300,1100,2591.93,0,2514.2,Aner/Kersten 2001
+1000_718,Bevtoft,Bevtoft A,Grabhügel,Jütland,Periode II,1500,1300,1202.8,0,1166.7,Aner/Kersten 1984
+1000_721,Birket,Birket,Grabhügel,übrige,Periode III,1300,1100,2850.94,0,2765.5,Aner/Kersten 1977
+1000_722,Birket,Birket II,Grabhügel,übrige,Periode III,1300,1100,3730.39,0,3618.6,Aner/Kersten 1977
+1000_723,Birket,Birket B,Grabhügel,übrige,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 1977
+1000_725,Birket,Ravnsby A,Grabhügel,übrige,Periode II,1500,1300,4059.33,0,3937.6,Aner/Kersten 1977
+1000_726,Birket,Ravensby A,Grabhügel,übrige,Periode III,1300,1100,696.04,0,675.2,Aner/Kersten 1977
+1000_727,Blistrup,Bakkebjerg,Grabhügel,übrige,Periode III,1300,1100,1951.25,0,1892.8,Aner/Kersten 1973
+1000_728,Blistrup,Kolbaek,Grabhügel,übrige,Periode III,1300,1100,9622.09,0,9333.6,Aner/Kersten 1973
+1000_729,Blistrup,Smidstrup B,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1973
+1000_730,Blistrup,Smidstrup B,Grabhügel,übrige,Periode III,1300,1100,3419.65,0,3317.1,Aner/Kersten 1973
+1000_732,Borbjerg,Borbjerg A,Grabhügel,Jütland,Periode II,1500,1300,8468.86,0,8215.0,Aner/Kersten 1995
+1000_733,Bøstrup,Faebaek A,Grabhügel,Jütland,Periode II,1500,1300,6446.02,0,6252.8,Aner/Kersten 1977
+1000_734,Bovense,Strandtved A,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1977
+1000_736,Brande,Brandholm A,Grabhügel,Jütland,Periode II,1500,1300,7411.37,0,7189.2,Aner/Kersten 1990
+1000_738,Brande,Brandholm A,Grabhügel,Jütland,Periode II,1500,1300,7411.37,0,7189.2,Aner/Kersten 1990
+1000_739,Bredsten,Balle A,Grabhügel,Jütland,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1990
+1000_740,Broager,Skelde,Grabhügel,Jütland,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1981
+1000_741,Brørup,Gerndrup,Grabhügel,Jütland,Periode II,1500,1300,1202.8,0,1166.7,Aner/Kersten 1986
+1000_742,Brørup,Tirslund,Grabhügel,Jütland,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1986
+1000_744,Bützow,Penzin,Grabhügel,übrige,Periode III,1300,1100,3419.65,0,3317.1,Schubart 1972
+1000_745,Bützow,Schwaan,Grabhügel,übrige,Periode II,1500,1300,5161.12,0,5006.4,Schubart 1972
+1000_746,Dråby,Jaegerspris A (H.1),Grabhügel,Jütland,Periode II,1500,1300,2850.94,0,2765.5,Aner/Kersten 1973
+1000_747,Dybe,Øster-Herup A,Grabhügel,Jütland,Periode II,1500,1300,7411.37,0,7189.2,Aner/Kersten 1995
+1000_750,Egtved,Øster-Thorsted,Grabhügel,Jütland,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1990
+1000_751,Egvad,Hønkys A,Grabhügel,Jütland,Periode II,1500,1300,2850.94,0,2765.5,Aner/Kersten 1981
+1000_753,Fårevejle,Dragsholm D,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1976
+1000_754,Fårevejle,Ordrup A,Grabhügel,übrige,Periode II,1500,1300,507.45,0,492.2,Aner/Kersten 1976
+1000_755,Fårevejle,Ordrup F,Grabhügel,übrige,Periode II,1500,1300,3419.65,0,3317.1,Aner/Kersten 1976
+1000_756,Ferslev,Vejleby,Grabhügel,übrige,Periode II,1500,1300,12233.65,0,11866.9,Aner/Kersten 1973
+1000_757,Flynder,Flynder,Grabhügel,Jütland,Periode II,1500,1300,926.38,0,898.6,Aner/Kersten 1995
+1000_758,Flynder,Sandbaek,Grabhügel,Jütland,Periode II,1500,1300,21755.31,0,21103.1,Aner/Kersten 1995
+1000_759,Fole,Fole A,Grabhügel,Jütland,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 1984
+1000_763,Gadbjerg,Gadbjerg A,Grabhügel,Jütland,Periode II,1500,1300,1529.16,0,1483.3,Aner/Kersten 1990
+1000_764,Gentofte,Chrlottenlund A,Grabhügel,übrige,Periode II-III,1500,1100,18793.17,0,18229.8,Aner/Kersten 1973
+1000_765,Gentofte,Jaegersborg,Grabhügel,übrige,Periode III,1300,1100,21755.31,0,21103.1,Aner/Kersten 1973
+1000_768,Give,Neder-Donnerup,Grabhügel,Jütland,Periode III,1300,1100,4059.33,0,3937.6,Aner/Kersten 1990
+1000_769,Givskud,Harresø,Grabhügel,Jütland,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 1990
+1000_770,Gladsake,Gladsakse F,Grabhügel,übrige,Periode III,1300,1100,1909.97,0,1852.7,Aner/Kersten 1973
+1000_771,Grurup,Gammelby,Grabhügel,Jütland,Periode III,1300,1100,38192.91,0,37047.9,Aner/Kersten 2001
+1000_776,Guldager,Saedden A,Grabhügel,Jütland,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 1986
+1000_780,Güstrow,Boldebuck,Grabhügel,übrige,Periode III,1300,1100,1202.8,0,1166.7,Schubart 1972
+1000_781,Güstrow,Boldebuck,Grabhügel,übrige,Periode III,1300,1100,696.04,0,675.2,Schubart 1972
+1000_782,Güstrow,Gremmelin,Grabhügel,übrige,Periode III,1300,1100,2349.05,0,2278.6,Schubart 1972
+1000_783,Güstrow,Sarmstorf,Grabhügel,übrige,Periode III,1300,1100,87005.43,0,84397.0,Schubart 1972
+1000_785,Güstrow,Wozeten,Grabhügel,übrige,Periode III,1300,1100,5568.35,0,5401.4,Schubart 1972
+1000_787,Hagenow,Klein-Wohlde,Grabhügel,übrige,Periode II,1500,1300,696.04,0,675.2,Schubart 1972
+1000_788,Hagenow,Klein-Wohlde,Grabhügel,übrige,Periode II,1500,1300,6917.51,0,6710.1,Schubart 1972
+1000_789,Hagenow,Kogel,Grabhügel,übrige,Periode III,1300,1100,27357.18,0,26537.0,Schubart 1972
+1000_790,Hagenow,Püttelkow,Grabhügel,übrige,Periode III,1300,1100,2121.97,0,2058.4,Schubart 1972
+1000_792,Hagested,NY-Hagested,Grabhügel,übrige,Periode II,1500,1300,9622.09,0,9333.6,Aner/Kersten 1976
+1000_794,Hårlev,Hårlev C,Grabhügel,Jütland,Periode II,1500,1300,8468.86,0,8215.0,Aner/Kersten 1976
+1000_796,Hasle,Puggegård A,Grabhügel,übrige,Periode II,1500,1300,7411.37,0,7189.2,Aner/Kersten 1977
+1000_798,Hatting,Hatting,Grabhügel,Jütland,Periode II,1500,1300,1909.97,0,1852.7,Aner/Kersten 1990
+1000_805,Hesselager,Hesselager A,Grabhügel,übrige,Periode II,1500,1300,696.04,0,675.2,Aner/Kersten 1977
+1000_807,Hjordkjaer,Nybøl,Grabhügel,Jütland,Periode III,1300,1100,6917.51,0,6710.1,Aner/Kersten 1981
+1000_809,Højelse,Ølby,Grabhügel,übrige,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 1973
+1000_810,Højrup,Arnum B,Grabhügel,übrige,Periode II,1500,1300,6446.02,0,6252.8,Aner/Kersten 1981
+1000_811,Holtug,Strandfogedgård A,Grabhügel,übrige,Periode II,1500,1300,18793.17,0,18229.8,Aner/Kersten 1976
+1000_812,Hørby,Uglerup Huse A,Grabhügel,übrige,Periode II,1500,1300,2591.93,0,2514.2,Aner/Kersten 1976
+1000_813,Hørdum,Hørdum,Grabhügel,Jütland,Periode II,1500,1300,3419.65,0,3317.1,Aner/Kersten 2001
+1000_814,Hørdum,Hørdum,Grabhügel,Jütland,Periode III,1300,1100,4774.18,0,4631.1,Aner/Kersten 2001
+1000_815,Hørsholm,Mikkelgård A,Grabhügel,übrige,Periode II,1500,1300,6173.84,0,5988.7,Aner/Kersten 1973
+1000_816,Hørsholm,Vallerød,Grabhügel,übrige,Periode II,1500,1300,4624.94,0,4486.3,Aner/Kersten 1973
+1000_819,Hover,Hover A,Grabhügel,Jütland,Periode III,1300,1100,7928.41,0,7690.7,Aner/Kersten 1995
+1000_820,Hover,Hovergård A,Grabhügel,Jütland,Periode III,1300,1100,3419.65,0,3317.1,Aner/Kersten 1995
+1000_821,Hover,Muldbjerg A,Grabhügel,Jütland,Periode II,1500,1300,5161.12,0,5006.4,Aner/Kersten 1995
+1000_822,Hover,Muldbjerg B,Grabhügel,Jütland,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1995
+1000_823,Hundborg,Førby,Grabhügel,Jütland,Periode II,1500,1300,696.04,0,675.2,Aner/Kersten 2001
+1000_824,Hundborg,Hundborg,Grabhügel,Jütland,Periode III,1300,1100,1202.8,0,1166.7,Aner/Kersten 2001
+1000_825,Hundborg,Vorup A,Grabhügel,Jütland,Periode II,1500,1300,10875.51,0,10549.5,Aner/Kersten 2001
+1000_826,Hurup,Ettrup,Grabhügel,Jütland,Periode III,1300,1100,4059.33,0,3937.6,Aner/Kersten 2001
+1000_827,Hvidbjerg,Egebjerg,Grabhügel,Jütland,Periode III,1300,1100,1202.8,0,1166.7,Aner/Kersten 2001
+1000_828,Ibsker,Sortegård C,Grabhügel,übrige,Periode III,1300,1100,86.97,0,84.4,Aner/Kersten 1977
+1000_829,Idum,Gammel-Tammestrup,Grabhügel,Jütland,Periode III,1300,1100,1202.8,0,1166.7,Aner/Kersten 1995
+1000_83,Altmühl,LA 64,Grabhügel,übrige,Periode III,1300,1100,2850.94,0,2765.5,Aner/Kersten 1978
+1000_830,Jegerup,Jegrup,Grabhügel,Jütland,Periode III,1300,1100,2349.05,0,2278.6,Aner/Kersten 1984
+1000_831,Jels,Hennekesdam,Grabhügel,Jütland,Periode II,1500,1300,4774.18,0,4631.1,Aner/Kersten 1984
+1000_832,Jernved,Plougstrup A,Grabhügel,Jütland,Periode III,1300,1100,12953.21,0,12564.9,Aner/Kersten 1986
+1000_833,Jungshoved,Stenstrup,Grabhügel,übrige,Periode II,1500,1300,13700.35,0,13289.6,Aner/Kersten 1976
+1000_835,Kalvslund,Kalvslund A,Grabhügel,Jütland,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 1986
+1000_837,Kirke-Heksinge,Dalby,Grabhügel,übrige,Periode III,1300,1100,3419.65,0,3317.1,Aner/Kersten 1976
+1000_838,Kirkerup,Gerdrup,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1973
+1000_84,Ülsby,LA 2,Grabhügel,übrige,Periode II,1500,1300,18793.17,0,18229.8,Aner/Kersten 1978
+1000_840,Køge,Køge,Grabhügel,übrige,Periode II,1500,1300,12233.65,0,11866.9,Aner/Kersten 1973
+1000_841,Kollerup,Aldrup A,Grabhügel,Jütland,Periode II,1500,1300,1202.8,0,1166.7,Aner/Kersten 2001
+1000_842,Kregme,Sonnerup A,Grabhügel,übrige,Periode II,1500,1300,12233.65,0,11866.9,Aner/Kersten 1973
+1000_843,Kregme,Sonnerup A,Grabhügel,übrige,Periode III,1300,1100,10875.51,0,10549.5,Aner/Kersten 1973
+1000_846,Lejrskov,Lejrskov A,Grabhügel,Jütland,Periode II,1500,1300,7411.37,0,7189.2,Aner/Kersten 1986
+1000_847,Lille-Lyngby,Lille-Lyngby,Grabhügel,übrige,Periode III,1300,1100,4624.94,0,4486.3,Aner/Kersten 1973
+1000_848,Lindeballe,Braendgårde,Grabhügel,Jütland,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 1990
+1000_849,Lindknud,Vittrup A,Grabhügel,Jütland,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 1986
+1000_85,Bohnert,LA 1,Grabhügel,übrige,Periode I,1750,1500,44546.78,0,43211.3,Aner/Kersten 1978
+1000_850,Løjt,Barsmark A,Grabhügel,Jütland,Periode II,1500,1300,18793.17,0,18229.8,Aner/Kersten 1981
+1000_852,Lomborg,Lomborg,Grabhügel,Jütland,Periode III,1300,1100,2349.05,0,2278.6,Aner/Kersten 1995
+1000_853,Lomborg,Lomborg,Grabhügel,Jütland,Periode II,1500,1300,1909.97,0,1852.7,Aner/Kersten 1995
+1000_857,Lübz,Weisin,Grabhügel,übrige,Periode III,1300,1100,2349.05,0,2278.6,Schubart 1972
+1000_858,Lunde,Frøstrup,Grabhügel,Jütland,Periode II,1500,1300,4059.33,0,3937.6,Aner/Kersten 1986
+1000_859,Lunde,Frøstrup,Grabhügel,Jütland,Periode III,1300,1100,2850.94,0,2765.5,Aner/Kersten 1986
+1000_86,Bohnert,LA 3,Grabhügel,übrige,Periode I,1750,1500,5568.35,0,5401.4,Aner/Kersten 1978
+1000_862,Malchin,Basedow,Grabhügel,übrige,Periode III,1300,1100,293.66,0,284.9,Schubart 1972
+1000_865,Munkebo,Munkebo,Grabhügel,übrige,Periode II,1500,1300,3126.6,0,3032.9,Aner/Kersten 1977
+1000_867,Neu Grebs,Grebs 1,Grabhügel,übrige,Periode III,1300,1100,3419.65,0,3317.1,Just 1968
+1000_868,Neustrelitz,Peckatel,Grabhügel,übrige,Periode III,1300,1100,32474.68,0,31501.1,Schubart 1972
+1000_87,Bohnert,LA 3,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1978
+1000_870,Nørre-Skast,Andrup,Grabhügel,Jütland,Periode II,1500,1300,4059.33,0,3937.6,Aner/Kersten 1986
+1000_871,Nørre-Skast,Briksbøl A,Grabhügel,Jütland,Periode III,1300,1100,32474.68,0,31501.1,Aner/Kersten 1986
+1000_872,Nørre-Skast,Briksbøl A,Grabhügel,Jütland,Periode I,1750,1500,22807.97,0,22124.2,Aner/Kersten 1986
+1000_874,Nørre-Skast,Lunde,Grabhügel,Jütland,Periode II,1500,1300,1359.48,0,1318.7,Aner/Kersten 1986
+1000_875,Nørre-Skast,Lunde A,Grabhügel,Jütland,Periode III,1300,1100,1359.48,0,1318.7,Aner/Kersten 1986
+1000_879,Nørre-Vium,Nørre-Vium,Grabhügel,Jütland,Periode I,1750,1500,13700.35,0,13289.6,Aner/Kersten 1995
+1000_880,Nors,Laekjaer,Grabhügel,Jütland,Periode II,1500,1300,2850.94,0,2765.5,Aner/Kersten 2001
+1000_881,Nors,Søgǻrd,Grabhügel,Jütland,Periode II,1500,1300,2591.93,0,2514.2,Aner/Kersten 2001
+1000_882,Nors,Øster-Skǻrup,Grabhügel,Jütland,Periode III,1300,1100,427.51,0,414.7,Aner/Kersten 2001
+1000_883,Nørup,Gjøding A,Grabhügel,Jütland,Periode I,1750,1500,2591.93,0,2514.2,Aner/Kersten 1990
+1000_885,Nustrup,Lundsbaek A,Grabhügel,Jütland,Periode II,1500,1300,3419.65,0,3317.1,Aner/Kersten 1984
+1000_887,Nybøl,Nybøl,Grabhügel,Jütland,Periode II,1500,1300,15279.41,0,14821.3,Aner/Kersten 1981
+1000_889,Nyker,Blykkobbegård A,Grabhügel,übrige,Periode III,1300,1100,7928.41,0,7690.7,Aner/Kersten 1977
+1000_89,Brekendorf,LA 48,Grabhügel,übrige,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 1978
+1000_890,Oddum,Oddum B,Grabhügel,Jütland,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1995
+1000_891,Oksenvad,Ørsted A,Grabhügel,Jütland,Periode II,1500,1300,1359.48,0,1318.7,Aner/Kersten 1984
+1000_892,Ølgod,Thorlundmark A,Grabhügel,Jütland,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 1986
+1000_893,Ølgod,Vestkjaer,Grabhügel,Jütland,Periode III,1300,1100,10875.51,0,10549.5,Aner/Kersten 1986
+1000_894,Olsker,Sandvig,Grabhügel,übrige,Periode II,1500,1300,16975.75,0,16466.8,Aner/Kersten 1977
+1000_896,Ørslev,Ørslev A,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1976
+1000_897,Øse,Heager,Grabhügel,Jütland,Periode II,1500,1300,7928.41,0,7690.7,Aner/Kersten 1986
+1000_899,Øster-Lindet,Møjbøl A,Grabhügel,Jütland,Periode II,1500,1300,696.04,0,675.2,Aner/Kersten 1984
+1000_901,Øster-Løgum,Rugbjerg,Grabhügel,Jütland,Periode III,1300,1100,1202.8,0,1166.7,Aner/Kersten 1981
+1000_902,Øster-Løgum,Rugbjerg,Grabhügel,Jütland,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1981
+1000_903,Øster-Marie,Gyldensgård A,Grabhügel,übrige,Periode II,1500,1300,36705.48,0,35605.0,Aner/Kersten 1977
+1000_905,Øster-Marie,Ypnastedgård,Grabhügel,übrige,Periode II,1500,1300,4774.18,0,4631.1,Aner/Kersten 1977
+1000_908,Ovtrup,Mejls A,Grabhügel,Jütland,Periode II,1500,1300,8468.86,0,8215.0,Aner/Kersten 1986
+1000_909,Parchim,Friedrichsruhe,Grabhügel,übrige,Periode III,1300,1100,12233.65,0,11866.9,Schubart 1972
+1000_910,Parchim,Friedrichsruhe,Grabhügel,übrige,Periode III,1300,1100,7411.37,0,7189.2,Schubart 1972
+1000_911,Parchim,Pampin,Grabhügel,übrige,Periode III,1300,1100,1529.16,0,1483.3,Schubart 1972
+1000_912,Parchim,Poltnitz,Grabhügel,übrige,Periode III,1300,1100,9622.09,0,9333.6,Schubart 1972
+1000_913,Parchim,Slate,Grabhügel,übrige,Periode III,1300,1100,507.45,0,492.2,Schubart 1972
+1000_914,Parchim,Slate,Grabhügel,übrige,Periode III,1300,1100,61335.64,0,59496.8,Schubart 1972
+1000_915,Parchim,Slate,Grabhügel,übrige,Periode III,1300,1100,1202.8,0,1166.7,Schubart 1972
+1000_916,Pedersker,Alhøj A,Grabhügel,übrige,Periode II,1500,1300,8468.86,0,8215.0,Aner/Kersten 1977
+1000_917,Pedersker,Billegravsgård D,Grabhügel,übrige,Periode II,1500,1300,10875.51,0,10549.5,Aner/Kersten 1977
+1000_918,Pedersker,Slusegård,Grabhügel,übrige,Periode III,1300,1100,7411.37,0,7189.2,Aner/Kersten 1977
+1000_919,Promoisel,Promoisel,Grabhügel,übrige,Periode II,1500,1300,356.42,0,345.7,Rennebach/Schmidt 2005
+1000_921,Nytorp / Raeer,Nytorp / Raeer,Grabhügel,Jütland,Periode II,1500,1300,1202.8,0,1166.7,Aner/Kersten 2001
+1000_925,Randbøl,Vandel,Grabhügel,Jütland,Periode II,1500,1300,1909.97,0,1852.7,Aner/Kersten 1990
+1000_927,Ringsted,Søgård A,Grabhügel,übrige,Periode II,1500,1300,1359.48,0,1318.7,Aner/Kersten 1976
+1000_93,Schoolbek,LA 129,Grabhügel,übrige,Periode III,1300,1100,2850.94,0,2765.5,Aner/Kersten 1978
+1000_930,Rise,Mjøls A,Grabhügel,Jütland,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1981
+1000_932,Rø,Offergård,Grabhügel,übrige,Periode III,1300,1100,12953.21,0,12564.9,Aner/Kersten 1977
+1000_934,Rødovre,Rødovre,Grabhügel,übrige,Periode II,1500,1300,4059.33,0,3937.6,Aner/Kersten 1973
+1000_937,Rønne,Naebbe Odde,Grabhügel,übrige,Periode III,1300,1100,21755.31,0,21103.1,Aner/Kersten 1977
+1000_939,Schwerin,Alt-Meteln,Grabhügel,übrige,Periode III,1300,1100,1712.54,0,1661.2,Schubart 1972
+1000_94,Schoolbek,LA 140,Grabhügel,übrige,Periode I,1750,1500,5568.35,0,5401.4,Aner/Kersten 1978
+1000_940,Schwerin,Peckatel,Grabhügel,übrige,Periode III,1300,1100,18793.17,0,18229.8,Schubart 1972
+1000_941,Schwerin,Peckatel,Grabhügel,übrige,Periode III,1300,1100,18793.17,0,18229.8,Schubart 1972
+1000_942,Schwerin,Plate,Grabhügel,übrige,Periode III,1300,1100,5568.35,0,5401.4,Schubart 1972
+1000_943,Schwerin,Vorbeck,Grabhügel,übrige,Periode III,1300,1100,293.66,0,284.9,Schubart 1972
+1000_944,Sejerslev,Sejerslev A,Grabhügel,Jütland,Periode II,1500,1300,1909.97,0,1852.7,Aner/Kersten 2001
+1000_945,Sejerslev,Skaerbaek,Grabhügel,Jütland,Periode III,1300,1100,4774.18,0,4631.1,Aner/Kersten 2001
+1000_946,Sengeløse,Vridsløsemagle,Grabhügel,übrige,Periode I,1750,1500,5909.12,0,5732.0,Aner/Kersten 1973
+1000_947,Sevel,Sevel,Grabhügel,Jütland,Periode II,1500,1300,1529.16,0,1483.3,Aner/Kersten 1995
+1000_949,Sjørring,Sjørring A,Grabhügel,Jütland,Periode III,1300,1100,926.38,0,898.6,Aner/Kersten 2001
+1000_951,Skaerbaek,Øster-Gasse A,Grabhügel,Jütland,Periode III,1300,1100,25013.69,0,24263.8,Aner/Kersten 1981
+1000_952,Skanderup,Dollerup A,Grabhügel,Jütland,Periode II,1500,1300,4774.18,0,4631.1,Aner/Kersten 1986
+1000_953,Skanderup,Lunderskov,Grabhügel,Jütland,Periode III,1300,1100,16975.75,0,16466.8,Aner/Kersten 1986
+1000_954,Skanderup,Lunderskov A,Grabhügel,Jütland,Periode II,1500,1300,8468.86,0,8215.0,Aner/Kersten 1986
+1000_958,Skrydstrup,Lilholt B,Grabhügel,Jütland,Periode II,1500,1300,2850.94,0,2765.5,Aner/Kersten 1984
+1000_964,Skrydstrup,Skrydstrup A,Grabhügel,Jütland,Periode II,1500,1300,18793.17,0,18229.8,Aner/Kersten 1984
+1000_965,Skrydstrup,Uldal A,Grabhügel,Jütland,Periode III,1300,1100,10875.51,0,10549.5,Aner/Kersten 1984
+1000_966,Skyum,Skyum,Grabhügel,Jütland,Periode III,1300,1100,293.66,0,284.9,Aner/Kersten 2001
+1000_967,Slangerup,Jordhøj,Grabhügel,übrige,Periode II,1500,1300,7112.48,0,6899.2,Aner/Kersten 1973
+1000_968,Snedsted,Bersted,Grabhügel,Jütland,Periode III,1300,1100,4059.33,0,3937.6,Aner/Kersten 2001
+1000_969,Snedsted,Elsted,Grabhügel,Jütland,Periode III,1300,1100,18793.17,0,18229.8,Aner/Kersten 2001
+1000_97,Norby,LA 165,Grabhügel,übrige,Periode II,1500,1300,9033.25,0,8762.4,Aner/Kersten 1978
+1000_970,Søllerød,Vedbaek A,Grabhügel,übrige,Periode III,1300,1100,13700.35,0,13289.6,Aner/Kersten 1973
+1000_971,Sønder-Borris,Borris B,Grabhügel,Jütland,Periode III,1300,1100,21755.31,0,21103.1,Aner/Kersten 1995
+1000_972,Sønder-Hygum,Faested,Grabhügel,Jütland,Periode III,1300,1100,8468.86,0,8215.0,Aner/Kersten 1984
+1000_974,Sønder-Omme,Skovsende,Grabhügel,Jütland,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1990
+1000_976,Sønder-Vium,Vejrup,Grabhügel,Jütland,Periode II,1500,1300,6446.02,0,6252.8,Aner/Kersten 1995
+1000_977,Sønderhå,Jestrup,Grabhügel,Jütland,Periode III,1300,1100,2349.05,0,2278.6,Aner/Kersten 2001
+1000_978,Sønderhå,Jestrup,Grabhügel,Jütland,Periode II,1500,1300,1712.54,0,1661.2,Aner/Kersten 2001
+1000_979,Sønderhå,Sønderhå,Grabhügel,Jütland,Periode II,1500,1300,9033.25,0,8762.4,Aner/Kersten 2001
+1000_980,Stagstrup,Stagstrup A,Grabhügel,Jütland,Periode III,1300,1100,3419.65,0,3317.1,Aner/Kersten 2001
+1000_981,Stagstrup,Sundby A,Grabhügel,Jütland,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 2001
+1000_983,Sternberg,Dabel,Grabhügel,übrige,Periode III,1300,1100,8468.86,0,8215.0,Schubart 1972
+1000_984,Sternberg,Dabel,Grabhügel,übrige,Periode III,1300,1100,2349.05,0,2278.6,Schubart 1972
+1000_985,Sternberg,Ruchow,Grabhügel,übrige,Periode III,1300,1100,4774.18,0,4631.1,Schubart 1972
+1000_986,Stokkemarke,Blans,Grabhügel,übrige,Periode III,1300,1100,9033.25,0,8762.4,Aner/Kersten 1977
+1000_989,Svaerdborg,Over-Vindinge,Grabhügel,übrige,Periode III,1300,1100,18793.17,0,18229.8,Aner/Kersten 1976
+1000_99,Sehestedt,LA 6,Grabhügel,übrige,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 1978
+1000_990,Thisted,Aldershvile A,Grabhügel,Jütland,Periode III,1300,1100,1359.48,0,1318.7,Aner/Kersten 2001
+1000_991,Thisted,Fǻrtoft,Grabhügel,Jütland,Periode III,1300,1100,805.75,0,781.6,Aner/Kersten 2001
+1000_992,Thürkow,Thürkow,Grabhügel,übrige,Periode III,1300,1100,507.45,0,492.2,Schmidt 2007
+1000_994,Tjaereborg,Tjaereborg,Grabhügel,Jütland,Periode III,1300,1100,1909.97,0,1852.7,Aner/Kersten 1986
+1000_995,Tjaereborg,Tjaereborg Hede,Grabhügel,Jütland,Periode III,1300,1100,21755.31,0,21103.1,Aner/Kersten 1986
+1000_996,Tjørring,Tjørring,Grabhügel,Jütland,Periode II,1500,1300,4059.33,0,3937.6,Aner/Kersten 1995
+1000_997,Tødsø,Bjørnderup,Grabhügel,Jütland,Periode II,1500,1300,20735.85,0,20114.2,Aner/Kersten 2001
+1003_1216,"Wert-Boshoven, Limburg",1,Grabhügel,übrige,Periode II-III,1500,1200,2850.94,0,2765.5,Gerdsen 1986
+1003_242,Hassing Herred,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_244,Noerha,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,7411.37,0,7189.2,Hübner 2005
+1003_245,Oester-Joelby,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_246,Noerre Bisgard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_247,Oestergard Sindbjerg,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_248,Redsted,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_249,Redsted,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_250,Redsted,3,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1529.16,0,1483.3,Hübner 2005
+1003_251,Redsted,4,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1909.97,0,1852.7,Hübner 2005
+1003_252,Storup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,238.7,0,231.5,Hübner 2005
+1003_253,"Helligso, Oddersholm",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_254,Tvolm,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,238.7,0,231.5,Hübner 2005
+1003_255,Soender-Tranders,1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,6917.51,0,6710.1,Hübner 2005
+1003_256,Alstrup Oestergaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_257,Fandrup Revsgarden,1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,86.97,0,84.4,Hübner 2005
+1003_258,Stenild,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,696.04,0,675.2,Hübner 2005
+1003_259,"Brohøjgaard, Døstrup",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_260,Kaersgaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_261,Lundgard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,696.04,0,675.2,Hübner 2005
+1003_262,Troldhoje - Lundgard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,696.04,0,675.2,Hübner 2005
+1003_263,Troldhoje - Lundgard,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,926.38,0,898.6,Hübner 2005
+1003_264,Lundgard By,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,696.04,0,675.2,Hübner 2005
+1003_265,Lundgard By,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_266,Lundgard By,3,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,696.04,0,675.2,Hübner 2005
+1003_267,Skelhoejne,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_268,Slotshoeje,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,596.74,0,578.8,Hübner 2005
+1003_269,Vebbestrup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1202.8,0,1166.7,Hübner 2005
+1003_270,Vester Doense,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,356.42,0,345.7,Hübner 2005
+1003_271,Hald Tostrup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_272,"Kjeldmindegaard, Hald Tostrup
+Kjeldmindegaard, Hald Tostrup",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_273,Suldrup,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,7411.37,0,7189.2,Hübner 2005
+1003_274,"Kirkebjerggaard, Naesby",1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,238.7,0,231.5,Hübner 2005
+1003_275,Flejsborg-Svendstrup II,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_276,Katbygaard,1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,1202.8,0,1166.7,Hübner 2005
+1003_277,"Vesterhimmerlands Flyveplads, Hvorvarp I",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_278,"Vesterhimmerlands Flyveplads, Hvorvarp II",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5161.12,0,5006.4,Hübner 2005
+1003_279,"Vesterhimmerlands Flyveplads, Hvorvarp III",1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1712.54,0,1661.2,Hübner 2005
+1003_280,Aars Bymark,1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,507.45,0,492.2,Hübner 2005
+1003_281,"Kjelgaard, Bakgaard",3,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,4059.33,0,3937.6,Hübner 2005
+1003_282,"Kjelgaard, Bakgaard",4,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2850.94,0,2765.5,Hübner 2005
+1003_284,"Kjelgaard, Bakgaard",4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_285,Tandrupgaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_287,Sejbaek,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_288,Soegaarde/Nygaarde,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,356.42,0,345.7,Hübner 2005
+1003_289,"Dalsgaarde, Dommerby",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_290,Jegstrup,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_291,Jegstrup,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,507.45,0,492.2,Hübner 2005
+1003_292,"Flasgaard, Skammelstrup",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,3419.65,0,3317.1,Hübner 2005
+1003_293,"Flasgaard, Skammelstrup",2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_294,"Flasgaard, Skammelstrup",4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_295,Fly,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_296,Fly,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_297,Fly,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_298,Fly,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_299,Teglborggaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_300,Hoejslev,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_301,Vinkel,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_302,Vinkel,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_303,Vinkelplet,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,4059.33,0,3937.6,Hübner 2005
+1003_304,Vinkelplet,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_305,Aistrupgaarde,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_306,Aistrupgaarde,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_307,Aistrupgaarde,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_308,Aistrupgaarde,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,356.42,0,345.7,Hübner 2005
+1003_309,Gamskjaergaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_310,Gamskjaergaard,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_311,Gamskjaergaard,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_312,Kobberup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_313,Kobberup,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_314,Kobberup,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,3419.65,0,3317.1,Hübner 2005
+1003_315,Kobberup,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_316,Soeby,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_317,Soeby,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_318,Soeby,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_319,Soeby,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_320,Soeby,7,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_321,Soeby,8,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_322,Soeby,9,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_323,Soeby,10,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_324,Soeby,11,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_325,Tastumgaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,7411.37,0,7189.2,Hübner 2005
+1003_327,Tastumgaard Hedvang,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_328,Tastum,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_329,Tastum,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_330,Tastum,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_331,Tastum Plantage,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_332,Tastum Plantage,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_333,"Tastum, Laerkeborg",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_334,Otting,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_335,Otting Hede,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_336,Marienlyst,1_sb.33,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_337,Brarup Gemsevej,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_338,Brarup Gemsevej,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_339,Brarup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,6446.02,0,6252.8,Hübner 2005
+1003_340,Brarup,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_341,Brarup,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_342,Brarup,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_343,Tungelund Mark,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_344,"Andrealund, Granslev",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1202.8,0,1166.7,Hübner 2005
+1003_345,"Andrealund, Granslev",2,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,4059.33,0,3937.6,Hübner 2005
+1003_346,"Andrealund, Granslev",3,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1909.97,0,1852.7,Hübner 2005
+1003_347,Aptrup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_348,Sall,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_349,Vranum,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,3419.65,0,3317.1,Hübner 2005
+1003_350,Vranum,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1712.54,0,1661.2,Hübner 2005
+1003_351,Vranum,3,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,3419.65,0,3317.1,Hübner 2005
+1003_352,Vranum,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_353,Vranum,5,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,696.04,0,675.2,Hübner 2005
+1003_354,Vranum,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1359.48,0,1318.7,Hübner 2005
+1003_355,Vranum,7,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1202.8,0,1166.7,Hübner 2005
+1003_356,Vranum,8,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1909.97,0,1852.7,Hübner 2005
+1003_357,Vranum,9,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_358,Vranum,10,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,3419.65,0,3317.1,Hübner 2005
+1003_359,Vranum,11,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,2349.05,0,2278.6,Hübner 2005
+1003_360,Trehuse,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_361,Trehuse,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_362,Trehuse,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_363,Trehuse,11,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_364,Trehuse,12,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2850.94,0,2765.5,Hübner 2005
+1003_365,Trehuse,13,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_366,Kogensbro,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_367,Sjorup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,7411.37,0,7189.2,Hübner 2005
+1003_368,Sjorup,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_369,Sjorup,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_370,Sjorup,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2850.94,0,2765.5,Hübner 2005
+1003_371,Sjorup,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1712.54,0,1661.2,Hübner 2005
+1003_372,Sjorup,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_373,Sjorup,7,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_374,Sjorup,9,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,7411.37,0,7189.2,Hübner 2005
+1003_375,Torning,2,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,4774.18,0,4631.1,Hübner 2005
+1003_376,Bjerring,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_377,Bjerring,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_378,Bjerring,3,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,2850.94,0,2765.5,Hübner 2005
+1003_379,Tindbaek,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_380,Rind,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_381,Rind,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_382,Rind,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_383,Skringstrup,1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,7411.37,0,7189.2,Hübner 2005
+1003_385,Østerbølle,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,356.42,0,345.7,Hübner 2005
+1003_386,Østerbølle,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,356.42,0,345.7,Hübner 2005
+1003_387,Østerbølle,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,356.42,0,345.7,Hübner 2005
+1003_388,Østerbølle,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_389,Østerbølle,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,86.97,0,84.4,Hübner 2005
+1003_390,Balling,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_392,Guust,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_393,Guust,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_394,Guust,3,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,2349.05,0,2278.6,Hübner 2005
+1003_395,Guust,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_396,Guust,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_397,Guust,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_398,Næsbygaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_399,Torp,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_400,Ginderup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_401,Ginderup,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_402,Ginderup,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_403,Ginderup,7,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_405,Krejbjerggård,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_406,Krejbjerggård,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_407,"Krejbjerg, Åbakken",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_408,Nørre Andrup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_409,Hostrup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_410,Knud,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_411,Lysen Hede,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_412,Nye Spoettrup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_413,Roedding,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_414,Groenning,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_415,Groenning,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_416,Groenning,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_417,"Nannerupgaard, Nannerup",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_419,Rimsoe Praestegaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,7411.37,0,7189.2,Hübner 2005
+1003_421,Kaathede,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_422,Kaathede,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_423,"""Kvindehoej"", Glenstrup By",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_424,Hohoejgaard,1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,696.04,0,675.2,Hübner 2005
+1003_425,Hvornum By,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_426,Noerre Onsild,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_427,Onsildgaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_428,Skovsland Holbaek,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,7411.37,0,7189.2,Hübner 2005
+1003_430,"Randers By, Klostermarken",1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,2349.05,0,2278.6,Hübner 2005
+1003_431,Marienlyst,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_432,Frijsendamgaard I,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,507.45,0,492.2,Hübner 2005
+1003_433,Mosegaards Mark,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,5568.35,0,5401.4,Hübner 2005
+1003_434,Tranbjerggaards Mark,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_435,Sorring By,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2850.94,0,2765.5,Hübner 2005
+1003_436,Harup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1392.35,0,1350.6,Hübner 2005
+1003_437,LIEGAARDEN,1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,696.04,0,675.2,Hübner 2005
+1003_438,Oedsted,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,22807.97,0,22124.2,Hübner 2005
+1003_439,ARVAGAARDE,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_440,ARVAGAARDE,3,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,2850.94,0,2765.5,Hübner 2005
+1003_441,ARVAGAARDE,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_442,ARVAGAARDE,6,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,3419.65,0,3317.1,Hübner 2005
+1003_443,ARVAGAARDE,7,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_444,ASKAERGAARDE,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,12233.65,0,11866.9,Hübner 2005
+1003_445,Borup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1909.97,0,1852.7,Hübner 2005
+1003_446,Borup,2,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,507.45,0,492.2,Hübner 2005
+1003_447,Borup,3,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,2850.94,0,2765.5,Hübner 2005
+1003_448,Borup,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_449,Brandholm,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_450,Brandholm,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,7411.37,0,7189.2,Hübner 2005
+1003_451,Brandlund,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_452,Brandlund,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_453,DOERSLUND,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,2349.05,0,2278.6,Hübner 2005
+1003_454,DOERSLUND,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,7411.37,0,7189.2,Hübner 2005
+1003_455,GRARUP,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,10875.51,0,10549.5,Hübner 2005
+1003_456,GRARUP,2,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,2850.94,0,2765.5,Hübner 2005
+1003_457,GRARUP,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_458,GRARUP,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_459,GRARUP,5,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,2850.94,0,2765.5,Hübner 2005
+1003_460,GRARUP,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_461,GRARUP,7,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,5568.35,0,5401.4,Hübner 2005
+1003_462,KRAGSIGGAARD Huegel 11,11,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1909.97,0,1852.7,Hübner 2005
+1003_463,GIVSKUD,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_464,GIVSKUD,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1359.48,0,1318.7,Hübner 2005
+1003_465,"Gammelby, Ringgive",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_466,"Gammelby, Ringgive",5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_467,"Gammelby, Ringgive",6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,10236.22,0,9929.3,Hübner 2005
+1003_468,"Gammelby, Ringgive",7,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5996.38,0,5816.6,Hübner 2005
+1003_469,HVELPLUND,1,Grabhügel,Jütland,Einzelgrabkultur,2500,2350,2349.05,0,2278.6,Hübner 2005
+1003_470,JULLINGSHOLM Hügel 2,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_471,HASTRUP-KOKBORG,2,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,27357.18,0,26537.0,Hübner 2005
+1003_472,HASTRUPGAARD,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_474,Thyregod,8,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1909.97,0,1852.7,Hübner 2005
+1003_475,Thyregod,7,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1909.97,0,1852.7,Hübner 2005
+1003_476,Thyregod,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_477,Thyregod,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1909.97,0,1852.7,Hübner 2005
+1003_478,Thyregod,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2349.05,0,2278.6,Hübner 2005
+1003_479,Thyregod,7,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1529.16,0,1483.3,Hübner 2005
+1003_480,Thyregodlund,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,4774.18,0,4631.1,Hübner 2005
+1003_481,Thyregodlund,3,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,5568.35,0,5401.4,Hübner 2005
+1003_482,Thyregodlund,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_483,Thyregodlund,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1202.8,0,1166.7,Hübner 2005
+1003_484,Thyregodlund,"3,1",Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1202.8,0,1166.7,Hübner 2005
+1003_486,Thyregodlund,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1529.16,0,1483.3,Hübner 2005
+1003_487,Thyregodlund,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1909.97,0,1852.7,Hübner 2005
+1003_488,Thyregodlund,6,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,1909.97,0,1852.7,Hübner 2005
+1003_489,Thyregodlund,"1,1",Grabhügel,Jütland,Einzelgrabkultur,2500,2300,2349.05,0,2278.6,Hübner 2005
+1003_490,Thyregodlund,"2,1",Grabhügel,Jütland,Einzelgrabkultur,2500,2300,2349.05,0,2278.6,Hübner 2005
+1003_491,Lindet,11,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_492,Lindet,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,7411.37,0,7189.2,Hübner 2005
+1003_493,Lindet,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_494,Lindet,4,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1529.16,0,1483.3,Hübner 2005
+1003_495,Lindet,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,5568.35,0,5401.4,Hübner 2005
+1003_496,Lindet,13,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_497,Lindet,10,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_498,Lindet,8,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,2349.05,0,2278.6,Hübner 2005
+1003_499,Damgard,41,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1851.83,0,1796.3,Hübner 2005
+1003_500,Noerre Kollemorten,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_501,Sorte Hoej -Oster-Nykirke,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_502,Bindballe,1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,4774.18,0,4631.1,Hübner 2005
+1003_503,Bindballe,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_504,Bindballe,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1359.48,0,1318.7,Hübner 2005
+1003_505,Bindballe,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_506,Bindballe,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_507,Bindballe,5,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,1359.48,0,1318.7,Hübner 2005
+1003_508,Bindballe,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1712.54,0,1661.2,Hübner 2005
+1003_510,Broendum,7,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3730.39,0,3618.6,Hübner 2005
+1003_511,Broendum,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_512,Broendum,8,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,3730.39,0,3618.6,Hübner 2005
+1003_513,Broendum,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2121.97,0,2058.4,Hübner 2005
+1003_514,Broendum,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_515,Broendum,16,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_516,Broendum,15,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_517,Broendum,14,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1359.48,0,1318.7,Hübner 2005
+1003_518,Broendum,10,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1359.48,0,1318.7,Hübner 2005
+1003_519,Broendum,9,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_520,Broendum,11,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2591.93,0,2514.2,Hübner 2005
+1003_521,Broendum,13,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1359.48,0,1318.7,Hübner 2005
+1003_522,Broendum,19,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1058.61,0,1026.9,Hübner 2005
+1003_523,Broendum,17,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2693.55,0,2612.8,Hübner 2005
+1003_524,Broendum,18,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,4059.33,0,3937.6,Hübner 2005
+1003_525,Broendum,40,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,7411.37,0,7189.2,Hübner 2005
+1003_526,Broendum,"6,1",Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_527,Broendum,"7,1",Grabhügel,Jütland,Einzelgrabkultur,2800,2600,122236.04,0,118571.4,Hübner 2005
+1003_528,Broendum,22,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1202.8,0,1166.7,Hübner 2005
+1003_530,Broendum,35,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_531,Broendum,36,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2349.05,0,2278.6,Hübner 2005
+1003_532,Broendumdam,26,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_533,Broendumdam,27,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3126.6,0,3032.9,Hübner 2005
+1003_534,Broendumdam,28,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3126.6,0,3032.9,Hübner 2005
+1003_535,Broendumdam,24,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3126.6,0,3032.9,Hübner 2005
+1003_536,Broendumdam,23,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_537,Forum,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_538,Forum,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1529.16,0,1483.3,Hübner 2005
+1003_539,Forum,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1359.48,0,1318.7,Hübner 2005
+1003_540,Forum Ksp. Broendum,32,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1909.97,0,1852.7,Hübner 2005
+1003_541,Gjesing Plantage,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_542,"Kjaersing III, Gjesing By",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2349.05,0,2278.6,Hübner 2005
+1003_543,"Kjaersing II, Gjesing By",6,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,4059.33,0,3937.6,Hübner 2005
+1003_544,"Kjaersing II, Gjesing By",5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_545,"Kjaersing II, Gjesing By",3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_546,"Kjaersing II, Gjesing By",11,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_547,"Kjaersing II, Gjesing By",29,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,2349.05,0,2278.6,Hübner 2005
+1003_548,"Kjaersing II, Gjesing By",2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,507.45,0,492.2,Hübner 2005
+1003_549,"Kjaersing II, Gjesing By",4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,86.97,0,84.4,Hübner 2005
+1003_550,"Kjaersing, Esbjerg Flyveplads",2,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,3126.6,0,3032.9,Hübner 2005
+1003_551,"Kjaersing, Esbjerg Flyveplads",6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_552,"Kjaersing, Esbjerg Flyveplads",Gammel Lufthavn,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,696.04,0,675.2,Hübner 2005
+1003_553,"Kjaersing, Esbjerg Flyveplads",32,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1529.16,0,1483.3,Hübner 2005
+1003_554,"Kjaersing, Esbjerg Flyveplads",5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_555,Fourfeld,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,27357.18,0,26537.0,Hübner 2005
+1003_556,"Froekaer, Damsmark Jord",5,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,2850.94,0,2765.5,Hübner 2005
+1003_557,"Froekaer, Damsmark Jord",9,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1909.97,0,1852.7,Hübner 2005
+1003_559,"Froekaer, Damsmark Jord",11,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_560,"Froekaer, Damsmark Jord",10,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,4196.24,0,4070.4,Hübner 2005
+1003_561,"Froekaer, Damsmark Jord",2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_562,"Froekaer, Damsmark Jord",3,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,3419.65,0,3317.1,Hübner 2005
+1003_563,"Froekaer, Damsmark Jord",4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_564,Guldager,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_565,Guldager,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_566,Guldager,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,7411.37,0,7189.2,Hübner 2005
+1003_569,Nygaard,17,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_570,Nygaard,20,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_571,Nygaard,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,7928.41,0,7690.7,Hübner 2005
+1003_572,Nygaard,"5,1",Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_573,Nygaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1600.91,0,1552.9,Hübner 2005
+1003_574,Nygaard,8,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2591.93,0,2514.2,Hübner 2005
+1003_575,Nygaard,10,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_576,Nygaard,9,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_577,Nygaard,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_578,Nygaard,"7,1",Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_579,Nygaard,9,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2121.97,0,2058.4,Hübner 2005
+1003_580,Nygaard,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_581,Nygaard,"8,1",Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2121.97,0,2058.4,Hübner 2005
+1003_582,Ravnsbjerg,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,15514.13,0,15049.0,Hübner 2005
+1003_583,Koksspanggaard,2,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,3730.39,0,3618.6,Hübner 2005
+1003_584,Koksspanggaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3730.39,0,3618.6,Hübner 2005
+1003_586,Naesbjerg Kirkegaard,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_587,Naesbjerg Kirkegaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_588,Naesbjerg Kirkegaard,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_589,"""Bredhoej"", Naesbjerg",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,9622.09,0,9333.6,Hübner 2005
+1003_590,Ksp. Noerre-Skast,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2591.93,0,2514.2,Hübner 2005
+1003_591,Ksp. Noerre-Skast,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3730.39,0,3618.6,Hübner 2005
+1003_592,Ksp. Noerre-Skast,23,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,3126.6,0,3032.9,Hübner 2005
+1003_593,Ksp. Noerre-Skast,22,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,852.68,0,827.1,Hübner 2005
+1003_594,Ksp. Noerre-Skast,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1359.48,0,1318.7,Hübner 2005
+1003_595,Ksp. Noerre-Skast,33,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_596,Ksp. Noerre-Skast,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1058.61,0,1026.9,Hübner 2005
+1003_597,Ksp. Noerre-Skast,7,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4196.24,0,4070.4,Hübner 2005
+1003_598,Ksp. Noerre-Skast,28,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,25532.23,0,24766.8,Hübner 2005
+1003_599,Ksp. Noerre-Skast,27,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2121.97,0,2058.4,Hübner 2005
+1003_601,Ksp. Noerre-Skast,14,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,852.68,0,827.1,Hübner 2005
+1003_602,Ksp. Noerre-Skast,17,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_603,Ksp. Noerre-Skast,18,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3126.6,0,3032.9,Hübner 2005
+1003_604,Ksp. Noerre-Skast,32,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,356.42,0,345.7,Hübner 2005
+1003_605,Ksp. Noerre-Skast,15,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,474.32,0,460.1,Hübner 2005
+1003_606,Ksp. Noerre-Skast,34,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,9622.09,0,9333.6,Hübner 2005
+1003_607,Ksp. Noerre-Skast,19,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,3730.39,0,3618.6,Hübner 2005
+1003_608,Ksp. Noerre-Skast,12,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2693.55,0,2612.8,Hübner 2005
+1003_609,Ksp. Noerre-Skast,24,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,1359.48,0,1318.7,Hübner 2005
+1003_610,Ksp. Noerre-Skast,48,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_611,Ksp. Noerre-Skast,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3730.39,0,3618.6,Hübner 2005
+1003_612,Ksp. Noerre-Skast,35,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1058.61,0,1026.9,Hübner 2005
+1003_613,Ksp. Noerre-Skast,36,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1359.48,0,1318.7,Hübner 2005
+1003_614,Ksp. Noerre-Skast,8,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,383.77,0,372.3,Hübner 2005
+1003_615,Ksp. Noerre-Skast,26,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,1359.48,0,1318.7,Hübner 2005
+1003_616,Ksp. Noerre-Skast,25,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_617,Ksp. Noerre-Skast,31,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1359.48,0,1318.7,Hübner 2005
+1003_618,Ksp. Noerre-Skast,9,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2642.37,0,2563.2,Hübner 2005
+1003_619,"Stejlgaard, Bramminge",5,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2349.05,0,2278.6,Hübner 2005
+1003_620,"Stejlgaard, Bramminge",3,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,4059.33,0,3937.6,Hübner 2005
+1003_621,"Stejlgaard, Bramminge, Praestevej",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_622,Toemmerby,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,13700.35,0,13289.6,Hübner 2005
+1003_623,Tremgaard,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,4774.18,0,4631.1,Hübner 2005
+1003_624,Tremgaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4624.94,0,4486.3,Hübner 2005
+1003_625,Lifstrup,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_626,Lifstrup,2,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,5568.35,0,5401.4,Hübner 2005
+1003_627,Lifstrup,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_629,Vestterp,6,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,2121.97,0,2058.4,Hübner 2005
+1003_630,Vestterp,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,427.51,0,414.7,Hübner 2005
+1003_631,Vestterp,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,427.51,0,414.7,Hübner 2005
+1003_632,Vestterp,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,356.42,0,345.7,Hübner 2005
+1003_633,Vestterp,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,427.51,0,414.7,Hübner 2005
+1003_634,Vestterp,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_635,"Bendichsminde, Oese",A,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_636,"Bendichsminde, Oese",B,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2349.05,0,2278.6,Hübner 2005
+1003_637,Heager,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4551.66,0,4415.2,Hübner 2005
+1003_638,Heager,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_639,Hostrup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_640,Arre Skolle,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_641,"Billund, Plovslundvej",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_642,Møgelmose,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_643,Harreby,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,5568.35,0,5401.4,Hübner 2005
+1003_644,Jegerup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_645,Tingvad,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_646,Tingvad,2,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,356.42,0,345.7,Hübner 2005
+1003_647,Gaboel,1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,1202.8,0,1166.7,Hübner 2005
+1003_648,Nustrup Bæk,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,805.75,0,781.6,Hübner 2005
+1003_649,Over Jerstal,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1202.8,0,1166.7,Hübner 2005
+1003_650,Billund Vojens,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_651,Vojens,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,9622.09,0,9333.6,Hübner 2005
+1003_652,Vojens,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1202.8,0,1166.7,Hübner 2005
+1003_653,Vojens,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_654,Vojens,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_655,Lovtrup Vestermark,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_656,Hjordkær Præstegårdsmark,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2349.05,0,2278.6,Hübner 2005
+1003_657,Hjordkær (Jordkirch),1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,3419.65,0,3317.1,Hübner 2005
+1003_658,Rønholm,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1202.8,0,1166.7,Hübner 2005
+1003_659,Sønder-Ønlev,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2349.05,0,2278.6,Hübner 2005
+1003_660,Sønder-Ønlev,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2850.94,0,2765.5,Hübner 2005
+1003_661,Bargenstedt,1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_662,"Glüsing, Glüsingberge",1,Grabhügel,übrige,Einzelgrabkultur,2800,2600,356.42,0,345.7,Hübner 2005
+1003_663,Hopen,1,Grabhügel,übrige,Einzelgrabkultur,2800,2600,29514.29,0,28629.5,Hübner 2005
+1003_664,Hopen,2,Grabhügel,übrige,Einzelgrabkultur,2800,2600,49997.86,0,48498.9,Hübner 2005
+1003_665,Nordhastedt,1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_666,Kollow,1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,7411.37,0,7189.2,Hübner 2005
+1003_667,Engelsburg,1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_668,Engelsburg,6,Grabhügel,übrige,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_669,Engelsburg,8,Grabhügel,übrige,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_670,"Lüssberreg, Goting, Insel Föhr",1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_671,"Wahlstedt, Segeberger Staatsforst",1,Grabhügel,übrige,Einzelgrabkultur,2800,2600,1359.48,0,1318.7,Hübner 2005
+1003_672,Horst,1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_673,Kaaks,1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_674,Kaaks,2,Grabhügel,übrige,Einzelgrabkultur,2600,2500,1909.97,0,1852.7,Hübner 2005
+1003_675,Kaaks,3,Grabhügel,übrige,Einzelgrabkultur,2800,2300,2166.26,0,2101.3,Hübner 2005
+1003_676,Kaaks,4,Grabhügel,übrige,Einzelgrabkultur,2800,2300,1712.54,0,1661.2,Hübner 2005
+1003_677,"Lockstedter Lager, Hohenlockstedt",1,Grabhügel,übrige,Einzelgrabkultur,2600,2500,1909.97,0,1852.7,Hübner 2005
+1003_678,Oeschebüttel,1,Grabhügel,übrige,Einzelgrabkultur,2800,2600,696.04,0,675.2,Hübner 2005
+1003_679,Peissen,1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,7411.37,0,7189.2,Hübner 2005
+1003_680,Rethwischdorf,1,Grabhügel,übrige,Einzelgrabkultur,2800,2600,2850.94,0,2765.5,Hübner 2005
+1003_681,Stemwarde,A,Grabhügel,übrige,Einzelgrabkultur,2800,2600,4059.33,0,3937.6,Hübner 2005
+1003_682,Stemwarde,B,Grabhügel,übrige,Einzelgrabkultur,2800,2600,238.7,0,231.5,Hübner 2005
+1003_683,Stemwarde,E,Grabhügel,übrige,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_684,"Kreienhopp, Poppenbüttel",1,Grabhügel,übrige,Einzelgrabkultur,2600,2500,2349.05,0,2278.6,Hübner 2005
+1003_696,Wedel,1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,1534.7,0,1488.7,Kossian 2004
+1003_701,Rastorf-LA1,1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,15279.41,0,14821.3,Kossian 2004
+1003_705,"Tastum, Hedevang",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,696.04,0,675.2,Hübner 2005
+1003_707,kuhrgarde,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_708,knudsgaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,356.42,0,345.7,Hübner 2005
+1003_709,Smollerup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,6446.02,0,6252.8,Hübner 2005
+1003_710,Koldkur,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_711,Koldkur,2,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,3419.65,0,3317.1,Hübner 2005
+1003_712,Koldkur,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,5568.35,0,5401.4,Hübner 2005
+1003_713,Koldkur,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_714,Koldkur,5,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,4774.18,0,4631.1,Hübner 2005
+1003_715,Koldkur,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,5568.35,0,5401.4,Hübner 2005
+1003_717,Koldkur,7,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,4059.33,0,3937.6,Hübner 2005
+1003_718,Koldkur,8,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,8468.86,0,8215.0,Hübner 2005
+1003_719,Koldkur,9,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,5568.35,0,5401.4,Hübner 2005
+1003_720,Koldkur,10,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_721,Moelgard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,3419.65,0,3317.1,Hübner 2005
+1003_722,Moelgard,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_723,Moelgard,3,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,9033.25,0,8762.4,Hübner 2005
+1003_724,Moelgard,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,7411.37,0,7189.2,Hübner 2005
+1003_725,Moelgard,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_726,Moelgard,6,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,1359.48,0,1318.7,Hübner 2005
+1003_727,Moelgard,7,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2850.94,0,2765.5,Hübner 2005
+1003_728,Moelgard,8,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1529.16,0,1483.3,Hübner 2005
+1003_729,Moelgard,9,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_730,Moelgard,10,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_731,Moelgard,11,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,9622.09,0,9333.6,Hübner 2005
+1003_732,Moelgard,12,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_733,Tarupgaard,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,2693.55,0,2612.8,Hübner 2005
+1003_734,Trevad Vridstedt,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,5568.35,0,5401.4,Hübner 2005
+1003_735,Trevad Vridstedt,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_736,Vroue Hede,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,18793.17,0,18229.8,Hübner 2005
+1003_737,oestrup Oerslevkloster,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,6446.02,0,6252.8,Hübner 2005
+1003_738,Hald Oerslevkloster,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,3419.65,0,3317.1,Hübner 2005
+1003_739,Sønder Ørum,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_740,Toustrup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_741,Toustrup,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_742,Toustrup,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,7411.37,0,7189.2,Hübner 2005
+1003_743,Toustrup,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_744,Toustrup,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_745,Toustrup,7,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_746,Toustrup,8,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_747,Toustrup,9,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_748,Toustrup,10,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_749,Dalstrup Harre,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_750,Dalstrup Harre,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_751,Hjerk,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_752,Nautrup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_753,Nautrup,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_754,Toendering,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_755,Toendering,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_756,Asted,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_757,Nissum,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_758,Nissum,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_759,Nissum,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_760,Nissum,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_761,Nissum,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_762,Nissum,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,6446.02,0,6252.8,Hübner 2005
+1003_763,Skovgaard - Asted,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_764,Balle Kirke,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_765,Tollundgard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_766,Porskærgård,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,427.51,0,414.7,Hübner 2005
+1003_767,Porskærgård,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,696.04,0,675.2,Hübner 2005
+1003_768,Dollerup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,238.7,0,231.5,Hübner 2005
+1003_769,Dollerup,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_770,Dollerup,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_771,Dollerup,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_772,Jegstrup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,578.15,0,560.8,Hübner 2005
+1003_773,Ravnstrup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_774,Ravnstrup,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_775,Ravnstrup,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_776,Fjelsø,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,356.42,0,345.7,Hübner 2005
+1003_777,Gedstedt,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_778,Klintrup Mark,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1600.91,0,1552.9,Hübner 2005
+1003_779,Urhoj Skannerup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_780,Truust,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_781,Truust,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,9033.25,0,8762.4,Hübner 2005
+1003_782,Truust,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_783,Truust,7,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,7411.37,0,7189.2,Hübner 2005
+1003_784,Voel,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_785,Voel,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,4774.18,0,4631.1,Hübner 2005
+1003_786,Illerup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_787,Illerup,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,10875.51,0,10549.5,Hübner 2005
+1003_788,Kalhave,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_789,Traeden,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,507.45,0,492.2,Hübner 2005
+1003_790,Doerup Oestergaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,507.45,0,492.2,Hübner 2005
+1003_791,"Bertelslunds Mark, Eldrup",1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,7411.37,0,7189.2,Hübner 2005
+1003_792,Oestbirk,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,6446.02,0,6252.8,Hübner 2005
+1003_793,Oestbirk,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_794,Hage,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,150.31,0,145.8,Hübner 2005
+1003_795,Hage,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,150.31,0,145.8,Hübner 2005
+1003_796,Hammer,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,7642.42,0,7413.3,Hübner 2005
+1003_797,Hammer,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_798,"Kovtrup, Hammer",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,507.45,0,492.2,Hübner 2005
+1003_799,"Kovtrup, Hammer",2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,507.45,0,492.2,Hübner 2005
+1003_800,Bjærgmandshøj,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,18793.17,0,18229.8,Hübner 2005
+1003_801,Klovborg,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,926.38,0,898.6,Hübner 2005
+1003_803,Klovborg,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1202.8,0,1166.7,Hübner 2005
+1003_804,"Mallund, Klovborg",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,805.75,0,781.6,Hübner 2005
+1003_805,"Mallund, Klovborg",2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_806,Frisbækgaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1202.8,0,1166.7,Hübner 2005
+1003_807,Frisbækgaard,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_808,Hampen,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1058.61,0,1026.9,Hübner 2005
+1003_809,Hampen,2,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1359.48,0,1318.7,Hübner 2005
+1003_810,Hampen,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1058.61,0,1026.9,Hübner 2005
+1003_811,Hampen,4,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,596.74,0,578.8,Hübner 2005
+1003_812,Hundshoved,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1202.8,0,1166.7,Hübner 2005
+1003_813,Hundshoved,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_814,Hundshoved,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,596.74,0,578.8,Hübner 2005
+1003_815,Hundshoved,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_816,Kejlstrup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,696.04,0,675.2,Hübner 2005
+1003_817,Kejlstrup,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_818,Knudlund,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2349.05,0,2278.6,Hübner 2005
+1003_819,Salten,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,696.04,0,675.2,Hübner 2005
+1003_820,Toerring,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1529.16,0,1483.3,Hübner 2005
+1003_821,Lille Bredlund,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1359.48,0,1318.7,Hübner 2005
+1003_822,Snabegård Plantage,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1359.48,0,1318.7,Hübner 2005
+1003_823,Åle,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,18793.17,0,18229.8,Hübner 2005
+1003_824,Åle,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_825,"Mørupvej, Mørup",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_826,Dejbjerglunds Hede,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3730.39,0,3618.6,Hübner 2005
+1003_827,Fasterkær,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,10875.51,0,10549.5,Hübner 2005
+1003_828,Finnerup,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,2121.97,0,2058.4,Hübner 2005
+1003_829,Finnerup,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1600.91,0,1552.9,Hübner 2005
+1003_830,Finnerup,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2959.24,0,2870.5,Hübner 2005
+1003_831,Hestkær,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_832,Hestkær,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2850.94,0,2765.5,Hübner 2005
+1003_833,Hestkær,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,4774.18,0,4631.1,Hübner 2005
+1003_834,Hestkær,4,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,2850.94,0,2765.5,Hübner 2005
+1003_835,Hestkær,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_836,Hestkær,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,3419.65,0,3317.1,Hübner 2005
+1003_837,Egebjerg,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,9622.09,0,9333.6,Hübner 2005
+1003_838,"Baersholm, Estvad",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_839,"Baersholm, Estvad",2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_840,"Baersholm, Estvad",3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_841,"Baersholm, Estvad",4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_842,"Baersholm, Estvad",5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_843,"Baersholm, Estvad",6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_844,"Baersholm, Estvad",7,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,7411.37,0,7189.2,Hübner 2005
+1003_845,"Baersholm, Estvad",8,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_846,"Baersholm, Estvad",9,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_847,"Baersholm, Estvad",10,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_849,Roenbjerg,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_850,Roenbjerg,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_851,"Nautrup, Sevel",1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,4059.33,0,3937.6,Hübner 2005
+1003_852,Sevel Kalkværk,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,3419.65,0,3317.1,Hübner 2005
+1003_853,Hellesø,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,2850.94,0,2765.5,Hübner 2005
+1003_854,Trandum,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_855,Trandum,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_856,Trandum,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_857,Trandum,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_858,Hoellund,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_859,Bukjaer,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,4059.33,0,3937.6,Hübner 2005
+1003_860,Bukjaer,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3419.65,0,3317.1,Hübner 2005
+1003_861,Bukjaer,3,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,2850.94,0,2765.5,Hübner 2005
+1003_862,Harreskov,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,2349.05,0,2278.6,Hübner 2005
+1003_863,"Jersild, Avlum",1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,507.45,0,492.2,Hübner 2005
+1003_864,Gullestrup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_865,Lustrup Huse,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,4059.33,0,3937.6,Hübner 2005
+1003_866,Skarrild Overby,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_867,Skarrild Overby,2,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,7411.37,0,7189.2,Hübner 2005
+1003_868,Skarrild Overby,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,7411.37,0,7189.2,Hübner 2005
+1003_869,Skarrild Overby,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,10875.51,0,10549.5,Hübner 2005
+1003_870,Skarrild Overby,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2850.94,0,2765.5,Hübner 2005
+1003_871,Skarrild Overby,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_872,Skarrild Overby,7,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,4774.18,0,4631.1,Hübner 2005
+1003_873,Skarrild Moor,2,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,696.04,0,675.2,Hübner 2005
+1003_874,Skarrild Moor,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_875,Skarrild Moor,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_876,Skarrild Moor,7,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,4059.33,0,3937.6,Hübner 2005
+1003_877,Skarrild Moor,8,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1529.16,0,1483.3,Hübner 2005
+1003_878,Krogstrupgard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_879,Sivebaekgaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1712.54,0,1661.2,Hübner 2005
+1003_880,Hover,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1712.54,0,1661.2,Hübner 2005
+1003_881,Hover,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_882,Hover,3,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1909.97,0,1852.7,Hübner 2005
+1003_883,"Grontoft,  Norre Omme",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,305.5,0,296.3,Hübner 2005
+1003_884,Linde,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,3419.65,0,3317.1,Hübner 2005
+1003_885,Linde,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1202.8,0,1166.7,Hübner 2005
+1003_886,Linde,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_887,Borbjerg,1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,5568.35,0,5401.4,Hübner 2005
+1003_888,Borbjerg,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2349.05,0,2278.6,Hübner 2005
+1003_889,Borbjerg,4,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,1359.48,0,1318.7,Hübner 2005
+1003_890,Borbjerg,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_891,Borbjerg,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,7411.37,0,7189.2,Hübner 2005
+1003_892,Fausing,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,2349.05,0,2278.6,Hübner 2005
+1003_893,Fausing,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_894,Fausing,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_895,Fausing,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_896,Mejrup Kirkeby,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2850.94,0,2765.5,Hübner 2005
+1003_897,Mejrup Kirkeby,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_898,"Vejrup, Soender-Vium",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Hübner 2005
+1003_899,"Vejrup, Soender-Vium",2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_900,"Vejrup, Soender-Vium",3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_901,Fabjerg,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,696.04,0,675.2,Hübner 2005
+1003_902,Fabjerg,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_903,Lomborg Nygaard,1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,1909.97,0,1852.7,Hübner 2005
+1003_904,Lomborg Nygaard,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,3126.6,0,3032.9,Hübner 2005
+1003_905,Lomborg Nygaard,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,356.42,0,345.7,Hübner 2005
+1003_907,Lomborg Nygaard,4,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,3730.39,0,3618.6,Hübner 2005
+1003_908,Lomborg Nygaard,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2121.97,0,2058.4,Hübner 2005
+1003_909,Lomborg Nygaard,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,6173.84,0,5988.7,Hübner 2005
+1003_910,Lomborg Nygaard,7,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_911,Lomborg Nygaard,8,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5161.12,0,5006.4,Hübner 2005
+1003_912,Kronhede,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1909.97,0,1852.7,Hübner 2005
+1003_913,Kronhede,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_914,Kronhede,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_915,Kronhede,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,2850.94,0,2765.5,Hübner 2005
+1003_916,Kronhede,5,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,696.04,0,675.2,Hübner 2005
+1003_917,Kronhede,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,3419.65,0,3317.1,Hübner 2005
+1003_918,Kronhede,7,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,2850.94,0,2765.5,Hübner 2005
+1003_919,Kronhede,8,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_920,Rom Overby,1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,7411.37,0,7189.2,Hübner 2005
+1003_921,Idom,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Hübner 2005
+1003_922,Idom,2,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,1202.8,0,1166.7,Hübner 2005
+1003_923,Idom,3,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,1529.16,0,1483.3,Hübner 2005
+1003_924,Idom,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_926,Idom,5,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,2850.94,0,2765.5,Hübner 2005
+1003_927,Idom,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,926.38,0,898.6,Hübner 2005
+1003_928,Asbo,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,16975.75,0,16466.8,Hübner 2005
+1003_929,Asbo,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_930,Asbo,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_931,Kragelund,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,427.51,0,414.7,Hübner 2005
+1003_932,Kragelund,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,191.12,0,185.4,Hübner 2005
+1003_933,Kragelund,3,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,150.31,0,145.8,Hübner 2005
+1003_934,Kragelund,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1359.48,0,1318.7,Hübner 2005
+1003_935,Skodegaard,1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,4059.33,0,3937.6,Hübner 2005
+1003_936,Skodegaard,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,5568.35,0,5401.4,Hübner 2005
+1003_937,Skodegaard,3,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,5568.35,0,5401.4,Hübner 2005
+1003_938,Skodegaard Hoghoj,2,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,3419.65,0,3317.1,Hübner 2005
+1003_939,Bramminge Hovedgaard,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,10875.51,0,10549.5,Hübner 2005
+1003_940,Bramminge Hovedgaard,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,165.88,0,160.9,Hübner 2005
+1003_941,"Aike, Goerding",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,293.66,0,284.9,Hübner 2005
+1003_942,Gjerndrup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Hübner 2005
+1003_943,"Smedevej, Bjoerup",1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Hübner 2005
+1003_944,Soenderskov,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,696.04,0,675.2,Hübner 2005
+1003_945,"Stenegard, Noerbolling",1,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,10875.51,0,10549.5,Hübner 2005
+1003_946,Atte,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_947,Atte,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_948,Atte,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_949,Boboel,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,10875.51,0,10549.5,Hübner 2005
+1003_950,Toboel,1,Grabhügel,Jütland,Einzelgrabkultur,2600,2500,2444.39,0,2371.1,Hübner 2005
+1003_951,Debel,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Hübner 2005
+1003_952,Debel,2,Grabhügel,Jütland,Einzelgrabkultur,2500,2300,1359.48,0,1318.7,Hübner 2005
+1003_953,Vittrup,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_954,Vittrup,2,Grabhügel,Jütland,Einzelgrabkultur,2800,2600,1909.97,0,1852.7,Hübner 2005
+1003_955,Vittrup,3,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_956,Vittrup,4,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_957,Vittrup,5,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Hübner 2005
+1003_958,Vittrup,6,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Hübner 2005
+1003_959,Hundsbæk,1,Grabhügel,Jütland,Einzelgrabkultur,2800,2300,507.45,0,492.2,Hübner 2005
+1003_960,Quickborn,1,Grabhügel,übrige,Einzelgrabkultur,2800,2600,7411.37,0,7189.2,Hübner 2005
+1003_962,Bondenschiften,1,Grabhügel,übrige,Einzelgrabkultur,2600,2500,86.97,0,84.4,Hübner 2005
+1003_963,Bondenschiften,2,Grabhügel,übrige,Einzelgrabkultur,2800,2600,356.42,0,345.7,Hübner 2005
+1003_964,Bondenschiften,3,Grabhügel,übrige,Einzelgrabkultur,2800,2600,1529.16,0,1483.3,Hübner 2005
+1003_965,Bondenschiften,4,Grabhügel,übrige,Einzelgrabkultur,2800,2600,926.38,0,898.6,Hübner 2005
+1003_966,Besdorf,1,Grabhügel,übrige,Einzelgrabkultur,2800,2600,596.74,0,578.8,Hübner 2005
+1003_967,Bokhorst,1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_968,Fockbek,1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Hübner 2005
+1003_969,Fockbek,2,Grabhügel,übrige,Einzelgrabkultur,2800,2600,2850.94,0,2765.5,Hübner 2005
+1003_970,Fockbek,3,Grabhügel,übrige,Einzelgrabkultur,2800,2600,4059.33,0,3937.6,Hübner 2005
+1003_971,Fockbek,4,Grabhügel,übrige,Einzelgrabkultur,2600,2500,2850.94,0,2765.5,Hübner 2005
+1003_972,Götheby-Holm,1,Grabhügel,übrige,Einzelgrabkultur,2500,2300,6446.02,0,6252.8,Hübner 2005
+1003_973,Götheby-Holm,2,Grabhügel,übrige,Einzelgrabkultur,2600,2500,5568.35,0,5401.4,Hübner 2005
+1003_974,Grossenbornholt,1,Grabhügel,übrige,Einzelgrabkultur,2500,2300,3419.65,0,3317.1,Hübner 2005
+1003_975,Holstenniendorf,1,Grabhügel,übrige,Einzelgrabkultur,2800,2600,356.42,0,345.7,Hübner 2005
+1003_976,Lohmühle,1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_977,Lohmühle,2,Grabhügel,übrige,Einzelgrabkultur,2800,2300,696.04,0,675.2,Hübner 2005
+1003_978,Lohmühle,3,Grabhügel,übrige,Einzelgrabkultur,2800,2300,86.97,0,84.4,Hübner 2005
+1003_979,Lütjenbornholt,1,Grabhügel,übrige,Einzelgrabkultur,2800,2600,238.7,0,231.5,Hübner 2005
+1003_980,Lütjenbornholt,2,Grabhügel,übrige,Einzelgrabkultur,2800,2600,238.7,0,231.5,Hübner 2005
+1003_981,Oersdorf,1,Grabhügel,übrige,Einzelgrabkultur,2800,2600,86.97,0,84.4,Hübner 2005
+1003_982,Warringholz,1,Grabhügel,übrige,Einzelgrabkultur,2800,2600,1202.8,0,1166.7,Hübner 2005
+1004_107,"Haps, Noord-Brabant, NL",Haps O1,Grabhügel,übrige,Periode II-III,1500,1100,427.51,0,414.7,Bourgeois 2013
+1004_11,"Oerle, Noord-Brabant, NL",Toterfout Halve Mijl Tumulus 1a,Grabhügel,übrige,Periode II-III,1500,1100,782.97,0,759.5,Bourgeois 2013
+1004_110,"Haps, Noord-Brabant, NL",Haps O3,Grabhügel,übrige,Periode II-III,1500,1100,356.42,0,345.7,Bourgeois 2013
+1004_111,"Ermelo, Gelderland, NL",Groevenbeekse heide,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2850.94,0,2765.5,Bourgeois 2013
+1004_113,"Ermelo, Gelderland, NL",Ermelose Heide heuvel I,Grabhügel,übrige,Einzelgrabkultur,2800,2500,507.45,0,492.2,Bourgeois 2013
+1004_114,"Ermelo, Gelderland, NL",Ermelose Heide heuvel II,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2850.94,0,2765.5,Bourgeois 2013
+1004_117,"Ermelo, Gelderland, NL",Ermelose Heide heuvel VII,Grabhügel,übrige,Periode II-III,1500,1100,2349.05,0,2278.6,Bourgeois 2013
+1004_121,"Ermelo, Gelderland, NL",Ermelose Heide heuvel XVI,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2349.05,0,2278.6,Bourgeois 2013
+1004_135,"Ermelo, Gelderland, NL",Speulder Veld heuvel V,Grabhügel,übrige,Periode II-III,1500,1100,926.38,0,898.6,Bourgeois 2013
+1004_148,"Neer, Limburg, NL",Boshei,Grabhügel,übrige,Periode II-III,1500,1100,2850.94,0,2765.5,Bourgeois 2013
+1004_15,"Toterfout Halve Mijl, Noord-Brabant, NL",Toterfout Halve Mijl Tumulus 5,Grabhügel,übrige,Periode II-III,1500,1100,2349.05,0,2278.6,Bourgeois 2013
+1004_150,"Eigenblok, Gelderland, NL",Site 6 - Grafheuvel,Grabhügel,übrige,Periode II-III,1500,1100,2349.05,0,2278.6,Bourgeois 2013
+1004_153,"Nijmegen, Gelderland, NL",Kops plateau - structure 53,Grabhügel,übrige,Periode II-III,1500,1100,86.97,0,84.4,Bourgeois 2013
+1004_181,"Bennekom, Gelderland, NL",Bennekom Oostereng Heuvel 4,Grabhügel,übrige,Einzelgrabkultur,2800,2500,356.42,0,345.7,Bourgeois 2013
+1004_182,"Bennekom, Gelderland, NL",Bennekom Oostereng Heuvel 10,Grabhügel,übrige,Einzelgrabkultur,2800,2500,1909.97,0,1852.7,Bourgeois 2013
+1004_184,"Bennekom, Gelderland, NL",Bennekom Oostereng Heuvel 22,Grabhügel,übrige,Einzelgrabkultur,2800,2500,150.31,0,145.8,Bourgeois 2013
+1004_19,"Toterfout Halve Mijl, Noord-Brabant, NL",Toterfout Halve Mijl Tumulus 8,Grabhügel,übrige,Periode II-III,1500,1100,2349.05,0,2278.6,Bourgeois 2013
+1004_191,"Vaassen, Gelderland, NL",Vaassen Elspeterweg - Tumulus I,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2121.97,0,2058.4,Bourgeois 2013
+1004_198,"Soesterberg, Utrecht, NL",Rijksstraatweg - Heuvel 3,Grabhügel,übrige,Einzelgrabkultur,2800,2500,3419.65,0,3317.1,Bourgeois 2013
+1004_20,"Toterfout Halve Mijl, Noord-Brabant, NL",Toterfout Halve Mijl Tumulus 8a,Grabhügel,übrige,Periode II-III,1500,1100,282.07,0,273.6,Bourgeois 2013
+1004_217,"Hilversum, Noord-Holland, NL",Hilversumsche heide/Erfgooierslaan - Heuvel 6,Grabhügel,übrige,Periode II-III,1500,1100,1202.8,0,1166.7,Bourgeois 2013
+1004_219,"Hilversum, Noord-Holland, NL",Hilversumsche heide/Erfgooierslaan - Heuvel 8,Grabhügel,übrige,Einzelgrabkultur,2800,2500,1529.16,0,1483.3,Bourgeois 2013
+1004_223,"Hilversum, Noord-Holland, NL",'t Bluk - Heuvel 3,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2850.94,0,2765.5,Bourgeois 2013
+1004_226,"Hilversum, Noord-Holland, NL",'t Bluk - Heuvel 6,Grabhügel,übrige,Einzelgrabkultur,2800,2500,696.04,0,675.2,Bourgeois 2013
+1004_228,"Hilversum, Noord-Holland, NL",'t Bluk - Heuvel 8,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2850.94,0,2765.5,Bourgeois 2013
+1004_231,"Ede, Gelderland, NL",Ede Hotel Bosbeek Tumulus I,Grabhügel,übrige,Einzelgrabkultur,2800,2500,596.74,0,578.8,Bourgeois 2013
+1004_238,"Garderen, Gelderland, NL",Bergsham - Kernheuvel 3,Grabhügel,übrige,Periode II-III,1500,1100,696.04,0,675.2,Bourgeois 2013
+1004_239,"Garderen, Gelderland, NL",Bergsham - Heuvel 5,Grabhügel,übrige,Periode II-III,1500,1100,4059.33,0,3937.6,Bourgeois 2013
+1004_24,"Toterfout Halve Mijl, Noord-Brabant, NL",Toterfout Halve Mijl Tumulus 12,Grabhügel,übrige,Periode II-III,1500,1100,926.38,0,898.6,Bourgeois 2013
+1004_244,"Garderen, Gelderland, NL",Solsche Berg - Heuvel 4,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2850.94,0,2765.5,Bourgeois 2013
+1004_248,"Emst, Gelderland, NL",Hanendorp II,Grabhügel,übrige,Einzelgrabkultur,2800,2500,1202.8,0,1166.7,Bourgeois 2013
+1004_249,"Emst, Gelderland, NL",Hanendorp III,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2349.05,0,2278.6,Bourgeois 2013
+1004_25,"Toterfout Halve Mijl, Noord-Brabant, NL",Toterfout Halve Mijl Tumulus 15,Grabhügel,übrige,Periode II-III,1500,1100,1529.16,0,1483.3,Bourgeois 2013
+1004_253,"Nierssen, Gelderland, NL",Enkhout,Grabhügel,übrige,Einzelgrabkultur,2800,2500,926.38,0,898.6,Bourgeois 2013
+1004_26,"Toterfout Halve Mijl, Noord-Brabant, NL",Toterfout Halve Mijl Tumulus 16,Grabhügel,übrige,Periode II-III,1500,1100,696.04,0,675.2,Bourgeois 2013
+1004_260,"Heerde, Gelderland, NL",Koerberg - Heuvel 1,Grabhügel,übrige,Einzelgrabkultur,2800,2500,1712.54,0,1661.2,Bourgeois 2013
+1004_261,"Heerde, Gelderland, NL",Koerberg - Heuvel 2,Grabhügel,übrige,Einzelgrabkultur,2800,2500,1202.8,0,1166.7,Bourgeois 2013
+1004_264,"Heerde, Gelderland, NL",Koerberg - Heuvel 5,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2349.05,0,2278.6,Bourgeois 2013
+1004_268,"Putten, Gelderland, NL",Putten,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2349.05,0,2278.6,Bourgeois 2013
+1004_27,"Toterfout Halve Mijl, Noord-Brabant, NL",Toterfout Halve Mijl Tumulus 17,Grabhügel,übrige,Periode II-III,1500,1100,1529.16,0,1483.3,Bourgeois 2013
+1004_273,"Texel, Noord-Holland, NL",Den Burg - Barrow A,Grabhügel,übrige,Periode II-III,1500,1100,1202.8,0,1166.7,Bourgeois 2013
+1004_276,"Roosterbos, Utrecht, NL",Soestdijk - Grabhugel II,Grabhügel,übrige,Einzelgrabkultur,2800,2500,4059.33,0,3937.6,Bourgeois 2013
+1004_277,"Lage Vuursche, Utrecht, NL",Groot-Drakenstein - Tumulus I,Grabhügel,übrige,Einzelgrabkultur,2800,2500,1202.8,0,1166.7,Bourgeois 2013
+1004_278,"Lage Vuursche, Utrecht, NL",Groot-Drakenstein - Tumulus II,Grabhügel,übrige,Einzelgrabkultur,2800,2500,1202.8,0,1166.7,Bourgeois 2013
+1004_279,"Speuld, Gelderland, NL",Houtdorperveld - Heuvel 1,Grabhügel,übrige,Einzelgrabkultur,2800,2500,926.38,0,898.6,Bourgeois 2013
+1004_28,"Toterfout Halve Mijl, Noord-Brabant, NL",Toterfout Halve Mijl Tumulus 18,Grabhügel,übrige,Periode II-III,1500,1100,696.04,0,675.2,Bourgeois 2013
+1004_281,"Speuld, Gelderland, NL",Houtdorperveld - Heuvel 8,Grabhügel,übrige,Einzelgrabkultur,2800,2500,86.97,0,84.4,Bourgeois 2013
+1004_283,"Ommen, Overijssel, NL",Stegerensche Veld - Heuvel 1,Grabhügel,übrige,Einzelgrabkultur,2800,2500,4774.18,0,4631.1,Bourgeois 2013
+1004_285,"Steenwijkerwold, Overijssel, NL",De Eeze - Heuvel VIII,Grabhügel,übrige,Einzelgrabkultur,2800,2500,1202.8,0,1166.7,Bourgeois 2013
+1004_286,"Steenwijkerwold, Overijssel, NL",De Eeze - Heuvel IV,Grabhügel,übrige,Einzelgrabkultur,2800,2500,4059.33,0,3937.6,Bourgeois 2013
+1004_287,"Steenwijkerwold, Overijssel, NL",De Eeze - Heuvel V,Grabhügel,übrige,Einzelgrabkultur,2800,2500,1529.16,0,1483.3,Bourgeois 2013
+1004_288,"Vledder, Drenthe, NL",De Eeze - landgoed de Eese,Grabhügel,übrige,Einzelgrabkultur,2800,2500,4059.33,0,3937.6,Bourgeois 2013
+1004_29,"Toterfout Halve Mijl, Noord-Brabant, NL",Toterfout Halve Mijl Tumulus 19,Grabhügel,übrige,Periode II-III,1500,1100,901.35,0,874.3,Bourgeois 2013
+1004_30,"Toterfout Halve Mijl, Noord-Brabant, NL",Toterfout Halve Mijl Tumulus 26,Grabhügel,übrige,Periode II-III,1500,1100,356.42,0,345.7,Bourgeois 2013
+1004_303,"Hijken, Drenthe, NL",Hijkerveld - Hooghalen Tum. 8,Grabhügel,übrige,Einzelgrabkultur,2800,2500,1712.54,0,1661.2,Bourgeois 2013
+1004_304,"Hijken, Drenthe, NL",Hijkerveld - Hooghalen Tum. 9,Grabhügel,übrige,Periode II-III,1500,1100,2121.97,0,2058.4,Bourgeois 2013
+1004_308,"Hijken, Drenthe, NL",Hijkerveld - Heuvel 5,Grabhügel,übrige,Periode II-III,1500,1100,6446.02,0,6252.8,Bourgeois 2013
+1004_326,"Roden, Drenthe, NL",Roden - Heuvel I,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2850.94,0,2765.5,Bourgeois 2013
+1004_330,"Borger, Drenthe, NL",Bronneger tumulus 1,Grabhügel,übrige,Einzelgrabkultur,2800,2500,5568.35,0,5401.4,Bourgeois 2013
+1004_332,"Borger, Drenthe, NL",Drouwenerstraat tumulus 1,Grabhügel,übrige,Einzelgrabkultur,2800,2500,4774.18,0,4631.1,Bourgeois 2013
+1004_334,"Borger, Drenthe, NL",Drouwenerstraat tumulus II,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2349.05,0,2278.6,Bourgeois 2013
+1004_335,"Borger, Drenthe, NL",Drouwenerstraat tumulus 3,Grabhügel,übrige,Periode II-III,1500,1100,1202.8,0,1166.7,Bourgeois 2013
+1004_341,"Borger, Drenthe, NL",Bronnegerstraat Heuvel 2,Grabhügel,übrige,Einzelgrabkultur,2800,2500,926.38,0,898.6,Bourgeois 2013
+1004_343,"Anloo, Drenthe, NL",tumulus II (nr.9 op kaartje),Grabhügel,übrige,Einzelgrabkultur,2800,2500,1202.8,0,1166.7,Bourgeois 2013
+1004_344,"Anloo, Drenthe, NL",tumulus I (nr.10),Grabhügel,übrige,Einzelgrabkultur,2800,2500,5568.35,0,5401.4,Bourgeois 2013
+1004_346,"Anloo, Drenthe, NL",tumulus II (nr.12),Grabhügel,übrige,Einzelgrabkultur,2800,2500,4059.33,0,3937.6,Bourgeois 2013
+1004_351,"Gasteren, Drenthe, NL",ten oosten tumulus 37,Grabhügel,übrige,Periode II-III,1500,1100,696.04,0,675.2,Bourgeois 2013
+1004_352,"Eext, Drenthe, NL",Eexterstrubben Eexterstrubben II,Grabhügel,übrige,Periode II-III,1500,1100,356.42,0,345.7,Bourgeois 2013
+1004_353,"Eext, Drenthe, NL",Eexterstrubben tumulus Eexterstrubben I,Grabhügel,übrige,Periode II-III,1500,1100,1529.16,0,1483.3,Bourgeois 2013
+1004_361,"Eext, Drenthe, NL",Schaapdijksweg tumulus c,Grabhügel,übrige,Einzelgrabkultur,2800,2500,696.04,0,675.2,Bourgeois 2013
+1004_362,"Eext, Drenthe, NL",Eexterhalte tumulus a,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2349.05,0,2278.6,Bourgeois 2013
+1004_363,"Eext, Drenthe, NL",Eexterhalte tumulus I,Grabhügel,übrige,Einzelgrabkultur,2800,2500,1529.16,0,1483.3,Bourgeois 2013
+1004_364,"Eext, Drenthe, NL",Eexterhalte tumulus (nr.58),Grabhügel,übrige,Periode II-III,1500,1100,2121.97,0,2058.4,Bourgeois 2013
+1004_369,"Eext, Drenthe, NL",Gieterstraat tumulus Gieterstraat,Grabhügel,übrige,Einzelgrabkultur,2800,2500,6446.02,0,6252.8,Bourgeois 2013
+1004_377,"Eext, Drenthe, NL",Ketenberg,Grabhügel,übrige,Einzelgrabkultur,2800,2500,5568.35,0,5401.4,Bourgeois 2013
+1004_393,"Oosterwolde, Friesland, NL",Langedijk Tumulus II,Grabhügel,übrige,Einzelgrabkultur,2800,2500,4059.33,0,3937.6,Bourgeois 2013
+1004_394,"Oosterwolde, Friesland, NL",Langedijk Tumulus III,Grabhügel,übrige,Einzelgrabkultur,2800,2500,356.42,0,345.7,Bourgeois 2013
+1004_395,"Oosterwolde, Friesland, NL",Langedijk Tumulus I,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2850.94,0,2765.5,Bourgeois 2013
+1004_396,"Oosterwolde, Friesland, NL",Donkerbroek Galgenberg,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2349.05,0,2278.6,Bourgeois 2013
+1004_40,"Knegsel, Noord-Brabant, NL",Knegsel Urnenweg Tumulus E,Grabhügel,übrige,Periode II-III,1500,1100,696.04,0,675.2,Bourgeois 2013
+1004_400,"Odoorn, Drenthe, NL",Eppiesbergje,Grabhügel,übrige,Einzelgrabkultur,2800,2500,15279.41,0,14821.3,Bourgeois 2013
+1004_406,"Wapse, Drenthe, NL",Tweeenbarg tumulus I,Grabhügel,übrige,Einzelgrabkultur,2800,2500,1712.54,0,1661.2,Bourgeois 2013
+1004_41,"Vessem, Noord-Brabant, NL",Vessem De Lillen,Grabhügel,übrige,Periode II-III,1500,1100,238.7,0,231.5,Bourgeois 2013
+1004_419,"Norg, Drenthe, NL",ZW van Zuidvelde drieperiodenheuvel,Grabhügel,übrige,Einzelgrabkultur,2800,2500,3419.65,0,3317.1,Bourgeois 2013
+1004_42,"Knegsel, Noord-Brabant, NL",Huismeer Heuvel I,Grabhügel,übrige,Periode II-III,1500,1100,696.04,0,675.2,Bourgeois 2013
+1004_422,"Marum, Groningen, NL",De Haar heuvel 2,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2349.05,0,2278.6,Bourgeois 2013
+1004_423,"Marum, Groningen, NL",De Haar heuvel 3,Grabhügel,übrige,Einzelgrabkultur,2800,2500,1202.8,0,1166.7,Bourgeois 2013
+1004_425,"Emmen, Drenthe, NL",Weerdinge - Tumulus I,Grabhügel,übrige,Einzelgrabkultur,2800,2500,4059.33,0,3937.6,Bourgeois 2013
+1004_428,"Emmen, Drenthe, NL",Emmerdennen - Heuvel I,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2121.97,0,2058.4,Bourgeois 2013
+1004_43,"Knegsel, Noord-Brabant, NL",Huismeer Heuvel II,Grabhügel,übrige,Periode II-III,1500,1100,2850.94,0,2765.5,Bourgeois 2013
+1004_432,"Emmen, Drenthe, NL",Emmerdennen - Heuvel VII,Grabhügel,übrige,Einzelgrabkultur,2800,2500,1359.48,0,1318.7,Bourgeois 2013
+1004_438,"Vaassen, Gelderland, NL",Hertekamp - Heuvel 1,Grabhügel,übrige,Einzelgrabkultur,2800,2500,5568.35,0,5401.4,Bourgeois 2013
+1004_439,"Vaassen, Gelderland, NL",Hertekamp - Heuvel 2,Grabhügel,übrige,Einzelgrabkultur,2800,2500,4059.33,0,3937.6,Bourgeois 2013
+1004_44,"Knegsel, Noord-Brabant, NL",Huismeer Heuvel IV,Grabhügel,übrige,Periode II-III,1500,1100,356.42,0,345.7,Bourgeois 2013
+1004_441,"Vaassen, Gelderland, NL",Hertekamp - Heuvel 4,Grabhügel,übrige,Einzelgrabkultur,2800,2500,4407.01,0,4274.9,Bourgeois 2013
+1004_442,"Vaassen, Gelderland, NL",Hertekamp - Heuvel 5,Grabhügel,übrige,Einzelgrabkultur,2800,2500,3730.39,0,3618.6,Bourgeois 2013
+1004_446,"Vaassen, Gelderland, NL",Hertekamp - Heuvel 9,Grabhügel,übrige,Periode II-III,1500,1100,356.42,0,345.7,Bourgeois 2013
+1004_45,"Knegsel, Noord-Brabant, NL",Huismeer Heuvel V,Grabhügel,übrige,Periode II-III,1500,1100,805.75,0,781.6,Bourgeois 2013
+1004_451,"Niersen, Gelderland, NL",Dobbe Gelle - D4,Grabhügel,übrige,Einzelgrabkultur,2800,2500,5568.35,0,5401.4,Bourgeois 2013
+1004_46,"Knegsel, Noord-Brabant, NL",Huismeer Heuvel VI,Grabhügel,übrige,Periode II-III,1500,1100,696.04,0,675.2,Bourgeois 2013
+1004_51,"Swalmen, Limburg, NL",Bosheide Heuvel 1,Grabhügel,übrige,Einzelgrabkultur,2800,2500,3126.6,0,3032.9,Bourgeois 2013
+1004_55,"Swalmen, Limburg, NL",Bosheide Heuvel 6,Grabhügel,übrige,Einzelgrabkultur,2800,2500,150.31,0,145.8,Bourgeois 2013
+1004_58,"Swalmen, Limburg, NL",Bosheide Heuvel 8,Grabhügel,übrige,Einzelgrabkultur,2800,2500,2121.97,0,2058.4,Bourgeois 2013
+1004_61,"Swalmen, Limburg, NL",Hoogterras Heuvel 3,Grabhügel,übrige,Periode II-III,1500,1100,1529.16,0,1483.3,Bourgeois 2013
+1004_62,"Swalmen, Limburg, NL",Hoogterras Heuvel 4,Grabhügel,übrige,Periode II-III,1500,1100,1750.91,0,1698.4,Bourgeois 2013
+1004_63,"Swalmen, Limburg, NL",Hoogterras Heuvel 8,Grabhügel,übrige,Periode II-III,1500,1100,1202.8,0,1166.7,Bourgeois 2013
+1004_64,"Swalmen, Limburg, NL",Hoogterras Heuvel 10,Grabhügel,übrige,Periode II-III,1500,1100,356.42,0,345.7,Bourgeois 2013
+1004_68,"Swalmen, Limburg, NL",Hillenraad Heuvel 4,Grabhügel,übrige,Periode II-III,1500,1100,427.51,0,414.7,Bourgeois 2013
+1004_70,"Riethoven, Noord-Brabant, NL",Boschhoven Tumulus IV,Grabhügel,übrige,Periode II-III,1500,1100,507.45,0,492.2,Bourgeois 2013
+1004_74,"Bergeijk, Noord-Brabant, NL",Witrijt,Grabhügel,übrige,Einzelgrabkultur,2800,2500,1529.16,0,1483.3,Bourgeois 2013
+1004_82,"Hoogeloon, Noord-Brabant, NL",Zwartenberg/Smousenberg - Smousenberg,Grabhügel,übrige,Periode II-III,1500,1100,238.7,0,231.5,Bourgeois 2013
+1004_84,"Steensel/Veldhoven, Noord-Brabant, NL",Heibloem Heuvel 100,Grabhügel,übrige,Periode II-III,1500,1100,2349.05,0,2278.6,Bourgeois 2013
+1004_86,"Steensel/Veldhoven, Noord-Brabant, NL",Heibloem Heuvel 101,Grabhügel,übrige,Periode II-III,1500,1100,696.04,0,675.2,Bourgeois 2013
+1004_88,"Den Dungen, Noord-Brabant, NL",Kloosterstraat,Grabhügel,übrige,Periode II-III,1500,1100,1750.91,0,1698.4,Bourgeois 2013
+1004_89,"Eersel, Noord-Brabant, NL",de Gloeiende Engelsman,Grabhügel,übrige,Periode II-III,1500,1100,5736.95,0,5565.0,Bourgeois 2013
+1004_97,"Haps, Noord-Brabant, NL",Haps H4,Grabhügel,übrige,Periode II-III,1500,1100,1909.97,0,1852.7,Bourgeois 2013
+1006_127,Gönnebek,LA 41,Grabhügel,übrige,Periode III,1300,1100,87005.43,0,84397.0,Aner/Kersten 2011
+1006_132,9921 Hitzhusen,9921,Grabhügel,übrige,Periode III,1300,1100,7411.37,0,7189.2,Aner/Kersten 2011
+1006_136,Latendorf,LA 63,Grabhügel,übrige,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 2011
+1006_137,Krems I,LA 64,Grabhügel,übrige,Periode III,1300,1100,926.38,0,898.6,Aner/Kersten 2011
+1006_140,Nützen,LA 13,Grabhügel,übrige,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Aner/Kersten 2011
+1006_141,Stocksee,LA 5,Grabhügel,übrige,Periode II,1500,1300,18793.17,0,18229.8,Aner/Kersten 2011
+1006_146,Wahlstedt,LA 2,Grabhügel,übrige,Einzelgrabkultur,2800,2300,1359.48,0,1318.7,Aner/Kersten 2011
+1006_148,Wittenborn,LA 3,Grabhügel,übrige,Periode III,1300,1100,3730.39,0,3618.6,Aner/Kersten 2011
+1006_15,Bebensee,LA 2,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 2011
+1006_150,Wittenborn,LA 4,Grabhügel,übrige,Periode III,1300,1100,7411.37,0,7189.2,Aner/Kersten 2011
+1006_151,Wittenborn,LA 11,Grabhügel,übrige,Einzelgrabkultur,2800,2300,17676.72,0,17146.8,Aner/Kersten 2011
+1006_154,Bakkebjerg,Sb.Nr.58 / Bavnehøje,Grabhügel,übrige,Periode III,1300,1100,1951.25,0,1892.8,Aner/Kersten 1973
+1006_155,Kolsbæk,Sb.Nr.69 /Bavnehøj,Grabhügel,übrige,Periode III,1300,1100,73791.47,0,71579.2,Aner/Kersten 1973
+1006_161,Ramløse,Sb.Nr.73,Grabhügel,übrige,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 1973
+1006_162,Vejgård,Sb.Nr.43 /Skorstenshøj,Grabhügel,übrige,Periode III,1300,1100,21548.78,0,20902.7,Aner/Kersten 1973
+1006_163,Unnerup,Sb.Nr.10 /Gadehøj,Grabhügel,übrige,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 1973
+1006_165,Jægerspris,Sb.Nr.315,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1973
+1006_168,Vejleby,Sb.Nr.104,Grabhügel,übrige,Periode II,1500,1300,12233.65,0,11866.9,Aner/Kersten 1973
+1006_169,Manderup,Sb.Nr.39,Grabhügel,übrige,Periode III,1300,1100,2121.97,0,2058.4,Aner/Kersten 1973
+1006_170,Bonderup,Sb.Nr.8,Grabhügel,übrige,Periode III,1300,1100,2542.23,0,2466.0,Aner/Kersten 1973
+1006_171,Græse,Sb.Nr.10,Grabhügel,übrige,Periode III,1300,1100,7411.37,0,7189.2,Aner/Kersten 1973
+1006_173,Græse,Sb.Nr. 14,Grabhügel,übrige,Periode III,1300,1100,9622.09,0,9333.6,Aner/Kersten 1973
+1006_174,Oppe-Sundby,Sb.Nr.1 /Maglehøj,Grabhügel,übrige,Periode III,1300,1100,5129.27,0,4975.5,Aner/Kersten 1973
+1006_175,Sigerslevvester,Sb.nr.4 / Grydehøj,Grabhügel,übrige,Periode III,1300,1100,18793.17,0,18229.8,Aner/Kersten 1973
+1006_176,Jordhøj,Sb.Nr.20 / Store Firhøj,Grabhügel,übrige,Periode II,1500,1300,7112.48,0,6899.2,Aner/Kersten 1973
+1006_177,Mikkelgård,Sb.Nr.2,Grabhügel,übrige,Periode II,1500,1300,6173.84,0,5988.7,Aner/Kersten 1973
+1006_178,Mikkelgård,Sb.Nr.5,Grabhügel,übrige,Periode III,1300,1100,3419.65,0,3317.1,Aner/Kersten 1973
+1006_179,Smidstrupgård,Sb.Nr.51 / Hanebanken,Grabhügel,übrige,Periode II,1500,1300,3566.44,0,3459.5,Aner/Kersten 1973
+1006_180,Vallerød,Sb.Nr.11 / Vallerød Høj,Grabhügel,übrige,Periode II,1500,1300,4624.94,0,4486.3,Aner/Kersten 1973
+1006_182,Sonnerup,Sb.Nr.20,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1973
+1006_183,Sonnerup,Sb.Nr.26 / Tjørnehøj,Grabhügel,übrige,Periode II,1500,1300,10875.51,0,10549.5,Aner/Kersten 1973
+1006_184,Praestegårdsmark,Sb.Nr.24,Grabhügel,übrige,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 1973
+1006_185,Skævinge,Sb.Nr.18 / Bjørnehøj,Grabhügel,übrige,Periode III,1300,1100,5568.35,0,5401.4,Aner/Kersten 1973
+1006_186,Sverkilstrup,Sb.Nr.50 / Skredhøj,Grabhügel,übrige,Periode II,1500,1300,6446.02,0,6252.8,Aner/Kersten 1973
+1006_187,Sverkilstrup,Sb.Nr.53 / Birkebakken,Grabhügel,übrige,Periode II-III,1500,1100,10875.51,0,10549.5,Aner/Kersten 1973
+1006_188,Torpmagle,Sb.Nr.25,Grabhügel,übrige,Periode II,1500,1300,22807.97,0,22124.2,Aner/Kersten 1973
+1006_189,Farum,Sb.Nr. 47,Grabhügel,übrige,Periode II,1500,1300,696.04,0,675.2,Aner/Kersten 1973
+1006_190,Ganløse,Sb.Nr.49,Grabhügel,übrige,Periode II,1500,1300,10875.51,0,10549.5,Aner/Kersten 1973
+1006_191,Søsum,Sb.Nr.31a / Brunhøj,Grabhügel,übrige,Periode II,1500,1300,5857.13,0,5681.5,Aner/Kersten 1973
+1006_192,Store-Salby,Sb.Nr. 4,Grabhügel,übrige,Periode III,1300,1100,10875.51,0,10549.5,Aner/Kersten 1973
+1006_193,Ølby,Sb.Nr. 3,Grabhügel,Jütland,Periode II,1500,1300,13248.47,0,12851.3,Aner/Kersten 1973
+1006_194,Ågerup,Sb.Nr.4 / Grønhøj,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1973
+1006_196,Hedehuse,Sb.Nr.1 / Gammelsøhøj,Grabhügel,übrige,Periode II,1500,1300,1909.97,0,1852.7,Aner/Kersten 1973
+1006_197,Kallerupgård,Sb.Nr.33a,Grabhügel,übrige,Periode II,1500,1300,1202.8,0,1166.7,Aner/Kersten 1973
+1006_198,Ledøje,Sb.Nr. 12 / Store Stanghøj,Grabhügel,übrige,Periode III,1300,1100,10875.51,0,10549.5,Aner/Kersten 1973
+1006_200,Måløv,Sb.Nr.10 / Galgehøj,Grabhügel,übrige,Periode III,1300,1100,4059.33,0,3937.6,Aner/Kersten 1973
+1006_201,Vridsløsemagle,Sb.Nr.9,Grabhügel,übrige,Periode II,1500,1300,1909.97,0,1852.7,Aner/Kersten 1973
+1006_202,Vridsløsemagle,Sb.Nr.14 / Bavnehøje,Grabhügel,übrige,Periode I,1750,1500,2693.55,0,2612.8,Aner/Kersten 1973
+1006_204,Smørumnedre,Sb.Nr.6 /Ormehøj,Grabhügel,übrige,Periode III,1300,1100,5822.55,0,5648.0,Aner/Kersten 1973
+1006_205,Smørumnedre,Sb.Nr.7,Grabhügel,übrige,Periode II,1500,1300,10875.51,0,10549.5,Aner/Kersten 1973
+1006_206,Charlottenlund,Sb.Nr.32,Grabhügel,übrige,Periode II,1500,1300,18793.17,0,18229.8,Aner/Kersten 1973
+1006_207,Jægersborg,Sb.Nr.11 /Garderhøj od. Løfthøj,Grabhügel,übrige,Periode III,1300,1100,21755.31,0,21103.1,Aner/Kersten 1973
+1006_208,Klampenborg,Sb.Nr.17,Grabhügel,übrige,Periode II,1500,1300,2693.55,0,2612.8,Aner/Kersten 1973
+1006_209,Jægersborg Dyrehave,-,Grabhügel,übrige,Periode III,1300,1100,122.24,0,118.6,Aner/Kersten 1973
+1006_210,Jægersborg Hegn,Sb.Nr.21,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1973
+1006_211,Jægersborg Hegn,Sb.Nr.21-22,Grabhügel,übrige,Periode II,1500,1300,15279.41,0,14821.3,Aner/Kersten 1973
+1006_215,Maglebylille,-,Grabhügel,übrige,Periode III,1300,1100,7411.37,0,7189.2,Aner/Kersten 1973
+1006_216,Petersdal,Sb.Nr.6,Grabhügel,übrige,Periode II,1500,1300,16975.75,0,16466.8,Aner/Kersten 1973
+1006_217,Petersdal,Sb.Nr.8,Grabhügel,übrige,Periode II,1500,1300,12233.65,0,11866.9,Aner/Kersten 1973
+1006_218,Petersdal,Sb.Nr.8,Grabhügel,übrige,Periode II,1500,1300,12233.65,0,11866.9,Aner/Kersten 1973
+1006_219,Petersdal,Sb.Nr.9,Grabhügel,übrige,Periode II,1500,1300,15279.41,0,14821.3,Aner/Kersten 1973
+1006_221,Gundsømagle,Sb-Nr- 29 / Rævehøje,Grabhügel,übrige,Periode III,1300,1100,5822.55,0,5648.0,Aner/Kersten 1973
+1006_222,Kattinge,Sb.Nr.17 /Store Høj,Grabhügel,übrige,Periode II,1500,1300,10875.51,0,10549.5,Aner/Kersten 1973
+1006_228,Lyndby,Sb.Nr.9 / Hjeronymushøj,Grabhügel,übrige,Periode III,1300,1100,2693.55,0,2612.8,Aner/Kersten 1973
+1006_229,Lyndby,Sb.Nr. 11 / Bavnehøj,Grabhügel,übrige,Periode III,1300,1100,13100.38,0,12707.6,Aner/Kersten 1973
+1006_230,Kjærby,Sb.Nr.14 / Store Høj,Grabhügel,übrige,Periode II,1500,1300,10875.51,0,10549.5,Aner/Kersten 1976
+1006_232,Store-Fuglede,Sb.Nr. 24 / Banehøj,Grabhügel,übrige,Periode II,1500,1300,174.02,0,168.8,Aner/Kersten 1976
+1006_233,Svallerup,Sb.Nr. 7 / Store Maglehøj,Grabhügel,übrige,Periode II,1500,1300,1600.91,0,1552.9,Aner/Kersten 1976
+1006_234,Tømmerup,-,Grabhügel,übrige,Periode II,1500,1300,10875.51,0,10549.5,Aner/Kersten 1976
+1006_235,Ubberup,Sb.Nr. 46,Grabhügel,übrige,Periode III,1300,1100,25013.69,0,24263.8,Aner/Kersten 1976
+1006_236,Ubby,Sb.Nr. 7 / Kongshøj,Grabhügel,übrige,Periode II,1500,1300,18793.17,0,18229.8,Aner/Kersten 1976
+1006_237,Ubby,Sb.Nr.19 / östlicher der Tinghøje,Grabhügel,übrige,Periode II,1500,1300,5321.62,0,5162.1,Aner/Kersten 1976
+1006_238,Asnæs,Sb.Nr.324,Grabhügel,übrige,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 1976
+1006_240,Herslev,Sb.Nr.7 / Bavnehøje,Grabhügel,übrige,Periode I,1750,1500,9622.09,0,9333.6,Aner/Kersten 1976
+1006_242,Dalby,Sb.Nr.28 /Sandhøj,Grabhügel,Jütland,Periode II,1500,1300,3419.65,0,3317.1,Aner/Kersten 1976
+1006_243,Holbæk Ladegård,Sb.Nr. 13,Grabhügel,übrige,Periode II,1500,1300,87005.43,0,84397.0,Aner/Kersten 1976
+1006_245,Høve,Sb.Nr.86,Grabhügel,übrige,Periode II,1500,1300,2850.94,0,2765.5,Aner/Kersten 1976
+1006_248,Ris,Sb.Nr.87 / Blommehøj,Grabhügel,übrige,Periode III,1300,1100,3419.65,0,3317.1,Aner/Kersten 1976
+1006_249,Ris,Sb.Nr.103 / Ørnehøje,Grabhügel,übrige,Periode III,1300,1100,200.09,0,194.1,Aner/Kersten 1976
+1006_250,Engelstrup,Sb.Nr.86,Grabhügel,übrige,Periode II,1500,1300,1909.97,0,1852.7,Aner/Kersten 1976
+1006_254,Hønsinge,Sb.Nr.26,Grabhügel,übrige,Periode III,1300,1100,1202.8,0,1166.7,Aner/Kersten 1976
+1006_255,Hønsinge,Sb.Nr. 44,Grabhügel,übrige,Periode II,1500,1300,9622.09,0,9333.6,Aner/Kersten 1976
+1006_256,Hønsinge,Sb.Nr.45,Grabhügel,übrige,Periode II,1500,1300,9622.09,0,9333.6,Aner/Kersten 1976
+1006_257,Hønsinge,Sb.Nr. 158 / Røvbakke,Grabhügel,übrige,Periode II,1500,1300,15279.41,0,14821.3,Aner/Kersten 1976
+1006_258,Jyderup,Sb.Nr.68-69,Grabhügel,übrige,Periode III,1300,1100,4774.18,0,4631.1,Aner/Kersten 1976
+1006_262,Bisgård,Sb.Nr.29 / Lille Råghøj,Grabhügel,Jütland,Periode III,1300,1100,1359.48,0,1318.7,Aner/Kersten 1976
+1006_263,Sælvig,Sb.Nr.33 / Kåshøj,Grabhügel,Jütland,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 1976
+1006_265,Engelsborg,Sb.Nr.241,Grabhügel,übrige,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 1976
+1006_266,Birkendegård,Sb.Nr.75,Grabhügel,übrige,Periode II,1500,1300,1909.97,0,1852.7,Aner/Kersten 1976
+1006_267,Gislinge,Sb.Nr.3,Grabhügel,übrige,Periode I,1750,1500,18793.17,0,18229.8,Aner/Kersten 1976
+1006_269,Ny Hagested,Sb.Nr.26,Grabhügel,übrige,Periode II,1500,1300,9622.09,0,9333.6,Aner/Kersten 1976
+1006_271,Markeslev,Sb.Nr.29a,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 1976
+1006_273,Uglerup Huse,Sb.Nr.18,Grabhügel,übrige,Periode II,1500,1300,2591.93,0,2514.2,Aner/Kersten 1976
+1006_30,Bornhöved,LA 13,Grabhügel,übrige,Periode III,1300,1100,15279.41,0,14821.3,Aner/Kersten 2011
+1006_31,Bornhöved,LA 13,Grabhügel,übrige,Periode III,1300,1100,15279.41,0,14821.3,Aner/Kersten 2011
+1006_4,Klein Niendorf,LA 55,Grabhügel,übrige,Periode II,1500,1300,5568.35,0,5401.4,Aner/Kersten 2011
+1006_49,Bornhöved,LA 60,Grabhügel,übrige,Periode II,1500,1300,2349.05,0,2278.6,Aner/Kersten 2011
+1006_70,Fahrenkrug,LA 89,Grabhügel,übrige,Periode I,1750,1500,10875.51,0,10549.5,Aner/Kersten 2011
+1006_82,Gönnebek,"LA 3
+LA 3",Grabhügel,übrige,Periode I,1750,1500,2850.94,0,2765.5,Aner/Kersten 2011
+1007_139,Borchen-Etteln,Hügel 24,Grabhügel,übrige,Periode II-III,1500,1100,5568.35,0,5401.4,Herring 2009
+1007_235,Wünnenberg-Haaren,Grabhügel 37,Grabhügel,übrige,Periode II-III,1500,1100,1202.8,0,1166.7,Herring 2009
+1008_142,"Stadtforst ""Bilmerstrauch""",Hügel,Grabhügel,übrige,Einzelgrabkultur,2800,2300,238.7,0,231.5,Laux 1974
+1008_149,Hügelgräberfeld Melzingen,Hügel 5,Grabhügel,übrige,Einzelgrabkultur,2600,2400,4059.33,0,3937.6,Asmus 1948
+1008_15,Lüneburg 67,Lüneburg 67,Grabhügel,übrige,Einzelgrabkultur,2800,2400,238.7,0,231.5,Brozio/Hage 2012
+1008_153,Hügel Krelingen,Hügel 1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,1712.54,0,1661.2,Deichmüller 1961
+1008_163,Hügelgräberfeld bei Weitzmühlen,Hügel 1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,13447.37,0,13044.2,Dehnke 1963
+1008_164,Hügelgräberfeld bei Weitzmühlen,Hügel 16,Grabhügel,übrige,Einzelgrabkultur,2800,2300,128.92,0,125.1,Dehnke 1963
+1008_165,Hügelgräberfeld bei Weitzmühlen,Hügel 11,Grabhügel,übrige,Einzelgrabkultur,2800,2300,696.04,0,675.2,Schünemann / Deichmüller 1963
+1008_166,Hügelgräberfeld bei Goldbeck,Hügel 1,Grabhügel,übrige,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Deichmüller 1962a
+1008_167,Hügelgräberfeld bei Goldbeck,Hügel 2,Grabhügel,übrige,Einzelgrabkultur,2800,2300,238.7,0,231.5,Deichmüller 1962a
+1008_168,Hügelgräberfeld bei Goldbeck,Hügel 3,Grabhügel,übrige,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Deichmüller 1962a
+1008_169,Hügelgräberfeld bei Goldbeck,Hügel 4,Grabhügel,übrige,Einzelgrabkultur,2800,2300,2850.94,0,2765.5,Deichmüller 1962a
+1008_170,Hügelgräberfeld bei Goldbeck,Hügel 5,Grabhügel,übrige,Einzelgrabkultur,2800,2300,696.04,0,675.2,Deichmüller 1962a
+1008_171,Hügelgräberfeld bei Goldbeck,Hügel 7,Grabhügel,übrige,Einzelgrabkultur,2800,2500,1202.8,0,1166.7,Deichmüller 1963c
+1008_183,Hügelgräberfeld in Luttum,Hügel 61,Grabhügel,übrige,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Schünemann 1965
+1008_184,Hügelgräberfeld in Luttum,Hügel 64,Grabhügel,übrige,Einzelgrabkultur,2800,2300,2121.97,0,2058.4,Schünemann 1965
+1008_186,Hügelgräberfeld Baden / Etelsen,Hügel 7,Grabhügel,übrige,Einzelgrabkultur,2800,2300,16945.3,0,16437.3,Laux 1965a
+1008_188,Hügelgräberfeld in der Gilkenheide,Hügel xy,Grabhügel,übrige,Periode III,1300,1200,5568.35,0,5401.4,Dehnke 1965
+1008_208,Hügelgräberfeld Harsefeld,Hügel 3,Grabhügel,übrige,Einzelgrabkultur,2800,2300,1909.97,0,1852.7,Deichmüller 1966
+1008_211,Hügelgräberfeld in Luttum,Hügel 39,Grabhügel,übrige,Einzelgrabkultur,2800,2300,4774.18,0,4631.1,Schünemann 1966c
+1008_22,Hügelgräberfeld auf der Großen Heide bei Ripdorf,Molzen 14,Grabhügel,übrige,Einzelgrabkultur,2800,2300,2035.44,0,1974.4,Brozio/Hage 2012
+1008_221,Hügelgräberfeld bei Unterstedt,Hügel 9,Grabhügel,übrige,Einzelgrabkultur,2800,2300,926.38,0,898.6,Holsten 1987
+1008_222,Hügelgräberfeld bei Unterstedt,Hügel 10,Grabhügel,übrige,Einzelgrabkultur,2800,2300,1058.61,0,1026.9,Holsten 1987
+1008_24,Hügelgräberfeld auf der Großen Heide bei Ripdorf,Oldenstadt 28,Grabhügel,übrige,Einzelgrabkultur,2800,2300,22774.37,0,22091.6,Geschwinde 2000
+1008_246,Hügelgrab Holzhausen,Hügel,Grabhügel,übrige,Einzelgrabkultur,2800,2300,5568.35,0,5401.4,Pätzold 1958
+1008_27,Hügelgräberfeld auf der Großen Heide bei Ripdorf,Ripdorf 32,Grabhügel,übrige,Einzelgrabkultur,2800,2300,1529.16,0,1483.3,Brozio/Hage 2012
+1008_4,Böddenstedt,Böddenstedt 27,Grabhügel,übrige,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Brozio/Hage 2012
+1008_46,Hügelgräberfeld auf der Großen Heide bei Ripdorf,Ripdorf 28,Grabhügel,übrige,Periode II,1500,1300,7875.53,0,7639.4,Geschwinde 2000
+1008_5,Boltersen,Boltersen 27,Grabhügel,übrige,Einzelgrabkultur,2800,2300,356.42,0,345.7,Brozio/Hage 2012
+1008_57,Hügelgräberfeld auf der Großen Heide bei Ripdorf,Oldenstadt 31,Grabhügel,übrige,Periode II,1500,1300,2850.94,0,2765.5,Geschwinde 2000
+1008_59,Obereinzingen,Obereinzingen Hügel 2,Grabhügel,übrige,Einzelgrabkultur,2800,2300,507.45,0,492.2,Asmus 1956
+1008_6,Hügelgräberfeld von Deutsch Evern,Deutsch Evern 100,Grabhügel,übrige,Einzelgrabkultur,2800,2300,4059.33,0,3937.6,Brozio/Hage 2012
+1008_60,Lamstedt,Lamstedt,Grabhügel,übrige,Einzelgrabkultur,2800,2300,696.04,0,675.2,Asmus 1956
+1008_61,Melbeck,Melbeck,Grabhügel,übrige,Einzelgrabkultur,2800,2300,926.38,0,898.6,Körner 1948/49
+1008_62,Betzendorf,Betzendorf 3,Grabhügel,übrige,Einzelgrabkultur,2800,2300,10641.73,0,10322.7,Körner 1950
+1008_63,Böddenstedt,Böddenstedt,Grabhügel,übrige,Einzelgrabkultur,2800,2300,2349.05,0,2278.6,Bath 1957
+1008_66,Hügelgräberfeld Flögeln,Hügel von Lehrer Schieder,Grabhügel,übrige,Periode I,1750,1500,15279.41,0,14821.3,Aust 1958
+1008_67,Hügelgräberfeld nördl. von Hölingen,Hölingen Hügel 9,Grabhügel,übrige,Periode II,1500,1300,1529.16,0,1483.3,Bergmann 1962a
+1008_7,Groß Hesebeck,75,Grabhügel,übrige,Einzelgrabkultur,2800,2300,1202.8,0,1166.7,Brozio/Hage 2012
+1008_73,Hügelgräberfeld am Reepsholt,"Grabhügel ""Heseler Barg""",Grabhügel,übrige,Periode II,1500,1300,1202.8,0,1166.7,Schwarz 1974
+1008_8,Groß Hesebeck,77,Grabhügel,übrige,Einzelgrabkultur,2800,2300,13554.88,0,13148.5,Brozio/Hage 2012
+1008_85,Schwiederstorf / Karlsquelle,Hügel Karlsquelle,Grabhügel,übrige,Einzelgrabkultur,2800,2300,238.7,0,231.5,Wegewitz 1958
+1008_87,Hügelgräberfeld nördl. von Hölingen,Hölingen Hügel 5,Grabhügel,übrige,Periode II,1500,1300,926.38,0,898.6,Bergmann 1962a
+1008_89,Hügelgräberfeld Baden / Etelsen,Hügelgrab 2,Grabhügel,übrige,Periode I,1750,1500,1202.8,0,1166.7,Schünemann 1962
+1008_90,Hügelgräberfeld Baden / Etelsen,Hügelgrab 3,Grabhügel,übrige,Periode II-III,1500,1100,5568.35,0,5401.4,Schünemann 1962
+1008_92,Buchholz,Hügelgrab 169,Grabhügel,übrige,Periode I,1750,1500,1529.16,0,1483.3,Wegewitz 1958
+1008_93,Staatsforst Rosengarten,Jagen 119,Grabhügel,übrige,Periode I,1750,1500,356.42,0,345.7,Wegewitz 1958
+1020_01,Albertsdorf,,Urdolmen,übrige,,3500,3100,0.0,4925,4925.0,Wunderlich et al. 2024
+1020_02,Altenkrempe 100,,Ganggrab,übrige,,3100,2800,72.61,15426,15496.4,Wunderlich et al. 2024
+1020_03,Altenkrempe 121,,Ganggrab,übrige,,3100,2800,45.2,22698,22741.8,Wunderlich et al. 2024
+1020_04,Altensien,,Großdolmen,Rügen,,3500,2800,33.5,11002,11034.5,Wunderlich et al. 2024
+1020_05,Axstedt,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,14066,14066.0,Wunderlich et al. 2024
+1020_06,Barendorf 1,,Urdolmen,Westmecklenburg,,3500,3100,0.0,5203,5203.0,Wunderlich et al. 2024
+1020_07,Barendorf 2,,erweiterter Dolmen,Westmecklenburg,,3500,2800,220.0,17699,17912.4,Wunderlich et al. 2024
+1020_08,Barendorf 4,,erweiterter Dolmen,Westmecklenburg,,3500,2800,0.0,3224,3224.0,Wunderlich et al. 2024
+1020_09,Barendorf 5,,Dolmen ohne nähere Angabe,Westmecklenburg,,3500,3100,168.0,9282,9445.0,Wunderlich et al. 2024
+1020_10,Barendorf 7,,Urdolmen,Westmecklenburg,,3500,3100,79.7,3011,3088.3,Wunderlich et al. 2024
+1020_100,Putlos,,Dolmen ohne nähere Angabe,übrige,,3500,3100,586.2,40006,40574.6,Wunderlich et al. 2024
+1020_101,Putlos,,Dolmen ohne nähere Angabe,übrige,,3500,3100,202.3,22190,22386.2,Wunderlich et al. 2024
+1020_102,Radepohl,,Ganggrab,Westmecklenburg,,3100,2800,225.5,31586,31804.7,Wunderlich et al. 2024
+1020_103,Ratekau,,erweiterter Dolmen,übrige,,3500,2800,0.0,17606,17606.0,Wunderlich et al. 2024
+1020_104,Reinfeld LA 3,,Großdolmen,übrige,,3500,2800,0.0,4138,4138.0,Wunderlich et al. 2024
+1020_106,Sachsenwald LA 123,,erweiterter Dolmen,übrige,,3500,2800,31.78,20978,21008.8,Wunderlich et al. 2024
+1020_107,Sachsenwald LA 772,,Dolmen ohne nähere Angabe,übrige,,3500,2800,212.6,13898,14104.2,Wunderlich et al. 2024
+1020_108,Sachsenwald LA 773,,Dolmen ohne nähere Angabe,übrige,,3500,2800,239.8,20355,20587.6,Wunderlich et al. 2024
+1020_11,Blankensee,,Ganggrab,übrige,,3100,2800,29.68,33263,33291.8,Wunderlich et al. 2024
+1020_113,Schönningstedt LA 61,,erweiterter Dolmen,Elbe-Weser-Dreieck,,3500,2800,0.0,5979,5979.0,Wunderlich et al. 2024
+1020_114,Seelvitz 1,,Großdolmen,Rügen,,3500,2800,0.0,10391,10391.0,Wunderlich et al. 2024
+1020_115,Seelvitz 2,,Großdolmen,Rügen,,3500,2800,0.0,9611,9611.0,Wunderlich et al. 2024
+1020_116,Sievern,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,18733,18733.0,Wunderlich et al. 2024
+1020_117,Stabersdorf,,erweiterter Dolmen,übrige,,3500,2800,0.0,16369,16369.0,Wunderlich et al. 2024
+1020_118,Steden,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,16631,16631.0,Wunderlich et al. 2024
+1020_119,Steden 02,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,125.86,14327,14449.1,Wunderlich et al. 2024
+1020_12,Bliedersdorf 01,,Großdolmen,Elbe-Weser-Dreieck,,3500,2800,0.0,13612,13612.0,Wunderlich et al. 2024
+1020_120,Steinfeld,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,15461,15461.0,Wunderlich et al. 2024
+1020_121,Steinfeld 02,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,10187,10187.0,Wunderlich et al. 2024
+1020_122,Tralau LA 29,,erweiterter Dolmen,Elbe-Weser-Dreieck,,3500,2800,102.63,2936,3035.6,Wunderlich et al. 2024
+1020_123,Wangels 324,,Ganggrab,übrige,,3100,2800,248.3,23940,24180.9,Wunderlich et al. 2024
+1020_124,Wangels 325,,Ganggrab,übrige,,3100,2800,108.9,9658,9763.6,Wunderlich et al. 2024
+1020_125,Wangels 326,,Ganggrab,übrige,,3100,2800,121.9,11004,11122.2,Wunderlich et al. 2024
+1020_126,Wangels 334,,Ganggrab,übrige,,3100,2800,103.6,20920,21020.5,Wunderlich et al. 2024
+1020_127,Wangels 351,,Ganggrab,übrige,,3100,2800,0.0,5839,5839.0,Wunderlich et al. 2024
+1020_128,Wangels 353,,Ganggrab,übrige,,3100,2800,18.16,7243,7260.6,Wunderlich et al. 2024
+1020_129,Wangels 371,,erweiterter Dolmen,übrige,,3500,2800,39.53,6218,6256.3,Wunderlich et al. 2024
+1020_13,Bliedersdorf 02,,Großdolmen,Elbe-Weser-Dreieck,,3500,2800,0.0,15314,15314.0,Wunderlich et al. 2024
+1020_130,Wangels 69,,Ganggrab,übrige,,3100,2800,507.4,7175,7667.2,Wunderlich et al. 2024
+1020_131,Wanhöden,,Urdolmen,Elbe-Weser-Dreieck,,3500,3100,0.0,7168,7168.0,Wunderlich et al. 2024
+1020_132,Wanna 01,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,32.26,8373,8404.3,Wunderlich et al. 2024
+1020_133,Wanna 02,,erweiterter Dolmen,Elbe-Weser-Dreieck,,3500,2800,0.0,8293,8293.0,Wunderlich et al. 2024
+1020_134,Wanna 03,,erweiterter Dolmen,Elbe-Weser-Dreieck,,3500,2800,0.0,12487,12487.0,Wunderlich et al. 2024
+1020_135,Wanna 04,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,16574,16574.0,Wunderlich et al. 2024
+1020_136,Wanna 05,,erweiterter Dolmen,Elbe-Weser-Dreieck,,3500,2800,0.0,10269,10269.0,Wunderlich et al. 2024
+1020_137,Wingst,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,5029,5029.0,Wunderlich et al. 2024
+1020_138,Wingst-Schwarzenbruch,,erweiterter Dolmen,Elbe-Weser-Dreieck,,3500,2800,0.0,9686,9686.0,Wunderlich et al. 2024
+1020_14,Bliedersdorf 03,,Urdolmen,Elbe-Weser-Dreieck,,3500,3100,0.0,6390,6390.0,Wunderlich et al. 2024
+1020_15,Bliedersdorf 04,,erweiterter Dolmen,Elbe-Weser-Dreieck,,3500,2800,0.0,16224,16224.0,Wunderlich et al. 2024
+1020_16,Bliedersdorf 05,,erweiterter Dolmen,Elbe-Weser-Dreieck,,3500,2800,0.0,12774,12774.0,Wunderlich et al. 2024
+1020_17,Bliedersdorf 06,,erweiterter Dolmen,Elbe-Weser-Dreieck,,3500,2800,0.0,9019,9019.0,Wunderlich et al. 2024
+1020_18,Bliedersdorf 07,,Großdolmen,Elbe-Weser-Dreieck,,3500,2800,0.0,13413,13413.0,Wunderlich et al. 2024
+1020_19,Bliedersdorf 08,,Großdolmen,Elbe-Weser-Dreieck,,3500,2800,0.0,15561,15561.0,Wunderlich et al. 2024
+1020_20,Burtevitz 1,,Großdolmen,Rügen,,3500,2800,23.8,13447,13470.1,Wunderlich et al. 2024
+1020_21,Burtevitz 2,,Großdolmen,Rügen,,3500,2800,0.0,12288,12288.0,Wunderlich et al. 2024
+1020_22,Burtevitz 3,,Großdolmen,Rügen,,3500,2800,52.4,17675,17725.8,Wunderlich et al. 2024
+1020_23,Dabel,,erweiterter Dolmen,Westmecklenburg,,3500,2800,0.0,4047,4047.0,Wunderlich et al. 2024
+1020_24,Dahme,,Dolmen ohne nähere Angabe,übrige,,3500,3100,36.46,12628,12663.4,Wunderlich et al. 2024
+1020_25,Daudiek,,Urdolmen,Elbe-Weser-Dreieck,,3500,3100,0.0,4261,4261.0,Wunderlich et al. 2024
+1020_26,Daudiek B,,Urdolmen,Elbe-Weser-Dreieck,,3500,3100,516.8,2314,2815.3,Wunderlich et al. 2024
+1020_27,Daudiek C,,erweiterter Dolmen,Elbe-Weser-Dreieck,,3500,2800,272.5,6269,6533.3,Wunderlich et al. 2024
+1020_28,Deinste,,Dolmen ohne nähere Angabe,Elbe-Weser-Dreieck,,3500,2800,0.0,5485,5485.0,Wunderlich et al. 2024
+1020_29,Deinste 02,,Dolmen ohne nähere Angabe,Elbe-Weser-Dreieck,,3500,2800,0.0,6681,6681.0,Wunderlich et al. 2024
+1020_30,Domsühl 3,,Ganggrab,Westmecklenburg,,3100,2800,0.0,8515,8515.0,Wunderlich et al. 2024
+1020_31,Domsühl 4,,erweiterter Dolmen,Westmecklenburg,,3500,2800,0.0,2624,2624.0,Wunderlich et al. 2024
+1020_32,Dummertevitz,,Großdolmen,Rügen,,3500,2800,284.0,48428,48703.5,Wunderlich et al. 2024
+1020_33,Dwasieden 1,,Großdolmen,Rügen,,3500,2800,347.9,38281,38618.5,Wunderlich et al. 2024
+1020_34,Dwasieden 2,,Großdolmen,Rügen,,3100,2800,190.0,27051,27235.3,Wunderlich et al. 2024
+1020_35,Flögeln 01,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,186.25,22170,22350.7,Wunderlich et al. 2024
+1020_36,Flögeln 02,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,20088,20088.0,Wunderlich et al. 2024
+1020_37,Frauenmark 1,,Ganggrab,Westmecklenburg,,3100,2800,110.0,33269,33375.7,Wunderlich et al. 2024
+1020_38,Frauenmark 2,,Urdolmen,Westmecklenburg,,3500,3100,259.5,21650,21901.7,Wunderlich et al. 2024
+1020_39,Friedrichsruhe,,erweiterter Dolmen,Westmecklenburg,,3500,2800,0.0,3381,3381.0,Wunderlich et al. 2024
+1020_40,Ganzlin Twietfort 2,,Großdolmen,Westmecklenburg,,3500,2800,17.7,7020,7037.2,Wunderlich et al. 2024
+1020_41,Gnarrenburg,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,5514,5514.0,Wunderlich et al. 2024
+1020_42,Gronenberg,,erweiterter Dolmen,übrige,,3500,2800,0.0,4895,4895.0,Wunderlich et al. 2024
+1020_43,Groß Labenz 1,,Ganggrab,Westmecklenburg,,3100,2800,116.7,29259,29372.2,Wunderlich et al. 2024
+1020_45,Großenhain,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,10900,10900.0,Wunderlich et al. 2024
+1020_46,Haaßel,,erweiterter Dolmen,Elbe-Weser-Dreieck,,3500,2800,0.0,9530,9530.0,Wunderlich et al. 2024
+1020_47,Hammah 01,,Dolmen ohne nähere Angabe,Elbe-Weser-Dreieck,,3500,2800,0.0,10465,10465.0,Wunderlich et al. 2024
+1020_48,Hammah 12,,Dolmen ohne nähere Angabe,Elbe-Weser-Dreieck,,3500,2800,0.0,14440,14440.0,Wunderlich et al. 2024
+1020_49,Hammah 13,,Dolmen ohne nähere Angabe,Elbe-Weser-Dreieck,,3500,2800,0.0,6662,6662.0,Wunderlich et al. 2024
+1020_50,Heinbockel,,erweiterter Dolmen,Elbe-Weser-Dreieck,,3500,2800,0.0,7745,7745.0,Wunderlich et al. 2024
+1020_51,Heine,,erweiterter Dolmen,Elbe-Weser-Dreieck,,3500,2800,1.88,13122,13123.8,Wunderlich et al. 2024
+1020_52,Heine 02,,Dolmen ohne nähere Angabe,Elbe-Weser-Dreieck,,3500,2800,99.94,17925,18021.9,Wunderlich et al. 2024
+1020_53,Hohenwieschendorf,,Urdolmen,Westmecklenburg,,3500,3100,0.0,3597,3597.0,Wunderlich et al. 2024
+1020_54,Katharinenhof,,Dolmen ohne nähere Angabe,übrige,,3500,3100,90.75,19841,19929.0,Wunderlich et al. 2024
+1020_55,Katharinenhof,,erweiterter Dolmen,übrige,,3500,2800,38.1,7844,7881.0,Wunderlich et al. 2024
+1020_56,Katharinenhof,,Ganggrab,übrige,,3100,2800,0.0,9302,9302.0,Wunderlich et al. 2024
+1020_57,Katharinenhof,,Großdolmen,übrige,,3500,2800,0.0,13076,13076.0,Wunderlich et al. 2024
+1020_58,Kellenhusen,,erweiterter Dolmen,übrige,,3500,2800,0.0,5043,5043.0,Wunderlich et al. 2024
+1020_59,Kellenhusen,,Ganggrab,übrige,,3100,2800,6.69,2738,2744.5,Wunderlich et al. 2024
+1020_60,Klein Görnow,,Ganggrab,Westmecklenburg,,3100,2800,12.4,22084,22096.0,Wunderlich et al. 2024
+1020_61,Kritzow,,Dolmen ohne nähere Angabe,Westmecklenburg,,3500,2800,149.5,18528,18673.0,Wunderlich et al. 2024
+1020_62,Lamstedt,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,12180,12180.0,Wunderlich et al. 2024
+1020_63,Lamstedt 02,,erweiterter Dolmen,Elbe-Weser-Dreieck,,3500,2800,0.0,6646,6646.0,Wunderlich et al. 2024
+1020_64,Lancken-Granitz 1,,Großdolmen,Rügen,,3500,2800,203.9,21844,22041.8,Wunderlich et al. 2024
+1020_65,Lancken-Granitz 2,,Großdolmen,Rügen,,3500,2800,600.0,36137,36719.0,Wunderlich et al. 2024
+1020_66,Lancken-Granitz 3,,Großdolmen,Rügen,,3500,2800,0.0,12419,12419.0,Wunderlich et al. 2024
+1020_67,Lancken-Granitz 4,,Großdolmen,Rügen,,3500,2800,0.0,8627,8627.0,Wunderlich et al. 2024
+1020_68,Langen,,Dolmen ohne nähere Angabe,Elbe-Weser-Dreieck,,3500,2800,0.0,5057,5057.0,Wunderlich et al. 2024
+1020_69,Lehnstedt 01,,Dolmen ohne nähere Angabe,Elbe-Weser-Dreieck,,3500,2800,0.0,11283,11283.0,Wunderlich et al. 2024
+1020_70,Lehnstedt 02,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,29629,29629.0,Wunderlich et al. 2024
+1020_71,Lehnstedt 03,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,13164,13164.0,Wunderlich et al. 2024
+1020_72,Lehnstedt 04,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,21902,21902.0,Wunderlich et al. 2024
+1020_73,Lubkow,,Urdolmen,Rügen,,3500,2800,0.0,389,389.0,Wunderlich et al. 2024
+1020_74,Lütjenbrode,,Ganggrab,übrige,,3100,2800,10.13,6776,6785.8,Wunderlich et al. 2024
+1020_75,Mankmoos 1,,Urdolmen,Westmecklenburg,,3500,3100,70.4,14806,14874.3,Wunderlich et al. 2024
+1020_76,Mankmoos 2,,Großdolmen,Westmecklenburg,,3500,2800,0.0,9080,9080.0,Wunderlich et al. 2024
+1020_77,Meckelstedt,,Dolmen ohne nähere Angabe,Elbe-Weser-Dreieck,,3500,2800,0.0,8367,8367.0,Wunderlich et al. 2024
+1020_78,Meyenburg,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,36551,36551.0,Wunderlich et al. 2024
+1020_79,Midlum 01,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,13.4,11839,11852.0,Wunderlich et al. 2024
+1020_80,Midlum02,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,16849,16849.0,Wunderlich et al. 2024
+1020_81,Mukran 1,,Großdolmen,Rügen,,3500,2800,261.5,13983,14236.7,Wunderlich et al. 2024
+1020_82,Mukran 2,,Großdolmen,Rügen,,3100,2800,335.0,10486,10811.0,Wunderlich et al. 2024
+1020_83,Nadelitz 2,,Großdolmen,Rügen,,3500,2800,792.5,34943,35711.7,Wunderlich et al. 2024
+1020_84,Naschendorf 1,,Dolmen ohne nähere Angabe,Westmecklenburg,,3500,3100,70.1,6104,6172.0,Wunderlich et al. 2024
+1020_85,Naschendorf 3,,Ganggrab,Westmecklenburg,,3100,2800,26.1,26242,26267.3,Wunderlich et al. 2024
+1020_86,Naschendorf 4,,Ganggrab,Westmecklenburg,,3100,2800,787.9,73123,73887.3,Wunderlich et al. 2024
+1020_87,Naschendorf 5,,Großdolmen,Westmecklenburg,,3500,2800,12.8,10621,10633.4,Wunderlich et al. 2024
+1020_88,Neuenkirchen,,erweiterter Dolmen,Westmecklenburg,,3500,2800,38.0,11693,11729.9,Wunderlich et al. 2024
+1020_89,Nipmerow,,Ganggrab,Rügen,,3100,2800,0.0,5851,5851.0,Wunderlich et al. 2024
+1020_90,Nobbin,,Urdolmen,Rügen,,3500,3100,220.1,57217,57430.5,Wunderlich et al. 2024
+1020_91,Ostereistedt,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,17990,17990.0,Wunderlich et al. 2024
+1020_92,Osterholz-Scharmbeck,,Ganggrab,Elbe-Weser-Dreieck,,3100,2800,0.0,30514,30514.0,Wunderlich et al. 2024
+1020_93,Pastitz Forst,,Großdolmen,Rügen,,3100,2800,0.0,1943,1943.0,Wunderlich et al. 2024
+1020_94,Pöppendorf,,Ganggrab,übrige,,3100,2800,131.6,16244,16371.7,Wunderlich et al. 2024
+1020_95,Prora 4,,Urdolmen,Rügen,,3500,2800,0.0,376,376.0,Wunderlich et al. 2024
+1020_96,Proseken,,Ganggrab,Westmecklenburg,,3100,2800,144.5,21720,21860.2,Wunderlich et al. 2024
+1020_97,Putlos,,Dolmen ohne nähere Angabe,übrige,,3500,3100,83.4,10735,10815.9,Wunderlich et al. 2024
+1020_98,Putlos,,Dolmen ohne nähere Angabe,übrige,,3500,3100,384.7,26187,26560.2,Wunderlich et al. 2024

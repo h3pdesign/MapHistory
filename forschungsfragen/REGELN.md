@@ -1,6 +1,6 @@
 # Prüfregeln
 
-Festgelegt am 23.12.2026, bevor eine der Auswertungen gerechnet wurde. Bekannt waren zu diesem Zeitpunkt die Zahl der Datensätze und, aus der Kontrolle der Textauswertung, die einzelnen Kammermaße in F1 und F2. Die Regeln stammen von Claude und sind noch nicht vom Verfasser der Dissertation bestätigt.
+Festgelegt am 23.12.2026, bevor eine der Auswertungen gerechnet wurde. Bekannt waren zu diesem Zeitpunkt die Zahl der Datensätze und, aus der Kontrolle der Textauswertung, die einzelnen Kammermaße in F1 und F2. Die Regeln stammen von Claude. Der Verfasser der Dissertation hat sie am 23.12.2026 bestätigt.
 
 Leitfrage: Wie etablierte sich soziale Hierarchie in der Jungsteinzeit (4000–1700 v. Chr.)? Hierarchie wird nicht vorausgesetzt. Jede Frage nennt, was bei zunehmender Hierarchie zu erwarten wäre, und eine Gegenerklärung (Manuskript 1.3, 1.11, 2.7–2.9).
 
@@ -19,7 +19,7 @@ Nach der ersten Auswertung ergänzt, ohne die Regeln zu ändern: die Gegenproben
 
 ## Erweiterung: Rügen, Mecklenburg-Vorpommern und Schleswig-Holstein
 
-Festgelegt am 23.12.2026, bevor F7 bis F10 gerechnet wurden. Bekannt waren aus der Durchsicht der Beschreibungen die einzelnen Kammermaße und die Angaben zu späteren Funden, bei Schleswig-Holstein nur die Zahl der Daten und Fundplätze. Auch diese Regeln stammen von Claude und sind noch nicht vom Verfasser der Dissertation bestätigt.
+Festgelegt am 23.12.2026, bevor F7 bis F10 gerechnet wurden. Bekannt waren aus der Durchsicht der Beschreibungen die einzelnen Kammermaße und die Angaben zu späteren Funden, bei Schleswig-Holstein nur die Zahl der Daten und Fundplätze. Auch diese Regeln stammen von Claude und sind am 23.12.2026 bestätigt worden. F7 und F8 sind seitdem ersetzt, siehe unten.
 
 | Nr. | Frage | Bei Hierarchie zu erwarten | Prüfgröße und Nullmodell | Spricht für die Erwartung, wenn |
 |---|---|---|---|---|
@@ -29,3 +29,16 @@ Festgelegt am 23.12.2026, bevor F7 bis F10 gerechnet wurden. Bekannt waren aus d
 | F10 | Folgt Schleswig-Holstein dem Verlauf der anderen Regionen? | wie F6 | wie F6 mit sechs Regionen; p für Schleswig-Holstein nach Holm über die Regionen | regionaler Pfad, wenn p < 0,05 |
 
 F7 bis F10 werden als eigene Gruppe gemeinsam nach Holm korrigiert. F1 bis F6 bleiben unverändert. Eine Prüfung der räumlichen Rangordnung (F2) ist auf Rügen nicht vorgesehen: Unter 25 gemessene Gräber in wenigen Gruppen reichen dafür nicht.
+
+## Neufassung von F7 und F8
+
+Die ersten Fassungen von F7 und F8 beruhten auf Kammermaßen und Fundangaben aus Wikipedia-Artikeln. Auf Wunsch des Verfassers sind sie zurückgezogen und durch Fragen an Fachdaten der Universität Kiel ersetzt (Laabs und Wunderlich 2025, Zenodo 11357874). Die alten Ergebnisse lauteten: F7 Großdolmen auf Rügen einheitlicher als auf dem Festland (Gini 0,07 gegen 0,16, p nach Holm 0,010), F8 nicht nachgewiesen (p = 0,704). Für F8 (Nachnutzung großer Gräber) fehlt eine offene Fachquelle.
+
+Festgelegt am 23.12.2026, bevor die neuen Prüfgrößen gerechnet wurden. Bekannt waren die Zahl der Gräber je Gebiet und Zeitstufe, die Einzelwerte der Gräber auf Rügen und in Mecklenburg sowie die Verteilung der Hügelvolumen insgesamt. Die Neufassung stammt von Claude. Die Bestätigung vom 23.12.2026 bezog sich auf die vorherigen Regeln.
+
+| Nr. | Frage | Bei Hierarchie zu erwarten | Prüfgröße und Nullmodell | Spricht für die Erwartung, wenn |
+|---|---|---|---|---|
+| F7 | War der Bauaufwand der Großsteingräber auf Rügen ungleicher verteilt als in Westmecklenburg? | In der dichtesten Gräberlandschaft heben sich einzelne Gräber durch ihren Aufwand ab, der Gini der Arbeitsstunden ist höher | wie F1, Arbeitsstunden einschließlich Hügel, alle Grabtypen, Rügen minus Westmecklenburg | Intervall ganz über 0 und p < 0,05. Liegt es ganz unter 0 und p < 0,05, spricht der Befund gegen die Erwartung |
+| F8 | Wurde der Aufwand für Grabhügel von der Einzelgrabkultur zur älteren Bronzezeit ungleicher? | Verfestigt sich Hierarchie, ist der Gini der Arbeitsstunden in der älteren Bronzezeit (Periode I bis III, 1750–1100 v. Chr.) höher als in der Einzelgrabkultur (2800–2300 v. Chr.) | wie F1, nur Jütland, ältere Bronzezeit minus Einzelgrabkultur | wie F7 |
+
+Gegenproben F7: Vergleich mit dem Elbe-Weser-Dreieck, Aufwand ohne Hügel, ohne Ganggräber. Gegenproben F8: alle Regionen, nur Periode I und II, gleichnamige Hügel mit gleichem Volumen nur einmal.
