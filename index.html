@@ -8,7 +8,7 @@
 </head>
 <body>
 <header>
-  <div class="brand"><img src="/mark.svg" alt="">MapHistory</div>
+  <a class="brand" href="#start" aria-label="MapHistory"><img src="/mark.svg" alt="">MapHistory</a>
   <button id="region" aria-label="Change region"><i data-icon="MapPin"></i><span>Aarhus Region</span><i data-icon="ChevronDown"></i></button>
   <div class="spacer"></div>
   <a id="beta" class="outline" href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener" aria-label="Mac and Apple TV beta on TestFlight" title="Mac and Apple TV beta on TestFlight"><i data-icon="FlaskConical"></i><span>TestFlight beta</span></a>
@@ -90,7 +90,7 @@
   </aside>
   <button id="sources"><i data-icon="Info"></i>Data sources</button>
   <div id="credits"><span hidden id="osmCredit">© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a><span id="ofmCredit"> · <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank">© OpenMapTiles</a></span><span id="wmsCredit"> · © Natural Earth Data · © GEBCO Bathymetric Compilation Group 2019 · © <a href="https://terrestris.de/produkte/free-osm-wms/" target="_blank">terrestris</a></span></span><span id="siteCredit" hidden></span></div>
-  <div id="message" role="status" hidden></div>
+  <div id="message" role="status" popover="manual" hidden></div>
 </main>
 <dialog>
   <div class="panel-title"><span id="dialogTitle"></span><div class="spacer"></div><button class="icon" id="close" aria-label="Close"><i data-icon="X"></i></button></div>

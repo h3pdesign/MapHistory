@@ -32,3 +32,7 @@ for(const entry of battles){
     }
   })
 }
+
+test('links lead to their section',()=>{
+  for(const [hash,id] of [['','start'],['#history?area=G','history'],['#forster-map','expeditions'],['#maps?region=rugen','maps'],['#research?region=aarhus','research'],['#unknown',null]])assert.equal(sectionOf(hash),id)
+})

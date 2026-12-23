@@ -277,10 +277,13 @@ export function createAtlas(){
     }
     flight=requestAnimationFrame(move)
   }
+  let requested=false
   async function setMode(next){
+    requested=next
     if(next===historical)return
     if(next&&!chronicle){
       const {historyLayer}=await import('./history.js')
+      if(requested!==next)return
       chronicle=historyLayer(el,historyCamera,draw,()=>browse(),()=>{++request;comparison=null;update();draw()},{
         async show(id){const row=await findExpedition(id);if(row&&historical)showRoutes([row])},
         async play(id){const row=await findExpedition(id);if(row)playArchive([row])}

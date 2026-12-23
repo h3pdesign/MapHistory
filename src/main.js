@@ -34,6 +34,9 @@ function notice(text,timeout=4000) {
   clearTimeout(timer)
   $('message').textContent=t(text)
   $('message').hidden=!text
+  // Views are modal dialogs. A popover keeps the message above them.
+  if($('message').matches(':popover-open'))$('message').hidePopover()
+  if(text)$('message').showPopover()
   if(timeout) timer=setTimeout(()=>notice('',0),timeout)
 }
 let busy=false
@@ -90,9 +93,15 @@ function editPin(p) {
     view.pins.splice(view.pins.indexOf(p),1)
   })
 }
-let atlas,battle,research,questions
+let start,atlas,battle,research,questions
+const query=link=>new URLSearchParams(link.split('?')[1])
 const native=window.webkit?.messageHandlers?.mapHistory
 const openers={
+  async start(){
+    start??=adopt((await import('./start.js')).createStart(),'header')
+    start.showModal()
+  },
+  maps(link){ startMaps(query(link).get('region')) },
   async battles(link){
     if(!battle){
       battle=(await import('./napoleon.js')).createNapoleon(notice,el=>adopt(el,'.battleTop'))
@@ -103,8 +112,22 @@ const openers={
     document.querySelector('#battle[open]')?.close()
     battle.overview()
   },
-  history:()=>openAtlas(true),
-  expeditions:()=>openAtlas(false),
+  async history(link){
+    await openAtlas(true)
+    const area=query(link).get('area'),chart=query(link).get('chart')
+    if(area)pick('historyArea',area)
+    if(chart){
+      $('oldSheet').checked=true
+      pick('chartChoice',chart)
+    }
+  },
+  async expeditions(link){
+    await openAtlas(false)
+    if(query(link).has('list')){
+      $('chooseRoutes').click()
+      pick('modeFilter',query(link).get('list'))
+    }
+  },
   async research(){
     research??=adopt((await import('./research.js')).createResearch(),'header')
     await research.start()
@@ -122,20 +145,25 @@ async function openAtlas(historyMode){
   await atlas.open(historyMode)
 }
 const views=()=>[...document.querySelectorAll('dialog.view')]
-const setLink=hash=>{if(!native&&location.hash!==hash)history.replaceState(null,'',hash)}
+const pick=(id,value)=>{
+  $(id).value=value
+  $(id).dispatchEvent(new Event('change'))
+}
+const setLink=hash=>{
+  if(!native)history.replaceState(null,'',hash===links.start?location.pathname+location.search:hash)
+}
 let section
 function enter(id){
   section=id
   markSection(id)
-  if(id==='maps')startMaps()
 }
-// Adds the shared tabs to a view and returns to the maps when it closes on its own.
+// Adds the shared tabs to a view. One that closes on its own leads back to the start page.
 function adopt(el,bar){
   el.classList.add('view')
   el.addEventListener('close',()=>{
-    if(opening||views().some(v=>v.open))return
-    enter('maps')
-    setLink(links.maps)
+    if(opening||section==='maps'||views().some(v=>v.open))return
+    if(native)enter('maps')
+    else go('start')
   })
   el.addEventListener('modechange',()=>{
     const id=el.classList.contains('historical')?'history':'expeditions'
@@ -164,7 +192,7 @@ function adopt(el,bar){
   return el
 }
 let request=0,opening=0
-const dialogs={history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],maps:[]}
+const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],maps:[]}
 async function go(id,link=links[id]){
   const turn=++request,previous=section
   enter(id)
@@ -177,6 +205,8 @@ async function go(id,link=links[id]){
     return
   }finally{ opening-- }
   if(turn!==request)return
+  // The options in a link describe how a view opened, not what it shows later.
+  if(/^#(history|forster|maps)\?/.test(link))setLink(links[id])
   for(const v of views())if(v.open&&!dialogs[id].includes(v.id))v.close()
 }
 addEventListener('hashchange',()=>{
@@ -187,14 +217,19 @@ if(!native){
   document.body.classList.add('sectioned')
   document.querySelector('header .brand').after(sectionTabs(go))
 }
-let mapsReady=false,mapsStarted=false
-function startMaps(){
-  if(!mapsReady||mapsStarted)return
-  mapsStarted=true
-  run(()=>preset(regions[0]))
+let mapsReady=false,mapsStarted=false,wanted
+function startMaps(id){
+  wanted=id||wanted
+  if(!mapsReady)return
+  const region=regions.find(r=>r.id===wanted)
+  wanted=null
+  if(!mapsStarted){
+    mapsStarted=true
+    run(()=>preset(region||regions[0]))
+  }else if(region&&region.id!==d?.id)run(()=>changeRegion(()=>preset(region)))
 }
-// The website opens on the world history. The Mac app keeps the regional maps behind its toolbar.
-const first=sectionOf(location.hash)||(native?'maps':'history')
+// The website opens on the start page. The Mac app keeps the regional maps behind its toolbar.
+const first=native&&!location.hash?'maps':sectionOf(location.hash)||'start'
 go(first,location.hash||links[first])
 let view
 try { view=viewer(editPin,cluster=>sites.browse(cluster)) }

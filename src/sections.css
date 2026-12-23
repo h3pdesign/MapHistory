@@ -65,7 +65,7 @@
   .sections svg{display:block;width:20px;height:20px}
   .sections [aria-current]:after{inset:0 22% auto;border-radius:0 0 3px 3px}
   .immersive .sections{display:none}
-  .tabbed .brand,.sectioned .brand{border:0;padding:0}
+  .tabbed .brand,.sectioned header .brand{display:flex;border:0;padding:0}
   .tabbed .brand img{width:29px;height:29px}
 }
 #battle.tabbed .battleTop>:is(span,button){white-space:nowrap;flex:none}
@@ -77,3 +77,4 @@
   #battle.tabbed #battleChoice{width:100%;font-size:14px;padding-left:8px}
   #battle.tabbed :is(#battleMode,#plateOnly){font-size:11px;padding:0 6px}
 }
+.tabbed .brand:focus-visible,.sectioned .brand:focus-visible{outline:2px solid #116654;outline-offset:4px;border-radius:4px}
