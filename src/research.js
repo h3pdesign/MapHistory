@@ -21,9 +21,9 @@ const naming=f=>f.name.split(' · ').map(tr).join(' · ')
 
 // Study regions of the ArchaeoScape catalogue.
 const studyRegions={ALT:'Altmark',SJA:'Zealand',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Western German corridor'}
-const regions=[{id:'aarhus',name:'Aarhus'},{id:'bryrup',name:'Bryrup'}]
+const registers=[{id:'aarhus',name:'Aarhus'},{id:'bryrup',name:'Bryrup'}]
 // Colour repeats the symbol shape. Validated for colour vision deficiency.
-const colours={Burial:'#eb6834',Settlement:'#2a78d6',Ritual:'#1baf7a','Other or unspecified':'#5f6368'}
+const colours={Burial:'#eb6834',Settlement:'#2a78d6',Ritual:'#1baf7a','Stray finds':'#5f6368','Other or unspecified':'#80868b'}
 const tint=[.22,.55,.95]
 const evidence={
   direct_material:['#191919','','Direct material evidence'],
@@ -37,14 +37,17 @@ const outline={
   Burial:r=>`M0 ${-r*1.2}L${r*1.12} ${r*.8}H${-r*1.12}Z`,
   Settlement:r=>`M${-r*.9} ${-r*.9}H${r*.9}V${r*.9}H${-r*.9}Z`,
   Ritual:r=>`M0 ${-r*1.3}L${r*1.3} 0L0 ${r*1.3}L${-r*1.3} 0Z`,
+  'Stray finds':r=>{const a=r*1.05,b=r*.38;return `M${-b} ${-a}H${b}V${-b}H${a}V${b}H${b}V${a}H${-b}V${b}H${-a}V${-b}H${-b}Z`},
   'Other or unspecified':r=>`M${-r} 0A${r} ${r} 0 1 1 ${r} 0A${r} ${r} 0 1 1 ${-r} 0Z`
 }
 const font='font-family="Inter Variable, Inter, Helvetica, Arial, sans-serif"'
 // The outline shows how a site is dated: black if measured, broken if only assumed from its type.
 function symbol(group,r,level,basis) {
-  const assumed=basis===bases[2],measured=basis===bases[0]
-  return `<path d="${outline[group](assumed?r*.55:r)}" fill="${colours[group]}" fill-opacity="${tint[level]}" stroke="${measured?'#191919':colours[group]}" stroke-width="${assumed?0:measured?1.3:1.1}"/>`+
-    (assumed?`<path d="${outline[group](r*1.1)}" fill="#fff" fill-opacity=".45" stroke="${colours[group]}" stroke-width="1.2" stroke-dasharray="2 1.5"/>`:'')
+  const assumed=basis===bases[2],measured=basis===bases[0],colour=colours[group],edge=outline[group](assumed?r*1.1:r)
+  // A white base separates overlapping symbols and keeps tints independent of the relief.
+  return `<path d="${edge}" fill="#fff" fill-opacity=".85" stroke="#fff" stroke-opacity=".85" stroke-width="3"/>`+
+    `<path d="${assumed?outline[group](r*.5):edge}" fill="${colour}" fill-opacity="${tint[level]}"/>`+
+    `<path d="${edge}" fill="none" stroke="${measured?'#191919':colour}" stroke-width="1.2"${assumed?' stroke-dasharray="2 1.5"':''}/>`
 }
 const vagueRing=r=>`<circle r="${r+3.5}" fill="none" stroke="#191919" stroke-width=".9" stroke-dasharray="1.5 2"/>`
 const glyph=(inner,w=18)=>`<svg class="glyph" width="${w}" height="18" viewBox="${-w/2} -9 ${w} 18" aria-hidden="true">${inner}</svg>`
@@ -57,7 +60,23 @@ function loadImage(url) {
 
 // Neutral relief for thematic mapping, lit from the north-west at 45°.
 const reliefFactor=6
-async function basemap(model,contours) {
+// Elevation tints vary mainly in lightness and stay paler than the symbols.
+const ramp=[[235,239,228],[241,237,218],[229,216,188],[207,187,157],[178,157,134]]
+function rampColour(f) {
+  const x=T.MathUtils.clamp(f,0,1)*(ramp.length-1),i=Math.min(ramp.length-2,Math.floor(x))
+  return ramp[i].map((v,k)=>v+(ramp[i+1][k]-v)*(x-i))
+}
+// Quarries and single peaks should not use up the scale.
+function elevationRange(model) {
+  if(model.elevations)return model.elevations
+  const sample=[],{values}=model.grid,step=Math.max(1,Math.floor(values.length/20000))
+  for(let i=0;i<values.length;i+=step)if(Number.isFinite(values[i])&&!(model.coastal&&values[i]<=.3))sample.push(values[i])
+  sample.sort((a,b)=>a-b)
+  const at=q=>sample[Math.floor(q*(sample.length-1))]??0
+  const low=Math.round(at(.01)),high=Math.max(low+1,Math.round(at(.99)))
+  return model.elevations=[low,high]
+}
+async function basemap(model,contours,tinted) {
   const {grid,width,depth}=model
   if(!grid)return null
   const scale=1600/Math.max(width,depth)
@@ -79,7 +98,7 @@ async function basemap(model,contours) {
   }
   const image=ctx.createImageData(w,h),out=image.data
   const cell=2*width/w
-  const step=contours?contourStep(model):0
+  const step=contours?contourStep(model):0,[low,high]=elevationRange(model)
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
     const k=y*w+x,v=z[k]
     let rgb=[255,255,255]
@@ -95,7 +114,7 @@ async function basemap(model,contours) {
           light=.5+.5*light/1.4142*1.2
         }
         const g=Math.round(255*Math.min(1,Math.max(.62,.52+.45*light)))
-        rgb=[g,g,Math.round(g*.985)]
+        rgb=tinted?rampColour((v-low)/(high-low)).map(c=>Math.round(Math.min(255,c*(.42+.6*g/242)))):[g,g,Math.round(g*.985)]
       }
       if(step&&!(model.coastal&&v<=.3)){
         const line=Math.floor(v/step)
@@ -127,7 +146,7 @@ export function createResearch() {
       <div class="spacer"></div>
       <div class="segmented" role="group" aria-label="Projection"><button data-mode="map" aria-pressed="true">Map</button><button data-mode="terrain" aria-pressed="false">3D terrain</button></div>
       <details class="menu" data-id="exportMenu"><summary>${icon(Download)}<span>Export</span></summary><div>
-        <button data-export="svg">Figure · SVG</button><button data-export="png">Figure · PNG, 300 dpi</button><button data-export="csv">Filtered sites · CSV</button></div></details>
+        <button data-export="svg">Figure · SVG</button><button data-export="png">Figure · PNG, 300 dpi</button><button data-export="csv">Filtered sites · CSV</button><button data-export="gpkg">Research database · GeoPackage</button></div></details>
     </header>
     <aside class="controls" aria-label="Map content">
       <section><h2>Sites</h2><div data-id="groups"></div>
@@ -146,9 +165,11 @@ export function createResearch() {
         <div data-id="measureBox"><label for="researchSize">Symbol size</label><select id="researchSize" data-id="size"><option value="">Uniform</option><option value="degree">Degree</option><option value="betweenness">Betweenness</option></select></div></div></section>
       <section data-id="pathBox"><h2>Least-cost paths</h2><select data-id="paths" aria-label="Least-cost paths"></select><p>Select a site to see its paths.</p></section>
       <section data-id="terrainBox"><h2>Terrain</h2>
+        <label class="check"><input type="checkbox" data-id="tinted" checked>Elevation tints</label><div data-id="tintKey"></div>
         <label class="check"><input type="checkbox" data-id="contours">Contour lines<span data-id="interval"></span></label>
         <div data-id="waterBox"><label for="researchWater">Water level scenario</label><select id="researchWater" data-id="water"></select></div>
         <div data-id="gainBox" hidden><label for="researchGain">Vertical exaggeration <output data-id="gainValue"></output></label><input id="researchGain" data-id="gain" type="range" min="1" max="20" step="1" value="6"></div></section>
+      <section data-id="locatorBox"><h2>Location</h2><div data-id="locator"></div></section>
     </aside>
     <div class="stage" data-id="stage">
       <svg data-id="map" role="application" tabindex="0" aria-label="Map. Drag to pan, scroll to zoom.">
@@ -178,23 +199,32 @@ export function createResearch() {
   let model,sites=[],byId=new Map(),slice=-1,selected=null,tab='sites',mode='map',query='',timer,baseCanvas,ticket=0
   const visible=new Set(groups),basis=new Set(bases)
   const view={k:1,x:0,y:0}
-  let W=0,H=0,box
+  let W=0,H=0,room,box
   let relief
 
   // Map geometry ------------------------------------------------------------
-  const margin={left:66,right:18,top:18,bottom:34}
+  const margin={left:74,right:22,top:50,bottom:40}
   function layout() {
     const stage=$('stage')
     W=stage.clientWidth;H=stage.clientHeight
-    box={x:margin.left,y:margin.top,w:Math.max(40,W-margin.left-margin.right),h:Math.max(40,H-margin.top-margin.bottom)}
+    room={x:margin.left,y:margin.top,w:Math.max(40,W-margin.left-margin.right),h:Math.max(40,H-margin.top-margin.bottom)}
     $('map').setAttribute('viewBox',`0 0 ${W} ${H}`)
+    fit()
+  }
+  // The neat line hugs the mapped area and grows with it until the stage is full.
+  function fit() {
+    box=room
+    if(model&&mode==='map'){
+      const m=mpp(),w=Math.min(room.w,model.width/m),h=Math.min(room.h,model.depth/m)
+      box={x:room.x+(room.w-w)/2,y:room.y+(room.h-h)/2,w,h}
+    }
     const clip=el.querySelector('#researchClip rect')
     for(const [k,v] of Object.entries({x:box.x,y:box.y,width:box.w,height:box.h}))clip.setAttribute(k,v)
   }
-  const mpp=()=>1/(Math.min(box.w/model.width,box.h/model.depth)*view.k)
+  const mpp=()=>1/(Math.min(room.w/model.width,room.h/model.depth)*view.k)
   function limits() {
     const m=mpp()
-    const lx=Math.max(0,(model.width/m-box.w)/2)+40,ly=Math.max(0,(model.depth/m-box.h)/2)+40
+    const lx=Math.max(0,(model.width/m-room.w)/2),ly=Math.max(0,(model.depth/m-room.h)/2)
     view.x=T.MathUtils.clamp(view.x,-lx,lx)
     view.y=T.MathUtils.clamp(view.y,-ly,ly)
   }
@@ -212,7 +242,7 @@ export function createResearch() {
     if(!model)return
     if(mode==='terrain')return relief.zoom(factor)
     const [u,v]=unproject(cx,cy)
-    view.k=T.MathUtils.clamp(view.k*factor,.6,60)
+    view.k=T.MathUtils.clamp(view.k*factor,1,60)
     const [x,y]=mapPoint(u,v)
     view.x+=cx-x;view.y+=cy-y
     limits()
@@ -296,9 +326,10 @@ export function createResearch() {
       try{
         if(!relief){relief=openRelief();relief.image(composite());relief.reset()}
       }catch{notice('Enable WebGL 2 and hardware acceleration to view terrain.');return}
-      relief.resize()
     }
     mode=next
+    fit()
+    if(next==='terrain')relief.resize()
     relief?.show(next==='terrain')
     $('gainBox').hidden=next!=='terrain'
     for(const b of el.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===mode)
@@ -319,11 +350,12 @@ export function createResearch() {
   }
   async function updateBase() {
     const mine=++ticket,target=model
-    const canvas=await basemap(target,$('contours').checked)
+    const canvas=await basemap(target,$('contours').checked,$('tinted').checked)
     const level=target.water[$('water').value]
     const water=level?await loadImage(level.png):null
     if(mine!==ticket)return
     baseCanvas=canvas
+    keys()
     waterImage=water
     $('base').innerHTML=canvas?`<image preserveAspectRatio="none" href="${composite().toDataURL('image/png')}"/>`:''
     relief?.image(composite())
@@ -337,7 +369,7 @@ export function createResearch() {
   function radius(s) {
     const net=model.networks[$('network').value],measure=$('size').value
     const values=measure&&net?.centrality?.[s.id]?.[measure]
-    if(!values)return 5
+    if(!values)return sites.length>800?3:sites.length>250?4:5
     const own=slice<0?Math.max(...values):values[slice]
     const top=Math.max(1e-9,...Object.values(net.centrality).flatMap(c=>c[measure]))
     return 3+11*Math.sqrt(Math.max(0,own)/top)
@@ -369,8 +401,9 @@ export function createResearch() {
       const active=selected===e.s||selected===e.t
       parts.push(`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${u.toFixed(1)}" y2="${v.toFixed(1)}" stroke="${stroke}" stroke-width="${active?2:1.1}" stroke-opacity="${(.25+.65*e.now).toFixed(2)}" stroke-dasharray="${dash||'none'}"/>`)
     }
-    // Weakly dated sites go underneath.
-    const order=[...sites].sort((a,b)=>levelOf(a)-levelOf(b))
+    // Assumed frames and weakly dated sites go underneath.
+    const rank=s=>levelOf(s)+(basisAt(s)===bases[2]?0:3)
+    const order=[...sites].sort((a,b)=>rank(a)-rank(b))
     for(const s of order){
       if(slice>=0&&!weight(s))continue
       const [x,y]=project(s.u,s.v)
@@ -397,31 +430,40 @@ export function createResearch() {
   function northArrow(x,y,angle=0) {
     return `<g transform="translate(${x} ${y}) rotate(${angle})" ${font}><path d="M0 -15L5.5 7L0 3.5L-5.5 7Z" fill="#191919" stroke="#fff" stroke-width=".8"/><text y="19" font-size="11" font-weight="600" text-anchor="middle" fill="#191919" stroke="#fff" stroke-width="3" paint-order="stroke">N</text></g>`
   }
+  const subtitle=()=>num(sites.filter(s=>slice<0||weight(s)).length)+' '+tr('sites')+(model.crs?' · '+model.crs:'')
   function drawFrame() {
-    const parts=[]
+    const parts=[],{x,y,w,h}=box,band=4
     if(mode==='map'){
-      const a=native(...unproject(box.x,box.y+box.h)),b=native(...unproject(box.x+box.w,box.y))
+      const a=native(...unproject(x,y+h)),b=native(...unproject(x+w,y)),steps=[]
       for(const axis of [0,1]){
-        const step=niceStep(b[axis]-a[axis],axis?5:Math.min(7,box.w/110))
+        const step=niceStep(b[axis]-a[axis],axis?Math.max(2,Math.min(5,h/90)):Math.max(2,Math.min(7,w/110)))
+        const at=v=>axis?y+h*(1-(v-a[axis])/(b[axis]-a[axis])):x+w*(v-a[axis])/(b[axis]-a[axis])
+        steps[axis]=[]
+        // Alternating bars along the neat line show the interval of the grid.
+        for(let i=Math.floor(a[axis]/step);i*step<b[axis];i++){
+          if(i%2)continue
+          const p=at(Math.max(a[axis],i*step)),q=at(Math.min(b[axis],(i+1)*step))
+          parts.push(axis?`<path d="M${x-band/2} ${p}V${q}M${x+w+band/2} ${p}V${q}" stroke="#191919" stroke-width="${band}"/>`:
+            `<path d="M${p} ${y-band/2}H${q}M${p} ${y+h+band/2}H${q}" stroke="#191919" stroke-width="${band}"/>`)
+        }
         for(let i=Math.ceil(a[axis]/step);i*step<=b[axis];i++){
-          const f=(i*step-a[axis])/(b[axis]-a[axis])
-          const text=label(i*step,axis,step)
-          if(axis){
-            const y=box.y+box.h*(1-f)
-            parts.push(`<path d="M${box.x} ${y}h${box.w}" stroke="#191919" stroke-opacity=".12"/><path d="M${box.x} ${y}h-5" stroke="#191919"/><text x="${box.x-8}" y="${y+3.5}" text-anchor="end">${text}</text>`)
-          }else{
-            const x=box.x+box.w*f
-            parts.push(`<path d="M${x} ${box.y}v${box.h}" stroke="#191919" stroke-opacity=".12"/><path d="M${x} ${box.y+box.h}v5" stroke="#191919"/><text x="${x}" y="${box.y+box.h+18}" text-anchor="middle">${text}</text>`)
-          }
+          const p=at(i*step),text=label(i*step,axis,step)
+          steps[axis].push(p)
+          parts.push(axis?`<path d="M${x-band} ${p}h-4" stroke="#191919"/><text x="${x-band-7}" y="${p+3.5}" text-anchor="end">${text}</text>`:
+            `<path d="M${p} ${y+h+band}v4" stroke="#191919"/><text x="${p}" y="${y+h+band+17}" text-anchor="middle">${text}</text>`)
         }
       }
-      parts.push(scaleBar(box.x+20,box.y+box.h-18))
+      parts.push(`<path d="${steps[0].flatMap(u=>steps[1].map(v=>`M${u-4} ${v}h8M${u} ${v-4}v8`)).join('')}" stroke="#191919" stroke-opacity=".45" stroke-width=".8"/>`)
+      parts.push(`<rect x="${x-band}" y="${y-band}" width="${w+2*band}" height="${h+2*band}" fill="none" stroke="#191919" stroke-width=".8"/>`)
+      parts.push(scaleBar(x+20,y+h-18,Math.min(150,w/3)))
     }
-    return `<g ${font} font-size="10.5" fill="#444">${parts.join('')}</g><rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" fill="none" stroke="#191919"/>`+
-      northArrow(box.x+box.w-24,box.y+28,mode==='map'?0:relief.azimuth()*180/Math.PI)
+    return `<g ${font} font-size="10.5" fill="#444">${parts.join('')}</g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#191919" stroke-width=".8"/>
+      <g ${font}><text x="${x-band}" y="${y-28}" font-size="15" font-weight="650" fill="#191919">${esc(tr(model.name))}, ${esc($('slice').textContent)}</text><text x="${x-band}" y="${y-12}" font-size="11" fill="#555">${esc(subtitle())}</text></g>`+
+      northArrow(x+w-24,y+28,mode==='map'?0:relief.azimuth()*180/Math.PI)
   }
   function draw() {
     if(!model||!W)return
+    fit()
     $('base').style.display=mode==='map'?'':'none'
     const image=$('base').firstElementChild
     if(image&&mode==='map'){
@@ -432,13 +474,10 @@ export function createResearch() {
     $('frame').innerHTML=drawFrame()
   }
 
-  function drawChart() {
-    const svg=$('chart'),w=svg.clientWidth,h=svg.clientHeight
-    if(!w||!model)return
+  function chart(w,h) {
     const values=temporalSum(model,sites),assumed=temporalSum(model,sites,f=>f.basis===bases[2]),n=values.length
-    svg.setAttribute('viewBox',`0 0 ${w} ${h}`)
-    if(!n){svg.innerHTML='';return}
-    const left=48,bottom=20,top=8,inner=w-left-12,plot=h-bottom-top,cell=inner/n
+    if(!n)return ''
+    const left=48,bottom=22,top=8,inner=w-left-12,plot=h-bottom-top,cell=inner/n
     const max=Math.max(1e-9,...values),step=niceStep(max,2),ceiling=Math.ceil(max/step)*step
     const parts=[]
     for(let v=0;v<=ceiling+1e-9;v+=step){
@@ -449,11 +488,50 @@ export function createResearch() {
       const height=plot*v/ceiling,x=left+i*cell,open=hasBases()?plot*assumed[i]/ceiling:0
       const fill=slice<0||slice===i?'#33506b':'#b9c3cc'
       parts.push(`<rect x="${x+1}" y="${top+plot-height+open}" width="${Math.max(1,cell-2)}" height="${height-open}" fill="${fill}"/>${open?`<rect x="${x+1.5}" y="${top+plot-height+.5}" width="${Math.max(1,cell-3)}" height="${Math.max(0,open-1)}" fill="#fff" stroke="${fill}" stroke-dasharray="3 2"/>`:''}<rect data-slice="${i}" x="${x}" y="0" width="${cell}" height="${h}" fill="transparent"/>`)
-      if(i%Math.max(1,Math.ceil(64/cell))===0)parts.push(`<text x="${x}" y="${h-5}" text-anchor="${i?'middle':'start'}">${Math.abs(model.slices[i][0])}</text>`)
+      if(i%Math.max(1,Math.ceil(64/cell))===0&&x<w-75)parts.push(`<text x="${x}" y="${h-5}" text-anchor="middle">${Math.abs(model.slices[i][0])}</text>`)
     })
-    svg.innerHTML=`<g ${font} font-size="10.5" fill="#666">${parts.join('')}</g>`
-    svg.setAttribute('aria-valuemin',0);svg.setAttribute('aria-valuemax',n-1)
+    const base=top+plot
+    parts.push(`<path d="M${left} ${base}H${w-12}${values.map((_,i)=>`M${left+i*cell} ${base}v3`).join('')}M${w-12} ${base}v3" stroke="#191919" stroke-width=".8"/>`)
+    return `<g ${font} font-size="10.5" fill="#555">${parts.join('')}<text x="${w-12}" y="${h-5}" text-anchor="end">${esc(t('BCE'))}</text></g>`
+  }
+  function drawChart() {
+    const svg=$('chart'),w=svg.clientWidth,h=svg.clientHeight
+    if(!w||!model)return
+    svg.setAttribute('viewBox',`0 0 ${w} ${h}`)
+    svg.innerHTML=chart(w,h)
+    svg.setAttribute('aria-valuemin',0);svg.setAttribute('aria-valuemax',model.slices.length-1)
     svg.setAttribute('aria-valuenow',Math.max(0,slice));svg.setAttribute('aria-valuetext',$('slice').textContent)
+  }
+
+  // Overview map from the Natural Earth outline that the globe already uses.
+  let land
+  function locator(w,h) {
+    if(!land||!model?.geographic)return ''
+    const [west,south,east,north]=model.bounds,cx=(west+east)/2,cy=(south+north)/2
+    const k=h/16,kx=k*Math.cos(cy*Math.PI/180),half=w/2/kx
+    const near=(v,c,d)=>T.MathUtils.clamp(v,c-d,c+d)
+    const place=([x,y])=>[(w/2+(near(x,cx,half+2)-cx)*kx).toFixed(1),(h/2-(near(y,cy,10)-cy)*k).toFixed(1)].join(' ')
+    const outlines=land.flatMap(rings=>{
+      const lines=rings.map(ring=>ring.map(place).filter((p,i,a)=>p!==a[i-1])).filter(l=>l.length>3)
+      return lines.map(l=>'M'+l.join('L')+'Z')
+    }).join('')
+    const rw=Math.max(5,(east-west)*kx),rh=Math.max(5,(north-south)*k)
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" overflow="hidden"><rect width="${w}" height="${h}" fill="#dae3e9"/><path d="${outlines}" fill="#f4f3ee" fill-rule="evenodd" stroke="#8a9096" stroke-width=".5"/>
+      <rect x="${w/2-rw/2}" y="${h/2-rh/2}" width="${rw}" height="${rh}" fill="#a3281f" fill-opacity=".18" stroke="#a3281f" stroke-width="1.5"/><rect x=".5" y=".5" width="${w-1}" height="${h-1}" fill="none" stroke="#191919" stroke-width=".8"/></svg>`
+  }
+  function drawLocator() {
+    $('locatorBox').hidden=!land||!model?.geographic
+    $('locator').innerHTML=locator(203,132)
+  }
+  fetch('./land.json').then(r=>r.json()).then(d=>{
+    land=d.geometries.flatMap(g=>g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[])
+    drawLocator()
+  }).catch(()=>{})
+  const tinted=()=>model.grid&&$('tinted').checked
+  const tintBar=(w,id)=>{
+    const [low,high]=elevationRange(model)
+    return `<defs><linearGradient id="${id}">${ramp.map((c,i)=>`<stop offset="${i/(ramp.length-1)}" stop-color="rgb(${c})"/>`).join('')}</linearGradient></defs>
+      <rect x=".5" y=".5" width="${w-1}" height="9" fill="url(#${id})" stroke="#8a9096" stroke-width=".6"/><text y="22">≤ ${num(low)} m</text><text x="${w}" y="22" text-anchor="end">≥ ${num(high)} m</text>`
   }
 
   // Panels ------------------------------------------------------------------
@@ -471,6 +549,14 @@ export function createResearch() {
     $('weightKey').innerHTML=classLabels()
       .map((text,i)=>`<span>${glyph(symbol('Other or unspecified',5,i))}${text}</span>`).join('')
     $('weights').hidden=slice<0
+    $('tintKey').innerHTML=tinted()?`<svg class="tint" width="203" height="26" viewBox="0 0 203 26"><g ${font} font-size="10.5" fill="#555">${tintBar(203,'researchTint')}</g></svg>`:''
+    // Counts ignore the switch they stand beside, so a hidden class still shows its size.
+    if(model.kind!=='atlas'){
+      const options=filters()
+      const tally=(list,all,key)=>{for(const b of list.querySelectorAll('input'))b.parentElement.lastElementChild.textContent=num(all.filter(s=>s[key]===b.value).length)}
+      tally($('groups'),selectSites(model,{...options,visible:new Set(groups)}),'group')
+      if(hasBases())tally($('bases'),selectSites(model,{...options,basis:new Set(bases)}),'basis')
+    }
     const net=model.networks[$('network').value]
     $('networkOptions').hidden=!net
     $('measureBox').hidden=!net?.centrality
@@ -487,6 +573,13 @@ export function createResearch() {
     return `<span>${glyph(`<line x1="-15" x2="15" stroke="${stroke}" stroke-width="1.5" stroke-dasharray="${dash||'none'}"/>`,32)}${esc(tr(name))}</span>`
   }
   const row=(k,v)=>v?`<dt>${esc(tr(k))}</dt><dd>${v}</dd>`:''
+  // One bar per record on the axis of the study period.
+  function rangeBar(s) {
+    const from=model.slices[0][0],width=model.slices.at(-1)[1]-from,at=y=>T.MathUtils.clamp((y-from)/width,0,1)*96
+    return `<svg class="range" width="96" height="7" viewBox="0 0 96 7" aria-hidden="true"><path d="M0 3.5H96" stroke="#d9dcde"/>${s.used.map(f=>{
+      const a=at(f.interval[0]),w=Math.max(1.5,at(f.interval[1])-a)
+      return f.basis===bases[2]?`<rect x="${a+.5}" y="1.5" width="${w-1}" height="4" fill="#fff" stroke="#5f6368" stroke-dasharray="2 1.5"/>`:`<rect x="${a}" y="1" width="${w}" height="5" fill="#33506b" fill-opacity=".75"/>`}).join('')}</svg>`
+  }
   function sitePanel() {
     const s=byId.get(selected)
     if(!s){
@@ -494,14 +587,14 @@ export function createResearch() {
         .filter(x=>slice<0||weight(x)).sort((a,b)=>slice<0?a.label.localeCompare(b.label,language):weight(b)-weight(a))
       return `<input type="search" data-id="query" value="${esc(query)}" placeholder="${esc(tr('Name, number or type'))}" aria-label="${esc(tr('Search sites'))}">
         <table><thead><tr><th>${esc(tr('Site'))}</th><th class="n">${esc(slice<0?tr('Dating'):weightName())}</th></tr></thead><tbody>
-        ${list.slice(0,200).map(x=>`<tr><td><button data-site="${esc(x.id)}">${glyph(symbol(x.group,5,2,basisAt(x)))}<span>${esc(x.label)}</span></button></td><td class="n">${slice<0?(x.used[0]?.interval?esc(span(x.used[0].interval)):'—'):percent(weight(x))}</td></tr>`).join('')}</tbody></table>
+        ${list.slice(0,200).map(x=>`<tr><td><button data-site="${esc(x.id)}">${glyph(symbol(x.group,5,2,basisAt(x)))}<span>${esc(x.label)}</span></button></td><td class="n">${slice<0?(x.used[0]?.interval?esc(span(x.used[0].interval))+rangeBar(x):'—'):percent(weight(x))}</td></tr>`).join('')}</tbody></table>
         <p>${num(Math.min(200,list.length))} ${esc(tr('of'))} ${num(list.length)}</p>`
     }
     const position=model.geographic?degrees(s.y,1,4)+', '+degrees(s.x,0,4):`E ${num(s.x)} · N ${num(s.y)}`
     return `<button class="close" data-clear aria-label="${esc(tr('Back to the list'))}">${icon(X)}</button><h2>${esc(s.label)}</h2><dl>
       ${row('Identifier',esc(s.id))}${row('Position',position+'<br><small>'+esc(s.accuracy?'± '+metres(s.accuracy):tr('Accuracy not recorded'))+'</small>')}
       ${row('Notes',s.notes.map(n=>esc(tr(n))).join('<br>'))}${row('Source',link(s.url,s.source))}</dl>
-      <h3>${esc(tr('Dated records'))}</h3><table><tbody>${s.used.map(f=>`<tr><td>${esc(naming(f)||'—')}${f.basis?`<br><small><b>${esc(tr(f.basis))}</b>${f.basisText?': '+esc(f.basisText):''}</small>`:''}${f.restricted?`<br><small>${esc(tr('Restricted source'))}</small>`:''}</td><td class="n">${f.interval?esc(span(f.interval)):'—'}</td></tr>`).join('')}</tbody></table>
+      <h3>${esc(tr('Dated records'))}</h3><table><tbody>${s.used.map(f=>`<tr><td>${esc(naming(f)||'—')}${f.basis?`<br><small><b>${esc(tr(f.basis))}</b>${f.basisText?': '+esc(f.basisText):''}</small>`:''}${f.locator?`<br><small>${link(f.locator,f.locator)}</small>`:''}${f.restricted?`<br><small>${esc(tr('Restricted source'))}</small>`:''}</td><td class="n">${f.interval?esc(span(f.interval)):'—'}</td></tr>`).join('')}</tbody></table>
       ${s.dates.length?`<h3>${esc(tr(model.kind==='atlas'?'Radiocarbon dates':'Radiocarbon dates, uncalibrated'))}</h3><table><tbody>${s.dates.map(d=>`<tr><td>${esc(d.lab)}<br><small>${esc(d.note)}</small></td><td class="n">${esc(d.bp)} ± ${esc(d.sigma)} BP</td></tr>`).join('')}</tbody></table>`:''}
       <h3>${esc(weightName())}</h3>${spark(s)}`
   }
@@ -541,10 +634,11 @@ export function createResearch() {
     return `<h2>${esc(tr('Dating and reading'))}</h2>${list(method)}
       ${excluded.length?`<h2>${esc(tr('Not on the map'))}</h2>${list(excluded)}`:''}
       <h2>${esc(tr('Map'))}</h2><dl>${row('Coordinates',esc(model.crs))}${row('Terrain',esc(tr(model.terrainSource||'No terrain model')))}
+      ${land&&model.geographic?row('Overview map','Natural Earth'):''}
       ${model.grid&&!model.shade?row('Hillshading',`315° / 45°, ${reliefFactor}×`):''}</dl>
       ${model.coastal?`<p>${esc(tr('Modern coastline and modern surface. Prehistoric shorelines differ.'))}</p>`:''}
       <h2>${esc(tr('Sources'))}</h2>${list(model.sources.map(s=>`${link(s.url,s.title)}<br><small>${esc([s.restricted&&tr('Restricted source'),s.rights,s.date].filter(Boolean).join(' · '))}</small>`))}
-      <p>${esc(tr('Files you open stay on this device.'))}</p>`
+      <p>${esc(tr('Files you open stay on this device.'))} ${esc(tr('The bundled study regions come from a GeoPackage database. Export it for QGIS or PostGIS. Its OpenStreetMap records are licensed under the ODbL.'))}</p>`
   }
   function panel() {
     for(const b of el.querySelectorAll('[data-tab]'))b.setAttribute('aria-selected',b.dataset.tab===tab)
@@ -552,9 +646,10 @@ export function createResearch() {
   }
 
   // State -------------------------------------------------------------------
+  const filters=()=>({maxSpan:+$('span').value,visible,basis,vague:$('vague').checked,restricted:$('restricted').checked})
   function refresh() {
     if(!model)return
-    sites=selectSites(model,{maxSpan:+$('span').value,visible,basis,vague:$('vague').checked,restricted:$('restricted').checked})
+    sites=selectSites(model,filters())
     byId=new Map(sites.map(s=>[s.id,s]))
     if(!byId.has(selected))selected=null
     render()
@@ -595,9 +690,9 @@ export function createResearch() {
     if(text&&time)noticeTimer=setTimeout(()=>notice(''),time)
   }
   function groupKeys() {
-    $('groups').innerHTML=groups.map(g=>`<label class="check"><input type="checkbox" value="${g}" ${visible.has(g)?'checked':''}>${glyph(symbol(g,5.5,2))}${esc(tr(g))}</label>`).join('')
-    $('bases').innerHTML=bases.map(b=>`<label class="check"><input type="checkbox" value="${b}" ${basis.has(b)?'checked':''}>${glyph(symbol(groups[3],5.5,2,b))}${esc(tr(b))}</label>`).join('')
-    $('vagueKey').innerHTML=glyph(symbol(groups[3],4,2)+vagueRing(4))
+    $('groups').innerHTML=groups.map(g=>`<label class="check"><input type="checkbox" value="${g}" ${visible.has(g)?'checked':''}>${glyph(symbol(g,5.5,2))}${esc(tr(g))}<span></span></label>`).join('')
+    $('bases').innerHTML=bases.map(b=>`<label class="check"><input type="checkbox" value="${b}" ${basis.has(b)?'checked':''}>${glyph(symbol(groups[4],5.5,2,b))}${esc(tr(b))}<span></span></label>`).join('')
+    $('vagueKey').innerHTML=glyph(symbol(groups[4],4,2)+vagueRing(4))
   }
   function options(select,items) {
     select.replaceChildren(...items.map(([value,text])=>new Option(text,value)))
@@ -621,7 +716,14 @@ export function createResearch() {
     $('groups').hidden=$('spanBox').hidden=model.kind==='atlas'
   }
   function datasets(imported) {
-    options($('dataset'),[...regions.map(r=>[r.id,tr('Danish register')+' · '+r.name]),...(imported?[['file',tr(imported.name)]]:[])])
+    const group=(title,items)=>{
+      const g=document.createElement('optgroup')
+      g.label=tr(title)
+      g.append(...items.map(([value,text])=>new Option(text,value)))
+      return g
+    }
+    $('dataset').replaceChildren(group('Study regions',Object.entries(studyRegions).map(([id,name])=>[id,tr(name)])),
+      group('Danish register',registers.map(r=>[r.id,r.name])),...(imported?[group('Opened file',[['file',tr(imported.name)]])]:[]))
   }
   async function show(next) {
     play(false)
@@ -639,6 +741,7 @@ export function createResearch() {
     for(const k of ['network','paths','water','size'])$(k).value=''
     groupKeys()
     layers()
+    drawLocator()
     el.querySelector('[data-mode=terrain]').disabled=!model.grid
     setMode('map')
     layout()
@@ -648,14 +751,16 @@ export function createResearch() {
   }
   let current,loading=0
   async function preset(id) {
-    const region=regions.find(r=>r.id===id),mine=++loading
+    const register=registers.find(r=>r.id===id),mine=++loading
     notice('Loading…',0)
     try{
-      const [data,buffer]=await Promise.all([records,fetch('./'+id+'.tif').then(r=>{if(!r.ok)throw Error('Terrain unavailable');return r.arrayBuffer()})])
-      const next=fromRegister(data,region,await readDEM(buffer),demCredit)
+      const index=register?records:fetch(`./research/${id}.json`).then(r=>{if(!r.ok)throw Error('Site index unavailable');return r.json()})
+      const [data,buffer]=await Promise.all([index,fetch(`./${register?'':'research/'}${id}.tif`).then(r=>{if(!r.ok)throw Error('Terrain unavailable');return r.arrayBuffer()})])
+      const dem=await readDEM(buffer)
+      const next=register?fromRegister(data,register,dem,demCredit):fromCatalogue(data,dem,studyRegions[id],demCredit)
       if(mine!==loading)return
       current=id
-      datasets()
+      datasets(imported)
       $('dataset').value=id
       await show(next)
       if(mine===loading)notice('')
@@ -673,7 +778,7 @@ export function createResearch() {
       else{
         const tables={},dem=files.find(f=>/\.tiff?$/i.test(f.name))
         for(const f of files){
-          const name=f.name.match(/^(sources|sites|contexts|c14|relationships)\.csv$/i)?.[1].toLowerCase()
+          const name=f.name.match(/^(sources|sites|contexts|c14|artifacts|relationships)\.csv$/i)?.[1].toLowerCase()
           if(name)tables[name]=parseCSV(await f.text())
         }
         const ids=[...new Set((tables.sites||[]).map(s=>s.region_id).filter(Boolean))]
@@ -701,13 +806,15 @@ export function createResearch() {
   }
   function figure() {
     draw()
-    const title=tr(model.name)+' · '+$('slice').textContent
+    // Everything aligns with the neat line, so narrow regions leave no empty margins.
+    const width=Math.max(box.w,560),left=box.x,right=left+width,inset=model.geographic&&land?150:0
     const items=[]
-    let x=box.x,y=H+24
-    const add=(shape,text,width=0)=>{
-      const size=26+width+text.length*6.3+18
-      if(x>box.x&&x+size>W-margin.right){x=box.x;y+=20}
-      items.push(`<g transform="translate(${x+9+width/2} ${y})">${shape}</g><text x="${x+22+width}" y="${y+4}">${esc(text)}</text>`)
+    let x=left,y=box.y+box.h+52
+    const start=y-14
+    const add=(shape,text,extra=0)=>{
+      const size=26+extra+text.length*6.3+18
+      if(x>left&&x+size>right-inset){x=left;y+=20}
+      items.push(`<g transform="translate(${x+9+extra/2} ${y})">${shape}</g><text x="${x+22+extra}" y="${y+4}">${esc(text)}</text>`)
       x+=size
     }
     // Count only what the reader can see inside the frame.
@@ -717,8 +824,8 @@ export function createResearch() {
       return a>=box.x&&a<=box.x+box.w&&b>=box.y&&b<=box.y+box.h
     })
     for(const g of groups)if(model.kind!=='atlas'&&drawn.some(s=>s.group===g))add(symbol(g,5,2),tr(g))
-    for(const b of bases)if(drawn.some(s=>basisAt(s)===b))add(symbol(groups[3],5,2,b),tr(b))
-    if(drawn.some(s=>s.accuracy>=coarse))add(symbol(groups[3],4,2)+vagueRing(4),tr('Location only ± 5 km or worse'))
+    for(const b of bases)if(drawn.some(s=>basisAt(s)===b))add(symbol(groups[4],5,2,b),tr(b))
+    if(drawn.some(s=>s.accuracy>=coarse))add(symbol(groups[4],4,2)+vagueRing(4),tr('Location only ± 5 km or worse'))
     if(slice>=0){
       for(const [i,text] of classLabels().entries())add(symbol('Other or unspecified',5,i),(i?'':weightName()+' ')+text)
     }
@@ -734,10 +841,19 @@ export function createResearch() {
       tr('Coordinates')+': '+model.crs,
       model.terrainSource&&tr('Terrain')+': '+tr(model.terrainSource)+(mode==='terrain'?`, ${$('gain').value}× ${tr('exaggerated')}`:''),
       $('contours').checked&&tr('Contour lines')+': '+num(contourStep(model))+' m',
+      inset&&tr('Overview map')+': Natural Earth',
       model.kind!=='atlas'&&tr('Sources')+': '+model.sources.filter(s=>closed||!s.restricted).map(s=>[s.title,s.rights,s.date].filter(Boolean).join(', ')).join('; ')
     ].filter(Boolean).join('. ').replace(/\.?$/,'.')
-    const lines=wrap(note,Math.floor((W-margin.left-margin.right)/5.4))
-    const height=y+34+lines.length*14
+    if(tinted()){
+      if(x>left){x=left;y+=26}
+      items.push(`<g transform="translate(${left} ${y-6})" font-size="10.5"><text y="9" font-size="11.5">${esc(tr('Elevation'))}</text><g transform="translate(80 0)">${tintBar(180,'figureTint')}</g></g>`)
+      y+=22
+    }
+    // The time chart is part (b) of the figure.
+    const below=Math.max(y+34,inset?start+126:0),chartHeight=model.slices.length?130:0
+    const notes=below+(chartHeight?chartHeight+42:0)
+    const lines=wrap(note,Math.floor(width/5.2))
+    const top=box.y-52,height=notes+lines.length*14+8-top
     const map=$('map').cloneNode(true)
     map.querySelector('[data-id=base]').style.display=''
     map.querySelector('[data-id=data]').innerHTML=drawData(true)
@@ -746,12 +862,24 @@ export function createResearch() {
       map.querySelector('[data-id=base]').innerHTML=`<image x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" href="${relief.canvas.toDataURL('image/png')}"/>`
     }
     for(const node of map.querySelectorAll('[data-id],[data-site]')){node.removeAttribute('data-id');node.removeAttribute('data-site')}
-    return {width:W,height:height+26,name:(tr(model.name)+(closed?'-RESTRICTED':'')+'-'+(slice<0?'all':model.slices[slice].map(Math.abs).join('-'))).replace(/[^\p{L}\p{N}-]+/gu,'-'),
-      svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${height+26}" viewBox="0 -26 ${W} ${height+26}"><rect y="-26" width="${W}" height="${height+26}" fill="#fff"/>
-      <text ${font} x="${box.x}" y="0" font-size="15" font-weight="600" fill="#191919">${esc(title)}</text>${closed?`<text ${font} x="${box.x+box.w}" y="0" font-size="12" font-weight="600" text-anchor="end" fill="#a3281f">${esc(tr('Restricted sources: not for publication'))}</text>`:''}${new XMLSerializer().serializeToString(map).replace(/^<svg[^>]*>/,'<g>').replace(/<\/svg>$/,'</g>')}
-      <g ${font} font-size="11.5" fill="#191919">${items.join('')}</g><g ${font} font-size="10" fill="#555">${lines.map((l,i)=>`<text x="${box.x}" y="${y+28+i*14}">${esc(l)}</text>`).join('')}</g></svg>`}
+    const part=letter=>chartHeight?`<tspan font-weight="650">(${letter})</tspan> `:''
+    const x0=left-margin.left,w=width+margin.left+margin.right
+    return {width:w,height,name:(tr(model.name)+(closed?'-RESTRICTED':'')+'-'+(slice<0?'all':model.slices[slice].map(Math.abs).join('-'))).replace(/[^\p{L}\p{N}-]+/gu,'-'),
+      svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${height}" viewBox="${x0} ${top} ${w} ${height}"><rect x="${x0}" y="${top}" width="${w}" height="${height}" fill="#fff"/>
+      ${new XMLSerializer().serializeToString(map).replace(/^<svg[^>]*>/,'<g>').replace(/<\/svg>$/,'</g>')}
+      ${closed?`<text ${font} x="${box.x+box.w}" y="${box.y-12}" font-size="11" font-weight="600" text-anchor="end" fill="#a3281f">${esc(tr('Restricted sources: not for publication'))}</text>`:''}
+      ${chartHeight?`<text ${font} x="${left-24}" y="${box.y-28}" font-size="13" text-anchor="end" fill="#191919">${part('a')}</text>`:''}
+      <g ${font} font-size="11.5" fill="#191919">${items.join('')}</g>
+      ${inset?`<g transform="translate(${right-inset+14} ${start})">${locator(inset-14,112)}</g>`:''}
+      ${chartHeight?`<text ${font} x="${left-24}" y="${below}" font-size="13" text-anchor="end" fill="#191919">${part('b')}</text><text ${font} x="${left-4}" y="${below}" font-size="11.5" fill="#191919">${esc($('chartTitle').textContent)}</text><g transform="translate(${left-48} ${below+8})">${chart(width+60,chartHeight).replace(/<rect data-slice[^>]*>/g,'')}</g>`:''}
+      <g ${font} font-size="10" fill="#555">${lines.map((l,i)=>`<text x="${left}" y="${notes+i*14}">${esc(l)}</text>`).join('')}</g></svg>`}
   }
   async function save(kind) {
+    if(kind==='gpkg'){
+      const response=await fetch('./research/regions.gpkg')
+      if(!response.ok)throw Error()
+      return download(await response.blob(),'MapHistory-research.gpkg','application/geopackage+sqlite3')
+    }
     if(!model)return
     if(kind==='csv'){
       const rows=sites.filter(s=>slice<0||weight(s)).map(s=>({site_id:s.id,label:s.label,category:s.group,x:s.x,y:s.y,crs:model.crs,accuracy_m:s.accuracy,
@@ -782,13 +910,13 @@ export function createResearch() {
   $('bases').onchange=e=>{basis[e.target.checked?'add':'delete'](e.target.value);refresh()}
   $('span').onchange=$('vague').onchange=$('restricted').onchange=refresh
   for(const id of ['network','p','size','paths'])$(id).oninput=()=>{keys();draw()}
-  $('contours').onchange=$('water').onchange=()=>updateBase()
+  $('contours').onchange=$('tinted').onchange=$('water').onchange=()=>updateBase()
   $('gain').oninput=()=>{keys();relief?.gain(+$('gain').value)}
   for(const b of el.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode)
   for(const b of el.querySelectorAll('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;panel()}
   for(const b of el.querySelectorAll('[data-export]'))b.onclick=()=>{
     $('exportMenu').open=false
-    save(b.dataset.export).catch(()=>notice('The figure could not be exported.'))
+    save(b.dataset.export).catch(()=>notice('The export failed. Try again.'))
   }
   $('in').onclick=()=>zoom(1.5)
   $('out').onclick=()=>zoom(1/1.5)
@@ -886,7 +1014,7 @@ export function createResearch() {
   new ResizeObserver(()=>{if(!el.open)return;layout();if(model)limits();relief?.resize();draw();drawChart()}).observe($('stage'))
   el.addEventListener('close',()=>{
     play(false)
-    if(location.hash==='#research')history.replaceState(null,'',location.pathname+location.search)
+    if(/^#research(\?|$)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)
   })
   onLanguage(()=>{
     relabel()
@@ -901,7 +1029,10 @@ export function createResearch() {
   return Object.assign(el,{start(){
     if(!el.open)el.showModal()
     layout()
-    if(!current&&!loading)return preset(regions[0].id)
+    // #research?region=FAL opens a study region directly.
+    const wanted=location.hash.match(/^#research\?region=([\w-]+)$/)?.[1]
+    if(wanted!==current&&(Object.hasOwn(studyRegions,wanted)||registers.some(r=>r.id===wanted)))return preset(wanted)
+    if(!current&&!loading)return preset('ALT')
     draw();drawChart()
   }})
 }

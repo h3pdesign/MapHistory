@@ -5,11 +5,14 @@
 #research h1{font-size:15px;font-weight:650;margin:0 10px 0 0;letter-spacing:-.2px}
 #research h2,#research h3{display:block;height:auto;font-size:12.5px;font-weight:650;letter-spacing:0;margin:0 0 8px}
 #research h3{margin:18px 0 6px}
+#research .range{display:block;width:96px;height:7px;margin:3px 0 0 auto}
+#research .tint{display:block;width:100%;height:auto;margin:2px 0 6px}
+#research [data-id=locator] svg{display:block;width:100%;height:auto}
 #research button,#research summary,#research select,#research input[type=search]{border:1px solid #c6cbcf;border-radius:3px;height:30px;padding:0 10px;font-size:12.5px;font-weight:500;background-color:#fff;color:#191919}
 #research button:hover,#research summary:hover{background:#eef1f3;color:#191919}
 #research button:focus-visible,#research select:focus-visible,#research input:focus-visible,#research summary:focus-visible,#research svg:focus-visible{outline:2px solid #2a78d6;outline-offset:1px}
 #research button svg,#research summary svg{width:15px;height:15px}
-#research button[aria-pressed=true],#research [aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+#research button[aria-pressed=true]{background:#e8edf1;border-color:var(--accent);color:var(--accent);font-weight:650}
 #research header button,#research summary{white-space:nowrap}
 #research header select{width:auto;max-width:360px;min-width:0}
 #research svg:focus:not(:focus-visible){outline:0}
@@ -27,7 +30,7 @@
 #research .controls section{padding:14px;border:0;border-bottom:1px solid var(--line)}
 #research label{display:flex;align-items:center;gap:6px;min-height:0;margin:12px 0 5px;font-size:12px;font-weight:400;color:#444}
 #research label.check{margin:0;min-height:26px;font-size:12.5px;color:#191919}
-#research label.check span{margin-left:auto;color:#666}
+#research label.check span{margin-left:auto;color:#666;font-variant-numeric:tabular-nums}
 #research input[type=checkbox]{appearance:auto;width:14px;height:14px;margin:0;padding:0;accent-color:var(--accent);background:none}
 #research input[type=checkbox]:before{display:none}
 #research input[type=range]{appearance:auto;background:none;height:18px;margin:0;accent-color:var(--accent)}
