@@ -22,9 +22,17 @@ Run `python3 scripts/history.py` to rebuild [the event database](public/history/
 
 ## Research view
 
-[Open the research view](https://h3pdesign.github.io/MapHistory/#research) for a neutral thematic map of dated sites between 4000 and 1701 BCE. It has a coordinate frame, scale, 100-year slices, a site table and a 3D terrain. The rest of MapHistory keeps its look. Export a figure as SVG or 300 dpi PNG with its legend, sources and settings, or the filtered sites as CSV.
+[Open the research view](https://h3pdesign.github.io/MapHistory/#research) for a neutral thematic map of dated sites between 4000 and 1701 BCE. It has a coordinate frame, scale, 100-year slices, a site table and a 3D terrain. The rest of MapHistory keeps its look. Export a figure as SVG or 300 dpi PNG with its legend, overview map, time chart, sources and settings, or the filtered sites as CSV.
 
-The bundled datasets are the Danish register records for Aarhus and Bryrup. **Open data** reads files locally and uploads nothing:
+It opens with six study regions: Altmark, Zealand, Wessex, Orkney, Falbygden and the western German corridor. The Danish register records for Aarhus and Bryrup remain available. The regions come from [regions.gpkg](public/research/regions.gpkg), an OGC GeoPackage with linked tables for regions, sources, sites, contexts and radiocarbon dates. Open it in QGIS or load it into PostGIS with `ogr2ogr`. [research.py](scripts/research.py) rebuilds the database, the browser index and the terrain grids from ArchaeoScape region folders and leaves out restricted sources.
+
+- Radiocarbon dates: [p3k14c](https://github.com/people3k/p3k14c), Bird et al. 2022, CC0.
+- Megalithic monuments: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via [The Megalith Highway](https://github.com/Tristan-Hotham/megalith-highway). These records and databases derived from them are under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- Terrain: Copernicus DEM GLO-30, resampled. Overview map: Natural Earth.
+
+Most monuments carry a typological frame set by hand, and many positions are approximate. Do not read densities as past settlement.
+
+**Open data** reads files locally and uploads nothing:
 
 - An [ArchaeoScape](src/researchData.js) catalogue. Select `sources.csv` and `sites.csv` together, with `contexts.csv`, `c14.csv`, `relationships.csv` and a terrain GeoTIFF if available. Site coordinates may use EPSG 4326, 4258, 3857, 27700, 3006, WGS 84 UTM or ETRS89 UTM. The terrain must meet the requirements under [Bring your own data](#bring-your-own-data).
 - A finished ArchaeoScape atlas (`index.html`) with its networks, least-cost paths, water levels and test results.
