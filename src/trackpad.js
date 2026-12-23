@@ -1,3 +1,12 @@
+import {MOUSE,TOUCH} from 'three'
+
+// Dragging moves the map like a hand. The right button, Shift + drag or two fingers turn it.
+export function dragMoves(controls,move=true) {
+  const turn=move&&controls.enableRotate
+  Object.assign(controls.mouseButtons,{LEFT:move?MOUSE.PAN:MOUSE.ROTATE,RIGHT:turn?MOUSE.ROTATE:MOUSE.PAN})
+  Object.assign(controls.touches,{ONE:move?TOUCH.PAN:TOUCH.ROTATE,TWO:turn?TOUCH.DOLLY_ROTATE:TOUCH.DOLLY_PAN})
+}
+
 export function trackpad(canvas,{swipe,rotate,zoom}) {
   let gesture
   canvas.addEventListener('wheel',e=>{

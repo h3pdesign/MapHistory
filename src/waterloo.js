@@ -276,7 +276,6 @@ export function createBattle(data,battles,choose){
     node.onfocus=()=>{if(!pinned)select(i)}
     node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pin(i)}}
   })
-  // In hand mode the canvas owns the drag. Hit-test only a stationary click.
   let press
   el.addEventListener('pointerdown',e=>{
     press=e.button===0&&e.isPrimary&&e.target.closest('.field')&&!e.target.closest('button,[role=button],.battleInfo,.reliefTools')?e:null
@@ -286,13 +285,6 @@ export function createBattle(data,battles,choose){
     const distance=Math.hypot(e.clientX-press.clientX,e.clientY-press.clientY)
     press=null
     if(distance>5)return
-    if(el.classList.contains('handMode')){
-      el.classList.add('hitTest')
-      const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[role=button]')
-      el.classList.remove('hitTest')
-      const i=nodes.indexOf(target)
-      if(i>=0)return pin(i)
-    }
     select(-1)
   })
   function transport(){
@@ -408,14 +400,25 @@ export function createBattle(data,battles,choose){
   hand.innerHTML=icon(Hand)
   hand.title='Pan map with left mouse button'
   hand.setAttribute('aria-label',hand.title)
-  hand.setAttribute('aria-pressed','false')
-  field.querySelector('.detailControls').prepend(hand)
+  hand.setAttribute('aria-pressed','true')
+  relief.querySelector('.detailControls').prepend(hand)
+  // A drag that starts on a unit moves the terrain below it.
+  let held,dragged=false
+  relief.addEventListener('pointerdown',e=>{
+    if(!e.isTrusted)return
+    dragged=false
+    held=e.button===0&&e.target.closest('.formations [role=button]')?e:null
+  })
+  relief.addEventListener('pointermove',e=>{
+    if(held?.pointerId!==e.pointerId||Math.hypot(e.clientX-held.clientX,e.clientY-held.clientY)<6)return
+    dragged=true
+    relief.querySelector('canvas').dispatchEvent(new PointerEvent('pointerdown',held))
+    held=null
+  })
+  relief.addEventListener('pointerup',()=>{held=null})
+  relief.addEventListener('click',e=>{if(dragged&&e.target.closest('[role=button]'))e.stopPropagation()},true)
   function syncHand(){
-    const active=hand.getAttribute('aria-pressed')==='true'
-    const host=relief.hidden?field:relief
-    host.querySelector('.detailControls').prepend(hand)
-    el.classList.toggle('handMode',active)
-    terrain?.panMode(active)
+    terrain?.panMode(hand.getAttribute('aria-pressed')==='true')
   }
   hand.onclick=()=>{
     hand.setAttribute('aria-pressed',hand.getAttribute('aria-pressed')!=='true')
