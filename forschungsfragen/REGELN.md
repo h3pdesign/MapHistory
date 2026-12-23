@@ -16,3 +16,16 @@ Leitfrage: Wie etablierte sich soziale Hierarchie in der Jungsteinzeit (4000–1
 Alle Tests zweiseitig, 4999 Permutationen (F6: 1999), Startwert 20261223. Die sechs p-Werte werden zusätzlich gemeinsam nach Holm korrigiert. Ein p-Wert über 0,05 heißt „nicht nachgewiesen“, nicht „widerlegt“.
 
 Nach der ersten Auswertung ergänzt, ohne die Regeln zu ändern: die Gegenproben „nur Steinkisten bis 5 km von einem Ganggrab“ (F1) und „ohne Abstände bis 150 m“ (F3). Alle Gegenproben sind beschreibend und nicht in die gemeinsame Korrektur einbezogen.
+
+## Erweiterung: Rügen, Mecklenburg-Vorpommern und Schleswig-Holstein
+
+Festgelegt am 23.12.2026, bevor F7 bis F10 gerechnet wurden. Bekannt waren aus der Durchsicht der Beschreibungen die einzelnen Kammermaße und die Angaben zu späteren Funden, bei Schleswig-Holstein nur die Zahl der Daten und Fundplätze. Auch diese Regeln stammen von Claude und sind noch nicht vom Verfasser der Dissertation bestätigt.
+
+| Nr. | Frage | Bei Hierarchie zu erwarten | Prüfgröße und Nullmodell | Spricht für die Erwartung, wenn |
+|---|---|---|---|---|
+| F7 | Unterscheiden sich die Großdolmen auf Rügen stärker in der Größe als auf dem Festland? | Auf der Insel mit der dichtesten Gräberlandschaft heben sich einzelne Gräber durch ihre Größe ab, der Gini der Kammerlänge ist höher | wie F1, nur Großdolmen mit gemessener Kammerlänge, Rügen minus übriges Mecklenburg-Vorpommern | Intervall ganz über 0 und p < 0,05. Liegt es ganz unter 0 und p < 0,05, spricht der Befund gegen die Erwartung |
+| F8 | Wurden größere Gräber eher weitergenutzt? | Große Gräber blieben Bezugspunkte: Funde der Kugelamphoren- oder Einzelgrabkultur oder der älteren Bronzezeit liegen häufiger in langen Kammern | Unterschied der mittleren Kammerlänge zwischen Gräbern mit und ohne spätere Funde, nur wissenschaftlich ausgegrabene Gräber; Angabe innerhalb des Grabtyps permutiert | Unterschied größer als im Nullmodell und p < 0,05 |
+| F9 | Blieben Gräber in Schleswig-Holstein länger in Gebrauch als Siedlungen? | wie F4 | wie F4 | wie F4 |
+| F10 | Folgt Schleswig-Holstein dem Verlauf der anderen Regionen? | wie F6 | wie F6 mit sechs Regionen; p für Schleswig-Holstein nach Holm über die Regionen | regionaler Pfad, wenn p < 0,05 |
+
+F7 bis F10 werden als eigene Gruppe gemeinsam nach Holm korrigiert. F1 bis F6 bleiben unverändert. Eine Prüfung der räumlichen Rangordnung (F2) ist auf Rügen nicht vorgesehen: Unter 25 gemessene Gräber in wenigen Gruppen reichen dafür nicht.
