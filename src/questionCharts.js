@@ -4,11 +4,11 @@ const words={
   de:{passage_grave:'Ganggräber',stone_cist:'Steinkisten',vergleich:'andere Denkmäler',graves:'Anzahl Gräber',length:'Kammerlänge in m',share:'Anteil der Gräber',sum:'Anteil an der Gesamtlänge',
     observed:'beobachtet',random:'Zufall',dist:'Abstand in m',median:'Median des Abstands in m',cum:'Anteil der Denkmäler',near:'Abstand zum nächsten Ganggrab in m',grave:'Gräber',settlement:'Siedlungen',enclosure:'Erdwerke',
     span:'Spanne von drei Daten in Jahren',spanDiff:'Gräber minus Siedlungen in Jahren',axes:'Beile',battle_axe:'Streitäxte',dagger:'Dolche',fields:'Unterschied der belegten Felder',bce:'v. Chr.',n:'n',
-    more:'mehr als erwartet',less:'weniger als erwartet',sites:'Fundplätze',dates:'Daten',quarter:'längstes Viertel',other:'übrige',SJA:'Seeland',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Westdeutscher Korridor'},
+    more:'mehr als erwartet',less:'weniger als erwartet',sites:'Fundplätze',dates:'Daten',quarter:'längstes Viertel',other:'übrige',SJA:'Seeland',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Westdeutscher Korridor',SHO:'Schleswig-Holstein',festland:'Großdolmen, Festland',ruegen:'Großdolmen, Rügen',later:'mit späteren Funden',none:'ohne spätere Funde',lengthDiff:'Unterschied der Kammerlänge in m','Urdolmen':'Urdolmen','erweiterter Dolmen':'Erw. Dolmen','Großdolmen':'Großdolmen','Ganggrab':'Ganggräber'},
   en:{passage_grave:'Passage graves',stone_cist:'Stone cists',vergleich:'other monuments',graves:'Number of graves',length:'Chamber length in m',share:'Share of graves',sum:'Share of total length',
     observed:'observed',random:'chance',dist:'Distance in m',median:'Median distance in m',cum:'Share of monuments',near:'Distance to nearest passage grave in m',grave:'Graves',settlement:'Settlements',enclosure:'Enclosures',
     span:'Span of three dates in years',spanDiff:'Graves minus settlements in years',axes:'Work axes',battle_axe:'Battle axes',dagger:'Daggers',fields:'Difference in occupied squares',bce:'BCE',n:'n',
-    more:'more than expected',less:'fewer than expected',sites:'sites',dates:'dates',quarter:'longest quarter',other:'others',SJA:'Zealand',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Western German corridor'}
+    more:'more than expected',less:'fewer than expected',sites:'sites',dates:'dates',quarter:'longest quarter',other:'others',SJA:'Zealand',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Western German corridor',SHO:'Schleswig-Holstein',festland:'Great dolmens, mainland',ruegen:'Great dolmens, Rügen',later:'with later finds',none:'without later finds',lengthDiff:'Difference in chamber length in m','Urdolmen':'Simple dolmens','erweiterter Dolmen':'Ext. dolmens','Großdolmen':'Great dolmens','Ganggrab':'Passage graves'}
 }
 const W=760
 const f=n=>+n.toFixed(1)
@@ -29,7 +29,7 @@ function panel(box,xr,yr,{xt,yt,x=5,y=4,xf=v=>v,yf=v=>v,title}={}) {
   if(title)out.push(text(l,t-9,title,'font-weight="600"'))
   return {X,Y,svg:out.join('')}
 }
-const num=(lang,d=0)=>v=>v.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false})
+const num=(lang,d=0)=>v=>(Math.abs(v)<1e-9?0:v).toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false})
 
 // Distribution under chance with the observed value.
 function chance(box,h,value,range,t,lang,label,digits=0) {
@@ -63,7 +63,7 @@ function mapPanel(box,points,draw,lang) {
 
 const charts={
   F1(e,t,lang) {
-    const kinds=[['passage_grave',old],['stone_cist',young]],H=300,out=[]
+    const kinds=Object.keys(e.laengen).map((k,i)=>[k,[old,young][i]]),H=300,out=[]
     kinds.forEach(([k,colour],i)=>{
       const bins=Array(17).fill(0)
       for(const v of e.laengen[k])bins[Math.min(16,Math.floor(v))]++
@@ -111,9 +111,9 @@ const charts={
     }).join('')+chance([524,40,214,200],e.histogramm,e.differenz,e.null_95,t,lang,t.fields))
   },
   F6(e,t,lang) {
-    const ids=['SJA','WES','ORK','FAL','WDE'],out=[key(48,20,[[t.more,young],[t.less,old]])],max=Math.max(...ids.flatMap(k=>[...e.spd[k],...e.hi[k]]))*1.05
+    const ids=Object.keys(e.spd),end=ids.length-1,out=[key(48,20,[[t.more,young],[t.less,old]])],max=Math.max(...ids.flatMap(k=>[...e.spd[k],...e.hi[k]]))*1.05
     ids.forEach((k,i)=>{
-      const p=panel([48,56+i*88,690,56],[-4000,-1700],[0,max],{x:i===4?12:0,y:0,xf:v=>-v,xt:i===4?t.bce:'',title:`${t[k]} · ${e.plaetze[k]} ${t.sites}, ${e.daten[k]} ${t.dates}`})
+      const p=panel([48,56+i*88,690,56],[-4000,-1700],[0,max],{x:i===end?12:0,y:0,xf:v=>-v,xt:i===end?t.bce:'',title:`${t[k]} · ${e.plaetze[k]} ${t.sites}, ${e.daten[k]} ${t.dates}`})
       const j=e.jahre,at=(a,n)=>[p.X(j[n]),p.Y(a[n])]
       out.push(p.svg,`<path d="M${[...j.map((_,n)=>at(e.hi[k],n)),...j.map((_,n)=>at(e.lo[k],n)).reverse()].map(q=>q.map(f).join(' ')).join('L')}Z" fill="#d5dade"/>`)
       j.forEach((year,n)=>{
@@ -124,10 +124,20 @@ const charts={
       })
       out.push(path(j.map((_,n)=>at(e.spd[k],n)),`fill="none" stroke="${ink}" stroke-width="1.6"`))
     })
-    return wrap(510,'F6',out.join(''))
+    return wrap(70+88*ids.length,'F6',out.join(''))
+  },
+  F8(e,t,lang) {
+    const kinds=['Urdolmen','erweiterter Dolmen','Großdolmen','Ganggrab'],p=panel([104,40,320,200],[0,12],[0,4],{xt:t.length,x:6,y:0}),out=[p.svg,key(104,20,[[t.later,young],[t.none,old]])]
+    kinds.forEach((k,i)=>{
+      const rows=e.graeber.filter(g=>g[1]===k)
+      out.push(text(96,p.Y(3.5-i)+4,t[k],'text-anchor="end" font-weight="600"'),text(96,p.Y(3.5-i)+18,`n = ${rows.length}`,`text-anchor="end" fill="${soft}"`))
+      for(const late of [true,false])rows.filter(g=>g[3]===late).forEach((g,j)=>out.push(`<circle cx="${f(p.X(g[2]))}" cy="${f(p.Y(3.5-i)+(late?-9:9)+(j%3-1)*4)}" r="4" fill="${late?young:old}" fill-opacity=".75" stroke="#fff"><title>${g[0]}: ${num(lang,1)(g[2])} m</title></circle>`))
+    })
+    return wrap(290,'F8',out.join('')+chance([470,40,260,200],e.histogramm,e.differenz,e.null_95,t,lang,t.lengthDiff,1))
   }
 }
-export const chart=(id,results,lang='de')=>charts[id](results[id],words[lang]||words.en,lang)
+Object.assign(charts,{F7:charts.F1,F9:charts.F4,F10:charts.F6})
+export const chart=(id,results,lang='de')=>charts[id](results[id],words[lang]||words.en,lang).replace(/aria-label="F\d+"/,`aria-label="${id}"`)
 
 // Texts take their numbers from the results: {F1.gini_alt:2}, {F1.p:p}, {F4.differenz:abs}.
 export function pValue(p,lang='de') {return p<.001?'p\u00a0<\u00a0'+num(lang,3)(.001):'p\u00a0=\u00a0'+num(lang,3)(p)}

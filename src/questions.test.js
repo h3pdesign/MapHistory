@@ -16,12 +16,15 @@ test('Every question has a figure and texts whose numbers exist in both language
   assert.throws(()=>fill('{F1.none}',results),/No result/)
 })
 test('Verdicts follow the fixed rules',()=>{
-  const {F1,F2,F3,F4,F5,F6}=results
-  const supported={F1:F1.p<.05&&F1.intervall[0]>0,F2:F2.p<.05&&F2.abstand_m>F2.null_mittel,F3:F3.p<.05&&F3.median_m<F3.null_mittel,F4:F4.p<.05&&F4.differenz>0,F5:F5.p<.05&&F5.differenz<0,F6:F6.p<.05}
+  const {F1,F2,F3,F4,F5,F6,F7,F8,F9,F10}=results
+  const supported={F1:F1.p<.05&&F1.intervall[0]>0,F2:F2.p<.05&&F2.abstand_m>F2.null_mittel,F3:F3.p<.05&&F3.median_m<F3.null_mittel,F4:F4.p<.05&&F4.differenz>0,F5:F5.p<.05&&F5.differenz<0,F6:F6.p<.05,F7:F7.p<.05&&F7.intervall[0]>0,F8:F8.p<.05&&F8.differenz>F8.null_mittel,F9:F9.p<.05&&F9.differenz>0,F10:F10.p<.05}
+  assert.equal(content.fragen.find(q=>q.id==='F7').ergebnis==='gegen',F7.p<.05&&F7.intervall[1]<0)
   for(const q of content.fragen)assert.equal(q.ergebnis==='gestuetzt',supported[q.id],q.id)
 })
 test('Published dates use open sources only',async()=>{
   const rows=(await readFile(new URL('../forschungsfragen/daten/c14.csv',import.meta.url),'utf8')).trim().split('\n').slice(1)
   assert.equal(rows.length,2742)
   assert.ok(rows.every(r=>/,(P3K14C_2025_07|XRONOS)$/.test(r)))
+  const north=(await readFile(new URL('../forschungsfragen/daten/c14-schleswig-holstein.csv',import.meta.url),'utf8')).trim().split('\n').slice(1)
+  assert.ok(north.length&&north.every(r=>r.endsWith(',BROZIO_2024')))
 })

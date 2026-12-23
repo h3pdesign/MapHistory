@@ -5,7 +5,7 @@ import {chart,fill,pValue} from '../src/questionCharts.js'
 const at=name=>new URL(name,import.meta.url)
 const read=name=>JSON.parse(readFileSync(at(name),'utf8'))
 const texte=read('fragen.json'),e=read('ergebnisse/ergebnisse.json')
-const verdikt={gestuetzt:'Befund stützt die Erwartung',offen:'nicht nachgewiesen'}
+const verdikt={gestuetzt:'Befund stützt die Erwartung',offen:'nicht nachgewiesen',gegen:'spricht gegen die Erwartung'}
 mkdirSync(at('ergebnisse/abbildungen/'),{recursive:true})
 const t=s=>fill(s.de,e)
 const out=['# Ergebnisse','','Erzeugt mit `bericht.js`. Änderungen am Text gehören in `fragen.json`.','',`**${texte.leitfrage.de}**`,'',texte.einleitung.de,'','## Antwort auf die Leitfrage','',texte.fazit.de.join('\n\n'),'','| | Frage | Ergebnis | p | p, gemeinsam korrigiert |','|---|---|---|---|---|']

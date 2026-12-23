@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Schritt 2: die sechs Fragen nach REGELN.md auswerten. Liest daten/, schreibt ergebnisse/ergebnisse.json.
+"""Schritt 2: die zehn Fragen nach REGELN.md auswerten. Liest daten/, schreibt ergebnisse/ergebnisse.json.
 
 Benötigt numpy, pandas und scipy. Laufzeit unter einer Minute.
 """
@@ -57,23 +57,28 @@ def gini(x):
     return float((2 * np.arange(1, n + 1) - n - 1) @ x / (n * x.sum()))
 
 
+def vergleich(a, b):
+    d = gini(b) - gini(a)
+    boot = [gini(rng.choice(b, len(b))) - gini(rng.choice(a, len(a))) for _ in range(N_PERM)]
+    pool, null = np.r_[a / np.median(a), b / np.median(b)], []
+    for _ in range(N_PERM):
+        q = rng.permutation(pool)
+        null.append(gini(q[len(a):]) - gini(q[:len(a)]))
+    return dict(gini_alt=gini(a), gini_jung=gini(b), n_alt=len(a), n_jung=len(b), differenz=d,
+                intervall=np.percentile(boot, [2.5, 97.5]), p=p_wert(null, d))
+
+
+def lorenz(x):
+    return [[0, 0]] + [[(i + 1) / len(x), s] for i, s in enumerate(np.cumsum(np.sort(x)) / x.sum())]
+
+
 def f1(g):
     gang = cKDTree(g[g.site_type.eq('passage_grave')][['e', 'n']])
     nah = pd.Series(gang.query(g[['e', 'n']])[0] <= 5000, index=g.index)
-    def vergleich(a, b):
-        d = gini(b) - gini(a)
-        boot = [gini(rng.choice(b, len(b))) - gini(rng.choice(a, len(a))) for _ in range(N_PERM)]
-        pool, null = np.r_[a / np.median(a), b / np.median(b)], []
-        for _ in range(N_PERM):
-            q = rng.permutation(pool)
-            null.append(gini(q[len(a):]) - gini(q[:len(a)]))
-        return dict(gini_alt=gini(a), gini_jung=gini(b), n_alt=len(a), n_jung=len(b), differenz=d,
-                    intervall=np.percentile(boot, [2.5, 97.5]), p=p_wert(null, d))
     alt, jung = (g[g.site_type.eq(t)] for t in ('passage_grave', 'stone_cist'))
     voll = lambda t: t[t.laenge_m.notna() & ~t.mindestmass]
     flaeche = lambda t: (t.laenge_m * t.breite_m).dropna().values
     a, b = voll(alt).laenge_m.values, voll(jung).laenge_m.values
-    lorenz = lambda x: [[0, 0]] + [[(i + 1) / len(x), s] for i, s in enumerate(np.cumsum(np.sort(x)) / x.sum())]
     return dict(**vergleich(a, b), laengen=dict(passage_grave=sorted(a), stone_cist=sorted(b)), lorenz=dict(passage_grave=lorenz(a), stone_cist=lorenz(b)),
                 median=dict(passage_grave=np.median(a), stone_cist=np.median(b)), gesamt=dict(passage_grave=len(alt), stone_cist=len(jung)),
                 varianten={'mit Mindestmaßen': vergleich(alt.laenge_m.dropna().values, jung.laenge_m.dropna().values),
@@ -165,7 +170,7 @@ def spanne3(x):
     return float((x * (i * (i - 1) - (n - 1 - i) * (n - 2 - i)) / 2).sum() / c)
 
 
-def f4(c14, kurve):
+def f4(c14, kurve, regionen=REGIONEN):
     P, jahre = kalibriere(c14, kurve)
     order = np.argsort(jahre)
     cdf = np.cumsum(P[:, order], 1)
@@ -179,7 +184,7 @@ def f4(c14, kurve):
         q = s[s.context_type.ne('enclosure')]
         wert, grab, reg = q.spanne.values, q.context_type.eq('grave').values, q.region.values
         diff = lambda m: np.mean([wert[m & (reg == r)].mean() - wert[~m & (reg == r)].mean() for r in gueltig])
-        gueltig = [r for r in REGIONEN if (grab & (reg == r)).sum() > 1 and (~grab & (reg == r)).sum() > 1]
+        gueltig = [r for r in regionen if (grab & (reg == r)).sum() > 1 and (~grab & (reg == r)).sum() > 1]
         null = []
         for _ in range(N_PERM):
             m = grab.copy()
@@ -226,7 +231,7 @@ def f5(f, g):
 
 
 # --- F6 ---------------------------------------------------------------------
-def f6(c14, kurve):
+def f6(c14, kurve, regionen=REGIONEN):
     def lauf(t, n_perm=N_SPD):
         t = t.sort_values(['region', 'site_id', 'age_bp'])
         neu = (t.site_id != t.site_id.shift()) | (t.age_bp.diff() > 100)
@@ -245,18 +250,18 @@ def f6(c14, kurve):
         np.add.at(S, platz, B)
         reg = erst.groupby(platz).region.first().values
         # Permutiert werden ganze Fundplätze; jede Kurve ist auf Fläche 1 in 4000–1700 normiert.
-        spd = lambda r: np.array([(k := S[r == a].sum(0)) / k.sum() / 20 * 1000 for a in REGIONEN])
+        spd = lambda r: np.array([(k := S[r == a].sum(0)) / k.sum() / 20 * 1000 for a in regionen])
         ist = spd(reg)
         null = np.array([spd(rng.permutation(reg)) for _ in range(n_perm)])
         lo, hi = np.percentile(null, [2.5, 97.5], axis=0)
         flaeche = lambda k: (np.clip(k - hi, 0, None) + np.clip(lo - k, 0, None)).sum(-1)
         fn = flaeche(null)
-        p = [(1 + (fn[:, i] >= flaeche(ist)[i]).sum()) / (n_perm + 1) for i in range(len(REGIONEN))]
-        return x, ist, lo, hi, dict(p_region=dict(zip(REGIONEN, p)), p_holm=dict(zip(REGIONEN, holm(p))), p=float(holm(p).min()),
+        p = [(1 + (fn[:, i] >= flaeche(ist)[i]).sum()) / (n_perm + 1) for i in range(len(regionen))]
+        return x, ist, lo, hi, dict(p_region=dict(zip(regionen, p)), p_holm=dict(zip(regionen, holm(p))), p=float(holm(p).min()),
                                    plaetze=dict(pd.Series(reg).value_counts()), bloecke=dict(erst.region.value_counts()), daten=dict(t.region.value_counts()))
     x, ist, lo, hi, haupt = lauf(c14)
     phasen = {}
-    for i, r in enumerate(REGIONEN):
+    for i, r in enumerate(regionen):
         for name, m in (('mehr', ist[i] > hi[i]), ('weniger', ist[i] < lo[i])):
             j = np.flatnonzero(m)
             for seg in np.split(j, np.flatnonzero(np.diff(j) > 1) + 1):
@@ -264,8 +269,42 @@ def f6(c14, kurve):
                     phasen.setdefault(r, []).append([name, int(min(x[seg])), int(max(x[seg]))])
     ohne = c14[~c14.material.str.contains('shell|residue|food|peat|soil|fish|seal', case=False, na=False)]
     gen = c14[c14.sigma_bp <= 60]
-    return dict(**haupt, jahre=x, spd=dict(zip(REGIONEN, ist)), lo=dict(zip(REGIONEN, lo)), hi=dict(zip(REGIONEN, hi)), abweichungen=phasen,
+    return dict(**haupt, jahre=x, spd=dict(zip(regionen, ist)), lo=dict(zip(regionen, lo)), hi=dict(zip(regionen, hi)), abweichungen=phasen,
                 varianten={'ohne Muscheln, Speisereste und Torf': lauf(ohne, 999)[4], 'nur Genauigkeit bis ± 60': lauf(gen, 999)[4]})
+
+
+# --- F7, F8: Großsteingräber in Mecklenburg-Vorpommern -------------------------
+def f7(m):
+    gross, gemessen = m.typ.eq('Großdolmen'), m.angabe.eq('gemessen')
+    def paar(maske, wert=m.laenge_m):
+        return [wert[maske & m.region.eq(r)].dropna().values for r in ('Festland', 'Rügen')]
+    a, b = paar(gross & gemessen)
+    return dict(**vergleich(a, b), laengen=dict(festland=sorted(a), ruegen=sorted(b)), lorenz=dict(festland=lorenz(a), ruegen=lorenz(b)),
+                median=dict(festland=np.median(a), ruegen=np.median(b)), laengste=dict(festland=a.max(), ruegen=b.max()), gelistet=dict(festland=829, ruegen=298),
+                varianten={'mit geschätzten und historischen Maßen': vergleich(*paar(gross)), 'alle Grabtypen': vergleich(*paar(gemessen)),
+                           'Kammerfläche': vergleich(*paar(gross & gemessen, m.laenge_m * m.breite_m))})
+
+
+def f8(m):
+    def lauf(t, schicht=True):
+        spaet, L = t.spaetere_funde.eq('ja').values, t.laenge_m.values
+        gruppen = [np.flatnonzero(t.typ.eq(k)) for k in t.typ.unique()] if schicht else [np.arange(len(t))]
+        diff = lambda s: L[s].mean() - L[~s].mean()
+        null = []
+        for _ in range(N_PERM):
+            s = spaet.copy()
+            for i in gruppen:
+                s[i] = s[rng.permutation(i)]
+            null.append(diff(s))
+        d = diff(spaet)
+        return null, dict(differenz=d, n_ja=int(spaet.sum()), n_nein=int((~spaet).sum()), mittel_ja=L[spaet].mean(), mittel_nein=L[~spaet].mean(), **null_info(null), p=p_wert(null, d))
+    t = m[m.spaetere_funde.notna() & m.angabe.eq('gemessen')]
+    null, haupt = lauf(t)
+    r = t[t.region.eq('Rügen')]
+    return dict(**haupt, histogramm=hist(null, haupt['differenz']), ruegen=dict(n=len(r), spaet=int(r.spaetere_funde.eq('ja').sum())),
+                graeber=[[x.grab, x.typ, x.laenge_m, x.spaetere_funde == 'ja', x.region == 'Rügen'] for x in t.sort_values('laenge_m').itertuples()],
+                varianten={'ohne fundleere Gräber': lauf(t[t.spaetere_funde.ne('fundleer')])[1], 'nur Großdolmen': lauf(t[t.typ.eq('Großdolmen')])[1],
+                           'ohne Trennung nach Grabtyp': lauf(t, False)[1]})
 
 
 if __name__ == '__main__':
@@ -273,9 +312,14 @@ if __name__ == '__main__':
     g['mindestmass'] = g.mindestmass.astype(bool)
     kurve = lies_kurve()
     e = dict(F1=f1(g), F2=f2(g), F3=f3(g, v, c14, kurve), F4=f4(c14, kurve), F5=f5(f, g), F6=f6(c14, kurve))
-    for k, p in zip(e, holm([e[k]['p'] for k in e])):
-        e[k]['p_gemeinsam'] = p
+    # Erweiterung um weitere Regionen, nach F1 bis F6 gerechnet, damit deren Zufallszahlen gleich bleiben.
+    m, sho = lies('graeber-mecklenburg-vorpommern.csv'), lies('c14-schleswig-holstein.csv')
+    sechs = f6(pd.concat([c14, sho]), kurve, REGIONEN + ['SHO'])
+    e |= dict(F7=f7(m), F8=f8(m), F9=f4(sho, kurve, ['SHO']), F10={**sechs, 'p': sechs['p_holm']['SHO'], 'varianten': {k: {**v, 'p': v['p_holm']['SHO']} for k, v in sechs['varianten'].items()}})
+    for gruppe in (list(e)[:6], list(e)[6:]):
+        for k, p in zip(gruppe, holm([e[k]['p'] for k in gruppe])):
+            e[k]['p_gemeinsam'] = p
     json.dump(rund(dict(stand='2026-12-23', startwert=SEED, **e), 4), open(HIER / 'ergebnisse/ergebnisse.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    weg = {'laengen', 'lorenz', 'punkte', 'histogramm', 'x', 'kurven', 'plaetze', 'jahre', 'spd', 'lo', 'hi'}
+    weg = {'laengen', 'lorenz', 'punkte', 'histogramm', 'x', 'kurven', 'plaetze', 'jahre', 'spd', 'lo', 'hi', 'graeber'}
     for k in e:
         print(k, json.dumps(rund({a: b for a, b in e[k].items() if a not in weg}), ensure_ascii=False, indent=1))
