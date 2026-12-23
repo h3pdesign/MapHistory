@@ -94,9 +94,30 @@ The [WGS 84 dataset](public/forster.geojson) includes 94 Forster entries and 51 
 
 Sources include Andrea Wulf, *Der Reisende* (2026), chapters 1–22, the [Captain Cook Society chronology](https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage) and the [National Library of Australia journal catalogue](https://help.nla.gov.au/sites/default/files/blogs/m_722_captain_james_cook.pdf). The Spithead arrival is dated 30 July 1775. The Rhine journey begins on 25 March 1790 and reaches Paris on 1 July. Modern coastlines use [Natural Earth 1:50m land](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/), rendered with D3 Geo.
 
+## Napoleonic Battles
+
+[Open the nine battles](https://h3pdesign.github.io/MapHistory/#battles) or choose **Napoleon** in the top bar or **Napoleonic Battles** in the region picker. The overview leads to Marengo (1800), Austerlitz (1805), Jena (1806), Eylau (1807), Wagram (1809), Salamanca (1812), Borodino (1812), Leipzig (1813) and Waterloo (1815). The list in the top bar switches between them. Each battle has its own link, such as [#austerlitz](https://h3pdesign.github.io/MapHistory/#austerlitz), and opens in 3D with [#austerlitz-3d](https://h3pdesign.github.io/MapHistory/#austerlitz-3d). The Apple TV app has Waterloo only.
+
+The eight plans added to Waterloo come from A. K. Johnston, *Atlas to Alison’s History of Europe* (Edinburgh 1852), in the [David Rumsey Map Collection](https://www.davidrumsey.com/). The maps are in the public domain. The scans are © Cartography Associates, so check the collection’s terms before reusing the files in `public/battles`. Each plate was straightened on its printed border and fitted to WGS 84 with villages and bridges:
+
+| Battle | Landmarks | Average error (RMS) |
+| --- | --- | --- |
+| Marengo | 7 | 243 m |
+| Austerlitz | 19 | 230 m |
+| Jena | 23 | 303 m |
+| Eylau | 8 | 292 m |
+| Wagram | 22 | 354 m |
+| Salamanca | 11 | 190 m |
+| Borodino | 12 | 315 m |
+| Leipzig | 20 | 207 m |
+
+The `.dem` files hold modern [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/) heights on the grid of the plan, as little-endian 16-bit decimetres from the top left. Formation paths are schematic. They follow the accounts linked under **Sources and interpretation** and the printed positions, and are not measured. A dash marks a strength or loss that the sources do not give. Times are approximate.
+
+To add a battle, create `src/battles/<id>.js` in the compact form of the existing files, list it in `src/battles/index.js` and `src/main.js`, and add `<id>.webp` (3,600 px wide), `<id>-thumb.webp` and `<id>.dem` to `public/battles`. `npm test` checks the data.
+
 ## Waterloo
 
-[Open the battle of Waterloo](https://h3pdesign.github.io/MapHistory/#waterloo) or choose Waterloo from the region picker. Select any of 18 phases, scrub the timeline or play the day at adjustable speed. Hover or tap a formation for command, activity and figures. Click to follow it and click the background to release it. Use the hand button to pan with the left mouse button in either view. The music button plays [The British Grenadiers](https://commons.wikimedia.org/wiki/File:British_Grenadiers.ogg), a 2007 US Army Strings performance (public domain in the US, transcoded to MP3). Music is off by default and stops on leaving Waterloo.
+[Open the battle of Waterloo](https://h3pdesign.github.io/MapHistory/#waterloo) or choose Waterloo in **Napoleonic Battles**. Select any of 18 phases, scrub the timeline or play the day at adjustable speed. Hover or tap a formation for command, activity and figures. Click to follow it and click the background to release it. Use the hand button to pan with the left mouse button in either view. The music button plays [The British Grenadiers](https://commons.wikimedia.org/wiki/File:British_Grenadiers.ogg), a 2007 US Army Strings performance (public domain in the US, transcoded to MP3). Music is off by default and stops on leaving Waterloo.
 
 **Markers** switches between activity, command, campaign strength and final casualties. Figures come from the [campaign order of battle](https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle) and [Prussian losses at Waterloo](https://recursos.march.es/culturales/documentos/conferencias/4_54644.pdf?v=459375812#page=99). A dash indicates missing data. Some symbols share a parent formation. Avoid adding counts or treating them as running totals. Command names refer to initial assignments or the operation shown. The [battlefield chronology](https://erenow.org/ww/waterloo-battlefield-guide/15.php) informs the approximate times. Morning and pursuit arrows show directions only. The original map switch hides the animation and labels.
 

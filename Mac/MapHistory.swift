@@ -35,7 +35,7 @@ struct MapWindow: View {
                     Button("Discovering the World", systemImage: "globe.europe.africa") { session.send("forster") }
                 }
                 ToolbarItem {
-                    Button("Waterloo", systemImage: "flag") { session.send("waterloo") }
+                    Button(session.language == "de" ? "Napoleonische Schlachten" : "Napoleonic Battles", systemImage: "flag") { session.send("waterloo") }
                 }
                 ToolbarItem {
                     Button(session.language == "de" ? "Forschungsansicht" : "Research view", systemImage: "chart.dots.scatter") { session.send("researchView") }
@@ -113,7 +113,7 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
         let mime = ["html":"text/html","css":"text/css","js":"text/javascript","woff2":"font/woff2",
                     "json":"application/json","geojson":"application/geo+json","jpg":"image/jpeg","png":"image/png","webp":"image/webp","svg":"image/svg+xml",
-                    "sqlite":"application/vnd.sqlite3","mp3":"audio/mpeg","tif":"image/tiff","gpkg":"application/geopackage+sqlite3"]
+                    "sqlite":"application/vnd.sqlite3","mp3":"audio/mpeg","tif":"image/tiff","dem":"application/octet-stream","gpkg":"application/geopackage+sqlite3"]
         guard let url = task.request.url, url.host == "app",
               let type = mime[url.pathExtension],
               let root = Bundle.main.resourceURL?.appendingPathComponent("dist"),
