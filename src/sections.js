@@ -1,9 +1,10 @@
-import {createElement,History,Compass,Swords,Mountain,Microscope} from 'lucide'
+import {createElement,House,History,Compass,Swords,Mountain,Microscope} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import './sections.css'
 
 const t=(en,de)=>language==='de'?de:en
 const tabs=[
+  ['start',House,['Start','Start'],['Start page','Startseite']],
   ['history',History,['History','Geschichte'],['History of the World','Weltgeschichte']],
   ['expeditions',Compass,['Expeditions','Expeditionen'],['Discovering the World','Discovering the World']],
   ['battles',Swords,['Battles','Schlachten'],['Napoleonic Battles','Napoleonische Schlachten']],
@@ -48,14 +49,17 @@ export function sectionTabs(go){
   return nav
 }
 export function studyTabs(go){
-  const nav=document.createElement('div')
+  const box=document.createElement('div'),title=document.createElement('p'),nav=document.createElement('div')
+  box.className='studyHead'
   nav.className='studies'
+  box.append(title,nav)
   nav.setAttribute('role','group')
   const rows=studies.map(([id,name])=>[nav.appendChild(tab(id,false,go)),name])
   onLanguage(()=>{
     nav.setAttribute('aria-label',t('Research','Forschung'))
+    title.textContent=t('PhD project · Social Spaces and Structures','Promotionsprojekt · Soziale Räume und Strukturen')
     for(const [button,name] of rows)button.textContent=t(...name)
   })
   markSection(current)
-  return nav
+  return box
 }

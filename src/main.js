@@ -98,7 +98,7 @@ const query=link=>new URLSearchParams(link.split('?')[1])
 const native=window.webkit?.messageHandlers?.mapHistory
 const openers={
   async start(){
-    start??=adopt((await import('./start.js')).createStart(),'header')
+    start??=adopt((await import('./start.js')).createStart(go),'header')
     start.showModal()
   },
   maps(link){ startMaps(query(link).get('region')) },
@@ -114,8 +114,11 @@ const openers={
   },
   async history(link){
     await openAtlas(true)
-    const area=query(link).get('area'),chart=query(link).get('chart')
-    if(area)pick('historyArea',area)
+    const area=query(link).get('area'),chart=query(link).get('chart'),words=query(link).get('q')
+    if(area){
+      $('historySearch').value=words||''
+      pick('historyArea',area)
+    }
     if(chart){
       $('oldSheet').checked=true
       pick('chartChoice',chart)
@@ -128,7 +131,9 @@ const openers={
       pick('modeFilter',query(link).get('list'))
     }
   },
-  async research(){
+  async research(link){
+    // The research view reads its region from the address, which the Mac app otherwise leaves alone.
+    if(native)history.replaceState(null,'',link)
     research??=adopt((await import('./research.js')).createResearch(),'header')
     await research.start()
   },
@@ -162,8 +167,7 @@ function adopt(el,bar){
   el.classList.add('view')
   el.addEventListener('close',()=>{
     if(opening||section==='maps'||views().some(v=>v.open))return
-    if(native)enter('maps')
-    else go('start')
+    go('start')
   })
   el.addEventListener('modechange',()=>{
     const id=el.classList.contains('historical')?'history':'expeditions'
@@ -228,8 +232,8 @@ function startMaps(id){
     run(()=>preset(region||regions[0]))
   }else if(region&&region.id!==d?.id)run(()=>changeRegion(()=>preset(region)))
 }
-// The website opens on the start page. The Mac app keeps the regional maps behind its toolbar.
-const first=native&&!location.hash?'maps':sectionOf(location.hash)||'start'
+// The Mac app loads the regional maps behind the start page, because its toolbar names the region.
+const first=sectionOf(location.hash)||'start'
 go(first,location.hash||links[first])
 let view
 try { view=viewer(editPin,cluster=>sites.browse(cluster)) }
@@ -239,14 +243,16 @@ const {settings}=view
 if(native){
   document.body.classList.add('native')
   window.mapAction=id=>{
-    const target={historyWorld:'history',forster:'expeditions',waterloo:'battles',researchView:'research',questionsView:'questions'}[id]
+    const target={start:'start',historyWorld:'history',forster:'expeditions',waterloo:'battles',researchView:'research',questionsView:'questions'}[id]
     document.querySelector('.scanDialog[open]')?.close()
-    const again=target&&dialogs[target][0]!=='atlas'&&views().some(v=>v.open&&dialogs[target].includes(v.id))
+    const again=target&&target!=='start'&&dialogs[target][0]!=='atlas'&&views().some(v=>v.open&&dialogs[target].includes(v.id))
+    const covered=views().some(v=>v.open)
+    if(!target||again)enter('maps')
     if(!['history','expeditions'].includes(target)||!atlas?.visible)for(const v of views())if(v.open)v.close()
     if(dialog.open)dialog.close()
-    if(again)return
+    if(again)return go('start')
     if(target)go(target)
-    else if(id==='layers')panel(document.querySelector('main').classList.contains('collapsed'))
+    else if(id==='layers')panel(covered||document.querySelector('main').classList.contains('collapsed'))
     else $(id)?.click()
   }
 }

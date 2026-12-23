@@ -8,6 +8,7 @@ import {makeTerrain} from './terrain.js'
 import {trackpad} from './trackpad.js'
 import {download,demCredit} from './export.js'
 import {groups,bases,coarse,parseCSV,toCSV,fromRegister,fromCatalogue,fromAtlas,readAtlas,selectSites,temporalSum,weightClass,classes,niceStep} from './researchData.js'
+import {studyRegions} from './regions.js'
 import './research.css'
 
 const tr=s=>language==='de'&&Object.hasOwn(de,s)?de[s]:t(s)
@@ -20,7 +21,6 @@ const span=([a,b])=>a<0&&b<0?`${-a}–${-b} ${t('BCE')}`:year(a)+' – '+year(b)
 const naming=f=>f.name.split(' · ').map(tr).join(' · ')
 
 // Study regions of the ArchaeoScape catalogue.
-const studyRegions={ALT:'Altmark',SJA:'Zealand',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Western German corridor'}
 const registers=[{id:'aarhus',name:'Aarhus'},{id:'bryrup',name:'Bryrup'}]
 // Colour repeats the symbol shape. Validated for colour vision deficiency.
 const colours={Burial:'#eb6834',Settlement:'#2a78d6',Ritual:'#1baf7a','Stray finds':'#5f6368','Other or unspecified':'#80868b'}

@@ -20,6 +20,10 @@ struct MapWindow: View {
             .navigationTitle("MapHistory")
             .toolbar {
                 ToolbarItem(placement: .navigation) {
+                    Button(session.language == "de" ? "Startseite" : "Start page", systemImage: "house") { session.send("start") }
+                        .keyboardShortcut("h", modifiers: [.command, .shift])
+                }
+                ToolbarItem(placement: .navigation) {
                     Button(session.language == "de" ? "Ebenen" : "Layers", systemImage: "sidebar.left") { session.send("layers") }
                         .keyboardShortcut("l", modifiers: [.command, .option])
                 }
