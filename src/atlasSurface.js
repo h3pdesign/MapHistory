@@ -130,9 +130,11 @@ export async function createSurface(host){
         vec3 base=earthDetail(uv,texture2D(relief,uv).rgb);
         float ocean=smoothstep(.03,.16,base.b-base.r);
         float depth=clamp((base.g-.43)*3.1,0.,1.);
+        // Regional sheets leave most of the relief uncovered.
+        float cover=bounds.z>0.?0.:blend;
         // The relief's land is close to white. Deepen it where no chart covers it.
-        vec3 land=mix(pow(base,vec3(1.65))*vec3(.88,.87,.84),base,blend);
-        vec3 shallow=mix(vec3(.22,.55,.57),vec3(.26,.64,.65),blend);
+        vec3 land=mix(pow(base,vec3(1.65))*vec3(.88,.87,.84),base,cover);
+        vec3 shallow=mix(vec3(.22,.55,.57),vec3(.26,.64,.65),cover);
         base=mix(land,mix(vec3(.045,.20,.25),shallow,depth),ocean);
         // Roberts runs from 30° W eastward to 330° E, between 72° S and 72° N.
         vec2 sheet=vec2(uv.x-meridian/360.,(uv.y-.1)/.8);
