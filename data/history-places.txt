@@ -817,3 +817,395 @@ Hattin 35.44 32.8 Hattin
 BirguMalta 14.52 35.89 Birgu · Malta
 Valletta 14.5136 35.8989 Valletta
 Troy 26.239 39.957 Troy · Hisarlık~Troja · Hisarlık
+Caudium 14.60 41.13 Caudine Forks~Kaudinische Pässe
+Gela 14.25 37.066 Gela
+Paraitakene 52.0 32.6 Paraitakene
+Forentum 15.89 41.03 Forentum
+Potidaea 23.33 40.19 Potidaea · Cassandreia~Potidaia · Kassandreia
+Gabiene 52.3 32.2 Gabiene
+Sora 13.61 41.72 Sora
+Luceria 15.335 41.507 Luceria · Lucera
+Sicyon 22.711 37.984 Sicyon~Sikyon
+Tarracina 13.25 41.29 Tarracina · Terracina
+HimeraRiver 13.95 37.13 Southern Himera river~Südlicher Himeras
+Utica 10.062 37.057 Utica
+Megara 23.344 37.996 Megara
+Allifae 14.337 41.327 Allifae · Alife
+Bovianum 14.47 41.485 Bovianum · Bojano
+Leontini 14.997 37.283 Leontini · Lentini~Leontinoi · Lentini
+Sentinum 12.85 43.41 Sentinum
+Clusium 11.949 43.017 Clusium · Chiusi
+Croton 17.205 39.026 Croton~Kroton
+Minturnae 13.768 41.242 Minturnae
+Sinuessa 13.84 41.153 Sinuessa
+Reate 12.857 42.404 Reate · Rieti
+Ephesus 27.341 37.941 Ephesus~Ephesos
+AmastrisCity 32.386 41.749 Amastris · Amasra
+Beroea 22.202 40.524 Beroea · Veria~Beroia · Veria
+Elateia 22.77 38.63 Elateia
+Rhegium 15.644 38.107 Rhegium · Reggio~Rhegion · Reggio
+Byzantium 28.984 41.012 Byzantium~Byzantion
+Borsippa 44.342 32.392 Borsippa
+Ariminum 12.568 44.061 Ariminum · Rimini
+Asculum2 13.575 42.854 Picenum · Ascoli
+Picentia 14.90 40.64 Picentia
+Orvieto 12.108 42.718 Volsinii · Orvieto
+ForumBoarium 12.481 41.889 Rome · Forum Boarium~Rom · Forum Boarium
+Firmum 13.718 43.160 Firmum · Fermo
+ThermaeHimerae 13.695 37.985 Thermae · Termini Imerese~Thermai · Termini Imerese
+Aleria 9.512 42.103 Aleria
+Camarina 14.446 36.872 Camarina~Kamarina
+PalermoP 13.355 38.114 Panormus · Palermo~Panormos · Palermo
+Tyndaris 15.04 38.144 Tyndaris
+Cleonae 22.755 37.82 Cleonae~Kleonai
+Carales 9.114 39.218 Carales · Cagliari
+Lycaeus 21.99 37.45 Mount Lycaeus~Lykaion
+Ladoceia 22.135 37.385 Ladoceia~Ladokeia
+Clastidium2 9.6 45.25 Insubrian territory~Gebiet der Insubrer
+Tegea 22.42 37.455 Tegea
+Megalopolis 22.127 37.411 Megalopolis
+OrchomenusArcadia 22.315 37.725 Orchomenus · Arcadia~Orchomenos · Arkadien
+Helmantica -5.665 40.958 Helmantica · Salamanca
+Caphyae 22.26 37.77 Caphyae~Kaphyai
+Apolloniatis 44.9 33.7 Apolloniatis
+Psophis 21.90 37.87 Psophis
+Thermos 21.668 38.56 Thermos
+RhoneCrossing 4.75 43.95 Lower Rhône~Untere Rhone
+AlpsPass 6.95 45.0 Western Alps~Westalpen
+Casilinum 14.213 41.111 Casilinum · Capua
+Petelia 17.05 39.11 Petelia · Strongoli
+Cumae 14.054 40.848 Cumae
+Herdonea 15.63 41.31 Herdonea · Ordona
+Canusium 16.066 41.223 Canusium · Canosa
+Hecatompylos 54.04 35.96 Hecatompylos~Hekatompylos
+Phoenice 20.057 39.913 Phoenice · Finiq~Phoinike · Finiq
+Locri 16.237 38.209 Epizephyrian Locri~Lokroi Epizephyrioi
+GenoaG 8.93 44.408 Genua · Genoa~Genua
+Messene 21.920 37.175 Messene
+Abydus 26.405 40.195 Abydus · Dardanelles~Abydos · Dardanellen
+Placentia 9.70 45.052 Placentia · Piacenza
+Cremona 10.024 45.133 Cremona
+Puteoli 14.120 40.826 Puteoli · Pozzuoli
+Salernum 14.76 40.68 Salernum · Salerno
+Sipontum 15.89 41.61 Sipontum
+Emporiae 3.12 42.134 Emporiae · Empúries
+Ambracia 20.985 39.16 Ambracia · Arta~Ambrakia · Arta
+Pessinus 31.58 39.33 Western Galatia~Westliches Galatien
+BolognaR 11.343 44.494 Bononia · Bologna
+Mutina 10.926 44.647 Mutina · Modena
+Parma 10.328 44.801 Parma
+Liternum 14.03 40.92 Liternum
+TiberIsland 12.4795 41.8893 Rome · Pons Aemilius~Rom · Pons Aemilius
+Tarsus 34.892 36.916 Tarsus~Tarsos
+Daphne 36.12 36.125 Daphne · Antioch~Daphne · Antiochia
+Panopolis 31.746 26.565 Panopolis · Akhmim~Panopolis · Achmim
+Delminium 17.23 43.71 Delminium
+Tribola -5.45 36.65 Southern Hispania~Südliches Hispanien
+Azotus 34.66 31.755 Azotus · Ashdod~Azotos · Aschdod
+Ecbatana 48.516 34.798 Ecbatana~Ekbatana
+LusitaniaR -7.4 39.3 Lusitania~Lusitanien
+Hyrcania 54.4 36.85 Hyrcania~Hyrkanien
+Shechem 35.273 32.20 Mount Gerizim~Garizim
+Aventine 12.481 41.883 Rome · Aventine~Rom · Aventin
+IsereRiver 4.88 45.0 Isère and Rhône~Isère und Rhone
+Vindalium 4.87 43.99 Vindalium · Sorgue
+Falerii 13.95 41.15 Falernian fields · Campania~Falernergebiet · Kampanien
+Muthul 8.65 36.2 Muthul · Mellègue
+Capsa 8.784 34.425 Capsa · Gafsa
+AgenNitiobroges 0.62 44.20 Agen
+Samaria 35.19 32.276 Samaria · Sebaste
+Chersonesus 33.493 44.611 Chersonesus · Crimea~Chersonesos · Krim
+PtolemaisAkko 35.07 32.923 Ptolemais · Acre~Ptolemais · Akko
+Stabiae 14.499 40.703 Stabiae
+Herculaneum 14.348 40.806 Herculaneum
+Fucinus 13.55 42.0 Lake Fucinus~Fuciner See
+Ostia 12.292 41.756 Ostia
+Capitoline 12.482 41.893 Rome · Capitoline~Rom · Kapitol
+Tifata 14.27 41.12 Mount Tifata~Berg Tifata
+Comana 36.33 38.33 Comana · Cappadocia~Komana · Kappadokien
+Pharmacusa 27.09 37.29 Pharmacusa · Farmakonisi~Pharmakussa · Farmakonisi
+Calagurris -1.965 42.30 Calagurris · Calahorra
+Chalcedon 29.03 40.985 Chalcedon · Kadıköy~Chalkedon · Kadıköy
+NicopolisPontus 38.08 40.11 Nicopolis · Pontus~Nikopolis · Pontos
+Artaxata 44.575 39.885 Artaxata
+Gortyn 24.947 35.063 Gortyn
+Giresun 38.387 40.917 Cerasus · Giresun~Kerasus · Giresun
+DamascusR 36.305 33.511 Damascus~Damaskus
+Panticapaeum 36.468 45.351 Panticapaeum · Kerch~Pantikapaion · Kertsch
+Amisus 36.33 41.32 Amisus · Samsun~Amisos · Samsun
+Bovillae 12.63 41.76 Bovillae · Via Appia
+Avaricum 2.396 47.083 Avaricum · Bourges
+Lutetia 2.345 48.848 Lutetia · Paris
+Corfinium 13.84 42.12 Corfinium
+Bagradas 9.95 36.95 Bagradas valley~Tal des Bagradas
+Ruspina 10.826 35.77 Ruspina · Monastir
+CaesarForum 12.485 41.894 Rome · Forum of Caesar~Rom · Caesarforum
+Carteia -5.409 36.186 Carteia
+ForumGallorum 11.04 44.62 Forum Gallorum
+Lugdunum 4.820 45.760 Lugdunum · Lyon
+Pollentia 7.90 44.685 Pollentia · Pollenzo
+Bononia2 11.25 44.53 River island near Bononia~Flussinsel bei Bononia
+Perusia 12.389 43.112 Perusia · Perugia
+Persepolis 52.891 29.935 Persepolis
+Drabescus 24.0 41.1 Drabescus~Drabeskos
+Ithome 21.925 37.186 Mount Ithome~Ithome
+Prosopitis 30.9 30.5 Prosopitis · Nile Delta~Prosopitis · Nildelta
+Halieis 23.15 37.31 Halieis
+Tanagra 23.58 38.32 Tanagra
+Oenophyta 23.63 38.30 Oenophyta~Oinophyta
+Gytheum 22.565 36.765 Gytheum~Gytheion
+Palice 14.82 37.31 Palice~Palike
+Trinacie 14.75 37.2 Trinacie · Sicily~Trinakie · Sizilien
+Cythera 23.0 36.24 Cythera~Kythera
+Scione 23.54 39.945 Scione~Skione
+Torone 23.90 39.98 Torone
+Hysiae 22.59 37.52 Hysiae~Hysiai
+Segesta 12.835 37.941 Segesta
+Notium 27.197 37.993 Notium~Notion
+Methymna 26.17 39.367 Methymna
+Motya 12.468 37.868 Motya~Motye
+Aspendus 31.172 36.939 Aspendus~Aspendos
+Caulonia 16.58 38.45 Caulonia~Kaulonia
+Hipponium 16.10 38.675 Hipponium · Vibo Valentia~Hipponion · Vibo Valentia
+Olynthus 23.354 40.296 Olynthus~Olynth
+Naxos 25.38 37.11 Naxos
+Alyzia 20.93 38.68 Alyzia · Leucas~Alyzia · Leukas
+Tegyra 22.95 38.52 Tegyra
+Mendes 31.516 30.958 Mendes
+Pherae 22.735 39.385 Pherae~Pherai
+Oropus 23.80 38.32 Oropus~Oropos
+Lyncestis 21.41 40.80 Lyncestis~Lynkestis
+Tauromenium 15.292 37.852 Tauromenium · Taormina~Tauromenion · Taormina
+Consentia 16.254 39.29 Consentia · Cosenza
+Sidon 35.371 33.563 Sidon
+Atarneus 26.92 39.09 Atarneus
+Manduria 17.634 40.40 Manduria
+Adranum 14.833 37.665 Adranum · Adrano~Adranon · Adrano
+Eretria 23.79 38.398 Eretria
+Perinthus 27.955 40.97 Perinthus · Marmara Ereğlisi~Perinthos · Marmara Ereğlisi
+Crimisus 12.98 37.85 Crimisus~Krimisos
+NaxosSicily 15.273 37.823 Naxos · Sicily~Naxos · Sizilien
+MegaraHyblaea 15.182 37.204 Megara Hyblaea~Megara Hyblaia
+Acrae 14.895 37.058 Acrae · Palazzolo Acreide~Akrai · Palazzolo Acreide
+Casmenae 14.83 37.05 Casmenae~Kasmenai
+LakeRegillus 12.75 41.83 Lake Regillus~Regillus-See
+Algidus 12.79 41.78 Mount Algidus~Berg Algidus
+Fidenae 12.507 41.985 Fidenae
+Albano 12.70 41.74 Alban Hills~Albaner Berge
+Satricum 12.755 41.516 Satricum
+Suessula 14.40 40.99 Suessula
+Trifanum 13.80 41.22 Trifanum
+Antium 12.628 41.448 Antium · Anzio
+Pedum 12.83 41.87 Pedum · Gallicano
+Cantabria -4.0 43.1 Cantabria~Kantabrien
+AquaVirgo 12.482 41.900 Rome · Aqua Virgo~Rom · Aqua Virgo
+Tarentum2 12.466 41.901 Rome · Tarentum altar~Rom · Tarentum-Altar
+Trent2 11.12 46.07 Central Alps~Zentralalpen
+MarcellusTheatre 12.480 41.892 Rome · Theatre of Marcellus~Rom · Marcellustheater
+Campania 14.35 40.95 Campania~Kampanien
+Elbe 11.65 52.12 Elbe
+AugustusForum 12.487 41.894 Rome · Forum of Augustus~Rom · Augustusforum
+Pandateria 13.43 40.795 Pandateria · Ventotene
+Artagira 43.5 40.1 Artagira · Armenia~Artagira · Armenien
+Salona 16.483 43.539 Salona
+Emona 14.50 46.05 Emona · Ljubljana
+Idistaviso 9.0 52.25 Weser · Idistaviso
+Caesarea 35.49 38.72 Caesarea · Kayseri
+Portus 12.255 41.78 Portus
+Tingi -5.81 35.785 Tingi · Tangier~Tingi · Tanger
+Camulodunum 0.90 51.89 Camulodunum · Colchester
+Medway 0.45 51.38 Medway
+Patara 29.317 36.263 Patara
+Baiae 14.07 40.818 Baiae
+Londinium -0.090 51.512 Londinium · London
+Mona -4.35 53.25 Mona · Anglesey
+Rhandeia 39.6 38.75 Rhandeia
+CorinthCanal 22.985 37.935 Isthmus of Corinth~Isthmus von Korinth
+Cenchreae 22.99 37.885 Cenchreae~Kenchreai
+Tapae 22.72 45.52 Tapae
+DrobetaBridge 22.667 44.624 Drobeta · Danube bridge~Drobeta · Donaubrücke
+Porolissum 23.5 46.2 Dacia~Dakien
+Petra 35.444 30.329 Petra
+TrajanForum 12.4843 41.8958 Rome · Trajan’s Column~Rom · Trajanssäule
+Ctesiphon 44.581 33.094 Ctesiphon~Ktesiphon
+Hatra 42.718 35.588 Hatra
+SelinusCilicia 32.29 36.265 Selinus · Cilicia~Selinus · Kilikien
+Eleusis 23.539 38.041 Eleusis
+Antinoopolis 30.875 27.81 Antinoopolis
+Olympieion 23.733 37.969 Athens · Olympieion~Athen · Olympieion
+Betar 35.136 31.73 Betar
+Bucolia 30.6 31.3 Northern Nile Delta~Nördliches Nildelta
+Quadi 18.4 48.2 Land of the Quadi~Land der Quaden
+Aquincum 19.048 47.564 Aquincum · Danube~Aquincum · Donau
+Palatine 12.486 41.889 Rome · Palatine~Rom · Palatin
+Aalen 10.083 48.835 Aalen · Raetian frontier~Aalen · Rätischer Limes
+Edessa 38.79 37.159 Edessa · Şanlıurfa
+Agedincum 3.283 48.198 Agedincum · Sens
+Tongeren 5.30 51.2 Toxandria~Toxandrien
+Tisza 20.3 45.3 Tisza and Danube~Theiß und Donau
+Pirisabora 43.70 33.38 Pirisabora
+Maiozamalcha 44.45 33.05 Maiozamalcha
+ComanaPontica 36.64 40.36 Comana Pontica~Komana in Pontos
+Bononia3 1.61 50.725 Bononia · Boulogne-sur-Mer
+Barcino 2.177 41.384 Barcino · Barcelona
+Tolosa 1.444 43.60 Tolosa · Toulouse
+Asturica -5.90 42.40 Órbigo · Astorga
+Tortona 8.86 44.90 Dertona · Tortona
+CapeBon 11.05 37.08 Cape Bon~Kap Bon
+Soissons 3.324 49.381 Soissons
+Isonzo 13.58 45.90 Isonzo
+Adda 9.49 45.45 Adda
+Sirmium 19.612 44.966 Sirmium
+Palmyra 38.268 34.551 Palmyra
+Naissus 21.896 43.316 Naissus · Niš
+Margus 21.10 44.73 Margus · Morava
+Nisibis 41.215 37.07 Nisibis · Nusaybin
+Eboracum -1.081 53.962 Eboracum · York
+CarnuntumR 16.866 48.113 Carnuntum
+Deutz 6.969 50.938 Cologne · Deutz~Köln · Deutz
+SerdicaR 23.321 42.698 Serdica · Sofia
+Tzirallum 27.80 41.15 Campus Serenus · Tzurulum
+ArchConstantine 12.4906 41.8898 Rome · Arch of Constantine~Rom · Konstantinsbogen
+Chrysopolis 29.015 41.025 Chrysopolis · Üsküdar
+Pula 13.848 44.87 Pola · Pula
+BaalbekR 36.204 34.006 Heliopolis · Baalbek
+BuNjem 15.413 30.577 Gholaia · Bu Njem
+ForumSeverus 12.4847 41.8929 Rome · Arch of Severus~Rom · Severusbogen
+Italica -6.046 37.444 Italica
+VenusRoma 12.4898 41.8908 Rome · Temple of Venus and Roma~Rom · Tempel der Venus und Roma
+Lambaesis 6.255 35.489 Lambaesis
+Amida 40.237 37.914 Amida · Diyarbakır
+Samarra 43.88 34.2 Samarra
+ArcaCaesarea 36.047 34.53 Arca Caesarea
+CaesareaMaritima 34.892 32.50 Caesarea Maritima
+Misenum 14.085 40.785 Misenum
+Marib 45.335 15.40 Marib
+IolCaesarea 2.189 36.608 Caesarea · Cherchell
+Magdalensberg 14.43 46.725 Magdalensberg · Noricum
+LaTurbie 7.402 43.745 La Turbie
+JerichoR 35.43 31.852 Jericho
+Frisia 5.6 53.0 Frisia~Friesland
+AnazarbusR 35.90 37.26 Anazarbus~Anazarbos
+PortaMaggiore 12.515 41.891 Rome · Porta Maggiore~Rom · Porta Maggiore
+OstiaTheatre 12.2915 41.7565 Ostia · Theatre~Ostia · Theater
+DuraEuropos 40.73 34.747 Dura-Europos
+SacredMount 12.53 41.935 Rome · Sacred Mount~Rom · Heiliger Berg
+Janiculum 12.461 41.89 Rome · Janiculum~Rom · Janiculum
+AraPacis 12.4755 41.906 Rome · Ara Pacis~Rom · Ara Pacis
+Ascra 23.08 38.33 Ascra~Askra
+Tibur 12.798 41.963 Tibur · Tivoli
+AquaMarcia 12.98 42.03 Aqua Marcia · Anio valley~Aqua Marcia · Aniotal
+LakeMartignano 12.315 42.113 Lake Martignano~Martignano-See
+Theoderic 12.2093 44.4252 Ravenna · Mausoleum of Theoderic~Ravenna · Mausoleum des Theoderich
+Bolsena 11.95 42.59 Lake Bolsena~Bolsenasee
+Arverni 3.087 45.778 Arverni · Clermont
+Novae 25.394 43.613 Novae · Svishtov
+Hebdomon 28.875 40.98 Hebdomon · Bakırköy
+Paros 25.15 37.085 Paros
+Vienne 4.874 45.525 Vienne
+Lanuvium 12.70 41.675 Lanuvium
+AntonineWall -3.90 55.975 Antonine Wall~Antoninuswall
+HadrianTemple 12.4797 41.8999 Rome · Temple of Hadrian~Rom · Hadriantempel
+Lorium 12.31 41.87 Lorium
+Elegeia 40.95 39.92 Elegeia
+Seleucia 44.52 33.095 Seleucia on the Tigris~Seleukia am Tigris
+Altinum 12.40 45.55 Altinum
+Faustinopolis 34.61 37.75 Faustinopolis
+LyonAmph 4.8305 45.7705 Lugdunum · Lyon
+Vindobona 16.37 48.211 Vindobona · Vienna~Vindobona · Wien
+OeaTripoli 13.18 32.90 Oea · Tripoli~Oea · Tripolis
+TemplePeace 12.487 41.893 Rome · Temple of Peace~Rom · Friedenstempel
+Meroe 33.75 16.94 Meroë
+Vesontio 6.024 47.237 Vesontio · Besançon
+Adamclisi 27.955 44.10 Adamclisi
+TrajanBaths 12.496 41.892 Rome · Baths of Trajan~Rom · Trajansthermen
+Marcianopolis 27.585 43.225 Marcianopolis · Devnya~Markianopolis · Dewnja
+Curia 12.4854 41.893 Rome · Senate House~Rom · Kurie
+Serapeum 29.8965 31.1825 Alexandria · Serapeum
+Frigidus 13.93 45.87 Frigidus · Vipava
+Brigetio 18.19 47.735 Brigetio
+Nacoleia 30.695 39.455 Nacoleia · Seyitgazi~Nakoleia · Seyitgazi
+Danube1 27.40 44.12 Lower Danube~Untere Donau
+Durostorum 27.26 44.117 Durostorum · Silistra
+Singara 41.86 36.32 Singara · Sinjar
+Augustodunum 4.299 46.951 Augustodunum · Autun
+Mursa 18.695 45.555 Mursa · Osijek
+MopsucreneaeM 34.80 37.10 Mopsucrenae~Mopsukrenai
+Philippopolis2 36.63 32.855 Philippopolis · Shahba
+Abritus 26.51 43.525 Abritus~Abrittus
+Resaena 40.07 36.85 Resaena~Resaina
+Misiche 43.70 33.42 Misiche
+NahrKalb 35.60 33.955 Nahr al-Kalb
+Arbela 44.01 36.19 Arbela · Erbil
+CremnaC 30.69 37.50 Cremna~Kremna
+Coptos 32.815 25.996 Coptos~Koptos
+CastraVetera 6.47 51.645 Castra Vetera · Xanten
+Thala 8.67 35.57 Thala
+Tiberias 35.535 32.79 Tiberias
+CastraPraetoria 12.506 41.907 Rome · Castra Praetoria~Rom · Castra Praetoria
+Sperlonga 13.449 41.25 Sperlonga
+Capri 14.262 40.558 Capri
+Caputvada 11.15 35.18 Caputvada
+AdDecimum 10.20 36.78 Ad Decimum
+Tricamarum 9.90 36.80 Tricamarum (approximate)~Tricamarum (ungefähr)
+PapuaMount 7.45 36.95 Mount Papua (approximate)~Berg Papua (ungefähr)
+Hippodrome 28.9753 41.0062 Constantinople · Hippodrome~Konstantinopel · Hippodrom
+Cillium 8.83 35.17 Cillium · Kasserine
+Gallica 10.30 33.60 Gallica (approximate)~Gallica (ungefähr)
+NeapolisS 35.266 32.217 Neapolis · Nablus
+DaraD 40.94 37.18 Dara
+Callinicum 39.01 35.95 Callinicum · Raqqa~Kallinikon · Rakka
+SuraS 38.78 35.90 Sura
+PetraLazica 41.71 41.77 Petra in Lazica~Petra in Lasika
+PhasisP 41.67 42.15 Phasis · Poti
+EupalinosTunnel 26.930 37.694 Samos · Tunnel of Eupalinos~Samos · Tunnel des Eupalinos
+HeraionSamos 26.886 37.672 Samos · Heraion
+Siphnos 24.72 36.975 Siphnos
+CydoniaC 24.02 35.517 Cydonia · Chania~Kydonia · Chania
+Hellespont 27.30 40.30 Near the Hellespont~Nahe dem Hellespont
+Triparadisus 36.40 34.20 Triparadisus (approximate)~Triparadeisos (ungefähr)
+Fregellae 13.53 41.535 Fregellae
+Suessa 13.93 41.235 Suessa Aurunca
+Pontia 12.96 40.90 Pontia · Ponza
+Larissa 22.415 39.64 Larissa~Larisa
+Interamna 13.755 41.405 Interamna Lirenas
+VictoryPalatine 12.4848 41.8894 Rome · Temple of Victory~Rom · Victoriatempel
+Volsinii 12.11 42.72 Etruscan cities · Orvieto~Etruskische Städte · Orvieto
+AegiumA 22.08 38.25 Aegium~Aigion
+SeleuciaPieria 35.93 36.12 Seleucia Pieria~Seleukia Pieria
+PharosHvar 16.655 43.183 Pharos · Hvar
+Dion 22.49 40.17 Dion
+Dodona 20.788 39.546 Dodona
+Stymphalus 22.46 37.86 Stymphalus~Stymphalos
+Isthmia 22.993 37.916 Isthmia
+Lampsacus 26.69 40.345 Lampsacus~Lampsakos
+Lysimachia 26.87 40.56 Lysimachia~Lysimacheia
+AndesMantua 10.79 45.12 Andes · near Mantua~Andes · bei Mantua
+AlexandriaHarbour 29.902 31.206 Alexandria · Harbour~Alexandria · Hafen
+Tauris 16.80 42.76 Tauris · Šćedro (uncertain)~Tauris · Šćedro (unsicher)
+Laodicea 35.78 35.52 Laodicea · Latakia~Laodikeia · Latakia
+Hadrumetum 10.64 35.825 Hadrumetum · Sousse
+Phraaspa 47.0 36.9 Phraaspa (approximate)~Phraaspa (ungefähr)
+Armenia1 44.6 39.3 Armenian highlands~Armenisches Hochland
+Chersonese 26.45 40.35 Thracian Chersonese~Thrakische Chersones
+AthensAgora 23.7225 37.9755 Athens · Agora~Athen · Agora
+Laurion 24.05 37.715 Laurion
+Acropolis 23.7262 37.9717 Athens · Acropolis~Athen · Akropolis
+IsthmusDiolkos 22.99 37.945 Isthmus · Diolkos
+OriaHyria 17.64 40.50 Hyria · Oria (approximate)~Hyria · Oria (ungefähr)
+Venusia 15.815 40.97 Venusia · Venosa
+SardisArtemis 28.0423 38.4795 Sardis · Temple of Artemis~Sardes · Artemistempel
+SardisSynagogue 28.0402 38.4882 Sardis · Synagogue~Sardes · Synagoge
+PompeiiAmph 14.495 40.7512 Pompeii · Amphitheatre~Pompeji · Amphitheater
+VolubilisV -5.555 34.073 Volubilis
+SusaS 48.248 32.19 Susa
+PersianGate 51.60 30.75 Persian Gate~Persisches Tor
+Choara 54.0 35.4 Choara (approximate)~Choara (ungefähr)
+Sogdia 66.98 39.67 Sogdia · Samarkand~Sogdien · Samarkand
+Hydaspes 73.6 32.8 Hydaspes · Jhelum
+Istros 28.774 44.547 Istros · Histria
+MadaurosM 7.90 36.08 Madauros
+Falacrinae 13.25 42.55 Falacrinae
+Langres 5.333 47.862 Andematunnum · Langres
+Wroxeter -2.645 52.674 Viroconium · Wroxeter
+Taunus 8.57 50.27 Taunus
