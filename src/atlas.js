@@ -7,7 +7,7 @@ const tr=text=>language==='en'&&Object.hasOwn(labels,text)?labels[text]:text
 import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPath,geoGraticule10,geoDistance} from 'd3-geo'
 import {courseSections,voyageTrack,expeditionLeader} from './voyage.js'
 import {periodMusic} from './periodMusic.js'
-import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,Download} from 'lucide'
+import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {trackpad} from './trackpad.js'
@@ -101,34 +101,6 @@ export function createAtlas(){
         <div id="tripChapters"></div>
         <p>Die Etappen dauern in der Animation gleich lang. Positionen und Entfernungen folgen der schematischen Route. Die Daten gelten für die Stationen.</p>
       </div>
-      <div class="atlasHeading">Kartengrundlage</div>
-      <div class="sheetControl">
-        <label><img src="./roberts1784.webp" alt=""><span>Historische Karte<small id="chartCredit">Henry Roberts</small></span><input type="checkbox" role="switch" id="oldSheet" checked aria-label="Historische Karte"></label>
-        <select id="chartChoice" aria-label="Historische Karte">
-          <optgroup label="Welt">
-            <option value="roberts1784">1784 · Roberts</option>
-            <option value="roberts-detail">1784 · Roberts · 8K</option>
-            <option value="sharpe1847">1847 · Lowry &amp; Sharpe</option>
-          </optgroup>
-          <optgroup label="Europa">
-            <option value="spruner500">500 · Spruner</option>
-            <option value="janvier1762">1762 · Janvier</option>
-            <option value="europe1812">1812 · Andriveau-Goujon</option>
-            <option value="sduk1844">1844 · SDUK</option>
-            <option value="rand1912">1912 · Rand McNally</option>
-          </optgroup>
-        </select>
-        <small><a id="chartSource" target="_blank" rel="noopener">Quelle ↗</a></small>
-        <label for="oldAlpha">Deckkraft <output id="oldValue"></output></label>
-        <input id="oldAlpha" type="range" min="0" max="100" value="60">
-        <label for="atlasHeight">Geländeüberhöhung <output id="atlasGain"></output></label>
-        <input id="atlasHeight" type="range" min="0" max="8" step="1" value="3">
-        <div id="mapTilt">
-          <label for="tiltAngle">Neigung <output id="tiltValue"></output></label>
-          <input id="tiltAngle" type="range" min="0" max="55" step="5" value="0">
-        </div>
-        <small hidden id="sheetError">Nur die Vektorkarte ist verfügbar.</small>
-      </div>
       <div class="atlasLayers"><div class="voyageActions"><button id="chooseRoutes"></button><button id="showEveryRoute"></button></div>
       <div id="comparison" hidden></div><div id="baseJourneys"><div class="cookHeading"><div class="atlasHeading">Cooks Weltreisen</div><button id="allCook">Alle drei</button></div>
       <div class="voyageList" id="cookList"></div>
@@ -156,6 +128,34 @@ export function createAtlas(){
         <p><a target="_blank" rel="noopener" href="https://www.naturalearthdata.com/">Natural Earth</a> · Relief und Landflächen 1:50 Mio.</p>
       </details>
       <button id="saveRoute">GeoJSON exportieren</button>
+      <details class="baseMap"><summary><span>Kartengrundlage</span><small id="baseName"></small></summary>
+      <div class="sheetControl">
+        <label><img src="./roberts1784.webp" alt=""><span>Historische Karte<small id="chartCredit">Henry Roberts</small></span><input type="checkbox" role="switch" id="oldSheet" checked aria-label="Historische Karte"></label>
+        <select id="chartChoice" aria-label="Historische Karte">
+          <optgroup label="Welt">
+            <option value="roberts1784">1784 · Roberts</option>
+            <option value="roberts-detail">1784 · Roberts · 8K</option>
+            <option value="sharpe1847">1847 · Lowry &amp; Sharpe</option>
+          </optgroup>
+          <optgroup label="Europa">
+            <option value="spruner500">500 · Spruner</option>
+            <option value="janvier1762">1762 · Janvier</option>
+            <option value="europe1812">1812 · Andriveau-Goujon</option>
+            <option value="sduk1844">1844 · SDUK</option>
+            <option value="rand1912">1912 · Rand McNally</option>
+          </optgroup>
+        </select>
+        <small><a id="chartSource" target="_blank" rel="noopener">Quelle ↗</a></small>
+        <label for="oldAlpha">Deckkraft <output id="oldValue"></output></label>
+        <input id="oldAlpha" type="range" min="0" max="100" value="60">
+        <label for="atlasHeight">Geländeüberhöhung <output id="atlasGain"></output></label>
+        <input id="atlasHeight" type="range" min="0" max="8" step="1" value="3">
+        <div id="mapTilt">
+          <label for="tiltAngle">Neigung <output id="tiltValue"></output></label>
+          <input id="tiltAngle" type="range" min="0" max="55" step="5" value="0">
+        </div>
+        <small hidden id="sheetError">Nur die Vektorkarte ist verfügbar.</small>
+      </div></details>
     </div>
     <section class="voyagePlayer" hidden aria-label="Reise abspielen">
       <div class="voyageTools">
@@ -181,6 +181,8 @@ export function createAtlas(){
     get(id).prepend(createElement(icon))
   }
   const translateStatic=translateTemplate(el,tr)
+  el.querySelector('.baseMap>summary').prepend(createElement(Layers))
+  el.querySelector('.baseMap>summary').append(createElement(ChevronUp))
   languageButton(el.querySelector('.atlasBar'))
   const canvas=el.querySelector('canvas'),ctx=canvas.getContext('2d')
   const select=el.querySelector('.stepper select')
@@ -199,6 +201,7 @@ export function createAtlas(){
     get('oldValue').textContent=Math.round(blend*100)+'%'
     const chart=charts[get('chartChoice').value]
     get('credit').textContent=blend?chart.credit:'Relief'
+    get('baseName').textContent=blend?chart.credit:'Relief'
     get('chartSource').href=chart.source||commons+chart.file
     alpha.style.setProperty('--pct',alpha.value+'%')
     draw()
@@ -274,10 +277,13 @@ export function createAtlas(){
     }
     flight=requestAnimationFrame(move)
   }
+  let requested=false
   async function setMode(next){
+    requested=next
     if(next===historical)return
     if(next&&!chronicle){
       const {historyLayer}=await import('./history.js')
+      if(requested!==next)return
       chronicle=historyLayer(el,historyCamera,draw,()=>browse(),()=>{++request;comparison=null;update();draw()},{
         async show(id){const row=await findExpedition(id);if(row&&historical)showRoutes([row])},
         async play(id){const row=await findExpedition(id);if(row)playArchive([row])}
@@ -290,6 +296,7 @@ export function createAtlas(){
     historical=next
     el.classList.toggle('historical',next)
     modeLabels()
+    el.dispatchEvent(new Event('modechange'))
     if(next){
       chartBefore=old.checked
       old.checked=false

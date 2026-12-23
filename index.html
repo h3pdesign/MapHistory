@@ -8,17 +8,10 @@
 </head>
 <body>
 <header>
-  <div class="brand"><img src="/mark.svg" alt="">MapHistory</div>
+  <a class="brand" href="#start" aria-label="MapHistory"><img src="/mark.svg" alt="">MapHistory</a>
   <button id="region" aria-label="Change region"><i data-icon="MapPin"></i><span>Aarhus Region</span><i data-icon="ChevronDown"></i></button>
-  <nav class="collections" aria-label="Collections">
-    <button id="historyWorld" aria-label="History of the World" title="History of the World"><i data-icon="History"></i><span>History of the World</span></button>
-    <button id="forster" aria-label="Discovering the World · 3D globe" title="Discovering the World · 3D globe"><i data-icon="Globe"></i><span>Discovering the World</span></button>
-    <button id="waterloo" aria-label="Napoleonic Battles" title="Napoleonic Battles"><i data-icon="Landmark"></i><span>Napoleon</span></button>
-  </nav>
   <div class="spacer"></div>
   <a id="beta" class="outline" href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener" aria-label="Mac and Apple TV beta on TestFlight" title="Mac and Apple TV beta on TestFlight"><i data-icon="FlaskConical"></i><span>TestFlight beta</span></a>
-  <button id="researchView" class="outline" aria-label="Research view" title="Research view"><i data-icon="Microscope"></i><span>Research view</span></button>
-  <button id="questionsView" class="outline" aria-label="Research questions" title="Research questions"><i data-icon="BookOpenText"></i><span>Research questions</span></button>
   <button id="import" class="outline" aria-label="Import"><i data-icon="Upload"></i><span>Import</span></button>
   <button id="export" class="primary" aria-label="Export"><i data-icon="Download"></i><span>Export</span><i data-icon="ChevronDown"></i></button>
   <button id="help" class="icon" title="Viewer guide" aria-label="Viewer guide"><i data-icon="CircleHelp"></i></button>
@@ -97,7 +90,7 @@
   </aside>
   <button id="sources"><i data-icon="Info"></i>Data sources</button>
   <div id="credits"><span hidden id="osmCredit">© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a><span id="ofmCredit"> · <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank">© OpenMapTiles</a></span><span id="wmsCredit"> · © Natural Earth Data · © GEBCO Bathymetric Compilation Group 2019 · © <a href="https://terrestris.de/produkte/free-osm-wms/" target="_blank">terrestris</a></span></span><span id="siteCredit" hidden></span></div>
-  <div id="message" role="status" hidden></div>
+  <div id="message" role="status" popover="manual" hidden></div>
 </main>
 <dialog>
   <div class="panel-title"><span id="dialogTitle"></span><div class="spacer"></div><button class="icon" id="close" aria-label="Close"><i data-icon="X"></i></button></div>

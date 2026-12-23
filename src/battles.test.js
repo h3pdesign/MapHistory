@@ -1,14 +1,15 @@
+import {sectionOf} from './links.js'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,statSync} from 'node:fs'
 import {battles} from './battles/index.js'
 
-const main=readFileSync('src/main.js','utf8')
 for(const entry of battles){
   test(entry.id+' has consistent battle data',async()=>{
     const {default:b}=await import(`./battles/${entry.id}.js`)
     assert.equal(b.id,entry.id)
-    assert.ok(main.includes(entry.id),'direct link')
+    assert.equal(sectionOf('#'+entry.id),'battles','direct link')
+    assert.equal(sectionOf('#'+entry.id+'-3d'),'battles','direct 3D link')
     for(const file of [b.plan.image,`./battles/${b.id}-thumb.webp`])assert.ok(existsSync('public/'+file),file)
     for(const key of ['name','date','place','sides','outcome'])assert.ok(entry[key].length===2&&entry[key].every(Boolean),key)
     const inside=(x,y)=>x>=0&&x<=1200&&y>=0&&y<=b.plan.height
@@ -31,3 +32,7 @@ for(const entry of battles){
     }
   })
 }
+
+test('links lead to their section',()=>{
+  for(const [hash,id] of [['','start'],['#history?area=G','history'],['#forster-map','expeditions'],['#maps?region=rugen','maps'],['#research?region=aarhus','research'],['#unknown',null]])assert.equal(sectionOf(hash),id)
+})
