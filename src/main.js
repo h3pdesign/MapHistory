@@ -6,6 +6,7 @@ import {Landmark, ChevronRight, Database, createElement, Layers, Map, MapPin, Ma
 import { readDEM, dimensions } from './geo.js'
 import { viewer,readModel } from './viewer.js'
 import { save, demCredit } from './export.js'
+import { Microscope } from 'lucide'
 
 const icons={FlaskConical,Landmark,ChevronRight,Globe,Layers, Map, MapPin, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X}
 const $=id=>document.getElementById(id)
@@ -18,6 +19,7 @@ const mobile=matchMedia('(max-width:760px)')
 const panel=show=>document.querySelector('main').classList.toggle('collapsed',!show)
 panel(!mobile.matches)
 mobile.onchange=()=>panel(!mobile.matches)
+icons.Microscope=Microscope
 document.querySelectorAll('[data-icon]').forEach(i=>i.replaceWith(createElement(icons[i.dataset.icon])))
 $('closePanel').onclick=()=>panel(false)
 $('openPanel').onclick=()=>panel(true)
@@ -87,7 +89,7 @@ function editPin(p) {
     view.pins.splice(view.pins.indexOf(p),1)
   })
 }
-let atlas,battle
+let atlas,battle,research
 async function openBattle(){
   try{
     battle??=(await import('./waterloo.js')).createBattle()
@@ -107,6 +109,14 @@ $('forster').onclick=()=>openAtlas()
 $('historyWorld').onclick=()=>openAtlas(true)
 if(location.hash==='#history')openAtlas(true)
 if(['#forster','#forster-globe','#forster-map'].includes(location.hash))openAtlas()
+async function openResearch(){
+  try{
+    research??=(await import('./research.js')).createResearch()
+    await research.start()
+  }catch(e){notice(e.message,7000)}
+}
+$('researchView').onclick=openResearch
+if(location.hash==='#research')openResearch()
 let view
 try { view=viewer(editPin,cluster=>sites.browse(cluster)) }
 catch(e) { notice('Enable WebGL 2 and hardware acceleration to view terrain.',0); throw e }
@@ -117,6 +127,10 @@ if(native){
   document.body.classList.add('native')
   window.mapAction=id=>{
     document.querySelector('.scanDialog[open]')?.close()
+    if(research?.open){
+      research.close()
+      if(id==='researchView')return
+    }
     if(battle?.open){
       battle.close()
       if(id==='waterloo')return
@@ -303,6 +317,7 @@ $('region').onclick=()=>{
   regions.forEach(r=>choice(r.id===d?.id?Check:Mountain,r.name,t(r.id==='rugen'?'Germany':'Denmark')+' · '+r.maps.map(m=>t(m.year)).join(', '),()=>r.id===d?.id?view.reset():changeRegion(()=>preset(r))))
   choice(Globe,'Discovering the World','Globe and world map · Expeditions',openAtlas)
   choice(Landmark,'Waterloo · 1815','Belgium · Animated battle map',openBattle)
+  choice(Microscope,'Research view','Dated sites, time slices and figures for publication',openResearch)
   choice(Plus,'Import region','Open a local elevation GeoTIFF',()=>file('dem'))
 }
 async function inspect(){

@@ -38,6 +38,9 @@ struct MapWindow: View {
                     Button("Waterloo", systemImage: "flag") { session.send("waterloo") }
                 }
                 ToolbarItem {
+                    Button(session.language == "de" ? "Forschungsansicht" : "Research view", systemImage: "chart.dots.scatter") { session.send("researchView") }
+                }
+                ToolbarItem {
                     Button(session.language == "de" ? "Archäologie" : "Archaeology", systemImage: "building.columns") { session.send("browse") }
                         .keyboardShortcut("f")
                 }
@@ -143,7 +146,7 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
         guard let window = webView.window else { completionHandler(nil); return }
         let panel = NSOpenPanel()
         panel.canChooseDirectories = false
-        panel.allowsMultipleSelection = false
+        panel.allowsMultipleSelection = parameters.allowsMultipleSelection
         panel.beginSheetModal(for: window) { answer in
             completionHandler(answer == .OK ? panel.urls : nil)
         }
