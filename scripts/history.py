@@ -8,6 +8,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 out = root / 'public/history'
 out.mkdir(exist_ok=True)
+INDEX,NOTES = 2048,64
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -28,12 +29,28 @@ def source(key,year):
         ident,label,url=links[key]
         # History Vision numeric values use astronomical years. Use the historical labels.
         assert label.removeprefix('c. ')==f"{abs(year)} {'BCE' if year<0 else 'CE'}",(key,label)
-        return ident,url
+        return ident,url,'History Vision'
     if key.startswith('https://'):
-        return None,key
+        return None,key,''
     if key.startswith('!'):
-        return None,'https://www.worldhistory.org/timeline/'+key[1:]+'/'
-    return None,'https://en.wikipedia.org/wiki/'+key
+        return None,'https://www.worldhistory.org/timeline/'+key[1:]+'/',''
+    return None,'https://en.wikipedia.org/wiki/'+key,''
+
+def regions(x,y,year,key):
+    """Overlapping regions for records in chronology.txt and the expedition archive."""
+    italy=6.6<=x<=18.6 and 36.6<=y<=45.6
+    islands=key in 'Rhodes Samos Chios Mytilene Thasos'.split()
+    asia=26<x<45 and y<40.95 and not islands
+    africa=y<34.7 or y<37.7 and -1.5<x<11.5 or y<36.1 and x<0
+    tests=dict(
+        E=24.7<=x<=34.3 and 18<=y<=31.65,
+        G=-3500<=year<=-30 and (19<=x<=30.5 and 34.7<=y<=41.8 or -800<=year<=-200 and key in 'Himera Selinus Heraclea Thurii Paestum Cyrene Antioch Cunaxa Aornus SalamisCyprus Eurymedon Perga Gaza Ipsus Raphia Babylon'.split()
+            or year>=-332 and key in ('Alexandria','Pelusium','PelusiumCoast','NileDelta')),
+        R=-800<=year<=600 and italy or -264<=year<=480 and 36<y<56 and x<6.6 or -146<=year<=480 and 24<=y<=56 and x<45
+            or -264<=year<=-146 and key in 'Carthage GreatPlains Tunis Epidamnus Cynoscephalae Magnesia Apamea CallinicusLarissa Epirus Thermopylae'.split(),
+        M=-6<=x<=36.6 and 18<=y<=45.6 and not (x>27.5 and y>41.2 or x<2.5 and y>43.2),
+        U=-25<=x<=(70 if y>50 else 45) and y<=82 and not africa and not asia)
+    return ''.join(k for k,inside in tests.items() if inside)
 
 places={}
 for line in (root/'data/history-places.txt').read_text().splitlines():
@@ -52,9 +69,24 @@ for line in (root/'data/history.txt').read_text().splitlines():
         groups+='M'
     if key in 'Academy Actium Adrianople Aegates Aigai Alesia Andros Antikythera Arpinum Athens Attica Brindisi Cannae Capua Chaeronea Circus Colosseum Constantinople Corinth Delos Dimini Forum Kalkriese Knossos Kos Leuctra Marathon Messina Milan Milvian Mycenae Nola Olympia Pantheon Pella Pharsalus Philippi Piraeus Plataea Pompeii Pompey Pydna Ravenna Rome Rubicon Salamis Sesklo Sophia Sparta Stagira Syracuse Thera Thermopylae Thessaloniki Trasimene Trebia Vesuvius Wall Malta Gozo'.split():
         groups+='U'
-    ident,url=source(ref,year)
-    events.append((year,int(when.startswith('~')),groups,kind.lower(),int(kind.isupper()),*places[key],en,de,note,detail,url,ident))
+    ident,url,credit=source(ref,year)
+    events.append((year,int(when.startswith('~')),groups,kind.lower(),1+kind.isupper(),*places[key],en,de,note,detail,url,credit,None,ident))
+for line in (root/'data/chronology.txt').read_text().splitlines():
+    if line.startswith('#'):continue
+    head,*text,credit,url=line.split('|')
+    when,kind,key=head.split()
+    year=int(when.strip('~'))
+    assert year and kind[0].lower() in 'bpnicdl' and len(text)==4 and all([*text,credit]) and url.startswith('https://')
+    level=2 if kind.endswith('!') else int(kind.isupper())
+    events.append((year,int(when.startswith('~')),regions(*places[key][:2],year,key),kind[0].lower(),level,*places[key],*text,url,credit,None,None))
+# Each expedition starts at its first stop and keeps its route ID for the globe.
+with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?mode=ro',uri=True) as archive:
+    for key,year,dates,people,en,de,url,x,y,place,ort,note,detail in archive.execute("""
+        SELECT id,start_year,dates,people,title_en,title_de,expeditions.source,longitude,latitude,name_en,name_de,description_en,description_de
+        FROM expeditions JOIN stops ON expedition_id=id AND sequence=1"""):
+        events.append((year,int(dates.startswith('c.')),regions(x,y,year,''),'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
 events.sort(key=lambda r:r[0])
+assert len({(r[0],r[9]) for r in events})==len(events)
 if vision:
     write(snapshot,links)
     vision.close()
@@ -64,24 +96,28 @@ with tempfile.TemporaryDirectory() as tmp:
     db.executescript("""
       CREATE TABLE events(id INTEGER PRIMARY KEY,year INTEGER NOT NULL CHECK(year<>0),approximate INTEGER,
         groups_text TEXT,category TEXT,highlight INTEGER,longitude REAL,latitude REAL,place_en TEXT,place_de TEXT,
-        title_en TEXT,title_de TEXT,description_en TEXT,description_de TEXT,source_url TEXT,vision_id TEXT);
+        title_en TEXT,title_de TEXT,description_en TEXT,description_de TEXT,
+        source_url TEXT,source TEXT,route_id TEXT,vision_id TEXT,importance INTEGER);
       CREATE INDEX chronology ON events(year,category);
       CREATE INDEX categories ON events(category,year);
       CREATE VIRTUAL TABLE spatial USING rtree(id,west,east,south,north,first_year,last_year);
       CREATE VIRTUAL TABLE search USING fts5(title_en,title_de,place_en,place_de,description_en,description_de,content='events',content_rowid='id');
     """)
-    db.executemany("INSERT INTO events VALUES(NULL,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",events)
+    db.executemany("INSERT INTO events VALUES(NULL"+",?"*18+")",[(*r[:4],int(r[4]==2),*r[5:],r[4]) for r in events])
     db.execute("INSERT INTO spatial SELECT id,longitude,longitude,latitude,latitude,year,year FROM events")
     db.execute("INSERT INTO search(search) VALUES('rebuild')")
     db.commit()
     assert db.execute('pragma integrity_check').fetchone()==('ok',)
     db.close()
     (out/file.name).write_bytes(file.read_bytes())
+# The viewer keeps the whole index in memory and loads descriptions in small pages.
+for stale in [*out.glob('index-*.json'),*out.glob('notes-*.json')]:stale.unlink()
 pages=[]
-for i in range(0,len(events),64):
-    batch=events[i:i+64]
-    write(out/f'index-{i//64}.json',[r[:11] for r in batch])
-    write(out/f'notes-{i//64}.json',[r[11:] for r in batch])
-    pages.append([batch[0][0],batch[-1][0],''.join(sorted(set(''.join(r[2] for r in batch))))])
-write(out/'manifest.json',dict(count=len(events),size=64,pages=pages))
+for i in range(0,len(events),INDEX):
+    batch=events[i:i+INDEX]
+    write(out/f'index-{i//INDEX}.json',[r[:11] for r in batch])
+    pages.append([batch[0][0],batch[-1][0]])
+for i in range(0,len(events),NOTES):
+    write(out/f'notes-{i//NOTES}.json',[r[11:16] for r in events[i:i+NOTES]])
+write(out/'manifest.json',dict(count=len(events),size=INDEX,notes=NOTES,pages=pages))
 print(len(events),'events,',len(links),'History Vision records,',len(places),'places')

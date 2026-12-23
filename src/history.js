@@ -1,15 +1,17 @@
 import {placeCard} from './placeCard.js'
 import {geoDistance} from 'd3-geo'
-import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
+import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {download} from './export.js'
+import {byRank,cluster,firstFrom,pickLabels,ticks,timeScale,zoomStep} from './historyIndex.js'
 import './history.css'
 
 const t=(a,b)=>language==='en'?a:b
 const categories={
   b:['Battles','Schlachten','#bb3826',Swords],p:['Politics','Politik','#6f4aaa',Landmark],
   n:['Nature','Natur','#18795c',Leaf],i:['Inventions & science','Erfindungen & Wissen','#1166af',Lightbulb],
-  d:['Births','Geburten','#ba5074',Star],l:['Lives','Lebenswege','#994c17',UserRound],c:['Culture','Kultur','#997216',Palette]
+  d:['Births','Geburten','#ba5074',Star],l:['Lives','Lebenswege','#994c17',UserRound],c:['Culture','Kultur','#997216',Palette],
+  x:['Expeditions','Expeditionen','#3b5d78',Compass]
 }
 const areas={
   E:['Egypt','Ägypten',31,27,6],G:['Greek world','Griechische Welt',26,37,5],
@@ -22,18 +24,27 @@ const title=r=>t(r[9],r[10]),place=r=>t(r[7],r[8])
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss')
 const make=(tag,label='')=>Object.assign(document.createElement(tag),{textContent:label})
 const cache=new Map()
-async function read(id){
-  if(cache.has(id))return cache.get(id)
-  const request=fetch('./history/'+id+'.json').then(response=>{
+function read(id){
+  if(!cache.has(id))cache.set(id,fetch('./history/'+id+'.json').then(response=>{
     if(!response.ok)throw Error(id)
     return response.json()
-  }).catch(error=>{cache.delete(id);throw error})
-  if(cache.size>=18)cache.delete(cache.keys().next().value)
-  cache.set(id,request)
-  return request
+  }).catch(error=>{cache.delete(id);throw error}))
+  return cache.get(id)
+}
+let archive
+function records(){
+  archive??=read('manifest').then(async({pages,notes})=>{
+    const rows=(await Promise.all(pages.map((_,i)=>read('index-'+i)))).flat()
+    for(const [i,row] of rows.entries()){
+      row.note=[Math.floor(i/notes),i%notes]
+      row.text=normalize(row.slice(7).join(' '))
+    }
+    return rows
+  }).catch(error=>{archive=null;throw error})
+  return archive
 }
 
-export function historyLayer(el,camera,draw,journeys,clear){
+export function historyLayer(el,camera,draw,journeys,clear,routes){
   const panel=make('section'),dock=make('section'),map=el.querySelector('.atlasMap')
   panel.className='historyPanel'
   dock.className='historyDock'
@@ -48,8 +59,8 @@ export function historyLayer(el,camera,draw,journeys,clear){
   dock.innerHTML=`
     <div class="eraRow"><strong></strong><button id="eraReset" disabled></button><div class="spacer"></div>
     <button id="eraPrev"></button><button id="eraPlay"></button><button id="eraNext"></button></div>
-    <div id="eraBars"></div><div class="eraEnds"><span></span><span></span></div>
-    <input id="eventScrub" type="range" min="0" step="1" value="0" style="--pct:0%">`
+    <input id="eventScrub" type="range" min="0" step="1" value="0">
+    <canvas id="eraLanes"></canvas><canvas id="eraOverview" tabindex="0" role="group"></canvas>`
   el.querySelector('#switchAtlas').after(panel)
   el.append(dock)
   const markers=make('div'),card=make('article')
@@ -62,7 +73,8 @@ export function historyLayer(el,camera,draw,journeys,clear){
   const area=q('historyArea'),kind=q('historyKind'),search=q('historySearch'),major=q('majorEvents')
   const scrub=q('eventScrub'),play=q('eraPlay'),results=q('historyResults'),count=q('historyCount')
   for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
-  let range=null,rows=[],sites=[],selected=null,version=0,playing,visible=false,routeCount=0,group=[],page=0
+  const lanes=q('eraLanes'),overview=q('eraOverview')
+  let range=null,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null
   function home(){
     camera(...areas[area.value].slice(2))
   }
@@ -73,7 +85,7 @@ export function historyLayer(el,camera,draw,journeys,clear){
   }
   function seek(index){
     scrub.value=index
-    scrub.style.setProperty('--pct',(+scrub.max?index/scrub.max*100:0)+'%')
+    paintLanes()
   }
   function routeLabel(n){
     routeCount=n
@@ -89,18 +101,24 @@ export function historyLayer(el,camera,draw,journeys,clear){
     panel.firstElementChild.textContent=t('Civilisation & region','Kulturraum & Region')
     search.placeholder=t('Event, person or place','Ereignis, Person oder Ort')
     panel.querySelector('label span').textContent=t('Highlights only','Nur Höhepunkte')
-    panel.querySelector('small').textContent=t('Selected events · approximate locations. Negative years indicate BCE.','Auswahl · ungefähre Orte. Negative Jahre liegen vor Christus.')
+    panel.querySelector(':scope>small').textContent=t('Selected events · approximate locations. Drag on the lower strip to choose years.','Auswahl · ungefähre Orte. Ziehen Sie auf dem unteren Streifen, um Jahre zu wählen.')
     q('historyDB').textContent=t('Download SQLite','SQLite laden')
     routeLabel(routeCount)
-    for(const [id,label] of Object.entries({historyArea:panel.firstElementChild.textContent,historyKind:kind.options[0].text,historySearch:search.placeholder,eraPrev:t('Previous event','Vorheriges Ereignis'),eraNext:t('Next event','Nächstes Ereignis'),eventScrub:t('Timeline','Zeitleiste'),hideEvent:t('Close','Schließen'),clearRoutes:t('Remove routes','Routen entfernen')})){
+    for(const [id,label] of Object.entries({historyArea:panel.firstElementChild.textContent,historyKind:kind.options[0].text,historySearch:search.placeholder,eraPrev:t('Previous event','Vorheriges Ereignis'),eraNext:t('Next event','Nächstes Ereignis'),eventScrub:t('Timeline','Zeitleiste'),eraOverview:t('Visible years: arrow keys move, plus and minus zoom','Sichtbare Jahre: Pfeiltasten verschieben, Plus und Minus zoomen'),hideEvent:t('Close','Schließen'),clearRoutes:t('Remove routes','Routen entfernen')})){
       q(id).setAttribute('aria-label',label)
     }
     q('eraReset').textContent=t('All years','Alle Jahre')
     stop()
   }
+  function dropTrail(){
+    if(trail)clear()
+    trail=null
+  }
   function closeCard(){
     card.hidden=true
     selected=null
+    dropTrail()
+    paintLanes()
     draw()
   }
   function list(){
@@ -131,10 +149,10 @@ export function historyLayer(el,camera,draw,journeys,clear){
       results.append(nav)
     }
   }
-  async function choose(row,cluster=null,centre=true){
+  async function choose(row,near=null,centre=true){
     if(!row)return
     selected=row
-    group=cluster||row.site.items
+    group=near||rows.filter(r=>r[5]===row[5]&&r[6]===row[6])
     page=Math.floor(row.index/24)
     list()
     const current=results.querySelector('[aria-current=true]')
@@ -143,7 +161,9 @@ export function historyLayer(el,camera,draw,journeys,clear){
     scrub.setAttribute('aria-valuetext',date(row)+' · '+title(row))
     q('eraPrev').disabled=row.index===0
     q('eraNext').disabled=row.index===rows.length-1
-    if(centre)camera(row[5],row[6],Math.max(4,areas[area.value][4]))
+    const journey=row[3]==='x'
+    if(!journey)dropTrail()
+    if(centre)camera(row[5],row[6],journey?1.7:Math.max(4,areas[area.value][4]))
     draw()
     const c=categories[row[3]]
     card.hidden=false
@@ -156,7 +176,7 @@ export function historyLayer(el,camera,draw,journeys,clear){
     },note)
   }
   async function note(section,row){
-    section.innerHTML='<small></small><h2></h2><p></p><a target="_blank" rel="noopener" hidden></a>'
+    section.innerHTML='<small></small><h2></h2><p></p><button class="followRoute" hidden></button><a target="_blank" rel="noopener" hidden></a>'
     const c=categories[row[3]]
     section.style.setProperty('--tone',c[2])
     section.querySelector('small').textContent=date(row)+' · '+place(row)+' · '+t(...c)
@@ -164,137 +184,265 @@ export function historyLayer(el,camera,draw,journeys,clear){
     const p=section.querySelector('p'),a=section.querySelector('a')
     p.textContent='…'
     try{
-      const data=await read('notes-'+row.batch)
+      const data=await read('notes-'+row.note[0])
       if(!section.isConnected)return
-      const [en,de,url,vision]=data[row.offset]
+      const [en,de,url,source,route]=data[row.note[1]]
       p.textContent=t(en,de)
       a.hidden=false
       a.href=url
-      a.textContent=(vision?'History Vision · ':'')+new URL(url).hostname.replace(/^www\./,'')+' ↗'
+      a.textContent=(source?source+' · ':'')+new URL(url).hostname.replace(/^www\./,'')+' ↗'
+      if(!route)return
+      const follow=section.querySelector('.followRoute')
+      follow.hidden=false
+      follow.replaceChildren(createElement(Play),t('Follow the journey','Reise verfolgen'))
+      follow.onclick=()=>{stop();routes.play(route)}
+      if(row===selected&&trail!==route){trail=route;routes.show(route)}
     }catch{p.textContent=t('Entry unavailable','Eintrag nicht verfügbar')}
   }
-  function histogram(){
-    const bars=q('eraBars')
-    bars.replaceChildren()
-    q('eraReset').disabled=!range
-    const [lo,hi]=range||[rows[0]?.[0],rows.at(-1)?.[0]]
-    dock.querySelector('strong').textContent=rows.length?fmt(lo)+' – '+fmt(hi):'—'
-    const ends=dock.querySelector('.eraEnds')
-    ends.firstElementChild.textContent=rows.length?fmt(lo):''
-    ends.lastElementChild.textContent=rows.length?fmt(hi):''
-    if(!rows.length)return
-    const step=Math.max(1,Math.ceil((hi-lo+1)/48))
-    const bins=Array.from({length:Math.ceil((hi-lo+1)/step)},()=>[])
-    for(const r of rows)bins[Math.floor((r[0]-lo)/step)].push(r)
-    const max=Math.max(...bins.map(b=>b.length))
-    bins.forEach((bin,i)=>{
-      const b=make('button'),fill=make('span')
-      const start=lo+i*step,end=Math.min(hi,start+step-1)
-      b.disabled=!bin.length
-      if(bin.length){
-        b.title=fmt(start||1)+' – '+fmt(end||-1)+' · '+bin.length
-        b.setAttribute('aria-label',b.title)
-        b.onclick=()=>{
-          stop()
-          if(bin.length===1||step===1)choose(bin[0])
-          else{range=[start||1,end||-1];filter()}
-        }
-        fill.style.height=(9+91*Math.sqrt(bin.length/max))+'%'
-        if(bin.some(r=>r[4]))fill.className='major'
-      }
-      b.append(fill)
-      bars.append(b)
+  // The lower strip shows every matching event with the visible years marked.
+  // The lanes above it show those years, one lane for each category.
+  const extent=()=>[scope[0]?.[0]??-1,scope.at(-1)?.[0]??1]
+  const span=()=>range||extent()
+  function surface(canvas){
+    const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio,2)
+    if(!w||!h)return
+    canvas.width=Math.round(w*dpr)
+    canvas.height=Math.round(h*dpr)
+    const ctx=canvas.getContext('2d')
+    ctx.scale(dpr,dpr)
+    ctx.font='10px "Inter Variable",sans-serif'
+    ctx.textBaseline='middle'
+    return {ctx,w,h}
+  }
+  function clip(ctx,label,width){
+    if(ctx.measureText(label).width<=width)return label
+    while(label&&ctx.measureText(label+'…').width>width)label=label.slice(0,-1)
+    return label.trimEnd()+'…'
+  }
+  let laneView
+  function paintLanes(){
+    const view=surface(lanes)
+    if(!view)return
+    const {ctx,w,h}=view,wide=w>560,left=wide?112:0,top=wide?18:0,foot=14
+    const kinds=Object.entries(categories),lane=(h-top-foot)/kinds.length
+    const [lo,hi]=span(),x=timeScale(lo,hi,w-left-8),at=y=>left+4+x(y)
+    laneView={x,left:left+4,top,lane,kinds}
+    ctx.fillStyle='#5a6864'
+    ctx.textAlign='center'
+    for(const y of rows.length?ticks(lo,hi,x):[]){
+      const label=fmt(y),half=ctx.measureText(label).width/2
+      ctx.fillText(label,Math.max(left+half,Math.min(w-half,at(y))),h-6)
+      ctx.fillRect(at(y),top,.5,h-top-foot)
+    }
+    ctx.textAlign='left'
+    kinds.forEach(([,c],i)=>{
+      const y=top+i*lane
+      ctx.fillStyle=i%2?'#f6f8f7':'#eef2f0'
+      ctx.globalAlpha=.75
+      ctx.fillRect(left,y,w-left,lane)
+      ctx.globalAlpha=1
+      ctx.fillStyle=c[2]
+      if(wide)ctx.fillText(clip(ctx,t(...c),left-10),0,y+lane/2+.5)
     })
+    const seen=new Set(),order=kinds.map(([id])=>id)
+    for(const row of ranked){
+      const i=order.indexOf(row[3]),px=Math.round(at(row[0]))
+      if(seen.has(i*1e5+px))continue
+      seen.add(i*1e5+px)
+      const size=lane*[.45,.65,.95][row[4]]
+      ctx.fillStyle=kinds[i][1][2]
+      ctx.globalAlpha=row[4]===2?1:.6
+      ctx.fillRect(px-1,top+i*lane+(lane-size)/2,2,size)
+    }
+    ctx.globalAlpha=1
+    if(wide)for(const label of labelled=pickLabels(ranked,x,w-left-8)){
+      const text=clip(ctx,title(label.row),128)
+      ctx.fillStyle=categories[label.row[3]][2]
+      ctx.fillText(text,Math.max(left,Math.min(w-ctx.measureText(text).width,label.left+left+4+68-ctx.measureText(text).width/2)),7)
+      ctx.fillRect(at(label.row[0])-.5,14,1,4)
+    }
+    if(selected){
+      ctx.fillStyle='#b77500'
+      ctx.fillRect(at(selected[0])-1,top-3,2,h-top-foot+6)
+    }
+  }
+  function paintOverview(){
+    const view=surface(overview)
+    if(!view||!scope.length)return
+    const {ctx,w,h}=view,x=timeScale(...extent(),w),bins=new Map()
+    for(const row of scope){
+      const i=Math.min(Math.floor(x(row[0])/5),Math.ceil(w/5)-1),bin=bins.get(i)||[0,0]
+      bin[0]++
+      if(row[4]===2)bin[1]++
+      bins.set(i,bin)
+    }
+    const max=Math.max(...[...bins.values()].map(b=>b[0]))
+    for(const [i,counts] of bins)counts.forEach((n,j)=>{
+      const tall=n?2+(h-4)*Math.sqrt(n/max):0
+      ctx.fillStyle=j?'#116654':'#a5c4ba'
+      ctx.fillRect(i*5,h-tall,4,tall)
+    })
+    const [a,b]=span().map(x)
+    ctx.fillStyle='#ffffffb8'
+    ctx.fillRect(0,0,a,h)
+    ctx.fillRect(b,0,w-b,h)
+    ctx.strokeStyle='#116654'
+    ctx.lineWidth=1.5
+    ctx.strokeRect(Math.max(1,a),1,Math.min(w-1,b)-Math.max(1,a),h-2)
+    ctx.fillStyle='#116654'
+    for(const edge of [Math.max(2,a),Math.min(w-2,b)])ctx.fillRect(edge-2,h/2-7,4,14)
+  }
+  function heading(){
+    q('eraReset').disabled=!range
+    dock.querySelector('strong').textContent=scope.length?span().map(fmt).join(' – '):'—'
+    count.textContent=rows.length+t(' events · ',' Ereignisse · ')+placeCount+t(' places',' Orte')
+  }
+  // Apply the visible years. Everything is in memory, so this follows a drag.
+  function slice(){
+    const [lo,hi]=span()
+    rows=range?scope.slice(firstFrom(scope,lo),firstFrom(scope,hi+1)):scope
+    rows.forEach((row,i)=>{row.index=i})
+    ranked=[...rows].sort(byRank)
+    placeCount=new Set(rows.map(r=>r[5]+','+r[6])).size
+    levels.clear()
+    if(selected&&rows[selected.index]!==selected)closeCard()
+    page=selected?Math.floor(selected.index/24):0
+    heading()
+    list()
+    play.disabled=scrub.disabled=!rows.length
+    q('eraPrev').disabled=!selected?.index
+    q('eraNext').disabled=!rows.length||selected===rows.at(-1)
+    scrub.max=Math.max(0,rows.length-1)
+    if(!selected)scrub.removeAttribute('aria-valuetext')
+    seek(selected?.index||0)
+    paintOverview()
+    draw()
+  }
+  function setRange(lo,hi){
+    const [first,last]=extent()
+    lo=Math.max(first,Math.round(lo))||1
+    hi=Math.min(last,Math.round(hi))||-1
+    range=lo<=first&&hi>=last||hi<=lo?null:[lo,hi]
+    slice()
   }
   async function filter(){
     stop()
     closeCard()
-    const token=++version,all=[]
-    const terms=normalize(search.value.trim()).split(/\s+/)
-    const [lo,hi]=range||[-Infinity,Infinity]
-    q('eraPrev').disabled=q('eraNext').disabled=play.disabled=scrub.disabled=true
+    const token=++version,terms=normalize(search.value.trim()).split(/\s+/)
     count.textContent='…'
     try{
-      const {pages}=await read('manifest')
-      let last=performance.now()
-      for(const [i,[start,end,groups]] of pages.entries()){
-        if(end<lo||start>hi||area.value!=='A'&&!groups.includes(area.value))continue
-        const batch=await read('index-'+i)
-        if(token!==version)return
-        batch.forEach((r,offset)=>{
-          if(r[0]<lo||r[0]>hi||area.value!=='A'&&!r[2].includes(area.value)||kind.value&&kind.value!==r[3]||major.checked&&!r[4])return
-          if(terms[0]&&!terms.every(w=>normalize(r.slice(7).join(' ')).includes(w)))return
-          all.push(Object.assign([...r],{batch:i,offset,index:all.length}))
-        })
-        if(performance.now()-last>5){
-          await new Promise(resolve=>setTimeout(resolve,0))
-          if(token!==version)return
-          last=performance.now()
-        }
-      }
+      const all=await records()
       if(token!==version)return
-      rows=all
-      const byPlace=new Map()
-      for(const r of rows){
-        const id=r[5]+','+r[6]
-        if(!byPlace.has(id))byPlace.set(id,{point:[r[5],r[6]],items:[]})
-        r.site=byPlace.get(id)
-        r.site.items.push(r)
-      }
-      sites=[...byPlace.values()]
-      count.textContent=rows.length+t(' events · ',' Ereignisse · ')+sites.length+t(' places',' Orte')
-      page=0
-      list()
+      scope=all.filter(r=>(area.value==='A'||r[2].includes(area.value))&&(!kind.value||kind.value===r[3])&&(!major.checked||r[4]===2)&&terms.every(w=>r.text.includes(w)))
+      if(range&&(!scope.length||range[1]<extent()[0]||range[0]>extent()[1]))range=null
+      slice()
       results.scrollTop=0
-      histogram()
-      play.disabled=scrub.disabled=q('eraNext').disabled=!rows.length
-      q('eraPrev').disabled=true
-      scrub.max=Math.max(0,rows.length-1)
-      seek(0)
-      scrub.removeAttribute('aria-valuetext')
-      draw()
     }catch(e){count.textContent=t('Could not load timeline','Zeitleiste nicht verfügbar');console.error(e)}
   }
-  const pool=[]
+  function pointer(event,canvas){
+    return event.clientX-canvas.getBoundingClientRect().left
+  }
+  function nearest(event){
+    const {x,left,top,lane,kinds}=laneView
+    const px=pointer(event,lanes)-left,y=event.clientY-lanes.getBoundingClientRect().top
+    if(y<top){
+      const label=labelled.find(l=>px>=l.left&&px<=l.left+136)
+      if(label)return label.row
+    }
+    const id=kinds[Math.max(0,Math.min(kinds.length-1,Math.floor((y-top)/lane)))][0]
+    let best,near=9
+    for(const row of ranked){
+      const gap=Math.abs(x(row[0])-px)+(row[3]===id?0:6)
+      if(gap<near){near=gap;best=row}
+    }
+    return best
+  }
+  lanes.onpointermove=e=>{
+    const row=rows.length&&nearest(e)
+    lanes.title=row?date(row)+' · '+title(row):''
+    lanes.style.cursor=row?'pointer':''
+  }
+  lanes.onclick=e=>{
+    stop()
+    if(rows.length)choose(nearest(e))
+  }
+  overview.onpointerdown=e=>{
+    if(!scope.length)return
+    stop()
+    const x=timeScale(...extent(),overview.clientWidth),start=pointer(e,overview)
+    let [a,b]=span().map(x)
+    const grip=!range?'new':Math.abs(start-a)<9?'from':Math.abs(start-b)<9?'to':start>a&&start<b?'move':'new'
+    let frame,to=start
+    const apply=()=>{
+      frame=0
+      if(grip==='from')setRange(x.invert(Math.min(to,b-4)),x.invert(b))
+      else if(grip==='to')setRange(x.invert(a),x.invert(Math.max(to,a+4)))
+      else if(grip==='move'){
+        const by=Math.max(-a,Math.min(overview.clientWidth-b,to-start))
+        setRange(x.invert(a+by),x.invert(b+by))
+      }else if(Math.abs(to-start)>4)setRange(x.invert(Math.min(start,to)),x.invert(Math.max(start,to)))
+    }
+    overview.setPointerCapture(e.pointerId)
+    overview.onpointermove=move=>{
+      to=Math.max(0,Math.min(overview.clientWidth,pointer(move,overview)))
+      frame||=requestAnimationFrame(apply)
+    }
+    overview.onpointerup=overview.onpointercancel=()=>{
+      overview.onpointermove=null
+      cancelAnimationFrame(frame)
+      if(to!==start)apply()
+    }
+  }
+  overview.onkeydown=e=>{
+    const move={ArrowLeft:-1,ArrowRight:1}[e.key],zoom={'+':.7,'=':.7,'-':1.4}[e.key]
+    if(!move&&!zoom||!scope.length)return
+    e.preventDefault()
+    const x=timeScale(...extent(),1000),[a,b]=span().map(x),wide=b-a
+    const size=Math.min(1000,Math.max(8,wide*(zoom||1)))
+    const from=Math.max(0,Math.min(1000-size,(a+b-size)/2+(move||0)*wide/5))
+    setRange(x.invert(from),x.invert(from+size))
+  }
+  new ResizeObserver(()=>{if(visible){paintLanes();paintOverview()}}).observe(dock)
+  const pool=[],levels=new Map()
   function render(projection,centre,w,h,n){
     if(routeCount!==n)routeLabel(n)
-    const cells=new Map()
-    for(const site of sites){
-      if(centre&&geoDistance(site.point,centre)>Math.PI/2)continue
-      const [x,y]=projection(site.point)
-      if(x<0||x>w||y<0||y>h)continue
-      const key=Math.floor(x/36)+','+Math.floor(y/36)
-      if(!cells.has(key))cells.set(key,{x,y,items:[]})
-      const cell=cells.get(key)
-      for(const item of site.items)cell.items.push(item)
-      if(selected?.site===site){cell.x=x;cell.y=y}
-    }
+    const size=zoomStep(projection.scale(),44)
+    if(!levels.has(size))levels.set(size,cluster(ranked,size))
     let i=0
-    for(const {x,y,items} of cells.values()){
+    for(const {point,items} of levels.get(size)){
+      const chosen=selected&&items.includes(selected),spot=chosen?[selected[5],selected[6]]:point
+      if(centre&&geoDistance(spot,centre)>Math.PI/2)continue
+      const [x,y]=projection(spot)
+      if(x<0||x>w||y<0||y>h)continue
       if(!pool[i]){
         const button=make('button')
-        button.onclick=()=>{stop();choose(button.group[0],button.group,false)}
+        button.onclick=()=>{
+          stop()
+          choose(button.group.includes(selected)?selected:button.group[0],[...button.group].sort((a,b)=>a.index-b.index),false)
+        }
         markers.append(button)
         pool.push(button)
       }
-      const b=pool[i++],r=items.includes(selected)?selected:items[0],c=categories[r[3]]
+      const b=pool[i++],r=chosen?selected:items[0],c=categories[r[3]]
       b.hidden=false
       b.group=items
-      b.style.transform='translate('+Math.round(x-15)+'px,'+Math.round(y-15)+'px)'
+      b.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)'
       const name=date(r)+' · '+title(r)+' · '+place(r)+(items.length>1?' (+'+(items.length-1)+')':'')
       if(b.title!==name){
         b.title=name
         b.setAttribute('aria-label',name)
-        b.replaceChildren(items.length>1?String(items.length):createElement(c[3]))
-        b.style.background=items.length>1?'#133e44':c[2]
+        b.replaceChildren(createElement(c[3]))
+        if(items.length>1)b.append(make('span',items.length>99?'99+':String(items.length)))
+        b.style.background=c[2]
+        b.dataset.level=r[4]
       }
-      b.classList.toggle('chosen',r===selected)
+      b.classList.toggle('chosen',!!chosen)
     }
     for(;i<pool.length;i++)pool[i].hidden=true
   }
   area.onchange=()=>{range=null;home();filter()}
   kind.onchange=major.onchange=search.oninput=filter
-  q('eraReset').onclick=()=>{range=null;filter()}
+  q('eraReset').onclick=()=>{stop();range=null;slice()}
   q('eraPrev').onclick=()=>{stop();choose(rows[(selected?.index??0)-1])}
   q('eraNext').onclick=()=>{stop();choose(rows[(selected?.index??-1)+1])}
   q('hideEvent').onclick=()=>{stop();closeCard();list();q('eraPrev').disabled=true;q('eraNext').disabled=!rows.length}
@@ -320,9 +468,7 @@ export function historyLayer(el,camera,draw,journeys,clear){
   }
   onLanguage(()=>{
     labels()
-    if(visible){list();histogram();if(selected)choose(selected,group,false);else draw()
-      count.textContent=rows.length+t(' events · ',' Ereignisse · ')+sites.length+t(' places',' Orte')
-    }
+    if(visible){list();heading();paintLanes();if(selected)choose(selected,group,false);else draw()}
   })
   return {render,home,open(){visible=true;home();filter()},close(){stop();visible=false;version++;closeCard()}}
 }

@@ -1,26 +1,70 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFile} from 'node:fs/promises'
+import {readFile,readdir} from 'node:fs/promises'
+import {geoDistance} from 'd3-geo'
+import {byRank,cluster,firstFrom,pickLabels,ticks,timeScale,zoomStep} from './historyIndex.js'
 const read=async id=>JSON.parse(await readFile(new URL('../public/history/'+id+'.json',import.meta.url)))
+async function records(){
+  const {pages}=await read('manifest')
+  return (await Promise.all(pages.map((_,i)=>read('index-'+i)))).flat()
+}
 test('every history marker has dated bilingual detail and a public reference',async()=>{
-  const {pages,count,size}=await read('manifest')
-  let last=-Infinity,total=0
-  for(const [i,[start,end,areas]] of pages.entries()){
-    const index=await read('index-'+i),notes=await read('notes-'+i)
-    assert.equal(index.length,notes.length)
-    assert.ok(index.length<=size)
-    assert.equal(index[0][0],start)
-    assert.equal(index.at(-1)[0],end)
-    for(const [j,row] of index.entries()){
-      const [year,,tags,,,x,y,...labels]=row
+  const {pages,count,size,notes:batch}=await read('manifest'),rows=await records()
+  assert.equal(rows.length,count)
+  for(const [i,[start,end]] of pages.entries()){
+    assert.equal(rows[i*size][0],start)
+    assert.equal(rows[Math.min(count,(i+1)*size)-1][0],end)
+  }
+  const files=await readdir(new URL('../public/history',import.meta.url))
+  assert.equal(files.filter(f=>f.startsWith('notes-')).length,Math.ceil(count/batch))
+  let last=-Infinity,routes=0
+  for(let i=0;i<count;i+=batch){
+    const notes=await read('notes-'+i/batch)
+    for(const [j,[en,de,url,,route]] of notes.entries()){
+      const [year,,tags,kind,level,x,y,...labels]=rows[i+j]
       assert.ok(year!==0&&year>=last)
-      assert.ok([...tags].every(t=>areas.includes(t)))
+      assert.match(tags,/^[EGRMU]*$/)
+      assert.ok('bpnicdlx'.includes(kind)&&[0,1,2].includes(level))
       assert.ok(Math.abs(x)<=180&&Math.abs(y)<=90)
-      assert.ok(labels.every(Boolean)&&notes[j][0]&&notes[j][1])
-      assert.equal(new URL(notes[j][2]).protocol,'https:')
+      assert.ok(labels.length===4&&labels.every(Boolean)&&en&&de)
+      assert.equal(new URL(url).protocol,'https:')
+      assert.equal(kind==='x',!!route)
+      if(route)routes++
       last=year
-      total++
     }
   }
-  assert.equal(total,count)
+  assert.ok(routes>=90)
+})
+test('clusters keep every event, spread apart and open up when zooming in',async()=>{
+  const ranked=(await records()).sort(byRank)
+  let last=0
+  for(const angle of [.3,.1,.03,.01,.001]){
+    const groups=cluster(ranked,angle)
+    assert.equal(groups.reduce((n,g)=>n+g.items.length,0),ranked.length)
+    assert.ok(groups.length>=last)
+    for(const g of groups)assert.ok(g.items.every(r=>r[4]<=g.items[0][4]))
+    if(groups.length<400)for(const [i,a] of groups.entries())for(const b of groups.slice(i+1))assert.ok(geoDistance(a.point,b.point)>=angle*.999)
+    last=groups.length
+  }
+  assert.equal(zoomStep(400,44),zoomStep(410,44))
+})
+test('grouping fifty thousand events stays interactive',()=>{
+  const rows=Array.from({length:50000},(_,i)=>[i,0,'U','p',i%3,(i*137.508)%60-10,(i*61.8)%35+30])
+  const start=performance.now()
+  cluster(rows,.02)
+  assert.ok(performance.now()-start<1500)
+})
+test('the time scale covers the range and reads back years',()=>{
+  for(const [lo,hi] of [[-9500,2025],[1789,1815],[-500,-100]]){
+    const x=timeScale(lo,hi,900)
+    assert.equal(x(lo),0)
+    assert.ok(Math.abs(x(hi)-900)<1e-9)
+    assert.ok(Math.abs(x.invert(x(hi-20))-(hi-20))<=1)
+    const marks=ticks(lo,hi,x)
+    assert.ok(marks.length>2&&!marks.includes(0))
+    assert.ok(marks.every((y,i)=>!i||x(y)-x(marks[i-1])>=70))
+  }
+  const labels=pickLabels([[1800],[1801],[1810]],timeScale(1789,1815,900),900)
+  assert.deepEqual(labels.map(l=>l.row[0]),[1800,1810])
+  assert.equal(firstFrom([[-5],[1],[1],[7]],1),1)
 })

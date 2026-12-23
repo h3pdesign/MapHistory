@@ -167,6 +167,13 @@ export function catalogue(openRoute,showRoutes){
   }
 }
 
+export async function findExpedition(id){
+  const {pages}=await (await load('manifest.json')).json()
+  for(let i=0;i<pages;i++){
+    const row=(await (await load('index-'+i+'.json')).json()).find(r=>r.id===id)
+    if(row)return row
+  }
+}
 export async function loadExpedition(row,batches=new Map()){
   if(!batches.has(row.page))batches.set(row.page,load('routes-'+row.page+'.json').then(r=>r.json()))
   return (await batches.get(row.page))[row.id]
