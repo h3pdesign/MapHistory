@@ -74,11 +74,12 @@ for line in (root/'data/history.txt').read_text().splitlines():
 for line in (root/'data/chronology.txt').read_text().splitlines():
     if line.startswith('#'):continue
     head,*text,credit,url=line.split('|')
-    when,kind,key=head.split()
+    when,kind,key,*extra=head.split()
     year=int(when.strip('~'))
-    assert year and kind[0].lower() in 'bpnicdl' and len(text)==4 and all([*text,credit]) and url.startswith('https://')
+    groups=set(regions(*places[key][:2],year,key)).union(*extra)
+    assert groups<=set('EGRMU') and year and kind[0].lower() in 'bpnicdl' and len(text)==4 and all([*text,credit]) and url.startswith('https://')
     level=2 if kind.endswith('!') else int(kind.isupper())
-    events.append((year,int(when.startswith('~')),regions(*places[key][:2],year,key),kind[0].lower(),level,*places[key],*text,url,credit,None,None))
+    events.append((year,int(when.startswith('~')),''.join(k for k in 'EGRMU' if k in groups),kind[0].lower(),level,*places[key],*text,url,credit,None,None))
 # Each expedition starts at its first stop and keeps its route ID for the globe.
 with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?mode=ro',uri=True) as archive:
     for key,year,dates,people,en,de,url,x,y,place,ort,note,detail in archive.execute("""
