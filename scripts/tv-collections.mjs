@@ -2,7 +2,9 @@
 import {mkdir,readdir,readFile,writeFile,copyFile} from 'node:fs/promises'
 import {regions,studyRegions} from '../src/regions.js'
 import {category,colors,period,periods,shapes as pictograms,sitePeriod} from '../src/symbols.js'
-import {readDEM} from '../src/geo.js'
+import {readDEM,readDetail} from '../src/geo.js'
+import {fromGrid} from '../src/relief.js'
+import {deflateRawSync} from 'node:zlib'
 import {battles,loadBattle} from '../src/battles/index.js'
 import {demCredit} from '../src/export.js'
 import {bases,coarse,fromCatalogue,fromRegister,groups} from '../src/researchData.js'
@@ -99,6 +101,18 @@ for(const [id,name] of Object.entries(studyRegions)){
   await writeFile(out+'/'+id+'.levels',levels(smooth(field),min,max))
   studies.push([{id,title:term(name),nx,ny,width,depth,min,max,bounds,gain:6,layers:[]},fromCatalogue(await load('public/research/'+id+'.json'),field,name,demCredit)])
 }
+// Finer heights and water for the shaded relief. Differences between neighbours, split into low and high bytes, compress best.
+async function relief(id,{values,nx,ny,unit,water}){
+  const n=nx*ny,bytes=new Uint8Array(3*n)
+  for(let i=0;i<n;i++){
+    const d=values[i]-(i%nx?values[i-1]:0)
+    bytes[i]=d&255
+    bytes[n+i]=d>>8&255
+    bytes[2*n+i]=water[i]
+  }
+  await writeFile(out+'/'+id+'.relief',deflateRawSync(bytes,{level:6}))
+  return {nx,ny,unit}
+}
 for(const [region,{kind,sites:own,coastal,undated,sources}] of [...studies,...registers]){
   // Quarries and single peaks should not use up the elevation tints.
   const file=await readFile(out+'/'+region.id+'.levels')
@@ -106,7 +120,13 @@ for(const [region,{kind,sites:own,coastal,undated,sources}] of [...studies,...re
   const z=heights.map(h=>region.min+h/65535*(region.max-region.min)).filter(v=>!(coastal&&v<=.3)).sort((a,b)=>a-b)
   const low=Math.round(z[Math.floor(.01*(z.length-1))]),high=Math.max(low+1,Math.round(z[Math.floor(.99*(z.length-1))]))
   const cited=[...new Set(own.map(s=>s.source))]
-  await save('research-'+region.id,{region,register:kind==='register',coastal,low,high,undated:undated||0,cited,
+  let fine
+  if(kind==='register')fine=fromGrid(await dem('public/'+region.id+'.tif'),coastal)
+  else{
+    const data=await readFile('public/research/'+region.id+'-detail.tif')
+    fine=await readDetail(data.buffer.slice(data.byteOffset,data.byteOffset+data.length))
+  }
+  await save('research-'+region.id,{region,relief:await relief(region.id,fine),register:kind==='register',coastal,low,high,undated:undated||0,cited,
     sources:sources.map(s=>[s.title,s.rights,s.date].filter(Boolean).join(' · ')),
     sites:own.map(({id,label,ref,named,u,v,x,y,finds,accuracy,source,dates})=>({id,label,ref:ref||'',named:named??true,u,v,lon:x,lat:y,
       accuracy,vague:accuracy>=coarse,cited:cited.indexOf(source),
