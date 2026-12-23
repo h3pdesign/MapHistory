@@ -7,7 +7,7 @@ const tr=text=>language==='en'&&Object.hasOwn(labels,text)?labels[text]:text
 import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPath,geoGraticule10,geoDistance} from 'd3-geo'
 import {courseSections,voyageTrack,expeditionLeader} from './voyage.js'
 import {periodMusic} from './periodMusic.js'
-import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ChevronLeft,ChevronRight,Download} from 'lucide'
+import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {trackpad} from './trackpad.js'
@@ -226,7 +226,7 @@ export function createAtlas(){
     screenLabel()
     get('routeKey').textContent=language==='de'?'━━ See   ┅┅ Land / Eis   ··· Hafen   ┅· Fluss':'━━ Sea   ┅┅ Land / ice   ··· Port   ┅· River'
     get('atlasTitle').textContent=historical?(language==='de'?'Weltgeschichte':'History of the World'):'Discovering the World'
-    get('switchAtlas').textContent=historical?'↗ Discovering the World':language==='de'?'↗ Weltgeschichte':'↗ History of the World'
+    get('switchAtlas').replaceChildren(historical?'Discovering the World':language==='de'?'Weltgeschichte':'History of the World',createElement(ArrowRight))
   }
   let flight
   function cancelFlight(){cancelAnimationFrame(flight)}

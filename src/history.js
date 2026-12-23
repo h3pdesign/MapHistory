@@ -1,14 +1,15 @@
 import {placeCard} from './placeCard.js'
 import {geoDistance} from 'd3-geo'
+import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {download} from './export.js'
 import './history.css'
 
 const t=(a,b)=>language==='en'?a:b
 const categories={
-  b:['Battles','Schlachten','#bb3826','⚔'],p:['Politics','Politik','#6f4aaa','◆'],
-  n:['Nature','Natur','#18795c','▲'],i:['Inventions & science','Erfindungen & Wissen','#1166af','✦'],
-  d:['Births','Geburten','#ba5074','★'],l:['Lives','Lebenswege','#994c17','●'],c:['Culture','Kultur','#997216','■']
+  b:['Battles','Schlachten','#bb3826',Swords],p:['Politics','Politik','#6f4aaa',Landmark],
+  n:['Nature','Natur','#18795c',Leaf],i:['Inventions & science','Erfindungen & Wissen','#1166af',Lightbulb],
+  d:['Births','Geburten','#ba5074',Star],l:['Lives','Lebenswege','#994c17',UserRound],c:['Culture','Kultur','#997216',Palette]
 }
 const areas={
   E:['Egypt','Ägypten',31,27,6],G:['Greek world','Griechische Welt',26,37,5],
@@ -41,25 +42,26 @@ export function historyLayer(el,camera,draw,journeys,clear){
     <input type="search" id="historySearch">
     <select id="historyKind"></select>
     <label><input id="majorEvents" type="checkbox"><span></span></label>
-    <div class="linkTrips"><button id="historyRoutes"></button><button id="clearRoutes" hidden>×</button></div>
+    <div class="linkTrips"><button id="historyRoutes"></button><button id="clearRoutes" hidden></button></div>
     <div id="historyCount" role="status"></div><div id="historyResults"></div>
     <button id="historyDB"></button><small></small>`
   dock.innerHTML=`
-    <div class="eraRow"><strong></strong><button id="eraReset"></button><div class="spacer"></div>
-    <button id="eraPrev">‹</button><button id="eraPlay"></button><button id="eraNext">›</button></div>
+    <div class="eraRow"><strong></strong><button id="eraReset" disabled></button><div class="spacer"></div>
+    <button id="eraPrev"></button><button id="eraPlay"></button><button id="eraNext"></button></div>
     <div id="eraBars"></div><div class="eraEnds"><span></span><span></span></div>
-    <input id="eventScrub" type="range" min="0" step="1">`
+    <input id="eventScrub" type="range" min="0" step="1" value="0" style="--pct:0%">`
   el.querySelector('#switchAtlas').after(panel)
   el.append(dock)
   const markers=make('div'),card=make('article')
   markers.className='historyMarkers'
   card.className='eventCard'
   card.hidden=true
-  card.innerHTML='<button id="hideEvent">×</button><div class="placePicker"></div><div class="placeBody"></div>'
+  card.innerHTML='<button id="hideEvent"></button><div class="placePicker"></div><div class="placeBody"></div>'
   map.append(markers,card)
   const q=id=>el.querySelector('#'+id)
   const area=q('historyArea'),kind=q('historyKind'),search=q('historySearch'),major=q('majorEvents')
   const scrub=q('eventScrub'),play=q('eraPlay'),results=q('historyResults'),count=q('historyCount')
+  for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
   let range=null,rows=[],sites=[],selected=null,version=0,playing,visible=false,routeCount=0,group=[],page=0
   function home(){
     camera(...areas[area.value].slice(2))
@@ -67,7 +69,11 @@ export function historyLayer(el,camera,draw,journeys,clear){
   function stop(){
     clearInterval(playing)
     playing=null
-    play.textContent=t('▶ Play','▶ Start')
+    play.replaceChildren(createElement(Play),t('Play','Start'))
+  }
+  function seek(index){
+    scrub.value=index
+    scrub.style.setProperty('--pct',(+scrub.max?index/scrub.max*100:0)+'%')
   }
   function routeLabel(n){
     routeCount=n
@@ -78,7 +84,7 @@ export function historyLayer(el,camera,draw,journeys,clear){
     const a=area.value||'E',k=kind.value
     area.replaceChildren(...Object.entries(areas).map(([v,n])=>new Option(t(...n),v)))
     area.value=a
-    kind.replaceChildren(new Option(t('All categories','Alle Kategorien'),''),...Object.entries(categories).map(([v,c])=>new Option(c[3]+'  '+t(...c),v)))
+    kind.replaceChildren(new Option(t('All categories','Alle Kategorien'),''),...Object.entries(categories).map(([v,c])=>new Option(t(...c),v)))
     kind.value=k
     panel.firstElementChild.textContent=t('Civilisation & region','Kulturraum & Region')
     search.placeholder=t('Event, person or place','Ereignis, Person oder Ort')
@@ -102,14 +108,20 @@ export function historyLayer(el,camera,draw,journeys,clear){
     const slice=rows.slice(page*24,page*24+24)
     for(const row of slice){
       const b=make('button'),c=categories[row[3]]
+      const badge=make('span'),text=make('span',title(row))
+      b.className='historyRow'
       b.style.setProperty('--tone',c[2])
-      b.append(make('small',c[3]+' '+date(row)+' · '+place(row)),make('span',title(row)))
+      badge.className='historyBadge'
+      badge.append(createElement(c[3]))
+      text.append(make('small',date(row)+' · '+place(row)))
+      b.append(badge,text)
       b.setAttribute('aria-current',String(row===selected))
       b.onclick=()=>{stop();choose(row)}
       results.append(b)
     }
     if(rows.length>24){
       const nav=make('div')
+      nav.className='historyPager'
       for(const delta of [-1,1]){
         const b=make('button',delta<0?t('Previous','Zurück'):t('Next','Weiter'))
         b.disabled=delta<0?!page:(page+1)*24>=rows.length
@@ -127,7 +139,7 @@ export function historyLayer(el,camera,draw,journeys,clear){
     list()
     const current=results.querySelector('[aria-current=true]')
     if(current)results.scrollTop=current.offsetTop-results.offsetTop-45
-    scrub.value=row.index
+    seek(row.index)
     scrub.setAttribute('aria-valuetext',date(row)+' · '+title(row))
     q('eraPrev').disabled=row.index===0
     q('eraNext').disabled=row.index===rows.length-1
@@ -238,7 +250,7 @@ export function historyLayer(el,camera,draw,journeys,clear){
       play.disabled=scrub.disabled=q('eraNext').disabled=!rows.length
       q('eraPrev').disabled=true
       scrub.max=Math.max(0,rows.length-1)
-      scrub.value=0
+      seek(0)
       scrub.removeAttribute('aria-valuetext')
       draw()
     }catch(e){count.textContent=t('Could not load timeline','Zeitleiste nicht verfügbar');console.error(e)}
@@ -273,7 +285,7 @@ export function historyLayer(el,camera,draw,journeys,clear){
       if(b.title!==name){
         b.title=name
         b.setAttribute('aria-label',name)
-        b.textContent=items.length>1?items.length:c[3]
+        b.replaceChildren(items.length>1?String(items.length):createElement(c[3]))
         b.style.background=items.length>1?'#133e44':c[2]
       }
       b.classList.toggle('chosen',r===selected)
@@ -294,7 +306,7 @@ export function historyLayer(el,camera,draw,journeys,clear){
       if(selected===rows.at(-1))stop()
     }
     playing=setInterval(step,4500)
-    play.textContent='Ⅱ Pause'
+    play.replaceChildren(createElement(Pause),'Pause')
     step()
   }
   q('historyRoutes').onclick=()=>{stop();journeys()}
