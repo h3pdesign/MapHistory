@@ -47,7 +47,7 @@ Files marked as synthetic are refused. A record counts if at least half of its d
 
 ## Research questions
 
-[Open the research questions](https://h3pdesign.github.io/MapHistory/#questions) for six tests on how social hierarchy became established in the Neolithic, in German and English. Each question shows its expectation, an alternative explanation, the figure, the finding and its limits. The folder [forschungsfragen](forschungsfragen/README.md) holds the rules, data, scripts and results. Rebuild with `python3 forschungsfragen/auswerten.py` (NumPy, pandas, SciPy), then `node forschungsfragen/bericht.js`. Texts live in `forschungsfragen/fragen.json` and take their numbers from the results.
+[Open the research questions](https://h3pdesign.github.io/MapHistory/#questions) for ten tests on how social hierarchy became established in the Neolithic, in German and English. Each question shows its expectation, an alternative explanation, the figure, the finding and its limits. The folder [forschungsfragen](forschungsfragen/README.md) holds the rules, data, scripts and results. Rebuild with `python3 forschungsfragen/auswerten.py` (NumPy, pandas, SciPy), then `node forschungsfragen/bericht.js`. Texts live in `forschungsfragen/fragen.json` and take their numbers from the results.
 
 ## Apple TV
 

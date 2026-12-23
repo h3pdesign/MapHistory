@@ -1,6 +1,6 @@
 # Forschungsfragen: Etablierung sozialer Hierarchie in der Jungsteinzeit
 
-Sechs prüfbare Fragen zur Dissertation „Soziale Räume und Strukturen“, ausgewertet mit realen, offenen Daten. Im Browser: [Forschungsfragen](https://h3pdesign.github.io/MapHistory/#questions).
+Zehn prüfbare Fragen zur Dissertation „Soziale Räume und Strukturen“, ausgewertet mit realen, offenen Daten. Im Browser: [Forschungsfragen](https://h3pdesign.github.io/MapHistory/#questions).
 
 - [REGELN.md](REGELN.md): Fragen, Erwartungen und Prüfregeln, vor der Auswertung festgelegt
 - [ERGEBNISSE.md](ERGEBNISSE.md): Ergebnisse mit Abbildungen
@@ -25,6 +25,10 @@ node forschungsfragen/bericht.js
 | `graeber-falbygden.csv` | 607 Ganggräber und Steinkisten mit Kammermaßen, EPSG:3006 | Riksantikvarieämbetet, Aufbereitung Bilotti (CC0) |
 | `einzelfunde-falbygden.csv` | 746 Einzelfunde | ebenso |
 | `vergleichsdenkmaeler-falbygden.csv` | 9040 übrige Denkmäler, Abstand zum nächsten Ganggrab | ebenso |
+| `graeber-mecklenburg-vorpommern.csv` | Kammermaße und spätere Funde von Großsteingräbern auf Rügen und dem Festland, mit Artikel, Versionsnummer und Belegsatz | deutschsprachige Wikipedia, Stand 23.12.2026 (CC BY-SA 4.0) |
+| `c14-schleswig-holstein.csv` | 685 14C-Daten von 74 Fundplätzen | Brozio u. a. 2024, Zenodo 10535170 (CC BY 4.0) |
 | `intcal20-ausschnitt.14c` | Kalibrationskurve, 2500 bis 7500 cal BP | Reimer u. a. 2020, doi:10.1017/RDC.2020.41 |
+
+Die beiden Tabellen für F7 bis F10 erzeugt `daten_vorbereiten.py` nicht. Die Gräbertabelle wurde aus den Artikeln ausgelesen und von Hand durchgesehen, `angabe` trennt gemessene, geschätzte und historische Maße. Bei Schleswig-Holstein zählen Fundplätze südlich von 54,9° N mit 3200 bis 5400 BP. Doppelte Labornummern und drei dänische Plätze sind entfernt, offensichtliche Schreibvarianten von Ortsnamen zusammengeführt.
 
 Gesperrte Quellen sind nicht enthalten. Bitte keine geschützten Koordinaten ergänzen, das Repository ist öffentlich.

@@ -4,17 +4,19 @@ Erzeugt mit `bericht.js`. Änderungen am Text gehören in `fragen.json`.
 
 **Wie etablierte sich soziale Hierarchie in der Jungsteinzeit?**
 
-Grundlage ist die Dissertation „Soziale Räume und Strukturen“. Sie setzt Hierarchie nicht voraus, sondern fragt, wie soziale Unterschiede zwischen 4000 und 1700 v. Chr. entstanden, sich verfestigten oder wieder aufgehoben wurden. Sechs Teilfragen übersetzen das in Prüfungen an realen, offenen Daten. Die Regeln standen vor der Auswertung fest.
+Grundlage ist die Dissertation „Soziale Räume und Strukturen“. Sie setzt Hierarchie nicht voraus, sondern fragt, wie soziale Unterschiede zwischen 4000 und 1700 v. Chr. entstanden, sich verfestigten oder wieder aufgehoben wurden. Zehn Teilfragen übersetzen das in Prüfungen an realen, offenen Daten. F7 bis F10 erweitern die Prüfung um Rügen, Mecklenburg-Vorpommern und Schleswig-Holstein. Die Regeln standen vor der Auswertung fest.
 
 ## Antwort auf die Leitfrage
 
-Eine feste, überregionale Hierarchie lässt sich mit diesen Daten nicht nachweisen. Drei Befunde sind für die Leitfrage aber wichtig.
+Eine feste, überregionale Hierarchie lässt sich mit diesen Daten nicht nachweisen. Vier Befunde sind für die Leitfrage aber wichtig.
 
 In Falbygden wurden die Gräber kleiner und zugleich ungleicher: Die jüngeren Steinkisten unterscheiden sich in der Größe stärker voneinander als die älteren Ganggräber. Das passt zu wachsenden Unterschieden zwischen Grabgemeinschaften, beweist aber keinen Rang.
 
 Die Steinkisten liegen auffällig nahe bei den alten Ganggräbern. Alte Monumente könnten also genutzt worden sein, um Zugehörigkeit oder Ansprüche zu begründen. Derselbe Untergrund und dasselbe Baumaterial können das Muster ebenfalls erklären.
 
 Die fünf ausgewerteten Regionen verlaufen zeitlich verschieden. Einen gemeinsamen Zeitpunkt, an dem sich Hierarchie überall durchsetzte, stützen die Daten nicht.
+
+Auf Rügen sind die Großdolmen auffallend gleich groß, deutlich einheitlicher als auf dem Festland. Das passt eher zu gemeinsamen Bauregeln als zu Gruppen, die einander durch größere Gräber übertreffen wollten.
 
 | | Frage | Ergebnis | p | p, gemeinsam korrigiert |
 |---|---|---|---|---|
@@ -24,6 +26,10 @@ Die fünf ausgewerteten Regionen verlaufen zeitlich verschieden. Einen gemeinsam
 | F4 | Blieben Grabmonumente länger in Gebrauch als Siedlungen? | nicht nachgewiesen | 0,385 | 0,536 |
 | F5 | Konzentrieren sich Streitäxte und Dolche stärker als Beile? | nicht nachgewiesen | 0,179 | 0,536 |
 | F6 | Verlief der Wandel in allen Regionen gleich? | regionale Pfade gestützt | 0,003 | 0,010 |
+| F7 | Heben sich auf Rügen einzelne Großdolmen durch ihre Größe ab? | spricht gegen die Erwartung | 0,002 | 0,010 |
+| F8 | Wurden größere Gräber eher weitergenutzt? | nicht nachgewiesen | 0,704 | 1,000 |
+| F9 | Blieben Gräber in Schleswig-Holstein länger in Gebrauch als Siedlungen? | nicht nachgewiesen | 0,864 | 1,000 |
+| F10 | Folgt Schleswig-Holstein einem eigenen zeitlichen Verlauf? | nicht nachgewiesen | 0,104 | 0,312 |
 
 ## F1: Wurde der Bauaufwand für Gräber ungleicher?
 
@@ -145,6 +151,86 @@ Bezug zum Manuskript: 1.3 H5
 
 Gegenproben: ohne Muscheln, Speisereste und Torf: p = 0,005; nur Genauigkeit bis ± 60: p = 0,005.
 
+## F7: Heben sich auf Rügen einzelne Großdolmen durch ihre Größe ab?
+
+Bezug zum Manuskript: 1.3 H4, H5, 2.7 (1)
+
+**Erwartung bei Hierarchie:** Bei Hierarchie unterscheiden sich die Großdolmen auf Rügen stärker in der Größe als die auf dem Festland Mecklenburg-Vorpommerns.
+
+**Gegenerklärung:** Das Festland umfasst viele Landschaften, Rügen nur eine. Schon das macht die Größen auf dem Festland uneinheitlicher.
+
+**Befund:** Nein, das Gegenteil trifft zu. Der Gini-Koeffizient der Kammerlänge liegt auf Rügen bei 0,07, auf dem Festland bei 0,16 (Differenz -0,09, 95 %: -0,13 bis -0,05, p = 0,002). Der Median beträgt in beiden Gebieten 4,0 m, die längste Kammer 5,4 gegen 7,0 m.
+
+![F7](ergebnisse/abbildungen/F7.svg)
+
+*Kammerlängen und Lorenzkurven der Großdolmen auf dem Festland und auf Rügen. Je weiter die Kurve unter der Diagonale liegt, desto ungleicher.*
+
+**Bedeutung:** Rügen hatte sehr viele Großsteingräber, aber unter den vermessenen kein herausragendes. Das spricht für gemeinsame Bauregeln und gegen einen Wettbewerb über die Kammergröße. Rang kann sich trotzdem in Beigaben, Bestattungen oder im Hünenbett gezeigt haben.
+
+**Grenzen:** Gemessen sind 18 Großdolmen auf Rügen und 39 auf dem Festland. Gelistet sind dort 298 und 829 Gräber aller Typen, die meisten auf Rügen sind zerstört. Die Maße stammen aus Wikipedia-Artikeln, die vor allem Schuldt und Sprockhoff auswerten, und sind nicht an den Originalen geprüft.
+
+Gegenproben: mit geschätzten und historischen Maßen: p = 0,011; alle Grabtypen: p < 0,001; Kammerfläche: p = 0,003.
+
+## F8: Wurden größere Gräber eher weitergenutzt?
+
+Bezug zum Manuskript: 1.3 H1, 7.9
+
+**Erwartung bei Hierarchie:** Blieben große Gräber Bezugspunkte, liegen Funde der Kugelamphoren- und Einzelgrabkultur oder der älteren Bronzezeit häufiger in langen Kammern.
+
+**Gegenerklärung:** Ganggräber sind länger und jünger als Urdolmen. Nachnutzung könnte am Grabtyp, an der Zugänglichkeit oder an der Erhaltung hängen.
+
+**Befund:** Nicht nachgewiesen. Kammern mit späteren Funden sind im Mittel 1,1 m länger (4,9 gegen 3,8 m). Das entspricht aber dem, was die Grabtypen allein erwarten lassen (1,0 m, p = 0,704).
+
+![F8](ergebnisse/abbildungen/F8.svg)
+
+*Links: Kammerlängen ausgegrabener Gräber nach Typ, mit und ohne spätere Funde. Rechts: beobachteter Unterschied gegen 4.999 zufällige Zuordnungen innerhalb der Typen.*
+
+**Bedeutung:** Spätere Gruppen nutzten viele alte Gräber, wählten sie aber nicht erkennbar nach der Größe aus. Spätere Funde gibt es in 35 der untersuchten Kammern, in 29 fehlen sie. Auf Rügen haben 7 von 14 Gräbern spätere Funde. Zwei 14C-Daten aus Lancken-Granitz (Bln-991 und Bln-992, etwa 2850–2150 und 2650–2050 v. Chr.) passen dazu.
+
+**Grenzen:** Nennt die Beschreibung keine späteren Funde, zählt das Grab als nicht weitergenutzt. Die Einstufung beruht auf den Fundangaben in Wikipedia-Artikeln, nicht auf den Inventaren selbst.
+
+Gegenproben: ohne fundleere Gräber: p = 0,486; nur Großdolmen: p = 0,750; ohne Trennung nach Grabtyp: p = 0,039.
+
+## F9: Blieben Gräber in Schleswig-Holstein länger in Gebrauch als Siedlungen?
+
+Bezug zum Manuskript: 1.3 H1, 1.11 H4, 2.7 (5)
+
+**Erwartung bei Hierarchie:** Wie bei F4: Wenn Monumente soziale Ordnung festhielten, streuen ihre 14C-Daten über längere Zeit als die von Siedlungen.
+
+**Gegenerklärung:** Altes Holz, Nachnutzung und die Auswahl der Proben verändern die Spanne.
+
+**Befund:** Nicht nachgewiesen. Die Daten von Gräbern streuen im Mittel über 35 Jahre weniger als die von Siedlungen (p = 0,864; 7 Gräber, 20 Siedlungen).
+
+![F9](ergebnisse/abbildungen/F9.svg)
+
+*Links: Spanne von drei zufällig gezogenen 14C-Daten je Fundplatz, Strich = Median. Rechts: beobachteter Unterschied gegen 4.999 zufällige Zuordnungen.*
+
+**Bedeutung:** Damit zeigt sich auch in einem unabhängigen Datensatz kein Beleg, dass Monumente dauerhafter waren als Wohnplätze.
+
+**Grenzen:** Nur 7 Gräber haben mindestens drei Daten. Der Test findet deshalb nur sehr große Unterschiede. Die Gegenprobe ohne Holz und Holzkohle beruht auf noch weniger Gräbern und ist nicht belastbar.
+
+Gegenproben: ohne Holz und Holzkohle: p = 0,042; nur Genauigkeit bis ± 60: p = 0,451.
+
+## F10: Folgt Schleswig-Holstein einem eigenen zeitlichen Verlauf?
+
+Bezug zum Manuskript: 1.3 H5
+
+**Erwartung bei Hierarchie:** Wie bei F6: Ein eigener regionaler Pfad ergäbe Abweichungen vom gemeinsamen Verlauf der 14C-Daten.
+
+**Gegenerklärung:** Große Forschungsprogramme zu Megalithgräbern und Erdwerken bestimmen, welche Zeiten hier datiert sind.
+
+**Befund:** Nicht nachgewiesen. Mit 685 Daten von 74 Fundplätzen weicht Schleswig-Holstein nicht gesichert vom gemeinsamen Verlauf ab (nach Korrektur über die Regionen p = 0,104). Mehr Daten als erwartet gibt es nur vor etwa 3800 v. Chr. Die fünf anderen Regionen weichen weiter ab.
+
+![F10](ergebnisse/abbildungen/F10.svg)
+
+*Verlauf der 14C-Daten je Region (Linie) gegen den Bereich, der bei gleichem Verlauf zu erwarten wäre (grau, 95 %).*
+
+**Bedeutung:** Der Befund aus F6 bleibt mit einer sechsten Region bestehen, gilt aber nicht für jede Region gleich deutlich.
+
+**Grenzen:** Die Kurven zeigen datierte Aktivität, weder Bevölkerung noch Rang. Offensichtliche Doppelnamen und drei dänische Plätze wurden nach dem ersten Lauf bereinigt; p stieg dadurch von 0,055 auf 0,104, das Ergebnis blieb gleich.
+
+Gegenproben: ohne Muscheln, Speisereste und Torf: p = 0,065; nur Genauigkeit bis ± 60: p = 0,097.
+
 ## Mit den vorhandenen Daten noch nicht prüfbar
 
 - **Seltene Güter in Gräbern (H2):** Es fehlen Grabinventare mit Beigaben je Bestattung.
@@ -152,6 +238,7 @@ Gegenproben: ohne Muscheln, Speisereste und Torf: p = 0,005; nur Genauigkeit b
 - **Dauerhafte Rangpositionen (H6):** Braucht dieselben Beziehungen in mehreren Zeitschnitten.
 - **Verwandtschaft und Vererbung:** Offene aDNA- und Isotopendaten sind noch nicht eingearbeitet.
 - **Altmark:** Zu wenige offene 14C-Daten. Gesperrte Angaben sind nicht verwendet.
+- **Rügen im Zeitverlauf:** p3k14c enthält aus dieser Zeit nur 20 Daten von sechs Fundplätzen der Insel, davon zwei aus den Gräbern von Lancken-Granitz.
 
 ## Quellen
 
@@ -162,3 +249,5 @@ Gegenproben: ohne Muscheln, Speisereste und Torf: p = 0,005; nur Genauigkeit b
 - [Sjögren 2010, Journal of Neolithic Archaeology 12](https://doi.org/10.12766/jna.2010.39)
 - [Crema u. a. 2016, PLoS ONE 11(4), e0154809](https://doi.org/10.1371/journal.pone.0154809)
 - [Reimer u. a. 2020 (IntCal20), Radiocarbon 62](https://doi.org/10.1017/RDC.2020.41)
+- [Brozio u. a. 2024, Begleitdaten, Zenodo 10535170 (CC BY 4.0)](https://zenodo.org/records/10535170)
+- [Wikipedia: Liste der Großsteingräber in Mecklenburg-Vorpommern und Einzelartikel (CC BY-SA 4.0), dort nach Schuldt und Sprockhoff](https://de.wikipedia.org/wiki/Liste_der_Großsteingräber_in_Mecklenburg-Vorpommern)
