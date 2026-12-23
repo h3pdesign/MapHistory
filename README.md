@@ -18,15 +18,15 @@ Run `npm ci`, then open `MapHistory.xcodeproj` and run the MapHistory scheme on 
 
 The database holds 1,398 events and 90 expeditions, with overlapping Egyptian, Greek, Roman, Mediterranean and European groups. The dates follow historical numbering without a year zero. Some points represent sites of evidence or representative locations. Entries identify known uncertainties and name their source: museums, universities, journals, UNESCO and reference works. Only 52 of the first entries still link to Wikipedia. For the approximate reigns of Egyptian kings, the linked chronology supports the dates rather than every detail of the summary. Many European and prehistoric records come from the History Vision chronology, with German texts, categories and approximate places added here.
 
-Under **Base map**, choose one of five public domain sheets of Europe to lay over the globe or flat map. Each sheet was aligned to modern coordinates with control points on coasts and cities, then clipped at its printed edge. Older coastlines can still differ from modern positions, especially in eastern Europe.
+Under **Base map**, choose one of five public domain sheets of Europe to lay over the globe or flat map. Each sheet was aligned to modern coordinates with control points on coasts and cities, then clipped at its printed edge. Older coastlines can still differ from modern positions, especially in eastern Europe. Zooming in replaces a sheet with its 8K version where the graphics hardware supports it.
 
 | Shows | Sheet |
 | --- | --- |
 | c. 500 | [Karl von Spruner, historical atlas no. 3](https://commons.wikimedia.org/wiki/File:K.v._Spruner%27s_histor._Atlas_N%C2%BA_3_-_Europa_im_Anfange_des_VI._Jahrhunderts.jpg), a 19th-century reconstruction |
-| 1762 | [Jean Janvier, L’Europe divisée en ses principaux États](https://commons.wikimedia.org/wiki/File:1762_Janvier_Map_of_Europe_-_Geographicus_-_Europe-janvier-1762.jpg) |
-| 1812 | [Andriveau-Goujon, Europe en 1812](https://commons.wikimedia.org/wiki/File:Europe_en_1812_(c._1854).jpg), printed around 1854 |
+| 1762 | [Jean Janvier, L’Europe divisée en ses principaux États](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~327995~90096530), David Rumsey 13420.007 |
+| 1812 | [Andriveau-Goujon, Europe en 1812](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~202831~3001102), printed around 1838, David Rumsey |
 | 1844 | [Society for the Diffusion of Useful Knowledge, Europe](https://commons.wikimedia.org/wiki/File:1844_SDUK_Map_EUROPE_From_The_Society_for_the_Diffusion_of_Useful_Knowledge_London.jpg) |
-| 1913 | [Edward Stanford, London Atlas](https://commons.wikimedia.org/wiki/File:Europe_North_Africa_Middle_East_1913_Stanfords.jpg), brightened |
+| 1912 | [Rand McNally, New Library Atlas Map of Europe](https://www.loc.gov/item/2007627462/), Library of Congress |
 
 Run `python3 scripts/history.py` to rebuild [the event database](public/history/events.sqlite) and web pages. `data/history.txt` holds the first events and `data/chronology.txt` the larger set with sources. Both use `data/history-places.txt`. In `chronology.txt`, a lowercase category marks a smaller event, uppercase a notable one and `!` a highlight. Pass `--vision PATH_TO_HISTORY_SQLITE` to refresh the source snapshot from a local History Vision database in read-only mode.
 
