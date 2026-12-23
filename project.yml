@@ -21,6 +21,8 @@ targets:
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         ENABLE_APP_SANDBOX: YES
         ENABLE_USER_SELECTED_FILES: readwrite
+        # WebKit cannot start its helper processes in the sandbox without this, even for bundled pages.
+        ENABLE_OUTGOING_NETWORK_CONNECTIONS: YES
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: CS727NF72U
         ENABLE_USER_SCRIPT_SANDBOXING: NO
@@ -47,8 +49,6 @@ targets:
       - path: public/history/events.sqlite
         buildPhase: resources
       - path: public/expeditions/expeditions.sqlite
-        buildPhase: resources
-      - path: public/earth-relief.webp
         buildPhase: resources
       - path: public/sharpe1847.webp
         buildPhase: resources

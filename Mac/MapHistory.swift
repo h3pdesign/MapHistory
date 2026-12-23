@@ -120,7 +120,7 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
                     "sqlite":"application/vnd.sqlite3","mp3":"audio/mpeg","tif":"image/tiff","dem":"application/octet-stream","gpkg":"application/geopackage+sqlite3"]
         guard let url = task.request.url, url.host == "app",
               let type = mime[url.pathExtension],
-              let root = Bundle.main.resourceURL?.appendingPathComponent("dist"),
+              let root = Bundle.main.resourceURL?.appendingPathComponent("dist").standardizedFileURL,
               let file = URL(string: url.path, relativeTo: root.appendingPathComponent(""))?.path,
               !file.contains("..") else {
             task.didFailWithError(URLError(.badURL))

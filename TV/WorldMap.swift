@@ -31,7 +31,6 @@ struct WorldView: Equatable {
     var lon=31.0,lat=27.0,zoom=1.0
     var flat=false
     var tilt=0.0
-    static let zooms=1.0...40.0
 }
 
 /// Places geographic points on the screen, matching the vertex shader in Earth.metal.
@@ -82,54 +81,14 @@ struct WorldProjection {
     }
 }
 
-/// Outlines of the land, thinned for each zoom so that drawing stays quick.
-enum Coast {
-    private static let rings:[[Position]]={
-        let raw=(try? JSONDecoder().decode([[Double]].self,from:Data(contentsOf:CollectionFiles.url("coast.json")))) ?? []
-        return raw.map { r in stride(from:0,to:r.count-1,by:2).map { Position(x:r[$0],y:r[$0+1]) } }
-    }()
-    private typealias Box=(west:Double,east:Double,south:Double,north:Double)
-    private static func box(_ r:[Position])->Box {(r.map(\.x).min() ?? 0,r.map(\.x).max() ?? 0,r.map(\.y).min() ?? 0,r.map(\.y).max() ?? 0)}
-    private static let fine=rings.map { ($0,box($0)) }
-    private static let coarse=fine.compactMap { ring,b->([Position],Box)? in
-        guard max(b.east-b.west,b.north-b.south)>0.6 else {return nil}
-        var out:[Position]=[]
-        for p in ring where out.last.map({ hypot($0.x-p.x,$0.y-p.y)>0.3 }) ?? true {out.append(p)}
-        if let first=ring.first {out.append(first)}
-        return (out,b)
-    }
-    static func path(_ projection:WorldProjection)->Path {
-        let view=projection.view,reach=projection.size.width/projection.radius*180/Double.pi*0.62
-        let wide=reach/max(0.2,cos(min(80,abs(view.lat)+reach/2)*Double.pi/180)),all=reach>70 || view.flat && view.zoom<2.5
-        var path=Path()
-        for (ring,box) in view.zoom<5 ? coarse:fine {
-            if !all {
-                if box.north<view.lat-reach || box.south>view.lat+reach {continue}
-                let middle=remainder((box.west+box.east)/2-view.lon,360)
-                if abs(middle)-(box.east-box.west)/2>wide {continue}
-            }
-            var points=ring
-            if !all,ring.count>200 {
-                points=[]
-                // Skip long stretches that lie outside the view.
-                for p in ring {
-                    let near=abs(p.y-view.lat)<reach && abs(remainder(p.x-view.lon,360))<wide
-                    if near {points.append(p)}
-                    else if !points.isEmpty {path.addPath(projection.path(points));points=[]}
-                }
-            }
-            if points.count>1 {path.addPath(projection.path(points))}
-        }
-        return path
-    }
-}
-
 /// The camera above the globe or world map. It glides to new places.
 @MainActor @Observable
 final class WorldCamera {
     private(set) var view=WorldView()
     @ObservationIgnored private var flight:(from:WorldView,to:WorldView,time:Double,duration:Double)?
     @ObservationIgnored var radius=500.0
+    /// Closest zoom. The relief of the globe is detailed enough for 240.
+    @ObservationIgnored var closest=240.0
 
     var target:WorldView {flight?.to ?? view}
     func set(flat:Bool) {view.flat=flat;flight=nil}
@@ -143,7 +102,7 @@ final class WorldCamera {
         var to=view
         to.lon=view.lon+remainder(lon-view.lon,360)
         to.lat=min(90,max(-90,lat))
-        to.zoom=min(WorldView.zooms.upperBound,max(WorldView.zooms.lowerBound,zoom))
+        to.zoom=min(closest,max(1,zoom))
         if UIAccessibility.isReduceMotionEnabled {view=to;return normalize()}
         flight=(view,to,0,duration ?? min(1.1,0.35+hypot(to.lon-view.lon,to.lat-view.lat)*0.006))
     }
@@ -158,7 +117,7 @@ final class WorldCamera {
         if input.move != .zero || input.zoom != 0 {
             flight=nil
             var next=view
-            next.zoom=min(WorldView.zooms.upperBound,max(WorldView.zooms.lowerBound,view.zoom*exp(input.zoom*dt*1.6)))
+            next.zoom=min(closest,max(1,view.zoom*exp(input.zoom*dt*1.6)))
             let degrees=900*dt/radius*180/Double.pi
             next.lon+=input.move.dx*degrees/max(0.3,cos(view.lat*Double.pi/180))
             next.lat=min(90,max(-90,view.lat-input.move.dy*degrees))
@@ -176,38 +135,14 @@ final class WorldCamera {
     private func normalize() {view.lon=remainder(view.lon,360)}
 }
 
-/// Six sharper relief tiles around the centre of the view.
-private struct ReliefTiles: Equatable {
-    var column=0,row=0
-    init?(_ view:WorldView) {
-        guard view.zoom>2.2 else {return nil}
-        column=((Int(((view.lon+180)/36-1).rounded(.down))%10)+10)%10
-        row=min(3,max(0,Int(((0.5-view.lat/180)*5-1).rounded())))
-    }
-    func image()->UIImage? {
-        let size=1080
-        guard let space=CGColorSpace(name:CGColorSpace.sRGB),
-              let ctx=CGContext(data:nil,width:3*size,height:2*size,bitsPerComponent:8,bytesPerRow:0,space:space,bitmapInfo:CGImageAlphaInfo.noneSkipLast.rawValue) else {return nil}
-        for y in 0..<2 {
-            for x in 0..<3 {
-                guard let tile=UIImage(contentsOfFile:CollectionFiles.url("earth-\((column+x)%10)-\(row+y).webp").path)?.cgImage else {return nil}
-                ctx.draw(tile,in:CGRect(x:x*size,y:(1-y)*size,width:size,height:size))
-            }
-        }
-        return ctx.makeImage().map { UIImage(cgImage:$0) }
-    }
-}
-
 struct WorldMap: View {
     let camera:WorldCamera
     let chart:Chart
     let opacity,gain:Double
     var tone:BattleTone?
     let marks:(inout GraphicsContext,WorldProjection)->Void
-    @State private var relief:UIImage?
     @State private var sheet:UIImage?
-    @State private var tiles:UIImage?
-    @State private var tileOrigin:ReliefTiles?
+    private let relief=GlobeRelief.shared
 
     private var sharp:Bool {chart.bounds != nil && camera.view.zoom>3.5}
     var body: some View {
@@ -215,10 +150,9 @@ struct WorldMap: View {
         ZStack {
             RadialGradient(colors:[Color(hex:"#1c4f57"),Color(hex:"#0a2229")],center:.center,startRadius:20,endRadius:1100)
             GeometryReader { geo in
-                if let relief,let dem=Elevation.globe {
+                if relief.ready,let dem=Elevation.globe {
                     let projection=WorldProjection(size:geo.size,view:view,gain:gain)
-                    WorldMesh(images:[sheet,relief,tiles],dem:dem,projection:projection,chart:sheet==nil ? .relief:chart,opacity:opacity,tone:tone,
-                              tiles:tiles==nil ? nil:tileOrigin.map { (Double($0.column),Double($0.row)) })
+                    WorldMesh(sheet:sheet,relief:relief,version:relief.version,dem:dem,projection:projection,chart:sheet==nil ? .relief:chart,opacity:opacity,tone:tone)
                     Canvas { ctx,_ in marks(&ctx,projection) }
                         .accessibilityHidden(true)
                         .onChange(of:projection.radius,initial:true) {camera.radius=projection.radius}
@@ -227,44 +161,38 @@ struct WorldMap: View {
                 }
             }
         }
-        .task {
-            relief=await Task.detached {Bundle.main.path(forResource:"earth-relief",ofType:"webp").flatMap { UIImage(contentsOfFile:$0) }}.value
-        }
+        .task {await relief.load()}
         .task(id:chart.id+(sharp ? "+":"")) {
             let chart=chart,sharp=sharp
             if !sharp {sheet=nil}
             let next=await Task.detached {chart.image(detail:sharp)}.value
             if !Task.isCancelled {sheet=next}
         }
-        .task(id:ReliefTiles(view)) {
-            guard let next=ReliefTiles(camera.view),next != tileOrigin else {return}
-            do {try await Task.sleep(for:.milliseconds(160))}catch{return}
-            let image=await Task.detached {next.image()}.value
-            if !Task.isCancelled,let image {tiles=image;tileOrigin=next}
-        }
     }
 }
 
 private struct WorldMesh: UIViewRepresentable {
-    let images:[UIImage?]
+    let sheet:UIImage?
+    let relief:GlobeRelief
+    let version:Int
     let dem:Elevation
     let projection:WorldProjection
     let chart:Chart
     let opacity:Double
     let tone:BattleTone?
-    let tiles:(Double,Double)?
     func makeUIView(context:Context)->MeshView {MeshView()}
     func updateUIView(_ view:MeshView,context:Context) {
-        let p=projection,rad=Float.pi/180
+        let p=projection,rad=Float.pi/180,scale=max(1,view.contentScaleFactor)
+        relief.request(p,scale:scale)
         let sheet=SIMD4(cos(Float(p.view.tilt)*rad),Float(opacity),Float(chart.meridian/360),chart.id.isEmpty ? 0:chart.bounds==nil ? 1:2)
         let b=chart.bounds ?? [0,0,360,180]
         let bounds=SIMD4(Float((b[0]+b[2])/720+0.5),Float(0.5-(b[1]+b[3])/360),Float((b[2]-b[0])/360),Float((b[3]-b[1])/180))
-        let detail=SIMD4(Float(tiles?.0 ?? 0),Float(tiles?.1 ?? 0),tiles==nil ? 0:1,Float(p.gain))
+        // Pixels for each degree and for each point of the web map, which is seen from closer up.
+        let detail=SIMD4(Float(p.radius*scale)*rad,Float(1.5*scale),0,Float(p.gain))
         let focus=SIMD4(Float(p.view.lon)*rad,Float(p.view.lat)*rad,p.view.flat ? 1:0,Float(dem.relief*p.gain))
         let ground=tone?.globe ?? [],colours=(0..<4).map { ground.isEmpty ? SIMD3<Float>.zero:ground[$0] }
-        // The web shader measures the scale in its own smaller pixels.
-        let extra:[Float]=[ground.isEmpty ? 0:1,tone?.id==BattleTone.original.id ? 0.88:1,Float(p.radius/1.5),0]
-        view.show(MeshScene(pipeline:"world",images:images,dem:dem,columns:720,rows:360) { size,cols,rows in
+        let extra:[Float]=[ground.isEmpty ? 0:1,tone?.id==BattleTone.original.id ? 0.88:1,0,0]
+        view.show(MeshScene(pipeline:"world",images:[self.sheet,nil,nil],textures:relief.textures,spots:relief.spots,dem:dem,columns:720,rows:360) { size,cols,rows in
             [SIMD4(cols,rows,Float(2*p.radius/size.width),Float(2*p.radius/size.height)),focus,sheet,bounds,detail]+zip(colours,extra).map { SIMD4($0,$1) }
         })
     }

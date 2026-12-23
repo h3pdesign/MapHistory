@@ -21,8 +21,8 @@ struct World {
     float4 focus;   // longitude, latitude, flat map, elevation scale
     float4 sheet;   // cosine of the tilt, opacity, first meridian, 0 none / 1 world / 2 regional
     float4 bounds;  // centre and size of a regional sheet in texture coordinates
-    float4 detail;  // first column and row of the relief tiles, available, exaggeration
-    float4 tones[4]; // map colours: land in shade and light, deep and shallow sea; w holds 1 if used, the darkening and the scale
+    float4 detail;  // pixels for each degree, pixels for each point of the web map, unused, exaggeration
+    float4 tones[4]; // map colours: land in shade and light, deep and shallow sea; w holds 1 if used and the darkening
 };
 struct WorldPoint {
     float4 position [[position]];
@@ -52,44 +52,91 @@ vertex WorldPoint worldVertex(uint id [[vertex_id]],constant World &w [[buffer(0
 }
 
 // Port of the web shader in src/atlasSurface.js. Keep the two in step.
-fragment float4 worldInk(WorldPoint p [[stage_in]],constant World &w [[buffer(0)]],
-                         texture2d<float> chart [[texture(0)]],texture2d<float> relief [[texture(1)]],
-                         texture2d<float> tiles [[texture(2)]],texture2d<float> heights [[texture(3)]]) {
+// Cubic B-spline from four linear samples. Smooth where a cell covers several pixels.
+static float4 taps(float2 f,thread float2 &a,thread float2 &b) {
+    float2 g=1-f,w0=g*g*g/6,w1=2.f/3-.5f*f*f*(2-f),w2=2.f/3-.5f*g*g*(2-g),w3=f*f*f/6;
+    a=-.5f+w1/(w0+w1);
+    b=1.5f+w3/(w2+w3);
+    return float4(w0+w1,w2+w3);
+}
+static float smoothWorld(texture2d<float> map,float2 p) {
+    float2 size=float2(map.get_width(),map.get_height()),q=p*size-.5f,base=floor(q),a,b;
+    float4 g=taps(q-base,a,b);
+    a=(base+a)/size;b=(base+b)/size;
+    #define TAP(x,y) map.sample(heightSampler,float2(x,y),level(0)).r
+    return g.y*(g.x*TAP(a.x,a.y)+g.z*TAP(b.x,a.y))+g.w*(g.x*TAP(a.x,b.y)+g.z*TAP(b.x,b.y));
+    #undef TAP
+}
+constant int reliefSlots=20;
+constant float tileSide=1080,tileFull=1084;
+static float smoothTile(texture2d_array<float> atlas,float2 at,uint slot,float below) {
+    float2 q=at-.5f,base=floor(q),a,b,size=float2(tileFull,tileFull*2);
+    float4 g=taps(q-base,a,b);
+    base.y+=below;
+    a=(base+a)/size;b=(base+b)/size;
+    #define TAP(x,y) atlas.sample(gridSampler,float2(x,y),slot,level(0)).r
+    return g.y*(g.x*TAP(a.x,a.y)+g.z*TAP(b.x,a.y))+g.w*(g.x*TAP(a.x,b.y)+g.z*TAP(b.x,b.y));
+    #undef TAP
+}
+
+fragment float4 worldInk(WorldPoint p [[stage_in]],constant World &w [[buffer(0)]],constant float4 *spots [[buffer(1)]],
+                         texture2d<float> chart [[texture(0)]],texture2d<float> cover [[texture(4)]],
+                         texture2d<float> shadeMap [[texture(5)]],texture2d<float> shoreMap [[texture(6)]],
+                         texture2d<float> seaMap [[texture(7)]],texture2d_array<float> atlas [[texture(8)]]) {
     float2 uv=p.uv;
+    float pixels=w.detail.x,density=w.detail.y,strength=min(1.5f,w.detail.w/3);
     bool regional=w.sheet.w>1.5f;
     float blend=w.sheet.w>.5f ? w.sheet.y:0;
-    float3 base=relief.sample(globeSampler,uv).rgb;
-    float2 cell=float2(10*fract(uv.x)-w.detail.x,5*uv.y-w.detail.y);
-    cell.x=cell.x-10*floor(cell.x/10);
-    cell/=float2(3,2);
-    float2 edge=min(cell,1-cell);
-    float3 sharp=tiles.sample(sheetSampler,cell,gradient2d(dfdx(uv)*float2(10.f/3,2.5f),dfdy(uv)*float2(10.f/3,2.5f))).rgb;
-    base=mix(base,sharp,w.detail.z*smoothstep(0.f,.004f,min(edge.x,edge.y)));
 
-    float ocean=smoothstep(.03f,.16f,base.b-base.r);
-    float depth=clamp((base.g-.43f)*3.1f,0.f,1.f);
-    float cover=regional ? 0:blend;
-    // The relief's land is close to white. Deepen it where no chart covers it.
-    float3 land=mix(pow(base,float3(1.65f))*float3(.88f,.87f,.84f),base,cover);
-    float3 shallow=mix(float3(.22f,.55f,.57f),float3(.26f,.64f,.65f),cover);
-    float3 polar=float3(.92f,.855f,.72f)*(.32f+.8f*base.g);
-    float3 deep=float3(.045f,.20f,.25f);
-    if(w.tones[0].w>.5f) {
-        // Keep the relief's light and shade and a little of its own colour.
-        float light=smoothstep(.12f,.86f,dot(land,float3(.2126f,.7152f,.0722f)));
-        // Close up the relief is coarser than the screen, so soften it.
-        float near=smoothstep(2000.f,8000.f,w.tones[2].w);
-        light=mix(light,.7f,.45f*near);
-        land=mix(land,mix(w.tones[0].rgb,w.tones[1].rgb,light),(.8f+.12f*near)*(1-cover));
-        deep=mix(w.tones[2].rgb,deep,cover);
-        shallow=mix(w.tones[3].rgb,shallow,cover);
+    // Shaded relief, distance to the shore in cells and cells per pixel, from the sharpest tile here.
+    float overview=shadeMap.sample(globeSampler,uv).r,softShade=smoothWorld(shadeMap,uv),rate=15/pixels;
+    float3 ground=float3(rate<.8f ? mix(softShade,overview,smoothstep(.4f,.8f,rate)):overview,shoreMap.sample(globeSampler,uv).r,rate);
+    float2 place=float2(fract(uv.x)*360-180,90-uv.y*180);
+    float3 best=float3(0,0,1e3f);
+    int slot=-1;
+    for(int i=0;i<reliefSlots;i++) {
+        float3 s=spots[i].xyz;
+        if(s.z>0 && s.z<best.z && place.x>=s.x && place.x<s.x+s.z && place.y<=s.y && place.y>s.y-s.z) {best=s;slot=i;}
     }
-    base=mix(land,mix(deep,shallow,depth),ocean)*mix(w.tones[1].w,1.f,cover);
+    if(slot>=0) {
+        rate=tileSide/best.z/pixels;
+        float2 at=float2(place.x-best.x,best.y-place.y)*tileSide/best.z+2;
+        float light=atlas.sample(gridSampler,at/float2(tileFull,tileFull*2),uint(slot),level(0)).r;
+        if(rate<.8f)light=mix(smoothTile(atlas,at,uint(slot),0),light,smoothstep(.4f,.8f,rate));
+        ground=float3(light,smoothTile(atlas,at,uint(slot),tileFull),rate);
+    }
+    float relief=1+(ground.x*1.1f-.6f)*.88f*strength;
+    float shoreline=(ground.y-.5f)*16/clamp(ground.z,.02f,1.6f);
+    float ocean=clamp(.5f-shoreline,0.f,1.f);
+    float depth=smoothWorld(seaMap,uv);
+    // Regional sheets leave most of the relief uncovered.
+    float covered=regional ? 0:blend;
+    float3 land=cover.sample(globeSampler,uv).rgb;
+    // Land cover is close to white. Deepen it where no chart covers it.
+    land=mix(pow(land,float3(1.65f))*float3(.91f,.90f,.87f),land,covered);
+    float3 deep=float3(.045f,.20f,.25f);
+    float3 shallow=mix(float3(.22f,.55f,.57f),float3(.26f,.64f,.65f),covered);
+    if(w.tones[0].w>.5f) {
+        float light=smoothstep(.12f,.86f,dot(land,float3(.2126f,.7152f,.0722f)));
+        land=mix(land,mix(w.tones[0].rgb,w.tones[1].rgb,light),.8f*(1-covered));
+        deep=mix(w.tones[2].rgb,deep,covered);
+        shallow=mix(w.tones[3].rgb,shallow,covered);
+    }
+    // The sea floor is coarser than the land everywhere, so one grid serves all levels.
+    float floorLight=1+(softShade*1.1f-.6f)*strength;
+    float3 water=mix(deep,shallow,mix(.3f,.78f,depth))*mix(1.f,floorLight,.4f);
+    // A lighter band and a fine line keep the coast crisp.
+    float rim=1-smoothstep(0.f,1.6f,abs(shoreline)/density);
+    // The stored distance ends after eight cells, so the band must fade out before that.
+    float band=min(7.f,7.5f/clamp(ground.z,.02f,1.6f)/density);
+    water*=1+.10f*(1-smoothstep(0.f,band,-shoreline/density));
+    float3 base=mix(land,water,ocean)*mix(w.tones[1].w,1.f,covered);
+    base*=1-.34f*rim*smoothstep(12.f,40.f,pixels/density);
 
     float3 color=base;
+    float amount=0;
     if(blend>0) {
         float4 ink;
-        float amount;
         if(regional) {
             float2 sheet=float2(fract(uv.x-w.bounds.x+.5f)-.5f,uv.y-w.bounds.y)/w.bounds.zw+.5f;
             ink=chart.sample(sheetSampler,sheet);
@@ -102,17 +149,14 @@ fragment float4 worldInk(WorldPoint p [[stage_in]],constant World &w [[buffer(0)
             ink=chart.sample(globeSampler,sheet);
             float margin=min(sheet.y,1-sheet.y);
             amount=blend*smoothstep(0.f,.045f,margin);
+            float3 polar=float3(.92f,.855f,.72f)*(.32f+.8f*base.g);
             base=mix(base,polar,blend*(1-smoothstep(0.f,.065f,margin)));
         }
         color=mix(base,ink.rgb,amount);
         color*=1-amount*(1-amount)*2.5f*max(0.f,.83f-ink.g);
     }
-    float2 s=float2(1.f/3600,1.f/1800);
-    float east=heights.sample(heightSampler,uv+float2(s.x,0)).r-heights.sample(heightSampler,uv-float2(s.x,0)).r;
-    float north=heights.sample(heightSampler,uv-float2(0,s.y)).r-heights.sample(heightSampler,uv+float2(0,s.y)).r;
-    float2 slope=float2(east/max(.15f,sin(uv.y*M_PI_F)),north)*w.detail.w*8160/22240;
-    float facing=dot(normalize(float3(-slope,1)),normalize(float3(-.72f,.63f,.58f)));
-    color*=clamp(1+.66f*(facing-.518f),.72f,1.23f);
+    // Terrain light lies over a chart too. Leave the engraved sea untouched.
+    color*=mix(1.f,mix(relief,clamp(relief,.72f,1.2f),amount),1-ocean);
     if(w.focus.z<.5f) {
         float3 n=normalize(p.normal);
         float light=dot(n,normalize(float3(-.48f,.55f,.88f)));

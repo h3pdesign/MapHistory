@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		1C0F39A5E661211A3706F583 /* QuestionsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8DC45E3F340AE13EB12451 /* QuestionsTV.swift */; };
-		21F2254887C88DE929D418C8 /* earth-relief.webp in Resources */ = {isa = PBXBuildFile; fileRef = B00B5E4CB6555C6539AF1F8F /* earth-relief.webp */; };
 		353D57EC6BC64180B7CBFD32 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 80631FB29E16128A028F46ED /* Assets.xcassets */; };
 		42C0E121A6EC2E1CCA9C3A44 /* Earth.metal in Sources */ = {isa = PBXBuildFile; fileRef = 6EDF663117A8544AC9B674AD /* Earth.metal */; };
 		4EDFECD9D0B906992414EBC6 /* WorldMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BFD3CDFFA30716ECDC55B80 /* WorldMap.swift */; };
@@ -30,6 +29,7 @@
 		ED5859D4246190E6F4410BBE /* TerrainModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1E1E0718D7ED072DD24A09 /* TerrainModel.swift */; };
 		FA1D7874157153C143BD4D1B /* BattleTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8DD84B3CF5DBB7C4ABAFE18 /* BattleTV.swift */; };
 		FCC1338724ABD5175B49B7F6 /* AtlasTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CB2B8F1F95BD1C831868D93 /* AtlasTV.swift */; };
+		FCDA8FBA5937D56628089E3C /* GlobeRelief.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DCB18398A2CF48A80ACC010 /* GlobeRelief.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -53,13 +53,13 @@
 		6C916DB4CD968B287A70A408 /* MapHistoryTVTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MapHistoryTVTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6EDF663117A8544AC9B674AD /* Earth.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Earth.metal; sourceTree = "<group>"; };
 		7684E21EEE28CDDEB8FE5D50 /* Timeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Timeline.swift; sourceTree = "<group>"; };
+		7DCB18398A2CF48A80ACC010 /* GlobeRelief.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobeRelief.swift; sourceTree = "<group>"; };
 		80631FB29E16128A028F46ED /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8CB2B8F1F95BD1C831868D93 /* AtlasTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtlasTV.swift; sourceTree = "<group>"; };
 		9405AE3105C31D203C87F938 /* MapHistoryTV.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MapHistoryTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A272BEC276DCA570433A3A23 /* MapHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistory.swift; sourceTree = "<group>"; };
 		A70C49BED8CD27D970DF718C /* expeditions.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = expeditions.sqlite; sourceTree = "<group>"; };
 		AB8DC45E3F340AE13EB12451 /* QuestionsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionsTV.swift; sourceTree = "<group>"; };
-		B00B5E4CB6555C6539AF1F8F /* earth-relief.webp */ = {isa = PBXFileReference; path = "earth-relief.webp"; sourceTree = "<group>"; };
 		BC1E1E0718D7ED072DD24A09 /* TerrainModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerrainModel.swift; sourceTree = "<group>"; };
 		CB858E4143C26F96BEFC0B94 /* MapHistory.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MapHistory.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CFAE0307A9FE6E11BA7AB95E /* Archive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Archive.swift; sourceTree = "<group>"; };
@@ -124,7 +124,6 @@
 		AABB93A3AEC884B2A6F8640C /* public */ = {
 			isa = PBXGroup;
 			children = (
-				B00B5E4CB6555C6539AF1F8F /* earth-relief.webp */,
 				1FE52F5F06E1A92C361226F9 /* sharpe1847.webp */,
 			);
 			path = public;
@@ -140,6 +139,7 @@
 				E8DD84B3CF5DBB7C4ABAFE18 /* BattleTV.swift */,
 				E110BFF204C35B8073C07433 /* Collections.swift */,
 				6EDF663117A8544AC9B674AD /* Earth.metal */,
+				7DCB18398A2CF48A80ACC010 /* GlobeRelief.swift */,
 				3C9805C8FDAF304C33D5386B /* Input.swift */,
 				D943E6F203C95809FDCE04E8 /* MapHistoryTV.swift */,
 				AB8DC45E3F340AE13EB12451 /* QuestionsTV.swift */,
@@ -269,7 +269,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				69B17993CE9AB3228E344D90 /* Assets.xcassets in Resources */,
-				21F2254887C88DE929D418C8 /* earth-relief.webp in Resources */,
 				6D1D21EEBEA434388BC25800 /* events.sqlite in Resources */,
 				D6EBC2607E936D024654D8E5 /* expeditions.sqlite in Resources */,
 				C7311D2F79FC47ED76DAE259 /* sharpe1847.webp in Resources */,
@@ -354,6 +353,7 @@
 				FA1D7874157153C143BD4D1B /* BattleTV.swift in Sources */,
 				8D98EA8B867D253451223566 /* Collections.swift in Sources */,
 				42C0E121A6EC2E1CCA9C3A44 /* Earth.metal in Sources */,
+				FCDA8FBA5937D56628089E3C /* GlobeRelief.swift in Sources */,
 				57F0138D8AAD7B5706FA2E45 /* Input.swift in Sources */,
 				BFA527468A83382042E8D87D /* MapHistoryTV.swift in Sources */,
 				1C0F39A5E661211A3706F583 /* QuestionsTV.swift in Sources */,
@@ -595,6 +595,7 @@
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				ENABLE_USER_SELECTED_FILES = readwrite;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -621,6 +622,7 @@
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				ENABLE_USER_SELECTED_FILES = readwrite;
 				GENERATE_INFOPLIST_FILE = YES;
