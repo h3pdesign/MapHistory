@@ -1,0 +1,102 @@
+{
+  "leitfrage": {
+    "de": "Wie etablierte sich soziale Hierarchie in der Jungsteinzeit?",
+    "en": "How did social hierarchy become established in the Neolithic?"
+  },
+  "einleitung": {
+    "de": "Grundlage ist die Dissertation „Soziale Räume und Strukturen“. Sie setzt Hierarchie nicht voraus, sondern fragt, wie soziale Unterschiede zwischen 4000 und 1700 v. Chr. entstanden, sich verfestigten oder wieder aufgehoben wurden. Sechs Teilfragen übersetzen das in Prüfungen an realen, offenen Daten. Die Regeln standen vor der Auswertung fest.",
+    "en": "The basis is the dissertation “Soziale Räume und Strukturen” (Social Spaces and Structures). It does not presuppose hierarchy but asks how social differences arose, hardened or dissolved between 4000 and 1700 BCE. Six questions turn this into tests on real, open data. The rules were fixed before the analysis."
+  },
+  "fazit": {
+    "de": [
+      "Eine feste, überregionale Hierarchie lässt sich mit diesen Daten nicht nachweisen. Drei Befunde sind für die Leitfrage aber wichtig.",
+      "In Falbygden wurden die Gräber kleiner und zugleich ungleicher: Die jüngeren Steinkisten unterscheiden sich in der Größe stärker voneinander als die älteren Ganggräber. Das passt zu wachsenden Unterschieden zwischen Grabgemeinschaften, beweist aber keinen Rang.",
+      "Die Steinkisten liegen auffällig nahe bei den alten Ganggräbern. Alte Monumente könnten also genutzt worden sein, um Zugehörigkeit oder Ansprüche zu begründen. Derselbe Untergrund und dasselbe Baumaterial können das Muster ebenfalls erklären.",
+      "Die fünf ausgewerteten Regionen verlaufen zeitlich verschieden. Einen gemeinsamen Zeitpunkt, an dem sich Hierarchie überall durchsetzte, stützen die Daten nicht."
+    ],
+    "en": [
+      "These data do not demonstrate a fixed, supra-regional hierarchy. Three findings still matter for the main question.",
+      "In Falbygden graves became smaller and at the same time more unequal: the later stone cists differ more in size than the older passage graves. This fits growing differences between burial communities but does not prove rank.",
+      "The stone cists lie strikingly close to the old passage graves. Old monuments may have been used to support belonging or claims. The same bedrock and building material could also explain the pattern.",
+      "The five regions analysed follow different courses through time. The data do not support a single moment at which hierarchy took hold everywhere."
+    ]
+  },
+  "fragen": [
+    {
+      "id": "F1", "region": "FAL", "ergebnis": "gestuetzt", "bezug": "2.7 (1), 1.3 H4, 1.11 H2",
+      "titel": {"de": "Wurde der Bauaufwand für Gräber ungleicher?", "en": "Did the effort spent on graves become more unequal?"},
+      "erwartung": {"de": "Bei zunehmender Hierarchie unterscheiden sich die jüngeren Steinkisten (2400–1700 v. Chr.) in der Größe stärker als die älteren Ganggräber (3350–3000 v. Chr.).", "en": "With growing hierarchy, the later stone cists (2400–1700 BCE) differ more in size than the older passage graves (3350–3000 BCE)."},
+      "gegen": {"de": "Steinkisten wurden über einen längeren Zeitraum und für verschiedene Bestattungssitten gebaut. Auch das streut die Größen.", "en": "Stone cists were built over a longer period and for different burial customs. That also spreads their sizes."},
+      "befund": {"de": "Ja. Der Gini-Koeffizient der Kammerlänge steigt von {F1.gini_alt:2} auf {F1.gini_jung:2} (Differenz {F1.differenz:2}, 95 %: {F1.intervall.0:2} bis {F1.intervall.1:2}, {F1.p:p}). Zugleich sinkt der Median der Länge von {F1.median.passage_grave:1} auf {F1.median.stone_cist:1} m.", "en": "Yes. The Gini coefficient of chamber length rises from {F1.gini_alt:2} to {F1.gini_jung:2} (difference {F1.differenz:2}, 95 %: {F1.intervall.0:2} to {F1.intervall.1:2}, {F1.p:p}). Median length falls from {F1.median.passage_grave:1} to {F1.median.stone_cist:1} m."},
+      "bedeutung": {"de": "Die Unterschiede im Bauaufwand wachsen, aber auf kleinerem Niveau. Die größten Anlagen gehören weiter zu den alten Gemeinschaftsgräbern. Das spricht eher für mehr Unterschiede zwischen Gruppen als für eine Elite, die immer größere Monumente baut.", "en": "Differences in building effort grow, but on a smaller scale. The largest structures still belong to the old collective tombs. This points to more variation between groups rather than an elite building ever larger monuments."},
+      "grenzen": {"de": "Maße liegen nur für {F1.n_alt} von {F1.gesamt.passage_grave} Ganggräbern und {F1.n_jung} von {F1.gesamt.stone_cist} Steinkisten vor. Sie stammen aus Beschreibungen des Registers und wurden automatisch gelesen und durchgesehen. Kammergröße misst Bauaufwand, nicht Reichtum. Grabbeigaben fehlen.", "en": "Dimensions exist for only {F1.n_alt} of {F1.gesamt.passage_grave} passage graves and {F1.n_jung} of {F1.gesamt.stone_cist} stone cists. They were read automatically from register descriptions and then reviewed. Chamber size measures building effort, not wealth. Grave goods are missing."},
+      "abbildung": {"de": "Kammerlängen und Lorenzkurven der Gräber in Falbygden. Je weiter die Kurve unter der Diagonale liegt, desto ungleicher.", "en": "Chamber lengths and Lorenz curves of the graves in Falbygden. The further a curve lies below the diagonal, the more unequal."}
+    },
+    {
+      "id": "F2", "region": "FAL", "ergebnis": "offen", "bezug": "2.7 (2), 1.3 H3, H6",
+      "titel": {"de": "Bilden die größten Ganggräber eine räumliche Rangordnung?", "en": "Do the largest passage graves form a spatial ranking?"},
+      "erwartung": {"de": "Bei konkurrierenden Zentren halten die größten Gräber Abstand voneinander, kleinere liegen dazwischen.", "en": "With competing centres, the largest graves keep their distance and smaller ones lie in between."},
+      "gegen": {"de": "Größe hängt vom Baumaterial, von der Gruppengröße oder vom Bauzeitpunkt ab und folgt keiner räumlichen Ordnung.", "en": "Size depends on building material, group size or date of construction and follows no spatial order."},
+      "befund": {"de": "Nicht nachgewiesen. Die {F2.k} längsten von {F2.n} gemessenen Ganggräbern liegen im Mittel {F2.abstand_m:0} m vom nächsten Grab dieser Gruppe entfernt. Bei zufälliger Verteilung wären es {F2.null_mittel:0} m ({F2.p:p}).", "en": "Not demonstrated. The {F2.k} longest of {F2.n} measured passage graves lie on average {F2.abstand_m:0} m from the nearest one of that group. Random allocation would give {F2.null_mittel:0} m ({F2.p:p})."},
+      "bedeutung": {"de": "Es gibt kein Netz gleichmäßig verteilter Zentren. Das größte Zehntel liegt sogar enger beisammen als erwartet. Das ist nur ein Hinweis, passt aber zu Sjögren (2010), nach dem die größten Anlagen eher in der Mitte des Gebiets liegen, etwa bei Karleby.", "en": "There is no network of evenly spaced centres. The largest tenth even lies closer together than expected. This is only a hint, but it fits Sjögren (2010), who places the largest tombs near the centre of the area, for example at Karleby."},
+      "grenzen": {"de": "Nur Gräber mit vollständigen Maßen zählen. Zerstörte und unvermessene Anlagen fehlen und können das Muster verändern.", "en": "Only graves with complete dimensions count. Destroyed and unmeasured tombs are missing and could change the pattern."},
+      "abbildung": {"de": "Links: gemessene Ganggräber in Falbygden, Kreisgröße nach Kammerlänge, das längste Viertel gefüllt. Rechts: beobachteter Abstand gegen {perm} zufällige Verteilungen.", "en": "Left: measured passage graves in Falbygden, circle size by chamber length, longest quarter filled. Right: observed distance against {perm} random allocations."}
+    },
+    {
+      "id": "F3", "region": "FAL", "ergebnis": "gestuetzt", "bezug": "1.3 H1, 7.9, 7.10",
+      "titel": {"de": "Suchten jüngere Gräber die Nähe der alten Monumente?", "en": "Were later graves placed close to old monuments?"},
+      "erwartung": {"de": "Wenn alte Monumente Ansprüche und Zugehörigkeit begründeten, liegen die jüngeren Steinkisten näher an Ganggräbern als andere Denkmäler.", "en": "If old monuments supported claims and belonging, the later stone cists lie closer to passage graves than other monuments do."},
+      "gegen": {"de": "Beide Grabformen brauchen Steinplatten. Kalkstein und guter Boden könnten sie an dieselben Orte gebunden haben.", "en": "Both types need stone slabs. Limestone and good soil could have tied them to the same places."},
+      "befund": {"de": "Ja. Im Umkreis von 5 km liegen Steinkisten im Median {F3.median_m:0} m vom nächsten Ganggrab entfernt, andere Denkmäler {F3.median_vergleich_m:0} m ({F3.p:p}). Das gilt auch ohne Abstände unter 150 m und beim Vergleich nur mit Hügeln.", "en": "Yes. Within 5 km, stone cists lie a median {F3.median_m:0} m from the nearest passage grave, other monuments {F3.median_vergleich_m:0} m ({F3.p:p}). This also holds without distances below 150 m and when compared with mounds only."},
+      "bedeutung": {"de": "Alte Grabplätze blieben Bezugspunkte. {F3.nachnutzung.graeber_spaet} von {F3.nachnutzung.graeber} Ganggräbern mit 14C-Daten enthalten außerdem Proben, die sicher jünger als 2400 v. Chr. sind. Der Rückgriff auf Vorfahren ist ein möglicher Weg, Vorrang zu begründen. Er kann aber ebenso gemeinschaftlich gewesen sein.", "en": "Old burial places remained points of reference. {F3.nachnutzung.graeber_spaet} of {F3.nachnutzung.graeber} passage graves with radiocarbon dates also contain samples that are securely later than 2400 BCE. Reference to ancestors is one possible way to justify precedence. It may equally have been communal."},
+      "grenzen": {"de": "{F3.ausserhalb} der 355 Steinkisten liegen weiter als 5 km von jedem Ganggrab entfernt und zählen hier nicht. Die Geologie ist nicht geprüft. Die Vergleichsdenkmäler sind meist jünger. Einzelne Steinkisten können falsch bestimmte Ganggräber sein.", "en": "{F3.ausserhalb} of the 355 stone cists lie more than 5 km from any passage grave and are not counted. Geology has not been tested. Most comparison monuments are later. Some stone cists may be misidentified passage graves."},
+      "abbildung": {"de": "Links: Anteil der Denkmäler, die bis zum angegebenen Abstand vom nächsten Ganggrab liegen. Rechts: beobachteter Median gegen {perm} zufällige Zuordnungen.", "en": "Left: share of monuments within the given distance of the nearest passage grave. Right: observed median against {perm} random allocations."}
+    },
+    {
+      "id": "F4", "region": "ORK", "ergebnis": "offen", "bezug": "1.3 H1, 1.11 H4, 2.7 (5)",
+      "titel": {"de": "Blieben Grabmonumente länger in Gebrauch als Siedlungen?", "en": "Did burial monuments stay in use longer than settlements?"},
+      "erwartung": {"de": "Wenn Monumente soziale Ordnung über Generationen festhielten, streuen ihre 14C-Daten über längere Zeit als die von Siedlungen.", "en": "If monuments fixed social order across generations, their radiocarbon dates spread over a longer time than those of settlements."},
+      "gegen": {"de": "Spätere Nachnutzung, altes Holz und die Auswahl der Proben verlängern scheinbar die Nutzung.", "en": "Later reuse, old wood and sample selection make use appear longer."},
+      "befund": {"de": "Nicht nachgewiesen. Innerhalb der Regionen streuen die Daten von Gräbern im Mittel sogar über {F4.differenz:abs} Jahre weniger als die von Siedlungen. Der Unterschied liegt im Zufallsbereich ({F4.p:p}; {F4.n.grave} Gräber, {F4.n.settlement} Siedlungen).", "en": "Not demonstrated. Within regions, dates from graves even spread over {F4.differenz:abs} years less on average than those from settlements. The difference is within the range of chance ({F4.p:p}; {F4.n.grave} graves, {F4.n.settlement} settlements)."},
+      "bedeutung": {"de": "Dass Monumente dauerhafter waren als Wohnplätze, zeigen diese Daten nicht. Damit fehlt ein Beleg dafür, dass sie eine feste Ordnung über Generationen trugen.", "en": "These data do not show that monuments lasted longer than dwelling places. Evidence that they carried a fixed order across generations is therefore missing."},
+      "grenzen": {"de": "Viele wichtige Plätze, darunter Skara Brae, haben in den Datenbanken keinen Befundtyp und zählen nicht mit. Mit 24 Siedlungen findet der Test nur große Unterschiede.", "en": "Many important sites, including Skara Brae, have no feature type in the databases and are left out. With 24 settlements the test only finds large differences."},
+      "abbildung": {"de": "Links: Spanne von drei zufällig gezogenen 14C-Daten je Fundplatz, Strich = Median. Rechts: beobachteter Unterschied gegen {perm} zufällige Zuordnungen.", "en": "Left: span of three randomly drawn radiocarbon dates per site, line = median. Right: observed difference against {perm} random allocations."}
+    },
+    {
+      "id": "F5", "region": "FAL", "ergebnis": "offen", "bezug": "1.3 H2, 1.11 H1",
+      "titel": {"de": "Konzentrieren sich Streitäxte und Dolche stärker als Beile?", "en": "Are battle axes and daggers more concentrated than work axes?"},
+      "erwartung": {"de": "Wenn Statusobjekte kontrolliert wurden, kommen Streitäxte und Dolche an weniger Orten vor als Beile.", "en": "If status objects were controlled, battle axes and daggers occur in fewer places than work axes."},
+      "gegen": {"de": "Einzelfunde spiegeln Ackerbau, Sammler und Meldeverhalten. Dolche waren auch Gebrauchsgerät.", "en": "Stray finds reflect farming, collectors and reporting. Daggers were also everyday tools."},
+      "befund": {"de": "Nicht nachgewiesen. 100 Streitäxte und Dolche verteilen sich auf {F5.felder_status:0} Felder von 5 × 5 km, 100 Beile auf {F5.felder_beile:0} ({F5.p:p}).", "en": "Not demonstrated. 100 battle axes and daggers are spread over {F5.felder_status:0} squares of 5 × 5 km, 100 work axes over {F5.felder_beile:0} ({F5.p:p})."},
+      "bedeutung": {"de": "Ein Hinweis auf kontrollierte Verteilung fehlt. Streitäxte allein liegen etwas enger beisammen, aber nicht deutlich genug.", "en": "There is no sign of controlled distribution. Battle axes alone are slightly more clustered, but not clearly enough."},
+      "grenzen": {"de": "Der Test ersetzt keine Grabinventare. Ob seltene Güter ungleich auf Tote verteilt waren (H2), bleibt offen. Fundorte sind oft nur auf etwa 500 m bekannt, und viele Museumsfunde fehlen im Register.", "en": "The test does not replace grave inventories. Whether rare goods were unequally distributed among the dead (H2) remains open. Find spots are often known only to about 500 m, and many museum finds are missing from the register."},
+      "abbildung": {"de": "Einzelfunde im Gebiet um Falbygden nach Gerät und beobachteter Unterschied gegen {perm} zufällige Zuordnungen.", "en": "Stray finds in the area around Falbygden by type, and the observed difference against {perm} random allocations."}
+    },
+    {
+      "id": "F6", "region": "WES", "ergebnis": "gestuetzt", "bezug": "1.3 H5",
+      "titel": {"de": "Verlief der Wandel in allen Regionen gleich?", "en": "Did change follow the same course in every region?"},
+      "erwartung": {"de": "Ein überregionaler Prozess ergäbe ähnliche Verläufe der 14C-Daten. Regionale Pfade ergäben Abweichungen.", "en": "A supra-regional process would give similar radiocarbon curves. Regional paths would give deviations."},
+      "gegen": {"de": "Die Forschung hat in jeder Region andere Zeiten und Fundarten bevorzugt untersucht und datiert.", "en": "Research has favoured and dated different periods and site types in each region."},
+      "befund": {"de": "Nein. Alle fünf Regionen weichen vom gemeinsamen Verlauf ab (nach Korrektur p höchstens {F6.p_holm.FAL:3}). Seeland hat mehr Daten vor etwa 3100, Wessex nach 2500 v. Chr. Orkney setzt spät ein, der westdeutsche Korridor fällt nach 2450 ab.", "en": "No. All five regions deviate from the common curve (corrected p at most {F6.p_holm.FAL:3}). Zealand has more dates before about 3100, Wessex after 2500 BCE. Orkney starts late, and the western German corridor declines after 2450."},
+      "bedeutung": {"de": "Das stützt die Annahme regional verschiedener Pfade. Hierarchie sollte deshalb je Region erklärt werden und nicht über eine einzige Epochengrenze.", "en": "This supports the assumption of different regional paths. Hierarchy should therefore be explained region by region and not through a single period boundary."},
+      "grenzen": {"de": "Die Kurven zeigen datierte Aktivität, weder Bevölkerung noch Rang. Unterschiedliche Forschungsschwerpunkte sind nicht herausgerechnet. Die Altmark fehlt, weil nur 15 offene 14C-Daten vorliegen.", "en": "The curves show dated activity, neither population nor rank. Different research priorities are not removed. The Altmark is missing because only 15 open radiocarbon dates exist."},
+      "abbildung": {"de": "Verlauf der 14C-Daten je Region (Linie) gegen den Bereich, der bei gleichem Verlauf zu erwarten wäre (grau, 95 %). Farbig: mehr oder weniger Daten als erwartet.", "en": "Course of radiocarbon dates per region (line) against the range expected under a common course (grey, 95 %). Coloured: more or fewer dates than expected."}
+    }
+  ],
+  "luecken": [
+    {"de": ["Seltene Güter in Gräbern (H2)", "Es fehlen Grabinventare mit Beigaben je Bestattung."], "en": ["Rare goods in graves (H2)", "Grave inventories with goods per burial are missing."]},
+    {"de": ["Vermittelnde Orte im Netzwerk (H3)", "Es fehlen belegte Beziehungen zwischen Fundplätzen, etwa Rohstoffherkunft."], "en": ["Mediating places in the network (H3)", "Documented relationships between sites, such as raw material sources, are missing."]},
+    {"de": ["Dauerhafte Rangpositionen (H6)", "Braucht dieselben Beziehungen in mehreren Zeitschnitten."], "en": ["Lasting positions of rank (H6)", "Requires the same relationships in several time slices."]},
+    {"de": ["Verwandtschaft und Vererbung", "Offene aDNA- und Isotopendaten sind noch nicht eingearbeitet."], "en": ["Kinship and inheritance", "Open aDNA and isotope data have not been included yet."]},
+    {"de": ["Altmark", "Zu wenige offene 14C-Daten. Gesperrte Angaben sind nicht verwendet."], "en": ["Altmark", "Too few open radiocarbon dates. Restricted records are not used."]}
+  ],
+  "quellen": [
+    ["p3k14c: Bird u. a. 2022, Scientific Data 9, 27 (CC0)", "https://github.com/people3k/p3k14c"],
+    ["XRONOS: Roe u. a. 2025, JCAA 8(1), 242–263 (CC BY 4.0)", "https://xronos.ch"],
+    ["Riksantikvarieämbetet (KMR), Aufbereitung: Bilotti 2024, Zenodo 14178353 (CC0)", "https://zenodo.org/records/14178353"],
+    ["Bilotti 2024, Journal of Open Archaeology Data 12, 13", "https://doi.org/10.5334/joad.135"],
+    ["Sjögren 2010, Journal of Neolithic Archaeology 12", "https://doi.org/10.12766/jna.2010.39"],
+    ["Crema u. a. 2016, PLoS ONE 11(4), e0154809", "https://doi.org/10.1371/journal.pone.0154809"],
+    ["Reimer u. a. 2020 (IntCal20), Radiocarbon 62", "https://doi.org/10.1017/RDC.2020.41"]
+  ]
+}

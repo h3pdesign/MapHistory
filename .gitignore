@@ -4,3 +4,4 @@ dist/
 build/
 xcuserdata/
 *.xcuserstate
+__pycache__/
