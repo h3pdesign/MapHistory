@@ -101,7 +101,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     panel.firstElementChild.textContent=t('Civilisation & region','Kulturraum & Region')
     search.placeholder=t('Event, person or place','Ereignis, Person oder Ort')
     panel.querySelector('label span').textContent=t('Highlights only','Nur Höhepunkte')
-    panel.querySelector('small').textContent=t('Selected events · approximate locations. Negative years indicate BCE.','Auswahl · ungefähre Orte. Negative Jahre liegen vor Christus.')
+    panel.querySelector(':scope>small').textContent=t('Selected events · approximate locations. Drag on the lower strip to choose years.','Auswahl · ungefähre Orte. Ziehen Sie auf dem unteren Streifen, um Jahre zu wählen.')
     q('historyDB').textContent=t('Download SQLite','SQLite laden')
     routeLabel(routeCount)
     for(const [id,label] of Object.entries({historyArea:panel.firstElementChild.textContent,historyKind:kind.options[0].text,historySearch:search.placeholder,eraPrev:t('Previous event','Vorheriges Ereignis'),eraNext:t('Next event','Nächstes Ereignis'),eventScrub:t('Timeline','Zeitleiste'),eraOverview:t('Visible years: arrow keys move, plus and minus zoom','Sichtbare Jahre: Pfeiltasten verschieben, Plus und Minus zoomen'),hideEvent:t('Close','Schließen'),clearRoutes:t('Remove routes','Routen entfernen')})){

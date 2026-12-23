@@ -1,5 +1,5 @@
 #atlas:not(.historical) :is(.historyPanel,.historyDock,.historyMarkers,.eventCard){display:none}
-#atlas[open].historical:not(.immersive){grid-template-rows:64px minmax(0,1fr) 212px}
+#atlas[open].historical:not(.immersive){grid-template-rows:64px minmax(0,1fr) 220px}
 .historical .atlasPanel{grid-row:2/4}
 .historyPanel{display:grid;gap:10px;margin-bottom:24px;padding:0;border:0}
 .historyPanel .atlasHeading{margin:0}
@@ -47,7 +47,7 @@
  #atlas[open].historical:not(.immersive){grid-template-rows:56px minmax(150px,42%) 146px minmax(0,1fr)}
  .historical .atlasPanel{grid-row:4}
  .historyDock{grid-column:1;grid-row:3;padding:6px 10px}
- .eraRow strong{font-size:14px}
+ .eraRow strong{font-size:13px;white-space:nowrap}
  #eraLanes{height:58px;margin:4px 0}
  #eraOverview{height:26px}
  .eventCard{top:5px;left:6px;padding:9px;font-size:12px;max-width:66%;max-height:68%}
