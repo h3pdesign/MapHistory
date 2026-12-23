@@ -34,7 +34,7 @@ F7 bis F10 werden als eigene Gruppe gemeinsam nach Holm korrigiert. F1 bis F6 bl
 
 Die ersten Fassungen von F7 und F8 beruhten auf Kammermaßen und Fundangaben aus Wikipedia-Artikeln. Auf Wunsch des Verfassers sind sie zurückgezogen und durch Fragen an Fachdaten der Universität Kiel ersetzt (Laabs und Wunderlich 2025, Zenodo 11357874). Die alten Ergebnisse lauteten: F7 Großdolmen auf Rügen einheitlicher als auf dem Festland (Gini 0,07 gegen 0,16, p nach Holm 0,010), F8 nicht nachgewiesen (p = 0,704). Für F8 (Nachnutzung großer Gräber) fehlt eine offene Fachquelle.
 
-Festgelegt am 23.12.2026, bevor die neuen Prüfgrößen gerechnet wurden. Bekannt waren die Zahl der Gräber je Gebiet und Zeitstufe, die Einzelwerte der Gräber auf Rügen und in Mecklenburg sowie die Verteilung der Hügelvolumen insgesamt. Die Neufassung stammt von Claude. Die Bestätigung vom 23.12.2026 bezog sich auf die vorherigen Regeln.
+Festgelegt am 23.12.2026, bevor die neuen Prüfgrößen gerechnet wurden. Bekannt waren die Zahl der Gräber je Gebiet und Zeitstufe, die Einzelwerte der Gräber auf Rügen und in Mecklenburg sowie die Verteilung der Hügelvolumen insgesamt. Die Neufassung stammt von Claude. Der Verfasser der Dissertation hat auch sie am 23.12.2026 bestätigt.
 
 | Nr. | Frage | Bei Hierarchie zu erwarten | Prüfgröße und Nullmodell | Spricht für die Erwartung, wenn |
 |---|---|---|---|---|
@@ -42,3 +42,13 @@ Festgelegt am 23.12.2026, bevor die neuen Prüfgrößen gerechnet wurden. Bekann
 | F8 | Wurde der Aufwand für Grabhügel von der Einzelgrabkultur zur älteren Bronzezeit ungleicher? | Verfestigt sich Hierarchie, ist der Gini der Arbeitsstunden in der älteren Bronzezeit (Periode I bis III, 1750–1100 v. Chr.) höher als in der Einzelgrabkultur (2800–2300 v. Chr.) | wie F1, nur Jütland, ältere Bronzezeit minus Einzelgrabkultur | wie F7 |
 
 Gegenproben F7: Vergleich mit dem Elbe-Weser-Dreieck, Aufwand ohne Hügel, ohne Ganggräber. Gegenproben F8: alle Regionen, nur Periode I und II, gleichnamige Hügel mit gleichem Volumen nur einmal.
+
+## F11: Seltene Güter in Flintbek
+
+Festgelegt am 23.12.2026, bevor die Prüfgröße gerechnet wurde. Bekannt waren aus der Durchsicht die Stückzahlen von Bernstein und Keramik je Fundplatz, auch dass LA 6 und LA 5 den meisten Bernstein haben. Die Regel stammt von Claude und ist noch nicht vom Verfasser der Dissertation bestätigt.
+
+| Nr. | Frage | Bei Hierarchie zu erwarten | Prüfgröße und Nullmodell | Spricht für die Erwartung, wenn |
+|---|---|---|---|---|
+| F11 | Häuft sich Bernstein in wenigen Grabanlagen von Flintbek? | Seltene Güter konzentrieren sich stärker auf einzelne Anlagen als gewöhnliche Funde | Gini der Bernsteinstücke minus Gini der Keramikfunde über 19 Grabanlagen; je Anlage werden die Anteile von Bernstein und Keramik zufällig vertauscht, Intervall aus Ziehungen ganzer Anlagen | Intervall ganz über 0 und p < 0,05. Liegt es ganz unter 0 und p < 0,05, spricht der Befund gegen die Erwartung |
+
+Einbezogen sind die Anlagen mit Gräbern, die Mischka 2014 in Abb. 14 nennt, auch solche ohne Bernstein. Gegenproben: Gewicht statt Stückzahl, Steinartefakte statt Keramik, ohne LA 6, ohne Ganggräber. F11 wird gemeinsam mit F7 bis F10 nach Holm korrigiert.
