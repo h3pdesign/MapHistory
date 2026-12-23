@@ -38,7 +38,7 @@ export default battle({
   places:[[90,430,'Alessandria'],[448,545,'Marengo'],[591,345,'Castelceriolo'],[1091,570,'San Giuliano']],
   fights:[[2,5,470,478,['Fontanone stream','Am Fontanone'],'GAR VIC LAN HAD KAI'],[4,6.9,625,345,['Castelceriolo','Castelceriolo'],'OTT MON CG'],[5.9,7,520,530,['Marengo','Marengo'],'GAR VIC LAN HAD KAI GRE'],[7,8,800,575,['Rearguard on the plain','Nachhut in der Ebene'],'LAN CG GRE ELS'],[8.4,9.8,925,605,['Attack at San Giuliano','Angriff bei San Giuliano'],'DES KEL GRE']],
   barrages:[[2,5.5,'AA',[485,515]],[6.8,8,'AA',[920,600]],[8,9,'MB',[900,605]]],
-  totals:[[['French','Franzosen'],'28,000',['about 5,000','rund 5.000']],[['Austrian','Österreicher'],'31,000',['about 14,000, including 8,000 prisoners','rund 14.000, davon 8.000 Gefangene']]],
+  totals:[[['French','Franzosen'],['28,000','28.000'],['5,000 to 7,000','5.000 bis 7.000']],[['Austrian','Österreicher'],['31,000','31.000'],['14,000 to 17,000, including about 8,000 prisoners','14.000 bis 17.000, davon rund 8.000 Gefangene']]],
   notes:[['Losses in the older French accounts vary widely. The official bulletin admitted only 700.','Die Verlustangaben in älteren französischen Berichten schwanken stark. Das amtliche Bulletin gab nur 700 zu.']],
-  links:[['World History Encyclopedia','https://www.worldhistory.org/article/2245/battle-of-marengo/'],['History of War','https://www.historyofwar.org/articles/battles_marengo.html']]
+  links:[['World History Encyclopedia','https://www.worldhistory.org/article/2245/battle-of-marengo/'],['History of War','https://www.historyofwar.org/articles/battles_marengo.html'],['Napoleon & Empire','https://www.napoleon-empire.org/en/battles/marengo.php']]
 })

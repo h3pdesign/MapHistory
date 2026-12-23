@@ -37,7 +37,7 @@ export default battle({
   places:[[1027,580,'Jena'],[739,382,'Vierzehnheiligen'],[909,385,'Closewitz'],[727,512,'Isserstedt'],[509,525,'Kapellendorf'],[55,720,'Weimar']],
   fights:[[1,2.6,865,405,['Closewitz and Cospeda','Closewitz und Cospeda'],'SUC GAZ TAU'],[2.8,3.9,960,280,['Rödigen','Rödigen'],'IV HOL'],[3.8,6.9,728,400,['Vierzehnheiligen','Vierzehnheiligen'],'VI SUC GAZ GRA PC'],[5,8,700,500,['Isserstedt','Isserstedt'],'VII SAX'],[7.6,8.8,590,420,['Prussian retreat','Preußischer Rückzug'],'MU SUC IV GRA PC TAU'],[8.7,9.8,530,485,['Kapellendorf','Kapellendorf'],'MU VII GAZ RÜC']],
   barrages:[[2,6.8,'FB',[715,395]],[4,7,'PB',[790,410]]],
-  totals:[[['French','Franzosen'],['about 96,000 by 12:30','rund 96.000 um 12:30 Uhr'],['5,000 to 6,000','5.000 bis 6.000']],[['Prussian and Saxon','Preußen und Sachsen'],['about 54,000 with Rüchel','rund 54.000 mit Rüchel'],['about 26,000, including 15,000 prisoners','rund 26.000, davon 15.000 Gefangene']]],
+  totals:[[['French','Franzosen'],['about 96,000 by 12:30','rund 96.000 um 12:30 Uhr'],['5,000 to 6,000 (estimates 4,000 to 7,500)','5.000 bis 6.000 (Schätzungen 4.000 bis 7.500)']],[['Prussian and Saxon','Preußen und Sachsen'],['about 54,000 with Rüchel','rund 54.000 mit Rüchel'],['about 26,000, including 15,000 prisoners','rund 26.000, davon 15.000 Gefangene']]],
   notes:[['Auerstedt was fought about 20 kilometres to the north and lies outside this plan.','Auerstedt liegt rund 20 Kilometer nördlich und außerhalb dieses Plans.']],
-  links:[['World History Encyclopedia','https://www.worldhistory.org/article/2256/battles-of-jena-and-auerstedt/'],['History of War','https://www.historyofwar.org/articles/battles_jena.html']]
+  links:[['World History Encyclopedia','https://www.worldhistory.org/article/2256/battles-of-jena-and-auerstedt/'],['History of War','https://www.historyofwar.org/articles/battles_jena.html'],['Napoleon & Empire','https://www.napoleon-empire.org/en/battles/jena.php']]
 })
