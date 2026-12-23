@@ -40,6 +40,26 @@ export function cluster(ranked,angle){
   return groups
 }
 
+// Share of each category in a group, largest first, as parts of a full turn.
+export function mix(items){
+  const counts=new Map()
+  for(const row of items)counts.set(row[3],(counts.get(row[3])||0)+1)
+  let at=0
+  return [...counts].sort((a,b)=>b[1]-a[1]).map(([id,n])=>[id,at/items.length,(at+=n)/items.length])
+}
+
+// Middle of a group on the sphere and the angle from there to its farthest event.
+export function spread(items){
+  const vectors=items.map(row=>{
+    const c=Math.cos(row[6]*rad)
+    return [c*Math.cos(row[5]*rad),c*Math.sin(row[5]*rad),Math.sin(row[6]*rad)]
+  })
+  const sum=[0,1,2].map(i=>vectors.reduce((n,v)=>n+v[i],0)),length=Math.hypot(...sum)||1
+  const [x,y,z]=sum.map(n=>n/length)
+  const far=Math.max(...vectors.map(v=>Math.hypot(v[0]-x,v[1]-y,v[2]-z)))
+  return {point:[Math.atan2(y,x)/rad,Math.asin(z)/rad],angle:2*Math.asin(Math.min(1,far/2))}
+}
+
 // Zoom steps of half a power of two let one grouping serve a range of scales.
 export const zoomStep=(scale,gap)=>2**(Math.ceil(2*Math.log2(gap/scale))/2)
 

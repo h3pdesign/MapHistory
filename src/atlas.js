@@ -11,6 +11,7 @@ import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sail
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {trackpad} from './trackpad.js'
+import {tone,onTone,tonePicker} from './battles/tones.js'
 import './atlas.css'
 
 const journeys={
@@ -190,6 +191,8 @@ export function createAtlas(){
   const popup=get('entry')
   const gain=get('atlasHeight'),angle=get('tiltAngle')
   const alpha=get('oldAlpha'),old=get('oldSheet')
+  el.querySelector('.sheetControl').prepend(tonePicker().label)
+  onTone(()=>draw())
   let paint,preview,pinned=false,blend=0
   function sheet(){
     get('tiltValue').textContent=angle.value+'°'
@@ -334,7 +337,7 @@ export function createAtlas(){
     projection.scale(scale).clipExtent([[0,0],[w,h]])
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
-    paint?.({w,h,dpr,globe,lon,lat,projection,blend,tilt,gain:Number(gain.value)})
+    paint?.({w,h,dpr,globe,lon,lat,projection,blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,shade:historical&&tone.dim||1})
     const path=geoPath(projection,ctx)
     function stroke(shape,ink,width,fill){
       ctx.beginPath();path(shape)
@@ -346,7 +349,7 @@ export function createAtlas(){
       stroke(earth,'#8e9e84',.7,'#dfd4b8')
     }else{
       stroke(sphere,'#ffe7b077',1)
-      if(zoom>3&&blend<.95)stroke(earth,'#2d473c66',.7)
+      if(zoom>(historical?1.6:3)&&blend<.95)stroke(earth,historical?'#1b3a3080':'#2d473c66',.7)
     }
     if(blend<.8)stroke(grid,'#233c3c35',.6)
     ctx.lineJoin=ctx.lineCap='round'
@@ -365,7 +368,7 @@ export function createAtlas(){
     if(historical){
       hits=[]
       if(comparison)for(const f of lines)route(f.geometry,color(f),1.8)
-      chronicle.render(projection,globe?[lon,lat]:null,w,h,comparison?lines.length:0)
+      chronicle.render(projection,globe?[lon,lat]:null,w,h,comparison?lines.length:0,zoom,ctx)
       return
     }
     if(tour){

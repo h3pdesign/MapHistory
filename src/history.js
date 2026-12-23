@@ -3,7 +3,7 @@ import {geoDistance} from 'd3-geo'
 import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {download} from './export.js'
-import {byRank,cluster,firstFrom,pickLabels,ticks,timeScale,zoomStep} from './historyIndex.js'
+import {byRank,cluster,mix,spread,firstFrom,pickLabels,ticks,timeScale,zoomStep} from './historyIndex.js'
 import './history.css'
 
 const t=(a,b)=>language==='en'?a:b
@@ -66,9 +66,12 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   const markers=make('div'),card=make('article')
   markers.className='historyMarkers'
   card.className='eventCard'
+  const tip=make('div')
+  tip.className='eventTip'
+  tip.hidden=true
   card.hidden=true
   card.innerHTML='<button id="hideEvent"></button><div class="placePicker"></div><div class="placeBody"></div>'
-  map.append(markers,card)
+  map.append(markers,tip,card)
   const q=id=>el.querySelector('#'+id)
   const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents')
   const scrub=q('eventScrub'),play=q('eraPlay'),results=q('historyResults'),count=q('historyCount')
@@ -410,41 +413,96 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   new ResizeObserver(()=>{if(visible){paintLanes();paintOverview()}}).observe(dock)
   const pool=[],levels=new Map()
-  function render(projection,centre,w,h,n){
+  let zoom=1
+  // Open a large group on the map first. Places that never separate go to the card.
+  function open(button){
+    stop()
+    tip.hidden=true
+    const items=button.group,{point,angle}=spread(items)
+    const closer=Math.min(60,zoom*Math.max(1.8,Math.min(6,.34*Math.min(map.clientWidth,map.clientHeight)/(angle*button.scale))))
+    if(items.length>12&&!items.includes(selected)&&angle*button.scale*closer/zoom>60)return camera(...point,closer)
+    choose(items.includes(selected)?selected:items[0],[...items].sort((a,b)=>a.index-b.index),false)
+  }
+  function hint(button){
+    const r=button.row,n=button.group.length
+    tip.replaceChildren(make('small',date(r)+' · '+place(r)),make('strong',title(r)))
+    if(n>1)tip.append(make('small',t('and '+(n-1)+' more nearby','und '+(n-1)+' weitere in der Nähe')))
+    tip.style.setProperty('--tone',categories[r[3]][2])
+    tip.hidden=false
+    const {x,y}=button.spot,w=tip.offsetWidth,h=tip.offsetHeight
+    tip.style.left=Math.max(8,Math.min(map.clientWidth-w-8,x-w/2))+'px'
+    tip.style.top=(y>h+28?y-h-22:y+22)+'px'
+  }
+  function marker(){
+    const button=make('button')
+    button.onclick=()=>open(button)
+    button.onpointerenter=e=>{if(e.pointerType==='mouse')hint(button)}
+    button.onfocus=()=>{if(button.matches(':focus-visible'))hint(button)}
+    button.onpointerleave=button.onblur=()=>{tip.hidden=true}
+    markers.append(button)
+    pool.push(button)
+    return button
+  }
+  function render(projection,centre,w,h,n,k,ctx){
     if(routeCount!==n)routeLabel(n)
-    const size=zoomStep(projection.scale(),44)
+    if(k!==zoom)tip.hidden=true
+    zoom=k
+    const scale=projection.scale(),size=zoomStep(scale,44)
     if(!levels.has(size))levels.set(size,cluster(ranked,size))
+    const shown=[]
     let i=0
-    for(const {point,items} of levels.get(size)){
-      const chosen=selected&&items.includes(selected),spot=chosen?[selected[5],selected[6]]:point
+    for(const group of levels.get(size)){
+      const {point,items}=group
+      const chosen=!!selected&&items.includes(selected),spot=chosen?[selected[5],selected[6]]:point
       if(centre&&geoDistance(spot,centre)>Math.PI/2)continue
       const [x,y]=projection(spot)
       if(x<0||x>w||y<0||y>h)continue
-      if(!pool[i]){
-        const button=make('button')
-        button.onclick=()=>{
-          stop()
-          choose(button.group.includes(selected)?selected:button.group[0],[...button.group].sort((a,b)=>a.index-b.index),false)
-        }
-        markers.append(button)
-        pool.push(button)
-      }
-      const b=pool[i++],r=chosen?selected:items[0],c=categories[r[3]]
+      const b=pool[i++]||marker(),r=chosen?selected:items[0],c=categories[r[3]],many=items.length>1&&!chosen
+      const wide=many?Math.round(20+1.5*Math.log2(items.length)):chosen?26:[13,20,24][r[4]]
       b.hidden=false
-      b.group=items
       b.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)'
-      const name=date(r)+' · '+title(r)+' · '+place(r)+(items.length>1?' (+'+(items.length-1)+')':'')
-      if(b.title!==name){
-        b.title=name
-        b.setAttribute('aria-label',name)
-        b.replaceChildren(createElement(c[3]))
-        if(items.length>1)b.append(make('span',items.length>99?'99+':String(items.length)))
+      b.spot={x,y}
+      b.scale=scale
+      shown.push({x,y,r,chosen,half:wide/2,weight:chosen?1e9:r[4]*1e4+items.length})
+      if(b.group===items&&b.row===r&&b.chosen===chosen&&b.language===language)continue
+      Object.assign(b,{group:items,row:r,chosen,language})
+      b.setAttribute('aria-label',date(r)+' · '+title(r)+' · '+place(r)+(items.length>1?' (+'+(items.length-1)+')':''))
+      b.style.setProperty('--size',wide+'px')
+      b.className=many?'many':chosen?'chosen':''
+      if(many){
+        // The ring shows how the group divides into topics.
+        group.ring??=mix(items).map(([id,from,to])=>`${categories[id][2]} ${from}turn ${to}turn`).join()
+        b.style.background=`conic-gradient(${group.ring})`
+        b.replaceChildren(make('span',items.length>999?'999+':String(items.length)))
+      }else{
         b.style.background=c[2]
-        b.dataset.level=r[4]
+        b.replaceChildren(...(r[4]||chosen?[createElement(c[3])]:[]))
       }
-      b.classList.toggle('chosen',!!chosen)
     }
     for(;i<pool.length;i++)pool[i].hidden=true
+    names(ctx,shown,w,h)
+  }
+  // Name the places of the most important markers wherever the text fits.
+  function names(ctx,shown,w,h){
+    const boxes=shown.map(({x,y,half})=>[x-half-2,y-half-2,x+half+2,y+half+2])
+    boxes.push([0,0,90,100],[w-70,h-210,w,h],[0,h-36,250,h])
+    ctx.textBaseline='middle'
+    ctx.lineJoin='round'
+    for(const {x,y,r,chosen,half} of shown.sort((a,b)=>b.weight-a.weight)){
+      if(!r[4]&&zoom<9&&!chosen)continue
+      ctx.font=(chosen||r[4]===2?'650':'550')+' 11.5px "Inter Variable",sans-serif'
+      const label=clip(ctx,place(r).split(' · ')[0],130),wide=ctx.measureText(label).width
+      for(const [left,mid] of [[x+half+5,y],[x-half-5-wide,y],[x-wide/2,y+half+10],[x-wide/2,y-half-10]]){
+        const box=[left-3,mid-8,left+wide+3,mid+8]
+        if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2)continue
+        if(boxes.some(([a,b,c,d])=>box[0]<c&&box[2]>a&&box[1]<d&&box[3]>b))continue
+        boxes.push(box)
+        ctx.strokeStyle='#f7fbf4d9';ctx.lineWidth=3.2;ctx.strokeText(label,left,mid)
+        ctx.fillStyle='#16302a';ctx.fillText(label,left,mid)
+        break
+      }
+    }
+    ctx.textBaseline='alphabetic'
   }
   area.onchange=()=>{range=null;home();filter()}
   topics.onclick=e=>{
