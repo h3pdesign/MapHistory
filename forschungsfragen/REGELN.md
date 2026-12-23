@@ -45,7 +45,7 @@ Gegenproben F7: Vergleich mit dem Elbe-Weser-Dreieck, Aufwand ohne Hügel, ohne 
 
 ## F11: Seltene Güter in Flintbek
 
-Festgelegt am 23.12.2026, bevor die Prüfgröße gerechnet wurde. Bekannt waren aus der Durchsicht die Stückzahlen von Bernstein und Keramik je Fundplatz, auch dass LA 6 und LA 5 den meisten Bernstein haben. Die Regel stammt von Claude und ist noch nicht vom Verfasser der Dissertation bestätigt.
+Festgelegt am 23.12.2026, bevor die Prüfgröße gerechnet wurde. Bekannt waren aus der Durchsicht die Stückzahlen von Bernstein und Keramik je Fundplatz, auch dass LA 6 und LA 5 den meisten Bernstein haben. Die Regel stammt von Claude. Der Verfasser der Dissertation hat sie am 23.12.2026 bestätigt, nachdem das Ergebnis vorlag.
 
 | Nr. | Frage | Bei Hierarchie zu erwarten | Prüfgröße und Nullmodell | Spricht für die Erwartung, wenn |
 |---|---|---|---|---|
