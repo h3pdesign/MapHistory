@@ -337,7 +337,7 @@ export function createAtlas(){
     projection.scale(scale).clipExtent([[0,0],[w,h]])
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
-    paint?.({w,h,dpr,globe,lon,lat,projection,blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,shade:historical&&!tone.globe?.88:1})
+    paint?.({w,h,dpr,globe,lon,lat,projection,blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,shade:historical&&tone.dim||1})
     const path=geoPath(projection,ctx)
     function stroke(shape,ink,width,fill){
       ctx.beginPath();path(shape)
