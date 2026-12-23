@@ -3,6 +3,7 @@ import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {makeTerrain} from './terrain.js'
 import {readDEM} from './geo.js'
+import {tone,onTone} from './battles/tones.js'
 import {trackpad} from './trackpad.js'
 
 // Least-squares fit from the 1200 × 702 plan to WGS 84 using the five
@@ -46,6 +47,17 @@ export async function battleTerrain(host,image,refresh,{grid,gain,plan,title}){
   scene.add(mesh,rim,shadow)
   mesh.material.uniforms.enhanceInk.value=!grid
   terrain.setImage(image,Math.min(16,renderer.capabilities.getMaxAnisotropy()))
+  function tint({paper,ink,colour}){
+    const {tonePaper,toneInk,toneColour}=mesh.material.uniforms
+    toneColour.value=paper?colour:-1
+    if(paper){
+      // The pink 1852 paper is darker than the Waterloo sheet.
+      tonePaper.value.fromArray(paper).multiplyScalar(grid?1.12:1)
+      toneInk.value.fromArray(ink)
+    }
+  }
+  tint(tone)
+  const stopTone=onTone(()=>{tint(tone);redraw()})
   const camera=new T.OrthographicCamera(-1,1,1,-1,1,width*10)
   const controls=new OrbitControls(camera,canvas)
   controls.minPolarAngle=.001
@@ -122,6 +134,7 @@ export async function battleTerrain(host,image,refresh,{grid,gain,plan,title}){
   }
   function dispose(){
     observer.disconnect()
+    stopTone()
     cancelAnimationFrame(pending)
     controls.dispose()
     renderer.dispose()

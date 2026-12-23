@@ -2,6 +2,7 @@ import {createElement,ArrowLeft} from 'lucide'
 import {t,language,onLanguage,languageButton} from './i18n.js'
 import {battles,loadBattle} from './battles/index.js'
 import {createBattle} from './waterloo.js'
+import {tonePicker} from './battles/tones.js'
 import {sectionOf} from './links.js'
 import './napoleon.css'
 
@@ -9,12 +10,13 @@ import './napoleon.css'
 export function createNapoleon(notice,adopt){
   const el=document.createElement('dialog')
   el.id='battles'
-  el.innerHTML=`<div class="battleTop"><button data-back>${createElement(ArrowLeft).outerHTML}</button><h1></h1><span>1800–1815</span><div class="spacer"></div></div><div class="page"><p></p><div class="cards"></div></div>`
+  el.innerHTML=`<div class="battleTop"><button data-back>${createElement(ArrowLeft).outerHTML}</button><h1></h1><span>1800–1815</span><div class="spacer"></div></div><div class="page"><div class="intro"><p></p></div><div class="cards"></div></div>`
   document.body.append(el)
   const back=el.querySelector('[data-back]'),cards=el.querySelector('.cards')
   let current,request=0
   const setHash=hash=>history.replaceState(null,'',location.pathname+location.search+hash)
 
+  el.querySelector('.intro').append(tonePicker().label)
   languageButton(el.querySelector('.battleTop'))
   onLanguage(()=>{
     const i=language==='de'?1:0
