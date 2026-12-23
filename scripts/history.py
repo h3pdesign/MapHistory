@@ -29,6 +29,8 @@ def source(key,year):
         # History Vision numeric values use astronomical years. Use the historical labels.
         assert label.removeprefix('c. ')==f"{abs(year)} {'BCE' if year<0 else 'CE'}",(key,label)
         return ident,url
+    if key.startswith('https://'):
+        return None,key
     if key.startswith('!'):
         return None,'https://www.worldhistory.org/timeline/'+key[1:]+'/'
     return None,'https://en.wikipedia.org/wiki/'+key
