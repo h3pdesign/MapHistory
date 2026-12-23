@@ -1,5 +1,5 @@
 import {placeCard} from './placeCard.js'
-import {catalogue,dates,loadExpedition,localRoute} from './catalogue.js'
+import {catalogue,dates,findExpedition,loadExpedition,localRoute} from './catalogue.js'
 import {language,onLanguage,translateTemplate,languageButton} from './i18n.js'
 import english from './atlas.en.json'
 import labels from './atlas-ui.en.json'
@@ -253,7 +253,10 @@ export function createAtlas(){
     if(next===historical)return
     if(next&&!chronicle){
       const {historyLayer}=await import('./history.js')
-      chronicle=historyLayer(el,historyCamera,draw,()=>browse(),()=>{comparison=null;update();draw()})
+      chronicle=historyLayer(el,historyCamera,draw,()=>browse(),()=>{++request;comparison=null;update();draw()},{
+        async show(id){const row=await findExpedition(id);if(row&&historical)showRoutes([row])},
+        async play(id){const row=await findExpedition(id);if(row)playArchive([row])}
+      })
     }
     endTrip()
     hideEntry()

@@ -226,3 +226,594 @@ Belfast -5.93 54.597 Belfast
 Frankfurt 8.674 50.11 Frankfurt
 CERN 6.055 46.234 CERN
 MessinaPort 15.56 38.19 Messina
+Nuremberg 11.077 49.453 Nuremberg~Nürnberg
+Basel 7.59 47.558 Basel
+Worms 8.36 49.63 Worms
+Strasbourg 7.75 48.58 Strasbourg~Straßburg
+Zurich 8.54 47.37 Zurich~Zürich
+Konigsberg 20.51 54.706 Königsberg
+Antwerp 4.4 51.22 Antwerp~Antwerpen
+Amsterdam 4.9 52.37 Amsterdam
+Edinburgh -3.19 55.95 Edinburgh
+Moscow 37.617 55.75 Moscow~Moskau
+Oxford -1.255 51.753 Oxford
+Leiden 4.49 52.16 Leiden
+Hamburg 9.99 53.55 Hamburg
+Potsdam 13.06 52.4 Potsdam
+Madrid -3.703 40.417 Madrid
+Dresden 13.738 51.051 Dresden
+Munich 11.575 48.137 Munich~München
+Manchester -2.244 53.48 Manchester
+Copenhagen 12.57 55.68 Copenhagen~Kopenhagen
+Cologne 6.957 50.938 Cologne~Köln
+Breslau 17.032 51.11 Breslau · Wrocław
+Etna 14.995 37.751 Etna~Ätna
+Wetzlar 8.5 50.556 Wetzlar
+Seville -5.99 37.389 Seville~Sevilla
+Amphipolis 23.84 40.82 Amphipolis
+GobekliTepe 38.922 37.223 Göbekli Tepe
+Catalhoyuk 32.828 37.667 Çatalhöyük
+FranchthiCave 23.131 37.422 Franchthi Cave~Franchthi-Höhle
+Mavropigi 21.87 40.42 Mavropigi
+LepenskiVir 22.024 44.558 Lepenski Vir
+NeaNikomedeia 22.27 40.59 Nea Nikomedeia
+Lunca 26.32 47.29 Lunca
+Pokrovnik 16.05 43.81 Pokrovnik
+CentralDalmatia 15.9 43.73 Central Dalmatia~Mitteldalmatien
+AlepotrypaCave 22.38 36.638 Alepotrypa Cave~Alepotrypa-Höhle
+Molfetta 16.57 41.19 Molfetta
+PontDeRoqueHaute 3.4 43.35 Pont de Roque-Haute
+Karanovo 25.916 42.511 Karanovo
+FavellaDellaCorte 16.45 39.67 Favella della Corte
+Ostuni 17.58 40.73 Ostuni
+Trasano 16.6 40.71 Trasano
+CoppaNevigata 15.84 41.56 Coppa Nevigata
+AreneCandide 8.326 44.162 Arene Candide
+SanSebastianoDiPerti 8.32 44.18 San Sebastiano di Perti
+Stentinello 15.24 37.11 Stentinello
+Giglio 10.87 42.36 Giglio
+ValePincel -8.79 37.95 Vale Pincel
+BalmaMargineda 1.58 42.49 Balma Margineda
+Provadia 27.47 43.17 Provadia
+MondegoEstuary -8.7 40.15 Mondego estuary~Mondego-Mündung
+Renaghju 8.9 41.48 Renaghju
+Makriyalos 22.61 40.41 Makriyalos
+Valltorta -0.05 40.41 Valltorta
+LaFalguera -0.55 38.7 La Falguera
+Cabranosa -8.97 37.02 Cabranosa
+CovaDeLOr -0.27 38.84 Cova de l’Or
+GaleriaDaCisterna -8.61 39.51 Galeria da Cisterna
+CovaBonica 1.89 41.37 Cova Bonica
+ElPortalon -3.52 42.35 El Portalón
+ElRetamar -6.17 36.5 El Retamar
+Dispilio 21.29 40.485 Dispilio
+LaDraga 2.76 42.12 La Draga
+ElsTrocs 0.51 42.42 Els Trocs
+CovaDeLesCendres 0.15 38.69 Cova de les Cendres
+Zuheros -4.32 37.54 Zuheros
+GrutaDoCaldeirao -8.42 39.65 Gruta do Caldeirão
+Meada -7.57 39.49 Meada
+CoroTrasito 0.86 42.56 Coro Trasito
+MontViso 7.09 44.667 Mont Viso~Monviso
+RudnaGlava 22.11 44.44 Rudna Glava
+Cernavoda 28.03 44.34 Cernavodă
+Durankulak 28.55 43.67 Durankulak
+Partanna 12.89 37.73 Partanna
+Vidra 26.17 44.27 Vidra
+Belovode 21.42 44.31 Belovode
+Arenaza -3.1 43.26 Arenaza
+GrapcevaCave 16.75 43.14 Grapčeva Cave~Grapčeva-Höhle
+Plocnik 21.36 43.21 Pločnik
+Sultana 26.87 44.26 Sultana
+Varna 27.865 43.213 Varna
+VincaBeloBrdo 20.62 44.76 Vinča-Belo Brdo
+ElMiron -3.45 43.26 El Mirón
+Tramacastilla -0.35 42.72 Tramacastilla
+Pietrele 26.11 44.05 Pietrele
+Skorba 14.377 35.921 Skorba
+Patalou -7.65 39.52 Patalou
+MonteRevincu 9.23 42.7 Monte Revincu
+AiBunar 25.68 42.43 Ai Bunar
+Yunatsite 24.27 42.23 Yunatsite
+DikiliTash 24.31 41.01 Dikili Tash
+Kartal 28.62 45.42 Kartal
+Ozieri 8.81 40.58 Ozieri
+AlSaflieni 14.507 35.87 Ħal Saflieni
+MonteDAccoddi 8.449 40.79 Monte d’Accoddi
+Tuscany 11.0 42.9 Tuscany~Toskana
+PenaDeLosEnamorados -4.49 37.06 Peña de los Enamorados
+Curak 19.93 43.5 Ćurak
+Antequera -4.546 37.024 Antequera
+Xagra 14.27 36.047 Xagħra
+AgarQim 14.442 35.827 Ħaġar Qim
+CollineMetallifere 10.89 43.05 Colline Metallifere
+Selargius 9.07 39.33 Selargius
+Uruk 45.64 31.324 Uruk
+LosMillares -2.522 36.965 Los Millares
+ValencinaDeLaConcepcion -6.07 37.41 Valencina de la Concepción
+Remedello 10.38 45.26 Remedello
+Tarxien 14.512 35.869 Tarxien
+Seriphos 24.48 37.15 Seriphos
+Laconi 9.05 39.85 Laconi
+Kythnos 24.44 37.43 Kythnos
+Zambujal -9.29 39.08 Zambujal
+Keros 25.65 36.89 Keros
+Dhaskalio 25.64 36.885 Dhaskalio
+AntequeraElRomeral -4.535 37.034 Antequera · El Romeral
+Perdigoes -7.55 38.44 Perdigões
+BalearicIslands 3.0 39.6 Balearic Islands~Balearen
+Akkad 44.1 33.1 Akkad
+Iberia -4.5 38.5 Iberia~Iberische Halbinsel
+Ur 46.103 30.963 Ur
+Ugarit 35.785 35.602 Ugarit
+Byblos 35.646 34.121 Byblos
+Smyrna 27.14 38.42 Smyrna
+Nineveh 43.153 36.359 Nineveh~Ninive
+Miletus 27.278 37.53 Miletus~Milet
+Halicarnassus 27.424 37.038 Halicarnassus~Halikarnassos
+Bethlehem 35.207 31.704 Bethlehem
+MonteCassino 13.814 41.49 Monte Cassino
+Medina2 39.61 24.47 Medina
+Baghdad 44.36 33.34 Baghdad~Bagdad
+Pisa 10.4 43.716 Pisa
+Assisi 12.61 43.07 Assisi
+Naples 14.25 40.85 Naples~Neapel
+Sogut 30.18 40.02 Söğüt
+Padua 11.88 45.412 Padua
+Florence2 11.256 43.77 Florence~Florenz
+QalAtIbnSalama 1.3 35.2 Qal'at Ibn Salama
+Ceuta -5.32 35.89 Ceuta
+Lodi 9.5 45.31 Lodi
+Valladolid -4.72 41.65 Valladolid
+Foligno 12.7 42.95 Foligno
+Vatican 12.4545 41.903 Vatican~Vatikan
+Valencia -0.376 39.47 Valencia
+Burgos -3.7 42.34 Burgos
+Chaldiran 44.1 39.1 Chaldiran~Tschaldiran
+Marignano 9.33 45.35 Marignano
+Ferrara 11.62 44.835 Ferrara
+Verona 10.99 45.44 Verona
+Urbino 12.637 43.726 Urbino
+Pavia 9.15 45.19 Pavia
+Trent 11.12 46.07 Trent~Trient
+IstanbulSuleymaniye 28.964 41.016 Istanbul · Süleymaniye
+FlorenceUffizi 11.255 43.768 Florence · Uffizi~Florenz · Uffizien
+ElEscorial -4.148 40.589 El Escorial
+Vicenza 11.546 45.547 Vicenza
+Edirne 26.559 41.678 Edirne
+Tomar -8.41 39.6 Tomar
+Pisa2 10.396 43.723 Pisa
+Vicenza2 11.549 45.55 Vicenza
+Isfahan 51.677 32.657 Isfahan
+Mantua 10.79 45.156 Mantua
+Arcetri 11.25 43.74 Arcetri
+AthensParthenon 23.7266 37.9715 Athens · Parthenon~Athen · Parthenon
+RomeTrevi 12.4833 41.9009 Rome · Trevi~Rom · Trevi
+MilanLaScala 9.1895 45.4674 Milan · La Scala~Mailand · Scala
+Palermo 13.36 38.115 Palermo
+Turin2 7.68 45.07 Turin
+Milos 24.42 36.74 Milos
+Kalamata 22.11 37.04 Kalamata
+Algiers 3.06 36.775 Algiers~Algier
+Shiraz 52.53 29.61 Shiraz~Schiras
+Solferino 10.565 45.37 Solferino
+Marsala 12.44 37.8 Marsala
+RomePortaPia 12.501 41.909 Rome · Porta Pia~Rom · Porta Pia
+Pontecchio 11.27 44.43 Pontecchio
+Tehran 51.4 35.69 Tehran~Teheran
+RomeSanLorenzo 12.51 41.897 Rome · San Lorenzo~Rom · San Lorenzo
+Podgorica 19.26 42.44 Podgorica
+Anatolia 38.5 39.0 Anatolia~Anatolien
+Annual -3.58 35.12 Annual
+Ankara 32.86 39.93 Ankara
+Ostend 2.92 51.23 Ostend~Ostende
+TelAviv 34.774 32.074 Tel Aviv
+Melilla -2.94 35.29 Melilla
+Dhahran 50.12 26.32 Dhahran
+Qumran 35.459 31.741 Qumran
+Cannes 7.017 43.552 Cannes
+Heraklion 25.13 35.34 Heraklion
+Basra 47.78 30.51 Basra
+KuwaitCity 47.98 29.37 Kuwait City~Kuwait-Stadt
+Bilbao -2.934 43.2687 Bilbao
+Damanhur 30.47 31.04 Damanhur
+TiszaszolosDomahaza 20.97 47.57 Tiszaszőlős-Domaháza
+Herxheim 8.218 49.147 Herxheim
+Halberstadt 11.05 51.9 Halberstadt
+Talheim 9.18 49.09 Talheim
+Goseck 11.865 51.2 Goseck
+Carnac -3.08 47.593 Carnac
+Barnenez -3.858 48.667 Barnenez
+Spiennes 3.98 50.42 Spiennes
+Kent 0.5 51.3 Kent
+Gavrinis -2.898 47.574 Gavrinis
+Locmariaquer -2.95 47.572 Locmariaquer
+Nebelivka 30.56 48.63 Nebelivka
+SomersetLevels -2.826 51.164 Somerset Levels
+CeideFields -9.457 54.307 Céide Fields
+Poulnabrone -9.14 53.049 Poulnabrone
+Talianki 30.53 48.81 Talianki
+Hazleton -1.9 51.86 Hazleton
+WestKennet -1.85 51.4085 West Kennet
+HambledonHill -2.22 50.912 Hambledon Hill
+Bronocice 20.43 50.36 Bronocice
+LjubljanaMarshes 14.36 45.97 Ljubljana Marshes~Laibacher Moor
+Flintbek 10.07 54.25 Flintbek
+Maeshowe -3.188 58.997 Maeshowe
+SkaraBrae -3.342 59.049 Skara Brae
+Avebury -1.854 51.4286 Avebury
+RingOfBrodgar -3.229 59.001 Ring of Brodgar~Ring von Brodgar
+GrimesGraves 0.675 52.476 Grimes Graves
+Wiltshire -1.7 51.3 Wiltshire
+SilburyHill -1.857 51.4157 Silbury Hill
+Amesbury -1.765 51.18 Amesbury
+VolgaDonSteppe 43.5 48.7 Volga–Don steppe~Wolga-Don-Steppe
+Winchester -1.31 51.063 Winchester
+Roncevaux -1.32 43.01 Roncevaux
+SaintDenis 2.3597 48.9355 Saint-Denis
+Bingen 7.88 49.97 Bingen
+Passau 13.43 48.57 Passau
+Reppichau 11.9 51.75 Reppichau
+CologneCathedral 6.958 50.9413 Cologne Cathedral~Kölner Dom
+Avignon 4.808 43.951 Avignon
+AquitaineBordeaux -0.58 44.84 Aquitaine · Bordeaux~Aquitanien · Bordeaux
+Canterbury 1.083 51.28 Canterbury
+Orleans 1.909 47.902 Orléans
+Ghent 3.725 51.053 Ghent~Gent
+Bruges 3.2247 51.209 Bruges~Brügge
+StAlbans -0.339 51.752 St Albans
+Belgrade 20.45 44.823 Belgrade~Belgrad
+LondonWestminster -0.127 51.4995 London · Westminster
+Nancy 6.18 48.69 Nancy
+UgraRiver 36.1 54.6 Ugra River~Ugra
+Bosworth -1.41 52.59 Bosworth
+SHertogenbosch 5.304 51.69 ’s-Hertogenbosch
+SaintDie 6.95 48.285 Saint-Dié
+IsenheimColmar 7.36 48.08 Isenheim · Colmar
+Louvain 4.7 50.88 Louvain~Löwen
+Ingolstadt 11.426 48.763 Ingolstadt
+Wartburg 10.306 50.966 Wartburg
+Frankenhausen 10.93 51.36 Frankenhausen
+Marburg 8.767 50.81 Marburg
+Glastonbury -2.7 51.147 Glastonbury
+Kazan 49.106 55.798 Kazan~Kasan
+LeCateauCambresis 3.54 50.1 Le Cateau-Cambrésis
+MoscowRedSquare 37.623 55.7525 Moscow · Red Square~Moskau · Roter Platz
+Wassy 4.95 48.4 Wassy
+Szigetvar 17.8 46.05 Szigetvár
+Duisburg 6.76 51.435 Duisburg
+Herrevad 12.9 55.98 Herrevad
+Hven 12.697 55.908 Hven
+Utrecht 5.1214 52.0907 Utrecht
+Bordeaux -0.58 44.84 Bordeaux
+Sibir 68.3 58.2 Sibir
+Delft 4.357 52.012 Delft
+Fotheringhay -0.525 52.5245 Fotheringhay
+NovayaZemlya 68.1 76.3 Novaya Zemlya~Nowaja Semlja
+Graz 15.44 47.07 Graz
+Nantes -1.553 47.218 Nantes
+LondonBankside -0.097 51.508 London · Bankside
+TheHague 4.31 52.08 The Hague~Den Haag
+Linz 14.286 48.306 Linz
+Tubingen 9.05 48.52 Tübingen
+Magdeburg 11.63 52.13 Magdeburg
+Rinteln 9.08 52.19 Rinteln
+Haarlem 4.636 52.381 Haarlem
+Ulster -6.65 54.35 Ulster
+Edgehill -1.49 52.14 Edgehill
+Pereiaslav 31.444 50.066 Pereiaslav~Perejaslaw
+Regensburg 12.1 49.02 Regensburg
+Gelnhausen 9.19 50.2 Gelnhausen
+Simbirsk 48.4 54.32 Simbirsk
+Greenwich -0.0005 51.4779 Greenwich
+LondonStPauls -0.0984 51.5138 London · St Paul’s
+Fontainebleau 2.7 48.402 Fontainebleau
+Boyne -6.42 53.723 Boyne
+Azov 39.42 47.11 Azov~Asow
+Karlowitz 20.03 45.2 Karlowitz
+Narva 28.19 59.377 Narva
+Coalbrookdale -2.485 52.638 Coalbrookdale
+Dudley -2.08 52.51 Dudley
+Marseille 5.37 43.296 Marseille
+DresdenFrauenkirche 13.7416 51.0519 Dresden · Frauenkirche
+Bury -2.3 53.593 Bury
+PotsdamSanssouci 13.0385 52.4043 Potsdam · Sanssouci
+Portsmouth -1.1 50.8 Portsmouth
+LondonBritishMuseum -0.127 51.5194 London · British Museum
+CalneBowood -1.97 51.436 Calne · Bowood
+Ironbridge -2.485 52.6275 Ironbridge
+Bath -2.36 51.38 Bath
+Annonay 4.67 45.24 Annonay
+BerlinBrandenburgGate 13.3777 52.5163 Berlin · Brandenburg Gate~Berlin · Brandenburger Tor
+ParisLouvre2 2.337 48.8606 Paris · Louvre
+Lille 3.06 50.63 Lille
+Brunswick 10.525 52.264 Brunswick~Braunschweig
+Lyon 4.835 45.764 Lyon
+MerthyrTydfil -3.38 51.75 Merthyr Tydfil
+Jena 11.586 50.927 Jena
+MunichTheresienwiese 11.55 48.1315 Munich · Theresienwiese~München · Theresienwiese
+Kassel 9.495 51.315 Kassel
+Oberndorf 12.93 47.945 Oberndorf
+SaintLoupDeVarennes 4.86 46.73 Saint-Loup-de-Varennes
+Liverpool -2.98 53.408 Liverpool
+Furth 11.0 49.47 Fürth
+Vilagos 21.52 46.32 Világos
+ParisPantheon 2.346 48.8462 Paris · Panthéon
+Elancourt 1.95 48.785 Élancourt
+LondonSoho -0.1366 51.5133 London · Soho
+NeanderValley 6.944 51.227 Neander Valley~Neandertal
+Guernsey -2.536 49.455 Guernsey
+Brno 16.594 49.191 Brno~Brünn
+Koniggratz 15.75 50.27 Königgrätz
+Sedan 4.94 49.702 Sedan
+LeHavre 0.107 49.494 Le Havre
+Wollstein 16.18 52.1 Wollstein
+BerlinLichterfelde 13.314 52.43 Berlin · Lichterfelde
+Karlsruhe 8.404 49.009 Karlsruhe
+Arles 4.63 43.677 Arles
+KristianiaOslo 10.75 59.91 Kristiania · Oslo
+ParisTheatreDesChampsElysees 2.303 48.8656 Paris · Théâtre des Champs-Élysées
+Somme 2.8 50.02 Somme
+BrestLitovsk 23.73 52.1 Brest-Litovsk~Brest-Litowsk
+Dessau 12.227 51.839 Dessau
+BerlinOlympicStadium 13.2395 52.5147 Berlin · Olympic Stadium~Berlin · Olympiastadion
+BerlinWannsee 13.1655 52.4332 Berlin · Wannsee
+AmsterdamPrinsengracht 4.884 52.3752 Amsterdam · Prinsengracht
+Bonn 7.1 50.73 Bonn
+MunichOlympicVillage 11.55 48.18 Munich · Olympic Village~München · Olympisches Dorf
+ParisCentrePompidou 2.3522 48.8607 Paris · Centre Pompidou
+Oldham -2.12 53.55 Oldham
+ChannelTunnel 1.45 51.0 Channel Tunnel~Eurotunnel
+HauteProvenceObservatory 5.713 43.931 Haute-Provence Observatory~Observatorium Haute-Provence
+Roslin -3.2 55.862 Roslin
+Bermersheim 7.75 49.78 Bermersheim
+Pforzheim 8.7 48.89 Pforzheim
+Pirna 13.94 50.96 Pirna
+Torun 18.6 53.01 Toruń~Thorn
+Steckelberg 9.6 50.31 Steckelberg
+StolbergHarz 10.96 51.57 Stolberg (Harz)
+Einsiedeln 8.75 47.13 Einsiedeln
+Glauchau 12.54 50.82 Glauchau
+Bretten 8.71 49.04 Bretten
+WeilDerStadt 8.87 48.75 Weil der Stadt
+Grafenhainichen 12.45 51.73 Gräfenhainichen
+Glogau 16.09 51.66 Glogau
+Quedlinburg 11.15 51.79 Quedlinburg
+Kamenz 14.09 51.27 Kamenz
+Kaufbeuren 10.62 47.88 Kaufbeuren
+Wolfenbuttel 10.53 52.16 Wolfenbüttel
+MohrungenMorag 19.93 53.92 Mohrungen · Morąg
+Rudolstadt 11.33 50.72 Rudolstadt
+Stuttgart 9.18 48.776 Stuttgart
+Greifswald 13.38 54.095 Greifswald
+FrankfurtOder 14.55 52.34 Frankfurt (Oder)
+Boncourt 4.95 49.0 Boncourt
+Lubowitz 18.23 50.16 Lubowitz
+BurgHulshoff 7.5 51.97 Burg Hülshoff
+LymeRegis -2.936 50.725 Lyme Regis
+Bayreuth 11.58 49.945 Bayreuth
+Eschersheim 8.61 50.15 Eschersheim
+Darmstadt 8.65 49.873 Darmstadt
+Delitzsch 12.34 51.525 Delitzsch
+Neuss 6.69 51.2 Neuss
+Trebatsch 14.21 52.09 Trebatsch
+Goddelau 8.49 49.835 Goddelau
+Schonhausen 12.03 52.63 Schönhausen
+Ostenfelde 8.05 51.88 Ostenfelde
+Trier 6.637 49.754 Trier
+HammSieg 7.68 50.76 Hamm (Sieg)
+Meissen 13.47 51.16 Meissen~Meißen
+Neuruppin 12.8 52.92 Neuruppin
+Barmen 7.2 51.27 Barmen
+SchivelbeinSwidwin 15.77 53.77 Schivelbein · Świdwin
+Breselenz 10.98 53.1 Breselenz
+Varel 8.14 53.4 Varel
+GrunbergZielonaGora 15.5 51.94 Grünberg · Zielona Góra
+Schorndorf 9.53 48.805 Schorndorf
+Clausthal 10.34 51.81 Clausthal
+Rocken 12.13 51.24 Röcken
+Lennep 7.26 51.19 Lennep
+Heilbronn 9.22 49.14 Heilbronn
+Oldenburg 8.21 53.14 Oldenburg
+Anklam 13.69 53.855 Anklam
+Hanover 9.735 52.375 Hanover~Hannover
+Witten 7.34 51.44 Witten
+Euskirchen 6.79 50.66 Euskirchen
+Riga 24.1 56.95 Riga
+HansdorfAwice 19.31 53.56 Hansdorf · Ławice
+Wiederau 12.82 51.0 Wiederau
+Rheydt 6.44 51.165 Rheydt
+Erfurt 11.03 50.98 Erfurt
+BriesenWabrzezno 18.95 53.28 Briesen · Wąbrzeźno
+Elberfeld 7.15 51.256 Elberfeld
+Zamosc 23.25 50.72 Zamość
+Heidelberg 8.69 49.41 Heidelberg
+Calw 8.74 48.715 Calw
+Munchenbuchsee 7.45 46.99 Münchenbuchsee
+Ulm 9.99 48.4 Ulm
+Freiburg 7.85 47.995 Freiburg
+Brackenheim 9.07 49.08 Brackenheim
+Hildesheim 9.95 52.15 Hildesheim
+Krefeld 6.57 51.33 Krefeld
+Forchtenberg 9.56 49.29 Forchtenberg
+LandsbergAnDerWartheGorzow 15.23 52.73 Landsberg an der Warthe · Gorzów
+NabtaPlaya 30.73 22.52 Nabta Playa
+FaiyumKomK 30.5 29.55 Faiyum · Kom K~Faijum · Kom K
+Merimde 30.86 30.33 Merimde
+ElOmari 31.33 29.88 El Omari
+ElBadari 31.41 26.99 El-Badari
+Maadi 31.26 29.96 Maadi
+Naqada 32.71 25.9 Naqada
+Meidum 31.157 29.388 Meidum
+WadiAlJarf 32.66 28.89 Wadi al-Jarf~Wadi al-Dscharf
+GizaKhafre 31.131 29.976 Giza · Khafre~Gizeh · Chephren
+GizaMenkaure 31.128 29.9725 Giza · Menkaure~Gizeh · Mykerinos
+Abusir 31.203 29.898 Abusir
+TellBasta 31.51 30.57 Tell Basta
+ItjtawyLisht 31.225 29.575 Itjtawy · Lisht~Itjtaui · Lischt
+Heliopolis 31.307 30.129 Heliopolis
+Buhen 30.967 21.8 Buhen
+Hawara 30.9 29.274 Hawara
+CrocodilopolisFaiyum 30.84 29.31 Crocodilopolis · Faiyum~Krokodilopolis · Faijum
+GizaSphinx 31.1376 29.9753 Giza · Sphinx~Gizeh · Sphinx
+LuxorTemple 32.639 25.6995 Luxor Temple~Luxor-Tempel
+AbydosTempleOfSety 31.919 26.185 Abydos · Temple of Sety~Abydos · Sethos-Tempel
+PiRamesses 31.835 30.8 Pi-Ramesses~Pi-Ramesse
+MedinetHabu 32.6007 25.7197 Medinet Habu
+Tanis 31.88 30.977 Tanis
+Bubastis 31.51 30.57 Bubastis
+Napata 31.83 18.535 Napata
+Sais 30.767 30.965 Sais
+Naukratis 30.59 30.9 Naukratis
+HibisKharga 30.55 25.48 Hibis · Kharga~Hibis · Charga
+Elephantine 32.886 24.085 Elephantine
+Philae 32.884 24.025 Philae
+Raphia 34.25 31.29 Raphia
+Leontopolis 31.23 30.29 Leontopolis
+PelusiumCoast 32.56 31.05 Pelusium · Coast~Pelusium · Küste
+NileDelta 30.8 30.9 Nile Delta~Nildelta
+AbuMena 29.663 30.841 Abu Mena
+SaintCatherinesSinai 33.975 28.556 Saint Catherine’s · Sinai~Katharinenkloster · Sinai
+AlAskar 31.243 30.022 Al-Askar
+MosqueOfIbnTulun 31.2494 30.0287 Mosque of Ibn Tulun~Ibn-Tulun-Moschee
+AlAzhar 31.2626 30.0457 Al-Azhar
+HangingChurch 31.2302 30.0053 Hanging Church~Hängende Kirche
+CitadelOfCairo 31.2599 30.0291 Citadel of Cairo~Zitadelle von Kairo
+Damietta 31.81 31.42 Damietta
+Mansourah 31.38 31.04 Mansourah~Mansura
+AynJalut 35.36 32.55 Ayn Jalut~Ain Dschalut
+Tanta 31.0 30.79 Tanta
+AboukirBay 30.1 31.33 Aboukir Bay~Bucht von Abukir
+MosqueOfMuhammadAli 31.26 30.0287 Mosque of Muhammad Ali~Muhammad-Ali-Moschee
+AswanHighDam 32.877 23.97 Aswan High Dam~Assuan-Hochdamm
+Samos 26.94 37.69 Samos
+Lade 27.23 37.515 Lade
+Artemisium 23.24 39.05 Artemisium~Artemision
+Himera 13.82 37.97 Himera
+Mycale 27.12 37.66 Mycale~Mykale
+Eurymedon 31.17 36.83 Eurymedon
+Thasos 24.71 40.78 Thasos
+Abdera 24.98 40.93 Abdera
+Aegina 23.43 37.75 Aegina~Ägina
+SalamisCyprus 33.9 35.18 Salamis · Cyprus~Salamis · Zypern
+Thurii 16.49 39.72 Thurii~Thurioi
+Sybota 20.24 39.41 Sybota
+TheatreOfDionysus 23.7277 37.9704 Theatre of Dionysus~Dionysostheater
+Mytilene 26.55 39.11 Mytilene
+CorcyraCorfu 19.92 39.62 Corcyra · Corfu~Kerkyra · Korfu
+Sphacteria 21.665 36.93 Sphacteria~Sphakteria
+Delium 23.65 38.35 Delium~Delion
+Mantinea 22.39 37.62 Mantinea~Mantineia
+MelosMilos 24.42 36.74 Melos · Milos
+Decelea 23.8 38.13 Decelea~Dekeleia
+Cynossema 26.4 40.18 Cynossema~Kynossema
+Cyzicus 27.87 40.39 Cyzicus~Kyzikos
+Rhodes 28.225 36.445 Rhodes~Rhodos
+Selinus 12.83 37.58 Selinus~Selinunt
+Cnidus 27.375 36.687 Cnidus~Knidos
+Arginusae 26.7 39.0 Arginusae~Arginusen
+Aegospotami 26.6 40.27 Aegospotami~Aigospotamoi
+Phrygia 30.45 38.8 Phrygia~Phrygien
+Munichia 23.655 37.94 Munichia~Munichia
+Cunaxa 44.0 33.3 Cunaxa~Kunaxa
+Allia 12.53 41.96 Allia
+Epidaurus 23.079 37.596 Epidaurus~Epidauros
+Aornus 72.67 34.75 Aornus~Aornos
+Crannon 22.3 39.47 Crannon~Krannon
+Chalcis 23.6 38.46 Chalcis~Chalkis
+Epirus 20.79 39.55 Epirus~Epirus
+ThebesBoeotia 23.318 38.32 Thebes · Boeotia~Theben · Böotien
+Gaza 34.45 31.5 Gaza
+Ipsus 31.0 38.8 Ipsus~Ipsos
+Antioch 36.16 36.2 Antioch~Antiochia
+Aquilonia 14.36 41.85 Aquilonia
+LakeVadimon 12.28 42.49 Lake Vadimon~Vadimonischer See
+Corupedium 27.7 38.65 Corupedium~Kurupedion
+Heraclea 16.66 40.22 Heraclea~Herakleia
+AsculumAusculum 15.56 41.22 Asculum · Ausculum
+Delphi 22.5 38.482 Delphi
+Cyrene 21.858 32.825 Cyrene~Kyrene
+Beneventum 14.78 41.13 Beneventum~Benevent
+Paestum 15.005 40.42 Paestum
+Tarentum 17.24 40.476 Tarentum~Tarent
+Argos 22.72 37.63 Argos
+Nicomedia 29.92 40.765 Nicomedia~Nikomedia
+Perga 30.854 36.961 Perga~Perge
+Agrigentum 13.58 37.3 Agrigentum~Agrigent
+MylaeMilazzo 15.24 38.27 Mylae · Milazzo
+Ecnomus 13.95 37.05 Ecnomus~Eknomos
+Tunis 10.3 36.75 Tunis
+LilybaeumMarsala 12.43 37.8 Lilybaeum · Marsala
+DrepanaTrapani 12.5 38.02 Drepana · Trapani
+EpidamnusDurres 19.45 41.31 Epidamnus · Durrës
+CarthagoNovaCartagena -0.99 37.6 Carthago Nova · Cartagena
+Telamon 11.11 42.56 Telamon
+Sellasia 22.45 37.17 Sellasia
+Saguntum -0.28 39.68 Saguntum~Sagunt
+Ticinus 9.1 45.18 Ticinus~Ticinus
+IberaEbro 0.52 40.81 Ibera · Ebro
+Metaurus 12.95 43.7 Metaurus
+Ilipa -5.95 37.5 Ilipa
+GreatPlains 8.85 36.55 Great Plains~Große Felder
+Chios 26.13 38.37 Chios
+Panium 35.69 33.25 Panium~Paneion
+TheraSantorini 25.396 36.404 Thera · Santorini
+Cynoscephalae 22.5 39.42 Cynoscephalae~Kynoskephalai
+Magnesia 27.43 38.61 Magnesia
+Apamea 30.17 38.07 Apamea~Apameia
+Aquileia 13.37 45.77 Aquileia
+CallinicusLarissa 22.4 39.65 Callinicus · Larissa~Kallinikos · Larissa
+Epirus2 20.79 39.55 Epirus
+Modin 34.99 31.93 Modin
+Emmaus 34.99 31.84 Emmaus
+ElasaJudaea 35.17 31.87 Elasa · Judaea~Elasa · Judäa
+Enna 14.28 37.565 Enna
+Numantia -2.44 41.81 Numantia
+Pergamum 27.184 39.132 Pergamum~Pergamon
+Sinope 35.15 42.03 Sinope
+Lipari 14.95 38.4 Lipari
+CatanaCatania 15.087 37.503 Catana · Catania
+NarboNarbonne 3.004 43.184 Narbo · Narbonne
+CirtaConstantine 6.61 36.365 Cirta · Constantine
+ArausioOrange 4.81 44.14 Arausio · Orange
+TriocalaSicily 13.3 37.6 Triocala · Sicily~Triocala · Sizilien
+AquaeSextiaeAix 5.45 43.53 Aquae Sextiae · Aix
+Vercellae 8.42 45.32 Vercellae
+AsculumAscoliPiceno 13.576 42.854 Asculum · Ascoli Piceno
+Dardanus 26.4 40.08 Dardanus~Dardanos
+CollineGate 12.501 41.91 Colline Gate~Porta Collina
+OscaHuesca -0.41 42.14 Osca · Huesca
+SilarusSele 15.25 40.65 Silarus · Sele
+Tigranocerta 41.0 38.14 Tigranocerta~Tigranokerta
+CoracesiumAlanya 32.0 36.54 Coracesium · Alanya~Korakesion · Alanya
+PistoriaPistoia 10.92 43.93 Pistoria · Pistoia
+ColmarAlsace 7.36 48.08 Colmar · Alsace~Colmar · Elsass
+Sabis 3.55 50.2 Sabis
+LucaLucca 10.503 43.843 Luca · Lucca
+RhineNeuwied 7.45 50.43 Rhine · Neuwied~Rhein · Neuwied
+TheatreOfPompey 12.4737 41.8953 Theatre of Pompey~Theater des Pompeius
+AtuatucaTongeren 5.47 50.78 Atuatuca · Tongeren
+Carrhae 39.03 36.86 Carrhae~Carrhae
+Gergovia 3.125 45.71 Gergovia
+IlerdaLleida 0.625 41.615 Ilerda · Lleida
+DyrrhachiumDurres 19.45 41.31 Dyrrhachium · Durrës
+Zela 35.89 40.3 Zela
+Thapsus 10.06 35.62 Thapsus
+Munda -4.9 37.35 Munda
+FormiaeFormia 13.57 41.22 Formiae · Formia
+Naulochus 15.4 38.27 Naulochus
+Masada 35.354 31.3155 Masada
+PontDuGard 4.535 43.947 Pont du Gard
+Timgad 6.468 35.484 Timgad
+LeptisMagna 14.29 32.638 Leptis Magna
+ElJem 10.707 35.2965 El Jem
+AurelianWalls 12.502 41.873 Aurelian Walls~Aurelianische Mauer
+EmesaHoms 36.72 34.73 Emesa · Homs
+Caenophrurium 27.93 41.1 Caenophrurium
+Split 16.44 43.508 Split
+Kairouan 10.104 35.6815 Kairouan
+DamascusUmayyadMosque 36.3065 33.5116 Damascus · Umayyad Mosque~Damaskus · Umayyaden-Moschee
+Hattin 35.44 32.8 Hattin
+BirguMalta 14.52 35.89 Birgu · Malta
+Valletta 14.5136 35.8989 Valletta
+Troy 26.239 39.957 Troy · Hisarlık~Troja · Hisarlık
