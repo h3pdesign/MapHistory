@@ -55,6 +55,7 @@ final class AtlasModel {
     }
 
     func start() {
+        camera.closest=discovery ? 80:240
         guard events.isEmpty,!failed else {return}
         do {
             events=try Archive.events()
@@ -66,6 +67,10 @@ final class AtlasModel {
         filterEvents()
         filterExpeditions()
         if discovery {if journeys==nil {showCook()} else {show(found)}} else {home(jump:true)}
+        #if DEBUG
+        let at=(UserDefaults.standard.string(forKey:"at") ?? "").split(separator:",").compactMap { Double($0) }
+        if at.count==3 {camera.jump(lon:at[0],lat:at[1],zoom:at[2])}
+        #endif
     }
 
     // History ----------------------------------------------------------------
@@ -336,7 +341,7 @@ final class AtlasModel {
         // Open a large group on the map first. Places that never separate go to the card.
         if best.items.count>12 {
             let (point,angle)=best.spread,zoom=projection.view.zoom
-            let closer=min(WorldView.zooms.upperBound,zoom*max(1.8,min(6,0.34*min(projection.size.width,projection.size.height)/max(1e-6,angle*projection.radius))))
+            let closer=min(160,zoom*max(1.8,min(6,0.34*min(projection.size.width,projection.size.height)/max(1e-6,angle*projection.radius))))
             if angle*projection.radius*closer/zoom>90 {
                 camera.fly(lon:point.x,lat:point.y,zoom:closer)
                 return true

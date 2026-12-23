@@ -37,7 +37,7 @@ struct AtlasTV: View {
                 .mapRemote(full) { model.camera.nudge($0,$1) } select: {
                     let projection=WorldProjection(size:stage,view:model.camera.view,gain:model.gain)
                     if !model.pick(projection) {
-                        if model.camera.target.zoom>=WorldView.zooms.upperBound {model.home()} else {model.camera.zoom(by:1.7)}
+                        if model.camera.target.zoom>=model.camera.closest*0.99 {model.home()} else {model.camera.zoom(by:1.7)}
                     }
                 } hold: {
                     model.camera.zoom(by:1/1.7)
@@ -107,8 +107,9 @@ private struct AtlasMap: View {
         let routes=model.visibleRoutes,colors=Dictionary(uniqueKeysWithValues:routes.map { ($0.id,model.color($0.id)) })
         let selected=model.selected,history = !model.discovery,groups=model.ranked.count,station=model.station
         WorldMap(camera:model.camera,chart:model.chart,opacity:model.opacity,gain:model.gain,tone:history ? .named(tone):nil) { ctx,projection in
-            if history,projection.view.zoom>1.6,model.chart.id.isEmpty || model.opacity<0.95 {
-                ctx.stroke(Coast.path(projection),with:.color(Color(hex:"#1b3a30").opacity(0.5)),lineWidth:1)
+            if projection.view.zoom>1.8,model.chart.id.isEmpty || model.opacity<0.3 {
+                let ground=history ? BattleTone.named(tone).globe:[]
+                Rivers.draw(&ctx,projection,color:ground.isEmpty ? Color(hex:"#2f7480"):Color(red:Double(ground[3].x)*0.8,green:Double(ground[3].y)*0.8,blue:Double(ground[3].z)*0.8))
             }
             func stroke(_ legs:[Leg],_ color:Color,_ width:Double) {
                 for leg in legs {

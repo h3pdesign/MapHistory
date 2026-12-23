@@ -108,6 +108,7 @@ struct CollectionHome: View {
     private static let sources=[
         "github.com/h3pdesign/MapHistory · README · Sources, licences and map alignment",
         "Copernicus GLO-30 · produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.",
+        "Globe relief · Terrain Tiles, registry.opendata.aws/terrain-tiles, among others SRTM, GMTED2010, ETOPO1 and EU-DEM. Shorelines · GSHHG, Wessel and Smith, LGPL. Rivers and land cover · Natural Earth.",
         "World atlas · Natural Earth II. Henry Roberts, 1784. Lowry & Sharpe, 1847. Karl von Spruner, c. 500. SDUK, 1844. Rand McNally, 1912, Library of Congress.",
         "Jean Janvier, 1762 · Andriveau-Goujon, 1812 · scans © Cartography Associates, David Rumsey Map Collection. Stonehenge, c. 1890–1900 · Library of Congress.",
         "Napoleonic battles · A. K. Johnston, Atlas to Alison’s History of Europe, Edinburgh 1852. Scans © Cartography Associates, David Rumsey Map Collection. Waterloo · J. W. Haweis, 1908.",

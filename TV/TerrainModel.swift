@@ -315,6 +315,9 @@ struct MeshScene {
     let pipeline:String
     let images:[UIImage?]
     var relief:Relief?
+    /// Ready textures of the globe from the fourth slot on, and the places of its tiles.
+    var textures:[MTLTexture?]=[]
+    var spots:[SIMD4<Float>]=[]
     let dem:Elevation
     let columns,rows:Int
     let uniforms:(CGSize,Float,Float)->[SIMD4<Float>]
@@ -448,6 +451,8 @@ final class MeshView: MTKView {
         for i in 0..<3 {encoder.setFragmentTexture(textures[i] ?? blank,index:i)}
         for (i,texture) in detail.enumerated() {encoder.setFragmentTexture(texture ?? blank,index:i+1)}
         encoder.setFragmentTexture(heights,index:3)
+        for (i,texture) in scene.textures.enumerated() {encoder.setFragmentTexture(texture,index:4+i)}
+        if !scene.spots.isEmpty {encoder.setFragmentBytes(scene.spots,length:MemoryLayout<SIMD4<Float>>.stride*scene.spots.count,index:1)}
         encoder.drawPrimitives(type:.triangleStrip,vertexStart:0,vertexCount:scene.rows*(2*scene.columns+4))
         encoder.endEncoding()
         command.present(drawable)
