@@ -130,8 +130,8 @@ export async function createSurface(host){
         float ocean=smoothstep(.03,.16,base.b-base.r);
         float depth=clamp((base.g-.43)*3.1,0.,1.);
         // The relief's land is close to white. Deepen it where no chart covers it.
-        vec3 land=mix(pow(base,vec3(2.1))*vec3(.80,.79,.76),base,blend);
-        vec3 shallow=mix(vec3(.20,.50,.53),vec3(.26,.64,.65),blend);
+        vec3 land=mix(pow(base,vec3(1.65))*vec3(.88,.87,.84),base,blend);
+        vec3 shallow=mix(vec3(.22,.55,.57),vec3(.26,.64,.65),blend);
         base=mix(land,mix(vec3(.045,.20,.25),shallow,depth),ocean);
         // Roberts runs from 30° W eastward to 330° E, between 72° S and 72° N.
         vec2 sheet=vec2(uv.x-meridian/360.,(uv.y-.1)/.8);
