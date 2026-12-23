@@ -4,7 +4,7 @@ import * as T from 'three'
 function relief(d) {
   const { values, nx, ny } = d
   let src = values, dst = new Float32Array(values.length)
-  const radius = Math.max(1, Math.round(Math.max(nx,ny)/350))
+  const radius = d.smoothing ?? Math.max(1, Math.round(Math.max(nx,ny)/350))
   for (let pass = 0; pass < 4; pass++) {
     for (let y=0; y<ny; y++) for (let x=0; x<nx; x++) {
       let sum = 0, count = 0

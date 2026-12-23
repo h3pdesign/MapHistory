@@ -78,6 +78,13 @@ export async function readDEM(buffer) {
   return { nx, ny, values, min, max, bounds, ...size, ...(source && { source: String(source) }) }
 }
 
+// Detailed grids from scripts/research_terrain.py: quarter metres and the share of water in sixteenths.
+export async function readDetail(buffer) {
+  const image = await (await fromArrayBuffer(buffer)).getImage()
+  const [values, wet] = await image.readRasters()
+  return { values, nx: image.getWidth(), ny: image.getHeight(), unit: .25, water: Uint8Array.from(wet, v => Math.min(255, v*16)) }
+}
+
 export function geoTIFF(values, width, height, [w,s,e,n], credit = '') {
   return writeArrayBuffer(values, {
     width, height, GeographicTypeGeoKey: 4326, GTModelTypeGeoKey: 2, GTRasterTypeGeoKey: 1,
