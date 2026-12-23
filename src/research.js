@@ -7,7 +7,7 @@ import {readDEM} from './geo.js'
 import {makeTerrain} from './terrain.js'
 import {trackpad} from './trackpad.js'
 import {download,demCredit} from './export.js'
-import {groups,parseCSV,toCSV,fromRegister,fromCatalogue,fromAtlas,readAtlas,selectSites,temporalSum,weightClass,classes,niceStep} from './researchData.js'
+import {groups,bases,coarse,parseCSV,toCSV,fromRegister,fromCatalogue,fromAtlas,readAtlas,selectSites,temporalSum,weightClass,classes,niceStep} from './researchData.js'
 import './research.css'
 
 const tr=s=>language==='de'&&Object.hasOwn(de,s)?de[s]:t(s)
@@ -17,9 +17,13 @@ const num=(n,digits=0)=>n.toLocaleString(language,{minimumFractionDigits:digits,
 const year=y=>Math.abs(y)+' '+(y<0?t('BCE'):t('CE'))
 const span=([a,b])=>a<0&&b<0?`${-a}–${-b} ${t('BCE')}`:year(a)+' – '+year(b)
 
+const naming=f=>f.name.split(' · ').map(tr).join(' · ')
+
+// Study regions of the ArchaeoScape catalogue.
+const studyRegions={ALT:'Altmark',SJA:'Zealand',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Western German corridor'}
 const regions=[{id:'aarhus',name:'Aarhus'},{id:'bryrup',name:'Bryrup'}]
 // Colour repeats the symbol shape. Validated for colour vision deficiency.
-const colours={Burial:'#eb6834',Settlement:'#2a78d6',Ritual:'#1baf7a','Other finds':'#5f6368'}
+const colours={Burial:'#eb6834',Settlement:'#2a78d6',Ritual:'#1baf7a','Other or unspecified':'#5f6368'}
 const tint=[.22,.55,.95]
 const evidence={
   direct_material:['#191919','','Direct material evidence'],
@@ -33,10 +37,16 @@ const outline={
   Burial:r=>`M0 ${-r*1.2}L${r*1.12} ${r*.8}H${-r*1.12}Z`,
   Settlement:r=>`M${-r*.9} ${-r*.9}H${r*.9}V${r*.9}H${-r*.9}Z`,
   Ritual:r=>`M0 ${-r*1.3}L${r*1.3} 0L0 ${r*1.3}L${-r*1.3} 0Z`,
-  'Other finds':r=>`M${-r} 0A${r} ${r} 0 1 1 ${r} 0A${r} ${r} 0 1 1 ${-r} 0Z`
+  'Other or unspecified':r=>`M${-r} 0A${r} ${r} 0 1 1 ${r} 0A${r} ${r} 0 1 1 ${-r} 0Z`
 }
 const font='font-family="Inter Variable, Inter, Helvetica, Arial, sans-serif"'
-const symbol=(group,r,level,extra='')=>`<path d="${outline[group](r)}" fill="${colours[group]}" fill-opacity="${tint[level]}" stroke="${colours[group]}" stroke-width="1.1" ${extra}/>`
+// The outline shows how a site is dated: black if measured, broken if only assumed from its type.
+function symbol(group,r,level,basis) {
+  const assumed=basis===bases[2],measured=basis===bases[0]
+  return `<path d="${outline[group](assumed?r*.55:r)}" fill="${colours[group]}" fill-opacity="${tint[level]}" stroke="${measured?'#191919':colours[group]}" stroke-width="${assumed?0:measured?1.3:1.1}"/>`+
+    (assumed?`<path d="${outline[group](r*1.1)}" fill="#fff" fill-opacity=".45" stroke="${colours[group]}" stroke-width="1.2" stroke-dasharray="2 1.5"/>`:'')
+}
+const vagueRing=r=>`<circle r="${r+3.5}" fill="none" stroke="#191919" stroke-width=".9" stroke-dasharray="1.5 2"/>`
 const glyph=(inner,w=18)=>`<svg class="glyph" width="${w}" height="18" viewBox="${-w/2} -9 ${w} 18" aria-hidden="true">${inner}</svg>`
 
 function loadImage(url) {
@@ -124,6 +134,9 @@ export function createResearch() {
         <div data-id="spanBox"><label for="researchSpan">Longest dating interval</label>
         <select id="researchSpan" data-id="span"><option value="500">500 years</option><option value="1000">1,000 years</option><option value="1500">1,500 years</option><option value="2500" selected>2,500 years</option></select></div>
         <p class="count" data-id="count" role="status"></p></section>
+      <section data-id="basisBox"><h2>Dating basis</h2><div data-id="bases"></div></section>
+      <section data-id="qualityBox"><h2>Data quality</h2><label class="check" data-id="vagueBox"><input type="checkbox" data-id="vague" checked><i data-id="vagueKey"></i>Location only ± 5 km or worse<span data-id="vagueCount"></span></label>
+        <label class="check" data-id="restrictedBox"><input type="checkbox" data-id="restricted">Restricted sources<span data-id="restrictedCount"></span></label></section>
       <section data-id="weights"><h2 data-id="weightTitle"></h2><div data-id="weightKey"></div></section>
       <section data-id="networkBox"><h2>Network</h2>
         <select data-id="network" aria-label="Network"></select>
@@ -163,7 +176,7 @@ export function createResearch() {
   const records=fetch('./sites.json').then(r=>{if(!r.ok)throw Error('Site index unavailable');return r.json()})
   records.catch(()=>{})
   let model,sites=[],byId=new Map(),slice=-1,selected=null,tab='sites',mode='map',query='',timer,baseCanvas,ticket=0
-  const visible=new Set(groups)
+  const visible=new Set(groups),basis=new Set(bases)
   const view={k:1,x:0,y:0}
   let W=0,H=0,box
   let relief
@@ -319,6 +332,7 @@ export function createResearch() {
 
   // Drawing -----------------------------------------------------------------
   const weight=s=>slice<0?null:s.weights[slice]||0
+  const basisAt=s=>slice<0?s.basis:s.sliceBasis?.[slice]
   const levelOf=s=>slice<0?2:weightClass(model,weight(s))
   function radius(s) {
     const net=model.networks[$('network').value],measure=$('size').value
@@ -360,7 +374,7 @@ export function createResearch() {
     for(const s of order){
       if(slice>=0&&!weight(s))continue
       const [x,y]=project(s.u,s.v)
-      parts.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" data-site="${esc(s.id)}">${symbol(s.group,radius(s),levelOf(s))}</g>`)
+      parts.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" data-site="${esc(s.id)}">${symbol(s.group,radius(s),levelOf(s),basisAt(s))}${s.accuracy>=coarse?vagueRing(radius(s)):''}</g>`)
     }
     const s=!plain&&byId.get(selected)
     if(s){
@@ -421,7 +435,7 @@ export function createResearch() {
   function drawChart() {
     const svg=$('chart'),w=svg.clientWidth,h=svg.clientHeight
     if(!w||!model)return
-    const values=temporalSum(model,sites),n=values.length
+    const values=temporalSum(model,sites),assumed=temporalSum(model,sites,f=>f.basis===bases[2]),n=values.length
     svg.setAttribute('viewBox',`0 0 ${w} ${h}`)
     if(!n){svg.innerHTML='';return}
     const left=48,bottom=20,top=8,inner=w-left-12,plot=h-bottom-top,cell=inner/n
@@ -432,9 +446,9 @@ export function createResearch() {
       parts.push(`<path d="M${left} ${y}H${w-12}" stroke="${v?'#e7e7e7':'#c2c2c2'}"/><text x="${left-8}" y="${y+3.5}" text-anchor="end">${num(v,step<1?1:0)}</text>`)
     }
     values.forEach((v,i)=>{
-      const height=plot*v/ceiling,x=left+i*cell
+      const height=plot*v/ceiling,x=left+i*cell,open=hasBases()?plot*assumed[i]/ceiling:0
       const fill=slice<0||slice===i?'#33506b':'#b9c3cc'
-      parts.push(`<rect x="${x+1}" y="${top+plot-height}" width="${Math.max(1,cell-2)}" height="${height}" fill="${fill}"/><rect data-slice="${i}" x="${x}" y="0" width="${cell}" height="${h}" fill="transparent"/>`)
+      parts.push(`<rect x="${x+1}" y="${top+plot-height+open}" width="${Math.max(1,cell-2)}" height="${height-open}" fill="${fill}"/>${open?`<rect x="${x+1.5}" y="${top+plot-height+.5}" width="${Math.max(1,cell-3)}" height="${Math.max(0,open-1)}" fill="#fff" stroke="${fill}" stroke-dasharray="3 2"/>`:''}<rect data-slice="${i}" x="${x}" y="0" width="${cell}" height="${h}" fill="transparent"/>`)
       if(i%Math.max(1,Math.ceil(64/cell))===0)parts.push(`<text x="${x}" y="${h-5}" text-anchor="${i?'middle':'start'}">${Math.abs(model.slices[i][0])}</text>`)
     })
     svg.innerHTML=`<g ${font} font-size="10.5" fill="#666">${parts.join('')}</g>`
@@ -443,7 +457,10 @@ export function createResearch() {
   }
 
   // Panels ------------------------------------------------------------------
+  const hasVague=()=>model.sites.some(s=>s.accuracy>=coarse)
+  const hiddenRecords=()=>model.sites.reduce((n,s)=>n+s.finds.filter(f=>f.interval&&f.restricted).length,0)
   const percent=p=>num(p*100,p<.1?1:0)+' %'
+  const hasBases=()=>model.sites.some(s=>s.finds.some(f=>f.basis))
   const weightName=()=>tr(model.kind==='atlas'?'Probability of use':'Aoristic weight')
   const classLabels=()=>{
     const [low,high]=(model.kind==='atlas'?classes.atlas:classes.dates).map(p=>num(p*100))
@@ -452,7 +469,7 @@ export function createResearch() {
   function keys() {
     $('weightTitle').textContent=weightName()
     $('weightKey').innerHTML=classLabels()
-      .map((text,i)=>`<span>${glyph(symbol('Other finds',5,i))}${text}</span>`).join('')
+      .map((text,i)=>`<span>${glyph(symbol('Other or unspecified',5,i))}${text}</span>`).join('')
     $('weights').hidden=slice<0
     const net=model.networks[$('network').value]
     $('networkOptions').hidden=!net
@@ -473,18 +490,18 @@ export function createResearch() {
   function sitePanel() {
     const s=byId.get(selected)
     if(!s){
-      const list=sites.filter(x=>(x.label+' '+x.id+' '+x.used.map(f=>f.name).join(' ')).toLowerCase().includes(query.toLowerCase()))
+      const list=sites.filter(x=>(x.label+' '+x.id+' '+x.used.map(naming).join(' ')).toLowerCase().includes(query.toLowerCase()))
         .filter(x=>slice<0||weight(x)).sort((a,b)=>slice<0?a.label.localeCompare(b.label,language):weight(b)-weight(a))
       return `<input type="search" data-id="query" value="${esc(query)}" placeholder="${esc(tr('Name, number or type'))}" aria-label="${esc(tr('Search sites'))}">
         <table><thead><tr><th>${esc(tr('Site'))}</th><th class="n">${esc(slice<0?tr('Dating'):weightName())}</th></tr></thead><tbody>
-        ${list.slice(0,200).map(x=>`<tr><td><button data-site="${esc(x.id)}">${glyph(symbol(x.group,5,2))}<span>${esc(x.label)}</span></button></td><td class="n">${slice<0?(x.used[0]?.interval?esc(span(x.used[0].interval)):'—'):percent(weight(x))}</td></tr>`).join('')}</tbody></table>
+        ${list.slice(0,200).map(x=>`<tr><td><button data-site="${esc(x.id)}">${glyph(symbol(x.group,5,2,basisAt(x)))}<span>${esc(x.label)}</span></button></td><td class="n">${slice<0?(x.used[0]?.interval?esc(span(x.used[0].interval)):'—'):percent(weight(x))}</td></tr>`).join('')}</tbody></table>
         <p>${num(Math.min(200,list.length))} ${esc(tr('of'))} ${num(list.length)}</p>`
     }
     const position=model.geographic?degrees(s.y,1,4)+', '+degrees(s.x,0,4):`E ${num(s.x)} · N ${num(s.y)}`
     return `<button class="close" data-clear aria-label="${esc(tr('Back to the list'))}">${icon(X)}</button><h2>${esc(s.label)}</h2><dl>
-      ${row('Identifier',esc(s.id))}${row('Position',position+'<br><small>'+esc(s.accuracy?'± '+num(s.accuracy)+' m':tr('Accuracy not recorded'))+'</small>')}
+      ${row('Identifier',esc(s.id))}${row('Position',position+'<br><small>'+esc(s.accuracy?'± '+metres(s.accuracy):tr('Accuracy not recorded'))+'</small>')}
       ${row('Notes',s.notes.map(n=>esc(tr(n))).join('<br>'))}${row('Source',link(s.url,s.source))}</dl>
-      <h3>${esc(tr('Dated records'))}</h3><table><tbody>${s.used.map(f=>`<tr><td>${esc(f.name||'—')}</td><td class="n">${f.interval?esc(span(f.interval)):'—'}</td></tr>`).join('')}</tbody></table>
+      <h3>${esc(tr('Dated records'))}</h3><table><tbody>${s.used.map(f=>`<tr><td>${esc(naming(f)||'—')}${f.basis?`<br><small><b>${esc(tr(f.basis))}</b>${f.basisText?': '+esc(f.basisText):''}</small>`:''}${f.restricted?`<br><small>${esc(tr('Restricted source'))}</small>`:''}</td><td class="n">${f.interval?esc(span(f.interval)):'—'}</td></tr>`).join('')}</tbody></table>
       ${s.dates.length?`<h3>${esc(tr(model.kind==='atlas'?'Radiocarbon dates':'Radiocarbon dates, uncalibrated'))}</h3><table><tbody>${s.dates.map(d=>`<tr><td>${esc(d.lab)}<br><small>${esc(d.note)}</small></td><td class="n">${esc(d.bp)} ± ${esc(d.sigma)} BP</td></tr>`).join('')}</tbody></table>`:''}
       <h3>${esc(weightName())}</h3>${spark(s)}`
   }
@@ -505,7 +522,7 @@ export function createResearch() {
         return [...totals].sort((a,b)=>b[1]-a[1])
       }
       const table=(title,rows)=>`<h2>${esc(tr(title))}</h2><table><tbody>${rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${num(v)}</td></tr>`).join('')}</tbody></table>`
-      parts.push(table('Records by category',count(x=>tr(x.group))),table('Records by dating interval',count(x=>span(x.interval)).slice(0,12)),table('Most frequent types',count(x=>x.name).slice(0,12)))
+      parts.push(table('Records by category',count(x=>tr(x.group))),...(hasBases()?[table('Records by dating basis',count(x=>tr(x.basis||'Not stated')))]:[]),table('Records by dating interval',count(x=>span(x.interval)).slice(0,12)),table('Most frequent types',count(naming).slice(0,12)))
     }
     return parts.join('')
   }
@@ -517,13 +534,16 @@ export function createResearch() {
       'With several records at a site, the largest weight counts on the map. The chart adds all records.',
       'Density on the map also reflects survey intensity, building work and preservation.'].map(s=>esc(tr(s)))
     if(model.kind==='register')method.push(esc(tr('The register has no positional accuracy, inventories, radiocarbon dates or relationships. No network is shown for this reason.')))
-    const excluded=[model.unlocated&&num(model.unlocated)+' '+tr('sites without usable coordinates'),model.outside&&num(model.outside)+' '+tr('sites outside the terrain model')].filter(Boolean).map(esc)
+    if(hasBases())method.push(esc(tr('Black outlines mark radiocarbon dates. Broken outlines mark a typological frame: a range assumed for the type of monument, not a measurement. The chart shows both parts separately.')))
+    if(hasVague())method.push(esc(tr('A dotted ring marks a location known only to about 5 km or worse. The symbol stands for a district.')))
+    if(hiddenRecords())method.push(esc(tr('Records from restricted sources are left out until you switch them on. Check the rights before you publish them.')))
+    const excluded=[model.undated&&num(model.undated)+' '+tr('undated sites'),model.unlocated&&num(model.unlocated)+' '+tr('sites without usable coordinates'),model.outside&&num(model.outside)+' '+tr('sites outside the terrain model')].filter(Boolean).map(esc)
     return `<h2>${esc(tr('Dating and reading'))}</h2>${list(method)}
       ${excluded.length?`<h2>${esc(tr('Not on the map'))}</h2>${list(excluded)}`:''}
       <h2>${esc(tr('Map'))}</h2><dl>${row('Coordinates',esc(model.crs))}${row('Terrain',esc(tr(model.terrainSource||'No terrain model')))}
       ${model.grid&&!model.shade?row('Hillshading',`315° / 45°, ${reliefFactor}×`):''}</dl>
       ${model.coastal?`<p>${esc(tr('Modern coastline and modern surface. Prehistoric shorelines differ.'))}</p>`:''}
-      <h2>${esc(tr('Sources'))}</h2>${list(model.sources.map(s=>`${link(s.url,s.title)}<br><small>${esc([s.rights,s.date].filter(Boolean).join(' · '))}</small>`))}
+      <h2>${esc(tr('Sources'))}</h2>${list(model.sources.map(s=>`${link(s.url,s.title)}<br><small>${esc([s.restricted&&tr('Restricted source'),s.rights,s.date].filter(Boolean).join(' · '))}</small>`))}
       <p>${esc(tr('Files you open stay on this device.'))}</p>`
   }
   function panel() {
@@ -534,7 +554,7 @@ export function createResearch() {
   // State -------------------------------------------------------------------
   function refresh() {
     if(!model)return
-    sites=selectSites(model,{maxSpan:+$('span').value,visible})
+    sites=selectSites(model,{maxSpan:+$('span').value,visible,basis,vague:$('vague').checked,restricted:$('restricted').checked})
     byId=new Map(sites.map(s=>[s.id,s]))
     if(!byId.has(selected))selected=null
     render()
@@ -543,7 +563,7 @@ export function createResearch() {
     if(!model)return
     $('slice').textContent=slice<0?(model.slices.length?span([model.slices[0][0],model.slices.at(-1)[1]]):''):span(model.slices[slice])
     $('whole').setAttribute('aria-pressed',slice<0)
-    $('chartTitle').textContent=tr(model.kind==='atlas'?'Expected number of sites in use per slice':'Aoristic sum: expected number of records per slice')
+    $('chartTitle').textContent=tr(model.kind==='atlas'?'Expected number of sites in use per slice':'Aoristic sum: expected number of records per slice')+(hasBases()&&basis.has(bases[2])?' ('+tr('open bars: typological frame')+')':'')
     keys();panel();draw();drawChart()
   }
   function setSlice(i) {
@@ -576,6 +596,8 @@ export function createResearch() {
   }
   function groupKeys() {
     $('groups').innerHTML=groups.map(g=>`<label class="check"><input type="checkbox" value="${g}" ${visible.has(g)?'checked':''}>${glyph(symbol(g,5.5,2))}${esc(tr(g))}</label>`).join('')
+    $('bases').innerHTML=bases.map(b=>`<label class="check"><input type="checkbox" value="${b}" ${basis.has(b)?'checked':''}>${glyph(symbol(groups[3],5.5,2,b))}${esc(tr(b))}</label>`).join('')
+    $('vagueKey').innerHTML=glyph(symbol(groups[3],4,2)+vagueRing(4))
   }
   function options(select,items) {
     select.replaceChildren(...items.map(([value,text])=>new Option(text,value)))
@@ -590,10 +612,16 @@ export function createResearch() {
     $('pathBox').hidden=!Object.keys(model.paths).length
     $('waterBox').hidden=!model.water.length
     $('terrainBox').hidden=!model.grid
+    $('basisBox').hidden=!hasBases()
+    $('vagueBox').hidden=!hasVague()
+    $('restrictedBox').hidden=!hiddenRecords()
+    $('qualityBox').hidden=!hasVague()&&!hiddenRecords()
+    $('vagueCount').textContent=num(model.sites.filter(s=>s.accuracy>=coarse).length)
+    $('restrictedCount').textContent=num(hiddenRecords())
     $('groups').hidden=$('spanBox').hidden=model.kind==='atlas'
   }
   function datasets(imported) {
-    options($('dataset'),[...regions.map(r=>[r.id,tr('Danish register')+' · '+r.name]),...(imported?[['file',imported]]:[])])
+    options($('dataset'),[...regions.map(r=>[r.id,tr('Danish register')+' · '+r.name]),...(imported?[['file',tr(imported.name)]]:[])])
   }
   async function show(next) {
     play(false)
@@ -605,6 +633,9 @@ export function createResearch() {
     $('base').innerHTML=''
     selected=null;slice=-1;query='';tab='sites'
     for(const g of groups)visible.add(g)
+    for(const b of bases)basis.add(b)
+    $('vague').checked=true
+    $('restricted').checked=false
     for(const k of ['network','paths','water','size'])$(k).value=''
     groupKeys()
     layers()
@@ -646,12 +677,12 @@ export function createResearch() {
           if(name)tables[name]=parseCSV(await f.text())
         }
         const ids=[...new Set((tables.sites||[]).map(s=>s.region_id).filter(Boolean))]
-        next=fromCatalogue(tables,dem&&await readDEM(await dem.arrayBuffer()),ids.join(', ')||'ArchaeoScape')
+        next=fromCatalogue(tables,dem&&await readDEM(await dem.arrayBuffer()),ids.map(id=>studyRegions[id]||id).join(', ')||'ArchaeoScape',demCredit)
       }
       if(mine!==loading)return
       imported=next
       current='file'
-      datasets(next.name)
+      datasets(next)
       $('dataset').value='file'
       await show(next)
       if(mine===loading)notice('')
@@ -670,7 +701,7 @@ export function createResearch() {
   }
   function figure() {
     draw()
-    const title=model.name+' · '+$('slice').textContent
+    const title=tr(model.name)+' · '+$('slice').textContent
     const items=[]
     let x=box.x,y=H+24
     const add=(shape,text,width=0)=>{
@@ -686,19 +717,24 @@ export function createResearch() {
       return a>=box.x&&a<=box.x+box.w&&b>=box.y&&b<=box.y+box.h
     })
     for(const g of groups)if(model.kind!=='atlas'&&drawn.some(s=>s.group===g))add(symbol(g,5,2),tr(g))
+    for(const b of bases)if(drawn.some(s=>basisAt(s)===b))add(symbol(groups[3],5,2,b),tr(b))
+    if(drawn.some(s=>s.accuracy>=coarse))add(symbol(groups[3],4,2)+vagueRing(4),tr('Location only ± 5 km or worse'))
     if(slice>=0){
-      for(const [i,text] of classLabels().entries())add(symbol('Other finds',5,i),(i?'':weightName()+' ')+text)
+      for(const [i,text] of classLabels().entries())add(symbol('Other or unspecified',5,i),(i?'':weightName()+' ')+text)
     }
     for(const kind of new Set(edges().map(e=>e.evidence))){
       const [stroke,dash,name]=evidence[kind]||evidence.hypothetical
       add(`<line x1="-14" x2="14" stroke="${stroke}" stroke-width="1.5" stroke-dasharray="${dash||'none'}"/>`,tr(name),16)
     }
+    const closed=drawn.some(s=>s.restricted)
     const note=[
+      closed&&tr('Contains restricted sources. Not for publication without permission'),
+      !$('vague').checked&&hasVague()&&tr('Without locations known only to 5 km or worse'),
       'n = '+num(drawn.length)+(model.kind==='atlas'?'':`; ${tr('longest dating interval')} ${num(+$('span').value)} ${tr('years')}`),
       tr('Coordinates')+': '+model.crs,
       model.terrainSource&&tr('Terrain')+': '+tr(model.terrainSource)+(mode==='terrain'?`, ${$('gain').value}× ${tr('exaggerated')}`:''),
       $('contours').checked&&tr('Contour lines')+': '+num(contourStep(model))+' m',
-      model.kind!=='atlas'&&tr('Sources')+': '+model.sources.map(s=>[s.title,s.rights,s.date].filter(Boolean).join(', ')).join('; ')
+      model.kind!=='atlas'&&tr('Sources')+': '+model.sources.filter(s=>closed||!s.restricted).map(s=>[s.title,s.rights,s.date].filter(Boolean).join(', ')).join('; ')
     ].filter(Boolean).join('. ').replace(/\.?$/,'.')
     const lines=wrap(note,Math.floor((W-margin.left-margin.right)/5.4))
     const height=y+34+lines.length*14
@@ -710,9 +746,9 @@ export function createResearch() {
       map.querySelector('[data-id=base]').innerHTML=`<image x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" href="${relief.canvas.toDataURL('image/png')}"/>`
     }
     for(const node of map.querySelectorAll('[data-id],[data-site]')){node.removeAttribute('data-id');node.removeAttribute('data-site')}
-    return {width:W,height:height+26,name:(model.name+'-'+(slice<0?'all':model.slices[slice].map(Math.abs).join('-'))).replace(/[^\p{L}\p{N}-]+/gu,'-'),
+    return {width:W,height:height+26,name:(tr(model.name)+(closed?'-RESTRICTED':'')+'-'+(slice<0?'all':model.slices[slice].map(Math.abs).join('-'))).replace(/[^\p{L}\p{N}-]+/gu,'-'),
       svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${height+26}" viewBox="0 -26 ${W} ${height+26}"><rect y="-26" width="${W}" height="${height+26}" fill="#fff"/>
-      <text ${font} x="${box.x}" y="0" font-size="15" font-weight="600" fill="#191919">${esc(title)}</text>${new XMLSerializer().serializeToString(map).replace(/^<svg[^>]*>/,'<g>').replace(/<\/svg>$/,'</g>')}
+      <text ${font} x="${box.x}" y="0" font-size="15" font-weight="600" fill="#191919">${esc(title)}</text>${closed?`<text ${font} x="${box.x+box.w}" y="0" font-size="12" font-weight="600" text-anchor="end" fill="#a3281f">${esc(tr('Restricted sources: not for publication'))}</text>`:''}${new XMLSerializer().serializeToString(map).replace(/^<svg[^>]*>/,'<g>').replace(/<\/svg>$/,'</g>')}
       <g ${font} font-size="11.5" fill="#191919">${items.join('')}</g><g ${font} font-size="10" fill="#555">${lines.map((l,i)=>`<text x="${box.x}" y="${y+28+i*14}">${esc(l)}</text>`).join('')}</g></svg>`}
   }
   async function save(kind) {
@@ -720,7 +756,7 @@ export function createResearch() {
     if(kind==='csv'){
       const rows=sites.filter(s=>slice<0||weight(s)).map(s=>({site_id:s.id,label:s.label,category:s.group,x:s.x,y:s.y,crs:model.crs,accuracy_m:s.accuracy,
         slice_from:slice<0?'':model.slices[slice][0],slice_to:slice<0?'':model.slices[slice][1],[model.kind==='atlas'?'probability':'aoristic_weight']:slice<0?'':weight(s).toFixed(4),
-        dating:s.used.filter(f=>f.interval).map(f=>f.interval.join('..')).join('; '),source:s.source}))
+        dating:s.used.filter(f=>f.interval).map(f=>f.interval.join('..')).join('; '),dating_basis:basisAt(s)||'',restricted:s.restricted?'yes':'',source:s.source}))
       if(!rows.length)return notice('No sites to export.')
       return download('\uFEFF'+toCSV(rows),figure().name+'.csv','text/csv')
     }
@@ -743,7 +779,8 @@ export function createResearch() {
   $('file').onchange=()=>{const files=[...$('file').files];if(files.length)read(files)}
   $('dataset').onchange=()=>$('dataset').value==='file'?show(imported):preset($('dataset').value)
   $('groups').onchange=e=>{visible[e.target.checked?'add':'delete'](e.target.value);refresh()}
-  $('span').onchange=refresh
+  $('bases').onchange=e=>{basis[e.target.checked?'add':'delete'](e.target.value);refresh()}
+  $('span').onchange=$('vague').onchange=$('restricted').onchange=refresh
   for(const id of ['network','p','size','paths'])$(id).oninput=()=>{keys();draw()}
   $('contours').onchange=$('water').onchange=()=>updateBase()
   $('gain').oninput=()=>{keys();relief?.gain(+$('gain').value)}
@@ -841,7 +878,7 @@ export function createResearch() {
     $('tip').hidden=!s
     map.style.cursor=s?'pointer':''
     if(!s)return
-    $('tip').innerHTML=`<b>${esc(s.label)}</b>${esc(tr(s.group))}${s.used[0]?.interval?'<br>'+esc(span(s.used[0].interval)):''}${slice>=0?'<br>'+esc(weightName())+': '+percent(weight(s)):''}`
+    $('tip').innerHTML=`<b>${esc(s.label)}</b>${esc(tr(s.group))}${s.used[0]?.interval?'<br>'+esc(span(s.used[0].interval)):''}${basisAt(s)?'<br>'+esc(tr(basisAt(s))):''}${slice>=0?'<br>'+esc(weightName())+': '+percent(weight(s)):''}`
     const w=$('tip').offsetWidth,h=$('tip').offsetHeight
     $('tip').style.left=Math.min(W-w-8,at[0]+14)+'px'
     $('tip').style.top=(at[1]+h+20>H?at[1]-h-12:at[1]+14)+'px'
@@ -855,7 +892,7 @@ export function createResearch() {
     relabel()
     el.setAttribute('aria-label',tr('Research view'))
     const value=$('dataset').value
-    datasets(imported?.name)
+    datasets(imported)
     if(value)$('dataset').value=value
     groupKeys()
     play(!!timer)

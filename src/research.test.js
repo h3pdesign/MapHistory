@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {readDEM} from './geo.js'
-import {aoristic,SLICES,PERIOD,relevant,group,parseCSV,toCSV,lonLat,fromRegister,fromCatalogue,readAtlas,fromAtlas,selectSites,temporalSum} from './researchData.js'
+import {aoristic,SLICES,PERIOD,relevant,group,parseCSV,toCSV,lonLat,fromRegister,fromCatalogue,readAtlas,fromAtlas,selectSites,temporalSum,basisOf,bases} from './researchData.js'
 
 const asset=name=>readFile(new URL('../public/'+name,import.meta.url))
 const near=(a,b,d=1e-9)=>assert.ok(Math.abs(a-b)<=d,a+' ≠ '+b)
@@ -58,6 +58,34 @@ test('A catalogue maps located sites and counts the rest',()=>{
   assert.equal(model.grid,null)
   assert.deepEqual(selectSites(model).map(s=>s.group),['Burial','Settlement'])
   assert.equal(model.networks.exchange.edges[0].p.reduce((a,b)=>a+b),1)
+})
+test('Dating basis, restricted sources and vague locations stay distinguishable',()=>{
+  assert.equal(basisOf('14C, 95,4 %, IntCal20'),'Radiocarbon')
+  assert.equal(basisOf('typologischer Rahmen (nicht gemessen)'),'Typological frame')
+  assert.equal(basisOf('Keramikstil'),'Other dating evidence')
+  assert.equal(basisOf(''),null)
+  assert.equal(group('monument passage_grave'),'Burial')
+  assert.equal(group('monument stone_circle'),'Ritual')
+  assert.equal(group('monument megalithic_structure'),'Other or unspecified')
+  const tables=catalogue()
+  tables.sources.push({source_id:'R',citation:'Paper',rights:'',access_class:'restricted_research'})
+  tables.contexts=[
+    {context_id:'A1',site_id:'A',context_type:'monument',phase_event:'',valid_from:'-3700',valid_to:'-2800',dating_basis:'typologischer Rahmen',source_id:'S'},
+    {context_id:'A2',site_id:'A',context_type:'grave',phase_event:'',valid_from:'-2500',valid_to:'-2000',dating_basis:'14C',source_id:'R'},
+    {context_id:'B1',site_id:'B',context_type:'grave',phase_event:'',valid_from:'',valid_to:'',dating_basis:'',source_id:'R'}]
+  tables.c14=[{context_id:'A2',lab_code:'X',age_bp:'3900',sigma_bp:'30',source_id:'R'}]
+  Object.assign(tables.sites[1],{valid_from:'-2500',valid_to:'-2000',accuracy_m:'25000'})
+  const model=fromCatalogue(tables,null,'Test')
+  const [open,...none]=selectSites(model)
+  assert.equal(none.length,0) // the span of B comes from a restricted context
+  assert.deepEqual([open.basis,open.used.length,open.dates.length],['Typological frame',1,0])
+  const all=selectSites(model,{restricted:true})
+  assert.deepEqual(all.map(s=>[s.basis,s.restricted,s.dates.length]),[['Radiocarbon',true,1],[undefined,true,0]])
+  // A radiocarbon date does not vouch for slices that rest on the assumed range.
+  assert.deepEqual([-3300,-2300].map(y=>all[0].sliceBasis[SLICES.findIndex(x=>x[0]===y)]),['Typological frame','Radiocarbon'])
+  assert.equal(selectSites(model,{restricted:true,vague:false}).length,1)
+  assert.equal(selectSites(model,{basis:new Set([bases[0]])}).length,0)
+  near(temporalSum(model,all,f=>f.basis===bases[2]).reduce((a,b)=>a+b),1)
 })
 test('Synthetic data are refused',()=>{
   const tables=catalogue()

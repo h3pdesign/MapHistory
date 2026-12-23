@@ -29,6 +29,8 @@ The bundled datasets are the Danish register records for Aarhus and Bryrup. **Op
 - An [ArchaeoScape](src/researchData.js) catalogue. Select `sources.csv` and `sites.csv` together, with `contexts.csv`, `c14.csv`, `relationships.csv` and a terrain GeoTIFF if available. Site coordinates may use EPSG 4326, 4258, 3857, 27700, 3006, WGS 84 UTM or ETRS89 UTM. The terrain must meet the requirements under [Bring your own data](#bring-your-own-data).
 - A finished ArchaeoScape atlas (`index.html`) with its networks, least-cost paths, water levels and test results.
 
+For a catalogue, the outline of a symbol shows how the site is dated: black for radiocarbon, broken for a typological frame that is assumed and not measured. The chart separates both. A dotted ring marks locations known only to 5 km or worse. Records whose source has a restricted `access_class` stay hidden until you switch them on, and figures and file names then say so.
+
 Files marked as synthetic are refused. A record counts if at least half of its dating interval lies in the period and the interval does not exceed the selected limit. The aoristic weight is the share of that interval within a slice. It assumes that every year is equally likely and is not a probability of use. Density also reflects survey intensity and preservation. Keep protected coordinates out of this repository, since the website is public.
 
 ## Apple TV

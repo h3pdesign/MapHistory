@@ -6,7 +6,11 @@ import {category} from './symbols.js'
 export const PERIOD=[-4000,-1701]
 export const SLICES=Array.from({length:23},(_,i)=>[PERIOD[0]+i*100,PERIOD[0]+i*100+99])
 
-export const groups=['Burial','Settlement','Ritual','Other finds']
+export const groups=['Burial','Settlement','Ritual','Other or unspecified']
+// How a dating interval was obtained, from the strongest to the weakest basis.
+export const bases=['Radiocarbon','Other dating evidence','Typological frame']
+// From this positional error a point only stands for a district, not for a place.
+export const coarse=5000
 
 const astronomical=y=>y<0?y+1:y
 const years=([a,b])=>astronomical(b)-astronomical(a)+1
@@ -22,8 +26,15 @@ export function relevant([a,b],maxSpan) {
   return a<=b&&b-a<=maxSpan&&aoristic([a,b],PERIOD)>=.5
 }
 
+export function basisOf(text) {
+  if(!text)return null
+  if(/\b14C\b|\bC-?14\b|radiocarbon|radiokarbon/i.test(text))return bases[0]
+  return /typolog/i.test(text)?bases[2]:bases[1]
+}
+
 export function group(category,type='') {
-  if(/begravelse|graves?\b|burial|megalitgrav|grab\b|gräber|cemetery|barrow|tumulus|mound|bestattung|friedhof|dolmen|dysse|megalith|cairn|tomb|gånggrift|hällkista/i.test(category+' '+type))return groups[0]
+  category=category.replaceAll('_',' ')
+  if(/begravelse|graves?\b|burial|megalitgrav|grab\b|gräber|cemetery|barrow|tumulus|mound|bestattung|friedhof|dolmen|dysse|megalith(?!ic structure)|cairn|tomb|gånggrift|hällkista/i.test(category+' '+type))return groups[0]
   if(/bosættelse|settlement|siedlung|house|haus|midden/i.test(category))return groups[1]
   if(/tro og tradition|ritual|votiv|hoard|deposit|sanctuary|henge|stone circle|kult|enclosure/i.test(category))return groups[2]
   return groups[3]
@@ -118,8 +129,10 @@ export function fromRegister(records,region,dem,terrainCredit) {
       ...(terrainCredit?[{title:'Copernicus DEM GLO-30',rights:terrainCredit}]:[])]}
 }
 
+const describe=(...parts)=>[...new Set(parts)].filter(p=>p&&!['unspecified','monument'].includes(p)).map(p=>p.replaceAll('_',' ')).join(' · ')
+
 // ArchaeoScape catalogue folder: the CSV tables accepted by catalog.py.
-export function fromCatalogue(tables,dem,name) {
+export function fromCatalogue(tables,dem,name,terrainCredit) {
   for(const [table,fields] of Object.entries({sites:['site_id','x','y','epsg','location_status'],sources:['source_id','citation','rights','access_class']})){
     if(!tables[table]?.length)throw Error(`Select ${table}.csv from the ArchaeoScape catalogue.`)
     const missing=fields.filter(f=>!(f in tables[table][0]))
@@ -129,6 +142,7 @@ export function fromCatalogue(tables,dem,name) {
   const sources=new Map(tables.sources.map(s=>[s.source_id,s]))
   const contexts=Map.groupBy(tables.contexts||[],c=>c.site_id)
   const siteOf=new Map((tables.contexts||[]).map(c=>[c.context_id,c.site_id]))
+  const restricted=r=>/restricted|confidential/.test(sources.get(r.source_id)?.access_class||'')
   const dates=Map.groupBy(tables.c14||[],d=>siteOf.get(d.context_id))
   let unlocated=0
   const located=tables.sites.flatMap(r=>{
@@ -138,13 +152,16 @@ export function fromCatalogue(tables,dem,name) {
     if(![lon,lat].every(Number.isFinite))throw Error('sites.csv: check the coordinates of '+r.site_id)
     const own=contexts.get(r.site_id)||[]
     const finds=own.map(c=>({group:group(c.context_type+' '+(r.site_type||''),c.phase_event),
-      name:[c.context_type,c.phase_event].filter(Boolean).join(' · '),interval:interval(c.valid_from,c.valid_to)}))
-    if(!finds.some(f=>f.interval))finds.push({group:group(r.site_type||''),name:r.site_type||'',interval:interval(r.valid_from,r.valid_to)})
+      name:describe(c.context_type,r.site_type,c.phase_event),interval:interval(c.valid_from,c.valid_to),
+      basis:basisOf(c.dating_basis),basisText:c.dating_basis,restricted:restricted(c)||restricted(r)}))
+    // The span of a site can be derived from any of its contexts, so it inherits their restriction.
+    if(!finds.some(f=>f.interval))finds.push({group:group(r.site_type||''),name:describe(r.site_type),interval:interval(r.valid_from,r.valid_to),
+      basis:null,restricted:restricted(r)||own.some(restricted)})
     const source=sources.get(r.source_id)
     return [{id:r.site_id,label:r.label||r.site_id,x:lon,y:lat,accuracy:number(r.accuracy_m),finds,
       source:source?.citation||r.source_id,url:source?.url,
       notes:[r.location_status==='approximate'&&'Approximate location',r.preservation,r.survey_status].filter(Boolean),
-      dates:(dates.get(r.site_id)||[]).map(d=>({lab:d.lab_code,bp:d.age_bp,sigma:d.sigma_bp,note:d.material}))}]
+      dates:(dates.get(r.site_id)||[]).map(d=>({lab:d.lab_code,bp:d.age_bp,sigma:d.sigma_bp,note:d.material,restricted:restricted(d)||restricted(r)}))}]
   })
   if(!located.length)throw Error('No sites with coordinates in this catalogue.')
   let frame=dem
@@ -165,9 +182,14 @@ export function fromCatalogue(tables,dem,name) {
     net.edges.push({s:r.source_site_id,t:r.target_site_id,evidence:r.evidence_class,
       p:SLICES.map(slice=>+(aoristic(valid,slice)>0))})
   }
+  const copernicus=/copernicus|GLO-30/i.test(dem?.source||'')
+  // A surface model stores open sea as exactly zero.
+  const sea=dem?.values?dem.values.reduce((n,v)=>n+(v===0),0)/dem.values.length:0
   return {...geographicModel(frame),kind:'catalogue',name,sites,networks,unlocated,outside:located.length-sites.length,
-    terrainSource:dem?'Imported GeoTIFF':null,
-    sources:tables.sources.map(s=>({title:s.citation,rights:s.rights,date:s.retrieved_date||s.source_date,url:s.url}))}
+    coastal:sea>.01,undated:sites.filter(s=>!s.finds.some(f=>f.interval)).length,
+    terrainSource:dem?copernicus?'Copernicus DEM GLO-30 (surface model)':dem.source||'Imported GeoTIFF':null,
+    sources:[...tables.sources.map(s=>({title:s.citation,rights:s.rights,date:s.retrieved_date||s.source_date,url:s.url,restricted:restricted(s)})),
+      ...(copernicus?[{title:'Copernicus DEM GLO-30',rights:terrainCredit}]:[])]}
 }
 
 // A finished ArchaeoScape atlas embeds its complete results as JSON.
@@ -219,28 +241,34 @@ export function fromAtlas(data) {
 }
 
 // Apply the dating rule and return sites with one weight per time slice.
-export function selectSites(model,{maxSpan=2500,visible=new Set(groups)}={}) {
+export function selectSites(model,{maxSpan=2500,visible=new Set(groups),basis=new Set(bases),vague=true,restricted=false}={}) {
   const sites=[]
   for(const s of model.sites){
     if(s.p?.length){
       if(visible.has(s.finds[0].group))sites.push({...s,group:s.finds[0].group,weights:s.p,used:s.finds})
       continue
     }
-    const dated=s.finds.filter(f=>f.interval&&relevant(f.interval,maxSpan)&&visible.has(f.group))
+    if(!vague&&s.accuracy>=coarse)continue
+    const dated=s.finds.filter(f=>f.interval&&relevant(f.interval,maxSpan)&&visible.has(f.group)&&
+      (!f.basis||basis.has(f.basis))&&(restricted||!f.restricted))
     if(!dated.length)continue
     // Several finds can share a site. The best-dated one sets its weight.
     const weights=model.slices.map(slice=>Math.max(...dated.map(f=>aoristic(f.interval,slice))))
+    // In a slice the symbol shows the basis of the record that sets the weight.
+    const sliceBasis=model.slices.map((slice,i)=>dated.find(f=>aoristic(f.interval,slice)===weights[i])?.basis)
     // Unnamed register entries take their label from a record that is actually shown.
     const label=model.kind==='register'&&!s.named?[dated[0].type,s.ref].filter(Boolean).join(' · '):s.label
-    sites.push({...s,label,group:groups.find(g=>dated.some(f=>f.group===g)),weights,used:dated})
+    sites.push({...s,label,group:groups.find(g=>dated.some(f=>f.group===g)),weights,used:dated,
+      basis:bases.find(b=>dated.some(f=>f.basis===b)),sliceBasis,restricted:dated.some(f=>f.restricted),
+      dates:s.dates.filter(d=>restricted||!d.restricted)})
   }
   return sites
 }
 
 // Expected number of finds (or of active sites in an atlas) in each slice.
-export function temporalSum(model,sites) {
+export function temporalSum(model,sites,counts=()=>true) {
   return model.slices.map((slice,i)=>sites.reduce((sum,s)=>sum+
-    (s.p?.length?s.weights[i]||0:s.used.reduce((n,f)=>n+aoristic(f.interval,slice),0)),0))
+    (s.p?.length?s.weights[i]||0:s.used.reduce((n,f)=>n+(counts(f)?aoristic(f.interval,slice):0),0)),0))
 }
 
 // Weights are grouped into three classes that remain legible as tints.
