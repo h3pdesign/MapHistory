@@ -273,38 +273,30 @@ def f6(c14, kurve, regionen=REGIONEN):
                 varianten={'ohne Muscheln, Speisereste und Torf': lauf(ohne, 999)[4], 'nur Genauigkeit bis ± 60': lauf(gen, 999)[4]})
 
 
-# --- F7, F8: Großsteingräber in Mecklenburg-Vorpommern -------------------------
-def f7(m):
-    gross, gemessen = m.typ.eq('Großdolmen'), m.angabe.eq('gemessen')
-    def paar(maske, wert=m.laenge_m):
-        return [wert[maske & m.region.eq(r)].dropna().values for r in ('Festland', 'Rügen')]
-    a, b = paar(gross & gemessen)
-    return dict(**vergleich(a, b), laengen=dict(festland=sorted(a), ruegen=sorted(b)), lorenz=dict(festland=lorenz(a), ruegen=lorenz(b)),
-                median=dict(festland=np.median(a), ruegen=np.median(b)), laengste=dict(festland=a.max(), ruegen=b.max()), gelistet=dict(festland=829, ruegen=298),
-                varianten={'mit geschätzten und historischen Maßen': vergleich(*paar(gross)), 'alle Grabtypen': vergleich(*paar(gemessen)),
-                           'Kammerfläche': vergleich(*paar(gross & gemessen, m.laenge_m * m.breite_m))})
+# --- F7, F8: Bauaufwand nach Laabs und Wunderlich 2025 ---------------------------
+def aufwand(paare, breite, varianten):
+    (ka, a), (kb, b) = paare.items()
+    return dict(**vergleich(a, b), klasse=breite, laengen={ka: sorted(a), kb: sorted(b)}, lorenz={ka: lorenz(a), kb: lorenz(b)},
+                median={ka: np.median(a), kb: np.median(b)}, groesster={ka: a.max(), kb: b.max()}, varianten={k: vergleich(*v) for k, v in varianten.items()})
 
 
-def f8(m):
-    def lauf(t, schicht=True):
-        spaet, L = t.spaetere_funde.eq('ja').values, t.laenge_m.values
-        gruppen = [np.flatnonzero(t.typ.eq(k)) for k in t.typ.unique()] if schicht else [np.arange(len(t))]
-        diff = lambda s: L[s].mean() - L[~s].mean()
-        null = []
-        for _ in range(N_PERM):
-            s = spaet.copy()
-            for i in gruppen:
-                s[i] = s[rng.permutation(i)]
-            null.append(diff(s))
-        d = diff(spaet)
-        return null, dict(differenz=d, n_ja=int(spaet.sum()), n_nein=int((~spaet).sum()), mittel_ja=L[spaet].mean(), mittel_nein=L[~spaet].mean(), **null_info(null), p=p_wert(null, d))
-    t = m[m.spaetere_funde.notna() & m.angabe.eq('gemessen')]
-    null, haupt = lauf(t)
-    r = t[t.region.eq('Rügen')]
-    return dict(**haupt, histogramm=hist(null, haupt['differenz']), ruegen=dict(n=len(r), spaet=int(r.spaetere_funde.eq('ja').sum())),
-                graeber=[[x.grab, x.typ, x.laenge_m, x.spaetere_funde == 'ja', x.region == 'Rügen'] for x in t.sort_values('laenge_m').itertuples()],
-                varianten={'ohne fundleere Gräber': lauf(t[t.spaetere_funde.ne('fundleer')])[1], 'nur Großdolmen': lauf(t[t.typ.eq('Großdolmen')])[1],
-                           'ohne Trennung nach Grabtyp': lauf(t, False)[1]})
+def f7(k):
+    k = k[k.typ.ne('Grabhügel')]
+    def paar(t=k, spalte='aufwand_ph', gegen='Westmecklenburg'):
+        return [t.loc[t.region.eq(r), spalte].values for r in (gegen, 'Rügen')]
+    return aufwand(dict(zip(('westmecklenburg', 'ruegen'), paar())), 5000,
+                   {'gegen das Elbe-Weser-Dreieck': paar(gegen='Elbe-Weser-Dreieck'), 'Aufwand ohne Hügel': paar(spalte='aufwand_ohne_huegel_ph'),
+                    'ohne Ganggräber': paar(k[k.typ.ne('Ganggrab')])})
+
+
+def f8(k):
+    k = k[k.typ.eq('Grabhügel')]
+    def paar(t, perioden=('Periode I', 'Periode II', 'Periode II-III', 'Periode III')):
+        return [t.loc[t.periode.isin(p), 'aufwand_ph'].values for p in (['Einzelgrabkultur'], perioden)]
+    j = k[k.region.eq('Jütland')]
+    return aufwand(dict(zip(('einzelgrab', 'bronzezeit'), paar(j))), 2000,
+                   {'alle Regionen': paar(k), 'nur Periode I und II': paar(j, ('Periode I', 'Periode II')),
+                    'gleiche Hügel nur einmal': paar(j.drop_duplicates(['name', 'kennung', 'huegel_m3', 'periode']))})
 
 
 if __name__ == '__main__':
@@ -313,13 +305,13 @@ if __name__ == '__main__':
     kurve = lies_kurve()
     e = dict(F1=f1(g), F2=f2(g), F3=f3(g, v, c14, kurve), F4=f4(c14, kurve), F5=f5(f, g), F6=f6(c14, kurve))
     # Erweiterung um weitere Regionen, nach F1 bis F6 gerechnet, damit deren Zufallszahlen gleich bleiben.
-    m, sho = lies('graeber-mecklenburg-vorpommern.csv'), lies('c14-schleswig-holstein.csv')
+    k, sho = lies('bauaufwand-kiel.csv'), lies('c14-schleswig-holstein.csv')
     sechs = f6(pd.concat([c14, sho]), kurve, REGIONEN + ['SHO'])
-    e |= dict(F7=f7(m), F8=f8(m), F9=f4(sho, kurve, ['SHO']), F10={**sechs, 'p': sechs['p_holm']['SHO'], 'varianten': {k: {**v, 'p': v['p_holm']['SHO']} for k, v in sechs['varianten'].items()}})
+    e |= dict(F7=f7(k), F8=f8(k), F9=f4(sho, kurve, ['SHO']), F10={**sechs, 'p': sechs['p_holm']['SHO'], 'varianten': {k: {**v, 'p': v['p_holm']['SHO']} for k, v in sechs['varianten'].items()}})
     for gruppe in (list(e)[:6], list(e)[6:]):
         for k, p in zip(gruppe, holm([e[k]['p'] for k in gruppe])):
             e[k]['p_gemeinsam'] = p
     json.dump(rund(dict(stand='2026-12-23', startwert=SEED, **e), 4), open(HIER / 'ergebnisse/ergebnisse.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    weg = {'laengen', 'lorenz', 'punkte', 'histogramm', 'x', 'kurven', 'plaetze', 'jahre', 'spd', 'lo', 'hi', 'graeber'}
+    weg = {'laengen', 'lorenz', 'punkte', 'histogramm', 'x', 'kurven', 'plaetze', 'jahre', 'spd', 'lo', 'hi'}
     for k in e:
         print(k, json.dumps(rund({a: b for a, b in e[k].items() if a not in weg}), ensure_ascii=False, indent=1))

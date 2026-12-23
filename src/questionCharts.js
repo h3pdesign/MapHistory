@@ -4,11 +4,11 @@ const words={
   de:{passage_grave:'Ganggräber',stone_cist:'Steinkisten',vergleich:'andere Denkmäler',graves:'Anzahl Gräber',length:'Kammerlänge in m',share:'Anteil der Gräber',sum:'Anteil an der Gesamtlänge',
     observed:'beobachtet',random:'Zufall',dist:'Abstand in m',median:'Median des Abstands in m',cum:'Anteil der Denkmäler',near:'Abstand zum nächsten Ganggrab in m',grave:'Gräber',settlement:'Siedlungen',enclosure:'Erdwerke',
     span:'Spanne von drei Daten in Jahren',spanDiff:'Gräber minus Siedlungen in Jahren',axes:'Beile',battle_axe:'Streitäxte',dagger:'Dolche',fields:'Unterschied der belegten Felder',bce:'v. Chr.',n:'n',
-    more:'mehr als erwartet',less:'weniger als erwartet',sites:'Fundplätze',dates:'Daten',quarter:'längstes Viertel',other:'übrige',SJA:'Seeland',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Westdeutscher Korridor',SHO:'Schleswig-Holstein',festland:'Großdolmen, Festland',ruegen:'Großdolmen, Rügen',later:'mit späteren Funden',none:'ohne spätere Funde',lengthDiff:'Unterschied der Kammerlänge in m','Urdolmen':'Urdolmen','erweiterter Dolmen':'Erw. Dolmen','Großdolmen':'Großdolmen','Ganggrab':'Ganggräber'},
+    more:'mehr als erwartet',less:'weniger als erwartet',sites:'Fundplätze',dates:'Daten',quarter:'längstes Viertel',other:'übrige',SJA:'Seeland',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Westdeutscher Korridor',SHO:'Schleswig-Holstein',westmecklenburg:'Westmecklenburg',ruegen:'Rügen',einzelgrab:'Einzelgrabkultur',bronzezeit:'Ältere Bronzezeit',hours:'Arbeitsstunden in Tausend',hour:'Std.',hourSum:'Anteil an allen Arbeitsstunden'},
   en:{passage_grave:'Passage graves',stone_cist:'Stone cists',vergleich:'other monuments',graves:'Number of graves',length:'Chamber length in m',share:'Share of graves',sum:'Share of total length',
     observed:'observed',random:'chance',dist:'Distance in m',median:'Median distance in m',cum:'Share of monuments',near:'Distance to nearest passage grave in m',grave:'Graves',settlement:'Settlements',enclosure:'Enclosures',
     span:'Span of three dates in years',spanDiff:'Graves minus settlements in years',axes:'Work axes',battle_axe:'Battle axes',dagger:'Daggers',fields:'Difference in occupied squares',bce:'BCE',n:'n',
-    more:'more than expected',less:'fewer than expected',sites:'sites',dates:'dates',quarter:'longest quarter',other:'others',SJA:'Zealand',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Western German corridor',SHO:'Schleswig-Holstein',festland:'Great dolmens, mainland',ruegen:'Great dolmens, Rügen',later:'with later finds',none:'without later finds',lengthDiff:'Difference in chamber length in m','Urdolmen':'Simple dolmens','erweiterter Dolmen':'Ext. dolmens','Großdolmen':'Great dolmens','Ganggrab':'Passage graves'}
+    more:'more than expected',less:'fewer than expected',sites:'sites',dates:'dates',quarter:'longest quarter',other:'others',SJA:'Zealand',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Western German corridor',SHO:'Schleswig-Holstein',westmecklenburg:'Western Mecklenburg',ruegen:'Rügen',einzelgrab:'Single Grave culture',bronzezeit:'Early Bronze Age',hours:'Working hours in thousands',hour:'hrs',hourSum:'Share of all working hours'}
 }
 const W=760
 const f=n=>+n.toFixed(1)
@@ -63,16 +63,18 @@ function mapPanel(box,points,draw,lang) {
 
 const charts={
   F1(e,t,lang) {
-    const kinds=Object.keys(e.laengen).map((k,i)=>[k,[old,young][i]]),H=300,out=[]
+    // Chamber lengths in 1 m classes, or working hours in classes of e.klasse hours with an open last class.
+    const kinds=Object.keys(e.laengen).map((k,i)=>[k,[old,young][i]]),H=300,out=[],size=e.klasse||1,scale=e.klasse?size/1000:1,unit=e.klasse?t.hour:'m'
     kinds.forEach(([k,colour],i)=>{
       const bins=Array(17).fill(0)
-      for(const v of e.laengen[k])bins[Math.min(16,Math.floor(v))]++
-      const p=panel([48,40+i*122,330,78],[0,17],[0,30],{xt:i?t.length:'',x:9,y:2,title:`${t[k]} (n = ${e.laengen[k].length})`})
-      out.push(p.svg,bins.map((n,j)=>n?`<rect x="${f(p.X(j)+1)}" y="${f(p.Y(n))}" width="${f(p.X(1)-p.X(0)-2)}" height="${f(p.Y(0)-p.Y(n))}" rx="2" fill="${colour}"><title>${j}–${j+1} m: ${n}</title></rect>`:'').join(''))
-      const m=p.X(e.median[k])
-      out.push(line(m,p.Y(0),m,p.Y(29),`stroke="${ink}" stroke-width="1.5" stroke-dasharray="3 2"`),text(m+5,p.Y(26),`Median ${num(lang,1)(e.median[k])} m`,'stroke="#fff" stroke-width="3" paint-order="stroke"'))
+      for(const v of e.laengen[k])bins[Math.min(16,Math.floor(v/size))]++
+      const top=e.klasse?Math.max(...bins)*1.25:30
+      const p=panel([48,40+i*122,330,78],[0,17*scale],[0,top],{xt:i?(e.klasse?t.hours:t.length):'',x:9,y:2,title:`${t[k]} (n = ${e.laengen[k].length})`})
+      out.push(p.svg,bins.map((n,j)=>n?`<rect x="${f(p.X(j*scale)+1)}" y="${f(p.Y(n))}" width="${f(p.X(scale)-p.X(0)-2)}" height="${f(p.Y(0)-p.Y(n))}" rx="2" fill="${colour}"><title>${j===16&&e.klasse?'≥ '+j*size:`${j*size}–${(j+1)*size}`} ${unit}: ${n}</title></rect>`:'').join(''))
+      const m=p.X(e.median[k]/size*scale)
+      out.push(line(m,p.Y(0),m,p.Y(top*29/30),`stroke="${ink}" stroke-width="1.5" stroke-dasharray="3 2"`),text(m+5,p.Y(top*26/30),`Median ${num(lang,e.klasse?0:1)(e.median[k])} ${unit}`,'stroke="#fff" stroke-width="3" paint-order="stroke"'))
     })
-    const p=panel([470,40,250,200],[0,1],[0,1],{xt:t.share,yt:t.sum,x:4,y:4,xf:v=>Math.round(v*100)+' %',yf:v=>Math.round(v*100)+' %'})
+    const p=panel([470,40,250,200],[0,1],[0,1],{xt:t.share,yt:e.klasse?t.hourSum:t.sum,x:4,y:4,xf:v=>Math.round(v*100)+' %',yf:v=>Math.round(v*100)+' %'})
     out.push(p.svg,line(p.X(0),p.Y(0),p.X(1),p.Y(1),`stroke="${soft}" stroke-dasharray="4 3"`))
     kinds.forEach(([k,colour])=>out.push(path(e.lorenz[k].map(([x,y])=>[p.X(x),p.Y(y)]),`fill="none" stroke="${colour}" stroke-width="2"`)))
     kinds.forEach(([k,colour],i)=>out.push(line(480,62+i*18,496,62+i*18,`stroke="${colour}" stroke-width="2"`),text(501,66+i*18,`${t[k]}: Gini ${num(lang,2)(i?e.gini_jung:e.gini_alt)}`,'stroke="#fff" stroke-width="3" paint-order="stroke"')))
@@ -125,24 +127,15 @@ const charts={
       out.push(path(j.map((_,n)=>at(e.spd[k],n)),`fill="none" stroke="${ink}" stroke-width="1.6"`))
     })
     return wrap(70+88*ids.length,'F6',out.join(''))
-  },
-  F8(e,t,lang) {
-    const kinds=['Urdolmen','erweiterter Dolmen','Großdolmen','Ganggrab'],p=panel([104,40,320,200],[0,12],[0,4],{xt:t.length,x:6,y:0}),out=[p.svg,key(104,20,[[t.later,young],[t.none,old]])]
-    kinds.forEach((k,i)=>{
-      const rows=e.graeber.filter(g=>g[1]===k)
-      out.push(text(96,p.Y(3.5-i)+4,t[k],'text-anchor="end" font-weight="600"'),text(96,p.Y(3.5-i)+18,`n = ${rows.length}`,`text-anchor="end" fill="${soft}"`))
-      for(const late of [true,false])rows.filter(g=>g[3]===late).forEach((g,j)=>out.push(`<circle cx="${f(p.X(g[2]))}" cy="${f(p.Y(3.5-i)+(late?-9:9)+(j%3-1)*4)}" r="4" fill="${late?young:old}" fill-opacity=".75" stroke="#fff"><title>${g[0]}: ${num(lang,1)(g[2])} m</title></circle>`))
-    })
-    return wrap(290,'F8',out.join('')+chance([470,40,260,200],e.histogramm,e.differenz,e.null_95,t,lang,t.lengthDiff,1))
   }
 }
-Object.assign(charts,{F7:charts.F1,F9:charts.F4,F10:charts.F6})
+Object.assign(charts,{F7:charts.F1,F8:charts.F1,F9:charts.F4,F10:charts.F6})
 export const chart=(id,results,lang='de')=>charts[id](results[id],words[lang]||words.en,lang).replace(/aria-label="F\d+"/,`aria-label="${id}"`)
 
 // Texts take their numbers from the results: {F1.gini_alt:2}, {F1.p:p}, {F4.differenz:abs}.
 export function pValue(p,lang='de') {return p<.001?'p\u00a0<\u00a0'+num(lang,3)(.001):'p\u00a0=\u00a0'+num(lang,3)(p)}
 export function fill(template,results,lang='de') {
-  return template.replace(/\{([\w.]+)(?::(\w+))?\}/g,(_,where,how)=>{
+  return template.replace(/\{([^{}:]+)(?::(\w+))?\}/g,(_,where,how)=>{
     if(where==='perm')return (4999).toLocaleString(lang)
     const v=where.split('.').reduce((o,k)=>o?.[k],results)
     if(typeof v!=='number')throw Error('No result for '+where)
