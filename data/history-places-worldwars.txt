@@ -81,6 +81,12 @@ WWKeren 38.45 15.78 Keren
 WWTobruk 23.96 32.08 Tobruk
 WWMaleme 23.83 35.53 Maleme
 WWBismarckSea -16.2 48.17 Atlantic west of Brest~Atlantik westlich von Brest
+WWGotenhafen 18.60 54.53 Gotenhafen (Gdynia)~Gotenhafen (Gdingen)
+WWGrimstadfjord 5.20 60.33 Bergen · Grimstadfjord
+WWBismarckSighted -24.83 67.10 Denmark Strait, north-west of Iceland~Dänemarkstraße, nordwestlich von Island
+WWBismarckVictorious -36.70 57.25 Atlantic south of Greenland~Atlantik südlich von Grönland
+WWBismarckCatalina -21.78 49.55 Atlantic west of Brest~Atlantik westlich von Brest
+WWBismarckRudder -15.90 47.80 Atlantic west of Brest~Atlantik westlich von Brest
 WWBrest 23.69 52.10 Brest-Litovsk~Brest-Litowsk
 WWMinsk 27.56 53.90 Minsk
 WWSmolensk 32.05 54.78 Smolensk
