@@ -61,3 +61,21 @@ test('long sea routes were led around land',async()=>{
   // 19 stops, and the points between them that lead around Europe, South America and Japan.
   assert.ok(route.at(-1).length/2>40)
 })
+test('without routes a map keeps only its front lines and their taps',async()=>{
+  const {campaignMap}=await import('./campaignMap.js'),{geoNaturalEarth1}=await import('d3-geo'),fetched=globalThis.fetch
+  const line=[0,0,10000,5000]
+  globalThis.fetch=async()=>({ok:true,json:async()=>({sides:[['#a00','Side','Seite']],campaigns:[{id:'c',name:['C','C'],years:[1914,1914],
+    routes:[[0,'a',[1914,1914],'Advance','Vormarsch','1914','1914',line],[0,'f',[1914,1914],'Front','Front','1914','1914',line]]}]})})
+  try{
+    const map=campaignMap(()=>{},'any'),ctx=new Proxy({},{get:(o,k)=>k in o?o[k]:()=>({width:20}),set:(o,k,v)=>{o[k]=v;return true}})
+    await map.load()
+    const drawn=noRoutes=>{
+      const view={projection:geoNaturalEarth1().scale(400).translate([400,300]),globe:false,lon:5,lat:2,w:800,h:600,alpha:1,years:[1914,1914],noRoutes,marks:[]}
+      map.base(ctx,view);map.places(ctx,view,[])
+      return [...new Set(view.marks.map(m=>m.about.names[0]))]
+    }
+    assert.deepEqual(drawn(false),['Advance','Front'])
+    assert.deepEqual(drawn(true),['Front'])
+    assert.deepEqual(drawn(false),['Advance','Front'])
+  }finally{globalThis.fetch=fetched}
+})

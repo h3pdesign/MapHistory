@@ -54,7 +54,7 @@ export function africaMap(draw){
       ctx.globalAlpha=solid*.16;ctx.strokeStyle=ink.border;ctx.lineWidth=5;ctx.stroke()
       ctx.globalAlpha=solid*.6;ctx.lineWidth=.9;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([])
     }
-    const ways=size>7?shown(map.trade,years).filter(r=>seen(r.line)):[],roads=ways.map(r=>r.line)
+    const ways=size>7&&!view.noRoutes?shown(map.trade,years).filter(r=>seen(r.line)):[],roads=ways.map(r=>r.line)
     for(const r of ways)tappable(view,r.about,{lines:[r.line]})
     if(roads.length){
       ctx.beginPath()
@@ -138,7 +138,7 @@ export function africaMap(draw){
     towns(1,1)
     if(size>7&&size<200){
       names(shown(map.regions,years),letters*.95,ink.land,false)
-      if(size>16)names(shown(map.trade,years),11.5,ink.road,false)
+      if(size>16&&!view.noRoutes)names(shown(map.trade,years),11.5,ink.road,false)
     }
     towns(2,2)
     ctx.restore()

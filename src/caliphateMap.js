@@ -53,15 +53,15 @@ export function caliphateMap(draw){
     }).catch(()=>{wanted=false})
   }
   // The borders of the chosen years and the trade routes in use then.
-  function state(years){
+  function state({years,noRoutes}){
     const now=period(map.periods,years)
     end=now?years[1]:Infinity
     if(marked!==now)mark(now)
-    return {now,index:now?map.periods.indexOf(now):-1,routes:trade?map.routes.filter(r=>r.from<=end):[]}
+    return {now,index:now?map.periods.indexOf(now):-1,routes:trade&&!noRoutes?map.routes.filter(r=>r.from<=end):[]}
   }
   function base(ctx,view){
     if(!map)return
-    const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),{now,index,routes}=state(view.years)
+    const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),{now,index,routes}=state(view)
     if(size>40)refine()
     const fine=size>40&&detail,near=Math.max(0,Math.log2(size/8))
     ctx.save()
@@ -122,7 +122,7 @@ export function caliphateMap(draw){
   }
   function places(ctx,view,boxes=[]){
     if(!map)return
-    const {size,place}=begin(ctx,view),{globe,w,h}=view,solid=strength(view.alpha),taken=boxes,{now,routes}=state(view.years),german=Number(language==='de')
+    const {size,place}=begin(ctx,view),{globe,w,h}=view,solid=strength(view.alpha),taken=boxes,{now,routes}=state(view),german=Number(language==='de')
     if(!trade)campaigns.places(ctx,view,taken)
     ctx.save()
     ctx.textBaseline='middle';ctx.lineJoin='round'
@@ -220,6 +220,7 @@ export function caliphateMap(draw){
     legend.append(make('small',german?'━━ Über Land   ╍╍ Zur See. Der Verlauf zwischen den Stationen ist ungefähr.':'━━ By land   ╍╍ By sea. The course between the stations is approximate.'))
     toggle.onclick=()=>{
       show(!trade)
+      if(trade)api.showRoutes()
       // Before 690 there are no routes to show, so the map moves on to the time when all are in use.
       if(trade&&!map.routes.some(r=>r.from<=end))api.setYears(...map.periods[5].years)
       draw()

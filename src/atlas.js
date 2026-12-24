@@ -233,7 +233,7 @@ export function createAtlas(){
     box.replaceChildren()
     box.hidden=!key
     if(!key)return
-    const api={setYears:chronicle.setYears,years:chronicle.years,camera:historyCamera,home:chronicle.home}
+    const api={setYears:chronicle.setYears,years:chronicle.years,camera:historyCamera,home:chronicle.home,showRoutes:chronicle.showRoutes}
     // The plans keep their place while a map renews its own controls.
     const own=Object.assign(document.createElement('div'),{className:'mapControls'})
     ground.controls(box,api,charts[selectedChart])
@@ -491,7 +491,7 @@ export function createAtlas(){
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
     if(turned)projection.angle(-turned)
-    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
+    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
     // Close to a city its own plan stands for rivers and roads of the wider maps.
     if(historical&&layer){view.city=ground.here(view);view.covers=ground.covers(view)}
     // Maps may draw more simply while the globe moves. Once it rests, a last picture shows everything.
@@ -544,7 +544,7 @@ export function createAtlas(){
     spent-=performance.now()
     if(layer?.credit&&get('credit').textContent!==layer.credit())get('credit').textContent=layer.credit()
     const key=get('routeKey')
-    key.hidden=historical?!comparison:!lines.length
+    key.hidden=historical?!comparison||view.noRoutes:!lines.length
     function route(geometry,ink,width){
       const dash={land:[11,6],polar:[11,6],port:[1,4],river:[6,3,1,3],air:[2,6]}
       function finish(mode){
@@ -583,7 +583,7 @@ export function createAtlas(){
     }
     if(historical){
       hits=[]
-      if(comparison)for(const f of lines){
+      if(comparison&&!view.noRoutes)for(const f of lines){
         tappable(view,aboutJourney(f.properties.journey_id),{lines:pieces(f.geometry)})
         route(f.geometry,color(f),1.8)
       }
@@ -591,7 +591,7 @@ export function createAtlas(){
       if(marked)highlight(ctx,view,view.marks,marked)
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
       if(turning){
-        const key=[selectedChart,view.years,w,h,dpr,language].join()
+        const key=[selectedChart,view.years,view.noRoutes,w,h,dpr,language].join()
         turner.update(view,dpr,key,boxes,(ctx,view,boxes)=>{
           const {base,places}=layer.parts?.(ctx,view,boxes)||{base:[()=>layer.base(ctx,view)],places:[()=>layer.places(ctx,view,boxes)]}
           return [()=>below(ctx,view),...base,()=>{waters.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},...places,()=>waters.places(ctx,view,boxes)]
@@ -604,7 +604,7 @@ export function createAtlas(){
       if(layer)waters.places(ctx,view,boxes)
       slow=performance.now()-spent>4
       chronicle.aboutTown()
-      if(comparison)named(boxes)
+      if(comparison&&!view.noRoutes)named(boxes)
       return
     }
     if(layer)layer.places(ctx,view)
@@ -1035,7 +1035,10 @@ export function createAtlas(){
     if(historical)await setMode(false)
     await showRoutes([row])
   }
-  const browse=catalogue(playArchive,showRoutes)
+  const browse=catalogue(playArchive,(rows,area)=>{
+    if(historical)chronicle.showRoutes()
+    return showRoutes(rows,area)
+  })
   get('chooseRoutes').onclick=get('archiveOpen').onclick=()=>{pauseTrip();browse()}
   get('showEveryRoute').onclick=()=>browse(true)
   onLanguage(()=>{
