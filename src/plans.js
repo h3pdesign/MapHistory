@@ -7,11 +7,16 @@ import {language} from './i18n.js'
 //   span   first and last year of the plan
 //   usual  the year shown while a long period is visible
 //   old    name until a year
+//   region its place in the list of plans, one of `regions`
+export const regions={italy:['Italy','Italien'],greece:['Greece','Griechenland'],east:['The East','Der Osten'],africa:['Egypt and Africa','Ägypten und Afrika'],west:['Gaul, Rhine and Spain','Gallien, Rhein und Spanien'],danube:['Adriatic and Danube','Adria und Donau']}
 export const cities=[
-  {id:'rome',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,640],usual:320},
-  {id:'alexandria',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
-  {id:'constantinople',name:['Constantinople','Konstantinopel'],old:[330,'Byzantium','Byzantion'],view:[28.953,41.013,1900],box:[28.9,40.98,29.01,41.05],span:[-657,1699],usual:565},
-  {id:'babylon',name:['Babylon','Babylon'],view:[44.426,32.541,1700],box:[44.4,32.51,44.46,32.58],span:[-1894,100],usual:-540}
+  {id:'rome',region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,640],usual:320},
+  {id:'alexandria',region:'africa',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
+  {id:'constantinople',region:'east',name:['Constantinople','Konstantinopel'],old:[330,'Byzantium','Byzantion'],view:[28.953,41.013,1900],box:[28.9,40.98,29.01,41.05],span:[-657,1699],usual:565},
+  {id:'babylon',region:'east',name:['Babylon','Babylon'],view:[44.426,32.541,1700],box:[44.4,32.51,44.46,32.58],span:[-1894,100],usual:-540},
+  {id:'timgad',region:'africa',name:['Timgad','Timgad'],view:[6.4676,35.4845,8500],box:[6.445,35.468,6.495,35.502],span:[100,700],usual:200},
+  {id:'pompeii',region:'italy',name:['Pompeii','Pompeji'],view:[14.4875,40.7508,7000],box:[14.46,40.735,14.515,40.768],span:[-600,79],usual:79},
+  {id:'herculaneum',region:'italy',name:['Herculaneum','Herculaneum'],view:[14.347,40.8066,15000],box:[14.335,40.795,14.362,40.816],span:[-400,79],usual:79}
 ]
 const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
 const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7186',shore:'#174a5a',stone:'#5d4034'}
@@ -19,7 +24,7 @@ const fills={h:ink.water,i:ink.ground,o:'#8fae66',a:'#e6cd8c',x:'#ad9268',b:'#a3
 // What lies below comes first. Lines have a place in this order too.
 const order='ghioarqxbtmsnfw'
 // Screen pixels per degree from which names of each rank show, and from which plans show at all.
-const steps=[3500,9000,17000,34000],near=1400
+const steps=[3500,9000,17000,34000],near=1400,few=8
 const serif='Georgia,"Times New Roman",serif',long=400
 const dated=(year,german)=>year<0?-year+(german?' v. Chr.':' BCE'):String(year)
 
@@ -190,8 +195,7 @@ export function plans(draw){
     const german=Number(language==='de'),found=cities.filter(c=>within(box,c.view[0],c.view[1])&&c.span[0]<=span[1]&&c.span[1]>=span[0])
     if(!found.length)return
     const make=(tag,text,className='')=>Object.assign(document.createElement(tag),{textContent:text,className})
-    const list=make('div','','campaigns')
-    list.append(...found.map(c=>{
+    const button=c=>{
       const [year,...names]=c.old||[-Infinity],b=make('button',span[1]<year?names[german]:c.name[german])
       b.onclick=()=>{
         // A map that ends before the city got its later name shows the older one.
@@ -199,8 +203,18 @@ export function plans(draw){
         api.camera(...c.view)
       }
       return b
-    }))
-    host.append(make('div',german?'Stadtpläne':'City plans','atlasHeading'),list)
+    }
+    const row=group=>{const list=make('div','','campaigns');list.append(...group.map(button));return list}
+    host.append(make('div',german?'Stadtpläne':'City plans','atlasHeading'))
+    if(found.length<=few)return host.append(row(found))
+    // Many plans are folded up by region.
+    for(const [id,name] of Object.entries(regions)){
+      const group=found.filter(c=>c.region===id)
+      if(!group.length)continue
+      const part=make('details','','planRegion')
+      part.append(make('summary',`${name[german]} · ${group.length}`),row(group))
+      host.append(part)
+    }
   }
   return {base,places,controls,here}
 }

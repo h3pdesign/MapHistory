@@ -1,0 +1,50 @@
+# Herculaneum until the eruption of 79. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Only the blocks near the shore are excavated. The theatre and the public buildings in the north are known from tunnels.
+h|0||||Sea before 79|Meer vor 79|poly:14.3280,40.8092 14.3350,40.8088 14.3400,40.8080 14.3432,40.8073 14.3446,40.8066 14.3455,40.8057 14.3465,40.8051 14.3474,40.8046 14.3486,40.8030 14.3506,40.7990 14.3530,40.7945 14.3480,40.7925 14.3400,40.7980 14.3320,40.8040 14.3270,40.8070
+g|9|-400||?|-||poly:14.34555,40.80600 14.34632,40.80540 14.34668,40.80505 14.34700,40.80496 14.34740,40.80504 14.34790,40.80540 14.34905,40.80615 14.34960,40.80690 14.34880,40.80800 14.34790,40.80860 14.34700,40.80830 14.34610,40.80720 14.34560,40.80650
+w|1|-180||~|Sea wall|Seemauer|line:14.34570,40.80598 14.34618,40.80550 14.34650,40.80525 14.34668,40.80505
+r|0|-300|||Decumanus maximus|Decumanus maximus|road:Decumano Massimo
+r|1|-300|||Lower decumanus|Unterer Decumanus|road:Decumano Inferiore
+r|1|-300|||Cardo III|Cardo III|road:Cardo III Superiore
+r|1|-300|||Cardo IV|Cardo IV|road:Cardo IV Superiore+road:Cardo IV Inferiore
+r|1|-300|||Cardo V|Cardo V|road:Cardo V Inferiore
+# Public buildings
+s|0|-20||?|Theatre (underground)|Theater (unter der Erde)|theatre:14.34776,40.80823,54,235
+x|1|-20||?|Basilica Noniana|Basilica Noniana|l:14.34660,40.80690
+x|1|41||?|Augusteum|Augusteum|l:14.34797,40.80690
+x|1|-20|||College of the Augustales|Kollegium der Augustalen|osm:Collegio degli Augustali
+m|0|10|||Central Baths|Zentralthermen|osm:Terme del Foro
+m|0|70|||Suburban Baths|Vorstadtthermen|osm:Terme Suburbane
+x|0|1||~|Palaestra|Palästra|l:14.34845,40.80625
+x|2|1|||Hall of the Palaestra|Saal der Palästra|osm:Aula Superiore
+a|2|-10||~|Terrace of Nonius Balbus|Terrasse des Nonius Balbus|rect:14.34665,40.80530,22,16,45
+t|1|-50|||Sacred area with temple of Venus|Heiliger Bezirk mit Venustempel|osm:Tempio di Venere
+x|1|-50||~|Boat houses on the beach|Bootshäuser am Strand|rect:14.34650,40.80520,6,62,45
+m|2|-50|||North-western Baths|Nordwestthermen|osm:South-Western Baths
+b|0|-50||~|Villa of the Papyri|Villa der Papyri|poly:14.344521,40.808105 14.344293,40.807926 14.344698,40.807662 14.344657,40.807628 14.344708,40.807595 14.344598,40.807506 14.344609,40.807477 14.345095,40.806942 14.345205,40.806631 14.345282,40.806517 14.345229,40.806497 14.345269,40.806444 14.345210,40.806420 14.345301,40.806269 14.345478,40.806351 14.345331,40.806489 14.345455,40.806554 14.345511,40.806610 14.345685,40.806690 14.345494,40.806931 14.345221,40.807056 14.345169,40.807094 14.345119,40.807147 14.345075,40.807254 14.345077,40.807271 14.345090,40.807291 14.345481,40.807626 14.345288,40.807752 14.344958,40.807494 14.344644,40.807752 14.344880,40.807902
+# Houses with names in English and German
+b|0|40|||House of the Stags|Haus der Hirsche|osm:Casa dei Cervi
+b|0|-100|||House of the Mosaic Atrium|Haus des Mosaikatriums|osm:Casa dell'Atrio a Mosaico
+b|0|40|||House of Neptune and Amphitrite|Haus des Neptun und der Amphitrite|osm:Casa di Nettuno e Anfitrite
+b|1|-180|||Samnite House|Samnitisches Haus|osm:Casa Sannitica
+b|1|-100|||House of the Wooden Screen|Haus der hölzernen Trennwand|osm:Casa del Tramezzo di Legno
+b|1|1|||House of Wattlework|Fachwerkhaus|osm:Casa a Graticcio
+b|1|-20|||House of the Telephus Relief|Haus des Telephosreliefs|osm:Casa del Rilievo di Telefo
+b|1|-50|||House of the Hotel|Haus der Herberge|osm:Casa dell'albergo
+b|1|-50|||House of Argus|Haus des Argus|osm:Casa d'Argo
+b|1|-50|||House of Aristides|Haus des Aristides|osm:Casa di Aristide
+b|1|-50|||House of the Bicentenary|Haus der Zweihundertjahrfeier|osm:Casa del Bicentenario
+b|2|-50|||House of the Skeleton|Haus des Skeletts|osm:Casa dello Scheletro
+b|2|-50|||House of the Black Salon|Haus des schwarzen Salons|osm:Casa del Salone Nero
+b|2|-50|||House of the Gem|Haus der Gemme|osm:Casa della Gemma
+b|2|-50|||House of the Corinthian Atrium|Haus des korinthischen Atriums|osm:Casa dell'Atrio Corinzio
+b|2|-50|||House of the Alcove|Haus des Alkovens|osm:Casa dell'Alcova
+b|2|-50|||House of the Tuscan Colonnade|Haus der toskanischen Säulen|osm:Casa del Colonnato Tuscanico
+b|2|-50|||House of the Two Atria|Haus der zwei Atrien|osm:Casa dei Due Atri
+b|2|-50|||House of the Wooden Shrine|Haus des hölzernen Schreins|osm:Casa del Sacello di Legno
+b|2|-50|||House of the Wooden Furniture|Haus der verkohlten Möbel|osm:Casa del Mobilio Carbonizzato
+b|2|-50|||House of the Bronze Herm|Haus der Bronzeherme|osm:Casa dell'Erma di Bronzo
+b|2|-50|||House of the Beautiful Courtyard|Haus des schönen Hofes|osm:Casa del Bel Cortile
+y|9|-50|||padiglione;antiquarium;fondazione;anfiteatro;papiri||poly:14.3454,40.8061 14.3465,40.8067 14.3480,40.8070 14.3488,40.8061 14.3488,40.8058 14.3476,40.8053 14.3470,40.8049 14.3466,40.8051
+z|9||||||poly:14.34555,40.80600 14.34640,40.80645 14.34790,40.80692 14.34825,40.80655 14.34872,40.80590 14.34775,40.80545 14.34706,40.80492 14.34660,40.80520
