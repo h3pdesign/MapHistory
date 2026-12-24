@@ -268,7 +268,11 @@ export function createAtlas(){
   }
   // Regions with a drawn map open with it unless another sheet is already on.
   async function regionChart(){
-    const wanted=()=>historical&&(maps.find(m=>m.area?.id===get('historyArea').value)?.id||period),name=wanted()
+    const wanted=()=>{
+      const area=get('historyArea').value
+      // The inventions stand on the plain relief, where the routes of 250 years would hide them.
+      return historical&&area!=='9'&&(maps.find(m=>m.area?.id===area)?.id||period)
+    },name=wanted()
     if(!name){
       if(!automatic)return
       automatic=old.checked=false

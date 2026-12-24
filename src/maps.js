@@ -34,6 +34,11 @@ export const groups={ancient:['Antiquity','Antike'],medieval:['Middle Ages','Mit
 // Regions in groups: wide ones first, then by period.
 const era=({group,year})=>group||(year<500?'ancient':year<1500?'medieval':'modern')
 export const related=id=>relatedTo(entries,id)
+// Whether a drawn region covers an event by place and year, for the inventions that lie over every map.
+export const covering=id=>{
+  const {box,span}=entries.find(m=>m.area?.id===id)||{}
+  return ([year,,,,,lon,lat])=>!!box&&!!span&&year>=span[0]&&year<=span[1]&&lon>=box[0]&&lat>=box[1]&&lon<=box[2]&&lat<=box[3]
+}
 const dated=entries.filter(m=>m.area)
 export const areaGroups=[
   {name:['Overview','Überblick'],areas:[
