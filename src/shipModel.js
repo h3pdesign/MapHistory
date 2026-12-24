@@ -12,7 +12,7 @@ const classes={
   schooner:{L:22,B:6.4,ports:[1.4],waist:2.3,upper:2.3,masts:[22,24],foreAft:true}
 }
 /** Class of model and its scale for the rates used in battle data. */
-export const modelOf={136:['four',1],112:['three',1.04],100:['three',1],98:['three',.97],80:['two',1.09],74:['two',1],64:['two',.93],frigate:['frigate',1],brig:['brig',1],schooner:['schooner',1]}
+export const modelOf={136:['four',1],130:['four',.97],120:['three',1.08],112:['three',1.04],100:['three',1],98:['three',.97],90:['three',.95],84:['two',1.1],80:['two',1.09],74:['two',1],72:['two',.98],70:['two',.97],68:['two',.95],66:['two',.94],64:['two',.93],62:['two',.92],60:['two',.91],56:['two',.89],54:['two',.88],50:['two',.87],frigate:['frigate',1],brig:['brig',1],schooner:['schooner',1],raft:['brig',1.35],fort:['brig',1]}
 export const lookOf={chequer:0,black:1,yellow1:2,yellow2:3,red1:4,spanish3:5,trinidad:6}
 const pitch=3.5
 const place=[.355,-.045,-.325]
@@ -330,6 +330,7 @@ void main(){
   if(spanish)role=1;
   if(role>4){float c=cos(iTrim.x),s=sin(iTrim.x);p.x-=uPivot[mast].x;p=vec3(c*p.x-s*p.z,p.y,s*p.x+c*p.z)+vec3(uPivot[mast].x,0.,0.);n=vec3(c*n.x-s*n.z,n.y,s*n.x+c*n.z);role-=4;}
   float gone=0.;
+  if(slot==5&&iFall.y>.02)gone=1.;
   if(mast>0){
     float f=iFall[mast-1],g=mast>1?iTop[mast-2]:0.;
     vec3 at=uPivot[mast];
@@ -350,7 +351,7 @@ void main(){
   }
   vKind=vec4(aId.x,iTrim.z,iTrim.w,floor(iPlace.w));
   float scale=fract(iPlace.w)*2.;
-  if(spanish&&floor(iPlace.w)<1.5)gone=1.;
+  if(spanish&&abs(floor(iPlace.w)-2.)>.5)gone=1.;
   vNormal2=spin(n,iTurn);
   vec3 world=spin(p*scale,iTurn)+iPlace.xyz;
   world.y-=gone*16.;
@@ -468,14 +469,14 @@ void main(){
     float lit=sunlit(vWorld+n*.25);
     vec3 light=uSunColour*(max(facing,0.)*.62+max(-facing,0.)*.5*vec3(1.,.88,.66))*mix(.25,1.,lit);
     vec3 ambient=mix(uHorizon*.42,uZenith*.4+uHorizon*.38,n.y*.5+.5);
-    gl_FragColor=vec4(inHaze(c*(light+ambient+uFlash*vec3(1.,.5,.15)),vWorld),1.);
+    gl_FragColor=vec4(inHaze(c*(light+ambient+flashAt(vWorld)*vec3(1.,.5,.15)),vWorld),1.);
     ${finish}
     return;
   }
   float lit=sunlit(vWorld+n*.18);
   float d=max(dot(n,uSun),0.);
   vec3 ambient=mix(uHorizon*vec3(.2,.25,.26),uZenith*.45+uHorizon*.45,n.y*.5+.5);
-  vec3 colour=c*(uSunColour*d*lit+ambient+uFlash*vec3(1.2,.6,.2));
+  vec3 colour=c*(uSunColour*d*lit+ambient+flashAt(vWorld)*vec3(1.2,.6,.2));
   float shine=pow(max(dot(n,normalize(uSun+view)),0.),42.)*gloss*lit;
   colour+=uSunColour*shine*.12+skyColour(reflect(-view,n)*vec3(1.,-1.,1.)*sign(reflect(-view,n).y)*-1.)*gloss*.05*pow(1.-max(dot(n,view),0.),3.);
   if(kind==5)colour=c*(uSunColour*.4+uHorizon*.5);
@@ -518,7 +519,7 @@ export function shipYard(scene,light,most){
   return {
     view,shadowView,
     begin(){for(const k of kits.values())k.count=0},
-    /** state: x,y,z, quaternion, trim [brace, fill, look, damage], fall [4], top [3 + head sails], set [4], nation 0-2. */
+    /** state: x,y,z, quaternion, trim [brace, fill, look, damage], fall [4], top [3 + head sails], set [4], nation as in flags of seaView.js. */
     add(kind,detail,s){
       const [name,scale]=modelOf[kind],k=kit(name,detail),i=k.count++
       k.store.iPlace.setXYZW(i,s.x,s.y,s.z,s.nation+scale/2)
@@ -537,6 +538,7 @@ export function shipYard(scene,light,most){
 }
 /** Points on a ship in its own metres, for flags, guns and labels. */
 export function pointsOf(kind){
+  if(kind==='fort')return {length:110,beam:64,height:16,deck:8,ports:[6,7],masts:[[0,14],[0,14],[0,14]],ensign:[0,13],staff:[0,13],jack:[[0,13],[0,13]]}
   const [name,scale]=modelOf[kind],c=classes[name],n=c.masts.length,M=c.masts
   const mast=i=>(n===2?[.2,-.14]:place)[Math.min(i,n-1)]*c.L*scale
   return {length:c.L*scale,beam:c.B*scale,height:M[1]*scale,deck:c.upper*scale,ports:c.ports.map(y=>y*scale),masts:M.map((h,i)=>[mast(i),h*scale]),

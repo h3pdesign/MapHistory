@@ -72,7 +72,7 @@ void main(){
     vec3 sun=normalize((viewMatrix*vec4(uSun,0.)).xyz);
     float lit=.5+.5*dot(normalize(vec3(e,.75)),sun);
     c=(vKind==4?vec3(.07,.06,.055):vKind==2?vec3(.85):vec3(.6,.585,.55))*(uSunColour*(.12+.42*lit*lit)+uZenith*.35+uHorizon*.42);
-    c+=uFlash*vec3(1.,.42,.12)*.6;
+    c+=flashAt(vWorld)*vec3(1.,.42,.12)*.6;
     a=body*(vKind==2?smoothstep(1.,.5,vAge)*.8:smoothstep(0.,.03,vAge)*pow(1.-vAge,.8)*(vKind==4?.9:.8))*vFade;
     c=inHaze(c,vWorld);
   }

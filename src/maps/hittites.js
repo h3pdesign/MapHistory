@@ -5,6 +5,6 @@ export default {
   // Ground plans need a closer zoom than towns do.
   closeUps:[[34.5,39.9,34.75,40.1,40000]],
   span:[-1950,-700],box:[25.4,28.1,48.7,42.4],routes:'hittites',
-  related:['egypt','mesopotamia','phoenicia','greece','alexander'],
+  related:['egypt','mesopotamia','phoenicia','greece','alexander','wrecks'],
   load:()=>import('../realmsMap.js').then(m=>draw=>m.realmsMap(draw,'hittites'))
 }

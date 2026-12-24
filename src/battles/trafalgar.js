@@ -174,7 +174,21 @@ const fates={
   rayo:['Escapes, sails again on 23 October, surrenders to HMS Donegal and is wrecked','Entkommt, läuft am 23. Oktober wieder aus, ergibt sich HMS Donegal und zerschellt']
 }
 
+// Before noon the plan gives no positions. The approach is laid out from the order at noon, and the storm scatters the fleets.
+function course(path,{army,fate,i,end}){
+  const [,x,y,h]=path[0]
+  if(!army){
+    const x0=18+(x-200)*.42,y0=330+(y-330)*.9
+    path.unshift([0,x0,y0,15],[.7,x0+2,y0-6,15],[1.1,x0+8,y0-6,80],[3,x0+(x-x0)*.84,y+(y0-y)*.1,h])
+  }else path.unshift([0,x+2,y-14,200],[2,x-2,y+8,200],[2.45,x+2,y+12,100],[2.95,x+3,y+11,0])
+  const last=path.at(-1),out=['cadiz','indomptable','asis','rayo'].includes(fate),away=fate==='strachan'
+  if(out)path.push([12.7,Math.min(1190,last[1]+25+i%4*6),30+i*7%90,20])
+  else if(away)path.push([12.7,last[1]-60,866,205])
+  else path.push([end,Math.max(150,Math.min(1080,650+(last[1]-1000)*2.6+(i*37%50))),Math.max(50,Math.min(820,430+(last[2]-430)*1.15+(i*53%60)-30)),272+i*29%40])
+  if(out||away)return 12.75
+}
 export default seaBattle({
+  course,
   id:'trafalgar',title:['Battle of Trafalgar','Schlacht von Trafalgar'],colours:['#a81f2d','#154e9e','#1f7a4d'],
   commands:['Nelson · Collingwood','Villeneuve','Gravina'],
   plan:{height:871,sheet:'RUMSEY~8~1~317653~90086503'},
@@ -224,7 +238,8 @@ export default seaBattle({
   sea:{
     // The moment and the parts of the printed plan that stay when the ships move: chart, compass and title.
     printed:4,keep:[[4,504,457,363],[16,62,130,302],[484,640,284,202]],
-    metres:8,wind:292,swell:270,
+    // approach: studding sails set and taken in. flight: who still can sails away. gale: the storm begins.
+    metres:8,wind:292,swell:270,approach:[1.1,6.6],flight:[10.8,12.4],gale:12.2,flags:{ROY:'blue'},
     // Light and weather by phase: height and compass bearing of the sun, clouds, height of the swell, haze.
     sky:[[0,3,100,.35,1.6,.3],[1,9,108,.3,1.6,.3],[2,24,126,.25,1.5,.25],[4,42,172,.22,1.4,.25],[8,40,196,.28,1.4,.4],[10,27,224,.38,1.5,.45],[11,12,240,.5,1.7,.5],[12,1.5,252,.62,1.9,.5],[12.5,-6,258,.9,2.6,.7],[13,-9,262,1,3.8,.9]],
     // Where the camera stands when it follows the battle: phase, ship or place, distance, bearing it looks along, height angle.
