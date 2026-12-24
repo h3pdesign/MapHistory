@@ -373,7 +373,8 @@ def great(cells,links):
                     if c=='end':goal=before;break
                     came[c]=before
                     if c in ends:heapq.heappush(heap,(d+ends[c],'end',c))
-                    if d>15*dist(a,b)+100:break
+                    # A way much longer than that belongs to other lines, so the gap stays a straight line.
+                    if d>3*dist(a,b)+100:break
                     for n,y in beside[c].items():
                         if n not in came:heapq.heappush(heap,(d+dist(cells[c],cells[n])*(1 if first-1<=y<=last+1 else 1.25 if y<first else 2),n,c))
                     for n in gaps[c]:

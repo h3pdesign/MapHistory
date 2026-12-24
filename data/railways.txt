@@ -44,7 +44,7 @@ via Topeka -95.68,39.05; Dodge City -100.02,37.75; La Junta -103.54,37.99; Raton
 
 = greatnorthern | 1889-1893 | -108,48,7 | Great Northern Railway | Great Northern
 source https://www.let.rug.nl/usa/essays/1801-1900/the-iron-horse/other-transcontinentals.php | American History, University of Groningen
-via St Paul -93.09,44.95; Minot -101.29,48.23; Havre -109.68,48.55; Marias Pass -113.35,48.32; Spokane -117.43,47.66; Everett -122.2,47.98; Seattle -122.33,47.6
+via St Paul -93.09,44.95; Minot -101.29,48.23; Havre -109.68,48.55; Shelby -111.86,48.51; Cut Bank -112.33,48.63; Marias Pass -113.35,48.32; Spokane -117.43,47.66; Everett -122.2,47.98; Seattle -122.33,47.6
 
 = canadianpacific | 1881-1885 | -98,49.5,6 | Canadian Pacific Railway | Canadian Pacific Railway
 fact The last spike goes in at Craigellachie on 7 November 1885. About 15,000 of the workers were Chinese | Der letzte Nagel wird am 7. November 1885 in Craigellachie eingeschlagen. Rund 15.000 der Arbeiter kamen aus China

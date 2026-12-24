@@ -170,7 +170,8 @@ export function railways(draw){
     const text=yearOf(view.years,view.theme)?pick(['Tracks in use in the last visible year, coloured by the year they opened. Yellow: new in its last three years.','Strecken, die im letzten sichtbaren Jahr in Betrieb waren, gefärbt nach dem Jahr der Eröffnung. Gelb: neu in dessen letzten drei Jahren.'])
       :pick(['The visible years end before the first railways. Choose a year.','Die sichtbaren Jahre enden vor den ersten Eisenbahnen. Wählen Sie ein Jahr.'])
     if(hint.textContent!==text)hint.textContent=text
-    if(panel.filled||!world)return
+    if(!world)return fetch('map',start)
+    if(panel.filled)return
     panel.filled=true
     for(const road of world.named){
       const [x,y]=road.view
