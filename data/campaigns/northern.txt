@@ -1,0 +1,124 @@
+# The Great Northern War, 1700 to 1721. Format in scripts/campaigns.py. Dates follow the Gregorian calendar.
+# Routes join documented stops. Their course in between, above all at sea, is approximate.
+side S | #1d4f9e | Sweden | Schweden
+side R | #2c6e3c | Russia | Russland
+side D | #b3262d | Denmark–Norway | Dänemark-Norwegen
+side P | #96610a | Saxony and Poland | Sachsen und Polen
+side A | #4a4a55 | Prussia | Preußen
+side C | #7b3f8c | Cossacks and Ottomans | Kosaken und Osmanen
+
+= holstein1700 | 1700 | 11.5,55.3,11 | Denmark 1700 | Dänemark 1700
+D a | Danish army | Dänisches Heer | April–May 1700 | April–Mai 1700 | Rendsburg 9.664,54.304; Schleswig 9.554,54.516; Tönning 8.943,54.317
+S s | Charles XII | Karl XII. | July–4 August 1700 | Juli–4. August 1700 | Karlskrona 15.587,56.161; off Bornholm 14.55,55.3; off Falsterbo 12.72,55.33; Flint channel 12.83,55.57; off Landskrona 12.72,55.88; Humlebæk 12.545,55.963
+S a | Charles XII | Karl XII. | August 1700 | August 1700 | Humlebæk 12.545,55.963; Rungsted 12.53,55.885; before Copenhagen 12.545,55.79
+
+= narva1700 | 1700 | 25,58,9 | Riga and Narva 1700 | Riga und Narwa 1700
+P a | Saxon army | Sächsisches Heer | February–September 1700 | Februar–September 1700 | Janischki 23.61,56.23; Mitau 23.721,56.651; Riga 24.105,56.95
+R a | Peter I and de Croÿ | Peter I. und de Croÿ | September–November 1700 | September–November 1700 | Novgorod 31.276,58.521; Luga 29.85,58.74; Jama 28.6,59.373; Narva 28.201,59.375
+S s | Charles XII | Karl XII. | October 1700 | Oktober 1700 | Karlshamn 14.86,56.165; south of Gotland 18.3,56.6; Domesnäs 22.4,57.95; Gulf of Riga 23.5,58.0; Pernau 24.497,58.386
+S a | Charles XII | Karl XII. | November 1700 | November 1700 | Pernau 24.497,58.386; Weissenstein 25.56,58.886; Wesenberg 26.356,59.346; Pühajoggi 27.53,59.42; Lagena 28.0,59.33; Narva 28.201,59.375
+
+= duna1701 | 1701 | 24.5,57.3,10 | Riga and Courland 1701 | Riga und Kurland 1701
+S a | Charles XII | Karl XII. | June–July 1701 | Juni–Juli 1701 | Lais 26.53,58.8; Dorpat 26.721,58.381; Wolmar 25.427,57.541; Wenden 25.271,57.312; Riga 24.105,56.95
+S a | Charles XII | Karl XII. | July–December 1701 | Juli–Dezember 1701 | Riga 24.105,56.95; Mitau 23.721,56.651; Bauske 24.194,56.408; Schoden 21.56,56.265; Würgen 21.6,56.42
+S s | Raid on Archangel | Angriff auf Archangelsk | June–July 1701 | Juni–Juli 1701 | Gothenburg 11.967,57.707; Skagerrak 9.5,58.0; off Lindesnes 6,57.7; off Stad 4,62; off Lofoten 10.5,67.5; off Nordkapp 23,71.4; off Vardø 32,71; Kola coast 38,68.5; White Sea 41.5,66.6; White Sea 39.8,65.3; Dvina mouth 40.45,64.7
+
+= ingria1701 | 1701-1704 | 28.5,58.7,12 | Ingria and Livonia 1701–04 | Ingermanland und Livland 1701–04
+R a 1701-1702 | Sheremetev | Scheremetew | January 1702 | Januar 1702 | Pskov 28.332,57.822; Petschur 27.61,57.81; Erastfer 26.82,58.0
+R a 1702 | Sheremetev | Scheremetew | July–September 1702 | Juli–September 1702 | Pskov 28.332,57.822; Petschur 27.61,57.81; Hummelshof 26.05,57.91; Wolmar 25.427,57.541; Marienburg 27.05,57.42
+S r 1702 | Schlippenbach | Schlippenbach | July 1702 | Juli 1702 | Hummelshof 26.05,57.91; Helmet 25.88,58.02; Pernau 24.497,58.386
+R a 1702 | Peter I and Sheremetev | Peter I. und Scheremetew | September–October 1702 | September–Oktober 1702 | Novgorod 31.276,58.521; Ladoga 32.3,59.997; Nöteborg 31.038,59.954
+R a 1703 | Peter I and Sheremetev | Peter I. und Scheremetew | April–May 1703 | April–Mai 1703 | Nöteborg 31.038,59.954; Neva 30.8,59.8; Nyenskans 30.41,59.944
+R a 1704 | Sheremetev | Scheremetew | June–August 1704 | Juni–August 1704 | Pskov 28.332,57.822; Petschur 27.61,57.81; Dorpat 26.721,58.381; Lais 26.53,58.8; Narva 28.201,59.375
+
+= poland1702 | 1702-1704 | 20.5,52.3,8 | Poland 1702–04 | Polen 1702–04
+S a 1702 | Charles XII | Karl XII. | January–August 1702 | Januar–August 1702 | Würgen 21.6,56.42; Rossienie 23.12,55.375; Kaunas 23.9,54.898; Grodno 23.826,53.678; Warsaw 21.012,52.25; Kliszów 20.53,50.6; Kraków 19.938,50.061
+P a 1702 | Augustus II | August II. | July 1702 | Juli 1702 | Kraków 19.938,50.061; Kliszów 20.53,50.6
+P r 1702 | Augustus II | August II. | July–December 1702 | Juli–Dezember 1702 | Kliszów 20.53,50.6; Kraków 19.938,50.061; Tarnów 20.988,50.012; Sandomierz 21.749,50.682; Warsaw 21.012,52.25; Thorn 18.604,53.01
+S a 1702-1703 | Charles XII | Karl XII. | October 1702–May 1703 | Oktober 1702–Mai 1703 | Kraków 19.938,50.061; Sandomierz 21.749,50.682; Lublin 22.568,51.247; Praga 21.05,52.25; Pułtusk 21.096,52.703; Thorn 18.604,53.01
+S a 1704 | Charles XII | Karl XII. | June–September 1704 | Juni–September 1704 | Heilsberg 20.58,54.126; Warsaw 21.012,52.25; Sandomierz 21.749,50.682; Jarosław 22.68,50.017; Lemberg 24.032,49.842
+P a 1704 | Augustus II | August II. | August–September 1704 | August–September 1704 | Sandomierz 21.749,50.682; Brest 23.7,52.09; Warsaw 21.012,52.25
+S a 1704 | Charles XII | Karl XII. | September–November 1704 | September–November 1704 | Lemberg 24.032,49.842; Zamość 23.252,50.717; Warsaw 21.012,52.25; Kalisz 18.092,51.761; Punitz 16.806,51.764
+P r 1704 | Schulenburg | Schulenburg | October–November 1704 | Oktober–November 1704 | Warsaw 21.012,52.25; Kalisz 18.092,51.761; Punitz 16.806,51.764; Guhrau 16.52,51.665; Sorau 15.14,51.638
+
+= grodno1705 | 1705-1706 | 21,53,7.5 | Grodno to Saxony 1705–06 | Grodno bis Sachsen 1705–06
+S a 1705 | Lewenhaupt | Lewenhaupt | July 1705 | Juli 1705 | Riga 24.105,56.95; Mitau 23.721,56.651; Gemauerthof 23.35,56.45
+R a 1705 | Sheremetev | Scheremetew | June–July 1705 | Juni–Juli 1705 | Polotsk 28.785,55.486; Braslau 27.04,55.64; Birsen 24.756,56.193; Gemauerthof 23.35,56.45
+R a 1705 | Peter I and Ogilvy | Peter I. und Ogilvy | July–September 1705 | Juli–September 1705 | Polotsk 28.785,55.486; Vilna 25.28,54.687; Grodno 23.826,53.678
+S a 1706 | Charles XII | Karl XII. | January 1706 | Januar 1706 | Warsaw 21.012,52.25; Węgrów 22.016,52.4; Grodno 23.826,53.678
+R r 1706 | Ogilvy | Ogilvy | April–May 1706 | April–Mai 1706 | Grodno 23.826,53.678; Tykocin 22.77,53.205; Brest 23.7,52.09; Kovel 24.71,51.215; Kyiv 30.523,50.45
+S a 1706 | Charles XII | Karl XII. | April–June 1706 | April–Juni 1706 | Grodno 23.826,53.678; Slonim 25.32,53.09; Pinsk 26.093,52.112; Dubrovytsia 26.56,51.57; Lutsk 25.33,50.75
+S a 1706 | Rehnskiöld | Rehnskiöld | February 1706 | Februar 1706 | Posen 16.934,52.408; Schwetzkau 16.5,51.83; Fraustadt 16.32,51.805
+P a 1706 | Schulenburg | Schulenburg | January–February 1706 | Januar–Februar 1706 | Sorau 15.14,51.638; Grünberg 15.506,51.936; Schlawa 16.07,51.88; Fraustadt 16.32,51.805
+S a 1706 | Charles XII | Karl XII. | July–September 1706 | Juli–September 1706 | Lutsk 25.33,50.75; Lublin 22.568,51.247; Radom 21.147,51.403; Rawitsch 16.858,51.609; Steinau 16.425,51.416; Görlitz 14.987,51.155; Grimma 12.725,51.238; Altranstädt 12.2,51.29
+P a 1706 | Augustus II and Menshikov | August II. und Menschikow | September–October 1706 | September–Oktober 1706 | Lublin 22.568,51.247; Petrikau 19.703,51.405; Kalisz 18.092,51.761
+
+= russia1707 | 1707-1709 | 29,52.3,6.5 | Poltava 1707–09 | Poltawa 1707–09
+S a 1707-1708 | Charles XII | Karl XII. | September 1707–March 1708 | September 1707–März 1708 | Altranstädt 12.2,51.29; Görlitz 14.987,51.155; Steinau 16.425,51.416; Słupca 17.87,52.287; Włocławek 19.068,52.648; Kolno 21.934,53.411; Grodno 23.826,53.678; Smorgon 26.4,54.48; Radoshkovichi 27.24,54.155
+S a 1708 | Charles XII | Karl XII. | June–September 1708 | Juni–September 1708 | Radoshkovichi 27.24,54.155; Minsk 27.562,53.902; Berezino 28.99,53.84; Holowczyn 29.92,54.06; Mogilev 30.345,53.895; Cherikov 31.383,53.571; Malatitze 31.7,53.83; Tatarsk 31.58,54.27
+S a 1708-1709 | Charles XII | Karl XII. | September 1708–May 1709 | September 1708–Mai 1709 | Tatarsk 31.58,54.27; Krichev 31.714,53.713; Mglin 32.846,53.058; Novhorod-Siverskyi 33.262,51.995; Romny 33.488,50.751; Hadiach 33.99,50.371; Zinkiv 34.367,50.208; Kolomak 35.3,49.84; Opishnia 34.613,49.963; Poltava 34.551,49.588
+R r 1708 | Sheremetev | Scheremetew | July 1708 | Juli 1708 | Holowczyn 29.92,54.06; Shklov 30.29,54.21; Gorki 30.985,54.285
+S a 1708 | Lewenhaupt | Lewenhaupt | July–October 1708 | Juli–Oktober 1708 | Riga 24.105,56.95; Birsen 24.756,56.193; Svir 26.395,54.855; Dolhinov 27.48,54.64; Shklov 30.29,54.21; Lesnaya 30.92,53.55
+S r 1708 | Lewenhaupt | Lewenhaupt | October 1708 | Oktober 1708 | Lesnaya 30.92,53.55; Propoisk 31.003,53.443; Surazh 32.39,53.017; Rukova 32.95,52.3
+R a 1708 | Peter I | Peter I. | October 1708 | Oktober 1708 | Gorki 30.985,54.285; Romanovo 30.7,54.05; Lesnaya 30.92,53.55
+C a 1708 | Mazepa | Masepa | November 1708 | November 1708 | Baturyn 32.877,51.344; Krolevets 33.38,51.55; Novhorod-Siverskyi 33.262,51.995
+R a 1708 | Menshikov | Menschikow | November 1708 | November 1708 | Pohar 33.25,52.55; Hlukhiv 33.916,51.677; Baturyn 32.877,51.344
+C a 1709 | Zaporozhian Cossacks | Saporoger Kosaken | March–April 1709 | März–April 1709 | Sich 34.1,47.6; Perevolochna 34.08,48.91; Poltava 34.551,49.588
+R a 1709 | Peter I and Sheremetev | Peter I. und Scheremetew | May–July 1709 | Mai–Juli 1709 | Sumy 34.8,50.91; Okhtyrka 34.9,50.31; Kotelva 34.76,50.07; Poltava 34.551,49.588
+S r 1709 | Lewenhaupt | Lewenhaupt | July 1709 | Juli 1709 | Poltava 34.551,49.588; Kobeliaky 34.2,49.147; Perevolochna 34.08,48.91
+S r 1709 | Charles XII and Mazepa | Karl XII. und Masepa | July–August 1709 | Juli–August 1709 | Perevolochna 34.08,48.91; Inhul 32.6,48.0; Southern Bug 31.95,47.0; Bender 29.481,46.819
+
+= scania1709 | 1709-1710 | 13.8,56.2,18 | Scania 1709–10 | Schonen 1709–10
+D s 1709 | Danish landing | Dänische Landung | November 1709 | November 1709 | Copenhagen 12.61,55.7; Øresund 12.7,55.85; Råå 12.735,55.998
+D a 1709-1710 | Reventlow | Reventlow | November 1709–January 1710 | November 1709–Januar 1710 | Råå 12.735,55.998; Kristianstad 14.157,56.029; Karlshamn 14.86,56.165
+D r 1710 | Reventlow and Rantzau | Reventlow und Rantzau | February–March 1710 | Februar–März 1710 | Karlshamn 14.86,56.165; Kristianstad 14.157,56.029; Helsingborg 12.695,56.046
+S a 1710 | Stenbock | Stenbock | February–March 1710 | Februar–März 1710 | Växjö 14.806,56.879; Osby 13.993,56.381; Rönneberga 13.0,55.95; Helsingborg 12.695,56.046
+
+= baltic1709 | 1709-1710 | 27,58.6,9 | Baltic fortresses 1709–10 | Baltische Festungen 1709–10
+R a 1709-1710 | Sheremetev | Scheremetew | July 1709–July 1710 | Juli 1709–Juli 1710 | Poltava 34.551,49.588; Chernihiv 31.29,51.5; Minsk 27.562,53.902; Dünaburg 26.53,55.875; Riga 24.105,56.95
+R a 1710 | Apraksin | Apraxin | March–June 1710 | März–Juni 1710 | St Petersburg 30.317,59.95; Kotlin 29.77,60.01; across the ice 29.0,60.35; Viborg 28.729,60.716
+R a 1710 | Bruce | Bruce | July–September 1710 | Juli–September 1710 | Viborg 28.729,60.716; Kexholm 30.129,61.029
+R a 1710 | Bauer | Bauer | August 1710 | August 1710 | Riga 24.105,56.95; Wolmar 25.427,57.541; Pernau 24.497,58.386
+R a 1710 | Siege corps | Belagerungskorps | August–October 1710 | August–Oktober 1710 | Narva 28.201,59.375; Wesenberg 26.356,59.346; Reval 24.745,59.437
+
+= prut1711 | 1711 | 28,47,9 | Pruth 1711 | Pruth 1711
+R a | Peter I and Sheremetev | Peter I. und Scheremetew | May–July 1711 | Mai–Juli 1711 | Kyiv 30.523,50.45; Bratslav 28.94,48.82; Soroca 28.295,48.156; Iași 27.587,47.159; Stănilești 28.2,46.62
+C a | Ottoman army | Osmanisches Heer | March–July 1711 | März–Juli 1711 | Adrianople 26.557,41.677; Dobrich 27.83,43.57; Isaccea 28.46,45.27; Fălciu 28.14,46.3; Stănilești 28.2,46.62
+
+= stenbock1711 | 1711-1713 | 11.7,54.2,16 | Stenbock in Germany 1711–13 | Stenbock in Deutschland 1711–13
+P a 1711 | Saxons and Russians | Sachsen und Russen | August–September 1711 | August–September 1711 | Guben 14.72,51.95; Frankfurt 14.55,52.34; Neustrelitz 13.06,53.36; Stralsund 13.088,54.315
+D a 1712 | Frederick IV | Friedrich IV. | July–September 1712 | Juli–September 1712 | Rendsburg 9.664,54.304; Itzehoe 9.515,53.925; Stade 9.476,53.6
+S s 1712 | Stenbock | Stenbock | September 1712 | September 1712 | Karlshamn 14.86,56.165; off Bornholm 14.3,55.35; Wittow 13.4,54.67
+S a 1712 | Stenbock | Stenbock | November–December 1712 | November–Dezember 1712 | Stralsund 13.088,54.315; Damgarten 12.46,54.247; Rostock 12.14,54.088; Wismar 11.465,53.893; Gadebusch 11.117,53.7
+S a 1713 | Stenbock | Stenbock | January–February 1713 | Januar–Februar 1713 | Gadebusch 11.117,53.7; Oldesloe 10.375,53.81; Altona 9.936,53.55; Itzehoe 9.515,53.925; Husum 9.06,54.476; Tönning 8.943,54.317
+R a 1713 | Peter I and allies | Peter I. und Verbündete | January–May 1713 | Januar–Mai 1713 | Güstrow 12.174,53.795; Hamburg 9.994,53.551; Rendsburg 9.664,54.304; Friedrichstadt 9.09,54.376; Tönning 8.943,54.317
+
+= finland1713 | 1713-1714 | 24,61.6,9 | Finland 1713–14 | Finnland 1713–14
+R s 1713 | Apraksin’s galleys | Apraxins Galeeren | May 1713 | Mai 1713 | St Petersburg 30.2,59.95; Kotlin 29.6,60.05; off Fredrikshamn 27.2,60.35; off Borgå 25.8,60.15; Helsingfors 24.953,60.17
+R a 1713 | Apraksin and Peter I | Apraxin und Peter I. | August–September 1713 | August–September 1713 | Helsingfors 24.953,60.17; Karis 23.66,60.07; Halikko 23.08,60.4; Åbo 22.279,60.452
+R a 1713-1714 | Golitsyn | Golizyn | October 1713–March 1714 | Oktober 1713–März 1714 | Helsingfors 24.953,60.17; Tavastehus 24.461,60.997; Pälkäne 24.27,61.34; Ikalis 23.07,61.77; Storkyro 22.4,62.98; Vasa 21.615,63.095
+S r 1713-1714 | Armfelt | Armfelt | October 1713–1714 | Oktober 1713–1714 | Tavastehus 24.461,60.997; Pälkäne 24.27,61.34; Ikalis 23.07,61.77; Storkyro 22.4,62.98; Gamlakarleby 23.13,63.84; Uleåborg 25.468,65.012; Torneå 24.147,65.848
+R s 1714 | Galley fleet | Galeerenflotte | June–August 1714 | Juni–August 1714 | Helsingfors 24.95,60.1; Tvärminne 23.2,59.82; Hangö 22.9,59.79; Rilax 23.0,59.98; Korpo 21.4,60.15; Åland 20.0,60.05
+
+= stralsund1714 | 1714-1716 | 14.5,53.5,9 | Stralsund 1714–16 | Stralsund 1714–16
+S a 1714 | Charles XII rides home | Heimritt Karls XII. | November 1714 | November 1714 | Pitești 24.87,44.856; Hermannstadt 24.15,45.79; Klausenburg 23.59,46.77; Buda 19.04,47.5; Vienna 16.37,48.21; Regensburg 12.1,49.02; Nuremberg 11.08,49.45; Kassel 9.48,51.32; Stralsund 13.088,54.315
+A a 1715 | Prussians and Saxons | Preußen und Sachsen | June–July 1715 | Juni–Juli 1715 | Stettin 14.56,53.425; Anklam 13.69,53.857; Greifswald 13.38,54.095; Stralsund 13.088,54.315
+D a 1715 | Danes | Dänen | July 1715 | Juli 1715 | Gadebusch 11.117,53.7; Rostock 12.14,54.088; Damgarten 12.46,54.247; Stralsund 13.088,54.315
+D s 1715 | Allied landing | Landung der Verbündeten | November 1715 | November 1715 | Greifswald 13.45,54.1; Bodden 13.65,54.2; Groß Stresow 13.6,54.36
+S s 1715 | Charles XII escapes | Flucht Karls XII. | December 1715 | Dezember 1715 | Stralsund 13.088,54.315; Hiddensee 13.08,54.55; Trelleborg 13.157,55.375
+
+= norway1716 | 1716-1718 | 11.2,61,10 | Norway 1716–18 | Norwegen 1716–18
+S a 1716 | Charles XII | Karl XII. | March 1716 | März 1716 | border at Rømskog 11.85,59.72; Høland 11.5,59.8; Fetsund 11.16,59.93; Spydeberg 11.08,59.61; Hølen 10.745,59.53; Christiania 10.736,59.908
+S a 1716 | Mörner | Mörner | March 1716 | März 1716 | Aremark 11.7,59.22; Moss 10.66,59.434; Hølen 10.745,59.53
+S r 1716 | Charles XII | Karl XII. | April–July 1716 | April–Juli 1716 | Christiania 10.736,59.908; Onstadsund 11.15,59.55; Rakkestad 11.345,59.426; Torpum 11.4,59.17; Fredriksten 11.399,59.12; Svinesund 11.27,59.1
+D s 1716 | Tordenskiold | Tordenskiold | July 1716 | Juli 1716 | Copenhagen 12.61,55.7; Kattegat 11.9,56.6; Skagerrak 11.0,58.3; Dynekilen 11.2,59.02
+S a 1718 | Charles XII | Karl XII. | November–December 1718 | November–Dezember 1718 | Strömstad 11.171,58.94; Tistedalen 11.45,59.13; Fredriksten 11.399,59.12
+S a 1718 | Armfelt | Armfelt | September–November 1718 | September–November 1718 | Duved 12.93,63.39; Skalstugan 12.28,63.58; Stene 11.75,63.77; Levanger 11.3,63.746; Hegra 11.11,63.46; Trondheim 10.395,63.431
+S r 1718 | Armfelt’s death march | Armfelts Todesmarsch | December 1718–January 1719 | Dezember 1718–Januar 1719 | Trondheim 10.395,63.431; Støren 10.29,63.04; Haltdalen 11.14,62.93; Tydal 11.64,63.05; Handöl 12.43,63.26; Duved 12.93,63.39
+
+= raids1719 | 1719-1721 | 18.5,61.2,10 | Raids on Sweden 1719–21 | Angriffe auf Schweden 1719–21
+R s 1719 | Apraksin | Apraxin | July–August 1719 | Juli–August 1719 | Åland 20.0,60.05; Kapellskär 19.1,59.7; Sandhamn 18.95,59.27; Dalarö 18.45,59.1; off Landsort 17.9,58.75; Trosa 17.57,58.87; Nyköping 17.05,58.72; Norrköping 16.3,58.6
+R s 1719 | Lacy | Lacy | July–August 1719 | Juli–August 1719 | Åland 20.0,60.05; Kapellskär 19.1,59.7; Singö 18.8,60.2; Öregrund 18.45,60.35; Gävle 17.25,60.69
+D s 1719 | Tordenskiold | Tordenskiold | July 1719 | Juli 1719 | Copenhagen 12.61,55.7; Kattegat 11.9,56.6; Marstrand 11.577,57.886
+R s 1720 | Raid from Vasa | Angriff von Vasa | May 1720 | Mai 1720 | Vasa 21.5,63.1; Kvarken 20.9,63.5; Umeå 20.3,63.75
+R s 1721 | Lacy | Lacy | May–June 1721 | Mai–Juni 1721 | Åland 20.0,60.05; Hamrånge 17.25,60.93; Söderhamn 17.15,61.3; Hudiksvall 17.2,61.73; Sundsvall 17.4,62.38; Härnösand 18.0,62.63; Umeå 20.3,63.75; Piteå 21.6,65.3
