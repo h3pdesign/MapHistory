@@ -21,6 +21,7 @@ export const edges={
   migrations:[['s',24,3]],
   mongols:[['n',66,4,10,150],['w',14.5,3]],
   pirates:[['n',31,3,-118,-94]],
+  crusades:[['w',9.84,6],['n',48.16,4],['s',25.34,3],['e',47.66,4]],
   russia:[['s',34,4,10,150],['w',13,4]]
 }
 const STEPS=32,strips=new Map()

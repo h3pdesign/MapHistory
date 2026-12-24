@@ -90,6 +90,7 @@ def inventory():
     for r in data('britain')['places']: add('britain',r[2],r[3],r[4:6],r[6],r[0])
     for m in 'byzantium ottoman hundred gallia russia'.split():
         for r in data(m)['places']: add(m,r[1],r[2],r[3:5],None if m!='hundred' else 1337,r[7],other=r[5])
+    for r in data('crusades')['places']: add('crusades',r[1],r[2],r[3:5],r[8] if len(r)>8 else 1095,r[7],other=r[5])
     for r in data('caliphates')['places']: add('caliphates',r[1],r[2],r[3:5],r[5] or 700)
     for m in('civilwar','revolution'):
         for r in data(m)['places']: add(m,r[1],r[2],[r[3]],year[m],r[4])
@@ -119,13 +120,13 @@ PLACES=inventory()
 # What a site is, by the kind on its map. Towns, also those with walls, have no sort.
 GROUND=dict(t='t',n='n',p='y',z='z',b='p',f='F',q='q',h='h',o='o',x='x')
 SORTS=dict(britain=dict(m='s',b='b',c='c',a='a',f='f',i='i',p='k'),denmark=dict(Sf='d',Sg='g',Sc='c',Sm='a',Sb='B',ring='r',post='P'),germany=dict(Sf='d',Sg='f',Sc='c',Sm='a',Sb='B'),
-    india=dict(h='w',f='F',e='e'),africa=dict(r='t',n='n',x='x',s='S',g='G'),arctic=dict(Pr='R',Pw='W',Pd='D'),antarctica=dict(Pr='R',Pw='W',Pd='D'),**{m:GROUND for m in 'aztec inca maya mesopotamia egypt china'.split()})
+    crusades=dict(f='c'),india=dict(h='w',f='F',e='e'),africa=dict(r='t',n='n',x='x',s='S',g='G'),arctic=dict(Pr='R',Pw='W',Pd='D'),antarctica=dict(Pr='R',Pw='W',Pd='D'),**{m:GROUND for m in 'aztec inca maya mesopotamia egypt china'.split()})
 NAMED={'Heuneburg':'H','Oppidum of Manching':'d','Walhalla':'M','Hermann Monument':'M','Helmstedt–Marienborn crossing':'C','Point Alpha':'C','Glienicke Bridge':'C','Stasi prison Hohenschönhausen':'C','Kanhave Canal':'d','Dolaucothi':'q','Uppåkra':'g'}
 for p in PLACES: p['sort']='K' if 'concentration camp' in p['names'][0] else NAMED.get(p['names'][0]) or SORTS.get(p['map'],{}).get(p['kind'])
 ANCIENT={'rome','egypt','mesopotamia','persia','phoenicia','migrations'}
 SITES=ANCIENT|{'aztec','inca','maya','china','india','gallia','byzantium','africa'}
 # A later refounding does not date a town that the map shows earlier.
-BOUND=dict(rome=200,egypt=600,mesopotamia=600,maya=1500,china=1500,india=1700,ottoman=1650,persia=-30,phoenicia=-146,byzantium=1450,migrations=500,gallia=1800,paris=1700,caliphates=1250,africa=1880)
+BOUND=dict(rome=200,egypt=600,mesopotamia=600,maya=1500,china=1500,india=1700,ottoman=1650,persia=-30,phoenicia=-146,byzantium=1450,migrations=500,gallia=1800,paris=1700,caliphates=1250,crusades=1500,africa=1880)
 for p in PLACES:
     # Names in brackets, after a dot or a comma count as names of their own.
     p['also']=[x.strip() for n in p['names'] for x in re.split(r'[()·,/]| or | and ',n) if len(x.strip())>2 and x.strip()[0].isupper() and x.strip()!=n and 'abbey' not in x.lower()]
