@@ -1,0 +1,57 @@
+CnLiangzhu 119.99 30.4 Liangzhu
+CnShimao 110.315 38.563 Shimao
+CnErlitou 112.69 34.697 Erlitou
+CnYinxu 114.315 36.125 Yinxu, Anyang
+CnSanxingdui 104.2 30.995 Sanxingdui
+CnMuye 114 35.4 Muye
+CnLuoyi 112.43 34.68 Luoyang
+CnChengpu 115.5 35.6 Chengpu
+CnBoju 115 31.2 Boju
+CnQufu 116.99 35.597 Qufu
+CnZeng 113.33 31.7 Suizhou
+CnYing 112.18 30.42 Ying, near Jiangling~Ying bei Jiangling
+CnChangping 112.9 35.8 Changping
+CnDujiangyan 103.62 31 Dujiangyan
+CnLishan 109.254 34.381 Mausoleum of the First Emperor~Mausoleum des Ersten Kaisers
+CnXianyang 108.82 34.41 Xianyang
+CnQinWall 109.8 41 Qin wall north of the Yellow River~Qin-Mauer nördlich des Gelben Flusses
+CnTaishan 117.1 36.26 Mount Tai~Berg Tai
+CnTerracotta 109.273 34.385 Terracotta Army~Terrakotta-Armee
+CnJulu 115.03 37.1 Julu
+CnGaixia 117.5 33.4 Gaixia
+CnMawangdui 113.02 28.21 Mawangdui, Changsha
+CnChangan 108.872 34.318 Chang’an
+CnHexi 100.32 39.06 Hexi corridor~Hexi-Korridor
+CnMobei 105 46.5 North of the Gobi~Nördlich der Gobi
+CnPanyu 113.27 23.13 Panyu, Guangzhou
+CnDian 102.65 24.72 Dian
+CnDunhuang 94.63 40.14 Dunhuang
+CnWulei 84.25 41.78 Wulei
+CnKunyang 113.35 33.6 Kunyang
+CnLuoyang 112.62 34.73 Luoyang
+CnYiwu 93.51 42.82 Yiwu, Hami
+CnKucha 82.95 41.72 Kucha
+CnQingcheng 103.57 30.9 Mount Qingcheng~Berg Qingcheng
+CnRinan 107.1 16.82 Rinan
+CnRedCliffs 113.65 29.87 Red Cliffs~Rote Klippen
+CnMogao 94.81 40.04 Mogao Caves~Mogao-Grotten
+CnFei 116.8 32.6 Fei River~Fei-Fluss
+CnYungang 113.13 40.11 Yungang Grottoes~Yungang-Grotten
+CnTangChangan 108.94 34.26 Tang Chang’an~Chang’an der Tang
+CnCanal 119.43 32.39 Grand Canal, Yangzhou~Großer Kanal, Yangzhou
+CnGoosePagoda 108.964 34.22 Big Wild Goose Pagoda~Große Wildganspagode
+CnPyongyang 125.75 39.03 Pyongyang~Pjöngjang
+CnLongmen 112.47 34.555 Longmen Grottoes~Longmen-Grotten
+CnJi 116.38 39.89 Fanyang, Beijing~Fanyang, Peking
+CnKaifeng 114.35 34.8 Kaifeng
+CnYancheng 114 33.58 Yancheng
+CnBeijing 116.391 39.915 Beijing~Peking
+CnDiaoyu 106.3 30 Diaoyucheng
+CnXanadu 116.18 42.36 Shangdu, Xanadu
+CnQuanzhou 118.6 24.9 Quanzhou
+CnNanjing 118.8 32.05 Nanjing
+CnLiujiagang 121.27 31.52 Liujiagang
+CnTamao 113.93 22.31 Tamão
+CnNingyuan 120.72 40.61 Ningyuan
+CnZeelandia 120.16 23 Fort Zeelandia, Tainan
+CnZhoukoudian 115.92 39.69 Zhoukoudian
