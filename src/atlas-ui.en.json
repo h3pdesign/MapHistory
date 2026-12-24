@@ -69,7 +69,7 @@
   "Nur": "Only",
   "Zum Öffnen auf den Punkt klicken": "Click the point to open",
   "Quelle ↗": "Source ↗",
-  "Wähle eine Station auf der Karte oder in der Liste. Scrollen zum Zoomen, Umschalt + Scrollen zum Drehen des Globus.": "Select a stop on the map or in the list. Scroll to zoom, Shift + scroll to rotate the globe.",
+  "Wähle eine Station auf der Karte oder in der Liste. Scrollen zum Zoomen, Umschalt + Scrollen zum Drehen des Globus, Umschalt + Ziehen oder zwei Finger zum Drehen der Karte.": "Select a stop on the map or in the list. Scroll to zoom, Shift + scroll to rotate the globe, Shift + drag or two fingers to turn the map.",
   "Schalte eine Reise ein, um ihre Stationen zu sehen.": "Enable a journey to see its stops.",
   "Wiederholen": "Replay",
   "Abspielen": "Play",
@@ -83,5 +83,6 @@
   "Expeditionen": "Expeditions",
   "Reiseatlas": "Voyage atlas",
   "Die Seekarten zeigen ihre jeweilige Zeit. Grenzen und Küsten passen nicht zu jeder Reise.": "Charts reflect their own period. Borders and coastlines vary between journeys.",
+  "Nach Norden ausrichten": "Set north up",
   "Karte konnte nicht geladen werden.": "Unable to load the map."
 }

@@ -26,7 +26,13 @@ function onGlobe(x,y,scale){
 const top=geoNaturalEarth1Raw(0,Math.PI/2)[1]
 const within=(v,limit)=>Math.max(-limit,Math.min(limit,v))
 const turn=lon=>((lon+540)%360+360)%360-180
-export function pointAt({globe,lon,lat,scale,tilt=0},x,y){
+// A map turned by some degrees, clockwise. This gives the direction on the map with north up.
+export function upright(x,y,turned=0){
+  const cos=Math.cos(turned*rad),sin=Math.sin(turned*rad)
+  return [x*cos+y*sin,y*cos-x*sin]
+}
+export function pointAt({globe,lon,lat,scale,tilt=0,turned=0},x,y){
+  ;[x,y]=upright(x,y,turned)
   if(globe){
     const [w,u,v]=onGlobe(x,y,scale),sin=Math.sin(lat*rad),cos=Math.cos(lat*rad)
     return [turn(lon+Math.atan2(u,w*cos-v*sin)/rad),Math.asin(within(w*sin+v*cos,1))/rad]
@@ -35,7 +41,8 @@ export function pointAt({globe,lon,lat,scale,tilt=0},x,y){
   const [east,north]=geoNaturalEarth1Raw.invert(x/scale,within(height,top))
   return [turn(lon+east/rad),north/rad]
 }
-export function centreFor({globe,lat,scale,tilt=0},[east,north],x,y){
+export function centreFor({globe,lat,scale,tilt=0,turned=0},[east,north],x,y){
+  ;[x,y]=upright(x,y,turned)
   if(globe){
     const [w,u,v]=onGlobe(x,y,scale),lift=Math.atan2(v,w)
     const a=Math.asin(within(Math.sin(north*rad)/Math.hypot(v,w),1)),near=phi=>Math.abs(phi-lat*rad)
@@ -92,18 +99,21 @@ export function vectors(item,globe){
 }
 const around=angle=>2*Math.PI*Math.round(angle/2/Math.PI)
 // Screen position for the current view. The third value is negative behind the globe.
-function viewer({projection,globe,lon,lat,tilt=0}){
-  const s=projection.scale(),[cx,cy]=globe?projection.translate():projection([lon,0])
+function viewer({projection,globe,lon,lat,tilt=0,turned=0}){
+  const s=projection.scale(),[cx,cy]=projection.translate(),cos=Math.cos(turned*rad),sin=Math.sin(turned*rad)
   if(globe){
     const cl=Math.cos(lon*rad),sl=Math.sin(lon*rad),cp=Math.cos(lat*rad),sp=Math.sin(lat*rad)
     return (v,i,out)=>{
-      const a=v[i]*cl+v[i+1]*sl,b=v[i+1]*cl-v[i]*sl,c=v[i+2]
-      out[0]=cx+s*b;out[1]=cy-s*(cp*c-sp*a);out[2]=sp*c+cp*a
+      const a=v[i]*cl+v[i+1]*sl,c=v[i+2],x=s*(v[i+1]*cl-v[i]*sl),y=s*(cp*c-sp*a)
+      out[0]=cx+cos*x+sin*y;out[1]=cy+sin*x-cos*y;out[2]=sp*c+cp*a
     }
   }
   // Points lie within half a turn of the view. A shape passes the turn of its centre and stays whole.
-  const from=lon*rad,flat=Math.cos(tilt)*s
-  const place=(v,i,out,turn=around(v[i]-from))=>{out[0]=cx+s*(v[i]-from-turn)*v[i+1];out[1]=cy-flat*v[i+2];out[2]=1}
+  const from=lon*rad,flat=Math.cos(tilt)*s,level=geoNaturalEarth1Raw(0,lat*rad)[1]
+  const place=(v,i,out,turn=around(v[i]-from))=>{
+    const x=s*(v[i]-from-turn)*v[i+1],y=flat*(v[i+2]-level)
+    out[0]=cx+cos*x+sin*y;out[1]=cy+sin*x-cos*y;out[2]=1
+  }
   place.turn=item=>around(item.centre[0]*rad-from)
   return place
 }
