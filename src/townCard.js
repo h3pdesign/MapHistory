@@ -98,7 +98,7 @@ const kinds={
   f:['Founded','Gegründet'],h:['Inhabited since','Besiedelt seit'],m:['First recorded','Erste Erwähnung'],
   d:['Dates from','Stammt von'],e:['Founded or first recorded','Gegründet oder erstmals erwähnt'],r:['Town since','Stadt seit'],
   i:['Inhabited','Bewohnt'],t:['Heyday','Blütezeit'],k:['Radiocarbon dates','Radiokohlenstoffdaten'],
-  c:['Roman colony since','Römische Kolonie seit'],s:['Known since','Bekannt seit'],u:['Usual time of this kind','Übliche Zeit dieser Art'],b:['Existed by','Bestand spätestens']
+  x:['Closed','Aufgehoben'],c:['Roman colony since','Römische Kolonie seit'],s:['Known since','Bekannt seit'],u:['Usual time of this kind','Übliche Zeit dieser Art'],b:['Existed by','Bestand spätestens']
 }
 // The periods of Pleiades in words, so that their years do not read as a founding date.
 const ages={

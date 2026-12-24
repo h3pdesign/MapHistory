@@ -23,8 +23,8 @@ INDEX,NOTES = 2048,64
 # ä history of the USA, ö Canada, l Native peoples of North America, ç Cold War.
 # ü Peloponnesian War.
 # é Knights Templar, å modern Middle East,
-# ø modern China, ê establishing of Christianity.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøê'
+# ø modern China, ê establishing of Christianity, ú Christian orders.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêú'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -269,6 +269,17 @@ for i,r in enumerate(events):
     if 'ê' not in r[2] and r[3]!='x' and not set('9z')&set(r[2]) and r[9] not in passing and ((r[0],r[9]) in beside
             or -6<=r[0]<=1054 and (r[5]<75 or 'Christian' in r[11]) and christian.search(r[9]+' '+r[11])):
         beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'ê',*r[3:])
+assert not beside,beside
+# The Christian orders: events anywhere that name monks, nuns, friars, abbeys or an order, but not Buddhist ones, and a few that do not name them.
+cloister=re.compile(r"\b[Mm]onks?\b|[Mm]onast|\b[Nn]uns?\b|\b[Aa]bb(?:ey|ot|ess)|\b[Ff]riars?\b|\b[Cc]onvent\b|\b[Hh]ermits?\b|\bJesuit|Franciscan|Dominican\b(?! Rep)|Benedictine|Cistercian|Carthusian|Carmelite|Augustinian|Capuchin|Ursuline|Bridgettine|Hospitaller|Teutonic|Order of Christ|\b[Mm]issions\b|Francis of Assisi|Francis Xavier|Aquinas")
+named=re.compile(r"Jesuit|Franciscan|Dominican|Catholic|\b[Ff]riar") # needed east of the Indus, where most monks are Buddhist
+beside={(1119,'The Templars are founded'),(1129,'The Templars receive a rule'),(1307,'The Templars are arrested'),(1312,'The Council of Vienne ends the Templars'),(1314,'Jacques de Molay is burned')}
+passing={'Battle of Chester','Pepin becomes king of the Franks','Tower of the ribat of Sousse','Asgeir burns Rouen','Prague becomes a bishopric','Cahokia, city of mounds','Peter the Hermit leaves Cologne','Valdemar wins on Grathe Heath','Battle of Sandwich',
+         'The Medici are driven out of Florence','Salvador becomes capital of Brazil','Formula of Concord','Henry IV becomes a Catholic','Battle of Elchingen','San Martín’s first battle in America','Allies take Monastir','Students take the Stone of Scone','First flight of the Space Shuttle'}
+for i,r in enumerate(events):
+    if 'ú' not in r[2] and r[3]!='x' and not set('9z')&set(r[2]) and r[9] not in passing and ((r[0],r[9]) in beside
+            or r[0]>=250 and cloister.search(r[9]+' '+r[11]) and (r[5]<70 or named.search(r[9]+' '+r[11]))):
+        beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'ú',*r[3:])
 assert not beside,beside
 # The Minoan world: the Aegean of the Bronze Age, and events elsewhere that name its peoples. Its file adds the rediscovery.
 minoan=re.compile(r"\bMinoan|\bMycenaean|\bAhhiyawa|\bAegean|\bCret(?:e|an)|\bKeftiu")
