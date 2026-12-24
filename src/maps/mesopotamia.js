@@ -1,6 +1,6 @@
 export default {
   id:'mesopotamia',year:-3300,group:'ancient',label:['Mesopotamia','Mesopotamien'],
-  author:'OpenStreetMap · CIGS · Pleiades · AWMC',credit:'© OpenStreetMap · CIGS · Pleiades · AWMC',source:'https://github.com/h3pdesign/MapHistory#mesopotamia',
+  author:'OpenStreetMap · CIGS · Pleiades · AWMC',credit:'© OpenStreetMap · CIGS · Pleiades · AWMC',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#mesopotamia',
   area:{id:'S',name:['Mesopotamia','Mesopotamien'],view:[44,33.6,11]},
   rivers:[37.5,30,49.3,37.9],
   // Ground plans need a closer zoom than towns do.

@@ -1,6 +1,6 @@
 export default {
   id:'inca',year:1530,group:'medieval',label:['1530 · Inca Empire','1530 · Inkareich'],
-  author:'OpenStreetMap · UNESCO · Cliopatria',credit:'© OpenStreetMap · UNESCO · Cliopatria',source:'https://github.com/h3pdesign/MapHistory#inca-empire',
+  author:'OpenStreetMap · UNESCO · Cliopatria',credit:'© OpenStreetMap · UNESCO · Cliopatria',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#inca-empire',
   area:{id:'I',name:['Inca','Inka'],view:[-73,-16,4]},
   closeUps:[[-82,-36,-62,2.5,16000]],
   span:[1438,1533],box:[-81.3,-35.9,-62.5,1.1],

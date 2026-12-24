@@ -50,7 +50,7 @@ const charts={
 for(const map of maps)charts[map.id]={...map,vector:true}
 // Everything of the visible years together, for regions without a map of their own.
 const period='period'
-charts[period]={vector:true,label:['All maps of the visible years','Alle Karten der sichtbaren Jahre'],author:'MapHistory',credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory#event-database-and-maps',load:()=>import('./periodMap.js').then(m=>m.periodMap)}
+charts[period]={vector:true,label:['All maps of the visible years','Alle Karten der sichtbaren Jahre'],author:'MapHistory',credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/event-database.md#event-database-and-maps',load:()=>import('./periodMap.js').then(m=>m.periodMap)}
 const landMarker=new Path2D('M-5 -5H5V5H-5Z')
 const markers=Object.fromEntries(Object.entries(cook).map(([id,v])=>[id,new Path2D(v.symbol)]))
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
