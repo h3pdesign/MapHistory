@@ -55,6 +55,8 @@ def regions(x,y,year,key):
             or -264<=year<=-146 and key in 'Carthage GreatPlains Tunis Epidamnus Cynoscephalae Magnesia Apamea CallinicusLarissa Epirus Thermopylae'.split(),
         M=-6<=x<=36.6 and 18<=y<=45.6 and not (x>27.5 and y>41.2 or x<2.5 and y>43.2),
         U=-25<=x<=(70 if y>50 else 45) and y<=82 and not africa and not asia,
+        P=-560<=year<=-30 and (26<=x<=80 and 22<=y<=43 or -500<=year<=-478 and x>=22 and 37<=y<=41.5
+            or -360<=year<=-336 and key in 'Pella Aigai Chaeronea'.split() or -335<=year<=-30 and 20<=x<26 and 21<=y<=42),
         D=500<=year<=1500 and -25<=x<=60 and 34.5<=y<=72 and not africa and not asia)
     return ''.join(k for k,inside in tests.items() if inside)
 
@@ -80,6 +82,7 @@ for line in (root/'data/history.txt').read_text().splitlines():
     if key in 'Academy Actium Adrianople Aegates Aigai Alesia Andros Antikythera Arpinum Athens Attica Brindisi Cannae Capua Chaeronea Circus Colosseum Constantinople Corinth Delos Dimini Forum Kalkriese Knossos Kos Leuctra Marathon Messina Milan Milvian Mycenae Nola Olympia Pantheon Pella Pharsalus Philippi Piraeus Plataea Pompeii Pompey Pydna Ravenna Rome Rubicon Salamis Sesklo Sophia Sparta Stagira Syracuse Thera Thermopylae Thessaloniki Trasimene Trebia Vesuvius Wall Malta Gozo'.split():
         groups+='U'
     if 500<=year<=1500 and 'U' in groups:groups+='D'
+    if 'P' in regions(*places[key][:2],year,key):groups+='P'
     ident,url,credit=source(ref,year)
     events.append((year,int(when.startswith('~')),groups,kind.lower(),1+kind.isupper(),*places[key],en,de,note,detail,url,credit,None,ident))
 for line in lines('chronology*.txt'):

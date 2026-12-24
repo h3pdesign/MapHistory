@@ -1,0 +1,90 @@
+# Persia, Alexander and his successors, 550 to 36 BCE. scripts/campaigns.py describes the format.
+# Routes join places named by ancient authors. The course between them is approximate.
+side P | #7a2f6b | Persians | Perser
+side G | #1f5a99 | Greeks | Griechen
+side M | #b5261e | Alexander | Alexander
+side D | #8a5a12 | Antigonus, Perdiccas and others | Antigonos, Perdikkas und andere
+side S | #17685f | Seleucids | Seleukiden
+side T | #a87a00 | Ptolemies | Ptolemäer
+side A | #54417f | Parthians | Parther
+side B | #4f6d1f | Bactrian Greeks | Baktrische Griechen
+side R | #7d1f1f | Romans | Römer
+
+= cyrus | -550--530 | 50,35,4.6 | Cyrus the Great | Kyros der Große
+P a -550 | Cyrus takes Ecbatana | Kyros nimmt Ekbatana | 550 BCE | 550 v. Chr. | Pasargadae 53.179,30.194; Gabae 51.67,32.65; Ecbatana 48.516,34.798
+P a -547 | Campaign against Croesus | Feldzug gegen Kroisos | about 547 BCE | um 547 v. Chr. | Ecbatana 48.516,34.798; Arbela 44.009,36.191; Nisibis 41.215,37.07; Melitene 38.36,38.38; Pteria 34.6,40; Gordion 31.995,39.655; Sardis 28.04,38.488
+P a -545--540 | Conquest of the east | Eroberung des Ostens | between 545 and 540 BCE | zwischen 545 und 540 v. Chr. | Ecbatana 48.516,34.798; Rhagae 51.44,35.59; Hecatompylos 54.04,35.96; Merv 62.19,37.66; Maracanda 66.98,39.67; Cyropolis 69,39.92
+P a -539 | March on Babylon | Zug nach Babylon | autumn 539 BCE | Herbst 539 v. Chr. | Ecbatana 48.516,34.798; Bisitun 47.435,34.39; Opis 44.5,33.2; Sippar 44.25,33.06; Babylon 44.42,32.54
+P a -530 | Last campaign, against the Massagetae | Letzter Feldzug gegen die Massageten | 530 BCE | 530 v. Chr. | Pasargadae 53.179,30.194; Ecbatana 48.516,34.798; Rhagae 51.44,35.59; Merv 62.19,37.66; - 63.2,40.5
+
+= cambyses | -526--510 | 46,35,3 | Cambyses and Darius | Kambyses und Dareios
+P a -526--525 | Cambyses conquers Egypt | Kambyses erobert Ägypten | 525 BCE | 525 v. Chr. | Damascus 36.305,33.511; Tyre 35.195,33.27; Gaza 34.45,31.5; Pelusium 32.545,31.04; Memphis 31.25,29.85
+P a -524--523 | March towards Kush | Zug gegen Kusch | about 524 BCE | um 524 v. Chr. | Memphis 31.25,29.85; Thebes 32.64,25.7; Elephantine 32.886,24.085; - 32.2,22.4
+P a -519--518 | Darius reaches the Indus lands | Dareios gewinnt das Industal | about 518 BCE | um 518 v. Chr. | Ecbatana 48.516,34.798; Rhagae 51.44,35.59; Hecatompylos 54.04,35.96; Merv 62.19,37.66; Bactra 66.897,36.759; Begram 69.31,34.98; Pushkalavati 71.735,34.168; Taxila 72.82,33.745
+G s -517--513 | Scylax explores the Indus | Skylax erkundet den Indus | before 512 BCE | vor 512 v. Chr. | Pushkalavati 71.735,34.168; - 71.1,31.5; - 68.8,28; Pattala 68.4,25.4; - 66,24.6; - 60,24.9; - 57.4,25.5; - 59.9,22.4; - 55,17; - 45,12; - 42.8,13; - 38,20.5; - 34.5,27; Suez 32.55,29.95
+P a -513 | Scythian campaign | Skythenfeldzug | about 513 BCE | um 513 v. Chr. | Sardis 28.04,38.488; Chalcedon 29.03,40.985; Byzantium 28.984,41.012; Odessus 27.92,43.2; Danube 28.6,45.2; - 31,47
+
+= greece | -499--479 | 25.5,38.8,14 | Wars with the Greeks | Perserkriege
+G a -498 | Ionians burn Sardis | Ionier verbrennen Sardes | 498 BCE | 498 v. Chr. | Miletus 27.278,37.53; Ephesus 27.341,37.941; Sardis 28.04,38.488
+P a -492 | Mardonius | Mardonios | 492 BCE | 492 v. Chr. | Hellespont 26.4,40.2; - 26.2,41; Eion 23.88,40.78; - 23,40.65
+P s -490 | Datis crosses the Aegean | Datis überquert die Ägäis | 490 BCE | 490 v. Chr. | - 34.9,36.6; - 31.5,36.2; Rhodes 28.225,36.445; Samos 26.94,37.69; Naxos 25.38,37.11; Delos 25.268,37.396; Carystus 24.42,38; Eretria 23.79,38.398; Marathon 23.97,38.12
+P a -480 | Xerxes invades Greece | Xerxes zieht nach Griechenland | spring to September 480 BCE | Frühjahr bis September 480 v. Chr. | Sardis 28.04,38.488; Abydus 26.4,40.2; Doriscus 26.2,40.9; Eion 23.88,40.78; Therma 22.95,40.64; Larissa 22.42,39.64; Thermopylae 22.536,38.796; Thebes 23.32,38.32; Athens 23.727,37.973
+P s -480 | Persian fleet | Persische Flotte | summer 480 BCE | Sommer 480 v. Chr. | Abydus 26.4,40.2; - 26,40.6; - 24.5,40.6; Acanthus 23.88,40.4; - 23.8,39.8; Artemisium 23.24,39.02; - 22.9,38.8; - 23.5,38.5; - 24.1,38.05; - 24.05,37.6; Phalerum 23.68,37.92; Salamis 23.55,37.95
+P r -480 | Xerxes returns to Asia | Xerxes kehrt nach Asien zurück | late 480 BCE | Ende 480 v. Chr. | Athens 23.727,37.973; Thebes 23.32,38.32; Larissa 22.42,39.64; Therma 22.95,40.64; Doriscus 26.2,40.9; Abydus 26.4,40.2; Sardis 28.04,38.488
+G s -479 | Greek fleet to Mycale | Griechische Flotte nach Mykale | 479 BCE | 479 v. Chr. | Aegina 23.43,37.75; - 24.3,37.4; Delos 25.268,37.396; Samos 26.94,37.69; Mycale 27.12,37.66
+
+= tenthousand | -401--399 | 38,37,6 | March of the Ten Thousand | Zug der Zehntausend
+G a -401 | Cyrus the Younger marches inland | Kyros der Jüngere zieht ins Landesinnere | spring to September 401 BCE | Frühjahr bis September 401 v. Chr. | Sardis 28.04,38.488; Celaenae 30.165,38.07; Iconium 32.49,37.87; Tarsus 34.892,36.916; Issus 36.19,36.84; Thapsacus 38,36.8; - 40.6,34.9; Cunaxa 44,33.3
+G r -401--400 | Retreat to the Black Sea | Rückzug zum Schwarzen Meer | September 401 – spring 400 BCE | September 401 – Frühjahr 400 v. Chr. | Cunaxa 44,33.3; Opis 44.5,33.2; Greater Zab 43.35,36; - 42.5,37.4; - 41.8,38.7; - 41,39.9; Trapezus 39.72,41.005
+G s -400--399 | Along the coast | Entlang der Küste | 400–399 BCE | 400–399 v. Chr. | Trapezus 39.72,41.005; Cerasus 38.387,40.917; Sinope 35.15,42.03; Heraclea 31.41,41.28; Chalcedon 29.03,40.985; Byzantium 28.984,41.012
+
+= west | -334--331 | 34,35,6.5 | Alexander: to Egypt and Babylon | Alexander: bis Ägypten und Babylon
+M a -334--333 | Asia Minor | Kleinasien | spring 334 – summer 333 BCE | Frühjahr 334 – Sommer 333 v. Chr. | Pella 22.52,40.76; Amphipolis 23.84,40.82; Sestus 26.39,40.21; Troy 26.24,39.957; Granicus 27.3,40.33; Sardis 28.04,38.488; Ephesus 27.341,37.941; Miletus 27.278,37.53; Halicarnassus 27.424,37.038; Xanthus 29.318,36.357; Perge 30.854,36.961; Side 31.39,36.767; Celaenae 30.165,38.07; Gordion 31.995,39.655
+M a -333 | To Issus | Nach Issos | summer – November 333 BCE | Sommer – November 333 v. Chr. | Gordion 31.995,39.655; Ancyra 32.86,39.93; - 34.5,38.2; Tarsus 34.892,36.916; - 36.15,36.6; Issus 36.19,36.84
+P a -333 | Darius III marches to Issus | Dareios III. zieht nach Issos | autumn 333 BCE | Herbst 333 v. Chr. | Babylon 44.42,32.54; - 41,34.6; Thapsacus 38,36.8; - 36.7,36.9; Issus 36.19,36.84
+M a -333--331 | Phoenicia, Egypt and Siwa | Phönikien, Ägypten und Siwa | winter 333 – spring 331 BCE | Winter 333 – Frühjahr 331 v. Chr. | Issus 36.19,36.84; Byblus 35.646,34.12; Sidon 35.371,33.563; Tyre 35.195,33.27; Gaza 34.45,31.5; Pelusium 32.545,31.04; Memphis 31.25,29.85; Alexandria 29.91,31.2; Paraetonium 27.24,31.35; Siwa 25.54,29.2; Memphis 31.25,29.85
+M a -331 | To Gaugamela and Babylon | Nach Gaugamela und Babylon | spring – October 331 BCE | Frühjahr – Oktober 331 v. Chr. | Memphis 31.25,29.85; Pelusium 32.545,31.04; Gaza 34.45,31.5; Tyre 35.195,33.27; - 36.8,35; Thapsacus 38,36.8; Carrhae 39.03,36.86; Nisibis 41.215,37.07; - 42.6,36.9; Gaugamela 43.45,36.56; Arbela 44.009,36.191; Opis 44.5,33.2; Babylon 44.42,32.54
+
+= iran | -331--327 | 59,35,5 | Alexander: Iran and Central Asia | Alexander: Iran und Zentralasien
+M a -331--330 | To Persepolis | Nach Persepolis | November 331 – January 330 BCE | November 331 – Januar 330 v. Chr. | Babylon 44.42,32.54; Susa 48.248,32.19; Persian Gate 51.6,30.75; Persepolis 52.891,29.935
+P r -331--330 | Darius III flees east | Dareios III. flieht nach Osten | October 331 – July 330 BCE | Oktober 331 – Juli 330 v. Chr. | Arbela 44.009,36.191; Ecbatana 48.516,34.798; Rhagae 51.44,35.59; Caspian Gates 52.2,35.3; Choara 54,35.4
+M a -330 | Pursuit of Darius | Verfolgung des Dareios | spring – July 330 BCE | Frühjahr – Juli 330 v. Chr. | Persepolis 52.891,29.935; Pasargadae 53.179,30.194; Gabae 51.67,32.65; Ecbatana 48.516,34.798; Rhagae 51.44,35.59; Caspian Gates 52.2,35.3; Hecatompylos 54.04,35.96
+M a -330--329 | Through eastern Iran | Durch den Osten Irans | July 330 – spring 329 BCE | Juli 330 – Frühjahr 329 v. Chr. | Hecatompylos 54.04,35.96; Zadracarta 54.43,36.84; Susia 59.5,36.45; Alexandria in Aria 62.19,34.35; Phrada 62.11,32.37; Alexandria in Arachosia 65.66,31.6; - 68.2,33.6; Begram 69.31,34.98
+M a -329--328 | Bactria and Sogdia | Baktrien und Sogdien | 329–328 BCE | 329–328 v. Chr. | Begram 69.31,34.98; Khawak Pass 69.8,35.65; Drapsaca 68.87,36.73; Bactra 66.897,36.759; Oxus 66.9,37.3; Nautaca 66.7,38.9; Maracanda 66.98,39.67; Cyropolis 69,39.92; Alexandria Eschate 69.62,40.28
+
+= india | -327--323 | 62,29.5,5 | Alexander: India and return | Alexander: Indien und Rückkehr
+M a -327--326 | Across the Hindu Kush to Taxila | Über den Hindukusch nach Taxila | 327 – spring 326 BCE | 327 – Frühjahr 326 v. Chr. | Bactra 66.897,36.759; Begram 69.31,34.98; - 70.5,34.6; Massaga 72,34.7; Aornus 72.67,34.75; Ohind 72.48,34.02; Taxila 72.82,33.745
+M a -326 | Hydaspes and Hyphasis | Hydaspes und Hyphasis | May – July 326 BCE | Mai – Juli 326 v. Chr. | Taxila 72.82,33.745; Hydaspes 73.6,32.8; - 74.2,32.6; Sangala 74.4,31.6; Hyphasis 75.6,31.6
+M s -326--325 | Down the Indus | Den Indus hinab | November 326 – July 325 BCE | November 326 – Juli 325 v. Chr. | Bucephala 73.6,32.8; - 72.2,31.3; Multan 71.47,30.2; - 70.6,28.9; - 68.8,27.7; Pattala 68.4,25.4
+M a -325--324 | Through the Gedrosian desert | Durch die Gedrosische Wüste | August 325 – early 324 BCE | August 325 – Anfang 324 v. Chr. | Pattala 68.4,25.4; Rhambacia 66.3,26.2; - 64,25.9; Pura 60.7,27.2; - 57.7,28.2; Persepolis 52.891,29.935; Susa 48.248,32.19
+M a -325--324 | Craterus | Krateros | summer – December 325 BCE | Sommer – Dezember 325 v. Chr. | - 68.8,27.7; - 67.5,29.6; Alexandria in Arachosia 65.66,31.6; Drangiana 61.6,31.2; - 57.7,28.2
+M s -325--324 | Nearchus | Nearchos | September 325 – early 324 BCE | September 325 – Anfang 324 v. Chr. | Pattala 68.4,25.4; - 66.8,24.8; - 64,25; - 60.5,25.1; - 57.3,25.6; Harmozia 56.95,27.1; - 54,26.4; - 51,28.3; - 49.6,29.9; Susa 48.248,32.19
+M a -324--323 | Last journey to Babylon | Letzte Reise nach Babylon | 324–323 BCE | 324–323 v. Chr. | Susa 48.248,32.19; Opis 44.5,33.2; Bisitun 47.435,34.39; Ecbatana 48.516,34.798; Babylon 44.42,32.54
+
+= successors | -321--301 | 42,35,4.6 | Wars of the Successors | Diadochenkriege
+D a -321--320 | Perdiccas attacks Egypt | Perdikkas greift Ägypten an | about 320 BCE | um 320 v. Chr. | Tarsus 34.892,36.916; Damascus 36.305,33.511; Gaza 34.45,31.5; Pelusium 32.545,31.04; Memphis 31.25,29.85
+D a -318--316 | Antigonus against Eumenes | Antigonos gegen Eumenes | 317–316 BCE | 317–316 v. Chr. | Celaenae 30.165,38.07; Tarsus 34.892,36.916; Nisibis 41.215,37.07; Babylon 44.42,32.54; Susa 48.248,32.19; Ecbatana 48.516,34.798; Paraetacene 52,32.6; Gabiene 52.3,32.2
+T a -312 | Ptolemy to Gaza | Ptolemaios nach Gaza | 312 BCE | 312 v. Chr. | Alexandria 29.91,31.2; Pelusium 32.545,31.04; Gaza 34.45,31.5
+S a -312--311 | Seleucus returns to Babylon | Seleukos kehrt nach Babylon zurück | 312–311 BCE | 312–311 v. Chr. | Gaza 34.45,31.5; Tyre 35.195,33.27; Carrhae 39.03,36.86; - 41,34.6; Babylon 44.42,32.54
+D s -306 | Demetrius to Cyprus | Demetrios nach Zypern | 306 BCE | 306 v. Chr. | Athens 23.727,37.973; - 24.6,37.2; Halicarnassus 27.424,37.038; - 29.5,35.9; - 32,36; Salamis 33.9,35.18
+S a -305--303 | Seleucus to the Indus | Seleukos zum Indus | about 305–303 BCE | um 305–303 v. Chr. | Babylon 44.42,32.54; Ecbatana 48.516,34.798; Rhagae 51.44,35.59; Hecatompylos 54.04,35.96; Merv 62.19,37.66; Bactra 66.897,36.759; Begram 69.31,34.98; Taxila 72.82,33.745
+S a -302--301 | Seleucus to Ipsus | Seleukos nach Ipsos | 302–301 BCE | 302–301 v. Chr. | Alexandria in Arachosia 65.66,31.6; Drangiana 61.6,31.2; - 57.7,29.6; Persepolis 52.891,29.935; Susa 48.248,32.19; Babylon 44.42,32.54; Nisibis 41.215,37.07; - 36.5,38.7; Ipsus 31,38.8
+G a -302--301 | Lysimachus to Ipsus | Lysimachos nach Ipsos | 302–301 BCE | 302–301 v. Chr. | Lampsacus 26.69,40.345; - 28.2,39.9; Heraclea 31.41,41.28; Ipsus 31,38.8
+
+= antiochus | -212--188 | 46,35,4 | Antiochus the Great | Antiochos der Große
+S a -212--205 | Campaign to Bactria and India | Zug nach Baktrien und Indien | 212–205 BCE | 212–205 v. Chr. | Antioch 36.16,36.2; Armenia 39.6,38.6; Ecbatana 48.516,34.798; Hecatompylos 54.04,35.96; Hyrcania 54.4,36.85; - 60,36.5; Bactra 66.897,36.759; Begram 69.31,34.98; - 70.5,34.4; Alexandria in Arachosia 65.66,31.6; Drangiana 61.6,31.2; Carmania 57.7,29.3; Persepolis 52.891,29.935; Seleucia on the Tigris 44.522,33.094
+S a -202--198 | Conquest of Coele Syria | Eroberung Koilesyriens | 202–198 BCE | 202–198 v. Chr. | Antioch 36.16,36.2; Damascus 36.305,33.511; Panium 35.69,33.25; Sidon 35.371,33.563; Jerusalem 35.235,31.778; Gaza 34.45,31.5
+S s -197--196 | Along the coast to Thrace | Die Küste entlang nach Thrakien | 197–196 BCE | 197–196 v. Chr. | Seleucia Pieria 35.93,36.12; - 33.8,36; Coracesium 32,36.54; - 30.3,36.1; - 28,36.2; Ephesus 27.341,37.941; - 26.1,38.6; - 26,39.7; Lysimachia 26.87,40.56
+S s -192--191 | Into Greece | Nach Griechenland | 192–191 BCE | 192–191 v. Chr. | Lysimachia 26.87,40.56; - 25.6,39.9; Demetrias 22.93,39.34; Chalcis 23.6,38.46; Thermopylae 22.536,38.796
+R a -190 | Romans to Magnesia | Römer nach Magnesia | 190 BCE | 190 v. Chr. | - 22.4,39.6; Thessalonica 22.95,40.64; Amphipolis 23.84,40.82; Lysimachia 26.87,40.56; Troy 26.24,39.957; Pergamon 27.184,39.132; Magnesia 27.43,38.61
+
+= east | -187--126 | 58,34,4.6 | Bactria and the rise of Parthia | Baktrien und der Aufstieg Parthiens
+B a -185--170 | Bactrian Greeks cross the Hindu Kush | Baktrische Griechen ziehen über den Hindukusch | about 185–170 BCE | um 185–170 v. Chr. | Bactra 66.897,36.759; Begram 69.31,34.98; Pushkalavati 71.735,34.168; Taxila 72.82,33.745; Sagala 74.53,32.49
+A a -148--141 | Mithridates I takes Media and Babylonia | Mithridates I. nimmt Medien und Babylonien | about 148–141 BCE | um 148–141 v. Chr. | Nisa 58.198,37.965; Hecatompylos 54.04,35.96; Rhagae 51.44,35.59; Ecbatana 48.516,34.798; Bisitun 47.435,34.39; Seleucia on the Tigris 44.522,33.094
+S a -131--129 | Antiochus VII against the Parthians | Antiochos VII. gegen die Parther | 131–129 BCE | 131–129 v. Chr. | Antioch 36.16,36.2; Carrhae 39.03,36.86; Nisibis 41.215,37.07; Seleucia on the Tigris 44.522,33.094; Ecbatana 48.516,34.798
+
+= rome | -54--36 | 42,36,7 | Parthia and Rome | Parther und Römer
+R a -54--53 | Crassus to Carrhae | Crassus nach Karrhai | spring 53 BCE | Frühjahr 53 v. Chr. | Antioch 36.16,36.2; Zeugma 37.87,37.06; Carrhae 39.03,36.86
+A a -40--39 | Pacorus and Labienus | Pakoros und Labienus | 40–39 BCE | 40–39 v. Chr. | Ctesiphon 44.581,33.094; - 41,34.6; Zeugma 37.87,37.06; Apamea 36.4,35.42; Tyre 35.195,33.27; Jerusalem 35.235,31.778
+R a -36 | Mark Antony to Phraaspa | Marcus Antonius nach Phraaspa | 36 BCE | 36 v. Chr. | Zeugma 37.87,37.06; - 38.4,38.4; - 41.3,39.9; Artaxata 44.575,39.885; Phraaspa 47,36.9
+R r -36 | Antony’s retreat | Rückzug des Antonius | October – winter 36 BCE | Oktober – Winter 36 v. Chr. | Phraaspa 47,36.9; - 46.3,38.1; Araxes 45.4,39; Artaxata 44.575,39.885
