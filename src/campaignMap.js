@@ -50,7 +50,7 @@ export function lanes(routes){
 
 // Set most to leave the map clear while more campaigns than that are visible and none is chosen.
 export function campaignMap(draw,file,most=Infinity){
-  let data,loading,focus=null,buttons=[]
+  let data,loading,focus=null,mark=()=>{}
   const at=[0,0,0]
   function load(){
     return loading??=read('campaigns/'+file).then(({sides,campaigns,title})=>{
@@ -67,20 +67,24 @@ export function campaignMap(draw,file,most=Infinity){
     }).catch(error=>{loading=null;throw error})
   }
   // A chosen campaign stays alone on the map until the visible years change.
-  function visible(years){
+  function settle(years){
     if(focus&&years&&focus.span&&(years[0]!==focus.span[0]||years[1]!==focus.span[1]))pick(null)
+  }
+  // Campaigns shared from another file already show with that file when several maps are together.
+  function visible(years,together){
+    settle(years)
     if(focus)return [focus.campaign]
-    const all=data.campaigns.filter(c=>!years||overlaps(c.years,years))
+    const all=data.campaigns.filter(c=>!(together&&c.shared)&&(!years||overlaps(c.years,years)))
     return all.length>most?[]:all
   }
   function pick(next){
     focus=next
-    for(const b of buttons)b.setAttribute('aria-pressed',String(b.campaign===(focus?.campaign||null)))
+    mark()
   }
   const routes=(campaigns,years)=>campaigns.flatMap(c=>c.routes).filter(r=>focus||!years||overlaps(r.years,years))
   function base(ctx,view){
     if(!data)return
-    const {size,seen,place}=begin(ctx,view),campaigns=visible(view.years),solid=strength(view.alpha)
+    const {size,seen,place}=begin(ctx,view),campaigns=visible(view.years,view.together),solid=strength(view.alpha)
     const calm=campaigns.length>3,width=Math.max(1.6,Math.min(4.6,1.1+Math.log2(size/5)*.75))*(calm?.72:1)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
@@ -128,7 +132,7 @@ export function campaignMap(draw,file,most=Infinity){
   // Names and dates of the routes. Adds the space they use to boxes.
   function places(ctx,view,boxes=[]){
     if(!data)return
-    const campaigns=visible(view.years),{size}=begin(ctx,view),{w,h}=view,german=Number(language==='de')
+    const campaigns=visible(view.years,view.together),{size}=begin(ctx,view),{w,h}=view,german=Number(language==='de')
     if(!focus&&campaigns.length>3&&size<45)return
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
@@ -159,29 +163,46 @@ export function campaignMap(draw,file,most=Infinity){
     }
     ctx.restore()
   }
-  // One button for each campaign and a key to the colours.
-  function controls(host,api){
+  // One button for each campaign and a key to the colours. only lists the ids to offer. guests are pairs of
+  // another campaignMap and its ids, for a map that shows both, see romanMap.js. It must call settle() of all.
+  function controls(host,api,{only,guests=[]}={}){
     const german=Number(language==='de'),make=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text})
     const list=make('div'),key=make('div'),heading=make('div',data.title?.[german]||(german?'Feldzüge':'Campaigns'))
     heading.className='atlasHeading';list.className='campaigns';key.className='campaignKey'
-    buttons=[null,...data.campaigns].map(campaign=>{
+    const team=[self,...guests.map(([map])=>map)]
+    const offers=[[self,only],...guests].flatMap(([map,ids])=>map.campaigns(ids).map(campaign=>[campaign,map]))
+    if(guests.length)offers.sort((a,b)=>a[0].years[0]-b[0].years[0])
+    const buttons=[[null],...offers].map(([campaign,owner])=>{
       const b=make('button',campaign?campaign.name[german]:german?'Alle':'All')
       b.campaign=campaign
       b.onclick=()=>{
-        pick(null)
+        for(const map of team)map.pick(null)
         const span=campaign?api.setYears(...campaign.years):api.setYears()
-        if(campaign){pick({campaign,span});api.camera(...campaign.view)}
+        if(campaign){owner.pick({campaign,span});api.camera(...campaign.view)}
         else api.home()
         draw()
       }
       return b
     })
-    pick(focus)
+    mark=()=>{
+      const chosen=team.map(map=>map.chosen()).find(Boolean)||null
+      for(const b of buttons)b.setAttribute('aria-pressed',String(b.campaign===chosen))
+    }
+    for(const [map] of guests)map.follow(mark)
+    mark()
     list.append(...buttons)
-    key.append(...Object.values(data.sides).map(([colour,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',colour);return s}))
-    const kinds=new Set(data.campaigns.flatMap(c=>c.routes.map(r=>r.kind)))
+    const sides=offers.flatMap(([c,map])=>map.sides(c)).filter(([,name],i,all)=>all.findIndex(s=>s[1]===name)===i)
+    key.append(...sides.map(([colour,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',colour);return s}))
+    const kinds=new Set(offers.flatMap(([c])=>c.routes.map(r=>r.kind)))
     key.append(make('small',[['a','━▶ Advance','━▶ Vormarsch'],['r','╍▶ Retreat','╍▶ Rückzug'],['j','━▶ Journey or trade','━▶ Reise oder Handel'],['s','┈▶ By sea','┈▶ Zur See'],['l','━ ━▶ By air','━ ━▶ Aus der Luft'],['f','━━ Front','━━ Front']].filter(k=>kinds.has(k[0])).map(k=>k[1+german]).join('   ')))
     host.append(heading,list,key)
   }
-  return {load,base,places,controls}
+  const self={
+    load,base,places,controls,settle,pick,
+    chosen:()=>focus?.campaign,
+    follow:run=>{mark=run},
+    sides:campaign=>campaign.routes.map(r=>data.sides[r.side]),
+    campaigns:ids=>data.campaigns.filter(c=>!ids||ids.includes(c.id))
+  }
+  return self
 }

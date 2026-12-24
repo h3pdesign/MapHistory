@@ -482,7 +482,7 @@ MoscowRedSquare 37.623 55.7525 Moscow · Red Square~Moskau · Roter Platz
 Wassy 4.95 48.4 Wassy
 Szigetvar 17.8 46.05 Szigetvár
 Duisburg 6.76 51.435 Duisburg
-Herrevad 12.9 55.98 Herrevad
+Herrevad 13.232 56.088 Herrevad
 Hven 12.697 55.908 Hven
 Utrecht 5.1214 52.0907 Utrecht
 Bordeaux -0.58 44.84 Bordeaux

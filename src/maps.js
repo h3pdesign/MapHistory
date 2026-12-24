@@ -9,14 +9,17 @@ import {relatedTo} from './related.js'
 //   area      region of the history globe that opens with the map: id as in scripts/history.py,
 //             name, and view as longitude, latitude and zoom. Optional years are the first and last
 //             year shown at the start, when some events of the region are much later
-//   rivers    box west, south, east, north in which the map draws its own rivers
+//   rivers    box west, south, east, north in which the map draws its own rivers, and optionally the
+//             size in pixels per degree from which it does so
 //   closeUps  boxes west, south, east, north with their closest zoom. Keep in step with
 //             AtlasModel.closest on Apple TV.
 //   span      first and last year that the map describes, for the view of all maps of a period in
 //             periodMap.js. Without it the map counts for a century from its year
 //   box       west, south, east, north of what it draws. Maps outside the view do not load there
 //   over      true for a map that lies over those of the same time, such as a polar map, and never replaces one
+//   land      box of its borders, if its routes reach much further
 //   routes    its file in public/campaigns, if any. Its routes stay when a later map replaces the borders
+//   joined    true for a map that shows several others. The view of all maps leaves it out
 //   related   ids of maps or regions that belong to it, such as the next war. One of the two files is enough:
 //             the history panel links both ways. Ids of files still to come are left out until they exist
 //   load      gives a function (draw)=>({load,base,places}), see siteMap.js and romanMap.js.
@@ -32,9 +35,8 @@ export const maps=entries.filter(m=>m.load)
 export const groups={ancient:['Antiquity','Antike'],medieval:['Middle Ages','Mittelalter'],modern:['Modern era','Neuzeit']}
 // Regions in groups: wide ones first, then by period.
 const era=({group,year})=>group||(year<500?'ancient':year<1500?'medieval':'modern')
-const greek={id:'greece',year:-800,span:[-800,-146],area:{id:'G',name:['Greek world','Griechische Welt'],view:[26,37,5]}}
-export const related=id=>relatedTo([greek,...entries],id)
-const dated=[greek,...entries.filter(m=>m.area)].sort((a,b)=>a.year-b.year)
+export const related=id=>relatedTo(entries,id)
+const dated=entries.filter(m=>m.area)
 export const areaGroups=[
   {name:['Overview','Überblick'],areas:[
     {id:'A',name:['All regions','Alle Regionen'],view:[20,36,2],years:[100,200]},

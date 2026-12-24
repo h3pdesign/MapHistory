@@ -148,8 +148,8 @@ places = '''
 2 68.7070 27.3460 Kot Diji|A|t
 2 68.0200 26.1790 Amri|A|t
 2 67.6160 29.3870 Mehrgarh|A|t
-2 76.5700 30.9700 Rupnagar|A|t
-2 77.4600 29.0600 Alamgirpur|A|t
+2 76.5330 30.9670 Rupnagar|A|t
+2 77.4840 29.0040 Alamgirpur|A|t
 2 63.4170 25.3000 Sotka Koh|A|p
 0 85.1376 25.6100 Pataliputra|bCDEFg|t
 1 85.4200 25.0280 Rajagriha|Bcdefg|t
@@ -201,7 +201,7 @@ places = '''
 3 85.0630 25.0050 Barabar|c|h
 3 84.4080 26.9980 Lauriya Nandangarh|c|e
 3 84.4990 27.2700 Rampurva|c|e
-3 77.1100 30.1300 Topra|c|e
+3 77.1620 30.1250 Topra|c|e
 0 71.5700 34.0100 Purushapura|DEF|t
 2 69.2700 34.9600 Kapisa|DEF|t
 1 76.2000 10.1520 Muziris|cd|p

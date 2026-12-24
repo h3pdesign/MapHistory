@@ -20,9 +20,9 @@ Run `npm ci`, then open `MapHistory.xcodeproj` and run the MapHistory scheme on 
 
 [Open the historical globe](https://h3pdesign.github.io/MapHistory/#history). It starts in Egypt. Choose a civilisation or region, search in English or German, filter by topic or highlights, and select a marker. A numbered marker groups nearby events. Its ring shows how they divide into topics, and its label names the place of the most important one. Click a group for the list of its events. A large one also moves the map closer. The list stays one click away while you read an entry. Small dots are minor events. **Map colours** under **Base map** recolours the globe in green, parchment, blue or grey, or keeps its original colours, slightly darkened. The choice is shared with the battles and Research. The same list appears for repeated visits in Discovering the World. The timeline has one lane for each category. Drag on the strip below it to choose years, move the window or pull its edges. Arrow, plus and minus keys do the same. **All years** restores the full time range. Start playback to follow events chronologically. The expeditions of Discovering the World appear as events too: select one to see its route on the globe, or **Follow the journey** to play it. The card also links to the full journey in Discovering the World, and so do related events such as a battle fought on the way. The **Viking Age** has its own events and voyages, from the first raids to 1066 and the end of Norse Greenland. Routes added with **Expedition routes** stay visible across years. Both projections have a full-screen button above the zoom controls.
 
-The database holds 5,052 events and 175 expeditions, with overlapping Egyptian, Mesopotamian, Phoenician, African, Islamic, Persian, Greek, Roman, Mediterranean, European, Chinese, Maya, Aztec, Inca and Renaissance groups. The dates follow historical numbering without a year zero. Some points represent sites of evidence or representative locations. Entries identify known uncertainties and name their source: museums, universities, journals, UNESCO and reference works. Only 52 of the first entries still link to Wikipedia. About 1,000 Greek and Roman entries link to ancient texts and chronologies at Attalus, LacusCurtius and Livius. The link supports the event and its date. Traditional or debated dates are marked as approximate. For the approximate reigns of Egyptian kings, the linked chronology supports the dates rather than every detail of the summary. Many European and prehistoric records come from the History Vision chronology, with German texts, categories and approximate places added here.
+The database holds 5,872 events and 175 expeditions, with overlapping Egyptian, Mesopotamian, Phoenician, African, Islamic, Persian, Greek, Roman, Mediterranean, European, Chinese, Maya, Aztec, Inca, Renaissance, Danish, British, Russian, Arctic and Antarctic groups. The dates follow historical numbering without a year zero. Some points represent sites of evidence or representative locations. Entries identify known uncertainties and name their source: museums, universities, journals, UNESCO and reference works. Only 52 of the first entries still link to Wikipedia. About 1,000 Greek and Roman entries link to ancient texts and chronologies at Attalus, LacusCurtius and Livius. The link supports the event and its date. Traditional or debated dates are marked as approximate. For the approximate reigns of Egyptian kings, the linked chronology supports the dates rather than every detail of the summary. Many European and prehistoric records come from the History Vision chronology, with German texts, categories and approximate places added here.
 
-Under **Base map**, choose [ancient Egypt](#ancient-egypt), [Mesopotamia](#mesopotamia), the [African kingdoms](#african-kingdoms), the [Caliphates](#the-caliphates), the [Byzantine or Ottoman Empire](#byzantium-and-the-ottoman-empire), the [Roman Empire](#roman-empire), the [migration period](#migration-period), [medieval Europe](#medieval-europe), [Renaissance Europe](#renaissance-europe), [the Maya](#the-maya), the [Aztec Empire](#aztec-empire), the [Inca Empire](#inca-empire), [ancient China](#ancient-china), the [Great Northern War](#great-northern-war), the [Thirty Years’ War](#thirty-years-war), the [Seven Years’ War](#seven-years-war), [Napoleonic Europe](#napoleonic-europe), the [World Wars](#world-wars) or one of five public domain sheets of Europe to lay over the globe or flat map. Each sheet was aligned to modern coordinates with control points on coasts and cities, then clipped at its printed edge. Older coastlines can still differ from modern positions, especially in eastern Europe. Zooming in replaces a sheet with its 8K version where the graphics hardware supports it.
+Under **Base map**, choose [ancient Egypt](#ancient-egypt), [Mesopotamia](#mesopotamia), the [African kingdoms](#african-kingdoms), the [Caliphates](#the-caliphates), the [Byzantine or Ottoman Empire](#byzantium-and-the-ottoman-empire), the [Roman Empire](#roman-empire), the [migration period](#migration-period), [medieval Europe](#medieval-europe), [Danish history](#denmark), [British and Scottish history](#britain-and-scotland), [Renaissance Europe](#renaissance-europe), [the Maya](#the-maya), the [Aztec Empire](#aztec-empire), the [Inca Empire](#inca-empire), [ancient China](#ancient-china), [France under Louis XIV](#louis-xiv), the [Russian Empire](#russian-empire), the [Great Northern War](#great-northern-war), the [Thirty Years’ War](#thirty-years-war), the [Seven Years’ War](#seven-years-war), the [French Revolution](#french-revolution), [Napoleonic Europe](#napoleonic-europe), the [World Wars](#world-wars) the [Arctic or Antarctica](#arctic-and-antarctica) or one of five public domain sheets of Europe to lay over the globe or flat map. Each sheet was aligned to modern coordinates with control points on coasts and cities, then clipped at its printed edge. Older coastlines can still differ from modern positions, especially in eastern Europe. Zooming in replaces a sheet with its 8K version where the graphics hardware supports it.
 
 | Shows | Sheet |
 | --- | --- |
@@ -144,6 +144,39 @@ Borders are general and small lordships are missing. The named routes follow the
 
 `scripts/renaissance.py` rebuilds the files and describes its inputs.
 
+### Denmark
+
+**Danish history** appears by itself when you choose **Denmark**. It runs from the hunters of the Ice Age to the present. From 965 the map shows the realm in the last visible year: the kingdom with Scania, Halland and Blekinge until 1658, Schleswig and Holstein, the Kalmar Union with Norway and Sweden, Estonia, Iceland, Greenland and the West Indies. Dashed areas were lost in the visible years. Thirteen buttons lead through the periods, and twelve more show wars with 49 routes, from the crusade against Arkona in 1168 to Dybbøl and Als in 1864.
+
+Zoom in for more detail: 211 towns from the time of their first record, old roads and ferries, rivers and lakes, finds, castles and monasteries, the walls of the Danevirke, the Viking ring fortresses in their true size, and some 25,000 barrows, dolmens, runestones, ship settings, castle mounds and manors. The relief has cells of about 60 m, and 30 m at the main sites. The region adds 201 events, each with its source.
+
+- Borders: put together from the districts of today in [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0) and [Natural Earth](https://www.naturalearthdata.com/) (public domain), with the shore of GSHHG. The years are in the table `TERRITORY` in `scripts/denmark.py`.
+- Towns, roads and ferries: [Viabundus](https://doi.org/10.5281/zenodo.25012263) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Rivers and lakes: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), through [Overture Maps](https://docs.overturemaps.org/attribution/) 2026-12-16.0, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). `public/denmark` is available under the ODbL too.
+- Monuments: [Wikidata](https://www.wikidata.org/) (CC0), which took protected sites from the Danish register of ancient monuments.
+- Events: [Aarhus University](https://cas.au.dk/en/danish-history), the [National Museum of Denmark](https://en.natmus.dk/), the encyclopedia [Lex.dk](https://lex.dk/) and others, in `data/chronology-denmark.txt`. Finds, castles and monasteries were listed by hand in `data/denmark-places.txt` and most positions compared with Wikidata.
+
+Borders follow the municipalities of today and can be some kilometres off. The royal enclaves in western Schleswig, the shares of the dukes of Gottorp, the parishes exchanged in 1864 and the land lost to the Wadden Sea are not drawn, nor the years 1332 to 1340 without a king, when the kingdom was pawned. The Danevirke was drawn by hand and is accurate to a few hundred metres. Barrows of all periods appear together. Thousands more are not in Wikidata, and Scania and Schleswig have no monuments here. The course of army routes between their stops is approximate. The Danish phases of the Thirty Years’ War and the Great Northern War are on [their](#thirty-years-war) [maps](#great-northern-war).
+
+Danish events of the other themes appear here as well, such as the Viking voyages, the Kalmar Union, Lutter, Tordenskiold and Nelson at Copenhagen. Buttons under the region lead to the Viking Age, medieval and Renaissance Europe, the Thirty Years’ War, the Great Northern War, Napoleonic Europe and the World Wars, and back.
+
+To rebuild, run `python3 scripts/denmark.py FOLDER`, whose header lists the files it needs. [kingdomMap.js](src/kingdomMap.js) draws the map and can show another country from files of the same form.
+
+### Britain and Scotland
+
+**British and Scottish history** appears by itself when you choose **Britain and Scotland**. It covers Britain and Ireland from the last Ice Age to the present. Thirteen buttons lead through the periods, each with its own borders: Roman Britain, the early kingdoms with Picts, Dál Riata and Northumbria, the Danelaw, the Kingdom of the Isles, the Wars of Independence, the Union and the Irish border of today. Fifteen more show 56 routes, from Claudius and Agricola to Wallace and Bruce, Glyndŵr, the Armada, Montrose, Cromwell, Culloden and Ireland in 1798.
+
+Zoom in for more detail: 324 towns, castles, abbeys, brochs, Roman forts, Pictish sites and early works, the names of tribes, regions and Highland clans, 4,147 hillforts before the Romans, Roman roads, the roads of the late medieval Gough Map, the Highland military roads, the walls of Hadrian and Antoninus, Offa’s Dyke and the registered battlefields of England. The relief has cells of about 230 m, 120 m in the Highlands, Snowdonia and Wiltshire, and 60 m around Edinburgh, Stonehenge, Glencoe and Skara Brae. The region adds 201 events and shows 418 in all, including British events and expeditions of the other themes.
+
+- Shores: GSHHG (LGPL). Borders of today: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Older borders were drawn by hand and are listed in `scripts/britain.py`.
+- Roman roads: [Itiner-e](https://doi.org/10.5281/zenodo.23673516) (CC BY 4.0). Medieval roads: [Gough Map study](https://doi.org/10.5281/zenodo.24043678) (CC BY 4.0).
+- Hillforts: [dataset after the Atlas of Hillforts](https://doi.org/10.5281/zenodo.23649936) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The points in `public/britain/detail.json` stay under this licence.
+- Battlefields: © Historic England, contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+- Events: UNESCO, Historic Environment Scotland, National Records of Scotland, the Oxford Companion to British History at encyclopedia.com and others, in `data/chronology-britain.txt`. Places are in `data/britain-places.txt`. Positions were compared with Wikidata.
+
+Borders before about 1100 are only approximate, and those of the Highland lordships and Irish kingdoms later too. Each period shows one state of affairs, so changes within it, such as Berwick or the growing English rule in Ireland, are only in the events. Names of tribes and clans mark the middle of their lands. The sites of Mons Graupius, Degsastan, Winwæd and Mynydd Carn are uncertain. Register battlefields cover England only. Routes between their stops are approximate.
+
+To rebuild, run `python3 scripts/britain.py FOLDER`, whose header lists the files it needs. [britainMap.js](src/britainMap.js) draws the map.
+
 ### Byzantium and the Ottoman Empire
 
 **330–1453 · Byzantine Empire** and **1299–1699 · Ottoman Empire** each have a map that follows the timeline. Buttons choose one of 26 dates between 390 and 1699. The map then shows the borders of that time, the neighbours, the successor and crusader states after 1204 and the lands that paid tribute to the sultan. Towns carry their Greek and Turkish names. Arrows show 65 routes in 22 campaigns, from Belisarius in Africa in 533 to the relief of Vienna in 1683.
@@ -153,6 +186,17 @@ Borders are general and small lordships are missing. The named routes follow the
 Sources: borders from [Cliopatria](https://zenodo.org/records/24518977) (CC BY 4.0), coasts from [Natural Earth](https://www.naturalearthdata.com/) (public domain), walls, buildings and the shoreline around Istanbul from [Overture Maps](https://overturemaps.org/) with data © OpenStreetMap contributors ([ODbL](https://opendatacommons.org/licenses/odbl/)). `public/constantinople` is available under the ODbL too. The events name their own sources: World History Encyclopedia, UNESCO, the Vienna city archive's history wiki, Treccani, Larousse, and the reference works at Encyclopedia.com.
 
 Borders are approximate and stand for a longer time than the year on the button. The source gives the Ottomans eastern Anatolia too early, so their land before 1395 is cut off there. The lines of the sea walls, Constantine's wall, streets, forums, harbours and palace were placed by hand after standard accounts. The shore is the modern one, except for the new land at Yenikapı. Courses between the named places of a campaign are approximate, and the site of Myriokephalon is uncertain. Run `python3 scripts/empires.py SOURCES` to rebuild both maps and the plan. The Apple TV app does not draw them yet.
+
+### Russian Empire
+
+**1462–1917 · Russian Empire** appears by itself when you choose that region. Its borders follow the timeline in 18 steps, from the Grand Principality of Moscow through the conquest of Siberia to Alaska, Central Asia and the eve of the First World War. Towns appear once they were founded. **Campaigns and the way east** holds 42 chapters, from Novgorod and the Ugra through Yermak, Bering, Russian America, Suvorov, the Caucasus and the Crimean War to the Trans-Siberian Railway and the Baltic Fleet’s voyage to Tsushima.
+
+The region joins what other themes already tell about Russia: 145 events of its own stand beside about 195 shared ones, from Kievan Rus and the Mongols through the Great Northern War, the Seven Years’ War and Napoleon to the Soviet Union. Their campaigns are shared too: a line such as `+ napoleon/russia1812` in `data/campaigns/russia.txt` copies one of another file, and the view of all maps draws it once. The journeys of Nikitin, Dezhnev, Bering and Forster link to Discovering the World.
+
+- Borders: [Cliopatria](https://doi.org/10.5281/zenodo.24518977), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Coast: [Natural Earth](https://www.naturalearthdata.com), public domain.
+- Events: mainly the *Encyclopedia of Russian History* and the *Encyclopedia of the Age of Industry and Empire*, linked at each entry.
+
+Cliopatria leaves out Chukotka beyond 180 degrees; it is coloured with the land west of it. Borders in Siberia and the steppe mark claims rather than firm control, and one step stands for the years around it. Routes join documented stops, and their course in between is approximate. Dates are Gregorian from 1700, before that Julian as in the sources. `scripts/russia.py` rebuilds the map from the files named at its top.
 
 ### Mongol Empire and Silk Road
 
@@ -166,6 +210,10 @@ The journeys of Changchun, John of Plano Carpini, William of Rubruck, Marco Polo
 - Towns, notes, campaigns and routes were set by hand from the sources named with each event. Routes are simplified, and the sites of some battles and moving camps are approximate.
 
 Steppe borders were never lines on the ground. `scripts/mongols.py` rebuilds the files and describes its inputs.
+
+### Greek world
+
+The **Greek world** region joins the maps of its time. It opens with the colonies and Carthage, continues from 359 BCE with Persia, Alexander and his successors, and from 30 BCE with the Roman provinces. Its buttons lead from the colonies on the Black Sea to the Wars of the Successors. The **Roman world** does the same for its early years: before 91 BCE it shows Carthage and Rome, with buttons for the three Punic Wars, the Barcids in Spain and Hannibal’s march. [greekMap.js](src/greekMap.js) and [romanMap.js](src/romanMap.js) choose the map from the visible years.
 
 ### Phoenicians, Greek colonies and Carthage
 
@@ -214,6 +262,19 @@ Names of Native nations mark their approximate homelands, which had no fixed bor
 
 `scripts/civilwar.py` rebuilds the map and `scripts/earth.py` the relief.
 
+### Louis XIV
+
+**1643–1715 · Louis XIV** appears by itself when you choose **France under Louis XIV**. It follows the visible years through ten sets of borders, from the accession of the king to the Peace of Utrecht. The darker violet marks the lands that France won: Artois and Roussillon in 1659, Lille in 1668, the Franche-Comté in 1678 and Strasbourg in 1681. A paler violet marks land that it held in war or without full title, such as Lorraine. **Borders** in the panel leads to each treaty.
+
+Arrows show the routes of France, its rebels and its opponents in 22 campaigns, from the Fronde to the fall of Barcelona in 1714. The region has 169 events: wars and treaties, the court and Versailles, theatre, music, science, religion and the colonies. The panel links to the Thirty Years’ War, the Great Northern War and the Seven Years’ War.
+
+- France and its gains: bailiwicks of 1789 from the [Atlas Ancien Régime](https://github.com/t-fressin/atlas-ancien-regime) (CC BY 4.0), after Armand Brette and after Gay, Gobbi and Goñi. Former French lands in Belgium and Luxembourg follow modern districts from [geoBoundaries](https://www.geoboundaries.org) (CC0) and [Natural Earth](https://www.naturalearthdata.com), so their borders are approximate.
+- Other states: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its borders follow a coarse grid and were rounded.
+- Events: mainly the Larousse encyclopedia, Encyclopedia.com and [CDB90](https://zenodo.org/records/23931975). Strengths and losses are estimates.
+- Routes: `data/campaigns/louis.txt`. They join documented stops. The course between two stops, above all at sea, is approximate.
+
+`scripts/louis.py` rebuilds the map. The borders of Lorraine and the Empire were far more broken up than the map can show.
+
 ### Great Northern War
 
 **1700–1721 · Great Northern War** appears by itself when you choose that region. It shows the states around 1700, the lands that Sweden lost in 1719 to 1721 in a paler blue, the main towns and forts, and 86 routes of the armies and fleets in 16 campaigns, from the Swedish landing on Zealand to the Russian raids on the Swedish coast. Choose a campaign to see its routes and dates alone. The region has 96 events, each with its source.
@@ -257,6 +318,20 @@ Arrows show the advances, retreats and voyages of 14 campaigns, from the French 
 
 The borders are those of 1756 only and stay the same for every campaign. In Germany they can be 10 to 30 km off, and the smaller Imperial states are merged. In North America the claims had no fixed limits, and most of the land was held by Native nations. The outlines in India are rough. `scripts/sevenyears.py` rebuilds the map and `data/sevenyears-towns.txt` lists the towns.
 
+### French Revolution
+
+**1789–1799 · French Revolution** appears by itself when you choose that region. It shows France and its neighbours at ten dates from early 1789 to March 1799 and follows the visible years: the provinces of the old kingdom, from 1791 the departments, then the lands France took, occupied or turned into sister republics. **Great Fear 1789** colours 497 places by the days on which the panic of that summer reached them. **Plan of Paris** opens the city inside the Wall of the Farmers-General, with the Bastille, the Temple, the Tuileries and the Manège, which are gone today.
+
+Arrows show 17 campaigns, from the women’s march to Versailles and the flight to Varennes to Suvorov in Switzerland. The four from 1796 on in Italy, Germany, Egypt and the Alps are the same as on the map of [Napoleonic Europe](#napoleonic-europe), with the same events. Lines with `+` in `data/campaigns/napoleon.txt` take them over there. In the view of all regions the Napoleonic map takes over in 1800. The region adds 135 events, among them Saint-Domingue, Kościuszko’s rising and the French landings in Ireland.
+
+- Borders and provinces of 1789: [Atlas de l’Ancien Régime](https://github.com/t-fressin/atlas-ancien-regime), CC BY-SA 4.0. The derived `public/france` files are under the same licence. Everything else is put together from provinces and departments of [Natural Earth](https://www.naturalearthdata.com), public domain, and cut by hand where an old border crossed them.
+- Great Fear: [dataset on Zenodo](https://doi.org/10.5281/zenodo.21797226), CC BY 4.0.
+- Paris: buildings, streets, parks and the Seine from [OpenStreetMap](https://www.openstreetmap.org/copyright) through Overture Maps, ODbL. The derived `public/paris` files are under the same licence. Vanished buildings and the wall are drawn by hand.
+- Events: mainly the [Encyclopédie Larousse](https://www.larousse.fr/encyclopedie/divers/R%C3%A9volution_fran%C3%A7aise_1789-1799/140733), J. Rickard’s [HistoryOfWar.org](https://www.historyofwar.org) and reference works on Encyclopedia.com. Mignet’s History of the French Revolution and the Encyclopaedia Britannica of 1911 fill gaps. Strengths of armies are estimates, some from the [CDB90 database](https://zenodo.org/records/23931975).
+- Routes: `data/campaigns/france.txt`. They join towns and battlefields named in the same sources. The course between two stops is schematic.
+
+Hand-drawn borders can be 10 to 20 km off. The Holy Roman Empire is shown without its hundreds of small states, except a few larger ones. Borders change only at the ten dates, so a conquest can appear some months late. Streets of Paris are those of today that already existed, and vanished buildings are accurate to 20 to 50 m. The Bastille and the Tuileries stay on the plan for all years. `scripts/france.py` and `scripts/paris.py` rebuild both, `data/france-towns.txt` lists the towns.
+
 ### Napoleonic Europe
 
 **1812 · Napoleonic Europe** appears by itself when you choose that region. It shows the states of 1812 as sharp lines: the French Empire, its vassals, the states of the Confederation of the Rhine, and the powers around them. Red dots are capitals and squares are fortresses among 176 towns with their names of the time.
@@ -282,7 +357,7 @@ Dates before about 320 BCE are debated, above all those of the Buddha. Coasts an
 
 ### Arctic and Antarctica
 
-**1550–today · The Arctic** and **1772–today · Antarctica** appear by themselves when you choose these regions. The globe turns to look straight down on the pole. The flat map stretches the poles, so the globe is the better view here. The maps show the sea ice in late winter and late summer, the names of seas and lands from the year they were charted, the peoples of the Arctic from the Saqqaq culture to today, 87 stations, towns and huts in the years in which they stood, the territorial claims in Antarctica, and the drift of the magnetic poles since 1900. Buttons lead through nine groups of expeditions, from the Northwest Passage to flights and crossings. Each journey links to its page in [Discovering the World](#discovering-the-world), which gained 57 polar journeys with 329 stops for this map. The two regions add 86 events in English and German.
+**1550–today · The Arctic** and **1772–today · Antarctica** appear by themselves when you choose these regions. The globe turns to look straight down on the pole. The flat map stretches the poles, so the globe is the better view here. The maps show the sea ice in late winter and late summer, the names of seas and lands from the year they were charted, the peoples of the Arctic from the Saqqaq culture to today, 87 stations, towns and huts in the years in which they stood, the territorial claims in Antarctica, and the drift of the magnetic poles since 1900. Buttons lead through nine groups of expeditions, from the Northwest Passage to flights and crossings. Each journey links to its page in [Discovering the World](#discovering-the-world), which gained 57 polar journeys with 329 stops for this map. The two regions add 85 events in English and German.
 
 - Sea ice: median edge from 1981 to 2010, where at least half of the years had 15 percent ice or more, from the [NOAA/NSIDC Climate Data Record](https://nsidc.org/data/g02202) (public domain). Older ice reached farther. No map of the ice in the time of the early expeditions exists for whole years.
 - Magnetic poles: the points where the field stands vertical, calculated from the [International Geomagnetic Reference Field](https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field).
