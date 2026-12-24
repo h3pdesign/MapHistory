@@ -55,7 +55,7 @@ P a 1706 | Augustus II and Menshikov | August II. und Menschikow | September–O
 
 = russia1707 | 1707-1709 | 23.8,51.9,10 | Poltava 1707–09 | Poltawa 1707–09
 S a 1707-1708 | Charles XII | Karl XII. | September 1707–March 1708 | September 1707–März 1708 | Altranstädt 12.2,51.29; Görlitz 14.987,51.155; Steinau 16.425,51.416; Słupca 17.87,52.287; Włocławek 19.068,52.648; Kolno 21.934,53.411; Grodno 23.826,53.678; Smorgon 26.4,54.48; Radoshkovichi 27.24,54.155
-S a 1708 | Charles XII | Karl XII. | June–September 1708 | Juni–September 1708 | Radoshkovichi 27.24,54.155; Minsk 27.562,53.902; Berezino 28.99,53.84; Holowczyn 29.92,54.06; Mogilev 30.345,53.895; Cherikov 31.383,53.571; Malatitze 31.7,53.83; Tatarsk 31.58,54.27
+S a 1708 | Charles XII | Karl XII. | June–September 1708 | Juni–September 1708 | Radoshkovichi 27.24,54.155; Minsk 27.562,53.902; Berezino 28.99,53.84; Holowczyn 29.92,54.06; Mogilev 30.345,53.895; Cherikov 31.383,53.571; Malatitze 31.54,53.858; Tatarsk 31.58,54.27
 S a 1708-1709 | Charles XII | Karl XII. | September 1708–May 1709 | September 1708–Mai 1709 | Tatarsk 31.58,54.27; Krichev 31.714,53.713; Mglin 32.846,53.058; Novhorod-Siverskyi 33.262,51.995; Romny 33.488,50.751; Hadiach 33.99,50.371; Zinkiv 34.367,50.208; Kolomak 35.3,49.84; Opishnia 34.613,49.963; Poltava 34.551,49.588
 R r 1708 | Sheremetev | Scheremetew | July 1708 | Juli 1708 | Holowczyn 29.92,54.06; Shklov 30.29,54.21; Gorki 30.985,54.285
 S a 1708 | Lewenhaupt | Lewenhaupt | July–October 1708 | Juli–Oktober 1708 | Riga 24.105,56.95; Birsen 24.756,56.193; Svir 26.395,54.855; Dolhinov 27.48,54.64; Shklov 30.29,54.21; Lesnaya 30.92,53.55
@@ -63,10 +63,10 @@ S r 1708 | Lewenhaupt | Lewenhaupt | October 1708 | Oktober 1708 | Lesnaya 30.92
 R a 1708 | Peter I | Peter I. | October 1708 | Oktober 1708 | Gorki 30.985,54.285; Romanovo 30.7,54.05; Lesnaya 30.92,53.55
 C a 1708 | Mazepa | Masepa | November 1708 | November 1708 | Baturyn 32.877,51.344; Krolevets 33.38,51.55; Novhorod-Siverskyi 33.262,51.995
 R a 1708 | Menshikov | Menschikow | November 1708 | November 1708 | Pohar 33.25,52.55; Hlukhiv 33.916,51.677; Baturyn 32.877,51.344
-C a 1709 | Zaporozhian Cossacks | Saporoger Kosaken | March–April 1709 | März–April 1709 | Sich 34.1,47.6; Perevolochna 34.08,48.91; Poltava 34.551,49.588
+C a 1709 | Zaporozhian Cossacks | Saporoger Kosaken | March–April 1709 | März–April 1709 | Sich 34.1,47.6; Perevolochna 34.117,48.817; Poltava 34.551,49.588
 R a 1709 | Peter I and Sheremetev | Peter I. und Scheremetew | May–July 1709 | Mai–Juli 1709 | Sumy 34.8,50.91; Okhtyrka 34.9,50.31; Kotelva 34.76,50.07; Poltava 34.551,49.588
-S r 1709 | Lewenhaupt | Lewenhaupt | July 1709 | Juli 1709 | Poltava 34.551,49.588; Kobeliaky 34.2,49.147; Perevolochna 34.08,48.91
-S r 1709 | Charles XII and Mazepa | Karl XII. und Masepa | July–August 1709 | Juli–August 1709 | Perevolochna 34.08,48.91; Inhul 32.6,48.0; Southern Bug 31.95,47.0; Bender 29.481,46.819
+S r 1709 | Lewenhaupt | Lewenhaupt | July 1709 | Juli 1709 | Poltava 34.551,49.588; Kobeliaky 34.2,49.147; Perevolochna 34.117,48.817
+S r 1709 | Charles XII and Mazepa | Karl XII. und Masepa | July–August 1709 | Juli–August 1709 | Perevolochna 34.117,48.817; Inhul 32.6,48.0; Southern Bug 31.95,47.0; Bender 29.481,46.819
 
 = scania1709 | 1709-1710 | 13.7,56.3,45 | Scania 1709–10 | Schonen 1709–10
 D s 1709 | Danish landing | Dänische Landung | November 1709 | November 1709 | Copenhagen 12.61,55.7; Øresund 12.7,55.85; Råå 12.735,55.998
@@ -104,7 +104,7 @@ R s 1714 | Galley fleet | Galeerenflotte | June–August 1714 | Juni–August 17
 S a 1714 | Charles XII rides home | Heimritt Karls XII. | November 1714 | November 1714 | Pitești 24.87,44.856; Hermannstadt 24.15,45.79; Klausenburg 23.59,46.77; Buda 19.04,47.5; Vienna 16.37,48.21; Regensburg 12.1,49.02; Nuremberg 11.08,49.45; Kassel 9.48,51.32; Stralsund 13.088,54.315
 A a 1715 | Prussians and Saxons | Preußen und Sachsen | June–July 1715 | Juni–Juli 1715 | Stettin 14.56,53.425; Anklam 13.69,53.857; Greifswald 13.38,54.095; Stralsund 13.088,54.315
 D a 1715 | Danes | Dänen | July 1715 | Juli 1715 | Gadebusch 11.117,53.7; Rostock 12.14,54.088; Damgarten 12.46,54.247; Stralsund 13.088,54.315
-D s 1715 | Allied landing | Landung der Verbündeten | November 1715 | November 1715 | Greifswald 13.45,54.1; Bodden 13.65,54.2; Groß Stresow 13.6,54.36
+D s 1715 | Allied landing | Landung der Verbündeten | November 1715 | November 1715 | Greifswald 13.45,54.1; Bodden 13.65,54.2; Groß Stresow 13.573,54.353
 S s 1715 | Charles XII escapes | Flucht Karls XII. | December 1715 | Dezember 1715 | Stralsund 13.088,54.315; Hiddensee 13.08,54.55; Trelleborg 13.157,55.375
 
 = norway1716 | 1716-1718 | 11.3,59.45,60 | Norway 1716–18 | Norwegen 1716–18

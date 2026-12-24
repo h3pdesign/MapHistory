@@ -17,10 +17,10 @@ GnwMarienburg 27.05 57.42 Marienburg, Livonia~Marienburg, Livland
 GnwLadoga 31.4 60.3 Lake Ladoga~Ladogasee
 GnwNoteborg 31.038 59.954 Nöteborg
 GnwNyenskans 30.41 59.944 Nyenskans
-GnwSaladen 23.36 56.17 Saladen
+GnwSaladen 24.36 56.25 Saladen
 GnwPultusk 21.096 52.703 Pułtusk
 GnwThorn 18.604 53.01 Thorn
-GnwSysterback 29.95 60.1 Systerbäck
+GnwSysterback 29.978 60.121 Systerbäck
 GnwEmajogi 27.2 58.42 Mouth of the Embach~Embachmündung
 GnwDorpat 26.721 58.381 Dorpat
 GnwJakobstadt 25.86 56.5 Jakobstadt
@@ -32,14 +32,14 @@ GnwFraustadt 16.32 51.805 Fraustadt
 GnwAltranstadt 12.2 51.29 Altranstädt
 GnwKalisz 18.092 51.761 Kalisz~Kalisch
 GnwHolowczyn 29.92 54.06 Holowczyn
-GnwMalatitze 31.7 53.83 Malatitze
+GnwMalatitze 31.54 53.858 Malatitze
 GnwRajovka 31.6 54.3 Rajovka
 GnwTatarsk 31.58 54.27 Tatarsk
 GnwLesnaya 30.92 53.55 Lesnaya~Lesnaja
 GnwBaturyn 32.877 51.344 Baturyn
 GnwVeprik 34.17 50.37 Veprik
 GnwSich 34.1 47.6 Zaporozhian Sich~Saporoger Sitsch
-GnwPerevolochna 34.08 48.91 Perevolochna~Perewolotschna
+GnwPerevolochna 34.117 48.817 Perevolochna~Perewolotschna
 GnwRaa 12.735 55.998 Råå
 GnwHelsingborg 12.71 56.05 Helsingborg
 GnwViborg 28.729 60.716 Viborg~Wiborg
@@ -61,7 +61,7 @@ GnwNyslott 28.888 61.864 Nyslott
 GnwHanko 23.0 59.93 Rilax Bay near Hangö~Rilaxbucht bei Hangö
 GnwUmea 20.263 63.826 Umeå
 GnwFemern 11.0 54.6 Off Fehmarn~Vor Fehmarn
-GnwStresow 13.6 54.36 Groß Stresow, Rügen
+GnwStresow 13.573 54.353 Groß Stresow, Rügen
 GnwKajaneborg 27.729 64.227 Kajaneborg
 GnwHoland 11.5 59.8 Høland
 GnwChristiania 10.736 59.908 Akershus, Christiania
@@ -79,7 +79,8 @@ GnwGavle 17.17 60.68 Gävle
 GnwStaket 18.3 59.28 Baggensstäket
 GnwMarstrand 11.577 57.886 Marstrand
 GnwStockholm 18.071 59.325 Stockholm
-GnwLedsund 20.1 59.95 Ledsund, Åland
+GnwLedsund 20.2 59.97 Ledsund, Åland
 GnwFrederiksborg 12.301 55.935 Frederiksborg
 GnwSoderhamn 17.06 61.3 Söderhamn
 GnwNystad 21.41 60.8 Nystad
+GnwLemberg 24.032 49.842 Lemberg (Lviv)~Lemberg
