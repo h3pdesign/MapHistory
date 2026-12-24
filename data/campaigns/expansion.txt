@@ -1,0 +1,135 @@
+# Voyages and conquests of the Spanish, Portuguese and Dutch overseas, 1415 to 1800. Journeys that Discovering the World
+# already has are not repeated here. Routes are schematic. Sources are named with the events in data/chronology-expansion.txt.
+title | Conquests and wars overseas | Eroberungen und Kriege in Übersee
+side S | #b5462f | Spanish | Spanier
+side P | #2f7a4d | Portuguese | Portugiesen
+side N | #d9822b | Dutch | Niederländer
+side B | #a8324e | English and British | Engländer und Briten
+side F | #3f5f9e | French | Franzosen
+side L | #5d5470 | Local states and peoples | Einheimische Staaten und Völker
+
+= morocco | 1415-1578 | -7.5,33.5,14 | 1415–1578 Portugal in Morocco | 1415–1578 Portugal in Marokko
+P s 1415 | The fleet to Ceuta | Die Flotte nach Ceuta | August 1415 | August 1415 | Lisbon -9.25,38.65; -9.7,37.8; -8.9,36.75; -6.5,35.95; Ceuta -5.32,35.90
+P s 1471 | Afonso V to Arzila and Tangier | Afonso V. nach Arzila und Tanger | August 1471 | August 1471 | Lisbon -9.25,38.65; -9.6,37.8; -8.9,36.6; Arzila -6.04,35.47; -6.05,35.85; Tangier -5.81,35.80
+P s 1578 | Sebastian lands at Arzila | Sebastian landet in Arzila | June–July 1578 | Juni–Juli 1578 | Lisbon -9.25,38.65; -9.65,37.6; -8.9,36.5; Cádiz -6.35,36.50; Arzila -6.04,35.47
+P a 1578 | March to Alcácer Quibir | Marsch nach Alcácer-Quibir | 29 July–4 August 1578 | 29. Juli–4. August 1578 | Arzila -6.04,35.47; AlcácerQuibir -5.88,35.02
+L a 1578 | Abd al-Malik from Marrakesh | Abd al-Malik aus Marrakesch | July 1578 | Juli 1578 | Marrakesh -7.99,31.63; Salé -6.80,34.04; AlcácerQuibir -5.88,35.02
+
+= antilles | 1502-1519 | -74,17.5,8 | 1502–19 The Caribbean | 1502–19 Die Karibik
+S s 1508 | Ponce de León to Puerto Rico | Ponce de León nach Puerto Rico | 1508 | 1508 | SantoDomingo -69.88,18.47; -68.7,18.05; -68,17.9; -67.8,18.5; -66.9,18.6; Caparra -66.11,18.46
+S s 1509 | Esquivel to Jamaica | Esquivel nach Jamaika | 1509 | 1509 | SantoDomingo -69.88,18.47; -71.5,17.3; -74.5,17.8; -76.5,18.5; SevillaLaNueva -77.23,18.45
+S s 1511 | Velázquez to Cuba | Velázquez nach Kuba | 1511 | 1511 | Hispaniola -73.4,19.98; -73.9,20.3; Baracoa -74.50,20.35
+S a 1511-1515 | Conquest of Cuba | Eroberung Kubas | 1511–1515 | 1511–1515 | Baracoa -74.50,20.35; Bayamo -76.64,20.38; Camagüey -77.92,21.38; SanctiSpíritus -79.44,21.93; Havana -82.36,23.13
+S s 1509-1511 | Ojeda and Nicuesa to the mainland | Ojeda und Nicuesa zum Festland | 1509–1511 | 1509–1511 | SantoDomingo -69.88,18.47; -72,15; Cartagena -75.6,10.4; SantaMaríaDarién -77.0,8.3
+S a 1519 | Pedrarias to the Pacific | Pedrarias zum Pazifik | 1519 | 1519 | SantaMaríaDarién -77.0,8.3; Acla -77.65,8.8; Panama -79.49,9.01
+
+= estado | 1505-1546 | 70,11,3.6 | 1505–46 Portugal in the Indian Ocean | 1505–46 Portugal im Indischen Ozean
+P s 1505-1509 | Almeida to Diu | Almeida nach Diu | 1505–1509 | 1505–1509 | Kilwa 39.7,-8.96; 40,-6; Mombasa 39.8,-4.1; 50,3; 62,10; Cannanore 75.3,11.8; 73.2,15.5; 72.3,19; Diu 71.0,20.65
+L s 1508-1509 | The Mamluk fleet of Amir Husain | Die Mamlukenflotte unter Amir Husain | 1508–1509 | 1508–1509 | Jeddah 39.1,21.4; 38.9,20.5; 41,16.2; 42.4,14; 43.3,12.5; Aden 45,12.6; 54,15.5; 62,19; Diu 71.0,20.65
+P s 1507 | Albuquerque to Hormuz | Albuquerque nach Hormus | 1507 | 1507 | Socotra 54.3,12.7; 57,16; 59.8,20.5; 60.2,22.4; 58.9,23.8; Muscat 58.6,23.65; 57.2,25.6; 56.9,26.5; Hormuz 56.45,27.08
+P s 1511 | Albuquerque to Malacca | Albuquerque nach Malakka | May–August 1511 | Mai–August 1511 | Goa 73.8,15.4; 74.3,11; 77.5,7; 81,5.3; 93,6.1; 97.2,5.8; 98.6,4.7; 100.6,3; Malacca 102.24,2.18
+P s 1511-1512 | Abreu to the Spice Islands | Abreu zu den Gewürzinseln | 1511–1512 | 1511–1512 | Malacca 102.24,2.18; 103.6,1.1; 104.6,1.25; 105.9,.8; 108.6,-1.5; 109,-4.2; 113,-6; 119.3,-6.4; 125,-6; Banda 129.88,-4.6
+P s 1513 | Albuquerque to Aden and the Red Sea | Albuquerque nach Aden und ins Rote Meer | 1513 | 1513 | Goa 73.8,15.4; 62,13.8; 52,13; Aden 45,12.6; 43.4,12.5; 42.3,14; Kamaran 42.5,15.3
+L s 1538 | An Ottoman fleet to Diu | Eine osmanische Flotte nach Diu | 1538 | 1538 | Suez 32.55,29.8; 33.5,28; 36,24.5; 38.5,20; 41,16.2; 42.4,14; 43.3,12.5; Aden 45,12.6; 54,15.5; 62,19; Diu 71.0,20.65
+P s 1546 | Castro relieves Diu | Castro entsetzt Diu | November 1546 | November 1546 | Goa 73.8,15.4; 73,17; 72.4,19; Diu 71.0,20.65
+
+= newspain | 1519-1546 | -96,18.5,9 | 1519–46 Mexico and Central America | 1519–46 Mexiko und Mittelamerika
+S a 1523-1524 | Alvarado to Guatemala | Alvarado nach Guatemala | December 1523–July 1524 | Dezember 1523–Juli 1524 | MexicoCity -99.13,19.43; Oaxaca -96.72,17.06; Tehuantepec -95.24,16.32; Soconusco -92.6,15.1; Quetzaltenango -91.52,14.83; Iximché -90.99,14.74
+L a 1523-1524 | Tlaxcalan and Nahua allies | Verbündete aus Tlaxcala und Nahua | 1523–1524 | 1523–1524 | Tlaxcala -98.24,19.32; Oaxaca -96.72,17.06; Tehuantepec -95.24,16.32; Soconusco -92.6,15.1; Quetzaltenango -91.52,14.83; Iximché -90.99,14.74
+S a 1524-1526 | Cortés to Honduras | Cortés nach Honduras | 1524–1525 | 1524–1525 | MexicoCity -99.13,19.43; Coatzacoalcos -94.42,18.13; Itzamkanac -91.3,18.1; Tayasal -89.89,16.93; Nito -88.75,15.82; Trujillo -85.95,15.92
+S a 1529-1531 | Nuño de Guzmán to Nueva Galicia | Nuño de Guzmán nach Neugalicien | 1529–1531 | 1529–1531 | MexicoCity -99.13,19.43; Tzintzuntzan -101.58,19.63; Guadalajara -103.35,20.67; Tepic -104.89,21.51; Culiacán -107.39,24.81
+S a 1527-1546 | The Montejos in Yucatán | Die Montejos in Yucatán | 1527–1546 | 1527–1546 | Campeche -90.53,19.85; Mérida -89.62,20.97; ChichénItzá -88.57,20.68; Valladolid -88.20,20.69
+
+= andes | 1524-1572 | -73,-16,4.6 | 1524–72 The Andes and Chile | 1524–72 Die Anden und Chile
+S a 1534 | Belalcázar to Quito | Belalcázar nach Quito | 1534 | 1534 | Piura -80.63,-5.19; Tomebamba -79.00,-2.90; Riobamba -78.65,-1.67; Quito -78.51,-0.22
+S a 1536-1538 | Belalcázar to Popayán and Bogotá | Belalcázar nach Popayán und Bogotá | 1536–1539 | 1536–1539 | Quito -78.51,-0.22; Pasto -77.28,1.21; Popayán -76.61,2.44; Cali -76.53,3.45; Neiva -75.28,2.93; Bogotá -74.08,4.60
+S a 1535-1537 | Almagro to Chile | Almagro nach Chile | July 1535–1537 | Juli 1535–1537 | Cusco -71.98,-13.52; Titicaca -69.3,-17.2; Tupiza -65.72,-21.44; Salta -65.41,-24.79; Copiapó -70.33,-27.37; Aconcagua -70.7,-32.8
+S r 1536-1537 | Almagro’s return through the desert | Almagros Rückweg durch die Wüste | 1536–1537 | 1536–1537 | Aconcagua -70.7,-32.8; Copiapó -70.33,-27.37; Atacama -68.2,-22.91; Arequipa -71.54,-16.40; Cusco -71.98,-13.52
+S a 1540-1553 | Valdivia to Chile | Valdivia nach Chile | 1540–1553 | 1540–1553 | Cusco -71.98,-13.52; Arequipa -71.54,-16.40; Tacna -70.25,-18.01; Atacama -68.2,-22.91; Copiapó -70.33,-27.37; Santiago -70.65,-33.44; Concepción -73.03,-36.74; Tucapel -73.32,-37.62
+L a 1553-1557 | Lautaro’s attacks | Lautaros Angriffe | 1553–1557 | 1553–1557 | Tucapel -73.32,-37.62; Concepción -73.03,-36.74; Mataquito -71.7,-35.05
+S a 1572 | Toledo’s troops to Vilcabamba | Toledos Truppen nach Vilcabamba | June 1572 | Juni 1572 | Cusco -71.98,-13.52; Ollantaytambo -72.26,-13.26; Vilcabamba -73.18,-12.90
+
+= brazil | 1530-1616 | -42,-15,5 | 1530–1616 Brazil | 1530–1616 Brasilien
+P s 1530-1532 | Martim Afonso de Sousa | Martim Afonso de Sousa | 1530–1532 | 1530–1532 | Lisbon -9.3,38.5; -18,30; -25.5,17; -31,0; Pernambuco -34.6,-8.1; -36.6,-11; Bahia -38.4,-13.2; -37.8,-17.8; -40.6,-23; Rio -43.1,-23.1; SãoVicente -46.3,-24.05
+P s 1549 | Tomé de Sousa to Salvador | Tomé de Sousa nach Salvador | February–March 1549 | Februar–März 1549 | Lisbon -9.3,38.5; -18.6,29; -26,16; -30,0; -34,-9; -37,-12.5; Salvador -38.51,-13.05
+F s 1555 | Villegagnon to Guanabara | Villegagnon nach Guanabara | August–November 1555 | August–November 1555 | LeHavre 0.0,49.55; -2,50; -6,48.9; -18,30; -20,14; -28,-10; -40.5,-23.3; Guanabara -43.16,-22.95
+P s 1560-1567 | Mem de Sá to Rio de Janeiro | Mem de Sá nach Rio de Janeiro | 1560 and 1567 | 1560 und 1567 | Salvador -38.51,-13.0; -38,-17.5; -40.6,-23.1; Rio -43.16,-22.95
+P s 1614-1615 | Campaign against São Luís | Feldzug gegen São Luís | 1614–1615 | 1614–1615 | Olinda -34.8,-8.0; -34.8,-5.5; -36.5,-4.2; Ceará -38.5,-3.6; -40.3,-2.6; -42,-2.2; SãoLuís -44.2,-2.4
+P s 1615-1616 | Castelo Branco founds Belém | Castelo Branco gründet Belém | December 1615–January 1616 | Dezember 1615–Januar 1616 | SãoLuís -44.2,-2.4; -45,-1; -47.5,-.3; Belém -48.3,-1.2
+
+= philippines | 1565-1606 | 123,9,9 | 1565–1606 The Philippines | 1565–1606 Die Philippinen
+S s 1569-1571 | Legazpi and Salcedo to Manila | Legazpi und Salcedo nach Manila | 1569–1571 | 1569–1571 | Cebu 123.95,10.25; 124.2,10.6; 123.9,11.5; 123.3,11.75; Panay 122.75,11.65; 121.8,12.5; 121.25,13.6; 120.7,13.65; 120.45,13.95; Manila 120.93,14.57
+S a 1572 | Salcedo through northern Luzon | Salcedo durch Nordluzon | 1572 | 1572 | Manila 120.97,14.6; Pangasinan 120.23,16.02; Vigan 120.39,17.57; Cagayan 121.63,18.35
+S s 1606 | Acuña to Ternate | Acuña nach Ternate | January–April 1606 | Januar–April 1606 | Manila 120.93,14.57; 120,14; 120,13; 120.9,12; 121.8,10.6; Iloilo 122.55,10.6; 121.8,9; Zamboanga 121.9,6.85; 122.7,6.45; 125.5,3.5; Ternate 127.3,.85
+
+= spice | 1599-1623 | 116,-1,6 | 1599–1623 The Dutch in the Spice Islands | 1599–1623 Die Niederländer auf den Gewürzinseln
+N s 1599 | Van Neck’s fleet to the Moluccas | Van Necks Flotte zu den Molukken | 1599 | 1599 | Banten 106.15,-5.9; 110,-5.8; Tuban 112.05,-6.8; 116,-6.3; 120.5,-6; 125,-5.6; Ambon 127.95,-3.85; Banda 129.8,-4.6
+N s 1605 | Van der Haghen to Ambon | Van der Haghen nach Ambon | February 1605 | Februar 1605 | Banten 106.15,-5.9; 111,-5.9; 116,-6.45; 120.5,-6.2; 125,-5.9; Ambon 127.95,-3.85
+N s 1605 | Bastiaensz to Tidore | Bastiaensz nach Tidore | May 1605 | Mai 1605 | Ambon 127.95,-3.85; 127.4,-3.85; 127.4,-2.6; 126.2,-1; Tidore 127.3,.65
+N s 1619 | Coen returns to Jayakarta | Coen kehrt nach Jayakarta zurück | May 1619 | Mai 1619 | Ambon 127.95,-3.85; 124.5,-5.8; 120.5,-6.1; 113,-5.7; 107.4,-5.6; Jayakarta 106.83,-6.0
+N s 1621 | Coen conquers the Banda Islands | Coen erobert die Banda-Inseln | January–May 1621 | Januar–Mai 1621 | Batavia 106.83,-6.0; 107.4,-5.6; 113,-5.9; 120.5,-6.3; 125,-5.6; Ambon 127.95,-3.85; 128.9,-4.3; Banda 129.9,-4.5
+N s 1622 | Reyersen to Macau and the Pescadores | Reyersen nach Macao und zu den Pescadoren | April–July 1622 | April–Juli 1622 | Batavia 106.83,-6.0; 107.4,-5.6; 107,1; 110,11; Macau 113.6,22.1; 117,22.4; Pescadores 119.5,23.5
+
+= atlantic | 1624-1654 | -25,2,3 | 1624–54 The Dutch war in the Atlantic | 1624–54 Der niederländische Krieg im Atlantik
+N s 1624 | Willekens and Hein to Salvador | Willekens und Hein nach Salvador | January–May 1624 | Januar–Mai 1624 | Texel 4.6,53; 2,51.5; 1.3,50.75; -5,49.1; -10,47.0; -19,30; CapeVerde -25.2,16.6; -28,0; -33,-11; Salvador -38.45,-13.05
+S s 1625 | Fadrique de Toledo to Salvador | Fadrique de Toledo nach Salvador | January–May 1625 | Januar–Mai 1625 | Cádiz -6.4,36.45; -14,30; -19,27.5; CapeVerde -21.5,15; -29,-2; -34,-12; Salvador -38.45,-13.05
+N s 1628 | Piet Hein to Matanzas | Piet Hein nach Matanzas | May–September 1628 | Mai–September 1628 | Texel 4.6,53; 2,51.4; 1.3,50.75; -5,48.9; -10,46.8; -20,30; -45,17; -61.4,13.6; -68,14; -77,18.9; -84.5,20.5; -85.4,22; -84.3,23.4; -82,23.5; Matanzas -81.5,23.15
+N s 1630 | Loncq to Olinda | Loncq nach Olinda | 1629–February 1630 | 1629–Februar 1630 | Texel 4.6,53; 2,51.3; 1.3,50.75; -5,48.7; -10,46.6; -20,28; CapeVerde -25.8,17.2; -29,3; Olinda -34.7,-7.95
+N s 1634 | Van Walbeeck to Curaçao | Van Walbeeck nach Curaçao | July 1634 | Juli 1634 | Texel 4.6,53; 2,51.2; 1.3,50.75; -5,48.5; -10,46.4; -20,26; -45,15; Barbados -59.7,13.4; Curaçao -68.9,12.0
+N s 1637 | From Recife to Elmina | Von Recife nach Elmina | June–August 1637 | Juni–August 1637 | Recife -34.75,-8.05; -28,-1; -15,2.5; CapePalmas -7.6,3.9; -2.2,4.4; Elmina -1.35,5.0
+N s 1641 | Jol to Luanda and São Tomé | Jol nach Luanda und São Tomé | May–October 1641 | Mai–Oktober 1641 | Recife -34.75,-8.05; -26,-16; -8,-20; 6,-15; Luanda 13.15,-8.8; 9.5,-3; SãoTomé 6.8,.4
+P s 1648 | Salvador de Sá to Luanda | Salvador de Sá nach Luanda | May–August 1648 | Mai–August 1648 | Rio -43.1,-23.05; -28,-29; -8,-27; 8,-18; Luanda 13.15,-8.8
+P a 1645-1649 | Rising in Pernambuco | Aufstand in Pernambuco | 1645–1649 | 1645–1649 | Várzea -35.0,-8.05; Tabocas -35.38,-8.12; Guararapes -34.93,-8.12; Recife -34.88,-8.06
+P s 1653-1654 | The Brazil Company blockades Recife | Die Brasilien-Kompanie blockiert Recife | December 1653–January 1654 | Dezember 1653–Januar 1654 | Lisbon -9.3,38.5; -18.8,29; -27,14; -31,0; Recife -34.75,-8.05
+
+= gulf | 1622-1698 | 55,12,5 | 1622–98 Persia and Oman against Portugal | 1622–98 Persien und Oman gegen Portugal
+B s 1622 | English ships from Surat | Englische Schiffe aus Surat | December 1621–May 1622 | Dezember 1621–Mai 1622 | Surat 72.6,21.0; 69,20.4; 61,24.3; 57.3,25.6; 56.9,26.5; Hormuz 56.45,27.05
+L a 1622 | Imam Quli Khan from Shiraz | Imam Quli Khan aus Schiras | 1622 | 1622 | Shiraz 52.54,29.61; Lar 54.33,27.68; BandarAbbas 56.27,27.18; Hormuz 56.45,27.05
+L a 1650 | Sultan bin Saif to Muscat | Sultan bin Saif nach Maskat | 1649–January 1650 | 1649–Januar 1650 | Rustaq 57.42,23.39; Muscat 58.59,23.61
+L s 1696-1698 | Omani fleet to Mombasa | Omanische Flotte nach Mombasa | March 1696–December 1698 | März 1696–Dezember 1698 | Muscat 58.6,23.65; 60.3,22.3; 58,17; 53,9; 48,2; Mombasa 39.75,-4.08
+
+= ceylon | 1638-1663 | 79,8.5,14 | 1638–63 Ceylon and Malabar | 1638–63 Ceylon und Malabar
+N s 1638 | Westerwold to Batticaloa | Westerwold nach Batticaloa | May 1638 | Mai 1638 | 90,2; 84,5.8; Batticaloa 81.75,7.75
+L a 1638 | Rajasinha II | Rajasinha II. | March–May 1638 | März–Mai 1638 | Gannoruwa 80.60,7.28; Kandy 80.64,7.29; Batticaloa 81.70,7.71
+N s 1640 | Coster to Galle | Coster nach Galle | March 1640 | März 1640 | Batticaloa 81.75,7.75; 82.1,6.6; 81.2,5.8; Galle 80.2,6.0
+N a 1655-1656 | Hulft to Colombo | Hulft nach Colombo | September 1655–May 1656 | September 1655–Mai 1656 | Galle 80.22,6.03; Kalutara 79.96,6.58; Colombo 79.85,6.93
+N s 1658 | Van Goens to Mannar and Jaffna | Van Goens nach Mannar und Jaffna | February–June 1658 | Februar–Juni 1658 | Colombo 79.8,6.95; 79.5,8; Mannar 79.85,9.0; Jaffna 79.95,9.65
+N s 1661-1663 | Van Goens to Cochin | Van Goens nach Cochin | 1661–January 1663 | 1661–Januar 1663 | Colombo 79.8,6.95; 78,7.2; Quilon 76.5,8.85; 76.1,9.4; Cochin 76.2,9.95; Cannanore 75.3,11.85
+
+= formosa | 1661-1669 | 119,10,4.6 | 1661–69 Taiwan and Makassar | 1661–69 Taiwan und Makassar
+L s 1661 | Koxinga to Taiwan | Koxinga nach Taiwan | April 1661 | April 1661 | Kinmen 118.4,24.4; Penghu 119.55,23.5; FortZeelandia 120.1,23.0
+N s 1666-1667 | Speelman to Makassar | Speelman nach Makassar | November 1666–November 1667 | November 1666–November 1667 | Batavia 106.83,-6.0; 107.4,-5.6; 113,-5.8; 118.5,-5.7; Makassar 119.35,-5.15
+L a 1667 | Arung Palakka and the Bugis | Arung Palakka und die Bugis | 1667 | 1667 | Bone 120.33,-4.54; Bantaeng 119.95,-5.55; Makassar 119.42,-5.17
+
+= bandeiras | 1628-1730 | -53,-18,5 | 1628–1730 The bandeiras | 1628–1730 Die Bandeiras
+P a 1628-1632 | Raposo Tavares to Guairá | Raposo Tavares nach Guairá | 1628–1629 | 1628–1629 | SãoPaulo -46.63,-23.55; Sorocaba -47.45,-23.50; Guairá -51.95,-22.70
+L r 1631-1632 | The Guaraní flee down the Paraná | Die Guaraní fliehen den Paraná hinab | 1631 | 1631 | Guairá -51.95,-22.70; GuairáFalls -54.28,-24.07; SanIgnacio -55.53,-27.26
+P a 1648-1651 | Raposo Tavares to the Amazon | Raposo Tavares zum Amazonas | 1648–1651 | 1648–1651 | SãoPaulo -46.63,-23.55; -54.6,-20.5; -60,-18.5; Mamoré -65,-14; Madeira -63.9,-8.8; -58.8,-3.4; Gurupá -51.65,-1.40
+P a 1674-1681 | Fernão Dias in search of emeralds | Fernão Dias auf der Suche nach Smaragden | 1674–1681 | 1674–1681 | SãoPaulo -46.63,-23.55; Sumidouro -43.95,-19.55; Serro -43.38,-18.60; Itacambira -43.31,-17.06
+P a 1692-1695 | Jorge Velho against Palmares | Jorge Velho gegen Palmares | 1692–1694 | 1692–1694 | Piauí -42.0,-7.5; -38.5,-8.8; PortoCalvo -35.40,-9.05; Palmares -36.08,-9.17
+P a 1718-1730 | River convoys to the gold of Cuiabá | Flusszüge zum Gold von Cuiabá | from 1718 | ab 1718 | PortoFeliz -47.52,-23.21; -51.4,-20.8; Camapuã -54.04,-19.53; Corumbá -57.65,-19.0; Cuiabá -56.10,-15.60
+
+= north | 1598-1716 | -103,30,9 | 1598–1716 New Mexico and Texas | 1598–1716 Neumexiko und Texas
+S a 1598-1599 | Oñate to New Mexico | Oñate nach Neumexiko | January–July 1598 | Januar–Juli 1598 | SantaBárbara -105.82,26.80; ElPaso -106.49,31.75; SanJuan -106.07,36.06; Ácoma -107.58,34.90
+L a 1680 | The Pueblo march on Santa Fe | Die Pueblo ziehen nach Santa Fe | August 1680 | August 1680 | Taos -105.55,36.44; SanJuan -106.07,36.06; SantaFe -105.94,35.69
+S r 1680 | Otermín retreats to El Paso | Otermín zieht sich nach El Paso zurück | August–October 1680 | August–Oktober 1680 | SantaFe -105.94,35.69; Isleta -106.69,34.91; ElPaso -106.49,31.75
+S a 1692-1693 | Vargas returns | Vargas kehrt zurück | August 1692–December 1693 | August 1692–Dezember 1693 | ElPaso -106.49,31.75; Isleta -106.69,34.91; SantaFe -105.94,35.69; Taos -105.55,36.44
+S a 1716 | Ramón to East Texas | Ramón nach Osttexas | April–July 1716 | April–Juli 1716 | RioGrande -100.35,28.35; SanAntonio -98.49,29.42; Nacogdoches -94.66,31.60; LosAdaes -93.29,31.71
+
+= netherland | 1624-1674 | -73.5,41,26 | 1624–74 New Netherland | 1624–74 Neu-Niederland
+N s 1655 | Stuyvesant to New Sweden | Stuyvesant nach Neuschweden | September 1655 | September 1655 | NewAmsterdam -74.02,40.70; -74.0,40.48; -73.8,39.7; -74.9,38.75; -75.2,39.1; FortCasimir -75.55,39.65; FortChristina -75.53,39.73
+B s 1664 | Nicolls to New Amsterdam | Nicolls nach Neu-Amsterdam | August–September 1664 | August–September 1664 | Boston -70.9,42.35; -69.8,42.0; -69.5,41.2; -71.8,40.75; -73.8,40.45; NewAmsterdam -74.02,40.70
+N s 1673 | Evertsen and Binckes retake New York | Evertsen und Binckes erobern New York zurück | July–August 1673 | Juli–August 1673 | Virginia -75.8,36.9; -74.2,38.8; -73.8,40.42; NewYork -74.02,40.70
+
+= jenkins | 1739-1742 | -77,14,7 | 1739–42 War of Jenkins’ Ear | 1739–42 Krieg um Jenkins’ Ohr
+B s 1739 | Vernon to Portobelo | Vernon nach Portobelo | November 1739 | November 1739 | PortRoyal -76.84,17.9; -77.8,14; Portobelo -79.68,9.62
+B s 1741 | Vernon and Wentworth to Cartagena | Vernon und Wentworth nach Cartagena | January–May 1741 | Januar–Mai 1741 | PortRoyal -76.84,17.9; -74.8,17.6; -75.3,13; Cartagena -75.6,10.42
+B s 1741 | To Guantánamo Bay | In die Bucht von Guantánamo | July–November 1741 | Juli–November 1741 | PortRoyal -76.84,17.9; -76,17.7; -75.3,19; Guantánamo -75.15,19.9
+S s 1742 | Montiano to Georgia | Montiano nach Georgia | June–July 1742 | Juni–Juli 1742 | Havana -82.36,23.2; -80.4,24; -79.7,26.5; StAugustine -81.2,29.9; StSimons -81.35,31.12
+
+= cape | 1652-1806 | 21,-32.5,14 | 1652–1806 The Cape Colony | 1652–1806 Die Kapkolonie
+N a 1659-1700 | Settlers move inland | Siedler ziehen ins Landesinnere | from 1657 | ab 1657 | CapeTown 18.43,-33.93; Stellenbosch 18.86,-33.93; Drakenstein 18.96,-33.72; Tulbagh 19.14,-33.28
+N a 1700-1786 | Cattle farmers move east | Viehbauern ziehen nach Osten | 1700–1786 | 1700–1786 | Stellenbosch 18.86,-33.93; Swellendam 20.44,-34.02; 22.6,-33.7; Graaff-Reinet 24.54,-32.25
+N j 1685-1686 | Van der Stel to Namaqualand | Van der Stel nach Namaqualand | August 1685–January 1686 | August 1685–Januar 1686 | CapeTown 18.43,-33.93; 18.75,-32.4; Copperberg 17.90,-29.66
+B a 1795 | British landing at Simon’s Town | Britische Landung in Simon’s Town | June–September 1795 | Juni–September 1795 | Simon’sTown 18.43,-34.19; Muizenberg 18.47,-34.10; CapeTown 18.43,-33.93
+B a 1806 | Baird to Blaauwberg and Cape Town | Baird nach Blaauwberg und Kapstadt | January 1806 | Januar 1806 | Melkbos 18.44,-33.72; Blaauwberg 18.49,-33.76; CapeTown 18.43,-33.93

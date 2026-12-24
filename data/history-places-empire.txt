@@ -1,0 +1,102 @@
+EmStJohns -52.705 47.568 St. John’s, Newfoundland~St. John’s, Neufundland
+EmJamestown -76.778 37.209 Jamestown, Virginia
+EmStGeorges -64.678 32.381 St. George’s, Bermuda
+EmPlymouthMA -70.662 41.958 Plymouth, Massachusetts
+EmAmbon 128.182 -3.695 Ambon
+EmBarbados -59.617 13.096 Bridgetown, Barbados
+EmBoston -71.058 42.36 Boston
+EmWestminster -0.1248 51.4995 Westminster
+EmStHelena -5.7181 -15.9244 Jamestown, St Helena~Jamestown, St. Helena
+EmBombay 72.836 18.932 Bombay · Fort
+EmHudsonBay -78.75 51.49 Rupert House, Hudson Bay~Rupert House, Hudson Bay
+EmPhiladelphia -75.144 39.951 Philadelphia
+EmBrimstone -62.837 17.347 Brimstone Hill, St Kitts~Brimstone Hill, St. Kitts
+EmEnglishHarbour -61.763 17.007 English Harbour, Antigua
+EmMadras 80.287 13.0797 Madras · Fort St George~Madras · Fort St. George
+EmHalifax -63.573 44.646 Halifax
+EmLunenburg -64.31 44.377 Lunenburg
+EmCalcutta 88.338 22.557 Calcutta~Kalkutta
+EmQuebec -71.207 46.812 Quebec
+EmGibraltar -5.345 36.14 Gibraltar
+EmPenang 100.342 5.42 George Town, Penang
+EmSydney 151.211 -33.859 Sydney Cove
+EmTrinidad -61.517 10.651 Port of Spain, Trinidad
+EmHobart 147.332 -42.883 Hobart, Tasmania~Hobart, Tasmanien
+EmGeorgetown -58.163 6.822 Georgetown, Guyana
+EmHeligoland 7.885 54.182 Heligoland~Helgoland
+EmFreetown -13.235 8.488 Freetown
+EmQueenston -79.052 43.161 Queenston Heights
+EmWashington -77.0365 38.8977 The White House, Washington~Weißes Haus, Washington
+EmLongwood -5.683 -15.95 Longwood House, St Helena~Longwood House, St. Helena
+EmPune 73.8553 18.5194 Pune
+EmSingapore 103.851 1.289 Singapore River~Singapore River
+EmMontreal -73.554 45.505 Montreal
+EmRangoon 96.158 16.777 Rangoon~Rangun
+EmOttawa -75.697 45.426 Rideau Canal, Ottawa~Rideau-Kanal, Ottawa
+EmParliamentHill -75.6995 45.4247 Ottawa
+EmStanley -57.85 -51.692 Stanley, Falkland Islands~Stanley, Falklandinseln
+EmAden 45.03 12.778 Aden
+EmCanton 113.254 23.107 Canton · Thirteen Factories~Kanton · Dreizehn Faktoreien
+EmWaitangi 174.08 -35.266 Waitangi
+EmNanjing 118.745 32.087 Nanking · Yangtze~Nanking · Jangtse
+EmDurban 31.029 -29.858 Durban · Port Natal
+EmSobraon 74.85 31.175 Sobraon
+EmGujrat 74.079 32.574 Gujrat
+EmPortLouis 57.503 -20.158 Aapravasi Ghat, Port Louis
+EmBallarat 143.86 -37.562 Ballarat
+EmPegu 96.48 17.335 Pegu
+EmMeerut 77.7 28.997 Meerut
+EmCawnpore 80.366 26.459 Cawnpore~Kanpur
+EmLucknow 80.927 26.861 Lucknow · Residency~Lucknow · Residenz
+EmTanganyika 29.627 -4.914 Ujiji, Lake Tanganyika~Ujiji, Tanganjikasee
+EmBotanic 103.816 1.315 Singapore Botanic Gardens~Botanischer Garten Singapur
+EmTaranaki 174.27 -38.99 Waitara, Taranaki
+EmSummerPalace 116.303 40.008 Old Summer Palace, Peking~Alter Sommerpalast, Peking
+EmBelize -88.187 17.496 Belize City
+EmMorantBay -76.409 17.881 Morant Bay
+EmFremantle 115.753 -32.055 Fremantle Prison~Gefängnis Fremantle
+EmKumasi -1.623 6.698 Kumasi
+EmLevuka 178.835 -17.683 Levuka
+EmPretoria 28.188 -25.747 Pretoria
+EmCyprus 33.362 35.173 Nicosia~Nikosia
+EmIsandlwana 30.651 -28.358 Isandlwana
+EmMelbourneExpo 144.972 -37.805 Royal Exhibition Building, Melbourne
+EmMajuba 29.85 -27.476 Majuba Hill
+EmDarjeeling 88.263 27.038 Darjeeling
+EmTelElKebir 31.777 30.548 Tel el-Kebir
+EmKhartoum 32.529 15.609 Khartoum~Khartum
+EmMafeking 25.644 -25.853 Mafeking
+EmMandalay 96.096 21.993 Mandalay Palace~Königspalast Mandalay
+EmLondon -0.1275 51.5034 Downing Street, London
+EmVictoriaTerminus 72.8356 18.94 Victoria Terminus, Bombay
+EmSalisbury 31.05 -17.829 Salisbury · Harare
+EmKampala 32.566 0.313 Kampala
+EmMombasa 39.679 -4.063 Mombasa
+EmKrugersdorp 27.735 -26.13 Doornkop near Krugersdorp~Doornkop bei Krugersdorp
+EmOmdurman 32.49 15.755 Kerreri, Omdurman
+EmNewTerritories 114.168 22.447 Tai Po, New Territories
+EmLadysmith 29.781 -28.56 Ladysmith
+EmSpionKop 29.516 -28.65 Spion Kop
+EmMelbourne 144.973 -37.811 Melbourne
+EmVereeniging 27.932 -26.673 Vereeniging
+EmWellington 174.777 -41.278 Wellington
+EmDelhi 77.2 28.614 New Delhi~Neu-Delhi
+EmLagos 3.396 6.448 Lagos
+EmAmritsar 74.88 31.621 Jallianwala Bagh, Amritsar
+EmBaghdad 44.394 33.34 Baghdad~Bagdad
+EmJerusalem 35.23 31.777 Jerusalem
+EmDandi 72.807 20.887 Dandi
+EmKarachi 67.01 24.86 Karachi
+EmColombo 79.847 6.934 Colombo
+EmNyeri 36.95 -0.42 Nyeri
+EmPortSaid 32.305 31.262 Port Said
+EmAccra -0.193 5.545 Accra
+EmKualaLumpur 101.694 3.148 Kuala Lumpur
+EmNicosia 33.362 35.173 Nicosia~Nikosia
+EmDarEsSalaam 39.289 -6.816 Dar es Salaam
+EmKingston -76.793 17.971 Kingston, Jamaica~Kingston, Jamaika
+EmNairobi 36.822 -1.288 Nairobi
+EmLusaka 28.283 -15.417 Lusaka
+EmValletta 14.513 35.899 Valletta
+EmSuva 178.424 -18.141 Suva
+EmHongKong 114.174 22.283 Hong Kong~Hongkong

@@ -1,0 +1,120 @@
+# English | German | longitude,latitude | power, empty for peoples and states with their own land | first | last year | width in degrees
+Thirteen Colonies|Dreizehn Kolonien|-77.3,38.6|B|1733|1783|9
+Virginia|Virginia|-77.6,37.4|B|1607|1732|5
+New England|Neuengland|-71.6,43.2|B|1620|1732|5
+Carolina|Carolina|-79.8,34.2|B|1670|1732|5
+Newfoundland|Neufundland|-56,48.7|B|1610|1906|6
+Newfoundland|Neufundland|-56,48.7|D|1907|1933|6
+Newfoundland|Neufundland|-56,48.7|B|1934|1948|6
+Nova Scotia|Neuschottland|-63.5,45|B|1713|1866|5
+Quebec|Quebec|-72,47.5|B|1763|1790|8
+Upper and Lower Canada|Ober- und Niederkanada|-76,47.2|B|1791|1840|10
+Province of Canada|Provinz Kanada|-76,47.2|B|1841|1866|10
+British Columbia|Britisch-Kolumbien|-124,53.5|B|1858|1870|8
+Rupert's Land (Hudson's Bay Company)|Ruprechtsland (Hudson's Bay Company)|-92,54|B|1670|1869|16
+Canada|Kanada|-103,56|D|1867|1930|30
+Florida|Florida|-81.8,28.4|B|1763|1783|5
+Bahamas|Bahamas|-76.5,24.3|B|1670|1972|6
+Jamaica|Jamaika|-77.3,18.1|B|1655|1961|4
+Leeward Islands|Leeward Islands|-62.2,17.3|B|1671|1958|5
+Barbados|Barbados|-59.5,13.2|B|1627|1965|4
+Trinidad|Trinidad|-61.2,10.4|B|1797|1961|4
+British Honduras|Britisch-Honduras|-88.6,17.1|B|1862|1973|5
+British Guiana|Britisch-Guayana|-59,5|B|1831|1965|6
+Bermuda|Bermuda|-64.8,32.3|B|1612|2026|4
+Falkland Islands|Falklandinseln|-59.2,-51.7|B|1833|2026|5
+Gambia|Gambia|-15.5,13.4|B|1894|1964|4
+Sierra Leone|Sierra Leone|-11.8,8.5|B|1808|1960|4
+Gold Coast|Goldküste|-1.1,7.2|B|1874|1956|5
+Nigeria|Nigeria|8,9.6|B|1900|1959|10
+Cape Colony|Kapkolonie|22.5,-32|B|1796|1909|9
+Natal|Natal|30.6,-28.9|B|1843|1909|4
+South Africa|Südafrika|24.2,-29.6|D|1910|1930|12
+Bechuanaland|Betschuanaland|23.8,-22.2|M|1885|1965|8
+Southern Rhodesia|Südrhodesien|29.8,-19|B|1898|1963|7
+Rhodesia (independence declared 1965)|Rhodesien (Unabhängigkeit 1965 erklärt)|29.8,-19|B|1964|1979|8
+Northern Rhodesia|Nordrhodesien|27.6,-14|B|1911|1963|8
+Nyasaland|Njassaland|34.2,-13.2|M|1907|1963|4
+Kenya|Kenia|37.8,.6|B|1895|1962|8
+Uganda|Uganda|32.4,1.4|M|1894|1961|6
+Tanganyika|Tanganjika|34.8,-6.2|M|1919|1960|10
+Egypt|Ägypten|29.8,26.6|M|1882|1921|9
+Anglo-Egyptian Sudan|Anglo-Ägyptischer Sudan|30,14.6|M|1899|1955|14
+Somaliland|Somaliland|46,9.6|M|1884|1959|6
+Mauritius|Mauritius|57.6,-20.3|B|1810|1967|4
+Aden Protectorate|Protektorat Aden|48.6,15.2|M|1873|1966|8
+Palestine|Palästina|35,31.6|M|1920|1947|3
+Transjordan|Transjordanien|36.8,30.9|M|1921|1945|4
+Iraq|Irak|43.5,33|M|1920|1931|7
+Trucial States|Vertragsstaaten am Golf|54.4,23.8|M|1892|1970|5
+Cyprus|Zypern|33.2,35|B|1878|1959|3
+Malta|Malta|14.4,35.9|B|1800|1963|3
+Bengal|Bengalen|87,24.4|B|1757|1857|8
+Madras|Madras|78.6,11.5|B|1792|1857|7
+British India|Britisch-Indien|78.8,23|B|1858|1946|20
+Burma|Birma|96,21.3|B|1886|1947|7
+Ceylon|Ceylon|80.7,7.5|B|1796|1947|4
+Straits Settlements|Straits Settlements|101.2,3.2|B|1826|1908|5
+Malaya|Malaya|102.2,4.2|M|1909|1956|5
+Sarawak and North Borneo|Sarawak und Nordborneo|114.5,4.2|M|1888|1962|9
+Hong Kong|Hongkong|114.2,22.4|B|1842|1996|4
+New South Wales|Neusüdwales|147,-32|B|1788|1850|9
+Australian colonies|Australische Kolonien|137,-25|B|1851|1900|24
+Australia|Australien|134,-25|D|1901|1941|28
+Van Diemen's Land|Van-Diemens-Land|146.6,-42.1|B|1803|1855|5
+New Zealand|Neuseeland|172.5,-42|B|1840|1906|8
+New Zealand|Neuseeland|172.5,-42|D|1907|1946|8
+Fiji|Fidschi|178,-17.8|B|1874|1969|4
+Papua|Papua|146.5,-8|B|1884|1905|7
+Solomon Islands|Salomonen|160,-9.2|M|1893|1977|6
+Ireland|Irland|-8,53.3|H|1541|1921|4
+Irish Free State|Irischer Freistaat|-8,53.3|D|1922|1936|4
+Scotland|Schottland|-4.2,57|C|1497|1706|4
+Powhatan|Powhatan|-77.3,38.1||1570|1650|4
+Wampanoag|Wampanoag|-70.8,41.8||1600|1680|3
+Haudenosaunee|Haudenosaunee|-76.8,42.9||1600|1784|6
+Cherokee|Cherokee|-84,35.4||1650|1835|5
+Lenape|Lenape|-75.3,40.2||1500|1740|4
+Mi'kmaq|Mi'kmaq|-64.5,46.4||1500|1760|4
+Cree|Cree|-86,52.5||1500|1869|10
+Anishinaabe|Anishinaabe|-90,47.5||1600|1850|8
+Blackfoot|Blackfoot|-112,50.3||1700|1876|8
+Métis|Métis|-101,50.2||1800|1885|6
+Inuit|Inuit|-88,66||1500|1950|20
+United States|Vereinigte Staaten|-92,39||1784|2026|24
+New France|Neufrankreich|-74.5,48||1608|1762|12
+Asante|Asante|-1.6,7||1701|1895|5
+Sokoto|Sokoto|7,12||1804|1902|8
+Benin|Benin|5.8,6.6||1500|1896|4
+Egypt|Ägypten|29.8,26.6||1805|1881|9
+Mahdist Sudan|Mahdisten im Sudan|30.5,14.4||1885|1898|11
+Ethiopia|Äthiopien|39,9.5||1500|2026|9
+Buganda|Buganda|32.2,1||1600|1893|4
+Xhosa|Xhosa|27.8,-32.2||1650|1878|4
+Zulu Kingdom|Königreich Zulu|31.3,-28.1||1816|1886|3.5
+Basotho|Basotho|28.3,-29.5||1824|1867|3
+Ndebele|Ndebele|28.5,-20||1840|1893|5
+Orange Free State|Oranje-Freistaat|26.7,-28.5||1854|1899|5
+Transvaal|Transvaal|28.6,-25.2||1852|1899|6
+Ottoman Empire|Osmanisches Reich|36,38.5||1517|1922|14
+Persia|Persien|54,32.4||1501|1934|12
+Afghanistan|Afghanistan|66,34||1747|2026|8
+Mughal Empire|Mogulreich|78,26.8||1530|1756|12
+Marathas|Marathen|76,20||1720|1817|8
+Mysore|Mysore|76.5,13.8||1761|1798|5
+Hyderabad|Hyderabad|78.6,17.8||1724|1856|5
+Awadh|Awadh|81,27||1722|1855|4
+Sikh Empire|Sikh-Reich|73.2,31.2||1799|1848|6
+Nepal|Nepal|84.2,28.3||1768|2026|5
+Tibet|Tibet|88,31.8||1642|1950|14
+Kandy|Kandy|80.8,7.2||1590|1814|3
+Burma|Birma|96,21.3||1752|1885|7
+Siam|Siam|101,15.8||1500|1938|6
+Qing China|China der Qing|108,32||1644|1911|18
+Dutch East Indies|Niederländisch-Indien|113.5,-1||1800|1948|18
+Japan|Japan|138,36.4||1500|2026|8
+Aboriginal nations|Aboriginal-Nationen|134,-22.5||1500|1850|22
+Palawa|Palawa|146.6,-42.1||1500|1802|4
+Māori|Māori|175.5,-39||1500|1859|6
+India|Indien|78.8,23||1947|2026|16
+Pakistan|Pakistan|69,29.8||1947|2026|7
