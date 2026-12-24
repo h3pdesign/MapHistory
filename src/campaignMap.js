@@ -8,7 +8,7 @@ import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
 // same boxes, so that names below keep clear. map.controls offers one button for each campaign,
 // under the title given as a third argument.
 const halo='#fbf5e4'
-const dashes={r:[9,6],s:[2,6],t:[5,4]}
+const dashes={r:[9,6],s:[2,6],l:[14,5],t:[5,4]}
 // Turns the places of a route into a smooth line through all of them.
 export function smooth(points,steps=7){
   const n=points.length/2,out=[]
@@ -178,7 +178,7 @@ export function campaignMap(draw,file,title=['Campaigns','Feldzüge']){
     list.append(...buttons)
     key.append(...Object.values(data.sides).map(([colour,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',colour);return s}))
     const kinds=new Set(data.campaigns.flatMap(c=>c.routes.map(r=>r.kind)))
-    key.append(make('small',[['a','━▶ Advance','━▶ Vormarsch'],['r','╍▶ Retreat','╍▶ Rückzug'],['s','┈▶ By sea','┈▶ Zur See'],['t','╌▶ Journey, trade','╌▶ Reise, Handel'],['f','━━ Front','━━ Front']].filter(k=>kinds.has(k[0])).map(k=>k[1+german]).join('   ')))
+    key.append(make('small',[['a','━▶ Advance','━▶ Vormarsch'],['r','╍▶ Retreat','╍▶ Rückzug'],['s','┈▶ By sea','┈▶ Zur See'],['l','━ ━▶ By air','━ ━▶ Aus der Luft'],['t','╌▶ Journey, trade','╌▶ Reise, Handel'],['f','━━ Front','━━ Front']].filter(k=>kinds.has(k[0])).map(k=>k[1+german]).join('   ')))
     host.append(heading,list,key)
   }
   return {load,base,places,controls}
