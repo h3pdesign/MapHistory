@@ -357,7 +357,7 @@ def correct(shapes):shapes['Germiyanids']=shapes['Germiyanids'].intersection(box
 areas,tint,borders,limit=build(source,YEAR,[(r+'|').split('|') for r in realms.strip().splitlines()],window,correct)
 europe=unary_union([a.simplify(.02).buffer(.08,quad_segs=1) for _,a in areas])
 
-# Roads: 0 main, 1 other, 2 uncertain course, 3 Roman road where no medieval source is available.
+# Roads, for the named routes and the choice of towns. The map draws those of roads.py. 0 main, 1 other, 2 uncertain course, 3 Roman road where no medieval source is available.
 roads=[]
 def road(kind,line):
     roads.extend((kind,l) for l in parts(line,'LineString') if l.length)
@@ -477,17 +477,10 @@ def save(name,data):
     text=json.dumps(data,ensure_ascii=False,separators=(',',':'))
     (out/name).write_text(text)
     print(name,len(text)//1024,'KB,',len(gzip.compress(text.encode()))//1024,'KB compressed')
-overview=[]
-for kind in 0,3,1,2:
-    merged=linemerge([l for k,l in roads if k==kind])
-    overview+=[[kind]+pack(l.simplify(.02).coords,1000) for l in parts(merged,'LineString') if l.length>(0 if kind==0 else .12)]
 save('map.json',{
     'realms':[[r[1],r[2],*(at(r[3]) if r[3] else (0,0)),tint[i],rings(a,.02,1000,.003)] for i,(r,a) in enumerate(areas)],
     'borders':[[k]+pack(l.simplify(.004).coords,1000) for k,l in borders+limit],
-    'roads':overview,
     'routes':[[en,de,pack(l.simplify(.004).coords,1000)] for en,de,l in named],
     'places':places})
-save('detail.json',{
-    'realms':[rings(a,.003,10000,.0002) for _,a in areas],
-    'roads':[[k]+pack(l.simplify(.0012).coords,10000) for kind in (0,3,1,2) for k,l in [(kind,m) for m in parts(linemerge([l for k,l in roads if k==kind]),'LineString')]]})
+save('detail.json',{'realms':[rings(a,.003,10000,.0002) for _,a in areas]})
 print(collections.Counter(p[0] for p in places))

@@ -121,7 +121,7 @@ export function periodMap(draw,{maps,prepare,release}){
           layer.load().then(draw).catch(()=>armies.delete(map.id))
         }
       }
-      if(layer)list.push([layer,{...view,years,together:true,theme:map}])
+      if(layer)list.push([layer,{...view,years,together:true,theme:map,roads:null}])
     }
     return list
   }

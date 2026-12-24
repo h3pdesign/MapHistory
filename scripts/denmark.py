@@ -252,23 +252,10 @@ for u, polygons in islands(shores).items():
     for k, (result, unit) in enumerate(((coarse, 1000), (fine, 10000))):
         result[0][index[u]] = [pack(p.simplify(steps[u][k]).exterior.coords, unit) for p in polygons]
 
-# Roads, ferries and towns.
-print('roads and towns')
+# Towns. The roads come from scripts/roads.py.
+print('towns')
 region = box(7.9, 53.4, 15.6, 58.1)
 year = lambda text, other: int(text) if re.fullmatch(r'\d+', text or '') else other
-roads = []
-for e in csv.DictReader(open(source / 'viabundus/edges.csv', encoding='utf-8-sig')):
-    if e['type'] not in ('land', 'ferry') or not e['geometry'].startswith('LINESTRING'): continue
-    g = shapely.from_wkt(e['geometry'])
-    if g.intersects(region): roads.append((e['type'], int(e['zoomlevel']), year(e['fromyear'], 0), year(e['toyear'], 9999), g))
-groups = defaultdict(list)
-for kind, rank, first, last, g in roads: groups[1 if kind == 'ferry' else 0, rank, first, last].append(g)
-def ways(tolerance, unit):
-    rows = []
-    for key, parts in sorted(groups.items()):
-        s = linemerge(parts) if len(parts) > 1 else parts[0]
-        rows += [[*key, *pack(l.simplify(tolerance).coords, unit)] for l in getattr(s, 'geoms', [s])]
-    return rows
 
 GERMAN = {'København': 'Kopenhagen', 'Aabenraa': 'Apenrade', 'Åbenrå': 'Apenrade', 'Haderslev': 'Hadersleben', 'Tønder': 'Tondern', 'Sønderborg': 'Sonderburg', 'Helsingør': 'Helsingör', 'Ribe': 'Ripen',
           'Viborg': 'Wiborg', 'Møgeltønder': 'Mögeltondern', 'Højer': 'Hoyer', 'Ærøskøbing': 'Ærösköping', 'Nordborg': 'Norburg'}
@@ -347,7 +334,7 @@ def save(name, data):
     (out / f'{name}.json').write_text(text, encoding='utf-8')
     import gzip
     print(name, len(text) // 1000, 'kB', len(gzip.compress(text.encode())) // 1000, 'kB compressed')
-save('map', dict(units=list(index), statuses=STATUSES, periods=PERIODS, rows=rows, areas=coarse[0], borders=coarse[1], roads=ways(.002, 1000), towns=towns, sites=sites, posts=POSTS, rings=RINGS,
+save('map', dict(units=list(index), statuses=STATUSES, periods=PERIODS, rows=rows, areas=coarse[0], borders=coarse[1], towns=towns, sites=sites, posts=POSTS, rings=RINGS,
                  walls=[[first, *pack(p, 10000)] for first, p in WALLS], lakes=ponds(.002, 1000, .002)))
-save('detail', dict(areas=fine[0], borders=fine[1], roads=ways(.0003, 10000), rivers=streams(.0005, 10000, .03), lakes=ponds(.0003, 10000, .0001)))
+save('detail', dict(areas=fine[0], borders=fine[1], rivers=streams(.0005, 10000, .03), lakes=ponds(.0003, 10000, .0001)))
 save('monuments', monuments)

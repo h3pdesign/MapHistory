@@ -83,6 +83,8 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
   }
   const routes=(campaigns,{years,noRoutes})=>campaigns.flatMap(c=>c.routes).filter(r=>(!noRoutes||r.kind==='f')&&!hidden.has(r.side)&&(focus||!years||overlaps(r.years,years)))
   function base(ctx,view){
+    // The roads lie below the armies.
+    view.roads?.(ctx,true)
     if(!data)return
     const {size,seen,place}=begin(ctx,view),campaigns=visible(view.years,view.together),solid=strength(view.alpha)
     const calm=campaigns.length>3,shown=routes(campaigns,view),full=Math.max(1.6,Math.min(4.6,1.1+Math.log2(size/5)*.75))
