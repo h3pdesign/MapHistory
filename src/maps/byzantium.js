@@ -4,5 +4,6 @@ export default {
   area:{id:'B',name:['Byzantine Empire','Byzantinisches Reich'],view:[26,38.5,4.6]},
   // The plan of Constantinople.
   closeUps:[[28.8,40.9,29.15,41.15,16000]],
+  span:[569,1453],box:[-7.2,25.8,50.2,50.2],routes:'byzantium',
   load:()=>import('../empireMap.js').then(m=>draw=>m.empireMap(draw,'byzantium',565))
 }

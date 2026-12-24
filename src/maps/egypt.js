@@ -5,5 +5,6 @@ export default {
   rivers:[29.4,23.96,33.4,31.7],
   // Pyramids and temples need a closer zoom than towns do.
   closeUps:[[24.6,21.8,36.2,31.75,16000]],
+  span:[-3000,-30],box:[24.6,21.8,36.2,31.75],
   load:()=>import('../siteMap.js').then(m=>draw=>m.siteMap(draw,'egypt'))
 }

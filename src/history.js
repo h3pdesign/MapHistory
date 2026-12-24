@@ -75,7 +75,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   const scrub=q('eventScrub'),play=q('eraPlay'),results=q('historyResults'),count=q('historyCount')
   for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
   const lanes=q('eraLanes'),overview=q('eraOverview')
-  let range=null,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,listed=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null,topic=''
+  let range=null,preset=false,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,listed=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null,topic=''
   const region=()=>areas.find(a=>a.id===area.value)
   function home(){
     camera(...region().view)
@@ -95,7 +95,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     q('clearRoutes').hidden=!n
   }
   function labels(){
-    const a=area.value||'E'
+    const a=area.value||'A'
     area.replaceChildren(...areaGroups.map(({name,areas})=>{
       const group=make('optgroup')
       group.label=t(...name)
@@ -114,7 +114,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     panel.firstElementChild.textContent=t('Civilisation & region','Kulturraum & Region')
     search.placeholder=t('Event, person or place','Ereignis, Person oder Ort')
     panel.querySelector('label span').textContent=t('Highlights only','Nur Höhepunkte')
-    panel.querySelector(':scope>small').textContent=t('Selected events · approximate locations. Drag on the lower strip to choose years.','Auswahl · ungefähre Orte. Ziehen Sie auf dem unteren Streifen, um Jahre zu wählen.')
+    panel.querySelector(':scope>small').textContent=t('Selected events · approximate locations. Drag the timeline to move through the years. The lower strip chooses how many are visible.','Auswahl · ungefähre Orte. Ziehen Sie die Zeitleiste, um durch die Jahre zu gehen. Der untere Streifen bestimmt, wie viele sichtbar sind.')
     q('historyDB').textContent=t('Download SQLite','SQLite laden')
     routeLabel(routeCount)
     for(const [id,label] of Object.entries({historyArea:panel.firstElementChild.textContent,historySearch:search.placeholder,eraPrev:t('Previous event','Vorheriges Ereignis'),eraNext:t('Next event','Nächstes Ereignis'),eventScrub:t('Timeline','Zeitleiste'),eraOverview:t('Visible years: arrow keys move, plus and minus zoom','Sichtbare Jahre: Pfeiltasten verschieben, Plus und Minus zoomen'),hideEvent:t('Close','Schließen'),clearRoutes:t('Remove routes','Routen entfernen')})){
@@ -357,6 +357,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     draw()
   }
   function setRange(lo,hi){
+    preset=false
     const [first,last]=extent()
     lo=Math.max(first,Math.round(lo))||1
     hi=Math.min(last,Math.round(hi))||-1
@@ -377,6 +378,101 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       results.scrollTop=0
     }catch(e){count.textContent=t('Could not load timeline','Zeitleiste nicht verfügbar');console.error(e)}
   }
+  // Moves the visible years as a whole, up to the first or last event.
+  function shift([lo,hi],by){
+    const [first,last]=extent(),wide=hi-lo,from=Math.max(first,Math.min(last-wide,Math.round(lo+by)))
+    setRange(from,from+wide)
+  }
+  // The whole timeline has nowhere to move, so it first narrows to a century around this year.
+  function century(year){
+    const [first,last]=extent(),from=Math.max(first,Math.min(last-100,Math.round(year)-50))
+    if(last-first>100)setRange(from,from+100)
+  }
+  function scale([lo,hi],year,by){
+    const wide=Math.max(4,(hi-lo)*by),part=(year-lo)/(hi-lo||1)
+    setRange(year-part*wide,year+(1-part)*wide)
+  }
+  // The lanes scroll like a page: a finger, the mouse or the trackpad moves the years, two fingers zoom.
+  const touches=new Map()
+  let grab=null,gliding=0,dragged=false,queued=0
+  function halt(){
+    cancelAnimationFrame(gliding)
+    cancelAnimationFrame(queued)
+    gliding=queued=0
+  }
+  function hold(){
+    const [a,b]=[...touches.values()],[lo,hi]=span(),year=laneView.x.invert((b?(a+b)/2:a)-laneView.left)
+    grab={at:b?(a+b)/2:a,apart:b?Math.abs(a-b)||1:0,years:[lo,hi],year,trace:[]}
+  }
+  function follow(){
+    queued=0
+    const [a,b]=[...touches.values()],width=lanes.clientWidth-laneView.left
+    if(!grab||!scope.length)return
+    if(b)return scale(grab.years,grab.year,grab.apart/Math.max(12,Math.abs(a-b)))
+    if(!range){
+      century(grab.year)
+      grab.years=span();grab.at=a
+      return
+    }
+    shift(grab.years,(grab.at-a)/width*(grab.years[1]-grab.years[0]))
+  }
+  lanes.addEventListener('pointerdown',e=>{
+    if(!laneView||e.button)return
+    halt()
+    if(!touches.size)dragged=false
+    touches.set(e.pointerId,pointer(e,lanes))
+    hold()
+  })
+  lanes.addEventListener('pointermove',e=>{
+    if(!touches.has(e.pointerId))return
+    const x=pointer(e,lanes)
+    if(!dragged){
+      if(touches.size<2&&Math.abs(x-grab.at)<6)return
+      dragged=true
+      stop()
+      for(const id of touches.keys())lanes.setPointerCapture(id)
+    }
+    touches.set(e.pointerId,x)
+    grab.trace=[...grab.trace.filter(([time])=>e.timeStamp-time<90),[e.timeStamp,x]]
+    queued||=requestAnimationFrame(follow)
+  })
+  function letGo(e){
+    if(!touches.delete(e.pointerId))return
+    if(touches.size)return hold()
+    if(queued){cancelAnimationFrame(queued);queued=0}
+    const [first,last]=[grab.trace[0],grab.trace.at(-1)],time=last?last[0]-first[0]:0
+    let speed=time>15&&e.type==='pointerup'&&e.timeStamp-last[0]<60?(last[1]-first[1])/time:0
+    if(!dragged||!range||Math.abs(speed)<.15||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+    // The years glide on after a quick swipe.
+    const years=span(),width=lanes.clientWidth-laneView.left
+    let moved=0,before=performance.now()
+    const glide=now=>{
+      const gap=Math.min(50,now-before)
+      before=now
+      moved-=speed*gap
+      speed*=Math.exp(-gap/325)
+      shift(years,moved/width*(years[1]-years[0]))
+      gliding=visible&&Math.abs(speed)>.03?requestAnimationFrame(glide):0
+    }
+    gliding=requestAnimationFrame(glide)
+  }
+  lanes.addEventListener('pointerup',letGo)
+  lanes.addEventListener('pointercancel',letGo)
+  // Whole years would swallow small wheel steps, so these add up until they reach the next one.
+  let rolled=0
+  dock.addEventListener('wheel',e=>{
+    if(!scope.length||!laneView)return
+    e.preventDefault()
+    stop();halt()
+    const unit=e.deltaMode?e.deltaMode===1?16:100:1,delta=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*unit
+    const year=laneView.x.invert(pointer(e,lanes)-laneView.left)
+    if(e.ctrlKey||e.metaKey)return scale(span(),year,Math.exp(Math.max(-150,Math.min(150,delta))*.01))
+    if(!range)return century(year)
+    const years=span()
+    rolled+=delta/lanes.clientWidth*(years[1]-years[0])*.6
+    const by=Math.trunc(rolled)
+    if(by){rolled-=by;shift(years,by)}
+  },{passive:false})
   function pointer(event,canvas){
     return event.clientX-canvas.getBoundingClientRect().left
   }
@@ -396,12 +492,14 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     return best
   }
   lanes.onpointermove=e=>{
+    if(touches.size)return
     const row=rows.length&&nearest(e)
     lanes.title=row?date(row)+' · '+title(row):''
     lanes.style.cursor=row?'pointer':''
   }
   lanes.onclick=e=>{
     stop()
+    if(dragged){dragged=false;return}
     if(rows.length)choose(nearest(e))
   }
   overview.onpointerdown=e=>{
@@ -428,7 +526,13 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     overview.onpointerup=overview.onpointercancel=()=>{
       overview.onpointermove=null
       cancelAnimationFrame(frame)
-      if(to!==start)apply()
+      if(Math.abs(to-start)>4)apply()
+      else if(grip==='new'){
+        // A tap moves the visible years there.
+        const year=x.invert(start),[lo,hi]=span()
+        if(range)shift([lo,hi],year-(lo+hi)/2)
+        else century(year)
+      }
     }
   }
   overview.onkeydown=e=>{
@@ -544,7 +648,15 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     ctx.textBaseline='alphabetic'
     return boxes
   }
-  area.onchange=()=>{range=region().years||null;home();filter()}
+  function enter(){
+    // Years that the person chose stay when they turn to the whole world.
+    const kept=area.value==='A'&&!preset&&range
+    preset=!kept&&!search.value.trim()&&!!region().years
+    range=search.value.trim()?null:kept||region().years||null
+    home()
+    filter()
+  }
+  area.onchange=enter
   topics.onclick=e=>{
     const button=e.target.closest('button')
     if(!button)return
@@ -552,8 +664,13 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     for(const b of topics.children)b.setAttribute('aria-pressed',b.dataset.topic===topic)
     filter()
   }
-  major.onchange=search.oninput=filter
-  q('eraReset').onclick=()=>{stop();range=null;slice()}
+  major.onchange=filter
+  // A search looks through all years unless the person chose some.
+  search.oninput=()=>{
+    if(preset){range=null;preset=false}
+    filter()
+  }
+  q('eraReset').onclick=()=>{stop();halt();range=null;preset=false;slice()}
   q('eraPrev').onclick=()=>{stop();choose(rows[(selected?.index??0)-1])}
   q('eraNext').onclick=()=>{stop();choose(rows[(selected?.index??-1)+1])}
   q('hideEvent').onclick=()=>{stop();closeCard();list();q('eraPrev').disabled=true;q('eraNext').disabled=!rows.length}
@@ -585,8 +702,9 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     // Limits the timeline to these years, or shows all of them. Returns the visible years.
     setYears(lo,hi){
       stop()
+      preset=false
       range=lo&&scope.length?[Math.max(lo,Math.min(hi,extent()[0])),Math.min(hi,Math.max(lo,extent()[1]))]:null
       slice()
       return span()
-    },open(){visible=true;home();filter()},close(){stop();visible=false;version++;closeCard()}}
+    },open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;version++;closeCard()}}
 }

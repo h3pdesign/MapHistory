@@ -1,0 +1,204 @@
+import {geoInterpolate} from 'd3-geo'
+import {language} from './i18n.js'
+import {campaignMap,overlaps} from './campaignMap.js'
+import {expeditions,loadExpedition} from './catalogue.js'
+import {courseSections} from './voyage.js'
+import {begin,course,free,strength,write} from './vectorMap.js'
+
+// Every drawn map, route and expedition of the visible years at once, for regions without a map of
+// their own. The maps come from src/maps, see span, box and routes there. Only maps in view load, once
+// the timeline rests, and only the last few stay in memory.
+const REACH=200,LONG=1500,KEEP=8,PAUSE=160
+const ink={route:'#1f4a6b',halo:'#fbf5e4'},dashes={sea:[],land:[9,5],polar:[9,5],port:[1,4],river:[6,3,1,3]}
+const t=(en,de)=>language==='de'?de:en
+// A file without a span counts for a century from its year.
+export const spanOf=m=>m.span||m.area?.years||[m.year,m.year+99]
+const extent=([w,s,e,n])=>Math.max(0,e-w)*Math.max(0,n-s)
+const size=m=>m.box?extent(m.box):Infinity
+function covers({box:a},{box:b}){
+  if(!a||!b)return false
+  return extent([Math.max(a[0],b[0]),Math.max(a[1],b[1]),Math.min(a[2],b[2]),Math.min(a[3],b[3])])>.5*Math.min(extent(a),extent(b))
+}
+// The maps of the last 200 visible years, largest first. Each gets the part of these years that it
+// describes. Where one map ends before another of the same area, only its routes remain.
+// Views of most of history show the events alone.
+export function active(all,[from,to]){
+  if(to-from>LONG)return []
+  const years=[Math.max(from,to-REACH),to],gap=m=>Math.max(0,to-spanOf(m)[1]),full=[]
+  const found=all.filter(m=>overlaps(spanOf(m),years)).sort((a,b)=>gap(a)-gap(b))
+  return found.map(map=>{
+    const whole=!full.some(other=>gap(other)<gap(map)&&covers(other,map)),[first,last]=spanOf(map)
+    if(whole)full.push(map)
+    return {map,whole,years:[Math.max(first,years[0]),Math.min(last,to)]}
+  }).filter(({map,whole})=>whole||map.routes).sort((a,b)=>size(b.map)-size(a.map))
+}
+// First and last year of texts such as "c. 865–878" or "325–324 BCE".
+export function yearsOf(text){
+  const years=text.match(/\d+/g).map(n=>text.includes('BCE')?-n:+n)
+  return [years[0],years.at(-1)]
+}
+// Short pieces with their mode of travel, so that a voyage across the date line does not tear.
+export function pieces(geometry){
+  return courseSections(geometry).flatMap(({mode,coordinates})=>{
+    const line=[coordinates[0]],out=[]
+    coordinates.slice(1).forEach((end,i)=>{
+      const arc=geoInterpolate(coordinates[i],end),steps=Math.ceil(arc.distance*180/Math.PI/2)
+      for(let k=1;k<=steps;k++){
+        const [lon,lat]=arc(k/steps),before=line.at(-1)[0]
+        line.push([lon+360*Math.round((before-lon)/360),lat])
+      }
+    })
+    for(let i=0;i<line.length-1;i+=16)out.push(Object.assign(course(line.slice(i,i+17)),{mode}))
+    return out
+  })
+}
+
+export function periodMap(draw,{maps,prepare,release}){
+  const layers=new Map(),armies=new Map(),failed=new Set(),journeys=new Map(),batches=new Map(),boxes=new Map()
+  let key='',shown=[],trips=[],rows=null,wanted=new Set(),timer,host,api
+  // The timeline calls for many periods in passing. Only the one where it rests loads.
+  function want(id){
+    if(wanted.has(id)||failed.has(id))return
+    wanted.add(id)
+    clearTimeout(timer)
+    timer=setTimeout(fetchAll,PAUSE)
+  }
+  function fetchAll(){
+    for(const id of wanted){
+      const map=maps.find(m=>m.id===id)
+      if(map)prepare(id).then(layer=>{layers.set(id,layer);trim();draw()}).catch(()=>failed.add(id)).finally(()=>wanted.delete(id))
+    }
+    for(const row of trips)if(!journeys.has(row.id)){
+      journeys.set(row.id,null)
+      loadExpedition(row,batches).then(({path,modes})=>{
+        journeys.set(row.id,pieces({type:'MultiLineString',coordinates:path,modes}))
+        draw()
+      }).catch(()=>{batches.delete(row.page);journeys.delete(row.id)})
+    }
+  }
+  function trim(){
+    for(const id of layers.keys()){
+      if(layers.size<=KEEP)return
+      if(!shown.some(s=>s.map.id===id)){layers.delete(id);release(id)}
+    }
+  }
+  function update(years){
+    const next=years.join()
+    if(next===key)return
+    key=next
+    shown=active(maps,years)
+    failed.clear()
+    wanted.clear()
+    clearTimeout(timer)
+    choose(years)
+    explain(years)
+  }
+  function choose([from,to]){
+    const years=[Math.max(from,to-REACH),to]
+    trips=(to-from>LONG?[]:rows||[]).filter(row=>row.page!==null&&overlaps(row.span,years))
+    if(trips.some(row=>!journeys.has(row.id))){clearTimeout(timer);timer=setTimeout(fetchAll,PAUSE)}
+  }
+  function load(){
+    // Without the list of expeditions the maps still work.
+    expeditions().then(found=>{
+      rows=found.map(row=>({...row,span:yearsOf(row.years)}))
+      key=''
+      draw()
+    }).catch(()=>{})
+  }
+  const inView=(map,seen)=>{
+    if(!map.box)return true
+    const [w,s,e,n]=map.box
+    if(!boxes.has(map.id))boxes.set(map.id,course([[w,s],[e,n]]))
+    return seen(boxes.get(map.id))
+  }
+  // Calls run(layer,view) for every map in view that has arrived.
+  function each(ctx,view,run){
+    const {seen}=begin(ctx,view)
+    for(const {map,whole,years} of shown){
+      if(!inView(map,seen))continue
+      let layer
+      if(whole){
+        layer=layers.get(map.id)
+        if(!layer)want(map.id)
+        else{layers.delete(map.id);layers.set(map.id,layer)}
+      }else{
+        layer=armies.get(map.id)
+        if(!layer){
+          armies.set(map.id,layer=campaignMap(draw,map.routes))
+          layer.load().then(draw).catch(()=>armies.delete(map.id))
+        }
+      }
+      if(layer)run(layer,{...view,years,together:true})
+    }
+  }
+  function base(ctx,view){
+    if(!view.years)return
+    update(view.years)
+    each(ctx,view,(layer,own)=>layer.base(ctx,own))
+    const {seen,line}=begin(ctx,view),modes=new Map()
+    for(const row of trips)for(const piece of journeys.get(row.id)||[])if(seen(piece)){
+      if(!modes.has(piece.mode))modes.set(piece.mode,[])
+      modes.get(piece.mode).push(piece)
+    }
+    ctx.save()
+    ctx.lineJoin=ctx.lineCap='round'
+    ctx.globalAlpha=strength(view.alpha)
+    for(const [mode,items] of modes){
+      ctx.beginPath()
+      for(const item of items)line(item)
+      ctx.setLineDash([]);ctx.strokeStyle=ink.halo;ctx.lineWidth=3;ctx.stroke()
+      ctx.setLineDash(dashes[mode]||[]);ctx.strokeStyle=ink.route;ctx.lineWidth=1.5;ctx.stroke()
+    }
+    ctx.restore()
+  }
+  function places(ctx,view,taken=[]){
+    if(!view.years)return
+    each(ctx,view,(layer,own)=>layer.places(ctx,own,taken))
+    if(trips.length>6&&begin(ctx,view).size<5)return
+    const {place,seen}=begin(ctx,view),{w,h}=view,at=[0,0,0]
+    ctx.save()
+    ctx.globalAlpha=strength(view.alpha)
+    ctx.font='italic 600 11.5px Georgia,"Times New Roman",serif'
+    ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round'
+    for(const row of trips){
+      const near=(journeys.get(row.id)||[]).filter(seen),text=row[language],wide=ctx.measureText(text).width
+      for(const part of [.5,.3,.7,.1,.9]){
+        const piece=near[Math.floor(part*near.length)]
+        if(!piece)break
+        const v=piece[view.globe?'round':'flat'],i=Math.floor(v.length/6)*3
+        place(v,i,at)
+        const x=at[0]+7,y=at[1]-8,box=[x-2,y-8,x+wide+2,y+8]
+        if(at[2]<.05||x<2||x+wide>w-2||y<8||y>h-8||!free(taken,box))continue
+        taken.push(box)
+        write(ctx,text,x,y,ink.route,ink.halo)
+        break
+      }
+    }
+    ctx.restore()
+  }
+  // The maps of the period as buttons that move there.
+  function explain(years){
+    if(!host||!years)return
+    const make=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text})
+    const heading=make('div',t('Maps of these years','Karten dieser Jahre')),list=make('div',''),note=make('small','')
+    heading.className='atlasHeading';list.className='campaigns'
+    list.append(...shown.map(({map})=>{
+      const b=make('button',map.area?t(...map.area.name):t(...map.label))
+      b.onclick=()=>map.area&&api.camera(...map.area.view)
+      return b
+    }))
+    note.textContent=years[1]-years[0]>LONG?t('Drag across the timeline to choose a period. Its borders, routes and expeditions then appear.','Ziehen Sie über die Zeitleiste, um einen Zeitraum zu wählen. Dann erscheinen seine Grenzen, Routen und Expeditionen.')
+      :!shown.length?t('No borders are drawn for the end of this period. Move the timeline to see others.','Für das Ende dieses Zeitraums sind keine Grenzen gezeichnet. Verschieben Sie die Zeitleiste.')
+      :years[1]-years[0]>REACH?t('Borders at the end of the visible years, routes of the last 200.','Grenzen am Ende der sichtbaren Jahre, Routen der letzten 200.')
+      :t('Borders at the end of the visible years.','Grenzen am Ende der sichtbaren Jahre.')
+    host.replaceChildren(heading,list,note)
+  }
+  function controls(box,given){
+    host=box;api=given
+    key=''
+    draw()
+  }
+  const credit=()=>[...new Set(shown.flatMap(({map})=>map.credit.split(/ [·/] /)))].filter(name=>name!=='Natural Earth').join(' · ')||'MapHistory'
+  return {load,base,places,controls,credit}
+}

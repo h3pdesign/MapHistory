@@ -3,5 +3,6 @@ export default {
   author:'Seshat · Natural Earth · MapHistory',credit:'Seshat / MapHistory',source:'https://github.com/h3pdesign/MapHistory#great-northern-war',
   area:{id:'Q',name:['Great Northern War','Großer Nordischer Krieg'],view:[23,56.5,3.6]},
   closeUps:[[4,43,48,71,480]],
+  span:[1700,1721],box:[2,43,50,71],routes:'northern',
   load:()=>import('../realmsMap.js').then(m=>draw=>m.realmsMap(draw,'northern'))
 }

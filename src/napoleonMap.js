@@ -66,7 +66,7 @@ export function napoleonMap(draw){
   // Names of routes, states and towns. Names keep clear of the boxes already in use.
   function places(ctx,view,boxes=[]){
     if(!map)return
-    const taken=[...boxes]
+    const taken=boxes
     campaigns.places(ctx,view,taken)
     const {size,place}=begin(ctx,view),{globe,w,h}=view,solid=strength(view.alpha),german=Number(language==='de')
     ctx.save()
