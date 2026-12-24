@@ -149,7 +149,7 @@ struct MapPartView: View {
                         if part.tag=="summary" {Image(systemName:"chevron.down").font(.system(size:18))}
                         content
                     }
-                }.buttonStyle(.tv(on:part.on==true))
+                }.buttonStyle(.tv(on:part.on==true,wraps:true))
             }
         case "canvas": picture
         case "h2","h3": Text(plain).font(.story(34)).fixedSize(horizontal:false,vertical:true)

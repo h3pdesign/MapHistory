@@ -552,6 +552,9 @@ private struct PhaseList: View {
     let model:BattleModel
     let battle:Battle
     let tr:Lang
+    /// Battles of several days have times with dates, which need a line of their own.
+    private var dated:Bool {battle.phases.contains { tr($0.time).count>8 }}
+    private var layout:AnyLayout {dated ? AnyLayout(VStackLayout(alignment:.leading,spacing:2)):AnyLayout(HStackLayout(alignment:.firstTextBaseline,spacing:16))}
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
@@ -559,11 +562,10 @@ private struct PhaseList: View {
                     Text(tr("Approximate times","Ungefähre Zeiten")).font(.small).foregroundStyle(Color.quiet)
                     ForEach(battle.phases.indices,id:\.self) { i in
                         Button {model.seek(Double(i))} label: {
-                            HStack(alignment:.firstTextBaseline,spacing:16) {
-                                Text(tr(battle.phases[i].time)).font(.small).monospacedDigit().frame(width:92,alignment:.leading).opacity(0.75)
+                            layout {
+                                Text(tr(battle.phases[i].time)).font(.small).monospacedDigit().frame(width:dated ? nil:92,alignment:.leading).opacity(0.75)
                                 Text(tr(battle.phases[i].name))
-                                Spacer(minLength:0)
-                            }
+                            }.frame(maxWidth:.infinity,alignment:.leading)
                         }.buttonStyle(.tv(.row,on:model.phase==i)).id(i)
                     }
                 }.padding(.vertical,8).padding(.horizontal,14).padding(.bottom,60)

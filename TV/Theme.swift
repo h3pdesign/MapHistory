@@ -58,6 +58,8 @@ struct TVButton: ButtonStyle {
     enum Look {case plain,prominent,row}
     var look=Look.plain
     var on=false
+    /// Long names take a second line.
+    var wraps=false
     func makeBody(configuration:Configuration)->some View {Face(style:self,configuration:configuration)}
 
     private struct Face: View {
@@ -71,10 +73,10 @@ struct TVButton: ButtonStyle {
             let shape=RoundedRectangle(cornerRadius:style.look == .row ? 12:14)
             configuration.label
                 .font(.label)
-                .lineLimit(style.look == .row ? 2:1)
+                .lineLimit(style.look == .row || style.wraps ? 2:1).multilineTextAlignment(.leading)
                 .foregroundStyle(filled ? .white:style.on ? Color.accent:.ink)
                 .padding(.horizontal,style.look == .row ? 16:22)
-                .padding(.vertical,style.look == .row ? 12:0)
+                .padding(.vertical,style.look == .row ? 12:style.wraps ? 6:0)
                 .frame(minWidth:58,minHeight:58)
                 .background(fill,in:shape)
                 .overlay {shape.strokeBorder(focused ? Color.white:style.on ? .accent:.edge,lineWidth:focused ? 3:style.look == .row && !style.on ? 0:1.5)}
@@ -88,7 +90,7 @@ struct TVButton: ButtonStyle {
 extension ButtonStyle where Self == TVButton {
     static var tv:TVButton {TVButton()}
     static func tv(_ look:TVButton.Look,on:Bool=false)->TVButton {TVButton(look:look,on:on)}
-    static func tv(on:Bool)->TVButton {TVButton(on:on)}
+    static func tv(on:Bool,wraps:Bool=false)->TVButton {TVButton(on:on,wraps:wraps)}
 }
 
 struct IconButton: View {
@@ -286,21 +288,23 @@ struct CoverButton: ButtonStyle {
 /// Lays out buttons of different widths in rows.
 struct Flow: Layout {
     var spacing=12.0
-    private func rows(_ width:Double,_ views:Subviews)->(points:[CGPoint],size:CGSize) {
-        var points:[CGPoint]=[],x=0.0,y=0.0,line=0.0,wide=0.0
+    private func rows(_ width:Double,_ views:Subviews)->(frames:[CGRect],size:CGSize) {
+        var frames:[CGRect]=[],x=0.0,y=0.0,line=0.0,wide=0.0
         for view in views {
-            let s=view.sizeThatFits(.unspecified)
+            var s=view.sizeThatFits(.unspecified)
+            // Wider than a whole row: the text wraps.
+            if s.width>width {s=view.sizeThatFits(ProposedViewSize(width:width,height:nil))}
             if x>0,x+s.width>width {x=0;y+=line+spacing;line=0}
-            points.append(CGPoint(x:x,y:y))
+            frames.append(CGRect(origin:CGPoint(x:x,y:y),size:s))
             wide=max(wide,x+s.width);line=max(line,s.height)
             x+=s.width+spacing
         }
-        return (points,CGSize(width:wide,height:y+line))
+        return (frames,CGSize(width:wide,height:y+line))
     }
     func sizeThatFits(proposal:ProposedViewSize,subviews:Subviews,cache:inout ())->CGSize {rows(proposal.width ?? .infinity,subviews).size}
     func placeSubviews(in bounds:CGRect,proposal:ProposedViewSize,subviews:Subviews,cache:inout ()) {
-        for (view,p) in zip(subviews,rows(bounds.width,subviews).points) {
-            view.place(at:CGPoint(x:bounds.minX+p.x,y:bounds.minY+p.y),proposal:.unspecified)
+        for (view,f) in zip(subviews,rows(bounds.width,subviews).frames) {
+            view.place(at:CGPoint(x:bounds.minX+f.minX,y:bounds.minY+f.minY),proposal:ProposedViewSize(f.size))
         }
     }
 }
