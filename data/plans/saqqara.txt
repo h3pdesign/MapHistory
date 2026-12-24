@@ -1,0 +1,69 @@
+# Saqqara and Abusir, the cemetery of Memphis. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Outlines from OpenStreetMap. Kings after the chronology of the Metropolitan Museum.
+g|9|-3000||?|-||poly:31.2210,29.8818 31.2235,29.8800 31.2256,29.8760 31.2256,29.8700 31.2215,29.8650 31.2170,29.8640 31.2080,29.8650 31.2070,29.8720 31.2075,29.8785 31.2150,29.8800
+g|9|-2500||?|-||poly:31.1925,29.9048 31.1965,29.9040 31.2055,29.8990 31.2068,29.8960 31.2040,29.8925 31.2000,29.8920 31.1970,29.8985 31.1925,29.9025
+g|9|-2480||?|-||poly:31.2095,29.8425 31.2150,29.8425 31.2210,29.8560 31.2240,29.8550 31.2235,29.8480 31.2175,29.8370 31.2110,29.8370
+g|9|-1770||?|-||poly:31.2205,29.8345 31.2250,29.8345 31.2250,29.8290 31.2205,29.8290
+j|0|-3000|||Saqqara|Sakkara|l:31.21900,29.87050
+j|0|-2500|||Abusir|Abusir|l:31.20080,29.89680
+j|1|-2480|||South Saqqara|Sakkara-Süd|l:31.21700,29.84600
+# First Dynasty tombs of high officials along the edge of the desert
+n|1|-3000||?|Tombs of the First Dynasty|Gräber der 1. Dynastie|rect:31.22205,29.87965,57,26,170+rect:31.22180,29.88030,49,20,170+rect:31.22230,29.87905,50,20,170+rect:31.22155,29.88095,56,25,170
+# Djoser
+w|0|-2630||~|Enclosure of Djoser|Umfassungsmauer des Djoser|line:31.21530,29.87391 31.21809,29.87375 31.21773,29.86893 31.21555,29.86904 31.21530,29.87391
+p|0|-2630|||Step Pyramid of Djoser|Stufenpyramide des Djoser|square:31.21656,29.87121
+t|2|-2630|||Mortuary temple of Djoser|Totentempel des Djoser|at:31.21665,29.87184
+x|2|-2630|||South Tomb|Südgrab|at:31.21610,29.86925
+x|2|-2630|||Heb-sed court|Heb-sed-Hof|at:31.21770,29.87032+at:31.21726,29.87028
+x|2|-2630|||House of the South|Haus des Südens|at:31.21765,29.87150
+x|2|-2630|||House of the North|Haus des Nordens|at:31.21754,29.87205
+x|2|-2630|||Entrance colonnade|Eingangskolonnade|at:31.21743,29.86917
+p|1|-2610|||Unfinished pyramid of Sekhemkhet|Unvollendete Pyramide des Sechemchet|square:31.21364,29.86623
+w|1|-2650||?|Gisr el-Mudir, the Great Enclosure|Gisr el-Mudir, die Große Umfassung|rect:31.20950,29.86850,650,350,172
+# Fourth and Fifth Dynasty
+x|1|-2472|||Mastabat el-Fara'un, tomb of Shepseskaf|Mastabat el-Faraun, Grab des Schepseskaf|at:31.21528,29.83894
+p|1|-2465|||Pyramid of Userkaf|Pyramide des Userkaf|square:31.21888,29.87342
+t|3|-2465|||Mortuary temple of Userkaf|Totentempel des Userkaf|at:31.21860,29.87273
+p|1|-2380|||Pyramid of Djedkare Isesi|Pyramide des Djedkare Isesi|square:31.22095,29.85096
+p|1|-2353|||Pyramid of Unas|Pyramide des Unas|square:31.21494,29.86819
+t|2|-2353||~|Mortuary temple of Unas|Totentempel des Unas|rect:31.21562,29.86819,72,45,90
+r|1|-2353||~|Causeway of Unas|Aufweg des Unas|line:31.21600,29.86819 31.21730,29.86815 31.21880,29.86795 31.21960,29.86788 31.22080,29.86765 31.22260,29.86730
+t|2|-2353||?|Valley temple of Unas|Taltempel des Unas|rect:31.22285,29.86725,60,40,100
+n|2|-2440|||Tomb of Ti|Grab des Ti|at:31.21192,29.87759
+n|2|-2370|||Tomb of Ptahhotep|Grab des Ptahhotep|at:31.21342,29.87327
+n|3|-2340|||Tomb of Princess Idut|Grab der Prinzessin Idut|at:31.21627,29.86880
+# Sixth Dynasty
+p|1|-2323|||Pyramid of Teti|Pyramide des Teti|square:31.22176,29.87516
+n|2|-2320|||Tomb of Mereruka|Grab des Mereruka|at:31.22119,29.87579
+n|2|-2320|||Tomb of Kagemni|Grab des Kagemni|at:31.22153,29.87589
+p|1|-2289|||Pyramid of Pepi I|Pyramide Pepis I.|square:31.21899,29.85443
+p|2|-2255||~|Pyramid of Merenre|Pyramide des Merenre|rect:31.21536,29.85067,78,78,0
+p|1|-2246|||Pyramid of Pepi II|Pyramide Pepis II.|square:31.21351,29.84029
+# Middle and New Kingdom
+p|2|-1760|||Pyramid of Khendjer|Pyramide des Chendjer|square:31.22395,29.83237
+p|2|-1750||~|Unfinished pyramid|Unvollendete Pyramide|square:31.22241,29.83065
+n|1|-1330||~|Tombs of Horemheb, Maya and Tia|Gräber von Haremhab, Maja und Tia|rect:31.21700,29.86605,110,60,90
+n|2|-1340|||Tomb of Meryneith|Grab des Meryneith|at:31.21747,29.86607
+t|0|-1360|||Serapeum, tombs of the Apis bulls|Serapeum, Gräber der Apisstiere|at:31.20958,29.87594
+r|1|-370||~|Avenue of sphinxes to the Serapeum|Sphingenallee zum Serapeum|line:31.21120,29.87605 31.21350,29.87520 31.21600,29.87465 31.21950,29.87440 31.22280,29.87420
+t|1|-600||?|Anubieion|Anubieion|rect:31.22365,29.87470,250,250,172
+t|1|-600||?|Bubasteion, sanctuary of Bastet|Bubasteion, Heiligtum der Bastet|rect:31.22360,29.87180,325,275,172
+x|2|480|850|~|Monastery of Apa Jeremiah|Kloster des Apa Jeremias|rect:31.22010,29.86630,160,120,100
+# Abusir
+t|1|-2465|||Sun temple of Userkaf|Sonnenheiligtum des Userkaf|at:31.19917,29.90005
+p|1|-2458|||Pyramid of Sahure|Pyramide des Sahure|square:31.20339,29.89754
+t|3|-2458||~|Mortuary temple of Sahure|Totentempel des Sahure|rect:31.20425,29.89754,75,45,90
+r|2|-2458||~|Causeway of Sahure|Aufweg des Sahure|line:31.20465,29.89754 31.20690,29.89835
+p|1|-2446|||Pyramid of Neferirkare|Pyramide des Neferirkare|square:31.20243,29.89497
+p|2|-2425|||Unfinished pyramid of Neferefre|Unvollendete Pyramide des Neferefre|square:31.20169,29.89371
+p|1|-2420|||Pyramid of Niuserre|Pyramide des Niuserre|square:31.20363,29.89554
+r|2|-2420||~|Causeway of Niuserre|Aufweg des Niuserre|line:31.20410,29.89530 31.20700,29.89690
+n|2|-2420|||Tomb of Ptahshepses|Grab des Ptahschepses|at:31.20457,29.89654
+t|1|-2420|||Sun temple of Niuserre|Sonnenheiligtum des Niuserre|at:31.19408,29.90402
+# Unnamed tombs
+z|9|-2400|||||poly:31.2205,29.8773 31.2240,29.8773 31.2240,29.8752 31.2205,29.8756
+z|9|-2400|||||poly:31.2140,29.8691 31.2181,29.8691 31.2181,29.8675 31.2140,29.8677
+z|9|-1330|||||poly:31.2162,29.8668 31.2180,29.8662 31.2180,29.8656 31.2162,29.8656
+z|9|-2630|||||poly:31.2150,29.8740 31.2182,29.8740 31.2179,29.8690 31.2155,29.8690
+z|9|-1770|||||poly:31.2215,29.8335 31.2250,29.8335 31.2250,29.8298 31.2215,29.8298

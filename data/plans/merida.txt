@@ -1,0 +1,26 @@
+# Mérida. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+g|9|-25||~|-||poly:-6.3476,38.9147 -6.3488,38.9158 -6.3498,38.9177 -6.3490,38.9195 -6.3465,38.9203 -6.3430,38.9197 -6.3400,38.9190 -6.3372,38.9178 -6.3366,38.9160 -6.3378,38.9140 -6.3390,38.9122 -6.3410,38.9113 -6.3432,38.9113 -6.3452,38.9125
+h|0||||Guadiana (Anas)||water:Río Guadiana
+h|2||||Albarregas (Barraeca)||basin:Río Albarregas
+w|0|-25||~|City wall|Stadtmauer|line:-6.3476,38.9147 -6.3488,38.9158 -6.3498,38.9177 -6.3490,38.9195 -6.3465,38.9203 -6.3430,38.9197 -6.3400,38.9190 -6.3372,38.9178 -6.3366,38.9160 -6.3378,38.9140 -6.3390,38.9122 -6.3410,38.9113 -6.3432,38.9113 -6.3452,38.9125 -6.3476,38.9147
+x|0|-25|||Roman bridge|Römische Brücke|osm:Puente Romano@-6.3515,38.9128
+x|1|-10|||Bridge over the Albarregas|Brücke über den Albarregas|way:-6.35000,38.92435 -6.34830,38.92325,8
+x|2|-25|||River embankment|Uferdamm|walls:Dique romano
+r|0|-25||~|Decumanus maximus||line:-6.3476,38.9150 -6.3452,38.9161 -6.3420,38.9181 -6.3402,38.9190
+r|0|-25||~|Cardo maximus||line:-6.3472,38.9203 -6.3455,38.9180 -6.3440,38.9150 -6.3425,38.9114
+s|0|-15||~|Theatre|Theater|theatre:-6.33861,38.91532,87,220
+s|0|-8|||Amphitheatre|Amphitheater|osm:Anfiteatro Romano
+s|0|20|||Circus|Circus|poly:-6.332901,38.920574 -6.332279,38.920566 -6.331936,38.920583 -6.331859,38.920626 -6.330355,38.920703 -6.329537,38.920571 -6.329288,38.920563 -6.328957,38.920573 -6.329422,38.919618 -6.333402,38.919418 -6.334225,38.919397 -6.334399,38.919442 -6.335026,38.920137 -6.334344,38.920457 -6.333947,38.920567 -6.333693,38.920603 -6.333219,38.920621 -6.333227,38.920677 -6.333225,38.920715 -6.333217,38.920730 -6.333196,38.920742 -6.333174,38.920746 -6.333098,38.920803
+t|0|10|||Temple of Diana|Dianatempel|poly:-6.344562,38.916604 -6.344336,38.916375 -6.344170,38.916469 -6.344392,38.916700
+a|0|10||~|Forum of the colony|Forum der Kolonie|rect:-6.34410,38.91640,140,110,28
+x|2|50|||Portico of the forum|Portikus des Forums|poly:-6.343108,38.916676 -6.343249,38.916819 -6.342931,38.917007 -6.342805,38.916886
+a|1|30||~|Provincial forum|Provinzialforum|l:-6.34580,38.91770
+x|0|30|||Arch of Trajan|Trajansbogen|poly:-6.346500,38.917818 -6.346471,38.917786 -6.346356,38.917851 -6.346386,38.917882
+b|0|100|||House of the Mithraeum|Haus des Mithräums|osm:Casa del Mitreo
+b|1|90|||House of the Amphitheatre|Haus des Amphitheaters|poly:-6.338768,38.917392 -6.338530,38.917361 -6.338305,38.917297 -6.338170,38.917189 -6.337836,38.917550 -6.337552,38.917703 -6.336978,38.918413 -6.336704,38.918389 -6.336766,38.917884 -6.336299,38.917843 -6.336481,38.916822 -6.336632,38.916772 -6.337157,38.917022 -6.337640,38.917022 -6.338252,38.916947 -6.338789,38.917180 -6.339271,38.916822 -6.339389,38.916888 -6.338938,38.917347
+m|2|100|||Baths in the north|Thermen im Norden|poly:-6.335158,38.921113 -6.334859,38.921135 -6.334757,38.920590 -6.335087,38.920459
+j|1|-25|||Morería quarter|Viertel Morería|l:-6.34890,38.91650
+q|0|100|||Aqueduct Los Milagros|Aquädukt Los Milagros|walls:Acueducto de los Milagros+walls:Acueducto de Los Milagros
+q|1|50|||Aqueduct San Lázaro|Aquädukt San Lázaro|walls:Acueducto de San Lázaro
+t|0|320||~|Basilica of Saint Eulalia|Basilika Santa Eulalia|osm:Basílica de Santa Eulalia

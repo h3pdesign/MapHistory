@@ -1,0 +1,42 @@
+# Tikal, Maya Yax Mutal. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Outlines are surveyed. The edge of the centre is drawn round the known groups; houses reached several kilometres further.
+g|9|-350|||-||round:-89.6322,17.2255 -89.6300,17.2172 -89.6235,17.2170 -89.6165,17.2128 -89.6130,17.2130 -89.6135,17.2165 -89.6165,17.2215 -89.6172,17.2268 -89.6195,17.2315 -89.6235,17.2318 -89.6262,17.2272
+h|2|250||?|Palace Reservoir|Palaststausee|oval:-89.62265,17.22035,190,45,97
+h|3|250||?|Temple Reservoir|Tempelstausee|oval:-89.62440,17.22075,90,40,60
+# Causeways, now paths, with their modern names
+r|0|700|||Maudslay Causeway|Maudslay-Damm|road:Maudslay Causeway
+r|0|700|||Maler Causeway|Maler-Damm|road:Mahler Causeway
+r|0|700|||Tozzer Causeway|Tozzer-Damm|road:Tozzer Causeway
+r|0|735|||Méndez Causeway|Méndez-Damm|road:Mendez Causeway
+a|0|-150|||Great Plaza|Großer Platz|at:-89.62362,17.22201
+a|2|600|||West Plaza|Westplatz|at:-89.62462,17.22265,5000
+a|2|700|||Plaza of the Seven Temples|Platz der Sieben Tempel|at:-89.62582,17.21977,5000
+f|1|-350||~|North Acropolis|Nordakropolis|osm:Acrópolis del Norte
+f|1|360||~|Central Acropolis|Zentralakropolis|osm:Acrópolis Central
+f|1|700|||South Acropolis|Südakropolis|osm:Acrópolis Sur
+z|9|-350|||||poly:-89.6242,17.2234 -89.6229,17.2234 -89.6229,17.2224 -89.6242,17.2224
+z|9|360|||||poly:-89.6241,17.2218 -89.6215,17.2218 -89.6215,17.2200 -89.6241,17.2200
+n|0|740|||Temple I, of the Great Jaguar|Tempel I, des Großen Jaguars|with:-89.62306,17.22205
+t|0|700|||Temple II, of the Masks|Tempel II, der Masken|with:-89.62415,17.22221
+t|0|810|||Temple III, of the Jaguar Priest|Tempel III, des Jaguarpriesters|with:-89.62606,17.22199
+t|0|741|||Temple IV, of the Two-headed Serpent|Tempel IV, der Doppelköpfigen Schlange|with:-89.62987,17.22370
+t|0|600|||Temple V|Tempel V|with:-89.62373,17.21970
+t|0|735|||Temple VI, of the Inscriptions|Tempel VI, der Inschriften|with:-89.61447,17.21451
+s|2|650|||Ball court|Ballspielplatz|at:-89.62321,17.22180+at:-89.62310,17.22178
+a|2|700||?|East Plaza with the market|Ostplatz mit dem Markt|rect:-89.62215,17.22225,95,80,10
+b|2|700|||Structure 5D-15|Bau 5D-15|at:-89.62452,17.22329
+b|1|700|||Bat Palace|Fledermauspalast|with:-89.62760,17.22197
+# Lost World and the temples beside it
+t|0|-500|300|~|Lost World Pyramid, early stages|Pyramide der Verlorenen Welt, frühe Bauten|with:-89.62725,17.22000
+t|0|301|||Lost World Pyramid|Pyramide der Verlorenen Welt|with:-89.62725,17.22000
+t|1|350|||Temple 5C-49, in the style of Teotihuacan|Tempel 5C-49, im Stil von Teotihuacan|with:-89.62797,17.22070
+t|2|700|||Seven Temples|Sieben Tempel|at:-89.62541,17.21931+at:-89.62540,17.21943+at:-89.62538,17.21954+at:-89.62538,17.21970+at:-89.62534,17.21987+at:-89.62533,17.21999+at:-89.62532,17.22009
+z|9|300|||||poly:-89.6288,17.2224 -89.6257,17.2224 -89.6257,17.2184 -89.6288,17.2184
+# Twin pyramids, each group for the end of a period of twenty years
+t|1|771|||Twin Pyramids, Group Q|Zwillingspyramiden, Gruppe Q|with:-89.61989,17.22527+with:-89.61890,17.22515
+x|3|771|||Stela enclosure|Stelenhof|at:-89.61935,17.22561
+x|3|771|||Nine-door palace|Palast der neun Türen|at:-89.61945,17.22468
+t|1|790|||Twin Pyramids, Group R|Zwillingspyramiden, Gruppe R|at:-89.62114,17.22534+at:-89.62027,17.22531
+t|1|700|||North Group (Group H)|Nordgruppe (Gruppe H)|with:-89.62179,17.22972+with:-89.62158,17.22915
+b|1|700|||Group G|Gruppe G|with:-89.62001,17.21888

@@ -1,0 +1,18 @@
+# Elephantine and Aswan. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Outlines from OpenStreetMap and Pleiades. The temples of Satet and Khnum are only roughly placed.
+g|9|-3200||~|-||poly:32.88470,24.08420 32.88540,24.08350 32.88640,24.08340 32.88710,24.08390 32.88740,24.08480 32.88680,24.08560 32.88560,24.08630 32.88470,24.08570
+h|0||||Nile|Nil|water:النيل
+j|0|-3200||~|Elephantine|Elephantine|l:32.88560,24.08470
+j|0|-750|||Syene, today Aswan|Syene, heute Assuan|l:32.89600,24.08600
+j|1|-2300|-1700||Qubbet el-Hawa, tombs of the governors|Qubbet el-Hawa, Gräber der Gaufürsten|l:32.89010,24.10280
+p|1|-2600|||Small step pyramid|Kleine Stufenpyramide|square:32.88558,24.08566
+t|0|-3000||?|Temple of Satet|Satet-Tempel|rect:32.88645,24.08455,30,20,110
+t|0|-1950||?|Temple of Khnum|Chnum-Tempel|rect:32.88590,24.08395,110,40,115
+t|1|-1950|||Sanctuary of Heqaib|Heiligtum des Heqaib|poly:32.886237,24.084830 32.886371,24.084937 32.886230,24.085085 32.886096,24.084978
+x|1|-30|||Nilometer of the temple of Khnum|Nilometer des Chnum-Tempels|at:32.88658,24.08352
+x|2|-30||~|Nilometer of Satet|Nilometer der Satet|l:32.88715,24.08470
+w|2|-2900||~|Town wall|Stadtmauer|line:32.88539,24.08398 32.88488,24.08454 32.88470,24.08532 32.88471,24.08559
+x|1|-1450||~|Unfinished obelisk|Unvollendeter Obelisk|poly:32.895636,24.076996 32.895593,24.076996 32.895250,24.076881 32.895259,24.076846 32.895309,24.076851 32.895432,24.076898 32.895528,24.076927 32.895583,24.076957 32.895635,24.076979
+x|2|550|1300|~|Monastery of Saint Simeon|Simeonskloster|l:32.88393,24.09874
+z|9|-2300|||||poly:32.8890,24.1005 32.8915,24.1005 32.8915,24.1035 32.8890,24.1035

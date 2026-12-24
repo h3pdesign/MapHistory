@@ -1,0 +1,876 @@
+# Greek and Roman aqueducts for scripts/aqueducts.py, which explains the format.
+
+source stats | Longest Roman aqueducts, W. D. Schram | http://www.romanaqueducts.info/aquastat/aquastatlength.htm
+source water | Aqueducts from Prehistoric to Medieval Times, Water 2013 | https://www.mdpi.com/2073-4441/5/4/1996
+source frontinus | Frontinus, The Water Supply of Rome | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html
+source siphons | Siphons in aqueducts, W. D. Schram | http://www.romanaqueducts.info/siphons/siphons.htm
+source ephesus | G. Wiplinger, Water for Roman Ephesus | https://www.babesch.org/new_site/wp-content/uploads/2023/01/BABESCH_Byvanck_Lecture_2019_Wiplinger.pdf
+source athens | The aqueducts of Athens, W. D. Schram | http://www.romanaqueducts.info/aquasite/athens1/index.html
+source merida | The aqueducts of Mérida, W. D. Schram | http://www.romanaqueducts.info/aquasite/merida/index.html
+source lyon | The dating of the aqueducts of Lyon, Gallia 2023 | https://doi.org/10.4000/11udb
+source nimes | The aqueduct of Nîmes, W. D. Schram | http://www.romanaqueducts.info/aquasite/nimes/
+source segovia | The aqueduct of Segovia, W. D. Schram | http://www.romanaqueducts.info/aquasite/segovia/
+source patara | The aqueduct of Patara, W. D. Schram | http://www.romanaqueducts.info/aquasite/patara/index.html
+source perge | The aqueducts of Perge, W. D. Schram | http://www.romanaqueducts.info/aquasite/perge/index.html
+source side | The aqueduct of Side, W. D. Schram | http://www.romanaqueducts.info/aquasite/side/index.html
+source frejus | The aqueduct of Fréjus, W. D. Schram | http://www.romanaqueducts.info/aquasite/frejus/index.html
+source paris | Paris, a Roman City, French Ministry of Culture | https://archeologie.culture.gouv.fr/paris/en/sources-and-destination
+source arles | Arles and Barbegal, W. D. Schram | http://www.romanaqueducts.info/aquasite/arlesb/index.html
+source mainz | The aqueduct of Mainz, W. D. Schram | http://www.romanaqueducts.info/aquasite/mainz/index.html
+source trier | The aqueduct of Trier, W. D. Schram | http://www.romanaqueducts.info/aquasite/trier/index.html
+source samos | The Roman aqueduct of Samos, W. D. Schram | http://www.romanaqueducts.info/aquasite/samosroman/index.html
+source jerusalem | The aqueducts of Jerusalem, W. D. Schram | http://www.romanaqueducts.info/aquasite/jerusalemAq2/index.html
+source cherchell | The aqueduct of Cherchell, W. D. Schram | http://www.romanaqueducts.info/aquasite/cherchell/index.html
+source cella | Albarracín to Cella, W. D. Schram | http://www.romanaqueducts.info/aquasite/cella/index.html
+source caesarea | The Infrastructure of Caesarea Maritima, World History Encyclopedia | https://www.worldhistory.org/article/2313/the-infrastructure-of-caesarea-maritima/
+source split | Diocletian’s Palace, UNESCO | https://whc.unesco.org/en/tentativelists/2015/
+source tarragona | Museum of History, Tarragona | https://www.tarragona.cat/patrimoni/museu-historia/monuments/laqueducte-del-francoli
+source cologne | The Eifel aqueduct, LVR | https://bodendenkmalpflege.lvr.de/de/aktuelles/presse/2018_1/2018_11_20_2.html
+source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.science/hal-03089168v1/document
+source reims | Water in Reims through the ages, Museums of Reims | https://musees-reims.fr/IMG/pdf/le_petit_journal_-_comme_un_remois_dans_l_eau__une_histoire_de_l_eau_a_r.pdf
+source rodez | Excavation at Luc-la-Primaube, Inrap | https://www.inrap.fr/sites/inrap.fr/files/atoms/files/cp_luc-la-primaube.pdf
+source besancon | The aqueduct of Arcier, French Ministry of Culture | https://www.culture.gouv.fr/Media/Medias-creation-rapide/Brochure-archeologie-DRAC-BFC_Aqueduc-d-arcier-n-2.pdf
+source gisacum | Gisacum, teachers’ file | https://www.arretetonchar.fr/wp-content/uploads/2024/10/Gisacum-27-Dossier-pedagogique.pdf
+source tongeren | The Roman aqueduct of Tongeren, Flanders Heritage | https://oar.onroerenderfgoed.be/publicaties/RELT/4/RELT004-003.pdf
+source aachen | Roman water pipe in Lothringerstraße, Aachen | https://wir-frankenberger.de/lothringer-strasse-archaeologen-machen-seltenen-fund/
+source aquincum | The Roman Aqueduct of Aquincum, Hungarian Cultural Studies 2021 | https://epa.oszk.hu/04900/04976/00014/pdf/EPA04976_hungarian_cultural_studies_2021_001-019.pdf
+source vindonissa | Water main, Museum Aargau | https://www.museumaargau.ch/en/legionary-trail/roman-sites/water-main-aquaeductus
+source volubilis | Volubilis, Ancient History Sites | https://www.ancient-history-sites.com/sites/volubilis
+source tyre | Tyre, Al-Bass aqueduct, Livius | https://livius.org/articles/place/tyre/tyre-photos/tyre-al-bass-aqueduct
+source selge | The aqueducts of Selge, W. D. Schram | http://www.romanaqueducts.info/aquasite/selge/index.html
+source phaselis | The Phaselis Aqueduct, Phaselis 2024 | http://journal.phaselis.org/wp-content/uploads/2024/12/Pha_24007.pdf
+source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://uludag.edu.tr/dosyalar/arkeoloji/mustafa/benjelloun_et_al_2018_hal2.pdf
+
+# Rome
+0 Roma = Rome = Rom ; a:62 p:423557
+  name Aqua Alexandrina
+  date 226
+  km 22
+  src water
+1 Roma = Rome = Rom ; a:78,79 p:423562
+  name Aqua Appia
+  date -312
+  km 16.6
+  fact Rome’s first aqueduct, begun by the censor Appius Claudius. It ran almost entirely underground. | Roms erste Wasserleitung, begonnen vom Zensor Appius Claudius. Sie verlief fast ganz unter der Erde.
+  src frontinus
+1 Roma = Rome = Rom ; a:63 p:423560
+  name Aqua Anio Vetus | Anio Vetus
+  date -272 ~
+  km 64
+  fact Water of the river Anio, brought to Rome by the censor Manius Curius Dentatus. | Wasser aus dem Fluss Anio, nach Rom geleitet vom Zensor Manius Curius Dentatus.
+  src frontinus
+0 Roma = Rome = Rom ; a:84,80 p:423565
+  name Aqua Marcia
+  date -144
+  km 91
+  fact Longest of the aqueducts of Rome, built by the praetor Marcius. About 11 km ran above ground. | Die längste Wasserleitung Roms, gebaut vom Prätor Marcius. Etwa 11 km verliefen über der Erde.
+  src frontinus
+2 Roma = Rome = Rom ; a:73,74,75 p:423564
+  name Aqua Iulia and Aqua Tepula | Aqua Iulia und Aqua Tepula
+  date -127 ~
+  km 23
+  fact The Tepula of about 127 BCE was joined with Agrippa’s Aqua Iulia of 33 BCE. The length is that of the Iulia. | Die Tepula von etwa 127 v. Chr. wurde mit Agrippas Aqua Iulia von 33 v. Chr. verbunden. Die Länge gilt für die Iulia.
+  src frontinus
+1 Roma = Rome = Rom ; a:66,67,68,69,70,71 p:423568
+  name Aqua Virgo
+  date -19
+  km 21
+  fact Built by Agrippa for the Campus Martius. | Von Agrippa für das Marsfeld gebaut.
+  src frontinus
+2 Roma = Rome = Rom ; a:312,64 p:423558
+  name Aqua Alsietina
+  date -2 ~
+  km 33
+  fact Built by Augustus from Lake Martignano. | Von Augustus vom Martignano-See aus gebaut.
+  src frontinus
+0 Roma = Rome = Rom ; a:320,76,77 p:423563
+  name Aqua Claudia
+  date 52
+  km 69
+  fact Begun by Caligula, completed by Claudius. Its arches still cross the plain south-east of Rome. | Von Caligula begonnen, von Claudius vollendet. Ihre Bögen stehen noch in der Ebene südöstlich von Rom.
+  src frontinus
+1 Roma = Rome = Rom ; a:318,319 p:423559
+  name Anio Novus
+  date 52
+  km 87
+  fact Begun by Caligula and completed by Claudius with the Aqua Claudia, whose arches it shared near the city. | Von Caligula begonnen und von Claudius zusammen mit der Aqua Claudia vollendet, deren Bögen sie vor der Stadt mitbenutzte.
+  src frontinus
+0 Roma = Rome = Rom ; a:311,65 p:423567
+  name Aqua Traiana
+  date 109
+  km 58
+  fact Trajan’s aqueduct from the springs around Lake Bracciano. | Trajans Wasserleitung von den Quellen am Bracciano-See.
+  src water
+3 Roma = Rome = Rom ; a:93 p:423561
+  name Aqua Antoniniana
+  fact A branch of the Aqua Marcia to the Baths of Caracalla. | Ein Zweig der Aqua Marcia zu den Caracalla-Thermen.
+3 Roma = Rome = Rom ; a:94
+  name Branch in the Anio valley | Zweig im Aniotal
+3 Roma = Rome = Rom ; a:82 p:583864320
+  name Aqueduct of the Villa dei Sette Bassi | Aquädukt der Villa dei Sette Bassi
+3 Roma = Rome = Rom ; a:72,81
+  name Branches to villas | Zweige zu Villen
+3 Tusculum ; w:Q15149975@12.7107,41.7982 p:811907996
+  name Aqua Crabra
+3 Gabii ; a:61 p:424314
+
+# Italy
+3 Portus = Fiumicino ; a:60
+3 Ostia ; a:59 p:424311
+3 Vicus Augustanus = Castel Porziano ; a:58 p:424312
+3 Lavinium = Pratica di Mare ; a:57 p:424313
+3 Antium = Anzio ; a:321,322 p:424315
+3 Tarracina = Terracina ; p:433379 @Tarracina
+3 Minturnae = Minturno ; p:433381 v:11688@13.76296,41.24399
+  fact About 3 km ran on arches. | Etwa 3 km verliefen auf Bögen.
+3 Casinum = Cassino ; p:433380 @Casinum
+3 Venafrum = Venafro ; p:433383 @Venafrum
+3 Caiatia = Caiazzo ; p:433382 @Caiatia
+3 Beneventum = Benevento = Benevent ; p:433385 @Beneventum
+0 Neapolis, Puteoli and Misenum = Naples = Neapel ; p:662332233 v:56645@14.26571,40.87219 v:61921@14.54721,40.85358 v:61922@14.58023,40.83758 v:78062@14.08026,40.79517
+  name Aqua Augusta
+  date -33 ~
+  km 105
+  fact From the springs at Serino to Naples, Pompeii, Puteoli and the fleet’s cistern at Misenum. The line marks a surviving part. | Von den Quellen bei Serino nach Neapel, Pompeji, Puteoli und zur Zisterne der Flotte in Misenum. Die Linie zeigt einen erhaltenen Teil.
+  src stats
+3 Nuceria = Sant’Egidio del Monte Albino ; p:594794321
+2 Alba Fucens ; p:102438478
+3 Angitiae Lucus = Luco dei Marsi ; p:433378 @Angitiae
+3 Amiternum ; a:317 p:413746
+3 Spoletium = Spoleto ; a:316 p:413745
+  fact The bridge standing today, Ponte delle Torri, is medieval. | Die heutige Brücke, Ponte delle Torri, stammt aus dem Mittelalter.
+3 Hispellum = Spello ; p:156209516
+2 Narnia = Narni ; p:722219503
+  name Formina aqueduct | Aquädukt Formina
+  date 24 ~
+  src pleiades
+3 Centumcellae = Civitavecchia ; a:315 p:413744
+3 Arretium = Arezzo ; a:314 p:413743
+3 Florentia = Florence = Florenz ; a:313 p:413742
+2 Pisae = Pisa ; a:310 p:403927
+  name Aqueduct of Caldaccoli | Aquädukt von Caldaccoli
+2 Ravenna ; a:86 p:394116
+3 Compitum ad Confluentes = Savignano sul Rubicone ; a:309 p:394115
+2 Bononia = Bologna ; a:87,88 p:394112
+3 Ateste = Este ; a:308 p:394114
+3 Vicetia = Vicenza ; a:132 p:394113
+3 Feltria = Feltre ; a:221 p:187998
+2 Brixia = Brescia ; a:120,121,122 p:384307
+3 Novaria = Novara ; a:123 p:384303
+3 Eporedia = Ivrea ; a:124 p:384297
+3 Carreum Potentia = Chieri ; a:125 p:384298
+3 Dertona = Tortona ; a:131 p:384304
+3 Libarna = Serravalle Scrivia ; a:129,130 p:384305
+3 Pollentia = Pollenzo ; a:307 p:384300
+3 Alba Pompeia = Alba ; a:127 p:384301
+2 Aquae Statiellae = Acqui Terme ; a:128 p:384302
+3 Augusta Bagiennorum = Bene Vagienna ; a:126 p:384299
+3 Segusio = Susa ; p:978854626
+2 Pondel = Aymavilles ; p:167872
+  name Pont d’Aël
+  date -3
+  src pleiades
+3 Albintimilium = Ventimiglia ; a:213 p:158555
+3 ? = Finale Ligure ; w:Q130408586@8.2136,44.047
+3 Tergeste = Trieste = Triest ; a:222 p:188000
+3 Tarentum = Taranto = Tarent ; w:Q58304625@17.2027,40.5808
+  name Aqueduct of Triglio | Aquädukt von Triglio
+3 Tarentum = Taranto = Tarent ; p:443190 x:17.2330,40.4738
+  name Aqua Nymphalis
+3 Brundisium = Brindisi ; p:443191
+3 Canusium = Canosa di Puglia ; p:443189 @Canusium
+3 Venusia = Venosa ; p:443187 @Venusia
+3 Grumentum = Grumento Nova ; p:443188 v:17608@15.90290,40.27768
+3 Thurii / Copia = Sibari ; p:453003 @Thurii
+2 Catina = Catania ; w:Q3604735@14.9555,37.5494 p:462819 v:61969@15.07267,37.50333 v:61947@14.90277,37.60127
+3 Tauromenium = Taormina ; p:462820 @Tauromenium
+3 Thermae Himeraeae = Termini Imerese ; p:462817 v:62047@13.69154,37.97931
+3 Philosophiana = Sofiana ; p:462818 @Philosophiana
+1 Syracusae = Syracuse = Syrakus ; p:462821 x:15.2854,37.0755
+  name Galermi aqueduct | Aquädukt Galermi
+  date -250 ~
+  km 30
+  fact Its age is disputed. The latest study thinks of the 3rd to 1st century BCE, perhaps King Hiero II. Others see it as older or as Roman. | Das Alter ist umstritten. Die neueste Studie denkt an das 3. bis 1. Jahrhundert v. Chr., vielleicht König Hieron II. Andere halten ihn für älter oder für römisch.
+  src galermi
+3 Olbia ; w:Q623411@9.5052,40.9366
+2 Carales = Cagliari ; x:9.1100,39.2170
+  km 45
+  src water
+
+# Gaul, Germany and the Alps
+0 Nemausus = Nîmes ; a:197 p:148738 o:Pont_du_Gard@4.54,43.95
+  name Aqueduct of Nîmes | Aquädukt von Nîmes
+  date 50 ~
+  km 50
+  fact The Pont du Gard carries it 50 m above the river, the highest Roman aqueduct bridge. Older books date it to Augustus. | Der Pont du Gard trägt ihn 50 m über den Fluss, die höchste römische Aquäduktbrücke. Ältere Bücher datieren ihn unter Augustus.
+  src nimes
+0 Lugdunum = Lyon ; a:90 p:812127749 o:Aqueduc_de_Beaunant@4.78,45.73
+  name Gier aqueduct | Gier-Aquädukt
+  date 110 ~
+  km 86
+  fact The longest of the four aqueducts of Lyon, with four large siphons of lead pipes. It was built in the first half of the 2nd century; older books date it to the 1st. | Der längste der vier Aquädukte von Lyon mit vier großen Dükern aus Bleirohren. Er entstand in der ersten Hälfte des 2. Jahrhunderts, ältere Bücher nennen das 1. Jahrhundert.
+  src lyon
+2 Lugdunum = Lyon ; a:91
+  name Yzeron aqueduct | Yzeron-Aquädukt
+  date -10 ~
+  fact Probably built around the turn of the era. | Wahrscheinlich um die Zeitenwende gebaut.
+  src lyon
+1 Lugdunum = Lyon ; a:92
+  name Brévenne aqueduct | Brévenne-Aquädukt
+  date 50 ~
+  km 70
+  fact Built about the middle of the 1st century. | Um die Mitte des 1. Jahrhunderts gebaut.
+  src lyon
+2 Lugdunum = Lyon ; a:214
+  name Mont d’Or aqueduct | Mont-d’Or-Aquädukt
+  date -50 ~
+  fact Often called the oldest of the four aqueducts of Lyon, but no find has confirmed its date yet. | Er gilt oft als der älteste der vier Aquädukte von Lyon. Bestätigt ist das Alter durch Funde noch nicht.
+  src lyon
+2 Vienna = Vienne ; a:215,216 p:168368
+1 Arelate = Arles ; a:198 p:148739
+  date 50 ~
+  km 51
+  fact The length is that of the branch from Eygalières. In the early 2nd century the water also drove the mills of Barbegal. | Die Länge gilt für den Zweig von Eygalières. Im frühen 2. Jahrhundert trieb das Wasser auch die Mühlen von Barbegal an.
+  src arles
+2 Aquae Sextiae = Aix-en-Provence ; a:201,202,203,204 p:148742
+  name Aqueducts of Aquae Sextiae | Aquädukte von Aquae Sextiae
+1 Forum Iulii = Fréjus ; a:210 p:158552
+  date 50 ~
+  km 40
+  src frejus
+3 Antipolis = Antibes ; a:211 p:158553
+3 Cemenelum = Cimiez, Nice = Cimiez, Nizza ; a:212 p:158554
+2 Baeterrae = Béziers ; a:196 p:148737
+3 Vasio = Vaison-la-Romaine ; a:199 p:148740
+3 Cabellio = Cavaillon ; a:200 p:148741
+3 Dea Vocontiorum = Die ; a:217,218 p:168370
+3 Acunum = Montélimar ; a:89 p:168369
+3 ? = Ansignan ; p:738817254
+3 ? = Balaruc-les-Bains ; w:Q22976813@3.6882,43.4566
+3 ? = Briord ; p:14985147
+3 Venetonimagus = Vieu ; w:Q2859242@5.6852,45.8924
+2 Divona = Cahors ; a:192 p:138929
+2 Mediolanum Santonum = Saintes ; a:184,185 p:138922
+3 Augustoritum = Limoges ; a:191 p:138928
+3 Evaunum = Évaux-les-Bains ; a:193 p:138930
+3 Aquae Nerii = Néris-les-Bains ; a:194,195 p:138931
+  name Aqueducts of Aquae Nerii | Aquädukte von Aquae Nerii
+3 Aquae Calidae = Vichy ; a:219 p:138933
+2 Limonum = Poitiers ; p:446852118
+3 ? = Niherne ; a:190 p:138927
+3 Briotreidis ; a:186 p:138923
+3 Malliacum = Luynes ; a:187 p:138924
+2 Caesarodunum = Tours ; a:188 p:138925
+3 Cenabum = Orléans ; a:189 p:138926
+2 Lutetia = Paris ; v:9688@2.33231,48.79940
+  km 26
+  fact Springs around Wissous fed it, and a bridge at Arcueil carried it over the Bièvre. | Gespeist von Quellen um Wissous, bei Arcueil auf einer Brücke über die Bièvre.
+  src paris
+3 Vorgium = Carhaix ; a:168 p:70217
+3 ? = Rosnarho ; w:Q22997218@-2.9703,47.6382
+3 Augustodurum = Bayeux ; a:169 p:70218
+1 Divodurum = Metz ; o:Aqueduc_Romain@6.0802,49.0653
+  fact A bridge about 1,100 m long crossed the Moselle between Ars and Jouy. | Eine etwa 1.100 m lange Brücke überquerte die Mosel zwischen Ars und Jouy.
+  name Aqueduct from Gorze to Metz | Aquädukt von Gorze nach Metz
+3 Argentorate = Strasbourg = Straßburg ; w:Q15149977@7.5208,48.645
+3 ? = Mettet ; w:Q24933293@4.651,50.3249
+3 Ulpia Noviomagus = Nijmegen = Nimwegen ; w:Q3086365@5.918,51.821
+3 ? = Walferdange = Walferdingen ; w:Q3246665@6.1427,49.669
+  name Raschpëtzer
+0 Colonia Claudia Ara Agrippinensium = Cologne = Köln ; a:179 p:109477
+  name Eifel aqueduct | Eifelwasserleitung
+  date 80 ~
+  km 95
+  fact The longest aqueduct north of the Alps, in use for about 190 years. | Die längste Wasserleitung nördlich der Alpen, etwa 190 Jahre in Betrieb.
+  src cologne
+3 Colonia Claudia Ara Agrippinensium = Cologne = Köln ; a:178 p:109478
+  name Aqueducts from the Ville hills | Vorgebirgsleitungen
+3 Bonna = Bonn ; w:Q892728@7.0969,50.7422
+1 Augusta Treverorum = Trier ; a:180 p:109479
+  name Ruwer aqueduct | Ruwerwasserleitung
+  date 110 ~
+  km 13
+  fact Built in the 2nd century. | Im 2. Jahrhundert gebaut.
+  src trier
+1 Mogontiacum = Mainz ; a:181 p:427637959
+  date 80 ~
+  km 9
+  fact Built under the Flavian emperors. Its piers are called Römersteine. | Unter den flavischen Kaisern gebaut. Die Pfeiler heißen Römersteine.
+  src mainz
+3 Sumelocenna = Rottenburg ; a:182 p:119293
+2 Augusta Vindelicum = Augsburg ; a:183 p:119294
+3 Noviodunum = Nyon ; a:220 p:178184
+3 Augusta Raurica = Augst ; w:Q19362773@7.7524,47.4777
+
+# Britain
+3 Durnovaria = Dorchester ; a:173 p:80034
+3 Viroconium = Wroxeter ; a:172 p:80033
+3 Lindum = Lincoln ; a:174 p:80035
+3 Longovicium = Lanchester ; a:177 p:89849
+3 Aesica = Great Chesters ; a:175 p:89848
+3 ? = Dolaucothi ; a:170,171 p:80032
+  fact Channels for the gold mines. | Gräben für die Goldbergwerke.
+3 ? = Carpow ; a:176 p:89847
+
+# Spain and Portugal
+0 Segovia ; a:246 p:237072
+  date 100 ~
+  km 15
+  fact Its bridge still rises 29 m above the town. Dates from Claudius to Trajan have been proposed. | Die Brücke steht noch immer 29 m hoch über der Stadt. Vorgeschlagen sind Daten von Claudius bis Trajan.
+  src segovia
+0 Emerita Augusta = Mérida ; a:260 p:256708 o:Acueducto_de_los_Milagros
+  name Proserpina aqueduct, Los Milagros | Proserpina-Aquädukt, Los Milagros
+  date 100 ~
+  km 12
+  fact The piers of Los Milagros are up to 30 m high. | Die Pfeiler von Los Milagros sind bis zu 30 m hoch.
+  src merida
+2 Emerita Augusta = Mérida ; a:259 p:256709 o:Acueducto_de_San_Lázaro
+  name San Lázaro aqueduct | San-Lázaro-Aquädukt
+  src merida
+1 Emerita Augusta = Mérida ; a:258 p:256129 
+  name Cornalvo aqueduct | Cornalvo-Aquädukt
+  date 50 ~
+  km 17
+  fact The oldest of the three aqueducts of Mérida, 1st century. | Der älteste der drei Aquädukte von Mérida, 1. Jahrhundert.
+  src merida
+1 Tarraco = Tarragona ; a:252 p:246893 o:Aqüeducte_de_les_Ferreres
+  name Aqueduct of Tarraco, Les Ferreres | Aquädukt von Tarraco, Les Ferreres
+  date 50 ~
+  fact The bridge is 217 m long and 27 m high, built in the 1st century. | Die Brücke ist 217 m lang und 27 m hoch, gebaut im 1. Jahrhundert.
+  src tarragona
+0 Gades = Cádiz ; a:264 p:256711
+  km 75
+  fact Only a part at Puerto Real is drawn. The water came from Tempul. | Gezeichnet ist nur ein Teil bei Puerto Real. Das Wasser kam von Tempul.
+  src stats
+2 Sexi = Almuñécar ; a:270 p:266520,182370603
+  name Aqueducts of Sexi | Aquädukte von Sexi
+1 ? = Albarracín and Cella = Albarracín und Cella ; a:250 p:246891
+  name Aqueduct from Albarracín to Cella | Aquädukt von Albarracín nach Cella
+  date 50 ~
+  km 25
+  fact A tunnel about 5 km long lies between Gea and Cella. The date is uncertain, most likely the 1st century. | Zwischen Gea und Cella liegt ein etwa 5 km langer Tunnel. Das Datum ist unsicher, am ehesten 1. Jahrhundert.
+  src cella
+2 ? = Chelva ; a:273 p:266523
+  name Aqueduct of Peña Cortada | Aquädukt von Peña Cortada
+2 Toletum = Toledo ; a:267 p:266517
+2 Italica = Santiponce ; a:263 p:256710
+2 Corduba = Córdoba ; o:Acueducto_romano_de_Valdepuentes
+  name Aqueduct of Valdepuentes | Aquädukt von Valdepuentes
+3 Baelo Claudia = Bolonia ; a:266 p:256713
+3 ? = Vejer de la Frontera ; o:Acueducto_de_Santa_Lucía
+3 Carmo = Carmona ; a:265 p:256712
+3 Iliberri = Granada ; a:269 p:266519
+3 Consabura = Consuegra ; a:268 p:266518
+3 Segobriga = Saelices ; a:271 p:266521
+3 Uxama Argaela = Osma ; a:247 p:246888
+3 Andelos = Mendigorría ; a:249 p:246890
+3 Calagurris = Calahorra ; a:248 p:246889
+  name Aqueduct of the Puente de los Moros | Aquädukt der Puente de los Moros
+3 ? = Los Bañales, Uncastillo ; a:254
+3 ? = Fraga ; a:251 p:246892
+3 ? = Pineda de Mar ; a:253 p:246894
+3 Barcino = Barcelona ; w:Q81100396@2.1747,41.3854
+3 ? = Sant Jaume dels Domenys ; w:Q17587070@1.5626,41.2892
+3 ? = Villarreal ; a:274 p:266524
+3 Saguntum = Sagunto = Sagunt ; o:Aqüeducte_de_Sant_Josep
+  name Aqueduct of Sant Josep | Aquädukt Sant Josep
+3 ? = Manises ; o:Aqüeducte_dels_Arquets
+3 ? = Calpe ; a:275 p:266525
+3 Ebusus = Ibiza ; a:276 p:266526
+3 ? = Vícar ; a:272 p:266522
+3 ? = Lobón ; a:261 p:256707
+3 ? = La Torre de Miguel Sesmero ; a:262 p:256706
+3 ? = Valencia de Alcántara ; a:256 p:256703
+3 ? = El Campillo ; a:257 p:256704
+3 Salacia = Alcácer do Sal ; a:255 p:256702
+2 Olisipo = Lisbon = Lissabon ; w:Q9626834@-9.2496,38.7669
+2 Conimbriga = Condeixa-a-Velha ; w:Q66942508@-8.4653,40.1066
+
+# Danube lands, Balkans and Adriatic
+1 Spalatum = Split ; o:Dioklecijanov_akvadukt
+  name Aqueduct of Diocletian | Diokletian-Aquädukt
+  date 300 ~
+  km 9
+  fact It brought water of the Jadro to the emperor’s palace. The line shows the bridges that stand today. | Er brachte Wasser des Jadro zum Palast des Kaisers. Die Linie zeigt die erhaltenen Brücken.
+  src split
+1 Iader = Zadar ; a:234 p:197824
+2 Burnum = Ivoševci ; a:238 p:197828
+3 Asseria = Podgrađe ; a:235 p:197823
+3 Scardona = Skradin ; a:236 p:197825
+3 Aenona = Nin ; a:233 p:197822
+3 Cissa = Novalja ; a:229 p:197818
+3 ? = Pag ; a:228 p:197819
+3 Flanona = Plomin ; a:227 p:197817
+3 Parentium = Poreč ; a:225 p:197813
+3 Silvo = Savudrija ; a:224 p:197814
+3 ? = Izola ; a:223 p:197812
+3 Emona = Ljubljana ; a:226 p:197816
+3 Neviodunum = Drnovo ; a:232 p:197821
+2 Poetovio = Ptuj ; a:230,231 p:197820
+  name Aqueducts of Poetovio | Aquädukte von Poetovio
+2 Siscia = Sisak ; a:239 p:197827
+2 Savaria = Szombathely ; a:237 p:197826
+2 Brigetio = Szőny ; a:241 p:197830
+3 ? = Győr ; a:240 p:197829
+3 Buthrotum = Butrint ; a:280 p:531522
+2 Philippopolis = Plovdiv ; a:242,243 p:217442
+  name Aqueducts of Philippopolis | Aquädukte von Philippopolis
+2 Nicopolis ad Istrum = Nikyup ; a:244,245 p:217443
+  name Aqueducts of Nicopolis ad Istrum | Aquädukte von Nicopolis ad Istrum
+3 Scupi = Skopje ; p:208962503
+  fact Its age is disputed: Roman, Byzantine and Ottoman origins have been proposed. | Das Alter ist umstritten: Vorgeschlagen sind römische, byzantinische und osmanische Zeit.
+
+# Greece
+0 Samos = Pythagoreio ; p:640889631
+  name Tunnel of Eupalinos | Tunnel des Eupalinos
+  date -530 ~
+  fact The tunnel, 1,036 m long, was dug from both ends under Polycrates by Eupalinos of Megara. The whole line measures about 2.8 km. | Der 1.036 m lange Tunnel wurde unter Polykrates von Eupalinos aus Megara von beiden Enden aus gegraben. Die ganze Leitung misst etwa 2,8 km.
+  src water
+3 Samos = Pythagoreio ; a:288 p:600230
+  name Roman aqueduct of Samos | Römischer Aquädukt von Samos
+  date -10 ~
+  src samos
+0 Athenae = Athens = Athen ; a:284 p:580601
+  name Peisistratid aqueduct | Peisistratiden-Aquädukt
+  date -520 ~
+  fact Clay pipes from the slopes of Hymettus, begun under Peisistratus and his sons. The course is that of the Barrington Atlas. | Tonrohre vom Hang des Hymettos, begonnen unter Peisistratos und seinen Söhnen. Der Verlauf folgt dem Barrington Atlas.
+  src athens
+0 Athenae = Athens = Athen ; a:282,283 p:580600
+  name Hadrian’s and other northern aqueducts of Athens | Hadrians und weitere nördliche Aquädukte von Athen
+  date 125
+  km 19.8
+  fact Date and length are those of Hadrian’s aqueduct, finished in 140. The data do not say which line is which. | Datum und Länge gelten für Hadrians Aquädukt, vollendet 140. Welche Linie welche ist, sagen die Daten nicht.
+  src athens
+2 Piraeus and Athens = Athens = Athen ; a:286,287 p:580598
+  name Further aqueducts north of Athens | Weitere Aquädukte nördlich von Athen
+3 Eleusis = Elefsina ; a:285 p:580597
+1 Corinthus = Corinth = Korinth ; p:650138313,610659128 @Corinth
+  date 125 ~
+  km 85
+  fact Hadrian’s aqueduct from the springs of Stymphalus. Two surviving bridges are marked. | Hadrians Aquädukt von den Quellen von Stymphalos. Zwei erhaltene Brücken sind markiert.
+  src water
+3 ? = Loukou ; p:901991632
+2 Patrae = Patras ; w:Q12884201@21.753,38.2465
+3 Pylos ; w:Q56476802@21.6957,36.9075
+3 Chalcis = Chalkida ; w:Q93884048@23.6116,38.4613
+1 Nicopolis = Preveza ; a:279 p:531523 
+  km 70
+  src stats
+3 Thessalonica = Thessaloniki ; w:Q20500508@23.091,40.6169
+  name Aqueduct of Chortiatis | Aquädukt von Chortiatis
+2 Philippi = Krinides ; a:278 p:502077
+3 ? = Xiropotamos ; a:277 p:502078
+3 Methymna = Molyvos ; a:281 p:551155
+1 Mytilene = Mytilini ; a:10 p:290080326
+  date 200 ~
+  km 26
+  fact Built at the end of the 2nd or in the early 3rd century. The bridge at Moria survives. | Ende des 2. oder Anfang des 3. Jahrhunderts gebaut. Erhalten ist die Brücke bei Moria.
+  src water
+3 Cos = Kos ; a:26 p:600235
+3 Pele = Pyli ; a:289 p:600236
+3 Rhodus = Rhodes = Rhodos ; p:590417 x:28.2276,36.4431
+2 Naxos ; v:32057@25.45073,37.08501
+  date -520 ~
+  km 11
+  fact Clay pipes laid in the late 6th century BCE. | Tonrohre aus dem späten 6. Jahrhundert v. Chr.
+  src water
+2 Knossos ; a:205,206 p:590414
+1 Gortyn ; a:209 p:590412
+  km 15
+  src water
+2 Lyctus = Lyttos ; a:208 p:590415
+  date -10 ~
+  km 22
+  src water
+2 Chersonesus = Chersonissos ; a:207 p:590413
+  date 125 ~
+  km 13
+  src water
+
+# Asia Minor and Cyprus
+0 Constantinopolis = Istanbul ; a:50 p:521707
+  name Aqueduct of Valens, long line from Thrace | Valens-Aquädukt, Fernleitung aus Thrakien
+  date 373
+  km 426
+  fact The longest of the ancient world: at least 426 km with all channels. The drawn line shows only its main course. | Die längste der antiken Welt: mindestens 426 km mit allen Kanälen. Die Linie zeigt nur den Hauptverlauf.
+  src stats
+1 Constantinopolis = Istanbul ; a:51,52 p:511893
+  name Aqueducts near the city | Aquädukte nahe der Stadt
+0 Pergamum = Bergama ; a:1,7,8,9 p:551157
+  name Hellenistic aqueducts of Pergamum | Hellenistische Aquädukte von Pergamon
+  date -200 ~
+  km 50
+  fact The length is that of the Madradağ line. Its siphon pressed the water up to the castle hill through lead pipes, some 180 to 200 m deep. | Die Länge gilt für die Madradağ-Leitung. Ihr Düker drückte das Wasser durch Bleirohre auf den Burgberg, etwa 180 bis 200 m tief.
+  src water
+1 Pergamum = Bergama ; a:0,2,3,4,5,6 p:551157
+  name Roman aqueducts of Pergamum | Römische Aquädukte von Pergamon
+  km 50
+  fact The length is that of the Kaikos line. | Die Länge gilt für die Kaikos-Leitung.
+  src stats
+1 Smyrna = İzmir = Izmir ; a:12 p:551152
+  name Aqua Traiana
+  date 100 ~
+2 Smyrna = İzmir = Izmir ; a:13 p:551158
+1 Ephesus = Selçuk ; a:14 p:600227
+  name Değirmendere aqueduct | Değirmendere-Aquädukt
+  date 123 ~
+  km 37.5
+  fact Built under Hadrian and renewed after an earthquake in 159. The source map calls it Aqua Iulia. | Unter Hadrian gebaut und nach einem Erdbeben von 159 erneuert. Die Quellkarte nennt ihn Aqua Iulia.
+  src ephesus
+2 Ephesus = Selçuk ; a:15 p:600228
+  name Aqua Throessitica
+  date -150 ~
+  km 6
+  src ephesus
+3 Ephesus = Selçuk ; a:16,17,18,19,20,21 p:600231
+  name Further aqueducts of Ephesus | Weitere Aquädukte von Ephesus
+1 Phocaea = Foça ; @Phocaea
+  km 100
+  src stats
+3 Magnesia ad Sipylum = Manisa ; w:Q135582008@27.3862,38.6026
+2 Tralles = Aydın ; a:24,25 p:600237
+  name Aqueducts of Tralles | Aquädukte von Tralles
+3 Priene ; a:23 p:600234
+3 Miletus = Balat ; a:22 p:600233
+2 Aphrodisias = Geyre ; a:30 p:639487
+2 Laodicea ad Lycum = Denizli ; a:291 p:639488
+  fact It ended in a siphon of stone pipes. | Er endete in einem Düker aus Steinrohren.
+  src siphons
+3 Gerga ; a:290 p:600239
+2 Ilium = Troy = Troja ; a:11 p:551154
+2 Nicomedia = İzmit = Izmit ; a:53 p:511894
+3 Prusias ad Hypium = Konuralp ; p:845603 v:87190@31.20073,40.92165
+3 Heraclea Pontica = Karadeniz Ereğli ; p:845602
+3 Tieion = Filyos ; p:845604 v:29461@32.03098,41.56773
+2 Antiochia in Pisidia = Yalvaç ; a:54 p:610042
+2 Sagalassus = Ağlasun ; a:31,32 p:639494
+  name Aqueducts of Sagalassus | Aquädukte von Sagalassos
+3 Cremna ; a:33 p:639496
+3 Ariassus ; a:292 p:639492
+0 Aspendus = Belkıs ; a:34 p:639497
+  name Aqueduct of Aspendos | Aquädukt von Aspendos
+  date 200 ~
+  km 20
+  fact Three siphons on tall towers carried the water over the plain. Built in the 2nd or 3rd century. | Drei Düker mit hohen Türmen führten das Wasser über die Ebene. Im 2. oder 3. Jahrhundert gebaut.
+  src water
+2 Perge ; @Perge
+  km 21.5
+  fact One of two lines; the other measures about 11 km. | Eine von zwei Leitungen, die andere misst etwa 11 km.
+  src perge
+1 Side ; a:35 p:639498
+  date 170 ~
+  km 30
+  fact It has 22 bridges and 16 tunnels. | Er hat 22 Brücken und 16 Tunnel.
+  src side
+1 Patara = Gelemiş ; a:27 p:803616568 o:Delikkemer
+  date 50 ~
+  km 22.5
+  fact Built under Claudius, repaired under Vespasian after an earthquake. At Delikkemer the pipe is made of pierced stone blocks. | Unter Claudius gebaut, nach einem Erdbeben unter Vespasian repariert. Bei Delikkemer besteht das Rohr aus durchbohrten Steinblöcken.
+  src patara
+2 Myra = Demre ; a:28,85 p:639491
+3 Oenoanda ; a:29 p:639490
+3 Gagae ; a:293 p:639493
+3 Selinus = Gazipaşa ; a:37 p:649302
+3 Anemurium = Anamur ; a:36 p:649303
+2 Olba = Uzuncaburç ; a:41 p:649306
+  date 200 ~
+  fact Built under Septimius Severus. | Unter Septimius Severus gebaut.
+  src pleiades
+3 Diocaesarea = Uzuncaburç ; a:40 p:649305
+2 Corycus and Elaeussa = Kızkalesi ; a:39 p:649308
+3 Seleucia ad Calycadnum = Silifke ; a:38 p:649307
+3 ? = Dağpazarı ; a:294 p:649304
+3 Tyana = Kemerhisar ; a:42 p:649309
+2 Anazarbus = Dilekkaya ; a:55,56 p:659117
+3 Mopsuestia = Yakapınar ; a:48 p:659119
+3 Catabolus ; a:47,49 p:659120
+2 Epiphaneia = Erzin ; a:44 p:659123
+3 Epiphaneia = Erzin ; a:45,46 p:659121
+  name Aqueducts north of Epiphaneia | Aquädukte nördlich von Epiphaneia
+3 Samosata = Samsat ; p:659125 v:61580@38.51516,37.54853
+3 Paphos ; p:708192 @(Nea) Paphos
+3 Soli = Soloi ; p:708193 @Soloi
+3 Curium = Kourion ; p:708194 @Kourion
+3 Amathus ; p:708196 @Amathous
+3 Cerynia = Kyrenia ; p:708195 @Keryn
+2 Salamis ; p:708197 @Salamis
+
+# Syria, Palestine and Arabia
+2 Antiochia = Antakya ; a:43 p:659124
+  name Aqueduct from Daphne to Antioch | Aquädukt von Daphne nach Antiochia
+0 Apamea = Qalaat al-Madiq ; x:36.4010,35.4200
+  date 50 ~
+  km 150
+  fact Built in the 1st century. | Im 1. Jahrhundert gebaut.
+  src water
+0 Gadara = Umm Qais ; w:Q639744@35.8691,32.6808
+  name Decapolis aqueduct, Qanat Firaun | Dekapolis-Aquädukt, Qanat Firaun
+  date 90 ~
+  km 106
+  fact Much of it runs in tunnels with many shafts. Lengths of up to 170 km have been given. | Ein großer Teil verläuft in Tunneln mit vielen Schächten. Genannt werden Längen bis zu 170 km.
+  src stats
+0 Caesarea Maritima = Caesarea ; o:אמת_המים_הגבוהה_לקיסריה p:678748
+  date -10 ~
+  km 10
+  fact Probably begun by Herod and enlarged under Hadrian. The arches along the beach are drawn. | Wahrscheinlich von Herodes begonnen und unter Hadrian erweitert. Gezeichnet sind die Bögen am Strand.
+  src caesarea
+0 Hierosolyma = Jerusalem ; p:688569 @Aelia Capitolina
+  name Aqueducts of Jerusalem | Aquädukte von Jerusalem
+  date -100 ~
+  km 39
+  fact Several lines from the hills around Bethlehem and Hebron. The Lower Aqueduct, 21 km, is perhaps Hasmonean; the longest, from Arrub, is ascribed to Pilate. | Mehrere Leitungen aus dem Bergland um Bethlehem und Hebron. Die Untere Leitung, 21 km, ist vielleicht hasmonäisch, die längste von Arrub wird Pilatus zugeschrieben.
+  src jerusalem
+3 Dora = Dor ; p:678747 @Dor(a)
+3 Ptolemais = Acre = Akko ; p:678751 @Ake
+3 Legio = Megiddo ; p:678755 @Legio
+2 Diocaesarea / Sepphoris = Tzippori ; p:678753 v:35001@35.29234,32.74703
+3 Gaba Philippi ; p:678754 @Gaba
+3 Scythopolis = Beit She’an ; p:678764 @Scythopolis
+3 Hippos = Sussita ; p:678762 @Hippos
+3 Gamala ; p:678760 @Gamala
+3 Tiberias ; p:678763 @Tiberias
+3 Paneas = Banias ; p:678758 v:21873@35.69186,33.24650
+2 Berytus = Beirut ; p:678757 @Beirut
+3 Heliopolis = Baalbek ; p:678765 @Heliopolis
+3 Samaria Sebaste = Sebastia ; p:678756 @Samaria
+3 Phasaelis ; p:688564 @Phasaelis
+3 Archelais ; p:688565 @Archelais
+3 Hiericho = Jericho ; p:688566 @Jericho
+3 Herodium = Herodion ; p:688570 x:35.2414,31.6658
+  date -23 ~
+  km 9
+  src jerusalem
+3 Qumran ; p:688571 @Qumran
+3 Cypros = Kypros ; p:688568 v:37432@35.43011,31.85477
+3 En Gedi ; p:688573 @Engaddai
+3 Emmaus Nicopolis = Imwas ; p:688563 @Emmaus
+3 Eleutheropolis = Beit Guvrin ; p:688562 @Eleutheropolis
+3 Petra ; p:226691932 @Petra
+  name Aqueduct of Ayn Braq | Aquädukt von Ayn Braq
+3 Hauara = Humayma ; p:747452 @Auara
+
+# Africa
+0 Carthago = Carthage = Karthago ; a:95,96 p:315603
+  name Aqueduct of Zaghouan | Aquädukt von Zaghouan
+  date 160 ~
+  km 90
+  fact Built in the 2nd century. The length is that of the main line from Zaghouan; with all branches 132 km. | Im 2. Jahrhundert gebaut. Die Länge gilt für die Hauptleitung von Zaghouan, mit allen Zweigen 132 km.
+  src stats
+0 Caesarea Mauretaniae = Cherchell ; a:117,118 p:295964
+  date 25 ~
+  km 45
+  fact Probably begun under King Juba II, rerouted in the 2nd century. The bridge over the Oued Bellah is 26 m high. | Wahrscheinlich unter König Juba II. begonnen, im 2. Jahrhundert neu geführt. Die Brücke über den Oued Bellah ist 26 m hoch.
+  src cherchell
+1 Saldae = Béjaïa ; a:113 p:309552
+  fact Its tunnel is known from an inscription of the surveyor Nonius Datus. | Der Tunnel ist durch eine Inschrift des Vermessers Nonius Datus bekannt.
+  src pleiades
+3 Tubusuctu = Tiklat ; a:114 p:305777
+2 Cirta = Constantine ; a:115 p:305780
+3 Rusicade = Skikda ; a:112 p:305779
+3 Hippo Regius = Annaba ; a:111 p:305781
+3 Thubursicum Numidarum = Khemissa ; a:116 p:305782
+2 Lambaesis = Tazoult ; a:166 p:335226
+2 Thamugadi = Timgad ; a:165 p:335227
+3 Diana Veteranorum = Zana ; a:164 p:335225
+3 Lamasba = Merouana ; a:162,163 p:335224
+3 Badias = Badis ; a:167 p:335228
+3 Zabi = Bechilga ; a:301 p:335223
+3 ? = Ain Grimidi ; a:161 p:335222
+3 Auzia = Sour El-Ghozlane ; a:298 p:295965
+3 Gunugu = Gouraya ; a:119 p:295963
+3 Castellum Tingitanum = Chlef ; a:297 p:295962
+2 Mina = Relizane ; a:296 p:286148
+3 Siga ; a:295 p:286147
+2 Thugga = Dougga ; a:106 p:315594
+3 Agbia ; a:299 p:315597
+3 Thignica = Ain Tounga ; a:104 p:315596
+3 Simitthu = Chemtou ; a:107 p:315593
+3 Thuburbo Minus = Tebourba ; a:108 p:315599
+3 Curubis = Korba ; a:97 p:315607
+3 ? = Djebel Zid ; a:101,109,110 p:3156061
+3 Vallis ; a:103 p:315602
+3 ? = Aïn Damous ; a:157,158 p:315598
+3 ? = Henchir Sidi Abd el-Basset ; a:160 p:315601
+3 ? = Henchir Sidi ben Nour ; a:102 p:315605
+3 ? = Cilibia ; a:98,99,100 p:315604
+3 Cillium = Kasserine ; a:300 p:325407
+3 ? = Ksar el-Guellal ; a:141,142 p:325408
+3 ? = Oued Cherchira ; a:151 p:798954739
+2 Sufetula = Sbeitla ; w:Q42760316@9.1177,35.2453
+3 ? ; a:155
+3 ? ; a:156,159
+3 ? ; a:105
+3 ? ; a:133,134,135
+3 ? ; a:143,144,145 p:325409
+3 ? ; a:146,147,148,149
+3 ? ; a:150
+3 ? ; a:152
+3 ? ; a:153
+3 ? ; a:154
+3 ? ; a:136,137
+3 ? ; a:138
+3 ? ; a:139
+3 ? ; a:140
+2 Lepcis Magna = Khoms ; a:302 p:345037
+3 Sabratha ; a:303 p:345038
+2 Ptolemais = Tolmeita ; a:305 p:374482
+3 Hadrianopolis = Driana ; a:304 p:374483
+3 Apollonia = Susa ; a:306 p:374484
+
+# From vici.org, whose names and positions are free of rights (CC0). Later aqueducts, cisterns and
+# points without any sign of a Greek or Roman date were left out.
+2 Cuicul = Djemila ; v:19822@5.73592,36.32176
+3 Artaxata = Khor Virap = Chor Virap ; v:63714@44.57653,39.87880
+2 Carnuntum = Petronell-Carnuntum ; v:42773@16.83665,48.11340
+3 ? = Fontaine-Valmont ; v:56701@4.20454,50.30533
+2 Atuatuca Tungrorum = Tongeren ; v:8029@5.41623,50.76698
+  date 75 ~
+  km 4.12
+  fact Built after the fire of 69 and 70 CE, probably under Vespasian. The length is that of the known part. | Nach dem Brand von 69 und 70 n. Chr. gebaut, wahrscheinlich unter Vespasian. Die Länge gilt für den bekannten Teil.
+  src tongeren
+3 ? = Causses-et-Veyran ; v:63370@3.09839,43.46569
+3 ? = L’Union ; v:30234@1.48212,43.65628
+2 Segodunum = Rodez ; v:62497@2.55830,44.31343
+  date 150 ~
+  km 29
+  fact Built in the 2nd century CE. It brought water from Vors. | Im 2. Jahrhundert n. Chr. gebaut. Er brachte Wasser aus Vors.
+  src rodez
+3 ? = Fouqueure ; v:19864@0.09613,45.89739
+3 ? = Vornay ; v:19533@2.57716,46.95408 v:19534@2.78011,46.94869
+  name Aqueduct of Le Traslay | Aquädukt von Le Traslay
+2 Augustodunum = Autun ; v:19853@4.29797,46.94584
+  name Aqueduct of Montjeu | Aquädukt von Montjeu
+3 ? = Contray ; v:18695@1.01532,47.15012
+2 Vesontio = Besançon ; v:56678@6.03000,47.23446
+  date 70 ~
+  km 10.25
+  fact It came from the springs of Arcier. Probably built after the death of Nero in 68 or early under the Flavians. | Er kam von den Quellen von Arcier. Wahrscheinlich nach Neros Tod 68 oder früh unter den Flaviern gebaut.
+  src besancon
+2 Agedincum = Sens ; v:19871@3.28517,48.19593
+  name Aqueduct of Saint-Philbert | Aquädukt von Saint-Philbert
+2 Autricum = Chartres ; v:13522@1.48707,48.37967 v:13520@1.36929,48.46826
+  name Aqueducts of Chartres | Aquädukte von Chartres
+3 Nasium = Naix-aux-Forges ; v:19333@5.35204,48.64448
+2 Gisacum = Le Vieil-Évreux ; v:19863@1.24259,49.00474
+  date 100 ~
+  km 27
+  fact Near the baths a wooden channel of about 100 CE came first, the stone one followed about 180 to 200. | Bei den Thermen gab es zuerst um 100 n. Chr. eine Leitung aus Holz, um 180 bis 200 folgte die aus Stein.
+  src gisacum
+2 Durocortorum = Reims ; v:13489@4.46211,49.15691
+  date 38 ~
+  km 40
+  fact Built in the second quarter of the 1st century CE. | Im zweiten Viertel des 1. Jahrhunderts n. Chr. gebaut.
+  src reims
+3 Iuliobona = Lillebonne ; v:13493@0.55144,49.53425
+2 Bagacum = Bavay ; v:13490@3.96838,50.18208 v:83123@3.89034,50.22807 v:83120@3.93851,50.18047 v:83117@3.86118,50.25688
+3 Fanum Martis = Famars ; v:13491@3.61964,50.25544
+3 ? = Bad Dürkheim ; v:10054@8.16283,49.47840
+3 Aquae Mattiacorum = Wiesbaden ; v:14879@8.23882,50.08437
+3 ? = Pölich ; v:8148@6.84710,49.79702
+3 ? = Brey ; v:15687@7.61474,50.26683
+3 ? = Wehr ; v:75055@7.21133,50.42042
+3 ? = Bassenheim ; v:15550@7.47920,50.35819
+3 ? = Dernau ; v:15540@7.07106,50.51386
+2 Aquae Granni = Aachen ; v:19873@6.08610,50.77488
+  date 100 ~
+  km 1.77
+  fact Built about 100 CE, when Aachen grew under Trajan. | Um 100 n. Chr. gebaut, als Aachen unter Trajan wuchs.
+  src aachen
+2 Colonia Ulpia Traiana = Xanten ; v:16355@6.43799,51.66561
+3 ? = Feres ; v:32606@26.16690,40.89702
+2 Aquincum = Budapest ; v:17847@19.04880,47.56482
+  date 124 ~
+  km 5
+  fact It ran south from its springs and was finished about the time when the town became a municipium under Hadrian. | Er führte von den Quellen nach Süden und wurde etwa fertig, als die Stadt unter Hadrian Municipium wurde.
+  src aquincum
+3 Aletrium = Alatri ; v:19908@13.34463,41.72680
+3 ? = Villa Romana del Casale ; v:43064@14.33420,37.36633
+3 ? = Sanluri ; v:11962@8.90213,39.56114
+3 Neapolis = Santa Maria di Neapolis ; v:48159@8.55247,39.68686
+2 Turris Libisonis = Porto Torres ; v:16314@8.53758,40.73711
+3 Nepete = Nepi ; v:11570@12.34456,42.24426
+3 Falerii Novi = Fabrica di Roma ; v:65986@12.35447,42.30277
+3 Vulci ; v:23892@11.62532,42.42017
+3 ? = Santa Maria in Stelle, Verona ; v:19253@11.03794,45.49708
+2 Machaerus = Mukawir ; v:55197@35.62574,31.56648
+2 Tyrus = Tyre = Tyros ; v:23879@35.20949,33.27051 v:23885@35.21643,33.22836
+  km 7
+  fact Just over seven kilometres, with water from Ras el-Ain and two other springs. | Etwas über sieben Kilometer, mit Wasser aus Ras el-Ain und zwei weiteren Quellen.
+  src tyre
+2 Volubilis = Walili ; v:19906@-5.55486,34.07391
+  date 70 ~
+  fact Built about 60 to 80 CE, with water from the Zerhoun hills. Changed in the 2nd and 3rd centuries. | Um 60 bis 80 n. Chr. gebaut, mit Wasser aus den Zerhoun-Bergen. Im 2. und 3. Jahrhundert verändert.
+  src volubilis
+3 Ammaia = São Salvador da Aramenha ; v:57264@-7.39030,39.36752
+2 Tropaeum Traiani = Adamclisi ; v:13580@27.95228,44.09632 v:13583@27.92672,44.08634
+3 ? = Negureni ; v:13585@27.74218,44.09517
+3 ? = Veteranu ; v:13581@28.12921,44.16285
+3 ? = Cuza Vodă ; v:13584@28.29925,44.27826
+3 ? = Eibenthal ; v:14846@22.16012,44.54374
+3 ? = Băile Herculane ; v:14796@22.41040,44.88144
+3 Buridava = Stolniceni ; v:14809@24.30197,45.03136
+3 ? = Topești ; v:14801@22.96829,45.08344
+2 Ulpia Traiana Sarmizegetusa = Sarmizegetusa ; v:13579@22.82233,45.49419 v:14798@22.88463,45.52073
+3 ? = Densuș ; v:13578@22.80294,45.58009
+3 ? = Valea Sângeorgiului ; v:14797@23.06633,45.74971
+3 ? = Măgheruș ; v:13582@25.92286,45.78641
+3 ? = Deva ; v:14852@22.92045,45.86753
+3 Germisara = Geoagiu-Băi ; v:14843@23.16326,45.93630
+3 ? = Pianu de Sus ; v:14829@23.47313,45.90727
+3 ? = Cut ; v:14853@23.66085,45.92619
+3 ? = Apoldu de Jos ; v:14795@23.84882,45.87880
+3 ? = Cuciulata ; v:14854@25.27447,45.94245
+3 ? = Băița ; v:14866@22.89875,46.03052
+3 ? = Sânzieni ; v:14804@26.12184,46.04516
+3 ? = Drâmbar ; v:14848@23.63029,46.07470
+3 ? = Baia de Criș ; v:14794@22.71163,46.17162
+3 ? = Dupăpiatră ; v:14847@23.01581,46.18834
+3 ? = Aiudul de Sus ; v:14792@23.68921,46.31477
+3 ? = Scărișoara ; v:14813@22.85945,46.45421
+2 Singidunum = Belgrade = Belgrad ; v:86897@20.46520,44.81244
+3 ? = Manilva ; v:10806@-5.25347,36.38693
+3 ? = Saladavieja, Estepona ; v:10811@-5.12642,36.42987
+3 Iponuba = Baena ; v:57172@-4.31753,37.59465
+3 ? = Los Noguerones ; v:45464@-4.15774,37.65260
+3 ? = Canena ; v:43918@-3.49411,38.05259
+3 ? = Albatana ; v:45285@-1.54616,38.58366
+2 Valentia = Valencia ; v:62219@-0.38986,39.47414
+3 ? = Zaorejas ; v:39863@-2.20211,40.75471
+3 ? = Cervera de la Cañada ; v:41572@-1.73399,41.41422
+3 ? = Velilla del Río Carrión ; v:84060@-4.84295,42.82574
+3 ? = Salientes ; v:84041@-6.27963,42.85782
+  name Channel of Riera Honda | Kanal von Riera Honda
+2 Vindonissa = Windisch ; v:41798@8.21780,47.47831
+  km 2.4
+  fact Built by the legionaries. It still supplied Windisch with drinking water until 1897. | Von den Legionären gebaut. Er versorgte Windisch noch bis 1897 mit Trinkwasser.
+  src vindonissa
+2 Mactaris = Maktar ; v:11579@9.19750,35.85297
+2 Utica = Utica ; v:80861@9.96023,37.06603
+2 Phaselis = Tekirova ; v:18648@30.55176,36.52559
+  date 150 ~
+  fact Built in the 2nd century CE. | Im 2. Jahrhundert n. Chr. gebaut.
+  src phaselis
+3 Cyrrhus = Nebi Huri ; v:68612@37.03005,36.85185
+  fact A bridge in the Afrin valley, probably of the aqueduct of this fortress town. | Eine Brücke im Afrintal, wahrscheinlich vom Aquädukt dieser Festungsstadt.
+3 ? = Arslanköy ; v:57278@34.23517,36.99189
+2 Balbura = Altınyayla ; v:95538@29.57811,36.95307
+  date 75 ~
+  fact Dedicated to the emperors Vespasian and Titus. | Den Kaisern Vespasian und Titus geweiht.
+2 Selge = Altınkaya ; v:29348@31.11923,37.22581 v:29347@31.12025,37.23137
+  name Aqueducts of Selge | Aquädukte von Selge
+  fact The northern one is 4.3 km long, the southern one 6.25 km. Their date is unknown. | Der nördliche ist 4,3 km lang, der südliche 6,25 km. Ihre Bauzeit ist unbekannt.
+  src selge
+2 Hierapolis Castabala = Kırmıtlı ; v:29421@36.24292,37.20676
+2 Edessa = Şanlıurfa ; v:30537@38.78814,37.15656
+3 Panemoteichus = Boğazköy ; v:77355@30.50444,37.26791
+3 ? = Akçaova ; v:94973@28.03637,37.52770
+2 Alinda = Karpuzlu ; v:21381@27.81912,37.55873
+3 ? = Kargı ; v:25597@27.98989,37.55230
+3 ? = Argavlı ; v:87469@27.46552,37.83416
+3 ? = Gölhisar, Aydın ; v:87416@27.91719,37.79252
+2 Blaundus = Sülümenli ; v:95685@29.21081,38.36209
+2 Satala = Sadak ; v:18413@39.60627,40.02253
+2 Parium = Kemer ; v:44491@27.07061,40.41107
+2 Nicaea = İznik = Iznik ; v:24698@29.72972,40.42868
+  fact About 1.5 km are still visible. The first phase may date to Hadrian or to Justinian. | Etwa 1,5 km sind noch sichtbar. Die erste Phase stammt vielleicht aus der Zeit Hadrians oder Justinians.
+  src nicaea

@@ -1,0 +1,62 @@
+# Delphi. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# The buildings are surveyed. Dates follow the Enciclopedia dell'Arte Antica. Many treasuries are named after Pausanias and disputed.
+g|9|-590||~|-||poly:22.50117,38.48143 22.50150,38.48157 22.50256,38.48183 22.50131,38.48331 22.50078,38.48300 22.50051,38.48287 22.50035,38.48277 22.50020,38.48253 22.50068,38.48195
+g|9|-650||~|-||poly:22.50725,38.48035 22.50755,38.48006 22.50830,38.47993 22.50885,38.48000 22.50880,38.48036 22.50800,38.48040
+g|9|-330||~|-||poly:22.50525,38.48232 22.50545,38.48245 22.50670,38.48105 22.50605,38.48092 22.50545,38.48140
+w|1|-548||~|Wall of the sanctuary|Mauer des Heiligtums|walls:Τείχος
+r|1|-548||~|Sacred Way|Heilige Straße|line:22.50258,38.48188 22.50220,38.48178 22.50180,38.48174 22.50140,38.48170 22.50118,38.48166 22.50112,38.48174 22.50140,38.48188 22.50170,38.48212 22.50192,38.48238 22.50172,38.48256
+# Sanctuary of Apollo
+t|0|-650|-548|~|First stone temple of Apollo|Erster Steintempel des Apollon|osm:Ναός Απόλλωνος
+t|0|-510|-373||Temple of Apollo of the Alcmaeonids|Apollontempel der Alkmaioniden|osm:Ναός Απόλλωνος
+t|0|-330|||Temple of Apollo|Apollontempel|osm:Ναός Απόλλωνος
+x|1|-475|||Altar of the Chians|Altar der Chier|osm:Μέγας Βωμός
+s|0|-350||~|Theatre|Theater|osm:Θέατρο Δελφών
+s|0|-330|||Stadium|Stadion|osm:Στἀδιον
+x|1|-478|||Stoa of the Athenians|Halle der Athener|osm:Στοά Αθηναίων
+x|1|-220|||Stoa of Attalos|Attalos-Stoa|osm:Στοά Αττάλου
+x|1|-270|||West Stoa of the Aetolians|Westhalle der Ätoler|osm:Στοά των Αιτωλών
+x|1|-450|||Meeting hall of the Knidians|Lesche der Knidier|osm:Λέσχη Κνιδίων
+x|2|-570|||Sphinx of the Naxians|Sphinx der Naxier|osm:Κολώνα Ναξίων
+x|2|-336|||Monument of Daochos|Daochos-Monument|osm:Μνημείον Δαόχου
+t|2|-380||~|Precinct of Neoptolemos|Bezirk des Neoptolemos|osm:Ηρώον Νεοπτόλεμου
+t|3|-450||?|Precinct of Poseidon|Bezirk des Poseidon|osm:Τέμενος Ποσειδώνος
+t|2|-400||~|Asklepieion|Asklepieion|osm:Ασκληπιείον
+x|2|-550||?|Bouleuterion|Buleuterion|osm:Βουλευτήριον
+x|2|-350||?|Prytaneion|Prytaneion|osm:Πρυτανείον
+q|2|-550||~|Kassotis spring|Kassotis-Quelle|osm:Πηγή Κασσότις
+a|1|300|||Roman agora|Römische Agora|osm:Ágora Romana
+# Treasuries
+x|1|-490|||Treasury of the Athenians|Schatzhaus der Athener|osm:Θησαυρός Αθηναίων
+x|1|-525|||Treasury of the Siphnians|Schatzhaus der Siphnier|osm:Θησαυρός Σιφνίων
+x|2|-500|||Treasury of Sicyon|Schatzhaus von Sikyon|osm:Σικυώνιος θησαυρός
+x|2|-371|||Treasury of the Thebans|Schatzhaus der Thebaner|osm:Θησαυρός Θηβαίων
+x|2|-525||~|Treasury of the Boeotians|Schatzhaus der Böoter|osm:Θησαυρός Βοιωτών
+x|2|-500||~|Treasury of the Megarians|Schatzhaus der Megarer|osm:Θησαυρός Μεγαρέων
+x|3|-500||?|Treasury of Potidaea|Schatzhaus von Poteidaia|osm:Θησαυρός Ποτίδαιας
+x|2|-550||~|Treasury of the Knidians|Schatzhaus der Knidier|osm:Θησαυρός Κνιδίων
+x|2|-600|||Treasury of the Corinthians|Schatzhaus der Korinther|osm:Θησαυρός Κορινθίων
+x|2|-330|||Treasury of the Cyrenaeans|Schatzhaus der Kyrenäer|osm:Θησαυρός Κυρηναίων
+x|2|-424||~|Treasury of Brasidas and Akanthos|Schatzhaus des Brasidas und der Akanthier|osm:Θησαυρός Ακάνθου
+# Offerings by the Sacred Way
+x|2|-480|||Bull of the Corcyraeans|Stier der Korkyräer|osm:Αναθηματική προσφορά Κερκυραίων (ταύρος)
+x|2|-460|||Athenian offering for Marathon|Weihgeschenk der Athener für Marathon|osm:Αναθηματική προσφορά Αθηναίων (Νίκη Μαραθώνος)
+x|2|-404||~|Spartan offering for Aigospotamoi|Weihgeschenk der Spartaner für Aigospotamoi|osm:Αναθηματική προσφορά Λακεδαιμονίων
+x|2|-456|||Epigonoi of the Argives|Epigonen der Argiver|osm:Αναθηματική προσφορά Αργείων (απογόνων)
+x|2|-369|||Kings of Argos|Könige von Argos|osm:Αναθηματική προσφορά Αργείων (βασιλείς τού Άργους)
+x|2|-470|||Offering of Taras|Weihgeschenk von Tarent|osm:Αναθηματική προσφορά Τάραντα
+x|2|-320||~|Chariot of the Rhodians|Wagen der Rhodier|osm:Αναθηματική προσφορά Ροδίων
+# Castalia and gymnasium
+q|1|-600||~|Castalian spring|Kastalische Quelle|l:22.50542,38.48305
+x|1|-330||~|Gymnasium with running track|Gymnasion mit Laufbahn|way:22.50536,38.48236 22.50656,38.48108,9
+x|2|-330||~|Palaestra|Palästra|court:22.50612,38.48112,32,32,143,8
+m|2|-330|||Round bath|Rundes Bad|osm:Greek bath
+# Sanctuary of Athena Pronaia
+j|0|-650|||Sanctuary of Athena Pronaia|Heiligtum der Athena Pronaia|l:22.50800,38.48050
+t|1|-500|||Older temple of Athena|Älterer Athenatempel|osm:Αρχαϊκός ναός Αθηνάς
+t|0|-390|||Tholos|Tholos|osm:Θόλος Αθηνάς Προναίας
+t|1|-360|||Later temple of Athena|Jüngerer Athenatempel|osm:Νεότερος ναός της Αθηνάς
+x|2|-530|||Treasury of Massalia|Schatzhaus von Massalia|osm:Ιωνικός θησαυρός των Μασσαλιωτών
+x|2|-475|||Doric treasury|Dorisches Schatzhaus|osm:Δωρικός θησαυρός
+x|3|-600|||Archaic altar|Archaischer Altar|osm:Altare arcaico
+x|3|-500||~|Precinct of the heroes|Heroenbezirk|osm:Temenos degli eroi

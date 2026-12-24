@@ -10,7 +10,7 @@ FOLDER holds these downloads, and the answers of Wikidata are kept there in cach
   descriptions.csv   from the same place
   domesday.csv       Open Domesday places, doi.org/10.5281/zenodo.23674172
   countries.geojson  Natural Earth 1:10m admin 0 countries
-data/places.txt has dates that were read in an encyclopedia. They win over the databases.
+data/places.txt has dates that were read in an encyclopedia, at a heritage office or in a databank. They win over the databases.
 data/sites.txt has short texts on well-known sites. Some are those of an event, so run scripts/history.py first.
 Needs shapely.
 
@@ -19,10 +19,11 @@ public/places/<x>_<y>.json, one file for each field of ten degrees, holds record
   dates  [kind, year, precision, 1 if about, source] with a negative year for BCE.
          kind       f founded, h inhabited since, m first recorded, e founded or first recorded, d dates from, r a town since,
                     b known by this year while the first mention is not known here,
-                    s known since the time from year to precision (then a year too)
+                    s known since the time from year to precision (then a year too), and in the same way
+                    i inhabited, t heyday, k radiocarbon dates
          precision  9 year, 8 decade, 7 century, 6 millennium
          source     Q Wikidata, p Pleiades, v Viabundus, e Open Domesday, https a page, and one letter for
-                    g our Phoenicia map, o our polar maps, d our lists in data/, i Villuga's road book of 1546,
+                    g our Phoenicia map, o our polar maps, d our lists in data/, c the radiocarbon databank of China, i Villuga's road book of 1546,
                     h the Gough Map, t the medieval population list
   sort   what the site is, a letter from the list in src/townCard.js
   text   [English, German, page] and for the text of an event also its year and titles
@@ -362,7 +363,8 @@ READ=collections.defaultdict(list)
 for line in (ROOT/'data/places.txt').read_text().splitlines():
     if line and line[0]!='#':
         name,lon,lat,kind,year,precision,page=line.split('|')
-        READ[norm(name)].append((float(lon),float(lat),[kind,int(year),int(precision[0]),int(precision.endswith('c')),page]))
+        first,_,last=year.partition(' to ')
+        READ[norm(name)].append((float(lon),float(lat),[kind,int(first),int(last or precision[0]),int(precision.endswith('c')),page]))
 # Texts on well-known sites
 TEXTS={}
 def texts():
@@ -443,13 +445,13 @@ def dates(p):
         # Such a founding is a later charter or a conquest, unless an encyclopedia has it.
         if f and f[4][0]=='Q' and f[1]>max(200,b+100): del best['f']
         if not any(k in best and best[k][1]<=b for k in 'fmh') and not('b' in best and best['b'][1]<a) and not('f' in best and best['f'][4].startswith('https')): best['s']=['s',a,b,0,f'p{pid}']
-    if not any(k in best for k in 'fmehd'):
+    if not any(k in best for k in 'fmehdik'):
         for q in group:
             d=known(q)
             if d and not old and ('b' not in best or d[1]<best['b'][1]): best['b']=d
         if 'r' in best and 'b' in best and best['r'][1]<=best['b'][1]: del best['b']
     elif 'b' in best and any(best[k][1]<=best['b'][1] for k in 'fmeh' if k in best): del best['b']
-    return [best[k] for k in 'fhmedrsb' if k in best]
+    return [best[k] for k in 'fhimedktrsb' if k in best]
 
 cells=collections.defaultdict(dict); count=collections.Counter(); total=collections.Counter()
 for p in PLACES:

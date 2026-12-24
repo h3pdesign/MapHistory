@@ -1,0 +1,31 @@
+# Antioch on the Orontes. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+g|9|-300|-190|?|-||poly:36.1600,36.2000 36.1622,36.2040 36.1625,36.2100 36.1665,36.2100 36.1690,36.2060 36.1650,36.1990 36.1625,36.1970
+g|9|-189|540|~|-||poly:36.1575,36.1925 36.1590,36.1980 36.1615,36.2030 36.1620,36.2120 36.1680,36.2128 36.1720,36.2150 36.1755,36.2130 36.1785,36.2100 36.1755,36.2070 36.1720,36.2030 36.1690,36.1985 36.1655,36.1950 36.1620,36.1915
+g|9|541||~|-||poly:36.1575,36.1935 36.1590,36.1980 36.1615,36.2030 36.1620,36.2118 36.1680,36.2125 36.1735,36.2125 36.1765,36.2112 36.1783,36.2098 36.1755,36.2070 36.1720,36.2030 36.1690,36.1985 36.1655,36.1950 36.1620,36.1922
+h|0||||Orontes||basin:Asi Nehri
+h|2|-300|600|?|Former arm of the Orontes|Früherer Arm des Orontes|way:36.1620,36.2125 36.1680,36.2140 36.1720,36.2165 36.1740,36.2200 36.1725,36.2245 36.1690,36.2270,40
+g|9|-240|540|?|-||poly:36.1624,36.2138 36.1680,36.2147 36.1716,36.2170 36.1733,36.2200 36.1720,36.2238 36.1690,36.2262 36.1660,36.2235 36.1640,36.2195 36.1630,36.2165
+j|0|-240|540|?|Island with the palace|Insel mit dem Kaiserpalast|l:36.16700,36.21750
+# Walls
+w|0|541||~|Wall of Justinian|Mauer des Justinian|line:36.1828,36.2087 36.1800,36.2100 36.1765,36.2114 36.1735,36.2127 36.1680,36.2127 36.1619,36.2120 36.1614,36.2030 36.1588,36.1980 36.1572,36.1935 36.1620,36.1905 36.1660,36.1900 36.1700,36.1925+line:36.1828,36.2087 36.1840,36.2070 36.1824,36.2020 36.1800,36.1995 36.1803,36.1955 36.1790,36.1948 36.1750,36.1942 36.1720,36.1937 36.1700,36.1925
+w|2|-300|540|?|Hellenistic wall|Hellenistische Mauer|line:36.1600,36.2000 36.1622,36.2040 36.1625,36.2100 36.1665,36.2100 36.1690,36.2060 36.1650,36.1990 36.1625,36.1970 36.1600,36.2000
+x|0|541|||Iron Gate|Eisernes Tor|osm:Demir Kapı (Bab-ı Hadid)
+x|1|541||~|Gate of Saint Paul|Paulustor|l:36.17500,36.21200
+x|1|541||~|Bridge Gate|Brückentor|l:36.16130,36.20215
+x|1|541||~|Gate of Saint George|Georgstor|l:36.15900,36.19250
+f|0|970||~|Citadel|Zitadelle|l:36.17830,36.19950
+f|3|541|||Tower ruin|Turmruine|at:36.16863,36.19413
+r|0|-20||~|Colonnaded main street|Hauptstraße mit Säulenhallen|road:Kurtuluş Caddesi+line:36.1613,36.1970 36.1585,36.1930+line:36.1705,36.2067 36.1750,36.2120
+x|1|20||~|Roman bridge|Römische Brücke|osm:Ata Köprüsü
+# Buildings
+s|0|-67|540|?|Hippodrome|Hippodrom|circus:36.16880,36.22200,520,80,15
+b|1|290|540|?|Imperial palace|Kaiserpalast|l:36.16500,36.21900
+t|0|341|588|?|Great Church (Golden Octagon)|Große Kirche (Goldenes Oktogon)|l:36.16820,36.21600
+a|0|375|540|?|Forum of Valens|Forum des Valens|l:36.16800,36.20350
+s|1|-47|540|?|Theatre|Theater|l:36.16950,36.20050
+a|2|-300|540|?|Hellenistic agora|Hellenistische Agora|l:36.16350,36.20350
+t|0|400||~|Cave church of Saint Peter|Petrusgrotte|osm:Saint Pierre Kilisesi
+x|1|-168|||Charonion (rock relief)|Charonion (Felsrelief)|l:36.17890,36.20990
+j|0||||Mount Silpius|Berg Silpios|l:36.17350,36.19800
+j|1||||Parmenius torrent|Wildbach Parmenios|l:36.17450,36.20350
