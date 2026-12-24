@@ -18,6 +18,7 @@ r|2|1870|||-||net:main
 e|3|1848|||-||net:rail
 h|0||||Mediterranean|Mittelmeer|l:2.1850,41.3720
 h|1|-10|1640|~|Sea before the harbour mole|Meer vor dem Bau der Hafenmole|poly:2.1770,41.3752 2.1800,41.3790 2.1842,41.3818 2.1875,41.3838 2.1950,41.3870 2.1990,41.3860 2.1985,41.3780 2.1920,41.3690 2.1850,41.3650 2.1790,41.3680 2.1735,41.3720
+h|1|1640|1880|~|-||poly:2.1845,41.3815 2.1858,41.3808 2.1874,41.3788 2.1884,41.3765 2.1900,41.3738 2.1845,41.3695 2.1785,41.3700 2.1758,41.3735 2.1775,41.3757 2.1800,41.3790 2.1826,41.3806
 w|0|-10|1260||Roman walls|Römische Mauern|line:2.1746,41.3838 2.1757,41.3846 2.1772,41.3849 2.1784,41.3840 2.1793,41.3828 2.1797,41.3820 2.1788,41.3812 2.1770,41.3809 2.1757,41.3815 2.1748,41.3827 2.1746,41.3838
 w|0|1260|1854||Walls of James I|Mauern Jakobs I.|line:2.1700,41.3855 2.1732,41.3872 2.1768,41.3890 2.1808,41.3900 2.1826,41.3880 2.1858,41.3852 2.1838,41.3822 2.1800,41.3797 2.1768,41.3757 2.1752,41.3790 2.1728,41.3825 2.1700,41.3855
 w|0|1374|1854||Walls of the Raval|Mauern des Raval|line:2.1700,41.3855 2.1640,41.3856 2.1622,41.3815 2.1643,41.3772 2.1690,41.3750 2.1748,41.3748 2.1768,41.3757
@@ -38,7 +39,7 @@ r|1|1859|||Gran Via||road:Gran Via de les Corts Catalanes
 r|1|1823|||Carrer de Ferran||road:Carrer de Ferran
 r|1|1908|||Via Laietana||road:Via Laietana
 r|1|1150|||Carrer de Montcada||road:Carrer de Montcada
-a|0|-10|||Forum, Plaça Sant Jaume||l:2.1770,41.3827
+a|1|-10|||Forum, Plaça Sant Jaume||l:2.1770,41.3827
 t|0|-10|400|~|Temple of Augustus|Augustustempel|l:2.1771,41.3834
 x|1|1283|||Royal Shipyards (Drassanes)|Königliche Werften (Drassanes)|l:2.1755,41.3753
 b|1|1302|||Palau Reial Major||l:2.1773,41.3843
@@ -74,7 +75,7 @@ x|1|1989|||Montjuïc Communications Tower|Torre de comunicacions de Montjuïc|at
 x|1|1898|||Casa Calvet||at:2.17319,41.390765,602
 s|1|1909|||Camp del Carrer Indústria||at:2.14816,41.390331,2226
 x|1|1848|||Barcelona Estació de França|Bahnhof Barcelona-França|at:2.186353,41.38414,24778
-t|1|1320|||Santa Maria del Pi||at:2.173941,41.382013,2694
+t|0|1320|||Santa Maria del Pi||at:2.173941,41.382013,2694
 f|0|1641|||Montjuïc Castle||at:2.166574,41.363361,5323
 b|1|1900|||Bellesguard||at:2.126844,41.40956,244
 n|1|1884|||Montjuïc Cemetery|Cementiri de Montjuïc|l:2.15363,41.35213
