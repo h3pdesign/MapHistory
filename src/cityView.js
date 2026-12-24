@@ -6,6 +6,7 @@ import {stands,unpack} from './plans.js'
 import {free,read,write} from './vectorMap.js'
 import {dragMoves,trackpad} from './trackpad.js'
 import {demCredit} from './export.js'
+import {still} from './flow.js'
 import {Mesh,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,models,random,tree,wall} from './cityModel.js'
 import './cityView.css'
 
@@ -68,13 +69,26 @@ function landscape(ground,buffer,k){
   return {at,level,carve,far,x1,z1,dx,dz,heights,reset(){heights.set(start)}}
 }
 
-// rise: how many metres new buildings still stand below their place.
+// New buildings rise out of the ground one after another. birth: when one starts, as a part of `spread`, and how far below
+// its place, in metres. clock and spread count milliseconds.
+const climbs=900
+const rises=(shader,clock)=>{
+  shader.uniforms.clock=clock.now;shader.uniforms.spread=clock.spread
+  shader.vertexShader='attribute vec2 birth;uniform float clock;uniform float spread;\n'+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+    transformed.y-=birth.y*pow(1.-clamp((clock-birth.x/255.*spread)/${climbs}.,0.,1.),3.);`)
+}
+function risingShadow(clock){
+  const m=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide})
+  m.onBeforeCompile=shader=>rises(shader,clock)
+  m.customProgramCacheKey=()=>'city-rising-shadow'
+  return m
+}
 // Walls, windows, arches and tiles are drawn by the graphics card from the numbers of `pattern`: across, up, and the kind.
-function material(options,rise){
+function material(options,clock){
   const m=new T.MeshLambertMaterial({vertexColors:true,...options})
   m.onBeforeCompile=shader=>{
-    if(rise)shader.uniforms.rise=rise
-    shader.vertexShader='attribute vec3 pattern;varying vec3 vPattern;'+(rise?'uniform float rise;':'')+'\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPattern=pattern;'+(rise?'transformed.y-=rise;':''))
+    shader.vertexShader='attribute vec3 pattern;varying vec3 vPattern;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPattern=pattern;')
+    if(clock)rises(shader,clock)
     shader.fragmentShader=`varying vec3 vPattern;
       float arch(vec2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:length(vec2(p.x,p.y-spring))-half_;}
       float chance(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -162,7 +176,7 @@ function material(options,rise){
         diffuseColor.rgb=paint*k;
       }`)
   }
-  m.customProgramCacheKey=()=>rise?'city-rising':'city'
+  m.customProgramCacheKey=()=>clock?'city-rising':'city'
   return m
 }
 // The ground: the sheet of the whole city, over it the sharp one. patch holds its middle, half its width, and 1 while it shows.
@@ -186,6 +200,15 @@ function ground_(map,close,patch){
       }`)
   }
   return m
+}
+// births: [from, to, start, depth] for the corners of what rises.
+function bear(shape,births){
+  const list=new Uint8Array(shape.attributes.normal.count*2)
+  for(const [from,to,start,depth] of births)for(let i=from;i<to;i++){
+    list[i*2]=Math.round(Math.max(0,Math.min(1,typeof start==='number'?start:start(i)))*255)
+    list[i*2+1]=Math.min(255,Math.ceil(depth))
+  }
+  shape.setAttribute('birth',new T.BufferAttribute(list,2))
 }
 // keep: the numbers stay in memory for a tap. The others live only on the graphics card.
 function geometry(mesh,keep){
@@ -263,7 +286,7 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
   }
   play.onclick=()=>{
     if(playing)return pause()
-    playing=setInterval(step,4500)
+    playing=setInterval(step,5400)
     play.replaceChildren(createElement(Pause));title(play,'Pause')
     if(year>=city.periods.at(-1)[0])setYear(city.periods[0][0])
     else step()
@@ -372,10 +395,11 @@ function scene({city,items,buffer,host,names,year,show,from,turned}){
   const floor=new T.Mesh(shape,ground_(texture,closeTexture,patch));floor.receiveShadow=true
   const beyond=new T.Mesh(new T.RingGeometry(1,60000,48).rotateX(-Math.PI/2),new T.MeshLambertMaterial({color:land.far?haze:country}));beyond.position.y=land.far?-3:2
   const stone=material({side:T.DoubleSide}),plaster=material({})
-  // What was built since the last year rises out of the ground.
-  const rise={value:0},rising=material({side:T.DoubleSide},rise),fresh=new T.Mesh(new T.BufferGeometry(),rising),freshPosts=new T.Mesh(new T.BufferGeometry(),rising)
+  // What was built since the last year rises out of the ground, houses too.
+  const clock={now:{value:1e9},spread:{value:1}},rising=material({side:T.DoubleSide},clock),sprouting=material({},clock),shadow=risingShadow(clock),fresh=new T.Mesh(new T.BufferGeometry(),rising),freshPosts=new T.Mesh(new T.BufferGeometry(),rising)
   const monuments=new T.Mesh(new T.BufferGeometry(),stone),posts=new T.Mesh(new T.BufferGeometry(),stone),town=new T.Group()
-  for(const mesh of [monuments,posts,floor])mesh.castShadow=true
+  for(const mesh of [monuments,posts,floor,fresh,freshPosts])mesh.castShadow=true
+  fresh.customDepthMaterial=freshPosts.customDepthMaterial=shadow
   monuments.receiveShadow=posts.receiveShadow=fresh.receiveShadow=freshPosts.receiveShadow=true
   world.add(floor,beyond,monuments,posts,fresh,freshPosts,town)
   const wide_=land.far&&countryside()
@@ -487,14 +511,22 @@ function scene({city,items,buffer,host,names,year,show,from,turned}){
   }
 
   // touch: which triangles belong to which monument
-  let shown=[],marks=[],touch=[],built_,climb,news=new Set()
+  let shown=[],marks=[],touch=[],built_,climb,news=new Set(),homes=[]
   function build(){
-    const began=performance.now()
+    const began=performance.now(),flows=built_!==undefined&&built_!==year()&&!still()
+    if(flows)keepOld()
     const y0=year(),now=items.filter(i=>stands(i.row,y0)),mesh=new Mesh(),lift=city.river??-10,late=new Mesh()
     mesh.posts=new Mesh();late.posts=new Mesh()
     // Going forward in time, what is new gets a list of its own.
-    news=new Set(built_<y0?now.filter(i=>!standing.includes(i)&&!standing.some(o=>o.name[0]&&o.name[0]===i.name[0])):[]);built_=y0
+    news=new Set(built_<y0?now.filter(i=>!standing.includes(i)&&!standing.some(o=>o.name[0]&&o.name[0]===i.name[0])):[]);const before=built_;built_=y0
     const into=item=>news.has(item)?late:mesh
+    // Where the corners of each new building begin and end.
+    const births=[],postBirths=[]
+    const part=(item,make)=>{
+      const list=into(item),a=list.count,b=list.posts.count
+      list.part(item,()=>make(list))
+      if(list===late){births.push([a,list.count,item]);postBirths.push([b,list.posts.count,item])}
+    }
     for(const item of now)item.bridge=item.kind==='r'&&/^Pons /.test(item.name[0])
     const grounds=now.filter(i=>i.kind==='g'),town_=(grounds.filter(g=>g.parts[0]&&inside(g.parts[0].ring,...heart)).at(-1)||grounds.at(-1))?.parts[0]?.ring
     land.reset()
@@ -518,8 +550,7 @@ function scene({city,items,buffer,host,names,year,show,from,turned}){
       if(kind==='circus'&&/Stadium|Naumachia/.test(item.name[0]))o.spina=false
       if(kind==='arena')o.rank=0
       item.top=item.base+height
-      const list=into(item)
-      list.part(item,()=>shapes[kind](list,item.parts,height,item.base,o))
+      part(item,list=>shapes[kind](list,item.parts,height,item.base,o))
     }
     const walls=now.filter(i=>i.kind==='w'),nearest=([x,z])=>{
       let best,far=130
@@ -527,21 +558,20 @@ function scene({city,items,buffer,host,names,year,show,from,turned}){
       return best
     }
     for(const item of walls){
-      const {raised}=city.walls,own=city.walls[item.name[0]],[h,source,ink,towers]=own||city.walls.default,high=!own&&raised&&y0>=raised[0]?raised[1]:h,list=into(item)
+      const {raised}=city.walls,own=city.walls[item.name[0]],[h,source,ink,towers]=own||city.walls.default,high=!own&&raised&&y0>=raised[0]?raised[1]:h
       item.model={kind:'wall',height:high,source}
-      list.part(item,()=>{for(const way of item.ways)wall(list,way,high,land.at,ink,towers,heart)})
+      part(item,list=>{for(const way of item.ways)wall(list,way,high,land.at,ink,towers,heart)})
     }
     for(const item of now){
-      const list=into(item)
       if(item.kind==='x'&&city.gates.test(item.name[0])&&(!item.parts.length||item.model.kind==='gate')){
         const p=nearest(item.spot)
         if(!p)continue
         const base=land.at(p[0],p[1]);item.top=base+15;item.model={kind:'none',height:15}
-        list.part(item,()=>models.gate(list,[],15,base,{direction:[p[2],p[3]],at:[p[0],p[1]],square:city.squareGates}))
+        part(item,list=>models.gate(list,[],15,base,{direction:[p[2],p[3]],at:[p[0],p[1]],square:city.squareGates}))
       }else if(item.kind==='q'){
         const h=city.arcades?.[item.name[0]]||(!item.name[0]&&city.arcades?.['Aqua Claudia'])
-        if(h){item.model={kind:'arcade',height:h};list.part(item,()=>{for(const way of item.ways)aqueduct(list,way,h,land.at)})}
-      }else if(item.bridge)list.part(item,()=>{for(const way of item.ways)item.top=bridge(list,way,lift,land.at,item.name[0]==='Pons Sublicius')+2})
+        if(h){item.model={kind:'arcade',height:h};part(item,list=>{for(const way of item.ways)aqueduct(list,way,h,land.at)})}
+      }else if(item.bridge)part(item,list=>{for(const way of item.ways)item.top=bridge(list,way,lift,land.at,item.name[0]==='Pons Sublicius')+2})
     }
 
     /* Houses, first as a map of what is free. */
@@ -593,16 +623,35 @@ function scene({city,items,buffer,host,names,year,show,from,turned}){
     const swap=(object,made)=>{object.geometry.dispose();object.geometry=made}
     swap(monuments,geometry(mesh,true));touch=[[monuments,mesh.parts],[fresh,late.parts]];swap(posts,geometry(mesh.posts))
     swap(fresh,geometry(late,true));swap(freshPosts,geometry(late.posts));fresh.visible=late.count>0
-    rise.value=0;cancelAnimationFrame(climb)
-    if(late.count&&!matchMedia('(prefers-reduced-motion:reduce)').matches)grow(depth(late))
+    cancelAnimationFrame(climb);climb=0;clock.now.value=1e9
+    // Houses rise only where none stood before.
+    const grown=flows&&built_>before?newHouses(list,homes):new Map()
+    homes=list
+    const growing=flows&&(births.length>0||grown.size>0)
+    if(growing){
+      clock.spread.value=grown.size>40?2100:Math.min(2100,(births.length+grown.size-1)*160)
+      const starts=order(births.map(b=>b[2]))
+      for(const [object,m,ranges] of [[fresh,late,births],[freshPosts,late.posts,postBirths]])bear(object.geometry,ranges.map(([a,b,item])=>{
+        const start=starts.get(item)
+        // Walls and aqueducts rise along their course.
+        return [a,b,'wq'.includes(item.kind)?i=>start*.6+.4*(Math.atan2(m.at[i*3+2]-cz,m.at[i*3]-cx)/Math.PI/2+.5):start,depth(m,a,b)]
+      }))
+    }
     clearTown()
+    if(growing)grow()
     // near: 0 for the distance, 1 for phones, 2 for everything.
     blocks=[...squares.values()].map(q=>{
       const make=near=>{
-        const part=new Mesh()
-        for(const h of q.houses)house(part,h,land.at,style,near)
+        const part=new Mesh(),births=[],rises_=growing&&climb
+        for(const h of q.houses){
+          const a=part.count
+          house(part,h,land.at,style,near)
+          if(rises_&&grown.has(h))births.push([a,part.count,grown.get(h),h.h*1.4+5])
+        }
         for(const t of q.trees)tree(part,...t,near)
-        const m=new T.Mesh(geometry(part),plaster);m.castShadow=m.receiveShadow=true;town.add(m)
+        const m=new T.Mesh(geometry(part),births.length?sprouting:plaster)
+        if(births.length){bear(m.geometry,births);m.customDepthMaterial=shadow}
+        m.castShadow=m.receiveShadow=true;town.add(m)
         return m
       }
       return {...q,make,far:make(0)}
@@ -618,27 +667,71 @@ function scene({city,items,buffer,host,names,year,show,from,turned}){
     shown=now.filter(i=>i.name[0]&&i.kind!=='g'&&i.model.kind!=='gone')
     host.dataset.houses=list.length
     shade(true);redraw()
+    if(flows)fadeOld()
     performance.measure('city',{start:began})
   }
 
-  // How far the new buildings have to rise: as much as the tallest of them stands above the ground.
-  function depth(list){
+  // How far a new building has to rise: as much as it stands above the ground.
+  function depth(list,from,to){
     let most=0
-    for(const m of [list,list.posts])for(let i=0;i<m.count;i+=3)most=Math.max(most,m.at[i*3+1]-land.at(m.at[i*3],m.at[i*3+2]))
+    for(let i=from;i<to;i++)most=Math.max(most,list.at[i*3+1]-land.at(list.at[i*3],list.at[i*3+2]))
     return most+2
   }
-  function grow(deep){
-    const start=performance.now()
-    fresh.castShadow=freshPosts.castShadow=false
+  const away_=({x,z})=>Math.hypot(x-heart[0],z-heart[1])
+  // When each new monument starts, from 0 to 1: the older first, within a year the middle of the city before its edge.
+  function order(list){
+    const far=item=>Math.hypot(item.spot[0]-heart[0],item.spot[1]-heart[1])
+    list=list.toSorted((a,b)=>a.row[2]-b.row[2]||far(a)-far(b))
+    list.forEach((item,i)=>{item.start=i/Math.max(1,list.length-1)})
+    return new Map(list.map(item=>[item,item.start]))
+  }
+  // The houses on ground where none stood, with their start: the city spreads from its middle.
+  function newHouses(list,old){
+    const cell=14,key=(i,j)=>i*4096+j,held=new Set(old.map(h=>key(Math.floor(h.x/cell),Math.floor(h.z/cell))))
+    const added=list.filter(({x,z})=>{
+      const i=Math.floor(x/cell),j=Math.floor(z/cell)
+      for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(held.has(key(i+a,j+b)))return false
+      return true
+    }),far=Math.max(1,...added.map(away_))
+    return new Map(added.map(h=>[h,away_(h)/far*.9+h.tint*.1]))
+  }
+  // How much of a monument has risen.
+  const risen=item=>news.has(item)?Math.max(0,Math.min(1,(clock.now.value-(item.start||0)*clock.spread.value)/climbs)):1
+  function grow(){
+    let last=0,spent=0,drawn=0
     const step=now=>{
-      const p=Math.min(1,Math.max(0,now-start)/1300)
-      rise.value=deep*(1-p)**3
-      if(p<1)climb=requestAnimationFrame(step)
-      else{fresh.castShadow=freshPosts.castShadow=true;renderer.shadowMap.needsUpdate=true}
+      // The first frames after building take long. The city does not leap over them.
+      if(last)spent+=Math.min(50,now-last)
+      last=now
+      clock.now.value=spent
+      const done=spent>=clock.spread.value+climbs
+      if(done||now-drawn>(phone?250:100)){drawn=now;renderer.shadowMap.needsUpdate=true}
+      if(done){
+        climb=0;clock.now.value=1e9
+        for(const m of town.children)if(m.material===sprouting){m.material=plaster;m.customDepthMaterial=undefined;m.geometry.deleteAttribute('birth')}
+      }else climb=requestAnimationFrame(step)
       redraw()
     }
-    rise.value=deep;climb=requestAnimationFrame(step)
+    clock.now.value=0;climb=requestAnimationFrame(step)
   }
+  // The picture of the year before lies over the city and fades, so that what is gone or changed does not vanish at once.
+  const old_=document.createElement('canvas');old_.className='cityNames';old_.width=0
+  let fading
+  function keepOld(){
+    if(!w||!h||lost)return
+    renderer.render(world,camera)
+    old_.width=canvas.width;old_.height=canvas.height
+    const ctx=old_.getContext('2d')
+    ctx.drawImage(canvas,0,0);ctx.drawImage(names,0,0,old_.width,old_.height)
+    fading?.cancel();fading=null
+    names.after(old_)
+  }
+  function fadeOld(){
+    if(!old_.width)return
+    const run=fading=old_.animate({opacity:[1,0]},{duration:1200,easing:'ease-in-out',fill:'forwards'})
+    run.onfinish=()=>{if(fading===run)dropOld()}
+  }
+  function dropOld(){old_.remove();old_.width=0;fading=null}
 
   /* Houses near the camera get their details, one square a frame. Those left behind lose them. */
   let blocks=[]
@@ -703,10 +796,12 @@ function scene({city,items,buffer,host,names,year,show,from,turned}){
       const wide_=ctx.measureText(text).width,up=district?0:16,box=[x-wide_/2-4,y-up-size*.8,x+wide_/2+4,y-up+size*.8]
       if(box[0]<2||box[2]>w-2||box[1]<48||box[3]>h-2||!free(boxes,box))continue
       boxes.push(box);said.add(text)
+      ctx.globalAlpha=risen(item)
       if(!district){ctx.strokeStyle='#33211a99';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y-up+size*.7);ctx.lineTo(x,y);ctx.stroke()}
       write(ctx,text,x-wide_/2,y-up,news.has(item)?'#9a3412':district?'#5b3416':'#2b1c14','#fdf8ebdd',3.5)
       marks.push([box,item])
     }
+    ctx.globalAlpha=1
   }
   // Where frames take long, the moving picture is drawn with fewer pixels and sharpened once it rests.
   let last=0,late=0,coarse=false
@@ -734,6 +829,8 @@ function scene({city,items,buffer,host,names,year,show,from,turned}){
   const heading=()=>{const {x,z}=camera.position.clone().sub(controls.target);return Math.atan2(-x,z)}
   controls.addEventListener('change',()=>{
     if(holding)return
+    // It does not fit the city once the view moves.
+    fading?.updatePlaybackRate(6)
     holding=true
     // The view stays above the ground, and what it turns about lies on it.
     const {target}=controls
@@ -756,7 +853,7 @@ function scene({city,items,buffer,host,names,year,show,from,turned}){
   let flight
   function fly(to,then,from=[controls.target.clone(),camera.position.clone()]){
     cancelAnimationFrame(flight)
-    if(matchMedia('(prefers-reduced-motion:reduce)').matches){controls.target.copy(to[0]);camera.position.copy(to[1]);controls.update();then?.();return}
+    if(still()){controls.target.copy(to[0]);camera.position.copy(to[1]);controls.update();then?.();return}
     const start=performance.now()
     const step=now=>{
       const p=Math.min(1,(now-start)/900),e=p*p*(3-2*p)
@@ -838,7 +935,8 @@ function scene({city,items,buffer,host,names,year,show,from,turned}){
       observer.disconnect();cancelAnimationFrame(pending);cancelAnimationFrame(flight);cancelAnimationFrame(climb);clearTimeout(settle);lost=true
       controls.dispose();texture.dispose();closeTexture.dispose();shape.dispose();monuments.geometry.dispose();posts.geometry.dispose();beyond.geometry.dispose();fresh.geometry.dispose();freshPosts.geometry.dispose();wide_?.geometry.dispose();wide_?.material.dispose()
       clearTown()
-      for(const m of [stone,rising,plaster,floor.material,beyond.material])m.dispose()
+      dropOld()
+      for(const m of [stone,rising,sprouting,shadow,plaster,floor.material,beyond.material])m.dispose()
       sun.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss()
       sheet.width=close.width=plot.width=0
     }}

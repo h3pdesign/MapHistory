@@ -2,6 +2,7 @@ import {createElement,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {nameIn,openPart,stands} from './plans.js'
 import {stagesOf} from './stages.js'
+import {still} from './flow.js'
 
 // The development of one city or site, stage by stage. It takes the place of the timeline while it is open.
 const t=(en,de)=>language==='de'?de:en
@@ -32,13 +33,14 @@ export function cityStages(dock,{show,open,event,leave}){
     playing=setInterval(()=>{
       go(at+1)
       if(at===stages.length-1)pause()
-    },4500)
+    },5400)
     play.replaceChildren(createElement(Pause),'Pause')
   }
   function go(index){
     at=index
     events=show(plan,stages[at])
     text()
+    if(!still())story.animate({opacity:[0,1]},{duration:600,easing:'ease-out'})
   }
   function line(label,entries,className=''){
     if(!entries.length)return
@@ -55,7 +57,7 @@ export function cityStages(dock,{show,open,event,leave}){
     q('[data-next]').disabled=at===stages.length-1
     ;[...strip.children].forEach((b,i)=>i===at?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))
     const now=strip.children[at]
-    strip.scrollLeft=now.offsetLeft-(strip.clientWidth-now.offsetWidth)/2
+    strip.scrollTo({left:now.offsetLeft-(strip.clientWidth-now.offsetWidth)/2,behavior:still()?'auto':'smooth'})
     const button=(name,when,action)=>{
       const b=make('button',name)
       if(when)b.append(make('small',when))
@@ -129,7 +131,7 @@ export function cityStages(dock,{show,open,event,leave}){
       at=0
       events=show(plan,stages[0])
       labels()
-      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)start()
+      if(!still())start()
     }
   }
 }
