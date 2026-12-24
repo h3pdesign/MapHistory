@@ -14,6 +14,7 @@ import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
 import {plans} from './plans.js'
+import {aqueducts} from './aqueducts.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
 import {trail,writeAlong} from './routeLabels.js'
 import {begin,centreFor,course,graticule,pointAt,screenPoint,tappable,upright} from './vectorMap.js'
@@ -235,13 +236,14 @@ export function createAtlas(){
     // The plans keep their place while a map renews its own controls.
     const own=Object.assign(document.createElement('div'),{className:'mapControls'})
     ground.controls(box,api,charts[selectedChart])
+    waters.controls(box,api,charts[selectedChart])
     layer.controls?.(own,api)
     if(layer.controls)box.append(own)
     box.hidden=!box.childElementCount
   }
   const chartChoice=get('chartChoice')
   // Code and data of a drawn map arrive with its first use.
-  const drawn={},arriving={},ground=plans(()=>draw())
+  const drawn={},arriving={},ground=plans(()=>draw()),waters=aqueducts(()=>draw())
   function prepareMap(id){
     return arriving[id]??=charts[id].load().then(async create=>{
       const map=create(()=>draw(),{maps,prepare:prepareMap,release})
@@ -520,7 +522,7 @@ export function createAtlas(){
     }
     ctx.lineJoin=ctx.lineCap='round'
     if(layer)layer.base(ctx,view)
-    if(historical&&layer)ground.base(ctx,view)
+    if(historical&&layer){waters.base(ctx,view);ground.base(ctx,view)}
     if(layer?.credit&&get('credit').textContent!==layer.credit())get('credit').textContent=layer.credit()
     const key=get('routeKey')
     key.hidden=historical?!comparison:!lines.length
@@ -569,6 +571,7 @@ export function createAtlas(){
       if(chronicle.route()&&!chronicle.route().place)highlight(ctx,view,view.marks,chronicle.route())
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
       if(layer&&(!ground.places(ctx,view,boxes)||layer.ownNames))layer.places(ctx,view,boxes)
+      if(layer)waters.places(ctx,view,boxes)
       chronicle.aboutTown()
       if(comparison)named(boxes)
       return
