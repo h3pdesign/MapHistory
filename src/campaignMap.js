@@ -70,10 +70,11 @@ export function campaignMap(draw,file,most=Infinity){
   function settle(years){
     if(focus&&years&&focus.span&&(years[0]!==focus.span[0]||years[1]!==focus.span[1]))pick(null)
   }
-  function visible(years){
+  // Campaigns shared from another file already show with that file when several maps are together.
+  function visible(years,together){
     settle(years)
     if(focus)return [focus.campaign]
-    const all=data.campaigns.filter(c=>!years||overlaps(c.years,years))
+    const all=data.campaigns.filter(c=>!(together&&c.shared)&&(!years||overlaps(c.years,years)))
     return all.length>most?[]:all
   }
   function pick(next){
@@ -83,7 +84,7 @@ export function campaignMap(draw,file,most=Infinity){
   const routes=(campaigns,years)=>campaigns.flatMap(c=>c.routes).filter(r=>focus||!years||overlaps(r.years,years))
   function base(ctx,view){
     if(!data)return
-    const {size,seen,place}=begin(ctx,view),campaigns=visible(view.years),solid=strength(view.alpha)
+    const {size,seen,place}=begin(ctx,view),campaigns=visible(view.years,view.together),solid=strength(view.alpha)
     const calm=campaigns.length>3,width=Math.max(1.6,Math.min(4.6,1.1+Math.log2(size/5)*.75))*(calm?.72:1)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
@@ -131,7 +132,7 @@ export function campaignMap(draw,file,most=Infinity){
   // Names and dates of the routes. Adds the space they use to boxes.
   function places(ctx,view,boxes=[]){
     if(!data)return
-    const campaigns=visible(view.years),{size}=begin(ctx,view),{w,h}=view,german=Number(language==='de')
+    const campaigns=visible(view.years,view.together),{size}=begin(ctx,view),{w,h}=view,german=Number(language==='de')
     if(!focus&&campaigns.length>3&&size<45)return
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
