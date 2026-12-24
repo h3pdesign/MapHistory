@@ -48,7 +48,7 @@ Lahun|Hut-Senusret|30.970,29.236|p|2
 Pi-Ramesses|Per-Ramessu|31.836,30.800|c|1
 Tanis|Djanet|31.880,30.977|c|0
 Bubastis|Per-Bastet|31.514,30.571|c|1
-Sais|Zau|30.768,30.965|c|1
+Sais|Zau|30.768,30.970|c|1
 Buto|Per-Wadjet|30.745,31.196|c|1
 Mendes|Per-Banebdjedet|31.516,30.958|c|1
 Thmuis|Ta-maut|31.517,30.940|c|3
@@ -60,9 +60,9 @@ Athribis|Hut-heryib|31.186,30.468|c|1
 Leontopolis|Taremu|31.355,30.682|c|2
 Naukratis|Pi-emroye|30.591,30.901|h|1
 Terenuthis|Mefkat|30.700,30.430|c|3
-Letopolis|Khem|31.134,30.105|c|2
+Letopolis|Khem|31.134,30.123|c|2
 Pelusium|Sena|32.545,31.043|f|1
-Tjaru|Sile|32.38,30.94|f|1
+Tjaru|Sile|32.367,30.935|f|1
 Per-Atum|Tell el-Maskhuta|32.099,30.552|c|2
 Per-Sopdu|Saft el-Hinna|31.612,30.553|c|3
 Merimde||30.848,30.323|c|3
@@ -71,7 +71,7 @@ Helwan||31.290,29.875|n|3
 Tura|Ra-au|31.300,29.935|q|2
 Canopus|Pe-gwati|30.084,31.305|c|2
 Thonis-Heracleion|Tjonis|30.133,31.313|h|2
-Shedet|Crocodilopolis|30.839,29.325|c|1
+Shedet|Crocodilopolis|30.834,29.323|c|1
 Karanis||30.903,29.518|c|3
 Dja|Medinet Madi|30.643,29.194|t|3
 Dionysias|Qasr Qarun|30.418,29.407|t|3
@@ -80,10 +80,10 @@ Tebtunis|Tepten|30.757,29.108|c|3
 Heracleopolis|Hut-nen-nesut|30.934,29.085|c|1
 Sedment||30.905,29.133|n|3
 Gurob|Mer-wer|30.952,29.202|c|3
-Ankyronpolis|Teudjoi, el-Hiba|30.918,28.783|f|3
+Ankyronpolis|Teudjoi, el-Hiba|30.922,28.784|f|3
 Oxyrhynchus|Per-Medjed|30.657,28.536|c|1
 Cynopolis|Saka|30.782,28.489|c|3
-Tehna|Akoris|30.773,28.184|t|3
+Tehna|Akoris|30.776,28.184|t|3
 Zawyet el-Amwat|Hebenu|30.826,28.052|p|3
 Beni Hasan|Menat-Khufu nearby|30.872,27.930|n|1
 Speos Artemidos|Per-Pakhet|30.870,27.905|t|3
@@ -94,7 +94,7 @@ Deir el-Bersha||30.900,27.750|n|2
 Hatnub|Hut-nebu|31.005,27.553|q|2
 Meir||30.720,27.456|n|3
 Cusae|Qis|30.819,27.440|c|2
-Asyut|Zauty|31.165,27.170|c|1
+Asyut|Zauty|31.173,27.174|c|1
 Badari||31.424,26.965|n|2
 Qau el-Kebir|Tjebu|31.516,26.900|n|3
 Hut-Repit|Athribis (Wannina)|31.665,26.510|t|3

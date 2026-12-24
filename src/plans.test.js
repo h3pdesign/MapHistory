@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {cities,nameIn,planOf,regions,stands,yearShown} from './plans.js'
+import {cities,egyptBox,nameIn,planOf,regions,stands,yearShown} from './plans.js'
 import rome200 from './maps/rome200.js'
 import china from './maps/china.js'
 import maya from './maps/maya.js'
@@ -64,3 +64,20 @@ test('every ancient site has its remains beside it',async()=>{
     assert.ok(closest(lon,lat)>=16000,name)
   }
 })
+test('every smaller site of Egypt shows what stood there',async()=>{
+  const sites=await read('egypt'),{places}=JSON.parse(await readFile(new URL('../public/egypt/map.json',import.meta.url)))
+  const near=(lon,lat)=>([x,y])=>Math.hypot(x-lon,y-lat)<.03
+  assert.ok(sites.length>=100)
+  for(const {name,at:[lon,lat],zoom,group,reach,items} of sites){
+    assert.ok(name[0]&&name[1]&&'dmcuno'.includes(group)&&zoom>=6500&&reach<.06,name[0])
+    assert.ok(items.some(i=>i[1]===0&&i[5]&&i[6]),name[0]+' has no main monument')
+    assert.ok(lon>egyptBox[0]&&lon<egyptBox[2]&&lat>egyptBox[1]&&lat<egyptBox[3]&&closest(lon,lat)>=zoom,name[0])
+    assert.ok(!cities.some(({box:[w,s,e,n]})=>lon>w&&lon<e&&lat>s&&lat<n),name[0]+' has a plan of its own')
+    for(const i of items)assert.ok(i[2]===null||i[3]===null||i[2]<=i[3],name[0])
+  }
+  // The larger places of the map: every one has a plan or a site.
+  const bare=places.filter(([rank,lon,lat])=>rank<3&&!sites.some(s=>near(lon,lat)(s.at))&&!cities.some(({box:[w,s,e,n]})=>lon>w-.01&&lon<e+.01&&lat>s-.01&&lat<n+.01))
+  assert.deepEqual(bare.map(p=>p[3]).filter(name=>!noTemple.includes(name)),[])
+})
+// Quarries, mines, landings and whole oases, whose temples are sites of their own.
+const noTemple=['Tura','Hatnub','Wadi Hammamat','Wadi el-Hudi','Wadi Maghara','Ain Sukhna','Marsa Matruh','Farafra','Dakhla']
