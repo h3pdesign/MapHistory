@@ -1,5 +1,6 @@
 import {SEA,rounded} from './curve.js'
 import {language} from './i18n.js'
+import {writeAlong} from './routeLabels.js'
 import {begin,free,tappable,read,shape,strength,vectors,write} from './vectorMap.js'
 
 // Routes of armies and fleets, drawn over the relief or over another drawn map.
@@ -54,8 +55,8 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
   let data,loading,focus=null,mark=()=>{},crowd=''
   const at=[0,0,0]
   function load(){
-    return loading??=read('campaigns/'+file).then(({sides,campaigns,title})=>{
-      data={title,sides,campaigns:campaigns.map(c=>{
+    return loading??=read('campaigns/'+file).then(({sides,campaigns,title,short})=>{
+      data={title,sides,short,campaigns:campaigns.map(c=>{
         const courses=c.routes.map(r=>shape(r.at(-1),1000)),lane=lanes(courses.map(r=>r.points))
         return {...c,routes:c.routes.map(([side,kind,years,en,de,when,wann],n)=>{
           const item=rounded(courses[n],kind==='s'?SEA:undefined)
@@ -141,18 +142,22 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
     }
     ctx.restore()
   }
-  // Names and dates of the routes. Adds the space they use to boxes.
+  // Names and dates of the routes, along their lines where there is room, otherwise beside them. Adds the space they use to boxes.
   function places(ctx,view,boxes=[]){
     if(!data)return
     const campaigns=visible(view.years,view.together),{size}=begin(ctx,view),{w,h}=view,german=Number(language==='de')
-    if(!focus&&campaigns.length>3&&size<45)return
+    const far=!focus&&campaigns.length>3&&size<45,gap=2+Math.max(1.6,Math.min(4.6,1.1+Math.log2(size/5)*.75))/2
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
-    ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round'
+    ctx.lineJoin='round'
     const type=size<14?11:12.5
-    for(const r of routes(campaigns,view.years)){
+    // The main route of each campaign chooses its place first.
+    const shown=routes(campaigns,view.years).filter(r=>r.trace).sort((a,b)=>(a.need||0)-(b.need||0))
+    for(const r of shown){
       const trace=r.trace
-      if(!trace)continue
+      // From afar only what fits along the lines.
+      if(r.need>size||writeAlong(ctx,view,boxes,trace,r.about,{short:data.short,halo,gap,type:far?10:10.5})||far)continue
+      ctx.textBaseline='middle';ctx.textAlign='left'
       const name=r.names[german],when=r.dates[german]
       ctx.font=`italic ${type-1.5}px Georgia,"Times New Roman",serif`
       const second=ctx.measureText(when).width

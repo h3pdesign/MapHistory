@@ -2,6 +2,7 @@ import {begin,free,tappable,read,shape,strength,vector,vectors,write} from './ve
 import {campaignMap} from './campaignMap.js'
 import {SEA,rounded} from './curve.js'
 import {language} from './i18n.js'
+import {trail,writeAlong} from './routeLabels.js'
 
 // The Islamic world from 622 to 1258. Over long spans the map shows the conquests in three steps,
 // otherwise the realms of the period that fills most of the visible years. scripts/caliphates.py builds the data.
@@ -99,8 +100,10 @@ export function caliphateMap(draw){
   // Each trade route is named beside its line, at the first place that is free.
   function routeNames(ctx,place,view,taken,routes,size){
     const {w,h,globe}=view,type=Math.min(13.5,11+Math.max(0,Math.log2(size/12))),german=Number(language==='de')
-    ctx.font=`italic 700 ${type}px ${serif}`;ctx.textAlign='left'
+    ctx.textAlign='left'
     for(const r of routes){
+      if(writeAlong(ctx,view,taken,trail([r.line],place,globe,size),r.about,{halo:ink.halo,type:10.5}))continue
+      ctx.font=`italic 700 ${type}px ${serif}`
       const v=vectors(r.line,globe),count=v.length/3,name=r.names[german],wide=ctx.measureText(name).width
       search:for(const part of [.5,.4,.6,.3,.7,.2,.8,.1,.9]){
         place(v,Math.round(part*(count-1))*3,at)

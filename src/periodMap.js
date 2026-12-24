@@ -2,6 +2,7 @@ import {language} from './i18n.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {expeditions,journey,loadExpedition} from './catalogue.js'
 import {pieces} from './voyage.js'
+import {trail,writeAlong} from './routeLabels.js'
 import {begin,course,free,tappable,strength,write} from './vectorMap.js'
 
 export {pieces}
@@ -149,14 +150,15 @@ export function periodMap(draw,{maps,prepare,release}){
   function places(ctx,view,taken=[]){
     if(!view.years)return
     each(ctx,view,(layer,own)=>layer.places(ctx,own,taken))
-    if(trips.length>6&&begin(ctx,view).size<5)return
-    const {place,seen}=begin(ctx,view),{w,h}=view,at=[0,0,0]
+    const {place,seen,size}=begin(ctx,view),beside=trips.length<7||size>=5,{w,h}=view,at=[0,0,0]
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
-    ctx.font='italic 600 11.5px Georgia,"Times New Roman",serif'
     ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round'
     for(const row of trips){
-      const near=(journeys.get(row.id)||[]).filter(seen),text=row[language],wide=ctx.measureText(text).width
+      const course=journeys.get(row.id)||[],near=course.filter(seen)
+      if(!near.length||writeAlong(ctx,view,taken,trail(course,place,view.globe,size),row.about)||!beside)continue
+      ctx.font='italic 600 11.5px Georgia,"Times New Roman",serif'
+      const text=row[language],wide=ctx.measureText(text).width
       for(const part of [.5,.3,.7,.1,.9]){
         const piece=near[Math.floor(part*near.length)]
         if(!piece)break
