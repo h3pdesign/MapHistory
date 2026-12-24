@@ -16,7 +16,7 @@ import {softFrame} from './softEdge.js'
 //   straight  walls that run straight from corner to corner, not in a curve
 //   relief true if it opens in 3D, see src/cityView.js. Such a city also stands in `reliefs` of src/links.js
 //   also   more buttons within the plan, each a name and a view
-export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka']}
+export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka'],siam:['Khmer Empire and Thailand','Khmer-Reich und Thailand']}
 export const cities=[
   {id:'rome',relief:true,region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,2026],usual:320},
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
@@ -151,6 +151,9 @@ export const cities=[
   {id:'philae',region:'egypt',name:['Philae','Philae'],note:['moved to the island of Agilkia by 1980','bis 1980 auf die Insel Agilkia versetzt'],view:[32.8842,24.0254,28000],box:[32.872,24.012,32.897,24.039],span:[-690,640],usual:300},
   {id:'abusimbel',region:'egypt',name:['Abu Simbel','Abu Simbel'],note:['moved up from the river 1964–1968','1964–1968 vom Ufer nach oben versetzt'],view:[31.626,22.3374,30000],box:[31.62,22.332,31.632,22.343],span:[-1265,640],usual:-1230},
   {id:'tanis',region:'egypt',name:['Tanis','Tanis'],view:[31.8815,30.9775,11000],box:[31.873,30.967,31.893,30.985],span:[-1070,640],usual:-370},
+  {id:'angkor',region:'siam',name:['Angkor','Angkor'],view:[103.867,13.4335,2300],box:[103.74,13.32,104,13.48],span:[800,2026],usual:1210,also:[['Angkor Wat','Angkor Wat',103.8667,13.4125,11000],['Bayon and the royal palace','Bayon und Königspalast',103.8582,13.4445,11000],['Ta Prohm','Ta Prohm',103.8895,13.4348,14000],['Roluos','Roluos',103.9737,13.3445,7000]]},
+  {id:'ayutthaya',region:'siam',name:['Ayutthaya','Ayutthaya'],view:[100.5625,14.3535,4200],box:[100.53,14.32,100.61,14.39],span:[1324,2026],usual:1690,also:[['Royal palace and Wat Phra Si Sanphet','Königspalast und Wat Phra Si Sanphet',100.5583,14.3575,13000]]},
+  {id:'sukhothai',region:'siam',name:['Sukhothai','Sukhothai'],view:[99.704,17.0195,7000],box:[99.685,16.99,99.727,17.035],span:[1200,2026],usual:1380},
   {id:'tikal',region:'maya',name:['Tikal','Tikal'],view:[-89.6225,17.2222,8500],box:[-89.645,17.205,-89.6,17.24],span:[-350,900],usual:800},
   {id:'palenque',region:'maya',name:['Palenque','Palenque'],view:[-92.0456,17.4838,15000],box:[-92.062,17.474,-92.03,17.495],span:[431,820],usual:750},
   {id:'chichen',region:'maya',name:['Chichén Itzá','Chichén Itzá'],view:[-88.569,20.6815,11000],box:[-88.585,20.66,-88.553,20.698],span:[750,1250],usual:1100},

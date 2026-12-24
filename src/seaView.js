@@ -121,7 +121,7 @@ function seaMesh(rings,spokes){
 }
 
 // Flags on one sheet. Before 1801 the Union Jack had no red saltire.
-export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12}
+export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13}
 function flagSheet(){
   const canvas=document.createElement('canvas');canvas.width=768;canvas.height=853
   const c=canvas.getContext('2d'),W=256,H=170
@@ -146,6 +146,8 @@ function flagSheet(){
   cell(8,()=>{george();fill(white,0,0,W/2-15,H/2-15);jack(W/2-15,H/2-15,true)});cell(9,()=>jack(W,H,true))
   cell(10,()=>{fill(blue,0,0,W,H);jack(W/2,H/2,true)});cell(11,()=>{fill(blue,0,0,W,H);jack(W/2,H/2)})
   cell(12,()=>fill(red,0,0,W,H))
+  // Kingdom of Italy under Napoleon
+  cell(13,()=>{fill(red,0,0,W,H);c.fillStyle=white;c.beginPath();c.moveTo(W/2,0);c.lineTo(W,H/2);c.lineTo(W/2,H);c.lineTo(0,H/2);c.fill();fill('#2c7a45',W/4,H/4,W/2,H/2)})
   const texture=new T.CanvasTexture(canvas)
   texture.colorSpace=T.SRGBColorSpace
   return texture
@@ -502,7 +504,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
       if(ship.struck===undefined||t<ship.struck){
         const mizen=parts[s.i].masts.length>2?'z':'m',down=fall(ship,mizen,t)>0
         flags.add(local(s,down?p.staff:p.ensign),p.length*.115,colours,seed)
-        if(british&&d<1500&&!fall(ship,'f',t)&&ship.kind>=50)flags.add(local(s,p.jack[0]),p.length*.05,flagOf[jack],seed+1)
+        if(british&&d<1500&&!fall(ship,'f',t)&&!fall(ship,'ft',t)&&ship.kind>=50)flags.add(local(s,p.jack[0]),p.length*.05,flagOf[jack],seed+1)
         if(british&&d<1500&&!fall(ship,'m',t)&&!fall(ship,'mt',t)&&ship.kind>=50)flags.add(local(s,p.jack[1]),p.length*.05,flagOf[jack],seed+2)
         if(ship.flag){
           // An admiral's flag flies at the main, a vice-admiral's at the fore, a rear-admiral's at the mizen.

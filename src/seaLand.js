@@ -20,7 +20,7 @@ export function shoalsOf(shoals,metres,height){
   return {uShoal:{value:texture},uShoalAt:{value:at}}
 }
 
-export function seaLand(scene,light,{land=[],towns=[]},ships,units,{metres,height}){
+export function seaLand(scene,light,{land=[],towns=[],ground},ships,units,{metres,height}){
   const pos=[],nor=[],col=[],index=[]
   const world=([x,y])=>[(x-600)*metres,(y-height/2)*metres]
   const vertex=(p,n,c)=>(pos.push(...p),nor.push(...n),col.push(...c),pos.length/3-1)
@@ -59,6 +59,20 @@ export function seaLand(scene,light,{land=[],towns=[]},ships,units,{metres,heigh
     for(let i=0;i<8;i++)index.push(first+i,first+(i+1)%8,tip)
   }
   for(const {at,...form} of land)mound(at,{top:[.125,.14,.07],side:[.42,.35,.22],...form})
+  // Hills of a drawn chart, one letter a height, see scripts/sea-chart.py.
+  if(ground){
+    const {nx,ny,box:[x0,y0,x1,y1],top,data}=ground,first=pos.length/3
+    const at=(i,j)=>{const v=data.charCodeAt(Math.max(0,Math.min(ny-1,j))*nx+Math.max(0,Math.min(nx-1,i)))-48,n=v<44?v:v-1;return n?(n/60)**2*top+.8:-9}
+    const dx=(x1-x0)/(nx-1)*metres,dz=(y1-y0)/(ny-1)*metres
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+      const h=at(i,j),n=new T.Vector3((at(i-1,j)-at(i+1,j))/(2*dx),1,(at(i,j-1)-at(i,j+1))/(2*dz)).normalize(),steep=Math.min(1,(1-n.y)*7)
+      const [x,z]=world([x0+(x1-x0)*i/(nx-1),y0+(y1-y0)*j/(ny-1)])
+      vertex([x,h,z],[n.x,n.y,n.z],[.085+.05*steep,.1+.04*steep,.045+.03*steep])
+    }
+    for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++)if(Math.max(at(i,j),at(i+1,j),at(i,j+1),at(i+1,j+1))>0){
+      const a=first+j*nx+i;index.push(a,a+nx,a+1,a+1,a+nx,a+nx+1)
+    }
+  }
   let seed=91
   const random=()=>(seed=seed*16807%2147483647)/2147483647
   const inside=(x,y,p)=>{let hit=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [a,b]=p[i],[c,d]=p[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)hit=!hit}return hit}
@@ -81,7 +95,7 @@ export function seaLand(scene,light,{land=[],towns=[]},ships,units,{metres,heigh
   if(!index.length)return {dispose(){}}
   const g=new T.BufferGeometry()
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('aColour',new T.Float32BufferAttribute(col,3));g.setIndex(index)
-  const mesh=new T.Mesh(g,new T.ShaderMaterial({side:T.DoubleSide,uniforms:light.uniforms,
+  const mesh=new T.Mesh(g,new T.ShaderMaterial({side:T.DoubleSide,uniforms:light.uniforms,defines:ground?{HILLS:1}:{},
     vertexShader:'attribute vec3 aColour;varying vec3 vWorld,vN,vC;void main(){vWorld=position;vN=normal;vC=aColour;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
     fragmentShader:`
 varying vec3 vWorld,vN,vC;
@@ -89,6 +103,13 @@ ${common}${shade}
 void main(){
   vec4 a=texture2D(uNoise,vWorld.xz*.004),b=texture2D(uNoise,vWorld.xz*.031+vWorld.y*.05);
   vec3 c=vC*(.72+.35*a.z+.25*b.z),n=normalize(vN);
+#ifdef HILLS
+  // Woods and scrub in patches, bare rock and earth where it is steep.
+  vec4 w=texture2D(uNoise,vWorld.xz*.00071+.3),d=texture2D(uNoise,vWorld.xz*.0113+vWorld.y*.013);
+  float scrub=smoothstep(.36,.6,w.x*.4+a.x*.3+d.y*.3);
+  c=mix(c,vec3(.016,.03,.012)*(.6+b.z*.8),scrub*.85*smoothstep(3.,9.,vWorld.y));
+  c=mix(c,vec3(.2,.175,.13)*(.7+.6*b.x),smoothstep(.93,.8,n.y+(d.z-.5)*.2)*(1.-scrub*.7)*.75);
+#endif
   c=mix(c,vec3(.36,.31,.2),smoothstep(1.4,.3,vWorld.y)*.7);
   float lit=sunlit(vWorld+n*.4);
   c*=uSunColour*max(dot(n,uSun),0.)*lit+uZenith*.4+uHorizon*.4+flashAt(vWorld)*vec3(.5,.22,.06);

@@ -270,12 +270,13 @@ function build(c,detail){
       const g=.05+.8*u,stay=a.map((q,j)=>q+(b[j]-q)*g),p=stay.map((q,j)=>q+(d[j]-q)*v)
       return {p,uv:[v*12,u*20],home:stay.map((q,j)=>q-p[j]),billow:1.6*Math.sin(Math.PI*u)*Math.sin(Math.PI*v*.9),n:[0,0,1]}
     }))
-    if(detail)using({mast:1,role:1,colour:dark},()=>line(a,b))
+    // Stays, slot 7, go with the mast at either end.
+    if(detail)using({mast:2,role:2,slot:7,colour:dark},()=>line(a,b))
   })
   if(detail&&!c.foreAft)using({role:1,colour:dark},()=>{
     const p=pivots
-    using({mast:1},()=>line(out(.55),[fx,.43*fore,0]))
-    for(let i=1;i<c.masts.length;i++)using({mast:i+2},()=>{line([p[i+1][0],p[i+1][1]+1,0],[p[i+2][0],p[i+2][2],0]);line([p[i+1][0],p[i+1][2],0],[p[i+2][0],.74*c.masts[i],0]);line([p[i+1][0],.74*c.masts[i-1],0],[p[i+2][0],.93*c.masts[i],0])})
+    using({mast:2,slot:7},()=>line(out(.55),[fx,.43*fore,0]))
+    for(let i=1;i<c.masts.length;i++)using({mast:i+2,slot:7},()=>{line([p[i+1][0],p[i+1][1]+1,0],[p[i+2][0],p[i+2][2],0]);using({role:2},()=>{line([p[i+1][0],p[i+1][2],0],[p[i+2][0],.74*c.masts[i],0]);line([p[i+1][0],.74*c.masts[i-1],0],[p[i+2][0],.93*c.masts[i],0])})})
   })
 
   // Wind every triangle to match its normals, so that front and back faces are told apart.
@@ -330,7 +331,7 @@ void main(){
   if(spanish)role=1;
   if(role>4){float c=cos(iTrim.x),s=sin(iTrim.x);p.x-=uPivot[mast].x;p=vec3(c*p.x-s*p.z,p.y,s*p.x+c*p.z)+vec3(uPivot[mast].x,0.,0.);n=vec3(c*n.x-s*n.z,n.y,s*n.x+c*n.z);role-=4;}
   float gone=0.;
-  if(slot==5&&iFall.y>.02)gone=1.;
+  if(slot==5&&max(iFall.y,iTop.x)>.02)gone=1.;
   if(mast>0){
     float f=iFall[mast-1],g=mast>1?iTop[mast-2]:0.;
     vec3 at=uPivot[mast];
@@ -347,6 +348,7 @@ void main(){
     }
     #ifdef LINES
     if(f>.02||(g>.02&&role==2))gone=1.;
+    if(slot==7&&(iFall[mast-2]>.02||(mast>2&&role==2&&iTop[mast-3]>.02)))gone=1.;
     #endif
   }
   vKind=vec4(aId.x,iTrim.z,iTrim.w,floor(iPlace.w));

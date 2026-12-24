@@ -25,7 +25,8 @@ export const edges={
   iran:[['n',49,4],['e',90,5],['s',8,3],['w',18.7,4]],
   seleucids:[['n',49,4],['e',90,5],['s',8,3],['w',18.7,4]],
   russia:[['s',34,4,10,150],['w',13,4]],
-  hittites:[['s',28.1,2.2]]
+  hittites:[['s',28.1,2.2]],
+  siam:[['e',113,5,-8,40],['n',27.5,5,80,120],['s',-4,3,80,120],['w',88,3,-8,40]]
 }
 const STEPS=32,strips=new Map()
 // Strips from the edge inwards, each a little narrower. Together they take away the more the closer to the edge.
