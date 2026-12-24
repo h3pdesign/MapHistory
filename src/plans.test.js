@@ -1,11 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {cities,regions,stands,yearShown} from './plans.js'
+import {cities,nameIn,regions,stands,yearShown} from './plans.js'
 import rome200 from './maps/rome200.js'
+import china from './maps/china.js'
 import maya from './maps/maya.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/plans/'+file+'.json',import.meta.url)))
-const close=[rome200,maya].map(m=>m.closeUps[0]),closest=(lon,lat)=>close.find(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n)?.[4]||240
+const closest=(lon,lat)=>Math.max(240,...[...rome200.closeUps,...china.closeUps,...maya.closeUps].filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
 const start=numbers=>[numbers[0]/1e6,numbers[1]/1e6]
 
 test('the plan of a city follows the visible years',()=>{
@@ -17,6 +18,9 @@ test('the plan of a city follows the visible years',()=>{
   assert.equal(yearShown(rome,[600,700]),640)
   assert.equal(yearShown(rome,[1500,1600]),null)
   assert.equal(yearShown(rome,[-3000,-1000]),null)
+  const beijing=cities.find(c=>c.id==='beijing')
+  assert.deepEqual([1000,1153,1300,1403].map(y=>nameIn(beijing,y,1)),['Nanjing der Liao','Zhongdu','Dadu','Peking'])
+  assert.equal(nameIn(rome,1,0),'Rome')
   assert.ok(stands([,,null,80],80)&&!stands([,,null,80],81)&&stands([,,81,null],81)&&!stands([,,81,null],-81))
 })
 test('plans of cities are complete and lie in their place',async()=>{

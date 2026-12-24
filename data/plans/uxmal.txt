@@ -5,7 +5,7 @@ f|2|700|||North Group|Nordgruppe|at:-89.77141,20.36404
 t|0|600|899|~|Pyramid of the Magician, early temples|Pyramide des Zauberers, frühe Tempel|with:-89.76967,20.36085
 t|0|900|||Pyramid of the Magician|Pyramide des Zauberers|with:-89.76967,20.36085
 b|1|850|||Quadrangle of the Birds|Hof der Vögel|at:-89.77005,20.36064+at:-89.77004,20.36134
-b|0|906|||Nunnery Quadrangle|Nonnenviereck|at:-89.77058,20.36132,5000
+b|0|906|||Nunnery Quadrangle|Nonnenviereck|at:-89.77028,20.36128,4000
 b|0|900|||House of the Governor|Gouverneurspalast|with:-89.77115,20.35873
 b|1|900|||House of the Turtles|Haus der Schildkröten|at:-89.77119,20.35951
 s|1|905|||Ball court|Ballspielplatz|at:-89.77094,20.36023

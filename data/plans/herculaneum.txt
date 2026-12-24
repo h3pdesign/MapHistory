@@ -14,8 +14,8 @@ s|0|-20||?|Theatre (underground)|Theater (unter der Erde)|theatre:14.34776,40.80
 x|1|-20||?|Basilica Noniana|Basilica Noniana|l:14.34660,40.80690
 x|1|41||?|Augusteum|Augusteum|l:14.34797,40.80690
 x|1|-20|||College of the Augustales|Kollegium der Augustalen|osm:Collegio degli Augustali
-m|0|10|||Central Baths|Zentralthermen|osm:Terme del Foro
-m|0|70|||Suburban Baths|Vorstadtthermen|osm:Terme Suburbane
+m|0|-30||~|Central Baths|Zentralthermen|osm:Terme del Foro
+m|0|10||~|Suburban Baths|Vorstadtthermen|osm:Terme Suburbane
 x|0|1||~|Palaestra|Palästra|l:14.34845,40.80625
 x|2|1|||Hall of the Palaestra|Saal der Palästra|osm:Aula Superiore
 a|2|-10||~|Terrace of Nonius Balbus|Terrasse des Nonius Balbus|rect:14.34665,40.80530,22,16,45
@@ -31,7 +31,7 @@ b|1|-180|||Samnite House|Samnitisches Haus|osm:Casa Sannitica
 b|1|-100|||House of the Wooden Screen|Haus der hölzernen Trennwand|osm:Casa del Tramezzo di Legno
 b|1|1|||House of Wattlework|Fachwerkhaus|osm:Casa a Graticcio
 b|1|-20|||House of the Telephus Relief|Haus des Telephosreliefs|osm:Casa del Rilievo di Telefo
-b|1|-50|||House of the Hotel|Haus der Herberge|osm:Casa dell'albergo
+b|1|-20|||House of the Inn|Haus der Herberge|osm:Casa dell'albergo
 b|1|-50|||House of Argus|Haus des Argus|osm:Casa d'Argo
 b|1|-50|||House of Aristides|Haus des Aristides|osm:Casa di Aristide
 b|1|-50|||House of the Bicentenary|Haus der Zweihundertjahrfeier|osm:Casa del Bicentenario
@@ -45,6 +45,6 @@ b|2|-50|||House of the Two Atria|Haus der zwei Atrien|osm:Casa dei Due Atri
 b|2|-50|||House of the Wooden Shrine|Haus des hölzernen Schreins|osm:Casa del Sacello di Legno
 b|2|-50|||House of the Wooden Furniture|Haus der verkohlten Möbel|osm:Casa del Mobilio Carbonizzato
 b|2|-50|||House of the Bronze Herm|Haus der Bronzeherme|osm:Casa dell'Erma di Bronzo
-b|2|-50|||House of the Beautiful Courtyard|Haus des schönen Hofes|osm:Casa del Bel Cortile
+b|2|50||~|House of the Beautiful Courtyard|Haus des schönen Hofes|osm:Casa del Bel Cortile
 y|9|-50|||padiglione;antiquarium;fondazione;anfiteatro;papiri||poly:14.3454,40.8061 14.3465,40.8067 14.3480,40.8070 14.3488,40.8061 14.3488,40.8058 14.3476,40.8053 14.3470,40.8049 14.3466,40.8051
 z|9||||||poly:14.34555,40.80600 14.34640,40.80645 14.34790,40.80692 14.34825,40.80655 14.34872,40.80590 14.34775,40.80545 14.34706,40.80492 14.34660,40.80520
