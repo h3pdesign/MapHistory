@@ -12,8 +12,9 @@ INDEX,NOTES = 2048,64
 # Egypt, Greece, Rome, Mediterranean, Europe, Mesopotamia, China, Maya, Aztecs, Inca, medieval Europe, Vikings,
 # Napoleonic wars, American War of Independence, First and Second World War,
 # Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
-# Thirty Years' War, Great Northern War, Ottomans, Persia.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ34'
+# Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
+# Seven Years' War, Denmark. 6, 8 and 9 are free.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -79,7 +80,7 @@ for line in (root/'data/history.txt').read_text().splitlines():
     head,en,de,note,detail,ref=line.split('|')
     when,groups,kind,key=head.split()
     year=int(when.strip('~'))
-    assert year and kind.lower() in 'bpnicdl' and set(groups)<=set('EGRMUV12')
+    assert year and kind.lower() in 'bpnicdl' and set(groups)<=set(AREAS)
     assert all([en,de,note,detail,ref])
     if key not in 'Mainz Runnymede Vienna Berlin Paris Waterloo Wall Kalkriese Lisbon Alesia Gaugamela Babylon Toledo Turin Guernica Sarajevo Srebrenica Kosovo Sevastopol Yalta LisbonCarmo'.split() and places[key][1]<45.5 and 'M' not in groups:
         groups+='M'
@@ -106,7 +107,7 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
         SELECT id,start_year,dates,people,title_en,title_de,expeditions.source,longitude,latitude,name_en,name_de,description_en,description_de
         FROM expeditions JOIN stops ON expedition_id=id AND sequence=1"""):
         trips.add(key)
-        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'Z'*(key=='cortes')+'I'*(key=='pizarro')+'1'*(key=='shackleton')+'F'*(key in ('battuta','bruce','park','livingstone'))
+        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'H'*(key in ('hanno','necho','colaeus','pytheas'))+'Z'*(key=='cortes')+'I'*(key=='pizarro')+'1'*(key=='shackleton')+'F'*(key in ('battuta','bruce','park','livingstone'))
         events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
 # The Napoleonic map covers Europe and the campaign in Egypt and Syria.
 for i,r in enumerate(events):
