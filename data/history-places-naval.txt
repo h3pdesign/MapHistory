@@ -243,6 +243,7 @@ NavCamperduin 4.45 52.75 Off Camperduin~Vor Camperduin
 NavToryIsland -8.7 55.4 Off Tory Island~Vor Tory Island
 NavNevis2 -62.7 17.0 Off Nevis~Vor Nevis
 NavMalta 14.35 35.55 South of Malta~Südlich von Malta
+NavGibraltarNight -5.9 35.95 Strait of Gibraltar~Straße von Gibraltar
 NavAlgeciras3 -5.42 36.1 Bay of Algeciras~Bucht von Algeciras
 NavTripoliHarbour 13.195 32.913 Tripoli harbour~Hafen von Tripolis
 NavPuloAura 104.55 2.55 Off Pulo Aura~Vor Pulau Aur
