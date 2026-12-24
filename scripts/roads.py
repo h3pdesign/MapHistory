@@ -99,7 +99,7 @@ for blob,name,kind,low,high,note,books,built,route,course in sqlite3.connect(sou
         start=43 if britain.contains(l.centroid) else -20 if gaul.contains(l.centroid) else 98
         dated=first is not None and first<=start
         if dated:start=first
-        about=card(named(route),[' · '.join(w) for w in words] if words[0] else '',0,first if dated else '')
+        about=card(['Ptolemaic road','Ptolemäische Straße'] if 'Ptolemaic' in (built or '') else named(route),[' · '.join(w) for w in words] if words[0] else '',0,first if dated else '')
         main=kind=='Main Road'
         end=int(high) if high not in (None,9999) and high>=start+20 else 500
         # Nothing shows how long most were in use. Main roads stay until later data begin.
