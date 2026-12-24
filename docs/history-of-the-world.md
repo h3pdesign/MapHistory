@@ -117,9 +117,11 @@ Stonehenge: earthworks and barrows from the aerial mapping of Historic England, 
 
 ## Aqueducts
 
-457 Greek and Roman aqueducts lie over every map that shows the ancient Mediterranean between 560 BCE and 640 CE. They have a blue of their own: a white arch on a blue badge, and a bright channel between dark walls. From afar only the most famous show. Closer up the others follow, first as dots, then as badges with the line of the water. A legend stands below their buttons. A click opens name, city, date, length and source. A button in the menu hides them all.
+457 Greek and Roman aqueducts lie over every map that shows the ancient Mediterranean between 560 BCE and 640 CE. They have a sign and a line of their own: a white arch on a blue badge, and a bright channel that stands on a row of small arches. The arches are a sign for built structures, not a picture of real ones, as most of the way ran underground. From afar only the most famous show. Closer up the others follow, first as dots, then as badges with the line of the water, then with 43 known bridges and tunnels. A legend stands below their buttons. A click opens name, city, date, length and source. A button in the menu hides them all.
 
-- With their course: 257. Marked at one known point, such as a surviving bridge or excavated pipe: 154. Marked at their town with a blue arch on white, because no open data give a position: 46.
+- With their course: 250.
+- With an approximate line, dashed: 56. It joins known places in straight lines, from the spring or an excavated part to the town. It is not the real course, which followed the slope and was longer.
+- Marked at one known point, such as a surviving bridge or excavated pipe: 114. Marked at their town with a blue arch on white, because no open data give a position: 37.
 - Not complete: the specialists’ atlas [ROMAQ](https://www.romaq.org) lists 1,367 aqueducts, about three times as many. Its database may not be copied into an open project, so this map holds what open data and the sources below give.
 - Lines: [Ancient World Mapping Center](https://github.com/AWMC/geodata), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), drawn after the Barrington Atlas and generalised. They can lie several hundred metres off. The file `public/aqueducts/map.json` is available under the same licence.
 - Points and bridges: [Pleiades](https://pleiades.stoa.org) (CC BY 3.0), OpenStreetMap through [Overture Maps](https://overturemaps.org) (ODbL), [Vici.org](https://vici.org) (names and positions, CC0) and [Wikidata](https://www.wikidata.org) (CC0).
