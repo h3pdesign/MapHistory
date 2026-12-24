@@ -26,7 +26,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
-<p><strong>City plans.</strong> Ancient Rome, Athens, Sparta, Alexandria, Babylon, Constantinople and the cities of the Maya, and London, Paris, Berlin, Hamburg and Beijing from their beginnings to today. Walls, streets and temples appear and vanish with the timeline.</p>
+<p><strong>City plans.</strong> Ancient Rome, Athens, Sparta, Carthage, Neapolis, Alexandria, Babylon, Constantinople, Teotihuacan, Tenochtitlan and the cities of the Maya, and London, Paris, Berlin, Hamburg and Beijing from their beginnings to today. Walls, streets and temples appear and vanish with the timeline.</p>
 </td>
 </tr>
 <tr>
