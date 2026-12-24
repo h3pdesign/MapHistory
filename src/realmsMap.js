@@ -1,4 +1,5 @@
 import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
+import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 
@@ -116,9 +117,10 @@ export function realmsMap(draw,folder,most){
     }).catch(()=>{if(next===year)next=undefined})
   }
   const shown=(state,view)=>!view.together||!map.own||state.tint<map.own
-  function base(ctx,view){
+  function base(screen,view){
     if(!map)return
     choose(view.years)
+    const {ctx,finish}=softEdge(screen,view,folder)
     const {size,seen,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha)
     if(size>45)refine(sheet)
     ctx.save()
@@ -134,7 +136,8 @@ export function realmsMap(draw,folder,most){
       ctx.globalAlpha=solid*.55;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
     }
     ctx.restore()
-    campaigns.base(ctx,view)
+    finish()
+    campaigns.base(screen,view)
   }
   function places(ctx,view,boxes=[]){
     if(!map)return

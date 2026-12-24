@@ -1,4 +1,5 @@
 import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
+import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 
@@ -29,8 +30,9 @@ export function statesMap(draw,folder,{tints,pale,key}){
     wanted=true
     read(folder+'/detail').then(data=>{detail=shapes(data,10000);draw()}).catch(()=>{})
   }
-  function base(ctx,view){
+  function base(screen,view){
     if(!map)return
+    const {ctx,finish}=softEdge(screen,view,folder)
     const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha)
     if(size>60)refine()
     ctx.save()
@@ -53,7 +55,8 @@ export function statesMap(draw,folder,{tints,pale,key}){
       ctx.globalAlpha=solid*.9;ctx.strokeStyle=ink.line;ctx.lineWidth=1.6;ctx.setLineDash([8,4]);ctx.stroke()
     }
     ctx.restore()
-    campaigns.base(ctx,view)
+    finish()
+    campaigns.base(screen,view)
   }
   function places(ctx,view,boxes=[]){
     if(!map)return

@@ -25,7 +25,8 @@ from shapely.ops import linemerge,polygonize,unary_union
 
 root=Path(__file__).resolve().parents[1]
 source=Path(sys.argv[1])
-WINDOW=box(-6,41,10.5,52.6)
+# France with its neighbours, without Africa and Scandinavia. src/softEdge.js fades the colours in the east.
+WINDOW=Polygon([(-11,35.95),(-5.5,35.95),(-2,36.4),(4,37.7),(11.6,37.7),(12.2,36.4),(17,36.4),(17,57.9),(4,57.9),(4,59),(-11,59)])
 AREA='''septimania d:Narbonne;d:Béziers;d:Agde;d:Lodève;d:Montpellier;d:Nîmes;d:Alès (Alais);d:Uzès;d:Carcassonne;d:Alet;d:Elne;d:Saint-Pons-de-Thomières
 provence d:Avignon;d:Carpentras;d:Cavaillon;d:Arles;d:Marseille;d:Aix;d:Toulon;d:Fréjus;d:Riez;d:Apt;d:Grasse;d:Vence;d:Nice;d:Digne;d:Senez;d:Glandèves;d:Sisteron;comtat;nice
 rhone d:Lyon;d:Vienne;d:Grenoble;d:Chambéry;d:Genève (siège à Annecy);d:Belley;d:Saint-Claude;d:Valence;d:Die;d:Tricastin;d:Vaison;d:Orange;d:Gap;d:Embrun;d:Viviers;d:Besançon;savoy;montbeliard
@@ -362,7 +363,15 @@ JOIN=[(r'Kingdom of Asturias','Asturias','Asturien'),(r'Emirate of Córdoba','C�
     (r'Austria','Austria','Österreich'),(r'Alamannia','Alemanni','Alemannen'),(r'Frisia','Frisians','Friesen'),(r'Thuringia','Thuringians','Thüringer'),(r'Bavarians','Bavarians','Baiern'),
     (r'Suebi','Suebi','Sueben'),(r'Greek City','Greek cities','Griechische Städte'),(r'Giudicato','Sardinia','Sardinien'),(r'Byzantine|Eastern Roman','Byzantium','Byzanz'),(r'Vandal','Vandals','Vandalen'),(r'Corsican Republic','Corsican Republic','Korsische Republik'),(r'Roman (Republic|Empire)','Rome','Rom'),
     (r'Capetian House of Anjou','Provence','Provence'),(r'Germanic|Germani','Germanic peoples','Germanen'),
-    (r'Kingdom of Sardinia','Sardinia-Piedmont','Sardinien-Piemont'),(r'^Luxembourg','Luxembourg','Luxemburg'),(r'Modena|Parma','Italian duchies','Italienische Herzogtümer')]
+    (r'Kingdom of Sardinia','Sardinia-Piedmont','Sardinien-Piemont'),(r'^Luxembourg','Luxembourg','Luxemburg'),(r'Modena|Parma','Italian duchies','Italienische Herzogtümer'),
+    (r'Scotland|Kingdom of Alba','Scotland','Schottland'),(r'Dál Riata|Strathclyde|Picts','Scots and Britons','Schotten und Briten'),(r'Northumbria|Bernicia|Deira|Lindsey','Anglo-Saxons','Angelsachsen'),
+    (r'Earldom of|Éire|Kingdom of (Connacht|Munster|Leinster)|Ireland|Irish','Ireland','Irland'),(r'Portug|Estado Novo','Portugal','Portugal'),(r'Granada','Granada','Granada'),(r'Almohad','Almohads','Almohaden'),
+    (r'Umayyad','Caliphate','Kalifat'),(r'Naples \(Napoleonic|Kingdom of Naples','Naples','Neapel'),(r'Two Sicilies','Two Sicilies','Beide Sizilien'),(r'Sicily','Sicily','Sizilien'),(r'Papal States','Papal States','Kirchenstaat'),
+    (r'Benevento|Salerno','Benevento','Benevent'),(r'Bohemia','Bohemia','Böhmen'),(r'Avar','Avars','Awaren'),(r'Moravia|Nitra','Great Moravia','Großmähren'),(r'Hungar','Hungary','Ungarn'),(r'Croatia','Croatia','Kroatien'),
+    (r'Czechoslovakia','Czechoslovakia','Tschechoslowakei'),(r'Yugoslavia','Yugoslavia','Jugoslawien'),(r'Ottoman','Ottoman Empire','Osmanisches Reich'),(r'Poland|Polish|Silesia|Wrocław|Opole|Pomerania|Jagiellon|Warsaw','Poland','Polen'),
+    (r'Denmark-Norway','Denmark-Norway','Dänemark-Norwegen'),(r'Denmark','Denmark','Dänemark'),(r'Kalmar','Kalmar Union','Kalmarer Union'),(r'Scandinavian|Norse|Viking','Norse','Nordleute'),(r'Swed','Sweden','Schweden'),
+    (r'Brandenburg-Prussia|Oldenburg|Mecklenburg|Lübeck|Reuss|Confederation of the Rhine|Frankfurt','German states','Deutsche Staaten'),(r'Obotrites','Obotrites','Abodriten'),(r'Wittelsbach|Aquileia','Holy Roman Empire','Heiliges Römisches Reich'),
+    (r'Soviet','Soviet zone','Sowjetische Zone'),(r'Ostrogoth','Ostrogoths','Ostgoten'),(r'Carantania','Carantania','Karantanien'),(r'Bosnia','Bosnia','Bosnien'),(r'Styria','Holy Roman Empire','Heiliges Römisches Reich')]
 # Names of the provinces, shown between these years.
 SHOWN='''Alsace|Elsass
 Anjou|Anjou
@@ -517,6 +526,7 @@ TOWNS='''0|Paris||Lutetia|2.3488,48.8534|c
 3|Gergovia||Gergovie|3.1256,45.7097|'''
 
 def parts(g,kind='Polygon'):return [p for p in getattr(g,'geoms',[g]) if p.geom_type==kind and not p.is_empty]
+def solid(g):return shapely.MultiPolygon(parts(g))
 def pack(points,unit):
     """Longitude and latitude as whole steps from the previous point."""
     out,x,y=[],0,0
@@ -611,14 +621,14 @@ def period(job):
         if label[0]=='England' and year>=1154 or label[0]=='Rome':label=(*label[:2],3 if label[0]=='England' else 6)
         take(labels.get(label[0],label),[g.difference(HOME)] if name!='Corsican Republic' else [g])
         labels.setdefault(label[0],label)
-    areas=[[l,shapely.make_valid(a.intersection(WINDOW))] for l,a in found.items() if not a.is_empty]
+    areas=[[l,solid(shapely.make_valid(a.intersection(WINDOW)))] for l,a in found.items() if not a.is_empty]
     # Close the gaps between the sources, then carry each area out to sea. The viewer cuts it at the coast.
     for reach,free in ((.12,LAND),(.3,WINDOW)):
-        open_=WINDOW.intersection(free).difference(unary_union([a for _,a in areas]))
+        open_=solid(WINDOW.intersection(free).difference(unary_union([a for _,a in areas])))
         for entry in sorted(areas,key=lambda e:-e[0][2]%9):
-            gain=entry[1].buffer(reach,quad_segs=2).intersection(open_)
-            open_=open_.difference(gain)
-            entry[1]=entry[1].union(gain).buffer(.002,quad_segs=1).buffer(-.002,quad_segs=1)
+            gain=solid(entry[1].buffer(reach,quad_segs=2).intersection(open_,grid_size=1e-5))
+            open_=solid(open_.difference(gain,grid_size=1e-5))
+            entry[1]=solid(entry[1]).union(gain,grid_size=1e-5).buffer(.002,quad_segs=1).buffer(-.002,quad_segs=1)
     # One net of borders, so that neighbours share their line after it is made simpler.
     net=shapely.union_all([a.boundary for _,a in areas],grid_size=1e-5)
     arcs=[l.simplify(.012) for l in parts(linemerge(net),'LineString')]
@@ -636,7 +646,7 @@ def period(job):
         taken=collections.Counter(t for t,a in done if a.intersects(near))
         shade=min(range(3),key=lambda t:taken[t]);done.append((shade,area))
         en,de,kind=label
-        shown=max(parts(shapely.make_valid(area).intersection(LAND,grid_size=1e-5)),key=lambda p:p.area,default=None)
+        shown=max(parts(solid(shapely.make_valid(area)).intersection(solid(LAND),grid_size=1e-5)),key=lambda p:p.area,default=None)
         if shown is None:continue
         if kind==9 or shown.area<(.05 if year==-60 or kind else .25):en=de='';kind=0 if kind==9 else kind
         # The middle of the widest place keeps the name on land.

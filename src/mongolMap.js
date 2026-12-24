@@ -1,4 +1,5 @@
 import {begin,free,tappable,read,shape,strength,vector,vectors,write} from './vectorMap.js'
+import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 import {SEA,rounded} from './curve.js'
@@ -47,8 +48,9 @@ export function mongolMap(draw){
     wanted=true
     read('mongols/detail').then(data=>{detail={shapes:areas(data,10000),routes:data.routes.map(r=>way(r,10000))};draw()}).catch(()=>{wanted=false})
   }
-  function base(ctx,view){
+  function base(screen,view){
     if(!map)return
+    const {ctx,finish}=softEdge(screen,view,'mongols')
     const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),[year,realms]=stageOf(map.stages,view.years)
     if(size>40)refine()
     const from=size>40&&detail||map
@@ -80,7 +82,8 @@ export function mongolMap(draw){
     stroke(kinds[0],ink.halo,width+2,.7)
     stroke(kinds[0],ink.road,width,.95)
     ctx.restore()
-    campaigns.base(ctx,view)
+    finish()
+    campaigns.base(screen,view)
   }
   function places(ctx,view,boxes=[]){
     if(!map)return

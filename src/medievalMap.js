@@ -1,4 +1,5 @@
 import {begin,free,tappable,read,shape,strength,vector,vectors,write} from './vectorMap.js'
+import {softEdge} from './softEdge.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
 
@@ -61,8 +62,9 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
     }).catch(()=>{wanted=false})
   }
   // Realms, borders and roads. These lie below routes and events.
-  function base(ctx,view){
+  function base(screen,view){
     if(!map)return
+    const {ctx,finish}=softEdge(screen,view,style.folder)
     const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha)
     if(size>55)refine()
     const fine=size>55&&detail,near=Math.max(0,Math.log2(size/8))
@@ -105,6 +107,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
     stroke(borders.filter(b=>b.kind===1),ink.empire,thick*.8,.8)
     ctx.setLineDash([])
     ctx.restore()
+    finish()
   }
   function spacing(ctx,px){if('letterSpacing' in ctx)ctx.letterSpacing=px+'px'}
   // The name of a route runs along its line, near the middle of the part on the screen.
