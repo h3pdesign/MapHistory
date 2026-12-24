@@ -257,3 +257,97 @@ WWCapArcona 10.84 54.06 Bay of Lübeck~Lübecker Bucht
 WWFlensburg 9.45 54.82 Flensburg
 WWJakarta 106.84 -6.20 Batavia (Jakarta)
 WWHanoi 105.83 21.04 Hanoi
+WWReichstag14 13.376 52.5186 Berlin · Reichstag
+WWGoeben 26.40 40.15 Dardanelles~Dardanellen
+WWHaelen 5.11 50.95 Haelen~Halen
+WWWarMinistry 13.385 52.511 Berlin · War Ministry~Berlin · Kriegsministerium
+WWMons 3.95 50.46 Mons
+WWDinant 4.91 50.26 Dinant
+WWLeuven 4.70 50.878 Leuven~Löwen
+WWLeCateau 3.54 50.10 Le Cateau
+WWApia -171.76 -13.83 Apia
+WWBordeaux -0.58 44.84 Bordeaux
+WWMaubeuge 3.97 50.28 Maubeuge
+WWRavaRuska 23.63 50.23 Rava-Ruska~Rawa-Ruska
+WWChancellery14 13.382 52.512 Berlin · Chancellery~Berlin · Reichskanzlei
+WWBitaPaka 152.30 -4.43 Bita Paka
+WWMarseilleIndia 5.36 43.30 Marseille
+WWVistula 20.95 52.05 South-west of Warsaw~Südwestlich von Warschau
+WWMushroomValley 27.13 -28.55 Mushroom Valley
+WWNieuwpoort 2.755 51.135 Nieuwpoort
+WWLangemark 2.92 50.92 Langemark
+WWBasra 47.82 30.51 Basra
+WWPloegsteert 2.88 50.73 Ploegsteert
+WWYarmouthAir 1.73 52.60 Great Yarmouth
+WWMagomero 35.27 -15.55 Magomero
+WWBolimow 20.16 52.08 Bolimów
+WWWuensdorf 13.47 52.16 Wünsdorf
+WWSingaporeMutiny 103.80 1.27 Singapore · Alexandra Barracks~Singapur · Alexandra Barracks
+WWBerlinBread 13.41 52.519 Berlin
+WWNis 21.90 43.32 Niš
+WWNeuveChapelle 2.78 50.585 Neuve-Chapelle
+WWShaiba 47.66 30.42 Shaiba~Schuaiba
+WWVan 43.35 38.50 Van
+WWLondonTreaty -0.128 51.503 London
+WWRomeMontecitorio 12.479 41.901 Rome~Rom
+WWStokeNewington -0.073 51.56 London · Stoke Newington
+WWMusaDagh 35.93 36.16 Musa Dagh
+WWChunukBair 26.309 40.252 Chunuk Bair
+WWNovogeorgievsk 20.69 52.44 Novo-Georgievsk (Modlin)~Nowogeorgijewsk (Modlin)
+WWZimmerwald 7.48 46.88 Zimmerwald
+WWLoos 2.79 50.46 Loos-en-Gohelle
+WWTirNational 4.404 50.854 Brussels · Tir National~Brüssel · Tir National
+WWShkoder 19.51 42.07 Shkodër~Shkodra
+WWAnzacCove 26.277 40.246 Anzac Cove~Anzac-Bucht
+WWParliament16 -0.125 51.4995 London · Westminster
+WWCabaretVoltaire 8.544 47.3717 Zurich · Cabaret Voltaire~Zürich · Cabaret Voltaire
+WWAgagia 25.95 31.45 Agagia
+WWLisbon -9.14 38.708 Lisbon~Lissabon
+WWLille 3.06 50.637 Lille
+WWElFasher 25.35 13.63 El Fasher
+WWMarwickHead -3.40 59.12 Off Marwick Head, Orkney~Vor Marwick Head, Orkney
+WWBaltimorePort -76.59 39.267 Baltimore
+WWIssykKul 78.39 42.49 Karakol (Przhevalsk)~Karakol (Prschewalsk)
+WWDelvilleWood 2.813 50.026 Delville Wood~Wald von Delville
+WWFromelles 2.855 50.607 Fromelles
+WWPozieres 2.727 50.04 Pozières
+WWBlackTom -74.055 40.692 Black Tom, Jersey City
+WWRomani 32.63 31.00 Romani
+WWPless 18.94 49.98 Pless (Pszczyna)
+WWTutrakan 26.61 44.05 Tutrakan (Turtucaia)
+WWDeirEzZor 40.14 35.34 Deir ez-Zor
+WWWarMinistry16 13.3855 52.5112 Berlin · War Ministry~Berlin · Kriegsministerium
+WWGhentWorkers 3.72 51.05 Ghent~Gent
+WWWarsawCastle16 21.014 52.248 Warsaw · Royal Castle~Warschau · Königsschloss
+WWMagdhaba 33.95 30.89 Magdhaba
+WWWeihaiwei 122.12 37.51 Weihaiwei
+WWUboatZone -9.5 50.5 South-west of Ireland~Südwestlich von Irland
+WWBapaume 2.85 50.10 Bapaume
+WWToplica 21.57 43.23 Toplica region, Prokuplje~Region Toplica, Prokuplje
+WWArras 2.78 50.29 Arras
+WWGottmadingen 8.78 47.74 Gottmadingen
+WWFolkestone 1.18 51.08 Folkestone
+WWPoplar -0.017 51.511 London · Poplar
+WWReichstag17 13.3762 52.5188 Berlin · Reichstag
+WWBainsizza 13.73 46.05 Bainsizza (Banjšice)
+WWMahiwa 39.28 -10.35 Mahiwa
+WWBeersheba 34.79 31.24 Beersheba~Beerscheba
+WWYambol 26.50 42.48 Yambol~Jambol
+WWWilsonCongress -77.0091 38.8899 Washington · Capitol~Washington · Kapitol
+WWGewerkschaftshaus 13.42 52.504 Berlin · Trade Union House~Berlin · Gewerkschaftshaus
+WWSaintGervais 2.354 48.8555 Paris · Saint-Gervais
+WWDoullens 2.34 50.155 Doullens
+WWTampere 23.76 61.498 Tampere
+WWMerville 2.64 50.64 Merville
+WWVauxSomme 2.545 49.93 Vaux-sur-Somme
+WWVillersBret 2.52 49.868 Villers-Bretonneux
+WWChelyabinsk 61.41 55.14 Chelyabinsk~Tscheljabinsk
+WWSardarabad 43.95 40.09 Sardarabad (Sardarapat)
+WWPoti 41.66 42.15 Poti
+WWCantigny 2.49 49.663 Cantigny
+WWBelleauWood 3.29 49.073 Belleau Wood~Wald von Belleau
+WWYekaterinburg 60.609 56.844 Yekaterinburg~Jekaterinburg
+WWSechault 4.735 49.27 Séchault
+WWRiqueval 3.243 49.945 Riqueval
+WWKielHarbour 10.155 54.33 Kiel
+WWVillaGiusti 11.84 45.38 Padua · Villa Giusti

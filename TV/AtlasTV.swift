@@ -256,8 +256,8 @@ private struct EventLayout {
     init(_ model:AtlasModel,_ projection:WorldProjection,german:Bool,crosshair:Bool) {
         guard !model.ranked.isEmpty else {return}
         let selected=model.selected,size=projection.size
-        // The map of the Second World War writes its date at the top.
-        let k=DrawnPicture.points,date=model.chart.id=="ww2" ? CGRect(x:size.width/2-135*k,y:0,width:270*k,height:58*k):CGRect.null
+        // The maps of the World Wars write their date at the top.
+        let k=DrawnPicture.points,date=["ww1","ww2"].contains(model.chart.id) ? CGRect(x:size.width/2-135*k,y:0,width:270*k,height:58*k):CGRect.null
         for group in model.groups(projection).reversed() {
             let active=selected.flatMap { s in group.items.first { $0.id==s.id } },event=active ?? group.items[0],count=group.items.count
             guard let p=projection.point(active?.position ?? group.point),projection.visible(p,margin:30) else {continue}
