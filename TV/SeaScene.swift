@@ -195,7 +195,7 @@ final class SeaScene {
         clamp(hits[i].reduce(0) { $0+max(0,min(t,$1.1)-$1.0) }*0.11)
     }
     private func fall(_ ship:SeaPlan.Ship,_ m:Int,_ t:Double)->Double {
-        if ship.hulk {return 2}
+        if ship.hulk {return 3}
         guard let at=ship.masts[m],t>=at else {return 0}
         // Falls, trails alongside for a while and is then cut away.
         return min(1,(t-at)/0.09)+clamp((t-at-0.5)/0.3)

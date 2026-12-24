@@ -242,6 +242,33 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(play.waitForExistence(timeout:5))
     }
 
+    /// The railways are off at first. Their switch brings the lines, and with them buttons for years and great railways.
+    func testRailways() {
+        let app=launch("history",["-region","ä"])
+        let map=app.buttons["Map"]
+        XCTAssertTrue(map.waitForExistence(timeout:15))
+        focus(map,.right,in:app)
+        remote.press(.select)
+        let rails=app.buttons["Railways"],year=app.buttons["1870"],years=app.staticTexts.matching(NSPredicate(format:"label CONTAINS ' – '")).firstMatch
+        XCTAssertTrue(rails.waitForExistence(timeout:20))
+        XCTAssertFalse(year.exists)
+        focus(rails,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(year.waitForExistence(timeout:20))
+        focus(year,.down,in:app)
+        remote.press(.select)
+        sleep(3)
+        XCTAssertTrue(years.label.contains("1870"),years.label)
+        snapshot("Railways")
+        let play=app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Play 18'")).firstMatch
+        focus(play,.left,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Stop"].waitForExistence(timeout:5))
+        sleep(4)
+        XCTAssertFalse(years.label.contains("1870"),years.label)
+        snapshot("Railways play")
+    }
+
     /// The siege of Syracuse goes from step to step.
     func testSyracuse() {
         let app=launch("history",["-region","ü"])
