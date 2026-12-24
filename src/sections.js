@@ -17,7 +17,7 @@ const buttons=[]
 export function markSection(id){
   current=id
   for(const [button,target,group] of buttons){
-    const on=target===id||group&&target==='research'&&id==='questions'
+    const on=target===id||group&&{questions:'research',genealogy:'history'}[id]===target
     if(on)button.setAttribute('aria-current','page')
     else button.removeAttribute('aria-current')
   }

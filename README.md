@@ -22,7 +22,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <tr>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/roman.webp" alt="The Roman Empire with its provinces, roads and events"></a>
-<p><strong>History of the World.</strong> More than 9,000 events and journeys from the Ice Age to today, each with its source, on one timeline and more than 40 drawn maps.</p>
+<p><strong>History of the World.</strong> More than 9,000 events and journeys from the Ice Age to today, each with its source, on one timeline and more than 40 drawn maps. <a href="https://h3pdesign.github.io/MapHistory/#genealogy">Family trees</a> join the kings and queens of Europe and lead to their events.</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
@@ -135,6 +135,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Pleiades](https://doi.org/10.5281/zenodo.15540082) | Ancient places | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Atlas Ancien Régime](https://github.com/t-fressin/atlas-ancien-regime) | French borders and provinces of 1789, also in `public/gallia/map.json` and `public/france` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Wikidata](https://www.wikidata.org) | Houses of the [Christian monastic orders](docs/historical-maps.md#christian-monastic-orders) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Wikidata](https://www.wikidata.org) | People and dates of the [rulers and family trees](docs/history-of-the-world.md#rulers-and-family-trees) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Megaliths of OpenStreetMap](https://doi.org/10.5281/zenodo.23685254) | Megalithic sites in Europe | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the file derived from it |
 | [Megalithic tombs of Ireland](https://doi.org/10.5281/zenodo.25284765), National Monuments Service | Megalithic sites in Ireland | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Dataset after the Atlas of Hillforts](https://doi.org/10.5281/zenodo.23649936) | Hillforts in Britain | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |

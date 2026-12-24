@@ -1,0 +1,1768 @@
+# Thrones and stadtholders of Europe with the years of every reign, written by hand.
+# == id | English | German | region letter of the history globe
+# [House in English|House in German] holds for the reigns below it.
+# first-last Name of the ruler on this throne, then the Wikidata item that gives family, dates and names.
+# An open last year means that the reign goes on. Lines are in order of their first year.
+
+
+== franks | Franks | Franken | O
+[Merovingians|Merowinger]
+457-481 Childeric I Q193869
+481-511 Clovis I Q82339
+511-533 Theuderic I Q233461
+511-524 Chlodomer Q189660
+511-558 Childebert I Q212852
+511-561 Chlothar I Q28984
+533-547 Theudebert I Q274597
+547-555 Theudebald Q309915
+561-567 Charibert I Q243453
+561-592 Guntram Q295086
+561-575 Sigebert I Q309946
+561-584 Chilperic I Q243118
+575-595 Childebert II Q312606
+584-629 Chlothar II Q209118
+595-612 Theudebert II Q312605
+595-613 Theuderic II Q316869
+613-613 Sigebert II Q316888
+623-639 Dagobert I Q109860
+629-632 Charibert II Q316881
+633-656 Sigebert III Q316892
+639-657 Clovis II Q309919
+656-661 Childebert the Adopted Q304688
+657-673 Chlothar III Q309922
+662-675 Childeric II Q309909
+673-691 Theuderic III Q295175
+676-679 Dagobert II Q316874
+691-695 Clovis IV Q309934
+695-711 Childebert III Q109223
+711-715 Dagobert III Q109248
+715-721 Chilperic II Q109240
+717-718 Chlothar IV Q316908
+721-737 Theuderic IV Q108331
+743-751 Childeric III Q295157
+[Carolingians|Karolinger]
+751-768 Pepin the Short Q81212
+768-771 Carloman I Q191003
+768-814 Charlemagne Q3044
+814-840 Louis the Pious Q43974
+
+== france | France | Frankreich | f
+[Carolingians|Karolinger]
+843-877 Charles the Bald Q71231
+877-879 Louis the Stammerer Q182840
+879-882 Louis III Q193112
+879-884 Carloman II Q192846
+884-887 Charles the Fat Q150712
+[Robertians|Robertiner]
+888-898 Odo Q208086
+[Carolingians|Karolinger]
+898-922 Charles the Simple Q187519
+[Robertians|Robertiner]
+922-923 Robert I Q208082
+[Bosonids|Buviniden]
+923-936 Rudolph Q273273
+[Carolingians|Karolinger]
+936-954 Louis IV Q193658
+954-986 Lothair Q242832
+986-987 Louis V Q205289
+[Capetians|Kapetinger]
+987-996 Hugh Capet Q159575
+996-1031 Robert II Q178918
+1031-1060 Henry I Q178908
+1060-1108 Philip I Q58907
+1108-1137 Louis VI Q165883
+1137-1180 Louis VII Q134259
+1180-1223 Philip II Q34428
+1223-1226 Louis VIII Q165284
+1226-1270 Louis IX Q346
+1270-1285 Philip III Q172203
+1285-1314 Philip IV Q130969
+1314-1316 Louis X Q8384
+1316-1316 John I Q8404
+1316-1322 Philip V Q8433
+1322-1328 Charles IV Q174964
+[Valois|Valois]
+1328-1350 Philip VI Q170586
+1350-1364 John II Q169992
+1364-1380 Charles V Q167782
+1380-1422 Charles VI Q160349
+1422-1461 Charles VII Q133372
+1461-1483 Louis XI Q8058
+1483-1498 Charles VIII Q134452
+1498-1515 Louis XII Q58514
+1515-1547 Francis I Q129857
+1547-1559 Henry II Q132545
+1559-1560 Francis II Q132548
+1560-1574 Charles IX Q134309
+1574-1589 Henry III Q53448
+[Bourbon|Bourbon]
+1589-1610 Henry IV Q936976
+1610-1643 Louis XIII Q737533
+1643-1715 Louis XIV Q7742
+1715-1774 Louis XV Q7738
+1774-1792 Louis XVI Q7732
+[Bonaparte|Bonaparte]
+1804-1814 Napoleon I Q517
+[Bourbon|Bourbon]
+1814-1824 Louis XVIII Q7750
+1824-1830 Charles X Q7758
+[Orléans|Orléans]
+1830-1848 Louis Philippe I Q7771
+[Bonaparte|Bonaparte]
+1852-1870 Napoleon III Q7721
+
+== burgundy | Dukes of Burgundy | Herzöge von Burgund | f
+[Capetians|Kapetinger]
+1032-1076 Robert I Q346934
+1076-1079 Hugh I Q117683
+1079-1102 Odo I Q544125
+1102-1143 Hugh II Q530661
+1143-1162 Odo II Q536101
+1162-1192 Hugh III Q464908
+1192-1218 Odo III Q529944
+1218-1272 Hugh IV Q536174
+1272-1306 Robert II Q503063
+1306-1315 Hugh V Q707654
+1315-1349 Odo IV Q707899
+1349-1361 Philip I Q19254
+[Valois-Burgundy|Valois-Burgund]
+1363-1404 Philip the Bold Q298892
+1404-1419 John the Fearless Q298901
+1419-1467 Philip the Good Q239337
+1467-1477 Charles the Bold Q151120
+1477-1482 Mary Q157073
+
+== england | England | England | g
+[Wessex|Wessex]
+802-839 Ecgberht Q154934
+839-858 Æthelwulf Q272326
+858-860 Æthelbald Q272157
+860-865 Æthelberht Q272177
+865-871 Æthelred I Q272233
+871-899 Alfred the Great Q83476
+899-924 Edward the Elder Q187114
+924-939 Æthelstan Q170017
+939-946 Edmund I Q190166
+946-955 Eadred Q191767
+955-959 Eadwig Q191203
+959-975 Edgar Q192925
+975-978 Edward the Martyr Q192920
+978-1016 Æthelred the Unready Q183499
+[Jelling|Jelling]
+1013-1014 Sweyn Forkbeard Q181896
+[Wessex|Wessex]
+1016-1016 Edmund Ironside Q188684
+[Jelling|Jelling]
+1016-1035 Cnut Q134128
+1035-1040 Harold Harefoot Q188627
+1040-1042 Harthacnut Q190091
+[Wessex|Wessex]
+1042-1066 Edward the Confessor Q130005
+[Godwin|Godwin]
+1066-1066 Harold Godwinson Q159597
+[Normandy|Normannen]
+1066-1087 William I Q37594
+1087-1100 William II Q102005
+1100-1135 Henry I Q101384
+[Blois|Blois]
+1135-1154 Stephen Q60849
+[Plantagenet|Plantagenet]
+1154-1189 Henry II Q102140
+1189-1199 Richard I Q42305
+1199-1216 John Q129308
+1216-1272 Henry III Q160311
+1272-1307 Edward I Q57798
+1307-1327 Edward II Q5236
+1327-1377 Edward III Q129247
+1377-1399 Richard II Q81000
+[Lancaster|Lancaster]
+1399-1413 Henry IV Q161866
+1413-1422 Henry V Q131581
+1422-1461 Henry VI Q160337
+[York|York]
+1461-1470 Edward IV Q160341
+[Lancaster|Lancaster]
+1470-1471 Henry VI Q160337
+[York|York]
+1471-1483 Edward IV Q160341
+1483-1483 Edward V Q170470
+1483-1485 Richard III Q133028
+[Tudor|Tudor]
+1485-1509 Henry VII Q675493
+1509-1547 Henry VIII Q38370
+1547-1553 Edward VI Q83229
+1553-1553 Lady Jane Grey Q162356
+1553-1558 Mary I Q82674
+1558-1603 Elizabeth I Q7207
+[Stuart|Stuart]
+1603-1625 James VI and I Q79972
+1625-1649 Charles I Q81506
+1660-1685 Charles II Q122553
+1685-1688 James II Q126188
+1689-1694 Mary II Q130812
+[Orange-Nassau|Oranien-Nassau]
+1689-1702 William III Q129987
+[Stuart|Stuart]
+1702-1707 Anne Q119702
+
+== britain | Great Britain and United Kingdom | Großbritannien und Vereinigtes Königreich | g
+[Stuart|Stuart]
+1707-1714 Anne Q119702
+[Hanover|Hannover]
+1714-1727 George I Q130805
+1727-1760 George II Q131981
+1760-1820 George III Q127318
+1820-1830 George IV Q130586
+1830-1837 William IV Q130822
+1837-1901 Victoria Q9439
+[Saxe-Coburg and Gotha|Sachsen-Coburg und Gotha]
+1901-1910 Edward VII Q20875
+[Windsor|Windsor]
+1910-1936 George V Q269412
+1936-1936 Edward VIII Q590227
+1936-1952 George VI Q280856
+1952-2022 Elizabeth II Q9682
+2022- Charles III Q43274
+
+== scotland | Scotland | Schottland | g
+[Alpin|Alpin]
+843-858 Kenneth MacAlpin Q298263
+858-862 Donald I Q312589
+862-877 Constantine I Q317457
+877-878 Áed Q305341
+878-889 Giric Q139139
+889-900 Donald II Q378081
+900-943 Constantine II Q333748
+943-954 Malcolm I Q333730
+954-962 Indulf Q363132
+962-967 Dub Q363154
+967-971 Cuilén Q432721
+971-995 Kenneth II Q352800
+995-997 Constantine III Q320078
+997-1005 Kenneth III Q221229
+1005-1034 Malcolm II Q332136
+[Dunkeld|Dunkeld]
+1034-1040 Duncan I Q26326
+[Moray|Moray]
+1040-1057 Macbeth Q244403
+1057-1058 Lulach Q117633
+[Dunkeld|Dunkeld]
+1058-1093 Malcolm III Q68508
+1093-1097 Donald III Q356602
+1094-1094 Duncan II Q366745
+1097-1107 Edgar Q332140
+1107-1124 Alexander I Q60843
+1124-1153 David I Q216787
+1153-1165 Malcolm IV Q122479
+1165-1214 William the Lion Q312594
+1214-1249 Alexander II Q237889
+1249-1286 Alexander III Q211109
+[Norway|Norwegen]
+1286-1290 Margaret, Maid Q229159
+[Balliol|Balliol]
+1292-1296 John Balliol Q310065
+[Bruce|Bruce]
+1306-1329 Robert the Bruce Q187312
+1329-1371 David II Q239486
+[Stuart|Stuart]
+1371-1390 Robert II Q312592
+1390-1406 Robert III Q294671
+1406-1437 James I Q235234
+1437-1460 James II Q272864
+1460-1488 James III Q222616
+1488-1513 James IV Q137906
+1513-1542 James V Q137814
+1542-1567 Mary, Queen of Scots Q131412
+1567-1625 James VI and I Q79972
+1625-1649 Charles I Q81506
+1649-1685 Charles II Q122553
+1685-1689 James II Q126188
+1689-1694 Mary II Q130812
+[Orange-Nassau|Oranien-Nassau]
+1689-1702 William III Q129987
+[Stuart|Stuart]
+1702-1707 Anne Q119702
+
+== normandy | Dukes of Normandy | Herzöge der Normandie | D
+[Normandy|Normannen]
+911-927 Rollo Q273773
+927-942 William I Q313017
+942-996 Richard I Q333359
+996-1026 Richard II Q312613
+1026-1027 Richard III Q41381
+1027-1035 Robert I Q41380
+1035-1087 William I Q37594
+1087-1106 Robert Curthose Q220994
+1106-1135 Henry I Q101384
+[Blois|Blois]
+1135-1144 Stephen Q60849
+[Plantagenet|Plantagenet]
+1144-1150 Geoffrey Plantagenet Q111490
+1150-1189 Henry II Q102140
+1189-1199 Richard I Q42305
+1199-1204 John Q129308
+
+== denmark | Denmark | Dänemark | 6
+[Jelling|Jelling]
+936-958 Gorm the Old Q314490
+958-986 Harald Bluetooth Q201041
+986-1014 Sweyn Forkbeard Q181896
+1014-1018 Harald II Q311011
+1018-1035 Cnut Q134128
+1035-1042 Harthacnut Q190091
+[Fairhair|Schönhaar]
+1042-1047 Magnus the Good Q310999
+[Estridsen|Estridsson]
+1047-1076 Sweyn II Q246812
+1076-1080 Harald Hen Q225212
+1080-1086 Canute IV Q212284
+1086-1095 Olaf I Q266495
+1095-1103 Eric I Q318478
+1104-1134 Niels Q364751
+1134-1137 Eric II Q365085
+1137-1146 Eric III Q365064
+1146-1157 Sweyn III Q381042
+1146-1157 Canute V Q381080
+1157-1182 Valdemar I Q297194
+1182-1202 Canute VI Q359596
+1202-1241 Valdemar II Q157799
+1241-1250 Eric IV Q350226
+1250-1252 Abel Q27932
+1252-1259 Christopher I Q206315
+1259-1286 Eric V Q359588
+1286-1319 Eric VI Q359601
+1320-1326 Christopher II Q350186
+1326-1329 Valdemar III Q381082
+1329-1332 Christopher II Q350186
+1340-1375 Valdemar IV Q216630
+1376-1387 Olaf II Q313879
+1387-1412 Margaret I Q202266
+[Griffin|Greifen]
+1396-1439 Eric of Pomerania Q161958
+[Wittelsbach|Wittelsbacher]
+1440-1448 Christopher of Bavaria Q58056
+[Oldenburg|Oldenburg]
+1448-1481 Christian I Q153940
+1481-1513 John Q157776
+1513-1523 Christian II Q154460
+1523-1533 Frederick I Q157789
+1534-1559 Christian III Q154998
+1559-1588 Frederick II Q154041
+1588-1648 Christian IV Q153586
+1648-1670 Frederick III Q157812
+1670-1699 Christian V Q157793
+1699-1730 Frederick IV Q161059
+1730-1746 Christian VI Q154993
+1746-1766 Frederick V Q156187
+1766-1808 Christian VII Q156572
+1808-1839 Frederick VI Q155002
+1839-1848 Christian VIII Q157781
+1848-1863 Frederick VII Q94941
+[Glücksburg|Glücksburg]
+1863-1906 Christian IX Q151305
+1906-1912 Frederick VIII Q152756
+1912-1947 Christian X Q156617
+1947-1972 Frederick IX Q151312
+1972-2024 Margrethe II Q102139
+2024- Frederik X Q1004037
+
+== norway | Norway | Norwegen | V
+[Fairhair|Schönhaar]
+872-931 Harald Fairhair Q206123
+931-933 Eric Bloodaxe Q213791
+934-961 Haakon the Good Q314477
+961-970 Harald Greycloak Q182680
+995-1000 Olaf Tryggvason Q213801
+1015-1028 Olaf II Q208331
+[Jelling|Jelling]
+1028-1035 Cnut Q134128
+[Fairhair|Schönhaar]
+1035-1047 Magnus the Good Q310999
+1046-1066 Harald Hardrada Q203647
+1066-1069 Magnus II Q343088
+1067-1093 Olaf Kyrre Q316042
+1093-1094 Haakon Magnusson Q1752172
+1093-1103 Magnus Barefoot Q311996
+1103-1115 Olaf Magnusson Q350385
+1103-1123 Eystein I Q314595
+1103-1130 Sigurd the Crusader Q313005
+1130-1135 Magnus the Blind Q343101
+1130-1136 Harald Gille Q260543
+1136-1155 Sigurd Munn Q350498
+1136-1161 Inge I Q138684
+1142-1157 Eystein II Q329826
+1157-1162 Haakon II Q316398
+1161-1184 Magnus V Q350213
+[Sverre|Sverre]
+1177-1202 Sverre Q331755
+1202-1204 Haakon III Q343084
+1204-1204 Guttorm Q455378
+1204-1217 Inge II Q365035
+1217-1263 Haakon IV Q316039
+1263-1280 Magnus VI Q334673
+1280-1299 Eric II Q314450
+1299-1319 Haakon V Q313153
+[Bjälbo|Folkunger]
+1319-1355 Magnus IV Q314457
+1355-1380 Haakon VI Q313015
+1380-1387 Olaf II Q313879
+[Estridsen|Estridsson]
+1387-1412 Margaret I Q202266
+[Griffin|Greifen]
+1389-1442 Eric of Pomerania Q161958
+[Wittelsbach|Wittelsbacher]
+1442-1448 Christopher of Bavaria Q58056
+[Bonde|Bonde]
+1449-1450 Charles I Q310433
+[Oldenburg|Oldenburg]
+1450-1481 Christian I Q153940
+1483-1513 John Q157776
+1513-1523 Christian II Q154460
+1524-1533 Frederick I Q157789
+1537-1559 Christian III Q154998
+1559-1588 Frederick II Q154041
+1588-1648 Christian IV Q153586
+1648-1670 Frederick III Q157812
+1670-1699 Christian V Q157793
+1699-1730 Frederick IV Q161059
+1730-1746 Christian VI Q154993
+1746-1766 Frederick V Q156187
+1766-1808 Christian VII Q156572
+1808-1814 Frederick VI Q155002
+1814-1814 Christian VIII Q157781
+[Holstein-Gottorp|Holstein-Gottorf]
+1814-1818 Charles II Q52928
+[Bernadotte|Bernadotte]
+1818-1844 Charles XIV John Q52927
+1844-1859 Oscar I Q52926
+1859-1872 Charles XV Q52925
+1872-1905 Oscar II Q52924
+[Glücksburg|Glücksburg]
+1905-1957 Haakon VII Q154927
+1957-1991 Olav V Q154912
+1991-2026 Harald V Q57287
+2026- Haakon VIII Q165241
+
+== sweden | Sweden | Schweden | V
+[Munsö|Ynglinger]
+970-995 Eric the Victorious Q318912
+995-1022 Olof Skötkonung Q313436
+1022-1050 Anund Jacob Q352133
+1050-1060 Emund the Old Q382156
+[Stenkil|Stenkil]
+1060-1066 Stenkil Q362163
+1079-1105 Inge the Elder Q375309
+1105-1118 Philip Q247223
+1110-1125 Inge the Younger Q471475
+[Sverker|Sverker]
+1130-1156 Sverker I Q357435
+[Eric|Erik]
+1156-1160 Eric IX Q310152
+[Sverker|Sverker]
+1161-1167 Charles VII Q315055
+[Eric|Erik]
+1167-1196 Canute I Q320977
+[Sverker|Sverker]
+1196-1208 Sverker II Q365072
+[Eric|Erik]
+1208-1216 Eric X Q365103
+[Sverker|Sverker]
+1216-1222 John I Q320989
+[Eric|Erik]
+1222-1229 Eric XI Q350202
+1229-1234 Canute II Q463518
+1234-1250 Eric XI Q350202
+[Bjälbo|Folkunger]
+1250-1275 Valdemar Q357200
+1275-1290 Magnus III Q350220
+1290-1318 Birger Q434782
+1319-1364 Magnus IV Q314457
+1356-1359 Eric XII Q350330
+1362-1364 Haakon VI Q313015
+[Mecklenburg|Mecklenburg]
+1364-1389 Albert Q167250
+[Estridsen|Estridsson]
+1389-1412 Margaret I Q202266
+[Griffin|Greifen]
+1396-1439 Eric of Pomerania Q161958
+[Wittelsbach|Wittelsbacher]
+1441-1448 Christopher of Bavaria Q58056
+[Bonde|Bonde]
+1448-1457 Charles VIII Q310433
+[Oldenburg|Oldenburg]
+1457-1464 Christian I Q153940
+[Bonde|Bonde]
+1467-1470 Charles VIII Q310433
+[Oldenburg|Oldenburg]
+1497-1501 John II Q157776
+1520-1521 Christian II Q154460
+[Vasa|Wasa]
+1523-1560 Gustav I Q52947
+1560-1568 Eric XIV Q52945
+1568-1592 John III Q52944
+1592-1599 Sigismund III Vasa Q52940
+1604-1611 Charles IX Q52939
+1611-1632 Gustavus Adolphus Q52938
+1632-1654 Christina Q52937
+[Palatinate-Zweibrücken|Pfalz-Zweibrücken]
+1654-1660 Charles X Gustav Q52936
+1660-1697 Charles XI Q52935
+1697-1718 Charles XII Q52934
+1718-1720 Ulrika Eleonora Q52933
+[Hesse|Hessen]
+1720-1751 Frederick I Q52932
+[Holstein-Gottorp|Holstein-Gottorf]
+1751-1771 Adolf Frederick Q52931
+1771-1792 Gustav III Q52930
+1792-1809 Gustav IV Adolf Q52929
+1809-1818 Charles XIII Q52928
+[Bernadotte|Bernadotte]
+1818-1844 Charles XIV John Q52927
+1844-1859 Oscar I Q52926
+1859-1872 Charles XV Q52925
+1872-1907 Oscar II Q52924
+1907-1950 Gustaf V Q52890
+1950-1973 Gustaf VI Adolf Q52878
+1973- Carl XVI Gustaf Q45068
+
+== netherlands | Netherlands | Niederlande | ë
+[Bonaparte|Bonaparte]
+1806-1810 Louis Bonaparte Q7729
+[Orange-Nassau|Oranien-Nassau]
+1815-1840 William I Q2079957
+1840-1849 William II Q154287
+1849-1890 William III Q125649
+1890-1948 Wilhelmina Q150747
+1948-1980 Juliana Q154946
+1980-2013 Beatrix Q29574
+2013- Willem-Alexander Q154952
+
+== orange | Stadtholders of Holland, House of Orange | Statthalter von Holland, Haus Oranien | ë
+[Orange-Nassau|Oranien-Nassau]
+1559-1584 William the Silent Q78454
+1585-1625 Maurice Q164062
+1625-1647 Frederick Henry Q167236
+1647-1650 William II Q311455
+1672-1702 William III Q129987
+1747-1751 William IV Q380949
+1751-1795 William V Q312215
+
+== belgium | Belgium | Belgien | U
+[Saxe-Coburg and Gotha|Sachsen-Coburg und Gotha]
+1831-1865 Leopold I Q12971
+1865-1909 Leopold II Q12967
+1909-1934 Albert I Q55008046
+1934-1951 Leopold III Q12973
+1951-1993 Baudouin Q12976
+1993-2013 Albert II Q3911
+2013- Philippe Q155004
+
+== luxembourg | Luxembourg | Luxemburg | U
+[Orange-Nassau|Oranien-Nassau]
+1815-1840 William I Q2079957
+1840-1849 William II Q154287
+1849-1890 William III Q125649
+[Nassau-Weilburg|Nassau-Weilburg]
+1890-1905 Adolphe Q57302
+1905-1912 William IV Q158235
+1912-1919 Marie-Adélaïde Q159075
+1919-1964 Charlotte Q155608
+1964-2000 Jean Q15988
+2000-2025 Henri Q16004
+2025- Guillaume V Q161319
+
+== monaco | Monaco | Monaco | U
+[Grimaldi|Grimaldi]
+1604-1662 Honoré II Q474802
+1662-1701 Louis I Q878282
+1701-1731 Antonio I Q586426
+1731-1731 Louise Hippolyte Q260448
+[Goyon-Grimaldi|Goyon-Grimaldi]
+1731-1733 Jacques I Q661453
+1733-1793 Honoré III Q673897
+1814-1819 Honoré IV Q526345
+1819-1841 Honoré V Q705300
+1841-1856 Florestan Q464971
+1856-1889 Charles III Q382433
+1889-1922 Albert I Q159646
+1922-1949 Louis II Q316543
+1949-2005 Rainier III Q185025
+2005- Albert II Q3910
+
+== asturias | Asturias and León | Asturien und León | D
+[Asturias|Asturien]
+718-737 Pelagius Q14655
+737-739 Favila Q333648
+739-757 Alfonso I Q333609
+757-768 Fruela I Q351715
+768-774 Aurelius Q205565
+774-783 Silo Q351719
+783-789 Mauregatus Q379777
+789-791 Bermudo I Q379783
+791-842 Alfonso II Q360388
+842-850 Ramiro I Q168363
+850-866 Ordoño I Q223646
+866-910 Alfonso III Q311138
+910-914 García I Q333699
+914-924 Ordoño II Q333676
+924-925 Fruela II Q333603
+926-931 Alfonso IV Q264836
+931-951 Ramiro II Q225113
+951-956 Ordoño III Q333627
+956-966 Sancho I Q279554
+966-985 Ramiro III Q325880
+985-999 Bermudo II Q342520
+999-1028 Alfonso V Q283561
+1028-1037 Bermudo III Q345392
+[Jiménez|Jiménez]
+1037-1065 Ferdinand I Q296863
+1065-1109 Alfonso VI Q235080
+1109-1126 Urraca Q128701
+[Burgundy (Ivrea)|Burgund-Ivrea]
+1126-1157 Alfonso VII Q312767
+1157-1188 Ferdinand II Q316768
+1188-1230 Alfonso IX Q316115
+
+== castile | Castile | Kastilien | D
+[Jiménez|Jiménez]
+1037-1065 Ferdinand I Q296863
+1065-1072 Sancho II Q317905
+1072-1109 Alfonso VI Q235080
+1109-1126 Urraca Q128701
+[Burgundy (Ivrea)|Burgund-Ivrea]
+1126-1157 Alfonso VII Q312767
+1157-1158 Sancho III Q315076
+1158-1214 Alfonso VIII Q295268
+1214-1217 Henry I Q348943
+1217-1217 Berengaria Q232323
+1217-1252 Ferdinand III Q243122
+1252-1284 Alfonso X Q47595
+1284-1295 Sancho IV Q312110
+1295-1312 Ferdinand IV Q316859
+1312-1350 Alfonso XI Q298808
+1350-1369 Peter Q310963
+[Trastámara|Trastámara]
+1369-1379 Henry II Q262363
+1379-1390 John I Q310421
+1390-1406 Henry III Q312104
+1406-1454 John II Q297278
+1454-1474 Henry IV Q310918
+1474-1504 Isabella I Q45859
+1504-1555 Joanna Q171136
+[Habsburg|Habsburger]
+1506-1506 Philip I Q157098
+
+== aragon | Aragon | Aragonien | D
+[Jiménez|Jiménez]
+1035-1063 Ramiro I Q379792
+1063-1094 Sancho Ramírez Q344802
+1094-1104 Peter I Q379748
+1104-1134 Alfonso I Q81833
+1134-1137 Ramiro II Q316194
+1137-1164 Petronilla Q235409
+[Barcelona|Barcelona]
+1164-1196 Alfonso II Q299156
+1196-1213 Peter II Q315058
+1213-1276 James I Q212052
+1276-1285 Peter III Q312311
+1285-1291 Alfonso III Q336855
+1291-1327 James II Q312735
+1327-1336 Alfonso IV Q380088
+1336-1387 Peter IV Q336823
+1387-1396 John I Q358374
+1396-1410 Martin Q332681
+[Trastámara|Trastámara]
+1412-1416 Ferdinand I Q47412
+1416-1458 Alfonso V Q312304
+1458-1479 John II Q312328
+1479-1516 Ferdinand II Q12860
+
+== navarre | Navarre | Navarra | D
+[Íñiguez|Íñiguez]
+824-851 Íñigo Arista Q291877
+851-882 García Íñiguez Q1231049
+882-905 Fortún Garcés Q2298503
+[Jiménez|Jiménez]
+905-925 Sancho I Q914160
+931-970 García Sánchez I Q773815
+970-994 Sancho II Q381250
+994-1004 García Sánchez II Q358396
+1004-1035 Sancho III Q296652
+1035-1054 García Sánchez III Q359043
+1054-1076 Sancho IV Q457299
+1076-1094 Sancho Ramírez Q344802
+1094-1104 Peter I Q379748
+1104-1134 Alfonso I Q81833
+1134-1150 García Ramírez Q431172
+1150-1194 Sancho VI Q318258
+1194-1234 Sancho VII Q318272
+[Blois|Blois]
+1234-1253 Theobald I Q314562
+1253-1270 Theobald II Q351859
+1270-1274 Henry I Q366919
+1274-1305 Joan I Q229189
+[Capetians|Kapetinger]
+1305-1316 Louis X Q8384
+1316-1322 Philip V Q8433
+1322-1328 Charles IV Q174964
+1328-1349 Joan II Q230031
+[Évreux|Évreux]
+1349-1387 Charles II Q43082
+1387-1425 Charles III Q358365
+1425-1441 Blanche I Q233865
+[Trastámara|Trastámara]
+1425-1479 John II Q312328
+1479-1479 Eleanor Q236889
+[Foix|Foix]
+1479-1483 Francis Phoebus Q363572
+1483-1517 Catherine Q236896
+[Albret|Albret]
+1517-1555 Henry II Q317506
+1555-1572 Jeanne d'Albret Q229286
+[Bourbon|Bourbon]
+1572-1610 Henry IV Q936976
+
+== spain | Spain | Spanien | i
+[Trastámara|Trastámara]
+1479-1504 Isabella I Q45859
+1479-1516 Ferdinand II Q12860
+1504-1555 Joanna Q171136
+[Habsburg|Habsburger]
+1516-1556 Charles V Q32500
+1556-1598 Philip II Q34417
+1598-1621 Philip III Q34464
+1621-1665 Philip IV Q691402
+1665-1700 Charles II Q36174
+[Bourbon|Bourbon]
+1700-1724 Philip V Q170467
+1724-1724 Louis I Q212457
+1724-1746 Philip V Q170467
+1746-1759 Ferdinand VI Q193157
+1759-1788 Charles III Q36234
+1788-1808 Charles IV Q183226
+1808-1808 Ferdinand VII Q186256
+[Bonaparte|Bonaparte]
+1808-1813 Joseph Bonaparte Q7726
+[Bourbon|Bourbon]
+1813-1833 Ferdinand VII Q186256
+1833-1868 Isabella II Q183085
+[Savoy|Savoyen]
+1870-1873 Amadeo I Q32432
+[Bourbon|Bourbon]
+1874-1885 Alfonso XII Q32347
+1886-1931 Alfonso XIII Q18363
+1975-2014 Juan Carlos I Q19943
+2014- Felipe VI Q191045
+
+== portugal | Portugal | Portugal | i
+[Burgundy (Portugal)|Burgund (Portugal)]
+1139-1185 Afonso I Q587697
+1185-1211 Sancho I Q1058544
+1211-1223 Afonso II Q296463
+1223-1248 Sancho II Q203996
+1248-1279 Afonso III Q295850
+1279-1325 Denis Q212890
+1325-1357 Afonso IV Q272903
+1357-1367 Peter I Q295824
+1367-1383 Ferdinand I Q108442
+[Aviz|Avis]
+1385-1433 John I Q201575
+1433-1438 Edward Q294607
+1438-1481 Afonso V Q299119
+1481-1495 John II Q217637
+1495-1521 Manuel I Q191231
+1521-1557 John III Q216789
+1557-1578 Sebastian Q272899
+1578-1580 Henry Q222123
+[Habsburg|Habsburger]
+1580-1598 Philip II Q34417
+1598-1621 Philip III Q34464
+1621-1640 Philip IV Q691402
+[Braganza|Braganza]
+1640-1656 John IV Q1060796
+1656-1683 Afonso VI Q691168
+1683-1706 Peter II Q156190
+1706-1750 John V Q299650
+1750-1777 Joseph I Q1058391
+1777-1816 Maria I Q773874
+1777-1786 Peter III Q964094
+1816-1826 John VI Q676301
+1826-1826 Pedro IV Q939
+1826-1828 Maria II Q221145
+1828-1834 Miguel I Q310790
+1834-1853 Maria II Q221145
+[Saxe-Coburg and Gotha|Sachsen-Coburg und Gotha]
+1837-1853 Ferdinand II Q60721
+1853-1861 Pedro V Q156048
+1861-1889 Luís I Q156175
+1889-1908 Carlos I Q158874
+1908-1910 Manuel II Q154308
+
+== visigoths | Visigoths | Westgoten | O
+[Balti|Balthen]
+395-410 Alaric I Q102371
+410-415 Athaulf Q159716
+415-418 Wallia Q1463732
+418-451 Theodoric I Q110892
+451-453 Thorismund Q313079
+453-466 Theodoric II Q195443
+466-484 Euric Q217620
+484-507 Alaric II Q110884
+507-511 Gesalec Q313192
+511-531 Amalaric Q452673
+[Later kings|Spätere Könige]
+531-548 Theudis Q81171
+549-554 Agila I Q334791
+554-567 Athanagild Q313197
+568-586 Liuvigild Q313065
+586-601 Reccared I Q313057
+601-603 Liuva II Q378355
+603-610 Witteric Q366966
+612-621 Sisebut Q350656
+621-631 Suintila Q312913
+631-636 Sisenand Q334811
+636-639 Chintila Q334766
+642-653 Chindasuinth Q334796
+649-672 Recceswinth Q315447
+672-680 Wamba Q312600
+680-687 Erwig Q318645
+687-702 Egica Q318276
+694-710 Wittiza Q350672
+710-711 Roderic Q243573
+
+== ostrogoths | Ostrogoths | Ostgoten | O
+[Amali|Amaler]
+474-526 Theodoric the Great Q105105
+526-534 Athalaric Q110895
+534-535 Amalasuntha Q371670
+534-536 Theodahad Q312601
+536-540 Vitiges Q312607
+541-552 Totila Q159707
+552-552 Teia Q310031
+
+== lombards | Lombards | Langobarden | O
+[Lombard kings|Langobardische Könige]
+560-572 Alboin Q152877
+572-574 Cleph Q312406
+584-590 Authari Q313395
+590-616 Agilulf Q315276
+616-626 Adaloald Q315194
+626-636 Arioald Q354397
+636-652 Rothari Q312621
+653-661 Aripert I Q312634
+661-662 Godepert Q260415
+661-688 Perctarit Q345579
+662-671 Grimoald Q332728
+688-700 Cunincpert Q318095
+701-712 Aripert II Q175782
+712-744 Liutprand Q251836
+744-749 Ratchis Q312624
+749-756 Aistulf Q312504
+756-774 Desiderius Q297520
+[Carolingians|Karolinger]
+774-814 Charlemagne Q3044
+
+== italy | Italy | Italien | D
+[Carolingians|Karolinger]
+781-810 Pepin of Italy Q299645
+812-818 Bernard Q333319
+822-855 Lothair I Q150735
+844-875 Louis II of Italy Q215204
+875-877 Charles the Bald Q71231
+877-879 Carloman of Bavaria Q157084
+879-887 Charles the Fat Q150712
+[Unruochings|Unruochinger]
+888-924 Berengar I Q274606
+[Widonids|Widonen]
+889-894 Guy III of Spoleto Q309930
+892-898 Lambert Q354823
+[Bosonids|Buviniden]
+900-905 Louis the Blind Q310435
+[Elder House of Welf|Ältere Welfen]
+922-926 Rudolph II of Burgundy Q442257
+[Bosonids|Buviniden]
+926-947 Hugh of Italy Q378763
+931-950 Lothair II of Italy Q364485
+[Burgundy (Ivrea)|Burgund-Ivrea]
+950-961 Berengar II Q314521
+[Savoy|Savoyen]
+1861-1878 Victor Emmanuel II Q168691
+1878-1900 Umberto I Q153688
+1900-1946 Victor Emmanuel III Q150642
+1946-1946 Umberto II Q187149
+
+== savoy | Savoy and Sardinia | Savoyen und Sardinien | U
+[Savoy|Savoyen]
+1416-1440 Amadeus VIII Q312636
+1440-1465 Louis Q451408
+1465-1472 Amadeus IX Q373236
+1472-1482 Philibert I Q461459
+1482-1490 Charles I Q460215
+1490-1496 Charles II Q520508
+1496-1497 Philip II Q461667
+1497-1504 Philibert II Q221263
+1504-1553 Charles III Q444189
+1553-1580 Emmanuel Philibert Q76508
+1580-1630 Charles Emmanuel I Q318091
+1630-1637 Victor Amadeus I Q356145
+1637-1638 Francis Hyacinth Q472186
+1638-1675 Charles Emmanuel II Q355755
+1675-1730 Victor Amadeus II Q209579
+1730-1773 Charles Emmanuel III Q312670
+1773-1796 Victor Amadeus III Q312681
+1796-1802 Charles Emmanuel IV Q175544
+1802-1821 Victor Emmanuel I Q175250
+1821-1831 Charles Felix Q312683
+1831-1849 Charles Albert Q181261
+1849-1861 Victor Emmanuel II Q168691
+
+== sicily | Sicily | Sizilien | D
+[Hauteville|Hauteville]
+1130-1154 Roger II Q193901
+1154-1166 William I Q367415
+1166-1189 William II Q367387
+1189-1194 Tancred Q468653
+1194-1194 William III Q560005
+1194-1198 Constance Q170335
+[Hohenstaufen|Staufer]
+1194-1197 Henry VI Q150953
+1198-1250 Frederick II Q130221
+1250-1254 Conrad IV Q157179
+1254-1258 Conradin Q158246
+1258-1266 Manfred Q164889
+[Anjou|Anjou]
+1266-1282 Charles I of Anjou Q203829
+[Barcelona|Barcelona]
+1282-1285 Peter III Q312311
+1285-1295 James II Q312735
+1295-1337 Frederick III Q367226
+1337-1342 Peter II Q381273
+1342-1355 Louis Q468669
+1355-1377 Frederick IV Q468672
+1377-1401 Maria Q286612
+1390-1409 Martin I Q468616
+1409-1410 Martin Q332681
+[Trastámara|Trastámara]
+1412-1416 Ferdinand I Q47412
+1416-1458 Alfonso V Q312304
+1458-1468 John II Q312328
+1468-1516 Ferdinand II Q12860
+
+== naples | Naples and the Two Sicilies | Neapel und beide Sizilien | U
+[Anjou|Anjou]
+1266-1285 Charles I of Anjou Q203829
+1285-1309 Charles II Q314331
+1309-1343 Robert Q290720
+1343-1382 Joanna I Q235381
+1382-1386 Charles III Q311861
+1386-1414 Ladislaus Q317593
+1414-1435 Joanna II Q236933
+[Valois-Anjou|Valois-Anjou]
+1435-1442 René of Anjou Q170353
+[Trastámara|Trastámara]
+1442-1458 Alfonso V Q312304
+1458-1494 Ferdinand I Q437838
+1494-1495 Alfonso II Q436753
+1495-1496 Ferdinand II Q708932
+1496-1501 Frederick Q264060
+[Bourbon|Bourbon]
+1734-1759 Charles III Q36234
+1759-1825 Ferdinand I Q312325
+[Bonaparte|Bonaparte]
+1806-1808 Joseph Bonaparte Q7726
+[Murat|Murat]
+1808-1815 Joachim Murat Q151173
+[Bourbon|Bourbon]
+1825-1830 Francis I Q312305
+1830-1859 Ferdinand II Q332717
+1859-1861 Francis II Q206223
+
+== tuscany | Florence and Tuscany | Florenz und Toskana | 5
+[Medici|Medici]
+1532-1537 Alessandro de' Medici Q378232
+1537-1574 Cosimo I Q48547
+1574-1587 Francesco I Q299675
+1587-1609 Ferdinando I Q297483
+1609-1621 Cosimo II Q312297
+1621-1670 Ferdinando II Q314558
+1670-1723 Cosimo III Q47292
+1723-1737 Gian Gastone Q256580
+[Habsburg-Lorraine|Habsburg-Lothringen]
+1737-1765 Francis I Q151075
+1765-1790 Leopold II Q151321
+1790-1801 Ferdinand III Q309605
+1814-1824 Ferdinand III Q309605
+1824-1859 Leopold II Q313169
+
+== empire | Holy Roman Empire and Germany | Heiliges Römisches Reich und Deutschland | d
+[Carolingians|Karolinger]
+843-876 Louis the German Q152463
+876-880 Carloman of Bavaria Q157084
+876-882 Louis the Younger Q160190
+876-887 Charles the Fat Q150712
+887-899 Arnulf of Carinthia Q154936
+900-911 Louis the Child Q157099
+[Conradines|Konradiner]
+911-918 Conrad I Q157121
+[Ottonians|Ottonen]
+919-936 Henry the Fowler Q150620
+936-973 Otto I Q43915
+973-983 Otto II Q150512
+983-1002 Otto III Q151090
+1002-1024 Henry II Q103556
+[Salians|Salier]
+1024-1039 Conrad II Q152256
+1039-1056 Henry III Q153023
+1056-1105 Henry IV Q60094
+1105-1125 Henry V Q151707
+[Supplinburg|Supplinburger]
+1125-1137 Lothair III Q77189
+[Hohenstaufen|Staufer]
+1138-1152 Conrad III Q157133
+1152-1190 Frederick I Q79789
+1190-1197 Henry VI Q150953
+1198-1208 Philip of Swabia Q121130
+[Welf|Welfen]
+1198-1215 Otto IV Q151457
+[Hohenstaufen|Staufer]
+1212-1250 Frederick II Q130221
+1237-1254 Conrad IV Q157179
+[Holland|Holland]
+1247-1256 William II of Holland Q77255
+[Plantagenet|Plantagenet]
+1257-1272 Richard of Cornwall Q314527
+[Habsburg|Habsburger]
+1273-1291 Rudolf I Q76956
+[Nassau|Nassau]
+1292-1298 Adolf of Nassau Q160101
+[Habsburg|Habsburger]
+1298-1308 Albert I Q153956
+[Luxembourg|Luxemburger]
+1308-1313 Henry VII Q152717
+[Wittelsbach|Wittelsbacher]
+1314-1347 Louis IV Q57161
+[Habsburg|Habsburger]
+1314-1330 Frederick the Fair Q124950
+[Luxembourg|Luxemburger]
+1346-1378 Charles IV Q155669
+1376-1400 Wenceslaus Q152148
+[Wittelsbach|Wittelsbacher]
+1400-1410 Rupert Q57326
+[Luxembourg|Luxemburger]
+1411-1437 Sigismund Q57124
+[Habsburg|Habsburger]
+1438-1439 Albert II Q157112
+1440-1493 Frederick III Q150966
+1493-1519 Maximilian I Q150726
+1519-1556 Charles V Q32500
+1556-1564 Ferdinand I Q150611
+1564-1576 Maximilian II Q150862
+1576-1612 Rudolf II Q150586
+1612-1619 Matthias Q152157
+1619-1637 Ferdinand II Q150599
+1637-1657 Ferdinand III Q150575
+1658-1705 Leopold I Q150494
+1705-1711 Joseph I Q152480
+1711-1740 Charles VI Q150665
+[Wittelsbach|Wittelsbacher]
+1742-1745 Charles VII Q76736
+[Habsburg-Lorraine|Habsburg-Lothringen]
+1745-1765 Francis I Q151075
+1765-1790 Joseph II Q76555
+1790-1792 Leopold II Q151321
+1792-1806 Francis II Q130834
+[Hohenzollern|Hohenzollern]
+1871-1888 William I Q150652
+1888-1888 Frederick III Q58600
+1888-1918 Wilhelm II Q2677
+
+== austria | Austria | Österreich | î
+[Babenberg|Babenberger]
+976-994 Leopold I Q348137
+994-1018 Henry I Q504543
+1018-1055 Adalbert Q75692
+1055-1075 Ernest Q451397
+1075-1095 Leopold II Q304409
+1095-1136 Leopold III Q349086
+1136-1141 Leopold IV Q280495
+1141-1177 Henry II Q168647
+1177-1194 Leopold V Q319713
+1194-1198 Frederick I Q433963
+1198-1230 Leopold VI Q437303
+1230-1246 Frederick II Q280338
+[Přemyslid|Přemysliden]
+1251-1276 Ottokar II Q150320
+[Habsburg|Habsburger]
+1282-1308 Albert I Q153956
+1298-1307 Rudolf I Q168254
+1308-1330 Frederick the Fair Q124950
+1308-1326 Leopold I Q223421
+1330-1358 Albert II Q158434
+1358-1365 Rudolf IV Q156404
+1365-1395 Albert III Q166853
+1365-1386 Leopold III Q275651
+1395-1404 Albert IV Q435978
+1386-1406 William Q313179
+1386-1411 Leopold IV Q453031
+1386-1424 Ernest the Iron Q276526
+1404-1439 Albert II Q157112
+1440-1457 Ladislaus the Posthumous Q116382
+1457-1493 Frederick III Q150966
+1493-1519 Maximilian I Q150726
+1519-1521 Charles V Q32500
+1521-1564 Ferdinand I Q150611
+1564-1576 Maximilian II Q150862
+1564-1590 Charles II Q156400
+1576-1608 Rudolf II Q150586
+1608-1619 Matthias Q152157
+1619-1637 Ferdinand II Q150599
+1637-1657 Ferdinand III Q150575
+1657-1705 Leopold I Q150494
+1705-1711 Joseph I Q152480
+1711-1740 Charles VI Q150665
+1740-1780 Maria Theresa Q131706
+[Habsburg-Lorraine|Habsburg-Lothringen]
+1780-1790 Joseph II Q76555
+1790-1792 Leopold II Q151321
+1792-1835 Francis II Q130834
+1835-1848 Ferdinand I Q183579
+1848-1916 Franz Joseph I Q51056
+1916-1918 Charles I Q51068
+
+== prussia | Brandenburg and Prussia | Brandenburg und Preußen | p
+[Hohenzollern|Hohenzollern]
+1415-1440 Frederick I Q61336
+1440-1470 Frederick II Q701736
+1470-1486 Albrecht III Achilles Q453771
+1486-1499 John Cicero Q702209
+1499-1535 Joachim I Nestor Q61814
+1535-1571 Joachim II Hector Q506527
+1571-1598 John George Q505918
+1598-1608 Joachim Frederick Q57920
+1608-1619 John Sigismund Q40746
+1619-1640 George William Q166675
+1640-1688 Frederick William Q152727
+1688-1713 Frederick I Q151826
+1713-1740 Frederick William I Q105013
+1740-1786 Frederick II Q33550
+1786-1797 Frederick William II Q152229
+1797-1840 Frederick William III Q37134
+1840-1861 Frederick William IV Q57180
+1861-1888 Wilhelm I Q150652
+1888-1888 Frederick III Q58600
+1888-1918 Wilhelm II Q2677
+
+== bavaria | Bavaria | Bayern | d
+[Welf|Welfen]
+1070-1101 Welf I Q550343
+1101-1120 Welf II Q706674
+1120-1126 Henry IX Q60171
+1126-1138 Henry X Q366696
+1156-1180 Henry the Lion Q105378
+[Wittelsbach|Wittelsbacher]
+1180-1183 Otto I Q60563
+1183-1231 Louis I Q552286
+1231-1253 Otto II Q697412
+1253-1294 Louis II Q61467
+1294-1317 Rudolf I Q61211
+1294-1347 Louis IV Q57161
+1465-1508 Albert IV Q60942
+1508-1550 William IV Q60936
+1550-1579 Albert V Q60907
+1579-1597 William V Q60568
+1597-1651 Maximilian I Q57206
+1651-1679 Ferdinand Maria Q60438
+1679-1726 Maximilian II Emanuel Q57628
+1726-1745 Charles VII Q76736
+1745-1777 Maximilian III Joseph Q57841
+1777-1799 Charles Theodore Q44961
+1799-1825 Maximilian I Joseph Q44319
+1825-1848 Ludwig I Q44361
+1848-1864 Maximilian II Q44530
+1864-1886 Ludwig II Q44039
+1886-1913 Otto Q44825
+1913-1918 Ludwig III Q44393
+
+== saxony | Saxony | Sachsen | d
+[Wettin|Wettiner]
+1423-1428 Frederick I Q704939
+1428-1464 Frederick II Q702602
+1464-1486 Ernest Q682736
+1486-1525 Frederick III Q77233
+1525-1532 John Q61277
+1532-1547 John Frederick I Q506182
+1547-1553 Maurice Q317710
+1553-1586 Augustus Q435016
+1586-1591 Christian I Q705358
+1591-1611 Christian II Q695210
+1611-1656 John George I Q366652
+1656-1680 John George II Q505548
+1680-1691 John George III Q454483
+1691-1694 John George IV Q61093
+1694-1733 Augustus II the Strong Q53437
+1733-1763 Augustus III Q53438
+1763-1763 Frederick Christian Q58020
+1763-1827 Frederick Augustus I Q53444
+1827-1836 Anthony Q60727
+1836-1854 Frederick Augustus II Q57986
+1854-1873 John Q57538
+1873-1902 Albert Q168657
+1902-1904 George Q276578
+1904-1918 Frederick Augustus III Q57320
+
+== wurttemberg | Württemberg | Württemberg | d
+[Württemberg|Württemberg]
+1495-1496 Eberhard I Q62168
+1496-1498 Eberhard II Q547225
+1498-1550 Ulrich Q61671
+1550-1568 Christopher Q694197
+1568-1593 Louis III Q678605
+1593-1608 Frederick I Q702746
+1608-1628 John Frederick Q302942
+1628-1674 Eberhard III Q61362
+1674-1677 William Louis Q61212
+1677-1733 Eberhard Louis Q61169
+1733-1737 Charles Alexander Q61946
+1737-1793 Charles Eugene Q511206
+1793-1795 Louis Eugene Q63042
+1795-1797 Frederick II Eugene Q58052
+1797-1816 Frederick I Q170179
+1816-1864 William I Q170398
+1864-1891 Charles I Q57440
+1891-1918 William II Q57263
+
+== hanover | Hanover | Hannover | d
+[Hanover|Hannover]
+1692-1698 Ernest Augustus Q372190
+1698-1727 George I Q130805
+1727-1760 George II Q131981
+1760-1820 George III Q127318
+1820-1830 George IV Q130586
+1830-1837 William IV Q130822
+1837-1851 Ernest Augustus Q162302
+1851-1866 George V Q57428
+
+== liechtenstein | Liechtenstein | Liechtenstein | î
+[Liechtenstein|Liechtenstein]
+1608-1627 Karl I Q506533
+1627-1684 Karl Eusebius Q698118
+1684-1712 Hans-Adam I Q581481
+1712-1718 Joseph Wenzel I Q506600
+1718-1721 Anton Florian Q589374
+1721-1732 Joseph Johann Adam Q693086
+1732-1748 Johann Nepomuk Karl Q702668
+1748-1772 Joseph Wenzel I Q506600
+1772-1781 Franz Joseph I Q452240
+1781-1805 Aloys I Q452200
+1805-1836 Johann I Joseph Q310528
+1836-1858 Aloys II Q506521
+1858-1929 Johann II Q317016
+1929-1938 Franz I Q455890
+1938-1989 Franz Joseph II Q165674
+1989- Hans-Adam II Q57454
+
+== bohemia | Bohemia | Böhmen | D
+[Přemyslid|Přemysliden]
+870-889 Bořivoj I Q360116
+895-915 Spytihněv I Q508602
+915-921 Vratislaus I Q552696
+921-935 Wenceslaus I Q196527
+935-972 Boleslaus I Q360112
+972-999 Boleslaus II Q456174
+999-1002 Boleslaus III Q266737
+1004-1012 Jaromír Q387368
+1012-1033 Oldřich Q454577
+1035-1055 Bretislav I Q355013
+1055-1061 Spytihněv II Q454258
+1061-1092 Vratislaus II Q347013
+1092-1092 Conrad I Q506317
+1092-1100 Bretislav II Q251752
+1101-1107 Bořivoj II Q453056
+1107-1109 Svatopluk Q506339
+1109-1125 Vladislaus I Q454827
+1125-1140 Soběslav I Q506071
+1140-1172 Vladislaus II Q367578
+1173-1178 Soběslav II Q552686
+1178-1189 Frederick Q703833
+1189-1191 Conrad II Q371390
+1197-1230 Ottokar I Q312938
+1230-1253 Wenceslaus I Q175833
+1253-1278 Ottokar II Q150320
+1278-1305 Wenceslaus II Q155581
+1305-1306 Wenceslaus III Q54040
+[Gorizia|Görz]
+1307-1310 Henry of Bohemia Q275408
+[Luxembourg|Luxemburger]
+1310-1346 John of Bohemia Q155167
+1346-1378 Charles IV Q155669
+1378-1419 Wenceslaus IV Q152148
+1419-1437 Sigismund Q57124
+[Habsburg|Habsburger]
+1438-1439 Albert II Q157112
+1453-1457 Ladislaus the Posthumous Q116382
+[Poděbrady|Podiebrad]
+1458-1471 George of Poděbrady Q159679
+[Jagiellon|Jagiellonen]
+1471-1516 Vladislaus II Q155599
+1516-1526 Louis II Q157092
+[Habsburg|Habsburger]
+1526-1564 Ferdinand I Q150611
+1564-1576 Maximilian II Q150862
+1576-1611 Rudolf II Q150586
+1611-1619 Matthias Q152157
+[Wittelsbach|Wittelsbacher]
+1619-1620 Frederick V of the Palatinate Q57195
+[Habsburg|Habsburger]
+1620-1637 Ferdinand II Q150599
+1637-1657 Ferdinand III Q150575
+1657-1705 Leopold I Q150494
+1705-1711 Joseph I Q152480
+1711-1740 Charles VI Q150665
+1740-1780 Maria Theresa Q131706
+[Habsburg-Lorraine|Habsburg-Lothringen]
+1780-1790 Joseph II Q76555
+1790-1792 Leopold II Q151321
+1792-1835 Francis II Q130834
+1835-1848 Ferdinand I Q183579
+1848-1916 Franz Joseph I Q51056
+1916-1918 Charles I Q51068
+
+== hungary | Hungary | Ungarn | D
+[Árpád|Árpáden]
+895-907 Árpád Q210207
+972-997 Géza Q298298
+997-1038 Stephen I Q177903
+[Orseolo|Orseolo]
+1038-1041 Peter Q314218
+[Aba|Aba]
+1041-1044 Samuel Aba Q312775
+[Orseolo|Orseolo]
+1044-1046 Peter Q314218
+[Árpád|Árpáden]
+1046-1060 Andrew I Q299400
+1060-1063 Béla I Q311351
+1063-1074 Solomon Q318824
+1074-1077 Géza I Q82687
+1077-1095 Ladislaus I Q26486
+1095-1116 Coloman Q83066
+1116-1131 Stephen II Q82448
+1131-1141 Béla II Q82686
+1141-1162 Géza II Q86940
+1162-1172 Stephen III Q87051
+1172-1196 Béla III Q86978
+1196-1204 Emeric Q86953
+1204-1205 Ladislaus III Q86932
+1205-1235 Andrew II Q271104
+1235-1270 Béla IV Q152370
+1270-1272 Stephen V Q158038
+1272-1290 Ladislaus IV Q156147
+1290-1301 Andrew III Q298056
+[Přemyslid|Přemysliden]
+1301-1305 Wenceslaus III Q54040
+[Wittelsbach|Wittelsbacher]
+1305-1307 Otto III Q57323
+[Anjou|Anjou]
+1308-1342 Charles I Q213061
+1342-1382 Louis I Q53998
+1382-1395 Mary Q154412
+[Luxembourg|Luxemburger]
+1387-1437 Sigismund Q57124
+[Habsburg|Habsburger]
+1438-1439 Albert II Q157112
+[Jagiellon|Jagiellonen]
+1440-1444 Władysław III Q54053
+[Habsburg|Habsburger]
+1444-1457 Ladislaus the Posthumous Q116382
+[Hunyadi|Hunyadi]
+1458-1490 Matthias Corvinus Q188634
+[Jagiellon|Jagiellonen]
+1490-1516 Vladislaus II Q155599
+1516-1526 Louis II Q157092
+[Zápolya|Zápolya]
+1526-1540 John Zápolya Q32607
+1540-1570 John Sigismund Zápolya Q313396
+[Habsburg|Habsburger]
+1526-1564 Ferdinand I Q150611
+1564-1576 Maximilian II Q150862
+1576-1608 Rudolf II Q150586
+1608-1619 Matthias Q152157
+1619-1637 Ferdinand II Q150599
+1637-1657 Ferdinand III Q150575
+1657-1705 Leopold I Q150494
+1705-1711 Joseph I Q152480
+1711-1740 Charles VI Q150665
+1740-1780 Maria Theresa Q131706
+[Habsburg-Lorraine|Habsburg-Lothringen]
+1780-1790 Joseph II Q76555
+1790-1792 Leopold II Q151321
+1792-1835 Francis II Q130834
+1835-1848 Ferdinand I Q183579
+1848-1916 Franz Joseph I Q51056
+1916-1918 Charles I Q51068
+
+== poland | Poland | Polen | D
+[Piast|Piasten]
+960-992 Mieszko I Q53435
+992-1025 Bolesław I the Brave Q53436
+1025-1034 Mieszko II Lambert Q28468
+1039-1058 Casimir I the Restorer Q53455
+1058-1079 Bolesław II the Bold Q53440
+1079-1102 Władysław I Herman Q54046
+1102-1107 Zbigniew Q167992
+1102-1138 Bolesław III Wrymouth Q53441
+1138-1146 Władysław II the Exile Q54051
+1146-1173 Bolesław IV the Curly Q53442
+1173-1177 Mieszko III the Old Q54013
+1177-1194 Casimir II the Just Q53456
+1194-1227 Leszek I the White Q53991
+1202-1202 Władysław III Spindleshanks Q54052
+1232-1238 Henry the Bearded Q53445
+1238-1241 Henry II the Pious Q53446
+1243-1279 Bolesław V the Chaste Q53443
+1279-1288 Leszek II the Black Q53994
+1288-1290 Henryk IV Probus Q53447
+1295-1296 Przemysł II Q54017
+[Přemyslid|Přemysliden]
+1300-1305 Wenceslaus II Q155581
+[Piast|Piasten]
+1306-1333 Władysław I Łokietek Q54048
+1333-1370 Casimir III the Great Q53457
+[Anjou|Anjou]
+1370-1382 Louis I Q53998
+1384-1399 Jadwiga Q53449
+[Jagiellon|Jagiellonen]
+1386-1434 Władysław II Jagiełło Q54049
+1434-1444 Władysław III Q54053
+1447-1492 Casimir IV Jagiellon Q53459
+1492-1501 John I Albert Q53451
+1501-1506 Alexander Jagiellon Q53450
+1506-1548 Sigismund I the Old Q54056
+1548-1572 Sigismund II Augustus Q54058
+[Valois|Valois]
+1573-1574 Henry III Q53448
+[Jagiellon|Jagiellonen]
+1575-1596 Anna Jagiellon Q233989
+[Báthory|Báthory]
+1576-1586 Stephen Báthory Q54030
+[Vasa|Wasa]
+1587-1632 Sigismund III Vasa Q52940
+1632-1648 Władysław IV Vasa Q54054
+1648-1668 John II Casimir Vasa Q53452
+[Wiśniowiecki|Wiśniowiecki]
+1669-1673 Michał Korybut Wiśniowiecki Q54041
+[Sobieski|Sobieski]
+1674-1696 John III Sobieski Q53454
+[Wettin|Wettiner]
+1697-1706 Augustus II the Strong Q53437
+[Leszczyński|Leszczyński]
+1704-1709 Stanisław Leszczyński Q54022
+[Wettin|Wettiner]
+1709-1733 Augustus II the Strong Q53437
+[Leszczyński|Leszczyński]
+1733-1736 Stanisław Leszczyński Q54022
+[Wettin|Wettiner]
+1733-1763 Augustus III Q53438
+[Poniatowski|Poniatowski]
+1764-1795 Stanisław August Poniatowski Q54019
+
+== lithuania | Lithuania | Litauen | D
+[Mindaugas|Mindaugas]
+1236-1263 Mindaugas Q242436
+1263-1264 Treniota Q324506
+1264-1267 Vaišvilkas Q324500
+1270-1282 Traidenis Q638655
+[Gediminids|Gediminiden]
+1295-1316 Vytenis Q557859
+1316-1341 Gediminas Q244852
+1341-1345 Jaunutis Q557916
+1345-1377 Algirdas Q336754
+1345-1382 Kęstutis Q355869
+1377-1392 Władysław II Jagiełło Q54049
+1392-1430 Vytautas Q218186
+1430-1432 Švitrigaila Q392792
+1432-1440 Sigismund Kęstutaitis Q1091376
+1440-1492 Casimir IV Jagiellon Q53459
+1492-1506 Alexander Jagiellon Q53450
+1506-1548 Sigismund I the Old Q54056
+1548-1572 Sigismund II Augustus Q54058
+
+== kyiv | Kyivan Rus | Kiewer Rus | V
+[Rurikids|Rurikiden]
+862-879 Rurik Q7990
+879-912 Oleg Q6131983
+912-945 Igor Q203501
+945-962 Olga Q193198
+945-972 Sviatoslav I Q1058572
+972-978 Yaropolk I Q311291
+978-1015 Vladimir the Great Q14974
+1015-1019 Sviatopolk I Q311575
+1019-1054 Yaroslav the Wise Q188943
+1054-1078 Iziaslav I Q332516
+1073-1076 Sviatoslav II Q469731
+1078-1093 Vsevolod I Q318434
+1093-1113 Sviatopolk II Q143099
+1113-1125 Vladimir II Monomakh Q60928
+1125-1132 Mstislav I Q41514
+1132-1139 Yaropolk II Q469742
+1139-1146 Vsevolod II Q368805
+1146-1154 Iziaslav II Q269085
+1149-1157 Yuri Dolgorukiy Q275106
+1159-1167 Rostislav I Q497904
+
+== russia | Moscow and Russia | Moskau und Russland | r
+[Rurikids|Rurikiden]
+1157-1174 Andrey Bogolyubsky Q315191
+1176-1212 Vsevolod the Big Nest Q348689
+1212-1238 Yuri II Q547869
+1238-1246 Yaroslav II Q359396
+1252-1263 Alexander Nevsky Q174044
+1263-1303 Daniel of Moscow Q295186
+1303-1325 Yury of Moscow Q297295
+1325-1340 Ivan I Q185316
+1340-1353 Simeon of Moscow Q297102
+1353-1359 Ivan II Q210162
+1359-1389 Dmitry Donskoy Q188995
+1389-1425 Vasily I Q272156
+1425-1462 Vasily II Q210359
+1462-1505 Ivan III Q171185
+1505-1533 Vasili III Q49686
+1533-1584 Ivan the Terrible Q7996
+1584-1598 Feodor I Q186321
+[Godunov|Godunow]
+1598-1605 Boris Godunov Q170172
+1605-1605 Feodor II Q206459
+[Rurikids|Rurikiden]
+1606-1610 Vasili IV Q193232
+[Romanov|Romanow]
+1613-1645 Michael I Q181915
+1645-1676 Alexis Q7731
+1676-1682 Feodor III Q184868
+1682-1696 Ivan V Q183698
+1682-1725 Peter the Great Q8479
+1725-1727 Catherine I Q15208
+1727-1730 Peter II Q160227
+1730-1740 Anna Q160165
+1740-1741 Ivan VI Q151781
+1741-1762 Elizabeth Q130752
+[Holstein-Gottorp-Romanov|Romanow-Holstein-Gottorp]
+1762-1762 Peter III Q151789
+1762-1796 Catherine the Great Q36450
+1796-1801 Paul I Q15189
+1801-1825 Alexander I Q15193
+1825-1855 Nicholas I Q130734
+1855-1881 Alexander II Q83171
+1881-1894 Alexander III Q120180
+1894-1917 Nicholas II Q40787
+
+== byzantium | Byzantium | Byzanz | B
+[Constantinian|Konstantinische Dynastie]
+324-337 Constantine the Great Q8413
+337-361 Constantius II Q46418
+361-363 Julian Q33941
+363-364 Jovian Q34074
+[Valentinianic|Valentinianische Dynastie]
+364-378 Valens Q172471
+[Theodosian|Theodosianische Dynastie]
+379-395 Theodosius I Q46696
+395-408 Arcadius Q159369
+408-450 Theodosius II Q160353
+450-457 Marcian Q178004
+[Leonid|Thrakische Dynastie]
+457-474 Leo I Q183776
+474-474 Leo II Q191707
+474-491 Zeno Q183452
+475-476 Basiliscus Q193056
+491-518 Anastasius I Q173470
+[Justinian|Justinianische Dynastie]
+518-527 Justin I Q183445
+527-565 Justinian I Q41866
+565-578 Justin II Q183813
+578-582 Tiberius II Q31491
+582-602 Maurice Q181764
+602-610 Phocas Q31556
+[Heraclian|Herakleische Dynastie]
+610-641 Heraclius Q41852
+641-641 Constantine III Q41615
+641-641 Heraklonas Q31513
+641-668 Constans II Q41613
+668-685 Constantine IV Q41605
+685-695 Justinian II Q42021
+695-698 Leontius Q44386
+698-705 Tiberius III Q41637
+705-711 Justinian II Q42021
+711-713 Philippicus Q44560
+713-715 Anastasius II Q41620
+715-717 Theodosius III Q41836
+[Isaurian|Syrische Dynastie]
+717-741 Leo III Q31755
+741-775 Constantine V Q41635
+775-780 Leo IV Q41645
+780-797 Constantine VI Q41661
+797-802 Irene of Athens Q206737
+[Nikephorian|Dynastie des Nikephoros]
+802-811 Nikephoros I Q208754
+811-811 Staurakios Q237587
+811-813 Michael I Rangabe Q41652
+813-820 Leo V Q41641
+[Amorian|Amorische Dynastie]
+820-829 Michael II Q41640
+829-842 Theophilos Q60199
+842-867 Michael III Q41622
+[Macedonian|Makedonische Dynastie]
+867-886 Basil I Q41592
+886-912 Leo VI Q41618
+912-913 Alexander Q294425
+913-959 Constantine VII Q41608
+920-944 Romanos I Lekapenos Q41646
+959-963 Romanos II Q41847
+963-969 Nikephoros II Phokas Q41625
+969-976 John I Tzimiskes Q41603
+976-1025 Basil II Q41833
+1025-1028 Constantine VIII Q41663
+1028-1034 Romanos III Argyros Q41657
+1034-1041 Michael IV Q41654
+1041-1042 Michael V Kalaphates Q41838
+1042-1042 Zoe Porphyrogenita Q41659
+1042-1055 Constantine IX Monomachos Q30594
+1055-1056 Theodora Porphyrogenita Q41666
+1056-1057 Michael VI Q41681
+[Komnenos|Komnenen]
+1057-1059 Isaac I Komnenos Q41643
+[Doukas|Dukas]
+1059-1067 Constantine X Doukas Q41660
+1068-1071 Romanos IV Diogenes Q41834
+1071-1078 Michael VII Doukas Q210564
+1078-1081 Nikephoros III Botaneiates Q41689
+[Komnenos|Komnenen]
+1081-1118 Alexios I Komnenos Q41600
+1118-1143 John II Komnenos Q41628
+1143-1180 Manuel I Komnenos Q41610
+1180-1183 Alexios II Komnenos Q41849
+1183-1185 Andronikos I Komnenos Q41830
+[Angelos|Angeloi]
+1185-1195 Isaac II Angelos Q37135
+1195-1203 Alexios III Angelos Q37065
+1203-1204 Alexios IV Angelos Q37069
+1204-1204 Alexios V Doukas Q37076
+[Laskaris|Laskariden]
+1205-1221 Theodore I Laskaris Q37086
+1221-1254 John III Doukas Vatatzes Q37072
+1254-1258 Theodore II Laskaris Q37082
+1258-1261 John IV Laskaris Q37088
+[Palaiologos|Palaiologen]
+1259-1282 Michael VIII Palaiologos Q200033
+1282-1328 Andronikos II Palaiologos Q37067
+1328-1341 Andronikos III Palaiologos Q37063
+1341-1391 John V Palaiologos Q37070
+1347-1354 John VI Kantakouzenos Q37084
+1376-1379 Andronikos IV Palaiologos Q37078
+1391-1425 Manuel II Palaiologos Q37097
+1425-1448 John VIII Palaiologos Q37062
+1449-1453 Constantine XI Palaiologos Q37142
+
+== bulgaria | Bulgaria | Bulgarien | D
+[Krum|Krum]
+803-814 Krum Q192104
+814-831 Omurtag Q276527
+831-836 Malamir Q462772
+836-852 Presian I Q380263
+852-889 Boris I Q311057
+889-893 Vladimir Q324251
+893-927 Simeon I Q192264
+927-969 Peter I Q334283
+969-971 Boris II Q441182
+[Cometopuli|Kometopuli]
+997-1014 Samuel Q270740
+1014-1015 Gavril Radomir Q137632
+1015-1018 Ivan Vladislav Q381288
+[Asen|Asen]
+1185-1196 Ivan Asen I Q748091
+1185-1197 Peter II Q905368
+1197-1207 Kaloyan Q294439
+1207-1218 Boril Q358921
+1218-1241 Ivan Asen II Q313427
+1241-1246 Kaliman Asen I Q459489
+1246-1256 Michael Asen I Q518598
+1257-1277 Constantine Tikh Q462917
+1280-1292 George Terter I Q715297
+[Terter|Terter]
+1300-1321 Theodore Svetoslav Q703842
+[Shishman|Schischman]
+1323-1330 Michael Shishman Q453491
+[Sratsimir|Sratsimir]
+1331-1371 Ivan Alexander Q122610
+1371-1395 Ivan Shishman Q354796
+[Battenberg|Battenberg]
+1879-1886 Alexander of Battenberg Q159591
+[Saxe-Coburg and Gotha|Sachsen-Coburg und Gotha]
+1887-1918 Ferdinand I Q151667
+1918-1943 Boris III Q159585
+1943-1946 Simeon Saxe-Coburg-Gotha Q1060355
+
+== serbia | Serbia and Yugoslavia | Serbien und Jugoslawien | U
+[Nemanjić|Nemanjiden]
+1166-1196 Stefan Nemanja Q298612
+1196-1228 Stefan the First-Crowned Q24445
+1228-1234 Stefan Radoslav Q355911
+1234-1243 Stefan Vladislav Q346960
+1243-1276 Stefan Uroš I Q73810
+1276-1282 Stefan Dragutin Q290786
+1282-1321 Stefan Milutin Q319597
+1321-1331 Stefan Dečanski Q314346
+1331-1355 Stefan Dušan Q207303
+1355-1371 Stefan Uroš V Q279693
+[Lazarević|Lazarević]
+1373-1389 Lazar Q310197
+1389-1427 Stefan Lazarević Q336531
+[Branković|Branković]
+1427-1456 Đurađ Branković Q342130
+[Karađorđević|Karađorđević]
+1804-1813 Karađorđe Q315172
+[Obrenović|Obrenović]
+1815-1839 Miloš Obrenović Q297557
+1839-1842 Mihailo Obrenović Q434252
+[Karađorđević|Karađorđević]
+1842-1858 Alexander Karađorđević Q317578
+[Obrenović|Obrenović]
+1858-1860 Miloš Obrenović Q297557
+1860-1868 Mihailo Obrenović Q434252
+1868-1889 Milan I Q313829
+1889-1903 Alexander I Q297547
+[Karađorđević|Karađorđević]
+1903-1921 Peter I Q211827
+1921-1934 Alexander I Q207384
+1934-1945 Peter II Q223183
+
+== montenegro | Montenegro | Montenegro | U
+[Petrović-Njegoš|Petrović-Njegoš]
+1851-1860 Danilo I Q1262875
+1860-1918 Nicholas I Q283255
+
+== romania | Romania | Rumänien | U
+[Cuza|Cuza]
+1859-1866 Alexandru Ioan Cuza Q294832
+[Hohenzollern-Sigmaringen|Hohenzollern-Sigmaringen]
+1866-1914 Carol I Q57146
+1914-1927 Ferdinand I Q57165
+1927-1930 Michael I Q930013
+1930-1940 Carol II Q212897
+1940-1947 Michael I Q930013
+
+== greece | Greece | Griechenland | U
+[Wittelsbach|Wittelsbacher]
+1832-1862 Otto Q77067
+[Glücksburg|Glücksburg]
+1863-1913 George I Q17142
+1913-1917 Constantine I Q152099
+1917-1920 Alexander Q151742
+1920-1922 Constantine I Q152099
+1922-1924 George II Q152935
+1935-1947 George II Q152935
+1947-1964 Paul Q155394
+1964-1973 Constantine II Q151773
+
+== albania | Albania | Albanien | U
+[Wied|Wied]
+1914-1914 William Q57594
+[Zogu|Zogu]
+1928-1939 Zog I Q60699

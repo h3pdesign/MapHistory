@@ -96,7 +96,7 @@ function editPin(p) {
     view.pins.splice(view.pins.indexOf(p),1)
   })
 }
-let start,atlas,battle,research,questions
+let start,atlas,battle,research,questions,genealogy
 const query=link=>new URLSearchParams(link.split('?')[1])
 const native=window.webkit?.messageHandlers?.mapHistory
 const openers={
@@ -120,6 +120,8 @@ const openers={
     const city=cityOf(link)
     if(city)return atlas.openRelief({id:city})
     const area=query(link).get('area'),chart=query(link).get('chart'),words=query(link).get('q')
+    if(query(link).has('event'))return atlas.openEvent(query(link).get('event'))
+    if(query(link).has('years'))return atlas.openYears(area,...query(link).get('years').split('-').map(Number),query(link).get('at'))
     if(area){
       $('historySearch').value=words||''
       pick('historyArea',area)
@@ -147,6 +149,10 @@ const openers={
   async questions(){
     questions??=adopt((await import('./questions.js')).createQuestions(),'header')
     questions.start()
+  },
+  async genealogy(link){
+    genealogy??=adopt((await import('./genealogy.js')).createGenealogy(()=>go('history')),'header')
+    await genealogy.start(link)
   }
 }
 async function openAtlas(historyMode){
@@ -166,7 +172,7 @@ const setLink=hash=>{
 }
 let section
 // History, expeditions and each battle choose their music themselves.
-const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700]}
+const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500]}
 resumeMusic()
 function enter(id){
   if(scenes[id]){
@@ -210,7 +216,7 @@ function adopt(el,bar){
   return el
 }
 let request=0,opening=0
-const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],maps:[]}
+const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],maps:[]}
 async function go(id,link=links[id]){
   const turn=++request,previous=section
   enter(id)
