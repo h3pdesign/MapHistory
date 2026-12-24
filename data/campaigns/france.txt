@@ -1,0 +1,112 @@
+# Journeys, risings and armies of the French Revolution, 1789 to 1799. The format is described in
+# scripts/campaigns.py. Places are towns and battlefields named in the accounts listed in the README.
+# The lines between them are schematic. Those from 1796 on also show on the Napoleonic map.
+side F | #1d4f9e | French Republic | Französische Republik
+side V | #7a3d8f | King, royalists and Vendéans | König, Royalisten und Vendée
+side A | #a06a00 | Austrians and Piedmontese | Österreicher und Piemontesen
+side P | #353b45 | Prussians | Preußen
+side B | #b3261e | British, Dutch and their allies | Briten, Niederländer und Verbündete
+side I | #a8471f | Spaniards | Spanier
+side N | #5f6b2a | Kingdom of Naples | Königreich Neapel
+side R | #2c7a47 | Russians | Russen
+
+= king1791 | 1789-1792 | 3.6,48.95,70 | 1791 Varennes | 1791 Varennes
+F j 1789 | Women’s march to Versailles | Zug der Frauen nach Versailles | 5 October 1789 | 5. Oktober 1789 | Paris 2.352,48.857; Sevres 2.211,48.823; Versailles 2.122,48.805
+V j 1791 | Flight of the king | Flucht des Königs | 20–21 June 1791 | 20.–21. Juni 1791 | Paris 2.352,48.857; Meaux 2.879,48.960; Montmirail 3.538,48.873; Chalons 4.367,48.957; SainteMenehould 4.897,49.090; Clermont 5.070,49.108; Varennes 5.034,49.227
+F j 1791 | Return as prisoner | Rückkehr als Gefangener | 22–25 June 1791 | 22.–25. Juni 1791 | Varennes 5.034,49.227; Clermont 5.070,49.108; SainteMenehould 4.897,49.090; Chalons 4.367,48.957; Epernay 3.956,49.043; Dormans 3.638,49.074; ChateauThierry 3.404,49.046; Meaux 2.879,48.960; Paris 2.352,48.857
+= valmy1792 | 1792 | 5.4,49.4,46 | 1792 Valmy | 1792 Valmy
+P a | Brunswick | Braunschweig | July–September 1792 | Juli–September 1792 | Koblenz 7.594,50.360; Trier 6.641,49.757; Longwy 5.767,49.520; Verdun 5.383,49.160; Grandpre 4.870,49.340; Valmy 4.775,49.080
+F a | Dumouriez | Dumouriez | September 1792 | September 1792 | Sedan 4.940,49.702; Grandpre 4.870,49.340; SainteMenehould 4.897,49.090
+F a | Kellermann | Kellermann | September 1792 | September 1792 | Metz 6.176,49.120; Toul 5.891,48.675; BarLeDuc 5.161,48.772; VitryLeFrancois 4.585,48.725; Valmy 4.775,49.080
+P r | Prussian retreat | Preußischer Rückzug | October 1792 | Oktober 1792 | Valmy 4.775,49.080; Grandpre 4.870,49.340; Verdun 5.383,49.160; Longwy 5.767,49.520; Luxembourg 6.130,49.611
+A a | Austrians before Lille | Österreicher vor Lille | September–October 1792 | September–Oktober 1792 | Mons 3.952,50.454; Tournai 3.389,50.606; Lille 3.064,50.637
+F a | Custine on the Rhine | Custine am Rhein | September–October 1792 | September–Oktober 1792 | Landau 8.117,49.198; Speyer 8.431,49.317; Worms 8.363,49.632; Mainz 8.271,49.999; Frankfurt 8.682,50.111
+P a | Frankfurt retaken | Rückeroberung Frankfurts | December 1792 | Dezember 1792 | Koblenz 7.594,50.360; Limburg 8.063,50.384; Frankfurt 8.682,50.111
+F a | Montesquiou in Savoy | Montesquiou in Savoyen | September 1792 | September 1792 | Grenoble 5.724,45.188; Montmelian 6.049,45.503; Chambery 5.920,45.566
+F a | Anselme takes Nice | Anselme nimmt Nizza | September 1792 | September 1792 | Antibes 7.125,43.581; Nice 7.262,43.703
+= belgium1792 | 1792-1793 | 4.7,50.8,48 | 1792 Belgium | 1792 Belgien
+F a | Dumouriez | Dumouriez | November–December 1792 | November–Dezember 1792 | Valenciennes 3.523,50.357; Jemappes 3.890,50.453; Mons 3.952,50.454; Brussels 4.352,50.847; Leuven 4.701,50.879; Liege 5.571,50.645; Aachen 6.084,50.775
+F a 1792 | Northern column | Nordkolonne | November 1792 | November 1792 | Lille 3.064,50.637; Tournai 3.389,50.606; Ghent 3.725,51.054; Antwerp 4.402,51.220
+F a 1793 | Attack on Holland | Angriff auf Holland | February–March 1793 | Februar–März 1793 | Antwerp 4.402,51.220; Breda 4.776,51.589; Geertruidenberg 4.857,51.702
+A a 1793 | Coburg | Coburg | March–April 1793 | März–April 1793 | Cologne 6.957,50.941; Aldenhoven 6.283,50.897; Aachen 6.084,50.775; Maastricht 5.691,50.851; Neerwinden 5.050,50.767; Leuven 4.701,50.879; Brussels 4.352,50.847; Mons 3.952,50.454; Conde 3.590,50.450
+F r 1793 | French retreat | Französischer Rückzug | March 1793 | März 1793 | Neerwinden 5.050,50.767; Leuven 4.701,50.879; Brussels 4.352,50.847; Mons 3.952,50.454; Valenciennes 3.523,50.357
+= flanders1793 | 1793 | 3.1,50.6,88 | 1793 Flanders | 1793 Flandern
+A a | Coburg | Coburg | May–October 1793 | Mai–Oktober 1793 | Conde 3.590,50.450; Valenciennes 3.523,50.357; LeQuesnoy 3.638,50.248; Maubeuge 3.973,50.278
+B a | Duke of York | Herzog von York | August 1793 | August 1793 | Valenciennes 3.523,50.357; Marchiennes 3.283,50.407; Tournai 3.389,50.606; Menin 3.122,50.796; Veurne 2.662,51.072; Dunkirk 2.377,51.034
+F a | Houchard | Houchard | September 1793 | September 1793 | Cassel 2.486,50.800; Hondschoote 2.585,50.980; Ypres 2.885,50.851; Menin 3.122,50.796
+F a | Jourdan and Carnot | Jourdan und Carnot | October 1793 | Oktober 1793 | Guise 3.628,49.901; Avesnes 3.930,50.124; Wattignies 4.013,50.205; Maubeuge 3.973,50.278
+B r | York’s retreat | Yorks Rückzug | September 1793 | September 1793 | Dunkirk 2.377,51.034; Veurne 2.662,51.072
+= rhine1793 | 1793 | 7.8,49.3,62 | 1793 Rhine and Alsace | 1793 Rhein und Elsass
+P a | Prussians before Mainz | Preußen vor Mainz | March–July 1793 | März–Juli 1793 | Bacharach 7.767,50.058; Bingen 7.899,49.967; Mainz 8.271,49.999
+F r | Custine’s retreat | Custines Rückzug | March–April 1793 | März–April 1793 | Bingen 7.899,49.967; Alzey 8.115,49.746; Worms 8.363,49.632; Landau 8.117,49.198; Wissembourg 7.944,49.037
+P a | Brunswick in the Palatinate | Braunschweig in der Pfalz | August–November 1793 | August–November 1793 | Mainz 8.271,49.999; Kaiserslautern 7.769,49.444; Pirmasens 7.605,49.201; Blieskastel 7.256,49.237; Bitche 7.429,49.052
+A a | Wurmser in Alsace | Wurmser im Elsass | October–November 1793 | Oktober–November 1793 | Germersheim 8.366,49.222; Wissembourg 7.944,49.037; Haguenau 7.790,48.816; Wantzenau 7.830,48.659
+F a | Hoche | Hoche | November–December 1793 | November–Dezember 1793 | Sarreguemines 7.067,49.110; Blieskastel 7.256,49.237; Kaiserslautern 7.769,49.444
+F a | Hoche across the Vosges | Hoche über die Vogesen | December 1793 | Dezember 1793 | Bitche 7.429,49.052; Niederbronn 7.643,48.953; Froeschwiller 7.727,48.941; Wissembourg 7.944,49.037; Landau 8.117,49.198
+F a | Pichegru | Pichegru | November–December 1793 | November–Dezember 1793 | Strasbourg 7.752,48.574; Haguenau 7.790,48.816; Wissembourg 7.944,49.037
+= federalists1793 | 1793 | 4.6,45.4,21 | 1793 Lyon and Toulon | 1793 Lyon und Toulon
+V a | Federalists of Normandy | Föderalisten der Normandie | July 1793 | Juli 1793 | Caen -0.370,49.182; Evreux 1.151,49.024; Pacy 1.383,49.016
+F a | Siege of Lyon | Belagerung Lyons | August–October 1793 | August–Oktober 1793 | Grenoble 5.724,45.188; Bourgoin 5.274,45.586; Lyon 4.835,45.758
+F a | Carteaux in Provence | Carteaux in der Provence | July–December 1793 | Juli–Dezember 1793 | Valence 4.892,44.933; Avignon 4.806,43.949; Aix 5.447,43.530; Marseille 5.370,43.296; Ollioules 5.848,43.139; Toulon 5.930,43.125
+B s | Hood enters Toulon | Hood in Toulon | August–December 1793 | August–Dezember 1793 | 4.600,42.300; 5.500,42.700; Toulon 5.930,43.125
+= vendee1793 | 1793-1796 | -0.8,47.4,56 | 1793 Vendée | 1793 Vendée
+V a 1793 | Catholic and Royal Army | Katholische und Königliche Armee | March–June 1793 | März–Juni 1793 | SaintFlorent -1.014,47.362; Cholet -0.879,47.060; Bressuire -0.493,46.841; Thouars -0.215,46.976; Fontenay -0.806,46.467; Saumur -0.077,47.260; Angers -0.551,47.473; Nantes -1.554,47.218
+F a 1793 | Kléber and the garrison of Mainz | Kléber mit der Mainzer Besatzung | September–October 1793 | September–Oktober 1793 | Nantes -1.554,47.218; Clisson -1.282,47.087; Torfou -1.116,47.037; Cholet -0.879,47.060; Beaupreau -0.993,47.202
+V a 1793 | March to the sea | Zug ans Meer | October–November 1793 | Oktober–November 1793 | Cholet -0.879,47.060; Beaupreau -0.993,47.202; SaintFlorent -1.014,47.362; ChateauGontier -0.703,47.828; Laval -0.770,48.071; Mayenne -0.615,48.303; Fougeres -1.204,48.352; Dol -1.750,48.549; Avranches -1.357,48.684; Granville -1.597,48.838
+V r 1793 | Retreat and destruction | Rückzug und Vernichtung | November–December 1793 | November–Dezember 1793 | Granville -1.597,48.838; Avranches -1.357,48.684; Dol -1.750,48.549; Fougeres -1.204,48.352; Laval -0.770,48.071; Angers -0.551,47.473; LaFleche -0.075,47.699; LeMans 0.199,48.008; Laval -0.770,48.071; Ancenis -1.176,47.367; Blain -1.763,47.476; Savenay -1.942,47.361
+F a 1794 | Turreau’s columns | Turreaus Kolonnen | January–May 1794 | Januar–Mai 1794 | Saumur -0.077,47.260; Cholet -0.879,47.060; Montaigu -1.309,46.977; LesLucs -1.493,46.844
+V s 1795 | Émigrés to Quiberon | Emigranten nach Quiberon | June 1795 | Juni 1795 | Portsmouth -1.105,50.790; -4.000,49.600; -6.000,48.600; -4.900,47.400; Carnac -3.079,47.570; Quiberon -3.121,47.484
+F a 1795 | Hoche | Hoche | June–July 1795 | Juni–Juli 1795 | Rennes -1.678,48.111; Vannes -2.760,47.658; Auray -2.981,47.668; Quiberon -3.121,47.484
+= pyrenees1793 | 1793-1795 | 0.5,42.9,33 | 1793 Pyrenees | 1793 Pyrenäen
+I a 1793 | Ricardos | Ricardos | April–September 1793 | April–September 1793 | Figueres 2.961,42.267; Ceret 2.750,42.486; LeBoulou 2.834,42.524; Truillas 2.812,42.623; Peyrestortes 2.852,42.755
+F a 1794-1795 | Dugommier | Dugommier | April 1794–February 1795 | April 1794–Februar 1795 | Perpignan 2.895,42.699; LeBoulou 2.834,42.524; Bellegarde 2.858,42.459; Figueres 2.961,42.267; Roses 3.179,42.262
+F a 1794-1795 | Moncey in the Basque Country | Moncey im Baskenland | July 1794–July 1795 | Juli 1794–Juli 1795 | Bayonne -1.475,43.493; Irun -1.789,43.338; SanSebastian -1.981,43.321; Tolosa -2.078,43.134; Vitoria -2.673,42.847; Bilbao -2.935,43.263
+= low1794 | 1794-1795 | 5.0,51.2,37 | 1794 Fleurus | 1794 Fleurus
+F a | Pichegru | Pichegru | April 1794–January 1795 | April 1794–Januar 1795 | Lille 3.064,50.637; Menin 3.122,50.796; Courtrai 3.265,50.828; Ypres 2.885,50.851; Ghent 3.725,51.054; Brussels 4.352,50.847; Antwerp 4.402,51.220; Boxtel 5.329,51.590; DenBosch 5.304,51.690; Nijmegen 5.862,51.844; Utrecht 5.121,52.091; Amsterdam 4.900,52.373; DenHelder 4.760,52.957
+F a 1794 | Jourdan | Jourdan | June–October 1794 | Juni–Oktober 1794 | Arlon 5.816,49.684; Dinant 4.912,50.260; Charleroi 4.444,50.411; Fleurus 4.545,50.483; Brussels 4.352,50.847; Liege 5.571,50.645; Aachen 6.084,50.775; Aldenhoven 6.283,50.897; Cologne 6.957,50.941; Bonn 7.099,50.734; Koblenz 7.594,50.360
+A r 1794 | Coburg’s retreat | Coburgs Rückzug | June–October 1794 | Juni–Oktober 1794 | Fleurus 4.545,50.483; Brussels 4.352,50.847; Tienen 4.938,50.807; Maastricht 5.691,50.851; Aldenhoven 6.283,50.897; Cologne 6.957,50.941
+B r | York and Wallmoden | York und Wallmoden | June 1794–April 1795 | Juni 1794–April 1795 | Tournai 3.389,50.606; Antwerp 4.402,51.220; Breda 4.776,51.589; Nijmegen 5.862,51.844; Arnhem 5.911,51.980; Deventer 6.155,52.251; Bremen 8.807,53.076
+= rhine1795 | 1795 | 8.0,50.0,54 | 1795 Rhine | 1795 Rhein
+F a | Jourdan | Jourdan | September–October 1795 | September–Oktober 1795 | Dusseldorf 6.775,51.226; Altenkirchen 7.645,50.688; Limburg 8.063,50.384; Hochst 8.549,50.099
+F a | Pichegru | Pichegru | September 1795 | September 1795 | Speyer 8.431,49.317; Mannheim 8.467,49.488; Heidelberg 8.694,49.410
+A a | Clerfayt | Clerfayt | October–November 1795 | Oktober–November 1795 | Hochst 8.549,50.099; Mainz 8.271,49.999; Worms 8.363,49.632; Mannheim 8.467,49.488
+F r | Jourdan’s retreat | Jourdans Rückzug | October 1795 | Oktober 1795 | Hochst 8.549,50.099; Limburg 8.063,50.384; Altenkirchen 7.645,50.688; Dusseldorf 6.775,51.226
+= riviera1794 | 1794-1795 | 7.9,44.0,86 | 1794 Riviera | 1794 Riviera
+F a 1794 | Masséna and Bonaparte | Masséna und Bonaparte | April–May 1794 | April–Mai 1794 | Nice 7.262,43.703; Ventimiglia 7.608,43.790; Oneglia 8.029,43.888; PonteDiNava 7.870,44.117; Ormea 7.911,44.148; Saorge 7.551,43.988
+F a 1795 | Schérer and Masséna | Schérer und Masséna | November 1795 | November 1795 | Albenga 8.214,44.049; Loano 8.258,44.128; Finale 8.343,44.169; Savona 8.481,44.308
+= ireland1796 | 1796-1798 | -7.3,52.0,19 | 1796 Ireland | 1796 Irland
+F s 1796 | Hoche to Bantry Bay | Hoche in die Bantry Bay | December 1796 | Dezember 1796 | Brest -4.495,48.383; -6.500,48.700; -9.800,50.300; BantryBay -9.640,51.600
+F s 1798 | Humbert to Killala | Humbert nach Killala | August 1798 | August 1798 | LaRochelle -1.152,46.160; -5.000,46.900; -11.500,51.000; -11.400,54.300; Killala -9.220,54.215
+F a 1798 | Humbert in Ireland | Humbert in Irland | August–September 1798 | August–September 1798 | Killala -9.220,54.215; Castlebar -9.299,53.855; Ballinamuck -7.718,53.865
+= italy1796 | 1796-1797 | 11.5,45.8,36.6 | 1796 Italy | 1796 Italien
+F a | Bonaparte’s Army of Italy | Bonapartes Italienarmee | April–June 1796 | April–Juni 1796 | Savona 8.48,44.31; Montenotte 8.33,44.42; Dego 8.31,44.45; Mondovi 7.82,44.40; Cherasco 7.86,44.64; Tortona 8.86,44.90; Piacenza 9.69,45.05; Lodi 9.50,45.31; Milan 9.19,45.46; Brescia 10.21,45.54; Borghetto 10.72,45.35; Mantua 10.80,45.16
+A a | Wurmser’s first relief of Mantua | Wurmsers erster Entsatz Mantuas | July–August 1796 | Juli–August 1796 | Trento 11.12,46.07; Rovereto 11.04,45.89; Rivoli 10.81,45.57; Valeggio 10.74,45.35; Goito 10.66,45.25; Castiglione 10.49,45.39
+F a | Bonaparte up the Adige | Bonaparte an der Etsch | September 1796 | September 1796 | Verona 10.99,45.44; Ala 11.00,45.76; Rovereto 11.04,45.89; Trento 11.12,46.07; Primolano 11.70,45.96; Bassano 11.73,45.77; Legnago 11.30,45.19; Mantua 10.80,45.16
+A a | Alvinczi | Alvinczy | November 1796 | November 1796 | Pordenone 12.66,45.96; Bassano 11.73,45.77; Vicenza 11.55,45.55; Caldiero 11.18,45.41; Arcole 11.28,45.36
+A a | Alvinczi’s second advance | Alvinczys zweiter Vorstoß | January 1797 | Januar 1797 | Bolzano 11.34,46.49; Trento 11.12,46.07; Rovereto 11.04,45.89; Rivoli 10.81,45.57
+F a 1797 | Bonaparte towards Vienna | Bonaparte Richtung Wien | March–April 1797 | März–April 1797 | Bassano 11.73,45.77; Treviso 12.24,45.67; Valvasone 12.87,45.99; Gradisca 13.50,45.89; Gorizia 13.62,45.94; Tarvisio 13.59,46.51; Villach 13.86,46.61; Klagenfurt 14.31,46.62; Judenburg 14.67,47.17; Leoben 15.09,47.38
+= germany1796 | 1796 | 9.7,49.1,36.4 | 1796 Germany | 1796 Deutschland
+F a | Jourdan | Jourdan | June–August 1796 | Juni–August 1796 | Neuwied 7.47,50.43; Limburg 8.06,50.38; Friedberg 8.75,50.33; Frankfurt 8.68,50.12; Aschaffenburg 9.15,49.98; Würzburg 9.95,49.79; Bamberg 10.90,49.90; Forchheim 11.06,49.72; Amberg 11.86,49.44
+F a | Moreau | Moreau | June–August 1796 | Juni–August 1796 | Strasbourg 7.75,48.58; Rastatt 8.21,48.86; Ettlingen 8.41,48.94; Stuttgart 9.18,48.78; Neresheim 10.33,48.76; Donauwörth 10.78,48.72; Augsburg 10.90,48.37; Friedberg 10.98,48.36
+A a | Archduke Charles | Erzherzog Karl | August–September 1796 | August–September 1796 | Ingolstadt 11.42,48.77; Neumarkt 11.46,49.28; Amberg 11.86,49.44; Nuremberg 11.08,49.45; Würzburg 9.95,49.79; Aschaffenburg 9.15,49.98; Limburg 8.06,50.38; Altenkirchen 7.64,50.69
+F r | Moreau’s retreat | Moreaus Rückzug | September–October 1796 | September–Oktober 1796 | Augsburg 10.90,48.37; Biberach 9.79,48.09; Tuttlingen 8.82,47.98; Freiburg 7.85,48.00; Schliengen 7.58,47.76; Huningue 7.58,47.60
+= egypt1798 | 1798-1801 | 20.5,33.6,5.9 | 1798 Egypt | 1798 Ägypten
+F s 1798 | French fleet | Französische Flotte | May–July 1798 | Mai–Juli 1798 | Toulon 5.93,43.12; 9.60,43.10; 10.30,41.20; 11.80,38.20; Malta 14.50,35.90; 20.00,35.20; 24.00,34.40; 28.40,32.20; Alexandria 29.92,31.20
+B s 1798 | Nelson’s pursuit | Nelsons Verfolgung | July–August 1798 | Juli–August 1798 | Syracuse 15.29,37.08; 18.00,36.20; 21.60,36.30; 24.40,34.20; AboukirBay 30.13,31.33
+F a 1798 | March on Cairo | Marsch auf Kairo | July 1798 | Juli 1798 | Alexandria 29.92,31.20; Damanhur 30.47,31.03; Rahmaniya 30.65,31.10; Shubrakhit 30.71,31.03; Wardan 30.93,30.33; Embabeh 31.21,30.08; Cairo 31.25,30.06
+F a 1798-1799 | Desaix in Upper Egypt | Desaix in Oberägypten | August 1798–February 1799 | August 1798–Februar 1799 | Cairo 31.25,30.06; Beni Suef 31.10,29.07; El Lahun 30.98,29.20; Minya 30.76,28.09; Asyut 31.18,27.18; Girga 31.89,26.34; Qena 32.73,26.16; Luxor 32.64,25.70; Esna 32.55,25.29; Edfu 32.88,24.98; Aswan 32.90,24.09
+F a 1799 | Syrian campaign | Feldzug nach Syrien | February–March 1799 | Februar–März 1799 | Cairo 31.25,30.06; Bilbeis 31.56,30.42; Salihiya 31.99,30.78; Qatya 32.75,30.96; El Arish 33.80,31.13; Gaza 34.47,31.50; Jaffa 34.75,32.05; Haifa 35.00,32.81; Acre 35.08,32.93
+F r 1799 | Retreat from Acre | Rückzug von Akkon | May–June 1799 | Mai–Juni 1799 | Acre 35.08,32.93; 34.88,32.20; 34.62,31.60; 33.70,31.22; 32.40,30.75; 31.70,30.20; Cairo 31.25,30.06
+B s 1800-1801 | Abercromby | Abercromby | December 1800–March 1801 | Dezember 1800–März 1801 | Malta 14.50,35.90; 18.00,35.60; 23.00,35.30; 26.60,36.20; Marmaris 28.27,36.85; 29.20,34.00; AboukirBay 30.13,31.33
+B a 1801 | British advance on Cairo | Britischer Vormarsch auf Kairo | March–June 1801 | März–Juni 1801 | AboukirBay 30.13,31.33; Rosetta 30.42,31.40; Rahmaniya 30.65,31.10; Wardan 30.93,30.33; Cairo 31.25,30.06
+= republics1798 | 1798-1799 | 10.6,43.9,14 | 1798 Sister republics | 1798 Schwesterrepubliken
+F a 1798 | Berthier to Rome | Berthier nach Rom | January–February 1798 | Januar–Februar 1798 | Ancona 13.510,43.616; Foligno 12.703,42.955; Rome 12.483,41.893
+F a 1798 | Brune against Bern | Brune gegen Bern | January–March 1798 | Januar–März 1798 | Lausanne 6.632,46.520; Fribourg 7.162,46.806; Bern 7.447,46.948
+F a 1798 | Schauenburg against Bern | Schauenburg gegen Bern | March 1798 | März 1798 | Biel 7.247,47.137; Solothurn 7.537,47.208; Grauholz 7.485,47.002; Bern 7.447,46.948
+N a 1798 | Neapolitans in Rome | Neapolitaner in Rom | November–December 1798 | November–Dezember 1798 | Capua 14.213,41.106; Terracina 13.248,41.292; Rome 12.483,41.893
+F a 1798-1799 | Championnet to Naples | Championnet nach Neapel | December 1798–January 1799 | Dezember 1798–Januar 1799 | Rome 12.483,41.893; Terracina 13.248,41.292; Capua 14.213,41.106; Naples 14.268,40.852
+= alps1799 | 1799 | 9.5,45.6,31.1 | 1799 Suvorov | 1799 Suworow
+R a | Suvorov in Italy | Suworow in Italien | April–June 1799 | April–Juni 1799 | Verona 10.99,45.44; Brescia 10.21,45.54; Bergamo 9.67,45.70; Cassano 9.52,45.53; Milan 9.19,45.46; Pavia 9.16,45.19; Valenza 8.64,45.01; Turin 7.69,45.07
+F a | Macdonald | Macdonald | June 1799 | Juni 1799 | Florence 11.25,43.78; Pistoia 10.92,43.93; Modena 10.93,44.65; Parma 10.33,44.80; Piacenza 9.69,45.05; Trebbia 9.59,45.00
+R a | Suvorov across the Alps | Suworow über die Alpen | September–October 1799 | September–Oktober 1799 | Alessandria 8.61,44.91; Novara 8.62,45.45; Varese 8.83,45.82; Taverne 8.93,46.07; Bellinzona 9.02,46.19; Airolo 8.61,46.53; Gotthard 8.57,46.56; Andermatt 8.59,46.64; Altdorf 8.64,46.88; Muotathal 8.76,46.98; Glarus 9.07,47.04; Elm 9.18,46.92; Panix 9.09,46.85; Ilanz 9.20,46.77; Chur 9.53,46.85
+F a | Masséna at Zürich | Masséna bei Zürich | September 1799 | September 1799 | Bremgarten 8.34,47.35; Dietikon 8.40,47.40; Zürich 8.55,47.37

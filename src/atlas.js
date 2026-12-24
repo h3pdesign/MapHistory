@@ -524,7 +524,9 @@ export function createAtlas(){
   // Rivers appear by rank while zooming in.
   let rivers
   // Leave out the common rivers where a drawn map has its own.
-  function outside([west,south,east,north],projection,w,h){
+  // A fifth number is the size in pixels per degree from which that counts.
+  function outside([west,south,east,north,from=0],projection,w,h){
+    if(projection.scale()*Math.PI/180<from)return
     if(globe&&geoDistance([(west+east)/2,(south+north)/2],[lon,lat])>1.4)return
     const corners=[[west,south],[east,south],[east,north],[west,north]].map(p=>projection(p))
     ctx.beginPath()

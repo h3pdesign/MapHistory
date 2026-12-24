@@ -15,7 +15,7 @@ INDEX,NOTES = 2048,64
 # Napoleonic wars, American War of Independence, First and Second World War,
 # Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
 # Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
-# Seven Years' War, Denmark, Louis XIV. 9 is free. Small letters: r Russian Empire, g Britain and Scotland, p Prussia.
+# Seven Years' War, French Revolution (0), Denmark (6), Louis XIV (8). 9 is free. Small letters: r Russian Empire, g Britain and Scotland, p Prussia.
 AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgp'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
@@ -121,6 +121,10 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
 for i,r in enumerate(events):
     if 1792<=r[0]<=1815 and -25<=r[5]<=45 and 22<=r[6]<=72 and 'N' not in r[2]:
         events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'N'),*r[3:])
+# The French Revolution covers Europe and the campaign in Egypt, which the Napoleonic map shares.
+for i,r in enumerate(events):
+    if 1789<=r[0]<=1799 and '0' not in r[2] and ('U' in r[2] or 'N' in r[2]):
+        events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'0'),*r[3:])
 # The Renaissance covers Europe with its journeys overseas. Regional files can add events with 5.
 for i,r in enumerate(events):
     if 1350<=r[0]<=1600 and 'U' in r[2] and '5' not in r[2]:

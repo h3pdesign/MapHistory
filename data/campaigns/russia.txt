@@ -138,7 +138,7 @@ X s 1812 | Ivan Kuskov to Fort Ross | Iwan Kuskow nach Fort Ross | 1812 | 1812 |
 P a 1794 | Kościuszko | Kościuszko | March–October 1794 | März–Oktober 1794 | Kraków 19.94,50.06; Racławice 20.24,50.33; Szczekociny 19.82,50.63; Warsaw 21.01,52.25; Maciejowice 21.55,51.69
 R a 1794 | Suvorov | Suworow | August–November 1794 | August–November 1794 | Dubno 25.74,50.42; Kovel 24.71,51.21; Kobryn 24.36,52.21; Brest 23.7,52.09; Praga 21.05,52.25
 
-+ napoleon/alps1799 | F=F A=G R=R
++ france/alps1799 | F=F A=G R=R
 + napoleon/austerlitz1805 | F=F A=G R=R P=G
 + napoleon/poland1807 | F=F R=R P=G
 + napoleon/russia1812 | F=F R=R A=G P=G
