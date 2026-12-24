@@ -5,7 +5,7 @@ The folder holds <id>.f32: heights in metres as 32-bit numbers, one per arc seco
 from Copernicus GLO-30 (https://copernicus-dem-30m.s3.amazonaws.com) for the box `ground`. Needs numpy and Pillow.
 One unit of a chart is `metres`; x runs from `west`, y from `north`. Coast and hills are those of today, except where
 `sea` clears later harbours and `isles` (x, y, half width, half height, metres high) puts back what they swallowed. `shoals`
-are drawn on the chart and handed to the 3D view.
+are drawn on the chart and handed to the 3D view, `lines` (a boom) on the chart only.
 """
 import json
 import sys
@@ -43,6 +43,21 @@ CHARTS = {
                        at=(150, 640), rose=(1090, 610), wind=56, names=[(300, 300, 'Punta Catalina'), (690, 215, 'Nizao'), (955, 215, 'Punta Palenque')]),
     'lissa': dict(metres=10, height=720, west=16.10, north=43.125, ground=(16.02, 42.98, 16.32, 43.14), title=['LISSA', '13 March 1811'],
                   at=(150, 70), wind=337, names=[(420, 610, 'Island of Lissa (Vis)'), (862, 655, 'Port St George')]),
+    'groix': dict(metres=10, height=860, west=-3.6345, north=47.6913, ground=(-3.70, 47.57, -3.40, 47.74), title=['GROIX', '23 June 1795'], at=(150, 90), rose=(760, 110), wind=214,
+                  names=[(1080, 600, 'Île de Groix')]),
+    'audierne': dict(metres=10, height=760, west=-4.5582, north=48.01, ground=(-4.64, 47.90, -4.33, 48.07), title=['BAY OF AUDIERNE', '13 and 14 January 1797'], at=(170, 640), rose=(400, 660), wind=250,
+                     names=[(1000, 380, 'Plozévet'), (470, 40, 'Audierne')]),
+    'toryisland': dict(metres=10, height=860, title=['TORY ISLAND', '12 October 1798'], at=(160, 80), rose=(1090, 740), wind=338,
+                       note='Atlantic, off the coast of Donegal'),
+    'athos': dict(metres=10, height=860, title=['ATHOS', '1 July 1807'], at=(1040, 80), rose=(1090, 740), wind=90,
+                  note='Aegean Sea, between Lemnos and Mount Athos'),
+    'basqueroads': dict(metres=10, height=1000, west=-1.235, north=46.04, ground=(-1.29, 45.92, -1.02, 46.08), title=['BASQUE ROADS', '11 to 13 April 1809'], at=(840, 60), rose=(620, 90), wind=315,
+                        sea=[[(120, 420), (200, 420), (200, 480), (120, 480)]], shoals=[
+                            [(-40, 250), (30, 250), (110, 330), (200, 420), (290, 520), (315, 580), (270, 580), (170, 500), (70, 420), (-40, 350)],
+                            [(470, 555), (520, 520), (600, 600), (700, 690), (800, 750), (900, 800), (960, 850), (900, 900), (800, 960), (640, 860), (530, 700)],
+                            [(640, 440), (720, 430), (860, 440), (960, 520), (1060, 620), (1130, 760), (1040, 700), (930, 600), (800, 520), (680, 490)]],
+                        lines=[[(322, 398), (330, 430), (334, 470), (326, 510)]],
+                        names=[(500, 262, 'Île d’Aix'), (1100, 480, 'Fouras'), (950, 925, 'Île Madame'), (150, 395, 'Boyart'), (690, 800, 'Palles'), (296, 385, 'Boom')]),
 }
 K, SEA, INK = 3, (226, 226, 211), (62, 56, 46)
 FONT = '/usr/share/fonts/truetype/liberation/LiberationSerif-%s.ttf'
@@ -137,6 +152,8 @@ def draw(name, c, folder):
         d.polygon([(x * K, y * K) for x, y in points], fill=(246, 240, 214, 150))
         for x, y in points[::3]:
             d.ellipse([(x - .7) * K, (y - .7) * K, (x + .7) * K, (y + .7) * K], fill=(*INK, 170))
+    for path in c.get('lines', []):
+        d.line([(x * K, y * K) for x, y in path], fill=(*INK, 230), width=2 * K)
     # A net of lines at the eight winds from the compass rose
     rose = c.get('rose', (1090, 110))
     for k in range(16):
