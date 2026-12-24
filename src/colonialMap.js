@@ -1,7 +1,7 @@
-import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vectors,write} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {SEA,rounded} from './curve.js'
-import {expeditions,loadExpedition} from './catalogue.js'
+import {expeditions,journey,loadExpedition} from './catalogue.js'
 import {pieces,yearsOf} from './periodMap.js'
 import {language} from './i18n.js'
 
@@ -44,12 +44,15 @@ export function colonialMap(draw,folder){
         shapes:data.shapes.map(([power,first,last,rings])=>({power,years:[first,last],rings:rings.map(r=>shape(r,1000))})),
         names:data.names.map(([en,de,lon,lat,power,first,last,wide])=>({en,de,power,years:[first,last],wide,points:[lon,lat]})),
         posts:data.posts.map(([rank,lon,lat,en,de,kind,owners])=>({rank,en,de,kind,owners,points:[lon,lat]})),
-        lanes:data.lanes.map(([en,de,power,kind,first,last,line])=>Object.assign(rounded(shape(line,1000),SEA),{en,de,power,slaves:kind==='e',years:[first,last]}))
+        lanes:data.lanes.map(([en,de,power,kind,first,last,line])=>{
+          const lane=rounded(shape(line,1000),SEA),[colour,...side]=data.powers[power]
+          return Object.assign(lane,{en,de,power,slaves:kind==='e',years:[first,last],about:{names:[en,de],years:[first,last],kind,side,colour,points:lane.points}})
+        })
       }
       // Without the list of journeys the map still works.
       if(data.journeys)expeditions().then(found=>{
         const powers=new Map(data.journeys)
-        rows=found.filter(row=>powers.has(row.id)).map(row=>({...row,power:powers.get(row.id),years:yearsOf(row.years)}))
+        rows=found.filter(row=>powers.has(row.id)).map(row=>({...row,power:powers.get(row.id),years:yearsOf(row.years),about:journey(row,data.powers[powers.get(row.id)][0])}))
         draw()
       }).catch(()=>{})
     }).catch(error=>{loading=null;throw error})
@@ -95,6 +98,7 @@ export function colonialMap(draw,folder){
     const width=Math.max(1,Math.min(2.6,.8+Math.log2(size/3)*.4))
     for(const l of lanes(years,year)){
       if(!seen(l))continue
+      tappable(view,l.about,{lines:[l]})
       ctx.beginPath()
       line(l)
       ctx.setLineDash([])
@@ -105,6 +109,7 @@ export function colonialMap(draw,folder){
     for(const row of journeys(view)){
       const near=(row.path||[]).filter(seen)
       if(!near.length)continue
+      tappable(view,row.about,{lines:near})
       ctx.beginPath()
       for(const piece of near)line(piece)
       ctx.setLineDash([])
@@ -193,6 +198,7 @@ export function colonialMap(draw,folder){
         const x=at[0]+7,y=at[1]-9,area=[x-2,y-8,x+wide+2,y+8]
         if(at[2]<.05||area[0]<2||area[2]>w-2||area[1]<2||area[3]>h-2||!free(taken,area))continue
         taken.push(area)
+        tappable(view,row.about,{box:area})
         write(ctx,name,x,y,map.powers[row.power][0],ink.halo,3.2)
         break
       }
@@ -206,6 +212,7 @@ export function colonialMap(draw,folder){
           const x=at[0]+7,y=at[1]-9,area=[x-2,y-8,x+wide+2,y+8]
           if(at[2]<.05||area[0]<2||area[2]>w-2||area[1]<2||area[3]>h-2||!free(taken,area))continue
           taken.push(area)
+          tappable(view,l.about,{box:area})
           write(ctx,name,x,y,l.slaves?ink.slave:map.powers[l.power][0],ink.halo,3.2)
           break
         }

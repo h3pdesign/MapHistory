@@ -1,4 +1,4 @@
-import {begin,free,read,shape,strength,vector,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vector,vectors,write} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 import {SEA,rounded} from './curve.js'
@@ -18,6 +18,9 @@ export function stageOf(stages,years){
   return stages.findLast(s=>s[0]<=last)
 }
 // Land routes have the kinds 0 and 1, sea routes 2 and 3.
+const span=['Joins the routes of many centuries, not only of Mongol times','Fasst die Wege vieler Jahrhunderte zusammen, nicht nur der Mongolenzeit']
+const known=[['Silk Road, main route','Seidenstraße, Hauptweg',ink.road],['Silk Road, side route','Seidenstraße, Nebenweg',ink.minor],['Sea trade, main route','Seehandel, Hauptweg',ink.sea],['Sea trade, side route','Seehandel, Nebenweg',ink.sea]]
+  .map(([en,de,colour])=>({names:[en,de],kind:'t',text:span,colour}))
 const way=(line,unit)=>rounded(shape(line,unit,1),line[0]>1?SEA:undefined)
 
 export function mongolMap(draw){
@@ -64,6 +67,7 @@ export function mongolMap(draw){
     }
     const near=Math.max(0,Math.log2(size/6)),width=Math.min(3,1+near*.4),kinds=[[],[],[],[]]
     for(const r of from.routes)if((r.kind===0||r.kind===2||size>7)&&seen(r))kinds[r.kind].push(r)
+    kinds.forEach((lines,i)=>tappable(view,known[i],{lines,quiet:true}))
     function stroke(items,colour,width,opacity,dash=[]){
       if(!items.length)return
       ctx.beginPath()

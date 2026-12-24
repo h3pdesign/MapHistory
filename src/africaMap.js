@@ -1,4 +1,4 @@
-import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vectors,write} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
@@ -29,7 +29,7 @@ export function africaMap(draw){
         trade:data.trade.map(([en,de,first,last,line])=>{
           // The name of a road stands beside its middle stop.
           const road=shape(line,1000),p=road.points,i=Math.floor((p.length/2-1)/2)*2
-          return {en,de,years:[first,last],line:rounded(road),points:[(p[i]+p[i+2])/2,(p[i+1]+p[i+3])/2]}
+          return {en,de,years:[first,last],about:{names:[en,de],years:[first,last],kind:'t',colour:ink.road,points:road.points},line:rounded(road),points:[(p[i]+p[i+2])/2,(p[i+1]+p[i+3])/2]}
         }),
         places:data.places.map(([rank,lon,lat,en,de,kind,first,last])=>({rank,en,de,kind,years:[first,last],points:[lon,lat]})),
         regions:data.regions.map(([en,de,lon,lat,first,last])=>({en,de,years:[first,last],points:[lon,lat]}))
@@ -54,7 +54,8 @@ export function africaMap(draw){
       ctx.globalAlpha=solid*.16;ctx.strokeStyle=ink.border;ctx.lineWidth=5;ctx.stroke()
       ctx.globalAlpha=solid*.6;ctx.lineWidth=.9;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([])
     }
-    const roads=size>7?shown(map.trade,years).map(r=>r.line).filter(seen):[]
+    const ways=size>7?shown(map.trade,years).filter(r=>seen(r.line)):[],roads=ways.map(r=>r.line)
+    for(const r of ways)tappable(view,r.about,{lines:[r.line]})
     if(roads.length){
       ctx.beginPath()
       roads.forEach(line)

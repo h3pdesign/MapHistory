@@ -1,4 +1,4 @@
-import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vectors,write} from './vectorMap.js'
 
 // Ancient regions as shapes and labels: the flood plain, rivers, sites and the ground plans of
 // monuments. Each region has a folder in public with map.json for the overview and detail.json for
@@ -12,6 +12,16 @@ const fills={p:'#e0b04c',t:'#b9543a',n:'#8a6b4a',x:'#ad9268',c:'#fbf5e4',f:'#5d4
 // Kinds: c city, t temple, n cemetery, p pyramid, z ziggurat, b palace, f fortress, q quarry,
 // h harbour, o oasis, x other ruins. Screen pixels per degree from which sites, areas and monuments get their name.
 const steps=[6,26,60,120,230],regions=[[9,260],[40,900],[90,1500],[1500,1e9],[4500,1e9],[9000,1e9]],monuments=[3000,7000,14000,26000]
+
+// What a tap on a road says, for each folder.
+const model=['Calculated over the terrain between known places, not surveyed','Über das Gelände zwischen bekannten Orten berechnet, nicht vermessen']
+const known=Object.fromEntries(Object.entries({
+  mesopotamia:{roads:[['Main road of Mesopotamia','Hauptstraße Mesopotamiens'],model]},
+  china:{roads:[['Main road of the Qin and Han empires','Hauptstraße der Qin- und Han-Zeit'],model]},
+  inca:{roads:[['Inca road, modelled course','Inkastraße, berechneter Verlauf'],model],trails:[['Qhapaq Ñan, the Inca road','Qhapaq Ñan, die Inkastraße'],['Surviving section','Erhaltener Abschnitt']]},
+  maya:{causeways:[['Maya causeway (sacbe)','Dammstraße der Maya (Sacbé)']]},
+  aztec:{causeways:[['Aztec causeway','Dammweg der Azteken']]}
+}).map(([folder,layers])=>[folder,Object.entries(layers).map(([layer,[names,text]])=>[layer,{names,text,colour:ink.road}])]))
 
 export function siteMap(draw,folder){
   const at=[0,0,0]
@@ -76,6 +86,7 @@ export function siteMap(draw,folder){
     if(size>25)lines(from.canals,ink.canal,Math.min(2.2,.5+size/300))
     if(size>25)lines(from.channels,ink.canal,Math.min(3,1+size/250),[8,4])
     area(from.river,ink.water,size>300?ink.shore:ink.water,size>300?1:1.5,solid)
+    for(const [layer,about] of known[folder]||[])if(size>(layer==='causeways'?25:10))tappable(view,about,{lines:from[layer],quiet:true})
     if(size>10)lines(from.roads,ink.road,Math.min(2,.7+size/200),[6,4])
     if(size>10){lines(from.trails,ink.halo,Math.min(4.5,1.8+size/150));lines(from.trails,ink.edgeOfRealm,Math.min(2.6,.9+size/150))}
     if(size>25){lines(from.causeways,ink.wall,Math.min(4.5,1.6+size/400));lines(from.causeways,ink.halo,Math.min(3,.8+size/500))}

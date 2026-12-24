@@ -35,8 +35,8 @@ t 1 777 | 8.7550,51.7180 | Paderborn
 t 1 780 | 8.0470,52.2780 | Osnabrück
 t 1 815 | 9.9464,52.1489 | Hildesheim
 t 1 804 | 11.0560,51.8960 | Halberstadt
-t 1 804 | 8.9170,52.2890 | Minden
-t 1 822 | 12.0000,51.3570 | Merseburg
+t 1 798 | 8.9170,52.2890 | Minden
+t 1 881 | 12.0000,51.3570 | Merseburg
 t 1 929 | 13.4710,51.1660 | Meissen | Meißen
 t 1 80 | 13.4640,48.5740 | Passau
 t 1 716 | 11.7460,48.4020 | Freising
@@ -56,7 +56,7 @@ t 1 1128 | 10.1810,47.9850 | Memmingen
 t 1 741 | 9.2180,49.1420 | Heilbronn
 t 1 777 | 9.3060,48.7420 | Esslingen
 t 1 1090 | 9.2110,48.4920 | Reutlingen
-t 1 1178 | 9.6120,47.7820 | Ravensburg
+t 1 1080 | 9.6120,47.7820 | Ravensburg
 t 1 -15 | 10.3160,47.7260 | Kempten
 t 1 806 | 11.4240,48.7650 | Ingolstadt
 t 1 1204 | 12.1520,48.5370 | Landshut
@@ -74,7 +74,7 @@ t 1 999 | 6.9960,49.2340 | Saarbrücken
 t 1 1607 | 8.4660,49.4870 | Mannheim
 t 1 1715 | 8.4040,49.0090 | Karlsruhe
 t 1 882 | 7.7690,49.4440 | Kaiserslautern
-t 1 1165 | 12.9210,50.8330 | Chemnitz
+t 1 1143 | 12.9210,50.8330 | Chemnitz
 t 1 1162 | 13.3430,50.9180 | Freiberg
 t 1 1118 | 12.4960,50.7190 | Zwickau
 t 1 1002 | 14.4240,51.1810 | Bautzen
@@ -83,9 +83,9 @@ t 1 1180 | 12.6420,51.8660 | Wittenberg
 t 1 806 | 11.9700,51.4830 | Halle (Saale)
 t 1 899 | 11.3290,50.9800 | Weimar
 t 1 1230 | 11.5870,50.9280 | Jena
-t 1 1080 | 10.3200,50.9760 | Eisenach
+t 1 1150 | 10.3200,50.9760 | Eisenach
 t 1 775 | 10.7010,50.9480 | Gotha
-t 1 861 | 10.5210,52.2640 | Brunswick | Braunschweig
+t 1 1031 | 10.5210,52.2640 | Brunswick | Braunschweig
 t 1 953 | 9.9350,51.5340 | Göttingen
 t 1 956 | 10.4080,53.2490 | Lüneburg
 t 1 1218 | 12.1000,54.0920 | Rostock
@@ -99,7 +99,7 @@ t 1 928 | 12.5550,52.4120 | Brandenburg
 t 1 1108 | 8.2140,53.1430 | Oldenburg
 t 1 1938 | 10.7870,52.4230 | Wolfsburg
 # Sites of early times
-f 0 -3600--500 | 11.5200,51.2836 | Nebra Sky Disc | Himmelsscheibe von Nebra
+f 0 -1800--1600 | 11.5200,51.2836 | Nebra Sky Disc | Himmelsscheibe von Nebra
 g 0 -600--400 | 9.4110,48.0960 | Heuneburg | Heuneburg
 f 0 -540--500 | 8.9740,48.8880 | Celtic prince of Hochdorf | Keltenfürst von Hochdorf
 g 1 -200--50 | 11.5200,48.7120 | Oppidum of Manching | Oppidum Manching
@@ -111,7 +111,7 @@ g 1 150-260 | 10.0850,48.8370 | Aalen, Roman cavalry fort | Aalen, römisches Re
 c 0 787-1400 | 8.0710,49.9760 | Palace of Ingelheim | Kaiserpfalz Ingelheim
 c 0 1005 | 10.4260,51.9030 | Palace of Goslar | Kaiserpfalz Goslar
 c 1 1170 | 9.1950,50.2010 | Palace of Gelnhausen | Kaiserpfalz Gelnhausen
-c 1 744-1100 | 11.4870,51.2730 | Palace of Memleben | Kaiserpfalz Memleben
+c 1 936-1100 | 11.4870,51.2730 | Palace of Memleben | Kaiserpfalz Memleben
 c 1 900-1200 | 11.3920,51.4070 | Palace of Allstedt | Pfalz Allstedt
 c 0 1067 | 10.3064,50.9661 | Wartburg | Wartburg
 c 0 1081 | 7.9780,49.1960 | Trifels | Trifels
@@ -141,7 +141,7 @@ b 0 1248 | 6.9583,50.9413 | Cologne Cathedral | Kölner Dom
 b 0 1030 | 8.4425,49.3172 | Speyer Cathedral | Dom zu Speyer
 b 1 1210 | 11.8040,51.1550 | Naumburg Cathedral | Naumburger Dom
 b 1 1209 | 11.6346,52.1249 | Magdeburg Cathedral | Magdeburger Dom
-b 1 1392 | 9.9920,48.3985 | Ulm Minster | Ulmer Münster
+b 1 1377 | 9.9920,48.3985 | Ulm Minster | Ulmer Münster
 # Dictatorship, war and division
 c 0 1933 | 11.4680,48.2680 | Dachau concentration camp | KZ Dachau
 c 0 1937 | 11.2490,51.0220 | Buchenwald concentration camp | KZ Buchenwald
@@ -154,4 +154,4 @@ c 0 1943 | 10.7510,51.5340 | Mittelbau-Dora concentration camp | KZ Mittelbau-Do
 c 1 1945-1990 | 11.0400,52.2130 | Helmstedt–Marienborn crossing | Grenzübergang Helmstedt–Marienborn
 c 1 1962-1990 | 9.9330,50.7270 | Point Alpha | Point Alpha
 c 1 1945-1990 | 13.0903,52.4135 | Glienicke Bridge | Glienicker Brücke
-c 1 1950-1990 | 13.5010,52.5390 | Stasi prison Hohenschönhausen | Stasi-Gefängnis Hohenschönhausen
+c 1 1951-1990 | 13.5010,52.5390 | Stasi prison Hohenschönhausen | Stasi-Gefängnis Hohenschönhausen
