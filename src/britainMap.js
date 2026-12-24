@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vector,vectors,town,write} from './vectorMap.js'
+import {begin,free,read,shape,spots,strength,tappable,town,vector,vectors,write} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 
@@ -58,7 +58,7 @@ export function britainMap(draw){
     read('britain/detail').then(data=>{
       detail={
         land:data.land.map(r=>shape(r,10000)),roads:network(data.roads,10000),
-        forts:data.forts.map(([lon,lat,name])=>({name,points:[lon,lat]})),
+        forts:data.forts.map(([lon,lat,name])=>({names:name?[name,name]:['Hillfort','Wallburg'],name,points:[lon,lat],record:[lon,lat,name,[['u',-800,43,0,'a']],['',0,0,''],'H']})),
         battles:data.battles.map(([year,name,lon,lat,rings])=>({year,name,points:[lon,lat],rings:rings.map(r=>shape(r,10000))}))
       }
       draw()
@@ -211,16 +211,17 @@ export function britainMap(draw){
     if(size>90&&detail&&within([-800,43])){
       const r=Math.min(4,1.2+Math.log2(size/90)*.6)
       ctx.beginPath()
-      const visible=[]
-      for(const f of detail.forts)if(shown(f)){
+      const visible=[],list=spots(view,r,i=>detail.forts[i])
+      for(const [i,f] of detail.forts.entries())if(shown(f)){
         const [x,y]=at
         ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,7)
-        if(f.name)visible.push([f.name,x,y])
+        list.push(x,y,i,0)
+        if(f.name)visible.push([f,x,y])
       }
       ctx.globalAlpha=solid*.7;ctx.fillStyle=ink.fort;ctx.fill();ctx.globalAlpha=solid
       if(size>220){
         ctx.font=`italic 500 11px ${serif}`
-        for(const [name,x,y] of visible){if(count>=140)break;label(name,x,y,r,11,ink.fort)}
+        for(const [f,x,y] of visible){if(count>=140)break;label(f.name,x,y,r,11,ink.fort,town(view,f,x,y,r))}
       }
     }
     ctx.restore()

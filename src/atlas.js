@@ -1,6 +1,6 @@
 import {placeCard} from './placeCard.js'
 import {highlight,nearby,routeCard} from './routeCard.js'
-import {townAt,townCard} from './townCard.js'
+import {spotAt,townAt,townCard} from './townCard.js'
 import {catalogue,dates,findExpedition,journey,loadExpedition,localRoute} from './catalogue.js'
 import {language,onLanguage,translateTemplate,languageButton} from './i18n.js'
 import english from './atlas.en.json'
@@ -320,7 +320,7 @@ export function createAtlas(){
   const sphere={type:'Sphere'},grid=graticule()
   const enabled=new Set(Object.keys(journeys))
   // The view of the last frame. Its marks tell which routes are where on the screen.
-  let scene={marks:[],towns:[]}
+  let scene={marks:[],towns:[],spots:[]}
   let earth,data,original,stops=[],lines=[],hits=[],active,globe=false,lon,lat,zoom,scale,frame,middle,turned=0
   let comparison,chronicle,historical=false,chartBefore
   const expand=get('expandAtlas')
@@ -488,7 +488,7 @@ export function createAtlas(){
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
     if(turned)projection.angle(-turned)
-    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,theme:layer?charts[selectedChart]:null,marks:[],towns:[]}
+    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
     scene=view
     paint?.({w,h,dpr,globe,lon,lat,turned,projection,blend:layer?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1})
     const path=geoPath(projection,ctx)
@@ -1334,7 +1334,7 @@ export function createAtlas(){
     }
   })
   canvas.onpointerleave=()=>{chronicle?.peek();if(!pinned)hideEntry()}
-  const townOf=({offsetX:x,offsetY:y},reach)=>townAt(scene.towns,x,y,reach)||(historical?chronicle.townAt(x,y):null)
+  const townOf=({offsetX:x,offsetY:y},reach)=>townAt(scene.towns,x,y,reach)||spotAt(scene.spots,x,y,reach)||(historical?chronicle.townAt(x,y):null)
   function lift(e){
     const pinched=pinch&&fingers.has(e.pointerId)
     fingers.delete(e.pointerId)

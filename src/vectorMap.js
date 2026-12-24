@@ -202,6 +202,13 @@ export function town(view,place,x,y,r){
   view.towns?.push(mark)
   return mark
 }
+// Marks without a name of their own, such as thousands of barrows: the caller adds x, y and two numbers for each to
+// the list, and pick turns these numbers into a place once the mouse or a finger is on one.
+export function spots(view,r,pick){
+  const list=[]
+  view.spots?.push({list,r,pick,theme:view.theme})
+  return list
+}
 // True where a box overlaps none of the boxes in use.
 export function free(taken,[a,b,c,d]){
   for(let i=0;i<taken.length;i++){
