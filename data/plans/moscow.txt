@@ -1,0 +1,218 @@
+# Moscow from Yuri Dolgoruky's fort to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|1147|1339|~|-||poly:37.6126,55.7489 37.6140,55.7512 37.6170,55.7510 37.6175,55.7494
+g|9|1339|1500|~|-||poly:37.6126,55.7489 37.6128,55.7505 37.6145,55.7522 37.6167,55.7552 37.6216,55.7526 37.6230,55.7499 37.6179,55.7494
+g|9|1340|1538|~|-||poly:37.6167,55.7552 37.6190,55.7570 37.6250,55.7570 37.6290,55.7545 37.6300,55.7510 37.6290,55.7498 37.6230,55.7499 37.6216,55.7526
+g|9|1500|1592|~|-||poly:37.6015,55.7440 37.5995,55.7480 37.6005,55.7520 37.6000,55.7570 37.6045,55.7655 37.6130,55.7690 37.6215,55.7678 37.6290,55.7678 37.6330,55.7665 37.6390,55.7640 37.6440,55.7595 37.6465,55.7570 37.6440,55.7520 37.6410,55.7480 37.6330,55.7490 37.6179,55.7488 37.6090,55.7470
+g|9|1500|1592|~|-||poly:37.6070,55.7425 37.6180,55.7470 37.6300,55.7460 37.6360,55.7440 37.6330,55.7380 37.6200,55.7370
+g|9|1592|1742||-||poly:37.5940,55.7340 37.5880,55.7365 37.5830,55.7470 37.5850,55.7590 37.5960,55.7700 37.6110,55.7735 37.6210,55.7735 37.6320,55.7725 37.6480,55.7690 37.6560,55.7600 37.6540,55.7420 37.6500,55.7350 37.6370,55.7305 37.6250,55.7290 37.6120,55.7290
+g|9|1742|1900|~|-||poly:37.5600,55.7650 37.5750,55.7850 37.6100,55.7980 37.6400,55.7950 37.6750,55.7900 37.6950,55.7700 37.6900,55.7450 37.6600,55.7250 37.6400,55.7080 37.6050,55.7080 37.5700,55.7150 37.5550,55.7350
+g|9|1900|1950|~|-||poly:37.5350,55.7450 37.5400,55.7750 37.5650,55.7950 37.6000,55.8040 37.6500,55.8040 37.7000,55.8020 37.7250,55.7800 37.7200,55.7400 37.6900,55.7100 37.6500,55.6990 37.5900,55.6990 37.5500,55.7050 37.5250,55.7250
+g|9|1950|||-||built:moscow_today,30
+h|0|||~|-||waters:45000
+r|3|1400||~|-||net:37.6167,55.7552 37.6190,55.7570 37.6250,55.7570 37.6290,55.7545 37.6300,55.7510 37.6290,55.7498 37.6230,55.7499 37.6216,55.7526
+r|3|1550||~|-||net:37.6015,55.7440 37.5995,55.7480 37.6005,55.7520 37.6000,55.7570 37.6045,55.7655 37.6130,55.7690 37.6215,55.7678 37.6290,55.7678 37.6330,55.7665 37.6390,55.7640 37.6440,55.7595 37.6465,55.7570 37.6440,55.7520 37.6410,55.7480 37.6330,55.7490 37.6179,55.7488 37.6090,55.7470 - poly:37.6167,55.7552 37.6190,55.7570 37.6250,55.7570 37.6290,55.7545 37.6300,55.7510 37.6290,55.7498 37.6230,55.7499 37.6216,55.7526
+r|3|1650||~|-||net:37.5940,55.7340 37.5880,55.7365 37.5830,55.7470 37.5850,55.7590 37.5960,55.7700 37.6110,55.7735 37.6210,55.7735 37.6320,55.7725 37.6480,55.7690 37.6560,55.7600 37.6540,55.7420 37.6500,55.7350 37.6370,55.7305 37.6250,55.7290 37.6120,55.7290 - poly:37.6167,55.7552 37.6190,55.7570 37.6250,55.7570 37.6290,55.7545 37.6300,55.7510 37.6290,55.7498 37.6230,55.7499 37.6216,55.7526 - poly:37.6015,55.7440 37.5995,55.7480 37.6005,55.7520 37.6000,55.7570 37.6045,55.7655 37.6130,55.7690 37.6215,55.7678 37.6290,55.7678 37.6330,55.7665 37.6390,55.7640 37.6440,55.7595 37.6465,55.7570 37.6440,55.7520 37.6410,55.7480 37.6330,55.7490 37.6179,55.7488 37.6090,55.7470
+r|3|1830||~|-||net:37.5600,55.7650 37.5750,55.7850 37.6100,55.7980 37.6400,55.7950 37.6750,55.7900 37.6950,55.7700 37.6900,55.7450 37.6600,55.7250 37.6400,55.7080 37.6050,55.7080 37.5700,55.7150 37.5550,55.7350 - poly:37.6167,55.7552 37.6190,55.7570 37.6250,55.7570 37.6290,55.7545 37.6300,55.7510 37.6290,55.7498 37.6230,55.7499 37.6216,55.7526 - poly:37.6015,55.7440 37.5995,55.7480 37.6005,55.7520 37.6000,55.7570 37.6045,55.7655 37.6130,55.7690 37.6215,55.7678 37.6290,55.7678 37.6330,55.7665 37.6390,55.7640 37.6440,55.7595 37.6465,55.7570 37.6440,55.7520 37.6410,55.7480 37.6330,55.7490 37.6179,55.7488 37.6090,55.7470 - poly:37.5940,55.7340 37.5880,55.7365 37.5830,55.7470 37.5850,55.7590 37.5960,55.7700 37.6110,55.7735 37.6210,55.7735 37.6320,55.7725 37.6480,55.7690 37.6560,55.7600 37.6540,55.7420 37.6500,55.7350 37.6370,55.7305 37.6250,55.7290 37.6120,55.7290
+r|2|1870|||-||net:main
+e|3|1851|||-||net:rail
+h|0||||Moskva|Moskwa|l:37.5960,55.7360
+h|1|1786|||Vodootvodny Canal|Wodootwodny-Kanal|l:37.6260,55.7458
+h|1||||Yauza|Jausa|l:37.6480,55.7497
+f|0|1156|1485|~|Wooden and white-stone Kremlin|Kreml aus Holz und weißem Stein|line:37.6126,55.7489 37.6128,55.7505 37.6145,55.7522 37.6167,55.7546 37.6212,55.7526 37.6226,55.7499 37.6179,55.7494 37.6126,55.7489
+w|0|1495|||Kremlin wall|Kremlmauer|line:37.6126,55.7489 37.6128,55.7497 37.6137,55.7506 37.6145,55.7522 37.6156,55.7537 37.6167,55.7552 37.6178,55.7546 37.6216,55.7526 37.6224,55.7512 37.6230,55.7499 37.6179,55.7494 37.6153,55.7488 37.6126,55.7489
+j|0|1156|||Kremlin|Kreml|l:37.6178,55.7515
+w|0|1538|1934|~|Wall of Kitay-gorod|Mauer von Kitai-Gorod|line:37.6167,55.7552 37.6190,55.7572 37.6224,55.7579 37.6238,55.7592 37.6265,55.7592 37.6310,55.7565 37.6333,55.7531 37.6325,55.7507 37.6320,55.7498 37.6230,55.7499
+w|0|1593|1775|~|White City wall|Mauer der Weißen Stadt|line:37.6015,55.7440 37.5995,55.7480 37.6005,55.7520 37.6000,55.7570 37.6045,55.7655 37.6130,55.7690 37.6215,55.7678 37.6290,55.7678 37.6330,55.7665 37.6390,55.7640 37.6440,55.7595 37.6465,55.7570 37.6440,55.7520 37.6410,55.7480
+w|0|1592|1816|~|Earthen City rampart|Erdwall (Semljanoi Gorod)|line:37.5940,55.7340 37.5880,55.7365 37.5830,55.7470 37.5850,55.7590 37.5960,55.7700 37.6110,55.7735 37.6210,55.7735 37.6320,55.7725 37.6480,55.7690 37.6560,55.7600 37.6540,55.7420 37.6500,55.7350 37.6370,55.7305 37.6250,55.7290 37.6120,55.7290 37.5940,55.7340
+w|0|1742|1852|~|Kamer-Kollezhsky customs rampart|Kamer-Kolleschski-Zollwall|line:37.5600,55.7650 37.5750,55.7850 37.6100,55.7980 37.6400,55.7950 37.6750,55.7900 37.6950,55.7700 37.6900,55.7450 37.6600,55.7250 37.6400,55.7080 37.6050,55.7080 37.5700,55.7150 37.5550,55.7350 37.5600,55.7650
+j|0|1538|||Kitay-gorod|Kitai-Gorod|l:37.6265,55.7550
+j|1|1500|||White City|Weiße Stadt (Bely Gorod)|l:37.6130,55.7620
+j|1|1500|||Zamoskvorechye|Samoskworetschje|l:37.6260,55.7400
+j|1|1592|||Earthen City|Erdstadt (Semljanoi Gorod)|l:37.5925,55.7560
+j|2|1652|||German Quarter|Deutsche Vorstadt|l:37.6780,55.7690
+j|2|1500|||Arbat||l:37.5930,55.7500
+j|2|1995|||Moscow City|Moskwa City|l:37.5370,55.7490
+v|0|1812|1817|~|Burnt in 1812|1812 abgebrannt|poly:37.5830,55.7470 37.5850,55.7590 37.5960,55.7700 37.6110,55.7735 37.6320,55.7725 37.6480,55.7690 37.6560,55.7600 37.6640,55.7480 37.6540,55.7380 37.6370,55.7305 37.6250,55.7290 37.6120,55.7290 37.5940,55.7340 37.5880,55.7365
+r|0|1400|||Tverskaya|Twerskaja|road:Тверская улица
+r|0|1500|||Arbat||road:улица Арбат
+r|1|1400|||Nikolskaya|Nikolskaja|road:Никольская улица
+r|1|1400|||Ilyinka|Iljinka|road:улица Ильинка
+r|1|1400|||Varvarka|Warwarka|road:улица Варварка
+r|1|1500|||Bolshaya Lubyanka|Bolschaja Lubjanka|road:улица Большая Лубянка
+r|1|1500|||Pokrovka|Pokrowka|road:улица Покровка
+r|1|1500|||Bolshaya Ordynka|Bolschaja Ordynka|road:улица Большая Ордынка
+r|1|1500|||Bolshaya Nikitskaya|Bolschaja Nikitskaja|road:Большая Никитская улица
+r|1|1796|||Boulevard Ring (Tverskoy Boulevard)|Boulevardring (Twerskoi-Boulevard)|road:Тверской бульвар+road:Страстной бульвар+road:Петровский бульвар+road:Рождественский бульвар+road:Гоголевский бульвар+road:Чистопрудный бульвар+road:Покровский бульвар
+r|0|1963|||New Arbat|Neuer Arbat|road:улица Новый Арбат
+t|0|1883|1931|~|Cathedral of Christ the Saviour (first building)|Christ-Erlöser-Kathedrale (erster Bau)|circle:37.6055,55.7446,75
+t|0|2000|||Cathedral of Christ the Saviour (rebuilt)|Christ-Erlöser-Kathedrale (Neubau)|circle:37.6055,55.7446,75
+a|0|1493|||Red Square|Roter Platz|at:37.6205,55.7538
+w|1|1495|||Spasskaya Tower|Erlöserturm|l:37.6215,55.7525
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+x|0|1793|||Old university|Alte Universität|at:37.530981,55.703152,13308
+t|0|1561|||St. Basil's Cathedral|Basilius-Kathedrale|at:37.623162,55.752474,1466
+s|0|1825|||Bolshoi Theatre|Bolschoi-Theater|at:37.618583,55.760181,7894
+s|0|1956|||Luzhniki Stadium|Olympiastadion Luschniki|at:37.555376,55.715734,50879
+n|0|1930|||Lenin's Mausoleum|Lenin-Mausoleum|at:37.619783,55.753526,5402
+x|0|1945|||State Library|Staatsbibliothek|at:37.608741,55.751525,13157
+x|0|1902|||Tretyakov Gallery|Tretjakow-Galerie|l:37.62086,55.74139
+x|0|1901|||Moscow Conservatory|Moskauer Konservatorium|at:37.603605,55.756298,4345
+x|0|1983|||Federation Council|Föderationsrat|at:37.604631,55.770909,496
+x|0|1912|||Pushkin Museum of Fine Arts|Puschkin-Museum|at:37.605423,55.747285,5597
+n|0|1898|||Novodevichy Cemetery|Nowodewitschi-Friedhof|at:37.554616,55.724567,55627
+t|0|1524|||Novodevichy Convent|Nowodewitschi-Kloster|at:37.556542,55.725976,1378
+x|1|1735|||Tsar Bell|Zarenglocke|l:37.61833,55.75083
+x|1|2017|||Federation Tower|Föderationsturm|at:37.537528,55.749683,8578
+t|1|1479|||Dormition Cathedral|Mariä-Entschlafens-Kathedrale|at:37.617067,55.750925,1034
+x|1|2013|||Mercury City Tower||at:37.539382,55.750502,3283
+x|1|1881|||State Historical Museum|Staatliches Historisches Museum|at:37.617882,55.755323,4965
+x|1|1898|||Lubyanka Building|Lubjanka|at:37.628651,55.760438,4667
+x|0|1893|||GUM|Warenhaus GUM|at:37.621438,55.754703,23447
+o|1|1864|||Moscow Zoo|Moskauer Zoo|at:37.576322,55.763374,200902
+x|1|1981|||White House|Weißes Haus|l:37.57297,55.75467
+n|1|1917|||Kremlin Wall Necropolis|Nekropole an der Kremlmauer|at:37.619783,55.753526,5402
+t|1|2015|||Moscow Cathedral Mosque|Moskauer Dschuma-Moschee|at:37.626976,55.779198,488
+t|1|1508|||Cathedral of the Archangel|Erzengel-Michael-Kathedrale|at:37.617805,55.750173,844
+x|1|1937|1941||Palace of the Soviets (never finished)|Palast der Sowjets (nie vollendet)|l:37.60583,55.74472
+o|1|1928|||Gorky Park|Gorki-Park|at:37.600241,55.727094,679866
+b|1|1849|||Grand Kremlin Palace|Großer Kremlpalast|at:37.616213,55.750204,13551
+x|1|1851|||Kremlin Armoury|Rüstkammer des Moskauer Kremls|at:37.613424,55.749564,1936
+x|1|1851|||Leningradsky railway station|Leningrader Bahnhof|at:37.655108,55.776479,7828
+x|1|2006|||Triumph Palace|Triumph-Palace|at:37.520382,55.798182,20243
+t|1|1489|||Cathedral of the Annunciation|Mariä-Verkündigungs-Kathedrale|at:37.616872,55.750003,503
+x|1|1922|||Shukhov Tower|Schuchow-Radioturm|l:37.61139,55.71722
+t|1|1636|||Kazan Cathedral|Kasaner Kathedrale|at:37.619209,55.755469,508
+s|1|1980|||Olympiysky Sports Complex|Olimpijski|at:37.626414,55.781015,31076
+x|1|2015|||OKO||l:37.53436,55.74958
+x|1|1918|||Moscow Kiyevsky railway station|Kiewer Bahnhof|at:37.565416,55.743119,13839
+x|1|1967|||Tomb of the Unknown Soldier|Grabmal des unbekannten Soldaten|l:37.61611,55.75472
+x|1|1771|||Butyrka prison|Butyrka|at:37.59462,55.784504,11375
+x|1|1870|||Moscow Belorussky railway station|Belarussischer Bahnhof|at:37.581701,55.776371,10402
+s|1|2016|||VEB Arena|WEB Arena|at:37.515135,55.791408,23850
+t|1|1508|||Ivan the Great Bell Tower|Glockenturm Iwan der Große|at:37.618059,55.750889,772
+x|1|1957|||Hotel Ukraina||at:37.563731,55.751486,1918
+t|2|1911|||Cathedral of the Immaculate Conception|Kathedrale der Unbefleckten Empfängnis|at:37.571315,55.767179,1577
+x|2|1862|||Moscow Yaroslavsky railway station|Moskau Jaroslawler Bahnhof|l:37.65407,55.78379
+x|2|2015|||Eurasia||at:37.53503,55.748968,5691
+t|2|1282|||Danilov Monastery|Danilow-Kloster|at:37.630207,55.711108,840
+b|2|1787|||Kremlin Senate|Senatspalast|at:37.619326,55.753232,7975
+s|2|2006|||Megasport Arena|Megasport-Arena|at:37.539894,55.786572,26079
+o|2|1812|||Alexander Garden|Alexandergarten|at:37.613507,55.752146,89791
+x|2|1912|||Kazansky railway station|Moskau Kasaner Bahnhof|at:37.656435,55.77353,44517
+s|2|1928|2011||Central Dynamo Stadium|Dynamo-Stadion|l:37.55993,55.79055
+x|2|2007|||Naberezhnaya Tower|Nabereschnaja-Turm|at:37.536763,55.746754,9197
+x|2|2014|||Evolution Tower||at:37.541975,55.748486,12284
+x|2|1635|||Terem Palace||at:37.616213,55.750204,13551
+x|2|1818|||Monument to Minin and Pozharsky|Minin-und-Poscharski-Denkmal|l:37.62250,55.75278
+x|2|1900|||Paveletsky railway station|Pawelezer Bahnhof|at:37.639359,55.729754,11722
+x|2|2011|||Imperia Tower||l:37.54083,55.74750
+s|2|2018|||VTB Arena|VTB-Arena|at:37.558638,55.791293,36341
+x|2|2009|||City of Capitals|Gorod Stoliz|at:37.539035,55.747328,8864
+s|2|2015|||CSKA Arena|ZSKA-Arena|at:37.644836,55.701579,22490
+t|2|1591|||Donskoy Monastery|Donskoi-Kloster|at:37.602096,55.714541,1829
+n|2|1771|||Vagankovo Cemetery|Wagankowoer Friedhof|at:37.548364,55.768215,466293
+x|2|1938|||Krymsky Bridge|Krim-Brücke|l:37.59889,55.73389
+x|2|1967|2006||Rossiya Hotel|Hotel Rossija|l:37.62889,55.75139
+x|2|1901|||Moscow Rizhsky railway station|Rigaer Bahnhof|at:37.632597,55.792836,4479
+b|2|1487||~|Palace of Facets|Facettenpalast|at:37.616213,55.750204,13551
+b|2|1959|||State Kremlin Palace|Staatlicher Kremlpalast|at:37.615507,55.751413,8760
+x|2|1896|||Kursky railway station|Kursker Bahnhof|at:37.660903,55.757443,12810
+x|2|1736|||Kremlin Arsenal|Arsenal des Moskauer Kremls|at:37.615916,55.753728,15118
+t|2|1656|||Church of the Twelve Apostles|Patriarchenpalast und Zwölf-Apostel-Kirche|at:37.617441,55.751376,356
+x|2|1902|||Savyolovsky railway station|Sawjolowoer Bahnhof|at:37.58812,55.794412,1354
+t|2|1450|||Church of the Deposition of the Robe|Mariä-Gewandniederlegungs-Kirche|at:37.616213,55.750204,13551
+x|2|1790|||Yushkov House|Juschkow-Haus|at:37.63518,55.76415,706
+o|2|2017|||Zaryadye Park|Sarjadje-Park|at:37.628935,55.751217,106408
+x|2|2019|||Neva Towers||l:37.53444,55.75139
+x|2|1903|||Hotel National||at:37.613795,55.756787,4151
+x|2|1954|||Hilton Moscow Leningradskaya||at:37.651736,55.773983,3530
+s|2|1960|||Eduard Streltsov Stadium|Eduard-Strelzow-Stadion|at:37.655127,55.716404,21717
+x|2|1997|||Bagration Bridge|Bagrationbrücke|l:37.54507,55.74723
+x|2|1960|1994||Moskva Pool|Schwimmbad Moskwa|l:37.60556,55.74444
+x|2|1952|||Kotelnicheskaya Embankment Building||at:37.642808,55.74712,2205
+t|2|1379|1930||Simonov Monastery|Simonowkloster|l:37.65717,55.71389
+t|2|1845|||Yelokhovo Cathedral|Epiphanien-Kathedrale zu Jelochowo|at:37.674703,55.772589,1822
+w|2|1495|||Troitskaya Tower||at:37.61452,55.752275,523
+x|2|1954|||Kudrinskaya Square Building||at:37.580877,55.759155,5842
+w|2|1535|||Iberian Gate and Chapel|Auferstehungstor|l:37.61797,55.75564
+a|2|1401|||Cathedral Square|Kathedralenplatz|at:37.61756,55.750646,8323
+b|2|1651|||Amusement Palace|Lustpalast|at:37.6144,55.751227,658
+x|2|1935|||Hotel Moskva|Hotel Moskwa|l:37.61655,55.75659
+t|2|1906|||Moscow Choral Synagogue|Choral-Synagoge|at:37.635111,55.755449,1277
+x|2|1938|||Bolshoy Moskvoretsky Bridge|Große Moskwa-Brücke|l:37.62444,55.74917
+x|2|1877|||Polytechnical Museum|Polytechnisches Museum|at:37.629485,55.757777,10447
+x|2|1786|||Pashkov House|Paschkow-Haus|at:37.607631,55.749639,1086
+s|2|1905|||Hotel Metropol||at:37.621488,55.758426,7582
+s|2|1784|||House of the Unions|Haus der Gewerkschaften|at:37.616332,55.758861,5365
+t|2|1490|||Novospassky Monastery|Nowospasski Kloster|at:37.656304,55.73193,1161
+t|2|1762|||St Clement's Church||at:37.62711,55.740729,1207
+t|2|1823|||Old Mosque|Alte Moschee|at:37.632259,55.738925,711
+t|2|1365|1930||Chudov Monastery|Tschudow-Kloster|l:37.61889,55.75222
+s|2|1880|||Moscow Nikulin Circus on Tsvetnoy Boulevard|Nikulin-Zirkus|at:37.620174,55.770419,5701
+x|3|1931|||House on the Embankment|Haus an der Uferstraße|at:37.612039,55.744353,7345
+x|3|1862|||Rumyantsev Museum|Rumjanzew-Museum|l:37.60833,55.74972
+x|3|1701|1934||Sukharev Tower|Sucharew-Turm|l:37.63222,55.77278
+t|3|1357|||Andronikov Monastery|Andronikow|at:37.671106,55.7488,243
+s|3|1956|2023||Luzhniki Palace of Sports|Sportpalast Luschniki|l:37.54750,55.72222
+t|3|1693|||Church of the Intercession at Fili|Mariä-Schutz-und-Fürbitte-Kirche zu Fili|at:37.510219,55.750715,903
+t|3|1704|||Menshikov Tower|Menschikow-Turm|at:37.638954,55.763196,278
+n|3|1771|||Vvedenskoye Cemetery|Wwedenskoje-Friedhof|at:37.708089,55.768474,164509
+x|3|1834|1936||Triumphal Arch of Moscow|Triumphbogen|l:37.51992,55.73675
+x|3|1938|||Bolshoy Kamenny Bridge|Große Steinerne Brücke|l:37.61222,55.74667
+x|3|1956|||Pekin (hotel)|Hotel Peking|at:37.593828,55.768676,3025
+s|3|1964|||CSKA Ice Palace|ZSKA-Eissportpalast|at:37.539095,55.794628,21320
+s|3|1927|||Lenkom Theatre|Lenkom-Theater|at:37.607025,55.767806,3977
+o|3|1878|||Sokolniki Park||l:37.67417,55.80028
+b|3|1776|||Petrovsky Palace|Petrowsker Palais|at:37.552027,55.793559,7963
+x|3|1953|||Foreign Ministry|Außenministerium|at:37.584487,55.746175,12305
+x|3|1597|||Lobnoye Mesto|Lobnoje mesto|at:37.622512,55.753225,117
+x|3|1953|||Red Gate Building||at:37.648856,55.769839,5562
+n|3|1805|||Armenian Cemetery|Armenischer Friedhof|l:37.55372,55.76652
+t|3|1380|||Church of All Saints||at:37.636193,55.752707,3394
+s|3|1923|||Mossovet Theatre|Mossowjet-Theater|at:37.59669,55.768064,3166
+t|3|1833|||Church of St. Louis of the French|Kirche des Hl. Ludwig von Frankreich|at:37.631296,55.762638,875
+s|3|1934|2016||Kremlin Presidium|Verwaltungsgebäude des Moskauer Kremls|l:37.62017,55.75224
+t|3|1377|||Vysokopetrovsky Monastery|Hohes Peterskloster|at:37.614329,55.767507,323
+t|3|1679|||Church of St. Nicholas in Khamovniki||at:37.591493,55.732047,763
+s|3|1922|||Mayakovsky Theatre|Majakowski-Theater|at:37.601643,55.756362,274
+o|3|1890|||Taynitsky Garden|Geheimgangsgarten|at:37.620649,55.750417,70122
+s|3|1930|||Central Academic Theatre of the Russian Army||at:37.613918,55.782814,10131
+x|3|2016|||Avtozavodskaya||l:37.66369,55.70661
+x|3|2016|||Ugreshskaya||l:37.69759,55.71853
+x|3|2016|||Novokhokhlovskaya||l:37.71706,55.72424
+x|3|2016|||Kutuzovskaya||l:37.53484,55.73872
+b|3|1913|||Spaso House||at:37.588458,55.750792,1549
+t|3|1601|||Church of St. John the Warrior||at:37.611127,55.732782,659
+t|3|1687|||Kadashi Church|Christi-Auferstehungs-Kirche zu Kadaschi|at:37.622446,55.743266,1060
+s|3|1925|||Yermolova Theatre|Jermolowa-Theater|at:37.612029,55.757674,5118
+s|3|1987|||Chekhov Moscow Art Theatre|Tschechow-Kunsttheater Moskau|at:37.612923,55.760505,4986
+t|3|1301|||Sretensky Monastery|Sretenski-Kloster|at:37.630177,55.765675,693
+t|3|1201|||Epiphany Monastery||at:37.623198,55.755804,1174
+b|3|1815|1921||Lazarev Institute of Oriental Languages|Lasarew-Institut für Orientalische Sprachen|l:37.63498,55.76005
+x|3|1928|||Tsentrosoyuz building||at:37.641198,55.767521,6819
+n|3|1771|||Preobrazhenskoye Cemetery|Preobraschenskoje-Friedhof|at:37.721187,55.790569,161559
+b|3|1797|||Catherine Palace||at:37.69642,55.761804,16936
+n|3|1771|||Danilov Cemetery|Danilow-Friedhof|at:37.608382,55.704482,197628
+n|3|1910|||New Donskoe cemetery|Neuer Donskoi-Friedhof|at:37.602919,55.712177,67087
+o|3|1756|||Neskuchny Garden||at:37.587991,55.717603,593405
+o|3|1992|||Muzeon Park|Skulpturenpark Moskau|at:37.600241,55.727094,679866
+t|3|1649|||Nativity Church at Putinki|Kirche zu Ehren der Geburt der Jungfrau Maria zu Putinki|at:37.606924,55.76702,485
+t|3|1908|||Marfo-Mariinsky Convent|Martha-Maria-Kloster|at:37.623246,55.737645,571
+t|3|1628|||Trinity Church in Nikitniki|Dreifaltigkeitskirche in Nikitniki|at:37.631425,55.754056,488
+t|3|1401|||Ivanovsky Convent|Kloster Johannes der Täufer|at:37.640059,55.754558,1147
+t|3|1516|||St Vladimir's Church||at:37.64048,55.755343,432
+s|3|1924|||Moscow Academic Theatre of Satire|Satiretheater|at:37.595425,55.768395,2913
+t|3|2013|||Armenian Cathedral of Moscow||at:37.621394,55.788216,872
+x|3|1865|||Moscow-Kalanchyovskaya|Bahnhof Kalantschowskaja|l:37.64522,55.78622
+s|3|1956|||Small Sports Arena Luzhniki|Kleine Arena Luschniki|at:37.549332,55.718316,11606
+x|3|2007|||Northern Tower||at:37.532625,55.751764,6944
+n|3|1915|||Memorial park complex of the heroes of the First World War||at:37.512535,55.799371,105251
+t|3|1682|||Saint Sophia Church||at:37.621876,55.747687,585
+s|3|1987|||Theatre of Nations||at:37.612384,55.765668,465
+s|3|1990|||Helikon Opera|Helikon-Oper|at:37.595505,55.751991,5190
+t|3|1401|||Greater Church of the Ascension||at:37.595457,55.757734,1763
+t|3|1301|||Nativity Convent||at:37.624005,55.765647,633
+t|3|1635|||Intercession Monastery||at:37.670644,55.738192,449
+b|3|1927|||Rusakov Workers' Club|Russakow-Arbeiterklub|at:37.687245,55.791272,1192

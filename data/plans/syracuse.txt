@@ -52,8 +52,8 @@ a|0|-480||~|Agora, later forum|Agora, später Forum|rect:15.28517,37.06681,190,1
 t|1|50|||Shrine with theatre (so-called gymnasium)|Heiligtum mit Theater (sog. Gymnasium)|court:15.28055,37.06737,65,50,39,8
 t|1|-450|-300||Sanctuary of Demeter and Kore|Heiligtum der Demeter und Kore|rect:15.28640,37.07290,18,10,96
 x|2|-350|200|~|Potters' quarter|Töpferviertel|l:15.29130,37.07330
-n|1|220|600||Catacombs of San Giovanni|Katakomben von San Giovanni|rect:15.28486,37.07680,110,70,90
+n|1|315|500||Catacombs of San Giovanni|Katakomben von San Giovanni|rect:15.28486,37.07680,110,70,90
 n|2|220|600|~|Catacombs of Santa Lucia|Katakomben von Santa Lucia|l:15.29117,37.07340
-t|2|350|||Church of San Giovanni|Kirche San Giovanni|osm:Chiesa di San Giovanni alle Catacombe
+t|2|550||?|Church of San Giovanni|Kirche San Giovanni|osm:Chiesa di San Giovanni alle Catacombe|The crypt of San Marciano below dates from about the middle of the 6th century. For the church itself both a Byzantine and a Norman date are proposed.|Die Krypta San Marciano darunter stammt etwa aus der Mitte des 6. Jahrhunderts. Für die Kirche selbst werden eine byzantinische und eine normannische Entstehung vorgeschlagen.
 # Outside the city
 t|0|-570|||Temple of Olympian Zeus|Tempel des Olympischen Zeus|temple:15.25703,37.05149,62,22,90
