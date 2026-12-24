@@ -1,0 +1,26 @@
+// Every file in src/maps describes one drawn map. Its drawing code and data load when it is chosen.
+//   id        also names the preview public/<id>.webp
+//   year      place in the lists
+//   group     ancient, medieval or modern
+//   label     English and German
+//   author, credit, source
+//   area      region of the history globe that opens with the map: id as in scripts/history.py,
+//             name, and view as longitude, latitude and zoom
+//   rivers    box west, south, east, north in which the map draws its own rivers
+//   closeUps  boxes west, south, east, north with their closest zoom. Keep in step with
+//             AtlasModel.closest on Apple TV.
+//   load      gives a function (draw)=>({load,base,places}), see siteMap.js and romanMap.js.
+//             base(ctx,view) and places(ctx,view,boxes) run on every frame. view.years holds the first
+//             and last visible year in History of the World
+// A region without a map of its own needs only id, year and area.
+const entries=Object.values(import.meta.glob('./maps/*.js',{eager:true,import:'default'})).sort((a,b)=>a.year-b.year)
+export const maps=entries.filter(m=>m.load)
+export const groups={ancient:['Antiquity','Antike'],medieval:['Middle Ages','Mittelalter'],modern:['Modern era','Neuzeit']}
+export const areas=[
+  ...[{year:-800,area:{id:'G',name:['Greek world','Griechische Welt'],view:[26,37,5]}},...entries.filter(m=>m.area)].sort((a,b)=>a.year-b.year).map(m=>m.area),
+  {id:'M',name:['Mediterranean','Mittelmeer'],view:[19,37,3.8]},
+  {id:'U',name:['Europe','Europa'],view:[14,47,3]},
+  {id:'A',name:['All regions','Alle Regionen'],view:[20,36,2]}
+]
+const closeUps=entries.flatMap(m=>m.closeUps||[])
+export const closest=(lon,lat)=>closeUps.reduce((most,[w,s,e,n,limit])=>lon>w&&lon<e&&lat>s&&lat<n?Math.max(most,limit):most,240)

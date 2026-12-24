@@ -63,7 +63,7 @@ final class AtlasModel {
         tripKind=journeys ?? ""
     }
 
-    /// Boxes with west, south, east, north and their closest zoom. Keep in step with src/closeUps.js.
+    /// Boxes with west, south, east, north and their closest zoom. Keep in step with the closeUps in src/maps.
     private static let closeUps:[(Double,Double,Double,Double,Double)]=[
         (24.6,21.8,36.2,31.75,16000)
     ]

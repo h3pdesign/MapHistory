@@ -10,9 +10,7 @@ import {periodMusic} from './periodMusic.js'
 import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
-import {romanMap} from './romanMap.js'
-import {siteMap} from './siteMap.js'
-import {closest} from './closeUps.js'
+import {closest,groups,maps} from './maps.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import './atlas.css'
@@ -30,22 +28,20 @@ const cook={
   resolution:{dash:[],symbol:'M5 0A5 5 0 1 1-5 0A5 5 0 1 1 5 0',ships:'Resolution & Adventure'},
   discovery:{dash:[],symbol:'M0 -6L6 5H-6Z',ships:'Resolution & Discovery'}
 }
-// Regional sheets list west, south, east and north in degrees. Drawn maps name the region of the
-// history globe that opens with them, and the box in which they have their own, finer rivers.
+// Scanned sheets. Regional ones list west, south, east and north in degrees. The drawn maps come from src/maps.
 const commons='https://commons.wikimedia.org/wiki/File:'
 const roberts={author:'Henry Roberts',credit:'Roberts 1784',file:'A_general_chart_exhibiting_the_discoveries_made_by_captain_James_Cook_in_this_and_his_two_preceedings_voyages.jpg'}
 const charts={
   roberts1784:roberts,
   'roberts-detail':roberts,
   sharpe1847:{author:'Lowry & Sharpe',credit:'Lowry & Sharpe 1847',file:'World_on_Mercator%27s_projection,_1847.jpg'},
-  egypt:{label:'Altes Ägypten',author:'OpenStreetMap · Pleiades',credit:'© OpenStreetMap · Pleiades',source:'https://github.com/h3pdesign/MapHistory#ancient-egypt',vector:true,area:'E',rivers:[29.4,23.96,33.4,31.7]},
-  rome200:{label:'200 · Römisches Reich',author:'Itiner-e · Pleiades · AWMC',credit:'Itiner-e · Pleiades · AWMC',source:'https://github.com/h3pdesign/MapHistory#roman-empire',vector:true,area:'R'},
   spruner500:{author:'Karl von Spruner',credit:'Spruner · 500',file:'K.v._Spruner%27s_histor._Atlas_N%C2%BA_3_-_Europa_im_Anfange_des_VI._Jahrhunderts.jpg',bounds:[-24,25,66,72],detail:true},
   janvier1762:{author:'Jean Janvier',credit:'Janvier 1762',source:'https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~327995~90096530',bounds:[-34,28,76,74],detail:true},
   europe1812:{author:'Andriveau-Goujon',credit:'Andriveau-Goujon · 1812',source:'https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~202831~3001102',bounds:[-24,28,56,66],detail:true},
   sduk1844:{author:'SDUK',credit:'SDUK 1844',file:'1844_SDUK_Map_EUROPE_From_The_Society_for_the_Diffusion_of_Useful_Knowledge_London.jpg',bounds:[-34,28,72,74],detail:true},
   rand1912:{author:'Rand McNally',credit:'Rand McNally 1912',source:'https://www.loc.gov/item/2007627462/',bounds:[-34,28,74,74],detail:true}
 }
+for(const map of maps)charts[map.id]={...map,vector:true}
 const landMarker=new Path2D('M-5 -5H5V5H-5Z')
 const markers=Object.fromEntries(Object.entries(cook).map(([id,v])=>[id,new Path2D(v.symbol)]))
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
@@ -144,10 +140,6 @@ export function createAtlas(){
             <option value="roberts-detail">1784 · Roberts · 8K</option>
             <option value="sharpe1847">1847 · Lowry &amp; Sharpe</option>
           </optgroup>
-          <optgroup label="Antike">
-            <option value="egypt">Altes Ägypten</option>
-            <option value="rome200">200 · Römisches Reich</option>
-          </optgroup>
           <optgroup label="Europa">
             <option value="spruner500">500 · Spruner</option>
             <option value="janvier1762">1762 · Janvier</option>
@@ -214,14 +206,35 @@ export function createAtlas(){
     get('oldValue').textContent=Math.round(blend*100)+'%'
     const chart=charts[get('chartChoice').value]
     get('credit').textContent=blend?chart.credit:'Relief'
-    get('baseName').textContent=blend?tr(chart.label)||chart.credit:'Relief'
+    get('baseName').textContent=blend?chart.label?.[language==='de'?1:0]||chart.credit:'Relief'
     get('chartSource').href=chart.source||commons+chart.file
     alpha.style.setProperty('--pct',alpha.value+'%')
     draw()
   }
   const chartChoice=get('chartChoice')
-  // Drawn maps read their data from the folder of the same name. Rome has its own drawing.
-  const drawn=Object.fromEntries(Object.keys(charts).filter(id=>charts[id].vector).map(id=>[id,id==='rome200'?romanMap(()=>draw()):siteMap(()=>draw(),id)]))
+  // Code and data of a drawn map arrive with its first use.
+  const drawn={},arriving={}
+  function prepareMap(id){
+    return arriving[id]??=charts[id].load().then(async create=>{
+      const map=create(()=>draw())
+      await map.load()
+      drawn[id]=map
+    }).catch(error=>{delete arriving[id];throw error})
+  }
+  function chartOptions(){
+    const german=Number(language==='de'),name=chartChoice.value
+    chartChoice.querySelectorAll('[data-drawn]').forEach(group=>group.remove())
+    chartChoice.firstElementChild.after(...Object.entries(groups).flatMap(([id,label])=>{
+      const found=maps.filter(m=>m.group===id)
+      if(!found.length)return []
+      const group=document.createElement('optgroup')
+      group.label=label[german]
+      group.dataset.drawn=''
+      group.append(...found.map(m=>new Option(m.label[german],m.id)))
+      return [group]
+    }))
+    chartChoice.value=name
+  }
   // Drawn maps lie over the relief, so the last scanned sheet stays loaded.
   let selectedChart=chartChoice.value,scan=selectedChart,automatic=false
   function selectChart(name){
@@ -232,14 +245,14 @@ export function createAtlas(){
   }
   // Regions with a drawn map open with it unless another sheet is already on.
   async function regionChart(){
-    const wanted=()=>historical&&Object.keys(charts).find(id=>charts[id].area===get('historyArea').value),name=wanted()
+    const wanted=()=>historical&&maps.find(m=>m.area?.id===get('historyArea').value)?.id,name=wanted()
     if(!name){
       if(!automatic)return
       automatic=old.checked=false
       selectChart(scan)
       sheet()
     }else if(automatic||!old.checked){
-      try{await drawn[name].load()}catch{return}
+      try{await prepareMap(name)}catch{return}
       if(wanted()!==name||!automatic&&old.checked||chartChoice.disabled)return
       selectChart(name)
       automatic=old.checked=true
@@ -251,7 +264,7 @@ export function createAtlas(){
     chartChoice.disabled=true
     try{
       const name=chartChoice.value
-      await (drawn[name]?drawn[name].load():paint.setChart(name,charts[name]))
+      await (charts[name].vector?prepareMap(name):paint.setChart(name,charts[name]))
       automatic=false
       selectChart(name)
       old.checked=true
@@ -375,7 +388,7 @@ export function createAtlas(){
     projection.scale(scale).clipExtent([[0,0],[w,h]])
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
-    const layer=blend&&drawn[selectedChart],view=layer&&{projection,globe,lon,lat,tilt,w,h,alpha:blend}
+    const layer=blend&&drawn[selectedChart],view=layer&&{projection,globe,lon,lat,tilt,w,h,alpha:blend,years:historical?chronicle.years():null}
     paint?.({w,h,dpr,globe,lon,lat,projection,blend:layer?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1})
     const path=geoPath(projection,ctx)
     function stroke(shape,ink,width,fill){
@@ -1129,6 +1142,7 @@ export function createAtlas(){
   onLanguage(()=>{
     el.lang=language
     translateStatic()
+    chartOptions()
     modeLabels()
     journeyRows()
     journeyChoices()

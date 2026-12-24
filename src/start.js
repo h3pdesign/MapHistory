@@ -4,6 +4,7 @@ import {battles} from './battles/index.js'
 import './battles/tones.js'
 import {regions,studyRegions} from './regions.js'
 import german from './research.de.json'
+import {areas} from './maps.js'
 import {links,sectionOf} from './links.js'
 import './start.css'
 
@@ -14,7 +15,7 @@ const sections=()=>[
   {id:'history',name:t('History of the World','Weltgeschichte'),
     text:t('Battles, politics, nature, inventions, people and culture on a globe with a timeline.','Schlachten, Politik, Natur, Erfindungen, Menschen und Kultur auf einem Globus mit Zeitleiste.'),
     groups:[
-      [t('Regions','Regionen'),[['E','Egypt','Ägypten'],['G','Greek world','Griechische Welt'],['R','Roman world','Römische Welt'],['M','Mediterranean','Mittelmeer'],['U','Europe','Europa'],['A','All regions','Alle Regionen']].map(([area,en,de])=>[t(en,de),'?area='+area])],
+      [t('Regions','Regionen'),areas.map(({id,name})=>[t(...name),'?area='+id])],
       [t('Old maps of Europe','Alte Europakarten'),[['spruner500','c. 500','ca. 500'],['janvier1762','1762'],['europe1812','1812'],['sduk1844','1844'],['rand1912','1912']].map(([chart,en,de=en])=>[t(en,de),'?area=U&chart='+chart])]
     ]},
   {id:'expeditions',name:'Discovering the World',
