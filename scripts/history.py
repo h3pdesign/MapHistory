@@ -53,6 +53,7 @@ def regions(x,y,year,key):
             or year>=-332 and key in ('Alexandria','Pelusium','PelusiumCoast','NileDelta')),
         R=-800<=year<=600 and italy or -264<=year<=480 and 36<y<56 and x<6.6 or -146<=year<=480 and 24<=y<=56 and x<45
             or -264<=year<=-146 and key in 'Carthage GreatPlains Tunis Epidamnus Cynoscephalae Magnesia Apamea CallinicusLarissa Epirus Thermopylae'.split(),
+        S=38<=x<=49.5 and 29<=y<=37.9 and year<=1300,
         M=-6<=x<=36.6 and 18<=y<=45.6 and not (x>27.5 and y>41.2 or x<2.5 and y>43.2),
         U=-25<=x<=(70 if y>50 else 45) and y<=82 and not africa and not asia,
         # China with the Tarim Basin and Tibet, without the lands south of the Himalaya, Korea and Japan.
