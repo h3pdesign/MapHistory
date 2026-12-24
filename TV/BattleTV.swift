@@ -16,7 +16,7 @@ struct BattleInfo: Decodable,Identifiable {
 }
 
 struct Battle: Decodable {
-    struct Army:Decodable {let name,command:[String];let color:String}
+    struct Army:Decodable {let name:[String];let command:[String]?;let color:String}
     struct Phase:Decodable {let time,name,note:[String]}
     struct Troop:Decodable {
         let army:Int
@@ -677,7 +677,7 @@ private struct BattleSources: View {
                     ForEach(battle.armies.indices,id:\.self) { i in
                         HStack(spacing:12) {
                             RoundedRectangle(cornerRadius:4).fill(Color(hex:battle.armies[i].color)).frame(width:46,height:24)
-                            Text(tr(battle.armies[i].name)+" · "+tr(battle.armies[i].command))
+                            Text(tr(battle.armies[i].name)+(battle.armies[i].command.map { " · "+tr($0) } ?? ""))
                         }
                     }
                     if battle.sea != nil {Text(tr("A pale deck means that the flag is struck.","Ein helles Deck bedeutet: Flagge gestrichen."))}
@@ -732,7 +732,7 @@ private struct UnitCard: View {
                 }
                 if let losses=unit.losses,losses.count==2 {Text("\(tr.number(losses[0])) \(tr("killed","gefallen")) · \(tr.number(losses[1])) \(tr("wounded","verwundet"))")}
                 if let fate=unit.fate {Text(tr(fate))}
-                Text((battle.sea==nil ? tr("Army command","Oberbefehl"):tr("Fleet command","Flottenführung"))+" · "+tr(army.command))
+                if let command=army.command {Text((battle.sea==nil ? tr("Army command","Oberbefehl"):tr("Fleet command","Flottenführung"))+" · "+tr(command))}
                 if !unit.areas.isEmpty {Text(tr("Actions","Einsätze")+" · "+unit.areas.map { tr($0) }.joined(separator:" / "))}
             }.font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
             if interactive {

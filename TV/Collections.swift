@@ -92,12 +92,13 @@ struct Section: Identifiable {
 }
 
 struct CollectionHome: View {
-    /// Debug builds can open an entry directly, for example with -open battles/3.
+    /// Debug builds can open an entry directly, for example with -open maps/3 or -open battles/nile.
     private static var start:[Destination] {
         #if DEBUG
         let parts=(UserDefaults.standard.string(forKey:"open") ?? "").split(separator:"/")
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
-            return [parts.count>1 ? Int(parts[1]).map { section.entries[$0].route } ?? section.route:section.route]
+            guard parts.count>1 else {return [section.route]}
+            return [section.id=="battles" ? .battle(String(parts[1])):Int(parts[1]).map { section.entries[$0].route } ?? section.route]
         }
         #endif
         return []

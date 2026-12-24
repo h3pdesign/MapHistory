@@ -11,6 +11,7 @@ import {demCredit} from '../src/export.js'
 import {bases,coarse,fromCatalogue,fromRegister,groups} from '../src/researchData.js'
 import {chart,fill,pValue} from '../src/questionCharts.js'
 import {packMaps} from './tv-maps.mjs'
+import {packCities} from './tv-cities.mjs'
 import {packSea} from './tv-sea.mjs'
 
 const out=process.argv[2]
@@ -214,7 +215,10 @@ const atSea=[]
 for(const {id} of battles){
   const data=await loadBattle(id),{phases,units,records,clashes,sectors,joins,barrages,plan,sea}=data
   const fleet=sea&&fleetOf(data),ship=sea&&course(data,fleet)
-  const say=text=>[text,data.de?.[text]||de[text]||text]
+  const say=text=>{
+    if(typeof text!=='string')throw Error(`Battle ${id}: a text is missing`)
+    return [text,data.de?.[text]||de[text]||text]
+  }
   if(sea)atSea.push({...data,id,fleet,say})
   const image=id==='waterloo'?'battle-waterloo.jpg':id+'.webp'
   if(id!=='waterloo')await copy('battles/'+image,image)
@@ -237,7 +241,7 @@ for(const {id} of battles){
   const names=units.map(u=>u[2])
   await save('battle-'+id,{
     start:data.start,campaign:!!data.campaign,music:!!data.music,gain:data.gain??1,sea:sea&&{printed:sea.printed,keep:sea.keep,steps:STEPS},height:plan.height,image,grid,sources,
-    armies:data.armies.map((name,i)=>({name:say(name),color:data.colours[i],command:say(data.commands[i])})),
+    armies:data.armies.map((name,i)=>({name:say(name),color:data.colours[i],command:data.commands[i]?say(data.commands[i]):null})),
     phases:phases.map(([time,name,note])=>({time:say(time),name:say(name),note:say(note)})),
     troops:units.map(([army,type,name,path,square,until],i)=>{
       // The record of a ship ends with its fate.
@@ -259,6 +263,7 @@ for(const {id} of battles){
 }
 
 await packSea(out,atSea)
+await packCities(out)
 
 // Research questions. The web figures are plain SVG, reduced here to shapes the TV can draw.
 function shapes(svg){

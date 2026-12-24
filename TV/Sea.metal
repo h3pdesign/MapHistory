@@ -303,7 +303,7 @@ void paint(){
   if(spanish)role=1;
   if(role>4){float c=cos(iTrim.x),s=sin(iTrim.x);p.x-=kit_.uPivot[mast].x;p=float3(c*p.x-s*p.z,p.y,s*p.x+c*p.z)+float3(kit_.uPivot[mast].x,0.,0.);n=float3(c*n.x-s*n.z,n.y,s*n.x+c*n.z);role-=4;}
   float gone=0.;
-  if(slot==5&&iFall.y>.02)gone=1.;
+  if(slot==5&&max(iFall.y,iTop.x)>.02)gone=1.;
   if(mast>0){
     float f=iFall[mast-1],g=mast>1?iTop[mast-2]:0.;
     float3 at=kit_.uPivot[mast];
@@ -320,6 +320,7 @@ void paint(){
     }
     #ifdef LINES
     if(f>.02||(g>.02&&role==2))gone=1.;
+    if(slot==7&&(iFall[mast-2]>.02||(mast>2&&role==2&&iTop[mast-3]>.02)))gone=1.;
     #endif
   }
   vKind=float4(aId.x,iTrim.z,iTrim.w,floor(iPlace.w));
@@ -577,7 +578,7 @@ void paint(){
   if(spanish)role=1;
   if(role>4){float c=cos(iTrim.x),s=sin(iTrim.x);p.x-=kit_.uPivot[mast].x;p=float3(c*p.x-s*p.z,p.y,s*p.x+c*p.z)+float3(kit_.uPivot[mast].x,0.,0.);n=float3(c*n.x-s*n.z,n.y,s*n.x+c*n.z);role-=4;}
   float gone=0.;
-  if(slot==5&&iFall.y>.02)gone=1.;
+  if(slot==5&&max(iFall.y,iTop.x)>.02)gone=1.;
   if(mast>0){
     float f=iFall[mast-1],g=mast>1?iTop[mast-2]:0.;
     float3 at=kit_.uPivot[mast];
@@ -594,6 +595,7 @@ void paint(){
     }
     #ifdef LINES
     if(f>.02||(g>.02&&role==2))gone=1.;
+    if(slot==7&&(iFall[mast-2]>.02||(mast>2&&role==2&&iTop[mast-3]>.02)))gone=1.;
     #endif
   }
   vKind=float4(aId.x,iTrim.z,iTrim.w,floor(iPlace.w));
@@ -1162,6 +1164,13 @@ float sunlit(float3 world){
 void paint(){
   float4 a=uNoise.sample(tiled,vWorld.xz*.004),b=uNoise.sample(tiled,vWorld.xz*.031+vWorld.y*.05);
   float3 c=vC*(.72+.35*a.z+.25*b.z),n=normalize(vN);
+#ifdef HILLS
+  // Woods and scrub in patches, bare rock and earth where it is steep.
+  float4 w=uNoise.sample(tiled,vWorld.xz*.00071+.3),d=uNoise.sample(tiled,vWorld.xz*.0113+vWorld.y*.013);
+  float scrub=ramp(.36,.6,w.x*.4+a.x*.3+d.y*.3);
+  c=mix(c,float3(.016,.03,.012)*(.6+b.z*.8),scrub*.85*ramp(3.,9.,vWorld.y));
+  c=mix(c,float3(.2,.175,.13)*(.7+.6*b.x),ramp(.93,.8,n.y+(d.z-.5)*.2)*(1.-scrub*.7)*.75);
+#endif
   c=mix(c,float3(.36,.31,.2),ramp(1.4,.3,vWorld.y)*.7);
   float lit=sunlit(vWorld+n*.4);
   c*=light_.uSunColour*max(dot(n,light_.uSun),0.)*lit+light_.uZenith*.4+light_.uHorizon*.4+flashAt(vWorld)*float3(.5,.22,.06);

@@ -158,7 +158,7 @@ final class RemoteTests: XCTestCase {
     }
 
     func testBattles() {
-        let app=launch("battles/13")
+        let app=launch("battles/waterloo")
         focus(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Hougoumont'")).firstMatch,.down,in:app)
         remote.press(.select)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Hougoumont'")).firstMatch.waitForExistence(timeout:10))
@@ -172,7 +172,7 @@ final class RemoteTests: XCTestCase {
     }
 
     func testTrafalgar() {
-        let app=launch("battles/5")
+        let app=launch("battles/trafalgar")
         remote.press(.playPause)
         sleep(38)
         remote.press(.playPause)
@@ -186,10 +186,10 @@ final class RemoteTests: XCTestCase {
 
     /// The sea in 3D: full screen with the remote, then the flat map and back.
     func testSeaIn3D() {
-        let app=launch("battles/2",["-phase","6.8"])
+        let app=launch("battles/nile",["-phase","6.8"])
         focus(app.buttons["Map"],.right,in:app)
         remote.press(.select)
-        let view=app.buttons.matching(NSPredicate(format:"label CONTAINS '3D sea'")).firstMatch
+        let view=app.buttons.matching(NSPredicate(format:"label CONTAINS 'View' OR label CONTAINS 'Ansicht'")).firstMatch
         XCTAssertTrue(view.waitForExistence(timeout:10))
         focus(app.buttons["Full screen"],.down,in:app)
         remote.press(.select)
