@@ -121,7 +121,7 @@ r|1|1845|||Glockengießerwall||road:Glockengießerwall
 r|1|1845|||Esplanade||road:Esplanade
 r|1|1860|||Grindelallee||road:Grindelallee
 r|1|1860|||Rothenbaumchaussee||road:Rothenbaumchaussee
-r|1|1860|||Mittelweg||road:Mittelweg
+r|1|1860|||Mittelweg||road:Mittelweg@9.9934,53.5701,1150
 r|1|1860|||Max-Brauer-Allee||road:Max-Brauer-Allee
 r|1|1860|||Eimsbütteler Chaussee||road:Eimsbütteler Chaussee
 r|1|1860|||Wandsbeker Chaussee||road:Wandsbeker Chaussee

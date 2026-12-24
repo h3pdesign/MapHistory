@@ -35,7 +35,7 @@ r|0|1785|||O'Connell Street (Sackville Street)||road:O'Connell Street Upper+road
 r|0|1210|||High Street||road:High Street
 r|0|1600|||Dame Street||road:Dame Street
 r|1|1728|||Grafton Street||road:Grafton Street
-r|1|1210|||Thomas Street||road:Thomas Street
+r|1|1210|||Thomas Street||road:Thomas Street@-6.2805,53.3431,350
 r|1|1676|||Capel Street||road:Capel Street
 r|1|1720|||Henrietta Street||road:Henrietta Street
 r|1|1663|||Aungier Street||road:Aungier Street

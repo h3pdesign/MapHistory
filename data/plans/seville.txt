@@ -26,9 +26,9 @@ j|1|1130|||Macarena||l:-5.9890,37.3995
 j|1|1500|||San Bernardo||l:-5.9828,37.3860
 r|0|844|||Calle Sierpes||road:Calle Sierpes
 r|1|844|||Calle Feria||road:Calle Feria
-r|1|844|||Calle San Luis||road:Calle San Luis
+r|1|844|||Calle San Luis||road:Calle San Luis@-5.9885,37.3998,450
 r|1|1911|||Avenida de la Constitución||road:Avenida de la Constitución
-r|1|1500|||Calle Betis||road:Calle Betis
+r|1|1500|||Calle Betis||road:Calle Betis@-6.0004,37.3828,450
 t|1|829|1671|~|First great mosque (Ibn Adabbas)|Erste große Moschee (Ibn Adabbas)|l:-5.9917,37.3896
 t|0|1182|1434|~|Almohad Great Mosque|Große Moschee der Almohaden|l:-5.9931,37.3859
 x|0|1198|||Giralda (minaret)|Giralda (Minarett)|l:-5.9924,37.3862
