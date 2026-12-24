@@ -22,8 +22,8 @@ j|1|-1550|-1181||Upper City|Oberstadt|l:34.6165,40.0115
 x|1|-1400|-1181|~|House on the Slope|Haus am Hang|rect:34.6167,40.0188,36,32,45|Perhaps offices or a school for scribes. It burned down at the end of the empire.|Vielleicht Amtsräume oder eine Schreiberschule. Es brannte am Ende des Reiches nieder.
 j|2|-1950|-1700|?|Quarter of the Assyrian merchants|Viertel der assyrischen Händler|l:34.6146,40.0208
 # Citadel and centre
-f|0|-1650|-1181||Büyükkale, royal citadel|Büyükkale, Königsburg|poly:34.6178,40.0151 34.6186,40.0164 34.6194,40.0172 34.6206,40.0171 34.6207,40.0157 34.6203,40.0150|The palace of the great kings, with halls, courts and the archive in which 1906 the peace treaty with Egypt came to light.|Der Palast der Großkönige mit Hallen, Höfen und dem Archiv, in dem 1906 der Friedensvertrag mit Ägypten ans Licht kam.
-f|0|-800||~|Büyükkale, Phrygian fortress|Büyükkale, phrygische Burg|poly:34.6178,40.0151 34.6186,40.0164 34.6194,40.0172 34.6206,40.0171 34.6207,40.0157 34.6203,40.0150
+j|0|-1650|-1181||Büyükkale, royal citadel|Büyükkale, Königsburg|poly:34.6178,40.0151 34.6186,40.0164 34.6194,40.0172 34.6206,40.0171 34.6207,40.0157 34.6203,40.0150|The palace of the great kings, with halls, courts and the archive in which 1906 the peace treaty with Egypt came to light.|Der Palast der Großkönige mit Hallen, Höfen und dem Archiv, in dem 1906 der Friedensvertrag mit Ägypten ans Licht kam.
+j|0|-800||~|Büyükkale, Phrygian fortress|Büyükkale, phrygische Burg|poly:34.6178,40.0151 34.6186,40.0164 34.6194,40.0172 34.6206,40.0171 34.6207,40.0157 34.6203,40.0150
 b|1|-1350|-1181||Building with seals|Westbau mit Siegeln|wall:34.6172,40.0141|More than 3,000 seal impressions of kings and officials lay in its cellar.|In seinem Keller lagen über 3.000 Siegelabdrücke von Königen und Beamten.
 x|1|-1210|-1181|~|Nişantaş inscription|Inschrift Nişantaş|l:34.6176,40.0146
 h|1|-1250|-1181||Eastern sacred pond|Östlicher Kultteich|poly:34.6189,40.0129 34.6195,40.0131 34.6200,40.0126 34.6196,40.0123 34.6190,40.0124
@@ -43,9 +43,9 @@ h|1||||Büyükkale stream|Büyükkale-Bach|basin:Büyükkale deresi
 h|2||||Yazır stream|Yazır-Bach|basin:Yazır deresi
 # Büyükkaya and Yazılıkaya
 j|0|-1400|-1181||Büyükkaya, granaries|Büyükkaya, Kornspeicher|l:34.6205,40.0232
-t|0|-1500|-1181||Yazılıkaya||wall:34.6322,40.0252|A temple built before the open rock chambers in which more than 60 gods are carved.|Ein Tempel vor den offenen Felskammern, in denen über 60 Götter eingemeißelt sind.
-x|1|-1250|-1181||Chamber A, procession of the gods|Kammer A, Zug der Götter|l:34.6326,40.0254
-x|2|-1250|-1181||Chamber B, for Tudhaliya IV|Kammer B, für Tudhalija IV.|l:34.6329,40.0252
+t|0|-1500|-1181|?|Yazılıkaya||court:34.6322,40.02525,48,32,20,9|A temple built before the open rock chambers in which more than 60 gods are carved.|Ein Tempel vor den offenen Felskammern, in denen über 60 Götter eingemeißelt sind.
+x|1|-1250|-1181|?|Chamber A, procession of the gods|Kammer A, Zug der Götter|poly:34.63242,40.02545 34.63262,40.02555 34.63278,40.02548 34.63268,40.02530 34.63250,40.02534
+x|2|-1250|-1181|?|Chamber B, for Tudhaliya IV|Kammer B, für Tudhalija IV.|poly:34.63284,40.02528 34.63296,40.02526 34.63292,40.02510 34.63280,40.02512
 # Other surveyed foundations
 z|||-1181||||poly:34.6136,40.0180 34.6131,40.0203 34.6144,40.0217 34.6190,40.0190 34.6180,40.0160 34.6153,40.0163
 z||-1650|-1181||||poly:34.6178,40.0150 34.6186,40.0165 34.6207,40.0171 34.6207,40.0149

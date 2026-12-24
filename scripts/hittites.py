@@ -138,8 +138,7 @@ PERIODS=[
 (-708,'Provinces of Assyria','Provinzen Assyriens','Hilakku:Rough; Tabal:Kanesh; Tuwana:Lower; Phrygia:West Masa Hatti Pitassa; Kaska:Kaska Upper; Urartu:Urartu Isuwa Hayasa; Assyria:Assur Mitanni Alshe Astata Hana Aleppo Mukish Ugarit Amurru Carchemish Kummuh Gurgum Samal Melid Kizzuwatna Nuhasse Kadesh Babylonia; Egypt:Egypt')]
 LAST=-700
 # Regions and peoples written small.
-LANDS='''Hattians|Hattier|34.9,40.35
-Upper Land|Oberes Land|37.4,39.85
+LANDS='''Upper Land|Oberes Land|37.4,39.85
 Lower Land|Unteres Land|33.6,38.0
 Luwians|Luwier|31.6,38.4
 Hurrians|Hurriter|40.8,37.0
@@ -154,9 +153,9 @@ TOWNS='''0|Hattusa|Hattuša|34.6153,40.0199|c
 0|Babylon||44.42,32.54|c
 0|Memphis||31.255,29.85|c
 0|Assur||43.26,35.456|c
-0|Troy (Wilusa)|Troja (Wilusa)|26.239,39.9575|c
-0|Mycenae|Mykene|22.756,37.7308|f
-1|Kanesh (Nesa)|Kaneš (Neša)|35.6353,38.8508|c
+0|Troy (Wilusa)|Troja (Wilusa)|26.239,39.9575|c|-3000|-950
+0|Mycenae|Mykene|22.756,37.7308|f|-1950|-1100
+1|Kanesh (Nesa)|Kaneš (Neša)|35.6353,38.8508|c|-2500|-1180
 1|Aleppo||37.1625,36.1992|c
 1|Kadesh|Kadesch|36.519,34.556|f
 1|Ugarit||35.782,35.602|c|-2000|-1185
