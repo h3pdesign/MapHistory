@@ -66,10 +66,10 @@ function position(unit,t){
 
 // The new battles share one kind of plan and one way of registering it.
 const planSources=({plan,links,notes})=>`
-      <p>Selected formations, schematic movements and compressed time. Positions are interpreted from the accounts below and the printed plan. They are not measured. Symbols do not show troop strength.</p>
+      <p>Selected formations, schematic movements and compressed time. Positions are interpreted from the accounts below${plan.drawn?'':' and the printed plan'}. They are not measured. Symbols do not show troop strength.</p>
       ${notes.map(note=>`<p>${note}</p>`).join('')}
       <p>Accounts ·${links.map(([name,url])=>` <a target="_blank" rel="noopener" href="${url}">${name}</a>`).join(' ·')}</p>
-      <p>Plan · A. K. Johnston, <a target="_blank" rel="noopener" href="https://www.davidrumsey.com/luna/servlet/detail/${plan.sheet}">Atlas to Alison’s History of Europe</a>, Edinburgh 1852. Scan © Cartography Associates, David Rumsey Map Collection.</p>
+      ${plan.drawn?`<p>Chart · Drawn for this map, because the atlas of 1852 has no plan of this battle.</p>${plan.coast?`<p>Coast and hills are those of today, from <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a>.</p><p>DEM ${demCredit}</p>`:''}`:`<p>Plan · A. K. Johnston, <a target="_blank" rel="noopener" href="https://www.davidrumsey.com/luna/servlet/detail/${plan.sheet}">Atlas to Alison’s History of Europe</a>, Edinburgh 1852. Scan © Cartography Associates, David Rumsey Map Collection.</p>`}
       ${plan.landmarks?`<p>3D uses modern <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a> elevations. Modern lakes, quarries and embankments are included. Landmarks used for the fit: <b>${plan.landmarks}</b>. Average error: <b>${plan.rms}</b> m.</p>
       <p>DEM ${demCredit}</p>`:''}`
 const totalsTable=({totals,colours})=>`<details class="battleTotals" open><summary>Forces and losses</summary>
@@ -108,7 +108,7 @@ export function createBattle(data,battles,choose){
     <div class="battleTop"><button aria-label="All battles" title="All battles" id="backBattle">${icon(ArrowLeft)}</button>
       <h1><select id="battleChoice" aria-label="Battle">${battles.map(b=>`<option value="${b.id}"${b.id===data.id?' selected':''}>${b.year} · ${b.name[0]}</option>`).join('')}</select></h1><span>${date[0]}</span><div class="spacer"></div>
       <button id="battleMode" aria-pressed="false">${sea?'3D sea view':'3D terrain'}</button>
-      <button id="plateOnly" aria-pressed="false">Original map</button></div>
+      <button id="plateOnly" ${data.plan.drawn?'hidden':''} aria-pressed="false">Original map</button></div>
     <div class="field"><div class="battleInfo" hidden><button aria-label="Close troop details" hidden>${icon(X)}</button><div class="unitReport"></div></div></div>
     <div class="field reliefField" hidden>
       <div class="reliefTools">${sea?`
