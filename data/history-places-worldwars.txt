@@ -157,3 +157,101 @@ WWPlymouthKeyham -4.178 50.387 Plymouth · Keyham
 WWCologneDeutz 6.967 50.934 Cologne · Deutz~Köln · Deutz
 WWPforzheimOst 8.715 48.893 Pforzheim
 WWOranienburg 13.24 52.755 Oranienburg
+WWMunichPact 11.568 48.145 Munich~München
+WWEger 12.37 50.08 Eger (Cheb)~Eger (Cheb)
+WWPragueCastle 14.40 50.09 Prague~Prag
+WWMemel 21.13 55.71 Memel (Klaipėda)~Memel (Klaipėda)
+WWMoscowKremlin 37.617 55.752 Moscow~Moskau
+WWGoerdenEuth 13.357 52.510 Berlin, Tiergartenstraße~Berlin, Tiergartenstraße
+WWKrakowWawel 19.935 50.054 Kraków~Krakau
+WWPosen 16.92 52.41 Poznań~Posen
+WWBuergerbraeu 11.594 48.130 Bürgerbräukeller, Munich~Bürgerbräukeller, München
+WWPragueUni 14.417 50.088 Prague~Prag
+WWScapaFlow -3.07 58.90 Scapa Flow
+WWJoessingfjord 6.35 58.32 Jøssingfjord
+WWMoscowPeace 37.60 55.76 Moscow~Moskau
+WWLodzGhetto 19.46 51.80 Łódź
+WWHague 4.31 52.08 The Hague~Den Haag
+WWBrussels 4.36 50.84 Brussels~Brüssel
+WWRomeVenezia 12.481 41.896 Rome~Rom
+WWAuschwitzMain 19.204 50.027 Auschwitz (Oświęcim)
+WWTallinn 24.75 59.44 Tallinn
+WWChisinau 28.83 47.02 Chișinău
+WWViennaBelvedere 16.381 48.192 Vienna~Wien
+WWBerlinChancery 13.383 52.512 Berlin
+WWWarsawGhettoWall 20.99 52.243 Warsaw Ghetto~Warschauer Ghetto
+WWWashington -77.037 38.898 Washington
+WWBucharest41 26.10 44.44 Bucharest~Bukarest
+WWTripoli 13.19 32.89 Tripoli~Tripolis
+WWSofia 23.32 42.70 Sofia
+WWBelgradePalace 20.47 44.81 Belgrade~Belgrad
+WWZagreb 15.98 45.81 Zagreb
+WWAddis 38.75 9.03 Addis Ababa~Addis Abeba
+WWMoscowPact 37.61 55.74 Moscow~Moskau
+WWEaglesham -4.27 55.74 Eaglesham, Scotland~Eaglesham, Schottland
+WWHabbaniya 43.57 33.38 Habbaniya
+WWDamascus 36.30 33.51 Damascus~Damaskus
+WWTehran 51.42 35.70 Tehran~Teheran
+WWUzice 19.85 43.86 Užice
+WWMunster 7.62 51.96 Münster
+WWPlacentia -53.95 47.29 Placentia Bay, Newfoundland~Placentia Bay, Neufundland
+WWEngels 46.11 51.48 Engels
+WWZaporizhzhia 35.09 47.87 Dnieper dam, Zaporizhzhia~Dnjepr-Staudamm, Saporischschja
+WWKragujevac 20.91 44.02 Kragujevac
+WWOdesa 30.72 46.48 Odesa~Odessa
+WWTheresienstadt 14.15 50.51 Theresienstadt
+WWChelmno 18.72 52.15 Chełmno
+WWReichstagKroll 13.370 52.517 Berlin
+WWWashingtonUN -77.04 38.90 Washington
+WWManzanar -118.15 36.73 Manzanar
+WWLuebeck 10.69 53.87 Lübeck
+WWBataanMarch 120.60 14.70 Bataan
+WWDiegoSuarez 49.29 -12.27 Diego Suarez (Antsiranana)
+WWPragueLiben 14.47 50.12 Prague~Prag
+WWLidice 14.19 50.14 Lidice
+WWWesterbork 6.61 52.92 Westerbork
+WWTreblinka 22.05 52.63 Treblinka
+WWLuxembourg 6.13 49.61 Luxembourg~Luxemburg
+WWMarseille 5.37 43.30 Marseille
+WWVichyZone 5.05 45.76 Lyon
+WWCasablanca -7.65 33.57 Casablanca
+WWSportpalast 13.362 52.493 Berlin, Sportpalast
+WWKatyn 31.79 54.77 Katyn
+WWMoehne 8.06 51.49 Möhne dam~Möhnetalsperre
+WWSobibor 23.59 51.45 Sobibór
+WWCalcutta 88.36 22.57 Calcutta (Kolkata)~Kalkutta
+WWRomePalazzo 12.482 41.900 Rome~Rom
+WWKrasnogorsk 37.33 55.83 Krasnogorsk
+WWBialystok 23.16 53.13 Białystok
+WWPeenemuende 13.77 54.14 Peenemünde
+WWCassibile 15.20 36.98 Cassibile
+WWGranSasso 13.56 42.44 Gran Sasso
+WWKefalonia 20.49 38.18 Cephalonia~Kefalonia
+WWRomeGhetto 12.478 41.892 Rome~Rom
+WWMajdanek 22.60 51.22 Majdanek
+WWJajce 17.27 44.34 Jajce
+WWCairoMena 31.13 29.98 Cairo~Kairo
+WWTehranConf 51.41 35.70 Tehran~Teheran
+WWLeningradLift 30.40 59.90 Leningrad
+WWBudapest44 19.04 47.50 Budapest
+WWArdeatine 12.51 41.86 Ardeatine Caves, Rome~Ardeatinische Höhlen, Rom
+WWBirkenauRamp 19.174 50.035 Auschwitz-Birkenau
+WWLondonV1 -0.03 51.53 London
+WWBrettonWoods -71.44 44.26 Bretton Woods
+WWMinskCity 27.56 53.90 Minsk
+WWBanska 19.15 48.74 Banská Bystrica
+WWDumbarton -77.063 38.914 Dumbarton Oaks, Washington
+WWHelsinki 24.95 60.17 Helsinki
+WWAthens44 23.73 37.98 Athens~Athen
+WWNemmersdorf 22.09 54.52 East Prussia~Ostpreußen
+WWGustloff 17.41 55.12 Baltic Sea off Stolpmünde~Ostsee vor Stolpmünde
+WWWarmSprings -84.69 32.88 Warm Springs
+WWDongo 9.28 46.12 Lake Como~Comer See
+WWMauthausen 14.50 48.26 Mauthausen
+WWReims45 4.03 49.26 Reims
+WWCapArcona 10.84 54.06 Bay of Lübeck~Lübecker Bucht
+WWFlensburg 9.45 54.82 Flensburg
+WWSanFrancisco -122.42 37.78 San Francisco
+WWTrinity -106.475 33.677 Trinity site, New Mexico~Testgelände Trinity, New Mexico
+WWJakarta 106.84 -6.20 Batavia (Jakarta)
+WWHanoi 105.83 21.04 Hanoi
