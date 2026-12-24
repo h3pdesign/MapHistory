@@ -1,0 +1,27 @@
+# Teotihuacan. scripts/plans.py describes the columns.
+g|9|-100||?|-||oval:-98.848,19.690,5000,4800,15.4
+h|1|150||~|San Juan River, canalised|Río San Juan, kanalisiert|basin:Río San Juan
+a|0|100|||Street of the Dead|Straße der Toten|osm:Camino de los Muertos
+r|0|100||~|-||line:-98.8481,19.6862 -98.8543,19.6643
+r|1|200||?|West Avenue|Westallee|line:-98.8489,19.6828 -98.8672,19.6879
+r|1|200||?|East Avenue|Ostallee|line:-98.8446,19.6816 -98.8263,19.6765
+a|1|100|||Plaza of the Moon|Platz des Mondes|at:-98.84479,19.69804
+a|0|200|||Citadel (Ciudadela)|Zitadelle (Ciudadela)|at:-98.84672,19.68205,100000
+a|1|200||?|Great Compound (market)|Großer Komplex (Markt)|rect:-98.8506,19.6832,330,300,15.4
+t|0|1||?|Pyramid of the Sun, first building|Sonnenpyramide, erster Bau|rect:-98.84350,19.69241,190,190,15.4
+t|0|150|||Pyramid of the Sun|Sonnenpyramide|with:-98.84361,19.69237
+t|0|100|249|?|Pyramid of the Moon, first buildings|Mondpyramide, erste Bauten|rect:-98.84395,19.69955,60,60,15.4
+t|0|250|349|?|Pyramid of the Moon, fourth and fifth buildings|Mondpyramide, vierter und fünfter Bau|rect:-98.84395,19.69955,100,100,15.4
+t|0|350|||Pyramid of the Moon|Mondpyramide|at:-98.84398,19.69965
+t|0|200|||Pyramid of the Feathered Serpent|Pyramide der Gefiederten Schlange|at:-98.84610,19.68182
+t|2|350|||Front platform (Adosada)|Vorgebaute Plattform (Adosada)|at:-98.84672,19.68204
+b|1|350|549||Palace of Quetzalpapalotl|Palast des Quetzalpapalotl|at:-98.84574,19.69784
+b|1|250|549||Palace of the Sun|Sonnenpalast|at:-98.84488,19.69380
+b|2|250|549||House of the Priests|Haus der Priester|at:-98.84500,19.69140
+b|1|250|549||West Plaza compound|Komplex am Westplatz|at:-98.84786,19.68851,5000
+x|1|200|549||Superimposed Buildings|Überlagerte Bauten|at:-98.84833,19.68709
+b|1|250|649||Tetitla|Tetitla|at:-98.8537,19.6886
+b|1|250|649||Zacuala|Zacuala|at:-98.85264,19.69010
+b|1|250|649||Yayahuala|Yayahuala|at:-98.85290,19.69138
+z|9|200|||||poly:-98.8490,19.6858 -98.8478,19.6893 -98.8474,19.6912 -98.8465,19.6925 -98.8465,19.6940 -98.8462,19.6976 -98.8455,19.6992 -98.8431,19.6990 -98.8433,19.6970 -98.8442,19.6955 -98.8447,19.6943 -98.8446,19.6935 -98.8446,19.6908 -98.8455,19.6905 -98.8466,19.6860
+z|9|200|||||poly:-98.8490,19.6806 -98.8483,19.6845 -98.8442,19.6836 -98.8452,19.6800
