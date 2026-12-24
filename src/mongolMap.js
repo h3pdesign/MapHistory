@@ -1,6 +1,7 @@
 import {begin,free,read,shape,strength,vector,vectors,write} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
+import {SEA,rounded} from './curve.js'
 
 // The Mongol Empire and its neighbours from 1206 to 1368, the Silk Road and its towns. The borders
 // follow the last visible year. scripts/mongols.py builds the data.
@@ -16,6 +17,9 @@ export function stageOf(stages,years){
   if(last===undefined||last<stages[0][0]||last>1400||years[0]<=stages[0][0]&&last>=stages.at(-1)[0])return stages.find(s=>s[0]===usual)
   return stages.findLast(s=>s[0]<=last)
 }
+// Land routes have the kinds 0 and 1, sea routes 2 and 3.
+const way=(line,unit)=>rounded(shape(line,unit,1),line[0]>1?SEA:undefined)
+
 export function mongolMap(draw){
   const at=[0,0,0],spot=new Float32Array(3),campaigns=campaignMap(draw,'mongols')
   let map,detail,loading,wanted=false,note
@@ -24,7 +28,7 @@ export function mongolMap(draw){
     return loading??=Promise.all([read('mongols/map'),campaigns.load()]).then(([data])=>{
       const shapes=areas(data,1000)
       map={
-        shapes,routes:data.routes.map(r=>shape(r,1000,1)),
+        shapes,routes:data.routes.map(r=>way(r,1000)),
         stages:data.stages.map(([year,rows])=>[year,rows.map(([realm,lon,lat,id])=>{
           const [en,de,tint]=data.realms[realm]
           return {name:[en,de],tint,at:[lon,lat],id,reach:Math.max(...shapes[id].map(r=>r.reach))}
@@ -38,7 +42,7 @@ export function mongolMap(draw){
   function refine(){
     if(wanted)return
     wanted=true
-    read('mongols/detail').then(data=>{detail={shapes:areas(data,10000),routes:data.routes.map(r=>shape(r,10000,1))};draw()}).catch(()=>{wanted=false})
+    read('mongols/detail').then(data=>{detail={shapes:areas(data,10000),routes:data.routes.map(r=>way(r,10000))};draw()}).catch(()=>{wanted=false})
   }
   function base(ctx,view){
     if(!map)return

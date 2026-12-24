@@ -1,5 +1,6 @@
 import {begin,free,read,shape,strength,vector,vectors,write} from './vectorMap.js'
 import {language} from './i18n.js'
+import {rounded} from './curve.js'
 
 // Europe around 1400: realms, roads, named routes and towns. scripts/medieval.py builds the data.
 // renaissanceMap.js draws Europe in 1494 with it and gives its own notes and marks for towns.
@@ -36,7 +37,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
         realms:data.realms.map(([en,de,lon,lat,tint,rings])=>({en,de,at:[lon,lat],tint,rings:rings.map(r=>shape(r,1000))})),
         borders:data.borders.map(b=>shape(b,1000,1)),
         roads:data.roads.map(r=>shape(r,1000,1)),
-        routes:data.routes.map(([en,de,line])=>({en,de,line:shape(line,1000)})),
+        routes:data.routes.map(([en,de,line])=>({en,de,line:rounded(shape(line,1000))})),
         places:data.places.map(([rank,lon,lat,en,de,notes])=>({rank,en,de,notes,mark:style.mark(notes),points:[lon,lat]}))
       }
       for(const r of map.realms)r.reach=Math.max(0,...r.rings.map(x=>x.reach))

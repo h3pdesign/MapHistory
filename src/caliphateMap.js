@@ -1,5 +1,6 @@
 import {begin,free,read,shape,strength,vector,vectors,write} from './vectorMap.js'
-import {campaignMap,smooth} from './campaignMap.js'
+import {campaignMap} from './campaignMap.js'
+import {SEA,rounded} from './curve.js'
 import {language} from './i18n.js'
 
 // The Islamic world from 622 to 1258. Over long spans the map shows the conquests in three steps,
@@ -33,12 +34,7 @@ export function caliphateMap(draw){
         })})),
         conquests:data.conquests.map(rings=>outline(rings,1000)),
         regions:data.regions.map(([en,de,lon,lat,reach])=>({names:[en,de],at:[lon,lat],reach})),
-        routes:data.routes.map(([kind,from,en,de,line])=>{
-          const bent=smooth(shape(line,1000).points)
-          let x=0,y=0
-          const steps=bent.map((v,i)=>{const whole=Math.round(v*2000),step=whole-(i%2?y:x);if(i%2)y=whole;else x=whole;return step})
-          return {names:[en,de],kind,from,line:shape(steps,2000)}
-        }),
+        routes:data.routes.map(([kind,from,en,de,line])=>({names:[en,de],kind,from,line:rounded(shape(line,1000),kind==='l'?undefined:SEA)})),
         places:data.places.map(([rank,lon,lat,en,de,from,note,merk])=>({rank,names:[en,de||en],from,notes:[note,merk],points:[lon,lat]}))
       }
     }).catch(error=>{loading=null;throw error})

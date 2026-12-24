@@ -1,9 +1,10 @@
-import {geoInterpolate} from 'd3-geo'
 import {language} from './i18n.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {expeditions,loadExpedition} from './catalogue.js'
-import {courseSections} from './voyage.js'
+import {pieces} from './voyage.js'
 import {begin,course,free,strength,write} from './vectorMap.js'
+
+export {pieces}
 
 // Every drawn map, route and expedition of the visible years at once, for regions without a map of
 // their own. The maps come from src/maps, see span, box and routes there. Only maps in view load, once
@@ -39,22 +40,6 @@ export function yearsOf(text){
   const years=text.match(/\d+/g).map(n=>text.includes('BCE')?-n:+n)
   return [years[0],years.at(-1)]
 }
-// Short pieces with their mode of travel, so that a voyage across the date line does not tear.
-export function pieces(geometry){
-  return courseSections(geometry).flatMap(({mode,coordinates})=>{
-    const line=[coordinates[0]],out=[]
-    coordinates.slice(1).forEach((end,i)=>{
-      const arc=geoInterpolate(coordinates[i],end),steps=Math.ceil(arc.distance*180/Math.PI/2)
-      for(let k=1;k<=steps;k++){
-        const [lon,lat]=arc(k/steps),before=line.at(-1)[0]
-        line.push([lon+360*Math.round((before-lon)/360),lat])
-      }
-    })
-    for(let i=0;i<line.length-1;i+=16)out.push(Object.assign(course(line.slice(i,i+17)),{mode}))
-    return out
-  })
-}
-
 export function periodMap(draw,{maps,prepare,release}){
   const layers=new Map(),armies=new Map(),failed=new Set(),journeys=new Map(),batches=new Map(),boxes=new Map()
   let key='',shown=[],trips=[],rows=null,wanted=new Set(),timer,host,api
