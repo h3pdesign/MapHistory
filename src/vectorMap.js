@@ -3,24 +3,44 @@ import {geoNaturalEarth1Raw} from 'd3-geo'
 // Geometry shared by the drawn maps. Each shape becomes three numbers per point that turn
 // into screen coordinates without trigonometry, on the globe and on the flat map.
 const rad=Math.PI/180
-const middle=20
 // The opacity slider mainly fades the land. Lines and names stay readable from the middle on.
 export const strength=alpha=>Math.min(1,alpha*1.8)
 
 export function shape(numbers,unit,skip=0){
   const n=(numbers.length-skip)/2,points=new Float32Array(n*2)
-  let x=0,y=0,west=180,east=-180,south=90,north=-90
+  let x=0,y=0
   for(let i=0;i<n;i++){
     x+=numbers[skip+i*2];y+=numbers[skip+i*2+1]
-    const lon=x/unit,lat=y/unit
-    points[i*2]=lon;points[i*2+1]=lat
+    points[i*2]=x/unit;points[i*2+1]=y/unit
+  }
+  return measure(points,skip?numbers[0]:0)
+}
+// A shape from a list of longitude and latitude pairs.
+export function course(pairs){
+  const points=new Float32Array(pairs.length*2)
+  for(let i=0;i<pairs.length;i++){points[i*2]=pairs[i][0];points[i*2+1]=pairs[i][1]}
+  return measure(points,0)
+}
+// A net of lines every ten degrees in pieces of ten degrees, so that only those in view are drawn.
+export function graticule(){
+  const pieces=[],steps=Array.from({length:21},(_,i)=>i/2)
+  for(let lon=-180;lon<180;lon+=10)for(let lat=-90;lat<90;lat+=10){
+    if(Math.abs(lat+5)<80||lon%90===0)pieces.push(course(steps.map(d=>[lon,lat+d])))
+    if(lat>-90)pieces.push(course(steps.map(d=>[lon+d,lat])))
+  }
+  return pieces
+}
+function measure(points,kind){
+  let west=180,east=-180,south=90,north=-90
+  for(let i=0;i<points.length;i+=2){
+    const lon=points[i],lat=points[i+1]
     if(lon<west)west=lon
     if(lon>east)east=lon
     if(lat<south)south=lat
     if(lat>north)north=lat
   }
   // Half the diagonal, widened because the flat map stretches high latitudes.
-  return {points,centre:[(west+east)/2,(south+north)/2],reach:Math.hypot(east-west,north-south)*.8,kind:skip?numbers[0]:0}
+  return {points,centre:[(west+east)/2,(south+north)/2],reach:Math.hypot(east-west,north-south)*.8,kind}
 }
 export function vector(lon,lat,globe,out,i){
   if(globe){
@@ -38,6 +58,7 @@ export function vectors(item,globe){
   for(let i=0,j=0;i<points.length;i+=2,j+=3)vector(points[i],points[i+1],globe,out,j)
   return item[key]=out
 }
+const around=angle=>2*Math.PI*Math.round(angle/2/Math.PI)
 // Screen position for the current view. The third value is negative behind the globe.
 function viewer({projection,globe,lon,lat,tilt=0}){
   const s=projection.scale(),[cx,cy]=globe?projection.translate():projection([lon,0])
@@ -48,8 +69,11 @@ function viewer({projection,globe,lon,lat,tilt=0}){
       out[0]=cx+s*b;out[1]=cy-s*(cp*c-sp*a);out[2]=sp*c+cp*a
     }
   }
-  const turn=lon*rad+2*Math.PI*Math.round((middle-lon)/360),flat=Math.cos(tilt)*s
-  return (v,i,out)=>{out[0]=cx+s*(v[i]-turn)*v[i+1];out[1]=cy-flat*v[i+2];out[2]=1}
+  // Points lie within half a turn of the view. A shape passes the turn of its centre and stays whole.
+  const from=lon*rad,flat=Math.cos(tilt)*s
+  const place=(v,i,out,turn=around(v[i]-from))=>{out[0]=cx+s*(v[i]-from-turn)*v[i+1];out[1]=cy-flat*v[i+2];out[2]=1}
+  place.turn=item=>around(item.centre[0]*rad-from)
+  return place
 }
 
 export function screenPoint(point,view){
@@ -59,38 +83,60 @@ export function screenPoint(point,view){
   return out
 }
 
-const at=[0,0,0],spot=new Float32Array(3)
+const at=[0,0,0]
+// The middle of a shape, kept because every frame asks for it.
+function middle(item,globe){
+  const key=globe?'midRound':'midFlat'
+  if(!item[key])vector(...item.centre,globe,item[key]=new Float32Array(3),0)
+  return item[key]
+}
 export function begin(ctx,view){
   const place=viewer(view),{globe,w,h}=view,size=view.projection.scale()*rad
   const seen=item=>{
-    vector(...item.centre,globe,spot,0)
-    place(spot,0,at)
+    place(middle(item,globe),0,at)
     const r=item.reach*size+4
     return at[2]>-.3&&at[0]>-r&&at[0]<w+r&&at[1]>-r&&at[1]<h+r
   }
-  function line(item){
-    const v=vectors(item,globe),last=v.length-3
-    let x=0,y=0,open=false
+  // Which edges of the view a point lies beyond. Points in a row beyond the same edge
+  // add nothing to the picture, so only the last of them is kept.
+  const beyond=()=>(at[0]<-20?1:at[0]>w+20?2:0)|(at[1]<-20?4:at[1]>h+20?8:0)
+  // Dashes follow the length of a path, so only solid lines may leave out points.
+  function line(item,solid=false){
+    const v=vectors(item,globe),last=v.length-3,turn=place.turn?.(item)
+    let x=0,y=0,open=false,side=0,held=false
     for(let i=0;i<=last;i+=3){
-      place(v,i,at)
-      if(at[2]<0){open=false;continue}
+      place(v,i,at,turn)
+      if(at[2]<0){if(held)ctx.lineTo(x,y);open=held=false;continue}
+      const edge=solid?beyond():0
       if(!open)ctx.moveTo(at[0],at[1])
-      else if(i<last&&Math.abs(at[0]-x)+Math.abs(at[1]-y)<.8)continue
-      else ctx.lineTo(at[0],at[1])
-      x=at[0];y=at[1];open=true
+      else if(edge&side)held=true
+      else if(!held&&i<last&&Math.abs(at[0]-x)+Math.abs(at[1]-y)<.8)continue
+      else{
+        if(held)ctx.lineTo(x,y)
+        ctx.lineTo(at[0],at[1])
+        held=false
+      }
+      x=at[0];y=at[1];side=edge;open=true
     }
   }
   function ring(item){
-    const v=vectors(item,globe),{lon,projection}=view,[cx,cy]=projection.translate(),s=projection.scale()
-    let x=1e9,y=1e9,first=true
+    const v=vectors(item,globe),{projection}=view,[cx,cy]=projection.translate(),s=projection.scale(),turn=place.turn?.(item)
+    let x=1e9,y=1e9,first=true,side=0,held=false
     for(let i=0;i<v.length;i+=3){
-      place(v,i,at)
+      place(v,i,at,turn)
       // Move points behind the globe to its rim.
       if(at[2]<0){const k=s/(Math.hypot(at[0]-cx,at[1]-cy)||1);at[0]=cx+(at[0]-cx)*k;at[1]=cy+(at[1]-cy)*k}
-      if(!first&&Math.abs(at[0]-x)+Math.abs(at[1]-y)<.8)continue
-      first?ctx.moveTo(at[0],at[1]):ctx.lineTo(at[0],at[1])
-      x=at[0];y=at[1];first=false
+      const edge=beyond()
+      if(!first&&edge&side)held=true
+      else if(!first&&!held&&Math.abs(at[0]-x)+Math.abs(at[1]-y)<.8)continue
+      else{
+        if(held)ctx.lineTo(x,y)
+        first?ctx.moveTo(at[0],at[1]):ctx.lineTo(at[0],at[1])
+        held=false
+      }
+      x=at[0];y=at[1];side=edge;first=false
     }
+    if(held)ctx.lineTo(x,y)
     ctx.closePath()
   }
   return {place,size,seen,line,ring}
@@ -102,7 +148,13 @@ export async function read(file){
   return response.json()
 }
 // True where a box overlaps none of the boxes in use.
-export const free=(taken,[a,b,c,d])=>taken.every(([e,f,g,i])=>a>=g||c<=e||b>=i||d<=f)
+export function free(taken,[a,b,c,d]){
+  for(let i=0;i<taken.length;i++){
+    const box=taken[i]
+    if(a<box[2]&&c>box[0]&&b<box[3]&&d>box[1])return false
+  }
+  return true
+}
 export function write(ctx,text,x,y,ink,halo,width=3){
   ctx.strokeStyle=halo;ctx.lineWidth=width;ctx.strokeText(text,x,y)
   ctx.fillStyle=ink;ctx.fillText(text,x,y)

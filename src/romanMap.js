@@ -1,4 +1,4 @@
-import {begin,read,shape,strength,vector,vectors} from './vectorMap.js'
+import {begin,free as clear,read,shape,strength,vector,vectors} from './vectorMap.js'
 
 // The Roman Empire around 200 CE as lines and labels, so it stays sharp at every zoom.
 // scripts/rome.py builds the data.
@@ -76,7 +76,7 @@ export function romanMap(draw){
     const {size,place}=begin(ctx,view),{globe,w,h}=view,solid=strength(view.alpha)
     ctx.save()
     ctx.textBaseline='middle';ctx.lineJoin='round'
-    const taken=[...boxes],free=(a,b,c,d)=>taken.every(([e,f,g,i])=>a>=g||c<=e||b>=i||d<=f)
+    const taken=[...boxes],free=(...box)=>clear(taken,box)
     ctx.textAlign='center'
     const near=Math.max(0,Math.log2(size/8)),letters=Math.min(22,8.5+near*2.6)
     ctx.globalAlpha=solid*Math.max(.45,Math.min(.95,1.6-size/130))

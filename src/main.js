@@ -126,7 +126,9 @@ const openers={
   },
   async expeditions(link){
     await openAtlas(false)
+    if(query(link).has('route'))await atlas.openExpedition(query(link).get('route'))
     if(query(link).has('list')){
+      $('expeditions').querySelector('input[type=search]').value=query(link).get('q')||''
       $('chooseRoutes').click()
       pick('modeFilter',query(link).get('list'))
     }
