@@ -39,6 +39,10 @@ test('every history marker has dated bilingual detail and a public reference',as
   const known=(await Promise.all(Array.from({length:shelves},async(_,i)=>JSON.parse(await readFile(new URL(`../public/expeditions/index-${i}.json`,import.meta.url)))))).flat().map(r=>r.id)
   assert.deepEqual([...trips].sort(),known.sort())
 })
+test('the inventions layer covers the world, most of all Europe from 1700 to 1950',async()=>{
+  const all=(await records()).filter(r=>r[2].includes('9')),europe=all.filter(r=>r[0]>=1700&&r[0]<=1950&&r[2].includes('U'))
+  assert.ok(all.length>=1000&&europe.length>all.length/2,all.length+' '+europe.length)
+})
 test('clusters keep every event, spread apart and open up when zooming in',async()=>{
   const ranked=(await records()).sort(byRank)
   let last=0
