@@ -284,6 +284,7 @@ def today(year):
     if year < 1992:
         join('Russia', 'Kazakhstan', 'Kyrgyzstan', 'Tajikistan', 'Uzbekistan', 'Turkmenistan')
         rows['Soviet Union'] = rows.pop('Russia')
+        names['Bangladesh'] = 'Bangladesh (East Pakistan until 1971)', 'Bangladesch (bis 1971 Ostpakistan)', '', ''
     if year > 1998: join('China', 'Hong Kong S.A.R.', 'Macao S.A.R')
     rows['Disputed'] = solid(disputed & rows['China'])
     rows['China'] = solid(rows['China'] - disputed)
@@ -331,7 +332,8 @@ def build(stage):
     small = {n for n, a in areas if a.area < .5}
     heads = [[*(('', '') if n in small else rows[n][1:3]), *(rows[n][4] or middle(a)), tint[n]] for n, a in areas]
     for suffix, unit, tolerance, least in (('', 1000, .03, 1e-2), ('-detail', 10000, .01, 2e-3)):
-        simple = shapely.coverage_simplify([solid(a) for _, a in areas], tolerance)
+        # Points along the straight edges of the window, so that these follow their parallel on the globe and fade evenly.
+        simple = shapely.segmentize(shapely.coverage_simplify([solid(a) for _, a in areas], tolerance), 1.5)
         data = dict(shapes=[[i, 0, rings(a, unit, least)] for i, a in enumerate(simple)])
         if not suffix:
             data.update(states=heads, lands=[[en, de, *map(float, at.split(','))] for span, en, de, at in lands if int(span.split()[0]) <= stage[2] and stage[1] <= int(span.split()[1])])
