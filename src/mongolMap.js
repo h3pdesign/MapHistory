@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vector,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vector,vectors,town,write} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
@@ -100,7 +100,10 @@ export function mongolMap(draw){
         if(p.rank<low||p.rank>high||size<steps[p.rank]||named>=120||p.from>Math.max(year,view.years?.[1]<=1400?view.years[1]:0)||p.to<year)continue
         place(vectors(p,globe),0,at)
         const [x,y,z]=at,r=[3.8,3.1,2.5][p.rank]
-        if(z<.05||x<4||x>w-4||y<4||y>h-4||!free(taken,[x-r,y-r,x+r,y+r]))continue
+        if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
+        const mark=town(view,p,x,y,r)
+        if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+        mark.drawn=true
         taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath()
         if(p.kind==='c')ctx.rect(x-r,y-r,2*r,2*r)
@@ -115,7 +118,7 @@ export function mongolMap(draw){
         for(const [left,mid] of [[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-tall-1],[x-wide/2,y+r+type*.8]]){
           const box=[left-2,mid-type/2-2,left+wide+2,mid+tall]
           if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(taken,box))continue
-          taken.push(box);named++
+          taken.push(mark.box=box);named++
           write(ctx,name,left,mid,ink.text,ink.halo)
           if(more){ctx.font=`italic ${type-1.5}px ${serif}`;write(ctx,more,left,mid+type,ink.realm,ink.halo)}
           break

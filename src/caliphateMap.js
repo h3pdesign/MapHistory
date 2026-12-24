@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vector,vectors,write,veil} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vector,vectors,town,write,veil} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {SEA,rounded} from './curve.js'
 import {language} from './i18n.js'
@@ -159,7 +159,10 @@ export function caliphateMap(draw){
       if(p.from>end)continue
       place(vectors(p,globe),0,at)
       const [x,y,z]=at,r=[3.8,3,2.4][p.rank]*(size>60?1.2:1),type=[13,12,11.5][p.rank]
-      if(z<.05||x<4||x>w-4||y<4||y>h-4||!free(taken,[x-r,y-r,x+r,y+r]))continue
+      if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
+      const mark=town(view,p,x,y,r)
+      if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+      mark.drawn=true
       taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
       ctx.beginPath();ctx.arc(x,y,r,0,7)
       ctx.fillStyle=p.rank?ink.halo:ink.capital;ctx.fill()
@@ -174,7 +177,7 @@ export function caliphateMap(draw){
       for(const [left,mid] of [[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-low-1],[x-wide/2,y+r+type*.8]]){
         const box=[left-2,mid-type/2-2,left+wide+2,mid+low]
         if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(taken,box))continue
-        taken.push(box);named++
+        taken.push(mark.box=box);named++
         write(ctx,name,left,mid,ink.text,ink.halo)
         if(note){ctx.font=`italic ${type-1.5}px ${serif}`;write(ctx,note,left,mid+type,ink.realm,ink.halo)}
         break

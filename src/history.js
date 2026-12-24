@@ -1,6 +1,7 @@
 import {areaGroups,areas,closest,covering,related} from './maps.js'
 import {placeCard} from './placeCard.js'
 import {routeCard,spanText} from './routeCard.js'
+import {townCard,townLine,townRecord,townUnder} from './townCard.js'
 import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Route,ArrowRight,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
@@ -73,14 +74,14 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   tip.className='eventTip'
   tip.hidden=true
   card.hidden=true
-  card.innerHTML='<button id="hideEvent"></button><div class="placePicker"></div><div class="placeBody"></div>'
+  card.innerHTML='<button id="hideEvent"></button><div class="placePicker"></div><div class="placeBody"></div><button class="aboutTown" hidden></button>'
   map.append(markers,tip,card)
   const q=id=>el.querySelector('#'+id)
   const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents'),inventions=q('inventions')
   const scrub=q('eventScrub'),play=q('eraPlay'),results=q('historyResults'),count=q('historyCount')
   for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
   const lanes=q('eraLanes'),overview=q('eraOverview')
-  let range=null,preset=false,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,listed=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null,topic='',routed=null
+  let range=null,preset=false,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,listed=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null,topic='',routed=null,tags=[]
   const region=()=>areas.find(a=>a.id===area.value)
   function home(){
     camera(...region().view)
@@ -219,6 +220,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       stop()
       choose(item,group,false)
     },note,line)
+    aboutTown()
   }
   // Routes of the map near a tap: one opens at once, several as a list. No route closes the card of the last.
   function openRoutes(found,current=found.length===1?found[0]:null){
@@ -233,7 +235,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     card.onpointerdown=stop
     card.style.setProperty('--tone',(current||found[0]).about.colour)
     const name=({about})=>t(...about.names),when=({about:{dates,years}})=>dates?t(...dates):years?spanText(years):''
-    placeCard(card,found,current,item=>when(item)+' · '+name(item),item=>openRoutes(found,item),(section,{about,theme})=>routeCard(section,{about,theme},{
+    placeCard(card,found,current,item=>when(item)+' · '+name(item),item=>openRoutes(found,item),(section,{about,theme})=>about.place?townCard(section,{about}):routeCard(section,{about,theme},{
       events:records,row:line,details:routes.details,
       choose:row=>{stop();choose(row,[row],false)},
       follow:id=>{stop();routes.play(id)},open:id=>{stop();routes.open(id)},
@@ -248,6 +250,21 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       b.append(badge,text)
     })
     draw()
+  }
+  // The marker of an event covers the town below it. The card and the name beside the marker lead there.
+  const below=({x,y,half,r})=>townUnder(routes.towns(),{x,y,half,names:[r[7],r[8]].map(name=>name.split(' · ')[0])})
+  function townAt(x,y){
+    const tag=tags.find(({box:[a,b,c,d]})=>x>=a&&x<=c&&y>=b&&y<=d),town=tag&&below(tag)
+    return town&&town.about.names.some(name=>name===tag.r[7].split(' · ')[0]||name===tag.r[8].split(' · ')[0])?town:undefined
+  }
+  function aboutTown(){
+    const more=card.querySelector('.aboutTown'),top=selected||listed?.[0]
+    const spot=!card.hidden&&top&&pool.find(b=>!b.hidden&&b.group.includes(top)),town=spot?below({...spot.spot,half:spot.half,r:top}):null
+    if(more.town===town?.about.place&&more.language===language)return
+    Object.assign(more,{town:town?.about.place,language,hidden:!town})
+    if(!town)return
+    more.replaceChildren(t('About ','Über ')+t(...town.about.names),createElement(ArrowRight))
+    more.onclick=()=>openRoutes([town])
   }
   async function note(section,row){
     section.innerHTML='<small></small><h2></h2><p></p><div class="tripLinks" hidden><a class="openRoute" hidden></a><button class="followRoute" hidden></button><a class="openRoute" hidden></a></div><a target="_blank" rel="noopener" hidden></a>'
@@ -618,15 +635,31 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     showCard(ordered)
     if(items.length>12&&angle*button.scale*closer/zoom>60)camera(...point,closer)
   }
+  function showTip({x,y}){
+    tip.hidden=false
+    const w=tip.offsetWidth,h=tip.offsetHeight
+    tip.style.left=Math.max(8,Math.min(map.clientWidth-w-8,x-w/2))+'px'
+    tip.style.top=(y>h+28?y-h-22:y+22)+'px'
+  }
+  // Short information on the town under the mouse. The same town again changes nothing.
+  let peeked
+  function peek(town){
+    if(peeked?.about.place===town?.about.place&&!(town&&tip.hidden))return
+    peeked=town
+    tip.hidden=true
+    if(town)townRecord(town.about.place).then(record=>{
+      if(peeked!==town)return
+      tip.replaceChildren(make('strong',t(...town.about.names)),make('small',townLine(record)))
+      tip.style.setProperty('--tone',town.about.colour)
+      showTip(town.mark)
+    })
+  }
   function hint(button){
     const r=button.row,n=button.group.length
     tip.replaceChildren(make('small',date(r)+' · '+place(r)),make('strong',title(r)))
     if(n>1)tip.append(make('small',t('and '+(n-1)+' more nearby · click for the list','und '+(n-1)+' weitere in der Nähe · Klick öffnet die Liste')))
     tip.style.setProperty('--tone',categories[r[3]][2])
-    tip.hidden=false
-    const {x,y}=button.spot,w=tip.offsetWidth,h=tip.offsetHeight
-    tip.style.left=Math.max(8,Math.min(map.clientWidth-w-8,x-w/2))+'px'
-    tip.style.top=(y>h+28?y-h-22:y+22)+'px'
+    showTip(button.spot)
   }
   function marker(){
     const button=make('button')
@@ -659,6 +692,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       b.hidden=false
       b.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)'
       b.spot={x,y}
+      b.half=wide/2
       b.scale=scale
       shown.push({x,y,r,chosen,half:wide/2,weight:chosen?1e9:r[4]*1e4+items.length})
       if(b.group===items&&b.row===r&&b.chosen===chosen&&b.language===language)continue
@@ -685,6 +719,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   // Returns the areas in use so that a map below can keep its names clear of them.
   function names(ctx,shown,w,h){
     const boxes=shown.map(({x,y,half})=>[x-half-2,y-half-2,x+half+2,y+half+2])
+    tags=[]
     boxes.push([0,0,90,100],[w-70,h-210,w,h],[0,h-36,250,h])
     ctx.textBaseline='middle'
     ctx.lineJoin='round'
@@ -697,6 +732,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
         if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2)continue
         if(boxes.some(([a,b,c,d])=>box[0]<c&&box[2]>a&&box[1]<d&&box[3]>b))continue
         boxes.push(box)
+        tags.push({x,y,half,r,box})
         ctx.strokeStyle='#f7fbf4d9';ctx.lineWidth=3.2;ctx.strokeText(label,left,mid)
         ctx.fillStyle='#16302a';ctx.fillText(label,left,mid)
         break
@@ -756,7 +792,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     labels()
     if(visible){list();heading();paintLanes();if(selected)choose(selected,group,false);else{if(listed)showCard(listed);if(routed)openRoutes(routed.found,routed.current);draw()}}
   })
-  return {render,home,years:span,openRoutes,route:()=>routed?.current?.about,
+  return {render,home,years:span,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     // Limits the timeline to these years, or shows all of them. Returns the visible years.
     setYears(lo,hi){
       stop()
