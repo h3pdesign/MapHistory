@@ -18,8 +18,8 @@ INDEX,NOTES = 2048,64
 # Seven Years' War, French Revolution (0), Denmark (6), Louis XIV (8). 9 marks inventions. Small letters: r Russian Empire, g Britain and Scotland, p Prussia,
 # a Arctic, s Antarctica, i Spanish, Portuguese and Dutch expansion, e British expansion overseas,
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
-# k crusades and crusader states, m megalithic sites, n naval battles.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmn'
+# k crusades and crusader states, m megalithic sites, n naval battles, y Khmer Empire and Thailand.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmny'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -148,17 +148,20 @@ for i,r in enumerate(events):
 def concerns(r,*words):return any(w in t for t in r[9:13] for w in words)
 # Prussia: the lands of the Teutonic Order, Brandenburg and Prussia in the borders of the year, see scripts/prussia.py.
 PRUSSIAN='Prussia','Preuß','Brandenburg','Hohenzollern','Teutonic','Deutscher Orden','Deutschen Orden'
-stages=[]
-for name,first,last,*_ in json.loads((root/'public/prussia/map.json').read_text())['stages']:
-    data=json.loads((root/f'public/prussia/{name}.json').read_text())
-    rings=[]
-    for state,_,shapes in data['shapes']:
-        # Tints 0 to 4 are those of the Order, Brandenburg and Prussia.
-        if data['states'][state][4]<5:rings+=[[(x/1000,y/1000) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))] for r in shapes]
-    stages.append((first,last,rings))
-def prussian(year,x,y):
-    rings=next((s[2] for s in stages if s[0]<=year<=s[1]),[])
-    return sum((b>y)!=(d>y) and x<(c-a)*(y-b)/(d-b)+a for r in rings for (a,b),(c,d) in zip(r,r[1:]+r[:1]))%2==1
+def realm(folder):
+    """Tells whether a place lay in the lands of a map whose borders follow the timeline. Tints 0 to 4 are those of the country itself."""
+    stages=[]
+    for name,first,last,*_ in json.loads((root/f'public/{folder}/map.json').read_text())['stages']:
+        data=json.loads((root/f'public/{folder}/{name}.json').read_text())
+        rings=[]
+        for state,_,shapes in data['shapes']:
+            if data['states'][state][4]<5:rings+=[[(x/1000,y/1000) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))] for r in shapes]
+        stages.append((first,last,rings))
+    def inside(year,x,y):
+        rings=next((s[2] for s in stages if s[0]<=year<=s[1]),[])
+        return sum((b>y)!=(d>y) and x<(c-a)*(y-b)/(d-b)+a for r in rings for (a,b),(c,d) in zip(r,r[1:]+r[:1]))%2==1
+    return inside
+prussian=realm('prussia')
 for i,r in enumerate(events):
     add=''
     if 330<=r[0]<=1453 and (19<=r[5]<=45 and 34.5<=r[6]<=45.5 or concerns(r,'Byzant','Constantinople')):add+='B'
@@ -234,6 +237,12 @@ crusading=re.compile(r"\b(?:C|c)rusad|Templar|Hospitaller|Saladin|Teutonic Order
 for i,r in enumerate(events):
     if 'k' not in r[2] and r[3]!='x' and '9' not in r[2] and 1095<=r[0]<=1530 and (32<=r[5]<=39.5 and 29.2<=r[6]<=38 and r[0]<=1522 or crusading.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'k',*r[3:])
+# The Khmer Empire and Thailand: their lands in the borders of the year, see scripts/siam.py, and events elsewhere that name them.
+siamese=re.compile(r"\bSiam(?:ese)?\b(?! cat| twin)|\bThai(?:land)?\b|\bKhmer|\bCambodia|\bAngkor")
+held=realm('siam')
+for i,r in enumerate(events):
+    if 'y' not in r[2] and r[3]!='x' and '9' not in r[2] and (siamese.search(r[9]+' '+r[11]) or r[0]>=50 and held(r[0],r[5],r[6])):
+        events[i]=(*r[:2],r[2]+'y',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)

@@ -1,0 +1,56 @@
+SmBanChiang 103.236 17.407 Ban Chiang
+SmOcEo 105.146 10.253 Oc Eo
+SmAngkorBorei 104.980 10.995 Angkor Borei
+SmSambor 105.043 12.871 Sambor Prei Kuk
+SmSiThep 101.144 15.467 Si Thep
+SmPakHin 104.750 16.570 Savannakhet
+SmNhaTrang 109.196 12.265 Po Nagar, Nha Trang
+SmPreiNokor 105.640 11.940 Banteay Prei Nokor
+SmKulen 104.110 13.580 Phnom Kulen
+SmBakong 103.974 13.336 Bakong, Roluos
+SmBakheng 103.856 13.424 Phnom Bakheng, Angkor
+SmPreahVihear 104.680 14.391 Preah Vihear
+SmKohKer 104.537 13.783 Koh Ker
+SmPreRup 103.921 13.435 Pre Rup, Angkor
+SmBanteaySrei 103.963 13.599 Banteay Srei
+SmTaKeo 103.8825 13.4447 Ta Keo, Angkor
+SmLopburi 100.614 14.799 Lopburi
+SmWestBaray 103.800 13.435 West Baray, Angkor~Westlicher Baray, Angkor
+SmSdokKakThom 102.737 13.843 Sdok Kak Thom
+SmBaphuon 103.856 13.444 Baphuon, Angkor
+SmPhimai 102.494 15.221 Phimai
+SmAngkorWat 103.867 13.412 Angkor Wat
+SmNgheAn 105.692 18.673 Nghe An
+SmVijaya 109.066 13.925 Vijaya
+SmAngkor 103.866 13.430 Angkor
+SmAngkorThom 103.859 13.446 Angkor Thom
+SmTaProhm 103.889 13.435 Ta Prohm, Angkor
+SmPreahKhan 103.872 13.462 Preah Khan, Angkor
+SmBayon 103.859 13.441 Bayon, Angkor
+SmSukhothai 99.704 17.017 Sukhothai
+SmLamphun 99.003 18.578 Lamphun
+SmChiangMai 98.987 18.788 Chiang Mai
+SmAyutthaya 100.561 14.352 Ayutthaya
+SmKamphaengPhet 99.522 16.488 Kamphaeng Phet
+SmPhnomPenh 104.917 11.565 Phnom Penh
+SmPhitsanulok 100.262 16.824 Phitsanulok
+SmLovek 104.745 11.878 Lovek
+SmMueangKhraeng 97.050 17.350 Mueang Khraeng, near the Sittaung~Mueang Khraeng, nahe dem Sittaung
+SmNongSarai 99.900 14.620 Nong Sarai, Suphan Buri
+SmMueangHang 98.940 20.480 Mueang Hang
+SmPatani 101.250 6.870 Patani
+SmChanthaburi 102.105 12.610 Chanthaburi
+SmThonburi 100.488 13.744 Thonburi
+SmVientiane 102.606 17.963 Vientiane
+SmBangkok 100.492 13.751 Bangkok
+SmKanchanaburi 99.246 14.039 Kanchanaburi
+SmBattambang 103.198 13.102 Battambang
+SmKedah 100.370 6.120 Kedah
+SmOudong 104.744 11.824 Oudong
+SmWaGhor 99.870 11.650 Wa Ko
+SmPaknam 100.580 13.545 Paknam
+SmSiemReap 103.860 13.362 Siem Reap
+SmKwai 98.553 14.720 Konkoita, Burma Railway~Konkoita, Birma-Eisenbahn
+SmFishHook 106.150 11.900 Kampong Cham, border~Kampong Cham, Grenze
+SmTuolSleng 104.918 11.549 Tuol Sleng, Phnom Penh
+SmPhuket 98.260 8.700 Khao Lak
