@@ -345,8 +345,28 @@ def pieces(rows, rounded):
 
 # Statuses within the Empire, whose border src/empireBorder.js draws on the maps of other themes.
 INSIDE = set('ehbwspgmco')
+def filled(own):
+    """The land of these areas together, with the small gaps between them closed."""
+    rings = []
+    for i in own:
+        for ring in coarse[0][i]:
+            line = np.cumsum(np.array(ring).reshape(-1, 2), axis=0) / 1000
+            if len(line) > 3: rings.append(shapely.Polygon(line).buffer(0))
+    # A ring within another is a hole.
+    whole = shapely.Polygon()
+    for ring in sorted(rings, key=lambda r: -r.area): whole = whole.symmetric_difference(ring)
+    whole = whole.buffer(.06, quad_segs=2).buffer(-.06, quad_segs=2) & land
+    return [shapely.Polygon(p.exterior, [h for h in p.interiors if shapely.Polygon(h).area > .15]) for p in parts(whole, 'Polygon')]
+def outline(own):
+    """The border of the Empire from the areas of its stage, without the coast and small exclaves."""
+    border = unary_union([p.boundary for p in filled(own) if p.area > .05]).simplify(.015) - shore
+    return [pack(l.coords, 1000) for l in merged([border]) if l.length > .06]
+def outside(borders, unit, near):
+    """The borders without the edges of small gaps in the middle of a stage."""
+    return [b for b in borders if b[0] >= 0 or near[b[1]].intersects(LineString(np.cumsum(np.array(b[2:]).reshape(-1, 2), axis=0) / unit).interpolate(.5, normalized=True))]
+
 def stage(index):
-    """One stage: its rows with names, its areas and borders twice, and the border of the Empire."""
+    """One stage: its rows with names, and its areas and borders twice."""
     first, last, make, rounded = STAGES[index]
     rows = fit(make())
     drawn = pieces(rows, rounded)
@@ -359,21 +379,31 @@ def stage(index):
     for i, (status, en, de, area) in enumerate(rows):
         own = best.get(en, (0, -1))
         named.append([first, last, status, i, *([en, de, round(own[2][0], 2), round(own[2][1], 2)] if own[1] == i else ['', '', 0, 0])])
-    within = [r[0] in INSIDE for r in rows]
-    outer = [line for a, b, *line in drawn[0][1] if within[b] != (a >= 0 and within[a])] if 962 <= first < 1806 else []
-    return named, drawn, [first, last, outer]
+    return named, drawn
 
-map_rows, coarse, fine, empire_rows = [], ([], []), ([], []), []
+map_rows, coarse, fine = [], ([], []), ([], [])
 only = [int(a) for a in sys.argv[2:]]
 with multiprocessing.get_context('fork').Pool() as pool:
-    for named, drawn, limits in pool.imap(stage, [i for i, s in enumerate(STAGES) if not only or s[0] in only]):
+    for named, drawn in pool.imap(stage, [i for i, s in enumerate(STAGES) if not only or s[0] in only]):
         start = len(coarse[0])
         for (areas, borders), target in zip(drawn, (coarse, fine)):
             target[0].extend(areas)
             target[1].extend([a if a < 0 else a + start, b + start, *line] for a, b, *line in borders)
         map_rows += [[*r[:3], [start + r[3]], *r[4:]] for r in named]
-        if limits[2]: empire_rows.append(limits)
-        print(limits[0], len(named), ', '.join(r[4] for r in named if r[4])[:150], flush=True)
+        print(named[0][0], len(named), ', '.join(r[4] for r in named if r[4])[:150], flush=True)
+
+print('border of the Empire')
+together = defaultdict(list)
+for first, last, status, own, *_ in map_rows: together[first] += own
+edge = {}
+for own in together.values():
+    edges = shapely.prepared.prep(unary_union([p.boundary for p in filled(own)]).buffer(.03))
+    for i in own: edge[i] = edges
+coarse, fine = (coarse[0], outside(coarse[1], 1000, edge)), (fine[0], outside(fine[1], 10000, edge))
+inside = defaultdict(list)
+for first, last, status, own, *_ in map_rows:
+    if 962 <= first < 1806 and status in INSIDE: inside[first, last] += own
+empire_rows = [[*years, outline(own)] for years, own in sorted(inside.items())]
 
 print('roads and towns')
 region = box(4.2, 46.8, 17.5, 55.1)

@@ -4,14 +4,14 @@ import {language} from './i18n.js'
 // The border of the Holy Roman Empire in the last visible year, over every map of its time that shows Central
 // Europe. atlas.js adds it by span and box, so a new map needs nothing. In a map file, empire:false leaves it out
 // and empire:'line' draws it without the name, where the map already names the Empire.
-// The view of all maps has the Empire from the map of German history. scripts/germany.py builds public/germany/empire.json.
+// The view of all maps has the Empire from the areas of German history. scripts/germany.py builds public/germany/empire.json.
 const FIRST=962,LAST=1805,CORE=[5,45,17,54.6]
 const gold='#8a5a00',halo='#fbf5e4'
 // Places for the name, the first with room wins.
 const spots=[[10.2,51.2],[9.6,49.2],[10.4,53],[12.2,48.2],[8.4,51.9],[13,51.6]].map(points=>({points}))
 
-export function hasEmpire({id,span,box,empire,over,joined}){
-  if(empire===false||id==='germany'||over||joined||!span||!box)return false
+export function hasEmpire({span,box,empire,over,joined}){
+  if(empire===false||over||joined||!span||!box)return false
   return span[0]<=LAST&&span[1]>=FIRST&&box[0]<CORE[2]&&box[2]>CORE[0]&&box[1]<CORE[3]&&box[3]>CORE[1]
 }
 // The year whose border a map shows: its last visible year, within the years that the map describes.
@@ -34,7 +34,10 @@ export function withEmpire(map,draw,{span,empire}){
     map.base(ctx,view)
     const shown=lines(view)
     if(!shown)return
-    const {size,seen,line}=begin(ctx,view),wide=Math.min(3,1.4+Math.max(0,Math.log2(size/8))*.3)
+    const {size,seen,line}=begin(ctx,view)
+    // The border is known to ten kilometres or so, so close views leave it out.
+    if(size>400)return
+    const wide=Math.min(3,1.4+Math.max(0,Math.log2(size/8))*.3)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     ctx.beginPath()
@@ -44,8 +47,10 @@ export function withEmpire(map,draw,{span,empire}){
     ctx.restore()
   }
   function places(ctx,view,boxes=[]){
+    if(empire!=='line'&&lines(view))label(ctx,view,boxes)
     map.places?.(ctx,view,boxes)
-    if(empire==='line'||!lines(view))return
+  }
+  function label(ctx,view,boxes){
     const {size,place}=begin(ctx,view),{globe,w,h}=view
     if(size<9||size>160)return
     ctx.save()

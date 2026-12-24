@@ -6,8 +6,8 @@ const root=new URL('../',import.meta.url)
 const maps=(await Promise.all((await readdir(new URL('src/maps',root))).map(async file=>(await import('./maps/'+file)).default))).filter(m=>m.load)
 test('the Empire lies on every map of its time that shows Central Europe',()=>{
   const found=maps.filter(hasEmpire).map(m=>m.id)
-  for(const id of ['medieval','renaissance','thirty','louis','northern','sevenyears','napoleon','denmark','france','prussia'])assert.ok(found.includes(id),id)
-  for(const id of ['germany','ww1','rome200','india','revolution','migrations'])assert.ok(!found.includes(id),id)
+  for(const id of ['germany','medieval','renaissance','thirty','louis','northern','sevenyears','napoleon','denmark','france','prussia'])assert.ok(found.includes(id),id)
+  for(const id of ['ww1','rome200','india','revolution','migrations'])assert.ok(!found.includes(id),id)
 })
 test('its border follows the last visible year within the years of the map',()=>{
   assert.equal(empireYear([1300,1469],[1000,2026]),1469)
