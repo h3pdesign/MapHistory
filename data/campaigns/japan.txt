@@ -46,6 +46,8 @@ C a 1086-1087 | Minamoto no Yoshiie | Minamoto no Yoshiie | 1086â€“1087 | 1086â€
 + shogun/nobunaga
 + shogun/hideyoshi
 + shogun/tensho
++ imjin/first | K=K
++ imjin/second | K=K
 + shogun/sekigahara1600
 + shogun/ryukyu1609
 + shogun/hasekura

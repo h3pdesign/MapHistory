@@ -227,7 +227,11 @@ export function kingdomMap(draw,folder,close=folder){
         if(p.kind==='c')ctx.rect(x-r*.85,y-r*.85,r*1.7,r*1.7)
         else if(p.kind==='f'){ctx.moveTo(x,y-r*1.2);ctx.lineTo(x+r*1.2,y);ctx.lineTo(x,y+r*1.2);ctx.lineTo(x-r*1.2,y);ctx.lineTo(x,y-r*1.2)}
         else if(p.kind==='m'||p.kind==='b'){ctx.rect(x-1.2,y-r*1.4,2.4,r*2.8);ctx.rect(x-r,y-r*.9,2*r,2.4)}
-        // A torii gate for the temples and shrines of Japan, crossed lines for a battlefield.
+        // A pagoda for Buddhist temples, a single roof for Confucian academies and shrines.
+        else if(p.kind==='p'||p.kind==='a')(p.kind==='p'?[-1.5,.1]:[-.8]).forEach(top=>{
+          ctx.moveTo(x,y+r*top);ctx.lineTo(x+r*1.5,y+r*(top+.95));ctx.lineTo(x+r*.7,y+r*(top+.95));ctx.lineTo(x+r*.7,y+r*(top+1.6));ctx.lineTo(x-r*.7,y+r*(top+1.6));ctx.lineTo(x-r*.7,y+r*(top+.95));ctx.lineTo(x-r*1.5,y+r*(top+.95));ctx.closePath()
+        })
+        // A torii gate for the shrines of Japan, crossed lines for a battlefield.
         else if(p.kind==='s'){ctx.rect(x-r*1.4,y-r*1.2,r*2.8,1.8);ctx.rect(x-r,y-r*.2,2*r,1.2);ctx.rect(x-r*.9,y-r*1.2,1.6,r*2.5);ctx.rect(x+r*.9-1.6,y-r*1.2,1.6,r*2.5)}
         else if(p.kind==='x'){const a=r*1.2,b=r*.8;for(const s of [1,-1]){ctx.moveTo(x-s*a,y-b);ctx.lineTo(x-s*b,y-a);ctx.lineTo(x+s*a,y+b);ctx.lineTo(x+s*b,y+a);ctx.closePath()}}
         else ctx.arc(x,y,r,0,7)

@@ -105,13 +105,18 @@ J j 1584-1585 | Four boys from Kyushu | Vier Jungen aus Kyūshū | September 158
 J s 1585 | Four boys from Kyushu | Vier Jungen aus Kyūshū | February–March 1585 | Februar–März 1585 | Alicante -0.45,38.3; Livorno 10.25,43.53
 J j 1585 | Four boys from Kyushu | Vier Jungen aus Kyūshū | March 1585 | März 1585 | Livorno 10.31,43.55; Pisa 10.4,43.72; Florence 11.25,43.77; Siena 11.33,43.32; Rome 12.48,41.9
 
++ imjin/first | J=T
++ imjin/second | J=T
+
 = sekigahara1600 | 1600 | 137,35.8,17 | 1600 Sekigahara | 1600 Sekigahara
 E a | Tokugawa Ieyasu | Tokugawa Ieyasu | July–October 1600 | Juli–Oktober 1600 | Osaka 135.51,34.68; Fushimi 135.777,34.94; Nagoya 136.9,35.17; Sunpu 138.385,34.975; Edo 139.75,35.69; Oyama 139.8,36.31; Edo 139.75,35.69; Sunpu 138.385,34.975; Kiyosu 136.844,35.217; Gifu 136.76,35.43; Akasaka 136.58,35.39; Sekigahara 136.46,35.37
 E a | Vanguard of Fukushima and Ikeda | Vorhut unter Fukushima und Ikeda | September 1600 | September 1600 | Oyama 139.8,36.31; Sunpu 138.385,34.975; Kiyosu 136.844,35.217; Gifu 136.76,35.43; Akasaka 136.58,35.39
 E a | Tokugawa Hidetada arrives late | Tokugawa Hidetada kommt zu spät | October 1600 | Oktober 1600 | Utsunomiya 139.883,36.56; Takasaki 139.0,36.32; Karuizawa 138.6,36.35; Ueda 138.245,36.404; Shiojiri 137.95,36.11; Kiso 137.66,35.84; Ōtsu 135.86,35.01
 W a | Ishida Mitsunari and Ukita Hideie | Ishida Mitsunari und Ukita Hideie | August–October 1600 | August–Oktober 1600 | Osaka 135.51,34.68; Fushimi 135.777,34.94; Ōtsu 135.86,35.01; Sekigahara 136.46,35.37; Ōgaki 136.61,35.36; Sekigahara 136.46,35.37
 W a | Naoe Kanetsugu for the Uesugi | Naoe Kanetsugu für die Uesugi | October–November 1600 | Oktober–November 1600 | Yonezawa 140.105,37.91; Hataya 140.21,38.24; Hasedō 140.275,38.205
-W r | Shimazu Yoshihiro | Shimazu Yoshihiro | October–November 1600 | Oktober–November 1600 | Sekigahara 136.46,35.37; Suzuka Pass 136.33,34.89; Nara 135.83,34.685; Sakai 135.47,34.58; Hyūga 131.42,31.91; Kagoshima 130.55,31.6
+W r | Shimazu Yoshihiro | Shimazu Yoshihiro | October–November 1600 | Oktober–November 1600 | Sekigahara 136.46,35.37; Suzuka Pass 136.33,34.89; Nara 135.83,34.685; Sakai 135.47,34.58
+W s | Shimazu Yoshihiro | Shimazu Yoshihiro | October–November 1600 | Oktober–November 1600 | Sakai 135.44,34.58; Hyūga 131.48,31.91
+W r | Shimazu Yoshihiro | Shimazu Yoshihiro | October–November 1600 | Oktober–November 1600 | Hyūga 131.42,31.91; Kagoshima 130.55,31.6
 
 = ryukyu1609 | 1609 | 129,28.9,15 | 1609 Satsuma takes Ryukyu | 1609 Satsuma nimmt Ryūkyū
 S s | Kabayama Hisataka | Kabayama Hisataka | April–May 1609 | April–Mai 1609 | Yamagawa 130.64,31.2; Amami 129.4,28.35; Tokunoshima 128.95,27.75; Okinoerabu 128.6,27.37; Unten 127.98,26.7

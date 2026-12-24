@@ -282,3 +282,58 @@ japan|Ueno 1868|=Edo is handed over without a fight
 japan|Tabaruzaka 1877|=Battle of Tabaruzaka
 japan|Shiroyama 1877|=Saigō dies at Shiroyama
 japan|Fujigawa 1180|=Yoritomo makes Kamakura his seat
+korea|Amsa-dong|=Comb pottery at Amsa-dong
+korea|Gosan-ri|=Early pottery at Gosan-ri
+korea|Bangudae rock carvings|=Whale hunt on the rocks of Bangudae
+korea|Dolmens of Ganghwa|=Dolmens of Ganghwa
+korea|Onyeo Mountain (Jolbon)|=Traditional founding of Goguryeo
+korea|Anak Tomb No. 3|=A painted tomb at Anak
+korea|Tomb of King Muryeong|=Tomb of King Muryeong
+korea|Neungsan-ri royal tombs|=Baekje moves its capital to Sabi
+korea|Sanggyeong, capital of Balhae|=Balhae’s great capital Sanggyeong
+korea|Pungnap, capital of Baekje|=Fall of Hanseong
+korea|Anhak Palace|=Pyongyang becomes Goguryeo’s capital
+korea|Busosanseong|=Fall of Baekje
+korea|Manwoldae Palace|=Kaesong becomes the capital
+korea|Gyeongbokgung|=Gyeongbokgung, palace of the new dynasty
+korea|Changdeokgung|=Changdeokgung Palace
+korea|Namhansanseong|=Siege of Namhansanseong
+korea|Hwaseong|=Hwaseong Fortress
+korea|Ulsan Japanese castle|=Winter siege of Ulsan
+korea|Suncheon Japanese castle|=Siege of Suncheon Castle
+korea|Jinju Castle|=Fall of Jinju
+korea|Haengju|=Battle of Haengju
+korea|Goryeo Palace, Ganghwa|=The court moves to Ganghwa Island
+korea|Chojijin|=Treaty of Ganghwa
+korea|Cheonghaejin|=Jang Bogo rules the sea from Wando
+korea|Hangpaduri|=The last Sambyeolcho fall on Jeju
+korea|Bulguksa|=Bulguksa and the Seokguram grotto
+korea|Seokguram|=Bulguksa and the Seokguram grotto
+korea|Haeinsa|=Founding of Haeinsa
+korea|Buseoksa|=Uisang founds Buseoksa
+korea|Songgwangsa|=Jinul renews Korean Seon
+korea|Hwangnyongsa|=Nine-storey pagoda of Hwangnyongsa
+korea|Sosu Seowon|=Sosu, the first Confucian academy
+korea|Dosan Seowon|=Death of Yi Hwang
+korea|Jongmyo|=The royal shrine Jongmyo
+korea|Byeongsan Seowon|-|https://whc.unesco.org/en/list/1498|One of nine Confucian academies of the Joseon period on the World Heritage List. Students learned here and honoured scholars of the past.|Eine von neun konfuzianischen Akademien der Joseon-Zeit auf der Welterbeliste. Hier lernten Schüler und ehrten Gelehrte der Vergangenheit.
+korea|Oksan Seowon|-|https://whc.unesco.org/en/list/1498|One of nine Confucian academies of the Joseon period on the World Heritage List. Students learned here and honoured scholars of the past.|Eine von neun konfuzianischen Akademien der Joseon-Zeit auf der Welterbeliste. Hier lernten Schüler und ehrten Gelehrte der Vergangenheit.
+korea|Dodong Seowon|-|https://whc.unesco.org/en/list/1498|One of nine Confucian academies of the Joseon period on the World Heritage List. Students learned here and honoured scholars of the past.|Eine von neun konfuzianischen Akademien der Joseon-Zeit auf der Welterbeliste. Hier lernten Schüler und ehrten Gelehrte der Vergangenheit.
+korea|Namgye Seowon|-|https://whc.unesco.org/en/list/1498|One of nine Confucian academies of the Joseon period on the World Heritage List. Students learned here and honoured scholars of the past.|Eine von neun konfuzianischen Akademien der Joseon-Zeit auf der Welterbeliste. Hier lernten Schüler und ehrten Gelehrte der Vergangenheit.
+korea|Pilam Seowon|-|https://whc.unesco.org/en/list/1498|One of nine Confucian academies of the Joseon period on the World Heritage List. Students learned here and honoured scholars of the past.|Eine von neun konfuzianischen Akademien der Joseon-Zeit auf der Welterbeliste. Hier lernten Schüler und ehrten Gelehrte der Vergangenheit.
+korea|Museong Seowon|-|https://whc.unesco.org/en/list/1498|One of nine Confucian academies of the Joseon period on the World Heritage List. Students learned here and honoured scholars of the past.|Eine von neun konfuzianischen Akademien der Joseon-Zeit auf der Welterbeliste. Hier lernten Schüler und ehrten Gelehrte der Vergangenheit.
+korea|Donam Seowon|-|https://whc.unesco.org/en/list/1498|One of nine Confucian academies of the Joseon period on the World Heritage List. Students learned here and honoured scholars of the past.|Eine von neun konfuzianischen Akademien der Joseon-Zeit auf der Welterbeliste. Hier lernten Schüler und ehrten Gelehrte der Vergangenheit.
+korea|Tongdosa|-|https://whc.unesco.org/en/list/1562|One of seven Buddhist mountain monasteries on the World Heritage List, which has them founded between the 7th and 9th centuries. They are still in use. Temple tradition often gives an earlier year.|Eines von sieben buddhistischen Bergklöstern auf der Welterbeliste, die ihre Gründung ins 7. bis 9. Jahrhundert setzt. Sie werden bis heute genutzt. Die Überlieferung der Tempel nennt oft ein früheres Jahr.
+korea|Bongjeongsa|-|https://whc.unesco.org/en/list/1562|One of seven Buddhist mountain monasteries on the World Heritage List, which has them founded between the 7th and 9th centuries. They are still in use. Temple tradition often gives an earlier year.|Eines von sieben buddhistischen Bergklöstern auf der Welterbeliste, die ihre Gründung ins 7. bis 9. Jahrhundert setzt. Sie werden bis heute genutzt. Die Überlieferung der Tempel nennt oft ein früheres Jahr.
+korea|Beopjusa|-|https://whc.unesco.org/en/list/1562|One of seven Buddhist mountain monasteries on the World Heritage List, which has them founded between the 7th and 9th centuries. They are still in use. Temple tradition often gives an earlier year.|Eines von sieben buddhistischen Bergklöstern auf der Welterbeliste, die ihre Gründung ins 7. bis 9. Jahrhundert setzt. Sie werden bis heute genutzt. Die Überlieferung der Tempel nennt oft ein früheres Jahr.
+korea|Magoksa|-|https://whc.unesco.org/en/list/1562|One of seven Buddhist mountain monasteries on the World Heritage List, which has them founded between the 7th and 9th centuries. They are still in use. Temple tradition often gives an earlier year.|Eines von sieben buddhistischen Bergklöstern auf der Welterbeliste, die ihre Gründung ins 7. bis 9. Jahrhundert setzt. Sie werden bis heute genutzt. Die Überlieferung der Tempel nennt oft ein früheres Jahr.
+korea|Seonamsa|-|https://whc.unesco.org/en/list/1562|One of seven Buddhist mountain monasteries on the World Heritage List, which has them founded between the 7th and 9th centuries. They are still in use. Temple tradition often gives an earlier year.|Eines von sieben buddhistischen Bergklöstern auf der Welterbeliste, die ihre Gründung ins 7. bis 9. Jahrhundert setzt. Sie werden bis heute genutzt. Die Überlieferung der Tempel nennt oft ein früheres Jahr.
+korea|Daeheungsa|-|https://whc.unesco.org/en/list/1562|One of seven Buddhist mountain monasteries on the World Heritage List, which has them founded between the 7th and 9th centuries. They are still in use. Temple tradition often gives an earlier year.|Eines von sieben buddhistischen Bergklöstern auf der Welterbeliste, die ihre Gründung ins 7. bis 9. Jahrhundert setzt. Sie werden bis heute genutzt. Die Überlieferung der Tempel nennt oft ein früheres Jahr.
+korea|Daeseong-dong tombs|-|https://whc.unesco.org/en/list/1666|Burial mounds of the Gaya Confederacy in the south of Korea, one of seven such cemeteries on the World Heritage List.|Grabhügel des Bundes von Gaya im Süden Koreas, einer von sieben solchen Friedhöfen auf der Welterbeliste.
+korea|Jisan-dong tombs, Daegaya|-|https://whc.unesco.org/en/list/1666|Burial mounds of the Gaya Confederacy in the south of Korea, one of seven such cemeteries on the World Heritage List.|Grabhügel des Bundes von Gaya im Süden Koreas, einer von sieben solchen Friedhöfen auf der Welterbeliste.
+korea|Marisan tombs, Aragaya|-|https://whc.unesco.org/en/list/1666|Burial mounds of the Gaya Confederacy in the south of Korea, one of seven such cemeteries on the World Heritage List.|Grabhügel des Bundes von Gaya im Süden Koreas, einer von sieben solchen Friedhöfen auf der Welterbeliste.
+korea|Royal tombs of Donggureung|-|https://whc.unesco.org/en/list/1319|A group of royal tombs of the Joseon dynasty. The World Heritage List counts 40 such tombs in 18 places, built from 1408 to 1966.|Eine Gruppe von Königsgräbern der Joseon-Dynastie. Die Welterbeliste zählt 40 solche Gräber an 18 Orten, angelegt von 1408 bis 1966.
+korea|Gongsanseong|-|https://whc.unesco.org/en/list/1477|Hilltop fortress of Ungjin, the capital of Baekje before Sabi. The royal tombs of Songsan-ri lie close by.|Bergfestung von Ungjin, der Hauptstadt von Baekje vor Sabi. Ganz in der Nähe liegen die Königsgräber von Songsan-ri.
+korea|Mireuksa|-|https://whc.unesco.org/en/list/1477|Site of the great temple of Baekje at Iksan, a second capital beside Sabi.|Stätte des großen Tempels von Baekje bei Iksan, einer zweiten Hauptstadt neben Sabi.
+korea|Wolseong Palace|-|https://whc.unesco.org/en/list/976|Ruined palace of the kings of Silla in Gyeongju. The observatory Cheomseongdae and the pond Anapji belong to the same area.|Ruine des Königspalasts von Silla in Gyeongju. Zum selben Gelände gehören die Sternwarte Cheomseongdae und der Teich Anapji.
+korea|Royal tombs of Silla|-|https://whc.unesco.org/en/list/976|Large earth mounds, most of them round domes. Excavations found double wooden coffins, gold, glass and fine pottery, and a winged horse painted on birch bark.|Große Erdhügel, meist rund gewölbt. Bei Grabungen fand man doppelte Holzsärge, Gold, Glas und feine Keramik und ein geflügeltes Pferd, auf Birkenrinde gemalt.

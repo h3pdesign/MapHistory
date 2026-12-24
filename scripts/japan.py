@@ -289,7 +289,7 @@ japan = [
     row(802, 1188, 'p', ['mutsu-s', 'mutsu-a', 'mutsu-h', 'mutsu-m', 'mutsu-i'], 'Mutsu'), row(1189, 1871, 'p', ['mutsu'], 'Mutsu'), row(1189, 1871, 'p', ['dewa'], 'Dewa'),
     row(1200, 1868, 'a', ['ezo'], 'Ezo'), row(1200, 1603, 'a', ['matsumae'], ''), row(1604, 1868, 'm', ['matsumae'], 'Matsumae'),
     row(1429, 1610, 'r', ['okinawa', 'amami'], 'Ryukyu Kingdom', 'Königreich Ryūkyū'), row(1611, 1878, 'r', ['okinawa'], 'Ryukyu Kingdom', 'Königreich Ryūkyū'), row(1611, 1871, 'p', ['amami'], ''),
-    row(1855, 1874, 'q', ['etorofu'], ''), row(1875, 1945, 'q', ['etorofu', 'kurils'], 'Kuril Islands', 'Kurilen'), row(1876, 1945, 'q', ['ogasawara'], ''),
+    row(1855, 1868, 'p', ['etorofu'], ''), row(1869, 1874, 'q', ['etorofu'], ''), row(1875, 1945, 'q', ['etorofu', 'kurils'], 'Kuril Islands', 'Kurilen'), row(1876, 1945, 'q', ['ogasawara'], ''),
     row(1946, 1967, 'u', ['ogasawara'], ''), row(1968, 9999, 'q', ['ogasawara'], ''),
     row(1895, 1945, 'o', ['taiwan'], 'Taiwan'), row(1905, 1945, 'o', ['karafuto'], 'Karafuto'), row(1905, 1945, 'o', ['kwantung'], 'Kwantung'), row(1910, 1945, 'o', ['korea'], 'Chōsen (Korea)'),
     row(1932, 1945, 'v', ['manchukuo'], 'Manchukuo', 'Mandschukuo'),
