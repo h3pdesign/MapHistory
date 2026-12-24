@@ -1,4 +1,4 @@
-"""Build the borders of the Khmer Empire and Thailand in twenty stages from Funan to today, and the towns of their map.
+"""Build the borders of the Khmer Empire and Thailand in twenty-one stages from Funan to today, and the towns of their map.
 
 Usage: python3 scripts/siam.py SOURCES   (needs NumPy and Shapely 2.1, takes about a minute)
 

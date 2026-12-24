@@ -86,8 +86,8 @@ def inventory():
     for r in data('africa')['places']: add('africa',r[1],r[2],[r[3],r[4]],r[6],r[5])
     for m in('antarctica','arctic'):
         for r in data(m)['places']: add(m,r[2],r[3],r[6:8],r[4] or None,'P'+r[0])
-    for m in 'louis bolivar pirates northern sevenyears thirty prussia'.split():
-        for r in data(m)['places']: add(m,r[1],r[2],r[3:5],{'bolivar':1776,'pirates':r[6] if len(r)>6 else 1523}.get(m,year.get(m) or (r[6] if m=='prussia' else None)),r[5])
+    for m in 'louis bolivar pirates northern sevenyears thirty prussia siam'.split():
+        for r in data(m)['places']: add(m,r[1],r[2],r[3:5],{'bolivar':1776,'pirates':r[6] if len(r)>6 else 1523}.get(m,year.get(m) or (r[6] if m in('prussia','siam') else None)),r[5])
     for r in data('britain')['places']: add('britain',r[2],r[3],r[4:6],r[6],r[0])
     for m in 'byzantium ottoman hundred gallia russia'.split():
         for r in data(m)['places']: add(m,r[1],r[2],r[3:5],None if m!='hundred' else 1337,r[7],other=r[5])

@@ -31,8 +31,8 @@
 1|102.105,12.61|Chanthaburi|Chanthaburi|c||
 1|102.103,14.975|Khorat|Khorat|c|1656|
 1|102.494,15.221|Phimai|Phimai|c|1000|
-1|104.745,11.823|Lovek|Lovek|c|1528|1594
-1|104.744,11.795|Oudong|Oudong|c|1601|1866
+1|104.754,11.865|Lovek|Lovek|c|1528|1594
+1|104.75,11.817|Oudong|Oudong|c|1601|1866
 1|103.86,13.362|Siem Reap|Siem Reap|c|1700|
 1|103.198,13.102|Battambang|Battambang|c|1700|
 1|104.537,13.779|Koh Ker|Koh Ker|c|921|1200
@@ -72,8 +72,8 @@
 2|100.133,15.704|Nakhon Sawan|Nakhon Sawan|c||
 2|100.35,16.44|Phichit|Phichit|c|1300|
 2|100.141,18.146|Phrae|Phrae|c|900|
-2|99.216,19.921|Fang|Fang|c|1268|
-2|98.965,18.752|Wiang Kum Kam|Wiang Kum Kam|c|1286|1560
+2|99.216,19.921|Fang|Fang|c|857|
+2|98.965,18.752|Wiang Kum Kam|Wiang Kum Kam|c|1290|1560
 2|102.94,14.532|Phanom Rung|Phanom Rung|c|900|
 2|102.983,14.496|Mueang Tam|Mueang Tam|c|950|1300
 2|103.103,14.993|Buriram|Buriram|c|1776|
@@ -89,7 +89,7 @@
 2|102.517,12.243|Trat|Trat|c|1600|
 2|99.183,10.494|Chumphon|Chumphon|c||
 2|99.187,9.384|Chaiya|Chaiya|c|670|
-2|98.3,8.757|Takua Pa|Takua Pa|c||
+2|98.3413,8.8658|Takua Pa|Takua Pa|c||
 2|100.474,7.009|Hat Yai|Hat Yai|c|1922|
 2|102.241,6.127|Kota Bharu|Kota Bharu|c|1844|
 2|103.137,5.33|Kuala Terengganu|Kuala Terengganu|c|1708|
@@ -121,7 +121,7 @@
 2|99.025,12.09|Tenasserim|Tenasserim|c|1373|
 2|97.747,22.94|Lashio|Lashio|c|1800|
 2|100.26,25.69|Dali|Dali|c|738|
-2|102.833,24.88|Kunming|Kunming|c|765|
+2|102.71,25.04|Kunming|Kunming|c|765|
 2|103.85,1.29|Singapore|Singapur|c|1819|
 2|101.695,3.147|Kuala Lumpur|Kuala Lumpur|c|1857|
 2|104.75,-2.99|Palembang|Palembang|c|680|
@@ -131,4 +131,4 @@
 3|99.958,12.57|Hua Hin|Hua Hin|c|1911|
 3|100.883,12.93|Pattaya|Pattaya|c|1960|
 3|102.61,12.85|Pailin|Pailin|c|1880|
-3|104.05,14.166|Anlong Veng|Anlong Veng|c|1979|
+3|104.08,14.233|Anlong Veng|Anlong Veng|c|1979|

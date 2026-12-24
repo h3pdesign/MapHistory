@@ -34,23 +34,23 @@ SmAyutthaya 100.561 14.352 Ayutthaya
 SmKamphaengPhet 99.522 16.488 Kamphaeng Phet
 SmPhnomPenh 104.917 11.565 Phnom Penh
 SmPhitsanulok 100.262 16.824 Phitsanulok
-SmLovek 104.745 11.878 Lovek
-SmMueangKhraeng 97.050 17.350 Mueang Khraeng, near the Sittaung~Mueang Khraeng, nahe dem Sittaung
-SmNongSarai 99.900 14.620 Nong Sarai, Suphan Buri
+SmLovek 104.754 11.865 Lovek
+SmMueangKhraeng 97.050 17.350 Mueang Khraeng
+SmNongSarai 100.0012 14.6659 Nong Sarai, Suphan Buri
 SmMueangHang 98.940 20.480 Mueang Hang
 SmPatani 101.250 6.870 Patani
 SmChanthaburi 102.105 12.610 Chanthaburi
 SmThonburi 100.488 13.744 Thonburi
 SmVientiane 102.606 17.963 Vientiane
 SmBangkok 100.492 13.751 Bangkok
-SmKanchanaburi 99.246 14.039 Kanchanaburi
+SmKanchanaburi 99.415 14.100 Lat Ya, Kanchanaburi
 SmBattambang 103.198 13.102 Battambang
 SmKedah 100.370 6.120 Kedah
-SmOudong 104.744 11.824 Oudong
-SmWaGhor 99.870 11.650 Wa Ko
+SmOudong 104.750 11.817 Oudong
+SmWaGhor 99.770 11.712 Wa Ko
 SmPaknam 100.580 13.545 Paknam
 SmSiemReap 103.860 13.362 Siem Reap
-SmKwai 98.553 14.720 Konkoita, Burma Railway~Konkoita, Birma-Eisenbahn
+SmKwai 98.543 14.945 Burma Railway~Birma-Eisenbahn
 SmFishHook 106.150 11.900 Kampong Cham, border~Kampong Cham, Grenze
 SmTuolSleng 104.918 11.549 Tuol Sleng, Phnom Penh
 SmPhuket 98.260 8.700 Khao Lak

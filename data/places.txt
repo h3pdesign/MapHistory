@@ -961,3 +961,36 @@ Zongri|100.27|35.33|k|-2800 to -2100|9c|c
 Zoumaling|112.52|29.68|k|-2700 to -2400|9c|c
 Zweibrücken|7.35|49.35|r|1352|9|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/zweibrucken
 Çankırı|33.61|40.60|m|-300|7|https://cankiri.ktb.gov.tr/TR-70596/tarihce.html
+Angkor|103.87|13.43|f|889|9|https://archive.org/details/the-ancient-khmer-empire_202504
+Ayutthaya|100.56|14.35|f|1350|9|https://archive.org/details/historyofsiam035038mbp
+Chiang Mai|98.99|18.79|f|1296|9|https://archive.org/details/historyofsiam035038mbp
+Phayao|99.90|19.17|f|1096|9|https://archive.org/details/historyofsiam035038mbp
+Fang|99.22|19.92|f|857|9c|https://archive.org/details/historyofsiam035038mbp
+Wiang Kum Kam|98.97|18.75|f|1290|9|https://archive.org/details/historyofsiam035038mbp
+Hariharalaya (Roluos)|103.97|13.34|b|802|9c|https://archive.org/details/the-ancient-khmer-empire_202504
+Koh Ker|104.54|13.78|f|921|9|https://whc.unesco.org/en/list/1667/
+Banteay Srei|103.96|13.60|f|967|9|https://archive.org/details/the-ancient-khmer-empire_202504
+Preah Vihear|104.68|14.39|f|893|9|https://whc.unesco.org/en/list/1224/
+Phimai|102.49|15.22|b|1108|9|https://archive.org/details/the-ancient-khmer-empire_202504
+Sukhothai|99.70|17.02|b|1238|9c|https://archive.org/details/historyofsiam035038mbp
+Phitsanulok|100.26|16.82|b|1378|9|https://archive.org/details/historyofsiam035038mbp
+Isanapura (Sambor Prei Kuk)|105.04|12.87|b|616|9|https://whc.unesco.org/en/list/1532/
+Vijaya|109.07|13.93|b|1145|9|https://archive.org/details/the-ancient-khmer-empire_202504
+Wat Phu|105.82|14.85|h|500|7|https://whc.unesco.org/en/list/481/
+Hoi An|108.33|15.88|h|1500|7|https://whc.unesco.org/en/list/948/
+Lopburi|100.61|14.80|b|1025|9|https://archive.org/details/the-ancient-khmer-empire_202504
+Luang Prabang|102.14|19.89|b|1400|7|https://whc.unesco.org/en/list/479/
+Kamphaeng Phet|99.52|16.49|b|1378|9|https://archive.org/details/historyofsiam035038mbp
+Lampang|99.49|18.29|b|1436|9|https://archive.org/details/historyofsiam035038mbp
+Lovek|104.75|11.87|b|1555|9|https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/cambodia-catholic-church
+Lamphun|99.00|18.58|b|1281|9|https://archive.org/details/historyofsiam035038mbp
+Phnom Penh|104.92|11.56|f|1400|7|https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/phnom-penh
+Thonburi|100.49|13.72|b|1765|9|https://archive.org/details/historyofsiam035038mbp
+Ban Chiang|103.24|17.41|h|-1500|9c|https://whc.unesco.org/en/list/575/
+Si Thep|101.14|15.47|h|600|7|https://whc.unesco.org/en/list/1662/
+Patani|101.25|6.87|b|1612|9|https://archive.org/details/historyofsiam035038mbp
+Chanthaburi|102.11|12.61|b|1767|9|https://archive.org/details/historyofsiam035038mbp
+Battambang|103.20|13.10|b|1593|9|https://archive.org/details/historyofsiam035038mbp
+Nakhon Si Thammarat|99.97|8.41|b|775|9|https://archive.org/details/the-ancient-khmer-empire_202504
+Siem Reap|103.86|13.36|b|1593|9|https://archive.org/details/historyofsiam035038mbp
+Vientiane|102.61|17.96|b|1778|9|https://archive.org/details/historyofsiam035038mbp
