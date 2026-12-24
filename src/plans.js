@@ -40,6 +40,8 @@ export const cities=[
   {id:'caesarea',region:'east',name:['Caesarea Maritima','Caesarea Maritima'],view:[34.8925,32.5005,4500],box:[34.875,32.47,34.925,32.53],span:[-30,1291],usual:200},
   {id:'gerasa',region:'east',name:['Gerasa (Jerash)','Gerasa (Dscherasch)'],view:[35.8925,32.2800,5500],box:[35.87,32.26,35.915,32.3],span:[-170,750],usual:200},
   {id:'palmyra',region:'east',name:['Palmyra','Palmyra'],view:[38.2670,34.5515,5000],box:[38.23,34.53,38.3,34.575],span:[-200,650],usual:260},
+  {id:'jerusalem',region:'east',name:['Jerusalem','Jerusalem'],old:[[70,'Jerusalem (Hierosolyma)','Jerusalem (Hierosolyma)'],[637,'Aelia Capitolina','Aelia Capitolina']],view:[35.2322,31.7770,6500],box:[35.21,31.76,35.25,31.79],span:[-20,1541],usual:1180},
+  {id:'acre',region:'east',name:['Acre','Akkon'],view:[35.0720,32.9230,5200],box:[35.055,32.91,35.095,32.935],span:[1000,1291],usual:1250},
   {id:'antioch',region:'east',name:['Antioch','Antiochia'],view:[36.1680,36.2060,2400],box:[36.12,36.16,36.2,36.25],span:[-300,1291],usual:350},
   {id:'ephesus',region:'east',name:['Ephesus','Ephesos'],view:[27.3425,37.9410,5000],box:[27.31,37.92,27.375,37.965],span:[-650,650],usual:150},
   {id:'volubilis',region:'africa',name:['Volubilis','Volubilis'],view:[-5.5550,34.0737,8500],box:[-5.575,34.06,-5.535,34.09],span:[-250,800],usual:230},
