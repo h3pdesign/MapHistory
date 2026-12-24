@@ -128,4 +128,4 @@ CwWhiteHouseMoscow 37.573 55.755 Moscow · White House~Moskau · Weißes Haus
 CwBelavezha 24.02 52.56 Viskuli, Belavezha Forest~Wiskuli, Belowescher Wald
 CwKremlinFlag 37.6165 55.7535 Moscow · Kremlin~Moskau · Kreml
 CwPueblo 127.75 39.33 off Wonsan~vor Wonsan
-CwPetrov 36.18 54.97 Serpukhov-15, Kurilovo~Serpuchow-15, Kurilowo
+CwPetrov 37.04 55.07 Serpukhov-15, Kurilovo~Serpuchow-15, Kurilowo

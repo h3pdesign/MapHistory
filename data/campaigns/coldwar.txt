@@ -57,7 +57,7 @@ K l 1961 | Lumumba is flown to Katanga | Lumumba wird nach Katanga geflogen | 17
 U l 1964 | Belgian paratroopers to Stanleyville | Belgische Fallschirmjäger nach Stanleyville | November 1964 | November 1964 | Kleine Brogel 5.47,51.17; Morón -5.62,37.17; Ascension -14.4,-7.97; Kamina 25,-8.64; Stanleyville 25.2,.52
 
 = vietnam | 1959-1975 | 106.8,16,11 | Vietnam War 1959–75 | Vietnamkrieg 1959–75
-N a 1959-1975 | Ho Chi Minh Trail | Ho-Chi-Minh-Pfad | 1959–1975 | 1959–1975 | Vinh 105.68,18.67; Mụ Giạ Pass 105.8,17.67; Tchepone 106.23,16.7; Saravane 106.42,15.72; Attapeu 106.83,14.81; Stung Treng 106.6,13.4; Snuol 106.43,12.07; Lộc Ninh 106.59,11.85
+N a 1959-1975 | Ho Chi Minh Trail | Ho-Chi-Minh-Pfad | 1959–1975 | 1959–1975 | Vinh 105.68,18.67; Mụ Giạ Pass 105.8,17.67; Tchepone 106.23,16.7; Saravane 106.42,15.72; Attapeu 106.83,14.81; Ratanakiri 106.9,13.7; Snuol 106.43,12.07; Lộc Ninh 106.59,11.85
 N s 1961-1972 | Sea route of the North | Seeweg des Nordens | 1961–1972 | 1961–1972 | Haiphong 106.9,20.7; Paracel Islands 112.5,16.5; east of Côn Đảo 108.5,8.5; Cà Mau 104.75,8.7
 U s 1965 | Marines land at Da Nang | Marines landen in Da Nang | 8 March 1965 | 8. März 1965 | Okinawa 127.7,26.2; Da Nang 108.2,16.1
 U l 1965-1968 | Rolling Thunder | Rolling Thunder | 2 March 1965–November 1968 | 2. März 1965–November 1968 | Korat 102.08,14.93; Thakhek 104.8,17.4; Hanoi 105.85,21.03
@@ -96,7 +96,7 @@ Z a 1987-1988 | South Africans to Cuito Cuanavale | Südafrikaner nach Cuito Cua
 C a 1988 | Cubans towards Namibia | Kubaner Richtung Namibia | March–June 1988 | März–Juni 1988 | Lubango 13.49,-14.92; Cahama 14.31,-16.28; Calueque 14.55,-17.28
 
 = ogaden | 1977-1978 | 44,8,12 | Ogaden War 1977–78 | Ogadenkrieg 1977–78
-M a 1977 | Somali army to Harar | Somalische Armee nach Harar | July–September 1977 | Juli–September 1977 | Hargeisa 44.07,9.56; Jijiga 42.79,9.35; Marda Pass 42.55,9.35; Harar 42.12,9.31
+M a 1977 | Somali army to Harar | Somalische Armee nach Harar | July–September 1977 | Juli–September 1977 | Hargeisa 44.07,9.56; Jijiga 42.79,9.35; Marda Pass 42.69,9.36; Harar 42.12,9.31
 M a 1977 | Somali army through the south | Somalische Armee durch den Süden | July 1977 | Juli 1977 | Beledweyne 45.2,4.74; Gode 43.55,5.95; Degehabur 43.56,8.22
 C a 1978 | Ethiopians and Cubans take Jijiga | Äthiopier und Kubaner nehmen Jijiga | February–March 1978 | Februar–März 1978 | Dire Dawa 41.87,9.6; around the Marda Pass 42.7,9.75; Jijiga 42.79,9.35; Degehabur 43.56,8.22
 
