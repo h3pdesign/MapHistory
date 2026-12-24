@@ -1,6 +1,7 @@
 import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
+import {rounded} from './curve.js'
 
 // Kingdoms, towns and trade roads of Africa in the visible years, below the routes of the chapters.
 // scripts/africa.py builds the data.
@@ -28,7 +29,7 @@ export function africaMap(draw){
         trade:data.trade.map(([en,de,first,last,line])=>{
           // The name of a road stands beside its middle stop.
           const road=shape(line,1000),p=road.points,i=Math.floor((p.length/2-1)/2)*2
-          return {en,de,years:[first,last],line:road,points:[(p[i]+p[i+2])/2,(p[i+1]+p[i+3])/2]}
+          return {en,de,years:[first,last],line:rounded(road),points:[(p[i]+p[i+2])/2,(p[i+1]+p[i+3])/2]}
         }),
         places:data.places.map(([rank,lon,lat,en,de,kind,first,last])=>({rank,en,de,kind,years:[first,last],points:[lon,lat]})),
         regions:data.regions.map(([en,de,lon,lat,first,last])=>({en,de,years:[first,last],points:[lon,lat]}))

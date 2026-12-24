@@ -21,7 +21,6 @@ HywSaintOuen 2.334 48.912 Saint-Ouen
 HywMauron -2.286 48.082 Mauron
 HywNarbonne 3.004 43.185 Narbonne
 HywPoitiers 0.419 46.534 Nouaillé-Maupertuis
-HywLondon -0.0759 51.5081 London · Tower
 HywReims 4.034 49.2537 Reims
 HywWinchelseaTown 0.708 50.925 Winchelsea
 HywBretigny 1.547 48.42 Brétigny near Chartres~Brétigny bei Chartres
@@ -78,7 +77,8 @@ HywLouppy 5.073 48.848 Louppy-le-Château
 HywJumieges 0.821 49.434 Jumièges
 HywFormigny -0.899 49.337 Formigny
 HywCherbourg -1.625 49.642 Cherbourg
-HywBourges 2.3935 47.0842 Bourges · Jacques Cœur’s house~Bourges · Haus des Jacques Cœur
 HywBordeaux -0.5667 44.8386 Bordeaux · Harbour~Bordeaux · Hafen
 HywCastillon -0.017 44.856 Castillon-la-Bataille
 HywRouenPalace 1.0955 49.4406 Rouen · Archbishop’s palace~Rouen · Erzbischöflicher Palast
+HywSavoy -0.1202 51.5103 London · Savoy Palace~London · Savoy-Palast
+HywTaillebourg -0.645 45.835 Taillebourg

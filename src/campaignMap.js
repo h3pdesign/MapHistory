@@ -1,3 +1,4 @@
+import {SEA,rounded} from './curve.js'
 import {language} from './i18n.js'
 import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
 
@@ -8,29 +9,6 @@ import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
 // same boxes, so that names below keep clear. map.controls offers one button for each campaign.
 const halo='#fbf5e4'
 const dashes={r:[9,6],s:[2,6],l:[14,5]}
-// Turns the places of a route into a smooth line through all of them.
-export function smooth(points,steps=7){
-  const n=points.length/2,out=[]
-  if(n<3)return [...points]
-  const at=(i,k)=>points[Math.max(0,Math.min(n-1,i))*2+k]
-  for(let i=0;i<n-1;i++){
-    const gap=j=>Math.max(1e-6,Math.sqrt(Math.hypot(at(j+1,0)-at(j,0),at(j+1,1)-at(j,1))))
-    const before=i?gap(i-1):gap(i),here=gap(i),after=i<n-2?gap(i+1):here
-    // Tangents of a centripetal curve, which does not loop at sharp turns.
-    const slope=[0,1].map(k=>{
-      const step=(at(i+1,k)-at(i,k))/here
-      const enter=i?((at(i,k)-at(i-1,k))/before*here+step*before)/(before+here):step
-      const leave=i<n-2?(step*after+(at(i+2,k)-at(i+1,k))/after*here)/(here+after):step
-      return [enter*here,leave*here]
-    })
-    for(let s=0;s<steps;s++){
-      const t=s/steps,u=t*t*(3-2*t),a=t*(1-t)*(1-t),b=t*t*(t-1)
-      for(const k of [0,1])out.push(at(i,k)*(1-u)+at(i+1,k)*u+slope[k][0]*a+slope[k][1]*b)
-    }
-  }
-  out.push(at(n-1,0),at(n-1,1))
-  return out
-}
 export const overlaps=(a,b)=>a[0]<=b[1]&&a[1]>=b[0]
 
 // Gives routes that share a stretch their own lanes, so that neither hides the other.
@@ -80,10 +58,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
       data={title,sides,campaigns:campaigns.map(c=>{
         const courses=c.routes.map(r=>shape(r.at(-1),1000)),lane=lanes(courses.map(r=>r.points))
         return {...c,routes:c.routes.map(([side,kind,years,en,de,when,wann],n)=>{
-          const route=courses[n],line=smooth(route.points)
-          let x=0,y=0
-          // The smooth line bends a little beyond its places.
-          const item=shape(line.flatMap(v=>v).map((v,i)=>{const whole=Math.round(v*2000),step=whole-(i%2?y:x);if(i%2)y=whole;else x=whole;return step}),2000)
+          const item=rounded(courses[n],kind==='s'?SEA:undefined)
           return Object.assign(item,{side,kind,years,lane:lane[n],colour:sides[side][0],names:[en,de],dates:[when,wann]})
         })}
       })}

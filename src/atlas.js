@@ -5,7 +5,7 @@ import english from './atlas.en.json'
 import labels from './atlas-ui.en.json'
 const tr=text=>language==='en'&&Object.hasOwn(labels,text)?labels[text]:text
 import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPath,geoDistance} from 'd3-geo'
-import {courseSections,voyageTrack,expeditionLeader} from './voyage.js'
+import {courseSections,pieces,voyageTrack,expeditionLeader} from './voyage.js'
 import {periodMusic} from './periodMusic.js'
 import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Plane,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
@@ -455,12 +455,29 @@ export function createAtlas(){
     const key=get('routeKey')
     key.hidden=historical?!comparison:!lines.length
     function route(geometry,ink,width){
-      for(const part of courseSections(geometry)){
-        const dash={land:[11,6],polar:[11,6],port:[1,4],river:[6,3,1,3],air:[2,6]}
-        ctx.setLineDash(dash[part.mode]||[])
-        ctx.beginPath();path(part)
+      const dash={land:[11,6],polar:[11,6],port:[1,4],river:[6,3,1,3],air:[2,6]}
+      function finish(mode){
+        ctx.setLineDash(dash[mode]||[])
         ctx.lineWidth=width+1.7;ctx.strokeStyle='#ffffe9ce';ctx.stroke()
         ctx.lineWidth=width;ctx.strokeStyle=ink;ctx.stroke()
+      }
+      // The way of a journey in progress changes with every frame, so it is not worth keeping its pieces.
+      if(tour)for(const part of courseSections(geometry)){ctx.beginPath();path(part);finish(part.mode)}
+      else{
+        const {seen,line}=begin(ctx,view)
+        let mode=null
+        for(const piece of pieces(geometry))if(seen(piece)){
+          if(piece.mode!==mode){
+            if(mode)finish(mode)
+            ctx.beginPath()
+            mode=piece.mode
+          }
+          // D3 cuts a piece that crosses the edge of the flat map.
+          const {centre:[x],reach,points}=piece,aside=Math.abs(((x-lon+180)%360+360)%360-180)
+          if(!globe&&aside+reach>180)path({type:'LineString',coordinates:Array.from({length:points.length/2},(_,i)=>[points[i*2],points[i*2+1]])})
+          else line(piece,!dash[mode])
+        }
+        if(mode)finish(mode)
       }
       ctx.setLineDash([])
     }
