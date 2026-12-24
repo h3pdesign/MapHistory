@@ -1,0 +1,278 @@
+# Labels along the routes where the rule in scripts/shorten.py gives poor words: name in data/campaigns | English | German.
+# At most three words each.
+Mansa Musa’s pilgrimage | Mansa Musa | Mansa Musa
+Return by Gao and Timbuktu | Mansa Musa returns | Mansa Musas Rückweg
+Ahmad al-Ghazi’s campaigns | Ahmad al-Ghazi | Ahmad al-Ghazi
+Conquest of the east | Eastern conquest | Eroberung des Ostens
+Retreat to the Black Sea | The Ten Thousand | Zug der Zehntausend
+Through eastern Iran | Alexander in Iran | Alexander im Iran
+Across the Hindu Kush to Taxila | Hindu Kush crossing | Über den Hindukusch
+Through the Gedrosian desert | Gedrosian desert | Gedrosische Wüste
+Last journey to Babylon | Return to Babylon | Rückkehr nach Babylon
+Campaign to Bactria and India | Towards India | Zug nach Indien
+Along the coast to Thrace | Towards Thrace | Zug nach Thrakien
+To the wells of Badr | March to Badr | Zug nach Badr
+To the oasis of Khaybar | March to Khaybar | Zug nach Chaibar
+Withdrawal to the Yarmuk | Yarmuk withdrawal | Rückzug zum Jarmuk
+Flight of the last Persian king | Yazdegerd’s flight | Flucht Yazdegerds
+Raid on Byzantine Africa | Raid on Africa | Zug nach Afrika
+Umayyad army to Medina and Mecca | Umayyad army | Heer der Umayyaden
+Raid up the Rhône to Autun | Raid on Autun | Zug nach Autun
+Abbasid army to Talas | Abbasid army | Heer der Abbasiden
+Tang army to Talas | Tang army | Heer der Tang
+The black banners from Khurasan | Black banners | Schwarze Banner
+To the Zab and on to Egypt | Pursuit to Egypt | Verfolgung nach Ägypten
+The hidden imam travels to Sijilmasa | Hidden imam | Verborgener Imam
+March to the Sea | Sherman’s March | Shermans Marsch
+Fleet to central Java | Fleet to Java | Flotte nach Java
+Retreat of the Kabul garrison | Retreat from Kabul | Rückzug aus Kabul
+George Elliot’s fleet | George Elliot | George Elliot
+Up the Pearl River | Pearl River | Perlfluss
+Gordon relief expedition | Gordon relief expedition | Rettungszug für Gordon
+The fleet to Ceuta | Fleet to Ceuta | Flotte nach Ceuta
+March to Alcácer Quibir | Portuguese march | Marsch der Portugiesen
+An Ottoman fleet to Diu | Ottoman fleet | Osmanische Flotte
+Campaign against São Luís | Portuguese campaign | Portugiesischer Feldzug
+To Guantánamo Bay | To Guantánamo Bay | Bucht von Guantánamo
+Women’s march to Versailles | Women’s march | Zug der Frauen
+Flight of the king | King’s flight | Flucht des Königs
+March to the sea | Vendéans march north | Zug ans Meer
+To Pavia against the Lombards | March on Pavia | Zug gegen Pavia
+To the Loire and Poitou | Loire and Poitou | Loire und Poitou
+The army returns by Sicily | Return by Sicily | Rückkehr über Sizilien
+Across the Mont Cenis | Mont Cenis | Mont Cenis
+First and Second Armies | Two Prussian armies | Zwei preußische Armeen
+Third Army to Sedan and Paris | Third Army | Dritte Armee
+Through the Fezzan to Tunisia | Fezzan to Tunisia | Fessan bis Tunesien
+To the hearing at Augsburg | Luther to Augsburg | Luther nach Augsburg
+To the diet at Worms | Luther to Worms | Luther nach Worms
+March with the captive king | Captive king | Gefangener König
+The captal of Buch for Navarre | Captal de Buch | Captal de Buch
+Bishop Despenser's crusade | Despenser’s crusade | Despensers Kreuzzug
+Loire campaign | Loire campaign | Feldzug der Loire
+Back to the Loire | Return to Loire | Rückkehr zur Loire
+The dauphin relieves Dieppe | Dauphin Louis | Dauphin Ludwig
+Kushan road to Bactria | Kushan road | Straße der Kuschan
+March to the Ganges | Chola march | Zug zum Ganges
+Raid on the Balearics | Balearic raid | Raubzug zur See
+March to the straits | Towards the straits | Zug zur Meerenge
+Up the Avon to Old Sarum | Up the Avon | Den Avon aufwärts
+Into the plains of the Danube | Danube plains | Ebenen der Donau
+Raids across the plain | Mongol raids | Mongolische Züge
+Flight of Shah Muhammad | Shah Muhammad flees | Flucht Schah Muhammads
+Return to Mongolia | Return to Mongolia | Rückkehr zur Mongolei
+Return along the Volga | Return by Volga | Rückweg zur Wolga
+Back to the steppe | Return to steppe | Rückweg zur Steppe
+Flight of the Song court | Song court flees | Flucht der Song
+Retreat from Đại Việt | Mongol retreat | Rückzug der Mongolen
+By sea to Acre | Voyage to Acre | Fahrt nach Akkon
+Home by land and sea | Way home | Heimweg
+Across the Black Sea | Black Sea crossing | Über Schwarzmeerhäfen
+To Sicily and Provence | To Sicily | Nach Sizilien
+Retreat of the Grande Armée | Grande Armée retreats | Rückzug aus Moskau
+Retreat to the Rhine | Napoleon’s retreat | Napoleons Rückzug
+Allied march on Paris | Allied march | Marsch der Verbündeten
+The Two Iraqs campaign | Two Iraqs campaign | Feldzug beider Irak
+To Gadir by the islands | Towards Gadir | Fahrt nach Gadir
+Down the Atlantic coast | Atlantic coast | Entlang der Atlantikküste
+Fleet lost off Camarina | Fleet lost | Flotte verloren
+Through the marshes to Lake Trasimene | To Lake Trasimene | Zum Trasimenischen See
+War in the south | Southern war | Krieg im Süden
+Home with the silver | Silver fleet home | Heimfahrt der Silberflotte
+To Cartagena and back to the Sound of Darien | Cartagena and back | Cartagena und zurück
+Home by St Augustine and Roanoke | Drake’s way home | Drakes Heimweg
+Fleet of New Spain under Benavides | New Spain fleet | Flotte aus Neuspanien
+March across the isthmus | Across the isthmus | Über die Landenge
+Back with the loot | Back with loot | Rückweg mit Beute
+Across the isthmus with Kuna guides | Across the isthmus | Über die Landenge
+The plate fleet of Ubilla | Ubilla’s plate fleet | Ubillas Silberflotte
+La Concorde becomes Queen Anne’s Revenge | La Concorde | La Concorde
+March from the Rhine and Main | Rhine and Main | Rhein und Main
+By ship to Königsberg | Ship to Königsberg | Schiff nach Königsberg
+To the court of Milan | Leonardo to Milan | Leonardo nach Mailand
+First journey to Italy | First Italian journey | Erste Italienreise
+Second stay in Venice | Second Venice journey | Zweite Venedigreise
+Journey to the Netherlands | Dürer to Netherlands | Niederländische Reise
+Through Thrace to the peace of Dardanus | Through Thrace | Durch Thrakien
+March against the Belgae | Against the Belgae | Gegen die Belger
+War against the Veneti | Against the Veneti | Gegen die Veneter
+Last campaign in Spain | Munda campaign | Feldzug von Munda
+War in Cantabria and Asturia | Cantabrian war | Kantabrischer Krieg
+Flavian army takes Cremona and Rome | Flavian army | Flavisches Heer
+Down to the Persian Gulf | To Persian Gulf | Zum Persischen Golf
+Return and failure at Hatra | Return by Hatra | Rückkehr über Hatra
+War against Bar Kokhba | Bar Kokhba war | Bar-Kochba-Krieg
+War against Pescennius Niger | Against Pescennius Niger | Gegen Pescennius Niger
+War against Clodius Albinus | Against Clodius Albinus | Gegen Clodius Albinus
+Down the Volga to Astrakhan | Down the Volga | Die Wolga hinab
+The oprichniki against Novgorod | Oprichniki | Opritschniki
+The first False Dmitry | First False Dmitry | Erster falscher Dmitri
+Raid across the Caspian Sea | Caspian raid | Kaspischer Raubzug
+Flight to the Don | Flight to Don | Flucht zum Don
+Through the Urals to Kazan | Through the Urals | Durch den Ural
+Into the Danube lands | Danube lands | In die Donauländer
+Allied fleet to the Crimea | Allied fleet | Flotte der Verbündeten
+French and Native attack on Braddock | French and Natives | Franzosen und Indigene
+Raids on Cherbourg and Saint-Cast | British coastal raids | Britische Küstenangriffe
+To Almeida and the Tagus | Towards Almeida | Nach Almeida
+Flight of the Winter King | Winter King flees | Flucht des Winterkönigs
+Advance on Kyiv and Rostov | Towards Rostov | Vormarsch auf Rostow
+Advance into Crimea | Advance into Crimea | Vormarsch zur Krim
+Advance through Dobruja | Advance through Dobruja | Vormarsch durch Dobrudscha
+Advance to Udine and Trieste | Towards Trieste | Vormarsch nach Triest
+Front on the Piave | Piave front | Front am Piave
+Attack on the Suez Canal | Suez attack | Angriff auf Suez
+Landings at Anzac and Suvla | Anzac and Suvla | Anzac und Suvla
+Advance up the Tigris | Up the Tigris | Vormarsch am Tigris
+Third offensive to the Marne | Third offensive | Dritte Offensive
+Along the Beijing–Wuhan railway | Beijing–Wuhan railway | Bahn Peking–Wuhan
+Up the Yangtze to Wuhan | Up the Yangtze | Den Jangtse aufwärts
+Attack on the Mannerheim Line | Mannerheim Line | Mannerheim-Linie
+Advance through the valleys | Through the valleys | Durch die Täler
+Attack on the Netherlands | Into the Netherlands | In die Niederlande
+To Normandy and Brittany | To Normandy | In die Normandie
+To the Swiss border | Swiss border | Zur Schweizer Grenze
+Attack on the Karelian Isthmus | Karelian Isthmus | Karelische Landenge
+Through Lviv to the Vistula | Lviv to Vistula | Lemberg bis Weichsel
+Through the Baltic states | Baltic states | Durch das Baltikum
+To the Elbe at Torgau | Elbe at Torgau | Elbe bei Torgau
+Up the toe of Italy | Toe of Italy | Durch die Stiefelspitze
+Up the Rhône to Alsace | Up the Rhône | Durch das Rhonetal
+Fifth Panzer Army at Bastogne | Fifth Panzer Army | Fünfte Panzerarmee
+Across the Rhine at Wesel | Rhine at Wesel | Rhein bei Wesel
+To Munich and the Brenner | Towards Munich | Nach München
+Raid on the dams | Dams raid | Angriff auf Talsperren
+Down the Malay Peninsula | Malay Peninsula | Malaiische Halbinsel
+Attack on Hong Kong | Hong Kong attack | Angriff auf Hongkong
+To the Coral Sea | Coral Sea | Ins Korallenmeer
+Along New Guinea to the Philippines | New Guinea advance | Entlang Neuguineas
+Through the central Pacific | Central Pacific | Durch den Zentralpazifik
+Kushite and Egyptian army to Eltekeh | Kushite army | Kuschitisches Heer
+Kushite raid on Aswan | Kushite raid | Überfall auf Assuan
+Ships to Roman Egypt | Ships to Egypt | Schiffe nach Ägypten
+Gold to the coast | Gold trade | Gold zur Küste
+Monsoon voyage to Arabia | Monsoon voyage | Monsunfahrt
+Cyrus the Younger marches inland | Cyrus the Younger | Kyros der Jüngere
+Conquest of Coele Syria | Coele Syria | Koilesyrien
+William of Normandy | William of Normandy | Wilhelm der Eroberer
+Harrying of the North | Harrying the North | Verwüstung des Nordens
+Way home round Scotland | Way round Scotland | Heimweg um Schottland
+Flight of Charles Edward Stuart | Charles Edward Stuart | Karl Eduard Stuart
+Ships across the hill of Galata | Ships over land | Schiffe über Land
+Meccans march on Uhud and the Trench | Meccan army | Heer der Mekkaner
+Khalid ibn al-Walid against the tribes | Khalid ibn al-Walid | Chalid ibn al-Walid
+Army of the Balqa | Balqa army | Heer der Balqa
+Exiles from Córdoba to Alexandria | Córdoban exiles | Vertriebene aus Córdoba
+Franks march to Hattin | Frankish army | Fränkisches Heer
+Roanoke colonists under Richard Grenville | Roanoke colonists | Siedler für Roanoke
+Forces of the Mahdi | Mahdi’s forces | Truppen des Mahdi
+Tlaxcalan and Nahua allies | Tlaxcalan allies | Tlaxcaltekische Verbündete
+River convoys to the gold of Cuiabá | River convoys | Flusszüge
+The Pueblo march on Santa Fe | Pueblo march | Marsch der Pueblo
+Settlers move inland | Settlers move inland | Siedler im Binnenland
+Catholic and Royal Army | Royalist army | Königstreue Armee
+Wurmser’s first relief of Mantua | Wurmser | Wurmser
+Guard and Napoleon III to Genoa | Napoleon III | Napoleon III.
+Armies of the Loire | Loire armies | Loire-Armeen
+Free Companies on the Rhône | Free Companies | Freie Kompanien
+John of Normandy to Nantes | John of Normandy | Johann von Normandie
+John of Normandy before Aiguillon | John of Normandy | Johann von Normandie
+Black Prince to Narbonne | Black Prince | Schwarzer Prinz
+Black Prince to the Loire | Black Prince | Schwarzer Prinz
+Black Prince to Nájera | Black Prince | Schwarzer Prinz
+Black Prince to Limoges | Black Prince | Schwarzer Prinz
+Henry and du Guesclin to Montiel | Henry of Trastámara | Heinrich von Trastámara
+French and Scots into England | French and Scots | Franzosen und Schotten
+Scots and French to Baugé | Scots and French | Schotten und Franzosen
+Scots and French to Verneuil | Scots and French | Schotten und Franzosen
+Death of Henry V | Henry V’s cortège | Leichenzug Heinrichs V.
+Joan rides to Chinon | Joan of Arc | Jeanne d’Arc
+Joan on the upper Loire | Joan of Arc | Jeanne d’Arc
+Joan as a prisoner | Joan a prisoner | Jeanne als Gefangene
+Philip the Good to Compiègne | Philip the Good | Philipp der Gute
+Philip the Good before Calais | Philip the Good | Philipp der Gute
+Ships of Meluhha to Sumer | Ships of Meluhha | Schiffe aus Meluhha
+Lapis lazuli from the Oxus | Lapis lazuli | Lapislazuli
+Places of the Buddha’s life | The Buddha’s life | Leben des Buddha
+Court moves to Daulatabad | Court moves south | Umzug nach Daulatabad
+Deccan sultans to Talikota | Deccan sultans | Sultane des Dekkan
+English and Dutch under Rooke | Rooke’s fleet | Rookes Flotte
+Vandals and Alans through Gaul | Vandals and Alans | Vandalen und Alanen
+Vandals and Alans across Spain | Vandals and Alans | Vandalen und Alanen
+Survivors settled in Sapaudia | Burgundians resettled | Umsiedlung der Burgunden
+Rus’ princes and Kipchaks | Rus’ and Kipchaks | Rus und Kiptschaken
+Jin court moves south | Jin court | Jin-Hof
+Chinggis Khan’s last march | Chinggis Khan | Dschingis Khan
+Last Jin emperor | Last Jin emperor | Letzter Jin-Kaiser
+Battle on the Sit | To the Sit | Schlacht am Sit
+Winter across the Danube | Across the Danube | Über die Donau
+From the steppe to the Black Sea, presumed | To Black Sea | Zum Schwarzen Meer
+Army of the North | Napoleon’s army | Nordarmee Napoleons
+Battle on the Maritsa | To the Maritsa | Zur Maritza
+Purple and cedar to the west | Purple and cedar | Purpur und Zedernholz
+Silver and tin back along Africa | Silver and tin | Silber und Zinn
+Fleet of New Spain | New Spain fleet | Flotte nach Neuspanien
+Silver of Peru over the isthmus | Peruvian silver | Silber aus Peru
+With the Cimarrons towards Panama | Drake and Cimarrons | Drake und Cimarrones
+Two defeats before Santo Domingo | Before Santo Domingo | Vor Santo Domingo
+Sack of Puerto Príncipe | To Puerto Príncipe | Nach Puerto Príncipe
+Missed Africa, then Martinique | Africa missed | Afrika verfehlt
+Von der Groeben to Africa | Von der Groeben | Von der Groeben
+To new farms | To new farms | Zu neuen Höfen
+To relieve Metz | To relieve Metz | Entsatz für Metz
+Engineer of Cesare Borgia | Cesare Borgia’s engineer | Ingenieur Cesare Borgias
+Race to the Dan | Greene’s retreat | Wettlauf zum Dan
+Vitellius' generals march on Italy | Vitellius’ generals | Heer des Vitellius
+Fur route to Mangazeya | Fur route | Pelzweg
+Guns and supplies on the Volga | Guns and supplies | Geschütze und Vorräte
+Jacob De la Gardie | De la Gardie | De la Gardie
+Expulsion of the Circassians | Circassians expelled | Vertreibung der Tscherkessen
+Vasily Perovsky towards Khiva | Vasily Perovsky | Wassili Perowski
+Line to Port Arthur | Port Arthur line | Strecke Port Arthur
+Retreat of Braddock’s army | Braddock’s retreat | Braddocks Rückzug
+New England troops to Fort Beauséjour | New England troops | Truppen aus Neuengland
+Saxony for the Emperor | Elector of Saxony | Kurfürst von Sachsen
+Frederick to Hochkirch and Neisse | Frederick II | Friedrich II.
+Bernard across the Rhine | Bernard of Weimar | Bernhard von Weimar
+German Second and Third Armies | German armies | Deutsche Armeen
+Counter-attack on the Marne | Marne counter-attack | Gegenangriff
+Race to the Sea | Northward race | Wettlauf zum Meer
+Trench line, end of 1914 | Trench line | Stellungskrieg
+Front, end of 1914 | Front line | Frontlinie
+Front, end of 1915 | Front line | Frontlinie
+Brusilov offensive: towards Kovel | Brusilov offensive | Brussilow-Offensive
+Battles of the Isonzo | Isonzo front | Isonzofront
+First Australian and New Zealand convoy | First Anzac convoy | Erster Anzac-Konvoi
+German High Seas Fleet | German fleet | Deutsche Hochseeflotte
+Second Battle of the Marne | Second Marne battle | Zweite Marneschlacht
+Amiens and the Hindenburg Line | Hindenburg Line | Siegfriedstellung
+German–Soviet line in Poland | German–Soviet line | Deutsch-sowjetische Linie
+Panzers through the Ardennes | Through the Ardennes | Durch die Ardennen
+Torch: Western Task Force | Western Task Force | Westlicher Verband
+Romanian and German attack to Odesa | Attack on Odesa | Angriff auf Odessa
+Soviet counter-offensive at Moscow | Soviet counter-offensive | Sowjetische Gegenoffensive
+Spring offensive to the Brenner | Spring offensive | Frühjahrsoffensive
+British and Canadian landing | British–Canadian landing | Britisch-kanadische Landung
+Canadians in the Netherlands | Canadian army | Kanadische Armee
+Line of contact with the Soviet army | Line of contact | Berührungslinie
+Thousand bombers to Cologne | Thousand-bomber raid | Tausend Bomber
+Bomber offensive against Berlin | Bomber offensive | Bomberoffensive
+From Italy to the oilfields | To the oilfields | Zu den Ölfeldern
+From Kovel to the Vistula | Kovel – Vistula | Kowel – Weichsel
+First Far Eastern Front | 1st Far East | 1. Fernostfront
+Second Far Eastern Front | 2nd Far East | 2. Fernostfront
+Huns drive west | Huns drive west | Vorstoß der Hunnen
+Varus is ambushed | Varus is ambushed | Varus im Hinterhalt
+Siege of La Paz | La Paz besieged | Um La Paz
+Comuneros march on the capital | Comuneros march | Zug der Comuneros
+First journey to Spain | Journey to Spain | Reise nach Spanien
+Madrid, Paris and Rome | Bolívar in Europe | Bolívar in Europa
+Home by way of the United States | Bolívar’s way home | Bolívars Heimkehr
+Retreat over the Paraná | Paraná retreat | Rückzug vom Paraná
+Exodus of the people | Exodus | Auszug des Volkes
+Flight over the Andes | Over the Andes | Über die Anden
+Retreat after La Puerta | Bolívar’s retreat | Bolívars Rückzug
+Hunt for the last Spanish frigates | Hunting Spanish frigates | Jagd auf Fregatten
+Peruvian and Argentine division | Peruvians and Argentines | Peruaner und Argentinier
+Paris, the Loire and Ivry | To Ivry | Nach Ivry
+Coronation and entry into Paris | Coronation journey | Reise zur Krönung

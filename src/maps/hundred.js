@@ -11,5 +11,7 @@ export default {
   area:{id:'h',name:['Hundred Years’ War','Hundertjähriger Krieg'],view:[1.2,48.2,9]},
   span:[1337,1453],box:[-11,41.5,10,59],routes:'hundred',
   related:['medieval','britain','gallia','renaissance'],
+  // The map names the Empire itself.
+  empire:'line',
   load:()=>import('../empireMap.js').then(m=>draw=>m.empireMap(draw,'hundred',1429,look))
 }

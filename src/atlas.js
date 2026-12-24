@@ -14,6 +14,7 @@ import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
 import {plans} from './plans.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
+import {trail,writeAlong} from './routeLabels.js'
 import {begin,centreFor,course,graticule,pointAt,screenPoint,tappable} from './vectorMap.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
@@ -517,6 +518,15 @@ export function createAtlas(){
       }
       ctx.setLineDash([])
     }
+    // Leader and dates along each journey, where its line has room. More than 30 would hide the map.
+    const named=taken=>{
+      let count=0
+      const {place,seen,size}=begin(ctx,view)
+      for(const f of lines){
+        const parts=pieces(f.geometry)
+        if(count<30&&parts.some(seen)&&writeAlong(ctx,view,taken,trail(parts,place,globe,size),aboutJourney(f.properties.journey_id),{colour:'#fffdf3',halo:'#122e36e6'}))count++
+      }
+    }
     if(historical){
       hits=[]
       if(comparison)for(const f of lines){
@@ -526,6 +536,7 @@ export function createAtlas(){
       if(chronicle.route())highlight(ctx,view,view.marks,chronicle.route())
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
       if(layer&&(!ground.places(ctx,view,boxes)||layer.ownNames))layer.places(ctx,view,boxes)
+      if(comparison)named(boxes)
       return
     }
     if(layer)layer.places(ctx,view)
@@ -588,6 +599,7 @@ export function createAtlas(){
         break
       }
     }
+    if(!tour)named(boxes.concat(hits.map(({x,y})=>[x-5,y-5,x+5,y+5])))
     placeEntry()
   }
   // Rivers appear by rank while zooming in.

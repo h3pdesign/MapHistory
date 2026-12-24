@@ -15,12 +15,14 @@ A line "+ sevenyears/russia" shares a campaign of another file, with its sides. 
 Sides of the same English name become one. Others can be matched: "+ sevenyears/russia | P=G" turns its P into G here.
 A line "title | English | German" replaces the heading Campaigns above the buttons.
 Routes by sea need only their stops. sealanes.py leads them around land. It needs NumPy and Shapely.
+Labels along the lines have at most three words, see scripts/shorten.py and data/short-names.txt.
 Longitudes beyond 180 continue a route across the date line. Lines with # are comments.
 """
 import json
 import re
 from collections import defaultdict
 from pathlib import Path
+from shorten import short
 
 from sealanes import way
 
@@ -112,6 +114,9 @@ for stem,data in files.items():
     if any('line' in c for c in data['campaigns']):
         data['campaigns'] = sorted([share(c['shared'],c['match'],data['sides'],c['line']) if 'line' in c else c for c in data['campaigns']],key=lambda c:c['years'][0])
     campaigns = data['campaigns']
+    # Names of routes that are too long for a label along the line.
+    labels = {r[3]:short(r[3],r[4]) for c in campaigns for r in c['routes']}
+    data['short'] = {name:words for name,words in sorted(labels.items()) if words!=[name,name]}
     text = json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
     (out/(stem+'.json')).write_text(text)
     origin = lambda c:tuple(c['id'].split('-',1)) if c.get('shared') else (stem,c['id'])

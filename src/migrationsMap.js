@@ -1,4 +1,5 @@
 import {begin,course,free,read,shape,strength,vectors,write,veil} from './vectorMap.js'
+import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 
@@ -128,8 +129,9 @@ export function migrationsMap(draw){
     moments.forEach((s,i)=>{if(s.year<=year)index=i})
     return {index,...moments[index]}
   }
-  function base(ctx,view){
+  function base(screen,view){
     if(!moments)return
+    const {ctx,finish}=softEdge(screen,view,'migrations')
     const {size,seen,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),now=moment(view.years)
     if(size>60)refine()
     const fine=size>60&&detail?.[now.index]
@@ -145,7 +147,8 @@ export function migrationsMap(draw){
       ctx.globalAlpha=solid*.55*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
     })
     ctx.restore()
-    routes.base(ctx,view)
+    finish()
+    routes.base(screen,view)
     if(note&&note.year!==now.year){
       note.year=now.year
       note.textContent=language==='de'?`Reiche um ${now.year}`:`Kingdoms around ${now.year}`

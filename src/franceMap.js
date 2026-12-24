@@ -1,4 +1,5 @@
 import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
+import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {siteMap} from './siteMap.js'
 import {language} from './i18n.js'
@@ -60,8 +61,9 @@ export function franceMap(draw){
       return {fills,outer,inner}
     })()
   }
-  function base(ctx,view){
+  function base(screen,view){
     if(!map)return
+    const {ctx,finish}=softEdge(screen,view,'france')
     const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),n=dateAt(map.dates,view.years)
     if(size>60)refine()
     const source=size>60&&detail||map,{fills,outer,inner}=stateOf(source,n),close=paris(view,size)
@@ -86,9 +88,10 @@ export function franceMap(draw){
     if(size>14)lines(n?inner:source.provinces,ink.inner,Math.min(1.4,.5+size/200),.75)
     lines(outer,ink.border,Math.min(2.4,1+size/90),.9)
     ctx.restore()
-    if(close)city.base(ctx,view)
+    finish()
+    if(close)city.base(screen,view)
     // Marches drawn between towns would run across the streets.
-    else campaigns.base(ctx,view)
+    else campaigns.base(screen,view)
   }
   const panic=(view,size)=>view.years&&view.years[1]===1789&&size>14
   function places(ctx,view,boxes=[]){

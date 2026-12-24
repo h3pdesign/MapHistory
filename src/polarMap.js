@@ -1,6 +1,7 @@
 import {begin,course,free,tappable,read,shape,strength,vectors,write} from './vectorMap.js'
 import {expeditions,journey,loadExpedition} from './catalogue.js'
 import {pieces,yearsOf} from './periodMap.js'
+import {trail,writeAlong} from './routeLabels.js'
 import {language} from './i18n.js'
 
 // The Arctic and Antarctica: sea ice, peoples, stations, territorial claims, the drift of the magnetic
@@ -141,10 +142,13 @@ export function polarMap(which){
       ctx.globalAlpha=strength(view.alpha)
       ctx.textBaseline='middle';ctx.lineJoin='round'
       if(!view.together){
-        ctx.textAlign='left';ctx.font=`italic 600 12px ${serif}`
+        ctx.textAlign='left'
         for(const row of visible(years)){
           const near=routes.get(row.id).filter(item=>Math.abs(item.centre[1])>58&&item.centre[1]*pole>0&&seen(item))
-          const leader=short[row.id]?.[german]||row.people.split(' · ')[0].split(' ').at(-1),text=leader+' '+row.year,wide=ctx.measureText(text).width
+          const leader=short[row.id]?.[german]||row.people.split(' · ')[0].split(' ').at(-1),text=leader+' '+row.year
+          if(!near.length||writeAlong(ctx,view,taken,trail(routes.get(row.id),place,globe,size),row.about,{text,colour:colour(row),halo:ink.halo,type:10.5}))continue
+          ctx.font=`italic 600 12px ${serif}`
+          const wide=ctx.measureText(text).width
           for(const part of [.6,.4,.75,.25,.9,.1]){
             const item=near[Math.floor(part*near.length)]
             if(!item)break

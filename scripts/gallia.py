@@ -25,7 +25,8 @@ from shapely.ops import linemerge,polygonize,unary_union
 
 root=Path(__file__).resolve().parents[1]
 source=Path(sys.argv[1])
-WINDOW=box(-6,41,10.5,52.6)
+# France with its neighbours, without Africa and Scandinavia. src/softEdge.js fades the colours in the east.
+WINDOW=Polygon([(-11,35.95),(-5.5,35.95),(-2,36.4),(4,37.7),(11.6,37.7),(12.2,36.4),(17,36.4),(17,57.9),(4,57.9),(4,59),(-11,59)])
 AREA='''septimania d:Narbonne;d:Béziers;d:Agde;d:Lodève;d:Montpellier;d:Nîmes;d:Alès (Alais);d:Uzès;d:Carcassonne;d:Alet;d:Elne;d:Saint-Pons-de-Thomières
 provence d:Avignon;d:Carpentras;d:Cavaillon;d:Arles;d:Marseille;d:Aix;d:Toulon;d:Fréjus;d:Riez;d:Apt;d:Grasse;d:Vence;d:Nice;d:Digne;d:Senez;d:Glandèves;d:Sisteron;comtat;nice
 rhone d:Lyon;d:Vienne;d:Grenoble;d:Chambéry;d:Genève (siège à Annecy);d:Belley;d:Saint-Claude;d:Valence;d:Die;d:Tricastin;d:Vaison;d:Orange;d:Gap;d:Embrun;d:Viviers;d:Besançon;savoy;montbeliard
@@ -54,9 +55,9 @@ GROUPS=dict(l.split(' ',1) for l in AREA.splitlines())
 POLYGONS={
     # Piedmont, given back to Savoy in 1559.
     'piedmont':[(6.6,44.1),(8.3,44.3),(8.6,45.2),(7.8,46),(6.8,45.9)],
-    'march':[(0,41.3),(3.5,41.3),(3.5,42.6),(0,42.8)],
+    'march':[(.7,42.85),(.95,42.35),(1.05,42.05),(1.35,41.8),(1.5,41.5),(1.85,41.2),(3.5,41.2),(3.5,42.6)],
     # The share of Lothair in 843 outside today's France, from Frisia to central Italy.
-    'middle':[(3.9,53),(8.5,53),(6.1,51.85),(6.75,51.4),(7,50.9),(7.6,50.3),(7,49.6),(7.4,49.05),(8,49),(7.6,47.6),(8.2,47.6),(7.9,47),(8.4,46.6),(9.2,46.6),(10.6,46.9),(10.6,41.5),(6,43),(4,47),(4,50.2),(3.6,50.8)],
+    'middle':[(3.9,53),(4.4,53.7),(8.4,54),(8.5,53),(6.1,51.85),(6.75,51.4),(7,50.9),(7.6,50.3),(7,49.6),(7.4,49.05),(8,49),(7.6,47.6),(8.2,47.6),(7.9,47),(8.4,46.6),(9.2,46.6),(10.4,46.8),(11.2,46.3),(12.3,46.65),(13.4,46.5),(13.75,45.9),(13.7,45.5),(12.9,45.3),(12.7,44.7),(13.9,43.8),(14.9,42.6),(14.3,42),(13.6,41.9),(13.2,41.6),(12.6,41.2),(10,41.3),(6,43),(4,47),(4,50.2),(3.6,50.8)],
     # North and west of the demarcation line of June 1940, drawn by hand through the towns beside it.
     'occupied':[(6.1,46.35),(5.85,46.6),(5.75,46.95),(5.5,47.05),(5.1,46.9),(4.87,46.77),(4.4,46.6),(4.0,46.48),(3.6,46.55),(3.32,46.58),(3.1,46.85),(2.6,47.05),(2.07,47.22),(1.5,47.27),(1.0,47.25),(.75,47.05),(.75,46.6),(.62,46.3),(.45,45.95),(.38,45.6),(.2,45.2),(.05,44.85),(-.2,44.55),(-.35,44.2),(-.5,43.85),(-.77,43.5),(-.95,43.3),(-1.2,43.13),(-1.3,42.9),(-6,42.9),(-6,52),(9,52),(9,47)]}
 # Year | first | last year shown | realms as English,German,kind,parts
@@ -153,6 +154,7 @@ Bretons,Bretonen,0,=bretons
 Frankish Empire,Frankenreich,1,*;c:Kingdom of the Franks;c:Duchy of Gascony
 843|843|887
 Brittany,Bretagne,0,p:Bretagne
+Papal States,Kirchenstaat,0,c:Papal States
 West Francia,Westfrankenreich,1,=flanders;x:march;d:Tournai;d:Arras;d:Saint-Omer;d:Ypres;d:Boulogne
 Middle Francia,Mittelreich,2,d:Cambrai;d:Toul;d:Nancy;d:Saint-Dié;d:Metz;d:Verdun;d:Trèves;d:Liège;d:Besançon;d:Strasbourg;d:Bâle;=rhone;=provence;p:Alsace;x:middle;corse
 West Francia,Westfrankenreich,1,*
@@ -362,7 +364,15 @@ JOIN=[(r'Kingdom of Asturias','Asturias','Asturien'),(r'Emirate of Córdoba','C�
     (r'Austria','Austria','Österreich'),(r'Alamannia','Alemanni','Alemannen'),(r'Frisia','Frisians','Friesen'),(r'Thuringia','Thuringians','Thüringer'),(r'Bavarians','Bavarians','Baiern'),
     (r'Suebi','Suebi','Sueben'),(r'Greek City','Greek cities','Griechische Städte'),(r'Giudicato','Sardinia','Sardinien'),(r'Byzantine|Eastern Roman','Byzantium','Byzanz'),(r'Vandal','Vandals','Vandalen'),(r'Corsican Republic','Corsican Republic','Korsische Republik'),(r'Roman (Republic|Empire)','Rome','Rom'),
     (r'Capetian House of Anjou','Provence','Provence'),(r'Germanic|Germani','Germanic peoples','Germanen'),
-    (r'Kingdom of Sardinia','Sardinia-Piedmont','Sardinien-Piemont'),(r'^Luxembourg','Luxembourg','Luxemburg'),(r'Modena|Parma','Italian duchies','Italienische Herzogtümer')]
+    (r'Kingdom of Sardinia','Sardinia-Piedmont','Sardinien-Piemont'),(r'^Luxembourg','Luxembourg','Luxemburg'),(r'Modena|Parma','Italian duchies','Italienische Herzogtümer'),
+    (r'Scotland|Kingdom of Alba','Scotland','Schottland'),(r'Dál Riata|Strathclyde|Picts','Scots and Britons','Schotten und Briten'),(r'Northumbria|Bernicia|Deira|Lindsey','Anglo-Saxons','Angelsachsen'),
+    (r'Earldom of|Éire|Kingdom of (Connacht|Munster|Leinster)|Ireland|Irish','Ireland','Irland'),(r'Portug|Estado Novo','Portugal','Portugal'),(r'Granada','Granada','Granada'),(r'Almohad','Almohads','Almohaden'),
+    (r'Umayyad','Caliphate','Kalifat'),(r'Naples \(Napoleonic|Kingdom of Naples','Naples','Neapel'),(r'Two Sicilies','Two Sicilies','Beide Sizilien'),(r'Sicily','Sicily','Sizilien'),(r'Papal States','Papal States','Kirchenstaat'),
+    (r'Benevento|Salerno','Benevento','Benevent'),(r'Bohemia','Bohemia','Böhmen'),(r'Avar','Avars','Awaren'),(r'Moravia|Nitra','Great Moravia','Großmähren'),(r'Hungar','Hungary','Ungarn'),(r'Croatia','Croatia','Kroatien'),
+    (r'Czechoslovakia','Czechoslovakia','Tschechoslowakei'),(r'Yugoslavia','Yugoslavia','Jugoslawien'),(r'Ottoman','Ottoman Empire','Osmanisches Reich'),(r'Poland|Polish|Silesia|Wrocław|Opole|Pomerania|Jagiellon|Warsaw','Poland','Polen'),
+    (r'Denmark-Norway','Denmark-Norway','Dänemark-Norwegen'),(r'Denmark','Denmark','Dänemark'),(r'Kalmar','Kalmar Union','Kalmarer Union'),(r'Scandinavian|Norse|Viking','Norse','Nordleute'),(r'Swed','Sweden','Schweden'),
+    (r'Brandenburg-Prussia|Oldenburg|Mecklenburg|Lübeck|Reuss|Confederation of the Rhine|Frankfurt','German states','Deutsche Staaten'),(r'Obotrites','Obotrites','Abodriten'),(r'Wittelsbach|Aquileia','Holy Roman Empire','Heiliges Römisches Reich'),
+    (r'Soviet','Soviet zone','Sowjetische Zone'),(r'Ostrogoth','Ostrogoths','Ostgoten'),(r'Carantania','Carantania','Karantanien'),(r'Bosnia','Bosnia','Bosnien'),(r'Styria','Holy Roman Empire','Heiliges Römisches Reich')]
 # Names of the provinces, shown between these years.
 SHOWN='''Alsace|Elsass
 Anjou|Anjou
@@ -517,6 +527,7 @@ TOWNS='''0|Paris||Lutetia|2.3488,48.8534|c
 3|Gergovia||Gergovie|3.1256,45.7097|'''
 
 def parts(g,kind='Polygon'):return [p for p in getattr(g,'geoms',[g]) if p.geom_type==kind and not p.is_empty]
+def solid(g):return shapely.MultiPolygon(parts(g))
 def pack(points,unit):
     """Longitude and latitude as whole steps from the previous point."""
     out,x,y=[],0,0
@@ -611,14 +622,14 @@ def period(job):
         if label[0]=='England' and year>=1154 or label[0]=='Rome':label=(*label[:2],3 if label[0]=='England' else 6)
         take(labels.get(label[0],label),[g.difference(HOME)] if name!='Corsican Republic' else [g])
         labels.setdefault(label[0],label)
-    areas=[[l,shapely.make_valid(a.intersection(WINDOW))] for l,a in found.items() if not a.is_empty]
+    areas=[[l,solid(shapely.make_valid(a.intersection(WINDOW)))] for l,a in found.items() if not a.is_empty]
     # Close the gaps between the sources, then carry each area out to sea. The viewer cuts it at the coast.
     for reach,free in ((.12,LAND),(.3,WINDOW)):
-        open_=WINDOW.intersection(free).difference(unary_union([a for _,a in areas]))
+        open_=solid(WINDOW.intersection(free).difference(unary_union([a for _,a in areas])))
         for entry in sorted(areas,key=lambda e:-e[0][2]%9):
-            gain=entry[1].buffer(reach,quad_segs=2).intersection(open_)
-            open_=open_.difference(gain)
-            entry[1]=entry[1].union(gain).buffer(.002,quad_segs=1).buffer(-.002,quad_segs=1)
+            gain=solid(entry[1].buffer(reach,quad_segs=2).intersection(open_,grid_size=1e-5))
+            open_=solid(open_.difference(gain,grid_size=1e-5))
+            entry[1]=solid(entry[1]).union(gain,grid_size=1e-5).buffer(.002,quad_segs=1).buffer(-.002,quad_segs=1)
     # One net of borders, so that neighbours share their line after it is made simpler.
     net=shapely.union_all([a.boundary for _,a in areas],grid_size=1e-5)
     arcs=[l.simplify(.012) for l in parts(linemerge(net),'LineString')]
@@ -636,7 +647,7 @@ def period(job):
         taken=collections.Counter(t for t,a in done if a.intersects(near))
         shade=min(range(3),key=lambda t:taken[t]);done.append((shade,area))
         en,de,kind=label
-        shown=max(parts(shapely.make_valid(area).intersection(LAND,grid_size=1e-5)),key=lambda p:p.area,default=None)
+        shown=max(parts(solid(shapely.make_valid(area)).intersection(solid(LAND),grid_size=1e-5)),key=lambda p:p.area,default=None)
         if shown is None:continue
         if kind==9 or shown.area<(.05 if year==-60 or kind else .25):en=de='';kind=0 if kind==9 else kind
         # The middle of the widest place keeps the name on land.
@@ -708,12 +719,12 @@ def steps(line):return [v for (x,y),(u,w) in zip(line,[(0,0),*line]) for v in (x
 def split(period):
     """The overview of a period, and its exact borders for a file of their own."""
     rings=[r for realm in period['realms'] for r in realm[6]]
-    arcs,exact=lines(rings,8);rough,wide=lines(rings,45)
+    arcs,exact=lines(rings,8);rough,wide=lines(rings,60)
     fine,overview,exact,wide=[],[],iter(exact),iter(wide)
     for realm in period['realms']:
         fine.append([next(exact) for _ in realm[6]])
         joined=[[p for n in next(wide) for p in (rough[n] if n>=0 else rough[~n][::-1])[1:]] for _ in realm[6]]
-        overview.append([*realm[:6],[steps([*r,r[0]]) for r in joined if len(r)>2 and Polygon(r).area>1500]])
+        overview.append([*realm[:6],[steps([*r,r[0]]) for r in joined if len(r)>2 and Polygon(r).area>4000]])
     return {**period,'realms':overview},dict(lines=[steps(a) for a in arcs],realms=fine)
 
 def save(name,data):
