@@ -127,6 +127,7 @@ export function soften(items,straight=false){
   each('w','lines',line)
   each('hq','lines',line)
   each('kd','lines',(item,points)=>({closed:ring(points)}))
+  each('kd','areas',()=>({closed:true}))
   each('r','lines',({certainty},points)=>({closed:ring(points),limit:certainty?KNOWN:0}))
   // Corners where quarters meet stay in place, or gaps would open between them.
   for(const {kind,name,areas} of items)if(kind==='j')for(const points of areas)for(let i=0;i<points.length;i+=2){
