@@ -95,7 +95,7 @@ HOR|1|frigate|Hortense|Capt Halgan|40||||||yellow1|river
 0 366 450 345; 2.4 366 450 345; 2.8 420 400 60; 3.3 540 440 105; 4.3 780 546 115; 5 910 630 130; 5.8 1040 740 130; 9 1040 740 130
 IND|1|frigate|Indienne|Capt Proteau|40||||||yellow1|later
 0 366 470 345; 2.35 366 470 345; 2.9 440 556 100; 3.4 560 520 80; 4 680 482 100; 9 680 482 100
-JBA|1|74|Jean Bart (wreck)~Jean Bart (Wrack)||74|||||0|hulk|wreck
+JBA|1|74|Jean Bart (wreck)~Jean Bart (Wrack)||74|||||0|wreck|wreck
 0 606 772 120`
 
 const fates={

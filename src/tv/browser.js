@@ -23,6 +23,8 @@ class Element{
     this.className=''
     this.key=++count
   }
+  get hidden(){return !!this.veiled}
+  set hidden(value){this.veiled=!!value;changed()}
   get children(){return this.childNodes.filter(n=>n instanceof Element)}
   get childElementCount(){return this.children.length}
   get firstElementChild(){return this.children[0]||null}

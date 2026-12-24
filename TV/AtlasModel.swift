@@ -26,6 +26,8 @@ final class AtlasModel {
     /// Journeys, campaigns and trade on the drawn maps, and their roads.
     var routes=true
     var roads=true
+    /// The railways of the world by year. Off at first, as on the website.
+    var rails=false
     var gain=3.0
     private(set) var failed=false
 
@@ -66,6 +68,7 @@ final class AtlasModel {
         let at=(UserDefaults.standard.string(forKey:"at") ?? "").split(separator:",").compactMap { Double($0) }
         if UserDefaults.standard.bool(forKey:"flat") {camera.set(flat:true)}
         if let id=UserDefaults.standard.string(forKey:"region") {area=id}
+        rails=UserDefaults.standard.bool(forKey:"rails")
         if at.count==3 {camera.jump(lon:at[0],lat:at[1],zoom:at[2])}
         if let id=UserDefaults.standard.string(forKey:"hunt"),let hunt=AtlasData.hunts.first(where:{ $0.id==id }) {play(hunt)}
         #endif
@@ -192,7 +195,7 @@ final class AtlasModel {
         f.history = !discovery
         f.years=[span.0,span.1];f.extent=[extent.0,extent.1];f.heard=heard
         if let sail {f.voyage=sail.voyage.count;f.clock=sail.time}
-        f.routes=routes;f.roads=roads;f.moving=moving
+        f.routes=routes;f.roads=roads;f.rails=rails;f.moving=moving
         if !discovery {
             let dx=(f.width-size.width/k)/2,dy=(f.height-size.height/k)/2
             f.boxes=events(p).map { MapFrame.Box(left:$0.left/k+dx,top:$0.top/k+dy,right:$0.right/k+dx,bottom:$0.bottom/k+dy,text:$0.text) }

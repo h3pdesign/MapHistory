@@ -68,7 +68,14 @@ await copy('atlas-core.json')
 const others=['earth','research','battles','history','atlas-detail','start','icons']
 for(const {name} of (await readdir('public',{withFileTypes:true})).filter(f=>f.isDirectory()&&!others.includes(f.name))){
   await mkdir(out+'/'+name,{recursive:true})
-  for(const file of await readdir('public/'+name))if(file.endsWith('.json'))await copy(name+'/'+file)
+  for(const entry of await readdir('public/'+name,{withFileTypes:true})){
+    if(entry.name.endsWith('.json'))await copy(name+'/'+entry.name)
+    // The finer railways lie one folder deeper.
+    if(name==='railways'&&entry.isDirectory()){
+      await mkdir(out+'/'+name+'/'+entry.name,{recursive:true})
+      for(const file of await readdir('public/'+name+'/'+entry.name))await copy(name+'/'+entry.name+'/'+file)
+    }
+  }
 }
 const {pages,regions:areas}=await load('public/expeditions/manifest.json')
 const index=(await Promise.all(Array.from({length:pages},(_,i)=>load('public/expeditions/index-'+i+'.json')))).flat()
