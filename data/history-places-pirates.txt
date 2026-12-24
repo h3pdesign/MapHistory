@@ -1,0 +1,104 @@
+PiVincent -9.0 37.02 Cape St Vincent~Kap São Vicente
+PiChagre -80.003 9.323 Mouth of the Chagres · San Lorenzo~Mündung des Chagres · San Lorenzo
+PiSantiago -75.876 19.969 Santiago de Cuba · Castillo del Morro
+PiSantiagoTown -75.829 20.021 Santiago de Cuba
+PiHavana -82.352 23.139 Havana~Havanna
+PiUlua -96.131 19.209 San Juan de Ulúa · Veracruz
+PiVeracruz -96.138 19.2 Veracruz
+PiNombre -79.468 9.57 Nombre de Dios
+PiCruces -79.62 9.2 Venta de Cruces, on the Chagres~Venta de Cruces am Chagres
+PiSilver -79.42 9.5 Mule road near Nombre de Dios~Maultierweg bei Nombre de Dios
+PiDomingo -69.884 18.473 Santo Domingo
+PiHaina -70.02 18.42 Haina, west of Santo Domingo~Haina, westlich von Santo Domingo
+PiCartagena -75.551 10.424 Cartagena de Indias
+PiBocachica -75.58 10.32 Cartagena · Bocachica
+PiAugustine -81.313 29.895 St Augustine~St. Augustine
+PiCastillo -81.3115 29.8978 St Augustine · Castillo de San Marcos~St. Augustine · Castillo de San Marcos
+PiSanJuan -66.1236 18.4708 San Juan · El Morro
+PiSanJuanTown -66.116 18.466 San Juan, Puerto Rico
+PiPortobelo -79.655 9.554 Portobelo
+PiPortobeloBay -79.72 9.6 Off Portobelo~Vor Portobelo
+PiKitts -62.79 17.32 St Kitts~St. Kitts
+PiKittsTown -62.7225 17.296 Basseterre, St Kitts~Basseterre, St. Kitts
+PiMatanzas -81.55 23.07 Bay of Matanzas~Bucht von Matanzas
+PiProvidence -81.373 13.38 Old Providence~Providencia
+PiTortuga -72.725 20.012 Tortuga · Fort de Rocher
+PiTortugaIsle -72.8 20.045 Tortuga
+PiHispaniola -72.75 19.6 North-western Hispaniola~Nordwesten von Hispaniola
+PiPassage -76.86 17.965 Passage Fort, Jamaica~Passage Fort, Jamaika
+PiPortRoyal -76.8415 17.9375 Port Royal
+PiGallows -76.838 17.951 Gallows Point, Port Royal
+PiSpanishTown -76.955 17.996 Spanish Town, Jamaica~Spanish Town, Jamaika
+PiCoro -69.674 11.405 Coro
+PiCampeche -90.535 19.846 Campeche
+PiGranada -85.956 11.93 Granada, Nicaragua
+PiTurrialba -83.68 9.905 Turrialba
+PiMaracaibo -71.612 10.642 Maracaibo
+PiGibraltar -71.133 9.267 Gibraltar, Lake Maracaibo~Gibraltar am Maracaibosee
+PiBar -71.6 10.98 San Carlos, entrance to Lake Maracaibo~San Carlos, Einfahrt zum Maracaibosee
+PiDarien -77.4 8.7 Coast of Darién~Küste von Darién
+PiPrincipe -77.9169 21.3808 Puerto Príncipe, today Camagüey~Puerto Príncipe, heute Camagüey
+PiPanama -79.485 9.006 Old Panama~Alt-Panama
+PiMadrid -3.7038 40.4168 Madrid
+PiAves -67.45 11.97 Las Aves
+PiGolden -77.72 8.917 Golden Island and the coast of Darién~Goldene Insel und Küste von Darién
+PiPanamaBay -79.45 8.85 Bay of Panama~Bucht von Panama
+PiGuaira -66.932 10.601 La Guaira
+PiThomas -64.93 18.336 St Thomas harbour~Hafen von St. Thomas
+PiNassau -77.3425 25.078 Nassau, New Providence
+PiGuayaquil -79.885 -2.19 Guayaquil
+PiCarlisle -77.27 17.76 Carlisle Bay, Jamaica~Carlisle Bay, Jamaika
+PiRyswick 4.32 52.042 Rijswijk
+PiSurat 71.6 20.2 Off Surat~Vor Surat
+PiMary 49.9 -16.95 St Mary’s Island, Madagascar~Île Sainte-Marie, Madagaskar
+PiCochin 75.5 9.9 Off Cochin~Vor Cochin
+PiAnguilla -63.06 18.21 Anguilla
+PiCatalina -69 18.35 Isla Catalina
+PiBoston -71.057 42.36 Boston
+PiWapping -0.057 51.504 Wapping, London
+PiVieques -65.44 18.125 Vieques
+PiFleet1715 -80.39 27.71 Coast south of Cape Canaveral~Küste südlich von Cape Canaveral
+PiCrab -64.86 17.77 North-west St Croix~Nordwesten von St. Croix
+PiWellfleet -69.96 41.89 Off Wellfleet, Cape Cod~Vor Wellfleet, Cape Cod
+PiConcorde -60.5 14.5 Off Martinique~Vor Martinique
+PiCharles -79.85 32.72 Off Charles Town, South Carolina~Vor Charles Town, South Carolina
+PiCharlesTown -79.929 32.77 Charles Town · White Point
+PiTopsail -76.688 34.695 Beaufort Inlet, then Topsail Inlet~Beaufort Inlet, damals Topsail Inlet
+PiFear -78.02 33.92 Cape Fear River
+PiOcracoke -75.995 35.105 Ocracoke
+PiWindward -74.1 20 Windward Passage~Windward-Passage
+PiHonduras -87 16.6 Bay of Honduras~Golf von Honduras
+PiNegril -78.36 18.33 Negril
+PiHarbour -76.64 25.5 Harbour Island
+PiTrepassey -53.365 46.737 Trepassey
+PiMartinique -61.09 14.59 Fort-Royal, Martinique
+PiSamana -69.3 19.18 Samaná Bay~Bucht von Samaná
+PiLopez 8.7 -0.62 Cape Lopez~Kap Lopez
+PiCapeCoast -1.241 5.1036 Cape Coast Castle
+PiCayman -81.38 19.3 Grand Cayman
+PiNewport -71.313 41.487 Newport, Rhode Island
+PiShelburne -65.3 43.7 Shelburne, then Port Roseway~Shelburne, damals Port Roseway
+PiLondon -0.1 51.514 London · Paternoster Row
+PiAmsterdam 4.893 52.373 Amsterdam
+PiReunion 55.42 -20.87 Saint-Denis, Réunion
+PiFlorida -80.0 27.3 Off Florida~Vor Florida
+PiKeys -80.68 24.85 Upper Florida Keys~Obere Florida Keys
+PiAtocha -82.33 24.53 West of Key West~Westlich von Key West
+PiBarataria -89.95 29.27 Grande Terre, Barataria Bay
+PiChalmette -89.9946 29.9425 Chalmette, near New Orleans~Chalmette bei New Orleans
+PiGalveston -94.79 29.305 Galveston
+PiHicacos -81.15 23.2 Coast east of Matanzas~Küste östlich von Matanzas
+PiReef -80.619 24.852 Alligator Reef, Florida Keys
+PiKeyWest -81.805 24.56 Key West
+PiFajardo -65.652 18.326 Fajardo
+PiGuayama -66.11 17.95 Coast near Guayama~Küste bei Guayama
+PiPlymouth -4.135 50.365 Plymouth
+PiGreenock -4.755 55.95 Greenock
+PiCardiff -3.13 51.52 Llanrhymny near Cardiff~Llanrhymny bei Cardiff
+PiPoole -1.98 50.713 Poole
+PiPembroke -4.94 51.87 Pembrokeshire
+PiBridgetown -59.616 13.097 Bridgetown, Barbados
+PiBayonne -1.475 43.493 Bayonne
+PiCaboRojo -67.146 18.087 Cabo Rojo
+PiLondonW -0.142 51.501 London
+PiNassauGallows -77.343 25.0795 Nassau, below the fort~Nassau, unterhalb des Forts

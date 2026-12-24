@@ -15,7 +15,7 @@ INDEX,NOTES = 2048,64
 # Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
 # Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
 # Seven Years' War, Denmark, Louis XIV. 9 is free. Small letters: r Russian Empire.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689r'
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rc'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)

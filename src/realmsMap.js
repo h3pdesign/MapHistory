@@ -14,9 +14,11 @@ import {language} from './i18n.js'
 //             line n backwards
 //   periods   optional [first year, English name, German name] for a button for each set of borders
 //   lands     [English name, German name, longitude, latitude] of regions, written small. A second line follows ' · '
-//   places    [rank 0-3, longitude, latitude, English name, German name, c town or f fort]
+//   places    [rank 0-3, longitude, latitude, English name, German name, c town, f fort, p pirate haven or w wreck].
+//             First and last year can follow
+//   key       optional [tint, English name, German name] for a key to the colours
 // scripts/northern.py is an example that builds these files.
-const ink={border:'#5d4034',text:'#33211a',state:'#6b2f20',land:'#4d4a6b',halo:'#fbf5e4'}
+const ink={border:'#5d4034',text:'#33211a',state:'#6b2f20',land:'#4d4a6b',halo:'#fbf5e4',haven:'#1d1a20'}
 // Screen pixels per degree from which each class of town appears.
 const steps=[7,17,34,70]
 const serif='Georgia,"Times New Roman",serif'
@@ -53,13 +55,19 @@ export function realmsMap(draw,folder){
     const year=Math.max(map.periods[0].first,Math.min(map.periods.at(-1).last,years?.[1]??Infinity))
     return list.filter(s=>s.first<=year&&s.last>=year)
   }
+  // Places can exist for a part of the time only. The last borders stand for all years.
+  const stands=(p,years)=>{
+    const [from,to]=years||[map.periods?.at(-1).last??-Infinity,Infinity]
+    return p.first<=to&&p.last>=from
+  }
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
       map={
         tints:data.tints,shapes:shapes(data,1000),
         states:data.states.map(([en,de,lon,lat,tint])=>({name:[en,de],tint,points:[lon,lat],reach:0})),
         lands:data.lands.map(([en,de,lon,lat])=>({name:[en,de],points:[lon,lat]})),
-        places:data.places.map(([rank,lon,lat,en,de,kind])=>({rank,name:[en,de],kind,points:[lon,lat]}))
+        key:data.key,
+        places:data.places.map(([rank,lon,lat,en,de,kind,first,last])=>({rank,name:[en,de],kind,first,last,points:[lon,lat]}))
       }
       if(data.periods)map.periods=data.periods.map(([first,en,de],i)=>({first,last:data.periods[i+1]?.[0]-1||Math.max(...map.shapes.map(s=>s.last)),name:[en,de]}))
       for(const s of map.shapes)map.states[s.state].reach=Math.max(map.states[s.state].reach,...s.rings.map(r=>r.reach))
@@ -104,14 +112,16 @@ export function realmsMap(draw,folder){
     function towns(low,high){
       ctx.textAlign='left'
       for(const p of map.places){
-        if(p.rank<low||p.rank>high||size<steps[p.rank]||named>=160||!spot(p,4))continue
+        if(p.rank<low||p.rank>high||size<steps[p.rank]||named>=160||p.first&&!stands(p,view.years)||!spot(p,4))continue
         const [x,y]=at,r=[3.8,3.2,2.6,2.2][p.rank],type=[13,12.5,12,11.5][p.rank]
         if(!free(taken,[x-r,y-r,x+r,y+r]))continue
         taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath()
         if(p.kind==='f')ctx.rect(x-r,y-r,2*r,2*r)
+        else if(p.kind==='p'){const d=r*1.5;ctx.moveTo(x,y-d);ctx.lineTo(x+d,y);ctx.lineTo(x,y+d);ctx.lineTo(x-d,y);ctx.closePath()}
+        else if(p.kind==='w'){ctx.moveTo(x-r,y-r);ctx.lineTo(x+r,y+r);ctx.moveTo(x+r,y-r);ctx.lineTo(x-r,y+r)}
         else ctx.arc(x,y,r,0,7)
-        ctx.fillStyle=p.rank?ink.halo:ink.state;ctx.fill()
+        ctx.fillStyle=p.kind==='p'?ink.haven:p.rank?ink.halo:ink.state;ctx.fill()
         ctx.strokeStyle=p.rank?ink.text:ink.halo;ctx.lineWidth=1.3;ctx.stroke()
         ctx.font=`${p.rank<2?700:500} ${type}px ${serif}`
         const name=p.name[german],wide=ctx.measureText(name).width
@@ -168,6 +178,12 @@ export function realmsMap(draw,folder){
         return b
       }))
       host.append(heading,list)
+      if(map.key){
+        const key=make('div','')
+        key.className='campaignKey'
+        key.append(...map.key.map(([tint,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',map.tints[tint]);return s}))
+        host.append(key)
+      }
     }
     campaigns.controls(host,api)
   }
