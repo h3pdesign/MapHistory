@@ -31,3 +31,22 @@ test('Shapes on both sides of the date line are drawn beside each other',()=>{
     })
   }
 })
+test('An outline around the view still encloses all of it',()=>{
+  const projection=geoNaturalEarth1().scale(20000).translate([500,300]).rotate([-31,0]).center([0,30]),corners=[[28,33],[34,33],[34,27],[28,27]],pairs=[]
+  corners.forEach(([x,y],i)=>{
+    const [a,b]=corners[(i+1)%4]
+    for(let s=0;s<30;s++)pairs.push([x+(a-x)*s/30,y+(b-y)*s/30])
+  })
+  for(const shift of [0,7,23,52,95])for(const solid of ['ring','line']){
+    const drawn=[],add=(x,y)=>drawn.push([x,y])
+    const tools=begin({moveTo:add,lineTo:add,closePath(){}},{projection,globe:false,lon:31,lat:30,w:1000,h:600})
+    const turned=[...pairs.slice(shift),...pairs.slice(0,shift+1)]
+    tools[solid](course(turned),true)
+    assert.ok(drawn.length<40)
+    for(const [x,y] of [[0,0],[1000,0],[1000,600],[0,600]]){
+      let inside=false
+      drawn.forEach(([a,b],i)=>{const [c,d]=drawn.at(i-1);if(b>y!==d>y&&x<(c-a)*(y-b)/(d-b)+a)inside=!inside})
+      assert.ok(inside,`${solid} from ${shift}: corner ${x},${y} is cut off`)
+    }
+  }
+})
