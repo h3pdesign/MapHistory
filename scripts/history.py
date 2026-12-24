@@ -12,8 +12,9 @@ INDEX,NOTES = 2048,64
 # Egypt, Greece, Rome, Mediterranean, Europe, Mesopotamia, China, Maya, Aztecs, Inca, medieval Europe, Vikings,
 # Napoleonic wars, American War of Independence, First and Second World War,
 # Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
-# Thirty Years' War, Great Northern War, Ottomans, Persia.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ34'
+# Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
+# Seven Years' War, Denmark. 6, 8 and 9 are free.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
