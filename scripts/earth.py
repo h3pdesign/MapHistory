@@ -6,6 +6,7 @@ SOURCES holds
   t/ZOOM/X-Y.png  Terrain Tiles in Terrarium encoding. Missing ones are downloaded from
                   https://elevation-tiles-prod.s3.amazonaws.com/terrarium/ZOOM/X/Y.png
   g/              basemap_data_hires from PyPI, unpacked (GSHHG shorelines, LGPL)
+  ov/water.parquet water around Constantinople from Overture Maps (OpenStreetMap, ODbL), see empires.py
   rivers_lake_centerlines.json, rivers_europe.json
                   Natural Earth 1:10m, from https://github.com/nvkelso/natural-earth-vector
   lc/             NE2_HR_LC.zip from https://naturalearth.s3.amazonaws.com/10m_raster/, unpacked
@@ -120,6 +121,22 @@ def shorelines():
     return found
 
 
+# Overture Maps water around Constantinople, and the new land at Yenikapı, which was sea.
+ISTANBUL = 28.88, 29.08, 40.96, 41.1
+LANDFILL = [(28.938, 41.0008), (28.9473, 41.0022), (28.9516, 41.0038), (28.9558, 41.0032), (28.962, 41.0022), (28.962, 40.9944), (28.9377, 40.9944)]
+
+
+@lru_cache
+def istanbul():
+    import pyarrow.parquet as pq
+    import shapely
+    w, e, s, n = ISTANBUL
+    rows = pq.read_table(source / 'ov/water.parquet', columns=['subtype', 'geometry']).to_pylist()
+    clip = shapely.box(w - .01, s - .01, e + .01, n + .01)
+    seas = [clip.intersection(shapely.from_wkb(r['geometry'])) for r in rows if r['subtype'] in ('ocean', 'physical')]
+    return [np.array(p.exterior.coords) for g in seas for p in getattr(g, 'geoms', [g]) if p.geom_type == 'Polygon' and not p.is_empty]
+
+
 shores = None
 
 
@@ -146,6 +163,18 @@ def coast(west, north, step, nx, ny):
                     foot = (90 + north) / step * k + 60
                     p = np.r_[p, [[p[-1, 0], foot], [p[0, 0], foot]]]
                 if len(p) > 2: cv2.fillPoly(canvas, [p.astype(np.int32)], fill)
+    w, e, s, n = ISTANBUL
+    if step < .001 and west < e and east > w and south < n and north > s:
+        # The shorelines above are some 200 m off at the Golden Horn.
+        def fill(points, value):
+            p = (np.array(points) - (west, north)) / (step, -step) * k
+            cv2.fillPoly(canvas, [np.clip(p, -40000, 40000).round().astype(np.int32)], value)
+        kept = canvas.copy()
+        canvas[:] = 1
+        for ring in istanbul(): fill(ring, 0)
+        fill(LANDFILL, 0)
+        x, y = west + (np.arange(nx * k) + .5) * step / k, north - (np.arange(ny * k) + .5) * step / k
+        canvas = np.where(((y > s) & (y < n))[:, None] & ((x > w) & (x < e)), canvas, kept)
     land = canvas > 0
     limit = 2 * REACH
     inside = cv2.distanceTransform(canvas, cv2.DIST_L2, 5)

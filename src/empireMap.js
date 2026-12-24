@@ -57,15 +57,15 @@ export function empireMap(draw,folder,usual){
     for(const r of size>45&&detail||map.land)if(seen(r))ring(r)
     ctx.clip('evenodd')
     // Close to the city the colour gives way to the plan.
-    const fade=Math.max(.3,Math.min(1,1.6-near*.11))
-    for(const {kind,tint,rings} of periodAt(map.periods,usual,view.years).realms){
+    const fade=Math.max(0,Math.min(1,1.7-near*.21))
+    if(fade)for(const {kind,tint,rings} of periodAt(map.periods,usual,view.years).realms){
       const inside=rings.filter(seen)
       if(!inside.length)continue
       ctx.beginPath()
       inside.forEach(ring)
-      ctx.globalAlpha=alpha*(kind?.28:.22);ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
+      ctx.globalAlpha=alpha*(kind?.28:.22)*fade;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*(kind?.58:.38)*fade;ctx.fillStyle=tints[kind]||plain[tint];ctx.fill('evenodd')
-      ctx.globalAlpha=solid*(kind?.75:.4);ctx.strokeStyle=names[kind]||ink.border;ctx.lineWidth=kind?Math.min(2.2,1+near*.2):.8;ctx.stroke()
+      ctx.globalAlpha=solid*(kind?.75:.4)*fade;ctx.strokeStyle=names[kind]||ink.border;ctx.lineWidth=kind?Math.min(2.2,1+near*.2):.8;ctx.stroke()
     }
     ctx.restore()
     if(closeUp(view,size))city.base(ctx,view)
@@ -121,9 +121,9 @@ export function empireMap(draw,folder,usual){
         ctx.font=`italic ${type-1.5}px ${serif}`
         const second=other?ctx.measureText(other).width:0
         ctx.font=`${p.rank<2?700:500} ${type}px ${serif}`
-        const wide=Math.max(ctx.measureText(p.name[german]).width,second),low=other?type+5:type/2+2
-        for(const [left,mid] of [[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-low],[x-wide/2,y+r+type*.8]]){
-          const box=[left-2,mid-type/2-2,left+wide+2,mid+low]
+        const wide=Math.max(ctx.measureText(p.name[german]).width,second),drop=other?type+5:type/2+2
+        for(const [left,mid] of [[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-drop],[x-wide/2,y+r+type*.8]]){
+          const box=[left-2,mid-type/2-2,left+wide+2,mid+drop]
           if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(boxes,box))continue
           boxes.push(box);named++
           write(ctx,p.name[german],left,mid,ink.text,ink.halo)
