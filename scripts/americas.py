@@ -15,8 +15,12 @@ data/americas/REGION.txt has these sections:
   regions  name | other name | longitude,latitude | rank
   plans    box round a monument as longitude,latitude | half width in degrees | town, if modern houses
            stand there, so that only named or historic structures count
-  roads    points of a road in order, joined by the easiest way over the terrain
-  causeways and dikes  points joined by straight lines
+  roads and causeways  names, label, dates, what is known and how, points. See the comment there. The points of
+           a road are joined by the easiest way over the terrain, those of a causeway by straight lines
+  dikes    points joined by straight lines
+
+With --roads before the names of the regions only the roads, causeways, sites and regions are renewed in the
+existing files. That needs neither Overture nor Cliopatria.
 """
 import json,math,re,sys,urllib.request
 from pathlib import Path
@@ -151,8 +155,7 @@ def road(points,lakes):
         out+=[tuple(p) for p in way[1 if out else 0:]]
     return LineString(out)
 
-def build(region):
-    data=read(region)
+def places_of(data):
     places=[]
     for row in data['sites']:
         name,other,at,k,rank=row.split('|');places.append([int(rank),*spot(at),name,other,k])
@@ -160,7 +163,52 @@ def build(region):
     areas=[]
     for row in data['regions']:
         name,other,at,rank=row.split('|');areas.append([int(rank),*spot(at),name,other])
-    bounds=(min(p[1] for p in places)-3,min(p[2] for p in places)-3,max(p[1] for p in places)+3,max(p[2] for p in places)+3)
+    return places,sorted(areas),(min(p[1] for p in places)-3,min(p[2] for p in places)-3,max(p[1] for p in places)+3,max(p[2] for p in places)+3)
+
+def old_lakes(data):
+    """The lakes of the Basin of Mexico around 1519: ground below the old shore, with the islands left out."""
+    if 'shore' not in data:return Polygon()
+    old_shore,islands=[unary_union([Polygon([spot(p) for p in row.split()]) for row in data[part]]) for part in('shore','islands')]
+    return old_shore.buffer(.006).buffer(-.012).buffer(.006).difference(islands.buffer(.002).buffer(-.004).buffer(.002))
+
+def network(data,lakes):
+    """What is known of each road and causeway, and their lines as (number of the road, line)."""
+    ways,layers=[],{'roads':[],'causeways':[]}
+    used=None
+    for layer in layers:
+        for row in data.get(layer,[]):
+            en,de,short,kurz,when,wann,fact,wissen,known,points=map(str.strip,row.split('|'))
+            points=[spot(p) for p in points.split()]
+            line=road(points,lakes) if known=='m' else LineString(points)
+            ways.append([en,de,short,kurz,when,wann,fact,wissen,known])
+            parts=[line]
+            if known=='m':
+                # A shared stretch is drawn once.
+                rest=line if used is None else line.difference(used)
+                parts=[p for p in lines(linemerge(rest) if rest.geom_type!='LineString' else rest) if p.length>.01]
+                used=line.buffer(.004) if used is None else used.union(line.buffer(.004))
+                # What the drawn line measures, since the course of the real road is not known.
+                xy=np.array(line.coords);step=np.diff(xy,axis=0)
+                ways[-1].append(round(float(np.hypot(step[:,0]*np.cos(np.radians(xy[1:,1])),step[:,1]).sum()*111.2)))
+            layers[layer]+=[(len(ways)-1,p) for p in parts]
+    return ways,layers
+def level_of(layers,fine):
+    """Lines of the roads for one level, each after the number of its road."""
+    return {name:[[i,*pack(l.simplify(.0025/fine).coords,2000*fine)] for i,l in rows if fine>1 or l.length>.004] for name,rows in layers.items()}
+
+def renew(region):
+    data=read(region);places,areas,bounds=places_of(data)
+    ways,layers=network(data,unary_union([shorelines(*bounds)[1],old_lakes(data)]))
+    for name,fine in(('map',1),('detail',10)):
+        file=root/f'public/{region}/{name}.json';content=json.loads(file.read_text())
+        content.update({k:v for k,v in level_of(layers,fine).items() if v})
+        if fine==1:content.update(places=places,regions=areas,ways=ways)
+        file.write_text(json.dumps(content,ensure_ascii=False,separators=(',',':')))
+    for way in ways:print(region,way[2],way[9:])
+
+def build(region):
+    data=read(region)
+    places,areas,bounds=places_of(data)
     land,lakes=shorelines(*bounds)
     # The realm. Its coarse outline is extended to the shore and cut there.
     entries=json.loads(cliopatria.read_text())['features'];realm=[]
@@ -170,24 +218,12 @@ def build(region):
         g=g.buffer(.25).buffer(-.25).union(strip).buffer(.15).buffer(-.3).buffer(.15).intersection(land.simplify(.002))
         if kind:g=g.difference(realm[0][1])
         realm.append((kind,unary_union([p for p in polygons(g) if p.area>.01])))
-    layers={'roads':[road([spot(p) for p in row.split()],lakes) for row in data.get('roads',[])],
-            'causeways':[LineString([spot(p) for p in row.split()]) for row in data.get('causeways',[])],
-            'ramparts':[LineString([spot(p) for p in row.split()]) for row in data.get('dikes',[])]}
-    if layers['roads']:
-        # A shared stretch is drawn once.
-        merged=[];used=None
-        for l in layers['roads']:
-            rest=l if used is None else l.difference(used)
-            merged+=[p for p in lines(linemerge(rest) if rest.geom_type!='LineString' else rest) if p.length>.01]
-            used=l.buffer(.004) if used is None else used.union(l.buffer(.004))
-        layers['roads']=merged
+    water=old_lakes(data)
+    ways,named=network(data,unary_union([lakes,water]))
+    layers={'lakes':water,'ramparts':[LineString([spot(p) for p in row.split()]) for row in data.get('dikes',[])]}
+    if region=='inca':
         trails=[l for r in features('trails') if re.search(r'qhapaq|capac ?ñan|kapac|camino (del )?inca\b|inca trail',r['name'],re.I) and not re.search('avenida|calle|jir[oó]n|carretera',r['name'],re.I) and r['class'] in('path','footway','track','steps','bridleway','unclassified','pedestrian') for l in lines(r['shape'])]
         layers['trails']=[l for l in lines(linemerge(trails))]
-    if region=='aztec':
-        # The lakes of the Basin of Mexico around 1519: ground below the old shore, with the islands left out.
-        old_shore,islands=unary_union([Polygon([spot(p) for p in row.split()]) for row in data['shore']]),unary_union([Polygon([spot(p) for p in row.split()]) for row in data['islands']])
-        layers['lakes']=old_shore.buffer(.006).buffer(-.012).buffer(.006).difference(islands.buffer(.002).buffer(-.004).buffer(.002))
-    else:layers['lakes']=Polygon()
 
     # Ground plans.
     marks,labels,walls,seen=[],[],[],set()
@@ -243,7 +279,7 @@ def build(region):
             if named:label(name,g)
     # Terraces of one pyramid lie inside each other, so the largest comes first.
     shapes.sort(key=lambda s:-s[0]);marks=[[k,g] for _,k,g in shapes]
-    print(region,len(places),'sites',len(marks),'footprints',len(walls),'walls',len(labels),'names',len(layers['roads']),'roads')
+    print(region,len(places),'sites',len(marks),'footprints',len(walls),'walls',len(labels),'names',len(ways),'roads')
 
     out=root/f'public/{region}';out.mkdir(exist_ok=True)
     def save(name,content):
@@ -252,8 +288,9 @@ def build(region):
     def level(k,fine):
         t=.0025/fine
         return {'realm':[[kind,*r] for kind,g in realm for r in rings(g,.012 if fine==1 else .002,1000*fine,.02 if fine==1 else .002)],'lakes':rings(layers['lakes'],.0012/fine,1000*fine,1e-5),
-            **{name:[pack(l.simplify(t).coords,2000*fine) for l in layers.get(name,[]) if fine>1 or l.length>.004] for name in('roads','trails','causeways','ramparts')}}
-    save('map',{**level(1,1),'places':places,'regions':sorted(areas)})
+            **{name:[pack(l.simplify(t).coords,2000*fine) for l in layers.get(name,[]) if fine>1 or l.length>.004] for name in('trails','ramparts')},**level_of(named,fine)}
+    save('map',{**level(1,1),'places':places,'regions':areas,'ways':ways})
     save('detail',{**level(1,10),'marks':[[k,rings(g,1e-6,1e6)] for k,g in marks],'walls':[pack(l.simplify(1e-6).coords,1e6) for l in walls],'labels':sorted(labels)})
 
-for region in sys.argv[5:] or realms:build(region)
+only='--roads' in sys.argv
+for region in [a for a in sys.argv[5:] if a!='--roads'] or realms:(renew if only else build)(region)
