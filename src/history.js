@@ -1,4 +1,4 @@
-import {closest} from './egyptMap.js'
+import {closest} from './closeUps.js'
 import {placeCard} from './placeCard.js'
 import {geoDistance} from 'd3-geo'
 import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'

@@ -63,10 +63,13 @@ final class AtlasModel {
         tripKind=journeys ?? ""
     }
 
-    /// Pyramids and temples need a closer view than towns do. Matches src/egyptMap.js.
+    /// Boxes with west, south, east, north and their closest zoom. Keep in step with src/closeUps.js.
+    private static let closeUps:[(Double,Double,Double,Double,Double)]=[
+        (24.6,21.8,36.2,31.75,16000)
+    ]
     static func closest(_ lon:Double,_ lat:Double)->Double {
         let x=remainder(lon,360)
-        return x>24.6 && x<36.2 && lat>21.8 && lat<31.75 ? 16000:240
+        return closeUps.first { x>$0.0 && x<$0.2 && lat>$0.1 && lat<$0.3 }?.4 ?? 240
     }
 
     func start() {

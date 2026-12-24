@@ -9,6 +9,8 @@ root = Path(__file__).resolve().parents[1]
 out = root / 'public/history'
 out.mkdir(exist_ok=True)
 INDEX,NOTES = 2048,64
+# Egypt, Greece, Rome, Mediterranean, Europe, Mesopotamia, China, Maya, Aztecs, Inca, medieval Europe, Vikings.
+AREAS = 'EGRMUSCYZIDV'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -52,8 +54,12 @@ def regions(x,y,year,key):
         U=-25<=x<=(70 if y>50 else 45) and y<=82 and not africa and not asia)
     return ''.join(k for k,inside in tests.items() if inside)
 
+def lines(pattern):
+    """All records of the main file and of the regional files beside it, such as chronology-china.txt."""
+    return [line for file in sorted((root/'data').glob(pattern)) for line in file.read_text().splitlines()]
+
 places={}
-for line in (root/'data/history-places.txt').read_text().splitlines():
+for line in lines('history-places*.txt'):
     key,x,y,name=line.split(' ',3)
     assert key not in places and -180<=float(x)<=180 and -90<=float(y)<=90
     places[key]=(float(x),float(y),name.split('~')[0],name.split('~')[-1])
@@ -71,15 +77,15 @@ for line in (root/'data/history.txt').read_text().splitlines():
         groups+='U'
     ident,url,credit=source(ref,year)
     events.append((year,int(when.startswith('~')),groups,kind.lower(),1+kind.isupper(),*places[key],en,de,note,detail,url,credit,None,ident))
-for line in (root/'data/chronology.txt').read_text().splitlines():
-    if line.startswith('#'):continue
+for line in lines('chronology*.txt'):
+    if not line or line.startswith('#'):continue
     head,*text,credit,url=line.split('|')
     when,kind,key,*extra=head.split()
     year=int(when.strip('~'))
     groups=set(regions(*places[key][:2],year,key)).union(*extra)
-    assert groups<=set('EGRMU') and year and kind[0].lower() in 'bpnicdl' and len(text)==4 and all([*text,credit]) and url.startswith('https://')
+    assert groups<=set(AREAS) and year and kind[0].lower() in 'bpnicdl' and len(text)==4 and all([*text,credit]) and url.startswith('https://')
     level=2 if kind.endswith('!') else int(kind.isupper())
-    events.append((year,int(when.startswith('~')),''.join(k for k in 'EGRMU' if k in groups),kind[0].lower(),level,*places[key],*text,url,credit,None,None))
+    events.append((year,int(when.startswith('~')),''.join(k for k in AREAS if k in groups),kind[0].lower(),level,*places[key],*text,url,credit,None,None))
 # Each expedition starts at its first stop and keeps its route ID for the globe.
 with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?mode=ro',uri=True) as archive:
     for key,year,dates,people,en,de,url,x,y,place,ort,note,detail in archive.execute("""

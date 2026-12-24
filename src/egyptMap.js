@@ -6,10 +6,6 @@ const ink={plain:'#6f9440',edge:'#4d6b2c',water:'#2c7186',shore:'#174a5a',text:'
 const fills={p:'#e0b04c',t:'#b9543a',n:'#8a6b4a',x:'#ad9268',c:'#fbf5e4',f:'#5d4034',q:'#7d7a74',h:'#2c7186',o:'#6f9440'}
 // Screen pixels per degree from which sites, areas and monuments get their name.
 const steps=[6,26,60,120,230],regions=[[9,260],[40,900],[90,1500],[1500,1e9],[4500,1e9],[9000,1e9]],monuments=[3000,7000,14000,26000]
-const box=[24.6,21.8,36.2,31.75]
-export const inEgypt=(lon,lat)=>lon>box[0]&&lon<box[2]&&lat>box[1]&&lat<box[3]
-// The closest zoom of the history globe. Pyramids and temples need more than towns do.
-export const closest=(lon,lat)=>inEgypt(lon,lat)?16000:240
 
 export function egyptMap(draw){
   const at=[0,0,0]
