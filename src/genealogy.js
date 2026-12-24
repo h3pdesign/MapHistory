@@ -7,7 +7,7 @@ import {box,couples,familyOf,rulersIn,throneTree,yearOf} from './familyTree.js'
 import './genealogy.css'
 
 const t=(en,de)=>language==='de'?de:en
-const now=new Date().getFullYear(),first=350
+const now=new Date().getFullYear(),first=324
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss')
 const make=(tag,name='',...parts)=>{
   const el=document.createElement(tag)

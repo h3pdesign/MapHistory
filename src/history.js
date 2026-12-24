@@ -576,10 +576,10 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     ctx.fillStyle='#116654'
     for(const edge of [Math.max(2,a),Math.min(w-2,b)])ctx.fillRect(edge-2,h/2-7,4,14)
   }
-  // The family trees cover Europe since 350.
+  // The family trees cover Europe since 324.
   function rulingYear(){
     const [lo,hi]=span(),[lon,lat]=region().view
-    return hi<350||lon<-25||lon>45||lat<34?null:Math.round((Math.max(350,lo)+Math.min(hi,new Date().getFullYear()))/2)
+    return hi<324||lon<-25||lon>45||lat<34?null:Math.round((Math.max(324,lo)+Math.min(hi,new Date().getFullYear()))/2)
   }
   // Leads from an event to the family trees of the rulers that it names.
   let rulers

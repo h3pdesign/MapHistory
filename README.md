@@ -22,7 +22,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <tr>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/roman.webp" alt="The Roman Empire with its provinces, roads and events"></a>
-<p><strong>History of the World.</strong> More than 9,000 events and journeys from the Ice Age to today, each with its source, on one timeline and more than 40 drawn maps.</p>
+<p><strong>History of the World.</strong> More than 9,000 events and journeys from the Ice Age to today, each with its source, on one timeline and more than 40 drawn maps. <a href="https://h3pdesign.github.io/MapHistory/#genealogy">Family trees</a> join the kings and queens of Europe and lead to their events.</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
