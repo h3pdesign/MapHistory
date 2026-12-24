@@ -6,7 +6,7 @@ IndusSatrapy 68.6 27.3 Lower Indus~Unterer Indus
 PushkalavatiP 71.735 34.168 Pushkalavati · Charsadda
 GordionP 31.995 39.655 Gordion
 DamascusP 36.306 33.511 Damascus~Damaskus
-OpisP 44.5 33.2 Opis
+OpisP 44.7014 33.1844 Opis
 Hyphasis 75.6 31.6 Hyphasis · Beas (approximate)~Hyphasis · Beas (ungefähr)
 Multan 71.47 30.2 Multan
 Gedrosia 62.6 26.4 Gedrosia · Makran~Gedrosien · Makran

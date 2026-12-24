@@ -61,9 +61,9 @@ C r | Lee withdraws | Lee zieht ab | 18–19 September 1862 | 18.–19. Septembe
 
 = kentucky | 1862-1863 | -85.4,36.7,24 | Kentucky 1862–63 | Kentucky 1862–63
 C a 1862 | Kirby Smith | Kirby Smith | August – September 1862 | August – September 1862 | Knoxville -83.9207,35.9606; Barbourville -83.8888,36.8665; Richmond, Kentucky -84.2594,37.6848; Lexington -84.5037,38.0406; Frankfort -84.8733,38.2009
-C a 1862 | Bragg | Bragg | 28 August – 8 October 1862 | 28. August – 8. Oktober 1862 | Chattanooga -85.3097,35.0456; Sparta -85.4641,35.9259; Glasgow -85.9119,36.9959; Munfordville -85.8911,37.2723; Bardstown -85.4669,37.8092; Perryville -84.6496,37.7565
-U a 1862 | Buell | Buell | September – October 1862 | September – Oktober 1862 | Nashville -86.7816,36.1627; Bowling Green -86.4436,36.9903; Louisville -85.7585,38.2527; Perryville -84.6496,37.7565
-C r 1862 | Retreat from Kentucky | Rückzug aus Kentucky | October 1862 | Oktober 1862 | Perryville -84.6496,37.7565; Harrodsburg -84.8433,37.7623; London -84.0833,37.129; Cumberland Gap -83.6724,36.6048; Knoxville -83.9207,35.9606
+C a 1862 | Bragg | Bragg | 28 August – 8 October 1862 | 28. August – 8. Oktober 1862 | Chattanooga -85.3097,35.0456; Sparta -85.4641,35.9259; Glasgow -85.9119,36.9959; Munfordville -85.8911,37.2723; Bardstown -85.4669,37.8092; Perryville -84.9527,37.6504
+U a 1862 | Buell | Buell | September – October 1862 | September – Oktober 1862 | Nashville -86.7816,36.1627; Bowling Green -86.4436,36.9903; Louisville -85.7585,38.2527; Perryville -84.9527,37.6504
+C r 1862 | Retreat from Kentucky | Rückzug aus Kentucky | October 1862 | Oktober 1862 | Perryville -84.9527,37.6504; Harrodsburg -84.8433,37.7623; London -84.0833,37.129; Cumberland Gap -83.6724,36.6048; Knoxville -83.9207,35.9606
 U a | Rosecrans | Rosecrans | 26 December 1862 – 2 January 1863 | 26. Dezember 1862 – 2. Januar 1863 | Nashville -86.7816,36.1627; Stones River -86.4306,35.8685
 C r 1863 | Bragg to Tullahoma | Bragg nach Tullahoma | from 3 January 1863 | ab 3. Januar 1863 | Stones River -86.4306,35.8685; Tullahoma -86.2092,35.362
 

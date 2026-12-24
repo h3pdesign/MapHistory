@@ -23,7 +23,7 @@ X a 1939 | From Silesia to Warsaw | Aus Schlesien nach Warschau | Sep 1939 | Sep
 X a 1939 | Through Kraków to Lwów | Über Krakau nach Lemberg | Sep 1939 | Sept. 1939 | Katowice 19.02,50.26; Kraków 19.94,50.06; Przemyśl 22.77,49.78; Lemberg (Lviv) 24.03,49.84
 S a 1939 | Soviet invasion: north | Sowjetischer Einmarsch: Norden | 17–28 Sep 1939 | 17.–28. Sept. 1939 | Minsk 27.56,53.90; Baranavichy 26.01,53.13; Grodno 23.83,53.68; Białystok 23.16,53.13
 S a 1939 | Soviet invasion: south | Sowjetischer Einmarsch: Süden | 17–28 Sep 1939 | 17.–28. Sept. 1939 | Shepetivka 27.06,50.18; Ternopil 25.59,49.55; Lemberg (Lviv) 24.03,49.84
-S a | Attack on the Mannerheim Line | Angriff auf die Mannerheim-Linie | Nov 1939 – Mar 1940 | Nov. 1939 – März 1940 | Leningrad 30.32,59.94; Summa 29.10,60.55; Viipuri (Vyborg) 28.73,60.71
+S a | Attack on the Mannerheim Line | Angriff auf die Mannerheim-Linie | Nov 1939 – Mar 1940 | Nov. 1939 – März 1940 | Leningrad 30.32,59.94; Summa 29.01,60.51; Viipuri (Vyborg) 28.73,60.71
 X f 1939 | German–Soviet line in Poland | Deutsch-sowjetische Linie in Polen | 28 Sep 1939 | 28. Sept. 1939 | Augustów 22.98,53.84; Łomża 22.07,53.18; Małkinia 22.04,52.69; Brest-Litovsk 23.69,52.10; Sokal 24.28,50.48; Przemyśl 22.77,49.78; Sanok 22.21,49.56
 
 = norway | 1940-1940 | 9,62.5,7 | Denmark and Norway 1940 | Dänemark und Norwegen 1940
@@ -59,7 +59,7 @@ W s 1941 | Evacuation from Crete | Evakuierung aus Kreta | May – Jun 1941 | Ma
 
 = africa | 1940-1943 | 18,31.5,6 | Africa 1940–1943 | Afrika 1940–1943
 X a 1940 | Italian attack on Egypt | Italienischer Angriff auf Ägypten | Sep 1940 | Sept. 1940 | Bardia 25.09,31.76; Sidi Barrani 25.92,31.61
-W a 1940-1941 | Operation Compass | Operation Compass | Dec 1940 – Feb 1941 | Dez. 1940 – Feb. 1941 | Sidi Barrani 25.92,31.61; Tobruk 23.96,32.08; Mechili 22.27,32.17; Beda Fomm 20.20,31.55; El Agheila 19.20,30.26
+W a 1940-1941 | Operation Compass | Operation Compass | Dec 1940 – Feb 1941 | Dez. 1940 – Feb. 1941 | Sidi Barrani 25.92,31.61; Tobruk 23.96,32.08; Mechili 22.27,32.17; Beda Fomm 20.31,31.24; El Agheila 19.20,30.26
 W a 1941 | From Sudan into Eritrea | Vom Sudan nach Eritrea | Jan – May 1941 | Jan. – Mai 1941 | Kassala 36.40,15.45; Keren 38.45,15.78; Asmara 38.93,15.33; Amba Alagi 39.55,12.98
 W a 1941 | From Kenya to Addis Ababa | Von Kenia nach Addis Abeba | Jan – Apr 1941 | Jan. – April 1941 | Garissa 39.65,-0.45; Kismayo 42.54,-0.36; Mogadishu 45.32,2.05; Jijiga 42.79,9.35; Harar 42.12,9.31; Addis Ababa 38.75,9.02
 X a 1941 | Rommel's first advance | Rommels erster Vorstoß | Mar – Apr 1941 | März – April 1941 | Tripoli 13.19,32.89; Sirte 16.59,31.20; El Agheila 19.20,30.26; Mechili 22.27,32.17; Sollum 25.15,31.56
@@ -207,7 +207,7 @@ W s 1943 | Through the Solomons | Durch die Salomonen | Jun – Nov 1943 | Juni 
 W a 1942-1943 | Buna and Gona | Buna und Gona | Nov 1942 – Jan 1943 | Nov. 1942 – Jan. 1943 | Port Moresby 147.15,-9.45; Kokoda 147.74,-8.88; Buna 148.4,-8.65
 W s 1943-1944 | Along New Guinea to the Philippines | Entlang Neuguineas zu den Philippinen | Sep 1943 – Oct 1944 | Sept. 1943 – Okt. 1944 | Milne Bay 150.5,-10.35; 151.2,-10.0; Finschhafen 147.9,-6.6; Saidor 146.5,-5.6; Hollandia (Jayapura) 140.7,-2.45; Biak 136.1,-1.25; Sansapor 132.1,-0.45; Morotai 128.3,1.95; Leyte 125.2,11.0
 W s 1943-1944 | Through the central Pacific | Durch den Zentralpazifik | Nov 1943 – Jul 1944 | Nov. 1943 – Juli 1944 | Pearl Harbor -157.96,21.35; Tarawa -187.00,1.4; Kwajalein -192.30,9.0; Eniwetok -197.70,11.4; Saipan -214.25,15.18; Guam -215.25,13.45
-W s 1944 | To Peleliu | Nach Peleliu | Sep 1944 | Sept. 1944 | Guadalcanal 160.05,-9.4; Peleliu 134.3,6.95
+W s 1944 | To Peleliu | Nach Peleliu | Sep 1944 | Sept. 1944 | Guadalcanal 160.05,-9.4; Peleliu 134.25,7.01
 W s 1945 | To Luzon | Nach Luzon | Jan – Feb 1945 | Jan. – Feb. 1945 | Leyte 125.2,11.0; 121.0,9.0; Lingayen 120.15,16.2; Manila 120.98,14.60
 W s 1945 | To Iwo Jima | Nach Iwojima | Feb 1945 | Feb. 1945 | Saipan 145.75,15.18; Iwojima 141.35,24.75
 W s 1945 | To Okinawa | Nach Okinawa | Mar – Jun 1945 | März – Juni 1945 | Ulithi 139.7,10.0; Okinawa 127.7,26.35
