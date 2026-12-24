@@ -166,6 +166,8 @@
 .tonePicker{white-space:nowrap}
 .battlePanel .tonePicker{margin-bottom:10px}
 /* Battles at sea */
+.atSea .field img,.atSea .field .overviewScan img,.paper{filter:var(--map-tone) brightness(1.08)}
+.paper{position:absolute;inset:0;width:100%;height:100%;fill:#f6efe0;pointer-events:none}
 .atSea .field:not(.reliefField) .detailScene{background:#b9cdd0}
 .atSea #battleMode{white-space:nowrap}
 .atSea .formations .hull{stroke:#fff;stroke-width:.7}

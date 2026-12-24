@@ -72,6 +72,10 @@
 #atlas .eventCard .openRoute{font-weight:600;line-height:1.3}
 #atlas .openRoute small{display:block;margin:0;font-weight:400;font-size:11px;color:var(--muted)}
 .openRoute svg{width:13px;height:13px;margin-left:4px;vertical-align:middle}
+.battleLinks{display:flex;gap:8px;margin:0 0 12px}
+#atlas .battleLinks a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--accent);border-radius:8px;color:var(--accent);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+#atlas .battleLinks a:first-child{flex:1;background:var(--accent);color:#fff}
+.battleLinks svg{width:16px;height:16px}
 .eventCard{position:absolute;top:15px;right:16px;background:#fff;width:min(315px,82%);border-radius:12px;padding:14px 18px;font-size:13px;line-height:1.5;max-height:70%;overflow:auto;z-index:2}
 :is(.routeStops,.routeEvents):empty{display:none}
 #atlas .aboutTown:not([hidden]){display:flex;align-items:center;gap:4px;min-height:32px;margin:8px 0 0;padding:0 10px;border:1px solid var(--edge);font-size:12px;font-weight:600}
@@ -123,3 +127,5 @@
  .eventCard h2{font-size:18px}
  #atlas .eraRow button{font-size:11px;padding:0 5px}
 }
+/* On a phone the card is low: the account of the battle comes before the link to the town. */
+@media(max-width:650px){#atlas .eventCard:has(.battleLinks) .aboutTown{display:none}}

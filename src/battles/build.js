@@ -94,7 +94,7 @@ export function seaBattle({id,title,plan,phases,armies,ships,fates,grapples,guns
   const samples=Object.values(looks).concat('Three-decker').filter((v,i,all)=>all.indexOf(v)===i).reverse().map(type=>[type,''])
   return {
     start:0,joins:{},...rest,id,de,samples,title:text(title),places:[],
-    plan:{...plan,image:`./battles/${id}.webp`,alt:text(['Plan of the battle, 1852','Schlachtplan, 1852']),ratio:1200/plan.height,scan:3600},
+    plan:{...plan,image:`./battles/${id}.webp`,alt:text(['Plan of the battle, 1852','Schlachtplan, 1852']),ratio:1200/plan.height,scan:4200},
     phases:phases.map(([time,name,note])=>[text(time),text(name),text(note)]),
     armies:armies.map(text),units,records,clashes,sectors,barrages,
     totals:totals.map(row=>row.map(text)),strengthNote:text(['Guns by rate. The number on board was often higher.','Geschütze nach Rang. An Bord waren oft mehr.']),
