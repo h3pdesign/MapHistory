@@ -11,7 +11,10 @@
 //             AtlasModel.closest on Apple TV.
 //   load      gives a function (draw)=>({load,base,places}), see siteMap.js and romanMap.js.
 //             base(ctx,view) and places(ctx,view,boxes) run on every frame. view.years holds the first
-//             and last visible year in History of the World
+//             and last visible year in History of the World. An optional controls(host,api) fills a
+//             box in the history panel when the map appears or the language changes. api has
+//             setYears(first,last), setYears() for all, camera(lon,lat,zoom) and home().
+//             campaignMap.js draws army routes this way
 // A region without a map of its own needs only id, year and area.
 const entries=Object.values(import.meta.glob('./maps/*.js',{eager:true,import:'default'})).sort((a,b)=>a.year-b.year)
 export const maps=entries.filter(m=>m.load)

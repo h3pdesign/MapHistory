@@ -46,6 +46,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   dock.className='historyDock'
   panel.innerHTML=`
     <div class="atlasHeading"></div><select id="historyArea"></select>
+    <div class="mapControls" hidden></div>
     <input type="search" id="historySearch">
     <div class="topics" role="group"></div>
     <label><input id="majorEvents" type="checkbox"><span></span></label>
@@ -307,7 +308,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   function heading(){
     q('eraReset').disabled=!range
-    dock.querySelector('strong').textContent=scope.length?span().map(fmt).join(' – '):'—'
+    dock.querySelector('strong').textContent=scope.length?[...new Set(span())].map(fmt).join(' – '):'—'
     count.textContent=rows.length+t(' events · ',' Ereignisse · ')+placeCount+t(' places',' Orte')
   }
   // Apply the visible years. Everything is in memory, so this follows a drag.
@@ -554,5 +555,12 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     labels()
     if(visible){list();heading();paintLanes();if(selected)choose(selected,group,false);else{if(listed)showCard(listed);draw()}}
   })
-  return {render,home,years:span,open(){visible=true;home();filter()},close(){stop();visible=false;version++;closeCard()}}
+  return {render,home,years:span,
+    // Limits the timeline to these years, or shows all of them. Returns the visible years.
+    setYears(lo,hi){
+      stop()
+      range=lo&&scope.length?[Math.max(lo,Math.min(hi,extent()[0])),Math.min(hi,Math.max(lo,extent()[1]))]:null
+      slice()
+      return span()
+    },open(){visible=true;home();filter()},close(){stop();visible=false;version++;closeCard()}}
 }
