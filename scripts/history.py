@@ -110,7 +110,8 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
         SELECT id,start_year,dates,people,title_en,title_de,expeditions.source,longitude,latitude,name_en,name_de,description_en,description_de
         FROM expeditions JOIN stops ON expedition_id=id AND sequence=1"""):
         trips.add(key)
-        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'H'*(key in ('hanno','necho','colaeus','pytheas'))+'Z'*(key=='cortes')+'I'*(key=='pizarro')+'1'*(key=='shackleton')+'F'*(key in ('battuta','bruce','park','livingstone'))
+        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'H'*(key in ('hanno','necho','colaeus','pytheas'))+'Z'*(key=='cortes')+'I'*(key=='pizarro')+'1'*(key=='shackleton')+'F'*(key in ('battuta','bruce','park','livingstone'))\
+            +'K'*(key in ('changchun','carpini','rubruck','polo','sauma','polo-return','battuta-steppe'))
         events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
 # The Napoleonic map covers Europe and the campaign in Egypt and Syria.
 for i,r in enumerate(events):
