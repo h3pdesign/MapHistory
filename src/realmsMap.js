@@ -220,7 +220,7 @@ export function realmsMap(draw,folder,most){
       const heading=make('div',german?'Grenzen':'Borders'),list=make('div','')
       heading.className='atlasHeading';list.className='campaigns'
       buttons=map.buttons.map(({year,first,last,name})=>{
-        const b=make('button',first+' · '+name[german])
+        const b=make('button',(first<0?-first+(german?' v. Chr.':' BCE'):first)+' · '+name[german])
         b.year=year
         b.onclick=()=>{api.setYears(first,last);api.home();draw()}
         return b
