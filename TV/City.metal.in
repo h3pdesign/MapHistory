@@ -42,18 +42,51 @@ static float4 veiled(float3 colour,float3 place,constant Light &light) {
 struct Corner {packed_float3 at;char side[3];uchar kind;uchar ink[3];uchar tall;packed_float2 pattern;};
 struct Wall {float4 place [[position]];float3 at,side,ink;float2 pattern;int kind [[flat]];float tall;};
 
-vertex Wall cityWall(uint id [[vertex_id]],const device Corner *corners [[buffer(0)]],constant Light &light [[buffer(1)]],constant float &rise [[buffer(2)]]) {
-    Corner c=corners[id];
+/// New buildings rise out of the ground one after another. start: when one starts, as a part of `spread`; depth: how far
+/// below its place it stands then. Walls and aqueducts rise along their course around the middle of the city.
+struct Rise {float clock,spread,start,depth;float2 middle;float course;};
+static float3 risen(float3 at,float start,float depth,constant Rise &rise) {
+    at.y-=depth*pow(1-saturate((rise.clock-start*rise.spread)/.9f),3.f);
+    return at;
+}
+static float3 risen(float3 at,constant Rise &rise) {
+    float start=rise.start;
+    if(rise.course>0) start=start*.6f+.4f*(atan2(at.z-rise.middle.y,at.x-rise.middle.x)/(2*M_PI_F)+.5f);
+    return risen(at,start,rise.depth,rise);
+}
+/// The start and the depth of a house.
+static float3 risen(float3 at,uchar2 birth,constant Rise &rise) {return risen(at,birth.x/255.f,birth.y,rise);}
+
+static Wall wall(Corner c,float3 at,constant Light &light) {
     Wall o;
-    o.at=float3(c.at)-float3(0,rise,0);
+    o.at=at;
     o.place=light.view*float4(o.at,1);
     o.side=float3(c.side[0],c.side[1],c.side[2])/127;
     o.ink=float3(c.ink[0],c.ink[1],c.ink[2])/255;
     o.pattern=c.pattern;o.kind=c.kind;o.tall=c.tall/25.f;
     return o;
 }
-vertex float4 cityWallShadow(uint id [[vertex_id]],const device Corner *corners [[buffer(0)]],constant Light &light [[buffer(1)]]) {
-    return light.shadow*float4(float3(corners[id].at),1);
+vertex Wall cityWall(uint id [[vertex_id]],const device Corner *corners [[buffer(0)]],constant Light &light [[buffer(1)]],constant Rise &rise [[buffer(2)]]) {
+    return wall(corners[id],risen(corners[id].at,rise),light);
+}
+vertex float4 cityWallShadow(uint id [[vertex_id]],const device Corner *corners [[buffer(0)]],constant Light &light [[buffer(1)]],constant Rise &rise [[buffer(2)]]) {
+    return light.shadow*float4(risen(corners[id].at,rise),1);
+}
+vertex Wall cityHome(uint id [[vertex_id]],const device Corner *corners [[buffer(0)]],constant Light &light [[buffer(1)]],constant Rise &rise [[buffer(2)]],const device uchar2 *births [[buffer(3)]]) {
+    return wall(corners[id],risen(corners[id].at,births[id],rise),light);
+}
+vertex float4 cityHomeShadow(uint id [[vertex_id]],const device Corner *corners [[buffer(0)]],constant Light &light [[buffer(1)]],constant Rise &rise [[buffer(2)]],const device uchar2 *births [[buffer(3)]]) {
+    return light.shadow*float4(risen(corners[id].at,births[id],rise),1);
+}
+
+/// The picture of the period before lies over the city and fades.
+struct Veil {float4 place [[position]];float2 at;};
+vertex Veil cityVeil(uint id [[vertex_id]]) {
+    float2 at=float2((id<<1)&2,id&2);
+    return {float4(at.x*2-1,1-at.y*2,0,1),at};
+}
+fragment float4 cityVeilInk(Veil in [[stage_in]],constant float &left [[buffer(0)]],texture2d<float> old [[texture(0)]]) {
+    return float4(old.sample(sampler(filter::linear),in.at).rgb,left);
 }
 
 struct Colour {float3 rgb;};

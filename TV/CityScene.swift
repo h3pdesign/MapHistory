@@ -10,6 +10,54 @@ struct CityLight {
     var reach:Float=1
 }
 
+/// What the shaders know about rising buildings. Times are in seconds.
+struct CityRise {
+    var clock:Float=0,spread:Float=0,start:Float=0,depth:Float=0
+    var middle=SIMD2<Float>.zero
+    var course:Float=0
+}
+
+/// How the city fills up after a step forward in time: the monuments one after another, the houses from the middle outwards.
+struct CityGrowth {
+    /// How long one building takes.
+    static let climb=0.9
+    var clock=99.0,spread=0.0
+    /// When each new monument starts, from 0 to 1.
+    var starts:[Int:Double]=[:]
+    /// The same for the houses of each square, below zero for those on ground where houses stood before.
+    var homes:[[Float]]=[]
+    var running:Bool {clock<spread+Self.climb}
+    /// How much of an item has risen.
+    func risen(_ item:Int)->Double {
+        guard running,let start=starts[item] else {return 1}
+        return max(0,min(1,(clock-start*spread)/Self.climb))
+    }
+
+    init() {}
+    /// Port of order() and newHouses() in src/cityView.js.
+    init(_ plan:CityPlan,_ fresh:[Int],_ old:[CityBlock],_ new:[CityBlock]) {
+        func away(_ x:Double,_ z:Double)->Double {hypot(x-plan.middle[0],z-plan.middle[1])}
+        func far(_ i:Int)->Double {away(plan.items[i].spot[0],plan.items[i].spot[1])}
+        let order=fresh.sorted { (plan.items[$0].from ?? 0,far($0))<(plan.items[$1].from ?? 0,far($1)) }
+        for (n,i) in order.enumerated() {starts[i]=Double(n)/Double(max(1,order.count-1))}
+        struct Cell:Hashable {let i,j:Int}
+        func cell(_ h:CityWalls.Home)->Cell {Cell(i:Int(floor(h.x/14)),j:Int(floor(h.z/14)))}
+        var held:Set<Cell>=[]
+        for b in old {for h in b.homes {let c=cell(h);for i in -1...1 {for j in -1...1 {held.insert(Cell(i:c.i+i,j:c.j+j))}}}}
+        var most=1.0,count=0
+        homes=new.map { $0.homes.map { h in
+            if held.contains(cell(h)) {return -1}
+            let d=away(h.x,h.z)
+            most=max(most,d);count+=1
+            return Float(d)
+        } }
+        homes=zip(homes,new).map { list,block in zip(list,block.homes).map { d,h in d<0 ? -1:d/Float(most)*0.9+Float(h.tint)*0.1 } }
+        guard count+order.count>0 else {return}
+        spread=count>40 ? 2.1:min(2.1,Double(order.count+count-1)*0.16)
+        clock=0
+    }
+}
+
 /// A period of a city, ready to be drawn.
 struct CityStage:Sendable {
     let index:Int
@@ -17,7 +65,7 @@ struct CityStage:Sendable {
     let ground:[Float]
     let blocks:[CityBlock]
     /// The plain bodies of all houses, one list for each block.
-    let far:[[CityWalls.Corner]]
+    let far:[CityBlock.Walls]
     let painter:CityGround
     let sheet:Data?
     static let width=3072
@@ -48,7 +96,7 @@ final class CityScene {
             return p
         }
     }
-    struct Mark {let item:Int;let text:String;let at:CGPoint;let up:Double;let look:Int}
+    struct Mark {let item:Int;let text:String;let at:CGPoint;let up:Double;let look:Int;let seen:Double}
 
     let id:String
     let plan:CityPlan
@@ -60,10 +108,13 @@ final class CityScene {
     var names=true
     private(set) var selected:Int?
     private(set) var frame=0
-    /// Items that are new in this period, and how far they still have to rise.
+    /// Items that are new in this period, and those of the period before that are gone.
     private(set) var fresh:Set<Int>=[]
-    @ObservationIgnored private(set) var rise=0.0
-    @ObservationIgnored private var grown=99.0
+    @ObservationIgnored private var gone:[CityPlan.Row]=[]
+    @ObservationIgnored private(set) var growth=CityGrowth()
+    /// How long the picture of the period before still lies over this one, from 1 to 0.
+    @ObservationIgnored private var fading=0.0
+    var veil:Double {fading*fading*(3-2*fading)}
     @ObservationIgnored private var pose=Pose()
     @ObservationIgnored private var want=Pose()
     @ObservationIgnored private var flight:(from:Pose,time:Double)?
@@ -116,7 +167,7 @@ final class CityScene {
         go(period>=plan.periods.count-1 ? 0:period+1)
     }
     private func show(_ next:CityStage) {
-        let before=stage.map { plan.periods[$0.index] }
+        let last=stage,before=last.map { plan.periods[$0.index] },moves=last != nil && !UIAccessibility.isReduceMotionEnabled
         stage=next
         // Only this period and the next stay in memory.
         ready=ready.filter { $0.key==next.index+1 }
@@ -126,7 +177,13 @@ final class CityScene {
             let old=Set(before.rows.map(\.item)),called=Set(before.rows.map { plan.items[$0.item].name[0] }.filter { !$0.isEmpty })
             fresh=Set(rows.map(\.item).filter { !old.contains($0) && !called.contains(plan.items[$0].name[0]) })
         }
-        grown=0
+        growth=CityGrowth()
+        if moves,let last,let before,before.year<plan.periods[next.index].year {
+            growth=CityGrowth(plan,rows.filter { $0.solid>=0 && fresh.contains($0.item) }.map(\.item),last.blocks,next.blocks)
+        }
+        fading=moves ? 1:0
+        let here=Set(rows.map(\.item))
+        gone=moves ? before!.rows.filter { !here.contains($0.item) }:[]
         if let i=selected,!rows.contains(where:{ $0.item==i }) {selected=nil}
         boxes=[:]
         for r in rows where r.top != nil && r.solid>=0 {
@@ -183,7 +240,7 @@ final class CityScene {
             rest+=dt
             if period<plan.periods.count-1 {
                 build(period+1)
-                if rest>4.5 {go(period+1)}
+                if rest>5.4 {go(period+1)}
             }else if rest>1 {playing=false}
         }
         if input.step != 0 {step(input.step)}
@@ -207,9 +264,10 @@ final class CityScene {
         }
         let moved=simd_length(pose.eye-before.eye)+simd_length(pose.at-before.at)>0.001
         still=moved ? 0:still+dt
-        grown+=dt
-        let p=UIAccessibility.isReduceMotionEnabled ? 1:min(1,grown/1.3)
-        rise=pow(1-p,3)
+        // The first picture after building takes long. The city does not leap over it.
+        if growth.running {growth.clock+=min(0.05,dt)}
+        // The old picture does not fit the city once the view moves.
+        fading=max(0,fading-min(0.05,dt)/1.2*(moved ? 6:1))
         var eye=pose.eye
         eye.y=max(eye.y,ground(eye.x,eye.z)+14)
         let near=max(2,pose.distance/60),aspect=max(0.1,size.width/max(1,size.height))
@@ -245,14 +303,14 @@ final class CityScene {
         guard let shown else {return []}
         let far=pose.distance,eye=pose.eye,reach=[14000.0,4200,1900,900,500,300]
         var found:[(Mark,Double)]=[]
-        for r in shown.rows {
+        for (r,left) in shown.rows.map({ ($0,false) })+(fading>0 ? gone:[]).map({ ($0,true) }) {
             guard let top=r.top else {continue}
             let item=plan.items[r.item],rank=min(5,item.rank ?? 5),new=fresh.contains(r.item)
             if item.district ? far<900:item.lines && far>1500 {continue}
             let away=simd_length(SIMD3(item.spot[0],top,item.spot[1])-eye)
             if !item.district,away>reach[rank],!(new && rank<3 && away<9000),r.item != selected {continue}
             guard let at=screen(SIMD3(item.spot[0],top+(item.district ? 14:3),item.spot[1])) else {continue}
-            found.append((Mark(item:r.item,text:tr(item.name),at:at,up:item.district ? 0:24,look:r.item==selected ? 3:item.district ? 2:new ? 1:0),
+            found.append((Mark(item:r.item,text:tr(item.name),at:at,up:item.district ? 0:24,look:r.item==selected ? 3:item.district ? 2:new ? 1:0,seen:left ? veil:growth.risen(r.item)),
                           Double(rank)*2500+away+(item.district ? 1500:0)-(new ? 9000:0)-(r.item==selected ? 90000:0)))
         }
         return found.sorted { $0.1<$1.1 }.map(\.0)
