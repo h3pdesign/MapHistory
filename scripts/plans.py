@@ -1,7 +1,7 @@
 """Build the ground plans of ancient cities and sites: python3 scripts/plans.py SOURCES
 
-Reads data/plans and writes public/plans: map.json (what lies where), one file for each city, and one for each square of
-five degrees with the remains of the sites in sites.txt.
+Reads data/plans and writes public/plans: map.json (what lies where), one file for each city, one for each square of
+five degrees with the remains of the sites in sites.txt, and egypt.json with the smaller sites of egypt.txt.
 
 SOURCES holds extracts of Overture Maps release 2026-12-16.0, which come from OpenStreetMap (ODbL), as parquet files:
 building, infrastructure, land_use, segment and water for the boxes in CITIES, each with the name of its extract and an underscore
@@ -32,6 +32,7 @@ shape     parts joined by +. Points are lon,lat, or along;across in metres from 
   wall:lon,lat    the surveyed walls that touch each other, from the one nearest to a point        sea:  the sea, joined with the parts after it        paths:class,class   footways inside the ground of the city
   osm:Name[@lon,lat]  road:Name  walls:Name      outlines and lines in OpenStreetMap; water:Name takes the area of the river, water:Name!Word leaves out ponds and what has this word in its name
   rect:POINT,length,width,azimuth        temple: the same with an inner cella        court: the same and the depth of its wings
+  egyptian:POINT,length,width,azimuth of the entrance  the scheme of an Egyptian temple: pylon, court, columned hall and sanctuary
   theatre:POINT,diameter,azimuth of the stage        circle:POINT,diameter[,inner diameter]
   oval:POINT,length,width,azimuth[,arena length,width]        circus:POINT,length,width,azimuth of the round end
   road:Name@lon,lat,radius  only the part of a road within a circle        basin:Name  a lake, canal or dock by name, as an area or else as a line
@@ -83,7 +84,7 @@ CITIES = {
     'saqqara': [31.19, 29.822, 31.24, 29.91],
     'dahshur': [31.195, 29.78, 31.24, 29.822],
     'thebes': [32.57, 25.68, 32.68, 25.765],
-    'memphis': [31.235, 29.835, 31.27, 29.87],
+    'memphis': ('egypt', [31.235, 29.835, 31.27, 29.87]),
     'amarna': [30.87, 27.605, 30.94, 27.685],
     'abydos': [31.90, 26.165, 31.935, 26.2],
     'dendera': [32.665, 26.137, 32.675, 26.147],
@@ -151,6 +152,8 @@ CITIES = {
     'cartagena': [-1.015, 37.58, -0.955, 37.63],
     'troy': [26.15, 39.935, 26.29, 40.02],
 }
+# Around the sites of egypt.txt.
+EGYPT = ('egypt', [24.6, 21.8, 36.2, 31.75])
 # Classes of buildings that are never ancient.
 MODERN = set('''residential house apartments detached terrace roof greenhouse hotel retail industrial commercial office school shed garage
 garages hut public warehouse service university hospital kiosk civic government allotment_house shelter parking train_station mosque college
@@ -215,7 +218,7 @@ def simple(shape, by=2.5e-6):
 
 
 def extract_of(name):
-    entry = CITIES[name]
+    entry = CITIES.get(name, EGYPT)
     return entry if isinstance(entry[0], str) else (name, entry)
 
 
@@ -425,6 +428,16 @@ class City:
             whole = box(-r, -long / 2, r, long / 2 - r).union(Point(0, long / 2 - r).buffer(r, 16))
             depth = wide * .16
             shape = whole.difference(whole.buffer(-depth)).union(box(-wide * .02, -long * .28, wide * .02, long * .3))
+        elif how == 'egyptian':
+            wall, half, end = wide * .05, wide * .42, long / 2
+            front, hall, back = end - long * .09, long * .12, -long * .14
+            across = lambda y: [box(-half, y - wall / 2, -wide * .07, y + wall / 2), box(wide * .07, y - wall / 2, half, y + wall / 2)]
+            whole = box(-half, -end, half, front)
+            shape = unary_union([
+                whole.difference(whole.buffer(-wall, join_style='mitre')).difference(box(-wide * .07, front - wall * 2, wide * .07, front + wall)),
+                box(-wide / 2, front, -wide * .07, end), box(wide * .07, front, wide / 2, end), *across(hall), *across(back),
+                *(box(x - wall / 2, y - wall / 2, x + wall / 2, y + wall / 2) for x in (-wide * .3, -wide * .15, wide * .15, wide * .3) for y in (back + (hall - back) / 3, hall - (hall - back) / 3)),
+                *[b for x in (-1, 1) for b in [box(min(x * wide * .14, x * wide * .19), -end + long * .06, max(x * wide * .14, x * wide * .19), back - long * .05)]], box(-wide * .19, -end + long * .06, wide * .19, -end + long * .06 + wall)])
         elif how == 'rect':
             shape = frame
         else:
@@ -501,6 +514,43 @@ class City:
                     english, german = english[0].upper() + english[1:], german[0].upper() + german[1:]
                     out.append((kind, english, german, shapely.make_valid(shapes[i])))
         return out
+
+
+class Sites(City):
+    """The sites of data/plans/egypt.txt, which hold only a temple or a few monuments each."""
+    def build(self):
+        sites, self.stood = [], []
+        for number, line in enumerate((root / f'data/plans/{self.name}.txt').read_text().splitlines(), 1):
+            if not line or line[0] == '#':
+                continue
+            if line[0] == '@':
+                english, german, view, group = line[1:].split('|')
+                lon, lat, zoom = map(float, view.split(','))
+                if any(b[0] < lon < b[2] and b[1] < lat < b[3] for _, b in map(extract_of, CITIES)):
+                    raise SystemExit(f'{english} has a plan of its own')
+                sites.append({'name': [english, german], 'at': [lon, lat], 'zoom': int(zoom), 'group': group, 'items': []})
+                self.stood.append([])
+                continue
+            kind, rank, first, last, sure, english, german, text = line.split('|')
+            years = [int(first) if first else None, int(last) if last else None]
+            shapes = [self.part(p) for p in text.split('+')]
+            far = max(shapely.hausdorff_distance(Point(lon, lat), s) for s in shapes)
+            if far > .06:
+                raise SystemExit(f'{self.name} {number}: far from its site')
+            self.stood[-1] += shapes
+            sites[-1]['items'].append(entry(kind, int(rank), years, {'': 0, '~': 1, '?': 2}[sure], english, german, shapes))
+            sites[-1]['reach'] = max(sites[-1].get('reach', 0), round(far, 4))
+        for site, shapes in zip(sites, self.stood):
+            if not any(i[0] == 'g' for i in site['items']) and site['items'][0][0] not in 'pnj':
+                # A patch of sand under the buildings sets them off from the fields.
+                k = math.cos(math.radians(site['at'][1]))
+                flat = affinity.scale(unary_union([s for s in shapes if s.area]), k, 1, origin=(0, 0))
+                if not flat.is_empty:
+                    patch = flat.buffer(130 / METRES).buffer(-80 / METRES).simplify(4e-5)
+                    site['items'].insert(0, entry('g', 9, [None, None], 2, '-', '', list(shapely.get_parts(affinity.scale(patch, 1 / k, 1, origin=(0, 0))))))
+            # Close enough for a single small temple, and far enough for a whole town.
+            site['zoom'] = max(site['zoom'], min(30000, int(47 / max(site['reach'], .001))))
+        return sites
 
 
 def entry(kind, rank, years, sure, english, german, shapes, unit=1e6):
@@ -596,9 +646,13 @@ def main():
     out.mkdir(exist_ok=True)
     save = lambda name, data: (out / f'{name}.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
     index = {'sites': []}
-    for name in sys.argv[2:] or CITIES:
-        city = City(name)
-        data = city.build()
+    for name in sys.argv[2:] or [*CITIES, 'egypt']:
+        if name == 'egypt':
+            data = Sites(name).build()
+            save(name, data)
+            print(len(data), 'sites of Egypt')
+            continue
+        data = City(name).build()
         save(name, data)
         print(name, len(data['items']), 'items', sum(len(r[1]) for r in data['ruins']), 'remains', sum(len(r[2]) for r in data['ruins']), 'walls')
     if not (source / 'sites_building.parquet').exists():

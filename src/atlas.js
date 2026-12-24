@@ -492,7 +492,7 @@ export function createAtlas(){
     if(turned)projection.angle(-turned)
     const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
     // Close to a city its own plan stands for rivers and roads of the wider maps.
-    if(historical&&layer)view.city=ground.here(view)
+    if(historical&&layer){view.city=ground.here(view);view.covers=ground.covers(view)}
     scene=view
     paint?.({w,h,dpr,globe,lon,lat,turned,projection,blend:layer?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1})
     const path=geoPath(projection,ctx)

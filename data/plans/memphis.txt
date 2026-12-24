@@ -1,19 +1,51 @@
 # Memphis. scripts/plans.py describes the columns:
-# kind | rank | first year | last year | certainty | English | German | shape
-# Almost all of Memphis lies under Mit Rahina and its fields. Apart from the colossus and the sphinx everything is placed
-# by hand from descriptions and can lie some 200 metres off. The size of the enclosure follows the Penn Museum.
-g|9|-3000||?|-||poly:31.2470,29.8440 31.2445,29.8500 31.2450,29.8580 31.2480,29.8620 31.2530,29.8615 31.2590,29.8570 31.2620,29.8510 31.2600,29.8450 31.2540,29.8410
-j|1|-1500||~|Kom el-Rabi’a|Kom el-Rabia|l:31.25150,29.84500
-j|1|-590||~|Kom Tuman|Kom Tuman|l:31.24950,29.86080
-j|1|-1220||~|Kom el-Qal’a|Kom el-Qala|l:31.26000,29.85050
-w|0|-1270||?|Enclosure of the temple of Ptah|Umfassungsmauer des Ptah-Tempels|rect:31.25280,29.85230,450,450,5
-t|0|-1400||?|Temple of Ptah|Ptah-Tempel|rect:31.25330,29.85230,250,90,95
-t|1|-1270||?|West hall of Ramesses II|Westhalle Ramses’ II.|rect:31.25110,29.85230,75,40,95
-t|1|-1250||?|Small temple of Ramesses II|Kleiner Tempel Ramses’ II.|rect:31.25100,29.85050,50,30,95
-x|0|-1270|||Colossus of Ramesses II|Koloss Ramses’ II.|l:31.25435,29.84943
-x|1|-1400||~|Alabaster sphinx|Alabastersphinx|l:31.25500,29.84930
-t|2|-1260||?|Temple of Hathor|Hathor-Tempel|rect:31.25350,29.84800,40,25,5
-x|1|-600||?|Embalming house of the Apis bulls|Balsamierungshaus der Apisstiere|rect:31.25170,29.85040,60,40,95
-b|0|-1220||?|Palace of Merenptah|Palast Merenptahs|rect:31.25990,29.84960,110,60,5
-b|0|-585||?|Palace of Apries|Palast des Apries|rect:31.24980,29.86010,140,120,5
-n|2|-2100||?|Tombs of Kom el-Fakhry|Gräber von Kom el-Fachri|rect:31.24900,29.84900,60,40,5
+# kind | rank | first year | last year | certainty | English | German | shape | English note | German note
+# Most of Memphis lies under Mit Rahina, its fields and ground water. The mounds follow Sentinel-2 pictures of 2024 and 2025.
+# Monuments are placed on them after the reports of Petrie, Fisher and the Penn Museum, and after Obsomer's description of the
+# city, and can lie 50 to 200 metres off. Inner rooms are a scheme. A question mark in a name: known from texts, place not found.
+g|9|-3000||?|-||round:31.2470,29.8440 31.2455,29.8500 31.2475,29.8560 31.2510,29.8600 31.2520,29.8650 31.2560,29.8665 31.2592,29.8640 31.2598,29.8580 31.2618,29.8540 31.2622,29.8480 31.2600,29.8425 31.2540,29.8415
+h|1|-3000|-1700|?|Nile in the Old and Middle Kingdom|Nil im Alten und Mittleren Reich|round:31.2640,29.9150 31.2578,29.8705 31.2572,29.8600 31.2562,29.8530 31.2578,29.8440 31.2572,29.8345 31.2600,29.7950 31.2622,29.8345 31.2632,29.8440 31.2618,29.8530 31.2630,29.8600 31.2632,29.8705|The river moved east over the centuries. Its bank is an estimate|Der Fluss wanderte im Lauf der Jahrhunderte nach Osten. Sein Ufer ist geschätzt
+h|1|-1700|640|?|Nile from the New Kingdom on|Nil seit dem Neuen Reich|round:31.2690,29.9150 31.2628,29.8705 31.2620,29.8600 31.2612,29.8530 31.2630,29.8440 31.2622,29.8345 31.2650,29.7950 31.2672,29.8345 31.2682,29.8440 31.2666,29.8530 31.2676,29.8600 31.2680,29.8705|The New Kingdom river front lay about 800 metres east of the small temple of Ptah|Das Ufer des Neuen Reichs lag etwa 800 Meter östlich des kleinen Ptah-Tempels
+h|1|-1280||?|Sacred lake|Heiliger See|round:31.2546,29.8566 31.2560,29.8567 31.2561,29.8581 31.2548,29.8582|A hollow between the precinct of Ptah and Kom Tuman|Eine Senke zwischen dem Ptah-Bezirk und Kom Tuman
+j|1|-2000|-1000|~|Kom el-Rabi’a|Kom el-Rabia|round:31.2495,29.8470 31.2512,29.8462 31.2538,29.8468 31.2540,29.8484 31.2520,29.8490 31.2508,29.8504 31.2494,29.8500|Houses of the Middle and New Kingdom, excavated by the Egypt Exploration Society|Häuser des Mittleren und Neuen Reichs, ausgegraben von der Egypt Exploration Society
+j|1|-2100|-1600|~|Kom el-Fakhry|Kom el-Fachri|round:31.2485,29.8514 31.2500,29.8511 31.2519,29.8509 31.2520,29.8522 31.2508,29.8531 31.2492,29.8530|Settlement and cemetery of the First Intermediate Period and the Middle Kingdom|Siedlung und Friedhof der Ersten Zwischenzeit und des Mittleren Reichs
+j|1|-1220||~|Kom el-Qal’a|Kom el-Qala|round:31.2560,29.8474 31.2578,29.8468 31.2598,29.8474 31.2602,29.8496 31.2584,29.8505 31.2562,29.8503
+j|1|-600||~|Kom Tuman|Kom Tuman|round:31.2525,29.8592 31.2560,29.8588 31.2582,29.8594 31.2580,29.8640 31.2552,29.8644 31.2527,29.8638|The northern enclosure of the Late Period, about as large as that of Ptah|Die nördliche Umfassung der Spätzeit, etwa so groß wie die des Ptah
+j|2|-1000||~|Kom Nawa|Kom Nawa|round:31.2574,29.8514 31.2596,29.8510 31.2610,29.8535 31.2604,29.8570 31.2584,29.8578 31.2574,29.8545
+j|2|-600||~|Kom Khanzir|Kom Chansir|round:31.2570,29.8436 31.2590,29.8434 31.2598,29.8456 31.2594,29.8472 31.2574,29.8470
+j|2|-600||?|Kom Dafbaby|Kom Dafbaby|l:31.25890,29.85900
+j|2|-600||?|Kom Aziz|Kom Asis|l:31.26110,29.85890
+w|0|-1213||~|Enclosure of the temple of Ptah|Umfassungsmauer des Ptah-Tempels|rect:31.25450,29.85160,450,450,3|About 450 metres on each side, with a wall some 11 metres thick, built by Merenptah or later|Etwa 450 Meter Seitenlänge und eine rund 11 Meter dicke Mauer, unter Merenptah oder später gebaut
+t|0|-1390||?|Great temple of Ptah|Großer Ptah-Tempel|egyptian:31.25475,29.85120,220,90,273|Hut-ka-Ptah, the name from which “Egypt” comes. Begun anew under Amenhotep III; the building itself lies under the village|Hut-ka-Ptah, daraus wurde der Name „Ägypten“. Unter Amenophis III. neu begonnen; der Bau selbst liegt unter dem Dorf
+t|0|-1270||~|West hall and pylon of Ramesses II|Westhalle und Pylon Ramses’ II.|rect:31.25285,29.85115,46,76,273+rect:31.25237,29.85142,12,32,273+rect:31.25235,29.85087,12,32,273|A columned hall behind a pylon more than 70 metres wide, for the king’s jubilees. It stands in ground water today|Säulenhalle hinter einem über 70 Meter breiten Pylon für die Regierungsjubiläen. Heute steht sie im Grundwasser
+x|1|-1800||?|North gate of Amenemhat III|Nordtor Amenemhets III.|rect:31.25455,29.85362,24,50,3|Herodotus names King Moeris as its builder|Herodot nennt König Moiris als Bauherrn
+x|1|-710||?|East gate of Asychis|Osttor des Asychis|rect:31.25683,29.85148,50,24,3|After Herodotus the largest and finest gate. Ptolemy IV built here again|Nach Herodot das größte und schönste Tor. Ptolemaios IV. baute hier erneut
+x|1|-1213||~|South portal of Merenptah|Südportal Merenptahs|rect:31.25440,29.84958,24,40,3|Herodotus gives the south gate to Psamtik I, beside a court for the Apis bull|Herodot schreibt das Südtor Psammetich I. zu, neben einem Hof für den Apisstier
+t|1|-1400|-1270|?|Building of Thutmose IV|Bau Thutmosis’ IV.|rect:31.25200,29.85070,30,20,3
+x|0|-1270|||Colossus of Ramesses II|Koloss Ramses’ II.|circle:31.25400,29.84950,14|Limestone, more than 10 metres long without its feet, lying in the museum built around it|Kalkstein, auch ohne Füße über 10 Meter lang, liegend im Museum, das um ihn gebaut wurde
+x|0|-1390|||Alabaster sphinx|Alabastersphinx|circle:31.25500,29.84950,10|Eight metres long, without a king’s name, probably of the 18th Dynasty|Acht Meter lang, ohne Königsnamen, wohl aus der 18. Dynastie
+t|1|-1250||~|Small temple of Ptah of Ramesses II|Kleiner Ptah-Tempel Ramses’ II.|egyptian:31.25215,29.84930,55,35,90|About 200 metres west of today’s museum, with its pylon to the east|Etwa 200 Meter westlich des heutigen Museums, mit dem Pylon im Osten
+t|1|-1290||~|Chapel of Seti I|Kapelle Sethos’ I.|rect:31.25260,29.84915,15,11,90|For Ptah and two goddesses who stand for Memphis and its walls|Für Ptah und zwei Göttinnen, die für Memphis und seine Mauern stehen
+t|2|-712||?|Chapel of Shabaka|Kapelle des Schabaka|rect:31.25255,29.84985,14,9,3
+n|2|-1100||~|Tombs of the 21st Dynasty|Gräber der 21. Dynastie|rect:31.25235,29.84895,14,10,90
+n|2|-850||~|Tombs of the high priests of Ptah|Gräber der Hohenpriester des Ptah|rect:31.25228,29.84978,22,12,90|Sheshonq, son of Osorkon II, and his family|Scheschonq, Sohn Osorkons II., und seine Familie
+x|1|-940||~|Embalming house of the Apis bulls|Balsamierungshaus der Apisstiere|rect:31.25300,29.85030,60,36,3|Large alabaster tables stand here. From here the bulls went to the Serapeum at Saqqara|Hier stehen große Alabastertische. Von hier kamen die Stiere ins Serapeum von Sakkara
+t|1|-1260||~|Temple of Hathor|Hathor-Tempel|egyptian:31.25300,29.84880,40,25,3|Its columns with the head of the goddess came to light in 1970|Seine Säulen mit dem Kopf der Göttin kamen 1970 ans Licht
+n|1|-2100|-1900|~|Tombs of Kom el-Fakhry|Gräber von Kom el-Fachri|rect:31.25130,29.85160,45,30,3|Painted tombs of the First Intermediate Period inside the later city|Bemalte Gräber der Ersten Zwischenzeit mitten in der späteren Stadt
+b|0|-1213|-1000|~|Palace of Merenptah|Palast Merenptahs|egyptian:31.25880,29.84860,110,60,3|Dug by Clarence Fisher from 1915. A fire destroyed it, and its throne room is in Philadelphia|Seit 1915 von Clarence Fisher ausgegraben. Ein Brand zerstörte ihn; sein Thronsaal steht in Philadelphia
+t|1|-1213||~|Temple of Merenptah|Tempel Merenptahs|egyptian:31.25745,29.84880,80,38,3|Petrie found a forecourt of about 37 by 30 metres|Petrie fand einen Vorhof von etwa 37 mal 30 Metern
+w|1|-600||?|Northern enclosure|Nördliche Umfassungsmauer|round:31.2526,29.8594 31.2526,29.8594 31.2580,29.8592 31.2580,29.8592 31.2579,29.8638 31.2579,29.8638 31.2527,29.8637 31.2527,29.8637
+b|0|-585||~|Palace of Apries|Palast des Apries|rect:31.25390,29.86270,130,100,3|On a brick platform about 13 metres high, in the northwest corner of the enclosure|Auf einer rund 13 Meter hohen Ziegelplattform in der Nordwestecke der Umfassung
+b|1|-500||?|Central building|Zentralbau|rect:31.25560,29.86150,100,50,93
+x|1|-600||?|Great gate|Großes Tor|rect:31.25740,29.86350,30,40,3
+j|1|-520|640|?|Tyrian camp, quarter of the foreigners|Tyrerlager, Viertel der Fremden|l:31.25900,29.84760|Herodotus: Phoenicians from Tyre lived here around the temple of the foreign Aphrodite, probably Astarte|Herodot: Hier wohnten Phönizier aus Tyros um den Tempel der fremden Aphrodite, wohl Astarte
+t|1|-600||?|Temple of Neith (?)|Neith-Tempel (?)|l:31.25500,29.86540|Known from texts as “north of the wall”. Not found|Aus Texten bekannt als „nördlich der Mauer“. Nicht gefunden
+j|1|-3000|-2150|?|White Walls, the first city (?)|Weiße Mauern, die erste Stadt (?)|l:31.24850,29.85650|Founded about 3000 BCE below the cemetery of North Saqqara. Its remains lie deep under the fields and were only touched by drilling|Um 3000 v. Chr. unterhalb des Friedhofs von Sakkara-Nord gegründet. Die Reste liegen tief unter den Feldern und wurden nur durch Bohrungen berührt
+h|1|-1480|-1070|?|Harbour Peru-nefer (?)|Hafen Peru-nefer (?)|l:31.26080,29.85470|Naval base of Thutmose III and Amenhotep II with temples of Amun, Baal and Astarte. Some scholars place it at Avaris|Flottenstützpunkt Thutmosis’ III. und Amenophis’ II. mit Tempeln des Amun, des Baal und der Astarte. Einige Forscher suchen ihn in Auaris
+t|2|-1350|-1300|?|Temple of the Aten (?)|Aton-Tempel (?)|l:31.25600,29.85460|Reused blocks with the names of Akhenaten were found in Memphis. The place is a guess|In Memphis wurden wiederverwendete Blöcke mit dem Namen Echnatons gefunden. Der Ort ist geraten
+x|2|30|640|~|Roman river wall|Römische Ufermauer|way:31.2611,29.8500 31.2609,29.8530 31.2613,29.8565,8
+x|2|50|250|?|Pottery kilns of Kom Helul|Töpferöfen von Kom Helul|rect:31.25800,29.84430,60,30,3|Faience and pottery of the Roman period|Fayence und Keramik der Römerzeit
+t|2|150|400|?|Mithraeum (?)|Mithräum (?)|l:31.25450,29.85850|Sculptures of Mithras were found in Memphis, the place is not certain|Skulpturen des Mithras wurden in Memphis gefunden, der Ort ist nicht gesichert
+n|1|-3000|||To the cemeteries of Saqqara, 3 km west|Zu den Friedhöfen von Sakkara, 3 km westlich|l:31.24050,29.86200|The kings and officials of Memphis lie there, and the Apis bulls. The plan Saqqara and Abusir shows them|Dort liegen die Könige und Beamten von Memphis und die Apisstiere. Der Plan Sakkara und Abusir zeigt sie
+n|1|-2600|||To the pyramids of Dahshur, 6 km south|Zu den Pyramiden von Dahschur, 6 km südlich|l:31.24200,29.84050|The plan Dahshur shows them|Der Plan Dahschur zeigt sie
+n|1|-2600|||To the pyramids of Giza, 18 km north|Zu den Pyramiden von Gizeh, 18 km nördlich|l:31.24600,29.86850|The plan Giza shows them|Der Plan Gizeh zeigt sie
