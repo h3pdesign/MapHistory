@@ -55,13 +55,14 @@ Limits: what has vanished was placed by hand after standard accounts, usually wi
 
 ## Aqueducts
 
-355 Greek and Roman aqueducts lie over every map that shows the ancient Mediterranean between 560 BCE and 640 CE. From afar only the most famous show, as a small arch. Closer up the others follow, and the arch becomes the line of the water. A click opens name, city, date, length and source. A button in the menu hides them all.
+457 Greek and Roman aqueducts lie over every map that shows the ancient Mediterranean between 560 BCE and 640 CE. From afar only the most famous show, as a small arch. Closer up the others follow, and the arch becomes the line of the water. A click opens name, city, date, length and source. A button in the menu hides them all.
 
-- With their course: 257. Marked at one known point, such as a surviving bridge: 41. Marked at their town with a hollow arch, because no open data give the course: 57.
-- Not complete: the specialists’ atlas [ROMAQ](https://www.romaq.org) lists 1,367 aqueducts, about four times as many. Its database may not be copied into an open project, so this map holds what open data and the sources below give.
+- With their course: 257. Marked at one known point, such as a surviving bridge or excavated pipe: 154. Marked at their town with a hollow arch, because no open data give a position: 46.
+- Not complete: the specialists’ atlas [ROMAQ](https://www.romaq.org) lists 1,367 aqueducts, about three times as many. Its database may not be copied into an open project, so this map holds what open data and the sources below give.
 - Lines: [Ancient World Mapping Center](https://github.com/AWMC/geodata), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), drawn after the Barrington Atlas and generalised. They can lie several hundred metres off. The file `public/aqueducts/map.json` is available under the same licence.
-- Points and bridges: [Pleiades](https://pleiades.stoa.org) (CC BY 3.0), OpenStreetMap through [Overture Maps](https://overturemaps.org) (ODbL) and [Wikidata](https://www.wikidata.org) (CC0).
+- Points and bridges: [Pleiades](https://pleiades.stoa.org) (CC BY 3.0), OpenStreetMap through [Overture Maps](https://overturemaps.org) (ODbL), [Vici.org](https://vici.org) (names and positions, CC0) and [Wikidata](https://www.wikidata.org) (CC0).
 - Dates, lengths and facts: mainly the pages of W. D. Schram on [romanaqueducts.info](http://www.romanaqueducts.info), a survey in [Water 2013](https://www.mdpi.com/2073-4441/5/4/1996) and Frontinus for Rome. Each card links its own source. Where no year is known, the card names the period in Pleiades, or “Roman”. Such an aqueduct shows from 30 BCE.
+- From Vici.org, cisterns, later aqueducts and entries without any sign of a Greek or Roman date were left out. Its courses have other licences and are not used.
 - The lines around Rome have no names in the data. They were named here by comparing their course with the accounts of each aqueduct. Where several ran side by side the name can be wrong.
 
 The aqueducts are written in `data/aqueducts.txt`. `scripts/aqueducts.py` builds the file, and its first lines explain the format. `src/aqueducts.js` draws them.
