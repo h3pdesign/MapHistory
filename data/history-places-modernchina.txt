@@ -1,0 +1,113 @@
+McShanghai 121.490 31.237 Shanghai
+McJintian 110.117 23.507 Jintian
+McYongan 110.52 24.20 Yong’an
+McChangsha 112.972 28.194 Changsha
+McWuchang 114.305 30.545 Wuchang
+McTianjing 118.790 32.043 Nanjing
+McJinghai 116.92 38.94 Jinghai
+McCanton 113.26 23.13 Guangzhou~Kanton
+McDagu 117.71 38.97 Dagu Forts~Dagu-Forts
+McDali 100.163 25.692 Dali
+McSuzhou 120.62 31.31 Suzhou
+McAnqing 117.05 30.51 Anqing
+McForbidden 116.391 39.916 Forbidden City, Beijing~Verbotene Stadt, Peking
+McXian 108.94 34.265 Xi’an
+McJiangnan 121.473 31.198 Jiangnan Arsenal~Jiangnan-Arsenal
+McMawei 119.45 25.99 Mawei
+McNian 116.25 36.58 Shandong
+McTianjin 117.187 39.153 Tianjin
+McIli 81.32 43.91 Ghulja~Gulja
+McJiuquan 98.51 39.74 Jiuquan
+McTaiyuan 112.55 37.87 Taiyuan
+McKashgar 75.99 39.47 Kashgar~Kaschgar
+McPetersburg 30.315 59.94 Saint Petersburg~Sankt Petersburg
+McUrumqi 87.62 43.80 Ürümqi
+McTaipei 121.511 25.040 Taipei~Taipeh
+McMacau 113.54 22.197 Macau
+McTainan 120.20 22.99 Tainan
+McQingdao 120.32 36.065 Qingdao~Tsingtau
+McSummerPalace 116.27 39.998 Summer Palace, Beijing~Sommerpalast, Peking
+McShatan 116.40 39.925 Peking University~Universität Peking
+McPingyuan 116.43 37.17 Pingyuan
+McLegation 116.405 39.903 Legation Quarter, Beijing~Gesandtschaftsviertel, Peking
+McLhasa 91.13 29.653 Lhasa
+McExam 116.432 39.908 Examination Hall, Beijing~Prüfungshof, Peking
+McTokyo 139.74 35.67 Tokyo~Tokio
+McShaoxing 120.58 30.00 Shaoxing
+McHuanghuagang 113.295 23.139 Huanghuagang, Guangzhou~Huanghuagang, Kanton
+McChengdu 104.066 30.66 Chengdu
+McUrga 106.917 47.92 Urga
+McPresident 118.792 32.044 Presidential Palace, Nanjing~Präsidentenpalast, Nanjing
+McShanghaiStation 121.476 31.250 Shanghai North Station~Nordbahnhof Shanghai
+McWaijiaobu 116.417 39.913 Beijing~Peking
+McKunming 102.71 25.04 Kunming
+McZhongnanhai 116.378 39.912 Zhongnanhai, Beijing~Zhongnanhai, Peking
+McLuXun 116.366 39.893 Shaoxing Hall, Beijing~Shaoxing-Halle, Peking
+McCongress 121.4705 31.2225 Shanghai
+McWhampoa 113.42 23.085 Whampoa
+McSunDeath 116.41 39.934 Beijing~Peking
+McNanjingRoad 121.475 31.236 Nanjing Road, Shanghai~Nanjing Road, Shanghai
+McShanghaiPurge 121.477 31.258 Shanghai
+McNanchang 115.89 28.68 Nanchang
+McJinggangshan 114.17 26.57 Jinggangshan
+McHuanggutun 123.395 41.82 Huanggutun
+McNanjingGov 118.79 32.06 Nanjing
+McLanfeng 114.82 34.82 Lanfeng
+McHankou 114.285 30.585 Hankou
+McRuijin 116.03 25.89 Ruijin
+McZhabei 121.470 31.255 Zhabei
+McChangchun 125.32 43.88 Changchun
+McYudu 115.41 25.95 Yudu
+McXiang 110.80 25.79 Xiang River~Fluss Xiang
+McZunyi 106.92 27.69 Zunyi
+McLuding 102.233 29.914 Luding Bridge~Brücke von Luding
+McWuqi 108.18 36.93 Wuqi
+McHuaqing 109.21 34.363 Huaqing Palace~Huaqing-Palast
+McHuayuankou 113.67 34.91 Huayuankou
+McYangquan 113.58 37.86 Yangquan
+McMaolin 118.22 30.53 Maolin
+McHenan 113.35 33.62 Henan
+McYanan 109.49 36.60 Yan’an
+McGhulja 81.33 43.92 Ghulja~Gulja
+McChongqing 106.55 29.56 Chongqing
+McTaipei228 121.515 25.041 Taipei~Taipeh
+McJinzhou 121.13 41.11 Jinzhou
+McXuzhou 117.19 34.26 Xuzhou
+McXizhimen 116.35 39.94 Beijing~Peking
+McXiaguan 118.74 32.085 Yangtze at Nanjing~Jangtse bei Nanjing
+McKinmen 118.31 24.48 Kinmen
+McTaipeiGov 121.512 25.040 Taipei~Taipeh
+McChamdo 97.17 31.14 Chamdo
+McChayashan 113.73 33.10 Chayashan
+McNorbulingka 91.092 29.654 Norbulingka, Lhasa
+McXinyang 114.07 32.13 Xinyang
+McLushan 115.98 29.57 Lushan
+McTawang 91.86 27.59 Tawang
+McLopNur 89.79 40.80 Lop Nur~Lop Nor
+McTiananmen66 116.3975 39.9075 Tiananmen, Beijing~Tiananmen, Peking
+McSanPoKong 114.198 22.336 San Po Kong, Hong Kong~San Po Kong, Hongkong
+McLiangjiahe 110.06 36.818 Liangjiahe
+McZhenbao 133.843 46.487 Zhenbao Island~Insel Zhenbao
+McLaunch 100.29 40.96 Jiuquan Satellite Launch Centre~Kosmodrom Jiuquan
+McUndurkhaan 111.25 47.70 Öndörkhaan~Öndörchaan
+McUN -73.968 40.749 United Nations, New York~Vereinte Nationen, New York
+McLintong 109.273 34.385 Mausoleum of the First Emperor~Mausoleum des Ersten Kaisers
+McBanqiao 113.63 32.98 Banqiao Dam~Banqiao-Damm
+McTangshan 118.18 39.63 Tangshan
+McReform 116.32 39.908 Beijing~Peking
+McXidan 116.374 39.907 Xidan, Beijing~Xidan, Peking
+McLangSon 106.76 21.85 Lạng Sơn
+McShenzhen 114.06 22.54 Shenzhen
+McGreatHall 116.3875 39.9035 Great Hall of the People, Beijing~Große Halle des Volkes, Peking
+McThreeGorges 111.003 30.823 Three Gorges Dam~Drei-Schluchten-Talsperre
+McDoha 51.53 25.32 Doha
+McGuangdong 113.12 23.02 Guangdong
+McTanggula 91.65 33.005 Tanggula Pass~Tanggula-Pass
+McWenchuan 103.42 31.02 Wenchuan
+McBirdsNest 116.39 39.991 National Stadium, Beijing~Nationalstadion, Peking
+McLiuXiaobo 10.734 59.912 Oslo
+McAstana 71.398 51.09 Astana
+McAdmiralty 114.165 22.28 Admiralty, Hong Kong~Admiralty, Hongkong
+McXichang 102.027 28.246 Xichang
+McVictoriaPark 114.189 22.282 Victoria Park, Hong Kong~Victoria Park, Hongkong
+McWuhan 114.257 30.619 Wuhan
