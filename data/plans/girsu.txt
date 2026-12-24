@@ -11,7 +11,6 @@ t|0|-3000|-2300|?|Oldest temple of Ningirsu, Tell K|Ältester Tempel des Ningirs
 t|1|-3000|-2250|?|Shrines of Bau|Heiligtümer der Bau|rect:46.17758,31.56203,35,25,45
 b|1|-2350|-2000|?|Palace on Tablet Hill|Palast auf dem Tafelhügel|rect:46.17990,31.55830,60,45,45
 t|1|-2130|-2000|?|Temple of Ningishzida|Tempel des Ningischzida|rect:46.18090,31.55760,30,20,45
-x|0|-2100|-1750||Bridge, the oldest known|Brücke, die älteste bekannte|at:46.18137,31.56208
+x|0|-2100|-1750||Bridge, the oldest known|Brücke, die älteste bekannte|at:46.18127362,31.56210265+at:46.18131435,31.56197600+at:46.18141170,31.56220425
 q|1|-2500|-1750|?|Canal towards Lagash|Kanal nach Lagasch|line:46.17500,31.56700 46.17880,31.56440 46.18137,31.56208 46.18450,31.55800 46.18900,31.55300
 b|0|-320|-120|?|Palace of Adad-nadin-ahhe|Palast des Adad-nadin-ahhe|rect:46.17758,31.56203,53,31,45
-z|9|-2100|-1750||||poly:46.1808,31.5614 46.1820,31.5614 46.1820,31.5626 46.1808,31.5626

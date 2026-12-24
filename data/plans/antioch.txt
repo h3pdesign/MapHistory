@@ -25,7 +25,7 @@ t|0|341|588|?|Great Church (Golden Octagon)|Große Kirche (Goldenes Oktogon)|l:3
 a|0|375|540|?|Forum of Valens|Forum des Valens|l:36.16800,36.20350
 s|1|-47|540|?|Theatre|Theater|l:36.16950,36.20050
 a|2|-300|540|?|Hellenistic agora|Hellenistische Agora|l:36.16350,36.20350
-t|0|40|||Cave church of Saint Peter|Petrusgrotte|osm:Saint Pierre Kilisesi
+t|0|400||~|Cave church of Saint Peter|Petrusgrotte|osm:Saint Pierre Kilisesi
 x|1|-168|||Charonion (rock relief)|Charonion (Felsrelief)|l:36.17890,36.20990
 j|0||||Mount Silpius|Berg Silpios|l:36.17350,36.19800
 j|1||||Parmenius torrent|Wildbach Parmenios|l:36.17450,36.20350

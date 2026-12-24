@@ -1,0 +1,24 @@
+# Ravenna. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+g|9|-200|401|~|-||poly:12.1943,44.4170 12.1985,44.4178 12.1997,44.4140 12.1955,44.4131
+g|9|402||~|-||poly:12.1915,44.4155 12.1945,44.4195 12.1958,44.4222 12.2000,44.4232 12.2050,44.4225 12.2085,44.4185 12.2085,44.4135 12.2060,44.4118 12.2000,44.4118 12.1950,44.4130
+g|9|1|700|?|-||poly:12.2150,44.3965 12.2230,44.3975 12.2265,44.3915 12.2300,44.3850 12.2260,44.3835 12.2190,44.3870 12.2160,44.3910
+w|1|-200|401|~|Wall of the first town|Mauer der ersten Stadt|line:12.1943,44.4170 12.1985,44.4178 12.1997,44.4140 12.1955,44.4131 12.1943,44.4170
+w|0|402||~|Late Roman wall|Spätrömische Mauer|line:12.1915,44.4155 12.1945,44.4195 12.1958,44.4222 12.2000,44.4232 12.2050,44.4225 12.2085,44.4185 12.2085,44.4135 12.2060,44.4118 12.2000,44.4118 12.1950,44.4130 12.1915,44.4155
+x|0|43||~|Porta Aurea||l:12.19480,44.41330
+h|1|-25|700|?|Fossa Augusta||way:12.2043,44.4116 12.2050,44.4080 12.2100,44.4010 12.2170,44.3960,30
+h|0|-25|600|?|Harbour of Classe|Hafen von Classe|poly:12.2235,44.3985 12.2310,44.3965 12.2350,44.3905 12.2310,44.3880 12.2270,44.3920
+j|0|-25|700|~|Classe, base of the fleet|Classe, Flottenstützpunkt|l:12.22000,44.39300
+r|0|402||~|Platea Maior||line:12.2075,44.4235 12.2052,44.4175 12.2050,44.4118
+t|0|400|||Cathedral and Baptistery of Neon|Kathedrale und Baptisterium des Neon|osm:Battistero Neoniano
+t|0|430|||Mausoleum of Galla Placidia|Mausoleum der Galla Placidia|osm:Mausoleo di Galla Placidia
+t|1|425|||Church of the Holy Cross|Santa Croce|osm:Chiesa di Santa Croce
+t|1|426|||Saint John the Evangelist|San Giovanni Evangelista|osm:Basilica di San Giovanni Evangelista
+t|1|500|||Arian Baptistery|Baptisterium der Arianer|osm:Battistero degli Ariani
+t|2|500|||Arian cathedral (Spirito Santo)|Kathedrale der Arianer (Spirito Santo)|osm:Chiesa dello Spirito Santo
+t|0|505|||Sant'Apollinare Nuovo||osm:Basilica di Sant'Apollinare Nuovo
+b|0|402||~|Imperial palace|Kaiserpalast|rect:12.20640,44.41650,150,110,95
+n|0|520|||Mausoleum of Theoderic|Grabmal Theoderichs|osm:Mausoleo di Teodorico
+t|0|547|||San Vitale||osm:Basilica di San Vitale
+t|0|549|||Sant'Apollinare in Classe||osm:Basilica di Sant'Apollinare in Classe
+t|1|450|||San Francesco (Church of the Apostles)|San Francesco (Apostelkirche)|osm:Basilica di San Francesco

@@ -1,5 +1,6 @@
 import {begin,free,read,shape,strength,tappable,vectors,write} from './vectorMap.js'
 import {language} from './i18n.js'
+import {ink as aqueduct} from './aqueducts.js'
 
 // Ground plans of ancient cities and sites, drawn over whichever historical map is in use. scripts/plans.py
 // builds them from data/plans. A city shows the state of the last visible year. The remains of the other sites
@@ -10,12 +11,13 @@ import {language} from './i18n.js'
 //   region its place in the list of plans, one of `regions`
 //   note   what else the caption says
 //   also   more buttons within the plan, each a name and a view
-export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],africa:['North Africa','Nordafrika'],west:['France, Spain and Britain','Frankreich, Spanien und Britannien'],north:['Rhine, Danube and Elbe','Rhein, Donau und Elbe'],maya:['The Maya','Die Maya']}
+export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['France, Spain and Britain','Frankreich, Spanien und Britannien'],north:['Rhine, Danube and Elbe','Rhein, Donau und Elbe'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko']}
 export const cities=[
   {id:'rome',region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,640],usual:320},
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
   {id:'constantinople',region:'east',name:['Constantinople','Konstantinopel'],old:[[330,'Byzantium','Byzantion']],view:[28.953,41.013,1900],box:[28.9,40.98,29.01,41.05],span:[-657,1699],usual:565},
   {id:'babylon',region:'mesopotamia',name:['Babylon','Babylon'],view:[44.426,32.541,1700],box:[44.4,32.51,44.46,32.58],span:[-1894,100],usual:-540},
+  {id:'persepolis',region:'persia',name:['Persepolis','Persepolis'],view:[52.8904,29.9350,11000],box:[52.86,29.92,52.92,29.995],span:[-518,640],usual:-331,also:[['Naqsh-e Rostam','Naqsch-e Rostam',52.8746,29.9889,26000]]},
   {id:'ur',region:'mesopotamia',name:['Ur','Ur'],view:[46.1052,30.9612,7500],box:[46.08,30.94,46.125,30.98],span:[-3800,-400],usual:-1850,also:[['Precinct of Ur','Heiliger Bezirk von Ur',46.1042,30.9622,18000]]},
   {id:'uruk',region:'mesopotamia',name:['Uruk','Uruk'],view:[45.6395,31.324,3300],box:[45.61,31.3,45.67,31.35],span:[-4000,630],usual:-3050,also:[['Eanna and the White Temple','Eanna und Weißer Tempel',45.6378,31.3238,14000]]},
   {id:'eridu',region:'mesopotamia',name:['Eridu','Eridu'],note:['positions of most buildings uncertain','Lage der meisten Bauten unsicher'],view:[45.9962,30.818,9000],box:[45.98,30.805,46.015,30.835],span:[-5400,-1740],usual:-2050},
@@ -27,9 +29,26 @@ export const cities=[
   {id:'nineveh',region:'mesopotamia',name:['Nineveh','Ninive'],view:[43.159,36.357,1900],box:[43.12,36.32,43.2,36.395],span:[-6000,640],usual:-640,also:[['Kuyunjik','Kujundschik',43.1521,36.3592,10000]]},
   {id:'nimrud',region:'mesopotamia',name:['Nimrud (Kalhu)','Nimrud (Kalchu)'],view:[43.3365,36.102,3300],box:[43.31,36.08,43.365,36.12],span:[-1800,-150],usual:-670,also:[['Citadel of Nimrud','Zitadelle von Nimrud',43.3288,36.0985,11000]]},
   {id:'khorsabad',region:'mesopotamia',name:['Khorsabad (Dur-Sharrukin)','Khorsabad (Dur-Scharrukin)'],view:[43.2345,36.5035,3500],box:[43.21,36.48,43.26,36.525],span:[-717,-612],usual:-706,also:[['Citadel of Khorsabad','Zitadelle von Khorsabad',43.2289,36.5088,13000]]},
+  {id:'olympia',region:'greece',name:['Olympia','Olympia'],view:[21.6312,37.6384,13000],box:[21.61,37.63,21.645,37.65],span:[-800,600],usual:-150},
+  {id:'delphi',region:'greece',name:['Delphi','Delphi'],view:[22.5025,38.4815,9000],box:[22.49,38.475,22.515,38.49],span:[-650,600],usual:-150},
+  {id:'carthage',region:'africa',name:['Carthage','Karthago'],view:[10.3255,36.8495,3000],box:[10.29,36.83,10.36,36.88],span:[-760,698],usual:-150},
+  {id:'neapolis',region:'italy',name:['Neapolis (Naples)','Neapolis (Neapel)'],old:[[-470,'Parthenope','Parthenope']],view:[14.2558,40.8455,4200],box:[14.235,40.825,14.275,40.862],span:[-650,600],usual:200},
   {id:'timgad',region:'africa',name:['Timgad','Timgad'],view:[6.4676,35.4845,8500],box:[6.445,35.468,6.495,35.502],span:[100,700],usual:200},
   {id:'pompeii',region:'italy',name:['Pompeii','Pompeji'],view:[14.4875,40.7508,7000],box:[14.46,40.735,14.515,40.768],span:[-600,79],usual:79},
   {id:'herculaneum',region:'italy',name:['Herculaneum','Herculaneum'],view:[14.347,40.8066,15000],box:[14.335,40.795,14.362,40.816],span:[-400,79],usual:79},
+  {id:'tarragona',region:'west',name:['Tarragona (Tarraco)','Tarragona (Tarraco)'],view:[1.2530,41.1160,4300],box:[1.225,41.095,1.285,41.135],span:[-500,713],usual:150},
+  {id:'merida',region:'west',name:['Mérida (Emerita Augusta)','Mérida (Emerita Augusta)'],view:[-6.3420,38.9160,4300],box:[-6.38,38.89,-6.305,38.945],span:[-25,713],usual:120},
+  {id:'arles',region:'west',name:['Arles (Arelate)','Arles (Arelate)'],view:[4.6270,43.6765,4600],box:[4.605,43.66,4.655,43.7],span:[-550,600],usual:320},
+  {id:'nimes',region:'west',name:['Nîmes (Nemausus)','Nîmes (Nemausus)'],view:[4.3550,43.8380,4600],box:[4.33,43.815,4.385,43.86],span:[-120,600],usual:120},
+  {id:'lyon',region:'west',name:['Lyon (Lugdunum)','Lyon (Lugdunum)'],view:[4.8250,45.7610,4000],box:[4.78,45.73,4.86,45.79],span:[-43,700],usual:180},
+  {id:'aquincum',region:'north',name:['Aquincum (Budapest)','Aquincum (Budapest)'],view:[19.0450,47.5500,2300],box:[19.02,47.5,19.08,47.59],span:[89,430],usual:200},
+  {id:'carnuntum',region:'north',name:['Carnuntum','Carnuntum'],view:[16.8700,48.1160,2500],box:[16.82,48.09,16.93,48.135],span:[50,430],usual:200},
+  {id:'cologne',region:'north',name:['Cologne (Colonia Agrippina)','Köln (Colonia Agrippina)'],view:[6.9580,50.9370,4400],box:[6.92,50.915,6.99,50.965],span:[-19,880],usual:320},
+  {id:'trier',region:'north',name:['Trier (Augusta Treverorum)','Trier (Augusta Treverorum)'],view:[6.6400,49.7520,4200],box:[6.61,49.73,6.675,49.78],span:[-30,880],usual:330},
+  {id:'split',region:'greece',name:['Split and Salona','Split und Salona'],view:[16.4620,43.5250,2300],box:[16.42,43.495,16.51,43.55],span:[-150,800],usual:310},
+  {id:'ravenna',region:'italy',name:['Ravenna','Ravenna'],view:[12.2020,44.4180,4200],box:[12.16,44.365,12.26,44.445],span:[-200,750],usual:549},
+  {id:'aquileia',region:'italy',name:['Aquileia','Aquileia'],view:[13.3670,45.7720,4800],box:[13.34,45.745,13.4,45.795],span:[-181,600],usual:320},
+  {id:'milan',region:'italy',name:['Milan (Mediolanum)','Mailand (Mediolanum)'],view:[9.1865,45.4635,4500],box:[9.15,45.44,9.22,45.49],span:[-400,750],usual:390},
   {id:'caesarea',region:'east',name:['Caesarea Maritima','Caesarea Maritima'],view:[34.8925,32.5005,4500],box:[34.875,32.47,34.925,32.53],span:[-30,1291],usual:200},
   {id:'gerasa',region:'east',name:['Gerasa (Jerash)','Gerasa (Dscherasch)'],view:[35.8925,32.2800,5500],box:[35.87,32.26,35.915,32.3],span:[-170,750],usual:200},
   {id:'palmyra',region:'east',name:['Palmyra','Palmyra'],view:[38.2670,34.5515,5000],box:[38.23,34.53,38.3,34.575],span:[-200,650],usual:260},
@@ -66,7 +85,11 @@ export const cities=[
   {id:'copan',region:'maya',name:['Copán','Copán'],view:[-89.1415,14.838,15500],box:[-89.162,14.825,-89.118,14.853],span:[426,822],usual:810},
   {id:'calakmul',region:'maya',name:['Calakmul','Calakmul'],view:[-89.81,18.1062,10000],box:[-89.83,18.088,-89.793,18.122],span:[-400,909],usual:700},
   {id:'yaxchilan',region:'maya',name:['Yaxchilán','Yaxchilán'],view:[-90.9654,16.8987,15000],box:[-90.982,16.886,-90.948,16.912],span:[359,808],usual:770},
-  {id:'tulum',region:'maya',name:['Tulum','Tulum'],view:[-87.4293,20.2148,16000],box:[-87.44,20.206,-87.418,20.224],span:[1200,1550],usual:1450}
+  {id:'tulum',region:'maya',name:['Tulum','Tulum'],view:[-87.4293,20.2148,16000],box:[-87.44,20.206,-87.418,20.224],span:[1200,1550],usual:1450},
+  {id:'tenochtitlan',region:'mexico',name:['Tenochtitlan and Tlatelolco','Tenochtitlan und Tlatelolco'],view:[-99.1335,19.4375,2600],box:[-99.2,19.365,-99.085,19.495],span:[1325,1521],usual:1519,also:[['Sacred precinct','Heiliger Bezirk',-99.1323,19.4343,15000],['Tlatelolco','Tlatelolco',-99.1374,19.4512,16000]]},
+  {id:'cempoala',region:'mexico',name:['Cempoala','Cempoala'],view:[-96.4037,19.4472,16000],box:[-96.415,19.438,-96.395,19.455],span:[1200,1521],usual:1519},
+  {id:'tula',region:'mexico',name:['Tula','Tula'],view:[-99.3408,20.0637,16000],box:[-99.362,20.042,-99.322,20.082],span:[650,1175],usual:1100},
+  {id:'teotihuacan',region:'mexico',name:['Teotihuacan','Teotihuacán'],view:[-98.847,19.6905,5500],box:[-98.878,19.662,-98.812,19.712],span:[-100,650],usual:500}
 ]
 const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
 const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7186',shore:'#174a5a',stone:'#5d4034',rail:'#4b4f58'}
@@ -75,6 +98,8 @@ const fills={h:ink.water,i:ink.ground,o:'#8fae66',v:'#c4452e',a:'#e6cd8c',x:'#ad
 const order='gvhioareqxbtmsnpfw'
 // Screen pixels per degree from which names of each rank show, and from which plans show at all.
 const steps=[3500,9000,17000,34000],near=1400,few=8
+// Here the lines of water are aqueducts, drawn like those outside the city. Elsewhere they are rivers and canals.
+const aqueducts=new Set(['rome','constantinople','caesarea','split','aquincum','merida'])
 const serif='Georgia,"Times New Roman",serif',long=400
 const dated=(year,german)=>year<0?-year+(german?' v. Chr.':' BCE'):String(year)
 
@@ -158,7 +183,7 @@ export function plans(draw){
     const fill=(colour,opacity)=>{ctx.globalAlpha=solid*fade*opacity;ctx.fillStyle=colour;ctx.fill('evenodd')}
     // Metres on the screen, for streets and walls.
     const metre=size/111195,edge=Math.min(1,size/16000)
-    for(const {items,ruins,plain=[],year} of list){
+    for(const {items,ruins,plain=[],year,city} of list){
       let bare=true
       const remains=()=>{
         bare=false
@@ -198,6 +223,9 @@ export function plans(draw){
             const wide=Math.max(1,Math.min(14,[16,9,6,5][item.rank]*metre))
             if(certainty<2)stroke(ink.kerb,wide+1.4)
             stroke(certainty<2?ink.street:ink.kerb,wide)
+          }else if(kind==='q'&&aqueducts.has(city?.id)){
+            const wide=Math.max(1.4,Math.min(4,3*metre))
+            stroke(aqueduct.wall,wide+1.8);stroke(aqueduct.water,wide)
           }else if(kind==='q'||kind==='h')stroke(ink.water,Math.max(1.3,Math.min(5,4*metre)))
           else if(kind==='w'){stroke(ink.halo,Math.max(3,Math.min(9,6*metre)),.8);stroke(ink.wall,Math.max(1.6,Math.min(6,4*metre)))}
           else if(kind==='e')stroke(ink.rail,Math.max(.8,Math.min(2.6,2*metre)),.75)

@@ -23,7 +23,6 @@ b|1|-713|-612|~|Palace F, arsenal|Palast F, Zeughaus|rect:43.23379,36.49480,190,
 x|1|-713|-612|~|Citadel gate A|Zitadellentor A|rect:43.22697,36.50635,25,18,125
 x|1|-713|-612|~|Citadel gate B|Zitadellentor B|rect:43.23039,36.50786,25,18,35
 j|1|-713|-612||Lower town, largely unbuilt|Unterstadt, größtenteils unbebaut|l:43.23700,36.50300
-z|9|-713|-612||||poly:43.2255,36.5060 43.2269,36.5060 43.2269,36.5068 43.2255,36.5068
 x|1|-713|-612|~|Gate 1|Tor 1|rect:43.23463,36.51283,50,28,125
 x|2|-713|-612|~|Gate 2|Tor 2|rect:43.24447,36.50723,50,28,125
 x|1|-713|-612|~|Gate 3|Tor 3|rect:43.24307,36.49859,50,28,35

@@ -1,0 +1,13 @@
+# Cempoala, capital of the Totonacs. scripts/plans.py describes the columns.
+g|9|||?|-||oval:-96.4040,19.4465,1100,1000,0
+t|0||||Templo Mayor|Templo Mayor|at:-96.40389,19.44779
+t|0||||Great Pyramid (Temple of the Sun)|Große Pyramide (Sonnentempel)|at:-96.40549,19.44691
+t|1||||Temple of the Chimneys|Tempel der Schornsteine|at:-96.40347,19.44725,900+at:-96.40348,19.44726
+t|1||||Temple of the Moon|Mondtempel|at:-96.40544,19.44736
+t|1||||Las Caritas|Las Caritas|at:-96.40137,19.44769
+t|2||||Temple of the Water|Wassertempel|at:-96.40561,19.44658
+t|2||||Temple of Death|Tempel des Todes|at:-96.40401,19.44617
+x|2||||Ring of stepped stones|Ring aus Stufensteinen|at:-96.40374,19.44706
+x|3||||Altar of the New Fire|Altar des Neuen Feuers|at:-96.40388,19.44716
+x|3||||Altar of the ruler's throne|Altar des Herrscherthrons|at:-96.40415,19.44737
+x|3||||Sacrificial stone|Opferstein|at:-96.40385,19.44736

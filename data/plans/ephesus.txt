@@ -28,7 +28,7 @@ m|1|149|||Baths of Vedius|Vediusgymnasium|osm:Vedius Gymnasium
 x|2|200|||Market hall|Markthalle|osm:Market
 b|2|450|||Byzantine palace|Byzantinischer Palast|osm:Bizans Sarayı
 # Curetes Street
-t|0|138|||Temple of Hadrian|Hadrianstempel|osm:Hadrian Tapınağı
+t|0|118||~|Temple of Hadrian|Hadrianstempel|osm:Hadrian Tapınağı
 b|0|20|||Terrace House 1|Hanghaus 1|osm:Yamaç Ev 1
 b|0|20|||Terrace House 2|Hanghaus 2|osm:Yamaç Ev 2
 m|1|120|||Baths of Varius|Variusthermen|osm:Varius Hamamı
