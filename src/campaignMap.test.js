@@ -21,7 +21,7 @@ test('campaigns have dated bilingual routes',async()=>{
       assert.ok(years[0]<=years[1]&&view.length===3&&name.every(Boolean)&&routes.length,file+' '+name[0])
       for(const [side,kind,span,...rest] of routes){
         const points=rest.pop()
-        assert.ok(sides[side]&&'arslf'.includes(kind)&&overlaps(span,years)&&rest.length===4&&rest.every(Boolean),name[0])
+        assert.ok(sides[side]&&'arsljf'.includes(kind)&&overlaps(span,years)&&rest.length===4&&rest.every(Boolean),name[0])
         assert.ok(points.length>=4&&points.length%2===0,name[0])
       }
     }
