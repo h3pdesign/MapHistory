@@ -13,8 +13,7 @@ import {language} from './i18n.js'
 //             borders change
 //   arcs      optional lines that several shapes share. Rings then are lists of their numbers, ~n for
 //             line n backwards
-//   periods   optional [first year, English name, German name] for a button for each set of borders.
-//             usual can name the year whose borders show while all of them are visible
+//   periods   optional [first year, English name, German name] for a button for each set of borders
 //   lands     [English name, German name, longitude, latitude] of regions, written small. A second line follows ' · '.
 //             First and last year can follow, if the borders change
 //   places    [rank 0-3, longitude, latitude, English name, German name, c town, f fort, p pirate haven or w wreck].
@@ -23,7 +22,7 @@ import {language} from './i18n.js'
 // scripts/northern.py is an example that builds these files.
 // Borders that follow the timeline: map.json has, in place of states, shapes and lands,
 //   stages    [year of the borders, first and last year, English name, German name]
-//   usual     year of the stage shown while all of them are visible
+//   usual     year of the stage shown while all of them are visible. Set with periods too, it stands for the whole time
 //   own       number of the first tints that belong to the country itself. Together with other maps only its lands show
 // and each stage its own files, such as 1766.json and 1766-detail.json. Then a place can end with its first
 // year on the map. scripts/prussia.py is an example.
@@ -82,8 +81,8 @@ export function realmsMap(draw,folder,most){
   // The borders of the last visible year, or the last borders of all.
   const current=(list,years)=>{
     if(!map.periods)return list
-    const first=map.periods[0].first,end=map.periods.at(-1).last,all=!years||years[0]<=first&&years[1]>=end
-    const year=all&&map.usual||Math.max(first,Math.min(end,years?.[1]??Infinity))
+    const whole=map.usual!==undefined&&(!years||years[0]<=map.usual&&years[1]>=map.periods.at(-1).first)
+    const year=whole?map.usual:Math.max(map.periods[0].first,Math.min(map.periods.at(-1).last,years?.[1]??Infinity))
     return list.filter(s=>s.first<=year&&s.last>=year)
   }
   function load(){
@@ -221,9 +220,10 @@ export function realmsMap(draw,folder,most){
     if(map?.buttons){
       const german=Number(language==='de'),make=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text})
       const heading=make('div',german?'Grenzen':'Borders'),list=make('div','')
+      const yearName=n=>(n<0?-n+(german?' v. Chr.':' BCE'):n)
       heading.className='atlasHeading';list.className='campaigns'
       buttons=map.buttons.map(({year,first,last,name})=>{
-        const b=make('button',(first<0?-first+(german?' v. Chr.':' BCE'):first)+' · '+name[german])
+        const b=make('button',yearName(first)+' · '+name[german])
         b.year=year
         b.onclick=()=>{api.setYears(first,last);api.home();draw()}
         return b
@@ -234,6 +234,8 @@ export function realmsMap(draw,folder,most){
         const key=make('div','')
         key.className='campaignKey'
         key.append(...map.key.map(([tint,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',map.tints[tint]);return s}))
+        // Which borders stand for the whole time.
+        if(map.periods&&map.usual!==undefined)key.append(make('small',german?`Über die ganze Zeit: Stand ${yearName(map.usual)}`:`For the whole time: as of ${yearName(map.usual)}`))
         host.append(key)
       }
     }

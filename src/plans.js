@@ -18,6 +18,7 @@ import {moments,siege,year as siegeYear} from './dybbol.js'
 //   straight  walls that run straight from corner to corner, not in a curve
 //   relief true if it opens in 3D, see src/cityView.js. Such a city also stands in `reliefs` of src/links.js
 //   also   more buttons within the plan, each a name and a view
+// A map that draws some parts of a city itself lists their English names in view.without.
 export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka'],siam:['Khmer Empire and Thailand','Khmer-Reich und Thailand']}
 export const cities=[
   {id:'rome',relief:true,region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,2026],usual:320},
@@ -326,13 +327,13 @@ export function plans(draw){
     const city=here(view),found=temples(view).flatMap(({items})=>items.filter(i=>i.areas.length))
     return ([lon,lat])=>Boolean(city&&within(city.box,lon,lat)||found.some(({points:[x,y],half})=>Math.hypot(x-lon,y-lat)<Math.min(half,3e-4)))
   }
-  const shown=({row},{year,years})=>years?stands(row,...years):year===undefined||stands(row,year)
+  const shown=({row,name},{year,years,without})=>!without?.includes(name[0])&&(years?stands(row,...years):year===undefined||stands(row,year))
   const added=(item,part)=>item.row[2]!==null&&item.row[2]>part.since&&shown(item,part)
   function scene(view){
     const size=sizeOf(view),list=temples(view)
     const main=here(view)
     if(size<near/3||!main&&!within(ancient,view.lon,view.lat))return list
-    if(main){const data=file(main.id,data=>city(data,main));if(data)list.push({...data,year:main.year,since:main.since,city:main})}
+    if(main){const data=file(main.id,data=>city(data,main));if(data)list.push({...data,year:main.year,since:main.since,city:main,without:view.without})}
     if(!old(view.years)||size<near||!within(ancient,view.lon,view.lat))return list
     sites=file('map',data=>data.sites.map(([name,other,lon,lat,radius,cell,index])=>({name,other,points:[lon,lat],reach:radius/111195,cell,index})))
     const wide=Math.hypot(view.w,view.h)/2/size

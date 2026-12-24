@@ -72,9 +72,9 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
   let clock=null
   const at=[0,0,0]
   function load(){
-    return loading??=read('campaigns/'+file).then(({sides,campaigns,title,short})=>{
+    return loading??=read('campaigns/'+file).then(({sides,campaigns,title,short,unit=1000})=>{
       data={title,sides,short,campaigns:campaigns.map(c=>{
-        const courses=c.routes.map(r=>shape(r.at(-1),1000)),lane=lanes(courses.map(r=>r.points))
+        const courses=c.routes.map(r=>shape(r.at(-1),unit)),lane=lanes(courses.map(r=>r.points))
         return {...c,routes:c.routes.map(([side,kind,years,en,de,when,wann],n)=>{
           const item=rounded(courses[n],kind==='s'?SEA:undefined)
           const about={names:[en,de],dates:[when,wann],years,colour:sides[side][0],kind,side:sides[side].slice(1),campaign:c.name,stops:[file,c.id,n],points:courses[n].points}
