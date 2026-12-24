@@ -70,20 +70,21 @@ export function periodMap(draw,{maps,prepare,release}){
       if(!shown.some(s=>s.map.id===id)){layers.delete(id);release(id)}
     }
   }
-  function update(years){
-    const next=years.join()
+  function update({years,noRoutes}){
+    const next=years+'|'+!!noRoutes
     if(next===key)return
     key=next
-    shown=active(maps,years)
+    // Without routes, maps that only add their routes to a later map have nothing to show.
+    shown=active(maps,years).filter(({whole})=>whole||!noRoutes)
     failed.clear()
     wanted.clear()
     clearTimeout(timer)
-    choose(years)
+    choose(years,noRoutes)
     explain(years)
   }
-  function choose([from,to]){
+  function choose([from,to],noRoutes){
     const years=[Math.max(from,to-REACH),to]
-    trips=(to-from>LONG?[]:rows||[]).filter(row=>row.page!==null&&overlaps(row.span,years))
+    trips=(noRoutes||to-from>LONG?[]:rows||[]).filter(row=>row.page!==null&&overlaps(row.span,years))
     if(trips.some(row=>!journeys.has(row.id))){clearTimeout(timer);timer=setTimeout(fetchAll,PAUSE)}
   }
   function load(){
@@ -125,7 +126,7 @@ export function periodMap(draw,{maps,prepare,release}){
   }
   function base(ctx,view){
     if(!view.years)return
-    update(view.years)
+    update(view)
     each(ctx,view,(layer,own)=>layer.base(ctx,own))
     const {seen,line}=begin(ctx,view),modes=new Map()
     for(const row of trips){

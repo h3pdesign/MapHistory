@@ -109,8 +109,8 @@ export function polarMap(which){
         ctx.beginPath()
         if(years[1]>=1900)for(const item of map.track)if(seen(item))line(item)
         ctx.stroke()
-        journeys()
-        const shown=visible(years),many=shown.length>8
+        if(!view.noRoutes)journeys()
+        const shown=view.noRoutes?[]:visible(years),many=shown.length>8
         ctx.globalAlpha=solid*(many?.8:1)
         for(const row of shown){
           const modes=new Map()
@@ -143,7 +143,7 @@ export function polarMap(which){
       ctx.textBaseline='middle';ctx.lineJoin='round'
       if(!view.together){
         ctx.textAlign='left'
-        for(const row of visible(years)){
+        if(!view.noRoutes)for(const row of visible(years)){
           const near=routes.get(row.id).filter(item=>Math.abs(item.centre[1])>58&&item.centre[1]*pole>0&&seen(item))
           const leader=short[row.id]?.[german]||row.people.split(' · ')[0].split(' ').at(-1),text=leader+' '+row.year
           if(!near.length||writeAlong(ctx,view,taken,trail(routes.get(row.id),place,globe,size),row.about,{text,colour:colour(row),halo:ink.halo,type:10.5}))continue
@@ -247,7 +247,7 @@ export function polarMap(which){
       pick=i
       entries()
       if(i===null)api.setYears(...home)
-      else api.setYears(groups[which][i][2],groups[which][i][3])
+      else{api.showRoutes();api.setYears(groups[which][i][2],groups[which][i][3])}
       draw()
     }
     const home=which==='arctic'?[1550,2026]:[1772,2026]

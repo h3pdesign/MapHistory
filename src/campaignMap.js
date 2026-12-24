@@ -50,7 +50,7 @@ export function room(campaigns){
 }
 
 // Set most to leave the map clear while more campaigns than that are visible and none is chosen.
-// Sides in the set hidden are left out.
+// Sides in the set hidden are left out. With view.noRoutes only front lines remain.
 export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
   let data,loading,focus=null,mark=()=>{},crowd=''
   const at=[0,0,0]
@@ -81,15 +81,15 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
     focus=next
     mark()
   }
-  const routes=(campaigns,years)=>campaigns.flatMap(c=>c.routes).filter(r=>!hidden.has(r.side)&&(focus||!years||overlaps(r.years,years)))
+  const routes=(campaigns,{years,noRoutes})=>campaigns.flatMap(c=>c.routes).filter(r=>(!noRoutes||r.kind==='f')&&!hidden.has(r.side)&&(focus||!years||overlaps(r.years,years)))
   function base(ctx,view){
     if(!data)return
     const {size,seen,place}=begin(ctx,view),campaigns=visible(view.years,view.together),solid=strength(view.alpha)
-    const calm=campaigns.length>3,shown=routes(campaigns,view.years),full=Math.max(1.6,Math.min(4.6,1.1+Math.log2(size/5)*.75))
+    const calm=campaigns.length>3,shown=routes(campaigns,view),full=Math.max(1.6,Math.min(4.6,1.1+Math.log2(size/5)*.75))
     // Many campaigns together: fine lines and few routes from afar, stronger lines and all routes close up.
     const near=Math.max(0,Math.min(1,(size-20)/60)),fine=Math.max(1.2,Math.min(1.6,size/14)),width=calm?fine+(full*.72-fine)*near:full
     if(calm){
-      const key=campaigns.map(c=>c.id)+'|'+view.years+'|'+[...hidden]
+      const key=campaigns.map(c=>c.id)+'|'+view.years+'|'+!!view.noRoutes+'|'+[...hidden]
       if(key!==crowd){
         crowd=key
         const need=room(campaigns.map(c=>c.routes.filter(r=>shown.includes(r))))
@@ -152,7 +152,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
     ctx.lineJoin='round'
     const type=size<14?11:12.5
     // The main route of each campaign chooses its place first.
-    const shown=routes(campaigns,view.years).filter(r=>r.trace).sort((a,b)=>(a.need||0)-(b.need||0))
+    const shown=routes(campaigns,view).filter(r=>r.trace).sort((a,b)=>(a.need||0)-(b.need||0))
     for(const r of shown){
       const trace=r.trace
       // From afar only what fits along the lines.
@@ -196,7 +196,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
       b.onclick=()=>{
         for(const map of team)map.pick(null)
         const span=campaign?api.setYears(...campaign.years):api.setYears()
-        if(campaign){owner.pick({campaign,span});api.camera(...campaign.view)}
+        if(campaign){api.showRoutes();owner.pick({campaign,span});api.camera(...campaign.view)}
         else api.home()
         draw()
       }
