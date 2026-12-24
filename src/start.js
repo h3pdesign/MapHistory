@@ -1,4 +1,4 @@
-import {createElement,ArrowRight,Search} from 'lucide'
+import {createElement,ArrowRight,Coffee,HandHeart,Heart,Search,Wallet} from 'lucide'
 import {language,onLanguage,languageButton,t as label} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {battles} from './battles/index.js'
@@ -45,6 +45,14 @@ const sections=()=>[
 const covers=['history','history-persia','history-caliphates','history-renaissance','history-roman','history-napoleon']
 const picture=(name,wide)=>`<picture>${wide?`<source media="(min-width:701px)" srcset="./start/${name}-wide.webp">`:''}<img src="./start/${name}.webp" alt=""></picture>`
 
+// Donations are for the website only. Apple allows no outside payments in the Mac app, which has its own tip.
+const donations=window.webkit?.messageHandlers?.mapHistory?[]:[
+  ['Buy Me a Coffee',Coffee,'https://buymeacoffee.com/h3pdesign'],
+  ['PayPal',Wallet,'https://paypal.me/h3pdesign'],
+  ['GitHub Sponsors',Heart,'https://github.com/sponsors/h3pdesign'],
+  ['Patreon',HandHeart,'https://www.patreon.com/h3p']
+]
+
 export function createStart(go){
   const el=document.createElement('dialog')
   el.id='start'
@@ -55,6 +63,7 @@ export function createStart(go){
       <dl></dl>
     </div></div>
     <div class="wrap sectionCards"></div>
+    ${donations.length?'<section class="wrap support"></section>':''}
     <footer class="wrap"></footer></div>`
   document.body.append(el)
   musicButton(el.querySelector('header'))
@@ -78,6 +87,9 @@ export function createStart(go){
       <a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true">${id==='history'?picture(covers[cover],true):picture(id)}</a>
       <div class="about">${kicker?`<div class="kicker">${kicker}</div>`:''}<h2><a href="${links[id]}">${name}${createElement(ArrowRight).outerHTML}</a></h2>${lead?`<p class="question">${lead}</p>`:''}<p>${text}</p>
       ${groups.map(([title,rows])=>`${title?`<h3>${title}</h3>`:''}<ul>${rows.map(([text,to])=>`<li><a href="${to.startsWith('#')?to:links[id]+to}">${text}</a></li>`).join('')}</ul>`).join('')}</div></section>`).join('')
+    if(donations.length)q('.support').innerHTML=`<div><h2>${t('Support MapHistory','MapHistory unterstützen')}</h2>
+      <p>${t('The website is free and has no ads. If you enjoy it, you can help pay for further work on it.','Die Website ist kostenlos und werbefrei. Wenn sie Ihnen gefällt, können Sie die weitere Arbeit daran unterstützen.')}</p></div>
+      <ul>${donations.map(([name,icon,href])=>`<li><a href="${href}" target="_blank" rel="noopener">${createElement(icon).outerHTML}${name}</a></li>`).join('')}</ul>`
     // The Mac app leaves out the beta link, because Apple allows no betas in the App Store.
     q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/MapHistory#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.</p>
       <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain, Wikimedia Commons','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse, Wikimedia Commons')}</span>
