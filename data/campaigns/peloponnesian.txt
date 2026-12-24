@@ -1,0 +1,229 @@
+# Armies and fleets of the Peloponnesian War, 435 to 404 BCE, after Thucydides and Xenophon's Hellenica.
+# The numbers in the comments are the passages. Courses between two stops are approximate: ancient warships
+# kept to the coast, and the texts seldom name a road.
+side A | #1f4f8f | Athens and its allies | Athen und Verbündete
+side S | #a3281f | Sparta and its allies | Sparta und Verbündete
+side Y | #a86a12 | Syracuse and its allies | Syrakus und Verbündete
+side T | #4c7a3a | Odrysian Thracians | Odrysische Thraker
+
+= prelude | -435--432 | 21.3,39.3,14 | Corcyra and Potidaea | Korkyra und Potidaia
+# 1.24-30
+S a -435 | Corinthian settlers to Epidamnus | Korinthische Siedler nach Epidamnos | 435 BCE | 435 v. Chr. | Corinth 22.8786,37.9056; Ambracia 20.985,39.16; Apollonia 19.473,40.722; Epidamnus 19.44,41.3
+S s -435 | Corinthian fleet beaten off Leucimme | Korinths Flotte bei Leukimme besiegt | 435 BCE | 435 v. Chr. | Lechaeum 22.88,37.95; Leucas 20.73,38.86; Leucimme 20.1,39.45
+# 1.45-52
+A s -433 | Athenian ships to Corcyra | Athenische Schiffe nach Korkyra | summer 433 BCE | Sommer 433 v. Chr. | Piraeus 23.63,37.93; Cape Malea 23.21,36.42; Zacynthus 20.91,37.79; Corcyra 19.94,39.61; Sybota 20.22,39.38
+S s -433 | Corinth’s 150 ships to Sybota | Korinths 150 Schiffe nach Sybota | September 433 BCE | September 433 v. Chr. | Lechaeum 22.88,37.95; Leucas 20.73,38.86; Cheimerium 20.27,39.28; Sybota 20.22,39.38
+# 1.59-62
+A s -432 | Archestratus to Macedonia | Archestratos nach Makedonien | summer 432 BCE | Sommer 432 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Chalcis 23.595,38.46; Therme 22.92,40.63; Pydna 22.62,40.37
+S a -432 | Aristeus to Potidaea | Aristeus nach Potidaia | summer 432 BCE | Sommer 432 v. Chr. | Corinth 22.8786,37.9056; Megara 23.344,37.996; Thebes 23.318,38.32; Heraclea 22.44,38.795; Larissa 22.421,39.6349; Dium 22.4914,40.1764; Therme 22.92,40.63; Potidaea 23.33,40.193
+A s -432 | Callias to Potidaea | Kallias nach Potidaia | autumn 432 BCE | Herbst 432 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Chalcis 23.595,38.46; Pydna 22.62,40.37; Potidaea 23.34,40.18
+
+= archidamian | -431--425 | 22.7,37.8,28 | Invasions of Attica | Einfälle in Attika
+# 2.18-23, 2.47, 2.55
+S a -431 | Archidamus invades Attica | Archidamos fällt in Attika ein | early summer 431 BCE | Frühsommer 431 v. Chr. | Sparta 22.4255,37.0822; Tegea 22.4207,37.4553; Corinth 22.8786,37.9056; Isthmus 22.99,37.93; Megara 23.344,37.996; Oenoe 23.44,38.18; Eleusis 23.545,38.045; Acharnae 23.734,38.09
+S r -431 | Home by Oropus and Boeotia | Über Oropos und Böotien heim | summer 431 BCE | Sommer 431 v. Chr. | Acharnae 23.734,38.09; Decelea 23.8,38.13; Oropus 23.79,38.322; Tanagra 23.5865,38.3093; Thebes 23.318,38.32; Plataea 23.2735,38.2211; Megara 23.344,37.996; Isthmus 22.99,37.93
+S a -430 | Second invasion, down to Laurium | Zweiter Einfall, bis Laurion | summer 430 BCE | Sommer 430 v. Chr. | Sparta 22.4255,37.0822; Tegea 22.4207,37.4553; Corinth 22.8786,37.9056; Isthmus 22.99,37.93; Megara 23.344,37.996; Eleusis 23.545,38.045; Athens 23.7266,37.9715; Laurium 24.04,37.715
+S a -425 | Last invasion, only 15 days | Letzter Einfall, nur 15 Tage | spring 425 BCE | Frühjahr 425 v. Chr. | Sparta 22.4255,37.0822; Tegea 22.4207,37.4553; Corinth 22.8786,37.9056; Isthmus 22.99,37.93; Megara 23.344,37.996; Eleusis 23.545,38.045; Acharnae 23.734,38.09
+# 2.23-30
+A s -431 | Hundred ships round the Peloponnese | Hundert Schiffe um die Peloponnes | summer 431 BCE | Sommer 431 v. Chr. | Piraeus 23.63,37.93; Hermione 23.26,37.385; Cape Malea 23.21,36.42; Methone 21.695,36.81; Pheia 21.3,37.645; Zacynthus 20.91,37.79; Sollium 20.79,38.79; Astacus 21.07,38.53; Same 20.66,38.25
+A a -431 | Pericles ravages Megara | Perikles verwüstet das Gebiet von Megara | autumn 431 BCE | Herbst 431 v. Chr. | Athens 23.7266,37.9715; Eleusis 23.545,38.045; Megara 23.344,37.996
+# 2.56
+A s -430 | Pericles to Epidaurus | Perikles nach Epidauros | summer 430 BCE | Sommer 430 v. Chr. | Piraeus 23.63,37.93; Epidaurus 23.17,37.638; Troezen 23.4,37.52; Hermione 23.26,37.385; Prasiae 22.9,37.15
+# 3.7
+A s -428 | Asopius to Leucas | Asopios nach Leukas | summer 428 BCE | Sommer 428 v. Chr. | Piraeus 23.63,37.93; Hermione 23.26,37.385; Gytheum 22.575,36.75; Methone 21.695,36.81; Naupactus 21.83,38.388; Leucas 20.73,38.86
+
+= thrace429 | -432--429 | 23.9,40.9,15 | Siege of Potidaea, Sitalces | Belagerung von Potidaia, Sitalkes
+# 1.64
+A s -432 | Phormio closes the ring | Phormion schließt den Ring | 432 BCE | 432 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Chalcis 23.595,38.46; Aphytis 23.44,40.1
+# 2.58
+A s -430 | Hagnon brings the plague north | Hagnon bringt die Seuche mit | summer 430 BCE | Sommer 430 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Chalcis 23.595,38.46; Potidaea 23.34,40.18
+# 2.79
+A a -429 | Defeat at Spartolus | Niederlage bei Spartolos | summer 429 BCE | Sommer 429 v. Chr. | Potidaea 23.33,40.193; Spartolus 23.16,40.316
+# 2.95-101
+T a -429 | Sitalces invades Macedonia | Sitalkes fällt in Makedonien ein | winter 429/28 BCE | Winter 429/28 v. Chr. | Odrysian lands 26.55,41.67; - 24.75,42.14; Doberus 22.753,41.388; Idomene in Macedonia 22.52,41.12; Europus 22.55,40.89; Anthemus 23.1,40.47; Bottike 23.25,40.32
+
+= northwest | -430--426 | 21.4,38.6,40 | War in the northwest | Krieg im Nordwesten
+# 2.66
+S s -430 | Cnemus to Zacynthus | Knemos nach Zakynthos | summer 430 BCE | Sommer 430 v. Chr. | Cyllene 21.12,37.93; Zacynthus 20.91,37.79
+# 2.80-82
+S s -429 | Cnemus crosses to Leucas | Knemos setzt nach Leukas über | summer 429 BCE | Sommer 429 v. Chr. | Cyllene 21.12,37.93; Leucas 20.73,38.86; Anactorium 20.86,38.95
+S a -429 | Cnemus marches on Stratus | Knemos zieht gegen Stratos | summer 429 BCE | Sommer 429 v. Chr. | Ambracia 20.985,39.16; Limnaea 21.17,38.87; Stratus 21.3195,38.6717
+# 2.83-92
+S s -429 | Fleet from Corinth to Patrae | Flotte von Korinth nach Patrai | summer 429 BCE | Sommer 429 v. Chr. | Lechaeum 22.88,37.95; Patrae 21.72,38.25
+A s -429 | Phormio’s 20 ships | Phormions 20 Schiffe | summer 429 BCE | Sommer 429 v. Chr. | Piraeus 23.63,37.93; Cape Malea 23.21,36.42; Methone 21.695,36.81; Naupactus 21.83,38.388; Patrae 21.72,38.25
+# 3.91-98
+A s -426 | Demosthenes to Leucas and Naupactus | Demosthenes nach Leukas und Naupaktos | summer 426 BCE | Sommer 426 v. Chr. | Piraeus 23.63,37.93; Cape Malea 23.21,36.42; Zacynthus 20.91,37.79; Leucas 20.73,38.86; Sollium 20.79,38.79; Oeneon 21.994,38.400
+A a -426 | Demosthenes into Aetolia | Demosthenes nach Ätolien | summer 426 BCE | Sommer 426 v. Chr. | Oeneon 21.994,38.400; Aegitium 22.169,38.490
+A r -426 | Flight from Aegitium | Flucht aus Aigition | summer 426 BCE | Sommer 426 v. Chr. | Aegitium 22.169,38.490; Oeneon 21.994,38.400; Naupactus 21.8313,38.3937
+# 3.100-102, 3.106
+S a -426 | Eurylochus to Olpae | Eurylochos nach Olpai | autumn 426 BCE | Herbst 426 v. Chr. | Delphi 22.5012,38.4823; Amphissa 22.377,38.527; Oeneon 21.994,38.400; Naupactus 21.8313,38.3937; Molycrium 21.76,38.39; Calydon 21.533,38.373; Stratus 21.3195,38.6717; Phytia 21.19,38.73; Limnaea 21.17,38.87; Olpae 21.13,38.93
+# 3.105, 3.110-112
+S a -426 | Ambraciots to Olpae and Idomene | Ambrakioten nach Olpai und Idomene | winter 426/25 BCE | Winter 426/25 v. Chr. | Ambracia 20.985,39.16; Idomene 21.13,39.02; Olpae 21.13,38.93
+
+= lesbos | -429--427 | 24.2,38.4,19 | Lesbos, Plataea and Corcyra | Lesbos, Plataiai und Korkyra
+# 3.3, 3.18
+A s -428 | Forty ships to Mytilene | Vierzig Schiffe nach Mytilene | summer 428 BCE | Sommer 428 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Mytilene 26.57,39.11
+A s -428 | Paches with 1,000 hoplites | Paches mit 1000 Hopliten | autumn 428 BCE | Herbst 428 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Mytilene 26.57,39.11
+# 3.26-33
+S s -427 | Alcidas comes too late | Alkidas kommt zu spät | summer 427 BCE | Sommer 427 v. Chr. | Cyllene 21.12,37.93; Cape Taenarum 22.48,36.37; Cape Malea 23.21,36.42; Delos 25.25,37.4; Icaros 26.05,37.55; Embatum 26.36,38.36; Ephesus 27.24,37.94
+S s -427 | Alcidas flees to Cyllene | Alkidas flieht nach Kyllene | summer 427 BCE | Sommer 427 v. Chr. | Ephesus 27.24,37.94; - 24.6,35.75; Cape Taenarum 22.48,36.37; Cyllene 21.12,37.93
+A s -427 | Paches gives chase to Patmos | Paches verfolgt ihn bis Patmos | summer 427 BCE | Sommer 427 v. Chr. | Mytilene 26.57,39.11; Chios 26.15,38.37; Patmos 26.57,37.32; Notium 27.19,37.98; Mytilene 26.57,39.11
+# 2.71, 3.24
+S a -429 | Archidamus besieges Plataea | Archidamos belagert Plataiai | summer 429 BCE | Sommer 429 v. Chr. | Sparta 22.4255,37.0822; Tegea 22.4207,37.4553; Corinth 22.8786,37.9056; Isthmus 22.99,37.93; Megara 23.344,37.996; Plataea 23.2735,38.2211
+A r -428 | 212 men escape to Athens | 212 Männer entkommen nach Athen | winter 428/27 BCE | Winter 428/27 v. Chr. | Plataea 23.2735,38.2211; - 23.285,38.26; - 23.36,38.2; Eleusis 23.545,38.045; Athens 23.7266,37.9715
+# 3.69-80
+S s -427 | Alcidas to Corcyra | Alkidas nach Korkyra | summer 427 BCE | Sommer 427 v. Chr. | Cyllene 21.12,37.93; Sybota 20.22,39.38; Corcyra 19.94,39.61
+A s -427 | Eurymedon’s 60 ships | Eurymedons 60 Schiffe | summer 427 BCE | Sommer 427 v. Chr. | Piraeus 23.63,37.93; Cape Malea 23.21,36.42; Zacynthus 20.91,37.79; Corcyra 19.94,39.61
+
+= sicily427 | -427--424 | 17.5,38.2,13 | First expedition to Sicily | Erste Sizilische Expedition
+# 3.86, 3.88, 3.90
+A s -427 | Laches to Rhegium | Laches nach Rhegion | autumn 427 BCE | Herbst 427 v. Chr. | Piraeus 23.63,37.93; Cape Malea 23.21,36.42; Zacynthus 20.91,37.79; Corcyra 19.94,39.61; Iapygia 18.52,39.83; Croton 17.15,39.07; Rhegium 15.635,38.11
+A s -427--426 | Raid on the Aeolian Islands | Überfall auf die Äolischen Inseln | winter 427/26 BCE | Winter 427/26 v. Chr. | Rhegium 15.635,38.11; Lipara 14.965,38.467
+A s -426 | Laches takes Mylae and Messana | Laches nimmt Mylai und Messana | summer 426 BCE | Sommer 426 v. Chr. | Rhegium 15.635,38.11; Mylae 15.245,38.235; Messana 15.565,38.195
+# 4.1, 4.24-25
+Y s -425 | Syracusans retake Messana | Syrakusaner gewinnen Messana zurück | 425 BCE | 425 v. Chr. | Syracuse 15.3,37.05; Messana 15.565,38.195
+# 4.2, 4.48, 4.65
+A s -425 | Eurymedon by Corcyra to Sicily | Eurymedon über Korkyra nach Sizilien | 425 BCE | 425 v. Chr. | Piraeus 23.63,37.93; Cape Malea 23.21,36.42; Pylos 21.65,36.955; Zacynthus 20.91,37.79; Corcyra 19.94,39.61; Iapygia 18.52,39.83; Croton 17.15,39.07; Rhegium 15.635,38.11
+A s -424 | Home after the peace of Gela | Heimkehr nach dem Frieden von Gela | 424 BCE | 424 v. Chr. | Rhegium 15.635,38.11; Croton 17.15,39.07; Iapygia 18.52,39.83; Corcyra 19.94,39.61; Zacynthus 20.91,37.79; Cape Malea 23.21,36.42; Piraeus 23.63,37.93
+
+= pylos | -425--424 | 22.6,37.3,28 | Pylos, Corinth and Cythera | Pylos, Korinth und Kythera
+# 4.2-4
+A s -425 | Demosthenes fortifies Pylos | Demosthenes befestigt Pylos | spring 425 BCE | Frühjahr 425 v. Chr. | Piraeus 23.63,37.93; Cape Malea 23.21,36.42; Methone 21.695,36.81; Pylos 21.65,36.955
+# 4.6-8
+S a -425 | The Spartans hurry to Pylos | Die Spartaner eilen nach Pylos | spring 425 BCE | Frühjahr 425 v. Chr. | Athens 23.7266,37.9715; Megara 23.344,37.996; Isthmus 22.99,37.93; Corinth 22.8786,37.9056; Tegea 22.4207,37.4553; Sparta 22.4255,37.0822; Pylos 21.6599,36.952
+S s -425 | Sixty ships from Corcyra | Sechzig Schiffe von Korkyra | spring 425 BCE | Frühjahr 425 v. Chr. | Corcyra 19.94,39.61; Leucas 20.73,38.86; Pylos 21.65,36.955
+# 4.30, 4.39
+A s -425 | Cleon to Sphacteria | Kleon nach Sphakteria | August 425 BCE | August 425 v. Chr. | Piraeus 23.63,37.93; Cape Malea 23.21,36.42; Methone 21.695,36.81; Pylos 21.65,36.955
+A s -425 | 292 prisoners to Athens | 292 Gefangene nach Athen | August 425 BCE | August 425 v. Chr. | Pylos 21.65,36.955; Methone 21.695,36.81; Cape Malea 23.21,36.42; Piraeus 23.63,37.93
+# 4.42-45
+A s -425 | Nicias lands at Solygeia | Nikias landet bei Solygeia | autumn 425 BCE | Herbst 425 v. Chr. | Piraeus 23.63,37.93; Solygeia 23.02,37.84; Crommyon 23.13,37.915; Epidaurus 23.17,37.638; Methana 23.36,37.6
+# 4.53-57
+A s -424 | Nicias takes Cythera | Nikias nimmt Kythera | early summer 424 BCE | Frühsommer 424 v. Chr. | Piraeus 23.63,37.93; Hermione 23.26,37.385; Cape Malea 23.21,36.42; Cythera 23.02,36.2; Asine 21.96,36.78; Helos 22.7,36.77; Thyrea 22.8,37.39
+
+= delium | -424 | 23.35,38.15,45 | Megara and Delium | Megara und Delion
+# 4.66-74
+A s | By night to Minoa and Nisaea | Nachts nach Minoa und Nisaia | summer 424 BCE | Sommer 424 v. Chr. | Piraeus 23.63,37.93; Nisaea 23.35,37.965
+A a | 4,000 hoplites by Eleusis | 4000 Hopliten über Eleusis | summer 424 BCE | Sommer 424 v. Chr. | Athens 23.7266,37.9715; Eleusis 23.545,38.045; Megara 23.344,37.996
+S a | Brasidas saves Megara | Brasidas rettet Megara | summer 424 BCE | Sommer 424 v. Chr. | Sicyon 22.7122,37.9838; Corinth 22.8786,37.9056; Isthmus 22.99,37.93; Tripodiscus 23.24,38.0; Megara 23.344,37.996
+# 4.76-77, 4.89
+A s | Demosthenes to Siphae | Demosthenes nach Siphai | winter 424/23 BCE | Winter 424/23 v. Chr. | Naupactus 21.83,38.388; Siphae 23.05,38.18
+# 4.90-96
+A a | Hippocrates to Delium | Hippokrates nach Delion | winter 424/23 BCE | Winter 424/23 v. Chr. | Athens 23.7266,37.9715; Decelea 23.8,38.13; Oropus 23.79,38.322; Delium 23.67,38.35
+S a | Boeotians from Tanagra | Böotier aus Tanagra | winter 424/23 BCE | Winter 424/23 v. Chr. | Thebes 23.318,38.32; Tanagra 23.5865,38.3093; Delium 23.67,38.35
+A r | Flight of the Athenians | Flucht der Athener | winter 424/23 BCE | Winter 424/23 v. Chr. | Delium 23.67,38.35; Oropus 23.79,38.322; Decelea 23.8,38.13; Athens 23.7266,37.9715
+
+= brasidas | -424--422 | 23.0,39.9,18 | Brasidas and Cleon in the north | Brasidas und Kleon im Norden
+# 4.78-88, 4.102-116
+S a -424 | Brasidas crosses Thessaly | Brasidas durchquert Thessalien | summer 424 BCE | Sommer 424 v. Chr. | Corinth 22.8786,37.9056; Megara 23.344,37.996; Thebes 23.318,38.32; Heraclea 22.44,38.795; Melitea 22.47,39.03; Pharsalus 22.3879,39.2885; Dium 22.4914,40.1764; Therme 22.92,40.63; Olynthus 23.354,40.296; Acanthus 23.88,40.393
+S a -424 | To Amphipolis by night | Bei Nacht nach Amphipolis | winter 424/23 BCE | Winter 424/23 v. Chr. | Acanthus 23.88,40.393; Stagirus 23.795,40.592; Argilus 23.79,40.77; Amphipolis 23.8416,40.8218
+S a -423 | Brasidas takes Torone | Brasidas nimmt Torone | winter 424/23 BCE | Winter 424/23 v. Chr. | Amphipolis 23.8416,40.8218; Acanthus 23.88,40.393; Torone 23.9,39.985
+A s -424 | Thucydides saves Eion | Thukydides rettet Eion | winter 424/23 BCE | Winter 424/23 v. Chr. | Thasos 24.71,40.79; Eion 23.88,40.78
+# 4.124-128
+S a -423 | With Perdiccas against Lyncus | Mit Perdikkas gegen Lynkos | summer 423 BCE | Sommer 423 v. Chr. | Olynthus 23.354,40.296; Therme 22.92,40.63; Pella 22.5182,40.7544; Arnisa 21.70,40.646; Lyncus 21.43,40.92
+S r -423 | Brasidas fights his way back | Brasidas schlägt sich zurück | summer 423 BCE | Sommer 423 v. Chr. | Lyncus 21.43,40.92; Arnisa 21.70,40.646; Pella 22.5182,40.7544; Therme 22.92,40.63; Olynthus 23.354,40.296
+# 4.129-131
+A s -423 | Nicias to Mende and Scione | Nikias nach Mende und Skione | summer 423 BCE | Sommer 423 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Chalcis 23.595,38.46; Potidaea 23.34,40.18; Mende 23.41,39.955; Scione 23.54,39.935
+# 5.2-11
+A s -422 | Cleon to Torone and Eion | Kleon nach Torone und Eion | summer 422 BCE | Sommer 422 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Chalcis 23.595,38.46; Scione 23.54,39.935; Cophos 23.93,39.96; Eion 23.88,40.78
+A a -422 | Cleon before Amphipolis | Kleon vor Amphipolis | summer 422 BCE | Sommer 422 v. Chr. | Eion 23.885,40.788; Amphipolis 23.8416,40.8218
+
+= mantinea | -419--418 | 22.6,37.5,45 | Argos and Mantinea | Argos und Mantineia
+# 5.52
+A a -419 | Alcibiades to Patrae | Alkibiades nach Patrai | summer 419 BCE | Sommer 419 v. Chr. | Argos 22.72,37.632; Mantinea 22.3926,37.6174; - 22.0,37.85; Patrae 21.7385,38.2433
+# 5.57-60
+S a -418 | Agis against Argos | Agis gegen Argos | summer 418 BCE | Sommer 418 v. Chr. | Sparta 22.4255,37.0822; Tegea 22.4207,37.4553; Methydrium 22.17,37.65; Phlius 22.645,37.845; Argos 22.72,37.632
+# 5.61
+A s -418 | 1,000 Athenians to Argos | 1000 Athener nach Argos | summer 418 BCE | Sommer 418 v. Chr. | Piraeus 23.63,37.93; Hermione 23.26,37.385; Argos 22.76,37.55
+A a -418 | Allies to Orchomenus and Mantinea | Verbündete nach Orchomenos und Mantineia | summer 418 BCE | Sommer 418 v. Chr. | Argos 22.72,37.632; Orchomenus 22.315,37.725; Mantinea 22.3926,37.6174
+# 5.64-74
+S a -418 | Agis to the battle of Mantinea | Agis zur Schlacht bei Mantineia | August 418 BCE | August 418 v. Chr. | Sparta 22.4255,37.0822; Orestheum 22.2,37.42; Tegea 22.4207,37.4553; Mantinea 22.3926,37.6174
+
+= melos | -416 | 24.1,37.3,30 | Melos | Melos
+# 5.84
+A s | 38 ships against Melos | 38 Schiffe gegen Melos | summer 416 BCE | Sommer 416 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Melos 24.45,36.74
+A s | Reinforcements under Philocrates | Verstärkung unter Philokrates | winter 416/15 BCE | Winter 416/15 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Melos 24.45,36.74
+
+= sicily415 | -415--413 | 18.8,37.6,11 | Sicilian expedition | Sizilische Expedition
+# 6.30-32, 6.42-52
+A s -415 | The great fleet to Catana | Die große Flotte nach Katane | summer 415 BCE | Sommer 415 v. Chr. | Piraeus 23.63,37.93; Cape Malea 23.21,36.42; Zacynthus 20.91,37.79; Corcyra 19.94,39.61; Iapygia 18.52,39.83; Tarentum 17.2,40.45; Thurii 16.55,39.71; Croton 17.15,39.07; Rhegium 15.635,38.11; Naxos 15.285,37.82; Catana 15.1,37.495
+# 6.61, 6.88
+S s -415 | Alcibiades flees to Sparta | Alkibiades flieht nach Sparta | autumn 415 BCE | Herbst 415 v. Chr. | Catana 15.1,37.495; Rhegium 15.635,38.11; Thurii 16.55,39.71; Cyllene 21.12,37.93
+S j -415 | Alcibiades by land to Sparta | Alkibiades zu Lande nach Sparta | winter 415/14 BCE | Winter 415/14 v. Chr. | Cyllene 21.14,37.935; Olympia 21.63,37.638; Sparta 22.4255,37.0822
+# 6.62
+A s -415 | Nicias along the north coast | Nikias an der Nordküste | summer 415 BCE | Sommer 415 v. Chr. | Catana 15.1,37.495; Messana 15.565,38.195; Himera 13.82,37.98; Segesta shore 12.84,38.05
+# 6.65, 6.97
+A s -415--414 | From Catana to Syracuse | Von Katane nach Syrakus | 415 and 414 BCE | 415 und 414 v. Chr. | Catana 15.1,37.495; Syracuse 15.3,37.05
+# 6.104, 7.1-2
+Y s -414 | Gylippus to Himera | Gylippos nach Himera | summer 414 BCE | Sommer 414 v. Chr. | Leucas 20.73,38.86; Tarentum 17.2,40.45; Locri 16.27,38.2; Rhegium 15.635,38.11; Messana 15.565,38.195; Himera 13.82,37.98
+Y a -414 | Gylippus reaches Syracuse | Gylippos erreicht Syrakus | summer 414 BCE | Sommer 414 v. Chr. | Himera 13.8223,37.9698; - 14.35,37.65; - 14.85,37.3; Syracuse 15.27,37.08
+# 7.20, 7.26, 7.31-35, 7.42
+A s -413 | Demosthenes brings 73 ships | Demosthenes bringt 73 Schiffe | summer 413 BCE | Sommer 413 v. Chr. | Piraeus 23.63,37.93; Aegina 23.41,37.75; Prasiae 22.9,37.15; Cape Malea 23.21,36.42; Zacynthus 20.91,37.79; Corcyra 19.94,39.61; Iapygia 18.52,39.83; Metapontum 16.86,40.37; Thurii 16.55,39.71; Croton 17.15,39.07; Rhegium 15.635,38.11; Syracuse 15.3,37.05
+# 7.19, 7.50
+S s -413 | 600 Spartan hoplites by Libya | 600 Hopliten Spartas über Libyen | summer 413 BCE | Sommer 413 v. Chr. | Cape Taenarum 22.48,36.37; Cyrene 21.96,32.92; Euesperides 20.05,32.12; Neapolis in Libya 10.75,36.45; Selinus 12.82,37.57
+# 7.78-85
+A r -413 | Retreat to the Assinarus | Rückzug zum Assinaros | September 413 BCE | September 413 v. Chr. | Syracuse 15.27,37.08; - 15.17,37.08; - 15.23,37.03; - 15.12,36.95; Assinarus 15.09,36.88
+
+= decelea | -413--411 | 25.4,37.9,15 | Decelea and the revolt of Ionia | Dekeleia und der Abfall Ioniens
+# 7.19
+S a -413 | Agis fortifies Decelea | Agis befestigt Dekeleia | spring 413 BCE | Frühjahr 413 v. Chr. | Sparta 22.4255,37.0822; Tegea 22.4207,37.4553; Corinth 22.8786,37.9056; Isthmus 22.99,37.93; Megara 23.344,37.996; Eleusis 23.545,38.045; Decelea 23.8,38.13
+# 7.29-30
+A s -413 | Thracians to Mycalessus | Thraker nach Mykalessos | summer 413 BCE | Sommer 413 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Tanagra shore 23.67,38.36; Chalcis 23.595,38.46; Aulis 23.6,38.43
+# 8.12-17
+S s -412 | Alcibiades raises Chios and Miletus | Alkibiades bringt Chios und Milet zum Abfall | summer 412 BCE | Sommer 412 v. Chr. | Gytheum 22.575,36.75; Cape Malea 23.21,36.42; Corycus 26.45,38.12; Chios 26.15,38.37; Clazomenae 26.76,38.375; Teos 26.77,38.165; Miletus 27.24,37.54
+# 8.16, 8.24-25
+A s -412 | Strombichides to Samos and Teos | Strombichides nach Samos und Teos | summer 412 BCE | Sommer 412 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Samos 26.95,37.685; Teos 26.77,38.165; Samos 26.95,37.685
+A s -412 | Phrynichus lands at Miletus | Phrynichos landet bei Milet | autumn 412 BCE | Herbst 412 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Samos 26.95,37.685; Miletus 27.24,37.54
+# 8.23
+A s -412 | Leon and Diomedon to Lesbos | Leon und Diomedon nach Lesbos | summer 412 BCE | Sommer 412 v. Chr. | Samos 26.95,37.685; Chios 26.15,38.37; Mytilene 26.57,39.11
+# 8.26-28
+S s -412 | 55 ships by Leros to Iasus | 55 Schiffe über Leros nach Iasos | autumn 412 BCE | Herbst 412 v. Chr. | Gytheum 22.575,36.75; Cape Malea 23.21,36.42; Leros 26.83,37.12; Iasus 27.57,37.27; Miletus 27.24,37.54
+# 8.41-44, 8.60
+S s -411 | 94 ships to Rhodes | 94 Schiffe nach Rhodos | winter 412/11 BCE | Winter 412/11 v. Chr. | Miletus 27.24,37.54; Cos 27.0,36.74; Cnidus 27.37,36.68; Camirus 27.91,36.34
+# 8.91-95
+S s -411 | Agesandridas to Euboea | Agesandridas nach Euböa | September 411 BCE | September 411 v. Chr. | Gytheum 22.575,36.75; Cape Malea 23.21,36.42; Epidaurus 23.17,37.638; Aegina 23.41,37.75; Laurium 24.07,37.71; Eretria 23.8,38.385
+
+= hellespont | -411--407 | 26.6,39.3,16 | War in the Hellespont | Krieg am Hellespont
+# 8.61-62
+S a -411 | Dercylidas to Abydos | Derkylidas nach Abydos | spring 411 BCE | Frühjahr 411 v. Chr. | Miletus 27.278,37.53; Sardis 28.04,38.488; - 27.4,39.25; - 26.6,39.75; Abydos 26.4113,40.1942
+# 8.80
+S s -411 | Helixus raises Byzantium | Helixos bringt Byzantion zum Abfall | summer 411 BCE | Sommer 411 v. Chr. | Miletus 27.24,37.54; Delos 25.25,37.4; Abydos 26.4,40.2; Byzantium 28.99,41.01
+# 8.99-103
+S s -411 | Mindarus to Abydos | Mindaros nach Abydos | summer 411 BCE | Sommer 411 v. Chr. | Miletus 27.24,37.54; Icaros 26.15,37.56; Chios 26.15,38.37; Arginusae 26.77,39.0; Rhoeteum 26.3,40.01; Abydos 26.4,40.2
+A s -411 | Thrasyllus to Sestos | Thrasyllos nach Sestos | summer 411 BCE | Sommer 411 v. Chr. | Samos 26.95,37.685; Chios 26.15,38.37; Eresus 25.93,39.125; Elaeus 26.2,40.04; Sestos 26.4,40.21
+# Hellenica 1.1.11-22
+A s -410 | Alcibiades to Cyzicus | Alkibiades nach Kyzikos | spring 410 BCE | Frühjahr 410 v. Chr. | Sestos 26.4,40.21; Parium 27.07,40.43; Proconnesus 27.55,40.58; Cyzicus 27.86,40.38; Perinthus 27.955,40.965; Selymbria 28.25,41.07; Chalcedon 29.02,40.98
+# 1.2.1-13
+A s -409 | Thrasyllus to Ephesus and Lampsacus | Thrasyllos nach Ephesos und Lampsakos | 409 BCE | 409 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Samos 26.95,37.685; Pygela 27.25,37.88; Notium 27.19,37.98; Ephesus 27.24,37.94; Mytilene 26.57,39.11; Sestos 26.4,40.21; Lampsacus 26.68,40.35
+# 1.3.1-20
+A s -408 | Alcibiades takes Byzantium | Alkibiades nimmt Byzantion | 408 BCE | 408 v. Chr. | Lampsacus 26.68,40.35; Chalcedon 29.02,40.98; Selymbria 28.25,41.07; Byzantium 28.99,41.01
+# 1.4.8-12
+A s -408--407 | Alcibiades sails home | Alkibiades kehrt heim | 407 BCE | 407 v. Chr. | Byzantium 28.99,41.01; Sestos 26.4,40.21; Samos 26.95,37.685; Ceramic Gulf 27.95,37.0; Samos 26.95,37.685; Paros 25.13,37.09; Gytheum 22.575,36.75; Piraeus 23.63,37.93
+A s -407 | Thrasybulus to Thasos | Thrasybulos nach Thasos | 407 BCE | 407 v. Chr. | Sestos 26.4,40.21; Thasos 24.71,40.79
+
+= arginusae | -407--406 | 26.2,38.2,17 | Notium and Arginusae | Notion und Arginusen
+# 1.5.1
+S s -407 | Lysander to Ephesus | Lysander nach Ephesos | 407 BCE | 407 v. Chr. | Gytheum 22.575,36.75; Cape Malea 23.21,36.42; Rhodes 28.23,36.45; Cos 27.0,36.74; Miletus 27.24,37.54; Ephesus 27.24,37.94
+# 1.4.21-23, 1.5.11-14
+A s -407 | Alcibiades to Andros and Notium | Alkibiades nach Andros und Notion | 407 BCE | 407 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Andros 24.95,37.83; Samos 26.95,37.685; Notium 27.19,37.98
+# 1.6.2-17
+S s -406 | Callicratidas to Mytilene | Kallikratidas nach Mytilene | summer 406 BCE | Sommer 406 v. Chr. | Ephesus 27.24,37.94; Miletus 27.24,37.54; Chios 26.15,38.37; Methymna 26.17,39.375; Mytilene 26.57,39.11
+A s -406 | Conon driven into Mytilene | Konon nach Mytilene getrieben | summer 406 BCE | Sommer 406 v. Chr. | Samos 26.95,37.685; Chios 26.15,38.37; Hekatonnesoi 26.65,39.32; Mytilene 26.57,39.11
+# 1.6.24-38
+A s -406 | 150 ships to Arginusae | 150 Schiffe zu den Arginusen | summer 406 BCE | Sommer 406 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Samos 26.95,37.685; Chios 26.15,38.37; Arginusae 26.77,39.0
+S s -406 | Callicratidas to his last battle | Kallikratidas zur letzten Schlacht | summer 406 BCE | Sommer 406 v. Chr. | Mytilene 26.57,39.11; CapeMalea in Lesbos 26.6,38.98; Arginusae 26.77,39.0
+S s -406 | Flight to Chios | Flucht nach Chios | summer 406 BCE | Sommer 406 v. Chr. | Arginusae 26.77,39.0; Phocaea 26.74,38.66; Chios 26.15,38.37
+
+= aegospotami | -405--404 | 25.6,38.9,13 | Aegospotami, end of the war | Aigospotamoi, Ende des Krieges
+# 2.1.10-19
+S s -405 | Lysander to Lampsacus | Lysander nach Lampsakos | summer 405 BCE | Sommer 405 v. Chr. | Ephesus 27.24,37.94; Miletus 27.24,37.54; Ceramic Gulf 27.95,37.0; Rhodes 28.23,36.45; Miletus 27.24,37.54; Chios 26.15,38.37; Abydos 26.4,40.2; Lampsacus 26.68,40.35
+# 2.1.16-21
+A s -405 | 180 ships to Aegospotami | 180 Schiffe nach Aigospotamoi | summer 405 BCE | Sommer 405 v. Chr. | Samos 26.95,37.685; Chios 26.15,38.37; Elaeus 26.2,40.04; Sestos 26.4,40.21; Aegospotami 26.6,40.29
+# 2.1.29
+A s -405 | Conon escapes to Cyprus | Konon entkommt nach Zypern | September 405 BCE | September 405 v. Chr. | Aegospotami 26.6,40.29; Elaeus 26.2,40.04; - 25.95,38.7; - 26.2,36.9; - 30.5,35.95; Salamis in Cyprus 33.95,35.18
+# 2.2.1-9
+S s -405 | Lysander blockades Athens | Lysander sperrt Athen | autumn 405 BCE | Herbst 405 v. Chr. | Lampsacus 26.68,40.35; Byzantium 28.99,41.01; Lampsacus 26.68,40.35; Mytilene 26.57,39.11; Laurium 24.07,37.71; Aegina 23.41,37.75; Salamis 23.51,37.92; Piraeus 23.63,37.93
+# 2.2.7-8
+S a -405 | Pausanias camps at the Academy | Pausanias lagert an der Akademie | autumn 405 BCE | Herbst 405 v. Chr. | Sparta 22.4255,37.0822; Tegea 22.4207,37.4553; Corinth 22.8786,37.9056; Isthmus 22.99,37.93; Megara 23.344,37.996; Eleusis 23.545,38.045; Academy 23.708,37.992
+S a -405 | Agis from Decelea | Agis aus Dekeleia | autumn 405 BCE | Herbst 405 v. Chr. | Decelea 23.8,38.13; Acharnae 23.734,38.09; Academy 23.708,37.992
+# 2.3.6-9
+S s -404 | Lysander takes Samos | Lysander nimmt Samos | 404 BCE | 404 v. Chr. | Piraeus 23.63,37.93; Laurium 24.07,37.71; Samos 26.95,37.685

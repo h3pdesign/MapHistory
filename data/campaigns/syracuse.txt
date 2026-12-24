@@ -1,0 +1,114 @@
+# The siege of Syracuse in ten steps, 415 to 413 BCE, after Thucydides 6.64 to 7.87. src/peloponnesianMap.js
+# shows one campaign at a time with its text. Only the plateau, the harbour, the Olympieum and the Euryelus are
+# certain. No trace of the walls of the siege is known, so walls, forts and ways are placed after the text.
+side A | #1f4f8f | Athens and its allies | Athen und Verbündete
+side Y | #a3281f | Syracuse and its allies | Syrakus und Verbündete
+unit | 100000
+title | Siege of Syracuse | Belagerung von Syrakus
+
+# 6.64-71
+= landing | -415 | 15.28,37.068,1500 | Landing in the Great Harbour | Landung im Großen Hafen
+Y a | Syracusans lured to Catana | Syrakusaner nach Katane gelockt | winter 415/14 BCE | Winter 415/14 v. Chr. | Syracuse 15.2745,37.0745; - 15.2620,37.0850; - 15.2520,37.1080; - 15.2300,37.1230
+A s | Fleet from Catana by night | Flotte aus Katane bei Nacht | winter 415/14 BCE | Winter 415/14 v. Chr. | - 15.3330,37.1200; - 15.3180,37.0600; - 15.2965,37.0490; Dascon 15.2775,37.0480
+Y a | Syracusans line up | Syrakusaner treten an | winter 415/14 BCE | Winter 415/14 v. Chr. | Syracuse 15.2760,37.0690; - 15.2670,37.0640; - 15.2640,37.0590
+A a | Athenian attack | Angriff der Athener | winter 415/14 BCE | Winter 415/14 v. Chr. | Dascon 15.2745,37.0485; Olympieum 15.2590,37.0525; - 15.2630,37.0580
+
+# 6.75
+= winter | -415 | 15.274,37.068,1900 | Syracuse prepares | Syrakus rüstet sich
+Y f | Wall round Temenites | Mauer um Temenites | winter 415/14 BCE | Winter 415/14 v. Chr. | - 15.2830,37.0803; - 15.2765,37.0825; - 15.2700,37.0808; - 15.2690,37.0765; - 15.2700,37.0725; - 15.2735,37.0692
+Y f | Fort at the Olympieum | Fort am Olympieion | from winter 415/14 BCE | ab Winter 415/14 v. Chr. | - 15.2592,37.0515; - 15.2586,37.0527; - 15.2570,37.0532; - 15.2554,37.0527; - 15.2548,37.0515; - 15.2554,37.0503; - 15.2570,37.0498; - 15.2586,37.0503; - 15.2592,37.0515
+Y f | Stakes along the shore | Pfähle am Ufer | winter 415/14 BCE | Winter 415/14 v. Chr. | - 15.2840,37.0650; - 15.2775,37.0642; - 15.2735,37.0610; - 15.2720,37.0570; - 15.2742,37.0500
+Y a | Camp at Catana burnt | Lager bei Katane verbrannt | winter 415/14 BCE | Winter 415/14 v. Chr. | Syracuse 15.2745,37.0790; - 15.2620,37.0850; - 15.2520,37.1080; - 15.2300,37.1230
+
+# 6.96-97
+= epipolae | -414 | 15.257,37.102,1250 | The Athenians take Epipolae | Die Athener nehmen Epipolai
+A s | Fleet to Leon and Thapsus | Flotte nach Leon und Thapsos | spring 414 BCE | Frühjahr 414 v. Chr. | - 15.2700,37.1800; Leon 15.2385,37.1215; Thapsus 15.2290,37.1530
+A a | Run up to the Euryelus | Im Lauf auf den Euryelos | spring 414 BCE | Frühjahr 414 v. Chr. | Leon 15.2345,37.1185; - 15.2265,37.1060; Euryelus 15.2235,37.0915; - 15.2420,37.0935
+Y a | Diomilus with 600 men | Diomilos mit 600 Mann | spring 414 BCE | Frühjahr 414 v. Chr. | - 15.2600,37.0610; - 15.2480,37.0780; - 15.2330,37.0905
+A f | Labdalum | Labdalon | 414 BCE | 414 v. Chr. | - 15.2397,37.1035; - 15.2392,37.1044; - 15.2380,37.1048; - 15.2368,37.1044; - 15.2363,37.1035; - 15.2368,37.1026; - 15.2380,37.1022; - 15.2392,37.1026; - 15.2397,37.1035
+
+# 6.98-100
+= circle | -414 | 15.268,37.083,3000 | The Circle and the first counter-wall | Das Rundfort und die erste Gegenmauer
+Y f | Wall round Temenites | Mauer um Temenites | winter 415/14 BCE | Winter 415/14 v. Chr. | - 15.2830,37.0803; - 15.2765,37.0825; - 15.2700,37.0808; - 15.2690,37.0765; - 15.2700,37.0725; - 15.2735,37.0692
+A f | Circle | Rundfort | from spring 414 BCE | ab Frühjahr 414 v. Chr. | - 15.2640,37.0890; - 15.2648,37.0889; - 15.2654,37.0884; - 15.2654,37.0877; - 15.2648,37.0871; - 15.2640,37.0870; - 15.2632,37.0871; - 15.2626,37.0877; - 15.2626,37.0884; - 15.2632,37.0889; - 15.2640,37.0890
+Y f | First counter-wall | Erste Gegenmauer | spring 414 BCE | Frühjahr 414 v. Chr. | - 15.2697,37.0800; - 15.2640,37.0815; - 15.2570,37.0838
+A a | 300 picked men | 300 Auserwählte | spring 414 BCE | Frühjahr 414 v. Chr. | - 15.2630,37.0868; - 15.2618,37.0825
+A a | To the gate of Temenites | Bis ans Tor von Temenites | spring 414 BCE | Frühjahr 414 v. Chr. | - 15.2618,37.0818; - 15.2660,37.0795; - 15.2720,37.0775
+
+# 6.101-103
+= marsh | -414 | 15.275,37.074,1900 | Fight in the marsh, death of Lamachus | Kampf im Sumpf, Tod des Lamachos
+Y f | Wall round Temenites | Mauer um Temenites | winter 415/14 BCE | Winter 415/14 v. Chr. | - 15.2830,37.0803; - 15.2765,37.0825; - 15.2700,37.0808; - 15.2690,37.0765; - 15.2700,37.0725; - 15.2735,37.0692
+Y f | Fort at the Olympieum | Fort am Olympieion | from winter 415/14 BCE | ab Winter 415/14 v. Chr. | - 15.2592,37.0515; - 15.2586,37.0527; - 15.2570,37.0532; - 15.2554,37.0527; - 15.2548,37.0515; - 15.2554,37.0503; - 15.2570,37.0498; - 15.2586,37.0503; - 15.2592,37.0515
+A f | Circle | Rundfort | from spring 414 BCE | ab Frühjahr 414 v. Chr. | - 15.2640,37.0890; - 15.2648,37.0889; - 15.2654,37.0884; - 15.2654,37.0877; - 15.2648,37.0871; - 15.2640,37.0870; - 15.2632,37.0871; - 15.2626,37.0877; - 15.2626,37.0884; - 15.2632,37.0889; - 15.2640,37.0890
+A f | Wall to the cliff | Mauer bis zum Steilhang | summer 414 BCE | Sommer 414 v. Chr. | - 15.2643,37.0870; - 15.2655,37.0800
+Y f | Stockade and ditch | Palisade und Graben | summer 414 BCE | Sommer 414 v. Chr. | - 15.2735,37.0692; - 15.2670,37.0665; - 15.2580,37.0640
+A a | Lamachus across the marsh | Lamachos durch den Sumpf | summer 414 BCE | Sommer 414 v. Chr. | - 15.2625,37.0850; - 15.2620,37.0740; - 15.2610,37.0660; - 15.2590,37.0610
+Y a | Attack on the Circle | Angriff auf das Rundfort | summer 414 BCE | Sommer 414 v. Chr. | - 15.2700,37.0795; - 15.2660,37.0868
+A s | Fleet into the Great Harbour | Flotte in den Großen Hafen | summer 414 BCE | Sommer 414 v. Chr. | - 15.3330,37.1200; - 15.3180,37.0600; - 15.2965,37.0490; - 15.2760,37.0600
+
+# 7.1-6
+= gylippus | -414 | 15.262,37.074,1500 | Gylippus saves the city | Gylippos rettet die Stadt
+Y f | Wall round Temenites | Mauer um Temenites | winter 415/14 BCE | Winter 415/14 v. Chr. | - 15.2830,37.0803; - 15.2765,37.0825; - 15.2700,37.0808; - 15.2690,37.0765; - 15.2700,37.0725; - 15.2735,37.0692
+Y f | Fort at the Olympieum | Fort am Olympieion | from winter 415/14 BCE | ab Winter 415/14 v. Chr. | - 15.2592,37.0515; - 15.2586,37.0527; - 15.2570,37.0532; - 15.2554,37.0527; - 15.2548,37.0515; - 15.2554,37.0503; - 15.2570,37.0498; - 15.2586,37.0503; - 15.2592,37.0515
+A f | Circle | Rundfort | from spring 414 BCE | ab Frühjahr 414 v. Chr. | - 15.2640,37.0890; - 15.2648,37.0889; - 15.2654,37.0884; - 15.2654,37.0877; - 15.2648,37.0871; - 15.2640,37.0870; - 15.2632,37.0871; - 15.2626,37.0877; - 15.2626,37.0884; - 15.2632,37.0889; - 15.2640,37.0890
+A f | Double wall to the harbour | Doppelmauer zum Hafen | summer 414 BCE | Sommer 414 v. Chr. | - 15.2643,37.0870; - 15.2655,37.0800; - 15.2676,37.0745; - 15.2690,37.0715; - 15.2703,37.0660; - 15.2724,37.0622
+A f | Second line of the wall | Zweite Linie der Mauer | summer 414 BCE | Sommer 414 v. Chr. | - 15.2634,37.0870; - 15.2642,37.0800; - 15.2663,37.0743; - 15.2677,37.0713; - 15.2690,37.0655; - 15.2710,37.0612
+Y f | Cross wall | Quermauer | from summer 414 BCE | ab Sommer 414 v. Chr. | - 15.2765,37.0825; - 15.2700,37.0905; - 15.2600,37.0935; - 15.2450,37.0940; - 15.2290,37.0925
+A f | Labdalum | Labdalon | 414 BCE | 414 v. Chr. | - 15.2397,37.1035; - 15.2392,37.1044; - 15.2380,37.1048; - 15.2368,37.1044; - 15.2363,37.1035; - 15.2368,37.1026; - 15.2380,37.1022; - 15.2392,37.1026; - 15.2397,37.1035
+Y a | Gylippus over the Euryelus | Gylippos über den Euryelos | summer 414 BCE | Sommer 414 v. Chr. | - 15.1950,37.0850; Euryelus 15.2235,37.0915; - 15.2450,37.0915; - 15.2620,37.0915; - 15.2720,37.0870; - 15.2740,37.0790
+Y a | Attack on Labdalum | Angriff auf Labdalon | summer 414 BCE | Sommer 414 v. Chr. | - 15.2750,37.0840; - 15.2600,37.0990; - 15.2400,37.1040
+A f | Fort on Plemmyrium | Fort auf Plemmyrion | 414–413 BCE | 414–413 v. Chr. | - 15.3031,37.0385; - 15.3026,37.0393; - 15.3015,37.0397; - 15.3004,37.0393; - 15.2999,37.0385; - 15.3004,37.0377; - 15.3015,37.0373; - 15.3026,37.0377; - 15.3031,37.0385
+A f | Fort on Plemmyrium | Fort auf Plemmyrion | 414–413 BCE | 414–413 v. Chr. | - 15.3096,37.0350; - 15.3091,37.0358; - 15.3080,37.0362; - 15.3069,37.0358; - 15.3064,37.0350; - 15.3069,37.0342; - 15.3080,37.0338; - 15.3091,37.0342; - 15.3096,37.0350
+A f | Fort on Plemmyrium | Fort auf Plemmyrion | 414–413 BCE | 414–413 v. Chr. | - 15.3016,37.0325; - 15.3011,37.0333; - 15.3000,37.0337; - 15.2989,37.0333; - 15.2984,37.0325; - 15.2989,37.0317; - 15.3000,37.0313; - 15.3011,37.0317; - 15.3016,37.0325
+A s | Nicias’ ships to Plemmyrium | Nikias’ Schiffe nach Plemmyrion | summer 414 BCE | Sommer 414 v. Chr. | - 15.2750,37.0610; - 15.2870,37.0520; Plemmyrium 15.2985,37.0425
+
+# 7.22-24, 7.36-41
+= plemmyrium | -413 | 15.274,37.062,1500 | Plemmyrium falls | Plemmyrion fällt
+Y f | Wall round Temenites | Mauer um Temenites | winter 415/14 BCE | Winter 415/14 v. Chr. | - 15.2830,37.0803; - 15.2765,37.0825; - 15.2700,37.0808; - 15.2690,37.0765; - 15.2700,37.0725; - 15.2735,37.0692
+Y f | Fort at the Olympieum | Fort am Olympieion | from winter 415/14 BCE | ab Winter 415/14 v. Chr. | - 15.2592,37.0515; - 15.2586,37.0527; - 15.2570,37.0532; - 15.2554,37.0527; - 15.2548,37.0515; - 15.2554,37.0503; - 15.2570,37.0498; - 15.2586,37.0503; - 15.2592,37.0515
+A f | Circle | Rundfort | from spring 414 BCE | ab Frühjahr 414 v. Chr. | - 15.2640,37.0890; - 15.2648,37.0889; - 15.2654,37.0884; - 15.2654,37.0877; - 15.2648,37.0871; - 15.2640,37.0870; - 15.2632,37.0871; - 15.2626,37.0877; - 15.2626,37.0884; - 15.2632,37.0889; - 15.2640,37.0890
+A f | Double wall to the harbour | Doppelmauer zum Hafen | summer 414 BCE | Sommer 414 v. Chr. | - 15.2643,37.0870; - 15.2655,37.0800; - 15.2676,37.0745; - 15.2690,37.0715; - 15.2703,37.0660; - 15.2724,37.0622
+A f | Second line of the wall | Zweite Linie der Mauer | summer 414 BCE | Sommer 414 v. Chr. | - 15.2634,37.0870; - 15.2642,37.0800; - 15.2663,37.0743; - 15.2677,37.0713; - 15.2690,37.0655; - 15.2710,37.0612
+Y f | Cross wall | Quermauer | from summer 414 BCE | ab Sommer 414 v. Chr. | - 15.2765,37.0825; - 15.2700,37.0905; - 15.2600,37.0935; - 15.2450,37.0940; - 15.2290,37.0925
+Y f | Fort on Plemmyrium | Fort auf Plemmyrion | 414–413 BCE | 414–413 v. Chr. | - 15.3031,37.0385; - 15.3026,37.0393; - 15.3015,37.0397; - 15.3004,37.0393; - 15.2999,37.0385; - 15.3004,37.0377; - 15.3015,37.0373; - 15.3026,37.0377; - 15.3031,37.0385
+Y f | Fort on Plemmyrium | Fort auf Plemmyrion | 414–413 BCE | 414–413 v. Chr. | - 15.3096,37.0350; - 15.3091,37.0358; - 15.3080,37.0362; - 15.3069,37.0358; - 15.3064,37.0350; - 15.3069,37.0342; - 15.3080,37.0338; - 15.3091,37.0342; - 15.3096,37.0350
+Y f | Fort on Plemmyrium | Fort auf Plemmyrion | 414–413 BCE | 414–413 v. Chr. | - 15.3016,37.0325; - 15.3011,37.0333; - 15.3000,37.0337; - 15.2989,37.0333; - 15.2984,37.0325; - 15.2989,37.0317; - 15.3000,37.0313; - 15.3011,37.0317; - 15.3016,37.0325
+Y a | Gylippus by night | Gylippos bei Nacht | spring 413 BCE | Frühjahr 413 v. Chr. | - 15.2600,37.0945; - 15.2430,37.0850; - 15.2470,37.0640; Olympieum 15.2560,37.0500; - 15.2700,37.0370; - 15.2830,37.0290; Plemmyrium 15.2985,37.0360
+Y s | 45 ships from the lesser harbour | 45 Schiffe aus dem Kleinen Hafen | spring 413 BCE | Frühjahr 413 v. Chr. | - 15.2950,37.0690; - 15.3040,37.0620; - 15.2985,37.0510
+Y s | 35 ships in the Great Harbour | 35 Schiffe im Großen Hafen | spring 413 BCE | Frühjahr 413 v. Chr. | - 15.2880,37.0640; - 15.2900,37.0560
+A s | 60 Athenian ships | 60 Schiffe Athens | spring 413 BCE | Frühjahr 413 v. Chr. | - 15.2750,37.0610; - 15.2830,37.0530; - 15.2945,37.0495
+
+# 7.42-45
+= night | -413 | 15.252,37.080,1500 | Night battle on Epipolae | Nachtschlacht auf Epipolai
+Y f | Wall round Temenites | Mauer um Temenites | winter 415/14 BCE | Winter 415/14 v. Chr. | - 15.2830,37.0803; - 15.2765,37.0825; - 15.2700,37.0808; - 15.2690,37.0765; - 15.2700,37.0725; - 15.2735,37.0692
+A f | Circle | Rundfort | from spring 414 BCE | ab Frühjahr 414 v. Chr. | - 15.2640,37.0890; - 15.2648,37.0889; - 15.2654,37.0884; - 15.2654,37.0877; - 15.2648,37.0871; - 15.2640,37.0870; - 15.2632,37.0871; - 15.2626,37.0877; - 15.2626,37.0884; - 15.2632,37.0889; - 15.2640,37.0890
+A f | Double wall to the harbour | Doppelmauer zum Hafen | summer 414 BCE | Sommer 414 v. Chr. | - 15.2643,37.0870; - 15.2655,37.0800; - 15.2676,37.0745; - 15.2690,37.0715; - 15.2703,37.0660; - 15.2724,37.0622
+A f | Second line of the wall | Zweite Linie der Mauer | summer 414 BCE | Sommer 414 v. Chr. | - 15.2634,37.0870; - 15.2642,37.0800; - 15.2663,37.0743; - 15.2677,37.0713; - 15.2690,37.0655; - 15.2710,37.0612
+Y f | Cross wall | Quermauer | from summer 414 BCE | ab Sommer 414 v. Chr. | - 15.2765,37.0825; - 15.2700,37.0905; - 15.2600,37.0935; - 15.2450,37.0940; - 15.2290,37.0925
+A s | Demosthenes brings 73 ships | Demosthenes bringt 73 Schiffe | July 413 BCE | Juli 413 v. Chr. | - 15.3150,37.0560; - 15.2965,37.0490; - 15.2750,37.0610
+A a | Demosthenes by moonlight | Demosthenes bei Mondlicht | early August 413 BCE | Anfang August 413 v. Chr. | - 15.2680,37.0650; - 15.2430,37.0720; - 15.2180,37.0830; Euryelus 15.2235,37.0915; - 15.2380,37.0925; - 15.2510,37.0925
+Y a | The Boeotians hold and strike back | Die Böotier halten stand | early August 413 BCE | Anfang August 413 v. Chr. | - 15.2640,37.0955; - 15.2530,37.0955; - 15.2390,37.0960
+A r | Flight over the cliffs | Flucht über die Klippen | early August 413 BCE | Anfang August 413 v. Chr. | - 15.2500,37.0905; - 15.2400,37.0860; - 15.2470,37.0740; - 15.2660,37.0655
+
+# 7.50-71
+= harbour | -413 | 15.283,37.058,2500 | Eclipse and last sea battle | Mondfinsternis und letzte Seeschlacht
+A f | Double wall to the harbour | Doppelmauer zum Hafen | summer 414 BCE | Sommer 414 v. Chr. | - 15.2643,37.0870; - 15.2655,37.0800; - 15.2676,37.0745; - 15.2690,37.0715; - 15.2703,37.0660; - 15.2724,37.0622
+A f | Second line of the wall | Zweite Linie der Mauer | summer 414 BCE | Sommer 414 v. Chr. | - 15.2634,37.0870; - 15.2642,37.0800; - 15.2663,37.0743; - 15.2677,37.0713; - 15.2690,37.0655; - 15.2710,37.0612
+Y f | Fort at the Olympieum | Fort am Olympieion | from winter 415/14 BCE | ab Winter 415/14 v. Chr. | - 15.2592,37.0515; - 15.2586,37.0527; - 15.2570,37.0532; - 15.2554,37.0527; - 15.2548,37.0515; - 15.2554,37.0503; - 15.2570,37.0498; - 15.2586,37.0503; - 15.2592,37.0515
+Y f | Fort on Plemmyrium | Fort auf Plemmyrion | 414–413 BCE | 414–413 v. Chr. | - 15.3031,37.0385; - 15.3026,37.0393; - 15.3015,37.0397; - 15.3004,37.0393; - 15.2999,37.0385; - 15.3004,37.0377; - 15.3015,37.0373; - 15.3026,37.0377; - 15.3031,37.0385
+Y f | Fort on Plemmyrium | Fort auf Plemmyrion | 414–413 BCE | 414–413 v. Chr. | - 15.3096,37.0350; - 15.3091,37.0358; - 15.3080,37.0362; - 15.3069,37.0358; - 15.3064,37.0350; - 15.3069,37.0342; - 15.3080,37.0338; - 15.3091,37.0342; - 15.3096,37.0350
+Y f | Fort on Plemmyrium | Fort auf Plemmyrion | 414–413 BCE | 414–413 v. Chr. | - 15.3016,37.0325; - 15.3011,37.0333; - 15.3000,37.0337; - 15.2989,37.0333; - 15.2984,37.0325; - 15.2989,37.0317; - 15.3000,37.0313; - 15.3011,37.0317; - 15.3016,37.0325
+Y f | Barrier of chained ships | Sperre aus verketteten Schiffen | September 413 BCE | September 413 v. Chr. | - 15.2973,37.0524; - 15.2997,37.0470; - 15.3022,37.0425
+A s | Eurymedon cut off | Eurymedon abgeschnitten | early September 413 BCE | Anfang September 413 v. Chr. | - 15.2750,37.0600; - 15.2850,37.0500; - 15.2800,37.0440
+A s | About 110 ships try to break out | Etwa 110 Schiffe wollen ausbrechen | September 413 BCE | September 413 v. Chr. | - 15.2760,37.0605; - 15.2850,37.0560; - 15.2980,37.0485
+Y s | Syracusan and Corinthian ships | Schiffe von Syrakus und Korinth | September 413 BCE | September 413 v. Chr. | - 15.2870,37.0640; - 15.2870,37.0575
+Y s | Agatharchus and Sicanus | Agatharchos und Sikanos | September 413 BCE | September 413 v. Chr. | - 15.2880,37.0440; - 15.2850,37.0525
+
+# 7.75-87
+= retreat | -413 | 15.18,36.985,520 | Retreat and surrender | Rückzug und Kapitulation
+A f | Double wall to the harbour | Doppelmauer zum Hafen | summer 414 BCE | Sommer 414 v. Chr. | - 15.2643,37.0870; - 15.2655,37.0800; - 15.2676,37.0745; - 15.2690,37.0715; - 15.2703,37.0660; - 15.2724,37.0622
+A r | Retreat towards the hills | Rückzug in die Berge | September 413 BCE | September 413 v. Chr. | Camp 15.2680,37.0640; - 15.2400,37.0640; - 15.1950,37.0720; Acraean cliff 15.1150,37.0850
+A r | Night march to the coast | Nachtmarsch zur Küste | September 413 BCE | September 413 v. Chr. | Acraean cliff 15.1150,37.0850; - 15.1950,37.0650; - 15.2320,37.0150; Cacyparis 15.2050,36.9560
+A r | Nicias to the Assinarus | Nikias zum Assinaros | September 413 BCE | September 413 v. Chr. | Cacyparis 15.2050,36.9560; Erineus 15.1550,36.9150; Assinarus 15.0950,36.8780
+Y a | Gylippus and the cavalry follow | Gylippos und die Reiter folgen | September 413 BCE | September 413 v. Chr. | Syracuse 15.2720,37.0700; - 15.2450,37.0330; - 15.2180,36.9800; - 15.1680,36.9330; Assinarus 15.0950,36.8780
+Y j | Prisoners to the quarries | Gefangene in die Steinbrüche | September 413 BCE | September 413 v. Chr. | Assinarus 15.0950,36.8780; - 15.1450,36.9300; - 15.1950,36.9900; - 15.2500,37.0600; Syracuse 15.2780,37.0785
