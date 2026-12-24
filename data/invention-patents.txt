@@ -1,0 +1,52 @@
+# Inventions whose card shows a page of their US patent, cut out of the scans at Google Patents (public domain).
+# year|title|patent number|year granted, picture in public/inventions/us<number>.webp
+1841|Whipple's iron truss bridge|2064|1841
+1845|Howe's sewing machine|4750|1846
+1858|Mason jar|22186|1858
+1860|Henry repeating rifle|30446|1860
+1866|First American bicycle patent|59915|1866
+1868|Sholes typewriter|79265|1868
+1871|Gramme dynamo|120057|1871
+1873|Riveted jeans|139121|1873
+1874|Barbed wire|157124|1874
+1876|Bell's telephone|174465|1876
+1876|Bissell's carpet sweeper|182346|1876
+1877|Phonograph|200521|1878
+1880|Pelton wheel|233692|1880
+1883|Daimler's light petrol engine|349983|1886
+1883|Shoe-lasting machine|274207|1883
+1885|Linotype|317828|1885
+1886|Dishwasher|355139|1886
+1886|Hall's aluminium process|400766|1889
+1887|Gramophone and disc record|372786|1887
+1887|Railway induction telegraph|373915|1887
+1888|Burroughs adding machine|388116|1888
+1888|Kodak camera|388850|1888
+1888|Loud's ballpoint pen|392046|1888
+1888|Tesla's induction motor|381968|1888
+1891|Kinetoscope|589168|1897
+1892|Crown cap|468226|1892
+1892|Inclined moving stairway|470918|1892
+1893|Diesel engine|542846|1895
+1899|Escalator|617788|1899
+1900|First Zeppelin airship|621195|1899
+1901|Safety razor with disposable blade|775134|1904
+1903|Automatic bottle machine|766768|1904
+1903|Wright brothers' powered flight|821393|1906
+1908|Portable vacuum cleaner|889823|1908
+1914|Modern brassiere|1115674|1914
+1923|Three-position traffic signal|1475024|1923
+1928|Iron lung|1834580|1931
+1930|Cyclotron|1948384|1934
+1930|Quick-frozen food|1773079|1930
+1932|Lego|3005282|1961
+1935|Parking meter|2118318|1938
+1937|Shopping trolley|2196914|1940
+1938|Ballpoint pen|2390636|1945
+1938|Xerography|2297691|1942
+1939|Sikorsky's helicopter|1994488|1935
+1945|Microwave oven|2495429|1950
+1954|Industrial robot|2988237|1961
+1955|Velcro|2717437|1955
+1956|Video recorder|2866012|1958
+1958|Integrated circuit|2981877|1961

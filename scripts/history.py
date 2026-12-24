@@ -23,8 +23,8 @@ INDEX,NOTES = 2048,64
 # ä history of the USA, ö Canada, l Native peoples of North America, ç Cold War.
 # ü Peloponnesian War.
 # é Knights Templar, å modern Middle East,
-# ø modern China, ê establishing of Christianity, ó Leonardo da Vinci and his time, î Habsburg Empire.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóî'
+# ø modern China, ê establishing of Christianity, ó Leonardo da Vinci and his time, ô European colonies worldwide, î Habsburg Empire.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôî'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -364,6 +364,24 @@ for i,r in enumerate(events):
     if r[9] in passing or not 1945<=r[0]<=1991:continue
     if 'ç' not in r[2] and (r[9] in colder or r[3]!='x' and '9' not in r[2] and '2' not in r[2] and cold.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'ç',*r[3:])
+# European colonies in all themes: the expansion of Spain, Portugal, the Netherlands and Britain overseas, without the campaigns of the American War
+# of Independence, and events anywhere from 1415 that name colonies, their conquest or their end.
+settled=re.compile(r"\b[Cc]olon(?:y|ies|ial\w*|is\w+)\b|\b[Pp]rotectorate\b|\bNew France\b|\bNew Sweden\b|\bRussian America\b|\bSaint-Domingue\b|\bDanish West Indies\b|\bTranquebar\b|\bGerman (?:East|South West) Africa\b|\bIndochina\b")
+overseas_too={'French gunboats force the Chao Phraya','Fall of Tsingtao','A Danish fort on the Gold Coast','La Salle claims Louisiana','Groß Friedrichsburg, a Brandenburg fort in Africa','The Code noir','Louisiana Purchase','Brazil declares independence','Battle of Ayacucho','Bolivia is founded',
+    'French invasion of Algeria','Parliament ends slavery in the empire','France takes Puebla in Mexico','Alaska sold to the United States','Suez Canal opens','Germany seizes Jiaozhou Bay','Battle of Manila Bay','Peace of Paris ends Spain’s empire',
+    'Philippine-American War','The Boxer Protocol','War against the Herero and Nama','Allies complete the conquest of Cameroon','Sykes-Picot Agreement carves up Ottoman lands','Lettow-Vorbeck surrenders','Mandates for the Arab lands at San Remo','Great revolt against French rule in Syria',
+    'British landing on Madagascar','Bloodshed at Sétif and Guelma','Indonesia proclaims independence','Cambodia becomes independent','The Algerian War begins','Vietnam is divided at Geneva','Nasser nationalises the Suez Canal','The Congo becomes independent','Police kill Algerian demonstrators',
+    'Patrice Lumumba is murdered','The Évian Accords','The Carnation Revolution','Angola: independence and civil war','Mozambique becomes independent','Home rule in Greenland','Namibia becomes independent','Self-government in Greenland'}
+# Name colonies only in passing, or happen in one of them for other reasons.
+passing={'The Ottomans take Caffa','English Restoration','The Great Awakening','Hessian soldiers sold for America','Loyalists land at Saint John','Russians take Samarkand','Korea becomes a Japanese protectorate','Siam becomes Thailand','Germany occupies Prague','Mongkut becomes King Rama IV','Siege of Petropavlovsk','Persians take Herat',
+    'Britain and Persia make peace','Suzhou surrenders and its leaders are killed','The British shell Kagoshima','Four powers against Chōshū','Fenian raid and the Battle of Ridgeway','First railway in Japan','Battle of Pacocha','Iran stops smoking','King Gojong hides in the Russian legation','Hedin comes back with a map of the Transhimalaya',
+    'Halifax buries the dead of the Titanic','Sinking of the Titanic','The Carpathia brings the survivors to New York','Wreck of the Titanic found','Miners shot at Estevan','Australia cuts wages by a tenth','South Africa leaves gold','Premier Jack Lang dismissed','Queen Street riot','Drought and relief on the Prairies',
+    'The “aerodrome of democracy”','The Farhud, attack on the Jews of Baghdad','HMS Conqueror sinks the General Belgrano','An Exocet missile hits HMS Sheffield','War reaches South Georgia'}
+assert overseas_too|passing<={r[9] for r in events}
+for i,r in enumerate(events):
+    if r[9] in passing:continue
+    if 'ô' not in r[2] and r[3]!='x' and '9' not in r[2] and 1415<=r[0]<=2026 and (r[9] in overseas_too or 'i' in r[2] or 'e' in r[2] and 'W' not in r[2] and not(-25<=r[5]<=45 and r[6]>=35.5) or settled.search(r[9]+' '+r[11])):
+        events[i]=(*r[:2],r[2]+'ô',*r[3:])
 # Leonardo da Vinci and his time: Italy from 1452 to 1519, the artists, scholars and wars around him, and the events that name him.
 def in_italy(x,y):return 6.6<=x<=13.9 and 36.5<=y<=46.6 or 13.9<x<=18.6 and 36.5<=y<=42.4 or 8<=x<=10 and 38.8<=y<=43.1
 for i,r in enumerate(events):
@@ -377,9 +395,53 @@ for i,r in enumerate(events):
     text=r[9]+' '+r[11]
     if 'î' not in r[2] and r[3]!='x' and '9' not in r[2] and 1020<=r[0]<=1922 and (r[0]<=1918 and held(r[0],r[5],r[6]) or r[0]>=1273 and austrian.search(text) or 1477<=r[0]<=1600 and spanish.search(text)):
         events[i]=(*r[:2],r[2]+'î',*r[3:])
+# The theme or themes to which each invention from 1700 on belongs by its place and year, for the buttons on its card.
+def kingdom(folder):
+    data=json.loads((root/f'public/{folder}/map.json').read_text())
+    lands=[[[(x/1000,y/1000) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))] for r in area] for area in data['areas']]
+    return lambda year,x,y:any(r[0]<=year<=r[1] and any(sum(inside(x,y,ring) for ring in lands[unit])%2 for unit in r[3]) for r in data['rows'])
+germans,danes,koreans=map(kingdom,('germany','denmark','korea'))
+for i,r in enumerate(events):
+    year,_,marks,kind,_,x,y=r[:7]
+    if '9' not in marks or kind=='x' or year<1700:continue
+    states,chinese=in_states(x,y),100<=x<=122 and 20<=y<=41
+    themes=dict(ä=states,ö=in_canada(x,y),X=states and 1861<=year<=1865,d=germans(year,x,y),j=in_japan(x,y),o=koreans(year,x,y),
+        r=year<=1917 and 27<=x<=60 and 46<=y<=61,g=-5.6<=x<=1.8 and 50<=y<=60.9 or year<=1921 and -10.6<=x<=1.8 and 51.3<=y<=60.9,
+        N=1800<=year<=1815 and -10<=x<=27 and 36<=y<=60,ø=chinese and year>=1839,î=year<=1918 and held(year,x,y))|{'6':danes(year,x,y),'0':1789<=year<=1799 and 'f' in marks,'1':1914<=year<=1918,'2':1939<=year<=1945}
+    events[i]=(*r[:2],marks+''.join(k for k,here in themes.items() if here and k not in marks),*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
+# Every invention has a drawing: a page of its patent, data/invention-patents.txt, or one of data/drawings, chosen in
+# data/invention-drawings*.txt. The first line of a title wins. Related events come from data/invention-links*.txt.
+number={(r[0],r[9]):i for i,r in enumerate(events)}
+def lines_of(pattern):
+    for file in sorted((root/'data').glob(pattern)):
+        for line in file.read_text().splitlines():
+            if line and line[0]!='#':
+                year,name,*rest=line.split('|')
+                yield number[int(year),name],rest
+extra={i:[0,[]] for i,r in enumerate(events) if '9' in r[2]}
+for i,(patent,year) in lines_of('invention-patents.txt'):extra[i][0]=[int(patent),int(year)]
+for i,(name,) in lines_of('invention-drawings*.txt'):extra[i][0]=extra[i][0] or name
+assert all(drawing for drawing,_ in extra.values()),[events[i][:1]+events[i][9:10] for i,(drawing,_) in extra.items() if not drawing]
+for i,(year,name,en,de) in lines_of('invention-links*.txt'):
+    other=number[int(year),name]
+    for a,b in ((i,other),(other,i)):
+        ties=extra.setdefault(a,[0,[]])[1]
+        assert all(b!=tie[0] for tie in ties),(name,events[i][9])
+        ties.append([b,en,de])
+pictures=root/'public/inventions'
+pictures.mkdir(exist_ok=True)
+for stale in pictures.glob('*.svg'):stale.unlink()
+style='<style>*{fill:none;stroke:#24413a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.f{fill:#e4ece8}.s{fill:#24413a}.t,.d{stroke-width:1}.d{stroke-dasharray:4 4}</style>'
+for file in sorted((root/'data/drawings').glob('*.svg')):
+    (pictures/file.name).write_text(file.read_text().replace('viewBox="0 0 240 150">','viewBox="0 0 240 150">'+style,1))
+# The same pictures for the Apple TV app, which cannot show SVG. scripts/drawings.mjs makes the WebP files.
+def picture(drawing):
+    if type(drawing) is str:return drawing+'.webp','MapHistory'
+    return f'us{drawing[0]}.webp',f'US patent {drawing[0]:,} ({drawing[1]})'
+write(pictures/'list.json',[[events[i][0],events[i][9],*picture(drawing)] for i,(drawing,_) in extra.items() if drawing])
 if vision:
     write(snapshot,links)
     vision.close()
@@ -405,12 +467,14 @@ with tempfile.TemporaryDirectory() as tmp:
     (out/file.name).write_bytes(file.read_bytes())
 # The viewer keeps the whole index in memory and loads descriptions in small pages.
 for stale in [*out.glob('index-*.json'),*out.glob('notes-*.json')]:stale.unlink()
+def trimmed(more):
+    return () if not more else more if more[1] else more[:1]
 pages=[]
 for i in range(0,len(events),INDEX):
     batch=events[i:i+INDEX]
     write(out/f'index-{i//INDEX}.json',[r[:11] for r in batch])
     pages.append([batch[0][0],batch[-1][0]])
 for i in range(0,len(events),NOTES):
-    write(out/f'notes-{i//NOTES}.json',[r[11:16] for r in events[i:i+NOTES]])
+    write(out/f'notes-{i//NOTES}.json',[[*r[11:16],*trimmed(extra.get(n))] for n,r in enumerate(events[i:i+NOTES],i)])
 write(out/'manifest.json',dict(count=len(events),size=INDEX,notes=NOTES,pages=pages))
 print(len(events),'events,',len(links),'History Vision records,',len(places),'places')

@@ -1,0 +1,125 @@
+# English | German | longitude,latitude | power, empty for peoples and states with their own land | first | last year | width in degrees
+New France|Neufrankreich|-71,49|F|1608|1762|14
+Louisiana|Louisiana|-91.5,35.5|F|1682|1762|9
+Acadia|Akadien|-65,45.5|F|1604|1712|4
+Saint-Domingue|Saint-Domingue|-72.6,18.95|F|1697|1803|3.4
+French Guiana|Französisch-Guayana|-53,3.9|F|1664|2026|4
+Martinique|Martinique|-61,14.65|F|1635|2026|1.2
+Guadeloupe|Guadeloupe|-61.5,16.2|F|1635|2026|1.2
+Réunion|Réunion|55.5,-21.4|F|1665|2026|2
+Île de France|Île de France|57.6,-20.7|F|1715|1809|2
+French Algeria|Französisch-Algerien|2.5,33|F|1848|1961|12
+Algiers|Algier|2.5,35.3||1516|1829|8
+Emirate of Abd el-Kader|Emirat Abd el-Kaders|.6,35||1832|1846|6
+Senegal|Senegal|-14.5,14.6|F|1855|1894|5
+French West Africa|Französisch-Westafrika|-4,15|F|1895|1959|22
+French Equatorial Africa|Französisch-Äquatorialafrika|18.5,9|F|1910|1959|14
+French Congo|Französisch-Kongo|13.5,-.4|F|1883|1909|8
+Cameroon|Kamerun|12.6,5.8|F|1916|1959|7
+Togo|Togo|1,8.6|F|1919|1959|2
+Tunisia|Tunesien|9.6,34.3|F|1881|1955|4
+Morocco|Marokko|-6,32|F|1912|1955|8
+French Somaliland|Französisch-Somaliland|42.5,11.6|F|1896|1976|3
+Madagascar|Madagaskar|46.7,-19.5|F|1896|1959|6
+Comoros|Komoren|43.9,-12.2|F|1886|1974|3
+French Indochina|Französisch-Indochina|105.5,16.6|F|1887|1953|9
+Cochinchina|Cochinchina|106,10.4|F|1862|1886|4
+Syria and Lebanon|Syrien und Libanon|38,35|F|1920|1945|7
+New Caledonia|Neukaledonien|165.4,-21.2|F|1853|2026|6
+French Polynesia|Französisch-Polynesien|-146,-17|F|1880|2026|14
+German South West Africa|Deutsch-Südwestafrika|17,-22|G|1884|1914|10
+Togo|Togo|1,8.6|G|1884|1913|2
+Kamerun|Kamerun|12.6,5.8|G|1884|1915|7
+German East Africa|Deutsch-Ostafrika|34.8,-6.3|G|1885|1917|10
+Kaiser-Wilhelmsland|Kaiser-Wilhelmsland|144.6,-5|G|1884|1913|6
+Bismarck Archipelago|Bismarck-Archipel|150.8,-4.4|G|1884|1913|6
+Carolines|Karolinen|150,7.5|G|1899|1913|14
+Marshall Islands|Marshallinseln|169,8.5|G|1885|1913|8
+German Samoa|Deutsch-Samoa|-172,-14.5|G|1900|1913|5
+Congo Free State|Kongo-Freistaat|23.3,-2|K|1885|1907|14
+Belgian Congo|Belgisch-Kongo|23.3,-2|K|1908|1959|14
+Ruanda-Urundi|Ruanda-Urundi|30,-2.6|K|1916|1961|3
+Eritrea|Eritrea|38.3,15.8|I|1890|1935|5
+Italian Somaliland|Italienisch-Somaliland|45.6,3.9|I|1905|1935|6
+Italian East Africa|Italienisch-Ostafrika|40.5,8.2|I|1936|1940|12
+Tripolitania|Tripolitanien|13.5,30.8|I|1912|1933|8
+Cyrenaica|Kyrenaika|22,30.8|I|1912|1933|6
+Italian Libya|Italienisch-Libyen|17,28|I|1934|1942|14
+Somalia (trust territory)|Somalia (Treuhandgebiet)|45.6,3.9|I|1950|1959|7
+Dodecanese|Dodekanes|27.6,36.3|I|1912|1946|3
+Greenland|Grönland|-42,69|D|1721|2026|20
+Danish West Indies|Dänisch-Westindien|-64.7,18|D|1672|1916|2
+Danish Gold Coast|Dänische Goldküste|.3,6.2|D|1659|1849|2
+Iceland|Island|-18.6,65|D|1415|1943|6
+Faroe Islands|Färöer|-6.9,62|D|1415|2026|3
+New Sweden|Neuschweden|-75.4,39.5|W|1638|1654|2
+Russian America|Russisch-Amerika|-153,62|R|1799|1866|18
+New Spain|Neuspanien|-103,24.5|S|1801|1820|14
+New Granada|Neugranada|-74,4.5|S|1801|1818|8
+Venezuela|Venezuela|-65.5,7.5|S|1801|1820|9
+Peru|Peru|-75.5,-9.5|S|1801|1823|8
+Chile|Chile|-71,-33|S|1801|1816|5
+Río de la Plata|Río de la Plata|-63,-29|S|1801|1809|11
+Cuba|Kuba|-79,21.9|S|1801|1897|8
+Puerto Rico|Puerto Rico|-66.4,18.2|S|1801|1897|2
+Philippines|Philippinen|122.3,12.6|S|1801|1897|8
+Spanish Sahara|Spanisch-Sahara|-13.3,24.6|S|1885|1975|7
+Spanish Morocco|Spanisch-Marokko|-4.6,35.1|S|1912|1955|4
+Spanish Guinea|Spanisch-Guinea|10.4,1.6|S|1900|1967|3
+Brazil|Brasilien|-52,-10|P|1801|1821|24
+Portuguese Guinea|Portugiesisch-Guinea|-15,12.1|P|1801|1973|4
+Angola|Angola|17.5,-12.3|P|1801|1974|10
+Mozambique|Mosambik|38,-15|P|1801|1974|7
+Cape Verde|Kap Verde|-24,15.9|P|1801|1974|4
+Azores|Azoren|-28,38.6|P|1801|2026|5
+Portuguese India|Portugiesisch-Indien|74.2,15.3|P|1801|1960|2
+Portuguese Timor|Portugiesisch-Timor|125.8,-8.9|P|1801|1974|4
+São Tomé and Príncipe|São Tomé und Príncipe|6.9,.8|P|1801|1974|2
+Dutch East Indies|Niederländisch-Indien|113.5,-.5|N|1801|1949|18
+Dutch New Guinea|Niederländisch-Neuguinea|137.3,-4.2|N|1950|1962|8
+Suriname|Suriname|-55.9,4|N|1816|1974|4
+Netherlands Antilles|Niederländische Antillen|-68.6,12.3|N|1816|2009|4
+Dutch Gold Coast|Niederländische Goldküste|-2,5.6|N|1801|1871|3
+Haiti|Haiti|-72.6,18.95||1804|2026|3.4
+Brazil|Brasilien|-52,-10||1822|2026|24
+Mexico|Mexiko|-103,24.5||1821|2026|14
+Gran Colombia|Großkolumbien|-72,5||1819|1830|12
+Colombia|Kolumbien|-73.5,4||1831|2026|9
+Venezuela|Venezuela|-65.5,7.5||1831|2026|9
+Peru|Peru|-75.5,-9.5||1824|2026|8
+Bolivia|Bolivien|-64.5,-17||1825|2026|8
+Chile|Chile|-71,-33||1818|2026|5
+Argentina|Argentinien|-65,-35||1816|2026|11
+Liberia|Liberia|-9.4,6.4||1847|2026|3
+Dahomey|Dahomey|2.2,7.7||1801|1893|3
+Wassoulou Empire|Wassulu-Reich|-9,10.6||1878|1897|6
+Tukulor Empire|Tukulor-Reich|-7,14||1852|1892|7
+Mossi kingdoms|Reiche der Mossi|-1.5,12.6||1415|1895|5
+Morocco|Marokko|-6,32||1801|1911|8
+Tunis|Tunis|9.6,34.3||1705|1880|4
+Tripoli|Tripolis|14,31||1711|1911|8
+Sanusi|Sanusi|22,28||1843|1911|7
+Kingdom of Imerina|Königreich Imerina|46.7,-19.5||1787|1895|6
+Herero|Herero|17.5,-20.6||1700|1883|5
+Nama|Nama|17.3,-25.5||1700|1883|5
+Hehe|Hehe|35.5,-7.9||1860|1884|3
+Rwanda|Ruanda|30,-1.9||1600|1889|3
+Lunda|Lunda|22.5,-9||1600|1884|6
+Luba|Luba|25.5,-7.5||1585|1884|5
+Yeke Kingdom|Reich der Yeke|26.5,-10.5||1860|1890|4
+Teke|Teke|15.6,-2.6||1500|1882|4
+Kuba Kingdom|Königreich Kuba|21.5,-4.8||1625|1884|4
+Vietnam|Vietnam|107,15.6||1802|1882|5
+Cambodia|Kambodscha|104.8,12.7||1431|1862|5
+Lao kingdoms|Laotische Reiche|103.2,18.6||1707|1892|5
+Rif Republic|Rif-Republik|-4.1,34.8||1921|1926|3
+Aceh|Aceh|96.4,4.7||1801|1903|4
+Bali|Bali|115.2,-8.2||1801|1905|3
+Papuan peoples|Papua-Völker|141,-6.5||1415|1883|10
+Kanak|Kanak|165.4,-21.2||1415|1852|6
+Tahiti|Tahiti|-149.2,-17||1500|1841|5
+Samoa|Samoa|-172,-14.5||1500|1899|5
+Kalaallit|Kalaallit|-46,64.5||1415|1720|10
+Tlingit|Tlingit|-133,58||1700|1866|7
+Unangan|Unangan|-168,53.5||1700|1866|8
+Kalina and Arawak|Kalina und Arawak|-53,3.9||1500|1663|5

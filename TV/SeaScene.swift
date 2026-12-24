@@ -14,7 +14,8 @@ struct SeaPlan: Decodable {
         let model:String?
         let scale,length,beam,height,deck:Double
         let army,look,colours:Int
-        let big,schooner,hulk:Bool
+        /// A hulk has no masts but a pole for signals, a wreck has nothing, a bare ship only her lower masts.
+        let big,schooner,hulk,wreck,bare:Bool
         let until,struck,blast:Double?
         let sinking,fire:[Double]?
         /// When a mast falls: bowsprit, fore, main, mizen and the three topmasts.
@@ -55,6 +56,8 @@ struct SeaPlan: Decodable {
         let noise:Int
     }
     let step,start,gale,wind:Double
+    /// Phase and bearing where the wind goes round. Sails follow it, waves and smoke keep `wind`.
+    let winds:[[Double]]
     let approach,flight,size:[Double]
     let anchored,lanterns,coast:Bool
     let shoal,nations,ensigns:[Int]
@@ -65,11 +68,12 @@ struct SeaPlan: Decodable {
     let moonless:Bool
     let ships:[Ship]
     let shots,views:[Shot]
-    private enum CodingKeys:CodingKey {case step,start,gale,wind,approach,flight,size,anchored,lanterns,coast,shoal,nations,ensigns,jack,waves,sky,guns,moon,ships,shots,views}
+    private enum CodingKeys:CodingKey {case step,start,gale,wind,winds,approach,flight,size,anchored,lanterns,coast,shoal,nations,ensigns,jack,waves,sky,guns,moon,ships,shots,views}
     init(from decoder:Decoder) throws {
         let c=try decoder.container(keyedBy:CodingKeys.self)
         step=try c.decode(Double.self,forKey:.step);start=try c.decode(Double.self,forKey:.start)
         gale=try c.decode(Double.self,forKey:.gale);wind=try c.decode(Double.self,forKey:.wind)
+        winds=try c.decodeIfPresent([[Double]].self,forKey:.winds) ?? []
         approach=try c.decode([Double].self,forKey:.approach);flight=try c.decode([Double].self,forKey:.flight);size=try c.decode([Double].self,forKey:.size)
         anchored=try c.decode(Bool.self,forKey:.anchored);lanterns=try c.decode(Bool.self,forKey:.lanterns);coast=try c.decode(Bool.self,forKey:.coast)
         shoal=try c.decodeIfPresent([Int].self,forKey:.shoal) ?? [];nations=try c.decode([Int].self,forKey:.nations);ensigns=try c.decode([Int].self,forKey:.ensigns)
@@ -99,6 +103,8 @@ final class SeaScene {
         var at=SIMD3<Double>.zero
         var heading=0.0,brace=0.0,full=0.0
         var turn=simd_quatd(ix:0,iy:0,iz:0,r:1)
+        /// Not sinking. The sea is left out inside the hull.
+        var afloat=true
         func point(_ p:[Double])->SIMD3<Double> {at+turn.act(SIMD3(p[0],p[1],p.count>2 ? p[2]:0))}
     }
     /// The point in view and where it is seen from, in metres and degrees.
@@ -195,10 +201,16 @@ final class SeaScene {
         clamp(hits[i].reduce(0) { $0+max(0,min(t,$1.1)-$1.0) }*0.11)
     }
     private func fall(_ ship:SeaPlan.Ship,_ m:Int,_ t:Double)->Double {
-        if ship.hulk {return 3}
+        if ship.hulk {return ship.wreck ? 2:3}
+        if ship.bare,m>3 {return 2}
         guard let at=ship.masts[m],t>=at else {return 0}
         // Falls, trails alongside for a while and is then cut away.
         return min(1,(t-at)/0.09)+clamp((t-at-0.5)/0.3)
+    }
+    private func wind(_ t:Double)->Double {
+        guard let was=plan.winds.last(where:{ $0[0]<=t }) ?? plan.winds.first else {return plan.wind}
+        guard let next=plan.winds.first(where:{ $0[0]>t }) else {return was[1]}
+        return was[1]+swing(was[1],next[1])*(t-was[0])/(next[0]-was[0])
     }
     private func state(_ i:Int,_ t:Double,_ size:Double)->Ship? {
         guard let p=place(i,t) else {return nil}
@@ -207,14 +219,14 @@ final class SeaScene {
         let bow=wave(long,0),aft=wave(-long,0),right=wave(0,wide),left=wave(0,-wide)
         let sink=ship.sinking.map { ease((t-$0[0])/($0[1]-$0[0])) } ?? 0
         // Wind on the sails: how far the yards are braced round and how well the sails fill.
-        let from=swing(h,plan.wind),side=clamp(from/14,-1,1)*clamp((180-abs(from))/14),brace=clamp((180-abs(from))*0.5,0,40)*clamp(from/14,-1,1)
+        let from=swing(h,wind(t)),side=clamp(from/14,-1,1)*clamp((180-abs(from))/14),brace=clamp((180-abs(from))*0.5,0,40)*clamp(from/14,-1,1)
         let full=clamp(cos((from+180+brace)*rad)*1.25,-0.25,1)
         // A turning ship leans outwards.
         let lean=fort ? 0:clamp(swing(place(i,max(0,t-0.01))?.z ?? h,h)*0.012,-0.05,0.05)
         let roll=atan2(right-left,2*wide)*0.75-side*0.02*(1+size*0.4)-lean+sink*0.2
         let pitch=atan2(bow-aft,2*long)*0.85+sink*0.05
         let turn=simd_quatd(angle:(90-h)*rad,axis:SIMD3(0,1,0))*simd_quatd(angle:pitch,axis:SIMD3(0,0,1))*simd_quatd(angle:roll,axis:SIMD3(1,0,0))
-        return Ship(i:i,at:SIMD3(x,(bow+aft+right+left)/4*0.85-sink*5,z),heading:h,brace:brace,full:full,turn:turn)
+        return Ship(i:i,at:SIMD3(x,(bow+aft+right+left)/4*0.85-sink*5,z),heading:h,brace:brace,full:full,turn:turn,afloat:sink==0)
     }
 
     // Light and weather -------------------------------------------------------------
@@ -450,7 +462,7 @@ final class SeaScene {
             let going=plan.anchored ? ease(speed(i,t)/90):1
             if ship.model != nil {
                 let pace=playing ? 1:0.75,slow=1-0.65*ease((t-began[i]+0.1)/0.4)*ease((gale-0.6-t)/0.4),h=s.heading*rad
-                wakes+=[Float(s.at.x),Float(s.at.z),Float(sin(h)),Float(-cos(h)),Float(ship.length),Float(ship.beam),Float(mix(0.6*pace*slow*going,0.3,ease((t-gale-0.2)/0.4))),Float(clamp(size*0.5))]
+                wakes+=[Float(s.at.x),Float(s.at.z),Float(sin(h)),Float(-cos(h)),Float(ship.length),Float(ship.beam),Float(mix(0.6*pace*slow*going,0.3,ease((t-gale-0.2)/0.4))),Float(clamp(size*0.5)+(s.afloat ? 2:0))]
             }
             let middle=SIMD4(s.at.x,s.at.y+ship.height*0.4,s.at.z,1),visible=planes.allSatisfy { simd_dot($0,middle) > -ship.height*1.1 }
             guard visible || hypot(s.at.x-target.x,s.at.z-target.z)<230 else {continue}
