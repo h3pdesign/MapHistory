@@ -124,3 +124,15 @@ R s 1719 | Lacy | Lacy | July–August 1719 | Juli–August 1719 | Åland 20.0,6
 D s 1719 | Tordenskiold | Tordenskiold | July 1719 | Juli 1719 | Copenhagen 12.61,55.7; Kattegat 11.9,56.6; Marstrand 11.577,57.886
 R s 1720 | Raid from Vasa | Angriff von Vasa | 1720 | 1720 | Vasa 21.5,63.1; Kvarken 20.9,63.5; Umeå 20.3,63.75
 R s 1721 | Lacy | Lacy | May–June 1721 | Mai–Juni 1721 | Åland 20.0,60.05; Hamrånge 17.25,60.93; Söderhamn 17.15,61.3; Hudiksvall 17.2,61.73; Sundsvall 17.4,62.38; Härnösand 18.0,62.63; Umeå 20.3,63.75; Piteå 21.6,65.3
+
+# His voyages of 1716 and 1719 are also in the campaigns above. Without a chosen campaign they are drawn once.
+= tordenskiold | 1710-1720 | 10.2,56.9,24 | Tordenskiold 1710–20 | Tordenskiold 1710–20
+D s 1710 | Wessel by way of Marstrand | Wessel über Marstrand | Summer 1710 | Sommer 1710 | Bergen 5.3,60.4; off Stavanger 4.9,58.9; off Lindesnes 6.9,57.75; Skagerrak 9.2,58.1; Marstrand 11.577,57.886; Kattegat 11.9,56.6; Copenhagen 12.61,55.7
+D s 1712 | Wessel joins the fleet | Wessel zur Flotte | September 1712 | September 1712 | off Fredrikstad 10.8,59.0; Skagerrak 10.9,58.2; Kattegat 11.9,56.6; Copenhagen 12.61,55.7; off Falsterbo 12.72,55.33; Rügen 13.4,54.8
+D s 1715 | Wessel at Fehmarn and Kiel | Wessel bei Fehmarn und Kiel | April 1715 | April 1715 | Copenhagen 12.61,55.7; off Falsterbo 12.72,55.33; Fehmarn 11.0,54.6; Bülk 10.21,54.47
+D s 1716 | Tordenskiold | Tordenskiold | July 1716 | Juli 1716 | Copenhagen 12.61,55.7; Kattegat 11.9,56.6; Skagerrak 11.0,58.3; Dynekilen 11.2,59.02
+D s 1717 | Gothenburg and Strömstad | Göteborg und Strömstad | May–July 1717 | Mai–Juli 1717 | Kattegat 11.4,57.5; Gothenburg 11.838,57.686; Skagerrak 11.0,58.3; Strömstad 11.155,58.935
+D s 1718 | News of the king’s death | Nachricht vom Tod des Königs | 24–26 December 1718 | 24.–26. Dezember 1718 | Christiania 10.72,59.89; Moss 10.64,59.434; Skagerrak 10.9,58.2; Kattegat 11.9,56.6; Copenhagen 12.61,55.7
+D s 1719 | Tordenskiold | Tordenskiold | July 1719 | Juli 1719 | Copenhagen 12.61,55.7; Kattegat 11.9,56.6; Marstrand 11.577,57.886
+D s 1719 | Attacks on Gothenburg | Angriffe auf Göteborg | August–October 1719 | August–Oktober 1719 | Marstrand 11.577,57.886; Kattegat 11.45,57.65; Nya Älvsborg 11.838,57.686; Nya Varvet 11.891,57.685
+D j 1720 | Tordenskiold’s last journey | Tordenskiolds letzte Reise | September–November 1720 | September–November 1720 | Copenhagen 12.57,55.68; Hamburg 9.99,53.55; Hanover 9.735,52.375; Gleidingen 9.838,52.276

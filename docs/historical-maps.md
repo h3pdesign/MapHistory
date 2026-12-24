@@ -225,6 +225,18 @@ Borders before about 1100 are only approximate, and those of the Highland lordsh
 
 To rebuild, run `python3 scripts/britain.py FOLDER`, whose header lists the files it needs. [britainMap.js](../src/britainMap.js) draws the map.
 
+## Dybbøl 1864
+
+The plan of the Dybbøl redoubts (Düppeler Schanzen) opens from *Siege of Dybbøl, 1864* or *City plans* on every map over Denmark in 1864, such as those of Denmark, Prussia and Germany. The siege follows in nine moments, from the Danish line in February to the retreat on 18 April, with a play button there and in *Development of Dybbøl redoubts* on the map. Trenches, batteries, storming columns, bridges and the ironclad Rolf Krake each open a card.
+
+- Course of redoubts, trenches, parallels and batteries: Plan VIII, 1:20,000, in Graf Waldersee, [Der Krieg gegen Dänemark im Jahre 1864](https://archive.org/details/derkrieggegend00wald), Berlin 1865 (public domain). The plan was laid over the survey of today by 35 common points. They agree to about 5 m around the redoubts and 15 m at the edges, but the lines were traced by hand, so expect 10 to 20 m.
+- Coast, castle, churches, mill, main roads of today and the German redoubts: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, through Overture Maps. The shore is that of today.
+- Dates, guns and units: Austrian General Staff, [Der Feldzug in Schleswig und Jütland im Jahre 1864](https://archive.org/details/10618593bsb). Times of the assault and losses: [Danish Military History](https://english.military-history-denmark.dk/?p=83) and [1864.dk](https://1864.dk/krigen-1864/dybboel-copy-2/). Accounts differ on losses, so the texts say "about".
+- Not on the plan, and so not drawn: batteries 14, 15, 27 and 29. The arrows show direction, not the exact way of each unit. When the second line was begun is unknown; it appears with the stage of 8 April.
+- Farms marked as burnt appear burnt from 2 April, although the day of each fire is unknown.
+
+`data/dybbol.txt` and `scripts/dybbol.py` hold the siege, `data/plans/dybbol.txt` the plan. `src/dybbol.js` draws the siege.
+
 ## Hadrian's Wall
 
 A layer over the Roman and British maps shows the Wall between 122 and 410, in the state of the last visible year. From afar it is one line with its forts. Closer up follow the ditch, the Vallum, the milecastles and the turrets, first as signs and then as outlines in true size. Close in come the earthworks and walls that still show, Roman camps, and named buildings in Housesteads, Chesters, Birdoswald, Vindolanda, Corbridge, South Shields and Great Chesters. A click on any part opens a card. The buttons under *Hadrian's Wall* lead along it, and **Show** hides it.
@@ -467,10 +479,10 @@ Arrows show the routes of France, its rebels and its opponents in 22 campaigns, 
 
 ## Great Northern War
 
-**1700–1721 · Great Northern War** appears by itself when you choose that region. It shows the states around 1700, the lands that Sweden lost in 1719 to 1721 in a paler blue, the main towns and forts, and 86 routes of the armies and fleets in 16 campaigns, from the Swedish landing on Zealand to the Russian raids on the Swedish coast. Choose a campaign to see its routes and dates alone. The region has 96 events, each with its source.
+**1700–1721 · Great Northern War** appears by itself when you choose that region. It shows the states around 1700, the lands that Sweden lost in 1719 to 1721 in a paler blue, the main towns and forts, and 95 routes of the armies and fleets in 17 campaigns, from the Swedish landing on Zealand to the Russian raids on the Swedish coast. Choose a campaign to see its routes and dates alone. **Tordenskiold 1710–20** follows the voyages of the naval hero, whose life from his birth in Trondheim in 1690 to his duel in 1720 is told in events. The region has 111 events, each with its source.
 
 - States: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Borders were rounded and coasts fitted to [Natural Earth](https://www.naturalearthdata.com). Saxony shares the colour of Poland, because one ruler held both.
-- Events: mainly Tacitus.nu, History of War, Store norske leksikon, Lex.dk, Populär Historia, town museums and archives. Strengths and losses are estimates and sources differ.
+- Events: mainly Tacitus.nu, History of War, Store norske leksikon, Lex.dk with the Dansk Biografisk Leksikon, Populär Historia, town museums and archives. Strengths and losses are estimates and sources differ.
 - Routes: `data/campaigns/northern.txt`. They join documented stops. The course between two stops, above all at sea, is approximate.
 
 All dates follow the Gregorian calendar. Sweden and Russia then used calendars that were 10 or 11 days behind, so older books date Poltava to 27 or 28 June 1709 instead of 8 July. `scripts/northern.py` rebuilds the map. [realmsMap.js](../src/realmsMap.js) draws it and can show the states of any other year.
