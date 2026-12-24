@@ -64,6 +64,8 @@ def regions(x,y,year,key):
         I=-82<=x<=-62 and -36<=y<=2.5,
         P=-560<=year<=-30 and (26<=x<=80 and 22<=y<=43 or -500<=year<=-478 and x>=22 and 37<=y<=41.5
             or -360<=year<=-336 and key in 'Pella Aigai Chaeronea'.split() or -335<=year<=-30 and 20<=x<26 and 21<=y<=42),
+        # Denmark within its medieval borders, with Schleswig and Scania.
+        **{'6':8<=x<=16 and 54.45<=y<=57.8 and not (x>11.3 and y>57.35 or x>12.9 and y>56.5)},
         D=500<=year<=1500 and -25<=x<=60 and 34.5<=y<=72 and not africa and not asia)
     return ''.join(k for k,inside in tests.items() if inside)
 
@@ -121,12 +123,14 @@ for i,r in enumerate(events):
 for i,r in enumerate(events):
     if 1350<=r[0]<=1600 and 'U' in r[2] and '5' not in r[2]:
         events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'5'),*r[3:])
-# Byzantium and the Ottoman Empire: their lands, and events elsewhere that name them.
+# Byzantium, the Ottoman Empire and Denmark: their lands, and events elsewhere that name them.
 def concerns(r,*words):return any(w in t for t in r[9:13] for w in words)
 for i,r in enumerate(events):
     add=''
     if 330<=r[0]<=1453 and (19<=r[5]<=45 and 34.5<=r[6]<=45.5 or concerns(r,'Byzant','Constantinople')):add+='B'
     if 1299<=r[0]<=1700 and (19<=r[5]<=48 and (34.5 if r[0]<1516 else 29)<=r[6]<=45.5 or concerns(r,'Ottoman','Turkish','Suleiman')):add+='3'
+    # Danish history elsewhere, such as in Norway, Estonia or England.
+    if r[0]>=500 and concerns(r,'Danish','Denmark','Danes','Cnut','Christian IV','Jutland','Greenland'):add+='6'
     if set(add)-set(r[2]):events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+add),*r[3:])
 # France under Louis XIV with the neighbours that he fought. Regional files can add events with 8.
 for i,r in enumerate(events):

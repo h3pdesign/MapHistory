@@ -115,5 +115,5 @@ export function phoeniciaMap(draw){
     }
     ctx.restore()
   }
-  return {load,base,places,controls:campaigns.controls}
+  return {load,base,places,campaigns,controls:campaigns.controls}
 }
