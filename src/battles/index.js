@@ -2,8 +2,16 @@
 // `sea` marks battles between ships, which have no terrain.
 // `at` is the battlefield, which ties events of History of the World to the battle.
 export const battles=[
+  {id:'stvincent',sea:true,year:1797,at:[-9.4,36.85],name:['Cape St Vincent','Kap St. Vincent'],date:['14 February 1797','14. Februar 1797'],place:['Off Cape St Vincent, Portugal','Vor Kap St. Vincent, Portugal'],
+    sides:['Britain against Spain','Großbritannien gegen Spanien'],outcome:['Jervis cuts a fleet of twice his number in two. Nelson leaves the line and boards two ships.','Jervis teilt eine fast doppelt so starke Flotte. Nelson verlässt die Linie und entert zwei Schiffe.']},
+  {id:'camperdown',sea:true,year:1797,at:[4.45,52.75],name:['Camperdown','Camperduin'],date:['11 October 1797','11. Oktober 1797'],place:['Off the coast of Holland','Vor der Küste Hollands'],
+    sides:['Britain against the Batavian Republic','Großbritannien gegen die Batavische Republik'],outcome:['Duncan breaks through in two groups between the Dutch and their own shallow coast and takes eleven ships.','Duncan bricht in zwei Gruppen zwischen die Niederländer und ihre eigene flache Küste und erobert elf Schiffe.']},
+  {id:'nile',sea:true,year:1798,at:[30.1,31.33],name:['Battle of the Nile','Seeschlacht bei Abukir'],date:['1–3 August 1798','1.–3. August 1798'],place:['Aboukir Bay, Egypt','Bucht von Abukir, Ägypten'],
+    sides:['Britain against France','Großbritannien gegen Frankreich'],outcome:['Nelson attacks a fleet at anchor by night from both sides. Bonaparte’s army is cut off in Egypt.','Nelson greift eine ankernde Flotte bei Nacht von beiden Seiten an. Bonapartes Heer ist in Ägypten abgeschnitten.']},
   {id:'marengo',year:1800,at:[8.68,44.89],name:['Marengo','Marengo'],date:['14 June 1800','14. Juni 1800'],place:['Piedmont, Italy','Piemont, Italien'],
     sides:['France against Austria','Frankreich gegen Österreich'],outcome:['A lost battle is turned by Desaix and Kellermann in the last hours of the day.','Desaix und Kellermann wenden am Abend eine schon verlorene Schlacht.']},
+  {id:'copenhagen',sea:true,year:1801,at:[12.62,55.7],name:['Copenhagen','Kopenhagen'],date:['2 April 1801','2. April 1801'],place:['Off Copenhagen, Denmark','Vor Kopenhagen, Dänemark'],
+    sides:['Britain against Denmark and Norway','Großbritannien gegen Dänemark und Norwegen'],outcome:['Nelson turns a blind eye to the order to retreat and breaks the line of old ships that guards the city.','Nelson übersieht den Befehl zum Rückzug und bricht die Linie alter Schiffe, die die Stadt schützt.']},
   {id:'trafalgar',sea:true,year:1805,at:[-6.26,36.29],name:['Trafalgar','Trafalgar'],date:['21 October 1805','21. Oktober 1805'],place:['Off Cape Trafalgar, Spain','Vor Kap Trafalgar, Spanien'],
     sides:['Britain against France and Spain','Großbritannien gegen Frankreich und Spanien'],outcome:['Nelson breaks the enemy line in two columns, wins the sea for Britain and dies in Victory.','Nelson durchbricht die feindliche Linie in zwei Kolonnen, sichert Großbritannien die See und stirbt auf der Victory.']},
   {id:'austerlitz',year:1805,at:[16.76,49.13],name:['Austerlitz','Austerlitz'],date:['2 December 1805','2. Dezember 1805'],place:['Moravia, Czechia','Mähren, Tschechien'],

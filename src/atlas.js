@@ -16,6 +16,7 @@ import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
 import {cities,plans} from './plans.js'
 import {aqueducts} from './aqueducts.js'
+import {hadriansWall} from './hadriansWall.js'
 import {roads} from './roads.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
 import {trail,writeAlong} from './routeLabels.js'
@@ -241,6 +242,7 @@ export function createAtlas(){
     const own=Object.assign(document.createElement('div'),{className:'mapControls'})
     ground.controls(box,api,charts[selectedChart])
     if(charts[selectedChart].aqueducts!==false)waters.controls(box,api,charts[selectedChart])
+    wall.controls(box,api,charts[selectedChart])
     ways.controls(box,api,charts[selectedChart])
     layer.controls?.(own,api)
     if(layer.controls)box.append(own)
@@ -323,7 +325,7 @@ export function createAtlas(){
   }
   const chartChoice=get('chartChoice')
   // Code and data of a drawn map arrive with its first use.
-  const drawn={},arriving={},ground=plans(()=>draw()),waters=aqueducts(()=>draw()),ways=roads(()=>draw())
+  const drawn={},arriving={},ground=plans(()=>draw()),waters=aqueducts(()=>draw()),wall=hadriansWall(()=>draw()),ways=roads(()=>draw())
   // One road network for every map. A map with armies draws it below them, for the rest it comes after their base.
   function withRoads(view){
     let done=false
@@ -369,8 +371,8 @@ export function createAtlas(){
   async function regionChart(){
     const wanted=()=>{
       const area=get('historyArea').value
-      // Inventions and naval battles stand on the plain relief, where the routes of centuries would hide them.
-      return historical&&!'9n'.includes(area)&&(maps.find(m=>m.area?.id===area)?.id||period)
+      // Inventions, naval battles and shipwrecks stand on the plain relief, where the routes of centuries would hide them.
+      return historical&&!'9nz'.includes(area)&&(maps.find(m=>m.area?.id===area)?.id||period)
     },name=wanted()
     if(!name){
       if(!automatic)return
@@ -636,7 +638,7 @@ export function createAtlas(){
     if(!turning){
       below(ctx,view)
       if(layer){withRoads(view);layer.base(ctx,view);view.roads(ctx)}
-      if(historical&&layer){waters.base(ctx,view);ground.base(ctx,view)}
+      if(historical&&layer){waters.base(ctx,view);wall.base(ctx,view);ground.base(ctx,view)}
     }
     spent-=performance.now()
     if(layer?.credit&&get('credit').textContent!==layer.credit())get('credit').textContent=layer.credit()
@@ -693,14 +695,14 @@ export function createAtlas(){
         turner.update(view,dpr,key,boxes,(ctx,view,boxes)=>{
           withRoads(view)
           const {base,places}=layer.parts?.(ctx,view,boxes)||{base:[()=>layer.base(ctx,view)],places:[()=>layer.places(ctx,view,boxes)]}
-          return [()=>below(ctx,view),...base,()=>view.roads(ctx),()=>{waters.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},...places,()=>{ways.places(ctx,view,boxes);waters.places(ctx,view,boxes)}]
+          return [()=>below(ctx,view),...base,()=>view.roads(ctx),()=>{waters.base(ctx,view);wall.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},...places,()=>{ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}]
         })
         relief(turner.shown())
         return
       }
       spent+=performance.now()
       if(layer&&(!ground.places(ctx,view,boxes)||layer.ownNames))layer.places(ctx,view,boxes)
-      if(layer){ways.places(ctx,view,boxes);waters.places(ctx,view,boxes)}
+      if(layer){ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}
       slow=performance.now()-spent>4
       chronicle.aboutTown()
       if(comparison&&!view.noRoutes)named(boxes)

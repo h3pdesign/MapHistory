@@ -6,8 +6,8 @@ h|9||||-||sea:
 g|9|-3000|-2001|?|-||round:25.402618,36.352040 25.403400,36.352309 25.404182,36.352040 25.404405,36.351140 25.403735,36.350421 25.402730,36.350601 25.402283,36.351320
 g|9|-2000|-1601|?|-||round:25.401055,36.352040 25.402172,36.353029 25.403847,36.353389 25.405298,36.352939 25.405857,36.351680 25.405298,36.350331 25.403847,36.349701 25.402172,36.349971 25.401055,36.350870
 j|1|-2000|-1601|?|Town, still under the ash|Stadt, noch unter der Asche|l:25.404740,36.352130|About 20 hectares have been estimated. Only a small part is uncovered.|Geschätzt werden etwa 20 Hektar. Nur ein kleiner Teil ist ausgegraben.
-r|0|-1650|-1601|?|Telchines Street|Telchinenstraße|way:25.403579,36.352507 25.403545,36.352264 25.403556,36.352058 25.403467,36.351896 25.403433,36.351698,2.5
-r|1|-1650|-1601|?|Curetes Street|Kuretenstraße|way:25.403433,36.351698 25.403489,36.351518 25.403646,36.351338 25.403713,36.351140,2.5
+r|2|-1650|-1601|?|Telchines Street|Telchinenstraße|way:25.403579,36.352507 25.403545,36.352264 25.403556,36.352058 25.403467,36.351896 25.403433,36.351698,2.5
+r|2|-1650|-1601|?|Curetes Street|Kuretenstraße|way:25.403433,36.351698 25.403489,36.351518 25.403646,36.351338 25.403713,36.351140,2.5
 a|0|-1650|-1601|?|Triangle Square|Dreiecksplatz|poly:25.403244,36.351680 25.403467,36.351716 25.403333,36.351536
 a|1|-1650|-1601|?|Square of the Double Horns|Platz der Doppelhörner|rect:25.403847,36.351770,12,9,5
 a|2|-1650|-1601|?|Cenotaph Square|Kenotaphplatz|rect:25.403244,36.351374,14,11,20
@@ -21,4 +21,3 @@ x|1|-1650|-1601|?|House of the Anchor|Haus des Ankers|rect:25.403154,36.351590,1
 x|0|-1650|-1601|?|Xeste 3||rect:25.403020,36.351266,20,14,85|A large house of three storeys at the edge of the town. Girls and women gather saffron on its walls.|Ein großes Haus mit drei Stockwerken am Stadtrand. An den Wänden sammeln Mädchen und Frauen Safran.
 x|0|-1650|-1601|?|Xeste 4||rect:25.403869,36.351356,31,12,140|The largest building found so far, faced with cut stone.|Das größte bisher gefundene Gebäude, mit behauenem Stein verkleidet.
 x|2|-1650|-1601|?|Xeste 2||rect:25.403869,36.351932,16,11,5
-x|3|-3000|-1601|~|Roof over the excavation today|Heutiges Dach über der Grabung|l:25.402886,36.351482

@@ -18,9 +18,17 @@ export const periods=[
 ]
 // Screen pixels per degree from which each class of place appears.
 const steps=[7,24,90,220]
+const mapEnd=-1100
 const serif='Georgia,"Times New Roman",serif'
 // The tints stand for one year: the last visible one, or 1600 BCE in the heyday of the new palaces if the view reaches further.
 export const cultureYear=([first,last])=>Math.max(first,Math.min(last,-1600))
+
+// What the card of a place says, see townCard.js. The map ends in 1100 BCE, but many places did not.
+function record(kind,lon,lat,first,last,name,text){
+  const holy=kind==='s'||kind==='n',open=last>=mapEnd
+  const date=open?[holy?'d':'h',first,9,1,'n']:[holy?'t':'i',first,last,1,'n']
+  return [lon,lat,name,[date],['',0,0,''],what[kind],text]
+}
 
 export function minoanMap(draw){
   const at=[0,0,0],campaigns=campaignMap(draw,'minoans',6)
@@ -30,7 +38,7 @@ export function minoanMap(draw){
     return loading??=Promise.all([read('minoans/map'),campaigns.load()]).then(([data])=>{
       map={
         shapes:shapes(data,1000),
-        places:data.places.map(([kind,rank,lon,lat,first,last,en,de])=>({kind,rank,span:[first,last],names:[en,de],points:[lon,lat]})).sort((a,b)=>a.rank-b.rank),
+        places:data.places.map(([kind,rank,lon,lat,first,last,en,de,text])=>({kind,rank,span:[first,last],names:[en,de],points:[lon,lat],...kind!=='o'&&{record:record(kind,lon,lat,first,last,en,text)}})).sort((a,b)=>a.rank-b.rank),
         labels:data.labels.map(([rank,en,de,lon,lat,first,last])=>({rank,span:[first,last],names:[en,de],points:[lon,lat]}))
       }
     }).catch(error=>{loading=null;throw error})
@@ -90,7 +98,7 @@ export function minoanMap(draw){
       boxes.push([x-r-1,y-r-1,x+r+1,y+r+1])
       sign(ctx,p.kind,x,y,r)
       // Close up, a place also tells what it was and when.
-      const about=size>260&&what[p.kind]?what[p.kind][german]+' · '+(german?'ca. ':'c. ')+-p.span[0]+'–'+-p.span[1]+(german?' v. Chr.':' BCE'):''
+      const about=size>260&&what[p.kind]?what[p.kind][german]+' · '+(p.span[1]<mapEnd?(german?'ca. ':'c. ')+-p.span[0]+'–'+-p.span[1]:(german?'ab etwa ':'from c. ')+-p.span[0])+(german?' v. Chr.':' BCE'):''
       ctx.font=`italic 11px ${serif}`
       const second=about?ctx.measureText(about).width:0
       const font=`${p.rank<1?700:500} ${type}px ${serif}`,name=p.names[german]

@@ -61,7 +61,7 @@ export const cities=[
   {id:'phaistos',region:'greece',name:['Phaistos','Phaistos'],view:[24.8143,35.0513,78000],box:[24.78,35.04,24.83,35.07],span:[-3000,-1100],usual:-1500,also:[['Hagia Triada','Hagia Triada',24.7934,35.0593,78000]]},
   {id:'malia',region:'greece',name:['Malia','Malia'],view:[25.4925,35.2934,52000],box:[25.47,35.28,25.51,35.305],span:[-2600,-1200],usual:-1500},
   {id:'zakros',region:'greece',name:['Zakros','Zakros'],note:['palace only partly surveyed','Palast nur teilweise vermessen'],view:[26.2611,35.0981,90000],box:[26.245,35.088,26.275,35.108],span:[-1900,-1200],usual:-1500},
-  {id:'akrotiri',region:'greece',name:['Akrotiri','Akrotiri'],note:['houses placed roughly from a description','Häuser nach einer Beschreibung ungefähr platziert'],view:[25.4035,36.3517,75000],box:[25.39,36.342,25.418,36.362],span:[-3000,-1601],usual:-1601},
+  {id:'akrotiri',region:'greece',name:['Akrotiri','Akrotiri'],note:['houses placed roughly from a description','Häuser nach einer Beschreibung ungefähr platziert'],view:[25.4035,36.3518,68000],box:[25.39,36.342,25.418,36.362],span:[-3000,-1601],usual:-1620},
   {id:'tarragona',region:'west',name:['Tarragona (Tarraco)','Tarragona (Tarraco)'],view:[1.2530,41.1160,4300],box:[1.225,41.095,1.285,41.135],span:[-500,713],usual:150},
   {id:'merida',region:'west',name:['Mérida (Emerita Augusta)','Mérida (Emerita Augusta)'],view:[-6.3420,38.9160,4300],box:[-6.38,38.89,-6.305,38.945],span:[-25,713],usual:120},
   {id:'arles',region:'west',name:['Arles (Arelate)','Arles (Arelate)'],view:[4.6270,43.6765,4600],box:[4.605,43.66,4.655,43.7],span:[-550,600],usual:320},

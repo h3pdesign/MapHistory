@@ -7,6 +7,7 @@ import {areaGroups,areas,groups,maps,related} from '../maps.js'
 import {language,setLanguage} from '../i18n.js'
 import {cities,plans,yearShown} from '../plans.js'
 import {aqueducts} from '../aqueducts.js'
+import {hadriansWall} from '../hadriansWall.js'
 import {roads} from '../roads.js'
 import {periodMap} from '../periodMap.js'
 import {hasEmpire,withEmpire} from '../empireBorder.js'
@@ -33,7 +34,7 @@ export const info=()=>({
 
 const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
 const draw=()=>native.redraw()
-const layers=new Map(),arriving={},ground=plans(draw),waters=aqueducts(draw),ways=roads(draw),grid=graticule()
+const layers=new Map(),arriving={},ground=plans(draw),waters=aqueducts(draw),wall=hadriansWall(draw),ways=roads(draw),grid=graticule()
 let frame={},scene,rivers,chosen=null,controlled=''
 
 function prepare(id){
@@ -124,12 +125,12 @@ export function picture(next){
   view.roads=(ctx,armies)=>{if(!done){done=true;ways.base(ctx,view,armies)}}
   layer.base(ctx,view)
   view.roads(ctx)
-  if(history){waters.base(ctx,view);ground.base(ctx,view)}
+  if(history){waters.base(ctx,view);wall.base(ctx,view);ground.base(ctx,view)}
   if(chosen&&!chosen.place)highlight(ctx,view,view.marks,chosen)
   const boxes=frame.boxes.map(([a,b,c,d,text])=>Object.assign([a,b,c,d],{text}))
   if(!history||!ground.places(ctx,view,boxes)||layer.ownNames)layer.places(ctx,view,boxes)
   ways.places(ctx,view,boxes)
-  if(history)waters.places(ctx,view,boxes)
+  if(history){wall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}
   flush()
   controls(layer)
   return {credit:layer.credit?.()||theme?.credit||'',ready:true,canvas:canvas.canvas.id}
@@ -163,6 +164,7 @@ function controls(layer){
   panel.append(own)
   ways.controls(panel,api,chart)
   if(chart.aqueducts!==false)waters.controls(panel,api,chart)
+  wall.controls(panel,api,chart)
   ground.controls(panel,api,chart)
 }
 // Opens the town or the routes in the middle of the last picture. Once more, it goes on to the next route there.

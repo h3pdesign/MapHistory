@@ -31,7 +31,7 @@ p 0 26.2611 35.0981 -1900 -1200 Zakros
 p 1 25.2458 35.1744 -1700 -1450 Galatas
 p 1 26.115 35.1975 -1900 -1200 Petras
 p 1 25.7927 35.1093 -1800 -1200 Gournia
-p 1 24.0187 35.5158 -2600 -1150 Kydonia
+p 1 24.0187 35.5158 -2600 -1150 Kydonia · Chania
 t 0 25.4036 36.3514 -3000 -1600 Akrotiri
 t 1 24.505 36.7552 -2600 -1100 Phylakopi
 t 1 24.327 37.668 -3000 -1100 Ayia Irini~Agia Irini
@@ -47,7 +47,7 @@ t 2 25.2 35.32 -1900 -1200 Amnisos
 t 2 24.668 35.225 -1900 -1700 Monastiraki
 t 1 23.063 36.225 -2300 -1450 Kastri
 t 1 28.16 36.412 -1700 -1200 Trianda
-t 1 27.288 36.893 -1700 -1100 Serraglio
+t 1 27.288 36.893 -1700 -1100 Serraglio · Kos
 t 0 27.274 37.5287 -1900 -1100 Miletus~Milet
 t 2 27.5849 37.2792 -1700 -1100 Iasos
 t 2 24.9342 37.4907 -2500 -2200 Kastri (Syros)
@@ -107,6 +107,16 @@ o 1 32.64 25.7 -2100 -1100 Thebes~Theben
 o 2 27.27 31.37 -1400 -1200 Marsa Matruh
 o 2 40.888 34.552 -2900 -1760 Mari
 '''
+# Events of data/chronology-minoans.txt whose text also describes a place on its card.
+stories = {
+    'Knossos': 'The great new palace of Knossos', 'Phaistos': 'The first palaces are destroyed', 'Malia': 'The craftsmen’s quarter of Malia burns', 'Zakros': 'The palace of Zakros is found',
+    'Petras': 'The archive of Petras burns', 'Gournia': 'The town of Gournia', 'Kydonia · Chania': 'Fire at Kydonia', 'Akrotiri': 'The wall paintings of Akrotiri', 'Phylakopi': 'Flying fish on a wall at Phylakopi',
+    'Ayia Irini': 'Great clay figures of women on Kea', 'Palaikastro': 'An ivory god is smashed at Palaikastro', 'Kommos': 'Ship sheds in the harbour of Kommos', 'Mochlos': 'Jewellery and stone vases in the tombs of Mochlos',
+    'Myrtos': 'Village on the hill at Myrtos', 'Vasiliki': 'Large houses burn at Vasiliki', 'Karphi': 'Refuge on the peak of Karphi', 'Kastri': 'Cretans on Cythera', 'Trianda': 'A Cretan style town on Rhodes',
+    'Miletus': 'Minoans at Miletus', 'Hagia Triada': 'Accounts in Linear A at Hagia Triada', 'Zominthos': 'A great house on Mount Ida', 'Anemospilia': 'A shrine collapses at Anemospilia', 'Petsofas': 'Mountain sanctuaries on Crete',
+    'Arkalochori Cave': 'Swords and axes in the cave of Arkalochori', 'Papoura': 'Stone rings on Papoura Hill', 'Koumasa': 'Round tombs in the Mesara', 'Chalandriani': 'More than 600 graves at Chalandriani',
+    'Mycenae': 'Gold in the shaft graves of Mycenae', 'Pylos': 'The palace of Pylos burns', 'Tiryns': 'Fires strike Tiryns and other strongholds', 'Lerna': 'The House of the Tiles burns at Lerna', 'Tel Kabri': 'Aegean painters at Tel Kabri',
+}
 labels = [
     (0, 'Crete', 'Kreta', 24.55, 35.32, -3000, -1100), (0, 'Cyclades', 'Kykladen', 25.05, 36.98, -3000, -1100),
     (0, 'Mycenaean Greece', 'Mykenisches Griechenland', 22.2, 37.95, -1600, -1100), (0, 'Arzawa', 'Arzawa', 28.3, 38.35, -1650, -1200),
@@ -134,11 +144,17 @@ cultures = [
     ('h', -3000, -1601, greece), ('y', -1600, -1100, greece),
 ]
 
+events = {}
+for line in (out.parent.parent / 'data/chronology-minoans.txt').read_text().splitlines():
+    if line[0] != '#':
+        head, en, de, text, german, _, url = line.split('|')
+        events[en] = [text, german, url, int(head.split()[0].strip('~')), en, de]
 places = []
 for line in sites.strip().splitlines():
     kind, rank, x, y, first, last, name = line.split(' ', 6)
     names = [*name.split('~'), name][:2] if '~' in name else [name, name]
-    places.append([kind, int(rank), float(x), float(y), int(first), int(last), *names])
+    places.append([kind, int(rank), float(x), float(y), int(first), int(last), *names, *([events[stories.pop(names[0])]] if names[0] in stories else [])])
+assert not stories, stories
 assert len({(p[6], p[2]) for p in places}) == len(places)
 # Pseira and the islets of Dhaskalio and Mochlos are too small for the coast of Natural Earth.
 for p in places:
