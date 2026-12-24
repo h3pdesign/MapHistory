@@ -16,7 +16,7 @@ D a 1168 | Valdemar I and Absalon | Waldemar I. und Absalon | June 1168 | Juni 1
 D s 1219 | Valdemar II | Waldemar II. | June 1219 | Juni 1219 | Zealand 12.75,55.25; south of Bornholm 15.0,54.85; east of Gotland 19.6,57.6; off Dagö 22.0,59.2; Reval 24.74,59.45
 
 = dithmarschen1500 | 1500 | 9.35,54.2,150 | Dithmarschen 1500 | Dithmarschen 1500
-D a | King Hans and the Black Guard | König Johann und die Schwarze Garde | 11–17 February 1500 | 11.–17. Februar 1500 | Rendsburg 9.664,54.304; Albersdorf 9.287,54.148; Windbergen 9.107,54.048; Meldorf 9.07,54.092; Hemmingstedt 9.075,54.145
+D a | King Hans and the Black Guard | König Hans und die Schwarze Garde | 11–17 February 1500 | 11.–17. Februar 1500 | Rendsburg 9.664,54.304; Albersdorf 9.287,54.148; Windbergen 9.107,54.048; Meldorf 9.07,54.092; Hemmingstedt 9.075,54.145
 
 = countsfeud | 1534-1536 | 10.9,55.8,75 | Count's Feud 1534–36 | Grafenfehde 1534–36
 L s 1534 | Count Christopher | Graf Christoph | June 1534 | Juni 1534 | Lübeck 10.87,53.96; Fehmarn Belt 11.35,54.5; off Gedser 12.0,54.5; off Møn 12.7,54.95; Skovshoved 12.61,55.76
@@ -40,7 +40,7 @@ S a 1644 | Gustav Horn | Gustaf Horn | February–April 1644 | Februar–April 1
 D s 1644 | Christian IV | Christian IV. | June–July 1644 | Juni–Juli 1644 | Copenhagen 12.62,55.7; off Møn 12.7,54.95; off Gedser 12.0,54.5; Kolberger Heide 10.42,54.47
 
 = ice1658 | 1657-1658 | 10.8,55.4,75 | March across the Belts 1657–58 | Zug über die Belte 1657–58
-S a 1657 | Charles X Gustav | Karl X. Gustav | July–October 1657 | Juli–Oktober 1657 | Trittau 10.4,53.615; Itzehoe 9.516,53.925; Rendsburg 9.664,54.304; Flensburg 9.436,54.785; Haderslev 9.488,55.254; Kolding 9.474,55.492; Frederiksodde 9.752,55.566
+S a 1657 | Charles X Gustav and Wrangel | Karl X. Gustav und Wrangel | July–October 1657 | Juli–Oktober 1657 | Trittau 10.4,53.615; Itzehoe 9.516,53.925; Rendsburg 9.664,54.304; Flensburg 9.436,54.785; Haderslev 9.488,55.254; Kolding 9.474,55.492; Frederiksodde 9.752,55.566
 S a 1658 | Charles X Gustav | Karl X. Gustav | 30 January–11 February 1658 | 30. Januar–11. Februar 1658 | Hejls 9.6,55.375; Brandsø 9.71,55.355; Tybrind 9.834,55.384; Odense 10.388,55.396; Svendborg 10.61,55.06; Rudkøbing 10.71,54.937; Nakskov 11.136,54.83; Sakskøbing 11.626,54.8; Nykøbing 11.873,54.769; Vordingborg 11.91,55.007
 S a 1658 | Charles X Gustav | Karl X. Gustav | February 1658 | Februar 1658 | Vordingborg 11.91,55.007; Præstø 12.05,55.123; Køge 12.182,55.457; Høje Taastrup 12.27,55.645
 
@@ -57,7 +57,7 @@ D a 1659 | Hans Schack | Hans Schack | November 1659 | November 1659 | Kertemind
 D s 1676 | Christian V | Christian V. | June 1676 | Juni 1676 | Copenhagen 12.62,55.7; the Sound 12.66,55.85; Råå 12.742,55.995
 D a 1676 | Christian V | Christian V. | July–August 1676 | Juli–August 1676 | Råå 12.742,55.995; Helsingborg 12.694,56.046; Landskrona 12.83,55.87; Kristianstad 14.157,56.029
 S a 1676 | Charles XI | Karl XI. | October–December 1676 | Oktober–Dezember 1676 | Markaryd 13.59,56.46; Ängelholm 12.86,56.243; Lund 13.193,55.704
-D s 1676 | Niels Juel | Niels Juel | April–June 1676 | April–Juni 1676 | Copenhagen 12.62,55.7; off Falsterbo 12.7,55.3; south of Bornholm 15.0,54.85; Visby 18.27,57.64; off Öland 16.75,56.2
+D s 1676 | Niels Juel, later Cornelis Tromp | Niels Juel, später Cornelis Tromp | April–June 1676 | April–Juni 1676 | Copenhagen 12.62,55.7; off Falsterbo 12.7,55.3; south of Bornholm 15.0,54.85; Visby 18.27,57.64; off Öland 16.75,56.2
 D s 1677 | Niels Juel | Niels Juel | June–July 1677 | Juni–Juli 1677 | off Gedser 12.0,54.5; off Møn 12.7,54.95; Køge Bay 12.45,55.4
 D a 1677 | Christian V | Christian V. | June–July 1677 | Juni–Juli 1677 | Landskrona 12.83,55.87; Malmö 13.0,55.605; Landskrona 12.83,55.87
 
