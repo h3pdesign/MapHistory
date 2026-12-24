@@ -55,9 +55,9 @@ GROUPS=dict(l.split(' ',1) for l in AREA.splitlines())
 POLYGONS={
     # Piedmont, given back to Savoy in 1559.
     'piedmont':[(6.6,44.1),(8.3,44.3),(8.6,45.2),(7.8,46),(6.8,45.9)],
-    'march':[(0,41.3),(3.5,41.3),(3.5,42.6),(0,42.8)],
+    'march':[(.7,42.85),(.95,42.35),(1.05,42.05),(1.35,41.8),(1.5,41.5),(1.85,41.2),(3.5,41.2),(3.5,42.6)],
     # The share of Lothair in 843 outside today's France, from Frisia to central Italy.
-    'middle':[(3.9,53),(8.5,53),(6.1,51.85),(6.75,51.4),(7,50.9),(7.6,50.3),(7,49.6),(7.4,49.05),(8,49),(7.6,47.6),(8.2,47.6),(7.9,47),(8.4,46.6),(9.2,46.6),(10.6,46.9),(10.6,41.5),(6,43),(4,47),(4,50.2),(3.6,50.8)],
+    'middle':[(3.9,53),(4.4,53.7),(8.4,54),(8.5,53),(6.1,51.85),(6.75,51.4),(7,50.9),(7.6,50.3),(7,49.6),(7.4,49.05),(8,49),(7.6,47.6),(8.2,47.6),(7.9,47),(8.4,46.6),(9.2,46.6),(10.4,46.8),(11.2,46.3),(12.3,46.65),(13.4,46.5),(13.75,45.9),(13.7,45.5),(12.9,45.3),(12.7,44.7),(13.9,43.8),(14.9,42.6),(14.3,42),(13.6,41.9),(13.2,41.6),(12.6,41.2),(10,41.3),(6,43),(4,47),(4,50.2),(3.6,50.8)],
     # North and west of the demarcation line of June 1940, drawn by hand through the towns beside it.
     'occupied':[(6.1,46.35),(5.85,46.6),(5.75,46.95),(5.5,47.05),(5.1,46.9),(4.87,46.77),(4.4,46.6),(4.0,46.48),(3.6,46.55),(3.32,46.58),(3.1,46.85),(2.6,47.05),(2.07,47.22),(1.5,47.27),(1.0,47.25),(.75,47.05),(.75,46.6),(.62,46.3),(.45,45.95),(.38,45.6),(.2,45.2),(.05,44.85),(-.2,44.55),(-.35,44.2),(-.5,43.85),(-.77,43.5),(-.95,43.3),(-1.2,43.13),(-1.3,42.9),(-6,42.9),(-6,52),(9,52),(9,47)]}
 # Year | first | last year shown | realms as English,German,kind,parts
@@ -154,6 +154,7 @@ Bretons,Bretonen,0,=bretons
 Frankish Empire,Frankenreich,1,*;c:Kingdom of the Franks;c:Duchy of Gascony
 843|843|887
 Brittany,Bretagne,0,p:Bretagne
+Papal States,Kirchenstaat,0,c:Papal States
 West Francia,Westfrankenreich,1,=flanders;x:march;d:Tournai;d:Arras;d:Saint-Omer;d:Ypres;d:Boulogne
 Middle Francia,Mittelreich,2,d:Cambrai;d:Toul;d:Nancy;d:Saint-Dié;d:Metz;d:Verdun;d:Trèves;d:Liège;d:Besançon;d:Strasbourg;d:Bâle;=rhone;=provence;p:Alsace;x:middle;corse
 West Francia,Westfrankenreich,1,*
@@ -718,12 +719,12 @@ def steps(line):return [v for (x,y),(u,w) in zip(line,[(0,0),*line]) for v in (x
 def split(period):
     """The overview of a period, and its exact borders for a file of their own."""
     rings=[r for realm in period['realms'] for r in realm[6]]
-    arcs,exact=lines(rings,8);rough,wide=lines(rings,45)
+    arcs,exact=lines(rings,8);rough,wide=lines(rings,60)
     fine,overview,exact,wide=[],[],iter(exact),iter(wide)
     for realm in period['realms']:
         fine.append([next(exact) for _ in realm[6]])
         joined=[[p for n in next(wide) for p in (rough[n] if n>=0 else rough[~n][::-1])[1:]] for _ in realm[6]]
-        overview.append([*realm[:6],[steps([*r,r[0]]) for r in joined if len(r)>2 and Polygon(r).area>1500]])
+        overview.append([*realm[:6],[steps([*r,r[0]]) for r in joined if len(r)>2 and Polygon(r).area>4000]])
     return {**period,'realms':overview},dict(lines=[steps(a) for a in arcs],realms=fine)
 
 def save(name,data):
