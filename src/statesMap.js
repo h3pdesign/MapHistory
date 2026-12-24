@@ -2,20 +2,20 @@ import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 
-// The thirteen colonies and their neighbours around 1775, below the routes of the armies.
-// scripts/revolution.py builds the data.
-const tints=['#c98a63','#8faa6c','#d6b85f','#7fa48f','#b78fa6','#a84a43']
+// Colonies or states with their towns, below the routes of the armies.
+// scripts/revolution.py and scripts/civilwar.py build the data.
+//   tints  colours of the groups, pale  the group drawn fainter, key  names of the groups for the panel
 const ink={border:'#5d4034',line:'#6d3b8c',text:'#33211a',colony:'#6b2f20',people:'#4d4a6b',halo:'#fbf5e4'}
 // Screen pixels per degree from which each class of town appears.
 const steps=[9,24,48,95]
-export function revolutionMap(draw){
-  const at=[0,0,0],campaigns=campaignMap(draw,'revolution')
+export function statesMap(draw,folder,{tints,pale,key}){
+  const at=[0,0,0],campaigns=campaignMap(draw,folder)
   let map,detail,loading,wanted=false
   const shapes=(data,unit)=>data.shapes.map(([colony,west,rings])=>({colony,west,rings:rings.map(r=>shape(r,unit))}))
   function load(){
-    return loading??=Promise.all([read('revolution/map'),campaigns.load()]).then(([data])=>{
+    return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
       map={
-        shapes:shapes(data,1000),line:shape(data.line,1000),
+        shapes:shapes(data,1000),line:data.line&&shape(data.line,1000),
         colonies:data.colonies.map(([en,de,lon,lat,tint])=>({name:[en,de],tint,points:[lon,lat],reach:0})),
         peoples:data.peoples.map(([en,de,lon,lat])=>({name:[en,de],points:[lon,lat]})),
         places:data.places.map(([rank,lon,lat,name,kind])=>({rank,name,kind,points:[lon,lat]}))
@@ -27,7 +27,7 @@ export function revolutionMap(draw){
   function refine(){
     if(wanted)return
     wanted=true
-    read('revolution/detail').then(data=>{detail=shapes(data,10000);draw()}).catch(()=>{})
+    read(folder+'/detail').then(data=>{detail=shapes(data,10000);draw()}).catch(()=>{})
   }
   function base(ctx,view){
     if(!map)return
@@ -39,14 +39,14 @@ export function revolutionMap(draw){
       const near=rings.filter(seen)
       if(!near.length)continue
       // Land beyond the Proclamation Line was claimed but mostly not settled, so it stays pale.
-      const {tint}=map.colonies[colony],full=west?.45:tint===5?.7:1
+      const {tint}=map.colonies[colony],full=west?.45:tint===pale?.7:1
       ctx.beginPath()
       near.forEach(ring)
       ctx.globalAlpha=alpha*.3*full;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.62*full;ctx.fillStyle=tints[tint];ctx.fill('evenodd')
       ctx.globalAlpha=solid*(west?.3:.55);ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
     }
-    if(seen(map.line)){
+    if(map.line&&seen(map.line)){
       ctx.beginPath()
       line(map.line)
       ctx.globalAlpha=solid*.6;ctx.strokeStyle=ink.halo;ctx.lineWidth=3.6;ctx.stroke()
@@ -115,5 +115,18 @@ export function revolutionMap(draw){
     towns(1,3)
     ctx.restore()
   }
-  return {load,base,places,controls:campaigns.controls}
+  function controls(host,api){
+    campaigns.controls(host,api)
+    if(!key)return
+    const list=document.createElement('div')
+    list.className='campaignKey'
+    list.append(...key.map((name,i)=>{
+      const s=document.createElement('span')
+      s.textContent=name[Number(language==='de')]
+      s.style.setProperty('--tone',tints[i])
+      return s
+    }))
+    host.append(list)
+  }
+  return {load,base,places,controls}
 }

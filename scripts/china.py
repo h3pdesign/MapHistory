@@ -5,6 +5,7 @@ Usage: python3 scripts/china.py OVERTURE_FOLDER TILES
   OVERTURE_FOLDER  water, infrastructure, land_use and land as .parquet for 73-128° E and 18-43.5° N from
                    Overture Maps 2026-12-16.0 (OpenStreetMap, ODbL), without water below 0.02° and other
                    features that have no historic tag. Files b_*.parquet hold buildings around main sites.
+                   data/china-sites.txt has further sites from Wikidata.
   TILES            Terrain Tiles as ZOOM/X-Y.png, see scripts/earth.py. Missing ones are downloaded.
 """
 import json,math,re,sys
@@ -203,6 +204,17 @@ Yong|雍 · early Qin capital|107.39,34.51|c|2
 Tomb of Marquis Yi of Zeng|曾侯乙|113.33,31.70|n|2
 Liye|里耶 · Qin archive|109.295,28.789|c|2
 Shuihudi|睡虎地 · Qin laws|113.74,31.02|n|3
+Mount Hua|華山|110.08,34.48|t|2
+Mount Song|嵩山|113.03,34.51|t|2
+Mount Heng|恆山 · north|113.73,39.67|t|3
+Mount Heng|衡山 · south|112.69,27.25|t|3
+Mogao|莫高窟 · from 366 CE|94.81,40.04|t|2
+Yanshi|偃師 · early Shang|112.77,34.72|c|3
+Xinzheng|鄭韓故城 · Zheng and Han|113.73,34.40|c|3
+Daliang|大梁 · capital of Wei|114.33,34.79|c|3
+Lingshou|靈壽 · capital of Zhongshan|114.27,38.32|c|3
+Forbidden City|紫禁城 · from 1420 CE|116.3908,39.9158|b|3
+Temple of Heaven|天壇 · from 1420 CE|116.4066,39.8822|t|3
 Chengcun|城村 · Minyue|118.03,27.55|c|2'''
 regions='''Han Empire|漢|112.3,31.9|0
 Xiongnu|匈奴|107.5,43.2|0
@@ -216,6 +228,59 @@ Sichuan Basin|蜀|105.2,30.4|1
 Former course of the Yellow River|古黃河|116.0,37.0|2
 Taklamakan Desert||82.5,38.9|1
 Lop Nur|鹽澤|90.6,40.2|2
+Wusun|烏孫|80.5,43.6|0
+Xianbei|鮮卑|120.5,46.3|0
+Yellow Sea||123.3,35.3|0
+East Sea|東海|124.2,29.6|0
+South Sea|漲海|114.5,20.2|0
+Bohai Sea|勃海|119.7,38.65|1
+Wuhuan|烏桓|118.6,43.1|1
+Buyeo|夫餘|125.6,44.6|1
+Goguryeo|高句麗|126.6,41.4|1
+Minyue|閩越|118.2,26.4|1
+Dian|滇|101.9,25.2|1
+Yelang|夜郎|105.6,26.4|1
+Tibetan Plateau||89.5,32.5|0
+Gobi|大漠|104.5,42.6|1
+Tian Shan|天山|84.8,42.9|1
+Kunlun|崑崙|82.5,36.1|1
+Pamir|蔥嶺|74.6,38.1|1
+Qilian Mountains|祁連|98.8,38.6|2
+Yin Mountains|陰山|109.8,41.05|2
+Qinling|秦嶺|107.6,33.75|1
+Taihang Mountains|太行|113.55,37.0|1
+Helan Mountains|賀蘭|105.85,38.9|2
+Nanling|五嶺|112.4,25.05|2
+Wuyi Mountains|武夷|117.3,27.3|2
+Yellow River|河|110.5,37.2|1
+Yangtze|江|109.9,31.05|1
+Yangtze|江|117.0,30.55|2
+Huai River|淮|117.6,32.95|1
+Han River|漢水|110.9,32.65|1
+Wei River|渭|107.3,34.33|1
+Xiang River|湘|112.75,27.6|2
+West River|鬱水|110.6,23.45|2
+Liao River|遼水|122.4,42.0|2
+Tarim River|北河|85.2,41.1|2
+Ruo Shui|弱水|100.5,41.0|2
+Dongting Lake|雲夢|112.8,29.2|2
+Lake Tai|震澤|120.1,31.2|2
+Lake Dian|滇池|102.75,24.95|2
+Qinghai Lake|西海|100.2,36.9|1
+Jizhou|冀州|115.6,37.75|2
+Youzhou|幽州|117.9,40.75|2
+Bingzhou|并州|112.0,38.7|2
+Yanzhou|兗州|115.9,35.75|2
+Qingzhou|青州|118.9,36.35|2
+Xuzhou|徐州|118.3,34.15|2
+Yuzhou|豫州|114.3,33.35|2
+Jingzhou|荊州|111.6,29.9|2
+Yangzhou|揚州|118.1,30.0|2
+Yizhou|益州|104.3,29.5|2
+Liangzhou|涼州|104.2,36.6|2
+Jiaozhi|交趾刺史部|107.6,22.3|1
+Later wall of the Ming||109.0,38.05|1
+Later wall of the Jin||118.5,45.8|2
 Weiyang Palace|未央宮|108.857,34.306|3
 Changle Palace|長樂宮|108.885,34.307|3'''
 # Main roads of the Qin and Han empires as chains of known stations. Between them the course is calculated.
@@ -233,7 +298,26 @@ Shuofang;Jiuyuan;Yunzhong;Shanwu;Dai
 Chenliu;Suiyang;Pengcheng;118.9,33.5;Guangling;Wu;Shanyin
 Chenliu;Chen|陳;Shouchun;Shu;116.0,29.72;Nanchang;115.0,25.85;114.0,25.0;Panyu
 Pengcheng;Lu|魯;Fenggao;Dongpingling
-Lufu;Jianshui Jinguan;Juyan'''
+Lufu;Jianshui Jinguan;Juyan
+Luoyang;Yangdi;Pingyu;Shouchun
+Handan;Guangping;Xindu;Lecheng;Fuyang
+Puyang;Qingyang;Pingyuan;Fuyang;Zhuo
+Chenliu;Puyang;Ye|鄴
+Linzi;Ju|劇;Gaomi;Dongwu;Ju|莒;Tan;Pengcheng
+Linzi;Ye|掖
+Suiyang;Xiang;Xu;Ling;Guangling
+Wan;Pingyu
+Jiangling;Suo;Linxiang
+Jiangling;Xiling;Lu|六;Shouchun
+Nanzheng;Xicheng;112.14,32.01
+Wu;Wanling;Lu|六
+Chang'an;Fushi;Pingding;Yunzhong
+Huai;Zhangzi;Jinyang
+Chengdu;Jiangzhou;Jiangling
+Jiangzhou;Qielan;Dianchi
+Changyi;Dingtao
+Anyi;Luoyang
+Gumo;Yutian'''
 # The Straight Road of 212 BCE followed the ridge of the Ziwuling.
 straight='Ganquan Palace;108.62,35.55;108.62,36.05;109.0,37.0;109.4,38.6;109.9,39.6;Jiuyuan'
 # Lower Yellow River before the flood of 11 CE, by the counties that the Hanshu names. Approximate.
@@ -289,11 +373,15 @@ places=[]
 for row in sites.splitlines():
     name,other,at,kind,rank=row.split('|');x,y=map(float,at.split(','))
     places.append([int(rank),x,y,name,other,kind])
+stations=places[:]
+for row in (root/'data/china-sites.txt').read_text().splitlines()[1:]:
+    head,name,other=row.split('|');x,y,kind,rank=head.split()
+    places.append([int(rank),float(x),float(y),name,other,kind])
 places.sort(key=lambda p:p[0])
 def station(key):
     if key[0].isdigit():return tuple(map(float,key.split(',')))
     name,_,sign=key.partition('|')
-    found=[p for p in places if p[3]==name and p[4].startswith(sign)]
+    found=[p for p in stations if p[3]==name and p[4].startswith(sign)]
     assert len(found)==1,(key,found)
     return found[0][1:3]
 def walk(a,b):
@@ -316,23 +404,29 @@ for chain in roads.splitlines()+[straight]:
     ways+=[walk(a,b) for a,b in zip(stops,stops[1:])]
 print('roads',len(ways),'sections',round(sum(l.length for l in ways)*100),'km')
 
-# Remains of the walls of the Qin and Han. OpenStreetMap also has the Ming wall, which is 1,500 years younger.
-marks,labels,walls,ramparts=[],[],[],[]
+# Remains of the walls of the Qin and Han.
+marks,labels,walls,ramparts,later=[],[],[],[],[]
 rows=[{**r,'from':n} for n in('infra','landuse','land') for r in features(n)]
 for r in rows:
     name=r['name']+' '+r['en']
     if r['type']=='city_wall' and (re.search(r'(Han|Qin) dynasty Great Wall|Qin Great Wall|秦长城|汉长城|阳关长城|Yangguan',name) or r['name'] in('长城','Great Wall of China') and r['shape'].centroid.x<98.2 and r['shape'].centroid.x<96):
         s=r['shape'];ramparts+=lines(s) if lines(s) else [LineString(p.exterior.coords) for p in polygons(s)]
-old=re.compile(r'秦咸阳城|阿房宫|未央宫|金沙遗址博|薄太后|窦皇后陵|里耶|城头山|兔子山|屈家岭|石家河|盘龙城|海昏侯|秦始皇|禹会村|良渚|河姆渡|郑州商都|汉函谷关|大河村|殷墟|石峧|云中郡|牛河梁|楼兰|交河|甲渠|汉庄城|冠宁|姜女石|汉文帝|汉墓|玉门关|阳关|炭河里|江村大墓|兵马俑')
+    # The walls of the Jin (12th century) and the Ming are drawn in another colour.
+    elif r['type']=='city_wall' and re.search('长城|Great Wall|城墙体',name):later+=lines(r['shape'])
+old=re.compile(r'秦咸阳城|阿房宫|未央宫|金沙遗址博|薄太后|窦皇后陵|里耶|城头山|兔子山|屈家岭|石家河|盘龙城|海昏侯|秦始皇|禹会村|良渚|河姆渡|郑州商都|汉函谷关|大河村|殷墟|石峧|云中郡|牛河梁|楼兰|交河|甲渠|汉庄城|冠宁|姜女石|汉文帝|汉墓|玉门关|阳关|炭河里|江村大墓|兵马俑|故城|城址|古墓|墓群|考古遗址|大明宫|大慈恩寺|台藏塔|太和城|固城|祭伯|九原岗|李范村')
+modern=re.compile('烈士|学|厂|惨案|管理|清城墙|铜官窑|御窑|元中都|卫城|八塔台')
 better={'秦咸阳城遗址保护区':'Xianyang','阿房宫考古遗址公园':'Epang Palace','西汉薄太后陵':'Tomb of Empress Dowager Bo','窦皇后陵':'Tomb of Empress Dou',
-'汉文帝霸陵（江村大墓）':'Tomb of Emperor Wen','秦始皇帝陵':'Tomb of the First Emperor','秦始皇帝陵博物院丽山园':'','秦始皇兵马俑博物馆':'Terracotta Army'}
+'汉文帝霸陵（江村大墓）':'Tomb of Emperor Wen','秦始皇帝陵':'Tomb of the First Emperor','秦始皇帝陵博物院丽山园':'','秦始皇兵马俑博物馆':'Terracotta Army',
+'大明宫国家遗址公园':'Daming Palace · Tang','唐大慈恩寺遗址公园':"Daci'en Temple · Tang",'统万城国家考古遗址公园':'Tongwancheng','高昌故城 قوچۇ قەدىمىي شەھىرى':'Gaochang','阿斯塔那古墓群':'Astana Cemetery','洋海墓群':'Yanghai Cemetery',
+'殷墟宫殿宗庙遗址':'Yinxu · palaces and temples','良渚国家考古遗址公园':'Liangzhu','盘龙城国家考古遗址公园':'Panlongcheng','石峁国家考古遗址公园':'Shimao','金沙遗址博物馆':'Jinsha',
+'郑州商都国家考古遗址公园':'Zhengzhou · Shang city','大河村国家考古遗址公园':'Dahecun','牛河梁国家考古遗址公园':'Niuheliang','城头山国家考古遗址公园':'Chengtoushan','石家河国家考古遗址公园':'Shijiahe','屈家岭国家考古遗址公园':'Qujialing','河姆渡遗址':'Hemudu','汉函谷关遗址':'Han Hangu Pass','南昌汉代海昏侯国国家考古遗址公园':'Tomb of the Marquis of Haihun','里耶古城遗址':'Liye','云中郡故城遗址':'Yunzhong','交河故城':'Jiaohe','楼兰故城遗址':'Loulan'}
 def label(name,shape,kind):
     if not name:return
     at,area=shape.representative_point(),shape.area*1.03e10
     labels.append([0 if area>9000 else 1 if area>1500 else 2,round(at.x,6),round(at.y,6),name,kind,round((shape.bounds[2]-shape.bounds[0])*.45,6)])
 seen=[]
 for r in rows:
-    if not old.search(r['name']) or r['shape'].geom_type=='Point' or r['type']=='city_wall' and '长城' in r['name']:continue
+    if not old.search(r['name']) or modern.search(r['name']) or r['shape'].geom_type=='Point' or r['type']=='city_wall' and '长城' in r['name']:continue
     s,kind=r['shape'],'n' if re.search('陵|墓',r['name']) else 'x'
     if polygons(s) and any(shapely.hausdorff_distance(s,o)<2e-4 for o in seen):continue
     if polygons(s):
@@ -353,6 +447,15 @@ for file in sorted(overture.glob('b_*.parquet')):
         if r['name'] not in pits or not r['osm']:continue
         kind='x' if 'Pit' in pits[r['name']] else 'p'
         marks.append([kind,square(r['shape']) if kind=='p' else r['shape']]);label(pits[r['name']],r['shape'],kind)
+# Whole ground plans: the Forbidden City, the Temple of Heaven and the temple of Confucius in Qufu.
+halls={'太和殿':'Hall of Supreme Harmony','中和殿':'Hall of Central Harmony','保和殿':'Hall of Preserving Harmony','乾清宫':'Palace of Heavenly Purity','坤宁宫':'Palace of Earthly Tranquility','养心殿':'Hall of Mental Cultivation','午门':'Meridian Gate','神武门':'Gate of Divine Might','东华门':'East Glorious Gate','西华门':'West Glorious Gate','太和门':'Gate of Supreme Harmony',
+'祈年殿':'Hall of Prayer for Good Harvests','皇穹宇':'Imperial Vault of Heaven','圜丘':'Circular Mound Altar','大成殿':'Hall of Great Perfection','奎文阁':'Kuiwen Pavilion','大成门':'Gate of Great Perfection'}
+for file,area,every in (('b_gugong',box(116.3857,39.9110,116.3962,39.9212),True),('b_gugong',box(116.398,39.873,116.415,39.8885),False),('b_qufu',box(116.9832,35.592,116.9858,35.5985),True)):
+    for r in features(file):
+        if not area.covers(r['shape']) or not (every or re.search('[殿门宇丘]$',r['name'])):continue
+        if r['shape'].area*1e10<60:continue
+        marks.append(['t' if area.bounds[1]<39.9 else 'b',r['shape']])
+        if r['name'] in halls:label(halls[r['name']],r['shape'],'b')
 # Earth mounds of the emperors: name, approximate centre from Wikidata, width and height of the base in metres.
 # The centre moves to the highest point of the terrain nearby.
 mounds=[('Tomb of the First Emperor',109.2540,34.3814,350,345),('Maoling · Emperor Wu',108.5696,34.3383,231,234),('Changling · Emperor Gaozu',108.8765,34.4348,165,145),('Tomb of Empress Lü',108.8812,34.4339,155,135),
@@ -379,14 +482,15 @@ def save(name,data):
     text=json.dumps(data,ensure_ascii=False,separators=(',',':'))
     (out/f'{name}.json').write_text(text);print(name,len(text)//1024,'KB')
 # For the overview, short remains of the wall that follow each other become one line.
-joined=unary_union(ramparts).buffer(.02)
-long=[]
-for p in polygons(joined):
-    points=np.concatenate([shapely.get_coordinates(l) for l in ramparts if p.intersects(l)])
-    points=points[np.argsort(points[:,0])]
-    bins=np.unique(np.floor(points[:,0]/.03),return_index=True)[1]
-    line=[tuple(g.mean(0)) for g in np.split(points,bins[1:])]
-    if len(line)>1:long.append(LineString(line))
-save('map',{'river':rings(river,.004,2000,4e-4),'canals':strokes(streams,.008,2000,.3),'roads':strokes(ways,.012,2000),'ramparts':strokes(long,.004,2000),'places':places,'regions':areas})
-save('detail',{'river':rings(river,.0005,20000,1e-5),'canals':strokes(streams,.001,20000),'roads':strokes(ways,.002,20000),'ramparts':strokes(ramparts,.0001,20000),
+def chain(sections):
+    long=[]
+    for p in polygons(unary_union(sections).buffer(.02)):
+        points=np.concatenate([shapely.get_coordinates(l) for l in sections if p.intersects(l)])
+        points=points[np.argsort(points[:,0])]
+        bins=np.unique(np.floor(points[:,0]/.03),return_index=True)[1]
+        line=[tuple(g.mean(0)) for g in np.split(points,bins[1:])]
+        if len(line)>1:long.append(LineString(line))
+    return long
+save('map',{'river':rings(river,.004,2000,4e-4),'canals':strokes(streams,.008,2000,.3),'roads':strokes(ways,.012,2000),'ramparts':strokes(chain(ramparts),.004,2000),'causeways':strokes(later,.004,2000,.02),'places':places,'regions':areas,'steps':[4,8,18,40,85]})
+save('detail',{'river':rings(river,.0005,20000,1e-5),'canals':strokes(streams,.001,20000),'roads':strokes(ways,.002,20000),'ramparts':strokes(ramparts,.0001,20000),'causeways':strokes(later,.0003,20000),
     'marks':[[k,rings(s,1e-6,1e6)] for k,s in marks],'walls':[pack(l.simplify(5e-6).coords,1e6) for l in walls],'labels':labels})
