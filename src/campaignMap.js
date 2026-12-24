@@ -8,7 +8,7 @@ import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
 // same boxes, so that names below keep clear. map.controls offers one button for each campaign.
 // words replaces the heading and the names of the kinds, for routes that are not only campaigns.
 const halo='#fbf5e4'
-const dashes={r:[9,6],s:[2,6]}
+const dashes={r:[9,6],s:[2,6],l:[14,5]}
 // Turns the places of a route into a smooth line through all of them.
 export function smooth(points,steps=7){
   const n=points.length/2,out=[]
@@ -49,9 +49,10 @@ export function lanes(routes){
   })
 }
 
-const terms={heading:['Campaigns','Feldzüge'],a:['Advance','Vormarsch'],r:['Retreat','Rückzug'],s:['By sea','Zur See'],f:['Front','Front']}
-const signs={a:'━▶',r:'╍▶',s:'┈▶',f:'━━'}
-export function campaignMap(draw,file,words){
+const terms={heading:['Campaigns','Feldzüge'],a:['Advance','Vormarsch'],r:['Retreat','Rückzug'],s:['By sea','Zur See'],l:['By air','Aus der Luft'],f:['Front','Front']}
+const signs={a:'━▶',r:'╍▶',s:'┈▶',l:'━ ━▶',f:'━━'}
+// Set most to leave the map clear while more campaigns than that are visible and none is chosen.
+export function campaignMap(draw,file,most=Infinity,words={}){
   const named={...terms,...words}
   let data,loading,focus=null,buttons=[]
   const at=[0,0,0]
@@ -72,7 +73,9 @@ export function campaignMap(draw,file,words){
   // A chosen campaign stays alone on the map until the visible years change.
   function visible(years){
     if(focus&&years&&focus.span&&(years[0]!==focus.span[0]||years[1]!==focus.span[1]))pick(null)
-    return focus?[focus.campaign]:data.campaigns.filter(c=>!years||overlaps(c.years,years))
+    if(focus)return [focus.campaign]
+    const all=data.campaigns.filter(c=>!years||overlaps(c.years,years))
+    return all.length>most?[]:all
   }
   function pick(next){
     focus=next

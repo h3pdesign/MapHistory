@@ -16,7 +16,7 @@ function mark(notes){
 }
 export function renaissanceMap(draw){
   const land=medievalMap(draw,{folder:'renaissance',about,mark})
-  const routes=campaignMap(draw,'renaissance',{heading:['Journeys and wars','Reisen und Kriege'],a:['By land','Zu Land']})
+  const routes=campaignMap(draw,'renaissance',6,{heading:['Journeys and wars','Reisen und Kriege'],a:['By land','Zu Land']})
   return {
     load:()=>Promise.all([land.load(),routes.load()]),
     base(ctx,view){land.base(ctx,view);routes.base(ctx,view)},
