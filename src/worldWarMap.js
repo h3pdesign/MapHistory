@@ -1,0 +1,82 @@
+import {language} from './i18n.js'
+import {campaignMap} from './campaignMap.js'
+import {begin,free,read,shape,strength,vector,write} from './vectorMap.js'
+
+// The world at the start of a world war with its fronts and campaigns. States take the colour of
+// their side from the year in which they entered the war.
+// scripts/worldwars.py builds the borders in public/<id>, scripts/campaigns.py the campaigns.
+const tints={C:'#a5714a',E:'#5b8bd0',R:'#58a874',X:'#8f7466',J:'#dc9438',W:'#5b8bd0',S:'#d5605c',N:'#6fae58'}
+const neutral='#efe6c6',ink={border:'#5d4034',text:'#4a2c20',halo:'#fbf5e4'}
+export function worldWarMap(draw,id,start){
+  const campaigns=campaignMap(draw,id),at=[0,0,0],spot=new Float32Array(3)
+  let states,detail,loading,wanted=false
+  function load(){
+    return loading??=Promise.all([read(id+'/map'),campaigns.load()]).then(([data])=>{
+      states=data.states.map(([en,de,lon,lat,side,year,rings])=>{
+        const lines=rings.map(r=>shape(r,1000))
+        return {names:[en,de],at:[lon,lat],side,year,rings:lines,reach:Math.max(0,...lines.map(r=>r.reach))}
+      })
+    }).catch(error=>{loading=null;throw error})
+  }
+  // Fine coasts and borders follow once the overview would look angular.
+  function refine(){
+    if(wanted)return
+    wanted=true
+    read(id+'/detail').then(data=>{detail=data.map(rings=>rings.map(r=>shape(r,10000)));draw()}).catch(()=>{})
+  }
+  const joined=(s,years)=>s.year&&(!years||s.year<=years[1])
+  function base(ctx,view){
+    if(!states)return
+    const {size,seen,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha)
+    if(size>22)refine()
+    const fine=size>22&&detail
+    ctx.save()
+    ctx.lineJoin=ctx.lineCap='round'
+    states.forEach((s,i)=>{
+      const rings=(fine?detail[i]:s.rings).filter(seen)
+      if(!rings.length)return
+      ctx.beginPath()
+      rings.forEach(ring)
+      ctx.globalAlpha=alpha*.42;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
+      ctx.globalAlpha=alpha*.6;ctx.fillStyle=joined(s,view.years)?tints[s.side]:neutral;ctx.fill('evenodd')
+      ctx.globalAlpha=solid*.75;ctx.strokeStyle=ink.border;ctx.lineWidth=size>22?1.1:.7;ctx.stroke()
+    })
+    ctx.restore()
+    campaigns.base(ctx,view)
+  }
+  function places(ctx,view,boxes=[]){
+    if(!states)return
+    const taken=[...boxes]
+    campaigns.places(ctx,view,taken)
+    const {size,place}=begin(ctx,view),{globe,w,h}=view,german=Number(language==='de'),solid=strength(view.alpha)
+    ctx.save()
+    ctx.textBaseline='middle';ctx.textAlign='center';ctx.lineJoin='round'
+    const near=Math.max(0,Math.log2(size/6)),letters=Math.min(20,9+near*2)
+    if('letterSpacing' in ctx)ctx.letterSpacing=letters*.12+'px'
+    for(const s of states){
+      if(!s.names[german])continue
+      vector(...s.at,globe,spot,0);place(spot,0,at)
+      const [x,y,z]=at,room=s.reach*size*1.3
+      if(z<.1||x<0||x>w||y<0||y>h||room<30)continue
+      const text=s.names[german].toUpperCase()
+      ctx.font=`600 ${letters}px Georgia,"Times New Roman",serif`
+      const words=ctx.measureText(text).width>room*.8?text.split(' '):[text],wide=Math.max(...words.map(word=>ctx.measureText(word).width))
+      if(wide>room*1.2)continue
+      // States that stayed out at first show when they entered.
+      const when=joined(s,view.years)&&s.year>start?(german?'ab ':'from ')+s.year:''
+      const line=letters*1.15,tall=words.length*line+(when?line:0)
+      for(const shift of [0,.1,-.1,.2,-.2]){
+        const top=y-tall/2-shift*room,box=[x-wide/2-2,top,x+wide/2+2,top+tall]
+        if(!free(taken,box))continue
+        taken.push(box)
+        ctx.globalAlpha=solid*.9
+        words.forEach((word,i)=>write(ctx,word,x,top+(i+.5)*line,ink.text,ink.halo,2.6))
+        if(when){ctx.font=`italic ${letters*.85}px Georgia,"Times New Roman",serif`;write(ctx,when,x,top+(words.length+.5)*line,ink.text,ink.halo,2.6)}
+        break
+      }
+    }
+    if('letterSpacing' in ctx)ctx.letterSpacing='0px'
+    ctx.restore()
+  }
+  return {load,base,places,controls:campaigns.controls}
+}

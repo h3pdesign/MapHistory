@@ -1,0 +1,137 @@
+side C | #4a4037 | Central Powers | Mittelmächte
+side E | #1c5a9e | Entente and Allies | Entente und Verbündete
+side R | #2f7a4a | Russia | Russland
+
+= west1914 | 1914-1914 | 4.2,49.6,22 | Western Front 1914 | Westfront 1914
+C a | German First Army | Deutsche 1. Armee | 4 Aug – 5 Sep 1914 | 4. Aug. – 5. Sept. 1914 | Aachen 6.08,50.78; Liège 5.57,50.63; Brussels 4.35,50.85; Mons 3.95,50.45; Le Cateau 3.54,50.10; Péronne 2.93,49.93; Compiègne 2.83,49.42; Meaux 2.88,48.96
+C a | German Second and Third Armies | Deutsche 2. und 3. Armee | Aug – Sep 1914 | Aug. – Sept. 1914 | Malmedy 6.03,50.43; Namur 4.87,50.47; Charleroi 4.44,50.41; Saint-Quentin 3.29,49.85; Montmirail 3.54,48.87
+E a | French attack in Lorraine | Französischer Angriff in Lothringen | Aug 1914 | Aug. 1914 | Nancy 6.18,48.69; Sarrebourg 7.05,48.73
+E a | French attack in Alsace | Französischer Angriff im Elsass | Aug 1914 | Aug. 1914 | Belfort 6.86,47.64; Mulhouse 7.34,47.75
+E s | British Expeditionary Force | Britisches Expeditionskorps | Aug 1914 | Aug. 1914 | Southampton -1.40,50.88; Le Havre 0.11,49.49
+E a | British advance to Mons | Britischer Vormarsch nach Mons | Aug 1914 | Aug. 1914 | Le Havre 0.11,49.49; Amiens 2.30,49.89; Maubeuge 3.97,50.28; Mons 3.95,50.45
+E r | Retreat from Mons | Rückzug von Mons | 24 Aug – 5 Sep 1914 | 24. Aug. – 5. Sept. 1914 | Mons 3.95,50.45; Le Cateau 3.54,50.10; Saint-Quentin 3.29,49.85; Soissons 3.32,49.38; Coulommiers 3.09,48.81
+E a | Counter-attack on the Marne | Gegenangriff an der Marne | 5–12 Sep 1914 | 5.–12. Sept. 1914 | Paris 2.35,48.86; Meaux 2.88,48.96; Château-Thierry 3.40,49.04; Soissons 3.32,49.38
+C a | Race to the Sea | Wettlauf zum Meer | Sep – Nov 1914 | Sept. – Nov. 1914 | Noyon 3.00,49.58; Péronne 2.93,49.93; Arras 2.78,50.29; Lille 3.06,50.63; Ypres 2.89,50.85
+C f | Trench line, end of 1914 | Stellungskrieg, Ende 1914 | Dec 1914 | Dez. 1914 | Nieuwpoort 2.75,51.14; Diksmuide 2.87,51.03; Ypres 2.89,50.85; Armentières 2.88,50.69; Lens 2.83,50.43; Arras 2.78,50.29; Albert 2.65,50.00; Roye 2.79,49.70; Noyon 3.00,49.58; Soissons 3.32,49.38; Reims 4.03,49.26; Verdun 5.38,49.16; Saint-Mihiel 5.54,48.89; Pont-à-Mousson 6.06,48.90; Seille 6.45,48.75; Badonviller 6.89,48.50; Saint-Dié 6.95,48.29; Thann 7.10,47.81; Pfetterhouse 7.17,47.50
+
+= east1914 | 1914-1914 | 22.5,51.8,9 | Eastern Front 1914 | Ostfront 1914
+R a | Russian First Army | Russische 1. Armee | Aug 1914 | Aug. 1914 | Kaunas 23.90,54.90; Gumbinnen 22.20,54.59; Insterburg 21.81,54.63
+R a | Russian Second Army | Russische 2. Armee | Aug 1914 | Aug. 1914 | Warsaw 21.01,52.23; Ostrołęka 21.57,53.08; Neidenburg 20.43,53.36; Tannenberg 20.10,53.50
+C a | German Eighth Army | Deutsche 8. Armee | Aug – Sep 1914 | Aug. – Sept. 1914 | Tannenberg 20.10,53.50; Lötzen 21.76,54.03; Gumbinnen 22.20,54.59
+C a | Austro-Hungarian First Army | Österreichisch-ungarische 1. Armee | Aug 1914 | Aug. 1914 | Kraków 19.94,50.06; Kraśnik 22.22,50.92; Lublin 22.57,51.25
+C a | Austro-Hungarian Fourth Army | Österreichisch-ungarische 4. Armee | Aug 1914 | Aug. 1914 | Przemyśl 22.77,49.78; Zamość 23.25,50.72
+R a | Russian advance through Galicia | Russischer Vormarsch durch Galizien | Aug – Nov 1914 | Aug. – Nov. 1914 | Rivne 26.25,50.62; Lemberg (Lviv) 24.03,49.84; Przemyśl 22.77,49.78; Tarnów 20.99,50.01
+R a | Brusilov's Eighth Army | Brussilows 8. Armee | Aug – Sep 1914 | Aug. – Sept. 1914 | Proskuriv 26.99,49.42; Ternopil 25.59,49.55; Halych 24.73,49.12; Lemberg (Lviv) 24.03,49.84
+C a | German Ninth Army | Deutsche 9. Armee | Nov 1914 | Nov. 1914 | Toruń 18.60,53.01; Łódź 19.46,51.77
+C f | Front, end of 1914 | Front, Ende 1914 | Dec 1914 | Dez. 1914 | Tilsit 21.89,55.08; Gumbinnen 22.20,54.59; Lötzen 21.76,54.03; Mława 20.38,53.11; Łowicz 19.94,52.11; Rawa 20.25,51.77; Kielce 20.63,50.87; Tarnów 20.99,50.01; Gorlice 21.16,49.66; Dukla 21.68,49.56; Uzhok Pass 22.86,48.98; Kolomyia 25.04,48.53; Czernowitz 25.94,48.29
+
+= east1915 | 1915-1915 | 24,52.5,8 | Eastern Front 1915 | Ostfront 1915
+C a | Breakthrough at Gorlice–Tarnów | Durchbruch bei Gorlice-Tarnów | 2 May – 22 Jun 1915 | 2. Mai – 22. Juni 1915 | Gorlice 21.16,49.66; Dukla 21.68,49.56; Przemyśl 22.77,49.78; Lemberg (Lviv) 24.03,49.84
+C a | Mackensen turns north | Mackensen schwenkt nach Norden | Jul – Sep 1915 | Juli – Sept. 1915 | Lemberg (Lviv) 24.03,49.84; Zamość 23.25,50.72; Chełm 23.47,51.14; Brest-Litovsk 23.69,52.10; Pinsk 26.10,52.12
+C a | Narew offensive | Narew-Offensive | Jul – Aug 1915 | Juli – Aug. 1915 | Mława 20.38,53.11; Przasnysz 20.88,53.02; Warsaw 21.01,52.23; Białystok 23.16,53.13; Grodno 23.83,53.68
+C a | Advance on Vilnius | Vormarsch auf Wilna | Jul – Sep 1915 | Juli – Sept. 1915 | Tilsit 21.89,55.08; Šiauliai 23.32,55.93; Kaunas 23.90,54.90; Vilnius 25.28,54.69
+C a | Advance into Courland | Vormarsch nach Kurland | Apr – Aug 1915 | April – Aug. 1915 | Memel (Klaipėda) 21.14,55.71; Liepāja 21.01,56.51; Jelgava 23.71,56.65
+R r | Russian Great Retreat | Großer Rückzug der Russen | May – Sep 1915 | Mai – Sept. 1915 | Łódź 19.46,51.77; Warsaw 21.01,52.23; Brest-Litovsk 23.69,52.10; Baranavichy 26.01,53.13
+C f | Front, end of 1915 | Front, Ende 1915 | Oct – Dec 1915 | Okt. – Dez. 1915 | Ķemeri 23.49,56.94; Jelgava 23.71,56.65; Jēkabpils 25.86,56.50; Daugavpils 26.54,55.87; Pastavy 26.84,55.12; Smarhon 26.39,54.48; Baranavichy 26.01,53.13; Pinsk 26.10,52.12; Chartorysk 25.88,51.22; Dubno 25.74,50.42; Buchach 25.39,49.06; Czernowitz 25.94,48.29
+
+= east1916 | 1916-1917 | 25.5,51,8 | Eastern Front 1916–1917 | Ostfront 1916–1917
+R a 1916 | Brusilov offensive: towards Kovel | Brussilow-Offensive: Richtung Kowel | Jun – Aug 1916 | Juni – Aug. 1916 | Rivne 26.25,50.62; Lutsk 25.34,50.75; Kovel 24.71,51.22
+R a 1916 | Brusilov offensive: Brody | Brussilow-Offensive: Brody | Jun – Jul 1916 | Juni – Juli 1916 | Dubno 25.74,50.42; Brody 25.15,50.08
+R a 1916 | Brusilov offensive: Bukovina | Brussilow-Offensive: Bukowina | Jun – Aug 1916 | Juni – Aug. 1916 | Kamianets-Podilskyi 26.58,48.68; Czernowitz 25.94,48.29; Kolomyia 25.04,48.53; Stanislau (Ivano-Frankivsk) 24.71,48.92
+R a 1917 | Kerensky offensive | Kerenski-Offensive | Jul 1917 | Juli 1917 | Stanislau (Ivano-Frankivsk) 24.71,48.92; Kalush 24.37,49.03
+C a 1917 | German counter-attack | Deutscher Gegenangriff | Jul – Aug 1917 | Juli – Aug. 1917 | Zolochiv 24.90,49.81; Ternopil 25.59,49.55; Husiatyn 26.21,49.07
+C a 1917 | Capture of Riga | Einnahme von Riga | 1–3 Sep 1917 | 1.–3. Sept. 1917 | Jelgava 23.71,56.65; Ikšķile 24.50,56.84; Riga 24.11,56.95
+C f 1916 | Front, August 1916 | Front, August 1916 | Aug 1916 | Aug. 1916 | Ķemeri 23.49,56.94; Jelgava 23.71,56.65; Jēkabpils 25.86,56.50; Daugavpils 26.54,55.87; Pastavy 26.84,55.12; Smarhon 26.39,54.48; Baranavichy 26.01,53.13; Pinsk 26.10,52.12; Lutsk 25.34,50.75; Brody 25.15,50.08; Berezhany 24.94,49.45; Stanislau (Ivano-Frankivsk) 24.71,48.92; Vatra Dornei 25.36,47.35
+
+= east1918 | 1918-1918 | 30,52,6 | Advance into Russia 1918 | Vormarsch nach Russland 1918
+C a | Advance to Narva | Vormarsch auf Narwa | Feb – Mar 1918 | Feb. – März 1918 | Riga 24.11,56.95; Valga 26.05,57.78; Tartu 26.72,58.38; Narva 28.19,59.38
+C a | Advance to Pskov | Vormarsch auf Pleskau | Feb 1918 | Feb. 1918 | Daugavpils 26.54,55.87; Pskov 28.33,57.82
+C a | Advance through Belarus | Vormarsch durch Belarus | Feb – Mar 1918 | Feb. – März 1918 | Vilnius 25.28,54.69; Minsk 27.56,53.90; Mahilyow 30.33,53.90
+C a | Advance on Kyiv and Rostov | Vormarsch auf Kiew und Rostow | Feb – May 1918 | Feb. – Mai 1918 | Kovel 24.71,51.22; Rivne 26.25,50.62; Zhytomyr 28.66,50.25; Kyiv 30.52,50.45; Kharkiv 36.23,49.99; Rostov 39.70,47.23
+C a | Austro-Hungarian advance to Odesa | Österreichisch-ungarischer Vormarsch nach Odessa | Feb – Mar 1918 | Feb. – März 1918 | Ternopil 25.59,49.55; Vinnytsia 28.47,49.23; Odesa 30.73,46.48
+C a | Advance into Crimea | Vormarsch auf die Krim | Apr 1918 | April 1918 | Kherson 32.62,46.64; Simferopol 34.10,44.95
+C f | Occupied area, May 1918 | Besetztes Gebiet, Mai 1918 | May 1918 | Mai 1918 | Narva 28.19,59.38; Pskov 28.33,57.82; Polatsk 28.77,55.49; Orsha 30.42,54.51; Homel 30.98,52.44; Belgorod 36.59,50.60; Rostov 39.70,47.23
+
+= balkans1914 | 1914-1915 | 20.8,43.6,13 | Serbia 1914–1915 | Serbien 1914–1915
+C a 1914 | Austro-Hungarian invasions | Österreichisch-ungarische Angriffe | Aug – Nov 1914 | Aug. – Nov. 1914 | Bijeljina 19.21,44.76; Šabac 19.69,44.75; Valjevo 19.89,44.27; Gornji Milanovac 20.46,44.02
+E a 1914 | Serbian counter-attack | Serbischer Gegenangriff | 3–15 Dec 1914 | 3.–15. Dez. 1914 | Gornji Milanovac 20.46,44.02; Valjevo 19.89,44.27; Belgrade 20.46,44.82
+C a 1915 | Mackensen crosses the Danube | Mackensen überschreitet die Donau | Oct – Nov 1915 | Okt. – Nov. 1915 | Belgrade 20.46,44.82; Kragujevac 20.92,44.01; Kruševac 21.33,43.58
+C a 1915 | Bulgarian First Army | Bulgarische 1. Armee | Oct – Nov 1915 | Okt. – Nov. 1915 | Sofia 23.32,42.70; Pirot 22.59,43.15; Niš 21.90,43.32
+C a 1915 | Bulgarian Second Army | Bulgarische 2. Armee | Oct – Nov 1915 | Okt. – Nov. 1915 | Kyustendil 22.69,42.28; Kumanovo 21.71,42.13; Skopje 21.43,42.00; Prizren 20.74,42.21
+E r 1915 | Serbian retreat through Albania | Serbischer Rückzug durch Albanien | Nov 1915 – Jan 1916 | Nov. 1915 – Jan. 1916 | Kruševac 21.33,43.58; Pristina 21.17,42.66; Prizren 20.74,42.21; Shkodër 19.51,42.07; Durrës 19.45,41.32
+E s 1915 | Evacuation to Corfu | Evakuierung nach Korfu | Dec 1915 – Feb 1916 | Dez. 1915 – Feb. 1916 | Durrës 19.45,41.32; Corfu 19.92,39.62
+E a 1915 | Allied advance up the Vardar | Alliierter Vormarsch am Vardar | Oct – Dec 1915 | Okt. – Dez. 1915 | Thessaloniki 22.94,40.64; Krivolak 22.12,41.53
+
+= balkans1916 | 1916-1918 | 23.5,43.4,11 | Balkans and Romania 1916–1918 | Balkan und Rumänien 1916–1918
+C a 1916 | Conquest of Montenegro | Eroberung Montenegros | Jan 1916 | Jan. 1916 | Kotor 18.77,42.42; Cetinje 18.92,42.39; Podgorica 19.26,42.44; Shkodër 19.51,42.07
+E a 1916 | Romanian attack on Transylvania | Rumänischer Angriff auf Siebenbürgen | Aug – Sep 1916 | Aug. – Sept. 1916 | Ploiești 26.02,44.94; Brașov 25.61,45.65; Sibiu 24.15,45.80
+C a 1916 | German Ninth Army | Deutsche 9. Armee | Sep – Dec 1916 | Sept. – Dez. 1916 | Sibiu 24.15,45.80; Petroșani 23.37,45.42; Craiova 23.80,44.32; Bucharest 26.10,44.43
+C a 1916 | Advance through Dobruja | Vormarsch durch die Dobrudscha | Sep – Oct 1916 | Sept. – Okt. 1916 | Dobrich 27.83,43.57; Constanța 28.63,44.17; Cernavodă 28.03,44.34
+C a 1916 | Mackensen crosses the Danube | Mackensen überschreitet die Donau | Nov – Dec 1916 | Nov. – Dez. 1916 | Svishtov 25.35,43.62; Bucharest 26.10,44.43; Focșani 27.18,45.70
+E a 1916 | Allied advance to Monastir | Alliierter Vormarsch nach Monastir | Sep – Nov 1916 | Sept. – Nov. 1916 | Thessaloniki 22.94,40.64; Florina 21.41,40.78; Monastir (Bitola) 21.33,41.03
+E a 1918 | Breakthrough at Dobro Pole | Durchbruch bei Dobro Pole | 15 Sep – 1 Nov 1918 | 15. Sept. – 1. Nov. 1918 | Dobro Pole 21.88,41.17; Veles 21.78,41.72; Skopje 21.43,42.00; Niš 21.90,43.32; Belgrade 20.46,44.82
+C f | Macedonian front | Mazedonienfront | 1916–1918 | 1916–1918 | Vlorë 19.49,40.47; Pogradec 20.65,40.90; Monastir (Bitola) 21.33,41.03; Dobro Pole 21.88,41.17; Doiran 22.72,41.21; Serres 23.55,41.09; Struma mouth 23.96,40.79
+C f 1917 | Romanian front, 1917 | Rumänische Front, 1917 | 1917 | 1917 | Vatra Dornei 25.36,47.35; Oituz Pass 26.60,46.13; Mărășești 27.23,45.88; Galați 28.05,45.44; Tulcea 28.79,45.18
+
+= italy | 1915-1918 | 12.3,46,24 | Italian Front 1915–1918 | Italienfront 1915–1918
+E a 1915-1917 | Battles of the Isonzo | Isonzoschlachten | Jun 1915 – Sep 1917 | Juni 1915 – Sept. 1917 | Palmanova 13.31,45.91; Gorizia 13.62,45.94
+C a 1916 | Asiago offensive | Südtiroloffensive | May – Jun 1916 | Mai – Juni 1916 | Trento 11.12,46.07; Asiago 11.51,45.88
+C a 1917 | Breakthrough at Caporetto | Durchbruch bei Karfreit | Oct – Nov 1917 | Okt. – Nov. 1917 | Caporetto (Kobarid) 13.58,46.25; Cividale 13.43,46.09; Udine 13.23,46.06; Codroipo 12.98,45.96; Piave 12.25,45.85
+E a 1918 | Vittorio Veneto: to Belluno | Vittorio Veneto: nach Belluno | Oct – Nov 1918 | Okt. – Nov. 1918 | Treviso 12.24,45.67; Piave 12.25,45.85; Vittorio Veneto 12.30,45.99; Belluno 12.22,46.14
+E a 1918 | Advance to Udine and Trieste | Vormarsch nach Udine und Triest | Nov 1918 | Nov. 1918 | Piave 12.25,45.85; Udine 13.23,46.06; Trieste 13.77,45.65
+E a 1918 | Advance to Trento | Vormarsch nach Trient | Nov 1918 | Nov. 1918 | Asiago 11.51,45.88; Trento 11.12,46.07
+C f 1915-1917 | Front, 1915–1917 | Front, 1915–1917 | 1915–1917 | 1915–1917 | Stelvio Pass 10.45,46.53; Riva 10.84,45.89; Rovereto 11.04,45.89; Asiago 11.51,45.88; Cortina 12.14,46.54; Caporetto (Kobarid) 13.58,46.25; Gorizia 13.62,45.94; Monfalcone 13.53,45.81
+C f 1917-1918 | Front on the Piave | Front am Piave | Nov 1917 – Oct 1918 | Nov. 1917 – Okt. 1918 | Stelvio Pass 10.45,46.53; Riva 10.84,45.89; Rovereto 11.04,45.89; Asiago 11.51,45.88; Monte Grappa 11.80,45.87; Piave 12.25,45.85; Piave mouth 12.68,45.53
+
+= ottoman | 1914-1918 | 39,36,6 | Ottoman fronts 1914–1918 | Osmanische Fronten 1914–1918
+C a 1914-1915 | Ottoman attack on Sarıkamış | Osmanischer Angriff auf Sarıkamış | Dec 1914 – Jan 1915 | Dez. 1914 – Jan. 1915 | Erzurum 41.27,39.91; Oltu 41.99,40.55; Sarıkamış 42.59,40.34
+C a 1915 | Attack on the Suez Canal | Angriff auf den Suezkanal | Jan – Feb 1915 | Jan. – Feb. 1915 | Beersheba 34.79,31.25; Ismailia 32.27,30.60
+E s 1915 | Landings at Gallipoli | Landungen auf Gallipoli | 25 Apr 1915 | 25. April 1915 | Alexandria 29.92,31.20; Moudros 25.27,39.87; Cape Helles 26.18,40.05
+E s 1915 | Landings at Anzac and Suvla | Landungen bei Anzac und Suvla | Apr – Aug 1915 | April – Aug. 1915 | Moudros 25.27,39.87; Suvla Bay 26.24,40.30
+E a 1914-1915 | Advance up the Tigris | Vormarsch am Tigris | Nov 1914 – Nov 1915 | Nov. 1914 – Nov. 1915 | Fao 48.47,29.98; Basra 47.78,30.51; Amara 47.15,31.84; Kut al-Amara 45.82,32.51; Ctesiphon 44.58,33.09
+E r 1915 | Retreat to Kut | Rückzug nach Kut | Nov – Dec 1915 | Nov. – Dez. 1915 | Ctesiphon 44.58,33.09; Kut al-Amara 45.82,32.51
+R a 1916 | Russian advance to Erzincan | Russischer Vormarsch nach Erzincan | Jan – Jul 1916 | Jan. – Juli 1916 | Kars 43.10,40.60; Köprüköy 41.87,39.97; Erzurum 41.27,39.91; Erzincan 39.49,39.75
+R a 1916 | Russian advance to Trabzon | Russischer Vormarsch nach Trapezunt | Jan – Apr 1916 | Jan. – April 1916 | Batumi 41.64,41.64; Rize 40.52,41.02; Trabzon 39.72,41.00
+R a 1915-1916 | Russian advance to Bitlis | Russischer Vormarsch nach Bitlis | 1915–1916 | 1915–1916 | Yerevan 44.51,40.18; Van 43.38,38.50; Bitlis 42.11,38.40
+C f 1916-1917 | Caucasus front, late 1916 | Kaukasusfront, Ende 1916 | 1916–1917 | 1916–1917 | Tirebolu 38.82,41.01; Erzincan 39.49,39.75; Muş 41.49,38.73; Van 43.38,38.50
+E a 1916-1917 | Maude takes Baghdad | Maude nimmt Bagdad ein | Dec 1916 – Apr 1917 | Dez. 1916 – April 1917 | Amara 47.15,31.84; Kut al-Amara 45.82,32.51; Baghdad 44.38,33.33; Samarra 43.87,34.20
+E a 1916-1917 | Across the Sinai | Durch den Sinai | 1916–1917 | 1916–1917 | El Qantara 32.31,30.85; Romani 32.65,31.00; El Arish 33.80,31.13; Rafah 34.25,31.29; Gaza 34.46,31.50
+E a 1917 | Allenby takes Jerusalem | Allenby nimmt Jerusalem ein | Oct – Dec 1917 | Okt. – Dez. 1917 | Beersheba 34.79,31.25; Hebron 35.10,31.53; Jerusalem 35.23,31.78
+E a 1916-1918 | Arab Revolt | Arabischer Aufstand | 1916–1918 | 1916–1918 | Mecca 39.83,21.42; Yanbu 38.06,24.09; Al Wajh 36.45,26.23; Aqaba 35.01,29.53; Azraq 36.82,31.88; Daraa 36.10,32.62; Damascus 36.30,33.51
+C a 1918 | Ottoman advance to Baku | Osmanischer Vormarsch nach Baku | Feb – Sep 1918 | Feb. – Sept. 1918 | Erzincan 39.49,39.75; Erzurum 41.27,39.91; Kars 43.10,40.60; Alexandropol (Gyumri) 43.85,40.79; Ganja 46.36,40.68; Baku 49.87,40.41
+E a 1918 | Megiddo and the advance to Aleppo | Megiddo und Vormarsch nach Aleppo | 19 Sep – 25 Oct 1918 | 19. Sept. – 25. Okt. 1918 | Jaffa 34.75,32.05; Megiddo 35.18,32.58; Damascus 36.30,33.51; Homs 36.72,34.73; Aleppo 37.16,36.20
+E a 1918 | Advance to Mosul | Vormarsch nach Mossul | Oct – Nov 1918 | Okt. – Nov. 1918 | Samarra 43.87,34.20; Tikrit 43.68,34.61; Sharqat 43.23,35.51; Mosul 43.13,36.34
+
+= africa | 1914-1918 | 24,-7,2.6 | Africa 1914–1918 | Afrika 1914–1918
+E a 1914 | Conquest of Togo | Eroberung Togos | Aug 1914 | Aug. 1914 | Lomé 1.22,6.13; Kamina 1.15,7.50
+E a 1914-1916 | Cameroon: from the coast | Kamerun: von der Küste | Sep 1914 – Jan 1916 | Sept. 1914 – Jan. 1916 | Douala 9.70,4.05; Yaoundé 11.52,3.87
+E a 1915 | Cameroon: from Nigeria | Kamerun: aus Nigeria | 1915 | 1915 | Yola 12.46,9.20; Garoua 13.40,9.30; Ngaoundéré 13.58,7.32
+E a 1915 | Botha's northern force | Bothas Nordarmee | Jan – Jul 1915 | Jan. – Juli 1915 | Swakopmund 14.53,-22.68; Karibib 15.85,-21.94; Otavi 17.34,-19.64; Tsumeb 17.71,-19.24
+E a 1915 | Occupation of Windhoek | Einnahme von Windhuk | May 1915 | Mai 1915 | Karibib 15.85,-21.94; Windhoek 17.08,-22.56
+E a 1914-1915 | Advance from Lüderitz | Vormarsch von Lüderitzbucht | Sep 1914 – Apr 1915 | Sept. 1914 – April 1915 | Lüderitz 15.16,-26.65; Aus 16.26,-26.67; Keetmanshoop 18.13,-26.58; Gibeon 17.77,-25.13
+E a 1916 | Smuts in German East Africa | Smuts in Deutsch-Ostafrika | Mar – Aug 1916 | März – Aug. 1916 | Voi 38.56,-3.40; Moshi 37.34,-3.35; Korogwe 38.48,-5.16; Morogoro 37.66,-6.82
+E a 1916 | Belgian advance to Tabora | Belgischer Vormarsch nach Tabora | Apr – Sep 1916 | April – Sept. 1916 | Kigali 30.06,-1.94; Tabora 32.80,-5.02
+E a 1916 | Advance from Nyasaland | Vormarsch aus Njassaland | May – Aug 1916 | Mai – Aug. 1916 | Karonga 33.93,-9.93; Iringa 35.70,-7.77
+C r 1916-1918 | Lettow-Vorbeck's march | Zug Lettow-Vorbecks | Aug 1916 – Nov 1918 | Aug. 1916 – Nov. 1918 | Morogoro 37.66,-6.82; Mahiwa 39.30,-10.35; Ngomano 38.48,-11.43; Namacurra 37.02,-17.49; Songea 35.65,-10.68; Kasama 31.18,-10.21; Abercorn (Mbala) 31.37,-8.84
+
+= sea | 1914-1918 | 10,20,1 | War at sea and overseas 1914–1918 | Seekrieg und Übersee 1914–1918
+C s 1914 | East Asia Squadron | Ostasiengeschwader | Aug – Dec 1914 | Aug. – Dez. 1914 | Pagan 145.76,18.10; Majuro 171.2,7.10; Christmas Island 202.60,1.87; Marquesas 219.90,-8.9; Easter Island 250.60,-27.1; Coronel 286.10,-36.98; Cape Horn 292.50,-56.6; Falkland Islands 303.00,-52.8
+C s 1914 | Cruiser Emden | Kreuzer Emden | Aug – Nov 1914 | Aug. – Nov. 1914 | Pagan 145.76,18.10; Molucca Sea 126.5,0.5; Sunda Strait 105.2,-6.6; Madras (Chennai) 80.4,13.1; Penang 100.3,5.4; Cocos Islands 96.85,-12.15
+E s 1914 | Japanese landing at Tsingtao | Japanische Landung bei Tsingtau | Sep 1914 | Sept. 1914 | Nagasaki 129.8,32.7; Tsingtao (Qingdao) 120.38,36.07
+E s 1914 | First Australian and New Zealand convoy | Erster Konvoi aus Australien und Neuseeland | Nov – Dec 1914 | Nov. – Dez. 1914 | Albany 117.9,-35.05; Colombo 79.8,6.9; BabElMandeb 43.4,12.5; Suez 32.55,29.9
+E s 1916 | British Grand Fleet | Britische Grand Fleet | 30–31 May 1916 | 30.–31. Mai 1916 | Scapa Flow -3.0,58.9; Jutland Bank 6.0,56.7
+C s 1916 | German High Seas Fleet | Deutsche Hochseeflotte | 31 May 1916 | 31. Mai 1916 | Wilhelmshaven 8.1,53.6; Jutland Bank 6.0,56.7
+E s 1917-1918 | American troops to France | Amerikanische Truppen nach Frankreich | Jun 1917 – Nov 1918 | Juni 1917 – Nov. 1918 | New York -73.9,40.5; Saint-Nazaire -2.3,47.2
+
+= west1918 | 1917-1918 | 3.7,49.9,30 | Western Front 1917–1918 | Westfront 1917–1918
+E a 1917 | Tanks towards Cambrai | Panzer Richtung Cambrai | 20 Nov – 7 Dec 1917 | 20. Nov. – 7. Dez. 1917 | Péronne 2.93,49.93; Cambrai 3.24,50.18
+C a 1918 | Operation Michael | Unternehmen Michael | 21 Mar – 5 Apr 1918 | 21. März – 5. April 1918 | Saint-Quentin 3.29,49.85; Péronne 2.93,49.93; Villers-Bretonneux 2.52,49.87
+C a 1918 | Operation Georgette | Unternehmen Georgette | 9–29 Apr 1918 | 9.–29. April 1918 | La Bassée 2.81,50.53; Bailleul 2.74,50.74; Hazebrouck 2.54,50.72
+C a 1918 | Third offensive to the Marne | Dritte Offensive zur Marne | 27 May – 6 Jun 1918 | 27. Mai – 6. Juni 1918 | Laon 3.62,49.56; Soissons 3.32,49.38; Château-Thierry 3.40,49.04
+E a 1918 | Second Battle of the Marne | Zweite Marneschlacht | 18 Jul – 6 Aug 1918 | 18. Juli – 6. Aug. 1918 | Compiègne 2.83,49.42; Soissons 3.32,49.38; Reims 4.03,49.26
+E a 1918 | Amiens and the Hindenburg Line | Amiens und Siegfriedstellung | 8 Aug – 11 Nov 1918 | 8. Aug. – 11. Nov. 1918 | Amiens 2.30,49.89; Saint-Quentin 3.29,49.85; Le Cateau 3.54,50.10; Maubeuge 3.97,50.28
+E a 1918 | British advance to Mons | Britischer Vormarsch nach Mons | Aug – Nov 1918 | Aug. – Nov. 1918 | Arras 2.78,50.29; Cambrai 3.24,50.18; Mons 3.95,50.45
+E a 1918 | Advance through Flanders | Vormarsch durch Flandern | Sep – Nov 1918 | Sept. – Nov. 1918 | Ypres 2.89,50.85; Ghent 3.72,51.05
+E a 1918 | Meuse–Argonne offensive | Maas-Argonnen-Offensive | 26 Sep – 11 Nov 1918 | 26. Sept. – 11. Nov. 1918 | Verdun 5.38,49.16; Grandpré 4.87,49.34; Sedan 4.94,49.70
+C f 1918 | Front, July 1918 | Front, Juli 1918 | Jul 1918 | Juli 1918 | Nieuwpoort 2.75,51.14; Diksmuide 2.87,51.03; Ypres 2.89,50.85; Bailleul 2.74,50.74; La Bassée 2.81,50.53; Arras 2.78,50.29; Albert 2.65,50.00; Montdidier 2.57,49.65; Noyon 3.00,49.58; Château-Thierry 3.40,49.04; Reims 4.03,49.26; Verdun 5.38,49.16; Saint-Mihiel 5.54,48.89; Pont-à-Mousson 6.06,48.90; Seille 6.45,48.75; Badonviller 6.89,48.50; Saint-Dié 6.95,48.29; Thann 7.10,47.81; Pfetterhouse 7.17,47.50
+C f 1918 | Armistice line | Waffenstillstandslinie | 11 Nov 1918 | 11. Nov. 1918 | Ghent 3.72,51.05; Ath 3.78,50.63; Mons 3.95,50.45; Maubeuge 3.97,50.28; Mézières 4.72,49.76; Sedan 4.94,49.70; Stenay 5.19,49.49; Pont-à-Mousson 6.06,48.90; Seille 6.45,48.75; Badonviller 6.89,48.50; Saint-Dié 6.95,48.29; Thann 7.10,47.81; Pfetterhouse 7.17,47.50

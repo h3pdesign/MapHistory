@@ -70,7 +70,7 @@ for line in (root/'data/history.txt').read_text().splitlines():
     head,en,de,note,detail,ref=line.split('|')
     when,groups,kind,key=head.split()
     year=int(when.strip('~'))
-    assert year and kind.lower() in 'bpnicdl' and set(groups)<=set('EGRMU')
+    assert year and kind.lower() in 'bpnicdl' and set(groups)<=set('EGRMU12')
     assert all([en,de,note,detail,ref])
     if key not in 'Mainz Runnymede Vienna Berlin Paris Waterloo Wall Kalkriese Lisbon Alesia Gaugamela Babylon Toledo Turin Guernica Sarajevo Srebrenica Kosovo Sevastopol Yalta LisbonCarmo'.split() and places[key][1]<45.5 and 'M' not in groups:
         groups+='M'

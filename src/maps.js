@@ -5,7 +5,8 @@
 //   label     English and German
 //   author, credit, source
 //   area      region of the history globe that opens with the map: id as in scripts/history.py,
-//             name, and view as longitude, latitude and zoom
+//             name, and view as longitude, latitude and zoom. Optional years are the first and last
+//             year shown at the start, when some events of the region are much later
 //   rivers    box west, south, east, north in which the map draws its own rivers
 //   closeUps  boxes west, south, east, north with their closest zoom. Keep in step with
 //             AtlasModel.closest on Apple TV.
