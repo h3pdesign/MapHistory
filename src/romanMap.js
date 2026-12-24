@@ -69,7 +69,7 @@ export function romanMap(draw){
     }
     const near=Math.max(0,Math.log2(size/8))
     // The road data describe the second century.
-    const roads=year<98?[]:(fine?detail.roads:map.roads).filter(seen),kind=k=>roads.filter(r=>r.kind===k)
+    const roads=year<98||view.noRoads?[]:(fine?detail.roads:map.roads).filter(seen),kind=k=>roads.filter(r=>r.kind===k)
     const main=kind(0),minor=kind(1),width=Math.min(3.2,.8+near*.42)
     tappable(view,known[0],{lines:main,quiet:true})
     if(size>11)tappable(view,known[1],{lines:minor,quiet:true})
