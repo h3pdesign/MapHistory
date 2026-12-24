@@ -1027,3 +1027,8 @@ Battambang|103.20|13.10|b|1593|9|https://archive.org/details/historyofsiam035038
 Nakhon Si Thammarat|99.97|8.41|b|775|9|https://archive.org/details/the-ancient-khmer-empire_202504
 Siem Reap|103.86|13.36|b|1593|9|https://archive.org/details/historyofsiam035038mbp
 Vientiane|102.61|17.96|b|1778|9|https://archive.org/details/historyofsiam035038mbp
+Nara|135.83|34.69|f|710|9|https://www.encyclopedia.com/places/asia/japanese-political-geography/nara
+Edo|139.76|35.68|b|1457|9|https://www.encyclopedia.com/places/asia/japanese-political-geography/tokyo
+Sapporo|141.35|43.06|f|1869|9|https://www4.city.sapporo.jp/global/english/outline/
+Kobe|135.19|34.69|b|1167|9|https://archive.org/details/historyofjapanes00brin?q=Kiyomori
+Hakata|130.41|33.60|b|941|9|https://archive.org/details/historyofjapanes00brin?q=Sumitomo

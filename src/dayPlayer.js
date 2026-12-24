@@ -1,0 +1,132 @@
+import {createElement,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
+import {language,onLanguage} from './i18n.js'
+
+// Plays a voyage or a hunt at sea by day and hour. Like the stages of a city, it takes the place of the timeline.
+const t=(en,de)=>language==='de'?de:en
+const make=(tag,text='',name='')=>Object.assign(document.createElement(tag),{textContent:text,className:name})
+// The clock of the campaign itself, so no time zone may change it.
+const stamp=(minutes,options)=>new Intl.DateTimeFormat(language==='de'?'de':'en-GB',{timeZone:'UTC',...options}).format(minutes*6e4)
+const hour={hour:'2-digit',minute:'2-digit',hourCycle:'h23'}
+// Milliseconds on the way from one moment to the next, and to read it.
+const SAIL=4200,READ=4300,FRAME=45
+
+export function dayPlayer(dock,{camera}){
+  const el=make('div','','cityStages dayPlayer')
+  el.hidden=true
+  el.innerHTML='<div class="eraRow"><strong></strong><div class="spacer"></div><button data-prev></button><button data-play></button><button data-next></button><button data-close></button></div><input type="range" step="1"><div class="stageStrip" role="group"></div><div class="stageText" aria-live="polite"></div>'
+  dock.append(el)
+  const q=s=>el.querySelector(s),strip=q('.stageStrip'),story=q('.stageText'),play=q('[data-play]'),scrub=q('input')
+  let voyage=null,now=0,at=-1,playing=0
+  for(const [name,icon] of [['prev',ChevronLeft],['next',ChevronRight],['close',X]])q(`[data-${name}]`).append(createElement(icon))
+  const last=()=>voyage.moments.length-1
+  function pause(){
+    cancelAnimationFrame(playing)
+    playing=0
+    play.replaceChildren(createElement(Play),t('Play','Start'))
+  }
+  // Moves the clock. The text and the view follow when a new moment is reached.
+  function show(time,look=true){
+    now=time
+    scrub.value=Math.round(time)
+    scrub.style.setProperty('--pct',(time-scrub.min)/(scrub.max-scrub.min)*100+'%')
+    const when=stamp(time,{day:'numeric',month:'long',year:'numeric',...hour})
+    scrub.setAttribute('aria-valuetext',when)
+    q('strong').textContent=when+' · '+t(...voyage.name)
+    const next=Math.max(0,voyage.moments.findLastIndex(([minutes])=>minutes<=time))
+    if(next!==at){
+      at=next
+      text()
+      const view=voyage.moments[at][5]
+      if(look&&view)camera(...view)
+    }
+    voyage.show(time)
+  }
+  function start(){
+    if(at===last())go(0)
+    play.replaceChildren(createElement(Pause),'Pause')
+    // From where the clock stands. A moment just reached stays for as long as it takes to read.
+    let from=now,since=performance.now()+(now===voyage.moments[at][0]?READ:0),drawn=0
+    const step=time=>{
+      playing=requestAnimationFrame(step)
+      const target=voyage.moments[at+1]?.[0]
+      if(time<since||time-drawn<FRAME)return
+      drawn=time
+      const part=Math.min(1,(time-since)/SAIL)
+      show(from+(target-from)*part)
+      if(part<1)return
+      from=target
+      since=time+READ
+      if(at===last())pause()
+    }
+    playing=requestAnimationFrame(step)
+  }
+  function go(index){
+    at=-1
+    show(voyage.moments[Math.max(0,Math.min(last(),index))][0])
+  }
+  function text(){
+    const german=Number(language==='de'),moment=voyage.moments[at]
+    q('[data-prev]').disabled=!at
+    q('[data-next]').disabled=at===last()
+    ;[...strip.children].forEach((b,i)=>i===at?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))
+    const current=strip.children[at]
+    strip.scrollLeft=current.offsetLeft-(strip.clientWidth-current.offsetWidth)/2
+    const p=make('p')
+    p.append(make('b',moment[1+german]),moment[3+german])
+    story.replaceChildren(p)
+    if(voyage.clock)story.append(make('small',voyage.clock[german]))
+    story.scrollTop=0
+  }
+  function labels(){
+    pause()
+    for(const [name,en,de] of [['prev','Previous moment','Voriger Moment'],['next','Next moment','Nächster Moment'],['close','Back to the timeline','Zurück zur Zeitleiste']]){
+      const b=q(`[data-${name}]`)
+      b.title=t(en,de)
+      b.setAttribute('aria-label',b.title)
+    }
+    strip.setAttribute('aria-label',t('Moments of the voyage','Momente der Fahrt'))
+    scrub.setAttribute('aria-label',t('Day and hour','Tag und Stunde'))
+    if(!voyage)return
+    strip.replaceChildren(...voyage.moments.map(([minutes,...names],i)=>{
+      const b=make('button',stamp(minutes,{day:'numeric',month:'short'})+', '+stamp(minutes,hour))
+      b.title=names[Number(language==='de')]
+      b.onclick=()=>{pause();go(i)}
+      return b
+    }))
+    at=-1
+    show(now,false)
+  }
+  function close(){
+    if(!voyage)return
+    pause()
+    const {leave}=voyage
+    voyage=null
+    el.hidden=true
+    dock.classList.remove('developing')
+    leave()
+  }
+  play.onclick=()=>playing?pause():start()
+  q('[data-prev]').onclick=()=>{pause();go(at-1)}
+  q('[data-next]').onclick=()=>{pause();go(at+1)}
+  q('[data-close]').onclick=close
+  scrub.oninput=()=>{pause();show(Number(scrub.value))}
+  onLanguage(labels)
+  return {
+    pause,close,
+    on:()=>!!voyage,
+    // next has the name of the campaign, its clock and moments, show(minutes) and leave(). It plays at once,
+    // unless the person prefers less motion.
+    open(next){
+      close()
+      voyage=next
+      now=next.moments[0][0]
+      scrub.min=now
+      scrub.max=next.moments.at(-1)[0]
+      el.hidden=false
+      dock.classList.add('developing')
+      labels()
+      go(0)
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)start()
+    }
+  }
+}

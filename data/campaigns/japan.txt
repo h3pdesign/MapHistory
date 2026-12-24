@@ -1,0 +1,115 @@
+# Wars and journeys in Japanese history outside the time of the shoguns, whose campaigns come from shogun.txt.
+# Format in scripts/campaigns.py. Months before 1582 follow the Julian calendar, approximately.
+# Routes join documented stops. Their course in between is approximate, above all at sea.
+title | Wars and journeys | Kriege und Reisen
+side C | #b8860b | Emperor and court | Kaiser und Hof
+side N | #4d5a66 | Rivals of the court | Gegner des Hofes
+side J | #7a5a86 | Embassies and travellers | Gesandtschaften und Reisende
+side M | #b3264f | Imperial Japan | Kaiserreich Japan
+side Y | #1f7a6d | Saigō Takamori and Satsuma | Saigō Takamori und Satsuma
+side K | #2f6db0 | Joseon | Joseon
+
+= jinshin672 | 672 | 136.1,34.95,45 | 672 Jinshin War | 672 Jinshin-Krieg
+C a | Prince Ōama, later Tenmu | Prinz Ōama, der spätere Tenmu | July 672 | Juli 672 | Yoshino 135.858,34.366; Nabari 136.1,34.63; Iga 136.13,34.77; Suzuka Pass 136.33,34.89; Kuwana 136.69,35.065; Fuwa 136.46,35.37
+C a | Murakuni no Oyori | Murakuni no Oyori | July–August 672 | Juli–August 672 | Fuwa 136.46,35.37; Yasugawa 136.02,35.08; Seta 135.905,34.973; Ōtsu 135.86,35.01
+C a | Ōtomo no Fukei in Yamato | Ōtomo no Fukei in Yamato | July–August 672 | Juli–August 672 | Asuka 135.82,34.475; Nara 135.83,34.685; Asuka 135.82,34.475; Naniwa 135.52,34.68
+
+= tang | 630-894 | 122,34,5 | 630–894 Embassies to Tang China | 630–894 Gesandtschaften ins China der Tang
+J s 630-700 | Northern route | Nordroute | 7th century | 7. Jh. | Naniwa 135.45,34.68; Hakata 130.4,33.6; Iki 129.7,33.8; Tsushima 129.25,34.4; west of Korea 125.6,35.5; Dengzhou 120.75,37.82
+J j 630-894 | Road to the capital | Weg zur Hauptstadt | 7th–9th centuries | 7.–9. Jh. | Dengzhou 120.75,37.82; Luoyang 112.45,34.65; Chang'an 108.94,34.27
+J s 702-838 | Southern route | Südroute | 8th–9th centuries | 8.–9. Jh. | Naniwa 135.45,34.68; Hakata 130.4,33.6; Gotō 128.7,32.7; East China Sea 125,31; Yangtze mouth 122.1,31.6
+J j 702-838 | Road to the capital | Weg zur Hauptstadt | 8th–9th centuries | 8.–9. Jh. | Yangzhou 119.43,32.4; Bianzhou 114.3,34.8; Luoyang 112.45,34.65; Chang'an 108.94,34.27
+J s 753-754 | Jianzhen (Ganjin) | Jianzhen (Ganjin) | December 753–February 754 | Dezember 753–Februar 754 | Yangtze mouth 122.1,31.6; Okinawa 127.6,26.3; Yakushima 130.4,30.4; Bō-no-tsu 130.2,31.25; Hakata 130.4,33.6; Naniwa 135.45,34.68
+J j 838-847 | Ennin | Ennin | 838–847 | 838–847 | Yangzhou 119.43,32.4; Haizhou 119.45,34.75; Chishan 122.45,36.95; Mount Wutai 113.59,39.0; Chang'an 108.94,34.27; Yangzhou 119.43,32.4; Chishan 122.45,36.95
+
+= emishi | 774-811 | 140.5,38.6,18 | 774–811 War against the Emishi | 774–811 Krieg gegen die Emishi
+C a 789 | Ki no Kosami | Ki no Kosami | spring–summer 789 | Frühjahr–Sommer 789 | Taga 140.988,38.307; Koromogawa 141.1,39.03; Isawa 141.139,39.183
+C a 801-803 | Sakanoue no Tamuramaro | Sakanoue no Tamuramaro | 801–803 | 801–803 | Kyoto 135.76,35.01; Nagoya 136.9,35.17; Sunpu 138.385,34.975; Hitachi 140.47,36.37; Taga 140.988,38.307; Isawa 141.139,39.183; Shiwa 141.105,39.685
+C a 811 | Fun’ya no Watamaro | Fun’ya no Watamaro | 811 | 811 | Shiwa 141.105,39.685; Ninohe 141.3,40.27
+
+= masakado | 935-941 | 136,35.2,12 | 935–941 Masakado and Sumitomo | 935–941 Masakado und Sumitomo
+N a 939-940 | Taira no Masakado | Taira no Masakado | December 939–March 940 | Dezember 939–März 940 | Iwai 139.9,36.05; Hitachi capital 140.27,36.19; Shimotsuke capital 139.76,36.39; Kōzuke 139.05,36.39; Iwai 139.9,36.05
+N s 940-941 | Fujiwara no Sumitomo | Fujiwara no Sumitomo | 940–941 | 940–941 | Hiburi 132.3,33.17; Aki 132.4,34.2; Suō 131.6,33.95; Hakata 130.4,33.6
+
+= zenkunen | 1051-1087 | 140.7,39,24 | 1051–87 Wars of the north | 1051–87 Kriege des Nordens
+C a 1056-1062 | Minamoto no Yoriyoshi | Minamoto no Yoriyoshi | 1057–1062 | 1057–1062 | Taga 140.988,38.307; Kawasaki 141.27,38.91; Koromogawa 141.1,39.03; Kuriyagawa 141.13,39.72
+C a 1062 | Kiyohara no Takenori | Kiyohara no Takenori | August–October 1062 | August–Oktober 1062 | Yokote 140.55,39.31; Kurihara 140.99,38.83; Koromogawa 141.1,39.03; Kuriyagawa 141.13,39.72
+C a 1086-1087 | Minamoto no Yoshiie | Minamoto no Yoshiie | 1086–1087 | 1086–1087 | Taga 140.988,38.307; Isawa 141.139,39.183; Numa 140.5,39.24; Kanezawa 140.57,39.37
+
++ shogun/genpei
++ shogun/oshu1189
++ shogun/jokyu1221
++ mongols/japan
++ shogun/kenmu
++ shogun/onin
++ shogun/kawanakajima
++ shogun/nobunaga
++ shogun/hideyoshi
++ shogun/tensho
++ imjin/first | K=K
++ imjin/second | K=K
++ shogun/sekigahara1600
++ shogun/ryukyu1609
++ shogun/hasekura
++ shogun/osaka1614
++ shogun/shimabara1637
++ shogun/joseon
++ shogun/edo
++ shogun/basho1689
++ shogun/perry1853
++ shogun/straits1863
++ shogun/boshin
+
+= oei1419 | 1419 | 129,34.7,45 | 1419 Joseon on Tsushima | 1419 Joseon auf Tsushima
+K s | Yi Jong-mu | Yi Jong-mu | July 1419 | Juli 1419 | Geoje 128.7,34.8; Asō Bay 129.22,34.32
+
+= ino | 1800-1816 | 138,39,9 | 1800–16 Inō maps the coasts | 1800–16 Inō vermisst die Küsten
+J j 1800 | Inō Tadataka to Ezo | Inō Tadataka nach Ezo | June–December 1800 | Juni–Dezember 1800 | Edo 139.75,35.69; Utsunomiya 139.883,36.56; Shirakawa 140.21,37.13; Sendai 140.87,38.26; Morioka 141.15,39.7; Aomori 140.74,40.83; Hakodate 140.71,41.77; Muroran 140.98,42.33; Cape Erimo 143.24,41.93; Kushiro 144.38,42.98; Nishibetsu 145.24,43.39
+J j 1808-1809 | Mamiya Rinzō to the Amur | Mamiya Rinzō an den Amur | 1808–1809 | 1808–1809 | Sōya 141.93,45.5; Shiranushi 142.05,45.92; Nayoro on Sakhalin 142.1,49.3; Noteto 141.9,51.9; Nanio 142.0,53.0; Noteto 141.9,51.9; Deren 139.7,51.5
+
+= iwakura | 1871-1873 | 215,30,1.4 | 1871–73 Iwakura mission | 1871–73 Iwakura-Mission
+J s 1871-1872 | Iwakura Tomomi | Iwakura Tomomi | December 1871–January 1872 | Dezember 1871–Januar 1872 | Yokohama 139.65,35.44; North Pacific 180,38; San Francisco 237.4,37.8
+J j 1872 | Iwakura Tomomi | Iwakura Tomomi | January–August 1872 | Januar–August 1872 | San Francisco -122.4,37.78; Sacramento -121.49,38.58; Salt Lake City -111.89,40.76; Omaha -95.94,41.26; Chicago -87.63,41.88; Washington -77.04,38.9; Philadelphia -75.16,39.95; New York -74,40.71; Boston -71.06,42.36
+J s 1872 | Iwakura Tomomi | Iwakura Tomomi | August 1872 | August 1872 | Boston -70.95,42.35; Liverpool -3.1,53.42
+J j 1872-1873 | Iwakura Tomomi | Iwakura Tomomi | August 1872–summer 1873 | August 1872–Sommer 1873 | Liverpool -2.98,53.41; London -0.12,51.5; Paris 2.35,48.86; Brussels 4.35,50.85; The Hague 4.3,52.08; Berlin 13.4,52.52; Saint Petersburg 30.32,59.94; Hamburg 9.99,53.55; Copenhagen 12.57,55.68; Stockholm 18.07,59.33; Hamburg 9.99,53.55; Munich 11.58,48.14; Florence 11.25,43.77; Rome 12.48,41.9; Venice 12.34,45.44; Vienna 16.37,48.21; Zürich 8.54,47.37; Geneva 6.15,46.2; Lyon 4.83,45.76; Marseille 5.37,43.3
+J s 1873 | Iwakura Tomomi | Iwakura Tomomi | July–September 1873 | Juli–September 1873 | Marseille 5.3,43.25; Port Said 32.35,31.35; Aden 45,12.7; Galle 80.2,6; Singapore 104,1.2; Saigon 107.1,10.2; Hong Kong 114.2,22.2; Shanghai 122.2,31.1; Nagasaki 129.8,32.7; Yokohama 139.65,35.44
+
+= taiwan1874 | 1874-1895 | 122,25.5,10 | 1874 and 1895 Taiwan | 1874 und 1895 Taiwan
+M s 1874 | Saigō Tsugumichi | Saigō Tsugumichi | May 1874 | Mai 1874 | Nagasaki 129.8,32.7; Sheliao 120.69,22.03
+M s 1895 | Prince Kitashirakawa | Prinz Kitashirakawa | May 1895 | Mai 1895 | Port Arthur 121.26,38.7; Okinawa 127.6,26.3; Aodi 121.95,25.03
+M a 1895 | Prince Kitashirakawa | Prinz Kitashirakawa | June–October 1895 | Juni–Oktober 1895 | Aodi 121.92,25.02; Taipei 121.51,25.04; Hsinchu 120.97,24.8; Changhua 120.54,24.08; Chiayi 120.45,23.48; Tainan 120.2,22.99
+
+= seinan1877 | 1877 | 130.9,32.4,40 | 1877 Satsuma Rebellion | 1877 Satsuma-Rebellion
+Y a | Saigō Takamori | Saigō Takamori | February–March 1877 | Februar–März 1877 | Kagoshima 130.55,31.6; Hitoyoshi 130.76,32.21; Yatsushiro 130.6,32.5; Kumamoto 130.71,32.805; Tabaruzaka 130.7,32.878
+Y r | Saigō Takamori | Saigō Takamori | April–September 1877 | April–September 1877 | Kumamoto 130.71,32.805; Hitoyoshi 130.76,32.21; Miyakonojō 131.06,31.72; Miyazaki 131.42,31.91; Nobeoka 131.67,32.58; Enodake 131.69,32.68; Mitai 131.31,32.71; Kagoshima 130.55,31.6
+M a | Main army | Hauptarmee | February–April 1877 | Februar–April 1877 | Hakata 130.4,33.6; Nankan 130.54,33.06; Tabaruzaka 130.7,32.878; Kumamoto 130.71,32.805
+M a | Kuroda Kiyotaka | Kuroda Kiyotaka | March–April 1877 | März–April 1877 | Hinagu 130.56,32.42; Yatsushiro 130.6,32.5; Kumamoto 130.71,32.805
+
+= manchuria1894 | 1894-1895 | 122.5,39.5,17 | 1894–95 War with China | 1894–95 Krieg mit China
+M a 1894-1895 | First Army, Yamagata | Erste Armee, Yamagata | October 1894–March 1895 | Oktober 1894–März 1895 | Uiju 124.53,40.2; Jiuliancheng 124.4,40.2; Xiuyan 123.28,40.29; Haicheng 122.75,40.85; Niuzhuang 122.55,40.95; Yingkou 122.23,40.67
+M a 1894 | Second Army, Ōyama | Zweite Armee, Ōyama | October–November 1894 | Oktober–November 1894 | Huayuankou 122.65,39.6; Pikou 122.35,39.4; Jinzhou 121.72,39.1; Port Arthur 121.26,38.81
+M s 1895 | Second Army and Itō Sukeyuki’s fleet | Zweite Armee und Flotte Itō Sukeyukis | January 1895 | Januar 1895 | Dalian 121.75,38.9; Rongcheng Bay 122.6,37.4
+M a 1895 | Second Army, Ōyama | Zweite Armee, Ōyama | January–February 1895 | Januar–Februar 1895 | Rongcheng Bay 122.5,37.33; Rongcheng 122.42,37.25; Weihaiwei 122.12,37.5
+
++ russia/japan1904 | J=M
+
+= tsingtao1914 | 1914-1922 | 126,44,5 | 1914–22 Tsingtao and Siberia | 1914–22 Tsingtau und Sibirien
+M a 1914 | Kamio Mitsuomi | Kamio Mitsuomi | September–November 1914 | September–November 1914 | Longkou 120.33,37.65; Pingdu 119.96,36.78; Jimo 120.45,36.39; Tsingtao 120.33,36.08
+M s 1914 | Fleet to the South Seas | Flotte in die Südsee | September–October 1914 | September–Oktober 1914 | Yokosuka 139.7,35.2; Jaluit 169.5,5.9; Truk 151.8,7.4; Palau 134.4,7.4
+M a 1918-1922 | Siberian intervention | Intervention in Sibirien | August 1918–October 1922 | August 1918–Oktober 1922 | Vladivostok 131.89,43.12; Khabarovsk 135.07,48.48; Blagoveshchensk 127.53,50.28; Chita 113.5,52.03
+
+= manchuria1931 | 1931-1933 | 123,43,7 | 1931–33 Manchuria | 1931–33 Mandschurei
+M a 1931-1932 | Kwantung Army | Kwantung-Armee | September 1931–February 1932 | September 1931–Februar 1932 | Port Arthur 121.26,38.81; Mukden 123.43,41.8; Changchun 125.32,43.88; Harbin 126.63,45.75
+M a 1931-1932 | To the southwest | Nach Südwesten | November 1931–January 1932 | November 1931–Januar 1932 | Mukden 123.43,41.8; Jinzhou in Liaoning 121.13,41.1; Shanhaiguan 119.75,40
+M a 1931 | To Qiqihar | Nach Qiqihar | November 1931 | November 1931 | Changchun 125.32,43.88; Taonan 122.79,45.34; Nen River bridge 123.95,46.6; Qiqihar 123.95,47.35
+M a 1933 | Jehol | Jehol | February–March 1933 | Februar–März 1933 | Jinzhou in Liaoning 121.13,41.1; Chaoyang 120.45,41.57; Lingyuan 119.4,41.24; Chengde 117.94,40.97; Gubeikou 117.16,40.7
+
++ ww2/china
++ ww2/pacific1941
++ ww2/pacific1943
++ ww2/burma
++ ww2/manchuria
+
+= emigration | 1868-1941 | 180,10,1 | 1868–1941 Emigrants overseas | 1868–1941 Auswanderer nach Übersee
+J s 1868-1924 | To Hawaii | Nach Hawaii | 1868 and from 1885 | 1868 und ab 1885 | Yokohama 139.65,35.44; North Pacific 180,30; Honolulu 202.1,21.25
+J s 1908-1941 | Kasato Maru to Brazil | Kasato Maru nach Brasilien | April–June 1908 | April–Juni 1908 | Kobe 135.2,34.65; Singapore 104,1.2; Cape of Good Hope 18.2,-35.3; Santos -46.3,-24.05

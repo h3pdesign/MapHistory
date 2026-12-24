@@ -437,25 +437,282 @@ park|1795|1795–1797|land|Mungo Park · Johnson · Demba|First journey to the N
 -6.26 13.43 Ségou|1796|Park observes the Niger flowing east, long known to communities along its banks.|Park sieht, dass der Niger nach Osten fließt, wie die Menschen an seinen Ufern längst wissen.
 -9 12.5 Manding||A local trader shelters Park through a prolonged illness during his return.|Ein ortskundiger Händler gewährt Park bei langer Krankheit auf dem Rückweg Unterkunft.
 
-humboldt|1799|1799–1804|land|Alexander von Humboldt · Aimé Bonpland|The Americas · selected field stations|Amerika · ausgewählte Forschungsorte|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/baron-friedrich-heinrich-alexander-von-humboldt
--8.4 43.36 A Coruña|1799|Humboldt and Bonpland sail for the Spanish Americas.|Humboldt und Bonpland segeln nach Spanisch-Amerika.
--16.64 28.27 Tenerife~Teneriffa||The travellers ascend Teide before crossing the Atlantic.|Die Reisenden besteigen vor der Atlantiküberquerung den Teide.
--64.18 10.46 Cumaná||Their fieldwork begins on the Venezuelan coast.|Die Feldforschung beginnt an der venezolanischen Küste.
--67 5.66 Atures|1800|River journeys and portages take them up the Orinoco.|Flussfahrten und Tragestrecken führen sie den Orinoco hinauf.
--66.5 2.8 Casiquiare||They investigate the natural water connection between the Orinoco and Amazon basins.|Sie untersuchen die natürliche Wasserverbindung zwischen Orinoco und Amazonas.
--63.55 8.13 Angostura||The travellers return downriver to present-day Ciudad Bolívar.|Die Reisenden fahren flussabwärts zum heutigen Ciudad Bolívar.
--82.36 23.13 Havana~Havanna||Cuba becomes a base for observations of geography and the plantation economy.|Kuba wird zum Ausgangspunkt für Beobachtungen zur Geografie und Plantagenwirtschaft.
--75.5 10.4
--74.07 4.71 Bogotá|1801|The travellers meet botanist José Celestino Mutis.|Die Reisenden treffen den Botaniker José Celestino Mutis.
--78.82 -1.47 Chimborazo|1802|With Carlos Montúfar they climb high on the volcano but do not reach the summit.|Mit Carlos Montúfar steigen sie weit am Vulkan auf, erreichen aber nicht den Gipfel.
--77.04 -12.05 Lima||Humboldt makes astronomical observations in Peru.|Humboldt führt in Peru astronomische Beobachtungen durch.
--83 0
--99.9 16.85
--99.13 19.43 Mexico City~Mexiko-Stadt|1803|The researchers study mining, geography and colonial administration.|Die Forscher untersuchen Bergbau, Geografie und Kolonialverwaltung.
--96 19
--83 23
--78 27
--75.16 39.95 Philadelphia|1804|A visit to the United States precedes their return to Europe.|Ein Besuch der Vereinigten Staaten geht der Rückreise nach Europa voraus.
+humboldt-rhine|1789|1789|land|Alexander von Humboldt · Steven Jan van Geuns|First research journey to the Rhine|Erste Forschungsreise an den Rhein|https://edition-humboldt.de/chronologie/index.xql?jahr=1789&view=f&offset=1&l=en
+9.93 51.53 Göttingen|1789-09-24|The student Humboldt sets out on a natural history tour with the Dutchman Steven Jan van Geuns.|Der Student Humboldt bricht mit dem Niederländer Steven Jan van Geuns zu einer naturkundlichen Reise auf.
+9.5 51.31 Kassel||The way leads on through Marburg and Giessen.|Der Weg führt weiter über Marburg und Gießen.
+8.77 50.81
+8.68 50.11 Frankfurt am Main||They turn south along the Bergstrasse.|Sie wenden sich nach Süden und folgen der Bergstraße.
+8.65 49.87
+8.69 49.41 Heidelberg||Speyer, Bruchsal and Philippsburg follow before they reach Mannheim.|Es folgen Speyer, Bruchsal und Philippsburg, bevor sie Mannheim erreichen.
+8.43 49.32
+8.47 49.49
+7.95 49.74 Mörsfeld||The travellers visit the mercury mines of the Palatinate.|Die Reisenden besuchen die Quecksilbergruben der Pfalz.
+8.27 50 Mainz||They stay for eight days with Georg Forster. Half a year later he takes Humboldt on his own journey to the Lower Rhine.|Acht Tage wohnen sie bei Georg Forster. Ein halbes Jahr später nimmt er Humboldt auf seine Reise an den Niederrhein mit.
+7.1 50.73
+6.96 50.94 Cologne~Köln||The route follows the Rhine by way of Bonn.|Die Route folgt dem Rhein über Bonn.
+6.78 51.23 Pempelfort||Friedrich Heinrich Jacobi receives them for eight days at his house near Düsseldorf.|Friedrich Heinrich Jacobi nimmt sie acht Tage in seinem Haus bei Düsseldorf auf.
+6.76 51.43
+7.63 51.96 Münster||The way back leads through Westphalia.|Der Rückweg führt durch Westfalen.
+8.75 51.72
+9.5 51.31 Kassel||The circle closes. In 1790 Humboldt publishes his first book, on the basalts of the Rhine.|Der Kreis schließt sich. 1790 veröffentlicht Humboldt sein erstes Buch, über die Basalte am Rhein.
+
+humboldt-alps|1795|1795|land|Alexander von Humboldt · Reinhard von Haeften · Karl Freiesleben|Northern Italy and the Alps|Oberitalien und die Alpen|https://edition-humboldt.de/chronologie/index.xql?jahr=1795&view=f&offset=1&l=en
+11.58 49.94 Bayreuth|1795-07-17|Humboldt, a mining official in Franconia, leaves for the south with the officer Reinhard von Haeften.|Humboldt, Bergbeamter in Franken, reist mit dem Offizier Reinhard von Haeften nach Süden.
+11.58 48.14
+11.39 47.27
+11.12 46.07 Trento~Trient|1795-07-28|They have crossed the Alps by way of Munich and Innsbruck.|Über München und Innsbruck haben sie die Alpen überquert.
+12.24 45.49 Venice~Venedig||Venice and Padua are the eastern end of the journey.|Venedig und Padua sind das östliche Ende der Reise.
+11.88 45.41
+9.19 45.46 Milan~Mailand|1795-08-26|From here they turn north towards Switzerland.|Von hier wenden sie sich nach Norden in die Schweiz.
+8.57 46.56
+8.31 47.05 Lucerne~Luzern|1795-09-02|The travellers reach Lake Lucerne and go on to Geneva and Bern.|Die Reisenden erreichen den Vierwaldstättersee und ziehen weiter nach Genf und Bern.
+6.14 46.2
+7.45 46.95
+7.63 46.76 Thun|1795-09-12|Haeften leaves for Basel. Humboldt goes through the Bernese Oberland and the Emmental.|Haeften reist nach Basel weiter. Humboldt durchquert das Berner Oberland und das Emmental.
+7.59 47.56
+9.17 47.66 Konstanz|1795-09-20|Haeften turns back. Karl Freiesleben, a friend from the mining school at Freiberg, joins the second part.|Haeften kehrt um. Den zweiten Teil begleitet Karl Freiesleben, ein Freund von der Bergakademie Freiberg.
+8.54 47.37
+7.45 46.95 Bern|1795-09-30|From Bern the friends travel to the high Alps.|Von Bern aus reisen die Freunde ins Hochgebirge.
+6.87 45.92 Chamonix|1795-10|They visit the valley below Mont Blanc. The journey teaches Humboldt how height changes climate and plants.|Sie besuchen das Tal am Fuß des Montblanc. Auf der Reise lernt Humboldt, wie die Höhe Klima und Pflanzen verändert.
+7.17 45.87
+6.84 46.46
+7.45 46.95
+7.86 46.69
+8.57 46.56 St Gotthard Pass~Gotthardpass|1795-10|A second loop leads by Interlaken and Altdorf to the pass and down to Faido.|Eine zweite Runde führt über Interlaken und Altdorf zum Pass und hinab nach Faido.
+8.31 47.05
+8.54 47.37
+8.63 47.7 Schaffhausen|1795-11-05|A last stay near the falls of the Rhine and Lake Constance.|Letzter Aufenthalt nahe dem Rheinfall und dem Bodensee.
+11.58 49.94 Bayreuth|1795-11-20|After four months Humboldt returns to his mines.|Nach vier Monaten kehrt Humboldt zu seinen Bergwerken zurück.
+
+humboldt-spain|1797|1797–1799|land|Alexander von Humboldt · Aimé Bonpland|From Jena to Spain, in search of a ship|Von Jena nach Spanien, auf der Suche nach einem Schiff|https://edition-humboldt.de/chronologie/index.xql?jahr=1798&view=f&offset=1&l=en
+11.59 50.93 Jena|1797-05-31|Humboldt has left the mining service and leaves Jena to prepare a long journey overseas.|Humboldt hat den Bergdienst verlassen und bricht aus Jena auf, um eine große Überseereise vorzubereiten.
+13.74 51.05 Dresden|1797-06|The brothers divide the inheritance of their mother. It pays for the coming expedition.|Die Brüder teilen das Erbe ihrer Mutter. Es bezahlt die kommende Expedition.
+14.42 50.09 Prague~Prag|1797-07-30|On the way to Vienna he visits the observatory.|Auf dem Weg nach Wien besucht er die Sternwarte.
+16.37 48.21 Vienna~Wien|1797-08-15|Until October he prepares for a journey to the West Indies.|Bis Oktober bereitet er sich auf eine Reise zu den Westindischen Inseln vor.
+14.29 48.31
+13.05 47.8 Salzburg|1797-10-26|He stays for the winter, measures heights and visits salt mines with the geologist Leopold von Buch.|Er bleibt über den Winter, misst Höhen und besucht mit dem Geologen Leopold von Buch Salzbergwerke.
+11.58 48.14
+9.18 48.78
+7.75 48.58
+2.35 48.86 Paris|1798-05-12|Humboldt lectures at the Institut de France and finds his companion, the botanist Aimé Bonpland.|Humboldt trägt am Institut de France vor und findet seinen Begleiter, den Botaniker Aimé Bonpland.
+4.85 46.78
+4.83 45.76
+4.81 43.95
+5.38 43.3 Marseille|1798-10-27|For seven weeks they wait for a passage to North Africa in vain. They decide to go to Spain.|Sieben Wochen warten sie vergeblich auf eine Überfahrt nach Nordafrika. Sie entscheiden sich für Spanien.
+4.36 43.84
+3.88 43.61
+3 43.18
+2.9 42.7
+2.82 41.98
+2.17 41.39 Barcelona|1799-01-08|From here Humboldt visits the mountain of Montserrat.|Von hier besucht Humboldt den Berg Montserrat.
+1.25 41.13
+.52 40.81
+-.08 39.97
+-0.38 39.47 Valencia|1799-02-05|A stay of a few days on the way to Madrid.|Aufenthalt von einigen Tagen auf dem Weg nach Madrid.
+-3.7 40.42 Madrid|1799-02-23|On 11 March he asks the king for leave to travel through the Spanish colonies.|Am 11. März bittet er den König um die Erlaubnis, die spanischen Kolonien zu bereisen.
+-3.6 40.03 Aranjuez|1799-05-07|The passport is issued. Humboldt has met King Charles IV here at court.|Der Pass wird ausgestellt. Hier am Hof hat Humboldt König Karl IV. getroffen.
+-3.7 40.42
+-4.92 41.31
+-6.06 42.46
+-7.56 43.01
+-8.4 43.36 A Coruña|1799-06-05|Humboldt and Bonpland board the Pizarro. Their American expedition begins.|Humboldt und Bonpland gehen an Bord der Pizarro. Ihre amerikanische Expedition beginnt.
+
+humboldt|1799|1799–1804|land|Alexander von Humboldt · Aimé Bonpland · Carlos Montúfar|The Americas, from the Orinoco to Washington|Amerika, vom Orinoco bis Washington|https://edition-humboldt.de/chronologie/index.xql?jahr=1799&view=f&offset=1&l=en
+-8.4 43.36 A Coruña|1799-06-05|Humboldt and Bonpland sail for the Spanish Americas.|Humboldt und Bonpland segeln nach Spanisch-Amerika.
+-16.64 28.27 Tenerife~Teneriffa|1799-06-21|The travellers ascend Teide before crossing the Atlantic.|Die Reisenden besteigen vor der Atlantiküberquerung den Teide.
+-64.18 10.46 Cumaná|1799-07-16|Their fieldwork begins on the Venezuelan coast.|Die Feldforschung beginnt an der venezolanischen Küste.
+-66.92 10.5 Caracas|1800-02-07|After climbing the Silla above the town they set out for the Orinoco.|Nach der Besteigung der Silla oberhalb der Stadt brechen sie zum Orinoco auf.
+-67.6 10.25
+-67.43 8.93 Calabozo|1800-03-14|In the plains of the Llanos they experiment with electric eels.|In der Ebene der Llanos experimentieren sie mit Zitteraalen.
+-67.47 7.89 San Fernando de Apure|1800-03-30|The river journey begins in a pirogue, downstream on the Apure.|In einer Piroge beginnt die Flussreise, den Apure hinab.
+-67.6 5.6 Atures|1800-04|Past the great rapids they go on up the Orinoco.|An den großen Stromschnellen vorbei geht es weiter den Orinoco hinauf.
+-67.06 1.92 San Carlos de Río Negro|1800-05-07|A portage has brought them to the Río Negro. This is the southernmost point of the river journey.|Über eine Tragestrecke sind sie zum Río Negro gelangt. Hier liegt der südlichste Punkt der Flussreise.
+-65.9 3.12 Casiquiare|1800-05-20|They have followed the natural channel between the Amazon and Orinoco basins up to the Orinoco.|Sie sind dem natürlichen Wasserweg zwischen Amazonas- und Orinocobecken bis zum Orinoco gefolgt.
+-63.55 8.13 Angostura|1800-06-13|The river journey of 75 days ends at present-day Ciudad Bolívar.|Nach 75 Tagen endet die Flussreise im heutigen Ciudad Bolívar.
+-64.69 10.13 Nueva Barcelona|1800-11-24|After months here and in Cumaná they sail for Cuba.|Nach Monaten hier und in Cumaná segeln sie nach Kuba.
+-82.36 23.13 Havana~Havanna|1800-12-19|Cuba becomes a base for observations of geography and the plantation economy.|Kuba wird zum Ausgangspunkt für Beobachtungen zur Geografie und Plantagenwirtschaft.
+-75.55 10.42 Cartagena|1801-03-30|After a dangerous landfall they reach South America again and go up the Magdalena.|Nach einer gefährlichen Annäherung an die Küste erreichen sie wieder Südamerika und fahren den Magdalena hinauf.
+-74.07 4.6 Bogotá|1801-07-08|The travellers meet botanist José Celestino Mutis.|Die Reisenden treffen den Botaniker José Celestino Mutis.
+-75.23 4.44
+-75.91 4.75
+-76.61 2.44 Popayán|1801-11|The way to Quito leads over the high passes of the Andes.|Der Weg nach Quito führt über die hohen Pässe der Anden.
+-77.28 1.21
+-78.12 .35
+-78.51 -.22 Quito|1802-01-06|For five months the town is their base for climbs on Antisana, Cotopaxi and Pichincha.|Fünf Monate lang ist die Stadt ihr Ausgangspunkt für Besteigungen am Antisana, Cotopaxi und Pichincha.
+-78.82 -1.47 Chimborazo|1802-06-23|With Carlos Montúfar they climb high on the volcano but do not reach the summit.|Mit Carlos Montúfar steigen sie weit am Vulkan auf, erreichen aber nicht den Gipfel.
+-79 -2.9
+-79.2 -3.99 Loja|1802-07-23|They study the cinchona forests, whose bark gives quinine against fever.|Sie untersuchen die Chinarindenwälder, deren Rinde das Fiebermittel Chinin liefert.
+-79.71 -4.64
+-79.45 -5.24
+-78.55 -5.5 Tomependa|1802-08-23|Rafts carry them to the Marañón, the upper Amazon.|Flöße bringen sie zum Marañón, dem oberen Amazonas.
+-78.61 -6.76
+-78.51 -7.16 Cajamarca|1802-09-15|Humboldt meets descendants of the Inca Atahualpa and sees the ruins of the palace.|Humboldt trifft Nachkommen des Inka Atahualpa und sieht die Ruinen des Palastes.
+-79.03 -8.11 Trujillo|1802-09-24|From the mountains they have seen the Pacific for the first time. The way now follows the desert coast.|Von den Bergen haben sie zum ersten Mal den Pazifik gesehen. Der Weg folgt nun der Wüstenküste.
+-78.27 -9.47
+-77.55 -11.07
+-77.04 -12.05 Lima|1802-10-23|On 9 November Humboldt observes the transit of Mercury in Callao. At sea he then notes the cold current off Peru.|Am 9. November beobachtet Humboldt in Callao den Merkurdurchgang. Auf See bemerkt er danach die kalte Strömung vor Peru.
+-79.88 -2.2 Guayaquil|1803-01-04|Humboldt sets out inland to see Cotopaxi erupt. On 17 February they sail for Mexico.|Humboldt bricht ins Landesinnere auf, um den Ausbruch des Cotopaxi zu sehen. Am 17. Februar segeln sie nach Mexiko.
+-99.9 16.85 Acapulco|1803-03-22|They land in New Spain and go on by way of Taxco.|Sie landen in Neuspanien und reisen über Taxco weiter.
+-99.61 18.56
+-99.13 19.43 Mexico City~Mexiko-Stadt|1803-04-12|The researchers study mining, geography and colonial administration.|Die Forscher untersuchen Bergbau, Geografie und Kolonialverwaltung.
+-100.39 20.59
+-101.26 21.02 Guanajuato|1803-08|For a month Humboldt surveys the silver mines, one of the hardest tasks of his life.|Einen Monat lang vermisst Humboldt die Silberbergwerke, eine der anstrengendsten Arbeiten seines Lebens.
+-101.19 19.7
+-101.72 18.97 Jorullo|1803-09-19|He climbs the volcano, which had risen from the fields only in 1759.|Er besteigt den Vulkan, der erst 1759 aus den Feldern emporgewachsen war.
+-99.66 19.29
+-99.13 19.43
+-98.2 19.04
+-96.92 19.53
+-96.13 19.2 Veracruz|1804-03-07|They leave Mexico on a Spanish frigate for Cuba.|Auf einer spanischen Fregatte verlassen sie Mexiko in Richtung Kuba.
+-82.36 23.13 Havana~Havanna|1804-03-20|Second stay in Cuba. On 29 April they sail for the United States.|Zweiter Aufenthalt in Kuba. Am 29. April segeln sie in die Vereinigten Staaten.
+-75.14 39.95 Philadelphia|1804-05-24|They bring 27 boxes of collections. The learned society of the city soon elects Humboldt.|Sie bringen 27 Kisten mit Sammlungen mit. Die gelehrte Gesellschaft der Stadt wählt Humboldt bald zum Mitglied.
+-76.61 39.29
+-77.04 38.9 Washington|1804-06|Humboldt meets President Thomas Jefferson several times and reports on New Spain.|Humboldt trifft Präsident Thomas Jefferson mehrmals und berichtet über Neuspanien.
+-76.61 39.29
+-75.14 39.95
+-75.56 39.66 New Castle|1804-06-30|They board the Favorite in the Delaware. On 9 July the ship reaches the open sea.|Auf dem Delaware gehen sie an Bord der Favorite. Am 9. Juli erreicht das Schiff das offene Meer.
+-.57 44.84 Bordeaux|1804-08-03|Humboldt sets foot in Europe again after more than five years.|Nach mehr als fünf Jahren betritt Humboldt wieder europäischen Boden.
+.34 46.58
+2.35 48.86 Paris|1804-08-27|With Bonpland he begins to work on the results. Their books on the journey occupy him for decades.|Mit Bonpland beginnt er die Auswertung. Die Bücher über die Reise beschäftigen ihn jahrzehntelang.
+
+humboldt-italy|1805|1805|land|Alexander von Humboldt · Joseph Louis Gay-Lussac · Leopold von Buch|Italy and the eruption of Vesuvius|Italien und der Ausbruch des Vesuvs|https://edition-humboldt.de/chronologie/index.xql?jahr=1805&view=f&offset=1&l=en
+2.35 48.86 Paris|1805-03-11|Humboldt travels with the chemist Gay-Lussac to see his brother Wilhelm in Rome.|Humboldt reist mit dem Chemiker Gay-Lussac zu seinem Bruder Wilhelm nach Rom.
+3.28 48.2
+4.83 45.76
+5.92 45.57
+6.9 45.26 Mont Cenis||They cross the Alps by the pass to Piedmont.|Sie überqueren die Alpen auf dem Pass ins Piemont.
+7.68 45.07 Turin||They meet scholars of the town and go on by Genoa, Milan and Bologna.|Sie treffen Gelehrte der Stadt und reisen über Genua, Mailand und Bologna weiter.
+8.95 44.45
+9.19 45.46
+11.34 44.49
+12.7 42.95
+12.48 41.89 Rome~Rom|1805-05-01|Humboldt stays with his brother, the Prussian envoy, and meets Simón Bolívar again. In July Leopold von Buch joins.|Humboldt wohnt bei seinem Bruder, dem preußischen Gesandten, und trifft Simón Bolívar wieder. Im Juli kommt Leopold von Buch dazu.
+13.57 41.23
+14.27 40.86 Naples~Neapel|1805-07|The friends study collections of minerals and climb Vesuvius several times.|Die Freunde studieren Mineraliensammlungen und besteigen mehrmals den Vesuv.
+14.43 40.82 Vesuvius~Vesuv|1805-08-12|Humboldt watches the eruption from Portici and Torre del Greco.|Humboldt beobachtet den Ausbruch von Portici und Torre del Greco aus.
+13.57 41.23
+12.48 41.89 Rome~Rom|1805-08-19|Back in Rome. On 18 September they leave for Berlin.|Zurück in Rom. Am 18. September brechen sie nach Berlin auf.
+12.7 42.95
+11.26 43.77 Florence~Florenz||The way north leads through Bologna and Parma.|Der Weg nach Norden führt über Bologna und Parma.
+11.34 44.49
+10.33 44.8
+9.19 45.46 Milan~Mailand||Humboldt meets Bonpland and the physicist Alessandro Volta.|Humboldt trifft Bonpland und den Physiker Alessandro Volta.
+8.57 46.56 St Gotthard Pass~Gotthardpass||They cross the Alps to Zurich and Basel.|Sie überqueren die Alpen nach Zürich und Basel.
+8.54 47.37
+7.59 47.56
+9.06 48.52 Tübingen||Humboldt visits his publisher Cotta.|Humboldt besucht seinen Verleger Cotta.
+8.69 49.41
+9.5 51.31
+9.93 51.53 Göttingen||He calls on his old teacher Johann Friedrich Blumenbach.|Er besucht seinen alten Lehrer Johann Friedrich Blumenbach.
+13.4 52.52 Berlin|1805-11-16|Humboldt is home after more than nine years.|Humboldt ist nach mehr als neun Jahren wieder zu Hause.
+
+humboldt-vesuvius|1822|1822–1823|land|Alexander von Humboldt|Verona and three ascents of Vesuvius|Verona und drei Besteigungen des Vesuvs|https://edition-humboldt.de/chronologie/index.xql?jahr=1822&view=f&offset=1&l=en
+2.35 48.86 Paris|1822-09-13|Humboldt leaves to join King Frederick William III of Prussia in Italy.|Humboldt reist ab, um sich in Italien König Friedrich Wilhelm III. von Preußen anzuschließen.
+6.14 46.2
+8.03 46.25 Simplon Pass~Simplonpass||He crosses the Alps from Geneva to Milan.|Von Genf nach Mailand überquert er die Alpen.
+9.19 45.46 Milan~Mailand|1822-10-09|He meets the king and stays until 14 October.|Er trifft den König und bleibt bis zum 14. Oktober.
+10.99 45.44 Verona|1822-10-14|The powers of Europe hold their congress here.|Hier halten die europäischen Mächte ihren Kongress ab.
+12.24 45.49 Venice~Venedig|1822-10-24|Humboldt accompanies the king for a few days.|Humboldt begleitet den König für einige Tage.
+10.99 45.44
+11.26 43.77
+12.48 41.89 Rome~Rom|1822-11|They pass through Rome on the way to Naples.|Auf dem Weg nach Neapel kommen sie durch Rom.
+13.57 41.23
+14.27 40.86 Naples~Neapel|1822-11-21|The royal party arrives and stays for two weeks.|Die Reisegesellschaft des Königs trifft ein und bleibt zwei Wochen.
+14.43 40.82 Vesuvius~Vesuv|1822-11-22|Humboldt climbs the volcano on foot three times, on 22 and 25 November and on 1 December.|Dreimal besteigt Humboldt den Vulkan zu Fuß, am 22. und 25. November und am 1. Dezember.
+13.93 41.23 Sant’Agata|1822-12-05|A flood has destroyed the bridge over the Garigliano. He uses the wait for geological excursions.|Ein Hochwasser hat die Brücke über den Garigliano zerstört. Er nutzt die Wartezeit für geologische Ausflüge.
+12.48 41.89 Rome~Rom|1822-12-08|After three days the journey home begins.|Nach drei Tagen beginnt die Heimreise.
+11.26 43.77 Florence~Florenz|1822-12-15|They go on by Parma and Verona.|Weiter geht es über Parma und Verona.
+10.33 44.8
+10.99 45.44
+11.39 47.27 Innsbruck||They cross the Alps in winter.|Im Winter überqueren sie die Alpen.
+13.74 51.05
+13.06 52.4 Potsdam|1823-01-03|The journey with the king ends.|Die Reise mit dem König endet.
+
+humboldt-russia|1829|1829|land|Alexander von Humboldt · Christian Gottfried Ehrenberg · Gustav Rose|Russia, from the Urals to the Altai and the Caspian Sea|Russland, vom Ural zum Altai und zum Kaspischen Meer|https://edition-humboldt.de/chronologie/index.xql?jahr=1829&view=f&offset=1&l=en
+13.4 52.52 Berlin|1829-04-12|At 59 Humboldt sets out at the invitation of the Russian government, with the naturalist Ehrenberg and the mineralogist Rose.|Mit 59 Jahren bricht Humboldt auf Einladung der russischen Regierung auf, mit dem Naturforscher Ehrenberg und dem Mineralogen Rose.
+18.78 54.09
+19.4 54.16
+20.51 54.71 Königsberg|1829-04-16|The road leads on to the Curonian Spit, where they wait for days to cross to Memel.|Der Weg führt weiter auf die Kurische Nehrung, wo sie tagelang auf die Überfahrt nach Memel warten.
+20.6 54.95
+21.13 55.71
+23.71 56.65
+24.11 56.95
+26.72 58.38 Dorpat|1829-04-27|They stop in the university town, today Tartu, and go on by Narva.|Sie machen in der Universitätsstadt Halt, dem heutigen Tartu, und reisen über Narva weiter.
+28.19 59.38
+30.31 59.94 St Petersburg~Sankt Petersburg|1829-05-01|Humboldt is received at court. The finance minister Cancrin has arranged and paid for the expedition.|Humboldt wird am Hof empfangen. Finanzminister Cancrin hat die Expedition vorbereitet und bezahlt.
+31.27 58.52
+35.9 56.86
+37.62 55.75 Moscow~Moskau|1829-05-24|After four days the carriages leave for the Urals.|Nach vier Tagen fahren die Wagen in Richtung Ural ab.
+40.41 56.13
+42.05 55.57
+44 56.33 Nizhny Novgorod~Nischni Nowgorod|1829-05-31|Count Polier joins them. In July the first diamonds of the Urals are found on his land, as Humboldt had expected.|Graf Polier schließt sich an. Im Juli werden auf seinem Land die ersten Diamanten des Urals gefunden, wie Humboldt es erwartet hatte.
+49.11 55.79 Kazan~Kasan|1829-06-04|They have come down the Volga. Humboldt meets the mathematician Lobachevsky.|Sie sind die Wolga hinabgefahren. Humboldt trifft den Mathematiker Lobatschewski.
+49.03 54.98 Bolgar|1829-06-06|By boat they visit the ruins of the old city of the Volga Bulgars.|Mit dem Boot besuchen sie die Ruinen der alten Stadt der Wolgabulgaren.
+49.11 55.79
+50.68 56.52
+56.25 58.01
+56.94 57.43
+60.6 56.84 Yekaterinburg~Jekaterinburg|1829-06-15|For ten days they visit gold washings, copper mines and marble quarries.|Zehn Tage lang besuchen sie Goldwäschen, Kupferbergwerke und Marmorbrüche.
+60.21 57.49
+59.97 57.91 Nizhny Tagil~Nischni Tagil|1829-06-29|They see the platinum washings and the watershed between Europe and Asia.|Sie sehen die Platinwäschen und die Wasserscheide zwischen Europa und Asien.
+59.74 58.29
+60 59.76 Bogoslovsk~Bogoslowsk|1829-07-03|The northernmost stop, today Karpinsk. Humboldt measures the temperature of the frozen ground and the mines.|Der nördlichste Halt, das heutige Karpinsk. Humboldt misst die Temperatur im gefrorenen Boden und in den Bergwerken.
+60.8 58.86
+61.7 57.85
+60.6 56.84 Yekaterinburg~Jekaterinburg|1829-07-11|After the northern Urals they pack 14 boxes of finds.|Nach der Fahrt durch den nördlichen Ural packen sie 14 Kisten mit Funden.
+65.53 57.15
+68.25 58.2 Tobolsk|1829-07-20|The planned end of the way east. Humboldt decides to go on to the Altai and informs the minister by letter.|Das geplante Ziel im Osten. Humboldt beschließt, zum Altai weiterzureisen, und unterrichtet den Minister in einem Brief.
+74.37 56.9
+78.32 55.45 Kainsk|1829-07-28|In the Baraba Steppe they meet with heat and an outbreak of anthrax, and drive on almost without a stop.|In der Barabasteppe treffen sie auf Hitze und einen Ausbruch von Milzbrand und fahren fast ohne Halt weiter.
+83.1 54.76
+83.78 53.35 Barnaul|1829-08-02|After a stormy night on the Ob they reach the centre of the Altai mines.|Nach einer stürmischen Nacht am Ob erreichen sie das Zentrum des Bergbaus im Altai.
+82.19 51.16 Zmeinogorsk~Smeinogorsk|1829-08-06|They visit Lake Kolyvan, the silver mine and the stone-grinding mill of Kolyvan.|Sie besuchen den Kolywansee, das Silberbergwerk und die Steinschleiferei von Kolywan.
+83.51 50.34 Ridder|1829-08-10|Humboldt visits the mines while Ehrenberg climbs a mountain of the Altai.|Humboldt besucht die Bergwerke, während Ehrenberg einen Berg des Altai besteigt.
+82.61 49.95 Ust-Kamenogorsk|1829-08-12|The fortress on the Irtysh is today Öskemen in Kazakhstan. From here they turn to the border.|Die Festung am Irtysch ist heute Öskemen in Kasachstan. Von hier geht es zur Grenze.
+83.55 49.6
+84.27 49.73
+84.5 49.15 Baty|1829-08-17|Humboldt visits the Chinese border post and its commander, the farthest point of the journey. Its position is approximate.|Humboldt besucht den chinesischen Grenzposten und dessen Kommandanten, den fernsten Punkt der Reise. Die Lage ist ungefähr.
+82.61 49.95
+80.25 50.41 Semipalatinsk|1829-08-21|A raft has brought them down the Irtysh to Ust-Kamenogorsk. Now they follow the line of Cossack posts.|Ein Floß hat sie den Irtysch hinab nach Ust-Kamenogorsk gebracht. Nun folgen sie der Linie der Kosakenposten.
+76.95 52.29
+73.37 54.99 Omsk|1829-08-25|Humboldt visits the schools of the fortress and measures the magnetic field.|Humboldt besucht die Schulen der Festung und misst das Magnetfeld.
+69.14 54.87
+61.57 54.08
+60.1 55.05 Miass|1829-09-14|Humboldt spends his 60th birthday among the gold washings of the southern Urals.|Seinen 60. Geburtstag verbringt Humboldt bei den Goldwäschen des südlichen Urals.
+59 53.4
+58.56 51.2
+55.1 51.77 Orenburg|1829-09-21|The Kazakhs of the steppe hold a festival for him. He decides on a detour to the Caspian Sea.|Die Kasachen der Steppe geben ihm ein Fest. Er entschließt sich zu einem Umweg ans Kaspische Meer.
+51.37 51.23
+52.26 52.78
+50.2 53.2
+48.45 53.15
+47.38 52.05
+46.03 51.53 Saratov~Saratow|1829-10-04|On the Volga they have visited the villages of German settlers.|An der Wolga haben sie die Dörfer deutscher Siedler besucht.
+45.4 50.08
+44.83 49.06
+46.65 49.18 Lake Elton~Eltonsee|1829-10-08|They inspect the salt works in the steppe and go out on the lake by boat.|Sie besichtigen die Salzwerke in der Steppe und fahren mit dem Boot auf den See.
+44.83 49.06
+44.5 48.52
+48.04 46.35 Astrakhan~Astrachan|1829-10-12|Envoys of the many peoples of the town come to greet him.|Abgesandte der vielen Völker der Stadt begrüßen ihn.
+47.85 45.2 Caspian Sea~Kaspisches Meer|1829-10-15|A steamer takes them out through the Volga delta. Rose takes a sample of the water. They turn back in the night.|Ein Dampfer bringt sie durch das Wolgadelta hinaus. Rose nimmt eine Wasserprobe. In der Nacht kehren sie um.
+48.04 46.35
+47.83 47.02 Tyumenevka~Tjumenewka|1829-10-22|The Kalmyk prince Tyumen receives them. They attend a Buddhist ceremony.|Der kalmückische Fürst Tjumen empfängt sie. Sie erleben eine buddhistische Zeremonie.
+44.5 48.52
+41.62 51.1
+39.2 51.66 Voronezh~Woronesch|1829-10-28|The way back leads across the Don to Tula and Moscow.|Der Rückweg führt über den Don nach Tula und Moskau.
+37.62 54.19
+37.62 55.75 Moscow~Moskau|1829-11-03|For six days scholars and society celebrate him.|Sechs Tage lang feiern ihn Gelehrte und Gesellschaft.
+35.9 56.86
+31.27 58.52
+30.31 59.94 St Petersburg~Sankt Petersburg|1829-11-28|In the Academy Humboldt proposes a chain of stations to measure magnetism and weather across Russia.|In der Akademie schlägt Humboldt eine Kette von Stationen vor, die in ganz Russland Magnetismus und Wetter messen.
+28.19 59.38
+26.72 58.38
+24.11 56.95
+21.13 55.71
+20.51 54.71
+19.4 54.16
+18.78 54.09
+13.4 52.52 Berlin|1829-12-28|After more than eight months Humboldt is home at ten in the evening.|Nach mehr als acht Monaten kommt Humboldt um zehn Uhr abends nach Hause.
 
 bungaree|1802|1802–1803|sea|Bungaree · Matthew Flinders|Investigator · around Australia|Investigator · um Australien|https://australian.museum/about/history/exhibitions/trailblazers/bungaree/
 151.21 -33.86 Sydney|1802|Bungaree, a Kuringgai man, joins Flinders as a cultural intermediary.|Bungaree, ein Kuringgai, begleitet Flinders als kultureller Vermittler.
@@ -2311,3 +2568,191 @@ ousland|1996|1996–1997|polar|Børge Ousland|Alone across Antarctica|Allein dur
 0 -90 South Pole~Südpol||He passes the station and goes on without help.|Er zieht an der Station vorbei ohne Hilfe weiter.
 -165 -85.5
 166.77 -77.85 Scott Base|1997-01-17|After 64 days he is the first to have crossed the continent alone. A sail helps him pull his sledge.|Nach 64 Tagen hat er als Erster den Kontinent allein durchquert. Ein Segel hilft ihm beim Ziehen des Schlittens.
+
+hedin-1893|1893|1893–1897|land|Sven Hedin · Islam Bai|Pamir, Taklamakan and northern Tibet|Pamir, Taklamakan und Nordtibet|https://archive.org/details/in.ernet.dli.2015.280918
+55.1 51.77 Orenburg|1893-11-14|The Swedish geographer, 28 years old, leaves the railway and crosses the steppe by post coach in winter.|Der 28-jährige schwedische Geograf verlässt die Eisenbahn und fährt im Winter mit der Postkutsche durch die Steppe.
+58.56 51.23
+61.8 46.1
+65.5 44.85
+69.28 41.31 Tashkent~Taschkent|1893-12-04|After 19 days on the road he prepares the crossing of the Pamirs.|Nach 19 Tagen Fahrt bereitet er die Überquerung des Pamirs vor.
+71.72 40.47
+72.2 39.6
+73.4 39.3
+73.97 38.17
+75.12 38.28 Muztagh Ata|1894|Hedin lives among Kyrgyz herders. Guided by them and carried by yaks he tries to climb the mountain, but never reaches the summit.|Hedin lebt bei kirgisischen Hirten. Mit ihnen und auf Yaks versucht er den Berg zu besteigen, erreicht den Gipfel aber nie.
+75.99 39.47 Kashgar~Kaschgar|1894–1895|The town becomes his base. He lives with the Russian consul Petrovsky and works on his maps.|Die Stadt wird sein Stützpunkt. Er wohnt beim russischen Konsul Petrowski und arbeitet an seinen Karten.
+77.65 38.91 Merket|1895-04-10|Four men follow him into the Taklamakan with eight camels. He orders water for ten days, but at the last lake the men take enough for only two.|Vier Männer folgen ihm mit acht Kamelen in die Taklamakan. Er befiehlt Wasser für zehn Tage, doch am letzten See füllen die Männer nur genug für zwei Tage ein.
+78.7 39.3
+80.75 39 Hotan River~Hotan-Fluss|1895-05-05|Without water since the end of April, Hedin crawls to a pool in the dry river bed. He carries water to his companion Kasim in his boots. Two men and most of the camels are lost. The place is approximate.|Seit Ende April ohne Wasser, kriecht Hedin zu einem Tümpel im trockenen Flussbett. Seinem Begleiter Kasim bringt er Wasser in den Stiefeln. Zwei Männer und die meisten Kamele sind verloren. Der Ort ist ungefähr.
+80.26 41.17
+78.55 39.8
+75.99 39.47
+77.24 38.41
+79.93 37.1 Hotan · Khotan|1896-01-05|With new instruments from Europe he starts again, this time in winter and with a small caravan.|Mit neuen Instrumenten aus Europa bricht er erneut auf, diesmal im Winter und mit einer kleinen Karawane.
+81.07 37.78 Dandan-Uiliq|1896-01|Guides lead him to houses buried in the sand, with Buddhist figures on the walls. Later digs by Aurel Stein date the town to the first millennium.|Führer bringen ihn zu Häusern im Sand mit buddhistischen Figuren an den Wänden. Spätere Grabungen von Aurel Stein datieren den Ort ins erste Jahrtausend.
+81.85 38.55
+82.2 39.9
+82.78 41.22 Shayar~Schajar|1896-02|He has crossed the whole desert from south to north and seen wild camels on the way.|Er hat die ganze Wüste von Süden nach Norden durchquert und unterwegs wilde Kamele gesehen.
+86.15 41.77 Korla|1896-03-10|The journey goes on along the Konche River towards the lakes.|Die Reise führt weiter am Kontsche-Fluss entlang zu den Seen.
+87.9 40.6
+88.9 39.55 Kara-Koshun · Lop Nor~Kara-Koschun · Lop Nor|1896-04|By canoe Hedin explores the reed lakes that Przhevalsky had taken for Lop Nor. He looks for the older lake farther north.|Mit dem Kanu erkundet Hedin die Schilfseen, die Prschewalski für den Lop Nor hielt. Den älteren See sucht er weiter nördlich.
+88.17 39.02
+85.52 38.13
+81.66 36.86
+79.93 37.1
+82.7 37.06
+85.5 37.1
+87 36.3
+90 35.7 Northern Tibet~Nordtibet|1896-09|For two months the caravan meets nobody. Horse after horse dies in the thin air. The place is approximate.|Zwei Monate lang begegnet die Karawane keinem Menschen. In der dünnen Luft stirbt ein Pferd nach dem anderen. Der Ort ist ungefähr.
+93.5 35.9
+95.5 36.5
+98.1 36.3
+100 37.25 Koko Nor · Qinghai Lake~Koko Nor · Qinghai-See|1896-11|The route passes Tangut camps on the way to Xining, reached on 23 November.|Der Weg führt an Lagern der Tanguten vorbei nach Xining, das er am 23. November erreicht.
+101.78 36.62
+102.64 37.93
+105.7 38.85
+106.23 38.49
+109.84 40.66
+111.66 40.82
+114.88 40.81
+116.4 39.91 Beijing~Peking|1897-03-02|Hedin arrives after more than three years and is received by the statesman Li Hongzhang. He travels home through Mongolia and Siberia.|Nach mehr als drei Jahren kommt Hedin an und wird vom Staatsmann Li Hongzhang empfangen. Er reist über die Mongolei und Sibirien heim.
+
+hedin-1899|1899|1899–1902|land|Sven Hedin · Islam Bai · Shagdur · Ordek|Down the Tarim to Loulan and into Tibet|Den Tarim hinab nach Loulan und nach Tibet|https://archive.org/details/in.ernet.dli.2015.280918
+72.78 40.53 Osh~Osch|1899-07-31|King Oscar II and Emanuel Nobel pay for most of the second expedition. The tsar lends Cossacks as an escort.|König Oskar II. und Emanuel Nobel bezahlen den größten Teil der zweiten Expedition. Der Zar stellt Kosaken als Begleitung.
+75.99 39.47 Kashgar~Kaschgar|1899-09-05|The caravan leaves in burning heat for the Yarkand River.|Die Karawane bricht bei glühender Hitze zum Jarkend-Fluss auf.
+77.65 38.91 Merket|1899-09-17|Hedin buys a barge, puts his tent and a darkroom on deck and maps the river as he drifts downstream.|Hedin kauft einen Lastkahn, stellt Zelt und Dunkelkammer an Deck und kartiert den Fluss, während er stromabwärts treibt.
+78.6 39.6
+79.7 40.2
+80.95 40.55
+82.7 41.05
+84.5 41.15
+86 41
+87 40.75 Yangi-köl|1899-12-07|Ice ends the river journey after almost three months. The winter camp grows into a small village. The place is approximate.|Nach fast drei Monaten beendet Eis die Flussfahrt. Das Winterlager wächst zu einem kleinen Dorf. Der Ort ist ungefähr.
+86.3 39.6
+85.52 38.13 Cherchen · Qiemo~Tschertschen · Qiemo|1900-01|He has crossed the dunes in twenty days and lost one camel.|In zwanzig Tagen hat er die Dünen durchquert und ein Kamel verloren.
+87 40.75
+87.6 41.2
+89.3 40.95
+89.92 40.52 Loulan|1900-03-28|The expedition finds the ruined town. In March 1901 Hedin returns and digs out about 150 Chinese manuscripts on wood and paper. They date from about 265 to 310 CE.|Die Expedition findet die Ruinenstadt. Im März 1901 kehrt Hedin zurück und gräbt etwa 150 chinesische Handschriften auf Holz und Papier aus. Sie stammen aus der Zeit um 265 bis 310 n. Chr.
+89.4 39.6
+87 40.75
+88.17 39.02
+89.3 38.2
+90.5 36.4 Eastern Tibet~Osttibet|1900|From the summer camp in the mountains he maps the high plateau until October. The hunter Aldat dies on the way. The place is approximate.|Vom Sommerlager in den Bergen aus kartiert er bis Oktober das Hochland. Der Jäger Aldat stirbt unterwegs. Der Ort ist ungefähr.
+89.3 38.2
+93.8 39.3
+90.3 40.9
+89.92 40.52
+89.2 39.5
+88.17 39.02 Charkhlik · Ruoqiang~Tscharchlik · Ruoqiang|1901-05-17|A large caravan with camels, horses, Cossacks and a Mongolian lama sets out for the south.|Eine große Karawane mit Kamelen, Pferden, Kosaken und einem mongolischen Lama bricht nach Süden auf.
+89.3 37.2
+90.2 35.5
+90.7 33.6
+91.4 31.7 On the road to Lhasa~Auf dem Weg nach Lhasa|1901-08|Hedin, the Cossack Shagdur and the lama ride ahead disguised as Buryat pilgrims. The governor of Nagqu stops them with 67 horsemen, treats them politely and sends them back. The place is approximate.|Hedin, der Kosak Schagdur und der Lama reiten als burjatische Pilger verkleidet voraus. Der Statthalter von Nagqu hält sie mit 67 Reitern auf, behandelt sie höflich und schickt sie zurück. Der Ort ist ungefähr.
+90.5 33
+88.6 32.1 Siling Lake~Siling-See|1901-09|Tibetan riders guard the caravan while it goes round the salt lake.|Tibetische Reiter bewachen die Karawane, während sie den Salzsee umrundet.
+86 32
+82.5 32.8
+80 33.6
+78.75 33.8
+77.58 34.16 Leh|1901-12|The caravan has crossed the whole of Tibet from east to west. Hedin visits the viceroy Curzon in Calcutta before he returns.|Die Karawane hat ganz Tibet von Ost nach West durchquert. Hedin besucht den Vizekönig Curzon in Kalkutta, bevor er zurückkehrt.
+77.82 35.51
+77.24 38.41
+75.99 39.47 Kashgar · Return~Kaschgar · Rückkehr|1902-05-13|Hedin says goodbye to his friends. He is home in Stockholm on 27 June and is made a nobleman the same year.|Hedin nimmt Abschied von seinen Freunden. Am 27. Juni ist er zurück in Stockholm und wird im selben Jahr geadelt.
+
+hedin-1905|1905|1905–1908|land|Sven Hedin · Mohammed Isa|Persia, Transhimalaya and the source of the Indus|Persien, Transhimalaja und die Quelle des Indus|https://archive.org/details/in.ernet.dli.2015.280918
+39.72 41 Trabzon|1905-11|Unrest in the Caucasus blocks the usual way. Hedin travels by carriage through Turkey to Persia.|Unruhen im Kaukasus versperren den üblichen Weg. Hedin fährt mit dem Wagen durch die Türkei nach Persien.
+41.28 39.9
+44.08 39.55
+46.29 38.08
+50 36.27
+51.42 35.69 Tehran~Teheran|1906-01-01|Shah Mozaffar ad-Din supports the journey. Hedin buys 16 camels.|Schah Mozaffar ad-Din unterstützt die Reise. Hedin kauft 16 Kamele.
+54.2 35.2
+55.08 33.77
+56.92 33.6 Tabas|1906|He crosses the salt desert Kavir twice and maps its edges.|Er durchquert zweimal die Salzwüste Kawir und kartiert ihre Ränder.
+61.5 31.03 Zabol · Nasratabad|1906-04|Plague rages in Sistan during his week in the town.|Während seiner Woche in der Stadt wütet in Sistan die Pest.
+60.87 29.86
+66.02 29.56 Nushki|1906-05|Fast dromedaries bring him through Baluchistan to the Indian railway.|Schnelle Dromedare bringen ihn durch Belutschistan zur indischen Eisenbahn.
+67.9 29.55
+71.5 30.2
+74.35 31.55
+77.17 31.1 Shimla · Simla|1906|The British government forbids him to enter Tibet from India. He names Chinese Turkestan as his goal and travels to Ladakh.|Die britische Regierung verbietet ihm, von Indien aus nach Tibet zu gehen. Er gibt Chinesisch-Turkestan als Ziel an und reist nach Ladakh.
+74.8 34.09
+77.58 34.16 Leh|1906-08-14|The caravan leader Mohammed Isa has bought 58 horses. The expedition turns east into Tibet.|Der Karawanenführer Mohammed Isa hat 58 Pferde gekauft. Die Expedition biegt nach Osten nach Tibet ab.
+79.3 35
+81.05 35
+84.5 34.2
+87.1 31 Ngangtse Lake~Ngangtse-See|1907-01|Officials order him to turn back and then let him pass. Letters from home reach him here.|Beamte befehlen ihm umzukehren und lassen ihn dann doch ziehen. Hier erreicht ihn Post von zu Hause.
+88.3 30.1
+88.88 29.27 Shigatse · Tashilhunpo~Shigatse · Tashilhünpo|1907-02|Hedin arrives by boat after dark, in time for the New Year festival. The Panchen Lama receives him as a guest for several weeks.|Hedin kommt nach Einbruch der Dunkelheit mit dem Boot an, rechtzeitig zum Neujahrsfest. Der Panchen Lama empfängt ihn mehrere Wochen lang als Gast.
+87.9 30.1
+86.6 29.9
+85.23 29.33 Saga|1907-06-01|Mohammed Isa dies. Hedin has him buried here and writes his epitaph.|Mohammed Isa stirbt. Hedin lässt ihn hier begraben und schreibt seine Grabinschrift.
+83.4 29.9
+82.3 30.15 Source of the Brahmaputra~Quelle des Brahmaputra|1907-07-13|Hedin measures three rivers and follows the largest, the Kubi, to its glacier. Later surveys name another glacier close by as the source. The place is approximate.|Hedin misst drei Flüsse und folgt dem größten, dem Kubi, bis zu seinem Gletscher. Spätere Vermessungen nennen einen anderen Gletscher in der Nähe als Quelle. Der Ort ist ungefähr.
+81.47 30.8 Lake Manasarovar~Manasarovar-See|1907-07|He sounds the depth of the holy lake from a folding boat and then follows the pilgrims around Mount Kailash.|Vom Faltboot aus lotet er die Tiefe des heiligen Sees und folgt dann den Pilgern um den Berg Kailash.
+81.31 31.1
+81.7 31.25 Source of the Indus~Quelle des Indus|1907-09-10|A shepherd leads him to the spring that Tibetans call the lion’s mouth. The place is approximate.|Ein Hirte führt ihn zu der Quelle, die bei den Tibetern Löwenmaul heißt. Der Ort ist ungefähr.
+80.37 31.75
+79.5 32.8
+78.12 34.09 Durbuk|1907-12-04|To enter Tibet again Hedin hires a new caravan and hides his plan from the authorities.|Um noch einmal nach Tibet zu gelangen, stellt Hedin eine neue Karawane zusammen und verbirgt seinen Plan vor den Behörden.
+78.1 35.1
+79.9 35.1
+82 34.4
+84.73 32.17 Dong Lake~Dong-See|1908-03-15|After a winter with −40 °C he disguises himself as a shepherd and drives sheep past the tents.|Nach einem Winter mit −40 °C verkleidet er sich als Hirte und treibt Schafe an den Zelten vorbei.
+84.9 30.6
+85.35 29.5 Near Saga~Bei Saga|1908-04-24|Soldiers recognise him. They let him go home through unknown land and not by the main road.|Soldaten erkennen ihn. Sie lassen ihn durch unbekanntes Land heimreisen statt auf der Hauptstraße.
+85.2 30.2
+85.4 30.75
+84.1 31 Transhimalaya~Transhimalaja|1908-06|Hedin has now crossed the mountains north of the Tsangpo by eight passes. He gives them this name, which British geographers dispute.|Hedin hat das Gebirge nördlich des Tsangpo nun auf acht Pässen überquert. Er gibt ihm diesen Namen, den britische Geografen bestreiten.
+82.6 31.4
+81.7 30.75
+79.8 31.48
+78.58 31.77
+77.17 31.1 Shimla · Return~Simla · Rückkehr|1908-09-15|He writes “Camp No. 500” in his diary. After lectures in Japan he reaches Stockholm in January 1909.|Er schreibt „Lager Nr. 500“ in sein Tagebuch. Nach Vorträgen in Japan ist er im Januar 1909 in Stockholm.
+
+hedin-1927|1927|1927–1928|land|Sven Hedin · Xu Bingchang · Folke Bergman · Erik Norin|Sino-Swedish Expedition · Across the Gobi|Chinesisch-Schwedische Expedition · Durch die Gobi|https://archive.org/details/dli.pahar.2490
+116.4 39.91 Beijing~Peking|1927-05-09|After months of talks Chinese and foreign scholars travel together and share the direction. Lufthansa pays, because it plans an air route to China.|Nach monatelangen Verhandlungen reisen chinesische und ausländische Forscher gemeinsam und unter gemeinsamer Leitung. Die Lufthansa bezahlt, denn sie plant eine Fluglinie nach China.
+114.88 40.81
+111.66 40.82
+109.84 40.66 Baotou|1927-05-20|The caravan leaves the railway with more than 200 camels.|Mit mehr als 200 Kamelen verlässt die Karawane die Eisenbahn.
+110.2 41.75 Hujirtu Gol|1927-07|The camp near Bailingmiao is called the town of nations. One of its groups finds a mountain full of iron ore near by.|Das Lager bei Bailingmiao heißt Stadt der Nationen. Eine der Gruppen findet in der Nähe einen Berg voller Eisenerz.
+106.5 41.6
+101.15 41.95 Etsin Gol · Ejin River~Etsin Gol · Ejin-Fluss|1927-09-28|The expedition rests by the desert river and sets up a weather station. In 1930 Folke Bergman finds about 10,000 inscribed wooden slips of the Han period in this region.|Die Expedition rastet am Wüstenfluss und richtet eine Wetterstation ein. 1930 findet Folke Bergman in dieser Gegend etwa 10.000 beschriebene Holztafeln der Han-Zeit.
+98 43.1 Sebistei|1927-12|Hedin falls ill in the desert and stays behind with three Swedes until January. The place is approximate.|Hedin wird in der Wüste krank und bleibt mit drei Schweden bis Januar zurück. Der Ort ist ungefähr.
+93.51 42.83 Hami|1928-01|Rumours call the caravan the vanguard of an invading army. The expedition has to hand in its weapons.|Gerüchten zufolge ist die Karawane die Vorhut einer feindlichen Armee. Die Expedition muss ihre Waffen abgeben.
+89.18 42.95 Turpan~Turfan|1928-02-19|A merchant tells Hedin that the river has returned to its old bed since 1921. He had predicted in 1901 that Lop Nor would move back north.|Ein Händler erzählt Hedin, dass der Fluss seit 1921 wieder in seinem alten Bett fließt. 1901 hatte er vorhergesagt, dass der Lop Nor nach Norden zurückkehrt.
+88.3 43.36
+87.61 43.82 Ürümqi|1928-02|Governor Yang Zengxin supports the scholars, but is murdered in July. The groups go on with their research until 1933.|Gouverneur Yang Zengxin unterstützt die Forscher, wird aber im Juli ermordet. Die Gruppen forschen bis 1933 weiter.
+
+hedin-1933|1933|1933–1935|land|Sven Hedin · Folke Bergman · David Hummel · Parker Chen|By motor car along the Silk Road|Mit dem Auto auf der Seidenstraße|https://archive.org/details/dli.pahar.2713
+116.4 39.91 Beijing~Peking|1933-10-21|The government in Nanjing sends Hedin, now 68, to find routes for motor roads to Xinjiang.|Die Regierung in Nanjing schickt den 68-jährigen Hedin los, um Strecken für Autostraßen nach Xinjiang zu suchen.
+114.88 40.81
+111.66 40.82 Hohhot|1933-11-10|A car and lorries by Ford leave for the desert.|Ein Auto und Lastwagen von Ford starten in die Wüste.
+110.43 41.7
+106.5 41.6
+101.15 41.95 Etsin Gol · Ejin River~Etsin Gol · Ejin-Fluss|1934-01-17|The convoy leaves the river for Xinjiang, where war has broken out.|Der Konvoi verlässt den Fluss in Richtung Xinjiang, wo Krieg herrscht.
+97.5 42.2
+93.51 42.83 Hami|1934-02-06|The town is held by the troops of the young general Ma Zhongying, known as Big Horse.|Die Stadt ist in der Hand der Truppen des jungen Generals Ma Zhongying, genannt Großes Pferd.
+89.18 42.95
+86.57 42.06
+86.15 41.77 Korla|1934-03|Ma’s retreating soldiers want the lorries. They threaten to shoot Hedin, fire on the convoy and hold the men prisoner.|Mas Soldaten wollen auf dem Rückzug die Lastwagen. Sie drohen Hedin zu erschießen, beschießen den Konvoi und halten die Männer gefangen.
+87 41.05
+88.2 40.8
+89.6 40.7
+90.4 40.45 Lop Nor|1934-05|Hedin drifts down the new river in a canoe and reaches the lake that has moved. Parker Chen goes on to Loulan on foot.|Im Kanu fährt Hedin den neuen Fluss hinab und erreicht den gewanderten See. Parker Chen geht zu Fuß weiter nach Loulan.
+88.2 40.8
+86.15 41.77
+86.57 42.06
+88.3 43.36
+87.61 43.82 Ürümqi|1934-06-06|Governor Sheng Shicai keeps Hedin in the city until 21 October. The Soviet consul helps to free him.|Gouverneur Sheng Shicai hält Hedin bis zum 21. Oktober in der Stadt fest. Der sowjetische Konsul hilft bei der Freilassung.
+88.3 43.36
+89.18 42.95
+93.51 42.83
+95.78 40.52 Anxi · Guazhou|1934-12-18|From here the cars follow the old Imperial Road along the Great Wall.|Von hier folgen die Autos der alten Kaiserstraße an der Großen Mauer entlang.
+98.5 39.74
+100.45 38.93
+102.64 37.93
+103.83 36.06 Lanzhou|1935-01|In winter the road over ice and through gorges is hard for the heavy lorries.|Im Winter ist die Straße über Eis und durch Schluchten für die schweren Lastwagen mühsam.
+106.67 35.54
+108.94 34.26 Xi’an|1935-02-08|The journey on the Silk Road ends after 53 days from Anxi. On 15 April Hedin is back in Sweden.|Nach 53 Tagen ab Anxi endet die Fahrt auf der Seidenstraße. Am 15. April ist Hedin wieder in Schweden.

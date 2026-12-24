@@ -4,10 +4,10 @@ import {readdir,readFile} from 'node:fs/promises'
 import {describe,remain,unpack,window} from './roads.js'
 import {nearby} from './routeCard.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/roads/'+file+'.json',import.meta.url)))
-const map=await read('map'),remains=await read('remains'),sweden=await read('sweden')
+const map=await read('map'),remains=await read('remains'),sweden=await read('sweden'),east=await read('east')
 
 test('every road has a period, a place, a known degree of certainty and a source',async()=>{
-  const files=(await readdir(new URL('../public/roads',import.meta.url))).filter(f=>!/map|remains|sweden/.test(f))
+  const files=(await readdir(new URL('../public/roads',import.meta.url))).filter(f=>!/map|remains|sweden|east/.test(f))
   assert.deepEqual(files.map(f=>f.replace('.json','')).sort(),map.cells.map(c=>c.join('_')).sort())
   for(const [data,unit] of [[map,1000],[await read('0_40'),10000],[await read('20_40'),10000]]){
     const items=unpack(data,unit)
@@ -19,8 +19,8 @@ test('every road has a period, a place, a known degree of certainty and a source
   }
 })
 test('roads written up by hand name their stops and their page',()=>{
-  assert.ok(map.named.length>=40)
-  for(const [period,first,last,en,de,words,who,link,stops,lines] of map.named){
+  assert.ok(map.named.length>=40&&east.named.length===5)
+  for(const [period,first,last,en,de,words,who,link,stops,lines] of [...map.named,...east.named]){
     assert.ok('prmc'.includes(period)&&first<last&&en&&de&&who&&stops.length>1&&lines.length,en)
     assert.ok(words.length&&words.every(w=>w.length===2&&w[0]&&w[1]),en)
     assert.equal(new URL(link).protocol,'https:')
