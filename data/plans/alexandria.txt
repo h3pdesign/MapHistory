@@ -45,7 +45,7 @@ x|0|-290|272|?|Museum and Great Library|Museion und Große Bibliothek|court:500;
 n|0|-300|272|?|Soma: tomb of Alexander|Soma: Grab Alexanders|court:150;110,110,110,65,8+circle:150;110,40
 s|2|-280||?|Theatre of Dionysus|Theater des Dionysos|theatre:600;500,110,335
 t|0|-30|912|~|Caesareum|Caesareum|court:140;385,150,110,335,10+temple:140;370,60,32,335
-x|1|-13|1877|~|Cleopatra's Needles|Nadeln der Kleopatra|rect:115;485,8,8,65+rect:165;485,8,8,65
+x|1|-13|1880|~|Cleopatra's Needles|Nadeln der Kleopatra|rect:115;485,8,8,65+rect:165;485,8,8,65
 # Centre
 x|1|-280||?|Gymnasium|Gymnasion|court:560;-110,185,140,65,12
 j|2|-300||?|Paneion|Paneion|l:29.9052,31.1953
