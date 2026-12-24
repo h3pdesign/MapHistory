@@ -7,6 +7,7 @@ import {free,read,write} from './vectorMap.js'
 import {dragMoves,trackpad} from './trackpad.js'
 import {demCredit} from './export.js'
 import {Mesh,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,models,random,tree,wall} from './cityModel.js'
+import './mapDetail.css'
 import './cityView.css'
 
 // An ancient city in 3D: its plan raised to buildings on the ground of its time. The city itself is described in a file
@@ -50,33 +51,90 @@ function material(options){
   m.onBeforeCompile=shader=>{
     shader.vertexShader='attribute vec3 pattern;varying vec3 vPattern;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPattern=pattern;')
     shader.fragmentShader=`varying vec3 vPattern;
-      float arch(vec2 p,float half_,float spring){float d=p.y<spring?abs(p.x)-half_:length(vec2(p.x,p.y-spring))-half_;return d;}
+      float arch(vec2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:length(vec2(p.x,p.y-spring))-half_;}
+      float chance(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
       `+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       {
-        int kind=int(vPattern.z+.5);
-        vec2 p=vPattern.xy,wide=fwidth(p);
+        int kind=int(floor(vPattern.z+.001));
+        float tall=fract(vPattern.z+.001)*10.;
+        vec2 p=vPattern.xy,wide=fwidth(p),cell=floor(p);
         // Details blur into an even tone before they flicker.
         float far=clamp(1.6-2.2*max(wide.x,wide.y),0.,1.);
-        vec2 c=vec2(fract(p.x)-.5,fract(p.y));
+        // c counts in bays; q has the same measure in both directions, the width of a bay.
+        vec2 c=vec2(fract(p.x)-.5,fract(p.y)),q=vec2(c.x,c.y*tall),soft=vec2(wide.x,wide.y*tall)+.01;
+        float up=step(0.,p.y),k=1.,edge=max(soft.x,soft.y);
+        vec3 paint=diffuseColor.rgb;
+        #define WITHIN(at_,half_) (1.-smoothstep((half_)-soft.x,(half_)+soft.x,abs(at_)))
+        #define BAND(at_,from_,to_) (smoothstep((from_)-wide.y,(from_)+wide.y,at_)*(1.-smoothstep((to_)-wide.y,(to_)+wide.y,at_)))
         if(kind==1){
-          float inside_=smoothstep(.0,wide.x+.02,.17-abs(c.x))*smoothstep(.0,wide.y+.02,.2-abs(c.y-.52));
-          diffuseColor.rgb*=mix(.9,1.-.62*inside_,far);
-        }else if(kind==2){
-          float d=arch(vec2(c.x,c.y),.31,.42),hole=(1.-smoothstep(-wide.x,wide.x,d))*step(.06,c.y);
-          diffuseColor.rgb*=mix(.74,1.-.66*hole-.12*step(.93,c.y),far);
+          float hole=WITHIN(c.x,.15)*BAND(c.y,.32,.72),trim=WITHIN(c.x,.21)*BAND(c.y,.27,.78);
+          k=mix(.92,1.+.1*trim-.7*hole-.12*BAND(c.y,.93,.98),far*up);
+        }else if(kind==2||kind==4||kind==7||kind==14){
+          float half_=min(kind==4?.36:kind==14?.34:.31,tall*.4),top=tall*(kind==4?.92:kind==14?.86:.8);
+          float d=arch(q,half_,top-half_);
+          if(kind==4){if(d<0.)discard;k=1.-.14*far*(1.-smoothstep(.0,.05,d-.02));}
+          else{
+            float hole=(1.-smoothstep(-edge,edge,d))*up,ring_=(1.-smoothstep(-edge,edge,d-.055))*up-hole;
+            if(kind==14){
+              // Large windows with bars.
+              vec2 g=abs(fract(vec2(q.x,q.y)*5.)-.5);
+              float bar=max(step(.42,g.x),step(.42,g.y))*far;
+              k=mix(.84,1.+.08*ring_-(.62-.3*bar)*hole-.1*BAND(c.y,.94,.985)*up,far);
+            }else{
+              // Inside an arch it gets darker towards the top.
+              k=mix(.76,1.+.1*ring_-(.56+.2*c.y)*hole-.14*BAND(c.y,.93,.98)*up,far);
+              if(kind==7){
+                float post=1.-WITHIN(c.x,.415),line=1.-WITHIN(c.x,.4);
+                k=mix(.8,k+up*(.13*post*step(c.y,.86)-.16*(line-post)*step(c.y,.86)+.08*step(.86,c.y)-.16*BAND(c.y,.85,.872)),far);
+              }
+            }
+          }
         }else if(kind==3){
-          diffuseColor.rgb*=mix(1.,.86+.2*smoothstep(.15,.5,abs(fract(p.x*1.1)-.5)),far)*(1.-.05*step(.5,fract(p.y*.35))*far);
-        }else if(kind==4){
-          if(arch(vec2(c.x,vPattern.y),.36,.56)<0.)discard;
+          vec2 g=vec2(p.x/.95,p.y/1.25),slab=floor(g);
+          float roll=abs(fract(g.x)-.5),near_=clamp(1.6-2.2*max(wide.x,wide.y),0.,1.);
+          k=mix(.97,(.84+.22*smoothstep(.12,.5,roll))*(.93+.14*chance(slab))*(1.-.13*step(.88,fract(g.y))),near_)*(.95+.1*chance(floor(p/vec2(9.,5.))));
         }else if(kind==5){
           float near_=clamp(1.6-2.2*wide.y,0.,1.);
-          diffuseColor.rgb*=mix(.9,.8+.24*step(.45,fract(p.y*.55)),near_)*(1.-.12*step(.48,abs(fract(p.y/11.)-.5)));
+          k=mix(.9,.8+.24*step(.45,fract(p.y*.55)),near_)*(1.-.12*step(.48,abs(fract(p.y/11.)-.5)));
+          k=mix(k,1.06,step(p.x,.8)*step(.3,near_)*.7);
         }else if(kind==6){
-          float gap=smoothstep(.0,wide.x+.03,abs(c.x)-.2)*0.;
-          gap=1.-smoothstep(.27,.27+wide.x+.03,abs(c.x));
-          gap*=step(c.y,.86);
-          diffuseColor.rgb*=mix(.62,1.-.68*gap,far);
+          float gap=WITHIN(c.x,.27)*step(c.y,.86);
+          k=mix(.62,1.-.68*gap,far);
+        }else if(kind==8){
+          float odd_=step(.5,fract(floor(p.x)*.5)),hole=WITHIN(c.x,.1)*BAND(c.y,.34,.34+.2/max(tall,.3))*max(odd_,step(1.6,tall));
+          k=mix(.96,1.+up*(.1*(1.-WITHIN(c.x,.43))-.14*(1.-WITHIN(c.x,.415))*WITHIN(c.x,.43)-.7*hole-.14*BAND(c.y,.9,.94)),far);
+        }else if(kind==9){
+          k=mix(.94,.82+.2*smoothstep(.1,.42,abs(fract(p.x*2.)-.5)),clamp(1.6-4.4*wide.x,0.,1.));
+        }else if(kind==10){
+          float dent=step(.5,fract(p.x*2.))*BAND(c.y,.76,.9);
+          k=mix(.95,1.-.16*BAND(c.y,.34,.38)-.07*BAND(c.y,.38,.72)-.14*BAND(c.y,.72,.755)-.32*dent,clamp(1.6-4.4*wide.x,0.,1.));
+        }else if(kind==11){
+          vec2 g=abs(c-vec2(0.,.5));
+          k=mix(1.,(.95+.09*chance(cell))*(1.-.14*step(.485,max(g.x,g.y))),far);
+        }else if(kind==12){
+          if(c.y>.42&&c.x>.08)discard;
+        }else if(kind==13){
+          vec2 g=vec2(p.x+.5*mod(cell.y,2.),p.y);
+          k=mix(.98,(.95+.08*chance(floor(g)))*(1.-.12*max(step(.95,fract(g.x)),step(.92,fract(g.y)))),far);
+        }else if(kind==15){
+          // The band of pictures that winds around a column.
+          float turn=p.y+p.x,near_=clamp(1.6-2.6*fwidth(p.y),0.,1.);
+          vec2 g=vec2(p.x*46.,turn*3.);
+          k=mix(.93,(1.-.3*step(.9,fract(turn)))*(.86+.2*chance(floor(g))),near_);
+        }else if(kind==16){
+          // Shops at street level, windows with shutters above.
+          float luck=chance(cell),shop=step(p.y,1.)*up,upper=step(1.,p.y);
+          float open_=WITHIN(c.x,.36)*BAND(c.y,-1.,.72)*step(luck,.72),lintel=WITHIN(c.x,.4)*BAND(c.y,.72,.79)*step(luck,.72);
+          float hole=WITHIN(c.x,.13)*BAND(c.y,.34,.74)*step(.1,luck),shut=WITHIN(abs(c.x)-.2,.065)*BAND(c.y,.32,.76)*step(.52,luck);
+          vec3 wood=mix(vec3(.13,.065,.03),vec3(.07,.1,.05),step(.8,luck));
+          vec3 near_=paint*(1.-.07*chance(cell+7.));
+          near_=mix(near_,paint*vec3(.62,.4,.32),shop*step(c.y,.3)*.75);
+          near_=mix(near_,mix(paint*.16,wood*1.3,step(luck,.3)),shop*open_);near_=mix(near_,wood*1.7,shop*lintel);
+          near_=mix(near_,paint*.2,upper*hole);near_=mix(near_,wood*1.6,upper*shut);
+          near_*=1.-.13*BAND(c.y,.95,1.1)*up;
+          paint=mix(paint*.88,near_,far);
         }
+        diffuseColor.rgb=paint*k;
       }`)
   }
   m.customProgramCacheKey=()=>'city'
@@ -136,11 +194,11 @@ export async function openCity(id,year,closed){
     })))
     wait.textContent=t('Building the city…','Die Stadt entsteht …')
     about.innerHTML=t(`<h2>What is known, what is rebuilt</h2>
-      <p><b>Monuments</b> stand on the outlines and years of the city plan. Their volumes are simple, and one that was rebuilt often has its later form from its first year on. A card names the source of a height; heights without one are estimates from similar buildings.</p>
+      <p><b>Monuments</b> stand on the outlines and years of the city plan. Columns, windows, mouldings, roofs and statues follow what was usual for such a building, not a survey of each one, and one that was rebuilt often has its later form from its first year on. A card names the source of a height; heights without one are estimates from similar buildings.</p>
       <p><b>Houses, trees and fields are invented.</b> They only show how densely the city was built. Ancient texts speak of height limits of 70 and later 60 Roman feet for blocks of flats, about 21 and 18 metres. That fewer houses stand after 410 stands for the shrinking city.</p>
       <p><b>Ground:</b> today’s surface without its buildings, lowered in the valleys towards the ancient level. Only the Forum Boarium, about 9 metres above the sea, has a published height here. Elsewhere the ground can be several metres off.</p>`,
       `<h2>Was bekannt ist, was ergänzt ist</h2>
-      <p><b>Bauwerke</b> stehen auf den Umrissen und Jahren des Stadtplans. Ihre Körper sind vereinfacht. Umgebaute Bauwerke haben oft schon ab dem ersten Jahr ihre spätere Form. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind nach ähnlichen Bauten geschätzt.</p>
+      <p><b>Bauwerke</b> stehen auf den Umrissen und Jahren des Stadtplans. Säulen, Fenster, Gesimse, Dächer und Statuen folgen dem, was bei solchen Bauten üblich war, nicht einer Aufnahme jedes einzelnen. Umgebaute Bauwerke haben oft schon ab dem ersten Jahr ihre spätere Form. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind nach ähnlichen Bauten geschätzt.</p>
       <p><b>Häuser, Bäume und Felder sind erfunden.</b> Sie zeigen nur, wie dicht die Stadt bebaut war. Antike Texte nennen Höchstmaße von 70, später 60 römischen Fuß für Mietshäuser, etwa 21 und 18 Meter. Dass nach 410 weniger Häuser stehen, steht für die schrumpfende Stadt.</p>
       <p><b>Gelände:</b> die heutige Oberfläche ohne ihre Gebäude, in den Tälern auf die antike Höhe zu abgesenkt. Nur das Forum Boarium hat hier eine veröffentlichte Höhe, etwa 9 Meter über dem Meer. Anderswo kann der Boden um mehrere Meter abweichen.</p>`)+
       `<p>${city.sources.map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener">${name}</a>`).join(' · ')} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL)</p><p>${demCredit}</p>`
@@ -293,7 +351,7 @@ function scene({city,items,buffer,host,names,year,show}){
     for(const item of built)item.base=Math.max(lift+2,land.at(frame(item.parts[0].ring).x,frame(item.parts[0].ring).z))
     const front=/Venus Genetrix|Magna Mater/
     for(const item of built){
-      const {kind,height}=item.model,o={}
+      const {kind,height}=item.model,o={paved:item.kind==='a',green:/Elagabalus|Sun/.test(item.name[0])}
       if(kind==='circus'&&item.name[0]==='Circus Maximus')o.obelisks=[...y0>=-10?[[.02,24]]:[],...y0>=357?[[-.1,32]]:[]]
       if(kind==='circus'&&/Stadium|Naumachia/.test(item.name[0]))o.spina=false
       if(kind==='arena')o.rank=0
@@ -308,7 +366,7 @@ function scene({city,items,buffer,host,names,year,show}){
     for(const item of walls){
       const raised=city.walls.raised,[h,source]=city.walls[item.name[0]]||city.walls.default,high=!city.walls[item.name[0]]&&y0>=raised[0]?raised[1]:h
       item.model={kind:'wall',height:high,source:source}
-      mesh.part(item,()=>{for(const way of item.ways)wall(mesh,way,high,land.at,city.walls[item.name[0]]?'stone':'brick',city.walls[item.name[0]]?0:29.6)})
+      mesh.part(item,()=>{for(const way of item.ways)wall(mesh,way,high,land.at,city.walls[item.name[0]]?'stone':'brick',city.walls[item.name[0]]?0:29.6,place(12.487,41.893))})
     }
     for(const item of now){
       if(item.kind==='x'&&/^Porta/.test(item.name[0])&&(!item.parts.length||item.model.kind==='gate')){
@@ -333,6 +391,8 @@ function scene({city,items,buffer,host,names,year,show}){
       if(line_){trace(pen,f,item.ways,false);pen.lineWidth=(item.kind==='r'?wide(item.rank)+3:12)*f;pen.stroke()}
       else if(item.parts.length&&item.model.kind!=='none'||'oh'.includes(item.kind)&&item.parts.length){trace(pen,f,item.parts.map(p=>p.ring));pen.fill('nonzero');pen.lineWidth=(item.kind==='h'?26:item.rank===0&&item.model.height>20?36:9)*f;pen.stroke()}
     }
+    // The orchestra of a theatre is open in the plan.
+    for(const item of now)if(item.model.kind==='theatre'){const a=frame(item.parts[0].ring);pen.beginPath();pen.arc((a.x+x1)*f,(a.z+z1)*f,a.w*f/2,0,7);pen.fill()}
     for(const [,,,ring] of clear()){trace(pen,f,[ring]);pen.fill()}
     const {data}=pen.getImageData(0,0,plot.width,plot.height),open=new Uint8Array(plot.width*plot.height)
     for(let i=0;i<open.length;i++)open[i]=data[i*4]>127?1:0
@@ -351,7 +411,7 @@ function scene({city,items,buffer,host,names,year,show}){
     }
     // In squares of 700 metres, so that those outside the view are skipped.
     const squares=new Map(),square=(x,z)=>{const key=Math.floor(x/700)+','+Math.floor(z/700);if(!squares.has(key))squares.set(key,new Mesh());return squares.get(key)}
-    for(const h of list)house(square(h.x,h.z),h,land.at,huts)
+    for(const h of list)house(square(h.x,h.z),h,land.at,huts,phone)
     const next=random(11),gardens=now.filter(i=>i.kind==='o'),wet=ringsOf(river)
     const plant=(x,z,h)=>tree(square(x,z),x,z,land.at(x,z)-.3,h,next())
     for(const item of gardens){const a=frame(item.parts[0].ring);for(let i=0;i<a.l*a.w/260;i++){const x=a.x+(next()-.5)*a.l*1.1,z=a.z+(next()-.5)*a.l*1.1;if(inside(item.parts[0].ring,x,z))plant(x,z,7+next()*8)}}
