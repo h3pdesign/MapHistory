@@ -27,8 +27,9 @@ export function stageAt(stages,usual,years){
   if(!years||years[0]<=stages[0][1]&&years[1]>=stages.at(-1)[1])return stages.find(s=>s[0]===usual)
   return stages.findLast(s=>s[1]<=years[1])||stages[0]
 }
-export function realmsMap(draw,folder){
-  const at=[0,0,0],campaigns=campaignMap(draw,folder)
+// Set most to hide the routes while more campaigns than that are visible, see campaignMap.
+export function realmsMap(draw,folder,most){
+  const at=[0,0,0],campaigns=campaignMap(draw,folder,most)
   const sheets=new Map()
   let map,sheet,loading,buttons=[]
   const shapes=(data,unit)=>data.shapes.map(([state,pale,rings])=>({state,pale,rings:rings.map(r=>shape(r,unit))}))

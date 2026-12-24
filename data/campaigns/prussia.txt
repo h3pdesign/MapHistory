@@ -8,7 +8,8 @@ side L | #b3261e | Poland and Lithuania | Polen und Litauen
 side S | #1d4f9e | Sweden | Schweden
 side A | #a06a00 | Austria and German allies | Österreich und deutsche Verbündete
 side F | #2a6fb0 | France | Frankreich
-side J | #2c7a47 | Journeys and settlers | Reisen und Siedler
+side R | #2c7a47 | Russia | Russland
+side J | #7a4b2a | Journeys and settlers | Reisen und Siedler
 
 = crusade | 1231-1283 | 20.6,54.1,28 | 1231–83 Conquest of Prussia | 1231–83 Eroberung Preußens
 O a 1231-1237 | Hermann Balk | Hermann Balk | 1231–1237 | 1231–1237 | Thorn 18.604,53.011; Kulm 18.426,53.35; Marienwerder 18.93,53.735; Christburg 19.35,53.921; Elbing 19.405,54.156
@@ -54,21 +55,21 @@ P a 1745 | Soor | Soor | June–October 1745 | Juni–Oktober 1745 | Hohenfriedb
 P a 1745 | The Old Dessauer | Der Alte Dessauer | December 1745 | Dezember 1745 | Halle 11.97,51.483; Leipzig 12.375,51.34; Torgau 13.005,51.56; Meissen 13.47,51.163; Kesselsdorf 13.59,51.04; Dresden 13.738,51.051
 
 + northern/stralsund1714 | A=P
-+ sevenyears/bohemia
-+ sevenyears/rossbach
-+ sevenyears/minden
-+ sevenyears/russia
-+ sevenyears/silesia
-+ napoleon/prussia1806
-+ napoleon/poland1807
-+ napoleon/germany1813
-+ napoleon/france1814
-+ napoleon/hundreddays
++ sevenyears/bohemia | P=P A=A
++ sevenyears/rossbach | P=P A=A
++ sevenyears/minden | P=P A=A
++ sevenyears/russia | P=P A=A
++ sevenyears/silesia | P=P A=A
++ napoleon/prussia1806 | P=P A=A R=R F=F
++ napoleon/poland1807 | P=P A=A R=R F=F
++ napoleon/germany1813 | P=P A=A R=R F=F
++ napoleon/france1814 | P=P A=A R=R F=F
++ napoleon/hundreddays | P=P A=A R=R F=F
 
 = baden1849 | 1849 | 8.3,49.1,40 | 1849 Palatinate and Baden | 1849 Pfalz und Baden
 P a | Prince William of Prussia | Prinz Wilhelm von Preußen | June–July 1849 | Juni–Juli 1849 | Kreuznach 7.86,49.845; Kaiserslautern 7.77,49.44; Germersheim 8.36,49.22; Waghäusel 8.51,49.25; Karlsruhe 8.404,49.009; Rastatt 8.204,48.859; Freiburg 7.85,47.995
 
-+ denmark/war1864 | G=P
++ denmark/war1864
 
 = bohemia1866 | 1866 | 15.6,50.1,22 | 1866 Königgrätz | 1866 Königgrätz
 P a | Army of the Elbe | Elbarmee | 16 June – 3 July 1866 | 16. Juni – 3. Juli 1866 | Torgau 13.005,51.56; Dresden 13.738,51.051; Rumburg 14.56,50.95; Hühnerwasser 14.78,50.58; Münchengrätz 14.97,50.53; Gitschin 15.35,50.437; Königgrätz 15.74,50.27

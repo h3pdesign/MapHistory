@@ -1,5 +1,6 @@
 import {language} from './i18n.js'
 import {begin,read,shape,strength} from './vectorMap.js'
+import {landYear} from './phoeniciaMap.js'
 
 // The Roman state for any year from 91 BCE to 284 CE: provinces, client states, land held for a few
 // years, and rival rulers in the civil wars. scripts/romephases.py builds the data.
@@ -8,7 +9,7 @@ const powers=['#b5543c','#7d8f3f','#c99a2e','#7a4f93','#2f7a75']
 const ink={border:'#5d4034',edge:'#a02a1f',halo:'#fbf5e4',won:'#cf6a35'}
 const first=-91,last=284
 export function romanPhases(draw){
-  let data,loading,detail,wanted=false,chosen,state=null,note
+  let data,loading,detail,wanted=false,chosen,state=null,past=null,note
   const load=()=>loading??=read('rome/phases').then(d=>{
     data={
       units:d.units,rulers:d.rulers,founded:d.founded,
@@ -80,13 +81,15 @@ export function romanPhases(draw){
   }
   function pick(years){
     if(!years||years[1]<first||years[1]>last){
-      if(chosen){chosen=state=null;explain()}
+      // Before 91 BCE romanMap.js shows the lands of another map.
+      const land=years&&years[1]<first?Math.min(landYear(years),-146):null
+      if(chosen||land!==past){chosen=state=null;past=land;explain()}
       return null
     }
     load()
     if(!data)return null
     const next=years.join()
-    if(next!==chosen){chosen=next;state=choose(years);explain()}
+    if(next!==chosen){chosen=next;past=null;state=choose(years);explain()}
     return state
   }
   function base(ctx,view){
@@ -135,7 +138,7 @@ export function romanPhases(draw){
   }
   function explain(){
     if(!note)return
-    const german=language==='de',year=state?.year??200
+    const german=language==='de',year=state?.year??past??200
     const when=german?Math.abs(year)+(year<0?' v. Chr.':' n. Chr.'):Math.abs(year)+(year<0?' BCE':' CE')
     const small=text=>Object.assign(document.createElement('small'),{textContent:text})
     note.replaceChildren(small((german?'Gebiet im Jahr ':'Territory in ')+when))
