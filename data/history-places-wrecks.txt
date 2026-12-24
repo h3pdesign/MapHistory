@@ -1,0 +1,80 @@
+WrKekova 29.87 36.17 Off Kekova Island (approximate)~Vor der Insel Kekova (ungefähr)
+WrDokos 23.3445 37.3499 Off Dokos~Vor Dokos
+WrPseira 25.865 35.186 Off Pseira~Vor Pseira
+WrSheytan 28.03 36.995 Şeytan Deresi, Gulf of Gökova (approximate)~Şeytan Deresi, Golf von Gökova (ungefähr)
+WrDover 1.314 51.1245 Dover
+WrKumluca 30.45 36.25 Off Kumluca (approximate)~Vor Kumluca (ungefähr)
+WrUluburun 29.6858 36.1286 Uluburun near Kaş~Uluburun bei Kaş
+WrGelidonya 30.407 36.194 Cape Gelidonya~Kap Gelidonya
+WrDeepLevant 34.05 33.05 90 km off northern Israel (approximate)~90 km vor Nordisrael (ungefähr)
+WrIria 23.0026 37.4609 Point Iria~Kap Iria
+WrModi 23.531 37.507 Off Modi near Poros~Vor Modi bei Poros
+WrSalcombe -3.75 50.21 Off Salcombe~Vor Salcombe
+WrZambratija 13.504 45.4754 Zambratija, Istria~Zambratija, Istrien
+WrDorLagoon 34.916 32.61 Dor Lagoon~Lagune von Dor
+WrAshkelon 33.87 31.7 Deep sea off Ashkelon (approximate)~Tiefsee vor Aschkelon (ungefähr)
+WrXlendi 14.205 36.02 Off Xlendi, Gozo (approximate)~Vor Xlendi, Gozo (ungefähr)
+WrMazarron -1.2683 37.5594 Playa de la Isla, Mazarrón
+WrRochelongue 3.475 43.27 Rochelongue, Cap d’Agde
+WrGiglio 10.873 42.373 Campese Bay, Giglio~Bucht von Campese, Giglio
+WrPabuc 27.57 36.968 Pabuç Burnu near Bodrum~Pabuç Burnu bei Bodrum
+WrVerne 5.3705 43.2971 Place Jules-Verne, Marseille
+WrVicenc 3.06 39.935 Cala Sant Vicenç, Mallorca
+WrLequin 6.2158 43.0146 Pointe du Lequin, Porquerolles
+WrGela 14.2667 37.0333 Off Bulala near Gela~Vor Bulala bei Gela
+WrRibaud 6.145 43.014 Off Grand Ribaud~Vor Grand Ribaud
+WrTektas 26.57 38.1 Tektaş Burnu (approximate)~Tektaş Burnu (ungefähr)
+WrPeristera 23.9717 39.205 Off Peristera, Alonnisos~Vor Peristera, Alonnisos
+WrMaagan 34.904 32.555 Ma’agan Mikhael
+WrBlackSea 28.95 42.8 Black Sea off Bulgaria (approximate)~Schwarzes Meer vor Bulgarien (ungefähr)
+WrThonis 30.13 31.305 Thonis-Heracleion~Thonis-Herakleion
+WrSec 2.535 39.462 El Sec, Bay of Palma~El Sec, Bucht von Palma
+WrMazotos 33.5 34.755 Off Mazotos~Vor Mazotos
+WrKyrenia 33.33 35.35 Off Kyrenia~Vor Kyrenia
+WrSerce 28.05 36.573 Serçe Limanı
+WrCapistello 14.968 38.447 Capistello, Lipari
+WrMarsala 12.425 37.895 Off Marsala~Vor Marsala
+WrCongloue 5.402 43.176 Grand Congloué
+WrSagro 9.56 42.8 Off Capo Sagro, Corsica (approximate)~Vor Capo Sagro, Korsika (ungefähr)
+WrPozzino 10.507 42.993 Gulf of Baratti~Golf von Baratti
+WrSpargi 9.355 41.227 Off Spargi~Vor Spargi
+WrAlbenga 8.2452 44.0306 Off Albenga~Vor Albenga
+WrKizilburun 26.542 38.117 Kızılburun
+WrMahdia 11.1244 35.5319 Off Mahdia~Vor Mahdia
+WrFourmigue 7.085 43.54 La Fourmigue, Golfe Juan
+WrGiens 6.09 43.041 La Madrague de Giens
+WrAntikythera 23.3078 35.8897 Antikythera
+WrComacchio 12.165 44.7062 Valle Ponti, Comacchio
+WrGodavaya 81.055 6.085 Off Godavaya~Vor Godavaya
+WrFiskardo 20.6 38.465 Off Fiskardo, Kefalonia~Vor Fiskardo, Kefalonia
+WrPerduto 9.32 41.365 Perduto, Strait of Bonifacio~Perduto, Straße von Bonifacio
+WrNemi 12.703 41.712 Lake Nemi~Nemisee
+WrGiraglia 9.385 43.025 West of Giraglia~Westlich von Giraglia
+WrFerrer -.22 38.487 Off Villajoyosa~Vor Villajoyosa
+WrArles 4.617 43.673 The Rhône at Arles~Rhone bei Arles
+WrPisa 10.373 43.7215 San Rossore, Pisa
+WrAleria 9.68 42.1 Off Aléria (approximate)~Vor Aléria (ungefähr)
+WrBlackfriars -.1035 51.5105 Blackfriars, London
+WrGrado 13.33 45.59 Off Grado (approximate)~Vor Grado (ungefähr)
+WrMeern 5.043 52.084 De Meern, Utrecht
+WrSgarrata 17.39 40.33 Torre Sgarrata near Taranto~Torre Sgarrata bei Tarent
+WrBloscon -3.96 48.732 Off Roscoff~Vor Roscoff
+WrEmbiez 5.762 43.077 Off Les Embiez~Vor Les Embiez
+WrMarausa 12.475 37.945 Marausa
+WrCabrera 2.918 39.153 Cabrera
+WrGuernsey -2.529 49.4565 St Peter Port, Guernsey
+WrCountyHall -.119 51.5019 County Hall, London
+WrNydam 9.7285 54.9595 Nydam Bog~Moor von Nydam
+WrCaesarea 34.888 32.502 Caesarea harbour~Hafen von Caesarea
+WrLuque 5.297 43.274 Pointe de la Luque, Marseille
+WrFontanelles 2.7288 39.529 Ses Fontanelles, Mallorca
+WrSkerki 10.85 37.85 Skerki Bank (approximate)~Skerki-Bank (ungefähr)
+WrPloumanach -3.4728 48.8908 Off Ploumanac’h~Vor Ploumanac’h
+WrMainz 8.277 49.9975 Mainz
+WrPortVendres 3.108 42.5195 Port-Vendres
+WrYassiada 27.197 36.992 Off Yassıada~Vor Yassıada
+WrOlbia 9.5035 40.9235 Olbia
+WrPontian 103.53 2.78 Pontian River, Pahang (approximate)~Fluss Pontian, Pahang (ungefähr)
+WrMarzamemi 15.135 36.74 Off Marzamemi~Vor Marzamemi
+WrAssarca 39.7 15.53 Black Assarca Island (approximate)~Insel Black Assarca (ungefähr)
+WrYenikapi 28.951 41.006 Yenikapı, Istanbul

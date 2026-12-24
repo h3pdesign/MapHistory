@@ -369,8 +369,8 @@ export function createAtlas(){
   async function regionChart(){
     const wanted=()=>{
       const area=get('historyArea').value
-      // Inventions and naval battles stand on the plain relief, where the routes of centuries would hide them.
-      return historical&&!'9n'.includes(area)&&(maps.find(m=>m.area?.id===area)?.id||period)
+      // Inventions, naval battles and shipwrecks stand on the plain relief, where the routes of centuries would hide them.
+      return historical&&!'9nz'.includes(area)&&(maps.find(m=>m.area?.id===area)?.id||period)
     },name=wanted()
     if(!name){
       if(!automatic)return

@@ -11,7 +11,7 @@ PhSybaris 16.4925 39.7195 Sybaris
 PhKroton 17.1265 39.0795 Kroton · Crotone
 PhKyzikos 27.87 40.39 Kyzikos
 PhSinope 35.15 42.03 Sinope · Sinop
-PhLaLaja -.75 37.73 Bajo de la Campana
+PhLaLaja -.6925 37.7364 Bajo de la Campana
 PhMassalia 5.3692 43.2981 Massalia · Marseille
 PhPantikapaion 36.468 45.351 Pantikapaion · Kerch~Pantikapaion · Kertsch
 PhEmporion 3.12 42.134 Emporion · Empúries
