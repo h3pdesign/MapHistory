@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vector,vectors,town,write,veil} from './vectorMap.js'
+import {begin,free,tappable,read,shape,slim,strength,vector,vectors,town,write,veil} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
@@ -101,10 +101,10 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
     if(size>30)stroke(kinds[0],ink.halo,width+1.8,.7)
     stroke(kinds[0],ink.road,width,.9)
     kinds.forEach((lines,i)=>{if(i!==2||size>30)tappable(view,known[i],{lines,quiet:true})})
-    const ways=view.noRoutes?[]:map.routes.filter(r=>seen(r.line)),routes=ways.map(r=>r.line)
+    const ways=view.noRoutes?[]:map.routes.filter(r=>seen(r.line)),routes=ways.map(r=>r.line),less=slim(size,width+1)
     for(const r of ways)tappable(view,r.about,{lines:[r.line]})
-    stroke(routes,ink.halo,width+3,.7)
-    stroke(routes,ink.route,width+1,.95)
+    stroke(routes,ink.halo,(width+3)*less,.7)
+    stroke(routes,ink.route,(width+1)*less,.95)
     const borders=map.borders.filter(seen),thick=Math.min(2,.9+near*.22)
     // The course is only known roughly, so a wide soft band replaces the line close up.
     stroke(borders.filter(b=>b.kind===0),ink.border,thick+Math.max(0,near-3)*3,near>3?.16:.12)

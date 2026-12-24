@@ -1,7 +1,7 @@
 import {SEA,rounded} from './curve.js'
 import {language} from './i18n.js'
 import {writeAlong} from './routeLabels.js'
-import {begin,free,tappable,read,shape,strength,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,slim,strength,vectors,write} from './vectorMap.js'
 
 // Routes of armies and fleets, drawn over the relief or over another drawn map.
 // scripts/campaigns.py describes the data in data/campaigns.
@@ -10,6 +10,8 @@ import {begin,free,tappable,read,shape,strength,vectors,write} from './vectorMap
 // same boxes, so that names below keep clear. map.controls offers one button for each campaign.
 const halo='#fbf5e4'
 const dashes={r:[9,6],s:[2,6],l:[14,5]}
+// The width of a route where few share the map, before slim() of vectorMap.js.
+const broad=size=>Math.max(1.6,Math.min(4.6,1.1+Math.log2(size/5)*.75))
 export const overlaps=(a,b)=>a[0]<=b[1]&&a[1]>=b[0]
 
 // Gives routes that share a stretch their own lanes, so that neither hides the other.
@@ -85,9 +87,9 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
   function base(ctx,view){
     if(!data)return
     const {size,seen,place}=begin(ctx,view),campaigns=visible(view.years,view.together),solid=strength(view.alpha)
-    const calm=campaigns.length>3,shown=routes(campaigns,view),full=Math.max(1.6,Math.min(4.6,1.1+Math.log2(size/5)*.75))
+    const calm=campaigns.length>3,shown=routes(campaigns,view),full=broad(size)
     // Many campaigns together: fine lines and few routes from afar, stronger lines and all routes close up.
-    const near=Math.max(0,Math.min(1,(size-20)/60)),fine=Math.max(1.2,Math.min(1.6,size/14)),width=calm?fine+(full*.72-fine)*near:full
+    const near=Math.max(0,Math.min(1,(size-20)/60)),fine=Math.max(1.2,Math.min(1.6,size/14)),wide=calm?fine+(full*.72-fine)*near:full,less=slim(size,wide),width=wide*less
     if(calm){
       const key=campaigns.map(c=>c.id)+'|'+view.years+'|'+!!view.noRoutes+'|'+[...hidden]
       if(key!==crowd){
@@ -115,7 +117,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
       let bx,by
       // The arrowhead points along the last stretch of the line.
       for(let i=trace.length-2;i>=0;i--){[bx,by]=trace[i];if(Math.hypot(ex-bx,ey-by)>width*3.2)break}
-      const long=Math.hypot(ex-bx,ey-by)||1,ux=(ex-bx)/long,uy=(ey-by)/long,head=Math.max(5,width*2.6),arrow=r.kind!=='f'
+      const long=Math.hypot(ex-bx,ey-by)||1,ux=(ex-bx)/long,uy=(ey-by)/long,head=Math.max(5,wide*2.6)*less,arrow=r.kind!=='f'
       const path=()=>{
         ctx.beginPath()
         trace.forEach(([x,y],i)=>{
@@ -132,11 +134,11 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
         ctx.closePath();ctx.fill()
       }
       ctx.globalAlpha=solid*open*(calm?.75+.05*near:.95)
-      ctx.strokeStyle=ctx.fillStyle=halo;ctx.lineWidth=width+(calm?1.3+.2*near:2.4);ctx.setLineDash([])
+      ctx.strokeStyle=ctx.fillStyle=halo;ctx.lineWidth=width+(calm?1.3+.2*near:2.4)*less;ctx.setLineDash([])
       path();ctx.stroke()
-      if(arrow)tip(1.3)
+      if(arrow)tip(1.3*less)
       ctx.globalAlpha=solid*open*.95
-      ctx.strokeStyle=ctx.fillStyle=r.colour;ctx.lineWidth=width;ctx.setLineDash(dashes[r.kind]||[])
+      ctx.strokeStyle=ctx.fillStyle=r.colour;ctx.lineWidth=width;ctx.setLineDash((dashes[r.kind]||[]).map(d=>d*less))
       path();ctx.stroke();ctx.setLineDash([])
       if(arrow)tip(0)
     }
@@ -146,7 +148,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
   function places(ctx,view,boxes=[]){
     if(!data)return
     const campaigns=visible(view.years,view.together),{size}=begin(ctx,view),{w,h}=view,german=Number(language==='de')
-    const far=!focus&&campaigns.length>3&&size<45,gap=2+Math.max(1.6,Math.min(4.6,1.1+Math.log2(size/5)*.75))/2
+    const far=!focus&&campaigns.length>3&&size<45,gap=2+broad(size)*slim(size,broad(size))/2
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
     ctx.lineJoin='round'
