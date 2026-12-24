@@ -737,6 +737,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
         const box=[left-3,mid-8,left+wide+3,mid+8]
         if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2)continue
         if(boxes.some(([a,b,c,d])=>box[0]<c&&box[2]>a&&box[1]<d&&box[3]>b))continue
+        box.text=label
         boxes.push(box)
         tags.push({x,y,half,r,box})
         ctx.strokeStyle='#f7fbf4d9';ctx.lineWidth=3.2;ctx.strokeText(label,left,mid)
