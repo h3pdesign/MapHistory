@@ -1,0 +1,108 @@
+CdnSteCroix -67.133 45.128 Île Sainte-Croix
+CdnPortRoyal -65.609 44.712 Port-Royal
+CdnQuebec -71.206 46.813 Quebec~Québec
+CdnTroisRivieres -72.540 46.343 Trois-Rivières
+CdnMontreal -73.554 45.505 Montreal
+CdnPlacentia -53.968 47.255 Plaisance · Placentia
+CdnRichelieu -73.266 45.449 Fort Chambly · Richelieu River~Fort Chambly · Richelieu
+CdnRupert -78.77 51.485 Rupert River · James Bay~Rupert River · James Bay
+CdnKingston -76.478 44.233 Fort Frontenac · Kingston
+CdnStIgnace -84.72 45.868 St Ignace · Mackinac~St. Ignace · Mackinac
+CdnYorkFactory -92.305 57.003 York Factory
+CdnMooseFactory -80.594 51.256 Moose Factory
+CdnLouisbourg -59.985 45.892 Louisbourg
+CdnKaministiquia -89.253 48.394 Kaministiquia
+CdnChurchill -94.213 58.797 Prince of Wales Fort · Churchill
+CdnCharlottetown -63.126 46.235 Charlottetown
+CdnCumberland -102.27 53.957 Cumberland House
+CdnNootka -126.617 49.593 Nootka Sound · Yuquot
+CdnSaintJohn -66.063 45.273 Saint John
+CdnShelburne -65.322 43.763 Shelburne
+CdnFredericton -66.643 45.961 Fredericton
+CdnNiagara -79.061 43.251 Fort George · Niagara-on-the-Lake
+CdnVancouver -123.112 49.285 Vancouver
+CdnVancouverSea -123.263 49.289 Point Grey · Vancouver
+CdnToronto -79.383 43.647 York · Toronto
+CdnBellaCoola -127.47 52.378 Dean Channel
+CdnFortWilliam -89.27 48.345 Fort William · Thunder Bay
+CdnFortGeorge -122.738 53.913 Fort George · Prince George
+CdnWinnipeg -97.131 49.888 The Forks · Winnipeg
+CdnMackinac -84.617 45.852 Fort Mackinac · Michilimackinac
+CdnDetroit -83.049 42.328 Detroit
+CdnStoneyCreek -79.765 43.217 Stoney Creek
+CdnBeaverDams -79.187 43.109 Beaver Dams · Thorold
+CdnChateauguay -73.927 45.159 Châteauguay · Allans Corners
+CdnCrysler -75.07 44.942 Crysler’s Farm · Morrisburg
+CdnChippawa -79.028 43.046 Chippawa
+CdnLundysLane -79.095 43.089 Lundy’s Lane · Niagara Falls
+CdnLakeWoods -95.153 49.0 Lake of the Woods~Lake of the Woods
+CdnWelland -79.2 43.115 Welland Canal~Welland-Kanal
+CdnGrosseIle -70.669 47.023 Grosse Île
+CdnHalifax -63.574 44.648 Halifax
+CdnHalifaxNarrows -63.59 44.668 Halifax · The Narrows
+CdnSaintDenis -73.162 45.784 Saint-Denis-sur-Richelieu
+CdnMontgomery -79.401 43.71 Montgomery’s Tavern · Toronto
+CdnOdelltown -73.397 45.027 Odelltown
+CdnDresden -82.193 42.594 Dawn · Dresden
+CdnVictoria -123.369 48.425 Victoria
+CdnBuxton -82.217 42.309 Buxton
+CdnOttawa -75.700 45.424 Ottawa
+CdnOilSprings -82.12 42.784 Oil Springs
+CdnYale -121.434 49.562 Yale · Fraser Canyon
+CdnSanJuan -123.004 48.463 San Juan Island
+CdnBarkerville -121.514 53.069 Barkerville
+CdnRidgeway -79.055 42.899 Ridgeway
+CdnDufferin -97.205 49.026 Dufferin · Emerson
+CdnBrantford -80.271 43.108 Brantford
+CdnCraigellachie -118.725 50.975 Craigellachie
+CdnBanff -115.571 51.178 Banff
+CdnEdna -112.8 53.75 Edna-Star · Alberta
+CdnBonanza -139.35 63.92 Bonanza Creek
+CdnChilkoot -135.238 59.697 Chilkoot Pass~Chilkoot-Pass
+CdnDawson -139.432 64.06 Dawson
+CdnYorkton -102.463 51.212 Yorkton
+CdnWhitehorse -135.055 60.721 Whitehorse
+CdnFrank -114.395 49.591 Frank · Crowsnest Pass
+CdnLynnCanal -135.35 59.45 Skagway · Lynn Canal
+CdnEdmonton -113.507 53.533 Edmonton
+CdnCavendish -63.379 46.488 Cavendish
+CdnBaddeck -60.754 46.099 Baddeck
+CdnRimouski -68.41 48.625 Pointe-au-Père · Rimouski
+CdnValcartier -71.47 46.91 Valcartier
+CdnBeaumontHamel 2.648 50.074 Beaumont-Hamel
+CdnLunenburg -64.309 44.376 Lunenburg
+CdnLabrador -63.8 53.5 Labrador
+CdnStJohns -52.711 47.565 St John’s~St. John’s
+CdnRegina -104.61 50.451 Regina
+CdnTrenton -77.53 44.118 Trenton
+CdnSlocan -117.42 49.77 Slocan Valley~Slocan-Tal
+CdnDawsonCreek -120.235 55.76 Dawson Creek
+CdnCaribou -59.47 47.32 Cabot Strait~Cabotstraße
+CdnJuno -0.458 49.335 Juno Beach · Courseulles
+CdnApeldoorn 5.969 52.211 Apeldoorn
+CdnNewGlasgow -62.645 45.588 New Glasgow
+CdnLeduc -113.72 53.33 Leduc No. 1
+CdnAsbestos -71.932 45.768 Asbestos · Val-des-Sources
+CdnKapyong 127.53 37.88 Kapyong
+CdnDewLine -105.06 69.117 Cambridge Bay · DEW Line~Cambridge Bay · DEW-Linie
+CdnSpringhill -64.058 45.65 Springhill
+CdnMalton -79.64 43.71 Malton
+CdnCornwall -74.73 45.02 St Lawrence Seaway · Cornwall~Sankt-Lorenz-Seeweg · Cornwall
+CdnRogersPass -117.52 51.301 Rogers Pass
+CdnExpo -73.533 45.514 Expo 67 · Montreal
+CdnFortMcMurray -111.47 57.0 Athabasca oil sands~Athabasca-Ölsande
+CdnJamesBay -77.45 53.78 La Grande River · James Bay~La Grande River · James Bay
+CdnMoscow 37.557 55.716 Luzhniki · Moscow~Luschniki · Moskau
+CdnCNTower -79.387 43.643 CN Tower
+CdnOlympic -73.552 45.558 Olympic Stadium · Montreal~Olympiastadion · Montreal
+CdnThunderBay -89.17 48.486 Terry Fox Monument · Thunder Bay~Terry-Fox-Denkmal · Thunder Bay
+CdnCanadarm -79.45 43.72 Toronto · Spar Aerospace
+CdnOceanRanger -48.7 46.72 Hibernia field · Grand Banks~Hibernia-Feld · Neufundlandbank
+CdnAirIndia -12.8 51.05 Off Ireland~Vor Irland
+CdnCalgary -114.066 51.046 Calgary
+CdnPolytechnique -73.613 45.504 École Polytechnique · Montreal
+CdnMeechLake -75.89 45.54 Meech Lake
+CdnGrandBanks -51.5 46.0 Grand Banks~Neufundlandbank
+CdnBridge -63.76 46.21 Confederation Bridge
+CdnMegantic -70.883 45.578 Lac-Mégantic
+CdnHansIsland -66.46 80.829 Hans Island~Hans-Insel
