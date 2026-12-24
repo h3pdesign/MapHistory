@@ -203,7 +203,8 @@ source carales | Roman aqueduct of Cagliari, Monumenti Aperti | https://monument
   src galermi
 3 Olbia ; w:Q623411@9.5052,40.9366 r:9.5052,40.9366/9.5004,40.9230
 2 Carales = Cagliari ; x:9.1100,39.2170 r:8.6405754,39.2757199/
-  km 45
+  date 125 ~
+  km 50
   src carales
   fact From springs near Villamassargia and Domusnovas, probably of the first half of the 2nd century. | Von Quellen bei Villamassargia und Domusnovas, wahrscheinlich aus der ersten Hälfte des 2. Jahrhunderts.
 
@@ -648,7 +649,7 @@ source carales | Roman aqueduct of Cagliari, Monumenti Aperti | https://monument
 3 Gamala ; p:678760 @Gamala
 3 Tiberias ; p:678763 r:35.4994,32.709497/ @Tiberias
   km 11
-  fact The Bereniki aqueduct, from the Yavne’el valley along the Sea of Galilee. | Der Bereniki-Aquädukt, aus dem Tal von Jawne’el am See Genezareth entlang.
+  fact The late Roman Bereniki aqueduct, from the Yavne’el valley along the Sea of Galilee. | Der spätrömische Bereniki-Aquädukt, aus dem Tal von Jawne’el am See Genezareth entlang.
   src tiberias
 3 Paneas = Banias ; p:678758 v:21873@35.69186,33.24650
 2 Berytus = Beirut ; p:678757 @Beirut
