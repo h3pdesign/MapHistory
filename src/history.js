@@ -292,6 +292,14 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       results.append(nav)
     }
   }
+  // While the years pass quickly, the list follows a few times a second.
+  let relisting=0,listedAt=0
+  function relist(){
+    clearTimeout(relisting)
+    const wait=listedAt+150-performance.now()
+    if(wait>0)relisting=setTimeout(relist,wait)
+    else{listedAt=performance.now();list()}
+  }
   async function choose(row,near=null,centre=true){
     if(!row)return
     selected=row
@@ -620,7 +628,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(listed||routed||selected&&rows[selected.index]!==selected)closeCard()
     page=selected?Math.floor(selected.index/24):0
     heading()
-    list()
+    relist()
     play.disabled=scrub.disabled=!rows.length
     q('eraPrev').disabled=!selected?.index
     q('eraNext').disabled=!rows.length||selected===rows.at(-1)
