@@ -10,7 +10,7 @@ import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPa
 import {courseSections,pieces,voyageTrack,expeditionLeader} from './voyage.js'
 import {music,onMusic,setMusic,setScene} from './music.js'
 import {musicButton} from './musicSwitch.js'
-import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Plane,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
+import {createElement,Maximize,Minimize,PanelBottomClose,PanelBottomOpen,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Plane,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
@@ -108,6 +108,7 @@ export function createAtlas(){
         <div class="placePicker"></div><div class="placeBody"></div>
       </article>
       <div class="atlasZoom card"><div id="cityRelief" role="group" hidden><button data-flat>2D</button><button data-solid class="proSign">3D</button></div><button id="expandAtlas"></button>
+        <button id="timeSwitch"></button>
         <button id="near" aria-label="Vergrößern"></button>
         <button id="far" aria-label="Verkleinern"></button>
         <button id="home" aria-label="Gesamtansicht"></button>
@@ -419,7 +420,7 @@ export function createAtlas(){
   let scene={marks:[],towns:[],spots:[]}
   let earth,data,original,stops=[],lines=[],hits=[],active,globe=false,lon,lat,zoom,scale,frame,middle,turned=0
   let comparison,chronicle,historical=false,chartBefore
-  const expand=get('expandAtlas')
+  const expand=get('expandAtlas'),timeSwitch=get('timeSwitch')
   const native=window.webkit?.messageHandlers?.mapHistory
   function screenLabel(){
     const full=el.classList.contains('immersive')
@@ -427,7 +428,16 @@ export function createAtlas(){
     expand.title=language==='de'?(full?'Vollbild beenden':'Vollbild'):(full?'Exit full screen':'Full screen')
     expand.setAttribute('aria-label',expand.title)
     expand.setAttribute('aria-pressed',String(full))
+    timeLabel()
   }
+  // In full screen the timeline of the history view can be put away.
+  function timeLabel(){
+    const off=el.classList.contains('timeHidden')
+    timeSwitch.replaceChildren(createElement(off?PanelBottomOpen:PanelBottomClose))
+    timeSwitch.title=language==='de'?(off?'Zeitleiste einblenden':'Zeitleiste ausblenden'):(off?'Show timeline':'Hide timeline')
+    timeSwitch.setAttribute('aria-label',timeSwitch.title)
+  }
+  timeSwitch.onclick=()=>{el.classList.toggle('timeHidden');timeLabel()}
   function fullscreen(full){
     el.classList.toggle('immersive',full)
     screenLabel()
