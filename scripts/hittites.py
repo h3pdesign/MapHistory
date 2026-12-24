@@ -233,15 +233,15 @@ def natural(points,seed):
         points=np.vstack([points[:1],np.stack([a*.75+b*.25,a*.25+b*.75],1).reshape(-1,2)[1:-1],points[-1:]])
     return [tuple(p) for p in points]
 
-def regions(river):
-    nodes={name:tuple(map(float,at.split(','))) for name,at in (n.split() for l in NODES.strip().splitlines() for n in l.split('; '))}
+def regions(river,corners=NODES,rings=UNITS,banks=RIVER):
+    nodes={name:tuple(map(float,at.split(','))) for name,at in (n.split() for l in corners.strip().splitlines() for n in l.split('; '))}
     # The corners on the river move to its bank.
-    for name in {n for pair in RIVER for n in pair}:nodes[name]=river.interpolate(river.project(Point(nodes[name]))).coords[0]
-    units={name:ring.split() for name,ring in (l.split(': ') for l in UNITS.strip().splitlines())}
+    for name in {n for pair in banks for n in pair}:nodes[name]=river.interpolate(river.project(Point(nodes[name]))).coords[0]
+    units={name:ring.split() for name,ring in (l.split(': ') for l in rings.strip().splitlines())}
     ways=collections.defaultdict(set)
     for ring in units.values():
         for a,b in zip(ring,ring[1:]+ring[:1]):ways[a].add(b);ways[b].add(a)
-    along={frozenset(p) for p in RIVER}
+    along={frozenset(p) for p in banks}
     # A corner where only two borders meet is a bend, unless the river starts there.
     fixed={n for n,to in ways.items() if len(to)>2 or any(frozenset((n,t)) in along for t in to)}
     for ring in units.values():
