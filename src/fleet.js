@@ -19,12 +19,11 @@ function along(path,t){
   return [curve(1),curve(2),turn(a[3],b[3],k)]
 }
 
-export const rows={'Three-decker':3,'Two-decker':2,'Frigate or brig':1}
-/** Room that ships keep, unless they lie alongside each other. */
-export const room=9.5
+/** Room in metres that ships keep, unless they lie alongside each other. */
+const apart=76
 
 export function fleetOf({units,sea}){
-  const {ships,grapples,metres}=sea,index=Object.fromEntries(ships.map((s,i)=>[s.code,i])),n=ships.length
+  const {ships,grapples,metres}=sea,index=Object.fromEntries(ships.map((s,i)=>[s.code,i])),n=ships.length,room=apart/metres
   const held=grapples.map(([from,to,a,b,...at])=>({from,to,a:index[a],b:index[b],at}))
   // Every ship of a cluster that lies alongside, for as long as it does.
   const grip=({from,to},t)=>smooth((t-from+.18)/.18)*smooth((to+.22-t)/.22)
@@ -63,5 +62,7 @@ export function fleetOf({units,sea}){
   }
   /** Part of a mast that has gone over the side: 0 stands, 1 lies in the water. */
   const fallen=(ship,mast,t)=>ship.masts[mast]===undefined?0:Math.max(0,Math.min(1,(t-ship.masts[mast])/.09))
-  return {at,index,fallen,ships}
+  /** Speed over the water in metres for each phase. Ships at anchor or aground have none. */
+  const speed=(i,t)=>{const a=at(Math.max(0,t-.02))[i],b=at(t)[i];return a&&b?Math.hypot(a.x-b.x,a.y-b.y)*metres/.02:0}
+  return {at,index,fallen,ships,speed}
 }
