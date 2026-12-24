@@ -18,8 +18,8 @@ INDEX,NOTES = 2048,64
 # Seven Years' War, French Revolution (0), Denmark (6), Louis XIV (8). 9 marks inventions. Small letters: r Russian Empire, g Britain and Scotland, p Prussia,
 # a Arctic, s Antarctica, i Spanish, Portuguese and Dutch expansion, e British expansion overseas,
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
-# k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, y Khmer Empire and Thailand.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvy'
+# k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire, y Khmer Empire and Thailand.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqy'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -146,6 +146,12 @@ for i,r in enumerate(events):
         events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'h'),*r[3:])
 # Byzantium, the Ottoman Empire, Denmark and Prussia: their lands, and events elsewhere that name them.
 def concerns(r,*words):return any(w in t for t in r[9:13] for w in words)
+# Persia: Iran itself in every age, the lands of its empires in their time, and events elsewhere that name them.
+PERSIAN='Persian','Parthia','Sasanian','Sassanid','Safavid','Qajar','Seljuk','Ilkhan','Tamerlane','Timur '
+def iranian(x,y):
+    # The south-west ends at the Zagros and Khuzistan, without the cities on the Tigris.
+    return 44<=x<=63.5 and 25.2<=y<=39.8 and y>(38.5-(x-44)*2.1 if x<48 else 30.4 if x<49 else 27.5 if x<51 else 25.2) and not (x>61.5 and y>37)
+SELEUCID='Seleuc','Antiochus','Antioch','Demetrius I','Laodice','Maccab','Hasmon','Achaeus','Molon','Tigranes'
 # Prussia: the lands of the Teutonic Order, Brandenburg and Prussia in the borders of the year, see scripts/prussia.py.
 PRUSSIAN='Prussia','Preuß','Brandenburg','Hohenzollern','Teutonic','Deutscher Orden','Deutschen Orden'
 def realm(folder):
@@ -164,6 +170,8 @@ def realm(folder):
 prussian=realm('prussia')
 for i,r in enumerate(events):
     add=''
+    if -720<=r[0]<=1925 and r[3]!='x' and (iranian(r[5],r[6]) or 19<=r[5]<=95 and (concerns(r,*PERSIAN,*(['Persia'] if r[0]>-330 else [])) or 'P' in r[2] and 'z' not in r[2] and r[0]<=-330 and r[5]>=26)):add+='4'
+    if -321<=r[0]<=-63 and r[3]!='x' and (concerns(r,*SELEUCID) or -312<=r[0]<=-150 and 'P' in r[2] and 'z' not in r[2] and (r[5]>=35.5 and r[6]>=33 or r[5]>=43)):add+='q'
     if 330<=r[0]<=1453 and (19<=r[5]<=45 and 34.5<=r[6]<=45.5 or concerns(r,'Byzant','Constantinople')):add+='B'
     if 1299<=r[0]<=1700 and (19<=r[5]<=48 and (34.5 if r[0]<1516 else 29)<=r[6]<=45.5 or concerns(r,'Ottoman','Turkish','Suleiman')):add+='3'
     # Danish history elsewhere, such as in Norway, Estonia or England.
