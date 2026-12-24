@@ -37,7 +37,7 @@ enum Destination: Hashable {
         case .expeditions(let type): AtlasTV(journeys:type)
         case .battles: BattlesTV()
         case .battle(let id): if let battle=BattleInfo.all.first(where:{ $0.id==id }) {BattleTV(battle)}
-        case .city(let id): CityTV(id)
+        case .city(let id): NeedsPro(title:CityPlan.title(id)) {CityTV(id)}
         case .maps(let id): RegionalTV(start:id)
         case .research(let id): if let id {ResearchTV(start:id)} else {ResearchTV()}
         case .questions: QuestionsTV()
@@ -47,7 +47,12 @@ enum Destination: Hashable {
 
 /// The sections of the start page, in the order and with the entries of the website (src/start.js).
 struct Section: Identifiable {
-    struct Entry:Identifiable {let title:[String];let route:Destination;var id:Destination {route}}
+    struct Entry:Identifiable {
+        let title:[String]
+        let route:Destination
+        var id:Destination {route}
+        var pro:Bool {if case .city=route {true} else {false}}
+    }
     let id:String
     var kicker:[String]?=nil
     let title:[String]
@@ -63,7 +68,7 @@ struct Section: Identifiable {
                                         ("sduk1844",["Map 1844","Karte 1844"]),("rand1912",["Map 1912","Karte 1912"])]
         // The wide regions first, then a choice from each period. The rest is in the list of regions.
         let regions=(AtlasData.groups[0].areas+["E","R","G","V"].compactMap(AtlasData.area)).map { Entry(title:$0.name,route:.history(area:$0.id)) }
-        let cities=[Entry(title:["Rome in 3D","Rom in 3D"],route:.city("rome")),Entry(title:["Athens in 3D","Athen in 3D"],route:.city("athens"))]
+        let cities=CityPlan.all.map { Entry(title:CityPlan.title($0),route:.city($0)) }
         let maps=sheets.map { Entry(title:$0.1,route:.history(area:"U",chart:$0.0)) }
         return Section(id:"history",title:["History of the World","Weltgeschichte"],
                        text:["Battles, politics, nature, inventions, people and culture on a globe with a timeline.","Schlachten, Politik, Natur, Erfindungen, Menschen und Kultur auf einem Globus mit Zeitleiste."],
@@ -127,6 +132,7 @@ struct CollectionHome: View {
     @AppStorage("languageDE") private var de=Lang.preferred
     @State private var credits=false
     @State private var privacy=false
+    @State private var pro=false
     @State private var pages=Pages(CollectionHome.start)
     private var tr:Lang {Lang(de:de)}
     private static let sources=[
@@ -153,7 +159,7 @@ struct CollectionHome: View {
         NavigationStack(path:$pages.path) {
             ScrollView {
                 VStack(alignment:.leading,spacing:44) {
-                    StartHeader(tr:tr,credits:$credits) {pages.open(.history(area:"A",query:$0))}
+                    StartHeader(tr:tr,credits:$credits,pro:$pro) {pages.open(.history(area:"A",query:$0))}
                     ForEach(Section.all) { SectionRow(section:$0,tr:tr) }.padding(.horizontal,90)
                     HStack(spacing:30) {
                         Button(tr("Privacy policy","Datenschutz")) {privacy=true}.buttonStyle(.tv).accessibilityIdentifier("privacy")
@@ -176,6 +182,7 @@ struct CollectionHome: View {
                 }.frame(maxWidth:1300)
             }.foregroundStyle(Color.ink).padding(60)
         }
+        .fullScreenCover(isPresented:$pro) {ProTV {pro=false}}
         .sheet(isPresented:$privacy) {PrivacyPolicy(tr:tr)}
     }
 }
@@ -210,6 +217,7 @@ private struct PrivacyPolicy: View {
 private struct StartHeader: View {
     let tr:Lang
     @Binding var credits:Bool
+    @Binding var pro:Bool
     let search:(String)->Void
     private static let entries=(CollectionFiles.read("start") as [String:Int]?)?["entries"] ?? 0
     @State private var query=""
@@ -222,6 +230,7 @@ private struct StartHeader: View {
                 Spacer()
                 MusicButton(tr:tr,wide:true)
                 Button(de ? "English":"Deutsch") {de.toggle()}.buttonStyle(.tv)
+                Button("MapHistory Pro") {pro=true}.buttonStyle(.tv).accessibilityIdentifier("pro")
                 Button(tr("Sources","Quellen")) {credits=true}.buttonStyle(.tv)
             }.focusSection()
             Text(tr("The history of the world, on maps","Die Geschichte der Welt auf Karten")).font(.story(60)).padding(.top,24)
@@ -270,7 +279,7 @@ private struct SectionRow: View {
                 Text(tr(section.text)).font(.copy).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
                 Flow(spacing:14) {
                     ForEach(section.entries) { entry in
-                        NavigationLink(tr(entry.title),value:entry.route).buttonStyle(.tv).accessibilityIdentifier(section.id+"-entry")
+                        NavigationLink(value:entry.route) {HStack(spacing:12) {Text(tr(entry.title));if entry.pro {ProMark()}}}.buttonStyle(.tv).accessibilityIdentifier(section.id+"-entry")
                     }
                 }.padding(.top,10)
             }.frame(maxWidth:.infinity,alignment:.leading)

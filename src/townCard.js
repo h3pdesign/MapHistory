@@ -161,9 +161,9 @@ export async function townCard(section,{about},open,{develops,develop,relief}={}
     const links=make('div','','tripLinks'),show=make('button',text,'followRoute')
     show.onclick=()=>open(plan)
     links.append(show)
-    if(plan.relief&&relief)links.append(Object.assign(make('button',t('Show the city in 3D','Stadt in 3D zeigen'),'followRoute'),{onclick:()=>relief(plan)}))
+    if(plan.relief&&relief)links.append(Object.assign(make('button',t('Show the city in 3D','Stadt in 3D zeigen'),'followRoute proSign'),{onclick:()=>relief(plan)}))
     foot.before(links)
-    if(develops&&await develops(plan).catch(()=>false))links.append(Object.assign(make('button',t('Show its development','Entwicklung zeigen'),'followRoute'),{onclick:()=>develop(plan)}))
+    if(develops&&await develops(plan).catch(()=>false))links.append(Object.assign(make('button',t('Show its development','Entwicklung zeigen'),'followRoute proSign'),{onclick:()=>develop(plan)}))
   }
   const plan=open&&planOf(about.place,about.names)
   if(plan)offer(plan,t('Show the ground plan','Grundriss zeigen'))

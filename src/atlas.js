@@ -27,6 +27,7 @@ import {turningPicture} from './turning.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import './atlas.css'
+import {withPro} from './pro.js'
 
 const journeys={
   endeavour:['1. Reise · Endeavour','1768–1771','#0063cd',165,-18,1],
@@ -106,7 +107,7 @@ export function createAtlas(){
         <button id="dismiss" aria-label="Eintrag schließen"></button>
         <div class="placePicker"></div><div class="placeBody"></div>
       </article>
-      <div class="atlasZoom card"><div id="cityRelief" role="group" hidden><button data-flat>2D</button><button data-solid>3D</button></div><button id="expandAtlas"></button>
+      <div class="atlasZoom card"><div id="cityRelief" role="group" hidden><button data-flat>2D</button><button data-solid class="proSign">3D</button></div><button id="expandAtlas"></button>
         <button id="near" aria-label="Vergrößern"></button>
         <button id="far" aria-label="Verkleinern"></button>
         <button id="home" aria-label="Gesamtansicht"></button>
@@ -276,7 +277,8 @@ export function createAtlas(){
     return Math.hypot(a[0]-b[0],a[1]-b[1])/111.195
   }
   // here is true if the view starts where the map is, otherwise it shows the whole city.
-  async function openRelief({id},here=false){
+  const openRelief=(city,here)=>withPro(()=>showRelief(city,here))
+  async function showRelief({id},here=false){
     if(solid?.id===id)return here?undefined:solid.home()
     closeRelief(true)
     const asked=reliefAsked,plan=cities.find(c=>c.id===id),{cityFile,openCity}=await import('./cityView.js'),city=await cityFile(id)

@@ -11,6 +11,7 @@ import { save, demCredit } from './export.js'
 import { BookOpenText } from 'lucide'
 import {markSection,sectionTabs,studyTabs} from './sections.js'
 import {cityOf,links,sectionOf} from './links.js'
+import {withPro} from './pro.js'
 
 const icons={FlaskConical,Landmark,ChevronRight,Globe,Layers, Map, MapPin, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X}
 const $=id=>document.getElementById(id)
@@ -510,14 +511,15 @@ function file(kind) {
   })
   input.click()
 }
-$('import').onclick=()=>{
+$('import').onclick=()=>withPro(chooseImport)
+function chooseImport(){
   modal('Import','<p>Files stay in this browser session. Up to 150 MB per file.</p>')
   choice(Mountain,'Terrain DEM','North-up GeoTIFF in metres · WGS 84, ETRS89, UTM or Web Mercator',()=>file('dem'))
   if(!d)return
   choice(Map,'Historic map','JPG, PNG or WebP · bounds and rotation',()=>file('map'))
   choice(Box,'3D model','GLB, embedded glTF, OBJ, STL or PLY',()=>file('model'))
 }
-$('addModel').onclick=()=>file('model')
+$('addModel').onclick=()=>withPro(()=>file('model'))
 function editModel(m) {
   form('Model settings',`<label>Longest side (m)<input type="number" required min=".001" step="any" name="size" value="${m.size}"></label>
     <label>Rotation (°)<input type="number" required step="any" name="angle" value="${m.angle}"></label>
@@ -547,7 +549,8 @@ function refreshModels(){
     $('models').append(row)
   }
 }
-$('export').onclick=()=>{
+$('export').onclick=()=>withPro(chooseExport)
+function chooseExport(){
   if(!d)return
   modal('Export','<p>Export the working grid or geographic features. Camera settings, visual exaggeration and 3D objects are excluded.</p>')
   const option=(icon,title,description,kind)=>choice(icon,title,description,()=>save(kind,d,map,view))

@@ -53,6 +53,7 @@ struct CityPlan:Decodable,Sendable {
     let periods:[Period]
 
     static let all=["rome","athens"]
+    static func title(_ id:String)->[String] {id=="rome" ? ["Rome in 3D","Rom in 3D"]:["Athens in 3D","Athen in 3D"]}
     static func file(_ name:String)->Data? {
         guard let packed=try? Data(contentsOf:CollectionFiles.url("cities/"+name)) else {return nil}
         return try? (packed as NSData).decompressed(using:.zlib) as Data

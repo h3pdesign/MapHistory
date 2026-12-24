@@ -1,3 +1,4 @@
+import {withPro} from './pro.js'
 import {language,t as tr,extraTexts,onLanguage,languageButton,translateTemplate} from './i18n.js'
 import {setScene} from './music.js'
 import {musicButton} from './musicSwitch.js'
@@ -109,7 +110,7 @@ export function createBattle(data,battles,choose){
     </svg>
     <div class="battleTop"><button aria-label="All battles" title="All battles" id="backBattle">${icon(ArrowLeft)}</button>
       <h1><select id="battleChoice" aria-label="Battle">${battles.map(b=>`<option value="${b.id}"${b.id===data.id?' selected':''}>${b.year} · ${b.name[0]}</option>`).join('')}</select></h1><span>${date[0]}</span><div class="spacer"></div>
-      <button id="battleMode" aria-pressed="false">${sea?'3D sea view':'3D terrain'}</button>
+      <button id="battleMode" class="proSign" aria-pressed="false">${sea?'3D sea view':'3D terrain'}</button>
       <button id="plateOnly" ${data.plan.drawn?'hidden':''} aria-pressed="false">Original map</button></div>
     <div class="field"><div class="battleInfo" hidden><button aria-label="Close troop details" hidden>${icon(X)}</button><div class="unitReport"></div></div></div>
     <div class="field reliefField" hidden>
@@ -453,7 +454,9 @@ export function createBattle(data,battles,choose){
     })
     draw(t-start)
   }
-  mode.onclick=async()=>{
+  mode.onclick=()=>relief.hidden?withPro(switchMode):switchMode()
+  async function switchMode(){
+    if(!el.isConnected)return
     mode.disabled=true
     const active=relief.hidden
     try{

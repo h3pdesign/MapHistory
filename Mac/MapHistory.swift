@@ -9,15 +9,27 @@ struct MapHistoryApp: App {
         }
         .defaultSize(width: 1320, height: 900)
         .windowToolbarStyle(.unified)
+        .commands { ProCommands() }
     }
 }
 
 struct MapWindow: View {
     @State private var session = MapSession()
+    @Environment(\.scenePhase) private var phase
+    private let store = ProStore.shared
     var body: some View {
         MapCanvas(session: session)
             .frame(minWidth: 850, minHeight: 610)
             .navigationTitle("MapHistory")
+            .focusedSceneValue(\.mapSession, session)
+            .sheet(isPresented: $session.showsPro) { ProSheet(german: session.language == "de") }
+            // Closing the screen without a purchase also ends what waited for it.
+            .onChange(of: session.showsPro) { _, shows in if !shows { session.tellPro() } }
+            .onChange(of: store.hasPro) { session.tellPro() }
+            .onChange(of: phase, initial: true) {
+                store.start()
+                if phase == .active { Task { await store.refreshIfLocked() } }
+            }
             .toolbar {
                 ToolbarItem(placement: .navigation) {
                     Button(session.language == "de" ? "Startseite" : "Start page", systemImage: "house") { session.send("start") }
@@ -58,8 +70,10 @@ struct MapWindow: View {
                 ToolbarSpacer(.fixed)
                 ToolbarItemGroup {
                     Button("Import", systemImage: "square.and.arrow.down") { session.send("import") }
+                        .help(store.hasPro ? "Import" : "Import (Pro)")
                         .keyboardShortcut("o")
                     Button("Export", systemImage: "square.and.arrow.up") { session.send("export") }
+                        .help(store.hasPro ? "Export" : "Export (Pro)")
                         .keyboardShortcut("e")
                 }
                 ToolbarItem {
@@ -77,7 +91,7 @@ struct MapCanvas: NSViewRepresentable {
         config.setURLSchemeHandler(session, forURLScheme: "maphistory")
         config.userContentController.add(session, name: "mapHistory")
         let initialLanguage = session.language == "de" ? "de" : "en"
-        config.userContentController.addUserScript(WKUserScript(source: "window.mapHistoryLanguage = '\(initialLanguage)'", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        config.userContentController.addUserScript(WKUserScript(source: "window.mapHistoryLanguage = '\(initialLanguage)'; window.mapHistoryPro = \(ProStore.shared.hasPro)", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         let view = WKWebView(frame: .zero, configuration: config)
         session.browser = view
         view.navigationDelegate = session
@@ -97,6 +111,15 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
         browser?.callAsyncJavaScript("window.setMapLanguage(next)", arguments: ["next": language == "de" ? "en" : "de"], in: nil, in: .page, completionHandler: nil)
     }
     weak var browser: WKWebView?
+    var showsPro = false
+
+    /// Tells the pages whether 3D battles, cities in 3D and the tools are unlocked. The website itself locks nothing.
+    func tellPro() {
+        browser?.callAsyncJavaScript("window.setMapPro?.(on) ?? (window.mapHistoryPro = on)", arguments: ["on": ProStore.shared.hasPro],
+                                     in: nil, in: .page, completionHandler: nil)
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { tellPro() }
 
     func send(_ action: String) {
         browser?.callAsyncJavaScript("window.mapAction(action)", arguments: ["action": action],
@@ -168,6 +191,10 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
         }
         if let command = message.body as? [String:String], let value = command["fullscreen"], let window = browser?.window {
             if window.styleMask.contains(.fullScreen) != (value == "on") { window.toggleFullScreen(nil) }
+            return
+        }
+        if let command = message.body as? [String:String], command["pro"] == "show" {
+            showsPro = true
             return
         }
         if let name = message.body as? String {
