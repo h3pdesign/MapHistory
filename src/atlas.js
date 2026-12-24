@@ -489,6 +489,8 @@ export function createAtlas(){
     else projection.rotate([-lon,0]).center([0,lat])
     if(turned)projection.angle(-turned)
     const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
+    // Close to a city its own plan stands for rivers and roads of the wider maps.
+    if(historical&&layer)view.city=ground.here(view)
     scene=view
     paint?.({w,h,dpr,globe,lon,lat,turned,projection,blend:layer?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1})
     const path=geoPath(projection,ctx)
@@ -506,6 +508,7 @@ export function createAtlas(){
     if(paint&&zoom>1.8&&(layer||blend<.3)){
       ctx.save()
       if(layer&&charts[selectedChart].rivers)outside(charts[selectedChart].rivers,projection,w,h)
+      if(view.city)outside(view.city.box,projection,w,h)
       streams(view)
       ctx.restore()
     }

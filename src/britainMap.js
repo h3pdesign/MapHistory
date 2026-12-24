@@ -104,7 +104,7 @@ export function britainMap(draw){
       ctx.globalAlpha=solid*.85;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])
     }
     const width=Math.min(2.8,.4+near*.3)
-    if(size>24)for(const [name,first,last,colour] of roads)if(within([first,last]))
+    if(size>24&&!view.city)for(const [name,first,last,colour] of roads)if(within([first,last]))
       for(const rank of [1,0]){
         const lines=fine.roads[name].filter(r=>r.rank===rank&&(!rank||size>130)&&seen(r))
         tappable(view,known[name],{lines,quiet:true})
