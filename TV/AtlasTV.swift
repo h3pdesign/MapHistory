@@ -107,10 +107,12 @@ private struct AtlasMap: View {
         let routes=model.visibleRoutes,colors=Dictionary(uniqueKeysWithValues:routes.map { ($0.id,model.color($0.id)) })
         let selected=model.selected,history = !model.discovery,groups=model.ranked.count,station=model.station
         WorldMap(camera:model.camera,chart:model.chart,opacity:model.opacity,gain:model.gain,tone:history ? .named(tone):nil) { ctx,projection in
-            if projection.view.zoom>1.8,model.chart.id.isEmpty || model.opacity<0.3 {
+            let roman=model.chart.vector ? RomanAtlas.shared.map.map { RomanPainter(map:$0,detail:RomanAtlas.shared.detail,projection:projection,alpha:model.opacity) }:nil
+            if projection.view.zoom>1.8,model.chart.id.isEmpty || model.chart.vector || model.opacity<0.3 {
                 let ground=history ? BattleTone.named(tone).globe:[]
                 Rivers.draw(&ctx,projection,color:ground.isEmpty ? Color(hex:"#2f7480"):Color(red:Double(ground[3].x)*0.8,green:Double(ground[3].y)*0.8,blue:Double(ground[3].z)*0.8))
             }
+            roman?.base(&ctx)
             func stroke(_ legs:[Leg],_ color:Color,_ width:Double) {
                 for leg in legs {
                     let path=projection.path(leg.points)
@@ -131,13 +133,20 @@ private struct AtlasMap: View {
             }else {
                 for route in routes {stroke(route.legs,colors[route.id] ?? .accent,routes.count>12 ? 2.5:3.5)}
                 if history {
-                    if groups>0 {events(&ctx,projection,selected)}
+                    let boxes=groups>0 ? events(&ctx,projection,selected):[]
+                    roman?.places(&ctx,boxes)
                 }else {
+                    roman?.places(&ctx,[])
                     let all=model.stations
                     stops(ctx:&ctx,projection,all.enumerated().map { ($1.stop,colors[$1.route?.id ?? ""] ?? Color(hex:"#536375"),$0==station) },names:routes.count<4 || projection.view.zoom>2)
                 }
             }
             if crosshair {drawCrosshair(&ctx,projection.size)}
+        }
+        .onChange(of:model.chart.vector,initial:true) {if model.chart.vector {RomanAtlas.shared.load()}}
+        .onChange(of:model.chart.vector && model.camera.view.zoom>4,initial:true) { _,near in
+            // The finer courses take a moment to read, so ask for them a little ahead.
+            if near {RomanAtlas.shared.refine()}
         }
     }
     private func mark(_ ctx:inout GraphicsContext,at p:CGPoint,size:Double,color:Color,icon:String,ring:Color?=nil) {
@@ -151,7 +160,8 @@ private struct AtlasMap: View {
         ctx.draw(image,in:CGRect(x:p.x-image.size.width*k/2,y:p.y-image.size.height*k/2,width:image.size.width*k,height:image.size.height*k))
     }
     /// Groups show their count in a ring split by topic. Minor events are plain dots. Sizes follow the web at one and a half times.
-    private func events(_ ctx:inout GraphicsContext,_ projection:WorldProjection,_ selected:Event?) {
+    /// Returns the areas in use, so that the names of the Roman map keep clear of them.
+    private func events(_ ctx:inout GraphicsContext,_ projection:WorldProjection,_ selected:Event?)->[CGRect] {
         var shown:[(p:CGPoint,event:Event,half:Double,weight:Double,chosen:Bool)]=[]
         for group in model.groups(projection).reversed() {
             let active=selected.flatMap { s in group.items.first { $0.id==s.id } },event=active ?? group.items[0],count=group.items.count
@@ -167,7 +177,7 @@ private struct AtlasMap: View {
             let kind=EventKind.named(s.event.category)
             mark(&ctx,at:s.p,size:2*s.half,color:kind.color,icon:kind.icon,ring:.gold)
         }
-        names(&ctx,projection,shown.sorted { $0.weight>$1.weight })
+        return names(&ctx,projection,shown.sorted { $0.weight>$1.weight })
     }
     private func dot(_ ctx:inout GraphicsContext,_ p:CGPoint,_ size:Double,_ color:Color) {
         let box=CGRect(x:p.x-size/2,y:p.y-size/2,width:size,height:size)
@@ -189,7 +199,7 @@ private struct AtlasMap: View {
         ctx.draw(Text(n>999 ? "999+":"\(n)").font(.system(size:n>99 ? 15:17,weight:.bold)).foregroundStyle(Color.ink),at:p)
     }
     /// Names the places of the most important markers wherever the text fits.
-    private func names(_ ctx:inout GraphicsContext,_ projection:WorldProjection,_ shown:[(p:CGPoint,event:Event,half:Double,weight:Double,chosen:Bool)]) {
+    private func names(_ ctx:inout GraphicsContext,_ projection:WorldProjection,_ shown:[(p:CGPoint,event:Event,half:Double,weight:Double,chosen:Bool)])->[CGRect] {
         let size=projection.size
         var boxes=shown.map { CGRect(x:$0.p.x-$0.half-3,y:$0.p.y-$0.half-3,width:2*$0.half+6,height:2*$0.half+6) }
         // Keep clear of the credit line.
@@ -211,6 +221,7 @@ private struct AtlasMap: View {
                 break
             }
         }
+        return boxes
     }
 
     /// Stops with place names fitted around each other.
@@ -306,12 +317,15 @@ private struct MapSettings: View {
                        options:[(false,tr("Globe","Globus")),(true,tr("World map","Weltkarte"))])
                 Heading(text:tr("Base map","Kartengrundlage"))
                 Choice(title:tr("Historical map","Historische Karte"),value:Binding(get:{model.chart.id},set:{ id in
-                    model.chart = .named(id)
+                    model.choose(chart:id)
                     // The regional sheets would sit out of sight behind the globe.
                     if let b=model.chart.bounds,model.tour==nil,!model.chart.id.isEmpty,WorldProjection(size:CGSize(width:1,height:1),view:model.camera.view,gain:0).point(Position(x:(b[0]+b[2])/2,y:50))==nil {
                         model.camera.fly(lon:15,lat:48,zoom:3)
                     }
                 }),options:Chart.all.map { ($0.id,tr($0.name)) })
+                if model.chart.vector {
+                    Text(tr("Red dots are leading cities, red squares legionary bases and outlined squares forts. Dashed roads are conjectured.","Rote Punkte sind bedeutende Städte, rote Quadrate Legionslager und umrandete Quadrate Kastelle. Gestrichelte Straßen sind vermutet.")).font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
+                }
                 if !model.discovery {TonePicker(tr:tr)}
                 Choice(title:tr("Opacity","Deckkraft"),value:$model.opacity,options:[0.25,0.5,0.6,0.75,1].map { ($0,"\(Int($0*100)) %") }).disabled(model.chart.id.isEmpty)
                 Choice(title:tr("Relief","Überhöhung"),value:$model.gain,options:[0,1,2,3,4,6,8].map { (Double($0),"\($0)×") })

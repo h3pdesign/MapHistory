@@ -35,6 +35,14 @@ final class AtlasModel {
     var discovery:Bool
     var chart:Chart
     var opacity=0.75
+    /// The Roman world opens with its map unless another sheet is already on.
+    @ObservationIgnored private var automatic=false
+    func choose(chart id:String) {automatic=false;chart = .named(id)}
+    private func regionChart() {
+        if area=="R" {
+            if chart.id.isEmpty {chart = .named("rome200");automatic=true}
+        }else if automatic {automatic=false;chart = .relief}
+    }
     var gain=3.0
     private(set) var failed=false
 
@@ -46,6 +54,7 @@ final class AtlasModel {
         self.chart=chart.isEmpty ? .relief:.named(chart)
         self.area=area
         eventQuery=query
+        regionChart()
     }
     init(journeys:String?) {
         discovery=true
@@ -75,7 +84,7 @@ final class AtlasModel {
 
     // History ----------------------------------------------------------------
     @ObservationIgnored private var events:[Event]=[]
-    var area="E" {didSet {if area != oldValue {range=nil;closeEvent();filterEvents();home()}}}
+    var area="E" {didSet {if area != oldValue {range=nil;closeEvent();filterEvents();regionChart();home()}}}
     var kind="" {didSet {closeEvent();filterEvents()}}
     var highlights=false {didSet {closeEvent();filterEvents()}}
     var eventQuery="" {didSet {if eventQuery != oldValue {closeEvent();filterEvents()}}}

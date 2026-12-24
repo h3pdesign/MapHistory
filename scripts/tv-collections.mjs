@@ -55,6 +55,8 @@ for(const sheet of ['spruner500','janvier1762','europe1812','sduk1844','rand1912
 // Relief of the globe, its tiles and the rivers.
 await mkdir(out+'/earth',{recursive:true})
 for(const file of await readdir('public/earth'))await copy('earth/'+file)
+await mkdir(out+'/rome',{recursive:true})
+for(const file of ['map.json','detail.json'])await copy('rome/'+file)
 const {pages,regions:areas}=await load('public/expeditions/manifest.json')
 const index=(await Promise.all(Array.from({length:pages},(_,i)=>load('public/expeditions/index-'+i+'.json')))).flat()
 const english=await load('src/atlas.en.json')
