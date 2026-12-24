@@ -1,0 +1,34 @@
+MinMesara 24.95 34.985 Mesara, Crete~Mesara, Kreta
+MinMyrtos 25.609 35.007 Myrtos, Crete~Myrtos, Kreta
+MinVasiliki 25.811 35.082 Vasiliki, Crete~Vasiliki, Kreta
+MinMochlos 25.9065 35.1866 Mochlos, Crete~Mochlos, Kreta
+MinSyros 24.935 37.488 Chalandriani, Syros
+MinLerna 22.7184 37.5511 Lerna
+MinPhaistos 24.8144 35.0512 Phaistos
+MinMalia 25.4925 35.2933 Malia
+MinPetras 26.115 35.1975 Petras, Crete~Petras, Kreta
+MinPetsofas 26.283 35.182 Petsofas, Crete~Petsofas, Kreta
+MinPapoura 25.32 35.2 Papoura, Crete~Papoura, Kreta
+MinTod 32.533 25.583 Tôd
+MinAnemospilia 25.1446 35.2555 Anemospilia, Crete~Anemospilia, Kreta
+MinArkalochori 25.2667 35.15 Arkalochori, Crete~Arkalochori, Kreta
+MinZominthos 24.8871 35.2488 Zominthos, Crete~Zominthos, Kreta
+MinHagiaTriada 24.793 35.0593 Hagia Triada, Crete~Hagia Triada, Kreta
+MinGournia 25.7927 35.1093 Gournia, Crete~Gournia, Kreta
+MinKastri 23.063 36.225 Kastri, Cythera~Kastri, Kythera
+MinAyiaIrini 24.327 37.668 Ayia Irini, Kea~Agia Irini, Kea
+MinPhylakopi 24.505 36.7552 Phylakopi, Melos
+MinTrianda 28.16 36.412 Trianda, Rhodes~Trianda, Rhodos
+MinMiletus 27.274 37.5287 Miletus~Milet
+MinKabri 35.139 33.009 Tel Kabri
+MinAkrotiri 25.4036 36.3514 Akrotiri, Thera
+MinPalaikastro 26.2755 35.1952 Palaikastro, Crete~Palaikastro, Kreta
+MinCesme 26.303 38.324 Çeşme
+MinPylos 21.695 37.027 Pylos
+MinZakros 26.2612 35.0981 Zakros
+MinKydonia 24.0187 35.5158 Kydonia · Chania~Kydonia · Chania
+MinKommos 24.7608 35.0132 Kommos, Crete~Kommos, Kreta
+MinTiryns 22.8 37.5995 Tiryns
+MinKarphi 25.4705 35.2176 Karphi, Crete~Karphi, Kreta
+MinKomElHetan 32.61 25.7205 Kom el-Hetan, Thebes~Kom el-Hetan, Theben
+MinRekhmire 32.607 25.732 Tomb of Rekhmire, Thebes~Grab des Rechmire, Theben
