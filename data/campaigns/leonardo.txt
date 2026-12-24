@@ -1,0 +1,49 @@
+# The journeys of Leonardo da Vinci and the wars around him, 1467 to 1519. The format is described in scripts/campaigns.py.
+# The stops and dates are those of P. C. Marani in the Dizionario Biografico degli Italiani (2005), see docs/historical-maps.md.
+# The lines between them are schematic: his notes name places, seldom roads.
+title | Journeys and wars | Reisen und Kriege
+side A | #8a3f8f | Artists | Künstler
+side S | #1f6b5c | Scholars | Gelehrte
+side V | #b3261e | Italian states | Italienische Staaten
+
+= life | 1467-1516 | 8.5,45.2,16 | Leonardo da Vinci | Leonardo da Vinci
+A j 1467 | To Florence | Nach Florenz | c. 1467 | um 1467 | Vinci 10.925,43.783; Empoli 10.949,43.719; Florence 11.255,43.773
+A j 1482 | To the court of Milan | An den Hof von Mailand | c. 1482 | um 1482 | Florence 11.255,43.773; Bologna 11.343,44.494; Piacenza 9.693,45.052; Milan 9.189,45.464
+A j 1499-1500 | Mantua, Venice, Florence | Mantua, Venedig, Florenz | Dec 1499 – Apr 1500 | Dez. 1499 – Apr. 1500 | Milan 9.189,45.464; Mantua 10.795,45.160; Venice 12.338,45.434; Bologna 11.343,44.494; Florence 11.255,43.773
+A j 1506-1508 | Back to Milan | Zurück nach Mailand | 1506–1508 | 1506–1508 | Florence 11.255,43.773; Parma 10.328,44.801; Milan 9.189,45.464
+A j 1513 | To Rome | Nach Rom | from 24 Sept 1513 | ab 24. Sept. 1513 | Milan 9.189,45.464; Florence 11.255,43.773; Rome 12.480,41.897
+A j 1516 | To Amboise | Nach Amboise | 1516 | 1516 | Rome 12.480,41.897; Florence 11.255,43.773; Milan 9.189,45.464; Lyon 4.834,45.764; Amboise 0.983,47.411
+= sforza | 1482-1498 | 9.3,45.3,170 | Leonardo in the duchy of Milan | Leonardo im Herzogtum Mailand
+A j 1490 | To the cathedral of Pavia | Zum Dom von Pavia | June 1490 | Juni 1490 | Milan 9.189,45.464; Binasco 9.100,45.330; Pavia 9.155,45.185
+= venice1500 | 1500-1501 | 12.6,44,30 | Leonardo in Venice and Rome | Leonardo in Venedig und Rom
+A j 1500 | To the Isonzo for Venice | Für Venedig an den Isonzo | spring 1500 | Frühjahr 1500 | Venice 12.338,45.434; Treviso 12.243,45.667; Udine 13.235,46.071; Gradisca 13.500,45.890
+A j 1501 | Rome and Hadrian’s villa | Rom und die Villa Hadrians | March 1501 | März 1501 | Florence 11.255,43.773; Siena 11.331,43.319; Viterbo 12.107,42.421; Rome 12.480,41.897; Hadrian’s villa 12.774,41.942
+= borgia1502 | 1502 | 12.2,43.9,75 | Leonardo with Cesare Borgia | Leonardo bei Cesare Borgia
+A j 1502 | Engineer of Cesare Borgia | Ingenieur Cesare Borgias | July–autumn 1502 | Juli–Herbst 1502 | Florence 11.255,43.773; Arezzo 11.882,43.463; Urbino 12.637,43.725; Pesaro 12.913,43.910; Rimini 12.568,44.060; Cesena 12.242,44.139; Cesenatico 12.396,44.199; Forlì 12.041,44.223; Imola 11.713,44.354
+= cesare | 1499-1502 | 12.3,43.4,45 | The campaigns of Cesare Borgia | Die Feldzüge Cesare Borgias
+V a 1499-1500 | Cesare takes Imola and Forlì | Cesare nimmt Imola und Forlì | Nov 1499 – Jan 1500 | Nov. 1499 – Jan. 1500 | Milan 9.189,45.464; Piacenza 9.693,45.052; Modena 10.925,44.647; Bologna 11.343,44.494; Imola 11.713,44.354; Forlì 12.041,44.223
+V a 1500-1501 | Pesaro, Rimini and Faenza | Pesaro, Rimini und Faenza | Oct 1500 – Apr 1501 | Okt. 1500 – Apr. 1501 | Rome 12.480,41.897; Spoleto 12.738,42.734; Pesaro 12.913,43.910; Rimini 12.568,44.060; Cesena 12.242,44.139; Forlì 12.041,44.223; Faenza 11.883,44.286
+V a 1502 | Cesare surprises Urbino | Cesare überrascht Urbino | June 1502 | Juni 1502 | Rome 12.480,41.897; Spoleto 12.738,42.734; Nocera 12.786,43.112; Cagli 12.649,43.547; Urbino 12.637,43.725
+V a 1502 | The trap at Senigallia | Die Falle von Senigallia | Dec 1502 | Dez. 1502 | Imola 11.713,44.354; Cesena 12.242,44.139; Pesaro 12.913,43.910; Fano 13.018,43.843; Senigallia 13.218,43.713
+S j 1502 | Machiavelli visits Cesare | Machiavelli bei Cesare | from Oct 1502 | ab Okt. 1502 | Florence 11.255,43.773; Scarperia 11.354,43.994; Imola 11.713,44.354
+= tuscany | 1503-1504 | 10.8,43.5,95 | Leonardo in the war against Pisa | Leonardo im Krieg gegen Pisa
+A j 1503 | To the camp before Pisa | Ins Lager vor Pisa | July 1503 | Juli 1503 | Florence 11.255,43.773; Empoli 10.949,43.719; Cascina 10.549,43.676; Verruca 10.534,43.707
+A j 1504 | To the fortress of Piombino | Zur Festung Piombino | autumn 1504 | Herbst 1504 | Florence 11.255,43.773; Volterra 10.861,43.402; Piombino 10.527,42.925
+= lombardy | 1511-1513 | 8.6,45.2,70 | Leonardo in French Lombardy | Leonardo in der französischen Lombardei
+A j 1511 | To the foot of Monviso | An den Fuß des Monviso | Jan 1511 | Jan. 1511 | Milan 9.189,45.464; Asti 8.206,44.900; Saluzzo 7.492,44.645; Mombracco 7.339,44.681
+A j 1511-1513 | With the Melzi on the Adda | Bei den Melzi an der Adda | 1511–1513 | 1511–1513 | Milan 9.189,45.464; Vaprio 9.531,45.575; Trezzo 9.520,45.607
+= medici | 1514-1515 | 11.4,43.4,30 | Leonardo with the Medici | Leonardo bei den Medici
+A j 1514 | To Parma and the Po | Nach Parma und an den Po | Sept 1514 | Sept. 1514 | Rome 12.480,41.897; Florence 11.255,43.773; Bologna 11.343,44.494; Parma 10.328,44.801
+A j 1515 | To the meeting at Bologna | Zum Treffen in Bologna | Dec 1515 | Dez. 1515 | Rome 12.480,41.897; Viterbo 12.107,42.421; Siena 11.331,43.319; Florence 11.255,43.773; Bologna 11.343,44.494
+= loire | 1517 | 1.4,47.4,110 | Leonardo on the Loire | Leonardo an der Loire
+A j 1517 | To Romorantin | Nach Romorantin | c. 1517 | um 1517 | Amboise 0.983,47.411; Montrichard 1.185,47.343; Romorantin 1.744,47.359
+= ludovico | 1499-1508 | 6.5,46.5,16 | The fall of Ludovico Sforza | Der Sturz Ludovico Sforzas
+V r 1499 | Ludovico flees to Maximilian | Ludovico flieht zu Maximilian | Sept 1499 | Sept. 1499 | Milan 9.189,45.464; Como 9.083,45.808; Bormio 10.370,46.468; Bolzano 11.354,46.498; Innsbruck 11.394,47.268
+V d 1500-1508 | Ludovico, prisoner in France | Ludovico, Gefangener in Frankreich | 1500–1508 | 1500–1508 | Novara 8.620,45.447; Susa 7.046,45.137; Lyon 4.834,45.764; Lys-Saint-Georges 1.823,46.642; Loches 0.999,47.129
++ renaissance/raphael
++ renaissance/durer
++ renaissance/naples1494
++ renaissance/milan1499
++ renaissance/naples1503
++ renaissance/cambrai1509
++ renaissance/marignano1515
