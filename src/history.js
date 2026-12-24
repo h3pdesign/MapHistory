@@ -11,6 +11,7 @@ import {begin,vectors} from './vectorMap.js'
 import {download} from './export.js'
 import {battleOf} from './battles/index.js'
 import {byRank,cluster,mix,spread,firstFrom,pickLabels,ticks,timeScale,zoomStep} from './historyIndex.js'
+import {setScene} from './music.js'
 import './history.css'
 
 const t=(a,b)=>language==='en'?a:b
@@ -143,6 +144,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     }).catch(()=>{offered=null})
   }
   const region=()=>areas.find(a=>a.id===area.value)
+  const tune=()=>{if(visible)setScene({area:area.value,years:selected?[selected[0],selected[0]]:span()})}
   function home(){
     camera(...region().view)
   }
@@ -261,6 +263,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     group=near||rows.filter(r=>r[5]===row[5]&&r[6]===row[6])
     page=Math.floor(row.index/24)
     list()
+    tune()
     const current=results.querySelector('[aria-current=true]')
     if(current)results.scrollTop=current.offsetTop-results.offsetTop-45
     seek(row.index)
@@ -493,6 +496,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     scrub.max=Math.max(0,rows.length-1)
     if(!selected)scrub.removeAttribute('aria-valuetext')
     seek(selected?.index||0)
+    tune()
     paintOverview()
     draw()
   }

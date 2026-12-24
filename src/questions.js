@@ -1,5 +1,6 @@
 import {createElement,ArrowLeft,Download} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
+import {musicButton} from './musicSwitch.js'
 import {download} from './export.js'
 import {chart,fill,pValue} from './questionCharts.js'
 import content from '../forschungsfragen/fragen.json' with {type:'json'}
@@ -28,6 +29,7 @@ export function createQuestions() {
   el.innerHTML=`<header><button class="plain" data-back>${createElement(ArrowLeft).outerHTML}</button><h1></h1><div class="spacer"></div></header><nav></nav><div class="page" tabindex="-1"><article></article></div>`
   document.body.append(el)
   const header=el.querySelector('header'),nav=el.querySelector('nav'),page=el.querySelector('.page'),article=el.querySelector('article')
+  musicButton(header)
   languageButton(header)
   const lang=()=>language==='de'?'de':'en'
   const say=o=>fill(o[lang()],results,lang())
