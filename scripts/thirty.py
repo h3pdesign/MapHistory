@@ -11,7 +11,7 @@ SOURCES holds
 
 The Imperial Circles give the shape of the Empire. The four largest principalities and the states outside
 come from Cliopatria, whose borders follow a coarse grid and are rounded here. Coasts come from Natural Earth.
-src/statesMap.js describes the files.
+src/realmsMap.js describes the files.
 """
 import json, sys
 from pathlib import Path

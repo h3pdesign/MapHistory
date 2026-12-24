@@ -53,8 +53,8 @@ export function campaignMap(draw,file,most=Infinity){
   let data,loading,focus=null,buttons=[]
   const at=[0,0,0]
   function load(){
-    return loading??=read('campaigns/'+file).then(({sides,campaigns})=>{
-      data={sides,campaigns:campaigns.map(c=>{
+    return loading??=read('campaigns/'+file).then(({sides,campaigns,title})=>{
+      data={title,sides,campaigns:campaigns.map(c=>{
         const courses=c.routes.map(r=>shape(r.at(-1),1000)),lane=lanes(courses.map(r=>r.points))
         return {...c,routes:c.routes.map(([side,kind,years,en,de,when,wann],n)=>{
           const route=courses[n],line=smooth(route.points)
@@ -162,7 +162,7 @@ export function campaignMap(draw,file,most=Infinity){
   // One button for each campaign and a key to the colours.
   function controls(host,api){
     const german=Number(language==='de'),make=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text})
-    const list=make('div'),key=make('div'),heading=make('div',german?'Feldzüge':'Campaigns')
+    const list=make('div'),key=make('div'),heading=make('div',data.title?.[german]||(german?'Feldzüge':'Campaigns'))
     heading.className='atlasHeading';list.className='campaigns';key.className='campaignKey'
     buttons=[null,...data.campaigns].map(campaign=>{
       const b=make('button',campaign?campaign.name[german]:german?'Alle':'All')
@@ -180,7 +180,7 @@ export function campaignMap(draw,file,most=Infinity){
     list.append(...buttons)
     key.append(...Object.values(data.sides).map(([colour,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',colour);return s}))
     const kinds=new Set(data.campaigns.flatMap(c=>c.routes.map(r=>r.kind)))
-    key.append(make('small',[['a','━▶ Advance','━▶ Vormarsch'],['r','╍▶ Retreat','╍▶ Rückzug'],['s','┈▶ By sea','┈▶ Zur See'],['l','━ ━▶ By air','━ ━▶ Aus der Luft'],['f','━━ Front','━━ Front']].filter(k=>kinds.has(k[0])).map(k=>k[1+german]).join('   ')))
+    key.append(make('small',[['a','━▶ Advance','━▶ Vormarsch'],['r','╍▶ Retreat','╍▶ Rückzug'],['j','━▶ Journey or trade','━▶ Reise oder Handel'],['s','┈▶ By sea','┈▶ Zur See'],['l','━ ━▶ By air','━ ━▶ Aus der Luft'],['f','━━ Front','━━ Front']].filter(k=>kinds.has(k[0])).map(k=>k[1+german]).join('   ')))
     host.append(heading,list,key)
   }
   return {load,base,places,controls}
