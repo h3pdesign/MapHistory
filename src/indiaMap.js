@@ -25,7 +25,7 @@ export function choose(periods,years){
   return best
 }
 export function indiaMap(draw){
-  const at=[0,0,0],campaigns=campaignMap(draw,'india',['Periods','Epochen'])
+  const at=[0,0,0],campaigns=campaignMap(draw,'india',Infinity,['Periods','Epochen'])
   let map,detail,loading,wanted=false,note,shown=-1
   function load(){
     return loading??=Promise.all([read('india/map'),read('campaigns/india'),campaigns.load()]).then(([data,{campaigns:spans}])=>{

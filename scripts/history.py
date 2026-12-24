@@ -12,8 +12,9 @@ INDEX,NOTES = 2048,64
 # Egypt, Greece, Rome, Mediterranean, Europe, Mesopotamia, China, Maya, Aztecs, Inca, medieval Europe, Vikings,
 # Napoleonic wars, American War of Independence, First and Second World War,
 # Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
-# Thirty Years' War, Great Northern War, Ottomans, Persia.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ34'
+# Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
+# Seven Years' War, Denmark. 6, 8 and 9 are free.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -61,6 +62,8 @@ def regions(x,y,year,key):
         Y=-94.2<=x<=-85.5 and 13<=y<=22,
         Z=-105<=x<=-93.9 and 14<=y<=23.5 and not (x>-94.2 and y<17.5),
         I=-82<=x<=-62 and -36<=y<=2.5,
+        P=-560<=year<=-30 and (26<=x<=80 and 22<=y<=43 or -500<=year<=-478 and x>=22 and 37<=y<=41.5
+            or -360<=year<=-336 and key in 'Pella Aigai Chaeronea'.split() or -335<=year<=-30 and 20<=x<26 and 21<=y<=42),
         D=500<=year<=1500 and -25<=x<=60 and 34.5<=y<=72 and not africa and not asia)
     return ''.join(k for k,inside in tests.items() if inside)
 
@@ -79,13 +82,14 @@ for line in (root/'data/history.txt').read_text().splitlines():
     head,en,de,note,detail,ref=line.split('|')
     when,groups,kind,key=head.split()
     year=int(when.strip('~'))
-    assert year and kind.lower() in 'bpnicdl' and set(groups)<=set('EGRMUV12')
+    assert year and kind.lower() in 'bpnicdl' and set(groups)<=set(AREAS)
     assert all([en,de,note,detail,ref])
     if key not in 'Mainz Runnymede Vienna Berlin Paris Waterloo Wall Kalkriese Lisbon Alesia Gaugamela Babylon Toledo Turin Guernica Sarajevo Srebrenica Kosovo Sevastopol Yalta LisbonCarmo'.split() and places[key][1]<45.5 and 'M' not in groups:
         groups+='M'
     if key in 'Academy Actium Adrianople Aegates Aigai Alesia Andros Antikythera Arpinum Athens Attica Brindisi Cannae Capua Chaeronea Circus Colosseum Constantinople Corinth Delos Dimini Forum Kalkriese Knossos Kos Leuctra Marathon Messina Milan Milvian Mycenae Nola Olympia Pantheon Pella Pharsalus Philippi Piraeus Plataea Pompeii Pompey Pydna Ravenna Rome Rubicon Salamis Sesklo Sophia Sparta Stagira Syracuse Thera Thermopylae Thessaloniki Trasimene Trebia Vesuvius Wall Malta Gozo'.split():
         groups+='U'
     if 500<=year<=1500 and 'U' in groups:groups+='D'
+    if 'P' in regions(*places[key][:2],year,key):groups+='P'
     ident,url,credit=source(ref,year)
     events.append((year,int(when.startswith('~')),groups,kind.lower(),1+kind.isupper(),*places[key],en,de,note,detail,url,credit,None,ident))
 for line in lines('chronology*.txt'):
@@ -106,7 +110,7 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
         SELECT id,start_year,dates,people,title_en,title_de,expeditions.source,longitude,latitude,name_en,name_de,description_en,description_de
         FROM expeditions JOIN stops ON expedition_id=id AND sequence=1"""):
         trips.add(key)
-        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'Z'*(key=='cortes')+'I'*(key=='pizarro')+'1'*(key=='shackleton')
+        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'H'*(key in ('hanno','necho','colaeus','pytheas'))+'Z'*(key=='cortes')+'I'*(key=='pizarro')+'1'*(key=='shackleton')
         events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
 # The Napoleonic map covers Europe and the campaign in Egypt and Syria.
 for i,r in enumerate(events):

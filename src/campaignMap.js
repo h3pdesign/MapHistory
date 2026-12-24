@@ -6,7 +6,7 @@ import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
 //   const map=campaignMap(draw,'napoleon')
 // Call map.base last in the base of another map and map.places first in its places, with the
 // same boxes, so that names below keep clear. map.controls offers one button for each campaign,
-// under the title given as a third argument.
+// under the title given as the last argument.
 const halo='#fbf5e4'
 const dashes={r:[9,6],s:[2,6],l:[14,5],t:[5,4]}
 // Turns the places of a route into a smooth line through all of them.
@@ -49,7 +49,8 @@ export function lanes(routes){
   })
 }
 
-export function campaignMap(draw,file,title=['Campaigns','Feldzüge']){
+// Set most to leave the map clear while more campaigns than that are visible and none is chosen.
+export function campaignMap(draw,file,most=Infinity,title=['Campaigns','Feldzüge']){
   let data,loading,focus=null,buttons=[]
   const at=[0,0,0]
   function load(){
@@ -69,7 +70,9 @@ export function campaignMap(draw,file,title=['Campaigns','Feldzüge']){
   // A chosen campaign stays alone on the map until the visible years change.
   function visible(years){
     if(focus&&years&&focus.span&&(years[0]!==focus.span[0]||years[1]!==focus.span[1]))pick(null)
-    return focus?[focus.campaign]:data.campaigns.filter(c=>!years||overlaps(c.years,years))
+    if(focus)return [focus.campaign]
+    const all=data.campaigns.filter(c=>!years||overlaps(c.years,years))
+    return all.length>most?[]:all
   }
   function pick(next){
     focus=next
