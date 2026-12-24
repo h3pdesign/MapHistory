@@ -1,8 +1,8 @@
 import {areas,closest} from './maps.js'
 import {placeCard} from './placeCard.js'
-import {geoDistance} from 'd3-geo'
 import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
+import {begin,vectors} from './vectorMap.js'
 import {download} from './export.js'
 import {byRank,cluster,mix,spread,firstFrom,pickLabels,ticks,timeScale,zoomStep} from './historyIndex.js'
 import './history.css'
@@ -454,7 +454,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     pool.push(button)
     return button
   }
-  function render(projection,centre,w,h,n,k,ctx){
+  function render(view,n,k,ctx){
+    const {w,h,globe,projection}=view,{place:locate}=begin(ctx,view),at=[0,0,0]
     if(routeCount!==n)routeLabel(n)
     if(k!==zoom)tip.hidden=true
     zoom=k
@@ -464,10 +465,11 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     let i=0
     for(const group of levels.get(size)){
       const {point,items}=group
-      const chosen=!!selected&&items.includes(selected),spot=chosen?[selected[5],selected[6]]:point
-      if(centre&&geoDistance(spot,centre)>Math.PI/2)continue
-      const [x,y]=projection(spot)
-      if(x<0||x>w||y<0||y>h)continue
+      const chosen=!!selected&&items.includes(selected),spot=chosen?{points:[selected[5],selected[6]]}:group
+      group.points??=point
+      locate(vectors(spot,globe),0,at)
+      const [x,y,front]=at
+      if(front<0||x<0||x>w||y<0||y>h)continue
       const b=pool[i++]||marker(),r=chosen?selected:items[0],c=categories[r[3]],many=items.length>1&&!chosen
       const wide=many?Math.round(20+1.5*Math.log2(items.length)):chosen?26:[13,20,24][r[4]]
       b.hidden=false
