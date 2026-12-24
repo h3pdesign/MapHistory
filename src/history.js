@@ -97,12 +97,12 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   // The development of a city takes the place of the timeline. Its years also choose the events and the map around it.
   let kept
   const stages=cityStages(dock,{
-    show(plan,{year,since}){
+    show(plan,{year,since,moment}){
       const from=since===null?year:since+1||1
       kept??={range,preset}
       range=[from,year]
       preset=false
-      routes.stage({plan,year,since})
+      routes.stage({plan,year,since,moment})
       slice()
       const [lon,lat]=plan.view,[w,s,e,n]=plan.box||[lon-.03,lat-.03,lon+.03,lat+.03]
       return ranked.filter(r=>r[4]&&r[5]>w&&r[5]<e&&r[6]>s&&r[6]<n).slice(0,3).sort((a,b)=>a[0]-b[0])
