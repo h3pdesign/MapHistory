@@ -1,0 +1,59 @@
+# Journeys and wars of the Holy Roman Empire and of Germany, 961 to 1949. Format in scripts/campaigns.py.
+# Routes join places named in the Neue Deutsche Biographie, the Allgemeine Deutsche Biographie (deutsche-biographie.de)
+# and the New Catholic Encyclopedia. Lines between the places are drawn by hand and approximate.
+title | Kings, wars and journeys | Könige, Kriege und Reisen
+side K | #8a5a00 | Kings and emperors | Könige und Kaiser
+side P | #1d4f9e | Protestants and rebels | Protestanten und Aufständische
+side L | #2c7a47 | Princes and towns | Fürsten und Städte
+side J | #7a4b2a | Journeys | Reisen
+side W | #2a6fb0 | Western Allies | Westalliierte
+
+= otto961 | 961-962 | 11,47,9 | 961 Otto the Great to Rome | 961 Otto der Große nach Rom
+K a | Otto I | Otto I. | August 961 – February 962 | August 961 – Februar 962 | Magdeburg 11.63,52.12; Augsburg 10.9,48.37; Brenner 11.505,47.003; Trento 11.12,46.07; Pavia 9.15,45.19; Ravenna 12.2,44.42; Rome 12.48,41.9
+
+= canossa | 1076-1077 | 8.8,47.2,11 | 1077 Canossa | 1077 Canossa
+K j | Henry IV crosses the Alps | Heinrich IV. überquert die Alpen | December 1076 – January 1077 | Dezember 1076 – Januar 1077 | Speyer 8.44,49.32; Besançon 6.02,47.24; Geneva 6.15,46.2; Mont Cenis 6.9,45.26; Turin 7.69,45.07; Pavia 9.15,45.19; Reggio 10.63,44.7; Canossa 10.456,44.576
+
+= barbarossa1154 | 1154-1155 | 11,45.6,10 | 1154–55 Barbarossa’s journey to Rome | 1154–55 Barbarossas Romzug
+K a | Frederick Barbarossa | Friedrich Barbarossa | October 1154 – June 1155 | Oktober 1154 – Juni 1155 | Augsburg 10.9,48.37; Brenner 11.505,47.003; Verona 10.99,45.44; Roncaglia 9.79,45.06; Tortona 8.86,44.9; Pavia 9.15,45.19; Bologna 11.34,44.49; Rome 12.48,41.9
+K r | Return | Rückweg | July–September 1155 | Juli–September 1155 | Rome 12.48,41.9; Spoleto 12.74,42.73; Ancona 13.51,43.62; Bologna 11.34,44.49; Verona 10.99,45.44; Brenner 11.505,47.003; Augsburg 10.9,48.37
+
+= barbarossa1189 | 1189-1190 | 24,42,6 | 1189 Barbarossa’s crusade | 1189 Barbarossas Kreuzzug
+K a | Frederick Barbarossa | Friedrich Barbarossa | May 1189 – June 1190 | Mai 1189 – Juni 1190 | Regensburg 12.09,49.02; Vienna 16.37,48.21; Esztergom 18.74,47.79; Belgrade 20.45,44.82; Niš 21.9,43.32; Sofia 23.32,42.7; Plovdiv 24.75,42.14; Edirne 26.56,41.68; Gallipoli 26.67,40.41; Philadelphia 28.52,38.35; Konya 32.49,37.87; River Saleph 33.93,36.378
+
+= conradin | 1267-1268 | 11.5,45,9 | 1267 Conradin, the last Hohenstaufen | 1267 Konradin, der letzte Staufer
+K a | Conradin | Konradin | September 1267 – August 1268 | September 1267 – August 1268 | Augsburg 10.9,48.37; Bolzano 11.35,46.5; Verona 10.99,45.44; Pavia 9.15,45.19; Pisa 10.4,43.72; Siena 11.33,43.32; Rome 12.48,41.9; Tagliacozzo 13.25,42.07
+
+= luther | 1510-1521 | 10.6,50.2,17 | 1521 Luther before the emperor | 1521 Luther vor dem Kaiser
+J j 1518 | To the hearing at Augsburg | Zum Verhör in Augsburg | September–October 1518 | September–Oktober 1518 | Wittenberg 12.64,51.87; Weimar 11.33,50.98; Nuremberg 11.08,49.45; Augsburg 10.9,48.37
+J j 1521 | To the diet at Worms | Zum Reichstag nach Worms | April 1521 | April 1521 | Wittenberg 12.64,51.87; Leipzig 12.37,51.34; Weimar 11.33,50.98; Erfurt 11.03,50.98; Eisenach 10.32,50.976; Frankfurt 8.68,50.11; Oppenheim 8.36,49.86; Worms 8.36,49.63
+J r 1521 | To the Wartburg | Auf die Wartburg | April–May 1521 | April–Mai 1521 | Worms 8.36,49.63; Friedberg 8.755,50.337; Hersfeld 9.7,50.87; Eisenach 10.32,50.976; Möhra 10.23,50.83; Wartburg 10.306,50.966
+
+= peasants | 1525 | 10,49.4,17 | 1525 Peasants’ War | 1525 Bauernkrieg
+L a | Swabian League under Waldburg | Schwäbischer Bund unter Waldburg | March–June 1525 | März–Juni 1525 | Ulm 9.99,48.4; Leipheim 10.22,48.45; Wurzach 9.9,47.91; Weingarten 9.64,47.81; Böblingen 9.01,48.69; Weinsberg 9.29,49.15; Königshofen 9.73,49.54; Würzburg 9.93,49.79
+P a | Odenwald band | Odenwälder Haufen | March–May 1525 | März–Mai 1525 | Schöntal 9.5,49.33; Öhringen 9.5,49.2; Weinsberg 9.29,49.15; Heilbronn 9.22,49.14; Amorbach 9.22,49.65; Würzburg 9.93,49.79
+P a | Thomas Müntzer | Thomas Müntzer | May 1525 | Mai 1525 | Mühlhausen 10.45,51.21; Frankenhausen 11.1,51.36
+L a | Philip of Hesse | Philipp von Hessen | April–May 1525 | April–Mai 1525 | Marburg 8.77,50.81; Hersfeld 9.7,50.87; Fulda 9.67,50.55; Eisenach 10.32,50.976; Frankenhausen 11.1,51.36
+
+= schmalkalden | 1546-1547 | 11.6,50,15 | 1546–47 Schmalkaldic War | 1546–47 Schmalkaldischer Krieg
+K a | Charles V | Karl V. | August 1546 – April 1547 | August 1546 – April 1547 | Regensburg 12.09,49.02; Landshut 12.15,48.54; Ingolstadt 11.42,48.76; Nördlingen 10.49,48.85; Ulm 9.99,48.4; Nuremberg 11.08,49.45; Eger 12.37,50.08; Mühlberg 13.217,51.433; Wittenberg 12.64,51.87
+P a | League of Schmalkalden | Schmalkaldischer Bund | July–November 1546 | Juli–November 1546 | Donauwörth 10.78,48.72; Ingolstadt 11.42,48.76; Nördlingen 10.49,48.85; Giengen 10.24,48.62
+P r | John Frederick returns to Saxony | Johann Friedrich kehrt nach Sachsen zurück | November 1546 – April 1547 | November 1546 – April 1547 | Giengen 10.24,48.62; Heidelberg 8.7,49.41; Frankfurt 8.68,50.11; Gotha 10.71,50.95; Meissen 13.47,51.16; Mühlberg 13.217,51.433
+
+= princes1552 | 1552 | 11,49.4,15 | 1552 The princes’ revolt | 1552 Fürstenaufstand
+P a | Maurice of Saxony | Moritz von Sachsen | March–May 1552 | März–Mai 1552 | Erfurt 11.03,50.98; Schweinfurt 10.23,50.05; Rothenburg 10.18,49.38; Augsburg 10.9,48.37; Füssen 10.7,47.57; Innsbruck 11.39,47.27
+K r | Charles V flees | Karl V. flieht | May 1552 | Mai 1552 | Innsbruck 11.39,47.27; Brenner 11.505,47.003; Bruneck 11.94,46.8; Lienz 12.77,46.83; Villach 13.85,46.61
+
+= hecker1848 | 1848 | 8.3,47.8,60 | 1848 Hecker in Baden | 1848 Heckerzug
+P a | Hecker’s volunteers | Heckers Freischar | 13–20 April 1848 | 13.–20. April 1848 | Konstanz 9.18,47.66; Stockach 9.01,47.85; Donaueschingen 8.5,47.95; Bonndorf 8.34,47.82; Lenzkirch 8.2,47.87; Schopfheim 7.82,47.65; Kandern 7.71,47.723
+
++ prussia/baden1849
++ prussia/bohemia1866
++ prussia/main1866
++ prussia/sedan1870
++ prussia/paris1870
+
+= airlift | 1948-1949 | 10.8,52,17 | 1948–49 Berlin Airlift | 1948–49 Berliner Luftbrücke
+W l | Southern corridor | Südlicher Korridor | June 1948 – September 1949 | Juni 1948 – September 1949 | Frankfurt 8.59,50.03; Fulda 9.67,50.55; Berlin-Tempelhof 13.4,52.475
+W l | Central corridor, way back | Mittlerer Korridor, Rückweg | June 1948 – September 1949 | Juni 1948 – September 1949 | Berlin-Gatow 13.14,52.475; Hanover 9.69,52.46; Bückeburg 9.08,52.28
+W l | Northern corridor | Nördlicher Korridor | June 1948 – September 1949 | Juni 1948 – September 1949 | Hamburg 9.99,53.63; Berlin-Gatow 13.14,52.475

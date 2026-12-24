@@ -6,5 +6,6 @@ export default {
   rivers:[2.2,48.78,2.47,48.94,1500],closeUps:[[2.2,48.78,2.47,48.94,16000]],
   span:[1789,1799],box:[-24.5,22,60,71.2],routes:'france',
   related:['napoleon','louis','sevenyears','revolution'],
+  empire:'line',
   load:()=>import('../franceMap.js').then(m=>m.franceMap)
 }
