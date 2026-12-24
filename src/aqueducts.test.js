@@ -6,7 +6,7 @@ const data=JSON.parse(await readFile(new URL('../public/aqueducts/map.json',impo
 const items=unpack(data),named=name=>items.find(a=>a.about.names[0]===name)
 
 test('every aqueduct has a place, a time and a source',()=>{
-  assert.ok(items.length>=350)
+  assert.ok(items.length>=450)
   for(const {rank,first,kind,spots,shapes,about} of items){
     const what=about.names[0]+' '+about.text[0]
     assert.ok(rank>=0&&rank<=3&&[0,1,2].includes(kind)&&first>=-600&&first<=640,what)

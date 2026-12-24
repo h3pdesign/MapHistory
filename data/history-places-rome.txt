@@ -26,7 +26,7 @@ Ordovices -3.1 52.5 Welsh hills (approximate)~Bergland in Wales (ungefähr)
 PolemonPontus 37.8 40.95 Eastern Pontus · Fatsa region~Ostpontus · Raum Fatsa
 Segusio 7.05 45.14 Segusio · Susa
 VeteraR 6.47 51.64 Vetera · Xanten
-TreverisBridge 6.63 49.75 Trier · Moselle bridge~Trier · Moselbrücke
+TreverisBridge 6.6265 49.7519 Trier · Moselle bridge~Trier · Moselbrücke
 PersianGulfHead 47.9 30.4 Head of the Persian Gulf~Nördlicher Persischer Golf
 Mesene 44.6 33.1 Ctesiphon~Ktesiphon
 EuphratesFrontier 40.2 35.3 Euphrates frontier~Euphratgrenze
@@ -39,3 +39,4 @@ AncyraR 32.86 39.95 Ankara
 Gesoriacum 1.61 50.73 Gesoriacum · Boulogne
 LondiniumConstantius -0.095 51.513 Londinium · London
 DaciaCapitulation 23.2 45.55 Dacian highlands~Dakisches Bergland
+ColoniaAgrippina 6.959 50.938 Colonia Agrippina · Cologne~Colonia Agrippina · Köln

@@ -1,0 +1,16 @@
+# Dendera. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Outlines from OpenStreetMap.
+g|9|-2300||?|-||poly:32.6685,26.1405 32.6715,26.1400 32.6728,26.1432 32.6690,26.1440
+w|0|-30||~|Enclosure of the temple|Umfassungsmauer des Tempels|line:32.66920,26.14349 32.67044,26.14319 32.67091,26.14313 32.67197,26.14282 32.67165,26.14206 32.67113,26.14041 32.66866,26.14101 32.66847,26.14095 32.66920,26.14349
+t|0|-54|||Temple of Hathor|Hathor-Tempel|at:32.67023,26.14194
+t|2|34||~|Hall of columns of Tiberius|Säulenhalle des Tiberius|rect:32.67032,26.14219,26,43,19
+h|1|-30||~|Sacred lake|Heiliger See|rect:32.66955,26.14179,33,28,19
+t|1|-370||~|Birth house of Nectanebo|Geburtshaus des Nektanebos|rect:32.67015,26.14268,30,20,109
+t|1|100||~|Roman birth house|Römisches Geburtshaus|rect:32.67040,26.14305,34,20,109
+x|2|50|||Sanatorium|Sanatorium|at:32.66998,26.14254
+t|2|480||?|Church|Kirche|rect:32.67028,26.14287,37,18,109
+t|2|-30||~|Temple of Isis|Isis-Tempel|rect:32.67003,26.14138,28,18,109
+x|2|90||~|Gate of Domitian and Trajan|Tor des Domitian und Trajan|rect:32.67072,26.14320,12,10,19
+x|3|100||?|Wells|Brunnen|circle:32.67075,26.14300,8+circle:32.67105,26.14290,8
+z|9|-30|||||poly:32.6688,26.1433 32.6718,26.1427 32.6711,26.1406 32.6687,26.1411

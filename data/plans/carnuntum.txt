@@ -1,0 +1,20 @@
+# Carnuntum. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+g|9|50|430|~|-||poly:16.8530,48.1175 16.8580,48.1180 16.8640,48.1168 16.8655,48.1130 16.8620,48.1110 16.8560,48.1112 16.8528,48.1130
+g|9|50|400|?|-||poly:16.8780,48.1170 16.8830,48.1222 16.8860,48.1258 16.8900,48.1275 16.8960,48.1250 16.8945,48.1215 16.8900,48.1185 16.8820,48.1155
+h|0||||Danube|Donau|water:Donau
+w|0|170|430|~|Wall of the civilian town|Mauer der Zivilstadt|line:16.8530,48.1175 16.8528,48.1130 16.8560,48.1112 16.8620,48.1110 16.8655,48.1130 16.8640,48.1168
+r|0|50|430|~|Main road|Hauptstraße|line:16.8500,48.1127 16.8620,48.1125 16.8700,48.1138 16.8785,48.1175 16.8880,48.1232 16.8926,48.1262
+f|0|50|430|~|Legionary fortress|Legionslager|court:16.88830,48.12290,490,360,42,20
+f|1|85|400|~|Fort of the cavalry|Reiterkastell|court:16.87300,48.11250,207,178,60,10
+s|0|140|400||Civilian amphitheatre|Amphitheater der Zivilstadt|osm:Amphitheater Carnuntum
+s|0|80|400|~|Military amphitheatre|Amphitheater der Militärstadt|oval:16.89262,48.12690,98,76,30,72,44
+x|0|150|350|~|Gladiator school|Gladiatorenschule|l:16.84930,48.11040
+m|0|110|430||Forum baths (Palace ruin)|Forumsthermen (Palastruine)|osm:Römische Forumstherme
+a|1|110|430|~|Forum||rect:16.85650,48.11430,145,65,2
+b|1|120|430||House of Lucius|Haus des Lucius|osm:Haus des Lucius
+b|1|120|430||Villa urbana||osm:Villa Urbana
+x|0|354|||Heathens' Gate|Heidentor|osm:Heidentor@16.8543,48.1040
+t|1|110|313|~|Temple precinct on the Pfaffenberg|Tempelbezirk auf dem Pfaffenberg|l:16.91190,48.13300
+z|9|50|430||||poly:16.8605,48.1118 16.8632,48.1118 16.8632,48.1140 16.8605,48.1140
+z|9|50|430||||poly:16.8550,48.1153 16.8568,48.1153 16.8568,48.1169 16.8550,48.1169

@@ -108,13 +108,13 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
 3 Lavinium = Pratica di Mare ; a:57 p:424313
 3 Antium = Anzio ; a:321,322 p:424315
 3 Tarracina = Terracina ; p:433379 @Tarracina
-3 Minturnae = Minturno ; p:433381 @Minturnae
+3 Minturnae = Minturno ; p:433381 v:11688@13.76296,41.24399
   fact About 3 km ran on arches. | Etwa 3 km verliefen auf Bögen.
 3 Casinum = Cassino ; p:433380 @Casinum
 3 Venafrum = Venafro ; p:433383 @Venafrum
 3 Caiatia = Caiazzo ; p:433382 @Caiatia
 3 Beneventum = Benevento = Benevent ; p:433385 @Beneventum
-0 Neapolis, Puteoli and Misenum = Naples = Neapel ; p:662332233
+0 Neapolis, Puteoli and Misenum = Naples = Neapel ; p:662332233 v:56645@14.26571,40.87219 v:61921@14.54721,40.85358 v:61922@14.58023,40.83758 v:78062@14.08026,40.79517
   name Aqua Augusta
   date -33 ~
   km 105
@@ -167,11 +167,11 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
 3 Brundisium = Brindisi ; p:443191
 3 Canusium = Canosa di Puglia ; p:443189 @Canusium
 3 Venusia = Venosa ; p:443187 @Venusia
-3 Grumentum = Grumento Nova ; p:443188 @Grumentum
+3 Grumentum = Grumento Nova ; p:443188 v:17608@15.90290,40.27768
 3 Thurii / Copia = Sibari ; p:453003 @Thurii
-2 Catina = Catania ; w:Q3604735@14.9555,37.5494 p:462819
+2 Catina = Catania ; w:Q3604735@14.9555,37.5494 p:462819 v:61969@15.07267,37.50333 v:61947@14.90277,37.60127
 3 Tauromenium = Taormina ; p:462820 @Tauromenium
-3 Thermae Himeraeae = Termini Imerese ; p:462817 @Thermae Himer
+3 Thermae Himeraeae = Termini Imerese ; p:462817 v:62047@13.69154,37.97931
 3 Philosophiana = Sofiana ; p:462818 @Philosophiana
 1 Syracusae = Syracuse = Syrakus ; p:462821 x:15.2854,37.0755
   name Galermi aqueduct | Aquädukt Galermi
@@ -249,7 +249,7 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
 3 Malliacum = Luynes ; a:187 p:138924
 2 Caesarodunum = Tours ; a:188 p:138925
 3 Cenabum = Orléans ; a:189 p:138926
-2 Lutetia = Paris ; @Lutetia
+2 Lutetia = Paris ; v:9688@2.33231,48.79940
   km 26
   fact Springs around Wissous fed it, and a bridge at Arcueil carried it over the Bièvre. | Gespeist von Quellen um Wissous, bei Arcueil auf einer Brücke über die Bièvre.
   src paris
@@ -456,7 +456,7 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
 3 Cos = Kos ; a:26 p:600235
 3 Pele = Pyli ; a:289 p:600236
 3 Rhodus = Rhodes = Rhodos ; p:590417 x:28.2276,36.4431
-2 Naxos ; x:25.3764,37.1063
+2 Naxos ; v:32057@25.45073,37.08501
   date -520 ~
   km 11
   fact Clay pipes laid in the late 6th century BCE. | Tonrohre aus dem späten 6. Jahrhundert v. Chr.
@@ -526,9 +526,9 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
 3 Gerga ; a:290 p:600239
 2 Ilium = Troy = Troja ; a:11 p:551154
 2 Nicomedia = İzmit = Izmit ; a:53 p:511894
-3 Prusias ad Hypium = Konuralp ; p:845603 @Prusias ad Hyp
+3 Prusias ad Hypium = Konuralp ; p:845603 v:87190@31.20073,40.92165
 3 Heraclea Pontica = Karadeniz Ereğli ; p:845602
-3 Tieion = Filyos ; p:845604 @Tieion
+3 Tieion = Filyos ; p:845604 v:29461@32.03098,41.56773
 2 Antiochia in Pisidia = Yalvaç ; a:54 p:610042
 2 Sagalassus = Ağlasun ; a:31,32 p:639494
   name Aqueducts of Sagalassus | Aquädukte von Sagalassos
@@ -574,7 +574,7 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
 2 Epiphaneia = Erzin ; a:44 p:659123
 3 Epiphaneia = Erzin ; a:45,46 p:659121
   name Aqueducts north of Epiphaneia | Aquädukte nördlich von Epiphaneia
-3 Samosata = Samsat ; p:659125 @Samosata
+3 Samosata = Samsat ; p:659125 v:61580@38.51516,37.54853
 3 Paphos ; p:708192 @(Nea) Paphos
 3 Soli = Soloi ; p:708193 @Soloi
 3 Curium = Kourion ; p:708194 @Kourion
@@ -610,13 +610,13 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
 3 Dora = Dor ; p:678747 @Dor(a)
 3 Ptolemais = Acre = Akko ; p:678751 @Ake
 3 Legio = Megiddo ; p:678755 @Legio
-2 Diocaesarea / Sepphoris = Tzippori ; p:678753 @Sepphoris
+2 Diocaesarea / Sepphoris = Tzippori ; p:678753 v:35001@35.29234,32.74703
 3 Gaba Philippi ; p:678754 @Gaba
 3 Scythopolis = Beit She’an ; p:678764 @Scythopolis
 3 Hippos = Sussita ; p:678762 @Hippos
 3 Gamala ; p:678760 @Gamala
 3 Tiberias ; p:678763 @Tiberias
-3 Paneas = Banias ; p:678758 @Paneas
+3 Paneas = Banias ; p:678758 v:21873@35.69186,33.24650
 2 Berytus = Beirut ; p:678757 @Beirut
 3 Heliopolis = Baalbek ; p:678765 @Heliopolis
 3 Samaria Sebaste = Sebastia ; p:678756 @Samaria
@@ -628,7 +628,7 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
   km 9
   src jerusalem
 3 Qumran ; p:688571 @Qumran
-3 Cypros = Kypros ; p:688568 x:35.4220,31.8440
+3 Cypros = Kypros ; p:688568 v:37432@35.43011,31.85477
 3 En Gedi ; p:688573 @Engaddai
 3 Emmaus Nicopolis = Imwas ; p:688563 @Emmaus
 3 Eleutheropolis = Beit Guvrin ; p:688562 @Eleutheropolis
@@ -703,3 +703,117 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
 2 Ptolemais = Tolmeita ; a:305 p:374482
 3 Hadrianopolis = Driana ; a:304 p:374483
 3 Apollonia = Susa ; a:306 p:374484
+
+# From vici.org, whose names and positions are free of rights (CC0). Later aqueducts, cisterns and
+# points without any sign of a Greek or Roman date were left out.
+2 Cuicul = Djemila ; v:19822@5.73592,36.32176
+3 Artaxata = Khor Virap = Chor Virap ; v:63714@44.57653,39.87880
+2 Carnuntum = Petronell-Carnuntum ; v:42773@16.83665,48.11340
+3 ? = Fontaine-Valmont ; v:56701@4.20454,50.30533
+2 Atuatuca Tungrorum = Tongeren ; v:8029@5.41623,50.76698
+3 ? = Causses-et-Veyran ; v:63370@3.09839,43.46569
+3 ? = L’Union ; v:30234@1.48212,43.65628
+2 Segodunum = Rodez ; v:62497@2.55830,44.31343
+3 ? = Fouqueure ; v:19864@0.09613,45.89739
+3 ? = Vornay ; v:19533@2.57716,46.95408 v:19534@2.78011,46.94869
+  name Aqueduct of Le Traslay | Aquädukt von Le Traslay
+2 Augustodunum = Autun ; v:19853@4.29797,46.94584
+  name Aqueduct of Montjeu | Aquädukt von Montjeu
+3 ? = Contray ; v:18695@1.01532,47.15012
+2 Vesontio = Besançon ; v:56678@6.03000,47.23446
+2 Agedincum = Sens ; v:19871@3.28517,48.19593
+  name Aqueduct of Saint-Philbert | Aquädukt von Saint-Philbert
+2 Autricum = Chartres ; v:13522@1.48707,48.37967 v:13520@1.36929,48.46826
+  name Aqueducts of Chartres | Aquädukte von Chartres
+3 Nasium = Naix-aux-Forges ; v:19333@5.35204,48.64448
+2 Gisacum = Le Vieil-Évreux ; v:19863@1.24259,49.00474
+2 Durocortorum = Reims ; v:13489@4.46211,49.15691
+3 Iuliobona = Lillebonne ; v:13493@0.55144,49.53425
+2 Bagacum = Bavay ; v:13490@3.96838,50.18208 v:83123@3.89034,50.22807 v:83120@3.93851,50.18047 v:83117@3.86118,50.25688
+3 Fanum Martis = Famars ; v:13491@3.61964,50.25544
+3 ? = Bad Dürkheim ; v:10054@8.16283,49.47840
+3 Aquae Mattiacorum = Wiesbaden ; v:14879@8.23882,50.08437
+3 ? = Pölich ; v:8148@6.84710,49.79702
+3 ? = Brey ; v:15687@7.61474,50.26683
+3 ? = Wehr ; v:75055@7.21133,50.42042
+3 ? = Bassenheim ; v:15550@7.47920,50.35819
+3 ? = Dernau ; v:15540@7.07106,50.51386
+2 Aquae Granni = Aachen ; v:19873@6.08610,50.77488
+2 Colonia Ulpia Traiana = Xanten ; v:16355@6.43799,51.66561
+3 ? = Feres ; v:32606@26.16690,40.89702
+2 Aquincum = Budapest ; v:17847@19.04880,47.56482
+3 Aletrium = Alatri ; v:19908@13.34463,41.72680
+3 ? = Villa Romana del Casale ; v:43064@14.33420,37.36633
+3 ? = Sanluri ; v:11962@8.90213,39.56114
+3 Neapolis = Santa Maria di Neapolis ; v:48159@8.55247,39.68686
+2 Turris Libisonis = Porto Torres ; v:16314@8.53758,40.73711
+3 Nepete = Nepi ; v:11570@12.34456,42.24426
+3 Falerii Novi = Fabrica di Roma ; v:65986@12.35447,42.30277
+3 Vulci ; v:23892@11.62532,42.42017
+3 ? = Santa Maria in Stelle, Verona ; v:19253@11.03794,45.49708
+2 Machaerus = Mukawir ; v:55197@35.62574,31.56648
+2 Tyrus = Tyre = Tyros ; v:23879@35.20949,33.27051 v:23885@35.21643,33.22836
+2 Volubilis = Walili ; v:19906@-5.55486,34.07391
+3 ? = Salvador ; v:57264@-7.39030,39.36752
+2 Tropaeum Traiani = Adamclisi ; v:13580@27.95228,44.09632 v:13583@27.92672,44.08634
+3 ? = Negureni ; v:13585@27.74218,44.09517
+3 ? = Veteranu ; v:13581@28.12921,44.16285
+3 ? = Cuza Vodă ; v:13584@28.29925,44.27826
+3 ? = Eibenthal ; v:14846@22.16012,44.54374
+3 ? = Băile Herculane ; v:14796@22.41040,44.88144
+3 Buridava = Stolniceni ; v:14809@24.30197,45.03136
+3 ? = Topești ; v:14801@22.96829,45.08344
+2 Ulpia Traiana Sarmizegetusa = Sarmizegetusa ; v:13579@22.82233,45.49419 v:14798@22.88463,45.52073
+3 ? = Densuș ; v:13578@22.80294,45.58009
+3 ? = Valea Sângeorgiului ; v:14797@23.06633,45.74971
+3 ? = Măgheruș ; v:13582@25.92286,45.78641
+3 ? = Deva ; v:14852@22.92045,45.86753
+3 Germisara = Geoagiu-Băi ; v:14843@23.16326,45.93630
+3 ? = Pianu de Sus ; v:14829@23.47313,45.90727
+3 ? = Cut ; v:14853@23.66085,45.92619
+3 ? = Apoldu de Jos ; v:14795@23.84882,45.87880
+3 ? = Cuciulata ; v:14854@25.27447,45.94245
+3 ? = Băița ; v:14866@22.89875,46.03052
+3 ? = Sânzieni ; v:14804@26.12184,46.04516
+3 ? = Drâmbar ; v:14848@23.63029,46.07470
+3 ? = Baia de Criș ; v:14794@22.71163,46.17162
+3 ? = Dupăpiatră ; v:14847@23.01581,46.18834
+3 ? = Aiudul de Sus ; v:14792@23.68921,46.31477
+3 ? = Scărișoara ; v:14813@22.85945,46.45421
+2 Singidunum = Belgrade = Belgrad ; v:86897@20.46520,44.81244
+3 ? = Manilva ; v:10806@-5.25347,36.38693
+3 ? = Saladavieja, Estepona ; v:10811@-5.12642,36.42987
+3 Iponuba = Baena ; v:57172@-4.31753,37.59465
+3 ? = Los Noguerones ; v:45464@-4.15774,37.65260
+3 ? = Canena ; v:43918@-3.49411,38.05259
+3 ? = Albatana ; v:45285@-1.54616,38.58366
+2 Valentia = Valencia ; v:62219@-0.38986,39.47414
+3 ? = Zaorejas ; v:39863@-2.20211,40.75471
+3 ? = Cervera de la Cañada ; v:41572@-1.73399,41.41422
+3 ? = Velilla del Río Carrión ; v:84060@-4.84295,42.82574
+3 ? = Salientes ; v:84041@-6.27963,42.85782
+  name Channel of Riera Honda | Kanal von Riera Honda
+2 Vindonissa = Windisch ; v:41798@8.21780,47.47831
+2 Mactaris = Maktar ; v:11579@9.19750,35.85297
+2 Utica = Utica ; v:80861@9.96023,37.06603
+2 Phaselis = Tekirova ; v:18648@30.55176,36.52559
+3 Cyrrhus = Nebi Huri ; v:68612@37.03005,36.85185
+  fact A bridge in the Afrin valley, probably of the aqueduct of this fortress town. | Eine Brücke im Afrintal, wahrscheinlich vom Aquädukt dieser Festungsstadt.
+3 ? = Arslanköy ; v:57278@34.23517,36.99189
+2 Balbura = Altınyayla ; v:95538@29.57811,36.95307
+  date 75 ~
+  fact Dedicated to the emperors Vespasian and Titus. | Den Kaisern Vespasian und Titus geweiht.
+2 Selge = Altınkaya ; v:29348@31.11923,37.22581 v:29347@31.12025,37.23137
+  name Aqueducts of Selge | Aquädukte von Selge
+2 Hierapolis Castabala = Kırmıtlı ; v:29421@36.24292,37.20676
+2 Edessa = Şanlıurfa ; v:30537@38.78814,37.15656
+3 Panemoteichus = Boğazköy ; v:77355@30.50444,37.26791
+3 ? = Akçaova ; v:94973@28.03637,37.52770
+2 Alinda = Karpuzlu ; v:21381@27.81912,37.55873
+3 ? = Kargı ; v:25597@27.98989,37.55230
+3 ? = Argavlı ; v:87469@27.46552,37.83416
+3 ? = Gölhisar, Aydın ; v:87416@27.91719,37.79252
+2 Blaundus = Sülümenli ; v:95685@29.21081,38.36209
+2 Satala = Sadak ; v:18413@39.60627,40.02253
+2 Parium = Kemer ; v:44491@27.07061,40.41107
+2 Nicaea = İznik = Iznik ; v:24698@29.72972,40.42868
