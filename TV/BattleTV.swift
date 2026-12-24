@@ -4,6 +4,8 @@ struct BattleInfo: Decodable,Identifiable {
     let id:String
     /// A battle between ships, which has no terrain.
     let sea:Bool?
+    /// A sea battle of a war beside the Napoleonic ones.
+    let apart:Bool?
     let year:Int
     /// Longitude and latitude of the battlefield.
     let at:[Double]
@@ -200,7 +202,9 @@ struct BattlesTV: View {
                 Text(tr("Battles on printed plans, real terrain and the sea. Choose one to follow it phase by phase.","Schlachten auf gedruckten Plänen, echtem Gelände und See. Eine auswählen und Phase für Phase verfolgen.")).font(.copy).foregroundStyle(Color.quiet)
                 TonePicker(tr:tr).frame(width:520).padding(.bottom,20)
                 Text(tr("Napoleonic battles at sea","Napoleonische Schlachten zur See")).font(.story(36))
-                cards { $0.sea ?? false }.padding(.bottom,36)
+                cards { ($0.sea ?? false) && !($0.apart ?? false) }.padding(.bottom,36)
+                Text(tr("Other naval battles, 1799–1815","Weitere Seeschlachten, 1799–1815")).font(.story(36))
+                cards { $0.apart ?? false }.padding(.bottom,36)
                 Text(tr("Napoleonic battles on land","Napoleonische Schlachten an Land")).font(.story(36))
                 cards { !($0.sea ?? false) && $0.year<1816 }.padding(.bottom,36)
                 Text(tr("Franco-Prussian War","Deutsch-Französischer Krieg")).font(.story(36))
@@ -393,7 +397,7 @@ private struct Battlefield: View {
         if battle.campaign {directions(&ctx,t,colors,point)}
         if battle.sea != nil {ships(&ctx,size,battle,t,colors,point)} else {units(&ctx,battle,t,colors,point)}
     }
-    private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Hulk or battery":(7.6,2.7),"Fort":(7,5)]
+    private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Gunboat or boat":(4.6,1.5),"Hulk or battery":(7.6,2.7),"Fort":(7,5)]
     /// Ships from above with their heading, and as many names as fit, the most important first.
     /// The names of the nearest ships in 3D, the most important first.
     private func names(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ scene:SeaScene) {

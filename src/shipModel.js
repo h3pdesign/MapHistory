@@ -9,10 +9,11 @@ const classes={
   two:{L:53,B:14.7,ports:[2.1,4.5],upperPort:6.9,waist:5.8,upper:8,poop:10,masts:[50,56,41]},
   frigate:{L:44,B:11.8,ports:[2.5],upperPort:4.8,waist:3.7,upper:5.8,masts:[41,46,34]},
   brig:{L:29,B:8.6,ports:[1.8],waist:2.9,upper:2.9,masts:[29,32]},
-  schooner:{L:22,B:6.4,ports:[1.4],waist:2.3,upper:2.3,masts:[22,24],foreAft:true}
+  schooner:{L:22,B:6.4,ports:[1.4],waist:2.3,upper:2.3,masts:[22,24],foreAft:true},
+  boat:{L:11,B:3.2,ports:[],waist:1.3,upper:1.3,masts:[],oars:7}
 }
 /** Class of model and its scale for the rates used in battle data. */
-export const modelOf={136:['four',1],130:['four',.97],120:['three',1.08],112:['three',1.04],100:['three',1],98:['three',.97],90:['three',.95],84:['two',1.1],80:['two',1.09],74:['two',1],72:['two',.98],70:['two',.97],68:['two',.95],66:['two',.94],64:['two',.93],62:['two',.92],60:['two',.91],56:['two',.89],54:['two',.88],50:['two',.87],frigate:['frigate',1],brig:['brig',1],schooner:['schooner',1],raft:['brig',1.35],fort:['brig',1]}
+export const modelOf={136:['four',1],130:['four',.97],120:['three',1.08],112:['three',1.04],100:['three',1],98:['three',.97],90:['three',.95],84:['two',1.1],80:['two',1.09],74:['two',1],72:['two',.98],70:['two',.97],68:['two',.95],66:['two',.94],64:['two',.93],62:['two',.92],60:['two',.91],56:['two',.89],54:['two',.88],50:['two',.87],frigate:['frigate',1],brig:['brig',1],schooner:['schooner',1],corvette:['frigate',.78],gunboat:['schooner',.8],boat:['boat',1],raft:['brig',1.35],fort:['brig',1]}
 export const lookOf={chequer:0,black:1,yellow1:2,yellow2:3,red1:4,spanish3:5,trinidad:6}
 const pitch=3.5
 const place=[.355,-.045,-.325]
@@ -156,7 +157,7 @@ function build(c,detail){
       }
       quad([foot[0],foot[1],.28],[foot[0],foot[1],-.28],[tip[0]-1.2,tip[1]-1.9,-.28],[tip[0]-1.2,tip[1]-1.9,.28])
     })
-    using({colour:[.62,.45,.13]},()=>{
+    if(!c.oars)using({colour:[.62,.45,.13]},()=>{
       for(const side of [1,-1])for(const drop of [0,1.3]){
         const a=point(.455,c.waist-drop,side),mid=[(a[0]+tip[0])/2,Math.min(a[1],tip[1])-.9-drop*.4,side*Math.abs(a[2])*.42]
         spar(a,mid,.11,.1,4);spar(mid,[tip[0]-.3,tip[1]-.2-drop*.5,side*.25],.1,.08,4)
@@ -180,7 +181,7 @@ function build(c,detail){
     }
   }
   // Boats, hatches, wheel, anchors and crew
-  if(detail){
+  if(detail&&!c.oars){
     if(c.L>40)using({colour:[.5,.36,.18]},()=>{
       for(const [x,z] of [[.1,-1.7],[.1,1.7],[.06,0]])sheet(8,4,(u,v)=>{const a=(v-.5)*Math.PI,w=Math.sin(Math.PI*Math.min(1,.08+u*.98))**.6;return {p:[(x-.085+.17*u)*L,deckAt(.1)+2.1-Math.cos(a)*1.1*w+(z?0:.9),z+Math.sin(a)*1.25*w]}})
     })
@@ -266,8 +267,17 @@ function build(c,detail){
       using({surface:4,mast,role:1,slot:6},()=>sheet(nu,nv,(u,v)=>{const wide=reach*(.82+.38*v),high0=throat+(peak-throat)*u,low0=y0+.5+u,y=high0+(low0-high0)*v,p=[x-.4-u*wide,y,0];return {p,uv:[u*wide,v*14],home:[x-.4-p[0],0,0],billow:-1.5*Math.sin(Math.PI*u)*Math.sin(Math.PI*(.15+.7*v)),n:[0,0,1]}}))
     }
   })
+  // A rowing boat has oars, benches and a staff for its flag instead of masts.
+  if(c.oars)using({colour:wood},()=>{
+    spar([-.47*L,.4,0],[-.5*L,3.4,0],.05,.04,4)
+    for(let i=0;i<c.oars;i++){
+      const s=-.3+.62*i/(c.oars-1),y=top(s)+sheer(s),w=half(s,1)
+      box([s*L,y-.5,0],[.25,.08,w*2],1)
+      for(const z of [1,-1]){spar([s*L,y+.25,z*w*.3],[s*L-.7,-.05,z*(w+2.6)],.045,.035,4);box([s*L-.7,-.2,z*(w+2.6)],[.18,.2,.8],1)}
+    }
+  })
   // What stands where masts are missing: a staff for the ensign, and on a hulk a pole for signals with its stays.
-  using({mast:c.masts.length+1,role:11,colour:wood},()=>{const p=point(-.5,high,1);spar([p[0]-.3,p[1]-.5,0],[p[0]-.6,p[1]+6.8,0],.13,.08,5)})
+  if(c.masts.length)using({mast:c.masts.length+1,role:11,colour:wood},()=>{const p=point(-.5,high,1);spar([p[0]-.3,p[1]-.5,0],[p[0]-.6,p[1]+6.8,0],.13,.08,5)})
   if(c.L>25)using({mast:3,role:10},()=>{
     const s=c.masts.length===2?.03:place[1],x=s*L,foot=deckAt(s),top0=foot+c.masts[1]*.3,side=point(s,c.upper,1)
     using({colour:wood},()=>{spar([x+1.3,foot-.3,0],[x+1.3,top0,0],.26,.13,5);spar([x+1.3,top0-2.2,-2.6],[x+1.3,top0-2.2,2.6],.08,.08,4)})
@@ -276,6 +286,7 @@ function build(c,detail){
     if(detail)using({colour:[.5,.46,.36]},()=>{for(const z of [1,-1])for(let i=0;i<(detail>1?12:6);i++){const n=detail>1?12:6,q=-.3+.5*(i+.5)/n,e=point(q,top(q),z);box([e[0],e[1]+.05,e[2]-z*.25],[.5*L/n*.94,.62,.55])}})
   })
   // Bowsprit, jib-boom and head sails
+  if(c.masts.length){
   const [bx,by]=pivots[1],angle=.46,reach=L*(c.foreAft?.3:.52),out=k=>[bx+Math.cos(angle)*reach*k,by-.6+Math.sin(angle)*reach*k,0]
   using({mast:1,role:1,colour:wood},()=>{spar(out(-.05),out(.58),B*.027,B*.02);spar(out(.5),out(1),B*.013,B*.007);if(detail&&!c.foreAft)using({colour:dark},()=>spar([...out(.42).slice(0,2),-B*.55],[...out(.42).slice(0,2),B*.55],.13,.13,5))})
   const fore=c.masts[0],fx=pivots[2][0]
@@ -294,6 +305,8 @@ function build(c,detail){
     using({mast:2,slot:7},()=>line(out(.55),[fx,.43*fore,0]))
     for(let i=1;i<c.masts.length;i++)using({mast:i+2,slot:7},()=>{line([p[i+1][0],p[i+1][1]+1,0],[p[i+2][0],p[i+2][2],0]);using({role:2},()=>{line([p[i+1][0],p[i+1][2],0],[p[i+2][0],.74*c.masts[i],0]);line([p[i+1][0],.74*c.masts[i-1],0],[p[i+2][0],.93*c.masts[i],0])})})
   })
+
+  }
 
   // Wind every triangle to match its normals, so that front and back faces are told apart.
   for(let i=0;i<index.length;i+=3){
@@ -559,6 +572,7 @@ export function shipYard(scene,light,most){
 /** Points on a ship in its own metres, for flags, guns and labels. */
 export function pointsOf(kind){
   if(kind==='fort')return {length:110,beam:64,height:16,deck:8,ports:[6,7],masts:[[0,14],[0,14],[0,14]],ensign:[0,13],staff:[0,13],jack:[[0,13],[0,13]]}
+  if(kind==='boat')return {length:11,beam:3.2,height:3.6,deck:1.3,ports:[1.4],masts:[[0,3.4],[0,3.4],[0,3.4]],ensign:[-5.5,3],staff:[-5.5,3],jack:[[0,3],[0,3]]}
   const [name,scale]=modelOf[kind],c=classes[name],n=c.masts.length,M=c.masts
   const mast=i=>(n===2?[.2,-.14]:place)[Math.min(i,n-1)]*c.L*scale
   return {length:c.L*scale,beam:c.B*scale,height:M[1]*scale,deck:c.upper*scale,ports:c.ports.map(y=>y*scale),masts:M.map((h,i)=>[mast(i),h*scale]),

@@ -248,7 +248,7 @@ export async function packSea(out,battles,shaders){
         nations,ensigns:ensigns.map(flagName),jack:flagName(jack),waves:M.waves(sea.swell).map(w=>w.slice(0,4)),sky:sea.sky,moon:sea.moon??null,
         ships:ships.map((s,i)=>{
           const p=M.pointsOf(s.kind),[model,scale]=M.modelOf[s.kind],m=s.masts
-          return {model:s.kind==='fort'?null:model,scale,army:s.army,look:M.lookOf[s.look]??0,big:s.kind>=50,schooner:s.kind==='schooner',hulk:!!s.hulk,wreck:!!s.wreck,bare:!!s.bare,until:units[i][5]??null,
+          return {model:s.kind==='fort'?null:model,scale,army:s.army,look:M.lookOf[s.look]??0,big:s.kind>=50,schooner:s.kind==='schooner'||s.kind==='gunboat',hulk:!!s.hulk,wreck:!!s.wreck,bare:!!s.bare,until:units[i][5]??null,
             masts:['b','f','m','z','ft','mt','zt'].map(k=>m[k]??null),struck:s.struck??null,blast:s.blast??null,sinking:s.sinking??null,fire:s.fire??null,
             lead:s.flag?{Admiral:1,'Vice-Admiral':0,'Rear-Admiral':2}[s.flag]:null,colours:s.flag?flagName(flags[s.code]||'george'):0,label:[s.label,data.de?.[s.label]||s.label],
             length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:p.ports,tops:p.masts,ensign:p.ensign,staff:p.staff,jacks:p.jack}

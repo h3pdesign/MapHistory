@@ -19,11 +19,11 @@ function along(path,t){
   return [curve(1),curve(2),turn(a[3],b[3],k)]
 }
 
-/** Room in metres that ships keep, unless they lie alongside each other. */
-const apart=76
+/** Room in metres that ships keep, unless they lie alongside each other. Rowing boats need less. */
+const berth={boat:24,gunboat:50}
 
 export function fleetOf({units,sea}){
-  const {ships,grapples,metres,gale=99}=sea,index=Object.fromEntries(ships.map((s,i)=>[s.code,i])),n=ships.length,room=apart/metres
+  const {ships,grapples,metres,gale=99}=sea,index=Object.fromEntries(ships.map((s,i)=>[s.code,i])),n=ships.length,berths=ships.map(s=>(berth[s.kind]||76)/2/metres)
   const held=grapples.map(([from,to,a,b,...at])=>({from,to,a:index[a],b:index[b],at}))
   // Every ship of a cluster that lies alongside, for as long as it does.
   const grip=({from,to},t)=>smooth((t-from+.18)/.18)*smooth((to+.22-t)/.22)
@@ -48,7 +48,7 @@ export function fleetOf({units,sea}){
         if(r>=0&&p!==r)near[p*n+r]=near[r*n+p]=Math.max(near[p*n+r],Math.min(near[p*n+q],near[q*n+r]))
       }
       for(let round=0;round<3;round++)for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
-        const dx=here[j][0]+aside[j*2]-here[i][0]-aside[i*2],dy=here[j][1]+aside[j*2+1]-here[i][1]-aside[i*2+1],square=dx*dx+dy*dy
+        const dx=here[j][0]+aside[j*2]-here[i][0]-aside[i*2],dy=here[j][1]+aside[j*2+1]-here[i][1]-aside[i*2+1],square=dx*dx+dy*dy,room=berths[i]+berths[j]
         if(square>=room*room)continue
         if(t>(units[i][5]??Infinity)||t>(units[j][5]??Infinity))continue
         const d=Math.sqrt(square)||.01

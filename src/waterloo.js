@@ -44,7 +44,7 @@ function unitGlyph(type,code){
     <text x="${insignia?7:0}" y="4">${code}</text>`
 }
 // A ship from above, bow to the right. Its deck is pale once the flag is down.
-const bows={'Three-decker':[11,3.2],'Two-decker':[9.6,2.8],'Frigate or brig':[7.4,2.1],'Hulk or battery':[7.6,2.7],Fort:[7,5]}
+const bows={'Three-decker':[11,3.2],'Two-decker':[9.6,2.8],'Frigate or brig':[7.4,2.1],'Gunboat or boat':[4.6,1.5],'Hulk or battery':[7.6,2.7],Fort:[7,5]}
 function shipGlyph(type){
   const [a,b]=bows[type]
   if(type==='Fort')return `<path class="hull" d="M-7 -2.5L-4 -5H4L7 -2.5V2.5L4 5H-4L-7 2.5Z"/>`

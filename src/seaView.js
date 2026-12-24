@@ -122,7 +122,7 @@ function seaMesh(rings,spokes){
 }
 
 // Flags on one sheet. Before 1801 the Union Jack had no red saltire.
-export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13,russian:14,ottoman:15}
+export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13,russian:14,ottoman:15,usa:16,argentina:17}
 function flagSheet(){
   const canvas=document.createElement('canvas');canvas.width=768;canvas.height=1026
   const c=canvas.getContext('2d'),W=256,H=170
@@ -152,6 +152,11 @@ function flagSheet(){
   cell(14,()=>{fill(white,0,0,W,H);line('#2a4f9c',28,0,0,W,H);line('#2a4f9c',28,W,0,0,H)})
   cell(15,()=>{fill(red,0,0,W,H);for(const [x,r,colour] of [[W*.42,46,white],[W*.42+16,37,red]]){c.fillStyle=colour;c.beginPath();c.arc(x,H/2,r,0,7);c.fill()}
     c.fillStyle=white;c.beginPath();for(let k=0;k<16;k++){const a=k*Math.PI/8,r=k%2?9:22;c.lineTo(W*.66+Math.cos(a)*r,H/2+Math.sin(a)*r)}c.fill()})
+  // Fifteen stars and fifteen stripes, 1795 to 1818
+  cell(16,()=>{fill(white,0,0,W,H);for(let k=0;k<15;k+=2)fill(red,0,k*H/15,W,H/15);fill(blue,0,0,W*.42,H*8/15)
+    c.fillStyle=white;for(let k=0;k<15;k++){const x=W*.42*((k%3*2+(Math.floor(k/3)%2)+.75)/6.5),y=H*8/15*((Math.floor(k/3)+.5)/5);c.beginPath();for(let q=0;q<10;q++){const a=q*Math.PI/5-Math.PI/2,r=q%2?3:7;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}c.fill()}})
+  // Buenos Aires
+  cell(17,()=>{fill('#6fa3d0',0,0,W,H);fill(white,0,H/3,W,H/3)})
   const texture=new T.CanvasTexture(canvas)
   texture.colorSpace=T.SRGBColorSpace
   return texture
@@ -512,7 +517,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
       const began=battleFrom[s.i],fought=ease((t-began+.25)/.4),gale=ease((t-storming)/.6),going=way(s.i,t),british=ship.army===0,running=t>flight[0]&&!british&&!ship.struck&&t<flight[1]
       const damage=harm(s.i,t)
       const course=british?(1-fought)*(1-gale):running?.8:.06,top=mix(1,.42,gale)*(ship.struck&&t>ship.struck+.3?.75:1),gallant=(british?1-fought*.9:.8*(1-fought))*(1-gale)
-      const extra=british&&ship.kind!=='schooner'?ease((t-approach[0])/.4)*(1-ease((t-Math.min(began,approach[1])+.45)/.3)):0
+      const extra=british&&ship.kind!=='schooner'&&ship.kind!=='gunboat'?ease((t-approach[0])/.4)*(1-ease((t-Math.min(began,approach[1])+.45)/.3)):0
       if(ship.kind!=='fort')yard.add(ship.kind,detail,{x:s.x,y:s.y,z:s.z,q:s.q,nation:nations[ship.army],trim:[s.brace*rad,s.full,lookOf[ship.look],damage],
         fall:['b','f','m','z'].map(m=>fall(ship,m,t)),top:[...['ft','mt','zt'].map(m=>fall(ship,m,t)),mix(british?.9:.8,.25,Math.max(gale,fought*.5))*going],
         set:[course*going,top*going,gallant*going,extra*going]})
