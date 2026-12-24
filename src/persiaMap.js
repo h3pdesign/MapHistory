@@ -1,6 +1,7 @@
 import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
+import {rounded} from './curve.js'
 
 // The Persian Empire, Alexander and his successors, 560 to 30 BCE. The borders follow the last
 // visible year. scripts/persia.py builds the data.
@@ -26,7 +27,7 @@ export function persiaMap(draw){
         })})),
         lands:data.lands.map(([en,de,lon,lat,from,to])=>({...point(lon,lat),names:[en,de],from,to})),
         towns:data.towns.map(([rank,en,de,lon,lat,from,to])=>({...point(lon,lat),rank,names:[en,de],from,to})),
-        road:{from:data.road[0],to:data.road[1],names:data.road.slice(2,4),...shape(data.road[4],1000)}
+        road:{from:data.road[0],to:data.road[1],names:data.road.slice(2,4),...rounded(shape(data.road[4],1000))}
       }
     }).catch(error=>{loading=null;throw error})
   }

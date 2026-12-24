@@ -1,4 +1,5 @@
 import {geoInterpolate} from 'd3-geo'
+import {course} from './vectorMap.js'
 
 // Match in order so a return to the same harbour gets its own timeline position.
 // Keep the intermediate course changes and both sides of each date-line crossing.
@@ -54,4 +55,29 @@ export function courseSections(geometry){
   }
   sections.set(geometry,parts)
   return parts
+}
+
+// Pieces of up to REACH degrees with their mode of travel, so that only those in view are drawn and a
+// voyage across the date line does not tear. Dashes start again with each piece.
+const REACH=30,cut=new WeakMap()
+export function pieces(geometry){
+  if(cut.has(geometry))return cut.get(geometry)
+  const found=courseSections(geometry).flatMap(({mode,coordinates})=>{
+    const out=[]
+    let line=[coordinates[0]],long=0
+    const close=()=>out.push(Object.assign(course(line),{mode}))
+    coordinates.slice(1).forEach((end,i)=>{
+      const arc=geoInterpolate(coordinates[i],end),degrees=arc.distance*180/Math.PI,steps=Math.ceil(degrees/2)
+      for(let k=1;k<=steps;k++){
+        const [lon,lat]=arc(k/steps),before=line.at(-1)[0]
+        line.push([lon+360*Math.round((before-lon)/360),lat])
+        long+=degrees/steps
+        if(long>REACH){close();line=[line.at(-1)];long=0}
+      }
+    })
+    if(line.length>1)close()
+    return out
+  })
+  cut.set(geometry,found)
+  return found
 }

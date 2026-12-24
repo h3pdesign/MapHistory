@@ -7,6 +7,8 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import urlparse
 
+from curves import rounded
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public/expeditions"
 OUT.mkdir(exist_ok=True)
@@ -89,7 +91,31 @@ def course(path,kind,changes,stops):
             index+=1
     visits=iter(sum(result,[]))
     assert all(stop[:2] in visits for stop in stops)
-    return dict(type='MultiLineString',coordinates=result,modes=modes)
+    return smooth(result,modes)
+
+def smooth(path,modes):
+    # Add the bends between the points. The points themselves stay, and so do their modes.
+    points=sum(path,[])
+    kinds=[m['mode'] for m,last in zip(modes,[*[m['start'] for m in modes[1:]],len(points)-1]) for _ in range(m['start'],last)]
+    legs=rounded(points,kinds)
+    result,starts,count,index=[],[],0,0
+    for part in path:
+        result.append([])
+        for n,point in enumerate(part):
+            starts.append(count)
+            result[-1].append(point)
+            count+=1
+            if n<len(part)-1:
+                before=point[0]
+                for lon,lat in legs[index]:
+                    # A bend at the date line stays on its side, unless the leg itself crosses it.
+                    if abs(part[n+1][0]-point[0])<=180 and abs(lat)<85:
+                        lon=max(-180,min(180,lon+360*round((before-lon)/360)))
+                    result[-1].append([lon,lat])
+                    before=lon
+                    count+=1
+            index+=1
+    return dict(type='MultiLineString',coordinates=result,modes=[dict(start=starts[m['start']],mode=m['mode']) for m in modes])
 
 def compile_archive(db):
     changes=json.loads((ROOT/'data/courses.json').read_text())

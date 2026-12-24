@@ -1,12 +1,28 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
-import {lanes,overlaps,room,smooth} from './campaignMap.js'
+import {lanes,overlaps,room} from './campaignMap.js'
+import {smooth} from './curve.js'
 test('smooth routes pass through every place without large detours',()=>{
-  const places=[2.35,48.86,8.4,49,10,48.4,16.4,48.2,16.76,49.13],line=smooth(places,7)
-  for(let i=0;i<5;i++)for(const k of [0,1])assert.ok(Math.abs(line[i*14+k]-places[i*2+k])<1e-9)
+  const places=[2.35,48.86,8.4,49,10,48.4,16.4,48.2,16.76,49.13],line=smooth(places)
+  const has=(line,x,y)=>line.some((v,i)=>i%2===0&&v===x&&line[i+1]===y)
+  for(let i=0;i<10;i+=2)assert.ok(has(line,places[i],places[i+1]))
   assert.ok(line.every((v,i)=>i%2?v>47&&v<50:v>2&&v<17.5))
   assert.ok(overlaps([1808,1814],[1812,1812])&&!overlaps([-49,-45],[1,10]))
+})
+test('routes bend at every corner, also where they turn back',()=>{
+  for(const places of [[0,0,5,0,5,5],[0,0,5,0,0,.2],[0,0,5,0,0,0],[0,50,8,50,8.1,50,16,45],[0,0,5,0,5,0,9,3]]){
+    const line=smooth(places)
+    for(let i=2;i<line.length-2;i+=2){
+      const wide=Math.cos(line[i+1]*Math.PI/180),[ax,ay,bx,by]=[line[i]-line[i-2],line[i+1]-line[i-1],line[i+2]-line[i],line[i+3]-line[i+1]]
+      const turn=Math.abs(Math.atan2(wide*(ax*by-ay*bx),ax*bx*wide*wide+ay*by))*180/Math.PI
+      assert.ok(turn<30,places+' turns '+turn)
+    }
+  }
+  assert.deepEqual(smooth([1,2,3,4]),[1,2,3,4])
+  // A smaller bend stays closer to the straight line.
+  const far=bend=>Math.max(...smooth([0,0,5,0,5,5],bend).filter((_,i)=>i%2===0))
+  assert.ok(far(.12)<far(.2)&&far(.2)<5.5)
 })
 test('routes on the same road get lanes of their own',()=>{
   const road=[1,1,2,2,3,3]

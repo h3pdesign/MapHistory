@@ -83,3 +83,20 @@ test('both atlases use continuous, mode-specific routes at Gibraltar',async()=>{
   for(const mode of ['sea','land'])assert.ok(mixed.some(s=>s.mode===mode))
   mixed.slice(1).forEach((s,i)=>assert.deepEqual(s.coordinates[0],mixed[i].coordinates.at(-1)))
 })
+
+test('voyages bend at their corners',async()=>{
+  const direction=([a,b],[c,d])=>{
+    const rad=Math.PI/180,x=Math.sin((c-a)*rad)*Math.cos(d*rad),y=Math.cos(b*rad)*Math.sin(d*rad)-Math.sin(b*rad)*Math.cos(d*rad)*Math.cos((c-a)*rad)
+    return Math.atan2(x,y)/rad
+  }
+  for(const id of ['columbus','magellan','polo-return']){
+    const {path}=(await read('routes-'+rows.find(r=>r.id===id).page))[id]
+    for(const part of path)for(let i=2;i<part.length;i++){
+      const [a,b,c]=part.slice(i-2,i+1)
+      // Corners between legs shorter than a degree are too small to see from afar.
+      if(Math.min(geoDistance(a,b),geoDistance(b,c))<Math.PI/180)continue
+      const turn=Math.abs(((direction(b,c)-direction(b,a)-180)%360+540)%360-180)
+      assert.ok(turn<35,id+' turns '+turn+' at '+b)
+    }
+  }
+})
