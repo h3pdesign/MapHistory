@@ -1,16 +1,23 @@
 # Eridu. scripts/plans.py describes the columns:
 # kind | rank | first year | last year | certainty | English | German | shape
-# The mounds follow the tracks and outlines in OpenStreetMap; sizes after Safar, Mustafa and Lloyd. Buildings are placed by hand.
-g|9|-5400|-1740|~|-||round:45.9928,30.8182 45.9943,30.8200 45.9966,30.8205 45.9984,30.8199 46.0000,30.8172 46.0001,30.8156 45.9986,30.8137 45.9969,30.8132 45.9940,30.8144 45.9925,30.8160
+# Main mound, walls, gates and houses are measured on the survey of Thompson (1918) and the plan of Hall (1919), both in Hall, A Season's Work
+# at Ur (1930), figs. 157 and 176, fitted at the ziggurat in the Copernicus elevation model. North mound from Pleiades. The temples under
+# the ziggurat, the cemetery and the palace are placed by hand after Safar, Mustafa and Lloyd.
+g|9|-5400|-1740|~|-||round:45.994649,30.816759 45.994653,30.817036 45.994843,30.817365 45.994987,30.817636 45.995205,30.817835 45.995638,30.818135 45.996194,30.818266 45.996557,30.818224 45.996948,30.817976 45.997457,30.817589 45.997527,30.817369 45.997745,30.817262 45.997995,30.816996 45.998136,30.816784 45.998214,30.816479 45.997932,30.816034 45.997524,30.815812 45.996850,30.815386 45.996043,30.815087 45.995891,30.815335 45.995839,30.815615 45.995622,30.815952 45.995219,30.816237 45.994913,30.816505
 g|9|-2900|-2300|~|-||poly:45.9945,30.8266 45.9954,30.8266 45.9957,30.8257 45.9951,30.8254 45.9944,30.8251 45.9941,30.8259
-j|0|-5400|-1740||Main mound, Abu Shahrain|Haupthügel, Abu Schahrain|l:45.99690,30.81860
+j|0|-5400|-1740||Main mound, Abu Shahrain|Haupthügel, Abu Schahrain|l:45.996348,30.816738
 j|1|-2900|-2300||North mound|Nordhügel|l:45.99490,30.82690
-t|0|-2100||~|Ziggurat of Enki, begun by Ur-Nammu|Zikkurat des Enki, begonnen von Ur-Nammu|rect:45.99610,30.81670,61.8,46.5,45
-x|2|-2100||~|Stairs of the ziggurat|Treppen der Zikkurat|rect:45.99636,30.81647,26,8,135
-t|1|-5400|-4500|?|First shrine|Erster Schrein|rect:45.99588,30.81645,5,4,45
-t|0|-4500|-3800|?|Temple of the Ubaid period|Tempel der Obed-Zeit|temple:45.99588,30.81645,24,13,45
-t|1|-3800|-2900|?|Temple of the Uruk period|Tempel der Uruk-Zeit|rect:45.99600,30.81660,45,35,45
-w|1|-2100||?|Wall of the sacred precinct|Mauer des heiligen Bezirks|line:45.99610,30.81845 45.99820,30.81670 45.99610,30.81495 45.99400,30.81670 45.99610,30.81845
-n|1|-4500|-3800|?|Cemetery of the Ubaid period|Friedhof der Obed-Zeit|rect:45.99470,30.81560,60,45,45
+t|0|-2100||~|Ziggurat of Enki, begun by Ur-Nammu|Zikkurat des Enki, begonnen von Ur-Nammu|rect:45.995880,30.817110,61.8,46.5,48
+x|2|-2100||~|Stairs of the ziggurat|Treppen der Zikkurat|rect:45.996131,30.816921,21,5,138
+t|1|-5400|-4500|?|First shrine|Erster Schrein|rect:45.995733,30.816894,5,4,48
+t|0|-4500|-3800|?|Temple of the Ubaid period|Tempel der Obed-Zeit|temple:45.995733,30.816894,24,13,48
+t|1|-3800|-2900|?|Temple of the Uruk period|Tempel der Uruk-Zeit|rect:45.995796,30.817002,45,35,48
+w|1|-2050|-1740|?|Stone retaining wall|Stützmauer aus Stein|line:45.994758,30.816935 45.994994,30.817321 45.995296,30.817645 45.995635,30.817882 45.996066,30.818030 45.996518,30.818057 45.996871,30.817871 45.997159,30.817543 45.997453,30.817312 45.997953,30.816781 45.997786,30.816379 45.997510,30.816030 45.997267,30.815752 45.996780,30.815606 45.996184,30.815514 45.995681,30.815997 45.995308,30.816305 45.994975,30.816598 45.994758,30.816935
+x|2|-2050|-1740|~|North-eastern gate|Nordosttor|rect:45.997466,30.817299,12,8,48
+x|2|-2050|-1740|~|South-eastern gate|Südosttor|rect:45.997389,30.815891,12,8,138
+x|2|-2050|-1740|~|South-western gate|Südwesttor|rect:45.995660,30.816017,12,8,48
+x|1|-2900|-2300|~|Early Dynastic houses|Frühdynastische Häuser|poly:45.997289,30.817129 45.997307,30.817227 45.997383,30.817238 45.997391,30.817172 45.997388,30.817080 45.997316,30.817078+poly:45.997221,30.817041 45.997235,30.817143 45.997282,30.817124 45.997308,30.817060 45.997299,30.817005+poly:45.997147,30.816960 45.997158,30.817021 45.997301,30.816978 45.997260,30.816928+poly:45.996981,30.816864 45.996990,30.816895 45.997109,30.816895 45.997115,30.816869 45.997060,30.816853+poly:45.997089,30.816652 45.997100,30.816720 45.997186,30.816642 45.997173,30.816591
+x|3|-2050|-1740|~|Stone bastion|Steinbastion|poly:45.996872,30.816214 45.996920,30.816282 45.996956,30.816286 45.996977,30.816266 45.996891,30.816200+circle:45.997213,30.816596,9
+n|1|-4500|-3800|?|Cemetery of the Ubaid period|Friedhof der Obed-Zeit|rect:45.995874,30.816374,60,45,48
 b|0|-2900|-2300|?|Early Dynastic palace|Frühdynastischer Palast|rect:45.99475,30.82590,65,45,0
 b|1|-2900|-2300|?|Second building of the palace|Zweiter Palastbau|rect:45.99525,30.82590,65,40,0

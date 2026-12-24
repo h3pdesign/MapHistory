@@ -1,6 +1,6 @@
 import {language} from './i18n.js'
 import {trail,writeAlong} from './routeLabels.js'
-import {begin,free,tappable,read,shape,strength,vectors,town,write} from './vectorMap.js'
+import {begin,free,tappable,read,rounded,shape,strength,vectors,town,write} from './vectorMap.js'
 
 // Ancient regions as shapes and labels: the flood plain, rivers, sites and the ground plans of
 // monuments. Each region has a folder in public with map.json for the overview and detail.json for
@@ -11,7 +11,7 @@ import {begin,free,tappable,read,shape,strength,vectors,town,write} from './vect
 // 0 for the main one and 1 for a neighbour, then one ring, units of the lakes), and close up walls and marks (1/1000000°).
 // A map with `ways` knows its roads and causeways by name: each line then starts with the number of its way. See
 // network() in scripts/americas.py for what a way holds.
-const ink={plain:'#6f9440',edge:'#4d6b2c',water:'#2c7186',shore:'#174a5a',text:'#33211a',region:'#6b3f20',halo:'#fbf5e4',wall:'#5d4034',canal:'#2f7f95',road:'#7a3b22',realm:'#c98a4a',edgeOfRealm:'#8c2f1c',neighbour:'#7d8f9a'}
+const ink={plain:'#76964a',edge:'#4d6b2c',bank:'#cdbf8b',water:'#2c7186',shore:'#174a5a',text:'#33211a',region:'#6b3f20',halo:'#fbf5e4',wall:'#5d4034',canal:'#2f7f95',road:'#7a3b22',realm:'#c98a4a',edgeOfRealm:'#8c2f1c',neighbour:'#7d8f9a'}
 const fills={p:'#e0b04c',t:'#b9543a',n:'#8a6b4a',x:'#ad9268',c:'#fbf5e4',f:'#5d4034',q:'#7d7a74',h:'#2c7186',o:'#6f9440',z:'#e0b04c',b:'#8d5c7c'}
 // Kinds: c city, t temple, n cemetery, p pyramid, z ziggurat, b palace, f fortress, q quarry,
 // h harbour, o oasis, x other ruins. Screen pixels per degree from which sites, areas and monuments get their name.
@@ -25,6 +25,8 @@ const known=Object.fromEntries(Object.entries({
   inca:{trails:[['Qhapaq Ñan, the Inca road','Qhapaq Ñan, die Inkastraße'],['Surviving section','Erhaltener Abschnitt']]}
 }).map(([folder,layers])=>[folder,Object.entries(layers).map(([layer,[names,text]])=>[layer,{names,text,colour:ink.road}])]))
 
+// About the middle of an outline.
+const middleOf=({points:p})=>{const half=Math.floor((p.length/2-1)/2)*2;return [(p[0]+p[half])/2,(p[1]+p[half+1])/2]}
 // How the course of a named road is known.
 const courses={
   m:['The drawn course is a model, the easiest way on foot between known places. It is not surveyed.','Der gezeichnete Verlauf ist ein Modell, der leichteste Fußweg zwischen bekannten Orten. Er ist nicht vermessen.'],
@@ -36,8 +38,6 @@ export function aboutWay([en,de,short,kurz,when,wann,fact,wissen,course,long]){
   return {names:[en,de],dates:when?[when,wann]:undefined,label:[short,kurz],course,kind:'o',colour:ink.road,
     text:[fact,wissen].map((words,i)=>[words,about[i],courses[course][i]].filter(Boolean).join(' '))}
 }
-
-const inside=([w,s,e,n],{points:[x,y]})=>x>w&&x<e&&y>s&&y<n
 
 export function siteMap(draw,folder){
   const at=[0,0,0]
@@ -86,6 +86,7 @@ export function siteMap(draw,folder){
     const {size,seen,line,ring,place}=begin(ctx,view),solid=strength(view.alpha),{globe}=view
     if(size>45)refine()
     const from=size>45&&detail||map
+    const flood=size>900&&detail?detail.softFlood??=detail.flood.map(rounded):from.flood
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     function area(rings,fill,edge,width,opacity){
@@ -104,7 +105,15 @@ export function siteMap(draw,folder){
       ctx.globalAlpha=view.alpha*.3*fade;ctx.fillStyle=kind?ink.neighbour:ink.realm;ctx.fill('evenodd')
       ctx.globalAlpha=solid*.8*fade;ctx.strokeStyle=kind?ink.wall:ink.edgeOfRealm;ctx.lineWidth=kind?.9:1.4;ctx.stroke()
     }
-    area(from.flood,ink.plain,ink.edge,.9,view.alpha*.85)
+    // Close up the edge of the fields fades towards the desert, and less of the relief shows below them, where it
+    // is mostly noise from houses and trees.
+    const close=Math.max(0,Math.min(1,(size-600)/3000))
+    if(close&&flood.length){
+      ctx.beginPath()
+      flood.filter(seen).forEach(ring)
+      for(const [width,opacity] of [[14,.1],[7,.14]]){ctx.globalAlpha=solid*close*opacity;ctx.strokeStyle=ink.edge;ctx.lineWidth=width;ctx.stroke()}
+    }
+    area(flood,ink.plain,ink.edge,.9-close*.2,view.alpha*(.85+close*.07))
     area(from.lakes,ink.water,ink.shore,.7,solid)
     const lines=(shapes,colour,width,dash=[])=>{
       if(!shapes.length)return
@@ -114,6 +123,12 @@ export function siteMap(draw,folder){
     }
     if(size>25)lines(from.canals,ink.canal,Math.min(2.2,.5+size/300))
     if(size>25)lines(from.channels,ink.canal,Math.min(3,1+size/250),[8,4])
+    // A bank of mud and sand along the river.
+    if(close&&from.river.length){
+      ctx.beginPath()
+      from.river.filter(seen).forEach(ring)
+      ctx.globalAlpha=solid*close*.55;ctx.strokeStyle=ink.bank;ctx.lineWidth=Math.min(9,3+size/2500);ctx.stroke()
+    }
     area(from.river,ink.water,size>300?ink.shore:ink.water,size>300?1:1.5,solid)
     for(const [layer,about] of known[folder]||[])if(size>(layer==='causeways'?25:10))tappable(view,about,{lines:from[layer],quiet:true})
     if(from.named){
@@ -138,13 +153,13 @@ export function siteMap(draw,folder){
     if(size>25){lines(from.causeways,ink.wall,Math.min(4.5,1.6+size/400));lines(from.causeways,ink.halo,Math.min(3,.8+size/500))}
     if(from.ramparts.length){lines(from.ramparts,ink.halo,Math.min(5,2.4+size/60));lines(from.ramparts,ink.wall,Math.min(3,1.2+size/100))}
     // Where a plan with dates is drawn, the undated remains of the same place would lie below it.
-    const covered=item=>view.city&&inside(view.city.box,item)
+    const covered=at=>view.covers?.(at)
     if(detail&&size>1200){
       ctx.beginPath()
-      detail.walls.filter(item=>seen(item)&&!covered(item)).forEach(line)
+      detail.walls.filter(item=>seen(item)&&!covered(item.points)).forEach(line)
       ctx.globalAlpha=solid*.85;ctx.strokeStyle=ink.wall;ctx.lineWidth=Math.min(2.4,size/9000);ctx.stroke()
       for(const {kind,rings} of detail.marks){
-        if(!seen(rings[0])||covered(rings[0]))continue
+        if(!seen(rings[0])||covered(middleOf(rings[0])))continue
         ctx.beginPath()
         rings.forEach(ring)
         ctx.globalAlpha=solid;ctx.fillStyle=fills[kind];ctx.fill('evenodd')
@@ -236,7 +251,7 @@ export function siteMap(draw,folder){
       if(near.length)writeAlong(ctx,view,taken,trail(near,place,globe,size),way.about,{text:way.about.label[Number(language==='de')],colour:ink.road,halo:ink.halo,type:size>60?11:10})
     }
     if(detail&&size>monuments[0])for(const p of detail.labels){
-      if(size<monuments[p.rank]||named>=160||!spot(p,4))continue
+      if(size<monuments[p.rank]||named>=160||!spot(p,4)||view.covers?.(p.points))continue
       const [x,y]=at,r=Math.min(70,p.half*size),mark=town(view,p,x,y,r)
       tag(p,x,y,r,p.rank?11.5:12.5,p.rank?500:700,mark)
       mark.drawn=Boolean(mark.box)

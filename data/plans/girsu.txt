@@ -1,16 +1,35 @@
 # Girsu. scripts/plans.py describes the columns:
 # kind | rank | first year | last year | certainty | English | German | shape
-# Edge of the site from Pleiades, bridge from OpenStreetMap. The mounds are placed by hand.
+# Measured on plans K and F and the map on page 226 of Cros, Nouvelles fouilles de Tello (1910), and fitted at the mounds and pits in the
+# Copernicus elevation model. The scale bar of plan K is wrong; the distances in the text and two buildings of known size give the scale.
+# Edge of the site from Pleiades, bridge from OpenStreetMap.
 g|9|-4500|-1700|~|-||poly:46.175712,31.576909 46.168395,31.575246 46.168502,31.571205 46.168137,31.566397 46.167859,31.565282 46.168009,31.561845 46.168352,31.560492 46.167558,31.558389 46.168116,31.556798 46.170240,31.553982 46.172429,31.551258 46.172601,31.550362 46.175218,31.549338 46.178201,31.547930 46.179510,31.547802 46.180497,31.549319 46.183716,31.551496 46.185668,31.551843 46.189531,31.551240 46.190239,31.557237 46.188587,31.560949 46.181956,31.568518 46.180669,31.572156
-g|9|-350|-120|?|-||oval:46.1776,31.5620,300,220,140
-j|0|-3000|-1700||Sacred city, Urukug|Heilige Stadt, Urukug|l:46.17850,31.56400
-j|1|-2350|-1700||Tablet Hill|Tafelhügel|l:46.18000,31.55760
-t|0|-2130|-1700|~|Eninnu, temple of Ningirsu built by Gudea|Eninnu, Tempel des Ningirsu, erbaut von Gudea|rect:46.17758,31.56203,55,35,45
-w|2|-2130|-1700|?|Wall of the sacred precinct|Mauer des heiligen Bezirks|line:46.17758,31.56330 46.17910,31.56203 46.17758,31.56075 46.17608,31.56203 46.17758,31.56330
-t|0|-3000|-2300|?|Oldest temple of Ningirsu, Tell K|Ältester Tempel des Ningirsu, Tell K|oval:46.17900,31.56060,60,45,135
-t|1|-3000|-2250|?|Shrines of Bau|Heiligtümer der Bau|rect:46.17758,31.56203,35,25,45
-b|1|-2350|-2000|?|Palace on Tablet Hill|Palast auf dem Tafelhügel|rect:46.17990,31.55830,60,45,45
-t|1|-2130|-2000|?|Temple of Ningishzida|Tempel des Ningischzida|rect:46.18090,31.55760,30,20,45
-x|0|-2100|-1750||Bridge, the oldest known|Brücke, die älteste bekannte|at:46.18127362,31.56210265+at:46.18131435,31.56197600+at:46.18141170,31.56220425
-q|1|-2500|-1750|?|Canal towards Lagash|Kanal nach Lagasch|line:46.17500,31.56700 46.17880,31.56440 46.18137,31.56208 46.18450,31.55800 46.18900,31.55300
-b|0|-320|-120|?|Palace of Adad-nadin-ahhe|Palast des Adad-nadin-ahhe|rect:46.17758,31.56203,53,31,45
+g|9|-350|-120|?|-||oval:46.175000,31.563750,300,220,140
+j|0|-3000|-1700||Sacred city, Urukug|Heilige Stadt, Urukug|l:46.175825,31.563177
+j|1|-2350|-1700||Tablet Hill|Tafelhügel|l:46.179270,31.560441
+t|0|-2130|-1700|?|Eninnu, temple of Ningirsu built by Gudea|Eninnu, Tempel des Ningirsu, erbaut von Gudea|rect:46.175111,31.563756,75,45,135
+x|2|-2150|-1700|~|Terrace corner of Ur-Bau|Terrassenecke des Ur-Bau|poly:46.175205,31.563735 46.175296,31.563809 46.175390,31.563747 46.175324,31.563634
+x|2|-2130|-1700|~|Gate of Gudea|Tor des Gudea|poly:46.174892,31.563747 46.174983,31.563815 46.175024,31.563777 46.174941,31.563700
+x|2|-2130|-1700|~|Stairs of Gudea|Treppe des Gudea|rect:46.175718,31.564213,7,5,135
+w|2|-2130|-1700|~|Wall of the temple precinct|Mauer des Tempelbezirks|line:46.175658,31.564237 46.175944,31.563999
+x|2|-2130|-1700|~|Building with three pedestals|Bau mit drei Podesten|rect:46.175825,31.564311,8,5,135
+w|1|-2130|-1700|~|Rampart of Gudea|Mauer des Gudea|poly:46.176921,31.561766 46.177010,31.561821 46.177062,31.561865 46.177241,31.562023 46.177295,31.561990 46.177203,31.561887 46.177100,31.561805 46.177017,31.561690 46.176921,31.561728+poly:46.177350,31.562051 46.177408,31.562105 46.177549,31.562225 46.177611,31.562162 46.177459,31.562072 46.177389,31.562018
+x|2|-2130|-1700|~|Pillars of Gudea|Pfeiler des Gudea|rect:46.176969,31.562081,7,4,135
+w|1|-2500|-2130|~|City wall with gate|Stadtmauer mit Tor|poly:46.172774,31.563170 46.172921,31.563220 46.172969,31.563161 46.173105,31.563131 46.173147,31.563030 46.173032,31.562988 46.172962,31.562983 46.172873,31.562935+poly:46.172889,31.562896 46.172994,31.562938 46.173022,31.562896 46.172910,31.562852
+t|0|-3000|-2300|~|Oldest temple of Ningirsu, Tell K|Ältester Tempel des Ningirsu, Tell K|oval:46.176418,31.561598,60,45,135
+x|1|-2520|-2300|~|House of the Fruits, built by Ur-Nanshe|Haus der Früchte, erbaut von Ur-Nansche|poly:46.176411,31.561613 46.176476,31.561654 46.176540,31.561575 46.176478,31.561537
+x|2|-2450|-2300|~|Well of Eannatum|Brunnen des Eannatum|circle:46.176142,31.561637,5
+x|2|-2430|-2300|~|Platform of Enmetena|Plattform des Enmetena|poly:46.176142,31.561551 46.176191,31.561592 46.176257,31.561524 46.176209,31.561486
+x|3|-2450|-2300|~|Basin|Becken|oval:46.176363,31.561772,8,6,90
+n|1|-2100|-1750|?|Cemetery|Friedhof|poly:46.177739,31.561990 46.177979,31.561996 46.177959,31.561930 46.178100,31.561832 46.178235,31.561690 46.178036,31.561504 46.177870,31.561575 46.177735,31.561745
+b|1|-2500|-1750|?|Palace on Tablet Hill|Palast auf dem Tafelhügel|rect:46.179037,31.559936,60,45,45
+x|1|-2350|-2150|~|Archive of the Akkadian period|Archiv der Akkad-Zeit|poly:46.179250,31.560327 46.179364,31.560421 46.179479,31.560326 46.179364,31.560228
+x|1|-2110|-2000|~|Archive of the Ur III period|Archiv der Ur-III-Zeit|poly:46.179403,31.560109 46.179426,31.560116 46.179443,31.560089 46.179513,31.560102 46.179554,31.560047 46.179451,31.560003
+x|3|-2350|-1750|~|Storerooms|Lagerräume|poly:46.179493,31.560302 46.179556,31.560343 46.179671,31.560174 46.179649,31.560163 46.179602,31.560169 46.179569,31.560200 46.179582,31.560225
+x|2|-2500|-1750|~|Great well|Großer Brunnen|circle:46.179200,31.560500,5.5
+q|3|-2500|-1750|~|-||line:46.179149,31.560503 46.179100,31.560353 46.179163,31.560265 46.179205,31.560191
+t|1|-2130|-2000|?|Temple of Ningishzida|Tempel des Ningischzida|rect:46.179702,31.559795,30,20,45
+x|0|-2110|-1750||Bridge, the oldest known|Brücke, die älteste bekannte|at:46.18127362,31.56210265+at:46.18131435,31.56197600+at:46.18141170,31.56220425
+q|1|-2500|-1750|?|Canal towards Lagash|Kanal nach Lagasch|line:46.17730,31.56720 46.17960,31.56440 46.18137,31.56208 46.18450,31.55800 46.18900,31.55300
+w|2|-350|-120|?|Walls seen in the colour of the ground|Mauern nach der Färbung des Bodens|line:46.173666,31.563919 46.174084,31.564394 46.174502,31.564617 46.175094,31.564780 46.175477,31.564973 46.176034,31.565106 46.176836,31.565151 46.176836,31.564557 46.177915,31.562688+line:46.172952,31.562851 46.173248,31.562020 46.173631,31.561797 46.174345,31.562346 46.175651,31.561842
+b|0|-320|-150||Palace of Adad-nadin-ahhe|Palast des Adad-nadin-ahhe|poly:46.174721,31.563851 46.174955,31.564008 46.175275,31.563649 46.175087,31.563498
