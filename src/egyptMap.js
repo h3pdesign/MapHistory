@@ -95,7 +95,7 @@ export function egyptMap(draw){
       ctx.font=`${weight} ${type}px Georgia,"Times New Roman",serif`
       const second=p.other&&size>60,wide=Math.max(ctx.measureText(p.name).width,second?ctx.measureText(p.other).width*.92:0),low=second?type+5:type/2+2
       // Large ground plans carry their name inside.
-      const inside=p.half*size*2.4>wide?[[x-wide/2,y]]:[]
+      const inside=p.half*size>Math.min(20,wide*.42)?[[x-wide/2,y]]:[]
       for(const [left,mid] of [...inside,[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-low-1],[x-wide/2,y+r+type*.8]]){
         const area=[left-2,mid-type/2-2,left+wide+2,mid+low]
         if(area[0]<2||area[2]>w-2||area[1]<2||area[3]>h-2||!free(taken,area))continue
