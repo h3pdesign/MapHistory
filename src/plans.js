@@ -16,6 +16,8 @@ export const cities=[
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
   {id:'constantinople',region:'east',name:['Constantinople','Konstantinopel'],old:[[330,'Byzantium','Byzantion']],view:[28.953,41.013,1900],box:[28.9,40.98,29.01,41.05],span:[-657,1699],usual:565},
   {id:'babylon',region:'mesopotamia',name:['Babylon','Babylon'],view:[44.426,32.541,1700],box:[44.4,32.51,44.46,32.58],span:[-1894,100],usual:-540},
+  {id:'carthage',region:'africa',name:['Carthage','Karthago'],view:[10.3255,36.8495,3000],box:[10.29,36.83,10.36,36.88],span:[-760,698],usual:-150},
+  {id:'neapolis',region:'italy',name:['Neapolis (Naples)','Neapolis (Neapel)'],old:[[-470,'Parthenope','Parthenope']],view:[14.2558,40.8455,4200],box:[14.235,40.825,14.275,40.862],span:[-650,600],usual:200},
   {id:'timgad',region:'africa',name:['Timgad','Timgad'],view:[6.4676,35.4845,8500],box:[6.445,35.468,6.495,35.502],span:[100,700],usual:200},
   {id:'pompeii',region:'italy',name:['Pompeii','Pompeji'],view:[14.4875,40.7508,7000],box:[14.46,40.735,14.515,40.768],span:[-600,79],usual:79},
   {id:'herculaneum',region:'italy',name:['Herculaneum','Herculaneum'],view:[14.347,40.8066,15000],box:[14.335,40.795,14.362,40.816],span:[-400,79],usual:79},
