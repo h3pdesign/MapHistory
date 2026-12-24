@@ -1,4 +1,5 @@
 import {begin,course,free,read,shape,strength,vectors,write} from './vectorMap.js'
+import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {siteMap} from './siteMap.js'
 import {language} from './i18n.js'
@@ -64,11 +65,14 @@ export function empireMap(draw,folder,usual,look=byzantine){
       draw()
     }).catch(()=>{period.asked=false})
   }
+  // Among other maps a country shows its own lands only, when look.own is set.
+  const hidden=(kind,view)=>look.own&&view.together&&!kind
   const closeUp=(view,size)=>city&&size>900&&view.lon>28.5&&view.lon<29.5&&view.lat>40.7&&view.lat<41.4
   // Over the plan the routes of a thousand years would cover the city, so they wait for a shorter time.
   const routes=(view,size)=>!closeUp(view,size)||view.years&&view.years[1]-view.years[0]<=60
-  function base(ctx,view){
+  function base(screen,view){
     if(!map)return
+    const {ctx,finish}=softEdge(screen,view,folder)
     const {size,seen,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),near=Math.max(0,Math.log2(size/8))
     if(size>45)refine()
     ctx.save()
@@ -82,6 +86,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     const period=periodAt(map.periods,usual,view.years),close=look.fine&&size>45
     if(close)sharpen(period)
     if(fade)for(const {kind,tint,rings,fine} of period.realms){
+      if(hidden(kind,view))continue
       const inside=(close&&fine||rings).filter(seen)
       if(!inside.length)continue
       ctx.beginPath()
@@ -92,8 +97,9 @@ export function empireMap(draw,folder,usual,look=byzantine){
     }
     ctx.restore()
     look.under?.(ctx,view)
-    if(closeUp(view,size))city.base(ctx,view)
-    if(routes(view,size))campaigns.base(ctx,view)
+    finish()
+    if(closeUp(view,size))city.base(screen,view)
+    if(routes(view,size))campaigns.base(screen,view)
   }
   function places(ctx,view,boxes=[]){
     if(!map)return
@@ -111,7 +117,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     function realms(own){
       ctx.textAlign='center'
       for(const r of period.realms){
-        if(!r.name[german]||Boolean(r.kind)!==own||view.together&&boxes.named?.has(r.name[german])||!spot(r,0))continue
+        if(!r.name[german]||Boolean(r.kind)!==own||hidden(r.kind,view)||view.together&&boxes.named?.has(r.name[german])||!spot(r,0))continue
         // Realms get their name once it fits into them.
         const large=Math.min(own?22:15,(own?10.5:9)+Math.max(0,Math.log2(r.reach*size/60))*(own?2.4:1.3)),text=own?r.name[german].toUpperCase():r.name[german]
         ctx.font=`${own?'700':'italic 500'} ${large}px ${serif}`

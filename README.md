@@ -348,7 +348,7 @@ The region adds 208 events, each with its source, and brings together almost 1,0
 - Events: `data/chronology-gallia.txt`, mainly after the [Larousse encyclopedia](https://www.larousse.fr/encyclopedie).
 - Routes: `data/campaigns/gallia.txt`. The course between two stops is approximate.
 
-Gallic peoples and medieval fiefs are put together from the districts of 1789, which often kept older limits, so their borders are approximate. The division of 843 and the demarcation line of 1940 were drawn by hand. `scripts/gallia.py` rebuilds the map and describes its inputs.
+Gallic peoples and medieval fiefs are put together from the districts of 1789, which often kept older limits, so their borders are approximate. The division of 843 and the demarcation line of 1940 were drawn by hand. Neighbours are shown from Scotland and Portugal to about 17° east, where the colours fade out. Other maps whose data end in a straight line fade out in the same way, see `src/softEdge.js`. `scripts/gallia.py` rebuilds the map and describes its inputs.
 
 ### Louis XIV
 
