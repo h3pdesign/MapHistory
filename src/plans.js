@@ -11,7 +11,7 @@ import {ink as aqueduct} from './aqueducts.js'
 //   region its place in the list of plans, one of `regions`
 //   note   what else the caption says
 //   also   more buttons within the plan, each a name and a view
-export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],africa:['North Africa','Nordafrika'],west:['France, Spain and Britain','Frankreich, Spanien und Britannien'],north:['Rhine, Danube and Elbe','Rhein, Donau und Elbe'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko']}
+export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],africa:['North Africa','Nordafrika'],west:['France, Spain and Britain','Frankreich, Spanien und Britannien'],north:['Rhine, Danube and Elbe','Rhein, Donau und Elbe'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka']}
 export const cities=[
   {id:'rome',region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,640],usual:320},
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
@@ -78,7 +78,14 @@ export const cities=[
   {id:'tenochtitlan',region:'mexico',name:['Tenochtitlan and Tlatelolco','Tenochtitlan und Tlatelolco'],view:[-99.1335,19.4375,2600],box:[-99.2,19.365,-99.085,19.495],span:[1325,1521],usual:1519,also:[['Sacred precinct','Heiliger Bezirk',-99.1323,19.4343,15000],['Tlatelolco','Tlatelolco',-99.1374,19.4512,16000]]},
   {id:'cempoala',region:'mexico',name:['Cempoala','Cempoala'],view:[-96.4037,19.4472,16000],box:[-96.415,19.438,-96.395,19.455],span:[1200,1521],usual:1519},
   {id:'tula',region:'mexico',name:['Tula','Tula'],view:[-99.3408,20.0637,16000],box:[-99.362,20.042,-99.322,20.082],span:[650,1175],usual:1100},
-  {id:'teotihuacan',region:'mexico',name:['Teotihuacan','Teotihuacán'],view:[-98.847,19.6905,5500],box:[-98.878,19.662,-98.812,19.712],span:[-100,650],usual:500}
+  {id:'teotihuacan',region:'mexico',name:['Teotihuacan','Teotihuacán'],view:[-98.847,19.6905,5500],box:[-98.878,19.662,-98.812,19.712],span:[-100,650],usual:500},
+  {id:'cusco',region:'inca',name:['Cusco','Cusco'],view:[-71.978,-13.5155,8500],box:[-72.0,-13.54,-71.95,-13.49],span:[1200,1536],usual:1530,also:[['Sacsayhuamán','Sacsayhuamán',-71.9824,-13.5082,16000]]},
+  {id:'machupicchu',region:'inca',name:['Machu Picchu','Machu Picchu'],view:[-72.5449,-13.1635,32000],box:[-72.557,-13.178,-72.533,-13.148],span:[1420,1532],usual:1500},
+  {id:'ollantaytambo',region:'inca',name:['Ollantaytambo','Ollantaytambo'],view:[-72.2642,-13.2569,20000],box:[-72.282,-13.27,-72.25,-13.245],span:[1440,1540],usual:1530},
+  {id:'pisac',region:'inca',name:['Pisac','Pisac'],view:[-71.8436,-13.4112,11000],box:[-71.862,-13.43,-71.832,-13.392],span:[1440,1533],usual:1500},
+  {id:'choquequirao',region:'inca',name:['Choquequirao','Choquequirao'],view:[-72.8738,-13.3936,20000],box:[-72.885,-13.405,-72.86,-13.38],span:[1471,1572],usual:1530},
+  {id:'vilcashuaman',region:'inca',name:['Vilcashuamán','Vilcashuamán'],view:[-73.9545,-13.6532,24000],box:[-73.965,-13.665,-73.94,-13.642],span:[1440,1533],usual:1500},
+  {id:'huanuco',region:'inca',name:['Huánuco Pampa','Huánuco Pampa'],view:[-76.8145,-9.8752,16000],box:[-76.832,-9.892,-76.798,-9.858],span:[1470,1539],usual:1530}
 ]
 const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
 const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7186',shore:'#174a5a',stone:'#5d4034',rail:'#4b4f58'}
