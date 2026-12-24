@@ -184,6 +184,10 @@ The journeys of Changchun, John of Plano Carpini, William of Rubruck, Marco Polo
 
 Steppe borders were never lines on the ground. `scripts/mongols.py` rebuilds the files and describes its inputs.
 
+### Greek world
+
+The **Greek world** region joins the maps of its time. It opens with the colonies and Carthage, continues from 359 BCE with Persia, Alexander and his successors, and from 30 BCE with the Roman provinces. Its buttons lead from the colonies on the Black Sea to the Wars of the Successors. The **Roman world** does the same for its early years: before 91 BCE it shows Carthage and Rome, with buttons for the three Punic Wars, the Barcids in Spain and Hannibal’s march. [greekMap.js](src/greekMap.js) and [romanMap.js](src/romanMap.js) choose the map from the visible years.
+
 ### Phoenicians, Greek colonies and Carthage
 
 **1100–146 BCE · Phoenicians, Greeks and Carthage** appears by itself when you choose that region. It shows about 145 towns: squares for Phoenician and Punic ones, dots for Greek ones and rings for others. Each appears with its foundation, so the timeline shows both peoples spread along the coasts. Close up, a town also names its mother city and year. Shaded areas are the lands of Carthage and Rome at the start of the visible years. A longer view shows 264 BCE, before the Punic Wars.

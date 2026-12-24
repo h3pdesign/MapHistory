@@ -24,7 +24,7 @@ P a -519--518 | Darius reaches the Indus lands | Dareios gewinnt das Industal | 
 G s -517--513 | Scylax explores the Indus | Skylax erkundet den Indus | before 512 BCE | vor 512 v. Chr. | Pushkalavati 71.735,34.168; - 71.1,31.5; - 68.8,28; Pattala 68.4,25.4; - 66,24.6; - 60,24.9; - 57.4,25.5; - 59.9,22.4; - 55,17; - 45,12; - 42.8,13; - 38,20.5; - 34.5,27; Suez 32.55,29.95
 P a -513 | Scythian campaign | Skythenfeldzug | about 513 BCE | um 513 v. Chr. | Sardis 28.04,38.488; Chalcedon 29.03,40.985; Byzantium 28.984,41.012; Odessus 27.92,43.2; Danube 28.6,45.2; - 31,47
 
-= greece | -499--479 | 25.5,38.8,14 | Wars with the Greeks | Perserkriege
+= greece | -499--479 | 25.5,38.8,14 | Greco-Persian Wars | Perserkriege
 G a -498 | Ionians burn Sardis | Ionier verbrennen Sardes | 498 BCE | 498 v. Chr. | Miletus 27.278,37.53; Ephesus 27.341,37.941; Sardis 28.04,38.488
 P a -492 | Mardonius | Mardonios | 492 BCE | 492 v. Chr. | Hellespont 26.4,40.2; - 26.2,41; Eion 23.88,40.78; - 23,40.65
 P s -490 | Datis crosses the Aegean | Datis überquert die Ägäis | 490 BCE | 490 v. Chr. | - 34.9,36.6; - 31.5,36.2; Rhodes 28.225,36.445; Samos 26.94,37.69; Naxos 25.38,37.11; Delos 25.268,37.396; Carystus 24.42,38; Eretria 23.79,38.398; Marathon 23.97,38.12
