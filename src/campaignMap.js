@@ -6,7 +6,6 @@ import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
 //   const map=campaignMap(draw,'napoleon')
 // Call map.base last in the base of another map and map.places first in its places, with the
 // same boxes, so that names below keep clear. map.controls offers one button for each campaign.
-// words replaces the heading and the names of the kinds, for routes that are not only campaigns.
 const halo='#fbf5e4'
 const dashes={r:[9,6],s:[2,6],l:[14,5]}
 // Turns the places of a route into a smooth line through all of them.
@@ -49,16 +48,13 @@ export function lanes(routes){
   })
 }
 
-const terms={heading:['Campaigns','Feldzüge'],a:['Advance','Vormarsch'],r:['Retreat','Rückzug'],s:['By sea','Zur See'],l:['By air','Aus der Luft'],f:['Front','Front']}
-const signs={a:'━▶',r:'╍▶',s:'┈▶',l:'━ ━▶',f:'━━'}
 // Set most to leave the map clear while more campaigns than that are visible and none is chosen.
-export function campaignMap(draw,file,most=Infinity,words={}){
-  const named={...terms,...words}
+export function campaignMap(draw,file,most=Infinity){
   let data,loading,focus=null,buttons=[]
   const at=[0,0,0]
   function load(){
-    return loading??=read('campaigns/'+file).then(({sides,campaigns})=>{
-      data={sides,campaigns:campaigns.map(c=>{
+    return loading??=read('campaigns/'+file).then(({sides,campaigns,title})=>{
+      data={title,sides,campaigns:campaigns.map(c=>{
         const courses=c.routes.map(r=>shape(r.at(-1),1000)),lane=lanes(courses.map(r=>r.points))
         return {...c,routes:c.routes.map(([side,kind,years,en,de,when,wann],n)=>{
           const route=courses[n],line=smooth(route.points)
@@ -166,7 +162,7 @@ export function campaignMap(draw,file,most=Infinity,words={}){
   // One button for each campaign and a key to the colours.
   function controls(host,api){
     const german=Number(language==='de'),make=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text})
-    const list=make('div'),key=make('div'),heading=make('div',named.heading[german])
+    const list=make('div'),key=make('div'),heading=make('div',data.title?.[german]||(german?'Feldzüge':'Campaigns'))
     heading.className='atlasHeading';list.className='campaigns';key.className='campaignKey'
     buttons=[null,...data.campaigns].map(campaign=>{
       const b=make('button',campaign?campaign.name[german]:german?'Alle':'All')
@@ -184,7 +180,7 @@ export function campaignMap(draw,file,most=Infinity,words={}){
     list.append(...buttons)
     key.append(...Object.values(data.sides).map(([colour,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',colour);return s}))
     const kinds=new Set(data.campaigns.flatMap(c=>c.routes.map(r=>r.kind)))
-    key.append(make('small',Object.keys(signs).filter(k=>kinds.has(k)).map(k=>signs[k]+' '+named[k][german]).join('   ')))
+    key.append(make('small',[['a','━▶ Advance','━▶ Vormarsch'],['r','╍▶ Retreat','╍▶ Rückzug'],['j','━▶ Journey or trade','━▶ Reise oder Handel'],['s','┈▶ By sea','┈▶ Zur See'],['l','━ ━▶ By air','━ ━▶ Aus der Luft'],['f','━━ Front','━━ Front']].filter(k=>kinds.has(k[0])).map(k=>k[1+german]).join('   ')))
     host.append(heading,list,key)
   }
   return {load,base,places,controls}

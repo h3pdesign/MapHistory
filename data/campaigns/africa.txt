@@ -1,0 +1,53 @@
+# Chapters of the map of African kingdoms: campaigns, pilgrimages and trade.
+# Routes join places named by inscriptions, chronicles and excavations. The course between them is approximate.
+title | Chapters | Kapitel
+side K | #7a2f8a | Kush and Nubia | Kusch und Nubien
+side E | #2f6b3a | Aksum and Ethiopia | Aksum und Äthiopien
+side W | #b3541e | Ghana, Mali and Songhai | Ghana, Mali und Songhai
+side S | #1f6f78 | Swahili Coast and Zimbabwe | Swahiliküste und Simbabwe
+side X | #7a1f1f | Armies from outside | Heere von außen
+
+= pharaohs | -760--656 | 32,24.5,5 | Kush rules Egypt | Kusch beherrscht Ägypten
+K a -750--727 | Piye marches to the Delta | Pije zieht ins Delta | c. 727 BCE | um 727 v. Chr. | Napata 31.82,18.53; Kawa 30.53,19.1; Dukki Gel 30.41,19.61; Abu Simbel 31.63,22.34; Elephantine 32.89,24.09; Thebes 32.64,25.7; Hermopolis 30.8,27.78; Memphis 31.25,29.85; Athribis 31.19,30.47
+K a -701--701 | Kushite and Egyptian army to Eltekeh | Kuschiten und Ägypter nach Elteke | 701 BCE | 701 v. Chr. | Memphis 31.25,29.85; Pelusium 32.55,31.04; Raphia 34.24,31.29; Eltekeh 34.77,31.88
+X a -674--671 | Esarhaddon takes Memphis | Asarhaddon nimmt Memphis | 671 BCE | 671 v. Chr. | Raphia 34.24,31.29; - 33.4,30.6; Ishkhupri 32.3,30.55; Memphis 31.25,29.85
+K r -671--664 | Taharqo falls back | Taharqa weicht zurück | 671–664 BCE | 671–664 v. Chr. | Memphis 31.25,29.85; Hermopolis 30.8,27.78; Thebes 32.64,25.7; Elephantine 32.89,24.09; Abu Simbel 31.63,22.34; Dukki Gel 30.41,19.61; Napata 31.82,18.53
+K a -664--663 | Tanwetamani retakes Memphis | Tanotamun erobert Memphis zurück | 664 BCE | 664 v. Chr. | Napata 31.82,18.53; Dukki Gel 30.41,19.61; Abu Simbel 31.63,22.34; Elephantine 32.89,24.09; Thebes 32.64,25.7; Memphis 31.25,29.85
+X a -663--663 | Assyrians reach Thebes | Assyrer erreichen Theben | 663 BCE | 663 v. Chr. | Memphis 31.25,29.85; Hermopolis 30.8,27.78; Thebes 32.64,25.7
+
+= meroe | -593-350 | 33,20,6 | Meroë and its neighbours | Meroe und seine Nachbarn
+X a -593--591 | Psamtik II invades Kush | Psammetich II. greift Kusch an | 593 BCE | 593 v. Chr. | Elephantine 32.89,24.09; Abu Simbel 31.63,22.34; Dukki Gel 30.41,19.61; Napata 31.82,18.53
+K a -25--25 | Kushite raid on Aswan | Kuschiten überfallen Assuan | c. 25 BCE | um 25 v. Chr. | Meroë 33.75,16.94; - 33.3,19.4; Qasr Ibrim 31.99,22.65; Philae 32.88,24.02
+X a -24--22 | Petronius marches on Napata | Petronius zieht nach Napata | c. 24 BCE | um 24 v. Chr. | Philae 32.88,24.02; Dakka 32.76,23.18; Qasr Ibrim 31.99,22.65; Dukki Gel 30.41,19.61; Napata 31.82,18.53
+E a 340-350 | Ezana marches against Meroë | Ezana zieht gegen Meroe | c. 350 | um 350 | Aksum 38.72,14.13; - 36.9,14.6; Atbara 35,16.6; Meroë 33.75,16.94
+
+= redsea | 50-575 | 41,15,7.5 | Aksum and the Red Sea | Aksum und das Rote Meer
+E j | Ivory road to Adulis | Elfenbeinstraße nach Adulis | from the 1st century | ab dem 1. Jh. | Aksum 38.72,14.13; Yeha 39.02,14.28; Matara 39.43,14.68; Qohaito 39.42,14.87; Adulis 39.66,15.26
+E s 50-575 | Ships to Roman Egypt | Schiffe ins römische Ägypten | from the 1st century | ab dem 1. Jh. | Adulis 39.66,15.26; - 39.2,17.5; - 37.6,20.6; Berenike 35.47,23.91; Myos Hormos 34.24,26.16
+E s 525-525 | Kaleb crosses to Himyar | Kaleb setzt nach Himyar über | 525 | 525 | Adulis 39.66,15.26; - 41.3,14.6; Mocha 43.25,13.32
+E a 525-525 | Advance to Zafar | Vormarsch nach Zafar | 525 | 525 | Mocha 43.25,13.32; Zafar 44.4,14.21
+
+= nubia | 640-1323 | 32,23,6 | Christian Nubia | Das christliche Nubien
+X a 651-652 | Arab army before Dongola | Arabisches Heer vor Dongola | 651–652 | 651–652 | Fustat 31.23,30.01; Aswan 32.89,24.09; Qasr Ibrim 31.99,22.65; Faras 31.47,22.2; Dongola 30.74,18.22
+X a 1276-1276 | Mamluk campaign | Feldzug der Mamluken | 1276 | 1276 | Cairo 31.26,30.05; Qus 32.76,25.92; Aswan 32.89,24.09; Faras 31.47,22.2; Dongola 30.74,18.22
+
+= mali | 1050-1433 | -2,20,3.2 | Ghana and Mali | Ghana und Mali
+X a 1054-1076 | Almoravids against Ghana | Almoraviden gegen Ghana | c. 1054–1076 | um 1054–1076 | Azougui -13.1,20.55; Aoudaghost -10.41,17.42; Koumbi Saleh -7.97,15.76
+W a 1235-1240 | Sundiata defeats Soso and takes Ghana | Sundiata besiegt Soso und nimmt Ghana | 1235–1240 | 1235–1240 | Niani -8.38,11.38; Kirina -8,12.3; Koumbi Saleh -7.97,15.76
+W j 1324-1324 | Mansa Musa’s pilgrimage | Pilgerfahrt des Mansa Musa | 1324 | 1324 | Niani -8.38,11.38; Oualata -7.02,17.3; Taghaza -5.01,23.6; Tuat -0.29,27.87; Ghadames 9.5,30.13; - 20,30.6; Cairo 31.26,30.05; Aqaba 35,29.53; Medina 39.61,24.47; Mecca 39.83,21.42
+W j 1325-1325 | Return by Gao and Timbuktu | Rückweg über Gao und Timbuktu | 1325 | 1325 | Cairo 31.26,30.05; - 20,29.6; Ghadames 9.5,30.13; Tadmekka 1.11,18.77; Gao -0.05,16.27; Timbuktu -3.01,16.77; Niani -8.38,11.38
+
+= songhai | 1464-1612 | -1.5,21,3.8 | Songhai | Songhai
+W a 1468-1473 | Sonni Ali takes Timbuktu and Djenné | Sonni Ali nimmt Timbuktu und Djenné | 1468–1473 | 1468–1473 | Gao -0.05,16.27; Timbuktu -3.01,16.77; - -4.2,15; Djenné -4.55,13.91
+X a 1590-1591 | Moroccan army crosses the Sahara | Marokkanisches Heer durchquert die Sahara | Oct 1590 – Mar 1591 | Okt. 1590 – März 1591 | Marrakesh -7.99,31.63; Draa valley -5.84,30.33; Taghaza -5.01,23.6; Taoudenni -3.95,22.63; - -1.9,17.4; Tondibi -0.23,16.65; Gao -0.05,16.27
+
+= swahili | 900-1510 | 39,-12,3.4 | Gold of Zimbabwe, ships of Kilwa | Gold aus Simbabwe, Schiffe aus Kilwa
+S j 1100-1450 | Gold to the coast | Gold zur Küste | 12th–15th century | 12.–15. Jh. | Great Zimbabwe 30.93,-20.27; - 32.6,-20.4; Sofala 34.72,-20.15
+S s 1100-1500 | Coastal ships to Kilwa | Küstenschiffe nach Kilwa | 12th–15th century | 12.–15. Jh. | Sofala 34.72,-20.15; - 37.6,-18.4; Mozambique 40.75,-15.04; - 41,-11.5; Kilwa 39.52,-8.98
+S s 1000-1500 | Monsoon voyage to Arabia | Mit dem Monsun nach Arabien | 11th–15th century | 11.–15. Jh. | Kilwa 39.52,-8.98; Mombasa 39.67,-4.06; - 42.5,-0.6; Mogadishu 45.34,2.04; - 51.6,9.5; - 50,12.8; Aden 45.04,12.79
+X s 1505-1505 | Almeida’s fleet | Almeidas Flotte | 1505 | 1505 | - 41.5,-14; Kilwa 39.52,-8.98; - 40.6,-6.5; Mombasa 39.67,-4.06
+
+= horn | 1270-1543 | 40.5,10.5,8 | Ethiopia and Adal | Äthiopien und Adal
+X a 1529-1535 | Ahmad al-Ghazi’s campaigns | Feldzüge des Ahmad al-Ghazi | 1529–1535 | 1529–1535 | Harar 42.13,9.31; Shimbra Kure 39.1,8.6; Debre Libanos 38.85,9.71; Lalibela 39.05,12.04; Aksum 38.72,14.13
+X s 1541-1541 | Portuguese ships to Massawa | Portugiesische Schiffe nach Massawa | 1541 | 1541 | - 43.2,12.7; - 41.6,14.6; Massawa 39.46,15.61
+E a 1541-1543 | Portuguese and Ethiopians to Wayna Daga | Portugiesen und Äthiopier nach Wayna Daga | 1541–1543 | 1541–1543 | Massawa 39.46,15.61; Debarwa 38.84,15.1; Wofla 39.5,12.5; Semien 38.2,13.2; Wayna Daga 37.7,12.2

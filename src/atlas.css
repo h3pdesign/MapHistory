@@ -21,7 +21,7 @@
 .isGlobe .atlasSurface{filter:drop-shadow(0 0 18px #76dedc30) drop-shadow(0 16px 36px #00131aad)}
 .windRose{position:absolute;top:17px;left:20px;pointer-events:none;color:#fff;opacity:.9;filter:drop-shadow(0 1px 3px #0e2730b0)}
 .windRose svg{width:63px;height:74px;stroke:currentColor;fill:none;stroke-width:.7;font:11px var(--serif)}
-.atlasZoom.card,#atlas .atlasZoom{position:absolute;bottom:40px;right:20px;overflow:hidden;background:#fff;color:var(--text);border:0;border-radius:10px;box-shadow:var(--floating)}
+.atlasZoom.card,#atlas .atlasZoom{position:absolute;z-index:2;bottom:40px;right:20px;overflow:hidden;background:#fff;color:var(--text);border:0;border-radius:10px;box-shadow:var(--floating)}
 .atlasZoom button{width:40px;height:40px}
 .atlasZoom button+button{border-top:1px solid var(--line);border-radius:0}
 .mapFoot{position:absolute;bottom:12px;left:12px;font-size:11px;color:#fff;background:#0d2b35b8;padding:3px 8px;border-radius:6px;pointer-events:none}
