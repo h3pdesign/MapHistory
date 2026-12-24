@@ -4,6 +4,7 @@ import {SEA,rounded} from './curve.js'
 import {expeditions,journey,loadExpedition} from './catalogue.js'
 import {pieces,yearsOf} from './periodMap.js'
 import {language} from './i18n.js'
+import {trail,writeAlong} from './routeLabels.js'
 
 // Overseas empires: possessions, posts and trade lanes that change with the timeline, below dated voyages
 // and conquests. Each empire has a button to show or hide it.
@@ -187,9 +188,12 @@ export function colonialMap(draw,folder){
     if(size<400)names(map.names,letters)
     posts(1,1)
     ctx.textAlign='left'
-    ctx.font=`italic 600 11.5px ${serif}`
+    const beside=`italic 600 11.5px ${serif}`
     for(const row of journeys(view)){
-      const near=(row.path||[]).filter(seen),name=row[language],wide=ctx.measureText(name).width
+      const near=(row.path||[]).filter(seen)
+      if(!near.length||writeAlong(ctx,view,taken,trail(row.path,place,globe,size),row.about))continue
+      ctx.font=beside
+      const name=row[language],wide=ctx.measureText(name).width
       for(const part of [.5,.3,.7,.1,.9]){
         const piece=near[Math.floor(part*near.length)]
         if(!piece)break
@@ -203,9 +207,10 @@ export function colonialMap(draw,folder){
         break
       }
     }
-    if(size>4&&!view.together){
+    if(!view.together){
       for(const l of lanes(years,year)){
-        if(!seen(l))continue
+        if(!seen(l)||writeAlong(ctx,view,taken,trail([l],place,globe,size),l.about,{colour:l.slaves?ink.slave:map.powers[l.power][0]})||size<=4)continue
+        ctx.font=beside
         const v=vectors(l,globe),turn=place.turn?.(l),name=t(l.en,l.de),wide=ctx.measureText(name).width
         for(const part of [.5,.4,.6,.3,.7,.2,.8]){
           place(v,Math.round(part*(v.length/3-1))*3,at,turn)
