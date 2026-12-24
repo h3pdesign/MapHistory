@@ -28,8 +28,11 @@ test('prefers the record of the same name, then the same spot',()=>{
 test('says which kind of date is known',()=>{
   assert.equal(townLine([0,0,'',[['f',-753,9,0,'g']]]),'Founded 753 BCE')
   assert.equal(townLine([0,0,'',[['m',1200,7,1,'Q1']]]),'First recorded about 12th century')
-  assert.equal(townLine([0,0,'',[['s',-30,300,0,'p1']]]),'Known from the period 30 BCE to 300 CE')
-  assert.equal(townLine([0,0,'',[['s',-550,-330,0,'p1']]]),'Known from the period 550–330 BCE')
+  assert.equal(townLine([0,0,'',[['s',-30,300,0,'p1']]]),'Known since Roman imperial times (30 BCE to 300 CE); founding date not known')
+  assert.equal(townLine([0,0,'',[['s',-550,-330,0,'p1']]]),'Known since Classical times (550–330 BCE); founding date not known')
+  assert.equal(townLine([30,0,'',[['s',-330,-30,0,'p1']]]),'Known since Hellenistic times (330–30 BCE); founding date not known')
+  assert.equal(townLine([10,0,'',[['s',-330,-30,0,'p1']]]),'Known since the later Roman Republic (330–30 BCE); founding date not known')
+  assert.equal(townLine([10,0,'',[['c',-180,9,0,'p1'],['s',-330,-30,0,'p1']]]),'Roman colony since 180 BCE')
   assert.equal(townLine([0,0,'',[['k',-2300,-1900,1,'c']]]),'Radiocarbon dates about 2300–1900 BCE')
   assert.equal(townLine([0,0,'',[['k',-1400,-1400,1,'c']]]),'Radiocarbon dates about 1400 BCE')
   assert.equal(townLine([0,0,'',[['t',-150,800,0,'c']]]),'Heyday 150 BCE to 800 CE')
@@ -54,7 +57,7 @@ test('records are complete and small',()=>{
     for(const [lon,lat,name,dates,today] of JSON.parse(text)){
       assert.ok(Math.floor(lon/10)===x&&Math.floor(lat/10)===y&&name,file)
       for(const [kind,year,precision,about,source] of dates){
-        assert.ok('fhimedktrsb'.includes(kind)&&year&&year<2030&&source,name)
+        assert.ok('fhimedktcrbs'.includes(kind)&&year&&year<2030&&source,name)
         assert.ok('sitk'.includes(kind)?precision>=year:[6,7,8,9].includes(precision),name+precision)
         assert.ok(about===0||about===1,name)
       }

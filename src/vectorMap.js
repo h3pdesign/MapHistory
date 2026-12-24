@@ -140,6 +140,8 @@ export function begin(ctx,view){
     const r=item.reach*size+4
     return at[2]>-.3&&at[0]>-r&&at[0]<w+r&&at[1]>-r&&at[1]<h+r
   }
+  // Points closer than this to the last one are left out. While the globe moves, a coarser line does.
+  const least=view.moving?2:.8
   // Which edges of the view a point lies beyond. Points in a row that all lie beyond
   // one edge add nothing to the picture, so only the last of them is kept.
   const beyond=()=>(at[0]<-20?1:at[0]>w+20?2:0)|(at[1]<-20?4:at[1]>h+20?8:0)
@@ -153,7 +155,7 @@ export function begin(ctx,view){
       const edge=solid?beyond():0
       if(open&&edge&side){x=at[0];y=at[1];side&=edge;held=true;continue}
       if(!open)ctx.moveTo(at[0],at[1])
-      else if(!held&&i<last&&Math.abs(at[0]-x)+Math.abs(at[1]-y)<.8)continue
+      else if(!held&&i<last&&Math.abs(at[0]-x)+Math.abs(at[1]-y)<least)continue
       else{
         if(held)ctx.lineTo(x,y)
         ctx.lineTo(at[0],at[1])
@@ -171,7 +173,7 @@ export function begin(ctx,view){
       if(at[2]<0){const k=s/(Math.hypot(at[0]-cx,at[1]-cy)||1);at[0]=cx+(at[0]-cx)*k;at[1]=cy+(at[1]-cy)*k}
       const edge=beyond()
       if(!first&&edge&side){x=at[0];y=at[1];side&=edge;held=true;continue}
-      if(!first&&!held&&Math.abs(at[0]-x)+Math.abs(at[1]-y)<.8)continue
+      if(!first&&!held&&Math.abs(at[0]-x)+Math.abs(at[1]-y)<least)continue
       else{
         if(held)ctx.lineTo(x,y)
         if(first){ctx.moveTo(at[0],at[1]);startX=at[0];startY=at[1]}
