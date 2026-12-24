@@ -27,7 +27,7 @@ function covers(over,under){
 export function active(all,[from,to]){
   if(to-from>LONG)return []
   const years=[Math.max(from,to-REACH),to],gap=m=>Math.max(0,to-spanOf(m)[1]),full=[]
-  const found=all.filter(m=>overlaps(spanOf(m),years)).sort((a,b)=>gap(a)-gap(b))
+  const found=all.filter(m=>!m.joined&&overlaps(spanOf(m),years)).sort((a,b)=>gap(a)-gap(b))
   return found.map(map=>{
     const whole=!full.some(other=>gap(other)<gap(map)&&covers(other,map)),[first,last]=spanOf(map)
     if(whole)full.push(map)

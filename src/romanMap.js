@@ -1,20 +1,25 @@
 import {campaignMap} from './campaignMap.js'
 import {romanPhases} from './romanPhases.js'
+import {phoeniciaMap} from './phoeniciaMap.js'
 import {begin,free as clear,read,shape,strength,vector,vectors} from './vectorMap.js'
 
 // The Roman Empire around 200 CE as lines and labels, so it stays sharp at every zoom. When the visible
 // years end between 91 BCE and 284 CE, the map shows the territory of that time instead.
+// For earlier years it shows the map of the Phoenicians, Greeks and Carthage with the Punic Wars.
 // scripts/rome.py builds the data.
 const tints=['#c98a63','#8faa6c','#d6b85f','#7fa48f','#b78fa6']
 const ink={main:'#8c2f1c',minor:'#9a5a38',edge:'#a02a1f',border:'#5d4034',wall:'#33241d',text:'#33211a',province:'#6b2f20',halo:'#fbf5e4'}
 // Screen pixels per degree from which each class of place appears.
 const steps=[5,15,34,75,150]
+const punic=['punic1','barcids','hannibal','punic2','punic3']
+// That map ends in 146 BCE.
+export const before=years=>years&&years[1]<-91?years.map(y=>Math.min(y,-146)):null
 export function romanMap(draw){
   let map,detail,loading,wanted=false
-  const phases=romanPhases(draw),routes=campaignMap(draw,'rome')
+  const phases=romanPhases(draw),routes=campaignMap(draw,'rome'),early=phoeniciaMap(draw)
   const at=[0,0,0],spot=new Float32Array(3)
   function load(){
-    return loading??=Promise.all([read('rome/map'),routes.load()]).then(([data])=>{
+    return loading??=Promise.all([read('rome/map'),routes.load(),early.load()]).then(([data])=>{
       map={
         provinces:data.provinces.map(([name,lon,lat,tint,rings])=>({name:name.toUpperCase(),at:[lon,lat],tint,rings:rings.map(r=>shape(r,1000))})),
         borders:data.borders.map(b=>shape(b,1000,1)),
@@ -36,7 +41,10 @@ export function romanMap(draw){
   // Land, borders and roads. These lie below routes and events.
   function base(ctx,view){
     if(!map)return
-    const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),phase=phases.pick(view.years),year=phase?.year??200
+    routes.settle(view.years);early.campaigns.settle(view.years)
+    const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),phase=phases.pick(view.years),past=before(view.years)
+    if(past)return early.base(ctx,{...view,years:past})
+    const year=phase?.year??200
     if(size>26)refine()
     const fine=size>26&&detail
     ctx.save()
@@ -82,6 +90,8 @@ export function romanMap(draw){
   // Province names, towns, forts and legionary bases. Names keep clear of the boxes already in use.
   function places(ctx,view,boxes=[]){
     if(!map)return
+    const past=before(view.years)
+    if(past)return early.places(ctx,{...view,years:past},boxes)
     const {size,place}=begin(ctx,view),{globe,w,h}=view,solid=strength(view.alpha),phase=phases.pick(view.years),year=phase?.year??200
     if(phase?.close)routes.places(ctx,view,boxes)
     ctx.save()
@@ -152,7 +162,7 @@ export function romanMap(draw){
     ctx.restore()
   }
   function controls(host,api){
-    routes.controls(host,api)
+    routes.controls(host,api,{guests:[[early.campaigns,punic]]})
     phases.key(host)
   }
   return {load,base,places,controls}

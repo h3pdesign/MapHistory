@@ -17,6 +17,7 @@ import {relatedTo} from './related.js'
 //   box       west, south, east, north of what it draws. Maps outside the view do not load there
 //   land      box of its borders, if its routes reach much further
 //   routes    its file in public/campaigns, if any. Its routes stay when a later map replaces the borders
+//   joined    true for a map that shows several others. The view of all maps leaves it out
 //   related   ids of maps or regions that belong to it, such as the next war. One of the two files is enough:
 //             the history panel links both ways. Ids of files still to come are left out until they exist
 //   load      gives a function (draw)=>({load,base,places}), see siteMap.js and romanMap.js.
@@ -32,9 +33,8 @@ export const maps=entries.filter(m=>m.load)
 export const groups={ancient:['Antiquity','Antike'],medieval:['Middle Ages','Mittelalter'],modern:['Modern era','Neuzeit']}
 // Regions in groups: wide ones first, then by period.
 const era=({group,year})=>group||(year<500?'ancient':year<1500?'medieval':'modern')
-const greek={id:'greece',year:-800,span:[-800,-146],area:{id:'G',name:['Greek world','Griechische Welt'],view:[26,37,5]}}
-export const related=id=>relatedTo([greek,...entries],id)
-const dated=[greek,...entries.filter(m=>m.area)].sort((a,b)=>a.year-b.year)
+export const related=id=>relatedTo(entries,id)
+const dated=entries.filter(m=>m.area)
 export const areaGroups=[
   {name:['Overview','Überblick'],areas:[
     {id:'A',name:['All regions','Alle Regionen'],view:[20,36,2],years:[100,200]},
