@@ -36,9 +36,9 @@ struct AtlasTV: View {
                 .overlay(alignment:.bottomTrailing) {if !full {credit}}
                 .mapRemote(full) { model.camera.nudge($0,$1) } select: {
                     let projection=WorldProjection(size:stage,view:model.camera.view,gain:model.gain)
-                    if !model.pick(projection) {
-                        if model.camera.target.zoom>=model.camera.closest*0.99 {model.home()} else {model.camera.zoom(by:model.camera.target.zoom>60 ? 2.5:1.7)}
-                    }
+                    if model.pick(projection) {return}
+                    let closer={ @MainActor in if model.camera.target.zoom>=model.camera.closest*0.99 {model.home()} else {model.camera.zoom(by:model.camera.target.zoom>60 ? 2.5:1.7)} }
+                    if model.chart.vector,!model.discovery {DrawnMap.shared.pick { hit in if hit {model.closeEvent()} else {closer()} }} else {closer()}
                 } hold: {
                     model.camera.zoom(by:model.camera.target.zoom>100 ? 0.4:1/1.7)
                 } exit: {full=false}
@@ -52,7 +52,7 @@ struct AtlasTV: View {
             model.tick(dt,input)
         }
         .onAppear {model.start()}
-        .onDisappear {model.playing=false;Music.shared.stop()}
+        .onDisappear {model.playing=false;DrawnMap.shared.closeCard()}
         .onPlayPauseCommand {model.toggle()}
         .onExitCommand(perform:model.tour != nil && !full ? { model.endTour() }:nil)
         .onChange(of:model.discovery) {tab=0}
@@ -64,13 +64,14 @@ struct AtlasTV: View {
             tr("Arrows move · Select opens or zooms in · Hold to zoom out · Back to return","Pfeile bewegen · Auswahl öffnet oder vergrößert · Halten verkleinert · Zurück")
     }
     private var credit:some View {
-        Text((model.chart.id.isEmpty ? "":model.chart.credit+" · ")+"Natural Earth"+(model.shown.isEmpty ? "":tr(" · Schematic routes"," · Schematische Routen")))
-            .font(.system(size:19)).foregroundStyle(.white.opacity(0.85)).padding(.horizontal,14).padding(.vertical,6)
-            .background(Color.night.opacity(0.6),in:Capsule()).padding(16)
+        Text((model.chart.id.isEmpty ? "":(model.chart.vector && !DrawnMap.shared.credit.isEmpty ? DrawnMap.shared.credit:model.chart.credit)+" · ")+"Natural Earth"+(model.shown.isEmpty ? "":tr(" · Schematic routes"," · Schematische Routen")))
+            .font(.system(size:19)).foregroundStyle(.white.opacity(0.9)).lineLimit(2).multilineTextAlignment(.trailing)
+            .padding(.horizontal,14).padding(.vertical,6)
+            .background(Color.night.opacity(0.65),in:RoundedRectangle(cornerRadius:14)).padding(16).padding(.leading,300)
     }
     private var header:some View {
         VStack(alignment:.leading,spacing:16) {
-            Text(model.discovery ? "Discovering the World":tr("History of the World","Weltgeschichte")).font(.system(size:36,weight:.bold))
+            PageTitle(title:model.discovery ? "Discovering the World":tr("History of the World","Weltgeschichte"),tr:tr)
             HStack(spacing:12) {
                 Button(model.discovery ? tr("Journeys","Reisen"):tr("Events","Ereignisse")) {tab=0}.buttonStyle(.tv(on:tab==0))
                 if model.discovery && model.tour==nil {
@@ -87,6 +88,8 @@ struct AtlasTV: View {
             EventCard(event:event,group:model.group,tr:tr,interactive:!full) { model.choose($0,near:model.group,centre:false) } follow: {
                 if let e=model.expeditions.first(where:{ $0.id==event.route }) {model.play([e])}
             } close: {model.closeEvent()}
+        }else if !model.discovery,let part=DrawnMap.shared.card {
+            PlaceCard(part:part,tr:tr,interactive:!full)
         }else if model.discovery,model.tour==nil,let i=model.station,model.stations.indices.contains(i) {
             let (route,stop)=model.stations[i]
             StopCard(stop:stop,journey:route.map { tr($0.expedition.title) } ?? tr("Georg Forster’s life","Georg Forsters Leben"),color:model.color(route?.id ?? "life"),tr:tr)
@@ -102,19 +105,17 @@ private struct AtlasMap: View {
     let crosshair:Bool
     @AppStorage("languageDE") private var de=Lang.preferred
     @AppStorage(BattleTone.key) private var tone=""
+    @Environment(\.displayScale) private var scale
+    @State private var size=CGSize.zero
     var body: some View {
+        let frame=model.frame(size:size,scale:scale,german:de) { EventLayout(model,$0,german:de,crosshair:crosshair).boxes }
         let tour=model.tour,sample=tour.map { $0.track.sample($0.time) }
         let routes=model.visibleRoutes,colors=Dictionary(uniqueKeysWithValues:routes.map { ($0.id,model.color($0.id)) })
-        let selected=model.selected,history = !model.discovery,groups=model.ranked.count,station=model.station
+        let history = !model.discovery,groups=model.ranked.count,station=model.station
         WorldMap(camera:model.camera,chart:model.chart,opacity:model.opacity,gain:model.gain,tone:history ? .named(tone):nil) { ctx,projection in
-            let layer=model.chart.vector ? DrawnMaps.shared.layer(model.chart.id,projection,alpha:model.opacity):nil
-            if projection.view.zoom>1.8,model.chart.id.isEmpty || model.chart.vector || model.opacity<0.3 {
-                let ground=history ? BattleTone.named(tone).globe:[]
-                var ctx=ctx
-                if model.chart.id=="egypt",layer != nil,let own=EgyptPainter.river(projection) {ctx.clip(to:own,options:.inverse)}
-                Rivers.draw(&ctx,projection,color:ground.isEmpty ? Color(hex:"#2f7480"):Color(red:Double(ground[3].x)*0.8,green:Double(ground[3].y)*0.8,blue:Double(ground[3].z)*0.8))
+            if projection.view.zoom>1.8,!model.chart.vector,model.chart.id.isEmpty || model.opacity<0.3 {
+                Rivers.draw(&ctx,projection,color:Color(hex:history ? BattleTone.river ?? "#2f7480":"#2f7480"))
             }
-            layer?.base(&ctx)
             func stroke(_ legs:[Leg],_ color:Color,_ width:Double) {
                 for leg in legs {
                     let path=projection.path(leg.points)
@@ -135,21 +136,16 @@ private struct AtlasMap: View {
             }else {
                 for route in routes {stroke(route.legs,colors[route.id] ?? .accent,routes.count>12 ? 2.5:3.5)}
                 if history {
-                    let boxes=groups>0 ? events(&ctx,projection,selected):[]
-                    layer?.places(&ctx,boxes)
+                    if groups>0 {events(&ctx,EventLayout(model,projection,german:de,crosshair:crosshair))}
                 }else {
-                    layer?.places(&ctx,[])
                     let all=model.stations
                     stops(ctx:&ctx,projection,all.enumerated().map { ($1.stop,colors[$1.route?.id ?? ""] ?? Color(hex:"#536375"),$0==station) },names:routes.count<4 || projection.view.zoom>2)
                 }
             }
             if crosshair {drawCrosshair(&ctx,projection.size)}
         }
-        .onChange(of:model.chart.id,initial:true) {if model.chart.vector {DrawnMaps.shared.load(model.chart.id)}}
-        .onChange(of:model.chart.vector && model.camera.view.zoom>4 ? model.chart.id:"",initial:true) { _,id in
-            // The finer courses take a moment to read, so ask for them a little ahead.
-            if !id.isEmpty {DrawnMaps.shared.refine(id)}
-        }
+        .onGeometryChange(for:CGSize.self) { $0.size } action: { size=$0 }
+        .onChange(of:frame,initial:true) { _,frame in if let frame {DrawnMap.shared.draw(frame)} }
     }
     private func mark(_ ctx:inout GraphicsContext,at p:CGPoint,size:Double,color:Color,icon:String,ring:Color?=nil) {
         let box=CGRect(x:p.x-size/2,y:p.y-size/2,width:size,height:size)
@@ -162,24 +158,23 @@ private struct AtlasMap: View {
         ctx.draw(image,in:CGRect(x:p.x-image.size.width*k/2,y:p.y-image.size.height*k/2,width:image.size.width*k,height:image.size.height*k))
     }
     /// Groups show their count in a ring split by topic. Minor events are plain dots. Sizes follow the web at one and a half times.
-    /// Returns the areas in use, so that the names of the Roman map keep clear of them.
-    private func events(_ ctx:inout GraphicsContext,_ projection:WorldProjection,_ selected:Event?)->[CGRect] {
-        var shown:[(p:CGPoint,event:Event,half:Double,weight:Double,chosen:Bool)]=[]
-        for group in model.groups(projection).reversed() {
-            let active=selected.flatMap { s in group.items.first { $0.id==s.id } },event=active ?? group.items[0],count=group.items.count
-            guard let p=projection.point(active?.position ?? group.point),projection.visible(p,margin:30) else {continue}
-            let size=active != nil ? 40:count>1 ? 31+2.4*log2(Double(count)):[20.0,31,37][min(2,event.importance)]
-            shown.append((p,event,size/2,active != nil ? 1e9:Double(event.importance)*1e4+Double(count),active != nil))
-            if active != nil {continue}
-            if count>1 {ring(&ctx,p,size,group)}
-            else if event.importance==0 {dot(&ctx,p,size,EventKind.named(event.category).color)}
-            else {mark(&ctx,at:p,size:size,color:EventKind.named(event.category).color,icon:EventKind.named(event.category).icon)}
+    private func events(_ ctx:inout GraphicsContext,_ layout:EventLayout) {
+        for m in layout.marks where !m.chosen {
+            let kind=EventKind.named(m.event.category),size=2*m.half
+            if m.group.items.count>1 {ring(&ctx,m.p,size,m.group)}
+            else if m.event.importance==0 {dot(&ctx,m.p,size,kind.color)}
+            else {mark(&ctx,at:m.p,size:size,color:kind.color,icon:kind.icon)}
         }
-        if let s=shown.first(where:\.chosen) {
+        if let s=layout.marks.first(where:\.chosen) {
             let kind=EventKind.named(s.event.category)
             mark(&ctx,at:s.p,size:2*s.half,color:kind.color,icon:kind.icon,ring:.gold)
         }
-        return names(&ctx,projection,shown.sorted { $0.weight>$1.weight })
+        for name in layout.names {
+            let font=Font.system(size:EventLayout.letters,weight:name.bold ? .bold:.semibold)
+            let halo=ctx.resolve(Text(name.text).font(font).foregroundStyle(Color(hex:"#f7fbf4").opacity(0.85))),at=CGPoint(x:name.box.midX,y:name.box.midY)
+            for (dx,dy) in [(-2.0,0.0),(2,0),(0,-2),(0,2),(-1.4,-1.4),(1.4,1.4),(-1.4,1.4),(1.4,-1.4)] {ctx.draw(halo,at:CGPoint(x:at.x+dx,y:at.y+dy))}
+            ctx.draw(Text(name.text).font(font).foregroundStyle(Color(hex:"#16302a")),at:at)
+        }
     }
     private func dot(_ ctx:inout GraphicsContext,_ p:CGPoint,_ size:Double,_ color:Color) {
         let box=CGRect(x:p.x-size/2,y:p.y-size/2,width:size,height:size)
@@ -200,32 +195,6 @@ private struct AtlasMap: View {
         let n=group.items.count
         ctx.draw(Text(n>999 ? "999+":"\(n)").font(.system(size:n>99 ? 15:17,weight:.bold)).foregroundStyle(Color.ink),at:p)
     }
-    /// Names the places of the most important markers wherever the text fits.
-    private func names(_ ctx:inout GraphicsContext,_ projection:WorldProjection,_ shown:[(p:CGPoint,event:Event,half:Double,weight:Double,chosen:Bool)])->[CGRect] {
-        let size=projection.size
-        var boxes=shown.map { CGRect(x:$0.p.x-$0.half-3,y:$0.p.y-$0.half-3,width:2*$0.half+6,height:2*$0.half+6) }
-        // Keep clear of the credit line.
-        boxes.append(CGRect(x:size.width-300,y:size.height-60,width:300,height:60))
-        if crosshair {boxes.append(CGRect(x:size.width/2-30,y:size.height/2-30,width:60,height:60))}
-        for s in shown {
-            if s.event.importance==0,projection.view.zoom<9,!s.chosen {continue}
-            let name=(de ? s.event.place[1]:s.event.place[0]).components(separatedBy:" · ")[0],short=name.count>24 ? name.prefix(23)+"…":Substring(name)
-            guard !short.isEmpty else {continue}
-            let font=Font.system(size:19,weight:s.chosen || s.event.importance==2 ? .bold:.semibold)
-            let label=ctx.resolve(Text(short).font(font).foregroundStyle(Color(hex:"#16302a"))),t=label.measure(in:size)
-            for (x,y) in [(s.p.x+s.half+8,s.p.y-t.height/2),(s.p.x-s.half-8-t.width,s.p.y-t.height/2),(s.p.x-t.width/2,s.p.y+s.half+4),(s.p.x-t.width/2,s.p.y-s.half-4-t.height)] {
-                let box=CGRect(x:x,y:y,width:t.width,height:t.height),room=box.insetBy(dx:-4,dy:0)
-                if room.minX<4 || room.maxX>size.width-4 || room.minY<4 || room.maxY>size.height-4 || boxes.contains(where:{ $0.intersects(room) }) {continue}
-                boxes.append(room)
-                let halo=ctx.resolve(Text(short).font(font).foregroundStyle(Color(hex:"#f7fbf4").opacity(0.85)))
-                for (dx,dy) in [(-2.0,0.0),(2,0),(0,-2),(0,2),(-1.4,-1.4),(1.4,1.4),(-1.4,1.4),(1.4,-1.4)] {ctx.draw(halo,in:box.offsetBy(dx:dx,dy:dy))}
-                ctx.draw(label,in:box)
-                break
-            }
-        }
-        return boxes
-    }
-
     /// Stops with place names fitted around each other.
     private func stops(ctx:inout GraphicsContext,_ projection:WorldProjection,_ list:[(stop:Stop,color:Color,active:Bool)],names:Bool) {
         let placed=list.compactMap { item in projection.point(item.stop.position).flatMap { projection.visible($0) ? (item,$0):nil } }
@@ -254,6 +223,57 @@ private struct AtlasMap: View {
     }
 }
 
+/// Where the events of a view and their names go. The drawn map keeps its own names clear of these boxes.
+@MainActor
+private struct EventLayout {
+    struct Mark {let p:CGPoint,event:Event,group:Cluster,half,weight:Double,chosen:Bool}
+    struct Name {let text:String,bold:Bool,box:CGRect}
+    static let letters=19.0
+    private static var sizes:[String:CGSize]=[:]
+    private static func measure(_ text:String,_ bold:Bool)->CGSize {
+        let key=(bold ? "b":"s")+text
+        if let ready=sizes[key] {return ready}
+        let size=(text as NSString).size(withAttributes:[.font:UIFont.systemFont(ofSize:letters,weight:bold ? .bold:.semibold)])
+        sizes[key]=size
+        return size
+    }
+    private(set) var marks:[Mark]=[]
+    private(set) var names:[Name]=[]
+    var boxes:[MapFrame.Box] {
+        marks.map { MapFrame.Box(left:$0.p.x-$0.half-3,top:$0.p.y-$0.half-3,right:$0.p.x+$0.half+3,bottom:$0.p.y+$0.half+3) }
+            + names.map { MapFrame.Box(left:$0.box.minX-4,top:$0.box.minY,right:$0.box.maxX+4,bottom:$0.box.maxY,text:$0.text) }
+    }
+
+    init(_ model:AtlasModel,_ projection:WorldProjection,german:Bool,crosshair:Bool) {
+        guard !model.ranked.isEmpty else {return}
+        let selected=model.selected,size=projection.size
+        for group in model.groups(projection).reversed() {
+            let active=selected.flatMap { s in group.items.first { $0.id==s.id } },event=active ?? group.items[0],count=group.items.count
+            guard let p=projection.point(active?.position ?? group.point),projection.visible(p,margin:30) else {continue}
+            let wide=active != nil ? 40:count>1 ? 31+2.4*log2(Double(count)):[20.0,31,37][min(2,event.importance)]
+            marks.append(Mark(p:p,event:event,group:group,half:wide/2,weight:active != nil ? 1e9:Double(event.importance)*1e4+Double(count),chosen:active != nil))
+        }
+        // Names of the places of the most important markers go wherever the text fits.
+        var taken=marks.map { CGRect(x:$0.p.x-$0.half-3,y:$0.p.y-$0.half-3,width:2*$0.half+6,height:2*$0.half+6) }
+        // Keep clear of the credit line.
+        taken.append(CGRect(x:size.width-300,y:size.height-60,width:300,height:60))
+        if crosshair {taken.append(CGRect(x:size.width/2-30,y:size.height/2-30,width:60,height:60))}
+        for s in marks.sorted(by:{ $0.weight>$1.weight }) {
+            if s.event.importance==0,projection.view.zoom<9,!s.chosen {continue}
+            let name=s.event.place[german ? 1:0].components(separatedBy:" · ")[0],short=name.count>24 ? name.prefix(23)+"…":name
+            guard !short.isEmpty else {continue}
+            let bold=s.chosen || s.event.importance==2,t=Self.measure(short,bold)
+            for (x,y) in [(s.p.x+s.half+8,s.p.y-t.height/2),(s.p.x-s.half-8-t.width,s.p.y-t.height/2),(s.p.x-t.width/2,s.p.y+s.half+4),(s.p.x-t.width/2,s.p.y-s.half-4-t.height)] {
+                let box=CGRect(x:x,y:y,width:t.width,height:t.height),room=box.insetBy(dx:-4,dy:0)
+                if room.minX<4 || room.maxX>size.width-4 || room.minY<4 || room.maxY>size.height-4 || taken.contains(where:{ $0.intersects(room) }) {continue}
+                taken.append(room)
+                names.append(Name(text:short,bold:bold,box:box))
+                break
+            }
+        }
+    }
+}
+
 // Panels ----------------------------------------------------------------------
 
 struct SearchField: View {
@@ -274,7 +294,21 @@ private struct EventBrowser: View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(alignment:.leading,spacing:10) {
-                    Choice(title:tr("Region","Region"),value:$model.area,options:AtlasModel.areas.map { ($0.id,tr($0.name)) })
+                    Choice(title:tr("Region","Region"),value:$model.area,groups:AtlasData.groups.map { (tr($0.name),$0.areas.map { ($0.id,tr($0.name)) }) })
+                    if let related=AtlasData.area(model.area)?.related,!related.isEmpty {
+                        Heading(text:tr("Related themes","Verwandte Themen"))
+                        Flow(spacing:10) {
+                            ForEach(related,id:\.id) { link in
+                                Button {model.area=link.id} label: {
+                                    HStack(spacing:8) {
+                                        if link.side<0 {Image(systemName:"chevron.left").font(.system(size:18))}
+                                        Text(tr(AtlasData.area(link.id)?.name ?? ["",""]))
+                                        if link.side>0 {Image(systemName:"chevron.right").font(.system(size:18))}
+                                    }
+                                }.buttonStyle(.tv)
+                            }
+                        }
+                    }
                     SearchField(prompt:tr("Event, person or place","Ereignis, Person oder Ort"),text:$model.eventQuery)
                     Flow(spacing:10) {
                         Button(tr("All","Alle")) {model.kind=""}.buttonStyle(.tv(on:model.kind.isEmpty))
@@ -285,6 +319,7 @@ private struct EventBrowser: View {
                         }
                     }.accessibilityElement(children:.contain).accessibilityLabel(tr("Topics","Themen"))
                     Switch(title:tr("Highlights only","Nur Höhepunkte"),on:$model.highlights)
+                    Switch(title:tr("Inventions","Erfindungen"),on:$model.inventions).disabled(model.area=="9")
                     Text("\(tr.number(model.rows.count)) \(tr("events","Ereignisse")) · \(tr.number(model.placeCount)) \(tr("places","Orte"))").font(.small).foregroundStyle(Color.quiet).padding(.vertical,6)
                     ForEach(model.rows) { event in
                         let kind=EventKind.named(event.category)
@@ -324,12 +359,11 @@ private struct MapSettings: View {
                     if let b=model.chart.bounds,model.tour==nil,!model.chart.id.isEmpty,WorldProjection(size:CGSize(width:1,height:1),view:model.camera.view,gain:0).point(Position(x:(b[0]+b[2])/2,y:50))==nil {
                         model.camera.fly(lon:15,lat:48,zoom:3)
                     }
-                }),options:Chart.all.map { ($0.id,tr($0.name)) })
-                if model.chart.id=="egypt" {
-                    Text(tr("Zoom in on Giza, Saqqara or Karnak to see the ground plans of pyramids and temples. River and lakes follow their modern course.","In Gizeh, Sakkara oder Karnak zeigt die Karte aus der Nähe die Grundrisse von Pyramiden und Tempeln. Fluss und Seen folgen dem heutigen Verlauf.")).font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
-                }
-                if model.chart.id=="rome200" {
-                    Text(tr("Red dots are leading cities, red squares legionary bases and outlined squares forts. Dashed roads are conjectured.","Rote Punkte sind bedeutende Städte, rote Quadrate Legionslager und umrandete Quadrate Kastelle. Gestrichelte Straßen sind vermutet.")).font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
+                }),groups:[("",[Chart.relief,.period].map { ($0.id,tr($0.name)) })]+(AtlasData.charts+[(name:["Old maps","Alte Karten"],charts:Chart.sheets)]).map { group in (tr(group.name),group.charts.map { ($0.id,tr($0.name)) }) })
+                if model.chart.vector {
+                    Switch(title:tr("Routes","Routen"),on:$model.routes)
+                    Switch(title:tr("Roads","Straßen"),on:$model.roads)
+                    if !model.discovery,let panel=DrawnMap.shared.panel {MapPartView(part:panel)}
                 }
                 if !model.discovery {TonePicker(tr:tr)}
                 Choice(title:tr("Opacity","Deckkraft"),value:$model.opacity,options:[0.25,0.5,0.6,0.75,1].map { ($0,"\(Int($0*100)) %") }).disabled(model.chart.id.isEmpty)
@@ -474,6 +508,9 @@ private struct EventCard: View {
             if interactive,!event.route.isEmpty {
                 Button(action:follow) {Label(tr("Follow the journey","Reise verfolgen"),systemImage:"play.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
             }
+            if interactive,let battle=BattleInfo.of(event) {
+                NavigationLink(value:Destination.battle(battle.id)) {Label(tr("Open the animated battle","Animierte Schlacht öffnen"),systemImage:"flag.2.crossed.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
+            }
             if group.count>1 {
                 Divider().padding(.vertical,4)
                 HStack {
@@ -512,6 +549,24 @@ private struct EventCard: View {
             Spacer(minLength:8)
             Text(other.date(tr)).monospacedDigit().opacity(0.7).lineLimit(1).fixedSize()
         }.font(.system(size:21)).frame(maxWidth:.infinity,alignment:.leading)
+    }
+}
+
+/// Card of a town or a route on the drawn map.
+private struct PlaceCard: View {
+    let part:MapPart
+    let tr:Lang
+    let interactive:Bool
+    var body: some View {
+        Card(tone:part.tone.map { Color(hex:$0) } ?? .accent) {
+            if interactive {
+                HStack {
+                    Spacer()
+                    IconButton(title:tr("Close","Schließen"),icon:"xmark") {DrawnMap.shared.closeCard()}
+                }
+            }
+            MapPartView(part:part,interactive:interactive)
+        }.frame(width:560).focusSection()
     }
 }
 
@@ -619,7 +674,6 @@ private struct TourPlayer: View {
                     ProgressView(value:tour.time,total:max(1,tour.end)).tint(tour.ink)
                     Choice(title:tr("Speed","Tempo"),value:$model.speed,options:[(0.5,"½×"),(1,"1×"),(2,"2×"),(4,"4×")]).frame(width:220)
                     IconButton(title:tr("Follow position","Position folgen"),icon:"location.fill",on:model.follow) {model.follow.toggle()}
-                    IconButton(title:tr("Music","Musik")+" · The British Grenadiers",icon:"music.note",on:Music.shared.playing) {Music.shared.toggle()}
                     IconButton(title:tr("Back to the atlas","Zurück zum Atlas"),icon:"xmark") {model.endTour()}
                 }
                 HStack(alignment:.top,spacing:36) {

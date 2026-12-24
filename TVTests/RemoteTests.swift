@@ -65,29 +65,58 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:10))
     }
 
-    /// The Roman world opens with its own map, and leaves it when another region is chosen.
+    /// The website's own maps, drawn by its code. The Roman world opens with its map and the buttons that belong to it.
     func testRomanMap() {
-        let app=launch("history/2")
+        let app=launch("history/4")
         let credit=app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Itiner-e'")).firstMatch
         XCTAssertTrue(credit.waitForExistence(timeout:30))
         sleep(2)
         snapshot("Roman Empire")
         focus(app.buttons["Map"],.up,in:app)
         remote.press(.select)
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Red dots are'")).firstMatch.waitForExistence(timeout:10))
-        snapshot("Roman Empire settings")
+        XCTAssertTrue(app.buttons["Routes"].waitForExistence(timeout:10))
+        let campaign=app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Trajan'")).firstMatch
+        focus(campaign,.down,in:app)
+        let years=app.staticTexts.matching(NSPredicate(format:"label CONTAINS ' – '")).firstMatch,before=years.label
+        remote.press(.select)
+        sleep(3)
+        XCTAssertNotEqual(years.label,before)
+        snapshot("Roman campaign")
     }
 
-    /// Egypt opens with its own map, which goes down to the ground plans of the pyramids.
+    /// Close up, a city shows its plan. In full screen the crosshair opens the card of a town.
     func testEgyptMap() {
-        let app=launch("history",["-at","31.13,29.976,7000"])
+        let app=launch("history/3",["-at","31.13,29.976,7000"])
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'OpenStreetMap'")).firstMatch.waitForExistence(timeout:30))
         sleep(2)
         snapshot("Giza")
-        focus(app.buttons["Map"],.up,in:app)
+    }
+    func testTownCard() {
+        let app=launch("history",["-at","29.9,31.2,30","-find","zzz"])
+        focus(app.buttons["Full screen"],.up,in:app)
         remote.press(.select)
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Zoom in on Giza'")).firstMatch.waitForExistence(timeout:10))
-        snapshot("Giza settings")
+        XCTAssertTrue(app.descendants(matching:.any)["fullMap"].firstMatch.waitForExistence(timeout:10))
+        sleep(4)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Alexandria'")).firstMatch.waitForExistence(timeout:10))
+        snapshot("Town card")
+    }
+
+    func testMusic() {
+        let app=launch("",["-musicOn","NO"])
+        focus(app.buttons["Music off"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Music on"].waitForExistence(timeout:5))
+        snapshot("Music")
+        focus(app.buttons["history-entry"].firstMatch,.down,in:app)
+        focus(app.buttons["Egypt"],.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["On the Nile"].waitForExistence(timeout:20),"The music does not follow the region")
+        snapshot("Music of Egypt")
+        remote.press(.menu)
+        focus(app.buttons["Music on"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Music off"].waitForExistence(timeout:5))
     }
 
     /// Many events share the exact position of Alexandria, so all of them must open from the card and in full screen.
@@ -104,6 +133,7 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH '4 / '")).firstMatch.waitForExistence(timeout:10))
         snapshot("Another event at one place")
+        remote.press(.left)
         focus(app.buttons["Full screen"],.up,in:app)
         remote.press(.select)
         XCTAssertTrue(app.descendants(matching:.any)["fullMap"].firstMatch.waitForExistence(timeout:10))
@@ -128,7 +158,7 @@ final class RemoteTests: XCTestCase {
     }
 
     func testBattles() {
-        let app=launch("battles/8")
+        let app=launch("battles/9")
         focus(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Hougoumont'")).firstMatch,.down,in:app)
         remote.press(.select)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Hougoumont'")).firstMatch.waitForExistence(timeout:10))
@@ -139,6 +169,27 @@ final class RemoteTests: XCTestCase {
         focus(app.buttons["Map"],.up,in:app)
         remote.press(.select)
         XCTAssertTrue(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Map colours'")).firstMatch.waitForExistence(timeout:10))
+    }
+
+    func testTrafalgar() {
+        let app=launch("battles/1")
+        remote.press(.playPause)
+        sleep(38)
+        remote.press(.playPause)
+        focus(app.buttons["Ships"],.right,in:app)
+        remote.press(.select)
+        focus(app.buttons.matching(NSPredicate(format:"label CONTAINS 'HMS Temeraire'")).firstMatch,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Capt Harvey'")).firstMatch.waitForExistence(timeout:10))
+        snapshot("Trafalgar")
+    }
+
+    func testPrivacy() {
+        let app=launch("")
+        focus(app.buttons["privacy"],.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Privacy policy"].waitForExistence(timeout:10))
+        snapshot("Privacy")
     }
 
     func testMaps() {

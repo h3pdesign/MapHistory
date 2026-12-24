@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {mkdtemp,readFile,rm} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {test} from 'node:test'
+import vm from 'node:vm'
+import {packMaps} from '../../scripts/tv-maps.mjs'
+
+const frame={chart:'rome200',lang:'en',globe:true,lon:15,lat:41,tilt:0,zoom:4,w:860,h:470,scale:860,dpr:1,alpha:.75,river:'#2f7480',years:[100,200],
+  extent:[-3000,2000],heard:0,history:true,noRoutes:false,noRoads:false,boxes:[]}
+
+// Runs the packed map code as the Apple TV app does, with a stand-in for the native side.
+test('the Apple TV bundle lists the regions and draws a map with its buttons',async t=>{
+  const out=await mkdtemp(tmpdir()+'/tv-')
+  t.after(()=>rm(out,{recursive:true}))
+  await packMaps(out)
+  const {groups,maps,closeUps}=JSON.parse(await readFile(out+'/atlas.json'))
+  assert.ok(groups.length>=4&&maps.length===3&&closeUps.every(box=>box.length===5))
+  for(const area of groups.flatMap(g=>g.areas))assert.ok(area.name.length===2&&area.view.length===3,area.id)
+
+  const jobs=[],posts=[],errors=[]
+  let data,count=0
+  const world=vm.createContext({native:{
+    font(){},word(){},shape:()=>({}),measure:(font,spacing,text)=>text.length*6,redraw(){},
+    buffer:list=>{data=list},
+    run:n=>{count+=n;assert.ok(!data.subarray(0,n).some(Number.isNaN),'a number is missing in the drawing')},
+    read:file=>readFileSync(new URL('../../public/'+file,import.meta.url),'utf8'),
+    after:id=>jobs.push(id),post:text=>posts.push(JSON.parse(text)),log:text=>errors.push(text)
+  }})
+  vm.runInContext(await readFile(out+'/maps.js','utf8'),world)
+  const atlas=vm.runInContext('atlas',world)
+  assert.equal(atlas.picture(frame).ready,false)
+  for(let i=0;i<20;i++){
+    await new Promise(done=>setImmediate(done))
+    while(jobs.length)atlas.ring(jobs.shift())
+  }
+  assert.equal(atlas.picture(frame).ready,true)
+  while(jobs.length)atlas.ring(jobs.shift())
+  assert.ok(count>1000)
+  assert.match(JSON.stringify(posts.at(-1).panel),/Trajan/)
+  assert.deepEqual(errors,[])
+})

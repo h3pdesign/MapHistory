@@ -6,9 +6,11 @@ import {readDEM,readDetail} from '../src/geo.js'
 import {fromGrid} from '../src/relief.js'
 import {deflateRawSync} from 'node:zlib'
 import {battles,loadBattle} from '../src/battles/index.js'
+import {fleetOf} from '../src/fleet.js'
 import {demCredit} from '../src/export.js'
 import {bases,coarse,fromCatalogue,fromRegister,groups} from '../src/researchData.js'
 import {chart,fill,pValue} from '../src/questionCharts.js'
+import {packMaps} from './tv-maps.mjs'
 
 const out=process.argv[2]
 if(!out)throw Error('Missing TV resources directory')
@@ -48,6 +50,9 @@ function smooth({values,nx,ny}){
 
 // World atlas
 for(const file of ['earth-height.png','roberts1784.webp','grenadiers.mp3'])await copy(file)
+await mkdir(out+'/music',{recursive:true})
+for(const file of await readdir('public/music'))await copy('music/'+file)
+await save('pieces',await load('src/pieces.json'))
 for(const sheet of ['spruner500','janvier1762','europe1812','sduk1844','rand1912']){
   await copy(sheet+'.webp')
   await copy(sheet+'-detail.webp')
@@ -55,9 +60,13 @@ for(const sheet of ['spruner500','janvier1762','europe1812','sduk1844','rand1912
 // Relief of the globe, its tiles and the rivers.
 await mkdir(out+'/earth',{recursive:true})
 for(const file of await readdir('public/earth'))await copy('earth/'+file)
-for(const folder of ['rome','egypt']){
-  await mkdir(out+'/'+folder,{recursive:true})
-  for(const file of ['map.json','detail.json'])await copy(folder+'/'+file)
+// The drawn maps, with the code that draws them.
+await packMaps(out)
+await copy('atlas-core.json')
+const others=['earth','research','battles','history','atlas-detail','start','icons']
+for(const {name} of (await readdir('public',{withFileTypes:true})).filter(f=>f.isDirectory()&&!others.includes(f.name))){
+  await mkdir(out+'/'+name,{recursive:true})
+  for(const file of await readdir('public/'+name))if(file.endsWith('.json'))await copy(name+'/'+file)
 }
 const {pages,regions:areas}=await load('public/expeditions/manifest.json')
 const index=(await Promise.all(Array.from({length:pages},(_,i)=>load('public/expeditions/index-'+i+'.json')))).flat()
@@ -174,16 +183,40 @@ async function planGrid({file,nx,ny,width,depth}){
   return [{nx,ny,min,max,depth},levels(smooth({values,nx,ny}),min,max)]
 }
 await copy('waterloo.jpg','battle-waterloo.jpg')
-// The TV app has no sea view yet.
-const onLand=battles.filter(b=>!b.sea)
-await save('battles',onLand.map(({id,year,...b})=>({id,year,...b})))
-for(const {id} of onLand){
-  const data=await loadBattle(id),{phases,units,records,clashes,sectors,joins,barrages,plan}=data
+// The privacy policy of the website, in both languages.
+const policy=(await readFile('public/privacy.html','utf8')).replace(/^[\s\S]*<main>/,'').split('<article')
+if(policy.length!==2)throw Error('Unknown form of privacy.html')
+await save('privacy',policy.map(html=>{
+  const parts=[{title:'',text:[]}],out={parts}
+  for(const [,tag,inside] of html.matchAll(/<(h1|h2|h3|p)>(.*?)<\/\1>/gs)){
+    const text=inside.replace(/<[^>]+>/g,'').replaceAll('&amp;','&').trim()
+    if(tag==='h3')parts.push({title:text,text:[]})
+    else if(tag!=='p')out.title=text
+    else if(!out.date)out.date=text
+    else parts.at(-1).text.push(text)
+  }
+  return out
+}))
+await save('battles',battles)
+// Where a ship is at every twentieth of a phase: x, y and heading. Ships alongside each other stand a little apart, as on the web map.
+const STEPS=20,APART=2
+function course({units,sea,phases},fleet){
+  const tracks=units.map(()=>[])
+  for(let i=0;i<=(phases.length-1)*STEPS;i++)fleet.at(i/STEPS,APART).forEach((at,k)=>{if(at)tracks[k].push(...[at.x,at.y,at.h].map(v=>Math.round(v*10)/10))})
+  const known=new Set(sea.views.map(v=>v[0]))
+  return i=>{
+    const {label,struck,flag,code}=sea.ships[i]
+    return {track:tracks[i],struck,label:pair(label),weight:(flag?3:0)+({'Three-decker':2,'Two-decker':1}[units[i][1]]||0)+(known.has(code)?4:0)}
+  }
+}
+for(const {id} of battles){
+  const data=await loadBattle(id),{phases,units,records,clashes,sectors,joins,barrages,plan,sea}=data
+  const ship=sea&&course(data,fleetOf(data))
   const say=text=>[text,data.de?.[text]||de[text]||text]
   const image=id==='waterloo'?'battle-waterloo.jpg':id+'.webp'
-  if(data.grid)await copy('battles/'+image,image)
+  if(id!=='waterloo')await copy('battles/'+image,image)
   await copy('battles/'+id+'-thumb.webp',id+'-thumb.webp')
-  const [grid,heights]=await(data.grid?planGrid(data.grid):waterlooGrid())
+  const [grid,heights]=sea?[{nx:2,ny:2,min:0,max:1,depth:plan.height*sea.metres},new Uint16Array(4)]:await(data.grid?planGrid(data.grid):waterlooGrid())
   await writeFile(out+'/battle-'+id+'.levels',heights)
   // Sources arrive as short HTML. Translate each run of text, as the web app does, and drop the links.
   const plain=html=>[...html.matchAll(/<p>(.*?)<\/p>/gs)].map(([,p])=>[0,1].map(i=>p.split(/<[^>]*>/).map(part=>{
@@ -195,26 +228,27 @@ for(const {id} of onLand){
     ...data.notes.map(say),
     say('Accounts ·').map(s=>s+' '+data.links.map(l=>l[0]).join(' · ')),
     say('Plan · A. K. Johnston,').map((s,i)=>s+' Atlas to Alison’s History of Europe'+say(', Edinburgh 1852. Scan © Cartography Associates, David Rumsey Map Collection.')[i]),
-    say('3D uses modern').map((s,i)=>s+' Copernicus GLO-30 '+say('elevations. Modern lakes, quarries and embankments are included. Landmarks used for the fit:')[i]+' '+plan.landmarks+say('. Average error:')[i]+' '+plan.rms+' m.'),
-    say('DEM '+demCredit)
+    ...sea?[]:[say('3D uses modern').map((s,i)=>s+' Copernicus GLO-30 '+say('elevations. Modern lakes, quarries and embankments are included. Landmarks used for the fit:')[i]+' '+plan.landmarks+say('. Average error:')[i]+' '+plan.rms+' m.'),
+    say('DEM '+demCredit)]
   ]
   const names=units.map(u=>u[2])
   await save('battle-'+id,{
-    start:data.start,campaign:!!data.campaign,music:!!data.music,gain:data.gain,height:plan.height,image,grid,sources,
+    start:data.start,campaign:!!data.campaign,music:!!data.music,gain:data.gain??1,sea:sea&&{printed:sea.printed,keep:sea.keep,steps:STEPS},height:plan.height,image,grid,sources,
     armies:data.armies.map((name,i)=>({name:say(name),color:data.colours[i],command:say(data.commands[i])})),
     phases:phases.map(([time,name,note])=>({time:say(time),name:say(name),note:say(note)})),
-    troops:units.map(([army,type,name,path,square,until])=>{
-      const [code,leader,strength,loss,scope]=records[name]
-      return {army,type,kind:say(type),name:say(name),path,until:until??13,code,leader:say(leader),strength,
-        square:square?[square[0]??7,square[1]??11]:null,scope:scope&&say(scope),
-        loss:Array.isArray(loss)?loss.reduce((a,b)=>a+b):typeof loss==='number'?loss:null,
-        lossText:typeof loss==='string'?say(loss):null,losses:Array.isArray(loss)?loss:null,
+    troops:units.map(([army,type,name,path,square,until],i)=>{
+      // The record of a ship ends with its fate.
+      const [code,leader,strength,losses,scope,fate]=records[name],loss=sea&&scope?scope:losses
+      return {...ship?.(i),fate:fate&&say(fate),army,type,kind:say(type),name:say(name),path,until:until??13,code,leader:say(leader||'—'),strength,
+        square:square?[square[0]??7,square[1]??11]:null,scope:!sea&&scope?say(scope):null,
+        loss:sea?(typeof losses==="number"?losses:null):Array.isArray(loss)?loss.reduce((a,b)=>a+b):typeof loss==='number'?loss:null,
+        lossText:typeof (sea?losses:loss)==="string"?say(sea?losses:loss):null,losses:Array.isArray(loss)?loss:null,
         areas:Object.keys(sectors).filter(area=>sectors[area].includes(name)).map(say)}
     }),
     places:data.places.map(([x,y,name],i)=>({x,y,name:say(name),drop:data.labelOffsets?.[i]??0})),
     clashes:clashes.map(([from,to,x,y,name])=>({from,to,x,y,name:say(name),
       units:sectors[name].map(unit=>({unit:names.indexOf(unit),from:joins[unit]??0}))})),
-    fire:barrages.map(([from,to,unit,[x,y]])=>({from,to,unit:units.indexOf(unit),x,y})),
+    fire:barrages.map(([from,to,unit,at])=>({from,to,unit:units.indexOf(unit),...sea?{x:0,y:0,target:units.indexOf(at)}:{x:at[0],y:at[1]}})),
     totals:(data.totals||[]).map(row=>row.map(say)),
     notes:{strength:say(data.strengthNote||'Campaign strength · parent units overlap · — unavailable'),
       loss:say(data.campaign?'Final losses · campaign totals except Prussia (18 June) · — unavailable':'Losses where a source gives them · — unavailable')}
