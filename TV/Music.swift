@@ -137,8 +137,8 @@ struct PageTitle: View {
                 Text(title).font(.system(size:36,weight:.bold)).foregroundStyle(Color.ink).lineLimit(1).minimumScaleFactor(0.6)
                 if !note.isEmpty {Text(note).lineLimit(1).minimumScaleFactor(0.7)}
                 if Music.shared.on,let piece=Music.shared.piece {
-                    HStack(spacing:8) {Image(systemName:"music.note");Text(tr(piece.name)).lineLimit(1)}
-                        .accessibilityElement(children:.combine).accessibilityIdentifier("piece")
+                    HStack(spacing:8) {Image(systemName:"music.note").accessibilityHidden(true);Text(tr(piece.name)).lineLimit(1)}
+                        .accessibilityElement(children:.combine).accessibilityLabel(tr(piece.name))
                 }
             }.font(.small).foregroundStyle(Color.quiet)
             Spacer(minLength:0)

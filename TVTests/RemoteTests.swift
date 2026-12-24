@@ -158,7 +158,7 @@ final class RemoteTests: XCTestCase {
     }
 
     func testBattles() {
-        let app=launch("battles/8")
+        let app=launch("battles/9")
         focus(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Hougoumont'")).firstMatch,.down,in:app)
         remote.press(.select)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Hougoumont'")).firstMatch.waitForExistence(timeout:10))
@@ -169,6 +169,27 @@ final class RemoteTests: XCTestCase {
         focus(app.buttons["Map"],.up,in:app)
         remote.press(.select)
         XCTAssertTrue(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Map colours'")).firstMatch.waitForExistence(timeout:10))
+    }
+
+    func testTrafalgar() {
+        let app=launch("battles/1")
+        remote.press(.playPause)
+        sleep(38)
+        remote.press(.playPause)
+        focus(app.buttons["Ships"],.right,in:app)
+        remote.press(.select)
+        focus(app.buttons.matching(NSPredicate(format:"label CONTAINS 'HMS Temeraire'")).firstMatch,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Capt Harvey'")).firstMatch.waitForExistence(timeout:10))
+        snapshot("Trafalgar")
+    }
+
+    func testPrivacy() {
+        let app=launch("")
+        focus(app.buttons["privacy"],.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Privacy policy"].waitForExistence(timeout:10))
+        snapshot("Privacy")
     }
 
     func testMaps() {

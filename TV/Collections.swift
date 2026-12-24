@@ -74,7 +74,7 @@ struct Section: Identifiable {
     }
     private static var battles:Section {
         Section(id:"battles",title:["Napoleonic Battles","Napoleonische Schlachten"],
-                text:["Printed plans and real terrain, animated phase by phase.","Gedruckte Pläne und echtes Gelände, Phase für Phase animiert."],
+                text:["Printed plans, real terrain and the sea, animated phase by phase.","Gedruckte Pläne, echtes Gelände und See, Phase für Phase animiert."],
                 route:.battles,entries:BattleInfo.all.map { b in Entry(title:b.name.map { "\(b.year) "+$0 },route:.battle(b.id)) })
     }
     private static var maps:Section {
@@ -104,6 +104,7 @@ struct CollectionHome: View {
     }
     @AppStorage("languageDE") private var de=Lang.preferred
     @State private var credits=false
+    @State private var privacy=false
     @State private var path=CollectionHome.start
     private var tr:Lang {Lang(de:de)}
     private static let sources=[
@@ -129,7 +130,11 @@ struct CollectionHome: View {
                 VStack(alignment:.leading,spacing:44) {
                     StartHeader(tr:tr,credits:$credits) {path.append(.history(area:"A",query:$0))}
                     ForEach(Section.all) { SectionRow(section:$0,tr:tr) }.padding(.horizontal,90)
-                    Text("© 2026 Hilthart Pedersen").font(.small).foregroundStyle(Color.quiet).padding(.horizontal,90)
+                    HStack(spacing:30) {
+                        Button(tr("Privacy policy","Datenschutz")) {privacy=true}.buttonStyle(.tv).accessibilityIdentifier("privacy")
+                        Text("© 2026 Hilthart Pedersen").font(.small).foregroundStyle(Color.quiet)
+                        Spacer()
+                    }.padding(.horizontal,90).focusSection()
                 }.padding(.bottom,56)
             }
             .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
@@ -145,6 +150,33 @@ struct CollectionHome: View {
                 }.frame(maxWidth:1300)
             }.foregroundStyle(Color.ink).padding(60)
         }
+        .sheet(isPresented:$privacy) {PrivacyPolicy(tr:tr)}
+    }
+}
+
+/// The privacy policy of the website, public/privacy.html.
+private struct PrivacyPolicy: View {
+    struct Part:Decodable {let title:String;let text:[String]}
+    struct Policy:Decodable {let title,date:String;let parts:[Part]}
+    private static let policies:[Policy]=CollectionFiles.read("privacy") ?? []
+    let tr:Lang
+    var body: some View {
+        ScrollView {
+            VStack(alignment:.leading,spacing:8) {
+                if Self.policies.count==2 {
+                    let policy=Self.policies[tr.de ? 1:0]
+                    Text(policy.title).font(.system(size:44,weight:.bold)).padding(16)
+                    Reading {Text(policy.date)}
+                    ForEach(policy.parts.indices,id:\.self) { i in
+                        Reading {
+                            if !policy.parts[i].title.isEmpty {Text(policy.parts[i].title).font(.label)}
+                            ForEach(policy.parts[i].text,id:\.self) {Text($0)}
+                        }
+                    }
+                    Reading {Text("h3pdesign.github.io/MapHistory/privacy.html")}
+                }
+            }.frame(maxWidth:1300)
+        }.foregroundStyle(Color.ink).padding(60)
     }
 }
 
