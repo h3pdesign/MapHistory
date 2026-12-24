@@ -30,6 +30,10 @@ More cities of Europe, from their beginnings to today:
 - **Prague** (from 885, usual year 1650): the castle, the walls of the Old Town and the New Town of 1348, the Hunger Wall, the baroque bastions, and the clearance of the Jewish Town from 1893.
 - **Copenhagen** (from 1050, usual year 1750): Absalon's castle, the medieval town, the ramparts and Christianshavn of the 17th century, and the fires of 1728, 1795 and 1807. The shore is that of today, so harbour islands show too early.
 - **Amsterdam** (from 1270, usual year 1680): the dam in the Amstel, the town within the Singel, the canal ring built from 1613 and from 1663, and its ramparts. The railway islands and docks show too early.
+- **Madrid** (from 865, usual year 1700): the Moorish fortress, the Christian wall, the town of 1561 when the court came, the fence of 1625 and the extension of 1860. The palace of Buen Retiro is only a rectangle.
+- **Lisbon** (from 200 BCE, usual year 1700): Olisipo, the Moorish wall, the wall of 1375, the quarter destroyed in 1755 and the new Baixa. The Roman wall is uncertain, and the shore is that of today.
+- **Moscow** (from 1147, usual year 1700): the Kremlin, Kitay-gorod, the White and the Earthen City with their walls, the customs rampart and the fire of 1812. The Vodootvodny Canal of 1786 already shows earlier.
+- **Saint Petersburg** (from 1703, usual year 1800): the fortress, the islands and the town between Neva, Fontanka and Obvodny Canal. Canals show from the beginning, their names from the year they were dug.
 
 In these plans most dates of buildings come from Wikidata, checked by reading, and the outlines from OpenStreetMap. A building shows its outline of today from its first year on; before 1100, and for palaces and castles before 1500, it is drawn paler. Streets are those of today that lie in the built-up ground of the time. Its edge, the lines of vanished walls and the shape of bastions are drawn by hand and can be some 50 metres off, and the number of bastions is simplified. Buildings without a known year are left out.
 
