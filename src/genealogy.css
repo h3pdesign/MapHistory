@@ -6,6 +6,8 @@
 #genealogy.tabbed header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #genealogy h2{display:block;height:auto}
 
+/* The Mac app hides the header, so the columns name their row. */
+.rulerList,.treePane,.personCard{grid-row:2}
 .rulerList{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
 .rulerYear{padding:18px 20px 14px}
 .rulerYear label{display:block;font-size:12px;font-weight:600;color:var(--muted)}
@@ -106,7 +108,7 @@
 .personCard .source{margin:20px 0 0;font-size:12px}
 @media(max-width:1180px){
   #genealogy[open]{grid-template-columns:260px minmax(0,1fr)}
-  .personCard{position:absolute;right:0;top:var(--head);bottom:0;background:#fff;box-shadow:var(--floating);z-index:2}
+  .personCard{grid-row:auto;position:absolute;right:0;top:var(--head);bottom:0;background:#fff;box-shadow:var(--floating);z-index:2}
   #genealogy .personCard{bottom:var(--tabs)}
 }
 @media(max-width:760px){
