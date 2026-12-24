@@ -18,7 +18,7 @@ test('every model of Rome names a monument of the plan and becomes a sound body'
     if(kind==='none')continue
     assert.ok(parts.length,name+' has no outline')
     models[kind](mesh,parts,height,20,{})
-    assert.ok(mesh.size>0&&mesh.size<9000,name+' '+mesh.size)
+    assert.ok(mesh.size>0&&mesh.size<12000,name+' '+mesh.size)
     const {x,z,l}=frame(parts[0].ring)
     let top=-Infinity
     for(let i=0;i<mesh.count*3;i+=3){

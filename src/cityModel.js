@@ -2,9 +2,10 @@ import {ShapeUtils,Vector2} from 'three'
 
 // Simple volumes for a city in 3D, drawn from the outlines of its plan. Everything is in metres: x to the east, z to the
 // south, y up. All parts go into one list of triangles, so that a whole city needs only a few draw calls. The pattern of
-// a wall or roof comes from the shader in cityView.js, by the third number of `pattern`:
-export const PLAIN=0,WINDOWS=1,ARCADE=2,TILES=3,OPEN=4,SEATS=5,COLUMNS=6
-export const colours={marble:'#e6dcc6',seat:'#d2c7b0',stone:'#d8c9a9',brick:'#c08a63',plaster:'#e0c79f',tile:'#b0694a',bronze:'#a88a4a',lead:'#a9aca5',sand:'#dcc896',paving:'#d9cfb8',dark:'#6b5844',green:'#6d8750',water:'#4b8794',wood:'#8b6b48',gold:'#d9ad45',red:'#a9573c'}
+// a wall or roof comes from the shader in cityView.js, by the third number of `pattern`: the kind, and behind the point a
+// tenth of how much taller than wide one bay is, so that arches stay round.
+export const PLAIN=0,WINDOWS=1,ARCADE=2,TILES=3,OPEN=4,SEATS=5,COLUMNS=6,ORDER=7,ATTIC=8,FLUTES=9,FRIEZE=10,SLABS=11,MERLONS=12,ASHLAR=13,LATTICE=14,SPIRAL=15,HOUSE=16
+export const colours={marble:'#e6dcc6',seat:'#d2c7b0',stone:'#d8c9a9',brick:'#c08a63',plaster:'#e0c79f',tile:'#b0694a',bronze:'#a08a55',lead:'#a9aca5',sand:'#dcc896',paving:'#d9cfb8',dark:'#6b5844',green:'#6d8750',water:'#4b8794',wood:'#8b6b48',gold:'#d9ad45',red:'#a9573c',shade:'#4d3d30',terrace:'#cdb78f',relief:'#cdb896'}
 // Colours of the screen as the amounts of light that the graphics card reckons with, from 0 to 255.
 const light=v=>Math.round(255*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4))
 const rgb=Object.fromEntries(Object.entries(colours).map(([k,v])=>[k,hex(v).map(light)]))
@@ -43,9 +44,22 @@ export class Mesh{
     }
   }
   // Corners counter-clockwise from the outside, the first two below. wide and high count bays or metres for the pattern.
-  quad(a,b,c,d,ink,kind,wide=1,high=1,from=0){
-    this.tri(a,b,c,ink,kind,[0,from],[wide,from],[wide,high])
-    this.tri(a,c,d,ink,kind,[0,from],[wide,high],[0,high])
+  quad(a,b,c,d,ink,kind=PLAIN,wide=1,high=1,from=0,left=0){
+    if(kind){
+      const tall=Math.hypot(d[0]-a[0],d[1]-a[1],d[2]-a[2])/(high-from),broad=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])/wide
+      kind+=Math.max(.05,Math.min(9.5,tall/broad||1))/10
+    }
+    this.tri(a,b,c,ink,kind,[left,from],[left+wide,from],[left+wide,high])
+    this.tri(a,c,d,ink,kind,[left,from],[left+wide,high],[left,high])
+  }
+  // Rounds off the light on a body around an upright axis, from one corner of the list on.
+  round(from,x,z){
+    for(let i=from;i<this.count;i++){
+      const u=this.at[i*3]-x,v=this.at[i*3+2]-z,l=Math.hypot(u,v)
+      if(l<.01)continue
+      const flat=Math.sqrt(Math.max(0,127*127-this.normal[i*4+1]**2))
+      this.normal[i*4]=Math.round(u/l*flat);this.normal[i*4+2]=Math.round(v/l*flat)
+    }
   }
 }
 
@@ -90,14 +104,17 @@ export function areas(rings){
 }
 
 /* Parts */
-export function box(m,f,a0,a1,b0,b1,y0,y1,wall,roof=wall,kind=PLAIN,bay=3,storey=3.4){
-  const p=(a,b,y)=>put(f,a,b,y),wide=(b1-b0)/bay,long=(a1-a0)/bay,high=(y1-y0)/storey
-  m.quad(p(a0,b1,y0),p(a1,b1,y0),p(a1,b1,y1),p(a0,b1,y1),wall,kind,long,high)
-  m.quad(p(a1,b0,y0),p(a0,b0,y0),p(a0,b0,y1),p(a1,b0,y1),wall,kind,long,high)
-  m.quad(p(a1,b1,y0),p(a1,b0,y0),p(a1,b0,y1),p(a1,b1,y1),wall,kind,wide,high)
-  m.quad(p(a0,b0,y0),p(a0,b1,y0),p(a0,b1,y1),p(a0,b0,y1),wall,kind,wide,high)
+// g is the level from which the storeys of the pattern count, where a wall goes on below the ground.
+export function box(m,f,a0,a1,b0,b1,y0,y1,wall,roof=wall,kind=PLAIN,bay=3,storey=3.4,g=y0){
+  const p=(a,b,y)=>put(f,a,b,y),bays=l=>Math.max(1,Math.round(l/bay)),wide=bays(b1-b0),long=bays(a1-a0),high=(y1-g)/storey,from=(y0-g)/storey
+  m.quad(p(a0,b1,y0),p(a1,b1,y0),p(a1,b1,y1),p(a0,b1,y1),wall,kind,long,high,from)
+  m.quad(p(a1,b0,y0),p(a0,b0,y0),p(a0,b0,y1),p(a1,b0,y1),wall,kind,long,high,from)
+  m.quad(p(a1,b1,y0),p(a1,b0,y0),p(a1,b0,y1),p(a1,b1,y1),wall,kind,wide,high,from)
+  m.quad(p(a0,b0,y0),p(a0,b1,y0),p(a0,b1,y1),p(a0,b0,y1),wall,kind,wide,high,from)
   if(roof)m.quad(p(a0,b1,y1),p(a1,b1,y1),p(a1,b0,y1),p(a0,b0,y1),roof,PLAIN)
 }
+// A moulding around a box: a low slab that stands out a little.
+const cornice=(m,f,a0,a1,b0,b1,y,out=.6,high=.6,ink='marble')=>box(m,f,a0-out,a1+out,b0-out,b1+out,y,y+high,ink)
 // A roof with its ridge along the first direction of the frame.
 export function gable(m,f,a0,a1,b0,b1,y,rise,roof='tile',end='marble'){
   const p=(a,b,h)=>put(f,a,b,h),mid=(b0+b1)/2,slope=Math.hypot((b1-b0)/2,rise),long=a1-a0
@@ -113,39 +130,75 @@ export function hip(m,f,a0,a1,b0,b1,y,rise,roof='tile'){
   m.tri(p(a1,b1,y),p(a1,b0,y),r,roof,TILES,[0,0],[b1-b0,0],[in_,slope])
   m.tri(p(a0,b0,y),p(a0,b1,y),l,roof,TILES,[0,0],[b1-b0,0],[in_,slope])
 }
+// A gable roof with thick edges, the field of its pediments set back between them.
+export function pediment(m,f,a0,a1,b0,b1,y,rise,roof='tile',ink='marble',field='relief',deep=.9){
+  const p=(a,b,h)=>put(f,a,b,h),mid=(b0+b1)/2,t=Math.min(.7,rise*.18),low=y+t,top=y+rise,slope=Math.hypot((b1-b0)/2,rise),long=a1-a0
+  m.quad(p(a0,b1,low),p(a1,b1,low),p(a1,mid,top),p(a0,mid,top),roof,TILES,long,slope)
+  m.quad(p(a1,b0,low),p(a0,b0,low),p(a0,mid,top),p(a1,mid,top),roof,TILES,long,slope)
+  m.quad(p(a0,b1,y),p(a1,b1,y),p(a1,b1,low),p(a0,b1,low),ink);m.quad(p(a1,b0,y),p(a0,b0,y),p(a0,b0,low),p(a1,b0,low),ink)
+  for(const [a,s] of [[a1,1],[a0,-1]]){
+    const q=(b,h)=>p(a,b,h),n=(b,h)=>p(a-s*deep,b,h),flip=(...v)=>s>0?v:v.reverse()
+    m.quad(...flip(q(b1,y),q(mid,top-t),q(mid,top),q(b1,low)),ink);m.quad(...flip(q(mid,top-t),q(b0,y),q(b0,low),q(mid,top)),ink)
+    m.tri(...flip(n(b1,y),n(b0,y),n(mid,top-t*.5)),field)
+    m.quad(...flip(q(b1,y),n(b1,y),n(mid,top-t),q(mid,top-t)),ink);m.quad(...flip(q(mid,top-t),n(mid,top-t),n(b0,y),q(b0,y)),ink)
+    m.quad(...flip(q(b1,y+.05),q(b0,y+.05),n(b0,y+.05),n(b1,y+.05)),ink)
+  }
+}
 // A round body whose radius goes from r0 below to r1 above.
-export function drum(m,x,z,r0,r1,y0,y1,ink,n=16,kind=PLAIN,bays=n,storeys=1){
+export function drum(m,x,z,r0,r1,y0,y1,ink,n=16,kind=PLAIN,bays=n,storeys=1,from=0){
+  const first=m.count
   for(let i=0;i<n;i++){
     const a=i/n*tau,b=(i+1)/n*tau,p=(t,r,y)=>[x+r*Math.cos(t),y,z-r*Math.sin(t)]
     if(r1<.01)m.tri(p(a,r0,y0),p(b,r0,y0),[x,y1,z],ink)
-    else m.quad(p(a,r0,y0),p(b,r0,y0),p(b,r1,y1),p(a,r1,y1),ink,kind,bays/n,storeys)
+    else m.quad(p(a,r0,y0),p(b,r0,y0),p(b,r1,y1),p(a,r1,y1),ink,kind,bays/n,storeys,from,i*bays/n)
   }
+  if(n>5)m.round(first,x,z)
 }
 export function disc(m,x,z,r,y,ink,n=16){
   for(let i=0;i<n;i++){const a=i/n*tau,b=(i+1)/n*tau;m.tri([x,y,z],[x+r*Math.cos(a),y,z-r*Math.sin(a)],[x+r*Math.cos(b),y,z-r*Math.sin(b)],ink)}
 }
 export function dome(m,x,z,r,y,rise,ink='lead',n=24,oculus=0){
-  const steps=6,at=i=>{const t=i/steps*(1-oculus)*Math.PI/2;return [r*Math.cos(t),y+rise*Math.sin(t)]}
+  const steps=n>12?9:5,first=m.count,at=i=>{const t=i/steps*(1-oculus)*Math.PI/2;return [r*Math.cos(t),y+rise*Math.sin(t)]}
   for(let i=0;i<steps;i++){const [a,ya]=at(i),[b,yb]=at(i+1);drum(m,x,z,a,b,ya,yb,ink,n)}
+  // The light changes evenly over the curve.
+  for(let i=first;i<m.count;i++){
+    const u=(m.at[i*3]-x)/(r*r),v=(m.at[i*3+1]-y)/(rise*rise),q=(m.at[i*3+2]-z)/(r*r),l=Math.hypot(u,v,q)||1
+    m.normal[i*4]=Math.round(u/l*127);m.normal[i*4+1]=Math.round(v/l*127);m.normal[i*4+2]=Math.round(q/l*127)
+  }
 }
-export function column(m,x,z,r,y0,y1,ink='marble',n=6){drum(m,x,z,r,r*.86,y0,y1,ink,n)}
-export function extrude(m,{ring,holes},y0,y1,wall,roof=wall,kind=PLAIN,bay=3,storey=3.4){
+// A column with its base and capital; those of long colonnades are simpler.
+export function column(m,x,z,r,y0,y1,ink='marble',n=8,fine=true){
+  const cap=Math.min(r*2.1,(y1-y0)*.16)
+  if(fine)drum(m,x,z,r*1.4,r*1.15,y0,y0+r*.7,ink,n)
+  drum(m,x,z,r,r*.86,y0,y1-cap,ink,n,fine?FLUTES:PLAIN,n)
+  drum(m,x,z,r*.86,r*1.5,y1-cap,y1,ink,n)
+}
+// Columns between two points, with the beam that they carry.
+function colonnade(m,[ax,az],[bx,bz],y0,y1,gap=4.2,ink='marble',r=.42){
+  const l=Math.hypot(bx-ax,bz-az)
+  if(l<2)return
+  const n=Math.max(1,Math.round(l/gap)),beam=Math.min(1.1,(y1-y0)*.16),f={x:(ax+bx)/2,z:(az+bz)/2,ux:(bx-ax)/l,uz:(bz-az)/l}
+  for(let i=0;i<n;i++)column(m,ax+(bx-ax)*i/n,az+(bz-az)*i/n,Math.min(r,(y1-y0)*.07),y0,y1-beam,ink,6,false)
+  box(m,f,-l/2-.4,l/2+.4,-.45,.45,y1-beam,y1,ink,null,FRIEZE,1.2,beam)
+}
+export function extrude(m,{ring,holes},y0,y1,wall,roof=wall,kind=PLAIN,bay=3,storey=3.4,g=y0){
   const walls=(r,out)=>{
     const line=area(r)<0===out?r:[...r].reverse()
     for(let i=0;i<line.length;i++){
       const [ax,az]=line[i],[bx,bz]=line[(i+1)%line.length]
-      m.quad([ax,y0,az],[bx,y0,bz],[bx,y1,bz],[ax,y1,az],wall,kind,Math.max(1,Math.round(Math.hypot(bx-ax,bz-az)/bay)),(y1-y0)/storey)
+      m.quad([ax,y0,az],[bx,y0,bz],[bx,y1,bz],[ax,y1,az],wall,kind,Math.max(1,Math.round(Math.hypot(bx-ax,bz-az)/bay)),(y1-g)/storey,(y0-g)/storey)
     }
   }
   walls(ring,true)
   holes.forEach(h=>walls(h,false))
   if(roof)lid(m,{ring,holes},y1,roof)
 }
-export function lid(m,{ring,holes=[]},y,ink){
+export function lid(m,{ring,holes=[]},y,ink,slab=0){
   const flat=r=>r.map(([x,z])=>new Vector2(x,z)),all=[ring,...holes].flat()
   for(const face of ShapeUtils.triangulateShape(flat(ring),holes.map(flat))){
     const [a,b,c]=face.map(i=>[all[i][0],y,all[i][1]]),up=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2])>0
-    up?m.tri(a,b,c,ink):m.tri(a,c,b,ink)
+    const kind=slab?SLABS+.1:PLAIN,s=v=>slab?[v[0]/slab,v[2]/slab]:[0,0]
+    up?m.tri(a,b,c,ink,kind,s(a),s(b),s(c)):m.tri(a,c,b,ink,kind,s(a),s(c),s(b))
   }
 }
 // A wall with openings, seen from the front and drawn along the first direction, b0 to b1 thick.
@@ -168,7 +221,7 @@ function loft(m,way,steps,closed=true){
     const [d0,y0]=steps[s-1],[d1,y1,ink,kind=PLAIN,bay=1,storeys=1]=steps[s],a=way(d0),b=way(d1),n=a.length
     const high=kind===SEATS?Math.hypot(d1-d0,y1-y0):storeys
     for(let i=0;i<(closed?n:n-1);i++){
-      const j=(i+1)%n,wide=Math.hypot(a[j][0]-a[i][0],a[j][1]-a[i][1])/bay
+      const j=(i+1)%n,l=Math.hypot(a[j][0]-a[i][0],a[j][1]-a[i][1])/bay,wide=kind===SEATS?l:Math.max(1,Math.round(l))
       m.quad([a[i][0],y0,a[i][1]],[a[j][0],y0,a[j][1]],[b[j][0],y1,b[j][1]],[b[i][0],y1,b[i][1]],ink,kind,wide,high)
     }
   }
@@ -177,18 +230,30 @@ function loft(m,way,steps,closed=true){
 /* Models. Each gets the mesh, the areas of the item, its height, and the ground below it. */
 const skirt=9
 function podiumTemple(m,f,h,y,{roof='tile',wall='marble'}={}){
-  const {l,w}=f,foot=Math.min(5,h*.16),eave=h*.76,gap=Math.max(2.6,w/9),r=gap*.2
-  box(m,f,-l/2,l/2,-w/2,w/2,y-skirt,y+foot,wall)
-  // Steps in front.
-  for(let i=1;i<4;i++)box(m,f,l/2,l/2+i*1.3,-w*.4,w*.4,y-skirt,y+foot*(1-i/4),wall)
-  const inset=r*2.2
-  box(m,f,-l*.42,l*.2,-w*.31,w*.31,y+foot,y+eave,'stone',null)
+  const {l,w}=f,foot=Math.min(5,h*.16),eave=h*.72,gap=Math.max(2.6,w/9),r=gap*.2,floor=y+foot,beam=h*.09
+  box(m,f,-l/2,l/2,-w/2,w/2,y-skirt,floor,wall,'paving',ASHLAR,2.4,.9,y)
+  cornice(m,f,-l/2,l/2,-w/2,w/2,floor-.5,.3,.5)
+  // Steps in front, between two low walls.
+  const steps=Math.max(4,Math.min(9,Math.round(foot/.5))),run=Math.min(1,l*.03)
+  for(let i=1;i<=steps;i++)box(m,f,l/2+(i-1)*run,l/2+i*run,-w*.4,w*.4,y-2,floor-foot*i/(steps+1),wall)
+  for(const s of [-1,1])box(m,f,l/2,l/2+steps*run*.8,s*w*.43-.9,s*w*.43+.9,y-2,floor-.4,wall)
+  const inset=r*2.2,c0=-l*.42,c1=l*.2,cw=w*.31,p=(a,b,q)=>put(f,a,b,q)
+  box(m,f,c0,c1,-cw,cw,floor,y+eave,'relief',null,ASHLAR,2.2,1.1)
+  // The door with its frame.
+  const dw=Math.min(3.2,cw*.42),dh=Math.min(9,(eave-foot)*.72)
+  box(m,f,c1,c1+.35,-dw-.6,dw+.6,floor,floor+dh+.6,wall);m.quad(p(c1+.4,dw,floor),p(c1+.4,-dw,floor),p(c1+.4,-dw,floor+dh),p(c1+.4,dw,floor+dh),'shade')
   const across=Math.max(4,Math.round((w-2*inset)/gap)+1),along=Math.max(5,Math.round((l-2*inset)/gap)+1)
-  const post=(a,b)=>{const [x,,z]=put(f,a,b,0);column(m,x,z,r,y+foot,y+eave)}
+  const post=(a,b)=>{const [x,,z]=put(f,a,b,0);column(m,x,z,r,floor,y+eave,wall,r>.7?8:6)}
   for(let i=0;i<along;i++){const a=-l/2+inset+(l-2*inset)*i/(along-1);post(a,-w/2+inset);post(a,w/2-inset)}
   for(let i=1;i<across-1;i++){const b=-w/2+inset+(w-2*inset)*i/(across-1);post(l/2-inset,b);if(w>16)post(l/2-inset-gap*1.6,b)}
-  box(m,f,-l/2,l/2,-w/2,w/2,y+eave,y+h*.84,wall)
-  gable(m,f,-l/2-.5,l/2+.5,-w/2-.5,w/2+.5,y+h*.84,h*.16,roof,wall)
+  box(m,f,-l/2+.3,l/2-.3,-w/2+.3,w/2-.3,y+eave,y+eave+beam,wall,null,FRIEZE,beam*.9,beam);m.quad(p(-l/2+.3,-w/2+.3,y+eave),p(l/2-.3,-w/2+.3,y+eave),p(l/2-.3,w/2-.3,y+eave),p(-l/2+.3,w/2-.3,y+eave),'relief')
+  cornice(m,f,-l/2,l/2,-w/2,w/2,y+eave+beam,.5,.5,wall)
+  const top=y+eave+beam+.5,rise=y+h-top
+  pediment(m,f,-l/2-.7,l/2+.7,-w/2-.7,w/2+.7,top,rise,roof,wall)
+  // Figures on the corners and the ridge of the front.
+  for(const [b,q,tall] of [[0,top+rise-.2,h*.075],[-w/2-.3,top+.5,h*.055],[w/2+.3,top+.5,h*.055]]){const [x,,z]=put(f,l/2+.2,b,0);drum(m,x,z,tall*.3,tall*.12,q,q+tall*.75,'bronze',6);drum(m,x,z,tall*.16,0,q+tall*.7,q+tall,'bronze',6)}
+  // The altar stands before the steps.
+  const [x,,z]=put(f,l/2+steps*run+Math.min(6,l*.12),0,0);box(m,{...f,x,z},-1.4,1.4,-2.2,2.2,y-2,y+1.5,wall);cornice(m,{...f,x,z},-1.4,1.4,-2.2,2.2,y+1.5,.25,.3)
 }
 // The cella of a temple in the plan stands nearer its back.
 function facing(part,rest){
@@ -197,45 +262,83 @@ function facing(part,rest){
   const [x,z]=middle(inner.slice(0,4))
   return (x-f.x)*f.ux+(z-f.z)*f.uz>0?back(f):f
 }
-function portico(m,part,y,h,{wall='plaster',roof='tile'}={}){
+function portico(m,part,y,h,{wall='plaster',roof='tile',paved}={}){
   const {ring,holes}=part,inner=holes[0]
-  if(!inner||ring.length!==4||inner.length!==4){extrude(m,part,y-skirt,y+h,wall,roof,WINDOWS);return}
+  if(!inner||ring.length!==4||inner.length!==4){extrude(m,part,y-skirt,y+h,wall,roof,WINDOWS,3,3.4,y);return}
   const f=frame(ring),near=ring.map(p=>inner.reduce((a,b)=>Math.hypot(a[0]-p[0],a[1]-p[1])<Math.hypot(b[0]-p[0],b[1]-p[1])?a:b))
-  const turned=area(ring)<0
+  const turned=area(ring)<0,two=h>11,eave=h*.84
   for(let i=0;i<4;i++){
     const j=(i+1)%4,[a,b]=turned?[i,j]:[j,i],o=k=>[ring[k][0],0,ring[k][1]],n=k=>[near[k][0],0,near[k][1]],at=(p,h)=>[p[0],h,p[2]]
     const long=Math.hypot(ring[i][0]-ring[j][0],ring[i][1]-ring[j][1]),deep=Math.hypot(ring[i][0]-near[i][0],ring[i][1]-near[i][1])/1.4
-    m.quad(at(o(a),y-skirt),at(o(b),y-skirt),at(o(b),y+h),at(o(a),y+h),wall,h>9?WINDOWS:PLAIN,long/4,(h+skirt)/4)
-    m.quad(at(o(a),y+h),at(o(b),y+h),at(n(b),y+h*.82),at(n(a),y+h*.82),roof,TILES,long,deep)
-    m.quad(at(n(b),y),at(n(a),y),at(n(a),y+h*.82),at(n(b),y+h*.82),'marble',COLUMNS,Math.round(long/4.2),h>11?2:1)
+    const high=Math.max(1,Math.round(h/4.6)),bays=Math.max(1,Math.round(long/4.6))
+    m.quad(at(o(a),y-skirt),at(o(b),y-skirt),at(o(b),y+h),at(o(a),y+h),wall,h>9?WINDOWS:ASHLAR,bays,high,-skirt/h*high)
+    // A moulding below the eaves.
+    const [ax,,az]=o(a),[bx,,bz]=o(b);box(m,{x:(ax+bx)/2,z:(az+bz)/2,ux:(bx-ax)/long,uz:(bz-az)/long},-long/2-.4,long/2+.4,-.4,.4,y+h-.7,y+h,'marble',null)
+    m.quad(at(o(a),y+h),at(o(b),y+h),at(n(b),y+eave),at(n(a),y+eave),roof,TILES,long,deep)
+    if(deep<1.4){m.quad(at(n(b),y),at(n(a),y),at(n(a),y+eave),at(n(b),y+eave),'marble',COLUMNS,Math.max(1,Math.round(long/4.2)),two?2:1);continue}
+    const span=Math.hypot(near[i][0]-near[j][0],near[i][1]-near[j][1]),gap=span>150?5:4.2
+    if(two){colonnade(m,near[i],near[j],y,y+eave*.54,gap);colonnade(m,near[i],near[j],y+eave*.54,y+eave,gap,'marble',.34);m.quad(at(o(a),y+eave*.54),at(o(b),y+eave*.54),at(n(b),y+eave*.54),at(n(a),y+eave*.54),'paving')}
+    else colonnade(m,near[i],near[j],y,y+eave,gap)
   }
+  if(paved)lid(m,{ring:inner},y+.35,'paving',3.4)
   return f
 }
-function bathBlock(m,f,h,y,domed){
-  const {l,w}=f,low=h*.5
-  box(m,f,-l/2,l/2,-w/2,w/2,y-skirt,y+low,'plaster','paving',ARCADE,9,low+skirt)
-  // The great hall with its three vaults, rooms beside it, open yards at both ends.
-  const hl=Math.min(l*.3,62),hw=Math.min(w*.24,27)
-  box(m,f,-hl/2,hl/2,-hw/2,hw/2,y+low,y+h*.86,'plaster',null,ARCADE,hl/3,h*.36)
-  for(let i=0;i<3;i++){const a=-hl/2+i*hl/3;gable(m,side({...f,...at2(f,a+hl/6,0)}),-hw/2,hw/2,-hl/6,hl/6,y+h*.86,h*.14,'tile','plaster')}
-  gable(m,f,-hl/2,hl/2,-hw/2,hw/2,y+h*.86,h*.12,'tile','plaster')
-  for(const s of [-1,1]){
-    const a=s*l*.34
-    box(m,f,a-l*.1,a+l*.1,-w*.42,-w*.24,y+low,y+h*.68,'plaster',null,ARCADE,8,h*.18);gable(m,f,a-l*.1,a+l*.1,-w*.42,-w*.24,y+h*.68,h*.08,'tile','plaster')
-    box(m,f,a-l*.1,a+l*.1,w*.24,w*.42,y+low,y+h*.68,'plaster',null,ARCADE,8,h*.18);gable(m,f,a-l*.1,a+l*.1,w*.24,w*.42,y+h*.68,h*.08,'tile','plaster')
-    // Exercise yards look dark from above.
-    const p=(b,c)=>put(f,b,c,y+low+.15);m.quad(p(a-l*.07,w*.13),p(a+l*.07,w*.13),p(a+l*.07,-w*.13),p(a-l*.07,-w*.13),'sand')
-  }
+const corners=(f,a0,a1,b0,b1)=>[[a0,b0],[a1,b0],[a1,b1],[a0,b1]].map(([a,b])=>{const [x,,z]=put(f,a,b,0);return [x,z]})
+function bathBlock(m,f,h,y,south,domed){
+  const {l,w}=f,low=h*.5,storeys=h>24?2:1,g=south>0?f:back(f)
+  // From here on the hot room lies on the side of growing b. Two yards for exercise and the pool are open to the sky.
+  const yards=[-1,1].map(s=>corners(g,s*l*.31-l*.085,s*l*.31+l*.085,-w*.2,w*.17)),pool=corners(g,-l*.13,l*.13,-w*.43,-w*.27)
+  extrude(m,{ring:corners(g,-l/2,l/2,-w/2,w/2),holes:[...yards,pool]},y-skirt,y+low,'plaster',null,LATTICE,Math.max(5,l/24),low/storeys,y)
+  extrude(m,{ring:corners(g,-l/2-.5,l/2+.5,-w/2-.5,w/2+.5),holes:[...yards,pool]},y+low-.9,y+low,'marble','terrace')
+  lid(m,{ring:pool},y+.6,'water')
+  for(const yard of yards){lid(m,{ring:yard},y+.5,'sand');const c=frame(yard),q=corners(c,-c.l/2+3.4,c.l/2-3.4,-c.w/2+3.4,c.w/2-3.4),o=corners(c,-c.l/2,c.l/2,-c.w/2,c.w/2);for(let i=0;i<4;i++){const j=(i+1)%4;colonnade(m,q[i],q[j],y+.5,y+low*.62,4);m.quad([o[j][0],y+low*.72,o[j][1]],[o[i][0],y+low*.72,o[i][1]],[q[i][0],y+low*.62,q[i][1]],[q[j][0],y+low*.62,q[j][1]],'tile',TILES,20,3)}}
+  // The great hall with its three vaults and the buttresses that hold them.
+  const hl=Math.min(l*.3,62),hw=Math.min(w*.24,27),up=y+h*.84
+  box(m,g,-hl/2,hl/2,-hw/2,hw/2,y+low,up,'plaster',null,LATTICE,hl/3,up-y-low);cornice(m,g,-hl/2,hl/2,-hw/2,hw/2,up-.7,.5,.7)
+  for(let i=0;i<3;i++){const a=-hl/2+i*hl/3;pediment(m,side({...g,...at2(g,a+hl/6,0)}),-hw/2-.5,hw/2+.5,-hl/6,hl/6,up,h*.14,'tile','plaster','plaster',.3)}
+  gable(m,g,-hl/2,hl/2,-hw*.4,hw*.4,up,h*.12,'tile','plaster')
+  for(let i=0;i<4;i++)for(const s of [-1,1]){const a=-hl/2+i*hl/3;box(m,g,a-1.2,a+1.2,s>0?hw/2:-hw/2-4,s>0?hw/2+4:-hw/2,y+low,up-h*.08,'plaster','tile')}
+  const room=(a,b,rl,rw,tall)=>{box(m,g,a-rl,a+rl,b-rw,b+rw,y+low,y+h*tall,'plaster',null,LATTICE,Math.max(5,rl/2),h*(tall-.5));hip(m,g,a-rl-.5,a+rl+.5,b-rw-.5,b+rw+.5,y+h*tall,Math.min(h*.1,rw*.5),'tile')}
+  for(const s of [-1,1]){room(s*l*.31,-w*.34,l*.1,w*.09,.68);room(s*l*.31,w*.33,l*.1,w*.1,.72);room(s*l*.445,-w*.02,l*.035,w*.17,.62);room(s*l*.18,w*.35,l*.022,w*.08,.6)}
+  room(0,w*.24,l*.08,w*.06,.66)
+  const [x,,z]=put(g,0,w*(domed?.5:.45),0),r=Math.min(domed?19:13,w*.16)
   if(domed){
-    const [x,,z]=put(f,0,w*.5*domed,0),r=Math.min(19,w*.16)
-    drum(m,x,z,r,r,y-skirt,y+h*.72,'plaster',24,ARCADE,12,1.8);dome(m,x,z,r,y+h*.72,h*.36,'lead')
-  }
+    drum(m,x,z,r,r,y-skirt,y+h*.74,'plaster',32,LATTICE,12,2,-skirt/h*2.7);drum(m,x,z,r+.7,r+.7,y+h*.71,y+h*.74,'marble',32);disc(m,x,z,r+.7,y+h*.74,'marble',32);dome(m,x,z,r*.95,y+h*.74,h*.3,'lead',32)
+    for(let i=0;i<12;i++){const t=(i+.5)/12*tau;box(m,{x:x+r*Math.cos(t),z:z+r*Math.sin(t),ux:Math.cos(t),uz:Math.sin(t)},-.5,1.6,-.8,.8,y-skirt,y+h*.66,'plaster')}
+  }else{drum(m,x,z,r,r,y-skirt,y+h*.62,'plaster',24,LATTICE,10,2,-skirt/h*3.2);drum(m,x,z,r+.5,r+.5,y+h*.6,y+h*.62,'marble',24);drum(m,x,z,r+.5,0,y+h*.62,y+h*.76,'tile',24)}
 }
 const at2=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return {x,z}}
 const each=draw=>(m,parts,h,y,o)=>parts.forEach((part,i)=>draw(m,part,h,o.under?o.under(part.ring):y,o,i,parts))
+// A bronze four-horse chariot, as small shapes.
+function chariot(m,f,y,h){
+  for(let i=0;i<4;i++){const s={...f,...at2(f,(i-1.5)*h*.42,0)};box(m,s,-h*.09,h*.09,-h*.1,h*.62,y+h*.3,y+h*.62,'bronze');box(m,s,-h*.08,h*.08,h*.52,h*.78,y+h*.55,y+h*.95,'bronze');for(const b of [-.04,.52])box(m,s,-h*.05,h*.05,b*h,(b+.09)*h,y,y+h*.32,'bronze')}
+  box(m,f,-h*.35,h*.35,-h*.7,-h*.3,y+h*.1,y+h*.5,'bronze');const [x,,z]=put(f,0,-h*.5,0);statue(m,x,z,y+h*.3,h)
+}
+// An arch of honour: columns on both faces, a moulding, and an upper wall with the inscription.
+function honour(m,f,h,y,holes,posts,group){
+  const {l,w}=f,mid=y+h*.7,p=(a,b,q)=>put(f,a,b,q),deep=Math.max(2,w/2-.9)
+  pierced(m,f,-l/2,l/2,-deep,deep,y-2,mid,holes,'marble')
+  cornice(m,f,-l/2,l/2,-deep,deep,mid,1.1,h*.05);box(m,f,-l/2+.4,l/2-.4,-deep+.2,deep-.2,mid+h*.05,y+h-.7,'marble',null,ASHLAR,2,1);cornice(m,f,-l/2+.4,l/2-.4,-deep+.2,deep-.2,y+h-.7,.5,.7)
+  for(const s of [1,-1]){
+    for(const a of posts){const [x,,z]=put(f,a*l,s*(deep+.7),0),c={...f,x,z},t=h*.17;box(m,c,-.95,.95,-.8,.8,y-2,y+t,'marble');column(m,x,z,Math.min(.6,h*.03),y+t,mid,'stone',8);if(h>14)statue(m,x,z,mid+h*.05,h*.13,'relief')}
+    const a=s*l*.27,b=s*(deep-.1),q0=mid+h*.09,q1=y+h-1.6;m.quad(p(-a,b,q0),p(a,b,q0),p(a,b,q1),p(-a,b,q1),'bronze',ASHLAR,1,4)
+  }
+  if(group)chariot(m,f,y+h,h*.15)
+}
 function statue(m,x,z,y,h,ink='bronze'){
   drum(m,x,z,h*.11,h*.15,y,y+h*.55,ink,8);drum(m,x,z,h*.15,h*.09,y+h*.55,y+h*.84,ink,8);dome(m,x,z,h*.075,y+h*.9,h*.1,ink,8);drum(m,x,z,h*.05,h*.075,y+h*.84,y+h*.9,ink,8)
 }
+const ringLid=(m,x,z,r0,r1,y,ink,n=64)=>{for(let i=0;i<n;i++){const p=(t,r)=>[x+r*Math.cos(t/n*tau),y,z-r*Math.sin(t/n*tau)];m.quad(p(i,r0),p(i+1,r0),p(i+1,r1),p(i,r1),ink)}}
+// Storeys of arches with half columns, a moulding above each. The last one may be a closed wall with small windows.
+function orders(y,h,n,bay,attic){
+  const out=[],each=h/(n+(attic?.95:0))
+  for(let i=0;i<n+(attic?1:0);i++){
+    const top=i===n?h:each*(i+1)
+    out.push([0,y+top-.9,'marble',i===n?ATTIC:ORDER,bay,1],[-.8,y+top-.7,'marble'],[-.8,y+top,'marble'],[0,y+top,'marble'])
+  }
+  return out
+}
+const battlement=(m,f,a0,a1,b,y,ink='brick')=>{for(const s of [1,-1])m.quad(put(f,a0,s*b,y),put(f,a1,s*b,y),put(f,a1,s*b,y+1.5),put(f,a0,s*b,y+1.5),ink,MERLONS,Math.max(1,Math.round((a1-a0)/2)),1)}
 export const models={
   none(){},
   paving:each((m,part,h,y)=>lid(m,part,y+.4,'paving')),
@@ -245,11 +348,18 @@ export const models={
     const [x,z]=middle(part.ring),grown=part.ring.map(([a,b])=>{const l=Math.hypot(a-x,b-z);return [a+(a-x)/l*7,b+(b-z)/l*7]})
     extrude(m,{ring:grown,holes:[part.ring]},y-skirt,y+h,'stone','paving');lid(m,part,y+1,'water')
   }),
-  hall:each((m,part,h,y)=>{const f=frame(part.ring);box(m,f,-f.l/2,f.l/2,-f.w/2,f.w/2,y-skirt,y+h*.8,'plaster',null,WINDOWS,5,h*.4);gable(m,f,-f.l/2-.4,f.l/2+.4,-f.w/2-.4,f.w/2+.4,y+h*.8,h*.2,'tile','plaster')}),
-  vault:each((m,part,h,y)=>{const f=frame(part.ring);box(m,f,-f.l/2,f.l/2,-f.w/2,f.w/2,y-skirt,y+h*.7,'brick',null,ARCADE,6,h*.7+skirt);gable(m,f,-f.l/2,f.l/2,-f.w/2,f.w/2,y+h*.7,h*.3,'tile','brick')}),
-  arcade:each((m,part,h,y)=>extrude(m,part,y-skirt,y+h,'stone','paving',ARCADE,6,7)),
+  hall:each((m,part,h,y)=>{
+    const f=frame(part.ring),{l,w}=f,top=y+h*.76,p=(a,b,q)=>put(f,a,b,q)
+    box(m,f,-l/2,l/2,-w/2,w/2,y-skirt,top,'plaster',null,LATTICE,6,h*.38,y);cornice(m,f,-l/2,l/2,-w/2,w/2,top,.6,.7);box(m,f,-l/2-.25,l/2+.25,-w/2-.25,w/2+.25,y-2,y+1.6,'marble',null)
+    pediment(m,f,-l/2-.7,l/2+.7,-w/2-.7,w/2+.7,top+.7,h*.24-.7,'tile','marble')
+    const d=Math.min(2.2,w*.12),t=Math.min(6,h*.3);for(const s of [1,-1]){const a=s*(l/2+.35);m.quad(p(a,s*d,y),p(a,-s*d,y),p(a,-s*d,y+t),p(a,s*d,y+t),'bronze')}
+  }),
+  vault:each((m,part,h,y)=>{const f=frame(part.ring);box(m,f,-f.l/2,f.l/2,-f.w/2,f.w/2,y-skirt,y+h*.7,'brick',null,ARCADE,6,h*.7,y);cornice(m,f,-f.l/2,f.l/2,-f.w/2,f.w/2,y+h*.7-.5,.4,.5);pediment(m,f,-f.l/2-.4,f.l/2+.4,-f.w/2-.4,f.w/2+.4,y+h*.7,h*.3,'tile','brick','brick')}),
+  arcade:each((m,part,h,y)=>{const n=Math.max(1,Math.round(h/8));extrude(m,part,y-skirt,y+h-1.2,'stone',null,ORDER,6,(h-1.2)/n,y);extrude(m,part,y+h-1.2,y+h,'marble','paving')}),
   court:each((m,part,h,y,o,i,parts)=>{
-    if(part.holes.length){portico(m,part,y,h);return}
+    // Temples inside the colonnade of the plan.
+    if(i&&part.ring.length===4&&parts[0].holes.length&&inside(parts[0].ring,...middle(part.ring))){podiumTemple(m,frame(part.ring),Math.max(h,15),y);return}
+    if(part.holes.length){portico(m,part,y,h,{paved:o.paved});return}
     // Without a yard in the plan the building gets one of its own.
     const f=frame(part.ring),d=Math.min(12,f.w*.24),r=(l,w)=>[[-l,-w],[l,-w],[l,w],[-l,w]].map(([a,b])=>{const [x,,z]=put(f,a,b,0);return [x,z]})
     if(part.ring.length===4)portico(m,{ring:part.ring,holes:[r(f.l/2-d,f.w/2-d)]},y,h)
@@ -260,7 +370,7 @@ export const models={
     // A temple has walls around its cella, a sacred court only a narrow colonnade.
     if(part.holes.length&&area2(part.holes[0])<area2(part.ring)*.45){podiumTemple(m,facing(part,parts[i+1]),h,y,o);o.skip=i+1;return}
     if(o.skip===i)return
-    if(part.holes.length){portico(m,part,y,Math.min(11,h*.5));return}
+    if(part.holes.length){portico(m,part,y,Math.min(11,h*.5),{paved:!o.green});return}
     const f=frame(part.ring)
     if(part.ring.length>12&&f.l<f.w*1.15)models.round(m,[part],h,y,o)
     else podiumTemple(m,o.front?turnTo(f,o.front):f,h,y,o)
@@ -273,47 +383,63 @@ export const models={
     if(parts.length>1&&parts[0].holes.length&&parts[0].ring.length===4)portico(m,parts[0],y,9)
     const {ring}=parts[0].ring.length===4&&parts.length>1?parts.at(-1):parts[0],f=frame(ring),r=Math.min(f.l,f.w)/2,n=Math.max(10,Math.min(24,Math.round(r*1.3)))
     drum(m,f.x,f.z,r,r,y-skirt,y+h*.1,'marble',24);disc(m,f.x,f.z,r,y+h*.1,'marble',24)
-    drum(m,f.x,f.z,r*.66,r*.66,y+h*.1,y+h*.74,'stone',20)
-    for(let i=0;i<n;i++)column(m,f.x+r*.9*Math.cos(i/n*tau),f.z+r*.9*Math.sin(i/n*tau),Math.max(.35,r*.05),y+h*.1,y+h*.7)
-    drum(m,f.x,f.z,r,r,y+h*.7,y+h*.77,'marble',24);drum(m,f.x,f.z,r*1.04,0,y+h*.77,y+h,'tile',24)
+    drum(m,f.x,f.z,r*.66,r*.66,y+h*.1,y+h*.74,'relief',20,ASHLAR,18,7)
+    for(let i=0;i<n;i++)column(m,f.x+r*.9*Math.cos(i/n*tau),f.z+r*.9*Math.sin(i/n*tau),Math.max(.35,r*.05),y+h*.1,y+h*.68)
+    drum(m,f.x,f.z,r*.97,r*.97,y+h*.68,y+h*.75,'marble',24,FRIEZE,r*7,1);drum(m,f.x,f.z,r*1.05,r*1.05,y+h*.75,y+h*.78,'marble',24)
+    drum(m,f.x,f.z,r*1.05,r*.1,y+h*.78,y+h*.95,'tile',24,TILES,r*6.5,r);drum(m,f.x,f.z,r*.1,r*.05,y+h*.93,y+h,'bronze',8)
   },
   basilica:(m,parts,h,y,o)=>{
-    const f=frame(parts[0].ring),{l,w}=f
-    box(m,f,-l/2,l/2,-w/2,w/2,y-skirt,y+h*.52,'plaster',null,ARCADE,6,h*.52+skirt)
-    const nave=w*.26,p=(a,b,q)=>put(f,a,b,q),slope=Math.hypot(w/2-nave,h*.1)
-    m.quad(p(-l/2,w/2,y+h*.52),p(l/2,w/2,y+h*.52),p(l/2,nave,y+h*.62),p(-l/2,nave,y+h*.62),'tile',TILES,l,slope)
-    m.quad(p(l/2,-w/2,y+h*.52),p(-l/2,-w/2,y+h*.52),p(-l/2,-nave,y+h*.62),p(l/2,-nave,y+h*.62),'tile',TILES,l,slope)
-    box(m,f,-l/2,l/2,-nave,nave,y+h*.52,y+h*.82,'plaster',null,ARCADE,5,h*.3);gable(m,f,-l/2-.5,l/2+.5,-nave-.5,nave+.5,y+h*.82,h*.18,o.roof||'tile','plaster')
+    const f=frame(parts[0].ring),{l,w}=f,n=h>20?2:1,low=h*.5
+    box(m,f,-l/2,l/2,-w/2,w/2,y-skirt,y+low,'plaster',null,ORDER,5.4,low/n,y);cornice(m,f,-l/2,l/2,-w/2,w/2,y+low,.5,.5)
+    const nave=w*.26,p=(a,b,q)=>put(f,a,b,q),slope=Math.hypot(w/2-nave,h*.1),e=y+low+.5
+    for(const s of [1,-1]){
+      m.quad(p(-s*l/2,s*w/2,e),p(s*l/2,s*w/2,e),p(s*l/2,s*nave,y+h*.62),p(-s*l/2,s*nave,y+h*.62),'tile',TILES,l,slope)
+      // The ends of the lower roofs.
+      for(const a of [-l/2,l/2])m.tri(...(s*a>0?[p(a,s*w/2,e),p(a,s*nave,e),p(a,s*nave,y+h*.62)]:[p(a,s*nave,e),p(a,s*w/2,e),p(a,s*nave,y+h*.62)]),'plaster')
+    }
+    box(m,f,-l/2,l/2,-nave,nave,y+low,y+h*.8,'plaster',null,LATTICE,4.6,h*.18,y+h*.62);cornice(m,f,-l/2,l/2,-nave,nave,y+h*.8,.5,.5)
+    pediment(m,f,-l/2-.6,l/2+.6,-nave-.6,nave+.6,y+h*.8+.5,h*.2-.5,o.roof||'tile','marble','plaster')
     // The court in front of a church.
-    parts.slice(1).forEach(q=>{if(q.holes.length)portico(m,q,y,8)})
+    parts.slice(1).forEach(q=>{if(q.holes.length)portico(m,q,y,8,{paved:true})})
   },
   vaults:(m,parts,h,y)=>{
-    const f=frame(parts[0].ring),{l,w}=f,n=w*.21
-    box(m,f,-l/2,l/2,-w/2,w/2,y-skirt,y+h*.7,'brick','paving',ARCADE,l/3,h*.7+skirt)
-    box(m,f,-l*.42,l*.42,-n,n,y+h*.7,y+h*.88,'brick',null,ARCADE,l*.28,h*.18)
-    gable(m,f,-l*.42,l*.42,-n,n,y+h*.88,h*.12,'bronze','brick')
-    for(let i=-1;i<2;i++)for(const s of [-1,1])gable(m,side({...f,...at2(f,i*l*.3,s*w*.355)}),-w*.145,w*.145,-l*.13,l*.13,y+h*.7,h*.08,'tile','brick')
+    const f=frame(parts[0].ring),{l,w}=f,n=w*.21,low=h*.66
+    box(m,f,-l/2,l/2,-w/2,w/2,y-skirt,y+low,'brick','paving',ORDER,l/9,low/2,y);cornice(m,f,-l/2,l/2,-w/2,w/2,y+low-.8,.7,.8)
+    box(m,f,-l*.42,l*.42,-n,n,y+low,y+h*.86,'brick',null,LATTICE,l*.28,h*.2);cornice(m,f,-l*.42,l*.42,-n,n,y+h*.86-.6,.5,.6)
+    pediment(m,f,-l*.42-.6,l*.42+.6,-n-.6,n+.6,y+h*.86,h*.14,'bronze','marble','brick')
+    for(let i=-1;i<2;i++)for(const s of [-1,1]){
+      pediment(m,side({...f,...at2(f,i*l*.3,s*w*.355)}),-w*.145,w*.145,-l*.13,l*.13,y+low,h*.1,'tile','brick','brick',.3)
+      if(i<1){const a=(i+.5)*l*.3;box(m,f,a-1.8,a+1.8,s>0?n:-w*.42,s>0?w*.42:-n,y+low,y+h*.76,'brick','tile')}
+    }
   },
   pantheon:(m,parts,h,y)=>{
     // The rotunda lies at the round end of the outline, the porch at the other, to the north.
     let f=frame(parts[0].ring)
     if(f.uz>0)f=back(f)
     const r=f.w/2*.96,c=put(f,-f.l/2+r,0,0),[x,,z]=c,porch=Math.min(17,f.w*.3)
-    drum(m,x,z,r,r,y-skirt,y+h*.72,'brick',36,PLAIN);drum(m,x,z,r,r*.9,y+h*.72,y+h*.745,'marble',36)
-    dome(m,x,z,r*.9,y+h*.745,h*.3,'bronze',36,.13)
-    const a0=-f.l/2+r*1.8,a1=f.l/2,top=y+15.5
-    box(m,f,a0,a0+(a1-a0)*.45,-porch,porch,y-skirt,top+5,'brick')
-    box(m,f,a0,a1,-porch,porch,y-skirt,y+1.3,'marble')
-    for(const row of [0,1,2])for(let i=0;i<8;i++){if(row&&![0,2,5,7].includes(i))continue;const [px,,pz]=put(f,a1-1.2-row*4.6,-porch+1.2+(2*porch-2.4)*i/7,0);column(m,px,pz,.75,y+1.3,top-2,'marble',8)}
-    box(m,f,a0,a1,-porch,porch,top-2,top,'marble');gable(m,f,a0,a1+.4,-porch-.4,porch+.4,top,8,'bronze','marble')
+    drum(m,x,z,r,r,y-skirt,y+h*.7,'brick',64,ASHLAR,120,48)
+    for(const q of [.22,.45,.69])drum(m,x,z,r+.7,r+.7,y+h*q,y+h*(q+.025),'marble',64),ringLid(m,x,z,r+.7,r-.1,y+h*(q+.025),'marble')
+    ringLid(m,x,z,r+.7,r*.9,y+h*.715,'paving')
+    // The steps at the foot of the dome.
+    for(let i=0;i<5;i++){const a=r*(.95-i*.035),q=y+h*(.715+i*.022);drum(m,x,z,a,a,q,q+h*.022,'lead',64);ringLid(m,x,z,a,a-r*.04,q+h*.022,'lead')}
+    dome(m,x,z,r*.9,y+h*.76,h*.2525,'bronze',64,.13);drum(m,x,z,r*.2,r*.2,y+h*.985,y+h,'bronze',32);disc(m,x,z,r*.19,y+h*.993,'shade',32)
+    const a0=-f.l/2+r*1.8,a1=f.l/2,top=y+15.5,back_=a0+(a1-a0)*.45,p=(a,b,q)=>put(f,a,b,q)
+    box(m,f,a0,back_,-porch,porch,y-skirt,top+7,'brick','paving',ASHLAR,2,.9);cornice(m,f,a0,back_,-porch,porch,top+6.4,.5,.6)
+    pediment(m,f,back_-1,back_+.5,-porch,porch,top+7,6,'tile','brick','brick',.3)
+    box(m,f,a0,a1,-porch,porch,y-skirt,y+1.3,'marble');for(let i=1;i<4;i++)box(m,f,a1,a1+i*.6,-porch,porch,y-2,y+1.3-i*.33,'marble')
+    m.quad(p(back_+.1,3.2,y+1.3),p(back_+.1,-3.2,y+1.3),p(back_+.1,-3.2,y+12),p(back_+.1,3.2,y+12),'bronze')
+    for(const row of [0,1,2])for(let i=0;i<8;i++){if(row&&![0,2,5,7].includes(i))continue;const [px,,pz]=put(f,a1-1.2-row*4.6,-porch+1.2+(2*porch-2.4)*i/7,0);column(m,px,pz,.78,y+1.3,top-2,'stone',12)}
+    box(m,f,back_,a1,-porch,porch,top-2,top-.5,'marble',null,FRIEZE,1.4,1.5);cornice(m,f,back_,a1,-porch,porch,top-.5,.6,.5);pediment(m,f,back_,a1+.7,-porch-.7,porch+.7,top,8,'bronze','marble')
   },
   arena:(m,parts,h,y)=>{
-    const f=frame(parts[0].ring),n=72,inner=parts[0].holes[0]&&frame(parts[0].holes[0])
+    const f=frame(parts[0].ring),n=h>40?80:64,inner=parts[0].holes[0]&&frame(parts[0].holes[0])
     const deep=inner?(f.w-inner.w)/2:f.w*.33
     const way=d=>Array.from({length:n},(_,i)=>{const t=i/n*tau,[x,,z]=put(f,(f.l/2-d)*Math.cos(t),-(f.w/2-d)*Math.sin(t),0);return [x,z]})
     const bay=h>40?6.8:5
-    loft(m,way,[[0,y-skirt],[0,y,'stone'],[0,y+h,'marble',ARCADE,bay,h>40?4:2],[2,y+h,'marble'],[2.1,y+h*.9,'stone'],[deep*.18,y+h*.88,'tile'],[deep*.2,y+h*.7,'marble',COLUMNS,4],[deep*.95,y+h*.08,'seat',SEATS],[deep,y+h*.08,'marble'],[deep+.1,y,'red']])
+    loft(m,way,[[0,y-skirt],[0,y,'stone'],...orders(y,h,h>40?3:2,bay,h>40),[2,y+h,'marble'],[2.1,y+h*.9,'stone'],[deep*.18,y+h*.88,'tile'],[deep*.2,y+h*.7,'marble',COLUMNS,4],[deep*.95,y+h*.08,'seat',SEATS],[deep,y+h*.08,'marble'],[deep+.1,y,'red']])
     lid(m,{ring:way(deep-.5)},y+.4,'sand')
+    // Masts that held the awning.
+    if(h>40)way(.6).forEach(([x,z])=>drum(m,x,z,.35,.25,y+h*.93,y+h+5,'wood',3))
   },
   theatre:(m,parts,h,y)=>{
     const stage=frame(parts.find(p=>p.ring.length===4).ring),half=parts.find(p=>p.ring.length>4).ring,[hx,hz]=middle(half)
@@ -321,14 +447,17 @@ export const models={
     const s=(hx-stage.x)*-stage.uz+(hz-stage.z)*stage.ux>0?1:-1,r=stage.l/1.7,c=put(stage,0,s*r*.31,0),n=36
     const way=d=>Array.from({length:n+1},(_,i)=>{const t=-.04*Math.PI+i/n*1.08*Math.PI,q=r-d;return [c[0]+q*Math.cos(t)*stage.ux-s*q*Math.sin(t)*stage.uz,c[2]+q*Math.cos(t)*stage.uz+s*q*Math.sin(t)*stage.ux]})
     const order=s>0?d=>way(d).reverse():way,seat=r*.64
-    loft(m,order,[[0,y-skirt],[0,y,'stone'],[0,y+h,'marble',ARCADE,5.5,3],[1.6,y+h,'marble'],[1.7,y+h*.88,'stone'],[seat*.12,y+h*.86,'tile'],[seat*.13,y+h*.74,'marble',COLUMNS,4],[seat,y+1.5,'seat',SEATS],[seat+.1,y,'marble']],false)
+    loft(m,order,[[0,y-skirt],[0,y,'stone'],...orders(y,h,2,5.5,true),[1.6,y+h,'marble'],[1.7,y+h*.88,'stone'],[seat*.12,y+h*.86,'tile'],[seat*.13,y+h*.74,'marble',COLUMNS,4],[seat,y+1.5,'seat',SEATS],[seat+.1,y,'marble']],false)
     // The two ends of the seats.
     for(const i of [0,n]){
       const p=d=>order(d)[i],a=p(0),b=p(1.7),e=p(seat),v=(q,t)=>[q[0],t,q[1]],one=[v(a,y-skirt),v(e,y-skirt),v(e,y+1.5),v(b,y+h*.74),v(a,y+h)]
       for(let k=1;k<4;k++){m.tri(one[0],one[k],one[k+1],'stone');m.tri(one[0],one[k+1],one[k],'stone')}
     }
     lid(m,{ring:order(seat-.5)},y+.4,'paving')
-    box(m,stage,-stage.l/2,stage.l/2,-stage.w/2,stage.w/2,y-skirt,y+h*.86,'marble',null,COLUMNS,4,(h*.86+skirt)/3);gable(m,stage,-stage.l/2,stage.l/2,-stage.w/2,stage.w/2,y+h*.86,h*.1)
+    const sl=stage.l/2,sw=stage.w/2,wall_=h*.84
+    box(m,stage,-sl,sl,-sw,sw,y-skirt,y+wall_,'marble',null,ORDER,5,wall_/3,y);cornice(m,stage,-sl,sl,-sw,sw,y+wall_-.6,.6,.7);pediment(m,stage,-sl-.5,sl+.5,-sw-.5,sw+.5,y+wall_,h*.12)
+    // Three rows of columns behind the actors.
+    for(let i=0;i<3;i++){const e=t=>{const [x,,z]=put(stage,t*sl*.72,s*(sw+1.5),0);return [x,z]};colonnade(m,e(-1),e(1),y+1.2+i*(wall_-1.2)/3,y+1.2+(i+1)*(wall_-1.2)/3,4,'marble',.5)}
   },
   circus:(m,parts,h,y,o)=>{
     let f=frame(parts[0].ring)
@@ -339,45 +468,49 @@ export const models={
     const way=d=>{const r=w/2-d,list=[[-l/2,-r]]
       for(let i=0;i<=n;i++){const t=-Math.PI/2+i/n*Math.PI;list.push([c+r*Math.cos(t),r*Math.sin(t)])}
       list.push([-l/2,r]);return list.map(([a,b])=>{const [px,,pz]=put(f,a,b,0);return [px,pz]}).reverse()}
-    loft(m,way,[[0,y-skirt],[0,y+h,'stone',ARCADE,6,h>18?3:h>9?2:1],[2,y+h,'marble'],[deep*.96,y+h*.1,'seat',SEATS],[deep,y+h*.1,'marble'],[deep+.1,y,'stone']],false)
+    loft(m,way,[[0,y-skirt],...(h>9?orders(y,h,h>18?3:2,6):[[0,y,'stone'],[0,y+h,'stone',ARCADE,6,1]]),[2,y+h,'marble'],[deep*.96,y+h*.1,'seat',SEATS],[deep,y+h*.1,'marble'],[deep+.1,y,'stone']],false)
     lid(m,{ring:way(deep-.5)},y+.4,'sand')
     // Starting gates, the barrier with its turning posts, and the obelisks.
-    if(h>9)box(m,f,-l/2-7,-l/2+7,-w/2,w/2,y-skirt,y+Math.min(9,h*.4),'marble','tile',ARCADE,6,Math.min(9,h*.4)+skirt)
+    if(h>9)box(m,f,-l/2-7,-l/2+7,-w/2,w/2,y-skirt,y+Math.min(9,h*.4),'marble','tile',ORDER,6,Math.min(9,h*.4),y)
     if(o.spina===false)return
     box(m,f,-l*.28,l*.28,-2.5,2.5,y,y+1.6,'marble');for(const e of [-1,1]){const [px,,pz]=put(f,e*l*.295,0,0);drum(m,px,pz,2.4,.3,y,y+8,'gold',8)}
     for(const [a,tall] of o.obelisks||[])models.obelisk(m,null,tall,y+1.6,{at:put(f,l*a,0,0)})
   },
   baths:(m,parts,h,y,o)=>{
     const yard=parts.length>1&&parts[0].holes.length
-    if(yard)portico(m,parts[0],y,12)
-    bathBlock(m,frame(parts.at(-1).ring),h,y,o.domed)
-  },
-  bathsDome:(m,parts,h,y)=>{
-    // The domed hall looks to the south-west, into the garden.
+    if(yard)portico(m,parts[0],y,10)
+    // The hot rooms look to the south-west, into the afternoon sun.
     const f=frame(parts.at(-1).ring),[,,z]=put(f,0,1,0)
-    models.baths(m,parts,h,y,{domed:z>f.z?1:-1})
+    bathBlock(m,f,h,y,z>f.z?1:-1,o.domed)
   },
+  bathsDome:(m,parts,h,y)=>models.baths(m,parts,h,y,{domed:true}),
   palace:each((m,part,h,y)=>{
-    if(part.holes.length){portico(m,part,y,h);return}
-    const f=frame(part.ring),{l,w}=f,d=Math.min(l,w)*.22,r=[[-l/2+d,-w/2+d],[l/2-d,-w/2+d],[l/2-d,w/2-d],[-l/2+d,w/2-d]].map(([a,b])=>{const [x,,z]=put(f,a,b,0);return [x,z]})
-    const ring=[[-l/2,-w/2],[l/2,-w/2],[l/2,w/2],[-l/2,w/2]].map(([a,b])=>{const [x,,z]=put(f,a,b,0);return [x,z]})
-    portico(m,{ring,holes:[r]},y,h)
+    const f=frame(part.ring),{l,w}=f,d=Math.min(l,w)*.22,hole=part.holes[0]
+    const yard=hole?{...part,holes:[hole]}:{ring:corners(f,-l/2,l/2,-w/2,w/2),holes:[corners(f,-l/2+d,l/2-d,-w/2+d,w/2-d)]},big=l>60&&w>45&&yard.ring.length===4
+    portico(m,yard,y,big?h*.72:h)
+    if(!big)return
+    // Halls of state rise over the wings, a basin lies in the garden between them.
+    const inner=frame(yard.holes[0]),da=(l-inner.l)/2,db=(w-inner.w)/2
+    const hall=(g,a,b,rl,rw)=>{if(Math.min(rl,rw)<4)return;box(m,g,a-rl,a+rl,b-rw,b+rw,y+h*.5,y+h*.86,'plaster',null,LATTICE,6,h*.3,y+h*.54);cornice(m,g,a-rl,a+rl,b-rw,b+rw,y+h*.86-.5,.5,.6);pediment(m,g,a-rl-.6,a+rl+.6,b-rw-.6,b+rw+.6,y+h*.86,h*.14)}
+    for(const s of [-1,1]){hall(f,s*(l/2-da/2),0,da/2-1.2,w*.15);hall(side(f),s*(w/2-db/2),0,db/2-1.2,l*.12)}
+    const pool=corners(inner,-inner.l*.2,inner.l*.2,-inner.w*.14,inner.w*.14),rim=corners(inner,-inner.l*.2-1,inner.l*.2+1,-inner.w*.14-1,inner.w*.14+1)
+    extrude(m,{ring:rim,holes:[pool]},y-1,y+1,'marble');lid(m,{ring:pool},y+.7,'water')
   }),
   sheds:each((m,part,h,y)=>{
     const f=frame(part.ring),n=Math.round(f.l/9.7),step=f.l/n
-    box(m,f,-f.l/2,f.l/2,-f.w/2,f.w/2,y-skirt,y+h*.7,'plaster',null,ARCADE,step,h*.7+skirt)
+    box(m,f,-f.l/2,f.l/2,-f.w/2,f.w/2,y-skirt,y+h*.7,'plaster',null,ARCADE,step/2,h*.7,y)
     for(let i=0;i<n;i++)gable(m,side({...f,...at2(f,-f.l/2+(i+.5)*step,0)}),-f.w/2,f.w/2,-step/2,step/2,y+h*.7,h*.3,'tile','plaster')
   }),
-  arch:each((m,part,h,y)=>{const f=frame(part.ring);pierced(m,f,-f.l/2,f.l/2,-f.w/2,f.w/2,y-2,y+h,[[0,f.l*.2,y+h*.62]],'marble')}),
-  arch3:each((m,part,h,y)=>{const f=frame(part.ring);pierced(m,f,-f.l/2,f.l/2,-f.w/2,f.w/2,y-2,y+h,[[0,f.l*.13,y+h*.56],[-f.l*.31,f.l*.065,y+h*.36],[f.l*.31,f.l*.065,y+h*.36]],'marble')}),
+  arch:each((m,part,h,y)=>{const f=frame(part.ring);honour(m,f,h,y,[[0,f.l*.2,y+h*.58]],h>8?[-.42,-.28,.28,.42]:[],h>14)}),
+  arch3:each((m,part,h,y)=>{const f=frame(part.ring);honour(m,f,h,y,[[0,f.l*.13,y+h*.56],[-f.l*.31,f.l*.065,y+h*.36],[f.l*.31,f.l*.065,y+h*.36]],[-.43,-.19,.19,.43],h>18)}),
   gate:(m,parts,h,y,{direction:[ux,uz]=[1,0],at}={})=>{
     const [x,z]=at||middle(parts[0].ring),f={x,z,ux,uz,l:22,w:8}
-    pierced(m,f,-6,6,-3,3,y-3,y+h*.72,[[0,2.4,y+6.4]],'stone')
-    for(const s of [-1,1]){const [px,,pz]=put(f,s*8.4,0,0);drum(m,px,pz,4.4,4.2,y-skirt,y+h,'brick',12,WINDOWS,6,3);disc(m,px,pz,4.2,y+h-.6,'paving',12)}
+    pierced(m,f,-6,6,-3,3,y-3,y+h*.5,[[0,2.4,y+6.4]],'stone');box(m,f,-6,6,-2.6,2.6,y+h*.5,y+h*.74,'brick','paving',ARCADE,2.4,h*.24);cornice(m,f,-6,6,-3,3,y+h*.5,.3,.4);battlement(m,f,-6,6,2.6,y+h*.74)
+    for(const s of [-1,1]){const [px,,pz]=put(f,s*8.4,0,0);drum(m,px,pz,4.4,4.2,y-skirt,y+h,'brick',20,ARCADE,8,3,-skirt/h*3);drum(m,px,pz,4.6,4.6,y+h*.64,y+h*.67,'stone',20);disc(m,px,pz,4.2,y+h-.4,'paving',20);drum(m,px,pz,4.3,4.3,y+h,y+h+1.4,'brick',20,MERLONS,14,1)}
   },
   camp:(m,parts,h,y,{under})=>{
     const {ring}=parts[0],f=frame(ring),shrink=ring.map(([x,z])=>{const l=Math.hypot(x-f.x,z-f.z);return [x-(x-f.x)/l*4,z-(z-f.z)/l*4]})
-    extrude(m,{ring,holes:[shrink]},y-skirt,y+h,'brick','brick')
+    extrude(m,{ring,holes:[shrink]},y-skirt,y+h,'brick','stone',WINDOWS,5,h/2,y);extrude(m,{ring,holes:[]},y+h,y+h+1.4,'brick',null,MERLONS,2,1.4)
     const long=ring.map((p,i)=>[p,ring[(i+1)%ring.length]]).sort((a,b)=>Math.hypot(b[0][0]-b[1][0],b[0][1]-b[1][1])-Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]))[0]
     const l=Math.hypot(long[1][0]-long[0][0],long[1][1]-long[0][1]),g={x:f.x,z:f.z,ux:(long[1][0]-long[0][0])/l,uz:(long[1][1]-long[0][1])/l}
     for(let b=-190;b<=190;b+=20)for(const a of [-150,-75,0,75,150]){
@@ -389,7 +522,8 @@ export const models={
   },
   column:each((m,part,h,y)=>{
     const f=frame(part.ring),r=Math.max(1.3,h*.05),foot=h*.14
-    box(m,{...f,ux:1,uz:0},-r*1.6,r*1.6,-r*1.6,r*1.6,y-3,y+foot,'marble');column(m,f.x,f.z,r,y+foot,y+h*.9,'marble',14);box(m,{...f,ux:1,uz:0},-r*1.2,r*1.2,-r*1.2,r*1.2,y+h*.9,y+h*.92,'marble')
+    box(m,{...f,ux:1,uz:0},-r*1.6,r*1.6,-r*1.6,r*1.6,y-3,y+foot,'marble','marble',FRIEZE,2,foot+3);cornice(m,{...f,ux:1,uz:0},-r*1.6,r*1.6,-r*1.6,r*1.6,y+foot,.4,.5)
+    drum(m,f.x,f.z,r*1.35,r*1.15,y+foot,y+foot+r*.7,'marble',20);drum(m,f.x,f.z,r,r*.9,y+foot+r*.7,y+h*.87,'marble',24,h>30?SPIRAL:PLAIN,1,22);drum(m,f.x,f.z,r*.92,r*1.3,y+h*.87,y+h*.9,'marble',20);box(m,{...f,ux:1,uz:0},-r*1.2,r*1.2,-r*1.2,r*1.2,y+h*.9,y+h*.92,'marble')
     statue(m,f.x,f.z,y+h*.92,h*.11)
   }),
   obelisk:(m,parts,h,y,{at}={})=>{
@@ -401,16 +535,18 @@ export const models={
   statue:each((m,part,h,y)=>{const f=frame(part.ring);box(m,f,-5,5,-5,5,y-4,y+h*.14,'marble');statue(m,f.x,f.z,y+h*.14,h*.86)}),
   cone:each((m,part,h,y)=>{const f=frame(part.ring);drum(m,f.x,f.z,f.w*.5,f.w*.5,y-2,y+1.2,'marble',20);disc(m,f.x,f.z,f.w*.5,y+1.1,'water',20);drum(m,f.x,f.z,f.w*.2,.5,y,y+h,'marble',14)}),
   hut:each((m,part,h,y)=>{const f=frame(part.ring);drum(m,f.x,f.z,f.w*.45,f.w*.45,y-2,y+h*.45,'wood',12);drum(m,f.x,f.z,f.w*.6,0,y+h*.42,y+h,'dark',12)}),
-  dome:each((m,part,h,y)=>{const f=frame(part.ring),r=f.w/2;drum(m,f.x,f.z,r,r,y-skirt,y+h*.55,'brick',20,ARCADE,10,2);dome(m,f.x,f.z,r*.96,y+h*.55,h*.45,'lead',20)}),
+  dome:each((m,part,h,y)=>{const f=frame(part.ring),r=f.w/2;drum(m,f.x,f.z,r,r,y-skirt,y+h*.55,'brick',30,LATTICE,10,2,-skirt/h*3.6);drum(m,f.x,f.z,r+.5,r+.5,y+h*.53,y+h*.56,'marble',30);ringLid(m,f.x,f.z,r+.5,r*.9,y+h*.56,'marble',30);dome(m,f.x,f.z,r*.94,y+h*.56,h*.44,'lead',30)
+    for(let i=0;i<10;i++){const t=i/10*tau;box(m,{x:f.x+r*Math.cos(t),z:f.z+r*Math.sin(t),ux:Math.cos(t),uz:Math.sin(t)},-.4,1.2,-.6,.6,y-skirt,y+h*.5,'brick')}}),
   pyramid:each((m,part,h,y)=>{
     const f=frame(part.ring),p=(a,b,q)=>put(f,a*f.l/2,b*f.w/2,q),top=[f.x,y+h,f.z]
     box(m,f,-f.l/2,f.l/2,-f.w/2,f.w/2,y-skirt,y,'marble');m.tri(p(-1,1,y),p(1,1,y),top,'marble');m.tri(p(1,1,y),p(1,-1,y),top,'marble');m.tri(p(1,-1,y),p(-1,-1,y),top,'marble');m.tri(p(-1,-1,y),p(-1,1,y),top,'marble')
   }),
   mound:each((m,part,h,y)=>{const f=frame(part.ring);loft(m,d=>Array.from({length:28},(_,i)=>{const t=i/28*tau,k=1+.09*Math.sin(3*t)+.05*Math.sin(7*t),[x,,z]=put(f,(f.l/2-d)*k*Math.cos(t),-(f.w/2-d*f.w/f.l)*k*Math.sin(t),0);return [x,z]}),[[0,y-skirt],[0,y+1,'red'],[f.l*.17,y+h*.62,'brick'],[f.l*.31,y+h*.94,'brick'],[f.l*.45,y+h,'brick'],[f.l*.4999,y+h,'brick']])}),
   tiers:(m,parts,h,y)=>{
-    const f=frame(parts[0].ring),r=f.w/2
-    drum(m,f.x,f.z,r,r,y-skirt,y+h*.27,'marble',40,ARCADE,24,1.6);drum(m,f.x,f.z,r,r*.62,y+h*.27,y+h*.46,'green',40)
-    drum(m,f.x,f.z,r*.5,r*.5,y+h*.44,y+h*.68,'marble',32,COLUMNS,24,1);drum(m,f.x,f.z,r*.62,r*.5,y+h*.46,y+h*.47,'marble',32);drum(m,f.x,f.z,r*.52,r*.1,y+h*.68,y+h*.86,'green',32);disc(m,f.x,f.z,r*.1,y+h*.86,'marble',12)
+    // The plan also shows the core of the tomb.
+    const f=frame(parts.toSorted((a,b)=>area2(b.ring)-area2(a.ring))[0].ring),r=f.w/2
+    drum(m,f.x,f.z,r,r,y-skirt,y+h*.27,'marble',48,ORDER,36,1,-skirt/h/.27);drum(m,f.x,f.z,r+.6,r+.6,y+h*.255,y+h*.275,'marble',48);drum(m,f.x,f.z,r,r*.62,y+h*.27,y+h*.46,'green',40)
+    drum(m,f.x,f.z,r*.5,r*.5,y+h*.44,y+h*.68,'marble',32,ASHLAR,60,10);for(let i=0;i<32;i++)column(m,f.x+r*.56*Math.cos(i/32*tau),f.z+r*.56*Math.sin(i/32*tau),.6,y+h*.46,y+h*.67,'marble',6);drum(m,f.x,f.z,r*.6,r*.6,y+h*.67,y+h*.7,'marble',32,FRIEZE,80,1);drum(m,f.x,f.z,r*.61,r*.1,y+h*.7,y+h*.86,'green',32);disc(m,f.x,f.z,r*.1,y+h*.86,'marble',12)
     statue(m,f.x,f.z,y+h*.86,h*.14)
     trees(m,f.x,f.z,r*.8,y+h*.36,20,6)
   },
@@ -418,8 +554,9 @@ export const models={
     const f=frame(parts[0].ring),s=44,r=32
     // The square base stands parallel to the river.
     const q={x:f.x,z:f.z,ux:Math.cos(.05),uz:Math.sin(.05)}
-    box(m,q,-s,s,-s,s,y-skirt,y+h*.21,'marble','paving',COLUMNS,5,1);drum(m,f.x,f.z,r,r,y+h*.21,y+h*.63,'marble',40,COLUMNS,32,1);drum(m,f.x,f.z,r,r*.42,y+h*.63,y+h*.72,'green',40)
-    trees(m,f.x,f.z,r*.75,y+h*.66,18,6);drum(m,f.x,f.z,r*.3,r*.3,y+h*.68,y+h*.84,'marble',20,COLUMNS,12,1);disc(m,f.x,f.z,r*.3,y+h*.84,'marble',20)
+    box(m,q,-s,s,-s,s,y-skirt,y+h*.21,'marble','paving',ASHLAR,3,1,y);cornice(m,q,-s,s,-s,s,y+h*.21-1.4,.9,1.4);drum(m,f.x,f.z,r,r,y+h*.21,y+h*.6,'marble',48,ASHLAR,70,18);for(let i=0;i<40;i++)column(m,f.x+(r+1)*Math.cos(i/40*tau),f.z+(r+1)*Math.sin(i/40*tau),.85,y+h*.21,y+h*.58,'marble',6);drum(m,f.x,f.z,r+2,r+2,y+h*.58,y+h*.63,'marble',48,FRIEZE,120,1);ringLid(m,f.x,f.z,r+2,r-1,y+h*.63,'marble',48)
+    for(const a of [-1,1])for(const b of [-1,1]){const [x,,z]=put(q,a*(s-3),b*(s-3),0);box(m,{...q,x,z},-2,2,-2,2,y+h*.21,y+h*.25,'marble');statue(m,x,z,y+h*.25,7)};drum(m,f.x,f.z,r,r*.42,y+h*.63,y+h*.72,'green',40)
+    trees(m,f.x,f.z,r*.75,y+h*.66,18,6);drum(m,f.x,f.z,r*.26,r*.26,y+h*.68,y+h*.84,'marble',20,ASHLAR,24,6);for(let i=0;i<14;i++)column(m,f.x+r*.31*Math.cos(i/14*tau),f.z+r*.31*Math.sin(i/14*tau),.5,y+h*.68,y+h*.82,'marble',6);drum(m,f.x,f.z,r*.34,r*.34,y+h*.82,y+h*.84,'marble',20);disc(m,f.x,f.z,r*.34,y+h*.84,'marble',20)
     statue(m,f.x,f.z,y+h*.84,h*.16)
   }
 }
@@ -442,18 +579,36 @@ export function along(line,step){
   }
   return out
 }
-export function wall(m,line,h,ground,ink='brick',towers=29.6){
+// (x,z) of heart lies inside the city: galleries open to that side, the outside is closed but for slits.
+export function wall(m,line,h,ground,ink='brick',towers=29.6,heart=[0,0]){
   const list=along(line,14.8)
   list.push([...line.at(-1),...list.at(-1).slice(2)])
+  const inner=f=>(heart[0]-f.x)*-f.uz+(heart[1]-f.z)*f.ux>0?1:-1
   for(let i=1;i<list.length;i++){
     const [ax,az]=list[i-1],[bx,bz]=list[i],l=Math.hypot(bx-ax,bz-az)
     if(l<.5)continue
-    const f={x:(ax+bx)/2,z:(az+bz)/2,ux:(bx-ax)/l,uz:(bz-az)/l},a=ground(ax,az),b=ground(bx,bz),low=Math.min(a,b)-3,t=1.8
+    const f={x:(ax+bx)/2,z:(az+bz)/2,ux:(bx-ax)/l,uz:(bz-az)/l},a=ground(ax,az),b=ground(bx,bz),low=Math.min(a,b)-3,t=1.8,n=h>12?2:1,in_=inner(f)
     const p=(e,s,y)=>put(f,e*(l/2+.6),s*t,y)
-    for(const s of [1,-1]){const e=-s;m.quad(p(e,s,low),p(-e,s,low),p(-e,s,(s>0?b:a)+h),p(e,s,(s>0?a:b)+h),ink,h>12?ARCADE:PLAIN,l/5,h>12?2:1)}
+    for(const s of [1,-1]){
+      const e=-s,kind=ink==='stone'?ASHLAR:s===in_?ARCADE:ATTIC
+      m.quad(p(e,s,low),p(-e,s,low),p(-e,s,(s>0?b:a)+h),p(e,s,(s>0?a:b)+h),ink,kind,Math.max(1,Math.round(l/(kind===ASHLAR?1.8:5))),kind===ASHLAR?h/.6:n,-3/h*(kind===ASHLAR?h/.6:n))
+      m.quad(p(e,s,(s>0?a:b)+h),p(-e,s,(s>0?b:a)+h),p(-e,s,(s>0?b:a)+h+1.5),p(e,s,(s>0?a:b)+h+1.5),ink,MERLONS,Math.max(1,Math.round(l/2)),1)
+    }
     m.quad(p(-1,1,a+h),p(1,1,b+h),p(1,-1,b+h),p(-1,-1,a+h),'stone')
   }
-  if(towers)for(const [x,z,ux,uz] of along(line,towers)){const y=ground(x,z);box(m,{x,z,ux,uz},-3.8,3.8,-3.4,3.4,y-5,y+h+4.5,ink,'tile',WINDOWS,3.8,h/2)}
+  if(towers)for(const [x,z,ux,uz] of along(line,towers)){
+    // Towers stand out before the wall.
+    const y=ground(x,z),f={x,z,ux,uz},s=inner(f),b=s>0?[-5.2,2.4]:[-2.4,5.2],top=y+h+4.5
+    box(m,f,-3.8,3.8,...b,y-5,top,ink,'stone',ATTIC,3.8,(h+4.5)/3,y);cornice(m,f,-3.8,3.8,...b,y+h,.25,.4,'stone')
+    const c={...f,...at2(f,0,(b[0]+b[1])/2)};battlement(m,c,-3.8,3.8,3.8,top);battlement(m,side(c),-3.8,3.8,3.8,top)
+  }
+}
+// The faces show arches by leaving out pixels; this closes the vault between them. The numbers match OPEN in cityView.js.
+function soffit(m,p,u,half,low,high,wide,ink){
+  const r=half*wide,spring=high-(high-low)*.08-r,line=[[u-half,low]]
+  for(let i=0;i<=6;i++)line.push([u-half*Math.cos(i/6*Math.PI),spring+r*Math.sin(i/6*Math.PI)])
+  line.push([u+half,low])
+  for(let i=1;i<line.length;i++){const [a,ya]=line[i-1],[b,yb]=line[i];m.quad(p(a,1,ya),p(a,-1,ya),p(b,-1,yb),p(b,1,yb),ink)}
 }
 // Arches carry the channel at one even height, so they grow over a valley.
 export function aqueduct(m,line,h,ground){
@@ -463,17 +618,27 @@ export function aqueduct(m,line,h,ground){
   const top=i=>first+(last-first)*i/n+Math.min(lift,h*2.4)
   for(let i=1;i<=n;i++){
     const [ax,az]=list[i-1],[bx,bz]=list[i],l=Math.hypot(bx-ax,bz-az),f={x:(ax+bx)/2,z:(az+bz)/2,ux:(bx-ax)/l,uz:(bz-az)/l}
-    const low=Math.min(ground(ax,az),ground(bx,bz))-1,a=top(i-1),b=top(i),p=(e,s,y)=>put(f,e*l/2,s*1.6,y)
+    const low=Math.min(ground(ax,az),ground(bx,bz))-1,a=top(i-1),b=top(i),p=(e,s,y)=>put(f,e*l/2,s*1.6,y),q=(e,s,y)=>put(f,e*l/2,s*2,y)
     if(Math.min(a,b)<low+2)continue
     m.quad(p(-1,1,low),p(1,1,low),p(1,1,b-2.4),p(-1,1,a-2.4),'brick',OPEN,2,1);m.quad(p(1,-1,low),p(-1,-1,low),p(-1,-1,a-2.4),p(1,-1,b-2.4),'brick',OPEN,2,1)
-    m.quad(p(-1,1,a-2.4),p(1,1,b-2.4),p(1,1,b),p(-1,1,a),'stone');m.quad(p(1,-1,b-2.4),p(-1,-1,a-2.4),p(-1,-1,a),p(1,-1,b),'stone')
-    m.quad(p(-1,1,a),p(1,1,b),p(1,-1,b),p(-1,-1,a),'stone')
+    for(const u of [-.5,.5])soffit(m,p,u,.18*2,low,(a+b)/2-2.4,l/2,'brick')
+    m.quad(q(-1,1,a-2.4),q(1,1,b-2.4),q(1,1,b),q(-1,1,a),'stone',ASHLAR,6,3);m.quad(q(1,-1,b-2.4),q(-1,-1,a-2.4),q(-1,-1,a),q(1,-1,b),'stone',ASHLAR,6,3)
+    m.quad(q(-1,1,a),q(1,1,b),q(1,-1,b),q(-1,-1,a),'stone')
   }
 }
 export function bridge(m,line,river,ground,wood){
   const [a,b]=[line[0],line.at(-1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),f={x:(a[0]+b[0])/2,z:(a[1]+b[1])/2,ux:(b[0]-a[0])/l,uz:(b[1]-a[1])/l}
-  const y=Math.max(river+7,Math.min(river+11,(ground(...a)+ground(...b))/2+1)),long=l/2+14,ink=wood?'wood':'stone',p=(e,s,q)=>put(f,e*long,s*4.2,q),n=Math.max(2,Math.round(2*long/22))
-  for(const s of [1,-1]){const e=-s;m.quad(p(e,s,river-2),p(-e,s,river-2),p(-e,s,y),p(e,s,y),ink,OPEN,n,1);m.quad(p(e,s,y),p(-e,s,y),p(-e,s,y+1.2),p(e,s,y+1.2),ink)}
+  const y=Math.max(river+7,Math.min(river+11,(ground(...a)+ground(...b))/2+1)),long=l/2+14,ink=wood?'wood':'stone',p=(e,s,q)=>put(f,e*long,s*4.2,q),n=Math.max(2,Math.round(2*long/22)),wide=2*long/n
+  for(const s of [1,-1]){
+    const e=-s;m.quad(p(e,s,river-2),p(-e,s,river-2),p(-e,s,y),p(e,s,y),ink,OPEN,n,1)
+    box(m,f,-long,long,s*4.4-.3,s*4.4+.3,y-.5,y+1.3,ink,ink,ASHLAR,2,.9)
+  }
+  for(let i=0;i<n;i++)soffit(m,p,-1+(i+.5)*2/n,.36*2/n,river-2,y,long,ink)
+  // Piers with a sharp edge against the current.
+  for(let i=1;i<n;i++){
+    const u=-long+i*wide,t=wide*.12,q=(da,b,h)=>put(f,u+da,b,h),h=river+(y-river)*.45
+    for(const s of [1,-1]){const v=[q(-t,s*4.2,river-3),q(t,s*4.2,river-3),q(0,s*7,river-3)],w=v.map(([x,,z])=>[x,h,z]);for(const [c,d] of s>0?[[0,2],[2,1]]:[[2,0],[1,2]])m.quad(v[c],v[d],w[d],w[c],ink,ASHLAR,2,5);s>0?m.tri(w[0],w[2],w[1],ink):m.tri(w[0],w[1],w[2],ink)}
+  }
   m.quad(p(-1,1,y+.3),p(1,1,y+.3),p(1,-1,y+.3),p(-1,-1,y+.3),'paving')
   return y
 }
@@ -524,24 +689,38 @@ export function houses({box:[x0,z0,x1,z1],free,take,streets,tall,kind,share=1}){
   return out
 }
 const walls=['#e3cfa8','#dcc096','#d3ab7c','#e8dabd','#cf9f78','#d9b58c','#c98f68'].map(hex),roofs=['#b26a4a','#a86143','#ba7752','#9d5b41','#b87350','#a96d50'].map(hex),thatch=[hex('#9a8253'),hex('#8a7449')]
-export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,huts){
+// simple: fewer parts, for the smaller graphics cards of phones.
+export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,huts,simple){
   const f={x,z,ux,uz,l,w},at=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([a,b])=>{const [px,,pz]=put(f,a*l,b*w,0);return ground(px,pz)})
   const y=(Math.max(...at)+Math.min(...at))/2,low=Math.min(...at)-1,ink=walls[Math.floor(tint*97)%walls.length],roof=huts?thatch[Math.floor(tint*31)%2]:roofs[Math.floor(tint*61)%roofs.length]
-  const rise=huts?h*.5:Math.min(l,w)*.2
+  const rise=huts?h*.5:Math.min(l,w)*.2,floor=h/Math.max(1,Math.round(h/3.4)),over=.6
+  const front=(p0,p1,h1,long)=>{const up=v=>[v[0],y+h1,v[2]];m.quad(p0,p1,up(p1),up(p0),ink,HOUSE,Math.max(1,Math.round(long/3.2)),h1/floor,(low-y)/floor,Math.floor(tint*50)*7)}
+  const block=(a0,a1,b0,b1,h1)=>{const p=(a,b)=>put(f,a,b,low);front(p(a0,b1),p(a1,b1),h1,a1-a0);front(p(a1,b0),p(a0,b0),h1,a1-a0);front(p(a1,b1),p(a1,b0),h1,b1-b0);front(p(a0,b0),p(a0,b1),h1,b1-b0)}
+  // Balconies of wood along the first floor of the taller houses.
+  const balcony=()=>{if(huts||simple||h<9||tint*13%1>.42)return;const s=tint<.5?1:-1,b=s*w/2,q=y+floor;box(m,f,-l*.42,l*.42,Math.min(b,b+s),Math.max(b,b+s),q,q+1.1,'wood')}
   if(!huts&&w>17&&shape<.62){
-    // A block around a yard.
-    const d=w*.27,q=[[-1,-1],[1,-1],[1,1],[-1,1]],o=q.map(([a,b])=>put(f,a*l/2,b*w/2,0)),n=q.map(([a,b])=>put(f,a*(l/2-d),b*(w/2-d),0)),p=(v,t)=>[v[0],t,v[2]]
+    // A block around a yard, its roofs sloping to both sides.
+    const d=w*.27,ring=(e,t)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>put(f,a*(l/2-e),b*(w/2-e),t)),o=ring(0,low),eave=ring(-over,y+h-.15),top=ring(d*.5,y+h+d*.22),in_=ring(d,y+h-.15),n=ring(d,y)
     for(let i=0;i<4;i++){
       const j=(i+1)%4,long=i%2?w:l
-      m.quad(p(o[j],low),p(o[i],low),p(o[i],y+h),p(o[j],y+h),ink,WINDOWS,long/3,(y+h-low)/3.4)
-      m.quad(p(o[j],y+h),p(o[i],y+h),p(n[i],y+h+1.4),p(n[j],y+h+1.4),roof,TILES,long,d)
-      m.quad(p(n[i],y),p(n[j],y),p(n[j],y+h+1.4),p(n[i],y+h+1.4),ink,WINDOWS,(long-2*d)/3,h/3.4)
+      front(o[j],o[i],h,long)
+      m.quad(eave[j],eave[i],top[i],top[j],roof,TILES,long,d*.6);m.quad(in_[i],in_[j],top[j],top[i],roof,TILES,long,d*.6)
+      m.quad(n[i],n[j],in_[j],in_[i],ink,HOUSE,Math.max(1,Math.round((long-2*d)/3.2)),h/floor,0,3)
     }
+    balcony()
     return
   }
-  box(m,f,-l/2,l/2,-w/2,w/2,low,y+h,ink,null,huts?PLAIN:WINDOWS)
-  if(shape>.8&&!huts)hip(m,f,-l/2-.5,l/2+.5,-w/2-.5,w/2+.5,y+h,rise,roof)
-  else gable(m,f,-l/2-.5,l/2+.5,-w/2-.5,w/2+.5,y+h,rise,roof,ink)
+  const cover=(a0,a1,b0,b1,h1,up)=>(shape>.8?hip:gable)(m,f,a0-over,a1+over,b0-over,b1+over,y+h1-.12,up,roof,ink)
+  if(huts){box(m,f,-l/2,l/2,-w/2,w/2,low,y+h,ink,null);gable(m,f,-l/2-.5,l/2+.5,-w/2-.5,w/2+.5,y+h,rise,roof,ink);return}
+  if(!simple&&l>11&&shape<.45){
+    // A lower wing at one end.
+    const cut=(shape<.22?1:-1)*l*.12,a=[-l/2,cut],b=[cut,l/2],[big,small]=cut>0?[a,b]:[b,a],h2=Math.max(3.2,h-floor*(1+Math.floor(tint*2)))
+    block(...big,-w/2,w/2,h);cover(...big,-w/2,w/2,h,rise);block(...small,-w*.44,w*.44,h2);cover(...small,-w*.44,w*.44,h2,rise*.9)
+  }else if(shape>.93&&w>10&&w<17){
+    // A flat roof with a parapet and a room on it.
+    block(-l/2,l/2,-w/2,w/2,h+.9);m.quad(put(f,-l/2,w/2,y+h),put(f,l/2,w/2,y+h),put(f,l/2,-w/2,y+h),put(f,-l/2,-w/2,y+h),'terrace');box(m,f,-l*.3,l*.05,-w*.28,w*.12,y+h,y+h+2.8,ink,null);gable(m,f,-l*.3-.4,l*.05+.4,-w*.28-.4,w*.12+.4,y+h+2.8,1.2,roof,ink)
+  }else{block(-l/2,l/2,-w/2,w/2,h);cover(-l/2,l/2,-w/2,w/2,h,rise)}
+  balcony()
 }
 export function tree(m,x,z,y,h,kind){
   if(kind<.35)drum(m,x,z,h*.13,0,y,y+h,cypress,5)

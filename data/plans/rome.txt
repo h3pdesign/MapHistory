@@ -228,7 +228,7 @@ t|3|-388||?|Temple of Mars|Marstempel|rect:12.50330,41.87150,30,18,140
 s|1|-221|||Circus Flaminius||poly:12.47870,41.89225 12.47830,41.89165 12.47540,41.89265 12.47590,41.89335
 a|1|-146|||Portico of Metellus, later of Octavia|Portikus des Metellus, später der Octavia|court:12.47870,41.89300,132,119,15,8+rect:12.47848,41.89300,40,20,15+rect:12.47892,41.89300,40,20,15
 a|3|-29||~|Portico of Philippus|Portikus des Philippus|court:12.47740,41.89345,110,90,15,8
-s|0|-13|||Theatre of Marcellus|Marcellustheater|theatre:12.47935,41.89190,130,225
+s|0|-13|||Theatre of Marcellus|Marcellustheater|theatre:12.47924,41.89166,130,225
 t|2|-34|||Temple of Apollo Sosianus|Tempel des Apollo Sosianus|temple:12.47958,41.89240,40,21,15
 t|3|-296|||Temple of Bellona|Bellonatempel|rect:12.47990,41.89244,40,20,15
 s|1|-13|||Theatre of Balbus|Balbustheater|theatre:12.47775,41.89435,95,270
