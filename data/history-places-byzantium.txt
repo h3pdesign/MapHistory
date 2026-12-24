@@ -1,12 +1,12 @@
 GreatPalaceB 28.9786 41.005 Constantinople · Great Palace~Konstantinopel · Großer Palast
 Binbirderek 28.9738 41.0078 Constantinople · Cistern of Philoxenos~Konstantinopel · Philoxenos-Zisterne
-TheodosianWalls 28.923 41.0205 Constantinople · Theodosian Walls~Konstantinopel · Theodosianische Mauern
+TheodosianWalls 28.9262 41.0216 Constantinople · Theodosian Walls~Konstantinopel · Theodosianische Mauern
 GoldenHorn 28.958 41.0305 Constantinople · Golden Horn~Konstantinopel · Goldenes Horn
 BosporusB 29.03 41.045 Constantinople · Bosporus~Konstantinopel · Bosporus
 SergiusBacchus 28.9718 41.0028 Constantinople · Sergius and Bacchus~Konstantinopel · Sergios und Bakchos
 HolyApostles 28.9497 41.0197 Constantinople · Church of the Holy Apostles~Konstantinopel · Apostelkirche
 ChoraB 28.9393 41.0312 Constantinople · Chora Church~Konstantinopel · Chora-Kirche
-Blachernae 28.9405 41.0385 Constantinople · Blachernae~Konstantinopel · Blachernen
+Blachernae 28.9402 41.0347 Constantinople · Blachernae~Konstantinopel · Blachernen
 SanVitale 12.1963 44.4205 Ravenna · San Vitale
 Sinai 33.9759 28.5559 Saint Catherine’s Monastery · Sinai~Katharinenkloster · Sinai
 CartagenaB -0.99 37.6 Cartagena
