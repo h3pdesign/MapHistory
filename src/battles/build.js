@@ -47,7 +47,7 @@ export function battle({id,title,grid:{gain,...grid},plan,phases,armies,units,pl
   }
 }
 
-const officers=[[/\bRear-Admiral\b/g,'Konteradmiral'],[/\bVice-Admiral\b/g,'Vizeadmiral'],[/\bCapt\b/g,'Kapitän'],[/\bLieut\b/g,'Leutnant'],[/\bCommander\b/g,'Fregattenkapitän'],[/\bCommodore\b/g,'Kommodore'],[/Senyavin/g,'Senjawin']]
+const officers=[[/\bRear-Admiral\b/g,'Konteradmiral'],[/\bVice-Admiral\b/g,'Vizeadmiral'],[/\bCapt\b/g,'Kapitän'],[/\bLieut\b/g,'Leutnant'],[/\bCommander\b/g,'Fregattenkapitän'],[/\bCommodore\b/g,'Kommodore'],[/Senyavin/g,'Senjawin'],[/Khanykov/g,'Khanykow'],[/Rudnev/g,'Rudnew']]
 const looks={frigate:'Frigate or brig',brig:'Frigate or brig',schooner:'Frigate or brig',raft:'Hulk or battery',fort:'Fort'}
 // A battle at sea: the units are ships with headings, masts and flags. src/fleet.js moves them.
 // up is the compass bearing that points to the top of the plan. course completes the path of a ship where the plan gives none.
