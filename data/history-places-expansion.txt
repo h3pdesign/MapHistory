@@ -1,0 +1,105 @@
+ExpMadeira -16.908 32.648 Funchal, Madeira
+ExpCapeBojador -14.500 26.130 Cape Bojador~Kap Bojador
+ExpCapBlanc -17.050 20.780 Cap Blanc~Kap Blanc
+ExpLagosPortugal -8.673 37.101 Lagos, Algarve
+ExpRibeiraGrande -23.605 14.915 Ribeira Grande, Cape Verde~Ribeira Grande, Kap Verde
+ExpAlcacovas -8.155 38.395 Alcáçovas
+ExpElminaCastle -1.348 5.083 Elmina Castle~Festung Elmina
+ExpLaIsabela -71.081 19.888 La Isabela
+ExpTordesillas -5.000 41.502 Tordesillas
+ExpLaLagunaTenerife -16.316 28.488 La Laguna, Tenerife~La Laguna, Teneriffa
+ExpSantoDomingo -69.884 18.473 Santo Domingo
+ExpSevilleContratacion -5.991 37.384 Seville~Sevilla
+ExpCannanore 75.372 11.854 Cannanore
+ExpCaparra -66.111 18.411 Caparra, Puerto Rico
+ExpDiuSea 71.030 20.690 Off Diu~Vor Diu
+ExpMalaccaFort 102.250 2.192 Malacca~Malakka
+ExpBaracoa -74.496 20.347 Baracoa, Cuba~Baracoa, Kuba
+ExpBandaNeira 129.905 -4.526 Banda Neira
+ExpHormuz 56.452 27.100 Hormuz~Hormus
+ExpRioDeLaPlata -58.250 -34.180 Río de la Plata
+ExpZaragoza -0.877 41.656 Zaragoza~Saragossa
+ExpPanamaVieja -79.485 9.006 Panamá Viejo
+ExpSevilleCouncil -5.992 37.383 Seville~Sevilla
+ExpNuevaGalicia -101.578 19.627 Tzintzuntzan, Michoacán
+ExpSaoVicente -46.388 -23.967 São Vicente
+ExpCartagena -75.551 10.423 Cartagena de Indias
+ExpOlindaCaptaincy -34.850 -8.013 Olinda, Pernambuco
+ExpQuito -78.512 -0.220 Quito
+ExpDiu 70.996 20.714 Diu
+ExpCopiapo -70.332 -27.366 Copiapó, Chile
+ExpBuenosAires -58.372 -34.608 Buenos Aires
+ExpAsuncion -57.635 -25.282 Asunción
+ExpBogota -74.076 4.598 Bogotá
+ExpSantiagoChile -70.650 -33.438 Santiago de Chile
+ExpBarcelona 2.176 41.384 Barcelona
+ExpGoaXavier 73.911 15.501 Old Goa~Alt-Goa
+ExpZacatecas -102.572 22.776 Zacatecas
+ExpSalvador -38.511 -12.973 Salvador, Bahia
+ExpTucapel -73.317 -37.617 Tucapel
+ExpSaoPaulo -46.633 -23.548 São Paulo
+ExpMacau 113.541 22.197 Macau~Macao
+ExpGoaInquisition 73.912 15.503 Old Goa~Alt-Goa
+ExpSevilleFleet -5.996 37.382 Seville~Sevilla
+ExpCebu 123.902 10.293 Cebu
+ExpAcapulco -99.908 16.850 Acapulco
+ExpStAugustine -81.312 29.892 St Augustine~St. Augustine
+ExpRioDeJaneiro -43.173 -22.903 Rio de Janeiro
+ExpManila 120.973 14.594 Manila
+ExpNagasaki 129.874 32.750 Nagasaki
+ExpPotosiMita -65.753 -19.589 Potosí
+ExpTernate 127.387 0.790 Ternate
+ExpLuanda 13.230 -8.808 Luanda
+ExpAlcacerQuibir -5.880 35.020 Alcácer Quibir~Alcácer-Quibir
+ExpSantaFeOnate -106.073 36.056 San Juan de los Caballeros, New Mexico~San Juan de los Caballeros, Neumexiko
+ExpValdivia -73.246 -39.814 Valdivia
+ExpSingaporeStrait 104.080 1.310 Singapore Strait~Straße von Singapur
+ExpAmbon 128.183 -3.695 Ambon
+ExpHirado 129.558 33.373 Hirado
+ExpGuaira -51.950 -22.700 Guairá missions~Missionen von Guairá
+ExpSaoLuis -44.307 -2.529 São Luís, Maranhão
+ExpBatavia 106.812 -6.133 Batavia, Java
+ExpTheHague 4.313 52.080 The Hague~Den Haag
+ExpFortZeelandia 120.161 23.002 Fort Zeelandia, Taiwan
+ExpFortOrange -73.750 42.645 Fort Orange, Albany
+ExpNewAmsterdam -74.012 40.704 New Amsterdam~Neu-Amsterdam
+ExpMatanzas -81.560 23.070 Matanzas Bay~Bucht von Matanzas
+ExpRecifeOlinda -34.855 -8.010 Olinda
+ExpCuracao -68.935 12.105 Willemstad, Curaçao
+ExpRecifePalace -34.877 -8.061 Mauritsstad, Recife
+ExpBatticaloa 81.702 7.712 Batticaloa
+ExpDejima 129.873 32.743 Dejima, Nagasaki
+ExpLuandaReconquest 13.223 -8.808 Fort São Miguel, Luanda~Festung São Miguel, Luanda
+ExpGuararapes -34.927 -8.115 Guararapes Hills~Hügel von Guararapes
+ExpMuscat 58.594 23.616 Muscat~Maskat
+ExpCapeTown 18.428 -33.926 Cape Town~Kapstadt
+ExpRecife -34.873 -8.063 Recife
+ExpJamaica -76.955 17.995 Spanish Town, Jamaica~Spanish Town, Jamaika
+ExpFortChristina -75.538 39.737 Fort Christina, Delaware
+ExpColombo 79.843 6.935 Colombo
+ExpCochin 76.242 9.966 Cochin
+ExpBreda 4.776 51.589 Breda
+ExpMakassar 119.405 -5.134 Makassar
+ExpGuam 144.753 13.475 Hagåtña, Guam
+ExpTaos -105.545 36.438 Taos Pueblo
+ExpColonia -57.852 -34.472 Colônia do Sacramento
+ExpSanXavier -110.857 30.566 Mission Dolores, Sonora~Mission Dolores, Sonora
+ExpSantaFe -105.938 35.687 Santa Fe
+ExpPalmares -36.083 -9.165 Serra da Barriga, Palmares
+ExpOuroPreto -43.504 -20.386 Ouro Preto
+ExpUtrecht 5.121 52.091 Utrecht
+ExpMontevideo -56.204 -34.906 Montevideo
+ExpPortobeloRaid -79.655 9.555 Portobelo
+ExpCartagenaSiege -75.539 10.422 Castillo San Felipe, Cartagena
+ExpMadrid -3.712 40.417 Madrid
+ExpCaibate -54.417 -30.400 Caibaté
+ExpLisbonPombal -9.137 38.708 Lisbon~Lissabon
+ExpFortNassauBerbice -57.633 5.783 Fort Nassau, Berbice
+ExpSanDiego -117.194 32.759 San Diego
+ExpSanIldefonso -4.004 40.898 San Ildefonso
+ExpTinta -71.407 -14.145 Tinta
+ExpLaPaz -68.134 -16.496 La Paz
+ExpSocorro -73.261 6.468 Socorro
+ExpOuroPretoTiradentes -43.503 -20.385 Ouro Preto
+ExpSalvadorTailors -38.513 -12.976 Salvador, Bahia
+ExpAmsterdam 4.902 52.370 Amsterdam

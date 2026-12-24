@@ -16,8 +16,9 @@ INDEX,NOTES = 2048,64
 # Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
 # Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
 # Seven Years' War, French Revolution (0), Denmark (6), Louis XIV (8). 9 marks inventions. Small letters: r Russian Empire, g Britain and Scotland, p Prussia,
-# a Arctic, s Antarctica.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasd'
+# a Arctic, s Antarctica, i Spanish, Portuguese and Dutch expansion, e British expansion overseas,
+# c Pirates of the Caribbean, d Germany and the Holy Roman Empire.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecd'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -112,6 +113,7 @@ for line in lines('chronology*.txt'):
     events.append((year,int(when.startswith('~')),''.join(k for k in AREAS if k in groups),kind[0].lower(),level,*places[key],*text,url,credit,trip,None))
 # Each expedition starts at its first stop and keeps its route ID for the globe.
 trips=set()
+BRITISH='cabot willoughby frobisher drake hudson endeavour tupaia resolution discovery bounty bounty-launch bounty-pitcairn mackenzie park bungaree darwin franklin mcclure livingstone rae wallace burke kingsley'.split()
 ARCTIC='pytheas viking-ottar viking-erik vinland frobisher barentsz hudson dezhnev bering franklin rae greenland gjoa willoughby baffin parry ross-boothia mcclure payer nares vega jeannette greely fram sverdrup toll vilkitsky maud st-roch norge nautilus'.split()
 ANTARCTIC='resolution mawson bellingshausen weddell biscoe durville wilkes ross-antarctic belgica borchgrevink scott-discovery drygalski nordenskjold scotia charcot charcot-2 nimrod shirase filchner ross-sea'.split()
 with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?mode=ro',uri=True) as archive:
@@ -120,6 +122,7 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
         FROM expeditions JOIN stops ON expedition_id=id AND sequence=1"""):
         trips.add(key)
         groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'H'*(key in ('hanno','necho','colaeus','pytheas'))+'Z'*(key=='cortes')+'I'*(key=='pizarro')+'1'*(key=='shackleton')+'F'*(key in ('battuta','bruce','park','livingstone'))\
+            +'e'*(key in BRITISH)\
             +'a'*(key in ARCTIC)+'s'*(key in ANTARCTIC)\
             +'r'*(key in ('nikitin','dezhnev','bering','russland','bellingshausen','toll','vilkitsky'))+'K'*(key in ('changchun','carpini','rubruck','polo','sauma','polo-return','battuta-steppe'))
         events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
@@ -177,6 +180,13 @@ for i,r in enumerate(events):
 for i,r in enumerate(events):
     if -11<=r[5]<=2 and 49.8<=r[6]<=61.5 and not (r[6]<50.3 and r[5]>-.5 or r[5]>1.55 and r[6]<51.1) and 'g' not in r[2]:
         events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'g'),*r[3:])
+# British expansion overseas: the American War of Independence, events outside Europe that name Britain, and later ones on colonial rule and its end.
+british=re.compile(r"\bBritish\b(?! Museum)|\bBritain|\bEngland\b|\bEnglish\b|East India Company|Scottish colony|\bRoyal Navy")
+colonial=re.compile(r"British (?:rule|colon|Empire|India|mandate|occup|forces|troops|protect|control)|Commonwealth|Windrush")
+for i,r in enumerate(events):
+    overseas=not(-25<=r[5]<=45 and r[6]>=35.5)
+    if 'e' not in r[2] and r[3]!='x' and '9' not in r[2] and (1497<=r[0]<=1913 and ('W' in r[2] or overseas and british.search(r[9]+' '+r[11]))
+        or 1914<=r[0]<=2000 and not set('12')&set(r[2]) and colonial.search(r[9]+' '+r[11])):events[i]=(*r[:2],r[2]+'e',*r[3:])
 # France under Louis XIV with the neighbours that he fought. Regional files can add events with 8.
 for i,r in enumerate(events):
     if 1643<=r[0]<=1715 and '8' not in r[2] and (-5<=r[5]<=7 and 42.3<=r[6]<=51.2 and not (r[5]<1.6 and r[6]>50) or concerns(r,'Louis XIV','Turenne','Condé','France','French')):
@@ -192,6 +202,15 @@ for i,r in enumerate(events):
         or 1783<=year and 31<=x<=40 and 44.3<=y<=49 or 1721<=year and 22<=x<=31 and 56.5<=y<=60)
     if 'r' not in r[2] and (inside or 800<=year<=1991 and russian.search(r[9]+' '+r[11])
         or 1813<=year<=1814 and allied.search(r[9])):events[i]=(*r[:2],r[2]+'r',*r[3:])
+# Spanish, Portuguese and Dutch expansion: the journeys of its map, and events overseas that name these powers.
+overseas=re.compile(r"Portug|Spani|Spain|Dutch|Castil|Conquistador|\bNew Spain|East India Company founded|Iberian Union|Valladolid debate")
+sailed={key for key,_ in json.loads((root/'public/expansion/map.json').read_text())['journeys']}
+for i,r in enumerate(events):
+    year,x,y=r[0],r[5],r[6]
+    if 'i' in r[2] or not 1415<=year<=1800:continue
+    away=(x<-12 or x>45 or y<36 and (x<-4.8 or y<30)) and (year>=1492 or x>-30)
+    if r[15] in sailed or away and overseas.search(r[9]+' '+r[11]) or r[9] in ('Dutch East India Company founded','Iberian Union','Valladolid debate','Peace of Utrecht','Portugal restores its independence','Peace of Paris'):
+        events[i]=(*r[:2],r[2]+'i',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
