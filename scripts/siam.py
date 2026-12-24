@@ -1,4 +1,4 @@
-"""Build the borders of the Khmer Empire and Thailand in twenty-one stages from Funan to today, and the towns of their map.
+"""Build the borders of the Khmer Empire and Thailand in twenty-two stages from Funan to today, and the towns of their map.
 
 Usage: python3 scripts/siam.py SOURCES   (needs NumPy and Shapely 2.1, takes about a minute)
 
@@ -45,7 +45,8 @@ stages = [
     (1610, 1593, 1700, 'Naresuan and Narai', 'Naresuan und Narai'),
     (1757, 1701, 1767, 'Late Ayutthaya', 'Spätes Ayutthaya'),
     (1775, 1768, 1782, 'Taksin in Thonburi', 'Taksin in Thonburi'),
-    (1850, 1783, 1862, 'Bangkok and its vassals', 'Bangkok und seine Vasallen'),
+    (1800, 1783, 1825, 'Bangkok and its vassals', 'Bangkok und seine Vasallen'),
+    (1850, 1826, 1862, 'Tenasserim under Britain', 'Tenasserim unter Großbritannien'),
     (1875, 1863, 1892, 'Cambodia under France', 'Kambodscha unter Frankreich'),
     (1895, 1893, 1908, 'After the crisis of 1893', 'Nach der Krise von 1893'),
     (1909, 1909, 1940, 'Siam between the empires', 'Siam zwischen den Kolonialreichen'),
@@ -122,6 +123,7 @@ Chandra Dynasty|Bengal|Bengalen'''.split('\n'):
     name, en, de, tint, at = (row + '||').split('|')[:5]
     names[name] = en, de, tint and int(tint), at and tuple(map(float, at.split(',')))
 vassals = {1775: ['Nakhon Chiang Mai', 'Kingdom of Luang Phrabang', 'Kingdom of Vientiane', 'Kingdom of Champasak'],
+    1800: ['Nakhon Chiang Mai', 'Kingdom of Luang Phrabang', 'Kingdom of Vientiane', 'Kingdom of Champasak', 'Cambodia', 'Sultanate of Kedah', 'Kedah-Perlis District', 'Kelantan', 'Sultanate of Terengganu', 'Patani Kingdom'],
     1850: ['Nakhon Chiang Mai', 'Kingdom of Luang Phrabang', 'Kingdom of Champasak', 'Cambodia', 'Sultanate of Kedah', 'Kedah-Perlis District', 'Kelantan', 'Sultanate of Terengganu'],
     1875: ['Nakhon Chiang Mai', 'Kingdom of Luang Phrabang', 'Kingdom of Champasak', 'Sultanate of Kedah', 'Kedah-Perlis District', 'Kelantan', 'Sultanate of Terengganu'],
     1895: ['Sultanate of Kedah', 'Kedah-Perlis District', 'Kelantan', 'Sultanate of Terengganu']}

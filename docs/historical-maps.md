@@ -2,7 +2,7 @@
 
 Every drawn map of [History of the World](history-of-the-world.md): what it shows, its sources and licences, its limits and how to rebuild it. Data files that are derived from ODbL or share-alike sources stay under the licence named in their section.
 
-**Contents:** [Ancient Egypt](#ancient-egypt) · [Mesopotamia](#mesopotamia) · [African kingdoms](#african-kingdoms) · [Ancient China](#ancient-china) · [Roman Empire](#roman-empire) · [Persia and Alexander](#persia-and-alexander) · [Migration period](#migration-period) · [The Caliphates](#the-caliphates) · [Medieval Europe](#medieval-europe) · [Renaissance Europe](#renaissance-europe) · [Denmark](#denmark) · [German history](#german-history) · [Britain and Scotland](#britain-and-scotland) · [British expansion overseas](#british-expansion-overseas) · [Spanish, Portuguese and Dutch expansion](#spanish-portuguese-and-dutch-expansion) · [Byzantium and the Ottoman Empire](#byzantium-and-the-ottoman-empire) · [Crusades and crusader states](#crusades-and-crusader-states) · [Russian Empire](#russian-empire) · [Mongol Empire and Silk Road](#mongol-empire-and-silk-road) · [Khmer Empire and Thailand](#khmer-empire-and-thailand) · [Greek world](#greek-world) · [Phoenicians, Greek colonies and Carthage](#phoenicians-greek-colonies-and-carthage) · [Hundred Years' War](#hundred-years-war) · [Thirty Years' War](#thirty-years-war) · [Prussia](#prussia) · [American War of Independence](#american-war-of-independence) · [American Civil War](#american-civil-war) · [French history](#french-history) · [Louis XIV](#louis-xiv) · [Great Northern War](#great-northern-war) · [The Maya](#the-maya) · [Aztec Empire](#aztec-empire) · [Inca Empire](#inca-empire) · [Pirates of the Caribbean](#pirates-of-the-caribbean) · [South American wars of independence](#south-american-wars-of-independence) · [Seven Years’ War](#seven-years-war) · [French Revolution](#french-revolution) · [Napoleonic Europe](#napoleonic-europe) · [India](#india) · [Arctic and Antarctica](#arctic-and-antarctica) · [World Wars](#world-wars) · [Megalithic sites](#megalithic-sites) · [Naval battles](#naval-battles) · [Ancient shipwrecks](#ancient-shipwrecks)
+**Contents:** [Ancient Egypt](#ancient-egypt) · [Mesopotamia](#mesopotamia) · [Hittite Empire](#hittite-empire) · [African kingdoms](#african-kingdoms) · [Ancient China](#ancient-china) · [Roman Empire](#roman-empire) · [Persia and Alexander](#persia-and-alexander) · [Migration period](#migration-period) · [The Caliphates](#the-caliphates) · [Medieval Europe](#medieval-europe) · [Renaissance Europe](#renaissance-europe) · [Denmark](#denmark) · [German history](#german-history) · [Britain and Scotland](#britain-and-scotland) · [British expansion overseas](#british-expansion-overseas) · [Spanish, Portuguese and Dutch expansion](#spanish-portuguese-and-dutch-expansion) · [Byzantium and the Ottoman Empire](#byzantium-and-the-ottoman-empire) · [Crusades and crusader states](#crusades-and-crusader-states) · [Russian Empire](#russian-empire) · [Mongol Empire and Silk Road](#mongol-empire-and-silk-road) · [Khmer Empire and Thailand](#khmer-empire-and-thailand) · [Minoan world](#minoan-world) · [Greek world](#greek-world) · [Phoenicians, Greek colonies and Carthage](#phoenicians-greek-colonies-and-carthage) · [Hundred Years' War](#hundred-years-war) · [Thirty Years' War](#thirty-years-war) · [Prussia](#prussia) · [American War of Independence](#american-war-of-independence) · [American Civil War](#american-civil-war) · [French history](#french-history) · [Louis XIV](#louis-xiv) · [Great Northern War](#great-northern-war) · [The Maya](#the-maya) · [Aztec Empire](#aztec-empire) · [Inca Empire](#inca-empire) · [Pirates of the Caribbean](#pirates-of-the-caribbean) · [South American wars of independence](#south-american-wars-of-independence) · [Seven Years’ War](#seven-years-war) · [French Revolution](#french-revolution) · [Napoleonic Europe](#napoleonic-europe) · [India](#india) · [Arctic and Antarctica](#arctic-and-antarctica) · [World Wars](#world-wars) · [Megalithic sites](#megalithic-sites) · [Naval battles](#naval-battles) · [Ancient shipwrecks](#ancient-shipwrecks)
 
 ## Roads of Europe
 
@@ -40,6 +40,18 @@ The river and the lakes follow their modern course, and the lost branches of the
 - Events: mainly the Metropolitan Museum of Art, the Louvre, the British Museum, Oracc and the Babylonian chronicles on [Livius](https://www.livius.org).
 
 Rivers, marshes and the coast follow their modern course. The lost courses follow [Steinkeller 2001](https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/IndOc-Gulf/TigrisEuphrates-Steinkeller2001.pdf) in outline and are drawn from city to city. Roads are not surveyed either: they join towns known from the Assyrian King’s Road and the Persian Royal Road along the easiest ground. Modern reservoirs are left out, except in the most distant view. Sites and buildings of all periods appear together, many mounds have no mapped ground plan, and dates before about 1400 BC follow the middle chronology. `scripts/mesopotamia.py` rebuilds the files and describes its inputs, and `scripts/earth.py` rebuilds the relief.
+
+## Hittite Empire
+
+**Hittite Empire** covers about 1950 to 700 BCE, from the Assyrian merchants at Kanesh and the Hattians through the Old Kingdom and the great power of the 14th and 13th centuries to the Neo-Hittite states that Assyria swallowed. **Borders** leads to 16 moments. Towns appear with their Hittite and modern names in the years they are known, and 11 campaigns show the raid on Babylon, the wars of Suppiluliuma I and Mursili II, Kadesh and the Assyrian advance. Events that belong to Egypt, Mesopotamia, Troy or the wreck of Uluburun exist once and appear on each of these maps. Close to Hattusa a [plan of the city](history-of-the-world.md) opens.
+
+- Events: `data/chronology-hittites.txt`, mostly from [Livius](https://www.livius.org), [Hittite Monuments](https://www.hittitemonuments.com), The History Files, Oracc and museums. Every entry links to its page.
+- Coast and rivers: [Natural Earth](https://www.naturalearthdata.com/), public domain. Campaigns: `data/campaigns/hittites.txt`.
+- Borders: placed by hand in `scripts/hittites.py`. No open data hold them and no ancient text draws them. The regions follow the towns, rivers and mountains that texts and excavations connect with each land.
+
+**Limits.** Years follow the middle chronology, with the sack of Babylon in 1595 and Kadesh in 1274 BCE; other books differ by up to a century before 1400. Every border is approximate, most of all in the west (Arzawa, Mira, Wilusa) and in the lands of the Kaska. The sites of Washukanni, Nihriya and Tarhuntassa are not known for certain. Several names of towns, such as Purushanda, Ankuwa and Samuha, are the usual but unproven identifications. The lines of the campaigns join known places along easy ground.
+
+`python3 scripts/hittites.py SOURCES` rebuilds the map and `scripts/earth.py` the relief around Hattusa.
 
 ## African kingdoms
 
@@ -268,9 +280,22 @@ The journeys of Changchun, John of Plano Carpini, William of Rubruck, Marco Polo
 
 Steppe borders were never lines on the ground. `scripts/mongols.py` rebuilds the files and describes its inputs.
 
+## Minoan world
+
+**3000–1100 BCE · Minoan world** appears by itself when you choose that region. It shows Crete and the Aegean in the Bronze Age: about 85 palaces, towns, villas, sanctuaries, tombs and Mycenaean citadels, each with its own sign and its years. Four buttons lead through the time before the palaces, the first palaces, the new palaces and Mycenaean Crete. The tints show the reach of Minoan, Cycladic and Mycenaean culture. They are not borders of states.
+
+Five groups of routes follow obsidian and metals from the islands, Minoan trade to Laurion, Miletus, Ugarit and Egypt, tin from Mari, the envoys of Keftiu to Thebes, and the Mycenaeans overseas. The palaces of Knossos, Phaistos, Malia and Zakros and the town of Akrotiri have [ground plans](history-of-the-world.md) with a button for their development.
+
+- Coast: [Natural Earth](https://www.naturalearthdata.com), public domain.
+- Positions: mainly [Pleiades](https://pleiades.stoa.org), CC BY 3.0. A few places, such as Papoura, Kastri on Cythera and Çeşme, are placed by hand to within a kilometre or so.
+- Events: 63 in `data/chronology-minoans.txt`, mainly after the [Aegean Prehistory lessons of Dartmouth College](https://sites.dartmouth.edu/aegean-prehistory/), museums, excavators, UNESCO and journals. `scripts/history.py` adds other events of the Bronze Age in the Aegean and those elsewhere that name its peoples.
+- Places, cultures and routes were listed by hand in `scripts/minoans.py` and `data/campaigns/minoans.txt`.
+
+Dates before about 1400 BCE are uncertain. For the eruption of Thera alone, scholars differ by about a century, and the map puts it at 1600 BCE. The years of small places follow pottery periods and are rounded. Routes join places with finds from the other end. No ship need have sailed a whole route, and the courses at sea are approximate. `scripts/minoans.py` rebuilds the map and describes its input.
+
 ## Khmer Empire and Thailand
 
-**50–today · Khmer Empire and Thailand** appears by itself when you choose **Khmer Empire and Thailand**. It begins with Funan on the lower Mekong, follows the Khmer Empire of Angkor from 802 to its end about 1431, and goes on with Sukhothai, Lan Na, Ayutthaya, Siam and Thailand. The borders change with the last visible year in 21 stages. The region adds 120 events, each with its source.
+**50–today · Khmer Empire and Thailand** appears by itself when you choose **Khmer Empire and Thailand**. It begins with Funan on the lower Mekong, follows the Khmer Empire of Angkor from 802 to its end about 1431, and goes on with Sukhothai, Lan Na, Ayutthaya, Siam and Thailand. The borders change with the last visible year in 22 stages. The region adds 120 events, each with its source.
 
 Arrows show 17 wars and journeys: the wars of Angkor with Dai Viet and Champa, the royal roads, Zhou Daguan’s journey of 1296, the wars of Ayutthaya with Angkor, Lan Na and Burma, the embassies to Louis XIV, Taksin, the Nine Armies, Chao Anou, Henri Mouhot, the crisis of 1893, the Second World War with the Burma Railway, and the fall of the Khmer Rouge.
 

@@ -1,0 +1,44 @@
+HtHattusa 34.6153 40.0199 Hattusa~Hattuša
+HtCitadel 34.6195 40.0160 Hattusa, Büyükkale citadel~Hattuša, Königsburg Büyükkale
+HtSphinx 34.6167 40.0062 Hattusa, Sphinx Gate~Hattuša, Sphinxtor
+HtNisantas 34.6172 40.0141 Hattusa, Nişantaş~Hattuša, Nişantaş
+HtSouthFort 34.6187 40.0133 Hattusa, Southern Citadel~Hattuša, Südburg
+HtYazilikaya 34.6326 40.0254 Yazılıkaya
+HtKanesh 35.6353 38.8508 Kanesh (Kültepe)~Kaneš (Kültepe)
+HtAlaca 34.695 40.2344 Alaca Höyük
+HtSapinuwa 35.235 40.255 Sapinuwa (Ortaköy)~Šapinuwa (Ortaköy)
+HtMasat 35.76 40.12 Tapikka (Maşat Höyük)
+HtNerik 35.423 41.207 Nerik (Oymaağaç)
+HtSarissa 36.91 39.309 Sarissa (Kuşaklı)~Šarišša (Kuşaklı)
+HtAlalakh 36.3846 36.2378 Alalakh~Alalach
+HtEmar 38.018 35.988 Emar
+HtWashukanni 40.071 36.826 Washukanni, perhaps Tell Fekheriye~Waššukanni, vielleicht Tell Fecherije
+HtNihriya 40.2 37.95 Nihriya, near Diyarbakır~Nihrija, bei Diyarbakır
+HtApasa 27.366 37.951 Apasa (Ephesus)~Apaša (Ephesos)
+HtMilawata 27.278 37.53 Millawanda (Miletus)~Millawanda (Milet)
+HtKarabel 27.504 38.329 Karabel Pass~Karabel-Pass
+HtTarhuntassa 33.55 36.95 Land of Tarhuntassa~Land Tarhuntašša
+HtSirkeli 35.7514 37.0044 Sirkeli
+HtFraktin 35.632 38.28 Fraktin
+HtEflatun 31.6744 37.8253 Eflatun Pınar
+HtYalburt 32.03 38.47 Yalburt
+HtCyprusSea 33.5 34.75 Off Cyprus~Vor Zypern
+HtTuwanuwa 34.611 37.848 Tuwanuwa (Tyana)
+HtAzzi 39.7 40.1 Land of Azzi-Hayasa~Land Azzi-Hajaša
+HtSeha 27.2 39.05 Seha River Land~Šeha-Flussland
+HtPiRam 31.822 30.799 Pi-Ramesses~Pi-Ramesse
+HtMelid 38.3611 38.3818 Melid (Arslantepe)
+HtSamal 36.6785 37.1036 Sam'al (Zincirli)
+HtKaratepe 36.247 37.2967 Karatepe-Aslantaş
+HtHamath 36.749 35.136 Hamath (Hama)
+HtQarqar 36.33 35.74 Qarqar
+HtArpad 37.096 36.473 Arpad (Tell Rifaat)
+HtKunulua 36.3764 36.248 Kunulua (Tell Tayinat)
+HtMarqas 36.93 37.585 Marqas (Kahramanmaraş)
+HtKummuh 38.481 37.58 Kummuh (Samsat)
+HtTabal 35.3 38.6 Tabal, Cappadocia~Tabal, Kappadokien
+HtIvriz 34.173 37.409 İvriz
+HtKizildag 33.09 37.36 Kızıldağ
+HtAmanus 36.35 36.7 Amanus Mountains~Amanus-Gebirge
+HtAinDara 36.852 36.459 Ain Dara
+HtVienna 16.36 48.213 Vienna~Wien
