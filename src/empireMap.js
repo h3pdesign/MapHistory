@@ -7,6 +7,7 @@ import {language} from './i18n.js'
 // scripts/empires.py builds the data. Another empire gives its own
 // look: tints, names (colours of the names) and keys for its classes of realms, and main for the class
 // whose colour the provinces take. most is that of campaignMap. With fine, each period has a file of its own with exact borders.
+// shades gives a class several tints, so that neighbours of one class differ.
 // eras gives buttons for ages instead of dates, own the realms shown among other maps. See src/maps/russia.js and iran.js.
 const plain=['#d9c79c','#cdbd9d','#c9c3a2']
 // 1 Byzantium, 2 its successors, 3 crusader states, 4 Ottomans, 5 lands that paid them tribute.
@@ -29,13 +30,13 @@ export function periodAt(periods,usual,years,eras){
 
 const dated=(year,german)=>year<0?-year+(german?' v. Chr.':' BCE'):String(year)
 export function empireMap(draw,folder,usual,look=byzantine){
-  const {tints,names,keys,main=folder==='ottoman'?4:1}=look
+  const {tints,shades,names,keys,main=folder==='ottoman'?4:1}=look
   const at=[0,0,0],campaigns=campaignMap(draw,folder,look.most),{city}=look
   let map,detail,loading,wanted=false
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
       // Outlines shared by several periods stand in a list, and the realms hold their numbers.
-      const shared=data.shapes?.map(r=>shape(r,100))
+      const shared=data.shapes?.map(r=>shape(r,data.unit||100))
       map={
         land:data.land.map(r=>shape(r,1000)),
         periods:data.periods.map(p=>({...p,
@@ -98,7 +99,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
       ctx.beginPath()
       inside.forEach(ring)
       ctx.globalAlpha=alpha*(kind?.28:.22)*fade;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
-      ctx.globalAlpha=alpha*(kind?.58:.38)*fade;ctx.fillStyle=tints[kind]||plain[tint];ctx.fill('evenodd')
+      ctx.globalAlpha=alpha*(kind?.58:.38)*fade;ctx.fillStyle=shades?.[kind]?.[tint]||tints[kind]||plain[tint%3];ctx.fill('evenodd')
       ctx.globalAlpha=solid*(kind?.75:.4)*fade;ctx.strokeStyle=names[kind]||ink.border;ctx.lineWidth=kind?Math.min(2.2,1+near*.2):.8;ctx.stroke()
     }
     ctx.restore()

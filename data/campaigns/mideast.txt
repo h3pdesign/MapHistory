@@ -1,0 +1,138 @@
+# Wars and journeys of the modern Middle East, 1919 to today. Format in scripts/campaigns.py.
+# The world wars have files of their own. Routes join places named in the accounts. Their course in between is approximate.
+title | Wars and journeys | Kriege und Reisen
+side I | #2f5fa3 | Israel | Israel
+side A | #2f7d4c | Arab states | Arabische Staaten
+side P | #8a5a2b | Palestinians and Hezbollah | Palästinenser und Hisbollah
+side W | #6b4a86 | Britain and France | Großbritannien und Frankreich
+side U | #3d6f8f | United States and allies | USA und Verbündete
+side Q | #a2632a | Iraq | Irak
+side N | #1f7a78 | Iran | Iran
+side T | #a83246 | Turkey | Türkei
+side G | #4f86b8 | Greece | Griechenland
+side S | #5c7a1f | House of Saud | Haus Saud
+side K | #b58a1a | Kurdish-led forces | Kurdisch geführte Kräfte
+side X | #4a4037 | Islamic State | Islamischer Staat
+side H | #9c4f7a | Houthis | Huthi
+side R | #56803a | Syrian opposition | Syrische Opposition
+side J | #7a6a4a | Refugees and exiles | Flüchtlinge und Exilanten
+
+= greekturkish | 1919-1922 | 29.6,39,11 | 1919–22 Greek-Turkish War | 1919–22 Griechisch-Türkischer Krieg
+G s 1919 | Greek landing at Smyrna | Griechische Landung in Smyrna | May 1919 | Mai 1919 | Kavala 24.41,40.93; Lesbos 26.0,39.3; Smyrna 27.13,38.42
+G a 1920-1921 | Greek advance to the Sakarya | Griechischer Vormarsch zum Sakarya | June 1920 – September 1921 | Juni 1920 – September 1921 | Smyrna 27.13,38.42; Alaşehir 28.52,38.35; Uşak 29.41,38.68; Afyonkarahisar 30.54,38.76; Eskişehir 30.52,39.78; Sakarya 31.95,39.5
+T a 1922 | Turkish Great Offensive | Große Türkische Offensive | August–September 1922 | August–September 1922 | Afyonkarahisar 30.54,38.76; Dumlupınar 30.0,38.86; Uşak 29.41,38.68; Alaşehir 28.52,38.35; Smyrna 27.13,38.42
+
+= maysalun | 1920 | 36,33.8,26 | 1920 French march on Damascus | 1920 Französischer Marsch auf Damaskus
+W a 1920 | French army under Goybet | Französisches Heer unter Goybet | July 1920 | Juli 1920 | Beirut 35.5,33.88; Zahle 35.9,33.85; Maysalun 36.07,33.59; Damascus 36.3,33.51
+
+= ibnsaud | 1921-1925 | 42.5,24,7 | 1921–25 Conquests of Ibn Saud | 1921–25 Eroberungen Ibn Sauds
+S a 1921 | Ibn Saud against Hail | Ibn Saud gegen Hail | 1921 | 1921 | Riyadh 46.71,24.63; Buraydah 43.97,26.33; Hail 41.69,27.52
+S a 1924-1925 | Conquest of the Hejaz | Eroberung des Hedschas | September 1924 – December 1925 | September 1924 – Dezember 1925 | Riyadh 46.71,24.63; Turabah 41.63,21.21; Taif 40.42,21.27; Mecca 39.83,21.42; Jeddah 39.19,21.49
+
+= exodus | 1947 | 15,42,4 | 1947 The Exodus 1947 | 1947 Die Exodus 1947
+J s 1947 | Exodus 1947 to Palestine | Exodus 1947 nach Palästina | July 1947 | Juli 1947 | Sète 3.7,43.4; south of Sardinia 9.0,38.3; south of Crete 25,34.2; Haifa 34.99,32.83
+W s 1947 | British transports back to Europe | Britische Transporte zurück nach Europa | July–September 1947 | Juli–September 1947 | Haifa 34.99,32.83; south of Crete 25,34.2; Port-de-Bouc 4.98,43.4; Gibraltar -5.5,35.95; off Lisbon -10,38.5; off Ushant -6.5,48.6; off Dover 1.5,51.1; Hamburg 9.95,53.54
+
+= war1948 | 1948-1949 | 34.9,31.6,24 | 1948–49 First Arab-Israeli war | 1948–49 Erster arabisch-israelischer Krieg
+A a 1948 | Egyptian army along the coast | Ägyptisches Heer an der Küste | May 1948 | Mai 1948 | El Arish 33.8,31.13; Gaza 34.45,31.51; Majdal 34.57,31.67; Isdud 34.66,31.755
+A a 1948 | Egyptian column to Hebron | Ägyptische Kolonne nach Hebron | May 1948 | Mai 1948 | Auja 34.42,30.88; Beersheba 34.79,31.25; Hebron 35.1,31.53; Bethlehem 35.2,31.7
+A a 1948 | Arab Legion of Transjordan | Arabische Legion Transjordaniens | May 1948 | Mai 1948 | Amman 35.93,31.95; Allenby Bridge 35.54,31.87; Jericho 35.45,31.86; Ramallah 35.2,31.9; Latrun 34.98,31.84
+A a 1948 | Iraqi army | Irakisches Heer | May–June 1948 | Mai–Juni 1948 | Irbid 35.85,32.56; Gesher 35.55,32.62; Nablus 35.26,32.22; Tulkarm 35.03,32.31
+A a 1948 | Syrian army | Syrisches Heer | May 1948 | Mai 1948 | Quneitra 35.82,33.12; Samakh 35.59,32.7; Degania 35.57,32.71
+I a 1948 | Operation Hiram in Galilee | Operation Hiram in Galiläa | October 1948 | Oktober 1948 | Safed 35.5,32.97; Sasa 35.39,33.03; Tarshiha 35.27,33.01
+I a 1948-1949 | Operations Yoav and Horev | Operationen Joaw und Chorew | October 1948 – January 1949 | Oktober 1948 – Januar 1949 | Isdud 34.66,31.755; Beersheba 34.79,31.25; Auja 34.42,30.88; Abu Ageila 34.1,30.84; El Arish 33.8,31.13
+I a 1949 | March to Eilat | Marsch nach Eilat | March 1949 | März 1949 | Beersheba 34.79,31.25; Ramon 34.8,30.61; Eilat 34.95,29.56
+
+= suez1956 | 1956 | 33.4,30.4,18 | 1956 Suez war | 1956 Sueskrieg
+I a 1956 | Paratroop brigade to the Mitla Pass | Fallschirmjägerbrigade zum Mitla-Pass | October 1956 | Oktober 1956 | Kuntilla 34.69,30.0; Thamad 34.3,29.67; Nakhl 33.75,29.9; Mitla Pass 32.95,30.02
+I a 1956 | Central Sinai | Zentraler Sinai | October–November 1956 | Oktober–November 1956 | Auja 34.42,30.88; Abu Ageila 34.1,30.84; Bir Gifgafa 33.15,30.45
+I a 1956 | Northern Sinai | Nördlicher Sinai | November 1956 | November 1956 | Rafah 34.25,31.29; El Arish 33.8,31.13; Romani 32.65,31.0
+I a 1956 | Ninth Brigade to Sharm el-Sheikh | Neunte Brigade nach Scharm el-Scheich | November 1956 | November 1956 | Ras en-Naqb 34.84,29.6; Dahab 34.51,28.5; Sharm el-Sheikh 34.33,27.91
+W s 1956 | Invasion fleet from Malta | Invasionsflotte aus Malta | November 1956 | November 1956 | Malta 14.53,35.9; south of Crete 25,34.2; Port Said 32.3,31.27
+W a 1956 | British and French along the canal | Briten und Franzosen am Kanal | November 1956 | November 1956 | Port Said 32.3,31.27; El Cap 32.31,30.95
+
+= sixday | 1967 | 34.4,31.2,16 | 1967 Six-Day War | 1967 Sechstagekrieg
+I l 1967 | Air strike on Egypt | Luftschlag gegen Ägypten | 5 June 1967 | 5. Juni 1967 | Tel Nof 34.82,31.84; over the sea 32.6,31.7; Cairo West 30.92,30.11
+I a 1967 | Tal's division in northern Sinai | Division Tal im nördlichen Sinai | June 1967 | Juni 1967 | Rafah 34.25,31.29; El Arish 33.8,31.13; Romani 32.65,31.0; Qantara 32.35,30.86
+I a 1967 | Sharon's division in central Sinai | Division Scharon im zentralen Sinai | June 1967 | Juni 1967 | Auja 34.42,30.88; Abu Ageila 34.1,30.84; Nakhl 33.75,29.9; Mitla Pass 32.95,30.02
+I a 1967 | Into the West Bank | Ins Westjordanland | June 1967 | Juni 1967 | Latrun 34.98,31.84; Ramallah 35.2,31.9; Jericho 35.45,31.86
+I a 1967 | From Jenin to Nablus | Von Dschenin nach Nablus | June 1967 | Juni 1967 | Jenin 35.3,32.46; Nablus 35.26,32.22
+I a 1967 | Golan Heights | Golanhöhen | June 1967 | Juni 1967 | Kfar Szold 35.66,33.19; Quneitra 35.82,33.12
+
+= october1973 | 1973 | 34,31.4,16 | 1973 October War | 1973 Oktoberkrieg
+A a 1973 | Egyptian Second Army over the canal | Zweite ägyptische Armee über den Kanal | October 1973 | Oktober 1973 | Ismailia 32.3,30.59; east of Ismailia 32.48,30.58
+A a 1973 | Egyptian Third Army over the canal | Dritte ägyptische Armee über den Kanal | October 1973 | Oktober 1973 | Suez 32.56,29.97; east of Suez 32.75,29.97
+A a 1973 | Syrian army on the Golan | Syrisches Heer auf dem Golan | October 1973 | Oktober 1973 | Sasa 36.03,33.29; Quneitra 35.82,33.12; Nafakh 35.75,33.06
+I a 1973 | Israeli counter-attack towards Damascus | Israelischer Gegenangriff Richtung Damaskus | October 1973 | Oktober 1973 | Nafakh 35.75,33.06; Quneitra 35.82,33.12; Sasa 36.03,33.29
+I a 1973 | Israel crosses the canal | Israel überquert den Kanal | October 1973 | Oktober 1973 | Tasa 32.7,30.45; Deversoir 32.35,30.42; Fayid 32.3,30.32; Suez 32.56,29.97
+U l 1973 | American airlift to Israel | Amerikanische Luftbrücke nach Israel | October–November 1973 | Oktober–November 1973 | Dover, Delaware -75.47,39.13; Lajes -27.09,38.76; Gibraltar -5.5,35.95; south of Crete 25,34.2; Lod 34.88,32.0
+
+= cyprus1974 | 1974 | 33.3,35.5,34 | 1974 Turkish invasion of Cyprus | 1974 Türkische Invasion Zyperns
+T s 1974 | Turkish landing | Türkische Landung | July 1974 | Juli 1974 | Mersin 34.64,36.79; Pentemili 33.25,35.35
+T a 1974 | To Kyrenia and Nicosia | Nach Kyrenia und Nikosia | July 1974 | Juli 1974 | Pentemili 33.25,35.35; Kyrenia 33.32,35.34; Nicosia 33.36,35.18
+T a 1974 | Second advance to the east | Zweiter Vormarsch nach Osten | August 1974 | August 1974 | Nicosia 33.36,35.18; Famagusta 33.94,35.12
+T a 1974 | Second advance to the west | Zweiter Vormarsch nach Westen | August 1974 | August 1974 | Nicosia 33.36,35.18; Morphou 32.99,35.2
+
+= entebbe | 1976 | 30,18,4 | 1976 Entebbe | 1976 Entebbe
+P l 1976 | Hijacked Air France flight 139 | Entführter Air-France-Flug 139 | June 1976 | Juni 1976 | Lod 34.88,32.0; Athens 23.73,37.9; Benghazi 20.07,32.12; Entebbe 32.44,0.04
+I l 1976 | Israeli rescue flight | Israelischer Rettungsflug | July 1976 | Juli 1976 | Sharm el-Sheikh 34.33,27.91; Red Sea 37.8,20; Ethiopia 38,10; Entebbe 32.44,0.04
+I l 1976 | Return by Nairobi | Rückflug über Nairobi | July 1976 | Juli 1976 | Entebbe 32.44,0.04; Nairobi 36.92,-1.32; Red Sea 37.8,20; Lod 34.88,32.0
+
+= sadat | 1977 | 34,31,20 | 1977 Sadat's journey to Jerusalem | 1977 Sadats Reise nach Jerusalem
+A j 1977 | Anwar Sadat | Anwar as-Sadat | November 1977 | November 1977 | Ismailia 32.3,30.59; Lod 34.88,32.0; Jerusalem 35.23,31.78
+
+= revolution1979 | 1978-1979 | 32,38,3 | 1978–79 Shah and Khomeini | 1978–79 Schah und Chomeini
+N j 1978-1979 | Khomeini's return from exile | Chomeinis Rückkehr aus dem Exil | October 1978 – February 1979 | Oktober 1978 – Februar 1979 | Najaf 44.33,32.0; Baghdad 44.37,33.31; Neauphle-le-Château 1.9,48.81; Tehran 51.42,35.69
+J j 1979 | The shah leaves Iran | Der Schah verlässt den Iran | January 1979 | Januar 1979 | Tehran 51.42,35.69; Aswan 32.9,24.09; Marrakesh -8.0,31.63
+
+= lebanon | 1978-1982 | 35.5,33.5,34 | 1978–82 Israel's invasions of Lebanon | 1978–82 Israels Einmärsche im Libanon
+I a 1978 | Litani operation | Litani-Operation | March 1978 | März 1978 | Metula 35.58,33.28; Marjayoun 35.59,33.36; Litani 35.5,33.32
+I a 1982 | Along the coast to Beirut | An der Küste nach Beirut | June 1982 | Juni 1982 | Rosh Hanikra 35.11,33.09; Tyre 35.2,33.27; Sidon 35.37,33.56; Damour 35.46,33.73; Beirut 35.5,33.88
+I a 1982 | Through the Shouf mountains | Durch das Schuf-Gebirge | June 1982 | Juni 1982 | Metula 35.58,33.28; Nabatieh 35.48,33.38; Jezzine 35.58,33.54; Ain Zhalta 35.7,33.74
+I a 1982 | Into the Beqaa | In die Bekaa | June 1982 | Juni 1982 | Metula 35.58,33.28; Hasbaya 35.69,33.4; Lake Qaraoun 35.69,33.56
+P s 1982 | PLO leaves Beirut for Tunis | Die PLO verlässt Beirut nach Tunis | August–September 1982 | August–September 1982 | Beirut 35.5,33.88; south of Crete 25,34.2; south of Sicily 13.5,36.3; Tunis 10.3,36.83
+
+= iraniraq | 1980-1988 | 47,32.6,13 | 1980–88 Iran–Iraq War | 1980–88 Irakisch-iranischer Krieg
+Q a 1980 | Iraqi advance to Khorramshahr | Irakischer Vormarsch nach Chorramschahr | September–November 1980 | September–November 1980 | Basra 47.82,30.51; Shalamcheh 48.03,30.5; Khorramshahr 48.17,30.44
+Q a 1980 | Iraqi advance towards Ahvaz | Irakischer Vormarsch Richtung Ahwas | September–November 1980 | September–November 1980 | Amara 47.14,31.84; Bostan 47.99,31.72; Susangerd 48.18,31.56
+Q a 1980 | Iraqi advance to Qasr-e Shirin | Irakischer Vormarsch nach Qasr-e Schirin | September 1980 | September 1980 | Khanaqin 45.39,34.35; Qasr-e Shirin 45.58,34.51; Sarpol-e Zahab 45.86,34.46
+N a 1982 | Iran frees Khorramshahr | Der Iran befreit Chorramschahr | April–May 1982 | April–Mai 1982 | Ahvaz 48.67,31.32; Hamid 48.45,30.95; Khorramshahr 48.17,30.44
+N a 1986 | Iranian attack on Faw | Iranischer Angriff auf al-Fau | February 1986 | Februar 1986 | Abadan 48.29,30.34; Arvandkenar 48.51,30.0; Faw 48.47,29.97
+N a 1987 | Iranian offensive against Basra | Iranische Offensive gegen Basra | January–February 1987 | Januar–Februar 1987 | Khorramshahr 48.17,30.44; Shalamcheh 48.03,30.5; east of Basra 47.9,30.5
+Q a 1988 | Iraq retakes Faw | Der Irak erobert al-Fau zurück | April 1988 | April 1988 | Basra 47.82,30.51; Faw 48.47,29.97
+
+= osirak | 1981 | 39.5,31.4,9 | 1981 Raid on Osirak | 1981 Angriff auf Osirak
+I l 1981 | Israeli air raid | Israelischer Luftangriff | 7 June 1981 | 7. Juni 1981 | Etzion air base 34.78,29.95; northern Saudi Arabia 38.5,30.6; Osirak 44.52,33.21
+
+= gulf1991 | 1990-1991 | 46.6,29.6,12 | 1990–91 Kuwait and the Gulf War | 1990–91 Kuwait und Golfkrieg
+Q a 1990 | Iraqi invasion of Kuwait | Irakischer Überfall auf Kuwait | August 1990 | August 1990 | Basra 47.82,30.51; Safwan 47.72,30.11; Kuwait City 47.98,29.37; Wafra 48.03,28.63
+U a 1991 | XVIII Airborne Corps | XVIII. Luftlandekorps | February 1991 | Februar 1991 | Rafha 43.5,29.63; As Salman 44.55,30.5; Nasiriyah 46.26,31.04
+U a 1991 | VII Corps | VII. Korps | February 1991 | Februar 1991 | Hafar al-Batin 45.96,28.43; Busayyah 46.1,30.1; Safwan 47.72,30.11
+U a 1991 | Marines and Arab allies to Kuwait | Marineinfanterie und arabische Verbündete nach Kuwait | February 1991 | Februar 1991 | Khafji 48.49,28.42; Wafra 48.03,28.63; Kuwait City 47.98,29.37
+
+= iraq2003 | 2003 | 45,32.6,10 | 2003 Invasion of Iraq | 2003 Invasion des Irak
+U a 2003 | Third Infantry Division to Baghdad | Dritte Infanteriedivision nach Bagdad | March–April 2003 | März–April 2003 | Kuwait City 47.98,29.37; Safwan 47.72,30.11; Nasiriyah 46.26,31.04; Najaf 44.33,32.0; Karbala 44.02,32.61; Baghdad 44.37,33.31
+U a 2003 | Marines along the Tigris | Marineinfanterie am Tigris | March–April 2003 | März–April 2003 | Nasiriyah 46.26,31.04; Diwaniyah 44.92,31.99; Numaniyah 45.41,32.55; Baghdad 44.37,33.31; Tikrit 43.68,34.6
+U a 2003 | British troops to Basra | Britische Truppen nach Basra | March–April 2003 | März–April 2003 | Kuwait City 47.98,29.37; Umm Qasr 47.93,30.04; Basra 47.82,30.51
+K a 2003 | Kurdish fighters to Kirkuk | Kurdische Kämpfer nach Kirkuk | April 2003 | April 2003 | Erbil 44.01,36.19; Kirkuk 44.39,35.47
+
+= islamicstate | 2014-2019 | 41,35.2,10 | 2014–19 War against the Islamic State | 2014–19 Krieg gegen den Islamischen Staat
+X a 2014 | Islamic State down the Tigris | Islamischer Staat am Tigris | June 2014 | Juni 2014 | Raqqa 39.01,35.95; Sinjar 41.86,36.32; Mosul 43.13,36.34; Shirqat 43.23,35.52; Tikrit 43.68,34.6
+X a 2015 | Islamic State to Palmyra | Islamischer Staat nach Palmyra | May 2015 | Mai 2015 | Deir ez-Zor 40.14,35.34; Palmyra 38.28,34.56
+K a 2015-2019 | Kurdish-led forces to Baghouz | Kurdisch geführte Kräfte bis Baghus | January 2015 – March 2019 | Januar 2015 – März 2019 | Kobani 38.35,36.89; Tell Abyad 38.95,36.7; Raqqa 39.01,35.95; Deir ez-Zor 40.14,35.34; Baghouz 40.95,34.45
+Q a 2015-2017 | Iraqi army to Mosul | Irakisches Heer nach Mossul | March 2015 – July 2017 | März 2015 – Juli 2017 | Baghdad 44.37,33.31; Samarra 43.87,34.2; Tikrit 43.68,34.6; Shirqat 43.23,35.52; Mosul 43.13,36.34
+
+= yemen | 2014-2018 | 44.6,14.6,14 | 2014–18 War in Yemen | 2014–18 Krieg im Jemen
+H a 2014-2015 | Houthis from Saada to Aden | Huthi von Saada nach Aden | July 2014 – March 2015 | Juli 2014 – März 2015 | Saada 43.76,16.94; Amran 43.94,15.66; Sanaa 44.21,15.35; Taiz 44.02,13.58; Aden 45.03,12.79
+A a 2015-2018 | Coalition to Hodeidah | Bündnis nach Hodeida | July 2015 – June 2018 | Juli 2015 – Juni 2018 | Aden 45.03,12.79; Bab al-Mandab 43.5,12.7; Mocha 43.25,13.32; Hodeidah 42.95,14.8
+
+= gaza2023 | 2023-2024 | 34.42,31.42,90 | 2023–24 7 October and the Gaza war | 2023–24 7. Oktober und Gazakrieg
+P a 2023 | Hamas attack to Be'eri and Re'im | Angriff der Hamas auf Be’eri und Re’im | 7 October 2023 | 7. Oktober 2023 | Gaza 34.45,31.51; Be'eri 34.49,31.42; Re'im 34.46,31.39
+P a 2023 | Hamas attack on Sderot | Angriff der Hamas auf Sderot | 7 October 2023 | 7. Oktober 2023 | Beit Hanoun 34.54,31.54; Sderot 34.6,31.52
+I a 2023 | Israeli army to Gaza City | Israelisches Heer nach Gaza-Stadt | October–November 2023 | Oktober–November 2023 | Zikim 34.52,31.61; Shati 34.44,31.53; Gaza 34.45,31.51
+I a 2023-2024 | Israeli army to Khan Yunis and Rafah | Israelisches Heer nach Chan Yunis und Rafah | December 2023 – May 2024 | Dezember 2023 – Mai 2024 | Kissufim 34.4,31.37; Khan Yunis 34.3,31.35; Rafah 34.25,31.29
+
+= syria2024 | 2024 | 36.8,34.8,17 | 2024 Fall of Assad | 2024 Sturz Assads
+R a 2024 | From Idlib to Aleppo | Von Idlib nach Aleppo | November 2024 | November 2024 | Idlib 36.63,35.93; Aleppo 37.16,36.2
+R a 2024 | From Aleppo to Damascus | Von Aleppo nach Damaskus | November–December 2024 | November–Dezember 2024 | Aleppo 37.16,36.2; Saraqib 36.8,35.86; Hama 36.75,35.13; Homs 36.72,34.73; Damascus 36.3,33.51
+R a 2024 | From Daraa to Damascus | Von Daraa nach Damaskus | December 2024 | Dezember 2024 | Daraa 36.1,32.62; Damascus 36.3,33.51

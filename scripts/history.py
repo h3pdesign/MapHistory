@@ -20,7 +20,8 @@ INDEX,NOTES = 2048,64
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
 # k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire, y Khmer Empire and Thailand,
 # o Korea, j Japan, t shoguns, w Great Wall of China.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtw'
+# The plain letters are used up, so accented ones follow: å modern Middle East.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwå'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -271,6 +272,12 @@ held=realm('siam')
 for i,r in enumerate(events):
     if 'y' not in r[2] and r[3]!='x' and '9' not in r[2] and (siamese.search(r[9]+' '+r[11]) or r[0]>=50 and held(r[0],r[5],r[6])):
         events[i]=(*r[:2],r[2]+'y',*r[3:])
+# The modern Middle East: from Libya's border to Iran since the end of the First World War. Its file adds events elsewhere, such as in Entebbe or Geneva.
+for i,r in enumerate(events):
+    year,x,y=r[0],r[5],r[6]
+    near=24.7<=x<=63.5 and 12<=y<=42 and not (x<36.5 and y<21.8 or x<42.5 and y<16 or x<28.3 and 34.7<y<39.8 or x<26 and y>39 or x>61.5 and y>36.8 or x>44.8 and y>39.8 or x>41.5 and y>41.2 or 46<x<48.5 and y>39.3)
+    if 'å' not in r[2] and r[3]!='x' and year>=1918 and near and not set('9mz')&set(r[2]) and not (year<=1918 and '1' in r[2] or 1939<=year<=1945 and '2' in r[2]):
+        events[i]=(*r[:2],r[2]+'å',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
