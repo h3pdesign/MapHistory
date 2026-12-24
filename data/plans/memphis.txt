@@ -1,0 +1,19 @@
+# Memphis. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Almost all of Memphis lies under Mit Rahina and its fields. Apart from the colossus and the sphinx everything is placed
+# by hand from descriptions and can lie some 200 metres off. The size of the enclosure follows the Penn Museum.
+g|9|-3000||?|-||poly:31.2470,29.8440 31.2445,29.8500 31.2450,29.8580 31.2480,29.8620 31.2530,29.8615 31.2590,29.8570 31.2620,29.8510 31.2600,29.8450 31.2540,29.8410
+j|1|-1500||~|Kom el-Rabi’a|Kom el-Rabia|l:31.25150,29.84500
+j|1|-590||~|Kom Tuman|Kom Tuman|l:31.24950,29.86080
+j|1|-1220||~|Kom el-Qal’a|Kom el-Qala|l:31.26000,29.85050
+w|0|-1270||?|Enclosure of the temple of Ptah|Umfassungsmauer des Ptah-Tempels|rect:31.25280,29.85230,450,450,5
+t|0|-1400||?|Temple of Ptah|Ptah-Tempel|rect:31.25330,29.85230,250,90,95
+t|1|-1270||?|West hall of Ramesses II|Westhalle Ramses’ II.|rect:31.25110,29.85230,75,40,95
+t|1|-1250||?|Small temple of Ramesses II|Kleiner Tempel Ramses’ II.|rect:31.25100,29.85050,50,30,95
+x|0|-1270|||Colossus of Ramesses II|Koloss Ramses’ II.|l:31.25435,29.84943
+x|1|-1400||~|Alabaster sphinx|Alabastersphinx|l:31.25500,29.84930
+t|2|-1260||?|Temple of Hathor|Hathor-Tempel|rect:31.25350,29.84800,40,25,5
+x|1|-600||?|Embalming house of the Apis bulls|Balsamierungshaus der Apisstiere|rect:31.25170,29.85040,60,40,95
+b|0|-1220||?|Palace of Merenptah|Palast Merenptahs|rect:31.25990,29.84960,110,60,5
+b|0|-585||?|Palace of Apries|Palast des Apries|rect:31.24980,29.86010,140,120,5
+n|2|-2100||?|Tombs of Kom el-Fakhry|Gräber von Kom el-Fachri|rect:31.24900,29.84900,60,40,5

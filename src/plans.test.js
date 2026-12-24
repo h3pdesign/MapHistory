@@ -3,8 +3,11 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {cities,regions,stands,yearShown} from './plans.js'
 import rome200 from './maps/rome200.js'
+import egypt from './maps/egypt.js'
+import mesopotamia from './maps/mesopotamia.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/plans/'+file+'.json',import.meta.url)))
-const [w0,s0,e0,n0,limit]=rome200.closeUps[0],closest=(lon,lat)=>lon>w0&&lon<e0&&lat>s0&&lat<n0?limit:240
+const boxes=[rome200,egypt,mesopotamia].flatMap(m=>m.closeUps)
+const closest=(lon,lat)=>Math.max(240,...boxes.filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(b=>b[4]))
 const start=numbers=>[numbers[0]/1e6,numbers[1]/1e6]
 
 test('the plan of a city follows the visible years',()=>{
@@ -27,7 +30,7 @@ test('plans of cities are complete and lie in their place',async()=>{
     assert.ok(items.some(i=>i[0]==='g'),id+' ground')
     for(const [kind,rank,from,to,certainty,en,de,lon,lat,,areas,lines] of items){
       const about=id+' '+(en||kind)
-      assert.ok('ghiwqrjatxsmbfnove'.includes(kind)&&rank>=0&&[0,1,2].includes(certainty),about)
+      assert.ok('ghiwqrjatxsmbfnpove'.includes(kind)&&rank>=0&&[0,1,2].includes(certainty),about)
       assert.ok(from===null||to===null||from<=to,about)
       assert.ok((from??-9999)<=span[1]&&(to??9999)>=span[0],about+' never shows')
       assert.equal(Boolean(en),Boolean(de),about)

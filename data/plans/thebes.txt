@@ -1,0 +1,132 @@
+# Thebes: Karnak, Luxor and the west bank. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Outlines from OpenStreetMap and Pleiades. Building dates of Karnak after Digital Karnak (UCLA and UC Santa Cruz), which
+# also gives the reigns: Thutmose III from 1479, Amenhotep III from 1390, Ramesses II from 1290 BCE.
+g|9|-2000||?|-||poly:32.6365,25.6975 32.6410,25.6960 32.6480,25.7030 32.6535,25.7072 32.6595,25.7110 32.6640,25.7165 32.6650,25.7190 32.6600,25.7235 32.6540,25.7230 32.6500,25.7150 32.6430,25.7060
+g|9|-1950||?|-||poly:32.5880,25.7130 32.5950,25.7120 32.6010,25.7155 32.6050,25.7185 32.6130,25.7205 32.6120,25.7265 32.6170,25.7310 32.6295,25.7312 32.6305,25.7340 32.6220,25.7392 32.6100,25.7402 32.6045,25.7430 32.5980,25.7418 32.5990,25.7360 32.5975,25.7305 32.5910,25.7290 32.5890,25.7200
+h|0|||~|Nile|Nil|water:النيل
+j|0|-1950|||Karnak|Karnak|l:32.65810,25.71990
+j|0|-1380|||Luxor|Luxor|l:32.64080,25.70150
+j|0|-1500|-1070||Valley of the Kings|Tal der Könige|l:32.60190,25.74190
+j|1|-1300|-1070||Valley of the Queens|Tal der Königinnen|l:32.59290,25.72900
+j|1|-2050|||Deir el-Bahari|Deir el-Bahari|l:32.60720,25.73970
+j|1|-1500|||Tombs of the nobles|Gräber der Vornehmen|l:32.60850,25.73160
+j|2|-750|||Al-Asasif|Al-Asasif|l:32.61145,25.73480
+j|2|-2000|||Dra Abu el-Naga|Dra Abu el-Naga|l:32.61900,25.73600
+# Karnak, precinct of Amun
+w|1|-370|||Enclosure of Nectanebo|Umfassungsmauer des Nektanebos|walls:سور المعبد
+t|1|-1950||?|Temple of the Middle Kingdom|Tempel des Mittleren Reiches|rect:32.65930,25.71788,40,40,117
+x|3|-1500|||Fourth pylon|Vierter Pylon|at:32.65851,25.71847
+x|3|-1500|||Fifth pylon|Fünfter Pylon|at:32.65852,25.71804
+x|3|-1500|||Hall of pillars, Wadjet|Säulenhalle Wadjit|at:32.65861,25.71842
+x|3|-1500|||Treasury of Thutmose I|Schatzhaus Thutmosis’ I.|poly:32.661505,25.718927 32.661589,25.719098 32.661667,25.719076 32.661795,25.719335 32.661182,25.719569 32.660922,25.719148
+x|2|-1470|||Eighth pylon|Achter Pylon|at:32.65764,25.71705
+x|2|-1450|||Seventh pylon|Siebter Pylon|at:32.65787,25.71744
+t|1|-1450||~|Akhmenu, festival hall of Thutmose III|Achmenu, Festhalle Thutmosis’ III.|rect:32.65966,25.71768,80,38,27
+t|3|-1450|||Temple of Ptah|Ptah-Tempel|at:32.65966,25.71964
+h|1|-1450|||Sacred lake|Heiliger See|at:32.65870,25.71680
+x|3|-1420|||Edifice of Amenhotep II|Bau Amenophis’ II.|at:32.65748,25.71579
+x|2|-1370|||Third pylon|Dritter Pylon|at:32.65833,25.71862
+t|2|-1349|-1316|?|Gem-pa-Aten, sun temple of Akhenaten|Gem-pa-Aton, Sonnentempel Echnatons|court:32.66330,25.71790,200,130,117,8
+x|2|-1310|||Second pylon|Zweiter Pylon|at:32.65776,25.71892
+x|3|-1310|||Ninth pylon|Neunter Pylon|at:32.65738,25.71634
+x|2|-1310|||Tenth pylon|Zehnter Pylon|at:32.65707,25.71549
+t|0|-1295||~|Great hypostyle hall|Großer Säulensaal|rect:32.65805,25.71877,102,52,27
+t|2|-1260|||Temple of Ramesses II|Tempel Ramses’ II.|at:32.66028,25.71743
+t|3|-1210|||Bark shrine of Sety II|Barkenschrein Sethos’ II.|at:32.65707,25.71925
+t|2|-1170|||Temple of Ramesses III|Tempel Ramses’ III.|at:32.65696,25.71824
+t|1|-1170|||Temple of Khonsu|Chons-Tempel|at:32.65584,25.71674
+a|2|-930||~|Great court|Großer Hof|rect:32.65732,25.71911,80,96,117
+x|3|-680|||Eastern colonnade of Taharqa|Östliche Kolonnade des Taharka|at:32.66052,25.71734
+x|3|-390|||Chapel of Hakoris|Kapelle des Hakoris|poly:32.655868,25.718744 32.655909,25.718862 32.656116,25.718803 32.656075,25.718685
+x|1|-370|||First pylon|Erster Pylon|at:32.65690,25.71929
+t|3|-320|||Bark shrine of Philip Arrhidaeus|Barkenschrein des Philipp Arrhidaios|at:32.65889,25.71810
+x|2|-240||~|Bab el-Amara, gate of Ptolemy III|Bab el-Amara, Tor Ptolemaios’ III.|rect:32.65547,25.71612,12,11,27
+t|2|-370|||Temple of Opet|Opet-Tempel|at:32.65533,25.71670
+# Karnak, precincts of Mut and Montu
+w|2|-370||~|Precinct of Mut|Bezirk der Mut|line:32.6547,25.7130 32.6533,25.7107 32.6552,25.7091 32.6572,25.7122 32.6547,25.7130
+t|1|-1470||~|Temple of Mut|Tempel der Mut|rect:32.65550,25.71205,100,45,20
+h|2|-1470|||Lake Isheru|Ischeru-See|at:32.65495,25.71126
+t|2|-1380||?|Precinct of Montu|Bezirk des Month|rect:32.65970,25.72075,150,150,27
+# Avenues of sphinxes and Luxor
+r|1|-370|||Avenue of sphinxes|Sphingenallee|line:32.64022,25.70075 32.64535,25.70541 32.64832,25.70812 32.65161,25.71113 32.65420,25.71350
+r|2|-1310||~|-||line:32.65689,25.71552 32.65580,25.71260
+r|2|-370||~|-||line:32.65544,25.71608 32.65422,25.71355
+t|0|-1380|||Luxor Temple|Luxor-Tempel|at:32.63948,25.70028
+t|1|-1270||~|Court and pylon of Ramesses II|Hof und Pylon Ramses’ II.|rect:32.63946,25.70000,78,58,40
+t|3|126|||Chapel of Serapis|Kapelle des Serapis|at:32.63998,25.70080
+f|2|300|600|?|Roman camp|Römisches Lager|court:32.63880,25.69930,268,202,40,4
+# Deir el-Bahari
+t|1|-2030|||Temple of Mentuhotep II|Tempel Mentuhoteps II.|rect:32.60627,25.73739,65,60,117
+t|0|-1465||~|Temple of Hatshepsut|Tempel der Hatschepsut|rect:32.60690,25.73812,112,85,115
+a|3|-1465||~|Lower court|Unterer Hof|rect:32.60800,25.73765,110,90,115
+t|2|-1430|||Temple of Thutmose III|Tempel Thutmosis’ III.|at:32.60593,25.73792
+# Temples of millions of years
+t|2|-1500|||Chapel of Wadjmose|Kapelle des Wadjmose|poly:32.609315,25.727422 32.609212,25.727321 32.609451,25.727122 32.609554,25.727223
+t|2|-1440|||Temple of Thutmose III|Tempel Thutmosis’ III.|l:32.61327,25.73006
+t|2|-1410|||Temple of Amenhotep II|Tempel Amenophis’ II.|l:32.61148,25.72900
+t|2|-1390|||Temple of Thutmose IV|Tempel Thutmosis’ IV.|l:32.60857,25.72708
+t|0|-1370|-1200|~|Temple of Amenhotep III|Tempel Amenophis’ III.|poly:32.605988,25.722300 32.606418,25.723041 32.611139,25.720823 32.610661,25.720039
+x|0|-1370|||Colossi of Memnon|Memnonkolosse|circle:32.61038,25.72057,11+circle:32.61050,25.72043,11
+b|1|-1375|-1320|~|Malqata, palace of Amenhotep III|Malqata, Palast Amenophis’ III.|poly:32.590669,25.716232 32.589786,25.715339 32.591767,25.713818 32.592390,25.713327 32.592798,25.713020 32.593773,25.714373 32.593254,25.714915 32.593458,25.715147 32.594794,25.714127 32.594907,25.714248 32.594628,25.714548 32.594756,25.714746 32.593582,25.715594 32.594183,25.716077 32.594867,25.716843 32.594690,25.716919 32.593085,25.718471 32.591712,25.717489
+h|1|-1375||?|Birket Habu, harbour of Amenhotep III|Birket Habu, Hafen Amenophis’ III.|rect:32.59461,25.70530,2000,1000,40
+t|3|-1360||~|Temple of Amenhotep, son of Hapu|Tempel des Amenophis, Sohn des Hapu|poly:32.602674,25.722040 32.603506,25.721615 32.604214,25.722490 32.603018,25.723045
+t|2|-1315||~|Temple of Ay and Horemheb|Tempel von Eje und Haremhab|l:32.60150,25.72145
+t|1|-1295||~|Temple of Sety I|Tempel Sethos’ I.|poly:32.627498,25.732449 32.628742,25.731529 32.629603,25.732604 32.628257,25.733349
+t|0|-1270||~|Ramesseum|Ramesseum|rect:32.61045,25.72750,180,60,135
+w|3|-1270||~|-||line:32.608705,25.728180 32.609718,25.729260 32.609978,25.729451 32.610281,25.729111 32.611064,25.728339 32.611552,25.727925 32.611923,25.727601 32.611060,25.726432 32.610520,25.726766 32.610429,25.726653 32.610094,25.726987 32.609858,25.726822 32.608462,25.727872 32.608705,25.728180
+t|2|-1215||~|Temple of Merenptah|Tempel Merenptahs|poly:32.606324,25.725669 32.607459,25.724986 32.606924,25.724338 32.606440,25.724605 32.606370,25.724493 32.605768,25.724854 32.605894,25.725131
+t|3|-1190|||Temple of Siptah and Tausret|Tempel von Siptah und Tausret|l:32.60737,25.72624
+t|0|-1170||~|Medinet Habu, temple of Ramesses III|Medinet Habu, Tempel Ramses’ III.|rect:32.60080,25.71978,150,52,138
+b|2|-1170||~|Palace of Ramesses III|Palast Ramses’ III.|at:32.60070,25.71924
+w|3|-1170|||-||line:32.599093,25.720207 32.601163,25.718119 32.601568,25.718431 32.601700,25.718319 32.602068,25.718611 32.602273,25.718359 32.602589,25.718587 32.602349,25.718872 32.602875,25.719303 32.602416,25.719726 32.600534,25.721352 32.600020,25.720953 32.599937,25.721016 32.599597,25.720762 32.599668,25.720687 32.599093,25.720207
+t|3|-720|||Chapels of the God’s Wives|Kapellen der Gottesgemahlinnen|at:32.60152,25.71886
+t|3|-140|||Qasr el-Aguz|Qasr el-Aguz|l:32.60064,25.71702
+t|2|100||~|Deir el-Shelwit, temple of Isis|Deir el-Schelwit, Isis-Tempel|poly:32.579169,25.695305 32.578351,25.695470 32.578171,25.694827 32.578333,25.694913 32.578465,25.694800 32.579040,25.694851
+# Village of the workmen
+x|0|-1500|-1070||Deir el-Medina, village of the workmen|Deir el-Medina, Dorf der Arbeiter|at:32.60137,25.72801
+t|2|-210|||Temple of Hathor, Deir el-Medina|Hathor-Tempel, Deir el-Medina|poly:32.602039,25.728607 32.602435,25.728883 32.602126,25.729233 32.601885,25.729080 32.601963,25.728982 32.601790,25.728867
+# Valley of the Kings, tombs with the year of the burial
+n|1|-1323|||Tutankhamun (KV 62)|Tutanchamun (KV 62)|l:32.60148,25.74036
+n|1|-1290|||Sety I (KV 17)|Sethos I. (KV 17)|l:32.60197,25.73993
+n|1|-1224|||Ramesses II (KV 7)|Ramses II. (KV 7)|l:32.60164,25.74073
+n|2|-1260|||Sons of Ramesses II (KV 5)|Söhne Ramses’ II. (KV 5)|l:32.60203,25.74070
+n|1|-1425|||Thutmose III (KV 34)|Thutmosis III. (KV 34)|l:32.60072,25.73799
+n|2|-1400|||Amenhotep II (KV 35)|Amenophis II. (KV 35)|l:32.60019,25.74014
+n|2|-1480|||Hatshepsut and Thutmose I (KV 20)|Hatschepsut und Thutmosis I. (KV 20)|l:32.60360,25.73909
+n|2|-1390|||Thutmose IV (KV 43)|Thutmosis IV. (KV 43)|l:32.60321,25.73873
+n|2|-1302|||Horemheb (KV 57)|Haremhab (KV 57)|l:32.60089,25.74004
+n|2|-1214|||Merenptah (KV 8)|Merenptah (KV 8)|l:32.60107,25.74080
+n|3|-1300|||Ramesses I (KV 16)|Ramses I. (KV 16)|l:32.60185,25.73998
+n|3|-1204|||Sety II (KV 15)|Sethos II. (KV 15)|l:32.59981,25.73880
+n|3|-1198|||Siptah (KV 47)|Siptah (KV 47)|l:32.60004,25.73921
+n|2|-1190|||Tausret and Setnakht (KV 14)|Tausret und Sethnacht (KV 14)|l:32.59980,25.73915
+n|2|-1160|||Ramesses III (KV 11)|Ramses III. (KV 11)|l:32.60114,25.74002
+n|2|-1150|||Ramesses IV (KV 2)|Ramses IV. (KV 2)|l:32.60220,25.74151
+n|2|-1140|||Ramesses V and VI (KV 9)|Ramses V. und VI. (KV 9)|l:32.60133,25.74032
+n|3|-1130|||Ramesses VII (KV 1)|Ramses VII. (KV 1)|l:32.60196,25.74244
+n|3|-1110|||Ramesses IX (KV 6)|Ramses IX. (KV 6)|l:32.60185,25.74054
+n|3|-1370|||Yuya and Tjuyu (KV 46)|Juja und Tuja (KV 46)|l:32.60210,25.74005
+n|3|-1323|||Ay (WV 23)|Eje (WV 23)|l:32.59208,25.74151
+# Valley of the Queens
+n|1|-1255|||Nefertari (QV 66)|Nefertari (QV 66)|l:32.59274,25.72794
+n|3|-1165|||Prince Amenherkhepshef (QV 55)|Prinz Amunherchepeschef (QV 55)|l:32.59195,25.72768
+n|3|-1165|||Prince Khaemwaset (QV 44)|Prinz Chaemwaset (QV 44)|l:32.59238,25.72694
+n|3|-1150|||Queen Tyti (QV 52)|Königin Titi (QV 52)|l:32.59227,25.72749
+# Tombs of the nobles
+n|2|-1400|||Nakht (TT 52)|Nacht (TT 52)|l:32.60989,25.73190
+n|2|-1400|||Menna (TT 69)|Menna (TT 69)|l:32.60904,25.73216
+n|2|-1430|||Rekhmire (TT 100)|Rechmire (TT 100)|l:32.60750,25.73130
+n|2|-1350|||Ramose (TT 55)|Ramose (TT 55)|l:32.60886,25.73080
+n|3|-1380|||Khaemhat (TT 57)|Chaemhat (TT 57)|l:32.60873,25.73041
+n|2|-1450||~|Puimre (TT 39)|Puimre (TT 39)|poly:32.613667,25.733715 32.613401,25.733431 32.613259,25.733547 32.613482,25.733817
+n|2|-650||~|Montuemhat (TT 34)|Monthemhat (TT 34)|poly:32.609899,25.735640 32.609820,25.735208 32.611094,25.735042 32.611190,25.735506
+n|3|-620|||Pabasa (TT 279)|Pabasa (TT 279)|l:32.61161,25.73520
+# Surveyed remains without names
+z|9|-1200|||||poly:32.59750,25.74150 32.60040,25.74300 32.60400,25.74300 32.60450,25.73900 32.60300,25.73760 32.59900,25.73750
+z|9|-1250|||||poly:32.59050,25.72920 32.59520,25.72920 32.59520,25.72650 32.59050,25.72650
+z|9|-1450|||||poly:32.60550,25.73720 32.60600,25.73950 32.60750,25.73900 32.60950,25.73780 32.60820,25.73590
+z|9|-1270|||||poly:32.6087,25.7281 32.6100,25.7293 32.6119,25.7290 32.6119,25.7276 32.6111,25.7266 32.6102,25.7269
+z|9|-1170|||||poly:32.5998,25.7205 32.6005,25.7206 32.6022,25.7190 32.6014,25.7184 32.6003,25.7194
+z|9|-650|||||poly:32.6100,25.7360 32.6122,25.7371 32.6141,25.7355 32.6120,25.7347
+z|9|-370|||||poly:32.6564,25.7196 32.6574,25.7209 32.6615,25.7184 32.6594,25.7147 32.6547,25.7165

@@ -8,13 +8,13 @@ building, infrastructure, land_use, segment and water for the boxes in CITIES, e
 in front (rome_building.parquet), and sites_ building, infrastructure and land_use for the circles in sites.txt. The segments of
 london_, paris_, berlin_ and hamburg_ also have the column tunnel, true where rail_flags has is_tunnel. london_today and so on hold
 the bounds of all buildings of today, and london_1893 those of about 1893 from https://zenodo.org/records/25199855 (CC BY 4.0).
-With names of cities after SOURCES only these and the sites are built. Needs pyarrow, numpy and Shapely.
+With names of cities after SOURCES only these and the sites are built. Without the extracts of the sites those files stay as they are. Needs pyarrow, numpy and Shapely.
 
 A line in a city file holds
   kind | rank | first year | last year | certainty | English | German | shape
 kind      g ground of the city, v quarter that was destroyed, e railway, h water, i land that is now under water or built over, w wall, q aqueduct or canal, r street,
           j district or hill, a square, t temple or church, x other building, s theatre, circus or stadium, m baths, b palace,
-          f fortress, n tomb, o garden, z area whose surveyed remains are drawn without names,
+          f fortress, n tomb, p pyramid, o garden, z area whose surveyed remains are drawn without names,
           y area whose surveyed remains are drawn with the names they have in OpenStreetMap; in place of the English name stand
           patterns of names to leave out, divided by semicolons
 rank      from 0 (its name shows first) to 3
@@ -23,7 +23,9 @@ certainty empty: known outline; ~: simplified; ?: position or shape uncertain
 German    empty means the same as in English; the name - means none
 shape     parts joined by +. Points are lon,lat, or along;across in metres from the origin line of the file.
           Azimuths count clockwise from north. Lengths are in metres.
-  at:lon,lat      the smallest outline in OpenStreetMap around a point        paths:class,class   footways inside the ground of the city
+  at:lon,lat      the smallest outline in OpenStreetMap around a point        square:lon,lat   the rectangle around that outline, for pyramids
+  lake:lon,lat    the water around a point inside the box of the city, for waters without a name
+                        paths:class,class   footways inside the ground of the city
   osm:Name[@lon,lat]  road:Name  walls:Name      outlines and lines in OpenStreetMap; water:Name takes the area of the river, water:Name!Word leaves out ponds and what has this word in its name
   rect:POINT,length,width,azimuth        temple: the same with an inner cella        court: the same and the depth of its wings
   theatre:POINT,diameter,azimuth of the stage        circle:POINT,diameter[,inner diameter]
@@ -65,6 +67,20 @@ CITIES = {
     'timgad': [6.445, 35.468, 6.495, 35.502],
     'pompeii': [14.46, 40.735, 14.515, 40.768],
     'herculaneum': [14.335, 40.795, 14.362, 40.816],
+    'giza': [31.115, 29.96, 31.15, 29.99],
+    'saqqara': [31.19, 29.822, 31.24, 29.91],
+    'dahshur': [31.195, 29.78, 31.24, 29.822],
+    'thebes': [32.57, 25.68, 32.68, 25.765],
+    'memphis': [31.235, 29.835, 31.27, 29.87],
+    'amarna': [30.87, 27.605, 30.94, 27.685],
+    'abydos': [31.90, 26.165, 31.935, 26.2],
+    'dendera': [32.665, 26.137, 32.675, 26.147],
+    'edfu': [32.865, 24.97, 32.885, 24.985],
+    'komombo': [32.922, 24.446, 32.936, 24.458],
+    'elephantine': [32.875, 24.07, 32.91, 24.11],
+    'philae': [32.872, 24.012, 32.897, 24.039],
+    'abusimbel': [31.62, 22.332, 31.632, 22.343],
+    'tanis': [31.873, 30.967, 31.893, 30.985],
 }
 # Classes of buildings that are never ancient.
 MODERN = set('''residential house apartments detached terrace roof greenhouse hotel retail industrial commercial office school shed garage
@@ -84,7 +100,7 @@ WORDS = [
 # What stands on or beside a site but is no part of it.
 NOT = r"""muse[oou]|museum|m[üu]ze|musée|μουσε|متحف|αρχαιολογικ|hotel|ristorante|restaurant|gasthof|caf[eé]|bar |cinema|shop$|cineland|\bb&b\b|auto si|dodecà|
 kiosk|cabina|biglietter|ticket|visitor|ingresso|entrance$|eingang|antiquarium|anqituarium|parking|toilet|bus station|cable car|esterco|museum shop|
-albergo|auberge|farmac|parrocchia|chiesa|église|iglesia|igreja|biblioteca|misericordia|missioni|direttore|sede |sediul|pensiune|societ[ày]|jeunes|
+^amarna$|albergo|auberge|farmac|parrocchia|chiesa|église|iglesia|igreja|biblioteca|misericordia|missioni|direttore|sede |sediul|pensiune|societ[ày]|jeunes|
 poste italiane|fondazione|ospizio|fabbricato|servizi|san paolino|san pantaleo|san salvatore|madonna|plastico|palazzo d|club$|on the sea|caesarstone|
 diving|shopping|mall$|bank of|επ[ώω]ν|national bank|antiques|workshop|replica|vod[áa]rna|housami|verrière|torre (di san|del faro|laura|di velia|del coltel|árabe|8|28)|
 villa (athena|aurea|ettore|vergil)|saint (paraskevi|john|sym|phil|george of)|transfig|grigor|torre del teatro|case caruso|namazg|agia|ayios|св\.""".replace('\n', '')
@@ -138,7 +154,9 @@ class City:
     def __init__(self, name):
         self.name = name
         extract, self.box = extract_of(name)
-        self.layers = {t: read(f'{extract}_{t}') for t in ('building', 'infrastructure', 'land_use', 'segment', 'water')}
+        # Land is only there where an island or a mound is needed.
+        kinds = [t for t in ('building', 'infrastructure', 'land_use', 'segment', 'water', 'land') if t != 'land' or (source / f'{extract}_land.parquet').exists()]
+        self.layers = {t: read(f'{extract}_{t}') for t in kinds}
         self.by = collections.defaultdict(list)
         for t, (rows, shapes, _) in self.layers.items():
             for row, shape in zip(rows, shapes):
@@ -167,14 +185,21 @@ class City:
         how, rest = text.split(':', 1)
         if how == 'l':
             return Point(self.point(rest))
-        if how == 'at':
+        if how in ('at', 'square'):
             spot, found = Point(self.point(rest)), []
-            for layer in ('building', 'land_use', 'infrastructure'):
-                _, shapes, tree = self.layers[layer]
+            for _, shapes, tree in self.layers.values():
                 found += [shapes[i] for i in sorted(tree.query(spot, 'within')) if 'Polygon' in shapes[i].geom_type]
             if not found:
                 raise SystemExit(f'{self.name}: nothing {text}')
-            return shapely.make_valid(min(found, key=lambda s: s.area))
+            whole = shapely.make_valid(min(found, key=lambda s: s.area))
+            if how == 'square':
+                k = math.cos(math.radians(spot.y))
+                return affinity.scale(affinity.scale(whole, k, 1, origin=(0, 0)).minimum_rotated_rectangle, 1 / k, 1, origin=(0, 0))
+            return whole
+        if how == 'lake':
+            _, shapes, tree = self.layers['water']
+            found = [shapes[i] for i in sorted(tree.query(Point(self.point(rest)), 'within')) if 'Polygon' in shapes[i].geom_type]
+            return unary_union(found).intersection(box(*self.box))
         if how == 'paths':
             rows, shapes, tree = self.layers['segment']
             found = [shapes[i] for i in sorted(tree.query(self.ground, 'intersects')) if rows[i]['class'] in rest.split(',')]
@@ -462,6 +487,9 @@ def main():
         data = city.build()
         save(name, data)
         print(name, len(data['items']), 'items', sum(len(r[1]) for r in data['ruins']), 'remains', sum(len(r[2]) for r in data['ruins']), 'walls')
+    if not (source / 'sites_building.parquet').exists():
+        print('no extracts of the sites, map.json and the squares stay as they are')
+        return
     buildings, structures, grounds = (read(f'sites_{t}') for t in ('building', 'infrastructure', 'land_use'))
     english = {}
     for row in buildings[0]:

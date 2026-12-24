@@ -100,7 +100,8 @@ export function siteMap(draw,folder){
     if(size>10){lines(from.trails,ink.halo,Math.min(4.5,1.8+size/150));lines(from.trails,ink.edgeOfRealm,Math.min(2.6,.9+size/150))}
     if(size>25){lines(from.causeways,ink.wall,Math.min(4.5,1.6+size/400));lines(from.causeways,ink.halo,Math.min(3,.8+size/500))}
     if(from.ramparts.length){lines(from.ramparts,ink.halo,Math.min(5,2.4+size/60));lines(from.ramparts,ink.wall,Math.min(3,1.2+size/100))}
-    if(detail&&size>1200){
+    // A plan of the site by its years takes their place.
+    if(detail&&size>1200&&!view.city){
       ctx.beginPath()
       detail.walls.filter(seen).forEach(line)
       ctx.globalAlpha=solid*.85;ctx.strokeStyle=ink.wall;ctx.lineWidth=Math.min(2.4,size/9000);ctx.stroke()

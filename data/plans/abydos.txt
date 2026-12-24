@@ -1,0 +1,17 @@
+# Abydos. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Outlines from OpenStreetMap and Pleiades.
+g|9|-3300||?|-||poly:31.9060,26.1925 31.9110,26.1965 31.9145,26.1940 31.9240,26.1885 31.9225,26.1845 31.9180,26.1810 31.9145,26.1735 31.9060,26.1725 31.9050,26.1770 31.9070,26.1850
+g|9|-1840||?|-||poly:31.9235,26.1700 31.9275,26.1790 31.9310,26.1800 31.9315,26.1770 31.9265,26.1695
+j|0|-3300|||Umm el-Qa’ab, tombs of the first kings|Umm el-Qa’ab, Gräber der ersten Könige|l:31.90800,26.17680
+n|1|-3300|||Royal cemetery|Königsfriedhof|poly:31.907180,26.176334 31.907743,26.176561 31.908360,26.176167 31.909018,26.176293 31.909247,26.175949 31.909256,26.175481 31.909201,26.174702 31.908963,26.174144 31.908725,26.173799 31.908242,26.173558 31.907737,26.173563 31.907296,26.173800 31.907080,26.174111 31.906897,26.174595 31.906915,26.174981 31.906604,26.175506 31.906696,26.175974 31.906746,26.176132
+x|0|-2690|||Shunet ez-Zebib, enclosure of Khasekhemwy|Schunet ez-Zebib, Talbezirk des Chasechemui|poly:31.908190,26.188877 31.908701,26.189280 31.907872,26.190124 31.907362,26.189721
+t|0|-2350||?|Temple of Osiris, Kom es-Sultan|Osiristempel, Kom es-Sultan|poly:31.9095,26.1930 31.9113,26.1915 31.9131,26.1936 31.9113,26.1951
+w|2|-370||~|Enclosure of the temple of Osiris|Umfassungsmauer des Osiristempels|line:31.90950,26.19300 31.91130,26.19150
+n|1|-1840|||Tomb of Senusret III|Grab Sesostris’ III.|poly:31.924397,26.171764 31.925888,26.171244 31.925416,26.170118 31.923817,26.170594
+t|2|-1840||~|Temple of Senusret III|Tempel Sesostris’ III.|rect:31.92954,26.17827,65,45,36
+t|0|-1290|||Temple of Sety I|Tempel Sethos’ I.|at:31.91899,26.18437
+a|2|-1290||~|Courts|Höfe|rect:31.91965,26.18535,105,56,36
+t|1|-1290||~|Osireion|Osireion|rect:31.91812,26.18362,60,30,36
+t|0|-1275||~|Temple of Ramesses II|Tempel Ramses’ II.|rect:31.91640,26.18683,75,35,36
+z|9|-1290|||||poly:31.9180,26.1840 31.9195,26.1860 31.9225,26.1880 31.9210,26.1860 31.9200,26.1836
