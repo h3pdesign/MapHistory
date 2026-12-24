@@ -11,6 +11,7 @@ import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sail
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {romanMap} from './romanMap.js'
+import {egyptMap,closest} from './egyptMap.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import './atlas.css'
@@ -35,7 +36,8 @@ const charts={
   roberts1784:roberts,
   'roberts-detail':roberts,
   sharpe1847:{author:'Lowry & Sharpe',credit:'Lowry & Sharpe 1847',file:'World_on_Mercator%27s_projection,_1847.jpg'},
-  rome200:{author:'Itiner-e · Pleiades · AWMC',credit:'Itiner-e · Pleiades · AWMC',source:'https://github.com/h3pdesign/MapHistory#roman-empire',vector:true},
+  egypt:{label:'Altes Ägypten',author:'OpenStreetMap · Pleiades',credit:'© OpenStreetMap · Pleiades',source:'https://github.com/h3pdesign/MapHistory#ancient-egypt',vector:true},
+  rome200:{label:'200 · Römisches Reich',author:'Itiner-e · Pleiades · AWMC',credit:'Itiner-e · Pleiades · AWMC',source:'https://github.com/h3pdesign/MapHistory#roman-empire',vector:true},
   spruner500:{author:'Karl von Spruner',credit:'Spruner · 500',file:'K.v._Spruner%27s_histor._Atlas_N%C2%BA_3_-_Europa_im_Anfange_des_VI._Jahrhunderts.jpg',bounds:[-24,25,66,72],detail:true},
   janvier1762:{author:'Jean Janvier',credit:'Janvier 1762',source:'https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~327995~90096530',bounds:[-34,28,76,74],detail:true},
   europe1812:{author:'Andriveau-Goujon',credit:'Andriveau-Goujon · 1812',source:'https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~202831~3001102',bounds:[-24,28,56,66],detail:true},
@@ -140,8 +142,11 @@ export function createAtlas(){
             <option value="roberts-detail">1784 · Roberts · 8K</option>
             <option value="sharpe1847">1847 · Lowry &amp; Sharpe</option>
           </optgroup>
-          <optgroup label="Europa">
+          <optgroup label="Antike">
+            <option value="egypt">Altes Ägypten</option>
             <option value="rome200">200 · Römisches Reich</option>
+          </optgroup>
+          <optgroup label="Europa">
             <option value="spruner500">500 · Spruner</option>
             <option value="janvier1762">1762 · Janvier</option>
             <option value="europe1812">1812 · Andriveau-Goujon</option>
@@ -207,14 +212,14 @@ export function createAtlas(){
     get('oldValue').textContent=Math.round(blend*100)+'%'
     const chart=charts[get('chartChoice').value]
     get('credit').textContent=blend?chart.credit:'Relief'
-    get('baseName').textContent=blend?chart.credit:'Relief'
+    get('baseName').textContent=blend?tr(chart.label)||chart.credit:'Relief'
     get('chartSource').href=chart.source||commons+chart.file
     alpha.style.setProperty('--pct',alpha.value+'%')
     draw()
   }
   const chartChoice=get('chartChoice')
-  const rome=romanMap(()=>draw())
-  // The Roman map is drawn over the relief, so the last scanned sheet stays loaded.
+  const drawn={egypt:egyptMap(()=>draw()),rome200:romanMap(()=>draw())}
+  // Drawn maps lie over the relief, so the last scanned sheet stays loaded.
   let selectedChart=chartChoice.value,scan=selectedChart,automatic=false
   function selectChart(name){
     chartChoice.value=selectedChart=name
@@ -222,18 +227,18 @@ export function createAtlas(){
     get('chartCredit').textContent=charts[name].author
     el.querySelector('.sheetControl img').src='./'+(name==='roberts-detail'?'roberts1784':name)+'.webp'
   }
-  // The Roman world opens with its map unless another sheet is already on.
+  // Egypt and the Roman world open with their map unless another sheet is already on.
   async function regionChart(){
-    const roman=()=>historical&&get('historyArea').value==='R'
-    if(!roman()){
+    const wanted=()=>historical&&{E:'egypt',R:'rome200'}[get('historyArea').value],name=wanted()
+    if(!name){
       if(!automatic)return
       automatic=old.checked=false
       selectChart(scan)
       sheet()
-    }else if(!old.checked){
-      try{await rome.load()}catch{return}
-      if(!roman()||old.checked||chartChoice.disabled)return
-      selectChart('rome200')
+    }else if(automatic||!old.checked){
+      try{await drawn[name].load()}catch{return}
+      if(wanted()!==name||!automatic&&old.checked||chartChoice.disabled)return
+      selectChart(name)
       automatic=old.checked=true
       sheet()
     }
@@ -243,7 +248,7 @@ export function createAtlas(){
     chartChoice.disabled=true
     try{
       const name=chartChoice.value
-      await (charts[name].vector?rome.load():paint.setChart(name,charts[name]))
+      await (drawn[name]?drawn[name].load():paint.setChart(name,charts[name]))
       automatic=false
       selectChart(name)
       old.checked=true
@@ -367,8 +372,8 @@ export function createAtlas(){
     projection.scale(scale).clipExtent([[0,0],[w,h]])
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
-    const roman=blend&&charts[selectedChart].vector&&{projection,globe,lon,lat,tilt,w,h,alpha:blend}
-    paint?.({w,h,dpr,globe,lon,lat,projection,blend:roman?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1})
+    const layer=blend&&drawn[selectedChart],view=layer&&{projection,globe,lon,lat,tilt,w,h,alpha:blend}
+    paint?.({w,h,dpr,globe,lon,lat,projection,blend:layer?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1})
     const path=geoPath(projection,ctx)
     function stroke(shape,ink,width,fill){
       ctx.beginPath();path(shape)
@@ -381,10 +386,15 @@ export function createAtlas(){
     }else{
       stroke(sphere,'#ffe7b077',1)
     }
-    if(paint&&zoom>1.8&&(roman||blend<.3))streams(projection,w,h)
-    if(roman||blend<.8)stroke(grid,'#233c3c35',.6)
+    if(paint&&zoom>1.8&&(layer||blend<.3)){
+      ctx.save()
+      if(selectedChart==='egypt'&&layer)outsideEgypt(projection,w,h)
+      streams(projection,w,h)
+      ctx.restore()
+    }
+    if(layer||blend<.8)stroke(grid,'#233c3c35',.6)
     ctx.lineJoin=ctx.lineCap='round'
-    if(roman)rome.base(ctx,roman)
+    if(layer)layer.base(ctx,view)
     const key=get('routeKey')
     key.hidden=historical?!comparison:!lines.length
     function route(geometry,ink,width){
@@ -401,10 +411,10 @@ export function createAtlas(){
       hits=[]
       if(comparison)for(const f of lines)route(f.geometry,color(f),1.8)
       const boxes=chronicle.render(projection,globe?[lon,lat]:null,w,h,comparison?lines.length:0,zoom,ctx)
-      if(roman)rome.places(ctx,roman,boxes)
+      if(layer)layer.places(ctx,view,boxes)
       return
     }
-    if(roman)rome.places(ctx,roman)
+    if(layer)layer.places(ctx,view)
     if(tour){
       ctx.setLineDash([4,6])
       stroke(lines[0],'#19373dbf',3.3)
@@ -464,6 +474,16 @@ export function createAtlas(){
   }
   // Rivers appear by rank while zooming in.
   let rivers
+  // The Egyptian map has its own, finer Nile north of the First Cataract.
+  function outsideEgypt(projection,w,h){
+    if(globe&&geoDistance([31.4,28],[lon,lat])>1.4)return
+    const corners=[[29.4,23.96],[33.4,23.96],[33.4,31.7],[29.4,31.7]].map(p=>projection(p))
+    ctx.beginPath()
+    ctx.rect(0,0,w,h)
+    corners.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p))
+    ctx.closePath()
+    ctx.clip('evenodd')
+  }
   function streams(projection,w,h){
     if(!rivers){
       rivers=[]
@@ -992,7 +1012,7 @@ export function createAtlas(){
     get('globe').setAttribute('aria-pressed',globe)
     if(historical){draw();return}
     if(tour){
-      if(changed)zoom=clamp(zoom*(globe ? .5 : 2),1,80)
+      if(changed)zoom=clamp(zoom*(globe ? .5 : 2),1,historical?closest(lon,lat):80)
       centreTrip()
     }else if(active){zoom=1;focus(active)}
     else overview(enabled.size===1?[...enabled][0]:null)
@@ -1009,7 +1029,7 @@ export function createAtlas(){
   select.onchange=()=>select.value==='-1'?overview():focus(stops[+select.value])
   get('next').onclick=()=>focus(stops[stops.indexOf(active)+1])
   get('previous').onclick=()=>focus(stops[stops.indexOf(active)-1])
-  function magnify(k){if(!pinned)hideEntry();zoom=clamp(zoom*k,1,historical?240:80);draw()}
+  function magnify(k){if(!pinned)hideEntry();zoom=clamp(zoom*k,1,historical?closest(lon,lat):80);draw()}
   get('near').onclick=()=>magnify(1.5)
   get('far').onclick=()=>magnify(1/1.5)
   trackpad(canvas,{

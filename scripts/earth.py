@@ -5,14 +5,15 @@ Usage: python3 scripts/earth.py SOURCES [LEVEL ...]   (needs NumPy, SciPy, Pillo
 SOURCES holds
   t/ZOOM/X-Y.png  Terrain Tiles in Terrarium encoding, zoom 6 for the world, zoom 7
                   for 37° W to 91° E and 1° S to 73° N, zoom 8 for 19° W to 64° E and 8° N to 73° N,
-                  zoom 9 for 10° W to 46° E and 28° N to 48° N, from
+                  zoom 9 for 10° W to 46° E and 28° N to 48° N, zoom 10
+                  for 27° E to 36° E and 21.4° N to 31.5° N, zoom 11 and 12 for PARTS, from
                   https://elevation-tiles-prod.s3.amazonaws.com/terrarium/ZOOM/X/Y.png
   g/              basemap_data_hires from PyPI, unpacked (GSHHG shorelines, LGPL)
   rivers_lake_centerlines.json, rivers_europe.json
                   Natural Earth 1:10m, from https://github.com/nvkelso/natural-earth-vector
   lc/             NE2_HR_LC.zip from https://naturalearth.s3.amazonaws.com/10m_raster/, unpacked
 
-LEVEL is world, rivers, 0, 1, 2, 3 or 4. Without one, everything is built. Each tile stacks two grey
+LEVEL is world, rivers, or 0 to 7. Without one, everything is built. Each tile stacks two grey
 pictures with a two pixel border: shaded relief above, distance to the shore below.
 """
 import json, math, os, sys
@@ -29,7 +30,13 @@ source, out = Path(sys.argv[1]), Path(__file__).parent.parent / 'public'
 SIZE, BORDER, REACH = 1080, 2, 8
 # Degrees per tile, elevation zoom and the area west, south, east, north.
 LEVELS = {0: (36, 6, (-180, -90, 180, 90)), 1: (18, 7, (-36, 0, 90, 72)), 2: (9, 8, (-18, 9, 63, 72)), 3: (4.5, 8, (-13.5, 13.5, 63, 63)),
-          4: (2.25, 9, (-9, 29.25, 45, 47.25))}
+          4: (2.25, 9, (-9, 29.25, 45, 47.25)), 5: (1.125, 10, (27, 21.375, 36, 31.5)),
+          6: (.5625, 11, (29.25, 21.375, 33.75, 31.5)), 7: (.28125, 12, (30.09375, 22.21875, 33.1875, 30.375))}
+# The two finest levels cover only the Nile valley with the Delta and the main sites of ancient Egypt.
+PARTS = {6: [(29.9, 30.1, 32.5, 31.4), (30.4, 28.9, 31.4, 30.1), (30.6, 27.5, 31, 28.9), (30.8, 26.9, 31.5, 27.6), (31.3, 26.1, 32.8, 26.7),
+             (32.4, 25.1, 32.9, 26.1), (32.7, 23.9, 33, 25.2), (32.7, 23.1, 33, 24), (31.55, 22.25, 32.6, 22.95)],
+         7: [(31, 29.75, 31.35, 30.1), (31.1, 29.35, 31.25, 29.6), (30.86, 29.2, 31.1, 29.4), (32.55, 25.65, 32.7, 25.78), (31.87, 26.15, 31.96, 26.21), (30.86, 27.58, 31.0, 27.7),
+             (32.82, 23.98, 32.92, 24.12), (32.64, 26.1, 32.7, 26.18), (32.84, 24.95, 32.9, 25.0), (32.76, 25.07, 32.83, 25.15), (31.6, 22.3, 31.66, 22.37), (32.9, 24.42, 32.95, 24.48)]}
 
 
 @lru_cache(600)
@@ -131,6 +138,8 @@ def tile(job):
     size, z, (west, _, _, north) = LEVELS[level]
     step = size / SIZE
     margin = 16
+    a, b = west + col * size, north - row * size
+    if level in PARTS and not any(w < a + size and e > a and s < b and n > b - size for w, s, e, n in PARTS[level]): return None
     n = SIZE + 2 * margin
     left, top = west + col * size - margin * step, north - row * size + margin * step
     distance = coast(left, top, step, n, n)
@@ -208,7 +217,7 @@ def rivers():
 
 
 if __name__ == '__main__':
-    wanted = sys.argv[2:] or ['world', 'rivers', '0', '1', '2', '3', '4']
+    wanted = sys.argv[2:] or ['world', 'rivers', '0', '1', '2', '3', '4', '5', '6', '7']
     (out / 'earth').mkdir(exist_ok=True)
     if 'world' in wanted: world()
     if 'rivers' in wanted: rivers()

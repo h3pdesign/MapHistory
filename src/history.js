@@ -1,3 +1,4 @@
+import {closest} from './egyptMap.js'
 import {placeCard} from './placeCard.js'
 import {geoDistance} from 'd3-geo'
 import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
@@ -426,7 +427,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     stop()
     tip.hidden=true
     const items=button.group,{point,angle}=spread(items)
-    const closer=Math.min(160,zoom*Math.max(1.8,Math.min(6,.34*Math.min(map.clientWidth,map.clientHeight)/(angle*button.scale))))
+    const closer=Math.min(closest(...point)*2/3,zoom*Math.max(1.8,Math.min(6,.34*Math.min(map.clientWidth,map.clientHeight)/(angle*button.scale))))
     if(items.length===1)return choose(items[0],null,false)
     const ordered=[...items].sort((a,b)=>a.index-b.index)
     if(items.includes(selected))return choose(selected,ordered,false)

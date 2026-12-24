@@ -22,7 +22,7 @@ Run `npm ci`, then open `MapHistory.xcodeproj` and run the MapHistory scheme on 
 
 The database holds 2,401 events and 90 expeditions, with overlapping Egyptian, Greek, Roman, Mediterranean and European groups. The dates follow historical numbering without a year zero. Some points represent sites of evidence or representative locations. Entries identify known uncertainties and name their source: museums, universities, journals, UNESCO and reference works. Only 52 of the first entries still link to Wikipedia. About 1,000 Greek and Roman entries link to ancient texts and chronologies at Attalus, LacusCurtius and Livius. The link supports the event and its date. Traditional or debated dates are marked as approximate. For the approximate reigns of Egyptian kings, the linked chronology supports the dates rather than every detail of the summary. Many European and prehistoric records come from the History Vision chronology, with German texts, categories and approximate places added here.
 
-Under **Base map**, choose the [Roman Empire](#roman-empire) or one of five public domain sheets of Europe to lay over the globe or flat map. Each sheet was aligned to modern coordinates with control points on coasts and cities, then clipped at its printed edge. Older coastlines can still differ from modern positions, especially in eastern Europe. Zooming in replaces a sheet with its 8K version where the graphics hardware supports it.
+Under **Base map**, choose [ancient Egypt](#ancient-egypt), the [Roman Empire](#roman-empire) or one of five public domain sheets of Europe to lay over the globe or flat map. Each sheet was aligned to modern coordinates with control points on coasts and cities, then clipped at its printed edge. Older coastlines can still differ from modern positions, especially in eastern Europe. Zooming in replaces a sheet with its 8K version where the graphics hardware supports it.
 
 | Shows | Sheet |
 | --- | --- |
@@ -31,6 +31,16 @@ Under **Base map**, choose the [Roman Empire](#roman-empire) or one of five publ
 | 1812 | [Andriveau-Goujon, Europe en 1812](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~202831~3001102), printed around 1838, David Rumsey |
 | 1844 | [Society for the Diffusion of Useful Knowledge, Europe](https://commons.wikimedia.org/wiki/File:1844_SDUK_Map_EUROPE_From_The_Society_for_the_Diffusion_of_Useful_Knowledge_London.jpg) |
 | 1912 | [Rand McNally, New Library Atlas Map of Europe](https://www.loc.gov/item/2007627462/), Library of Congress |
+
+### Ancient Egypt
+
+**Ancient Egypt** is drawn from open data like the Roman map and appears by itself when you choose **Egypt**. It shows the flood plain, the Nile, about 140 main sites with their ancient names and 400 smaller ones. Zoom in until each pixel covers about a metre to see the ground plans of some 1,460 pyramids, temples, tombs and other structures, among them Giza, Saqqara, Dahshur, Karnak, Luxor and the Theban west bank. The relief along the Nile has cells of about 60 m, and 30 m at the main sites.
+
+- Monuments, river and lakes: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), through [Overture Maps](https://docs.overturemaps.org/attribution/) 2026-12-16.0, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The adapted files in `public/egypt` are available under the same licence.
+- Smaller sites: [Pleiades datasets 4.1](https://doi.org/10.5281/zenodo.15540082), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The main sites and their ancient names were listed by hand and most positions checked against Pleiades.
+- Flood plain: derived from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) as flat land a few metres above the river. Coast: GSHHG.
+
+The river and the lakes follow their modern course, and the lost branches of the Delta are not drawn. Sites from all periods of ancient Egypt appear together. Temples that were moved for the Aswan High Dam have their ground plans at their present place. Event markers are approximate and can lie some hundred metres from a monument. `scripts/egypt.py` rebuilds the files and `scripts/earth.py` the relief.
 
 ### Roman Empire
 
