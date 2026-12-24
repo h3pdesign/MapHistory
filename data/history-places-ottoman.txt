@@ -1,0 +1,57 @@
+BursaO 29.062 40.184 Bursa
+BursaGreen 29.0743 40.1819 Bursa · Green Mosque~Bursa · Grüne Moschee
+NicomediaO 29.92 40.765 Izmit · Nicomedia~Izmit · Nikomedia
+GallipoliO 26.67 40.41 Gallipoli
+Chernomen 26.2 41.71 Chernomen · Maritsa~Tschernomen · Maritza
+SofiaO 23.32 42.697 Sofia
+NicopolisO 24.89 43.7 Nicopolis · Nikopol~Nikopolis · Nikopol
+AnkaraCubuk 32.95 40.05 Ankara · Çubuk~Ankara · Çubuk
+VarnaO 27.88 43.22 Varna
+EdirneUcSerefeli 26.5538 41.678 Edirne · Üç Şerefeli Mosque~Edirne · Üç-Şerefeli-Moschee
+KrujeO 19.793 41.508 Krujë
+RumeliHisari 29.0561 41.0848 Rumeli Hisarı · Bosporus
+SmederevoO 20.93 44.669 Smederevo
+BosniaO 17.47 44.34 Bosnia · Jajce~Bosnien · Jajce
+MytileneO 26.556 39.107 Lesbos · Mytilene~Lesbos · Mytilene
+NegroponteO 23.59 38.463 Negroponte · Chalkis
+Otlukbeli 39.99 39.98 Otlukbeli
+CaffaO 35.4 45.02 Caffa · Feodosia~Kaffa · Feodossija
+OtrantoO 18.491 40.146 Otranto
+FatihMosque 28.9497 41.0197 Istanbul · Fatih Mosque~Istanbul · Fatih-Moschee
+TopkapiO 28.9849 41.013 Istanbul · Topkapı Palace~Istanbul · Topkapı-Palast
+Tekfurcayiri 29.4 40.83 Gebze
+ThessalonikiO 22.945 40.638 Thessaloniki · Ottoman period~Thessaloniki · Osmanische Zeit
+TabrizO 46.29 38.08 Tabriz~Täbris
+MarjDabiq 37.27 36.54 Marj Dabiq~Mardsch Dabiq
+AlgiersO 3.06 36.785 Algiers · Kasbah~Algier · Kasbah
+BelgradeFortress 20.45 44.823 Belgrade · Fortress~Belgrad · Festung
+BudaCastle 19.0397 47.4961 Buda Castle~Budaer Burg
+GunsO 16.541 47.389 Kőszeg
+PrevezaO 20.72 38.96 Preveza
+EsztergomO 18.736 47.799 Esztergom · Castle~Esztergom · Burg
+TripoliO 13.18 32.896 Tripoli~Tripolis
+EgerO 20.379 47.904 Eger
+SehzadeMosque 28.9571 41.0138 Istanbul · Şehzade Mosque~Istanbul · Şehzade-Moschee
+DjerbaO 10.88 33.88 Djerba~Dscherba
+MostarO 17.815 43.337 Mostar · Old Bridge~Mostar · Alte Brücke
+NicosiaO 33.364 35.175 Nicosia~Nikosia
+FamagustaO 33.942 35.125 Famagusta
+VisegradO 19.288 43.782 Višegrad
+TunisO 10.17 36.8 Tunis · Medina
+EdirneSelimiye 26.5594 41.678 Edirne · Selimiye Mosque~Edirne · Selimiye-Moschee
+MezokeresztesO 20.69 47.83 Mezőkeresztes
+ZsitvatorokO 18.13 47.75 Zsitvatorok
+SultanahmetO 28.9768 41.0054 Istanbul · Sultan Ahmed Mosque~Istanbul · Sultan-Ahmed-Moschee
+KhotynO 26.498 48.522 Khotyn~Chotyn
+YediKuleO 28.9229 40.9935 Istanbul · Yedikule
+CandiaO 25.134 35.339 Candia · Heraklion~Candia · Iraklio
+IzmirO 27.142 38.42 Izmir
+NoveZamkyO 18.163 47.985 Nové Zámky · Neuhäusel~Nové Zámky · Neuhäusel
+Mogersdorf 16.25 46.95 Mogersdorf · Szentgotthárd
+KamianetsO 26.566 48.673 Kamianets-Podilskyi~Kamjanez-Podilskyj
+Kahlenberg 16.334 48.275 Kahlenberg · Vienna~Kahlenberg · Wien
+ViennaBurg 16.3638 48.2077 Vienna · Burg bastion~Wien · Burgbastei
+ZentaO 20.09 45.93 Zenta · Senta
+NewMosqueO 28.9719 41.0168 Istanbul · New Mosque~Istanbul · Neue Moschee
+Istanbul1573 28.968 41.0125 Istanbul
+IstanbulEvliya 28.957 41.0228 Istanbul · Unkapanı
