@@ -1,0 +1,124 @@
+# Migrations, wars and forced removals of the Native peoples of North America.
+# scripts/campaigns.py describes the format. Routes join documented stops. The course between them is approximate,
+# above all for the early migrations and for the removals, which followed several roads and rivers.
+title | Migrations, wars and removals | Wanderungen, Kriege und Vertreibungen
+side N | #8a2f1c | Native nations | Indigene Nationen
+side R | #5b3a7a | Forced removal | Vertreibung
+side U | #1f5a99 | United States | Vereinigte Staaten
+side E | #b5261e | English colonies | Englische Kolonien
+side B | #b3261e | British and Canadians | Briten und Kanadier
+side F | #2f7f86 | French | Franzosen
+side H | #b8790a | Spanish | Spanier
+
+= thule | 1000-1300 | -112,71,5 | c. 1000–1300 The Thule Inuit move east | um 1000–1300 Die Thule-Inuit ziehen nach Osten
+N j | Thule along the Arctic coast | Thule an der arktischen Küste | from about 1200 | ab etwa 1200 | Bering Strait -167.5,65.7; Point Hope -166.8,68.35; Point Barrow -156.5,71.38; Mackenzie Delta -134.5,69.5; Cape Bathurst -127.7,70.57; Victoria Island -115.5,71.6; Resolute -94.8,74.7; Ellesmere Island -77,78.6; Inglefield Land -69.5,78.7
+N j | Thule to Hudson Bay | Thule zur Hudson Bay | 13th century | 13. Jahrhundert | Resolute -94.8,74.7; Somerset Island -93.5,72.8; Igloolik -81.8,69.38; Repulse Bay -86.25,66.52; Silumiut -91,63.7
+N j | Thule to Baffin and Labrador | Thule nach Baffin und Labrador | 13th–15th century | 13.–15. Jahrhundert | Igloolik -81.8,69.38; Foxe Peninsula -76.5,64.3; Frobisher Bay -68.5,63.7; Killiniq -64.7,60.4; Nain -61.7,56.54
+
+= soto | 1539-1543 | -87.5,32.8,11 | 1539–43 De Soto in the south-east | 1539–43 De Soto im Südosten
+H a | De Soto | De Soto | May 1539 – May 1542 | Mai 1539 – Mai 1542 | Tampa Bay -82.5,27.7; Anhaica -84.27,30.44; Ichisi -83.6,32.8; Cofitachequi -80.6,34.25; Xuala -81.7,35.75; Chiaha -83.5,35.98; Coosa -84.7,34.6; Mabila -87.4,32.3; Chicaza -88.7,33.6; Quizquiz -90.4,34.6; Casqui -90.55,35.29; Autiamque -92.3,34.6; Guachoya -91.3,33.6
+H r | Survivors down the Mississippi | Überlebende den Mississippi hinab | July – September 1543 | Juli – September 1543 | Guachoya -91.3,33.6; Natchez -91.4,31.55; - -91.1,30.4; - -90,29.9; Mouth of the Mississippi -89.3,29.1
+
+= wendat | 1648-1653 | -80,44,26 | 1648–53 The Haudenosaunee against the Wendat | 1648–53 Die Haudenosaunee gegen die Wendat
+N a | Haudenosaunee against the Wendat | Haudenosaunee gegen die Wendat | March 1649 | März 1649 | Onondaga -76.13,42.95; Niagara -79.05,43.2; Toronto -79.4,43.65; Saint-Ignace -79.7,44.72; Saint-Louis -79.77,44.73; Sainte-Marie -79.845,44.735
+R j | Wendat to Quebec | Wendat nach Québec | June 1649 – 1650 | Juni 1649 – 1650 | Sainte-Marie -79.845,44.735; Christian Island -80.2,44.83; Lake Nipissing -79.8,46.25; Mattawa -78.7,46.32; Ottawa -75.7,45.42; Montreal -73.55,45.51; Quebec -71.21,46.81
+R j | Wendat to the upper lakes | Wendat zu den oberen Seen | 1650–1653 | 1650–1653 | Christian Island -80.2,44.83; Manitoulin -82.2,45.75; Michilimackinac -84.73,45.8; Green Bay -87.9,44.6
+
+= philip | 1675-1676 | -71.8,42,60 | 1675–76 King Philip’s War | 1675–76 König Philips Krieg
+N a | Metacom to the Nipmuc | Metacom zu den Nipmuc | June – August 1675 | Juni – August 1675 | Montaup -71.28,41.72; Swansea -71.19,41.75; Pocasset -71.15,41.65; Nipsachuck -71.55,41.95; Brookfield -72.1,42.22; Deerfield -72.6,42.55
+N a | Raids on the frontier towns | Überfälle auf die Grenzorte | February – April 1676 | Februar – April 1676 | Mount Wachusett -71.887,42.488; Lancaster -71.67,42.455; Medfield -71.31,42.19; Sudbury -71.42,42.38
+E a | Winslow into the Great Swamp | Winslow in den Großen Sumpf | December 1675 | Dezember 1675 | Boston -71.06,42.36; Dedham -71.17,42.25; Providence -71.41,41.82; Wickford -71.45,41.57; Great Swamp -71.6,41.46
+N r | Metacom returns home | Metacom kehrt heim | July – 12 August 1676 | Juli – 12. August 1676 | Mount Wachusett -71.887,42.488; Taunton -71.09,41.9; Montaup -71.28,41.72
+
+= tuscarora | 1711-1722 | -77,39,18 | 1711–22 The Tuscarora move north | 1711–22 Die Tuscarora ziehen nach Norden
+E a | Moore from Charleston | Moore von Charleston | December 1712 – March 1713 | Dezember 1712 – März 1713 | Charleston -79.93,32.78; Congaree -81.05,33.95; Catawba villages -80.9,34.9; Neoheroka -77.72,35.6
+R j | Tuscarora to the Haudenosaunee | Tuscarora zu den Haudenosaunee | 1713–1722 | 1713–1722 | Neoheroka -77.72,35.6; Roanoke River -77.6,36.4; Harpers Ferry -77.73,39.32; Shamokin -76.79,40.88; Oneida -75.65,43.1
+
+= pontiac | 1763-1764 | -81.5,41.8,18 | 1763–64 Pontiac’s War | 1763–64 Pontiacs Krieg
+N a | Risings at the lake forts | Aufstände an den Seen | May – June 1763 | Mai – Juni 1763 | Detroit -83.05,42.33; Fort Sandusky -82.8,41.45; Presque Isle -80.09,42.15; Fort Le Boeuf -79.98,41.94; Venango -79.83,41.4; Fort Pitt -80.01,40.44
+E a | Bouquet relieves Fort Pitt | Bouquet entsetzt Fort Pitt | July – August 1763 | Juli – August 1763 | Carlisle -77.2,40.2; Fort Bedford -78.5,40.02; Fort Ligonier -79.24,40.24; Bushy Run -79.62,40.35; Fort Pitt -80.01,40.44
+E a | Bouquet into Ohio | Bouquet nach Ohio | October – November 1764 | Oktober – November 1764 | Fort Pitt -80.01,40.44; Tuscarawas -81.45,40.65; Muskingum -81.87,40.28
+
+= miami | 1790-1794 | -84.6,40.4,45 | 1790–94 War for the Ohio country | 1790–94 Krieg um das Ohioland
+U a | Harmar | Harmar | September – October 1790 | September – Oktober 1790 | Fort Washington -84.5,39.1; Chillicothe -83.94,39.73; Piqua -84.24,40.15; Kekionga -85.13,41.09
+U a | St. Clair | St. Clair | September – 4 November 1791 | September – 4. November 1791 | Fort Washington -84.5,39.1; Fort Hamilton -84.56,39.4; Fort Jefferson -84.66,40.03; Fort Recovery -84.78,40.41
+U a | Wayne | Wayne | October 1793 – August 1794 | Oktober 1793 – August 1794 | Fort Washington -84.5,39.1; Fort Hamilton -84.56,39.4; Greenville -84.63,40.1; Fort Recovery -84.78,40.41; Fort Defiance -84.36,41.29; Fallen Timbers -83.7,41.54; Fort Wayne -85.13,41.09
+
+= tecumseh | 1811-1813 | -86.2,38.6,11 | 1811–13 Tecumseh’s confederacy | 1811–13 Tecumsehs Bund
+N j | Tecumseh’s journey south | Tecumsehs Reise in den Süden | August 1811 – January 1812 | August 1811 – Januar 1812 | Prophetstown -86.84,40.51; Vincennes -87.53,38.68; Chickasaw towns -88.7,34.26; Choctaw towns -88.7,33.1; Tukabatchee -85.93,32.53; Cherokee towns -84.9,34.55; New Madrid -89.53,36.59; Prophetstown -86.84,40.51
+U a | Harrison to Tippecanoe | Harrison nach Tippecanoe | September – November 1811 | September – November 1811 | Vincennes -87.53,38.68; Fort Harrison -87.42,39.51; Tippecanoe -86.84,40.51
+N a | Tecumseh beside the British | Tecumseh an der Seite der Briten | 1812–1813 | 1812–1813 | Prophetstown -86.84,40.51; Fort Wayne -85.13,41.09; Amherstburg -83.11,42.1; Detroit -83.05,42.33; Moraviantown -81.88,42.58
+
+= creek | 1813-1814 | -86.6,32.7,40 | 1813–14 Creek War | 1813–14 Krieg der Creek
+N a | Red Sticks to Fort Mims | Red Sticks nach Fort Mims | 30 August 1813 | 30. August 1813 | Tukabatchee -85.93,32.53; Holy Ground -86.7,32.35; Burnt Corn -87.16,31.55; Fort Mims -87.84,31.18
+U a | Jackson | Jackson | October 1813 – April 1814 | Oktober 1813 – April 1814 | Fayetteville -86.57,35.15; Huntsville -86.59,34.73; Fort Deposit -86.3,34.5; Fort Strother -86.05,33.77; Talladega -86.1,33.44; Horseshoe Bend -85.74,32.98; Fort Jackson -86.26,32.5
+
+= blackhawk | 1832 | -89.9,42.2,50 | 1832 Black Hawk War | 1832 Black-Hawk-Krieg
+N a | Black Hawk returns | Black Hawk kehrt zurück | April – May 1832 | April – Mai 1832 | Yellow Banks -91.05,40.94; Saukenuk -90.57,41.47; Prophetstown on the Rock -89.94,41.67; Dixon’s Ferry -89.48,41.84; Stillman’s Run -89.24,42.1
+N r | Black Hawk’s flight | Flucht Black Hawks | May – 2 August 1832 | Mai – 2. August 1832 | Stillman’s Run -89.24,42.1; Lake Koshkonong -88.95,42.87; Four Lakes -89.4,43.08; Wisconsin Heights -89.73,43.23; Bad Axe -91.22,43.45
+
+= seminole | 1816-1842 | -82,28.9,30 | 1816–42 Seminole Wars | 1816–42 Seminolenkriege
+U a 1818 | Jackson into Florida | Jackson nach Florida | March – May 1818 | März – Mai 1818 | Fort Scott -84.58,30.75; Prospect Bluff -85.02,29.94; Miccosukee -84.05,30.6; St. Marks -84.21,30.15; Old Town -82.98,29.6; Pensacola -87.21,30.41
+U a 1835-1837 | Dade | Dade | 23–28 December 1835 | 23.–28. Dezember 1835 | Fort Brooke -82.45,27.94; Hillsborough River -82.22,28.15; Withlacoochee -82.13,28.48; Dade’s battlefield -82.13,28.65
+U a 1837-1842 | Taylor to Okeechobee | Taylor zum Okeechobee | December 1837 | Dezember 1837 | Fort Brooke -82.45,27.94; Fort Gardiner -81.4,28; Fort Basinger -81.05,27.38; Okeechobee -80.78,27.2
+R s 1838-1842 | Seminole to the Indian Territory | Seminolen ins Indianerterritorium | 1836–1842 | 1836–1842 | Tampa Bay -82.75,27.6; - -84.5,28; - -87.5,28.8; Mouth of the Mississippi -89.3,29; New Orleans -90.05,29.95; Vicksburg -90.9,32.35; Mouth of the Arkansas -91.1,33.8; Little Rock -92.27,34.75; Fort Gibson -95.25,35.8
+
+= tears | 1830-1839 | -89.8,35,15 | 1830–39 Trail of Tears | 1830–39 Pfad der Tränen
+R j 1838-1839 | Cherokee by the northern road | Cherokee auf der Nordroute | October 1838 – March 1839 | Oktober 1838 – März 1839 | New Echota -84.909,34.541; Fort Cass -84.76,35.29; Blythe’s Ferry -85,35.41; McMinnville -85.77,35.68; Nashville -86.78,36.16; Hopkinsville -87.49,36.87; Berry’s Ferry -88.35,37.32; Jonesboro -89.27,37.45; Cape Girardeau -89.52,37.31; Farmington -90.42,37.78; Rolla -91.77,37.95; Springfield -93.29,37.21; Fayetteville -94.16,36.06; Tahlequah -94.97,35.915
+R j 1838-1839 | Cherokee by water | Cherokee auf dem Wasserweg | June 1838 – March 1839 | Juni 1838 – März 1839 | Ross’s Landing -85.31,35.05; Gunter’s Landing -86.3,34.36; Decatur -86.98,34.61; Muscle Shoals -87.67,34.8; Savannah on the Tennessee -88.25,35.22; Paducah -88.6,37.08; Mouth of the Ohio -89.15,36.98; Memphis -90.07,35.14; Mouth of the Arkansas -91.1,33.8; Little Rock -92.27,34.75; Fort Smith -94.43,35.39; Tahlequah -94.97,35.915
+R j 1831-1833 | Choctaw | Choctaw | 1831–1833 | 1831–1833 | Dancing Rabbit Creek -88.75,33.02; Vicksburg -90.88,32.35; Mouth of the Arkansas -91.1,33.8; Arkansas Post -91.35,34.02; Little Rock -92.27,34.75; Washington -93.68,33.77; Fort Towson -95.29,34.03
+R j 1834-1837 | Muscogee (Creek) | Muskogee (Creek) | 1834–1837 | 1834–1837 | Tukabatchee -85.93,32.53; Montgomery -86.3,32.38; Tuscaloosa -87.57,33.21; Tuscumbia -87.7,34.73; Memphis -90.05,35.14; Little Rock -92.27,34.75; Fort Smith -94.43,35.39; Fort Gibson -95.25,35.8
+R j 1837-1838 | Chickasaw | Chickasaw | 1837–1838 | 1837–1838 | Pontotoc -89,34.25; Memphis -90.05,35.14; Little Rock -92.27,34.75; Fort Coffee -94.58,35.3; Fort Towson -95.29,34.03; Fort Washita -96.55,34.1
+
+= death | 1838 | -90.9,40,22 | 1838 Potawatomi Trail of Death | 1838 Todesmarsch der Potawatomi
+R j | Potawatomi Trail of Death | Todesmarsch der Potawatomi | 4 September – 4 November 1838 | 4. September – 4. November 1838 | Twin Lakes -86.38,41.3; Logansport -86.36,40.75; Lafayette -86.88,40.42; Danville -87.63,40.12; Decatur -88.95,39.84; Springfield -89.65,39.8; Quincy -91.41,39.94; Keytesville -92.94,39.43; Independence -94.41,39.09; Osawatomie -94.95,38.5
+
+= dakota | 1862-1864 | -97.8,45.9,16 | 1862–64 Dakota War | 1862–64 Dakota-Krieg
+N a 1862 | Little Crow | Little Crow | August 1862 | August 1862 | Lower Sioux Agency -94.98,44.54; Fort Ridgely -94.74,44.45; New Ulm -94.46,44.31
+U a 1862 | Sibley | Sibley | August – September 1862 | August – September 1862 | Fort Snelling -93.18,44.89; St. Peter -93.96,44.32; Fort Ridgely -94.74,44.45; Birch Coulee -94.98,44.58; Wood Lake -95.44,44.7; Camp Release -95.75,44.95
+U a 1863 | Sibley to the Missouri | Sibley zum Missouri | June – July 1863 | Juni – Juli 1863 | Camp Release -95.75,44.95; Big Stone Lake -96.45,45.3; Big Mound -99.4,46.97; Stony Lake -100.1,46.95; Apple Creek -100.68,46.77
+U a 1863-1864 | Sully | Sully | 1863–1864 | 1863–1864 | Sioux City -96.4,42.5; Fort Pierre -100.37,44.36; Whitestone Hill -98.86,46.17; Fort Rice -100.58,46.52; Killdeer Mountain -102.95,47.43; Badlands -103.6,47; Yellowstone -104.3,47.6
+R s 1863 | Dakota to Crow Creek | Dakota nach Crow Creek | May 1863 | Mai 1863 | Fort Snelling -93.18,44.89; Prairie du Chien -91.15,43.05; Davenport -90.57,41.52; Hannibal -91.35,39.71; St. Louis -90.18,38.63; Jefferson City -92.17,38.58; Kansas City -94.6,39.11; St. Joseph -94.86,39.77; Sioux City -96.4,42.5; Crow Creek -99.33,43.98
+
+= longwalk | 1863-1868 | -107,35.4,40 | 1863–68 The Long Walk of the Navajo | 1863–68 Der Lange Marsch der Navajo
+U a 1863-1864 | Carson | Carson | July 1863 – January 1864 | Juli 1863 – Januar 1864 | Los Lunas -106.73,34.81; Fort Wingate -107.85,35.03; Fort Defiance -109.075,35.745; Canyon de Chelly -109.47,36.13
+R j 1864-1866 | Long Walk | Langer Marsch | 1864–1866 | 1864–1866 | Fort Defiance -109.075,35.745; Fort Wingate -107.85,35.03; Albuquerque -106.65,35.08; Tijeras -106.38,35.08; Anton Chico -105.14,35.2; Bosque Redondo -104.19,34.4
+N r 1868 | Return of the Navajo | Rückkehr der Navajo | June – July 1868 | Juni – Juli 1868 | Bosque Redondo -104.19,34.4; Tijeras -106.38,35.08; Albuquerque -106.65,35.08; Mount Taylor -107.6,35.23; Fort Defiance -109.075,35.745
+
+= southplains | 1864-1875 | -100.6,36.6,16 | 1864–75 Wars on the southern Plains | 1864–75 Kriege auf den südlichen Plains
+U a 1864 | Chivington to Sand Creek | Chivington zum Sand Creek | November 1864 | November 1864 | Denver -104.99,39.74; Colorado City -104.86,38.85; Booneville -104.26,38.25; Fort Lyon -102.73,38.09; Sand Creek -102.51,38.54
+U a 1868 | Custer to the Washita | Custer zum Washita | November 1868 | November 1868 | Fort Dodge -99.93,37.73; Camp Supply -99.57,36.54; Washita -99.7,35.62
+U a 1874 | Mackenzie to Palo Duro | Mackenzie zum Palo Duro | August – September 1874 | August – September 1874 | Fort Concho -100.43,31.45; Blanco Canyon -101.2,33.8; Tule Canyon -101.4,34.55; Palo Duro -101.55,34.85
+U a 1874 | Miles | Miles | August – September 1874 | August – September 1874 | Fort Dodge -99.93,37.73; Camp Supply -99.57,36.54; Antelope Hills -99.9,35.9; Palo Duro -101.55,34.85
+N r 1875 | Quanah surrenders | Quanah ergibt sich | May – June 1875 | Mai – Juni 1875 | Llano Estacado -102.3,33.6; Red River -100.2,34.4; Fort Sill -98.4,34.66
+
++ canada/northwest1870
+
+= greatsioux | 1876-1877 | -106.2,45,24 | 1876–77 Great Sioux War | 1876–77 Großer Sioux-Krieg
+U a | Crook | Crook | May – June 1876 | Mai – Juni 1876 | Fort Fetterman -105.48,42.84; Fort Reno -106.24,43.83; Goose Creek -106.96,44.8; Rosebud -106.98,45.22
+U a | Terry and Custer | Terry und Custer | May – June 1876 | Mai – Juni 1876 | Fort Abraham Lincoln -100.85,46.76; Little Missouri -103.53,46.92; Powder River -105.44,46.74; Mouth of the Rosebud -106.47,46.27; Little Bighorn -107.43,45.57
+U a | Gibbon | Gibbon | March – June 1876 | März – Juni 1876 | Fort Ellis -110.97,45.67; Fort Pease -107.4,46.2; Bighorn -107.47,46.15; Little Bighorn -107.43,45.57
+N r | Sitting Bull to Canada | Sitting Bull nach Kanada | 1876 – May 1877 | 1876 – Mai 1877 | Little Bighorn -107.43,45.57; Cedar Creek -105.95,47.2; Fort Peck -106.4,48; Wood Mountain -106.38,49.37
+N r | Crazy Horse surrenders | Crazy Horse ergibt sich | January – 6 May 1877 | Januar – 6. Mai 1877 | Wolf Mountain -106.55,45.3; Powder River -105.9,44.6; Bear Butte -103.43,44.476; Fort Robinson -103.46,42.67
+
+= nezperce | 1877 | -112.6,46.2,28 | 1877 Flight of the Nez Perce | 1877 Flucht der Nez Perce
+N r | Joseph and the Nez Perce | Joseph und die Nez Perce | June – 5 October 1877 | Juni – 5. Oktober 1877 | Wallowa -117.28,45.35; White Bird -116.31,45.77; Clearwater -115.98,46.07; Weippe -115.94,46.38; Lolo Pass -114.58,46.64; Stevensville -114.09,46.51; Big Hole -113.65,45.64; Camas Meadows -111.9,44.4; Yellowstone -110.8,44.6; Clarks Fork -109.4,44.95; Canyon Creek -108.8,45.8; Cow Island -108.95,47.79; Bear Paw -109.21,48.38
+U a | Howard | Howard | June – October 1877 | Juni – Oktober 1877 | Fort Lapwai -116.8,46.4; White Bird -116.31,45.77; Clearwater -115.98,46.07; Lolo Pass -114.58,46.64; Big Hole -113.65,45.64; Camas Meadows -111.9,44.4; Yellowstone -110.4,44.55; Clarks Fork -109.4,44.95; Missouri -108.95,47.79
+U a | Miles from the Yellowstone | Miles vom Yellowstone | 18–30 September 1877 | 18.–30. September 1877 | Fort Keogh -105.88,46.38; Mouth of the Musselshell -107.9,47.45; Bear Paw -109.21,48.38
+R j | Nez Perce into exile | Nez Perce ins Exil | October 1877 – July 1878 | Oktober 1877 – Juli 1878 | Bear Paw -109.21,48.38; Fort Keogh -105.88,46.38; Bismarck -100.78,46.81; Omaha -95.94,41.26; Fort Leavenworth -94.92,39.35
+
+= cheyenne | 1878-1879 | -101.2,40.4,20 | 1878–79 Northern Cheyenne go home | 1878–79 Heimkehr der Nördlichen Cheyenne
+N r | Little Wolf and Morning Star | Little Wolf und Morning Star | September – October 1878 | September – Oktober 1878 | Darlington Agency -98,35.58; Turkey Springs -98.95,36.95; Dodge City -100.02,37.75; Punished Woman’s Fork -100.93,38.64; Sappa Creek -100.6,39.8; Ogallala -101.72,41.13; White Clay Creek -102.6,42.6
+N r | Morning Star to Fort Robinson | Morning Star nach Fort Robinson | October 1878 – January 1879 | Oktober 1878 – Januar 1879 | White Clay Creek -102.6,42.6; Chadron Creek -103.05,42.75; Fort Robinson -103.46,42.67; Antelope Creek -103.8,42.95
+N r | Little Wolf to the Tongue River | Little Wolf zum Tongue River | March 1879 | März 1879 | White Clay Creek -102.6,42.6; Sand Hills -102,42.4; Little Missouri -104.1,45.3; Fort Keogh -105.88,46.38
+
++ canada/northwest1885
+
+= apache | 1885-1886 | -108.8,31.8,26 | 1885–86 Geronimo’s last war | 1885–86 Geronimos letzter Krieg
+N r | Geronimo to Mexico | Geronimo nach Mexiko | May 1885 | Mai 1885 | Turkey Creek -109.75,33.8; Black Range -107.9,33.2; Lake Palomas -107.6,31.75; Sierra Madre -108.75,30.1
+U a | Crook’s scouts | Crooks Kundschafter | November 1885 – March 1886 | November 1885 – März 1886 | Fort Bowie -109.44,32.15; Nácori Chico -108.98,29.69; Cañón de los Embudos -109.1,31.2
+N r | Surrender at Skeleton Canyon | Kapitulation im Skeleton Canyon | 4 September 1886 | 4. September 1886 | Sierra Madre -108.75,30.1; Fronteras -109.55,30.9; Skeleton Canyon -109.03,31.58
+R j | Apache prisoners to Florida | Gefangene Apache nach Florida | September 1886 | September 1886 | Fort Bowie -109.44,32.15; El Paso -106.49,31.76; San Antonio -98.49,29.42; New Orleans -90.07,29.95; Pensacola -87.29,30.33
+
+= woundedknee | 1890 | -101.6,44.2,40 | 1890 Wounded Knee | 1890 Wounded Knee
+N r | Spotted Elk (Big Foot) | Spotted Elk (Big Foot) | 23–28 December 1890 | 23.–28. Dezember 1890 | Cheyenne River -101.9,44.55; Badlands Wall -102.1,43.85; Porcupine Creek -102.35,43.25; Wounded Knee -102.363,43.142

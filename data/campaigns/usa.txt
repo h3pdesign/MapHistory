@@ -9,12 +9,15 @@ side S | #b8790a | Spanish | Spanier
 side T | #7a5a1e | Settlers and traders | Siedler und Händler
 side R | #474044 | Railways | Eisenbahnen
 side F | #7a3f8f | African Americans | Afroamerikaner
+side N | #8a2f1c | Native nations | Indigene Nationen
+side V | #5b3a7a | Forced removal | Vertreibung
 
 + empire/virginia
 + expansion/north
 + expansion/netherland
 + canada/jolliet
 + canada/louisbourg1745
++ natives/philip | E=B
 = wagonroad | 1730-1810 | -81,37.8,9 | 1730–1810 Roads over the mountains | 1730–1810 Wege über die Berge
 T j 1730-1775 | Great Wagon Road to the Carolinas | Große Wagenstraße in die Carolinas | from about 1730 | ab etwa 1730 | Philadelphia -75.16,39.95; Lancaster -76.31,40.04; York -76.73,39.96; Winchester -78.16,39.19; Staunton -79.07,38.15; Roanoke -79.94,37.27; Salem -80.24,36.09; Salisbury -80.47,35.67; Camden -80.61,34.25; Augusta -81.97,33.47
 T j 1775-1810 | Wilderness Road to Kentucky | Wilderness Road nach Kentucky | from 1775 | ab 1775 | Long Island of the Holston -82.56,36.53; Cumberland Gap -83.68,36.6; Pineville -83.69,36.76; London -84.08,37.13; Boonesborough -84.27,37.9; Lexington -84.5,38.05; Louisville -85.76,38.25
@@ -22,6 +25,7 @@ T j 1788-1810 | Settlers down the Ohio | Siedler auf dem Ohio | from 1788 | ab 1
 + sevenyears/ohio
 + sevenyears/lakes
 + sevenyears/canada
++ natives/pontiac | E=B
 + revolution/boston
 + revolution/canada
 + revolution/newyork
@@ -33,6 +37,7 @@ T j 1788-1810 | Settlers down the Ohio | Siedler auf dem Ohio | from 1788 | ab 1
 + revolution/carolinas
 + revolution/yorktown
 + revolution/gulf
++ natives/miami | U=A
 = barbary | 1801-1805 | 12,35.5,6 | 1801–05 War with Tripoli | 1801–05 Krieg mit Tripolis
 A s 1803-1804 | Preble’s squadron to Tripoli | Prebles Geschwader nach Tripolis | Sep 1803–Aug 1804 | Sept. 1803–Aug. 1804 | Gibraltar -5.4,36.1; Tangier -5.8,35.85; Algiers 3.1,36.85; Syracuse 15.3,37.05; Tripoli 13.18,32.95
 A a 1805 | Eaton’s march to Derna | Eatons Marsch nach Derna | March–Apr 1805 | März–April 1805 | Alexandria 29.9,31.18; El Alamein 28.95,30.83; Bomba 23.1,32.4; Derna 22.64,32.76
@@ -46,6 +51,8 @@ F j | From Kentucky over the Ohio to Lake Erie | Von Kentucky über den Ohio zum
 F j | From Missouri through Illinois to Detroit | Von Missouri durch Illinois nach Detroit | about 1830–1865 | etwa 1830–1865 | Hannibal -91.36,39.71; Quincy -91.41,39.94; Galesburg -90.37,40.95; Princeton -89.46,41.37; Chicago -87.63,41.88; Battle Creek -85.18,42.32; Detroit -83.05,42.33; Chatham -82.18,42.4
 F s | Hidden on ships to New England | Auf Schiffen versteckt nach Neuengland | about 1830–1861 | etwa 1830–1861 | Norfolk -76.29,36.86; Philadelphia -75.14,39.95; New York -74.02,40.7; New Bedford -70.92,41.63; Boston -71.05,42.36
 F j | To freedom in Mexico | In die Freiheit nach Mexiko | about 1830–1865 | etwa 1830–1865 | San Antonio -98.49,29.42; Laredo -99.5,27.51; Monterrey -100.31,25.67
++ natives/tecumseh | U=A
++ natives/creek | U=A
 + canada/war1812
 + canada/war1812montreal
 = sea1812 | 1812-1814 | -60,8,1.4 | 1812–14 War at sea | 1812–14 Krieg auf See
@@ -63,9 +70,13 @@ A a 1814 | Jackson to Pensacola and New Orleans | Jackson nach Pensacola und New
 B s 1814 | British fleet from Jamaica | Britische Flotte von Jamaika | Nov–Dec 1814 | Nov.–Dez. 1814 | Negril Bay -78.4,18.3; Cape San Antonio -85.3,21.9; Ship Island -88.95,30.2; Lake Borgne -89.5,30.05
 B a 1814-1815 | Pakenham attacks at Chalmette | Pakenham greift bei Chalmette an | 23 Dec–8 Jan | 23. Dez.–8. Jan. | Pea Island -89.55,30.13; Villeré plantation -89.92,29.92; Chalmette -89.99,29.94
 B s 1815 | Last attack on Fort Bowyer | Letzter Angriff auf Fort Bowyer | Feb 1815 | Feb. 1815 | Ship Island -88.95,30.2; Dauphin Island -88.1,30.23; Fort Bowyer -88.02,30.23
++ natives/seminole | U=A R=V
 = roads | 1811-1860 | -83,40.5,7 | 1811–60 National Road and canals | 1811–60 National Road und Kanäle
 T j 1811-1850 | National Road | National Road | 1811–1837 | 1811–1837 | Cumberland -78.76,39.65; Uniontown -79.72,39.9; Wheeling -80.72,40.06; Columbus -83.0,39.96; Richmond, Indiana -84.89,39.83; Indianapolis -86.16,39.77; Terre Haute -87.41,39.47; Vandalia -89.09,38.96
 T j 1825-1860 | Erie Canal to the Great Lakes | Eriekanal zu den Großen Seen | from 1825 | ab 1825 | New York -74.01,40.71; Albany -73.75,42.65; Utica -75.23,43.1; Syracuse -76.15,43.05; Rochester -77.61,43.16; Buffalo -78.88,42.88
++ natives/tears | R=V
++ natives/blackhawk
++ natives/death | R=V
 = texas | 1835-1836 | -98,28.5,10 | 1835–36 Texas Revolution | 1835–36 Texanischer Unabhängigkeitskrieg
 M a 1836 | Santa Anna’s march through Texas | Santa Annas Marsch durch Texas | Jan–Apr 1836 | Jan.–April 1836 | San Luis Potosí -100.98,22.15; Saltillo -101.0,25.42; Monclova -101.42,26.9; Guerrero -100.38,28.31; San Antonio -98.49,29.43; Gonzales -97.45,29.5; San Felipe -96.1,29.8; Harrisburg -95.28,29.72; San Jacinto -95.08,29.75
 M a 1836 | Urrea along the coast to Goliad | Urrea an der Küste nach Goliad | Feb–March 1836 | Feb.–März 1836 | Matamoros -97.5,25.88; San Patricio -97.77,27.98; Goliad -97.38,28.65; Victoria -97.0,28.8
@@ -111,6 +122,9 @@ T j 1858-1861 | Butterfield Overland Mail | Butterfield-Postlinie | Sep 1858–M
 + civilwar/tennessee
 + civilwar/sherman
 + civilwar/appomattox
++ natives/dakota | U=A R=V
++ natives/longwalk | U=A R=V
++ natives/southplains | U=A
 = cattle | 1866-1885 | -100.5,34.5,6.5 | 1866–85 Cattle trails | 1866–85 Viehtriebwege
 T j 1867-1885 | Chisholm Trail | Chisholm Trail | 1867–1884 | 1867–1884 | San Antonio -98.49,29.42; Austin -97.74,30.27; Waco -97.14,31.55; Fort Worth -97.33,32.76; Red River Station -97.8,33.85; Kingfisher -97.93,35.86; Wichita -97.34,37.69; Abilene -97.21,38.92
 T j 1874-1885 | Great Western Trail | Great Western Trail | 1874–1885 | 1874–1885 | Bandera -99.07,29.73; Fort Griffin -99.23,32.92; Doan’s Crossing -99.26,34.35; Dodge City -100.02,37.75; Ogallala -101.72,41.13
@@ -122,6 +136,11 @@ R j 1870-1893 | Northern Pacific Railway | Northern Pacific | 1870–1883 | 1870
 R j 1873-1893 | Southern Pacific to New Orleans | Southern Pacific nach New Orleans | 1873–1883 | 1873–1883 | San Francisco -122.42,37.77; Los Angeles -118.24,34.05; Yuma -114.62,32.72; Tucson -110.97,32.22; El Paso -106.49,31.76; Langtry -101.56,29.81; San Antonio -98.49,29.42; Houston -95.36,29.76; New Orleans -90.07,29.95
 R j 1869-1893 | Atchison, Topeka and Santa Fe | Santa-Fe-Bahn | 1869–1887 | 1869–1887 | Topeka -95.68,39.05; Dodge City -100.02,37.75; Pueblo -104.61,38.25; Raton Pass -104.49,36.99; Albuquerque -106.65,35.08; Flagstaff -111.65,35.2; Needles -114.61,34.85; Barstow -117.02,34.9; Los Angeles -118.24,34.05
 R j 1889-1893 | Great Northern Railway | Great Northern | 1889–Jan 1893 | 1889–Jan. 1893 | St Paul -93.09,44.95; Minot -101.29,48.23; Havre -109.68,48.55; Marias Pass -113.35,48.32; Spokane -117.43,47.66; Everett -122.2,47.98; Seattle -122.33,47.6
++ natives/greatsioux | U=A
++ natives/nezperce | U=A R=V
++ natives/cheyenne
++ natives/apache | U=A R=V
++ natives/woundedknee
 = spain1898 | 1898 | -50,10,1.2 | 1898 War with Spain | 1898 Krieg mit Spanien
 A s | Dewey to Manila Bay | Dewey in die Bucht von Manila | Apr–May 1898 | April–Mai 1898 | Hong Kong 114.15,22.25; Mirs Bay 114.45,22.5; Subic Bay 120.2,14.75; Manila Bay 120.85,14.5
 A s | USS Oregon round South America | USS Oregon um Südamerika | March–May 1898 | März–Mai 1898 | San Francisco -122.55,37.78; Callao -77.2,-12.05; Punta Arenas -70.85,-53.2; Rio de Janeiro -43.1,-23.0; Barbados -59.65,13.1; Jupiter Inlet -80.0,26.95
