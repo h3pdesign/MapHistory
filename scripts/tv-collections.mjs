@@ -169,6 +169,34 @@ await save('connections',linked)
 const rows=[]
 for(const file of (await readdir('public/history')).filter(f=>/^index-\d+\.json$/.test(f)).sort((a,b)=>parseInt(a.slice(6))-parseInt(b.slice(6))))rows.push(...await load('public/history/'+file))
 const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/inventions/browse.json')
+// The family trees: the data, the layout of the website as a plain script and the colours of the houses.
+const trees=await readFile('src/familyTree.js','utf8'),tones=(await readFile('src/genealogy.js','utf8')).match(/^const tones=(\[.*\])$/m)
+if(!tones||/^import /m.test(trees))throw Error('Family trees not found as expected')
+await writeFile(out+'/familyTree.js',trees.replace(/^export /gm,'')+`
+var family={
+  load(text){this.data=JSON.parse(text)},
+  ofThrone(id){return JSON.stringify(throneTree(this.data.thrones.find(t=>t.id===id)))},
+  ofPerson(id){return JSON.stringify(familyOf(this.data.people,id))},
+  couples(id){return JSON.stringify(couples(this.data.people,id))},
+  // No two houses of one throne share a colour before all are used, as in src/genealogy.js.
+  tones(){
+    const tones=${tones[1]},tone=this.data.houses.map(()=>null),count=(houses,c)=>houses.filter(h=>tone[h]===c).length
+    for(const throne of this.data.thrones){
+      const used=[]
+      for(const [,,,,house] of throne.rulers){
+        if(house===null)continue
+        tone[house]??=tones.reduce((best,c)=>count(used,c)<count(used,best)?c:best,tones[house%tones.length])
+        if(!used.includes(house))used.push(house)
+      }
+    }
+    return JSON.stringify(tone)
+  }
+}
+`)
+await save('rulers',Object.fromEntries(Object.entries(await load('public/genealogy/links.json')).flatMap(([event,people])=>{
+  const id=known.get(event.replace(' ',''))
+  return id?[[id,people.map(([person,...name])=>({id:person,name}))]]:[]
+})))
 await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name})),periods:browse.periods.map(([from,to,...name])=>({from,to,name})),
   items:browse.inventions.map(([year,name,,subject,words])=>({id:known.get(year+name),subject,words}))})
 await save('start',{entries:(await load('public/history/manifest.json')).count})

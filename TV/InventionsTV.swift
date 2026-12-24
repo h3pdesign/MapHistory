@@ -207,9 +207,8 @@ private struct InventionPage: View {
 /// The wall opened from the start page. The map lies above it.
 struct InventionsPage: View {
     @State private var wall=InventionWall()
-    @State private var target:Destination?
+    @Environment(Pages.self) private var pages
     var body: some View {
-        InventionsTV(wall:wall) { event,region in target=event.groups.contains("9") ? .history(area:region ?? "9",event:event.id):.history(area:"A",event:event.id) }
-            .navigationDestination(item:$target) { $0.page }
+        InventionsTV(wall:wall) { event,region in pages.open(.history(area:event.groups.contains("9") ? region ?? "9":"A",event:event.id)) }
     }
 }
