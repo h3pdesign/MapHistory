@@ -16,7 +16,7 @@ test('drawn maps are complete and do not clash',async()=>{
       assert.equal(typeof m.load,'function')
       assert.ok((await stat(new URL('public/'+m.id+'.webp',root))).size<4e5,file+' preview')
     }
-    if(m.area)assert.ok(/^[A-Z0-9]$/.test(m.area.id)&&m.area.name.length===2&&m.area.view.length===3,file)
+    if(m.area)assert.ok(/^[A-Za-z0-9]$/.test(m.area.id)&&m.area.name.length===2&&m.area.view.length===3,file)
     for(const box of m.closeUps||[])assert.ok(box.length===5&&box[0]<box[2]&&box[1]<box[3],file)
   }
   const areas=maps.flatMap(([,m])=>m.area?[m.area.id]:[]).concat('G','M','U','A')

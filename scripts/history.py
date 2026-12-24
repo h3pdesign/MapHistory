@@ -3,6 +3,7 @@ import argparse
 import json
 import sqlite3
 import tempfile
+from itertools import accumulate
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -13,8 +14,8 @@ INDEX,NOTES = 2048,64
 # Napoleonic wars, American War of Independence, First and Second World War,
 # Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
 # Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
-# Seven Years' War, Denmark. 6, 8 and 9 are free.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689'
+# Seven Years' War, Denmark, Prussia. 0, 8 and 9 are free.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689p'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -123,14 +124,28 @@ for i,r in enumerate(events):
 for i,r in enumerate(events):
     if 1350<=r[0]<=1600 and 'U' in r[2] and '5' not in r[2]:
         events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'5'),*r[3:])
-# Byzantium, the Ottoman Empire and Denmark: their lands, and events elsewhere that name them.
+# Byzantium, the Ottoman Empire, Denmark and Prussia: their lands, and events elsewhere that name them.
 def concerns(r,*words):return any(w in t for t in r[9:13] for w in words)
+# Prussia: the lands of the Teutonic Order, Brandenburg and Prussia in the borders of the year, see scripts/prussia.py.
+PRUSSIAN='Prussia','Preuß','Brandenburg','Hohenzollern','Teutonic','Deutscher Orden','Deutschen Orden'
+stages=[]
+for name,first,last,*_ in json.loads((root/'public/prussia/map.json').read_text())['stages']:
+    data=json.loads((root/f'public/prussia/{name}.json').read_text())
+    rings=[]
+    for state,_,shapes in data['shapes']:
+        # Tints 0 to 4 are those of the Order, Brandenburg and Prussia.
+        if data['states'][state][4]<5:rings+=[[(x/1000,y/1000) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))] for r in shapes]
+    stages.append((first,last,rings))
+def prussian(year,x,y):
+    rings=next((s[2] for s in stages if s[0]<=year<=s[1]),[])
+    return sum((b>y)!=(d>y) and x<(c-a)*(y-b)/(d-b)+a for r in rings for (a,b),(c,d) in zip(r,r[1:]+r[:1]))%2==1
 for i,r in enumerate(events):
     add=''
     if 330<=r[0]<=1453 and (19<=r[5]<=45 and 34.5<=r[6]<=45.5 or concerns(r,'Byzant','Constantinople')):add+='B'
     if 1299<=r[0]<=1700 and (19<=r[5]<=48 and (34.5 if r[0]<1516 else 29)<=r[6]<=45.5 or concerns(r,'Ottoman','Turkish','Suleiman')):add+='3'
     # Danish history elsewhere, such as in Norway, Estonia or England.
     if r[0]>=500 and concerns(r,'Danish','Denmark','Danes','Cnut','Christian IV','Jutland','Greenland'):add+='6'
+    if 1226<=r[0]<=1947 and r[3]!='x' and (concerns(r,*PRUSSIAN) or prussian(r[0],r[5],r[6])):add+='p'
     if set(add)-set(r[2]):events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+add),*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips

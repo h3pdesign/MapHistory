@@ -1,0 +1,111 @@
+# Wars and journeys of the Teutonic Order, Brandenburg and Prussia, 1230 to 1871. Format in scripts/campaigns.py.
+# Routes follow Reddaway, Frederick the Great and the Rise of Prussia (gutenberg.org/ebooks/56387), Moltke, The Franco-German
+# War (gutenberg.org/ebooks/36209), historyofwar.org for 1866 and the Neue Deutsche Biographie. Lines between the named places are drawn by hand.
+title | Wars and journeys | Kriege und Reisen
+side O | #5f6b76 | Teutonic Order | Deutscher Orden
+side P | #353b45 | Brandenburg and Prussia | Brandenburg und Preußen
+side L | #b3261e | Poland and Lithuania | Polen und Litauen
+side S | #1d4f9e | Sweden | Schweden
+side A | #a06a00 | Austria and German allies | Österreich und deutsche Verbündete
+side F | #2a6fb0 | France | Frankreich
+side J | #2c7a47 | Journeys and settlers | Reisen und Siedler
+
+= crusade | 1231-1283 | 20.6,54.1,28 | 1231–83 Conquest of Prussia | 1231–83 Eroberung Preußens
+O a 1231-1237 | Hermann Balk | Hermann Balk | 1231–1237 | 1231–1237 | Thorn 18.604,53.011; Kulm 18.426,53.35; Marienwerder 18.93,53.735; Christburg 19.35,53.921; Elbing 19.405,54.156
+O a 1237-1240 | Along the lagoon | Am Haff entlang | 1239 | 1239 | Elbing 19.405,54.156; Frauenburg 19.68,54.36; Balga 19.97,54.55
+O a 1255 | Ottokar of Bohemia | Ottokar von Böhmen | winter 1254–1255 | Winter 1254–1255 | Elbing 19.405,54.156; Balga 19.97,54.55; Königsberg 20.51,54.71
+O a 1277-1283 | Against the Sudovians | Gegen die Sudauer | 1277–1283 | 1277–1283 | Königsberg 20.51,54.71; Wehlau 21.23,54.62; Angerburg 21.74,54.21; Sudovia 22.6,54.15
+
+= grunwald | 1410 | 19.7,53.5,34 | 1410 Grunwald | 1410 Tannenberg
+L a | Jagiełło and Vytautas | Jagiełło und Witold | July 1410 | Juli 1410 | Czerwińsk 20.31,52.4; Lautenburg 19.9,53.24; Kauernik 19.55,53.39; Gilgenburg 19.92,53.45; Grunwald 20.095,53.485
+O a | Ulrich von Jungingen | Ulrich von Jungingen | July 1410 | Juli 1410 | Schwetz 18.45,53.41; Kauernik 19.55,53.39; Löbau 19.75,53.51; Grunwald 20.095,53.485
+L a | March on Marienburg | Zug zur Marienburg | July–September 1410 | Juli–September 1410 | Grunwald 20.095,53.485; Hohenstein 20.28,53.58; Osterode 19.965,53.7; Christburg 19.35,53.921; Marienburg 19.028,54.04
+O a | Heinrich von Plauen | Heinrich von Plauen | July 1410 | Juli 1410 | Schwetz 18.45,53.41; Marienwerder 18.93,53.735; Marienburg 19.028,54.04
+
+= elector1656 | 1656 | 19,53.2,20 | 1656 Warsaw | 1656 Warschau
+S a | Swedish army | Schwedisches Heer | July 1656 | Juli 1656 | Marienburg 19.028,54.04; Neidenburg 20.42,53.36; Modlin 20.68,52.44; Praga 21.05,52.26
+P a | Elector Frederick William | Kurfürst Friedrich Wilhelm | July 1656 | Juli 1656 | Königsberg 20.51,54.71; Soldau 20.18,53.23; Modlin 20.68,52.44; Praga 21.05,52.26
+
+= elector1675 | 1675-1679 | 13.5,52.8,18 | 1675–79 The Great Elector | 1675–79 Der Große Kurfürst
+P a 1675 | March from the Rhine and Main | Marsch von Rhein und Main | May–June 1675 | Mai–Juni 1675 | Schweinfurt 10.23,50.05; Magdeburg 11.635,52.125; Rathenow 12.34,52.605; Fehrbellin 12.824,52.779
+S r 1675 | Swedish retreat | Rückzug der Schweden | June 1675 | Juni 1675 | Rathenow 12.34,52.605; Nauen 12.88,52.6; Fehrbellin 12.824,52.779; Wittstock 12.485,53.16; Demmin 13.03,53.905
+P a 1676-1678 | Conquest of Pomerania | Eroberung Pommerns | 1676–1678 | 1676–1678 | Berlin 13.405,52.517; Stettin 14.561,53.427; Greifswald 13.38,54.096; Stralsund 13.091,54.314
+P a 1679 | Winter march on sledges | Winterzug auf Schlitten | January 1679 | Januar 1679 | Berlin 13.405,52.517; Küstrin 14.65,52.583; Marienwerder 18.93,53.735; Heiligenbeil 19.94,54.37; Königsberg 20.51,54.71; Labiau 21.11,54.86; Tilsit 21.89,55.08
+
+= settlers | 1682-1732 | 13.5,51.5,8 | 1682–1732 Settlers and seafarers | 1682–1732 Siedler und Seefahrer
+J s 1682-1683 | Von der Groeben to Africa | Von der Groeben nach Afrika | 1682–1683 | 1682–1683 | Glückstadt 9.43,53.79; North Sea 6,55.8; Shetland -0.5,61.3; Atlantic -13,56; Atlantic -17,40; Canaries -19,28.5; Cape Verde -19.5,14.5; Cape Palmas -8.5,3.6; Groß Friedrichsburg -2.136,4.79
+J j 1685 | Huguenots | Hugenotten | from 1685 | ab 1685 | Metz 6.176,49.12; Frankfurt 8.682,50.111; Kassel 9.497,51.313; Magdeburg 11.635,52.125; Berlin 13.405,52.517
+J j 1732 | Salzburg exiles | Salzburger Exulanten | spring 1732 | Frühjahr 1732 | Salzburg 13.045,47.8; Augsburg 10.898,48.369; Nuremberg 11.077,49.453; Leipzig 12.375,51.34; Berlin 13.405,52.517; Stettin 14.561,53.427
+J s 1732 | By ship to Königsberg | Mit dem Schiff nach Königsberg | 1732 | 1732 | Stettin 14.561,53.427; Swinemünde 14.28,53.93; Baltic 16.5,55; Pillau 19.88,54.64; Königsberg 20.51,54.71
+J j 1732 | To new farms | Zu den neuen Höfen | 1732 | 1732 | Königsberg 20.51,54.71; Insterburg 21.8,54.63; Gumbinnen 22.2,54.59
+
+= silesia1740 | 1740-1742 | 16,51,20 | 1740–42 First Silesian War | 1740–42 Erster Schlesischer Krieg
+P a 1740-1741 | Frederick II | Friedrich II. | December 1740 – January 1741 | Dezember 1740 – Januar 1741 | Berlin 13.405,52.517; Crossen 15.09,52.05; Grünberg 15.51,51.94; Glogau 16.09,51.659; Breslau 17.032,51.11; Ohlau 17.29,50.945; Neisse 17.334,50.474
+A a 1741 | Neipperg | Neipperg | March–April 1741 | März–April 1741 | Olmütz 17.25,49.594; Freudenthal 17.465,49.99; Neisse 17.334,50.474; Mollwitz 17.4,50.846
+P a 1741-1742 | Into Moravia | Nach Mähren | winter 1741–1742 | Winter 1741–1742 | Neisse 17.334,50.474; Glatz 16.65,50.44; Olmütz 17.25,49.594; Iglau 15.59,49.4; Znaim 16.05,48.86
+P r 1742 | Back to Bohemia | Zurück nach Böhmen | April–May 1742 | April–Mai 1742 | Znaim 16.05,48.86; Leitomischl 16.31,49.87; Chrudim 15.795,49.95; Chotusitz 15.4,49.95
+
+= silesia1744 | 1744-1745 | 15.4,50.6,24 | 1744–45 Second Silesian War | 1744–45 Zweiter Schlesischer Krieg
+P a 1744 | Frederick II to Prague | Friedrich II. nach Prag | August–September 1744 | August–September 1744 | Berlin 13.405,52.517; Torgau 13.005,51.56; Pirna 13.94,50.96; Leitmeritz 14.13,50.53; Prague 14.421,50.087; Tábor 14.66,49.41
+P r 1744 | Retreat to Silesia | Rückzug nach Schlesien | November 1744 | November 1744 | Tábor 14.66,49.41; Kolín 15.2,50.03; Königgrätz 15.83,50.21; Nachod 16.16,50.42; Glatz 16.65,50.44
+A a 1745 | Charles of Lorraine | Karl von Lothringen | May–June 1745 | Mai–Juni 1745 | Königgrätz 15.83,50.21; Trautenau 15.91,50.56; Landeshut 16.03,50.78; Hohenfriedberg 16.3,50.935
+P a 1745 | Night march | Nachtmarsch | 3–4 June 1745 | 3.–4. Juni 1745 | Schweidnitz 16.488,50.843; Striegau 16.34,50.96; Hohenfriedberg 16.3,50.935
+P a 1745 | Soor | Soor | June–October 1745 | Juni–Oktober 1745 | Hohenfriedberg 16.3,50.935; Landeshut 16.03,50.78; Trautenau 15.91,50.56; Königgrätz 15.83,50.21; Soor 15.93,50.52
+P a 1745 | The Old Dessauer | Der Alte Dessauer | December 1745 | Dezember 1745 | Halle 11.97,51.483; Leipzig 12.375,51.34; Torgau 13.005,51.56; Meissen 13.47,51.163; Kesselsdorf 13.59,51.04; Dresden 13.738,51.051
+
++ northern/stralsund1714 | A=P
++ sevenyears/bohemia
++ sevenyears/rossbach
++ sevenyears/minden
++ sevenyears/russia
++ sevenyears/silesia
++ napoleon/prussia1806
++ napoleon/poland1807
++ napoleon/germany1813
++ napoleon/france1814
++ napoleon/hundreddays
+
+= baden1849 | 1849 | 8.3,49.1,40 | 1849 Palatinate and Baden | 1849 Pfalz und Baden
+P a | Prince William of Prussia | Prinz Wilhelm von Preußen | June–July 1849 | Juni–Juli 1849 | Kreuznach 7.86,49.845; Kaiserslautern 7.77,49.44; Germersheim 8.36,49.22; Waghäusel 8.51,49.25; Karlsruhe 8.404,49.009; Rastatt 8.204,48.859; Freiburg 7.85,47.995
+
++ denmark/war1864 | G=P
+
+= bohemia1866 | 1866 | 15.6,50.1,22 | 1866 Königgrätz | 1866 Königgrätz
+P a | Army of the Elbe | Elbarmee | 16 June – 3 July 1866 | 16. Juni – 3. Juli 1866 | Torgau 13.005,51.56; Dresden 13.738,51.051; Rumburg 14.56,50.95; Hühnerwasser 14.78,50.58; Münchengrätz 14.97,50.53; Gitschin 15.35,50.437; Königgrätz 15.74,50.27
+P a | First Army | Erste Armee | 23 June – 3 July 1866 | 23. Juni – 3. Juli 1866 | Görlitz 14.985,51.153; Reichenberg 15.056,50.77; Turnau 15.16,50.587; Gitschin 15.35,50.437; Königgrätz 15.74,50.27
+P a | Second Army, right | Zweite Armee, rechts | 26 June – 3 July 1866 | 26. Juni – 3. Juli 1866 | Landeshut 16.03,50.78; Trautenau 15.91,50.56; Königinhof 15.81,50.43; Königgrätz 15.74,50.27
+P a | Second Army, left | Zweite Armee, links | 27 June – 3 July 1866 | 27. Juni – 3. Juli 1866 | Glatz 16.65,50.44; Nachod 16.16,50.42; Skalitz 16.05,50.394; Königinhof 15.81,50.43; Königgrätz 15.74,50.27
+A a | Benedek | Benedek | June 1866 | Juni 1866 | Olmütz 17.25,49.594; Landskron 16.61,49.91; Josefstadt 15.93,50.34; Königgrätz 15.74,50.27
+A r | Saxons to Bohemia | Sachsen nach Böhmen | June 1866 | Juni 1866 | Dresden 13.738,51.051; Teplitz 13.82,50.64; Münchengrätz 14.97,50.53; Gitschin 15.35,50.437; Königgrätz 15.74,50.27
+A r | Austrian retreat | Rückzug der Österreicher | July 1866 | Juli 1866 | Königgrätz 15.74,50.27; Pardubitz 15.78,50.04; Olmütz 17.25,49.594; Trentschin 18.04,48.89; Pressburg 17.107,48.146
+P a | Towards Vienna | Vor Wien | July 1866 | Juli 1866 | Königgrätz 15.74,50.27; Pardubitz 15.78,50.04; Brünn 16.608,49.195; Nikolsburg 16.64,48.805; Blumenau 17.08,48.2
+P a | Second Army to Tobitschau | Zweite Armee nach Tobitschau | July 1866 | Juli 1866 | Königgrätz 15.74,50.27; Landskron 16.61,49.91; Tobitschau 17.29,49.43
+
+= main1866 | 1866 | 9.8,50.9,26 | 1866 Hanover and the Main | 1866 Hannover und Main
+A a | Hanoverian army | Hannoversches Heer | June 1866 | Juni 1866 | Hanover 9.735,52.372; Göttingen 9.935,51.533; Mühlhausen 10.45,51.21; Langensalza 10.646,51.107
+P a | Flies | Flies | 27 June 1866 | 27. Juni 1866 | Gotha 10.7,50.948; Langensalza 10.646,51.107
+P a | Army of the Main | Mainarmee | July 1866 | Juli 1866 | Eisenach 10.32,50.975; Dermbach 10.12,50.714; Kissingen 10.075,50.2; Laufach 9.3,50.01; Aschaffenburg 9.147,49.974; Frankfurt 8.682,50.111
+P a | To Würzburg | Nach Würzburg | July 1866 | Juli 1866 | Frankfurt 8.682,50.111; Miltenberg 9.26,49.7; Tauberbischofsheim 9.663,49.622; Rossbrunn 9.77,49.81; Würzburg 9.93,49.794
+
+= sedan1870 | 1870 | 6.3,49.2,26 | 1870 Metz and Sedan | 1870 Metz und Sedan
+P a | First Army | Erste Armee | August 1870 | August 1870 | Koblenz 7.598,50.356; Trier 6.642,49.757; Saarbrücken 6.99,49.235; Spicheren 6.97,49.195; Colombey 6.26,49.1; Gravelotte 6.02,49.11
+P a | Second Army | Zweite Armee | August 1870 | August 1870 | Mainz 8.27,50; Kaiserslautern 7.77,49.44; Forbach 6.9,49.19; Pont-à-Mousson 6.055,48.905; Mars-la-Tour 5.89,49.1; Gravelotte 6.02,49.11
+P a | Third Army of the crown prince | Dritte Armee des Kronprinzen | August 1870 | August 1870 | Landau 8.12,49.2; Weissenburg 7.945,49.037; Wörth 7.745,48.94; Lunéville 6.495,48.59; Nancy 6.184,48.692; Bar-le-Duc 5.16,48.773; Sainte-Menehould 4.9,49.09; Vouziers 4.7,49.4; Sedan 4.945,49.702
+P a | Army of the Meuse | Maasarmee | August 1870 | August 1870 | Gravelotte 6.02,49.11; Verdun 5.383,49.16; Stenay 5.19,49.49; Beaumont 5.055,49.535; Sedan 4.945,49.702
+F r | MacMahon | MacMahon | 6–17 August 1870 | 6.–17. August 1870 | Wörth 7.745,48.94; Saverne 7.36,48.74; Neufchâteau 5.695,48.357; Châlons 4.365,48.957
+F a | To relieve Metz | Zum Entsatz von Metz | 21 August – 1 September 1870 | 21. August – 1. September 1870 | Châlons 4.365,48.957; Reims 4.034,49.258; Rethel 4.365,49.51; Beaumont 5.055,49.535; Sedan 4.945,49.702
+F r | Bazaine into Metz | Bazaine nach Metz | August 1870 | August 1870 | Spicheren 6.97,49.195; Saint-Avold 6.705,49.105; Colombey 6.26,49.1; Mars-la-Tour 5.89,49.1; Gravelotte 6.02,49.11; Metz 6.176,49.12
+
+= paris1870 | 1870-1871 | 3,48.2,13 | 1870–71 Paris and the Loire | 1870–71 Paris und die Loire
+P a 1870 | Third Army to Paris | Dritte Armee nach Paris | September 1870 | September 1870 | Sedan 4.945,49.702; Reims 4.034,49.258; Meaux 2.88,48.96; Melun 2.655,48.54; Versailles 2.12,48.804
+P a 1870 | Army of the Meuse to Paris | Maasarmee nach Paris | September 1870 | September 1870 | Sedan 4.945,49.702; Laon 3.62,49.563; Compiègne 2.825,49.418; Saint-Denis 2.35,48.95
+P a 1870 | Bavarians to Orléans | Bayern nach Orléans | October 1870 | Oktober 1870 | Versailles 2.12,48.804; Artenay 1.88,48.083; Orléans 1.909,47.903
+F a 1870 | Army of the Loire | Loirearmee | November–December 1870 | November–Dezember 1870 | Tours 0.69,47.39; Vendôme 1.066,47.793; Coulmiers 1.665,47.93; Loigny 1.73,48.12
+P a 1870-1871 | Prince Frederick Charles | Prinz Friedrich Karl | November 1870 – January 1871 | November 1870 – Januar 1871 | Metz 6.176,49.12; Troyes 4.075,48.297; Beaune-la-Rolande 2.43,48.07; Orléans 1.909,47.903; Vendôme 1.066,47.793; Le Mans 0.2,48.005
+P a 1870-1871 | First Army to the north | Erste Armee nach Norden | November 1870 – January 1871 | November 1870 – Januar 1871 | Metz 6.176,49.12; Rethel 4.365,49.51; Compiègne 2.825,49.418; Amiens 2.296,49.894; Bapaume 2.85,50.105; Saint-Quentin 3.287,49.847
+F a 1871 | Bourbaki’s Army of the East | Bourbakis Ostarmee | January 1871 | Januar 1871 | Besançon 6.024,47.238; Villersexel 6.43,47.55; Héricourt 6.76,47.577
+F r 1871 | Into Switzerland | In die Schweiz | January – 1 February 1871 | Januar – 1. Februar 1871 | Héricourt 6.76,47.577; Besançon 6.024,47.238; Pontarlier 6.355,46.905; Les Verrières 6.48,46.9
+P a 1871 | Manteuffel’s Army of the South | Manteuffels Südarmee | January 1871 | Januar 1871 | Châtillon 4.575,47.86; Gray 5.59,47.445; Dole 5.49,47.093; Pontarlier 6.355,46.905
+
++ ww1/east1914
++ ww2/east1944
