@@ -4,7 +4,7 @@ import {language} from './i18n.js'
 // The border of the Holy Roman Empire in the last visible year, over every map of its time that shows Central
 // Europe. atlas.js adds it by span and box, so a new map needs nothing. In a map file, empire:false leaves it out
 // and empire:'line' draws it without the name, where the map already names the Empire.
-// The view of all maps has the Empire from the areas of German history. scripts/germany.py builds public/germany/empire.json.
+// In the view of all maps only the map of German history draws it. scripts/germany.py builds public/germany/empire.json.
 const FIRST=962,LAST=1805,CORE=[5,45,17,54.6]
 const gold='#8a5a00',halo='#fbf5e4'
 // Places for the name, the first with room wins.
@@ -17,12 +17,12 @@ export function hasEmpire({span,box,empire,over,joined}){
 // The year whose border a map shows: its last visible year, within the years that the map describes.
 export const empireYear=(span,years)=>Math.min(span[1],years?.[1]??Infinity)
 // Adds the border to a drawn map.
-export function withEmpire(map,draw,{span,empire}){
+export function withEmpire(map,draw,{id,span,empire}){
   const at=[0,0,0]
   let stages,loading
   const lines=view=>{
     const year=empireYear(span,view.years)
-    if(view.together||year<FIRST||year>LAST)return null
+    if(view.together&&id!=='germany'||year<FIRST||year>LAST)return null
     // The file loads when the timeline first reaches the Empire.
     loading??=read('germany/empire').then(data=>{
       stages=data.map(([first,last,borders])=>({first,last,lines:borders.map(l=>shape(l,1000))}))
