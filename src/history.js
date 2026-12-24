@@ -1,7 +1,9 @@
 import {areaGroups,areas,closest,covering,related} from './maps.js'
 import {placeCard} from './placeCard.js'
 import {routeCard,spanText} from './routeCard.js'
-import {yearShown} from './plans.js'
+import {withParts,yearShown} from './plans.js'
+import {cityStages} from './cityStages.js'
+import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
 import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Route,ArrowRight,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
@@ -51,7 +53,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   panel.className='historyPanel'
   dock.className='historyDock'
   panel.innerHTML=`
-    <div class="regionRow"><div class="atlasHeading"></div><label><input id="allRoutes" type="checkbox" checked><span></span></label></div>
+    <div class="regionRow"><div class="atlasHeading"></div><div class="lineSwitches"><label><input id="allRoutes" type="checkbox" checked><span></span></label><label><input id="allRoads" type="checkbox" checked><span></span></label></div></div>
     <select id="historyArea"></select>
     <div class="relatedThemes" hidden></div>
     <div class="mapControls" hidden></div>
@@ -79,11 +81,65 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   card.innerHTML='<button id="hideEvent"></button><div class="placePicker"></div><div class="placeBody"></div><button class="aboutTown" hidden></button>'
   map.append(markers,tip,card)
   const q=id=>el.querySelector('#'+id)
-  const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents'),inventions=q('inventions'),allRoutes=q('allRoutes')
+  const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents'),inventions=q('inventions'),allRoutes=q('allRoutes'),allRoads=q('allRoads')
   const scrub=q('eventScrub'),play=q('eraPlay'),results=q('historyResults'),count=q('historyCount')
   for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
   const lanes=q('eraLanes'),overview=q('eraOverview')
   let range=null,preset=false,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,listed=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null,topic='',routed=null,tags=[]
+  // The development of a city takes the place of the timeline. Its years also choose the events and the map around it.
+  let kept
+  const stages=cityStages(dock,{
+    show(plan,{year,since}){
+      const from=since===null?year:since+1||1
+      kept??={range,preset}
+      range=[from,year]
+      preset=false
+      routes.stage({plan,year,since})
+      slice()
+      const [lon,lat]=plan.view,[w,s,e,n]=plan.box||[lon-.03,lat-.03,lon+.03,lat+.03]
+      return ranked.filter(r=>r[4]&&r[5]>w&&r[5]<e&&r[6]>s&&r[6]<n).slice(0,3).sort((a,b)=>a[0]-b[0])
+    },
+    open:part=>{camera(...part.points,Math.min(closest(...part.points),Math.max(zoom,9000)));openRoutes([part])},
+    event:row=>choose(row,[row],false),
+    leave(){
+      routes.stage(null)
+      ;({range,preset}=kept)
+      kept=null
+      if(visible)slice()
+    }
+  })
+  // Whether a plan has more than one stage. Its parts are read once.
+  const divided=new Map()
+  function develops(plan){
+    if(!divided.has(plan.id))divided.set(plan.id,withParts(plan).then(p=>stagesOf(p).length>1).catch(error=>{divided.delete(plan.id);throw error}))
+    return divided.get(plan.id)
+  }
+  async function develop(plan){
+    const parts=await withParts(plan)
+    if(!visible)return
+    stop()
+    closeCard()
+    camera(...plan.view)
+    stages.open(parts)
+  }
+  // The button on the map for the plan in view.
+  const offer=make('button')
+  offer.className='developCity'
+  offer.hidden=true
+  map.append(offer)
+  let offered
+  function offerStages(plan){
+    const id=plan&&plan.id!==stages.plan?.id?plan.id+language:''
+    if(id===offered)return
+    offered=id
+    offer.hidden=true
+    if(id)develops(plan).then(some=>{
+      if(!some||offered!==id)return
+      offer.replaceChildren(createElement(Play),t('Development of ','Entwicklung: ')+t(...plan.name))
+      offer.onclick=()=>develop(plan)
+      offer.hidden=false
+    }).catch(()=>{offered=null})
+  }
   const region=()=>areas.find(a=>a.id===area.value)
   function home(){
     camera(...region().view)
@@ -91,6 +147,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   function stop(){
     clearInterval(playing)
     playing=null
+    stages.pause()
     play.replaceChildren(createElement(Play),t('Play','Start'))
   }
   function seek(index){
@@ -142,6 +199,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     search.placeholder=t('Event, person or place','Ereignis, Person oder Ort')
     major.nextElementSibling.textContent=t('Highlights only','Nur Höhepunkte')
     allRoutes.nextElementSibling.textContent=t('Routes','Routen')
+    allRoads.nextElementSibling.textContent=t('Roads','Straßen')
     inventions.nextElementSibling.textContent=t('Inventions','Erfindungen')
     panel.querySelector(':scope>small').textContent=t('Selected events · approximate locations. Drag the timeline to move through the years. The lower strip chooses how many are visible.','Auswahl · ungefähre Orte. Ziehen Sie die Zeitleiste, um durch die Jahre zu gehen. Der untere Streifen bestimmt, wie viele sichtbar sind.')
     q('historyDB').textContent=t('Download SQLite','SQLite laden')
@@ -226,6 +284,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     aboutTown()
   }
   function openPlan(plan){
+    stages.close()
     closeCard()
     if(yearShown(plan,span())===null)setYears(...plan.span)
     camera(...plan.view)
@@ -243,7 +302,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     card.onpointerdown=stop
     card.style.setProperty('--tone',(current||found[0]).about.colour)
     const name=({about})=>t(...about.names),when=({about:{dates,years}})=>dates?t(...dates):years?spanText(years):''
-    placeCard(card,found,current,item=>when(item)+' · '+name(item),item=>openRoutes(found,item),(section,{about,theme})=>about.place?townCard(section,{about},openPlan):routeCard(section,{about,theme},{
+    placeCard(card,found,current,item=>when(item)+' · '+name(item),item=>openRoutes(found,item),(section,{about,theme})=>about.place?townCard(section,{about},openPlan,{develops,develop}):routeCard(section,{about,theme},{
       events:records,row:line,details:routes.details,
       choose:row=>{stop();choose(row,[row],false)},
       follow:id=>{stop();routes.play(id)},open:id=>{stop();routes.open(id)},
@@ -454,7 +513,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       const covered=covering(area.value),shown=inventions.checked||area.value==='9'
       inventions.disabled=area.value==='9'
       scope=all.filter(r=>(area.value==='A'||r[2].includes(area.value)||r[2].includes('9')&&covered(r))&&(shown||!r[2].includes('9'))&&(!topic||topic===r[3])&&(!major.checked||r[4]===2)&&terms.every(w=>r.text.includes(w)))
-      if(range&&(!scope.length||range[1]<extent()[0]||range[0]>extent()[1]))range=null
+      if(range&&!stages.plan&&(!scope.length||range[1]<extent()[0]||range[0]>extent()[1]))range=null
       slice()
       results.scrollTop=0
     }catch(e){count.textContent=t('Could not load timeline','Zeitleiste nicht verfügbar');console.error(e)}
@@ -751,6 +810,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     return boxes
   }
   function enter(){
+    stages.close()
     relatives()
     // Years that the person chose stay when they turn to the whole world.
     const kept=area.value==='A'&&!preset&&range
@@ -768,14 +828,18 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     filter()
   }
   major.onchange=inventions.onchange=filter
-  allRoutes.onchange=()=>{
-    // The card of a hidden route closes, that of a town stays.
-    if(!allRoutes.checked&&routed?.found.some(({about})=>!about.place))closeCard()
+  allRoutes.onchange=allRoads.onchange=e=>{
+    // The card of a hidden route or road closes, that of a town stays.
+    if(!e.target.checked&&routed?.found.some(({about})=>!about.place))closeCard()
     else draw()
   }
   // Someone who chooses a campaign or an expedition wants to see it.
   function showRoutes(){
     allRoutes.checked=true
+    draw()
+  }
+  function showRoads(){
+    allRoads.checked=true
     draw()
   }
   // A search looks through all years unless the person chose some.
@@ -814,11 +878,12 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   // Limits the timeline to these years, or shows all of them. Returns the visible years.
   function setYears(lo,hi){
     stop()
+    stages.close()
     preset=false
     range=lo&&scope.length?[Math.max(lo,Math.min(hi,extent()[0])),Math.min(hi,Math.max(lo,extent()[1]))]:null
     slice()
     return span()
   }
-  return {render,home,years:span,showRoutes,noRoutes:()=>!allRoutes.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
-    setYears,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;version++;closeCard()}}
+  return {render,offerStages,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
+    setYears,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;stages.close();version++;closeCard()}}
 }

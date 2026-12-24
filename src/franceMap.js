@@ -81,7 +81,7 @@ export function franceMap(draw){
     const lines=(items,colour,width,opacity)=>{
       ctx.beginPath()
       for(const item of items)if(seen(item))line(item,true)
-      ctx.globalAlpha=solid*opacity;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.stroke()
+      ctx.globalAlpha=solid*opacity*fade;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.stroke()
     }
     if(size>14)lines(n?inner:source.provinces,ink.inner,Math.min(1.4,.5+size/200),.75)
     lines(outer,ink.border,Math.min(2.4,1+size/90),.9)

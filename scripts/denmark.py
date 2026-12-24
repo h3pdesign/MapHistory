@@ -88,11 +88,14 @@ PERIODS = [
 POSTS = [(1620, 1844, 79.855, 11.027, 'Tranquebar', 'Tranquebar'), (1755, 1844, 88.34, 22.75, 'Serampore', 'Serampur'), (1659, 1849, -.183, 5.547, 'Christiansborg', 'Christiansborg')]
 # Ring fortresses of about 975: longitude, latitude, inner diameter in metres.
 RINGS = [(11.265, 55.394, 'Trelleborg', 136), (9.255, 56.9955, 'Aggersborg', 240), (9.770, 56.623, 'Fyrkat', 120), (10.388, 55.392, 'Nonnebakken', 120), (12.122, 55.470, 'Borgring', 120)]
-# Danevirke, by hand after the maps of the Danevirke Museum; accurate to a few hundred metres. First year, course.
+# Danevirke, by hand through the centres of the sections of the UNESCO site 1553 (whc.unesco.org/en/list/1553/maps); approximate between them. First year, course.
 WALLS = [
-    (500, [(9.355, 54.455), (9.395, 54.452), (9.425, 54.461), (9.45, 54.47)]), (500, [(9.45, 54.47), (9.475, 54.476), (9.50, 54.486)]),
-    (737, [(9.50, 54.486), (9.522, 54.497), (9.545, 54.505)]), (737, [(9.66, 54.487), (9.69, 54.49), (9.72, 54.49)]),
-    (968, [(9.50, 54.486), (9.53, 54.482), (9.56, 54.487)]), (980, [(9.44, 54.46), (9.50, 54.465), (9.555, 54.47)])]
+    (500, [(9.43, 54.46), (9.4541, 54.4619), (9.4891, 54.4783), (9.5029, 54.4873), (9.512, 54.4937)]),
+    (700, [(9.33, 54.453), (9.3468, 54.4556), (9.3866, 54.465), (9.43, 54.46)]),
+    (737, [(9.512, 54.4937), (9.5235, 54.4992), (9.5325, 54.5062)]),
+    (737, [(9.72, 54.485), (9.747, 54.4809), (9.7733, 54.4764), (9.79, 54.4766)]),
+    (968, [(9.512, 54.4937), (9.5179, 54.4933), (9.5353, 54.4918), (9.544, 54.491), (9.5529, 54.4906), (9.556, 54.4906), (9.5586, 54.4905), (9.5608, 54.4908)]),
+    (985, [(9.45, 54.461), (9.4782, 54.463), (9.4848, 54.4639), (9.5177, 54.4682), (9.5595, 54.4737), (9.5663, 54.4743), (9.5738, 54.4756)])]
 
 
 def features(name):
@@ -252,23 +255,10 @@ for u, polygons in islands(shores).items():
     for k, (result, unit) in enumerate(((coarse, 1000), (fine, 10000))):
         result[0][index[u]] = [pack(p.simplify(steps[u][k]).exterior.coords, unit) for p in polygons]
 
-# Roads, ferries and towns.
-print('roads and towns')
+# Towns. The roads come from scripts/roads.py.
+print('towns')
 region = box(7.9, 53.4, 15.6, 58.1)
 year = lambda text, other: int(text) if re.fullmatch(r'\d+', text or '') else other
-roads = []
-for e in csv.DictReader(open(source / 'viabundus/edges.csv', encoding='utf-8-sig')):
-    if e['type'] not in ('land', 'ferry') or not e['geometry'].startswith('LINESTRING'): continue
-    g = shapely.from_wkt(e['geometry'])
-    if g.intersects(region): roads.append((e['type'], int(e['zoomlevel']), year(e['fromyear'], 0), year(e['toyear'], 9999), g))
-groups = defaultdict(list)
-for kind, rank, first, last, g in roads: groups[1 if kind == 'ferry' else 0, rank, first, last].append(g)
-def ways(tolerance, unit):
-    rows = []
-    for key, parts in sorted(groups.items()):
-        s = linemerge(parts) if len(parts) > 1 else parts[0]
-        rows += [[*key, *pack(l.simplify(tolerance).coords, unit)] for l in getattr(s, 'geoms', [s])]
-    return rows
 
 GERMAN = {'København': 'Kopenhagen', 'Aabenraa': 'Apenrade', 'Åbenrå': 'Apenrade', 'Haderslev': 'Hadersleben', 'Tønder': 'Tondern', 'Sønderborg': 'Sonderburg', 'Helsingør': 'Helsingör', 'Ribe': 'Ripen',
           'Viborg': 'Wiborg', 'Møgeltønder': 'Mögeltondern', 'Højer': 'Hoyer', 'Ærøskøbing': 'Ærösköping', 'Nordborg': 'Norburg'}
@@ -347,7 +337,7 @@ def save(name, data):
     (out / f'{name}.json').write_text(text, encoding='utf-8')
     import gzip
     print(name, len(text) // 1000, 'kB', len(gzip.compress(text.encode())) // 1000, 'kB compressed')
-save('map', dict(units=list(index), statuses=STATUSES, periods=PERIODS, rows=rows, areas=coarse[0], borders=coarse[1], roads=ways(.002, 1000), towns=towns, sites=sites, posts=POSTS, rings=RINGS,
+save('map', dict(units=list(index), statuses=STATUSES, periods=PERIODS, rows=rows, areas=coarse[0], borders=coarse[1], towns=towns, sites=sites, posts=POSTS, rings=RINGS,
                  walls=[[first, *pack(p, 10000)] for first, p in WALLS], lakes=ponds(.002, 1000, .002)))
-save('detail', dict(areas=fine[0], borders=fine[1], roads=ways(.0003, 10000), rivers=streams(.0005, 10000, .03), lakes=ponds(.0003, 10000, .0001)))
+save('detail', dict(areas=fine[0], borders=fine[1], rivers=streams(.0005, 10000, .03), lakes=ponds(.0003, 10000, .0001)))
 save('monuments', monuments)

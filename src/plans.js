@@ -1,7 +1,9 @@
-import {begin,free,read,rounded,shape,strength,tappable,vectors,write} from './vectorMap.js'
+import {begin,free,measured,read,shape,strength,tappable,vectors,write} from './vectorMap.js'
 import {language} from './i18n.js'
 import {ink as aqueduct} from './aqueducts.js'
 import {trail,writeAlong} from './routeLabels.js'
+import {soften} from './planEdges.js'
+import {softFrame} from './softEdge.js'
 
 // Ground plans of ancient cities and sites, drawn over whichever historical map is in use. scripts/plans.py
 // builds them from data/plans. A city shows the state of the last visible year. The remains of the other sites
@@ -11,6 +13,7 @@ import {trail,writeAlong} from './routeLabels.js'
 //   old    earlier names, each until a year
 //   region its place in the list of plans, one of `regions`
 //   note   what else the caption says
+//   straight  walls that run straight from corner to corner, not in a curve
 //   relief true if it opens in 3D, see src/cityView.js. Such a city also stands in `reliefs` of src/links.js
 //   also   more buttons within the plan, each a name and a view
 export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka']}
@@ -34,7 +37,7 @@ export const cities=[
   {id:'syracuse',region:'italy',name:['Syracuse','Syrakus'],view:[15.279,37.072,2300],box:[15.2,37.03,15.32,37.12],span:[-733,878],usual:-215},
   {id:'akragas',region:'italy',name:['Akragas (Agrigento)','Akragas (Agrigent)'],view:[13.5895,37.2965,2900],box:[13.56,37.275,13.62,37.33],span:[-580,700],usual:-420},
   {id:'selinous',region:'italy',name:['Selinous (Selinunte)','Selinus (Selinunt)'],view:[12.8265,37.5868,7000],box:[12.8,37.57,12.85,37.605],span:[-650,600],usual:-420},
-  {id:'poseidonia',region:'italy',name:['Paestum (Poseidonia)','Paestum (Poseidonia)'],old:[[-273,'Poseidonia','Poseidonia']],view:[15.0045,40.422,6000],box:[14.98,40.41,15.02,40.435],span:[-600,600],usual:-450},
+  {id:'poseidonia',straight:true,region:'italy',name:['Paestum (Poseidonia)','Paestum (Poseidonia)'],old:[[-273,'Poseidonia','Poseidonia']],view:[15.0045,40.422,6000],box:[14.98,40.41,15.02,40.435],span:[-600,600],usual:-450},
   {id:'metapontion',region:'italy',name:['Metapontion','Metapont'],view:[16.8222,40.3815,4200],box:[16.79,40.36,16.85,40.42],span:[-630,300],usual:-450},
   {id:'taras',region:'italy',name:['Tarentum (Taras)','Tarent (Taras)'],old:[[-209,'Taras','Taras']],view:[17.243,40.474,3200],box:[17.2,40.45,17.33,40.51],span:[-706,600],usual:-350},
   {id:'kroton',region:'italy',name:['Kroton','Kroton'],view:[17.121,39.081,2600],box:[17.09,39.02,17.21,39.1],span:[-710,600],usual:-480},
@@ -112,6 +115,7 @@ export const cities=[
   {id:'luebeck',region:'north',name:['Lübeck','Lübeck'],view:[10.686,53.867,3300],box:[10.646,53.844,10.726,53.89],span:[1143,2026],usual:1400},
   {id:'dresden',region:'north',name:['Dresden','Dresden'],view:[13.74,51.053,2300],box:[13.676,51.024,13.804,51.082],span:[1206,2026],usual:1750},
   {id:'koenigsberg',region:'north',name:['Kaliningrad','Kaliningrad'],old:[[1946,'Königsberg','Königsberg']],view:[20.51,54.71,2300],box:[20.448,54.683,20.572,54.737],span:[1255,2026],usual:1800},
+  {id:'hedeby',region:'nordic',name:['Hedeby','Haithabu'],view:[9.567,54.4918,7500],box:[9.5,54.468,9.63,54.526],span:[750,2026],usual:980},
   {id:'beijing',region:'east',name:['Beijing','Peking'],old:[[1153,'Nanjing of the Liao','Nanjing der Liao'],[1215,'Zhongdu','Zhongdu'],[1267,'Yanjing','Yanjing'],[1369,'Dadu','Dadu'],[1403,'Beiping','Beiping']],view:[116.388,39.916,2300],box:[116.29,39.84,116.47,40],span:[938,2026],usual:1750},
   {id:'athens',region:'greece',name:['Athens','Athen'],view:[23.725,37.9735,2300],box:[23.615,37.92,23.75,37.995],span:[-800,600],usual:-410},
   {id:'sparta',region:'greece',name:['Sparta','Sparta'],view:[22.4285,37.079,2600],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:250},
@@ -153,8 +157,8 @@ export const cities=[
 export const egyptBox=[24.6,21.8,36.2,31.75]
 const parts={d:['Delta','Delta'],m:['Memphis to the Faiyum','Memphis bis Faijum'],c:['Middle Egypt','Mittelägypten'],u:['Upper Egypt','Oberägypten'],n:['Nubia','Nubien'],o:['Oases and deserts','Oasen und Wüsten']}
 const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
-const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7178',shore:'#174a5a',stone:'#5d4034',rail:'#4b4f58'}
-const fills={h:ink.water,i:ink.ground,o:'#8fae66',v:'#c4452e',a:'#e6cd8c',x:'#ad9268',b:'#a3668c',t:'#b9543a',m:'#4f9aa0',s:'#7d5a9c',n:'#8a6b4a',p:'#e0b04c',f:'#6b5a50',k:'#efe8d2',d:'#5f6b48',c:'#4a3527',u:'#8b8f92',l:'#3f6a94',j:'#c98f62'}
+const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7178',shore:'#174a5a',stone:'#5d4034',rail:'#4b4f58',fresh:'#ffb000'}
+const fills={r:ink.street,h:ink.water,i:ink.ground,o:'#8fae66',v:'#c4452e',a:'#e6cd8c',x:'#ad9268',b:'#a3668c',t:'#b9543a',m:'#4f9aa0',s:'#7d5a9c',n:'#8a6b4a',p:'#e0b04c',f:'#6b5a50',k:'#efe8d2',d:'#5f6b48',c:'#4a3527',u:'#8b8f92',l:'#3f6a94',j:'#c98f62'}
 // Quarters take these in turn, so that neighbours differ.
 const quarters=['#b9737c','#c79a4b','#7d9a72','#7f8fb0']
 // What lies below comes first. Lines have a place in this order too.
@@ -212,7 +216,13 @@ export async function openRelief({id},year){
 export const planOf=({points:[lon,lat]},names)=>cities.find(c=>within(c.box,lon,lat,.02)&&[c.name,...(c.old||[]).map(o=>o.slice(1))].some(pair=>pair.some(name=>names.includes(name))))
 let egypt
 const sitesOfEgypt=()=>egypt??=read('plans/egypt').catch(error=>{egypt=null;throw error})
-const planOfSite=({name,at,zoom,items})=>({name,view:[...at,zoom],span:[Math.min(...items.map(i=>i[2]??-3000)),640]})
+const planOfSite=({name,at,zoom,items})=>({id:'egypt/'+name[0],site:name[0],name,items,view:[...at,zoom],span:[Math.min(...items.map(i=>i[2]??-3000)),640]})
+// A plan with its parts as they stand in its file.
+export async function withParts(plan){
+  if(plan.items)return plan
+  const {items,unit}=await read('plans/'+plan.id)
+  return {...plan,items,unit}
+}
 // The same for the smaller sites of Egypt, which arrive with their file.
 export async function siteOf({points:[lon,lat]}){
   if(!within(egyptBox,lon,lat))return
@@ -223,14 +233,34 @@ const sure=[null,['Position known, shape simplified','Lage bekannt, Form vereinf
 const what={v:['Destroyed quarter','Zerstörtes Viertel'],e:['Railway','Eisenbahn'],g:['City','Stadt'],h:['Water','Gewässer'],i:['Land in antiquity','Antikes Land'],w:['Wall','Mauer'],q:['Aqueduct or canal','Aquädukt oder Kanal'],r:['Street','Straße'],j:['District','Stadtteil'],a:['Square','Platz'],t:['Temple or church','Tempel oder Kirche'],x:['Building','Bauwerk'],s:['Theatre, arena or ball court','Theater, Arena oder Ballspielplatz'],m:['Baths','Thermen'],b:['Palace or house','Palast oder Haus'],f:['Fortress','Festung'],n:['Tomb','Grab'],p:['Pyramid','Pyramide'],o:['Garden','Garten'],k:['Bank of earth','Erdwall'],d:['Ditch','Graben'],c:['Pits or post holes','Gruben oder Pfostenlöcher'],u:['Sarsen stones','Sarsensteine'],l:['Bluestones','Blausteine']}
 const spell=(from,to)=>[0,1].map(german=>from!=null&&to!=null?dated(from,german)+(german?' bis ':' to ')+dated(to,german):from!=null?(german?'ab ':'from ')+dated(from,german):to!=null?(german?'bis ':'until ')+dated(to,german):'')
 
-export function unpack(items,unit=1e6,soft=false){
+// Points in turn, from numbers that count from the one before.
+function flat(numbers,unit){
+  let x=0,y=0
+  return numbers.map((v,i)=>(i%2?y+=v:x+=v)/unit)
+}
+// Whether rivers, shores, streets or built-up land were cut off at the south, east, north and west of a box.
+function cutAt({items,unit=1e6},box){
+  const on=[1,2,3,0].map(side=>[side%2,box[side]]),cut=[false,false,false,false]
+  for(const [kind,,,,,,,,,,areas,lines] of items)if('ghre'.includes(kind))for(const [list,least] of [[areas,2],[lines,1]])for(const numbers of list){
+    const points=flat(numbers,unit)
+    on.forEach(([axis,at],n)=>{
+      let hits=0
+      for(let i=axis;i<points.length&&!cut[n];i+=2)if(Math.abs(points[i]-at)<3e-6&&++hits===least)cut[n]=true
+    })
+  }
+  return cut
+}
+// What the card of a part says.
+export const openPart=(row,unit)=>({...unpack([row],unit)[0],theme})
+export function unpack(items,unit=1e6,straight=false){
   let quarter=0
-  return items.map(row=>{
+  const outline=points=>measured(points,unit)
+  return soften(items.map(row=>{
     const [kind,rank,from,to,certainty,en,de,lon,lat,half,areas,lines,note]=row
     return {row,kind,rank,certainty,tint:kind==='j'&&areas.length?quarters[quarter++%quarters.length]:null,name:[en,de],points:[lon,lat],half,
-      areas:areas.map(r=>shape(r,unit)).map(a=>soft&&kind==='g'?rounded(a):a),lines:lines.map(r=>shape(r,unit)),
+      areas:areas.map(r=>flat(r,unit)),lines:lines.map(r=>flat(r,unit)),
       about:{names:[en,de],dates:spell(from,to),text:[0,1].map(i=>[what[kind][i],sure[certainty]?.[i],note?.[i]].filter(Boolean).join(' · ')),colour:fills[kind]||ink.wall}}
-  }).sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind))
+  }),straight).map(item=>({...item,areas:item.areas.map(outline),lines:item.lines.map(outline)})).sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind))
 }
 // Where the remains of sites.txt lie.
 const ancient=[-12,20,50,58]
@@ -238,7 +268,8 @@ const old=(years)=>!years||years[0]<=640&&years[1]>=-2500
 
 export function plans(draw){
   const files={},at=[0,0,0]
-  let sites
+  // The city or site whose development is open: {plan, year, since}, see src/cityStages.js.
+  let sites,stage=null
   // Each file is asked for once and drawn when it is there.
   function file(name,prepare,get=()=>read('plans/'+name)){
     if(!(name in files)){
@@ -247,13 +278,13 @@ export function plans(draw){
     }
     return files[name]
   }
-  // The grounds of the Egyptian plans are drawn by hand with few corners, which would show close up.
-  const city=(data,soft)=>({items:unpack(data.items,data.unit,soft),ruins:data.ruins.map(([years,rings,walls])=>({years:[0,0,...years],rings:rings.flat().map(r=>shape(r,1e6)),walls:walls.map(w=>shape(w,1e6))}))})
+  const city=(data,{box,straight})=>({cut:cutAt(data,box),items:unpack(data.items,data.unit,straight),ruins:data.ruins.map(([years,rings,walls])=>({years:[0,0,...years],rings:rings.flat().map(r=>shape(r,1e6)),walls:walls.map(w=>shape(w,1e6))}))})
   const cell=data=>data.map(site=>({items:unpack(site.items),ruins:[{years:[],rings:[],walls:site.walls.map(w=>shape(w,1e6))}],plain:site.plain.map(([kind,rings])=>({kind,rings:rings.map(r=>shape(r,1e6))}))}))
   const sizeOf=view=>view.projection.scale()*Math.PI/180
   // The city whose plan fills the view.
   function here(view){
     if(sizeOf(view)<near)return null
+    if(stage&&!stage.plan.site&&within(stage.plan.box,view.lon,view.lat,.02))return {...cities.find(c=>c.id===stage.plan.id),year:stage.year,since:stage.since}
     // Two plans of one place, such as Aquincum and Budapest, follow each other.
     const beside=by=>cities.find(c=>within(c.box,view.lon,view.lat,by)&&yearShown(c,view.years)!==null),found=beside(0)||beside(.02)
     return found?{...found,year:yearShown(found,view.years)}:null
@@ -263,8 +294,15 @@ export function plans(draw){
     const size=sizeOf(view),years=view.years||[-Infinity,640]
     if(size<near||years[0]>640||!within(egyptBox,view.lon,view.lat))return []
     const wide=Math.hypot(view.w,view.h)/2/size,k=Math.cos(view.lat*Math.PI/180)
-    return (file('egypt',data=>data.map(site=>({...site,items:unpack(site.items)})),sitesOfEgypt)||[])
-      .filter(({at:[lon,lat],reach})=>Math.hypot((lon-view.lon)*k,lat-view.lat)<wide+reach).map(site=>({...site,ruins:[],years}))
+    return (file('egypt',data=>data.map(site=>({...site,plan:planOfSite(site),items:unpack(site.items)})),sitesOfEgypt)||[])
+      .filter(({at:[lon,lat],reach})=>Math.hypot((lon-view.lon)*k,lat-view.lat)<wide+reach).map(site=>({...site,ruins:[],...stage?.plan.site===site.name[0]?{years:[stage.year,stage.year],since:stage.since}:{years}}))
+  }
+  // The plan whose development can be shown here: the city, or else the nearest site of Egypt.
+  function nearest(view){
+    const city=here(view)
+    if(city||sizeOf(view)<few*500)return city
+    const far=({at:[lon,lat]})=>Math.hypot(lon-view.lon,lat-view.lat),[site]=temples(view).sort((a,b)=>far(a)-far(b))
+    return site&&far(site)<site.reach+.005?site.plan:null
   }
   // Whether something is drawn here with its dates, so that a map leaves out its own undated outline.
   function covers(view){
@@ -272,11 +310,12 @@ export function plans(draw){
     return ([lon,lat])=>Boolean(city&&within(city.box,lon,lat)||found.some(({points:[x,y],half})=>Math.hypot(x-lon,y-lat)<Math.min(half,3e-4)))
   }
   const shown=({row},{year,years})=>years?stands(row,...years):year===undefined||stands(row,year)
+  const added=(item,part)=>item.row[2]!==null&&item.row[2]>part.since&&shown(item,part)
   function scene(view){
     const size=sizeOf(view),list=temples(view)
     const main=here(view)
     if(size<near/3||!main&&!within(ancient,view.lon,view.lat))return list
-    if(main){const data=file(main.id,data=>city(data,main.region==='egypt'&&main.id!=='alexandria'));if(data)list.push({...data,year:main.year,city:main})}
+    if(main){const data=file(main.id,data=>city(data,main));if(data)list.push({...data,year:main.year,since:main.since,city:main})}
     if(!old(view.years)||size<near||!within(ancient,view.lon,view.lat))return list
     sites=file('map',data=>data.sites.map(([name,other,lon,lat,radius,cell,index])=>({name,other,points:[lon,lat],reach:radius/111195,cell,index})))
     const wide=Math.hypot(view.w,view.h)/2/size
@@ -288,9 +327,13 @@ export function plans(draw){
     }
     return list
   }
-  function base(ctx,view){
-    const list=scene(view)
-    if(!list.length)return
+  function base(screen,view){
+    const list=scene(view),city=list.filter(part=>part.city),others=list.filter(part=>!part.city)
+    // Rivers and suburbs go on beyond a plan, so it fades out at its border.
+    if(city.length){const {ctx,finish}=softFrame(screen,view,city[0].city.box,city[0].cut);paint(ctx,view,city);finish()}
+    if(others.length)paint(screen,view,others)
+  }
+  function paint(ctx,view,list){
     const {size,seen,line,ring,place}=begin(ctx,view),solid=strength(view.alpha),fade=Math.min(1,(size-near)/1200+.25)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
@@ -302,20 +345,6 @@ export function plans(draw){
       return true
     }
     const solidLine=item=>line(item,true)
-    // The river goes on beyond a plan, so its cut edges get no shore.
-    const shoreIn=city=>{
-      if(!city)return stroke(ink.shore,.8)
-      const [west,south,east,north]=city.box,by=2.5/size
-      ctx.save()
-      const outline=new Path2D()
-      for(const [i,p] of [[west+by,south+by],[east-by,south+by],[east-by,north-by],[west+by,north-by]].entries()){
-        place(vectors({points:p},view.globe),0,at)
-        outline[i?'lineTo':'moveTo'](at[0],at[1])
-      }
-      ctx.clip(outline)
-      stroke(ink.shore,.8)
-      ctx.restore()
-    }
     const stroke=(colour,width,opacity=1)=>{ctx.globalAlpha=solid*fade*opacity;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.stroke()}
     const fill=(colour,opacity)=>{ctx.globalAlpha=solid*fade*opacity;ctx.fillStyle=colour;ctx.fill('evenodd')}
     // Metres on the screen, for streets and walls.
@@ -339,17 +368,20 @@ export function plans(draw){
         // Remains without a name lie on the ground and below the monuments.
         if(bare&&order.indexOf(kind)>order.indexOf('r'))remains()
         ctx.setLineDash(certainty===2?[5,4]:[])
+        // What a stage of the development adds stands out.
+        const late=part.since!=null&&added(item,part)
         if(areas.length&&trace(areas,ring)){
           if(kind==='g'){fill(ink.ground,.9);stroke(ink.edge,1,.7)}
           else if(kind==='h'){
             // Water that the sea of the map continues has lines where its shores are.
             fill(ink.water,1)
-            if(!lines.length)shoreIn(city)
+            if(!lines.length)stroke(ink.shore,.8)
           }else if(kind==='j')fill(item.tint,.3)
           else if(kind==='i'){fill(ink.ground,item.name[0]?.95:1);if(item.name[0])stroke(ink.edge,1)}
           else if(kind==='v'){fill(fills.v,.34);stroke(fills.v,1.2,.8)}
           else if(kind==='w')stroke(ink.wall,Math.max(1.2,Math.min(5,3*metre)))
           else{fill(fills[kind],['a','o'].includes(kind)?.6:[.9,.72,.45][certainty]);if(!'kdc'.includes(kind))stroke(ink.text,edge,certainty===2?.7:1)}
+          if(late)stroke(ink.fresh,'gj'.includes(kind)?1.6:2.6)
           // The edges that rise to the top of a pyramid.
           if(kind==='p'&&size>5000){
             ctx.beginPath()
@@ -373,6 +405,7 @@ export function plans(draw){
           else if(kind==='w'){stroke(ink.halo,Math.max(3,Math.min(9,6*metre)),.8);stroke(ink.wall,wallWide(metre))}
           else if(kind==='e')stroke(ink.rail,Math.max(.8,Math.min(2.6,2*metre)),.75)
           else stroke(ink.stone,Math.max(1.2,Math.min(4,3*metre)))
+          if(late)stroke(ink.fresh,kind==='r'?Math.max(1.2,streetWide(item.rank,metre)*.4):2)
         }
       }
       ctx.setLineDash([])
@@ -403,8 +436,16 @@ export function plans(draw){
       })
     }
     const names=[]
-    for(const part of list)for(const item of part.items)if(item.name[german]&&size>=steps[item.rank]&&shown(item,part))names.push(item)
-    names.sort((a,b)=>a.rank-b.rank||b.half-a.half)
+    // What is new in a stage of the development is named first, and from further away.
+    const fresh=new Set()
+    for(const part of list)for(const item of part.items){
+      if(!item.name[german]||!shown(item,part))continue
+      const late=part.since!=null&&added(item,part)
+      if(size<steps[item.rank]*(late?.4:1))continue
+      if(late)fresh.add(item)
+      names.push(item)
+    }
+    names.sort((a,b)=>fresh.has(b)-fresh.has(a)||a.rank-b.rank||b.half-a.half)
     // The name of an event at the same place says enough.
     const said=new Set(boxes.map(box=>box.text).filter(Boolean))
     for(const item of names){
@@ -485,5 +526,5 @@ export function plans(draw){
       fill()
     }
   }
-  return {base,places,controls,here,covers}
+  return {base,places,controls,here,covers,nearest,setStage(next){stage=next}}
 }

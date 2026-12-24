@@ -60,7 +60,7 @@ export function persiaMap(draw){
       ctx.globalAlpha=alpha*.62;ctx.fillStyle=tints[r.tint];ctx.fill('evenodd')
       ctx.globalAlpha=solid*.7*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=1;ctx.stroke()
     })
-    if(during(map.road,[shown.from,shown.to])&&size>9&&seen(map.road)){
+    if(!view.noRoads&&during(map.road,[shown.from,shown.to])&&size>9&&seen(map.road)){
       tappable(view,map.road.about,{lines:[map.road]})
       ctx.beginPath()
       line(map.road)

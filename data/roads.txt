@@ -1,0 +1,330 @@
+# Roads of Europe that no open data set maps, listed by hand from the page named with each.
+# scripts/roads.py joins them with the surveyed networks into public/roads.
+#
+#   = English name | German name
+#   period  p prehistoric, r Roman, m Middle Ages and early modern, c post roads and paved highways,
+#           then the first and last year in which the map shows the road
+#   state   English | German: what remains of it, as far as the source says. Leave out if it says nothing.
+#   surface English | German: the surface in its time. Leave out if the source says nothing.
+#   fact    English | German
+#   source  page | who
+#   via     Stop lon,lat; Stop lon,lat ... The line joins the stops and is not the surveyed course.
+#           "at" instead of via marks one place, where only a short stretch is known.
+#   along   m or r: between the stops the line follows the medieval or Roman roads of the data where they lead there.
+
+= Ox Road, Hærvejen | Ochsenweg, Hærvejen
+period p -1700 1850
+surface Mostly unpaved, only difficult places were paved | Meist unbefestigt, nur schwierige Stellen gepflastert
+state Hollow ways and wheel ruts survive in places, and stretches with earth banks near Kropperbusch | Hohlwege und Radspuren sind stellenweise erhalten, bei Kropperbusch auch Abschnitte mit Knicks
+fact In use since the Bronze Age, later by pilgrims, armies and cattle drovers | Seit der Bronzezeit genutzt, später von Pilgern, Heeren und Viehtreibern
+source https://haithabu-danewerk.de/en/being-world-heritage/sections-and-places/ox-road/ | World Heritage Haithabu and Danevirke
+along m
+via Viborg 9.40,56.45; Nørre Snede 9.40,55.96; Jelling 9.42,55.76; Bække 9.14,55.57; Vejen 9.14,55.48; Rødekro 9.34,55.07; Bov 9.38,54.83; Danevirke 9.49,54.48; Kropp 9.51,54.41; Rendsburg 9.66,54.30; Itzehoe 9.52,53.92; Wedel 9.70,53.58
+
+= Sweet Track | Sweet Track
+period p -3807 -3700
+surface Split oak planks on crossed poles | Eichenbohlen auf gekreuzten Pfählen
+state Preserved in wet peat | Im nassen Torf erhalten
+fact About 2 km of plank walk across the Somerset Levels, felled in 3807 or 3806 BCE | Rund 2 km Bohlensteg durch die Somerset Levels, Holz gefällt 3807 oder 3806 v. Chr.
+source https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/trackways-and-boats | Ancient Europe, Encyclopedia.com
+at Shapwick 2.826W,51.164
+
+= Corlea Trackway | Bohlenweg von Corlea
+period p -148 -100
+surface Oak sleepers on long runners | Eichenschwellen auf Längshölzern
+fact Built in 148 BCE, the first Iron Age trackway known from Irish bogs | 148 v. Chr. gebaut, der erste bekannte eisenzeitliche Bohlenweg in irischen Mooren
+source https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/trackways-and-boats | Ancient Europe, Encyclopedia.com
+at Corlea 7.847W,53.613
+
+= Bronze Age road of barrows | Bronzezeitlicher Weg der Grabhügel
+period p -1700 -1100
+state The road itself is not visible. About 560 barrows beside it are protected, up to 1,300 are ploughed over | Der Weg selbst ist nicht sichtbar. Rund 560 Grabhügel daran sind geschützt, bis zu 1.300 überpflügt
+fact A line of burial mounds from the North Sea to the country east of Viborg marks it | Eine Reihe von Grabhügeln von der Nordsee bis östlich von Viborg zeigt ihn an
+source https://slks.dk/fileadmin/user_upload/0_SLKS/Dokumenter/Fortidsminder_Diger/DOIL/DOIL_II_Fase_2_1_Kilen.pdf | Danish Agency for Culture and Palaces
+via Harboøre 8.18,56.62; Kilen 8.57,56.50; Viborg 9.40,56.45
+
+= Amber Road north of the Danube | Bernsteinstraße nördlich der Donau
+period p -600 500
+state No Roman paving north of the Danube. Timber causeways were found near the Vistula delta | Nördlich der Donau kein römisches Pflaster. Am Weichseldelta wurden Holzdämme gefunden
+fact A corridor of trade rather than one road, known from finds of amber and Roman goods | Eher ein Handelskorridor als eine Straße, bekannt durch Funde von Bernstein und römischen Waren
+source https://zurnalai.vu.lt/archaeologia-lituana/article/download/5132/3389/3937 | Archaeologia Lituana
+via Carnuntum 16.86,48.11; Moravian Gate 17.72,49.55; Wrocław 17.03,51.11; Kalisz 18.09,51.76; Bągart 19.28,53.98
+
+= The Ridgeway | The Ridgeway
+period m 903 1850
+surface Chalk track without paving | Unbefestigter Kreideweg
+state Still walked as a National Trail | Heute noch als National Trail begangen
+fact Often called Britain's oldest road, but no written record is older than charters from 903 | Oft Britanniens älteste Straße genannt, doch erst Urkunden ab 903 nennen sie
+source https://nationaltrail.co.uk/en_GB/?p=207068 | National Trails
+via Overton Hill 1.83W,51.41; Barbury Castle 1.79W,51.48; Uffington 1.57W,51.575; Goring 1.13W,51.52; Watlington 1.00W,51.64; Ivinghoe Beacon 0.605W,51.84
+
+= Via Egnatia, later Sol Kol | Via Egnatia, später Sol Kol
+period m 500 1850
+surface Roman stone paving, later repaired | Römisches Steinpflaster, später ausgebessert
+state Roman paving is visible near Philippi, Kavala, Mesti and Traianoupoli. The way from Tirana to Elbasan was steep and narrow in 1591 | Römisches Pflaster ist bei Philippi, Kavala, Mesti und Traianopolis zu sehen. Der Weg von Tirana nach Elbasan war 1591 steil und eng
+fact The western part was given up from the 7th century. The Ottomans revived the road as the left arm of their roads in Europe | Der Westteil wurde ab dem 7. Jahrhundert aufgegeben. Die Osmanen belebten die Straße als linken Arm ihrer Wege in Europa
+source https://culturalegnatia.culture.gov.gr/en/the-via-egnatia-through-the-ages/ | Greek Ministry of Culture
+along r
+via Durrës 19.45,41.32; Elbasan 20.08,41.11; Ohrid 20.80,41.12; Bitola 21.33,41.03; Florina 21.41,40.78; Edessa 22.05,40.80; Giannitsa 22.41,40.79; Thessaloniki 22.94,40.64; Rentina 23.62,40.66; Kavala 24.41,40.94; Komotini 25.40,41.12; Makri 25.74,40.85; Ipsala 26.38,40.92; Tekirdağ 27.51,40.98; Istanbul 28.96,41.01
+
+= Imperial Road to Constantinople | Heerstraße nach Konstantinopel
+period m 500 1870
+fact The Roman Via Militaris. Crusaders and Ottoman armies marched along it | Die römische Via Militaris. Kreuzfahrer und osmanische Heere zogen auf ihr
+source https://core.ac.uk/download/212687427.pdf | thesis on the Via Militaris, CORE
+along r
+via Belgrade 20.46,44.82; Smederevo 20.93,44.66; Ćuprija 21.37,43.93; Niš 21.90,43.32; Pirot 22.59,43.15; Sofia 23.32,42.70; Pazardzhik 24.33,42.19; Plovdiv 24.75,42.15; Harmanli 25.90,41.93; Edirne 26.56,41.68; Lüleburgaz 27.36,41.40; Çorlu 27.80,41.16; Silivri 28.25,41.07; Istanbul 28.96,41.01
+
+= Dubrovnik caravan road | Karawanenstraße von Dubrovnik
+period m 1150 1800
+surface Rocky bridle paths, cobbled near fortresses and markets | Felsige Saumpfade, bei Burgen und Märkten gepflastert
+state About 6 km of cobbles were reported at Kaćevo and 50 m near Gradina | Rund 6 km Pflaster sind bei Kaćevo belegt, 50 m bei Gradina
+fact Caravans took it from the Adriatic to the heart of Serbia | Karawanen zogen auf ihr von der Adria ins Herz Serbiens
+source https://istrazivanja.ff.uns.ac.rs/index.php/istr/article/download/2207/2229 | Istraživanja, University of Novi Sad
+via Dubrovnik 18.09,42.65; Trebinje 18.34,42.71; Bileća 18.43,42.87; Gacko 18.54,43.17; Tjentište 18.69,43.35; Foča 18.78,43.51; Pljevlja 19.36,43.36; Prijepolje 19.65,43.39; Sjenica 20.00,43.27; Novi Pazar 20.51,43.14
+
+= Road from Buda to the lower Danube | Straße von Buda zur unteren Donau
+period m 1300 1830
+fact Trade road from central Europe through Transylvania and Wallachia towards Constantinople | Handelsstraße von Mitteleuropa durch Siebenbürgen und die Walachei nach Konstantinopel
+source https://muse.jhu.edu/books/9781935603580/9781935603580-11.pdf | Project MUSE
+via Buda 19.04,47.50; Oradea 21.92,47.06; Cluj 23.59,46.77; Brașov 25.59,45.65; Câmpulung 25.05,45.27; Târgoviște 25.46,44.93; Bucharest 26.10,44.43; Giurgiu 25.97,43.90
+
+= Moldavian road | Moldauische Straße
+period m 1350 1830
+fact Trade road from Poland. It first followed the Dniester and later turned to Suceava and Iași | Handelsstraße aus Polen. Sie folgte erst dem Dnister und führte später über Suceava und Iași
+source https://muse.jhu.edu/books/9781935603580/9781935603580-11.pdf | Project MUSE
+via Lviv 24.03,49.84; Suceava 26.25,47.64; Iași 27.59,47.16
+
+= Road over the Oituz pass | Straße über den Oituz-Pass
+period m 1350 1830
+fact Joined Moldavia and Transylvania | Verband die Moldau mit Siebenbürgen
+source https://muse.jhu.edu/books/9781935603580/9781935603580-11.pdf | Project MUSE
+via Suceava 26.25,47.64; Bacău 26.91,46.57; Oituz 26.44,46.12; Brașov 25.59,45.65
+
+= Via Regia in Ukraine | Via Regia in der Ukraine
+period m 1000 1914
+surface Strengthened with limestone in places | Stellenweise mit Kalkstein befestigt
+state Towns along it had to maintain it and took tolls from the 15th to the 17th century | Die Städte an der Straße unterhielten sie vom 15. bis 17. Jahrhundert und nahmen dafür Zoll
+source https://via-regia.org/bibliothek/Woitowitsch.VIA.REGIA.Ukr.dt.pdf | Via Regia, Cultural Route of the Council of Europe
+via Kyiv 30.52,50.45; Zhytomyr 28.66,50.25; Zviahel 27.62,50.59; Korets 27.16,50.62; Ostroh 26.52,50.33; Rivne 26.25,50.62; Lutsk 25.32,50.75; Dubno 25.74,50.42; Brody 25.15,50.08; Busk 24.61,49.97; Lviv 24.03,49.84; Horodok 23.65,49.78; Przemyśl 22.77,49.78; Jarosław 22.68,50.02; Kraków 19.94,50.06
+
+= Black Trail | Schwarzer Weg
+period m 1450 1700
+surface Open steppe without a built road | Offene Steppe ohne gebaute Straße
+fact Way of the Crimean Tatars on their raids into Poland and Ukraine, and of traders | Weg der Krimtataren auf ihren Zügen nach Polen und in die Ukraine und der Händler
+source https://via-regia.org/bibliothek/Schwarzer.Weg.pdf | Via Regia, Cultural Route of the Council of Europe
+via Perekop 33.69,46.16; Uman 30.22,48.75; Ternopil 25.59,49.55; Lviv 24.03,49.84
+
+= Moscow–Saint Petersburg highway | Chaussee Moskau–Sankt Petersburg
+period c 1712 1917
+surface Earth and logs across bogs, from 1834 stone and gravel | Erde und Knüppel über Moore, ab 1834 Stein und Kies
+state Followed largely by today's road M10. In the old days some stretches were impassable for carts in summer | Heute folgt ihr großenteils die Straße M10. Früher waren Abschnitte im Sommer für Karren unpassierbar
+fact Peter the Great ordered it. The paved highway was completed in 1834 | Peter der Große ordnete sie an. Die befestigte Chaussee war 1834 fertig
+source https://www.gw2ru.com/travel/3783-moscow-petersburg-route-time | Gateway to Russia
+via Moscow 37.62,55.75; Klin 36.73,56.33; Tver 35.91,56.86; Torzhok 34.96,57.04; Vyshny Volochyok 34.56,57.59; Valdai 33.25,57.98; Novgorod 31.27,58.52; Saint Petersburg 30.32,59.94
+
+= Moscow–Nizhny Novgorod highway | Chaussee Moskau–Nischni Nowgorod
+period c 1834 1917
+surface Planned as a paved highway | Als befestigte Chaussee geplant
+fact One of the six main roads of the empire in the rules of 1833 and 1834 | Eine der sechs Hauptstraßen des Reiches in den Regeln von 1833 und 1834
+source https://www.sjsutst.polsl.pl/archives/2018/vol100/165_SJSUTST100_2018_Rutkowski.pdf | Rutkowski 2018, Silesian University of Technology
+via Moscow 37.62,55.75; Vladimir 40.41,56.13; Nizhny Novgorod 44.00,56.33
+
+= Moscow–Smolensk–Brest highway | Chaussee Moskau–Smolensk–Brest
+period c 1834 1917
+surface Planned as a paved highway | Als befestigte Chaussee geplant
+fact One of the six main roads of the empire in the rules of 1833 and 1834 | Eine der sechs Hauptstraßen des Reiches in den Regeln von 1833 und 1834
+source https://www.sjsutst.polsl.pl/archives/2018/vol100/165_SJSUTST100_2018_Rutkowski.pdf | Rutkowski 2018, Silesian University of Technology
+via Moscow 37.62,55.75; Gzhatsk 34.99,55.55; Smolensk 32.05,54.78; Mogilev 30.34,53.91; Brest 23.69,52.10
+
+= Saint Petersburg–Riga road | Straße Sankt Petersburg–Riga
+period c 1834 1917
+surface Planned as a paved highway | Als befestigte Chaussee geplant
+fact One of the six main roads of the empire in the rules of 1833 and 1834 | Eine der sechs Hauptstraßen des Reiches in den Regeln von 1833 und 1834
+source https://www.sjsutst.polsl.pl/archives/2018/vol100/165_SJSUTST100_2018_Rutkowski.pdf | Rutkowski 2018, Silesian University of Technology
+via Saint Petersburg 30.32,59.94; Narva 28.19,59.38; Tartu 26.72,58.38; Riga 24.11,56.95
+
+= Saint Petersburg–Kaunas highway | Chaussee Sankt Petersburg–Kaunas
+period c 1834 1917
+surface Planned as a paved highway | Als befestigte Chaussee geplant
+state In the first stage of construction in 1834 | 1834 im ersten Bauabschnitt
+source https://www.sjsutst.polsl.pl/archives/2018/vol100/165_SJSUTST100_2018_Rutkowski.pdf | Rutkowski 2018, Silesian University of Technology
+via Saint Petersburg 30.32,59.94; Pskov 28.33,57.82; Daugavpils 26.53,55.87; Kaunas 23.90,54.90
+
+= Moscow–Kyiv–Radyvyliv road | Straße Moskau–Kyjiw–Radywyliw
+period c 1834 1917
+surface Great road kept by the provinces, partly plain earth | Große Straße in der Pflicht der Provinzen, teils bloße Erde
+source https://www.sjsutst.polsl.pl/archives/2018/vol100/165_SJSUTST100_2018_Rutkowski.pdf | Rutkowski 2018, Silesian University of Technology
+via Moscow 37.62,55.75; Tula 37.62,54.19; Orel 36.08,52.97; Nizhyn 31.88,51.05; Kyiv 30.52,50.45; Zhytomyr 28.66,50.25; Dubno 25.74,50.42; Radyvyliv 25.25,50.13
+
+= Kursk–Odesa road | Straße Kursk–Odessa
+period c 1834 1917
+surface On the steppe left in its natural state | In der Steppe im natürlichen Zustand belassen
+source https://www.sjsutst.polsl.pl/archives/2018/vol100/165_SJSUTST100_2018_Rutkowski.pdf | Rutkowski 2018, Silesian University of Technology
+via Kursk 36.19,51.73; Kharkiv 36.23,49.99; Poltava 34.55,49.59; Kremenchuk 33.42,49.07; Odesa 30.73,46.48
+
+= Moscow–Yaroslavl road | Straße Moskau–Jaroslawl
+period c 1834 1917
+surface Great road kept by the provinces | Große Straße in der Pflicht der Provinzen
+source https://www.sjsutst.polsl.pl/archives/2018/vol100/165_SJSUTST100_2018_Rutkowski.pdf | Rutkowski 2018, Silesian University of Technology
+via Moscow 37.62,55.75; Yaroslavl 39.89,57.63
+
+= Riga–Tauragė road | Straße Riga–Tauragė
+period c 1834 1917
+surface Great road kept by the provinces | Große Straße in der Pflicht der Provinzen
+source https://www.sjsutst.polsl.pl/archives/2018/vol100/165_SJSUTST100_2018_Rutkowski.pdf | Rutkowski 2018, Silesian University of Technology
+via Riga 24.11,56.95; Šiauliai 23.31,55.93; Tauragė 22.29,55.25
+
+= Royal road over Filefjell | Königsstraße über das Filefjell
+period c 1790 1850
+surface Fill between stone side walls, with stone culverts | Schüttung zwischen steinernen Seitenmauern, mit Steindurchlässen
+state Galdane is largely preserved and was restored in 2013–2016. Vindhella of 1806 survives in fragments | Galdane ist weitgehend erhalten und wurde 2013–2016 restauriert. Vindhella von 1806 ist in Resten erhalten
+fact First carriage road between Oslo and Bergen, straight over steep ground. Galdane was built in 1796 | Erste Fahrstraße zwischen Oslo und Bergen, gerade über steiles Gelände. Galdane wurde 1796 gebaut
+source https://riksantikvaren.no/content/uploads/2021/12/Vedlegg-29.25-Bergenske-kongeveg.pdf | Riksantikvaren
+via Oslo 10.75,59.91; Tingelstad 10.52,60.40; Bagn 9.56,60.82; Fagernes 9.24,60.99; Vang 8.57,61.12; Borgund 7.81,61.05; Lærdalsøyri 7.48,61.10
+
+= Royal road over Dovrefjell | Königsstraße über das Dovrefjell
+period m 1100 1860
+state Some stretches were still poor in 1723, when the journey by chaise took about 16 days | Abschnitte waren noch 1723 schlecht, als die Reise im Wagen etwa 16 Tage dauerte
+fact The road from Oslo to Trondheim, earlier the way of the pilgrims to Saint Olaf | Der Weg von Oslo nach Trondheim, früher die Straße der Pilger zum heiligen Olav
+source https://lokalhistoriewiki.no/wiki/Kongeveger_i_Norge | Norwegian Institute of Local History
+via Oslo 10.75,59.91; Eidsvoll 11.26,60.33; Hamar 11.07,60.79; Lillehammer 10.47,61.12; Dovre 9.25,61.99; Oppdal 9.69,62.59; Soknedal 10.19,62.95; Melhus 10.28,63.29; Trondheim 10.40,63.43
+
+= Fredrikshald road | Königsstraße nach Fredrikshald
+period c 1739 1860
+fact Fit for carriages by about 1739 | Um 1739 mit Wagen befahrbar
+source https://lokalhistoriewiki.no/wiki/Kongeveger_i_Norge | Norwegian Institute of Local History
+via Oslo 10.75,59.91; Moss 10.66,59.43; Svinesund 11.27,59.10; Halden 11.39,59.12
+
+= Silver road of Kongsberg | Silberstraße von Kongsberg
+period m 1624 1860
+state The stone bridge Smedbrua, one of Norway's oldest vaulted bridges, survives | Die Steinbrücke Smedbrua, eine der ältesten Gewölbebrücken Norwegens, ist erhalten
+fact Built from 1624 under Christian IV to bring silver from the mines to Hokksund | Ab 1624 unter Christian IV. gebaut, um Silber aus den Gruben nach Hokksund zu bringen
+source https://lokalhistoriewiki.no/wiki/Kongeveger_i_Norge | Norwegian Institute of Local History
+via Kongsberg 9.65,59.67; Hokksund 9.91,59.77
+
+= Eriksgata | Eriksgata
+period m 1000 1450
+surface A firm base with sand near Anundshög, and a ford over the stream | Fester Untergrund mit Sand bei Anundshög und eine Furt durch den Bach
+state The hollow way at Anundshög is one of its few remains | Der Hohlweg bei Anundshög ist einer der wenigen Reste
+fact Every new king of the Swedes had to ride around his realm on it, around lake Vättern and back to Uppsala | Jeder neue König der Schweden musste auf ihr um den Vättern und zurück nach Uppsala reiten
+source https://anundshog.se/spraksidor/english/explore/theeriksgata.4.18a7cdc416d6d4515e255ce3.html | Anundshög, City of Västerås
+along m
+via Uppsala 17.64,59.86; Strängnäs 17.03,59.38; Linköping 15.62,58.41; Jönköping 14.16,57.78; Skara 13.44,58.39; Örebro 15.21,59.27; Anundshög 16.65,59.63; Uppsala 17.64,59.86
+
+= Kjalvegur | Kjalvegur
+period m 900 1800
+surface Unbuilt riding track over lava and gravel | Ungebauter Reitweg über Lava und Schotter
+state Little used from the 17th century on and marked again later | Ab dem 17. Jahrhundert kaum genutzt und später neu markiert
+fact Probably the main way between the north and south of Iceland, taken to the assembly at Þingvellir | Wohl der Hauptweg zwischen Nord- und Südisland, genutzt zur Versammlung in Þingvellir
+source https://ust.is/english/visiting-iceland/protected-areas/north-west/hveravellir-in-kjolur/culture-and-history | Environment Agency of Iceland
+via Svartá 19.75W,65.30; Hveravellir 19.55W,64.87; Hvítárvatn 19.75W,64.60; Gullfoss 20.12W,64.33; Þingvellir 21.12W,64.26
+
+= Vienna–Trieste road | Triester Straße
+period c 1728 1857
+state The steep ramp of the Semmering was replaced by a new line in 1841 | Die steile Rampe des Semmerings wurde 1841 durch eine neue Trasse ersetzt
+fact About 550 km. The Semmering, first named as fit for carts in 1368, was improved in 1728 to a slope of about 16 percent | Rund 550 km. Der 1368 zuerst als fahrbar genannte Semmering wurde 1728 mit etwa 16 Prozent Steigung ausgebaut
+source https://opac.geologie.ac.at/ais312/dokumente/NOE_Denkmalpflege_029_S_16-19.pdf | Denkmalpflege in Niederösterreich
+via Vienna 16.37,48.21; Wiener Neustadt 16.24,47.81; Semmering 15.83,47.63; Mürzzuschlag 15.67,47.61; Bruck an der Mur 15.27,47.41; Graz 15.44,47.07; Maribor 15.65,46.56; Celje 15.27,46.23; Ljubljana 14.51,46.05; Postojna 14.21,45.78; Trieste 13.77,45.65
+
+= Karolina | Karolinenstraße
+period c 1727 1811
+state Too narrow for heavy traffic. An obelisk in Rijeka marks its start | Zu eng für schweren Verkehr. Ein Obelisk in Rijeka zeigt den Anfang
+fact Opened in 1727 between Karlovac and the ports of Rijeka and Bakar | 1727 zwischen Karlovac und den Häfen Rijeka und Bakar eröffnet
+source https://www.novilist.hr/uncategorized/karolini-jozefini-i-lujzijani-graditelji-se-dive-jos-i-danas/ | Novi list
+via Rijeka 14.44,45.33; Bakar 14.54,45.31; Fužine 14.71,45.31; Ravna Gora 14.95,45.38; Vrbovsko 15.08,45.37; Bosiljevo 15.29,45.41; Karlovac 15.55,45.49
+
+= Josephina | Josephinische Straße
+period c 1779 1900
+surface Macadam | Schotterdecke
+state Milestones, bridges, the gate at Senj and an obelisk in Karlovac survive | Meilensteine, Brücken, das Tor in Senj und ein Obelisk in Karlovac sind erhalten
+fact About 100 km over the Kapela and the Vratnik pass, with slopes of more than 20 percent, built 1775–1779 | Rund 100 km über die Kapela und den Vratnik mit Steigungen von über 20 Prozent, gebaut 1775–1779
+source https://www.novilist.hr/uncategorized/karolini-jozefini-i-lujzijani-graditelji-se-dive-jos-i-danas/ | Novi list
+via Karlovac 15.55,45.49; Josipdol 15.28,45.19; Brinje 15.13,45.00; Vratnik 14.98,44.98; Senj 14.90,44.99
+
+= Lujzijana | Louisenstraße
+period c 1811 1900
+surface Macadam, 8.2 m wide, slopes mostly up to 4 percent | Schotterdecke, 8,2 m breit, meist höchstens 4 Prozent Steigung
+state Milestones, the cutting at Banska vrata and an old bridge in the Lokve reservoir survive | Meilensteine, der Einschnitt Banska vrata und eine alte Brücke im Stausee von Lokve sind erhalten
+fact About 134 km, built 1803–1811 | Rund 134 km, gebaut 1803–1811
+source https://www.novilist.hr/uncategorized/karolini-jozefini-i-lujzijani-graditelji-se-dive-jos-i-danas/ | Novi list
+via Rijeka 14.44,45.33; Banska vrata 14.68,45.42; Delnice 14.80,45.40; Skrad 14.91,45.43; Severin na Kupi 15.17,45.43; Karlovac 15.55,45.49
+
+= Simplon road | Simplonstraße
+period c 1805 1950
+fact First engineered road over the Swiss Alps, built 1800–1805 on Napoleon's orders | Erste Kunststraße über die Schweizer Alpen, 1800–1805 auf Befehl Napoleons gebaut
+source https://hls-dhs-dss.ch/de/articles/007963/ | Historical Dictionary of Switzerland
+via Brig 7.99,46.32; Simplon pass 8.03,46.25; Gondo 8.14,46.20; Domodossola 8.29,46.12
+
+= Gotthard way | Gotthardweg
+period m 1220 1830
+surface Mule track | Saumweg
+fact The gorge of the Schöllenen was opened between 1218 and 1230 | Die Schöllenenschlucht wurde zwischen 1218 und 1230 erschlossen
+source https://hls-dhs-dss.ch/de/articles/007963/ | Historical Dictionary of Switzerland
+via Flüelen 8.62,46.90; Göschenen 8.59,46.67; Andermatt 8.59,46.64; Gotthard pass 8.57,46.56; Airolo 8.61,46.53; Bellinzona 9.02,46.19
+
+= Gotthard road | Gotthardstraße
+period c 1830 1950
+fact The carriage road was opened in 1830 | Die Fahrstraße wurde 1830 eröffnet
+source https://hls-dhs-dss.ch/de/articles/007963/ | Historical Dictionary of Switzerland
+via Flüelen 8.62,46.90; Göschenen 8.59,46.67; Andermatt 8.59,46.64; Gotthard pass 8.57,46.56; Airolo 8.61,46.53; Bellinzona 9.02,46.19
+
+= Septimer way | Septimerweg
+period m 800 1820
+surface Mule track | Saumweg
+fact Main way from Chur to Italy since Carolingian times | Seit karolingischer Zeit ein Hauptweg von Chur nach Italien
+source https://hls-dhs-dss.ch/de/articles/007963/ | Historical Dictionary of Switzerland
+via Chur 9.53,46.85; Tiefencastel 9.58,46.66; Bivio 9.65,46.47; Septimer pass 9.64,46.42; Casaccia 9.67,46.39; Chiavenna 9.40,46.32
+
+= Splügen road | Splügenstraße
+period c 1823 1950
+fact Built 1818–1823 with the road over the San Bernardino | 1818–1823 zusammen mit der Straße über den San Bernardino gebaut
+source https://hls-dhs-dss.ch/de/articles/007963/ | Historical Dictionary of Switzerland
+via Chur 9.53,46.85; Thusis 9.44,46.70; Splügen 9.32,46.55; Splügen pass 9.33,46.51; Chiavenna 9.40,46.32
+
+= San Bernardino road | San-Bernardino-Straße
+period c 1823 1950
+fact Built 1818–1823 with the road over the Splügen | 1818–1823 zusammen mit der Straße über den Splügen gebaut
+source https://hls-dhs-dss.ch/de/articles/007963/ | Historical Dictionary of Switzerland
+via Splügen 9.32,46.55; San Bernardino pass 9.17,46.50; Mesocco 9.23,46.39; Bellinzona 9.02,46.19
+
+= Great St Bernard way | Weg über den Großen Sankt Bernhard
+period m 500 1893
+surface Mule track, fit for wagons only from 1893 | Saumweg, erst ab 1893 mit Wagen befahrbar
+state Parts of the Roman road were still in use in the Middle Ages | Teile der Römerstraße blieben im Mittelalter in Gebrauch
+source https://hls-dhs-dss.ch/de/articles/007963/ | Historical Dictionary of Switzerland
+along r
+via Martigny 7.07,46.10; Bourg-Saint-Pierre 7.21,45.95; Great St Bernard pass 7.17,45.87; Aosta 7.32,45.74
+
+= Road from Basel to Frankfurt | Straße von Basel nach Frankfurt
+period c 1728 1850
+surface Gravel. The stretch at Heppenheim was paved with stone by 1736 | Kies. Der Abschnitt bei Heppenheim war 1736 gepflastert
+state In 1749 only Further Austria and the two Baden margraviates had it in fair condition | 1749 war sie nur in Vorderösterreich und den beiden Markgrafschaften Baden in leidlichem Zustand
+source https://regionalia.blb-karlsruhe.de/files/9344/BLB_Wunder_Chausseebau_Basel_Frankfurt.pdf | Wunder, Badische Landesbibliothek
+via Basel 7.59,47.56; Freiburg 7.85,48.00; Herbolzheim 7.78,48.22; Renchen 8.01,48.59; Rastatt 8.20,48.86; Durlach 8.47,49.00; Bad Langenbrücken 8.65,49.20; Wiesloch 8.70,49.29; Heppenheim 8.64,49.64; Bensheim 8.62,49.68; Langen 8.67,49.99; Frankfurt 8.68,50.11
+
+= Königsberg–Tilsit highway | Chaussee Königsberg–Tilsit
+period c 1831 1945
+surface Built as a paved state highway | Als befestigte Staatschaussee gebaut
+source https://wiki.openstreetmap.org/wiki/OpenHistoricalMap/Projects/Prussia/Highways | OpenHistoricalMap, after the official gazettes
+via Königsberg 20.51,54.71; Tilsit 21.89,55.08
+
+= Danzig–Bromberg highway | Chaussee Danzig–Bromberg
+period c 1833 1945
+surface Built as a paved state highway | Als befestigte Staatschaussee gebaut
+fact Opened in stages from 1822 to 1833 | In Abschnitten von 1822 bis 1833 eröffnet
+source https://wiki.openstreetmap.org/wiki/OpenHistoricalMap/Projects/Prussia/Highways | OpenHistoricalMap, after the official gazettes
+via Danzig 18.65,54.35; Praust 18.64,54.24; Dirschau 18.78,54.09; Bromberg 18.00,53.12
+
+= Road from Madrid to Cádiz | Straße von Madrid nach Cádiz
+period c 1786 1900
+surface Carriage road with bridges, cuttings and embankments | Fahrstraße mit Brücken, Einschnitten und Dämmen
+fact The crossing of the Sierra Morena at Despeñaperros was built 1779–1786 by Carlos Lemaur | Der Übergang über die Sierra Morena am Despeñaperros wurde 1779–1786 von Carlos Lemaur gebaut
+source https://ws089.juntadeandalucia.es/atlasterritorio/at/pdf/54_caminosenelsigloXVIII.pdf | Atlas of the History of the Territory of Andalusia
+via Madrid 3.70W,40.42; Ocaña 3.50W,39.96; Manzanares 3.37W,39.00; Despeñaperros 3.51W,38.39; Bailén 3.78W,38.10; Córdoba 4.78W,37.89; Écija 5.08W,37.54; Seville 5.99W,37.39; Cádiz 6.29W,36.53
+
+= Holyhead Road | Holyhead Road
+period c 1815 1920
+surface Broken stone over a hand-pitched stone base, well drained | Schotter auf handgesetztem Steinunterbau, gut entwässert
+fact Rebuilt from 1815 by Thomas Telford with gentle slopes, partly on the line of Watling Street | Ab 1815 von Thomas Telford mit sanften Steigungen ausgebaut, teils auf der Trasse der Watling Street
+source https://gracesguide.co.uk/Holyhead_Road | Grace's Guide
+via London 0.13W,51.52; St Albans 0.34W,51.75; Dunstable 0.52W,51.89; Towcester 0.99W,52.13; Daventry 1.16W,52.26; Coventry 1.51W,52.41; Birmingham 1.90W,52.48; Shrewsbury 2.75W,52.71; Llangollen 3.17W,52.97; Betws-y-Coed 3.80W,53.09; Bangor 4.13W,53.23; Holyhead 4.63W,53.31

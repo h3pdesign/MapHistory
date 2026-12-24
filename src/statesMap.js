@@ -1,4 +1,4 @@
-import {begin,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
+import {begin,free,read,shape,strength,vectors,town,write,veil} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
@@ -33,11 +33,11 @@ export function statesMap(draw,folder,{tints,pale,key}){
   function base(screen,view){
     if(!map)return
     const {ctx,finish}=softEdge(screen,view,folder)
-    const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha)
+    const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha)
     if(size>60)refine()
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    for(const {colony,west,rings} of size>60&&detail||map.shapes){
+    if(fade)for(const {colony,west,rings} of size>60&&detail||map.shapes){
       const near=rings.filter(seen)
       if(!near.length)continue
       // Land beyond the Proclamation Line was claimed but mostly not settled, so it stays pale.
@@ -46,7 +46,7 @@ export function statesMap(draw,folder,{tints,pale,key}){
       near.forEach(ring)
       ctx.globalAlpha=alpha*.3*full;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.62*full;ctx.fillStyle=tints[tint];ctx.fill('evenodd')
-      ctx.globalAlpha=solid*(west?.3:.55);ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
+      ctx.globalAlpha=solid*(west?.3:.55)*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
     }
     if(map.line&&seen(map.line)){
       ctx.beginPath()
