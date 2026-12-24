@@ -8,7 +8,7 @@ import {dayPlayer} from './dayPlayer.js'
 import {voyageOf} from './voyages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
-import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,LayoutGrid,Star,UserRound,Palette,Compass,Crown,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,X} from 'lucide'
+import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,LayoutGrid,Star,UserRound,Palette,Compass,Crown,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
 import {download} from './export.js'
@@ -78,7 +78,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     <div id="historyCount" role="status"></div><div id="historyResults"></div>
     <button id="historyDB"></button><small></small>`
   dock.innerHTML=`
-    <div class="eraRow"><strong></strong><button id="eraReset" disabled></button><div class="spacer"></div>
+    <div class="eraRow"><strong></strong><button id="eraReset" disabled></button><button id="eraRails" hidden></button><div class="spacer"></div>
     <button id="eraPrev"></button><button id="eraPlay"></button><button id="eraNext"></button></div>
     <input id="eventScrub" type="range" min="0" step="1" value="0">
     <canvas id="eraLanes"></canvas><canvas id="eraOverview" tabindex="0" role="group"></canvas>`
@@ -247,6 +247,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       q(id).setAttribute('aria-label',label)
     }
     q('eraReset').textContent=t('All years','Alle Jahre')
+    q('eraRails').replaceChildren(createElement(TrainTrack),make('span',t('Railways','Eisenbahnen')))
     stop()
   }
   function dropTrail(){
@@ -509,7 +510,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   function paintLanes(){
     const view=surface(lanes)
     if(!view)return
-    const {ctx,w,h}=view,wide=w>560,left=wide?112:0,top=wide?18:0,foot=14
+    const {ctx,w,h}=view,wide=w>560&&h>100,left=wide?112:0,top=wide?18:0,foot=14
     const kinds=Object.entries(categories),lane=(h-top-foot)/kinds.length
     const [lo,hi]=span(),x=timeScale(lo,hi,w-left-8),at=y=>left+4+x(y)
     laneView={x,left:left+4,top,lane,kinds}
@@ -604,6 +605,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   function heading(){
     q('familyTrees').hidden=!rulingYear()
     q('eraReset').disabled=!range
+    offerRails()
     dock.querySelector('strong').textContent=scope.length?[...new Set(span())].map(fmt).join(' – '):'—'
     count.textContent=rows.length+t(' events · ',' Ereignisse · ')+placeCount+t(' places',' Orte')
   }
@@ -965,7 +967,17 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     filter()
   }
   major.onchange=inventions.onchange=filter
+  // A second switch beside the years, only there once they reach the first railways.
+  function offerRails(){
+    const button=q('eraRails')
+    button.hidden=!scope.length||span()[1]<1825
+    button.setAttribute('aria-pressed',allRails.checked)
+    button.ariaLabel=t('Railways','Eisenbahnen')
+    button.title=allRails.checked?t('Hide the railways','Eisenbahnen ausblenden'):t('Show the railways as they were built','Eisenbahnen nach Baujahr zeigen')
+  }
+  q('eraRails').onclick=()=>allRails.click()
   allRoutes.onchange=allRoads.onchange=allRails.onchange=e=>{
+    offerRails()
     // The card of a hidden route or road closes, that of a town stays.
     if(!e.target.checked&&routed?.found.some(({about})=>!about.place))closeCard()
     else draw()

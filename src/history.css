@@ -56,6 +56,9 @@
 .eraRow strong{font-size:16px;font-weight:650;letter-spacing:-.2px;font-variant-numeric:tabular-nums;margin-right:8px}
 .eraRow button{border:1px solid var(--edge);padding:0 9px}
 #eraReset:disabled{visibility:hidden}
+#eraRails{display:flex;align-items:center;gap:6px}
+#eraRails[hidden]{display:none}
+#atlas #eraRails[aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--accent)}
 #eraLanes{display:block;width:100%;height:118px;margin:8px 0 5px;touch-action:none;-webkit-user-select:none;user-select:none}
 #eraOverview{display:block;width:100%;height:32px;cursor:ew-resize;touch-action:none;border-radius:4px}
 #eraOverview:focus-visible,#eventScrub:focus-visible+#eraLanes{outline:2px solid var(--accent);outline-offset:2px}
@@ -111,7 +114,7 @@
 #atlas :is(.routeEvents,.connected) .historyRow>span:last-child{display:grid;gap:2px;min-width:0}
 #atlas :is(.routeEvents,.connected) .historyRow small{margin:0;font-weight:450}
 #atlas .developCity{position:absolute;z-index:1;top:44px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;max-width:calc(100% - 130px);height:36px;padding:0 14px;border-radius:18px;background:#fff;color:var(--accent);font-size:13px;font-weight:600;white-space:nowrap;box-shadow:var(--floating)}
-#atlas .developCity[hidden],#atlas.immersive .developCity{display:none}
+#atlas .developCity[hidden],#atlas.immersive:is(.timeHidden,:has(.atlasMap.solid)) .developCity{display:none}
 .developCity svg{width:14px;height:14px;fill:currentColor;flex:none}
 #atlas .historyDock.developing>:not(.cityStages){display:none}
 .cityStages:not([hidden]){display:flex;flex-direction:column;height:100%;min-height:0}
@@ -150,6 +153,24 @@
  .eventCard{top:5px;left:6px;padding:9px;font-size:12px;max-width:66%;max-height:68%}
  .eventCard h2{font-size:18px}
  #atlas .eraRow button{font-size:11px;padding:0 5px}
+ #eraRails span{display:none}
+ /* The play button gives up its word to make room. */
+ #atlas #eraRails:not([hidden])~#eraPlay{font-size:0;gap:0;padding:0 9px}
+}
+/* Full screen keeps the timeline below the map until it is put away. A city in 3D has a bar of its own there. */
+#atlas.immersive .historyDock{grid-column:1;grid-row:2;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+#atlas[open].historical.immersive:not(.timeHidden,:has(.atlasMap.solid)){grid-template-rows:minmax(0,1fr) calc(220px + env(safe-area-inset-bottom))}
+#atlas.immersive:is(.timeHidden,:has(.atlasMap.solid)) .historyDock{display:none}
+#atlas:not(.historical.immersive) #timeSwitch,#atlas:has(.atlasMap.solid) #timeSwitch{display:none}
+@media(max-width:760px),(max-height:500px){
+  #atlas.immersive .historyDock{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  #atlas[open].historical.immersive:not(.timeHidden,:has(.atlasMap.solid)){grid-template-rows:minmax(0,1fr) calc(146px + env(safe-area-inset-bottom))}
+  .immersive #eraLanes{height:58px;margin:4px 0}
+  .immersive #eraOverview{height:26px}
+}
+@media(max-height:500px){
+  #atlas.historical.immersive:not(.timeHidden) .atlasMap:not(.solid) .atlasZoom{bottom:6px}
+  #atlas.historical.immersive:not(.timeHidden) .atlasMap:not(.solid) .atlasZoom button{height:30px;min-height:30px}
 }
 /* On a phone the card is low: the account of the battle comes before the link to the town. */
 @media(max-width:650px){#atlas .eventCard:has(.battleLinks,.inventionDrawing) .aboutTown{display:none}}
@@ -159,7 +180,7 @@
  #atlas:not(.immersive) .atlasMap{grid-column:2;grid-row:2}
  #atlas .atlasPanel{grid-column:1;grid-row:2/4;padding:10px 12px;border-top:0;border-right:1px solid var(--line)}
  .historyDock{grid-column:2;grid-row:3;padding:4px 12px}
- .historyDock:not(.developing) #eraLanes{display:none}
+ #atlas:not(.immersive) .historyDock:not(.developing) #eraLanes{display:none}
  #eraOverview{height:24px;margin-top:3px}
  .eventCard{max-height:calc(100% - 12px)}
  .voyagePlayer{max-height:130px}
