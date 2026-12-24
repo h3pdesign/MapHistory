@@ -95,6 +95,8 @@ DkBov 9.367 54.842 Bov~Bau
 DkIsted 9.511 54.586 Idstedt
 DkDybbol 9.757 54.907 Dybbøl~Düppel
 DkAls 9.8 54.95 Als~Alsen
+DkGammelmark 9.7371 54.8832 Gammelmark
+DkSonderborg 9.7855 54.9098 Sønderborg~Sonderburg
 DkVienna 16.373 48.208 Vienna~Wien
 DkEsbjerg 8.45 55.467 Esbjerg
 DkHjedding 8.612 55.79 Hjedding

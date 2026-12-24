@@ -225,6 +225,18 @@ Borders before about 1100 are only approximate, and those of the Highland lordsh
 
 To rebuild, run `python3 scripts/britain.py FOLDER`, whose header lists the files it needs. [britainMap.js](../src/britainMap.js) draws the map.
 
+## Dybbøl 1864
+
+The plan of the Dybbøl redoubts (Düppeler Schanzen) opens from *Siege of Dybbøl, 1864* or *City plans* on every map over Denmark in 1864, such as those of Denmark, Prussia and Germany. The siege follows in nine moments, from the Danish line in February to the retreat on 18 April, with a play button there and in *Development of Dybbøl redoubts* on the map. Trenches, batteries, storming columns, bridges and the ironclad Rolf Krake each open a card.
+
+- Course of redoubts, trenches, parallels and batteries: Plan VIII, 1:20,000, in Graf Waldersee, [Der Krieg gegen Dänemark im Jahre 1864](https://archive.org/details/derkrieggegend00wald), Berlin 1865 (public domain). The plan was laid over the survey of today by 35 common points. They agree to about 5 m around the redoubts and 15 m at the edges, but the lines were traced by hand, so expect 10 to 20 m.
+- Coast, castle, churches, mill, main roads of today and the German redoubts: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, through Overture Maps. The shore is that of today.
+- Dates, guns and units: Austrian General Staff, [Der Feldzug in Schleswig und Jütland im Jahre 1864](https://archive.org/details/10618593bsb). Times of the assault and losses: [Danish Military History](https://english.military-history-denmark.dk/?p=83) and [1864.dk](https://1864.dk/krigen-1864/dybboel-copy-2/). Accounts differ on losses, so the texts say "about".
+- Not on the plan, and so not drawn: batteries 14, 15, 27 and 29. The arrows show direction, not the exact way of each unit. When the second line was begun is unknown; it appears with the stage of 8 April.
+- Farms marked as burnt appear burnt from 2 April, although the day of each fire is unknown.
+
+`data/dybbol.txt` and `scripts/dybbol.py` hold the siege, `data/plans/dybbol.txt` the plan. `src/dybbol.js` draws the siege.
+
 ## Hadrian's Wall
 
 A layer over the Roman and British maps shows the Wall between 122 and 410, in the state of the last visible year. From afar it is one line with its forts. Closer up follow the ditch, the Vallum, the milecastles and the turrets, first as signs and then as outlines in true size. Close in come the earthworks and walls that still show, Roman camps, and named buildings in Housesteads, Chesters, Birdoswald, Vindolanda, Corbridge, South Shields and Great Chesters. A click on any part opens a card. The buttons under *Hadrian's Wall* lead along it, and **Show** hides it.
