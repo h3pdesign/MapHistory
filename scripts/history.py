@@ -20,10 +20,10 @@ INDEX,NOTES = 2048,64
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
 # k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire, y Khmer Empire and Thailand,
 # o Korea, j Japan, t shoguns, w Great Wall of China, ñ crash of 1929 and Great Depression,
-# ä history of the USA, ö Canada, l Native peoples of North America.
+# ä history of the USA, ö Canada, l Native peoples of North America, ç Cold War.
 # ü Peloponnesian War.
-# é Knights Templar.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélç'
+# é Knights Templar, å modern Middle East.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåç'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -286,6 +286,12 @@ held=realm('siam')
 for i,r in enumerate(events):
     if 'y' not in r[2] and r[3]!='x' and '9' not in r[2] and (siamese.search(r[9]+' '+r[11]) or r[0]>=50 and held(r[0],r[5],r[6])):
         events[i]=(*r[:2],r[2]+'y',*r[3:])
+# The modern Middle East: from Libya's border to Iran since the end of the First World War. Its file adds events elsewhere, such as in Entebbe or Geneva.
+for i,r in enumerate(events):
+    year,x,y=r[0],r[5],r[6]
+    near=24.7<=x<=63.5 and 12<=y<=42 and not (x<36.5 and y<21.8 or x<42.5 and y<16 or x<28.3 and 34.7<y<39.8 or x<26 and y>39 or x>61.5 and y>36.8 or x>44.8 and y>39.8 or x>41.5 and y>41.2 or 46<x<48.5 and y>39.3)
+    if 'å' not in r[2] and r[3]!='x' and year>=1918 and near and not set('9mz')&set(r[2]) and not (year<=1918 and '1' in r[2] or 1939<=year<=1945 and '2' in r[2]):
+        events[i]=(*r[:2],r[2]+'å',*r[3:])
 # Canada: today's country in every age with its shores, see scripts/canada.py, events elsewhere that name it, and the journeys to its coasts and rivers.
 canadian=re.compile(r"\bCanad(?:a|ian)|\bQu[eé]bec|\bNewfoundland|\bNova Scotia|\bAcadia|\bNew France\b|Hudson[’']s Bay Company|\bKlondike|\bHalifax, Nova|\bVinland")
 to_canada={'vinland','cabot','cartier','cartier-2','frobisher','hudson','baffin','parry','ross-boothia','franklin','rae','mcclure','mackenzie','discovery','gjoa','sverdrup','st-roch'}
@@ -334,7 +340,7 @@ for i,r in enumerate(events):
         events[i]=(*r[:2],r[2]+'l',*r[3:])
 # The Cold War in all themes: events anywhere of 1945 to 1991 that name the blocs, their leaders, weapons or wars.
 cold=re.compile(r"\bSoviet|\bNATO\b|\bWarsaw Pact|[Cc]ommunis|\bCIA\b|\bCold War|\bBerlin Wall|\bWest Berlin|\bVietnam|\bViet Minh|\bNorth Korea|\bKhrushchev|\bGorbachev|\bKhmer Rouge|\bEast German|\b[Nn]uclear (?:war|weapon|bomb|missile|test)|[Aa]tomic bomb|[Hh]ydrogen bomb|\bMarshall Plan|\bUN troops|\bInchon|\bSolidarity\b")
-colder={'The DEW Line across the Arctic','Canadians hold Kapyong in Korea','Canada wins the Summit Series','The Yalta Conference','Liberation and the 38th parallel','Jeju uprising','Republic of Korea','The Pusan Perimeter','Landing at Incheon','Chosin Reservoir','Evacuation of Hungnam','Armistice at Panmunjom','Mao proclaims the People’s Republic of China','Two German states founded','The inner German border is sealed','Nationalisation of the Suez Canal Company','British and French land in the Suez crisis','Kennedy in Berlin','Willy Brandt in Erfurt','Brandt kneels in Warsaw','The Carnation Revolution','Helsinki Final Act','Protest against new missiles','The Chernobyl disaster','The Baltic Way','Seventy thousand march in Leipzig','The army crushes the protests on Tiananmen Square','First free elections in the GDR','German reunification','Truman Doctrine','Cuban Missile Crisis','Bay of Pigs invasion','Senator McCarthy is censured','Explorer 1, the first US satellite','First American in space','Apollo 11 lands on the Moon','US combat troops land in Vietnam','Shots at Kent State University','Fall of Saigon','INF Treaty','Trinity, the first atomic bomb'}
+colder={'Coup against Mosaddegh in Iran','American troops land in Lebanon','Revolution ends the monarchy in Iraq','Six-Day War','Egypt crosses the Suez Canal in the October War','Nasser nationalises the Suez Canal','Islamic Revolution in Iran','The DEW Line across the Arctic','Canadians hold Kapyong in Korea','Canada wins the Summit Series','The Yalta Conference','Liberation and the 38th parallel','Jeju uprising','Republic of Korea','The Pusan Perimeter','Landing at Incheon','Chosin Reservoir','Evacuation of Hungnam','Armistice at Panmunjom','Mao proclaims the People’s Republic of China','Two German states founded','The inner German border is sealed','Nationalisation of the Suez Canal Company','British and French land in the Suez crisis','Kennedy in Berlin','Willy Brandt in Erfurt','Brandt kneels in Warsaw','The Carnation Revolution','Helsinki Final Act','Protest against new missiles','The Chernobyl disaster','The Baltic Way','Seventy thousand march in Leipzig','The army crushes the protests on Tiananmen Square','First free elections in the GDR','German reunification','Truman Doctrine','Cuban Missile Crisis','Bay of Pigs invasion','Senator McCarthy is censured','Explorer 1, the first US satellite','First American in space','Apollo 11 lands on the Moon','US combat troops land in Vietnam','Shots at Kent State University','Fall of Saigon','INF Treaty','Trinity, the first atomic bomb'}
 passing={'The Soviet station Mirny','Vostok station','Egyptian missiles sink the Eilat','First surface ship at the North Pole','French agents sink the Rainbow Warrior','Battle of the Paracel Islands','Battle of Johnson South Reef','The prison S-21','Summer Olympics in Seoul'} # name the blocs only in passing
 for i,r in enumerate(events):
     if r[9] in passing or not 1945<=r[0]<=1991:continue
