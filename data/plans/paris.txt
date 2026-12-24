@@ -198,7 +198,7 @@ t|1|1641|||Saint-Paul-Saint-Louis||osm:Église Saint-Paul-Saint-Louis
 t|1|1626|||Carmes||osm:Église Saint-Joseph des Carmes
 t|1|1646|||Saint-Sulpice||osm:Église Saint-Sulpice
 t|1|1653|||Saint-Roch||osm:Église Saint-Roch
-t|1|1642|||-||osm:Église Saint-Thomas d'Aquin
+t|1|1642|||Saint-Thomas-d’Aquin||osm:Église Saint-Thomas d'Aquin
 t|1|1667|||Val-de-Grâce||osm:Église du Val-de-Grâce
 t|1|1656|||Salpêtrière||osm:Chapelle Saint-Louis de la Salpêtrière
 x|1|1688|||Collège des Quatre-Nations (Institut)||osm:Institut de France

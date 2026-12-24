@@ -162,17 +162,17 @@ s|1|1827|||Opera (Stadttheater)|Staatsoper (Stadttheater)|osm:Hamburgische Staat
 s|1|1908|||Laeiszhalle||osm:Laeiszhalle Musikhalle Hamburg
 s|1|1843|||Thalia Theater||osm:Thalia Theater
 x|1|1877|||Museum of Arts and Crafts|Museum für Kunst und Gewerbe|osm:Museum für Kunst und Gewerbe Hamburg
-x|1|1922|||Museum of Hamburg History||osm:Museum für Hamburgische Geschichte
+x|1|1922|||Museum of Hamburg History|Museum für Hamburgische Geschichte|osm:Museum für Hamburgische Geschichte
 x|1|1912|||Museum of Ethnology|Museum für Völkerkunde|osm:Museum am Rothenbaum – Kulturen und Künste der Welt
 x|1|1882|||Courts of Justice|Justizgebäude|osm:Strafjustizgebäude
-x|1|1896|||Fish Auction Hall||osm:Fischauktionshalle
+x|1|1896|||Fish Auction Hall|Fischauktionshalle|osm:Fischauktionshalle
 x|1|1911|||Old Elbe Tunnel|Alter Elbtunnel|osm:St. Pauli-Elbtunnel@9.96660,53.54588
 x|1|1912|||Deichtorhallen||osm:Deichtorhallen
 f|0|1942|||St. Pauli Flak Tower|Flakbunker St. Pauli|osm:Flakbunker IV Heiligengeistfeld
-f|1|1943|||-||osm:Energiebunker Wilhelmsburg
-x|0|2016|||Elbphilharmonie||osm:Elbphilharmonie
+f|1|1943|||Flak tower Wilhelmsburg|Flakturm Wilhelmsburg|osm:Energiebunker Wilhelmsburg
+x|0|2017|||Elbphilharmonie||osm:Elbphilharmonie
 x|1|1878|||Kaispeicher B||osm:Internationales Maritimes Museum Hamburg
-o|1|1821|||Planten un Blomen||osm:Planten un Blomen
+o|1|1935|||Planten un Blomen||osm:Planten un Blomen
 t|0|1037|1804|~|Mariendom (Cathedral)|Mariendom|rect:9.99750,53.54920,85,50,100
 t|1|1195|1842|~|St. Nikolai (old church)|St. Nikolai (alte Kirche)|rect:9.99070,53.54750,70,38,95
 t|0|1863|1942|~|St. Nikolai||rect:9.99070,53.54750,87,32,95

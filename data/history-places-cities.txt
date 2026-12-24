@@ -1,0 +1,28 @@
+CityWalbrook -0.0912 51.5124 Londinium · Walbrook
+CityLondonBridge -0.0876 51.5088 London · Old London Bridge~London · Alte London Bridge
+CityParliament -0.1247 51.4994 London · Houses of Parliament~London · Parlament
+CityEmbankment -0.1222 51.5063 London · Victoria Embankment
+CityTowerBridge -0.0754 51.5055 London · Tower Bridge
+CityLondonSmog -0.1200 51.5150 London
+CityPontNeuf 2.3414 48.8571 Paris · Pont Neuf
+CityInnocents 2.3480 48.8606 Paris · Cemetery of the Innocents~Paris · Friedhof der Unschuldigen
+CityAusterlitz 2.3658 48.8448 Paris · Pont d’Austerlitz
+CityHalles 2.3450 48.8618 Paris · Les Halles
+CityCoelln 13.4035 52.5133 Cölln · St Peter’s~Cölln · Petrikirche
+CityBerlinPalace 13.4015 52.5176 Berlin Palace~Berliner Schloss
+CityBerlinHobrecht 13.4110 52.5370 Berlin · Prenzlauer Berg
+CityStadtbahn 13.3870 52.5203 Berlin · Friedrichstraße Station~Berlin · Bahnhof Friedrichstraße
+CityUBahn 13.3760 52.5095 Berlin · Potsdamer Platz
+CityHammaburg 9.9977 53.5492 Hammaburg · Hamburg
+CityNeueBurg 9.9906 53.5470 Hamburg · Nikolaifleet
+CityGrasbrook 9.9975 53.5415 Hamburg · Grasbrook
+CityHamburgExchange 9.9912 53.5478 Hamburg · Old Exchange~Hamburg · Alte Börse
+CityHamburgCouncil 9.9917 53.5479 Hamburg · Old Town Hall~Hamburg · Altes Rathaus
+CityHamburgOpera 9.9893 53.5553 Hamburg · Gänsemarkt
+CityHamburgWall 10.0088 53.5515 Hamburg · Steintor
+CitySpeicherstadt 9.9905 53.5437 Hamburg · Speicherstadt
+CityElbTunnel 9.9667 53.5458 Hamburg · Elbe Tunnel~Hamburg · Alter Elbtunnel
+CityAltona 9.9355 53.5470 Hamburg · Altona
+CityIndra 9.9577 53.5517 Hamburg · Große Freiheit
+CityWilhelmsburg 10.0050 53.5180 Hamburg · Wilhelmsburg
+CityElbphilharmonie 9.9842 53.5413 Hamburg · Elbphilharmonie

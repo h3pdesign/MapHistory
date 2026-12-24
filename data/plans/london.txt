@@ -212,37 +212,37 @@ v|0|1666|1672|~|Burnt in the Great Fire, 2–6 September 1666|Verbrannt im Groß
 v|0|1940|1958|~|Destroyed in the Blitz, 1940–41|Zerstört im Blitz, 1940–41|poly:-0.09701,51.51466 -0.09719,51.51475 -0.09736,51.51493 -0.09746,51.51530 -0.09736,51.51962 -0.09725,51.51991 -0.09702,51.52011 -0.09307,51.52091 -0.08848,51.51951 -0.08825,51.51939 -0.08809,51.51920 -0.08802,51.51890 -0.08808,51.51861 -0.08877,51.51750 -0.08902,51.51726 -0.09416,51.51566 -0.09442,51.51538 -0.09467,51.51462 -0.09484,51.51444 -0.09501,51.51435 -0.09534,51.51433
 v|2|1940|1958|~|-||poly:-0.09653,51.51287 -0.09639,51.51287 -0.09299,51.51202 -0.09290,51.51194 -0.09286,51.51181 -0.09297,51.51122 -0.09308,51.51112 -0.09322,51.51110 -0.09808,51.51190 -0.09826,51.51204 -0.09827,51.51222 -0.09814,51.51235
 # Churches, palaces and public buildings
-t|0|1065|||-|Westminster Abbey|osm:Westminster Abbey
+t|0|1065|||Westminster Abbey|Westminster Abbey|osm:Westminster Abbey
 b|0|1097|||Westminster Hall||osm:Westminster Hall
-b|0|1840|||Houses of Parliament||osm:Palace of Westminster
+b|0|1840|||Houses of Parliament|Parlament|osm:Palace of Westminster
 t|0|1697|||St Paul’s Cathedral|St Paul’s Cathedral|osm:St Paul's Cathedral
-t|1|1123|||St Bartholomew the Great||osm:St Bartholomew-The Great
+t|1|1123|||St Bartholomew the Great|St Bartholomew-the-Great|osm:St Bartholomew-The Great
 t|1|1185|||Temple Church||osm:Temple Church
 t|0|1212|||St Mary Overie (Southwark Cathedral)||osm:Southwark Cathedral
 x|1|1411|||Guildhall||osm:Guildhall
-b|1|1200|||Lambeth Palace||osm:Lambeth Palace
+b|1|1200|||Lambeth Palace|Lambeth-Palast|osm:Lambeth Palace
 b|1|1622|||Banqueting House||osm:Banqueting House
 b|1|1776|||Somerset House||osm:Somerset House
-b|0|1703|||Buckingham House (Palace)||osm:Buckingham Palace
-b|1|1689|||Kensington Palace||osm:Kensington Palace
-x|1|1694|||-|Bank von England|osm:Bank of England
-x|1|1571|||-|Börse (Royal Exchange)|osm:Royal Exchange@-0.08717,51.51363
+b|0|1703|||Buckingham House (Palace)|Buckingham House (Palast)|osm:Buckingham Palace
+b|1|1689|||Kensington Palace|Kensington-Palast|osm:Kensington Palace
+x|1|1694|||Bank of England|Bank von England|osm:Bank of England
+x|1|1571|||Royal Exchange|Börse (Royal Exchange)|osm:Royal Exchange@-0.08717,51.51363
 b|1|1752|||Mansion House||osm:Mansion House
 x|1|1758|||Horse Guards||osm:Horse Guards
-x|1|1817|||-|Zollhaus|osm:Custom House@-0.08242,51.50881
+x|1|1817|||Custom House|Zollhaus|osm:Custom House@-0.08242,51.50881
 x|0|1753|||British Museum||osm:British Museum
 t|1|1633|||St Paul’s, Covent Garden||osm:St Paul's Church@-0.12370,51.51155
-x|1|1868|||Smithfield Market||osm:Smithfield Market
-x|2|1881|||Leadenhall Market||osm:Leadenhall Market
+x|1|1868|||Smithfield Market|Smithfield-Markt|osm:Smithfield Market
+x|2|1881|||Leadenhall Market|Leadenhall-Markt|osm:Leadenhall Market
 x|1|1871|||Royal Albert Hall||osm:Royal Albert Hall
-x|1|1881|||Natural History Museum||osm:Natural History Museum
+x|1|1881|||Natural History Museum|Naturhistorisches Museum|osm:Natural History Museum
 x|1|1909|||Victoria and Albert Museum||osm:Victoria and Albert Museum
 x|1|1897|||Tate Britain||osm:Tate Britain
 x|2|1907|||Old Bailey||osm:Central Criminal Court
 x|1|1922|||County Hall||osm:County Hall
-x|1|1933|||-|Kraftwerk Battersea|osm:Battersea Power Station
+x|1|1933|||Battersea Power Station|Kraftwerk Battersea|osm:Battersea Power Station
 x|1|1951|||Royal Festival Hall||osm:Royal Festival Hall
-x|1|1952|||Bankside Power Station (Tate Modern)||osm:Tate Modern
+x|1|1952|||Bankside Power Station (Tate Modern)|Kraftwerk Bankside (Tate Modern)|osm:Tate Modern
 f|0|1894|||Tower Bridge||osm:Tower Bridge North Tower
 f|9|1894|||-||osm:Tower Bridge South Tower
 x|2|1912|||Admiralty Arch||osm:Admiralty Arch
@@ -250,13 +250,13 @@ x|1|2004|||30 St Mary Axe||osm:30 St Mary Axe
 x|0|2012|||The Shard||osm:The Shard
 s|1|1997|||Shakespeare’s Globe||osm:Shakespeare's Globe
 b|1|1635|||Queen’s House, Greenwich||osm:Queen's House@-0.00375,51.48119
-x|1|1837|||Euston Station||osm:Euston Railway Station
+x|1|1837|||Euston Station|Bahnhof Euston|osm:Euston Railway Station
 x|1|1852|||King’s Cross||osm:London King's Cross Railway Station
 x|1|1868|||St Pancras||osm:St Pancras International Station
 x|1|1854|||Paddington||osm:London Paddington Railway Station
-x|1|1848|||Waterloo Station||osm:London Waterloo Station
-x|1|1860|||Victoria Station||osm:Victoria Station
-x|2|1864|||Charing Cross Station||osm:Charing Cross Railway Station
+x|1|1848|||Waterloo Station|Bahnhof Waterloo|osm:London Waterloo Station
+x|1|1860|||Victoria Station|Bahnhof Victoria|osm:Victoria Station
+x|2|1864|||Charing Cross Station|Bahnhof Charing Cross|osm:Charing Cross Railway Station
 o|0|1637|||Hyde Park||osm:Hyde Park
 o|1|1728|||Kensington Gardens||osm:Kensington Gardens
 o|1|1532|||St James’s Park||osm:St. James's Park
@@ -266,7 +266,7 @@ o|2|1660|||Green Park||osm:The Green Park
 o|1|1858|||Battersea Park||osm:Battersea Park
 o|1|1433|||Greenwich Park||osm:Greenwich Park
 t|0|1087|1666|~|Old St Paul’s|Alte St Paul’s Cathedral|rect:-0.09845,51.51385,178,32,83+rect:-0.09820,51.51388,88,30,173
-b|0|1050|1834|~|Palace of Westminster||rect:-0.12480,51.49880,190,70,10
+b|0|1050|1834|~|Palace of Westminster|Palast von Westminster|rect:-0.12480,51.49880,190,70,10
 b|0|1530|1698|~|Whitehall Palace|Palast von Whitehall|rect:-0.12460,51.50400,330,150,8
 b|1|1245|1381|~|Savoy Palace|Savoy-Palast|rect:-0.12030,51.51020,120,90,65
 t|2|1276|1538|~|Blackfriars|Dominikaner (Blackfriars)|rect:-0.10291,51.51230,110,60,85
@@ -298,8 +298,8 @@ x|2|1920|||Cenotaph|Kenotaph|l:-0.12620,51.50270
 x|1|1965|||Post Office Tower||l:-0.13890,51.52150
 x|1|1991|||Canary Wharf||l:-0.01960,51.50500
 x|1|2000|||London Eye||l:-0.11960,51.50330
-x|1|1836|||London Bridge Station||l:-0.08550,51.50500
-x|1|1874|||Liverpool Street Station||l:-0.08150,51.51850
+x|1|1836|||London Bridge Station|Bahnhof London Bridge|l:-0.08550,51.50500
+x|1|1874|||Liverpool Street Station|Bahnhof Liverpool Street|l:-0.08150,51.51850
 x|2|1982|||Barbican||l:-0.09380,51.52000
 x|2|1940|1945||Cabinet War Rooms||l:-0.12900,51.50210
 # Districts
