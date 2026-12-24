@@ -33,7 +33,7 @@ Becán||-89.467,18.517|c|1
 El Perú|Waka'|-90.381,17.278|c|1
 Cancuén||-90.039,16.014|c|1
 Uaxactún|Siaan K'aan|-89.634,17.394|c|1
-Aguada Fénix||-91.727,17.852|t|1
+Aguada Fénix||-91.15,17.8|t|1
 Ek' Balam|Talol|-88.136,20.891|c|1
 Joya de Cerén||-89.356,13.827|x|1
 Tazumal|Chalchuapa|-89.674,13.980|p|1
