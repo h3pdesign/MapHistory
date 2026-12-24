@@ -6,8 +6,7 @@ import {language} from './i18n.js'
 // Byzantium and the Ottoman Empire: borders that follow the visible years, towns and the campaigns.
 // scripts/empires.py builds the data. Another empire gives its own
 // look: tints, names (colours of the names) and keys for its classes of realms, and main for the class
-// whose colour the provinces take. most is that of campaignMap. under(ctx,view) can draw roads below the
-// campaigns. With fine, each period has a file of its own with exact borders. See src/maps/russia.js.
+// whose colour the provinces take. most is that of campaignMap. With fine, each period has a file of its own with exact borders. See src/maps/russia.js.
 const plain=['#d9c79c','#cdbd9d','#c9c3a2']
 // 1 Byzantium, 2 its successors, 3 crusader states, 4 Ottomans, 5 lands that paid them tribute.
 const byzantine={city:true,tints:{1:'#a3527a',2:'#c08bab',3:'#6f8fb5',4:'#4f8a5b',5:'#9dbd8c'},
@@ -95,7 +94,6 @@ export function empireMap(draw,folder,usual,look=byzantine){
       ctx.globalAlpha=solid*(kind?.75:.4)*fade;ctx.strokeStyle=names[kind]||ink.border;ctx.lineWidth=kind?Math.min(2.2,1+near*.2):.8;ctx.stroke()
     }
     ctx.restore()
-    look.under?.(ctx,view)
     finish()
     if(routes(view,size))campaigns.base(screen,view)
   }

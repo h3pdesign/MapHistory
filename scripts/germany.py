@@ -405,16 +405,9 @@ for first, last, status, own, *_ in map_rows:
     if 962 <= first < 1806 and status in INSIDE: inside[first, last] += own
 empire_rows = [[*years, outline(own)] for years, own in sorted(inside.items())]
 
-print('roads and towns')
+print('towns')
 region = box(4.2, 46.8, 17.5, 55.1)
 year = lambda text, other: int(text) if re.fullmatch(r'\d+', text or '') else other
-groups = defaultdict(list)
-for e in csv.DictReader(open(source / 'viabundus/edges.csv', encoding='utf-8-sig')):
-    if e['type'] != 'land' or not e['geometry'].startswith('LINESTRING') or int(e['zoomlevel']) > 3: continue
-    g = shapely.from_wkt(e['geometry'])
-    if g.intersects(region): groups[0, int(e['zoomlevel']), year(e['fromyear'], 0), year(e['toyear'], 9999)].append(g)
-def ways(tolerance, unit):
-    return [[*key, *pack(l.simplify(tolerance).coords, unit)] for key, g in sorted(groups.items()) for l in merged(g)]
 # Towns by hand: rank, first and last year on the map, place, names. They come before those of Viabundus.
 towns, seen, sites, home = [], [], [], shapely.prepared.prep(unary_union(list(laender.values())))
 for text in open(root / 'data/germany-places.txt', encoding='utf-8'):
@@ -454,7 +447,7 @@ def save(name, data):
     text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
     (out / f'{name}.json').write_text(text + '\n', encoding='utf-8')
     print(name, len(text) // 1000, 'kB', len(gzip.compress(text.encode())) // 1000, 'kB compressed')
-save('map', dict(stages=1, statuses=STATUSES, periods=PERIODS, rows=map_rows, areas=coarse[0], borders=coarse[1], roads=[w for w in ways(.012, 1000) if w[1] < 3], towns=towns, sites=sites, posts=[], rings=[], walls=[], lakes=[]))
-save('detail', dict(areas=fine[0], borders=fine[1], roads=ways(.002, 10000), rivers=[], lakes=[]))
+save('map', dict(stages=1, statuses=STATUSES, periods=PERIODS, rows=map_rows, areas=coarse[0], borders=coarse[1], towns=towns, sites=sites, posts=[], rings=[], walls=[], lakes=[]))
+save('detail', dict(areas=fine[0], borders=fine[1], rivers=[], lakes=[]))
 save('monuments', monuments)
 save('empire', empire_rows)

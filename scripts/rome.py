@@ -426,4 +426,8 @@ save('map.json',{
 save('detail.json',{
     'provinces':[rings(area,.002,10000,.0001) for area in areas.values()],
     'roads':[[style]+pack(l.simplify(.0008).coords,10000) for style,l in roads]})
+# The Apple TV app reads the files above. On the web roads.py gives the roads, so its files have none.
+for name,short in ('map','land'),('detail','land-detail'):
+    data=json.loads((out/f'{name}.json').read_text());del data['roads']
+    save(short+'.json',data)
 print(collections.Counter(p[1] for p in places))

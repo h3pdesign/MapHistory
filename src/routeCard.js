@@ -13,6 +13,7 @@ import {begin,read,vectors} from './vectorMap.js'
 //   lines  its shapes, trace its line on the screen, or box the space of its name
 //   theme  the map that it belongs to, from view.theme
 //   quiet  true for a network without names. It only counts where there is nothing else
+//   pick   in place of about, for networks of thousands of roads: gives what the card says about one of its lines
 const t=(en,de)=>language==='de'?de:en
 const pick=names=>names[Number(language==='de')]
 const kinds={a:['Advance','Vormarsch'],r:['Retreat','Rückzug'],j:['Journey or trade','Reise oder Handel'],s:['By sea','Zur See'],l:['By air','Aus der Luft'],f:['Front','Front'],t:['Trade route','Handelsroute'],e:['Transport of enslaved people','Transport versklavter Menschen'],o:['Road','Straße'],x:['Expedition','Expedition']}
@@ -29,8 +30,8 @@ export function nearby(marks,view,x,y,reach){
   if(!marks.length)return []
   const {place,seen}=begin(null,view),at=[0,0,0],found=new Map(),quiet=new Map()
   function distance({lines,trace,box}){
-    if(box)return x>=box[0]&&x<=box[2]&&y>=box[1]&&y<=box[3]?0:Infinity
-    let best=Infinity
+    if(box)return [x>=box[0]&&x<=box[2]&&y>=box[1]&&y<=box[3]?0:Infinity]
+    let best=Infinity,line
     if(trace)for(let i=1;i<trace.length;i++)best=Math.min(best,toSegment(x,y,...trace[i-1],...trace[i]))
     else for(const item of lines)if(seen(item)){
       const v=vectors(item,view.globe),turn=place.turn?.(item)
@@ -38,15 +39,19 @@ export function nearby(marks,view,x,y,reach){
       for(let i=0;i<v.length;i+=3){
         place(v,i,at,turn)
         const [bx,by,front]=at
-        if(front>0&&open)best=Math.min(best,toSegment(x,y,ax,ay,bx,by))
+        // A mark of a single point has no line.
+        const near=front>0?open?toSegment(x,y,ax,ay,bx,by):v.length===3?Math.hypot(x-bx,y-by):Infinity:Infinity
+        if(near<best){best=near;line=item}
         ax=bx;ay=by;open=front>0
       }
     }
-    return best
+    return [best,line]
   }
   for(const mark of marks){
-    const near=distance(mark),into=mark.quiet?quiet:found
-    if(near<=reach&&near<(into.get(mark.about)?.near??Infinity))into.set(mark.about,{about:mark.about,theme:mark.theme,near})
+    const [near,line]=distance(mark),into=mark.quiet?quiet:found
+    if(near>reach)continue
+    const about=mark.about||mark.pick(line)
+    if(near<(into.get(about)?.near??Infinity))into.set(about,{about,theme:mark.theme||about.theme,near})
   }
   // Several maps can draw the same campaign or expedition.
   const names=new Set(),all=[...(found.size?found:quiet).values()].sort((a,b)=>a.near-b.near)
@@ -60,7 +65,8 @@ export function highlight(ctx,view,marks,about){
   ctx.lineJoin=ctx.lineCap='round'
   ctx.setLineDash([])
   ctx.beginPath()
-  for(const mark of marks)if((mark.about===about||about.expedition&&mark.about.expedition===about.expedition)&&!mark.box&&!mark.quiet){
+  if(about.item&&seen(about.item))line(about.item,true)
+  for(const mark of marks)if(mark.about&&(mark.about===about||about.expedition&&mark.about.expedition===about.expedition)&&!mark.box&&!mark.quiet){
     if(mark.trace)mark.trace.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y))
     else for(const item of mark.lines)if(seen(item))line(item,true)
   }

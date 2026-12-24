@@ -111,18 +111,22 @@ export function curved(points,{closed=false,limit=CURVE,free=false,shared,keep}=
 }
 
 // The same for all lines and areas of a plan at once: items with a kind, a certainty, areas and lines, each a flat list
-// of points. straight: the walls run straight from corner to corner. Streets known from surveys, buildings, squares and
-// earthworks stay as they are.
+// of points. straight: the walls run straight from corner to corner. Streets known from surveys, buildings and squares
+// stay as they are.
 export function soften(items,straight=false){
   const shared=new Map(),uses=new Map()
   const each=(kinds,part,how)=>{
-    for(const item of items)if(kinds.includes(item.kind))item[part]=item[part].map(points=>curved(points,how(item,points)))
+    for(const item of items)if(kinds.includes(item.kind))item[part]=item[part].map(points=>{
+      const choice=how(item,points),out=curved(points,choice)
+      // A line around a place ends where it starts.
+      return part==='lines'&&choice.closed&&out!==points?[...out,out[0],out[1]]:out
+    })
   }
   const ring=points=>points.length>6&&spot(points[0],points[1])===spot(...points.slice(-2))
   const line=({certainty},points)=>({closed:ring(points),limit:straight?STRAIGHT:certainty?CURVE:KNOWN,keep:shared})
   each('w','lines',line)
   each('hq','lines',line)
-  each('kd','lines',({certainty},points)=>({closed:ring(points),limit:certainty?CURVE:0}))
+  each('kd','lines',(item,points)=>({closed:ring(points)}))
   each('r','lines',({certainty},points)=>({closed:ring(points),limit:certainty?KNOWN:0}))
   // Corners where quarters meet stay in place, or gaps would open between them.
   for(const {kind,name,areas} of items)if(kind==='j')for(const points of areas)for(let i=0;i<points.length;i+=2){

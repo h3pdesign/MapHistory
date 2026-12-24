@@ -7,8 +7,7 @@ SOURCES holds
   ne_10m_land.geojson, ne_10m_admin_1_states_provinces.geojson  Natural Earth (public domain)
   donnees/              https://github.com/atlas-ancien-regime: bailliages (CC BY 4.0), provinces and
                         dioceses (CC BY-SA 4.0) of 1789
-  post/                 relays_YEAR.csv and roads_YEAR.csv of https://doi.org/10.5281/zenodo.11196161 (ODbL)
-It also reads the Roman roads and provinces of public/rome.
+It also reads the Roman provinces of public/rome. The roads come from scripts/roads.py.
 
 Each period is a list of realms made of old districts. A realm takes what the realms above it have left:
   p:province  b:chief town of a bailliage  d:diocese  n:Natural Earth department or province
@@ -667,24 +666,6 @@ def period(job):
     print(year,len(out),'realms','unnamed: '+', '.join(strangers) if strangers else '',flush=True)
     return dict(year=year,first=first,last=last,realms=out,provinces=names)
 
-def roads():
-    """Relays, stretches of post road with the years in which they are listed, and Roman roads."""
-    years=(1632,1708,1733,1758,1783,1810,1833)
-    relays,links={},collections.Counter()
-    for bit,year in enumerate(years):
-        for r in csv.DictReader(open(source/f'post/relays_{year}.csv')):relays[r['IDREL']]=(float(r['COORDINATES_4326_X']),float(r['COORDINATES_4326_Y']))
-        for a,b in {tuple(sorted((r['IDREL_A'],r['IDREL_B']))) for r in csv.DictReader(open(source/f'post/roads_{year}.csv'))}:
-            if a in relays and b in relays and a!=b:links[a,b]|=1<<bit
-    order={k:i for i,k in enumerate(sorted({k for pair in links for k in pair},key=int))}
-    france=HOME.buffer(.05);shapely.prepare(france)
-    roman=[]
-    for kind,*steps in json.loads((root/'public/rome/map.json').read_text())['roads']:
-        x=y=0;line=[]
-        for i in range(0,len(steps),2):x+=steps[i];y+=steps[i+1];line.append((x/1000,y/1000))
-        if any(france.contains(Point(p)) for p in line[::3]):roman.append([kind,*steps])
-    print(len(order),'relays,',len(links),'stretches of post road,',len(roman),'Roman roads')
-    return dict(years=years,relays=[[round(v,3) for v in relays[k]] for k in order],post=[[order[a],order[b],bits] for (a,b),bits in links.items()],roman=roman)
-
 def lines(rings,fine):
     """The rings of one period cut where borders meet, so that neighbours share each line. A ring lists
     its lines by number, ~n backwards."""
@@ -790,4 +771,3 @@ if __name__=='__main__':
     done=[p for p,_ in exact]
     save('map',dict(land=rings(land.simplify(.01),1000,.001),periods=done,places=towns))
     save('detail',dict(land=rings(land.simplify(.0008),10000,.00001)))
-    save('roads',roads())

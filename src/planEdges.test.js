@@ -28,3 +28,10 @@ test('the ground follows its curved wall exactly, and buildings stay as they are
   assert.deepEqual(new Set(pairs(ground.areas[0])),new Set(pairs(line.lines[0])))
   assert.deepEqual(building.areas[0],house)
 })
+
+test('a wall around a place stays closed',()=>{
+  for(const wall of [at(circle),at([0,0,400,0,400,300,0,300,0,0])]){
+    const [{lines:[line]}]=soften([{kind:'w',certainty:1,name:['','',''],areas:[],lines:[wall]}])
+    assert.deepEqual(line.slice(-2),line.slice(0,2))
+  }
+})

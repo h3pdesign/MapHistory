@@ -134,8 +134,8 @@ export function siteMap(draw,folder){
       ctx.globalAlpha=solid*close*.55;ctx.strokeStyle=ink.bank;ctx.lineWidth=Math.min(9,3+size/2500);ctx.stroke()
     }
     area(river,ink.water,size>300?ink.shore:ink.water,size>300?1:1.5,solid)
-    for(const [layer,about] of known[folder]||[])if(size>(layer==='causeways'?25:10))tappable(view,about,{lines:from[layer],quiet:true})
-    if(from.named){
+    if(!view.noRoads)for(const [layer,about] of known[folder]||[])if(size>(layer==='causeways'?25:10))tappable(view,about,{lines:from[layer],quiet:true})
+    if(from.named&&!view.noRoads){
       const roads=[],causeways=[],rough=[]
       for(const way of from.named){
         const near=way.roads.concat(size>25?way.causeways:[]).filter(seen)
@@ -152,9 +152,9 @@ export function siteMap(draw,folder){
       // Gaps in the light middle tell the approximate courses from the mapped ones.
       lines(rough,ink.halo,wide*.5,[9,5])
     }
-    if(size>10)lines(from.roads,ink.road,Math.min(2,.7+size/200),[6,4])
-    if(size>10){lines(from.trails,ink.halo,Math.min(4.5,1.8+size/150));lines(from.trails,ink.edgeOfRealm,Math.min(2.6,.9+size/150))}
-    if(size>25){lines(from.causeways,ink.wall,Math.min(4.5,1.6+size/400));lines(from.causeways,ink.halo,Math.min(3,.8+size/500))}
+    if(size>10&&!view.noRoads)lines(from.roads,ink.road,Math.min(2,.7+size/200),[6,4])
+    if(size>10&&!view.noRoads){lines(from.trails,ink.halo,Math.min(4.5,1.8+size/150));lines(from.trails,ink.edgeOfRealm,Math.min(2.6,.9+size/150))}
+    if(size>25&&!view.noRoads){lines(from.causeways,ink.wall,Math.min(4.5,1.6+size/400));lines(from.causeways,ink.halo,Math.min(3,.8+size/500))}
     if(from.ramparts.length){lines(from.ramparts,ink.halo,Math.min(5,2.4+size/60));lines(from.ramparts,ink.wall,Math.min(3,1.2+size/100))}
     // Where a plan with dates is drawn, the undated remains of the same place would lie below it.
     const covered=at=>view.covers?.(at)
@@ -250,7 +250,7 @@ export function siteMap(draw,folder){
       if(named<160)tag(p,x,y,r,[13.5,12.5,12,11.5,11][p.rank],p.rank?500:700,mark)
     }
     // Names along the roads come after the towns, where there is room.
-    if(map.named&&size>14&&size<monuments[0])for(const way of (size>45&&detail||map).named){
+    if(map.named&&!view.noRoads&&size>14&&size<monuments[0])for(const way of (size>45&&detail||map).named){
       const near=way.roads.concat(size>25?way.causeways:[]).filter(seen)
       if(near.length)writeAlong(ctx,view,taken,trail(near,place,globe,size),way.about,{text:way.about.label[Number(language==='de')],colour:ink.road,halo:ink.halo,type:size>60?11:10})
     }
