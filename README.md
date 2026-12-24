@@ -501,12 +501,12 @@ Limits: what has vanished was placed by hand after standard accounts, usually wi
 
 ### Dates and names of the towns
 
-Every town and site on the drawn maps opens a card. It says which kind of date is known: founded, first recorded, town rights, inhabited since, or only the period from which a place is known. Where no founding year is known, the card says so. Places of the ancient world also show their name of today, or that they no longer exist and which town their ruins are near.
+Every town and site on the drawn maps opens a card. It says which kind of date is known: founded, first recorded, a town since, inhabited since, or only the period from which a place is known. Where no founding year is known, the card says so. Places of the ancient world also show their name of today, or that they no longer exist and which town their ruins are near.
 
 `scripts/places.py` compares about 17,000 places with the sources below and writes `public/places`, one file for each field of ten degrees, loaded when a town there is first asked for. Matches are made by name and distance, not by hand, so a few can be wrong. Many dates in Wikidata have no source of their own. Dates that were read in an encyclopedia are in `data/places.txt` and win over the databases. The archaeological sites of China, the Maya, the Aztecs and the Inca mostly have no date yet.
 
 - [Pleiades 4.1](https://doi.org/10.5281/zenodo.15540082), CC BY 3.0, for periods and, from the notes of the Barrington Atlas, names of today
-- [Viabundus 2.1](https://doi.org/10.5281/zenodo.25012263), CC BY 4.0, for first records and town rights in northern Europe. Round years there are often estimates and appear as "about"
+- [Viabundus 2.1](https://doi.org/10.5281/zenodo.25012263), CC BY 4.0, for first records and the years from which places were towns in northern Europe. Round years there are often estimates and appear as "about"
 - [Wikidata](https://www.wikidata.org), CC0, for founding dates, first records and names of today
 - [Open Domesday places](https://doi.org/10.5281/zenodo.23674172), for English towns that existed by 1086
 - [Natural Earth](https://www.naturalearthdata.com), for the countries of today

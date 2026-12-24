@@ -16,7 +16,7 @@ Needs shapely.
 public/places/<x>_<y>.json, one file for each field of ten degrees, holds records of
   [longitude, latitude, name, dates, today]
   dates  [kind, year, precision, 1 if about, source] with a negative year for BCE.
-         kind       f founded, h inhabited since, m first recorded, e founded or first recorded, d dates from, r town rights,
+         kind       f founded, h inhabited since, m first recorded, e founded or first recorded, d dates from, r a town since,
                     b known by this year while the first mention is not known here,
                     s known since the time from year to precision (then a year too)
          precision  9 year, 8 decade, 7 century, 6 millennium

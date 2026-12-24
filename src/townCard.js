@@ -66,7 +66,7 @@ function when([kind,year,precision,about]){
 }
 const kinds={
   f:['Founded','Gegründet'],h:['Inhabited since','Besiedelt seit'],m:['First recorded','Erste Erwähnung'],
-  d:['Dates from','Stammt von'],e:['Founded or first recorded','Gegründet oder erstmals erwähnt'],r:['Town rights','Stadtrecht'],
+  d:['Dates from','Stammt von'],e:['Founded or first recorded','Gegründet oder erstmals erwähnt'],r:['Town since','Stadt seit'],
   s:['Known from the period','Bekannt aus der Zeit'],b:['Existed by','Bestand spätestens']
 }
 const lands={}
