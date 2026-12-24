@@ -90,7 +90,9 @@ final class GlobeRelief {
         let tall=half(projection.size.height),polar=min(89,abs(view.lat)+tall)
         let wide=min(180,half(projection.size.width)*1.05/max(0.05,cos(polar/deg)))
         var found:[Tile]=[]
-        for k in stride(from:level,through:max(0,level-2),by:-1) {
+        // Finer levels cover only some regions, so go on until three have tiles here.
+        var used=0
+        for k in stride(from:level,through:0,by:-1) where used<3 {
             let l=levels[k],around=Int((360/l.size).rounded())
             func row(_ v:Double)->Int {Int(((l.north-v)/l.size).rounded(.down))}
             let start=Int(((view.lon-wide-l.west)/l.size).rounded(.down))
@@ -104,7 +106,9 @@ final class GlobeRelief {
                     near.append(Tile(name:"\(k)-\(x)-\(y)",west:l.west+Double(x)*l.size,north:l.north-Double(y)*l.size,size:l.size,far:hypot(dx,dy)))
                 }
             }
-            found+=near.sorted { $0.far<$1.far }.prefix(k==level ? 12:4)
+            guard !near.isEmpty else {continue}
+            found+=near.sorted { $0.far<$1.far }.prefix(used==0 ? 12:4)
+            used+=1
         }
         needed=Array(found.prefix(Self.slots))
         fetch()

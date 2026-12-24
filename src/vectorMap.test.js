@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {geoOrthographic,geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection} from 'd3-geo'
-import {screenPoint} from './romanMap.js'
+import {screenPoint} from './vectorMap.js'
 
-test('Roman map points match the projections of the atlas',()=>{
+test('Points of the drawn maps match the projections of the atlas',()=>{
   const tilt=.6
   const views=[
     [geoOrthographic().scale(900).translate([500,300]).rotate([-15,-41]),{globe:true,lon:15,lat:41}],

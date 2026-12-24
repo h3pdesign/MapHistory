@@ -81,7 +81,8 @@ export async function createSurface(host,redraw=()=>{}){
     const deg=180/Math.PI,half=x=>globe?Math.asin(Math.min(1,x/2/scale))*deg:x/2/scale*deg
     const tall=half(h),polar=Math.min(89,Math.abs(lat)+tall),wide=Math.min(180,half(w)*1.05/Math.max(.05,Math.cos(polar/deg)))
     const found=[]
-    for(let k=level;k>=0&&k>=level-2;k--){
+    // Finer levels cover only some regions, so go on until three have tiles here.
+    for(let k=level,used=0;k>=0&&used<3;k--){
       const {size,west,north,tiles}=levels[k],row=v=>Math.floor((north-v)/size),near=[]
       const start=Math.floor((lon-wide-west)/size),end=Math.min(start+Math.round(360/size)-1,Math.floor((lon+wide-west)/size))
       for(let y=row(Math.min(90,lat+tall));y<=row(Math.max(-89.99,lat-tall));y++)for(let col=start;col<=end;col++){
@@ -90,8 +91,9 @@ export async function createSurface(host,redraw=()=>{}){
         const dx=(west+(col+.5)*size-lon)*Math.cos(lat/deg),dy=north-(y+.5)*size-lat
         near.push({name:k+'-'+id,west:west+x*size,north:north-y*size,size,far:Math.hypot(dx,dy)})
       }
+      if(!near.length)continue
       near.sort((a,b)=>a.far-b.far)
-      found.push(...near.slice(0,k===level?12:4))
+      found.push(...near.slice(0,used++?4:12))
     }
     needed=found.slice(0,SLOTS)
     fetchTiles()
@@ -270,7 +272,7 @@ export async function createSurface(host,redraw=()=>{}){
         vec3 water=mix(deep,shallow,mix(.3,.78,depth))*mix(1.,floorLight,.4);
         // A lighter band and a fine line keep the coast crisp.
         float rim=1.-smoothstep(0.,1.6,abs(shoreline)/density);
-        water*=1.+.10*(1.-smoothstep(0.,7.,-shoreline/density));
+        water*=1.+.10*(1.-smoothstep(0.,min(7.,7.5/clamp(ground.z,.02,1.6)/density),-shoreline/density));
         vec3 base=mix(land,water,ocean)*mix(dim,1.,covered);
         base*=1.-.34*rim*smoothstep(12.,40.,pixels/density);
         // Roberts runs from 30° W eastward to 330° E, between 72° S and 72° N.
