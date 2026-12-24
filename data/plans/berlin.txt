@@ -199,12 +199,12 @@ o|1|1697|||Palace gardens|Schlossgarten|osm:Schlosspark Charlottenburg
 o|2|1894|||Viktoriapark||osm:Viktoriapark
 o|0|1527|||Tiergarten||l:13.35800,52.51300
 b|0|1443|1950||Berlin Palace|Berliner Schloss|osm:Berliner Schloss
-t|1|1230|1747|~|St Peter’s (Petrikirche)|Petrikirche|rect:13.40477,52.51399,50,25,105
+t|1|1230|1730|~|St Peter’s (Petrikirche)|Petrikirche|rect:13.40477,52.51399,50,25,105
 t|1|1297|1747|~|Dominican Church (old cathedral)|Dominikanerkirche (alter Dom)|rect:13.40120,52.51600,60,25,105
 t|1|1747|1893|~|Old Cathedral|Alter Dom|rect:13.40080,52.51900,90,40,30
 x|1|1270|1866|~|Old Town Hall|Altes Rathaus|rect:13.40731,52.51850,45,25,30
 t|1|1739|1945|~|Trinity Church (Dreifaltigkeitskirche)|Dreifaltigkeitskirche|rect:13.38677,52.51104,25,25,0
-t|1|1735|1950|~|Garrison Church|Garnisonkirche|rect:13.40375,52.52156,55,30,120
+t|1|1722|1962|~|Garrison Church|Garnisonkirche|rect:13.40375,52.52156,55,30,120
 x|0|1838|1959|~|Potsdamer Bahnhof||rect:13.37570,52.50730,180,60,170
 x|0|1841|1959|~|Anhalter Bahnhof||rect:13.38170,52.50300,170,62,215
 x|1|1842|1965|~|Stettiner Bahnhof||rect:13.38680,52.53250,150,90,155
