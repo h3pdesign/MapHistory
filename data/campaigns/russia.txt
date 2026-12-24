@@ -1,0 +1,214 @@
+# Muscovy and the Russian Empire, 1471 to 1917. Format in scripts/campaigns.py.
+# Dates follow the Gregorian calendar from 1700, before that the Julian one then used in Russia.
+# Routes join documented stops. Their course in between, above all in Siberia and at sea, is approximate.
+# Wars that other maps already describe are shared with a + line.
+title | Campaigns and the way east | Feldzüge und der Weg nach Osten
+side R | #2c6e3c | Russia | Russland
+side C | #b8560f | Cossacks and rebels | Kosaken und Aufständische
+side X | #1f5f86 | Expeditions and railways | Expeditionen und Bahnen
+side O | #7b3f8c | Ottomans, Tatars and Persians | Osmanen, Tataren und Perser
+side P | #96610a | Poland–Lithuania and Saxony | Polen-Litauen und Sachsen
+side S | #1d4f9e | Sweden | Schweden
+side G | #4a4a55 | Prussia, Austria and Germany | Preußen, Österreich und Deutschland
+side F | #b3262d | France, Britain and allies | Frankreich, Großbritannien und Verbündete
+side J | #c2185b | Japan and China | Japan und China
+
+= novgorod | 1471-1480 | 35.5,55.8,12 | 1471–80 Novgorod and the Ugra | 1471–80 Nowgorod und Ugra
+R a 1471 | Daniil Kholmsky | Daniil Cholmski | June–July 1471 | Juni–Juli 1471 | Moscow 37.617,55.752; Volokolamsk 35.95,56.03; Staraya Russa 31.35,57.99; Shelon 30.35,58.13
+R a 1477-1478 | Ivan III | Iwan III. | October 1477–January 1478 | Oktober 1477–Januar 1478 | Moscow 37.617,55.752; Volokolamsk 35.95,56.03; Torzhok 34.96,57.04; Vyshny Volochyok 34.57,57.59; Novgorod 31.276,58.521
+O a 1480 | Khan Akhmat | Khan Achmat | Summer–October 1480 | Sommer–Oktober 1480 | Sarai 45.4,48.7; upper Don 39.0,52.6; Vorotynsk 36.04,54.41; Ugra 36.0,54.62
+R a 1480 | Ivan III | Iwan III. | June–October 1480 | Juni–Oktober 1480 | Moscow 37.617,55.752; Kolomna 38.78,55.08; Moscow 37.617,55.752; Ugra 36.0,54.62
+
+= kazan | 1552-1556 | 46,51.5,9 | 1552–56 Kazan and Astrakhan | 1552–56 Kasan und Astrachan
+R a 1552 | Ivan IV | Iwan IV. | June–October 1552 | Juni–Oktober 1552 | Moscow 37.617,55.752; Kolomna 38.78,55.08; Vladimir 40.41,56.13; Murom 42.05,55.57; Alatyr 46.58,54.84; Sviyazhsk 48.66,55.77; Kazan 49.105,55.8
+R a 1552 | Guns and supplies on the Volga | Geschütze und Vorräte auf der Wolga | 1552 | 1552 | Nizhny Novgorod 44,56.33; Vasilsursk 46,56.13; Sviyazhsk 48.66,55.77; Kazan 49.105,55.8
+O a 1552 | Devlet Giray | Devlet Giray | June 1552 | Juni 1552 | Perekop 33.69,46.16; Tula 37.62,54.19
+R a 1556 | Down the Volga to Astrakhan | Die Wolga hinab nach Astrachan | 1556 | 1556 | Kazan 49.105,55.8; Samara bend 49.5,53.3; Tsaritsyn crossing 44.52,48.71; Astrakhan 48.03,46.35
+
+= livonia | 1558-1583 | 29.5,56.6,13 | 1558–83 Livonian War | 1558–83 Livländischer Krieg
+R a 1558 | Against Narva and Dorpat | Gegen Narwa und Dorpat | May–July 1558 | Mai–Juli 1558 | Ivangorod 28.22,59.37; Narva 28.19,59.375; Neuhausen 27.47,57.73; Dorpat 26.721,58.381
+R a 1562-1563 | Ivan IV | Iwan IV. | Winter 1562–63 | Winter 1562–63 | Moscow 37.617,55.752; Mozhaysk 36.03,55.5; Toropets 31.64,56.5; Velikiye Luki 30.52,56.34; Polotsk 28.78,55.486
+R a 1570 | The oprichniki against Novgorod | Die Opritschniki gegen Nowgorod | Winter 1569–70 | Winter 1569–70 | Moscow 37.617,55.752; Klin 36.73,56.33; Tver 35.9,56.86; Torzhok 34.96,57.04; Novgorod 31.276,58.521; Pskov 28.332,57.822
+O a 1571 | Devlet Giray burns Moscow | Devlet Giray brennt Moskau nieder | May 1571 | Mai 1571 | Perekop 33.69,46.16; upper Donets 37.0,50.0; Serpukhov 37.41,54.92; Moscow 37.617,55.752
+R a 1577 | Ivan IV | Iwan IV. | July–September 1577 | Juli–September 1577 | Pskov 28.332,57.822; Ludsen 27.72,56.55; Dünaburg 26.54,55.87; Kokenhusen 25.42,56.64; Wenden 25.271,57.312
+P a 1579 | Stephen Báthory | Stephan Báthory | July–August 1579 | Juli–August 1579 | Vilnius 25.28,54.69; Disna 28.22,55.57; Polotsk 28.78,55.486
+P a 1580 | Stephen Báthory | Stephan Báthory | August–September 1580 | August–September 1580 | Chashniki 29.16,54.86; Vitebsk 30.2,55.19; Velikiye Luki 30.52,56.34
+P a 1581-1582 | Siege of Pskov | Belagerung von Pskow | August 1581–January 1582 | August 1581–Januar 1582 | Polotsk 28.78,55.486; Opochka 28.66,56.71; Ostrov 28.36,57.35; Pskov 28.332,57.822
+S a 1581 | Pontus De la Gardie | Pontus De la Gardie | September 1581 | September 1581 | Reval 24.75,59.44; Wesenberg 26.356,59.346; Narva 28.201,59.375
+
+= siberia | 1581-1689 | 97,61,3.4 | 1581–1689 Across Siberia | 1581–1689 Durch Sibirien
+C a 1581-1585 | Yermak | Jermak | 1581–85 | 1581–85 | Stroganov lands 56.8,59.2; Chusovaya 58.3,57.9; Tagil pass 59.7,57.9; Tyumen 65.53,57.15; Kashlyk 68.5,58.13
+C a 1587-1628 | Forts between Ob and Yenisei | Forts zwischen Ob und Jenissei | 1587–1628 | 1587–1628 | Tobolsk 68.25,58.2; Surgut 73.4,61.25; Narym 81.6,58.92; Yeniseysk 92.17,58.45; Krasnoyarsk 92.87,56.01
+X j 1600-1601 | Fur route to Mangazeya | Pelzweg nach Mangaseja | from 1600 | ab 1600 | Tobolsk 68.25,58.2; Beryozov 65.05,63.93; Obdorsk 66.6,66.53; Gulf of Ob 73,68.3; Taz 77.5,68.2; Mangazeya 82.27,66.69
+C a 1628-1632 | Pyotr Beketov to the Lena | Pjotr Beketow an die Lena | 1628–32 | 1628–32 | Yeniseysk 92.17,58.45; Angara 98,58.1; Ilimsk 103.6,56.8; Kirensk 108.1,57.78; Olyokminsk 120.4,60.37; Yakutsk 129.73,62.03
+C a 1639 | Ivan Moskvitin to the Pacific | Iwan Moskwitin an den Pazifik | 1639 | 1639 | Yakutsk 129.73,62.03; Aldan 134.5,60.4; Ulya 141.8,58.9
+C a 1643-1646 | Vasily Poyarkov | Wassili Pojarkow | 1643–46 | 1643–46 | Yakutsk 129.73,62.03; Aldan 134.5,60.4; Zeya 127.27,53.73; mouth of the Zeya 127.53,50.27; Ussuri 135.07,48.48; mouth of the Amur 141.1,52.95; Ulya 141.8,58.9; Yakutsk 129.73,62.03
+C a 1649-1653 | Yerofey Khabarov | Jerofei Chabarow | 1649–53 | 1649–53 | Yakutsk 129.73,62.03; Olyokminsk 120.4,60.37; Tugir 121,54.9; Albazin 124.1,53.38; mouth of the Zeya 127.53,50.27; Ussuri 135.07,48.48
+J a 1685-1686 | Qing army before Albazin | Qing-Heer vor Albasin | 1685–86 | 1685–86 | Aigun 127.49,49.98; Kumara 126.7,51.6; Albazin 124.1,53.38
+X j 1686-1689 | Fyodor Golovin to Nerchinsk | Fjodor Golowin nach Nertschinsk | 1686–89 | 1686–89 | Moscow 37.617,55.752; Solikamsk 56.77,59.65; Tobolsk 68.25,58.2; Yeniseysk 92.17,58.45; Irkutsk 104.28,52.29; Selenginsk 106.6,51.1; Nerchinsk 116.55,51.98
+
+= troubles | 1604-1618 | 34.2,55,11 | 1604–18 Time of Troubles | 1604–18 Zeit der Wirren
+P a 1604-1605 | The first False Dmitry | Der erste falsche Dmitri | October 1604–June 1605 | Oktober 1604–Juni 1605 | Kiev 30.52,50.45; Chernigov 31.3,51.5; Novgorod-Seversky 33.26,52; Putivl 33.87,51.34; Oryol 36.07,52.97; Tula 37.62,54.19; Moscow 37.617,55.752
+C a 1606 | Ivan Bolotnikov | Iwan Bolotnikow | Summer–October 1606 | Sommer–Oktober 1606 | Putivl 33.87,51.34; Kromy 35.77,52.69; Kaluga 36.27,54.51; Moscow 37.617,55.752
+C r 1606-1607 | Ivan Bolotnikov | Iwan Bolotnikow | December 1606–October 1607 | Dezember 1606–Oktober 1607 | Moscow 37.617,55.752; Kaluga 36.27,54.51; Tula 37.62,54.19
+R a 1609-1610 | Skopin-Shuisky and the Swedes | Skopin-Schuiski und die Schweden | 1609–10 | 1609–10 | Novgorod 31.276,58.521; Torzhok 34.96,57.04; Tver 35.9,56.86; Kalyazin 37.85,57.24; Alexandrov 38.71,56.39; Moscow 37.617,55.752
+P a 1609-1611 | Sigismund III | Sigismund III. | September 1609–June 1611 | September 1609–Juni 1611 | Orsha 30.42,54.51; Smolensk 32.05,54.785
+P a 1610 | Stanisław Żółkiewski | Stanisław Żółkiewski | June–October 1610 | Juni–Oktober 1610 | Smolensk 32.05,54.785; Vyazma 34.3,55.21; Klushino 34.97,55.67; Mozhaysk 36.03,55.5; Moscow 37.617,55.752
+S a 1611 | Jacob De la Gardie | Jakob De la Gardie | March–July 1611 | März–Juli 1611 | Vyborg 28.73,60.71; Kexholm 30.13,61.04; Novgorod 31.276,58.521
+R a 1612 | Minin and Pozharsky | Minin und Poscharski | March–October 1612 | März–Oktober 1612 | Nizhny Novgorod 44,56.33; Kostroma 40.93,57.77; Yaroslavl 39.89,57.63; Rostov 39.41,57.19; Trinity monastery 38.13,56.31; Moscow 37.617,55.752
+P a 1617-1618 | Prince Władysław | Prinz Władysław | 1617–18 | 1617–18 | Smolensk 32.05,54.785; Dorogobuzh 33.3,54.92; Vyazma 34.3,55.21; Mozhaysk 36.03,55.5; Moscow 37.617,55.752
+
+= poland1654 | 1632-1667 | 29.8,53.6,11 | 1632–67 Smolensk and Ukraine | 1632–67 Smolensk und Ukraine
+R a 1632-1634 | Mikhail Shein | Michail Schein | 1632–34 | 1632–34 | Moscow 37.617,55.752; Mozhaysk 36.03,55.5; Dorogobuzh 33.3,54.92; Smolensk 32.05,54.785
+R a 1654 | Tsar Alexis | Zar Alexei | May–September 1654 | Mai–September 1654 | Moscow 37.617,55.752; Vyazma 34.3,55.21; Smolensk 32.05,54.785
+R a 1655 | Tsar Alexis | Zar Alexei | May–August 1655 | Mai–August 1655 | Smolensk 32.05,54.785; Borisov 28.5,54.23; Minsk 27.56,53.9; Vilnius 25.28,54.69
+C a 1655 | Khmelnytsky and Buturlin | Chmelnyzkyj und Buturlin | 1655 | 1655 | Bila Tserkva 30.12,49.8; Kamianets 26.57,48.67; Lviv 24.03,49.84
+R a 1656 | Tsar Alexis against Riga | Zar Alexei gegen Riga | July–October 1656 | Juli–Oktober 1656 | Smolensk 32.05,54.785; Polotsk 28.78,55.486; Dünaburg 26.54,55.87; Riga 24.105,56.95
+R a 1659 | Aleksey Trubetskoy | Alexei Trubezkoi | Spring–June 1659 | Frühjahr–Juni 1659 | Putivl 33.87,51.34; Konotop 33.2,51.24
+
+= razin | 1667-1671 | 47,47.5,8 | 1667–71 Stenka Razin | 1667–71 Stenka Rasin
+C a 1667-1669 | Raid across the Caspian Sea | Raubzug über das Kaspische Meer | 1667–69 | 1667–69 | Don 43.6,48.8; Volga 45.2,48.4; mouth of the Yaik 51.7,46.95; off Derbent 48.7,42.2; Rasht coast 49.5,37.5; Astrakhan 48.03,46.35
+C a 1670 | Up the Volga | Die Wolga hinauf | Spring–October 1670 | Frühjahr–Oktober 1670 | Don 43.6,48.8; Tsaritsyn 44.52,48.71; Astrakhan 48.03,46.35; Tsaritsyn 44.52,48.71; Saratov 46.03,51.53; Samara 50.1,53.2; Simbirsk 48.4,54.32
+C r 1670-1671 | Flight to the Don | Flucht an den Don | October 1670–April 1671 | Oktober 1670–April 1671 | Simbirsk 48.4,54.32; Samara 50.1,53.2; Tsaritsyn 44.52,48.71; Cherkassk 40.04,47.24
+R a 1671 | Razin taken to Moscow | Rasin wird nach Moskau gebracht | April–June 1671 | April–Juni 1671 | Cherkassk 40.04,47.24; Voronezh 39.2,51.66; Moscow 37.617,55.752
+
+= azov | 1687-1698 | 29,51,6 | 1687–98 Azov and the Grand Embassy | 1687–98 Asow und die Große Gesandtschaft
+R a 1687 | Vasily Golitsyn | Wassili Golizyn | May–June 1687 | Mai–Juni 1687 | Akhtyrka 34.9,50.31; Samara river 35.2,48.63; Konka river 35.4,47.5
+R a 1689 | Vasily Golitsyn | Wassili Golizyn | Spring 1689 | Frühjahr 1689 | Akhtyrka 34.9,50.31; Samara river 35.2,48.63; Perekop 33.69,46.16
+R a 1695-1696 | Peter I to Azov | Peter I. nach Asow | 1695–96 | 1695–96 | Moscow 37.617,55.752; Voronezh 39.2,51.66; Pavlovsk 40.1,50.45; Cherkassk 40.04,47.24; Azov 39.42,47.11
+X j 1697-1698 | The Grand Embassy | Die Große Gesandtschaft | March 1697–August 1698 | März 1697–August 1698 | Moscow 37.617,55.752; Pskov 28.332,57.822; Riga 24.105,56.95; Königsberg 20.51,54.71; Berlin 13.4,52.52; Zaandam 4.82,52.44; Amsterdam 4.9,52.37; London -0.03,51.48; Amsterdam 4.9,52.37; Dresden 13.74,51.05; Vienna 16.37,48.21; Kraków 19.94,50.06; Moscow 37.617,55.752
+
++ northern/narva1700 | S=S R=R P=P
++ northern/ingria1701 | S=S R=R
++ northern/russia1707 | S=S R=R C=O P=P
++ northern/baltic1709 | S=S R=R
++ northern/prut1711 | S=S R=R C=O
++ northern/finland1713 | S=S R=R
++ northern/raids1719 | S=S R=R
+
+= persia1722 | 1722-1723 | 48,46.5,8 | 1722–23 Caspian coast | 1722–23 Kaspische Küste
+R a 1722 | Peter I down the Volga | Peter I. die Wolga hinab | May–July 1722 | Mai–Juli 1722 | Moscow 37.617,55.752; Nizhny Novgorod 44,56.33; Kazan 49.105,55.8; Saratov 46.03,51.53; Astrakhan 48.03,46.35
+R s 1722 | Landing at Agrakhan | Landung bei Agrachan | July 1722 | Juli 1722 | Astrakhan 48.03,46.35; Volga delta 48.3,45.4; Agrakhan 47.6,43.8
+R a 1722 | March on Derbent | Marsch auf Derbent | August–September 1722 | August–September 1722 | Agrakhan 47.6,43.8; Tarki 47.5,42.95; Derbent 48.29,42.06
+R s 1723 | To Baku | Nach Baku | Summer 1723 | Sommer 1723 | Astrakhan 48.03,46.35; Volga delta 48.3,45.4; off Derbent 49.3,42.2; Baku 49.84,40.37
+
+= bering | 1725-1743 | 145,64,2.6 | 1725–43 Bering and the northern coasts | 1725–43 Bering und die Nordküsten
+X j 1725-1728 | First Kamchatka Expedition | Erste Kamtschatka-Expedition | 1725–28 | 1725–28 | St Petersburg 30.32,59.94; Vologda 39.89,59.22; Tobolsk 68.25,58.2; Yeniseysk 92.17,58.45; Ilimsk 103.6,56.8; Yakutsk 129.73,62.03; Okhotsk 143.24,59.36; Bolsheretsk 156.24,52.8; Lower Kamchatka 162.5,56.2
+X s 1728 | Bering through the strait | Bering durch die Meerenge | July–September 1728 | Juli–September 1728 | Lower Kamchatka 162.8,56.2; Cape Olyutor 171,59.7; Anadyr Gulf 179.5,62.5; St Lawrence Island 188,63.8; Bering Strait 190.9,65.9; turning point 191.5,67.3
+X s 1736-1737 | Malygin and Skuratov | Malygin und Skuratow | 1736–37 | 1736–37 | Archangel 40.5,64.7; White Sea 41.5,66.8; Kanin 43.3,68.9; Yugor Strait 60.5,69.75; Yamal 67,71.5; Malygin Strait 70,73.1; Gulf of Ob 73.5,71
+X s 1737 | Dmitry Ovtsyn | Dmitri Owzyn | 1737 | 1737 | Obdorsk 67.5,66.5; Gulf of Ob 73,68.3; mouth of the Ob 74,73.2; Yenisei Gulf 80.5,73.2; Yenisei 83,70.5
+X j 1739-1742 | Khariton Laptev and Chelyuskin | Chariton Laptew und Tscheljuskin | 1739–42 | 1739–42 | mouth of the Lena 126.5,73.4; Khatanga Gulf 110,74; east Taymyr 113,76; Cape Chelyuskin 104.3,77.72; west Taymyr 92,75.6; Yenisei 83,70.5
+X s 1739-1741 | Dmitry Laptev | Dmitri Laptew | 1739–41 | 1739–41 | mouth of the Lena 129.5,72.3; Svyatoy Nos 141,73; Indigirka 151,71.7; Kolyma 161.3,69.8
+X s 1741 | Aleksei Chirikov | Alexei Tschirikow | June–October 1741 | Juni–Oktober 1741 | Petropavlovsk 158.65,52.95; south of the Aleutians 176,47; Gulf of Alaska 210,50; Alexander Archipelago 226,55.4; Kenai 209,58.5; Adak 183.2,51.6; Petropavlovsk 158.65,52.95
+
+= turkey1735 | 1735-1739 | 33,48.3,12 | 1735–39 War on the Black Sea | 1735–39 Krieg am Schwarzen Meer
+R a 1736 | Münnich into the Crimea | Münnich auf die Krim | April–July 1736 | April–Juli 1736 | Dnieper 34.6,48.5; Perekop 33.69,46.16; Eupatoria 33.36,45.19; Bakhchisaray 33.86,44.75
+R a 1736 | Lacy takes Azov | Lacy nimmt Asow | March–July 1736 | März–Juli 1736 | Izyum 37.28,49.2; Cherkassk 40.04,47.24; Azov 39.42,47.11
+R a 1737 | Münnich to Ochakov | Münnich nach Otschakow | June–July 1737 | Juni–Juli 1737 | Kremenchuk 33.4,49.07; Bug 31.5,47.6; Ochakov 31.54,46.61
+R a 1739 | Münnich to Moldavia | Münnich in die Moldau | June–September 1739 | Juni–September 1739 | Kiev 30.52,50.45; Dniester 26,48.8; Khotyn 26.49,48.51; Iași 27.6,47.16
+
++ sevenyears/russia | S=S P=G R=R A=G F=F
+
+= turkey1768 | 1768-1774 | 18,47,4 | 1768–74 Danube, Crimea and Chesme | 1768–74 Donau, Krim und Tschesme
+R a 1769-1770 | Rumyantsev to the Danube | Rumjanzew an die Donau | 1769–70 | 1769–70 | Khotyn 26.49,48.51; Pruth 28.1,46.9; Larga 28.3,46.3; Kagul 28.4,45.68; Izmail 28.84,45.35
+R a 1771 | Dolgorukov into the Crimea | Dolgorukow auf die Krim | June–July 1771 | Juni–Juli 1771 | Poltava 34.55,49.59; Perekop 33.69,46.16; Kefe 35.38,45.03
+R a 1774 | Across the Danube | Über die Donau | June–July 1774 | Juni–Juli 1774 | Hârșova 27.95,44.68; Kozludzha 27.6,43.33; Shumla 26.92,43.27
+R s 1769-1770 | Baltic fleet to the Aegean | Ostseeflotte in die Ägäis | July 1769–July 1770 | Juli 1769–Juli 1770 | Kronstadt 29.7,59.98; Gulf of Finland 24,59.7; Gotland 18.6,56.6; Bornholm 14.6,55.3; Øresund 12.65,55.9; Skagen 10.8,58; North Sea 3,55; Dover 1.4,51; off Brittany -6.2,48.5; off Lisbon -10,38.5; Gibraltar -5.6,35.95; Mahón 4.35,39.8; south of Sardinia 8.5,38.4; south of Sicily 14.5,36.2; Mani 22.25,36.6; off Kythira 22.6,36.05; Chios 25.8,38.3; Chesme 26.29,38.33
+
+= pugachev | 1773-1775 | 50.5,53,11 | 1773–75 Pugachev | 1773–75 Pugatschow
+C a 1773-1774 | Pugachev to Orenburg | Pugatschow nach Orenburg | September 1773–March 1774 | September 1773–März 1774 | Yaitsk 51.37,51.23; Orenburg 55.1,51.77
+C a 1774 | Through the Urals to Kazan | Durch den Ural nach Kasan | April–July 1774 | April–Juli 1774 | Orenburg 55.1,51.77; Magnitnaya 59,53.4; Troitsk 61.56,54.08; Osa 55.46,57.29; Kazan 49.105,55.8
+C r 1774 | Down the Volga | Die Wolga hinab | July–September 1774 | Juli–September 1774 | Kazan 49.105,55.8; Saransk 45.18,54.18; Penza 45,53.2; Saratov 46.03,51.53; Tsaritsyn 44.52,48.71; steppe 48.5,49.3; Yaitsk 51.37,51.23
+R a 1774-1775 | Pugachev taken to Moscow | Pugatschow wird nach Moskau gebracht | September 1774–January 1775 | September 1774–Januar 1775 | Yaitsk 51.37,51.23; Simbirsk 48.4,54.32; Moscow 37.617,55.752
+
+= turkey1787 | 1787-1792 | 30.5,47,14 | 1787–92 Ochakov and Izmail | 1787–92 Otschakow und Ismail
+X j 1787 | Catherine II to the Crimea | Katharina II. auf die Krim | January–July 1787 | Januar–Juli 1787 | St Petersburg 30.32,59.94; Smolensk 32.05,54.785; Kiev 30.52,50.45; Kremenchuk 33.4,49.07; Kherson 32.61,46.64; Bakhchisaray 33.86,44.75; Sevastopol 33.52,44.61
+R a 1788-1789 | Potemkin | Potjomkin | 1788–89 | 1788–89 | Elisavetgrad 32.26,48.51; Ochakov 31.54,46.61; Bender 29.48,46.83
+R a 1789-1790 | Suvorov | Suworow | July 1789–December 1790 | Juli 1789–Dezember 1790 | Bârlad 27.67,46.23; Focșani 27.18,45.7; Rymnik 27.2,45.4; Galați 28.05,45.44; Izmail 28.84,45.35
+R s 1791 | Ushakov | Uschakow | August 1791 | August 1791 | Sevastopol 33.4,44.63; Black Sea 31,44.1; Cape Kaliakra 28.5,43.33
+
+= america | 1784-1841 | -165,52,2.4 | 1784–1841 Russian America | 1784–1841 Russisch-Amerika
+X s 1784 | Grigory Shelikhov | Grigori Schelichow | 1783–84 | 1783–84 | Okhotsk 143.2,59.3; Kuril Strait 155.7,50.6; Bering Island 166.2,54.8; Unalaska 193.4,53.9; Three Saints Bay 206.5,57.1
+X s 1799-1804 | Aleksandr Baranov | Alexander Baranow | 1799–1804 | 1799–1804 | Kodiak 207.7,57.79; Yakutat 220.2,59.5; Sitka 224.65,57.05
+X s 1803-1806 | Krusenstern around the world | Krusenstern um die Welt | August 1803–August 1806 | August 1803–August 1806 | Kronstadt 29.7,59.98; Gotland 18.6,56.6; Bornholm 14.6,55.3; Øresund 12.65,55.9; Skagen 10.8,58; Dover 1.4,51; Falmouth -5,50; Tenerife -16.1,28.4; Santa Catarina -48.3,-27.5; Cape Horn -67.5,-57; Nuku Hiva -140.1,-9; Hawaii -156,18.8; Petropavlovsk -201.35,52.95; Nagasaki -230.3,32.6; Sakhalin -216.5,49; Petropavlovsk -201.35,52.95; Macau -246.4,22; Sunda Strait -255,-6; Cape of Good Hope -342,-35.3
+X s 1804 | Lisyansky to Sitka | Lissjanski nach Sitka | June–October 1804 | Juni–Oktober 1804 | Hawaii 203.8,19.4; Kodiak 207.7,57.6; Sitka 224.65,57.05
+X s 1812 | Ivan Kuskov to Fort Ross | Iwan Kuskow nach Fort Ross | 1812 | 1812 | Sitka 224.6,57; off Vancouver Island 232,48.5; off Oregon 235,43.5; Fort Ross 236.75,38.51
+
+= poland1794 | 1794-1795 | 21.8,51.5,28 | 1794 Kościuszko | 1794 Kościuszko
+P a 1794 | Kościuszko | Kościuszko | March–October 1794 | März–Oktober 1794 | Kraków 19.94,50.06; Racławice 20.24,50.33; Szczekociny 19.82,50.63; Warsaw 21.01,52.25; Maciejowice 21.55,51.69
+R a 1794 | Suvorov | Suworow | August–November 1794 | August–November 1794 | Dubno 25.74,50.42; Kovel 24.71,51.21; Kobryn 24.36,52.21; Brest 23.7,52.09; Praga 21.05,52.25
+
++ napoleon/alps1799 | F=F A=G R=R
++ napoleon/austerlitz1805 | F=F A=G R=R P=G
++ napoleon/poland1807 | F=F R=R P=G
++ napoleon/russia1812 | F=F R=R A=G P=G
++ napoleon/germany1813 | F=F R=R A=G P=G S=S
+
+= caucasus | 1801-1864 | 44.3,42.1,20 | 1801–64 Caucasus and Persia | 1801–64 Kaukasus und Persien
+R a 1804 | Pavel Tsitsianov | Pawel Zizianow | 1804 | 1804 | Tbilisi 44.8,41.69; Ganja 46.36,40.68; Tbilisi 44.8,41.69; Erivan 44.5,40.18
+R a 1812-1813 | Pyotr Kotlyarevsky | Pjotr Kotljarewski | October 1812–January 1813 | Oktober 1812–Januar 1813 | Shusha 46.75,39.76; Aslanduz 47.41,39.44; Lankaran 48.85,38.75
+O a 1826 | Abbas Mirza | Abbas Mirza | July–September 1826 | Juli–September 1826 | Tabriz 46.29,38.08; Shusha 46.75,39.76; Ganja 46.36,40.68
+R a 1827-1828 | Ivan Paskevich | Iwan Paskewitsch | 1827–February 1828 | 1827–Februar 1828 | Tbilisi 44.8,41.69; Etchmiadzin 44.29,40.16; Erivan 44.5,40.18; Nakhichevan 45.41,39.21; Tabriz 46.29,38.08; Turkmanchay 47.39,37.585
+R a 1859 | Baryatinsky against Shamil | Barjatinski gegen Schamil | April–August 1859 | April–August 1859 | Grozny 45.69,43.32; Vedeno 46.1,42.97; Gunib 46.96,42.39
+O s 1864 | Expulsion of the Circassians | Vertreibung der Tscherkessen | 1864 | 1864 | Sochi 39.7,43.55; Black Sea 39.3,42.3; Trebizond 39.72,41.02
+
+= turkey1828 | 1828-1829 | 33,43,11 | 1828–29 Adrianople | 1828–29 Adrianopel
+R a 1828 | To Varna | Nach Warna | May–October 1828 | Mai–Oktober 1828 | Reni 28.3,45.46; Isaccea 28.46,45.27; Shumla 26.92,43.27; Varna 27.91,43.2
+R a 1829 | Hans von Diebitsch | Hans von Diebitsch | May–August 1829 | Mai–August 1829 | Silistra 27.26,44.12; Kulevcha 27.1,43.3; Aytos 27.25,42.7; Sliven 26.32,42.68; Adrianople 26.56,41.68
+R a 1828-1829 | Ivan Paskevich | Iwan Paskewitsch | June 1828–July 1829 | Juni 1828–Juli 1829 | Gyumri 43.84,40.79; Kars 43.1,40.6; Akhaltsikhe 42.98,41.64; Kars 43.1,40.6; Erzurum 41.28,39.9
+
+= poland1831 | 1830-1831 | 21.6,52.6,26 | 1831 Poland | 1831 Polen
+R a 1831 | Hans von Diebitsch | Hans von Diebitsch | February–May 1831 | Februar–Mai 1831 | Białystok 23.16,53.13; Grochów 21.1,52.24; Siedlce 22.29,52.17; Ostrołęka 21.57,53.08
+R a 1831 | Ivan Paskevich | Iwan Paskewitsch | July–September 1831 | Juli–September 1831 | Pułtusk 21.09,52.7; Płock 19.7,52.55; Łowicz 19.94,52.11; Warsaw 21.01,52.24
+
+= hungary1849 | 1849 | 21.2,48.2,24 | 1849 Hungary | 1849 Ungarn
+R a | Ivan Paskevich | Iwan Paskewitsch | June–August 1849 | Juni–August 1849 | Dukla 21.68,49.56; Prešov 21.24,49; Miskolc 20.78,48.1; Debrecen 21.63,47.53; Világos 21.6,46.27
+
+= crimea1853 | 1853-1856 | 32,45.4,12 | 1853–56 Crimean War | 1853–56 Krimkrieg
+R a 1853-1854 | Into the Danube lands | In die Donauländer | July 1853–June 1854 | Juli 1853–Juni 1854 | Kishinev 28.86,47.01; Iași 27.6,47.16; Bucharest 26.1,44.43; Silistra 27.26,44.12
+R s 1853 | Nakhimov to Sinope | Nachimow nach Sinope | November 1853 | November 1853 | Sevastopol 33.4,44.63; Black Sea 34.5,43.2; Sinope 35.18,42.03
+F s 1854 | Allied fleet to the Crimea | Flotte der Verbündeten zur Krim | April–September 1854 | April–September 1854 | Gallipoli 26.67,40.41; Bosporus 29.05,41.1; Varna 27.95,43.18; Black Sea 31,44.6; Kalamita Bay 33.5,45
+F a 1854-1855 | To Sevastopol | Nach Sewastopol | September 1854–September 1855 | September 1854–September 1855 | Kalamita Bay 33.5,45; Alma 33.64,44.82; Balaklava 33.6,44.5; Sevastopol 33.52,44.6
+R a 1854 | Relief army | Entsatzheer | October–November 1854 | Oktober–November 1854 | Perekop 33.69,46.16; Simferopol 34.1,44.95; Inkerman 33.6,44.61
+R a 1855 | Nikolay Muravyov against Kars | Nikolai Murawjow gegen Kars | June–November 1855 | Juni–November 1855 | Gyumri 43.84,40.79; Kars 43.1,40.6
+F s 1854 | Baltic squadron | Ostseegeschwader | March–August 1854 | März–August 1854 | Spithead -1.1,50.7; Dover 1.4,51; Skagen 10.8,58; Øresund 12.65,55.9; Bornholm 14.6,55.3; Gotland 19.6,57.5; Bomarsund 20.2,60.15
+F s 1854 | Attack on Petropavlovsk | Angriff auf Petropawlowsk | July–September 1854 | Juli–September 1854 | Honolulu 202.1,21.2; Petropavlovsk 158.65,52.95
+
+= asia | 1839-1885 | 65,43.5,7.5 | 1839–85 Central Asia | 1839–85 Zentralasien
+R a 1839-1840 | Vasily Perovsky towards Khiva | Wassili Perowski Richtung Chiwa | November 1839–1840 | November 1839–1840 | Orenburg 55.1,51.77; Emba 57.3,48.3; Ustyurt 57,47
+R a 1853 | Perovsky to Ak-Mechet | Perowski nach Ak-Metschet | 1853 | 1853 | Orenburg 55.1,51.77; Orsk 58.56,51.23; Raim 61.8,46.1; Ak-Mechet 65.5,44.85
+R a 1864-1865 | Mikhail Chernyayev | Michail Tschernjajew | 1864–65 | 1864–65 | Verny 76.95,43.24; Aulie-Ata 71.37,42.9; Shymkent 69.59,42.32; Tashkent 69.24,41.31
+R a 1868 | Konstantin von Kaufmann | Konstantin von Kaufmann | May–June 1868 | Mai–Juni 1868 | Tashkent 69.24,41.31; Jizzakh 67.84,40.12; Samarkand 66.97,39.65
+R a 1873 | Kaufmann to Khiva | Kaufmann nach Chiwa | March–June 1873 | März–Juni 1873 | Tashkent 69.24,41.31; Jizzakh 67.84,40.12; Kyzylkum 64.5,41.2; Amu Darya 61.9,41.1; Khiva 60.36,41.38
+R a 1873 | From Orenburg to Khiva | Von Orenburg nach Chiwa | February–June 1873 | Februar–Juni 1873 | Orenburg 55.1,51.77; Emba 57.3,48.3; Kungrad 58.9,43.07; Khiva 60.36,41.38
+R a 1875-1876 | Kaufmann and Skobelev | Kaufmann und Skobelew | 1875–76 | 1875–76 | Tashkent 69.24,41.31; Khujand 69.62,40.28; Kokand 70.94,40.53; Namangan 71.67,41; Andijan 72.34,40.78
+R a 1880-1881 | Skobelev to Geok-Tepe | Skobelew nach Gök-Tepe | 1880–January 1881 | 1880–Januar 1881 | Krasnovodsk 52.97,40.02; Kizil-Arvat 56.28,38.98; Geok-Tepe 57.96,38.16; Ashgabat 58.38,37.95
+R a 1884 | To Merv | Nach Merw | February–March 1884 | Februar–März 1884 | Ashgabat 58.38,37.95; Tejen 60.5,37.38; Merv 61.83,37.6
+X j 1870-1873 | Nikolai Przhevalsky | Nikolai Prschewalski | 1870–73 | 1870–73 | Kyakhta 106.45,50.35; Urga 106.92,47.92; Kalgan 114.88,40.82; Beijing 116.4,39.9; Alashan 105.7,38.85; Koko Nor 100.2,36.6; upper Yangtze 94.6,34.6
+
+= turkey1877 | 1877-1878 | 27.5,43,13 | 1877–78 Plevna and San Stefano | 1877–78 Plewna und San Stefano
+R a 1877 | Across the Danube | Über die Donau | April–July 1877 | April–Juli 1877 | Kishinev 28.86,47.01; Bucharest 26.1,44.43; Zimnicea 25.37,43.66; Svishtov 25.35,43.62; Tarnovo 25.63,43.08; Shipka 25.32,42.75
+O a 1877 | Osman Pasha | Osman Pascha | July 1877 | Juli 1877 | Vidin 22.87,43.99; Plevna 24.62,43.41
+R a 1877 | Siege of Plevna | Belagerung von Plewna | July–December 1877 | Juli–Dezember 1877 | Svishtov 25.35,43.62; Nikopol 24.89,43.7; Plevna 24.62,43.41
+R a 1877-1878 | Iosif Gurko | Iossif Gurko | December 1877–January 1878 | Dezember 1877–Januar 1878 | Plevna 24.62,43.41; Arabakonak 23.85,42.75; Sofia 23.32,42.7; Plovdiv 24.75,42.15; Adrianople 26.56,41.68
+R a 1878 | Skobelev to San Stefano | Skobelew nach San Stefano | January–March 1878 | Januar–März 1878 | Shipka 25.32,42.75; Adrianople 26.56,41.68; Çorlu 27.8,41.16; San Stefano 28.85,40.97
+R a 1877-1878 | In the Caucasus | Im Kaukasus | April 1877–February 1878 | April 1877–Februar 1878 | Gyumri 43.84,40.79; Kars 43.1,40.6; Erzurum 41.28,39.9
+
+= railway | 1891-1916 | 97,54,4 | 1891–1916 Trans-Siberian Railway | 1891–1916 Transsibirische Eisenbahn
+X j 1891-1904 | Trans-Siberian Railway | Transsibirische Eisenbahn | 1891–1904 | 1891–1904 | Chelyabinsk 61.4,55.16; Omsk 73.37,54.99; Novonikolayevsk 82.92,55.03; Krasnoyarsk 92.87,56.01; Irkutsk 104.28,52.29; Verkhneudinsk 107.6,51.83; Chita 113.5,52.03
+X j 1897-1903 | Chinese Eastern Railway | Chinesische Osteisenbahn | 1897–1903 | 1897–1903 | Chita 113.5,52.03; Manzhouli 117.45,49.6; Harbin 126.63,45.75; Vladivostok 131.89,43.12
+X j 1898-1903 | Line to Port Arthur | Strecke nach Port Arthur | 1898–1903 | 1898–1903 | Harbin 126.63,45.75; Mukden 123.43,41.8; Port Arthur 121.26,38.81
+X j 1908-1916 | Amur line | Amurbahn | 1908–16 | 1908–16 | Chita 113.5,52.03; Skovorodino 123.94,53.98; Khabarovsk 135.07,48.48; Vladivostok 131.89,43.12
+
+= japan1904 | 1904-1905 | 125.5,38.5,13 | 1904–05 War with Japan | 1904–05 Krieg mit Japan
+J s 1904 | Tōgō Heihachirō | Tōgō Heihachirō | February 1904 | Februar 1904 | Sasebo 129.6,33.1; west of Korea 125,34.3; Port Arthur 121.26,38.7
+J a 1904-1905 | First Army, Kuroki | Erste Armee, Kuroki | March 1904–March 1905 | März 1904–März 1905 | Chemulpo 126.63,37.47; Pyongyang 125.75,39.02; Yalu 124.5,40.2; Liaoyang 123.17,41.27; Mukden 123.43,41.8
+J a 1904-1905 | Second Army, Oku | Zweite Armee, Oku | May 1904–March 1905 | Mai 1904–März 1905 | Pikou 122.35,39.4; Nanshan 121.75,39.1; Telissu 122,39.75; Liaoyang 123.17,41.27; Mukden 123.43,41.8
+J a 1904-1905 | Third Army, Nogi | Dritte Armee, Nogi | June 1904–January 1905 | Juni 1904–Januar 1905 | Dalian 121.62,38.95; Port Arthur 121.26,38.81
+R r 1904-1905 | Aleksey Kuropatkin | Alexei Kuropatkin | September 1904–March 1905 | September 1904–März 1905 | Liaoyang 123.17,41.27; Mukden 123.43,41.8; Tieling 123.85,42.29; Siping 124.35,43.16
+R s 1904-1905 | Rozhestvensky’s fleet | Roschestwenskis Flotte | October 1904–May 1905 | Oktober 1904–Mai 1905 | Libau 20.9,56.5; Bornholm 14.6,55.3; Great Belt 10.9,55.5; Skagen 10.8,58; Dogger Bank 2.5,55; Dover 1.4,51; Vigo -9,42.2; Tangier -5.95,35.9; off Cape Blanc -18.3,21; Dakar -17.6,14.6; off Liberia -10,4.2; Gabon 9,0.3; Great Fish Bay 11.6,-16.5; Lüderitz 14.9,-26.7; Cape of Good Hope 18.2,-35.3; south of Madagascar 46,-27; east of Madagascar 51.5,-16; Nosy Be 48.2,-13.2; Indian Ocean 75,-2; Malacca Strait 98,5.5; Singapore 104,1.2; Cam Ranh 109.3,11.8; Bashi Channel 121.3,21; off Shanghai 123.5,31; Tsushima 129.6,34.3
+
++ ww1/east1914 | C=G R=R E=F
++ ww1/east1915 | C=G R=R E=F
++ ww1/east1916 | C=G R=R E=F
++ ww1/ottoman | C=G R=R E=F

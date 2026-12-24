@@ -75,7 +75,6 @@ InvCorning -77.055 42.143 Corning
 InvCouillet 4.430 50.410 Couillet
 InvCoventry -1.512 52.407 Coventry
 InvCranwell -0.462 53.037 Cranwell
-InvCromford -1.560 53.108 Cromford
 InvCrowmarshGifford -1.110 51.603 Crowmarsh Gifford
 InvDacice 15.437 49.081 Dačice~Datschitz
 InvDarmstadt 8.650 49.872 Darmstadt
@@ -107,7 +106,6 @@ InvFlorence 11.246 43.779 Florence~Florenz
 InvFontley -1.180 50.870 Fontley
 InvForli 12.041 44.222 Forlì
 InvFortWayne -85.129 41.131 Fort Wayne
-InvForthBridge -3.390 56.000 Forth Bridge
 InvFrankfurt 8.684 50.116 Frankfurt
 InvFranklin -79.831 41.398 Franklin
 InvFriedrichshafen 9.476 47.657 Friedrichshafen
