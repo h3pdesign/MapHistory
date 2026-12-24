@@ -899,5 +899,5 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     return span()
   }
   return {render,offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
-    setYears,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;stages.close();version++;closeCard()}}
+    setYears,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;stages.close();offerStages(null);version++;closeCard()}}
 }

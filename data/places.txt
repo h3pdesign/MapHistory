@@ -973,3 +973,24 @@ Zongri|100.27|35.33|k|-2800 to -2100|9c|c
 Zoumaling|112.52|29.68|k|-2700 to -2400|9c|c
 Zweibrücken|7.35|49.35|r|1352|9|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/zweibrucken
 Çankırı|33.61|40.60|m|-300|7|https://cankiri.ktb.gov.tr/TR-70596/tarihce.html
+Hattusa|34.62|40.02|t|-1650 to -1190|9c|https://www.livius.org/articles/place/hattusa-bogazkale/
+Ugarit|35.78|35.60|i|-8000 to -1190|9c|https://www.treccani.it/enciclopedia/ugarit/
+Sapinuwa|35.23|40.26|b|-1390|9c|https://www.livius.org/articles/place/sapinuwa-ortakoy/
+Alaca Höyük|34.70|40.23|b|-2300|9c|https://www.livius.org/articles/place/alacahoyuk/
+Yazılıkaya|34.63|40.02|d|-1235|9c|https://www.livius.org/articles/place/yazilikaya/
+Tapikka (Maşat)|35.76|40.12|b|-1380|9c|https://www.historyfiles.co.uk/KingListsMiddEast/AnatoliaHittitesNew.htm
+Nerik (Oymaağaç)|35.42|41.21|b|-1270|9c|https://www.historyfiles.co.uk/KingListsMiddEast/AnatoliaHittitesNew.htm
+Alalakh|36.38|36.24|h|-2000|9c|https://www.treccani.it/enciclopedia/alalakh/
+Beycesultan|29.70|38.25|h|-3000|6|https://www.treccani.it/enciclopedia/beycesultan_(Enciclopedia-dell%27-Arte-Antica)/
+Sam'al (Zincirli)|36.68|37.10|b|-920|9c|https://www.hittitemonuments.com/zincirli/
+Kunulua (Tell Tayinat)|36.38|36.25|b|-738|9|https://oracc.museum.upenn.edu/saao/aebp/essentials/kings/tiglatpileseriii/index.html
+Arpad (Tell Rifaat)|37.10|36.47|b|-740|9|https://oracc.museum.upenn.edu/saao/aebp/essentials/kings/tiglatpileseriii/index.html
+Enkomi|33.89|35.16|b|-1450|9c|https://www.treccani.it/enciclopedia/enkomi/
+Karatepe|36.25|37.30|t|-900 to -700|9c|https://www.treccani.it/enciclopedia/karatepe/
+Eflatun Pınar|31.67|37.83|d|-1235|9c|https://www.hittitemonuments.com/eflatunpinar/
+Karabel|27.50|38.33|d|-1225|9c|https://www.hittitemonuments.com/karabel/
+Sirkeli|35.75|37.00|d|-1280|9c|https://www.hittitemonuments.com/sirkeli/
+Fraktin|35.63|38.28|d|-1260|9c|https://www.hittitemonuments.com/fraktin/
+İvriz|34.17|37.41|d|-730|9c|https://www.hittitemonuments.com/ivriz/
+Kızıldağ|33.09|37.36|d|-750|9c|https://www.hittitemonuments.com/kizildag/
+Yalburt|32.03|38.47|d|-1225|9c|https://www.hittitemonuments.com/yalburt/
