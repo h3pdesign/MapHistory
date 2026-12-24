@@ -1,0 +1,20 @@
+# Edessa (Urfa) from Justinian to the Mongols. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape | English note | German note
+g|9|||~|-||poly:38.78050,37.14540 38.78200,37.14720 38.78380,37.14850 38.78430,37.15050 38.78450,37.15370 38.78650,37.15550 38.78850,37.15650 38.79100,37.15760 38.79350,37.15600 38.79500,37.15350 38.79640,37.15170 38.79680,37.14900 38.79630,37.14600 38.79550,37.14370 38.79300,37.14310 38.78800,37.14410 38.78560,37.14510
+w|0|525||~|City wall|Stadtmauer|line:38.78050,37.14540 38.78200,37.14720 38.78380,37.14850 38.78430,37.15050 38.78450,37.15370 38.78650,37.15550 38.78850,37.15650 38.79100,37.15760 38.79350,37.15600 38.79500,37.15350 38.79640,37.15170 38.79680,37.14900 38.79630,37.14600 38.79550,37.14370 38.79300,37.14310 38.78800,37.14410 38.78560,37.14510|Justinian had most of it rebuilt after the flood of 525. The line follows the edge of the old town and is simplified.|Justinian ließ sie nach der Flut von 525 zum großen Teil neu errichten. Die Linie folgt dem Rand der Altstadt und ist vereinfacht.
+f|0|814||~|Citadel|Zitadelle|poly:38.78120,37.14570 38.78250,37.14590 38.78420,37.14600 38.78550,37.14570 38.78540,37.14520 38.78400,37.14500 38.78200,37.14490 38.78100,37.14510|On a rock above the springs, about 300 by 80 metres and rebuilt many times.|Auf einem Felsen über den Quellen, etwa 300 mal 80 Meter groß und oft erneuert.
+x|1|||~|Two Roman columns|Zwei römische Säulen|l:38.78390,37.14560
+f|1|1122||~|Lower citadel at the east gate|Untere Zitadelle am Osttor|l:38.79640,37.15180|The east gate was turned into a small fortress before 1122.|Das Osttor wurde vor 1122 zu einer kleinen Festung ausgebaut.
+x|0|||~|Harran Gate|Harran-Tor|l:38.79300,37.14310
+x|0|||~|Samosata Gate|Samosata-Tor|l:38.79060,37.15745
+x|1||1121|~|East Gate|Osttor|l:38.79640,37.15180
+x|1|||?|West Gate|Westtor|l:38.78430,37.15100
+h|0||||Pool of Abraham|Teich Abrahams|basin:Balıklıgöl
+h|1||||Ain Zeliha|Ain Zeliha|basin:Ayn-Zeliha Gölü
+h|1|||~|Daisan (Skirtos), diverted by Justinian|Daisan (Skirtos), von Justinian umgeleitet|way:38.78150,37.15200 38.78400,37.15480 38.78700,37.15680 38.79100,37.15880 38.79450,37.15680 38.79650,37.15350 38.79780,37.15100 38.79830,37.14700,16
+t|0|554|1180|?|Cathedral of the Holy Wisdom|Kathedrale der Heiligen Weisheit|l:38.78620,37.14860|Rebuilt under Justinian after the flood, with a famous mosaic. Its place is not known for certain.|Unter Justinian nach der Flut neu gebaut und für seine Mosaiken berühmt. Die Lage ist nicht sicher bekannt.
+t|1|457|1183|?|Church of St John the Baptist|Kirche Johannes’ des Täufers|l:38.78581,37.14943
+t|1|435|1169|?|Church of St Stephen|Stephanskirche|l:38.78991,37.15112
+t|0|1170||~|Great Mosque|Große Moschee|osm:Ulu Cami|Built under the Zengids. It is held to stand on the site of the church of St Stephen.|Unter den Zengiden gebaut, wohl an der Stelle der Stephanskirche.
+t|1|1211||~|Halil Rahman mosque|Halil-Rahman-Moschee|osm:Halil al-Rahman Cami
+b|1|1098|1144|?|Seat of the counts|Sitz der Grafen|l:38.78250,37.14540
