@@ -108,6 +108,13 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.buttons["Music on"].waitForExistence(timeout:5))
         snapshot("Music")
+        focus(app.buttons["history-entry"].firstMatch,.down,in:app)
+        focus(app.buttons["Egypt"],.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["On the Nile"].waitForExistence(timeout:20),"The music does not follow the region")
+        snapshot("Music of Egypt")
+        remote.press(.menu)
+        focus(app.buttons["Music on"],.up,in:app)
         remote.press(.select)
         XCTAssertTrue(app.buttons["Music off"].waitForExistence(timeout:5))
     }

@@ -99,6 +99,7 @@ final class BattleModel {
         dem=Elevation("battle-"+info.id,battle.grid)
         camera.open(aspect:1200/battle.height,gain:battle.gain,raised:raised)
         gain=battle.gain
+        Music.shared.set(Music.Scene(area:"w",from:info.year,to:info.year,first:battle.music ? "grenadiers":nil))
     }
     func seek(_ value:Double) {playing=false;original=false;progress=min(end,max(0,value))}
     func step(_ by:Int) {seek(by>0 ? floor(progress)+1:ceil(progress)-1)}
@@ -142,6 +143,8 @@ struct BattlesTV: View {
                 HStack(alignment:.firstTextBaseline,spacing:24) {
                     Text(tr("Napoleonic Battles","Napoleonische Schlachten")).font(.system(size:44,weight:.bold))
                     Text("1800–1815").font(.label).foregroundStyle(Color.quiet)
+                    Spacer()
+                    MusicButton(tr:tr,wide:true)
                 }
                 Text(tr("Nine battles on printed plans and real terrain. Choose one to follow it phase by phase.","Neun Schlachten auf gedruckten Plänen und echtem Gelände. Eine auswählen und Phase für Phase verfolgen.")).font(.copy).foregroundStyle(Color.quiet)
                 TonePicker(tr:tr).frame(width:520).padding(.bottom,20)
@@ -154,6 +157,7 @@ struct BattlesTV: View {
                 }
             }.padding(.horizontal,90).padding(.vertical,60)
         }.foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+            .onAppear {Music.shared.set(Music.Scene(area:"w",from:1800,to:1815))}
     }
 }
 
@@ -171,10 +175,7 @@ struct BattleTV: View {
     var body: some View {
         Workspace(full:full) {
             VStack(alignment:.leading,spacing:14) {
-                VStack(alignment:.leading,spacing:4) {
-                    Text(tr(model.info.name)).font(.system(size:36,weight:.bold))
-                    Text(tr(model.info.date)+" · "+tr(model.info.place)).font(.small).foregroundStyle(Color.quiet).lineLimit(1).minimumScaleFactor(0.7)
-                }
+                PageTitle(title:tr(model.info.name),note:tr(model.info.date)+" · "+tr(model.info.place),tr:tr)
                 HStack(spacing:10) {
                     ForEach(Array([tr("Phases","Phasen"),tr("Units","Truppen"),tr("Map","Karte"),"Info"].enumerated()),id:\.offset) { i,name in
                         Button(name) {tab=i}.buttonStyle(.tv(on:tab==i))
@@ -586,7 +587,6 @@ private struct BattleDock: View {
                 ProgressView(value:model.progress,total:max(1,model.end)).tint(.accent)
                 Text("\(model.phase+1) / \(battle.phases.count)").font(.small).monospacedDigit()
                 Choice(title:tr("Speed","Tempo"),value:$model.speed,options:[(0.5,"½×"),(1,"1×"),(2,"2×"),(4,"4×")]).frame(width:220)
-                MusicButton(tr:tr)
             }
             VStack(alignment:.leading,spacing:8) {
                 Text(tr(phase.time)+" · "+tr(phase.name)).font(.story(32)).lineLimit(1).minimumScaleFactor(0.7)

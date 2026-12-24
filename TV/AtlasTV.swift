@@ -71,11 +71,7 @@ struct AtlasTV: View {
     }
     private var header:some View {
         VStack(alignment:.leading,spacing:16) {
-            HStack {
-                Text(model.discovery ? "Discovering the World":tr("History of the World","Weltgeschichte")).font(.system(size:36,weight:.bold)).lineLimit(1).minimumScaleFactor(0.8)
-                Spacer(minLength:12)
-                MusicButton(tr:tr)
-            }
+            PageTitle(title:model.discovery ? "Discovering the World":tr("History of the World","Weltgeschichte"),tr:tr)
             HStack(spacing:12) {
                 Button(model.discovery ? tr("Journeys","Reisen"):tr("Events","Ereignisse")) {tab=0}.buttonStyle(.tv(on:tab==0))
                 if model.discovery && model.tour==nil {

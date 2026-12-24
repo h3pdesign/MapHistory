@@ -49,6 +49,9 @@ function smooth({values,nx,ny}){
 
 // World atlas
 for(const file of ['earth-height.png','roberts1784.webp','grenadiers.mp3'])await copy(file)
+await mkdir(out+'/music',{recursive:true})
+for(const file of await readdir('public/music'))await copy('music/'+file)
+await save('pieces',await load('src/pieces.json'))
 for(const sheet of ['spruner500','janvier1762','europe1812','sduk1844','rand1912']){
   await copy(sheet+'.webp')
   await copy(sheet+'-detail.webp')

@@ -121,7 +121,7 @@ struct CollectionHome: View {
         "Rügen · Friedrich von Hagenow, 1829 · Gustav Müller, 1890s–1900s. © OpenStreetMap contributors · openstreetmap.org/copyright · ODbL. Wikidata · CC0. OpenFreeMap · © OpenMapTiles.",
         "Study regions · Hotham, The Megalith Highway 2026 (© OpenStreetMap contributors, ODbL). p3k14c, Bird et al. 2022. XRONOS, Roe et al. 2025. © Historic England 2026, contains Ordnance Survey data © Crown copyright and database right 2026. Bilotti 2024, Riksantikvarieämbetet.",
         "Fund og Fortidsminder · SLKS · CC0. Coordinates are approximate. Site records do not grant access.",
-        "The British Grenadiers · US Army Strings."
+        "Music · The British Grenadiers: US Army Strings. US Marine Band and discs of 1910 to 1923 from the National Jukebox, Library of Congress. Old notes from the music21 corpus, sounds from MuseScore General, MIT licence. New pieces: MapHistory. Their melodies are invented and are no evidence of how a period sounded."
     ]
     var body: some View {
         NavigationStack(path:$path) {
@@ -133,6 +133,7 @@ struct CollectionHome: View {
                 }.padding(.bottom,56)
             }
             .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+            .onAppear {Music.shared.set(.start)}
             .navigationDestination(for:Destination.self) { $0.page }
         }
         .sheet(isPresented:$credits) {

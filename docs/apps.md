@@ -18,7 +18,7 @@ Run `npm ci` before building the MapHistoryTV scheme for tvOS 18 or later. The b
 - **Maps and terrain** has the regional sheets with relief, contours, sites and tools for measuring and pins. Pins last until you change the region.
 - **Research** has the study regions on the detailed 2D and 3D relief of the website, with dating filters and the chart of records over time, and the research questions.
 
-**Music.** The switch stands at the top of the start page and beside the title of the history page. The choice counts for the whole app and stays for the next visit.
+**Music.** The switch stands at the top of every page. It counts for the whole app and stays for the next visit. The [pieces](music.md) are those of the website and follow the region, the visible years, the open event, the journey or the battle. The button beside the switch goes to the next piece that fits.
 
 **Siri Remote.** Play/Pause starts and stops playback. Choose the full screen button, then use the arrows to move the map and Select to pick what is under the crosshair. Back returns to the panel.
 

@@ -60,6 +60,7 @@ final class AtlasModel {
         #endif
         filterEvents()
         filterExpeditions()
+        tune()
         if discovery {if journeys==nil {showCook()} else {show(found)}} else {home(jump:true)}
         #if DEBUG
         let at=(UserDefaults.standard.string(forKey:"at") ?? "").split(separator:",").compactMap { Double($0) }
@@ -127,6 +128,13 @@ final class AtlasModel {
         placeCount=Set(rows.map(\.position)).count
         clusters=[:]
         if selected != nil,index==nil {closeEvent()}
+        tune()
+    }
+    /// The music follows the region with its visible years, the open event or the journey.
+    private func tune() {
+        if let trip=tour?.route.expedition {Music.shared.set(.init(area:trip.kind=="polar" ? "a":"x",from:trip.year,to:trip.year))}
+        else if discovery {Music.shared.set(.init(area:"x",from:1768,to:1790))}
+        else {Music.shared.set(.init(area:area,from:selected?.year ?? span.0,to:selected?.year ?? span.1))}
     }
     /// Move or resize the visible years, measured on the strip that shows them.
     func shift(_ by:Double=0,zoom:Double=1) {
@@ -188,6 +196,7 @@ final class AtlasModel {
         }else if let e=expeditions.first(where:{ $0.id==event.route }),let route=try? Archive.route(e) {
             shown=[route];excluded=[];trail=true
         }
+        tune()
         guard centre else {return}
         let zoom=event.category=="x" ? 1.7:max(4,AtlasData.area(area)?.view[2] ?? 4)
         camera.fly(lon:event.position.x,lat:event.position.y,zoom:zoom)
@@ -296,6 +305,7 @@ final class AtlasModel {
         let kind=queue[i].kind
         tour=Tour(queue:queue,index:i,track:track,ink:Color(hex:Self.inks[route.id] ?? (kind=="polar" || kind=="air" ? "#006094":kind=="land" ? "#8f3c7c":"#bd480e")))
         follow=true
+        tune()
         recentre()
         playing=route.stops.count>1
     }
@@ -321,6 +331,7 @@ final class AtlasModel {
         playing=false
         if fromHistory {
             fromHistory=false;discovery=false
+            tune()
             if let selected {choose(selected)}
         }else {overview()}
     }
