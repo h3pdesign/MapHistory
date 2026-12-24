@@ -1032,3 +1032,4 @@ Edo|139.76|35.68|b|1457|9|https://www.encyclopedia.com/places/asia/japanese-poli
 Sapporo|141.35|43.06|f|1869|9|https://www4.city.sapporo.jp/global/english/outline/
 Kobe|135.19|34.69|b|1167|9|https://archive.org/details/historyofjapanes00brin?q=Kiyomori
 Hakata|130.41|33.60|b|941|9|https://archive.org/details/historyofjapanes00brin?q=Sumitomo
+Hohhot|111.65|40.81|f|1575|8|https://www.chinaknowledge.de/History/Ming/ming-mongols.html

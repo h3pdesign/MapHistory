@@ -1,0 +1,93 @@
+MeSmyrna 27.13 38.42 Smyrna · İzmir~Smyrna · Izmir
+MeAnkara 32.854 39.941 Ankara
+MeAfyon 30.05 38.86 Dumlupınar
+MeLausanne 6.63 46.52 Lausanne
+MeSanRemo 7.77 43.82 San Remo
+MeMaysalun 36.07 33.59 Maysalun
+MeBaghdad 44.37 33.31 Baghdad~Bagdad
+MeSuwayda 36.57 32.71 As-Suwayda~As-Suwaida
+MeTaif 40.42 21.27 Taif
+MeMecca 39.826 21.422 Mecca~Mekka
+MeRiyadh 46.71 24.63 Riyadh~Riad
+MeTehran 51.42 35.69 Tehran~Teheran
+MeMosul 43.13 36.34 Mosul~Mossul
+MeJerusalem 35.23 31.777 Jerusalem
+MeWall 35.2345 31.7767 Jerusalem · Western Wall~Jerusalem · Klagemauer
+MeAqsa 35.2358 31.7761 Jerusalem · al-Aqsa Mosque~Jerusalem · al-Aqsa-Moschee
+MeKingDavid 35.2225 31.7743 Jerusalem · King David Hotel
+MeJaffa 34.752 32.052 Jaffa
+MeCairo 31.24 30.05 Cairo~Kairo
+MeAmman 35.93 31.95 Amman
+MeDeirYassin 35.177 31.787 Deir Yassin
+MeHaifa 34.99 32.82 Haifa
+MeRamla 34.88 31.94 Lydda and Ramla~Lydda und Ramla
+MeRhodes 28.23 36.44 Rhodes~Rhodos
+MeTripoli 13.18 32.89 Tripoli, Libya~Tripolis, Libyen
+MeAbadan 48.29 30.34 Abadan
+MeSidonTap 35.34 33.5 Zahrani · end of the Tapline~Zahrani · Ende der Tapline
+MeAlexandria 29.89 31.2 Alexandria
+MeKafrQasim 34.976 32.114 Kafr Qasim
+MeMitla 32.95 30.02 Mitla Pass~Mitla-Pass
+MeDamascus 36.3 33.51 Damascus~Damaskus
+MeBeirut 35.5 33.89 Beirut
+MeKuwait 47.98 29.37 Kuwait City~Kuwait-Stadt
+MeSanaa 44.207 15.352 Sanaa
+MeGolan 35.82 33.12 Golan Heights~Golanhöhen
+MeNewYork -73.968 40.749 New York · United Nations~New York · Vereinte Nationen
+MeKarama 35.58 31.95 Karama
+MeSuez 32.55 29.97 Suez~Sues
+MeDhofar 54.4 17.2 Dhofar~Dhofar
+MeAbuDhabi 54.37 24.47 Abu Dhabi
+MeIsmailia 32.35 30.55 Suez Canal near Ismailia~Suezkanal bei Ismailia
+MeHermon 35.86 33.41 Mount Hermon~Hermon
+MeKyrenia 33.27 35.35 Kyrenia
+MeAinRummaneh 35.522 33.868 Beirut · Ain el-Rummaneh
+MeEntebbe 32.44 0.045 Entebbe
+MeKnesset 35.205 31.777 Jerusalem · Knesset
+MeLitani 35.5 33.32 Litani
+MeNaqoura 35.14 33.12 Naqoura~Nakura
+MeOsirak 44.518 33.207 Osirak reactor~Reaktor Osirak
+MeCairoStand 31.314 30.064 Cairo · Nasr City~Kairo · Nasr City
+MeHama 36.75 35.13 Hama
+MeShatila 35.498 33.862 Beirut · Sabra and Shatila~Beirut · Sabra und Schatila
+MeAirport 35.49 33.83 Beirut · airport~Beirut · Flughafen
+MeKhorramshahr 48.17 30.44 Khorramshahr~Chorramschahr
+MeEruh 42.18 37.75 Eruh
+MeHalabja 45.99 35.18 Halabja~Halabdscha
+MeJabalya 34.483 31.528 Jabalya refugee camp~Flüchtlingslager Dschabalija
+MeGaza 34.45 31.51 Gaza
+MeBurgan 47.95 28.95 Burgan oil field~Ölfeld Burgan
+MeZakho 42.69 37.14 Zakho~Zacho
+MeMadrid -3.69 40.41 Madrid
+MeArava 34.99 29.6 Arava crossing~Grenzübergang Arava
+MeTelAviv 34.781 32.081 Tel Aviv
+MeImrali 28.53 40.54 İmralı
+MeCampDavid -77.465 39.648 Camp David
+MeTulkarm 35.02 32.31 Tulkarm
+MeFirdos 44.419 33.314 Baghdad · Firdos Square~Bagdad · Firdos-Platz
+MeFallujah 43.78 33.35 Fallujah~Falludscha
+MeCorniche 35.494 33.902 Beirut · waterfront~Beirut · Uferstraße
+MeSamarra 43.873 34.199 Samarra · al-Askari shrine~Samarra · al-Askari-Schrein
+MeBintJbeil 35.43 33.12 Bint Jbeil~Bint Dschbeil
+MeDubai 55.274 25.197 Dubai · Burj Khalifa
+MeTahrir 31.2357 30.0444 Cairo · Tahrir Square~Kairo · Tahrir-Platz
+MeManama 50.58 26.22 Manama
+MeDaraa 36.1 32.62 Daraa
+MeGhouta 36.4 33.52 Ghouta~Ghuta
+MeSinjar 41.86 36.32 Sinjar~Sindschar
+MePalmyra 38.27 34.55 Palmyra
+MeNatanz 51.73 33.72 Natanz~Natans
+MeRaqqa 39.01 35.95 Raqqa~Rakka
+MeIstanbul 28.98 41.03 Istanbul
+MeLatakia 35.95 35.4 Khmeimim air base~Luftwaffenstützpunkt Hmeimim
+MeBeirutPort 35.519 33.901 Beirut · port~Beirut · Hafen
+MeKahraman 37.03 37.17 Epicentre near Kahramanmaraş~Epizentrum bei Kahramanmaraş
+MeBeeri 34.49 31.42 Be'eri~Be’eri
+MeRedSea 42.6 14.8 Red Sea off Hodeidah~Rotes Meer vor Hodeida
+MeFordow 50.99 34.88 Fordow~Fordo
+MeHormuz 56.4 26.55 Strait of Hormuz~Straße von Hormus
+MeTyre 35.2 33.27 Tyre~Tyros
+MeBasra 47.82 30.51 Basra
+MeSeteHaifa 34.9 32.85 Off Haifa~Vor Haifa
+MeErbil 44.01 36.19 Erbil
+MeDiyarbakir 40.24 37.91 Diyarbakır

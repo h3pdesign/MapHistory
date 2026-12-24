@@ -22,9 +22,9 @@ INDEX,NOTES = 2048,64
 # o Korea, j Japan, t shoguns, w Great Wall of China, ñ crash of 1929 and Great Depression,
 # ä history of the USA, ö Canada, l Native peoples of North America.
 # ü Peloponnesian War.
-# é Knights Templar,
+# é Knights Templar, å modern Middle East,
 # ø modern China.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélø'
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåø'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -293,6 +293,12 @@ passing={(1846,'Andrew Kim Taegon, the first Korean priest'),(1869,'Great Northe
 for i,r in enumerate(events):
     if (r[0],r[9]) not in passing and 'ø' not in r[2] and r[0]>=1839 and r[3]!='x' and '9' not in r[2] and ('C' in r[2] or 119<=r[5]<=122.2 and 21.8<=r[6]<=26.5 or chinese.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'ø',*r[3:])
+# The modern Middle East: from Libya's border to Iran since the end of the First World War. Its file adds events elsewhere, such as in Entebbe or Geneva.
+for i,r in enumerate(events):
+    year,x,y=r[0],r[5],r[6]
+    near=24.7<=x<=63.5 and 12<=y<=42 and not (x<36.5 and y<21.8 or x<42.5 and y<16 or x<28.3 and 34.7<y<39.8 or x<26 and y>39 or x>61.5 and y>36.8 or x>44.8 and y>39.8 or x>41.5 and y>41.2 or 46<x<48.5 and y>39.3)
+    if 'å' not in r[2] and r[3]!='x' and year>=1918 and near and not set('9mz')&set(r[2]) and not (year<=1918 and '1' in r[2] or 1939<=year<=1945 and '2' in r[2]):
+        events[i]=(*r[:2],r[2]+'å',*r[3:])
 # Canada: today's country in every age with its shores, see scripts/canada.py, events elsewhere that name it, and the journeys to its coasts and rivers.
 canadian=re.compile(r"\bCanad(?:a|ian)|\bQu[eé]bec|\bNewfoundland|\bNova Scotia|\bAcadia|\bNew France\b|Hudson[’']s Bay Company|\bKlondike|\bHalifax, Nova|\bVinland")
 to_canada={'vinland','cabot','cartier','cartier-2','frobisher','hudson','baffin','parry','ross-boothia','franklin','rae','mcclure','mackenzie','discovery','gjoa','sverdrup','st-roch'}
