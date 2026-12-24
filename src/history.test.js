@@ -48,6 +48,11 @@ test('every invention has a drawing, and links lead to other events',async()=>{
   const list=JSON.parse(await readFile(new URL('../public/inventions/list.json',import.meta.url)))
   assert.equal(list.length,rows.filter(r=>r[2].includes('9')).length)
   assert.ok(list.every(([,,file,credit])=>files.has(file)&&credit!==undefined))
+  // The page to browse them all finds each one, with a subject that has a name.
+  const {subjects,periods,inventions}=JSON.parse(await readFile(new URL('../public/inventions/browse.json',import.meta.url))),names=new Set(subjects.map(([id])=>id))
+  assert.deepEqual(inventions.map(([year,name])=>year+name).sort(),rows.filter(r=>r[2].includes('9')).map(r=>r[0]+r[9]).sort())
+  assert.ok(inventions.every(([year,,file,subject])=>files.has(file)&&names.has(subject)&&periods.filter(([a,b])=>year>=(a??-Infinity)&&year<=(b??Infinity)).length===1))
+  assert.ok(subjects.every(([id,en,de])=>en&&de&&inventions.some(i=>i[3]===id)))
   for(let i=0;i<count;i+=batch)for(const [j,[,,,,,picture,ties]] of (await read('notes-'+i/batch)).entries()){
     const invention=rows[i+j][2].includes('9')
     assert.equal(!!picture,invention,rows[i+j][7])

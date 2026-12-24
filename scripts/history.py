@@ -446,6 +446,25 @@ def picture(drawing):
     if type(drawing) is str:return drawing+'.webp','MapHistory'
     return f'us{drawing[0]}.webp',f'US patent {drawing[0]:,} ({drawing[1]})'
 write(pictures/'list.json',[[events[i][0],events[i][9],*picture(drawing)] for i,(drawing,_) in extra.items() if drawing])
+# What a page needs to browse all inventions: the subjects of data/invention-subjects.txt, periods, and for each invention
+# its year, title, picture, subject and the names in its text, so that a search finds the inventor.
+subjects,of,elsewhere={},{},{}
+for line in (root/'data/invention-subjects.txt').read_text().splitlines():
+    if not line or line[0]=='#':continue
+    a,b,c,*rest=line.split('|')
+    if rest:
+        subjects[a]=[a,b,c]
+        of|=dict.fromkeys(rest[0].split(),a)
+    else:elsewhere[number[int(a),b]]=c
+drawn={}
+for i,(name,) in lines_of('invention-drawings*.txt'):drawn.setdefault(i,name)
+def browsed(i,drawing):
+    title,text=events[i][9],events[i][11]
+    names=dict.fromkeys(w for w in re.findall(r"[^\W\d_][\w’'-]+",text) if w[0].isupper() and w not in title)
+    return [events[i][0],title,picture(drawing)[0],elsewhere.get(i) or of[drawn[i]],' '.join(names)]
+write(pictures/'browse.json',dict(subjects=list(subjects.values()),
+    periods=[[None,1499,'Before 1500','Vor 1500'],*([a,b,f'{a}–{b}',f'{a}–{b}'] for a,b in ((1500,1699),(1700,1799),(1800,1849),(1850,1899),(1900,1949))),[1950,None,'Since 1950','Seit 1950']],
+    inventions=[browsed(i,drawing) for i,(drawing,_) in sorted(extra.items()) if drawing]))
 if vision:
     write(snapshot,links)
     vision.close()

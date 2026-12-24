@@ -1,5 +1,6 @@
 import {areaGroups,areas,closest,covering,related} from './maps.js'
 import {placeCard} from './placeCard.js'
+import {inventionGallery} from './inventionGallery.js'
 import {routeCard,spanText} from './routeCard.js'
 import {withParts,yearShown} from './plans.js'
 import {cityStages} from './cityStages.js'
@@ -7,7 +8,7 @@ import {dayPlayer} from './dayPlayer.js'
 import {voyageOf} from './voyages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
-import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,X} from 'lucide'
+import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,LayoutGrid,Star,UserRound,Palette,Compass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
 import {download} from './export.js'
@@ -69,6 +70,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     <div class="topics" role="group"></div>
     <label><input id="majorEvents" type="checkbox"><span></span></label>
     <label><input id="inventions" type="checkbox" checked><span></span></label>
+    <button id="allInventions"></button>
     <div class="linkTrips"><button id="historyRoutes"></button><button id="clearRoutes" hidden></button></div>
     <div id="historyCount" role="status"></div><div id="historyResults"></div>
     <button id="historyDB"></button><small></small>`
@@ -232,6 +234,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     allRoads.nextElementSibling.textContent=t('Roads','Straßen')
     allRails.nextElementSibling.textContent=t('Railways','Eisenbahnen')
     inventions.nextElementSibling.textContent=t('Inventions','Erfindungen')
+    q('allInventions').replaceChildren(createElement(LayoutGrid),t('Browse all inventions','Alle Erfindungen durchblättern'))
     panel.querySelector(':scope>small').textContent=t('Selected events · approximate locations. Drag the timeline to move through the years. The lower strip chooses how many are visible.','Auswahl · ungefähre Orte. Ziehen Sie die Zeitleiste, um durch die Jahre zu gehen. Der untere Streifen bestimmt, wie viele sichtbar sind.')
     q('historyDB').textContent=t('Download SQLite','SQLite laden')
     routeLabel(routeCount)
@@ -368,6 +371,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   // Leads from the card of an event to another one, or to the same one on the map of another theme.
   async function visit(row,id=area.value){
     stop()
+    gallery?.close()
     if(id!==area.value){
       area.value=id
       await enter()
@@ -964,6 +968,12 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     playing=setInterval(step,4500)
     play.replaceChildren(createElement(Pause),'Pause')
     step()
+  }
+  let gallery
+  q('allInventions').onclick=async()=>{
+    stop()
+    gallery??=inventionGallery(el,{records,t,make,title,date,place,normalize,note,show:row=>visit(row)})
+    try{await gallery.open(language)}catch(e){count.textContent=t('Could not load inventions','Erfindungen nicht verfügbar');console.error(e)}
   }
   q('historyRoutes').onclick=()=>{stop();journeys()}
   q('clearRoutes').onclick=clear
