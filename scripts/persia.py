@@ -329,8 +329,8 @@ if __name__=='__main__':
         realm_rows=[]
         for (label,area),shapes in zip(fitted,sets['map']):
             biggest=max(parts(area),key=lambda p:p.area)
-            # The largest area of the Greek states can lie on the Black Sea.
-            spot=(22.4,38.5) if label==greeks else shapely.maximum_inscribed_circle(biggest,tolerance=.1).coords[0]
+            # The largest area of the free Greek states can lie on the Black Sea.
+            spot=(22.4,38.5) if label==greeks and year<-146 else shapely.maximum_inscribed_circle(biggest,tolerance=.1).coords[0]
             realm_rows.append([*label[:2],round(spot[0],2),round(spot[1],2),label[2],shapes])
         result.append([first,last,year,realm_rows])
         print(year,[(r[0],len(r[5])) for r in realm_rows],(out/f'detail{year}.json').stat().st_size//1024,'KB')

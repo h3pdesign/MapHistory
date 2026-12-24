@@ -67,6 +67,16 @@ Province borders are reconstructions, and those in deserts and mountains are the
 
 The areas are the provinces of 200, divided where older borders ran through them. The borders of 60 BCE follow the Ancient World Mapping Center, and the Rhine, Danube and Elbe follow Natural Earth. The other dividing lines, the extent of client states and all campaign routes are generalised by hand from standard accounts and ancient authors, so read them as an overview. Years of annexation are often debated. `scripts/romephases.py` holds the table of provinces and rulers, and `data/campaigns/rome.txt` the routes.
 
+### Persia and Alexander
+
+**550–30 BCE · Persia, Alexander and his successors** appears by itself when you choose **Persia and Alexander**. It shows the realms between Greece and India in 21 stages, from the kingdoms before Cyrus to the last Ptolemies. The borders follow the last visible year, so the timeline and playback move them too. With all years visible, the map shows Alexander's march and his empire in 323 BCE. Eleven phases in the panel show 57 routes of armies and fleets, among them Cyrus, Xerxes, the Ten Thousand, Alexander as far as the Hyphasis, Seleucus, Antiochus III and the Parthians. A dashed line marks the Royal Road from Sardis to Susa. Towns appear from the time of their foundation.
+
+- Realms: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: some areas were assigned to other rulers or years, among them Babylonia after 539, Egypt from 404 to 343 and Alexander's conquests. Persis, the Indus lands and the eastern edge of Media were set by hand. Borders were rounded and coasts fitted to [Natural Earth](https://www.naturalearthdata.com), public domain.
+- Routes: `data/campaigns/alexander.txt`. They join places named by ancient authors. The course between them is approximate, and several places, such as the Persian Gate, the Hyphasis crossing and Phraaspa, are not located for certain.
+- Events: `data/chronology-alexander.txt`, mainly from Livius and UNESCO, with the Greek and Roman events of the same years.
+
+Borders of ancient empires were zones rather than lines. Those in deserts, in Central Asia and in the Indus lands are the least certain, and how far the Medes ruled to the east is disputed. `scripts/persia.py` rebuilds the map and holds the table of realms.
+
 ### Medieval Europe
 
 **1400 · Medieval Europe** appears by itself when you choose **Medieval Europe**. It is drawn from open research data like the Roman map. The year 1400 was chosen because roads and borders are best recorded for it. It shows the realms around 1400, the outline of the Holy Roman Empire (violet), 17 named routes such as the Via Francigena, the Way of St James and the Via Regia (blue), and about 2,900 towns and passes. Red lines are roads from late medieval and early modern sources, dashed where their course is uncertain. Grey-brown lines are Roman main roads. They fill the regions without an open medieval source, above all France, Italy, Hungary and the Balkans, and do not prove use in 1400. Squares mark towns and offices of the Hanse, violet dots archbishoprics. Close up, towns also show their university, fair or see.
