@@ -13,7 +13,7 @@
 #atlas .campaigns button{min-height:28px;padding:0 9px;border:1px solid var(--edge);font-size:12px}
 #atlas .campaigns [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 .planRegion{margin:4px 0}.planRegion .campaigns{padding:6px 0 4px}
-.siege{display:grid;gap:8px}.siegeText{margin:0;font-size:12px;line-height:1.45}
+.siege:not([hidden]){display:grid;gap:8px}.siegeText{margin:0;font-size:12px;line-height:1.45}
 .waterKey{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11px;color:var(--muted)}
 .waterKey span{display:inline-flex;align-items:center;gap:5px}
 .waterKey canvas{width:24px;height:16px}
