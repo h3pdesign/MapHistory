@@ -65,7 +65,7 @@ for(const file of await readdir('public/earth'))await copy('earth/'+file)
 // The drawn maps, with the code that draws them.
 await packMaps(out)
 await copy('atlas-core.json')
-const others=['earth','research','battles','history','atlas-detail','start','icons']
+const others=['earth','research','battles','history','atlas-detail','start','icons','inventions']
 for(const {name} of (await readdir('public',{withFileTypes:true})).filter(f=>f.isDirectory()&&!others.includes(f.name))){
   await mkdir(out+'/'+name,{recursive:true})
   for(const entry of await readdir('public/'+name,{withFileTypes:true})){
@@ -154,6 +154,18 @@ for(const [region,{kind,sites:own,coastal,undated,sources}] of [...studies,...re
         evidence:f.basisText||null,type:f.type||'',name:term(f.name),from:f.interval[0],to:f.interval[1]}))}))
   })
 }
+// Drawings of the inventions and the events linked with each other. An event has its place in the notes as number, from 1.
+const notes=[],linked={},shown=new Set()
+for(const file of (await readdir('public/history')).filter(f=>/^notes-\d+\.json$/.test(f)).sort((a,b)=>parseInt(a.slice(6))-parseInt(b.slice(6))))notes.push(...await load('public/history/'+file))
+notes.forEach(([,,,,,drawing,ties],i)=>{
+  if(!drawing&&!ties)return
+  const patent=Array.isArray(drawing)?drawing:undefined,picture=patent?'us'+patent[0]+'.webp':drawing?drawing+'.webp':undefined
+  if(picture)shown.add(picture)
+  linked[i+1]={picture,patent,ties:(ties||[]).map(([other,...reason])=>({id:other+1,reason}))}
+})
+await mkdir(out+'/inventions',{recursive:true})
+for(const file of shown)await copy('inventions/'+file)
+await save('connections',linked)
 await save('start',{entries:(await load('public/history/manifest.json')).count})
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
 for(const id of ['header','history','expeditions','battles','maps','research'])await copy('start/'+id+'.webp','start-'+id+'.webp')
