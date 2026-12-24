@@ -237,7 +237,7 @@ export function createAtlas(){
     // The plans keep their place while a map renews its own controls.
     const own=Object.assign(document.createElement('div'),{className:'mapControls'})
     ground.controls(box,api,charts[selectedChart])
-    waters.controls(box,api,charts[selectedChart])
+    if(charts[selectedChart].aqueducts!==false)waters.controls(box,api,charts[selectedChart])
     layer.controls?.(own,api)
     if(layer.controls)box.append(own)
     box.hidden=!box.childElementCount

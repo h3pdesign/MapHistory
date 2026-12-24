@@ -16,6 +16,11 @@
 .waterKey{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11px;color:var(--muted)}
 .waterKey span{display:inline-flex;align-items:center;gap:5px}
 .waterKey canvas{width:24px;height:16px}
+.stoneKey{display:grid;gap:2px}
+#atlas .stoneKey button{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:28px;padding:2px 6px;border:0;background:none;text-align:left;font-size:12px;line-height:1.25}
+#atlas .stoneKey button:hover{background:var(--soft,rgba(128,128,128,.14))}
+.stoneKey button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.stoneKey canvas{flex:none}
 .campaignKey{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11px;color:var(--muted)}
 .campaignKey span:before{content:'';display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle;background:var(--tone)}
 .campaignKey small{flex-basis:100%;white-space:pre-wrap}

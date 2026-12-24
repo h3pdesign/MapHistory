@@ -17,6 +17,7 @@ import {relatedTo} from './related.js'
 //             periodMap.js. Without it the map counts for a century from its year
 //   plans     first and last year of the city plans that it offers, if its places are older or younger than its span
 //   box       west, south, east, north of what it draws. Maps outside the view do not load there
+//   aqueducts false hides their switch where the years touch Roman times only at the edge
 //   over      true for a map that lies over those of the same time, such as a polar map, and never replaces one
 //   land      box of its borders, if its routes reach much further
 //   routes    its file in public/campaigns, if any. Its routes stay when a later map replaces the borders
