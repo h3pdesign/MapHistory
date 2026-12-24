@@ -97,8 +97,8 @@ export function begin(ctx,view){
     const r=item.reach*size+4
     return at[2]>-.3&&at[0]>-r&&at[0]<w+r&&at[1]>-r&&at[1]<h+r
   }
-  // Which edges of the view a point lies beyond. Points in a row beyond the same edge
-  // add nothing to the picture, so only the last of them is kept.
+  // Which edges of the view a point lies beyond. Points in a row that all lie beyond
+  // one edge add nothing to the picture, so only the last of them is kept.
   const beyond=()=>(at[0]<-20?1:at[0]>w+20?2:0)|(at[1]<-20?4:at[1]>h+20?8:0)
   // Dashes follow the length of a path, so only solid lines may leave out points.
   function line(item,solid=false){
@@ -108,8 +108,8 @@ export function begin(ctx,view){
       place(v,i,at,turn)
       if(at[2]<0){if(held)ctx.lineTo(x,y);open=held=false;continue}
       const edge=solid?beyond():0
+      if(open&&edge&side){x=at[0];y=at[1];side&=edge;held=true;continue}
       if(!open)ctx.moveTo(at[0],at[1])
-      else if(edge&side)held=true
       else if(!held&&i<last&&Math.abs(at[0]-x)+Math.abs(at[1]-y)<.8)continue
       else{
         if(held)ctx.lineTo(x,y)
@@ -127,8 +127,8 @@ export function begin(ctx,view){
       // Move points behind the globe to its rim.
       if(at[2]<0){const k=s/(Math.hypot(at[0]-cx,at[1]-cy)||1);at[0]=cx+(at[0]-cx)*k;at[1]=cy+(at[1]-cy)*k}
       const edge=beyond()
-      if(!first&&edge&side)held=true
-      else if(!first&&!held&&Math.abs(at[0]-x)+Math.abs(at[1]-y)<.8)continue
+      if(!first&&edge&side){x=at[0];y=at[1];side&=edge;held=true;continue}
+      if(!first&&!held&&Math.abs(at[0]-x)+Math.abs(at[1]-y)<.8)continue
       else{
         if(held)ctx.lineTo(x,y)
         first?ctx.moveTo(at[0],at[1]):ctx.lineTo(at[0],at[1])
