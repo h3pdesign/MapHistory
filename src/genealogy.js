@@ -390,6 +390,8 @@ export function createGenealogy(leave){
   el.start=async link=>{
     const query=new URLSearchParams(link.split('?')[1]),fresh=!data
     if(!el.open)el.showModal()
+    // Without the header, as in the Mac app, the year would get the focus and stay empty.
+    if(document.activeElement===number)number.blur()
     el.toggleAttribute('aria-busy',true)
     try{await load()}finally{el.removeAttribute('aria-busy')}
     if(fresh)labels()
