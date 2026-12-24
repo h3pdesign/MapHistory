@@ -14,6 +14,7 @@ import {periodMap} from '../periodMap.js'
 import {hasEmpire,withEmpire} from '../empireBorder.js'
 import {highlight,nearby,routeCard} from '../routeCard.js'
 import {spotAt,townAt,townCard} from '../townCard.js'
+import {voyages} from '../voyages.js'
 import {begin,course,graticule,read} from '../vectorMap.js'
 
 const native=globalThis.native,make=(tag,text='',name='')=>Object.assign(document.createElement(tag),{textContent:text,className:name})
@@ -30,11 +31,13 @@ export const info=()=>({
     return {id,name,view,years,map:entry?.load&&entry.id,box:entry?.box,span:entry?.span,related:related(id).map(({area,side})=>({id:area.id,side}))}
   })})),
   maps:Object.entries(groups).map(([id,name])=>({name,maps:maps.filter(m=>m.group===id).map(({id,label,credit})=>({id,label,credit}))})),
-  closeUps:entries.flatMap(m=>m.closeUps||[])
+  closeUps:entries.flatMap(m=>m.closeUps||[]),
+  voyages:voyages.map(({file,id,area,year,words,label})=>({file,id,area,year,words:words.source,label}))
 })
 
 const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
-const draw=()=>native.redraw()
+let quiet=false
+const draw=()=>{if(!quiet)native.redraw()}
 const layers=new Map(),arriving={},ground=plans(draw),waters=aqueducts(draw),wall=hadriansWall(draw),greatwall=greatWall(draw),ways=roads(draw),grid=graticule()
 let frame={},scene,rivers,chosen=null,controlled=''
 
@@ -100,6 +103,18 @@ export function picture(next){
   // The app has not yet heard of the years that a button chose.
   if(next.heard<asked)next.years=wanted
   if(next.chart!==frame.chart){chosen=null;show(null)}
+  if(next.voyage===voyageCount)joined=voyageCount
+  if(sailing){
+    quiet=true
+    if(next.voyage===voyageCount)sailing.show(next.clock)
+    else if(joined===voyageCount){
+      // The app has closed the voyage. Before it joined, it had only not heard of it.
+      const {leave}=sailing
+      sailing=null
+      leave()
+    }
+    quiet=false
+  }
   frame=next
   const {w,h,dpr,globe,lon,lat,tilt,scale,alpha,noRoutes,noRoads,zoom,river,history}=frame,years=history?frame.years:null,layer=layerOf(frame.chart)
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
@@ -153,13 +168,33 @@ const api={
   camera:(lon,lat,zoom)=>say({camera:[lon,lat,zoom]}),
   home:()=>say({home:true}),
   showRoutes:()=>say({routes:true}),
-  showRoads:()=>say({roads:true})
+  showRoads:()=>say({roads:true}),
+  // A campaign that plays by day and hour. The app has the clock and sends it with each view.
+  playDays(next){
+    sailing=next
+    say({voyage:{count:++voyageCount,name:next.name,clock:next.clock,moments:next.moments.map(([at,en,de,text,german,view])=>({at,name:[en,de],text:[text,german],view}))}})
+  },
+  playable(file,run){
+    playable.set(file,run)
+    if(awaited?.file===file)play(file,awaited.id)
+  }
+}
+let sailing=null,voyageCount=0,joined=0,awaited=null
+const playable=new Map()
+// Plays a campaign of a map at once, or as soon as that map is there.
+export function play(file,id){
+  awaited={file,id}
+  const run=playable.get(file)
+  if(!run)return
+  awaited=null
+  run(id)
 }
 function controls(layer){
   const key=frame.chart+language
   if(key===controlled)return
   controlled=key
   const chart=charts[frame.chart],own=make('div')
+  playable.clear()
   panel.replaceChildren()
   layer.controls?.(own,api)
   panel.append(own)
