@@ -5,8 +5,9 @@ import {cities,nameIn,regions,stands,yearShown} from './plans.js'
 import rome200 from './maps/rome200.js'
 import china from './maps/china.js'
 import maya from './maps/maya.js'
+import aztec from './maps/aztec.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/plans/'+file+'.json',import.meta.url)))
-const closest=(lon,lat)=>Math.max(240,...[...rome200.closeUps,...china.closeUps,...maya.closeUps].filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
+const closest=(lon,lat)=>Math.max(240,...[...rome200.closeUps,...china.closeUps,...maya.closeUps,...aztec.closeUps].filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
 const start=numbers=>[numbers[0]/1e6,numbers[1]/1e6]
 
 test('the plan of a city follows the visible years',()=>{
@@ -36,7 +37,9 @@ test('plans of cities are complete and lie in their place',async()=>{
       assert.ok(from===null||to===null||from<=to,about)
       assert.ok((from??-9999)<=span[1]&&(to??9999)>=span[0],about+' never shows')
       assert.equal(Boolean(en),Boolean(de),about)
-      assert.ok(lon>w-.03&&lon<e+.03&&lat>s-.03&&lat<n+.03,about)
+      // A lake reaches further than the city.
+      const by=kind==='h'?.1:.03
+      assert.ok(lon>w-by&&lon<e+by&&lat>s-by&&lat<n+by,about)
       for(const part of [...areas,...lines]){
         const [x,y]=start(part)
         assert.ok(part.length>=4&&part.length%2===0&&x>w-.05&&x<e+.05&&y>s-.05&&y<n+.05,about)

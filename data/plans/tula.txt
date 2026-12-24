@@ -1,0 +1,15 @@
+# Tula, capital of the Toltecs. scripts/plans.py describes the columns.
+g|9|650|849|?|-||oval:-99.3385,20.0675,2400,1700,17
+g|9|850||?|-||oval:-99.3385,20.0600,5200,3900,17
+h|1||||Tula River|Río Tula|basin:Río Tula
+a|0|850||~|Great Plaza (Tula Grande)|Große Plaza (Tula Grande)|poly:-99.34150,20.06395 -99.34060,20.06370 -99.34088,20.06285 -99.34172,20.06308
+t|0|900|||Pyramid B with the Atlantes|Pyramide B mit den Atlanten|with:-99.34043,20.06419
+t|0|900|||Pyramid C|Pyramide C|at:-99.34038,20.06337
+b|0|900|||Burnt Palace|Verbrannter Palast|with:-99.34111,20.06422,4000
+s|1|900|||Ball court 1|Ballspielplatz 1|at:-99.34049,20.06519
+s|1|900|||Ball court 2|Ballspielplatz 2|at:-99.34227,20.06354+at:-99.34196,20.06347
+x|1|900|||Tzompantli (skull rack)|Tzompantli (Schädelgerüst)|at:-99.34155,20.06360
+x|2|900|||Central shrine|Mittlerer Schrein|at:-99.34115,20.06352
+b|1|900|||Building K|Gebäude K|at:-99.34115,20.06260
+b|2|900|||Building 3|Gebäude 3|at:-99.34057,20.06285
+z|9|900|||||poly:-99.3426,20.0628 -99.3424,20.0645 -99.3407,20.0657 -99.3389,20.0656 -99.3390,20.0650 -99.3396,20.0640 -99.3400,20.0629 -99.3408,20.0624

@@ -84,6 +84,10 @@ CITIES = {
     'calakmul': [-89.830, 18.088, -89.793, 18.122],
     'yaxchilan': [-90.982, 16.886, -90.948, 16.912],
     'tulum': [-87.440, 20.206, -87.418, 20.224],
+    'tenochtitlan': [-99.200, 19.365, -99.085, 19.495],
+    'teotihuacan': [-98.878, 19.662, -98.812, 19.712],
+    'tula': [-99.362, 20.042, -99.322, 20.082],
+    'cempoala': [-96.415, 19.438, -96.395, 19.455],
 }
 # Classes of buildings that are never ancient.
 MODERN = set('''residential house apartments detached terrace roof greenhouse hotel retail industrial commercial office school shed garage
