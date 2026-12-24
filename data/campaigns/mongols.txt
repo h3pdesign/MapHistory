@@ -1,4 +1,5 @@
-# Mongol campaigns, journeys along the Silk Road and the spread of the Black Death, 1209 to 1353.
+# Campaigns of the Mongols, of Timur and of the later steppe, journeys along the Silk Road and the spread of the
+# Black Death, 1180 to 1757.
 # Stops come from the sources of data/chronology-mongols.txt. The course between two stops is approximate.
 side M | #8c2f1c | Mongols | Mongolen
 side Y | #b8621b | Khubilai and the Yuan | Kubilai und die Yuan
@@ -6,6 +7,21 @@ side I | #7a3b78 | Ilkhans | Ilchane
 side G | #2f6b4f | Opponents of the Mongols | Gegner der Mongolen
 side P | #1f4e8f | Marco Polo | Marco Polo
 side B | #26222b | Black Death | Schwarzer Tod
+side T | #0f6b63 | Timur and the Timurids | Timur und die Timuriden
+side H | #6b7a1f | Golden Horde and Uzbeks | Goldene Horde und Usbeken
+side D | #5b4a9a | Oirats and Dzungars | Oiraten und Dsungaren
+side Q | #2f6fa8 | Ming and Qing | Ming und Qing
+side V | #8a6d1c | Envoys | Gesandte
+
+= temujin | 1180-1208 | 107,48,5 | Temüjin’s rise 1180–1208 | Temüdschins Aufstieg 1180–1208
+M a 1180-1187 | Against the Merkits | Gegen die Merkiten | 1180s, date uncertain | 1180er Jahre, ungewiss | Upper Kherlen 109,48.2; Tula 106.9,47.9; Selenga 106.3,50.2
+M a 1198 | Against the Tatars | Gegen die Tataren | c. 1198 | um 1198 | Upper Kherlen 109,48.2; Kherlen 113,47.9; Lake Buir 117.7,47.6
+M a 1199 | Against the Naimans | Gegen die Naimanen | 1199 | 1199 | Tula 106.9,47.9; Khangai 101,47.7; Altai 91.5,47.6
+M a 1202 | End of the Tatars | Ende der Tataren | 1202 | 1202 | Upper Kherlen 109,48.2; Kherlen 113,47.9; Khalkha River 118.6,47.4
+M r 1203 | Retreat to Baljuna | Rückzug nach Baldschuna | 1203 | 1203 | Khalkha River 118.6,47.4; Lake Buir 117.4,48; Baljuna 115,50.3
+M a 1203 | Against Ong Khan | Gegen Ong Khan | autumn 1203 | Herbst 1203 | Baljuna 115,50.3; Kherlen 111,47.7; Tula 106.5,47.5
+M a 1204 | Victory over the Naimans | Sieg über die Naimanen | 1204 | 1204 | Khalkha River 118.6,47.4; Kherlen 111,47.4; Orkhon 103.3,47.5; Altai 91.5,47.6
+G r 1204-1208 | Flight of Küchlüg | Flucht Kütschlügs | 1204–1208 | 1204–1208 | Altai 91.5,47.6; Irtysh 85.6,47.9; Balasagun 75.25,42.75
 
 = china1209 | 1209-1215 | 110,42,4 | Western Xia and Jin 1209–15 | Westliche Xia und Jin 1209–15
 M a 1209 | Chinggis Khan | Dschingis Khan | 1209 | 1209 | Kherlen 109.16,47.09; Gobi 105.5,43.2; Wulahai 107,41; Zhongxing 106.27,38.47
@@ -114,3 +130,83 @@ B a 1348 | Cairo and Mecca | Kairo und Mekka | 1348 | 1348 | Alexandria 29.9,31.
 B a 1348-1349 | France and England | Frankreich und England | 1348–1349 | 1348–1349 | Marseille 5.35,43.3; Avignon 4.81,43.95; Paris 2.35,48.86; Calais 1.85,50.95; Melcombe Regis -2.45,50.61; London -0.1,51.51
 B s 1349 | To Bergen | Nach Bergen | 1349 | 1349 | London 0.6,51.45; North Sea 2.8,56; Bergen 5.3,60.39
 B a 1348-1353 | Central Europe and Rus’ | Mitteleuropa und Rus | 1348–1353 | 1348–1353 | Venice 12.34,45.44; Vienna 16.37,48.21; Prussia 19,53.5; Pskov 28.33,57.82; Novgorod 31.28,58.52; Moscow 37.62,55.75
+
+= timurrise | 1370-1390 | 70,41.5,5 | Timur in Central Asia 1370–90 | Timur in Zentralasien 1370–90
+T a 1370 | Siege of Balkh | Belagerung von Balch | 1370 | 1370 | Kesh 66.83,39.06; Termez 67.28,37.26; Balkh 66.9,36.76
+T a 1371-1379 | Conquest of Khwarazm | Eroberung Choresmiens | 1370s | 1370er Jahre | Samarkand 66.98,39.67; Bukhara 64.42,39.775; Urgench 59.15,42.33
+T a 1371-1390 | Against Moghulistan | Gegen Mogulistan | several campaigns, 1371–1390 | mehrere Feldzüge, 1371–1390 | Samarkand 66.98,39.67; Tashkent 69.24,41.32; Talas 71.4,42.9; Issyk-Kul 77.5,42.8; Yulduz 84,42.9
+H a 1387-1388 | Tokhtamysh invades Transoxiana | Toktamisch fällt in Transoxanien ein | 1387–1388 | 1387–1388 | Sighnaq 66.95,44.16; Otrar 68.3,42.85; Samarkand 66.98,39.67
+
++ iran/timur | N=T
+
+= tokhtamysh | 1391-1396 | 54,48,3.6 | Timur and the Golden Horde 1391–96 | Timur und die Goldene Horde 1391–96
+T a 1391 | March across the steppe | Marsch durch die Steppe | January – June 1391 | Januar – Juni 1391 | Tashkent 69.24,41.32; Yasi 68.27,43.3; Ulytau 66.9,48.6; Tobol 63.6,52.8; Ural 56,51.8; Kondurcha 50.6,53.9
+T r 1391 | Return to Samarkand | Rückkehr nach Samarkand | 1391 | 1391 | Kondurcha 50.6,53.9; Ural 53,50.5; Otrar 68.3,42.85; Samarkand 66.98,39.67
+T a 1395 | From the Terek to Yelets | Vom Terek nach Jelez | April – autumn 1395 | April – Herbst 1395 | Derbent 48.29,42.06; Terek 45.5,43.6; Volga 45,48.3; Yelets 38.5,52.62
+T a 1395-1396 | Astrakhan and New Sarai | Astrachan und Neu-Sarai | winter 1395–1396 | Winter 1395–1396 | Yelets 38.5,52.62; Tana 39.42,47.11; Terek 45.5,43.6; Astrakhan 47.9,46.55; New Sarai 45.36,48.7
+
++ india/delhi:7 | V=T | 1398-1399 | 73,32,6 | Timur in India 1398–99 | Timur in Indien 1398–99
+
+= timurwest | 1399-1404 | 46,37,5 | Timur in Syria and Baghdad 1399–1404 | Timur in Syrien und Bagdad 1399–1404
+T a 1399-1400 | To the Caucasus and Sivas | In den Kaukasus und nach Sivas | 1399–1400 | 1399–1400 | Samarkand 66.98,39.67; Nishapur 58.83,36.18; Rayy 51.45,35.59; Qarabagh 47,39.7; Tiflis 44.81,41.69; Sivas 37.02,39.75
+T a 1400-1401 | Aleppo and Damascus | Aleppo und Damaskus | autumn 1400 – March 1401 | Herbst 1400 – März 1401 | Sivas 37.02,39.75; Malatya 38.3,38.35; Aleppo 37.16,36.2; Homs 36.72,34.73; Damascus 36.31,33.51
+T a 1401 | To Baghdad | Nach Bagdad | spring – June 1401 | Frühjahr – Juni 1401 | Damascus 36.31,33.51; Homs 36.72,34.73; Edessa 38.79,37.16; Mosul 43.13,36.34; Baghdad 44.4,33.34
+T r 1403-1404 | Slow return home | Langsame Heimkehr | 1403 – August 1404 | 1403 – August 1404 | Smyrna 27.14,38.42; Kayseri 35.49,38.72; Erzurum 41.28,39.91; Tiflis 44.81,41.69; Qarabagh 47,39.7; Rayy 51.45,35.59; Nishapur 58.83,36.18; Samarkand 66.98,39.67
+
++ ottoman/ankara1402 | T=T
+
+= embassies | 1403-1415 | 62,38,2.2 | Embassies to Samarkand and Herat 1403–15 | Gesandtschaften nach Samarkand und Herat 1403–15
+V s 1403-1404 | Clavijo by sea | Clavijo über See | May 1403 – April 1404 | Mai 1403 – April 1404 | Cádiz -6.35,36.5; Balearics 1.8,38.6; Messina 15.57,38.18; Rhodes 28.2,36.5; Constantinople 28.98,41; Black Sea 34,42.4; Trebizond 39.72,41.05
+V j 1404 | Clavijo to Timur’s court | Clavijo an Timurs Hof | April – September 1404 | April – September 1404 | Trebizond 39.72,41; Erzincan 39.49,39.75; Erzurum 41.28,39.91; Khoy 44.95,38.55; Tabriz 46.29,38.08; Soltaniyeh 48.8,36.43; Rayy 51.45,35.59; Nishapur 58.83,36.18; Mashhad 59.6,36.29; Balkh 66.9,36.76; Termez 67.28,37.26; Kesh 66.83,39.06; Samarkand 66.98,39.67
+V r 1404-1405 | Clavijo’s way home | Clavijos Heimweg | November 1404 – October 1405 | November 1404 – Oktober 1405 | Samarkand 66.98,39.67; Bukhara 64.42,39.775; Rayy 51.45,35.59; Tabriz 46.29,38.08; Trebizond 39.72,41
+V j 1414-1415 | Chen Cheng to Herat | Chen Cheng nach Herat | 1414 | 1414 | Beijing 116.38,39.91; Lanzhou 103.83,36.06; Jiayuguan 98.22,39.8; Hami 93.51,42.83; Turfan 89.18,42.95; Ili 81.32,43.92; Tashkent 69.24,41.32; Samarkand 66.98,39.67; Balkh 66.9,36.76; Herat 62.19,34.34
+
+= lastmarch | 1404-1405 | 68,41.3,12 | Timur’s last march 1404–05 | Timurs letzter Zug 1404–05
+T a | Towards China | Aufbruch nach China | winter 1404–1405 | Winter 1404–1405 | Samarkand 66.98,39.67; Syr Darya 68.4,41; Otrar 68.3,42.85
+
+= timurids | 1409-1507 | 58,37.5,4.6 | The Timurids and their rivals 1409–1507 | Timuriden und Rivalen 1409–1507
+T a 1409 | Shah Rukh takes Samarkand | Schah Ruch nimmt Samarkand | 1409 | 1409 | Herat 62.19,34.34; Balkh 66.9,36.76; Samarkand 66.98,39.67
+T a 1420-1435 | Shah Rukh against the Black Sheep | Schah Ruch gegen die Schwarzen Hammel | 1420, 1429 and 1434 | 1420, 1429 und 1434 | Herat 62.19,34.34; Nishapur 58.83,36.18; Rayy 51.45,35.59; Soltaniyeh 48.8,36.43; Tabriz 46.29,38.08
+T a 1468-1469 | Abu Said’s last campaign | Abu Saids letzter Feldzug | 1468–1469 | 1468–1469 | Herat 62.19,34.34; Nishapur 58.83,36.18; Rayy 51.45,35.59; Mughan 48,39.5
+H a 1500-1507 | Uzbeks under Shaybani | Usbeken unter Schaibani | 1500–1507 | 1500–1507 | Yasi 68.27,43.3; Samarkand 66.98,39.67; Balkh 66.9,36.76; Herat 62.19,34.34
+
+= mingsteppe | 1368-1414 | 111,44.5,4.6 | Ming against the Mongols 1368–1414 | Ming gegen die Mongolen 1368–1414
+M r 1368-1372 | Flight of the Yuan court | Flucht des Hofs der Yuan | 1368–c. 1371 | 1368–um 1371 | Dadu 116.38,39.94; Shangdu 116.18,42.36; Yingchang 116.6,43.25; Kherlen 110.5,47.2; Karakorum 102.84,47.2
+Q a 1372 | Ming army repulsed | Heer der Ming abgewehrt | 1372 | 1372 | Datong 113.3,40.09; Gobi 109.5,44; Karakorum 102.84,47.2
+Q a 1388 | Lan Yu to Lake Buir | Lan Yu zum Buir-See | 1388 | 1388 | Beijing 116.38,39.91; Daning 118.95,41.6; Qingzhou 118.5,43.9; Lake Buir 117.7,47.6
+Q a 1410 | Yongle to the Onon | Yongle zum Onon | 1410 | 1410 | Beijing 116.38,39.91; Xuanfu 115.05,40.6; Gobi 113.5,44; Kherlen 112.5,47.8; Onon 111.8,49
+Q a 1414 | Yongle against the Oirats | Yongle gegen die Oiraten | 1414 | 1414 | Beijing 116.38,39.91; Xuanfu 115.05,40.6; Gobi 113.5,44; Kherlen 110.5,47.5; Tula 107.5,47.8
+
+= tumu | 1449 | 114.6,40.2,16 | The emperor captured at Tumu 1449 | Der Kaiser gefangen bei Tumu 1449
+Q a | Emperor Yingzong | Kaiser Yingzong | August 1449 | August 1449 | Beijing 116.38,39.91; Juyong Pass 116.07,40.29; Xuanfu 115.05,40.6; Datong 113.3,40.09
+Q r | Retreat to Tumu | Rückzug nach Tumu | September 1449 | September 1449 | Datong 113.3,40.09; Xuanfu 115.05,40.6; Tumu 115.6,40.38
+D a | Esen | Esen | summer 1449 | Sommer 1449 | Mongolia 112,43; Yanghe 113.75,40.36; Tumu 115.6,40.38
+D a | Esen before Beijing | Esen vor Peking | autumn 1449 | Herbst 1449 | Datong 113.3,40.09; Zijing Pass 115.17,39.43; Beijing 116.38,39.91
+
+= altan | 1550-1578 | 107,41.5,4.6 | Altan Khan 1550–78 | Altan Khan 1550–78
+M a 1550 | Raid on Beijing | Zug vor Peking | 1550 | 1550 | Hohhot 111.65,40.81; Gubeikou 117.15,40.69; Beijing 116.38,39.91
+M a 1552 | Against the Oirats | Gegen die Oiraten | 1552 | 1552 | Hohhot 111.65,40.81; Gobi 107.5,44; Karakorum 102.84,47.2
+M j 1577-1578 | To meet Sonam Gyatso | Treffen mit Sonam Gyatso | 1577–1578 | 1577–1578 | Hohhot 111.65,40.81; Ordos 108.5,39; Liangzhou 102.64,37.93; Qinghai Lake 100.3,36.55
+
+= oirats | 1628-1643 | 78,43,2.8 | Oirats to the Volga and Tibet 1628–43 | Oiraten an die Wolga und nach Tibet 1628–43
+D j 1628-1632 | Torghuts to the Volga | Torguten an die Wolga | c. 1630 | um 1630 | Tarbagatai 83,46.7; Irtysh 76,51.5; Tobol 63.6,52.8; Emba 57,48.5; Volga 47.5,47.5
+D a 1636-1643 | Gushi Khan to Lhasa | Gushri Khan nach Lhasa | 1636–1643 | 1636–1643 | Dzungaria 86,44.8; Hami 93.51,42.83; Qinghai Lake 100.3,36.9; Nagchu 92.05,31.47; Lhasa 91.12,29.65
+M r 1628-1634 | Ligdan Khan goes west | Ligdan Khan zieht nach Westen | 1628–1634 | 1628–1634 | Chahar 118.5,43.6; Hohhot 111.65,40.81; Ordos 108.5,39; Qinghai 101.5,38.2
+
+= galdan | 1677-1697 | 98,44,3.6 | Galdan and Kangxi 1677–97 | Galdan und Kangxi 1677–97
+D a 1677-1680 | Galdan to the oases | Galdan in die Oasen | 1677–1680 | 1677–1680 | Ili 81.32,43.92; Kucha 82.96,41.72; Kashgar 75.99,39.47; Yarkand 77.25,38.41
+D a 1688-1690 | Galdan across Mongolia | Galdan durch die Mongolei | 1688–1690 | 1688–1690 | Ili 81.32,43.92; Altai 91.5,47.6; Erdene Zuu 102.84,47.2; Kherlen 112.5,47.8; Ulan Butung 117.25,42.6
+Q a 1690 | Qing to Ulan Butung | Qing nach Ulan Butung | 1690 | 1690 | Beijing 116.38,39.91; Gubeikou 117.15,40.69; Ulan Butung 117.25,42.6
+Q a 1696 | Kangxi to the Kherlen | Kangxi zum Kerulen | spring 1696 | Frühjahr 1696 | Beijing 116.38,39.91; Dushikou 115.65,41.3; Gobi 113.5,44; Kherlen 111,47.4
+Q a 1696 | Fiyanggu | Fiyanggu | spring 1696 | Frühjahr 1696 | Hohhot 111.65,40.81; Gobi 107.8,43.7; Jao Modo 107.5,47.7
+D r 1696-1697 | Galdan’s flight | Galdans Flucht | 1696–1697 | 1696–1697 | Jao Modo 107.5,47.7; Khangai 101,46.3; Altai 94,46.6
+
+= lhasa | 1717-1720 | 92,34,5 | Dzungars and Qing in Tibet 1717–20 | Dsungaren und Qing in Tibet 1717–20
+D a 1717 | Dzungars to Lhasa | Dsungaren nach Lhasa | 1717 | 1717 | Khotan 79.92,37.11; Rutog 79.7,33.4; Nam Tso 90.9,31; Lhasa 91.12,29.65
+Q a 1720 | Qing from Qinghai | Qing aus Qinghai | 1720 | 1720 | Xining 101.77,36.62; Upper Yellow River 97.8,34.8; Nagchu 92.05,31.47; Lhasa 91.12,29.65
+Q a 1720 | Qing from Sichuan | Qing aus Sichuan | 1720 | 1720 | Chengdu 104.07,30.66; Batang 99.1,30; Chamdo 97.17,31.14; Lhasa 91.12,29.65
+
+= dzungaria | 1755-1757 | 86,47,4 | End of the Dzungars 1755–57 | Ende der Dsungaren 1755–57
+Q a 1755-1756 | Northern army | Nördliches Heer | 1755–1756 | 1755–1756 | Uliastai 96.85,47.74; Altai 91.5,47.6; Borotala 82,44.9; Ili 81.32,43.92
+Q a 1755-1756 | Western army | Westliches Heer | 1755–1756 | 1755–1756 | Barkol 93,43.6; Ürümqi 87.6,43.8; Ili 81.32,43.92
+D r 1757 | Amursana’s flight | Amursanas Flucht | summer 1757 | Sommer 1757 | Ili 81.32,43.92; Tarbagatai 83,46.7; Semipalatinsk 80.25,50.4; Tobolsk 68.25,58.2

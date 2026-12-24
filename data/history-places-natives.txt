@@ -1,0 +1,143 @@
+NaWhiteSands -106.33 32.78 White Sands, New Mexico
+NaClovis -103.33 34.28 Blackwater Draw near Clovis~Blackwater Draw bei Clovis
+NaCelilo -120.97 45.65 Celilo Falls~Celilo-Fälle
+NaHeadSmashedIn -113.65 49.75 Head-Smashed-In, Alberta
+NaWatsonBrake -92.13 32.37 Watson Brake, Louisiana
+NaKeweenaw -88.3 47.3 Keweenaw, Lake Superior~Keweenaw, Oberer See
+NaTucson -111.0 32.25 Tucson Basin~Becken von Tucson
+NaPovertyPoint -91.41 32.64 Poverty Point, Louisiana
+NaAdena -82.996 39.35 Adena near Chillicothe~Adena bei Chillicothe
+NaHopewell -83.005 39.376 Mound City, Ohio
+NaSnaketown -111.92 33.19 Snaketown, Arizona
+NaChumash -119.7 34.4 Santa Barbara Channel~Santa-Barbara-Kanal
+NaChaco -107.962 36.06 Chaco Canyon
+NaCahokia -90.062 38.66 Cahokia
+NaPaquime -107.947 30.366 Paquimé, Casas Grandes
+NaMesaVerde -108.473 37.167 Mesa Verde
+NaThule -166.8 68.35 Point Hope, Alaska
+NaCasaGrande -111.532 32.995 Casa Grande, Arizona
+NaSpiro -94.57 35.31 Spiro, Oklahoma
+NaOnondaga -76.13 42.95 Onondaga
+NaCalusa -82.0 26.65 Calusa coast, Florida~Küste der Calusa, Florida
+NaMabila -87.25 32.4 Mabila (site uncertain)~Mabila (Lage unsicher)
+NaHawikuh -108.985 34.93 Hawikuh, Zuni
+NaCoosa -84.7 34.6 Coosa, Georgia
+NaAcoma -107.582 34.896 Acoma Pueblo
+NaWerowocomoco -76.65 37.41 Werowocomoco, Virginia
+NaPatuxet -70.662 41.958 Patuxet (Plymouth)
+NaSowams -71.29 41.73 Sowams (Warren, Rhode Island)
+NaJamestown -76.778 37.209 Jamestown, Virginia
+NaMystic -71.975 41.36 Mystic, Connecticut
+NaNewHaven -72.88 41.27 Quinnipiac, New Haven
+NaOssossane -80.07 44.56 Ossossané, Wendake
+NaOssernenon -74.31 42.93 Ossernenon (Auriesville)
+NaApalachee -84.32 30.449 Apalachee, Florida
+NaMontaup -71.245 41.69 Montaup (Mount Hope)
+NaGreatSwamp -71.59 41.47 Great Swamp, Rhode Island~Großer Sumpf, Rhode Island
+NaBlackHills -103.5 43.9 Black Hills (Pahá Sápa)
+NaAwatovi -110.28 35.72 Awatovi, Hopi
+NaMontreal -73.554 45.508 Montreal
+NaNeoheroka -77.72 35.5 Neoheroka, North Carolina
+NaDetroit -83.046 42.33 Detroit
+NaAnnapolis -65.518 44.742 Annapolis Royal, Nova Scotia
+NaNatchez -91.38 31.525 Grand Village of the Natchez~Großes Dorf der Natchez
+NaWrightstown -74.99 40.27 Wrightstown, Pennsylvania
+NaCarmel -121.92 36.543 Mission San Carlos, Carmel
+NaBushyRun -79.62 40.35 Bushy Run, Pennsylvania
+NaConestoga -76.39 39.96 Conestoga, Pennsylvania
+NaNiagara -79.063 43.263 Fort Niagara
+NaUnalaska -166.53 53.88 Unalaska, Aleutians~Unalaska, Aleuten
+NaFortStanwix -75.455 43.211 Fort Stanwix (Rome, New York)
+NaPointPleasant -82.14 38.84 Point Pleasant
+NaChota -84.11 35.55 Chota, Tennessee
+NaFortPitt -80.01 40.441 Fort Pitt (Pittsburgh)
+NaPlains -106.0 49.5 Northern Plains~Nördliche Plains
+NaMandan -101.386 47.332 Knife River villages~Dörfer am Knife River
+NaOhsweken -80.12 43.07 Six Nations of the Grand River~Sechs Nationen am Grand River
+NaRefugeRock -153.05 57.13 Refuge Rock, Kodiak
+NaKekionga -85.13 41.09 Kekionga (Fort Wayne)
+NaFortRecovery -84.78 40.41 Fort Recovery, Ohio
+NaFallenTimbers -83.70 41.55 Fallen Timbers, Ohio
+NaGreenville -84.63 40.10 Greenville, Ohio
+NaBurntHouse -78.94 41.99 Burnt House, Cornplanter’s land~Burnt House, Land des Cornplanter
+NaProphetstown -86.84 40.51 Prophetstown, Indiana
+NaFortWayne -85.137 41.08 Fort Wayne, Indiana
+NaMoraviantown -81.88 42.58 Moraviantown, Ontario
+NaFortMims -87.838 31.18 Fort Mims, Alabama
+NaHorseshoeBend -85.737 32.977 Horseshoe Bend, Alabama
+NaSevenOaks -97.12 49.93 Seven Oaks, Winnipeg
+NaStMarks -84.21 30.153 St. Marks, Florida
+NaNewEchota -84.909 34.541 New Echota, Georgia
+NaWashington -77.009 38.889 Washington
+NaStJohns -52.705 47.568 St. John’s, Newfoundland~St. John’s, Neufundland
+NaDancingRabbit -88.76 33.01 Dancing Rabbit Creek, Mississippi
+NaBadAxe -91.23 43.46 Bad Axe, Wisconsin
+NaDade -82.127 28.652 Dade’s Battlefield, Florida~Dades Schlachtfeld, Florida
+NaTukabatchee -85.93 32.53 Tukabatchee, Alabama
+NaFortCass -84.77 35.29 Fort Cass, Tennessee
+NaTwinLakes -86.37 41.31 Twin Lakes, Indiana
+NaTahlequah -94.97 35.915 Tahlequah, Oklahoma
+NaWaiilatpu -118.462 46.041 Waiilatpu, Washington
+NaCaliforniaN -122.1 40.4 Northern California~Nordkalifornien
+NaFortLaramie -104.557 42.203 Fort Laramie
+NaWallaWalla -118.33 46.068 Walla Walla
+NaApachePass -109.47 32.15 Apache Pass, Arizona
+NaLowerSioux -94.98 44.53 Lower Sioux Agency, Minnesota
+NaMankato -94.0 44.167 Mankato, Minnesota
+NaVictoria -123.367 48.428 Victoria, British Columbia
+NaSandCreek -102.51 38.55 Sand Creek, Colorado
+NaBosqueRedondo -104.19 34.40 Bosque Redondo (Hwéeldi)
+NaTsilhqotin -123.9 51.8 Tŝilhqot’in country, British Columbia~Land der Tŝilhqot’in, British Columbia
+NaPhilKearny -106.827 44.533 Fort Phil Kearny, Wyoming
+NaSitka -135.34 57.05 Sitka (Sheetʼká)
+NaMedicineLodge -98.58 37.28 Medicine Lodge, Kansas
+NaWindowRock -109.05 35.68 Window Rock, Navajo Nation
+NaWashita -99.68 35.617 Washita, Oklahoma
+NaRedRiver -97.13 49.888 Red River Settlement~Siedlung am Red River
+NaLowerFortGarry -96.93 50.11 Lower Fort Garry, Manitoba
+NaLavaBeds -121.53 41.82 Captain Jack’s Stronghold, California~Captain Jacks Festung, Kalifornien
+NaPaloDuro -101.67 34.94 Palo Duro Canyon, Texas
+NaLittleBighorn -107.427 45.57 Little Bighorn, Montana
+NaOttawa -75.70 45.425 Ottawa
+NaFortCarlton -106.53 52.87 Fort Carlton, Saskatchewan
+NaBlackfootCrossing -112.87 50.77 Blackfoot Crossing, Alberta
+NaBearPaw -109.21 48.38 Bear Paw, Montana
+NaOmaha -95.938 41.259 Omaha, Nebraska
+NaCarlisle -77.178 40.21 Carlisle, Pennsylvania
+NaFortRobinson -103.467 42.668 Fort Robinson, Nebraska
+NaTresCastillos -105.8 29.97 Tres Castillos, Chihuahua
+NaAngoon -134.584 57.503 Angoon, Alaska
+NaAlertBay -126.93 50.585 Alert Bay, British Columbia
+NaBatoche -106.10 52.753 Batoche, Saskatchewan
+NaSkeletonCanyon -109.0 31.59 Skeleton Canyon, Arizona
+NaMasonValley -119.16 38.98 Mason Valley, Nevada
+NaWalthill -96.49 42.15 Walthill, Nebraska
+NaStandingRock -100.63 46.087 Standing Rock
+NaWoundedKnee -102.365 43.142 Wounded Knee, South Dakota
+NaNome -165.41 64.50 Nome, Alaska
+NaColumbus -83.0 39.96 Columbus, Ohio
+NaPrague -96.685 35.487 Prague, Oklahoma
+NaBrevig -166.49 65.335 Brevig Mission, Alaska
+NaFortProvidence -117.66 61.355 Fort Providence
+NaDenver -104.99 39.74 Denver, Colorado
+NaJuneau -134.41 58.30 Juneau, Alaska
+NaMinneapolis -93.255 44.963 Minneapolis
+NaAlcatraz -122.423 37.827 Alcatraz
+NaTaos -105.546 36.438 Taos Pueblo
+NaAnchorage -149.89 61.217 Anchorage, Alaska
+NaChisasibi -78.9 53.78 Chisasibi, James Bay~Chisasibi, James-Bucht
+NaPenobscot -68.65 44.95 Penobscot Nation, Maine
+NaCabazon -116.19 33.72 Cabazon, California~Cabazon, Kalifornien
+NaKanesatake -74.12 45.48 Kanesatake, Quebec~Kanesatake, Québec
+NaWinnipeg -97.146 49.885 Winnipeg
+NaKennewick -119.17 46.215 Kennewick, Washington
+NaHazelton -127.67 55.255 Hazelton, British Columbia
+NaNeahBay -124.62 48.365 Neah Bay, Washington
+NaNisgaa -129.22 55.2 Gitlax̱t’aamiks, Nass valley~Gitlax̱t’aamiks, Nass-Tal
+NaBrowning -113.01 48.557 Browning, Blackfeet Nation
+NaSaskatoon -106.67 52.13 Saskatoon
+NaOkmulgee -95.975 35.623 Okmulgee, Muscogee Nation
+NaLaguna -107.383 35.036 Laguna Pueblo
+NaKamloops -120.30 50.68 Kamloops, British Columbia
+NaSkidegate -132.01 53.26 Skidegate, Haida Gwaii
+NaPembroke -79.19 34.68 Pembroke, North Carolina

@@ -20,8 +20,10 @@ INDEX,NOTES = 2048,64
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
 # k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire, y Khmer Empire and Thailand,
 # o Korea, j Japan, t shoguns, w Great Wall of China, ñ crash of 1929 and Great Depression,
-# ä history of the USA, ö Canada, å modern Middle East.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöå'
+# ä history of the USA, ö Canada, l Native peoples of North America.
+# ü Peloponnesian War.
+# é Knights Templar, å modern Middle East.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélå'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -248,6 +250,14 @@ crusading=re.compile(r"\b(?:C|c)rusad|Templar|Hospitaller|Saladin|Teutonic Order
 for i,r in enumerate(events):
     if 'k' not in r[2] and r[3]!='x' and '9' not in r[2] and 1095<=r[0]<=1530 and (32<=r[5]<=39.5 and 29.2<=r[6]<=38 and r[0]<=1522 or crusading.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'k',*r[3:])
+# The Templars: events that name them, and the battles and councils in which they took part.
+templar=re.compile(r"\bTemplar|\bTemple Church|Jacques de Molay")
+beside={(1187,'Battle of Hattin'),(1187,'Saladin takes Jerusalem'),(1177,'Saladin is defeated at Montgisard'),(1191,'Crusaders retake Acre'),(1212,'Battle of Las Navas de Tolosa'),
+        (1244,'The army of the kingdom is destroyed'),(1250,'Louis IX is captured in Egypt'),(1291,'The fall of Acre'),(1291,'The last castles are abandoned')}
+for i,r in enumerate(events):
+    if 'é' not in r[2] and r[3]!='x' and '9' not in r[2] and ((r[0],r[9]) in beside or 1110<=r[0]<=1330 and templar.search(r[9]+' '+r[11])):
+        beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'é',*r[3:])
+assert not beside,beside
 # The Minoan world: the Aegean of the Bronze Age, and events elsewhere that name its peoples. Its file adds the rediscovery.
 minoan=re.compile(r"\bMinoan|\bMycenaean|\bAhhiyawa|\bAegean|\bCret(?:e|an)|\bKeftiu")
 for i,r in enumerate(events):
@@ -258,6 +268,10 @@ hittite=re.compile(r"Hittit|\bHatt[iu]|Mitanni|Kadesh|Anatolia|Sea Peoples")
 for i,r in enumerate(events):
     if 'u' not in r[2] and r[3]!='x' and '9' not in r[2] and -2600<=r[0]<=-680 and (26<=r[5]<=39.5 and 34.4<=r[6]<=42.3 or hittite.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'u',*r[3:])
+# The Peloponnesian War: everything in the Aegean and the Greek mainland in its years, and Sicily and southern Italy with its two expeditions.
+for i,r in enumerate(events):
+    if 'ü' not in r[2] and r[3]!='x' and not set('z9')&set(r[2]) and -435<=r[0]<=-403 and (19<=r[5]<=30.5 and 34.7<=r[6]<=41.8 or r[0]<=-412 and 12<=r[5]<=18.6 and 36.6<=r[6]<=41):
+        events[i]=(*r[:2],r[2]+'ü',*r[3:])
 # Japan in every age with Okinawa and Hokkaido, and events elsewhere that name it. The shoguns share those of 1180 to 1869.
 japan=re.compile(r"\bJapan|\bshogun|\bTokugawa|\bHideyoshi")
 passing={(845,'The Tang court closes Buddhist monasteries'),(1557,'Portuguese settle at Macau'),(1869,'Great Northern Telegraph Company'),(1948,'Burma becomes independent')} # name Japan only in passing
@@ -319,6 +333,11 @@ slump=re.compile(r"\b(?:economic|world|great) (?:crisis|depression)|\bthe depres
 for i,r in enumerate(events):
     if 'ñ' not in r[2] and r[3]!='b' and 1929<=r[0]<=1939 and slump.search(r[9]+' '+r[11]):
         events[i]=(*r[:2],r[2]+'ñ',*r[3:])
+# The Native peoples of North America: events between Mexico and Greenland that name them. Its file adds their own history.
+native=re.compile(r"\bNative (?:American|people|nation|all|village|land)|\bIndians?\b(?! (?:motorcycle|Ocean|Removal))|\bInuit|Iroquois|Haudenosaunee|Mohawk|Cherokee|Pueblo|Lakota|\bSioux(?! City)|Shawnee|Lenape|Powhatan|Tlingit|Cree\b|\bPontiac|Wampanoag|Dorset people|Thule people|Skræling|Pocahontas|Abenaki|First Nation|Mi’kmaq|Beothuk|Saqqaq people|Alaska sold|Native fighters|Norse woodcutters|Hernando de Soto|O’odham|coastal peoples")
+for i,r in enumerate(events):
+    if 'l' not in r[2] and '9' not in r[2] and -170<=r[5]<=-50 and (r[6]>=29.5 or r[6]>=25 and r[5]>-84) and native.search(r[9]+' '+r[11]):
+        events[i]=(*r[:2],r[2]+'l',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
