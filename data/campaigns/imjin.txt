@@ -1,0 +1,32 @@
+# The Imjin War, 1592 to 1598: Hideyoshi's two invasions of Korea. The maps of Korea, Japan and the shoguns share it.
+# Sources: Encyclopedia of Korean Culture, articles on the Imjin War, the Jeongyu War, Okpo, Namwon, Jinju,
+# the northern victory of Jeong Mun-bu and the Japanese castles of Ulsan, Sacheon and Suncheon.
+# Months are Gregorian, the sources give the lunar calendar. The course between the places is approximate.
+title | Imjin War | Imjin-Krieg
+side J | #a3261e | Japan | Japan
+side K | #1d5f9e | Joseon Korea | Joseon-Korea
+side M | #96610a | Ming China | China der Ming
+
+= first | 1592-1593 | 127.4,38,16 | First invasion 1592–93 | Erster Angriff 1592–93
+J s 1592 | Invasion fleet | Invasionsflotte | May 1592 | Mai 1592 | Nagoya in Hizen 129.86,33.56; Iki 129.68,33.86; Tsushima 129.48,34.7; Busan 129.06,35.08
+J a 1592 | Konishi Yukinaga | Konishi Yukinaga | May–July 1592 | Mai–Juli 1592 | Busan 129.056,35.135; Dongnae 129.09,35.21; Yangsan 129.037,35.335; Miryang 128.75,35.49; Daegu 128.601,35.871; Seonsan 128.3,36.24; Sangju 128.159,36.411; Joryeong Pass 128.05,36.79; Chungju 127.903,36.992; Seoul 126.978,37.566; Kaesong 126.555,37.971; Pyongyang 125.754,39.03
+J a 1592 | Katō Kiyomasa | Katō Kiyomasa | May 1592–February 1593 | Mai 1592–Februar 1593 | Busan 129.056,35.135; Ulsan 129.32,35.55; Gyeongju 129.21,35.842; Yeongcheon 128.94,35.97; Uiheung 128.71,36.17; Mungyeong 128.11,36.74; Chungju 127.903,36.992; Seoul 126.978,37.566; Kaesong 126.555,37.971; Anbyon 127.52,39.04; Hamhung 127.536,39.92; Songjin 129.2,40.67; Kilju 129.33,40.96; Kyongsong 129.665,41.588; Hoeryong 129.748,42.442
+J a 1592 | Kuroda Nagamasa | Kuroda Nagamasa | May–July 1592 | Mai–Juli 1592 | Busan 129.056,35.135; Gimhae 128.881,35.234; Seongju 128.28,35.92; Gimcheon 128.113,36.123; Chupungnyeong 127.99,36.22; Cheongju 127.49,36.637; Seoul 126.978,37.566; Kaesong 126.555,37.971; Haeju 125.715,38.04
+K r 1592 | King Seonjo’s flight | Flucht König Seonjos | June–July 1592 | Juni–Juli 1592 | Seoul 126.978,37.566; Kaesong 126.555,37.971; Pyongyang 125.754,39.03; Anju 125.6,39.619; Uiju 124.531,40.2
+K s 1592 | Yi Sun-sin to Okpo | Yi Sun-sin nach Okpo | June 1592 | Juni 1592 | Yeosu 127.75,34.72; Dangpo 128.38,34.77; south of Geoje 128.6,34.68; Okpo 128.76,34.89; Happo 128.6,35.14
+K s 1592 | Yi Sun-sin to Hansan and Busan | Yi Sun-sin nach Hansan und Busan | July–October 1592 | Juli–Oktober 1592 | Yeosu 127.75,34.72; Sacheon 128.03,34.98; Hansan Island 128.5,34.79; Angolpo 128.69,35.07; Busan 129.05,35.08
+K a 1592-1593 | Jeong Mun-bu | Jeong Mun-bu | October 1592–February 1593 | Oktober 1592–Februar 1593 | Kyongsong 129.665,41.588; Myongchon 129.4,41.07; Kilju 129.33,40.96; Tanchon 128.9,40.46
+M a 1592-1593 | Li Rusong | Li Rusong | January–February 1593 | Januar–Februar 1593 | Liaoyang 123.17,41.27; Fenghuang 124.05,40.46; Uiju 124.531,40.2; Anju 125.6,39.619; Pyongyang 125.754,39.03; Kaesong 126.555,37.971; Byeokjegwan 126.89,37.69
+J r 1593 | Konishi leaves Pyongyang | Konishi räumt Pjöngjang | February 1593 | Februar 1593 | Pyongyang 125.754,39.03; Hwangju 125.755,38.67; Paechon 126.3,37.97; Seoul 126.978,37.566
+J r 1593 | Retreat to the south coast | Rückzug zur Südküste | May 1593 | Mai 1593 | Seoul 126.978,37.566; Chungju 127.92,36.98; Sangju 128.159,36.411; Daegu 128.601,35.871; Busan 129.056,35.135
+J a 1593 | Second siege of Jinju | Zweite Belagerung von Jinju | July 1593 | Juli 1593 | Busan 129.056,35.135; Gimhae 128.881,35.234; Haman 128.406,35.272; Uiryeong 128.262,35.322; Jinju 128.08,35.189
+
+= second | 1597-1598 | 127.8,35.8,34 | Second invasion 1597–98 | Zweiter Angriff 1597–98
+J a 1597 | Left army, Ukita and Konishi | Linkes Heer, Ukita und Konishi | September–October 1597 | September–Oktober 1597 | Busan 129.056,35.135; Goseong 128.322,34.973; Sacheon 128.06,35.08; Hadong 127.75,35.067; Gurye 127.46,35.2; Namwon 127.38,35.41; Jeonju 127.147,35.822
+J a 1597 | Right army, Mōri and Katō | Rechtes Heer, Mōri und Katō | September–October 1597 | September–Oktober 1597 | Ulsan 129.351,35.549; Miryang 128.75,35.49; Changnyeong 128.49,35.54; Hapcheon 128.166,35.567; Hwangseoksan 127.75,35.66; Jeonju 127.147,35.822; Gongju 127.119,36.456; Cheonan 127.15,36.81; Jiksan 127.15,36.88
+J r 1597 | Katō returns to Ulsan | Katō kehrt nach Ulsan zurück | October–November 1597 | Oktober–November 1597 | Jiksan 127.15,36.88; Cheongju 127.49,36.637; Sangju 128.159,36.411; Gyeongju 129.21,35.842; Ulsan 129.351,35.549
+K s 1597-1598 | Yi Sun-sin’s last campaign | Letzter Feldzug Yi Sun-sins | October 1597–December 1598 | Oktober 1597–Dezember 1598 | Hoeryeongpo 126.94,34.46; Myeongnyang 126.305,34.57; Gogeum Island 126.8,34.37; off Yeosu 127.6,34.6; Suncheon Castle 127.6,34.88; Noryang 127.88,34.94
+M a 1597-1598 | Yang Hao to Ulsan | Yang Hao nach Ulsan | January–February 1598 | Januar–Februar 1598 | Seoul 126.978,37.566; Chungju 127.92,36.98; Andong 128.729,36.568; Gyeongju 129.21,35.842; Ulsan 129.351,35.549
+M a 1598 | Dong Yiyuan to Sacheon | Dong Yiyuan nach Sacheon | October 1598 | Oktober 1598 | Seongju 128.28,35.92; Jinju 128.08,35.189; Sacheon Castle 128.06,35.043
+M a 1598 | Liu Ting to Suncheon | Liu Ting nach Suncheon | October 1598 | Oktober 1598 | Jeonju 127.147,35.822; Namwon 127.38,35.41; Suncheon Castle 127.583,34.907
+J s 1598 | Japan withdraws | Japan zieht ab | November–December 1598 | November–Dezember 1598 | Sacheon 128.02,34.97; Noryang 127.88,34.94; south of Namhae 127.95,34.68; Busan 129.06,35.05; Tsushima 129.48,34.7; Hakata 130.36,33.63

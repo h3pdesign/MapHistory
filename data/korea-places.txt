@@ -1,7 +1,7 @@
 # Places on the map of Korea, read by scripts/korea.py.
 # kind rank first or first-last | longitude,latitude | English | German (left out if the same)
 # Kinds: t town, f prehistoric find or settlement, g early capital or royal tombs, c castle, fortress or palace,
-# m Buddhist temple, b Confucian academy or shrine. Rank 0 shows first. Places that remain have no last year.
+# p Buddhist temple (pagoda), a Confucian academy or shrine. Rank 0 shows first. Places that remain have no last year.
 # A year is that of the foundation where it is known, otherwise the first record or the time when the place mattered.
 t 0 -18 | 126.978,37.566 | Seoul
 t 0 -108 | 125.754,39.03 | Pyongyang | Pjöngjang
@@ -39,7 +39,7 @@ t 1 929 | 125.6,39.619 | Anju
 t 1 983 | 125.755,38.505 | Hwangju
 t 1 983 | 125.715,38.04 | Haeju
 t 2 994 | 125.21,40.0 | Kusong
-t 2 994 | 124.91,39.79 | Chongju
+t 2 994 | 125.21,39.69 | Chongju
 t 1 757 | 126.483,37.747 | Ganghwa
 t 1 1899 | 126.711,35.987 | Gunsan
 t 1 1897 | 126.388,34.79 | Mokpo
@@ -104,33 +104,33 @@ c 1 1656 | 126.5306,37.6317 | Chojijin
 c 0 828-851 | 126.7356,34.3603 | Cheonghaejin
 c 1 1270 | 126.446,33.452 | Hangpaduri
 c 1 700-1258 | 125.836,39.08 | Taesong Fortress | Festung Taesong
-m 0 528 | 129.3322,35.79 | Bulguksa
-m 1 774 | 129.3492,35.795 | Seokguram
-m 0 802 | 128.0987,35.8016 | Haeinsa
-m 0 646 | 129.0644,35.4881 | Tongdosa
-m 0 639 | 127.0306,36.0122 | Mireuksa
-m 1 676 | 128.6875,36.9989 | Buseoksa
-m 1 672 | 128.6632,36.6536 | Bongjeongsa
-m 1 553 | 127.8333,36.5421 | Beopjusa
-m 1 640 | 127.013,36.5591 | Magoksa
-m 1 685 | 127.2763,35.0021 | Songgwangsa
-m 1 529 | 127.4687,34.9962 | Seonamsa
-m 1 544 | 127.4969,35.2572 | Hwaeomsa
-m 1 643 | 128.5927,37.7313 | Woljeongsa
-m 1 514 | 126.617,34.48 | Daeheungsa
-m 1 553-1238 | 129.2182,35.8367 | Hwangnyongsa
-m 1 678 | 129.069,35.284 | Beomeosa
-m 1 1042 | 126.235,40.0082 | Pohyonsa
-m 1 600 | 128.166,38.5847 | Yujomsa
-m 1 1377 | 127.4719,36.6439 | Heungdeoksa, oldest printed book | Heungdeoksa, ältestes gedrucktes Buch
-b 0 1543 | 128.58,36.925 | Sosu Seowon
-b 0 1574 | 128.8433,36.7272 | Dosan Seowon
-b 1 1572 | 128.5526,36.5412 | Byeongsan Seowon
-b 1 1572 | 129.1636,36.0119 | Oksan Seowon
-b 1 1605 | 128.4311,35.664 | Dodong Seowon
-b 1 1552 | 127.7841,35.5493 | Namgye Seowon
-b 1 1590 | 126.7488,35.3256 | Pilam Seowon
-b 1 1615 | 126.9834,35.605 | Museong Seowon
-b 1 1634 | 127.1803,36.2089 | Donam Seowon
-b 1 1398 | 126.9967,37.5853 | Seonggyungwan
-b 1 1394 | 126.994,37.574 | Jongmyo
+p 0 528 | 129.3322,35.79 | Bulguksa
+p 1 774 | 129.3492,35.795 | Seokguram
+p 0 802 | 128.0987,35.8016 | Haeinsa
+p 0 646 | 129.0644,35.4881 | Tongdosa
+p 0 639 | 127.0306,36.0122 | Mireuksa
+p 1 676 | 128.6875,36.9989 | Buseoksa
+p 1 672 | 128.6632,36.6536 | Bongjeongsa
+p 1 553 | 127.8333,36.5421 | Beopjusa
+p 1 640 | 127.013,36.5591 | Magoksa
+p 1 685 | 127.2763,35.0021 | Songgwangsa
+p 1 529 | 127.331,34.9962 | Seonamsa
+p 1 544 | 127.4969,35.2572 | Hwaeomsa
+p 1 643 | 128.5927,37.7313 | Woljeongsa
+p 1 514 | 126.617,34.48 | Daeheungsa
+p 1 553-1238 | 129.2182,35.8367 | Hwangnyongsa
+p 1 678 | 129.069,35.284 | Beomeosa
+p 1 1042 | 126.235,40.0082 | Pohyonsa
+p 1 600 | 128.166,38.5847 | Yujomsa
+p 1 1377 | 127.4719,36.6439 | Heungdeoksa, oldest printed book | Heungdeoksa, ältestes gedrucktes Buch
+a 0 1543 | 128.58,36.925 | Sosu Seowon
+a 0 1574 | 128.8433,36.7272 | Dosan Seowon
+a 1 1572 | 128.5526,36.5412 | Byeongsan Seowon
+a 1 1572 | 129.1636,36.0119 | Oksan Seowon
+a 1 1605 | 128.4311,35.664 | Dodong Seowon
+a 1 1552 | 127.7841,35.5493 | Namgye Seowon
+a 1 1590 | 126.7488,35.3256 | Pilam Seowon
+a 1 1615 | 126.9834,35.605 | Museong Seowon
+a 1 1634 | 127.1803,36.2089 | Donam Seowon
+a 1 1398 | 126.9967,37.5853 | Seonggyungwan
+a 1 1394 | 126.994,37.574 | Jongmyo

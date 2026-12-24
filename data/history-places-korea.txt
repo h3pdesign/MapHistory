@@ -1,4 +1,3 @@
-# Places of the events in chronology-korea.txt.
 KoGosan 126.1668 33.3056 Gosan-ri
 KoBangudae 129.174 35.6085 Bangudae
 KoAmsa 127.1301 37.5605 Amsa-dong
@@ -64,7 +63,6 @@ KoSosu 128.58 36.925 Sosu Seowon
 KoDosan 128.8433 36.7272 Dosan Seowon
 KoBusan 129.056 35.135 Busan
 KoTangeumdae 127.903 36.992 Tangeumdae (Chungju)
-KoOkpo 128.72 34.88 Okpo
 KoUiryeong 128.262 35.322 Uiryeong
 KoGeumsan 127.488 36.109 Geumsan
 KoGyeongseong 129.665 41.588 Kyongsong

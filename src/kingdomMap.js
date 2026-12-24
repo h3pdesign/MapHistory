@@ -226,6 +226,10 @@ export function kingdomMap(draw,folder){
         if(p.kind==='c')ctx.rect(x-r*.85,y-r*.85,r*1.7,r*1.7)
         else if(p.kind==='f'){ctx.moveTo(x,y-r*1.2);ctx.lineTo(x+r*1.2,y);ctx.lineTo(x,y+r*1.2);ctx.lineTo(x-r*1.2,y);ctx.lineTo(x,y-r*1.2)}
         else if(p.kind==='m'||p.kind==='b'){ctx.rect(x-1.2,y-r*1.4,2.4,r*2.8);ctx.rect(x-r,y-r*.9,2*r,2.4)}
+        // A pagoda for Buddhist temples, a single roof for Confucian academies and shrines.
+        else if(p.kind==='p'||p.kind==='a')(p.kind==='p'?[-1.5,.1]:[-.8]).forEach(top=>{
+          ctx.moveTo(x,y+r*top);ctx.lineTo(x+r*1.5,y+r*(top+.95));ctx.lineTo(x+r*.7,y+r*(top+.95));ctx.lineTo(x+r*.7,y+r*(top+1.6));ctx.lineTo(x-r*.7,y+r*(top+1.6));ctx.lineTo(x-r*.7,y+r*(top+.95));ctx.lineTo(x-r*1.5,y+r*(top+.95));ctx.closePath()
+        })
         else ctx.arc(x,y,r,0,7)
         if(p.kind==='r'){ctx.strokeStyle=ink.halo;ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle=ink.wall;ctx.lineWidth=2.6;ctx.stroke()}
         else{

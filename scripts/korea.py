@@ -17,6 +17,7 @@ import re
 import sys
 from collections import defaultdict
 from pathlib import Path
+from random import Random
 
 import pyarrow.parquet as pq
 import shapely
@@ -47,8 +48,15 @@ LINES = dict(
     yesong=[(124, 37.6), (126.1, 37.72), (126.4, 37.9), (126.45, 38.1), (126.6, 38.35), (127.0, 38.45), (127.4, 38.4), (128.2, 38.55), (129, 38.7)],
     parallel=[(123, 38), (132, 38)],
 )
+def bend(a, b, depth=6):
+    """Points of a line that winds a little like a ridge or a river. The same two ends always give the same line."""
+    if not depth: return [a]
+    swing = Random(f'{a}{b}').uniform(-.13, .13)
+    middle = ((a[0] + b[0]) / 2 - swing * (b[1] - a[1]), (a[1] + b[1]) / 2 + swing * (b[0] - a[0]))
+    return bend(a, middle, depth - 1) + bend(middle, b, depth - 1)
 def north(name):
     line = LINES[name]
+    if name != 'parallel': line = [q for a, b in zip(line, line[1:]) for q in bend(a, b)] + [line[-1]]
     return Polygon([(110, line[0][1]), *line, (140, line[-1][1]), (140, 50), (110, 50)])
 
 # Names of the provinces of today in the source, by the names used here.
@@ -71,7 +79,9 @@ base = {k: area(district('KR', 'region', v)) for k, v in REGIONS.items()}
 base |= {k: area(district('KP', 'region', v)) for k, v in NORTHERN.items()}
 base |= dict(Liaodong=area(district('CN', 'county', LIAODONG)), Dandong=area(district('CN', 'county', 'Dandong')), Tonghua=area(district('CN', 'county', 'Tonghua|Baishan')), Yanbian=area(district('CN', 'county', 'Yanbian')),
              Tieling=area(district('CN', 'county', 'Tieling')), Songhua=area(district('CN', 'county', SONGHUA)), Mudan=area(district('CN', 'county', 'Mudanjiang')), Coast=area([g for g in district('RU', 'county', COAST) if g.centroid.x < 134 and g.centroid.y < 44.5]))
-counties = [(en, g) for en, _, s, c, g in rows if c == 'KR' and s == 'county']
+# Counties reach out into bays, regions end at the shore.
+shore = area([base[k] for k in REGIONS])
+counties = [(en, solid(g & shore)) for en, _, s, c, g in rows if c == 'KR' and s == 'county']
 def some(names, within=None):
     found = [g for en, g in counties if re.match(f'(?:{names})(?:-|$)', en) and (not within or base[within].contains(g.representative_point()))]
     return area(found)
@@ -159,12 +169,12 @@ STATUSES = dict(
     r=('#7fae9b', 'Taebong and Goryeo', 'Taebong und Goryeo'), m=('#8f8478', 'Under the Mongols', 'Unter den Mongolen'), k=('#d98f6a', 'Joseon and Korean Empire', 'Joseon und Kaiserreich Korea'),
     j=('#a8716f', 'Under Japanese rule', 'Unter japanischer Herrschaft'), n=('#c98a7a', 'North', 'Norden'), u=('#7fa3c9', 'South', 'Süden'))
 # Buttons for the periods: first and last year, name, longitude, latitude and zoom.
-WHOLE = (127.6, 38, 24)
+WHOLE = (127.6, 38.2, 14.5)
 PERIODS = [
-    (-300000, -1001, 'Stone Age', 'Steinzeit', *WHOLE), (-1000, -58, 'Dolmens and Old Joseon', 'Dolmen und Alt-Joseon', *WHOLE), (-57, 312, 'First kingdoms', 'Erste Königreiche', 127.4, 39.2, 19),
-    (313, 562, 'Three Kingdoms', 'Drei Reiche', 127, 38.8, 19), (563, 676, 'Wars with Sui and Tang', 'Kriege mit Sui und Tang', 126.5, 39, 18), (677, 900, 'Silla and Balhae', 'Silla und Balhae', 128, 39.5, 17),
-    (901, 936, 'Later Three Kingdoms', 'Spätere Drei Reiche', 127.6, 36.8, 32), (937, 1230, 'Goryeo', 'Goryeo', *WHOLE), (1231, 1391, 'Goryeo and the Mongols', 'Goryeo und die Mongolen', *WHOLE),
-    (1392, 1591, 'Early Joseon', 'Frühes Joseon', *WHOLE), (1592, 1598, 'Imjin War', 'Imjin-Krieg', 127.8, 36.8, 27), (1599, 1800, 'Later Joseon', 'Spätes Joseon', *WHOLE), (1801, 1896, 'Opening of Korea', 'Öffnung Koreas', *WHOLE),
+    (-300000, -1001, 'Stone Age', 'Steinzeit', *WHOLE), (-1000, -58, 'Dolmens and Old Joseon', 'Dolmen und Alt-Joseon', *WHOLE), (-57, 312, 'First kingdoms', 'Erste Königreiche', 127.4, 38.8, 13),
+    (313, 562, 'Three Kingdoms', 'Drei Reiche', 127, 38.6, 13), (563, 676, 'Wars with Sui and Tang', 'Kriege mit Sui und Tang', 126.5, 38.6, 13), (677, 900, 'Silla and Balhae', 'Silla und Balhae', 128, 39.6, 12),
+    (901, 936, 'Later Three Kingdoms', 'Spätere Drei Reiche', 127.6, 36.6, 24), (937, 1230, 'Goryeo', 'Goryeo', *WHOLE), (1231, 1391, 'Goryeo and the Mongols', 'Goryeo und die Mongolen', *WHOLE),
+    (1392, 1591, 'Early Joseon', 'Frühes Joseon', *WHOLE), (1592, 1598, 'Imjin War', 'Imjin-Krieg', 127.6, 37, 18), (1599, 1800, 'Later Joseon', 'Spätes Joseon', *WHOLE), (1801, 1896, 'Opening of Korea', 'Öffnung Koreas', *WHOLE),
     (1897, 1909, 'Korean Empire', 'Kaiserreich Korea', *WHOLE), (1910, 1945, 'Japanese rule', 'Japanische Herrschaft', *WHOLE), (1945, 1953, 'Division and war', 'Teilung und Krieg', *WHOLE), (1954, 2026, 'Two states', 'Zwei Staaten', *WHOLE)]
 
 # Every part that the same states held one after another is one unit.
@@ -214,7 +224,7 @@ def layer(tolerance, unit, least):
     shared = defaultdict(list)
     for stretch, keys in owner.items():
         if len(keys) == 2: shared[tuple(sorted(keys))].append(stretch)
-        elif len(keys) == 1 and not shapely.dwithin(sea, LineString(stretch).centroid, .02): shared[(-1, *keys)].append(stretch)
+        elif len(keys) == 1 and shapely.dwithin(others, LineString(stretch).centroid, .02): shared[(-1, *keys)].append(stretch)
     borders = []
     for (a, b), stretches in sorted(shared.items()):
         s = linemerge(stretches)
@@ -222,12 +232,10 @@ def layer(tolerance, unit, least):
     return areas, borders
 
 
-# The sea is what no district covers.
-frame = box(119, 32, 135.5, 47)
-everything = unary_union([g.buffer(.004, quad_segs=1) for en, own, s, c, g in rows if s == 'region' and c != 'RU' or c == 'RU' and s == 'county' and g.bounds[1] < 46])
-sea = frame - everything
-sea = unary_union([p for p in parts(sea, 'Polygon') if p.area > .5])
-shapely.prepare(sea)
+# Other lands: what districts cover beyond the states of Korea. A shore does not touch them.
+others = unary_union([g for en, own, s, c, g in rows if s == 'region' and c == 'CN' or c == 'RU' and s == 'county' and g.bounds[1] < 46]) - unary_union(land).buffer(.004, quad_segs=1)
+others = unary_union([p for p in parts(others, 'Polygon') if p.area > .01])
+shapely.prepare(others)
 coarse, fine = layer(.004, 1000, .00006), layer(.0005, 10000, .000004)
 
 print('places')
@@ -251,8 +259,8 @@ rivers, lakes = defaultdict(list), []
 for data, names, kind in zip(*(table.column(c).to_pylist() for c in ('geometry', 'names', 'class'))):
     g = shapely.from_wkb(data)
     if kind == 'river' and 'Line' in g.geom_type and names and names.get('primary') and inside.intersects(g): rivers[names['primary']].append(g)
-    # Reservoirs belong to the 20th century and stay away.
-    elif kind == 'lake' and g.geom_type == 'Polygon' and g.area > .0001 and inside.intersects(g.centroid): lakes.append(g)
+    # Nearly every large lake is a reservoir of the 20th century, also those marked as lakes. Only the crater lake of Paektu and the lagoons of the east coast are old.
+    elif kind == 'lake' and g.geom_type == 'Polygon' and g.area > .0001 and (g.centroid.y > 41.9 or g.centroid.x > 128.3 and g.centroid.y > 37.6): lakes.append(g)
 def streams(tolerance, unit, least):
     found = []
     for lines in rivers.values():
