@@ -135,12 +135,17 @@ export function townLine(record,name){
 const books={
   a:['Atlas of Hillforts','Atlas of Hillforts','https://doi.org/10.5281/zenodo.23649936'],Q:['Wikidata','Wikidata','https://www.wikidata.org'],
   c:['Radiocarbon databank for Chinese archaeology','Datenbank der Radiokohlenstoffdaten zur Archäologie Chinas','https://doi.org/10.5281/zenodo.17107786'],
+  m:['Usual dates of megaliths','Übliche Zeiten von Megalithen','historical-maps.md#megalithic-sites'],
   g:['Phoenicians, Greek colonies and Carthage','Phönizier, griechische Kolonien und Karthago','historical-maps.md#phoenicians-greek-colonies-and-carthage'],
   o:['Arctic and Antarctica','Arktis und Antarktis','historical-maps.md#arctic-and-antarctica'],d:['MapHistory','MapHistory','historical-maps.md'],
   i:['Road book of Villuga, 1546','Straßenbuch von Villuga, 1546'],h:['Gough Map, about 1370','Gough-Karte, um 1370'],t:['List of medieval towns, about 1300','Liste mittelalterlicher Städte, um 1300']
 }
+const hosts={'openstreetmap.org':'OpenStreetMap','wikidata.org':'Wikidata','historicengland.org.uk':'Historic England'}
 function source(code){
-  if(code.startsWith('https'))return [new URL(code).hostname.replace(/^www\./,''),code]
+  if(code.startsWith('https')){
+    const host=new URL(code).hostname.replace(/^www\./,'')
+    return [hosts[host]||(code.endsWith('zenodo.25284765')?'National Monuments Service':host),code]
+  }
   const id=code.slice(1),book=!id&&books[code]
   if(book)return [t(...book),book[2]&&(book[2].startsWith('https')?'':'https://github.com/h3pdesign/MapHistory/blob/main/docs/')+book[2]]
   return {Q:['Wikidata','https://www.wikidata.org/wiki/'+code],p:['Pleiades','https://pleiades.stoa.org/places/'+id],v:['Viabundus','https://doi.org/10.5281/zenodo.25012263'],e:['Open Domesday','https://opendomesday.org/place/'+id+'/']}[code[0]]
@@ -180,7 +185,7 @@ export async function townCard(section,{about},open){
   const today=record?now(record[4]):''
   if(today)row(t('Today','Heute'),today)
   const seen=new Set()
-  for(const code of [text?.[2],...dates.map(date=>date[4])].filter(Boolean)){
+  for(const code of [text?.[2],...dates.map(date=>date[4]),...(record?.[7]||[])].filter(Boolean)){
     const [name,link]=source(code)
     if(seen.has(name+link))continue
     seen.add(name+link)

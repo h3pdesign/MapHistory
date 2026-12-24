@@ -59,7 +59,7 @@ Busiris|Djedu|31.239,30.913|c|2
 Athribis|Hut-heryib|31.186,30.468|c|1
 Leontopolis|Taremu|31.355,30.682|c|2
 Naukratis|Pi-emroye|30.591,30.901|h|1
-Terenuthis|Mefkat|30.700,30.430|c|3
+Terenuthis|Mefkat|30.816,30.432|c|3
 Letopolis|Khem|31.134,30.123|c|2
 Pelusium|Sena|32.545,31.043|f|1
 Tjaru|Sile|32.367,30.935|f|1
@@ -150,9 +150,9 @@ Siwa|Sekhet-imau|25.519,29.203|o|0
 Bahariya|Djesdjes|28.867,28.350|o|1
 Farafra|Ta-ihu|27.970,27.060|o|1
 Dakhla|Wehat|29.000,25.550|o|1
-Balat|Ayn Asil|29.267,25.558|c|3
+Balat|Ayn Asil|29.292,25.560|c|3
 Mut|Sebet|28.978,25.484|c|3
-Deir el-Hagar|Set-wah|28.780,25.665|t|3
+Deir el-Hagar|Set-wah|28.813,25.665|t|3
 Kharga||30.550,25.450|o|1
 Hibis|Hebet|30.556,25.477|t|3
 Dush|Kysis|30.717,24.580|t|3
