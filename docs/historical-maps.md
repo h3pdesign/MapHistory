@@ -849,11 +849,13 @@ To rebuild, run `python3 scripts/usa.py FOLDER`, whose header lists the files it
 
 The card of an invention shows a picture, the events before and after it, and the themes to which it belongs.
 
+**Browse all inventions**, below the switch, opens them as a wall of drawings. Choose a period or one of 19 subjects, or search for an invention, place or inventor. One opens large with its text. The arrows lead to the next, and **Show on the map** to its place. `data/invention-subjects.txt` gives each drawing its subject, and `public/inventions/browse.json` holds the subjects, periods and inventions in English and German.
+
 - Drawings: made for MapHistory, in `data/drawings`. They are simplified and show the kind of thing, not one exact model, so related inventions share one. `data/invention-drawings.txt` says which invention has which drawing.
 - Patent drawings: 50 inventions show a page of their US patent instead, cut out of the scans at [Google Patents](https://patents.google.com/) and listed in `data/invention-patents.txt`. Patents of the United States of this age are in the public domain.
 - Links: `data/invention-links.txt` joins 247 pairs of events, each with a reason in English and German.
 
-Every new invention needs a line in `data/invention-drawings.txt`. After `python3 scripts/history.py`, `node scripts/drawings.mjs` turns the drawings into WebP for the Apple TV app. `public/inventions/list.json` names the year, title, WebP file and credit of each invention.
+Every new invention needs a line in `data/invention-drawings.txt`, and a new drawing a subject in `data/invention-subjects.txt`. After `python3 scripts/history.py`, `node scripts/drawings.mjs` turns the drawings into WebP for the Apple TV app. `public/inventions/list.json` names the year, title, WebP file and credit of each invention.
 
 **1914 · First World War** and **1939 · Second World War** show the states of July 1914 and August 1939, drawn at screen resolution. They open when you choose the war as a region. A state takes the colour of its side from the year in which it entered the war, so the map changes as you move the timeline. Colonies follow their mother country. The first war also lists Shackleton’s Endurance expedition, which sailed as it began, with its route in [Discovering the World](expeditions.md). The buttons under **Campaigns** show 22 campaigns of the first war and 23 of the second with their advances, retreats, landings, air raids, deportations and front lines. The [event list](../data/chronology-worldwars.txt) adds 422 battles and turning points in English and German. **All years** also shows what the bombing left behind, from the bomb that killed three experts in Göttingen in 2010 to finds in 2026.
 
