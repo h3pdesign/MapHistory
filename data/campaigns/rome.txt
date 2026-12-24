@@ -45,6 +45,9 @@ R a | Thapsus and Utica | Thapsus und Utica | 46 BCE | 46 v. Chr. | Hadrumetum 1
 R a | Last campaign in Spain | Letzter Feldzug in Spanien | 46–45 BCE | 46–45 v. Chr. | Saguntum -.28,39.68; Obulco -4.19,37.87; Corduba -4.78,37.88; Munda -4.8,37.35
 
 = heirs | -44--36 | 23,39,3.6 | Caesar’s heirs | Caesars Erben
+R s | Octavius sails home from Apollonia | Octavius segelt aus Apollonia heim | Spring 44 BCE | Frühjahr 44 v. Chr. | Apollonia 19.47,40.72; Lupiae 18.17,40.35
+R a | Octavian travels to Rome as Caesar's heir | Octavian reist als Caesars Erbe nach Rom | Spring 44 BCE | Frühjahr 44 v. Chr. | Lupiae 18.17,40.35; Brundisium 17.94,40.64; - 15.9,40.95; - 14.25,41.08; Tarracina 13.25,41.29; Rome 12.49,41.89
+R a | Octavian gathers Caesar's veterans | Octavian sammelt Caesars Veteranen | Autumn 44 BCE | Herbst 44 v. Chr. | Calatia 14.36,41.03; Casilinum 14.21,41.11; Rome 12.49,41.89; Arretium 11.88,43.46; Ravenna 12.2,44.42
 P a | Antony besieges Mutina | Antonius belagert Mutina | 44–43 BCE | 44–43 v. Chr. | Rome 12.49,41.89; Ariminum 12.57,44.06; Mutina 10.93,44.65; Forum Iulii 6.74,43.43
 R a | Octavian marches on Rome | Octavian zieht nach Rom | August 43 BCE | August 43 v. Chr. | Mutina 10.93,44.65; Ariminum 12.57,44.06; Rome 12.49,41.89
 R a | Octavian and Antony march to Philippi | Octavian und Antonius ziehen nach Philippi | 42 BCE | 42 v. Chr. | Brundisium 17.94,40.64; Dyrrhachium 19.45,41.31; Thessalonica 22.95,40.64; Amphipolis 23.84,40.82; Philippi 24.28,41.01
@@ -64,6 +67,7 @@ P r | Flight to Egypt | Flucht nach Ägypten | September 31 BCE | September 31 v
 R a | Octavian takes Alexandria | Octavian nimmt Alexandria | 30 BCE | 30 v. Chr. | Antioch 36.16,36.2; Ptolemais 35.08,32.92; Pelusium 32.55,31.04; Alexandria 29.9,31.2
 
 = augustus | -29-14 | 16,44,3.2 | Augustus | Augustus
+R s | Octavian returns for his triumph | Octavian kehrt zum Triumph zurück | Summer 29 BCE | Sommer 29 v. Chr. | Samos 26.95,37.69; Brundisium 17.94,40.64
 R a | Crassus reaches the lower Danube | Crassus erreicht die untere Donau | 29–28 BCE | 29–28 v. Chr. | Thessalonica 22.95,40.64; Serdica 23.32,42.7; Ratiaria 22.9,43.82
 R a | War in Cantabria and Asturia | Krieg in Kantabrien und Asturien | 26–19 BCE | 26–19 v. Chr. | Tarraco 1.25,41.12; Segisama -4.02,42.41; Bergida -6.65,42.6; Lucus -7.56,43.01
 R a | Gallus marches into Arabia | Gallus zieht nach Arabien | 25 BCE | 25 v. Chr. | Cleopatris 32.55,29.97; Leuke Kome 36.5,25.8; Najran 44.2,17.5; Mariba 45.33,15.42
