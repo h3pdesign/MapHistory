@@ -1,0 +1,117 @@
+# The Cold War, 1946 to 1991. Format in scripts/campaigns.py, sources in docs/historical-maps.md.
+# Routes join places named in the sources. The course between them is approximate, flights most of all.
+title | Crises and wars | Krisen und Kriege
+side U | #2f62a3 | United States and allies | USA und Verbündete
+side V | #b3262d | Soviet Union and Warsaw Pact | Sowjetunion und Warschauer Pakt
+side E | #6a4c4c | Iron Curtain | Eiserner Vorhang
+side N | #c25a1c | North Vietnam and Viet Cong | Nordvietnam und Vietcong
+side S | #8a7a1f | South Vietnam | Südvietnam
+side C | #7b3f8c | Cuba and its allies | Kuba und Verbündete
+side Z | #7a5a1e | South Africa, UNITA and FNLA | Südafrika, UNITA und FNLA
+side M | #2e7d4f | Somalia | Somalia
+side I | #a8651a | India | Indien
+side A | #2a7f7f | Afghan mujahideen | Afghanische Mudschahedin
+side K | #3a7f9e | Congo and United Nations | Kongo und Vereinte Nationen
+side P | #4a5560 | Refugees and travellers | Flüchtlinge und Reisende
+
+= curtain | 1949-1989 | 13,48.5,8 | The Iron Curtain 1949–89 | Der Eiserne Vorhang 1949–89
+E f | Iron Curtain | Eiserner Vorhang | 1949–1989 | 1949–1989 | Lübeck 10.906,53.961; 10.911,53.925; 10.961,53.912; 10.885,53.919; 10.763,53.865; 10.758,53.749; 10.943,53.681; 10.954,53.566; 10.830,53.570; 10.823,53.516; 10.641,53.451; 10.601,53.372; 10.710,53.368; 10.739,53.308; 11.089,53.144; 11.156,53.174; 11.344,53.066; 11.438,53.084; 11.581,53.043; 11.507,53.001; 11.500,52.943; 11.409,52.905; 11.253,52.876; 11.015,52.912; 10.942,52.859; 10.759,52.835; 10.801,52.722; 10.928,52.614; 10.977,52.616; 10.946,52.563; 11.002,52.498; 10.953,52.494; 10.939,52.462; 11.073,52.372; 10.999,52.342; 11.034,52.306; 11.015,52.287; Helmstedt 11.084,52.244; 11.019,52.190; 11.057,52.149; 10.952,52.102; 10.959,52.059; 10.661,52.045; 10.570,52.007; 10.645,51.957; 10.613,51.925; 10.640,51.884; 10.582,51.848; 10.578,51.805; 10.698,51.637; 10.631,51.607; 10.650,51.562; 10.378,51.587; 10.291,51.491; 10.190,51.478; 10.150,51.432; 10.042,51.432; 9.927,51.367; 9.947,51.304; 10.049,51.277; 10.077,51.225; 10.233,51.180; 10.199,51.116; 10.174,51.145; 10.126,51.136; 10.169,51.115; 10.141,51.059; 10.205,51.032; 10.191,50.997; 10.051,51.007; 10.024,50.982; 10.041,50.941; 9.953,50.939; 10.056,50.883; 10.023,50.833; 9.949,50.815; 9.880,50.637; 9.948,50.627; Point Alpha 9.951,50.663; 10.057,50.668; 10.076,50.622; 10.046,50.605; 10.047,50.517; 10.126,50.563; 10.328,50.489; 10.397,50.400; 10.591,50.326; 10.617,50.224; 10.721,50.207; 10.739,50.248; 10.846,50.247; 10.715,50.322; 10.722,50.357; 10.789,50.386; 10.943,50.387; 10.988,50.350; 11.113,50.365; 11.156,50.329; 11.143,50.301; 11.255,50.275; 11.280,50.359; 11.249,50.473; 11.347,50.519; 11.427,50.513; 11.421,50.443; 11.526,50.379; 11.941,50.415; 11.989,50.349; Hof 12.101,50.314; 12.076,50.315; 12.111,50.277; 12.079,50.243; 12.175,50.183; 12.179,50.118; 12.247,50.045; 12.451,49.980; 12.463,49.931; 12.524,49.905; 12.453,49.780; 12.384,49.743; 12.496,49.670; 12.502,49.620; 12.623,49.510; 12.643,49.429; 12.778,49.332; 12.885,49.339; 13.000,49.295; 13.178,49.118; 13.299,49.094; 13.427,48.960; 13.609,48.946; 13.637,48.893; 13.725,48.867; 13.816,48.766; 13.991,48.700; 14.035,48.661; 14.011,48.626; 14.075,48.592; 14.325,48.559; 14.458,48.643; 14.676,48.576; 14.704,48.673; 14.800,48.776; 14.940,48.763; 14.965,48.972; 15.004,49.010; 15.137,48.993; 15.142,48.937; 15.238,48.951; 15.275,48.987; 15.681,48.858; 15.818,48.872; 16.085,48.743; 16.358,48.727; 16.436,48.794; 16.520,48.806; 16.643,48.778; 16.675,48.734; 16.873,48.719; 16.954,48.557; 16.865,48.458; 16.844,48.366; 16.954,48.273; 16.982,48.161; Bratislava 17.080,48.098; 17.070,48.036; 17.148,48.005; 17.086,47.970; 17.068,47.882; 17.004,47.863; 17.055,47.812; 17.050,47.731; 17.075,47.708; 16.903,47.682; 16.850,47.713; 16.797,47.676; Sopron 16.568,47.754; 16.432,47.686; 16.408,47.661; 16.630,47.622; 16.689,47.538; 16.637,47.493; 16.641,47.453; 16.434,47.397; 16.424,47.345; 16.473,47.277; 16.421,47.243; 16.413,47.187; 16.442,47.177; 16.434,47.146; 16.509,47.138; 16.454,47.082; 16.493,47.049; 16.425,47.024; 16.486,46.999; 16.275,47.004; 16.095,46.863
+E f | Bulgaria’s border with NATO | Bulgariens Grenze zur NATO | 1952–1989 | 1952–1989 | 22.917,41.336; 23.157,41.316; 23.288,41.398; Kulata 23.326,41.369; 23.415,41.400; 23.612,41.371; 23.895,41.464; 23.950,41.437; 24.035,41.451; 24.047,41.526; 24.077,41.536; 24.170,41.511; 24.251,41.563; 24.296,41.515; 24.510,41.562; 24.580,41.440; 24.699,41.409; 24.774,41.348; 24.803,41.393; 24.886,41.401; 25.102,41.337; 25.239,41.241; 25.505,41.280; 25.552,41.316; 25.680,41.297; 25.811,41.341; 25.882,41.304; 26.121,41.358; 26.176,41.432; 26.146,41.478; 26.158,41.542; 26.115,41.617; 26.055,41.649; 26.054,41.701; 26.212,41.750; Svilengrad 26.333,41.713; 26.334,41.789; 26.526,41.824; 26.543,41.920; 26.606,41.967; 26.819,41.966; 26.939,41.996; 27.047,42.083; 27.174,42.057; 27.238,42.098; 27.546,41.901; 27.687,41.969; 27.815,41.947; 27.812,41.995; Rezovo 28.017,41.973
+P j 1989 | Trains from the Prague embassy | Züge aus der Prager Botschaft | October 1989 | Oktober 1989 | Prague 14.42,50.09; Bad Schandau 14.15,50.92; Dresden 13.73,51.04; Plauen 12.13,50.5; Hof 11.92,50.31
+P j 1989 | East Germans leave through Hungary | Ostdeutsche fliehen über Ungarn | Summer and autumn 1989 | Sommer und Herbst 1989 | Budapest 19.04,47.5; Győr 17.63,47.69; Sopron 16.62,47.72; Vienna 16.37,48.21; Passau 13.46,48.57
+
+= airlift | 1948-1949 | 10.8,52,22 | Berlin Airlift 1948–49 | Berliner Luftbrücke 1948–49
+U l | Southern corridor to Tempelhof | Südlicher Korridor nach Tempelhof | June 1948–September 1949 | Juni 1948–September 1949 | Frankfurt 8.57,50.03; Fulda 9.68,50.55; Tempelhof 13.4,52.473
+U l | Northern corridor to Gatow | Nördlicher Korridor nach Gatow | June 1948–September 1949 | Juni 1948–September 1949 | Hamburg 9.99,53.63; Dannenberg 11.1,53.1; Gatow 13.14,52.474
+U l | Middle corridor for the return flights | Mittlerer Korridor für die Rückflüge | June 1948–September 1949 | Juni 1948–September 1949 | Berlin 13.3,52.5; Magdeburg 11.63,52.2; Hanover 9.74,52.37
+
+= budapest1956 | 1956 | 19.6,47.4,26 | Hungary 1956 | Ungarn 1956
+V a | Soviet tanks from the east | Sowjetische Panzer aus dem Osten | 1–4 November 1956 | 1.–4. November 1956 | Chop 22.2,48.43; Nyíregyháza 21.72,47.96; Debrecen 21.63,47.53; Szolnok 20.2,47.18; Budapest 19.08,47.48
+V a | Soviet troops from Székesfehérvár | Sowjetische Truppen aus Stuhlweißenburg | 23–24 October 1956 | 23.–24. Oktober 1956 | Székesfehérvár 18.41,47.19; Budapest 19.02,47.48
+P j | Flight to Austria | Flucht nach Österreich | November–December 1956 | November–Dezember 1956 | Budapest 19.0,47.5; Győr 17.63,47.69; Andau 16.99,47.73
+
+= prague1968 | 1968 | 15.8,50,20 | Czechoslovakia 1968 | Tschechoslowakei 1968
+V a | Soviet troops from East Germany | Sowjetische Truppen aus der DDR | 20–21 August 1968 | 20.–21. August 1968 | Dresden 13.73,51.04; Teplice 13.82,50.64; Prague 14.42,50.08
+V a | Soviet and Polish troops from Silesia | Sowjetische und polnische Truppen aus Schlesien | 20–21 August 1968 | 20.–21. August 1968 | Legnica 16.16,51.21; Náchod 16.16,50.42; Hradec Králové 15.83,50.21; Prague 14.46,50.09
+V a | Soviet troops from Ukraine | Sowjetische Truppen aus der Ukraine | 20–21 August 1968 | 20.–21. August 1968 | Uzhhorod 22.29,48.62; Košice 21.26,48.72; Žilina 18.74,49.22; Brno 16.61,49.2
+V a | Soviet and Hungarian troops | Sowjetische und ungarische Truppen | 20–21 August 1968 | 20.–21. August 1968 | Győr 17.63,47.69; Bratislava 17.11,48.15; Brno 16.61,49.19
+
+= u2 | 1960 | 62,50,4 | Flight of the U-2 1960 | Der Flug der U-2 1960
+U l | Francis Gary Powers in the U-2 | Francis Gary Powers in der U-2 | 1 May 1960 | 1. Mai 1960 | Peshawar 71.51,33.99; Dushanbe 68.8,38.5; Baikonur 63.3,45.9; Chelyabinsk 61.4,55.1; Sverdlovsk 61.35,56.65
+U l | Planned course to Norway | Geplanter Kurs nach Norwegen | 1 May 1960 | 1. Mai 1960 | Sverdlovsk 61.35,56.65; Kirov 49.7,58.6; Arkhangelsk 40.5,64.5; Murmansk 33.1,69; Bodø 14.4,67.28
+
+= vostok | 1961 | 60,45,1.2 | Gagarin’s orbit 1961 | Gagarins Umlauf 1961
+V l | Gagarin in Vostok 1 | Gagarin in Wostok 1 | 12 April 1961 | 12. April 1961 | Baikonur -296.66,45.92; -287.06,53.45; -273.50,59.75; Siberia -254.74,63.91; -232.21,64.84; -211.06,62.20; -194.93,56.85; -183.52,49.85; -175.32,41.94; -169.14,33.50; -164.19,24.76; -159.98,15.84; Pacific -156.19,6.82; -152.56,-2.23; -148.88,-11.27; -144.92,-20.25; -140.40,-29.10; -134.91,-37.71; -127.86,-45.92; -118.26,-53.45; -104.70,-59.75; south of Cape Horn -85.94,-63.91
+V l | Gagarin’s way back over Africa | Gagarins Rückweg über Afrika | 12 April 1961 | 12. April 1961 | south of Cape Horn -85.94,-63.91; -63.40,-64.84; -42.26,-62.20; -26.13,-56.85; -14.72,-49.85; -6.52,-41.94; -0.33,-33.50; off Angola 4.62,-24.76; 8.82,-15.84; 12.61,-6.82; 16.24,2.23; 19.92,11.27; 23.88,20.25; 28.41,29.10; 33.89,37.71; 40.94,45.92; Smelovka near Engels 45.997,51.271
+
+= cuba | 1961-1980 | -76,24,8 | Cuba 1961–80 | Kuba 1961–80
+U s 1961 | Exile brigade to the Bay of Pigs | Exilbrigade in die Schweinebucht | 14–17 April 1961 | 14.–17. April 1961 | Puerto Cabezas -83.37,14.02; Playa Girón -81.04,22.04
+V s 1962 | Soviet missiles for Cuba | Sowjetische Raketen für Kuba | July–October 1962 | Juli–Oktober 1962 | Sevastopol 33.5,44.6; Bosporus 29.08,41.1; Gibraltar -5.6,35.95; Mariel -82.75,23.05
+V s 1962 | Four Soviet submarines | Vier sowjetische U-Boote | October 1962 | Oktober 1962 | Sayda Bay 33.3,69.4; Norwegian Sea 3,67; south of Iceland -15,61; Sargasso Sea -66.5,27.5
+U f 1962 | Naval quarantine of Cuba | Seeblockade Kubas | 24 October–20 November 1962 | 24. Oktober–20. November 1962 | -75.73,28.45; -74.14,28.57; -72.55,28.45; -71.01,28.07; Quarantine line -69.57,27.46; -68.27,26.62; -67.14,25.60; -66.23,24.41; -65.55,23.09; -65.14,21.69; -65.00,20.24; -65.14,18.79; -65.55,17.39; -66.23,16.07
+P s 1980 | Mariel boatlift | Massenflucht aus Mariel | April–October 1980 | April–Oktober 1980 | Mariel -82.75,23.05; Key West -81.8,24.55
+
+= congo | 1960-1964 | 22,-4,8 | Congo Crisis 1960–64 | Kongokrise 1960–64
+K j 1960-1961 | Lumumba’s last journey | Lumumbas letzte Reise | 27 November 1960–17 January 1961 | 27. November 1960–17. Januar 1961 | Léopoldville 15.31,-4.32; Kikwit 18.82,-5.04; Port-Francqui 20.6,-4.33; Mweka 21.56,-4.85; Lodi 23.4,-4.7
+K l 1961 | Lumumba is flown to Katanga | Lumumba wird nach Katanga geflogen | 17 January 1961 | 17. Januar 1961 | Thysville 14.87,-5.25; Moanda 12.35,-5.93; Élisabethville 27.48,-11.66
+U l 1964 | Belgian paratroopers to Stanleyville | Belgische Fallschirmjäger nach Stanleyville | November 1964 | November 1964 | Kleine Brogel 5.47,51.17; Morón -5.62,37.17; Ascension -14.4,-7.97; Kamina 25,-8.64; Stanleyville 25.2,.52
+
+= vietnam | 1959-1975 | 106.8,16,11 | Vietnam War 1959–75 | Vietnamkrieg 1959–75
+N a 1959-1975 | Ho Chi Minh Trail | Ho-Chi-Minh-Pfad | 1959–1975 | 1959–1975 | Vinh 105.68,18.67; Mụ Giạ Pass 105.8,17.67; Tchepone 106.23,16.7; Saravane 106.42,15.72; Attapeu 106.83,14.81; Stung Treng 106.6,13.4; Snuol 106.43,12.07; Lộc Ninh 106.59,11.85
+N s 1961-1972 | Sea route of the North | Seeweg des Nordens | 1961–1972 | 1961–1972 | Haiphong 106.9,20.7; Paracel Islands 112.5,16.5; east of Côn Đảo 108.5,8.5; Cà Mau 104.75,8.7
+U s 1965 | Marines land at Da Nang | Marines landen in Da Nang | 8 March 1965 | 8. März 1965 | Okinawa 127.7,26.2; Da Nang 108.2,16.1
+U l 1965-1968 | Rolling Thunder | Rolling Thunder | 2 March 1965–November 1968 | 2. März 1965–November 1968 | Korat 102.08,14.93; Thakhek 104.8,17.4; Hanoi 105.85,21.03
+U l 1972 | B-52 bombers from Guam | B-52-Bomber aus Guam | 18–29 December 1972 | 18.–29. Dezember 1972 | Guam 144.92,13.58; north of Luzon 121,19.8; off Cam Ranh 111,13; Thakhek 104.8,17.4; Hanoi 105.85,21.03
+U a 1965 | Air cavalry to Ia Drang | Luftkavallerie zum Ia Drang | November 1965 | November 1965 | An Khê 108.66,13.95; Pleiku 108,13.98; Ia Drang 107.72,13.57
+N a 1968 | Tet Offensive on Huế | Tet-Offensive auf Huế | 31 January 1968 | 31. Januar 1968 | A Shau Valley 107.25,16.25; Huế 107.58,16.46
+N a 1968 | Siege of Khe Sanh | Belagerung von Khe Sanh | January–April 1968 | Januar–April 1968 | Tchepone 106.23,16.7; Lang Vei 106.65,16.6; Khe Sanh 106.73,16.65
+N a 1968 | Tet Offensive on Saigon | Tet-Offensive auf Saigon | 31 January 1968 | 31. Januar 1968 | Tây Ninh 106.1,11.4; Củ Chi 106.5,11; Saigon 106.68,10.78
+U a 1970 | Into Cambodia | Nach Kambodscha | April–June 1970 | April–Juni 1970 | Saigon 106.68,10.78; Tây Ninh 106.1,11.31; Snuol 106.43,12.07
+S a 1971 | Lam Son 719 | Lam Son 719 | February–March 1971 | Februar–März 1971 | Đông Hà 107.1,16.82; Khe Sanh 106.73,16.63; Lao Bảo 106.6,16.61; Aloui 106.42,16.66; Tchepone 106.23,16.7
+S r 1971 | Retreat from Laos | Rückzug aus Laos | March 1971 | März 1971 | Tchepone 106.23,16.68; Aloui 106.42,16.64; Khe Sanh 106.73,16.61
+N a 1972 | Easter Offensive in the north | Osteroffensive im Norden | 30 March–1 May 1972 | 30. März–1. Mai 1972 | Bến Hải 107.05,17; Đông Hà 107.1,16.82; Quảng Trị 107.2,16.75
+N a 1972 | Easter Offensive on Kon Tum | Osteroffensive auf Kon Tum | April–May 1972 | April–Mai 1972 | Attapeu 106.83,14.81; Tân Cảnh 107.82,14.67; Kon Tum 108,14.35
+N a 1972 | Easter Offensive on An Lộc | Osteroffensive auf An Lộc | April–June 1972 | April–Juni 1972 | Snuol 106.43,12.07; Lộc Ninh 106.59,11.85; An Lộc 106.61,11.65
+N a 1975 | Final offensive along the coast | Letzte Offensive an der Küste | March–April 1975 | März–April 1975 | Quảng Trị 107.2,16.75; Huế 107.58,16.46; Da Nang 108.2,16.05; Qui Nhơn 109.2,13.78; Nha Trang 109.18,12.24; Phan Rang 108.98,11.57; Xuân Lộc 107.24,10.93; Saigon 106.69,10.78
+N a 1975 | From the Highlands to Saigon | Vom Hochland nach Saigon | March–April 1975 | März–April 1975 | Buôn Ma Thuột 108.04,12.67; Đồng Xoài 106.89,11.53; Saigon 106.68,10.8
+S r 1975 | Retreat from the Highlands | Rückzug aus dem Hochland | March 1975 | März 1975 | Pleiku 108,13.98; Cheo Reo 108.45,13.4; Tuy Hòa 109.3,13.09
+
+= bangladesh | 1971 | 89.5,23,12 | War for Bangladesh 1971 | Krieg um Bangladesch 1971
+I a | Indian army from Tripura | Indische Armee aus Tripura | 3–16 December 1971 | 3.–16. Dezember 1971 | Agartala 91.28,23.83; Ashuganj 91,24.04; Narsingdi 90.72,23.92; Dhaka 90.42,23.75
+I a | Indian army from the west | Indische Armee aus dem Westen | 3–16 December 1971 | 3.–16. Dezember 1971 | Bongaon 88.83,23.05; Jessore 89.21,23.17; Khulna 89.55,22.82
+I a | Indian army from the north | Indische Armee aus dem Norden | 3–16 December 1971 | 3.–16. Dezember 1971 | Tura 90.2,25.51; Jamalpur 89.95,24.93; Tangail 89.92,24.25; Dhaka 90.39,23.78
+U s | The carrier Enterprise | Der Flugzeugträger Enterprise | 10–15 December 1971 | 10.–15. Dezember 1971 | Gulf of Tonkin 108,17.5; Singapore 104,1.25; Strait of Malacca 100,3.5; Bay of Bengal 88,12
+
+= caribbean | 1965-1983 | -70,16,8 | American landings 1965 and 1983 | Amerikanische Landungen 1965 und 1983
+U l 1965 | Paratroopers to Santo Domingo | Fallschirmjäger nach Santo Domingo | 30 April 1965 | 30. April 1965 | Pope Field -79.01,35.17; San Isidro -69.76,18.5
+U l 1983 | Rangers to Grenada | Rangers nach Grenada | 25 October 1983 | 25. Oktober 1983 | Savannah -81.15,32.01; Point Salines -61.79,12
+
+= angola | 1975-1988 | 16,-12,8 | War in Angola 1975–88 | Krieg in Angola 1975–88
+C l 1975-1976 | Cuban airlift to Luanda | Kubanische Luftbrücke nach Luanda | November 1975–January 1976 | November 1975–Januar 1976 | Havana -82.41,22.99; Barbados -59.49,13.07; Bissau -15.65,11.89; Brazzaville 15.25,-4.25; Luanda 13.23,-8.86
+Z a 1975 | South African column to Novo Redondo | Südafrikanische Kolonne nach Novo Redondo | October–November 1975 | Oktober–November 1975 | Cuangar 18.65,-17.59; Pereira de Eça 15.73,-17.07; Sá da Bandeira 13.49,-14.92; Moçâmedes 12.15,-15.2; Benguela 13.41,-12.58; Novo Redondo 13.84,-11.2
+Z a 1975 | FNLA and Zaire towards Luanda | FNLA und Zaire auf Luanda | November 1975 | November 1975 | Ambriz 13.12,-7.85; Caxito 13.66,-8.58; Quifangondo 13.41,-8.76
+C a 1976 | Cubans and MPLA to the south | Kubaner und MPLA nach Süden | January–March 1976 | Januar–März 1976 | Luanda 13.25,-8.85; Novo Redondo 13.84,-11.2; Benguela 13.41,-12.58; Sá da Bandeira 13.49,-14.92; Pereira de Eça 15.73,-17.07
+C a 1987 | Offensive towards Mavinga | Offensive auf Mavinga | August–October 1987 | August–Oktober 1987 | Cuito Cuanavale 19.18,-15.16; Lomba 20.3,-15.65
+Z a 1987-1988 | South Africans to Cuito Cuanavale | Südafrikaner nach Cuito Cuanavale | September 1987–March 1988 | September 1987–März 1988 | Rundu 19.77,-17.93; Mavinga 20.36,-15.79; Tumpo 19.25,-15.14
+C a 1988 | Cubans towards Namibia | Kubaner Richtung Namibia | March–June 1988 | März–Juni 1988 | Lubango 13.49,-14.92; Cahama 14.31,-16.28; Calueque 14.55,-17.28
+
+= ogaden | 1977-1978 | 44,8,12 | Ogaden War 1977–78 | Ogadenkrieg 1977–78
+M a 1977 | Somali army to Harar | Somalische Armee nach Harar | July–September 1977 | Juli–September 1977 | Hargeisa 44.07,9.56; Jijiga 42.79,9.35; Marda Pass 42.55,9.35; Harar 42.12,9.31
+M a 1977 | Somali army through the south | Somalische Armee durch den Süden | July 1977 | Juli 1977 | Beledweyne 45.2,4.74; Gode 43.55,5.95; Degehabur 43.56,8.22
+C a 1978 | Ethiopians and Cubans take Jijiga | Äthiopier und Kubaner nehmen Jijiga | February–March 1978 | Februar–März 1978 | Dire Dawa 41.87,9.6; around the Marda Pass 42.7,9.75; Jijiga 42.79,9.35; Degehabur 43.56,8.22
+
+= afghanistan | 1979-1989 | 67,35,11 | War in Afghanistan 1979–89 | Krieg in Afghanistan 1979–89
+V a 1979 | Soviet army to Kabul | Sowjetische Armee nach Kabul | 25–28 December 1979 | 25.–28. Dezember 1979 | Termez 67.28,37.22; Kunduz 68.86,36.73; Salang Pass 69.04,35.31; Kabul 69.17,34.53
+V a 1979-1980 | Soviet army to Kandahar | Sowjetische Armee nach Kandahar | December 1979–January 1980 | Dezember 1979–Januar 1980 | Kushka 62.35,35.28; Herat 62.2,34.35; Shindand 62.14,33.3; Farah 62.11,32.37; Kandahar 65.71,31.61
+V l 1979 | Paratroopers to Bagram | Fallschirmjäger nach Bagram | 25 December 1979 | 25. Dezember 1979 | Fergana 71.75,40.36; Bagram 69.27,34.95
+A j 1980-1989 | Weapons through Pakistan | Waffen durch Pakistan | 1980–1989 | 1980–1989 | Karachi 67.01,24.86; Rawalpindi 73.05,33.6; Peshawar 71.51,34; Khyber Pass 71.1,34.1; Jalalabad 70.45,34.43
+V r 1988-1989 | Withdrawal over the Salang | Abzug über den Salang | May 1988–15 February 1989 | Mai 1988–15. Februar 1989 | Kabul 69.17,34.53; Salang Pass 69.04,35.31; Mazar-i-Sharif 67.11,36.71; Friendship Bridge 67.42,37.23
+V r 1988-1989 | Withdrawal through Herat | Abzug über Herat | August 1988–February 1989 | August 1988–Februar 1989 | Kandahar 65.71,31.61; Shindand 62.14,33.3; Herat 62.2,34.35; Kushka 62.35,35.28
+
+= kal007 | 1983 | 170,54,3 | Flight 007 1983 | Flug 007 1983
+P l | Korean Air Lines Flight 007 | Korean-Air-Lines-Flug 007 | 31 August–1 September 1983 | 31. August–1. September 1983 | Anchorage -150,61.17; north of Bethel -161.8,61; Bering Sea -180,58; Kamchatka -202,53; Sea of Okhotsk -210,49.5; Sakhalin -217.3,47.4; Moneron -218.8,46.55
+
+= rust | 1987 | 31,58,14 | Rust’s flight 1987 | Rusts Flug 1987
+P l | Mathias Rust to Red Square | Mathias Rust zum Roten Platz | 28 May 1987 | 28. Mai 1987 | Helsinki-Malmi 25.04,60.25; Nummela 24.3,60.33; Kohtla-Järve 27.25,59.4; Pskov 28.35,57.8; Moscow 37.62,55.75
+
++ korea/war1950

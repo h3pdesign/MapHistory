@@ -519,7 +519,7 @@ export function plans(draw){
       return b
     }
     const row=group=>{const list=make('div','','campaigns');list.append(...group.flatMap(c=>[button(c),...(c.also||[]).map(([en,de,...view])=>button(c,german?de:en,view))]));return list}
-    const battle=found.find(c=>c.days)
+    const battle=found.find(c=>c.days&&c.days.year>=span[0]&&c.days.year<=span[1])
     if(battle){
       const {year}=battle.days,part=make('div','','siege')
       fight.controls(part,view=>{

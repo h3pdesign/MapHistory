@@ -13,7 +13,8 @@ import {language} from './i18n.js'
 //             borders change
 //   arcs      optional lines that several shapes share. Rings then are lists of their numbers, ~n for
 //             line n backwards
-//   periods   optional [first year, English name, German name] for a button for each set of borders
+//   periods   optional [first year, English name, German name] for a button for each set of borders.
+//             usual can name the year whose borders show while all of them are visible
 //   lands     [English name, German name, longitude, latitude] of regions, written small. A second line follows ' · '
 //   places    [rank 0-3, longitude, latitude, English name, German name, c town, f fort, p pirate haven or w wreck].
 //             First and last year can follow
@@ -80,7 +81,8 @@ export function realmsMap(draw,folder,most){
   // The borders of the last visible year, or the last borders of all.
   const current=(list,years)=>{
     if(!map.periods)return list
-    const year=Math.max(map.periods[0].first,Math.min(map.periods.at(-1).last,years?.[1]??Infinity))
+    const first=map.periods[0].first,end=map.periods.at(-1).last,all=!years||years[0]<=first&&years[1]>=end
+    const year=all&&map.usual||Math.max(first,Math.min(end,years?.[1]??Infinity))
     return list.filter(s=>s.first<=year&&s.last>=year)
   }
   function load(){
