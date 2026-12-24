@@ -112,7 +112,7 @@ export function siteMap(draw,folder){
   }
   function places(ctx,view,boxes=[]){
     if(!map)return
-    const {size,place}=begin(ctx,view),{globe,w,h}=view,taken=[...boxes]
+    const {size,place}=begin(ctx,view),{globe,w,h}=view,taken=boxes
     const spot=(p,edge)=>{
       place(vectors(p,globe),0,at)
       return at[2]>.05&&at[0]>edge&&at[0]<w-edge&&at[1]>edge&&at[1]<h-edge

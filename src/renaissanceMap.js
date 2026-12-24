@@ -21,7 +21,7 @@ export function renaissanceMap(draw){
     load:()=>Promise.all([land.load(),routes.load()]),
     base(ctx,view){land.base(ctx,view);routes.base(ctx,view)},
     places(ctx,view,boxes=[]){
-      const taken=[...boxes]
+      const taken=boxes
       routes.places(ctx,view,taken)
       land.places(ctx,view,taken)
     },

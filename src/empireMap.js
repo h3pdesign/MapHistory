@@ -155,7 +155,7 @@ export function empireMap(draw,folder,usual){
     const text=(german?'Grenzen um ':'Borders around ')+period.year
     ctx.font=`italic 13px ${serif}`;ctx.textAlign='left'
     const wide=ctx.measureText(text).width,box=[w/2-wide/2-4,h-30,w/2+wide/2+4,h-10]
-    if(free(boxes,box)){boxes.push(box);write(ctx,text,w/2-wide/2,h-20,ink.text,ink.halo)}
+    if(!view.together&&free(boxes,box)){boxes.push(box);write(ctx,text,w/2-wide/2,h-20,ink.text,ink.halo)}
     ctx.restore()
   }
   // One button for each date of the borders, then the campaigns.
