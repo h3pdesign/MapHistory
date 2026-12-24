@@ -13,6 +13,7 @@ import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sail
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
+import {plans} from './plans.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
 import {trail,writeAlong} from './routeLabels.js'
 import {begin,centreFor,course,graticule,pointAt,screenPoint,tappable} from './vectorMap.js'
@@ -223,17 +224,24 @@ export function createAtlas(){
   // The map in use can add its own controls to the history panel, see src/maps.js.
   let controlled=''
   function mapControls(){
-    const layer=historical&&blend&&drawn[selectedChart],key=layer?.controls?selectedChart+language:''
+    const layer=historical&&blend&&drawn[selectedChart],key=layer?selectedChart+language:''
     if(key===controlled)return
     controlled=key
     const box=el.querySelector('.mapControls')
     box.replaceChildren()
     box.hidden=!key
-    if(key)layer.controls(box,{setYears:chronicle.setYears,camera:historyCamera,home:chronicle.home})
+    if(!key)return
+    const api={setYears:chronicle.setYears,years:chronicle.years,camera:historyCamera,home:chronicle.home}
+    // The plans keep their place while a map renews its own controls.
+    const own=Object.assign(document.createElement('div'),{className:'mapControls'})
+    ground.controls(box,api,charts[selectedChart])
+    layer.controls?.(own,api)
+    if(layer.controls)box.append(own)
+    box.hidden=!box.childElementCount
   }
   const chartChoice=get('chartChoice')
   // Code and data of a drawn map arrive with its first use.
-  const drawn={},arriving={}
+  const drawn={},arriving={},ground=plans(()=>draw())
   function prepareMap(id){
     return arriving[id]??=charts[id].load().then(async create=>{
       const map=create(()=>draw(),{maps,prepare:prepareMap,release})
@@ -481,6 +489,7 @@ export function createAtlas(){
     }
     ctx.lineJoin=ctx.lineCap='round'
     if(layer)layer.base(ctx,view)
+    if(historical&&layer)ground.base(ctx,view)
     if(layer?.credit&&get('credit').textContent!==layer.credit())get('credit').textContent=layer.credit()
     const key=get('routeKey')
     key.hidden=historical?!comparison:!lines.length
@@ -528,7 +537,7 @@ export function createAtlas(){
       }
       if(chronicle.route()&&!chronicle.route().place)highlight(ctx,view,view.marks,chronicle.route())
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
-      if(layer)layer.places(ctx,view,boxes)
+      if(layer&&(!ground.places(ctx,view,boxes)||layer.ownNames))layer.places(ctx,view,boxes)
       chronicle.aboutTown()
       if(comparison)named(boxes)
       return

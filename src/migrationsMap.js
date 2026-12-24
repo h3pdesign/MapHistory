@@ -1,4 +1,4 @@
-import {begin,course,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
+import {begin,course,free,read,shape,strength,vectors,town,write,veil} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
@@ -132,7 +132,7 @@ export function migrationsMap(draw){
   function base(screen,view){
     if(!moments)return
     const {ctx,finish}=softEdge(screen,view,'migrations')
-    const {size,seen,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),now=moment(view.years)
+    const {size,seen,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),now=moment(view.years)
     if(size>60)refine()
     const fine=size>60&&detail?.[now.index]
     ctx.save()
@@ -144,7 +144,7 @@ export function migrationsMap(draw){
       near.forEach(ring)
       ctx.globalAlpha=alpha*.3;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.5;ctx.fillStyle=tints[r.colour];ctx.fill('evenodd')
-      ctx.globalAlpha=solid*.55;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
+      ctx.globalAlpha=solid*.55*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
     })
     ctx.restore()
     finish()

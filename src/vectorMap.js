@@ -5,6 +5,8 @@ import {geoNaturalEarth1Raw} from 'd3-geo'
 const rad=Math.PI/180
 // The opacity slider mainly fades the land. Lines and names stay readable from the middle on.
 export const strength=alpha=>Math.min(1,alpha*1.8)
+// The colours of countries give way close up, where their simplified borders would cross towns and coasts.
+export const veil=size=>Math.max(0,Math.min(1,1.6-size/2500))
 
 export function shape(numbers,unit,skip=0){
   const n=(numbers.length-skip)/2,points=new Float32Array(n*2)

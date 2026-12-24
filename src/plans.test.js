@@ -1,0 +1,50 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {cities,stands,yearShown} from './plans.js'
+import rome200 from './maps/rome200.js'
+const read=async file=>JSON.parse(await readFile(new URL('../public/plans/'+file+'.json',import.meta.url)))
+const [w0,s0,e0,n0,limit]=rome200.closeUps[0],closest=(lon,lat)=>lon>w0&&lon<e0&&lat>s0&&lat<n0?limit:240
+const start=numbers=>[numbers[0]/1e6,numbers[1]/1e6]
+
+test('the plan of a city follows the visible years',()=>{
+  const rome=cities.find(c=>c.id==='rome')
+  assert.equal(yearShown(rome,null),320)
+  assert.equal(yearShown(rome,[-800,600]),320)
+  assert.equal(yearShown(rome,[-100,-44]),-44)
+  assert.equal(yearShown(rome,[-300,2000]),320)
+  assert.equal(yearShown(rome,[600,700]),640)
+  assert.equal(yearShown(rome,[1500,1600]),null)
+  assert.equal(yearShown(rome,[-3000,-1000]),null)
+  assert.ok(stands([,,null,80],80)&&!stands([,,null,80],81)&&stands([,,81,null],81)&&!stands([,,81,null],-81))
+})
+test('plans of cities are complete and lie in their place',async()=>{
+  for(const {id,box:[w,s,e,n],view,span} of cities){
+    const {items,ruins}=await read(id)
+    assert.ok(items.length>40,id)
+    assert.ok(closest(view[0],view[1])>=16000,id)
+    assert.ok(items.some(i=>i[0]==='g'),id+' ground')
+    for(const [kind,rank,from,to,certainty,en,de,lon,lat,,areas,lines] of items){
+      const about=id+' '+(en||kind)
+      assert.ok('ghiwqrjatxsmbfno'.includes(kind)&&rank>=0&&[0,1,2].includes(certainty),about)
+      assert.ok(from===null||to===null||from<=to,about)
+      assert.ok((from??-9999)<=span[1]&&(to??9999)>=span[0],about+' never shows')
+      assert.equal(Boolean(en),Boolean(de),about)
+      assert.ok(lon>w-.03&&lon<e+.03&&lat>s-.03&&lat<n+.03,about)
+      for(const part of [...areas,...lines]){
+        const [x,y]=start(part)
+        assert.ok(part.length>=4&&part.length%2===0&&x>w-.05&&x<e+.05&&y>s-.05&&y<n+.05,about)
+      }
+    }
+    for(const [years,rings,walls] of ruins)assert.ok(years.length===2&&rings.length+walls.length>0,id)
+  }
+})
+test('every ancient site has its remains beside it',async()=>{
+  const {sites}=await read('map'),files={}
+  assert.ok(sites.length>150)
+  for(const [name,ancient,lon,lat,radius,cell,index] of sites){
+    const site=(files[cell]??=await read(cell))[index],first=site.items[0]?.[10][0]||site.items[0]?.[11][0]||site.plain[0]?.[1][0]||site.walls[0],[x,y]=start(first)
+    assert.ok(name&&ancient&&Math.hypot((x-lon)*Math.cos(lat*Math.PI/180),y-lat)*111195<radius+3000,name)
+    assert.ok(closest(lon,lat)>=16000,name)
+  }
+})

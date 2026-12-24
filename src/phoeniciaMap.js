@@ -1,4 +1,4 @@
-import {begin,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
+import {begin,free,read,shape,strength,vectors,town,write,veil} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 
@@ -37,7 +37,7 @@ export function phoeniciaMap(draw){
   const era=view=>view.years||[-1200,-146]
   function base(ctx,view){
     if(!map)return
-    const {size,seen,ring}=begin(ctx,view),{alpha}=view,years=era(view),year=landYear(years)
+    const {size,seen,ring}=begin(ctx,view),alpha=view.alpha*veil(size),years=era(view),year=landYear(years)
     if(size>45)refine()
     const near={p:[],g:[],c:[],r:[]}
     for(const {kind,span,rings} of size>45&&detail||map.shapes){

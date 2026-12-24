@@ -1,23 +1,18 @@
 #!/usr/bin/env python3
-"""Build the vector maps of Byzantium, the Ottoman Empire and Constantinople. Needs shapely and pyarrow.
+"""Build the vector maps of Byzantium and the Ottoman Empire. Needs shapely.
 
 Usage: python3 scripts/empires.py SOURCES
 SOURCES holds
   cliopatria.geojson   https://doi.org/10.5281/zenodo.24518977 (CC BY 4.0)
   ne_10m_land.geojson  Natural Earth (public domain)
-  ov/                  building and infrastructure as .parquet for 28.88-29.08° E and 40.96-41.1° N from
-                       Overture Maps 2026-12-16.0 (OpenStreetMap, ODbL)
 
-It writes public/byzantium, public/ottoman and public/constantinople. The first two hold the land once and
-the realms of each period. The viewer cuts the realms at the coast, so they reach a little into the sea.
+It writes public/byzantium and public/ottoman, which hold the land once and the realms of each period. The viewer cuts the realms at the coast, so they reach a little into the sea.
 """
 import collections,gzip,json,re,sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
-import pyarrow.parquet as pq
 import shapely
-import shapely.affinity
 from shapely.geometry import LineString,Point,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
 
@@ -495,106 +490,5 @@ def realms():
         save(folder,'map',dict(land=rings(land,.02,1000,.0015),periods=[d for (f,_),d in zip(jobs,done) if f==folder],places=towns))
         save(folder,'detail',dict(land=rings(land,.0012,10000,.00001)))
 
-# Constantinople. Standing walls and churches come from OpenStreetMap. The rest was placed by hand
-# from published plans of the city and is approximate.
-# Name in the source | name on the map | kind | rank
-SURVIVORS='''Ayasofya|Hagia Sophia|t|0
-Aya İrini Kilisesi|Hagia Eirene|t|1
-Küçük Ayasofya Camii|Sergius and Bacchus|t|1
-Zeyrek Molla Camii|Pantokrator Monastery|t|1
-Kariye Camii|Chora Church|t|1
-Fethiye Camii|Pammakaristos|t|1
-Kalenderhane Camii|Theotokos Kyriotissa|t|2
-Molla Fenari İsa Camii|Monastery of Lips|t|2
-Gül Cami|Rose Mosque (church)|t|3
-Vefa Kilise Camii|Vefa Church|t|3
-Tekfur Sarayı Müzesi|Palace of the Porphyrogenitus|b|1
-Arap Camii|San Domenico, Galata|t|2
-Sümbül Efendi Camii|St Andrew in Krisei|t|3
-Bozdoğan Su Kemeri|Aqueduct of Valens|f|0'''
-OTTOMAN='''Fatih Camii|Fatih Mosque (1470), on the site of the Holy Apostles|t|1
-Süleymaniye Camii|Süleymaniye Mosque (1557)|t|1
-Şehzadebaşı Camii|Şehzade Mosque (1548)|t|2
-Beyazıt Camii|Bayezid II Mosque (1506)|t|2
-Yavuz Sultan Selim Câmi|Selim I Mosque (1522)|t|2
-Rüstem Paşa Camii|Rüstem Pasha Mosque|t|3
-Sultanahmet Camii|Sultan Ahmed Mosque (1616)|t|1
-Yeni Camii|New Mosque (1665)|t|3
-Sur-u Sultani|Topkapı Palace|b|1'''
-# Rank, name, second name, position, kind
-SPOTS='''0|Constantinople|Istanbul|28.9680,41.0125|c
-2|Galata|Pera|28.9735,41.0245|c
-2|Chalcedon|Kadıköy|29.0270,40.9910|c
-2|Chrysopolis|Üsküdar|29.0150,41.0265|c
-3|Blachernae|Ayvansaray|28.9425,41.0385|b
-3|Hebdomon|Bakırköy|28.8790,40.9790|x
-2|Rumeli Hisarı|1452|29.0560,41.0848|f
-2|Anadolu Hisarı|1394|29.0670,41.0820|f'''
-LABELS='''0|28.9229,40.9930|Golden Gate
-1|28.9200,41.0010|Second Military Gate
-1|28.9216,41.0060|Gate of the Spring
-1|28.9229,41.0133|Rhesion Gate
-1|28.9262,41.0216|Gate of St Romanus
-0|28.9298,41.0243|Lycus Valley: breach of 29 May 1453
-1|28.9345,41.0293|Gate of Charisius
-1|28.9400,41.0345|Kerkoporta
-1|28.9736,41.0052|Hippodrome
-1|28.9786,41.0050|Great Palace
-1|28.9752,41.0084|Milion
-1|28.9713,41.0086|Forum of Constantine
-1|28.9641,41.0102|Forum of Theodosius
-2|28.9551,41.0098|Forum of the Ox
-2|28.9430,41.0070|Forum of Arcadius
-2|28.9777,41.0083|Basilica Cistern
-0|28.9560,41.0052|Harbour of Theodosius
-2|28.9700,41.0032|Harbour of Julian
-2|28.9750,41.0185|Neorion Harbour
-2|28.9760,41.0021|Boukoleon
-1|28.9860,41.0170|Chain across the Golden Horn'''
-# Course set by hand. Sea walls, the first wall of Constantine, the Mese and other main streets.
-SEA='28.9207,40.9901 28.9253,40.9908 28.9258,40.9916 28.9277,40.9929 28.9292,40.9945 28.9312,40.9955 28.9323,40.9976 28.9368,41.0013 28.9385,41.0018 28.9470,41.0030 28.9515,41.0048 28.9560,41.0040 28.9620,41.0030 28.9690,41.0027 28.9722,41.0022 28.9764,41.0022 28.9805,41.0028 28.9819,41.0038 28.9855,41.0064 28.9863,41.0083 28.9873,41.0102 28.9876,41.0124 28.9871,41.0148 28.9850,41.0164 28.9800,41.0163 28.9750,41.0163 28.9710,41.0178 28.9655,41.0192 28.9620,41.0224 28.9585,41.0252 28.9545,41.0280 28.9510,41.0302 28.9490,41.0330 28.9465,41.0360 28.9445,41.0385 28.9425,41.0396'
-CONSTANTINE='28.9385,41.0018 28.9368,41.0050 28.9372,41.0100 28.9395,41.0150 28.9425,41.0195 28.9460,41.0235 28.9490,41.0265 28.9530,41.0290'
-STREETS=['28.9765,41.0083 28.9713,41.0086 28.9641,41.0102 28.9600,41.0106 28.9551,41.0098 28.9500,41.0085 28.9430,41.0070 28.9370,41.0040 28.9290,40.9985 28.9229,40.9930',
-         '28.9600,41.0106 28.9545,41.0150 28.9498,41.0197 28.9430,41.0245 28.9345,41.0293']
-GALATA='28.9672,41.0247 28.9695,41.0262 28.9722,41.0277 28.9742,41.0287 28.9765,41.0278 28.9795,41.0258 28.9805,41.0243'
-CHAIN='28.9845,41.0172 28.9800,41.0208 28.9768,41.0222'
-HIPPODROME='28.9762,41.0076 28.9771,41.0072 28.9741,41.0036 28.9735,41.0033 28.9728,41.0035 28.9729,41.0041'
-HARBOUR='28.9480,41.0042 28.9500,41.0062 28.9535,41.0068 28.9575,41.0060 28.9590,41.0046 28.9560,41.0040 28.9515,41.0046'
-PALACE='28.9772,41.0070 28.9800,41.0066 28.9820,41.0050 28.9800,41.0030 28.9764,41.0026 28.9757,41.0040'
-FORUMS=[(28.9713,41.0086,70),(28.9641,41.0102,65),(28.9551,41.0098,50),(28.9430,41.0070,45)]
-
-def city():
-    def course(text):return [at(p) for p in text.split()]
-    def table(name):
-        for r in pq.read_table(source/f'ov/{name}.parquet').to_pylist():
-            yield (r['names'] or {}).get('primary') or '',r['class'],dict(r['source_tags'] or []) if 'source_tags' in r else {},shapely.from_wkb(r['geometry'])
-    marks,labels,walls=[],[],[]
-    wanted={r[0]:r[1:] for r in (l.split('|') for l in (SURVIVORS+'\n'+OTTOMAN).splitlines())}
-    seen=set()
-    def mark(kind,g):marks.append([kind,[pack(r.coords,1e6) for p in parts(shapely.make_valid(g)) for r in [p.exterior,*p.interiors]]])
-    mark('h',shapely.Polygon(course(HARBOUR)));mark('b',shapely.Polygon(course(PALACE)));mark('q',shapely.Polygon(course(HIPPODROME)))
-    for x,y,r in FORUMS:mark('q',shapely.affinity.scale(Point(x,y).buffer(r/111195,quad_segs=8),1/np.cos(np.radians(y)),1))
-    for name,kind,tags,g in [*table('building'),*table('infrastructure')]:
-        inside=28.915<g.centroid.x<28.99 and 40.985<g.centroid.y<41.042
-        if inside and name in wanted and name not in seen and g.geom_type.endswith('Polygon'):
-            title,k,rank=wanted[name];seen.add(name);mark(k,g)
-            p=g.representative_point()
-            labels.append([int(rank),round(p.x,6),round(p.y,6),title,k,round((g.bounds[2]-g.bounds[0])*.45,6)])
-        elif inside and kind=='city_wall' or tags.get('historic') in ('citywalls','city_wall') and inside:
-            if g.geom_type.endswith('Polygon'):mark('f',g)
-            else:walls+=[pack(l.coords,1e6) for l in parts(g,'LineString')]
-    print('not found:',set(wanted)-seen)
-    for row in LABELS.splitlines():
-        rank,where,name=row.split('|');labels.append([int(rank),*at(where),name,'x',0])
-    land=[l for n,k,t,g in table('infrastructure') if n=='Theodosian Wall' for l in ([g] if g.geom_type=='LineString' else [LineString(p.exterior.coords) for p in parts(g)])]
-    lines=[course(SEA),course(GALATA),*[list(l.simplify(.0001).coords) for l in land]]
-    roads=[course(s) for s in STREETS]+[course(CONSTANTINE),course(CHAIN)]
-    places=[]
-    for row in SPOTS.splitlines():
-        rank,name,other,where,kind=row.split('|');places.append([int(rank),*at(where),name,other,kind])
-    save('constantinople','map',dict(places=places,regions=[],roads=[pack(r,2000) for r in roads],ramparts=[pack(l,2000) for l in lines]))
-    save('constantinople','detail',dict(roads=[pack(r,20000) for r in roads],ramparts=[pack(l,20000) for l in lines],marks=marks,walls=walls,labels=sorted(labels,key=lambda l:l[0])))
-
 if __name__=='__main__':
-    city()
-    if len(sys.argv)<3:realms()
+    realms()

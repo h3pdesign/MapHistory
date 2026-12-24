@@ -1,0 +1,116 @@
+# Byzantium and Constantinople. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+g|9|-657|195|?|-||poly:28.9745,41.0168 28.9750,41.0135 28.9752,41.0100 28.9765,41.0075 28.9805,41.0028 28.9819,41.0038 28.9863,41.0083 28.9876,41.0124 28.9871,41.0148 28.9850,41.0164
+g|9|196|328|~|-||poly:28.9712,41.0177 28.9700,41.0140 28.9704,41.0110 28.9708,41.0086 28.9706,41.0060 28.9710,41.0024 28.9764,41.0022 28.9819,41.0038 28.9863,41.0083 28.9876,41.0124 28.9871,41.0148 28.9850,41.0164 28.9750,41.0163
+g|9|328|413||-||poly:28.9385,41.0018 28.9368,41.0050 28.9372,41.0100 28.9395,41.0150 28.9425,41.0195 28.9460,41.0235 28.9490,41.0265 28.9530,41.0290 28.9585,41.0252 28.9620,41.0224 28.9655,41.0192 28.9710,41.0178 28.9750,41.0163 28.9850,41.0164 28.9876,41.0124 28.9863,41.0083 28.9819,41.0038 28.9764,41.0022 28.9690,41.0027 28.9560,41.0040 28.9470,41.0030
+g|9|413|||-||poly:28.9203,40.9895 28.9216,40.9915 28.9225,40.9932 28.9216,40.9955 28.9206,41.0000 28.9217,41.0059 28.9222,41.0100 28.9226,41.0141 28.9244,41.0192 28.9262,41.0213 28.9291,41.0242 28.9340,41.0287 28.9356,41.0306 28.9388,41.0330 28.9395,41.0348 28.9393,41.0380 28.9420,41.0399 28.9445,41.0385 28.9465,41.0360 28.9510,41.0302 28.9585,41.0252 28.9620,41.0224 28.9655,41.0192 28.9710,41.0178 28.9750,41.0163 28.9850,41.0164 28.9876,41.0124 28.9863,41.0083 28.9819,41.0038 28.9764,41.0022 28.9690,41.0027 28.9560,41.0040 28.9470,41.0030 28.9368,41.0013 28.9292,40.9945
+j|0||||Golden Horn|Goldenes Horn|l:28.9660,41.0218
+j|0||||Bosporus|Bosporus|l:28.9945,41.0180
+j|0||||Propontis (Sea of Marmara)|Propontis (Marmarameer)|l:28.9650,40.9960
+# Greek and Roman Byzantium
+w|1|-500|195|?|Wall of Greek Byzantium|Mauer des griechischen Byzantion|line:28.9745,41.0168 28.9750,41.0135 28.9752,41.0100 28.9765,41.0075 28.9790,41.0055 28.9805,41.0028
+w|1|203|413|?|Wall of Septimius Severus|Mauer des Septimius Severus|line:28.9712,41.0177 28.9700,41.0140 28.9704,41.0110 28.9708,41.0086 28.9706,41.0060 28.9710,41.0024
+j|1|-657|1453||Acropolis|Akropolis|l:28.9840,41.0125
+t|2|-400|390|?|Temple of Aphrodite|Aphroditetempel|temple:28.98390,41.01130,32,16,60
+t|2|-400|390|?|Temple of Artemis|Artemistempel|temple:28.98280,41.01170,32,16,60
+t|2|-400|390|?|Temple of Poseidon|Poseidontempel|temple:28.98600,41.01450,30,15,60
+t|3|-400|390|?|Temple of Athena|Athenatempel|temple:28.98470,41.01320,26,14,60
+s|2|-300|1000|?|Theatre|Theater|theatre:28.98560,41.01190,80,90
+s|3|196|800|?|Kynegion (amphitheatre)|Kynegion (Amphitheater)|oval:28.98640,41.01300,90,65,0,55,35
+a|1|-400||~|Strategion|Strategion|rect:28.97700,41.01450,110,80,75
+h|1|-600|1000|~|Prosphorion Harbour|Prosphorion-Hafen|poly:28.9762,41.0165 28.9768,41.0152 28.9792,41.0151 28.9800,41.0163
+h|1|-400||~|Neorion Harbour|Neorion-Hafen|poly:28.9718,41.0177 28.9722,41.0163 28.9745,41.0157 28.9752,41.0164
+a|1|203|330|~|Tetrastoon|Tetrastoon|court:28.97850,41.00780,110,75,35,8
+x|1|269|||Column of the Goths|Gotensäule|circle:28.98510,41.01490,7
+m|1|203|532|~|Baths of Zeuxippus|Zeuxippos-Thermen|rect:28.97780,41.00690,85,65,35
+s|0|203|||Hippodrome|Hippodrom|circus:28.97505,41.00558,440,120,219
+x|2|390|||Obelisk of Theodosius|Obelisk des Theodosius|rect:28.97540,41.00593,6,6,39
+x|2|330|||Serpent Column|Schlangensäule|circle:28.97511,41.00566,4
+x|3|950|||Walled Obelisk|Gemauerter Obelisk|rect:28.97480,41.00530,5,5,39
+# Land and sea walls
+w|0|328|900|~|Wall of Constantine|Mauer Konstantins|line:28.9385,41.0018 28.9368,41.0050 28.9372,41.0100 28.9395,41.0150 28.9425,41.0195 28.9460,41.0235 28.9490,41.0265 28.9530,41.0290
+w|0|413|||Theodosian Walls|Theodosianische Mauer|walls:İstanbul Surları+walls:Komnenenmauer+line:28.9203,40.9895 28.9216,40.9915 28.9225,40.9932 28.9216,40.9955 28.9206,41.0000 28.9217,41.0059 28.9222,41.0100 28.9226,41.0141 28.9244,41.0192 28.9262,41.0213 28.9291,41.0242 28.9340,41.0287 28.9356,41.0306 28.9388,41.0330 28.9395,41.0348 28.9393,41.0380 28.9420,41.0399 28.9445,41.0385
+w|1|439||~|Sea Walls|Seemauern|line:28.9203,40.9895 28.9253,40.9908 28.9258,40.9916 28.9277,40.9929 28.9292,40.9945 28.9312,40.9955 28.9323,40.9976 28.9368,41.0013 28.9385,41.0018 28.9470,41.0030 28.9515,41.0048 28.9560,41.0040 28.9620,41.0030 28.9690,41.0027 28.9722,41.0022 28.9764,41.0022 28.9805,41.0028 28.9819,41.0038 28.9855,41.0064 28.9863,41.0083 28.9873,41.0102 28.9876,41.0124 28.9871,41.0148 28.9850,41.0164 28.9800,41.0163 28.9750,41.0163 28.9710,41.0178 28.9655,41.0192 28.9620,41.0224 28.9585,41.0252 28.9545,41.0280 28.9510,41.0302 28.9490,41.0330 28.9465,41.0360 28.9445,41.0385 28.9420,41.0399
+w|1|1303||~|Walls of Genoese Galata|Mauern des genuesischen Galata|line:28.9672,41.0247 28.9695,41.0262 28.9722,41.0277 28.9742,41.0287 28.9765,41.0278 28.9795,41.0258 28.9805,41.0243
+w|1|717|1453|~|Chain across the Golden Horn|Kette über das Goldene Horn|line:28.9845,41.0172 28.9800,41.0208 28.9768,41.0222
+x|0|388|||Golden Gate|Goldenes Tor|rect:28.92285,40.99305,45,16,10
+x|2|413|||Second Military Gate|Zweites Militärtor|l:28.9200,41.0010
+x|2|413|||Gate of the Spring|Tor der Quelle|l:28.9216,41.0060
+x|2|413|||Rhesion Gate|Rhesion-Tor|l:28.9229,41.0133
+x|1|413|||Gate of St Romanus|Romanostor|l:28.9262,41.0216
+j|0|1453|1453||Lycus Valley: breach of 29 May 1453|Lykostal: Bresche vom 29. Mai 1453|l:28.9298,41.0243
+x|1|413|||Gate of Charisius|Charisiostor|l:28.9345,41.0293
+x|2|1100|1453|~|Kerkoporta|Kerkoporta|l:28.9400,41.0345
+f|2|1458|||Yedikule Fortress|Festung Yedikule|poly:28.9229,40.9934 28.9247,40.9938 28.9240,40.9952 28.9222,40.9950
+# Streets, aqueduct and squares
+r|0|203||~|Mese|Mese|line:28.9780,41.0080 28.9750,41.0083 28.9713,41.0086 28.9641,41.0102 28.9600,41.0106
+r|0|328||~|Mese, to the Golden Gate|Mese, zum Goldenen Tor|line:28.9600,41.0106 28.9551,41.0098 28.9500,41.0085 28.9430,41.0070 28.9370,41.0040
+r|2|413||~|-||line:28.9370,41.0040 28.9290,40.9985 28.9229,40.9930
+r|0|328||~|Mese, to the Gate of Charisius|Mese, zum Charisiostor|line:28.9600,41.0106 28.9545,41.0150 28.9498,41.0197 28.9430,41.0245
+r|2|413||~|-||line:28.9430,41.0245 28.9345,41.0293
+r|2|328||~|Makros Embolos|Makros Embolos|line:28.9672,41.0093 28.9680,41.0130 28.9690,41.0165 28.9693,41.0183
+q|1|373|||Aqueduct of Valens|Valens-Aquädukt|osm:Bozdoğan Su Kemeri
+x|2|330|||Milion|Milion|rect:28.97805,41.00806,14,14,35
+a|1|330||~|Augustaion|Augustaion|court:28.97900,41.00760,85,60,35,6
+a|0|330||~|Forum of Constantine|Konstantinsforum|circle:28.97130,41.00860,140,110
+x|1|330|||Column of Constantine|Konstantinssäule|circle:28.97125,41.00870,8
+a|0|393||~|Forum of Theodosius (Tauri)|Theodosiusforum (Tauri)|court:28.96410,41.01020,140,120,100,8
+a|2|400||~|Forum of the Ox (Bovis)|Ochsenforum (Bovis)|court:28.95510,41.00980,100,90,80,7
+a|1|403||~|Forum of Arcadius|Arkadiusforum|court:28.94330,41.00780,95,85,60,7
+x|3|402|||Base of the Column of Arcadius|Sockel der Arkadiussäule|rect:28.94330,41.00780,9,9,60
+x|2|452|||Column of Marcian|Markianssäule|rect:28.95020,41.01550,7,7,30
+# Harbours
+h|0|390|1200|~|Harbour of Theodosius|Theodosiushafen|poly:28.9480,41.0042 28.9500,41.0062 28.9535,41.0068 28.9575,41.0060 28.9590,41.0046 28.9560,41.0036 28.9515,41.0044
+h|1|362|1453|~|Harbour of Julian (Sophia)|Julianshafen (Sophienhafen)|poly:28.9688,41.0026 28.9690,41.0041 28.9712,41.0045 28.9726,41.0036 28.9724,41.0022
+h|2|600|1453|~|Harbour of the Boukoleon|Boukoleon-Hafen|poly:28.9753,41.0022 28.9755,41.0013 28.9772,41.0013 28.9774,41.0022
+# Palaces
+b|0|330|1204|~|Great Palace|Großer Palast|poly:28.9775,41.0068 28.9803,41.0072 28.9822,41.0056 28.9805,41.0032 28.9764,41.0026 28.9757,41.0040
+b|2|520|||Peristyle with mosaics|Peristyl mit Mosaiken|court:28.97740,41.00430,66,56,130,9
+x|2|330|1204|?|Chalke Gate|Chalke-Tor|rect:28.97890,41.00700,18,14,35
+b|2|330|1204|?|Magnaura (Senate)|Magnaura (Senat)|rect:28.98050,41.00690,50,28,35
+b|2|842|||Boukoleon Palace|Boukoleon-Palast|line:28.9757,41.0024 28.9775,41.0025
+b|1|500|1453|~|Blachernae Palace|Blachernenpalast|poly:28.9385,41.0338 28.9403,41.0330 28.9420,41.0350 28.9405,41.0366 28.9393,41.0358
+b|1|1270|||Palace of the Porphyrogenitus|Palast des Porphyrogennetos|osm:Tekfur Sarayı Müzesi
+b|3|420||~|Palace of Antiochus|Palast des Antiochos|circle:28.97520,41.00740,34,22
+# Cisterns
+x|1|532|||Basilica Cistern|Basilika-Zisterne|rect:28.97785,41.00840,138,65,125
+x|2|330|||Cistern of Philoxenus (Binbirdirek)|Philoxenos-Zisterne (Binbirdirek)|rect:28.97400,41.00770,64,56,35
+x|3|435|||Cistern of Theodosius|Theodosius-Zisterne|rect:28.97230,41.00780,45,25,35
+h|2|421|||Cistern of Aetius|Aetios-Zisterne|rect:28.93900,41.02750,244,85,130
+h|2|459|||Cistern of Aspar|Aspar-Zisterne|rect:28.95010,41.02560,152,152,25
+h|2|500|||Cistern of Mocius|Mokios-Zisterne|osm:Çukurbostan Parkı
+# Churches
+t|0|360|||Hagia Sophia|Hagia Sophia|osm:Ayasofya
+t|1|337|||Hagia Eirene|Hagia Eirene|osm:Aya İrini Kilisesi
+t|0|337|1461|~|Church of the Holy Apostles|Apostelkirche|poly:28.94945,41.01985 28.94965,41.01965 28.94945,41.01950 28.94965,41.01935 28.94985,41.01950 28.95010,41.01930 28.95030,41.01945 28.95005,41.01965 28.95025,41.01985 28.95005,41.02000 28.94985,41.01985 28.94965,41.02000
+t|1|454|||Monastery of Stoudios|Studionkloster|rect:28.92850,40.99615,50,27,100
+t|1|527|||Sergius and Bacchus|Sergios und Bakchos|osm:Küçük Ayasofya Camii
+t|1|527|1204|~|St Polyeuctus|St. Polyeuktos|rect:28.95300,41.01460,55,52,100
+t|2|450||~|Theotokos Chalkoprateia|Theotokos Chalkoprateia|rect:28.97830,41.00950,32,31,100
+t|2|450|1434|~|Church of the Blachernae|Blachernenkirche|rect:28.94220,41.03860,60,30,60
+t|2|907|||Monastery of Lips|Lips-Kloster|osm:Molla Fenari İsa Camii
+t|2|920|||Myrelaion|Myrelaion|osm:Bodrum Camii
+t|3|1047|1453|~|St George of the Mangana|St. Georg der Manganen|rect:28.98570,41.01050,45,40,100
+t|2|1087|||Pantepoptes Monastery|Pantepoptes-Kloster|osm:Eski İmaret Camii
+t|1|1077|||Chora Church|Chora-Kirche|osm:Kariye Camii
+t|1|1118|||Pantokrator Monastery|Pantokrator-Kloster|osm:Zeyrek Molla Camii
+t|1|1100|||Pammakaristos Church|Pammakaristos-Kirche|osm:Fethiye Camii
+t|2|1200|||Theotokos Kyriotissa|Theotokos Kyriotissa|osm:Kalenderhane Camii
+t|3|1000|||Vefa Church|Vefa-Kirche|osm:Vefa Kilise Camii
+t|3|1100|||Church under the Rose Mosque|Kirche unter der Rosenmoschee|osm:Gül Cami
+t|3|500|||St Andrew in Krisei|St. Andreas in Krisei|osm:Sümbül Efendi Camii
+t|2|1325|||San Domenico, Galata|San Domenico, Galata|osm:Arap Camii
+j|1|-300|||Sykai, later Galata|Sykai, später Galata|l:28.9738,41.0245
+x|1|1348|||Galata Tower|Galataturm|osm:Galata Kulesi
+# The Ottoman city
+t|1|1470|||Fatih Mosque|Fatih-Moschee|osm:Fatih Camii
+b|0|1465|||Topkapı Palace|Topkapı-Palast|poly:28.9812,41.0098 28.9800,41.0125 28.9826,41.0152 28.9855,41.0150 28.9866,41.0120 28.9858,41.0092
+x|1|1461|||Grand Bazaar|Großer Basar|osm:Kapalı Çarşı
+t|2|1506|||Bayezid II Mosque|Bayezid-II.-Moschee|osm:Beyazıt Camii
+t|2|1522|||Selim I Mosque|Selim-I.-Moschee|osm:Yavuz Sultan Selim Câmi
+t|2|1548|||Şehzade Mosque|Şehzade-Moschee|osm:Şehzadebaşı Camii
+t|0|1557|||Süleymaniye Mosque|Süleymaniye-Moschee|osm:Süleymaniye Camii
+t|3|1563|||Rüstem Pasha Mosque|Rüstem-Pascha-Moschee|osm:Rüstem Paşa Camii
+t|0|1616|||Sultan Ahmed Mosque|Sultan-Ahmed-Moschee|osm:Sultanahmet Camii
+t|3|1665|||New Mosque|Neue Moschee|osm:Yeni Camii
+w|2|1478|||Walls of Topkapı|Mauern des Topkapı|osm:Sur-u Sultani
