@@ -107,6 +107,10 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
         trips.add(key)
         groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'Z'*(key=='cortes')+'I'*(key=='pizarro')
         events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
+# The Napoleonic map covers Europe and the campaign in Egypt and Syria.
+for i,r in enumerate(events):
+    if 1792<=r[0]<=1815 and -25<=r[5]<=45 and 22<=r[6]<=72 and 'N' not in r[2]:
+        events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'N'),*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
