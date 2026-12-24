@@ -1,7 +1,7 @@
 # Dates of towns that were read in an encyclopedia, for scripts/places.py. They win over the databases there.
 # name | longitude | latitude | kind | year, negative for BCE | precision | page
-# kind: f founded, m first recorded, r town rights, b known by this year
-# precision: 9 year, 7 century (1200 is the 12th, -500 the 5th BCE), then c for about
+# kind: f founded, h inhabited since, m first recorded, r town rights, b known by this year
+# precision: 9 year, 6 millennium (-4000 is the 4th BCE), 7 century (1200 is the 12th, -500 the 5th BCE), then c for about
 Aberdeen|-2.09|57.15|r|1179|9|https://www.treccani.it/enciclopedia/aberdeen_(Enciclopedia-Italiana)/
 Agra|78.02|27.18|f|1475|9|https://www.encyclopedia.com/places/asia/indian-political-geography/agra
 Aksum|38.72|14.13|m|60|7|https://www.treccani.it/enciclopedia/aksum_(Enciclopedia-Italiana)/
@@ -9,24 +9,37 @@ Angostura (Ciudad Bolívar)|-63.55|8.14|f|1764|9|https://www.treccani.it/enciclo
 Anuradhapura|80.40|8.35|f|-437|9|https://www.treccani.it/enciclopedia/anuradhapura_(Enciclopedia-Italiana)/
 Aquileia|13.37|45.77|f|-181|9|https://www.treccani.it/enciclopedia/aquileia/
 Avignon|4.81|43.95|m|439|9|https://www.encyclopedia.com/places/britain-ireland-france-and-low-countries/french-political-geography/avignon
+Babylon (Fustat)|31.23|30.01|f|641|9|https://www.treccani.it/enciclopedia/cairo_(Enciclopedia-Italiana)/
+Baghdad|44.38|33.32|f|762|9|https://www.treccani.it/enciclopedia/baghdad_(Enciclopedia-Italiana)/
+Basel|7.59|47.56|m|374|9|https://www.treccani.it/enciclopedia/basilea_(Enciclopedia-Italiana)/
 Basra|47.75|30.39|f|638|9|https://www.encyclopedia.com/places/asia/iraq-political-geography/basra
 Batavia|106.81|-6.13|f|1619|9|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/batavia
+Bath|-2.36|51.38|f|44|9c|https://www.treccani.it/enciclopedia/bath_(Enciclopedia-Italiana)/
+Beijing|116.40|39.91|b|-800|7|https://www.treccani.it/enciclopedia/pechino/
 Belfast|-5.93|54.60|m|1177|9|https://www.treccani.it/enciclopedia/belfast/
 Benevento|14.78|41.13|b|-275|9|https://www.treccani.it/enciclopedia/benevento_(Enciclopedia-Italiana)/
+Bern|7.45|46.95|f|1191|9|https://www.treccani.it/enciclopedia/berna_(Enciclopedia-Italiana)/
 Besançon|6.02|47.24|b|-58|9|https://www.treccani.it/enciclopedia/besancon_(Enciclopedia-Italiana)/
 Bombay (Mumbai)|72.83|18.93|b|1534|9|https://www.encyclopedia.com/places/asia/indian-political-geography/mumbai
 Bourges|2.40|47.08|b|-52|9|https://www.treccani.it/enciclopedia/bourges_(Enciclopedia-Italiana)/
 Brandenburg|12.55|52.41|b|948|9|https://www.treccani.it/enciclopedia/brandeburgo_(Enciclopedia-Italiana)/
 Brindisi|17.94|40.64|f|-244|9|https://www.treccani.it/enciclopedia/brindisi_(Enciclopedia-Italiana)/
 Bristol|-2.59|51.45|m|1000|9c|https://www.treccani.it/enciclopedia/bristol/
+Brno|16.61|49.20|r|1243|9|https://www.treccani.it/enciclopedia/brno/
+Buenos Aires|-58.38|-34.60|f|1536|9|https://www.treccani.it/enciclopedia/buenos-aires_(Enciclopedia-Italiana)/
+Cairo|31.25|30.04|f|969|9|https://www.treccani.it/enciclopedia/cairo_(Enciclopedia-Italiana)/
 Calais|1.86|50.95|m|1180|9|https://www.treccani.it/enciclopedia/calais_(Enciclopedia-Italiana)/
 Calcutta (Kolkata)|88.34|22.56|f|1690|9|https://www.encyclopedia.com/places/asia/indian-political-geography/calcutta
+Calicut|75.78|11.25|f|900|7c|https://www.treccani.it/enciclopedia/calicut_(Enciclopedia-Italiana)/
 Canterbury|1.08|51.28|b|597|9|https://www.treccani.it/enciclopedia/canterbury_(Enciclopedia-Italiana)/
+Canton (Guangzhou)|113.26|23.13|b|-204|9|https://www.treccani.it/enciclopedia/canton_(Enciclopedia-Italiana)/
 Cap-Français|-72.20|19.76|f|1670|9|https://www.treccani.it/enciclopedia/cap-haitien_(Enciclopedia-Italiana)/
 Capua|14.25|41.09|f|-800|9c|https://www.treccani.it/enciclopedia/capua/
 Carlisle|-2.94|54.89|b|685|9|https://www.treccani.it/enciclopedia/carlisle_(Enciclopedia-Italiana)/
 Carnuntum|16.87|48.11|b|6|9|https://www.treccani.it/enciclopedia/carnunto_(Enciclopedia-Italiana)/
 Cartagena|-75.55|10.42|f|1533|9|https://www.treccani.it/enciclopedia/cartagena/
+Changan|108.87|34.32|f|-206|9c|https://www.treccani.it/enciclopedia/xi-an/
+Chichén Itzá|-88.57|20.68|b|800|9c|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/chichen-itza
 Chuquisaca (Sucre)|-65.26|-19.05|f|1538|9|https://www.treccani.it/enciclopedia/sucre_(Enciclopedia-Italiana)/
 Coventry|-1.51|52.41|f|1043|9|https://www.treccani.it/enciclopedia/coventry/
 Darmstadt|8.65|49.87|m|1200|7|https://www.treccani.it/enciclopedia/darmstadt_(Enciclopedia-Italiana)/
@@ -42,8 +55,12 @@ Freiburg|7.85|47.99|f|1120|9|https://www.treccani.it/enciclopedia/friburgo-in-br
 Freising|11.75|48.40|f|724|9|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/freising
 Genoa|8.93|44.41|b|-218|9|https://www.treccani.it/enciclopedia/genova_(Enciclopedia-Italiana)/
 Glasgow|-4.25|55.86|f|543|9c|https://www.treccani.it/enciclopedia/glasgow_(Enciclopedia-Italiana)/
+Goa|73.91|15.50|b|1510|9|https://www.treccani.it/enciclopedia/goa_(Enciclopedia-Italiana)/
+Great Zimbabwe|30.93|-20.27|h|400|7|https://www.treccani.it/enciclopedia/great-zimbabwe/
 Guam (Agaña)|144.75|13.48|f|1668|9|https://www.encyclopedia.com/places/australia-and-oceania/pacific-islands-political-geography/guam
+Guangzhou|113.26|23.13|b|-204|9|https://www.treccani.it/enciclopedia/canton_(Enciclopedia-Italiana)/
 Hangzhou (Lin’an)|120.17|30.25|f|606|9|https://www.encyclopedia.com/places/asia/chinese-political-geography/hangzhou
+Harappa|72.87|30.63|h|-4000|6|https://www.treccani.it/enciclopedia/harappa/
 Herat|62.19|34.34|m|-330|9|https://www.encyclopedia.com/places/asia/afghanistan-political-geography/herat
 Hong Kong (Victoria)|114.16|22.28|f|1842|9|https://www.encyclopedia.com/places/asia/chinese-political-geography/hong-kong
 Inverness|-4.22|57.48|b|565|9|https://www.treccani.it/enciclopedia/inverness_(Enciclopedia-Italiana)/
@@ -51,26 +68,37 @@ Iximché|-91.00|14.74|f|1470|9|https://www.encyclopedia.com/humanities/encyclope
 Kaiserslautern|7.77|49.44|m|882|9|https://www.treccani.it/enciclopedia/kaiserslautern_(Enciclopedia-Italiana)/
 Khajuraho|79.93|24.85|b|950|9c|https://www.encyclopedia.com/international/encyclopedias-almanacs-transcripts-and-maps/khajuraho
 Khartoum|32.53|15.61|f|1821|9|https://www.encyclopedia.com/places/africa/sudan-political-geography/khartoum
+Kiev|30.52|50.45|f|600|7c|https://www.encyclopedia.com/places/commonwealth-independent-states-and-baltic-nations/cis-and-baltic-political-geography/kiev
 Kirkwall|-2.96|58.98|m|1046|9|https://www.encyclopedia.com/places/britain-ireland-france-and-low-countries/british-and-irish-political-geography/kirkwall
 Kufa|44.40|32.03|f|638|9|https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/kufa
+Lahore|74.32|31.58|b|1152|9|https://www.treccani.it/enciclopedia/lahore_(Enciclopedia-Italiana)/
 Landshut|12.15|48.54|f|1204|9|https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/landshut
 Lerwick|-1.15|60.15|f|1700|7|https://www.encyclopedia.com/places/britain-ireland-france-and-low-countries/british-and-irish-political-geography/lerwick
 Lisbon|-9.13|38.71|b|-138|9|https://www.treccani.it/enciclopedia/lisbona/
+Luoyang|112.55|34.70|f|-771|9c|https://www.treccani.it/enciclopedia/luoyang/
 Madras (Chennai)|80.29|13.08|f|1639|9|https://www.treccani.it/enciclopedia/madras_(Enciclopedia-Italiana)/
 Mahdia|11.06|35.51|f|916|9|https://www.treccani.it/enciclopedia/mahdia/
 Malindi|40.12|-3.22|f|1000|7c|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/malindi
 Mantua|10.79|45.16|b|-214|9|https://www.treccani.it/enciclopedia/mantova/
 Mapocho|-70.65|-33.44|f|1541|9|https://www.treccani.it/enciclopedia/santiago_(Enciclopedia-Italiana)/
+Marrakesh|-7.99|31.63|f|1062|9|https://www.treccani.it/enciclopedia/marrakech/
+Medina|39.61|24.47|b|622|9|https://www.treccani.it/enciclopedia/medina_(Enciclopedia-Italiana)/
+Mexico City|-99.13|19.43|f|1325|9c|https://www.encyclopedia.com/history/latin-america-and-caribbean/mesoamerican-indigenous-peoples/tenochtitlan
 Mistra|22.37|37.07|f|1249|9|https://www.treccani.it/enciclopedia/mistra_(Enciclopedia-Italiana)/
 Mogadishu|45.34|2.04|f|1000|7|https://www.treccani.it/enciclopedia/mogadiscio_(Enciclopedia-Italiana)/
+Mohenjo-daro|68.14|27.33|b|-3000|6|https://www.treccani.it/enciclopedia/mohenjo-daro/
+Mycenae|22.76|37.73|h|-3000|6|https://www.treccani.it/enciclopedia/micene_(Enciclopedia-Italiana)/
 Mystras|22.37|37.07|f|1249|9|https://www.treccani.it/enciclopedia/mistra_(Enciclopedia-Italiana)/
 Nagasaki|129.87|32.75|m|1571|9|https://www.encyclopedia.com/places/asia/japanese-political-geography/nagasaki
 Namur|4.87|50.47|m|700|7|https://www.encyclopedia.com/places/britain-ireland-france-and-low-countries/benelux-political-geography/namur
 Narbonne|3.00|43.18|f|-118|9|https://www.treccani.it/enciclopedia/narbona/
 Nicaea|29.72|40.43|f|-316|9|https://www.treccani.it/enciclopedia/nicea_(Enciclopedia-Italiana)/
+Nineveh|43.16|36.36|h|-7000|6|https://www.treccani.it/enciclopedia/ninive/
 Nördlingen|10.49|48.85|m|898|9|https://www.treccani.it/enciclopedia/nordlingen_(Enciclopedia-Italiana)/
 Old Panama|-79.48|9.01|f|1519|9|https://www.treccani.it/enciclopedia/panama_(Enciclopedia-Italiana)/
 Ouro Preto (Vila Rica)|-43.50|-20.39|f|1698|9|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/ouro-preto
+Oxford|-1.26|51.75|m|912|9|https://www.treccani.it/enciclopedia/oxford_(Enciclopedia-Italiana)/
+Palenque|-92.05|17.48|b|640|9|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/palenque
 Parma|10.33|44.80|f|-183|9|https://www.treccani.it/enciclopedia/parma_(Enciclopedia-Italiana)/
 Pasargadae|53.18|30.19|f|-550|9c|https://www.treccani.it/enciclopedia/pasargade/
 Pembroke|-4.92|51.68|f|1100|7|https://www.treccani.it/enciclopedia/pembroke/
@@ -80,10 +108,12 @@ Perth|-3.43|56.40|r|1210|9|https://www.treccani.it/enciclopedia/perth/
 Perugia|12.39|43.11|b|-310|9|https://www.treccani.it/enciclopedia/perugia_(Enciclopedia-Italiana)/
 Piacenza|9.69|45.05|f|-218|9|https://www.treccani.it/enciclopedia/piacenza_(Enciclopedia-Italiana)/
 Quiriguá|-89.04|15.27|b|426|9|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/quirigua
+Rio de Janeiro|-43.18|-22.91|f|1565|9|https://www.treccani.it/enciclopedia/rio-de-janeiro/
 Rochefort|-0.96|45.94|f|1666|9|https://www.treccani.it/enciclopedia/rochefort_(Enciclopedia-Italiana)/
 Samarra|43.87|34.20|f|836|9|https://www.encyclopedia.com/places/asia/iraq-political-geography/samarra
 Sennar|33.62|13.55|f|1600|7|https://www.encyclopedia.com/places/africa/sudan-political-geography/sennar
 Serdica|23.32|42.70|b|-29|9|https://www.treccani.it/enciclopedia/sofia_(Enciclopedia-Italiana)/
+Siena|11.33|43.32|b|70|9|https://www.treccani.it/enciclopedia/siena_(Enciclopedia-Italiana)/
 Singapore|103.85|1.29|f|1819|9|https://www.encyclopedia.com/places/asia/malaysia-and-singapore-political-geography/singapore
 Sitka|224.67|57.05|f|1799|9|https://www.encyclopedia.com/places/united-states-and-canada/us-political-geography/sitka
 Spanish Town|-76.96|18.00|f|1534|9|https://www.encyclopedia.com/places/latin-america-and-caribbean/caribbean-political-geography/jamaica
@@ -92,10 +122,18 @@ St Augustine|-81.31|29.90|f|1565|9|https://www.encyclopedia.com/places/united-st
 Suceava|26.26|47.64|m|1388|9|https://www.treccani.it/enciclopedia/suceava_(Enciclopedia-Italiana)/
 Surat|72.82|21.20|f|1200|7|https://www.treccani.it/enciclopedia/surat/
 Swansea|-3.94|51.62|f|1099|9|https://www.treccani.it/enciclopedia/swansea_(Enciclopedia-Italiana)/
+Tbilisi|44.79|41.69|f|500|7|https://www.treccani.it/enciclopedia/tiflis_(Enciclopedia-Italiana)/
+Teotihuacan|-98.84|19.69|b|-100|9c|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/teotihuacan
 Texcoco|-98.88|19.51|f|1300|7|https://www.treccani.it/enciclopedia/texcoco_(Enciclopedia-Italiana)/
 Thamugadi|6.47|35.49|f|100|9|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/timgad
 Timbuktu|-3.01|16.77|f|1100|7c|https://www.treccani.it/enciclopedia/timbuctu/
+Toledo|-4.02|39.86|b|-192|9|https://www.treccani.it/enciclopedia/toledo_(Enciclopedia-Italiana)/
 Toronto (York)|-79.38|43.65|f|1793|9|https://www.treccani.it/enciclopedia/toronto_(Enciclopedia-Italiana)/
+Uppsala|17.64|59.86|b|1300|7|https://www.treccani.it/enciclopedia/uppsala/
+Varanasi|83.01|25.31|f|-800|7c|https://www.encyclopedia.com/places/asia/indian-political-geography/varanasi
+Vienna|16.37|48.21|m|881|9|https://www.treccani.it/enciclopedia/vienna_(Enciclopedia-Italiana)/
+Warsaw|21.01|52.25|m|1224|9|https://www.treccani.it/enciclopedia/varsavia_(Enciclopedia-Italiana)/
 Wilmington|-77.94|34.23|f|1739|9|https://www.encyclopedia.com/places/united-states-and-canada/us-political-geography/wilmington
+Xi’an (Jingzhao)|108.94|34.27|f|-206|9c|https://www.treccani.it/enciclopedia/xi-an/
 Zacatecas|-102.57|22.78|f|1546|9|https://www.encyclopedia.com/places/latin-america-and-caribbean/mexican-political-geography/zacatecas
 ’s-Hertogenbosch|5.30|51.69|r|1184|9|https://www.encyclopedia.com/places/britain-ireland-france-and-low-countries/benelux-political-geography/s-hertogenbosch
