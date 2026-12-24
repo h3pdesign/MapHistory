@@ -22,6 +22,8 @@ export function siteMap(draw,folder){
   function load(){
     return loading??=read(folder+'/map').then(data=>{
       map={
+        // A map with many places can show them earlier.
+        steps:data.steps||steps,
         ...layers(data,1),
         places:data.places.map(([rank,lon,lat,name,other,kind])=>({rank,name,other,kind,points:[lon,lat]})),
         regions:data.regions.map(([rank,lon,lat,name,other])=>({rank,name:name.toUpperCase(),other,points:[lon,lat]}))
@@ -158,7 +160,7 @@ export function siteMap(draw,folder){
     area(true)
     area(false)
     for(const p of map.places){
-      if(size<steps[p.rank]||!spot(p,4))continue
+      if(size<map.steps[p.rank]||!spot(p,4))continue
       // Ground plans replace the symbols of single monuments.
       if(size>9000&&'ptnzb'.includes(p.kind))continue
       const [x,y]=at,r=[4,3.4,3,2.6,2.2][p.rank]
