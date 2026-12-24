@@ -34,11 +34,13 @@ export function empireMap(draw,folder,usual,look=byzantine){
   let map,detail,loading,wanted=false
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
+      // Outlines shared by several periods stand in a list, and the realms hold their numbers.
+      const shared=data.shapes?.map(r=>shape(r,100))
       map={
         land:data.land.map(r=>shape(r,1000)),
         periods:data.periods.map(p=>({...p,
           realms:p.realms.map(([en,de,lon,lat,kind,tint,rings])=>{
-            const shapes=rings.map(r=>shape(r,1000))
+            const shapes=rings.map(r=>shared?shared[r]:shape(r,1000))
             return {name:[en,de],kind,tint,rings:shapes,points:[lon,lat],reach:Math.max(0,...shapes.map(r=>r.reach))}
           }),
           provinces:p.provinces.map(([en,de,lon,lat])=>({name:[en,de],points:[lon,lat]}))
