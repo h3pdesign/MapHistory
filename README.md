@@ -92,6 +92,16 @@ The areas are the provinces of 200, divided where older borders ran through them
 
 Borders are general and small lordships are missing. The named routes follow the shortest way along these roads between stops set by hand, with straight lines across gaps such as the Gotthard. Main towns, their notes and the passes were listed by hand. `scripts/medieval.py` rebuilds the files and describes its inputs.
 
+### Byzantium and the Ottoman Empire
+
+**330–1453 · Byzantine Empire** and **1299–1699 · Ottoman Empire** each have a map that follows the timeline. Buttons choose one of 26 dates between 390 and 1699. The map then shows the borders of that time, the neighbours, the successor and crusader states after 1204 and the lands that paid tribute to the sultan. Towns carry their Greek and Turkish names. Arrows show 65 routes in 22 campaigns, from Belisarius in Africa in 533 to the relief of Vienna in 1683.
+
+**Plan of Constantinople** opens the city itself: the land and sea walls with their gates, the first wall of Constantine, the main streets and forums, the Hippodrome, the Great Palace, the harbours, the chain across the Golden Horn, and the churches and mosques that still stand. About 185 new events cover the founding, the sieges, the Fourth Crusade, the fall in 1453 and the Ottoman advance to Vienna.
+
+Sources: borders from [Cliopatria](https://zenodo.org/records/24518977) (CC BY 4.0), coasts from [Natural Earth](https://www.naturalearthdata.com/) (public domain), walls, buildings and the shoreline around Istanbul from [Overture Maps](https://overturemaps.org/) with data © OpenStreetMap contributors ([ODbL](https://opendatacommons.org/licenses/odbl/)). `public/constantinople` is available under the ODbL too. The events name their own sources: World History Encyclopedia, UNESCO, the Vienna city archive's history wiki, Treccani, Larousse, and the reference works at Encyclopedia.com.
+
+Borders are approximate and stand for a longer time than the year on the button. The source gives the Ottomans eastern Anatolia too early, so their land before 1395 is cut off there. The lines of the sea walls, Constantine's wall, streets, forums, harbours and palace were placed by hand after standard accounts. The shore is the modern one, except for the new land at Yenikapı. Courses between the named places of a campaign are approximate, and the site of Myriokephalon is uncertain. Run `python3 scripts/empires.py SOURCES` to rebuild both maps and the plan. The Apple TV app does not draw them yet.
+
 ### American War of Independence
 
 **1775–1783 · American War of Independence** appears by itself when you choose that region. It shows the thirteen colonies, the British provinces around them, the main towns and forts, and the Line of 1763, beyond which colonists were not to settle. Land the colonies claimed west of it is paler. The region has 89 events from the Boston Massacre to the British departure from New York, each with its source.

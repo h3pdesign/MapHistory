@@ -1,0 +1,66 @@
+GreatPalaceB 28.9786 41.005 Constantinople · Great Palace~Konstantinopel · Großer Palast
+Binbirderek 28.9738 41.0078 Constantinople · Cistern of Philoxenos~Konstantinopel · Philoxenos-Zisterne
+TheodosianWalls 28.923 41.0205 Constantinople · Theodosian Walls~Konstantinopel · Theodosianische Mauern
+GoldenHorn 28.958 41.0305 Constantinople · Golden Horn~Konstantinopel · Goldenes Horn
+BosporusB 29.03 41.045 Constantinople · Bosporus~Konstantinopel · Bosporus
+SergiusBacchus 28.9718 41.0028 Constantinople · Sergius and Bacchus~Konstantinopel · Sergios und Bakchos
+HolyApostles 28.9497 41.0197 Constantinople · Church of the Holy Apostles~Konstantinopel · Apostelkirche
+ChoraB 28.9393 41.0312 Constantinople · Chora Church~Konstantinopel · Chora-Kirche
+Blachernae 28.9405 41.0385 Constantinople · Blachernae~Konstantinopel · Blachernen
+SanVitale 12.1963 44.4205 Ravenna · San Vitale
+Sinai 33.9759 28.5559 Saint Catherine’s Monastery · Sinai~Katharinenkloster · Sinai
+CartagenaB -0.99 37.6 Cartagena
+DvinB 44.579 40.005 Dvin
+JerusalemB 35.2298 31.7784 Jerusalem · Holy Sepulchre~Jerusalem · Grabeskirche
+Phoenix655 30.4 36.2 Phoenix · Finike~Phoinix · Finike
+RomeB 12.49 41.89 Rome~Rom
+SyracuseB 15.293 37.06 Syracuse~Syrakus
+ChersonB 33.4935 44.6117 Cherson · Crimea~Cherson · Krim
+Akroinon 30.54 38.757 Akroinon · Afyonkarahisar
+Hieria 29.037 40.967 Hieria · Fenerbahçe
+Anchialos 27.64 42.56 Anchialos · Pomorie
+Vurbitsa 26.64 42.95 Varbitsa Pass~Warbiza-Pass
+Sarkel 42.25 47.7 Sarkel
+Dazimon 36.2 40.3 Dazimon
+Amorion 31.289 39.021 Amorion
+Poson 35.4 40.7 Lalakaon
+VelehradB 17.4 49.07 Great Moravia~Großmähren
+Pliska 27.132 43.388 Pliska
+Athos 24.327 40.157 Mount Athos~Berg Athos
+AthosKaryes 24.245 40.257 Mount Athos · Karyes~Berg Athos · Karyes
+TaorminaB 15.285 37.852 Taormina
+MelitenB 38.36 38.42 Melitene
+ChandaxB 25.134 35.34 Chandax · Heraklion~Chandax · Iraklio
+AleppoB 37.162 36.199 Aleppo
+TarsusB 34.895 36.917 Tarsus~Tarsos
+PreslavB 26.815 43.16 Preslav
+TrajansGate 23.92 42.355 Trajan’s Gate~Trajanstor
+Kleidion 23.02 41.36 Kleidion
+AniB 43.573 40.507 Ani
+VaspurakanB 43.34 38.5 Vaspurakan · Van
+HosiosLoukas 22.747 38.395 Hosios Loukas
+NeaMoni 26.056 38.374 Nea Moni · Chios
+Daphni 23.636 38.013 Daphni
+Manzikert 42.54 39.145 Manzikert
+BariB 16.871 41.128 Bari
+Dyrrhachion 19.445 41.312 Dyrrhachion
+PatmosB 26.547 37.309 Patmos
+Lebounion 26.1 40.75 Lebounion
+Devol 20.92 40.8 Devol
+Shaizar 36.567 35.268 Shaizar
+Myriokephalon 31.947 37.911 Myriokephalon · site uncertain~Myriokephalon · Lage unsicher
+ZaraB 15.228 44.115 Zara · Zadar
+AntiochMeander 28.55 37.875 Antioch on the Meander~Antiochia am Mäander
+Klokotnitsa 25.5 41.98 Klokotnitsa
+Pelagonia 21.34 41.03 Pelagonia
+NymphaionB 27.36 38.43 Nymphaion · Kemalpaşa
+Mystras 22.368 37.074 Mystras
+TrebizondB 39.72 41.003 Trebizond~Trapezunt
+AchaeaB 21.14 37.89 Clermont · Achaea~Clermont · Achaia
+ArtaB 20.985 39.16 Arta
+FlorenceB 11.256 43.773 Florence · Cathedral~Florenz · Dom
+FerraraB 11.62 44.835 Ferrara
+LondonB -0.1246 51.4995 London · Westminster
+ParisB 2.3376 48.86 Paris · Louvre
+Ohrid1018 20.79 41.115 Ohrid
+LyonB 4.8265 45.7605 Lyon~Lyon
