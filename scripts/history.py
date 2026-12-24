@@ -52,7 +52,10 @@ def regions(x,y,year,key):
         R=-800<=year<=600 and italy or -264<=year<=480 and 36<y<56 and x<6.6 or -146<=year<=480 and 24<=y<=56 and x<45
             or -264<=year<=-146 and key in 'Carthage GreatPlains Tunis Epidamnus Cynoscephalae Magnesia Apamea CallinicusLarissa Epirus Thermopylae'.split(),
         M=-6<=x<=36.6 and 18<=y<=45.6 and not (x>27.5 and y>41.2 or x<2.5 and y>43.2),
-        U=-25<=x<=(70 if y>50 else 45) and y<=82 and not africa and not asia)
+        U=-25<=x<=(70 if y>50 else 45) and y<=82 and not africa and not asia,
+        Y=-94.2<=x<=-85.5 and 13<=y<=22,
+        Z=-105<=x<=-93.9 and 14<=y<=23.5 and not (x>-94.2 and y<17.5),
+        I=-82<=x<=-62 and -36<=y<=2.5)
     return ''.join(k for k,inside in tests.items() if inside)
 
 def lines(pattern):
@@ -96,7 +99,7 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
         SELECT id,start_year,dates,people,title_en,title_de,expeditions.source,longitude,latitude,name_en,name_de,description_en,description_de
         FROM expeditions JOIN stops ON expedition_id=id AND sequence=1"""):
         trips.add(key)
-        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))
+        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'Z'*(key=='cortes')+'I'*(key=='pizarro')
         events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
