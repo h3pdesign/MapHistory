@@ -141,5 +141,5 @@ export function persiaMap(draw){
     host.querySelector('.campaignKey').append(note)
     explain()
   }
-  return {load,base,places,controls}
+  return {load,base,places,controls,campaigns}
 }

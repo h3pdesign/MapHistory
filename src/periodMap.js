@@ -9,7 +9,7 @@ import {begin,course,free,strength,write} from './vectorMap.js'
 // their own. The maps come from src/maps, see span, box and routes there. Only maps in view load, once
 // the timeline rests, and only the last few stay in memory.
 const REACH=200,LONG=1500,KEEP=8,PAUSE=160
-const ink={route:'#1f4a6b',halo:'#fbf5e4'},dashes={sea:[],land:[9,5],polar:[9,5],port:[1,4],river:[6,3,1,3]}
+const ink={route:'#1f4a6b',halo:'#fbf5e4'},dashes={sea:[],land:[9,5],polar:[9,5],port:[1,4],river:[6,3,1,3],air:[2,5]}
 const t=(en,de)=>language==='de'?de:en
 // A file without a span counts for a century from its year.
 export const spanOf=m=>m.span||m.area?.years||[m.year,m.year+99]
@@ -27,10 +27,10 @@ function covers(over,under){
 export function active(all,[from,to]){
   if(to-from>LONG)return []
   const years=[Math.max(from,to-REACH),to],gap=m=>Math.max(0,to-spanOf(m)[1]),full=[]
-  const found=all.filter(m=>overlaps(spanOf(m),years)).sort((a,b)=>gap(a)-gap(b))
+  const found=all.filter(m=>!m.joined&&overlaps(spanOf(m),years)).sort((a,b)=>gap(a)-gap(b))
   return found.map(map=>{
-    const whole=!full.some(other=>gap(other)<gap(map)&&covers(other,map)),[first,last]=spanOf(map)
-    if(whole)full.push(map)
+    const whole=map.over||!full.some(other=>gap(other)<gap(map)&&covers(other,map)),[first,last]=spanOf(map)
+    if(whole&&!map.over)full.push(map)
     return {map,whole,years:[Math.max(first,years[0]),Math.min(last,to)]}
   }).filter(({map,whole})=>whole||map.routes).sort((a,b)=>size(b.map)-size(a.map))
 }
@@ -108,17 +108,20 @@ export function periodMap(draw,{maps,prepare,release}){
       draw()
     }).catch(()=>{})
   }
-  const inView=(map,seen)=>{
+  const inView=(map,seen,globe)=>{
     if(!map.box)return true
     const [w,s,e,n]=map.box
-    if(!boxes.has(map.id))boxes.set(map.id,course([[w,s],[e,n]]))
+    // A box around a pole is a cap on the globe.
+    const cap=e-w===360&&Math.abs(s+n)>90
+    if(cap&&!globe)return true
+    if(!boxes.has(map.id))boxes.set(map.id,course(!cap?[[w,s],[e,n]]:s>0?[[0,s],[0,180-s]]:[[0,n],[0,-180-n]]))
     return seen(boxes.get(map.id))
   }
   // Calls run(layer,view) for every map in view that has arrived.
   function each(ctx,view,run){
     const {seen}=begin(ctx,view)
     for(const {map,whole,years} of shown){
-      if(!inView(map,seen))continue
+      if(!inView(map,seen,view.globe))continue
       let layer
       if(whole){
         layer=layers.get(map.id)

@@ -48,9 +48,31 @@ export function lanes(routes){
   })
 }
 
+// From how many pixels per degree each route shows while many campaigns share the map. The longest advance
+// of each campaign comes first, then the others, retreats last. A route waits until there is room between
+// those before it: each cell of two degrees holds one line for every 22 pixels of its width.
+export function room(campaigns){
+  const cells=new Map(),need=new Map()
+  const long=({points:p})=>{let sum=0;for(let i=2;i<p.length;i+=2)sum+=Math.hypot((p[i]-p[i-2])*Math.cos(p[i+1]*Math.PI/180),p[i+1]-p[i-1]);return sum}
+  const ranked=campaigns.flatMap(routes=>routes.map(r=>({r,long:long(r),back:Number(r.kind==='r')}))
+    .sort((a,b)=>a.back-b.back||b.long-a.long).map((item,rank)=>({...item,rank})))
+  for(const {r,rank} of ranked.sort((a,b)=>a.rank-b.rank||b.long-a.long)){
+    const touched=new Set(),p=r.points
+    for(let i=0;i<p.length;i+=2){
+      const row=Math.floor(p[i+1]/2)
+      touched.add(row*1000+Math.floor(p[i]*Math.cos((row*2+1)*Math.PI/180)/2))
+    }
+    let before=0
+    for(const cell of touched){const n=cells.get(cell)||0;before+=n;cells.set(cell,n+1)}
+    // Front lines and the main route of a campaign always show.
+    need.set(r,rank&&r.kind!=='f'?before/touched.size*11:0)
+  }
+  return need
+}
+
 // Set most to leave the map clear while more campaigns than that are visible and none is chosen.
 export function campaignMap(draw,file,most=Infinity){
-  let data,loading,focus=null,buttons=[]
+  let data,loading,focus=null,mark=()=>{},crowd=''
   const at=[0,0,0]
   function load(){
     return loading??=read('campaigns/'+file).then(({sides,campaigns,title})=>{
@@ -67,26 +89,41 @@ export function campaignMap(draw,file,most=Infinity){
     }).catch(error=>{loading=null;throw error})
   }
   // A chosen campaign stays alone on the map until the visible years change.
-  function visible(years){
+  function settle(years){
     if(focus&&years&&focus.span&&(years[0]!==focus.span[0]||years[1]!==focus.span[1]))pick(null)
+  }
+  // Campaigns shared from another file already show with that file when several maps are together.
+  function visible(years,together){
+    settle(years)
     if(focus)return [focus.campaign]
-    const all=data.campaigns.filter(c=>!years||overlaps(c.years,years))
+    const all=data.campaigns.filter(c=>!(together&&c.shared)&&(!years||overlaps(c.years,years)))
     return all.length>most?[]:all
   }
   function pick(next){
     focus=next
-    for(const b of buttons)b.setAttribute('aria-pressed',String(b.campaign===(focus?.campaign||null)))
+    mark()
   }
   const routes=(campaigns,years)=>campaigns.flatMap(c=>c.routes).filter(r=>focus||!years||overlaps(r.years,years))
   function base(ctx,view){
     if(!data)return
-    const {size,seen,place}=begin(ctx,view),campaigns=visible(view.years),solid=strength(view.alpha)
-    const calm=campaigns.length>3,width=Math.max(1.6,Math.min(4.6,1.1+Math.log2(size/5)*.75))*(calm?.72:1)
+    const {size,seen,place}=begin(ctx,view),campaigns=visible(view.years,view.together),solid=strength(view.alpha)
+    const calm=campaigns.length>3,shown=routes(campaigns,view.years),full=Math.max(1.6,Math.min(4.6,1.1+Math.log2(size/5)*.75))
+    // Many campaigns together: fine lines and few routes from afar, stronger lines and all routes close up.
+    const near=Math.max(0,Math.min(1,(size-20)/60)),fine=Math.max(1.2,Math.min(1.6,size/14)),width=calm?fine+(full*.72-fine)*near:full
+    if(calm){
+      const key=campaigns.map(c=>c.id)+'|'+view.years
+      if(key!==crowd){
+        crowd=key
+        const need=room(campaigns.map(c=>c.routes.filter(r=>shown.includes(r))))
+        for(const r of shown)r.need=need.get(r)
+      }
+    }
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    for(const r of routes(campaigns,view.years)){
+    for(const r of shown){
       r.trace=null
-      if(!seen(r))continue
+      const open=!calm||!r.need?1:Math.min(1,(size/r.need-1)*6)
+      if(open<=0||!seen(r))continue
       const v=vectors(r,view.globe),turn=place.turn?.(r),trace=[],aside=r.lane*width*1.4
       for(let i=0;i<v.length;i+=3){
         place(v,i,at,turn)
@@ -99,7 +136,7 @@ export function campaignMap(draw,file,most=Infinity){
       let bx,by
       // The arrowhead points along the last stretch of the line.
       for(let i=trace.length-2;i>=0;i--){[bx,by]=trace[i];if(Math.hypot(ex-bx,ey-by)>width*3.2)break}
-      const long=Math.hypot(ex-bx,ey-by)||1,ux=(ex-bx)/long,uy=(ey-by)/long,head=width*2.6,arrow=r.kind!=='f'
+      const long=Math.hypot(ex-bx,ey-by)||1,ux=(ex-bx)/long,uy=(ey-by)/long,head=Math.max(5,width*2.6),arrow=r.kind!=='f'
       const path=()=>{
         ctx.beginPath()
         trace.forEach(([x,y],i)=>{
@@ -109,16 +146,17 @@ export function campaignMap(draw,file,most=Infinity){
         if(arrow)ctx.lineTo(ex-ux*head*.8,ey-uy*head*.8)
       }
       const tip=grow=>{
-        const h=head+grow,b=width*1.45+grow
+        const h=head+grow,b=head*.56+grow
         ctx.beginPath()
         ctx.moveTo(ex+ux*grow,ey+uy*grow)
         ctx.lineTo(ex-ux*h-uy*b,ey-uy*h+ux*b);ctx.lineTo(ex-ux*h+uy*b,ey-uy*h-ux*b)
         ctx.closePath();ctx.fill()
       }
-      ctx.globalAlpha=solid*(calm?.8:.95)
-      ctx.strokeStyle=ctx.fillStyle=halo;ctx.lineWidth=width+(calm?1.5:2.4);ctx.setLineDash([])
+      ctx.globalAlpha=solid*open*(calm?.75+.05*near:.95)
+      ctx.strokeStyle=ctx.fillStyle=halo;ctx.lineWidth=width+(calm?1.3+.2*near:2.4);ctx.setLineDash([])
       path();ctx.stroke()
       if(arrow)tip(1.3)
+      ctx.globalAlpha=solid*open*.95
       ctx.strokeStyle=ctx.fillStyle=r.colour;ctx.lineWidth=width;ctx.setLineDash(dashes[r.kind]||[])
       path();ctx.stroke();ctx.setLineDash([])
       if(arrow)tip(0)
@@ -128,7 +166,7 @@ export function campaignMap(draw,file,most=Infinity){
   // Names and dates of the routes. Adds the space they use to boxes.
   function places(ctx,view,boxes=[]){
     if(!data)return
-    const campaigns=visible(view.years),{size}=begin(ctx,view),{w,h}=view,german=Number(language==='de')
+    const campaigns=visible(view.years,view.together),{size}=begin(ctx,view),{w,h}=view,german=Number(language==='de')
     if(!focus&&campaigns.length>3&&size<45)return
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
@@ -159,29 +197,47 @@ export function campaignMap(draw,file,most=Infinity){
     }
     ctx.restore()
   }
-  // One button for each campaign and a key to the colours.
-  function controls(host,api){
+  // One button for each campaign and a key to the colours. only lists the ids to offer. guests are pairs of
+  // another campaignMap and its ids, for a map that shows both, see romanMap.js. It must call settle() of all.
+  function controls(host,api,{only,guests=[]}={}){
     const german=Number(language==='de'),make=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text})
     const list=make('div'),key=make('div'),heading=make('div',data.title?.[german]||(german?'Feldzüge':'Campaigns'))
     heading.className='atlasHeading';list.className='campaigns';key.className='campaignKey'
-    buttons=[null,...data.campaigns].map(campaign=>{
+    const team=[self,...guests.map(([map])=>map)]
+    const offers=[[self,only],...guests].flatMap(([map,ids])=>map.campaigns(ids).map(campaign=>[campaign,map]))
+    if(guests.length)offers.sort((a,b)=>a[0].years[0]-b[0].years[0])
+    const buttons=[[null],...offers].map(([campaign,owner])=>{
       const b=make('button',campaign?campaign.name[german]:german?'Alle':'All')
       b.campaign=campaign
       b.onclick=()=>{
-        pick(null)
+        for(const map of team)map.pick(null)
         const span=campaign?api.setYears(...campaign.years):api.setYears()
-        if(campaign){pick({campaign,span});api.camera(...campaign.view)}
+        if(campaign){owner.pick({campaign,span});api.camera(...campaign.view)}
         else api.home()
         draw()
       }
       return b
     })
-    pick(focus)
+    mark=()=>{
+      const chosen=team.map(map=>map.chosen()).find(Boolean)||null
+      for(const b of buttons)b.setAttribute('aria-pressed',String(b.campaign===chosen))
+    }
+    for(const [map] of guests)map.follow(mark)
+    mark()
     list.append(...buttons)
-    key.append(...Object.values(data.sides).map(([colour,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',colour);return s}))
-    const kinds=new Set(data.campaigns.flatMap(c=>c.routes.map(r=>r.kind)))
+    const sides=offers.flatMap(([c,map])=>map.sides(c)).filter(([,name],i,all)=>all.findIndex(s=>s[1]===name)===i)
+    key.append(...sides.map(([colour,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',colour);return s}))
+    const kinds=new Set(offers.flatMap(([c])=>c.routes.map(r=>r.kind)))
     key.append(make('small',[['a','━▶ Advance','━▶ Vormarsch'],['r','╍▶ Retreat','╍▶ Rückzug'],['j','━▶ Journey or trade','━▶ Reise oder Handel'],['s','┈▶ By sea','┈▶ Zur See'],['l','━ ━▶ By air','━ ━▶ Aus der Luft'],['f','━━ Front','━━ Front']].filter(k=>kinds.has(k[0])).map(k=>k[1+german]).join('   ')))
+    if(offers.length>3)key.append(make('small',german?'Näher heran erscheinen weitere Routen.':'Zoom in to see more routes.'))
     host.append(heading,list,key)
   }
-  return {load,base,places,controls}
+  const self={
+    load,base,places,controls,settle,pick,
+    chosen:()=>focus?.campaign,
+    follow:run=>{mark=run},
+    sides:campaign=>campaign.routes.map(r=>data.sides[r.side]),
+    campaigns:ids=>data.campaigns.filter(c=>!ids||ids.includes(c.id))
+  }
+  return self
 }

@@ -4,16 +4,14 @@ import {siteMap} from './siteMap.js'
 import {language} from './i18n.js'
 
 // Byzantium and the Ottoman Empire: borders that follow the visible years, towns, a plan of
-// Constantinople and the campaigns. scripts/empires.py builds the data. The Hundred Years’ War brings its own
-// colours in `style` and has no city plan. scripts/hundred.py builds its data.
+// Constantinople and the campaigns. scripts/empires.py builds the data. Another empire gives its own
+// look: tints, names (colours of the names) and keys for its classes of realms, and main for the class
+// whose colour the provinces take. most is that of campaignMap. See src/maps/russia.js.
 const plain=['#d9c79c','#cdbd9d','#c9c3a2']
 // 1 Byzantium, 2 its successors, 3 crusader states, 4 Ottomans, 5 lands that paid them tribute.
-const byzantine={
-  city:true,
-  tints:{1:'#a3527a',2:'#c08bab',3:'#6f8fb5',4:'#4f8a5b',5:'#9dbd8c'},
+const byzantine={city:'constantinople',tints:{1:'#a3527a',2:'#c08bab',3:'#6f8fb5',4:'#4f8a5b',5:'#9dbd8c'},
   names:{1:'#6e2349',2:'#7d3f62',3:'#2f4f78',4:'#1f5230',5:'#3d6433'},
-  keys:{1:['Byzantium','Byzanz'],2:['Successor states','Nachfolgestaaten'],3:['Crusader states','Kreuzfahrerstaaten'],4:['Ottomans','Osmanen'],5:['Tributaries','Tributpflichtige']}
-}
+  keys:{1:['Byzantium','Byzanz'],2:['Successor states','Nachfolgestaaten'],3:['Crusader states','Kreuzfahrerstaaten'],4:['Ottomans','Osmanen'],5:['Tributaries','Tributpflichtige']}}
 const ink={border:'#5d4034',text:'#33211a',other:'#7a5c46',halo:'#fbf5e4',capital:'#8c2f1c'}
 // Screen pixels per degree from which each class of town appears.
 const steps=[5,13,34,75]
@@ -25,8 +23,9 @@ export function periodAt(periods,usual,years){
   return periods.findLast(p=>p.first<=years[1])||periods[0]
 }
 
-export function empireMap(draw,folder,usual,{tints,names,keys,city:plan,province=names[1]}=byzantine){
-  const at=[0,0,0],campaigns=campaignMap(draw,folder),city=plan&&siteMap(draw,'constantinople')
+export function empireMap(draw,folder,usual,look=byzantine){
+  const {tints,names,keys,main=folder==='ottoman'?4:1}=look
+  const at=[0,0,0],campaigns=campaignMap(draw,folder,look.most),city=look.city&&siteMap(draw,look.city)
   let map,detail,loading,wanted=false
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load(),city?.load()]).then(([data])=>{
@@ -39,7 +38,7 @@ export function empireMap(draw,folder,usual,{tints,names,keys,city:plan,province
           }),
           provinces:p.provinces.map(([en,de,lon,lat])=>({name:[en,de],points:[lon,lat]}))
         })),
-        places:data.places.map(([rank,lon,lat,en,de,other,anders,kind])=>({rank,kind,name:[en,de||en],other:[other,anders||other],points:[lon,lat]}))
+        places:data.places.map(([rank,lon,lat,en,de,other,anders,kind,from=-Infinity])=>({rank,kind,from,name:[en,de||en],other:[other,anders||other],points:[lon,lat]}))
       }
     }).catch(error=>{loading=null;throw error})
   }
@@ -63,7 +62,7 @@ export function empireMap(draw,folder,usual,{tints,names,keys,city:plan,province
     for(const r of size>45&&detail||map.land)if(seen(r))ring(r)
     ctx.clip('evenodd')
     // Close to the city the colour gives way to the plan.
-    const fade=city?Math.max(0,Math.min(1,1.7-near*.21)):1
+    const fade=Math.max(0,Math.min(1,1.7-near*.21))
     if(fade)for(const {kind,tint,rings} of periodAt(map.periods,usual,view.years).realms){
       const inside=rings.filter(seen)
       if(!inside.length)continue
@@ -114,7 +113,7 @@ export function empireMap(draw,folder,usual,{tints,names,keys,city:plan,province
     function towns(low,high){
       ctx.textAlign='left'
       for(const p of map.places){
-        if(p.rank<low||p.rank>high||size<steps[p.rank]||named>=150||!spot(p,4))continue
+        if(p.rank<low||p.rank>high||p.from>period.last||size<steps[p.rank]||named>=150||!spot(p,4))continue
         const [x,y]=at,r=[4.4,3.4,2.7,2.3][p.rank],type=[14,12.5,12,11.5][p.rank]
         if(!free(boxes,[x-r,y-r,x+r,y+r]))continue
         boxes.push([x-r-1,y-r-1,x+r+1,y+r+1])
@@ -146,7 +145,7 @@ export function empireMap(draw,folder,usual,{tints,names,keys,city:plan,province
         const [x,y]=at,wide=ctx.measureText(p.name[german]).width,box=[x-wide/2-2,y-8,x+wide/2+2,y+8]
         if(!free(boxes,box))continue
         boxes.push(box)
-        write(ctx,p.name[german],x,y,folder==='ottoman'?names[4]:province,ink.halo,2.6)
+        write(ctx,p.name[german],x,y,names[main],ink.halo,2.6)
       }
     }
     towns(0,0)
@@ -165,7 +164,7 @@ export function empireMap(draw,folder,usual,{tints,names,keys,city:plan,province
   // One button for each date of the borders, then the campaigns.
   function controls(host,api){
     const german=Number(language==='de'),make=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text})
-    const heading=make('div',german?'Grenzen um':'Borders around'),list=make('div'),key=make('div')
+    const heading=make('div',german?'Grenzen um':'Borders around'),list=make('div'),key=make('div'),plan=make('button',german?'Plan von Konstantinopel':'Plan of Constantinople')
     heading.className='atlasHeading';list.className='campaigns';key.className='campaignKey'
     list.append(...map.periods.map(p=>{
       const b=make('button',String(p.year))
@@ -173,11 +172,8 @@ export function empireMap(draw,folder,usual,{tints,names,keys,city:plan,province
       b.onclick=()=>{api.setYears(p.first,p.last);api.home();draw()}
       return b
     }))
-    if(city){
-      const button=make('button',german?'Plan von Konstantinopel':'Plan of Constantinople')
-      button.onclick=()=>api.camera(28.955,41.013,2600)
-      list.append(button)
-    }
+    plan.onclick=()=>api.camera(28.955,41.013,2600)
+    if(city)list.append(plan)
     const kinds=new Set(map.periods.flatMap(p=>p.realms.map(r=>r.kind)))
     key.append(...Object.entries(keys).filter(([k])=>kinds.has(Number(k))).map(([k,label])=>{const s=make('span',label[german]);s.style.setProperty('--tone',tints[k]);return s}))
     host.append(heading,list,key)

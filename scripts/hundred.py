@@ -19,7 +19,8 @@ from shapely.geometry import LineString,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
 
 root=Path(__file__).resolve().parents[1]
-WINDOW=box(-11,41.5,10,59)
+# Wide enough that the neighbours end at their own borders.
+WINDOW=box(-11,35.8,20,59.5)
 # Year of the borders and the first and last year for which they are shown.
 PERIODS=[(1337,1337,1346),(1347,1347,1359),(1360,1360,1371),(1380,1372,1383),(1400,1384,1416),(1419,1417,1419),
          (1422,1420,1424),(1429,1425,1429),(1430,1430,1435),(1444,1436,1449),(1453,1450,1453)]
@@ -58,9 +59,9 @@ OTHERS=[('Holy Roman Empire','Heiliges Römisches Reich','54 55 57 67 68 88 90 5
 # Outside France: pattern in the source, English and German name and class.
 JOIN=[('Kingdom of England','England','England',1),('Duchy of Burgundy','Burgundy','Burgund',3),('County of Flanders','Flanders','Flandern',0),
       ('Kingdom of Scotland','Scotland','Schottland',0),('Kingdom of Navarre','Navarre','Navarra',0),('Swiss','Swiss Confederation','Eidgenossenschaft',0),
-      ('Savoy','Savoy','Savoyen',0),('Aragon|Majorca|Ampuria|Urgell','Aragon','Aragón',0),('Castile','Castile','Kastilien',0),('Portugal','Portugal','Portugal',0),
+      ('Savoy','Savoy','Savoyen',0),('^Crown of Aragon|Kingdom of (Aragon|Majorca)|Ampuria|Urgell','Aragon','Aragón',0),('Castile','Castile','Kastilien',0),('Portugal','Portugal','Portugal',0),
       ('Genoa','Genoa','Genua',0),('Milan','Milan','Mailand',0),('Venice','Venice','Venedig',0),('Denmark|Kalmar','Denmark','Dänemark',0),
-      ('Empire Minor|Luxembourg|Holland|Brabant|Trier|Ascania|Habsburg|Bavaria|Lorraine|Arles','Holy Roman Empire','Heiliges Römisches Reich',0)]
+      ('Empire Minor|Luxembourg|Holland|Brabant|Trier|Ascania|Habsburg|Bavaria|Bohemia|Lorraine|Arles','Holy Roman Empire','Heiliges Römisches Reich',0)]
 # Shown as names only: first and last year, English, German, position.
 PROVINCES='''1337|1453|Normandy|Normandie|0.1,49.0
 1337|1453|Champagne|Champagne|4.3,48.75
@@ -242,6 +243,8 @@ def period(year,first,last,land,coast,near,kingdom,units,features):
         if not label:continue
         area=shapely.make_valid(shape(g)).intersection(WINDOW)
         if label[0]=='England':area=area.intersection(box(-11,49.85,1.9,59))
+        if 'Habsburg' in p['Name']:area=area.intersection(box(-11,35,17,60)) # without Hungary
+        if label[0]=='Denmark':area=area.intersection(box(7.5,54.3,16,57.9))
         if label[0]=='Flanders' and year>=1384:label=('Burgundy','Burgund',3)
         abroad.append((label,area))
         # The valley of Lower Navarre lies in today's district of Bayonne.
@@ -290,7 +293,7 @@ def period(year,first,last,land,coast,near,kingdom,units,features):
         shown=max(parts(area.intersection(land)),key=lambda p:p.area,default=None)
         if shown is None:continue
         spot=shapely.maximum_inscribed_circle(shown.simplify(.05),tolerance=.1).coords[0]
-        rows.append([en,de,round(spot[0],2),round(spot[1],2),kind,shade,rings(area,.004,1000,.0015)])
+        rows.append([en,de,round(spot[0],2),round(spot[1],2),kind,shade,rings(area,.006,1000,.0015)])
     rows.sort(key=lambda r:r[4])
     names=[[en,de,*map(float,where.split(','))] for a,b,en,de,where in (l.split('|') for l in PROVINCES.splitlines()) if int(a)<=year<=int(b)]
     print(year,[r[0] for r in rows],flush=True)

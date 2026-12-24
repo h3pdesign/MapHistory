@@ -1,0 +1,87 @@
+FrrReveillon 2.3850 48.8515 Paris · Faubourg Saint-Antoine
+FrrMenusPlaisirs 2.1375 48.7995 Versailles · Menus-Plaisirs
+FrrTennisCourt 2.1238 48.8007 Versailles · Tennis Court~Versailles · Ballhaus
+FrrPalaisRoyal 2.3376 48.8649 Paris · Palais-Royal
+FrrHotelDeVille 2.3524 48.8564 Paris · Town Hall~Paris · Rathaus
+FrrMacon 4.832 46.306 Mâcon
+FrrCordeliers 2.3406 48.8509 Paris · Cordeliers
+FrrJacobins 2.3313 48.8667 Paris · Jacobins~Paris · Jakobinerklub
+FrrManege 2.3283 48.8651 Paris · Salle du Manège
+FrrNimes 4.360 43.837 Nîmes
+FrrChampDeMars 2.2985 48.8556 Paris · Champ de Mars~Paris · Marsfeld
+FrrNancy 6.184 48.692 Nancy
+FrrVarennes 5.034 49.227 Varennes-en-Argonne
+FrrCapHaitien -72.204 19.757 Cap-Français · Cap-Haïtien
+FrrPillnitz 13.870 51.009 Pillnitz
+FrrTheatreFrancais 2.3388 48.8496 Paris · Odéon
+FrrBrest -4.495 48.381 Brest
+FrrPlaceDeGreve 2.3513 48.8567 Paris · Place de Grève
+FrrStrasbourg 7.746 48.582 Strasbourg~Straßburg
+FrrBaisieux 3.254 50.608 Baisieux
+FrrTuileries 2.3307 48.8625 Paris · Tuileries~Paris · Tuilerien
+FrrKoblenz 7.599 50.360 Koblenz
+FrrLongwy 5.767 49.520 Longwy
+FrrVerdun 5.383 49.160 Verdun
+FrrAbbaye 2.3352 48.8535 Paris · Abbaye prison~Paris · Gefängnis Abbaye
+FrrLaForce 2.3611 48.8563 Paris · La Force prison~Paris · Gefängnis La Force
+FrrValmy 4.767 49.081 Valmy
+FrrLille 3.064 50.637 Lille
+FrrMainz 8.271 49.999 Mainz
+FrrJemappes 3.890 50.450 Jemappes
+FrrChambery 5.920 45.566 Chambéry
+FrrAldenhoven 6.283 50.897 Aldenhoven
+FrrPalaisJustice 2.3458 48.8559 Paris · Palace of Justice~Paris · Justizpalast
+FrrCholet -0.879 47.060 Cholet
+FrrNeerwinden 5.050 50.767 Neerwinden
+FrrSaintAmand 3.428 50.448 Saint-Amand-les-Eaux
+FrrFamars 3.519 50.318 Famars
+FrrSaumur -0.077 47.260 Saumur
+FrrNantes -1.554 47.218 Nantes
+FrrCaen -0.370 49.182 Caen
+FrrMaratHouse 2.3407 48.8513 Paris · Marat’s house~Paris · Marats Wohnung
+FrrPerpignan 2.895 42.699 Perpignan
+FrrValenciennes 3.523 50.357 Valenciennes
+FrrToulon 5.930 43.117 Toulon
+FrrHondschoote 2.585 50.980 Hondschoote
+FrrPirmasens 7.605 49.201 Pirmasens
+FrrPeyrestortes 2.851 42.755 Peyrestortes
+FrrLyon 4.835 45.767 Lyon
+FrrWissembourg 7.944 49.037 Wissembourg~Weißenburg
+FrrGeisberg 7.954 49.014 Geisberg
+FrrWattignies 4.013 50.205 Wattignies
+FrrGranville -1.597 48.838 Granville
+FrrKaiserslautern 7.769 49.444 Kaiserslautern
+FrrLeMans 0.199 48.008 Le Mans
+FrrSavenay -1.942 47.361 Savenay
+FrrLesLucs -1.493 46.844 Les Lucs-sur-Boulogne
+FrrKrakow 19.937 50.062 Kraków · Market Square~Krakau · Hauptmarkt
+FrrLeBoulou 2.831 42.524 Le Boulou
+FrrPortDePaix -72.833 19.939 Port-de-Paix
+FrrTourcoing 3.161 50.724 Tourcoing
+FrrFleurus 4.551 50.483 Fleurus
+FrrPlaceNation 2.3958 48.8483 Paris · Place du Trône
+FrrOurthe 5.660 50.507 Sprimont
+FrrRoer 6.420 50.860 Rur
+FrrArtsMetiers 2.3552 48.8661 Paris · Conservatoire des arts et métiers
+FrrFigueras 2.961 42.267 Figueres
+FrrDenHelder 4.760 52.959 Den Helder
+FrrLaJaunaye -1.505 47.155 La Jaunaye
+FrrBasel 7.588 47.556 Basel
+FrrTheHague 4.313 52.080 The Hague~Den Haag
+FrrTemple 2.3611 48.8643 Paris · Temple
+FrrQuiberon -3.121 47.502 Quiberon
+FrrHeidelberg 8.683 49.428 Handschuhsheim
+FrrSaintRoch 2.3326 48.8653 Paris · Saint-Roch
+FrrLuxembourg 2.3372 48.8484 Paris · Luxembourg Palace~Paris · Palais du Luxembourg
+FrrGrenelle 2.3000 48.8500 Paris · Grenelle
+FrrBantryBay -9.62 51.66 Bantry Bay~Bucht von Bantry
+FrrMilan 9.180 45.470 Milan~Mailand
+FrrWetzlar 8.500 50.555 Wetzlar
+FrrRastatt 8.204 48.858 Rastatt
+FrrRome 12.483 41.893 Rome · Capitol~Rom · Kapitol
+FrrBern 7.448 46.948 Bern
+FrrCastlebar -9.299 53.855 Castlebar
+FrrNaples 14.2525 40.8384 Naples · Castel Nuovo~Neapel · Castel Nuovo
+FrrNaplesMarket 14.267 40.847 Naples · Piazza Mercato~Neapel · Piazza Mercato
+FrrValence 4.892 44.933 Valence
+FrrSaintCloud 2.2180 48.8385 Saint-Cloud

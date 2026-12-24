@@ -8,48 +8,127 @@ import {language} from './i18n.js'
 //   tints     colours
 //   states    [English name, German name, longitude, latitude, tint], in which an empty name stays unnamed
 //   shapes    [state, pale, rings], points in 1/1000 of a degree (detail: 1/10000), each from the one before.
-//             Pale marks land that the state lost in the war
+//             Pale marks land that the state lost in the war. First and last year can follow, if the
+//             borders change
+//   arcs      optional lines that several shapes share. Rings then are lists of their numbers, ~n for
+//             line n backwards
+//   periods   optional [first year, English name, German name] for a button for each set of borders
 //   lands     [English name, German name, longitude, latitude] of regions, written small. A second line follows ' · '
 //   places    [rank 0-3, longitude, latitude, English name, German name, c town or f fort]
 // scripts/northern.py is an example that builds these files.
+// Borders that follow the timeline: map.json has, in place of states, shapes and lands,
+//   stages    [year of the borders, first and last year, English name, German name]
+//   usual     year of the stage shown while all of them are visible
+//   own       number of the first tints that belong to the country itself. Together with other maps only its lands show
+// and each stage its own files, such as 1766.json and 1766-detail.json. Then a place can end with its first
+// year on the map. scripts/prussia.py is an example.
 const ink={border:'#5d4034',text:'#33211a',state:'#6b2f20',land:'#4d4a6b',halo:'#fbf5e4'}
 // Screen pixels per degree from which each class of town appears.
 const steps=[7,17,34,70]
 const serif='Georgia,"Times New Roman",serif'
-export function realmsMap(draw,folder){
-  const at=[0,0,0],campaigns=campaignMap(draw,folder)
-  let map,detail,loading,wanted=false
-  const shapes=(data,unit)=>data.shapes.map(([state,pale,rings])=>({state,pale,rings:rings.map(r=>shape(r,unit))}))
+// Puts the lines of a ring together, each point as the step from the one before.
+export function joinArcs(arcs,ring){
+  const out=[]
+  let x=0,y=0
+  ring.forEach((n,k)=>{
+    const steps=arcs[n<0?~n:n],points=[]
+    for(let i=0,a=0,b=0;i<steps.length;i+=2)points.push([a+=steps[i],b+=steps[i+1]])
+    if(n<0)points.reverse()
+    // Each line starts at the end of the one before.
+    for(const [a,b] of k?points.slice(1):points){out.push(a-x,b-y);x=a;y=b}
+  })
+  return out
+}
+// The stage in which the last visible year falls.
+export function stageAt(stages,usual,years){
+  if(!years||years[0]<=stages[0][1]&&years[1]>=stages.at(-1)[1])return stages.find(s=>s[0]===usual)
+  return stages.findLast(s=>s[1]<=years[1])||stages[0]
+}
+// Set most to hide the routes while more campaigns than that are visible, see campaignMap.
+export function realmsMap(draw,folder,most){
+  const at=[0,0,0],campaigns=campaignMap(draw,folder,most)
+  const sheets=new Map()
+  let map,sheet,loading,buttons=[]
+  function shapes(data,unit){
+    const made=new Map()
+    // A ring that stays the same for several periods is made only once.
+    const ring=r=>{
+      if(!data.arcs)return shape(r,unit)
+      const key=r.join()
+      if(!made.has(key))made.set(key,shape(joinArcs(data.arcs,r),unit))
+      return made.get(key)
+    }
+    return data.shapes.map(([state,pale,rings,first,last])=>({state,pale,first,last,rings:rings.map(ring)}))
+  }
+  function unfold(data){
+    const own={
+      shapes:shapes(data,1000),
+      states:data.states.map(([en,de,lon,lat,tint])=>({name:[en,de],tint,points:[lon,lat],reach:0})),
+      lands:data.lands.map(([en,de,lon,lat])=>({name:[en,de],points:[lon,lat]}))
+    }
+    for(const s of own.shapes)own.states[s.state].reach=Math.max(own.states[s.state].reach,...s.rings.map(r=>r.reach))
+    return own
+  }
+  // The borders of a stage load once. Until then those before stay on the map.
+  function open(year){
+    if(!sheets.has(year))sheets.set(year,read(folder+'/'+year).then(data=>Object.assign(unfold(data),{file:year+'-detail'})).catch(error=>{sheets.delete(year);throw error}))
+    return sheets.get(year)
+  }
+  // The borders of the last visible year, or the last borders of all.
+  const current=(list,years)=>{
+    if(!map.periods)return list
+    const year=Math.max(map.periods[0].first,Math.min(map.periods.at(-1).last,years?.[1]??Infinity))
+    return list.filter(s=>s.first<=year&&s.last>=year)
+  }
   function load(){
-    return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
-      map={
-        tints:data.tints,shapes:shapes(data,1000),
-        states:data.states.map(([en,de,lon,lat,tint])=>({name:[en,de],tint,points:[lon,lat],reach:0})),
-        lands:data.lands.map(([en,de,lon,lat])=>({name:[en,de],points:[lon,lat]})),
-        places:data.places.map(([rank,lon,lat,en,de,kind])=>({rank,name:[en,de],kind,points:[lon,lat]}))
+    return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(async([data])=>{
+      const own={
+        tints:data.tints,stages:data.stages,usual:data.usual,own:data.own,
+        places:data.places.map(([rank,lon,lat,en,de,kind,since=-Infinity])=>({rank,name:[en,de],kind,since,points:[lon,lat]}))
       }
-      for(const s of map.shapes)map.states[s.state].reach=Math.max(map.states[s.state].reach,...s.rings.map(r=>r.reach))
+      sheet=data.stages?await open(data.usual):Object.assign(unfold(data),{file:'detail'})
+      sheet.year=data.usual
+      if(data.stages)own.buttons=data.stages.map(([year,first,last,...name])=>({year,first,last,name}))
+      if(data.periods)own.buttons=own.periods=data.periods.map(([first,en,de],i)=>({first,last:data.periods[i+1]?.[0]-1||Math.max(...sheet.shapes.map(s=>s.last)),name:[en,de]}))
+      map=own
     }).catch(error=>{loading=null;throw error})
   }
   // Fine coasts follow once the overview would look angular.
-  function refine(){
-    if(wanted)return
-    wanted=true
-    read(folder+'/detail').then(data=>{detail=shapes(data,10000);draw()}).catch(()=>{wanted=false})
+  function refine(own){
+    if(own.wanted)return
+    own.wanted=true
+    read(folder+'/'+own.file).then(data=>{own.detail=shapes(data,10000);draw()}).catch(()=>{own.wanted=false})
   }
+  let next
+  function choose(years){
+    if(!map.stages)return
+    const year=stageAt(map.stages,map.usual,years)[0]
+    for(const b of buttons)b.setAttribute('aria-pressed',String(b.year===year))
+    if(next===year||next===undefined&&sheet.year===year)return
+    next=year
+    open(year).then(own=>{
+      own.year=year
+      if(next!==year)return
+      sheet=own
+      draw()
+    }).catch(()=>{if(next===year)next=undefined})
+  }
+  const shown=(state,view)=>!view.together||!map.own||state.tint<map.own
   function base(ctx,view){
     if(!map)return
+    choose(view.years)
     const {size,seen,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha)
-    if(size>45)refine()
+    if(size>45)refine(sheet)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    for(const {state,pale,rings} of size>45&&detail||map.shapes){
+    for(const {state,pale,rings} of current(size>45&&sheet.detail||sheet.shapes,view.years)){
+      if(!shown(sheet.states[state],view))continue
       const near=rings.filter(seen)
       if(!near.length)continue
       ctx.beginPath()
       near.forEach(ring)
       ctx.globalAlpha=alpha*.3;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
-      ctx.globalAlpha=alpha*(pale?.36:.72);ctx.fillStyle=map.tints[map.states[state].tint];ctx.fill('evenodd')
+      ctx.globalAlpha=alpha*(pale?.36:.72);ctx.fillStyle=map.tints[sheet.states[state].tint];ctx.fill('evenodd')
       ctx.globalAlpha=solid*.55;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
     }
     ctx.restore()
@@ -58,6 +137,7 @@ export function realmsMap(draw,folder){
   function places(ctx,view,boxes=[]){
     if(!map)return
     const {size,place}=begin(ctx,view),{globe,w,h}=view,taken=boxes,german=Number(language==='de')
+    const last=!map.stages||sheet.year===map.usual?Infinity:view.years?.[1]??Infinity
     campaigns.places(ctx,view,taken)
     const spot=(p,edge)=>{
       place(vectors(p,globe),0,at)
@@ -70,7 +150,7 @@ export function realmsMap(draw,folder){
     function towns(low,high){
       ctx.textAlign='left'
       for(const p of map.places){
-        if(p.rank<low||p.rank>high||size<steps[p.rank]||named>=160||!spot(p,4))continue
+        if(p.rank<low||p.rank>high||p.since>last||size<steps[p.rank]||named>=160||!spot(p,4))continue
         const [x,y]=at,r=[3.8,3.2,2.6,2.2][p.rank],type=[13,12.5,12,11.5][p.rank]
         if(!free(taken,[x-r,y-r,x+r,y+r]))continue
         taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
@@ -97,7 +177,7 @@ export function realmsMap(draw,folder){
       if('letterSpacing' in ctx)ctx.letterSpacing=letters*(state?.1:.04)+'px'
       const width=text=>ctx.measureText(text).width
       for(const p of items){
-        if(!p.name[german]||!spot(p,0))continue
+        if(!p.name[german]||view.together&&taken.named?.has(p.name[german])||!spot(p,0))continue
         const [x,y]=at,room=p.reach*size*1.2,text=p.name[german]
         const rows=!state?text.split(' · '):width(text.toUpperCase())>room*.8?text.toUpperCase().split(' '):[text.toUpperCase()]
         const wide=Math.max(...rows.map(width)),tall=rows.length*letters*1.15
@@ -106,6 +186,8 @@ export function realmsMap(draw,folder){
           const top=y+shift*letters-tall/2,area=[x-wide/2-2,top,x+wide/2+2,top+tall]
           if(!free(taken,area))continue
           taken.push(area)
+          // Two maps of the same years can name the same state.
+          if(view.together)(taken.named??=new Set()).add(p.name[german])
           rows.forEach((row,i)=>write(ctx,row,x,top+(i+.5)*letters*1.15,colour,ink.halo,2.5))
           break
         }
@@ -113,11 +195,29 @@ export function realmsMap(draw,folder){
       if('letterSpacing' in ctx)ctx.letterSpacing='0px'
     }
     const letters=Math.min(20,8.5+Math.max(0,Math.log2(size/8))*2.4)
+    const drawn=new Set(current(sheet.shapes,view.years).map(s=>s.state)),states=sheet.states.filter((s,i)=>drawn.has(i)&&shown(s,view))
     towns(0,0)
-    if(size>5&&size<500)names(map.states,600,letters,ink.state,true)
-    if(size>20&&size<400)names(map.lands,'italic 500',letters*.85,ink.land,false)
+    if(size>5&&size<500)names(states,600,letters,ink.state,true)
+    if(size>20&&size<400)names(sheet.lands,'italic 500',letters*.85,ink.land,false)
     towns(1,3)
     ctx.restore()
   }
-  return {load,base,places,controls:campaigns.controls}
+  // One button for each set of borders, then the campaigns.
+  function controls(host,api){
+    if(map?.buttons){
+      const german=Number(language==='de'),make=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text})
+      const heading=make('div',german?'Grenzen':'Borders'),list=make('div','')
+      heading.className='atlasHeading';list.className='campaigns'
+      buttons=map.buttons.map(({year,first,last,name})=>{
+        const b=make('button',first+' · '+name[german])
+        b.year=year
+        b.onclick=()=>{api.setYears(first,last);api.home();draw()}
+        return b
+      })
+      list.append(...buttons)
+      host.append(heading,list)
+    }
+    campaigns.controls(host,api)
+  }
+  return {load,base,places,controls}
 }

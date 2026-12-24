@@ -1,8 +1,10 @@
 """Rebuild History of the World. Use --vision PATH to refresh dated source links."""
 import argparse
 import json
+import re
 import sqlite3
 import tempfile
+from itertools import accumulate
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -13,8 +15,9 @@ INDEX,NOTES = 2048,64
 # Napoleonic wars, American War of Independence, First and Second World War,
 # Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
 # Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
-# Seven Years' War, Denmark. 6, 8 and 9 are free. Small letters: h Hundred Years' War.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689h'
+# Seven Years' War, French Revolution (0), Denmark (6), Louis XIV (8). 9 marks inventions. Small letters: r Russian Empire, g Britain and Scotland, p Prussia,
+# a Arctic, s Antarctica, h Hundred Years' War.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpash'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -64,6 +67,8 @@ def regions(x,y,year,key):
         I=-82<=x<=-62 and -36<=y<=2.5,
         P=-560<=year<=-30 and (26<=x<=80 and 22<=y<=43 or -500<=year<=-478 and x>=22 and 37<=y<=41.5
             or -360<=year<=-336 and key in 'Pella Aigai Chaeronea'.split() or -335<=year<=-30 and 20<=x<26 and 21<=y<=42),
+        a=y>=66,
+        s=y<=-60 or y<=-53 and -50<=x<=-20,
         # Denmark within its medieval borders, with Schleswig and Scania.
         **{'6':8<=x<=16 and 54.45<=y<=57.8 and not (x>11.3 and y>57.35 or x>12.9 and y>56.5)},
         D=500<=year<=1500 and -25<=x<=60 and 34.5<=y<=72 and not africa and not asia)
@@ -107,18 +112,25 @@ for line in lines('chronology*.txt'):
     events.append((year,int(when.startswith('~')),''.join(k for k in AREAS if k in groups),kind[0].lower(),level,*places[key],*text,url,credit,trip,None))
 # Each expedition starts at its first stop and keeps its route ID for the globe.
 trips=set()
+ARCTIC='pytheas viking-ottar viking-erik vinland frobisher barentsz hudson dezhnev bering franklin rae greenland gjoa willoughby baffin parry ross-boothia mcclure payer nares vega jeannette greely fram sverdrup toll vilkitsky maud st-roch norge nautilus'.split()
+ANTARCTIC='resolution mawson bellingshausen weddell biscoe durville wilkes ross-antarctic belgica borchgrevink scott-discovery drygalski nordenskjold scotia charcot charcot-2 nimrod shirase filchner ross-sea'.split()
 with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?mode=ro',uri=True) as archive:
     for key,year,dates,people,en,de,url,x,y,place,ort,note,detail in archive.execute("""
         SELECT id,start_year,dates,people,title_en,title_de,expeditions.source,longitude,latitude,name_en,name_de,description_en,description_de
         FROM expeditions JOIN stops ON expedition_id=id AND sequence=1"""):
         trips.add(key)
         groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'H'*(key in ('hanno','necho','colaeus','pytheas'))+'Z'*(key=='cortes')+'I'*(key=='pizarro')+'1'*(key=='shackleton')+'F'*(key in ('battuta','bruce','park','livingstone'))\
-            +'K'*(key in ('changchun','carpini','rubruck','polo','sauma','polo-return','battuta-steppe'))
+            +'a'*(key in ARCTIC)+'s'*(key in ANTARCTIC)\
+            +'r'*(key in ('nikitin','dezhnev','bering','russland','bellingshausen','toll','vilkitsky'))+'K'*(key in ('changchun','carpini','rubruck','polo','sauma','polo-return','battuta-steppe'))
         events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
 # The Napoleonic map covers Europe and the campaign in Egypt and Syria.
 for i,r in enumerate(events):
     if 1792<=r[0]<=1815 and -25<=r[5]<=45 and 22<=r[6]<=72 and 'N' not in r[2]:
         events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'N'),*r[3:])
+# The French Revolution covers Europe and the campaign in Egypt, which the Napoleonic map shares.
+for i,r in enumerate(events):
+    if 1789<=r[0]<=1799 and '0' not in r[2] and ('U' in r[2] or 'N' in r[2]):
+        events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'0'),*r[3:])
 # The Renaissance covers Europe with its journeys overseas. Regional files can add events with 5.
 for i,r in enumerate(events):
     if 1350<=r[0]<=1600 and 'U' in r[2] and '5' not in r[2]:
@@ -127,15 +139,48 @@ for i,r in enumerate(events):
 for i,r in enumerate(events):
     if 1337<=r[0]<=1453 and 'h' not in r[2] and (-5.2<=r[5]<=8.3 and 42.3<=r[6]<=51.6 or -11<=r[5]<=2 and 49.8<=r[6]<=59):
         events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'h'),*r[3:])
-# Byzantium, the Ottoman Empire and Denmark: their lands, and events elsewhere that name them.
+# Byzantium, the Ottoman Empire, Denmark and Prussia: their lands, and events elsewhere that name them.
 def concerns(r,*words):return any(w in t for t in r[9:13] for w in words)
+# Prussia: the lands of the Teutonic Order, Brandenburg and Prussia in the borders of the year, see scripts/prussia.py.
+PRUSSIAN='Prussia','Preuß','Brandenburg','Hohenzollern','Teutonic','Deutscher Orden','Deutschen Orden'
+stages=[]
+for name,first,last,*_ in json.loads((root/'public/prussia/map.json').read_text())['stages']:
+    data=json.loads((root/f'public/prussia/{name}.json').read_text())
+    rings=[]
+    for state,_,shapes in data['shapes']:
+        # Tints 0 to 4 are those of the Order, Brandenburg and Prussia.
+        if data['states'][state][4]<5:rings+=[[(x/1000,y/1000) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))] for r in shapes]
+    stages.append((first,last,rings))
+def prussian(year,x,y):
+    rings=next((s[2] for s in stages if s[0]<=year<=s[1]),[])
+    return sum((b>y)!=(d>y) and x<(c-a)*(y-b)/(d-b)+a for r in rings for (a,b),(c,d) in zip(r,r[1:]+r[:1]))%2==1
 for i,r in enumerate(events):
     add=''
     if 330<=r[0]<=1453 and (19<=r[5]<=45 and 34.5<=r[6]<=45.5 or concerns(r,'Byzant','Constantinople')):add+='B'
     if 1299<=r[0]<=1700 and (19<=r[5]<=48 and (34.5 if r[0]<1516 else 29)<=r[6]<=45.5 or concerns(r,'Ottoman','Turkish','Suleiman')):add+='3'
     # Danish history elsewhere, such as in Norway, Estonia or England.
     if r[0]>=500 and concerns(r,'Danish','Denmark','Danes','Cnut','Christian IV','Jutland','Greenland'):add+='6'
+    if 1226<=r[0]<=1947 and r[3]!='x' and (concerns(r,*PRUSSIAN) or prussian(r[0],r[5],r[6])):add+='p'
     if set(add)-set(r[2]):events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+add),*r[3:])
+# Britain and Ireland, without the coast of France. Regional files can add events elsewhere with g.
+for i,r in enumerate(events):
+    if -11<=r[5]<=2 and 49.8<=r[6]<=61.5 and not (r[6]<50.3 and r[5]>-.5 or r[5]>1.55 and r[6]<51.1) and 'g' not in r[2]:
+        events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'g'),*r[3:])
+# France under Louis XIV with the neighbours that he fought. Regional files can add events with 8.
+for i,r in enumerate(events):
+    if 1643<=r[0]<=1715 and '8' not in r[2] and (-5<=r[5]<=7 and 42.3<=r[6]<=51.2 and not (r[5]<1.6 and r[6]>50) or concerns(r,'Louis XIV','Turenne','Condé','France','French')):
+        events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'8'),*r[3:])
+# Russian history in all themes: Muscovy and the empire within the borders that they then had, and events
+# anywhere, also of Kievan Rus and the Soviet Union, that name Russia or its cities.
+russian=re.compile(r"\bRussia|\bRus\b|Muscov|Moscow|\btsar|Soviet|\bS(?:ain)?t\.? Petersburg|Petrograd|Leningrad|Novgorod|Siberia|Potemkin|Suvorov|Kutuzov|Red Army",re.I)
+# Battles of the war of 1813 and 1814 in which Russian corps fought.
+allied=re.compile('Lützen|Bautzen|Dresden|Katzbach|Kulm|Leipzig|Brienne|La Rothière|Craonne|Laon')
+for i,r in enumerate(events):
+    year,x,y=r[0],r[5],r[6]
+    inside=1480<=year<=1917 and (31<=x<=180 and 54.5<=y<=78 or 1654<=year and 34<=x<=60 and 49<=y<=54.5
+        or 1783<=year and 31<=x<=40 and 44.3<=y<=49 or 1721<=year and 22<=x<=31 and 56.5<=y<=60)
+    if 'r' not in r[2] and (inside or 800<=year<=1991 and russian.search(r[9]+' '+r[11])
+        or 1813<=year<=1814 and allied.search(r[9])):events[i]=(*r[:2],r[2]+'r',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)

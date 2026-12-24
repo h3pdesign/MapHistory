@@ -129,7 +129,7 @@ private struct AtlasMap: View {
                 stroke(sample.done,tour.ink,4.5)
                 stops(ctx:&ctx,projection,tour.route.stops.enumerated().map { ($1,$0<=tour.stop ? tour.ink:Color(hex:"#38515a"),$0==tour.stop) },names:true)
                 if let p=projection.point(sample.location) {
-                    let icon=sample.mode=="port" ? "anchor":["land","polar"].contains(sample.mode) ? "figure.walk":"sailboat.fill"
+                    let icon=sample.mode=="port" ? "anchor":sample.mode=="air" ? "airplane":["land","polar"].contains(sample.mode) ? "figure.walk":"sailboat.fill"
                     mark(&ctx,at:p,size:46,color:tour.ink,icon:UIImage(systemName:icon)==nil ? "sailboat.fill":icon,ring:.gold)
                 }
             }else {
