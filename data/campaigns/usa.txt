@@ -1,0 +1,148 @@
+# History of the United States: wars, trails, railways and migrations. Format in scripts/campaigns.py.
+# The Revolution, the Civil War and the World Wars are shared from their own files, the wars of Native peoples have a map of their own.
+# Routes join documented stops. Their course in between, above all on trails and at sea, is approximate.
+title | Wars and routes | Kriege und Wege
+side A | #1f5a99 | Americans | Amerikaner
+side B | #b5261e | British | Briten
+side M | #2f7a4d | Mexicans | Mexikaner
+side S | #b8790a | Spanish | Spanier
+side T | #7a5a1e | Settlers and traders | Siedler und Händler
+side R | #474044 | Railways | Eisenbahnen
+side F | #7a3f8f | African Americans | Afroamerikaner
+
++ empire/virginia
++ expansion/north
++ expansion/netherland
+= wagonroad | 1730-1810 | -81,37.8,9 | 1730–1810 Roads over the mountains | 1730–1810 Wege über die Berge
+T j 1730-1775 | Great Wagon Road to the Carolinas | Große Wagenstraße in die Carolinas | from about 1730 | ab etwa 1730 | Philadelphia -75.16,39.95; Lancaster -76.31,40.04; York -76.73,39.96; Winchester -78.16,39.19; Staunton -79.07,38.15; Roanoke -79.94,37.27; Salem -80.24,36.09; Salisbury -80.47,35.67; Camden -80.61,34.25; Augusta -81.97,33.47
+T j 1775-1810 | Wilderness Road to Kentucky | Wilderness Road nach Kentucky | from 1775 | ab 1775 | Long Island of the Holston -82.56,36.53; Cumberland Gap -83.68,36.6; Pineville -83.69,36.76; London -84.08,37.13; Boonesborough -84.27,37.9; Lexington -84.5,38.05; Louisville -85.76,38.25
+T j 1788-1810 | Settlers down the Ohio | Siedler auf dem Ohio | from 1788 | ab 1788 | Pittsburgh -80.01,40.44; Wheeling -80.72,40.07; Marietta -81.45,39.42; Cincinnati -84.51,39.1; Louisville -85.76,38.26; Shawneetown -88.19,37.7
++ sevenyears/ohio
++ sevenyears/lakes
++ sevenyears/canada
++ revolution/boston
++ revolution/canada
++ revolution/newyork
++ revolution/trenton
++ revolution/saratoga
++ revolution/philadelphia
++ revolution/west
++ revolution/south
++ revolution/carolinas
++ revolution/yorktown
++ revolution/gulf
+= barbary | 1801-1805 | 12,35.5,6 | 1801–05 War with Tripoli | 1801–05 Krieg mit Tripolis
+A s 1803-1804 | Preble’s squadron to Tripoli | Prebles Geschwader nach Tripolis | Sep 1803–Aug 1804 | Sept. 1803–Aug. 1804 | Gibraltar -5.4,36.1; Tangier -5.8,35.85; Algiers 3.1,36.85; Syracuse 15.3,37.05; Tripoli 13.18,32.95
+A a 1805 | Eaton’s march to Derna | Eatons Marsch nach Derna | March–Apr 1805 | März–April 1805 | Alexandria 29.9,31.18; El Alamein 28.95,30.83; Bomba 23.1,32.4; Derna 22.64,32.76
+= trade | 1790-1865 | -84,34.5,6 | 1790–1865 Slave trade within the country | 1790–1865 Sklavenhandel im Inland
+F j | Slave coffles from Virginia to Natchez | Sklavenkolonnen von Virginia nach Natchez | about 1800–1860 | etwa 1800–1860 | Alexandria -77.05,38.8; Fredericksburg -77.46,38.3; Charlottesville -78.48,38.03; Roanoke -79.94,37.27; Bristol -82.19,36.6; Knoxville -83.92,35.96; Nashville -86.78,36.16; Florence -87.68,34.8; Tupelo -88.7,34.26; Natchez -91.4,31.56
+F s | Slave ships from the Chesapeake to New Orleans | Sklavenschiffe von der Chesapeake Bay nach New Orleans | about 1810–1860 | etwa 1810–1860 | Baltimore -76.58,39.26; Norfolk -76.29,36.86; Key West -81.8,24.5; Mississippi delta -89.3,29.05; New Orleans -90.06,29.95
+F j | Sold down the river | Den Fluss hinab verkauft | about 1810–1860 | etwa 1810–1860 | Louisville -85.76,38.26; Paducah -88.6,37.09; Memphis -90.06,35.14; Vicksburg -90.88,32.35; Natchez -91.4,31.56; New Orleans -90.06,29.95
+= underground | 1800-1865 | -80,39.5,7 | 1800–65 Underground Railroad | 1800–65 Underground Railroad
+F j | Along the coast with Harriet Tubman | Mit Harriet Tubman die Küste entlang | 1850–1860 | 1850–1860 | Cambridge, Maryland -76.08,38.56; Camden, Delaware -75.55,39.11; Wilmington -75.55,39.74; Philadelphia -75.16,39.95; New York -74.0,40.71; Albany -73.75,42.65; Syracuse -76.15,43.05; Rochester -77.61,43.16; Niagara -79.06,43.09; St Catharines -79.24,43.16
+F j | From Kentucky over the Ohio to Lake Erie | Von Kentucky über den Ohio zum Eriesee | about 1820–1865 | etwa 1820–1865 | Maysville -83.74,38.64; Ripley -83.84,38.75; Xenia -83.93,39.68; Columbus -83.0,39.96; Oberlin -82.22,41.29; Sandusky -82.71,41.45; Amherstburg -83.11,42.1
+F j | From Missouri through Illinois to Detroit | Von Missouri durch Illinois nach Detroit | about 1830–1865 | etwa 1830–1865 | Hannibal -91.36,39.71; Quincy -91.41,39.94; Galesburg -90.37,40.95; Princeton -89.46,41.37; Chicago -87.63,41.88; Battle Creek -85.18,42.32; Detroit -83.05,42.33; Chatham -82.18,42.4
+F s | Hidden on ships to New England | Auf Schiffen versteckt nach Neuengland | about 1830–1861 | etwa 1830–1861 | Norfolk -76.29,36.86; Philadelphia -75.14,39.95; New York -74.02,40.7; New Bedford -70.92,41.63; Boston -71.05,42.36
+F j | To freedom in Mexico | In die Freiheit nach Mexiko | about 1830–1865 | etwa 1830–1865 | San Antonio -98.49,29.42; Laredo -99.5,27.51; Monterrey -100.31,25.67
++ empire/canada1812
+= sea1812 | 1812-1814 | -60,8,1.4 | 1812–14 War at sea | 1812–14 Krieg auf See
+A s 1812 | USS Constitution against Guerriere | USS Constitution gegen Guerriere | Aug 1812 | Aug. 1812 | Boston -71.0,42.35; off Nova Scotia -64,43.5; Guerriere -55.8,41.7; Boston -71.0,42.35
+A s 1812-1814 | USS Essex to the Pacific | USS Essex im Pazifik | Oct 1812–March 1814 | Okt. 1812–März 1814 | Delaware Bay -75.0,38.8; Fernando de Noronha -32.4,-3.85; Santa Catarina -48.4,-27.5; Cape Horn -67.3,-56.4; Valparaíso -71.65,-33.0; Galápagos -90.5,-0.7; Nuku Hiva -140.1,-8.95; Valparaíso -71.65,-33.0
+= chesapeake | 1813-1814 | -76.6,38.6,55 | 1813–14 Washington and Baltimore | 1813–14 Washington und Baltimore
+B s 1813 | Raids on Chesapeake Bay | Überfälle in der Chesapeake Bay | Apr–June 1813 | April–Juni 1813 | Lynnhaven Bay -76.05,36.95; Havre de Grace -76.09,39.53; Georgetown -75.89,39.37; Craney Island -76.36,36.9; Hampton -76.34,37.02
+B a 1814 | Ross marches on Washington | Ross marschiert auf Washington | 19–24 Aug 1814 | 19.–24. Aug. 1814 | Benedict -76.68,38.51; Nottingham -76.7,38.71; Upper Marlboro -76.75,38.82; Bladensburg -76.94,38.94; Washington -77.01,38.89
+B r 1814 | Return to the ships | Rückzug zu den Schiffen | 25–30 Aug 1814 | 25.–30. Aug. 1814 | Washington -77.01,38.89; Bladensburg -76.94,38.94; Upper Marlboro -76.75,38.82; Benedict -76.68,38.51
+B s 1814 | Gordon’s ships on the Potomac | Gordons Schiffe auf dem Potomac | 17–28 Aug 1814 | 17.–28. Aug. 1814 | Point Lookout -76.32,38.03; Fort Washington -77.03,38.71; Alexandria -77.04,38.8
+B s 1814 | The fleet turns to Baltimore | Die Flotte vor Baltimore | 9–14 Sep 1814 | 9.–14. Sept. 1814 | Tangier Island -75.99,37.82; Annapolis -76.4,38.95; North Point -76.44,39.2; Fort McHenry -76.57,39.25
+B a 1814 | From North Point towards Baltimore | Von North Point gegen Baltimore | 12–13 Sep 1814 | 12.–13. Sept. 1814 | North Point -76.44,39.2; Godly Wood -76.49,39.27; Hampstead Hill -76.57,39.29
+= gulf1812 | 1814-1815 | -87.5,28,8 | 1814–15 New Orleans | 1814–15 New Orleans
+A a 1814 | Jackson to Pensacola and New Orleans | Jackson nach Pensacola und New Orleans | Aug–Dec 1814 | Aug.–Dez. 1814 | Fort Jackson -86.31,32.48; Mobile -88.04,30.69; Pensacola -87.21,30.41; Mobile -88.04,30.69; New Orleans -90.06,29.95
+B s 1814 | British fleet from Jamaica | Britische Flotte von Jamaika | Nov–Dec 1814 | Nov.–Dez. 1814 | Negril Bay -78.4,18.3; Cape San Antonio -85.3,21.9; Ship Island -88.95,30.2; Lake Borgne -89.5,30.05
+B a 1814-1815 | Pakenham attacks at Chalmette | Pakenham greift bei Chalmette an | 23 Dec–8 Jan | 23. Dez.–8. Jan. | Pea Island -89.55,30.13; Villeré plantation -89.92,29.92; Chalmette -89.99,29.94
+B s 1815 | Last attack on Fort Bowyer | Letzter Angriff auf Fort Bowyer | Feb 1815 | Feb. 1815 | Ship Island -88.95,30.2; Dauphin Island -88.1,30.23; Fort Bowyer -88.02,30.23
+= roads | 1811-1860 | -83,40.5,7 | 1811–60 National Road and canals | 1811–60 National Road und Kanäle
+T j 1811-1850 | National Road | National Road | 1811–1837 | 1811–1837 | Cumberland -78.76,39.65; Uniontown -79.72,39.9; Wheeling -80.72,40.06; Columbus -83.0,39.96; Richmond, Indiana -84.89,39.83; Indianapolis -86.16,39.77; Terre Haute -87.41,39.47; Vandalia -89.09,38.96
+T j 1825-1860 | Erie Canal to the Great Lakes | Eriekanal zu den Großen Seen | from 1825 | ab 1825 | New York -74.01,40.71; Albany -73.75,42.65; Utica -75.23,43.1; Syracuse -76.15,43.05; Rochester -77.61,43.16; Buffalo -78.88,42.88
+= texas | 1835-1836 | -98,28.5,10 | 1835–36 Texas Revolution | 1835–36 Texanischer Unabhängigkeitskrieg
+M a 1836 | Santa Anna’s march through Texas | Santa Annas Marsch durch Texas | Jan–Apr 1836 | Jan.–April 1836 | San Luis Potosí -100.98,22.15; Saltillo -101.0,25.42; Monclova -101.42,26.9; Guerrero -100.38,28.31; San Antonio -98.49,29.43; Gonzales -97.45,29.5; San Felipe -96.1,29.8; Harrisburg -95.28,29.72; San Jacinto -95.08,29.75
+M a 1836 | Urrea along the coast to Goliad | Urrea an der Küste nach Goliad | Feb–March 1836 | Feb.–März 1836 | Matamoros -97.5,25.88; San Patricio -97.77,27.98; Goliad -97.38,28.65; Victoria -97.0,28.8
+A a 1836 | Houston’s retreat and victory | Houstons Rückzug und Sieg | March–Apr 1836 | März–April 1836 | Gonzales -97.45,29.5; Burnham’s Ferry -96.75,29.8; Groce’s Landing -96.05,30.03; Harrisburg -95.28,29.72; San Jacinto -95.08,29.75
+A a 1835 | Texans take San Antonio | Texaner nehmen San Antonio | Oct–Dec 1835 | Okt.–Dez. 1835 | Gonzales -97.45,29.5; Concepción -98.49,29.39; San Antonio -98.49,29.43
+= mexwar | 1846-1848 | -105,28.5,5 | 1846–48 War with Mexico | 1846–48 Krieg mit Mexiko
+A a 1846-1847 | Taylor to Monterrey and Buena Vista | Taylor nach Monterrey und Buena Vista | March 1846–Feb 1847 | März 1846–Feb. 1847 | Corpus Christi -97.4,27.8; Palo Alto -97.48,26.02; Matamoros -97.5,25.88; Camargo -98.83,26.31; Monterrey -100.31,25.67; Saltillo -101.0,25.42; Buena Vista -101.0,25.34
+A a 1846 | Kearny to Santa Fe and California | Kearny nach Santa Fe und Kalifornien | June–Dec 1846 | Juni–Dez. 1846 | Fort Leavenworth -94.92,39.35; Bent’s Fort -103.43,38.04; Las Vegas -105.22,35.59; Santa Fe -105.94,35.69; Santa Rita -108.07,32.8; Gila villages -111.98,33.17; San Pasqual -116.99,33.09; San Diego -117.16,32.72
+A a 1846-1847 | Doniphan to Chihuahua | Doniphan nach Chihuahua | Dec 1846–May 1847 | Dez. 1846–Mai 1847 | Santa Fe -105.94,35.69; Socorro -106.89,34.06; El Brazito -106.65,32.1; El Paso del Norte -106.49,31.74; Sacramento -106.17,28.85; Chihuahua -106.09,28.64; Parras -102.18,25.44; Saltillo -101.0,25.42
+A s 1847 | Scott lands at Veracruz | Scott landet in Veracruz | Feb–March 1847 | Feb.–März 1847 | Brazos Santiago -97.15,26.05; Tampico -97.7,22.25; Lobos Island -97.22,21.47; Veracruz -96.12,19.2
+A a 1847 | Scott’s march to Mexico City | Scotts Marsch nach Mexiko-Stadt | Apr–Sep 1847 | April–Sept. 1847 | Veracruz -96.14,19.19; Cerro Gordo -96.69,19.43; Xalapa -96.92,19.53; Perote -97.24,19.56; Puebla -98.2,19.04; Ayotla -98.93,19.31; Contreras -99.23,19.3; Churubusco -99.15,19.36; Chapultepec -99.18,19.42; Mexico City -99.13,19.43
+M a 1847 | Santa Anna against Taylor | Santa Anna gegen Taylor | Jan–Feb 1847 | Jan.–Feb. 1847 | San Luis Potosí -100.98,22.15; Matehuala -100.64,23.65; La Encarnación -101.0,24.6; Buena Vista -101.0,25.34
+A s 1846 | The Pacific Squadron in California | Das Pazifikgeschwader in Kalifornien | July–Aug 1846 | Juli–Aug. 1846 | Mazatlán -106.45,23.2; Monterey -121.88,36.62; San Pedro -118.26,33.72; San Diego -117.2,32.68
+= trails | 1821-1869 | -107,40,4.6 | 1821–69 Trails to the west | 1821–69 Wege in den Westen
+T j 1821-1869 | Santa Fe Trail | Santa Fe Trail | 1821–1880 | 1821–1880 | Franklin -92.75,39.01; Independence -94.42,39.09; Council Grove -96.49,38.66; Fort Larned -99.22,38.18; Bent’s Fort -103.43,38.04; Raton Pass -104.49,36.99; Fort Union -105.01,35.91; Las Vegas -105.22,35.59; Santa Fe -105.94,35.69
+T j 1841-1869 | Oregon Trail | Oregon Trail | 1841–1869 | 1841–1869 | Independence -94.42,39.09; Fort Kearny -99.0,40.65; Chimney Rock -103.35,41.7; Fort Laramie -104.55,42.21; Independence Rock -107.13,42.49; South Pass -108.9,42.36; Fort Bridger -110.39,41.32; Soda Springs -111.6,42.65; Fort Hall -112.43,43.02; Fort Boise -117.02,43.82; Whitman Mission -118.46,46.04; The Dalles -121.18,45.6; Oregon City -122.61,45.36
+T j 1841-1869 | California Trail | California Trail | 1841–1869 | 1841–1869 | Fort Hall -112.43,43.02; City of Rocks -113.7,42.08; Wells -114.96,41.11; Winnemucca -117.74,40.97; Humboldt Sink -118.6,39.95; Donner Pass -120.32,39.32; Sutter’s Fort -121.47,38.57
+T j 1846-1869 | Mormon Trail | Mormonenweg | 1846–1869 | 1846–1869 | Nauvoo -91.38,40.55; Garden Grove -93.61,40.83; Mount Pisgah -94.05,41.1; Winter Quarters -95.96,41.33; Fort Kearny -99.0,40.7; Fort Laramie -104.55,42.21; South Pass -108.9,42.36; Fort Bridger -110.39,41.32; Salt Lake City -111.89,40.76
+T j 1829-1848 | Old Spanish Trail | Alter Spanischer Weg | 1829–1848 | 1829–1848 | Santa Fe -105.94,35.69; Abiquiú -106.32,36.21; Durango -107.88,37.27; Moab -109.55,38.57; Green River -110.16,39.0; Parowan -112.83,37.84; Las Vegas, Nevada -115.14,36.18; Barstow -117.02,34.9; Los Angeles -118.24,34.05
+= goldrush | 1848-1855 | -90,8,1.3 | 1848–55 By sea to the gold | 1848–55 Übers Meer zum Gold
+T s | Round Cape Horn to San Francisco | Um Kap Hoorn nach San Francisco | from 1849 | ab 1849 | New York -73.95,40.5; Rio de Janeiro -43.1,-23.1; Cape Horn -67.3,-56.4; Valparaíso -71.7,-33.0; San Francisco -122.55,37.78
+T s | To the Isthmus of Panama | Zur Landenge von Panama | from 1849 | ab 1849 | New York -73.95,40.5; Havana -82.36,23.2; Chagres -80.0,9.35
+T s | From Panama to San Francisco | Von Panama nach San Francisco | from 1849 | ab 1849 | Panama City -79.52,8.9; Acapulco -99.92,16.8; San Diego -117.25,32.65; San Francisco -122.55,37.78
+= mail | 1857-1861 | -106,38,4.6 | 1857–61 Mail across the continent | 1857–61 Post durch den Kontinent
+T j 1860-1861 | Pony Express | Pony-Express | Apr 1860–Oct 1861 | April 1860–Okt. 1861 | St Joseph -94.85,39.76; Marysville -96.65,39.84; Fort Kearny -99.0,40.65; Julesburg -102.27,40.99; Fort Laramie -104.55,42.21; South Pass -108.9,42.36; Fort Bridger -110.39,41.32; Salt Lake City -111.89,40.76; Ruby Valley -115.51,40.06; Carson City -119.77,39.16; Placerville -120.8,38.73; Sacramento -121.49,38.58
+T j 1858-1861 | Butterfield Overland Mail | Butterfield-Postlinie | Sep 1858–March 1861 | Sept. 1858–März 1861 | Tipton -92.78,38.65; Springfield -93.29,37.21; Fort Smith -94.42,35.39; Sherman -96.61,33.64; Fort Chadbourne -100.25,32.04; El Paso -106.49,31.76; Mesilla -106.8,32.27; Tucson -110.97,32.22; Fort Yuma -114.62,32.73; Los Angeles -118.24,34.05; Fort Tejon -118.9,34.87; San Francisco -122.42,37.77
++ civilwar/manassas
++ civilwar/coast
++ civilwar/rivers
++ civilwar/west
++ civilwar/valley1862
++ civilwar/peninsula
++ civilwar/antietam
++ civilwar/kentucky
++ civilwar/fredericksburg
++ civilwar/vicksburg
++ civilwar/gettysburg
++ civilwar/chattanooga
++ civilwar/transmississippi
++ civilwar/overland
++ civilwar/valley1864
++ civilwar/atlanta
++ civilwar/tennessee
++ civilwar/sherman
++ civilwar/appomattox
+= cattle | 1866-1885 | -100.5,34.5,6.5 | 1866–85 Cattle trails | 1866–85 Viehtriebwege
+T j 1867-1885 | Chisholm Trail | Chisholm Trail | 1867–1884 | 1867–1884 | San Antonio -98.49,29.42; Austin -97.74,30.27; Waco -97.14,31.55; Fort Worth -97.33,32.76; Red River Station -97.8,33.85; Kingfisher -97.93,35.86; Wichita -97.34,37.69; Abilene -97.21,38.92
+T j 1874-1885 | Great Western Trail | Great Western Trail | 1874–1885 | 1874–1885 | Bandera -99.07,29.73; Fort Griffin -99.23,32.92; Doan’s Crossing -99.26,34.35; Dodge City -100.02,37.75; Ogallala -101.72,41.13
+T j 1866-1885 | Goodnight-Loving Trail | Goodnight-Loving Trail | from 1866 | ab 1866 | Fort Belknap -98.74,33.15; Horsehead Crossing -102.48,31.24; Fort Sumner -104.25,34.42; Pueblo -104.61,38.25; Denver -104.99,39.74; Cheyenne -104.82,41.14
+= rails | 1863-1893 | -104,41,4.4 | 1863–93 Railways to the Pacific | 1863–93 Bahnen zum Pazifik
+R j 1865-1893 | Union Pacific to Promontory | Union Pacific nach Promontory | July 1865–May 1869 | Juli 1865–Mai 1869 | Omaha -95.94,41.26; North Platte -100.77,41.13; Cheyenne -104.82,41.14; Laramie -105.59,41.31; Green River -109.47,41.53; Ogden -111.97,41.22; Promontory -112.55,41.62
+R j 1863-1893 | Central Pacific to Promontory | Central Pacific nach Promontory | Jan 1863–May 1869 | Jan. 1863–Mai 1869 | Sacramento -121.49,38.58; Donner Pass -120.32,39.32; Reno -119.81,39.53; Winnemucca -117.74,40.97; Elko -115.76,40.83; Promontory -112.55,41.62
+R j 1870-1893 | Northern Pacific Railway | Northern Pacific | 1870–1883 | 1870–1883 | Duluth -92.1,46.78; Fargo -96.79,46.88; Bismarck -100.78,46.81; Billings -108.5,45.78; Gold Creek -112.93,46.58; Spokane -117.43,47.66; Pasco -119.1,46.24; Portland -122.68,45.52
+R j 1873-1893 | Southern Pacific to New Orleans | Southern Pacific nach New Orleans | 1873–1883 | 1873–1883 | San Francisco -122.42,37.77; Los Angeles -118.24,34.05; Yuma -114.62,32.72; Tucson -110.97,32.22; El Paso -106.49,31.76; Langtry -101.56,29.81; San Antonio -98.49,29.42; Houston -95.36,29.76; New Orleans -90.07,29.95
+R j 1869-1893 | Atchison, Topeka and Santa Fe | Santa-Fe-Bahn | 1869–1887 | 1869–1887 | Topeka -95.68,39.05; Dodge City -100.02,37.75; Pueblo -104.61,38.25; Raton Pass -104.49,36.99; Albuquerque -106.65,35.08; Flagstaff -111.65,35.2; Needles -114.61,34.85; Barstow -117.02,34.9; Los Angeles -118.24,34.05
+R j 1889-1893 | Great Northern Railway | Great Northern | 1889–Jan 1893 | 1889–Jan. 1893 | St Paul -93.09,44.95; Minot -101.29,48.23; Havre -109.68,48.55; Marias Pass -113.35,48.32; Spokane -117.43,47.66; Everett -122.2,47.98; Seattle -122.33,47.6
+= spain1898 | 1898 | -50,10,1.2 | 1898 War with Spain | 1898 Krieg mit Spanien
+A s | Dewey to Manila Bay | Dewey in die Bucht von Manila | Apr–May 1898 | April–Mai 1898 | Hong Kong 114.15,22.25; Mirs Bay 114.45,22.5; Subic Bay 120.2,14.75; Manila Bay 120.85,14.5
+A s | USS Oregon round South America | USS Oregon um Südamerika | March–May 1898 | März–Mai 1898 | San Francisco -122.55,37.78; Callao -77.2,-12.05; Punta Arenas -70.85,-53.2; Rio de Janeiro -43.1,-23.0; Barbados -59.65,13.1; Jupiter Inlet -80.0,26.95
+A s | Shafter’s army to Santiago | Shafters Heer nach Santiago | June–July 1898 | Juni–Juli 1898 | Tampa -82.55,27.7; Key West -81.8,24.5; Cape Maisí -74.1,20.25; Daiquirí -75.63,19.9; Santiago de Cuba -75.87,19.96
+A s | Miles lands on Puerto Rico | Miles landet auf Puerto Rico | July 1898 | Juli 1898 | Guantánamo -75.15,19.9; Mona Passage -67.8,18.4; Guánica -66.91,17.95; Ponce -66.61,17.97
+S s | Cervera’s squadron to Santiago | Cerveras Geschwader nach Santiago | Apr–May 1898 | April–Mai 1898 | São Vicente -25.0,16.9; Martinique -61.1,14.6; Curaçao -68.95,12.1; Santiago de Cuba -75.87,19.96
+= whitefleet | 1907-1909 | -100,5,1 | 1907–09 Great White Fleet | 1907–09 Große Weiße Flotte
+A s | Round South America to San Francisco | Um Südamerika nach San Francisco | Dec 1907–May 1908 | Dez. 1907–Mai 1908 | Hampton Roads -76.2,36.95; Port of Spain -61.6,10.65; Rio de Janeiro -43.1,-23.0; Punta Arenas -70.85,-53.2; Callao -77.2,-12.05; Magdalena Bay -112.1,24.5; San Francisco -122.55,37.78
+A s | Across the Pacific | Über den Pazifik | July–Nov 1908 | Juli–Nov. 1908 | San Francisco -122.55,37.78; Honolulu -157.87,21.28; Auckland -185.2,-36.8; Sydney -208.7,-33.85; Melbourne -215.1,-37.95; Albany -242.1,-35.05; Manila -239.15,14.55; Yokohama -220.3,35.4; Manila -239.15,14.55
+A s | Home through the Suez Canal | Heimfahrt durch den Suezkanal | Dec 1908–Feb 1909 | Dez. 1908–Feb. 1909 | Manila 120.85,14.55; Colombo 79.8,6.95; Suez 32.55,29.9; Port Said 32.35,31.3; Gibraltar -5.4,36.1; Hampton Roads -76.2,36.95
++ ww1/west1918
+= migration | 1910-1970 | -92,37.5,4.8 | 1910–70 Great Migration | 1910–70 Große Wanderung
+F j | From the coast to the north-east | Von der Küste in den Nordosten | 1910–1970 | 1910–1970 | Savannah -81.09,32.08; Charleston -79.94,32.78; Richmond -77.44,37.54; Washington -77.01,38.9; Baltimore -76.61,39.29; Philadelphia -75.16,39.95; New York -73.95,40.81; Boston -71.06,42.36
+F j | From the Delta to Chicago | Aus dem Delta nach Chicago | 1910–1970 | 1910–1970 | New Orleans -90.07,29.95; Jackson -90.18,32.3; Clarksdale -90.57,34.2; Memphis -90.05,35.15; St Louis -90.2,38.63; Chicago -87.63,41.85
+F j | From Alabama to Detroit | Aus Alabama nach Detroit | 1910–1970 | 1910–1970 | Montgomery -86.3,32.37; Birmingham -86.8,33.52; Nashville -86.78,36.16; Louisville -85.76,38.25; Cincinnati -84.51,39.1; Cleveland -81.69,41.5; Detroit -83.05,42.33
+F j 1940-1970 | From Louisiana and Texas to California | Aus Louisiana und Texas nach Kalifornien | 1940–1970 | 1940–1970 | Shreveport -93.75,32.52; Dallas -96.8,32.78; El Paso -106.49,31.76; Phoenix -112.07,33.45; Los Angeles -118.24,33.99; Oakland -122.27,37.8
+= route66 | 1926-1985 | -103,37.5,4.6 | 1926–85 Route 66 | 1926–85 Route 66
+T j | Route 66 | Route 66 | 1926–1985 | 1926–1985 | Chicago -87.63,41.88; Springfield, Illinois -89.65,39.8; St Louis -90.2,38.63; Springfield, Missouri -93.29,37.21; Tulsa -95.99,36.15; Oklahoma City -97.52,35.47; Amarillo -101.83,35.2; Tucumcari -103.73,35.17; Albuquerque -106.65,35.08; Flagstaff -111.65,35.2; Needles -114.61,34.85; Barstow -117.02,34.9; Santa Monica -118.49,34.01
++ ww2/africa
++ ww2/italy
++ ww2/west1944
++ ww2/pacific1941
++ ww2/pacific1943
+= rights | 1961-1965 | -84.5,34.8,8 | 1961–65 Civil rights | 1961–65 Bürgerrechte
+F j 1961 | The first Freedom Ride | Die erste Freiheitsfahrt | May 1961 | Mai 1961 | Washington -77.01,38.9; Richmond -77.44,37.54; Lynchburg -79.14,37.41; Greensboro -79.79,36.07; Charlotte -80.84,35.23; Rock Hill -81.03,34.92; Atlanta -84.39,33.75; Anniston -85.83,33.66; Birmingham -86.8,33.52
+F j 1961 | Freedom Riders to Jackson | Freiheitsfahrer nach Jackson | May 1961 | Mai 1961 | Nashville -86.78,36.16; Birmingham -86.8,33.52; Montgomery -86.3,32.37; Jackson -90.18,32.3
+F j 1965 | March from Selma to Montgomery | Marsch von Selma nach Montgomery | 21–25 March 1965 | 21.–25. März 1965 | Selma -87.02,32.41; Lowndesboro -86.61,32.28; Montgomery -86.3,32.37
