@@ -37,7 +37,7 @@ SukhoyNos 54.5 73.85 Novaya Zemlya · Sukhoy Nos~Nowaja Semlja · Suchoi Nos
 NorthPole 0 90 North Pole~Nordpol
 ArcticOcean -150 82 Arctic Ocean~Nordpolarmeer
 Dikson 80.52 73.507 Dikson
-Fury -91.55 72.62 Somerset House
+MagneticPole1831 -96.77 70.09 Cape Adelaide, Boothia~Kap Adelaide, Boothia
 OttawaArctic -75.70 45.424 Ottawa
 FimbulIce -2.23 -69.35 Fimbul Ice Shelf~Fimbul-Schelfeis
 ThirdCircle 39.58 -66.6 Antarctic Circle~Südlicher Polarkreis

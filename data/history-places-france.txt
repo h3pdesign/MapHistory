@@ -85,3 +85,4 @@ FrrNaples 14.2525 40.8384 Naples · Castel Nuovo~Neapel · Castel Nuovo
 FrrNaplesMarket 14.267 40.847 Naples · Piazza Mercato~Neapel · Piazza Mercato
 FrrValence 4.892 44.933 Valence
 FrrSaintCloud 2.2180 48.8385 Saint-Cloud
+FrrArcheveche 2.3506 48.8524 Paris · Archbishop’s Palace~Paris · Erzbischöfliches Palais

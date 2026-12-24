@@ -25,7 +25,7 @@ export async function searchRoutes(rows,query,min,max,cancelled=()=>false,area=-
   return result
 }
 async function load(file){
-  const response=await fetch('./expeditions/'+file)
+  const response=await fetch('./expeditions/'+file,{cache:'no-cache'})
   if(!response.ok)throw Error(file)
   return response
 }

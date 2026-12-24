@@ -96,3 +96,4 @@ PrsWolfsschanze 21.494 54.080 Wolf’s Lair near Rastenburg~Wolfsschanze bei Ras
 PrsPillau 19.910 54.643 Pillau · Baltiysk~Pillau · Baltijsk
 PrsKontrollrat 13.357 52.492 Allied Control Council, Berlin~Alliierter Kontrollrat, Berlin
 PrsBerlinDom 13.401 52.516 Berlin
+PrsLandtagAlbrecht 13.382 52.508 Prussian Landtag, Prinz-Albrecht-Straße, Berlin~Preußischer Landtag, Prinz-Albrecht-Straße, Berlin
