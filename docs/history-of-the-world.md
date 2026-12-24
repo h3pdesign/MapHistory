@@ -24,6 +24,17 @@ The History globe zooms in to about a metre per pixel across the Roman, Greek an
 - **Stonehenge** (from 8500 BCE, usual year 2200 BCE) shows its building stages down to single stones: the ditch, bank and Aubrey Holes of about 3000 BCE, the sarsens of about 2500 BCE, the bluestones first in a double arc and from about 2300 BCE in a circle and horseshoe, the Avenue, and the Y and Z Holes. Around it lie both cursus monuments, Robin Hood's Ball, Durrington Walls, Woodhenge, Coneybury Henge, Vespasian's Camp, and the long and round barrows. All round barrows appear together about 2200 BCE, although they were raised over several centuries. The stones and earthworks of today are surveyed. The first setting is rebuilt from the plan of the standing stones, with 30 uprights and five trilithons. When most stones fell is not known, so the plan changes to the surveyed stones in 1600. The first posts, the double arc, two lost Station Stones and the posts of Woodhenge are only roughly placed.
 - Beijing begins as Nanjing of the Liao and Zhongdu of the Jin in the south-west of the city of today. Dadu of the Mongols follows from 1267, then the Inner City (1371 and 1419) and Outer City (1553) of the Ming with their gates, the Imperial City and the Forbidden City. The Mongol map leads there too; the China map ends in 220.
 
+### Rome in 3D
+
+**3D** beside the zoom buttons, **Rome · 3D** under *City plans*, the card of Rome and the link `#rome-3d` open ancient Rome as a city in space: hills and Tiber, streets, walls, aqueducts on their arches, and about 150 monuments. Drag to move, use two fingers or the right button to turn and tilt, pinch or scroll to zoom. Buttons lead to the Forum, the Colosseum and other places. The slider goes from 753 BCE to 640 CE, and the city changes with the plan. A click on a building or a name tells its years, how certain its place is, and its height.
+
+- **From the plan:** outlines, names and years of the monuments.
+- **Simplified:** their volumes. A height with a source names it on the card. All others are estimates from similar buildings, and the card says so.
+- **Invented:** ordinary houses, trees and fields. They show only how densely the city was built. The number of houses that vanish after 410 is a guess, and so is the open northern Campus Martius until 50 CE, for which the plan has no line.
+- **Ground:** Copernicus GLO-30 without the buildings of today, lowered in the valleys towards the ancient level. Only the Forum Boarium has a published ancient height here (about 9 m, [Brock, Motta and Terrenato 2021](https://doi.org/10.1017/S0075435821000344)). Elsewhere it can be several metres off. Heights are not exaggerated.
+
+`src/rome3d.js` holds models and heights, `src/cityModel.js` draws the bodies, `src/cityView.js` is the view, and `scripts/city3d.py` makes the ground. Another city needs a file like `rome3d.js`, a ground, `relief:true` in `src/plans.js`, and its id in `src/links.js` and `openCity`.
+
 More cities of Europe, from their beginnings to today:
 
 - **Vienna** (from 97, usual year 1750): the Roman camp of Vindobona, the medieval town, the bastions of 1561 to 1858 with the open Glacis, the suburbs within the Linienwall, and the Ringstraße from 1865. The Danube before 1875 is only roughly drawn.

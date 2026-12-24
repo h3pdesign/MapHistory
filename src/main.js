@@ -8,7 +8,7 @@ import { viewer,readModel } from './viewer.js'
 import { save, demCredit } from './export.js'
 import { BookOpenText } from 'lucide'
 import {markSection,sectionTabs,studyTabs} from './sections.js'
-import {links,sectionOf} from './links.js'
+import {cityOf,links,sectionOf} from './links.js'
 
 const icons={FlaskConical,Landmark,ChevronRight,Globe,Layers, Map, MapPin, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X}
 const $=id=>document.getElementById(id)
@@ -114,6 +114,8 @@ const openers={
   },
   async history(link){
     await openAtlas(true)
+    const city=cityOf(link)
+    if(city)return (await import('./plans.js')).openRelief({id:city})
     const area=query(link).get('area'),chart=query(link).get('chart'),words=query(link).get('q')
     if(area){
       $('historySearch').value=words||''
