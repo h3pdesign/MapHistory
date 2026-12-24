@@ -1,0 +1,242 @@
+# Vienna from the legionary camp of Vindobona to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|97|430|~|-||poly:16.3662,48.2104 16.3695,48.2090 16.3712,48.2090 16.3732,48.2095 16.3742,48.2112 16.3722,48.2126 16.3690,48.2131 16.3670,48.2122
+g|9|130|380|?|-||poly:16.3770,48.2010 16.3850,48.2035 16.3900,48.2010 16.3880,48.1965 16.3810,48.1950 16.3765,48.1975
+g|9|881|1200|~|-||poly:16.3662,48.2104 16.3695,48.2090 16.3712,48.2090 16.3732,48.2095 16.3745,48.2110 16.3722,48.2126 16.3690,48.2131 16.3670,48.2122
+g|9|1200|1857||-||poly:16.3628,48.2133 16.3618,48.2118 16.3612,48.2098 16.3635,48.2068 16.3680,48.2045 16.3705,48.2037 16.3740,48.2037 16.3768,48.2058 16.3790,48.2078 16.3795,48.2105 16.3785,48.2120 16.3762,48.2122 16.3735,48.2130 16.3690,48.2155 16.3655,48.2155 16.3630,48.2140
+g|9|1500|1683|?|-||poly:16.3785,48.2122 16.3830,48.2130 16.3850,48.2170 16.3830,48.2205 16.3780,48.2190 16.3765,48.2160 16.3740,48.2145
+g|9|1684|1890|~|-||poly:16.3785,48.2122 16.3850,48.2127 16.3920,48.2130 16.3900,48.2175 16.3830,48.2210 16.3760,48.2260 16.3700,48.2250 16.3705,48.2200 16.3740,48.2145
+g|9|1700|1890|~|-||poly:16.3590,48.2320 16.3510,48.2265 16.3435,48.2195 16.3385,48.2080 16.3375,48.1960 16.3420,48.1870 16.3560,48.1820 16.3700,48.1815 16.3800,48.1830 16.3960,48.1840 16.4050,48.1880 16.4080,48.1950 16.3990,48.2060 16.3930,48.2120 16.3850,48.2118 16.3785,48.2122 16.3690,48.2155 16.3680,48.2230 - poly:16.3600,48.2150 16.3580,48.2085 16.3620,48.2040 16.3690,48.2010 16.3760,48.2005 16.3830,48.2070 16.3835,48.2125 16.3785,48.2135 16.3690,48.2170
+g|9|1860|1890|~|-||poly:16.3600,48.2150 16.3580,48.2085 16.3620,48.2040 16.3690,48.2010 16.3760,48.2005 16.3830,48.2070 16.3835,48.2125 16.3785,48.2122 16.3762,48.2122 16.3735,48.2130 16.3690,48.2170
+g|9|1890|1945|~|-||poly:16.3300,48.2420 16.3650,48.2480 16.3780,48.2380 16.3720,48.2260 16.3950,48.2330 16.4100,48.2250 16.4060,48.2120 16.4150,48.1950 16.4100,48.1780 16.3850,48.1720 16.3500,48.1700 16.3150,48.1800 16.3050,48.1950 16.3100,48.2150 16.3200,48.2300
+g|9|1945|||-||built:vienna_today,30
+h|0|||~|-||waters:20000
+r|3|1200||~|-||net:16.3628,48.2133 16.3618,48.2118 16.3612,48.2098 16.3635,48.2068 16.3680,48.2045 16.3705,48.2037 16.3740,48.2037 16.3768,48.2058 16.3790,48.2078 16.3795,48.2105 16.3785,48.2120 16.3762,48.2122 16.3735,48.2130 16.3690,48.2155 16.3655,48.2155 16.3630,48.2140
+r|3|1700||~|-||net:16.3785,48.2122 16.3850,48.2127 16.3920,48.2130 16.3900,48.2175 16.3830,48.2210 16.3760,48.2260 16.3700,48.2250 16.3705,48.2200 16.3740,48.2145 - poly:16.3628,48.2133 16.3618,48.2118 16.3612,48.2098 16.3635,48.2068 16.3680,48.2045 16.3705,48.2037 16.3740,48.2037 16.3768,48.2058 16.3790,48.2078 16.3795,48.2105 16.3785,48.2120 16.3762,48.2122 16.3735,48.2130 16.3690,48.2155 16.3655,48.2155 16.3630,48.2140
+r|3|1730||~|-||net:16.3590,48.2320 16.3510,48.2265 16.3435,48.2195 16.3385,48.2080 16.3375,48.1960 16.3420,48.1870 16.3560,48.1820 16.3700,48.1815 16.3800,48.1830 16.3960,48.1840 16.4050,48.1880 16.4080,48.1950 16.3990,48.2060 16.3930,48.2120 16.3850,48.2118 16.3785,48.2122 16.3690,48.2155 16.3680,48.2230 - poly:16.3600,48.2150 16.3580,48.2085 16.3620,48.2040 16.3690,48.2010 16.3760,48.2005 16.3830,48.2070 16.3835,48.2125 16.3785,48.2135 16.3690,48.2170 - poly:16.3628,48.2133 16.3618,48.2118 16.3612,48.2098 16.3635,48.2068 16.3680,48.2045 16.3705,48.2037 16.3740,48.2037 16.3768,48.2058 16.3790,48.2078 16.3795,48.2105 16.3785,48.2120 16.3762,48.2122 16.3735,48.2130 16.3690,48.2155 16.3655,48.2155 16.3630,48.2140 - poly:16.3785,48.2122 16.3850,48.2127 16.3920,48.2130 16.3900,48.2175 16.3830,48.2210 16.3760,48.2260 16.3700,48.2250 16.3705,48.2200 16.3740,48.2145
+r|3|1865||~|-||net:16.3600,48.2150 16.3580,48.2085 16.3620,48.2040 16.3690,48.2010 16.3760,48.2005 16.3830,48.2070 16.3835,48.2125 16.3785,48.2122 16.3762,48.2122 16.3735,48.2130 16.3690,48.2170 - poly:16.3628,48.2133 16.3618,48.2118 16.3612,48.2098 16.3635,48.2068 16.3680,48.2045 16.3705,48.2037 16.3740,48.2037 16.3768,48.2058 16.3790,48.2078 16.3795,48.2105 16.3785,48.2120 16.3762,48.2122 16.3735,48.2130 16.3690,48.2155 16.3655,48.2155 16.3630,48.2140 - poly:16.3785,48.2122 16.3850,48.2127 16.3920,48.2130 16.3900,48.2175 16.3830,48.2210 16.3760,48.2260 16.3700,48.2250 16.3705,48.2200 16.3740,48.2145 - poly:16.3590,48.2320 16.3510,48.2265 16.3435,48.2195 16.3385,48.2080 16.3375,48.1960 16.3420,48.1870 16.3560,48.1820 16.3700,48.1815 16.3800,48.1830 16.3960,48.1840 16.4050,48.1880 16.4080,48.1950 16.3990,48.2060 16.3930,48.2120 16.3850,48.2118 16.3785,48.2122 16.3690,48.2155 16.3680,48.2230
+r|2|1870|||-||net:main
+e|3|1838|||-||net:rail
+h|0||1870||The Danube before 1875|Die Donau vor 1875|line:16.3600,48.2480 16.3760,48.2370 16.3890,48.2310 16.4050,48.2260 16.4210,48.2160 16.4380,48.2050
+h|0|1875|||Danube|Donau|l:16.4030,48.2330
+h|1||||Danube Canal|Donaukanal|l:16.3770,48.2130
+h|1|1988|||New Danube|Neue Donau|l:16.4120,48.2335
+h|2||||Wien (river)|Wien (Fluss)|l:16.3560,48.1965
+f|0|97|430|~|Vindobona, legionary camp|Vindobona, Legionslager|line:16.3662,48.2104 16.3695,48.2090 16.3712,48.2090 16.3732,48.2095 16.3742,48.2112 16.3722,48.2126 16.3690,48.2131 16.3670,48.2122 16.3662,48.2104
+j|1|130|380|?|Civil town of Vindobona|Zivilstadt Vindobona|l:16.3830,48.1990
+x|1|97|430|~|Headquarters of the legion|Stabsgebäude der Legion|rect:16.3706,48.2108,90,70,20
+w|0|1200|1548|~|Medieval town wall|Mittelalterliche Stadtmauer|line:16.3628,48.2133 16.3618,48.2118 16.3612,48.2098 16.3635,48.2068 16.3680,48.2045 16.3705,48.2037 16.3740,48.2037 16.3768,48.2058 16.3790,48.2078 16.3795,48.2105 16.3785,48.2120 16.3762,48.2122 16.3735,48.2130 16.3690,48.2155 16.3655,48.2155 16.3630,48.2140 16.3628,48.2133
+w|0|1561|1858|~|Bastions|Basteien|line:16.36275,48.21422 16.36262,48.21478 16.36048,48.21487 16.36094,48.21347 16.36179,48.21347 16.36051,48.21033 16.35978,48.21061 16.35830,48.20968 16.36002,48.20894 16.36066,48.20931 16.36284,48.20629 16.36201,48.20619 16.36168,48.20493 16.36359,48.20496 16.36387,48.20549 16.36733,48.20391 16.36668,48.20354 16.36725,48.20236 16.36889,48.20295 16.36880,48.20351 16.37340,48.20299 16.37304,48.20248 16.37488,48.20164 16.37550,48.20307 16.37473,48.20331 16.37827,48.20609 16.37875,48.20562 16.38063,48.20595 16.37976,48.20711 16.37892,48.20704 16.37958,48.21006 16.38036,48.20984 16.38154,48.21113 16.37931,48.21144 16.37903,48.21091 16.37517,48.21269 16.37582,48.21305 16.37569,48.21407 16.37419,48.21386 16.37386,48.21334 16.36944,48.21566 16.37012,48.21600 16.36905,48.21732 16.36752,48.21622 16.36805,48.21578 16.36275,48.21422
+w|0|1704|1893|~|Linienwall (outer line of defence)|Linienwall|line:16.3590,48.2320 16.3510,48.2265 16.3435,48.2195 16.3385,48.2080 16.3375,48.1960 16.3420,48.1870 16.3560,48.1820 16.3700,48.1815 16.3800,48.1830 16.3960,48.1840 16.4050,48.1880 16.4080,48.1950
+x|1|1200|1860||Schottentor (gate)|Schottentor|l:16.3625,48.2136
+x|1|1200|1859||Kärntnertor (gate)|Kärntnertor|l:16.3705,48.2036
+x|1|1200|1858||Stubentor (gate)|Stubentor|l:16.3790,48.2078
+x|1|1200|1776||Rotenturmtor (gate)|Rotenturmtor|l:16.3760,48.2122
+x|2|1660|1819||Old castle gate|Altes Burgtor|l:16.3645,48.2064
+j|1|1529|1857||Glacis (kept free of buildings)|Glacis (unbebaut)|l:16.3590,48.2060
+j|1|1700|||Leopoldstadt||l:16.3810,48.2185
+j|2|1700|||Josefstadt||l:16.3480,48.2105
+j|2|1700|||Mariahilf||l:16.3510,48.1975
+j|2|1700|||Wieden||l:16.3680,48.1935
+j|2|1700|||Landstraße||l:16.3920,48.2010
+j|2|1700|||Alsergrund||l:16.3565,48.2235
+j|2|1700|||Neubau||l:16.3480,48.2025
+j|2|1624|1670||Jewish quarter in the Unterer Werd|Judenstadt im Unteren Werd|l:16.3790,48.2165
+j|2|1892|||Favoriten||l:16.3770,48.1760
+j|2|1892|||Ottakring||l:16.3200,48.2130
+j|2|1892|||Hernals||l:16.3300,48.2190
+j|2|1892|||Döbling||l:16.3480,48.2400
+j|2|1892|||Brigittenau||l:16.3730,48.2370
+j|2|1995|||Donau City||l:16.4130,48.2330
+v|1|1945|1955|~|Destroyed in 1945|1945 zerstört|poly:16.3735,48.2130 16.3762,48.2122 16.3785,48.2120 16.3830,48.2130 16.3850,48.2170 16.3800,48.2180 16.3745,48.2150
+r|0|1865|||Ringstraße||road:Schottenring+road:Universitätsring+road:Dr.-Karl-Renner-Ring+road:Burgring+road:Opernring+road:Kärntner Ring+road:Schubertring+road:Parkring+road:Stubenring
+r|1|1200|||Kärntner Straße||road:Kärntner Straße
+r|1|1220|||Graben||road:Graben
+r|1|1200|||Kohlmarkt||road:Kohlmarkt
+r|1|1200|||Herrengasse||road:Herrengasse
+r|2|1200|||Rotenturmstraße||road:Rotenturmstraße
+r|2|1200|||Wipplingerstraße||road:Wipplingerstraße
+r|2|1200|||Wollzeile||road:Wollzeile
+r|1|1700|||Mariahilfer Straße||road:Mariahilfer Straße
+r|1|1538|||Praterstraße||road:Praterstraße
+r|2|1700|||Landstraßer Hauptstraße||road:Landstraßer Hauptstraße
+r|2|1700|||Wiedner Hauptstraße||road:Wiedner Hauptstraße
+r|2|1700|||Währinger Straße||road:Währinger Straße
+r|1|1893|||Gürtel||road:Währinger Gürtel+road:Hernalser Gürtel+road:Lerchenfelder Gürtel+road:Neubaugürtel+road:Mariahilfer Gürtel+road:Margaretengürtel+road:Wiedner Gürtel
+a|1|1200|||Hoher Markt||l:16.3732,48.2107
+a|1|1156|||Am Hof||l:16.3679,48.2110
+a|2|1200|||Neuer Markt||l:16.3704,48.2063
+x|1|1838|1865||Nordbahnhof (first station)|Nordbahnhof (erster Bau)|l:16.3920,48.2210
+x|1|1865|1945||Nordbahnhof||l:16.3922,48.2215
+x|1|1873|1937||Rotunda of the World's Fair|Rotunde der Weltausstellung|circle:16.3965,48.2135,108
+x|1|1858|1945||Kaiserin-Elisabeth-Westbahnhof||l:16.3380,48.1967
+x|1|1725|1919||Imperial Stables|Hofstallungen|l:16.3587,48.2035
+f|1|1913|||Neue Burg||l:16.3622,48.2047
+x|1|1980|||Reichsbrücke||l:16.4100,48.2283
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+b|0|1638|||Schönbrunn Palace|Schloss Schönbrunn|at:16.311568,48.184989,6956
+b|0|1723|||Belvedere|Schloss Belvedere|l:16.38052,48.19340
+t|0|1137|||St. Stephen's Cathedral|Stephansdom|at:16.373127,48.208492,5367
+f|0|1279||~|Hofburg Palace|Hofburg|at:16.365626,48.206329,51623
+s|0|1869|||State Opera|Staatsoper|at:16.369194,48.203286,8468
+x|0|1891|||Kunsthistorisches Museum|Kunsthistorisches Museum Wien|at:16.361782,48.203739,8692
+s|0|1931|||Ernst-Happel-Stadion||at:16.419648,48.20718,34241
+x|0|1744|||Albertina||at:16.365626,48.206329,51623
+x|0|1726|||Court library|Hofbibliothek|at:16.365626,48.206329,51623
+s|0|1888|||Burgtheater||at:16.361478,48.210337,5755
+t|0|1737|||Karlskirche|Wiener Karlskirche|at:16.371895,48.198279,2149
+x|0|1816|||TU Wien|Technische Universität Wien|at:16.369862,48.19854,8287
+x|1|1877|||Academy of Fine Arts Vienna|Akademie der bildenden Künste Wien|l:16.36528,48.20139
+x|0|1883|||City Hall|Rathaus|l:16.35740,48.21080
+x|1|2014|||Wien Hauptbahnhof||at:16.377833,48.185049,49231
+o|1|1752|||Schönbrunn Zoo|Tiergarten Schönbrunn|at:16.304772,48.181734,164363
+o|1|1766|||Prater||l:16.39556,48.21611
+s|1|1863|||Musikverein|Wiener Musikverein|at:16.372725,48.200486,2970
+t|1|1879|||Votive Church|Votivkirche|at:16.35914,48.215415,3186
+n|1|1633|||Imperial Crypt|Kapuzinergruft|l:16.36972,48.20556
+s|1|1801|||Theater an der Wien||at:16.363859,48.199775,2798
+x|1|1856|||Arsenal||l:16.38739,48.18536
+x|1|1999|||Millennium Tower||at:16.385219,48.240565,19580
+x|1|1897|||Secession Building|Wiener Secessionsgebäude|at:16.365768,48.200497,961
+x|1|1964|||Donauturm||at:16.410052,48.240244,399
+x|1|1879|||University Observatory|Universitätssternwarte|at:16.334171,48.231823,2927
+x|1|2001|||MuseumsQuartier||at:16.359342,48.203193,17720
+s|1|1898|||Volksoper||at:16.350235,48.224667,3151
+x|1|1871|||MAK – Museum of Applied Arts|MAK - Museum für angewandte Kunst|at:16.381605,48.207563,3348
+s|1|1899|||Gasometer||at:16.419976,48.184893,258
+x|1|1876|||Hotel Sacher Vienna|Hotel Sacher Wien|l:16.36972,48.20417
+t|1|1826|||Stadttempel||at:16.374741,48.211462,1280
+x|1|2001|||Leopold Museum||at:16.359067,48.20259,1790
+x|1|1860|||Café Central||l:16.36528,48.21028
+x|1|1979|||Vienna International Centre||at:16.416845,48.234839,2157
+x|1|1951|||Westbahnhof||at:16.337678,48.196803,4678
+x|1|1883|||Austrian Parliament Building|Parlamentsgebäude|at:16.358465,48.208087,13374
+x|1|1693|||Plague column|Pestsäule|at:16.369788,48.208716,17
+x|1|1897|||Wiener Riesenrad||at:16.395932,48.216687,1940
+x|1|1918|||Vienna Technical Museum|Technisches Museum Wien|at:16.318035,48.190921,13562
+s|1|1910|||Urania||at:16.383754,48.211551,1532
+t|1|1733|||St. Peter's Church|Peterskirche|at:16.370011,48.209437,1193
+s|2|1708|1870||Theater am Kärntnertor||l:16.36940,48.20390
+t|2|1219|||St. Michael's Church|Michaelerkirche|at:16.367376,48.208028,1872
+t|2|1979|||Vienna Islamic Centre|Islamisches Zentrum Wien|at:16.397855,48.24514,1142
+x|2|2013|||DC Towers||l:16.41356,48.23161
+x|2|2001|||Mumok|Museum Moderner Kunst Stiftung Ludwig Wien|at:16.357833,48.20374,1441
+s|2|1913|||Konzerthaus|Wiener Konzerthaus|at:16.377612,48.200649,3711
+x|2|1784|||General Hospital (Narrenturm 1784)|Allgemeines Krankenhaus|at:16.347012,48.220572,40573
+s|2|1822|||Theater in der Josefstadt||at:16.351024,48.209783,2525
+a|2|1888|||Maria-Theresien-Platz||at:16.361976,48.204508,17295
+s|2|1889|||Volkstheater||at:16.356991,48.2052,2429
+b|2|1728|||Palais Schwarzenberg||at:16.376064,48.196658,7509
+x|2|1906|||Austrian Postal Savings Bank|Wiener Postsparkasse|at:16.380648,48.209978,6596
+t|2|1276|||Minoritenkirche||at:16.363834,48.209504,1903
+x|2|1990|||Haas House|Haas-Haus|at:16.371556,48.208365,800
+t|2|1355|||Maria am Gestade||at:16.370658,48.212866,997
+x|2|1841|2010||Wien Südbahnhof||l:16.38010,48.18660
+t|2|1627|||Jesuit Church|Jesuitenkirche|at:16.377685,48.209126,1358
+x|2|1786|||Demel||at:16.367172,48.208698,589
+s|2|1847|||Carltheater||at:16.384637,48.21512,904
+b|2|1692|||Palais Augarten||at:16.379932,48.222323,1539
+n|2|1784|||St. Marx Cemetery|Sankt Marxer Friedhof|at:16.402064,48.182898,55508
+o|2|1817|||Volksgarten||at:16.361787,48.208035,49186
+t|2|1753|||Piarist Church|Piaristenkirche Maria Treu|at:16.34923,48.210586,1751
+x|2|1911|||Looshaus||at:16.366592,48.208468,593
+t|2|1854|1938||Leopoldstädter Tempel||l:16.38500,48.21390
+b|2|1694|||Schloss Hetzendorf||at:16.308159,48.165861,1717
+x|2|1913|||Neue Burg museums|Museen der Neuen Burg|l:16.36306,48.20500
+x|2|1873|||Hotel Imperial||l:16.37306,48.20111
+t|2|1155|||Schottenstift|Schottenkloster Wien, Österreich|at:16.363994,48.212562,8628
+x|2|1872|||Wien Franz-Josefs-Bahnhof||at:16.361058,48.226741,11243
+t|2|1130|||St. Rupert's Church|Ruprechtskirche|at:16.374394,48.211991,342
+n|2|1784|||Jewish cemetery in Währing|Jüdischer Friedhof Währing|at:16.35173,48.232522,20612
+b|2|1688|||Gartenpalais Liechtenstein|Palais Liechtenstein|at:16.359599,48.222625,2834
+b|2|1717|||Palais Kinsky||at:16.363627,48.211539,1853
+x|2|1775|||Gloriette||at:16.308726,48.178267,1239
+b|2|1864|||Palais Todesco||at:16.37045,48.203239,1495
+x|2|1873|||Café Landtmann||at:16.36147,48.211615,803
+a|2|1870|||Rathausplatz||at:16.358998,48.210705,11834
+s|2|1874|1881||Ringtheater||l:16.36370,48.21490
+s|2|1921|||Casino-Stadion Hohe Warte|Stadion Hohe Warte|at:16.360237,48.248497,1925
+t|2|1607|||Franciscan Church|Franziskanerkirche|at:16.374562,48.206223,1203
+b|2|1845|||Palais Coburg||at:16.376657,48.205935,2295
+x|2|1868|||Vienna Künstlerhaus|Künstlerhaus Wien|at:16.371814,48.200733,3249
+x|2|1959|||Vienna Museum|Wien Museum|l:16.37310,48.19890
+x|2|1882|||Palmenhaus Schönbrunn|Palmenhaus|at:16.302903,48.184217,2538
+t|2|1632|||Capuchin Church|Kapuzinerkirche|at:16.369969,48.205699,481
+b|2|1705|||Stadtpalais Liechtenstein||at:16.362435,48.209809,2295
+o|2|1754|||Botanical Garden of the University of Vienna|Botanischer Garten der Universität Wien|at:16.38411,48.192569,75228
+o|2|1766|||Wurstelprater||l:16.40220,48.21470
+t|2|1900|||St. Francis of Assisi Church|Franz-von-Assisi-Kirche|at:16.405664,48.2245,2804
+x|2|2001|||Vienna Twin Tower||at:16.346788,48.168787,8037
+x|2|1888|||Maria Theresa Monument|Maria-Theresien-Denkmal|l:16.36080,48.20450
+x|2|1785|||Josephinum||at:16.356474,48.219375,1989
+t|2|1715|||Church of Mariahilf|Mariahilfer Kirche|at:16.353181,48.198911,1160
+o|2|1957|||Haus des Meeres||at:16.352523,48.197387,11703
+b|2|1784|||Palais Pallavicini||at:16.367662,48.206659,1487
+x|2|1860|||Palais Ferstel||at:16.365172,48.210859,2851
+b|2|1712|||Palais Trautson||at:16.355038,48.20575,2827
+t|3|1634|||Dominican Church|Dominikanerkirche|at:16.379195,48.208755,1307
+x|3|1988|||Monument against war and fascism|Mahnmal gegen Krieg und Faschismus|at:16.368987,48.204596,14
+t|3|1676|||Lutheran City Church|Lutherische Stadtkirche|at:16.368335,48.206623,348
+x|3|1623|||Pázmáneum|Collegium Pazmanianum|l:16.35675,48.22244
+s|3|1893|||Raimund Theater|Raimundtheater|at:16.339918,48.192197,2081
+b|3|1867|1946||Palais Toskana||l:16.37340,48.19480
+x|3|1898|||Karlsplatz Stadtbahn Pavilions||l:16.37054,48.20022
+b|3|1721|||Palais Auersperg||at:16.355003,48.207316,2649
+x|3|1881|||Palace of Justice|Justizpalast|at:16.357216,48.206442,7020
+b|3|1887|||Palais Equitable||at:16.371417,48.207753,1117
+m|3|1889|||Central Bathhouse Vienna|Zentralbad, Weihburggasse 18-20|at:16.374237,48.205774,1282
+s|3|1826|||Sofiensaal|Sofiensäle|at:16.391066,48.206893,3157
+t|3|1155|||Schottenkirche||at:16.364984,48.212036,1367
+t|3|1395|||Church of the Teutonic Order|Deutschordenskirche|at:16.373189,48.20774,3587
+x|3|1896|||Ottakring railway station|Wien Ottakring|at:16.310989,48.211855,383
+o|3|1819|||Burggarten||at:16.365932,48.204384,28453
+x|3|1895|||Wien Heiligenstadt railway station|Bahnhof Wien Heiligenstadt|at:16.365095,48.249157,1120
+b|3|1868|||Deutschmeister-Palais|Palais Erzherzog Wilhelm|at:16.37873,48.206253,1961
+t|3|1885|1938||Türkischer Tempel||l:16.38390,48.21580
+t|3|1893|||Saint Nicholas Cathedral|Russisch-Orthodoxe Kathedrale|at:16.385033,48.197441,729
+x|3|1903|||Wien Simmering railway station|Bahnhof Simmering|at:16.419896,48.170106,1606
+x|3|1870|||Wien Stadlau railway station|Wien Stadlau|l:16.44753,48.21798
+x|1|1884|||University, main building|Universität, Hauptgebäude|l:16.35972,48.21306
+t|3|1810|||Mekhitarist Monastery of Vienna|Mechitaristenkloster|at:16.354607,48.205868,1555
+t|3|1386|||Kirche am Hof||at:16.368547,48.210885,2486
+x|3|1899|||Café Museum||at:16.367595,48.201475,783
+t|3|1784|||Reformed City Church|Reformierte Stadtkirche|at:16.368765,48.206878,670
+t|3|1903|1938||Synagoge Neudeggergasse||l:16.35190,48.20720
+t|3|1638|||Servite Church|Servitenkirche|at:16.363638,48.220682,1574
+x|3|1905|||Zacherlhaus||at:16.371627,48.209904,660
+b|3|1873|||Hotel Metropole|Hotel Métropole|at:16.373891,48.21341,3122
+x|3|1971|||Spittelau incinerator|Müllverbrennungsanlage Spittelau|at:16.359585,48.23429,6529
+t|3|1892|1938||Polnische Schul||l:16.37750,48.21830
+x|3|1883|||Wien Rennweg railway station|Haltestelle Wien Rennweg|at:16.386017,48.195742,4407
+t|3|1687|||St. Rochus|Rochuskirche|at:16.390326,48.202224,1412
+x|3|1996|||Wien Handelskai railway station|Bahnhof Wien Handelskai|at:16.385238,48.241799,3693
+n|3|1914|||Hietzing Cemetery|Hietzinger Friedhof|at:16.300068,48.176539,98946
+t|3|1875|||Church of Saint Mary of the Victory|Kirche Maria vom Siege|at:16.337776,48.193154,1431
+x|3|1858|||Wien Penzing railway station|Bahnhof Wien Penzing|l:16.30530,48.19260
+n|3|1880|||Döbling Cemetery|Döblinger Friedhof|at:16.328117,48.238629,48181
+x|3|1896|||Wien Hernals railway station|Bahnhof Wien Hernals|at:16.314852,48.223218,1258
+s|3|1904|||Sportklub Stadium|Wiener Sport-Club Platz|at:16.310845,48.22625,1294
+x|3|1907|||Zweite Gruft||at:16.333557,48.227067,587
+n|3|1858|||Matzleinsdorf Protestant Cemetery|Evangelischer Friedhof Matzleinsdorf|at:16.360362,48.178454,43588
+b|3|1694|||Palais Lobkowitz||at:16.368047,48.205875,1184
+x|3|1962|||Wien Quartier Belvedere railway station|Haltestelle Wien Quartier Belvedere|l:16.38180,48.18800
+b|3|1834|||Palais Clam-Gallas||at:16.357696,48.220141,1321
+b|3|1895|1960||Palais Lanckoroński||l:16.38330,48.18920
+t|3|1825|1938||Pazmanitentempel||l:16.38460,48.22040
+s|3|1976|2022||Ferry-Dusika-Hallenstadion||l:16.42361,48.21083
+x|3|1997|||Danube city bridge|Donaustadtbrücke|l:16.43639,48.20944
+t|3|2000|||Donau City Church|Donaucity-Kirche|at:16.415281,48.233109,447
+x|3|2002|||Hochhaus Neue Donau||at:16.415595,48.230879,1526
+x|3|1841|||Wien Hetzendorf railway station|Haltestelle Wien Hetzendorf|at:16.31587,48.166828,380
+t|3|1885|1938||Ottakringer Tempel||l:16.33360,48.21330
+x|3|1898|||Wien Breitensee railway station|Haltestelle Wien Breitensee|at:16.306216,48.198148,538
+x|3|1987|||Wien Krottenbachstraße railway station|Haltestelle Wien Krottenbachstraße|at:16.340549,48.240057,1997
+x|3|1987|||Wien Oberdöbling railway station|Haltestelle Wien Oberdöbling|at:16.344022,48.244047,1907
+t|3|1888|1938||Währinger Tempel||l:16.34060,48.22420
+x|3|1895|||Wien Gersthof|Haltestelle Wien Gersthof|at:16.329067,48.231386,264
+x|3|1899|||Wasserturm|Wasserturm Favoriten|at:16.353354,48.169084,391
+s|3|1908|1959||Johann-Strauß-Theater||l:16.36850,48.19540
+b|3|1784|||Palais Erzherzog Carl Ludwig||at:16.370132,48.195606,1135
+o|3|1878|||Schillerplatz||l:16.36540,48.20180
+b|3|1868|||Palais Epstein||at:16.359485,48.206548,1329

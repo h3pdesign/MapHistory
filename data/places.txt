@@ -39,11 +39,11 @@ Ameria|12.41|42.56|h|-600|7|https://www.treccani.it/enciclopedia/amelia_(Enciclo
 Amida|40.23|37.91|c|230|9|https://www.treccani.it/enciclopedia/amida_(Enciclopedia-dell%27-Arte-Antica)/
 Anactorium|20.84|38.92|f|-700|7|https://pleiades.stoa.org/places/530798
 Anagnia|13.16|41.74|b|-306|9|https://www.treccani.it/enciclopedia/anagni/
-Ancyra|32.86|39.94|b|-800|7|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/ankara
+Ancyra|32.86|39.94|b|-1800|7|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/ankara
 Andematunnum|5.33|47.86|b|71|9|https://www.treccani.it/enciclopedia/langres/
 Anghiari|12.04|43.57|m|1048|9|https://www.treccani.it/enciclopedia/anghiari/
 Angostura (Ciudad Bolívar)|-63.55|8.14|f|1764|9|https://www.treccani.it/enciclopedia/ciudad-bolivar_(Enciclopedia-Italiana)/
-Ankara|32.86|39.94|b|-800|7|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/ankara
+Ankara|32.86|39.94|b|-1800|7|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/ankara
 Ansbach|10.57|49.30|f|800|7|https://www.treccani.it/enciclopedia/ansbach/
 Antiochia ad Cragum|32.43|36.15|f|-170|9|https://pleiades.stoa.org/places/648560
 Antium|12.63|41.45|c|-338|9|https://www.treccani.it/enciclopedia/anzio/
@@ -178,7 +178,7 @@ Celeia|15.27|46.22|r|100|7|https://www.treccani.it/enciclopedia/celje/
 Cempoala|-96.40|19.45|t|900 to 1521|9|https://www.inah.gob.mx/zonas/144-zona-arqueologica-de-cempoala-con-museo
 Cenabum|1.91|47.90|b|-52|9|https://www.treccani.it/enciclopedia/orleans/
 Centum Cellae|11.80|42.09|f|107|9c|https://www.treccani.it/enciclopedia/civitavecchia_(Enciclopedia-dell%27-Arte-Antica)/
-Centuripae|14.74|37.62|h|-600|7|https://www.treccani.it/enciclopedia/centuripe_(Enciclopedia-dell%27-Arte-Antica)/
+Centuripae|14.74|37.62|h|-800|7|https://www.treccani.it/enciclopedia/centuripe_(Enciclopedia-dell%27-Arte-Antica)/
 Cephaloedium|14.03|38.04|m|-396|9|https://www.treccani.it/enciclopedia/cefalu_(Enciclopedia-Italiana)/
 Cerros|-88.35|18.35|h|-300|9c|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/cerros
 Cetium|15.62|48.20|f|100|9c|https://www.treccani.it/enciclopedia/sankt-polten_(Enciclopedia-dell%27-Arte-Antica)/
@@ -268,7 +268,7 @@ Durovernum|1.08|51.28|b|-100|7|https://www.treccani.it/enciclopedia/canterbury_(
 Dushizai|111.87|22.35|k|-18000 to -15000|9c|c
 Dzibilchaltún|-89.59|21.09|h|-800|9c|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/dzibilchaltun
 Dzibilchaltún|-89.59|21.09|t|700 to 1000|9|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/dzibilchaltun
-Ecbatana|48.51|34.80|f|-700|7|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/ecbatana
+Ecbatana|48.51|34.80|b|-549|9|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/ecbatana
 Edzná|-90.23|19.60|i|-600 to 1450|9c|https://www.inah.gob.mx/zonas/zona-arqueologica-edzna
 Edzná|-90.23|19.60|t|400 to 1000|9|https://www.inah.gob.mx/zonas/zona-arqueologica-edzna
 Ek' Balam|-88.14|20.89|t|600 to 900|9c|https://www.inah.gob.mx/zonas/21-zona-arqueologica-ek-balam
@@ -335,7 +335,7 @@ Guodishan|116.30|27.51|k|-2800 to -1500|9c|c
 Haimenkou|99.92|26.47|k|-1600 to -600|9c|c
 Halaesa|14.26|38.00|f|-403|9|https://pleiades.stoa.org/places/462225
 Halicyae|12.81|37.82|b|-453|9|https://www.treccani.it/enciclopedia/salemi/
-Hamadan|48.51|34.80|f|-700|7|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/ecbatana
+Hamadan|48.51|34.80|b|-549|9|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/ecbatana
 Hangzhou (Lin’an)|120.17|30.25|f|606|9|https://www.encyclopedia.com/places/asia/chinese-political-geography/hangzhou
 Hanjing|118.22|33.59|k|-6400 to -5800|9c|c
 Hanshu|123.99|45.70|k|-400 to -400|9c|c
@@ -489,7 +489,6 @@ Medina|39.61|24.47|b|622|9|https://www.treccani.it/enciclopedia/medina_(Enciclop
 Medma|15.98|38.49|b|-422|9|https://www.treccani.it/enciclopedia/medma_(Enciclopedia-Italiana)/
 Megara|23.34|37.98|b|-800|7c|https://www.treccani.it/enciclopedia/megara/
 Meishan|112.83|34.17|k|-2200 to -1500|9c|c
-Melilla|-2.94|35.29|f|-300|7|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/melilla
 Merv|62.19|37.66|h|-600|7|https://pleiades.stoa.org/places/961873
 Messene|21.92|37.17|f|-369|9|https://www.treccani.it/enciclopedia/messene_(Enciclopedia-Italiana)/
 Metlosedum|2.66|48.54|b|-53|9|https://www.treccani.it/enciclopedia/melun_(Enciclopedia-Italiana)/
@@ -631,7 +630,6 @@ Reate|12.86|42.40|b|-290|9|https://www.treccani.it/enciclopedia/rieti/
 Regium Lepidum|10.63|44.70|f|-175|9|https://www.treccani.it/enciclopedia/reggio-emilia_(Enciclopedia-dell%27-Arte-Antica)/
 Reims|4.03|49.25|b|-57|9|https://www.treccani.it/enciclopedia/reims/
 Rottweil|8.62|48.17|f|73|9|https://pleiades.stoa.org/places/118572
-Rusaddir|-2.94|35.29|f|-300|7|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/melilla
 Rusellae|11.16|42.83|h|-900|7|https://www.treccani.it/enciclopedia/roselle/
 Rusicade|6.91|36.88|c|-46|9c|https://www.treccani.it/enciclopedia/skikda/
 Río Azul|-89.28|17.78|i|-900 to 880|9c|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/rio-azul
@@ -780,7 +778,7 @@ Urbs Salvia|13.38|43.20|c|-200|7|https://pleiades.stoa.org/places/413364
 Urkesh|41.00|37.06|f|-4000|6|https://pleiades.stoa.org/places/260976011
 Urso|-5.10|37.25|c|-44|9|https://www.treccani.it/enciclopedia/ursone_(Enciclopedia-Italiana)/
 Uxmal|-89.77|20.36|t|600 to 900|9|https://www.inah.gob.mx/zonas/110-zona-arqueologica-de-uxmal
-Vappincum|6.08|44.56|f|-14|9c|https://www.encyclopedia.com/places/britain-ireland-france-and-low-countries/french-political-geography/gap
+Vappincum|6.08|44.56|b|-14|9|https://pleiades.stoa.org/places/167954
 Varanasi|83.01|25.31|f|-800|7c|https://www.encyclopedia.com/places/asia/indian-political-geography/varanasi
 Varna|27.91|43.20|f|-600|7|https://www.treccani.it/enciclopedia/varna/
 Velitrae|12.78|41.69|c|-494|9|https://www.treccani.it/enciclopedia/velletri/
