@@ -1,0 +1,7 @@
+export default {
+  id:'thirty',year:1618,group:'modern',label:['1618–1648 · Thirty Years’ War','1618–1648 · Dreißigjähriger Krieg'],
+  author:'HistoGIS · Seshat · Natural Earth · MapHistory',credit:'HistoGIS / Seshat / MapHistory',source:'https://github.com/h3pdesign/MapHistory#thirty-years-war',
+  area:{id:'T',name:['Thirty Years’ War','Dreißigjähriger Krieg'],view:[11,50.8,7]},
+  closeUps:[[0,43,24,59.5,480]],
+  load:()=>import('../realmsMap.js').then(m=>draw=>m.realmsMap(draw,'thirty'))
+}

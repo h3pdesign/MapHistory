@@ -1,0 +1,64 @@
+TywPilsen 13.378 49.747 Plzeň~Pilsen
+TywZablati 14.283 49.134 Záblatí
+TywBautzen 14.424 51.181 Bautzen
+TywWhiteMountain 14.32 50.079 Prague · White Mountain~Prag · Weißer Berg
+TywOldTownSquare 14.421 50.0875 Prague · Old Town Square~Prag · Altstädter Ring
+TywJulich 6.36 50.922 Jülich
+TywMingolsheim 8.664 49.222 Mingolsheim
+TywWimpfen 9.156 49.223 Wimpfen
+TywHochst 8.545 50.1 Höchst am Main
+TywFleurus 4.55 50.483 Fleurus
+TywBergen 4.291 51.495 Bergen op Zoom
+TywStadtlohn 6.94 51.978 Stadtlohn
+TywHolstein 10.309 53.936 Segeberg, Holstein
+TywBreda 4.776 51.588 Breda
+TywDessau 12.2367 51.8836 Dessau
+TywLutter 10.2386 51.9669 Lutter am Barenberge
+TywRakovica 18.206 43.878 Rakovica near Sarajevo~Rakovica bei Sarajevo
+TywHeiligenhafen 10.98 54.37 Heiligenhafen
+TywJutland 9.402 56.453 Jutland, Viborg~Jütland, Viborg
+TywStade 9.476 53.601 Stade
+TywRochelle -1.151 46.16 La Rochelle
+TywPeenemunde 13.772 54.137 Peenemünde, Usedom
+TywBarwalde 14.51 52.93 Bärwalde (Mieszkowice)
+TywNeubrandenburg 13.261 53.557 Neubrandenburg
+TywWerben 11.967 52.867 Werben (Elbe)
+TywBreitenfeld 12.3333 51.4 Breitenfeld
+TywWurzburg 9.921 49.79 Würzburg · Marienberg
+TywRain 10.9125 48.6775 Rain am Lech
+TywAlteVeste 10.9653 49.4528 Zirndorf · Alte Veste
+TywLutzen 12.1567 51.2678 Lützen
+TywHeilbronn 9.22 49.142 Heilbronn
+TywOldendorf 9.25 52.1667 Hessisch Oldendorf
+TywSteinau 16.43 51.41 Steinau (Ścinawa)
+TywEger 12.374 50.08 Cheb~Eger (Cheb)
+TywNordlingen 10.4858 48.8056 Nördlingen
+TywCorbie 2.51 49.909 Corbie
+TywWittstock 12.4855 53.1636 Wittstock
+TywFurstenberg 14.66 52.145 Fürstenberg (Oder)
+TywRheinfelden 7.792 47.555 Rheinfelden
+TywBreisach 7.58 48.028 Breisach
+TywVlotho 8.8497 52.1667 Vlotho
+TywChemnitz 12.917 50.833 Chemnitz
+TywNeuenburg 7.561 47.815 Neuenburg am Rhein
+TywDowns 1.5 51.2 The Downs, off Deal~The Downs vor Deal
+TywHalberstadt 11.047 51.896 Halberstadt
+TywWolfenbuttel 10.532 52.162 Wolfenbüttel
+TywKempen 6.538 51.318 Kempen · Hüls
+TywSchweidnitz 16.489 50.843 Schweidnitz (Świdnica)
+TywOlomouc 17.251 49.594 Olomouc~Olmütz (Olomouc)
+TywBreitenfeld2 12.3748 51.3403 Breitenfeld, 1642
+TywRocroi 4.522 49.926 Rocroi
+TywThionville 6.169 49.359 Thionville~Diedenhofen (Thionville)
+TywTuttlingen 8.8206 47.9811 Tuttlingen
+TywKolberg 10.42 54.46 Kolberger Heide, off Kiel~Kolberger Heide vor Kiel
+TywFreiburg 7.8522 47.9955 Freiburg im Breisgau
+TywPhilippsburg 8.455 49.237 Philippsburg
+TywJuterbog 13.0728 51.9933 Jüterbog
+TywJankau 14.7294 49.6503 Jankov~Jankau (Jankov)
+TywHerbsthausen 9.829 49.402 Herbsthausen
+TywBrno 16.608 49.195 Brno~Brünn (Brno)
+TywAlerheim 10.6167 48.85 Alerheim
+TywBregenz 9.747 47.503 Bregenz
+TywZusmarshausen 10.5967 48.4002 Zusmarshausen
+TywLens 2.8333 50.4322 Lens
