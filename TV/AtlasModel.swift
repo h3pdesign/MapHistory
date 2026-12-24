@@ -368,8 +368,7 @@ final class AtlasModel {
                     elapsed=0
                     if follow {
                         let p=t.track.sample(t.time).location
-                        // Let the opening flight finish before locking on to the traveller.
-                        if t.time>0.15 {camera.jump(lon:p.x,lat:p.y)}
+                        camera.follow(lon:p.x,lat:p.y)
                     }
                 }else {
                     elapsed+=dt

@@ -190,7 +190,9 @@ print(len(named_roads),'named roads,',len(marks),'places,',dict(drawn))
 
 out=root/'public/roads'
 out.mkdir(exist_ok=True)
-for old in out.glob('*.json'):old.unlink()
+# scripts/roads_east.py writes east.json.
+for old in out.glob('*.json'):
+    if old.name!='east.json':old.unlink()
 def save(name,data):
     text=json.dumps(data,ensure_ascii=False,separators=(',',':'))
     (out/name).write_text(text)

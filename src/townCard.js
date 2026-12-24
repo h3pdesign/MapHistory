@@ -20,7 +20,7 @@ const sorts={
   g:['Early centre of power or trade','Frühes Zentrum von Macht oder Handel'],r:['Viking ring fortress','Ringburg der Wikinger'],t:['Temple or sacred building','Tempel oder heiliger Bau'],n:['Tomb or cemetery','Grab oder Friedhof'],
   y:['Pyramid','Pyramide'],z:['Ziggurat','Zikkurat'],p:['Palace or residence','Palast oder Residenz'],F:['Fortress','Festung'],q:['Quarry or mine','Steinbruch oder Bergwerk'],h:['Harbour','Hafen'],o:['Oasis','Oase'],
   x:['Ruins','Ruinen'],e:['Edict of Ashoka','Edikt des Ashoka'],w:['Holy place','Heiliger Ort'],R:['Research station','Forschungsstation'],W:['Whaling or hunting station, or hut','Walfang- oder Jagdstation oder Hütte'],
-  D:['Drifting ice station','Treibende Eisstation'],K:['Concentration camp','Konzentrationslager'],C:['Site of the Cold War','Ort des Kalten Krieges'],M:['Monument','Denkmal'],S:['Salt works','Salzgewinnung'],G:['Gold field','Goldfeld'],P:['Trading post overseas','Handelsposten in Übersee'],A:['Confucian academy or shrine','Konfuzianische Akademie oder Schrein']
+  D:['Drifting ice station','Treibende Eisstation'],K:['Concentration camp','Konzentrationslager'],C:['Site of the Cold War','Ort des Kalten Krieges'],M:['Monument','Denkmal'],S:['Salt works','Salzgewinnung'],G:['Gold field','Goldfeld'],P:['Trading post overseas','Handelsposten in Übersee'],A:['Confucian academy or shrine','Konfuzianische Akademie oder Schrein'],J:['Battlefield','Schlachtfeld']
 }
 const sort=record=>{const known=record?.[5];return known?t(...(Array.isArray(known)?known:sorts[known])):''}
 

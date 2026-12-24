@@ -357,6 +357,8 @@ final class MeshView: MTKView {
         depthStencilPixelFormat = .depth32Float
         sampleCount=4
         isUserInteractionEnabled=false
+        // The picture appears together with the names and routes that SwiftUI draws over it. Otherwise they shake against each other.
+        presentsWithTransaction=true
         let d=MTLDepthStencilDescriptor()
         d.depthCompareFunction = .less
         d.isDepthWriteEnabled=true
@@ -461,7 +463,8 @@ final class MeshView: MTKView {
         if !scene.spots.isEmpty {encoder.setFragmentBytes(scene.spots,length:MemoryLayout<SIMD4<Float>>.stride*scene.spots.count,index:1)}
         encoder.drawPrimitives(type:.triangleStrip,vertexStart:0,vertexCount:scene.rows*(2*scene.columns+4))
         encoder.endEncoding()
-        command.present(drawable)
         command.commit()
+        command.waitUntilScheduled()
+        drawable.present()
     }
 }
