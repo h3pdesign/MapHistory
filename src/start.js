@@ -17,7 +17,6 @@ const sections=()=>[
     text:t('Battles, politics, nature, inventions, people and culture on a globe with a timeline.','Schlachten, Politik, Natur, Erfindungen, Menschen und Kultur auf einem Globus mit Zeitleiste.'),
     groups:[
       ...areaGroups.map(({name,areas})=>[t(...name),areas.map(({id,name})=>[t(...name),'?area='+id])]),
-      [t('Kings and queens','Könige und Königinnen'),[[t('Rulers and family trees','Herrscher und Stammbäume'),links.genealogy],...[['england','England'],['france','France','Frankreich'],['empire','Holy Roman Empire and Germany','Reich und Deutschland'],['denmark','Denmark','Dänemark'],['spain','Spain','Spanien']].map(([id,en,de=en])=>[t(en,de),links.genealogy+'?throne='+id])]],
       [t('Old maps of Europe','Alte Europakarten'),[['spruner500','c. 500','ca. 500'],['janvier1762','1762'],['europe1812','1812'],['sduk1844','1844'],['rand1912','1912']].map(([chart,en,de=en])=>[t(en,de),'?area=U&chart='+chart])]
     ]},
   {id:'expeditions',name:'Discovering the World',
@@ -36,7 +35,10 @@ const sections=()=>[
     groups:[
       [t('Results','Ergebnisse'),[[t('Questions and findings','Fragen und Befunde'),links.questions],[t('Map of dated sites','Karte datierter Fundorte'),'']]],
       [t('Study regions','Untersuchungsgebiete'),Object.entries(studyRegions).map(([id,name])=>[t(name,german[name]||name),'?region='+id])]
-    ]}
+    ]},
+  {id:'genealogy',name:t('Rulers and family trees','Herrscher und Stammbäume'),
+    text:t('Who ruled Europe from 324 to today, with parents, marriages and children. Every ruler leads to events and maps of the time.','Wer Europa von 324 bis heute regierte, mit Eltern, Ehen und Kindern. Jeder Herrscher führt zu Ereignissen und Karten seiner Zeit.'),
+    groups:[[t('Thrones','Throne'),[['england','England'],['scotland','Scotland','Schottland'],['france','France','Frankreich'],['empire','Holy Roman Empire and Germany','Reich und Deutschland'],['austria','Austria','Österreich'],['denmark','Denmark','Dänemark'],['sweden','Sweden','Schweden'],['spain','Spain','Spanien'],['russia','Russia','Russland'],['poland','Poland','Polen'],['hungary','Hungary','Ungarn'],['byzantium','Byzantium','Byzanz']].map(([id,en,de=en])=>[t(en,de),'?throne='+id])]]}
 ]
 
 // Pictures of the history card, which change slowly. Each has a cut for phones and a -wide one for large screens.
@@ -78,7 +80,7 @@ export function createStart(go){
       ${groups.map(([title,rows])=>`${title?`<h3>${title}</h3>`:''}<ul>${rows.map(([text,to])=>`<li><a href="${to.startsWith('#')?to:links[id]+to}">${text}</a></li>`).join('')}</ul>`).join('')}</div></section>`).join('')
     // The Mac app leaves out the beta link, because Apple allows no betas in the App Store.
     q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/MapHistory#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.</p>
-      <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress')}</span>
+      <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain, Wikimedia Commons','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse, Wikimedia Commons')}</span>
       ${window.webkit?.messageHandlers?.mapHistory?'':`<a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">${t('Mac and Apple TV beta','Beta für Mac und Apple TV')}</a>`}
       <a href="https://h3pdesign.github.io/MapHistory/privacy.html" target="_blank" rel="noopener">${t('Privacy','Datenschutz')}</a>`
   }

@@ -43,7 +43,7 @@ export function createGenealogy(leave){
   languageButton(header)
   for(const [name,sign] of [['back',ArrowLeft],['trail',ChevronLeft],['list',List]])q(`[data-${name}]`).append(icon(sign))
   ;[Plus,Minus,Maximize].forEach((sign,i)=>q('.treeZoom').children[i].append(icon(sign)))
-  let data,reigns,tone,names,index
+  let data,reigns,tone,names,index,portraits
   // mode is 'throne' for all rulers of a throne, 'family' for the relatives of one person.
   let state={mode:'throne',throne:null,person:null},year=1700,scale=1,tree,trail=[]
 
@@ -52,6 +52,8 @@ export function createGenealogy(leave){
     const response=await fetch('./genealogy/genealogy.json',{cache:'no-cache'})
     if(!response.ok)throw Error(t('The family trees could not be loaded.','Die Stammbäume konnten nicht geladen werden.'))
     const read=await response.json()
+    // The trees also work without pictures.
+    portraits=await fetch('./genealogy/portraits.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).catch(()=>({people:{},licences:[]}))
     reigns=new Map()
     tone=[]
     for(const throne of read.thrones){
@@ -88,9 +90,30 @@ export function createGenealogy(leave){
     return house===undefined?null:tone[house]
   }
 
+  // The ring sign stands for a marriage in every family tree. It is drawn, because not every font has it.
+  const rings=()=>{
+    const sign=make('span','rings')
+    sign.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="12" r="5.5"/><circle cx="15.5" cy="12" r="5.5"/></svg>'
+    sign.title=t('married','verheiratet')
+    sign.setAttribute('role','img')
+    sign.setAttribute('aria-label',sign.title)
+    return sign
+  }
+  const picture=(id,small)=>portraits.people[id]&&Object.assign(new Image(),{className:small?'face':'',alt:'',decoding:'async',loading:'lazy',draggable:false,src:`./genealogy/portraits/${id}${small?'-s':''}.webp`})
+  function portrait(id){
+    if(!portraits.people[id])return
+    const [file,author,licence]=portraits.people[id],[name,address]=portraits.licences[licence],figure=make('figure'),credit=make('figcaption')
+    const link=(text,href)=>Object.assign(make('a','',text),{href,target:'_blank',rel:'noopener'})
+    const image=picture(id)
+    image.alt=t('Portrait: ','Bildnis: ')+data.people[id].n
+    credit.append(author?author+' · ':'',link(/^Public domain$/.test(name)?t('Public domain','Gemeinfrei'):name==='No restrictions'?t('No restrictions','Ohne Einschränkung'):name,address||'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)),' · ',link('Wikimedia Commons ↗','https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)))
+    figure.append(image,credit)
+    return figure
+  }
+
   // The list: who ruled in a year, or what a search finds.
   function line(id,title,detail,mark,action){
-    const b=button('rulerRow',action,make('span','',make('strong','',title),make('small','',detail)))
+    const b=button('rulerRow',action,picture(id,true),make('span','',make('strong','',title),make('small','',detail)))
     if(mark)b.style.setProperty('--tone',mark)
     b.setAttribute('aria-current',id===state.person)
     return b
@@ -176,7 +199,7 @@ export function createGenealogy(leave){
       const small=make('small')
       if(here?.length)small.append(icon(Crown),make('b','',mode==='throne'?here.map(r=>when(r.from,r.to)).join(', '):t(...here[0].throne.name)+' '+when(here[0].from,here[0].to)))
       else small.append(life(p)||' ')
-      const b=button('person'+(here?.length?' ruler':''),()=>mode==='throne'?show({...state,person:id}):visit(id),make('span','',name(id)),small)
+      const b=button('person'+(here?.length?' ruler':''),()=>mode==='throne'?show({...state,person:id}):visit(id),picture(id,true),make('div','',make('span','',name(id)),small))
       b.dataset.id=id
       b.style.cssText=`left:${x}px;top:${y}px;width:${box.width}px;height:${box.height}px`
       const house=here?.find(r=>r.house!==null)?.house
@@ -201,7 +224,7 @@ export function createGenealogy(leave){
       b.title=when(own[0][1],own.at(-1)[2])
       return b
     }):[])
-    q('.treeKey').innerHTML=[['',t('child','Kind')],...mode==='throne'?[['mother',t('through the mother','über die Mutter')]]:[['partner',t('marriage','Ehe')],['partner bond',t('couple, no known marriage','Paar ohne bekannte Ehe')]]]
+    q('.treeKey').innerHTML=[['',t('child','Kind')],...mode==='throne'?[['mother',t('through the mother','über die Mutter')]]:[['partner',rings().outerHTML+t('marriage','Ehe')],['partner bond',t('couple, no known marriage','Paar ohne bekannte Ehe')]]]
       .map(([kind,label])=>`<span><i class="${kind}"></i>${label}</span>`).join('')
   }
   function mark(){
@@ -266,6 +289,7 @@ export function createGenealogy(leave){
   const map=(area,from,to,extra='')=>openLink(`#history?area=${encodeURIComponent(area)}&years=${from}-${to}${extra}`)
   function link(id,detail){
     const b=button('relative',()=>visit(id),make('span','',name(id)),make('small','',detail??life(data.people[id])))
+    if(portraits.people[id]){b.classList.add('pictured');b.prepend(picture(id,true))}
     if(colour(id)){b.classList.add('ruler');b.style.setProperty('--tone',colour(id))}
     return b
   }
@@ -289,6 +313,8 @@ export function createGenealogy(leave){
     close.setAttribute('aria-label',t('Close','Schließen'))
     const houses=[...new Set(own.map(r=>r.house))].filter(h=>h!==null).map(h=>t(...data.houses[h]))
     parts.push(make('div','cardTop',make('div','',houses.length&&make('p','kicker',houses.join(' · ')),make('h2','',name(id))),close))
+    const shown=portrait(id)
+    if(shown)parts.push(shown)
     const actions=make('div','actions')
     if(state.mode==='throne')actions.append(button('primary',()=>show({...state,mode:'family'}),icon(Users),t('Parents, partners, children','Eltern, Partner, Kinder')))
     else if(own.length)actions.append(button('primary',()=>show({mode:'throne',throne:own[0].throne,person:id}),icon(Crown),t('In the tree of ','Im Stammbaum: ')+t(...own[0].throne.name)))
@@ -304,7 +330,13 @@ export function createGenealogy(leave){
     block(t('Life','Leben'),fact(t('Born','Geboren'),p.b,p.p),fact(t('Died','Gestorben'),p.d,p.q))
     block(t('Parents','Eltern'),[p.f,p.m].filter(Boolean).map(x=>link(x)))
     const siblings=[...new Set([p.f,p.m].filter(Boolean).flatMap(x=>data.people[x].c||[]))].filter(x=>x!==id)
-    const bond=c=>c.first||c.last?t('married ','verh. ')+when(c.first??'?',c.last&&c.last!==c.first?c.last:c.first??c.last):undefined
+    // Married, with the years where they are known.
+    const bond=c=>{
+      if(!c.married)return
+      const years=make('span','',c.first||c.last?when(c.first??'?',c.last??c.first):life(data.people[c.partner]))
+      if(c.first||c.last)years.prepend(rings())
+      return years
+    }
     for(const c of couples(data.people,id))block(c.partner?t('Partner and children','Partner und Kinder'):t('Children','Kinder'),c.partner&&link(c.partner,bond(c)),c.children.length&&make('div','children',...c.children.map(x=>link(x))))
     block(t('Brothers and sisters','Geschwister'),siblings.map(x=>link(x)))
     const events=(p.e||[]).map(i=>data.events[i])

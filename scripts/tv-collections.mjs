@@ -201,7 +201,7 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
   items:browse.inventions.map(([year,name,,subject,words])=>({id:known.get(year+name),subject,words}))})
 await save('start',{entries:(await load('public/history/manifest.json')).count})
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
-for(const id of ['header','history','expeditions','battles','maps','research'])await copy('start/'+id+'.webp','start-'+id+'.webp')
+for(const id of ['header','history','expeditions','battles','maps','research','genealogy'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await save('symbols',{
   categories:Object.entries(colors).map(([id,color])=>({id,title:pair(id),color,shape:pictograms[id]})),
   periods:Object.entries(periods).map(([id,[,,color]])=>({id,title:pair(id),color}))

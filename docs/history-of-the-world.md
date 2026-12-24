@@ -275,7 +275,7 @@ Sites such as Stonehenge or Ertebølle also say what they are. About 215 well-kn
 
 ## Rulers and family trees
 
-The family trees show who ruled in Europe from the 4th century to today: 51 thrones, 1,375 reigns and 1,175 rulers, with their parents, husbands, wives and children, about 8,800 people in all. The list names every ruler of a chosen year. A tree joins the rulers of one throne by descent, solid through the father and dashed through the mother, with the people between them. For each person a second tree shows three generations of ancestors, all couples and their children. Every person there leads on to the next family.
+The family trees show who ruled in Europe from the 4th century to today: 51 thrones, 1,375 reigns and 1,175 rulers, with their parents, husbands, wives and children, about 8,800 people in all. The list names every ruler of a chosen year. A tree joins the rulers of one throne by descent, solid through the father and dashed through the mother, with the people between them. For each person a second tree shows three generations of ancestors, all couples and their children. Every person there leads on to the next family. The sign ⚭ stands for a marriage. The trees have a tab of their own after Research.
 
 The button “Rulers and family trees” in the history panel opens the year and country in view. About 950 events that name a ruler or relative link to that person, and each person lists these events, the places of birth and death, and the maps of the reign.
 
@@ -285,6 +285,7 @@ The button “Rulers and family trees” in the history panel opens the year and
 - Some families stand apart in a tree because no descent is known or it lies too far back. Descent in the earliest times is partly legend or disputed.
 - “Couple, no known marriage” means that Wikidata names only their children. Some of these couples are disputed, such as several children ascribed to Henry VIII.
 - Events are matched by name and year, by a script. A random sample of 70 showed one wrong link, which was corrected.
-- There are no portraits.
+- Portraits come from [Wikimedia Commons](https://commons.wikimedia.org): 2,132 pictures of rulers and of their husbands and wives, only files in the public domain or under CC0, CC BY or CC BY-SA. The person's details name the author and licence and link to the file, which is reduced in size here and cut to a square for the small pictures. All were looked through once. 22 were left out, because they show a tomb, a text, a coat of arms or somebody else.
+- Most pictures of people before about 1400 are coins, seals or much later imaginations, not likenesses. People without a free picture in Wikidata have none, and other relatives were not looked up.
 
-`scripts/genealogy.py` writes `public/genealogy` and explains the format in its first lines. `src/familyTree.js` works out the positions of the boxes without any page, `src/genealogy.js` draws them.
+`scripts/genealogy.py` writes `public/genealogy` and `scripts/portraits.py` the pictures, both explain the format in their first lines. Choices of pictures made by hand stand in `data/genealogy/portraits.txt`. `src/familyTree.js` works out the positions of the boxes without any page, `src/genealogy.js` draws them.

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFile} from 'node:fs/promises'
+import {readFile,readdir} from 'node:fs/promises'
 import {box,couples,familyOf,rulersIn,throneTree,yearOf} from './familyTree.js'
 
 const read=async file=>JSON.parse(await readFile(new URL('../public/'+file,import.meta.url),'utf8'))
@@ -57,4 +57,14 @@ test('events of the family trees are still in the database',async()=>{
   // Events are renamed now and then. Run scripts/genealogy.py again when too many links are lost.
   const lost=events.filter(([year,title])=>!known.has(year+' '+title))
   assert.ok(lost.length<events.length/20,lost.length+' of '+events.length+' events are gone')
+})
+test('portraits have a person, both files and a free licence',async()=>{
+  const {licences,people:portraits}=await read('genealogy/portraits.json')
+  const files=new Set(await readdir(new URL('../public/genealogy/portraits/',import.meta.url)))
+  for(const [id,[file,,licence]] of Object.entries(portraits)){
+    assert.ok(people[id]&&file&&licences[licence],id)
+    assert.ok(files.delete(id+'.webp')&&files.delete(id+'-s.webp'),id)
+  }
+  assert.equal(files.size,0)
+  for(const [name] of licences)assert.match(name,/^(Public domain|CC0|No restrictions|CC BY(-SA)? [\d.]+( \w\w)?)$/)
 })

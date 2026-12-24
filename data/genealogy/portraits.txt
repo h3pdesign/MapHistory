@@ -1,0 +1,128 @@
+# Choices for the pictures of rulers, their husbands and wives. scripts/portraits.py explains the three kinds.
+skip Q471475 # Inge the Younger: an inscription
+skip Q51779 # Violant of Hungary: a relief of unnamed heads
+skip Q63533 # Faustina: a belt
+skip Q151587 # Anna Koltovskaya: a tomb
+skip Q180761 # Anna of Hohenstaufen: a coffin
+skip Q195240 # Marie of Lusignan, Queen of Aragon: a tomb of another queen
+skip Q230507 # Saint Margaret of Scotland: an altar
+skip Q233534 # Galswintha: a landscape
+skip Q262305 # Margaret Fredkulla: too faded
+skip Q429905 # Joan of Castro: a tomb
+skip Q470403 # Isabella of Portugal: the Duchess of Burgundy of the same name
+skip Q777871 # Elisenda of Montcada: the foot of a tomb
+skip Q1468736 # Stephanie, Queen of Pamplona: too faded
+skip Q1696905 # Johanna Beatrix von Dietrichstein-Nikolsburg: a coat of arms
+skip Q2305403 # Catherine of Bjurum: a seal on a tomb
+skip Q2779130 # Mechtild of Nassau: a tomb
+skip Q3235355 # Morta: shows Mindaugas
+skip Q3494405 # Bjaðmunjo Mýrjartaksdóttir: text
+skip Q3623189 # Theodora Smilets of Bulgaria: a ring
+skip Q4811064 # Bjaðǫk: text
+skip Q13406311 # Berchildis: a ring
+skip Q17021359 # Wulfthryth of Wessex: text
+face Q312605 .25 .24 .48 # Theudebert II
+face Q316888 .25 .24 .48 # Sigebert II
+face Q316892 .25 .24 .48 # Sigebert III
+face Q309919 .25 .24 .48 # Clovis II
+face Q304688 .25 .24 .48 # Childebert the Adopted
+face Q162356 .5 .22 .42 # Lady Jane Grey
+face Q310999 .25 .24 .48 # Magnus the Good
+face Q246812 .25 .24 .48 # Sweyn II of Denmark
+face Q311996 .25 .24 .48 # Magnus Barefoot
+face Q312735 .49 .22 .36 # James II of Aragon
+face Q47412 .47 .55 .6 # Ferdinand I of Aragon
+face Q105105 .25 .24 .48 # Theodoric the Great
+face Q312607 .25 .24 .48 # Vitiges
+face Q312504 .25 .24 .48 # Aistulf
+face Q461667 .5 .2 .36 # Filippo II, Duke of Savoy
+face Q175250 .53 .45 .42 # Vittorio Emanuele I of Sardinia
+face Q312683 .57 .22 .3 # Carlo Felice I of Sardinia
+face Q299675 .47 .43 .36 # Francesco I de' Medici
+face Q160101 .5 .47 .6 # Adolf, King of the Romans
+face Q44361 .58 .3 .3 # Ludwig I of Bavaria
+face Q387368 .57 .7 .38 # Jaromír
+face Q26486 .51 .4 .2 # Ladislaus I of Hungary
+face Q156147 .52 .12 .25 # Ladislaus IV of Hungary
+face Q332516 .46 .28 .4 # Iziaslav I of Kiev
+face Q143099 .5 .26 .4 # Sviatopolk II of Kiev
+face Q178004 .25 .24 .48 # Marcian
+face Q183452 .25 .24 .48 # Zeno
+face Q193056 .25 .24 .48 # Basiliscus
+face Q173470 .25 .24 .48 # Anastasius I
+face Q183445 .25 .24 .48 # Justin I
+face Q183813 .25 .24 .48 # Justin II
+face Q181764 .25 .24 .48 # Maurice
+face Q31513 .25 .24 .48 # Heraklonas
+face Q41613 .25 .24 .48 # Constans II
+face Q41605 .25 .24 .48 # Constantine IV
+face Q44386 .25 .24 .48 # Leontius
+face Q41637 .25 .24 .48 # Tiberios III
+face Q41620 .25 .24 .48 # Anastasios II
+face Q31755 .25 .24 .48 # Leo III the Syrian
+face Q41635 .76 .24 .48 # Konstantinos V
+face Q41645 .17 .22 .24 # Leo IV the Khazar
+face Q41661 .32 .22 .24 # Konstantinos VI
+face Q41640 .25 .24 .48 # Michael II
+face Q41603 .76 .24 .48 # John I Tzimiskes
+face Q41663 .76 .24 .48 # Konstantinos VIII
+face Q41657 .25 .24 .48 # Romanos III Argyros
+face Q41838 .76 .24 .48 # Michael V Kalaphates
+face Q41681 .76 .24 .48 # Michael VI Bringas
+face Q192264 .5 .36 .35 # Simeon I of Bulgaria
+face Q40061 .41 .59 .32 # Emma of Normandy
+face Q57126 .5 .27 .5 # Anne of Cleves
+face Q62054 .5 .34 .34 # Gertrude of Süpplingenburg
+face Q64231 .58 .32 .3 # Adelheid of Meissen
+face Q72556 .76 .24 .48 # Eleanor of Castile
+face Q113021 .86 .17 .3 # Berengaria of Barcelona
+face Q225411 .5 .27 .33 # Louise of Lorraine
+face Q231457 .49 .33 .35 # Maria Amalia of Naples and Sicily
+face Q231764 .62 .31 .3 # Sophie Amalie of Brunswick-Lüneburg
+face Q231798 .56 .45 .5 # Marie of Luxembourg
+face Q235447 .48 .47 .4 # Philippa of England
+face Q235603 .25 .24 .48 # Aelia Flaccilla
+face Q236978 .47 .38 .33 # Wilhelmine of Prussia, Queen of the Netherlands
+face Q239443 .5 .3 .36 # Margaret Leijonhufvud
+face Q240860 .5 .58 .35 # Constance of Hungary
+face Q242395 .47 .25 .35 # Thyra
+face Q254986 .48 .4 .7 # Blanche of Bourbon
+face Q258150 .25 .24 .48 # Verina
+face Q261082 .43 .2 .4 # Yolande of Valois
+face Q292321 .5 .88 .7 # Eleanor of England, Countess of Bar
+face Q292855 .58 .42 .75 # Barbara Gonzaga
+face Q310334 .45 .36 .42 # Antoine of Navarre
+face Q434493 .86 .36 .3 # Magda Lupescu
+face Q440132 .5 .56 .5 # Magdalena of Saxony
+face Q441662 .42 .54 .75 # Isabella of Aragon
+face Q449884 .33 .24 .5 # Isabel Marshal
+face Q454810 .67 .34 .28 # Margaret of Thuringia
+face Q454929 .68 .32 .28 # Anna of Saxony, Electress of Brandenburg
+face Q462661 .47 .36 .4 # Ludmilla of Bohemia
+face Q769720 .44 .34 .6 # Jutta of Saxony
+face Q853282 .62 .5 .32 # Blanche II of Navarre
+face Q955661 .18 .38 .35 # Maria Dolgorukaya
+face Q973678 .65 .22 .3 # Gyda Eiriksdatter
+face Q1059466 .72 .16 .35 # Maria de Luna
+face Q1405862 .5 .38 .35 # Sybilla of Conversano
+face Q1776973 .76 .28 .45 # Gertrude of Dagsburg
+face Q2298294 .24 .46 .3 # Rogneda
+face Q2332287 .31 .35 .3 # Ingegerd Olofsdotter of Sweden
+face Q2334263 .56 .38 .3 # Malusha of Dereva
+face Q2461901 .48 .21 .35 # Theophano Martiniake
+face Q2469381 .27 .5 .65 # Maria Palaiologina
+face Q2498514 .74 .26 .35 # Sophia of Lithuania
+face Q2626185 .42 .42 .75 # Irene Kantakouzene
+face Q2668881 .43 .16 .36 # Anna, Grand Duchess of Lithuania
+face Q2746341 .3 .42 .32 # Ælfthryth
+face Q2797080 .62 1.12 .7 # Anna of Glogau
+face Q2842845 .47 .2 .35 # Marguerite de l'Aigle
+face Q2984484 .39 .2 .3 # Gryfina of Halych
+face Q3355204 .72 .72 .3 # Astrid Olofsdotter
+face Q3526355 .7 .4 .3 # Theudechild
+face Q3548104 .5 .38 .28 # Ultrogothe
+face Q3572684 .78 .47 .25 # Teresa Gil de Vidaure
+face Q3656650 .76 .24 .48 # Irene Lekapene
+face Q3695445 .25 .24 .48 # Constantina
+face Q4534213 .49 .45 .28 # Gerberga
+face Q5056642 .62 .35 .32 # Gaudiosa

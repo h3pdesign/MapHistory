@@ -5,7 +5,7 @@
 // Both return {width,height,boxes,lines}. A box has the id of its person and its upper left corner x, y.
 // A line has points [x,y] and a kind: child, mother for descent through the mother, partner for a marriage
 // or bond for a couple known only from their children.
-export const box={width:164,height:60}
+export const box={width:196,height:60}
 const gap=16,row=102,shelf=1500
 
 const elbow=(a,b,kind,at=(a[1]+b[1])/2)=>({kind,points:a[0]===b[0]?[a,b]:[a,[a[0],at],[b[0],at],b]})

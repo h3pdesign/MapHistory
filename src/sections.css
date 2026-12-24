@@ -59,16 +59,16 @@
   #battle.tabbed .battleTop h1,#battle.tabbed #battleChoice{min-width:0;flex-shrink:1}
 }
 @media(max-width:1400px){.sectioned #beta{display:none}.sectioned #import span,.sectioned #export span{display:none}}
-@media(max-width:1120px){
-  .tabbed .brand,.sectioned .brand{font-size:0;gap:0;padding-right:12px}
-  .sections svg{display:none}
-}
+@media(max-width:1540px){.sections svg{display:none}}
+@media(max-width:1260px){.tabbed .brand,.sectioned .brand{font-size:0;gap:0;padding-right:12px}}
+@media(max-width:1120px){.sections:not(#_#_) button{padding:0 7px}}
+@media(min-width:901px) and (max-width:1000px){.sections{gap:0}.sections:not(#_#_) button{padding:0 5px;font-size:12px}}
 @media(max-width:900px){
   :root:has(.sections){--tabs:calc(56px + env(safe-area-inset-bottom))}
   .sectioned main{height:calc(100dvh - var(--head) - var(--tabs))}
   .tabbed[open]:not(.immersive){padding-bottom:var(--tabs)!important}
   .sections{position:fixed;inset:auto 0 0;height:var(--tabs);padding:0 4px env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);z-index:5;gap:0}
-  .sections:not(#_#_) button{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;padding:0;font-size:clamp(9.5px,2.6vw,11px)}
+  .sections:not(#_#_) button{flex:1 1 auto;flex-direction:column;justify-content:center;gap:3px;padding:0;font-size:clamp(9.5px,2.6vw,11px)}
   .sections svg{display:block;width:20px;height:20px}
   .sections [aria-current]:after{inset:0 22% auto;border-radius:0 0 3px 3px}
   .immersive .sections{display:none}
