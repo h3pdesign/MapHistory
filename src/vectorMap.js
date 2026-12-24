@@ -15,6 +15,36 @@ export function shape(numbers,unit,skip=0){
   }
   return measure(points,skip?numbers[0]:0)
 }
+// The place at a screen offset from the middle of the map, and the middle that puts a place at
+// such an offset. Offsets beyond the globe count as its rim.
+function onGlobe(x,y,scale){
+  const k=Math.min(1,.95*scale/(Math.hypot(x,y)||1)),u=x*k/scale,v=-y*k/scale
+  return [Math.sqrt(1-u*u-v*v),u,v]
+}
+const top=geoNaturalEarth1Raw(0,Math.PI/2)[1]
+const within=(v,limit)=>Math.max(-limit,Math.min(limit,v))
+const turn=lon=>((lon+540)%360+360)%360-180
+export function pointAt({globe,lon,lat,scale,tilt=0},x,y){
+  if(globe){
+    const [w,u,v]=onGlobe(x,y,scale),sin=Math.sin(lat*rad),cos=Math.cos(lat*rad)
+    return [turn(lon+Math.atan2(u,w*cos-v*sin)/rad),Math.asin(within(w*sin+v*cos,1))/rad]
+  }
+  const height=geoNaturalEarth1Raw(0,lat*rad)[1]-y/(scale*Math.cos(tilt))
+  const [east,north]=geoNaturalEarth1Raw.invert(x/scale,within(height,top))
+  return [turn(lon+east/rad),north/rad]
+}
+export function centreFor({globe,lat,scale,tilt=0},[east,north],x,y){
+  if(globe){
+    const [w,u,v]=onGlobe(x,y,scale),lift=Math.atan2(v,w)
+    const a=Math.asin(within(Math.sin(north*rad)/Math.hypot(v,w),1)),near=phi=>Math.abs(phi-lat*rad)
+    // Seen across a pole, the same place has a second solution.
+    const phi=within([a-lift,Math.PI-a-lift,-Math.PI-a-lift].reduce((best,p)=>near(p)<near(best)?p:best),Math.PI/2)
+    return [turn(east-Math.atan2(u,w*Math.cos(phi)-v*Math.sin(phi))/rad),phi/rad]
+  }
+  const height=geoNaturalEarth1Raw(0,north*rad)[1]+y/(scale*Math.cos(tilt))
+  const wide=geoNaturalEarth1Raw(1,north*rad)[0]
+  return [turn(east-x/scale/wide/rad),geoNaturalEarth1Raw.invert(0,within(height,top))[1]/rad]
+}
 // A shape from a list of longitude and latitude pairs.
 export function course(pairs){
   const points=new Float32Array(pairs.length*2)
