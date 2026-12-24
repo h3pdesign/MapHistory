@@ -221,7 +221,6 @@ s|3|1826|||Kamenny Island Theatre||at:30.27546,59.976688,1247
 x|3|1912|||Tolstoy House||at:30.342478,59.929364,8858
 s|3|1967|||Oktyabrskiy Big Concert Hall|Oktjabrski-Konzertsaal|at:30.365549,59.935523,4995
 t|3|1857|||Church of the Visitation||at:30.369165,59.96626,737
-x|3|1300|1301||Landskrona||l:30.40694,59.94417
 o|3|1995|||Park 300 Years of Saint Petersburg||at:30.199891,59.982984,373823
 t|3|1805|||Annunciation Church||at:30.262479,59.983223,362
 x|3|1786|||Matveev Bridge||l:30.29375,59.92770
@@ -231,3 +230,4 @@ s|3|1987|||Na Neve Theatre||at:30.309225,59.91408,3492
 x|3|1733|||Semyonovsky Bridge|Semjonowski-Brücke|l:30.32694,59.92522
 f|3|1703|||Trubetskoy Bastion||at:30.313281,59.948504,84
 o|3|1842|||Alexander Park||at:30.306964,59.953268,183118
+t|3|1711|||Old Trinity Cathedral||at:30.326745,59.954138,2186
