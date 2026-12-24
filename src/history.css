@@ -80,9 +80,24 @@
 #atlas .battleLinks a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--accent);border-radius:8px;color:var(--accent);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
 #atlas .battleLinks a:first-child{flex:1;background:var(--accent);color:#fff}
 .battleLinks svg{width:16px;height:16px}
+.inventionDrawing{margin:0;display:grid;align-content:start;gap:4px}
+.inventionDrawing img{display:block;width:100%;height:190px;object-fit:contain;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.inventionDrawing figcaption{font-size:11px;line-height:1.4;color:var(--muted)}
+.connected{display:grid;gap:2px}
+.connected strong{margin-top:6px;font-size:12px;font-weight:650}
+.connected .campaigns{padding:4px 0 6px}
+/* The drawing stands beside the text on phones, where the card is low. */
+@media(max-width:650px){
+  #atlas .placeBody section:has(>.inventionDrawing){grid-template-columns:112px minmax(0,1fr)}
+  #atlas .placeBody section:has(>.inventionDrawing)>*{grid-column:1/-1}
+  #atlas .placeBody section>.inventionDrawing{grid-column:1}
+  #atlas .placeBody section>.inventionDrawing+p{grid-column:2}
+  .inventionDrawing img{height:76px;padding:4px}
+}
 .eventCard{position:absolute;top:15px;right:16px;background:#fff;width:min(315px,82%);border-radius:12px;padding:14px 18px;font-size:13px;line-height:1.5;max-height:70%;overflow:auto;z-index:2}
 :is(.routeStops,.routeEvents):empty{display:none}
 #atlas .aboutTown:not([hidden]){display:flex;align-items:center;gap:4px;min-height:32px;margin:8px 0 0;padding:0 10px;border:1px solid var(--edge);font-size:12px;font-weight:600}
+#atlas .eventCard:has(.aboutTown:not([hidden])) .placeBody{margin-bottom:0;padding-bottom:0}
 .aboutTown[hidden]{display:none}
 .aboutTown svg{width:13px;height:13px}
 .routeStops ol{margin:4px 0 8px;padding:0;list-style:none}
@@ -91,9 +106,9 @@
 #atlas .routeStops button{justify-content:start;min-height:0;padding:0;text-align:left;font-size:12px;color:var(--accent)}
 :is(.routeStops,.routeEvents) .atlasHeading{margin:10px 0 4px}
 .routeStops p{margin:0 0 8px}
-#atlas .routeEvents .historyRow{display:flex;width:100%;justify-content:start;align-items:start;gap:10px;padding:7px 0;line-height:1.35;text-align:left}
-#atlas .routeEvents .historyRow>span:last-child{display:grid;gap:2px;min-width:0}
-#atlas .routeEvents .historyRow small{margin:0;font-weight:450}
+#atlas :is(.routeEvents,.connected) .historyRow{display:flex;width:100%;justify-content:start;align-items:start;gap:10px;padding:7px 0;line-height:1.35;text-align:left}
+#atlas :is(.routeEvents,.connected) .historyRow>span:last-child{display:grid;gap:2px;min-width:0}
+#atlas :is(.routeEvents,.connected) .historyRow small{margin:0;font-weight:450}
 #atlas .developCity{position:absolute;z-index:1;top:44px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;max-width:calc(100% - 130px);height:36px;padding:0 14px;border-radius:18px;background:#fff;color:var(--accent);font-size:13px;font-weight:600;white-space:nowrap;box-shadow:var(--floating)}
 #atlas .developCity[hidden],#atlas.immersive .developCity{display:none}
 .developCity svg{width:14px;height:14px;fill:currentColor;flex:none}
@@ -136,4 +151,4 @@
  #atlas .eraRow button{font-size:11px;padding:0 5px}
 }
 /* On a phone the card is low: the account of the battle comes before the link to the town. */
-@media(max-width:650px){#atlas .eventCard:has(.battleLinks) .aboutTown{display:none}}
+@media(max-width:650px){#atlas .eventCard:has(.battleLinks,.inventionDrawing) .aboutTown{display:none}}

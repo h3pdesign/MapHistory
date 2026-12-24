@@ -1,0 +1,249 @@
+# Inventions and the events they belong to. The cards of both lead to each other.
+# year|title|year|title|reason in English|reason in German
+1800|Volta describes the electric battery|1820|Ørsted links electricity and magnetism|Ørsted's needle moved beside the current of a battery.|Ørsteds Nadel bewegte sich neben dem Strom einer Batterie.
+1820|Ørsted links electricity and magnetism|1821|Faraday's electric rotation|One year later a wire turns round a magnet: the first motor.|Ein Jahr später dreht sich ein Draht um einen Magneten: der erste Motor.
+1821|Faraday's electric rotation|1831|Faraday discovers electromagnetic induction|From motion by current to current by motion.|Von der Bewegung durch Strom zum Strom durch Bewegung.
+1831|Faraday discovers electromagnetic induction|1832|Pixii's generator|The first machine built on Faraday's discovery.|Die erste Maschine nach Faradays Entdeckung.
+1831|Faraday discovers electromagnetic induction|1866|Dynamo principle|The generator learns to do without permanent magnets.|Der Generator kommt nun ohne Dauermagnete aus.
+1866|Dynamo principle|1879|Siemens's electric railway|Strong and cheap current makes electric traction possible.|Starker und billiger Strom macht elektrische Bahnen möglich.
+1879|Siemens's electric railway|1881|First electric tram in Berlin|From the ride at the trade fair to daily service.|Von der Fahrt auf der Messe zum täglichen Betrieb.
+1881|First electric tram in Berlin|1902|Berlin’s first underground railway|Electric traction goes below the streets.|Der elektrische Betrieb geht unter die Straßen.
+1879|Edison's light bulb|1882|Pearl Street power station|Edison's power station feeds his lamps in New York.|Edisons Kraftwerk versorgt seine Lampen in New York.
+1879|Swan's electric lamp|1879|Edison's light bulb|Two similar lamps in one year. The rivals later share a company.|Zwei ähnliche Lampen in einem Jahr. Die Rivalen gründen später eine gemeinsame Firma.
+1809|Davy's electric arc light|1879|Edison's light bulb|The arc was too bright for a room, the glowing thread was not.|Der Lichtbogen war für Räume zu grell, der Glühfaden nicht.
+1888|Tesla's induction motor|1893|World’s Columbian Exposition|Westinghouse lights the exhibition with Tesla's alternating current.|Westinghouse beleuchtet die Ausstellung mit Teslas Wechselstrom.
+1888|Tesla's induction motor|1891|Three-phase power to Frankfurt|Several-phase current proves itself over 175 kilometres.|Mehrphasiger Strom bewährt sich über 175 Kilometer.
+1885|Closed-core transformer|1891|Three-phase power to Frankfurt|Transformers raise the voltage for the long line.|Transformatoren erhöhen die Spannung für die lange Leitung.
+1893|Ferris wheel|1893|World’s Columbian Exposition|The great attraction of the exhibition in Chicago.|Die große Attraktion der Ausstellung in Chicago.
+1893|Judson's clasp locker|1893|World’s Columbian Exposition|Judson shows his fastener at the exhibition.|Judson zeigt seinen Verschluss auf der Ausstellung.
+1893|Judson's clasp locker|1913|Zip fastener|Sundback turns hooks into interlocking teeth.|Sundback macht aus Haken ineinandergreifende Zähne.
+1851|The Great Exhibition|1851|Crystal Palace|The hall of the exhibition is an invention itself.|Die Halle der Ausstellung ist selbst eine Erfindung.
+1851|The Great Exhibition|1849|Corliss steam engine|World's fairs show the new machines: a Corliss engine drives the one of 1876.|Weltausstellungen zeigen die neuen Maschinen: Eine Corliss-Maschine treibt die von 1876 an.
+1855|First world’s fair in Paris|1854|Aluminium made by a chemical process|Bars of the new metal are shown at the exhibition.|Barren des neuen Metalls liegen auf der Ausstellung.
+1854|Aluminium made by a chemical process|1886|Aluminium by electrolysis|Current makes the dear metal cheap.|Strom macht das teure Metall billig.
+1886|Aluminium by electrolysis|1886|Hall's aluminium process|The same process, found on both sides of the Atlantic in one year.|Dasselbe Verfahren, im selben Jahr auf beiden Seiten des Atlantiks gefunden.
+1804|Jacquard's punched-card loom|1831|The silk weavers of Lyon revolt|The weavers of the silk city fight for their wages.|Die Weber der Seidenstadt kämpfen um ihren Lohn.
+1804|Jacquard's punched-card loom|1889|Punched card tabulator|Cards with holes move from weaving to counting.|Gelochte Karten wandern vom Weben zum Zählen.
+1811|Luddites break machines|1804|Jacquard's punched-card loom|Weavers in England and France attack machines that threaten their work.|Weber in England und Frankreich greifen Maschinen an, die ihre Arbeit bedrohen.
+1844|Uprising of the Silesian weavers|1845|Howe's sewing machine|Machines change the making of cloth and clothes, and hand workers lose their living.|Maschinen verändern die Herstellung von Stoff und Kleidung, und Handarbeiter verlieren ihr Brot.
+1830|Thimonnier's sewing machine|1845|Howe's sewing machine|From chain stitch to lockstitch.|Vom Kettenstich zum Steppstich.
+1845|Howe's sewing machine|1851|Singer sewing machine|Howe wins his patent case, and Singer has to pay.|Howe gewinnt den Patentprozess, und Singer muss zahlen.
+1804|Trevithick's railway locomotive|1825|Stockton and Darlington Railway opens|From the first train on rails to the first public steam railway.|Vom ersten Zug auf Schienen zur ersten öffentlichen Dampfbahn.
+1829|Rocket wins at Rainhill|1830|Liverpool and Manchester Railway opens|The trials choose the engines for this line.|Das Rennen wählt die Lokomotiven für diese Strecke aus.
+1830|Liverpool and Manchester Railway opens|1835|First German railway, Nuremberg–Fürth|Five years later steam trains reach Germany.|Fünf Jahre später erreicht die Dampfbahn Deutschland.
+1830|Liverpool and Manchester Railway opens|1830|Baltimore and Ohio Railroad|Britain and America open their first railways for travellers in one year.|Großbritannien und Amerika eröffnen im selben Jahr ihre ersten Bahnen für Reisende.
+1839|Saxonia, first practical German locomotive|1835|First German railway, Nuremberg–Fürth|The first line still ran with an engine from England.|Die erste Strecke fuhr noch mit einer Lokomotive aus England.
+1869|Westinghouse air brake|1869|First transcontinental railroad|Longer and faster trains need better brakes.|Längere und schnellere Züge brauchen bessere Bremsen.
+1865|Pullman sleeping car|1894|Pullman strike|Workers of the wagon maker strike against wage cuts.|Die Arbeiter des Wagenbauers streiken gegen Lohnkürzungen.
+1867|Dynamite|1869|First transcontinental railroad|Nitroglycerin blasted the tunnels of the Sierra Nevada, dynamite those that followed.|Nitroglyzerin sprengte die Tunnel der Sierra Nevada, Dynamit die späteren.
+1847|Nitroglycerin|1867|Dynamite|Nobel makes the dangerous oil safe to handle.|Nobel macht das gefährliche Öl beherrschbar.
+1867|Dynamite|1875|Blasting gelatine|Nobel's second, stronger explosive.|Nobels zweiter, stärkerer Sprengstoff.
+1867|Dynamite|1901|First Nobel Prizes awarded|The profits from dynamite pay for the prizes.|Der Gewinn aus dem Dynamit bezahlt die Preise.
+1889|Cordite|1884|Smokeless powder|Britain's answer to the French powder.|Großbritanniens Antwort auf das französische Pulver.
+1849|Minié bullet|1863|Battle of Gettysburg|Rifles with such bullets make attacks over open ground deadly.|Gewehre mit solchen Geschossen machen Angriffe über freies Feld tödlich.
+1860|Henry repeating rifle|1864|Battle of Franklin|Union soldiers use the new rifle in the last year of the war.|Soldaten der Union nutzen das neue Gewehr im letzten Kriegsjahr.
+1862|Gatling gun|1884|Maxim machine gun|From the hand crank to a gun that loads itself.|Von der Handkurbel zur Waffe, die sich selbst lädt.
+1884|Maxim machine gun|1916|Tanks go into battle for the first time|The tank is meant to break the rule of the machine gun.|Der Panzer soll die Herrschaft des Maschinengewehrs brechen.
+1828|Needle gun|1866|Austro-Prussian War|Prussian soldiers shoot several times faster than the Austrians.|Preußische Soldaten schießen mehrmals schneller als die österreichischen.
+1847|Krupp's cast-steel gun|1870|Franco-Prussian War|Krupp's steel guns outrange the French bronze ones.|Krupps Stahlkanonen schießen weiter als die französischen aus Bronze.
+1862|Ironclad Monitor|1862|Battle of Hampton Roads|The first fight between ironclads.|Das erste Gefecht zwischen Panzerschiffen.
+1859|Ironclad La Gloire|1862|Battle of Hampton Roads|Armoured ships spread within three years.|Panzerschiffe verbreiten sich binnen drei Jahren.
+1914|Assassination in Sarajevo|1915|Charcoal gas mask|The war that follows brings poison gas and the mask against it.|Der folgende Krieg bringt Giftgas und die Maske dagegen.
+1909|Haber's ammonia synthesis|1915|Charcoal gas mask|Haber also leads the German gas attacks, against which the masks are made.|Haber leitet auch die deutschen Gasangriffe, gegen die man die Masken baut.
+1909|Haber's ammonia synthesis|1913|Haber-Bosch plant at Oppau|From the laboratory table to a factory.|Vom Labortisch in die Fabrik.
+1840|Theory of artificial fertiliser|1842|Superphosphate fertiliser|Theory in Germany, a factory in England.|Die Theorie in Deutschland, die Fabrik in England.
+1842|Superphosphate fertiliser|1909|Haber's ammonia synthesis|Phosphate first, then nitrogen: the food of the fields.|Erst Phosphat, dann Stickstoff: die Nahrung der Felder.
+1915|Steel helmet|1916|Tanks go into battle for the first time|Both answer the war of trenches and shells.|Beide antworten auf den Krieg der Gräben und Granaten.
+1918|Submachine gun MP 18|1919|Treaty of Versailles|The treaty restricts the new weapon.|Der Vertrag schränkt die neue Waffe ein.
+1837|Needle telegraph|1844|Morse telegraph line|Two systems of the same years: needles in Britain, one key in America.|Zwei Systeme derselben Jahre: Nadeln in Großbritannien, eine Taste in Amerika.
+1838|Morse shows his telegraph code|1844|Morse telegraph line|From the ironworks to the line between Washington and Baltimore.|Vom Eisenwerk zur Linie zwischen Washington und Baltimore.
+1844|Morse telegraph line|1860|Pony Express|The telegraph ends the riders' service after eighteen months.|Der Telegraf beendet den Dienst der Reiter nach achtzehn Monaten.
+1844|Morse telegraph line|1858|Atlantic telegraph cable|The wire crosses the ocean.|Der Draht überquert den Ozean.
+1858|Atlantic telegraph cable|1866|Lasting Atlantic cable|The first cable fails after weeks, the later one stays.|Das erste Kabel versagt nach Wochen, das spätere hält.
+1866|Lasting Atlantic cable|1869|Great Northern Telegraph Company|A Danish company takes the wire to China and Japan.|Eine dänische Gesellschaft führt den Draht bis China und Japan.
+1847|Pointer telegraph by Siemens|1847|Siemens and Halske build telegraphs|The invention founds the company.|Die Erfindung begründet die Firma.
+1861|Philipp Reis transmits speech by wire|1876|Bell's telephone|Reis sends tones and some words, Bell clear speech.|Reis überträgt Töne und einige Worte, Bell deutliche Sprache.
+1874|Bell thinks of the telephone|1876|Bell's telephone|From the idea in Canada to the patent in Boston.|Von der Idee in Kanada zum Patent in Boston.
+1876|Bell's telephone|1880|Photophone|Bell sends the voice on a beam of light.|Bell schickt die Stimme auf einem Lichtstrahl.
+1880|Photophone|1970|Glass fibre for telephone calls|Ninety years later light carries telephone calls through glass.|Neunzig Jahre später trägt Licht Gespräche durch Glas.
+1876|Bell's telephone|1891|Automatic telephone exchange|The caller no longer needs an operator.|Der Anrufer braucht kein Fräulein vom Amt mehr.
+1876|Bell's telephone|1946|Telephone in the car|Seventy years later the telephone leaves its wire.|Siebzig Jahre später löst sich das Telefon vom Draht.
+1946|Telephone in the car|1973|Handheld mobile phone|From 36 kilograms to a little more than one.|Von 36 Kilogramm auf wenig mehr als eines.
+1973|Handheld mobile phone|2007|iPhone|The telephone becomes a computer for the pocket.|Das Telefon wird zum Computer für die Tasche.
+1896|Méliès's trick films|1888|Le Prince films a garden scene|From two seconds in a garden to stories with tricks.|Von zwei Sekunden im Garten zu Geschichten mit Tricks.
+1888|Le Prince films a garden scene|1891|Kinetoscope|Several inventors work on moving pictures at the same time.|Mehrere Erfinder arbeiten zugleich an bewegten Bildern.
+1891|Kinetoscope|1895|Lumière brothers' public film screening|From a peep box for one to a screen for all.|Vom Guckkasten für einen zur Leinwand für alle.
+1895|Bioscop film show|1895|Lumière brothers' public film screening|Berlin sees paid film shows weeks before Paris.|Berlin sieht bezahlte Filmvorführungen Wochen vor Paris.
+1839|Daguerreotype announced|1888|Kodak camera|From the silver plate in a studio to roll film for all.|Von der Silberplatte im Atelier zum Rollfilm für alle.
+1827|Niépce's first surviving photograph|1839|Daguerreotype announced|Daguerre carries on the work of his partner Niépce.|Daguerre führt die Arbeit seines Partners Niépce fort.
+1888|Kodak camera|1900|Brownie camera|The camera for one dollar.|Die Kamera für einen Dollar.
+1900|Brownie camera|1975|Digital camera|Kodak invents the camera that ends its film business.|Kodak erfindet die Kamera, die das Filmgeschäft beendet.
+1914|Prototype of the Leica|1936|Migrant Mother|Small, quick cameras and press photographs shape how the 1930s are remembered.|Kleine, schnelle Kameras und Pressefotos prägen das Bild der 1930er Jahre.
+1877|Phonograph|1887|Gramophone and disc record|The disc replaces the cylinder.|Die Platte ersetzt die Walze.
+1877|Phonograph|1889|Jukebox|A coin slot turns Edison's machine into a business.|Ein Münzeinwurf macht aus Edisons Maschine ein Geschäft.
+1887|Gramophone and disc record|1982|Compact disc|A laser replaces the needle.|Ein Laser ersetzt die Nadel.
+1982|Compact disc|1995|MP3|Music leaves the disc.|Die Musik verlässt die Scheibe.
+1979|Walkman|1963|Compact cassette|The small cassette makes music portable.|Die kleine Kassette macht Musik tragbar.
+1960|Laser|1982|Compact disc|The laser finds its place in every home.|Der Laser findet in jede Wohnung.
+1874|Principle of the moving-coil speaker|1925|Dynamic loudspeaker of Rice and Kellogg|The idea had to wait half a century for the amplifier.|Die Idee musste ein halbes Jahrhundert auf den Verstärker warten.
+1856|Mauveine|1897|Aspirin|Dye makers become makers of medicine.|Aus Farbenfabriken werden Arzneimittelfirmen.
+1846|Ether anaesthesia|1844|Laughing gas for pulling teeth|Wells had failed in the same city with laughing gas.|Wells war in derselben Stadt mit Lachgas gescheitert.
+1846|Ether anaesthesia|1847|Simpson introduces chloroform|Ether and chloroform take the pain out of surgery.|Äther und Chloroform nehmen der Chirurgie den Schmerz.
+1847|Semmelweis's handwashing|1865|Lister begins antiseptic surgery|Clean hands first, then clean wounds.|Erst saubere Hände, dann saubere Wunden.
+1864|Pasteurisation|1865|Lister begins antiseptic surgery|Lister had read Pasteur's work on germs.|Lister hatte Pasteurs Arbeiten über Keime gelesen.
+1876|Koch identifies the anthrax bacillus|1881|Anthrax vaccine|Koch finds the germ, Pasteur the protection.|Koch findet den Erreger, Pasteur den Schutz.
+1881|Anthrax vaccine|1885|Pasteur's rabies vaccine|From sheep to human beings.|Von Schafen zum Menschen.
+1890|Kitasato finds the cure for tetanus|1890|Diphtheria antitoxin|Two poisons, two cures from one laboratory in Berlin.|Zwei Gifte, zwei Heilmittel aus einem Berliner Labor.
+1854|Snow maps the Broad Street cholera outbreak|1864|Pasteurisation|Step by step, dirty water and germs are understood as causes of disease.|Schritt für Schritt erkennt man schmutziges Wasser und Keime als Ursachen von Krankheiten.
+1928|Fleming discovers penicillin|1940|Penicillin made into a drug|Twelve years pass from the mould to the medicine.|Vom Schimmel zum Medikament vergehen zwölf Jahre.
+1901|Blood groups|1914|Blood kept liquid for transfusion|Matching groups and stored blood make transfusions safe.|Passende Gruppen und haltbares Blut machen Transfusionen sicher.
+1818|Blundell's blood transfusion|1901|Blood groups|Only now is it clear why so many transfusions had killed.|Erst jetzt ist klar, warum so viele Transfusionen tödlich waren.
+1914|Blood kept liquid for transfusion|1940|Blood bank|Stored blood saves the wounded of the next war.|Gelagertes Blut rettet die Verwundeten des nächsten Krieges.
+1953|Heart-lung machine|1967|Heart transplant|Only the machine makes such an operation possible.|Erst die Maschine macht eine solche Operation möglich.
+1943|Kolff's artificial kidney|1954|Kidney transplant|From the machine to the donated organ.|Von der Maschine zum gespendeten Organ.
+1954|Kidney transplant|1967|Heart transplant|After the kidney, the heart.|Nach der Niere das Herz.
+1953|The double helix|1977|Reading DNA letter by letter|The shape was known, now the text can be read.|Die Form war bekannt, nun lässt sich der Text lesen.
+1977|Reading DNA letter by letter|1983|Polymerase chain reaction|Copying a trace of DNA makes it readable.|Das Vervielfältigen macht eine Spur DNA lesbar.
+1953|The double helix|2012|CRISPR gene scissors|From the shape of DNA to scissors that cut it.|Von der Form der DNA zur Schere, die sie schneidet.
+1973|Genes moved between species|2012|CRISPR gene scissors|Genes can now be changed letter by letter.|Gene lassen sich nun Buchstabe für Buchstabe ändern.
+2020|mRNA vaccine|2020|Covid-19 spreads from Wuhan|The pandemic calls for a vaccine within a year.|Die Pandemie verlangt binnen eines Jahres einen Impfstoff.
+2020|mRNA vaccine|1983|Polymerase chain reaction|PCR tests find the virus against which it protects.|PCR-Tests finden das Virus, gegen das er schützt.
+1895|Röntgen discovers X-rays|1896|Becquerel detects radioactivity|The search for more such rays leads Becquerel to uranium.|Die Suche nach weiteren solchen Strahlen führt Becquerel zum Uran.
+1895|Röntgen discovers X-rays|1971|CT scanner|A computer puts many X-ray pictures together.|Ein Computer setzt viele Röntgenbilder zusammen.
+1895|Röntgen discovers X-rays|1912|X-ray crystallography|X-rays show the order of atoms.|Röntgenstrahlen zeigen die Ordnung der Atome.
+1912|X-ray crystallography|1953|The double helix|X-ray pictures reveal the shape of DNA.|Röntgenbilder verraten die Form der DNA.
+1971|CT scanner|1973|Magnetic resonance imaging|Two new ways to look into the living body.|Zwei neue Wege, in den lebenden Körper zu blicken.
+1908|Counting atoms with electricity|1911|Rutherford's nuclear atom|The counting of alpha particles leads to the atomic nucleus.|Das Zählen der Alphateilchen führt zum Atomkern.
+1932|Chadwick discovers the neutron|1938|Nuclear fission|Neutrons split the uranium nucleus.|Neutronen spalten den Urankern.
+1938|Nuclear fission|1942|Nuclear reactor|Four years from the discovery to the chain reaction.|Vier Jahre von der Entdeckung zur Kettenreaktion.
+1934|Patent on the nuclear chain reaction|1938|Nuclear fission|Szilárd had the idea, Hahn and Strassmann find the element.|Szilárd hatte die Idee, Hahn und Straßmann finden das Element.
+1942|Nuclear reactor|1945|Trinity, the first atomic bomb|Reactors make the plutonium for the test in the desert.|Reaktoren erzeugen das Plutonium für den Test in der Wüste.
+1938|Nuclear fission|1945|Atomic bombing of Hiroshima|Seven years from the laboratory to the bomb.|Sieben Jahre vom Labor zur Bombe.
+1942|Nuclear reactor|1951|Electricity from nuclear power|From half a watt to electric current.|Von einem halben Watt zum elektrischen Strom.
+1951|Electricity from nuclear power|1986|The Chernobyl disaster|The danger of the new source of power.|Die Gefahr der neuen Energiequelle.
+1951|Electricity from nuclear power|1979|Accident at Three Mile Island|The danger of the new source of power.|Die Gefahr der neuen Energiequelle.
+1859|Drake oil well|1858|Oil at Oil Springs|Canada finds oil a year earlier.|Kanada findet ein Jahr früher Öl.
+1853|Kerosene lamp|1859|Drake oil well|Lamps create the demand for petroleum.|Lampen schaffen den Bedarf an Erdöl.
+1859|Drake oil well|1908|Oil at Masjed Soleyman|Half a century later the search reaches Iran.|Ein halbes Jahrhundert später erreicht die Suche den Iran.
+1876|Four-stroke engine|1886|Benz presents a motor car|Otto's principle, made small enough for a carriage.|Ottos Prinzip, klein genug für einen Wagen.
+1860|Lenoir's gas engine|1876|Four-stroke engine|Compression makes the gas engine economical.|Die Verdichtung macht den Gasmotor sparsam.
+1886|Benz presents a motor car|1908|Ford Model T|From a rich man's toy to a car for millions.|Vom Spielzeug der Reichen zum Auto für Millionen.
+1908|Ford Model T|1913|Moving assembly line|The line makes the Model T ever cheaper.|Das Band macht das Modell T immer billiger.
+1913|Moving assembly line|1936|Sit-down strike at General Motors|Workers stop the line by sitting down beside it.|Arbeiter halten das Band an, indem sie sich danebensetzen.
+1913|Moving assembly line|1954|Industrial robot|Machines take over the dull work on the line.|Maschinen übernehmen die eintönige Arbeit am Band.
+1834|Birth of Gottlieb Daimler|1883|Daimler's light petrol engine|The later maker of the light engine.|Der spätere Erbauer des leichten Motors.
+1844|Birth of Carl Benz|1886|Benz presents a motor car|The later maker of the motor car.|Der spätere Erbauer des Motorwagens.
+1858|Birth of Rudolf Diesel|1893|Diesel engine|The later inventor of the engine.|Der spätere Erfinder des Motors.
+1838|Birth of Ferdinand von Zeppelin|1900|First Zeppelin airship|The later builder of the airship.|Der spätere Erbauer des Luftschiffs.
+1848|Birth of Otto Lilienthal|1891|Lilienthal's gliding flights|The later pioneer of gliding.|Der spätere Flugpionier.
+1851|Birth of Emil Berliner|1887|Gramophone and disc record|The later inventor of the disc record.|Der spätere Erfinder der Schallplatte.
+1845|Birth of Wilhelm Röntgen|1895|Röntgen discovers X-rays|The later discoverer of the rays.|Der spätere Entdecker der Strahlen.
+1854|Birth of Emil von Behring|1890|Diphtheria antitoxin|The later finder of the cure.|Der spätere Finder des Heilmittels.
+1868|Birth of Fritz Haber|1909|Haber's ammonia synthesis|The later inventor of the process.|Der spätere Erfinder des Verfahrens.
+1879|Birth of Otto Hahn|1938|Nuclear fission|The later discoverer of fission.|Der spätere Entdecker der Kernspaltung.
+1891|Lilienthal's gliding flights|1903|Wright brothers' powered flight|The Wright brothers study Lilienthal's tables.|Die Brüder Wright studieren Lilienthals Tabellen.
+1903|Wright brothers' powered flight|1909|Blériot flies across the Channel|Six years from a few seconds to a flight between two countries.|Sechs Jahre von wenigen Sekunden zum Flug zwischen zwei Ländern.
+1909|Blériot flies across the Channel|1927|Lindbergh flies to Paris|First the Channel, then the Atlantic.|Erst der Kanal, dann der Atlantik.
+1903|Wright brothers' powered flight|1909|The Silver Dart flies|Powered flight reaches Canada.|Der Motorflug erreicht Kanada.
+1930|Whittle's jet engine patent|1937|Whittle's jet engine runs|Seven years from the patent to the running engine.|Sieben Jahre vom Patent zum laufenden Triebwerk.
+1937|Whittle's jet engine runs|1939|First jet aircraft|The German engine gets into the air first.|Das deutsche Triebwerk kommt zuerst in die Luft.
+1939|First jet aircraft|1947|Faster than sound|New engines and wings lead beyond the speed of sound.|Neue Triebwerke und Flügel führen über die Schallgrenze.
+1935|Douglas DC-3|1948|The Berlin Airlift|As the C-47 it carries coal and flour to Berlin.|Als C-47 bringt sie Kohle und Mehl nach Berlin.
+1903|Theory of space flight|1926|Liquid-fuel rocket|Tsiolkovsky calculates it, Goddard flies it.|Ziolkowski berechnet sie, Goddard lässt sie fliegen.
+1926|Liquid-fuel rocket|1942|A4 rocket reaches space|From 12 metres to more than 80 kilometres.|Von 12 Metern auf mehr als 80 Kilometer.
+1942|A4 rocket reaches space|1944|Flying bombs on London|The rocket falls on London as the V-2.|Als V2 trifft die Rakete London.
+1942|A4 rocket reaches space|1957|Sputnik circles the Earth|Both great powers build on the German rocket.|Beide Großmächte bauen auf der deutschen Rakete auf.
+1957|Sputnik circles the Earth|1962|Telstar carries live television|Five years later a satellite carries pictures over the ocean.|Fünf Jahre später trägt ein Satellit Bilder über den Ozean.
+1945|Clarke proposes communications satellites|1962|Telstar carries live television|Clarke's idea begins to come true.|Clarkes Idee beginnt wahr zu werden.
+1957|Sputnik circles the Earth|1978|First GPS satellite|Listening to Sputnik gave the idea for finding one's place by satellite.|Das Abhören von Sputnik brachte auf die Idee der Ortung per Satellit.
+1954|Silicon solar cell|1958|Explorer 1, the first US satellite|In the same year Vanguard 1 carries the first solar cells into space.|Im selben Jahr trägt Vanguard 1 die ersten Solarzellen ins All.
+1883|Selenium solar cell|1954|Silicon solar cell|Silicon does six times better than selenium.|Silizium leistet das Sechsfache von Selen.
+1969|Apollo 11 lands on the Moon|1926|Liquid-fuel rocket|Newspapers had laughed at Goddard's idea of a flight to the Moon.|Zeitungen hatten über Goddards Idee eines Mondflugs gelacht.
+1969|Apollo 11 lands on the Moon|1958|Integrated circuit|The spaceship's computer is one of the first built with chips.|Der Bordrechner ist einer der ersten mit integrierten Schaltkreisen.
+1886|Hertz produces radio waves|1895|Marconi's wireless telegraphy|Hertz's waves carry their first messages.|Die Wellen von Hertz tragen ihre ersten Nachrichten.
+1895|Popov demonstrates a radio receiver|1895|Marconi's wireless telegraphy|Two pioneers of radio in one year.|Zwei Pioniere des Funks in einem Jahr.
+1895|Marconi's wireless telegraphy|1901|Radio signal across the Atlantic|From a hill near Bologna to the other side of the ocean.|Von einem Hügel bei Bologna auf die andere Seite des Ozeans.
+1891|Tesla coil|1895|Marconi's wireless telegraphy|Early transmitters use coils of Tesla's kind.|Frühe Sender nutzen Spulen nach Teslas Art.
+1901|Radio signal across the Atlantic|1912|Halifax buries the dead of the Titanic|Marconi's sets call the ship that saves some 700 people.|Marconis Geräte rufen das Schiff, das rund 700 Menschen rettet.
+1908|Gyrocompass|1914|First convention for safety at sea|After the Titanic, radio and safety at sea get common rules.|Nach der Titanic erhalten Funk und Sicherheit auf See gemeinsame Regeln.
+1906|Audion|1920|Regular radio broadcasting|Amplifying tubes make broadcasting possible.|Verstärkerröhren machen den Rundfunk möglich.
+1920|Regular radio broadcasting|1936|CBC and Radio-Canada|Canada founds a public broadcaster.|Kanada gründet einen öffentlichen Rundfunk.
+1884|Nipkow disk|1926|Baird's television|Baird uses Nipkow's disc with holes.|Baird benutzt Nipkows Lochscheibe.
+1926|Baird's television|1936|Regular television service|The BBC tries Baird's system beside that of EMI.|Die BBC erprobt Bairds System neben dem von EMI.
+1897|Cathode-ray tube|1927|Electronic television|Braun's tube becomes the picture tube.|Brauns Röhre wird zur Bildröhre.
+1936|Regular television service|1936|Berlin Olympic Games|In the same summer Berlin shows the Games on television.|Im selben Sommer zeigt Berlin die Spiele im Fernsehen.
+1897|Thomson discovers the electron|1897|Cathode-ray tube|The rays in Braun's tube are Thomson's electrons.|Die Strahlen in Brauns Röhre sind Thomsons Elektronen.
+1906|Audion|1947|Transistor|A small crystal takes over from the tube.|Ein kleiner Kristall löst die Röhre ab.
+1947|Transistor|1954|Transistor radio|The first transistor device that everyone wants.|Das erste Transistorgerät, das alle haben wollen.
+1947|Transistor|1958|Integrated circuit|Many transistors on one piece.|Viele Transistoren auf einem Stück.
+1958|Integrated circuit|1971|Microprocessor|A whole processor on one chip.|Ein ganzer Prozessor auf einem Chip.
+1971|Microprocessor|1976|Apple computer|Chips bring the computer into the home.|Chips bringen den Computer in die Wohnung.
+1976|Apple computer|1981|IBM Personal Computer|The giant answers the garage.|Der Riese antwortet der Garage.
+1822|Babbage's difference engine|1837|Babbage's Analytical Engine|From a calculator to a machine that can be programmed.|Vom Rechner zur programmierbaren Maschine.
+1837|Babbage's Analytical Engine|1843|Lovelace's notes on the Analytical Engine|Lovelace writes a program for a machine that is never built.|Lovelace schreibt ein Programm für eine Maschine, die nie gebaut wird.
+1843|Lovelace's notes on the Analytical Engine|1952|Compiler for computer programs|From the first program to programs that write programs.|Vom ersten Programm zu Programmen, die Programme schreiben.
+1936|Turing's paper on computable numbers|1943|Colossus|Turing's colleagues build an electronic computer.|Turings Kollegen bauen einen elektronischen Rechner.
+1938|Zuse Z1|1941|Zuse Z3|Relays take the place of sheet metal.|Relais ersetzen die Blechteile.
+1941|Zuse Z3|1951|UNIVAC computer|Ten years from a single machine to one for sale.|Zehn Jahre vom Einzelstück zum Rechner, den man kaufen kann.
+1932|Enigma broken in Poland|1940|Turing's Bombe|Bletchley Park builds on the Polish work.|Bletchley Park baut auf der polnischen Arbeit auf.
+1918|Enigma cipher machine|1932|Enigma broken in Poland|Fourteen years after the patent the machine is solved.|Vierzehn Jahre nach dem Patent ist die Maschine durchschaut.
+1940|Turing's Bombe|1943|Colossus|One reads the Enigma, the other the teleprinters of the high command.|Die eine liest die Enigma, der andere die Fernschreiber der Führung.
+1968|Computer mouse and windows shown|1976|Apple computer|Apple later sells what Engelbart had shown.|Apple verkauft später, was Engelbart gezeigt hatte.
+1969|ARPANET, the forerunner of the internet|1971|E-mail between computers|E-mail becomes the most used service of the network.|E-Mail wird der meistgenutzte Dienst des Netzes.
+1969|ARPANET, the forerunner of the internet|1989|World Wide Web|Linked pages open the network to everyone.|Verknüpfte Seiten öffnen das Netz für alle.
+1957|Sputnik circles the Earth|1969|ARPANET, the forerunner of the internet|The shock of Sputnik creates the agency that pays for the network.|Der Sputnik-Schock bringt die Behörde hervor, die das Netz bezahlt.
+1977|Public-key encryption RSA|1989|World Wide Web|Secret keys make shopping on the Web safe.|Geheime Schlüssel machen Einkäufe im Web sicher.
+2007|iPhone|1989|World Wide Web|The Web moves into the pocket.|Das Web zieht in die Hosentasche.
+1991|Lithium-ion battery on sale|2007|iPhone|Without light batteries there would be no smartphones.|Ohne leichte Akkus gäbe es keine Smartphones.
+1935|British radar test|1940|Cavity magnetron|A strong small tube brings radar into aircraft.|Eine starke kleine Röhre bringt Radar ins Flugzeug.
+1940|Cavity magnetron|1941|Lend-Lease|Britain shares its secrets, America its factories.|Großbritannien teilt seine Geheimnisse, Amerika seine Fabriken.
+1940|Jeep|1941|Lend-Lease|Many jeeps go to Britain and the Soviet Union.|Viele Jeeps gehen nach Großbritannien und in die Sowjetunion.
+1935|Nylon|1938|Perlon|Germany finds its own fibre beside the American patent.|Deutschland findet neben dem amerikanischen Patent eine eigene Faser.
+1928|Freon for refrigerators|1985|The ozone hole|The harmless gas turns out to destroy the ozone layer.|Das harmlose Gas zerstört, wie sich zeigt, die Ozonschicht.
+1921|Leaded petrol|1928|Freon for refrigerators|Two inventions of Thomas Midgley, both harmful in the end.|Zwei Erfindungen von Thomas Midgley, beide am Ende schädlich.
+1874|Barbed wire|1862|Homestead Act|Settlers fence in the land they were given.|Siedler zäunen das Land ein, das sie erhalten hatten.
+1874|Barbed wire|1867|Cattle drives to Abilene|Fences end the long drives.|Zäune beenden die langen Viehtriebe.
+1837|Steel plough|1862|Homestead Act|Only a steel plough breaks the tough prairie soil.|Erst ein Stahlpflug bricht den zähen Prärieboden.
+1831|McCormick reaper|1892|Tractor with a petrol engine|Horses give way to engines on the fields.|Auf den Feldern weichen Pferde dem Motor.
+1873|Riveted jeans|1848|Gold in California|Sailcloth trousers for miners and workers in the West.|Feste Hosen für Bergleute und Arbeiter im Westen.
+1868|Refrigerated railway wagon|1906|The Jungle|Upton Sinclair describes the slaughterhouses that these wagons made great.|Upton Sinclair beschreibt die Schlachthöfe, die durch solche Wagen groß wurden.
+1878|Cream separator|1882|The first cooperative dairy|The separator makes Denmark's cooperative dairies strong.|Die Zentrifuge macht Dänemarks Genossenschaftsmolkereien stark.
+1879|Standard time zones|1885|Last spike of the Canadian Pacific Railway|Railways across a continent need one time.|Bahnen quer durch einen Kontinent brauchen eine gemeinsame Zeit.
+1873|Cable car|1906|San Francisco earthquake|The earthquake destroys most of the lines.|Das Erdbeben zerstört die meisten Strecken.
+1880|Milne's seismograph|1891|Nōbi earthquake|Milne studies the great earthquake in Japan.|Milne untersucht das große Beben in Japan.
+1935|Richter scale|1906|San Francisco earthquake|Older earthquakes can be compared afterwards.|Ältere Beben lassen sich nachträglich vergleichen.
+1853|Safety elevator|1885|Skyscraper with a metal frame|Without the lift nobody would live on the tenth floor.|Ohne Aufzug wollte niemand im zehnten Stock wohnen.
+1885|Skyscraper with a metal frame|1931|Empire State Building|From ten floors to 102.|Von zehn Stockwerken zu 102.
+1856|Bessemer process|1883|Brooklyn Bridge opens|Steel wires carry the bridge.|Stahldrähte tragen die Brücke.
+1890|Forth Bridge opens|1879|Tay Bridge disaster|After the disaster the new bridge is built much stronger.|Nach dem Unglück wird die neue Brücke viel stärker gebaut.
+1889|The Eiffel Tower opens|1856|Bessemer process|Iron and steel build the monuments of the age.|Eisen und Stahl bauen die Denkmäler der Zeit.
+1867|Monier's reinforced concrete|1892|Hennebique's concrete frame|From flower tubs to whole buildings.|Vom Blumenkübel zum ganzen Haus.
+1824|Portland cement|1935|Hoover Dam dedicated|Millions of tons of concrete hold back the Colorado.|Millionen Tonnen Beton stauen den Colorado.
+1863|London's first underground railway|1900|World’s fair, Olympic Games and the first Métro line|Paris follows with electric trains.|Paris folgt mit elektrischen Zügen.
+1870|Celluloid|1887|Celluloid roll film|The plastic becomes film.|Der Kunststoff wird zum Film.
+1955|Polio vaccine|1945|Death of Roosevelt|The president, lame since an illness in 1921, had founded the fund that pays for Salk's work.|Der Präsident, seit einer Krankheit 1921 gelähmt, hatte die Stiftung gegründet, die Salks Arbeit bezahlt.
+1960|Contraceptive pill|1973|Roe v. Wade|Women gain more say over having children.|Frauen gewinnen mehr Entscheidung über Kinder.
+1956|Container ship|2001|China joins the World Trade Organization|Cheap transport links the factories of Asia with the world.|Billiger Transport verbindet Asiens Fabriken mit der Welt.
+1964|BASIC programming language|1976|Apple computer|Home computers speak BASIC.|Heimcomputer sprechen BASIC.
+1838|Great Western crosses the Atlantic|1843|SS Great Britain|Brunel's next ship is of iron and has a screw.|Brunels nächstes Schiff ist aus Eisen und hat eine Schraube.
+1807|Fulton's steamboat|1812|Henry Bell's Comet steams on the Clyde|Europe follows five years later.|Europa folgt fünf Jahre später.
+1807|Fulton's steamboat|1825|Erie Canal opens|Steamboat and canal open the way inland.|Dampfschiff und Kanal öffnen den Weg ins Landesinnere.
+1897|Turbinia at Spithead|1884|Steam turbine|Parsons shows the navy what his turbine can do.|Parsons zeigt der Marine, was seine Turbine kann.
+1822|Fresnel's lighthouse lens|1907|Sun valve|Light for ships, later without a keeper.|Licht für Schiffe, später ohne Wärter.
+1815|Miner's safety lamp|1914|Morgan safety hood|Protection for people who work in bad air.|Schutz für Menschen, die in schlechter Luft arbeiten.
+1816|McAdam's roads|1865|Steamroller and traction engine|Rollers press McAdam's broken stone flat.|Walzen drücken McAdams Schotter fest.
+1924|Motorway|1956|Interstate highways|Roads for cars alone cross whole countries.|Straßen nur für Autos durchqueren ganze Länder.
+1868|First traffic lights|1923|Three-position traffic signal|From gas and policeman to electric signals.|Von Gas und Polizist zum elektrischen Signal.
+1908|Cellophane|1892|Viscose rayon|The same solution gives thread and film.|Dieselbe Lösung ergibt Faden und Folie.
+1928|Bubble gum|1869|Chewing gum from chicle|The gum learns to blow bubbles.|Der Kaugummi lernt Blasen machen.
+1938|Ballpoint pen|1888|Loud's ballpoint pen|Fifty years later the ink is right.|Fünfzig Jahre später stimmt die Tinte.
+1938|Xerography|1959|Xerox 914 office copier|From one word on glass to every office.|Von einem Wort auf Glas in jedes Büro.
+1931|Electron microscope|1981|Scanning tunnelling microscope|Ruska, Binnig and Rohrer share the Nobel Prize in 1986.|Ruska, Binnig und Rohrer teilen sich 1986 den Nobelpreis.
+1997|Toyota Prius hybrid car|1899|Lohner-Porsche electric car|Porsche soon added a petrol engine to his electric car.|Porsche gab seinem Elektrowagen bald einen Benzinmotor dazu.
+1997|Toyota Prius hybrid car|1997|Kyoto Protocol|In the same year states agree in Kyoto to cut greenhouse gases.|Im selben Jahr vereinbaren Staaten in Kyoto, weniger Treibhausgase auszustoßen.
+1962|Light-emitting diode|1992|Bright blue light-emitting diode|After red comes blue, and with it white light.|Nach Rot kommt Blau und damit weißes Licht.
+1953|Polyethylene without high pressure|1933|Polyethylene|The same plastic, now without a pressure vessel.|Derselbe Kunststoff, nun ohne Druckkessel.
+1907|Bakelite|1953|Polyethylene without high pressure|Fifty years of plastics.|Fünfzig Jahre Kunststoff.
+1817|Running machine|1840|Macmillan's pedal bicycle|Pedals take over from the feet on the ground.|Pedale lösen die Füße am Boden ab.
+1885|Rover safety bicycle|1903|The first Tour de France|Bicycles of this form race round France.|Fahrräder dieser Form fahren um ganz Frankreich.
+1885|Rover safety bicycle|1888|Pneumatic tyre|Air tyres make the new bicycle comfortable.|Luftreifen machen das neue Fahrrad bequem.

@@ -4,9 +4,14 @@ InvAccrington -2.359 53.754 Accrington
 InvAkron -81.519 41.081 Akron
 InvAlbany -73.756 42.653 Albany
 InvAmes -93.620 42.035 Ames
+InvAmherst -72.518 42.373 Amherst
 InvAmplepuis 4.330 45.970 Amplepuis
 InvAmsterdam 4.890 52.374 Amsterdam
+InvAnan 134.650 33.917 Anan
+InvAndoverMaine -70.700 44.633 Andover (Maine)
+InvAnnArbor -83.741 42.278 Ann Arbor
 InvApalachicola -84.986 29.726 Apalachicola
+InvArco -113.300 43.637 Arco
 InvArona 8.557 45.759 Arona
 InvAtlanta -84.388 33.749 Atlanta
 InvAuburnMassachusetts -71.840 42.190 Auburn (Massachusetts)
@@ -34,11 +39,14 @@ InvBirminghamAlabama -86.802 33.521 Birmingham (Alabama)
 InvBlackburn -2.483 53.750 Blackburn
 InvBletchleyPark -0.735 51.993 Bletchley Park
 InvBloomington -88.994 40.484 Bloomington
+InvBocaRaton -80.083 26.359 Boca Raton
 InvBolton -2.433 53.583 Bolton
 InvBolzano 11.340 46.491 Bolzano~Bozen
 InvBonn 7.095 50.734 Bonn
+InvBordeaux -0.580 44.841 Bordeaux
 InvBorkum 6.670 53.588 Borkum
 InvBoston -71.060 42.358 Boston
+InvBradford -78.644 41.956 Bradford
 InvBrantRock -70.640 42.080 Brant Rock
 InvBratislava 17.107 48.148 Bratislava~Pressburg
 InvBraunschweig 10.527 52.266 Braunschweig
@@ -52,18 +60,23 @@ InvBrooklyn -73.950 40.650 Brooklyn
 InvBrussels 4.349 50.850 Brussels~Brüssel
 InvBudapest 19.040 47.498 Budapest
 InvBurscheid 7.115 51.086 Burscheid
+InvButlerPennsylvania -79.895 40.861 Butler (Pennsylvania)
+InvCERNGeneva 6.053 46.233 CERN, Geneva~CERN, Genf
+InvCalais 1.856 50.952 Calais
 InvCalverton -1.080 53.040 Calverton
 InvCamborne -5.297 50.213 Camborne
 InvCambridge 0.117 52.200 Cambridge
 InvCambridgeMassachusetts -71.106 42.375 Cambridge (Massachusetts)
 InvCamptonville -121.049 39.452 Camptonville
 InvCantonOhio -81.378 40.799 Canton (Ohio)
+InvCapeTown 18.423 -33.926 Cape Town
 InvChalonSurSaone 4.854 46.781 Chalon-sur-Saône
 InvChatillonSurSeine 4.574 47.859 Châtillon-sur-Seine
 InvChatsworth -1.611 53.227 Chatsworth
 InvChemnitz 12.929 50.836 Chemnitz
 InvCheongju 127.490 36.637 Cheongju
 InvChicago -87.650 41.850 Chicago
+InvChillicotheMissouri -93.552 39.795 Chillicothe (Missouri)
 InvChomutov 13.418 50.460 Chomutov~Komotau
 InvCincinnati -84.514 39.127 Cincinnati
 InvClermontFerrand 3.087 45.780 Clermont-Ferrand
@@ -71,18 +84,23 @@ InvCleveland -81.695 41.499 Cleveland
 InvCobbIsland -76.840 38.260 Cobb Island
 InvCologne 6.950 50.933 Cologne~Köln
 InvComo 9.083 45.808 Como
+InvConeyIslandNewYork -73.978 40.575 Coney Island (New York)
 InvCopenhagen 12.566 55.676 Copenhagen~Kopenhagen
 InvCorning -77.055 42.143 Corning
 InvCouillet 4.430 50.410 Couillet
 InvCoventry -1.512 52.407 Coventry
+InvCowes -1.298 50.763 Cowes
 InvCranwell -0.462 53.037 Cranwell
 InvCrowmarshGifford -1.110 51.603 Crowmarsh Gifford
+InvCupertino -122.032 37.323 Cupertino
 InvDacice 15.437 49.081 Dačice~Datschitz
+InvDallas -96.807 32.783 Dallas
 InvDarmstadt 8.650 49.872 Darmstadt
 InvDaventry -1.161 52.257 Daventry
 InvDayton -84.192 39.759 Dayton
 InvDeKalb -88.750 41.929 DeKalb
 InvDeepwaterNewJersey -75.490 39.680 Deepwater (New Jersey)
+InvDenver -104.985 39.739 Denver
 InvDerby -1.477 52.923 Derby
 InvDerwitz 12.830 52.420 Derwitz
 InvDessau 12.246 51.839 Dessau
@@ -94,11 +112,13 @@ InvDuluth -92.107 46.783 Duluth
 InvDuren 6.493 50.804 Düren
 InvDusseldorf 6.779 51.223 Düsseldorf
 InvEastlakeAlabama -86.730 33.565 Eastlake (Alabama)
+InvEastonPennsylvania -75.221 40.691 Easton (Pennsylvania)
 InvEberswalde 13.820 52.835 Eberswalde
 InvEddystoneRocks -4.265 50.180 Eddystone Rocks
 InvEdinburgh -3.196 55.952 Edinburgh
 InvEindhoven 5.478 51.441 Eindhoven
 InvElizabeth -74.211 40.664 Elizabeth
+InvEmeryville -122.285 37.831 Emeryville
 InvErbach 8.994 49.657 Erbach
 InvErlangen 11.008 49.591 Erlangen
 InvEssen 7.012 51.457 Essen
@@ -110,15 +130,19 @@ InvFortWayne -85.129 41.131 Fort Wayne
 InvFrankfurt 8.684 50.116 Frankfurt
 InvFranklin -79.831 41.398 Franklin
 InvFriedrichshafen 9.476 47.657 Friedrichshafen
+InvFroelichIowa -91.310 42.980 Froelich (Iowa)
 InvGdansk 18.649 54.352 Gdańsk~Danzig
 InvGeesthacht 10.373 53.437 Geesthacht
 InvGeneva 6.146 46.202 Geneva~Genf
 InvGiengenAnDerBrenz 10.243 48.622 Giengen an der Brenz
 InvGiessen 8.676 50.587 Giessen
 InvGlasgow -4.258 55.865 Glasgow
+InvGothenburg 11.967 57.707 Gothenburg~Göteborg
 InvGottingen 9.932 51.534 Göttingen
 InvGrandDetour -89.410 41.900 Grand Detour
+InvGrandRapids -85.668 42.963 Grand Rapids
 InvGraz 15.442 47.067 Graz
+InvGreenwichConnecticut -73.628 41.026 Greenwich (Connecticut)
 InvGretzArmainvilliers 2.731 48.741 Gretz-Armainvilliers
 InvGroningen 6.567 53.219 Groningen
 InvGutersloh 8.383 51.906 Gütersloh
@@ -128,9 +152,13 @@ InvHalifaxCanada -63.577 44.643 Halifax (Canada)
 InvHalle 11.970 51.480 Halle
 InvHamburg 9.993 53.551 Hamburg
 InvHanover 9.733 52.371 Hanover~Hannover
+InvHanoverNewHampshire -72.290 43.702 Hanover (New Hampshire)
+InvHarpenden -0.357 51.817 Harpenden
 InvHartford -72.685 41.764 Hartford
+InvHasselt 5.338 50.931 Hasselt
 InvHatfield -0.224 51.763 Hatfield
 InvHeidelberg 8.691 49.408 Heidelberg
+InvHelsinki 24.935 60.170 Helsinki
 InvHemelHempstead -0.460 51.730 Hemel Hempstead
 InvHerford 8.673 52.115 Herford
 InvHermsdorf 11.857 50.896 Hermsdorf
@@ -141,6 +169,7 @@ InvHoboken -74.032 40.744 Hoboken
 InvHollywood -118.327 34.098 Hollywood
 InvHolzminden 9.445 51.828 Holzminden
 InvHouston -95.363 29.763 Houston
+InvIbach 8.644 47.011 Ibach
 InvIndianapolis -86.158 39.768 Indianapolis
 InvInnsbruck 11.395 47.263 Innsbruck
 InvIvrea 7.876 45.467 Ivrea
@@ -171,14 +200,17 @@ InvKonigsberg 20.510 54.710 Königsberg
 InvKonigstein 14.071 50.918 Königstein
 InvKonigswinter 7.190 50.680 Königswinter
 InvKoprivnice 18.145 49.599 Kopřivnice~Nesselsdorf
+InvKoriyama 140.383 37.400 Koriyama
 InvKrakow 19.937 50.061 Kraków~Krakau
 InvLaChauxDeFonds 6.826 47.103 La Chaux-de-Fonds
 InvLaPlata -57.954 -34.921 La Plata
 InvLacockAbbey -2.120 51.410 Lacock Abbey
 InvLancaster -2.800 54.046 Lancaster
+InvLangenhagen 9.737 52.439 Langenhagen
 InvLarderello 10.890 43.240 Larderello
 InvLauffenAmNeckar 9.146 49.073 Lauffen am Neckar
 InvLeeds -1.548 53.796 Leeds
+InvLeicester -1.132 52.639 Leicester
 InvLeiden 4.493 52.158 Leiden
 InvLeipzig 12.371 51.340 Leipzig
 InvLempster -72.211 43.238 Lempster
@@ -188,6 +220,7 @@ InvLilienfeld 15.597 48.015 Lilienfeld
 InvLisbon -9.150 38.725 Lisbon~Lissabon
 InvLisieux 0.229 49.147 Lisieux
 InvLondon -0.126 51.509 London
+InvLosAngeles -118.244 34.052 Los Angeles
 InvLowell -71.316 42.633 Lowell
 InvLucerne 8.306 47.050 Lucerne~Luzern
 InvLudwigshafen 8.446 49.481 Ludwigshafen
@@ -199,12 +232,14 @@ InvMadison -89.401 43.073 Madison
 InvMadrid -3.703 40.416 Madrid
 InvMagdeburg 11.632 52.131 Magdeburg
 InvMainz 8.280 49.982 Mainz
+InvMalibu -118.780 34.026 Malibu
 InvManchester -2.237 53.481 Manchester
 InvMannheim 8.467 49.489 Mannheim
 InvMarburg 8.771 50.809 Marburg
 InvMassy 2.283 48.727 Massy
 InvMeissen 13.474 51.162 Meissen
 InvMelbourne 144.963 -37.814 Melbourne
+InvMemphis -90.049 35.150 Memphis
 InvMenaiBridge -4.169 53.228 Menai Bridge
 InvMenloParkNewJersey -74.340 40.560 Menlo Park (New Jersey)
 InvMeudon 2.235 48.814 Meudon
@@ -215,12 +250,16 @@ InvMilan 9.190 45.464 Milan~Mailand
 InvMilwaukee -87.906 43.039 Milwaukee
 InvMinneapolis -93.264 44.980 Minneapolis
 InvModena 10.925 44.648 Modena
+InvMonongahela -79.926 40.203 Monongahela
 InvMontpellier 3.876 43.611 Montpellier
 InvMontreux 6.911 46.433 Montreux
+InvMorristownNewJersey -74.481 40.797 Morristown (New Jersey)
+InvMulheim 6.880 51.432 Mülheim
 InvMulheimAnDerRuhr 6.880 51.432 Mülheim an der Ruhr
 InvMulhouse 7.329 47.752 Mulhouse~Mülhausen
 InvMunich 11.575 48.137 Munich~München
 InvMurrayHill -74.400 40.680 Murray Hill
+InvMurrayHillNewJersey -74.401 40.695 Murray Hill (New Jersey)
 InvMyslowice 19.139 50.208 Mysłowice~Myslowitz
 InvNaples 14.268 40.852 Naples~Neapel
 InvNeenah -88.463 44.186 Neenah
@@ -238,6 +277,7 @@ InvNorthwich -2.520 53.259 Northwich
 InvNotodden 9.259 59.559 Notodden
 InvNovara 8.621 45.447 Novara
 InvNuremberg 11.078 49.454 Nuremberg~Nürnberg
+InvNyon 6.240 46.383 Nyon
 InvOberlin -82.217 41.294 Oberlin
 InvOberndorfAmNeckar 8.571 48.290 Oberndorf am Neckar
 InvOklahomaCity -97.516 35.468 Oklahoma City
@@ -275,21 +315,29 @@ InvPrimetice 16.030 48.880 Přímětice
 InvProvidence -71.413 41.824 Providence
 InvRainhill -2.766 53.416 Rainhill
 InvRedruth -5.224 50.233 Redruth
+InvRedwoodCity -122.236 37.485 Redwood City
 InvRegensburg 12.102 49.015 Regensburg
 InvRemscheid 7.192 51.180 Remscheid
 InvRichmond -77.460 37.554 Richmond
 InvRijeka 14.442 45.327 Rijeka~Rijeka (Fiume)
 InvRochester -77.616 43.155 Rochester
+InvRochesterN 0.505 51.388 Rochester
+InvRochesterNewYork -77.616 43.157 Rochester (New York)
 InvRome 12.511 41.892 Rome~Rom
 InvRostock 12.140 54.089 Rostock
 InvRovinj 13.635 45.083 Rovinj~Rovinj (Rovigno)
 InvRugby -1.264 52.371 Rugby
+InvRuschlikon 8.551 47.307 Rüschlikon
 InvSaintDenis 2.354 48.936 Saint-Denis
 InvSaintPaul -93.093 44.944 Saint Paul
 InvSaintPetersburg 30.314 59.939 Saint Petersburg~Sankt Petersburg
 InvSalta 47.067 42.400 Salta, Dagestan
 InvSanDiego -117.165 32.716 San Diego
 InvSanFrancisco -122.419 37.775 San Francisco
+InvSanGabriel -118.106 34.096 San Gabriel
+InvSanJose -121.895 37.339 San Jose
+InvSantaClara -121.955 37.354 Santa Clara
+InvSantaMonica -118.491 34.019 Santa Monica
 InvSaxonburg -79.810 40.750 Saxonburg
 InvSaybrook -72.400 41.300 Saybrook
 InvSchaffhausen 8.635 47.697 Schaffhausen
@@ -300,11 +348,13 @@ InvSevres 2.218 48.823 Sèvres
 InvSheffield -1.466 53.383 Sheffield
 InvShelbyvilleIllinois -88.790 39.410 Shelbyville (Illinois)
 InvSireuil -0.010 45.620 Sireuil
+InvSolna 18.001 59.360 Solna
 InvSommerda 11.117 51.162 Sömmerda
 InvSpringfieldMassachusetts -72.590 42.101 Springfield (Massachusetts)
 InvStGallen 9.377 47.423 St. Gallen
 InvStGeorgen 8.331 48.126 St. Georgen
 InvStLouis -90.198 38.627 St. Louis
+InvStLouisN -90.199 38.627 St Louis~St. Louis
 InvStaines -0.511 51.434 Staines
 InvStamford -73.539 41.053 Stamford
 InvStanwellPark 150.990 -34.230 Stanwell Park
@@ -314,13 +364,17 @@ InvSteyr 14.421 48.043 Steyr
 InvStockholm 18.069 59.329 Stockholm
 InvStockton -121.291 37.958 Stockton
 InvStocktonOnTees -1.319 54.568 Stockton-on-Tees
+InvStonyBrook -73.141 40.926 Stony Brook
 InvStrasbourg 7.746 48.584 Strasbourg~Straßburg
 InvStrasburgColorado -104.323 39.738 Strasburg (Colorado)
 InvStratford -73.133 41.185 Stratford
 InvStroud -2.200 51.750 Stroud
 InvStuttgart 9.177 48.782 Stuttgart
+InvSuhl 10.694 50.609 Suhl
 InvSunderland -1.382 54.905 Sunderland
 InvSwansea -3.943 51.621 Swansea
+InvSyracuse -76.147 43.048 Syracuse
+InvTeddington -0.333 51.424 Teddington
 InvTerni 12.643 42.563 Terni
 InvThaonLesVosges 6.420 48.251 Thaon-les-Vosges
 InvTitusville -79.674 41.627 Titusville
@@ -331,8 +385,10 @@ InvToronto -79.399 43.706 Toronto
 InvToulon 5.928 43.124 Toulon
 InvTournonSurRhone 4.830 45.070 Tournon-sur-Rhône
 InvToyohashi 137.383 34.767 Toyohashi
+InvToyota 137.150 35.083 Toyota
 InvTreibach 14.450 46.870 Treibach
 InvTrier 6.639 49.756 Trier
+InvTrumansburg -76.666 42.542 Trumansburg
 InvTurin 7.687 45.070 Turin
 InvUlm 9.992 48.398 Ulm
 InvUppsala 17.639 59.859 Uppsala
@@ -340,8 +396,10 @@ InvUtica -75.233 43.101 Utica
 InvUtrecht 5.122 52.091 Utrecht
 InvValcourt -72.316 45.500 Valcourt
 InvValentiaIsland -10.350 51.920 Valentia Island
+InvVandenberg -120.600 34.750 Vandenberg
 InvVevey 6.843 46.463 Vevey
 InvVienna 16.372 48.208 Vienna~Wien
+InvVincennes 2.439 48.848 Vincennes
 InvVitznau 8.480 47.010 Vitznau
 InvVocklabruck 13.656 48.003 Vöcklabruck
 InvVolyne 13.886 49.166 Volyně~Wolin
@@ -351,12 +409,14 @@ InvWednesbury -2.024 52.552 Wednesbury
 InvWeinheim 8.667 49.549 Weinheim
 InvWestOrange -74.239 40.799 West Orange
 InvWetzlar 8.505 50.561 Wetzlar
+InvWeymouth -70.940 42.221 Weymouth
 InvWheaton -88.107 41.866 Wheaton
 InvWichita -97.338 37.692 Wichita
 InvWienerNeustadt 16.232 47.805 Wiener Neustadt
 InvWilmingtonDelaware -75.547 39.746 Wilmington (Delaware)
 InvWoburn -71.152 42.479 Woburn
 InvWolfenbuttel 10.541 52.164 Wolfenbüttel
+InvWorcester -71.802 42.263 Worcester
 InvWorsley -2.385 53.500 Worsley
 InvWuppertal 7.130 51.260 Wuppertal
 InvWutongqiao 103.815 29.407 Wutongqiao, Sichuan
