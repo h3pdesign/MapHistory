@@ -137,6 +137,7 @@ const books={
   c:['Radiocarbon databank for Chinese archaeology','Datenbank der Radiokohlenstoffdaten zur Archäologie Chinas','https://doi.org/10.5281/zenodo.17107786'],
   m:['Usual dates of megaliths','Übliche Zeiten von Megalithen','historical-maps.md#megalithic-sites'],
   g:['Phoenicians, Greek colonies and Carthage','Phönizier, griechische Kolonien und Karthago','historical-maps.md#phoenicians-greek-colonies-and-carthage'],
+  n:['Minoan world','Minoische Welt','historical-maps.md#minoan-world'],
   o:['Arctic and Antarctica','Arktis und Antarktis','historical-maps.md#arctic-and-antarctica'],d:['MapHistory','MapHistory','historical-maps.md'],
   i:['Road book of Villuga, 1546','Straßenbuch von Villuga, 1546'],h:['Gough Map, about 1370','Gough-Karte, um 1370'],t:['List of medieval towns, about 1300','Liste mittelalterlicher Städte, um 1300']
 }
