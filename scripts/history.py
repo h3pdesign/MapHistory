@@ -55,7 +55,8 @@ def regions(x,y,year,key):
         U=-25<=x<=(70 if y>50 else 45) and y<=82 and not africa and not asia,
         Y=-94.2<=x<=-85.5 and 13<=y<=22,
         Z=-105<=x<=-93.9 and 14<=y<=23.5 and not (x>-94.2 and y<17.5),
-        I=-82<=x<=-62 and -36<=y<=2.5)
+        I=-82<=x<=-62 and -36<=y<=2.5,
+        D=500<=year<=1500 and -25<=x<=60 and 34.5<=y<=72 and not africa and not asia)
     return ''.join(k for k,inside in tests.items() if inside)
 
 def lines(pattern):
@@ -79,6 +80,7 @@ for line in (root/'data/history.txt').read_text().splitlines():
         groups+='M'
     if key in 'Academy Actium Adrianople Aegates Aigai Alesia Andros Antikythera Arpinum Athens Attica Brindisi Cannae Capua Chaeronea Circus Colosseum Constantinople Corinth Delos Dimini Forum Kalkriese Knossos Kos Leuctra Marathon Messina Milan Milvian Mycenae Nola Olympia Pantheon Pella Pharsalus Philippi Piraeus Plataea Pompeii Pompey Pydna Ravenna Rome Rubicon Salamis Sesklo Sophia Sparta Stagira Syracuse Thera Thermopylae Thessaloniki Trasimene Trebia Vesuvius Wall Malta Gozo'.split():
         groups+='U'
+    if 500<=year<=1500 and 'U' in groups:groups+='D'
     ident,url,credit=source(ref,year)
     events.append((year,int(when.startswith('~')),groups,kind.lower(),1+kind.isupper(),*places[key],en,de,note,detail,url,credit,None,ident))
 for line in lines('chronology*.txt'):

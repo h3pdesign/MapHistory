@@ -1,0 +1,6 @@
+export default {
+  id:'medieval',year:1400,group:'medieval',label:['1400 · Medieval Europe','1400 · Europa im Mittelalter'],
+  author:'Viabundus · Cliopatria · Villuga',credit:'Viabundus · Cliopatria · Oksanen/Brookes · Ferreira-Lopes · Itiner-e',source:'https://github.com/h3pdesign/MapHistory#medieval-europe',
+  area:{id:'D',name:['Medieval Europe','Europa im Mittelalter'],view:[10,48.5,4]},
+  load:()=>import('../medievalMap.js').then(m=>m.medievalMap)
+}
