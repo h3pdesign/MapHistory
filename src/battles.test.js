@@ -2,7 +2,7 @@ import {sectionOf} from './links.js'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,statSync} from 'node:fs'
-import {battles} from './battles/index.js'
+import {battleOf,battles} from './battles/index.js'
 
 for(const entry of battles){
   test(entry.id+' has consistent battle data',async()=>{
@@ -35,4 +35,11 @@ for(const entry of battles){
 
 test('links lead to their section',()=>{
   for(const [hash,id] of [['','start'],['#history?area=G','history'],['#forster-map','expeditions'],['#maps?region=rugen','maps'],['#research?region=aarhus','research'],['#unknown',null]])assert.equal(sectionOf(hash),id)
+})
+
+test('every battle is tied to its event in History of the World',()=>{
+  const folder=new URL('../public/history/',import.meta.url),{pages}=JSON.parse(readFileSync(new URL('manifest.json',folder)))
+  const rows=pages.flatMap((_,i)=>JSON.parse(readFileSync(new URL(`index-${i}.json`,folder))))
+  const linked=new Set(rows.map(battleOf).filter(Boolean).map(b=>b.id))
+  assert.deepEqual([...linked].sort(),battles.map(b=>b.id).sort())
 })
