@@ -50,12 +50,23 @@
 .about li a{display:block;padding:6px 0;font-size:13.5px;font-weight:550;line-height:1.35;text-decoration:none}
 .about li a:hover{text-decoration:underline;text-underline-offset:3px}
 .about li b{margin-right:3px;font-weight:450;color:var(--muted);font-variant-numeric:tabular-nums}
+#start .support{display:flex;align-items:center;justify-content:space-between;gap:18px 32px;margin-bottom:30px;padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.support p{margin:6px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.support ul{display:flex;flex:none;gap:10px;margin:0;padding:0;list-style:none}
+.support li a{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 15px;border:1px solid var(--line);border-radius:9px;font-size:13.5px;font-weight:570;white-space:nowrap;color:var(--text);text-decoration:none}
+.support li a:hover{border-color:var(--accent);color:var(--accent)}
+.support li svg{flex:none;width:17px;height:17px;color:var(--accent)}
+.support li:first-child a{background:var(--accent);border-color:var(--accent);color:#fff}
+.support li:first-child a:hover{background:var(--accent-deep)}
+.support li:first-child svg{color:inherit}
 #start footer{display:flex;flex-wrap:wrap;gap:8px 24px;padding:18px 0 34px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 #start footer p{flex:1 0 100%;margin:0;line-height:1.5}
 #start footer strong{color:var(--text);font-weight:600}
 #start footer span{margin-right:auto}
 #start a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 @media(max-width:1000px){
+  #start .support{flex-direction:column;align-items:stretch}
+  .support ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   .sectionCards section{grid-column:span 3}
   .sectionCards .expeditions{grid-column:1/-1;flex-direction:row}
   .expeditions .cover{flex:0 0 38%;height:auto}
@@ -64,6 +75,9 @@
   .history ul:last-child{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media(max-width:700px){
+  #start .support{margin-bottom:22px;padding:17px 16px}
+  .support ul{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  .support li a{padding:0 8px}
   #start .wrap{width:calc(100% - 32px)}
   .hero{background-image:linear-gradient(#0c2b32e8,#0c2b32c4),url(/start/header.webp)}
   .hero .wrap{padding:32px 0 28px}
