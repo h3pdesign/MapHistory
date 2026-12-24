@@ -1,0 +1,96 @@
+KoGosan 126.1668 33.3056 Gosan-ri
+KoBangudae 129.174 35.6085 Bangudae
+KoAmsa 127.1301 37.5605 Amsa-dong
+KoGanghwaDolmen 126.4362 37.7732 Ganghwa
+KoLiaodong 123.17 41.27 Liaodong
+KoPyongyang 125.754 39.03 Pyongyang~Pjöngjang
+KoAnhak 125.834 39.0618 Pyongyang~Pjöngjang
+KoGyeongju 129.2115 35.842 Gyeongju
+KoCheomseongdae 129.219 35.8347 Cheomseongdae
+KoHwangnyongsa 129.2182 35.8367 Hwangnyongsa
+KoJolbon 125.4097 41.3249 Jolbon
+KoHanseong 127.1162 37.5303 Hanseong
+KoGungnae 126.194 41.126 Gungnae
+KoGimhae 128.881 35.234 Gimhae
+KoAnak 125.523 38.414 Anak
+KoMuryeong 127.1127 36.4609 Gongju
+KoSabi 126.91 36.275 Sabi (Buyeo)
+KoGwansan 127.571 36.306 Gwansan (Okcheon)
+KoDaegaya 128.263 35.727 Daegaya (Goryeong)
+KoSalsu 125.62 39.61 Cheongcheon River~Cheongcheon-Fluss
+KoDaeya 128.166 35.567 Daeya (Hapcheon)
+KoAnsi 122.795 40.76 Ansi (Haicheng)
+KoHwangsan 127.2 36.21 Hwangsanbeol (Yeonsan)
+KoDangjin 126.63 36.89 Dangjin
+KoMaeso 127.09 38.02 Maeso (Yeoncheon)
+KoGibeolpo 126.66 36.0 Gibeolpo
+KoBuseoksa 128.6875 36.9989 Buseoksa
+KoDongmo 128.21 43.33 Dongmo Mountain~Berg Dongmo
+KoSangwonsa 128.5656 37.7858 Sangwonsa
+KoDengzhou 120.75 37.81 Dengzhou (Penglai)
+KoBulguksa 129.3322 35.79 Bulguksa
+KoSeokguram 129.3492 35.795 Seokguram
+KoSanggyeong 129.1507 44.1086 Sanggyeong
+KoHaeinsa 128.0987 35.8016 Haeinsa
+KoWando 126.7356 34.3603 Cheonghaejin (Wando)
+KoJeonju 127.147 35.822 Jeonju
+KoKaesong 126.555 37.971 Kaesong
+KoCheorwon 127.21 38.33 Cheorwon
+KoIlseon 128.32 36.24 Ilseon (Seonsan)
+KoAnju 125.6 39.619 Anju
+KoTongju 124.91 39.8 Tongju (Seonchon)
+KoGuju 125.21 39.98 Guju (Kusong)
+KoUiju 124.531 40.2 Uiju
+KoHamhung 127.536 39.92 Hamhung
+KoGangjin 126.79 34.51 Gangjin
+KoSonggwangsa 127.2763 35.0021 Songgwangsa
+KoGanghwa 126.4837 37.7525 Ganghwa
+KoCheoin 127.21 37.15 Cheoin Fortress~Festung Cheoin
+KoJindo 126.31 34.51 Jindo
+KoHangpaduri 126.4 33.45 Hangpaduri (Jeju)
+KoIngaksa 128.71 36.13 Ingaksa
+KoJinpo 126.72 36.005 Jinpo
+KoHwangsanN 127.5 35.45 Hwangsan (Namwon)
+KoWihwa 124.45 40.15 Wihwa Island~Insel Wihwa
+KoSeoul 126.978 37.5665 Seoul
+KoJongmyo 126.994 37.574 Seoul
+KoChangdeokgung 126.9917 37.5794 Seoul
+KoGyeongbokgung 126.9768 37.5799 Seoul
+KoDeoksugung 126.975 37.5658 Seoul
+KoHoeryong 129.748 42.442 Hoeryong
+KoHoeryongB 129.75 42.44 Hoeryong
+KoSosu 128.58 36.925 Sosu Seowon
+KoDosan 128.8433 36.7272 Dosan Seowon
+KoBusan 129.056 35.135 Busan
+KoTangeumdae 127.903 36.992 Tangeumdae (Chungju)
+KoUiryeong 128.262 35.322 Uiryeong
+KoGeumsan 127.488 36.109 Geumsan
+KoGyeongseong 129.665 41.588 Kyongsong
+KoJinju 128.0793 35.1892 Jinju
+KoByeokje 126.89 37.69 Byeokjegwan
+KoHaengju 126.8255 37.5992 Haengju
+KoNamwon 127.38 35.41 Namwon
+KoJiksan 127.15 36.88 Jiksan
+KoUlsan 129.351 35.549 Ulsan
+KoSacheon 128.06 35.043 Sacheon
+KoSuncheon 127.583 34.9068 Suncheon
+KoNamhansan 127.1816 37.4788 Namhansanseong
+KoSamjeondo 127.103 37.503 Samjeondo
+KoJejuW 126.23 33.28 Jeju
+KoSuwon 127.0102 37.2807 Suwon
+KoChongju 125.21 39.69 Chongju
+KoSaenamteo 126.956 37.524 Saenamteo (Seoul)
+KoGwangseong 126.531 37.664 Gwangseongbo
+KoIncheon 126.62 37.474 Incheon
+KoHwangto 126.93 35.67 Hwangtohyeon
+KoSeonghwan 127.131 36.916 Seonghwan
+KoUgeumchi 127.11 36.44 Ugeumchi (Gongju)
+KoCheongsanri 128.75 42.4 Cheongsanri
+KoParallel 126.75 38.0 38th parallel~38. Breitengrad
+KoHalla 126.533 33.362 Halla (Jeju)
+KoDaegu 128.52 35.87 Nakdong
+KoChosin 127.25 40.38 Chosin Reservoir~Changjin-Stausee
+KoHungnam 127.62 39.82 Hungnam
+KoPanmunjom 126.677 37.956 Panmunjom
+KoGwangju 126.915 35.149 Gwangju
+KoOlympic 127.073 37.516 Seoul

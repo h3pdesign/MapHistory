@@ -510,9 +510,40 @@ RECORDINGS = {name: (place.format(id), start, end, place is DISC) for name, plac
     ('empire', DISC, 'ucsb_col_a974_01_19124_02', 0, None),
     ('russia', DISC, 'ucsb_victor_73153_01_b25067_06', 0, None),
     ('scotland', DISC, 'dlc_victor_17920_01_b16787_01', 0, None),
+    ('robins', DISC, 'dlc_victor_17760_01_b15594_03', 0.8, None),
+    ('machaut', DISC, 'ucsb_victor_45083_01_b15595_04', 0.4, 96),
+    ('arcadelt', DISC, 'dlc_victor_17793_01_b15804_02', 1.8, 122.5),
+    ('lasso', DISC, 'dlc_victor_17793_01_b15812_02', 1.8, 133.5),
+    ('palestrina', DISC, 'dlc_victor_17548_01_b13956_02', 0.3, None),
+    ('lully', DISC, 'dlc_victor_1437_01_b24465_06', 0, None),
+    ('bach', DISC, 'ucsb_victor_76028_01_c15560_04', 1.8, None),
+    ('hallelujah', DISC, 'ucsb_col_a5802_01_48636_02', 1.8, None),
+    ('morris', DISC, 'ucsb_col_a3066_01_47105_01', 1.8, 118.5),
+    ('pipes', DISC, 'ucsb_victor_18366_01_b19565_02', 0.8, 129.3),
+    ('boccherini', DISC, 'dlc_victor_18049_01_b14026_05', 0.4, None),
+    ('overture1812', DISC, 'ucsb_col_a5174_01_30375_01', 1.8, None),
+    ('polonaise', DISC, 'ucsb_col_a5550_01_36697_04', 1.8, None),
+    ('pilgrims', DISC, 'ucsb_col_a5530_01_36847_01', 1.8, None),
+    ('jota', DISC, 'ucsb_col_a2090_01_48245_01', 2.8, None),
+    ('cimbalom', DISC, 'ucsb_victor_67988_01_b17394_01', 0.4, None),
+    ('syrtos', DISC, 'jvm_victor_72072_01_b21344_01', 1.3, None),
+    ('arabsong', DISC, 'jvm_victor_69105_01_b18486_02', 1.3, None),
+    ('chinaensemble', DISC, 'dgio_victor_7127f_01_b7127_01', 0, None),
+    ('chinaduet', DISC, 'dgio_victor_7183d_01_b1772_01', 1.2, None),
+    ('quena', DISC, 'jvm_victor_65643_01_l304_01', 1.3, None),
+    ('canela', DISC, 'jvm_victor_67010_01_l310_01', 1.3, None),
+    ('moses', DISC, 'dlc_victor_17688_01_b15167_01', 0.3, None),
+    ('banjo', DISC, 'ucsb_victor_16127_01_b6504_01', 1.2, 134.7),
+    ('tipperary', DISC, 'dlc_victor_896_01_b15415_01', 0.2, None),
 )}
 NEW = dict(stone=stone, mesopotamia=mesopotamia, egypt=egypt, rome=rome, china=china, india=india, caliphates=caliphates, ottoman=ottoman, byzantium=byzantium,
            crusades=crusades, vikings=vikings, mongols=mongols, africa=africa, andes=andes, mesoamerica=mesoamerica, polar=polar, modern=modern, greece=greece, medieval=medieval)
+
+
+def download(address, file):
+    # The Library refuses requests without the name of the program.
+    request = urllib.request.Request(address, headers={'User-Agent': 'MapHistoryMusic/1.0'})
+    with urllib.request.urlopen(request, timeout=60) as sound, open(file, 'wb') as out: out.write(sound.read())
 
 
 def encode(source, target, start=0, end=None, old=False):
@@ -529,7 +560,7 @@ def make(name, folder):
     if name in RECORDINGS:
         address, start, end, old = RECORDINGS[name]
         file = os.path.join(folder, name + '.mp3')
-        if not os.path.exists(file): urllib.request.urlretrieve(TILE + address, file)
+        if not os.path.exists(file): download(TILE + address, file)
         return encode(file, target, start, end, old)
     piece = (NEW.get(name) or SCORES[name])()
     with tempfile.TemporaryDirectory() as t:

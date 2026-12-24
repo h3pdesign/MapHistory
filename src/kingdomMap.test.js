@@ -32,3 +32,10 @@ test('borders run around the realm and between its lands',()=>{
   assert.equal(division(owner,at('SK'),at('BL')),0)
   assert.equal(division(owner,-1,at('HO')),2)
 })
+test('no part of Korea belongs to two states in one year',()=>{
+  const {rows}=JSON.parse(readFileSync(new URL('../public/korea/map.json',import.meta.url)))
+  for(let year=-300;year<=2026;year++){
+    const seen=rows.filter(r=>r[0]<=year&&year<=r[1]).flatMap(r=>r[3])
+    assert.equal(new Set(seen).size,seen.length,String(year))
+  }
+})
