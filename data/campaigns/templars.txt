@@ -1,0 +1,64 @@
+# Journeys, campaigns and supply lanes of the Knights Templar, 1127 to 1314. scripts/campaigns.py describes the format.
+# Routes join places named in the accounts listed in docs/historical-maps.md. The course between them is approximate.
+title | Campaigns and journeys | Feldzüge und Reisen
+side T | #a3261e | Templars and allies | Templer und Verbündete
+side M | #1f6b3a | Muslim powers | Muslimische Mächte
+side C | #1f4e8f | Crusaders and kings | Kreuzfahrer und Könige
+side P | #8a5a1c | Pilgrims and supplies | Pilger und Nachschub
+
+= payns1127 | 1127-1129 | 12,44,7 | 1127–29 Hugh of Payns seeks support | 1127–29 Hugo von Payns sucht Hilfe
+T s 1127 | Hugh of Payns to the West | Hugo von Payns in den Westen | 1127 | 1127 | Acre 35.04,32.92; Crete 25,35.55; Messina 15.6,38.2; Marseille 5.33,43.27
+T j 1128 | Through France to England and Scotland | Durch Frankreich nach England und Schottland | 1128 | 1128 | Marseille 5.37,43.296; Lyon 4.832,45.758; Payns 3.95,48.38; Le Mans 0.2,48.01; Rouen 1.095,49.443; Dieppe 1.08,49.93; London -0.11,51.518; York -1.08,53.96; Edinburgh -3.19,55.95
+T j 1128-1129 | Back to the council of Troyes | Zurück zum Konzil von Troyes | Autumn 1128 – January 1129 | Herbst 1128 – Januar 1129 | London -0.11,51.518; Canterbury 1.08,51.28; Boulogne 1.61,50.73; Arras 2.777,50.291; Troyes 4.074,48.296
+
+= pilgrims1119 | 1119-1186 | 35.1,31.9,60 | 1119–86 Guarding the pilgrim roads | 1119–86 Schutz der Pilgerwege
+P j | From Jaffa to Jerusalem | Von Jaffa nach Jerusalem | 1119 – 1186 | 1119 – 1186 | Jaffa 34.752,32.055; Ramla 34.87,31.926; Latrun 34.981,31.837; Castellum Arnaldi 35.024,31.842; Jerusalem 35.23,31.778
+P j | From Jerusalem to the Jordan | Von Jerusalem zum Jordan | 1119 – 1186 | 1119 – 1186 | Jerusalem 35.23,31.778; Maldoim 35.36,31.818; Jericho 35.444,31.871; Baptism site 35.548,31.837
+P j | Along the coast from Acre to Jaffa | An der Küste von Akkon nach Jaffa | 1119 – 1186 | 1119 – 1186 | Acre 35.069,32.923; Haifa 34.985,32.823; Le Destroit 34.943,32.709; Caesarea 34.892,32.501; Arsuf 34.807,32.196; Jaffa 34.752,32.055
+
++ crusades/second1147:3,4,6 | C=C | 1147-1148 | 22,43,6 | 1147–48 With Louis VII | 1147–48 Mit Ludwig VII.
+= iberia1147 | 1147-1153 | -2.5,40.6,12 | 1147–53 Conquests in Iberia | 1147–53 Eroberungen auf der Iberischen Halbinsel
+C a 1147 | Santarém and Lisbon | Santarém und Lissabon | March – October 1147 | März – Oktober 1147 | Coimbra -8.42,40.21; Soure -8.626,40.057; Santarém -8.68,39.24; Lisbon -9.139,38.713
+C a 1148 | Siege of Tortosa | Belagerung von Tortosa | July – December 1148 | Juli – Dezember 1148 | Barcelona 2.177,41.383; Tarragona 1.25,41.117; Tortosa 0.521,40.815
+C a 1149 | Lleida falls | Lleida fällt | 1149 | 1149 | Tortosa 0.521,40.815; Miravet 0.594,41.036; Lleida 0.625,41.615
+C a 1153 | Miravet is taken | Miravet wird erobert | 1153 | 1153 | Tortosa 0.521,40.815; Miravet 0.594,41.036
+
+= ascalon1149 | 1149-1153 | 34.8,31.6,60 | 1149–53 Gaza and Ascalon | 1149–53 Gaza und Askalon
+T a 1149-1150 | The Templars occupy Gaza | Die Templer besetzen Gaza | 1149 – 1150 | 1149 – 1150 | Jerusalem 35.23,31.778; Bethgibelin 34.898,31.614; Gaza 34.465,31.504
+T a 1153 | Siege of Ascalon | Belagerung von Askalon | January – August 1153 | Januar – August 1153 | Jerusalem 35.23,31.778; Bethgibelin 34.898,31.614; Ascalon 34.547,31.664
+
+= lanes1190 | 1190-1291 | 20,38,7 | 1190–1291 Supplies for the East | 1190–1291 Nachschub für den Osten
+P s | From Marseille to Acre | Von Marseille nach Akkon | 1190 – 1291 | 1190 – 1291 | Marseille 5.33,43.27; Messina 15.6,38.2; Crete 25,35.55; Limassol 33.05,34.62; Acre 35.04,32.92
+P s | From Apulia to Acre | Von Apulien nach Akkon | 1190 – 1291 | 1190 – 1291 | Barletta 16.32,41.35; Brindisi 17.97,40.66; Corfu 19.85,39.6; Rhodes 28.27,36.44; Acre 35.04,32.92
+
+= montgisard1177 | 1177-1179 | 35.2,32.3,34 | 1177–79 Montgisard and Jacob's Ford | 1177–79 Montgisard und Jakobsfurt
+M a 1177 | Saladin from Egypt to Montgisard | Saladin von Ägypten nach Montgisard | November 1177 | November 1177 | Cairo 31.26,30.046; Bilbeis 31.562,30.419; El Arish 33.8,31.13; Ascalon 34.547,31.664; Montgisard 34.9,31.87
+T a 1177 | Templars of Gaza join the king | Templer aus Gaza stoßen zum König | November 1177 | November 1177 | Gaza 34.465,31.504; Ascalon 34.547,31.664; Montgisard 34.9,31.87
+T a 1178-1179 | A castle at Jacob's Ford | Eine Burg an der Jakobsfurt | October 1178 – April 1179 | Oktober 1178 – April 1179 | Acre 35.069,32.923; Safed 35.494,32.969; Jacob's Ford 35.628,33.005
+M a 1179 | Saladin destroys the castle | Saladin zerstört die Burg | August 1179 | August 1179 | Damascus 36.307,33.512; Banias 35.695,33.249; Jacob's Ford 35.628,33.005
+
+= cresson1187 | 1187 | 35.35,32.7,120 | 1187 Springs of Cresson | 1187 Quellen von Cresson
+T a | Gerard of Ridefort to Cresson | Gerhard von Ridefort nach Cresson | 30 April – 1 May 1187 | 30. April – 1. Mai 1187 | La Fève 35.308,32.606; Nazareth 35.298,32.702; Springs of Cresson 35.315,32.73
+M a | Saladin's horsemen in Galilee | Saladins Reiter in Galiläa | 1 May 1187 | 1. Mai 1187 | Tiberias 35.541,32.787; Saforie 35.281,32.754; Springs of Cresson 35.315,32.73
+
++ caliphates/saladin | M=M O=C
+= tomar1190 | 1190 | -7.6,38.6,18 | 1190 Siege of Tomar | 1190 Belagerung von Tomar
+M a | Yaqub al-Mansur to Tomar | Yaqub al-Mansur nach Tomar | 1190 | 1190 | Seville -5.99,37.386; Évora -7.91,38.57; Santarém -8.68,39.24; Tomar -8.418,39.603
+
++ caliphates/berbers:6 | M=M O=C | 1212 | -3.8,39,24 | 1212 Las Navas de Tolosa | 1212 Las Navas de Tolosa
++ crusades/fifth1217:4,6 | C=C | 1218-1221 | 32.6,31.9,26 | 1218–21 Damietta | 1218–21 Damiette
+= valencia1229 | 1229-1238 | 1.2,40.2,18 | 1229–38 With James I of Aragon | 1229–38 Mit Jakob I. von Aragón
+C s 1229 | Fleet to Majorca | Flotte nach Mallorca | September – December 1229 | September – Dezember 1229 | Salou 1.13,41.06; Santa Ponça 2.45,39.5; Palma 2.62,39.55
+C a 1233-1238 | Burriana and Valencia | Burriana und Valencia | 1233 – 1238 | 1233 – 1238 | Tortosa 0.521,40.815; Xivert 0.255,40.308; Burriana -0.084,39.89; Valencia -0.376,39.47
+
++ crusades/forbie1244 | C=C
++ crusades/baybars1265:2 | M=M | 1266 | 34.4,31.8,24 | 1266 Siege of Safed | 1266 Belagerung von Safed
++ crusades/acre1291:3,6 | O=T | 1291-1291 | 35,33.4,20 | 1291 Acre and the last castles | 1291 Akkon und die letzten Burgen
+= ruad1300 | 1300-1302 | 35,34.6,30 | 1300–02 Ruad | 1300–02 Ruad
+T s | Templars on Ruad | Templer auf Ruad | 1300 – 1302 | 1300 – 1302 | Famagusta 33.98,35.1; Ruad 35.85,34.856
+
+= trial1307 | 1307-1314 | 12,43,6.5 | 1307–14 Jacques de Molay and the trial | 1307–14 Jacques de Molay und der Prozess
+T s 1307 | Jacques de Molay sails to France | Jacques de Molay fährt nach Frankreich | 1306 – 1307 | 1306 – 1307 | Limassol 33.05,34.62; Crete 25,35.55; Messina 15.6,38.2; Marseille 5.33,43.27
+T j 1307 | To the pope and to Paris | Zum Papst und nach Paris | 1307 | 1307 | Marseille 5.37,43.296; Lyon 4.832,45.758; Poitiers 0.34,46.58; Paris 2.349,48.854
+C j 1308-1309 | Prisoners at Chinon | Gefangene in Chinon | June – August 1308 | Juni – August 1308 | Paris 2.349,48.854; Orléans 1.909,47.902; Chinon 0.243,47.167
+C a 1307-1308 | James II besieges Miravet | Jakob II. belagert Miravet | December 1307 – December 1308 | Dezember 1307 – Dezember 1308 | Valencia -0.376,39.47; Peñíscola 0.408,40.359; Tortosa 0.521,40.815; Miravet 0.594,41.036
