@@ -29,3 +29,11 @@ t|0|400||~|Cave church of Saint Peter|Petrusgrotte|osm:Saint Pierre Kilisesi
 x|1|-168|||Charonion (rock relief)|Charonion (Felsrelief)|l:36.17890,36.20990
 j|0||||Mount Silpius|Berg Silpios|l:36.17350,36.19800
 j|1||||Parmenius torrent|Wildbach Parmenios|l:36.17450,36.20350
+# Siege of 1097 and 1098 and the Frankish city
+x|1|1097||?|Gate of the Dog|Hundetor|l:36.17130,36.21270
+x|2|1097||?|Gate of the Duke|Herzogstor|l:36.16600,36.21240
+f|1|1097|1098|?|Malregard, fort of the crusaders|Malregard, Schanze der Kreuzfahrer|l:36.17950,36.21350
+f|1|1098|1098|?|La Mahomerie, fort at the bridge|La Mahomerie, Schanze an der Brücke|l:36.15950,36.20300
+f|2|1098|1098|?|Tancred’s fort|Tankreds Schanze|l:36.15650,36.19150
+f|0|1097||?|Tower of the Two Sisters|Turm der Zwei Schwestern|l:36.16300,36.19040|Here Bohemond’s men climbed the wall in the night to 3 June 1098. The exact tower is not known.|Hier erstiegen Bohemunds Leute in der Nacht zum 3. Juni 1098 die Mauer. Welcher Turm es war, ist nicht bekannt.
+t|0|1098|1268|?|Cathedral of St Peter|Peterskathedrale|l:36.16700,36.20600|Seat of the Latin patriarch. Baybars destroyed the city in 1268, and its place is not known for certain.|Sitz des lateinischen Patriarchen. Baibars zerstörte die Stadt 1268, die Lage ist nicht sicher bekannt.

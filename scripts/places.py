@@ -451,7 +451,12 @@ def dates(p):
             if d and not old and ('b' not in best or d[1]<best['b'][1]): best['b']=d
         if 'r' in best and 'b' in best and best['r'][1]<=best['b'][1]: del best['b']
     elif 'b' in best and any(best[k][1]<=best['b'][1] for k in 'fmeh' if k in best): del best['b']
-    return [best[k] for k in 'fhimedktrsb' if k in best]
+    # A first record after an earlier year is only that of the later town.
+    if 'm' in best and any(best[k][1]<best['m'][1] for k in 'cb' if k in best): del best['m']
+    if 'b' in best and 'c' in best and best['c'][1]<best['b'][1]: del best['b']
+    # A year after the period says less than the period.
+    order='fhimedktcrsb' if 'b' in best and 's' in best and best['b'][1]>best['s'][2] else 'fhimedktcrbs'
+    return [best[k] for k in order if k in best]
 
 cells=collections.defaultdict(dict); count=collections.Counter(); total=collections.Counter()
 for p in PLACES:

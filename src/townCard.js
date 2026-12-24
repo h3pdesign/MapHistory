@@ -80,13 +80,17 @@ export function townRecord(place){
 
 const order=n=>t(n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th'),n+'.')
 const era=y=>y<0?t(' BCE',' v. Chr.'):''
-function when([kind,year,precision,about]){
+function when([kind,year,precision,about],lon){
   // A decade before our era reads better as a round year.
   if(precision===8&&year<0)return when([kind,year,9,1])
+  if(kind==='s'){
+    const name=age([kind,year,precision],lon),span=when(['i',year,precision])
+    return name?t(...name)+' ('+span+')':t('the time ','der Zeit ')+span
+  }
   const y=Math.abs(year)
   // The usual time of a kind of monument, with an open end where there is none.
   if(kind==='u')return precision?y+(year<0&&precision>0?era(year):'')+t(' to ',' bis ')+Math.abs(precision)+(precision<0?era(precision):year<0?t(' CE',' n. Chr.'):''):t('from about ','ab etwa ')+y+era(year)
-  if('sitk'.includes(kind)&&year!==precision)return (about?t('about ','etwa '):'')+(year<0&&precision>0?y+era(year)+t(' to ',' bis ')+precision+t(' CE',' n. Chr.'):y+'–'+Math.abs(precision)+era(precision))
+  if('itk'.includes(kind)&&year!==precision)return (about?t('about ','etwa '):'')+(year<0&&precision>0?y+era(year)+t(' to ',' bis ')+precision+t(' CE',' n. Chr.'):y+'–'+Math.abs(precision)+era(precision))
   const text=precision===year?String(y):precision===6?order(Math.ceil(y/1000))+t(' millennium',' Jahrtausend'):precision===7?order(Math.ceil(y/100))+t(' century',' Jahrhundert'):precision===8?Math.floor(y/10)*10+t('s','er Jahre'):String(y)
   return (about?t('about ','etwa '):'')+text+era(year)
 }
@@ -94,8 +98,20 @@ const kinds={
   f:['Founded','Gegründet'],h:['Inhabited since','Besiedelt seit'],m:['First recorded','Erste Erwähnung'],
   d:['Dates from','Stammt von'],e:['Founded or first recorded','Gegründet oder erstmals erwähnt'],r:['Town since','Stadt seit'],
   i:['Inhabited','Bewohnt'],t:['Heyday','Blütezeit'],k:['Radiocarbon dates','Radiokohlenstoffdaten'],
-  s:['Known from the period','Bekannt aus der Zeit'],u:['Usual time of this kind','Übliche Zeit dieser Art'],b:['Existed by','Bestand spätestens']
+  c:['Roman colony since','Römische Kolonie seit'],s:['Known since','Bekannt seit'],u:['Usual time of this kind','Übliche Zeit dieser Art'],b:['Existed by','Bestand spätestens']
 }
+// The periods of Pleiades in words, so that their years do not read as a founding date.
+const ages={
+  '-30,300':['Roman imperial times','der römischen Kaiserzeit'],'-330,-30':['Hellenistic times','hellenistischer Zeit'],'-550,-330':['Classical times','klassischer Zeit'],
+  '-750,-550':['Archaic times','archaischer Zeit'],'43,410':['Roman Britain','der römischen Zeit Britanniens'],'300,640':['late antiquity','der Spätantike'],
+  '-540,-330':['the Persian Empire','der Zeit des Perserreichs'],'-720,-540':['the empires of Assyria and Babylon','der Zeit der Reiche Assyriens und Babyloniens'],
+  '-1000,-720':['the early Iron Age','der frühen Eisenzeit'],'-1200,-700':['the early Iron Age','der frühen Eisenzeit'],'-1750,-1450':['the Middle Bronze Age','der mittleren Bronzezeit'],
+  '-3300,-2000':['the Early Bronze Age','der frühen Bronzezeit'],'-10000,-3300':['the Neolithic','der Jungsteinzeit'],'-2670,-2168':['the Old Kingdom of Egypt','dem Alten Reich Ägyptens'],
+  '-2010,-1640':['the Middle Kingdom of Egypt','dem Mittleren Reich Ägyptens'],'-1548,-1086':['the New Kingdom of Egypt','dem Neuen Reich Ägyptens'],
+  '-2335,-2000':['the empires of Akkad and Ur','der Zeit der Reiche von Akkad und Ur']
+}
+// West of Greece the time from 330 to 30 BCE is that of the Republic.
+const age=([,from,to],lon)=>to===-30&&from===-330&&lon<19?['the later Roman Republic','der späteren Römischen Republik']:ages[from+','+to]
 const lands={}
 const country=code=>{
   if(!code)return ''
@@ -112,9 +128,9 @@ function now([state,en,de,code]){
 }
 // One line for the hint under the mouse.
 export function townLine(record,name){
-  const first=record?.[3][0],kind=sort(record)
-  if(kind)return (kind===name?'':kind)+(first?(kind===name?'':' · ')+(first[0]==='u'?'':t(...kinds[first[0]])+' ')+when(first):'')
-  return first?t(...kinds[first[0]])+' '+when(first):t('Founding date not known','Gründungsdatum nicht bekannt')
+  const first=record?.[3][0],kind=sort(record),unknown=t('founding date not known','Gründungsdatum nicht bekannt')
+  if(kind)return (kind===name?'':kind)+(first?(kind===name?'':' · ')+(first[0]==='u'?'':t(...kinds[first[0]])+' ')+when(first,record[0]):'')
+  return first?t(...kinds[first[0]])+' '+when(first,record[0])+(first[0]==='s'?'; '+unknown:''):unknown[0].toUpperCase()+unknown.slice(1)
 }
 const books={
   a:['Atlas of Hillforts','Atlas of Hillforts','https://doi.org/10.5281/zenodo.23649936'],Q:['Wikidata','Wikidata','https://www.wikidata.org'],
@@ -160,7 +176,7 @@ export async function townCard(section,{about},open){
     facts.before(story)
   }
   if(!dates.some(([kind])=>'fhimedku'.includes(kind))&&!(nature&&(dates.length||text)))row(nature?t('Date','Datierung'):t('Founded','Gegründet'),t('Not known','Nicht bekannt'))
-  for(const date of dates)row(t(...kinds[date[0]]),when(date))
+  for(const date of dates)row(t(...kinds[date[0]]),when(date,record[0]))
   const today=record?now(record[4]):''
   if(today)row(t('Today','Heute'),today)
   const seen=new Set()

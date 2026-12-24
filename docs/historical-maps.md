@@ -360,15 +360,33 @@ All dates follow the Gregorian calendar. Sweden and Russia then used calendars t
 
 ## The Maya
 
-**The Maya** appears by itself when you choose **Maya**. It shows 141 sites with their ancient names where these are known, raised causeways, and ground plans of some 2,190 buildings at places such as Tikal, Palenque, Copán, Calakmul, Uxmal and Chichén Itzá. The outline marks the Maya city-states around 750. Sites from about 1000 BCE to 1697 appear together.
+**The Maya** appears by itself when you choose **Maya**. It shows 143 sites with their ancient names where these are known, raised causeways, and ground plans of some 2,190 buildings at places such as Tikal, Palenque, Copán, Calakmul, Uxmal and Chichén Itzá. The outline marks the Maya city-states around 750. Sites from about 1000 BCE to 1697 appear together.
+
+Eight **causeways between towns** (sacbeob) carry their names. Tap one for its length, width and age as far as known. The one from El Mirador to Tintal follows the path mapped in OpenStreetMap. The others, with a broken light middle, join known points by straight lines, so the real road can lie some hundred metres away.
+
+- Cobá–Yaxuná and Cobá–Ixil: Ardren, Hutson and others, [Sacbe 1 and Classic Maya Urban Culture](https://www.cambridge.org/core/product/52B34FE06BCE5EA47B96914A85954B57/core-reader), 2026.
+- El Mirador, Nakbé and Tintal: Hansen and others, [LiDAR analyses in the Mirador-Calakmul Karst Basin](https://www.cambridge.org/core/product/31075DFA8ADBAA5E7C7320CA6DB93E5E/core-reader). This work found more causeways, such as those to Paxbán and Balamnal. They are missing here because no positions of their ends were found.
+- Izamal–Aké and Izamal–Kantunil: Núñez and others, [Simposio 34](https://www.mesoweb.com/Simposio/pdf/34/Nunez_et_al.2022.pdf), 2022.
+- Ucí–Cansahcab: [Proyecto Arqueológico Sacbé de Ucí](https://www.mesoweb.com/resources/informes/PASUC-2009.pdf), 2009, with measured points as far as Kancab.
+- Uxmal–Kabah: Mercedes de la Garza, [Sacbeoob](https://www.revistadelauniversidad.mx/downloads/4b2c9381-ca9a-42d8-8616-c875c2d981c6/rum-DIC.1993-art%c3%adculos-sacbeoob-caminos-sagrados-de-los-mayas.pdf), 1993, and [Archaeology News](https://archaeologymag.com/2023/12/18-km-maya-road-revealed-using-lidar), 2023.
 
 ## Aztec Empire
 
 **1519 · Aztec Empire** opens with **Aztecs**. It shows the provinces of the Triple Alliance, the independent Tarascan state, the Basin of Mexico with its lakes, and ground plans at Teotihuacan, Tula, Monte Albán and other places, including much older ones. The lakes, the islands, the causeways and the dike of Nezahualcoyotl were drawn by hand and are approximate. The lakes have since been drained and Mexico City covers most of Tenochtitlan.
 
+Nine **long roads** of merchants, armies and tribute lead from the lakes to the coasts, to Oaxaca and to Xoconochco. **Dashed lines are a model, not a survey:** the towns on the way come from the studies below, the course between them is the easiest walking route over the terrain. Hardly any Aztec road outside the lakes has been excavated. Other roads surely existed, for example to Tollan and Tochpan, but no list of their stops was found.
+
+- Merchants’ road by Chalco, Cholollan, Tepeyacac and Tehuacan to Tochtepec, Xicalanco and Ayutla: Amalia Attolini, [Intercambio y caminos en el mundo maya prehispánico](https://historicas.unam.mx/publicaciones/publicadigital/libros/caminosymercados/cm005.pdf), 2009. Stops between Tehuacan and Tochtepec, and the way by Maltrata: Rubén Morante, [Las antiguas rutas comerciales](https://historicas.unam.mx/publicaciones/publicadigital/libros/caminosymercados/cm007.pdf), 2009. Age of the Maltrata route: Yamile Lira, [El valle de Maltrata](https://historicas.unam.mx/publicaciones/publicadigital/libros/caminosymercados/cm008.pdf), 2009.
+- Coixtlahuaca, Yanhuitlan, Coatzacoalcos and Xoconochco: Isabel Bueno, [Objetivos económicos y estrategia militar](https://www.scielo.org.mx/pdf/ecn/v44/v44a5.pdf), 2012.
+- Cuauhnahuac to the Pacific: Miguel León-Portilla, [De México-Tenochtitlan a Acapulco](https://www.scielo.org.mx/pdf/ecn/v42/v42a3.pdf), 2011. Oztoman: Brígida von Mentz, [Rutas al Pacífico](https://dialnet.unirioja.es/descarga/articulo/5589884.pdf), 2016.
+- Cempoala to Tlaxcallan: Agustín García Márquez, [La ruta de Hernán Cortés](https://www.noticonquista.unam.mx/sites/default/files/2019-08/garcia_m._-_falsa_ruta_-_final.pdf).
+- Causeways in the lakes: Rubial and Ramírez, [De isla de chinampas a capital “imperial”](https://historicas.unam.mx/publicaciones/publicadigital/libros/809/809a-05-01-islachinampas.pdf), 2023, and García Cook and Martínez, [Las vías de circulación interna en Cantona](https://revistas.inah.gob.mx/index.php/arqueologia/article/download/3702/3586/5653), 2008, for the accounts of 1519. The start about 1430: [Mexico City](https://mexicocity.cdmx.gob.mx/tag/calzada-de-tlalpan/?lang=en).
+
 ## Inca Empire
 
 **1530 · Inca Empire** opens with **Inca**. It shows the four quarters of the empire, 118 sites, ground plans at Machu Picchu, Ollantaytambo, Pisac, Huánuco Pampa and other places, and the road network from Ecuador to Chile and Argentina. Solid lines are surviving sections of the Inca road that are mapped in OpenStreetMap. **Dashed lines are a model, not a survey:** the easiest walking route over the terrain between known Inca places. The real road can run elsewhere.
+
+The 21 roads carry names, from the highland road to Quito to the road through Atacama. Tap one for what is known of it. Lengths are measured along the drawn line. The roads to the four quarters follow the [World Heritage entry](https://whc.unesco.org/en/list/1459/) and Guadalupe Martínez, [Qhapaq Ñan: El Camino Inca](https://reunido.uniovi.es/index.php/RCG/article/download/1635/1546/6278), 2009, and the road by Pariacaca a [study of Peru’s Ministry of Culture](https://qhapaqnan.cultura.pe/sites/default/files/mi/archivo/HistoriaX-P.pdf). Names of the smaller roads only describe where they lead.
 
 All three maps share these sources:
 
@@ -377,7 +395,7 @@ All three maps share these sources:
 - Sites were listed by hand in `data/americas`. Positions were checked against Wikidata and, along the Inca road, the component list of [UNESCO World Heritage site 1459](https://whc.unesco.org/en/list/1459/).
 - Terrain: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). Coast: GSHHG.
 
-Coverage of ground plans depends on what volunteers have mapped, so well-known places have more detail. In towns that are still lived in, only structures marked as historic are shown. `scripts/americas.py` rebuilds the files and `scripts/earth.py` the relief.
+Coverage of ground plans depends on what volunteers have mapped, so well-known places have more detail. In towns that are still lived in, only structures marked as historic are shown. `scripts/americas.py` rebuilds the files, with `--roads` only the roads and sites, and `scripts/earth.py` the relief.
 
 ## Pirates of the Caribbean
 

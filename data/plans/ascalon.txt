@@ -1,0 +1,18 @@
+# Ascalon under the Fatimids and the Franks. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape | English note | German note
+g|9||1190|~|-||poly:34.54820,31.66832 34.54880,31.66810 34.54935,31.66720 34.55078,31.66630 34.55095,31.66580 34.55072,31.66515 34.55075,31.66430 34.54990,31.66165 34.54880,31.66045 34.54765,31.65945 34.54620,31.65910 34.54385,31.65935 34.54151,31.66059 34.54392,31.66368 34.54506,31.66552 34.54611,31.66674 34.54743,31.66876
+g|9|1192|1270|~|-||poly:34.54820,31.66832 34.54880,31.66810 34.54935,31.66720 34.55078,31.66630 34.55095,31.66580 34.55072,31.66515 34.55075,31.66430 34.54990,31.66165 34.54880,31.66045 34.54765,31.65945 34.54620,31.65910 34.54385,31.65935 34.54151,31.66059 34.54392,31.66368 34.54506,31.66552 34.54611,31.66674 34.54743,31.66876
+w|0||1190|~|City wall|Stadtmauer|line:34.54820,31.66832 34.54855,31.66825 34.54880,31.66810 34.54890,31.66780 34.54915,31.66745 34.54935,31.66720 34.54995,31.66680 34.55078,31.66630 34.55095,31.66580 34.55072,31.66515 34.55075,31.66430 34.55045,31.66345 34.55025,31.66255 34.54990,31.66165 34.54880,31.66045 34.54815,31.65995 34.54765,31.65945 34.54620,31.65910 34.54450,31.65925 34.54385,31.65935 34.54260,31.65995 34.54200,31.66030 34.54151,31.66059|The wall ran in an arc of almost 2 km from shore to shore and had 53 towers and four gates. Saladin had it razed in 1191.|Die Mauer lief in einem fast 2 km langen Bogen von Ufer zu Ufer und hatte 53 Türme und vier Tore. Saladin ließ sie 1191 schleifen.
+w|0|1192|1192|~|Wall of Richard the Lionheart|Mauer von Richard Löwenherz|line:34.54820,31.66832 34.54880,31.66810 34.54935,31.66720 34.55078,31.66630 34.55095,31.66580 34.55072,31.66515 34.55075,31.66430 34.54990,31.66165 34.54880,31.66045 34.54765,31.65945 34.54620,31.65910 34.54385,31.65935 34.54151,31.66059|Richard I rebuilt the wall from January to April 1192. The peace of September had it pulled down again.|Richard I. baute die Mauer von Januar bis April 1192 wieder auf. Nach dem Frieden vom September wurde sie erneut abgebrochen.
+w|2|1193||~|Ruins of the city wall|Ruinen der Stadtmauer|line:34.54820,31.66832 34.54880,31.66810 34.54935,31.66720 34.55078,31.66630 34.55095,31.66580 34.55072,31.66515 34.55075,31.66430 34.54990,31.66165 34.54880,31.66045 34.54765,31.65945 34.54620,31.65910 34.54385,31.65935 34.54151,31.66059
+w|1||1190|?|Sea wall|Seemauer|line:34.54151,31.66059 34.54392,31.66368 34.54506,31.66552 34.54611,31.66674 34.54743,31.66876 34.54820,31.66832
+x|0||1190|~|Jerusalem Gate|Jerusalemer Tor|l:34.55078,31.66440
+x|0||1190|~|Jaffa Gate|Jaffator|l:34.54905,31.66760
+x|0||1190|~|Gaza Gate|Gazator|l:34.54640,31.65912
+x|1||1190|?|Sea Gate|Seetor|l:34.54420,31.66410
+f|1|1177|1190|?|Tower of the Hospitallers|Turm der Johanniter|l:34.54170,31.66050
+t|1|1153|1187|?|Cathedral of St Paul (Great Mosque)|Paulskathedrale (Große Moschee)|l:34.54720,31.66420|The Franks turned the Great Mosque into a church after they took the city in 1153. Its place is not certain.|Die Franken machten die Große Moschee nach der Einnahme der Stadt 1153 zur Kirche. Ihre Lage ist nicht sicher.
+t|1||1190|~|Church of St Mary of the Green|Kirche St. Maria im Grünen|l:34.54990,31.66370
+f|0|1240|1247|?|Castle of 1241|Burg von 1241|l:34.54760,31.66790|Begun by Theobald of Champagne and finished by Richard of Cornwall in April 1241. It fell in 1247.|Von Theobald von Champagne begonnen und von Richard von Cornwall im April 1241 vollendet. Sie fiel 1247.
+t|1|1091|||Shrine of the head of al-Husayn|Schrein des Hauptes al-Husains|l:34.55929,31.66041
+j|2||||Ancient ruins|Antike Ruinen|l:34.54760,31.66230
