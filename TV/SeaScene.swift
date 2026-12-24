@@ -386,9 +386,9 @@ final class SeaScene {
         eye.y=max(eye.y,swell(eye.x,eye.z,size)+3.2)
         let target=pose.at,far=simd_distance(eye,target)
         let aspect=max(0.1,stage.width/max(1,stage.height)),near=clamp(far*0.012,0.6,30)
-        let project=Self.perspective(36*rad,aspect,near,40000),view=Self.lookAt(eye,target)
+        let project=View3D.perspective(36*rad,aspect,near,40000),view=View3D.look(eye,target)
         through=project*view
-        light.projection=Self.single(project);light.view=Self.single(view)
+        light.projection=View3D.single(project);light.view=View3D.single(view)
         light.eye=SIMD3(Float(eye.x),Float(eye.y),Float(eye.z));light.time=Float(clock)
         light.rain=Float(ease((t-plan.gale-0.15)/0.4))
         // A jump in time clears the air and lets the smoke of the last half minute rise at once.
@@ -420,10 +420,10 @@ final class SeaScene {
         if far<900,storm<0.7 {
             let reach=clamp(far*0.62,75,240),texel=2*reach/2048
             let middle=SIMD3((target.x/texel).rounded()*texel,20,(target.z/texel).rounded()*texel),sun=SIMD3(Double(light.sun.x),Double(light.sun.y),Double(light.sun.z))
-            let cast=Self.flat(reach,1,900)*Self.lookAt(middle+sun*450,middle)
-            shadowView=Self.single(cast)
+            let cast=View3D.flat(reach,1,900)*View3D.look(middle+sun*450,middle)
+            shadowView=View3D.single(cast)
             // From the picture of the sun to a place in the map, whose rows run downwards.
-            light.shadowFrom=Self.single(simd_double4x4(SIMD4(0.5,0,0,0),SIMD4(0,-0.5,0,0),SIMD4(0,0,1,0),SIMD4(0.5,0.5,0,1))*cast)
+            light.shadowFrom=View3D.single(simd_double4x4(SIMD4(0.5,0,0,0),SIMD4(0,-0.5,0,0),SIMD4(0,0,1,0),SIMD4(0.5,0.5,0,1))*cast)
             light.shadowOn=1
         }
         frame+=1
@@ -507,20 +507,6 @@ final class SeaScene {
         return best?.0
     }
 
-    // Matrices, with the depth from 0 to 1 that Metal wants ---------------------------------
-
-    private static func perspective(_ angle:Double,_ aspect:Double,_ near:Double,_ far:Double)->simd_double4x4 {
-        let f=1/tan(angle/2)
-        return simd_double4x4(SIMD4(f/aspect,0,0,0),SIMD4(0,f,0,0),SIMD4(0,0,far/(near-far),-1),SIMD4(0,0,far*near/(near-far),0))
-    }
-    private static func flat(_ reach:Double,_ near:Double,_ far:Double)->simd_double4x4 {
-        simd_double4x4(SIMD4(1/reach,0,0,0),SIMD4(0,1/reach,0,0),SIMD4(0,0,1/(near-far),0),SIMD4(0,0,near/(near-far),1))
-    }
-    private static func lookAt(_ eye:SIMD3<Double>,_ to:SIMD3<Double>)->simd_double4x4 {
-        let z=simd_normalize(eye-to),x=simd_normalize(simd_cross(SIMD3(0,1,0),z)),y=simd_cross(z,x)
-        return simd_double4x4(SIMD4(x.x,y.x,z.x,0),SIMD4(x.y,y.y,z.y,0),SIMD4(x.z,y.z,z.z,0),SIMD4(-simd_dot(x,eye),-simd_dot(y,eye),-simd_dot(z,eye),1))
-    }
-    private static func single(_ m:simd_double4x4)->simd_float4x4 {simd_float4x4(SIMD4<Float>(m[0]),SIMD4<Float>(m[1]),SIMD4<Float>(m[2]),SIMD4<Float>(m[3]))}
     /// Left, right, lower, upper and near side of the view, with the inside positive.
     private static func planes(_ m:simd_double4x4)->[SIMD4<Double>] {
         let t=m.transpose

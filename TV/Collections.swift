@@ -27,7 +27,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String=""),expeditions(String?),battles,battle(String),maps(String?),research(String?),questions
+    case history(area:String,chart:String="",query:String=""),expeditions(String?),battles,battle(String),city(String),maps(String?),research(String?),questions
 
     @MainActor @ViewBuilder var page:some View {
         switch self {
@@ -35,6 +35,7 @@ enum Destination: Hashable {
         case .expeditions(let type): AtlasTV(journeys:type)
         case .battles: BattlesTV()
         case .battle(let id): if let battle=BattleInfo.all.first(where:{ $0.id==id }) {BattleTV(battle)}
+        case .city(let id): CityTV(id)
         case .maps(let id): RegionalTV(start:id)
         case .research(let id): if let id {ResearchTV(start:id)} else {ResearchTV()}
         case .questions: QuestionsTV()
@@ -60,10 +61,11 @@ struct Section: Identifiable {
                                         ("sduk1844",["Map 1844","Karte 1844"]),("rand1912",["Map 1912","Karte 1912"])]
         // The wide regions first, then a choice from each period. The rest is in the list of regions.
         let regions=(AtlasData.groups[0].areas+["E","R","G","V"].compactMap(AtlasData.area)).map { Entry(title:$0.name,route:.history(area:$0.id)) }
+        let cities=[Entry(title:["Rome in 3D","Rom in 3D"],route:.city("rome")),Entry(title:["Athens in 3D","Athen in 3D"],route:.city("athens"))]
         let maps=sheets.map { Entry(title:$0.1,route:.history(area:"U",chart:$0.0)) }
         return Section(id:"history",title:["History of the World","Weltgeschichte"],
                        text:["Battles, politics, nature, inventions, people and culture on a globe with a timeline.","Schlachten, Politik, Natur, Erfindungen, Menschen und Kultur auf einem Globus mit Zeitleiste."],
-                       route:.history(area:"A"),entries:regions+maps)
+                       route:.history(area:"A"),entries:cities+regions+maps)
     }
     @MainActor private static var expeditions:Section {
         let journeys=[Entry(title:["Cook and Forster","Cook und Forster"],route:.expeditions(nil)),Entry(title:["All expeditions","Alle Expeditionen"],route:.expeditions(""))]
@@ -98,7 +100,7 @@ struct CollectionHome: View {
         let parts=(UserDefaults.standard.string(forKey:"open") ?? "").split(separator:"/")
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
             guard parts.count>1 else {return [section.route]}
-            return [section.id=="battles" ? .battle(String(parts[1])):Int(parts[1]).map { section.entries[$0].route } ?? section.route]
+            return [section.id=="battles" ? .battle(String(parts[1])):CityPlan.all.contains(String(parts[1])) ? .city(String(parts[1])):Int(parts[1]).map { section.entries[$0].route } ?? section.route]
         }
         #endif
         return []

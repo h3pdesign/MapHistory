@@ -175,4 +175,4 @@ export async function packCities(out,shaders){
     if(shaders)await wallShader(M,shaders)
   }finally{for(const [k,d] of Object.entries(kept))d?Object.defineProperty(globalThis,k,d):delete globalThis[k]}
 }
-if(process.argv[1]===fileURLToPath(import.meta.url))await packCities(process.argv[2],process.argv[3])
+if(process.argv[1]===fileURLToPath(import.meta.url))await packCities(process.argv[2]==='-'?null:process.argv[2],process.argv[3])

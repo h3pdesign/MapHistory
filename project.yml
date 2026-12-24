@@ -45,7 +45,7 @@ targets:
     deploymentTarget: '18.0'
     sources:
       - path: TV
-        excludes: [Info.plist]
+        excludes: [Info.plist, City.metal.in]
       - path: public/history/events.sqlite
         buildPhase: resources
       - path: public/expeditions/expeditions.sqlite
@@ -53,14 +53,15 @@ targets:
       - path: public/sharpe1847.webp
         buildPhase: resources
     preBuildScripts:
-      - name: Convert sea shaders
+      - name: Convert shaders
         basedOnDependencyAnalysis: false
-        outputFiles: [$(SRCROOT)/TV/Sea.metal]
+        outputFiles: [$(SRCROOT)/TV/Sea.metal, $(SRCROOT)/TV/City.metal]
         script: |
           set -eu
           export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
           cd "$SRCROOT"
           node scripts/tv-sea.mjs TV/Sea.metal
+          node scripts/tv-cities.mjs - TV/City.metal
     postBuildScripts:
       - name: Bundle TV collections
         basedOnDependencyAnalysis: false

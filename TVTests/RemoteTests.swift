@@ -197,7 +197,9 @@ final class RemoteTests: XCTestCase {
         remote.press(.playPause)
         sleep(4)
         snapshot("The Nile in 3D")
+        // Select may have opened the card of a ship. Back closes it first.
         remote.press(.menu)
+        if !view.waitForExistence(timeout:3) {remote.press(.menu)}
         XCTAssertTrue(view.waitForExistence(timeout:10))
         focus(view,.down,in:app)
         remote.press(.select)
@@ -207,6 +209,33 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Map colours'")).firstMatch.waitForExistence(timeout:10))
         snapshot("The Nile on the map")
+    }
+
+    /// Rome in 3D: another period, a place, the play button, and a building chosen in full screen.
+    func testCityIn3D() {
+        let app=launch("history/rome")
+        focus(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Augustus'")).firstMatch,.down,in:app)
+        remote.press(.select)
+        focus(app.buttons["Places"],.up,in:app)
+        remote.press(.select)
+        focus(app.buttons["Colosseum"],.down,in:app)
+        remote.press(.select)
+        // The Colosseum came later than Augustus, so the period changes too.
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Constantine'")).firstMatch.waitForExistence(timeout:10))
+        focus(app.buttons["View"],.up,in:app)
+        remote.press(.select)
+        focus(app.buttons["Full screen"],.down,in:app)
+        remote.press(.select)
+        sleep(4)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Colosseum"].waitForExistence(timeout:10))
+        snapshot("Colosseum")
+        remote.press(.menu)
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:10))
+        remote.press(.playPause)
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout:10))
+        snapshot("Rome plays")
     }
 
     func testPrivacy() {
