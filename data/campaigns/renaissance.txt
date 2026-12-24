@@ -47,7 +47,7 @@ F r 1495 | Return to France | Rückweg nach Frankreich | May–October 1495 | Ma
 V a 1495 | Francesco Gonzaga with the League | Francesco Gonzaga mit der Liga | July 1495 | Juli 1495 | Mantua 10.795,45.160; Parma 10.328,44.801; Fornovo 10.100,44.690; Novara 8.622,45.447
 = milan1499 | 1499-1500 | 9.4,46,36 | 1499 The fall of Milan | 1499 Der Fall Mailands
 F a 1499 | Trivulzio takes Milan | Trivulzio nimmt Mailand | August–September 1499 | August–September 1499 | Asti 8.206,44.900; Alessandria 8.615,44.913; Pavia 9.155,45.186; Milan 9.189,45.464
-V a 1500 | Ludovico Sforza returns | Ludovico Sforza kehrt zurück | January–April 1500 | Januar–April 1500 | Innsbruck 11.394,47.268; Chiavenna 9.401,46.320; Como 9.085,45.810; Milan 9.189,45.464; Vigevano 8.856,45.316; Novara 8.622,45.447
+V a 1500 | Ludovico Sforza returns | Ludovico Sforza kehrt zurück | January–April 1500 | Januar–April 1500 | Innsbruck 11.394,47.268; Bormio 10.373,46.468; Como 9.085,45.810; Milan 9.189,45.464; Vigevano 8.856,45.316; Novara 8.622,45.447
 = naples1503 | 1502-1504 | 15,41.2,60 | 1503 The Spaniards win Naples | 1503 Spanien gewinnt Neapel
 I a 1503 | Gonzalo de Córdoba | Gonzalo de Córdoba | April–May 1503 | April–Mai 1503 | Barletta 16.281,41.319; Cerignola 15.900,41.265; Benevento 14.777,41.130; Naples 14.256,40.848
 I a 1503-1504 | From the Garigliano to Gaeta | Vom Garigliano nach Gaeta | December 1503 – January 1504 | Dezember 1503 – Januar 1504 | Naples 14.256,40.848; Capua 14.214,41.106; Garigliano 13.790,41.250; Gaeta 13.572,41.213
@@ -57,7 +57,7 @@ F a 1512 | Gaston de Foix | Gaston de Foix | February–April 1512 | Februar–A
 = marignano1515 | 1515 | 7.2,45.1,34 | 1515 Marignano | 1515 Marignano
 F a | Francis I crosses the Alps | Franz I. überquert die Alpen | August–October 1515 | August–Oktober 1515 | Lyon 4.834,45.764; Grenoble 5.725,45.188; Embrun 6.495,44.564; Col de Larche 6.899,44.422; Cuneo 7.549,44.390; Turin 7.686,45.073; Vercelli 8.423,45.320; Novara 8.622,45.447; Marignano 9.320,45.357; Milan 9.189,45.464
 = pavia1525 | 1524-1525 | 7.6,44.8,34 | 1525 Pavia | 1525 Pavia
-F a 1524 | Francis I | Franz I. | October 1524 | Oktober 1524 | Avignon 4.806,43.951; Briançon 6.643,44.897; Turin 7.686,45.073; Milan 9.189,45.464; Pavia 9.155,45.186
+F a 1524 | Francis I | Franz I. | October 1524 | Oktober 1524 | Avignon 4.806,43.951; Embrun 6.495,44.564; Col de Larche 6.899,44.422; Cuneo 7.549,44.390; Turin 7.686,45.073; Milan 9.189,45.464; Pavia 9.155,45.186
 I a 1525 | Lannoy, Pescara and Bourbon | Lannoy, Pescara und Bourbon | January–February 1525 | Januar–Februar 1525 | Lodi 9.503,45.314; Pavia 9.155,45.186
 = rome1527 | 1526-1527 | 11.4,44.2,24 | 1527 The Sack of Rome | 1527 Sacco di Roma
 I a | Frundsberg’s Landsknechts | Frundsbergs Landsknechte | November 1526 – February 1527 | November 1526 – Februar 1527 | Bolzano 11.355,46.498; Trent 11.121,46.070; Governolo 10.957,45.087; Piacenza 9.693,45.052

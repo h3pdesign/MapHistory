@@ -1,13 +1,13 @@
 # Towns of the Renaissance map: rank | longitude | latitude | English name~German name | notes
-# Notes: a centre of art and building, u university and its founding year, t first dated or datable press, b banking and long-distance trade.
+# Notes: a centre of art and building, u university and its founding year, t first press, only until 1500, b banking and long-distance trade.
 0|11.255|43.773|Florence~Florenz|a b u1349 t1471
 0|12.338|45.434|Venice~Venedig|a b t1469
 0|12.480|41.897|Rome~Rom|a u1303 t1467
-0|9.189|45.464|Milan~Mailand|a t1471
-0|14.256|40.848|Naples~Neapel|a u1224 t1471
+0|9.189|45.464|Milan~Mailand|a t1470
+0|14.256|40.848|Naples~Neapel|a u1224 t1470
 0|3.225|51.209|Bruges~Brügge|a b t1473
 0|4.402|51.221|Antwerp~Antwerpen|a b t1481
-0|11.077|49.454|Nuremberg~Nürnberg|a b t1470
+0|11.077|49.454|Nuremberg~Nürnberg|a b t1468
 0|10.898|48.369|Augsburg|a b t1468
 0|2.347|48.859|Paris|a u1200 t1470
 0|-0.092|51.513|London|b t1480
@@ -19,56 +19,56 @@
 0|19.938|50.062|Kraków~Krakau|a u1364 t1473
 0|28.977|41.008|Constantinople~Konstantinopel|b t1493
 0|37.617|55.752|Moscow~Moskau|a
-1|8.271|50.000|Mainz|u1477 t1455
-1|11.343|44.494|Bologna|a u1088 t1471
+1|8.271|50.000|Mainz|u1477 t1452
+1|11.343|44.494|Bologna|a u1088 t1470
 1|11.877|45.407|Padua|a u1222 t1471
 1|11.620|44.837|Ferrara|a u1391 t1471
 1|10.795|45.160|Mantua|a t1472
 1|12.637|43.725|Urbino|a u1506 t1493
 1|11.332|43.318|Siena|a u1240 t1484
-1|12.389|43.111|Perugia|a u1308 t1471
-1|10.993|45.439|Verona|a t1472
+1|12.389|43.111|Perugia|a u1308 t1472
+1|10.993|45.439|Verona|a t1471
 1|11.546|45.547|Vicenza|a t1474
 1|9.155|45.186|Pavia|a u1361 t1473
-1|8.934|44.408|Genoa~Genua|a b t1471
+1|8.934|44.408|Genoa~Genua|a b t1473
 1|10.401|43.723|Pisa|a u1343 t1482
 1|10.504|43.843|Lucca|t1477
-1|10.328|44.801|Parma|a t1471
+1|10.328|44.801|Parma|a t1472
 1|12.568|44.060|Rimini|a
 1|11.880|43.463|Arezzo|a
 1|12.112|42.718|Orvieto|a
-1|13.365|38.116|Palermo|t1477
-1|7.686|45.073|Turin|u1404 t1474
+1|13.365|38.116|Palermo|t1478
+1|7.686|45.073|Turin|u1404 t1476
 1|3.725|51.054|Ghent~Gent|a t1483
 1|4.352|50.847|Brussels~Brüssel|a t1475
 1|4.701|50.879|Louvain~Löwen|a u1425 t1473
 1|4.481|51.028|Mechelen|a
 1|4.637|52.381|Haarlem|a t1483
 1|4.497|52.160|Leiden|a u1575 t1483
-1|4.480|51.922|Rotterdam|
+1|4.480|51.922|Rotterdam
 1|5.304|51.690|’s-Hertogenbosch|a t1484
 1|6.957|50.941|Cologne~Köln|b u1388 t1465
 1|8.683|50.111|Frankfurt|b
-1|7.751|48.582|Strasbourg~Straßburg|a u1621 t1460
+1|7.751|48.582|Strasbourg~Straßburg|a t1460
 1|7.592|47.557|Basel|a u1460 t1468
-1|8.542|47.370|Zurich~Zürich|t1504
+1|8.542|47.370|Zurich~Zürich|t1479
 1|6.148|46.201|Geneva~Genf|b u1559 t1478
 1|7.358|48.078|Colmar|a
 1|9.992|48.398|Ulm|a t1473
 1|11.575|48.137|Munich~München|a t1482
 1|11.425|48.764|Ingolstadt|u1472 t1484
-1|8.710|49.412|Heidelberg|a u1386 t1485
+1|8.710|49.412|Heidelberg|a u1386 t1482
 1|9.057|48.520|Tübingen|u1477 t1498
-1|7.852|47.996|Freiburg|u1457 t1490
+1|7.852|47.996|Freiburg|u1457 t1491
 1|8.361|49.317|Speyer|t1471
-1|9.932|49.793|Würzburg|a t1479
+1|9.932|49.793|Würzburg|a u1402 t1479
 1|10.887|49.891|Bamberg|a t1460
 1|11.029|50.978|Erfurt|u1392 t1473
 1|12.375|51.340|Leipzig|b u1409 t1481
-1|12.646|51.866|Wittenberg|a u1502 t1502
+1|12.646|51.866|Wittenberg|a u1502
 1|13.738|51.052|Dresden|a
-1|10.686|53.867|Lübeck|b t1475
-1|12.140|54.089|Rostock|u1419 t1476
+1|10.686|53.867|Lübeck|b t1474
+1|12.140|54.089|Rostock|u1419 t1475
 1|13.380|54.096|Greifswald|u1456
 1|11.394|47.268|Innsbruck|a
 1|13.045|47.800|Salzburg|a
@@ -80,49 +80,49 @@
 1|1.910|47.903|Orléans|u1306 t1490
 1|2.399|47.082|Bourges|u1464
 1|0.340|46.581|Poitiers|u1431 t1479
-1|-0.579|44.838|Bordeaux|u1441 t1486
-1|1.444|43.605|Toulouse|u1229 t1476
-1|3.877|43.611|Montpellier|u1289
+1|-0.579|44.838|Bordeaux|u1441
+1|1.444|43.605|Toulouse|u1229 t1475
+1|3.877|43.611|Montpellier|u1220
 1|4.806|43.951|Avignon|a u1303 t1497
-1|1.093|49.443|Rouen|a t1485
+1|1.093|49.443|Rouen|a t1482
 1|5.041|47.322|Dijon|a t1491
 1|-1.258|51.752|Oxford|u1096 t1478
-1|0.119|52.205|Cambridge|a u1209 t1521
+1|0.119|52.205|Cambridge|a u1209
 1|-0.127|51.499|Westminster|t1476
-1|-3.190|55.950|Edinburgh|u1583 t1508
-1|-2.795|56.340|St Andrews|u1413 t1552
+1|-3.190|55.950|Edinburgh|u1583
+1|-2.795|56.340|St Andrews|u1413
 1|-4.241|55.861|Glasgow|u1451
-1|12.571|55.678|Copenhagen~Kopenhagen|u1479 t1490
+1|12.571|55.678|Copenhagen~Kopenhagen|u1479 t1489
 1|18.071|59.325|Stockholm|t1483
-1|17.635|59.858|Uppsala|u1477 t1510
-1|2.176|41.384|Barcelona|b u1450 t1475
+1|17.635|59.858|Uppsala|u1477
+1|2.176|41.384|Barcelona|b u1450 t1473
 1|-0.376|39.475|Valencia|a b u1499 t1473
 1|-0.878|41.656|Saragossa|u1474 t1475
 1|-3.599|37.177|Granada|a u1531 t1496
-1|-4.024|39.857|Toledo|a t1483
+1|-4.024|39.857|Toledo|a t1484
 1|-5.665|40.965|Salamanca|a u1218 t1480
-1|-3.364|40.482|Alcalá|a u1499 t1502
+1|-3.364|40.482|Alcalá|a u1499
 1|-4.724|41.652|Valladolid|a u1346 t1481
 1|-3.704|42.341|Burgos|a b t1485
-1|-4.913|41.312|Medina del Campo|b t1511
-1|-8.427|40.207|Coimbra|a u1537 t1530
+1|-4.913|41.312|Medina del Campo|b
+1|-8.427|40.207|Coimbra|a u1537
 1|-7.909|38.571|Évora|a u1559
 1|17.034|51.110|Wrocław~Breslau|a t1475
-1|18.654|54.348|Gdańsk~Danzig|a b t1498
-1|18.605|53.011|Toruń~Thorn|t1569
-1|20.510|54.710|Königsberg|u1544 t1524
-1|16.934|52.408|Poznań~Posen|a t1577
-1|23.252|50.717|Zamość|a u1594 t1594
-1|25.288|54.683|Vilnius~Wilna|u1579 t1522
-1|24.031|49.842|Lviv~Lemberg|b t1573
+1|18.654|54.348|Gdańsk~Danzig|a b
+1|18.605|53.011|Toruń~Thorn
+1|20.510|54.710|Königsberg|u1544
+1|16.934|52.408|Poznań~Posen|a
+1|23.252|50.717|Zamość|a u1594
+1|25.288|54.683|Vilnius~Wilna|u1579
+1|24.031|49.842|Lviv~Lemberg|b
 1|18.739|47.794|Esztergom~Gran|a
 1|18.971|47.785|Visegrád~Plintenburg|a
-1|17.110|48.144|Pressburg|u1465
+1|17.110|48.144|Pressburg|u1465 t1477
 1|16.608|49.195|Brno~Brünn|t1486
 1|18.110|42.641|Ragusa|a b
 1|15.890|43.736|Šibenik~Sebenico|a
 1|25.134|35.340|Candia|a
-1|22.948|40.637|Thessalonica~Thessaloniki|t1512
+1|22.948|40.637|Thessalonica~Thessaloniki
 1|26.555|41.677|Adrianople~Adrianopel|a
 1|33.940|35.125|Famagusta|b
 2|12.263|42.0|Tivoli|a
@@ -130,47 +130,47 @@
 2|12.703|42.955|Foligno|t1470
 2|11.679|43.077|Pienza|a
 2|12.129|43.570|Sansepolcro|a
-2|12.044|43.572|Anghiari|
-2|10.924|43.783|Vinci|
+2|12.044|43.572|Anghiari
+2|10.924|43.783|Vinci
 2|11.097|43.880|Prato|a
-2|10.917|43.933|Pistoia|a t1473
+2|10.917|43.933|Pistoia|a
 2|11.043|43.468|San Gimignano|a
-2|11.885|44.289|Faenza|a
-2|12.242|44.139|Cesena|
+2|11.885|44.289|Faenza|a t1476
+2|12.242|44.139|Cesena|t1495
 2|12.913|43.910|Pesaro|a
 2|13.516|43.617|Ancona|b
 2|13.594|43.441|Loreto|a
-2|12.202|44.417|Ravenna|
-2|11.713|44.354|Imola|
-2|11.040|45.884|Rovereto|
+2|12.202|44.417|Ravenna
+2|11.713|44.354|Imola
+2|11.040|45.884|Rovereto
 2|11.121|46.070|Trent~Trient|t1475
 2|10.220|45.540|Brescia|a t1473
 2|9.670|45.704|Bergamo|a
-2|10.024|45.133|Cremona|a t1473
-2|9.503|45.314|Lodi|
+2|10.024|45.133|Cremona|a t1472
+2|9.503|45.314|Lodi
 2|9.693|45.052|Piacenza|t1475
 2|8.856|45.316|Vigevano|a
-2|10.533|44.999|Sabbioneta|a t1551
+2|10.533|44.999|Sabbioneta|a
 2|12.243|45.666|Treviso|t1471
-2|11.912|45.764|Asolo|
-2|14.333|41.107|Capua|
+2|11.912|45.764|Asolo
+2|14.333|41.107|Capua|t1489
 2|18.174|40.352|Lecce|a
-2|15.554|38.193|Messina|a t1478
+2|15.554|38.193|Messina|a u1548 t1474
 2|3.283|50.175|Cambrai|a
 2|4.836|47.022|Beaune|a
 2|1.517|47.616|Chambord|a
 2|1.070|47.325|Chenonceaux|a
-2|7.945|48.080|Kaysersberg|
+2|7.945|48.080|Kaysersberg
 2|10.180|49.377|Rothenburg|a
-2|10.314|47.728|Kempten|
-2|10.183|47.984|Memmingen|t1480
+2|10.314|47.728|Kempten
+2|10.183|47.984|Memmingen|t1479
 2|10.501|47.570|Füssen|a
 2|13.391|49.747|Pilsen|t1476
 2|15.268|49.948|Kutná Hora~Kuttenberg|a t1489
 2|15.453|49.184|Telč~Teltsch|a
 2|14.317|48.811|Český Krumlov~Krumau|a
 2|20.590|49.021|Levoča~Leutschau|a
-2|24.594|45.798|Hermannstadt|t1528
+2|24.594|45.798|Hermannstadt
 2|12.615|56.039|Helsingør|a
 2|-4.146|40.589|El Escorial|a
 2|-3.371|38.012|Úbeda|a
@@ -179,5 +179,5 @@
 2|-9.206|38.697|Belém|a
 2|-3.607|40.033|Aranjuez|a
 2|-0.337|51.404|Hampton Court|a
-2|19.682|54.357|Frombork~Frauenburg|
+2|19.682|54.357|Frombork~Frauenburg
 2|21.856|51.323|Kazimierz Dolny|a

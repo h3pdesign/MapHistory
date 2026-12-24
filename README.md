@@ -22,7 +22,7 @@ Run `npm ci`, then open `MapHistory.xcodeproj` and run the MapHistory scheme on 
 
 The database holds 3,964 events and 118 expeditions, with overlapping Egyptian, Mesopotamian, Phoenician, African, Persian, Greek, Roman, Mediterranean, European, Chinese, Maya, Aztec and Inca groups. The dates follow historical numbering without a year zero. Some points represent sites of evidence or representative locations. Entries identify known uncertainties and name their source: museums, universities, journals, UNESCO and reference works. Only 52 of the first entries still link to Wikipedia. About 1,000 Greek and Roman entries link to ancient texts and chronologies at Attalus, LacusCurtius and Livius. The link supports the event and its date. Traditional or debated dates are marked as approximate. For the approximate reigns of Egyptian kings, the linked chronology supports the dates rather than every detail of the summary. Many European and prehistoric records come from the History Vision chronology, with German texts, categories and approximate places added here.
 
-Under **Base map**, choose [ancient Egypt](#ancient-egypt), [Mesopotamia](#mesopotamia), the [African kingdoms](#african-kingdoms), the [Roman Empire](#roman-empire), the [migration period](#migration-period), [medieval Europe](#medieval-europe), [the Maya](#the-maya), the [Aztec Empire](#aztec-empire), the [Inca Empire](#inca-empire), [ancient China](#ancient-china), [Napoleonic Europe](#napoleonic-europe), the [World Wars](#world-wars) or one of five public domain sheets of Europe to lay over the globe or flat map. Each sheet was aligned to modern coordinates with control points on coasts and cities, then clipped at its printed edge. Older coastlines can still differ from modern positions, especially in eastern Europe. Zooming in replaces a sheet with its 8K version where the graphics hardware supports it.
+Under **Base map**, choose [ancient Egypt](#ancient-egypt), [Mesopotamia](#mesopotamia), the [African kingdoms](#african-kingdoms), the [Roman Empire](#roman-empire), the [migration period](#migration-period), [medieval Europe](#medieval-europe), [Renaissance Europe](#renaissance-europe), [the Maya](#the-maya), the [Aztec Empire](#aztec-empire), the [Inca Empire](#inca-empire), [ancient China](#ancient-china), [Napoleonic Europe](#napoleonic-europe), the [World Wars](#world-wars) or one of five public domain sheets of Europe to lay over the globe or flat map. Each sheet was aligned to modern coordinates with control points on coasts and cities, then clipped at its printed edge. Older coastlines can still differ from modern positions, especially in eastern Europe. Zooming in replaces a sheet with its 8K version where the graphics hardware supports it.
 
 | Shows | Sheet |
 | --- | --- |
@@ -122,6 +122,17 @@ Borders of ancient empires were zones rather than lines. Those in deserts, in Ce
 - Further towns in the south and west: names and positions from [Stadestér 1.0](https://doi.org/10.5281/zenodo.17180328), MIT. They carry their modern names.
 
 Borders are general and small lordships are missing. The named routes follow the shortest way along these roads between stops set by hand, with straight lines across gaps such as the Gotthard. Main towns, their notes and the passes were listed by hand. `scripts/medieval.py` rebuilds the files and describes its inputs.
+
+### Renaissance Europe
+
+**1494 · Renaissance Europe** appears by itself when you choose **Renaissance**. It shows the realms at the start of the Italian Wars and 181 towns. Dots mark centres of art (red), universities (violet) and trading and banking towns (brown), squares mark towns with a press by 1500. Four named lines show the Taxis post of 1490 and the voyages of the Venetian galleys. Fifteen buttons follow the Greek scholars who came to Italy, the first printers, Leonardo, Dürer, Raphael, Erasmus, Copernicus and El Greco, and the Italian Wars from 1494 to 1527. About 160 events cover art, building, learning and politics.
+
+- Realms: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0, smoothed and fitted to [Natural Earth](https://www.naturalearthdata.com). The source leaves out Siena, Lucca, Ferrara, Mantua and Urbino. They were added with the provinces of today, so their borders are approximate.
+- First presses and universities: checked against the [Atlas of Early Printing](https://github.com/jebowe3/atlas-of-early-printing), University of Iowa, and Wikidata. A press may be older than its first dated book.
+- Journeys, wars and trade routes were set by hand. The wars follow [History of War](https://www.historyofwar.org/articles/wars_italian_wars.html). Lines between stops are schematic.
+- Every event links to its source, mostly encyclopedias, museums and university pages.
+
+`scripts/renaissance.py` rebuilds the files and describes its inputs.
 
 ### Mongol Empire and Silk Road
 
