@@ -38,7 +38,10 @@ PARTS = {6: [(29.9, 30.1, 32.5, 31.4), (30.4, 28.9, 31.4, 30.1), (30.6, 27.5, 31
 # Further regions with finer tiles: for each level the boxes to cover, west, south, east and north.
 # File names count from the west and north of LEVELS, which must stay as they are. Columns run
 # around the Earth and rows north of the origin are negative.
-MORE = {}
+MORE = {
+    'china': {1: [(90, 18, 144, 54)], 2: [(72, 18, 135, 45)], 3: [(103.5, 27, 121.5, 40.5)], 4: [(106, 33.8, 113.4, 35.5)], 5: [(108, 34, 109.7, 34.7)],
+              6: [(108.5, 34.15, 109.4, 34.5)], 7: [(108.5, 34.3, 108.95, 34.45), (109.2, 34.35, 109.3, 34.4), (109, 34.15, 109.05, 34.2)]},
+}
 
 
 @lru_cache(600)
