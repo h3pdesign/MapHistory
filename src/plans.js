@@ -95,6 +95,10 @@ export const cities=[
   {id:'lisbon',region:'west',name:['Lisbon','Lissabon'],old:[[714,'Olisipo','Olisipo'],[1147,'Al-Ushbuna','Al-Uschbuna']],view:[-9.137,38.716,2300],box:[-9.215,38.677,-9.065,38.749],span:[-200,2026],usual:1700},
   {id:'moscow',region:'eastern',name:['Moscow','Moskau'],view:[37.618,55.752,2300],box:[37.506,55.698,37.73,55.806],span:[1147,2026],usual:1700},
   {id:'petersburg',region:'eastern',name:['Saint Petersburg','Sankt Petersburg'],old:[[1914,'Saint Petersburg','Sankt Petersburg'],[1924,'Petrograd','Petrograd'],[1991,'Leningrad','Leningrad']],view:[30.315,59.94,2300],box:[30.189,59.891,30.441,59.989],span:[1703,2026],usual:1800},
+  {id:'stockholm',region:'nordic',name:['Stockholm','Stockholm'],view:[18.07,59.326,2300],box:[17.982,59.29,18.158,59.362],span:[1252,2026],usual:1750},
+  {id:'warsaw',region:'eastern',name:['Warsaw','Warschau'],view:[21.012,52.238,2300],box:[20.931,52.189,21.093,52.287],span:[1300,2026],usual:1770},
+  {id:'budapest',region:'north',name:['Budapest','Budapest'],old:[[1873,'Buda and Pest','Buda und Pest']],view:[19.048,47.499,2300],box:[18.968,47.446,19.128,47.554],span:[1230,2026],usual:1900},
+  {id:'venice',region:'italy',name:['Venice','Venedig'],view:[12.337,45.436,3600],box:[12.286,45.413,12.388,45.459],span:[810,2026],usual:1500},
   {id:'beijing',region:'east',name:['Beijing','Peking'],old:[[1153,'Nanjing of the Liao','Nanjing der Liao'],[1215,'Zhongdu','Zhongdu'],[1267,'Yanjing','Yanjing'],[1369,'Dadu','Dadu'],[1403,'Beiping','Beiping']],view:[116.388,39.916,2300],box:[116.29,39.84,116.47,40],span:[938,2026],usual:1750},
   {id:'athens',region:'greece',name:['Athens','Athen'],view:[23.725,37.9735,2300],box:[23.615,37.92,23.75,37.995],span:[-800,600],usual:-410},
   {id:'sparta',region:'greece',name:['Sparta','Sparta'],view:[22.4285,37.079,2600],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:250},
@@ -230,8 +234,9 @@ export function plans(draw){
   // The city whose plan fills the view.
   function here(view){
     if(sizeOf(view)<near)return null
-    const beside=by=>cities.find(c=>within(c.box,view.lon,view.lat,by)),found=beside(0)||beside(.02),year=found&&yearShown(found,view.years)
-    return found&&year!==null?{...found,year}:null
+    // Two plans of one place, such as Aquincum and Budapest, follow each other.
+    const beside=by=>cities.find(c=>within(c.box,view.lon,view.lat,by)&&yearShown(c,view.years)!==null),found=beside(0)||beside(.02)
+    return found?{...found,year:yearShown(found,view.years)}:null
   }
   // The smaller sites of Egypt in view, with what stood there at any time of the visible years.
   function temples(view){

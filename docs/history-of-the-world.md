@@ -34,6 +34,10 @@ More cities of Europe, from their beginnings to today:
 - **Lisbon** (from 200 BCE, usual year 1700): Olisipo, the Moorish wall, the wall of 1375, the quarter destroyed in 1755 and the new Baixa. The Roman wall is uncertain, and the shore is that of today.
 - **Moscow** (from 1147, usual year 1700): the Kremlin, Kitay-gorod, the White and the Earthen City with their walls, the customs rampart and the fire of 1812. The Vodootvodny Canal of 1786 already shows earlier.
 - **Saint Petersburg** (from 1703, usual year 1800): the fortress, the islands and the town between Neva, Fontanka and Obvodny Canal. Canals show from the beginning, their names from the year they were dug.
+- **Stockholm** (from 1252, usual year 1750): the town on Stadsholmen with the castle Tre Kronor until the fire of 1697, then the suburbs on the islands around it. The shore is that of today; in 1252 the island was smaller.
+- **Warsaw** (from 1300, usual year 1770): the Old and New Town, the ramparts of 1621 and 1770, the Ghetto and its wall, and the destruction of 1943 and 1944. Rebuilt monuments keep the year of the first building, except the Royal Castle.
+- **Budapest** (from 1230, usual year 1900): Buda on its hill and walled Pest, their suburbs, the sieges of 1686 and 1945 and the flood of 1838. Before 430 the plan of Aquincum takes its place.
+- **Venice** (from 810, usual year 1500): the islands around Rialto and St Mark's, and the canals, alleys, churches and palaces of the later city. The canals are those of today, although many were filled in the 19th century.
 
 In these plans most dates of buildings come from Wikidata, checked by reading, and the outlines from OpenStreetMap. A building shows its outline of today from its first year on; before 1100, and for palaces and castles before 1500, it is drawn paler. Streets are those of today that lie in the built-up ground of the time. Its edge, the lines of vanished walls and the shape of bastions are drawn by hand and can be some 50 metres off, and the number of bastions is simplified. Buildings without a known year are left out.
 
