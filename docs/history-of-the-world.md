@@ -43,6 +43,8 @@ Every town and site on the drawn maps opens a card. It says which kind of date i
 
 `scripts/places.py` compares about 17,000 places with the sources below and writes `public/places`, one file for each field of ten degrees, loaded when a town there is first asked for. Matches are made by name and distance, not by hand, so a few can be wrong. Many dates in Wikidata have no source of their own. Dates that were read in an encyclopedia are in `data/places.txt` and win over the databases. The archaeological sites of China, the Maya, the Aztecs and the Inca mostly have no date yet.
 
+Sites such as Stonehenge or Ertebølle also say what they are. About 215 well-known ones have a short text with its source, from `data/sites.txt`: either their own or that of an event in the database. The 25,669 monuments of Denmark, the 9,694 castles, monasteries and palaces of Germany and the 4,147 hillforts of Britain answer to a click as well. Their registers give no date for each, so the card shows when that kind of monument was usual. `spots()` in `src/vectorMap.js` keeps such large numbers fast: they become places only under the mouse.
+
 - [Pleiades 4.1](https://doi.org/10.5281/zenodo.15540082), CC BY 3.0, for periods and, from the notes of the Barrington Atlas, names of today
 - [Viabundus 2.1](https://doi.org/10.5281/zenodo.25012263), CC BY 4.0, for first records and the years from which places were towns in northern Europe. Round years there are often estimates and appear as "about"
 - [Wikidata](https://www.wikidata.org), CC0, for founding dates, first records and names of today

@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vector,vectors,town,write} from './vectorMap.js'
+import {begin,free,read,shape,spots,strength,tappable,town,vector,vectors,write} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 
@@ -32,6 +32,13 @@ export function division(owner,a,b){
   return x[2]===y[2]&&(x[2]==='k'||!x[4]||!y[4])?0:1
 }
 
+// What the card of a monument says: its kind and when that kind was usual. The register gives no date for each.
+const record=([,,,en,de,first,last],lon,lat,name='')=>[lon,lat,name,[['u',first,last,0,'Q']],['',0,0,''],[en,de]]
+export function monument({kinds,cells,names},id,i){
+  const cell=cells[id],[lon,lat]=cell.points.slice(i*2,i*2+2),kind=kinds[cell.kind]
+  return (cell.places??=[])[i]??=names.find(m=>m.kind===cell.kind&&Math.abs(m.points[0]-lon)<2e-4&&Math.abs(m.points[1]-lat)<2e-4)
+    ||{names:[kind[3],kind[4]],points:[lon,lat],record:record(kind,lon,lat)}
+}
 export function kingdomMap(draw,folder){
   const at=[0,0,0],spot=new Float32Array(3),campaigns=campaignMap(draw,folder,1)
   let map,detail,monuments,loading,chosen,state,note
@@ -78,7 +85,7 @@ export function kingdomMap(draw,folder){
     const {size,seen,line,ring}=begin(ctx,view),{alpha,years}=view,solid=strength(alpha),{owner,lost}=pick(years),near=Math.max(0,Math.log2(size/8))
     if(size>70)refine('detail',data=>{detail=outline(data,10000)})
     if(size>450)refine('monuments',data=>{
-      monuments={kinds:data.kinds,cells:data.cells.map(c=>shape(c,10000,1)),names:data.names.map(([kind,lon,lat,name])=>point(lon,lat,{kind,name}))}
+      monuments={kinds:data.kinds,cells:data.cells.map(c=>shape(c,10000,1)),names:data.names.map(([kind,lon,lat,name])=>point(lon,lat,{kind,name,record:record(data.kinds[kind],lon,lat,name)}))}
       explain()
     })
     const fine=size>70&&detail||map
@@ -140,9 +147,10 @@ export function kingdomMap(draw,folder){
     if(!monuments||view.size<450)return
     const {size,seen,place,w,h,globe,years,german}=view,near=Math.min(5,1.3+Math.log2(size/450)*.55),solid=ctx.globalAlpha
     ctx.globalAlpha=solid*.8
-    for(const cell of monuments.cells){
+    const list=spots(view,near,(cell,i)=>monument(monuments,cell,i))
+    monuments.cells.forEach((cell,id)=>{
       // Barrows are by far the most and wait for the closest views.
-      if(cell.kind===0&&size<900||years&&monuments.kinds[cell.kind][2]>years[1]||!seen(cell))continue
+      if(cell.kind===0&&size<900||years&&monuments.kinds[cell.kind][2]>years[1]||!seen(cell))return
       const v=vectors(cell,globe),turn=place.turn?.(cell)
       ctx.beginPath()
       for(let i=0;i<v.length;i+=3){
@@ -150,12 +158,13 @@ export function kingdomMap(draw,folder){
         const [x,y,z]=at
         if(z<.05||x<0||y<0||x>w||y>h)continue
         const r=cell.kind?near:near*.75
+        list.push(x,y,id,i/3)
         if(cell.kind===0){ctx.moveTo(x-r,y+r*.6);ctx.lineTo(x,y-r*.7);ctx.lineTo(x+r,y+r*.6)}
         else ctx.rect(x-r,y-r,2*r,2*r)
       }
       ctx.fillStyle=marks[cell.kind]
       ctx.fill()
-    }
+    })
     ctx.globalAlpha=solid
     if(size<2200)return
     ctx.font=`500 11px ${serif}`;ctx.textAlign='left'
@@ -169,6 +178,7 @@ export function kingdomMap(draw,folder){
       const wide=m.wide??=ctx.measureText(m.name).width,box=[x+near+2,y-7,x+near+7+wide,y+7]
       if(box[2]>w-2||!free(taken,box))continue
       taken.push(box);count++
+      Object.assign(town(view,m,x,y,near),{drawn:true,box})
       write(ctx,m.name,x+near+4,y,marks[m.kind],ink.halo)
     }
   }

@@ -11,6 +11,18 @@ function pair(p){
   return [en,de||en]
 }
 
+// What a site is. A place of the drawn towns has no sort.
+const sorts={
+  s:['Prehistoric site','Vorgeschichtliche Stätte'],d:['Archaeological site','Archäologische Fundstätte'],b:['Broch, a round tower of the Iron Age','Broch, ein Rundturm der Eisenzeit'],
+  H:['Hillfort','Wallburg'],c:['Castle or palace','Burg oder Schloss'],a:['Church or abbey','Kirche oder Kloster'],B:['Cathedral or great church','Dom oder große Kirche'],
+  f:['Roman fort or town','Römisches Lager oder römische Stadt'],i:['Mine, works or engineering','Bergwerk, Fabrik oder Ingenieurbau'],k:['Royal or Pictish site','Königssitz oder Stätte der Pikten'],
+  g:['Early centre of power or trade','Frühes Zentrum von Macht oder Handel'],r:['Viking ring fortress','Ringburg der Wikinger'],t:['Temple or sacred building','Tempel oder heiliger Bau'],n:['Tomb or cemetery','Grab oder Friedhof'],
+  y:['Pyramid','Pyramide'],z:['Ziggurat','Zikkurat'],p:['Palace or residence','Palast oder Residenz'],F:['Fortress','Festung'],q:['Quarry or mine','Steinbruch oder Bergwerk'],h:['Harbour','Hafen'],o:['Oasis','Oase'],
+  x:['Ruins','Ruinen'],e:['Edict of Ashoka','Edikt des Ashoka'],w:['Holy place','Heiliger Ort'],R:['Research station','Forschungsstation'],W:['Whaling or hunting station, or hut','Walfang- oder Jagdstation oder Hütte'],
+  D:['Drifting ice station','Treibende Eisstation'],K:['Concentration camp','Konzentrationslager'],C:['Site of the Cold War','Ort des Kalten Krieges'],M:['Monument','Denkmal'],S:['Salt works','Salzgewinnung'],G:['Gold field','Goldfeld'],P:['Trading post overseas','Handelsposten in Übersee']
+}
+const sort=record=>{const known=record?.[5];return known?t(...(Array.isArray(known)?known:sorts[known])):''}
+
 const found=mark=>mark&&{mark,about:{names:pair(mark.place),dates:['',''],colour:'#994c17',place:mark.place},theme:mark.theme}
 // The town under a point on the screen, or none: its name counts as well as its dot.
 export function townAt(towns,x,y,reach){
@@ -19,9 +31,19 @@ export function townAt(towns,x,y,reach){
     if(!mark.drawn)continue
     const {box}=mark,on=box&&x>=box[0]&&x<=box[2]&&y>=box[1]&&y<=box[3]
     const far=on?0:Math.max(0,Math.hypot(x-mark.x,y-mark.y)-mark.r)
-    if(far<least||far===0&&!best){best=mark;least=far}
+    // Where one ground plan lies in another, the smaller one counts.
+    if(far<least||far===0&&(!best||least===0&&!on&&mark.r<best.r)){best=mark;least=far}
   }
   return found(best)
+}
+// The nearest of the small marks from spots() in vectorMap.js.
+export function spotAt(groups,x,y,reach){
+  let best,least=Infinity
+  for(const {list,r,pick,theme} of groups)for(let i=0;i<list.length;i+=4){
+    const far=Math.hypot(x-list[i],y-list[i+1])
+    if(far<=r+reach&&far<least){least=far;best={x:list[i],y:list[i+1],r,theme,ids:[list[i+2],list[i+3]],pick}}
+  }
+  return found(best&&{place:best.pick(...best.ids),x:best.x,y:best.y,r:best.r,theme:best.theme})
 }
 // The town that the marker of an event covers: the one with the name of the event's place, or else the nearest.
 export function townUnder(towns,{x,y,half,names}){
@@ -49,6 +71,7 @@ export function match(records,[lon,lat],names){
   return (same||here||wide)?.record
 }
 export function townRecord(place){
+  if(place.record)return Promise.resolve(place.record)
   const [east,lat]=place.points,lon=((east+180)%360+360)%360-180,id=Math.floor(lon/10)+'_'+Math.floor(lat/10)
   if(!cells.has(id))cells.set(id,read('places/'+id).catch(()=>{cells.delete(id);return []}))
   return cells.get(id).then(records=>match(records,[lon,lat],pair(place)))
@@ -60,6 +83,8 @@ function when([kind,year,precision,about]){
   // A decade before our era reads better as a round year.
   if(precision===8&&year<0)return when([kind,year,9,1])
   const y=Math.abs(year)
+  // The usual time of a kind of monument, with an open end where there is none.
+  if(kind==='u')return precision?y+(year<0&&precision>0?era(year):'')+t(' to ',' bis ')+Math.abs(precision)+(precision<0?era(precision):year<0?t(' CE',' n. Chr.'):''):t('from about ','ab etwa ')+y+era(year)
   if(kind==='s')return year<0&&precision>0?y+era(year)+t(' to ',' bis ')+precision+t(' CE',' n. Chr.'):y+'–'+Math.abs(precision)+era(precision)
   const text=precision===6?order(Math.ceil(y/1000))+t(' millennium',' Jahrtausend'):precision===7?order(Math.ceil(y/100))+t(' century',' Jahrhundert'):precision===8?Math.floor(y/10)*10+t('s','er Jahre'):String(y)
   return (about?t('about ','etwa '):'')+text+era(year)
@@ -67,7 +92,7 @@ function when([kind,year,precision,about]){
 const kinds={
   f:['Founded','Gegründet'],h:['Inhabited since','Besiedelt seit'],m:['First recorded','Erste Erwähnung'],
   d:['Dates from','Stammt von'],e:['Founded or first recorded','Gegründet oder erstmals erwähnt'],r:['Town since','Stadt seit'],
-  s:['Known from the period','Bekannt aus der Zeit'],b:['Existed by','Bestand spätestens']
+  s:['Known from the period','Bekannt aus der Zeit'],u:['Usual time of this kind','Übliche Zeit dieser Art'],b:['Existed by','Bestand spätestens']
 }
 const lands={}
 const country=code=>{
@@ -84,19 +109,22 @@ function now([state,en,de,code]){
   return land
 }
 // One line for the hint under the mouse.
-export function townLine(record){
-  const first=record?.[3][0]
+export function townLine(record,name){
+  const first=record?.[3][0],kind=sort(record)
+  if(kind)return (kind===name?'':kind)+(first?(kind===name?'':' · ')+(first[0]==='u'?'':t(...kinds[first[0]])+' ')+when(first):'')
   return first?t(...kinds[first[0]])+' '+when(first):t('Founding date not known','Gründungsdatum nicht bekannt')
 }
 const books={
-  g:['Phoenicians, Greek colonies and Carthage','Phönizier, griechische Kolonien und Karthago','phoenicians-greek-colonies-and-carthage'],
-  o:['Arctic and Antarctica','Arktis und Antarktis','arctic-and-antarctica'],d:['MapHistory','MapHistory','history-of-the-world'],
+  a:['Atlas of Hillforts','Atlas of Hillforts','https://doi.org/10.5281/zenodo.23649936'],Q:['Wikidata','Wikidata','https://www.wikidata.org'],
+  g:['Phoenicians, Greek colonies and Carthage','Phönizier, griechische Kolonien und Karthago','historical-maps.md#phoenicians-greek-colonies-and-carthage'],
+  o:['Arctic and Antarctica','Arktis und Antarktis','historical-maps.md#arctic-and-antarctica'],d:['MapHistory','MapHistory','historical-maps.md'],
   i:['Road book of Villuga, 1546','Straßenbuch von Villuga, 1546'],h:['Gough Map, about 1370','Gough-Karte, um 1370'],t:['List of medieval towns, about 1300','Liste mittelalterlicher Städte, um 1300']
 }
 function source(code){
   if(code.startsWith('https'))return [new URL(code).hostname.replace(/^www\./,''),code]
-  const id=code.slice(1)
-  return {Q:['Wikidata','https://www.wikidata.org/wiki/'+code],p:['Pleiades','https://pleiades.stoa.org/places/'+id],v:['Viabundus','https://doi.org/10.5281/zenodo.25012263'],e:['Open Domesday','https://opendomesday.org/place/'+id+'/']}[code[0]]||[t(...books[code]),books[code][2]&&'https://github.com/h3pdesign/MapHistory#'+books[code][2]]
+  const id=code.slice(1),book=!id&&books[code]
+  if(book)return [t(...book),book[2]&&(book[2].startsWith('https')?'':'https://github.com/h3pdesign/MapHistory/blob/main/docs/')+book[2]]
+  return {Q:['Wikidata','https://www.wikidata.org/wiki/'+code],p:['Pleiades','https://pleiades.stoa.org/places/'+id],v:['Viabundus','https://doi.org/10.5281/zenodo.25012263'],e:['Open Domesday','https://opendomesday.org/place/'+id+'/']}[code[0]]
 }
 export async function townCard(section,{about}){
   const make=(tag,text='',name='')=>Object.assign(document.createElement(tag),{textContent:text,className:name})
@@ -108,12 +136,22 @@ export async function townCard(section,{about}){
   if(!section.isConnected)return
   const dates=record?.[3]||[],row=(name,text)=>facts.append(make('dt',name),make('dd',text))
   facts.textContent=''
-  if(!dates.some(([kind])=>'fhmed'.includes(kind)))row(t('Founded','Gegründet'),t('Not known','Nicht bekannt'))
+  const site=sort(record),text=record?.[6]
+  if(site)row(t('What it is','Was es ist'),site)
+  if(about.place.part)row(t('Belongs to','Gehört zu'),about.place.part)
+  if(text){
+    const [en,de,,year,...title]=text,story=make('div','','siteText')
+    // The text of an event also says when it happened.
+    if(title.length)story.append(make('strong',when(['',year,9])+' · '+t(...title)))
+    story.append(make('p',t(en,de)))
+    facts.before(story)
+  }
+  if(!dates.some(([kind])=>'fhmedu'.includes(kind))&&!(site&&(dates.length||text)))row(site?t('Date','Datierung'):t('Founded','Gegründet'),t('Not known','Nicht bekannt'))
   for(const date of dates)row(t(...kinds[date[0]]),when(date))
   const today=record?now(record[4]):''
   if(today)row(t('Today','Heute'),today)
   const seen=new Set()
-  for(const [,,,,code] of dates){
+  for(const code of [text?.[2],...dates.map(date=>date[4])].filter(Boolean)){
     const [name,link]=source(code)
     if(seen.has(name+link))continue
     seen.add(name+link)
