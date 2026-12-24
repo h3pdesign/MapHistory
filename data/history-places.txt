@@ -76,7 +76,7 @@ Rashid 30.39 31.44 Rashid · Rosetta~Raschid · Rosette
 Ravenna 12.2 44.42 Ravenna
 Rome 12.49 41.89 Rome~Rom
 Rubicon 12.4 44.1 Rubicon~Rubikon
-Salamis 23.55 37.95 Salamis
+Salamis 23.557 37.959 Salamis
 Saqqara 31.217 29.871 Saqqara~Sakkara
 Sardis 28.04 38.49 Sardis~Sardes
 Sesklo 22.84 39.36 Sesklo
@@ -687,11 +687,11 @@ AboukirBay 30.1 31.33 Aboukir Bay~Bucht von Abukir
 MosqueOfMuhammadAli 31.26 30.0287 Mosque of Muhammad Ali~Muhammad-Ali-Moschee
 AswanHighDam 32.877 23.97 Aswan High Dam~Assuan-Hochdamm
 Samos 26.94 37.69 Samos
-Lade 27.23 37.515 Lade
+Lade 27.182 37.515 Lade
 Artemisium 23.24 39.05 Artemisium~Artemision
 Himera 13.82 37.97 Himera
 Mycale 27.12 37.66 Mycale~Mykale
-Eurymedon 31.17 36.83 Eurymedon
+Eurymedon 31.162 36.825 Eurymedon
 Thasos 24.71 40.78 Thasos
 Abdera 24.98 40.93 Abdera
 Aegina 23.43 37.75 Aegina~Ägina
@@ -706,13 +706,13 @@ Delium 23.65 38.35 Delium~Delion
 Mantinea 22.39 37.62 Mantinea~Mantineia
 MelosMilos 24.42 36.74 Melos · Milos
 Decelea 23.8 38.13 Decelea~Dekeleia
-Cynossema 26.4 40.18 Cynossema~Kynossema
+Cynossema 26.393 40.182 Cynossema~Kynossema
 Cyzicus 27.87 40.39 Cyzicus~Kyzikos
 Rhodes 28.225 36.445 Rhodes~Rhodos
 Selinus 12.8262 37.5893 Selinus~Selinunt
 Cnidus 27.375 36.687 Cnidus~Knidos
 Arginusae 26.7 39.0 Arginusae~Arginusen
-Aegospotami 26.6 40.27 Aegospotami~Aigospotamoi
+Aegospotami 26.588 40.286 Aegospotami~Aigospotamoi
 Phrygia 30.45 38.8 Phrygia~Phrygien
 Munichia 23.6568 37.9395 Munichia~Munichia
 Cunaxa 44.0 33.3 Cunaxa~Kunaxa
@@ -744,7 +744,7 @@ MylaeMilazzo 15.24 38.27 Mylae · Milazzo
 Ecnomus 13.95 37.05 Ecnomus~Eknomos
 Tunis 10.3 36.75 Tunis
 LilybaeumMarsala 12.43 37.8 Lilybaeum · Marsala
-DrepanaTrapani 12.5 38.02 Drepana · Trapani
+DrepanaTrapani 12.502 38.031 Drepana · Trapani
 EpidamnusDurres 19.45 41.31 Epidamnus · Durrës
 CarthagoNovaCartagena -0.984 37.6022 Carthago Nova · Cartagena
 Telamon 11.11 42.56 Telamon
@@ -940,7 +940,7 @@ Corfinium 13.84 42.12 Corfinium
 Bagradas 9.95 36.95 Bagradas valley~Tal des Bagradas
 Ruspina 10.826 35.77 Ruspina · Monastir
 CaesarForum 12.485 41.894 Rome · Forum of Caesar~Rom · Caesarforum
-Carteia -5.409 36.186 Carteia
+Carteia -5.417 36.174 Carteia
 ForumGallorum 11.04 44.62 Forum Gallorum
 Lugdunum 4.820 45.760 Lugdunum · Lyon
 Pollentia 7.90 44.685 Pollentia · Pollenzo
@@ -961,7 +961,7 @@ Scione 23.54 39.945 Scione~Skione
 Torone 23.90 39.98 Torone
 Hysiae 22.59 37.52 Hysiae~Hysiai
 Segesta 12.835 37.941 Segesta
-Notium 27.197 37.993 Notium~Notion
+Notium 27.193 37.974 Notium~Notion
 Methymna 26.17 39.367 Methymna
 Motya 12.468 37.868 Motya~Motye
 Aspendus 31.172 36.939 Aspendus~Aspendos
@@ -969,7 +969,7 @@ Caulonia 16.58 38.45 Caulonia~Kaulonia
 Hipponium 16.10 38.675 Hipponium · Vibo Valentia~Hipponion · Vibo Valentia
 Olynthus 23.354 40.296 Olynthus~Olynth
 Naxos 25.38 37.11 Naxos
-Alyzia 20.93 38.68 Alyzia · Leucas~Alyzia · Leukas
+Alyzia 20.917 38.676 Alyzia · Leucas~Alyzia · Leukas
 Tegyra 22.95 38.52 Tegyra
 Mendes 31.516 30.958 Mendes
 Pherae 22.735 39.385 Pherae~Pherai
@@ -1051,7 +1051,7 @@ Barcino 2.177 41.384 Barcino · Barcelona
 Tolosa 1.444 43.60 Tolosa · Toulouse
 Asturica -5.90 42.40 Órbigo · Astorga
 Tortona 8.86 44.90 Dertona · Tortona
-CapeBon 11.05 37.08 Cape Bon~Kap Bon
+CapeBon 11.06 37.08 Cape Bon~Kap Bon
 Soissons 3.324 49.381 Soissons
 Isonzo 13.58 45.90 Isonzo
 Adda 9.49 45.45 Adda

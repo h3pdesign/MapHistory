@@ -32,7 +32,7 @@ EsztergomO 18.736 47.799 Esztergom · Castle~Esztergom · Burg
 TripoliO 13.18 32.896 Tripoli~Tripolis
 EgerO 20.379 47.904 Eger
 SehzadeMosque 28.9571 41.0138 Istanbul · Şehzade Mosque~Istanbul · Şehzade-Moschee
-DjerbaO 10.88 33.88 Djerba~Dscherba
+DjerbaO 10.881 33.885 Djerba~Dscherba
 MostarO 17.815 43.337 Mostar · Old Bridge~Mostar · Alte Brücke
 NicosiaO 33.364 35.175 Nicosia~Nikosia
 FamagustaO 33.942 35.125 Famagusta

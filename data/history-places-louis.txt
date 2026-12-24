@@ -88,7 +88,7 @@ LouPortRoyal 2.0167 48.7446 Port-Royal des Champs
 LouChapel 2.122 48.8052 Versailles · Chapel~Versailles · Schlosskapelle
 LouBrihuega -2.87 40.76 Brihuega
 LouVillaviciosa -2.836 40.786 Villaviciosa de Tajuña
-LouRio -43.18 -22.903 Rio de Janeiro
+LouRio -43.155 -22.895 Rio de Janeiro
 LouDenain 3.394 50.329 Denain
 LouFreiburg 7.8522 47.9955 Freiburg im Breisgau
 LouRastatt 8.204 48.8585 Rastatt Palace~Schloss Rastatt

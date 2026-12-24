@@ -1,0 +1,416 @@
+NavAegina 23.38 37.75 Off Aegina~Vor Ägina
+NavPatras 21.7 38.27 Gulf of Patras~Golf von Patras
+NavNaupactus 21.84 38.375 Off Naupactus~Vor Naupaktos
+NavPylos 21.685 36.93 Bay of Pylos~Bucht von Pylos
+NavSyme 27.778 36.606 Off Syme~Vor Symi
+NavEretria 23.8 38.375 Off Eretria~Vor Eretria
+NavAbydos 26.38 40.205 Off Abydos~Vor Abydos
+NavCnidus 27.983 36.671 Off Cnidus~Vor Knidos
+NavChios 26.36 38.23 Strait of Chios~Straße von Chios
+NavAmorgos 25.797 36.767 Off Amorgos~Vor Amorgos
+NavBosporus 29.021 41.043 Bosporus~Bosporus
+NavHarbourOfLipara 14.96 38.475 Harbour of Lipara~Hafen von Lipara
+NavSulci 8.462 39.02 Off Sulci~Vor Sulci
+NavTyndaris 15.05 38.17 Off Tyndaris~Vor Tyndaris
+NavCapeHermaeum 11.1 37.12 Off Cape Hermaeum~Vor Kap Hermaeum
+NavPaxos 20.24 39.2 Off Paxos~Vor Paxos
+NavLilybaeum 12.41 37.81 Off Lilybaeum~Vor Lilybaeum
+NavGibraltar -5.45 36.02 Strait of Gibraltar~Straße von Gibraltar
+NavLade 27.22 37.47 Off Lade~Vor Lade
+NavCorycus 26.55 38.12 Off Corycus~Vor Korykos
+NavSide 31.33 36.75 Off Side~Vor Side
+NavMyonnesus 26.7 38.05 Off Myonnesus~Vor Myonnesos
+NavTheHarboursOfCarth 10.345 36.835 Off the harbours of Carthage~Vor den Häfen Karthagos
+NavTenedos 26.0 39.85 Off Tenedos~Vor Tenedos
+NavLemnos 25.06 39.8 Off Lemnos~Vor Lemnos
+NavMassilia 5.31 43.27 Off Massilia~Vor Massilia
+NavTauroeis 5.7 43.14 Off Tauroeis~Vor Tauroeis
+NavCumae 14.02 40.8 Off Cumae~Vor Cumae
+NavHellespont 26.632 40.38 Hellespont~Hellespont
+NavCorsica 9.6 42.3 Off Corsica~Vor Korsika
+NavGeum 126.65 36.0 Mouth of the Geum~Mündung des Geum
+NavNorthernCyprus 33.62 35.4 Off northern Cyprus~Vor Nordzypern
+NavOstia 12.2 41.72 Off Ostia~Vor Ostia
+NavStour 1.32 51.94 Mouth of the Stour~Mündung des Stour
+NavSolent -1.372 50.748 Solent~Solent
+NavCephalonia 20.45 38.05 Off Cephalonia~Vor Kefalonia
+NavLemnos2 25.45 39.98 Off Lemnos~Vor Lemnos
+NavBachDangRiver 106.75 20.93 Bach Dang River~Fluss Bach Dang
+NavMessina 15.629 38.227 Strait of Messina~Straße von Messina
+NavHjørungavåg 5.798 62.35 Hjørungavåg~Hjørungavåg
+NavNesjar 9.834 58.987 Off Nesjar~Vor Nesjar
+NavHelgeRiver 14.35 55.86 Mouth of the Helge River~Mündung der Helge å
+NavNissan 12.7 56.6 Mouth of the Nissan~Mündung der Nissan
+NavDurazzo 19.4 41.25 Off Durazzo~Vor Durazzo
+NavAscalon 34.45 31.68 Off Ascalon~Vor Askalon
+NavMizushima 133.68 34.5 Mizushima~Mizushima
+NavSognefjordOffFimre 6.938 61.157 Sognefjord off Fimreite~Sognefjord vor Fimreite
+NavShimonosekiStrait 130.96 33.965 Shimonoseki Strait~Straße von Shimonoseki
+NavZwinAtDamme 3.29 51.26 Zwin at Damme~Zwin bei Damme
+NavSandwich 1.45 51.25 Off Sandwich~Vor Sandwich
+NavBetweenMontecristo 10.1 42.4 Between Montecristo and Giglio~Zwischen Montecristo und Giglio
+NavAcre 34.98 32.92 Off Acre~Vor Akkon
+NavSpetses 23.25 37.18 Off Spetses~Vor Spetses
+NavTrapani 12.45 38.03 Off Trapani~Vor Trapani
+NavAlgeciras -5.42 36.13 Bay of Algeciras~Bucht von Algeciras
+NavGrandHarbourMalta 14.53 35.9 Grand Harbour, Malta~Großer Hafen, Malta
+NavNaples 14.33 40.75 Gulf of Naples~Golf von Neapel
+NavMeloria 10.17 43.55 Off Meloria~Vor Meloria
+NavLesFormigues 3.19 41.86 Off Les Formigues~Vor den Formigues-Inseln
+NavBachDangRiver2 106.72 20.95 Bach Dang River~Fluss Bach Dang
+NavLaiazzo 35.78 36.72 Off Laiazzo~Vor Laiazzo
+NavCurzola 17.18 42.98 Off Curzola~Vor Curzola
+NavCapoDOrlando 14.75 38.17 Off Capo d'Orlando~Vor Capo d'Orlando
+NavPonza 12.95 40.85 Off Ponza~Vor Ponza
+NavZierikzee 3.93 51.63 Off Zierikzee~Vor Zierikzee
+NavChios2 26.2 38.22 Off Chios~Vor Chios
+NavArnemuiden 3.62 51.52 Off Arnemuiden~Vor Arnemuiden
+NavAlgeciras2 -5.38 36.08 Bay of Algeciras~Bucht von Algeciras
+NavSomme 1.55 50.25 Mouth of the Somme~Mündung der Somme
+NavBosporusOffConstan 28.99 41.02 Bosporus off Constantinople~Bosporus vor Konstantinopel
+NavAlghero 8.2 40.55 Off Alghero~Vor Alghero
+NavSapienza 21.69 36.773 Off Sapienza~Vor Sapienza
+NavBarcelona 2.211 41.37 Off Barcelona~Vor Barcelona
+NavØresundOffHelsingb 12.65 56.03 Øresund off Helsingborg~Öresund vor Helsingborg
+NavLakePoyang 116.28 29.2 Lake Poyang~Poyang-See
+NavPola 13.78 44.85 Off Pola~Vor Pola
+NavSaltés -6.957 37.171 Off Saltés~Vor Saltés
+NavTagusOffLisbon -9.18 38.68 Tagus off Lisbon~Tejo vor Lissabon
+NavMargate 1.55 51.42 Off Margate~Vor Margate
+NavModon 21.65 36.79 Off Modon~Vor Modon
+NavSeine 0.15 49.46 Mouth of the Seine~Seinemündung
+NavLaRochelle -1.3 46.12 Off La Rochelle~Vor La Rochelle
+NavTheEchinades 21.1 38.3 Off the Echinades~Vor den Echinaden
+NavØresund 12.66 55.85 Øresund~Öresund
+NavPortofino 9.23 44.31 Off Portofino~Vor Portofino
+NavPonza2 13.0 40.95 Off Ponza~Vor Ponza
+NavVistulaLagoon 19.72 54.4 Vistula Lagoon~Frisches Haff
+NavElMina -1.35 5.03 Off El Mina~Vor El Mina
+NavZonchio 21.62 36.93 Off Zonchio~Vor Zonchio
+NavModon2 21.68 36.8 Off Modon~Vor Modon
+NavCannanore 75.33 11.85 Off Cannanore~Vor Cannanore
+NavChaul 72.88 18.55 Off Chaul~Vor Chaul
+NavPointeSaintMathieu -4.85 48.28 Off Pointe Saint-Mathieu~Vor der Pointe Saint-Mathieu
+NavTunmen 113.9 22.38 Off Tunmen~Vor Tunmen
+NavCapoDOrso 14.7 40.62 Off Capo d'Orso~Vor dem Capo d'Orso
+NavBornholm 14.7 55.35 Off Bornholm~Vor Bornholm
+NavSvendborgsund 10.65 55.0 Svendborgsund~Svendborgsund
+NavGirolata 8.61 42.35 Bay of Girolata~Bucht von Girolata
+NavAlborán -3.03 35.95 Off Alborán~Vor Alborán
+NavMuros -9.15 42.75 Bay of Muros~Bucht von Muros
+NavSpithead -1.09 50.74 Spithead~Spithead
+NavPonza3 12.9 40.75 Off Ponza~Vor Ponza
+NavMuscat 58.75 23.75 Off Muscat~Vor Maskat
+NavBornholm2 14.65 55.4 Off Bornholm~Vor Bornholm
+NavGotland 18.9 57.2 Off Gotland~Vor Gotland
+NavBetweenÖlandAndGot 17.55 57.1 Between Öland and Gotland~Zwischen Öland und Gotland
+NavÖland 17.2 56.8 Off Öland~Vor Öland
+NavBuchow 11.85 54.25 Off Buchow~Vor Buchow
+NavBornholm3 14.6 55.2 Off Bornholm~Vor Bornholm
+NavHaarlemmermeer 4.68 52.36 Haarlemmermeer~Haarlemmermeer
+NavZuiderzeeOffHoorn 5.15 52.6 Zuiderzee off Hoorn~Zuiderzee vor Hoorn
+NavEasternScheldtOffR 4.1 51.47 Eastern Scheldt off Reimerswaal~Oosterschelde vor Reimerswaal
+NavSãoMiguel -25.5 37.55 Off São Miguel~Vor São Miguel
+NavCádiz -6.3 36.54 Bay of Cádiz~Bucht von Cádiz
+NavFlores -31.4 39.45 Off Flores~Vor Flores
+NavOkpo 128.733 34.9 Off Okpo~Vor Okpo
+NavHansanIsland 128.47 34.79 Off Hansan Island~Vor der Insel Hansan
+NavCádiz2 -6.27 36.55 Bay of Cádiz~Bucht von Cádiz
+NavChilcheollyang 128.587 34.828 Chilcheollyang~Chilcheollyang
+NavMyeongnyangStrait 126.305 34.57 Myeongnyang Strait~Straße von Myeongnyang
+NavNoryangStrait 127.87 34.94 Noryang Strait~Straße von Noryang
+NavBantam 106.16 -5.95 Bay of Bantam~Bucht von Bantam
+NavSluis 3.37 51.42 Off Sluis~Vor Sluis
+NavCapeRachado 101.75 2.35 Off Cape Rachado~Vor Kap Rachado
+NavGibraltar2 -5.38 36.13 Bay of Gibraltar~Bucht von Gibraltar
+NavCapeGelidonya 30.45 36.1 Off Cape Gelidonya~Vor Kap Gelidonya
+NavPlayaHonda 119.85 15.35 Off Playa Honda~Vor Playa Honda
+NavGibraltar3 -5.3 36.0 Strait of Gibraltar~Straße von Gibraltar
+NavSaintMartinDeRé -1.45 46.2 Off Saint-Martin-de-Ré~Vor Saint-Martin-de-Ré
+NavHormuz 56.35 26.95 Off Hormuz~Vor Hormus
+NavOliwa 18.75 54.42 Off Oliwa~Vor Oliva
+NavTheAbrolhos -36.5 -18.0 Off the Abrolhos~Vor den Abrolhos
+NavSlaak 4.14 51.655 The Slaak~Slaak
+NavLiaoluoBay 118.38 24.4 Liaoluo Bay~Bucht von Liaoluo
+NavGetaria -2.2 43.32 Off Getaria~Vor Getaria
+NavVado 8.47 44.2 Off Vado~Vor Vado
+NavDunkirk 2.35 51.12 Off Dunkirk~Vor Dünkirchen
+NavItamaracá -34.6 -7.6 Off Itamaracá~Vor Itamaracá
+NavTarragona 1.3 41.05 Off Tarragona~Vor Tarragona
+NavBarcelona2 2.2 41.3 Off Barcelona~Vor Barcelona
+NavCartagena -0.8 37.45 Off Cartagena~Vor Cartagena
+NavListerDeep 8.35 55.08 Lister Deep~Lister Tief
+NavFehmarn 11.15 54.62 Off Fehmarn~Vor Fehmarn
+NavOrbetello 11.1 42.33 Off Orbetello~Vor Orbetello
+NavThePhilippines 122.5 12.8 Off the Philippines~Vor den Philippinen
+NavFoça 26.7 38.72 Bay of Foça~Bucht von Foça
+NavBetweenParosAndNax 25.33 37.0 Between Paros and Naxos~Zwischen Paros und Naxos
+NavDover 1.45 51.05 Off Dover~Vor Dover
+NavPlymouth -4.1 49.9 Off Plymouth~Vor Plymouth
+NavMontecristo 10.3 42.55 Off Montecristo~Vor Montecristo
+NavKentishKnock 1.75 51.65 Kentish Knock~Kentish Knock
+NavDungeness 0.98 50.86 Off Dungeness~Vor Dungeness
+NavFromPortlandToGris -1.9 50.3 From Portland to Gris-Nez~Von Portland bis Gris-Nez
+NavLivorno 10.22 43.52 Off Livorno~Vor Livorno
+NavTheGabbard 2.1 51.85 Off the Gabbard~Vor der Gabbard-Bank
+NavScheveningen 4.15 52.15 Off Scheveningen~Vor Scheveningen
+NavDardanelles 26.15 40.0 Mouth of the Dardanelles~Ausgang der Dardanellen
+NavPortoFarina 10.2 37.17 Off Porto Farina~Vor Porto Farina
+NavDardanelles2 26.17 39.98 Mouth of the Dardanelles~Ausgang der Dardanellen
+NavDardanelles3 26.3 40.07 Dardanelles~Dardanellen
+NavCádiz3 -6.4 36.55 Off Cádiz~Vor Cádiz
+NavDardanelles4 26.28 40.05 Dardanelles~Dardanellen
+NavSantaCruzDeTenerif -16.235 28.465 Bay of Santa Cruz de Tenerife~Bucht von Santa Cruz de Tenerife
+NavØresund2 12.66 55.98 Øresund~Öresund
+NavEbeltoft 10.757 56.173 Bay of Ebeltoft~Bucht von Ebeltoft
+NavLowestoft 2.9 52.5 Off Lowestoft~Vor Lowestoft
+NavVågenBergen 5.313 60.399 Vågen, Bergen~Vågen, Bergen
+NavTheFlemishCoast 2.05 51.45 Off the Flemish coast~Vor der flandrischen Küste
+NavNorthForeland 2.1 51.75 Off North Foreland~Vor North Foreland
+NavVlie 5.1 53.32 The Vlie~Vlie
+NavNevis -62.7 17.05 Off Nevis~Vor Nevis
+NavMedway 0.56 51.41 Medway~Medway
+NavFortDeFrance -61.1 14.6 Off Fort-de-France~Vor Fort-de-France
+NavSchooneveld 3.35 51.6 Schooneveld~Schooneveld
+NavSchooneveld2 3.25 51.68 Schooneveld~Schooneveld
+NavTexel 4.45 53.05 Off Texel~Vor Texel
+NavStromboliAndAlicud 14.75 38.6 Off Stromboli and Alicudi~Vor Stromboli und Alicudi
+NavPalermo 13.38 38.13 Off Palermo~Vor Palermo
+NavBetweenBornholmAnd 13.85 55.15 Between Bornholm and Rügen~Zwischen Bornholm und Rügen
+NavBetweenFehmarnAndW 11.3 54.45 Between Fehmarn and Warnemünde~Zwischen Fehmarn und Warnemünde
+NavRocklyBayTobago -60.768 11.159 Rockly Bay, Tobago~Rockly Bay, Tobago
+NavPenghu 119.55 23.55 Off Penghu~Vor Penghu
+NavBantryBay -9.75 51.62 Bantry Bay~Bantry Bay
+NavTheOinousses 26.35 38.5 Off the Oinousses~Vor den Oinousses
+NavDoggerBank 3.5 54.6 Dogger Bank~Doggerbank
+NavYorkFactory -92.0 57.2 Off York Factory~Vor York Factory
+NavLakeLadoga 31.95 61.05 Lake Ladoga~Ladogasee
+NavSantaMarta -74.2 11.6 Off Santa Marta~Vor Santa Marta
+NavVélezMálaga -4.35 36.4 Off Vélez-Málaga~Vor Vélez-Málaga
+NavMarbella -5.2 36.25 Off Marbella~Vor Marbella
+NavBeachyHead 0.35 50.6 Off Beachy Head~Vor Beachy Head
+NavTheLizard -5.6 49.6 Off the Lizard~Vor Lizard
+NavBarúCartagena -75.75 10.15 Off Barú, Cartagena~Vor Barú bei Cartagena
+NavFrederikshavn 10.65 57.45 Off Frederikshavn~Vor Frederikshavn
+NavHogland 26.6 60.0 Off Hogland~Vor Hogland
+NavJasmundRügen 13.75 54.7 Off Jasmund, Rügen~Vor Jasmund, Rügen
+NavCapePassero 15.2 36.7 Off Cape Passero~Vor Kap Passero
+NavÖsel 21.0 58.4 West of Ösel~Westlich von Ösel
+NavToulon 5.9 42.6 Off Toulon~Vor Toulon
+NavNegapatam 79.95 10.75 Off Negapatam~Vor Negapatam
+NavCapeOrtegal -8.6 44.3 Off Cape Ortegal~Vor Kap Ortegal
+NavTheBayOfBiscay -14.0 47.8 West of the Bay of Biscay~Westlich der Biskaya
+NavHavana -82.35 23.25 Off Havana~Vor Havanna
+NavCapFrançais -72.3 19.9 Off Cap-Français~Vor Cap-Français
+NavCartagena2 -1.0 37.5 Off Cartagena~Vor Cartagena
+NavHooghlyRiver 88.1 22.3 Hooghly River~Fluss Hugli
+NavPatras2 21.7 38.3 Off Patras~Vor Patras
+NavUshant -7.4 48.55 West of Ushant~Westlich von Ouessant
+NavGrandCulDeSacStLuc -61.05 13.95 Grand Cul-de-Sac, St Lucia~Grand Cul-de-Sac, St. Lucia
+NavGrenada -61.8 12.1 Off Grenada~Vor Grenada
+NavCapeStVincent -8.8 36.7 South of Cape St Vincent~Südlich von Kap São Vicente
+NavMartinique -61.6 15.1 West of Martinique~Westlich von Martinique
+NavCapeHenry -75.3 36.95 Off Cape Henry~Vor Kap Henry
+NavPortoPraya -23.51 14.9 Bay of Porto Praya~Bucht von Praia
+NavFortRoyal -61.25 14.5 Off Fort Royal~Vor Fort Royal
+NavDoggerBank2 2.8 54.7 Dogger Bank~Doggerbank
+NavUshant2 -13.0 47.0 West of Ushant~Westlich von Ouessant
+NavBasseterreRoadsStK -62.73 17.27 Basseterre Roads, St Kitts~Reede von Basseterre, St. Kitts
+NavSadras 80.4 12.5 Off Sadras~Vor Sadras
+NavProvidien 81.6 8.3 Off Providien~Vor Providien
+NavTheSaintes -61.55 15.75 Off the Saintes~Vor den Saintes
+NavMonaPassage -67.9 18.4 Mona Passage~Mona-Passage
+NavNegapatam2 80.0 10.8 Off Negapatam~Vor Negapatam
+NavTrincomalee 81.4 8.65 Off Trincomalee~Vor Trincomalee
+NavCapeSpartel -6.4 35.8 Off Cape Spartel~Vor Kap Spartel
+NavCuddalore 79.95 11.7 Off Cuddalore~Vor Cuddalore
+NavDnieperLiman 31.55 46.57 Dnieper Liman~Dnjepr-Liman
+NavHogland2 27.2 60.1 Off Hogland~Vor Hogland
+NavSouthernÖland 17.4 56.0 Off southern Öland~Vor dem südlichen Öland
+NavSvensksund 26.95 60.42 Svensksund~Svensksund
+NavReval 24.72 59.5 Off Reval~Vor Reval
+NavKrasnayaGorka 28.9 60.05 Off Krasnaya Gorka~Vor Krasnaja Gorka
+NavVyborgBay 28.55 60.45 Vyborg Bay~Wyborger Bucht
+NavSvensksund2 26.98 60.44 Svensksund~Svensksund
+NavAtlanticWestOfUsha -18.5 47.8 Atlantic west of Ushant~Atlantik westlich von Ouessant
+NavGenoa 8.9 43.9 Off Genoa~Vor Genua
+NavBelleÎle -3.9 47.3 Off Belle-Île~Vor Belle-Île
+NavGroix -3.55 47.6 Off Groix~Vor Groix
+NavTheHyèresIslands 6.55 43.1 Off the Hyères Islands~Vor den Hyèrischen Inseln
+NavAudierne -4.45 47.9 Bay of Audierne~Bucht von Audierne
+NavCapeStVincent2 -9.4 36.85 Off Cape St Vincent~Vor Kap São Vicente
+NavCamperduin 4.45 52.75 Off Camperduin~Vor Camperduin
+NavToryIsland -8.7 55.4 Off Tory Island~Vor Tory Island
+NavNevis2 -62.7 17.0 Off Nevis~Vor Nevis
+NavMalta 14.35 35.55 South of Malta~Südlich von Malta
+NavAlgeciras3 -5.42 36.1 Bay of Algeciras~Bucht von Algeciras
+NavTripoliHarbour 13.195 32.913 Tripoli harbour~Hafen von Tripolis
+NavPuloAura 104.55 2.55 Off Pulo Aura~Vor Pulau Aur
+NavCapeOrtegal2 -9.0 44.3 Off Cape Ortegal~Vor Kap Ortegal
+NavSantoDomingo -70.15 18.2 Off Santo Domingo~Vor Santo Domingo
+NavDardanelles5 26.35 40.12 Dardanelles~Dardanellen
+NavMountAthos 25.0 40.05 Off Mount Athos~Vor dem Athos
+NavZealandPoint 11.3 56.03 Off Zealand Point~Vor Sjællands Odde
+NavFinland 22.9 59.0 Gulf of Finland~Finnischer Meerbusen
+NavBasqueRoads -1.18 45.98 Basque Roads~Reede der Île d'Aix
+NavGrandPortMauritius 57.73 -20.39 Grand Port, Mauritius~Grand Port, Mauritius
+NavLissa 16.2 43.12 Off Lissa~Vor Lissa
+NavTamatave 49.45 -18.1 Off Tamatave~Vor Tamatave
+NavPiran 13.4 45.55 Off Piran~Vor Piran
+NavLyngør 9.14 58.63 Off Lyngør~Vor Lyngør
+NavAtlanticSoutheastO -55.6 41.7 Atlantic southeast of Halifax~Atlantik südöstlich von Halifax
+NavAtlanticSouthOfThe -29.5 29.0 Atlantic south of the Azores~Atlantik südlich der Azoren
+NavBahia -38.0 -13.1 Off Bahia~Vor Bahia
+NavBoston -70.6 42.4 Off Boston~Vor Boston
+NavLakeErieOffPutInBa -82.9 41.7 Lake Erie off Put-in-Bay~Eriesee vor Put-in-Bay
+NavValparaíso -71.6 -33.0 Off Valparaíso~Vor Valparaíso
+NavMontevideo -56.2 -34.95 Off Montevideo~Vor Montevideo
+NavPlattsburghBay -73.4 44.68 Plattsburgh Bay~Plattsburgh-Bucht
+NavLakeBorgne -89.604 30.179 Lake Borgne~Lake Borgne
+NavTristanDaCunha -13.5 -37.5 Off Tristan da Cunha~Vor Tristan da Cunha
+NavAlgiers 3.085 36.785 Off Algiers~Vor Algier
+NavChios3 26.154 38.38 Off Chios~Vor Chios
+NavGerontas 27.05 37.35 Gulf of Gerontas~Golf von Gerontas
+NavUruguayRiverOffJun -58.45 -33.8 Uruguay River off Juncal~Río Uruguay bei Juncal
+NavNavarino 21.69 36.94 Bay of Navarino~Bucht von Navarino
+NavCapeStVincent3 -9.0 36.95 Off Cape St Vincent~Vor Kap São Vicente
+NavVeracruz -96.113 19.21 Off Veracruz~Vor Veracruz
+NavChuenpi 113.62 22.77 Off Chuenpi~Vor Chuenpi
+NavAcre2 35.06 32.92 Off Acre~Vor Akkon
+NavParanáRiverAtOblig -59.81 -33.59 Paraná River at Obligado~Paraná bei Obligado
+NavEckernförde 9.93 54.47 Bay of Eckernförde~Eckernförder Bucht
+NavAvachaBay 158.62 53.0 Avacha Bay~Awatscha-Bucht
+NavKinburn 31.5 46.57 Off Kinburn~Vor Kinburn
+NavSveaborg 24.99 60.13 Off Sveaborg~Vor Sveaborg
+NavFatshanCreek 113.2 22.98 Fatshan Creek~Fatshan Creek
+NavShimonosekiStrait2 130.94 33.943 Shimonoseki Strait~Straße von Shimonoseki
+NavCherbourg -1.65 49.75 Off Cherbourg~Vor Cherbourg
+NavCharleston -79.73 32.72 Off Charleston~Vor Charleston
+NavAlbemarleSound -76.72 35.95 Albemarle Sound~Albemarle Sound
+NavJasmundRügen2 13.75 54.6 Off Jasmund, Rügen~Vor Jasmund, Rügen
+NavHeligoland 7.95 54.05 Off Heligoland~Vor Helgoland
+NavParanáRiverNearCor -58.84 -27.53 Paraná River near Corrientes~Paraná bei Corrientes
+NavPapudo -71.55 -32.45 Off Papudo~Vor Papudo
+NavCallao -77.17 -12.06 Off Callao~Vor Callao
+NavLissa2 16.06 43.17 Off Lissa~Vor Lissa
+NavParaguayRiverAtHum -58.5 -27.07 Paraguay River at Humaitá~Río Paraguay bei Humaitá
+NavHakodateBay 140.7 41.8 Hakodate Bay~Bucht von Hakodate
+NavHavana2 -82.4 23.25 Off Havana~Vor Havanna
+NavPacochaIlo -71.35 -17.72 Off Pacocha, Ilo~Vor Pacocha, Ilo
+NavIquique -70.17 -20.2 Off Iquique~Vor Iquique
+NavAngamos -70.9 -22.9 Off Angamos~Vor Angamos
+NavAlexandria 29.86 31.2 Off Alexandria~Vor Alexandria
+NavMinRiverAtMawei 119.46 25.985 Min River at Mawei~Min bei Mawei
+NavShipuBay 121.95 29.2 Shipu Bay~Bucht von Shipu
+NavCalderaBay -70.83 -27.05 Caldera Bay~Bucht von Caldera
+NavPungdo 126.35 37.2 Off Pungdo~Vor Pungdo
+NavTheYalu 123.1 39.2 Off the Yalu~Vor der Yalu-Mündung
+NavWeihaiweiHarbour 122.19 37.5 Weihaiwei harbour~Hafen von Weihaiwei
+NavManilaBay 120.9 14.52 Manila Bay~Bucht von Manila
+NavSantiagoDeCuba -75.95 19.93 Off Santiago de Cuba~Vor Santiago de Cuba
+NavChemulpo 126.5 37.36 Off Chemulpo~Vor Chemulpo
+NavYellowSea 122.8 38.0 Yellow Sea~Gelbes Meer
+NavUlsan 130.0 35.3 Off Ulsan~Vor Ulsan
+NavBeirut 35.51 33.91 Off Beirut~Vor Beirut
+NavTheDardanelles 26.1 39.98 Off the Dardanelles~Vor den Dardanellen
+NavLemnos3 25.6 39.75 Off Lemnos~Vor Lemnos
+NavAntivari 19.05 42.0 Off Antivari~Vor Antivari
+NavBroadFourteens 3.7 52.3 Broad Fourteens~Broad Fourteens
+NavTexel2 3.8 53.2 Off Texel~Vor Texel
+NavTrindade -29.32 -20.5 Off Trindade~Vor Trindade
+NavPenangHarbour 100.36 5.42 Penang harbour~Hafen von Penang
+NavTheCocosIslands 96.85 -11.9 Off the Cocos Islands~Vor den Kokosinseln
+NavCapeSarych 33.6 44.2 Off Cape Sarych~Vor Kap Sarytsch
+NavScarboroughAndHart -0.35 54.35 Off Scarborough and Hartlepool~Vor Scarborough und Hartlepool
+NavCumberlandBayJuanF -78.861 -33.636 Cumberland Bay, Juan Fernández~Cumberland-Bucht, Juan Fernández
+NavRufijiDelta 39.4 -7.8 Rufiji Delta~Rufiji-Delta
+NavLakeTanganyika 29.3 -6.0 Lake Tanganyika~Tanganjikasee
+NavIrbenStrait 22.5 57.75 Irben Strait~Irbenstraße
+NavLowestoft2 1.8 52.4 Off Lowestoft~Vor Lowestoft
+NavDoverStrait 1.45 51.05 Dover Strait~Straße von Dover
+NavDoverStrait2 1.5 51.02 Dover Strait~Straße von Dover
+NavOtranto 19.1 40.9 Strait of Otranto~Straße von Otranto
+NavMoonSound 23.35 58.65 Moon Sound~Moonsund
+NavHeligolandBight 7.6 54.35 Heligoland Bight~Deutsche Bucht
+NavImbros 26.05 40.12 Off Imbros~Vor Imbros
+NavPremuda 14.42 44.25 Off Premuda~Vor Premuda
+NavPolaHarbour 13.82 44.88 Pola harbour~Hafen von Pola
+NavKronstadt 29.75 60.02 Kronstadt~Kronstadt
+NavTheStraitOfGibralt -4.75 36.32 East of the Strait of Gibraltar~Östlich der Straße von Gibraltar
+NavCapePalos 0.1 37.6 Off Cape Palos~Vor Kap Palos
+NavTheRiverPlate -51.0 -34.9 Off the River Plate~Vor dem Río de la Plata
+NavMersElKébir -0.7 35.73 Mers el-Kébir~Mers el-Kébir
+NavCalabria 17.8 37.6 Off Calabria~Vor Kalabrien
+NavCapeSpada 23.72 35.8 Off Cape Spada~Vor Kap Spada
+NavTarantoHarbour 17.18 40.45 Taranto harbour~Hafen von Tarent
+NavSardinia 8.8 38.4 South of Sardinia~Südlich von Sardinien
+NavKoChang 102.45 11.95 Off Ko Chang~Vor Ko Chang
+NavCapeMatapan 21.5 35.45 Off Cape Matapan~Vor Kap Matapan
+NavSfax 11.4 34.75 Off Sfax~Vor Sfax
+NavDenmarkStrait -31.85 63.33 Denmark Strait~Dänemarkstraße
+NavCapeJuminda 25.9 59.95 Off Cape Juminda~Vor Kap Juminda
+NavWesternAustralia 111.2 -26.2 Off Western Australia~Vor Westaustralien
+NavKuantan 104.48 3.55 Off Kuantan~Vor Kuantan
+NavCapeBon 11.1 37.05 Off Cape Bon~Vor Kap Bon
+NavSirte 17.8 34.1 Gulf of Sirte~Golf der Großen Syrte
+NavAlexandriaHarbour 29.865 31.19 Alexandria harbour~Hafen von Alexandria
+NavJavaSea 112.1 -6.0 Java Sea~Javasee
+NavSundaStrait 106.05 -5.85 Sunda Strait~Sundastraße
+NavBadungStrait 115.35 -8.65 Badung Strait~Badung-Straße
+NavCeylon 80.2 2.5 Off Ceylon~Vor Ceylon
+NavSirte2 17.6 33.95 Gulf of Sirte~Golf der Großen Syrte
+NavTunisia 11.0 37.4 Off Tunisia~Vor Tunesien
+NavSavoIsland 159.85 -9.13 Off Savo Island~Vor der Insel Savo
+NavTheStewartIslands 163.3 -9.1 Off the Stewart Islands~Vor den Stewart-Inseln
+NavCapeEsperance 159.65 -9.05 Off Cape Esperance~Vor Kap Esperance
+NavTheSantaCruzIsland 166.5 -9.8 Off the Santa Cruz Islands~Vor den Santa-Cruz-Inseln
+NavIronbottomSound 159.9 -9.2 Ironbottom Sound~Ironbottom Sound
+NavTassafaronga 159.75 -9.25 Off Tassafaronga~Vor Tassafaronga
+NavCasablanca -7.75 33.7 Off Casablanca~Vor Casablanca
+NavSkerkiBank 11.1 37.75 Off Skerki Bank~Vor der Skerki-Bank
+NavBarentsSea 29.0 73.3 Barents Sea~Barentssee
+NavRennellIsland 160.9 -11.4 Off Rennell Island~Vor der Insel Rennell
+NavBismarckSeaAndViti 148.2 -6.5 Bismarck Sea and Vitiaz Strait~Bismarcksee und Vitiaz-Straße
+NavTheKomandorskiIsla 168.5 53.3 Off the Komandorski Islands~Vor den Kommandeurinseln
+NavNorthAtlanticSouth -43.0 56.0 North Atlantic south of Greenland~Nordatlantik südlich von Grönland
+NavKulaGulf 157.123 -7.86 Kula Gulf~Kula-Golf
+NavKolombangara 157.2 -7.7 Off Kolombangara~Vor Kolombangara
+NavVellaGulf 156.8 -7.9 Vella Gulf~Vella-Golf
+NavVellaLavella 156.6 -7.45 Off Vella Lavella~Vor Vella Lavella
+NavEmpressAugustaBay 154.4 -6.2 Empress Augusta Bay~Kaiserin-Augusta-Bucht
+NavCapeStGeorge 153.9 -5.25 Off Cape St George~Vor Kap St. George
+NavTheNorthCape 28.3 72.3 Off the North Cape~Vor dem Nordkap
+NavBiscay -8.5 46.7 Bay of Biscay~Biskaya
+NavTheÎleDeBatz -4.9 49.0 Off the Île de Batz~Vor der Île de Batz
+NavTrukLagoon 151.85 7.35 Truk Lagoon~Truk-Lagune
+NavSibuyanSea 122.6 12.8 Sibuyan Sea~Sibuyan-See
+NavSurigaoStrait 125.35 10.25 Surigao Strait~Surigao-Straße
+NavSamar 126.3 11.4 Off Samar~Vor Samar
+NavCapeEngaño 125.9 19.3 Off Cape Engaño~Vor Kap Engaño
+NavEastChinaSea 128.07 30.4 East China Sea~Ostchinesisches Meer
+NavPenang 99.7 5.0 Off Penang~Vor Penang
+NavKoreaStraitNorthea 129.6 35.0 Korea Strait northeast of Busan~Koreastraße nordöstlich von Busan
+NavPortSaid 32.55 31.45 Off Port Said~Vor Port Said
+NavKarachi 66.75 24.55 Off Karachi~Vor Karatschi
+NavLatakia 35.55 35.55 Off Latakia~Vor Latakia
+NavParacelIslands 111.65 16.45 Paracel Islands~Paracel-Inseln
+NavSouthAtlantic -61.667 -55.5 South Atlantic~Südatlantik
+NavPersianGulf 55.1 26.0 Persian Gulf~Persischer Golf
+NavJohnsonSouthReef 114.28 9.7 Johnson South Reef~Johnson-Süd-Riff
+NavYeonpyeong 125.55 37.58 Off Yeonpyeong~Vor Yeonpyeong
+NavBlackSeaSouthOfOde 30.75 45.3 Black Sea south of Odesa~Schwarzes Meer südlich von Odessa
+NavOffCumae 14.042 40.852 Off Cumae~Vor Cumae
+NavOffCyzicus 27.859 40.383 Off Cyzicus~Vor Kyzikos
+NavOffMytilene 26.56 39.124 Off Mytilene~Vor Mytilene
+NavOffCatana 15.103 37.493 Off Catana~Vor Catana
+NavOffRhodes 28.241 36.45 Off Rhodes~Vor Rhodos
+NavOffSalamis 33.91 35.18 Off Salamis · Cyprus~Vor Salamis · Zypern
+NavOffTarentum 17.225 40.468 Off Tarentum~Vor Tarent
+NavOffKos 27.256 36.909 Off Kos~Vor Kos
+NavOffChios 26.154 38.37 Off Chios~Vor Chios
+NavOffTauromenium 15.302 37.852 Off Tauromenium~Vor Tauromenion
+NavOffBayOfAlicante -0.463 38.35 Bay of Alicante~Bucht von Alicante
+NavOffConstantinople 29.0 41.03 Off Constantinople~Vor Konstantinopel
+NavOffSyracuse 15.283 37.055 Off Syracuse~Vor Syrakus
+NavOffSmyrna 27.125 38.427 Off Smyrna~Vor Smyrna
+NavOffPortArthur 121.26 38.77 Off Port Arthur~Vor Port Arthur

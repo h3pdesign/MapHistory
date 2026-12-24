@@ -21,7 +21,7 @@ GnwSaladen 24.36 56.25 Saladen
 GnwPultusk 21.096 52.703 Pułtusk
 GnwThorn 18.604 53.01 Thorn
 GnwSysterback 29.978 60.121 Systerbäck
-GnwEmajogi 27.2 58.42 Mouth of the Embach~Embachmündung
+GnwEmajogi 27.28 58.43 Mouth of the Embach~Embachmündung
 GnwDorpat 26.721 58.381 Dorpat
 GnwJakobstadt 25.86 56.5 Jakobstadt
 GnwPosen 16.934 52.408 Posen
@@ -70,7 +70,7 @@ GnwMoss 10.66 59.434 Moss
 GnwFredriksten 11.399 59.12 Fredriksten
 GnwDynekilen 11.2 59.02 Dynekilen
 GnwWismar 11.465 53.893 Wismar
-GnwStromstad 11.171 58.94 Strömstad
+GnwStromstad 11.155 58.935 Strömstad
 GnwTrondheim 10.395 63.431 Trondheim~Drontheim
 GnwHandol 12.35 63.2 Tydal mountains~Tydalgebirge
 GnwSandhamn 18.92 59.29 Stockholm archipelago~Stockholmer Schären

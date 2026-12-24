@@ -52,7 +52,7 @@ MigFaventia 11.88 44.29 Faventia · Faenza
 MigSzolad 17.84 46.785 Szólád, Lake Balaton~Szólád, Plattensee
 MigBamburgh -1.71 55.609 Bamburgh
 MigTopirus 24.8 41.03 Topirus (approximate)~Topirus (ungefähr)
-MigSena 13.22 43.72 Sena Gallica · Senigallia
+MigSena 13.234 43.724 Sena Gallica · Senigallia
 MigTaginae 12.78 43.28 Taginae · Gualdo Tadino (approximate)~Taginae · Gualdo Tadino (ungefähr)
 MigLactarius 14.55 40.69 Mons Lactarius (approximate)~Mons Lactarius (ungefähr)
 MigGepidLand 19.8 45.3 Lower Tisza (site unknown)~Untere Theiß (Ort unbekannt)

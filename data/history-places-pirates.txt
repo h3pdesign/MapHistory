@@ -3,7 +3,7 @@ PiChagre -80.003 9.323 Mouth of the Chagres · San Lorenzo~Mündung des Chagres 
 PiSantiago -75.876 19.969 Santiago de Cuba · Castillo del Morro
 PiSantiagoTown -75.829 20.021 Santiago de Cuba
 PiHavana -82.352 23.139 Havana~Havanna
-PiUlua -96.131 19.209 San Juan de Ulúa · Veracruz
+PiUlua -96.118 19.21 San Juan de Ulúa · Veracruz
 PiVeracruz -96.138 19.2 Veracruz
 PiNombre -79.468 9.57 Nombre de Dios
 PiCruces -79.62 9.2 Venta de Cruces, on the Chagres~Venta de Cruces am Chagres

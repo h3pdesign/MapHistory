@@ -52,7 +52,7 @@ WWMarasesti 27.23 45.88 Mărășești
 WWKobarid 13.58 46.25 Caporetto (Kobarid)~Karfreit (Kobarid)
 WWCambrai 3.24 50.18 Cambrai
 WWStQuentin 3.29 49.85 Saint-Quentin
-WWZeebrugge 3.20 51.34 Zeebrugge
+WWZeebrugge 3.197 51.351 Zeebrugge
 WWSusegana 12.25 45.85 Piave
 WWAmiens 2.30 49.89 Amiens
 WWBaku 49.87 40.41 Baku
@@ -70,7 +70,7 @@ WWKhalkhin 118.6 47.65 Khalkhin Gol
 WWGrodno 23.83 53.68 Grodno
 WWSuomussalmi 28.91 64.885 Suomussalmi
 WWSumma 29.01 60.51 Summa
-WWNarvik 17.43 68.44 Narvik
+WWNarvik 17.3 68.43 Narvik
 WWEbenEmael 5.68 50.80 Eben-Emael
 WWRotterdam 4.48 51.92 Rotterdam
 WWUxbridge -0.465 51.541 Uxbridge
