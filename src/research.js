@@ -2,6 +2,7 @@ import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {createElement,ArrowLeft,FolderOpen,Download,Plus,Minus,Maximize,ChevronLeft,ChevronRight,Play,Pause,X} from 'lucide'
 import {language,t,onLanguage,languageButton,translateTemplate} from './i18n.js'
+import {musicButton} from './musicSwitch.js'
 import de from './research.de.json' with {type:'json'}
 import {readDEM,readDetail} from './geo.js'
 import {makeTerrain} from './terrain.js'
@@ -192,6 +193,7 @@ export function createResearch() {
   document.body.append(el)
   const $=id=>el.querySelector(`[data-id="${id}"]`)
   const relabel=translateTemplate(el,tr)
+  musicButton(el.querySelector('header'))
   languageButton(el.querySelector('header'))
 
   const records=fetch('./sites.json').then(r=>{if(!r.ok)throw Error('Site index unavailable');return r.json()})

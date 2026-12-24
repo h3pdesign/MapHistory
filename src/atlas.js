@@ -8,7 +8,8 @@ import labels from './atlas-ui.en.json'
 const tr=text=>language==='en'&&Object.hasOwn(labels,text)?labels[text]:text
 import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPath,geoDistance} from 'd3-geo'
 import {courseSections,pieces,voyageTrack,expeditionLeader} from './voyage.js'
-import {periodMusic} from './periodMusic.js'
+import {music,onMusic,setMusic,setScene} from './music.js'
+import {musicButton} from './musicSwitch.js'
 import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Plane,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
@@ -137,7 +138,7 @@ export function createAtlas(){
         <p><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:World_on_Mercator%27s_projection,_1847.jpg">J. W. Lowry &amp; J. Sharpe, 1847 · David Rumsey 2175.003</a>. <span>Die Seekarten zeigen ihre jeweilige Zeit. Grenzen und Küsten passen nicht zu jeder Reise.</span></p>
         <p>Heutige Landhöhen aus <a target="_blank" rel="noopener" href="https://www.generic-mapping-tools.org/remote-datasets/earth-relief.html">IGPP Earth Relief · SRTM15+ V2.7</a> (Tozer et al., 2019). Bei 0× bleibt nur die Kartengrafik sichtbar.</p>
         <p>Georg Forster nahm nur an der zweiten Reise teil. Die Routen folgen dem jeweiligen Führungsschiff. Nach Cooks Tod am 14. Februar 1779 setzten Charles Clerke und später John Gore die dritte Reise fort.</p>
-        <p>Musik · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:British_Grenadiers.ogg">The British Grenadiers</a>, US Army Strings (2007). Die Musik dient der Begleitung. Ein Bezug zu den Schiffen ist nicht belegt.</p>
+        <p>Die Musik dient der Begleitung. Ein Bezug zu den Schiffen ist nicht belegt. Titel und Quelle zeigt die Musiktaste.</p>
         <p>Die Linien verbinden ausgewählte Stationen. Der Verlauf dazwischen ist geschätzt. Die Punkte markieren auch Sichtungen und Positionen auf See. Die historischen Küsten können vom heutigen Verlauf abweichen.</p>
         <p>Andrea Wulf, <i>Der Reisende</i> (2026), Kap. 1–22. Ergänzt durch die Chronologien der Captain Cook Society (<a target="_blank" rel="noopener" href="https://www.captaincooksociety.com/cooks-life/overview/the-first-voyage">1. Reise</a>, <a target="_blank" rel="noopener" href="https://www.captaincooksociety.com/cooks-life/overview/the-second-voyage">2. Reise</a>, <a target="_blank" rel="noopener" href="https://www.captaincooksociety.com/cooks-life/overview/the-third-voyage">3. Reise</a>) und die <a target="_blank" rel="noopener" href="https://help.nla.gov.au/sites/default/files/blogs/m_722_captain_james_cook.pdf">Beschreibung des Schiffsjournals</a>.</p>
         <p><a target="_blank" rel="noopener" href="https://www.naturalearthdata.com/">Natural Earth</a> · Relief und Landflächen 1:50 Mio.</p>
@@ -181,7 +182,7 @@ export function createAtlas(){
         <input id="tripTime" aria-label="Reiseverlauf" type="range" min="0" step=".001" value="0">
         <select id="tripSpeed" aria-label="Geschwindigkeit"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
         <button id="tripFollow" aria-label="Position folgen" title="Position folgen" aria-pressed="true"></button>
-        <button id="tripMusic" aria-label="Musik · The British Grenadiers" title="The British Grenadiers · US Army Strings" aria-pressed="false"></button>
+        <button id="tripMusic"></button>
         <button id="tripExit" title="Zurück zum Atlas" aria-label="Zurück zum Atlas"></button>
       </div>
       <div class="tripStory">
@@ -198,6 +199,7 @@ export function createAtlas(){
   const translateStatic=translateTemplate(el,tr)
   el.querySelector('.baseMap>summary').prepend(createElement(Layers))
   el.querySelector('.baseMap>summary').append(createElement(ChevronUp))
+  musicButton(el.querySelector('.atlasBar'))
   languageButton(el.querySelector('.atlasBar'))
   const canvas=el.querySelector('canvas'),ctx=canvas.getContext('2d')
   const select=el.querySelector('.stepper select')
@@ -1021,7 +1023,16 @@ export function createAtlas(){
   const player=el.querySelector('.voyagePlayer'),panel=el.querySelector('.atlasPanel')
   const choice=get('tripChoice'),progress=get('tripTime'),play=get('tripPlay'),follow=get('tripFollow')
   const pin=get('tripPin'),chapters=get('tripChapters')
-  const stopMusic=periodMusic(get('tripMusic'),()=>el.open&&!player.hidden)
+  // The switch beside the journey, because full screen on a phone leaves little room above.
+  const tripMusic=get('tripMusic')
+  tripMusic.onclick=()=>setMusic(!music.on)
+  function musicLabel(){
+    tripMusic.setAttribute('aria-pressed',String(music.on))
+    tripMusic.title=music.on?tr('Musik ausschalten'):tr('Musik einschalten')
+    tripMusic.setAttribute('aria-label',tripMusic.title)
+  }
+  onMusic(musicLabel)
+  onLanguage(musicLabel)
   const tourNames={
     resolution:'2. Reise · Cook & Forster',endeavour:'1. Reise · Cook',discovery:'3. Reise · Cook',
     russland:'Forster · Russland',rhein:'Forster & Humboldt'
@@ -1238,6 +1249,10 @@ export function createAtlas(){
       for(const row of queue)choice.add(new Option(dates(row.years)+' · '+row[language],row.id))
     }else for(const [id,title] of Object.entries(tourNames))choice.add(new Option(tr(title),id))
   }
+  // The first journeys of the atlas are those of James Cook and Georg Forster.
+  function journeyMusic(year,kind){
+    setScene({area:kind==='polar'?'a':'x',years:year?[year,year]:[1768,1790]})
+  }
   function startTrip(id,initial,row=null,record=null){
     request++
     get('atlasLoading').hidden=true
@@ -1248,6 +1263,7 @@ export function createAtlas(){
     if(!tour)restore={enabled:[...enabled],active,lon,lat,zoom,globe,scroll:panel.scrollTop}
     hideEntry()
     tour={id,row,record,ink:['polar','air'].includes(row?.kind)?'#006094':row?.kind==='land'?'#8f3c7c':'#bd480e'}
+    journeyMusic(row?.year,row?.kind)
     if(record)showArchiveRoute()
     else isolate([id])
     tour.at=voyageTrack(lines[0],stops)
@@ -1286,7 +1302,7 @@ export function createAtlas(){
     queue=[]
     if(!tour)return
     pauseTrip()
-    stopMusic()
+    if(!historical)journeyMusic()
     tour=null
     el.classList.remove('touring')
     player.hidden=pin.hidden=true
@@ -1599,6 +1615,7 @@ export function createAtlas(){
       if(!globe&&location.hash!=='#forster-map')changeProjection(true)
       modeLabels()
       await setMode(historyMode)
+      if(!historyMode)journeyMusic()
       draw()
     }
   }
