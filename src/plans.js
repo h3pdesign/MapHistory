@@ -129,7 +129,7 @@ export const cities=[
   {id:'tallinn',region:'eastern',name:['Tallinn','Tallinn'],old:[[1918,'Reval','Reval']],view:[24.745,59.438,3600],box:[24.677,59.413,24.819,59.463],span:[1050,2026],usual:1500},
   {id:'belgrade',region:'eastern',name:['Belgrade','Belgrad'],old:[[600,'Singidunum','Singidunum']],view:[20.456,44.821,2800],box:[20.407,44.788,20.509,44.846],span:[-279,2026],usual:1730},
   {id:'beijing',region:'east',name:['Beijing','Peking'],old:[[1153,'Nanjing of the Liao','Nanjing der Liao'],[1215,'Zhongdu','Zhongdu'],[1267,'Yanjing','Yanjing'],[1369,'Dadu','Dadu'],[1403,'Beiping','Beiping']],view:[116.388,39.916,2300],box:[116.29,39.84,116.47,40],span:[938,2026],usual:1750},
-  {id:'athens',region:'greece',name:['Athens','Athen'],view:[23.725,37.9735,2300],box:[23.615,37.92,23.75,37.995],span:[-800,2026],usual:-410},
+  {id:'athens',relief:true,region:'greece',name:['Athens','Athen'],view:[23.725,37.9735,2300],box:[23.615,37.92,23.75,37.995],span:[-800,2026],usual:-410},
   {id:'sparta',region:'greece',name:['Sparta','Sparta'],view:[22.4285,37.079,2600],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:250},
   {id:'giza',region:'egypt',name:['Giza','Gizeh'],view:[31.1328,29.9762,7500],box:[31.115,29.96,31.15,29.99],span:[-2600,640],usual:-2480},
   {id:'saqqara',region:'egypt',name:['Saqqara and Abusir','Sakkara und Abusir'],view:[31.2165,29.8715,7500],box:[31.19,29.822,31.24,29.91],span:[-3000,850],usual:-360},
@@ -217,13 +217,6 @@ export const nameIn=({name,old=[]},year,german)=>(old.find(([until])=>year<until
 // Whether something stood in a year or at any time until a later one.
 export const stands=([,,from,to],year,until=year)=>(from??-Infinity)<=until&&(to??Infinity)>=year
 const within=([w,s,e,n],lon,lat,by=0)=>lon>w-by&&lon<e+by&&lat>s-by&&lat<n+by
-// The view of a city in 3D loads when it opens. The address leads back to it; the Mac app keeps its own.
-export async function openRelief({id},year){
-  const link=hash=>{if(!window.webkit?.messageHandlers?.mapHistory)history.replaceState(null,'',hash)}
-  const {openCity}=await import('./cityView.js')
-  link('#'+id+'-3d')
-  await openCity(id,year,()=>{if(location.hash==='#'+id+'-3d')link('#history')})
-}
 // The plan of a town or site on a map, by its place and one of its names.
 export const planOf=({points:[lon,lat]},names)=>cities.find(c=>within(c.box,lon,lat,.02)&&[c.name,...(c.old||[]).map(o=>o.slice(1))].some(pair=>pair.some(name=>names.includes(name))))
 let egypt
@@ -516,7 +509,7 @@ export function plans(draw){
     const solid=found.filter(c=>c.relief)
     if(solid.length){
       const list=make('div','','campaigns')
-      for(const c of solid)list.append(Object.assign(make('button',c.name[german]+' · 3D'),{onclick:()=>openRelief(c,yearShown(c,api.years()))}))
+      for(const c of solid)list.append(Object.assign(make('button',c.name[german]+' · 3D'),{onclick:()=>api.openRelief(c)}))
       host.append(list)
     }
     if(found.length<=few)return host.append(row(found))
@@ -541,5 +534,7 @@ export function plans(draw){
       fill()
     }
   }
-  return {base,places,controls,here,covers,nearest,setStage(next){stage=next}}
+  // The year in which a city is drawn, null outside its span.
+  const yearOf=(plan,years)=>stage?.plan.id===plan.id?stage.year:yearShown(plan,years)
+  return {base,places,controls,here,yearOf,covers,nearest,setStage(next){stage=next}}
 }

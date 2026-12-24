@@ -2,7 +2,7 @@ import {battles} from './battles/index.js'
 
 export const links={start:'#start',history:'#history',expeditions:'#forster',battles:'#battles',maps:'#maps',research:'#research',questions:'#questions'}
 // Cities of src/plans.js that a link such as #rome-3d opens in 3D.
-const reliefs=['rome']
+const reliefs=['rome','athens']
 export const cityOf=hash=>reliefs.find(id=>hash.slice(1)===id+'-3d')
 /** Section that a link such as #jena-3d or #research?region=aarhus belongs to. */
 export function sectionOf(hash){

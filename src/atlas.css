@@ -26,6 +26,9 @@
 .atlasZoom.card,#atlas .atlasZoom{position:absolute;z-index:2;bottom:40px;right:20px;overflow:hidden;background:#fff;color:var(--text);border:0;border-radius:10px;box-shadow:var(--floating)}
 .atlasZoom button{width:40px;height:40px}
 .atlasZoom button+button{border-top:1px solid var(--line);border-radius:0}
+#cityRelief{border-bottom:1px solid var(--line);font-weight:650}
+#cityRelief button{display:block;border-radius:0;padding:0}
+#cityRelief [aria-pressed=true]{background:var(--accent);color:#fff}
 .mapFoot{position:absolute;bottom:12px;left:12px;font-size:11px;color:#fff;background:#0d2b35b8;padding:3px 8px;border-radius:6px;pointer-events:none}
 .atlasPanel{grid-column:1;grid-row:2;overflow:auto;padding:21px 20px;font-size:13px;border-right:1px solid var(--line);scrollbar-width:thin}
 .atlasHeading{margin-bottom:8px}

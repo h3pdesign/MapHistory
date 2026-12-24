@@ -1,13 +1,12 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
-import {createElement,X,Plus,Minus,Scan,Compass,Info} from 'lucide'
+import {createElement,X,Info,Play,Pause} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {stands,unpack} from './plans.js'
 import {free,read,write} from './vectorMap.js'
 import {dragMoves,trackpad} from './trackpad.js'
 import {demCredit} from './export.js'
 import {Mesh,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,models,random,tree,wall} from './cityModel.js'
-import './mapDetail.css'
 import './cityView.css'
 
 // An ancient city in 3D: its plan raised to buildings on the ground of its time. The city itself is described in a file
@@ -17,18 +16,42 @@ const dated=year=>year<0?-year+t(' BCE',' v. Chr.'):year+t(' CE',' n. Chr.')
 const country='#a9b07c',haze='#d5dfe2',METRES=111195
 const usual={t:['temple',16],x:['block',10],m:['baths',18],b:['palace',12],n:['block',8],s:['block',12],a:['paving',0],o:['none',0],f:['block',10]}
 
-// Heights between the points of the ground, which building sites level.
-function landscape(ground,buffer,k){
-  const {west,south,east,north,nx,ny}=ground,data=new DataView(buffer),start=new Float32Array(nx*ny)
-  for(let i=0;i<start.length;i++)start[i]=data.getInt16(2*i,true)/10
-  const lon0=(west+east)/2,lat0=(south+north)/2,x1=(east-lon0)*k,z1=(lat0-south)*METRES,heights=start.slice()
+// Heights on a grid around the middle, x1 and z1 to each side, along the same triangles as its mesh.
+function grid(heights,nx,ny,x1,z1){
   const dx=2*x1/(nx-1),dz=2*z1/(ny-1)
-  const at=(x,z)=>{
+  return (x,z)=>{
     const u=Math.max(0,Math.min(nx-1.001,(x+x1)/dx)),v=Math.max(0,Math.min(ny-1.001,(z+z1)/dz)),i=u|0,j=v|0,a=u-i,b=v-j,n=j*nx+i
-    // The same two triangles as the mesh.
     return a+b<=1?heights[n]*(1-a-b)+heights[n+1]*a+heights[n+nx]*b:heights[n+nx+1]*(a+b-1)+heights[n+1]*(1-b)+heights[n+nx]*(1-a)
   }
-  function level(ring,river){
+}
+const decimetres=buffer=>{const data=new DataView(buffer),out=new Float32Array(buffer.byteLength/2);for(let i=0;i<out.length;i++)out[i]=data.getInt16(2*i,true)/10;return out}
+// Heights between the points of the ground, which building sites level. With `far` the file goes on with the wide country
+// around it: `cells` are its cells over the fine ground on each axis, `reach` those beyond it on every side.
+function landscape(ground,buffer,k){
+  const {west,south,east,north,nx,ny}=ground,all=decimetres(buffer),start=all.slice(0,nx*ny)
+  const lon0=(west+east)/2,lat0=(south+north)/2,x1=(east-lon0)*k,z1=(lat0-south)*METRES
+  const dx=2*x1/(nx-1),dz=2*z1/(ny-1)
+  let far
+  if(ground.far){
+    const {cells,reach}=ground.far,n=cells+2*reach+1,size=n-1,heights=all.slice(nx*ny)
+    far={n,cells,reach,heights,x1:x1*size/cells,z1:z1*size/cells}
+    far.at=grid(heights,n,n,far.x1,far.z1)
+    // The fine ground passes into the wide one at its edge.
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+      const x=i*dx-x1,z=j*dz-z1,e=Math.min(1,Math.min(x1-Math.abs(x),z1-Math.abs(z))/400)
+      if(e<1){const s=e*e*(3-2*e),n=j*nx+i;start[n]=start[n]*s+far.at(Math.max(-x1+.01,Math.min(x1-.01,x)),z)*(1-s)}
+    }
+  }
+  const heights=start.slice(),near=grid(heights,nx,ny,x1,z1)
+  const at=far?(x,z)=>Math.abs(x)<x1&&Math.abs(z)<z1?near(x,z):Math.max(0,far.at(x,z)):near
+  // A hollow in a slope, as deep as y in the middle and up to y+h at its rim.
+  function carve([cx,cz],r0,r,y,h){
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+      const d=Math.hypot(i*dx-x1-cx,j*dz-z1-cz)
+      if(d<r+dx*.4)heights[j*nx+i]=Math.min(heights[j*nx+i],d<r0+dx?y:y-1.5+h*Math.max(0,(d-dx-r0)/(r-r0)))
+    }
+  }
+  function level(ring,river,fixed){
     let xa=Infinity,xb=-Infinity,za=Infinity,zb=-Infinity,sum=0,count=0
     for(const [x,z] of ring){xa=Math.min(xa,x);xb=Math.max(xb,x);za=Math.min(za,z);zb=Math.max(zb,z);sum+=at(x,z);count++}
     const cells=[],f=frame(ring)
@@ -37,19 +60,21 @@ function landscape(ground,buffer,k){
       if(Math.abs(x*f.ux+z*f.uz)<f.l/2+dx*.75&&Math.abs(z*f.ux-x*f.uz)<f.w/2+dz*.75)cells.push(j*nx+i)
       if(inside(ring,x+f.x,z+f.z)){sum+=heights[j*nx+i];count++}
     }
-    const mean=Math.max(river+3,sum/count)
+    const mean=fixed??Math.max(river+3,sum/count)
     // Water keeps its level.
     for(const c of cells)if(start[c]>river+.5)heights[c]=mean
     return mean
   }
-  return {at,level,x1,z1,dx,dz,heights,reset(){heights.set(start)}}
+  return {at,level,carve,far,x1,z1,dx,dz,heights,reset(){heights.set(start)}}
 }
 
+// rise: how many metres new buildings still stand below their place.
 // Walls, windows, arches and tiles are drawn by the graphics card from the numbers of `pattern`: across, up, and the kind.
-function material(options){
+function material(options,rise){
   const m=new T.MeshLambertMaterial({vertexColors:true,...options})
   m.onBeforeCompile=shader=>{
-    shader.vertexShader='attribute vec3 pattern;varying vec3 vPattern;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPattern=pattern;')
+    if(rise)shader.uniforms.rise=rise
+    shader.vertexShader='attribute vec3 pattern;varying vec3 vPattern;'+(rise?'uniform float rise;':'')+'\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPattern=pattern;'+(rise?'transformed.y-=rise;':''))
     shader.fragmentShader=`varying vec3 vPattern;
       float arch(vec2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:length(vec2(p.x,p.y-spring))-half_;}
       float chance(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -137,7 +162,7 @@ function material(options){
         diffuseColor.rgb=paint*k;
       }`)
   }
-  m.customProgramCacheKey=()=>'city'
+  m.customProgramCacheKey=()=>rise?'city-rising':'city'
   return m
 }
 // The ground: the sheet of the whole city, over it the sharp one. patch holds its middle, half its width, and 1 while it shows.
@@ -174,84 +199,91 @@ function geometry(mesh,keep){
   return g
 }
 
-let dialog
-/** Opens the 3D view of a city at a year. closed() runs when it closes. */
-export async function openCity(id,year,closed){
-  if(dialog)return
-  const {[id+'3d']:city}=await ({rome:()=>import('./rome3d.js')})[id]()
-  const el=dialog=document.createElement('dialog'),icon=i=>createElement(i).outerHTML
+/** The models, sights and years of a city. */
+export const cityFile=async id=>(await ({rome:()=>import('./rome3d.js'),athens:()=>import('./athens3d.js')})[id]())[id+'3d']
+/**
+ * Shows a city in 3D over the map in `host`. from is the place, scale and direction of the map, or null for the whole
+ * city; setYear(year) moves the timeline, turned(degrees) reports how far the view is turned, ready() that it stands.
+ */
+export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
+  const el=document.createElement('section'),icon=i=>createElement(i).outerHTML
   el.id='city3d'
-  el.innerHTML=`<div class="cityTop"><h1></h1><span class="spacer"></span><button class="icon" data-info aria-expanded="false">${icon(Info)}</button><button class="icon" data-close>${icon(X)}</button></div>
-    <div class="cityScene"><canvas class="cityNames"></canvas><p class="cityWait"></p>
-      <div class="citySights"></div>
-      <section class="cityCard" hidden aria-live="polite"><button class="icon" data-hide>${icon(X)}</button><h2></h2><p class="cityDates"></p><p></p><p></p></section>
-      <section class="cityAbout" hidden></section>
-      <div class="detailControls"><button data-near>${icon(Plus)}</button><button data-far>${icon(Minus)}</button><button data-north>${icon(Compass)}</button><button data-home>${icon(Scan)}</button></div></div>
-    <div class="cityTime"><output></output><input type="range" min="${city.span[0]}" max="${city.span[1]}" step="1"><div class="cityPeriods"></div></div>`
-  document.body.append(el)
-  const q=s=>el.querySelector(s),host=q('.cityScene'),names=q('.cityNames'),card=q('.cityCard'),about=q('.cityAbout'),slider=q('input'),wait=q('.cityWait')
-  let stop=()=>{},done=false
-  el.addEventListener('close',()=>{done=true;stop();stopLabels();el.remove();dialog=null;closed?.()})
+  el.innerHTML=`<div class="cityScene"><canvas class="cityNames"></canvas><p class="cityWait" role="status"></p>
+      <div class="citySights"><button class="icon" data-info aria-expanded="false">${icon(Info)}</button></div>
+      <div class="cityFoot"><section class="cityCard" hidden aria-live="polite"><button class="icon" data-hide>${icon(X)}</button><h2></h2><p class="cityDates"></p><p></p><p></p></section>
+      <p class="cityYear"></p></div>
+      <section class="cityAbout" hidden></section></div>
+    <div class="cityTime"><button class="icon" data-play></button><output></output><input type="range" min="${city.span[0]}" max="${city.span[1]}" step="1"><div class="cityPeriods"></div></div>`
+  map.append(el)
+  const q=s=>el.querySelector(s),host=q('.cityScene'),names=q('.cityNames'),card=q('.cityCard'),about=q('.cityAbout'),slider=q('input'),wait=q('.cityWait'),sights=q('.citySights'),info=q('[data-info]'),play=q('[data-play]')
+  const within=next=>Math.max(city.span[0],Math.min(city.span[1],next))||1
+  let world,later,playing,done=false,asked=year
+  year=within(year)
   // The view below has its own keys.
   el.addEventListener('keydown',e=>e.stopPropagation())
-  q('[data-close]').onclick=()=>el.close()
   q('[data-hide]').onclick=()=>{card.hidden=true}
-  q('[data-info]').onclick=e=>{about.hidden=!about.hidden;e.currentTarget.setAttribute('aria-expanded',String(!about.hidden))}
-  year=Math.max(city.span[0],Math.min(city.span[1],year??city.usual))||1
-  slider.value=year
-  let world
-  const setYear=(next,at)=>{year=next||1;slider.value=year;labels();world?.build(at)}
-  function labels(){
-    q('h1').textContent=t(city.name[0]+' in 3D',city.name[1]+' in 3D')
-    el.setAttribute('aria-label',q('h1').textContent)
+  info.onclick=()=>{about.hidden=!about.hidden;info.setAttribute('aria-expanded',String(!about.hidden))}
+  function dates(){
+    const german=Number(language==='de'),beyond=asked>city.span[1]?t(' · the 3D view ends here',' · hier endet die 3D-Ansicht'):asked<city.span[0]?t(' · the 3D view begins here',' · hier beginnt die 3D-Ansicht'):''
+    q('.cityYear').textContent=`${city.name[german]} ${t('around','um')} ${dated(year)}${beyond}`
     q('output').textContent=dated(year)
-    slider.setAttribute('aria-label',t('Year','Jahr'));slider.setAttribute('aria-valuetext',dated(year))
+    slider.value=year
+    slider.setAttribute('aria-valuetext',dated(year))
     slider.style.setProperty('--pct',(year-city.span[0])/(city.span[1]-city.span[0])*100+'%')
-    for(const [s,en,de] of [['close','Close','Schließen'],['hide','Close','Schließen'],['info','About this view','Über diese Ansicht'],['near','Zoom in','Vergrößern'],['far','Zoom out','Verkleinern'],['north','Face north','Nach Norden'],['home','Whole city','Ganze Stadt']]){const b=q(`[data-${s}]`);b.title=t(en,de);b.setAttribute('aria-label',b.title)}
-    const make=(text,action,on)=>{const b=document.createElement('button');b.textContent=text;b.onclick=action;if(on)b.setAttribute('aria-pressed','true');return b}
-    q('.cityPeriods').replaceChildren(...city.periods.map(([y,name])=>make(t(...name)+' · '+dated(y),()=>setYear(y),y===year)))
-    q('.citySights').replaceChildren(...city.sights.map(([name,lon,lat,far,turn,from=-Infinity])=>make(t(...name),()=>{
-      const go=()=>world?.look(lon,lat,far,turn)
-      if(year<from){setYear(city.usual);go()}else go()
+    ;[...q('.cityPeriods').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(city.periods[i][0]===year)))
+  }
+  const title=(b,text)=>{b.title=text;b.setAttribute('aria-label',text)}
+  const make=(text,action)=>{const b=document.createElement('button');b.textContent=text;b.onclick=action;return b}
+  function labels(){
+    el.setAttribute('aria-label',t(city.name[0]+' in 3D',city.name[1]+' in 3D'))
+    slider.setAttribute('aria-label',t('Year','Jahr'))
+    title(q('[data-hide]'),t('Close','Schließen'));title(info,t('About this view','Über diese Ansicht'))
+    title(play,playing?'Pause':t('Play the development','Entwicklung abspielen'))
+    q('.cityPeriods').replaceChildren(...city.periods.map(([y,name])=>make(t(...name)+' · '+dated(y),()=>choose(y))))
+    sights.replaceChildren(info,...city.sights.map(([name,lon,lat,far,turn,first=-Infinity])=>make(t(...name),()=>{
+      if(year<first)choose(city.usual)
+      world?.look(lon,lat,far,turn)
     })))
     wait.textContent=t('Building the city…','Die Stadt entsteht …')
-    about.innerHTML=t(`<h2>What is known, what is rebuilt</h2>
-      <p><b>Monuments</b> stand on the outlines and years of the city plan. Columns, windows, mouldings, roofs and statues follow what was usual for such a building, not a survey of each one, and one that was rebuilt often has its later form from its first year on. A card names the source of a height; heights without one are estimates from similar buildings.</p>
-      <p><b>Houses, trees and fields are invented.</b> They only show how densely the city was built. Ancient texts speak of height limits of 70 and later 60 Roman feet for blocks of flats, about 21 and 18 metres. That fewer houses stand after 410 stands for the shrinking city.</p>
-      <p><b>Ground:</b> today’s surface without its buildings, lowered in the valleys towards the ancient level. Only the Forum Boarium, about 9 metres above the sea, has a published height here. Elsewhere the ground can be several metres off.</p>`,
-      `<h2>Was bekannt ist, was ergänzt ist</h2>
-      <p><b>Bauwerke</b> stehen auf den Umrissen und Jahren des Stadtplans. Säulen, Fenster, Gesimse, Dächer und Statuen folgen dem, was bei solchen Bauten üblich war, nicht einer Aufnahme jedes einzelnen. Umgebaute Bauwerke haben oft schon ab dem ersten Jahr ihre spätere Form. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind nach ähnlichen Bauten geschätzt.</p>
-      <p><b>Häuser, Bäume und Felder sind erfunden.</b> Sie zeigen nur, wie dicht die Stadt bebaut war. Antike Texte nennen Höchstmaße von 70, später 60 römischen Fuß für Mietshäuser, etwa 21 und 18 Meter. Dass nach 410 weniger Häuser stehen, steht für die schrumpfende Stadt.</p>
-      <p><b>Gelände:</b> die heutige Oberfläche ohne ihre Gebäude, in den Tälern auf die antike Höhe zu abgesenkt. Nur das Forum Boarium hat hier eine veröffentlichte Höhe, etwa 9 Meter über dem Meer. Anderswo kann der Boden um mehrere Meter abweichen.</p>`)+
+    about.innerHTML=t(...city.about)+
       `<p>${city.sources.map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener">${name}</a>`).join(' · ')} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL)</p><p>${demCredit}</p>`
+    dates()
     world?.redraw()
   }
-  const stopLabels=onLanguage(labels)
-  let later
-  slider.oninput=()=>{
-    year=Number(slider.value)||1
-    q('output').textContent=dated(year);slider.style.setProperty('--pct',(year-city.span[0])/(city.span[1]-city.span[0])*100+'%')
-    clearTimeout(later);later=setTimeout(()=>!done&&setYear(year),160)
+  // Full screen has no timeline, so the periods play here.
+  function pause(){
+    clearInterval(playing);playing=null
+    play.replaceChildren(createElement(Play));title(play,t('Play the development','Entwicklung abspielen'))
   }
-  el.tabIndex=-1
-  el.showModal();el.focus()
-  try{
-    const [plan,buffer]=await Promise.all([read('plans/'+id),fetch('./'+city.ground.file).then(r=>{if(!r.ok)throw Error(city.ground.file);return r.arrayBuffer()})])
-    if(done)return
-    // Let the empty view appear first.
-    await new Promise(r=>setTimeout(r,30))
-    if(done)return
-    world=scene({city,items:unpack(plan.items,plan.unit),buffer,host,names,year:()=>year,show})
-    stop=()=>{clearTimeout(later);world.dispose()}
-    q('[data-near]').onclick=()=>world.zoom(1.5)
-    q('[data-far]').onclick=()=>world.zoom(1/1.5)
-    q('[data-north]').onclick=()=>world.north()
-    q('[data-home]').onclick=()=>world.home()
-    wait.hidden=true
-  }catch(e){
+  function choose(next){pause();setYear(next)}
+  function step(){
+    const next=city.periods.find(([y])=>y>year)
+    if(next)setYear(next[0])
+    if(!next||next===city.periods.at(-1))pause()
+  }
+  play.onclick=()=>{
+    if(playing)return pause()
+    playing=setInterval(step,4500)
+    play.replaceChildren(createElement(Pause));title(play,'Pause')
+    if(year>=city.periods.at(-1)[0])setYear(city.periods[0][0])
+    else step()
+  }
+  pause()
+  slider.oninput=()=>{pause();q('output').textContent=dated(Number(slider.value)||1);clearTimeout(later);later=setTimeout(()=>setYear(Number(slider.value)||1),160)}
+  labels()
+  const stopLabels=onLanguage(labels)
+  const failed=e=>{
     console.error(e)
+    el.classList.add('failed')
     wait.textContent=t('The 3D view could not be opened. It needs WebGL 2.','Die 3D-Ansicht ließ sich nicht öffnen. Sie braucht WebGL 2.')
   }
+  Promise.all([read('plans/'+id),fetch('./'+city.ground.file).then(r=>{if(!r.ok)throw Error(city.ground.file);return r.arrayBuffer()}),new Promise(r=>setTimeout(r,30))]).then(([plan,buffer])=>{
+    if(done)return
+    world=scene({city,items:unpack(plan.items,plan.unit),buffer,host,names,year:()=>year,show,from,turned})
+    wait.hidden=true
+    el.classList.add('ready')
+    ready()
+  }).catch(failed)
   function show(item){
     card.hidden=!item
     if(!item)return
@@ -267,20 +299,49 @@ export async function openCity(id,year,closed){
       }else high.append(t(`About ${metres} m high, estimated`,`Etwa ${metres} m hoch, geschätzt`))
     }
   }
-  return el
+  let building
+  return {
+    id,city,
+    get ready(){return Boolean(world)},
+    // The year of the plan, which may lie outside the years in 3D.
+    sync(next){
+      if(next===asked)return
+      asked=next
+      const before=year
+      year=within(next)
+      dates()
+      if(year===before||!world)return
+      clearTimeout(building);building=setTimeout(()=>world.build(),120)
+    },
+    has:(lon,lat)=>{const {west,south,east,north}=city.ground;return lon>west&&lon<east&&lat>south&&lat<north},
+    look:(lon,lat)=>world?.look(lon,lat,650),
+    home:()=>world?.home(),zoom:k=>world?.zoom(k),north:()=>world?.north(),
+    // Turns back to a map seen from above. then() gets its centre, pixels per metre and direction.
+    flatten(then){el.classList.add('leaving');world.flatten(then)},
+    remove(fade){
+      if(done)return
+      done=true
+      pause();clearTimeout(later);clearTimeout(building);stopLabels()
+      el.classList.remove('ready')
+      setTimeout(()=>{world?.dispose();el.remove()},fade?300:0)
+    }
+  }
 }
 
-function scene({city,items,buffer,host,names,year,show}){
+function scene({city,items,buffer,host,names,year,show,from,turned}){
   const {ground}=city,k=Math.cos((ground.south+ground.north)/360*Math.PI)*METRES,lon0=(ground.west+ground.east)/2,lat0=(ground.south+ground.north)/2
   const place=(lon,lat)=>[(lon-lon0)*k,(lat0-lat)*METRES]
   const land=landscape(ground,buffer,k),{x1,z1}=land,{nx,ny}=ground
+  const shapes={...models,...city.shapes},heart=place(...city.heart),streams=city.streams||{},green=city.country||country
   const line=numbers=>{const {points}=numbers,out=[];for(let i=0;i<points.length;i+=2)out.push(place(points[i],points[i+1]));return out}
   const ringOf=numbers=>{const r=line(numbers),a=r[0],b=r.at(-1);if(Math.hypot(a[0]-b[0],a[1]-b[1])<.2)r.pop();return r}
   for(const item of items){
     item.parts=areas(item.areas.map(ringOf).filter(r=>r.length>2));item.ways=item.lines.map(line);item.spot=place(...item.points)
-    const [kind,height,source]=city.models[item.name[0]]||usual[item.kind]||['none',0]
+    const [kind,height,source,more={}]=city.models[item.name[0]]||usual[item.kind]||['none',0]
     // A square with a colonnade in the plan gets one here too.
     item.model=item.kind==='a'&&item.parts[0]?.holes.length&&!height?{kind:'court',height:11}:{kind:item.parts.length?kind:'none',height,source}
+    item.more=more.at?{...more,centre:place(...more.at)}:more
+    if(city.groves?.test(item.name[0]))item.kind='o'
   }
   const river=items.find(i=>i.kind==='h'&&i.name[0]==='Tiber')
   const phone=Math.min(innerWidth,innerHeight)<700
@@ -290,7 +351,7 @@ function scene({city,items,buffer,host,names,year,show}){
   renderer.setClearColor(haze)
   host.prepend(canvas)
   canvas.tabIndex=0
-  const world=new T.Scene();world.fog=new T.Fog(haze,5500,19000)
+  const world=new T.Scene();world.fog=new T.Fog(haze,...city.fog||[5500,19000])
   world.add(new T.HemisphereLight('#e6effa','#a08c68',1.9))
   const sun=new T.DirectionalLight('#fff0d2',2.6),aim=new T.Vector3(-.62,.68,.46).normalize()
   sun.castShadow=true;sun.shadow.mapSize.setScalar(phone?2048:4096);sun.shadow.intensity=.75
@@ -309,12 +370,36 @@ function scene({city,items,buffer,host,names,year,show}){
   const closePaint=close.getContext('2d'),closeTexture=new T.CanvasTexture(close),patch=new T.Vector4(0,0,1,0)
   closeTexture.colorSpace=T.SRGBColorSpace;closeTexture.anisotropy=texture.anisotropy
   const floor=new T.Mesh(shape,ground_(texture,closeTexture,patch));floor.receiveShadow=true
-  const beyond=new T.Mesh(new T.RingGeometry(1,60000,48).rotateX(-Math.PI/2),new T.MeshLambertMaterial({color:country}));beyond.position.y=2
+  const beyond=new T.Mesh(new T.RingGeometry(1,60000,48).rotateX(-Math.PI/2),new T.MeshLambertMaterial({color:land.far?haze:country}));beyond.position.y=land.far?-3:2
   const stone=material({side:T.DoubleSide}),plaster=material({})
+  // What was built since the last year rises out of the ground.
+  const rise={value:0},rising=material({side:T.DoubleSide},rise),fresh=new T.Mesh(new T.BufferGeometry(),rising),freshPosts=new T.Mesh(new T.BufferGeometry(),rising)
   const monuments=new T.Mesh(new T.BufferGeometry(),stone),posts=new T.Mesh(new T.BufferGeometry(),stone),town=new T.Group()
   for(const mesh of [monuments,posts,floor])mesh.castShadow=true
-  monuments.receiveShadow=posts.receiveShadow=true
-  world.add(floor,beyond,monuments,posts,town)
+  monuments.receiveShadow=posts.receiveShadow=fresh.receiveShadow=freshPosts.receiveShadow=true
+  world.add(floor,beyond,monuments,posts,fresh,freshPosts,town)
+  const wide_=land.far&&countryside()
+  if(wide_)world.add(wide_)
+  // The hills and the sea around the city, without the part that the fine ground fills.
+  function countryside(){
+    const {n,cells,reach,heights,x1,z1}=land.far,shape=new T.PlaneGeometry(2*x1,2*z1,n-1,n-1).rotateX(-Math.PI/2),{position}=shape.attributes,ink=[],index=[],{array}=shape.index
+    for(let i=0;i<n*n;i++)position.setY(i,Math.max(0,heights[i]))
+    shape.computeVertexNormals()
+    const c=new T.Color(),plain=new T.Color(green),wood=new T.Color('#7c8a5c'),bare=new T.Color('#b3a88f'),sea=new T.Color('#3f7f92')
+    for(let i=0;i<n*n;i++){
+      const y=heights[i],steep=1-shape.attributes.normal.getY(i)
+      if(y<=0)c.copy(sea)
+      else c.copy(plain).lerp(wood,Math.min(.85,Math.max(0,(y-130)/250)+steep*2)).lerp(bare,Math.min(.7,Math.max(0,(y-500)/700)))
+      ink.push(c.r,c.g,c.b)
+    }
+    shape.setAttribute('color',new T.Float32BufferAttribute(ink,3))
+    for(let q=0;q<array.length;q+=6){
+      const i=q/6%(n-1),j=Math.floor(q/6/(n-1))
+      if(i<reach||j<reach||i>=reach+cells||j>=reach+cells)index.push(...array.slice(q,q+6))
+    }
+    shape.setIndex(index)
+    return new T.Mesh(shape,new T.MeshLambertMaterial({vertexColors:true}))
+  }
   // Where houses may stand: 1 metre in 4.
   const plot=document.createElement('canvas'),fine=4;plot.width=Math.ceil(2*x1/fine);plot.height=Math.ceil(2*z1/fine)
   const pen=plot.getContext('2d',{willReadFrequently:true})
@@ -325,7 +410,7 @@ function scene({city,items,buffer,host,names,year,show}){
   const ringsOf=item=>item.parts.flatMap(p=>[p.ring,...p.holes])
   const wide=rank=>[9,7,5.5,5][rank]||5
 
-  const cleared=city.clear.map(([from,to,ink,ring])=>[from,to,ink,ring.map(p=>place(...p))])
+  const cleared=city.clear.map(([from,to,ink,ring,trees])=>[from,to,ink,ring.map(p=>place(...p)),trees])
   const clear=()=>cleared.filter(([from,to])=>from<=year()&&(to??Infinity)>=year())
 
   // s: pixels of a metre. The sharp sheet starts at x0, z0 and gets kerbs and paving.
@@ -333,7 +418,7 @@ function scene({city,items,buffer,host,names,year,show}){
     const next=random(3),W=2*x1*s,H=2*z1*s
     const fill=(rings,ink,alpha=1)=>{trace(paint,s,rings);paint.globalAlpha=alpha;paint.fillStyle=ink;paint.fill('evenodd');paint.globalAlpha=1}
     paint.setTransform(1,0,0,1,-(x0+x1)*s,-(z0+z1)*s)
-    paint.fillStyle=country;paint.fillRect(0,0,W,H)
+    paint.fillStyle=green;paint.fillRect(0,0,W,H)
     // Fields and pastures.
     for(let i=0;i<900;i++){
       paint.save();paint.translate(next()*W,next()*H);paint.rotate(Math.floor(next()*3)*.5+.2)
@@ -347,6 +432,7 @@ function scene({city,items,buffer,host,names,year,show}){
     for(const item of now)if(item.kind==='o'){fill(ringsOf(item),'#7f9a58');trace(paint,s,ringsOf(item));paint.strokeStyle='#b8a878';paint.lineWidth=3*s;paint.stroke()}
     if(river){fill(ringsOf(river),colours.water);trace(paint,s,ringsOf(river));paint.strokeStyle='#8d8a5e';paint.lineWidth=5*s;paint.stroke()}
     for(const item of now)if(item.kind==='h'&&item!==river)fill(ringsOf(item),colours.water)
+    for(const item of now)if(item.kind==='q'&&streams[item.name[0]]){const w=streams[item.name[0]];line_(item.ways,'#8d8a5e',w+5);line_(item.ways,'#6d9190',w)}
     const roads=now.filter(i=>i.kind==='r'&&!i.bridge)
     for(const item of roads)line_(item.ways,'#9a8963',wide(item.rank)+(near?1.6:2.5))
     // Raised walks on both sides of a roadway of dark stone. From afar both blend into one tone.
@@ -384,7 +470,7 @@ function scene({city,items,buffer,host,names,year,show}){
     // The edge fades into the country beyond.
     for(const [a,b,c,d] of [[0,0,1,0],[1,0,0,0],[0,0,0,1],[0,1,0,0]]){
       const e=700*s,g=paint.createLinearGradient(a?W:0,b?H:0,a?W-e:c?e:0,b?H-e:d?e:0)
-      g.addColorStop(0,country);g.addColorStop(1,country+'00');paint.fillStyle=g;paint.fillRect(0,0,W,H)
+      g.addColorStop(0,green);g.addColorStop(1,green+'00');paint.fillStyle=g;paint.fillRect(0,0,W,H)
     }
   }
   // Draws the sharp sheet again when the view has moved to another part or scale.
@@ -401,33 +487,39 @@ function scene({city,items,buffer,host,names,year,show}){
   }
 
   // touch: which triangles belong to which monument
-  let shown=[],marks=[],touch=[]
+  let shown=[],marks=[],touch=[],built_,climb,news=new Set()
   function build(){
     const began=performance.now()
-    const y0=year(),now=items.filter(i=>stands(i.row,y0)),mesh=new Mesh(),lift=city.river
-    mesh.posts=new Mesh()
+    const y0=year(),now=items.filter(i=>stands(i.row,y0)),mesh=new Mesh(),lift=city.river??-10,late=new Mesh()
+    mesh.posts=new Mesh();late.posts=new Mesh()
+    // Going forward in time, what is new gets a list of its own.
+    news=new Set(built_<y0?now.filter(i=>!standing.includes(i)&&!standing.some(o=>o.name[0]&&o.name[0]===i.name[0])):[]);built_=y0
+    const into=item=>news.has(item)?late:mesh
     for(const item of now)item.bridge=item.kind==='r'&&/^Pons /.test(item.name[0])
-    const grounds=now.filter(i=>i.kind==='g'),town_=grounds.at(-1)?.parts[0]?.ring
+    const grounds=now.filter(i=>i.kind==='g'),town_=(grounds.filter(g=>g.parts[0]&&inside(g.parts[0].ring,...heart)).at(-1)||grounds.at(-1))?.parts[0]?.ring
     land.reset()
     // Large sites are levelled first, so that a temple stands on the terrace of its court.
     const built=now.filter(i=>i.parts.length&&!'ghoij'.includes(i.kind)&&i.model.kind!=='none')
     const size=i=>Math.abs(area(i.parts[0].ring))
     built.sort((a,b)=>size(b)-size(a))
     for(const item of built){
-      const {kind}=item.model
+      const {kind}=item.model,{r,r0,base}=item.more
+      if(item.more.keep||kind==='rampart')continue
+      if(r0){land.carve(item.more.centre,r0,r,base,item.model.height);continue}
       // Parts far from each other, as four temples in a row, share one level.
-      const levels=item.parts.map(p=>land.level(p.ring,lift))
+      const levels=item.parts.map(p=>land.level(p.ring,lift,base))
       item.base=kind==='camp'?levels[0]:Math.max(...levels.slice(0,1))
     }
-    for(const item of built)item.base=Math.max(lift+2,land.at(frame(item.parts[0].ring).x,frame(item.parts[0].ring).z))
+    for(const item of built)item.base=item.more.base??Math.max(lift+2,land.at(frame(item.parts[0].ring).x,frame(item.parts[0].ring).z))
     const front=/Venus Genetrix|Magna Mater/
     for(const item of built){
-      const {kind,height}=item.model,o={paved:item.kind==='a',green:/Elagabalus|Sun/.test(item.name[0])}
+      const {kind,height}=item.model,o={ground:land.at,year:y0,spot:item.spot,...item.more,paved:item.kind==='a',green:/Elagabalus|Sun/.test(item.name[0])}
       if(kind==='circus'&&item.name[0]==='Circus Maximus')o.obelisks=[...y0>=-10?[[.02,24]]:[],...y0>=357?[[-.1,32]]:[]]
       if(kind==='circus'&&/Stadium|Naumachia/.test(item.name[0]))o.spina=false
       if(kind==='arena')o.rank=0
       item.top=item.base+height
-      mesh.part(item,()=>models[kind](mesh,item.parts,height,item.base,o))
+      const list=into(item)
+      list.part(item,()=>shapes[kind](list,item.parts,height,item.base,o))
     }
     const walls=now.filter(i=>i.kind==='w'),nearest=([x,z])=>{
       let best,far=130
@@ -435,20 +527,21 @@ function scene({city,items,buffer,host,names,year,show}){
       return best
     }
     for(const item of walls){
-      const raised=city.walls.raised,[h,source]=city.walls[item.name[0]]||city.walls.default,high=!city.walls[item.name[0]]&&y0>=raised[0]?raised[1]:h
-      item.model={kind:'wall',height:high,source:source}
-      mesh.part(item,()=>{for(const way of item.ways)wall(mesh,way,high,land.at,city.walls[item.name[0]]?'stone':'brick',city.walls[item.name[0]]?0:29.6,place(12.487,41.893))})
+      const {raised}=city.walls,own=city.walls[item.name[0]],[h,source,ink,towers]=own||city.walls.default,high=!own&&raised&&y0>=raised[0]?raised[1]:h,list=into(item)
+      item.model={kind:'wall',height:high,source}
+      list.part(item,()=>{for(const way of item.ways)wall(list,way,high,land.at,ink,towers,heart)})
     }
     for(const item of now){
-      if(item.kind==='x'&&/^Porta/.test(item.name[0])&&(!item.parts.length||item.model.kind==='gate')){
+      const list=into(item)
+      if(item.kind==='x'&&city.gates.test(item.name[0])&&(!item.parts.length||item.model.kind==='gate')){
         const p=nearest(item.spot)
         if(!p)continue
         const base=land.at(p[0],p[1]);item.top=base+15;item.model={kind:'none',height:15}
-        mesh.part(item,()=>models.gate(mesh,[],15,base,{direction:[p[2],p[3]],at:[p[0],p[1]]}))
+        list.part(item,()=>models.gate(list,[],15,base,{direction:[p[2],p[3]],at:[p[0],p[1]],square:city.squareGates}))
       }else if(item.kind==='q'){
-        const h=city.arcades[item.name[0]]||(!item.name[0]&&city.arcades['Aqua Claudia'])
-        if(h){item.model={kind:'arcade',height:h};mesh.part(item,()=>{for(const way of item.ways)aqueduct(mesh,way,h,land.at)})}
-      }else if(item.bridge)mesh.part(item,()=>{for(const way of item.ways)item.top=bridge(mesh,way,lift,land.at,item.name[0]==='Pons Sublicius')+2})
+        const h=city.arcades?.[item.name[0]]||(!item.name[0]&&city.arcades?.['Aqua Claudia'])
+        if(h){item.model={kind:'arcade',height:h};list.part(item,()=>{for(const way of item.ways)aqueduct(list,way,h,land.at)})}
+      }else if(item.bridge)list.part(item,()=>{for(const way of item.ways)item.top=bridge(list,way,lift,land.at,item.name[0]==='Pons Sublicius')+2})
     }
 
     /* Houses, first as a map of what is free. */
@@ -470,23 +563,20 @@ function scene({city,items,buffer,host,names,year,show}){
     const spot=(x,z)=>{const i=Math.floor((x+x1)*f),j=Math.floor((z+z1)*f);return i<0||j<0||i>=plot.width||j>=plot.height?-1:j*plot.width+i}
     const free_=(x,z)=>{const i=spot(x,z);return i>=0&&open[i]===1}
     const take=r=>{for(let a=-r.l/2;a<=r.l/2;a+=2.5)for(let b=-r.w/2;b<=r.w/2;b+=2.5){const i=spot(r.x+a*r.ux-b*r.uz,r.z+a*r.uz+b*r.ux);if(i>=0)open[i]=0}}
-    const huts=y0<-600,[cx,cz]=place(12.487,41.8935),streets=now.filter(i=>i.kind==='r'&&!i.bridge).flatMap(i=>i.ways)
-    // Low houses at first; blocks of flats near the centre later.
-    const middle=huts?3.4:y0<-300?5.5:y0<-60?9.5:y0<64?13:15.5
-    const tall=(x,z)=>huts?middle:Math.max(5.5,middle*(1.12-Math.hypot(x-cx,z-cz)/4200))
+    const {kind:style,share,tall:high}=city.houses(y0),[cx,cz]=heart,streets=now.filter(i=>i.kind==='r'&&!i.bridge).flatMap(i=>i.ways)
+    const tall=(x,z)=>high(Math.hypot(x-cx,z-cz))
     let list=[],bounds
     if(town_){
       bounds=[Infinity,Infinity,-Infinity,-Infinity];for(const [x,z] of town_)bounds=[Math.min(bounds[0],x),Math.min(bounds[1],z),Math.max(bounds[2],x),Math.max(bounds[3],z)]
-      const share=huts?.3:y0<-378?.6:y0<=410?.97:Math.max(.25,.97-(y0-410)/230*.75)
-      list=houses({box:bounds,free:free_,take,streets,tall,kind:huts?'huts':'town',share})
+      list=houses({box:bounds,free:free_,take,streets,tall,kind:style,share})
     }
     // In squares of 700 metres, so that those outside the view are skipped and distant ones stay simple.
     const squares=new Map(),square=(x,z)=>{const i=Math.floor(x/700),j=Math.floor(z/700),key=i+','+j;if(!squares.has(key))squares.set(key,{x:(i+.5)*700,z:(j+.5)*700,houses:[],trees:[]});return squares.get(key)}
     for(const h of list)square(h.x,h.z).houses.push(h)
-    const next=random(11),gardens=now.filter(i=>i.kind==='o'),wet=ringsOf(river)
+    const next=random(11),gardens=now.filter(i=>i.kind==='o'),wet=river?ringsOf(river):[[]]
     const plant=(x,z,h)=>square(x,z).trees.push([x,z,land.at(x,z)-.3,h,next()])
     for(const item of gardens){const a=frame(item.parts[0].ring);for(let i=0;i<a.l*a.w/260;i++){const x=a.x+(next()-.5)*a.l*1.1,z=a.z+(next()-.5)*a.l*1.1;if(inside(item.parts[0].ring,x,z))plant(x,z,7+next()*8)}}
-    for(const [,,ink,ring] of clear())if(ink==='#b5b184'){const a=frame(ring);for(let i=0;i<420;i++){const x=a.x+(next()-.5)*a.l,z=a.z+(next()-.5)*a.l;if(inside(ring,x,z)&&!built.some(b=>{const f=frame(b.parts[0].ring);return Math.abs((x-f.x)*f.ux+(z-f.z)*f.uz)<f.l/2+5&&Math.abs((z-f.z)*f.ux-(x-f.x)*f.uz)<f.w/2+5}))plant(x,z,6+next()*8)}}
+    for(const [,,ink,ring,trees=420] of clear())if(ink==='#b5b184'){const a=frame(ring);for(let i=0;i<trees;i++){const x=a.x+(next()-.5)*a.l,z=a.z+(next()-.5)*a.l;if(inside(ring,x,z)&&!built.some(b=>{const f=frame(b.parts[0].ring);return Math.abs((x-f.x)*f.ux+(z-f.z)*f.uz)<f.l/2+5&&Math.abs((z-f.z)*f.ux-(x-f.x)*f.uz)<f.w/2+5}))plant(x,z,6+next()*8)}}
     for(const item of now)if(item.kind==='m'&&item.parts[0]?.holes.length){
       const hole=item.parts[0].holes[0],a=frame(hole),b=item.parts[1]&&frame(item.parts[1].ring)
       for(let i=0;i<a.l*a.w/900;i++){
@@ -501,13 +591,16 @@ function scene({city,items,buffer,host,names,year,show}){
       plant(x,z,h)
     }
     const swap=(object,made)=>{object.geometry.dispose();object.geometry=made}
-    swap(monuments,geometry(mesh,true));touch=mesh.parts;swap(posts,geometry(mesh.posts))
+    swap(monuments,geometry(mesh,true));touch=[[monuments,mesh.parts],[fresh,late.parts]];swap(posts,geometry(mesh.posts))
+    swap(fresh,geometry(late,true));swap(freshPosts,geometry(late.posts));fresh.visible=late.count>0
+    rise.value=0;cancelAnimationFrame(climb)
+    if(late.count&&!matchMedia('(prefers-reduced-motion:reduce)').matches)grow(depth(late))
     clearTown()
     // near: 0 for the distance, 1 for phones, 2 for everything.
     blocks=[...squares.values()].map(q=>{
       const make=near=>{
         const part=new Mesh()
-        for(const h of q.houses)house(part,h,land.at,huts,near)
+        for(const h of q.houses)house(part,h,land.at,style,near)
         for(const t of q.trees)tree(part,...t,near)
         const m=new T.Mesh(geometry(part),plaster);m.castShadow=m.receiveShadow=true;town.add(m)
         return m
@@ -517,7 +610,7 @@ function scene({city,items,buffer,host,names,year,show}){
     const position=shape.attributes.position
     for(let i=0;i<position.count;i++){
       const x=position.getX(i),z=position.getZ(i),edge=Math.min(1,Math.min(x1-Math.abs(x),z1-Math.abs(z))/600)
-      position.setY(i,2.1+(land.heights[i]-2.1)*(edge*edge*(3-2*edge)))
+      position.setY(i,land.far?land.heights[i]:2.1+(land.heights[i]-2.1)*(edge*edge*(3-2*edge)))
     }
     position.needsUpdate=true;shape.computeVertexNormals();shape.computeBoundingSphere()
     standing=now;settled=town_
@@ -526,6 +619,25 @@ function scene({city,items,buffer,host,names,year,show}){
     host.dataset.houses=list.length
     shade(true);redraw()
     performance.measure('city',{start:began})
+  }
+
+  // How far the new buildings have to rise: as much as the tallest of them stands above the ground.
+  function depth(list){
+    let most=0
+    for(const m of [list,list.posts])for(let i=0;i<m.count;i+=3)most=Math.max(most,m.at[i*3+1]-land.at(m.at[i*3],m.at[i*3+2]))
+    return most+2
+  }
+  function grow(deep){
+    const start=performance.now()
+    fresh.castShadow=freshPosts.castShadow=false
+    const step=now=>{
+      const p=Math.min(1,Math.max(0,now-start)/1300)
+      rise.value=deep*(1-p)**3
+      if(p<1)climb=requestAnimationFrame(step)
+      else{fresh.castShadow=freshPosts.castShadow=true;renderer.shadowMap.needsUpdate=true}
+      redraw()
+    }
+    rise.value=deep;climb=requestAnimationFrame(step)
   }
 
   /* Houses near the camera get their details, one square a frame. Those left behind lose them. */
@@ -545,7 +657,7 @@ function scene({city,items,buffer,host,names,year,show}){
     }
     // Columns are too thin to be seen from far away.
     const thin=camera.position.distanceTo(controls.target)<(phone?1700:3000)
-    if(posts.visible!==thin){posts.visible=thin;made=true}
+    if(posts.visible!==thin){posts.visible=freshPosts.visible=thin;made=true}
     if(made)renderer.shadowMap.needsUpdate=true
     return wanting
   }
@@ -573,14 +685,14 @@ function scene({city,items,buffer,host,names,year,show}){
     const list=[]
     for(const item of shown){
       const district=item.kind==='j',lines='rwq'.includes(item.kind)
-      if(district?far<900:lines&&(far>1500||item.kind==='q'&&item.model.kind!=='arcade'))continue
+      if(district?far<900:lines&&(far>1500||item.kind==='q'&&item.model.kind!=='arcade'&&!streams[item.name[0]]))continue
       const [x,z]=item.spot,y=item.top??land.at(x,z)
       const away=Math.hypot(x-camera.position.x,y-camera.position.y,z-camera.position.z)
-      if(!district&&away>[14000,4200,1900,900,500,300][item.rank])continue
+      if(!district&&away>[14000,4200,1900,900,500,300][item.rank]&&!(news.has(item)&&item.rank<3&&away<9000))continue
       if(!item.top&&!district&&!lines&&item.model.kind==='none')continue
       v.set(x,y+(district?14:3),z).project(camera)
       if(v.z>1||Math.abs(v.x)>1||Math.abs(v.y)>1)continue
-      list.push([item,(v.x+1)*w/2,(1-v.y)*h/2,item.rank*2500+away+(district?1500:0)])
+      list.push([item,(v.x+1)*w/2,(1-v.y)*h/2,item.rank*2500+away+(district?1500:0)-(news.has(item)?9000:0)])
     }
     list.sort((a,b)=>a[3]-b[3])
     for(const [item,x,y] of list){
@@ -589,10 +701,10 @@ function scene({city,items,buffer,host,names,year,show}){
       const size=district?14:item.rank===0?13.5:12
       ctx.font=`${district?'italic 600':item.rank<2?700:500} ${size}px Georgia,"Times New Roman",serif`
       const wide_=ctx.measureText(text).width,up=district?0:16,box=[x-wide_/2-4,y-up-size*.8,x+wide_/2+4,y-up+size*.8]
-      if(box[0]<2||box[2]>w-2||box[1]<52||box[3]>h-2||!free(boxes,box))continue
+      if(box[0]<2||box[2]>w-2||box[1]<48||box[3]>h-2||!free(boxes,box))continue
       boxes.push(box);said.add(text)
       if(!district){ctx.strokeStyle='#33211a99';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y-up+size*.7);ctx.lineTo(x,y);ctx.stroke()}
-      write(ctx,text,x-wide_/2,y-up,district?'#5b3416':'#2b1c14','#fdf8ebdd',3.5)
+      write(ctx,text,x-wide_/2,y-up,news.has(item)?'#9a3412':district?'#5b3416':'#2b1c14','#fdf8ebdd',3.5)
       marks.push([box,item])
     }
   }
@@ -618,6 +730,8 @@ function scene({city,items,buffer,host,names,year,show}){
     })
   }
   let holding=false
+  // The direction of the look, clockwise from north.
+  const heading=()=>{const {x,z}=camera.position.clone().sub(controls.target);return Math.atan2(-x,z)}
   controls.addEventListener('change',()=>{
     if(holding)return
     holding=true
@@ -630,6 +744,7 @@ function scene({city,items,buffer,host,names,year,show}){
     if(camera.position.y<floor_){camera.position.y=floor_;camera.lookAt(target)}
     holding=false
     camera.near=Math.max(2,camera.position.distanceTo(target)/60);camera.updateProjectionMatrix()
+    turned(-heading()*180/Math.PI)
     redraw()
     clearTimeout(settle);settle=setTimeout(()=>{if(coarse){coarse=false;renderer.setPixelRatio(sharp())}shade();sharpen();redraw()},140)
   })
@@ -639,14 +754,15 @@ function scene({city,items,buffer,host,names,year,show}){
     controls.update()
   }
   let flight
-  function fly(to,from=[controls.target.clone(),camera.position.clone()]){
+  function fly(to,then,from=[controls.target.clone(),camera.position.clone()]){
     cancelAnimationFrame(flight)
-    if(matchMedia('(prefers-reduced-motion:reduce)').matches){controls.target.copy(to[0]);camera.position.copy(to[1]);controls.update();return}
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){controls.target.copy(to[0]);camera.position.copy(to[1]);controls.update();then?.();return}
     const start=performance.now()
     const step=now=>{
       const p=Math.min(1,(now-start)/900),e=p*p*(3-2*p)
       controls.target.lerpVectors(from[0],to[0],e);camera.position.lerpVectors(from[1],to[1],e);controls.update()
       if(p<1)flight=requestAnimationFrame(step)
+      else then?.()
     }
     flight=requestAnimationFrame(step)
   }
@@ -657,7 +773,9 @@ function scene({city,items,buffer,host,names,year,show}){
     const l=far*Math.max(1,Math.min(1.7,1.15/camera.aspect))
     return [target,target.clone().add(new T.Vector3(-Math.sin(a)*Math.sin(down)*l,Math.cos(down)*l,Math.cos(a)*Math.sin(down)*l))]
   }
-  const look=(...where)=>fly(goal(...where)),start=()=>city.sights[0].slice(1)
+  // A sight may say how low the look is, from 0 straight down to 1.5 along the ground.
+  const tilt=(lon,lat)=>city.sights.find(s=>s[1]===lon&&s[2]===lat)?.[6]
+  const look=(lon,lat,far,turn=heading()*180/Math.PI)=>fly(goal(lon,lat,far,turn,tilt(lon,lat))),start=()=>city.sights[0].slice(1,5)
   trackpad(canvas,{zoom,rotate:deg=>{controls.rotateLeft(-deg*Math.PI/180);controls.update()},swipe:(dx,dy)=>{controls.rotateLeft(dx*Math.PI/h);controls.rotateUp(dy*Math.PI/h);controls.update()}})
   canvas.addEventListener('keydown',e=>{
     const [turn,tip]={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key]||[]
@@ -675,8 +793,15 @@ function scene({city,items,buffer,host,names,year,show}){
     if(named)return show(named[1])
     const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(x/w*2-1,1-y/h*2),camera)
     // Only the corners are still in memory.
-    const solid=new T.Mesh(new T.BufferGeometry(),stone);solid.geometry.setAttribute('position',monuments.geometry.attributes.position);solid.geometry.boundingSphere=monuments.geometry.boundingSphere
-    const [hit]=ray.intersectObject(solid),item=hit&&touch.find(([a,b])=>hit.faceIndex>=a&&hit.faceIndex<b)?.[2]
+    let first
+    for(const [mesh,parts] of touch){
+      const {position}=mesh.geometry.attributes
+      if(!position?.count)continue
+      const solid=new T.Mesh(new T.BufferGeometry(),stone);solid.geometry.setAttribute('position',position);solid.geometry.boundingSphere=mesh.geometry.boundingSphere
+      const [hit]=ray.intersectObject(solid)
+      if(hit&&(!first||hit.distance<first.distance))first={distance:hit.distance,item:parts.find(([a,b])=>hit.faceIndex>=a&&hit.faceIndex<b)?.[2]}
+    }
+    const item=first?.item
     show(item?.name[0]?item:null)
   })
   function resize(){
@@ -692,15 +817,28 @@ function scene({city,items,buffer,host,names,year,show}){
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true})
   canvas.addEventListener('webglcontextrestored',()=>{lost=false;build()})
   resize()
-  const [target,position]=goal(...start());controls.target.copy(target);camera.position.copy(position);controls.update()
+  // The height from which the ground has as many pixels per metre as the map, and back.
+  const reach=2*Math.tan(camera.fov*Math.PI/360),above=(x,z,away,a)=>{
+    const target=new T.Vector3(x,land.at(x,z)+6,z)
+    return [target,target.clone().add(new T.Vector3(-Math.sin(a)*Math.sin(.02)*away,Math.cos(.02)*away,Math.cos(a)*Math.sin(.02)*away))]
+  }
+  const away=from&&h/reach/from.scale
+  const [target,position]=from?above(...place(from.lon,from.lat),away,-from.turned*Math.PI/180):goal(...start(),tilt(...start()));controls.target.copy(target);camera.position.copy(position);controls.update()
   build()
+  // The tilted view goes closer than the map. The way back undoes this, so that a mere look leaves the map as it was.
+  const nearer=from?Math.min(.8,start()[2]/away):.8
+  if(from)look(from.lon,from.lat,away*nearer,-from.turned)
   return {build,look,zoom,redraw,home:()=>look(...start()),
     north(){const away=camera.position.clone().sub(controls.target),flat=Math.hypot(away.x,away.z);fly([controls.target.clone(),controls.target.clone().add(new T.Vector3(0,away.y,flat))])},
+    flatten(then){
+      const {x,z}=controls.target,away=camera.position.distanceTo(controls.target)/nearer/Math.max(1,Math.min(1.7,1.15/camera.aspect)),a=heading()
+      fly(above(x,z,Math.min(controls.maxDistance,away),a),()=>then({lon:lon0+x/k,lat:lat0-z/METRES,scale:h/reach/away,turned:-a*180/Math.PI}))
+    },
     dispose(){
-      observer.disconnect();cancelAnimationFrame(pending);cancelAnimationFrame(flight);clearTimeout(settle);lost=true
-      controls.dispose();texture.dispose();closeTexture.dispose();shape.dispose();monuments.geometry.dispose();posts.geometry.dispose();beyond.geometry.dispose()
+      observer.disconnect();cancelAnimationFrame(pending);cancelAnimationFrame(flight);cancelAnimationFrame(climb);clearTimeout(settle);lost=true
+      controls.dispose();texture.dispose();closeTexture.dispose();shape.dispose();monuments.geometry.dispose();posts.geometry.dispose();beyond.geometry.dispose();fresh.geometry.dispose();freshPosts.geometry.dispose();wide_?.geometry.dispose();wide_?.material.dispose()
       clearTown()
-      for(const m of [stone,plaster,floor.material,beyond.material])m.dispose()
+      for(const m of [stone,rising,plaster,floor.material,beyond.material])m.dispose()
       sun.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss()
       sheet.width=close.width=plot.width=0
     }}

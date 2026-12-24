@@ -26,7 +26,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
-<p><strong>City plans.</strong> Ancient Rome, Athens, Sparta, Carthage, Neapolis, Syracuse, Akragas, Paestum and nine more Greek cities of Italy, Olympia, Delphi, Alexandria, Babylon, Constantinople, Jerusalem, crusader Acre, Tyre and Krak des Chevaliers, Teotihuacan, Tenochtitlan, Cusco, Machu Picchu and the cities of the Maya, and London, Paris, Berlin, Vienna, Prague, Amsterdam, Beijing and more from their beginnings to today, and Stonehenge stone by stone. Walls, streets and temples appear and vanish with the timeline. <a href="https://h3pdesign.github.io/MapHistory/#rome-3d">Rome also opens in 3D</a>, from its first huts to the end of antiquity.</p>
+<p><strong>City plans.</strong> Ancient Rome, Athens, Sparta, Carthage, Neapolis, Syracuse, Akragas, Paestum and nine more Greek cities of Italy, Olympia, Delphi, Alexandria, Babylon, Constantinople, Jerusalem, crusader Acre, Tyre and Krak des Chevaliers, Teotihuacan, Tenochtitlan, Cusco, Machu Picchu and the cities of the Maya, and London, Paris, Berlin, Vienna, Prague, Amsterdam, Beijing and more from their beginnings to today, and Stonehenge stone by stone. Walls, streets and temples appear and vanish with the timeline. <a href="https://h3pdesign.github.io/MapHistory/#rome-3d">Rome</a> and <a href="https://h3pdesign.github.io/MapHistory/#athens-3d">Athens</a> also open in 3D, and grow through antiquity with a play button.</p>
 </td>
 </tr>
 <tr>
@@ -42,7 +42,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <tr>
 <td valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#austerlitz-3d"><img src="docs/images/austerlitz.webp" alt="The battle of Austerlitz on 3D terrain with French and Allied units"></a>
-<p><strong>Napoleonic battles.</strong> Nine battles from Marengo to Waterloo, played phase by phase on printed plans and 3D terrain.</p>
+<p><strong>Napoleonic battles.</strong> Ten battles from Marengo to Waterloo, played phase by phase on printed plans and 3D terrain, with <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> as a 3D sea battle of 73 ships.</p>
 </td>
 <td valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#maps"><img src="docs/images/aarhus.webp" alt="A map of Aarhus from around 1900 laid over 3D terrain"></a>

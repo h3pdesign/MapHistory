@@ -174,8 +174,10 @@ async function planGrid({file,nx,ny,width,depth}){
   return [{nx,ny,min,max,depth},levels(smooth({values,nx,ny}),min,max)]
 }
 await copy('waterloo.jpg','battle-waterloo.jpg')
-await save('battles',battles.map(({id,year,...b})=>({id,year,...b})))
-for(const {id} of battles){
+// The TV app has no sea view yet.
+const onLand=battles.filter(b=>!b.sea)
+await save('battles',onLand.map(({id,year,...b})=>({id,year,...b})))
+for(const {id} of onLand){
   const data=await loadBattle(id),{phases,units,records,clashes,sectors,joins,barrages,plan}=data
   const say=text=>[text,data.de?.[text]||de[text]||text]
   const image=id==='waterloo'?'battle-waterloo.jpg':id+'.webp'

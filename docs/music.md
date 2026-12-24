@@ -35,14 +35,14 @@ The music follows the region and the visible years in **History of the World**, 
 | Ein feste Burg | 1529 to 1700 | Old notes | Hymn by Martin Luther, about 1529, in the setting by Johann Sebastian Bach from cantata 80. Played by computer from the notes. |
 | Trio sonata in F, Grave | 1610 to 1740 | Old notes | Arcangelo Corelli, opus 3 no. 1, 1689. Played by computer from the notes. |
 | Staten Island Hornpipe | 1500 to 1850 | Old notes | Sailors’ dance from Aird’s Airs, Glasgow, about 1782. Transcribed by Jack Campin. Played by computer from the notes. [Source](http://www.campin.me.uk/) |
-| A Favourite Highland Air | 1600 to 1850 | Old notes | From Aird’s Airs, Glasgow, about 1788. Transcribed by Jack Campin. Played by computer from the notes. [Source](http://www.campin.me.uk/) |
+| A Favourite Highland Air | 1600 to 1850 | Old notes | From Aird’s Airs, Glasgow, late 18th century. Transcribed by Jack Campin. Played by computer from the notes. [Source](http://www.campin.me.uk/) |
 | Hohenfriedberger Marsch | 1740 to 1918 | Recording | Ascribed to Frederick the Great. Victor Military Band, 1923. Library of Congress. [Source](https://www.loc.gov/item/jukebox-66875/) |
 | String quartet “The Hunt” | 1740 to 1799 | Old notes | Wolfgang Amadeus Mozart, KV 458, first movement, 1784. Played by computer from the notes. |
 | The White Cockade | 1763 to 1815 | Old notes | Tune for fife and drum, from Aird’s Airs, Glasgow, about 1782. Transcribed by Jack Campin. Played by computer from the notes. [Source](http://www.campin.me.uk/) |
 | The British Grenadiers | 1740 to 1830 | Recording | Traditional march. US Army Strings, 2007. Public domain in the US. [Source](https://commons.wikimedia.org/wiki/File:British_Grenadiers.ogg) |
 | La Marseillaise | 1789 to 1815 | Recording | Claude Joseph Rouget de Lisle, 1792. Columbia Military Band, 1914. Library of Congress. [Source](https://www.loc.gov/item/jukebox-650330/) |
 | String quartet in C, Andante | 1795 to 1830 | Old notes | Ludwig van Beethoven, opus 59 no. 3, second movement, 1806. Written for the Russian ambassador in Vienna. Played by computer from the notes. |
-| Spanish Dance | 1492 to 1850 | Old notes | From Aird’s Airs, Glasgow, about 1796, here for guitar. Transcribed by Jack Campin. Played by computer from the notes. [Source](http://www.campin.me.uk/) |
+| Spanish Dance | 1492 to 1850 | Old notes | From Aird’s Airs, Glasgow, late 18th century, here for guitar. Transcribed by Jack Campin. Played by computer from the notes. [Source](http://www.campin.me.uk/) |
 | Mazurka in C sharp minor | 1830 to 1890 | Old notes | Frédéric Chopin, opus 6 no. 2, about 1830. Played by computer from the notes. |
 | Rule, Britannia! | 1740 to 1947 | Recording | Thomas Arne, 1740. Prince’s Military Band, 1910. Library of Congress. [Source](https://www.loc.gov/item/jukebox-645323/) |
 | Scotch bagpipe medley | 1700 to 1950 | Recording | Lovat Bagpipe Band of New York, 1915. Library of Congress. [Source](https://www.loc.gov/item/jukebox-15540/) |

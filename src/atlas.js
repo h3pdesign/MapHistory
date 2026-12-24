@@ -14,7 +14,7 @@ import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sail
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
-import {openRelief,plans} from './plans.js'
+import {cities,plans} from './plans.js'
 import {aqueducts} from './aqueducts.js'
 import {roads} from './roads.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
@@ -103,7 +103,7 @@ export function createAtlas(){
         <button id="dismiss" aria-label="Eintrag schließen"></button>
         <div class="placePicker"></div><div class="placeBody"></div>
       </article>
-      <div class="atlasZoom card"><button id="cityRelief" hidden>3D</button><button id="expandAtlas"></button>
+      <div class="atlasZoom card"><div id="cityRelief" role="group" hidden><button data-flat>2D</button><button data-solid>3D</button></div><button id="expandAtlas"></button>
         <button id="near" aria-label="Vergrößern"></button>
         <button id="far" aria-label="Verkleinern"></button>
         <button id="home" aria-label="Gesamtansicht"></button>
@@ -236,7 +236,7 @@ export function createAtlas(){
     box.replaceChildren()
     box.hidden=!key
     if(!key)return
-    const api={setYears:chronicle.setYears,years:chronicle.years,camera:historyCamera,home:chronicle.home,showRoutes:chronicle.showRoutes,showRoads:chronicle.showRoads}
+    const api={setYears:chronicle.setYears,years:chronicle.years,camera:historyCamera,home:chronicle.home,showRoutes:chronicle.showRoutes,showRoads:chronicle.showRoads,openRelief}
     // The plans keep their place while a map renews its own controls.
     const own=Object.assign(document.createElement('div'),{className:'mapControls'})
     ground.controls(box,api,charts[selectedChart])
@@ -246,14 +246,80 @@ export function createAtlas(){
     if(layer.controls)box.append(own)
     box.hidden=!box.childElementCount
   }
-  // The plan in view can open in 3D.
+  // The plan in view can change to 3D and back.
+  let solid=null,reliefAsked=0
+  const reliefSwitch=get('cityRelief'),[flatCity,solidCity]=reliefSwitch.children
   function offerRelief(city){
-    const button=get('cityRelief')
-    button.hidden=!city
-    if(!city)return
-    button.title=language==='de'?'Stadt in 3D zeigen':'Show the city in 3D'
-    button.setAttribute('aria-label',button.title)
-    button.onclick=()=>openRelief(city,city.year)
+    reliefSwitch.hidden=!city&&!solid
+    if(reliefSwitch.hidden)return
+    reliefSwitch.setAttribute('aria-label',language==='de'?'Ansicht der Stadt':'View of the city')
+    flatCity.title=language==='de'?'Stadtplan von oben':'City plan from above'
+    solidCity.title=language==='de'?'Stadt in 3D zeigen':'Show the city in 3D'
+    flatCity.setAttribute('aria-pressed',String(!solid))
+    solidCity.setAttribute('aria-pressed',String(Boolean(solid)))
+    flatCity.onclick=()=>closeRelief()
+    if(city)solidCity.onclick=()=>openRelief(city,true)
+  }
+  // The address leads back to the city in 3D; the Mac app keeps its own.
+  const link=hash=>{if(!window.webkit?.messageHandlers?.mapHistory)history.replaceState(null,'',hash)}
+  // Pixels per metre at the centre of the map.
+  function mapScale(){
+    render()
+    const [a,b]=[scene.projection([lon,lat]),scene.projection([lon,lat+.001])]
+    return Math.hypot(a[0]-b[0],a[1]-b[1])/111.195
+  }
+  // here is true if the view starts where the map is, otherwise it shows the whole city.
+  async function openRelief({id},here=false){
+    if(solid?.id===id)return here?undefined:solid.home()
+    closeRelief(true)
+    const asked=reliefAsked,plan=cities.find(c=>c.id===id),{cityFile,openCity}=await import('./cityView.js'),city=await cityFile(id)
+    if(asked!==reliefAsked||!historical)return
+    cancelFlight()
+    cancelAnimationFrame(righting)
+    hideEntry()
+    if(!here){[lon,lat,zoom]=plan.view;turnTo(0)}
+    // The timeline goes to a time that the city has in 3D.
+    chronicle.limitStages(city.span)
+    const year=ground.yearOf(plan,chronicle.years())
+    if(year===null||year<city.span[0]||year>city.span[1])chronicle.setYears(...city.span)
+    const scale=mapScale()
+    solid=openCity({host,id,city,year:ground.yearOf(plan,chronicle.years())??plan.usual,from:here?{lon,lat,scale,turned}:null,
+      setYear:year=>chronicle.setYears(Math.max(city.span[0],year-25)||1,year),turned:showTurn,ready:draw})
+    solid.plan=plan
+    host.classList.add('solid')
+    link('#'+id+'-3d')
+    draw()
+  }
+  // The flat plan comes back where the 3D view was, or at once where the map moves elsewhere.
+  function closeRelief(now=false){
+    reliefAsked++
+    if(!solid)return
+    const view=solid
+    function leave(){
+      solid=null
+      host.classList.remove('solid')
+      if(location.hash==='#'+view.id+'-3d')link('#history')
+      chronicle.limitStages(null)
+      draw()
+    }
+    if(now||!view.ready){leave();view.remove();turnTo(turned);return}
+    view.flatten(eye=>{
+      if(solid!==view)return
+      leave()
+      ;({lon,lat}=eye)
+      turnTo(eye.turned)
+      zoom=clamp(zoom*eye.scale/mapScale(),1,closest(lon,lat))
+      draw()
+      view.remove(true)
+    })
+  }
+  // While a city stands in 3D over the map, the timeline still chooses its year.
+  function followRelief(){
+    offerRelief(solid.plan)
+    chronicle.offerStages(solid.plan)
+    const year=ground.yearOf(solid.plan,chronicle.years())
+    if(year===null)closeRelief()
+    else solid.sync(year)
   }
   const chartChoice=get('chartChoice')
   // Code and data of a drawn map arrive with its first use.
@@ -376,6 +442,9 @@ export function createAtlas(){
   // Centred on a pole, half of the flat map would be empty.
   const flatLat=(y,k)=>globe||k>=5?y:clamp(y,-58,58)
   function historyCamera(x,y,k){
+    // A place in the city that stands in 3D is shown there.
+    if(solid?.ready&&solid.has(x,y)&&k>=solid.plan.view[2]*.5)return k>solid.plan.view[2]*1.5?solid.look(x,y):solid.home()
+    closeRelief(true)
     cancelFlight()
     y=flatLat(y,k)
     if(!Number.isFinite(lon)||!historical||matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -399,9 +468,12 @@ export function createAtlas(){
   let righting
   function turnTo(degrees){
     turned=((degrees+180)%360+360)%360-180
-    northUp.disabled=!turned
-    northUp.style.setProperty('--turned',turned+'deg')
+    showTurn(turned)
     draw()
+  }
+  function showTurn(degrees){
+    northUp.disabled=Math.abs(degrees)<.5
+    northUp.style.setProperty('--turned',degrees+'deg')
   }
   function turnBy(degrees){
     cancelAnimationFrame(righting)
@@ -409,6 +481,7 @@ export function createAtlas(){
     turnTo(turned+degrees)
   }
   northUp.onclick=()=>{
+    if(solid)return solid.north()
     cancelAnimationFrame(righting)
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return turnTo(0)
     const start=performance.now(),from=turned
@@ -433,9 +506,11 @@ export function createAtlas(){
         towns:()=>scene.towns,
         stage:ground.setStage,
         async play(id){const row=await findExpedition(id);if(row)playArchive([row])},
-        open:openExpedition
+        open:openExpedition,
+        relief:openRelief
       })
     }
+    closeRelief(true)
     endTrip()
     hideEntry()
     active=null
@@ -490,6 +565,7 @@ export function createAtlas(){
     frame=0
     const w=canvas.clientWidth,h=canvas.clientHeight
     if(!w||!h||!data)return
+    if(solid?.ready)return followRelief()
     const dpr=Math.min(devicePixelRatio,2)
     if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
       canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
@@ -801,6 +877,7 @@ export function createAtlas(){
   get('dismiss').onclick=()=>{hideEntry();canvas.focus();draw()}
   el.addEventListener('cancel',e=>{
     if(el.classList.contains('immersive')){e.preventDefault();fullscreen(false)}
+    else if(solid){e.preventDefault();closeRelief()}
     else if(pinned){e.preventDefault();hideEntry()}
   })
   function overview(id){
@@ -1269,6 +1346,7 @@ export function createAtlas(){
     draw()
   }
   function changeProjection(isGlobe){
+    closeRelief(true)
     const changed=isGlobe!==globe
     globe=isGlobe
     get('mapTilt').hidden=globe
@@ -1285,6 +1363,7 @@ export function createAtlas(){
   get('globe').onclick=()=>changeProjection(true)
   get('world').onclick=()=>changeProjection(false)
   get('home').onclick=()=>{
+    if(solid)return solid.home()
     northUp.click()
     if(historical)return chronicle.home()
     if(!tour)return overview()
@@ -1295,7 +1374,7 @@ export function createAtlas(){
   select.onchange=()=>select.value==='-1'?overview():focus(stops[+select.value])
   get('next').onclick=()=>focus(stops[stops.indexOf(active)+1])
   get('previous').onclick=()=>focus(stops[stops.indexOf(active)-1])
-  function magnify(k){if(!pinned)hideEntry();zoom=clamp(zoom*k,1,historical?closest(lon,lat):80);draw()}
+  function magnify(k){if(solid)return solid.zoom(k);if(!pinned)hideEntry();zoom=clamp(zoom*k,1,historical?closest(lon,lat):80);draw()}
   get('near').onclick=()=>magnify(1.5)
   get('far').onclick=()=>magnify(1/1.5)
   trackpad(canvas,{
@@ -1513,7 +1592,7 @@ export function createAtlas(){
   return {
     get visible(){return el.open},
     close:()=>el.close(),
-    openExpedition,
+    openExpedition,openRelief,
     async open(historyMode=false){
       el.showModal()
       if(!data){

@@ -165,3 +165,28 @@
 .phaseList time{flex:none}
 .tonePicker{white-space:nowrap}
 .battlePanel .tonePicker{margin-bottom:10px}
+/* Battles at sea */
+.atSea .field:not(.reliefField) .detailScene{background:#b9cdd0}
+.atSea #battleMode{white-space:nowrap}
+.atSea .formations .hull{stroke:#fff;stroke-width:.7}
+.atSea .formations .masts{fill:none;stroke:#fffc;stroke-width:.7}
+.atSea .formations .struck .hull,.atSea .battleKey .struck .hull{fill:#f3ecd9;stroke:currentColor;stroke-width:1.3}
+.atSea .formations .struck .masts,.atSea .battleKey .struck .masts{stroke:currentColor}
+.atSea .formations [role=button]{filter:none;stroke:none}
+.atSea .formations :is(.tracked,[role=button]:is(:focus,:hover)) .hull{stroke:#ffcf3f;stroke-width:1.6}
+.atSea .formations .badgeBody>rect{width:26px;height:16px;x:-13px;y:-8px}
+.atSea .formations .flags,.overSea .unitBadge{display:none}
+.atSea .formations .shipName{font:650 12px var(--sans,system-ui);font-style:normal;fill:#1d2b2f;stroke:#ffffffd9;pointer-events:none}
+.atSea .overSea .shipName{fill:#fff;stroke:#10212bb8;pointer-events:all}
+.atSea .fire path{stroke-width:1.6;opacity:.7}
+.atSea .fire path:nth-of-type(2){stroke-width:1;stroke-dasharray:3 3}
+.atSea .fire circle{r:2.2px;stroke-width:.8}
+.atSea .marches path{stroke-width:1.6;stroke-dasharray:3 3}
+.atSea .battleKey .hull{fill:#33505a}
+.atSea .battleKey .masts{fill:none;stroke:#fff;stroke-width:.7}
+.atSea .reliefField{background:#8ea7b3}
+.reliefTools #seaLook{width:auto;max-width:190px}
+.reliefTools button{width:28px;height:28px;border-radius:6px}
+.reliefTools button svg{width:16px;height:16px}
+.reliefTools button[aria-pressed=true]{background:var(--accent);color:#fff}
+@media(max-width:850px){.atSea .reliefTools{gap:6px;padding:4px 6px}.atSea .reliefTools label span{display:none}.reliefTools #seaLook{max-width:118px}.atSea .reliefField [role=button]>g{transform:none}}
