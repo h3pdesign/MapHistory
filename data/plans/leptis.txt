@@ -1,0 +1,49 @@
+# Leptis Magna. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+g|9|-600||~|-||poly:14.2938,32.6398 14.2950,32.6400 14.2968,32.6398 14.2966,32.6386 14.2955,32.6380 14.2940,32.6385
+g|9|-10||~|-||poly:14.2895,32.6402 14.2935,32.6403 14.2968,32.6398 14.2966,32.6386 14.2945,32.6374 14.2925,32.6362 14.2908,32.6368 14.2890,32.6385
+g|9|110||~|-||poly:14.2872,32.6410 14.2935,32.6403 14.2968,32.6398 14.2975,32.6384 14.2962,32.6374 14.2948,32.6362 14.2935,32.6342 14.2905,32.6338 14.2880,32.6345 14.2858,32.6365 14.2852,32.6382
+w|1|300||~|Late Roman wall|Spätrömische Mauer|line:14.2872,32.6410 14.2866,32.6397 14.2862,32.6386 14.2858,32.6380 14.2858,32.6365 14.2880,32.6345 14.2905,32.6338 14.2935,32.6342 14.2948,32.6362 14.2965,32.6371
+w|2|535|||Byzantine wall|Byzantinische Mauer|walls:Byzantine wall
+# The harbour has silted up
+h|0|60||~|Harbour|Hafen|poly:14.2972,32.6388 14.2982,32.6399 14.3008,32.6400 14.3016,32.6399 14.3016,32.6385 14.3009,32.6384 14.3005,32.6368 14.2988,32.6367 14.2974,32.6378
+h|2|||?|Wadi Lebda|Wadi Lebda|way:14.2925,32.6315 14.2938,32.6340 14.2955,32.6360 14.2972,32.6374 14.2982,32.6382,28
+x|0|210||~|Lighthouse|Leuchtturm|rect:14.3013,32.6402,21,21,20
+x|1|210||~|Harbour warehouses|Hafenspeicher|at:14.3009,32.6374
+t|2|205||~|Temple of Jupiter Dolichenus|Tempel des Jupiter Dolichenus|at:14.2975,32.6369
+t|1|94||~|Flavian temple|Flavischer Tempel|at:14.2962,32.6384
+# Streets
+r|0|-10|||Via Trionfale (Cardo)|Via Trionfale (Cardo)|road:Via Trionfale
+r|0|110|||Decumanus|Decumanus|road:Decumanus
+r|0|210|||Colonnaded street|Säulenstraße|road:Via Colonnata
+# Old Forum
+a|0|-10|||Old Forum|Altes Forum|osm:Old Forum
+t|0|14|||Temple of Rome and Augustus|Tempel der Roma und des Augustus|osm:Roma & Augustus temple
+t|1|-10|||Temple of Liber Pater|Tempel des Liber Pater|osm:Liber Pater temple
+t|1|5|||Temple of Hercules|Tempel des Herkules|osm:Hercules Temple
+x|1|50|||Old Basilica|Alte Basilika|osm:Old Basilica
+x|2|100|||Curia|Curia|osm:Curia
+t|2|540|||Church on the Old Forum|Kirche am Alten Forum|osm:Old Forum Church
+t|1|180|||Serapeum|Serapeum|osm:Serapaeum
+# Market and theatre
+x|0|-8|||Market|Markt|osm:الأسواق الرومانية
+s|0|2|||Theatre|Theater|osm:مسرح لبدة
+x|1|12||~|Chalcidicum|Chalcidicum|rect:14.29105,32.63780,68,44,142
+x|2|35||~|Arch of Tiberius|Tiberiusbogen|rect:14.29137,32.63725,10,5,52
+x|1|110||~|Arch of Trajan|Trajansbogen|rect:14.29105,32.63760,12,12,52
+t|2|110|||Temple of an unknown god|Tempel einer unbekannten Gottheit|osm:Leptis Magna, Temple to unknown divinity on the Decumanus
+# The city of Septimius Severus
+x|0|203|||Arch of Septimius Severus|Bogen des Septimius Severus|osm:Arch of Septimius Severus
+a|0|216|||Forum of Severus|Severisches Forum|osm:Forum of Severus
+x|0|216|||Basilica of Severus|Severische Basilika|osm:Basilica of Severus
+t|2|216||~|Temple of the Severan family|Tempel der Severer|rect:14.29295,32.63678,40,26,58
+x|1|211||~|Great Nymphaeum|Großes Nymphäum|rect:14.29282,32.63572,46,18,40
+m|0|126|||Baths of Hadrian|Hadriansthermen|osm:Hadrian's Baths
+x|1|126||~|Exercise ground (palaestra)|Übungsplatz (Palästra)|oval:14.29165,32.63562,96,44,82,74,26
+x|0|173|||Arch of Marcus Aurelius|Bogen des Marc Aurel|osm:Arch of Marcus Aurelius
+m|0|180|||Hunting Baths|Jagdthermen|osm:Leptis Magna, Hunting Baths
+# East of the city
+s|0|56||~|Amphitheatre|Amphitheater|oval:14.30946,32.63232,121,100,100,57,47
+s|0|162||~|Circus|Circus|poly:14.308350,32.634127 14.308012,32.633363 14.309141,32.633027 14.312254,32.632088 14.312441,32.632084 14.312619,32.632133 14.312767,32.632229 14.312869,32.632361 14.312912,32.632500 14.312903,32.632642 14.312843,32.632776 14.312738,32.632888 14.312597,32.632968 14.308497,32.634091
+z|9||||||poly:14.2855,32.6378 14.2875,32.6410 14.2968,32.6402 14.2985,32.6375 14.2985,32.6365 14.2940,32.6352 14.2918,32.6343 14.2885,32.6352
+z|9|210|||||poly:14.2998,32.6360 14.3018,32.6360 14.3018,32.6387 14.2998,32.6387

@@ -18,7 +18,10 @@
 .hero dt{font-size:13px;color:#c9d8d5}
 .hero dd{margin:0;font-size:21px;font-weight:640;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
 .sectionCards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;padding:34px 0 30px}
-.sectionCards section{grid-column:span 3;display:flex;flex-direction:column;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sectionCards section{grid-column:span 2;display:flex;flex-direction:column;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+/* History lists every map and keeps growing, so it has a row of its own and never stretches another card. */
+.sectionCards .history{grid-column:1/-1}
+.history .cover{height:200px}
 .sectionCards .research{grid-column:1/-1;flex-direction:row}
 .research .cover{flex:0 0 38%;height:auto}
 .research .cover img{object-position:50% 45%}
@@ -37,10 +40,12 @@
 #start h2 a:hover svg{transform:translateX(3px)}
 .about p{margin:7px 0 16px;font-size:13.5px;line-height:1.55;color:var(--muted)}
 .about h3{margin:0;padding-top:13px;border-top:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted)}
-.about ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin:5px 0 12px;padding:0;list-style:none}
+.about ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin:5px 0 12px;padding:0;list-style:none}
 .about p+ul{padding-top:9px;border-top:1px solid var(--line)}
 .about ul:last-child{margin-bottom:0}
-.maps ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.history ul{grid-template-columns:repeat(6,minmax(0,1fr))}
+.expeditions ul:last-child,.research ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.maps ul{grid-template-columns:minmax(0,1fr)}
 .about li a{display:block;padding:6px 0;font-size:13.5px;font-weight:550;line-height:1.35;text-decoration:none}
 .about li a:hover{text-decoration:underline;text-underline-offset:3px}
 .about li b{margin-right:3px;font-weight:450;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -49,7 +54,14 @@
 #start footer strong{color:var(--text);font-weight:600}
 #start footer span{margin-right:auto}
 #start a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
-@media(min-width:1001px){.history ul:last-child{grid-template-columns:repeat(5,minmax(0,1fr))}.expeditions ul:last-child{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){
+  .sectionCards section{grid-column:span 3}
+  .sectionCards .expeditions{grid-column:1/-1;flex-direction:row}
+  .expeditions .cover{flex:0 0 38%;height:auto}
+  .expeditions .about{flex:1}
+  .history ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .history ul:last-child{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
 @media(max-width:700px){
   #start .wrap{width:calc(100% - 32px)}
   .hero{background-image:linear-gradient(#0c2b32e8,#0c2b32c4),url(/start/header.webp)}
@@ -59,9 +71,9 @@
   .hero dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
   .hero dd{font-size:17px}
   .sectionCards{display:flex;flex-direction:column;gap:16px;padding-top:20px}
-  .sectionCards .research{flex-direction:column}
-  .cover,.research .cover{flex:none;height:120px}
+  .sectionCards .research,.sectionCards .expeditions{flex-direction:column}
+  .cover,.history .cover,.research .cover,.expeditions .cover{flex:none;height:120px}
   .about,.research .about{padding:17px 16px}
-  .about ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about ul,.about ul:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about li a{padding:9px 0}
 }

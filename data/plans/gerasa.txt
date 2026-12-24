@@ -1,0 +1,44 @@
+# Gerasa (Jerash). scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+g|9|-170|59|?|-||poly:35.8890,32.2762 35.8915,32.2762 35.8925,32.2790 35.8915,32.2800 35.8895,32.2790 35.8885,32.2772
+g|9|60||~|-||poly:35.8946,32.2846 35.8920,32.2850 35.8900,32.2849 35.8889,32.2841 35.8876,32.2828 35.8874,32.2809 35.8873,32.2797 35.8869,32.2788 35.8880,32.2774 35.8890,32.2763 35.8897,32.2762 35.8911,32.2765 35.8935,32.2763 35.8960,32.2772 35.8982,32.2790 35.8990,32.2812 35.8982,32.2834 35.8962,32.2846
+h|0|||~|River Chrysorrhoas|Fluss Chrysorrhoas|way:35.8965,32.2890 35.8957,32.2850 35.8951,32.2825 35.8943,32.2806 35.8934,32.2790 35.8930,32.2775 35.8934,32.2760 35.8938,32.2750 35.8935,32.2735 35.8940,32.2726 35.8945,32.2710,12
+w|0|300||~|City wall|Stadtmauer|line:35.8946,32.2845 35.8920,32.2850 35.8900,32.2849 35.8889,32.2841 35.8876,32.2828 35.8874,32.2809 35.8873,32.2797 35.8869,32.2788 35.8880,32.2774 35.8890,32.2763 35.8897,32.2762 35.8911,32.2765 35.8930,32.2763
+w|9|300||?|-||line:35.8930,32.2763 35.8960,32.2772 35.8982,32.2790 35.8990,32.2812 35.8982,32.2834 35.8962,32.2846 35.8946,32.2845
+x|0|130|||South Gate|Südtor|osm:The South Gate and the City Wall
+x|0|115|||North Gate|Nordtor|osm:North gate
+x|0|130|||Arch of Hadrian|Hadriansbogen|osm:Hadrian's Arch
+# Streets
+r|0|60||~|Cardo maximus||way:35.89112,32.27820 35.89465,32.28450,12
+r|0|60||~|South decumanus|Süddecumanus|way:35.88990,32.28000 35.89255,32.27895,9
+r|1|60||~|North decumanus|Norddecumanus|way:35.89185,32.28318 35.89420,32.28228,9
+x|1|130|||South Tetrapylon|Südliches Tetrapylon|at:35.89166,32.27951
+x|1|165|||North Tetrapylon|Nördliches Tetrapylon|osm:The North Tetrapylon
+x|1|130|||South Bridge|Südbrücke|way:35.89262,32.27892 35.89345,32.27860,8
+x|9|60|||-||at:35.89277,32.28155+at:35.89241,32.28092+at:35.89134,32.27847+at:35.89100,32.27961+at:35.89081,32.27961+at:35.89268,32.28289+at:35.89268,32.28279+at:35.89246,32.28072+at:35.89270,32.28096+at:35.89325,32.28217+at:35.89390,32.28334+at:35.89377,32.28291+at:35.89287,32.28148
+a|0|60||~|Oval Plaza|Ovales Forum|oval:35.89070,32.27750,95,80,20
+x|9|60|||-||at:35.89040,32.27770+at:35.89113,32.27749
+# Buildings
+t|0|162|||Temple of Zeus|Zeustempel|osm:Upper Temple of Zeus
+t|1|27||~|Lower terrace of Zeus|Untere Terrasse des Zeus|rect:35.89045,32.27680,95,45,56
+s|0|90|||South Theatre|Südtheater|osm:South Theatre
+s|0|165|||North Theatre|Nordtheater|osm:North Theatre
+t|0|150|||Temple of Artemis|Artemistempel|osm:The Temple of Artemis
+x|1|150||~|Precinct of Artemis|Hof des Artemistempels|court:35.89105,32.28182,161,121,116,10
+x|1|150||~|Propylaea of Artemis|Propyläen der Artemis|rect:35.89235,32.28128,42,20,116
+a|1|130|||Macellum|Macellum|osm:Agora (Macellum)
+x|0|191|||Nymphaeum|Nymphäum|osm:Nymphaeum
+m|0|150||~|West Baths|Westthermen|rect:35.89400,32.28175,70,50,25
+m|0|180|||East Baths|Ostthermen|osm:Ostbäder
+s|0|210|390|~|Hippodrome|Hippodrom|circus:35.89080,32.27380,262,68,350
+# Churches
+t|0|365|||Cathedral|Kathedrale|at:35.89202,32.28042
+t|1|496|||Church of Saint Theodore|Theodorskirche|osm:Church of St. Theodore
+m|2|454|||Baths of Placcus|Bad des Placcus|osm:The Baths of Placcus
+t|2|531|||Church of Saint John the Baptist|Johanneskirche|osm:Church of St. John the Baptist
+t|2|533|||Church of Saints Cosmas and Damian|Kirche der Heiligen Cosmas und Damian|osm:Church of St Cosmos & St Damianus
+t|2|540|||Church of Saints Peter and Paul|Kirche der Heiligen Petrus und Paulus|osm:Church of St Peter & St Paul
+t|3|570|||Mortuary Church|Grabkirche|osm:Mortuary Church
+t|2|559|||Church of Bishop Isaiah|Kirche des Bischofs Jesaja|osm:Church of Bishop Isaiah
+b|1|660|||Umayyad houses|Umayyadische Häuser|osm:Umayyad Houses
+z|9||||||poly:35.8905,32.2766 35.8925,32.2790 35.8946,32.2843 35.8925,32.2845 35.8900,32.2800 35.8890,32.2770

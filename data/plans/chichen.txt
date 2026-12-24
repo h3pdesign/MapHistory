@@ -1,0 +1,42 @@
+# Chichén Itzá. scripts/plans.py describes the columns.
+# Dates follow Volta and Braswell 2014, who weigh inscriptions and radiocarbon dates; other scholars place the Castillo and its terrace up to a century earlier.
+g|9|750|||-||round:-88.5752,20.6815 -88.5740,20.6765 -88.5700,20.6765 -88.5660,20.6795 -88.5638,20.6810 -88.5645,20.6845 -88.5660,20.6862 -88.5712,20.6862 -88.5735,20.6840
+a|1|900||~|Great Terrace|Große Terrasse|poly:-88.5711,20.6852 -88.5695,20.6855 -88.5663,20.6846 -88.5652,20.6826 -88.5655,20.6810 -88.5675,20.6806 -88.5700,20.6815 -88.5712,20.6828
+h|0||||Sacred Cenote|Heiliger Cenote|basin:Cenote Sagrado
+h|1||||Xtoloc Cenote|Cenote Xtoloc|basin:Xtoloc Cenote
+r|0|900||~|Sacbe to the Sacred Cenote|Sacbé zum Heiligen Cenote|line:-88.5683,20.6848 -88.5681,20.6872
+r|1|998||~|Sacbe of the Osario|Sacbé des Osario|line:-88.5703,20.6812 -88.5689,20.6808
+r|1|880||~|Sacbe to the south|Sacbé nach Süden|line:-88.5700,20.6815 -88.5706,20.6806 -88.5710,20.6798
+# The old centre in the south
+b|0|880|||Nunnery (Las Monjas)|Nonnenkloster (Las Monjas)|with:-88.57127,20.67816
+x|2|880|||The Church (La Iglesia)|Die Kirche (La Iglesia)|at:-88.57077,20.67820
+b|1|880|||Akab Dzib|Akab Dzib|at:-88.56964,20.67825
+b|1|871|||Red House (Casa Colorada)|Rotes Haus (Casa Colorada)|with:-88.57153,20.68015
+b|2|870|||House of the Deer|Haus des Hirsches|at:-88.57201,20.68052
+x|3|870|||Central altar|Zentralaltar|at:-88.57201,20.68012
+x|0|906|||El Caracol, observatory|El Caracol, Sternwarte|with:-88.57073,20.67927,2000
+t|2|950|||Temple of the Wall Panels|Tempel der Tafeln|at:-88.57063,20.67859
+b|3|850|||House of the Metates|Haus der Metates|at:-88.57122,20.68105
+n|0|998|||Osario, High Priest's Grave|Osario, Grab des Hohenpriesters|with:-88.57082,20.68141
+x|3|998|||Round platform|Runde Plattform|at:-88.57051,20.68130
+x|3|998|||Venus Platform of the Osario|Venusplattform des Osario|at:-88.57041,20.68125
+n|3|998|||Platform of the Tombs|Plattform der Gräber|at:-88.57029,20.68121
+t|2|998|||Xtoloc Temple|Xtoloc-Tempel|at:-88.56877,20.68080
+j|2|870||?|Old Chichén: Initial Series Group|Alt-Chichén: Gruppe der Initialserie|l:-88.57216,20.67096
+b|3|870||~|-||at:-88.57216,20.67096+at:-88.57180,20.67128+at:-88.57251,20.67182+at:-88.57261,20.67085
+# The Great Terrace
+t|0|900|949|~|Castillo, inner pyramid|Castillo, innere Pyramide|rect:-88.56864,20.68299,33,33,21
+t|0|950|||Castillo, Temple of Kukulkan|Castillo, Tempel des Kukulkan|at:-88.56864,20.68299
+s|0|1000|||Great Ball Court|Großer Ballspielplatz|at:-88.57022,20.68456+rect:-88.57050,20.68460,95,8,17
+t|2|1000|||North Temple, of the Bearded Man|Nordtempel, des Bärtigen Mannes|at:-88.56959,20.68494
+t|2|1000|||South Temple|Südtempel|at:-88.57034,20.68383
+t|1|1000|||Temple of the Jaguars|Tempel der Jaguare|at:-88.56989,20.68451
+x|1|1000|||Tzompantli, skull rack|Tzompantli, Schädelgerüst|at:-88.56938,20.68432
+x|2|1000|||Platform of the Eagles and Jaguars|Plattform der Adler und Jaguare|at:-88.56933,20.68404
+x|1|1000|||Venus Platform|Venusplattform|at:-88.56831,20.68399
+t|0|1000|||Temple of the Warriors|Tempel der Krieger|with:-88.56711,20.68314
+t|1|1000|||Temple of the Large Tables|Tempel der Großen Tische|at:-88.56708,20.68371
+x|0|1000|||Group of the Thousand Columns|Gruppe der Tausend Säulen|osm:Grupo de las Mil Columnas
+x|1|1050|||El Mercado|El Mercado|at:-88.56707,20.68093
+m|2|1050|||Steam bath|Dampfbad|at:-88.56592,20.68128
+z|9|870|||||poly:-88.5726,20.6816 -88.5722,20.6795 -88.5710,20.6794 -88.5710,20.6816

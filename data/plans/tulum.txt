@@ -1,0 +1,21 @@
+# Tulum, Maya Zamá. scripts/plans.py describes the columns.
+g|9|1200|||-||poly:-87.43095,20.21330 -87.42935,20.21272 -87.42870,20.21440 -87.42815,20.21490 -87.42800,20.21535 -87.42800,20.21600 -87.42805,20.21618 -87.42950,20.21668
+h|0||||Caribbean Sea|Karibisches Meer|sea:
+w|0|1250|||City wall|Stadtmauer|wall:-87.43095,20.21330+wall:-87.42850,20.21640
+f|2|1250|||Watchtower|Wachturm|at:-87.43082,20.21327
+t|0|1200|||Castillo|Castillo|with:-87.42892,20.21464
+t|0|1400|||Temple of the Frescoes|Tempel der Fresken|at:-87.42961,20.21476
+t|2|1250|||Temple of the Initial Series|Tempel der Initialserie|at:-87.42901,20.21443
+t|0|1300|||Temple of the Wind God|Tempel des Windgottes|at:-87.42826,20.21550
+b|1|1300|||House of the Halach Uinic|Haus des Halach Uinic|at:-87.42930,20.21528
+b|1|1300|||House of the Columns|Haus der Säulen|at:-87.42943,20.21494
+b|2|1300|||House of the Chultun|Haus des Chultún|at:-87.42980,20.21484
+b|2|1300|||House of the Cenote|Haus des Cenote|at:-87.42831,20.21618
+b|2|1300|||House of the Northwest|Nordwesthaus|at:-87.42894,20.21619
+x|3|1300|||Great Platform|Große Plattform|at:-87.42899,20.21605
+x|3|1300|||Dance platform|Tanzplattform|at:-87.42917,20.21470
+n|3|1300|||Burial platform|Grabplattform|at:-87.42965,20.21453
+t|3|1300|||Temple of the Sea|Tempel des Meeres|at:-87.42929,20.21319
+t|3|1300|||Southern temple|Südlicher Tempel|at:-87.42961,20.21391
+b|2|1300|||Southern palaces|Südliche Paläste|at:-87.42944,20.21334
+z|9|1300|||||poly:-87.43075,20.21335 -87.42940,20.21290 -87.42800,20.21530 -87.42810,20.21610 -87.42952,20.21655

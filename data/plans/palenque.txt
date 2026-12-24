@@ -1,0 +1,31 @@
+# Palenque, Maya Lakamha'. scripts/plans.py describes the columns.
+# The centre was larger than shown; the edge follows the known groups
+g|9|431|||-||round:-92.0505,17.4852 -92.0490,17.4835 -92.0470,17.4826 -92.0472,17.4808 -92.0455,17.4804 -92.0440,17.4818 -92.0435,17.4840 -92.0418,17.4852 -92.0418,17.4869 -92.0440,17.4870 -92.0468,17.4866
+h|1||||Otulum|Otulum|basin:Otulum
+q|2|650||~|Vaulted aqueduct|Überwölbter Aquädukt|line:-92.0460,17.4836 -92.0456,17.4841 -92.0453,17.4846
+a|1|650||~|Great Plaza|Großer Platz|poly:-92.0474,17.4841 -92.0465,17.4838 -92.0467,17.4847 -92.0468,17.4850 -92.0463,17.4852 -92.0478,17.4849
+b|0|600|653|~|Palace, early buildings|Palast, frühe Bauten|at:-92.04619,17.48408,3000
+b|0|654|||Palace|Palast|with:-92.04619,17.48408,3000
+n|0|683|||Temple of the Inscriptions, tomb of Pakal|Tempel der Inschriften, Grab Pakals|with:-92.04695,17.48361
+n|1|675|||Temple XIII, tomb of the Red Queen|Tempel XIII, Grab der Roten Königin|with:-92.04727,17.48373
+t|2|650|||Temple of the Skull (XII)|Tempel des Schädels (XII)|with:-92.04775,17.48400
+t|3|650|||Temple XII-A|Tempel XII-A|with:-92.04750,17.48387
+t|0|692|||Temple of the Cross|Kreuztempel|with:-92.04523,17.48292
+t|0|692|||Temple of the Sun|Sonnentempel|with:-92.04589,17.48286
+t|0|692|||Temple of the Foliated Cross|Tempel des Blattkreuzes|with:-92.04514,17.48233
+t|2|705|||Temple XIV|Tempel XIV|at:-92.04577,17.48301
+t|3|705|||Temple XV|Tempel XV|at:-92.04565,17.48316
+t|2|700|||Temple XVII, of the Warriors|Tempel XVII, der Krieger|at:-92.04562,17.48191
+t|1|734|||Temple XIX|Tempel XIX|at:-92.04603,17.48127
+t|2|500|||Temple XX|Tempel XX|at:-92.04628,17.48175
+t|2|736|||Temple XXI|Tempel XXI|at:-92.04612,17.48223
+t|1|640|||Temple of the Count|Tempel des Grafen|with:-92.04562,17.48558
+t|1|650|||North Group|Nordgruppe|with:-92.04512,17.48573
+t|2|650|||Temple X|Tempel X|at:-92.04619,17.48536
+s|1|600|||Ball court|Ballspielplatz|at:-92.04527,17.48496
+b|1|750|||Group C|Gruppe C|at:-92.04433,17.48553+at:-92.04416,17.48541+at:-92.04403,17.48541+at:-92.04389,17.48543+at:-92.04419,17.48564+at:-92.04434,17.48564
+b|1|770||~|Group B|Gruppe B|at:-92.04277,17.48566
+b|2|770||~|Group of the Bats|Gruppe der Fledermäuse|at:-92.04263,17.48623
+b|2|770||~|Group I|Gruppe I|at:-92.04403,17.48615
+b|2|770||~|Group II|Gruppe II|at:-92.04430,17.48631
+z|9|600|||||poly:-92.0466,17.4855 -92.0445,17.4850 -92.0446,17.4847 -92.0468,17.4847

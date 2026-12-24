@@ -24,7 +24,7 @@ x|2|-1470|||Eighth pylon|Achter Pylon|at:32.65764,25.71705
 x|2|-1450|||Seventh pylon|Siebter Pylon|at:32.65787,25.71744
 t|1|-1450||~|Akhmenu, festival hall of Thutmose III|Achmenu, Festhalle Thutmosis’ III.|rect:32.65966,25.71768,80,38,27
 t|3|-1450|||Temple of Ptah|Ptah-Tempel|at:32.65966,25.71964
-h|1|-1450|||Sacred lake|Heiliger See|at:32.65870,25.71680
+h|1|-1450|||Sacred lake|Heiliger See|lake:32.65870,25.71680
 x|3|-1420|||Edifice of Amenhotep II|Bau Amenophis’ II.|at:32.65748,25.71579
 x|2|-1370|||Third pylon|Dritter Pylon|at:32.65833,25.71862
 t|2|-1349|-1316|?|Gem-pa-Aten, sun temple of Akhenaten|Gem-pa-Aton, Sonnentempel Echnatons|court:32.66330,25.71790,200,130,117,8
@@ -46,7 +46,7 @@ t|2|-370|||Temple of Opet|Opet-Tempel|at:32.65533,25.71670
 # Karnak, precincts of Mut and Montu
 w|2|-370||~|Precinct of Mut|Bezirk der Mut|line:32.6547,25.7130 32.6533,25.7107 32.6552,25.7091 32.6572,25.7122 32.6547,25.7130
 t|1|-1470||~|Temple of Mut|Tempel der Mut|rect:32.65550,25.71205,100,45,20
-h|2|-1470|||Lake Isheru|Ischeru-See|at:32.65495,25.71126
+h|2|-1470|||Lake Isheru|Ischeru-See|lake:32.65495,25.71126
 t|2|-1380||?|Precinct of Montu|Bezirk des Month|rect:32.65970,25.72075,150,150,27
 # Avenues of sphinxes and Luxor
 r|1|-370|||Avenue of sphinxes|Sphingenallee|line:32.64022,25.70075 32.64535,25.70541 32.64832,25.70812 32.65161,25.71113 32.65420,25.71350
