@@ -28,9 +28,12 @@ test('every played campaign has moments in order and ships that sail at a possib
     }
   }
 })
-test('events of the hunt for the Bismarck offer to play it',async()=>{
+test('events of the Bismarck and the Titanic offer to play their voyages',async()=>{
   const {pages}=await read('history/manifest'),rows=(await Promise.all(pages.map((_,i)=>read('history/index-'+i)))).flat()
   const found=rows.filter(voyageOf)
-  assert.equal(found.length,8)
-  assert.ok(found.every(row=>row[2].includes('2')))
+  for(const [id,count] of [['bismarck',8],['titanic',3]]){
+    const own=found.filter(row=>voyageOf(row).id===id)
+    assert.equal(own.length,count)
+    assert.ok(own.every(row=>row[2].includes(voyageOf(row).area)))
+  }
 })
