@@ -1,4 +1,4 @@
-import {begin,free,read,shape,strength,vector,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vector,vectors,write} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 
@@ -18,6 +18,8 @@ const steps=[14,45,110]
 const serif='Georgia,"Times New Roman",serif'
 const roads=[['roman',43,500,ink.roman],['gough',1300,1550,ink.gough]]
 
+const known={roman:{names:['Roman road','Römerstraße'],colour:ink.roman},gough:{names:['Road of the Gough Map','Straße der Gough-Karte'],text:['Late medieval road','Straße des späten Mittelalters'],colour:ink.gough}}
+const works={m:['Military road','Militärstraße'],d:['Earthwork','Erdwall'],w:['Roman wall','Römischer Wall']}
 // The period with most of the visible years. Over several periods the countries of today appear, or beside other
 // maps those of the last visible year.
 export function period(periods,years,together){
@@ -45,7 +47,7 @@ export function britainMap(draw){
         })),
         places:data.places.map(([kind,rank,lon,lat,en,de,...years])=>({kind,rank,years,names:[en,de],points:[lon,lat]})),
         regions:data.regions.map(([first,last,en,de,lon,lat,room])=>({years:[first,last],names:[en,de],at:[lon,lat],room})),
-        works:data.works.map(([kind,first,last,en,de,line])=>({kind,years:[first,last],names:[en,de],...shape(line,1000)}))
+        works:data.works.map(([kind,first,last,en,de,line])=>({kind,years:[first,last],about:{names:[en,de],dates:[`from ${first}`,`ab ${first}`],text:works[kind],colour:kind==='m'?ink.military:ink.wall},names:[en,de],...shape(line,1000)}))
       }
     }).catch(error=>{loading=null;throw error})
   }
@@ -103,9 +105,16 @@ export function britainMap(draw){
     }
     const width=Math.min(2.8,.4+near*.3)
     if(size>24)for(const [name,first,last,colour] of roads)if(within([first,last]))
-      for(const rank of [1,0])stroke(fine.roads[name].filter(r=>r.rank===rank&&(!rank||size>130)&&seen(r)),colour,rank?width*.55:width)
-    if(size>18)for(const [kind,colour,wide,dash] of [['m',ink.military,width,[6,3]],['d',ink.wall,width*1.2,[2,4]],['w',ink.wall,width*1.5]])
-      stroke(map.works.filter(w=>w.kind===kind&&within(w.years)&&seen(w)),colour,wide,dash)
+      for(const rank of [1,0]){
+        const lines=fine.roads[name].filter(r=>r.rank===rank&&(!rank||size>130)&&seen(r))
+        tappable(view,known[name],{lines,quiet:true})
+        stroke(lines,colour,rank?width*.55:width)
+      }
+    if(size>18)for(const [kind,colour,wide,dash] of [['m',ink.military,width,[6,3]],['d',ink.wall,width*1.2,[2,4]],['w',ink.wall,width*1.5]]){
+      const lines=map.works.filter(w=>w.kind===kind&&within(w.years)&&seen(w))
+      for(const w of lines)tappable(view,w.about,{lines:[w]})
+      stroke(lines,colour,wide,dash)
+    }
     if(size>300&&detail)for(const b of detail.battles)if(within([b.year,b.year])){
       const rings=b.rings.filter(seen)
       if(!rings.length)continue

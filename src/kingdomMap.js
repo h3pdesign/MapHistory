@@ -1,4 +1,4 @@
-import {begin,free,read,shape,strength,vector,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vector,vectors,write} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 
@@ -11,6 +11,7 @@ const ink={border:'#5d4034',edge:'#a02a1f',text:'#33211a',state:'#6b2f20',halo:'
 const marks=['#7a5a33','#3f3a36','#6d6152','#a02a1f','#8f2a1e','#4a5a2c','#4a4a55','#2f5f7a','#2f5f7a','#7a3f8c']
 // Screen pixels per degree from which each class of town, site and road appears.
 const towns=[22,55,110],sites=[45,150],roads=[0,24,60,130,240]
+const known=[['Main road','Hauptstraße',ink.road],['Road','Straße',ink.road],['Ferry','Fähre',ink.ferry]].map(([en,de,colour])=>({names:[en,de],text:['Old road network, from the Middle Ages to about 1850','Altes Wegenetz, vom Mittelalter bis etwa 1850'],colour}))
 const serif='Georgia,"Times New Roman",serif'
 
 // The territory at the end of the visible years, and what was given up within them. Maps made of stages draw each
@@ -115,6 +116,7 @@ export function kingdomMap(draw,folder){
     if(!years||years[1]>=1000&&years[0]<=1850){
       const shown=fine.roads.filter(r=>size>roads[r.rank]&&(!years||overlaps(r.years,years))),main=r=>r.rank===1
       const land=shown.filter(r=>!r.way),width=Math.min(3.4,.5+near*.38)
+      ;[land.filter(main),land.filter(r=>!main(r)),shown.filter(r=>r.way)].forEach((lines,i)=>tappable(view,known[i],{lines,quiet:true}))
       stroke(land.filter(main),ink.halo,width+1.6,.6)
       stroke(land.filter(r=>!main(r)),ink.road,width*.55,.7)
       stroke(land.filter(main),ink.road,width,.85)

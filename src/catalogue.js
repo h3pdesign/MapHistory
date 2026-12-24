@@ -171,6 +171,8 @@ export async function expeditions(){
   const {pages}=await (await load('manifest.json')).json()
   return (await Promise.all(Array.from({length:pages},async(_,i)=>(await load('index-'+i+'.json')).json()))).flat()
 }
+// What the card of a route says about an expedition, see routeCard.js.
+export const journey=(row,colour)=>({names:[row.en,row.de],dates:[row.years,row.years.replace('BCE','v. Chr.').replace('c. ','ca. ')],kind:'x',people:row.people,colour,expedition:row.id})
 export async function findExpedition(id){
   const {pages}=await (await load('manifest.json')).json()
   for(let i=0;i<pages;i++){

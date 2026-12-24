@@ -179,6 +179,10 @@ export async function read(file){
   if(!response.ok)throw Error(file)
   return response.json()
 }
+// Notes the lines or the names of a route while a map draws, so that a tap finds it. See routeCard.js.
+export function tappable(view,about,where){
+  view.marks?.push({about,theme:view.theme,...where})
+}
 // True where a box overlaps none of the boxes in use.
 export function free(taken,[a,b,c,d]){
   for(let i=0;i<taken.length;i++){

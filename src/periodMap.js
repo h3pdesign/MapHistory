@@ -1,8 +1,8 @@
 import {language} from './i18n.js'
 import {campaignMap,overlaps} from './campaignMap.js'
-import {expeditions,loadExpedition} from './catalogue.js'
+import {expeditions,journey,loadExpedition} from './catalogue.js'
 import {pieces} from './voyage.js'
-import {begin,course,free,strength,write} from './vectorMap.js'
+import {begin,course,free,tappable,strength,write} from './vectorMap.js'
 
 export {pieces}
 
@@ -88,7 +88,7 @@ export function periodMap(draw,{maps,prepare,release}){
   function load(){
     // Without the list of expeditions the maps still work.
     expeditions().then(found=>{
-      rows=found.map(row=>({...row,span:yearsOf(row.years)}))
+      rows=found.map(row=>({...row,span:yearsOf(row.years),about:journey(row,ink.route)}))
       key=''
       draw()
     }).catch(()=>{})
@@ -119,7 +119,7 @@ export function periodMap(draw,{maps,prepare,release}){
           layer.load().then(draw).catch(()=>armies.delete(map.id))
         }
       }
-      if(layer)run(layer,{...view,years,together:true})
+      if(layer)run(layer,{...view,years,together:true,theme:map})
     }
   }
   function base(ctx,view){
@@ -127,9 +127,13 @@ export function periodMap(draw,{maps,prepare,release}){
     update(view.years)
     each(ctx,view,(layer,own)=>layer.base(ctx,own))
     const {seen,line}=begin(ctx,view),modes=new Map()
-    for(const row of trips)for(const piece of journeys.get(row.id)||[])if(seen(piece)){
-      if(!modes.has(piece.mode))modes.set(piece.mode,[])
-      modes.get(piece.mode).push(piece)
+    for(const row of trips){
+      const near=(journeys.get(row.id)||[]).filter(seen)
+      if(near.length)tappable(view,row.about,{lines:near})
+      for(const piece of near){
+        if(!modes.has(piece.mode))modes.set(piece.mode,[])
+        modes.get(piece.mode).push(piece)
+      }
     }
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
@@ -161,6 +165,7 @@ export function periodMap(draw,{maps,prepare,release}){
         const x=at[0]+7,y=at[1]-8,box=[x-2,y-8,x+wide+2,y+8]
         if(at[2]<.05||x<2||x+wide>w-2||y<8||y>h-8||!free(taken,box))continue
         taken.push(box)
+        tappable(view,row.about,{box})
         write(ctx,text,x,y,ink.route,ink.halo)
         break
       }

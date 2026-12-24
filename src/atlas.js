@@ -1,5 +1,6 @@
 import {placeCard} from './placeCard.js'
-import {catalogue,dates,findExpedition,loadExpedition,localRoute} from './catalogue.js'
+import {highlight,nearby,routeCard} from './routeCard.js'
+import {catalogue,dates,findExpedition,journey,loadExpedition,localRoute} from './catalogue.js'
 import {language,onLanguage,translateTemplate,languageButton} from './i18n.js'
 import english from './atlas.en.json'
 import labels from './atlas-ui.en.json'
@@ -12,7 +13,7 @@ import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
-import {begin,centreFor,course,graticule,pointAt} from './vectorMap.js'
+import {begin,centreFor,course,graticule,pointAt,screenPoint,tappable} from './vectorMap.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import './atlas.css'
@@ -308,6 +309,8 @@ export function createAtlas(){
   angle.oninput=gain.oninput=alpha.oninput=old.onchange=sheet
   const sphere={type:'Sphere'},grid=graticule()
   const enabled=new Set(Object.keys(journeys))
+  // The view of the last frame. Its marks tell which routes are where on the screen.
+  let scene={marks:[]}
   let earth,data,original,stops=[],lines=[],hits=[],active,globe=false,lon,lat,zoom,scale,frame,middle
   let comparison,chronicle,historical=false,chartBefore
   const expand=get('expandAtlas')
@@ -370,6 +373,7 @@ export function createAtlas(){
       chronicle=historyLayer(el,historyCamera,draw,()=>browse(),()=>{++request;comparison=null;update();draw()},{
         async show(id){const row=await findExpedition(id);if(row&&historical)showRoutes([row])},
         async title(id){return (await findExpedition(id))?.[language]||''},
+        details:expeditionStops,
         async play(id){const row=await findExpedition(id);if(row)playArchive([row])},
         open:openExpedition
       })
@@ -400,6 +404,28 @@ export function createAtlas(){
   get('switchAtlas').onclick=()=>setMode(!historical)
   const currentJourney=id=>journeys[id]||comparison?.legend.get(id)||[tour.row[language],tour.row.years,tour.ink]
   const color=f=>currentJourney(f.properties.journey_id)[2]
+  // What the card of a route says about a journey drawn here.
+  const abouts=new Map()
+  function aboutJourney(id){
+    if(!abouts.has(id)){
+      const row=comparison?.rows.find(r=>r.id===id)
+      const [name,years,colour]=currentJourney(id)
+      abouts.set(id,row?journey(row,colour):{names:[Object.hasOwn(labels,name)?labels[name]:name,name],dates:[years,years].map((text,i)=>i||!Object.hasOwn(labels,text)?text:labels[text]),kind:'x',people:cook[id]?.ships,colour,expedition:id})
+    }
+    return abouts.get(id)
+  }
+  // The stops of an expedition for that card. A tap on one goes there where the map shows them.
+  async function expeditionStops(id){
+    const own=!historical&&stops.filter(f=>f.properties.journey_id===id)
+    let points=own
+    if(!own?.length){
+      const row=await findExpedition(id)
+      if(!row)return null
+      points=row.page===null?data.features.filter(f=>f.properties.journey_id===id&&f.geometry.type==='Point'):localRoute(row,await loadExpedition(row)).points
+    }
+    const {source,reference}=points[0]?.properties||{}
+    return {source,credit:reference,stops:points.map(f=>({name:f.properties.name,date:formatDate(f.properties.date),choose:own?.length?()=>focus(f):null}))}
+  }
   function render(){
     frame=0
     const w=canvas.clientWidth,h=canvas.clientHeight
@@ -423,7 +449,8 @@ export function createAtlas(){
     middle={at:projection.translate(),fit:scale/zoom}
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
-    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,w,h,alpha:blend,years:historical?chronicle.years():null}
+    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,w,h,alpha:blend,years:historical?chronicle.years():null,theme:layer?charts[selectedChart]:null,marks:[]}
+    scene=view
     paint?.({w,h,dpr,globe,lon,lat,projection,blend:layer?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1})
     const path=geoPath(projection,ctx)
     function stroke(shape,ink,width,fill){
@@ -483,7 +510,11 @@ export function createAtlas(){
     }
     if(historical){
       hits=[]
-      if(comparison)for(const f of lines)route(f.geometry,color(f),1.8)
+      if(comparison)for(const f of lines){
+        tappable(view,aboutJourney(f.properties.journey_id),{lines:pieces(f.geometry)})
+        route(f.geometry,color(f),1.8)
+      }
+      if(chronicle.route())highlight(ctx,view,view.marks,chronicle.route())
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
       if(layer)layer.places(ctx,view,boxes)
       return
@@ -499,7 +530,11 @@ export function createAtlas(){
       const [x,y]=projection(location)
       pin.hidden=(globe&&geoDistance(location,[lon,lat])>Math.PI/2)||x<0||x>w||y<0||y>h
       pin.style.transform='translate('+(x-18)+'px,'+(y-18)+'px)'
-    }else for(const f of lines)route(f.geometry,color(f),comparison?1.85:2.2)
+    }else for(const f of lines){
+      tappable(view,aboutJourney(f.properties.journey_id),{lines:pieces(f.geometry)})
+      route(f.geometry,color(f),comparison?1.85:2.2)
+    }
+    if(preview?.about)highlight(ctx,view,view.marks,preview.about)
     ctx.setLineDash([])
     hits=[]
     for(const f of stops){
@@ -597,7 +632,8 @@ export function createAtlas(){
   }
   function placeEntry(){
     if(!preview)return
-    const spot=tour&&preview===active&&!pin.hidden?{x:pin.offsetLeft+new DOMMatrix(pin.style.transform).e+18,y:pin.offsetTop+new DOMMatrix(pin.style.transform).f+18}:hits.find(p=>p.f===preview)
+    const [px,py,front]=preview.place?screenPoint(preview.place,scene):[]
+    const spot=preview.place?front>0&&{x:px,y:py}:tour&&preview===active&&!pin.hidden?{x:pin.offsetLeft+new DOMMatrix(pin.style.transform).e+18,y:pin.offsetTop+new DOMMatrix(pin.style.transform).f+18}:hits.find(p=>p.f===preview)
     if(!spot){hideEntry();return}
     const {x,y}=spot
     const w=popup.offsetWidth,h=popup.offsetHeight
@@ -634,7 +670,20 @@ export function createAtlas(){
     popup.hidden=false
     if(!lock)placeEntry()
   }
-  get('dismiss').onclick=()=>{hideEntry();canvas.focus()}
+  // Journeys near a tap. Several open as a list.
+  function openRoutes(found,place,current=found.length===1?found[0]:null){
+    preview={place,about:current?.about};pinned=true
+    popup.classList.add('pinned')
+    popup.style.setProperty('--ink',(current||found[0]).about.colour)
+    const german=Number(language==='de')
+    placeCard(popup,found,current,({about})=>about.dates[german]+' · '+about.names[german],item=>openRoutes(found,place,item),(section,{about})=>routeCard(section,{about},{
+      details:expeditionStops,
+      follow:comparison?id=>playArchive([comparison.rows.find(r=>r.id===id)]):tourNames[about.expedition]&&(id=>startTrip(id))
+    }))
+    get('dismiss').hidden=popup.hidden=false
+    draw()
+  }
+  get('dismiss').onclick=()=>{hideEntry();canvas.focus();draw()}
   el.addEventListener('cancel',e=>{
     if(el.classList.contains('immersive')){e.preventDefault();fullscreen(false)}
     else if(pinned){e.preventDefault();hideEntry()}
@@ -690,6 +739,7 @@ export function createAtlas(){
     entry(f,true)
   }
   function update(){
+    abouts.clear()
     hideEntry()
     const visible=[]
     select.replaceChildren(new Option(tr('Station wählen'),'-1'))
@@ -1141,6 +1191,8 @@ export function createAtlas(){
   }
   const fingers=new Map()
   let drag,pinch,dragged=-Infinity
+  // A finger never rests quite still.
+  const slack=e=>e.pointerType==='touch'?8:4
   // Markers lie above the canvas, so a finger may also start on one of them.
   const onMap=e=>e.target===canvas||e.pointerType==='touch'&&!!e.target.closest('.historyMarkers,#tripPin')
   // The place between two fingers stays between them while they spread and move.
@@ -1181,7 +1233,11 @@ export function createAtlas(){
     if(!drag&&e.target===canvas&&e.pointerType!=='touch'&&!pinned){
       const f=hit(e)
       if(f){canvas.style.cursor='pointer';entry(f,false)}
-      else hideEntry()
+      else{
+        hideEntry()
+        // Networks of thousands of roads can be opened too, but are not worth a search with every movement.
+        if(!tour&&!e.buttons&&nearby(scene.marks.filter(m=>!m.quiet),scene,e.offsetX,e.offsetY,9).length)canvas.style.cursor='pointer'
+      }
     }
     const finger=fingers.get(e.pointerId)
     if(finger){finger.x=e.clientX;finger.y=e.clientY}
@@ -1190,7 +1246,7 @@ export function createAtlas(){
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y
     drag.distance+=Math.hypot(dx,dy)
     drag.x=e.clientX;drag.y=e.clientY
-    if(drag.distance>4){
+    if(drag.distance>slack(e)){
       if(!canvas.hasPointerCapture(e.pointerId))canvas.setPointerCapture(e.pointerId)
       move(dx,dy)
     }
@@ -1208,11 +1264,13 @@ export function createAtlas(){
       return
     }
     if(drag?.id!==e.pointerId)return
-    if(drag.distance>4)dragged=e.timeStamp
+    if(drag.distance>slack(e))dragged=e.timeStamp
     else if(e.type==='pointerup'&&e.target===canvas){
-      const f=hit(e)
-      if(f)focus(f)
-      else hideEntry()
+      const f=hit(e),found=f||tour?[]:nearby(scene.marks,scene,e.offsetX,e.offsetY,e.pointerType==='touch'?20:9)
+      if(historical)chronicle.openRoutes(found)
+      else if(f)focus(f)
+      else if(found.length)openRoutes(found,pointAt(camera(),e.offsetX-middle.at[0],e.offsetY-middle.at[1]))
+      else{hideEntry();draw()}
     }
     drag=null
   }

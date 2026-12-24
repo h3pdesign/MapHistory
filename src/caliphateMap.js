@@ -1,4 +1,4 @@
-import {begin,free,read,shape,strength,vector,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vector,vectors,write} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {SEA,rounded} from './curve.js'
 import {language} from './i18n.js'
@@ -34,7 +34,10 @@ export function caliphateMap(draw){
         })})),
         conquests:data.conquests.map(rings=>outline(rings,1000)),
         regions:data.regions.map(([en,de,lon,lat,reach])=>({names:[en,de],at:[lon,lat],reach})),
-        routes:data.routes.map(([kind,from,en,de,line])=>({names:[en,de],kind,from,line:rounded(shape(line,1000),kind==='l'?undefined:SEA)})),
+        routes:data.routes.map(([kind,from,en,de,line])=>{
+          const way=rounded(shape(line,1000),kind==='l'?undefined:SEA)
+          return {names:[en,de],kind,from,line:way,about:{names:[en,de],dates:[`in use by ${from}`,`spätestens ${from} in Gebrauch`],kind:'t',colour:kind==='l'?ink.land:ink.sea,points:way.points}}
+        }),
         places:data.places.map(([rank,lon,lat,en,de,from,note,merk])=>({rank,names:[en,de||en],from,notes:[note,merk],points:[lon,lat]}))
       }
     }).catch(error=>{loading=null;throw error})
@@ -79,6 +82,7 @@ export function caliphateMap(draw){
     })
     if(!now)map.conquests.forEach((rings,n)=>area(fine?detail.conquests[n]:rings,stages[n],.6))
     const lines=routes.filter(r=>seen(r.line)),width=Math.min(3.2,1.5+near*.35)
+    for(const r of lines)tappable(view,r.about,{lines:[r.line]})
     if(lines.length){
       const path=list=>{ctx.beginPath();for(const r of list)line(r.line)}
       ctx.globalAlpha=solid*.75;ctx.strokeStyle=ink.halo;ctx.lineWidth=width+2.4
@@ -106,6 +110,7 @@ export function caliphateMap(draw){
           const box=[left-2,mid-type*.6,left+wide+2,mid+type*.6]
           if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(taken,box))continue
           taken.push(box)
+          tappable(view,r.about,{box})
           write(ctx,name,left,mid,r.kind==='l'?ink.land:ink.sea,ink.halo,3.4)
           break search
         }

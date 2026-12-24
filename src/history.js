@@ -1,6 +1,7 @@
 import {areaGroups,areas,closest,covering,related} from './maps.js'
 import {placeCard} from './placeCard.js'
-import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,ArrowRight,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
+import {routeCard,spanText} from './routeCard.js'
+import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Route,ArrowRight,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
 import {download} from './export.js'
@@ -79,7 +80,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   const scrub=q('eventScrub'),play=q('eraPlay'),results=q('historyResults'),count=q('historyCount')
   for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
   const lanes=q('eraLanes'),overview=q('eraOverview')
-  let range=null,preset=false,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,listed=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null,topic=''
+  let range=null,preset=false,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,listed=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null,topic='',routed=null
   const region=()=>areas.find(a=>a.id===area.value)
   function home(){
     camera(...region().view)
@@ -153,7 +154,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   function closeCard(){
     card.hidden=true
-    selected=listed=null
+    selected=listed=routed=null
     dropTrail()
     paintLanes()
     draw()
@@ -192,7 +193,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   async function choose(row,near=null,centre=true){
     if(!row)return
     selected=row
-    listed=null
+    listed=routed=null
     group=near||rows.filter(r=>r[5]===row[5]&&r[6]===row[6])
     page=Math.floor(row.index/24)
     list()
@@ -218,6 +219,35 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       stop()
       choose(item,group,false)
     },note,line)
+  }
+  // Routes of the map near a tap: one opens at once, several as a list. No route closes the card of the last.
+  function openRoutes(found,current=found.length===1?found[0]:null){
+    if(!found.length){
+      if(routed)closeCard()
+      return
+    }
+    stop()
+    if(routed)routed={found,current}
+    else{closeCard();routed={found,current}}
+    card.hidden=false
+    card.onpointerdown=stop
+    card.style.setProperty('--tone',(current||found[0]).about.colour)
+    const name=({about})=>t(...about.names),when=({about:{dates,years}})=>dates?t(...dates):years?spanText(years):''
+    placeCard(card,found,current,item=>when(item)+' · '+name(item),item=>openRoutes(found,item),(section,{about,theme})=>routeCard(section,{about,theme},{
+      events:records,row:line,details:routes.details,
+      choose:row=>{stop();choose(row,[row],false)},
+      follow:id=>{stop();routes.play(id)},open:id=>{stop();routes.open(id)},
+      region:theme?.area&&theme.area.id!==area.value?id=>{area.value=id;area.dispatchEvent(new Event('change',{bubbles:true}))}:null
+    }),(b,item)=>{
+      const badge=make('span'),text=make('span',name(item))
+      b.className='historyRow'
+      b.style.setProperty('--tone',item.about.colour)
+      badge.className='historyBadge'
+      badge.append(createElement(Route))
+      text.append(make('small',when(item)))
+      b.append(badge,text)
+    })
+    draw()
   }
   async function note(section,row){
     section.innerHTML='<small></small><h2></h2><p></p><div class="tripLinks" hidden><a class="openRoute" hidden></a><button class="followRoute" hidden></button><a class="openRoute" hidden></a></div><a target="_blank" rel="noopener" hidden></a>'
@@ -367,7 +397,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     ranked=[...rows].sort(byRank)
     placeCount=new Set(rows.map(r=>r[5]+','+r[6])).size
     levels.clear()
-    if(listed||selected&&rows[selected.index]!==selected)closeCard()
+    if(listed||routed||selected&&rows[selected.index]!==selected)closeCard()
     page=selected?Math.floor(selected.index/24):0
     heading()
     list()
@@ -724,9 +754,9 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   onLanguage(()=>{
     labels()
-    if(visible){list();heading();paintLanes();if(selected)choose(selected,group,false);else{if(listed)showCard(listed);draw()}}
+    if(visible){list();heading();paintLanes();if(selected)choose(selected,group,false);else{if(listed)showCard(listed);if(routed)openRoutes(routed.found,routed.current);draw()}}
   })
-  return {render,home,years:span,
+  return {render,home,years:span,openRoutes,route:()=>routed?.current?.about,
     // Limits the timeline to these years, or shows all of them. Returns the visible years.
     setYears(lo,hi){
       stop()
