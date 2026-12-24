@@ -263,7 +263,7 @@ const {settings}=view
 if(native){
   document.body.classList.add('native')
   window.mapAction=id=>{
-    const target={start:'start',historyWorld:'history',forster:'expeditions',waterloo:'battles',researchView:'research',questionsView:'questions'}[id]
+    const target={start:'start',historyWorld:'history',forster:'expeditions',waterloo:'battles',researchView:'research',questionsView:'questions',genealogyView:'genealogy'}[id]
     document.querySelector('.scanDialog[open]')?.close()
     const again=target&&target!=='start'&&dialogs[target][0]!=='atlas'&&views().some(v=>v.open&&dialogs[target].includes(v.id))
     const covered=views().some(v=>v.open)

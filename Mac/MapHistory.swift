@@ -45,6 +45,9 @@ struct MapWindow: View {
                     Button(session.language == "de" ? "Forschungsansicht" : "Research view", systemImage: "chart.dots.scatter") { session.send("researchView") }
                 }
                 ToolbarItem {
+                    Button(session.language == "de" ? "Genealogie" : "Genealogy", systemImage: "crown") { session.send("genealogyView") }
+                }
+                ToolbarItem {
                     Button(session.language == "de" ? "Archäologie" : "Archaeology", systemImage: "building.columns") { session.send("browse") }
                         .keyboardShortcut("f")
                 }

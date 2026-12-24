@@ -1,4 +1,4 @@
-import {createElement,House,History,Compass,Swords,Mountain,Microscope} from 'lucide'
+import {createElement,House,History,Compass,Swords,Mountain,Microscope,Network} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import './sections.css'
 
@@ -9,7 +9,8 @@ const tabs=[
   ['expeditions',Compass,['Expeditions','Expeditionen'],['Discovering the World','Discovering the World']],
   ['battles',Swords,['Battles','Schlachten'],['Battles, phase by phase','Schlachten, Phase für Phase']],
   ['maps',Mountain,['Maps','Karten'],['Regional maps in 3D','Regionale Karten in 3D']],
-  ['research',Microscope,['Research','Forschung'],['Site map and research questions','Fundkarte und Forschungsfragen']]
+  ['research',Microscope,['Research','Forschung'],['Site map and research questions','Fundkarte und Forschungsfragen']],
+  ['genealogy',Network,['Genealogy','Genealogie'],['Rulers and family trees','Herrscher und Stammbäume']]
 ]
 const studies=[['research',['Site map','Fundkarte']],['questions',['Questions','Fragen']]]
 let current
@@ -17,7 +18,7 @@ const buttons=[]
 export function markSection(id){
   current=id
   for(const [button,target,group] of buttons){
-    const on=target===id||group&&{questions:'research',genealogy:'history'}[id]===target
+    const on=target===id||group&&target==='research'&&id==='questions'
     if(on)button.setAttribute('aria-current','page')
     else button.removeAttribute('aria-current')
   }

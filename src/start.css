@@ -23,10 +23,10 @@
 .sectionCards .history{grid-column:1/-1}
 .history .cover{position:relative;height:260px}
 .history .cover img{position:absolute;inset:0}
-.sectionCards .research{grid-column:1/-1;flex-direction:row}
-.research .cover{flex:0 0 38%;height:auto}
+.sectionCards :is(.research,.genealogy){grid-column:1/-1;flex-direction:row}
+:is(.research,.genealogy) .cover{flex:0 0 38%;height:auto}
 .research .cover img{object-position:50% 45%}
-.research .about{flex:1;padding:26px 30px 28px}
+:is(.research,.genealogy) .about{flex:1;padding:26px 30px 28px}
 .kicker{margin-bottom:7px;font-size:12.5px;font-weight:620;color:var(--accent)}
 #start .research h2{font:normal 25px/1.2 var(--serif)}
 #start .question{margin:9px 0 0;font-size:15px;font-weight:570;color:var(--text)}
@@ -45,7 +45,7 @@
 .about p+ul{padding-top:9px;border-top:1px solid var(--line)}
 .about ul:last-child{margin-bottom:0}
 .history ul{grid-template-columns:repeat(6,minmax(0,1fr))}
-.expeditions ul:last-child,.research ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.expeditions ul:last-child,:is(.research,.genealogy) ul{grid-template-columns:repeat(3,minmax(0,1fr))}
 .maps ul{grid-template-columns:minmax(0,1fr)}
 .about li a{display:block;padding:6px 0;font-size:13.5px;font-weight:550;line-height:1.35;text-decoration:none}
 .about li a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -72,10 +72,10 @@
   .hero dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
   .hero dd{font-size:17px}
   .sectionCards{display:flex;flex-direction:column;gap:16px;padding-top:20px}
-  .sectionCards .research,.sectionCards .expeditions{flex-direction:column}
-  .cover,.history .cover,.research .cover,.expeditions .cover{flex:none;height:120px}
+  .sectionCards :is(.research,.genealogy),.sectionCards .expeditions{flex-direction:column}
+  .cover,.history .cover,:is(.research,.genealogy) .cover,.expeditions .cover{flex:none;height:120px}
   .history .cover{height:150px}
-  .about,.research .about{padding:17px 16px}
+  .about,:is(.research,.genealogy) .about{padding:17px 16px}
   .about ul,.about ul:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about li a{padding:9px 0}
 }
