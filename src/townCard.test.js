@@ -1,0 +1,59 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readdirSync,readFileSync} from 'node:fs'
+
+globalThis.document??={documentElement:{},querySelector:()=>null,querySelectorAll:()=>[]}
+globalThis.localStorage??={getItem:()=>'en',setItem(){}}
+const {match,townAt,townLine,townUnder}=await import('./townCard.js')
+const {course}=await import('./vectorMap.js')
+const place=(names,lon,lat)=>({names,points:course([[lon,lat]]).points})
+
+test('finds the town under a tap by its dot or its name',()=>{
+  const rome={place:place(['Rome','Rom'],12.5,41.9),drawn:true,x:100,y:100,r:4,box:[108,92,140,108]},ostia={place:place(['Ostia','Ostia'],12.3,41.75),drawn:true,x:85,y:110,r:3}
+  assert.equal(townAt([rome,ostia],97,101,5).mark,rome)
+  assert.equal(townAt([rome,ostia],130,95,5).mark,rome)
+  assert.equal(townAt([rome,ostia],84,112,5).mark,ostia)
+  assert.equal(townAt([rome,ostia],60,60,5),undefined)
+  // The marker of an event covers both. Its name decides, without it the distance.
+  assert.equal(townUnder([rome,ostia],{x:90,y:108,half:12,names:['Rome']}).mark,rome)
+  assert.equal(townUnder([rome,ostia],{x:90,y:108,half:12,names:['Veii']}).mark,ostia)
+})
+test('prefers the record of the same name, then the same spot',()=>{
+  const records=[[12.5,41.9,'Roma'],[12.5,41.905,'Vaticanum'],[14,41,'Capua'],[14.08,41,'Capua Nova']]
+  assert.equal(match(records,[12.5,41.903],['Vaticanum'])[2],'Vaticanum')
+  assert.equal(match(records,[12.5,41.899],['Rome'])[2],'Roma')
+  assert.equal(match(records,[14.1,41],['Capua'])[2],'Capua')
+  assert.equal(match(records,[20,41],['Capua']),undefined)
+})
+test('says which kind of date is known',()=>{
+  assert.equal(townLine([0,0,'',[['f',-753,9,0,'g']]]),'Founded 753 BCE')
+  assert.equal(townLine([0,0,'',[['m',1200,7,1,'Q1']]]),'First recorded about 12th century')
+  assert.equal(townLine([0,0,'',[['s',-30,300,0,'p1']]]),'Known from the period 30 BCE to 300 CE')
+  assert.equal(townLine([0,0,'',[['s',-550,-330,0,'p1']]]),'Known from the period 550–330 BCE')
+  assert.equal(townLine([0,0,'',[]]),'Founding date not known')
+})
+test('records are complete and small',()=>{
+  const folder=new URL('../public/places/',import.meta.url),files=readdirSync(folder)
+  let bytes=0
+  for(const file of files){
+    const text=readFileSync(new URL(file,folder),'utf8'),[x,y]=file.replace('.json','').split('_').map(Number)
+    bytes=Math.max(bytes,text.length)
+    for(const [lon,lat,name,dates,today] of JSON.parse(text)){
+      assert.ok(Math.floor(lon/10)===x&&Math.floor(lat/10)===y&&name,file)
+      for(const [kind,year,precision,about,source] of dates){
+        assert.ok('fhmedrsb'.includes(kind)&&year&&year<2030&&source,name)
+        assert.ok(kind==='s'?precision>=year:[6,7,8,9].includes(precision),name+precision)
+        assert.ok(about===0||about===1,name)
+      }
+      assert.ok(['','l','r','a','n'].includes(today[0])&&today.length===4,name)
+    }
+  }
+  assert.ok(files.length>100&&bytes<700000)
+})
+test('every drawn map tells where its towns are',()=>{
+  const folder=new URL('./',import.meta.url)
+  for(const file of readdirSync(folder)){
+    const text=/Map\.js$/.test(file)&&readFileSync(new URL(file,folder),'utf8')
+    if(text&&text.includes('x-r-1,y-r-1'))assert.match(text,/=town\(view,/,file)
+  }
+})

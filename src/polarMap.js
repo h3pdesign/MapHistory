@@ -1,4 +1,4 @@
-import {begin,course,free,tappable,read,shape,strength,vectors,write} from './vectorMap.js'
+import {begin,course,free,tappable,read,shape,strength,vectors,town,write} from './vectorMap.js'
 import {expeditions,journey,loadExpedition} from './catalogue.js'
 import {pieces,yearsOf} from './periodMap.js'
 import {trail,writeAlong} from './routeLabels.js'
@@ -196,7 +196,9 @@ export function polarMap(which){
         for(const p of map.places){
           if(p.rank!==rank||size<steps[rank]*1.6||!during(p.span,years)||!spot(p,4))continue
           const [x,y]=at,r=rank?2.8:3.4
+          const mark=town(view,p,x,y,r)
           if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+          mark.drawn=true
           taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
           ctx.beginPath()
           if(p.kind==='t')ctx.arc(x,y,r,0,7)
@@ -210,7 +212,7 @@ export function polarMap(which){
           for(const [left,mid] of [[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-type*.8],[x-wide/2,y+r+type*.8]]){
             const area=[left-2,mid-type/2-2,left+wide+2,mid+type/2+2]
             if(!fits(area))continue
-            taken.push(area);write(ctx,dated,left,mid,marks[p.kind],ink.halo)
+            taken.push(mark.box=area);write(ctx,dated,left,mid,marks[p.kind],ink.halo)
             break
           }
         }

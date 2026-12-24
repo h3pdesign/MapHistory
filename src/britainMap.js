@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vector,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vector,vectors,town,write} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 
@@ -170,12 +170,12 @@ export function britainMap(draw){
     ctx.globalAlpha=solid
     let count=0
     ctx.textAlign='left'
-    function label(name,x,y,r,letters,colour){
+    function label(name,x,y,r,letters,colour,mark={}){
       const wide=ctx.measureText(name).width
       for(const [left,mid] of [[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-letters*.8],[x-wide/2,y+r+letters*.8]]){
         const box=[left-2,mid-letters/2-2,left+wide+2,mid+letters/2+2]
         if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(taken,box))continue
-        taken.push(box);count++
+        taken.push(mark.box=box);count++
         write(ctx,name,left,mid,colour,ink.halo)
         return
       }
@@ -186,14 +186,16 @@ export function britainMap(draw){
       for(const p of list){
         if(size<steps[p.rank]||count>=140||years&&!overlaps(p.years,years)||!shown(p))continue
         const [x,y]=at,r=[3.8,3.2,2.7][p.rank],letters=[13,12,11.5][p.rank],colour=kinds[p.kind][0]
+        const mark=town(view,p,x,y,r)
         if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+        mark.drawn=true
         taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
         symbol(ctx,p.kind,x,y,r)
         ctx.strokeStyle=ink.halo;ctx.lineWidth=2.6;ctx.stroke()
         ctx.fillStyle=p.kind==='t'&&p.rank?ink.halo:colour;ctx.fill()
         if(p.kind==='t'){ctx.strokeStyle=ink.text;ctx.lineWidth=1.3;ctx.stroke()}
         ctx.font=`${p.kind==='t'?p.rank?500:700:'italic 500'} ${letters}px ${serif}`
-        label(p.names[german],x,y,r,letters,p.kind==='t'?ink.text:colour)
+        label(p.names[german],x,y,r,letters,p.kind==='t'?ink.text:colour,mark)
       }
     }
     row(map.places.filter(p=>!p.rank))

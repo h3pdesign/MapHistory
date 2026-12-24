@@ -233,3 +233,7 @@
 #atlas .placeList [aria-current]{background:var(--tint);color:var(--accent)}
 @media(max-width:650px){#atlas .placeBody{margin:0 -14px -14px;padding:0 14px 14px}#atlas :is(.eventCard,#entry){padding:14px;max-width:calc(100% - 16px)}#atlas .placeBody :is(h2,h3){font-size:21px}}
 #routeKey{position:absolute;bottom:42px;left:12px;padding:7px 11px;background:#0d2b35d9;color:#fff;white-space:pre;font-size:11px;font-weight:600;line-height:1.35;pointer-events:none;border-radius:8px}
+.townFacts{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:8px 0 10px;font-size:13px;line-height:1.4}
+.townFacts dt{color:var(--muted)}
+.townFacts dd{margin:0}
+.townSources{font-size:11px;color:var(--muted)}
