@@ -1,0 +1,326 @@
+# Places on the map of Britain: kind, rank, first and last year|English|German if different|longitude,latitude
+# t town, c castle, a church or abbey, m prehistoric monument, h hillfort, b broch, f Roman fort or town, i industry, p Pictish or royal site
+t0 43|London||-0.0885,51.5130
+t0 70|York||-1.0815,53.9600
+t0 1100|Edinburgh||-3.1905,55.9495
+t0 1130|Glasgow||-4.2500,55.8620
+t0 840|Dublin||-6.2670,53.3440
+t0 1081|Cardiff||-3.1810,51.4800
+t0 1000|Bristol||-2.5930,51.4550
+t0 1207|Liverpool||-2.9890,53.4070
+t0 1100|Birmingham||-1.8940,52.4790
+t0 920|Manchester||-2.2440,53.4840
+t0 1130|Aberdeen||-2.0940,57.1480
+t0 1600|Belfast||-5.9300,54.5990
+t0 1080|Newcastle||-1.6110,54.9690
+t1 597|Canterbury||1.0830,51.2790
+t1 660|Winchester||-1.3130,51.0620
+t1 50|Lincoln||-0.5380,53.2320
+t1 900|Norwich||1.2960,52.6290
+t1 50|Exeter||-3.5300,50.7230
+t1 680|Gloucester||-2.2450,51.8650
+t1 680|Worcester||-2.2210,52.1900
+t1 900|Shrewsbury||-2.7520,52.7080
+t1 80|Chester||-2.8910,53.1910
+t1 80|Carlisle||-2.9390,54.8940
+t1 995|Durham||-1.5760,54.7750
+t1 900|Oxford||-1.2570,51.7530
+t1 900|Cambridge||0.1190,52.2060
+t1 1000|Coventry||-1.5100,52.4080
+t1 880|Nottingham||-1.1460,52.9510
+t1 1200|Leeds||-1.5450,53.7960
+t1 1300|Sheffield||-1.4650,53.3820
+t1 1300|Hull||-0.3330,53.7430
+t1 900|Southampton||-1.4040,50.9000
+t1 1180|Portsmouth||-1.1000,50.7990
+t1 1250|Plymouth||-4.1420,50.3700
+t1 50|Colchester||0.9010,51.8900
+t1 1120|Perth||-3.4310,56.3960
+t1 1120|Stirling||-3.9360,56.1180
+t1 1190|Dundee||-2.9700,56.4610
+t1 1150|Inverness||-4.2250,57.4780
+t1 1140|St Andrews||-2.7950,56.3400
+t1 1120|Berwick||-2.0040,55.7700
+t1 1040|Kirkwall||-2.9600,58.9810
+t1 1600|Lerwick||-1.1450,60.1540
+t1 1550|Stornoway||-6.3880,58.2090
+t1 1000|Swansea||-3.9400,51.6200
+t1 1090|Pembroke||-4.9150,51.6760
+t1 1280|Caernarfon||-4.2740,53.1400
+t1 1600|Londonderry||-7.3220,54.9960
+t1 920|Cork||-8.4750,51.8970
+t1 920|Limerick||-8.6240,52.6670
+t1 850|Waterford||-7.1100,52.2600
+t1 1130|Galway||-9.0540,53.2730
+t1 1200|Kilkenny||-7.2520,52.6520
+t2 1120|Dunfermline||-3.4640,56.0710
+t2 1180|Ayr||-4.6310,55.4620
+t2 1180|Dumfries||-3.6090,55.0690
+t2 1120|Elgin||-3.3160,57.6490
+t2 1150|Forres||-3.6120,57.6090
+t2 1120|Haddington||-2.7770,55.9560
+t2 1120|Roxburgh||-2.4560,55.5960
+t2 1120|Jedburgh||-2.5540,55.4780
+t2 1200|Selkirk||-2.8420,55.5490
+t2 1200|Lanark||-3.7800,55.6740
+t2 1140|Montrose||-2.4670,56.7080
+t2 1300|Falkirk||-3.7840,56.0010
+t2 1160|Renfrew||-4.3890,55.8780
+t2 1260|Dumbarton||-4.5700,55.9450
+t2 1700|Greenock||-4.7560,55.9490
+t2 1690|Fort William||-5.1070,56.8180
+t2 1690|Fort Augustus||-4.6790,57.1440
+t2 1700|Campbeltown||-5.6060,55.4250
+t2 1750|Inveraray||-5.0730,56.2310
+t2 1790|Oban||-5.4710,56.4150
+t2 1790|Ullapool||-5.1600,57.8960
+t2 1590|Wick||-3.0930,58.4400
+t2 1590|Thurso||-3.5220,58.5940
+t2 1220|Dornoch||-4.0290,57.8800
+t2 1750|Portree||-6.1950,57.4130
+t2 1700|Paisley||-4.4240,55.8460
+t2 1490|Peterhead||-1.7780,57.5050
+t2 1000|Dunkeld||-3.5890,56.5650
+t2 1200|Kelso||-2.4330,55.5980
+t2 1610|Stromness||-3.2970,58.9640
+t2 80|Bath||-2.3600,51.3810
+t2 870|Leicester||-1.1350,52.6350
+t2 880|Derby||-1.4770,52.9220
+t2 900|Northampton||-0.8960,52.2370
+t2 900|Bedford||-0.4670,52.1350
+t2 900|Ipswich||1.1550,52.0570
+t2 1000|Great Yarmouth||1.7290,52.6080
+t2 1100|King's Lynn||0.3950,52.7530
+t2 1130|Boston||-0.0260,52.9780
+t2 900|Stafford||-2.1170,52.8060
+t2 700|Hereford||-2.7160,52.0550
+t2 1220|Salisbury||-1.7980,51.0690
+t2 900|Dover||1.3120,51.1270
+t2 900|Lancaster||-2.8010,54.0480
+t2 1200|Preston||-2.6990,53.7590
+t2 1170|Scarborough||-0.4000,54.2830
+t2 660|Ripon||-1.5220,54.1360
+t2 1750|Bradford||-1.7530,53.7940
+t2 1750|Middlesbrough||-1.2350,54.5760
+t2 1750|Sunderland||-1.3830,54.9060
+t2 1250|Truro||-5.0510,50.2640
+t2 1614|Penzance||-5.5370,50.1180
+t2 1140|Barnstaple||-4.0580,51.0800
+t2 1090|Carmarthen||-4.3060,51.8560
+t2 1277|Aberystwyth||-4.0830,52.4150
+t2 1090|Brecon||-3.3910,51.9470
+t2 1090|Cardigan||-4.6600,52.0840
+t2 540|Bangor||-4.1270,53.2280
+t2 1750|Merthyr Tydfil||-3.3780,51.7480
+t2 1750|Wrexham||-2.9930,53.0460
+t2 1130|Newport||-2.9980,51.5880
+t2 920|Wexford||-6.4590,52.3360
+t2 1190|Drogheda||-6.3480,53.7150
+t2 1100|Carrickfergus||-5.8060,54.7130
+t2 450|Armagh||-6.6560,54.3480
+t2 1190|Dundalk||-6.4050,54.0040
+t2 1200|Athlone||-7.9430,53.4230
+t2 1240|Sligo||-8.4760,54.2700
+t2 1500|Bantry||-9.4550,51.6800
+t2 1090|Castletown, Man|Castletown (Man)|-4.6530,54.0740
+c1 1100|Edinburgh Castle||-3.2000,55.9486
+c1 1110|Stirling Castle||-3.9480,56.1238
+c1 1078|Tower of London|Tower|-0.0761,51.5081
+c1 1070|Windsor Castle||-0.6040,51.4839
+c1 1066|Dover Castle||1.3214,51.1297
+c1 1283|Conwy Castle||-3.8256,53.2800
+c1 1283|Harlech Castle||-4.1092,52.8600
+c1 1295|Beaumaris Castle||-4.0897,53.2648
+c2 1067|Chepstow Castle||-2.6753,51.6439
+c2 1268|Caerphilly Castle||-3.2203,51.5761
+c2 1277|Rhuddlan Castle||-3.4647,53.2890
+c2 1230|Criccieth Castle||-4.2325,52.9160
+c2 1220|Dolwyddelan Castle||-3.9085,53.0530
+c2 1093|Pembroke Castle||-4.9211,51.6768
+c2 1120|Kenilworth Castle||-1.5922,52.3478
+c2 1068|Warwick Castle||-1.5852,52.2796
+c2 1068|Lincoln Castle||-0.5408,53.2348
+c2 1080|Corfe Castle||-2.0584,50.6397
+c2 1385|Bodiam Castle||0.5435,51.0022
+c2 1087|Rochester Castle||0.5015,51.3896
+c2 1096|Alnwick Castle||-1.7059,55.4156
+c2 547|Bamburgh||-1.7105,55.6090
+c2 1313|Dunstanburgh Castle||-1.5950,55.4900
+c2 1121|Norham Castle||-2.1500,55.7217
+c2 1092|Carlisle Castle||-2.9417,54.8969
+c2 1071|Richmond Castle||-1.7373,54.4021
+c2 1070|Pontefract Castle||-1.3040,53.6956
+c2 1230|Tintagel Castle||-4.7604,50.6680
+c2 1120|Rothesay Castle||-5.0555,55.8367
+c2 1270|Caerlaverock Castle||-3.5241,54.9758
+c2 1250|Bothwell Castle||-4.0949,55.8094
+c2 1240|Urquhart Castle||-4.4419,57.3240
+c2 1220|Eilean Donan||-5.5161,57.2740
+c2 1270|Kildrummy Castle||-2.9057,57.2350
+c2 1220|Dunstaffnage Castle||-5.4370,56.4547
+c2 1220|Duart Castle||-5.6550,56.4557
+c2 1200|Dunvegan Castle||-6.5900,57.4484
+c2 1440|Kilchurn Castle||-5.0290,56.4038
+c2 1260|Inverlochy Castle||-5.0820,56.8325
+c2 1300|Tantallon Castle||-2.6507,56.0560
+c2 1392|Dunnottar Castle||-2.1970,56.9459
+c2 1360|Threave Castle||-3.9697,54.9392
+c2 1300|Lochleven Castle||-3.3904,56.2009
+c2 1350|Doune Castle||-4.0500,56.1852
+c2 1240|Hermitage Castle||-2.7930,55.2560
+c2 1200|Castle Sween||-5.6653,55.9480
+c2 1200|Kisimul Castle||-7.4877,56.9520
+c2 1270|Blair Castle||-3.8456,56.7670
+c2 1390|Glamis Castle||-3.0024,56.6204
+c2 1540|Falkland Palace||-3.2064,56.2540
+c2 1425|Linlithgow Palace||-3.6011,55.9785
+c2 1500|Holyrood Palace||-3.1716,55.9527
+c2 1721|Ruthven Barracks||-4.0406,57.0730
+c2 1769|Fort George||-4.0701,57.5842
+c2 1599|Scalloway Castle||-1.2756,60.1345
+c2 1204|Dublin Castle||-6.2674,53.3429
+c2 1176|Trim Castle||-6.7895,53.5543
+c2 1177|Carrickfergus Castle||-5.8063,54.7133
+c2 1101|Rock of Cashel||-7.8905,52.5201
+c2 1600|Dunluce Castle||-6.5795,55.2108
+a1 563|Iona Abbey|Abtei Iona|-6.3910,56.3350
+a1 635|Lindisfarne||-1.8010,55.6690
+a1 1093|Durham Cathedral|Kathedrale von Durham|-1.5763,54.7732
+a2 597|Canterbury Cathedral|Kathedrale von Canterbury|1.0831,51.2798
+a2 657|Whitby Abbey|Abtei Whitby|-0.6074,54.4883
+a2 674|Jarrow||-1.4723,54.9804
+a2 397|Whithorn||-4.4173,54.7335
+a2 1136|Melrose Abbey|Abtei Melrose|-2.7180,55.5991
+a2 1150|Dryburgh Abbey|Abtei Dryburgh|-2.6500,55.5772
+a2 1138|Jedburgh Abbey|Abtei Jedburgh|-2.5556,55.4767
+a2 1128|Kelso Abbey|Abtei Kelso|-2.4326,55.5971
+a2 1128|Dunfermline Abbey|Abtei Dunfermline|-3.4637,56.0699
+a2 1178|Arbroath Abbey|Abtei Arbroath|-2.5825,56.5624
+a2 1160|St Andrews Cathedral|Kathedrale von St Andrews|-2.7876,56.3399
+a2 1137|St Magnus Cathedral|Magnus-Kathedrale|-2.9590,58.9814
+a2 1224|Elgin Cathedral|Kathedrale von Elgin|-3.3060,57.6506
+a2 1197|Glasgow Cathedral|Kathedrale von Glasgow|-4.2346,55.8629
+a2 1446|Rosslyn Chapel|Rosslyn-Kapelle|-3.1601,55.8554
+a2 1273|Sweetheart Abbey|Abtei Sweetheart|-3.6186,54.9801
+a2 1114|Scone Abbey|Abtei Scone|-3.4376,56.4231
+a2 1132|Fountains Abbey|Abtei Fountains|-1.5819,54.1098
+a2 1132|Rievaulx Abbey|Abtei Rievaulx|-1.1166,54.2576
+a2 1131|Tintern Abbey|Abtei Tintern|-2.6771,51.6968
+a2 712|Glastonbury Abbey|Abtei Glastonbury|-2.7148,51.1465
+a2 960|Westminster Abbey||-0.1273,51.4994
+a2 793|St Albans Abbey|Abtei St Albans|-0.3423,51.7506
+a2 673|Ely||0.2639,52.3986
+a2 1020|Bury St Edmunds||0.7189,52.2440
+a2 655|Peterborough||-0.2391,52.5725
+a2 1220|Salisbury Cathedral|Kathedrale von Salisbury|-1.7975,51.0649
+a2 1220|York Minster|Münster von York|-1.0819,53.9623
+a2 1181|St Davids||-5.2683,51.8820
+a2 1201|Valle Crucis||-3.1868,52.9886
+a2 1164|Strata Florida||-3.8390,52.2754
+a2 544|Clonmacnoise||-7.9861,53.3263
+a2 550|Kells||-6.8797,53.7276
+a2 618|Glendalough||-6.3275,53.0107
+a2 600|Skellig Michael||-10.5383,51.7708
+m0 -9000 1000|Stonehenge||-1.8262,51.1789
+m1 -9000 1000|Avebury||-1.8540,51.4286
+m1 -9000 1000|Calanais||-6.7451,58.1975
+m1 -9000 1000|Skara Brae||-3.3418,59.0487
+m1 -9000 1000|Ring of Brodgar|Ring von Brodgar|-3.2297,59.0014
+m1 -9000 1000|Newgrange||-6.4755,53.6947
+m2 -9000 1000|Maeshowe||-3.1880,58.9965
+m2 -9000 1000|Stones of Stenness|Steine von Stenness|-3.2075,58.9941
+m2 -9000 1000|Kilmartin Glen||-5.4920,56.1260
+m2 -9000 1000|Clava Cairns||-4.0741,57.4739
+m2 -9000 1000|Jarlshof||-1.2908,59.8693
+m2 -9000 1000|Cairnpapple Hill||-3.6225,55.9280
+m2 -9000 1000|Machrie Moor||-5.3145,55.5403
+m2 -9000 1000|Silbury Hill||-1.8575,51.4157
+m2 -9000 1000|West Kennet||-1.8508,51.4086
+m2 -9000 1000|Durrington Walls||-1.7867,51.1925
+m2 -9000 1000|Grimes Graves||0.6750,52.4760
+m2 -9000 1000|Castlerigg||-3.0984,54.6028
+m2 -9000 1000|Long Meg||-2.6674,54.7280
+m2 -9000 1000|Arbor Low||-1.7617,53.1689
+m2 -9000 1000|Rollright Stones|Rollright-Steine|-1.5708,51.9755
+m2 -9000 1000|Star Carr||-0.4230,54.2145
+m2 -9000 1000|Flag Fen||-0.1900,52.5740
+m2 -9000 1000|Must Farm||-0.1773,52.5552
+m2 -9000 1000|Great Orme mines|Bergwerk Great Orme|-3.8490,53.3300
+m2 -9000 1000|Bryn Celli Ddu||-4.2340,53.2077
+m2 -9000 1000|Pentre Ifan||-4.7700,51.9990
+m2 -9000 1000|The Hurlers||-4.4582,50.5164
+m2 -9000 1000|Uffington White Horse|Weißes Pferd von Uffington|-1.5666,51.5776
+m2 -9000 1000|Tara||-6.6114,53.5786
+m2 -9000 1000|Carrowmore||-8.5190,54.2510
+m2 -9000 1000|Céide Fields||-9.4560,54.3070
+m2 -9000 1000|Emain Macha|Emain Macha|-6.6974,54.3480
+b1 -400 300|Broch of Mousa|Broch von Mousa|-1.1819,59.9952
+b2 -400 300|Broch of Gurness|Broch von Gurness|-3.0810,59.1236
+b2 -400 300|Midhowe Broch|Broch Midhowe|-3.1002,59.1575
+b2 -400 300|Clickimin Broch|Broch Clickimin|-1.1656,60.1493
+b2 -400 300|Dun Carloway||-6.7940,58.2696
+b2 -400 300|Dun Telve||-5.5947,57.1945
+b2 -400 300|Dun Dornaigil||-4.6400,58.3660
+b2 -400 300|Carn Liath||-3.9120,57.9888
+b2 -400 300|Edin's Hall||-2.3640,55.8300
+b2 -400 300|Dun Beag||-6.4260,57.3600
+p1 300 900|Dunadd||-5.4786,56.0860
+p1 400 900|Dumbarton Rock||-4.5630,55.9360
+p2 300 1000|Burghead||-3.4950,57.7040
+p2 300 900|Craig Phadrig||-4.2650,57.4790
+p2 300 900|Dundurn||-4.0940,56.3840
+p2 500 1000|Aberlemno||-2.7810,56.6890
+p2 500 1000|Meigle||-3.1610,56.5880
+p2 700 900|Portmahomack||-3.8300,57.8370
+p2 750 1000|Sueno's Stone|Suenos Stein|-3.5970,57.6160
+p2 700 1100|Forteviot||-3.5360,56.3390
+p1 840 1660|Scone||-3.4380,56.4230
+p2 600 700|Yeavering||-2.1150,55.5680
+p2 600 900|Sutton Hoo||1.3380,52.0890
+p2 600 900|Tamworth||-1.6950,52.6350
+p2 800 1300|Birsay||-3.3300,59.1360
+f0 43 410|Hadrian's Wall|Hadrianswall|-2.3310,55.0130
+f1 71 410|Eboracum · York||-1.0830,53.9620
+f1 75 410|Deva · Chester||-2.8900,53.1900
+f1 75 300|Isca · Caerleon||-2.9570,51.6090
+f1 83 87|Inchtuthil||-3.4230,56.5400
+f1 80 211|Trimontium · Newstead||-2.6910,55.5990
+f2 85 410|Vindolanda||-2.3608,54.9911
+f2 85 410|Coria · Corbridge||-2.0290,54.9780
+f2 122 400|Birdoswald||-2.6020,54.9898
+f2 122 400|Segedunum · Wallsend||-1.5320,54.9880
+f2 80 211|Cramond||-3.2970,55.9790
+f2 80 211|Ardoch||-3.8750,56.2670
+f2 142 165|Rough Castle||-3.8570,55.9980
+f2 142 165|Bar Hill||-4.0730,55.9610
+f2 142 165|Bearsden||-4.3140,55.9190
+f2 50 410|Verulamium · St Albans||-0.3560,51.7500
+f2 60 410|Aquae Sulis · Bath||-2.3590,51.3810
+f2 50 410|Corinium · Cirencester||-1.9640,51.7120
+f2 50 410|Calleva · Silchester||-1.0820,51.3570
+f2 60 410|Viroconium · Wroxeter||-2.6440,52.6740
+f2 60 410|Isca · Exeter||-3.5310,50.7230
+f2 43 410|Rutupiae · Richborough||1.3320,51.2940
+f2 75 280|Fishbourne||-0.8100,50.8370
+f2 77 410|Segontium · Caernarfon||-4.2660,53.1370
+f2 75 410|Venta Silurum · Caerwent||-2.7680,51.6110
+f2 285 410|Portchester||-1.1140,50.8370
+f2 75 410|Dolaucothi||-3.9500,52.0450
+f2 80 410|Hardknott||-3.2050,54.4030
+i1 1709 1922|Coalbrookdale||-2.4850,52.6380
+i1 1771 1990|Cromford||-1.5550,53.1090
+i1 1785 1968|New Lanark||-3.7830,55.6620
+i2 1789 1980|Blaenavon||-3.0890,51.7770
+i2 1759 1980|Carron Works|Eisenwerk Carron|-3.7900,56.0230
+i2 1805|Pontcysyllte Aqueduct|Aquädukt Pontcysyllte|-3.0878,52.9705
+i2 1825 1980|Shildon||-1.6370,54.6280
+i2 1776 1922|Saltaire||-1.7900,53.8390
+i2 1822|Neptune's Staircase|Neptune's Staircase|-5.0960,56.8480
+i2 1890|Forth Bridge||-3.3880,56.0000
+i2 1887|Tay Bridge|Tay-Brücke|-2.9880,56.4380
+i2 1826|Menai Bridge|Menai-Brücke|-4.1630,53.2201
+i2 1864|Clifton Bridge|Clifton-Brücke|-2.6279,51.4549
+i2 1870 1970|Clydebank||-4.4050,55.9000
+i2 1888 1971|Fairfield, Govan||-4.3160,55.8650
+i2 1973|Grangemouth||-3.7100,56.0170
+i2 1978|Sullom Voe||-1.2900,60.4580

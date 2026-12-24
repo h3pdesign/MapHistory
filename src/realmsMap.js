@@ -131,7 +131,7 @@ export function realmsMap(draw,folder){
       if('letterSpacing' in ctx)ctx.letterSpacing=letters*(state?.1:.04)+'px'
       const width=text=>ctx.measureText(text).width
       for(const p of items){
-        if(!p.name[german]||!spot(p,0))continue
+        if(!p.name[german]||view.together&&taken.named?.has(p.name[german])||!spot(p,0))continue
         const [x,y]=at,room=p.reach*size*1.2,text=p.name[german]
         const rows=!state?text.split(' · '):width(text.toUpperCase())>room*.8?text.toUpperCase().split(' '):[text.toUpperCase()]
         const wide=Math.max(...rows.map(width)),tall=rows.length*letters*1.15
@@ -140,6 +140,8 @@ export function realmsMap(draw,folder){
           const top=y+shift*letters-tall/2,area=[x-wide/2-2,top,x+wide/2+2,top+tall]
           if(!free(taken,area))continue
           taken.push(area)
+          // Two maps of the same years can name the same state.
+          if(view.together)(taken.named??=new Set()).add(p.name[german])
           rows.forEach((row,i)=>write(ctx,row,x,top+(i+.5)*letters*1.15,colour,ink.halo,2.5))
           break
         }
