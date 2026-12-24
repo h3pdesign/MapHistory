@@ -55,7 +55,7 @@ x|2|1961|1990||Heinrich-Heine-Straße crossing|Grenzübergang Heinrich-Heine-Str
 r|1|1237|||Spandauer Straße||road:Spandauer Straße
 r|1|1237|||Stralauer Straße||road:Stralauer Straße
 r|1|1237|||Klosterstraße||road:Klosterstraße
-r|1|1237|||Breite Straße||road:Breite Straße
+r|1|1237|||Breite Straße||road:Breite Straße@13.4042,52.5152,250
 r|1|1237|||Jüdenstraße||road:Jüdenstraße
 r|2|1237|||Poststraße||road:Poststraße
 r|2|1237|||Rosenstraße||road:Rosenstraße
@@ -133,13 +133,13 @@ r|1|1880|||Eberswalder Straße||road:Eberswalder Straße
 r|1|1880|||Warschauer Straße||road:Warschauer Straße
 r|1|1880|||Petersburger Straße||road:Petersburger Straße
 r|1|1880|||Frankfurter Allee||road:Frankfurter Allee
-r|1|1880|||Seestraße||road:Seestraße
+r|1|1880|||Seestraße||road:Seestraße@13.3458,52.5476,1800
 r|1|1880|||Müllerstraße||road:Müllerstraße
 r|1|1880|||Kottbusser Damm||road:Kottbusser Damm
 r|1|1880|||Karl-Liebknecht-Straße||road:Karl-Liebknecht-Straße
 r|1|1880|||Bismarckstraße||road:Bismarckstraße
 r|1|1880|||Hardenbergstraße||road:Hardenbergstraße
-r|1|1880|||Hauptstraße||road:Hauptstraße
+r|1|1880|||Hauptstraße||road:Hauptstraße@13.3484,52.4816,1400
 r|1|1935|||East-West Axis (Straße des 17. Juni)|Ost-West-Achse (Straße des 17. Juni)|road:Straße des 17. Juni
 r|3|1890|||-||net:main
 r|2|1300|||Long Bridge (Rathausbrücke)|Lange Brücke (Rathausbrücke)|road:Rathausbrücke

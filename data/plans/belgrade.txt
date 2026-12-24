@@ -38,7 +38,7 @@ r|0|100|||Knez Mihailova||road:Кнеза Михаила
 r|0|1840|||Terazije||road:Теразије
 r|1|1720|||Cara Dušana||road:Цара Душана
 r|1|1860|||Kralja Milana||road:Краља Милана
-r|1|1870|||Nemanjina||road:Немањина
+r|1|1870|||Nemanjina||road:Немањина@20.4613,44.8051,550
 r|1|1890|||Bulevar kralja Aleksandra||road:Булевар краља Александра
 w|1|1460|||Nebojša Tower|Nebojša-Turm|l:20.4487,44.8276
 x|1|1521|1717|~|Batal Mosque|Batal-Moschee|l:20.4650,44.8120

@@ -1,28 +1,191 @@
-# Milan (Mediolanum). scripts/plans.py describes the columns:
+# Milan from the Insubrian settlement to today.
 # kind | rank | first year | last year | certainty | English | German | shape
 g|9|-400|-50|?|-||poly:9.1820,45.4660 9.1815,45.4625 9.1840,45.4610 9.1880,45.4615 9.1900,45.4640 9.1885,45.4665 9.1850,45.4672
 g|9|-49||~|-||poly:9.1800,45.4655 9.1800,45.4620 9.1813,45.4600 9.1850,45.4597 9.1890,45.4604 9.1922,45.4633 9.1930,45.4655 9.1908,45.4680 9.1855,45.4686 9.1815,45.4674
 g|9|290||~|-||poly:9.1780,45.4660 9.1778,45.4605 9.1813,45.4600 9.1800,45.4655 9.1815,45.4674
 g|9|290||~|-||poly:9.1930,45.4655 9.1908,45.4680 9.1935,45.4690 9.1965,45.4675 9.1980,45.4650 9.1960,45.4632 9.1922,45.4633
-w|0|-49||~|City wall|Stadtmauer|line:9.1800,45.4655 9.1800,45.4620 9.1813,45.4600 9.1850,45.4597 9.1890,45.4604 9.1922,45.4633 9.1930,45.4655 9.1908,45.4680 9.1855,45.4686 9.1815,45.4674 9.1800,45.4655
-w|0|290||~|Wall of Maximian|Mauer Maximians|line:9.1815,45.4674 9.1780,45.4660 9.1778,45.4605 9.1813,45.4600+line:9.1908,45.4680 9.1935,45.4690 9.1965,45.4675 9.1980,45.4650 9.1960,45.4632 9.1922,45.4633
+w|0|-49|1162|~|City wall|Stadtmauer|line:9.1800,45.4655 9.1800,45.4620 9.1813,45.4600 9.1850,45.4597 9.1890,45.4604 9.1922,45.4633 9.1930,45.4655 9.1908,45.4680 9.1855,45.4686 9.1815,45.4674 9.1800,45.4655
+w|0|290|1162|~|Wall of Maximian|Mauer Maximians|line:9.1815,45.4674 9.1780,45.4660 9.1778,45.4605 9.1813,45.4600+line:9.1908,45.4680 9.1935,45.4690 9.1965,45.4675 9.1980,45.4650 9.1960,45.4632 9.1922,45.4633
 x|1|290|||Tower of Maximian|Turm Maximians|osm:Torre di Massimiano
-x|2|-49||~|Porta Ticinensis||l:9.18130,45.46000
-x|2|-49||~|Porta Romana||l:9.18900,45.46040
-x|2|-49||~|Porta Vercellina||l:9.18000,45.46520
-r|0|-49||~|Cardo maximus||line:9.1855,45.4686 9.1862,45.4650 9.1862,45.4625 9.1855,45.4597
-r|0|-49||~|Decumanus maximus||line:9.1800,45.4653 9.1835,45.4647 9.1862,45.4636 9.1890,45.4604
-r|1|380||~|Colonnaded street to Rome|Säulenstraße nach Rom|line:9.1890,45.4604 9.1932,45.4582 9.1965,45.4562
-a|0|-49||~|Forum||rect:9.18590,45.46330,165,57,150
-s|0|-10||~|Theatre|Theater|theatre:9.18256,45.46529,95,225
+x|2|-49|600|~|Porta Ticinensis||l:9.18130,45.46000
+x|2|-49|600|~|Porta Romana||l:9.18900,45.46040
+x|2|-49|600|~|Porta Vercellina||l:9.18000,45.46520
+r|0|-49|600|~|Cardo maximus||line:9.1855,45.4686 9.1862,45.4650 9.1862,45.4625 9.1855,45.4597
+r|0|-49|600|~|Decumanus maximus||line:9.1800,45.4653 9.1835,45.4647 9.1862,45.4636 9.1890,45.4604
+r|1|380|600|~|Colonnaded street to Rome|Säulenstraße nach Rom|line:9.1890,45.4604 9.1932,45.4582 9.1965,45.4562
+a|0|-49|600|~|Forum||rect:9.18590,45.46330,165,57,150
+s|0|-10|1162|~|Theatre|Theater|theatre:9.18256,45.46529,95,225
 s|0|80|400|~|Amphitheatre|Amphitheater|oval:9.17880,45.45665,155,125,115,75,45
-s|0|290||~|Circus|Circus|circus:9.17930,45.46300,460,85,165
-b|0|290|||Imperial palace|Kaiserpalast|poly:9.180708,45.465272 9.180707,45.465346 9.180681,45.465358 9.180523,45.465338 9.180410,45.465296 9.180386,45.464943 9.180590,45.464902 9.180601,45.464951 9.180590,45.465056 9.180606,45.465075 9.180687,45.465056
-m|0|290||~|Baths of Hercules|Herkulesthermen|rect:9.19600,45.46500,125,105,150
-t|0|353||~|Cathedral of Saint Thecla|Kathedrale Santa Tecla|rect:9.18970,45.46420,68,45,95
-t|2|378||~|Baptistery of Saint John|Baptisterium San Giovanni|l:9.19050,45.46420
+s|0|290|600|~|Circus|Circus|circus:9.17930,45.46300,460,85,165
+b|0|290|600||Imperial palace|Kaiserpalast|poly:9.180708,45.465272 9.180707,45.465346 9.180681,45.465358 9.180523,45.465338 9.180410,45.465296 9.180386,45.464943 9.180590,45.464902 9.180601,45.464951 9.180590,45.465056 9.180606,45.465075 9.180687,45.465056
+m|0|290|600|~|Baths of Hercules|Herkulesthermen|rect:9.19600,45.46500,125,105,150
+t|0|353|1461|~|Cathedral of Saint Thecla|Kathedrale Santa Tecla|rect:9.18970,45.46420,68,45,95
+t|2|378|1394|~|Baptistery of Saint John|Baptisterium San Giovanni|l:9.19050,45.46420
 t|0|370|||Basilica of Saint Lawrence|Basilika San Lorenzo|osm:Basilica di San Lorenzo Maggiore
 x|1|370|||Columns of Saint Lawrence|Säulen von San Lorenzo|osm:Colonne di San Lorenzo
 t|0|386|||Basilica of the Martyrs (Saint Ambrose)|Basilika der Märtyrer (Sant'Ambrogio)|osm:Basilica di Sant'Ambrogio
 t|1|382|||Basilica of the Apostles (San Nazaro)|Apostelbasilika (San Nazaro)|osm:Basilica San Nazaro in Brolo
 t|1|390|||Basilica of the Virgins (San Simpliciano)|Basilika der Jungfrauen (San Simpliciano)|osm:Basilica di San Simpliciano
+# After antiquity
+g|9|1000|1950|~|-||poly:9.1800,45.4655 9.1778,45.4660 9.1778,45.4605 9.1813,45.4600 9.1850,45.4597 9.1890,45.4604 9.1922,45.4633 9.1960,45.4632 9.1980,45.4650 9.1965,45.4675 9.1935,45.4690 9.1908,45.4680 9.1855,45.4686
+g|9|1171|1950||-||poly:9.1960,45.4726 9.1985,45.4705 9.1992,45.4685 9.1990,45.4655 9.1984,45.4629 9.1970,45.4600 9.1935,45.4570 9.1890,45.4563 9.1845,45.4566 9.1810,45.4576 9.1778,45.4588 9.1750,45.4615 9.1738,45.4640 9.1742,45.4665 9.1765,45.4690 9.1800,45.4712 9.1845,45.4722 9.1896,45.4732
+g|9|1562|1950||-||poly:9.2050,45.4745 9.2005,45.4780 9.1925,45.4800 9.1870,45.4808 9.1815,45.4798 9.1760,45.4785 9.1700,45.4765 9.1668,45.4725 9.1655,45.4665 9.1645,45.4632 9.1715,45.4560 9.1800,45.4520 9.1868,45.4518 9.1960,45.4516 9.2022,45.4516 9.2045,45.4560 9.2075,45.4620 9.2065,45.4690
+g|9|1885|1950|~|-||poly:9.1560,45.4600 9.1555,45.4740 9.1640,45.4800 9.1800,45.4840 9.1990,45.4835 9.2110,45.4790 9.2135,45.4650 9.2110,45.4500 9.2000,45.4445 9.1800,45.4440 9.1650,45.4480
+g|9|1950|||-||built:milan_today,30
+h|0|||~|-||waters:45000
+r|3|1000||~|-||net:9.1800,45.4655 9.1778,45.4660 9.1778,45.4605 9.1813,45.4600 9.1850,45.4597 9.1890,45.4604 9.1922,45.4633 9.1960,45.4632 9.1980,45.4650 9.1965,45.4675 9.1935,45.4690 9.1908,45.4680 9.1855,45.4686
+r|3|1250||~|-||net:9.1960,45.4726 9.1985,45.4705 9.1992,45.4685 9.1990,45.4655 9.1984,45.4629 9.1970,45.4600 9.1935,45.4570 9.1890,45.4563 9.1845,45.4566 9.1810,45.4576 9.1778,45.4588 9.1750,45.4615 9.1738,45.4640 9.1742,45.4665 9.1765,45.4690 9.1800,45.4712 9.1845,45.4722 9.1896,45.4732 - poly:9.1800,45.4655 9.1778,45.4660 9.1778,45.4605 9.1813,45.4600 9.1850,45.4597 9.1890,45.4604 9.1922,45.4633 9.1960,45.4632 9.1980,45.4650 9.1965,45.4675 9.1935,45.4690 9.1908,45.4680 9.1855,45.4686
+r|3|1650||~|-||net:9.2050,45.4745 9.2005,45.4780 9.1925,45.4800 9.1870,45.4808 9.1815,45.4798 9.1760,45.4785 9.1700,45.4765 9.1668,45.4725 9.1655,45.4665 9.1645,45.4632 9.1715,45.4560 9.1800,45.4520 9.1868,45.4518 9.1960,45.4516 9.2022,45.4516 9.2045,45.4560 9.2075,45.4620 9.2065,45.4690 - poly:9.1800,45.4655 9.1778,45.4660 9.1778,45.4605 9.1813,45.4600 9.1850,45.4597 9.1890,45.4604 9.1922,45.4633 9.1960,45.4632 9.1980,45.4650 9.1965,45.4675 9.1935,45.4690 9.1908,45.4680 9.1855,45.4686 - poly:9.1960,45.4726 9.1985,45.4705 9.1992,45.4685 9.1990,45.4655 9.1984,45.4629 9.1970,45.4600 9.1935,45.4570 9.1890,45.4563 9.1845,45.4566 9.1810,45.4576 9.1778,45.4588 9.1750,45.4615 9.1738,45.4640 9.1742,45.4665 9.1765,45.4690 9.1800,45.4712 9.1845,45.4722 9.1896,45.4732
+r|3|1900||~|-||net:9.1560,45.4600 9.1555,45.4740 9.1640,45.4800 9.1800,45.4840 9.1990,45.4835 9.2110,45.4790 9.2135,45.4650 9.2110,45.4500 9.2000,45.4445 9.1800,45.4440 9.1650,45.4480 - poly:9.1800,45.4655 9.1778,45.4660 9.1778,45.4605 9.1813,45.4600 9.1850,45.4597 9.1890,45.4604 9.1922,45.4633 9.1960,45.4632 9.1980,45.4650 9.1965,45.4675 9.1935,45.4690 9.1908,45.4680 9.1855,45.4686 - poly:9.1960,45.4726 9.1985,45.4705 9.1992,45.4685 9.1990,45.4655 9.1984,45.4629 9.1970,45.4600 9.1935,45.4570 9.1890,45.4563 9.1845,45.4566 9.1810,45.4576 9.1778,45.4588 9.1750,45.4615 9.1738,45.4640 9.1742,45.4665 9.1765,45.4690 9.1800,45.4712 9.1845,45.4722 9.1896,45.4732 - poly:9.2050,45.4745 9.2005,45.4780 9.1925,45.4800 9.1870,45.4808 9.1815,45.4798 9.1760,45.4785 9.1700,45.4765 9.1668,45.4725 9.1655,45.4665 9.1645,45.4632 9.1715,45.4560 9.1800,45.4520 9.1868,45.4518 9.1960,45.4516 9.2022,45.4516 9.2045,45.4560 9.2075,45.4620 9.2065,45.4690
+r|2|1880|||-||net:main
+e|3|1840|||-||net:rail
+h|1|1171|1930|~|Inner canal (moat of 1171)|Innerer Kanal (Graben von 1171)|line:9.1960,45.4726 9.1985,45.4705 9.1992,45.4685 9.1990,45.4655 9.1984,45.4629 9.1970,45.4600 9.1935,45.4570 9.1890,45.4563 9.1845,45.4566 9.1810,45.4576 9.1778,45.4588 9.1750,45.4615 9.1738,45.4640 9.1742,45.4665 9.1765,45.4690 9.1800,45.4712 9.1845,45.4722 9.1896,45.4732 9.1960,45.4726
+h|1|1257|||Naviglio Grande||l:9.1690,45.4505
+w|0|1171|1562|~|Medieval walls|Mittelalterliche Mauern|line:9.1960,45.4726 9.1985,45.4705 9.1992,45.4685 9.1990,45.4655 9.1984,45.4629 9.1970,45.4600 9.1935,45.4570 9.1890,45.4563 9.1845,45.4566 9.1810,45.4576 9.1778,45.4588 9.1750,45.4615 9.1738,45.4640 9.1742,45.4665 9.1765,45.4690 9.1800,45.4712 9.1845,45.4722 9.1896,45.4732 9.1960,45.4726
+w|0|1562|1889|~|Spanish walls|Spanische Mauern|line:9.20515,45.47397 9.20595,45.47392 9.20671,45.47509 9.20491,45.47538 9.20448,45.47490 9.20102,45.47760 9.20174,45.47785 9.20156,45.47911 9.19983,45.47875 9.19977,45.47818 9.19323,45.47982 9.19369,45.48028 9.19301,45.48129 9.19169,45.48067 9.19174,45.48011 9.18776,45.48069 9.18812,45.48119 9.18695,45.48214 9.18585,45.48115 9.18625,45.48066 9.18225,45.47994 9.18226,45.48050 9.18096,45.48108 9.18032,45.48009 9.18076,45.47963 9.17674,45.47867 9.17669,45.47924 9.17529,45.47974 9.17478,45.47869 9.17530,45.47827 9.17070,45.47673 9.17056,45.47729 9.16870,45.47748 9.16884,45.47616 9.16962,45.47603 9.16718,45.47297 9.16661,45.47337 9.16500,45.47293 9.16588,45.47190 9.16668,45.47196 9.16562,45.46704 9.16488,45.46727 9.16363,45.46674 9.16454,45.46594 9.16534,45.46597 9.16466,45.46373 9.16395,45.46399 9.16263,45.46294 9.16442,45.46232 9.16494,45.46275 9.17106,45.45645 9.17030,45.45627 9.17016,45.45505 9.17189,45.45516 9.17214,45.45570 9.17936,45.45230 9.17875,45.45193 9.17941,45.45073 9.18095,45.45143 9.18078,45.45198 9.18602,45.45182 9.18578,45.45129 9.18673,45.45047 9.18776,45.45123 9.18758,45.45178 9.19522,45.45162 9.19499,45.45108 9.19597,45.45026 9.19699,45.45106 9.19678,45.45160 9.20142,45.45160 9.20121,45.45106 9.20329,45.45051 9.20327,45.45206 9.20247,45.45211 9.20423,45.45549 9.20489,45.45516 9.20629,45.45555 9.20556,45.45647 9.20476,45.45651 9.20724,45.46149 9.20791,45.46117 9.20939,45.46184 9.20817,45.46274 9.20742,45.46254 9.20658,45.46846 9.20737,45.46837 9.20838,45.46919 9.20708,45.46978 9.20635,45.46953 9.20515,45.47397
+v|0|1162|1167||Destroyed by Frederick Barbarossa in 1162|1162 von Friedrich Barbarossa zerstört|poly:9.1960,45.4726 9.1985,45.4705 9.1992,45.4685 9.1990,45.4655 9.1984,45.4629 9.1970,45.4600 9.1935,45.4570 9.1890,45.4563 9.1845,45.4566 9.1810,45.4576 9.1778,45.4588 9.1750,45.4615 9.1738,45.4640 9.1742,45.4665 9.1765,45.4690 9.1800,45.4712 9.1845,45.4722 9.1896,45.4732
+v|0|1943|1955|~|Damaged by the air raids of 1943|Durch die Luftangriffe von 1943 beschädigt|poly:9.1960,45.4726 9.1985,45.4705 9.1992,45.4685 9.1990,45.4655 9.1984,45.4629 9.1970,45.4600 9.1935,45.4570 9.1890,45.4563 9.1845,45.4566 9.1810,45.4576 9.1778,45.4588 9.1750,45.4615 9.1738,45.4640 9.1742,45.4665 9.1765,45.4690 9.1800,45.4712 9.1845,45.4722 9.1896,45.4732
+j|1|1171|||Brera||l:9.1880,45.4725
+j|1|1171|||Porta Ticinese||l:9.1808,45.4560
+j|1|1562|||Navigli||l:9.1770,45.4510
+j|2|1885|||Porta Venezia||l:9.2080,45.4760
+r|1|1200|||Corso di Porta Romana||road:Corso di Porta Romana
+r|1|1200|||Corso Venezia||road:Corso Venezia
+r|1|1200|||Corso di Porta Ticinese||road:Corso di Porta Ticinese
+r|1|1200|||Corso Magenta||road:Corso Magenta
+r|1|1200|||Via Torino||road:Via Torino
+r|1|1812|||Via Alessandro Manzoni||road:Via Alessandro Manzoni
+a|0|1330|||Piazza del Duomo||l:9.1897,45.4641
+a|0|1228|||Piazza dei Mercanti (Broletto)||l:9.1877,45.4647
+x|0|1456|||Ospedale Maggiore (Ca' Granda)||l:9.1942,45.4603
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+t|0|1386|||Milan Cathedral|Mailänder Dom|at:9.191612,45.464167,9937
+s|0|1778|||La Scala|Teatro alla Scala|at:9.189114,45.467604,5979
+t|0|1482|||Santa Maria delle Grazie||at:9.171132,45.465976,2159
+f|0|1368||~|Sforza Castle|Castello Sforzesco|at:9.178091,45.470301,14977
+x|0|1877|||Galleria Vittorio Emanuele II||at:9.190006,45.465642,3961
+x|1|1609|||Biblioteca Ambrosiana||at:9.185731,45.463418,3477
+x|0|1931|||Milano Centrale railway station|Bahnhof Milano Centrale|at:9.203523,45.486366,19303
+x|0|2014|||Bosco Verticale||l:9.19028,45.48583
+b|1|1138||~|Royal Palace of Milan|Königlicher Palast|at:9.19087,45.462903,7735
+x|0|1764|||Brera Astronomical Observatory|Osservatorio Astronomico di Brera|l:9.18770,45.47199
+t|1|1482|||Santa Maria presso San Satiro||at:9.18826,45.462452,875
+x|0|1879|||Milano Cadorna railway station|Bahnhof Milano Cadorna|at:9.174366,45.469238,1390
+x|1|1961|||Milano Porta Garibaldi|Bahnhof Milano Porta Garibaldi|at:9.187227,45.48454,5488
+x|1|1958|||Torre Velasca||at:9.190509,45.460005,435
+x|1|1933|||Triennale di Milano||l:9.17371,45.47181
+o|1|1893|||Parco Sempione|Simplonpark|at:9.176967,45.472996,463222
+t|1|1190|||Basilica of Sant'Eustorgio|Basilika Sant'Eustorgio|at:9.181468,45.453971,2408
+t|1|1269|||San Bernardino alle Ossa||at:9.195559,45.462619,1022
+t|1|1493|||Santa Maria presso San Celso Church|Santa Maria presso San Celso|at:9.187794,45.454309,298
+s|1|1806|||Arena Civica||at:9.178294,45.475664,3091
+s|1|1872|||Teatro dal Verme||at:9.181057,45.467247,2669
+t|1|1847|||San Carlo al Corso||at:9.196199,45.466285,1529
+t|1|1486|||Santa Maria della Passione Church|Santa Maria della Passione|at:9.203755,45.465254,2699
+t|1|1503|||San Maurizio al Monastero Maggiore|San Maurizio|at:9.178957,45.465409,750
+t|1|1601|||Sant'Alessandro in Zebedia Church|Sant'Alessandro in Zebedia|at:9.187018,45.460938,1753
+t|1|1254|||San Marco Church|San Marco|at:9.188851,45.473311,3175
+t|1|1460|||San Pietro in Gessate Church|San Pietro in Gessate|at:9.201513,45.4631,1596
+o|1|1784|||Giardini Pubblici Indro Montanelli||at:9.200348,45.474572,177176
+b|1|1903|||Palazzo Castiglioni||at:9.200561,45.470907,1187
+x|1|1838|||Arch of Peace|Arco della Pace|at:9.172426,45.475693,371
+t|1|701||~|San Giorgio al Palazzo Church||at:9.183987,45.460935,288|8th century, source gives no year|8. Jahrhundert, Quelle nennt kein Jahr
+a|1|1858|||Piazza della Scala||l:9.18962,45.46674
+s|1|1803|||Teatro Carcano||at:9.195522,45.456747,1916
+b|1|1796|||Royal Villa of Milan||at:9.199541,45.472575,1664
+s|1|1961|||PalaLido||at:9.14224,45.482607,5010
+t|1|701||~|San Vincenzo in Prato||at:9.173981,45.457674,1094|8th century, source gives no year|8. Jahrhundert, Quelle nennt kein Jahr
+o|1|1774|||Orto Botanico di Brera||l:9.18924,45.47102
+t|1|1030||~|San Sepolcro Church|San Sepolcro|at:9.185411,45.46315,551
+t|1|1200|1948||San Giovanni in Conca||l:9.18881,45.46111
+t|1|1630|||Sant'Angelo Church|Sant'Angelo|at:9.192808,45.475906,2205
+t|1|801||~|San Babila Church|Basilika San Babila|at:9.198376,45.466971,817|9th century, source gives no year|9. Jahrhundert, Quelle nennt kein Jahr
+x|1|1931|||Milano Lambrate railway station|Bahnhof Milano Lambrate|l:9.23733,45.48493
+w|2|1828|||Porta Venezia||at:9.205239,45.474294,442
+x|2|1870|||Milano Porta Genova railway station|Bahnhof Milano Porta Genova|l:9.16944,45.45333
+t|2|1460|||Portinari Chapel|Portinarikapelle|at:9.181393,45.454557,5367
+t|2|1549|||San Paolo Converso||at:9.187348,45.457312,494
+t|2|1870|||Basilica di Sant'Eufemia||at:9.188597,45.457465,830
+t|2|401||~|Basilica di San Calimero||at:9.192993,45.45671,189|5th century, source gives no year|5. Jahrhundert, Quelle nennt kein Jahr
+s|2|1779|||Teatro Lirico|Teatro della Canobbiana|at:9.191527,45.461705,2328
+t|2|1577|||San Sebastiano||at:9.1861,45.462278,777
+t|2|1330|||San Gottardo in Corte Church||at:9.191939,45.462795,358
+t|2|1892|||Central Synagogue of Milan|Synagoge|at:9.198922,45.460263,724
+x|2|1891|||Milano Scalo Romana railway station|Bahnhof Milano Scalo Romana|l:9.21326,45.44587
+t|2|1250|||San Cristoforo sul Naviglio Church||at:9.15484,45.447743,318
+w|2|1814|||Porta Ticinese||at:9.180207,45.452486,267
+w|2|1828|||Porta Garibaldi||at:9.186966,45.480765,203
+w|1|1171|||Archi di Porta Nuova|Porta Nuova|at:9.194861,45.472137,182
+s|2|1935|||Velodromo Vigorelli|Velodromo Maspes-Vigorelli|at:9.157348,45.481462,10227
+x|2|2003|||Milano Nord Domodossola railway station||l:9.16194,45.48111
+o|2|1956|||Basilicas Park|Basiliken Park|l:9.18004,45.45578
+t|2|1401|||Santa Maria del Carmine||at:9.186013,45.470448,2691|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+t|2|1401|||Santa Maria Incoronata Church|Santa Maria Incoronata|at:9.186606,45.479435,884|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+t|2|1582|||Sant'Antonio abate||at:9.193617,45.46114,1027
+t|2|1497|||Santa Maria della Pace||at:9.201587,45.459806,1334
+t|2|1621|||San Vito in Pasquirolo Church||at:9.196192,45.464721,226
+w|1|1598|||Porta Romana||at:9.202056,45.452239,42
+t|2|1949|||Tempio Valdese||at:9.196795,45.461556,547
+t|2|1695|||Rotonda della Besana||at:9.205212,45.45978,1497
+t|2|1001||~|Oratorio di San Protaso||at:9.150299,45.454411,43|11th century, source gives no year|11. Jahrhundert, Quelle nennt kein Jahr
+s|2|1924|||Teatro Nazionale||at:9.153928,45.466743,1366
+w|2|1939|||Pusterla di Sant'Ambrogio||at:9.173861,45.461987,245
+x|2|2008|||Palazzo Bocconi||at:9.187807,45.450699,8188
+t|2|1728|||Chiesa di San Francesco di Paola||at:9.193571,45.470197,815
+t|2|1652|||Santa Maria alla Porta Church||at:9.181609,45.46546,608
+t|2|1902|||Sant'Antonio da Padova Sanctuary|Basilika St. Antonius von Padua|at:9.18213,45.484783,1067
+t|2|1488|||San Carlo al Lazzaretto||at:9.204543,45.47725,428
+t|2|1900|||San Camillo de Lellis Sanctuary||at:9.203894,45.482157,621
+x|2|2018|||Gioia 22 Tower||at:9.19703,45.485328,2980
+t|2|1616|||San Giuseppe Church||at:9.189138,45.468534,583
+b|2|1900|||Casa Ferrario||at:9.187232,45.463288,185
+s|2|1813|1872||Teatro Re||l:9.18933,45.46510
+b|2|1902|||Palazzo del Credito Italiano||at:9.18719,45.465965,5810
+x|2|1933|||Torre Branca||at:9.172885,45.473285,90
+t|2|1500|||Santa Maria al Paradiso Church||at:9.195403,45.455129,658
+x|2|2026|||A2A Tower||l:9.20239,45.44654
+x|2|1900|||Casa Campanini||at:9.204231,45.465725,559
+o|2|1969|||Parco Alessandrini||at:9.226942,45.449549,59446
+x|2|1900|||Casa Guazzoni||at:9.208066,45.474757,409
+x|2|1929|2003||Milano Nord Bullona railway station|Bahnhof Milano Nord Bullona|l:9.16071,45.48615
+t|2|1401|||Chiesa di San Bernardino alle Monache||at:9.17856,45.460279,282|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+a|2|1932|||Piazza degli Affari||at:9.183279,45.464764,2166
+n|2|1924|||Civico Mausoleo Palanti||at:9.177801,45.487723,233446
+t|2|1507|||Santa Maria alla Fontana Church||at:9.187788,45.492512,1305
+o|2|2004|||Library of Trees park||at:9.192055,45.484522,81425
+t|2|1708|||Santa Maria della Sanità Church||at:9.198393,45.464549,564
+s|2|1950|||Teatro Manzoni||at:9.19451,45.47111,2540
+t|2|1735|||San Pietro Celestino church||at:9.199175,45.469564,761
+t|2|1864|||San Bartolomeo||at:9.195619,45.475991,734
+t|2|1930|||Santi Nereo e Achilleo Basilica||at:9.234253,45.468108,3159
+w|2|1813|||Porta Nuova||at:9.192692,45.479857,282
+o|3|1970|||Andrea Campagna Park||l:9.14483,45.43632
+o|3|1935|||Don Giussani Park||at:9.166146,45.457979,45289
+n|3|1928|||Tempio della Vittoria||l:9.17564,45.46320
+o|3|1924|||Casa della Meridiana||l:9.19314,45.45588
+t|3|1926|||Santa Maria Annunciata in Chiesa Rossa||at:9.1782,45.432826,1208
+b|3|1915|||Palazzo del Touring Club Italiano||at:9.187674,45.459015,1251
+o|3|1928|||Giardini Perego||at:9.192037,45.472046,4829
+w|3|1880|||Porta Volta||at:9.182179,45.481919,214
+x|3|2016|||Feltrinelli Porta Volta||at:9.184312,45.481416,875
+x|3|1840|1850||Milano Porta Nuova railway station (1840)|Bahnhof Milano Porta Nuova|l:9.18998,45.48100
+x|3|1850|1864||Milano Porta Nuova railway station (1850)|Bahnhof Milano Porta Nuova|l:9.19128,45.48170
+x|3|1864|1931||Milano Centrale railway station (1864)|Bahnhof Milano Centrale|l:9.19830,45.47990
+x|3|1931|1961||Milano Porta Nuova railway station (1931)|Bahnhof Milano Porta Nuova|l:9.19616,45.48070
+b|3|1887|||Palazzo Luraschi||at:9.205119,45.475194,1019
+t|3|1885|||San Gioachimo Church||at:9.19791,45.481719,904
+x|3|1936|||Torre Locatelli||at:9.198637,45.480784,733
+t|3|1900|||Sant'Agostino Basilica||at:9.200767,45.488504,2533
+t|3|1576|||San Tomaso in Terramara Church|San Tomaso in Terramara|at:9.18535,45.467532,537
+b|3|1907|||Casa Vanoni||at:9.18704,45.463366,420
+b|3|1470|1864|~|Coperto dei Figini||l:9.18977,45.46450
+t|3|1259|||San Nicolao Church||at:9.177095,45.466584,277
+b|3|1933|||Palazzo dell'Arte Bernocchi|Triennale Bernocchi|at:9.173854,45.472403,5859
+t|3|1900|||Corpus Domini Church||at:9.170066,45.474832,2392
+x|3|1997|||Milano Porta Garibaldi Passante railway station|Bahnhof Milano Porta Garibaldi Passante|l:9.18648,45.48402
+t|3|1400|||Assumption of Mary’s Church||at:9.203527,45.433783,369
+x|3|2018|||Fondazione Prada Building||at:9.204296,45.443973,517
+x|3|1909|||Casa Sartorio||at:9.205045,45.449475,129
+o|3|1555|||Guastalla gardens||at:9.197269,45.460088,16057
+t|3|1624|||San Bartolomeo||at:9.196246,45.472214,2819
+x|3|1846|1873||Milano Porta Tosa railway station||l:9.20767,45.46400
