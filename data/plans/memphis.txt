@@ -18,7 +18,7 @@ j|2|-600||?|Kom Aziz|Kom Asis|l:31.26110,29.85890
 w|0|-1213||~|Enclosure of the temple of Ptah|Umfassungsmauer des Ptah-Tempels|rect:31.25450,29.85160,450,450,3|About 450 metres on each side, with a wall some 11 metres thick, built by Merenptah or later|Etwa 450 Meter Seitenlänge und eine rund 11 Meter dicke Mauer, unter Merenptah oder später gebaut
 t|0|-1390||?|Great temple of Ptah|Großer Ptah-Tempel|egyptian:31.25475,29.85120,220,90,273|Hut-ka-Ptah, the name from which “Egypt” comes. Begun anew under Amenhotep III; the building itself lies under the village|Hut-ka-Ptah, daraus wurde der Name „Ägypten“. Unter Amenophis III. neu begonnen; der Bau selbst liegt unter dem Dorf
 t|0|-1270||~|West hall and pylon of Ramesses II|Westhalle und Pylon Ramses’ II.|rect:31.25285,29.85115,46,76,273+rect:31.25237,29.85142,12,32,273+rect:31.25235,29.85087,12,32,273|A columned hall behind a pylon more than 70 metres wide, for the king’s jubilees. It stands in ground water today|Säulenhalle hinter einem über 70 Meter breiten Pylon für die Regierungsjubiläen. Heute steht sie im Grundwasser
-x|1|-1800||?|North gate of Amenemhat III|Nordtor Amenemhets III.|rect:31.25455,29.85362,24,50,3|Herodotus names King Moeris as its builder|Herodot nennt König Moiris als Bauherrn
+x|1|-1840||?|North gate of Amenemhat III|Nordtor Amenemhets III.|rect:31.25455,29.85362,24,50,3|Herodotus names King Moeris as its builder|Herodot nennt König Moiris als Bauherrn
 x|1|-710||?|East gate of Asychis|Osttor des Asychis|rect:31.25683,29.85148,50,24,3|After Herodotus the largest and finest gate. Ptolemy IV built here again|Nach Herodot das größte und schönste Tor. Ptolemaios IV. baute hier erneut
 x|1|-1213||~|South portal of Merenptah|Südportal Merenptahs|rect:31.25440,29.84958,24,40,3|Herodotus gives the south gate to Psamtik I, beside a court for the Apis bull|Herodot schreibt das Südtor Psammetich I. zu, neben einem Hof für den Apisstier
 t|1|-1400|-1270|?|Building of Thutmose IV|Bau Thutmosis’ IV.|rect:31.25200,29.85070,30,20,3
@@ -27,7 +27,7 @@ x|0|-1390|||Alabaster sphinx|Alabastersphinx|circle:31.25500,29.84950,10|Eight m
 t|1|-1250||~|Small temple of Ptah of Ramesses II|Kleiner Ptah-Tempel Ramses’ II.|egyptian:31.25215,29.84930,55,35,90|About 200 metres west of today’s museum, with its pylon to the east|Etwa 200 Meter westlich des heutigen Museums, mit dem Pylon im Osten
 t|1|-1290||~|Chapel of Seti I|Kapelle Sethos’ I.|rect:31.25260,29.84915,15,11,90|For Ptah and two goddesses who stand for Memphis and its walls|Für Ptah und zwei Göttinnen, die für Memphis und seine Mauern stehen
 t|2|-712||?|Chapel of Shabaka|Kapelle des Schabaka|rect:31.25255,29.84985,14,9,3
-n|2|-1100||~|Tombs of the 21st Dynasty|Gräber der 21. Dynastie|rect:31.25235,29.84895,14,10,90
+n|2|-1050||~|Tombs of the 21st Dynasty|Gräber der 21. Dynastie|rect:31.25235,29.84895,14,10,90
 n|2|-850||~|Tombs of the high priests of Ptah|Gräber der Hohenpriester des Ptah|rect:31.25228,29.84978,22,12,90|Sheshonq, son of Osorkon II, and his family|Scheschonq, Sohn Osorkons II., und seine Familie
 x|1|-940||~|Embalming house of the Apis bulls|Balsamierungshaus der Apisstiere|rect:31.25300,29.85030,60,36,3|Large alabaster tables stand here. From here the bulls went to the Serapeum at Saqqara|Hier stehen große Alabastertische. Von hier kamen die Stiere ins Serapeum von Sakkara
 t|1|-1260||~|Temple of Hathor|Hathor-Tempel|egyptian:31.25300,29.84880,40,25,3|Its columns with the head of the goddess came to light in 1970|Seine Säulen mit dem Kopf der Göttin kamen 1970 ans Licht
