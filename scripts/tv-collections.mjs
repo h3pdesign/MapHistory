@@ -166,6 +166,11 @@ notes.forEach(([,,,,,drawing,ties],i)=>{
 await mkdir(out+'/inventions',{recursive:true})
 for(const file of shown)await copy('inventions/'+file)
 await save('connections',linked)
+const rows=[]
+for(const file of (await readdir('public/history')).filter(f=>/^index-\d+\.json$/.test(f)).sort((a,b)=>parseInt(a.slice(6))-parseInt(b.slice(6))))rows.push(...await load('public/history/'+file))
+const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/inventions/browse.json')
+await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name})),periods:browse.periods.map(([from,to,...name])=>({from,to,name})),
+  items:browse.inventions.map(([year,name,,subject,words])=>({id:known.get(year+name),subject,words}))})
 await save('start',{entries:(await load('public/history/manifest.json')).count})
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
 for(const id of ['header','history','expeditions','battles','maps','research'])await copy('start/'+id+'.webp','start-'+id+'.webp')
