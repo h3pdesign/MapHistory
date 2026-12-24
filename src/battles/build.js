@@ -46,7 +46,7 @@ export function battle({id,title,grid:{gain,...grid},plan,phases,armies,units,pl
   }
 }
 
-const officers=[[/\bRear-Admiral\b/g,'Konteradmiral'],[/\bVice-Admiral\b/g,'Vizeadmiral'],[/\bCapt\b/g,'Kapitän'],[/\bLieut\b/g,'Leutnant'],[/\bCommander\b/g,'Fregattenkapitän'],[/\bCommodore\b/g,'Kommodore']]
+const officers=[[/\bRear-Admiral\b/g,'Konteradmiral'],[/\bVice-Admiral\b/g,'Vizeadmiral'],[/\bCapt\b/g,'Kapitän'],[/\bLieut\b/g,'Leutnant'],[/\bCommander\b/g,'Fregattenkapitän'],[/\bCommodore\b/g,'Kommodore'],[/Senyavin/g,'Senjawin']]
 const looks={frigate:'Frigate or brig',brig:'Frigate or brig',schooner:'Frigate or brig',raft:'Hulk or battery',fort:'Fort'}
 // A battle at sea: the units are ships with headings, masts and flags. src/fleet.js moves them.
 // up is the compass bearing that points to the top of the plan. course completes the path of a ship where the plan gives none.
@@ -57,7 +57,8 @@ export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,g
     de[pair[0]]=pair[1]
     return pair[0]
   }
-  const list=[]
+  const list=[],inGerman=name=>officers.reduce((s,[from,to])=>s.replace(from,to),name)
+  for(const name of rest.commands)de[name]=inGerman(name)
   const units=ships.trim().split(/\n(?=[A-Z]{3}\|)/).map((entry,i)=>{
     const [head,...lines]=entry.split('\n')
     const [code,army,kind,names,leader,count,killed,wounded,other,masts,struck,look,fate]=head.split('|')
@@ -68,7 +69,7 @@ export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,g
     const path=lines.join(';').split(';').map(p=>p.trim().split(' ').map(Number)).map(([t,x,y,h=heading])=>[t,x,y,heading=h])
     const until=course?.(path,{army:+army,fate,i,end})
     const loss=killed!==''?+killed+ +(wounded||0):other?(other.includes('~')?text(other.split('~')):+other||other):undefined
-    if(leader)de[leader]=officers.reduce((s,[from,to])=>s.replace(from,to),leader)
+    if(leader)de[leader]=inGerman(leader)
     records[name]=[code,leader,+count,loss,killed!==''?[+killed,+(wounded||0)]:undefined,fate&&text(fates[fate])]
     const mast={}
     for(const m of masts?masts.split(' '):[]){const [,part,at]=m.match(/^([bfmz]t?)([\d.]+)$/);mast[part]=+at}

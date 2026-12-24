@@ -9,6 +9,8 @@ struct MapFrame: Equatable, Sendable {
     var width=0.0,height=0.0,scale=1.0,density=1.0
     var alpha=0.75,river="#2f7480"
     var years=[0,0],extent=[0,0],heard=0
+    /// The voyage that plays, by its number, and its time in minutes.
+    var voyage=0,clock=0.0
     var history=true,routes=true,roads=true
     /// True for a rough picture with room at its edges, while the map moves under a stick.
     var moving=false
@@ -17,7 +19,7 @@ struct MapFrame: Equatable, Sendable {
 
     fileprivate var values:[String:Any] {
         ["chart":chart,"area":area,"lang":german ? "de":"en","globe":globe,"lon":lon,"lat":lat,"tilt":tilt,"zoom":zoom,"w":width,"h":height,"scale":scale,"dpr":density,
-         "alpha":alpha,"river":river,"years":years,"extent":extent,"heard":heard,"history":history,"noRoutes":!routes,"noRoads":!roads,
+         "alpha":alpha,"river":river,"years":years,"extent":extent,"heard":heard,"voyage":voyage,"clock":clock,"history":history,"noRoutes":!routes,"noRoads":!roads,
          "boxes":boxes.map { [$0.left,$0.top,$0.right,$0.bottom,$0.text] as [Any] }]
     }
 }
@@ -45,6 +47,20 @@ struct MapMessage: Decodable, Sendable {
     let camera:[Double]?
     let home,routes,roads:Bool?
     let follow,area:String?
+    let voyage:Voyage?
+}
+/// A voyage or hunt at sea that plays by day and hour. The map code draws the ships, the app has the clock.
+struct Voyage: Decodable, Sendable {
+    struct Moment:Decodable,Sendable {
+        /// Minutes on the clock of the campaign itself.
+        let at:Double
+        let name,text:[String]
+        let view:[Double]?
+    }
+    let count:Int
+    let name:[String]
+    let clock:[String]?
+    let moments:[Moment]
 }
 
 /// Runs the map code of the website, src/tv/maps.js, on a thread of its own and draws its pictures.
@@ -85,6 +101,8 @@ final class MapEngine: @unchecked Sendable {
     func pick(found:@escaping @Sendable (Bool)->Void) {
         add { found($0.code?.invokeMethod("pick",withArguments:[])?.toBool() ?? false) }
     }
+    /// Plays a campaign by day and hour, once its map is there.
+    func play(_ file:String,_ id:String) {add { _=$0.code?.invokeMethod("play",withArguments:[file,id]) }}
     func closeCard() {add { _=$0.code?.invokeMethod("show",withArguments:[]) }}
     private func add(_ job:@escaping @Sendable (MapEngine)->Void) {gate.withLock {jobs.append(job);gate.signal()}}
 
