@@ -14,7 +14,7 @@ Run `npm ci` before building the MapHistoryTV scheme for tvOS 18 or later. The b
 
 - **History of the World** has all events with search, regions, related themes, coloured topics, naval battles, inventions, timeline and playback, on the globe or the flat map. All [drawn maps](historical-maps.md) of the website are here with their borders, campaigns, trade routes, roads, aqueducts and city plans. **Map** chooses one, switches routes and roads, and holds the buttons and keys that belong to it. In full screen, Select on a town or route opens its card, and once more shows the next route there.
 - **Discovering the World** has all journeys with search, filters and stations, and Cook's life and voyages.
-- **Napoleonic Battles** has the nine land battles on 3D terrain (Trafalgar is on the website only), with phases, units, animated movements and the **Map colours** choice.
+- **Napoleonic Battles** has the nine land battles on 3D terrain (the sea battles are on the website only), with phases, units, animated movements and the **Map colours** choice.
 - **Maps and terrain** has the regional sheets with relief, contours, sites and tools for measuring and pins. Pins last until you change the region.
 - **Research** has the study regions on the detailed 2D and 3D relief of the website, with dating filters and the chart of records over time, and the research questions.
 

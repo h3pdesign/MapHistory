@@ -44,11 +44,12 @@ function unitGlyph(type,code){
     <text x="${insignia?7:0}" y="4">${code}</text>`
 }
 // A ship from above, bow to the right. Its deck is pale once the flag is down.
-const bows={'Three-decker':[11,3.2],'Two-decker':[9.6,2.8],'Frigate or brig':[7.4,2.1]}
+const bows={'Three-decker':[11,3.2],'Two-decker':[9.6,2.8],'Frigate or brig':[7.4,2.1],'Hulk or battery':[7.6,2.7],Fort:[7,5]}
 function shipGlyph(type){
   const [a,b]=bows[type]
+  if(type==='Fort')return `<path class="hull" d="M-7 -2.5L-4 -5H4L7 -2.5V2.5L4 5H-4L-7 2.5Z"/>`
   return `<path class="hull" d="M${-a} ${-b*.72}Q${-a*.3} ${-b*1.1} ${a*.35} ${-b}Q${a*.8} ${-b*.7} ${a} 0Q${a*.8} ${b*.7} ${a*.35} ${b}Q${-a*.3} ${b*1.1} ${-a} ${b*.72}Z"/>
-    <path class="masts" d="${[.42,-.05,-.55].map(x=>`M${a*x} ${-b*1.5}V${b*1.5}`).join('')}"/>`
+    ${type==='Hulk or battery'?'':`<path class="masts" d="${[.42,-.05,-.55].map(x=>`M${a*x} ${-b*1.5}V${b*1.5}`).join('')}"/>`}`
 }
 // Waterloo ends at phase 13 for most routes. Later phases show direction arrows only.
 const lastKey=unit=>unit[5]??13
@@ -401,7 +402,7 @@ export function createBattle(data,battles,choose){
   function weight(i){const s=sea?.ships[i];return s?(s.flag?3:0)+({'Three-decker':2,'Two-decker':1}[units[i][1]]||0)+(sea.views.some(([code])=>code===s.code)?4:0):0}
   function names(){
     const flat=relief.hidden,boxes=[],u=flat?1200/Math.max(1,scene.clientWidth):1,size=(flat?11.5:13)*u
-    const box=(x,y,w,h)=>[x-w,y-h,x+w,y+h],hit=b=>boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])
+    const box=(x,y,w,h)=>[x-w,y-h,x+w,y+h],hit=b=>flat&&(b[0]<0||b[2]>1200)||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])
     // On the map a name stands beside its ship and keeps clear of the others.
     const here=flat?units.map(unit=>{
       const at=place(unit,t)
@@ -430,8 +431,9 @@ export function createBattle(data,battles,choose){
     if(sea&&relief.hidden){
       // Symbols stay readable from afar and shrink to the true size of the ships on zooming in.
       const u=1200/Math.max(1,scene.clientWidth)
-      ink=Math.max(.36,Math.min(1.3,1.1*u))
-      spread=ink/.36
+      const real=2.9/sea.metres
+      ink=Math.max(real,Math.min(1.3,1.1*u))
+      spread=ink/real
     }
     if(!relief.hidden)layer.setAttribute('viewBox','0 0 '+relief.clientWidth+' '+relief.clientHeight)
     if(relief.hidden)layer.setAttribute('viewBox','0 0 1200 '+height)
