@@ -1,0 +1,84 @@
+HywAmiens 2.302 49.8947 Amiens · Cathedral~Amiens · Kathedrale
+HywCadzand 3.408 51.368 Cadzand
+HywGhent 3.7255 51.0545 Ghent~Gent
+HywSouthampton -1.4065 50.9 Southampton · West Quay
+HywGhentMarket 3.7265 51.0572 Ghent · Friday Market~Gent · Freitagsmarkt
+HywSluys 3.36 51.34 Sluys · Zwin~Sluis · Zwin
+HywTournai 3.39 50.607 Tournai
+HywNantes -1.5497 47.2163 Nantes · Ducal castle~Nantes · Herzogsschloss
+HywHennebont -3.279 47.804 Hennebont
+HywParis 2.3488 48.8534 Paris
+HywAuberoche 0.893 45.204 Auberoche Castle~Burg Auberoche
+HywLaHougue -1.268 49.588 Saint-Vaast-la-Hougue
+HywCaen -0.364 49.181 Caen
+HywCrecy 1.905 50.262 Crécy-en-Ponthieu
+HywLaRoche -3.26 48.746 La Roche-Derrien
+HywCalais 1.856 50.947 Calais
+HywWindsor -0.604 51.484 Windsor Castle~Schloss Windsor
+HywWinchelsea 0.85 50.87 Off Winchelsea~Vor Winchelsea
+HywPloermel -2.47 47.943 Between Josselin and Ploërmel~Zwischen Josselin und Ploërmel
+HywSaintOuen 2.334 48.912 Saint-Ouen
+HywMauron -2.286 48.082 Mauron
+HywNarbonne 3.004 43.185 Narbonne
+HywPoitiers 0.419 46.534 Nouaillé-Maupertuis
+HywLondon -0.0759 51.5081 London · Tower
+HywReims 4.034 49.2537 Reims
+HywWinchelseaTown 0.708 50.925 Winchelsea
+HywBretigny 1.547 48.42 Brétigny near Chartres~Brétigny bei Chartres
+HywPontEsprit 4.648 44.256 Pont-Saint-Esprit
+HywBrignais 4.754 45.674 Brignais
+HywBordeauxCastle -0.5716 44.8375 Bordeaux
+HywDijon 5.0418 47.3216 Dijon · Ducal palace~Dijon · Herzogspalast
+HywCocherel 1.364 49.068 Cocherel
+HywAuray -2.982 47.668 Auray
+HywGuerande -2.429 47.328 Guérande
+HywNajera -2.729 42.418 Nájera
+HywMontiel -2.862 38.696 Montiel
+HywBastille 2.369 48.8532 Paris · Bastille
+HywLimoges 1.262 45.834 Limoges
+HywPontvallain 0.191 47.75 Pontvallain
+HywLaRochelle -1.17 46.146 Off La Rochelle~Vor La Rochelle
+HywWight -1.3 50.67 Isle of Wight
+HywRandon 3.675 44.641 Châteauneuf-de-Randon
+HywBeaute 2.47 48.84 Beauté-sur-Marne
+HywRoosebeke 3.012 50.932 Westrozebeke
+HywYpres 2.8857 50.8513 Ypres~Ypern
+HywLeulinghem 1.714 50.833 Leulinghen-Bernes
+HywLeMans 0.27 47.95 Forest of Le Mans~Wald von Le Mans
+HywBarbette 2.3597 48.8576 Paris · Rue Vieille du Temple
+HywHarfleur 0.198 49.507 Harfleur
+HywCaenCastle -0.3625 49.1864 Caen · Castle~Caen · Burg
+HywRouen 1.095 49.442 Rouen
+HywMontereau 2.957 48.386 Montereau · Bridge~Montereau · Brücke
+HywTroyes 4.0813 48.3002 Troyes · Cathedral~Troyes · Kathedrale
+HywBauge -0.1 47.55 Baugé
+HywMeaux 2.888 48.959 Meaux
+HywVincennes 2.4358 48.8428 Château de Vincennes~Schloss Vincennes
+HywCravant 3.691 47.683 Cravant
+HywMontSaintMichel -1.5115 48.6361 Mont-Saint-Michel
+HywVerneuil 0.93 48.755 Verneuil
+HywInnocents 2.348 48.8606 Paris · Holy Innocents~Paris · Friedhof der Unschuldigen
+HywMontargis 2.732 47.997 Montargis
+HywOrleansBridge 1.905 47.893 Orléans · Les Tourelles
+HywRouvray 1.945 48.278 Rouvray-Saint-Denis
+HywChinon 0.2363 47.1681 Chinon · Castle~Chinon · Burg
+HywJargeau 2.125 47.865 Jargeau
+HywPatay 1.696 48.048 Patay
+HywSaintHonore 2.3345 48.8638 Paris · Porte Saint-Honoré
+HywCompiegne 2.826 49.421 Compiègne · Oise bridge~Compiègne · Oisebrücke
+HywNotreDame 2.3499 48.853 Paris · Notre-Dame
+HywGerberoy 1.85 49.534 Gerberoy
+HywArras 2.7716 50.2935 Arras · Saint-Vaast
+HywRouenCastle 1.0946 49.4463 Rouen · Castle~Rouen · Burg
+HywPraguerie 3.456 46.134 Cusset
+HywNantesTown -1.565 47.208 Nantes
+HywReole -0.041 44.581 La Réole
+HywTours 0.6853 47.3943 Tours
+HywLouppy 5.073 48.848 Louppy-le-Château
+HywJumieges 0.821 49.434 Jumièges
+HywFormigny -0.899 49.337 Formigny
+HywCherbourg -1.625 49.642 Cherbourg
+HywBourges 2.3935 47.0842 Bourges · Jacques Cœur’s house~Bourges · Haus des Jacques Cœur
+HywBordeaux -0.5667 44.8386 Bordeaux · Harbour~Bordeaux · Hafen
+HywCastillon -0.017 44.856 Castillon-la-Bataille
+HywRouenPalace 1.0955 49.4406 Rouen · Archbishop’s palace~Rouen · Erzbischöflicher Palast
