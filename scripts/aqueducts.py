@@ -19,6 +19,10 @@ shapes  a:1,2 lines of the Ancient World Mapping Center, by position in the file
         v:1@lon,lat a point of vici.org
         x:lon,lat the town, for aqueducts whose course is not in the data
         @Town the same by its title in Pleiades
+        r:lon,lat/lon,lat known places from the spring to the town, in order, joined by straight lines: an approximate
+        course. An open end / leads to the town of x: or @. Several r: are branches
+        b:lon,lat,Name a bridge and t:lon,lat,Name a tunnel on the way, with lines instead of spaces
+kind    in map.json: 0 course, 1 known place, 2 town, 3 approximate course
 """
 import collections
 import json
@@ -114,7 +118,7 @@ asked = {n for e in entries for m in re.findall(r'p:([\d,]+)', e['shapes']) for 
 towns, places = records()
 used, cited, out, seen = set(), [], [], collections.Counter()
 for e in entries:
-    found, points, kind, link, stand = [], [], 0, None, None
+    found, points, kind, link, stand, rough, built = [], [], 0, None, None, [], []
     town = re.search(r'@([^\d-].*)$', e['shapes'])
     shapes = e['shapes'][:town.start()] if town and ':' not in town[1] else e['shapes']
     town = town if shapes != e['shapes'] else None
@@ -138,6 +142,11 @@ for e in entries:
             number, where = rest.split('@')
             link = link or how + number
             points.append(Point(*map(float, where.split(','))))
+        elif how == 'r':
+            rough.append([tuple(map(float, p.split(','))) if p else None for p in rest.split('/')])
+        elif how in ('b', 't'):
+            lon, lat, name = rest.split(',', 2)
+            built.append([how, round(float(lon) * 1e6), round(float(lat) * 1e6), name.replace('_', ' ')])
         elif how == 'x':
             stand = Point(*map(float, rest.split(',')))
         else:
@@ -162,9 +171,17 @@ for e in entries:
         best = max(fit, key=lambda t: t[3])
         print('town', text, '->', best)
         points, kind = [Point(best[1], best[2])], 2
-    elif not any(t[0] in 'ao' for t in shapes.split()):
+    elif not any(t.startswith('a:') for t in shapes.split()):
+        # A bridge alone is a place on the way, not the course.
         kind = 1
-    longest = max(found, key=lambda l: l.length, default=None)
+    if rough:
+        assert kind, e['line']
+        if any(None in r for r in rough):
+            assert kind == 2, e['line']
+            rough = [[p or (points[0].x, points[0].y) for p in r] for r in rough]
+        kind, points = 3, []
+    ways = [shapely.LineString(r) for r in rough]
+    longest = max(ways or found, key=lambda l: l.length, default=None)
     middle = longest.interpolate(.5, normalized=True) if longest else points[0]
     if e.get('src') and e['src'] != 'pleiades':
         if e['src'] not in cited:
@@ -183,9 +200,10 @@ for e in entries:
     # Metres would be false precision for places that stand for a town.
     extra = [[round(p.x * 1e6), round(p.y * 1e6)] for p in points if not found or p.distance(middle) > .02]
     out.append([e['rank'], place, name, *known, float(e['km']) if 'km' in e else 0, pairs(e['fact']) if 'fact' in e else 0, link, kind,
-                round(middle.x * 1e6), round(middle.y * 1e6), extra if len(extra) > 1 else [], [pack(l) for l in found if len(pack(l)) >= 4]])
+                round(middle.x * 1e6), round(middle.y * 1e6), extra if len(extra) > 1 else [], [pack(l) for l in found if len(pack(l)) >= 4],
+                *([[pack(l) for l in ways], built] if ways or built else [])])
 print('lines not used:', sorted(set(range(len(awmc))) - used), 'sources without use:', set(sources) - set(cited))
 target = root / 'public/aqueducts'
 target.mkdir(exist_ok=True)
 (target / 'map.json').write_text(json.dumps({'sources': [sources[k] for k in cited], 'items': out}, ensure_ascii=False, separators=(',', ':')))
-print(len(out), 'aqueducts; lines, points, towns:', [seen[k] for k in range(3)], (target / 'map.json').stat().st_size)
+print(len(out), 'aqueducts; courses, places, towns, approximate:', [seen[k] for k in range(4)], (target / 'map.json').stat().st_size)

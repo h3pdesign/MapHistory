@@ -40,6 +40,12 @@ source tyre | Tyre, Al-Bass aqueduct, Livius | https://livius.org/articles/place
 source selge | The aqueducts of Selge, W. D. Schram | http://www.romanaqueducts.info/aquasite/selge/index.html
 source phaselis | The Phaselis Aqueduct, Phaselis 2024 | http://journal.phaselis.org/wp-content/uploads/2024/12/Pha_24007.pdf
 source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://uludag.edu.tr/dosyalar/arkeoloji/mustafa/benjelloun_et_al_2018_hal2.pdf
+source catania | Catania Aqueduct, Ancient History Sites | https://www.ancient-history-sites.com/?p=169990
+source metz | Roman aqueduct, Metz tourist office | https://www.tourisme-metz.com/en/page/838165956-aqueduc-romain
+source acre | The aqueducts of Acre, W. D. Schram | http://www.romanaqueducts.info/aquasite/acre/index.html
+source salamis | Salamis, Rome Art Lover | https://romeartlover.it/Salamis2.html
+source tiberias | Aqueducts in the Holy Land, BibleWalks | https://www.biblewalks.com/aqueducts/
+source carales | Roman aqueduct of Cagliari, Monumenti Aperti | https://monumentiaperti.com/it/en/?p=92864
 
 # Rome
 0 Roma = Rome = Rom ; a:62 p:423557
@@ -59,7 +65,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   km 64
   fact Water of the river Anio, brought to Rome by the censor Manius Curius Dentatus. | Wasser aus dem Fluss Anio, nach Rom geleitet vom Zensor Manius Curius Dentatus.
   src frontinus
-0 Roma = Rome = Rom ; a:84,80 p:423565
+0 Roma = Rome = Rom ; a:84,80 p:423565 b:12.79551,41.88617,Ponte_Taulella
   name Aqua Marcia
   date -144
   km 91
@@ -83,7 +89,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   km 33
   fact Built by Augustus from Lake Martignano. | Von Augustus vom Martignano-See aus gebaut.
   src frontinus
-0 Roma = Rome = Rom ; a:320,76,77 p:423563
+0 Roma = Rome = Rom ; a:320,76,77 p:423563 b:12.79767,41.94122,Ponte_degli_Arcinelli
   name Aqua Claudia
   date 52
   km 69
@@ -104,7 +110,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 3 Roma = Rome = Rom ; a:93 p:423561
   name Aqua Antoniniana
   fact A branch of the Aqua Marcia to the Baths of Caracalla. | Ein Zweig der Aqua Marcia zu den Caracalla-Thermen.
-3 Roma = Rome = Rom ; a:94
+3 Roma = Rome = Rom ; a:94 b:12.83996,41.94995,Ponte_sul_Fosso_d’Empiglione
   name Branch in the Anio valley | Zweig im Aniotal
 3 Roma = Rome = Rom ; a:82 p:583864320
   name Aqueduct of the Villa dei Sette Bassi | Aquädukt der Villa dei Sette Bassi
@@ -127,20 +133,20 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 3 Venafrum = Venafro ; p:433383 @Venafrum
 3 Caiatia = Caiazzo ; p:433382 @Caiatia
 3 Beneventum = Benevento = Benevent ; p:433385 @Beneventum
-0 Neapolis, Puteoli and Misenum = Naples = Neapel ; p:662332233 v:56645@14.26571,40.87219 v:61921@14.54721,40.85358 v:61922@14.58023,40.83758 v:78062@14.08026,40.79517
+0 Neapolis, Puteoli and Misenum = Naples = Neapel ; p:662332233 v:56645@14.26571,40.87219 v:61921@14.54721,40.85358 v:61922@14.58023,40.83758 v:78062@14.08026,40.79517 r:14.875940,40.870420/14.58023,40.83758/14.54721,40.85358/14.26571,40.87219/14.1217,40.8258/14.08026,40.79517
   name Aqua Augusta
   date -33 ~
   km 105
-  fact From the springs at Serino to Naples, Pompeii, Puteoli and the fleet’s cistern at Misenum. The line marks a surviving part. | Von den Quellen bei Serino nach Neapel, Pompeji, Puteoli und zur Zisterne der Flotte in Misenum. Die Linie zeigt einen erhaltenen Teil.
+  fact From the springs at Serino to Naples, Pompeii, Puteoli and the fleet’s cistern at Misenum. | Von den Quellen bei Serino nach Neapel, Pompeji, Puteoli und zur Zisterne der Flotte in Misenum.
   src stats
-3 Nuceria = Sant’Egidio del Monte Albino ; p:594794321
-2 Alba Fucens ; p:102438478
+3 Nuceria = Sant’Egidio del Monte Albino ; p:594794321 r:14.604278,40.732803/14.6739,40.7431
+2 Alba Fucens ; p:102438478 r:13.424687,42.092259/13.4112,42.0799
 3 Angitiae Lucus = Luco dei Marsi ; p:433378 @Angitiae
 3 Amiternum ; a:317 p:413746
-3 Spoletium = Spoleto ; a:316 p:413745
+3 Spoletium = Spoleto ; a:316 p:413745 b:12.76173,42.73996,Cortaccione
   fact The bridge standing today, Ponte delle Torri, is medieval. | Die heutige Brücke, Ponte delle Torri, stammt aus dem Mittelalter.
-3 Hispellum = Spello ; p:156209516
-2 Narnia = Narni ; p:722219503
+3 Hispellum = Spello ; p:156209516 r:12.684172,43.004099/12.6719,42.9904
+2 Narnia = Narni ; p:722219503 r:12.538649,42.507041/12.5157,42.5188
   name Formina aqueduct | Aquädukt Formina
   date 24 ~
   src pleiades
@@ -173,38 +179,42 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 3 Albintimilium = Ventimiglia ; a:213 p:158555
 3 ? = Finale Ligure ; w:Q130408586@8.2136,44.047
 3 Tergeste = Trieste = Triest ; a:222 p:188000
-3 Tarentum = Taranto = Tarent ; w:Q58304625@17.2027,40.5808
+3 Tarentum = Taranto = Tarent ; w:Q58304625@17.2027,40.5808 r:17.2027,40.5808/17.2330,40.4738
   name Aqueduct of Triglio | Aquädukt von Triglio
 3 Tarentum = Taranto = Tarent ; p:443190 x:17.2330,40.4738
   name Aqua Nymphalis
-3 Brundisium = Brindisi ; p:443191
+3 Brundisium = Brindisi ; p:443191 r:17.703752,40.656248/17.9429,40.6387
 3 Canusium = Canosa di Puglia ; p:443189 @Canusium
 3 Venusia = Venosa ; p:443187 @Venusia
 3 Grumentum = Grumento Nova ; p:443188 v:17608@15.90290,40.27768
 3 Thurii / Copia = Sibari ; p:453003 @Thurii
-2 Catina = Catania ; w:Q3604735@14.9555,37.5494 p:462819 v:61969@15.07267,37.50333 v:61947@14.90277,37.60127
+2 Catina = Catania ; w:Q3604735@14.9555,37.5494 p:462819 v:61969@15.07267,37.50333 v:61947@14.90277,37.60127 r:14.888889,37.616667/14.90277,37.60127/14.9555,37.5494/15.07267,37.50333/15.0881,37.5030
+  km 24
+  fact From four springs at Santa Maria di Licodia. In use by the time of Augustus. | Von vier Quellen bei Santa Maria di Licodia. Zur Zeit des Augustus in Betrieb.
+  src catania
 3 Tauromenium = Taormina ; p:462820 @Tauromenium
 3 Thermae Himeraeae = Termini Imerese ; p:462817 v:62047@13.69154,37.97931
 3 Philosophiana = Sofiana ; p:462818 @Philosophiana
-1 Syracusae = Syracuse = Syrakus ; p:462821 x:15.2854,37.0755
+1 Syracusae = Syracuse = Syrakus ; p:462821 x:15.2854,37.0755 r:15.0344,37.1398/
   name Galermi aqueduct | Aquädukt Galermi
   date -250 ~
   km 30
   fact Its age is disputed. The latest study thinks of the 3rd to 1st century BCE, perhaps King Hiero II. Others see it as older or as Roman. | Das Alter ist umstritten. Die neueste Studie denkt an das 3. bis 1. Jahrhundert v. Chr., vielleicht König Hieron II. Andere halten ihn für älter oder für römisch.
   src galermi
-3 Olbia ; w:Q623411@9.5052,40.9366
-2 Carales = Cagliari ; x:9.1100,39.2170
+3 Olbia ; w:Q623411@9.5052,40.9366 r:9.5052,40.9366/9.5004,40.9230
+2 Carales = Cagliari ; x:9.1100,39.2170 r:8.6405754,39.2757199/
   km 45
-  src water
+  src carales
+  fact From springs near Villamassargia and Domusnovas, probably of the first half of the 2nd century. | Von Quellen bei Villamassargia und Domusnovas, wahrscheinlich aus der ersten Hälfte des 2. Jahrhunderts.
 
 # Gaul, Germany and the Alps
-0 Nemausus = Nîmes ; a:197 p:148738 o:Pont_du_Gard@4.54,43.95
+0 Nemausus = Nîmes ; a:197 p:148738 o:Pont_du_Gard@4.54,43.95 b:4.53537,43.94722,Pont_du_Gard b:4.54297,43.94200,Pont_de_Sartanette b:4.54138,43.94615,Pont_de_la_Combe_Roussière b:4.54874,43.93931,Pont_de_la_Combe_Pradier t:4.55207,43.91747,Tunnel_de_la_Perrotte
   name Aqueduct of Nîmes | Aquädukt von Nîmes
   date 50 ~
   km 50
   fact The Pont du Gard carries it 50 m above the river, the highest Roman aqueduct bridge. Older books date it to Augustus. | Der Pont du Gard trägt ihn 50 m über den Fluss, die höchste römische Aquäduktbrücke. Ältere Bücher datieren ihn unter Augustus.
   src nimes
-0 Lugdunum = Lyon ; a:90 p:812127749 o:Aqueduc_de_Beaunant@4.78,45.73
+0 Lugdunum = Lyon ; a:90 p:812127749 o:Aqueduc_de_Beaunant@4.78,45.73 b:4.77957,45.72644,Aqueduc_de_Beaunant b:4.66566,45.62141,Pont_du_Mornantet b:4.75980,45.72067,Arches_du_Plat_de_l’Air
   name Gier aqueduct | Gier-Aquädukt
   date 110 ~
   km 86
@@ -227,7 +237,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   fact Often called the oldest of the four aqueducts of Lyon, but no find has confirmed its date yet. | Er gilt oft als der älteste der vier Aquädukte von Lyon. Bestätigt ist das Alter durch Funde noch nicht.
   src lyon
 2 Vienna = Vienne ; a:215,216 p:168368
-1 Arelate = Arles ; a:198 p:148739
+1 Arelate = Arles ; a:198 p:148739 b:4.72133,43.70403,Barbegal
   date 50 ~
   km 51
   fact The length is that of the branch from Eygalières. In the early 2nd century the water also drove the mills of Barbegal. | Die Länge gilt für den Zweig von Eygalières. Im frühen 2. Jahrhundert trieb das Wasser auch die Mühlen von Barbegal an.
@@ -238,14 +248,14 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   date 50 ~
   km 40
   src frejus
-3 Antipolis = Antibes ; a:211 p:158553
+3 Antipolis = Antibes ; a:211 p:158553 b:7.06780,43.60540,Aqueduc_de_Clausonnes
 3 Cemenelum = Cimiez, Nice = Cimiez, Nizza ; a:212 p:158554
 2 Baeterrae = Béziers ; a:196 p:148737
 3 Vasio = Vaison-la-Romaine ; a:199 p:148740
 3 Cabellio = Cavaillon ; a:200 p:148741
 3 Dea Vocontiorum = Die ; a:217,218 p:168370
 3 Acunum = Montélimar ; a:89 p:168369
-3 ? = Ansignan ; p:738817254
+3 ? = Ansignan ; p:738817254 o:Le_pont-aqueduc_d'Ansignan
 3 ? = Balaruc-les-Bains ; w:Q22976813@3.6882,43.4566
 3 ? = Briord ; p:14985147
 3 Venetonimagus = Vieu ; w:Q2859242@5.6852,45.8924
@@ -256,25 +266,28 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 3 Aquae Nerii = Néris-les-Bains ; a:194,195 p:138931
   name Aqueducts of Aquae Nerii | Aquädukte von Aquae Nerii
 3 Aquae Calidae = Vichy ; a:219 p:138933
-2 Limonum = Poitiers ; p:446852118
+2 Limonum = Poitiers ; p:446852118 r:0.323546,46.557803/0.3460,46.5836
 3 ? = Niherne ; a:190 p:138927
 3 Briotreidis ; a:186 p:138923
-3 Malliacum = Luynes ; a:187 p:138924
+3 Malliacum = Luynes ; a:187 p:138924 b:0.56850,47.39760,Arches_de_Luynes
 2 Caesarodunum = Tours ; a:188 p:138925
 3 Cenabum = Orléans ; a:189 p:138926
-2 Lutetia = Paris ; v:9688@2.33231,48.79940
+2 Lutetia = Paris ; v:9688@2.33231,48.79940 r:2.327222,48.730833/2.33231,48.79940/2.3462,48.8544
   km 26
   fact Springs around Wissous fed it, and a bridge at Arcueil carried it over the Bièvre. | Gespeist von Quellen um Wissous, bei Arcueil auf einer Brücke über die Bièvre.
   src paris
 3 Vorgium = Carhaix ; a:168 p:70217
 3 ? = Rosnarho ; w:Q22997218@-2.9703,47.6382
 3 Augustodurum = Bayeux ; a:169 p:70218
-1 Divodurum = Metz ; o:Aqueduc_Romain@6.0802,49.0653
-  fact A bridge about 1,100 m long crossed the Moselle between Ars and Jouy. | Eine etwa 1.100 m lange Brücke überquerte die Mosel zwischen Ars und Jouy.
+1 Divodurum = Metz ; o:Aqueduc_Romain@6.0802,49.0653 r:5.998889,49.053889/6.0802,49.0653/6.1760,49.1190
+  fact From the springs of Gorze. A bridge about 1,100 m long crossed the Moselle between Ars and Jouy. | Von den Quellen in Gorze. Eine etwa 1.100 m lange Brücke überquerte die Mosel zwischen Ars und Jouy.
   name Aqueduct from Gorze to Metz | Aquädukt von Gorze nach Metz
-3 Argentorate = Strasbourg = Straßburg ; w:Q15149977@7.5208,48.645
+  date 100 ~
+  km 22
+  src metz
+3 Argentorate = Strasbourg = Straßburg ; w:Q15149977@7.5208,48.645 r:7.5208,48.6450/7.7474,48.5824
 3 ? = Mettet ; w:Q24933293@4.651,50.3249
-3 Ulpia Noviomagus = Nijmegen = Nimwegen ; w:Q3086365@5.918,51.821
+3 Ulpia Noviomagus = Nijmegen = Nimwegen ; w:Q3086365@5.918,51.821 r:5.9180,51.8210/5.8587,51.8417
 3 ? = Walferdange = Walferdingen ; w:Q3246665@6.1427,49.669
   name Raschpëtzer
 0 Colonia Claudia Ara Agrippinensium = Cologne = Köln ; a:179 p:109477
@@ -300,7 +313,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 3 Sumelocenna = Rottenburg ; a:182 p:119293
 2 Augusta Vindelicum = Augsburg ; a:183 p:119294
 3 Noviodunum = Nyon ; a:220 p:178184
-3 Augusta Raurica = Augst ; w:Q19362773@7.7524,47.4777
+3 Augusta Raurica = Augst ; w:Q19362773@7.7524,47.4777 r:7.7524,47.4777/7.7221,47.5332
 
 # Britain
 3 Durnovaria = Dorchester ; a:173 p:80034
@@ -313,18 +326,18 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 3 ? = Carpow ; a:176 p:89847
 
 # Spain and Portugal
-0 Segovia ; a:246 p:237072
+0 Segovia ; a:246 p:237072 b:-4.11778,40.94800,Aqueduct_Bridge_of_Segovia
   date 100 ~
   km 15
   fact Its bridge still rises 29 m above the town. Dates from Claudius to Trajan have been proposed. | Die Brücke steht noch immer 29 m hoch über der Stadt. Vorgeschlagen sind Daten von Claudius bis Trajan.
   src segovia
-0 Emerita Augusta = Mérida ; a:260 p:256708 o:Acueducto_de_los_Milagros
+0 Emerita Augusta = Mérida ; a:260 p:256708 o:Acueducto_de_los_Milagros b:-6.34748,38.92738,Los_Milagros
   name Proserpina aqueduct, Los Milagros | Proserpina-Aquädukt, Los Milagros
   date 100 ~
   km 12
   fact The piers of Los Milagros are up to 30 m high. | Die Pfeiler von Los Milagros sind bis zu 30 m hoch.
   src merida
-2 Emerita Augusta = Mérida ; a:259 p:256709 o:Acueducto_de_San_Lázaro
+2 Emerita Augusta = Mérida ; a:259 p:256709 o:Acueducto_de_San_Lázaro b:-6.33541,38.92296,San_Lázaro
   name San Lázaro aqueduct | San-Lázaro-Aquädukt
   src merida
 1 Emerita Augusta = Mérida ; a:258 p:256129 
@@ -333,7 +346,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   km 17
   fact The oldest of the three aqueducts of Mérida, 1st century. | Der älteste der drei Aquädukte von Mérida, 1. Jahrhundert.
   src merida
-1 Tarraco = Tarragona ; a:252 p:246893 o:Aqüeducte_de_les_Ferreres
+1 Tarraco = Tarragona ; a:252 p:246893 o:Aqüeducte_de_les_Ferreres b:1.24390,41.14593,Pont_del_Diable
   name Aqueduct of Tarraco, Les Ferreres | Aquädukt von Tarraco, Les Ferreres
   date 50 ~
   fact The bridge is 217 m long and 27 m high, built in the 1st century. | Die Brücke ist 217 m lang und 27 m hoch, gebaut im 1. Jahrhundert.
@@ -342,7 +355,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   km 75
   fact Only a part at Puerto Real is drawn. The water came from Tempul. | Gezeichnet ist nur ein Teil bei Puerto Real. Das Wasser kam von Tempul.
   src stats
-2 Sexi = Almuñécar ; a:270 p:266520,182370603
+2 Sexi = Almuñécar ; a:270 p:266520,182370603 b:-3.68965,36.76270,Acueducto_de_Torrecuevas
   name Aqueducts of Sexi | Aquädukte von Sexi
 1 ? = Albarracín and Cella = Albarracín und Cella ; a:250 p:246891
   name Aqueduct from Albarracín to Cella | Aquädukt von Albarracín nach Cella
@@ -383,11 +396,11 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 3 ? = Valencia de Alcántara ; a:256 p:256703
 3 ? = El Campillo ; a:257 p:256704
 3 Salacia = Alcácer do Sal ; a:255 p:256702
-2 Olisipo = Lisbon = Lissabon ; w:Q9626834@-9.2496,38.7669
-2 Conimbriga = Condeixa-a-Velha ; w:Q66942508@-8.4653,40.1066
+2 Olisipo = Lisbon = Lissabon ; w:Q9626834@-9.2496,38.7669 r:-9.2496,38.7669/-9.1355,38.7072
+2 Conimbriga = Condeixa-a-Velha ; w:Q66942508@-8.4653,40.1066 r:-8.4653,40.1066/-8.4937,40.0989
 
 # Danube lands, Balkans and Adriatic
-1 Spalatum = Split ; o:Dioklecijanov_akvadukt
+1 Spalatum = Split ; o:Dioklecijanov_akvadukt r:16.522100,43.542700/16.49480,43.52920/16.48995,43.52446/16.4402,43.5081
   name Aqueduct of Diocletian | Diokletian-Aquädukt
   date 300 ~
   km 9
@@ -417,11 +430,11 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   name Aqueducts of Philippopolis | Aquädukte von Philippopolis
 2 Nicopolis ad Istrum = Nikyup ; a:244,245 p:217443
   name Aqueducts of Nicopolis ad Istrum | Aquädukte von Nicopolis ad Istrum
-3 Scupi = Skopje ; p:208962503
+3 Scupi = Skopje ; p:208962503 r:21.419004,42.022175/21.4125,42.0084 o:Аквадукт_Скопје
   fact Its age is disputed: Roman, Byzantine and Ottoman origins have been proposed. | Das Alter ist umstritten: Vorgeschlagen sind römische, byzantinische und osmanische Zeit.
 
 # Greece
-0 Samos = Pythagoreio ; p:640889631
+0 Samos = Pythagoreio ; p:640889631 t:26.930008,37.694649,Eupalinos
   name Tunnel of Eupalinos | Tunnel des Eupalinos
   date -530 ~
   fact The tunnel, 1,036 m long, was dug from both ends under Polycrates by Eupalinos of Megara. The whole line measures about 2.8 km. | Der 1.036 m lange Tunnel wurde unter Polykrates von Eupalinos aus Megara von beiden Enden aus gegraben. Die ganze Leitung misst etwa 2,8 km.
@@ -444,7 +457,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 2 Piraeus and Athens = Athens = Athen ; a:286,287 p:580598
   name Further aqueducts north of Athens | Weitere Aquädukte nördlich von Athen
 3 Eleusis = Elefsina ; a:285 p:580597
-1 Corinthus = Corinth = Korinth ; p:650138313,610659128 @Corinth
+1 Corinthus = Corinth = Korinth ; p:650138313,610659128 r:22.468056,37.870833/22.675619,37.773762/22.8786,37.9056 @Corinth
   date 125 ~
   km 85
   fact Hadrian’s aqueduct from the springs of Stymphalus. Two surviving bridges are marked. | Hadrians Aquädukt von den Quellen von Stymphalos. Zwei erhaltene Brücken sind markiert.
@@ -452,16 +465,16 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 3 ? = Loukou ; p:901991632
 2 Patrae = Patras ; w:Q12884201@21.753,38.2465
 3 Pylos ; w:Q56476802@21.6957,36.9075
-3 Chalcis = Chalkida ; w:Q93884048@23.6116,38.4613
-1 Nicopolis = Preveza ; a:279 p:531523 
+3 Chalcis = Chalkida ; w:Q93884048@23.6116,38.4613 o:Ρωμαϊκό_Υδραγωγείο_(Καμάρες)
+1 Nicopolis = Preveza ; a:279 p:531523  b:20.84869,39.27110,Nicopolis
   km 70
   src stats
-3 Thessalonica = Thessaloniki ; w:Q20500508@23.091,40.6169
+3 Thessalonica = Thessaloniki ; w:Q20500508@23.091,40.6169 r:23.0910,40.6169/22.9529,40.6283
   name Aqueduct of Chortiatis | Aquädukt von Chortiatis
 2 Philippi = Krinides ; a:278 p:502077
 3 ? = Xiropotamos ; a:277 p:502078
 3 Methymna = Molyvos ; a:281 p:551155
-1 Mytilene = Mytilini ; a:10 p:290080326
+1 Mytilene = Mytilini ; a:10 p:290080326 b:26.51480,39.12602,Moria
   date 200 ~
   km 26
   fact Built at the end of the 2nd or in the early 3rd century. The bridge at Moria survives. | Ende des 2. oder Anfang des 3. Jahrhunderts gebaut. Erhalten ist die Brücke bei Moria.
@@ -469,7 +482,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 3 Cos = Kos ; a:26 p:600235
 3 Pele = Pyli ; a:289 p:600236
 3 Rhodus = Rhodes = Rhodos ; p:590417 x:28.2276,36.4431
-2 Naxos ; v:32057@25.45073,37.08501
+2 Naxos ; v:32057@25.45073,37.08501 r:25.45073,37.08501/25.3776,37.1039
   date -520 ~
   km 11
   fact Clay pipes laid in the late 6th century BCE. | Tonrohre aus dem späten 6. Jahrhundert v. Chr.
@@ -488,13 +501,13 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   src water
 
 # Asia Minor and Cyprus
-0 Constantinopolis = Istanbul ; a:50 p:521707
+0 Constantinopolis = Istanbul ; a:50 p:521707 b:28.31098,41.34572,Kurşunlugerme b:28.28933,41.34813,Ballıgerme
   name Aqueduct of Valens, long line from Thrace | Valens-Aquädukt, Fernleitung aus Thrakien
   date 373
   km 426
   fact The longest of the ancient world: at least 426 km with all channels. The drawn line shows only its main course. | Die längste der antiken Welt: mindestens 426 km mit allen Kanälen. Die Linie zeigt nur den Hauptverlauf.
   src stats
-1 Constantinopolis = Istanbul ; a:51,52 p:511893
+1 Constantinopolis = Istanbul ; a:51,52 p:511893 b:28.95515,41.01619,Bozdoğan_Kemeri
   name Aqueducts near the city | Aquädukte nahe der Stadt
 0 Pergamum = Bergama ; a:1,7,8,9 p:551157
   name Hellenistic aqueducts of Pergamum | Hellenistische Aquädukte von Pergamon
@@ -507,17 +520,17 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   km 50
   fact The length is that of the Kaikos line. | Die Länge gilt für die Kaikos-Leitung.
   src stats
-1 Smyrna = İzmir = Izmir ; a:12 p:551152
+1 Smyrna = İzmir = Izmir ; a:12 p:551152 b:27.13775,38.39347,Kızılçullu
   name Aqua Traiana
   date 100 ~
 2 Smyrna = İzmir = Izmir ; a:13 p:551158
-1 Ephesus = Selçuk ; a:14 p:600227
+1 Ephesus = Selçuk ; a:14 p:600227 b:27.29597,37.88771,Bahçecik
   name Değirmendere aqueduct | Değirmendere-Aquädukt
   date 123 ~
   km 37.5
   fact Built under Hadrian and renewed after an earthquake in 159. The source map calls it Aqua Iulia. | Unter Hadrian gebaut und nach einem Erdbeben von 159 erneuert. Die Quellkarte nennt ihn Aqua Iulia.
   src ephesus
-2 Ephesus = Selçuk ; a:15 p:600228
+2 Ephesus = Selçuk ; a:15 p:600228 b:27.36858,37.90014,Aqueduct_of_Pollio
   name Aqua Throessitica
   date -150 ~
   km 6
@@ -527,8 +540,8 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 1 Phocaea = Foça ; @Phocaea
   km 100
   src stats
-3 Magnesia ad Sipylum = Manisa ; w:Q135582008@27.3862,38.6026
-2 Tralles = Aydın ; a:24,25 p:600237
+3 Magnesia ad Sipylum = Manisa ; w:Q135582008@27.3862,38.6026 r:27.3862,38.6026/27.4334,38.6126
+2 Tralles = Aydın ; a:24,25 p:600237 b:27.82220,37.91120,Karakemer
   name Aqueducts of Tralles | Aquädukte von Tralles
 3 Priene ; a:23 p:600234
 3 Miletus = Balat ; a:22 p:600233
@@ -537,17 +550,17 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   fact It ended in a siphon of stone pipes. | Er endete in einem Düker aus Steinrohren.
   src siphons
 3 Gerga ; a:290 p:600239
-2 Ilium = Troy = Troja ; a:11 p:551154
+2 Ilium = Troy = Troja ; a:11 p:551154 b:26.36353,39.93203,Kemerdere
 2 Nicomedia = İzmit = Izmit ; a:53 p:511894
-3 Prusias ad Hypium = Konuralp ; p:845603 v:87190@31.20073,40.92165
-3 Heraclea Pontica = Karadeniz Ereğli ; p:845602
+3 Prusias ad Hypium = Konuralp ; p:845603 v:87190@31.20073,40.92165 r:31.20073,40.92165/31.1204,40.9142
+3 Heraclea Pontica = Karadeniz Ereğli ; p:845602 r:31.463010,41.323050/31.4174,41.2833
 3 Tieion = Filyos ; p:845604 v:29461@32.03098,41.56773
-2 Antiochia in Pisidia = Yalvaç ; a:54 p:610042
+2 Antiochia in Pisidia = Yalvaç ; a:54 p:610042 b:31.19371,38.31503,Yalvaç
 2 Sagalassus = Ağlasun ; a:31,32 p:639494
   name Aqueducts of Sagalassus | Aquädukte von Sagalassos
 3 Cremna ; a:33 p:639496
 3 Ariassus ; a:292 p:639492
-0 Aspendus = Belkıs ; a:34 p:639497
+0 Aspendus = Belkıs ; a:34 p:639497 b:31.16753,36.94887,Aspendos
   name Aqueduct of Aspendos | Aquädukt von Aspendos
   date 200 ~
   km 20
@@ -557,7 +570,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   km 21.5
   fact One of two lines; the other measures about 11 km. | Eine von zwei Leitungen, die andere misst etwa 11 km.
   src perge
-1 Side ; a:35 p:639498
+1 Side ; a:35 p:639498 b:31.51975,36.88786,Oymapınar
   date 170 ~
   km 30
   fact It has 22 bridges and 16 tunnels. | Er hat 22 Brücken und 16 Tunnel.
@@ -568,42 +581,44 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   fact Built under Claudius, repaired under Vespasian after an earthquake. At Delikkemer the pipe is made of pierced stone blocks. | Unter Claudius gebaut, nach einem Erdbeben unter Vespasian repariert. Bei Delikkemer besteht das Rohr aus durchbohrten Steinblöcken.
   src patara
 2 Myra = Demre ; a:28,85 p:639491
-3 Oenoanda ; a:29 p:639490
+3 Oenoanda ; a:29 p:639490 b:29.54754,36.80403,Oinoanda
 3 Gagae ; a:293 p:639493
 3 Selinus = Gazipaşa ; a:37 p:649302
-3 Anemurium = Anamur ; a:36 p:649303
+3 Anemurium = Anamur ; a:36 p:649303 b:32.79976,36.02258,Anemurium
 2 Olba = Uzuncaburç ; a:41 p:649306
   date 200 ~
   fact Built under Septimius Severus. | Unter Septimius Severus gebaut.
   src pleiades
 3 Diocaesarea = Uzuncaburç ; a:40 p:649305
-2 Corycus and Elaeussa = Kızkalesi ; a:39 p:649308
+2 Corycus and Elaeussa = Kızkalesi ; a:39 p:649308 b:34.16883,36.48239,Lamas
 3 Seleucia ad Calycadnum = Silifke ; a:38 p:649307
 3 ? = Dağpazarı ; a:294 p:649304
 3 Tyana = Kemerhisar ; a:42 p:649309
-2 Anazarbus = Dilekkaya ; a:55,56 p:659117
+2 Anazarbus = Dilekkaya ; a:55,56 p:659117 b:35.89842,37.26486,Anavarza
 3 Mopsuestia = Yakapınar ; a:48 p:659119
 3 Catabolus ; a:47,49 p:659120
-2 Epiphaneia = Erzin ; a:44 p:659123
+2 Epiphaneia = Erzin ; a:44 p:659123 b:36.12293,36.97283,Issos
 3 Epiphaneia = Erzin ; a:45,46 p:659121
   name Aqueducts north of Epiphaneia | Aquädukte nördlich von Epiphaneia
-3 Samosata = Samsat ; p:659125 v:61580@38.51516,37.54853
+3 Samosata = Samsat ; p:659125 v:61580@38.51516,37.54853 r:38.51516,37.54853/38.5304,37.5258
 3 Paphos ; p:708192 @(Nea) Paphos
 3 Soli = Soloi ; p:708193 @Soloi
 3 Curium = Kourion ; p:708194 @Kourion
 3 Amathus ; p:708196 @Amathous
 3 Cerynia = Kyrenia ; p:708195 @Keryn
-2 Salamis ; p:708197 @Salamis
+2 Salamis ; p:708197 r:33.482466,35.245067/ @Salamis
+  fact From the spring of Kythrea at the foot of the mountains. | Von der Quelle in Kythrea am Fuß der Berge.
+  src salamis
 
 # Syria, Palestine and Arabia
-2 Antiochia = Antakya ; a:43 p:659124
+2 Antiochia = Antakya ; a:43 p:659124 b:36.16735,36.19384,Antakya
   name Aqueduct from Daphne to Antioch | Aquädukt von Daphne nach Antiochia
-0 Apamea = Qalaat al-Madiq ; x:36.4010,35.4200
+0 Apamea = Qalaat al-Madiq ; x:36.4010,35.4200 r:37.053056,35.011111/
   date 50 ~
   km 150
-  fact Built in the 1st century. | Im 1. Jahrhundert gebaut.
+  fact From springs at Salamiya. Rebuilt after the earthquake of 115. | Von Quellen bei Salamiyya. Nach dem Erdbeben von 115 erneuert.
   src water
-0 Gadara = Umm Qais ; w:Q639744@35.8691,32.6808
+0 Gadara = Umm Qais ; w:Q639744@35.8691,32.6808 r:35.8691,32.6808/35.6773,32.6561
   name Decapolis aqueduct, Qanat Firaun | Dekapolis-Aquädukt, Qanat Firaun
   date 90 ~
   km 106
@@ -614,21 +629,27 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   km 10
   fact Probably begun by Herod and enlarged under Hadrian. The arches along the beach are drawn. | Wahrscheinlich von Herodes begonnen und unter Hadrian erweitert. Gezeichnet sind die Bögen am Strand.
   src caesarea
-0 Hierosolyma = Jerusalem ; p:688569 @Aelia Capitolina
+0 Hierosolyma = Jerusalem ; p:688569 r:35.169819,31.688992/ @Aelia Capitolina
   name Aqueducts of Jerusalem | Aquädukte von Jerusalem
   date -100 ~
   km 39
   fact Several lines from the hills around Bethlehem and Hebron. The Lower Aqueduct, 21 km, is perhaps Hasmonean; the longest, from Arrub, is ascribed to Pilate. | Mehrere Leitungen aus dem Bergland um Bethlehem und Hebron. Die Untere Leitung, 21 km, ist vielleicht hasmonäisch, die längste von Arrub wird Pilatus zugeschrieben.
   src jerusalem
 3 Dora = Dor ; p:678747 @Dor(a)
-3 Ptolemais = Acre = Akko ; p:678751 @Ake
+3 Ptolemais = Acre = Akko ; p:678751 r:35.1490,33.020897/ @Ake
+  date -300 ~
+  fact From the springs of Kabri, partly as a tunnel in the rock. | Von den Quellen bei Kabri, teils als Tunnel im Fels.
+  src acre
 3 Legio = Megiddo ; p:678755 @Legio
-2 Diocaesarea / Sepphoris = Tzippori ; p:678753 v:35001@35.29234,32.74703
+2 Diocaesarea / Sepphoris = Tzippori ; p:678753 v:35001@35.29234,32.74703 r:35.29234,32.74703/35.2789,32.7532
 3 Gaba Philippi ; p:678754 @Gaba
 3 Scythopolis = Beit She’an ; p:678764 @Scythopolis
 3 Hippos = Sussita ; p:678762 @Hippos
 3 Gamala ; p:678760 @Gamala
-3 Tiberias ; p:678763 @Tiberias
+3 Tiberias ; p:678763 r:35.4994,32.709497/ @Tiberias
+  km 11
+  fact The Bereniki aqueduct, from the Yavne’el valley along the Sea of Galilee. | Der Bereniki-Aquädukt, aus dem Tal von Jawne’el am See Genezareth entlang.
+  src tiberias
 3 Paneas = Banias ; p:678758 v:21873@35.69186,33.24650
 2 Berytus = Beirut ; p:678757 @Beirut
 3 Heliopolis = Baalbek ; p:678765 @Heliopolis
@@ -636,7 +657,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 3 Phasaelis ; p:688564 @Phasaelis
 3 Archelais ; p:688565 @Archelais
 3 Hiericho = Jericho ; p:688566 @Jericho
-3 Herodium = Herodion ; p:688570 x:35.2414,31.6658
+3 Herodium = Herodion ; p:688570 x:35.2414,31.6658 r:35.169819,31.688992/
   date -23 ~
   km 9
   src jerusalem
@@ -645,7 +666,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 3 En Gedi ; p:688573 @Engaddai
 3 Emmaus Nicopolis = Imwas ; p:688563 @Emmaus
 3 Eleutheropolis = Beit Guvrin ; p:688562 @Eleutheropolis
-3 Petra ; p:226691932 @Petra
+3 Petra ; p:226691932 r:35.463430,30.308293/ @Petra
   name Aqueduct of Ayn Braq | Aquädukt von Ayn Braq
 3 Hauara = Humayma ; p:747452 @Auara
 
@@ -661,7 +682,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   km 45
   fact Probably begun under King Juba II, rerouted in the 2nd century. The bridge over the Oued Bellah is 26 m high. | Wahrscheinlich unter König Juba II. begonnen, im 2. Jahrhundert neu geführt. Die Brücke über den Oued Bellah ist 26 m hoch.
   src cherchell
-1 Saldae = Béjaïa ; a:113 p:309552
+1 Saldae = Béjaïa ; a:113 p:309552 t:4.97437,36.75586,El_Habel
   fact Its tunnel is known from an inscription of the surveyor Nonius Datus. | Der Tunnel ist durch eine Inschrift des Vermessers Nonius Datus bekannt.
   src pleiades
 3 Tubusuctu = Tiklat ; a:114 p:305777
@@ -681,10 +702,10 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 3 Castellum Tingitanum = Chlef ; a:297 p:295962
 2 Mina = Relizane ; a:296 p:286148
 3 Siga ; a:295 p:286147
-2 Thugga = Dougga ; a:106 p:315594
+2 Thugga = Dougga ; a:106 p:315594 b:9.21543,36.42366,Dougga
 3 Agbia ; a:299 p:315597
 3 Thignica = Ain Tounga ; a:104 p:315596
-3 Simitthu = Chemtou ; a:107 p:315593
+3 Simitthu = Chemtou ; a:107 p:315593 b:8.57332,36.49505,Chemtou
 3 Thuburbo Minus = Tebourba ; a:108 p:315599
 3 Curubis = Korba ; a:97 p:315607
 3 ? = Djebel Zid ; a:101,109,110 p:3156061
@@ -721,16 +742,16 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 # points without any sign of a Greek or Roman date were left out.
 2 Cuicul = Djemila ; v:19822@5.73592,36.32176
 3 Artaxata = Khor Virap = Chor Virap ; v:63714@44.57653,39.87880
-2 Carnuntum = Petronell-Carnuntum ; v:42773@16.83665,48.11340
+2 Carnuntum = Petronell-Carnuntum ; v:42773@16.83665,48.11340 r:16.83665,48.11340/16.8631,48.1148
 3 ? = Fontaine-Valmont ; v:56701@4.20454,50.30533
-2 Atuatuca Tungrorum = Tongeren ; v:8029@5.41623,50.76698
+2 Atuatuca Tungrorum = Tongeren ; v:8029@5.41623,50.76698 r:5.41623,50.76698/5.4639,50.7806
   date 75 ~
   km 4.12
   fact Built after the fire of 69 and 70 CE, probably under Vespasian. The length is that of the known part. | Nach dem Brand von 69 und 70 n. Chr. gebaut, wahrscheinlich unter Vespasian. Die Länge gilt für den bekannten Teil.
   src tongeren
 3 ? = Causses-et-Veyran ; v:63370@3.09839,43.46569
 3 ? = L’Union ; v:30234@1.48212,43.65628
-2 Segodunum = Rodez ; v:62497@2.55830,44.31343
+2 Segodunum = Rodez ; v:62497@2.55830,44.31343 r:2.449784,44.288167/2.55830,44.31343/2.5728,44.3511
   date 150 ~
   km 29
   fact Built in the 2nd century CE. It brought water from Vors. | Im 2. Jahrhundert n. Chr. gebaut. Er brachte Wasser aus Vors.
@@ -741,29 +762,29 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 2 Augustodunum = Autun ; v:19853@4.29797,46.94584
   name Aqueduct of Montjeu | Aquädukt von Montjeu
 3 ? = Contray ; v:18695@1.01532,47.15012
-2 Vesontio = Besançon ; v:56678@6.03000,47.23446
+2 Vesontio = Besançon ; v:56678@6.03000,47.23446 r:6.120556,47.285556/6.0300,47.23446
   date 70 ~
   km 10.25
   fact It came from the springs of Arcier. Probably built after the death of Nero in 68 or early under the Flavians. | Er kam von den Quellen von Arcier. Wahrscheinlich nach Neros Tod 68 oder früh unter den Flaviern gebaut.
   src besancon
 2 Agedincum = Sens ; v:19871@3.28517,48.19593
   name Aqueduct of Saint-Philbert | Aquädukt von Saint-Philbert
-2 Autricum = Chartres ; v:13522@1.48707,48.37967 v:13520@1.36929,48.46826
+2 Autricum = Chartres ; v:13522@1.48707,48.37967 v:13520@1.36929,48.46826 r:1.48707,48.37967/1.4856,48.4457 r:1.36929,48.46826/1.4856,48.4457
   name Aqueducts of Chartres | Aquädukte von Chartres
-3 Nasium = Naix-aux-Forges ; v:19333@5.35204,48.64448
+3 Nasium = Naix-aux-Forges ; v:19333@5.35204,48.64448 r:5.35204,48.64448/5.3866,48.6325
 2 Gisacum = Le Vieil-Évreux ; v:19863@1.24259,49.00474
   date 100 ~
   km 27
   fact Near the baths a wooden channel of about 100 CE came first, the stone one followed about 180 to 200. | Bei den Thermen gab es zuerst um 100 n. Chr. eine Leitung aus Holz, um 180 bis 200 folgte die aus Stein.
   src gisacum
-2 Durocortorum = Reims ; v:13489@4.46211,49.15691
+2 Durocortorum = Reims ; v:13489@4.46211,49.15691 r:4.4750,49.158889/4.46211,49.15691/4.0332,49.2540
   date 38 ~
   km 40
   fact Built in the second quarter of the 1st century CE. | Im zweiten Viertel des 1. Jahrhunderts n. Chr. gebaut.
   src reims
-3 Iuliobona = Lillebonne ; v:13493@0.55144,49.53425
-2 Bagacum = Bavay ; v:13490@3.96838,50.18208 v:83123@3.89034,50.22807 v:83120@3.93851,50.18047 v:83117@3.86118,50.25688
-3 Fanum Martis = Famars ; v:13491@3.61964,50.25544
+3 Iuliobona = Lillebonne ; v:13493@0.55144,49.53425 r:0.55144,49.53425/0.5357,49.5196
+2 Bagacum = Bavay ; v:13490@3.96838,50.18208 v:83123@3.89034,50.22807 v:83120@3.93851,50.18047 v:83117@3.86118,50.25688 r:3.96838,50.18208/3.93851,50.18047/3.89034,50.22807/3.86118,50.25688/3.7924,50.2978
+3 Fanum Martis = Famars ; v:13491@3.61964,50.25544 r:3.61964,50.25544/3.5178,50.3119
 3 ? = Bad Dürkheim ; v:10054@8.16283,49.47840
 3 Aquae Mattiacorum = Wiesbaden ; v:14879@8.23882,50.08437
 3 ? = Pölich ; v:8148@6.84710,49.79702
@@ -778,7 +799,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   src aachen
 2 Colonia Ulpia Traiana = Xanten ; v:16355@6.43799,51.66561
 3 ? = Feres ; v:32606@26.16690,40.89702
-2 Aquincum = Budapest ; v:17847@19.04880,47.56482
+2 Aquincum = Budapest ; v:17847@19.04880,47.56482 r:19.0482,47.5740/19.0488,47.56482/19.0436,47.5470
   date 124 ~
   km 5
   fact It ran south from its springs and was finished about the time when the town became a municipium under Hadrian. | Er führte von den Quellen nach Süden und wurde etwa fertig, als die Stadt unter Hadrian Municipium wurde.
@@ -787,13 +808,13 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 3 ? = Villa Romana del Casale ; v:43064@14.33420,37.36633
 3 ? = Sanluri ; v:11962@8.90213,39.56114
 3 Neapolis = Santa Maria di Neapolis ; v:48159@8.55247,39.68686
-2 Turris Libisonis = Porto Torres ; v:16314@8.53758,40.73711
+2 Turris Libisonis = Porto Torres ; v:16314@8.53758,40.73711 r:8.53758,40.73711/8.3957,40.8372
 3 Nepete = Nepi ; v:11570@12.34456,42.24426
 3 Falerii Novi = Fabrica di Roma ; v:65986@12.35447,42.30277
 3 Vulci ; v:23892@11.62532,42.42017
 3 ? = Santa Maria in Stelle, Verona ; v:19253@11.03794,45.49708
 2 Machaerus = Mukawir ; v:55197@35.62574,31.56648
-2 Tyrus = Tyre = Tyros ; v:23879@35.20949,33.27051 v:23885@35.21643,33.22836
+2 Tyrus = Tyre = Tyros ; v:23879@35.20949,33.27051 v:23885@35.21643,33.22836 r:35.21643,33.22836/35.20949,33.27051/35.2018,33.2693
   km 7
   fact Just over seven kilometres, with water from Ras el-Ain and two other springs. | Etwas über sieben Kilometer, mit Wasser aus Ras el-Ain und zwei weiteren Quellen.
   src tyre
@@ -801,8 +822,8 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   date 70 ~
   fact Built about 60 to 80 CE, with water from the Zerhoun hills. Changed in the 2nd and 3rd centuries. | Um 60 bis 80 n. Chr. gebaut, mit Wasser aus den Zerhoun-Bergen. Im 2. und 3. Jahrhundert verändert.
   src volubilis
-3 Ammaia = São Salvador da Aramenha ; v:57264@-7.39030,39.36752
-2 Tropaeum Traiani = Adamclisi ; v:13580@27.95228,44.09632 v:13583@27.92672,44.08634
+3 Ammaia = São Salvador da Aramenha ; v:57264@-7.39030,39.36752 r:-7.3903,39.36752/-7.3801,39.3813
+2 Tropaeum Traiani = Adamclisi ; v:13580@27.95228,44.09632 v:13583@27.92672,44.08634 r:27.92672,44.08634/27.9440,44.0921
 3 ? = Negureni ; v:13585@27.74218,44.09517
 3 ? = Veteranu ; v:13581@28.12921,44.16285
 3 ? = Cuza Vodă ; v:13584@28.29925,44.27826
@@ -810,7 +831,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 3 ? = Băile Herculane ; v:14796@22.41040,44.88144
 3 Buridava = Stolniceni ; v:14809@24.30197,45.03136
 3 ? = Topești ; v:14801@22.96829,45.08344
-2 Ulpia Traiana Sarmizegetusa = Sarmizegetusa ; v:13579@22.82233,45.49419 v:14798@22.88463,45.52073
+2 Ulpia Traiana Sarmizegetusa = Sarmizegetusa ; v:13579@22.82233,45.49419 v:14798@22.88463,45.52073 r:22.88463,45.52073/22.82233,45.49419/22.7853,45.5147
 3 ? = Densuș ; v:13578@22.80294,45.58009
 3 ? = Valea Sângeorgiului ; v:14797@23.06633,45.74971
 3 ? = Măgheruș ; v:13582@25.92286,45.78641
@@ -829,7 +850,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
 3 ? = Scărișoara ; v:14813@22.85945,46.45421
 2 Singidunum = Belgrade = Belgrad ; v:86897@20.46520,44.81244
 3 ? = Manilva ; v:10806@-5.25347,36.38693
-3 ? = Saladavieja, Estepona ; v:10811@-5.12642,36.42987
+3 ? = Saladavieja, Estepona ; v:10811@-5.12642,36.42987 o:Acueducto_de_Saladavieja
 3 Iponuba = Baena ; v:57172@-4.31753,37.59465
 3 ? = Los Noguerones ; v:45464@-4.15774,37.65260
 3 ? = Canena ; v:43918@-3.49411,38.05259
@@ -845,7 +866,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   fact Built by the legionaries. It still supplied Windisch with drinking water until 1897. | Von den Legionären gebaut. Er versorgte Windisch noch bis 1897 mit Trinkwasser.
   src vindonissa
 2 Mactaris = Maktar ; v:11579@9.19750,35.85297
-2 Utica = Utica ; v:80861@9.96023,37.06603
+2 Utica = Utica ; v:80861@9.96023,37.06603 r:9.96023,37.06603/10.0600,37.0559
 2 Phaselis = Tekirova ; v:18648@30.55176,36.52559
   date 150 ~
   fact Built in the 2nd century CE. | Im 2. Jahrhundert n. Chr. gebaut.
@@ -860,17 +881,17 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   name Aqueducts of Selge | Aquädukte von Selge
   fact The northern one is 4.3 km long, the southern one 6.25 km. Their date is unknown. | Der nördliche ist 4,3 km lang, der südliche 6,25 km. Ihre Bauzeit ist unbekannt.
   src selge
-2 Hierapolis Castabala = Kırmıtlı ; v:29421@36.24292,37.20676
+2 Hierapolis Castabala = Kırmıtlı ; v:29421@36.24292,37.20676 r:36.24292,37.20676/36.1873,37.1764
 2 Edessa = Şanlıurfa ; v:30537@38.78814,37.15656
 3 Panemoteichus = Boğazköy ; v:77355@30.50444,37.26791
 3 ? = Akçaova ; v:94973@28.03637,37.52770
 2 Alinda = Karpuzlu ; v:21381@27.81912,37.55873
-3 ? = Kargı ; v:25597@27.98989,37.55230
+3 ? = Kargı ; v:25597@27.98989,37.55230 o:Kargı_Kemeri
 3 ? = Argavlı ; v:87469@27.46552,37.83416
 3 ? = Gölhisar, Aydın ; v:87416@27.91719,37.79252
 2 Blaundus = Sülümenli ; v:95685@29.21081,38.36209
 2 Satala = Sadak ; v:18413@39.60627,40.02253
-2 Parium = Kemer ; v:44491@27.07061,40.41107
+2 Parium = Kemer ; v:44491@27.07061,40.41107 r:27.07061,40.41107/27.0703,40.4237
 2 Nicaea = İznik = Iznik ; v:24698@29.72972,40.42868
   fact About 1.5 km are still visible. The first phase may date to Hadrian or to Justinian. | Etwa 1,5 km sind noch sichtbar. Die erste Phase stammt vielleicht aus der Zeit Hadrians oder Justinians.
   src nicaea
