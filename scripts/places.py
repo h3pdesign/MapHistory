@@ -114,6 +114,10 @@ def inventory():
     for r in data('phoenicia')['places']: add('phoenicia',r[2],r[3],r[7:9],r[4] or None,r[0],year=r[4],about=r[5])
     for line in re.search(r'const towns=`(.*?)`',(ROOT/'src/migrationsMap.js').read_text(),re.S)[1].strip().split('\n'):
         w=line.split(' '); add('migrations',float(w[1]),float(w[2]),[x.replace('_',' ') for x in w[3:5]],400)
+    # Most towns of Persia and the Seleucids stand on other maps too, and one record is enough.
+    for m in('iran','seleucids'):
+        for r in data(m)['places']:
+            if not any(r[3] in p['names'] and km(r[1],r[2],p['lon'],p['lat'])<8 for p in out): add(m,r[1],r[2],r[3:5],r[8] if r[8]>-3000 else None,r[7],other=r[5])
     # Single buildings on the ground plans, which show up close.
     for m in 'aztec inca maya mesopotamia egypt china'.split():
         for r in json.loads((ROOT/'public'/m/'detail.json').read_text())['labels']: add(m,r[1],r[2],[r[3]],year.get(m),r[4],part=True)
@@ -125,10 +129,10 @@ SORTS=dict(hittites=dict(M='M',t='t'),britain=dict(m='s',b='b',c='c',a='a',f='f'
     crusades=dict(f='c'),india=dict(h='w',f='F',e='e'),africa=dict(r='t',n='n',x='x',s='S',g='G'),arctic=dict(Pr='R',Pw='W',Pd='D'),antarctica=dict(Pr='R',Pw='W',Pd='D'),**{m:GROUND for m in 'aztec inca maya mesopotamia egypt china'.split()})
 NAMED={'Heuneburg':'H','Oppidum of Manching':'d','Walhalla':'M','Hermann Monument':'M','Helmstedt–Marienborn crossing':'C','Point Alpha':'C','Glienicke Bridge':'C','Stasi prison Hohenschönhausen':'C','Kanhave Canal':'d','Dolaucothi':'q','Uppåkra':'g'}
 for p in PLACES: p['sort']='K' if 'concentration camp' in p['names'][0] else NAMED.get(p['names'][0]) or SORTS.get(p['map'],{}).get(p['kind'])
-ANCIENT={'hittites','rome','egypt','mesopotamia','persia','phoenicia','migrations'}
-SITES=ANCIENT|{'aztec','inca','maya','china','india','gallia','byzantium','africa'}
+ANCIENT={'hittites','rome','egypt','mesopotamia','persia','seleucids','phoenicia','migrations'}
+SITES=ANCIENT|{'aztec','inca','maya','china','india','gallia','byzantium','africa','iran'}
 # A later refounding does not date a town that the map shows earlier.
-BOUND=dict(rome=200,hittites=-700,egypt=600,mesopotamia=600,maya=1500,china=1500,india=1700,ottoman=1650,persia=-30,phoenicia=-146,byzantium=1450,migrations=500,gallia=1800,paris=1700,caliphates=1250,crusades=1500,africa=1880)
+BOUND=dict(rome=200,hittites=-700,egypt=600,mesopotamia=600,maya=1500,china=1500,india=1700,ottoman=1650,persia=-30,seleucids=-64,iran=1920,phoenicia=-146,byzantium=1450,migrations=500,gallia=1800,paris=1700,caliphates=1250,crusades=1500,africa=1880)
 for p in PLACES:
     # Names in brackets, after a dot or a comma count as names of their own.
     p['also']=[x.strip() for n in p['names'] for x in re.split(r'[()·,/]| or | and ',n) if len(x.strip())>2 and x.strip()[0].isupper() and x.strip()!=n and 'abbey' not in x.lower()]

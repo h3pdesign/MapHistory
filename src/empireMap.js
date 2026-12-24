@@ -6,7 +6,8 @@ import {language} from './i18n.js'
 // Byzantium and the Ottoman Empire: borders that follow the visible years, towns and the campaigns.
 // scripts/empires.py builds the data. Another empire gives its own
 // look: tints, names (colours of the names) and keys for its classes of realms, and main for the class
-// whose colour the provinces take. most is that of campaignMap. With fine, each period has a file of its own with exact borders. See src/maps/russia.js.
+// whose colour the provinces take. most is that of campaignMap. With fine, each period has a file of its own with exact borders.
+// eras gives buttons for ages instead of dates, own the realms shown among other maps. See src/maps/russia.js and iran.js.
 const plain=['#d9c79c','#cdbd9d','#c9c3a2']
 // 1 Byzantium, 2 its successors, 3 crusader states, 4 Ottomans, 5 lands that paid them tribute.
 const byzantine={city:true,tints:{1:'#a3527a',2:'#c08bab',3:'#6f8fb5',4:'#4f8a5b',5:'#9dbd8c'},
@@ -18,8 +19,11 @@ const steps=[5,13,34,75]
 const serif='Georgia,"Times New Roman",serif'
 
 // The borders shown for the visible years: those of the last year, or the usual ones for the whole time.
-export function periodAt(periods,usual,years){
+// Years that match an age of look.eras show the borders of the year given there.
+export function periodAt(periods,usual,years,eras){
   if(!years||years[0]<=periods[0].last&&years[1]>=periods.at(-1).first)return periods.find(p=>p.year===usual)
+  const age=eras?.find(e=>e[4]&&e[0]===years[0]&&e[1]===years[1])
+  if(age)return periods.find(p=>p.year===age[4])
   return periods.findLast(p=>p.first<=years[1])||periods[0]
 }
 
@@ -39,7 +43,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
           }),
           provinces:p.provinces.map(([en,de,lon,lat])=>({name:[en,de],points:[lon,lat]}))
         })),
-        places:data.places.map(([rank,lon,lat,en,de,other,anders,kind,from=-Infinity])=>({rank,kind,from,name:[en,de||en],other:[other,anders||other],points:[lon,lat]}))
+        places:data.places.map(([rank,lon,lat,en,de,other,anders,kind,from=-Infinity,to=Infinity])=>({rank,kind,from,to,name:[en,de||en],other:[other,anders||other],points:[lon,lat]}))
       }
     }).catch(error=>{loading=null;throw error})
   }
@@ -63,8 +67,10 @@ export function empireMap(draw,folder,usual,look=byzantine){
       draw()
     }).catch(()=>{period.asked=false})
   }
-  // Among other maps a country shows its own lands only, when look.own is set.
-  const hidden=(kind,view)=>look.own&&view.together&&!kind
+  // Among other maps a country shows its own lands only, when look.own is set. As a function of the class and
+  // the period it leaves out what another map of these years draws.
+  const own=typeof look.own==='function'?look.own:kind=>!look.own||kind
+  const hidden=(kind,view,period)=>view.together&&!own(kind,period)
   const closeUp=(view,size)=>city&&size>900&&view.lon>28.5&&view.lon<29.5&&view.lat>40.7&&view.lat<41.4
   // Close to Constantinople src/plans.js draws the city. Over the plan the routes of a thousand years would cover the city, so they wait for a shorter time.
   const routes=(view,size)=>!closeUp(view,size)||view.years&&view.years[1]-view.years[0]<=60
@@ -81,10 +87,10 @@ export function empireMap(draw,folder,usual,look=byzantine){
     ctx.clip('evenodd')
     // Close to the city the colour gives way to the plan.
     const fade=Math.max(0,Math.min(1,1.7-near*.21))
-    const period=periodAt(map.periods,usual,view.years),close=look.fine&&size>45
+    const period=periodAt(map.periods,usual,view.years,look.eras),close=look.fine&&size>45
     if(close)sharpen(period)
     if(fade)for(const {kind,tint,rings,fine} of period.realms){
-      if(hidden(kind,view))continue
+      if(hidden(kind,view,period))continue
       const inside=(close&&fine||rings).filter(seen)
       if(!inside.length)continue
       ctx.beginPath()
@@ -99,27 +105,36 @@ export function empireMap(draw,folder,usual,look=byzantine){
   }
   function places(ctx,view,boxes=[]){
     if(!map)return
-    const {size,place}=begin(ctx,view),{globe,w,h}=view,german=Number(language==='de'),period=periodAt(map.periods,usual,view.years)
-    if(routes(view,size))campaigns.places(ctx,view,boxes)
-    if(closeUp(view,size))return
+    const {size,place}=begin(ctx,view),{globe,w,h}=view,german=Number(language==='de'),period=periodAt(map.periods,usual,view.years,look.eras)
     const spot=(p,edge)=>{
       place(vectors(p,globe),0,at)
       return at[2]>.05&&at[0]>edge&&at[0]<w-edge&&at[1]>edge&&at[1]<h-edge
     }
+    // With ages the main realm changes its name, so that name comes before those of the routes.
+    const first=look.eras&&size<220
+    if(first){
+      ctx.save()
+      ctx.globalAlpha=strength(view.alpha)
+      ctx.textBaseline='middle';ctx.lineJoin='round'
+      realms(true,r=>r.kind===main)
+      ctx.restore()
+    }
+    if(routes(view,size))campaigns.places(ctx,view,boxes)
+    if(closeUp(view,size))return
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
     ctx.textBaseline='middle';ctx.lineJoin='round'
     let named=0
-    function realms(own){
+    function realms(ours,chosen=()=>true){
       ctx.textAlign='center'
       for(const r of period.realms){
-        if(!r.name[german]||Boolean(r.kind)!==own||hidden(r.kind,view)||view.together&&boxes.named?.has(r.name[german])||!spot(r,0))continue
+        if(!r.name[german]||Boolean(r.kind)!==ours||!chosen(r)||hidden(r.kind,view,period)||view.together&&boxes.named?.has(r.name[german])||!spot(r,0))continue
         // Realms get their name once it fits into them.
-        const large=Math.min(own?22:15,(own?10.5:9)+Math.max(0,Math.log2(r.reach*size/60))*(own?2.4:1.3)),text=own?r.name[german].toUpperCase():r.name[german]
-        ctx.font=`${own?'700':'italic 500'} ${large}px ${serif}`
-        if('letterSpacing' in ctx)ctx.letterSpacing=own?large*.1+'px':'0px'
+        const large=Math.min(ours?22:15,(ours?10.5:9)+Math.max(0,Math.log2(r.reach*size/60))*(ours?2.4:1.3)),text=ours?r.name[german].toUpperCase():r.name[german]
+        ctx.font=`${ours?'700':'italic 500'} ${large}px ${serif}`
+        if('letterSpacing' in ctx)ctx.letterSpacing=ours?large*.1+'px':'0px'
         const wide=ctx.measureText(text).width
-        if(wide>r.reach*size*(own?1.9:1.1))continue
+        if(wide>r.reach*size*(ours?1.9:1.1))continue
         const [x,y]=at
         for(const shift of [0,-1.4,1.4,-2.8,2.8]){
           const mid=y+shift*large,box=[x-wide/2-2,mid-large*.65,x+wide/2+2,mid+large*.65]
@@ -136,7 +151,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     function towns(low,high){
       ctx.textAlign='left'
       for(const p of map.places){
-        if(p.rank<low||p.rank>high||p.from>period.last||size<steps[p.rank]||named>=150||!spot(p,4))continue
+        if(p.rank<low||p.rank>high||p.from>period.last||p.to<period.first||size<steps[p.rank]||named>=150||!spot(p,4))continue
         const [x,y]=at,r=[4.4,3.4,2.7,2.3][p.rank],type=[14,12.5,12,11.5][p.rank]
         const mark=town(view,p,x,y,r)
         if(!free(boxes,[x-r,y-r,x+r,y+r]))continue
@@ -173,12 +188,14 @@ export function empireMap(draw,folder,usual,look=byzantine){
         write(ctx,p.name[german],x,y,names[main],ink.halo,2.6)
       }
     }
-    towns(0,0)
-    if(size<220)realms(true)
-    if(size>9)towns(1,1)
-    if(size>18&&size<220)provinces()
+    // Where another map of these years draws the main realm, it names the towns and provinces too.
+    const towned=!hidden(main,view,period)
+    if(towned)towns(0,0)
+    if(size<220)realms(true,first?r=>r.kind!==main:undefined)
+    if(towned&&size>9)towns(1,1)
+    if(towned&&size>18&&size<220)provinces()
     if(size>7&&size<160)realms(false)
-    towns(2,3)
+    if(towned)towns(2,3)
     // The year of the borders, because they stand for a longer time.
     const text=(german?'Grenzen um ':'Borders around ')+dated(period.year,german)
     ctx.font=`italic 13px ${serif}`;ctx.textAlign='left'
@@ -186,15 +203,16 @@ export function empireMap(draw,folder,usual,look=byzantine){
     if(!view.together&&free(boxes,box)){boxes.push(box);write(ctx,text,w/2-wide/2,h-20,ink.text,ink.halo)}
     ctx.restore()
   }
-  // One button for each date of the borders, then the campaigns.
+  // One button for each date of the borders, or for each age in look.eras, then the campaigns.
   function controls(host,api){
     const german=Number(language==='de'),make=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text})
-    const heading=make('div',german?'Grenzen um':'Borders around'),list=make('div'),key=make('div')
+    const heading=make('div',look.eras?german?'Zeitalter':'Ages':german?'Grenzen um':'Borders around'),list=make('div'),key=make('div')
     heading.className='atlasHeading';list.className='campaigns';key.className='campaignKey'
-    list.append(...map.periods.map(p=>{
-      const b=make('button',dated(p.year,german))
-      b.title=dated(p.first,german)+'–'+dated(p.last,german)
-      b.onclick=()=>{api.setYears(p.first,p.last);api.home();draw()}
+    const ages=look.eras||map.periods.map(p=>[p.first,p.last,dated(p.year,0),dated(p.year,1)])
+    list.append(...ages.map(([first,last,...name])=>{
+      const b=make('button',name[german])
+      b.title=dated(first,german)+'–'+dated(last,german)
+      b.onclick=()=>{api.setYears(first,last);api.home();draw()}
       return b
     }))
     const kinds=new Set(map.periods.flatMap(p=>p.realms.map(r=>r.kind)))

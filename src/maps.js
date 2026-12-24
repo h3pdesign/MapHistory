@@ -20,7 +20,8 @@ import {relatedTo} from './related.js'
 //   over      true for a map that lies over those of the same time, such as a polar map, and never replaces one
 //   land      box of its borders, if its routes reach much further
 //   routes    its file in public/campaigns, if any. Its routes stay when a later map replaces the borders
-//   joined    true for a map that shows several others. The view of all maps leaves it out
+//   joined    true for a map that shows several others, or one that another map contains. The view of all
+//             maps leaves it out
 //   related   ids of maps or regions that belong to it, such as the next war. One of the two files is enough:
 //             the history panel links both ways. Ids of files still to come are left out until they exist
 //   empire    maps of 962 to 1805 with Central Europe show the border of the Holy Roman Empire by themselves, see

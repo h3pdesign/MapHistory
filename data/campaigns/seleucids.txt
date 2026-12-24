@@ -1,0 +1,17 @@
+# The Seleucid Empire, 312 to 63 BCE. Its campaigns stand in alexander.txt, so that both maps show them.
+side S | #17685f | Seleucids | Seleukiden
+side T | #a87a00 | Ptolemies | Ptolemäer
+side D | #8a5a12 | Antigonus and other rivals | Antigonos und andere Rivalen
+side G | #1f5a99 | Greeks | Griechen
+side A | #54417f | Parthians | Parther
+side B | #4f6d1f | Bactrian Greeks | Baktrische Griechen
+side R | #7d1f1f | Romans | Römer
++ alexander/successors
++ alexander/syrian3
++ alexander/molon
++ alexander/antiochus
++ alexander/antiochus4
++ alexander/maccabees
++ alexander/east
++ alexander/syria83
++ rome/pompey:6 | R=R | -64--63 | 36,34,14 | Pompey ends the empire | Pompeius beendet das Reich
