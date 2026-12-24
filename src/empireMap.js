@@ -1,4 +1,4 @@
-import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
+import {begin,course,free,read,shape,strength,vectors,write} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {siteMap} from './siteMap.js'
 import {language} from './i18n.js'
@@ -6,7 +6,8 @@ import {language} from './i18n.js'
 // Byzantium and the Ottoman Empire: borders that follow the visible years, towns, a plan of
 // Constantinople and the campaigns. scripts/empires.py builds the data. Another empire gives its own
 // look: tints, names (colours of the names) and keys for its classes of realms, and main for the class
-// whose colour the provinces take. most is that of campaignMap. See src/maps/russia.js.
+// whose colour the provinces take. most is that of campaignMap. under(ctx,view) can draw roads below the
+// campaigns. With fine, each period has a file of its own with exact borders. See src/maps/russia.js.
 const plain=['#d9c79c','#cdbd9d','#c9c3a2']
 // 1 Byzantium, 2 its successors, 3 crusader states, 4 Ottomans, 5 lands that paid them tribute.
 const byzantine={city:'constantinople',tints:{1:'#a3527a',2:'#c08bab',3:'#6f8fb5',4:'#4f8a5b',5:'#9dbd8c'},
@@ -23,6 +24,7 @@ export function periodAt(periods,usual,years){
   return periods.findLast(p=>p.first<=years[1])||periods[0]
 }
 
+const dated=(year,german)=>year<0?-year+(german?' v. Chr.':' BCE'):String(year)
 export function empireMap(draw,folder,usual,look=byzantine){
   const {tints,names,keys,main=folder==='ottoman'?4:1}=look
   const at=[0,0,0],campaigns=campaignMap(draw,folder,look.most),city=look.city&&siteMap(draw,look.city)
@@ -48,6 +50,20 @@ export function empireMap(draw,folder,usual,look=byzantine){
     wanted=true
     read(folder+'/detail').then(data=>{detail=data.land.map(r=>shape(r,10000));draw()}).catch(()=>{wanted=false})
   }
+  // Exact borders of one period. Neighbours share their lines, and ~n runs line n backwards.
+  function sharpen(period){
+    if(period.asked)return
+    period.asked=true
+    read(folder+'/'+period.year).then(data=>{
+      const lines=data.lines.map(line=>{
+        let x=0,y=0
+        return Array.from({length:line.length/2},(_,i)=>[(x+=line[i*2])/1000,(y+=line[i*2+1])/1000])
+      })
+      const back=lines.map(line=>[...line].reverse())
+      data.realms.forEach((rings,i)=>{period.realms[i].fine=rings.map(ring=>course(ring.flatMap(n=>n<0?back[~n]:lines[n])))})
+      draw()
+    }).catch(()=>{period.asked=false})
+  }
   const closeUp=(view,size)=>city&&size>900&&view.lon>28.5&&view.lon<29.5&&view.lat>40.7&&view.lat<41.4
   // Over the plan the routes of a thousand years would cover the city, so they wait for a shorter time.
   const routes=(view,size)=>!closeUp(view,size)||view.years&&view.years[1]-view.years[0]<=60
@@ -63,8 +79,10 @@ export function empireMap(draw,folder,usual,look=byzantine){
     ctx.clip('evenodd')
     // Close to the city the colour gives way to the plan.
     const fade=Math.max(0,Math.min(1,1.7-near*.21))
-    if(fade)for(const {kind,tint,rings} of periodAt(map.periods,usual,view.years).realms){
-      const inside=rings.filter(seen)
+    const period=periodAt(map.periods,usual,view.years),close=look.fine&&size>45
+    if(close)sharpen(period)
+    if(fade)for(const {kind,tint,rings,fine} of period.realms){
+      const inside=(close&&fine||rings).filter(seen)
       if(!inside.length)continue
       ctx.beginPath()
       inside.forEach(ring)
@@ -73,6 +91,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
       ctx.globalAlpha=solid*(kind?.75:.4)*fade;ctx.strokeStyle=names[kind]||ink.border;ctx.lineWidth=kind?Math.min(2.2,1+near*.2):.8;ctx.stroke()
     }
     ctx.restore()
+    look.under?.(ctx,view)
     if(closeUp(view,size))city.base(ctx,view)
     if(routes(view,size))campaigns.base(ctx,view)
   }
@@ -157,7 +176,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     if(size>7&&size<160)realms(false)
     towns(2,3)
     // The year of the borders, because they stand for a longer time.
-    const text=(german?'Grenzen um ':'Borders around ')+period.year
+    const text=(german?'Grenzen um ':'Borders around ')+dated(period.year,german)
     ctx.font=`italic 13px ${serif}`;ctx.textAlign='left'
     const wide=ctx.measureText(text).width,box=[w/2-wide/2-4,h-30,w/2+wide/2+4,h-10]
     if(!view.together&&free(boxes,box)){boxes.push(box);write(ctx,text,w/2-wide/2,h-20,ink.text,ink.halo)}
@@ -169,8 +188,8 @@ export function empireMap(draw,folder,usual,look=byzantine){
     const heading=make('div',german?'Grenzen um':'Borders around'),list=make('div'),key=make('div'),plan=make('button',german?'Plan von Konstantinopel':'Plan of Constantinople')
     heading.className='atlasHeading';list.className='campaigns';key.className='campaignKey'
     list.append(...map.periods.map(p=>{
-      const b=make('button',String(p.year))
-      b.title=p.first+'–'+p.last
+      const b=make('button',dated(p.year,german))
+      b.title=dated(p.first,german)+'–'+dated(p.last,german)
       b.onclick=()=>{api.setYears(p.first,p.last);api.home();draw()}
       return b
     }))
