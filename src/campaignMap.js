@@ -1,6 +1,6 @@
 import {SEA,rounded} from './curve.js'
 import {language} from './i18n.js'
-import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vectors,write} from './vectorMap.js'
 
 // Routes of armies and fleets, drawn over the relief or over another drawn map.
 // scripts/campaigns.py describes the data in data/campaigns.
@@ -59,7 +59,8 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
         const courses=c.routes.map(r=>shape(r.at(-1),1000)),lane=lanes(courses.map(r=>r.points))
         return {...c,routes:c.routes.map(([side,kind,years,en,de,when,wann],n)=>{
           const item=rounded(courses[n],kind==='s'?SEA:undefined)
-          return Object.assign(item,{side,kind,years,lane:lane[n],colour:sides[side][0],names:[en,de],dates:[when,wann]})
+          const about={names:[en,de],dates:[when,wann],years,colour:sides[side][0],kind,side:sides[side].slice(1),campaign:c.name,stops:[file,c.id,n],points:courses[n].points}
+          return Object.assign(item,{about,side,kind,years,lane:lane[n],colour:sides[side][0],names:[en,de],dates:[when,wann]})
         })}
       })}
     }).catch(error=>{loading=null;throw error})
@@ -108,6 +109,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
       }
       if(trace.length<2)continue
       r.trace=trace
+      tappable(view,r.about,{trace})
       const [ex,ey]=trace.at(-1)
       let bx,by
       // The arrowhead points along the last stretch of the line.
@@ -163,6 +165,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
           const box=[left-3,mid-type*.7,left+wide+3,mid+type*1.75]
           if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(boxes,box))return false
           boxes.push(box);x=left;y=mid
+          tappable(view,r.about,{box})
           return true
         })
       })

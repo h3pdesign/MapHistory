@@ -1,4 +1,5 @@
-"""Rebuild the army routes in public/campaigns from data/campaigns/*.txt.
+"""Rebuild the army routes in public/campaigns from data/campaigns/*.txt, and the names of their places
+in public/stops, which load when someone opens a route.
 
 Each file covers one war or period:
 
@@ -17,11 +18,22 @@ Longitudes beyond 180 continue a route across the date line. Lines with # are co
 """
 import json
 import re
+from collections import defaultdict
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 out = root/'public/campaigns'
 out.mkdir(exist_ok=True)
+named = root/'public/stops'
+named.mkdir(exist_ok=True)
+
+spelled = {'IleAVache':'Île-à-Vache','CastelodeVide':'Castelo de Vide','BarLeDuc':'Bar-le-Duc','VitryLeFrancois':'Vitry-le-François'}
+def spell(name):
+    """Names written as one word, such as FortStDavid."""
+    if name in spelled:return spelled[name]
+    if ' ' in name or re.match('Mc|LaFayette|o[A-Z]',name):return name
+    name = re.sub('(?<=[a-zà-ÿ])(?=[A-ZÀ-Þ])',' ',name)
+    return re.sub('(?<= )(Of|De|Del|Di)(?= )',lambda m:m[0].lower(),name)
 
 def years(text):
     first,last = re.fullmatch(r'(-?\d+)(?:-(-?\d+))?',text).groups()
@@ -29,7 +41,7 @@ def years(text):
     assert first and last and first<=last,text
     return [first,last]
 
-files = {}
+files,stops = {},defaultdict(list)
 for file in sorted((root/'data/campaigns').glob('*.txt')):
     sides,campaigns,title = {},[],[]
     for number,line in enumerate(file.read_text().splitlines(),1):
@@ -58,15 +70,20 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 campaign = campaigns[-1]
                 span = years(limit[0]) if limit else campaign['years']
                 assert side in sides and kind in 'arsljf' and len(text)==4 and campaign['years'][0]<=span[0]<=span[1]<=campaign['years'][1]
-                points,last = [],(0,0)
+                points,last,names = [],(0,0),[]
                 for place in places.split(';'):
-                    x,y = map(float,place.split()[-1].split(','))
+                    *name,at = place.split()
+                    x,y = map(float,at.split(','))
+                    name = spell(' '.join(name))
+                    # A dash, a question mark or nothing marks a bend of the line.
+                    if name and not re.search(r'^-|\?$|^(turning point|steppe)$',name) and name not in names[-1:]:names.append(name)
                     assert -90<=y<=90 and -360<=x<=360 and (not points or abs(x-last[0]/1000)<180),place
                     point = (round(x*1000),round(y*1000))
                     points += [point[0]-last[0],point[1]-last[1]]
                     last = point
                 assert len(points)>=4
                 campaign['routes'].append([side,kind,span,*text,points])
+                stops[(file.stem,campaign['id'])].append(names)
         except (AssertionError,ValueError,AttributeError,IndexError) as error:
             raise SystemExit(f'{file.name}:{number}: {error or "wrong format"}\n{line}')
     files[file.stem] = dict(sides=sides,campaigns=campaigns,**(dict(title=title) if title else {}))
@@ -90,4 +107,6 @@ for stem,data in files.items():
     campaigns = data['campaigns']
     text = json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
     (out/(stem+'.json')).write_text(text)
+    origin = lambda c:tuple(c['id'].split('-',1)) if c.get('shared') else (stem,c['id'])
+    (named/(stem+'.json')).write_text(json.dumps({c['id']:stops[origin(c)] for c in campaigns},ensure_ascii=False,separators=(',',':'))+'\n')
     print(stem,len(campaigns),'campaigns,',sum(len(c['routes']) for c in campaigns),'routes,',len(text)//1024+1,'KB')

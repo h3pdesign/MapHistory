@@ -1,5 +1,5 @@
-import {begin,course,free,read,shape,strength,vectors,write} from './vectorMap.js'
-import {expeditions,loadExpedition} from './catalogue.js'
+import {begin,course,free,tappable,read,shape,strength,vectors,write} from './vectorMap.js'
+import {expeditions,journey,loadExpedition} from './catalogue.js'
 import {pieces,yearsOf} from './periodMap.js'
 import {language} from './i18n.js'
 
@@ -60,6 +60,7 @@ export function polarMap(which){
       expeditions().then(async found=>{
         const wanted=[...new Set(groups[which].flatMap(g=>g[4].split(' ')))],batches=new Map()
         rows=wanted.map(id=>found.find(row=>row.id===id)).filter(Boolean).map(row=>({...row,span:yearsOf(row.years)})).sort((a,b)=>a.year-b.year)
+        rows.forEach(row=>{row.about=journey(row,colour(row))})
         entries()
         const core=rows.some(row=>row.page===null)?read('atlas-core'):null
         await Promise.all(rows.map(async row=>{
@@ -117,6 +118,7 @@ export function polarMap(which){
             if(!modes.has(item.mode))modes.set(item.mode,[])
             modes.get(item.mode).push(item)
           }
+          tappable(view,row.about,{lines:[...modes.values()].flat()})
           for(const [mode,items] of modes){
             ctx.beginPath()
             for(const item of items)line(item)
@@ -151,6 +153,7 @@ export function polarMap(which){
             const x=at[0]+7,y=at[1]-8,area=[x-2,y-8,x+wide+2,y+8]
             if(at[2]<.05||!fits(area))continue
             taken.push(area)
+            tappable(view,row.about,{box:area})
             write(ctx,text,x,y,colour(row),ink.halo)
             break
           }

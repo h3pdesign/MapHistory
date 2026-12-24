@@ -1,4 +1,4 @@
-import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vectors,write} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
@@ -29,6 +29,7 @@ export function persiaMap(draw){
         towns:data.towns.map(([rank,en,de,lon,lat,from,to])=>({...point(lon,lat),rank,names:[en,de],from,to})),
         road:{from:data.road[0],to:data.road[1],names:data.road.slice(2,4),...rounded(shape(data.road[4],1000))}
       }
+      map.road.about={names:map.road.names,years:[map.road.from,map.road.to],kind:'o',colour:ink.road,points:map.road.points}
     }).catch(error=>{loading=null;throw error})
   }
   function refine(year){
@@ -60,6 +61,7 @@ export function persiaMap(draw){
       ctx.globalAlpha=solid*.7;ctx.strokeStyle=ink.border;ctx.lineWidth=1;ctx.stroke()
     })
     if(during(map.road,[shown.from,shown.to])&&size>9&&seen(map.road)){
+      tappable(view,map.road.about,{lines:[map.road]})
       ctx.beginPath()
       line(map.road)
       ctx.globalAlpha=solid*.7;ctx.strokeStyle=ink.halo;ctx.lineWidth=3.4;ctx.stroke()

@@ -1,4 +1,4 @@
-import {begin,free,read,shape,strength,vector,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vector,vectors,write} from './vectorMap.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
 
@@ -8,6 +8,12 @@ const tints=['#c98a63','#8faa6c','#d6b85f','#7fa48f','#b78fa6','#8fa3bf']
 const ink={road:'#8c2f1c',minor:'#9a5a38',roman:'#7d6a5c',route:'#1f4e5f',border:'#5d4034',empire:'#7a3b78',text:'#33211a',realm:'#6b2f20',halo:'#fbf5e4',see:'#5b3a7a',hanse:'#1f6f78',pass:'#6b5a43'}
 // Screen pixels per degree from which each class of place appears.
 const steps=[5,17,42,85,150]
+const known=[
+  {names:['Main road','Hauptstraße'],text:['Recorded in medieval sources, in use around 1400','In mittelalterlichen Quellen belegt, um 1400 in Gebrauch'],colour:ink.road},
+  {names:['Road','Straße'],text:['Recorded in medieval sources, in use around 1400','In mittelalterlichen Quellen belegt, um 1400 in Gebrauch'],colour:ink.minor},
+  {names:['Road of uncertain course','Straße mit unsicherem Verlauf'],colour:ink.minor},
+  {names:['Roman road','Römerstraße'],text:['Shown where no medieval source is available','Gezeigt, wo keine mittelalterliche Quelle vorliegt'],colour:ink.roman}
+]
 const serif='Georgia,"Times New Roman",serif'
 const t=(en,de)=>language==='en'?en:de||en
 function about(notes){
@@ -37,7 +43,10 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
         realms:data.realms.map(([en,de,lon,lat,tint,rings])=>({en,de,at:[lon,lat],tint,rings:rings.map(r=>shape(r,1000))})),
         borders:data.borders.map(b=>shape(b,1000,1)),
         roads:data.roads.map(r=>shape(r,1000,1)),
-        routes:data.routes.map(([en,de,line])=>({en,de,line:rounded(shape(line,1000))})),
+        routes:data.routes.map(([en,de,line])=>{
+          const way=rounded(shape(line,1000))
+          return {en,de,line:way,about:{names:[en,de],kind:'j',colour:ink.route,points:way.points}}
+        }),
         places:data.places.map(([rank,lon,lat,en,de,notes])=>({rank,en,de,notes,mark:style.mark(notes),points:[lon,lat]}))
       }
       for(const r of map.realms)r.reach=Math.max(0,...r.rings.map(x=>x.reach))
@@ -83,7 +92,9 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
     if(size>30)stroke(kinds[2],ink.minor,width*.5,.8,[5,4])
     if(size>30)stroke(kinds[0],ink.halo,width+1.8,.7)
     stroke(kinds[0],ink.road,width,.9)
-    const routes=map.routes.map(r=>r.line).filter(seen)
+    kinds.forEach((lines,i)=>{if(i!==2||size>30)tappable(view,known[i],{lines,quiet:true})})
+    const ways=map.routes.filter(r=>seen(r.line)),routes=ways.map(r=>r.line)
+    for(const r of ways)tappable(view,r.about,{lines:[r.line]})
     stroke(routes,ink.halo,width+3,.7)
     stroke(routes,ink.route,width+1,.95)
     const borders=map.borders.filter(seen),thick=Math.min(2,.9+near*.22)

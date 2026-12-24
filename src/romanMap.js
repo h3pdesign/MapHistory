@@ -1,7 +1,7 @@
 import {campaignMap} from './campaignMap.js'
 import {romanPhases} from './romanPhases.js'
 import {phoeniciaMap} from './phoeniciaMap.js'
-import {begin,free as clear,read,shape,strength,vector,vectors} from './vectorMap.js'
+import {begin,free as clear,tappable,read,shape,strength,vector,vectors} from './vectorMap.js'
 
 // The Roman Empire around 200 CE as lines and labels, so it stays sharp at every zoom. When the visible
 // years end between 91 BCE and 284 CE, the map shows the territory of that time instead.
@@ -11,6 +11,8 @@ const tints=['#c98a63','#8faa6c','#d6b85f','#7fa48f','#b78fa6']
 const ink={main:'#8c2f1c',minor:'#9a5a38',edge:'#a02a1f',border:'#5d4034',wall:'#33241d',text:'#33211a',province:'#6b2f20',halo:'#fbf5e4'}
 // Screen pixels per degree from which each class of place appears.
 const steps=[5,15,34,75,150]
+const known=[['Main Roman road','Römische Hauptstraße',ink.main],['Roman road','Römerstraße',ink.minor],['Roman road of uncertain course','Römerstraße mit unsicherem Verlauf',ink.minor]]
+  .map(([en,de,colour])=>({names:[en,de],text:['Roads as in the second century','Straßennetz des 2. Jahrhunderts'],colour}))
 const punic=['punic1','barcids','hannibal','punic2','punic3']
 // That map ends in 146 BCE.
 export const before=years=>years&&years[1]<-91?years.map(y=>Math.min(y,-146)):null
@@ -69,6 +71,9 @@ export function romanMap(draw){
     // The road data describe the second century.
     const roads=year<98?[]:(fine?detail.roads:map.roads).filter(seen),kind=k=>roads.filter(r=>r.kind===k)
     const main=kind(0),minor=kind(1),width=Math.min(3.2,.8+near*.42)
+    tappable(view,known[0],{lines:main,quiet:true})
+    if(size>11)tappable(view,known[1],{lines:minor,quiet:true})
+    if(fine)tappable(view,known[2],{lines:kind(2),quiet:true})
     // Behind the routes of armies the roads step back.
     const calm=phase?.close&&size<60?.45:1
     if(size>11)stroke(minor,ink.minor,width*.5,Math.min(.85,.35+near*.12)*calm)
