@@ -15,12 +15,12 @@ const t=(en,de)=>language==='de'?de:en
 export const spanOf=m=>m.span||m.area?.years||[m.year,m.year+99]
 const extent=([w,s,e,n])=>Math.max(0,e-w)*Math.max(0,n-s)
 const size=m=>m.box?extent(m.box):Infinity
-function covers({box:a},{box:b}){
+// Whether a map covers most of the land of another. A small country never hides a map of the continent.
+function covers(over,under){
+  const a=over.land||over.box,b=under.land||under.box
   if(!a||!b)return false
-  return extent([Math.max(a[0],b[0]),Math.max(a[1],b[1]),Math.min(a[2],b[2]),Math.min(a[3],b[3])])>.5*Math.min(extent(a),extent(b))
+  return extent([Math.max(a[0],b[0]),Math.max(a[1],b[1]),Math.min(a[2],b[2]),Math.min(a[3],b[3])])>.5*extent(b)
 }
-// The map of one small country through the ages leaves the wide maps beneath it in place.
-const local=(a,b)=>size(a)<.05*size(b)&&spanOf(a)[1]-spanOf(a)[0]>1000
 // The maps of the last 200 visible years, largest first. Each gets the part of these years that it
 // describes. Where one map ends before another of the same area, only its routes remain.
 // Views of most of history show the events alone.
@@ -29,7 +29,7 @@ export function active(all,[from,to]){
   const years=[Math.max(from,to-REACH),to],gap=m=>Math.max(0,to-spanOf(m)[1]),full=[]
   const found=all.filter(m=>overlaps(spanOf(m),years)).sort((a,b)=>gap(a)-gap(b))
   return found.map(map=>{
-    const whole=!full.some(other=>gap(other)<gap(map)&&covers(other,map)&&!local(other,map)),[first,last]=spanOf(map)
+    const whole=!full.some(other=>gap(other)<gap(map)&&covers(other,map)),[first,last]=spanOf(map)
     if(whole)full.push(map)
     return {map,whole,years:[Math.max(first,years[0]),Math.min(last,to)]}
   }).filter(({map,whole})=>whole||map.routes).sort((a,b)=>size(b.map)-size(a.map))

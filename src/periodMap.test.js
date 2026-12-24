@@ -20,10 +20,10 @@ test('a later map of the same area leaves only the routes of the earlier one',()
   assert.ok(found.ww2.whole)
   assert.equal(found.ww1.whole,false)
   assert.ok(at(1770,1812).revolution.whole)
-})
-test('the map of a small country does not replace a wide map that has ended',()=>{
-  const wide={id:'wide',span:[1300,1469],box:[-24,34,60,71]},small={id:'small',span:[-11000,2026],box:[8,54,15,58]}
-  assert.deepEqual(active([wide,small],[1450,1500]).map(a=>a.map.id),['wide','small'])
+  assert.equal(at(1750,1815).sevenyears.whole,false)
+  // A country with a longer history leaves the maps of the continent in place.
+  const country={id:'country',year:0,span:[0,2025],box:[-9,49,2,61]}
+  assert.ok(active([country,...maps],[1900,1950]).find(a=>a.map.id==='ww2').whole)
 })
 test('a map without a span or box still appears',()=>{
   const map={id:'new',year:1600}
