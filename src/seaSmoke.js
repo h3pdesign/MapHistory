@@ -1,0 +1,103 @@
+import * as T from 'three'
+import {common} from './seaLight.js'
+
+// Smoke, flashes, splashes and fire. A puff is written once when it starts; the shader moves and ages it.
+export const puff={smoke:0,flash:1,splash:2,fire:3,dark:4,ember:5}
+
+export function seaSmoke(scene,light,most){
+  const g=new T.InstancedBufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3))
+  g.setIndex([0,1,2,0,2,3])
+  const data=['iFrom','iMove','iForm'].map(name=>{
+    const a=new T.InstancedBufferAttribute(new Float32Array(most*4),4).setUsage(T.DynamicDrawUsage)
+    g.setAttribute(name,a)
+    return a
+  })
+  g.instanceCount=most
+  const [from,move,form]=data
+  const material=new T.ShaderMaterial({uniforms:{...light.uniforms},transparent:true,depthWrite:false,premultipliedAlpha:true,
+    blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,
+    vertexShader:`
+attribute vec4 iFrom,iMove,iForm;
+varying vec2 vAt;varying vec3 vWorld;varying float vAge,vSeed,vFade;flat varying int vKind;
+${common}
+void main(){
+  float s=uTime-iFrom.w,age=s/max(iMove.w,.001);
+  vKind=int(iForm.x+.5);vSeed=iForm.w;vAge=age;
+  if(age<0.||age>=1.){gl_Position=vec4(2.,2.,2.,1.);return;}
+  bool falls=vKind==2||vKind==5;
+  vec3 p=iFrom.xyz+(falls?iMove.xyz*s-vec3(0.,4.9*s*s,0.):iMove.xyz*(1.-exp(-1.9*s))/1.9);
+  float drift=falls||vKind==1?.0:1.;
+  p.xz+=uWind*s*(1.5+.7*fract(vSeed*7.3))*drift;
+  if(vKind==0)p.y+=s*.16;
+  if(vKind==4)p.y+=s*2.6;
+  if(vKind==3)p.y+=s*4.;
+  float size=mix(iForm.y,iForm.z,vKind==1?sqrt(age):1.-pow(1.-age,2.2));
+  if(vKind==0||vKind==4)p.y=max(p.y,size*.5);
+  if(vKind==2&&p.y<-1.){gl_Position=vec4(2.,2.,2.,1.);return;}
+  float a=vSeed*6.283+(vKind==0?s*.03*(fract(vSeed*3.7)-.5):0.),c=cos(a),d=sin(a);
+  if(vKind==2){c=1.;d=0.;}
+  vAt=position.xy;
+  vec2 q=vec2(c*vAt.x-d*vAt.y,d*vAt.x+c*vAt.y)*size;
+  vec4 mv=viewMatrix*vec4(p,1.);
+  vFade=clamp((-mv.z-size*.35)/(size*.9+4.),0.,1.);
+  mv.xy+=q;
+  vWorld=p;
+  gl_Position=projectionMatrix*mv;
+}`,
+    fragmentShader:`
+varying vec2 vAt;varying vec3 vWorld;varying float vAge,vSeed,vFade;flat varying int vKind;
+${common}
+void main(){
+  float r=length(vAt);
+  if(r>1.)discard;
+  vec4 n=texture2D(uNoise,vAt*.11+vec2(vSeed,vSeed*1.7)+vAge*.02);
+  vec4 m=texture2D(uNoise,vAt*.27+vec2(vSeed*2.3,vSeed*.6)-vAge*.03);
+  float body=smoothstep(1.,.3,r+(n.z-.5)*.75+(m.w-.5)*.35)*smoothstep(1.,.72,r);
+  // cover hides what lies behind; fire hides less than it shines.
+  vec3 c;float a,cover=1.;
+  if(vKind==1){
+    a=pow(1.-vAge,1.5)*smoothstep(1.,0.,r+(m.w-.5)*.6)*vFade;
+    c=vec3(5.,2.4,.7);cover=.4;
+  }else if(vKind==3){
+    float f=body*(1.-vAge)*smoothstep(0.,.12,vAge);
+    a=f;cover=.5;c=mix(vec3(2.6,.5,.06),vec3(3.4,1.9,.5),smoothstep(.25,.8,f+n.w*.3));
+  }else if(vKind==5){
+    a=smoothstep(1.,.3,r);
+    c=vec3(1.6,.55,.12)*(1.-vAge)+.02;
+  }else{
+    // A round, lumpy shape gives the puff a sunlit and a shaded side.
+    float seed=vSeed*6.283;
+    vec2 e=vec2(cos(seed)*vAt.x-sin(seed)*vAt.y,sin(seed)*vAt.x+cos(seed)*vAt.y)*(vKind==2?0.:1.)+(m.xy-.5)*.9+(n.xy-.5)*.9;
+    vec3 sun=normalize((viewMatrix*vec4(uSun,0.)).xyz);
+    float lit=.5+.5*dot(normalize(vec3(e,.75)),sun);
+    c=(vKind==4?vec3(.07,.06,.055):vKind==2?vec3(.85):vec3(.6,.585,.55))*(uSunColour*(.12+.42*lit*lit)+uZenith*.35+uHorizon*.42);
+    c+=uFlash*vec3(1.,.42,.12)*.6;
+    a=body*(vKind==2?smoothstep(1.,.5,vAge)*.8:smoothstep(0.,.03,vAge)*pow(1.-vAge,.8)*(vKind==4?.9:.8))*vFade;
+    c=inHaze(c,vWorld);
+  }
+  gl_FragColor=vec4(c,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+  gl_FragColor=vec4(gl_FragColor.rgb*a,a*cover);
+}`})
+  const mesh=new T.Mesh(g,material)
+  mesh.frustumCulled=false
+  mesh.renderOrder=5
+  scene.add(mesh)
+  let next=0,low=most,high=0
+  return {
+    clear(){move.array.fill(0);from.array.fill(-1e6);low=0;high=most-1},
+    puff(kind,[x,y,z],[vx,vy,vz],birth,life,small,big,seed=Math.random()){
+      from.setXYZW(next,x,y,z,birth);move.setXYZW(next,vx,vy,vz,life);form.setXYZW(next,kind,small,big,seed)
+      low=Math.min(low,next);high=Math.max(high,next)
+      next=(next+1)%most
+    },
+    flush(){
+      if(high<low)return
+      for(const a of data){a.clearUpdateRanges();a.addUpdateRange(low*4,(high-low+1)*4);a.needsUpdate=true}
+      low=most;high=-1
+    },
+    dispose(){g.dispose();material.dispose()}
+  }
+}

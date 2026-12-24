@@ -14,7 +14,7 @@ Run `npm ci` before building the MapHistoryTV scheme for tvOS 18 or later. The b
 
 - **History of the World** has all events with search, regions, coloured topics, timeline and playback, on the globe or the flat map. The relief tiles, rivers, closest zoom, groups, place names and **Map colours** match the website. Egypt and the Roman world open with the maps of [Ancient Egypt](historical-maps.md#ancient-egypt) and the [Roman Empire](historical-maps.md#roman-empire).
 - **Discovering the World** has all journeys with search, filters, stations and music, and Cook's life and voyages.
-- **Napoleonic Battles** has all nine battles on 3D terrain, with phases, units, animated movements and the **Map colours** choice.
+- **Napoleonic Battles** has the nine land battles on 3D terrain (Trafalgar is on the website only), with phases, units, animated movements and the **Map colours** choice.
 - **Maps and terrain** has the regional sheets with relief, contours, sites and tools for measuring and pins. Pins last until you change the region.
 - **Research** has the study regions on the detailed 2D and 3D relief of the website, with dating filters and the chart of records over time, and the research questions.
 

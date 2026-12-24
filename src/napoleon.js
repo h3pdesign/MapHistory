@@ -22,7 +22,7 @@ export function createNapoleon(notice,adopt){
     const i=language==='de'?1:0
     el.setAttribute('aria-label',t('Napoleonic Battles'))
     el.querySelector('h1').textContent=t('Napoleonic Battles')
-    el.querySelector('p').textContent=t('Nine battles on printed plans and real terrain. Choose one to follow it phase by phase.')
+    el.querySelector('p').textContent=t('Ten battles on printed plans, real terrain and the sea. Choose one to follow it phase by phase.')
     back.title=t('Back to terrain')
     back.setAttribute('aria-label',back.title)
     cards.innerHTML=battles.map(b=>`<button data-battle="${b.id}"><img src="./battles/${b.id}-thumb.webp" alt="" loading="lazy"><span class="when">${b.date[i]}</span><strong>${b.name[i]}</strong><span>${b.place[i]}</span><span>${b.sides[i]}</span><span class="outcome">${b.outcome[i]}</span></button>`).join('')

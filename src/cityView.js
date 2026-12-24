@@ -1,13 +1,12 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
-import {createElement,X,Plus,Minus,Scan,Compass,Info} from 'lucide'
+import {createElement,X,Info,Play,Pause} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {stands,unpack} from './plans.js'
 import {free,read,write} from './vectorMap.js'
 import {dragMoves,trackpad} from './trackpad.js'
 import {demCredit} from './export.js'
 import {Mesh,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,models,random,tree,wall} from './cityModel.js'
-import './mapDetail.css'
 import './cityView.css'
 
 // An ancient city in 3D: its plan raised to buildings on the ground of its time. The city itself is described in a file
@@ -200,78 +199,91 @@ function geometry(mesh,keep){
   return g
 }
 
-let dialog
-/** Opens the 3D view of a city at a year. closed() runs when it closes. */
-export async function openCity(id,year,closed){
-  if(dialog)return
-  const {[id+'3d']:city}=await ({rome:()=>import('./rome3d.js'),athens:()=>import('./athens3d.js')})[id]()
-  const el=dialog=document.createElement('dialog'),icon=i=>createElement(i).outerHTML
+/** The models, sights and years of a city. */
+export const cityFile=async id=>(await ({rome:()=>import('./rome3d.js'),athens:()=>import('./athens3d.js')})[id]())[id+'3d']
+/**
+ * Shows a city in 3D over the map in `host`. from is the place, scale and direction of the map, or null for the whole
+ * city; setYear(year) moves the timeline, turned(degrees) reports how far the view is turned, ready() that it stands.
+ */
+export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
+  const el=document.createElement('section'),icon=i=>createElement(i).outerHTML
   el.id='city3d'
-  el.innerHTML=`<div class="cityTop"><h1></h1><span class="spacer"></span><button class="icon" data-info aria-expanded="false">${icon(Info)}</button><button class="icon" data-close>${icon(X)}</button></div>
-    <div class="cityScene"><canvas class="cityNames"></canvas><p class="cityWait"></p>
-      <div class="citySights"></div>
-      <section class="cityCard" hidden aria-live="polite"><button class="icon" data-hide>${icon(X)}</button><h2></h2><p class="cityDates"></p><p></p><p></p></section>
-      <section class="cityAbout" hidden></section>
-      <div class="detailControls"><button data-near>${icon(Plus)}</button><button data-far>${icon(Minus)}</button><button data-north>${icon(Compass)}</button><button data-home>${icon(Scan)}</button></div></div>
-    <div class="cityTime"><output></output><input type="range" min="${city.span[0]}" max="${city.span[1]}" step="1"><div class="cityPeriods"></div></div>`
-  document.body.append(el)
-  const q=s=>el.querySelector(s),host=q('.cityScene'),names=q('.cityNames'),card=q('.cityCard'),about=q('.cityAbout'),slider=q('input'),wait=q('.cityWait')
-  let stop=()=>{},done=false
-  el.addEventListener('close',()=>{done=true;stop();stopLabels();el.remove();dialog=null;closed?.()})
+  el.innerHTML=`<div class="cityScene"><canvas class="cityNames"></canvas><p class="cityWait" role="status"></p>
+      <div class="citySights"><button class="icon" data-info aria-expanded="false">${icon(Info)}</button></div>
+      <div class="cityFoot"><section class="cityCard" hidden aria-live="polite"><button class="icon" data-hide>${icon(X)}</button><h2></h2><p class="cityDates"></p><p></p><p></p></section>
+      <p class="cityYear"></p></div>
+      <section class="cityAbout" hidden></section></div>
+    <div class="cityTime"><button class="icon" data-play></button><output></output><input type="range" min="${city.span[0]}" max="${city.span[1]}" step="1"><div class="cityPeriods"></div></div>`
+  map.append(el)
+  const q=s=>el.querySelector(s),host=q('.cityScene'),names=q('.cityNames'),card=q('.cityCard'),about=q('.cityAbout'),slider=q('input'),wait=q('.cityWait'),sights=q('.citySights'),info=q('[data-info]'),play=q('[data-play]')
+  const within=next=>Math.max(city.span[0],Math.min(city.span[1],next))||1
+  let world,later,playing,done=false,asked=year
+  year=within(year)
   // The view below has its own keys.
   el.addEventListener('keydown',e=>e.stopPropagation())
-  q('[data-close]').onclick=()=>el.close()
   q('[data-hide]').onclick=()=>{card.hidden=true}
-  q('[data-info]').onclick=e=>{about.hidden=!about.hidden;e.currentTarget.setAttribute('aria-expanded',String(!about.hidden))}
-  year=Math.max(city.span[0],Math.min(city.span[1],year??city.usual))||1
-  slider.value=year
-  let world
-  const setYear=(next,at)=>{year=next||1;slider.value=year;labels();world?.build(at)}
-  function labels(){
-    q('h1').textContent=t(city.name[0]+' in 3D',city.name[1]+' in 3D')
-    el.setAttribute('aria-label',q('h1').textContent)
+  info.onclick=()=>{about.hidden=!about.hidden;info.setAttribute('aria-expanded',String(!about.hidden))}
+  function dates(){
+    const german=Number(language==='de'),beyond=asked>city.span[1]?t(' · the 3D view ends here',' · hier endet die 3D-Ansicht'):asked<city.span[0]?t(' · the 3D view begins here',' · hier beginnt die 3D-Ansicht'):''
+    q('.cityYear').textContent=`${city.name[german]} ${t('around','um')} ${dated(year)}${beyond}`
     q('output').textContent=dated(year)
-    slider.setAttribute('aria-label',t('Year','Jahr'));slider.setAttribute('aria-valuetext',dated(year))
+    slider.value=year
+    slider.setAttribute('aria-valuetext',dated(year))
     slider.style.setProperty('--pct',(year-city.span[0])/(city.span[1]-city.span[0])*100+'%')
-    for(const [s,en,de] of [['close','Close','Schließen'],['hide','Close','Schließen'],['info','About this view','Über diese Ansicht'],['near','Zoom in','Vergrößern'],['far','Zoom out','Verkleinern'],['north','Face north','Nach Norden'],['home','Whole city','Ganze Stadt']]){const b=q(`[data-${s}]`);b.title=t(en,de);b.setAttribute('aria-label',b.title)}
-    const make=(text,action,on)=>{const b=document.createElement('button');b.textContent=text;b.onclick=action;if(on)b.setAttribute('aria-pressed','true');return b}
-    q('.cityPeriods').replaceChildren(...city.periods.map(([y,name])=>make(t(...name)+' · '+dated(y),()=>setYear(y),y===year)))
-    q('.citySights').replaceChildren(...city.sights.map(([name,lon,lat,far,turn,from=-Infinity])=>make(t(...name),()=>{
-      const go=()=>world?.look(lon,lat,far,turn)
-      if(year<from){setYear(city.usual);go()}else go()
+    ;[...q('.cityPeriods').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(city.periods[i][0]===year)))
+  }
+  const title=(b,text)=>{b.title=text;b.setAttribute('aria-label',text)}
+  const make=(text,action)=>{const b=document.createElement('button');b.textContent=text;b.onclick=action;return b}
+  function labels(){
+    el.setAttribute('aria-label',t(city.name[0]+' in 3D',city.name[1]+' in 3D'))
+    slider.setAttribute('aria-label',t('Year','Jahr'))
+    title(q('[data-hide]'),t('Close','Schließen'));title(info,t('About this view','Über diese Ansicht'))
+    title(play,playing?'Pause':t('Play the development','Entwicklung abspielen'))
+    q('.cityPeriods').replaceChildren(...city.periods.map(([y,name])=>make(t(...name)+' · '+dated(y),()=>choose(y))))
+    sights.replaceChildren(info,...city.sights.map(([name,lon,lat,far,turn,first=-Infinity])=>make(t(...name),()=>{
+      if(year<first)choose(city.usual)
+      world?.look(lon,lat,far,turn)
     })))
     wait.textContent=t('Building the city…','Die Stadt entsteht …')
     about.innerHTML=t(...city.about)+
-
       `<p>${city.sources.map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener">${name}</a>`).join(' · ')} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL)</p><p>${demCredit}</p>`
+    dates()
     world?.redraw()
   }
-  const stopLabels=onLanguage(labels)
-  let later
-  slider.oninput=()=>{
-    year=Number(slider.value)||1
-    q('output').textContent=dated(year);slider.style.setProperty('--pct',(year-city.span[0])/(city.span[1]-city.span[0])*100+'%')
-    clearTimeout(later);later=setTimeout(()=>!done&&setYear(year),160)
+  // Full screen has no timeline, so the periods play here.
+  function pause(){
+    clearInterval(playing);playing=null
+    play.replaceChildren(createElement(Play));title(play,t('Play the development','Entwicklung abspielen'))
   }
-  el.tabIndex=-1
-  el.showModal();el.focus()
-  try{
-    const [plan,buffer]=await Promise.all([read('plans/'+id),fetch('./'+city.ground.file).then(r=>{if(!r.ok)throw Error(city.ground.file);return r.arrayBuffer()})])
-    if(done)return
-    // Let the empty view appear first.
-    await new Promise(r=>setTimeout(r,30))
-    if(done)return
-    world=scene({city,items:unpack(plan.items,plan.unit),buffer,host,names,year:()=>year,show})
-    stop=()=>{clearTimeout(later);world.dispose()}
-    q('[data-near]').onclick=()=>world.zoom(1.5)
-    q('[data-far]').onclick=()=>world.zoom(1/1.5)
-    q('[data-north]').onclick=()=>world.north()
-    q('[data-home]').onclick=()=>world.home()
-    wait.hidden=true
-  }catch(e){
+  function choose(next){pause();setYear(next)}
+  function step(){
+    const next=city.periods.find(([y])=>y>year)
+    if(next)setYear(next[0])
+    if(!next||next===city.periods.at(-1))pause()
+  }
+  play.onclick=()=>{
+    if(playing)return pause()
+    playing=setInterval(step,4500)
+    play.replaceChildren(createElement(Pause));title(play,'Pause')
+    if(year>=city.periods.at(-1)[0])setYear(city.periods[0][0])
+    else step()
+  }
+  pause()
+  slider.oninput=()=>{pause();q('output').textContent=dated(Number(slider.value)||1);clearTimeout(later);later=setTimeout(()=>setYear(Number(slider.value)||1),160)}
+  labels()
+  const stopLabels=onLanguage(labels)
+  const failed=e=>{
     console.error(e)
+    el.classList.add('failed')
     wait.textContent=t('The 3D view could not be opened. It needs WebGL 2.','Die 3D-Ansicht ließ sich nicht öffnen. Sie braucht WebGL 2.')
   }
+  Promise.all([read('plans/'+id),fetch('./'+city.ground.file).then(r=>{if(!r.ok)throw Error(city.ground.file);return r.arrayBuffer()}),new Promise(r=>setTimeout(r,30))]).then(([plan,buffer])=>{
+    if(done)return
+    world=scene({city,items:unpack(plan.items,plan.unit),buffer,host,names,year:()=>year,show,from,turned})
+    wait.hidden=true
+    el.classList.add('ready')
+    ready()
+  }).catch(failed)
   function show(item){
     card.hidden=!item
     if(!item)return
@@ -287,10 +299,36 @@ export async function openCity(id,year,closed){
       }else high.append(t(`About ${metres} m high, estimated`,`Etwa ${metres} m hoch, geschätzt`))
     }
   }
-  return el
+  let building
+  return {
+    id,city,
+    get ready(){return Boolean(world)},
+    // The year of the plan, which may lie outside the years in 3D.
+    sync(next){
+      if(next===asked)return
+      asked=next
+      const before=year
+      year=within(next)
+      dates()
+      if(year===before||!world)return
+      clearTimeout(building);building=setTimeout(()=>world.build(),120)
+    },
+    has:(lon,lat)=>{const {west,south,east,north}=city.ground;return lon>west&&lon<east&&lat>south&&lat<north},
+    look:(lon,lat)=>world?.look(lon,lat,650),
+    home:()=>world?.home(),zoom:k=>world?.zoom(k),north:()=>world?.north(),
+    // Turns back to a map seen from above. then() gets its centre, pixels per metre and direction.
+    flatten(then){el.classList.add('leaving');world.flatten(then)},
+    remove(fade){
+      if(done)return
+      done=true
+      pause();clearTimeout(later);clearTimeout(building);stopLabels()
+      el.classList.remove('ready')
+      setTimeout(()=>{world?.dispose();el.remove()},fade?300:0)
+    }
+  }
 }
 
-function scene({city,items,buffer,host,names,year,show}){
+function scene({city,items,buffer,host,names,year,show,from,turned}){
   const {ground}=city,k=Math.cos((ground.south+ground.north)/360*Math.PI)*METRES,lon0=(ground.west+ground.east)/2,lat0=(ground.south+ground.north)/2
   const place=(lon,lat)=>[(lon-lon0)*k,(lat0-lat)*METRES]
   const land=landscape(ground,buffer,k),{x1,z1}=land,{nx,ny}=ground
@@ -663,7 +701,7 @@ function scene({city,items,buffer,host,names,year,show}){
       const size=district?14:item.rank===0?13.5:12
       ctx.font=`${district?'italic 600':item.rank<2?700:500} ${size}px Georgia,"Times New Roman",serif`
       const wide_=ctx.measureText(text).width,up=district?0:16,box=[x-wide_/2-4,y-up-size*.8,x+wide_/2+4,y-up+size*.8]
-      if(box[0]<2||box[2]>w-2||box[1]<52||box[3]>h-2||!free(boxes,box))continue
+      if(box[0]<2||box[2]>w-2||box[1]<48||box[3]>h-2||!free(boxes,box))continue
       boxes.push(box);said.add(text)
       if(!district){ctx.strokeStyle='#33211a99';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y-up+size*.7);ctx.lineTo(x,y);ctx.stroke()}
       write(ctx,text,x-wide_/2,y-up,news.has(item)?'#9a3412':district?'#5b3416':'#2b1c14','#fdf8ebdd',3.5)
@@ -692,6 +730,8 @@ function scene({city,items,buffer,host,names,year,show}){
     })
   }
   let holding=false
+  // The direction of the look, clockwise from north.
+  const heading=()=>{const {x,z}=camera.position.clone().sub(controls.target);return Math.atan2(-x,z)}
   controls.addEventListener('change',()=>{
     if(holding)return
     holding=true
@@ -704,6 +744,7 @@ function scene({city,items,buffer,host,names,year,show}){
     if(camera.position.y<floor_){camera.position.y=floor_;camera.lookAt(target)}
     holding=false
     camera.near=Math.max(2,camera.position.distanceTo(target)/60);camera.updateProjectionMatrix()
+    turned(-heading()*180/Math.PI)
     redraw()
     clearTimeout(settle);settle=setTimeout(()=>{if(coarse){coarse=false;renderer.setPixelRatio(sharp())}shade();sharpen();redraw()},140)
   })
@@ -713,14 +754,15 @@ function scene({city,items,buffer,host,names,year,show}){
     controls.update()
   }
   let flight
-  function fly(to,from=[controls.target.clone(),camera.position.clone()]){
+  function fly(to,then,from=[controls.target.clone(),camera.position.clone()]){
     cancelAnimationFrame(flight)
-    if(matchMedia('(prefers-reduced-motion:reduce)').matches){controls.target.copy(to[0]);camera.position.copy(to[1]);controls.update();return}
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){controls.target.copy(to[0]);camera.position.copy(to[1]);controls.update();then?.();return}
     const start=performance.now()
     const step=now=>{
       const p=Math.min(1,(now-start)/900),e=p*p*(3-2*p)
       controls.target.lerpVectors(from[0],to[0],e);camera.position.lerpVectors(from[1],to[1],e);controls.update()
       if(p<1)flight=requestAnimationFrame(step)
+      else then?.()
     }
     flight=requestAnimationFrame(step)
   }
@@ -733,7 +775,7 @@ function scene({city,items,buffer,host,names,year,show}){
   }
   // A sight may say how low the look is, from 0 straight down to 1.5 along the ground.
   const tilt=(lon,lat)=>city.sights.find(s=>s[1]===lon&&s[2]===lat)?.[6]
-  const look=(lon,lat,far,turn)=>fly(goal(lon,lat,far,turn,tilt(lon,lat))),start=()=>city.sights[0].slice(1,5)
+  const look=(lon,lat,far,turn=heading()*180/Math.PI)=>fly(goal(lon,lat,far,turn,tilt(lon,lat))),start=()=>city.sights[0].slice(1,5)
   trackpad(canvas,{zoom,rotate:deg=>{controls.rotateLeft(-deg*Math.PI/180);controls.update()},swipe:(dx,dy)=>{controls.rotateLeft(dx*Math.PI/h);controls.rotateUp(dy*Math.PI/h);controls.update()}})
   canvas.addEventListener('keydown',e=>{
     const [turn,tip]={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key]||[]
@@ -775,10 +817,23 @@ function scene({city,items,buffer,host,names,year,show}){
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true})
   canvas.addEventListener('webglcontextrestored',()=>{lost=false;build()})
   resize()
-  const [target,position]=goal(...start(),tilt(...start()));controls.target.copy(target);camera.position.copy(position);controls.update()
+  // The height from which the ground has as many pixels per metre as the map, and back.
+  const reach=2*Math.tan(camera.fov*Math.PI/360),above=(x,z,away,a)=>{
+    const target=new T.Vector3(x,land.at(x,z)+6,z)
+    return [target,target.clone().add(new T.Vector3(-Math.sin(a)*Math.sin(.02)*away,Math.cos(.02)*away,Math.cos(a)*Math.sin(.02)*away))]
+  }
+  const away=from&&h/reach/from.scale
+  const [target,position]=from?above(...place(from.lon,from.lat),away,-from.turned*Math.PI/180):goal(...start(),tilt(...start()));controls.target.copy(target);camera.position.copy(position);controls.update()
   build()
+  // The tilted view goes closer than the map. The way back undoes this, so that a mere look leaves the map as it was.
+  const nearer=from?Math.min(.8,start()[2]/away):.8
+  if(from)look(from.lon,from.lat,away*nearer,-from.turned)
   return {build,look,zoom,redraw,home:()=>look(...start()),
     north(){const away=camera.position.clone().sub(controls.target),flat=Math.hypot(away.x,away.z);fly([controls.target.clone(),controls.target.clone().add(new T.Vector3(0,away.y,flat))])},
+    flatten(then){
+      const {x,z}=controls.target,away=camera.position.distanceTo(controls.target)/nearer/Math.max(1,Math.min(1.7,1.15/camera.aspect)),a=heading()
+      fly(above(x,z,Math.min(controls.maxDistance,away),a),()=>then({lon:lon0+x/k,lat:lat0-z/METRES,scale:h/reach/away,turned:-a*180/Math.PI}))
+    },
     dispose(){
       observer.disconnect();cancelAnimationFrame(pending);cancelAnimationFrame(flight);cancelAnimationFrame(climb);clearTimeout(settle);lost=true
       controls.dispose();texture.dispose();closeTexture.dispose();shape.dispose();monuments.geometry.dispose();posts.geometry.dispose();beyond.geometry.dispose();fresh.geometry.dispose();freshPosts.geometry.dispose();wide_?.geometry.dispose();wide_?.material.dispose()

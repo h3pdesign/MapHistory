@@ -26,6 +26,15 @@ export const rome3d={
     return {kind:huts?'huts':'town',share:huts?.3:year<-378?.6:year<=410?.97:Math.max(.25,.97-(year-410)/230*.75),tall:far=>huts?middle:Math.max(5.5,middle*(1.12-far/4200))}
   },
   gates:/^Porta/,
+  // What the info panel says, before the sources.
+  about:[`<h2>What is known, what is rebuilt</h2>
+    <p><b>Monuments</b> stand on the outlines and years of the city plan. Columns, windows, mouldings, roofs and statues follow what was usual for such a building, not a survey of each one, and one that was rebuilt often has its later form from its first year on. A card names the source of a height; heights without one are estimates from similar buildings.</p>
+    <p><b>Houses, trees and fields are invented.</b> They only show how densely the city was built. Ancient texts speak of height limits of 70 and later 60 Roman feet for blocks of flats, about 21 and 18 metres. That fewer houses stand after 410 stands for the shrinking city.</p>
+    <p><b>Ground:</b> today’s surface without its buildings, lowered in the valleys towards the ancient level. Only the Forum Boarium, about 9 metres above the sea, has a published height here. Elsewhere the ground can be several metres off.</p>`,
+    `<h2>Was bekannt ist, was ergänzt ist</h2>
+    <p><b>Bauwerke</b> stehen auf den Umrissen und Jahren des Stadtplans. Säulen, Fenster, Gesimse, Dächer und Statuen folgen dem, was bei solchen Bauten üblich war, nicht einer Aufnahme jedes einzelnen. Umgebaute Bauwerke haben oft schon ab dem ersten Jahr ihre spätere Form. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind nach ähnlichen Bauten geschätzt.</p>
+    <p><b>Häuser, Bäume und Felder sind erfunden.</b> Sie zeigen nur, wie dicht die Stadt bebaut war. Antike Texte nennen Höchstmaße von 70, später 60 römischen Fuß für Mietshäuser, etwa 21 und 18 Meter. Dass nach 410 weniger Häuser stehen, steht für die schrumpfende Stadt.</p>
+    <p><b>Gelände:</b> die heutige Oberfläche ohne ihre Gebäude, in den Tälern auf die antike Höhe zu abgesenkt. Nur das Forum Boarium hat hier eine veröffentlichte Höhe, etwa 9 Meter über dem Meer. Anderswo kann der Boden um mehrere Meter abweichen.</p>`],
   // Name, longitude, latitude, distance and direction of the look in degrees, first year, and how low the look is.
   sights:[
     [['Whole city','Ganze Stadt'],12.4875,41.8925,4300,20],
@@ -106,15 +115,6 @@ export const rome3d={
     'Mausoleum of Augustus':['tiers',42],'Mausoleum of Hadrian':['hadrian',50,known.hadrian],
     'Excubitorium of the fire brigade':['hall',12],'Market of Livia':['court',10]
   },
-  // What the panel about this view says.
-  about:[`<h2>What is known, what is rebuilt</h2>
-      <p><b>Monuments</b> stand on the outlines and years of the city plan. Columns, windows, mouldings, roofs and statues follow what was usual for such a building, not a survey of each one, and one that was rebuilt often has its later form from its first year on. A card names the source of a height; heights without one are estimates from similar buildings.</p>
-      <p><b>Houses, trees and fields are invented.</b> They only show how densely the city was built. Ancient texts speak of height limits of 70 and later 60 Roman feet for blocks of flats, about 21 and 18 metres. That fewer houses stand after 410 stands for the shrinking city.</p>
-      <p><b>Ground:</b> today’s surface without its buildings, lowered in the valleys towards the ancient level. Only the Forum Boarium, about 9 metres above the sea, has a published height here. Elsewhere the ground can be several metres off.</p>`,
-    `<h2>Was bekannt ist, was ergänzt ist</h2>
-      <p><b>Bauwerke</b> stehen auf den Umrissen und Jahren des Stadtplans. Säulen, Fenster, Gesimse, Dächer und Statuen folgen dem, was bei solchen Bauten üblich war, nicht einer Aufnahme jedes einzelnen. Umgebaute Bauwerke haben oft schon ab dem ersten Jahr ihre spätere Form. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind nach ähnlichen Bauten geschätzt.</p>
-      <p><b>Häuser, Bäume und Felder sind erfunden.</b> Sie zeigen nur, wie dicht die Stadt bebaut war. Antike Texte nennen Höchstmaße von 70, später 60 römischen Fuß für Mietshäuser, etwa 21 und 18 Meter. Dass nach 410 weniger Häuser stehen, steht für die schrumpfende Stadt.</p>
-      <p><b>Gelände:</b> die heutige Oberfläche ohne ihre Gebäude, in den Tälern auf die antike Höhe zu abgesenkt. Nur das Forum Boarium hat hier eine veröffentlichte Höhe, etwa 9 Meter über dem Meer. Anderswo kann der Boden um mehrere Meter abweichen.</p>`],
   sources:[
     ['IMPERIUM ROMANUM','https://imperiumromanum.pl/en/?p=71329'],
     ['Copernicus GLO-30','https://registry.opendata.aws/copernicus-dem/'],

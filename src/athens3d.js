@@ -22,7 +22,7 @@ export const athens3d={
   groves:/^Academy$/,
   gates:/Gate$|^Dipylon above/,squareGates:true,
   sights:[
-    [['Whole city','Ganze Stadt'],23.7258,37.9728,2150,25,,1.2],
+    [['Whole city','Ganze Stadt'],23.7258,37.9733,2050,25,,1.1],
     [['Acropolis','Akropolis'],23.7264,37.9716,560,55],
     [['Parthenon','Parthenon'],23.7266,37.9715,230,125,-447],
     [['Propylaia','Propyläen'],23.7252,37.9717,190,75,-437],

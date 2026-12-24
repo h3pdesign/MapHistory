@@ -115,7 +115,7 @@ const openers={
   async history(link){
     await openAtlas(true)
     const city=cityOf(link)
-    if(city)return (await import('./plans.js')).openRelief({id:city})
+    if(city)return atlas.openRelief({id:city})
     const area=query(link).get('area'),chart=query(link).get('chart'),words=query(link).get('q')
     if(area){
       $('historySearch').value=words||''

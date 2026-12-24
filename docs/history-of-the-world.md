@@ -33,7 +33,7 @@ The History globe zooms in to about a metre per pixel across the Roman, Greek an
 
 ### Rome in 3D
 
-**3D** beside the zoom buttons, **Rome · 3D** under *City plans*, the card of Rome and the link `#rome-3d` open ancient Rome as a city in space: hills and Tiber, streets, walls, aqueducts on their arches, and about 150 monuments. Drag to move, use two fingers or the right button to turn and tilt, pinch or scroll to zoom. Buttons lead to the Forum, the Colosseum and other places. The slider goes from 753 BCE to 640 CE, and the city changes with the plan. A click on a building or a name tells its years, how certain its place is, and its height.
+Zoomed in on Rome, **2D | 3D** above the zoom buttons switches the map between the flat plan and ancient Rome as a city in space, in the same place, direction and period. **Rome · 3D** under *City plans*, the card of Rome and the link `#rome-3d` lead there too. It shows hills and Tiber, streets, walls, aqueducts on their arches, and about 150 monuments. Drag to move, use two fingers or the right button to turn and tilt, pinch or scroll to zoom. Buttons lead to the Forum, the Colosseum and other places. The timeline below the map chooses the year from 753 BCE to 640 CE, and **Development of Rome** plays the stages of the city in 3D as well. Full screen, which hides the timeline, has a slider and a play button of its own. **2D** or Escape brings back the flat plan where the 3D view was. A click on a building or a name tells its years, how certain its place is, and its height.
 
 - **From the plan:** outlines, names and years of the monuments.
 - **Simplified:** their volumes. Columns, windows, mouldings, roofs and statues follow what was usual for such a building, not a survey of each one. One that was rebuilt often has its later form from its first year on; a few, such as the Pantheon, have both. A height with a source names it on the card. All others are estimates from similar buildings, and the card says so.
@@ -41,7 +41,18 @@ The History globe zooms in to about a metre per pixel across the Roman, Greek an
 - **Streets:** their course comes from the plan. Width, kerbs and slabs are typical, not surveyed. Close up, the ground around the place in view is drawn again more sharply once the view rests; distant houses, trees and columns are simpler.
 - **Ground:** Copernicus GLO-30 without the buildings of today, lowered in the valleys towards the ancient level. Only the Forum Boarium has a published ancient height here (about 9 m, [Brock, Motta and Terrenato 2021](https://doi.org/10.1017/S0075435821000344)). Elsewhere it can be several metres off. Heights are not exaggerated.
 
-`src/rome3d.js` holds models and heights, `src/cityModel.js` draws the bodies, `src/cityView.js` is the view, and `scripts/city3d.py` makes the ground. Another city needs a file like `rome3d.js`, a ground, `relief:true` in `src/plans.js`, and its id in `src/links.js` and `openCity`.
+`src/rome3d.js` holds models and heights, `src/cityModel.js` draws the bodies, `src/cityView.js` is the view, `openRelief` in `src/atlas.js` lays it over the map, and `scripts/city3d.py` makes the ground. Another city needs a file like `rome3d.js`, a ground, `relief:true` in `src/plans.js`, and its id in `src/links.js` and `cityFile`.
+
+### Athens in 3D
+
+Athens opens in the same way as Rome, also with the link `#athens-3d`. It shows the city from 600 BCE to 600 CE: the Acropolis on its rock, the Agora, theatres, city walls, the Long Walls down to Piraeus, and the hills and the sea around. When time moves forward, new buildings rise out of the ground and their names turn red, in Rome too.
+
+- **From the plan:** outlines, names and years. The Temple of Olympian Zeus stays unfinished until 131, the stadium has banks of earth until about 140, and the Theatre of Dionysus wooden benches until about 330 BCE.
+- **Estimated:** all heights without a source on the card, the colours, the roof of the Odeion of Perikles, and the inside of courts and sanctuaries. The buttresses on the south wall of the Acropolis are later than the ancient wall.
+- **Invented:** houses and trees. How many houses stand after the raid of 267 is a guess.
+- **Ground:** Copernicus GLO-30 without the buildings of today. Acropolis, Areopagus, Pnyx, the hills of the Muses and the Nymphs, the hill of the Hephaisteion and Lykabettos have the heights given in [Pauly-Wissowa](https://de.wikisource.org/wiki/RE:Athenai_1a). The rest can be several metres off. The distant coast is that of today, and Piraeus shows only its walls.
+
+`src/athens3d.js` describes the city and `src/greekModels.js` holds the Greek buildings, which other Greek cities can use.
 
 More cities of Europe, from their beginnings to today:
 
