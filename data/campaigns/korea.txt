@@ -1,0 +1,101 @@
+# Wars in Korea from Goguryeo to 1953. Format in scripts/campaigns.py, sources in docs/historical-maps.md.
+# Routes join places named in the sources. The course between them is approximate.
+title | Wars | Kriege
+side G | #2f6f8f | Goguryeo | Goguryeo
+side S | #b8862b | Silla | Silla
+side C | #a3261e | Sui and Tang China | China der Sui und Tang
+side J | #7b3f8c | Japan | Japan
+side L | #6b5a3a | Khitan Liao | Liao der Kitan
+side O | #2e7d5a | Goryeo | Goryeo
+side M | #7a4a1e | Mongols | Mongolen
+side T | #a33b22 | Red Turbans | Rote Turbane
+side K | #1d5f9e | Joseon Korea | Joseon-Korea
+side Q | #8a6d00 | Manchus | Mandschu
+side F | #3a55a8 | France | Frankreich
+side A | #4a5560 | United States | Vereinigte Staaten
+side D | #2e7d4f | Donghak farmers | Donghak-Bauern
+side Z | #96610a | Qing China | China der Qing
+side N | #b3262d | North Korea | Nordkorea
+side U | #1f6fb0 | United Nations and South Korea | Vereinte Nationen und Südkorea
+side P | #c25a1c | People’s Republic of China | Volksrepublik China
+
+= gwanggaeto | 396-475 | 127.3,38.4,22 | Goguryeo’s wars in the south 396–475 | Goguryeos Kriege im Süden 396–475
+G a 400 | Gwanggaeto’s army to Silla | Gwanggaetos Heer nach Silla | 400 | 400 | Gungnae 126.194,41.126; Pyongyang 125.754,39.03; Chungju 127.926,36.971; Gyeongju 129.21,35.842; Gimhae 128.881,35.234
+G s 396 | Gwanggaeto to Hanseong | Gwanggaeto nach Hanseong | 396 | 396 | Taedong 125.1,38.7; west of Ongjin 124.75,37.9; Ganghwa 126.3,37.55
+G a 475 | Jangsu takes Hanseong | Jangsu nimmt Hanseong | September 475 | September 475 | Pyongyang 125.754,39.03; Imjin 126.85,38.0; Hanseong 127.116,37.53
+
+= sui612 | 612 | 123.6,39.8,17 | Sui invasion 612 | Angriff der Sui 612
+C a 612 | Yu Zhongwen and Yuwen Shu | Yu Zhongwen und Yuwen Shu | April–August 612 | April–August 612 | Huaiyuan 121.9,41.2; Liao 122.6,41.2; Ogol 124.07,40.42; Yalu 124.5,40.2; Salsu 125.6,39.6; Pyongyang 125.72,39.2
+C s 612 | Lai Huer’s fleet | Flotte Lai Huers | Summer 612 | Sommer 612 | Donglai 119.95,37.45; Bohai Strait 120.9,38.2; Taedong 125.1,38.7
+G a 612 | Eulji Mundeok | Eulji Mundeok | August 612 | August 612 | Pyongyang 125.754,39.03; Salsu 125.62,39.61
+
+= tang645 | 645 | 122.3,40.6,24 | Tang invasion 645 | Angriff der Tang 645
+C a 645 | Li Shiji and Emperor Taizong | Li Shiji und Kaiser Taizong | May–October 645 | Mai–Oktober 645 | Yingzhou 120.45,41.57; Tongding 122.85,42.0; Gaimou 123.6,41.7; Liaodong 123.17,41.27; Baiyan 123.35,41.35; Ansi 122.795,40.76
+C s 645 | Zhang Liang | Zhang Liang | May–June 645 | Mai–Juni 645 | Donglai 119.95,37.45; Bohai Strait 120.9,38.2; Bisa 121.75,38.95
+C r 645 | Taizong withdraws | Taizong zieht ab | October 645 | Oktober 645 | Ansi 122.795,40.76; Liaodong 123.17,41.27; Yingzhou 120.45,41.57
+
+= unification | 660-676 | 126.6,37.8,16 | Silla and Tang 660–676 | Silla und Tang 660–676
+S a 660 | Kim Yu-sin | Kim Yu-sin | July 660 | Juli 660 | Gyeongju 129.21,35.842; Sangju 128.159,36.411; Tanhyeon 127.5,36.33; Hwangsanbeol 127.2,36.21; Sabi 126.91,36.275
+C s 660 | Su Dingfang | Su Dingfang | July 660 | Juli 660 | Shandong 122.75,37.4; Deokjeok Island 126.05,37.2; Geum 126.55,36.0
+J s 663 | Japanese fleet for Baekje | Japanische Flotte für Baekje | August 663 | August 663 | Hakata 130.36,33.63; Tsushima 129.2,34.05; south of Jindo 126.1,34.15; Baekgang 126.5,35.95
+C a 667-668 | Li Shiji to Pyongyang | Li Shiji nach Pjöngjang | 667–668 | 667–668 | Sinseong 123.95,41.9; Yalu 124.6,40.25; Pyongyang 125.754,39.03
+S a 668 | Silla’s army to Pyongyang | Heer Sillas nach Pjöngjang | 668 | 668 | Gyeongju 129.21,35.842; Chungju 127.926,36.971; Hanseong 127.116,37.53; Pyongyang 125.754,39.03
+
+= khitan | 1010-1019 | 125.6,39.2,34 | Khitan wars 1010–19 | Kriege mit den Kitan 1010–19
+L a 1010-1011 | Emperor Shengzong | Kaiser Shengzong | December 1010–January 1011 | Dezember 1010–Januar 1011 | Yalu 124.5,40.25; Heunghwajin 124.62,40.13; Tongju 124.91,39.8; Kwakju 125.08,39.69; Anju 125.6,39.619; Pyongyang 125.754,39.03; Kaesong 126.555,37.971
+L a 1018-1019 | Xiao Paiya | Xiao Paiya | December 1018–January 1019 | Dezember 1018–Januar 1019 | Yalu 124.5,40.25; Heunghwajin 124.62,40.13; Jaju 125.9,39.41; Pyongyang 125.84,39.08; Sinen 126.52,38.51
+L r 1019 | Xiao Paiya’s retreat | Rückzug Xiao Paiyas | February–March 1019 | Februar–März 1019 | Sinen 126.52,38.51; Yonju 125.8,39.8; Guju 125.21,39.98; Panryong 125.1,40.1
+O a 1019 | Kang Kam-chan | Kang Kam-chan | March 1019 | März 1019 | Anju 125.6,39.619; Guju 125.21,39.98
+
+= mongols1231 | 1231-1273 | 127,36.9,20 | Mongol invasions 1231–73 | Angriffe der Mongolen 1231–73
+M a 1231 | Salitai’s first campaign | Salitais erster Feldzug | August–December 1231 | August–Dezember 1231 | Uiju 124.531,40.2; Guju 125.21,39.98; Anju 125.6,39.619; Pyongyang 125.754,39.03; Kaesong 126.555,37.971
+M a 1232 | Salitai to Cheoin | Salitai nach Cheoin | Autumn 1232 | Herbst 1232 | Uiju 124.6,40.15; Pyongyang 125.8,39.0; Kaesong 126.6,37.98; Seoul 126.978,37.566; Cheoin 127.21,37.15
+M a 1235-1238 | Tanggu to Gyeongju | Tanggu nach Gyeongju | 1235–1238 | 1235–1238 | Uiju 124.55,40.1; Anju 125.65,39.6; Kaesong 126.65,38.0; Chungju 127.926,36.971; Gyeongju 129.21,35.842
+O j 1232 | Court to Ganghwa | Hof nach Ganghwa | July 1232 | Juli 1232 | Kaesong 126.555,37.971; Sungchon 126.5,37.82; Ganghwa 126.484,37.7525
+O s 1270-1273 | The Sambyeolcho | Die Sambyeolcho | 1270–1273 | 1270–1273 | Ganghwa 126.3,37.6; west of Heuksan 125.8,35.5; Jindo 126.1,34.5; Jeju 126.4,33.55
+
+= goryeo1359 | 1359-1388 | 126.8,38,24 | Red Turbans, pirates and Yi Seong-gye 1359–88 | Rote Turbane, Piraten und Yi Seong-gye 1359–88
+T a 1361 | Second invasion of the Red Turbans | Zweiter Einfall der Roten Turbane | November–December 1361 | November–Dezember 1361 | Sakju 125.05,40.39; Anju 125.6,39.619; Pyongyang 125.754,39.03; Kaesong 126.555,37.971
+O r 1361 | King Gongmin’s flight | Flucht König Gongmins | December 1361 | Dezember 1361 | Kaesong 126.555,37.971; Gwangju 127.255,37.41; Andong 128.729,36.568
+J a 1380 | Pirates inland from Jinpo | Piraten ziehen von Jinpo ins Land | Autumn 1380 | Herbst 1380 | Jinpo 126.72,36.005; Okcheon 127.571,36.306; Sangju 128.159,36.411; Hamyang 127.725,35.52; Hwangsan 127.5,35.45
+O a 1388 | Yi Seong-gye to the Yalu and back | Yi Seong-gye zum Yalu und zurück | May–July 1388 | Mai–Juli 1388 | Pyongyang 125.754,39.03; Anju 125.6,39.619; Wihwa Island 124.45,40.15; Anju 125.65,39.57; Pyongyang 125.8,39.0; Kaesong 126.555,37.971
+
+= manchu | 1627-1637 | 125.6,39.3,22 | Manchu invasions 1627 and 1636–37 | Einfälle der Mandschu 1627 und 1636–37
+Q a 1627 | Amin | Amin | February–March 1627 | Februar–März 1627 | Uiju 124.531,40.2; Ryongchon 124.44,39.98; Sonchon 124.91,39.8; Kwaksan 125.08,39.69; Anju 125.6,39.619; Pyongyang 125.754,39.03; Hwangju 125.77,38.67; Pyongsan 126.39,38.34
+K j 1627 | King Injo to Ganghwa | König Injo nach Ganghwa | February 1627 | Februar 1627 | Seoul 126.978,37.566; Gimpo 126.7,37.62; Ganghwa 126.484,37.7525
+Q a 1636-1637 | Hong Taiji | Hong Taiji | December 1636–January 1637 | Dezember 1636–Januar 1637 | Shenyang 123.45,41.8; Fenghuang 124.05,40.46; Uiju 124.55,40.17; Anju 125.65,39.6; Pyongyang 125.8,39.0; Kaesong 126.555,37.971; Seoul 126.978,37.566; Namhansanseong 127.18,37.48
+Q a 1637 | Dorgon to Ganghwa | Dorgon nach Ganghwa | February 1637 | Februar 1637 | Seoul 126.978,37.566; Gapgot 126.52,37.735; Ganghwa 126.484,37.7525
+
+= ganghwa1866 | 1866-1871 | 126.3,37.5,40 | French and Americans at Ganghwa 1866 and 1871 | Franzosen und Amerikaner vor Ganghwa 1866 und 1871
+F s 1866 | Admiral Roze | Admiral Roze | October–November 1866 | Oktober–November 1866 | Chefoo 121.4,37.6; off Shandong 122.9,37.55; Jakyak Island 126.4,37.23; Ganghwa 126.55,37.55
+K a 1866 | Yang Heon-su | Yang Heon-su | November 1866 | November 1866 | Seoul 126.978,37.566; Tongjin 126.55,37.7; Jeongjok 126.485,37.632
+A s 1871 | John Rodgers | John Rodgers | May–June 1871 | Mai–Juni 1871 | Nagasaki 129.75,32.72; south of Jindo 126.1,34.15; Jakyak Island 126.4,37.23; Gwangseongbo 126.55,37.6
+
+= donghak | 1894-1895 | 126.6,37.4,24 | Donghak rising and Sino-Japanese War 1894 | Donghak-Aufstand und Japanisch-Chinesischer Krieg 1894
+D a 1894 | Jeon Bong-jun to Jeonju | Jeon Bong-jun nach Jeonju | April–May 1894 | April–Mai 1894 | Mujang 126.56,35.42; Gobu 126.77,35.63; Baeksan 126.79,35.71; Hwangtohyeon 126.93,35.67; Jangseong 126.785,35.3; Jeonju 127.147,35.822
+D a 1894 | Second Donghak rising | Zweiter Donghak-Aufstand | October–December 1894 | Oktober–Dezember 1894 | Samnye 127.07,35.915; Nonsan 127.1,36.2; Ugeumchi 127.11,36.44
+J a 1894 | Japanese army to the Yalu | Japanisches Heer zum Yalu | June–October 1894 | Juni–Oktober 1894 | Incheon 126.632,37.474; Seoul 126.978,37.566; Kaesong 126.555,37.971; Hwangju 125.77,38.67; Pyongyang 125.754,39.03; Anju 125.6,39.619; Uiju 124.531,40.2
+J a 1894 | Japanese to Seonghwan | Japaner nach Seonghwan | July 1894 | Juli 1894 | Seoul 126.978,37.566; Suwon 127.017,37.281; Seonghwan 127.131,36.916
+Z s 1894 | Chinese troops to Asan | Chinesische Truppen nach Asan | June 1894 | Juni 1894 | Dagu 117.85,38.95; Bohai Strait 120.9,38.2; off Shandong 122.9,37.55; Asan 126.6,37.05
+Z r 1894 | Chinese retreat to Pyongyang | Chinesischer Rückzug nach Pjöngjang | August 1894 | August 1894 | Seonghwan 127.131,36.916; Chungju 127.926,36.971; Chuncheon 127.73,37.881; Pyongyang 125.754,39.03
+
+= war1950 | 1950-1953 | 127.4,38.3,18 | Korean War 1950–53 | Koreakrieg 1950–53
+N a 1950 | North Korean main attack | Nordkoreas Hauptangriff | June–September 1950 | Juni–September 1950 | Kaesong 126.555,37.971; Seoul 126.978,37.566; Osan 127.07,37.15; Daejeon 127.385,36.35; Gimcheon 128.113,36.123; Daegu 128.52,35.95
+N a 1950 | East coast advance | Vormarsch an der Ostküste | June–August 1950 | Juni–August 1950 | Yangyang 128.62,38.07; Gangneung 128.896,37.752; Samcheok 129.168,37.45; Yeongdeok 129.37,36.415; Pohang 129.36,36.08
+N a 1950 | Sweep through the south-west | Vorstoß durch den Südwesten | July–August 1950 | Juli–August 1950 | Cheonan 127.15,36.81; Jeonju 127.147,35.822; Suncheon 127.487,34.957; Jinju 128.085,35.193; Masan 128.5,35.17
+U f 1950 | Pusan Perimeter | Pusan-Perimeter | August–September 1950 | August–September 1950 | Masan 128.4,35.05; Nakdong 128.45,35.38; - 128.4,35.7; Waegwan 128.39,35.99; Dabudong 128.52,36.05; Yeongcheon 128.95,36.12; Pohang 129.38,36.07
+U s 1950 | Landing at Incheon | Landung bei Incheon | September 1950 | September 1950 | Kobe 135.2,34.63; south of Kyushu 130.6,30.7; west of Jeju 125.6,33.2; Incheon 126.55,37.4
+U a 1950 | Breakout from the perimeter | Ausbruch aus dem Perimeter | September 1950 | September 1950 | Daegu 128.601,35.871; Gimcheon 128.15,36.1; Daejeon 127.42,36.34; Osan 127.1,37.13
+U a 1950 | Advance to the Yalu | Vormarsch zum Yalu | October 1950 | Oktober 1950 | Seoul 126.978,37.566; Kaesong 126.555,37.971; Pyongyang 125.754,39.03; Anju 125.6,39.619; Chosan 125.8,40.82
+U a 1950 | South Koreans up the east coast | Südkoreaner an der Ostküste | October–November 1950 | Oktober–November 1950 | Yangyang 128.62,38.07; Wonsan 127.443,39.153; Hamhung 127.536,39.92; Songjin 129.2,40.67; Chongjin 129.79,41.79
+U a 1950 | US marines to the Chosin Reservoir | US-Marines zum Changjin-Stausee | November 1950 | November 1950 | Hungnam 127.62,39.83; Hagaru 127.25,40.38; Yudam 127.11,40.48
+P a 1950-1951 | Chinese offensive in the west | Chinesische Offensive im Westen | October 1950–January 1951 | Oktober 1950–Januar 1951 | Ji’an 126.19,41.13; Huichon 126.28,40.17; Kunu 125.88,39.7; Pyongyang 125.754,39.03; Imjin 126.95,38.05; Seoul 126.978,37.566; Suwon 127.017,37.281
+P a 1950 | Chinese at the Chosin Reservoir | Chinesen am Changjin-Stausee | November–December 1950 | November–Dezember 1950 | Linjiang 126.92,41.81; Changjin 127.2,40.85; Yudam 127.11,40.48; Hagaru 127.25,40.38
+U s 1950 | Evacuation of Hungnam | Räumung von Hungnam | December 1950 | Dezember 1950 | Hungnam 127.65,39.78; off Pohang 129.8,36.2; Busan 129.08,35.05
+U a 1951 | Seoul retaken | Rückeroberung Seouls | January–March 1951 | Januar–März 1951 | Osan 127.07,37.15; Suwon 127.017,37.281; Seoul 126.978,37.566; Munsan 126.78,37.86
+U f 1951-1953 | Front at the armistice | Front beim Waffenstillstand | July 1953 | Juli 1953 | Panmunjom 126.68,37.95; - 126.88,38.02; - 127.05,38.17; Cheorwon 127.2,38.29; - 127.5,38.32; - 127.9,38.31; - 128.12,38.34; - 128.31,38.48; East coast 128.36,38.61
+
++ mongols/japan | Y=M
++ imjin/first
++ imjin/second
++ russia/japan1904
