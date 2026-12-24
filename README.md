@@ -93,7 +93,7 @@ Files marked as synthetic are refused. A record counts if at least half of its d
 
 Run `npm ci` before building the MapHistoryTV scheme for tvOS 18 or later. The build packages the battles, regional sheets, elevation grids, study regions and questions alongside the two SQLite archives. Everything runs offline in English and German. The start page follows the website, with search, key figures and the same five sections.
 
-- **History of the World** has all events with search, regions, coloured topics, timeline and playback, on the globe or the flat map. The relief tiles, rivers, closest zoom, groups, place names and **Map colours** match the website. The Roman world opens with the [Roman Empire](#roman-empire) map.
+- **History of the World** has all events with search, regions, coloured topics, timeline and playback, on the globe or the flat map. The relief tiles, rivers, closest zoom, groups, place names and **Map colours** match the website. Egypt and the Roman world open with the maps of [Ancient Egypt](#ancient-egypt) and the [Roman Empire](#roman-empire).
 - **Discovering the World** has all journeys with search, filters, stations and music, and Cook's life and voyages.
 - **Napoleonic Battles** has all nine battles on 3D terrain, with phases, units, animated movements and the **Map colours** choice.
 - **Maps and terrain** has the regional sheets with relief, contours, sites and tools for measuring and pins. Pins last until you change the region.

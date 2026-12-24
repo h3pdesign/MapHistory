@@ -78,6 +78,18 @@ final class RemoteTests: XCTestCase {
         snapshot("Roman Empire settings")
     }
 
+    /// Egypt opens with its own map, which goes down to the ground plans of the pyramids.
+    func testEgyptMap() {
+        let app=launch("history",["-at","31.13,29.976,7000"])
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'OpenStreetMap'")).firstMatch.waitForExistence(timeout:30))
+        sleep(2)
+        snapshot("Giza")
+        focus(app.buttons["Map"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Zoom in on Giza'")).firstMatch.waitForExistence(timeout:10))
+        snapshot("Giza settings")
+    }
+
     /// Many events share the exact position of Alexandria, so all of them must open from the card and in full screen.
     func testSharedPlace() {
         let app=launch("history",["-find","Alexandria"])

@@ -21,12 +21,14 @@ struct World {
     float4 focus;   // longitude, latitude, flat map, elevation scale
     float4 sheet;   // cosine of the tilt, opacity, first meridian, 0 none / 1 world / 2 regional
     float4 bounds;  // centre and size of a regional sheet in texture coordinates
-    float4 detail;  // pixels for each degree, pixels for each point of the web map, unused, exaggeration
+    float4 detail;  // pixels for each degree, pixels for each point of the web map, 1 for a close view, exaggeration
+    float4 patch;   // width and height of a close view in radians, two derivatives of the flat map
     float4 tones[4]; // map colours: land in shade and light, deep and shallow sea; w holds 1 if used and the darkening
 };
 struct WorldPoint {
     float4 position [[position]];
     float2 uv;
+    float2 off;     // degrees from the middle of a close view
     float3 normal;
 };
 
@@ -39,16 +41,30 @@ static float2 naturalEarth(float lambda,float phi) {
 
 vertex WorldPoint worldVertex(uint id [[vertex_id]],constant World &w [[buffer(0)]],texture2d<float> dem [[texture(0)]]) {
     float2 uv=gridPoint(id,w.grid.xy);
+    if(w.detail.z>.5f) {
+        // Small distances from the middle stay exact where whole coordinates would run out of digits.
+        float2 d=(uv-.5f)*float2(1,-1)*w.patch.xy,off=d*180/M_PI_F;
+        float here=w.focus.y+d.y;
+        float2 at=float2(.5f+(w.focus.x+d.x)/(2*M_PI_F),.5f-here/M_PI_F);
+        if(w.focus.z>.5f) {
+            float2 p=float2(naturalEarth(d.x,here).x,d.y*(w.patch.z+d.y*w.patch.w*.5f));
+            return {float4(p.x*w.grid.z,p.y*w.sheet.x*w.grid.w,.5f,1),at,off,float3(0,0,1)};
+        }
+        float half_=sin(d.x*.5f),c=cos(here);
+        float3 n=float3(c*sin(d.x),sin(d.y)+2*c*sin(w.focus.y)*half_*half_,cos(d.y)-2*c*cos(w.focus.y)*half_*half_);
+        float2 q=n.xy*(1+dem.sample(heightSampler,at,level(0)).r*w.focus.w);
+        return {float4(q*w.grid.zw,.5f-n.z*.2f,1),at,off,n};
+    }
     float lat=(.5f-uv.y)*M_PI_F,lon=(uv.x-.5f)*2*M_PI_F;
     if(w.focus.z>.5f) {
         float2 p=naturalEarth(lon,lat)-float2(0,naturalEarth(0,w.focus.y).y);
-        return {float4(p.x*w.grid.z,p.y*w.sheet.x*w.grid.w,.5f,1),float2(uv.x+w.focus.x/(2*M_PI_F),uv.y),float3(0,0,1)};
+        return {float4(p.x*w.grid.z,p.y*w.sheet.x*w.grid.w,.5f,1),float2(uv.x+w.focus.x/(2*M_PI_F),uv.y),float2(0),float3(0,0,1)};
     }
     lon-=w.focus.x;
     float cy=cos(w.focus.y),sy=sin(w.focus.y);
     float3 n=float3(cos(lat)*sin(lon),sin(lat)*cy-cos(lat)*cos(lon)*sy,sin(lat)*sy+cos(lat)*cos(lon)*cy);
     float3 p=n*(1+dem.sample(heightSampler,uv,level(0)).r*w.focus.w);
-    return {float4(p.xy*w.grid.zw,.5f-p.z*.2f,1),uv,n};
+    return {float4(p.xy*w.grid.zw,.5f-p.z*.2f,1),uv,float2(0),n};
 }
 
 // Port of the web shader in src/atlasSurface.js. Keep the two in step.
@@ -91,7 +107,7 @@ fragment float4 worldInk(WorldPoint p [[stage_in]],constant World &w [[buffer(0)
     // Shaded relief, distance to the shore in cells and cells per pixel, from the sharpest tile here.
     float overview=shadeMap.sample(globeSampler,uv).r,softShade=smoothWorld(shadeMap,uv),rate=15/pixels;
     float3 ground=float3(rate<.8f ? mix(softShade,overview,smoothstep(.4f,.8f,rate)):overview,shoreMap.sample(globeSampler,uv).r,rate);
-    float2 place=float2(fract(uv.x)*360-180,90-uv.y*180);
+    float2 place=w.detail.z>.5f ? p.off:float2(fract(uv.x)*360-180,90-uv.y*180);
     float3 best=float3(0,0,1e3f);
     int slot=-1;
     for(int i=0;i<reliefSlots;i++) {
