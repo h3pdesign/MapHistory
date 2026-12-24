@@ -37,7 +37,7 @@
 .eraRow strong{font-size:16px;font-weight:650;letter-spacing:-.2px;font-variant-numeric:tabular-nums;margin-right:8px}
 .eraRow button{border:1px solid var(--edge);padding:0 9px}
 #eraReset:disabled{visibility:hidden}
-#eraLanes{display:block;width:100%;height:118px;margin:8px 0 5px}
+#eraLanes{display:block;width:100%;height:118px;margin:8px 0 5px;touch-action:none;-webkit-user-select:none;user-select:none}
 #eraOverview{display:block;width:100%;height:32px;cursor:ew-resize;touch-action:none;border-radius:4px}
 #eraOverview:focus-visible,#eventScrub:focus-visible+#eraLanes{outline:2px solid var(--accent);outline-offset:2px}
 #eventScrub{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}

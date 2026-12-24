@@ -86,7 +86,7 @@ export function romanMap(draw){
     if(phase?.close)routes.places(ctx,view,boxes)
     ctx.save()
     ctx.textBaseline='middle';ctx.lineJoin='round'
-    const taken=[...boxes],free=(...box)=>clear(taken,box)
+    const taken=boxes,free=(...box)=>clear(taken,box)
     ctx.textAlign='center'
     const near=Math.max(0,Math.log2(size/8)),letters=Math.min(22,8.5+near*2.6)
     ctx.globalAlpha=solid*Math.max(.45,Math.min(.95,1.6-size/130))

@@ -43,6 +43,9 @@ const charts={
   rand1912:{author:'Rand McNally',credit:'Rand McNally 1912',source:'https://www.loc.gov/item/2007627462/',bounds:[-34,28,74,74],detail:true}
 }
 for(const map of maps)charts[map.id]={...map,vector:true}
+// Everything of the visible years together, for regions without a map of their own.
+const period='period'
+charts[period]={vector:true,label:['All maps of the visible years','Alle Karten der sichtbaren Jahre'],author:'MapHistory',credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory#event-database-and-maps',load:()=>import('./periodMap.js').then(m=>m.periodMap)}
 const landMarker=new Path2D('M-5 -5H5V5H-5Z')
 const markers=Object.fromEntries(Object.entries(cook).map(([id,v])=>[id,new Path2D(v.symbol)]))
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
@@ -229,15 +232,22 @@ export function createAtlas(){
   const drawn={},arriving={}
   function prepareMap(id){
     return arriving[id]??=charts[id].load().then(async create=>{
-      const map=create(()=>draw())
+      const map=create(()=>draw(),{maps,prepare:prepareMap,release})
       await map.load()
-      drawn[id]=map
+      return drawn[id]=map
     }).catch(error=>{delete arriving[id];throw error})
+  }
+  function release(id){
+    if(id===selectedChart)return
+    delete arriving[id];delete drawn[id]
   }
   function chartOptions(){
     const german=Number(language==='de'),name=chartChoice.value
     chartChoice.querySelectorAll('[data-drawn]').forEach(group=>group.remove())
-    chartChoice.firstElementChild.after(...Object.entries(groups).flatMap(([id,label])=>{
+    const every=new Option(charts[period].label[german],period)
+    every.dataset.drawn=''
+    every.disabled=!historical
+    chartChoice.firstElementChild.after(every,...Object.entries(groups).flatMap(([id,label])=>{
       const found=maps.filter(m=>m.group===id)
       if(!found.length)return []
       const group=document.createElement('optgroup')
@@ -258,7 +268,7 @@ export function createAtlas(){
   }
   // Regions with a drawn map open with it unless another sheet is already on.
   async function regionChart(){
-    const wanted=()=>historical&&maps.find(m=>m.area?.id===get('historyArea').value)?.id,name=wanted()
+    const wanted=()=>historical&&(maps.find(m=>m.area?.id===get('historyArea').value)?.id||period),name=wanted()
     if(!name){
       if(!automatic)return
       automatic=old.checked=false
@@ -361,6 +371,7 @@ export function createAtlas(){
     active=null
     cancelFlight()
     historical=next
+    chartChoice.querySelector(`[value=${period}]`).disabled=!next
     el.classList.toggle('historical',next)
     modeLabels()
     el.dispatchEvent(new Event('modechange'))
@@ -432,6 +443,7 @@ export function createAtlas(){
     }
     ctx.lineJoin=ctx.lineCap='round'
     if(layer)layer.base(ctx,view)
+    if(layer?.credit&&get('credit').textContent!==layer.credit())get('credit').textContent=layer.credit()
     const key=get('routeKey')
     key.hidden=historical?!comparison:!lines.length
     function route(geometry,ink,width){
