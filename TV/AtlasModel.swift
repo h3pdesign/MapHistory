@@ -65,7 +65,7 @@ final class AtlasModel {
 
     /// Boxes with west, south, east, north and their closest zoom. Keep in step with the closeUps in src/maps.
     private static let closeUps:[(Double,Double,Double,Double,Double)]=[
-        (24.6,21.8,36.2,31.75,16000)
+        (24.6,21.8,36.2,31.75,16000),(-93,24,-59,50,480)
     ]
     static func closest(_ lon:Double,_ lat:Double)->Double {
         let x=remainder(lon,360)
