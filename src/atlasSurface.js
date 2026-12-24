@@ -17,11 +17,38 @@ function flatMap(){
 // shaded relief above and the distance to the shore below, 16 cells from black to white.
 const TILE=1080,EDGE=2,FULL=TILE+2*EDGE,SLOTS=20
 
+// Older versions of Safari decode pictures without turning them over as asked.
+const upright={imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none'}
+async function flips(){
+  try{
+    const canvas=Object.assign(document.createElement('canvas'),{width:1,height:2}),ctx=canvas.getContext('2d')
+    ctx.fillRect(0,1,1,1)
+    const image=await createImageBitmap(await new Promise(done=>canvas.toBlob(done)),upright)
+    ctx.clearRect(0,0,1,2)
+    ctx.drawImage(image,0,0)
+    image.close()
+    return ctx.getImageData(0,0,1,1).data[3]>200
+  }catch{return false}
+}
+
 export async function createSurface(host,redraw=()=>{}){
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true})
-  const loader=new T.TextureLoader()
+  // Decode beside the main thread, so that large pictures do not hold up the page.
+  const beside=await flips(),loader=beside?new T.ImageBitmapLoader().setOptions(upright):new T.TextureLoader()
+  // The graphics card holds its own copy after the first use, so let go of the picture.
+  const files=new Map(),fill=(texture,image)=>{
+    texture.image=image
+    texture.needsUpdate=true
+    texture.onUpdate=()=>{image.close();texture.onUpdate=null}
+  }
   const load=async (file,format)=>{
-    const texture=await loader.loadAsync('./'+file)
+    const loaded=await loader.loadAsync('./'+file),texture=beside?new T.Texture():loaded
+    if(beside){
+      texture.flipY=false
+      fill(texture,loaded)
+      files.set(texture,file)
+      texture.addEventListener('dispose',()=>files.delete(texture))
+    }
     if(format)texture.format=format
     texture.wrapS=T.RepeatWrapping
     texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
@@ -50,6 +77,20 @@ export async function createSurface(host,redraw=()=>{}){
   uniforms.spots={value:Array.from({length:SLOTS},()=>new T.Vector3(0,0,-1))}
   const held=Array(SLOTS).fill(''),asked=new Set(),missing=new Set()
   let needed=[]
+  // Phones may take the graphics card's copies away. Load them again.
+  surface.addEventListener('webglcontextrestored',()=>{
+    held.fill('')
+    for(const spot of uniforms.spots.value)spot.z=-1
+    for(const [texture,file] of files){
+      texture.version=0
+      loader.loadAsync('./'+file).then(image=>{
+        if(!files.has(texture)){image.close();return}
+        fill(texture,image)
+        redraw()
+      }).catch(()=>{})
+    }
+    redraw()
+  })
   function fetchTiles(){
     for(const tile of needed){
       if(asked.size>=4)return

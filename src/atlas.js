@@ -7,7 +7,7 @@ const tr=text=>language==='en'&&Object.hasOwn(labels,text)?labels[text]:text
 import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPath,geoDistance} from 'd3-geo'
 import {courseSections,voyageTrack,expeditionLeader} from './voyage.js'
 import {periodMusic} from './periodMusic.js'
-import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
+import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Plane,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
@@ -268,7 +268,11 @@ export function createAtlas(){
   }
   // Regions with a drawn map open with it unless another sheet is already on.
   async function regionChart(){
-    const wanted=()=>historical&&(maps.find(m=>m.area?.id===get('historyArea').value)?.id||period),name=wanted()
+    const wanted=()=>{
+      const area=get('historyArea').value
+      // The inventions stand on the plain relief, where the routes of 250 years would hide them.
+      return historical&&area!=='9'&&(maps.find(m=>m.area?.id===area)?.id||period)
+    },name=wanted()
     if(!name){
       if(!automatic)return
       automatic=old.checked=false
@@ -327,15 +331,18 @@ export function createAtlas(){
   })
   function modeLabels(){
     screenLabel()
-    get('routeKey').textContent=language==='de'?'━━ See   ┅┅ Land / Eis   ··· Hafen   ┅· Fluss':'━━ Sea   ┅┅ Land / ice   ··· Port   ┅· River'
+    get('routeKey').textContent=language==='de'?'━━ See   ┅┅ Land / Eis   ··· Hafen / Luft   ┅· Fluss':'━━ Sea   ┅┅ Land / ice   ··· Port / air   ┅· River'
     get('atlasTitle').textContent=historical?(language==='de'?'Weltgeschichte':'History of the World'):'Discovering the World'
     get('switchAtlas').replaceChildren(historical?'Discovering the World':language==='de'?'Weltgeschichte':'History of the World',createElement(ArrowRight))
   }
   let flight
   function cancelFlight(){cancelAnimationFrame(flight)}
   for(const event of ['pointerdown','wheel','keydown'])el.addEventListener(event,cancelFlight,true)
+  // Centred on a pole, half of the flat map would be empty.
+  const flatLat=(y,k)=>globe||k>=5?y:clamp(y,-58,58)
   function historyCamera(x,y,k){
     cancelFlight()
+    y=flatLat(y,k)
     if(!Number.isFinite(lon)||!historical||matchMedia('(prefers-reduced-motion: reduce)').matches){
       lon=x;lat=y;zoom=k;draw();return
     }
@@ -448,7 +455,7 @@ export function createAtlas(){
     key.hidden=historical?!comparison:!lines.length
     function route(geometry,ink,width){
       for(const part of courseSections(geometry)){
-        const dash={land:[11,6],polar:[11,6],port:[1,4],river:[6,3,1,3]}
+        const dash={land:[11,6],polar:[11,6],port:[1,4],river:[6,3,1,3],air:[2,6]}
         ctx.setLineDash(dash[part.mode]||[])
         ctx.beginPath();path(part)
         ctx.lineWidth=width+1.7;ctx.strokeStyle='#ffffe9ce';ctx.stroke()
@@ -524,7 +531,9 @@ export function createAtlas(){
   // Rivers appear by rank while zooming in.
   let rivers
   // Leave out the common rivers where a drawn map has its own.
-  function outside([west,south,east,north],projection,w,h){
+  // A fifth number is the size in pixels per degree from which that counts.
+  function outside([west,south,east,north,from=0],projection,w,h){
+    if(projection.scale()*Math.PI/180<from)return
     if(globe&&geoDistance([(west+east)/2,(south+north)/2],[lon,lat])>1.4)return
     const corners=[[west,south],[east,south],[east,north],[west,north]].map(p=>projection(p))
     ctx.beginPath()
@@ -899,7 +908,7 @@ export function createAtlas(){
     tour.sample=tour.at(tour.time)
     if(tour.mode!==tour.sample.mode){
       tour.mode=tour.sample.mode
-      pin.replaceChildren(createElement(tour.mode==='port'?Anchor:['land','polar'].includes(tour.mode)?Footprints:Sailboat))
+      pin.replaceChildren(createElement(tour.mode==='port'?Anchor:tour.mode==='air'?Plane:['land','polar'].includes(tour.mode)?Footprints:Sailboat))
     }
     progress.value=tour.time
     progress.style.setProperty('--pct',tour.time/end*100+'%')
@@ -977,7 +986,7 @@ export function createAtlas(){
     pauseTrip()
     if(!tour)restore={enabled:[...enabled],active,lon,lat,zoom,globe,scroll:panel.scrollTop}
     hideEntry()
-    tour={id,row,record,ink:row?.kind==='polar'?'#006094':row?.kind==='land'?'#8f3c7c':'#bd480e'}
+    tour={id,row,record,ink:['polar','air'].includes(row?.kind)?'#006094':row?.kind==='land'?'#8f3c7c':'#bd480e'}
     if(record)showArchiveRoute()
     else isolate([id])
     tour.at=voyageTrack(lines[0],stops)
@@ -1066,7 +1075,7 @@ export function createAtlas(){
     host.classList.toggle("isGlobe",globe)
     get('world').setAttribute('aria-pressed',!globe)
     get('globe').setAttribute('aria-pressed',globe)
-    if(historical){draw();return}
+    if(historical){lat=flatLat(lat,zoom);draw();return}
     if(tour){
       if(changed)zoom=clamp(zoom*(globe ? .5 : 2),1,historical?closest(lon,lat):80)
       centreTrip()

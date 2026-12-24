@@ -1,0 +1,78 @@
+Zhokhov 152.833 76.15 Zhokhov Island~Schochow-Insel
+Qeqertasussuk -51.07 68.59 Qeqertasussuk
+PearyLand -30.5 82.15 Jørgen Brønlund Fjord
+DiskoBay -51.1 69.22 Disko Bay~Diskobucht
+Ruin -72.6 78.65 Inglefield Land
+Smeerenburg 11.0 79.733 Smeerenburg
+PolarSvalbard 15.63 78.22 Longyearbyen
+Barentsburg 14.22 78.065 Barentsburg
+Haudegen 22.5 80.05 Rijpfjorden
+Nuuk -51.735 64.175 Nuuk
+Uummannaq -69.0 76.53 Thule · Dundas
+Qaanaaq -69.23 77.467 Qaanaaq
+Igloolik -81.8 69.376 Igloolik
+WinterIsland -83.07 66.25 Winter Island~Winterinsel
+Coppermine -115.1 67.825 Mouth of the Coppermine~Mündung des Coppermine
+Mackenzie -135.5 69.25 Mackenzie Delta
+Beechey -91.85 74.717 Beechey Island~Beechey-Insel
+ErebusWreck -98.8 68.25 Wreck of HMS Erebus~Wrack der HMS Erebus
+TerrorBay -98.92 68.9 Terror Bay
+IqaluitP -68.517 63.747 Iqaluit
+Qausuittuq -94.83 74.697 Resolute · Qausuittuq
+CraigHarbour -81.01 76.2 Craig Harbour
+WinterHarbour -110.75 74.78 Winter Harbour
+IPYSsagastyr 124.08 73.38 Ssagastyr · Lena Delta~Ssagastyr · Lenadelta
+IPYKarmakuly 52.70 72.38 Malye Karmakuly~Malyje Karmakuly
+IPYThordsen 15.71 78.45 Cape Thordsen~Kap Thordsen
+IPYJanMayen -8.47 71.0 Jan Mayen
+IPYBarrow -156.75 71.28 Point Barrow · Utqiaġvik
+Nagurskaya 47.5 80.8 Franz Josef Land~Franz-Josef-Land
+SevernayaZemlya 97.5 79.5 Severnaya Zemlya~Sewernaja Semlja
+Wrangel -179.4 71.0 Wrangel Island~Wrangelinsel
+WrangelRodgers -178.4 70.98 Rodgers Harbour~Rodgers-Hafen
+Kvitoya 31.4 80.09 Kvitøya
+PQ17 25.0 75.0 Barents Sea~Barentssee
+ArcticMurmansk 33.08 68.97 Murmansk
+SukhoyNos 54.5 73.85 Novaya Zemlya · Sukhoy Nos~Nowaja Semlja · Suchoi Nos
+NorthPole 0 90 North Pole~Nordpol
+ArcticOcean -150 82 Arctic Ocean~Nordpolarmeer
+Dikson 80.52 73.507 Dikson
+Fury -91.55 72.62 Somerset House
+OttawaArctic -75.70 45.424 Ottawa
+FimbulIce -2.23 -69.35 Fimbul Ice Shelf~Fimbul-Schelfeis
+ThirdCircle 39.58 -66.6 Antarctic Circle~Südlicher Polarkreis
+PossessionBay -37.1 -54.09 Possession Bay
+Grytviken -36.508 -54.281 Grytviken
+Trinity -59.5 -63.35 Trinity Peninsula~Trinity-Halbinsel
+HughesBay -61.2 -64.2 Hughes Bay
+LivingstonIsland -60.45 -62.63 Livingston Island~Livingston-Insel
+Deception -60.56 -62.977 Deception Island
+CapeAdare 170.2 -71.3 Cape Adare~Kap Adare
+Orcadas -44.738 -60.739 Orcadas · Laurie Island~Orcadas · Laurie-Insel
+Erebus 167.16 -77.53 Mount Erebus
+RossSeaWhale -178 -74 Ross Sea~Rossmeer
+CapeDenison 142.66 -67.009 Cape Denison~Kap Denison
+Vestfold 78.2 -68.5 Vestfold Hills
+Lazarev 40 -68.8 Prince Harald Coast~Prinz-Harald-Küste
+NeuSchwabenland 1 -72 New Swabia~Neuschwabenland
+PortLockroy -63.495 -64.825 Port Lockroy
+Stonington -67.0 -68.183 Stonington Island
+LittleAmerica -163.8 -78.5 Little America
+Maudheim -10.93 -71.05 Maudheim
+Mawson 62.871 -67.605 Mawson
+McMurdo 166.668 -77.848 McMurdo
+Mirny 93.015 -66.552 Mirny
+Halley -26.54 -75.58 Halley
+Showa 39.59 -69.006 Shōwa
+SouthPole 0 -90 South Pole~Südpol
+Vostok 106.8 -78.467 Vostok~Wostok
+Neumayer -8.263 -70.633 Neumayer
+GreatWall -58.962 -62.216 Great Wall Station~Station Große Mauer
+Maitri 11.736 -70.766 Maitri
+Klinck -40.48 72.31 Klinck Station · Greenland ice sheet~Station Klinck · Inlandeis
+EnduranceWreck -52.33 -68.74 Wreck of the Endurance~Wrack der Endurance
+KingEdward -36.495 -54.283 King Edward Point
+AntarcticWashington -77.04 38.894 Washington, D.C.
+MadridAntarctic -3.70 40.417 Madrid
+ErebusCrash 167.45 -77.425 Slopes of Mount Erebus~Hang des Mount Erebus
+Paulet -55.78 -63.58 Paulet Island~Paulet-Insel
