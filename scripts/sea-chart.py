@@ -3,8 +3,11 @@
 Writes public/battles/<id>.webp and, where there is a coast, src/battles/<id>-ground.js with the hills of the 3D view.
 The folder holds <id>.f32: heights in metres as 32-bit numbers, one per arc second, row by row from the north-west, cut
 from Copernicus GLO-30 (https://copernicus-dem-30m.s3.amazonaws.com) for the box `ground`. Needs numpy and Pillow.
-One unit of a chart is `metres`; x runs from `west`, y from `north`. Coast and hills are those of today.
+One unit of a chart is `metres`; x runs from `west`, y from `north`. Coast and hills are those of today, except where
+`sea` clears later harbours and `isles` (x, y, half width, half height, metres high) puts back what they swallowed. `shoals`
+are drawn on the chart and handed to the 3D view.
 """
+import json
 import sys
 from math import cos, sin, radians
 from pathlib import Path
@@ -14,6 +17,28 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 CHARTS = {
     'june': dict(metres=6.5, height=780, title=['THE FIRST OF JUNE', '1794'], at=(1035, 684), wind=191,
                  note='Open Atlantic, 47° 48′ N, 18° 30′ W'),
+    'gibraltar': dict(metres=12, height=560, title=['STRAIT OF GIBRALTAR', '12 and 13 July 1801'], at=(1000, 60), rose=(1090, 420), wind=90,
+                      note='Open water west of Gibraltar'),
+    'algeciras': dict(metres=5, height=900, west=-5.462, north=36.150, ground=(-5.50, 36.06, -5.33, 36.20), title=['ALGECIRAS', '6 July 1801'],
+                      at=(990, 800), rose=(1090, 110), wind=300, sea=[[(313, -60), (290, 123), (293, 203), (272, 270), (274, 320), (288, 380), (298, 440), (312, 510),
+                          (325, 600), (345, 680), (352, 760), (350, 850), (370, 885), (400, 905), (440, 915), (800, 930), (800, -60)]],
+                      isles=[(492, 594, 24, 16, 6)], shoals=[
+                          [(300, 20), (330, 60), (345, 120), (362, 180), (352, 240), (322, 290), (322, 350), (335, 420), (350, 500), (372, 560), (400, 640), (404, 720), (400, 800),
+                           (420, 860), (380, 890), (345, 850), (346, 760), (338, 680), (318, 600), (305, 510), (290, 440), (280, 380), (255, 320), (250, 270), (250, 203), (270, 123)],
+                          [(458, 590), (470, 566), (500, 562), (530, 574), (540, 598), (526, 626), (490, 640), (462, 624)]],
+                      names=[(212, 420, 'Algeciras'), (265, 588, 'Villa Vieja'), (196, 190, 'Torre del Almirante')]),
+    'finisterre': dict(metres=10, height=860, title=['CAPE FINISTERRE', '22 July 1805'], at=(160, 80), rose=(1090, 740), wind=304,
+                       note='Atlantic, west of Galicia'),
+    'ortegal': dict(metres=8, height=780, title=['CAPE ORTEGAL', '4 November 1805'], at=(1010, 680), wind=157,
+                    note='Bay of Biscay, off north-western Spain'),
+    'grandport': dict(metres=7, height=800, west=57.697, north=-20.372, ground=(57.62, -20.50, 57.90, -20.26), title=['GRAND PORT', '20 to 28 August 1810'],
+                      at=(720, 70), rose=(1090, 110), wind=135, shoals=[
+                          [(250, 105), (330, 120), (410, 105), (402, 180), (388, 260), (394, 340), (396, 410), (368, 500), (350, 600), (400, 690), (440, 810), (150, 810), (50, 480), (50, 200), (90, 40)],
+                          [(1026, 446), (1068, 440), (1100, 412), (1160, 385), (1210, 350), (1210, 260), (1150, 285), (1070, 335), (1012, 378), (1002, 412)],
+                          [(1035, 528), (1062, 570), (1040, 645), (960, 735), (860, 810), (740, 810), (850, 700), (925, 625), (985, 552)],
+                          [(872, 446), (915, 446), (948, 464), (936, 486), (890, 488), (858, 468)], [(620, 384), (645, 376), (668, 390), (650, 408), (624, 404)],
+                          [(456, 258), (486, 250), (512, 264), (500, 284), (468, 282)]],
+                      names=[(238, 72, 'Grand Port'), (92, 520, 'Mahébourg'), (560, 716, 'Île aux Aigrettes')]),
     'sandomingo': dict(metres=12.5, height=720, west=-70.27, north=18.262, ground=(-70.40, 18.08, -69.9, 18.32), title=['SAN DOMINGO', '6 February 1806'],
                        at=(150, 640), rose=(1090, 610), wind=56, names=[(300, 300, 'Punta Catalina'), (690, 215, 'Nizao'), (955, 215, 'Punta Palenque')]),
     'lissa': dict(metres=10, height=720, west=16.10, north=43.125, ground=(16.02, 42.98, 16.32, 43.14), title=['LISSA', '13 March 1811'],
@@ -42,6 +67,16 @@ def blur(a, sigma):
     return a
 
 
+def smooth(outline):
+    """A closed curve through the corners, one point about every two units."""
+    p, out = np.asarray(outline, 'f4'), []
+    for i in range(len(p)):
+        a, b, u, v = p[i - 1], p[i], p[(i + 1) % len(p)], p[(i + 2) % len(p)]
+        for t in np.linspace(0, 1, max(2, int(np.hypot(*(u - b)) / 2)), endpoint=False):
+            out.append(tuple(((2 * b + (u - a) * t + (2 * a - 5 * b + 4 * u - v) * t ** 2 + (3 * b - a - 3 * u + v) * t ** 3) / 2).tolist()))
+    return out
+
+
 def draw(name, c, folder):
     W, H = 1200 * K, c['height'] * K
     rng = np.random.default_rng(7)
@@ -54,6 +89,16 @@ def draw(name, c, folder):
         field = np.fromfile(folder / (name + '.f32'), 'f4').reshape(round((n - s) * 3600), round((e - w) * 3600))
         ew, ns = 111320 * cos(radians(c['north'])), 110900
         place = lambda x, y: (c['west'] + x * c['metres'] / ew, c['north'] - y * c['metres'] / ns)
+        cell = lambda x, y: ((place(x, y)[0] - w) * 3600, (n - place(x, y)[1]) * 3600)
+        cleared = Image.new('L', field.shape[::-1])
+        for outline in c.get('sea', []):
+            ImageDraw.Draw(cleared).polygon([cell(*p) for p in outline], fill=1)
+        field[np.asarray(cleared) > 0] = 0
+        row, col = np.indices(field.shape)
+        for x, y, a, b, high in c.get('isles', []):
+            i, j = cell(x, y)
+            r = np.hypot((col + .5 - i) / (cell(x + a, y)[0] - i), (row + .5 - j) / (cell(x, y + b)[1] - j))
+            field = np.maximum(field, np.where(r < 1, high * np.sqrt(np.clip(1.15 - r, 0, 1)), 0)).astype('f4')
         x, y = np.meshgrid((np.arange(W) + .5) / K, (np.arange(H) + .5) / K)
         z = sample(field, c['ground'], *place(x, y))
         soft = np.asarray(Image.fromarray(np.where(z > .4, 255, 0).astype('u1')).filter(ImageFilter.GaussianBlur(3)), 'f4') / 255
@@ -81,10 +126,17 @@ def draw(name, c, folder):
         text = ''.join(chr(48 + v) if v < 44 else chr(49 + v) for v in level.ravel())
         (root / f'src/battles/{name}-ground.js').write_text(
             '// Hills beside the battle for src/seaLand.js, made by scripts/sea-chart.py from Copernicus GLO-30.\n'
-            f"export default {{nx:{nx},ny:{ny},box:[{x0},{y0},{x1},{y1}],top:{g.max():.0f},data:'{text}'}}\n")
+            f"export default {{nx:{nx},ny:{ny},box:[{x0},{y0},{x1},{y1}],top:{g.max():.0f},data:'{text}'}}\n"
+            + (f"export const shoals={json.dumps(c['shoals'], separators=(',', ':'))}\n" if 'shoals' in c else ''))
     image = Image.fromarray(np.clip(paper, 0, 255).astype('u1'))
     d = ImageDraw.Draw(image, 'RGBA')
     font = lambda style, size: ImageFont.truetype(FONT % style, round(size * K))
+    for outline in c.get('shoals', []):
+        # Pale patches with a dotted edge, as on old charts
+        points = smooth(outline)
+        d.polygon([(x * K, y * K) for x, y in points], fill=(246, 240, 214, 150))
+        for x, y in points[::3]:
+            d.ellipse([(x - .7) * K, (y - .7) * K, (x + .7) * K, (y + .7) * K], fill=(*INK, 170))
     # A net of lines at the eight winds from the compass rose
     rose = c.get('rose', (1090, 110))
     for k in range(16):
@@ -122,5 +174,7 @@ def draw(name, c, folder):
     image.save(root / f'public/battles/{name}.webp', quality=82, method=6)
 
 
+# A second word on the command line draws one chart only.
 for name, chart in CHARTS.items():
-    draw(name, chart, Path(sys.argv[1]))
+    if len(sys.argv) < 3 or name in sys.argv[2:]:
+        draw(name, chart, Path(sys.argv[1]))

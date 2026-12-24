@@ -118,9 +118,9 @@ DMK|1|74|Danmark||74||||||yellow1|harbour
 0 645 428 237; 9 645 428 237
 TRE|1|74|Trekroner||74||||||yellow1|harbour
 0 685 433 237; 9 685 433 237
-FTK|1|fort|Trekroner battery||68||||||black|fort
+FTK|1|fort|Trekroner battery~Batterie Trekroner||68||||||black|fort
 0 637 490 65; 9 637 490 65
-FLY|1|fort|Lynetten battery||||||||black|fort
+FLY|1|fort|Lynetten battery~Batterie Lynetten||||||||black|fort
 0 523 452 40; 9 523 452 40`
 
 const fates={
