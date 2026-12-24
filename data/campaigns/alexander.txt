@@ -3,7 +3,7 @@
 side P | #7a2f6b | Persians | Perser
 side G | #1f5a99 | Greeks | Griechen
 side M | #b5261e | Alexander | Alexander
-side D | #8a5a12 | Antigonus, Perdiccas and others | Antigonos, Perdikkas und andere
+side D | #8a5a12 | Antigonus and other rivals | Antigonos und andere Rivalen
 side S | #17685f | Seleucids | Seleukiden
 side T | #a87a00 | Ptolemies | Ptolemäer
 side A | #54417f | Parthians | Parther
@@ -71,6 +71,16 @@ S a -305--303 | Seleucus to the Indus | Seleukos zum Indus | about 305–303 BCE
 S a -302--301 | Seleucus to Ipsus | Seleukos nach Ipsos | 302–301 BCE | 302–301 v. Chr. | Alexandria in Arachosia 65.66,31.6; Drangiana 61.6,31.2; - 57.7,29.6; Persepolis 52.891,29.935; Susa 48.248,32.19; Babylon 44.42,32.54; Nisibis 41.215,37.07; - 36.5,38.7; Ipsus 31,38.8
 G a -302--301 | Lysimachus to Ipsus | Lysimachos nach Ipsos | 302–301 BCE | 302–301 v. Chr. | Lampsacus 26.69,40.345; - 28.2,39.9; Heraclea 31.41,41.28; Ipsus 31,38.8
 
+= syrian3 | -246--236 | 38,35.5,6 | Third Syrian War and the brothers’ war | Dritter Syrischer Krieg und Bruderkrieg
+T a -246--245 | Ptolemy III to Babylon | Ptolemaios III. nach Babylon | 246–245 BCE | 246–245 v. Chr. | Alexandria 29.91,31.2; Pelusium 32.545,31.04; Gaza 34.45,31.5; Seleucia Pieria 35.93,36.12; Antioch 36.16,36.2; Zeugma 37.87,37.06; - 41,34.6; Babylon 44.42,32.54
+S a -240--236 | Seleucus II to Ancyra | Seleukos II. nach Ankyra | about 240–236 BCE | um 240–236 v. Chr. | Antioch 36.16,36.2; Tarsus 34.892,36.916; - 34.5,38.2; Ancyra 32.86,39.93
+
+= molon | -222--213 | 38,35,5 | Molon, Raphia and Achaeus | Molon, Raphia und Achaios
+D a -222--221 | Molon takes Babylonia | Molon nimmt Babylonien | 222–221 BCE | 222–221 v. Chr. | Ecbatana 48.516,34.798; Bisitun 47.435,34.39; Seleucia on the Tigris 44.522,33.094
+S a -221--220 | Antiochus III against Molon | Antiochos III. gegen Molon | 221–220 BCE | 221–220 v. Chr. | Antioch 36.16,36.2; Nisibis 41.215,37.07; Assur 43.26,35.457; Apolloniatis 45.2,34; Seleucia on the Tigris 44.522,33.094
+S a -219--217 | Antiochus III to Raphia | Antiochos III. nach Raphia | 219–217 BCE | 219–217 v. Chr. | Antioch 36.16,36.2; Seleucia Pieria 35.93,36.12; Tyre 35.195,33.27; Ptolemais 35.08,32.92; Gaza 34.45,31.5; Raphia 34.24,31.29
+S a -216--213 | Siege of Achaeus in Sardis | Belagerung des Achaios in Sardes | 216–213 BCE | 216–213 v. Chr. | Antioch 36.16,36.2; Tarsus 34.892,36.916; Iconium 32.49,37.87; Celaenae 30.165,38.07; Sardis 28.04,38.488
+
 = antiochus | -212--188 | 46,35,4 | Antiochus the Great | Antiochos der Große
 S a -212--205 | Campaign to Bactria and India | Zug nach Baktrien und Indien | 212–205 BCE | 212–205 v. Chr. | Antioch 36.16,36.2; Armenia 39.6,38.6; Ecbatana 48.516,34.798; Hecatompylos 54.04,35.96; Hyrcania 54.4,36.85; - 60,36.5; Bactra 66.897,36.759; Begram 69.31,34.98; - 70.5,34.4; Alexandria in Arachosia 65.66,31.6; Drangiana 61.6,31.2; Carmania 57.7,29.3; Persepolis 52.891,29.935; Seleucia on the Tigris 44.522,33.094
 S a -202--198 | Conquest of Coele Syria | Eroberung Koilesyriens | 202–198 BCE | 202–198 v. Chr. | Antioch 36.16,36.2; Damascus 36.305,33.511; Panium 35.69,33.25; Sidon 35.371,33.563; Jerusalem 35.235,31.778; Gaza 34.45,31.5
@@ -78,10 +88,23 @@ S s -197--196 | Along the coast to Thrace | Die Küste entlang nach Thrakien | 1
 S s -192--191 | Into Greece | Nach Griechenland | 192–191 BCE | 192–191 v. Chr. | Lysimachia 26.87,40.56; - 25.6,39.9; Demetrias 22.93,39.34; Chalcis 23.6,38.46; Thermopylae 22.536,38.796
 R a -190 | Romans to Magnesia | Römer nach Magnesia | 190 BCE | 190 v. Chr. | - 22.4,39.6; Thessalonica 22.95,40.64; Amphipolis 23.84,40.82; Lysimachia 26.87,40.56; Troy 26.24,39.957; Pergamon 27.184,39.132; Magnesia 27.43,38.61
 
+= antiochus4 | -170--164 | 39,34,5.5 | Antiochus IV | Antiochos IV.
+S a -170--168 | Antiochus IV in Egypt | Antiochos IV. in Ägypten | 170–168 BCE | 170–168 v. Chr. | Antioch 36.16,36.2; Tyre 35.195,33.27; Gaza 34.45,31.5; Pelusium 32.545,31.04; Memphis 31.25,29.85; Alexandria 29.91,31.2
+S a -165--164 | Armenia, Media and Elymais | Armenien, Medien und die Elymais | 165–164 BCE | 165–164 v. Chr. | Antioch 36.16,36.2; Zeugma 37.87,37.06; Armenia 39.6,38.6; Nisibis 41.215,37.07; Ecbatana 48.516,34.798; Susa 48.248,32.19; Gabae 51.67,32.65
+
+= maccabees | -167--160 | 35.4,32.4,30 | The Maccabean revolt | Der Aufstand der Makkabäer
+S a -165 | Gorgias to Emmaus | Gorgias nach Emmaus | 165 BCE | 165 v. Chr. | Antioch 36.16,36.2; Tyre 35.195,33.27; Ptolemais 35.08,32.92; Jamnia 34.75,31.87; Emmaus 34.99,31.84
+S a -164--162 | Lysias to Beth Zur | Lysias nach Beth-Zur | 164 and 162 BCE | 164 und 162 v. Chr. | Antioch 36.16,36.2; Ptolemais 35.08,32.92; Ascalon 34.55,31.66; Marisa 34.9,31.59; Beth Zur 35.09,31.59; Jerusalem 35.235,31.778
+S a -160 | Bacchides defeats Judas | Bakchides besiegt Judas | 160 BCE | 160 v. Chr. | Damascus 36.305,33.511; - 35.6,32.8; Samaria 35.19,32.28; Elasa 35.2,31.9; Jerusalem 35.235,31.778
+
 = east | -187--126 | 58,34,4.6 | Bactria and the rise of Parthia | Baktrien und der Aufstieg Parthiens
 B a -185--170 | Bactrian Greeks cross the Hindu Kush | Baktrische Griechen ziehen über den Hindukusch | about 185–170 BCE | um 185–170 v. Chr. | Bactra 66.897,36.759; Begram 69.31,34.98; Pushkalavati 71.735,34.168; Taxila 72.82,33.745; Sagala 74.53,32.49
 A a -148--141 | Mithridates I takes Media and Babylonia | Mithridates I. nimmt Medien und Babylonien | about 148–141 BCE | um 148–141 v. Chr. | Nisa 58.198,37.965; Hecatompylos 54.04,35.96; Rhagae 51.44,35.59; Ecbatana 48.516,34.798; Bisitun 47.435,34.39; Seleucia on the Tigris 44.522,33.094
 S a -131--129 | Antiochus VII against the Parthians | Antiochos VII. gegen die Parther | 131–129 BCE | 131–129 v. Chr. | Antioch 36.16,36.2; Carrhae 39.03,36.86; Nisibis 41.215,37.07; Seleucia on the Tigris 44.522,33.094; Ecbatana 48.516,34.798
+
+= syria83 | -140--69 | 40,35.8,6 | The empire shrinks to Syria | Das Reich schrumpft auf Syrien
+S a -140--138 | Demetrius II is captured in Parthia | Demetrios II. gerät in parthische Gefangenschaft | 140–138 BCE | 140–138 v. Chr. | Antioch 36.16,36.2; Nisibis 41.215,37.07; Seleucia on the Tigris 44.522,33.094; Bisitun 47.435,34.39; Ecbatana 48.516,34.798
+D a -83 | Tigranes of Armenia takes Syria | Tigranes von Armenien nimmt Syrien | about 83 BCE | um 83 v. Chr. | Artaxata 44.575,39.885; Tigranocerta 41.0,38.1; Edessa 38.79,37.16; Antioch 36.16,36.2; Ptolemais 35.08,32.92
 
 = rome | -54--36 | 42,36,7 | Parthia and Rome | Parther und Römer
 R a -54--53 | Crassus to Carrhae | Crassus nach Karrhai | spring 53 BCE | Frühjahr 53 v. Chr. | Antioch 36.16,36.2; Zeugma 37.87,37.06; Carrhae 39.03,36.86

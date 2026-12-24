@@ -13,6 +13,8 @@ Kinds: a advance, r retreat, s by sea, l by air, j journey or trade, f front lin
 to a part of the campaign, as in "F a 1810-1811". Years before the common era are negative.
 A line "+ sevenyears/russia" shares a campaign of another file, with its sides. The view of all maps draws it once.
 Sides of the same English name become one. Others can be matched: "+ sevenyears/russia | P=G" turns its P into G here.
+Part of a campaign is shared with the numbers of its routes, its years, view and name here:
+"+ rome/trajan:4,5,6 | R=R | 114-117 | 44,35,7 | Trajan in the east | Trajan im Osten".
 A line "title | English | German" replaces the heading Campaigns above the buttons.
 Routes by sea need only their stops. sealanes.py leads them around land. It needs NumPy and Shapely.
 Labels along the lines have at most three words, see scripts/shorten.py and data/short-names.txt.
@@ -62,8 +64,13 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 assert re.fullmatch('#[0-9a-f]{6}',colour) and len(name)==2
                 sides[head[5:]] = [colour,*name]
             elif head.startswith('+ '):
+                name,_,part = head[2:].partition(':')
+                own = None
+                if part:
+                    *rest,when,view,english,german = rest
+                    own = dict(part=[int(n)-1 for n in part.split(',')],years=years(when),view=[float(v) for v in view.split(',')],name=[english,german])
                 match = dict(pair.split('=') for pair in ' '.join(rest).split())
-                campaigns.append(dict(shared=head[2:],match=match,line=f'{file.name}:{number}'))
+                campaigns.append(dict(shared=name,match=match,own=own,line=f'{file.name}:{number}'))
             elif head.startswith('= '):
                 when,view,*name = rest
                 view = [float(v) for v in view.split(',')]
@@ -97,22 +104,34 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
             raise SystemExit(f'{file.name}:{number}: {error or "wrong format"}\n{line}')
     files[file.stem] = dict(sides=sides,campaigns=campaigns,**(dict(title=title) if title else {}))
 
-def share(name,match,sides,line):
-    """A copy of a campaign of another file."""
+# Which routes of the other campaign a shared one has, by its list of routes.
+parts = {}
+def share(name,match,sides,line,own):
+    """A copy of a campaign of another file, or of some of its routes."""
     stem,_,ident = name.partition('/')
     found = [c for c in files.get(stem,{}).get('campaigns',[]) if c.get('id')==ident]
     if not found or not set(match.values())<=set(sides):raise SystemExit(f'{line}: no such campaign or side')
     routes = []
-    for side,*rest in found[0]['routes']:
+    for n,(side,*rest) in enumerate(found[0]['routes']):
+        if own and n not in own['part']:continue
         colour,*names = files[stem]['sides'][side]
         same = match.get(side) or next((key for key,(_,english,_) in sides.items() if english==names[0]),None)
         if not same:sides[same := f'{stem}-{side}'] = [colour,*names]
+        if own:
+            # The years of a route stay within those of its campaign.
+            first,last = rest[1]
+            rest[1] = [max(first,own['years'][0]),min(last,own['years'][1])]
+            if rest[1][0]>rest[1][1]:raise SystemExit(f'{line}: route {n+1} lies outside these years')
         routes.append([same,*rest])
+    if own:
+        if len(routes)!=len(own['part']):raise SystemExit(f'{line}: no such route')
+        parts[id(routes)] = own['part']
+        found = [{**found[0],'years':own['years'],'view':own['view'],'name':own['name']}]
     return {**found[0],'id':f'{stem}-{ident}','shared':True,'routes':routes}
 
 for stem,data in files.items():
     if any('line' in c for c in data['campaigns']):
-        data['campaigns'] = sorted([share(c['shared'],c['match'],data['sides'],c['line']) if 'line' in c else c for c in data['campaigns']],key=lambda c:c['years'][0])
+        data['campaigns'] = sorted([share(c['shared'],c['match'],data['sides'],c['line'],c['own']) if 'line' in c else c for c in data['campaigns']],key=lambda c:c['years'][0])
     campaigns = data['campaigns']
     # Names of routes that are too long for a label along the line.
     labels = {r[3]:short(r[3],r[4]) for c in campaigns for r in c['routes']}
@@ -120,5 +139,8 @@ for stem,data in files.items():
     text = json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
     (out/(stem+'.json')).write_text(text)
     origin = lambda c:tuple(c['id'].split('-',1)) if c.get('shared') else (stem,c['id'])
-    (named/(stem+'.json')).write_text(json.dumps({c['id']:stops[origin(c)] for c in campaigns},ensure_ascii=False,separators=(',',':'))+'\n')
+    def names_of(c):
+        found = stops[origin(c)]
+        return [found[n] for n in parts[id(c['routes'])]] if id(c['routes']) in parts else found
+    (named/(stem+'.json')).write_text(json.dumps({c['id']:names_of(c) for c in campaigns},ensure_ascii=False,separators=(',',':'))+'\n')
     print(stem,len(campaigns),'campaigns,',sum(len(c['routes']) for c in campaigns),'routes,',len(text)//1024+1,'KB')

@@ -21,6 +21,7 @@ Ajaccio|8.74|41.92|f|1492|9|https://www.encyclopedia.com/places/britain-ireland-
 Ajaccio|8.74|41.93|f|1492|9|https://www.encyclopedia.com/places/britain-ireland-france-and-low-countries/french-political-geography/ajaccio
 Aksum|38.72|14.13|m|60|7|https://www.treccani.it/enciclopedia/aksum_(Enciclopedia-Italiana)/
 Alalie|9.51|42.10|f|-565|9c|https://www.treccani.it/enciclopedia/aleria_(Enciclopedia-Italiana)/
+Alamut|50.59|36.45|b|1100|7|https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/alamut
 Alaşehir|28.52|38.35|f|-189|9c|https://www.internationalstandardbible.com/P/philadelphia.html
 Alba Pompeia|8.04|44.70|b|-89|9|https://www.treccani.it/enciclopedia/alba_(Enciclopedia-Italiana)/
 Albany|-73.76|42.65|f|1614|9|https://www.treccani.it/enciclopedia/albany_(Enciclopedia-Italiana)/
@@ -52,6 +53,7 @@ Antiochia|31.19|38.30|f|-280|9|https://www.treccani.it/enciclopedia/antiochia-di
 Antiochia ad Cragum|32.43|36.15|f|-170|9|https://pleiades.stoa.org/places/648560
 Antium|12.63|41.45|c|-338|9|https://www.treccani.it/enciclopedia/anzio/
 Anuradhapura|80.40|8.35|f|-437|9|https://www.treccani.it/enciclopedia/anuradhapura_(Enciclopedia-Italiana)/
+Apamea in Phrygia|30.17|38.07|b|-188|9|https://www.attalus.org/bc2/year188.html
 Apta Iulia|5.39|43.88|b|-125|9|https://www.treccani.it/enciclopedia/apt_(Enciclopedia-Italiana)/
 Apulum|23.57|46.07|b|200|7|https://www.treccani.it/enciclopedia/apulum_(Enciclopedia-dell%27-Arte-Antica)/
 Aquae Sextiae|5.45|43.53|f|-122|9|https://pleiades.stoa.org/places/148053
@@ -61,6 +63,7 @@ Arausio|4.81|44.14|c|-35|9|https://www.treccani.it/enciclopedia/orange_(Enciclop
 Arbeia|-1.43|55.00|f|129|9c|https://www.roman-britain.co.uk/places/arbeia-roman-fort/
 Arbeila|29.89|40.76|f|-264|9c|https://www.treccani.it/enciclopedia/nicomedia_(Enciclopedia-Italiana)/
 Arcachon|-1.17|44.66|f|1857|9c|https://www.treccani.it/enciclopedia/arcachon_(Enciclopedia-Italiana)/
+Ardashir-Khwarrah (Gur)|52.53|28.85|f|230|9c|https://whc.unesco.org/en/list/1568
 Ardea|12.55|41.61|c|-442|9|https://www.treccani.it/enciclopedia/ardea/
 Arelate|4.63|43.68|c|-46|9|https://www.treccani.it/enciclopedia/arles/
 Arles|4.63|43.68|c|-46|9|https://www.treccani.it/enciclopedia/arles/
@@ -96,6 +99,7 @@ Baishicun|121.36|37.54|k|-3800 to -3100|9c|c
 Baiyangcun|100.59|25.85|k|-2500 to -1700|9c|c
 Baiyinchanghan|118.24|43.30|k|-5700 to -4100|9c|c
 Baiying|114.43|35.94|k|-2500 to -2000|9c|c
+Baku|49.84|40.37|b|700|7|https://www.treccani.it/enciclopedia/baku_(Enciclopedia-Italiana)/
 Balamkú|-89.94|18.56|t|300 to 1000|9|https://www.inah.gob.mx/zonas/zona-arqueologica-de-balamku
 Balyabadra|21.73|38.25|c|-14|9|https://www.treccani.it/enciclopedia/patrasso_(Enciclopedia-dell%27-Arte-Antica)/
 Banasa|-6.12|34.60|f|-33|9c|https://pleiades.stoa.org/places/275599
@@ -366,6 +370,7 @@ Guanmiaoshan|111.83|30.51|k|-4000 to -3400|9c|c
 Guanzhuang|113.38|34.86|k|-800 to -600|9c|c
 Guicheng|120.56|37.59|k|-1100 to -800|9c|c
 Guiengola|-95.32|16.39|b|1350|9c|https://www.inah.gob.mx/zonas/zona-arqueologica-de-guiengola
+Gundeshapur|48.52|32.28|b|241|9c|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/mani-and-manichaeism
 Guodishan|116.30|27.51|k|-2800 to -1500|9c|c
 Haimenkou|99.92|26.47|k|-1600 to -600|9c|c
 Halaesa|14.26|38.00|f|-403|9|https://pleiades.stoa.org/places/462225
@@ -393,6 +398,7 @@ Hierapolis|29.13|37.93|f|-190|9c|https://www.treccani.it/enciclopedia/hierapolis
 Hippo Diarrhytus|9.87|37.28|c|-100|7|https://www.treccani.it/enciclopedia/biserta_(Enciclopedia-Italiana)/
 Hippo Regius|7.75|36.88|f|-1200|7c|https://pleiades.stoa.org/places/305090
 Hipponion|16.10|38.68|c|-192|9|https://www.treccani.it/enciclopedia/vibo-valentia/
+Hira|44.40|31.96|f|200|7c|https://www.treccani.it/enciclopedia/hira_(Enciclopedia-dell%27-Arte-Antica)/
 Hispalis|-6.00|37.38|c|-100|7|https://www.treccani.it/enciclopedia/siviglia/
 Hochob|-89.77|19.41|h|300|9|https://www.inah.gob.mx/zonas/zona-arqueologica-hochob
 Hochob|-89.77|19.41|t|850 to 1000|9|https://www.inah.gob.mx/zonas/zona-arqueologica-hochob
@@ -450,6 +456,7 @@ Kano|8.52|12.00|f|1100|7|https://www.treccani.it/enciclopedia/kano/
 Kaulonia|16.58|38.45|f|-800|7c|https://pleiades.stoa.org/places/452352
 Kele|104.42|27.24|k|-600 to -300|9c|c
 Keqiutou|119.75|25.62|k|-3400 to -3300|9c|c
+Kerman|57.08|30.29|b|700|7|https://www.encyclopedia.com/places/asia/iranian-political-geography/kerman
 Key West (Thompson’s Island)|-81.80|24.55|f|1822|9|https://www.treccani.it/enciclopedia/key-west_(Enciclopedia-Italiana)/
 Khajuraho|79.93|24.85|b|950|9c|https://www.encyclopedia.com/international/encyclopedias-almanacs-transcripts-and-maps/khajuraho
 Khartoum|32.53|15.61|f|1821|9|https://www.encyclopedia.com/places/africa/sudan-political-geography/khartoum
@@ -624,6 +631,7 @@ Pachuca|-98.69|20.17|f|1534|9|https://www.treccani.it/enciclopedia/pachuca_(Enci
 Palantia|-4.53|42.01|b|-152|9|https://www.treccani.it/enciclopedia/palencia_(Enciclopedia-Italiana)/
 Palenque|-92.05|17.48|b|640|9|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/palenque
 Palmyra|38.27|34.55|b|-1800|7|https://www.treccani.it/enciclopedia/palmira_(Enciclopedia-dell%27-Arte-Antica)/
+Panjikent|67.62|39.49|b|722|9|https://faculty.washington.edu/dwaugh/hist225/225chron/islchr.html
 Panlongcheng|114.27|30.70|k|-1500 to -1200|9c|c
 Paphos|32.41|34.76|f|-320|9c|https://www.treccani.it/enciclopedia/paphos_(Enciclopedia-dell%27-Arte-Antica)/
 Paphus|32.41|34.76|f|-320|9c|https://www.treccani.it/enciclopedia/paphos_(Enciclopedia-dell%27-Arte-Antica)/
@@ -686,6 +694,7 @@ Qiaocun|107.50|35.15|k|-2200 to -2000|9c|c
 Qijiaping|103.83|35.49|k|-1600 to -1500|9c|c
 Qilihe|110.70|32.06|k|-3200 to -2500|9c|c
 Qiujiazhuang|121.31|37.44|k|-3800 to -3200|9c|c
+Qom|50.88|34.64|b|700|7|https://www.encyclopedia.com/places/asia/iranian-political-geography/qom
 Quelepa|-88.22|13.53|i|-400 to 900|9c|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/quelepa
 Quiahuiztlan|-96.42|19.67|h|800|9|https://www.inah.gob.mx/zonas/165-zona-arqueologica-de-quiahuiztlan
 Quiahuiztlan|-96.42|19.67|t|900 to 1521|9|https://www.inah.gob.mx/zonas/165-zona-arqueologica-de-quiahuiztlan
@@ -707,6 +716,9 @@ Río Azul|-89.28|17.78|i|-900 to 880|9c|https://www.encyclopedia.com/humanities/
 Rio de Janeiro|-43.18|-22.91|f|1565|9|https://www.treccani.it/enciclopedia/rio-de-janeiro/
 Rochefort|-0.96|45.94|f|1666|9|https://www.treccani.it/enciclopedia/rochefort_(Enciclopedia-Italiana)/
 Rothenburg ob der Tauber|10.19|49.38|f|1000|7|https://www.treccani.it/enciclopedia/rothenburg-ob-der-tauber_(Enciclopedia-Italiana)/
+Soltaniyeh|48.80|36.43|f|1305|9c|https://www.worldhistory.org/Ilkhanate/
+Tehran|51.42|35.69|m|1200|7c|https://www.treccani.it/enciclopedia/teheran_(Enciclopedia-Italiana)/
+Urmia|45.07|37.55|b|900|7|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/urmia
 ’s-Hertogenbosch|5.30|51.69|r|1184|9|https://www.encyclopedia.com/places/britain-ireland-france-and-low-countries/benelux-political-geography/s-hertogenbosch
 Saarlouis|6.75|49.31|f|1680|9|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/saarlouis
 Saepinum|14.62|41.43|b|-293|9|https://www.treccani.it/enciclopedia/sepino/
@@ -961,3 +973,24 @@ Zongri|100.27|35.33|k|-2800 to -2100|9c|c
 Zoumaling|112.52|29.68|k|-2700 to -2400|9c|c
 Zweibrücken|7.35|49.35|r|1352|9|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/zweibrucken
 Çankırı|33.61|40.60|m|-300|7|https://cankiri.ktb.gov.tr/TR-70596/tarihce.html
+Hattusa|34.62|40.02|t|-1650 to -1190|9c|https://www.livius.org/articles/place/hattusa-bogazkale/
+Ugarit|35.78|35.60|i|-8000 to -1190|9c|https://www.treccani.it/enciclopedia/ugarit/
+Sapinuwa|35.23|40.26|b|-1390|9c|https://www.livius.org/articles/place/sapinuwa-ortakoy/
+Alaca Höyük|34.70|40.23|b|-2300|9c|https://www.livius.org/articles/place/alacahoyuk/
+Yazılıkaya|34.63|40.02|d|-1235|9c|https://www.livius.org/articles/place/yazilikaya/
+Tapikka (Maşat)|35.76|40.12|b|-1380|9c|https://www.historyfiles.co.uk/KingListsMiddEast/AnatoliaHittitesNew.htm
+Nerik (Oymaağaç)|35.42|41.21|b|-1270|9c|https://www.historyfiles.co.uk/KingListsMiddEast/AnatoliaHittitesNew.htm
+Alalakh|36.38|36.24|h|-2000|9c|https://www.treccani.it/enciclopedia/alalakh/
+Beycesultan|29.70|38.25|h|-3000|6|https://www.treccani.it/enciclopedia/beycesultan_(Enciclopedia-dell%27-Arte-Antica)/
+Sam'al (Zincirli)|36.68|37.10|b|-920|9c|https://www.hittitemonuments.com/zincirli/
+Kunulua (Tell Tayinat)|36.38|36.25|b|-738|9|https://oracc.museum.upenn.edu/saao/aebp/essentials/kings/tiglatpileseriii/index.html
+Arpad (Tell Rifaat)|37.10|36.47|b|-740|9|https://oracc.museum.upenn.edu/saao/aebp/essentials/kings/tiglatpileseriii/index.html
+Enkomi|33.89|35.16|b|-1450|9c|https://www.treccani.it/enciclopedia/enkomi/
+Karatepe|36.25|37.30|t|-900 to -700|9c|https://www.treccani.it/enciclopedia/karatepe/
+Eflatun Pınar|31.67|37.83|d|-1235|9c|https://www.hittitemonuments.com/eflatunpinar/
+Karabel|27.50|38.33|d|-1225|9c|https://www.hittitemonuments.com/karabel/
+Sirkeli|35.75|37.00|d|-1280|9c|https://www.hittitemonuments.com/sirkeli/
+Fraktin|35.63|38.28|d|-1260|9c|https://www.hittitemonuments.com/fraktin/
+İvriz|34.17|37.41|d|-730|9c|https://www.hittitemonuments.com/ivriz/
+Kızıldağ|33.09|37.36|d|-750|9c|https://www.hittitemonuments.com/kizildag/
+Yalburt|32.03|38.47|d|-1225|9c|https://www.hittitemonuments.com/yalburt/

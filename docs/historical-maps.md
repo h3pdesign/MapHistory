@@ -2,7 +2,7 @@
 
 Every drawn map of [History of the World](history-of-the-world.md): what it shows, its sources and licences, its limits and how to rebuild it. Data files that are derived from ODbL or share-alike sources stay under the licence named in their section.
 
-**Contents:** [Ancient Egypt](#ancient-egypt) · [Mesopotamia](#mesopotamia) · [African kingdoms](#african-kingdoms) · [Ancient China](#ancient-china) · [Roman Empire](#roman-empire) · [Persia and Alexander](#persia-and-alexander) · [Migration period](#migration-period) · [The Caliphates](#the-caliphates) · [Medieval Europe](#medieval-europe) · [Renaissance Europe](#renaissance-europe) · [Denmark](#denmark) · [German history](#german-history) · [Britain and Scotland](#britain-and-scotland) · [British expansion overseas](#british-expansion-overseas) · [Spanish, Portuguese and Dutch expansion](#spanish-portuguese-and-dutch-expansion) · [Byzantium and the Ottoman Empire](#byzantium-and-the-ottoman-empire) · [Crusades and crusader states](#crusades-and-crusader-states) · [Russian Empire](#russian-empire) · [Mongol Empire and Silk Road](#mongol-empire-and-silk-road) · [Greek world](#greek-world) · [Phoenicians, Greek colonies and Carthage](#phoenicians-greek-colonies-and-carthage) · [Hundred Years' War](#hundred-years-war) · [Thirty Years' War](#thirty-years-war) · [Prussia](#prussia) · [American War of Independence](#american-war-of-independence) · [American Civil War](#american-civil-war) · [French history](#french-history) · [Louis XIV](#louis-xiv) · [Great Northern War](#great-northern-war) · [The Maya](#the-maya) · [Aztec Empire](#aztec-empire) · [Inca Empire](#inca-empire) · [Pirates of the Caribbean](#pirates-of-the-caribbean) · [South American wars of independence](#south-american-wars-of-independence) · [Seven Years’ War](#seven-years-war) · [French Revolution](#french-revolution) · [Napoleonic Europe](#napoleonic-europe) · [India](#india) · [Arctic and Antarctica](#arctic-and-antarctica) · [World Wars](#world-wars) · [Megalithic sites](#megalithic-sites)
+**Contents:** [Ancient Egypt](#ancient-egypt) · [Mesopotamia](#mesopotamia) · [Hittite Empire](#hittite-empire) · [African kingdoms](#african-kingdoms) · [Ancient China](#ancient-china) · [Roman Empire](#roman-empire) · [Persia and Alexander](#persia-and-alexander) · [Persian empires](#persian-empires) · [Seleucid Empire](#seleucid-empire) · [Migration period](#migration-period) · [The Caliphates](#the-caliphates) · [Medieval Europe](#medieval-europe) · [Renaissance Europe](#renaissance-europe) · [Denmark](#denmark) · [German history](#german-history) · [Britain and Scotland](#britain-and-scotland) · [British expansion overseas](#british-expansion-overseas) · [Spanish, Portuguese and Dutch expansion](#spanish-portuguese-and-dutch-expansion) · [Byzantium and the Ottoman Empire](#byzantium-and-the-ottoman-empire) · [Crusades and crusader states](#crusades-and-crusader-states) · [Russian Empire](#russian-empire) · [Mongol Empire and Silk Road](#mongol-empire-and-silk-road) · [Minoan world](#minoan-world) · [Greek world](#greek-world) · [Phoenicians, Greek colonies and Carthage](#phoenicians-greek-colonies-and-carthage) · [Hundred Years' War](#hundred-years-war) · [Thirty Years' War](#thirty-years-war) · [Prussia](#prussia) · [American War of Independence](#american-war-of-independence) · [American Civil War](#american-civil-war) · [French history](#french-history) · [Louis XIV](#louis-xiv) · [Great Northern War](#great-northern-war) · [The Maya](#the-maya) · [Aztec Empire](#aztec-empire) · [Inca Empire](#inca-empire) · [Pirates of the Caribbean](#pirates-of-the-caribbean) · [South American wars of independence](#south-american-wars-of-independence) · [Seven Years’ War](#seven-years-war) · [French Revolution](#french-revolution) · [Napoleonic Europe](#napoleonic-europe) · [India](#india) · [Arctic and Antarctica](#arctic-and-antarctica) · [World Wars](#world-wars) · [Megalithic sites](#megalithic-sites) · [Naval battles](#naval-battles) · [Ancient shipwrecks](#ancient-shipwrecks)
 
 ## Roads of Europe
 
@@ -40,6 +40,18 @@ The river and the lakes follow their modern course, and the lost branches of the
 - Events: mainly the Metropolitan Museum of Art, the Louvre, the British Museum, Oracc and the Babylonian chronicles on [Livius](https://www.livius.org).
 
 Rivers, marshes and the coast follow their modern course. The lost courses follow [Steinkeller 2001](https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/IndOc-Gulf/TigrisEuphrates-Steinkeller2001.pdf) in outline and are drawn from city to city. Roads are not surveyed either: they join towns known from the Assyrian King’s Road and the Persian Royal Road along the easiest ground. Modern reservoirs are left out, except in the most distant view. Sites and buildings of all periods appear together, many mounds have no mapped ground plan, and dates before about 1400 BC follow the middle chronology. `scripts/mesopotamia.py` rebuilds the files and describes its inputs, and `scripts/earth.py` rebuilds the relief.
+
+## Hittite Empire
+
+**Hittite Empire** covers about 1950 to 700 BCE, from the Assyrian merchants at Kanesh and the Hattians through the Old Kingdom and the great power of the 14th and 13th centuries to the Neo-Hittite states that Assyria swallowed. **Borders** leads to 16 moments. Towns appear with their Hittite and modern names in the years they are known, and 11 campaigns show the raid on Babylon, the wars of Suppiluliuma I and Mursili II, Kadesh and the Assyrian advance. Events that belong to Egypt, Mesopotamia, Troy or the wreck of Uluburun exist once and appear on each of these maps. Close to Hattusa a [plan of the city](history-of-the-world.md) opens.
+
+- Events: `data/chronology-hittites.txt`, mostly from [Livius](https://www.livius.org), [Hittite Monuments](https://www.hittitemonuments.com), The History Files, Oracc and museums. Every entry links to its page.
+- Coast and rivers: [Natural Earth](https://www.naturalearthdata.com/), public domain. Campaigns: `data/campaigns/hittites.txt`.
+- Borders: placed by hand in `scripts/hittites.py`. No open data hold them and no ancient text draws them. The regions follow the towns, rivers and mountains that texts and excavations connect with each land.
+
+**Limits.** Years follow the middle chronology, with the sack of Babylon in 1595 and Kadesh in 1274 BCE; other books differ by up to a century before 1400. Every border is approximate, most of all in the west (Arzawa, Mira, Wilusa) and in the lands of the Kaska. The sites of Washukanni, Nihriya and Tarhuntassa are not known for certain. Several names of towns, such as Purushanda, Ankuwa and Samuha, are the usual but unproven identifications. The lines of the campaigns join known places along easy ground.
+
+`python3 scripts/hittites.py SOURCES` rebuilds the map and `scripts/earth.py` the relief around Hattusa.
 
 ## African kingdoms
 
@@ -79,13 +91,31 @@ The areas are the provinces of 200, divided where older borders ran through them
 
 ## Persia and Alexander
 
-**550–30 BCE · Persia, Alexander and his successors** appears by itself when you choose **Persia and Alexander**. It shows the realms between Greece and India in 21 stages, from the kingdoms before Cyrus to the last Ptolemies. The borders follow the last visible year, so the timeline and playback move them too. With all years visible, the map shows Alexander's march and his empire in 323 BCE. Eleven phases in the panel show 57 routes of armies and fleets, among them Cyrus, Xerxes, the Ten Thousand, Alexander as far as the Hyphasis, Seleucus, Antiochus III and the Parthians. A dashed line marks the Royal Road from Sardis to Susa. Towns appear from the time of their foundation.
+**550–30 BCE · Persia, Alexander and his successors** appears by itself when you choose **Persia and Alexander**. It shows the realms between Greece and India in 21 stages, from the kingdoms before Cyrus to the last Ptolemies. The borders follow the last visible year, so the timeline and playback move them too. With all years visible, the map shows Alexander's march and his empire in 323 BCE. Sixteen phases in the panel show 70 routes of armies and fleets, among them Cyrus, Xerxes, the Ten Thousand, Alexander as far as the Hyphasis, Seleucus, Antiochus III and the Parthians. A dashed line marks the Royal Road from Sardis to Susa. Towns appear from the time of their foundation.
 
 - Realms: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: some areas were assigned to other rulers or years, among them Babylonia after 539, Egypt from 404 to 343 and Alexander's conquests. Persis, the Indus lands and the eastern edge of Media were set by hand. Borders were rounded and coasts fitted to [Natural Earth](https://www.naturalearthdata.com), public domain.
 - Routes: `data/campaigns/alexander.txt`. They join places named by ancient authors. The course between them is approximate, and several places, such as the Persian Gate, the Hyphasis crossing and Phraaspa, are not located for certain.
 - Events: `data/chronology-alexander.txt`, which link to Herodotus, Polybius, Strabo and Plutarch in the Perseus Digital Library, to Livius and to UNESCO. They appear with the Greek and Roman events of the same years.
 
 Borders of ancient empires were zones rather than lines. Those in deserts, in Central Asia and in the Indus lands are the least certain, and how far the Medes ruled to the east is disputed. `scripts/persia.py` rebuilds the map and holds the table of realms.
+
+## Persian empires
+
+**700 BCE–1925 · Persian empires** appears by itself when you choose **Persian empires**. It follows Iran from the Medes and Elam to the last Qajar shah, with borders of 57 dates. A button for each of 14 ages sets the years: Medes, Achaemenids, Alexander and the Seleucids, Parthians, Sasanians, Caliphate, Saffarids to Buyids, Seljuks and Khwarazm, Mongols, Timurids and Turkmens, Safavids, Nader Shah, Zand and Qajars. An age shows the borders of one year within it, which the map names. For other years the borders follow the last visible one. The panel offers 42 campaigns. Those of Alexander, Rome, Byzantium, the caliphs, the Mongols and the Ottomans are the same routes and events that their own maps show.
+
+- Realms: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with the corrections of [Persia and Alexander](#persia-and-alexander) for 550 to 300 BCE. Borders were rounded and coasts fitted to [Natural Earth](https://www.naturalearthdata.com), public domain. The source draws them as estimates, least certain in the deserts, in Central Asia and before 550 BCE.
+- Routes: `data/campaigns/iran.txt`. They join places named in accounts of the wars, and the course between them is approximate.
+- Events: `data/chronology-iran.txt`, with links to encyclopedias at [Encyclopedia.com](https://www.encyclopedia.com) and to UNESCO. The region also takes in all other events in Iran and those that name its empires. The battlefield of Golnabad and Dayr al-Aqul are placed approximately.
+
+In **All regions** the map leaves 560 to 30 BCE to Alexander's map, and most neighbours to those of the caliphs and the Mongols from 637 to 1368. `scripts/iran.py` rebuilds this map and the next and holds the table of realms.
+
+## Seleucid Empire
+
+**312–63 BCE · Seleucid Empire** appears by itself when you choose **Seleucid Empire**. Borders of 15 dates show it at its widest in 281 BCE, the loss of Bactria, Parthia and Pergamon, the recovery under Antiochus III, and the retreat to Syria before Pompey. Buttons for eight groups of rulers set the years, and nine campaigns show the wars with the Ptolemies, Rome, the Maccabees and the Parthians.
+
+- Realms: as for the [Persian empires](#persian-empires). The hold of the kings over the eastern provinces after 250 BCE is disputed, and so are the dates at which Bactria and Parthia broke away.
+- Routes: `data/campaigns/seleucids.txt`, most of them shared with `data/campaigns/alexander.txt`. Their courses are approximate.
+- Events: `data/chronology-seleucids.txt`, with links to Encyclopedia.com, together with the Greek, Roman and Persian events of the same years. Tabae, where Antiochus IV died, is not located for certain.
 
 ## Migration period
 
@@ -182,6 +212,19 @@ Borders before about 1100 are only approximate, and those of the Highland lordsh
 
 To rebuild, run `python3 scripts/britain.py FOLDER`, whose header lists the files it needs. [britainMap.js](../src/britainMap.js) draws the map.
 
+## Hadrian's Wall
+
+A layer over the Roman and British maps shows the Wall between 122 and 410, in the state of the last visible year. From afar it is one line with its forts. Closer up follow the ditch, the Vallum, the milecastles and the turrets, first as signs and then as outlines in true size. Close in come the earthworks and walls that still show, Roman camps, and named buildings in Housesteads, Chesters, Birdoswald, Vindolanda, Corbridge, South Shields and Great Chesters. A click on any part opens a card. The buttons under *Hadrian's Wall* lead along it, and **Show** hides it.
+
+- Course, ditch, Vallum, forts, milecastles and turrets: [WallGIS](https://doi.org/10.5284/1100071) by Murphy, Turner and Collins, Newcastle University 2022, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), described in [Internet Archaeology 67](https://doi.org/10.11141/ia.67.24). Lines were simplified by 30 cm and end at the forts. They lie about 2 m from the surveyed remains (median), the Vallum about 5 m.
+- 27 of the 81 milecastle entries and about half of the turrets were never found. Their places follow from the spacing. They are drawn hollow or dashed, and their cards say so.
+- Earthworks, stone remains, camps and the aqueduct of Great Chesters: [aerial archaeology mapping](https://historicengland.org.uk/research/results/aerial-archaeology-mapping-explorer/) and the [National Heritage List](https://historicengland.org.uk/listing/the-list/), © Historic England 2026, [Open Government Licence 3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Contains Ordnance Survey data © Crown copyright and database right 2026. They show what survives from all Roman phases.
+- Forts and buildings: English Heritage on [Housesteads](https://www.english-heritage.org.uk/visit/places/housesteads-roman-fort-hadrians-wall/history/), [Chesters](https://www.english-heritage.org.uk/visit/places/chesters-roman-fort-and-museum-hadrians-wall/history/), [Birdoswald](https://www.english-heritage.org.uk/visit/places/birdoswald-roman-fort-hadrians-wall/history/) and [Corbridge](https://www.english-heritage.org.uk/visit/places/corbridge-roman-town-hadrians-wall/history-and-stories/history/description/), and the records of WallGIS. The coloured outlines of buildings were drawn by hand over the surveyed walls.
+- Simplified dates: the forts on the Wall and the Vallum appear in 124, although WallGIS gives 122 for most, because turrets 27a and 36b stood before the forts of Chesters and Housesteads. The Turf Wall gives way to stone in 130 beside Birdoswald and in 160 further west. Between 142 and 158, when the army held the Antonine Wall, the Wall is pale.
+- The outlines of Halton Chesters and Vindolanda show the forts of the 3rd century. At Newcastle the course of the Wall and the place of the fort beside it are uncertain.
+
+`scripts/hadrian.py` builds `public/hadrian` from these files and `data/hadrian.txt`. `src/hadriansWall.js` draws it.
+
 ## British expansion overseas
 
 **1497–today · British expansion overseas** appears by itself when you choose that region. It follows the English, Scottish and British possessions from Cabot's voyage to the overseas territories of today. The map shows the state of the last visible year and opens with 1921, close to the greatest extent. Buttons show or hide the colonies with British India, the dominions, and the protectorates, mandates and occupied lands. There are 155 forts, ports and towns with their owner of the time, 17 trade and steamship routes, and the names of peoples and states that kept their own land. Dotted lines mark the transport of enslaved people. With 120 visible years or fewer it also draws 19 expeditions of [Discovering the World](expeditions.md), among them Cook, Mungo Park and Livingstone.
@@ -216,7 +259,7 @@ The [plan of Constantinople](history-of-the-world.md#city-plans) shows the city 
 
 Sources: borders from [Cliopatria](https://zenodo.org/records/24518977) (CC BY 4.0), coasts from [Natural Earth](https://www.naturalearthdata.com/) (public domain), the shoreline around Istanbul from [Overture Maps](https://overturemaps.org/) with data © OpenStreetMap contributors ([ODbL](https://opendatacommons.org/licenses/odbl/)). The events name their own sources: World History Encyclopedia, UNESCO, the Vienna city archive's history wiki, Treccani, Larousse, and the reference works at Encyclopedia.com.
 
-Borders are approximate and stand for a longer time than the year on the button. The source gives the Ottomans eastern Anatolia too early, so their land before 1395 is cut off there. The shore is the modern one, except for the new land at Yenikapı. Courses between the named places of a campaign are approximate, and the site of Myriokephalon is uncertain. Run `python3 scripts/empires.py SOURCES` to rebuild both maps. The Apple TV app does not draw them yet.
+Borders are approximate and stand for a longer time than the year on the button. The source gives the Ottomans eastern Anatolia too early, so their land before 1395 is cut off there. The shore is the modern one, except for the new land at Yenikapı. Courses between the named places of a campaign are approximate, and the site of Myriokephalon is uncertain. Run `python3 scripts/empires.py SOURCES` to rebuild both maps.
 
 ## Crusades and crusader states
 
@@ -229,7 +272,7 @@ Routes cover 30 campaigns, from the People's Crusade of 1096 to the Hospitallers
 - Routes: `data/campaigns/crusades.txt`, after the article Crociate in the Enciclopedia Italiana and Encyclopedia.com. The course between the named places is approximate.
 - Events: `data/chronology-crusades.txt`, each with its own source.
 
-The borders are approximate, above all towards the desert and east of the Orontes. Many districts were shared or paid both sides. Each date stands for several years, so a town can change hands within them. Some corrections to the neighbours were needed: the source lets the Mamluks rule from 1241 instead of 1250 and gives northern Syria to the Mongols after 1260. The sites of Civetot, Xerigordon, Inab, La Forbie and Myriokephalon are uncertain. `python3 scripts/crusades.py <folder>` rebuilds the map. The Apple TV app does not draw it yet.
+The borders are approximate, above all towards the desert and east of the Orontes. Many districts were shared or paid both sides. Each date stands for several years, so a town can change hands within them. Some corrections to the neighbours were needed: the source lets the Mamluks rule from 1241 instead of 1250 and gives northern Syria to the Mongols after 1260. The sites of Civetot, Xerigordon, Inab, La Forbie and Myriokephalon are uncertain. `python3 scripts/crusades.py <folder>` rebuilds the map.
 
 ## Russian Empire
 
@@ -254,6 +297,19 @@ The journeys of Changchun, John of Plano Carpini, William of Rubruck, Marco Polo
 - Towns, notes, campaigns and routes were set by hand from the sources named with each event. Routes are simplified, and the sites of some battles and moving camps are approximate.
 
 Steppe borders were never lines on the ground. `scripts/mongols.py` rebuilds the files and describes its inputs.
+
+## Minoan world
+
+**3000–1100 BCE · Minoan world** appears by itself when you choose that region. It shows Crete and the Aegean in the Bronze Age: about 85 palaces, towns, villas, sanctuaries, tombs and Mycenaean citadels, each with its own sign and its years. Four buttons lead through the time before the palaces, the first palaces, the new palaces and Mycenaean Crete. The tints show the reach of Minoan, Cycladic and Mycenaean culture. They are not borders of states.
+
+Five groups of routes follow obsidian and metals from the islands, Minoan trade to Laurion, Miletus, Ugarit and Egypt, tin from Mari, the envoys of Keftiu to Thebes, and the Mycenaeans overseas. The palaces of Knossos, Phaistos, Malia and Zakros and the town of Akrotiri have [ground plans](history-of-the-world.md) with a button for their development.
+
+- Coast: [Natural Earth](https://www.naturalearthdata.com), public domain.
+- Positions: mainly [Pleiades](https://pleiades.stoa.org), CC BY 3.0. A few places, such as Papoura, Kastri on Cythera and Çeşme, are placed by hand to within a kilometre or so.
+- Events: 63 in `data/chronology-minoans.txt`, mainly after the [Aegean Prehistory lessons of Dartmouth College](https://sites.dartmouth.edu/aegean-prehistory/), museums, excavators, UNESCO and journals. `scripts/history.py` adds other events of the Bronze Age in the Aegean and those elsewhere that name its peoples.
+- Places, cultures and routes were listed by hand in `scripts/minoans.py` and `data/campaigns/minoans.txt`.
+
+Dates before about 1400 BCE are uncertain. For the eruption of Thera alone, scholars differ by about a century, and the map puts it at 1600 BCE. The years of small places follow pottery periods and are rounded. Routes join places with finds from the other end. No ship need have sailed a whole route, and the courses at sea are approximate. `scripts/minoans.py` rebuilds the map and describes its input.
 
 ## Greek world
 
@@ -530,7 +586,7 @@ Dates before about 320 BCE are debated, above all those of the Buddha. Coasts an
 
 **Limits.** This is every site that the open data hold, not every site that exists. Asia, Africa, America and the Pacific are thin: together they have a few hundred, although Korea alone counts tens of thousands of dolmens. Denmark, Poland, Bulgaria, Turkey and the Caucasus have gaps too. Sites of one kind within a short distance count once, so a few pairs may be merged and a few sites may stand twice. A sample of about 980 sites was checked by hand, the rest only by scripts. Modern stone circles and replicas were removed by their names and countries, which may have missed some. Kinds follow the registers and may differ from newer research. The map of Denmark has its own protected monuments, which take the place of these when both are shown up close.
 
-`python3 -I scripts/megaliths.py <folder>` rebuilds the map; the script names the files it needs. The Apple TV app does not draw it yet.
+`python3 -I scripts/megaliths.py <folder>` rebuilds the map; the script names the files it needs.
 
 ## Naval battles
 
@@ -542,3 +598,14 @@ Dates before about 320 BCE are debated, above all those of the Buddha. Coasts an
 - Points lie on the water where the fleets met, for many battles only roughly. A few stand on what is land today, because the water has silted up or was drained, such as the Haarlemmermeer and the Zwin at Damme.
 - Days follow the Gregorian calendar from 1582 on, those in the Baltic only from 1700 on. Numbers of ships and dead often differ between sources.
 - Thin: South-East Asia, India and Africa before 1500, East Asia before 1100, and the Byzantine and Arab war at sea. The place is approximate for the mouths of the Nile, Sapriportis, Curicta, Thasos, Huangtiandang and the battles between Venice and the Ottomans.
+
+## Ancient shipwrecks
+
+**Shipwrecks** have an amphora as their sign, a colour and a line of their own on the timeline. The button **Shipwrecks** shows only them on any map. Choose **Ancient shipwrecks** as the region to see all 353 on the plain relief, from the jars off Kekova of about 2550 BCE to a merchantman of about 700 CE. The region leads to the maps of the peoples whose ships they were.
+
+[chronology-wrecks.txt](../data/chronology-wrecks.txt) holds 84 finds with a text of their own: what the ship carried, when and by whom it was found, and where the finds are today. Two more were already in the database, the Phoenician ship at the Bajo de la Campana and the boat of Hjortspring. All carry the mark `z`. Boats that were offered in bogs and ships in buried harbours count too. The other 267 are smaller wrecks from a catalogue, with date, depth and cargo as far as it gives them.
+
+- Sources of the 84: every event links to the page it follows, most of all the [Institute of Nautical Archaeology](https://nauticalarch.org/projects/), the [underwater archaeology of the French Ministry of Culture](https://archeologie.culture.gouv.fr/archeo-sous-marine/en) and [MaSS](https://mass.cultureelerfgoed.nl/) of the Netherlands, then museums, universities and journals.
+- Catalogue: [Ship wrecks](https://emodnet.ec.europa.eu/geonetwork/emodnet/api/records/e965088b-a265-4517-84df-c49b156af8a7), EMODnet Human Activities, version of 9 April 2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), only the entries from the [Oxford Roman Economy Project](https://oxrep.classics.ox.ac.uk/databases/shipwrecks_database/). `scripts/wrecks.py` turns them into events. Changes: medieval and undated wrecks and those among the 84 are left out, the wording is new and in two languages.
+
+**Limits.** The year is the middle of the span that a source gives, often of a century or more. The catalogue covers finds mostly from France, Italy and Croatia that were added after A. J. Parker's list of 1992, so some 1,000 older finds, and Spain, Greece, Türkiye and North Africa, are thin. Its authors warn that the positions are not accurate, so some points stand on land. Of the 84, the places marked approximate are only in the right waters. The date of the wreck off Kumluca is not certain.

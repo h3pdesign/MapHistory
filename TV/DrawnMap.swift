@@ -1,0 +1,181 @@
+import SwiftUI
+
+/// Regions and maps of the website, from src/maps. scripts/tv-maps.mjs writes the file.
+enum AtlasData {
+    struct Area:Decodable,Identifiable {
+        struct Link:Decodable {let id:String;let side:Int}
+        let id:String
+        let name:[String]
+        let view:[Double]
+        let years:[Int]?
+        /// The map that opens with the region, its box and its years.
+        let map:String?
+        let box:[Double]?
+        let span:[Int]?
+        let related:[Link]
+
+        /// Inventions lie over every region that covers their place and year.
+        func covers(_ event:Event)->Bool {
+            guard let box,let span,box.count==4,span.count==2 else {return false}
+            let p=event.position
+            return event.year>=span[0] && event.year<=span[1] && p.x>=box[0] && p.y>=box[1] && p.x<=box[2] && p.y<=box[3]
+        }
+    }
+    struct Group:Decodable {let name:[String];let areas:[Area]}
+    private struct Map:Decodable {let id:String;let label:[String];let credit:String}
+    private struct MapGroup:Decodable {let name:[String];let maps:[Map]}
+    private struct File:Decodable {let groups:[Group];let maps:[MapGroup];let closeUps:[[Double]]}
+    private static let file:File=CollectionFiles.read("atlas") ?? File(groups:[Group(name:["",""],areas:[])],maps:[],closeUps:[])
+
+    static let groups=file.groups
+    static let areas=groups.flatMap(\.areas)
+    static func area(_ id:String)->Area? {areas.first { $0.id==id }}
+    static let charts=file.maps.map { group in (name:group.name,charts:group.maps.map { Chart(id:$0.id,credit:$0.credit,name:$0.label,vector:true) }) }
+    /// Closest zoom at a place. The boxes hold west, south, east and north.
+    static func closest(_ lon:Double,_ lat:Double)->Double {
+        let x=remainder(lon,360)
+        return file.closeUps.reduce(240) { x>$1[0] && x<$1[2] && lat>$1[1] && lat<$1[3] ? max($0,$1[4]):$0 }
+    }
+}
+
+/// The map that the engine draws for the atlas, with its controls and the card of a town or route.
+@MainActor @Observable
+final class DrawnMap {
+    static let shared=DrawnMap()
+    private(set) var panel:MapPart?
+    private(set) var card:MapPart?
+    private(set) var credit=""
+    private(set) var images:[Int:CGImage]=[:]
+    /// The last two pictures. During a flight the older one can lie nearer.
+    private var pictures:[MapPicture]=[]
+    @ObservationIgnored private var asked:MapFrame?
+    /// Receives what the buttons of a map ask for.
+    @ObservationIgnored var act:((MapMessage)->Void)?
+    @ObservationIgnored private var engine:MapEngine!
+
+    private init() {
+        engine=MapEngine(folder:CollectionFiles.url("")) { picture in
+            Task { @MainActor in DrawnMap.shared.take(picture) }
+        } hear: { message,images in
+            Task { @MainActor in DrawnMap.shared.take(message,images) }
+        }
+    }
+    func draw(_ frame:MapFrame) {
+        guard frame != asked else {return}
+        if frame.chart != asked?.chart {pictures=[];card=nil;panel=nil;credit=""}
+        asked=frame
+        engine.draw(frame)
+    }
+    func press(_ part:MapPart) {if let key=part.press {engine.press(key)}}
+    func closeCard() {if card != nil {card=nil;engine.closeCard()}}
+    func pick(_ found:@escaping @MainActor @Sendable (Bool)->Void) {
+        engine.pick { hit in Task { @MainActor in found(hit) } }
+    }
+    private func take(_ picture:MapPicture) {
+        guard picture.frame.chart==asked?.chart else {return}
+        credit=picture.credit
+        pictures=pictures.suffix(1)+[picture]
+    }
+    private func take(_ message:MapMessage,_ found:[Int:CGImage]) {
+        if let panel=message.panel {
+            images=found
+            self.panel=panel
+            card=message.card
+        }
+        act?(message)
+    }
+    /// The picture to show for a view, which is the latest one unless a flight has only begun.
+    func picture(_ view:WorldView,flying:Bool)->MapPicture? {
+        guard flying,pictures.count==2,let last=pictures.last,pictures[0].frame.globe==last.frame.globe else {return pictures.last}
+        func away(_ f:MapFrame)->Double {
+            abs(log2(f.zoom/view.zoom))+Position(x:f.lon,y:f.lat).distance(to:Position(x:view.lon,y:view.lat))*view.zoom
+        }
+        return away(pictures[0].frame)<away(last.frame) ? pictures[0]:last
+    }
+}
+
+/// Lays a picture of the map over the relief. While the view moves on, the shader bends the picture to it.
+struct DrawnPicture: View {
+    let picture:MapPicture
+    let projection:WorldProjection
+    /// The app shows the maps one and a half times as large as the web page.
+    static let points=1.5
+    var body: some View {
+        let f=picture.frame,p=projection,v=p.view,k=Self.points,rad=Double.pi/180
+        let size=Shader.Argument.float4(p.size.width,p.size.height,f.width*k,f.height*k)
+        let image=Shader.Argument.image(Image(decorative:picture.image,scale:1))
+        if v.flat {
+            let from=WorldProjection.naturalEarth(0,v.lat*rad).y,old=WorldProjection.naturalEarth(0,f.lat*rad).y
+            Color.white.colorEffect(ShaderLibrary.drawnFlat(size,.float4(p.radius,f.scale*k,cos(v.tilt*rad),cos(f.tilt)),
+                                                            .float3(from,from-old,remainder(v.lon-f.lon,360)*rad),image))
+        }else {
+            // Turns a point of the new view into the old one.
+            let a=Self.axes(v.lon*rad,v.lat*rad),b=Self.axes(f.lon*rad,f.lat*rad)
+            let rows=b.map { row in a.map { (row*$0).sum() } }
+            Color.white.colorEffect(ShaderLibrary.drawnGlobe(size,.float2(p.radius,f.scale*k),.float3(rows[0][0],rows[0][1],rows[0][2]),
+                                                             .float3(rows[1][0],rows[1][1],rows[1][2]),.float3(rows[2][0],rows[2][1],rows[2][2]),image))
+        }
+    }
+    private static func axes(_ l:Double,_ f:Double)->[SIMD3<Double>] {
+        [SIMD3(-sin(l),cos(l),0),SIMD3(-sin(f)*cos(l),-sin(f)*sin(l),cos(f)),SIMD3(cos(f)*cos(l),cos(f)*sin(l),sin(f))]
+    }
+}
+
+/// A button, key or text of a map. Rows of small parts flow, larger parts stand below each other.
+struct MapPartView: View {
+    let part:MapPart
+    var interactive=true
+    private var parts:[MapPart] {part.parts ?? []}
+    private var small:Bool {["button","span","text","a","small","canvas","i","b","em","strong"].contains(part.tag)}
+    private static func isSmall(_ p:MapPart)->Bool {MapPartView(part:p).small && !(p.tag=="small" && (p.text?.count ?? 0)>40)}
+    var body: some View {
+        switch part.tag {
+        case "button","summary":
+            if interactive {
+                Button {DrawnMap.shared.press(part)} label: {
+                    HStack(spacing:10) {
+                        tone
+                        if part.tag=="summary" {Image(systemName:"chevron.down").font(.system(size:18))}
+                        content
+                    }
+                }.buttonStyle(.tv(on:part.on==true))
+            }
+        case "canvas": picture
+        case "h2","h3": Text(plain).font(.story(34)).fixedSize(horizontal:false,vertical:true)
+        case "p": Text(plain).font(.copy).lineSpacing(4).fixedSize(horizontal:false,vertical:true)
+        case "small","a": Text(plain).font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
+        case "span","i","b","em","strong","text": HStack(spacing:10) {tone;content}.font(.small)
+        default:
+            if part.kind?.contains("atlasHeading")==true {Heading(text:plain)}
+            else if let text=part.text {Text(text).font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)}
+            else if !parts.isEmpty {
+                if parts.allSatisfy(Self.isSmall) {Flow(spacing:10) {children}}
+                else {VStack(alignment:.leading,spacing:10) {children}}
+            }
+        }
+    }
+    private var children:some View {
+        ForEach(Array(parts.enumerated()),id:\.offset) {MapPartView(part:$0.element,interactive:interactive)}
+    }
+    @ViewBuilder private var tone:some View {
+        if let tone=part.tone,tone.hasPrefix("#") {RoundedRectangle(cornerRadius:4).fill(Color(hex:tone)).frame(width:22,height:14)}
+    }
+    @ViewBuilder private var content:some View {
+        if let text=part.text {Text(text)}
+        else {
+            ForEach(Array(parts.enumerated()),id:\.offset) { _,p in
+                if p.tag=="canvas" {MapPartView(part:p)} else {Text(p.plain)}
+            }
+        }
+    }
+    @ViewBuilder private var picture:some View {
+        if let id=part.image,let image=DrawnMap.shared.images[id] {
+            Image(decorative:image,scale:1).resizable().scaledToFit().frame(width:min(34,34*Double(image.width)/Double(image.height)),height:min(34,34*Double(image.height)/Double(image.width)))
+        }
+    }
+    private var plain:String {part.plain}
+}
+extension MapPart {
+    /// All text within the part.
+    var plain:String {(text ?? (parts ?? []).map(\.plain).filter { !$0.isEmpty }.joined(separator:" ")).replacingOccurrences(of:" ↗",with:"")}
+}

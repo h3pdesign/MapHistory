@@ -105,12 +105,17 @@ struct IconButton: View {
 struct Choice<Value:Hashable>: View {
     let title:String
     @Binding var value:Value
-    let options:[(value:Value,name:String)]
+    let groups:[(name:String,options:[(value:Value,name:String)])]
+    private var options:[(value:Value,name:String)] {groups.flatMap(\.options)}
+    init(title:String,value:Binding<Value>,options:[(value:Value,name:String)]) {self.init(title:title,value:value,groups:[("",options)])}
+    init(title:String,value:Binding<Value>,groups:[(name:String,options:[(value:Value,name:String)])]) {self.title=title;_value=value;self.groups=groups}
     var body: some View {
         Menu {
-            Picker(title,selection:$value) {
-                ForEach(options,id:\.value) { Text($0.name).tag($0.value) }
-            }.pickerStyle(.inline)
+            ForEach(groups.indices,id:\.self) { i in
+                Picker(groups[i].name.isEmpty ? title:groups[i].name,selection:$value) {
+                    ForEach(groups[i].options,id:\.value) { Text($0.name).tag($0.value) }
+                }.pickerStyle(.inline)
+            }
         } label: {
             HStack(spacing:14) {
                 Text(title).opacity(0.75)

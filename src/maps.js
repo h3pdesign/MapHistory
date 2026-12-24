@@ -11,8 +11,7 @@ import {relatedTo} from './related.js'
 //             year shown at the start, when some events of the region are much later
 //   rivers    box west, south, east, north in which the map draws its own rivers, and optionally the
 //             size in pixels per degree from which it does so
-//   closeUps  boxes west, south, east, north with their closest zoom. Keep in step with
-//             AtlasModel.closest on Apple TV.
+//   closeUps  boxes west, south, east, north with their closest zoom
 //   span      first and last year that the map describes, for the view of all maps of a period in
 //             periodMap.js. Without it the map counts for a century from its year
 //   plans     first and last year of the city plans that it offers, if its places are older or younger than its span
@@ -21,7 +20,8 @@ import {relatedTo} from './related.js'
 //   over      true for a map that lies over those of the same time, such as a polar map, and never replaces one
 //   land      box of its borders, if its routes reach much further
 //   routes    its file in public/campaigns, if any. Its routes stay when a later map replaces the borders
-//   joined    true for a map that shows several others. The view of all maps leaves it out
+//   joined    true for a map that shows several others, or one that another map contains. The view of all
+//             maps leaves it out
 //   related   ids of maps or regions that belong to it, such as the next war. One of the two files is enough:
 //             the history panel links both ways. Ids of files still to come are left out until they exist
 //   empire    maps of 962 to 1805 with Central Europe show the border of the Holy Roman Empire by themselves, see

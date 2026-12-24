@@ -5,6 +5,7 @@ import {dragMoves,trackpad} from './trackpad.js'
 import {seaLight,swellAt,common,shade,finish} from './seaLight.js'
 import {shipYard,pointsOf,lookOf} from './shipModel.js'
 import {seaSmoke,puff} from './seaSmoke.js'
+import {seaLand,shoalsOf} from './seaLand.js'
 
 // The sea battle in 3D. Everything about one battle comes from data.sea, see docs/battles.md.
 // East is +x, south is +z, one unit is a metre.
@@ -14,7 +15,7 @@ const ease=k=>{k=clamp(k);return k*k*(3-2*k)}
 const mix=(a,b,k)=>a+(b-a)*k
 const turn=(a,b,k)=>a+(((b-a)%360+540)%360-180)*k
 
-const seaMaterial=(light,wake)=>new T.ShaderMaterial({uniforms:{...light.uniforms,...wake},
+const seaMaterial=(light,wake,shoals)=>new T.ShaderMaterial({uniforms:{...light.uniforms,...wake,...shoals},
   vertexShader:`
 varying vec3 vWorld;varying float vFlat;
 ${common}
@@ -29,6 +30,7 @@ void main(){
   fragmentShader:`
 varying vec3 vWorld;varying float vFlat;
 uniform sampler2D uMarks;uniform vec4 uMarksAt;
+uniform sampler2D uShoal;uniform vec4 uShoalAt;
 ${common}${shade}
 void main(){
   vec3 to=uEye-vWorld;float far=length(to);vec3 v=to/far;
@@ -53,7 +55,9 @@ void main(){
   float day=dot(uSunColour,vec3(.33))*.36+.12;
   vec3 deep=mix(vec3(.007,.045,.062),vec3(.03,.05,.055),smoothstep(.5,1.,uCloud))*day*(.55+.45*lit);
   vec3 through=vec3(.03,.17,.15)*day*clamp(crest*.22/(.4+uSwell*.5)+.28,0.,1.)*pow(max(dot(-v,vec3(uSun.x,0.,uSun.z)),0.)*.6+.4,2.);
-  vec3 colour=deep+through*.55;
+  vec2 bank=(p-uShoalAt.xy)*uShoalAt.zw+.5;
+  float shallow=all(lessThan(abs(bank-.5),vec2(.5)))?texture2D(uShoal,bank).r:0.;
+  vec3 colour=mix(deep+through*.55,vec3(.11,.17,.11)*day*(.8+.5*c.z),shallow*.75);
   vec3 sky=skyColour(normalize(r));
   colour=mix(colour,sky*(.62+.3*c.z),mirror);
   colour*=1.-.62*marks.g;
@@ -65,7 +69,7 @@ void main(){
   float streak=wild*.35*smoothstep(.5,.8,texture2D(uNoise,vec2(dot(p,uWind),dot(p,vec2(-uWind.y,uWind.x)))*vec2(.004,.05)).z);
   float foam=clamp(cap*(.35+.65*smoothstep(.2,.8,b.w))+streak*b.z+marks.r*smoothstep(.25,.75,b.w*.6+a.w*.5+marks.r*.35),0.,1.);
   colour=mix(colour,(uSunColour*(.16+.2*lit)+uHorizon*.42+uZenith*.15),foam*.85);
-  colour+=uFlash*vec3(.9,.35,.08)*(.3+mirror)*.5;
+  colour+=flashAt(vWorld)*vec3(.9,.35,.08)*(.3+mirror)*.5;
   gl_FragColor=vec4(inHaze(colour,vWorld),1.);
   ${finish}
 }`})
@@ -95,7 +99,7 @@ void main(){
     cloud+=uSunColour*pow(s,12.)*.35*(1.-body)*(1.-grey);
     c=mix(c,cloud,body*smoothstep(.0,.13,d.y)*mix(.86,.96,uCloud));
   }
-  c+=uFlash*vec3(.5,.2,.05)*.25;
+  c+=uFlash*min(1.,uFlashAt.z*.001)*vec3(.5,.2,.05)*.25;
   gl_FragColor=vec4(c,1.);
   ${finish}
 }`})
@@ -116,19 +120,19 @@ function seaMesh(rings,spokes){
   return g
 }
 
-// Flags on one sheet: white ensign, tricolour, Spanish ensign, Union Jack, St George, blue, white, Spanish cross flag.
-export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5}
+// Flags on one sheet. Before 1801 the Union Jack had no red saltire.
+export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12}
 function flagSheet(){
-  const canvas=document.createElement('canvas');canvas.width=768;canvas.height=341
+  const canvas=document.createElement('canvas');canvas.width=768;canvas.height=853
   const c=canvas.getContext('2d'),W=256,H=170
   const cell=(i,draw)=>{c.save();c.beginPath();c.rect(i%3*W,Math.floor(i/3)*(H+1),W,H);c.clip();c.translate(i%3*W,Math.floor(i/3)*(H+1));draw();c.restore()}
   const fill=(colour,...r)=>{c.fillStyle=colour;c.fillRect(...r)}
   const red='#b3161f',blue='#13255c',white='#e9e4d6'
   const line=(colour,width,...p)=>{c.strokeStyle=colour;c.lineWidth=width;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[2],p[3]);c.stroke()}
-  const jack=(w,h)=>{
+  const jack=(w,h,old)=>{
     c.save();c.beginPath();c.rect(0,0,w,h);c.clip()
     fill(blue,0,0,w,h)
-    for(const p of [[0,0,w,h],[w,0,0,h]]){line(white,h*.2,...p);line(red,h*.07,...p)}
+    for(const p of [[0,0,w,h],[w,0,0,h]]){line(white,h*.2,...p);if(!old)line(red,h*.07,...p)}
     fill(white,w/2-h*.17,0,h*.34,h);fill(white,0,h*.33,w,h*.34);fill(red,w/2-h*.1,0,h*.2,h);fill(red,0,h*.4,w,h*.2)
     c.restore()
   }
@@ -137,6 +141,11 @@ function flagSheet(){
   cell(1,()=>{fill(blue,0,0,W/3,H);fill(white,W/3,0,W/3,H);fill(red,W*2/3,0,W/3+1,H)})
   cell(2,()=>{fill(red,0,0,W,H);fill('#d9a521',0,H/4,W,H/2);fill(red,W*.27,H*.36,30,H*.28);fill('#d9a521',W*.27+7,H*.4,16,12)})
   cell(3,()=>jack(W,H));cell(4,george);cell(5,()=>fill(blue,0,0,W,H))
+  cell(6,()=>{fill(red,0,0,W,H);fill(white,W*.3,0,24,H);fill(white,0,H/2-12,W,24)})
+  cell(7,()=>{fill(red,0,0,W,H/3);fill(white,0,H/3,W,H/3);fill('#1c3576',0,H*2/3,W,H/3+1)})
+  cell(8,()=>{george();fill(white,0,0,W/2-15,H/2-15);jack(W/2-15,H/2-15,true)});cell(9,()=>jack(W,H,true))
+  cell(10,()=>{fill(blue,0,0,W,H);jack(W/2,H/2,true)});cell(11,()=>{fill(blue,0,0,W,H);jack(W/2,H/2)})
+  cell(12,()=>fill(red,0,0,W,H))
   const texture=new T.CanvasTexture(canvas)
   texture.colorSpace=T.SRGBColorSpace
   return texture
@@ -168,7 +177,7 @@ varying vec2 vUv2;varying vec3 vWorld,vN;varying float vCell;uniform sampler2D u
 ${common}
 void main(){
   vec2 cell=vec2(mod(vCell,3.),floor(vCell/3.));
-  vec3 c=texture2D(uSheet,vec2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))*.5)).rgb;
+  vec3 c=texture2D(uSheet,vec2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))*.2)).rgb;
   float d=dot(normalize(vN),uSun);
   c*=uSunColour*(.16+.3*abs(d))+uHorizon*.45+uZenith*.2;
   gl_FragColor=vec4(inHaze(c,vWorld),1.);
@@ -232,6 +241,19 @@ void main(){vec3 v=vec3(uWind.x*9.,-17.,uWind.y*9.),box=vec3(46.,34.,46.);vec3 p
   return {set(v){strength.value=v;mesh.visible=v>.02},dispose(){g.dispose();mesh.material.dispose()}}
 }
 
+// Signal lanterns at night.
+function lanterns(scene,light,most){
+  const g=new T.BufferGeometry(),at=new T.BufferAttribute(new Float32Array(most*16),4).setUsage(T.DynamicDrawUsage)
+  g.setAttribute('position',at)
+  const mesh=new T.Points(g,new T.ShaderMaterial({uniforms:light.uniforms,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+    vertexShader:'varying float vA;void main(){vec4 p=viewMatrix*vec4(position.xyz,1.);vA=1.;gl_Position=projectionMatrix*p;gl_PointSize=clamp(900./-p.z,2.5,26.);}',
+    fragmentShader:'varying float vA;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vec3(1.,.72,.34)*pow(max(0.,1.-r),2.)*1.6,1.);}'}))
+  mesh.frustumCulled=false;mesh.renderOrder=6
+  scene.add(mesh)
+  let n=0
+  return {begin(){n=0},add(p,strength){if(n<most*4)at.setXYZW(n++,...p,strength)},end(){g.setDrawRange(0,n);mesh.visible=n>0;at.needsUpdate=true},dispose(){g.dispose();mesh.material.dispose()}}
+}
+
 /**
  * @param host element that gets the canvas
  * @param options data of the battle, fleet from fleetOf(), time() in phases, playing(), changed() after a new picture, boom(distance) for sound
@@ -246,14 +268,17 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
   const canvas=renderer.domElement
   host.prepend(canvas)
   const scene=new T.Scene(),light=seaLight(sea),u=light.uniforms
-  const marks=wakes(light,ships.length,phone?512:1024)
-  const water=new T.Mesh(seaMesh(phone?110:170,phone?120:200),seaMaterial(light,marks.uniforms))
+  const marks=wakes(light,ships.length,phone?512:1024),shoals=shoalsOf(sea.shoals,metres,height),coast=seaLand(scene,light,sea,ships,units,{metres,height})
+  const water=new T.Mesh(seaMesh(phone?110:170,phone?120:200),seaMaterial(light,marks.uniforms,shoals))
   const dome=new T.Mesh(new T.SphereGeometry(1,32,20),skyMaterial(light))
   water.frustumCulled=dome.frustumCulled=false
   dome.renderOrder=3;water.renderOrder=2
   scene.add(water,dome)
   const yard=shipYard(scene,light,ships.length),flags=flagLocker(scene,light,ships.length*4),smoke=seaSmoke(scene,light,phone?900:2400),rain=rainfall(scene,light)
   const parts=ships.map(s=>pointsOf(s.kind))
+  // What the fleets fly, and what happens when: phases, or never.
+  const {approach=[0,0],flight=[99,99],gale:storming=99,ensigns=['white','french','spanish'],jack='jack',nations=[0,1,2],flags:own={}}=sea
+  const lights=lanterns(scene,light,ships.length)
   // Shadows of the ships near the point in view
   const cast=new T.WebGLRenderTarget(phone?1024:2048,phone?1024:2048)
   cast.depthTexture=new T.DepthTexture(cast.width,cast.height)
@@ -284,13 +309,15 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     const at=seen[i]
     if(!at)return null
     const ship=ships[i],p=parts[i],[x,z]=world(at.x,at.y),s=Math.sin(at.h*rad),c=Math.cos(at.h*rad),L=p.length*.36,B=p.beam*.45
-    const wave=(f,r)=>swellAt(light.set,size,x+s*f+c*r,z-c*f+s*r,u.uTime.value)
+    const wave=ship.kind==='fort'?()=>0:(f,r)=>swellAt(light.set,size,x+s*f+c*r,z-c*f+s*r,u.uTime.value)
     const bow=wave(L,0),aft=wave(-L,0),right=wave(0,B),left=wave(0,-B)
     const sink=ship.sinking?ease((t-ship.sinking[0])/(ship.sinking[1]-ship.sinking[0])):0
     // Wind on the sails: how far the yards are braced round and how well the sails fill.
-    const from=((sea.wind-at.h)%360+540)%360-180,brace=clamp((180-Math.abs(from))*.5,0,40)*Math.sign(from||1)
+    const from=((sea.wind-at.h)%360+540)%360-180,side=clamp(from/14,-1,1)*clamp((180-Math.abs(from))/14),brace=clamp((180-Math.abs(from))*.5,0,40)*clamp(from/14,-1,1)
     const full=clamp(Math.cos((from+180+brace)*rad)*1.25,-.25,1)
-    const lee=from>0?-1:1,roll=(Math.atan2(right-left,2*B)*.75)+lee*.02*(1+size*.4)+sink*.2
+    // A turning ship leans outwards.
+    const before=fleet.at(Math.max(0,t-.01))[i],lean=ship.kind==='fort'?0:clamp((((at.h-(before??at).h)%360+540)%360-180)*.012,-.05,.05)
+    const lee=-side,roll=(Math.atan2(right-left,2*B)*.75)+lee*.02*(1+size*.4)-lean+sink*.2
     const pitch=Math.atan2(bow-aft,2*L)*.85+sink*.05
     const y=(bow+aft+right+left)/4*.85-sink*5
     // Model: bow +x, starboard +z.
@@ -298,8 +325,11 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     tilt.setFromEuler(euler.set(roll,0,pitch,'YZX'))
     return {i,x,z,y,h:at.h,q:yaw.clone().multiply(tilt),brace,full,lee}
   }
+  // Sails and wake follow the way a ship makes, where a battle has ships at anchor.
+  const way=(i,t)=>sea.anchored?ease(fleet.speed(i,t)/90):1
   const local=(s,[x,y,z=0])=>{v.set(x,y,z).applyQuaternion(s.q);return [v.x+s.x,v.y+s.y,v.z+s.z]}
   const fall=(ship,m,t)=>{
+    if(ship.hulk)return 2
     const at=ship.masts[m]
     if(at===undefined||t<at)return 0
     // Falls, trails alongside for a while and is then cut away.
@@ -411,7 +441,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
   function draw(dt){
     const t=time()
     seen=fleet.at(t)
-    const {size,storm}=light.at(t)
+    const {size,storm,dark}=light.at(t)
     u.uTime.value=clock
     state=ships.map((_,i)=>shipState(i,t,size))
     steer(t,dt)
@@ -427,8 +457,17 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
       if(!jumped&&lastT<ship.blast)ship.boom=clock
       if(!jumped&&lastT<ship.blast)explode({i,x,z},clock,true)
       else if(jumped&&t<ship.blast+.35){explode({i,x,z},clock-9,false);ship.boom=-1e6}
-      u.uFlash.value=Math.max(u.uFlash.value,1.2*Math.exp(-(clock-(ship.boom??-1e6))*2.2))
+      const glare=1.2*Math.exp(-(clock-(ship.boom??-1e6))*2.2)
+      if(glare>.001){u.uFlash.value=glare;u.uFlashAt.value.set(x,z,6000)}
       seen=fleet.at(t)
+    })
+    // A burning ship lights the night around her.
+    if(dark)ships.forEach(({fire,blast=99},i)=>{
+      const s=state[i]
+      if(fire&&s&&t>fire[0]&&t<Math.min(blast,fire[1]+.05)&&u.uFlash.value<.05){
+        u.uFlash.value=dark*.9*ease((t-fire[0])/(fire[1]-fire[0])*1.6)*(.85+.15*Math.sin(clock*9)*Math.sin(clock*5.3))
+        u.uFlashAt.value.set(s.x,s.z,85)
+      }
     })
     smoke.flush()
     lastT=t
@@ -437,39 +476,42 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     both.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
     frustum.setFromProjectionMatrix(both)
     yard.view.value.copy(both)
-    yard.begin();flags.begin();marks.begin(target.x,target.z,clamp(far*2.6,420,5200))
+    yard.begin();flags.begin();lights.begin();marks.begin(target.x,target.z,clamp(far*2.6,420,5200))
     const order=state.filter(Boolean).map(s=>({s,d:Math.hypot(s.x-camera.position.x,s.y+15-camera.position.y,s.z-camera.position.z)})).sort((a,b)=>a.d-b.d)
     let fine=phone?3:7
     for(const {s,d} of order){
       const ship=ships[s.i],p=parts[s.i]
-      const pace=playing()?1:.75,slow=t>battleFrom[s.i]+.1&&t<11.4?.35:1
-      marks.add(s.x,s.z,s.h,p.length,p.beam,t<12.6?.6*pace*slow:.3,clamp(size*.5))
+      if(ship.kind!=='fort'){
+      const going=way(s.i,t),pace=playing()?1:.75,slow=1-.65*ease((t-battleFrom[s.i]+.1)/.4)*ease((storming-.6-t)/.4)
+      marks.add(s.x,s.z,s.h,p.length,p.beam,mix(.6*pace*slow*going,.3,ease((t-storming-.2)/.4)),clamp(size*.5))
+      }
       sphere.center.set(s.x,s.y+p.height*.4,s.z);sphere.radius=p.height*1.1
       const visible=frustum.intersectsSphere(sphere),near=Math.hypot(s.x-target.x,s.z-target.z)<230
       if(!visible&&!near)continue
       const detail=d<520&&visible&&fine-->0?2:d<(phone?900:1500)?1:0
-      const began=battleFrom[s.i],fought=ease((t-began+.25)/.4),gale=ease((t-12.2)/.6),british=ship.army===0,running=t>10.8&&!british&&!ship.struck&&t<12.4
+      const began=battleFrom[s.i],fought=ease((t-began+.25)/.4),gale=ease((t-storming)/.6),going=way(s.i,t),british=ship.army===0,running=t>flight[0]&&!british&&!ship.struck&&t<flight[1]
       const damage=harm(s.i,t)
       const course=british?(1-fought)*(1-gale):running?.8:.06,top=mix(1,.42,gale)*(ship.struck&&t>ship.struck+.3?.75:1),gallant=(british?1-fought*.9:.8*(1-fought))*(1-gale)
-      const extra=british&&ship.kind!=='schooner'?ease((t-1.1)/.4)*(1-ease((t-Math.min(began,6.6)+.45)/.3)):0
-      yard.add(ship.kind,detail,{x:s.x,y:s.y,z:s.z,q:s.q,nation:ship.army,trim:[s.brace*rad,s.full,lookOf[ship.look],damage],
-        fall:['b','f','m','z'].map(m=>fall(ship,m,t)),top:[...['ft','mt','zt'].map(m=>fall(ship,m,t)),mix(british?.9:.8,.25,Math.max(gale,fought*.5))],
-        set:[course,top,gallant,extra]})
+      const extra=british&&ship.kind!=='schooner'?ease((t-approach[0])/.4)*(1-ease((t-Math.min(began,approach[1])+.45)/.3)):0
+      if(ship.kind!=='fort')yard.add(ship.kind,detail,{x:s.x,y:s.y,z:s.z,q:s.q,nation:nations[ship.army],trim:[s.brace*rad,s.full,lookOf[ship.look],damage],
+        fall:['b','f','m','z'].map(m=>fall(ship,m,t)),top:[...['ft','mt','zt'].map(m=>fall(ship,m,t)),mix(british?.9:.8,.25,Math.max(gale,fought*.5))*going],
+        set:[course*going,top*going,gallant*going,extra*going]})
+      if(dark>.1&&british&&sea.lanterns&&ship.kind>=50)for(let k=0;k<4;k++)lights.add(local(s,[p.ensign[0]-1+k*1.3,p.ensign[1]+2.4,0]),dark)
       if(d>4200)continue
-      const colours=[flagOf.white,flagOf.french,flagOf.spanish][ship.army],seed=s.i*1.7
+      const colours=flagOf[ensigns[ship.army]],seed=s.i*1.7
       if(ship.struck===undefined||t<ship.struck){
         const mizen=parts[s.i].masts.length>2?'z':'m',down=fall(ship,mizen,t)>0
         flags.add(local(s,down?p.staff:p.ensign),p.length*.115,colours,seed)
-        if(british&&d<1500&&!fall(ship,'f',t)&&ship.kind>=64)flags.add(local(s,p.jack[0]),p.length*.05,flagOf.jack,seed+1)
-        if(british&&d<1500&&!fall(ship,'m',t)&&!fall(ship,'mt',t)&&ship.kind>=64)flags.add(local(s,p.jack[1]),p.length*.05,flagOf.jack,seed+2)
+        if(british&&d<1500&&!fall(ship,'f',t)&&ship.kind>=50)flags.add(local(s,p.jack[0]),p.length*.05,flagOf[jack],seed+1)
+        if(british&&d<1500&&!fall(ship,'m',t)&&!fall(ship,'mt',t)&&ship.kind>=50)flags.add(local(s,p.jack[1]),p.length*.05,flagOf[jack],seed+2)
         if(ship.flag){
           // An admiral's flag flies at the main, a vice-admiral's at the fore, a rear-admiral's at the mizen.
           const lead=units[s.i],mast={Admiral:1,'Vice-Admiral':0,'Rear-Admiral':2}[ship.flag],code='fmz'[mast]
-          if(!fall(ship,code,t)&&!fall(ship,code+'t',t))flags.add(local(s,[p.masts[mast][0],p.masts[mast][1]+.3]),p.length*.055,british?(ship.code==='ROY'?flagOf.blue:flagOf.george):colours,seed+3)
+          if(!fall(ship,code,t)&&!fall(ship,code+'t',t))flags.add(local(s,[p.masts[mast][0],p.masts[mast][1]+.3]),p.length*.055,british?flagOf[own[ship.code]||'george']:colours,seed+3)
         }
       }
     }
-    yard.end();flags.end()
+    yard.end();flags.end();lights.end()
     renderer.autoClear=true
     marks.end(renderer)
     // One shadow map around the ship or place in view
@@ -489,7 +531,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
       for(const mesh of yard.casters())castScene.add(mesh)
       renderer.setRenderTarget(cast);renderer.clear();renderer.render(castScene,castCamera);renderer.setRenderTarget(null)
     }
-    rain.set(ease((t-12.35)/.4))
+    rain.set(ease((t-storming-.15)/.4))
     renderer.render(scene,camera)
     const key=[t,...camera.position.toArray().map(n=>n.toFixed(1)),target.x.toFixed(1)].join()
     if(key!==view){view=key;changed()}
@@ -572,7 +614,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     info:()=>({...renderer.info.render,ratio}),
     dispose(){
       observer.disconnect();cancelAnimationFrame(frame);w=0
-      controls.dispose();yard.dispose();flags.dispose();smoke.dispose();marks.dispose();rain.dispose();light.dispose();cast.dispose()
+      controls.dispose();yard.dispose();flags.dispose();smoke.dispose();marks.dispose();lights.dispose();coast.dispose();shoals.uShoal.value.dispose();rain.dispose();light.dispose();cast.dispose()
       for(const m of [water,dome]){m.geometry.dispose();m.material.dispose()}
       renderer.dispose();renderer.forceContextLoss()
     }

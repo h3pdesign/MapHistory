@@ -22,7 +22,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <tr>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/roman.webp" alt="The Roman Empire with its provinces, roads and events"></a>
-<p><strong>History of the World.</strong> Almost 8,000 events and journeys from the Ice Age to today, each with its source, on one timeline and more than 40 drawn maps.</p>
+<p><strong>History of the World.</strong> More than 9,000 events and journeys from the Ice Age to today, each with its source, on one timeline and more than 40 drawn maps.</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
@@ -42,7 +42,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <tr>
 <td valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#austerlitz-3d"><img src="docs/images/austerlitz.webp" alt="The battle of Austerlitz on 3D terrain with French and Allied units"></a>
-<p><strong>Napoleonic battles.</strong> Ten battles from Marengo to Waterloo, played phase by phase on printed plans and 3D terrain, with <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> as a 3D sea battle of 73 ships.</p>
+<p><strong>Napoleonic battles.</strong> Fourteen battles from Cape St Vincent to Waterloo, played phase by phase on printed plans and in 3D. Five are sea battles, among them the <a href="https://h3pdesign.github.io/MapHistory/#nile-3d">Nile</a> by night and <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> with 73 ships.</p>
 </td>
 <td valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#maps"><img src="docs/images/aarhus.webp" alt="A map of Aarhus from around 1900 laid over 3D terrain"></a>
@@ -137,6 +137,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Megalithic tombs of Ireland](https://doi.org/10.5281/zenodo.25284765), National Monuments Service | Megalithic sites in Ireland | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Dataset after the Atlas of Hillforts](https://doi.org/10.5281/zenodo.23649936) | Hillforts in Britain | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Historic England, with Ordnance Survey data © Crown copyright and database right 2026 | Battlefields, sites in Wessex, earthworks around Stonehenge, megalithic sites, remains of old roads | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) |
+| [Ship wrecks](https://emodnet.ec.europa.eu/geonetwork/emodnet/api/records/e965088b-a265-4517-84df-c49b156af8a7), EMODnet Human Activities, entries of the Oxford Roman Economy Project | 267 smaller ancient shipwrecks | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Riksantikvarieämbetet, [register of ancient remains](https://pub.raa.se/nedladdning/datauttag/lamningar_v1/) | Old roads in Sweden and their state | Public domain |
 | [David Rumsey Map Collection](https://www.davidrumsey.com/) | Battle plans, maps of Europe | Maps in the public domain, scans © Cartography Associates |
 | [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/) and [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) | Terrain and relief | See the credit below |
