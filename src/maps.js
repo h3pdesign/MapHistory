@@ -30,7 +30,9 @@ import {relatedTo} from './related.js'
 //             base(ctx,view) and places(ctx,view,boxes) run on every frame. view.years holds the first
 //             and last visible year in History of the World. An optional controls(host,api) fills a
 //             box in the history panel when the map appears or the language changes. api has
-//             setYears(first,last), setYears() for all, camera(lon,lat,zoom) and home().
+//             setYears(first,last), setYears() for all, camera(lon,lat,zoom), home() and showRoutes().
+//             With view.noRoutes a map leaves out journeys, campaigns and trade, but not roads. A button that
+//             chooses routes calls showRoutes() to bring them back.
 //             campaignMap.js draws army routes this way. view.together is set where several maps share the view
 // Where the data of a map end in a straight line, src/softEdge.js fades its colours out.
 // places must add the space that it uses to boxes itself, because further maps can follow.

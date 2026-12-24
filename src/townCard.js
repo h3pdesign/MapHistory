@@ -1,6 +1,6 @@
 import {language} from './i18n.js'
 import {read} from './vectorMap.js'
-import {planOf} from './plans.js'
+import {planOf,siteOf} from './plans.js'
 
 // What a click or tap on a town or site of a drawn map opens. While a map draws, it adds a mark for each
 // place to view.towns through town() in vectorMap.js. The dates and the names of today come from
@@ -156,20 +156,22 @@ export async function townCard(section,{about},open){
   const facts=make('dl','','townFacts'),foot=make('div','','townSources')
   section.style.setProperty('--tone',about.colour)
   section.append(make('h2',t(...about.names)),facts,foot)
-  const plan=open&&planOf(about.place,about.names)
-  if(plan){
-    const links=make('div','','tripLinks'),show=make('button',t('Show the ground plan','Grundriss zeigen'),'followRoute')
+  const offer=(plan,text)=>{
+    const links=make('div','','tripLinks'),show=make('button',text,'followRoute')
     show.onclick=()=>open(plan)
     links.append(show)
     foot.before(links)
   }
+  const plan=open&&planOf(about.place,about.names)
+  if(plan)offer(plan,t('Show the ground plan','Grundriss zeigen'))
   facts.textContent='…'
-  const record=await townRecord(about.place)
+  const [record,site]=await Promise.all([townRecord(about.place),open&&!plan&&siteOf(about.place).catch(()=>{})])
   if(!section.isConnected)return
+  if(site)offer(site,t('Show what stood here','Zeigen, was hier stand'))
   const dates=record?.[3]||[],row=(name,text)=>facts.append(make('dt',name),make('dd',text))
   facts.textContent=''
-  const site=sort(record),text=record?.[6]
-  if(site)row(t('What it is','Was es ist'),site)
+  const nature=sort(record),text=record?.[6]
+  if(nature)row(t('What it is','Was es ist'),nature)
   if(about.place.part)row(t('Belongs to','Gehört zu'),about.place.part)
   if(text){
     const [en,de,,year,...title]=text,story=make('div','','siteText')
@@ -178,7 +180,7 @@ export async function townCard(section,{about},open){
     story.append(make('p',t(en,de)))
     facts.before(story)
   }
-  if(!dates.some(([kind])=>'fhimedku'.includes(kind))&&!(site&&(dates.length||text)))row(site?t('Date','Datierung'):t('Founded','Gegründet'),t('Not known','Nicht bekannt'))
+  if(!dates.some(([kind])=>'fhimedku'.includes(kind))&&!(nature&&(dates.length||text)))row(nature?t('Date','Datierung'):t('Founded','Gegründet'),t('Not known','Nicht bekannt'))
   for(const date of dates)row(t(...kinds[date[0]]),when(date,record[0]))
   const today=record?now(record[4]):''
   if(today)row(t('Today','Heute'),today)

@@ -59,8 +59,8 @@ export function colonialMap(draw,folder){
     }).catch(error=>{loading=null;throw error})
   }
   // The journeys of the visible years. Their courses load when they first appear.
-  function journeys({years,together}){
-    if(campaigns.chosen()||together||!rows||!years||years[1]-years[0]>JOURNEYS)return []
+  function journeys({years,together,noRoutes}){
+    if(noRoutes||campaigns.chosen()||together||!rows||!years||years[1]-years[0]>JOURNEYS)return []
     const found=rows.filter(r=>!hidden.has(r.power)&&overlaps(r.years,years))
     for(const row of found)if(!row.path){
       row.path=[]
@@ -73,7 +73,7 @@ export function colonialMap(draw,folder){
   }
   // Trade lanes of the visible years, but of a long view only those still in use at its end.
   // A chosen group of voyages has the map to itself.
-  const lanes=(years,year)=>campaigns.chosen()?[]:map.lanes.filter(l=>!hidden.has(l.power)&&(!years||years[1]-years[0]>60?during(year,l.years):overlaps(l.years,years)))
+  const lanes=({years,noRoutes},year)=>noRoutes||campaigns.chosen()?[]:map.lanes.filter(l=>!hidden.has(l.power)&&(!years||years[1]-years[0]>60?during(year,l.years):overlaps(l.years,years)))
   function explain(year){
     if(!note||noted===year+language)return
     noted=year+language
@@ -97,7 +97,7 @@ export function colonialMap(draw,folder){
       ctx.globalAlpha=solid*.55;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
     }
     const width=Math.max(1,Math.min(2.6,.8+Math.log2(size/3)*.4))
-    for(const l of lanes(years,year)){
+    for(const l of lanes(view,year)){
       if(!seen(l))continue
       tappable(view,l.about,{lines:[l]})
       ctx.beginPath()
@@ -210,7 +210,7 @@ export function colonialMap(draw,folder){
       }
     }
     if(!view.together){
-      for(const l of lanes(years,year)){
+      for(const l of lanes(view,year)){
         if(!seen(l)||writeAlong(ctx,view,taken,trail([l],place,globe,size),l.about,{colour:l.slaves?ink.slave:map.powers[l.power][0]})||size<=4)continue
         ctx.font=beside
         const v=vectors(l,globe),turn=place.turn?.(l),name=t(l.en,l.de),wide=ctx.measureText(name).width

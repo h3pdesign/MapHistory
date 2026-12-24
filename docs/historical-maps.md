@@ -6,13 +6,13 @@ Every drawn map of [History of the World](history-of-the-world.md): what it show
 
 ## Ancient Egypt
 
-**Ancient Egypt** is drawn from open data like the Roman map and appears by itself when you choose **Egypt**. It shows the flood plain, the Nile, about 140 main sites with their ancient names and 400 smaller ones. Zoom in until each pixel covers about a metre to see the ground plans of some 1,460 pyramids, temples, tombs and other structures, among them Giza, Saqqara, Dahshur, Karnak, Luxor and the Theban west bank. The relief along the Nile has cells of about 60 m, and 30 m at the main sites.
+**Ancient Egypt** is drawn from open data like the Roman map and appears by itself when you choose **Egypt**. It shows the flood plain, the Nile, about 140 main sites with their ancient names and 400 smaller ones. Zoom in until each pixel covers about a metre to see the ground plans of some 1,460 pyramids, temples, tombs and other structures, among them Giza, Saqqara, Dahshur, Karnak, Luxor and the Theban west bank. The relief along the Nile has cells of about 60 m, and 30 m at the main sites. The menu **City plans and temples** leads to 15 [city plans](history-of-the-world.md#city-plans) and to 101 smaller sites with their main temple or what is known to have stood there. The card of a place on the map leads there too.
 
 - Monuments, river and lakes: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), through [Overture Maps](https://docs.overturemaps.org/attribution/) 2026-12-16.0, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The adapted files in `public/egypt` are available under the same licence.
 - Smaller sites: [Pleiades datasets 4.1](https://doi.org/10.5281/zenodo.15540082), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The main sites and their ancient names were listed by hand and most positions checked against Pleiades.
 - Flood plain: derived from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) as flat land a few metres above the river. Coast: GSHHG.
 
-The river and the lakes follow their modern course, and the lost branches of the Delta are not drawn. Sites from all periods of ancient Egypt appear together. Temples that were moved for the Aswan High Dam have their ground plans at their present place. Event markers are approximate and can lie some hundred metres from a monument. `scripts/egypt.py` rebuilds the files and `scripts/earth.py` the relief.
+The river and the lakes follow their modern course, and the lost branches of the Delta are not drawn. Sites from all periods of ancient Egypt appear together. Temples that were moved for the Aswan High Dam have their surveyed ground plans at their present place. Event markers are approximate and can lie some hundred metres from a monument. `scripts/egypt.py` rebuilds the files and `scripts/earth.py` the relief.
 
 ## Mesopotamia
 
@@ -479,6 +479,8 @@ Dates before about 320 BCE are debated, above all those of the Buddha. Coasts an
 - `scripts/polar.py` builds the two maps and names its downloads. Events are in `data/chronology-polar.txt`.
 
 ## World Wars
+
+**Routes** beside the heading of the region list hides or shows every campaign, expedition, voyage and trade lane, with its names, in all regions. Roads, aqueducts and front lines stay. Choosing a campaign or an expedition brings the routes back.
 
 **Inventions** in the history panel shows or hides 1,064 inventions on any map. A region with its own map shows those of its area and years. It is on at the start. Choose **Inventions** as the region to see them alone. They run from the wheel to the cloned sheep Dolly, and 768 of them are European from 1700 to 1950. [chronology-inventions.txt](../data/chronology-inventions.txt) holds 969 of them. The other 95 were already in the database and carry the mark `9` as well. Each one names its source, mostly biographies at [Encyclopedia.com](https://www.encyclopedia.com/) (including the Dictionary of Scientific Biography), the [Deutsche Biographie](https://www.deutsche-biographie.de/), the [National Inventors Hall of Fame](https://www.invent.org/), [Treccani](https://www.treccani.it/) and the [Austrian Biographical Lexicon](https://www.biographien.ac.at/). Points mark the town of the invention, first demonstration or workshop, not the building. Many inventions had several fathers. The year is that of the patent, first working example or first use, as the text says.
 
