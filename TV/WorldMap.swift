@@ -9,21 +9,21 @@ struct Chart: Identifiable, Equatable {
     /// Drawn as lines over the relief instead of a scan.
     var vector=false
     static let relief=Chart(id:"",credit:"Natural Earth · MapHistory",name:["Relief only","Nur Relief"])
-    static let all=[relief,
+    static let period=Chart(id:"period",credit:"MapHistory",name:["All maps of the visible years","Alle Karten der sichtbaren Jahre"],vector:true)
+    static let sheets=[
         Chart(id:"roberts1784",credit:"Henry Roberts · 1784",name:["1784 · Roberts","1784 · Roberts"],meridian:150),
         Chart(id:"sharpe1847",credit:"Lowry & Sharpe · 1847",name:["1847 · Lowry & Sharpe","1847 · Lowry & Sharpe"]),
-        Chart(id:"egypt",credit:"© OpenStreetMap · Pleiades",name:["Ancient Egypt","Altes Ägypten"],vector:true),
-        Chart(id:"rome200",credit:"Itiner-e · Pleiades · AWMC",name:["200 · Roman Empire","200 · Römisches Reich"],vector:true),
         Chart(id:"spruner500",credit:"Karl von Spruner",name:["c. 500 · Spruner","ca. 500 · Spruner"],bounds:[-24,25,66,72]),
         Chart(id:"janvier1762",credit:"Jean Janvier · 1762 · David Rumsey Map Collection",name:["1762 · Janvier","1762 · Janvier"],bounds:[-34,28,76,74]),
         Chart(id:"europe1812",credit:"Andriveau-Goujon · David Rumsey Map Collection",name:["1812 · Andriveau-Goujon","1812 · Andriveau-Goujon"],bounds:[-24,28,56,66]),
         Chart(id:"sduk1844",credit:"SDUK · 1844",name:["1844 · SDUK","1844 · SDUK"],bounds:[-34,28,72,74]),
         Chart(id:"rand1912",credit:"Rand McNally · 1912 · Library of Congress",name:["1912 · Rand McNally","1912 · Rand McNally"],bounds:[-34,28,74,74])]
     static func named(_ id:String)->Chart {all.first { $0.id==id } ?? relief}
+    private static let all=[relief,period]+sheets+AtlasData.charts.flatMap(\.charts)
 
     func image(detail:Bool)->UIImage? {
         switch id {
-        case "","egypt","rome200": nil
+        case _ where vector || id.isEmpty: nil
         case "sharpe1847": Bundle.main.path(forResource:id,ofType:"webp").flatMap { UIImage(contentsOfFile:$0) }
         // Keep the sharper sheets within the memory of the smallest Apple TV.
         default: CollectionFiles.image(detail && bounds != nil ? id+"-detail.webp":id+".webp",limit:6144)
@@ -108,6 +108,13 @@ final class WorldCamera {
 
     var target:WorldView {flight?.to ?? view}
     var closest:Double {limit(target.lon,target.lat)}
+    var flying:Bool {flight != nil}
+    /// True while a stick or a journey moves the view from frame to frame.
+    private(set) var steered=false
+    func settle(since before:WorldView) {
+        let now=flight==nil && view != before
+        if now != steered {steered=now}
+    }
     func set(flat:Bool) {view.flat=flat;flight=nil}
     func set(tilt:Double) {view.tilt=tilt}
     func jump(lon:Double,lat:Double,zoom:Double?=nil) {
@@ -171,6 +178,7 @@ struct WorldMap: View {
                 if relief.ready,let dem=Elevation.globe {
                     let projection=WorldProjection(size:geo.size,view:view,gain:gain)
                     WorldMesh(sheet:sheet,relief:relief,version:relief.version,dem:dem,projection:projection,chart:sheet==nil ? .relief:chart,opacity:opacity,tone:tone)
+                    if chart.vector,let picture=DrawnMap.shared.picture(view,flying:camera.flying) {DrawnPicture(picture:picture,projection:projection)}
                     Canvas { ctx,_ in marks(&ctx,projection) }
                         .accessibilityHidden(true)
                         .onChange(of:projection.radius,initial:true) {camera.radius=projection.radius}

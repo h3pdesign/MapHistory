@@ -9,6 +9,7 @@ import {battles,loadBattle} from '../src/battles/index.js'
 import {demCredit} from '../src/export.js'
 import {bases,coarse,fromCatalogue,fromRegister,groups} from '../src/researchData.js'
 import {chart,fill,pValue} from '../src/questionCharts.js'
+import {packMaps} from './tv-maps.mjs'
 
 const out=process.argv[2]
 if(!out)throw Error('Missing TV resources directory')
@@ -55,9 +56,13 @@ for(const sheet of ['spruner500','janvier1762','europe1812','sduk1844','rand1912
 // Relief of the globe, its tiles and the rivers.
 await mkdir(out+'/earth',{recursive:true})
 for(const file of await readdir('public/earth'))await copy('earth/'+file)
-for(const folder of ['rome','egypt']){
-  await mkdir(out+'/'+folder,{recursive:true})
-  for(const file of ['map.json','detail.json'])await copy(folder+'/'+file)
+// The drawn maps, with the code that draws them.
+await packMaps(out)
+await copy('atlas-core.json')
+const others=['earth','research','battles','history','atlas-detail','start','icons']
+for(const {name} of (await readdir('public',{withFileTypes:true})).filter(f=>f.isDirectory()&&!others.includes(f.name))){
+  await mkdir(out+'/'+name,{recursive:true})
+  for(const file of await readdir('public/'+name))if(file.endsWith('.json'))await copy(name+'/'+file)
 }
 const {pages,regions:areas}=await load('public/expeditions/manifest.json')
 const index=(await Promise.all(Array.from({length:pages},(_,i)=>load('public/expeditions/index-'+i+'.json')))).flat()

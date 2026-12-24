@@ -3,8 +3,14 @@ import SwiftUI
 struct BattleInfo: Decodable,Identifiable {
     let id:String
     let year:Int
+    /// Longitude and latitude of the battlefield.
+    let at:[Double]
     let name,date,place,sides,outcome:[String]
     static let all:[BattleInfo]=CollectionFiles.read("battles") ?? []
+    /// The animated battle that an event of History of the World describes. Port of battleOf in src/battles/index.js.
+    static func of(_ event:Event)->BattleInfo? {
+        event.category=="b" ? all.first { $0.year==event.year && hypot(($0.at[0]-event.position.x)*0.65,$0.at[1]-event.position.y)<0.06 }:nil
+    }
 }
 
 struct Battle: Decodable {
@@ -93,7 +99,6 @@ final class BattleModel {
         dem=Elevation("battle-"+info.id,battle.grid)
         camera.open(aspect:1200/battle.height,gain:battle.gain,raised:raised)
         gain=battle.gain
-        if !battle.music {Music.shared.stop()}
     }
     func seek(_ value:Double) {playing=false;original=false;progress=min(end,max(0,value))}
     func step(_ by:Int) {seek(by>0 ? floor(progress)+1:ceil(progress)-1)}
@@ -214,7 +219,7 @@ struct BattleTV: View {
             model.tick(dt,input)
         }
         .onAppear {model.open()}
-        .onDisappear {model.playing=false;Music.shared.stop()}
+        .onDisappear {model.playing=false}
         .onPlayPauseCommand {model.toggle()}
         .task(id:model.battle?.image) {
             image=nil
@@ -581,9 +586,7 @@ private struct BattleDock: View {
                 ProgressView(value:model.progress,total:max(1,model.end)).tint(.accent)
                 Text("\(model.phase+1) / \(battle.phases.count)").font(.small).monospacedDigit()
                 Choice(title:tr("Speed","Tempo"),value:$model.speed,options:[(0.5,"½×"),(1,"1×"),(2,"2×"),(4,"4×")]).frame(width:220)
-                if battle.music {
-                    IconButton(title:tr("Music","Musik")+" · The British Grenadiers",icon:"music.note",on:Music.shared.playing) {Music.shared.toggle()}
-                }
+                MusicButton(tr:tr)
             }
             VStack(alignment:.leading,spacing:8) {
                 Text(tr(phase.time)+" · "+tr(phase.name)).font(.story(32)).lineLimit(1).minimumScaleFactor(0.7)

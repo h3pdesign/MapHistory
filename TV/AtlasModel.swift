@@ -1,29 +1,8 @@
-import AVFoundation
 import SwiftUI
-
-@MainActor @Observable
-final class Music {
-    static let shared=Music()
-    private(set) var playing=false
-    @ObservationIgnored private var player:AVAudioPlayer?
-    func toggle() {
-        if playing {return stop()}
-        player=player ?? (try? AVAudioPlayer(contentsOf:CollectionFiles.url("grenadiers.mp3")))
-        player?.numberOfLoops = -1
-        player?.volume=0.4
-        playing=player?.play() ?? false
-    }
-    func stop() {player?.pause();playing=false}
-}
 
 /// State of History of the World and Discovering the World, which share one map.
 @MainActor @Observable
 final class AtlasModel {
-    struct Area:Identifiable {let id:String;let name:[String];let lon,lat,zoom:Double}
-    static let areas=[
-        Area(id:"E",name:["Egypt","Ägypten"],lon:31,lat:27,zoom:6),Area(id:"G",name:["Greek world","Griechische Welt"],lon:26,lat:37,zoom:5),
-        Area(id:"R",name:["Roman world","Römische Welt"],lon:15,lat:41,zoom:4),Area(id:"M",name:["Mediterranean","Mittelmeer"],lon:19,lat:37,zoom:3.8),
-        Area(id:"V",name:["Viking Age","Wikingerzeit"],lon:5,lat:60,zoom:2.2),Area(id:"U",name:["Europe","Europa"],lon:14,lat:47,zoom:3),Area(id:"A",name:["All regions","Alle Regionen"],lon:20,lat:36,zoom:2)]
     static let periods:[(from:Int,to:Int,name:[String])]=[
         (.min,.max,["All periods","Alle Epochen"]),(-10000,500,["Before 500","Vor 500"]),(500,1492,["500–1491","500–1491"]),(1492,1600,["1492–1599","1492–1599"]),
         (1600,1700,["1600–1699","1600–1699"]),(1700,1800,["1700–1799","1700–1799"]),(1800,1900,["1800–1899","1800–1899"]),(1900,.max,["Since 1900","Ab 1900"])]
@@ -35,14 +14,18 @@ final class AtlasModel {
     var discovery:Bool
     var chart:Chart
     var opacity=0.75
-    /// Egypt and the Roman world open with their map unless another sheet is already on.
+    /// Regions open with their map, or with all maps of the visible years, unless another sheet is already on.
     @ObservationIgnored private var automatic=false
     func choose(chart id:String) {automatic=false;chart = .named(id)}
     private func regionChart() {
-        if let id=["E":"egypt","R":"rome200"][area] {
-            if chart.id.isEmpty || automatic {chart = .named(id);automatic=true}
-        }else if automatic {automatic=false;chart = .relief}
+        // Inventions and naval battles stand on the plain relief, where the routes of centuries would hide them.
+        if area=="9" || area=="n" {
+            if automatic {automatic=false;chart = .relief}
+        }else if chart.id.isEmpty || automatic {chart = .named(AtlasData.area(area)?.map ?? "period");automatic=true}
     }
+    /// Journeys, campaigns and trade on the drawn maps, and their roads.
+    var routes=true
+    var roads=true
     var gain=3.0
     private(set) var failed=false
 
@@ -54,6 +37,7 @@ final class AtlasModel {
         self.chart=chart.isEmpty ? .relief:.named(chart)
         self.area=area
         eventQuery=query
+        if query.isEmpty,let years=AtlasData.area(area)?.years {range=(years[0],years[1]);preset=true}
         regionChart()
     }
     init(journeys:String?) {
@@ -63,18 +47,9 @@ final class AtlasModel {
         tripKind=journeys ?? ""
     }
 
-    /// Boxes with west, south, east, north and their closest zoom. Keep in step with the closeUps in src/maps.
-    private static let closeUps:[(Double,Double,Double,Double,Double)]=[
-        (-10,22.5,45,56,16000),(24.6,21.8,36.2,31.75,16000),(-93,24,-59,50,480),(0,43,24,59.5,480),(-108,24,-74,50,480),(108.2,34,109.6,34.7,16000),(116.2,39.75,116.6,40.05,16000),(116.9,35.5,117.1,35.7,16000),(73,20,124,45,1500),(36.7,29.2,49.6,38.2,16000),
-        (-19,-36,52,23,480),(-11,49.7,2.1,61.1,4000),(-5.5,42,11.5,53,480)
-    ]
-    static func closest(_ lon:Double,_ lat:Double)->Double {
-        let x=remainder(lon,360)
-        return closeUps.first { x>$0.0 && x<$0.2 && lat>$0.1 && lat<$0.3 }?.4 ?? 240
-    }
-
     func start() {
-        camera.limit={ [weak self] lon,lat in self?.discovery==true ? 80:Self.closest(lon,lat) }
+        DrawnMap.shared.act={ [weak self] in self?.act($0) }
+        camera.limit={ [weak self] lon,lat in self?.discovery==true ? 80:AtlasData.closest(lon,lat) }
         guard events.isEmpty,!failed else {return}
         do {
             events=try Archive.events()
@@ -95,10 +70,25 @@ final class AtlasModel {
 
     // History ----------------------------------------------------------------
     @ObservationIgnored private var events:[Event]=[]
-    var area="E" {didSet {if area != oldValue {range=nil;closeEvent();filterEvents();regionChart();home()}}}
+    var area="A" {didSet {if area != oldValue {openArea()}}}
+    /// True while the visible years are those with which the region opened.
+    @ObservationIgnored private var preset=false
+    private func openArea() {
+        closeEvent()
+        // Years of the person's own choice stay in the view of all regions.
+        if area != "A" || preset || range==nil {
+            range=AtlasData.area(area)?.years.map { ($0[0],$0[1]) }
+            preset=range != nil
+        }
+        filterEvents();regionChart();home()
+    }
+    var inventions=true {didSet {closeEvent();filterEvents()}}
     var kind="" {didSet {closeEvent();filterEvents()}}
     var highlights=false {didSet {closeEvent();filterEvents()}}
-    var eventQuery="" {didSet {if eventQuery != oldValue {closeEvent();filterEvents()}}}
+    var eventQuery="" {didSet {if eventQuery != oldValue {
+        if preset {range=nil;preset=false}
+        closeEvent();filterEvents()
+    }}}
     private(set) var range:(Int,Int)?
     private(set) var scope:[Event]=[]
     private(set) var rows:[Event]=[]
@@ -116,12 +106,17 @@ final class AtlasModel {
 
     func home(jump:Bool=false) {
         if discovery {return overview()}
-        guard let a=Self.areas.first(where:{ $0.id==area }) else {return}
-        if jump {camera.jump(lon:a.lon,lat:a.lat,zoom:a.zoom)} else {camera.fly(lon:a.lon,lat:a.lat,zoom:a.zoom)}
+        guard let v=AtlasData.area(area)?.view else {return}
+        if jump {camera.jump(lon:v[0],lat:v[1],zoom:v[2])} else {camera.fly(lon:v[0],lat:v[1],zoom:v[2])}
     }
     private func filterEvents() {
         playing=false
-        scope=events.filter { (area=="A" || $0.groups.contains(area)) && (kind.isEmpty || $0.category==kind) && (!highlights || $0.importance==2) && Archive.matches($0.terms,eventQuery) }
+        let region=AtlasData.area(area),layer=inventions || area=="9"
+        scope=events.filter { event in
+            let invention=event.groups.contains("9")
+            return (area=="A" || event.groups.contains(area) || invention && region?.covers(event)==true) && (layer || !invention) &&
+                (kind.isEmpty || event.category==kind || kind=="b" && event.category=="w") && (!highlights || event.importance==2) && Archive.matches(event.terms,eventQuery)
+        }
         if let r=range,scope.isEmpty || r.1<extent.0 || r.0>extent.1 {range=nil}
         slice()
     }
@@ -143,11 +138,49 @@ final class AtlasModel {
         let from=max(0,min(1000-size,centre-size/2+by*(b-a)))
         let low=x.invert(from),high=x.invert(from+size)
         range=low<=extent.0 && high>=extent.1 || high<=low ? nil:(low==0 ? 1:low,high==0 ? -1:high)
+        preset=false
         slice()
     }
-    func allYears() {range=nil;slice()}
+    func allYears() {range=nil;preset=false;slice()}
+    /// Counts the changes of the years that came from the buttons of a map.
+    private(set) var heard=0
+    private func act(_ m:MapMessage) {
+        if let count=m.heard {
+            heard=count
+            playing=false
+            range=m.years.flatMap { $0.count==2 ? ($0[0],$0[1]):nil }
+            preset=false
+            slice()
+        }
+        if m.routes==true {routes=true}
+        if m.roads==true {roads=true}
+        if let c=m.camera,c.count==3 {camera.fly(lon:c[0],lat:c[1],zoom:c[2])}
+        if m.home==true {home()}
+        if let id=m.area,!discovery {area=id}
+        if let id=m.follow,let trip=expeditions.first(where:{ $0.id==id }) {play([trip])}
+    }
+
+    /// What the engine should draw. A flight asks for its end, so that the picture is there on arrival.
+    func frame(size:CGSize,scale:Double,german:Bool,events:(WorldProjection)->[MapFrame.Box])->MapFrame? {
+        guard chart.vector,size.width>0 else {return nil}
+        let k=DrawnPicture.points,view=camera.target,moving=camera.steered
+        let p=WorldProjection(size:size,view:view,gain:gain),room=moving ? 1.25:1
+        var f=MapFrame(chart:chart.id,area:area,german:german,globe:!view.flat,lon:view.lon,lat:view.lat,tilt:view.flat ? view.tilt*Double.pi/180:0,zoom:view.zoom)
+        f.width=(size.width*room/k).rounded();f.height=(size.height*room/k).rounded()
+        f.scale=p.radius/k;f.density=k*scale/room
+        f.alpha=opacity;f.river=BattleTone.river ?? "#2f7480"
+        f.history = !discovery
+        f.years=[span.0,span.1];f.extent=[extent.0,extent.1];f.heard=heard
+        f.routes=routes;f.roads=roads;f.moving=moving
+        if !discovery {
+            let dx=(f.width-size.width/k)/2,dy=(f.height-size.height/k)/2
+            f.boxes=events(p).map { MapFrame.Box(left:$0.left/k+dx,top:$0.top/k+dy,right:$0.right/k+dx,bottom:$0.bottom/k+dy,text:$0.text) }
+        }
+        return f
+    }
 
     func choose(_ event:Event,near:[Event]?=nil,centre:Bool=true) {
+        DrawnMap.shared.closeCard()
         selected=event
         group=near ?? rows.filter { $0.position==event.position }
         if event.route.isEmpty {
@@ -156,7 +189,7 @@ final class AtlasModel {
             shown=[route];excluded=[];trail=true
         }
         guard centre else {return}
-        let zoom=event.category=="x" ? 1.7:max(4,Self.areas.first { $0.id==area }?.zoom ?? 4)
+        let zoom=event.category=="x" ? 1.7:max(4,AtlasData.area(area)?.view[2] ?? 4)
         camera.fly(lon:event.position.x,lat:event.position.y,zoom:zoom)
     }
     func closeEvent() {
@@ -286,7 +319,6 @@ final class AtlasModel {
         guard tour != nil else {return}
         tour=nil
         playing=false
-        Music.shared.stop()
         if fromHistory {
             fromHistory=false;discovery=false
             if let selected {choose(selected)}
@@ -313,6 +345,8 @@ final class AtlasModel {
         }
     }
     func tick(_ dt:Double,_ input:PadInput) {
+        let before=camera.view
+        defer {camera.settle(since:before)}
         if input.step != 0 {step(input.step)}
         if input.move != .zero,tour != nil,follow {follow=false}
         if playing {
@@ -361,7 +395,7 @@ final class AtlasModel {
         // Open a large group on the map first. Places that never separate go to the card.
         if best.items.count>12 {
             let (point,angle)=best.spread,zoom=projection.view.zoom
-            let closer=min(Self.closest(point.x,point.y)*2/3,zoom*max(1.8,min(6,0.34*min(projection.size.width,projection.size.height)/max(1e-6,angle*projection.radius))))
+            let closer=min(AtlasData.closest(point.x,point.y)*2/3,zoom*max(1.8,min(6,0.34*min(projection.size.width,projection.size.height)/max(1e-6,angle*projection.radius))))
             if angle*projection.radius*closer/zoom>90 {
                 camera.fly(lon:point.x,lat:point.y,zoom:closer)
                 return true

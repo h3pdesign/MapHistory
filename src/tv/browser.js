@@ -1,0 +1,134 @@
+// The parts of a browser that the drawn maps use, for the Apple TV app. It runs src/tv/maps.js in JavaScriptCore,
+// which has no page, no canvas and no network. TV/MapEngine.swift provides `native`. Import this file first.
+import {Canvas,Path} from './canvas.js'
+
+const native=globalThis.native
+// Tells when the elements changed, so that the app shows them anew.
+let changed=()=>{}
+export const onChange=run=>{changed=run}
+export const pressable=new Map()
+let count=0
+
+class Style{
+  setProperty(name,value){this[name]=value;changed()}
+}
+class Element{
+  constructor(tag){
+    this.tagName=tag
+    this.childNodes=[]
+    this.parent=null
+    this.style=new Style()
+    this.dataset={}
+    this.attributes={}
+    this.className=''
+    this.key=++count
+  }
+  get children(){return this.childNodes.filter(n=>n instanceof Element)}
+  get childElementCount(){return this.children.length}
+  get firstElementChild(){return this.children[0]||null}
+  get isConnected(){return this.rooted===true||!!this.parent?.isConnected}
+  get textContent(){return this.childNodes.map(n=>typeof n==='string'?n:n.textContent).join('')}
+  set textContent(text){this.replaceChildren(...text===''||text==null?[]:[String(text)])}
+  take(nodes){
+    return nodes.flat().map(node=>{
+      if(!(node instanceof Element))return String(node)
+      node.remove()
+      node.parent=this
+      return node
+    })
+  }
+  append(...nodes){this.childNodes.push(...this.take(nodes));changed()}
+  prepend(...nodes){this.childNodes.unshift(...this.take(nodes));changed()}
+  before(...nodes){
+    const home=this.parent
+    if(!home)return
+    const added=home.take(nodes)
+    home.childNodes.splice(home.childNodes.indexOf(this),0,...added)
+    changed()
+  }
+  replaceChildren(...nodes){
+    for(const node of this.childNodes)if(node instanceof Element)node.parent=null
+    this.childNodes=[]
+    this.append(...nodes)
+  }
+  remove(){
+    if(!this.parent)return
+    this.parent.childNodes=this.parent.childNodes.filter(n=>n!==this)
+    this.parent=null
+    changed()
+  }
+  setAttribute(name,value){this.attributes[name]=String(value);changed()}
+  getAttribute(name){return this.attributes[name]??null}
+  // Only the forms in use: a class, or the name of an element.
+  querySelector(wanted){
+    for(const child of this.children){
+      if(wanted[0]==='.'?child.className.split(' ').includes(wanted.slice(1)):child.tagName===wanted)return child
+      const deeper=child.querySelector(wanted)
+      if(deeper)return deeper
+    }
+    return null
+  }
+}
+// What the app shows of an element. Symbols from the icon set have no use there.
+export function describe(node){
+  if(typeof node==='string')return {tag:'text',text:node}
+  if(node.hidden||node.tagName==='svg')return null
+  const {tagName:tag,className,attributes}=node,run=node.onclick||tag==='summary'
+  const out={tag,kind:className||undefined,on:attributes['aria-pressed']==='true'||undefined,tone:node.style['--tone']}
+  if(run){out.press=node.key;pressable.set(node.key,node)}
+  if(node.canvas)return {...out,image:node.canvas.id}
+  if(tag==='details'&&!node.open){const head=node.querySelector('summary');out.parts=[describe(head)]}
+  else out.parts=node.childNodes.map(describe).filter(Boolean)
+  if(tag==='details')out.on=!!node.open
+  if(out.parts.length===1&&out.parts[0].tag==='text'){out.text=out.parts[0].text;delete out.parts}
+  return out
+}
+export function press(key){
+  const node=pressable.get(key)
+  if(!node)return
+  if(node.tagName==='summary'){
+    const part=node.parent
+    part.open=!part.open
+    changed()
+    return part.ontoggle?.()
+  }
+  node.onclick({preventDefault(){}})
+}
+
+const make=tag=>{
+  const node=new Element(tag)
+  if(tag==='canvas'){
+    const canvas=node.canvas=new Canvas()
+    for(const side of ['width','height'])Object.defineProperty(node,side,{get:()=>canvas[side],set(v){canvas[side]=v}})
+    node.getContext=()=>canvas.getContext()
+  }
+  return node
+}
+const window=globalThis
+Object.assign(globalThis,{
+  window,Path2D:Path,Element,
+  document:{createElement:make,createElementNS:(_,tag)=>make(tag),documentElement:make('html'),body:make('body')},
+  navigator:{language:'en'},location:{hash:'',search:''},
+  addEventListener(){},removeEventListener(){},
+  matchMedia:()=>({matches:false,addEventListener(){}})
+})
+globalThis.URL??=class{
+  constructor(text){this.href=text;this.hostname=this.host=text.match(/^\w+:\/\/([^/?#]*)/)[1]}
+}
+globalThis.performance??={now:()=>Date.now()}
+// JavaScriptCore has a console that nobody reads.
+globalThis.console={log(){},warn(){},error:(...all)=>native.log(all.map(e=>e?.stack?e+'\n'+e.stack:String(e)).join(' '))}
+const waiting=new Map()
+let timers=0
+globalThis.setTimeout=(run,ms=0)=>{waiting.set(++timers,run);native.after(timers,ms);return timers}
+globalThis.clearTimeout=id=>{waiting.delete(id)}
+export function ring(id){
+  const run=waiting.get(id)
+  waiting.delete(id)
+  run?.()
+}
+// Every file is in the app.
+globalThis.fetch=file=>{
+  const text=native.read(String(file).replace(/^\.\//,''))
+  return Promise.resolve({ok:text!=null,status:text==null?404:200,json:async()=>JSON.parse(text),text:async()=>text})
+}

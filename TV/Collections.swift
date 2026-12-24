@@ -58,11 +58,12 @@ struct Section: Identifiable {
     @MainActor private static var history:Section {
         let sheets:[(String,[String])]=[("spruner500",["Map c. 500","Karte ca. 500"]),("janvier1762",["Map 1762","Karte 1762"]),("europe1812",["Map 1812","Karte 1812"]),
                                         ("sduk1844",["Map 1844","Karte 1844"]),("rand1912",["Map 1912","Karte 1912"])]
-        let regions=AtlasModel.areas.map { Entry(title:$0.name,route:.history(area:$0.id)) }
+        // The wide regions first, then a choice from each period. The rest is in the list of regions.
+        let regions=(AtlasData.groups[0].areas+["E","R","G","V"].compactMap(AtlasData.area)).map { Entry(title:$0.name,route:.history(area:$0.id)) }
         let maps=sheets.map { Entry(title:$0.1,route:.history(area:"U",chart:$0.0)) }
         return Section(id:"history",title:["History of the World","Weltgeschichte"],
                        text:["Battles, politics, nature, inventions, people and culture on a globe with a timeline.","Schlachten, Politik, Natur, Erfindungen, Menschen und Kultur auf einem Globus mit Zeitleiste."],
-                       route:.history(area:"E"),entries:regions+maps)
+                       route:.history(area:"A"),entries:regions+maps)
     }
     @MainActor private static var expeditions:Section {
         let journeys=[Entry(title:["Cook and Forster","Cook und Forster"],route:.expeditions(nil)),Entry(title:["All expeditions","Alle Expeditionen"],route:.expeditions(""))]
@@ -160,6 +161,7 @@ private struct StartHeader: View {
             HStack(spacing:16) {
                 Text("MapHistory").font(.system(size:32,weight:.bold))
                 Spacer()
+                MusicButton(tr:tr,wide:true)
                 Button(de ? "English":"Deutsch") {de.toggle()}.buttonStyle(.tv)
                 Button(tr("Sources","Quellen")) {credits=true}.buttonStyle(.tv)
             }.focusSection()
