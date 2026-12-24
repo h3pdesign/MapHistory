@@ -1,0 +1,112 @@
+# Journeys and campaigns of French history that have no other map, 752 to 1944. The format is described in scripts/campaigns.py.
+# Places are towns and battlefields named in the accounts listed in the README. The lines between them are
+# schematic. The wars of Clovis, Louis XIV, the Revolution, Napoleon and the world wars are in files of their own.
+title | Journeys and campaigns | Reisen und Feldzüge
+side F | #1d4f9e | French crown and Republic | Französische Krone und Republik
+side E | #b3261e | England and allies | England und Verbündete
+side H | #353b45 | Emperor, Germans and Austrians | Kaiser, Deutsche und Österreicher
+side C | #8a5a00 | Crusaders of Simon de Montfort | Kreuzfahrer Simons von Montfort
+side T | #6a3d9a | Toulouse and Aragon | Toulouse und Aragón
+side B | #a06a00 | Burgundy | Burgund
+side P | #2c7a47 | Huguenots | Hugenotten
+side L | #7d2f55 | Catholic League and Spain | Katholische Liga und Spanien
+side A | #2f7f86 | Algerians, Mexicans and other opponents | Algerier, Mexikaner und andere Gegner
+
+= pepin | 752-768 | 4.6,45.5,13 | 752 Pepin the Short | 752 Pippin der Jüngere
+F a 752-759 | Septimania | Septimanien | 752–759 | 752–759 | Lyon 4.835,45.758; Nîmes 4.36,43.837; Béziers 3.211,43.341; Narbonne 3.004,43.184
+F a 755 | To Pavia against the Lombards | Gegen die Langobarden nach Pavia | 755 | 755 | Saint-Denis 2.36,48.936; Lyon 4.835,45.758; Saint-Jean-de-Maurienne 6.346,45.276; Mont Cenis 6.901,45.26; Susa 7.045,45.137; Pavia 9.158,45.185
+F a 760-768 | Conquest of Aquitaine | Eroberung Aquitaniens | 760–768 | 760–768 | Orléans 1.909,47.903; Bourges 2.399,47.081; Clermont 3.087,45.777; Limoges 1.261,45.834; Périgueux 0.718,45.184; Saintes -0.633,45.746
+
+= normandy1204 | 1202-1206 | 0.9,48.4,26 | 1204 Normandy and Anjou | 1204 Normandie und Anjou
+F a 1203-1204 | Philip II | Philipp II. | September 1203–June 1204 | September 1203–Juni 1204 | Paris 2.349,48.853; Château Gaillard 1.403,49.238; Argentan -0.02,48.744; Falaise -0.198,48.893; Caen -0.371,49.183; Rouen 1.099,49.443
+F a 1204 | Bretons to Caen | Bretonen nach Caen | May 1204 | Mai 1204 | Rennes -1.678,48.117; Mont-Saint-Michel -1.511,48.636; Avranches -1.356,48.684; Caen -0.371,49.183
+F a 1204-1205 | To the Loire and Poitou | An die Loire und ins Poitou | August 1204–June 1205 | August 1204–Juni 1205 | Rouen 1.099,49.443; Tours 0.685,47.394; Poitiers 0.34,46.58; Loches 0.997,47.129; Chinon 0.241,47.168
+E r 1203 | John leaves Normandy | Johann verlässt die Normandie | December 1203 | Dezember 1203 | Rouen 1.099,49.443; Barfleur -1.264,49.67; Portsmouth -1.091,50.8
+
+= albigensian | 1209-1244 | 2,43.4,42 | 1209 Albigensian Crusade | 1209 Albigenserkreuzzug
+C a 1209 | To Béziers and Carcassonne | Nach Béziers und Carcassonne | June–August 1209 | Juni–August 1209 | Lyon 4.835,45.758; Montélimar 4.751,44.558; Montpellier 3.877,43.611; Béziers 3.211,43.341; Carcassonne 2.364,43.206
+C a 1210-1211 | Simon de Montfort | Simon von Montfort | June 1210–June 1211 | Juni 1210–Juni 1211 | Carcassonne 2.364,43.206; Minerve 2.746,43.354; Termes 2.559,43.002; Lavaur 1.82,43.7; Toulouse 1.444,43.605
+C a 1213 | To Muret | Nach Muret | September 1213 | September 1213 | Fanjeaux 2.033,43.187; Saverdun 1.575,43.235; Muret 1.326,43.461
+T a 1213 | Peter II of Aragon | Peter II. von Aragón | August–September 1213 | August–September 1213 | Lleida 0.627,41.617; Benasque 0.523,42.605; Saint-Gaudens 0.724,43.108; Muret 1.326,43.461
+F a 1226 | Louis VIII | Ludwig VIII. | June–November 1226 | Juni–November 1226 | Lyon 4.835,45.758; Avignon 4.806,43.949; Béziers 3.211,43.341; Carcassonne 2.364,43.206; Pamiers 1.611,43.116; Toulouse 1.444,43.605; Albi 2.148,43.929; Montpensier 3.219,46.04
+F a 1243-1244 | Montségur | Montségur | May 1243–March 1244 | Mai 1243–März 1244 | Carcassonne 2.364,43.206; Montségur 1.833,42.876
+
+= bouvines | 1214 | 1.9,48.8,20 | 1214 Bouvines | 1214 Bouvines
+F a | Philip II | Philipp II. | July 1214 | Juli 1214 | Péronne 2.933,49.929; Douai 3.081,50.371; Tournai 3.389,50.606; Bouvines 3.187,50.579
+H a | Emperor Otto IV | Kaiser Otto IV. | July 1214 | Juli 1214 | Aachen 6.084,50.775; Nivelles 4.329,50.598; Valenciennes 3.523,50.358; Mortagne 3.456,50.503; Bouvines 3.187,50.579
+E a | John of England | Johann von England | February–July 1214 | Februar–Juli 1214 | La Rochelle -1.151,46.16; Limoges 1.261,45.834; Ancenis -1.177,47.366; Angers -0.563,47.471; La Roche-aux-Moines -0.67,47.386
+F a | Prince Louis | Prinz Ludwig | July 1214 | Juli 1214 | Chinon 0.241,47.168; La Roche-aux-Moines -0.67,47.386
+
+= louis9 | 1248-1254 | 18.5,38.5,8 | 1248 Crusade to Egypt | 1248 Kreuzzug nach Ägypten
+F s 1248-1249 | Louis IX to Egypt | Ludwig IX. nach Ägypten | August 1248–June 1249 | August 1248–Juni 1249 | Aigues-Mortes 4.191,43.567; South of Sardinia 9,38.5; South of Sicily 14.5,36.3; South of Crete 25,34.5; Limassol 33.045,34.67; Damietta 31.86,31.53
+F a 1249-1250 | Along the Nile | Am Nil entlang | November 1249–February 1250 | November 1249–Februar 1250 | Damietta 31.815,31.417; Fariskur 31.715,31.33; Mansura 31.38,31.036
+F s 1250-1254 | To Acre and home | Nach Akko und zurück | May 1250–July 1254 | Mai 1250–Juli 1254 | Damietta 31.86,31.53; Acre 35.069,32.928; South of Cyprus 33,34.2; South of Crete 25,34.4; Lampedusa 12.6,35.4; West of Sardinia 7.5,39.8; Hyères 6.13,43.08
+
+= tunis1270 | 1270 | 8,40,17 | 1270 Crusade to Tunis | 1270 Kreuzzug nach Tunis
+F s | Louis IX | Ludwig IX. | July 1270 | Juli 1270 | Aigues-Mortes 4.191,43.567; Cagliari 9.115,39.2; Carthage 10.33,36.853
+F s | The army returns by Sicily | Rückkehr über Sizilien | November 1270 | November 1270 | Carthage 10.33,36.853; Trapani 12.51,38.017
+
+= burgundy1477 | 1474-1477 | 6.2,48,24 | 1476 Charles the Bold | 1476 Karl der Kühne
+B a 1476 | To Grandson and Murten | Nach Grandson und Murten | February–June 1476 | Februar–Juni 1476 | Nancy 6.184,48.692; Besançon 6.024,47.238; Jougne 6.388,46.763; Grandson 6.646,46.809; Lausanne 6.633,46.52; Murten 7.117,46.928
+B a 1476-1477 | To Nancy | Nach Nancy | October 1476–January 1477 | Oktober 1476–Januar 1477 | Morges 6.498,46.511; Gex 6.058,46.333; Besançon 6.024,47.238; Toul 5.892,48.675; Nancy 6.184,48.692
+F a 1477 | Louis XI takes the duchy and Artois | Ludwig XI. nimmt Herzogtum und Artois | January–May 1477 | Januar–Mai 1477 | Tours 0.685,47.394; Paris 2.349,48.853; Péronne 2.933,49.929; Arras 2.777,50.291
+
+= metz1552 | 1552-1558 | 4.6,49.8,26 | 1552 Metz and Calais | 1552 Metz und Calais
+F a 1552 | Henry II to the Rhine | Heinrich II. an den Rhein | April–May 1552 | April–Mai 1552 | Châlons 4.363,48.957; Toul 5.892,48.675; Metz 6.176,49.119; Saverne 7.362,48.742; Wissembourg 7.944,49.037; Verdun 5.383,49.16
+H a 1552-1553 | Charles V besieges Metz | Karl V. belagert Metz | September 1552–January 1553 | September 1552–Januar 1553 | Strasbourg 7.752,48.573; Landau 8.118,49.199; Metz 6.176,49.119
+L a 1557 | Saint-Quentin | Saint-Quentin | July–August 1557 | Juli–August 1557 | Brussels 4.352,50.85; Givet 4.824,50.138; Rocroi 4.522,49.925; Guise 3.628,49.9; Saint-Quentin 3.287,49.848
+F a 1557-1558 | Guise takes Calais | Guise nimmt Calais | December 1557–January 1558 | Dezember 1557–Januar 1558 | Compiègne 2.826,49.418; Boulogne 1.615,50.726; Calais 1.859,50.951; Guînes 1.871,50.868
+
+= coligny | 1569-1570 | 1.9,45.4,15 | 1569 Coligny’s march | 1569 Colignys Marsch
+F a 1569 | Duke of Anjou | Herzog von Anjou | March–October 1569 | März–Oktober 1569 | Châteauneuf -0.056,45.599; Jarnac -0.174,45.681; Loudun 0.083,47.01; Moncontour -0.013,46.882; Saint-Jean-d’Angély -0.52,45.943
+P a 1569-1570 | Admiral Coligny through the south | Admiral Coligny durch den Süden | October 1569–June 1570 | Oktober 1569–Juni 1570 | Moncontour -0.013,46.882; Niort -0.465,46.324; Saintes -0.633,45.746; Montauban 1.355,44.018; Toulouse 1.444,43.605; Carcassonne 2.364,43.206; Nîmes 4.36,43.837; Saint-Étienne 4.387,45.44; Arnay-le-Duc 4.486,47.133; La Charité 3.019,47.177
+
+= henri4 | 1589-1594 | 1.6,49,28 | 1589 Henry IV | 1589 Heinrich IV.
+P a 1589 | To Arques | Nach Arques | August–September 1589 | August–September 1589 | Saint-Cloud 2.219,48.843; Compiègne 2.826,49.418; Rouen 1.099,49.443; Dieppe 1.078,49.923; Arques 1.13,49.881
+P a 1589-1590 | Paris, the Loire and Ivry | Paris, die Loire und Ivry | October 1589–March 1590 | Oktober 1589–März 1590 | Dieppe 1.078,49.923; Paris 2.349,48.853; Tours 0.685,47.394; Le Mans 0.2,48.006; Falaise -0.198,48.893; Dreux 1.366,48.737; Ivry 1.459,48.884
+P a 1590 | Siege of Paris | Belagerung von Paris | April–August 1590 | April–August 1590 | Ivry 1.459,48.884; Mantes 1.717,48.99; Corbeil 2.482,48.614; Paris 2.349,48.853
+L a 1589 | Duke of Mayenne | Herzog von Mayenne | September 1589 | September 1589 | Paris 2.349,48.853; Mantes 1.717,48.99; Eu 1.42,50.048; Arques 1.13,49.881
+L a 1590 | Parma relieves Paris | Parma entsetzt Paris | August–September 1590 | August–September 1590 | Valenciennes 3.523,50.358; Laon 3.624,49.564; Meaux 2.879,48.96; Lagny 2.713,48.878
+P a 1594 | Coronation and entry into Paris | Krönung und Einzug in Paris | February–March 1594 | Februar–März 1594 | Chartres 1.489,48.444; Senlis 2.586,49.207; Paris 2.349,48.853
+
+= fontenoy | 1744-1748 | 4.2,50.9,50 | 1745 Fontenoy | 1745 Fontenoy
+F a 1745 | Maurice de Saxe | Moritz von Sachsen | April–August 1745 | April–August 1745 | Maubeuge 3.973,50.278; Tournai 3.389,50.606; Ghent 3.717,51.054; Ostend 2.912,51.23
+E a 1745 | Duke of Cumberland | Herzog von Cumberland | May 1745 | Mai 1745 | Brussels 4.352,50.85; Soignies 4.071,50.579; Leuze 3.619,50.599; Fontenoy 3.478,50.57
+F a 1746-1748 | Brabant and the Meuse | Brabant und die Maas | January 1746–May 1748 | Januar 1746–Mai 1748 | Ghent 3.717,51.054; Brussels 4.352,50.85; Antwerp 4.402,51.219; Rocourt 5.547,50.674; Lauffeld 5.62,50.833; Maastricht 5.69,50.851
+
+= algeria | 1830-1847 | 3.2,38.6,17 | 1830 Algeria | 1830 Algerien
+F s 1830 | Fleet to Algiers | Flotte nach Algier | May–June 1830 | Mai–Juni 1830 | Toulon 5.93,43.1; Palma 2.6,39.5; Sidi Ferruch 2.848,36.763
+F a 1830 | Algiers | Algier | June–July 1830 | Juni–Juli 1830 | Sidi Ferruch 2.848,36.763; Staoueli 2.887,36.751; Algiers 3.059,36.773
+F a 1837 | Constantine | Constantine | October 1837 | Oktober 1837 | Annaba 7.767,36.9; Guelma 7.426,36.462; Constantine 6.614,36.365
+A r 1843-1847 | Abd el-Kader | Abd el-Kader | May 1843–December 1847 | Mai 1843–Dezember 1847 | Mascara 0.14,35.396; Taguin 2.6,35.2; Oujda -1.908,34.681; Sidi Brahim -1.74,35.03
+
+= italy1859 | 1859 | 8.9,45.4,30 | 1859 Italy | 1859 Italien
+F s | Guard and Napoleon III to Genoa | Garde und Napoleon III. nach Genua | May 1859 | Mai 1859 | Marseille 5.365,43.295; South of Hyères 6.5,42.95; Genoa 8.93,44.4
+F a | Across the Mont Cenis | Über den Mont Cenis | April–May 1859 | April–Mai 1859 | Chambéry 5.918,45.565; Mont Cenis 6.901,45.26; Turin 7.687,45.07; Alessandria 8.615,44.913
+F a | Magenta and Solferino | Magenta und Solferino | May–June 1859 | Mai–Juni 1859 | Alessandria 8.615,44.913; Casale 8.452,45.133; Novara 8.622,45.446; Magenta 8.883,45.465; Milan 9.19,45.464; Brescia 10.22,45.539; Solferino 10.565,45.369
+H r | Austrians to the Quadrilateral | Österreicher ins Festungsviereck | June 1859 | Juni 1859 | Magenta 8.883,45.465; Lodi 9.503,45.314; Cremona 10.024,45.133; Solferino 10.565,45.369; Verona 10.992,45.438
+
+= mexico | 1862-1867 | -97.6,19.6,16 | 1862 Mexico | 1862 Mexiko
+F a 1862 | Lorencez to Puebla | Lorencez nach Puebla | April–May 1862 | April–Mai 1862 | Veracruz -96.134,19.2; Córdoba -96.93,18.894; Orizaba -97.1,18.85; Puebla -98.198,19.043
+F a 1863 | Forey to Mexico City | Forey nach Mexiko-Stadt | February–June 1863 | Februar–Juni 1863 | Orizaba -97.1,18.85; Puebla -98.198,19.043; Mexico City -99.133,19.433
+A r 1863 | Juárez to the north | Juárez nach Norden | May–June 1863 | Mai–Juni 1863 | Mexico City -99.133,19.433; Querétaro -100.392,20.588; San Luis Potosí -100.976,22.152
+
+= war1870 | 1870-1871 | 4.2,48.8,17 | 1870 War with Germany | 1870 Deutsch-Französischer Krieg
+H a 1870 | First and Second Armies | 1. und 2. Armee | August 1870 | August 1870 | Saarbrücken 6.997,49.234; Spicheren 6.968,49.195; Pont-à-Mousson 6.054,48.905; Mars-la-Tour 5.888,49.099; Gravelotte 6.029,49.11
+H a 1870 | Third Army to Sedan and Paris | 3. Armee nach Sedan und Paris | August–September 1870 | August–September 1870 | Landau 8.118,49.199; Wissembourg 7.944,49.037; Wörth 7.745,48.94; Nancy 6.184,48.692; Bar-le-Duc 5.161,48.773; Sedan 4.94,49.702; Reims 4.032,49.258; Versailles 2.13,48.805
+F a 1870 | MacMahon to Sedan | MacMahon nach Sedan | August–September 1870 | August–September 1870 | Châlons 4.363,48.957; Reims 4.032,49.258; Rethel 4.366,49.51; Beaumont 5.056,49.537; Sedan 4.94,49.702
+F r 1870 | Bazaine shut in Metz | Bazaine in Metz eingeschlossen | August–October 1870 | August–Oktober 1870 | Forbach 6.9,49.189; Borny 6.23,49.11; Metz 6.176,49.119
+F l 1870 | Gambetta’s balloon | Gambettas Ballon | 7 October 1870 | 7. Oktober 1870 | Paris 2.343,48.887; Épineuse 2.548,49.393
+F a 1870-1871 | Armies of the Loire | Loire-Armeen | November 1870–January 1871 | November 1870–Januar 1871 | Blois 1.335,47.586; Coulmiers 1.665,47.932; Loigny 1.734,48.12; Vendôme 1.066,47.793; Le Mans 0.2,48.006; Laval -0.77,48.073
+H a 1870-1871 | Frederick Charles to Le Mans | Friedrich Karl nach Le Mans | November 1870–January 1871 | November 1870–Januar 1871 | Metz 6.176,49.119; Troyes 4.074,48.297; Pithiviers 2.252,48.172; Orléans 1.909,47.903; Le Mans 0.2,48.006
+F a 1871 | Bourbaki to Switzerland | Bourbaki in die Schweiz | January–February 1871 | Januar–Februar 1871 | Bourges 2.399,47.081; Dijon 5.042,47.322; Villersexel 6.432,47.55; Héricourt 6.76,47.577; Besançon 6.024,47.238; Pontarlier 6.355,46.904; Les Verrières 6.48,46.905
+
+= fashoda | 1896-1899 | 28,7,6 | 1898 Marchand to Fashoda | 1898 Marchand nach Faschoda
+F j | Captain Marchand across Africa | Hauptmann Marchand quer durch Afrika | July 1896–May 1899 | Juli 1896–Mai 1899 | Loango 11.83,-4.65; Brazzaville 15.28,-4.27; Bangui 18.56,4.36; Tamboura 27.47,5.6; Wau 28,7.7; Fashoda 32.05,9.886; Nasir 33.07,8.61; Gore 35.53,8.15; Addis Ababa 38.75,9.03; Djibouti 43.15,11.59
+E a 1898 | Kitchener up the Nile | Kitchener den Nil hinauf | September 1898 | September 1898 | Omdurman 32.48,15.65; Kosti 32.66,13.16; Fashoda 32.05,9.886
+
+= leclerc | 1940-1944 | 12,34,5 | 1940 Leclerc and the Free French | 1940 Leclerc und die Freien Franzosen
+F a 1940-1941 | Cameroon, Chad and Kufra | Kamerun, Tschad und Kufra | August 1940–March 1941 | August 1940–März 1941 | Douala 9.7,4.05; Fort-Lamy 15.045,12.11; Faya 19.11,17.93; Kufra 23.31,24.18
+F a 1942-1943 | Through the Fezzan to Tunisia | Durch den Fessan nach Tunesien | December 1942–May 1943 | Dezember 1942–Mai 1943 | Fort-Lamy 15.045,12.11; Zouar 16.53,20.45; Sabha 14.43,27.04; Tripoli 13.18,32.88; Ksar Ghilane 9.64,32.99; Tunis 10.18,36.8
+F a 1944 | From Normandy to Paris and Strasbourg | Von der Normandie nach Paris und Straßburg | August–November 1944 | August–November 1944 | Saint-Martin-de-Varreville -1.23,49.43; Alençon 0.09,48.43; Rambouillet 1.829,48.644; Paris 2.349,48.853; Dompaire 6.22,48.22; Baccarat 6.74,48.45; Saverne 7.362,48.742; Strasbourg 7.752,48.573
+F a 1944 | De Lattre from Provence to Alsace | De Lattre von der Provence ins Elsass | August–November 1944 | August–November 1944 | Saint-Tropez 6.64,43.27; Toulon 5.93,43.124; Marseille 5.37,43.296; Lyon 4.835,45.758; Dijon 5.042,47.322; Besançon 6.024,47.238; Belfort 6.863,47.638; Mulhouse 7.336,47.751

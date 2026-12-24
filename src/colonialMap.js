@@ -1,5 +1,6 @@
-import {begin,course,free,read,shape,strength,vectors,write} from './vectorMap.js'
-import {campaignMap,overlaps,smooth} from './campaignMap.js'
+import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
+import {campaignMap,overlaps} from './campaignMap.js'
+import {SEA,rounded} from './curve.js'
 import {expeditions,loadExpedition} from './catalogue.js'
 import {pieces,yearsOf} from './periodMap.js'
 import {language} from './i18n.js'
@@ -43,11 +44,7 @@ export function colonialMap(draw,folder){
         shapes:data.shapes.map(([power,first,last,rings])=>({power,years:[first,last],rings:rings.map(r=>shape(r,1000))})),
         names:data.names.map(([en,de,lon,lat,power,first,last,wide])=>({en,de,power,years:[first,last],wide,points:[lon,lat]})),
         posts:data.posts.map(([rank,lon,lat,en,de,kind,owners])=>({rank,en,de,kind,owners,points:[lon,lat]})),
-        lanes:data.lanes.map(([en,de,power,kind,first,last,line])=>{
-          const points=smooth(shape(line,1000).points),pairs=[]
-          for(let i=0;i<points.length;i+=2)pairs.push([points[i],points[i+1]])
-          return Object.assign(course(pairs),{en,de,power,slaves:kind==='e',years:[first,last]})
-        })
+        lanes:data.lanes.map(([en,de,power,kind,first,last,line])=>Object.assign(rounded(shape(line,1000),SEA),{en,de,power,slaves:kind==='e',years:[first,last]}))
       }
       // Without the list of journeys the map still works.
       if(data.journeys)expeditions().then(found=>{

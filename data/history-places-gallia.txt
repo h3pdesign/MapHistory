@@ -1,0 +1,163 @@
+GalVix 4.533 47.906 Vix · Mont Lassois
+GalAix 5.4474 43.5297 Aix-en-Provence
+GalBibracte 4.0375 46.923 Bibracte · Mont Beuvray
+GalNimes 4.3561 43.8383 Nîmes · Maison Carrée
+GalLyon 4.8207 45.7597 Lyon · Fourvière
+GalArles 4.6311 43.6777 Arles · Amphitheatre~Arles · Amphitheater
+GalMontmartre 2.3431 48.8867 Montmartre · Paris
+GalTours 0.6828 47.3936 Tours
+GalSoissons 3.3236 49.3817 Soissons
+GalPoitiers 0.3404 46.5802 Poitiers
+GalAndelot 5.2989 48.2444 Andelot
+GalLuxeuil 6.3811 47.8158 Luxeuil
+GalReneve 5.4056 47.4036 Renève
+GalStDenis 2.3597 48.9356 Saint-Denis · Basilica~Saint-Denis · Basilika
+GalTertry 3.0689 49.8569 Tertry
+GalToulouse 1.4442 43.6045 Toulouse
+GalNarbonne 3.0036 43.1839 Narbonne
+GalNoyon 3.0 49.5811 Noyon
+GalStrasbourg 7.7508 48.5817 Strasbourg
+GalQuierzy 3.1436 49.5717 Quierzy
+GalCompiegne 2.8261 49.4178 Compiègne
+GalCluny 4.6592 46.4344 Cluny Abbey~Abtei Cluny
+GalCharroux 0.405 46.1433 Charroux
+GalSenlis 2.5858 49.2069 Senlis
+GalBayeux -0.7036 49.2756 Bayeux Cathedral~Kathedrale von Bayeux
+GalChartreuse 5.7933 45.3639 Grande Chartreuse
+GalCiteaux 5.0889 47.1275 Cîteaux Abbey~Abtei Cîteaux
+GalClairvaux 4.7886 48.1472 Clairvaux Abbey~Abtei Clairvaux
+GalParis 2.3488 48.8534 Paris
+GalBordeaux -0.5776 44.8378 Bordeaux
+GalFreteval 1.215 47.8894 Fréteval
+GalGaillard 1.4028 49.2381 Château Gaillard · Les Andelys
+GalLouvre 2.3372 48.8604 Paris · Louvre
+GalBeziers 3.2114 43.3411 Béziers
+GalMuret 1.3264 43.4606 Muret
+GalBouvines 3.1872 50.5789 Bouvines
+GalSorbonne 2.3433 48.8487 Paris · Sorbonne
+GalMontsegur 1.8325 42.8756 Montségur
+GalChapelle 2.345 48.8554 Paris · Sainte-Chapelle
+GalAiguesMortes 4.1911 43.5667 Aigues-Mortes
+GalTunis 10.3233 36.8528 Carthage · Tunis~Karthago · Tunis
+GalMansura 31.38 31.0364 Mansura · Egypt~Mansura · Ägypten
+GalKortrijk 3.2773 50.8297 Kortrijk · Groeninge
+GalAnagni 13.1581 41.7433 Anagni
+GalTemple 2.3603 48.8636 Paris · Temple
+GalVienne 4.8744 45.5256 Vienne
+GalCite 2.3405 48.857 Paris · Île de la Cité
+GalCassel 2.4856 50.8 Cassel
+GalGrenoble 5.7278 45.1928 Grenoble
+GalMeaux 2.8786 48.96 Meaux
+GalAvignon 4.8075 43.9508 Avignon · Palace of the Popes~Avignon · Papstpalast
+GalBourges 2.3986 47.0822 Bourges
+GalReims 4.0342 49.2539 Reims Cathedral~Kathedrale von Reims
+GalMontlhery 2.2722 48.6397 Montlhéry
+GalPeronne 2.9328 49.9294 Péronne
+GalPicquigny 2.1436 49.9444 Picquigny
+GalArras 2.7772 50.2911 Arras
+GalMarseille 5.3656 43.2951 Marseille
+GalStAubin -1.3981 48.2508 Saint-Aubin-du-Cormier
+GalLangeais 0.4064 47.3247 Langeais
+GalGuines 1.8867 50.8661 Guînes · Ardres
+GalVannes -2.7564 47.6581 Vannes
+GalAmboise 0.9861 47.4133 Amboise
+GalVillers 3.0903 49.2531 Villers-Cotterêts
+GalMerindol 5.2036 43.7556 Mérindol
+GalMetz 6.1764 49.1203 Metz
+GalStQuentin 3.2872 49.8483 Saint-Quentin
+GalCalais 1.8536 50.9567 Calais
+GalTournelles 2.3655 48.8556 Paris · Place des Vosges
+GalJarnac -0.1744 45.6814 Jarnac
+GalMoncontour -0.0131 46.8822 Moncontour
+GalStGermain 2.0944 48.8981 Saint-Germain-en-Laye
+GalCoutras -0.1303 45.0411 Coutras
+GalBlois 1.3311 47.5856 Château of Blois~Schloss Blois
+GalArques 1.1331 49.8811 Arques-la-Bataille
+GalIvry 1.4586 48.8842 Ivry-la-Bataille
+GalChartres 1.4878 48.4478 Chartres Cathedral~Kathedrale von Chartres
+GalVervins 3.9083 49.8347 Vervins
+GalQuebec -71.2028 46.8131 Quebec
+GalFerronnerie 2.3472 48.8604 Paris · Rue de la Ferronnerie
+GalPau -0.3750 43.2947 Pau
+GalAles 4.0819 44.1253 Alès
+GalVersailles 2.1204 48.8049 Versailles
+GalCastelnaudary 1.9536 43.3181 Castelnaudary
+GalAvranches -1.3564 48.6844 Avranches
+GalQuincampoix 2.3511 48.8622 Paris · Rue Quincampoix
+GalLuneville 6.4925 48.5947 Lunéville
+GalFontenoy 3.4781 50.5697 Fontenoy
+GalAachen 6.0839 50.7753 Aachen
+GalNancy 6.1831 48.6936 Nancy · Place Stanislas
+GalPonteNovu 9.2714 42.4875 Ponte Novu
+GalAjaccio 8.7386 41.9178 Ajaccio
+GalLuxembourg 2.3375 48.8412 Paris · Avenue de l’Observatoire
+GalArguin -16.6 19.9 Arguin Bank · Mauritania~Arguin-Bank · Mauretanien
+GalCroixRousse 4.8317 45.7747 Lyon · Croix-Rousse
+GalMerri 2.3506 48.8592 Paris · Saint-Merri
+GalInvalides 2.3126 48.8551 Paris · Invalides
+GalCapucines 2.3303 48.8703 Paris · Boulevard des Capucines
+GalBastille 2.3692 48.8532 Paris · Place de la Bastille
+GalHotelVille 2.3525 48.8564 Paris · Hôtel de Ville
+GalBourbon 2.3186 48.8609 Paris · National Assembly~Paris · Nationalversammlung
+GalFortFrance -61.0667 14.6 Fort-de-France · Martinique
+GalLourdes -0.0561 43.0972 Lourdes
+GalMagenta 8.8833 45.465 Magenta
+GalNice 7.2656 43.6961 Nice
+GalIndustrie 2.3137 48.8661 Paris · Champs-Élysées
+GalPuebla -98.1986 19.0572 Puebla
+GalLachaise 2.4005 48.8594 Paris · Père Lachaise
+GalPantheon 2.3462 48.8462 Paris · Panthéon
+GalFourmies 4.0481 50.0172 Fourmies
+GalHue 107.58 16.47 Hué
+GalLimoges 1.2578 45.8336 Limoges
+GalFashoda 32.1103 9.8875 Fashoda · Kodok
+GalAurore 2.3431 48.8694 Paris · Rue Montmartre
+GalChampMars 2.2983 48.8558 Paris · Champ de Mars
+GalMontgeron 2.4603 48.7056 Montgeron
+GalCourrieres 2.8658 50.4022 Méricourt · Courrières mine~Méricourt · Grube Courrières
+GalMontpellier 3.8769 43.6108 Montpellier
+GalCroissant 2.3425 48.8693 Paris · Café du Croissant
+GalCraonne 3.7867 49.4403 Craonne
+GalTheatreTours 0.689 47.391 Tours · Salle du Manège
+GalChamonix 6.8694 45.9237 Chamonix
+GalVincennes 2.4139 48.8308 Paris · Bois de Vincennes
+GalConcorde 2.3212 48.8656 Paris · Place de la Concorde
+GalBillancourt 2.2336 48.8236 Boulogne-Billancourt
+GalLascaux 1.1764 45.0539 Lascaux · Montignac
+GalVichy 3.4258 46.1278 Vichy
+GalLondon -0.1436 51.5186 London · Broadcasting House
+GalMontoire 0.8636 47.7533 Montoire
+GalVeldhiv 2.2886 48.8536 Paris · Vélodrome d’Hiver
+GalToulon 5.93 43.1181 Toulon
+GalDuFour 2.3343 48.8527 Paris · Rue du Four
+GalVercors 5.3703 44.8953 Vassieux-en-Vercors
+GalOradour 1.0333 45.9331 Oradour-sur-Glane
+GalSetif 5.4 36.19 Sétif
+GalAlgiers 3.0588 36.7731 Algiers~Algier
+GalQuaiOrsay 2.3193 48.8614 Paris · Quai d’Orsay
+GalDienBien 103.0169 21.3892 Dien Bien Phu
+GalAures 6.55 35.3 Aurès Mountains~Aurès-Gebirge
+GalReggane -0.0567 26.3117 Reggane · Algeria~Reggane · Algerien
+GalStMichel 2.3447 48.8538 Paris · Pont Saint-Michel
+GalEvian 6.5878 46.4011 Évian
+GalElysee 2.3165 48.8704 Paris · Élysée
+GalColombey 4.8864 48.2231 Colombey-les-Deux-Églises
+GalBlagnac 1.3638 43.6293 Toulouse · Blagnac
+GalKourou -52.7686 5.2358 Kourou · French Guiana~Kourou · Französisch-Guayana
+GalAuckland 174.7683 -36.842 Auckland
+GalOrsay 2.3266 48.86 Paris · Musée d’Orsay
+GalStadeFrance 2.3602 48.9245 Saint-Denis · Stade de France
+GalChauvet 4.4158 44.3875 Chauvet Cave · Ardèche~Chauvet-Höhle · Ardèche
+GalClichy 2.5525 48.9111 Clichy-sous-Bois
+GalBataclan 2.3706 48.8631 Paris · Bataclan
+GalBourget 2.4417 48.9472 Le Bourget
+GalEtoile 2.295 48.8738 Paris · Arc de Triomphe
+GalSeine 2.3603 48.8461 Paris · Seine
+GalFrancais 2.3363 48.8636 Paris · Comédie-Française
+GalGrandPalais 2.3125 48.8661 Paris · Grand Palais
+GalOpera 2.3372 48.8686 Paris · Square Louvois
+GalCannes 7.0174 43.5513 Cannes
+GalMillau 3.0219 44.0797 Millau Viaduct~Viadukt von Millau
+GalTaillebourg -0.6436 45.8361 Taillebourg
+GalForeign -0.1290 51.5030 London · Foreign Office
+GalOdeon 2.3388 48.8495 Paris · Odéon
