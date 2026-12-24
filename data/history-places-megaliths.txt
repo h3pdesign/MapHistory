@@ -1,0 +1,51 @@
+MegKarahan 39.3027 37.0916 Karahan Tepe
+MegAtlit 34.9352 32.7108 Atlit Yam
+MegAlmendres -8.0611 38.5575 Almendres
+MegGuadalperal -5.4045 39.8357 Guadalperal
+MegBougon -0.0675 46.374 Bougon
+MegClendy 6.6566 46.7807 Clendy
+MegRajajil 40.22 29.8125 Rajajil
+MegAccoddi 8.4489 40.7907 Monte d'Accoddi
+MegPranu 9.268 39.5676 Pranu Muttedu
+MegHougueBie -2.0638 49.2006 La Hougue Bie
+MegCreevykeel -8.4335 54.4387 Creevykeel
+MegTustrup 10.5129 56.4908 Tustrup
+MegKuyavia 18.8594 52.4114 Wietrzychowice
+MegDamiya 35.5647 32.0962 Damiya
+MegSaflieni 14.5069 35.8696 Ħal Saflieni
+MegEkornavallen 13.5908 58.2681 Ekornavallen
+MegKarleby 13.6389 58.1502 Karleby
+MegCaucasus 39.3959 43.8733 Volkonsky dolmen~Dolmen von Wolkonka
+MegLoughcrew -7.1031 53.7694 Loughcrew
+MegKnowth -6.4917 53.7017 Knowth
+MegStenness -3.2081 58.9939 Stones of Stenness~Steine von Stenness
+MegZambujeiro -8.0144 38.5393 Zambujeiro
+MegSoto -6.7514 37.3522 Dolmen de Soto
+MegFees -1.4047 47.9364 La Roche-aux-Fées
+MegPetitChasseur 7.3482 46.2313 Le Petit-Chasseur
+MegAosta 7.3045 45.7412 Saint-Martin-de-Corléans
+MegRujm 35.8011 32.9086 Rujm el-Hiri
+MegOyu 140.8039 40.2717 Ōyu stone circles~Steinkreise von Ōyu
+MegMudumal 77.411 16.379 Mudumal
+MegZorats 46.0286 39.5507 Zorats Karer
+MegFilitosa 8.8714 41.7472 Filitosa
+MegCoddu 9.3558 41.0501 Coddu Vecchiu
+MegBarumini 8.9999 39.7029 Su Nuraxi
+MegTrepuco 4.2655 39.8739 Trepucó
+MegKhoid 101.3715 47.7507 Khoid Tamir
+MegDrombeg -9.087 51.5646 Drombeg
+MegHwasun 126.9316 34.9775 Hwasun
+MegGochang 126.6523 35.4418 Gochang
+MegJars 103.1525 19.4311 Plain of Jars~Ebene der Tonkrüge
+MegWassu -14.87 13.7 Wassu
+MegSine -15.5353 13.6953 Sine Ngayène
+MegPadang 107.0561 -6.9939 Gunung Padang
+MegPokekea 120.2133 -1.6915 Pokekea
+MegOdry 17.9931 53.8983 Odry
+MegAgustin -76.2953 1.8872 San Agustín
+MegDiquis -83.4775 8.9114 Stone spheres of the Diquís~Steinkugeln des Diquís
+MegAles 14.0544 55.3827 Ale's Stones~Ales stenar
+MegCrossRiver 8.5 6 Cross River monoliths~Monolithen vom Cross River
+MegRapaNui -109.2769 -27.1258 Ahu Tongariki
+MegHaamonga -175.0481 -21.1367 Haʻamonga ʻa Maui
+MegNanMadol 158.3322 6.8419 Nan Madol
