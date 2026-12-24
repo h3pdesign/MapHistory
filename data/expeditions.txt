@@ -1172,3 +1172,52 @@ pizarro|1530|1530–1533|land|Francisco Pizarro · Diego de Almagro · Hernando 
 -73.954 -13.653
 -72.88 -13.63
 -71.978 -13.517 Cusco|1533-11-15|Pizarro enters the capital. Manco Inca is crowned under Spanish control.|Pizarro zieht in die Hauptstadt ein. Manco Inca wird unter spanischer Kontrolle gekrönt.
+
+colaeus|-638|c. 638 BCE|sea|Colaeus|Samian traders reach Tartessos|Händler aus Samos erreichen Tartessos|https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/4G*.html
+26.94 37.68 Samos||Herodotus tells of a Samian ship bound for Egypt under Colaeus. The year is derived from the settlement of Cyrene and is approximate.|Herodot erzählt von einem Schiff aus Samos, das unter Kolaios nach Ägypten will. Das Jahr ist aus der Besiedlung Kyrenes erschlossen und ungefähr.
+26.6 36.9
+27.1 35.5
+26.6 34.7
+23.2 32.6 Platea · Gulf of Bomba~Platea · Golf von Bomba||Winds drive the ship to the island off Libya. The Samians leave food for a year with Corobius, who waits there for settlers from Thera.|Winde treiben das Schiff zur Insel vor Libyen. Die Samier lassen Korobios, der dort auf Siedler aus Thera wartet, Vorräte für ein Jahr zurück.
+20 33.8
+11.6 37.4
+7 37.6
+0 36.7
+-5.5 35.97 Pillars of Heracles~Säulen des Herakles||An east wind is said to carry them on through the strait. The course between Libya and Spain is conjectural.|Ostwind soll sie weiter durch die Meerenge getragen haben. Der Kurs zwischen Libyen und Spanien ist hypothetisch.
+-6.6 36.4
+-6.9 37.1 Tartessos · Huelva?||The Samians trade with great profit. From a tenth of it, six talents, they give a bronze vessel to the temple of Hera on Samos. The site of Tartessos is uncertain.|Die Samier machen großen Gewinn. Von einem Zehntel davon, sechs Talenten, stiften sie dem Heratempel auf Samos ein Bronzegefäß. Die Lage von Tartessos ist unsicher.
+
+necho|-600|c. 600 BCE|sea|Phoenician crews · Necho II|The voyage around Africa|Die Fahrt um Afrika|https://www.livius.org/sources/content/herodotus/herodotus-on-the-first-circumnavigation-of-africa/
+32.6 29.8 Red Sea · Gulf of Suez~Rotes Meer · Golf von Sues||Herodotus reports that King Necho II sends Phoenicians to sail around Africa. The account is debated and the whole course is conjectural.|Herodot berichtet, dass König Necho II. Phönizier um Afrika segeln lässt. Der Bericht ist umstritten und der gesamte Kurs hypothetisch.
+34.2 27
+37.8 21
+41 15.5
+43.2 12.5
+51.7 12.2
+50 7
+44 0
+40.7 -7
+41.3 -15 East Africa~Ostafrika||The crews land each autumn, sow grain and wait for the harvest before sailing on. This stop is only an example.|Die Mannschaften gehen jeden Herbst an Land, säen Getreide und warten die Ernte ab, bevor sie weitersegeln. Dieser Halt ist nur ein Beispiel.
+36.5 -22
+33.5 -28
+27 -34.4
+20 -35.2 Southern Africa~Südliches Afrika||The sailors say that the sun stood on their right as they sailed west. Herodotus does not believe it, yet it fits the southern hemisphere.|Die Seeleute erzählen, auf der Fahrt nach Westen habe die Sonne zu ihrer Rechten gestanden. Herodot glaubt es nicht, doch auf der Südhalbkugel trifft es zu.
+17.3 -32
+12.5 -20
+11.2 -8
+8.2 0
+5 3.5
+-7.8 3.7
+-14 8.5
+-18 14.8
+-17.4 21
+-13.5 28.2
+-9.9 32
+-6.6 35.6
+-5.5 35.97 Pillars of Heracles~Säulen des Herakles||In the third year they pass the strait into the Mediterranean.|Im dritten Jahr fahren sie durch die Meerenge ins Mittelmeer.
+0 36.6
+8 37.6
+11.6 37.4
+14.5 34.6
+22 33.4
+30.4 31.6 Nile Delta~Nildelta||The ships return to Egypt after about three years.|Nach etwa drei Jahren kehren die Schiffe nach Ägypten zurück.

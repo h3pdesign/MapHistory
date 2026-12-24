@@ -1,0 +1,89 @@
+# Sea trade, colonies and wars of the Phoenicians, Greeks and Carthaginians, 1100 to 146 BCE.
+# Stops are places named by ancient authors or known from finds. Courses at sea and between two
+# stops are approximate. Lines of colonists run from the mother city that tradition names.
+side P | #7a2f6b | Phoenicians and Carthage | Phönizier und Karthago
+side G | #1f5f94 | Greeks | Griechen
+side R | #a8321f | Rome and allies | Rom und Verbündete
+
+= trade | -1100--550 | 15,36.8,3.6 | Phoenician sea trade | Phönizischer Seehandel
+P s | Purple and cedar to the west | Purpur und Zedernholz nach Westen | c. 900–600 BCE | ca. 900–600 v. Chr. | Tyre 35.195,33.27; Kition 33.63,34.9; - 33.48,34.52; - 32.83,34.38; - 32.33,34.52; - 31.73,35.12; - 26.83,35.12; - 25.98,35.92; Malta 14.6,35.95; - 14.62,36.08; - 13.78,36.92; - 12.38,37.48; - 10.93,38.92; Nora 9.01,38.95
+P s | To Gadir by the islands | Über die Inseln nach Gadir | c. 900–600 BCE | ca. 900–600 v. Chr. | Nora 9.01,38.95; - 9.08,38.83; - 8.93,38.67; - 8.23,38.83; Ebusus 1.44,38.88; - 1.23,38.67; - 0.68,38.67; - -0.57,37.42; - -1.17,37.33; - -2.03,36.52; - -4.22,36.48; Malaka -4.42,36.68; - -4.38,36.48; - -4.52,36.33; - -5.47,35.98; - -6.07,35.98; - -6.38,36.27; Gadir -6.3,36.53
+P s | Silver and tin back along Africa | Silber und Zinn zurück entlang Afrika | c. 900–600 BCE | ca. 900–600 v. Chr. | Gadir -6.3,36.53; - -6.38,36.27; - -6.07,35.98; - -5.42,35.98; - -4.32,36.48; - -2.03,36.52; - -1.17,37.33; - 9.03,37.33; - 9.28,37.58; - 10.12,37.58; - 10.43,37.27; - 10.38,37.08; Utica 10.2,37.15; Carthage 10.36,36.86; - 10.73,37.27; - 11.12,37.27; - 14.38,34.02; Leptis 14.32,32.68; - 14.93,33.27; Tyre 35.195,33.27
+P s | Down the Atlantic coast | An der Atlantikküste entlang | c. 750–550 BCE | ca. 750–550 v. Chr. | Gadir -6.3,36.53; - -6.33,35.33; Lixus -6.2,35.2; - -6.88,35.23; - -9.93,32.17; - -9.93,31.62; Mogador -9.8,31.5
+P s -814 | Elissa sails to Carthage | Elissa segelt nach Karthago | 814 BCE by tradition | der Überlieferung nach 814 v. Chr. | Tyre 35.195,33.27; Kition 33.63,34.9; - 33.48,34.52; - 32.83,34.38; - 32.33,34.52; - 31.73,35.12; - 26.83,35.12; - 25.98,35.92; - 22.93,35.92; - 22.12,36.42; - 15.03,36.42; - 14.43,36.58; - 14.08,36.88; - 13.68,36.92; - 13.08,37.27; - 10.73,37.27; Carthage 10.36,36.86
+
+= west | -750--433 | 13.5,39.8,5 | Greek colonies in the west | Griechische Kolonien im Westen
+G s -750--735 | Chalkis and Eretria to Pithekoussai | Chalkis und Eretria nach Pithekussai | c. 750 BCE | ca. 750 v. Chr. | Chalkis 23.61,38.44; - 24.12,38.12; - 24.23,37.67; - 24.12,37.33; - 23.43,36.62; - 23.12,35.98; - 22.83,35.98; - 22.08,36.48; - 21.62,36.52; - 20.38,37.73; - 15.62,37.73; - 15.53,37.98; Strait of Messina 15.63,38.18; - 15.62,38.67; - 13.78,40.52; Pithekoussai 13.88,40.77; Kyme 14.04,40.84
+G s -734 | Chalkis to Naxos | Chalkis nach Naxos | 734 BCE | 734 v. Chr. | Chalkis 23.61,38.44; - 24.12,38.12; - 24.23,37.67; - 24.12,37.33; - 23.43,36.62; - 23.12,35.98; - 22.83,35.98; - 22.08,36.48; - 21.62,36.52; - 20.38,37.73; - 15.33,37.73; Naxos 15.29,37.82
+G s -733 | Corinth to Kerkyra and Syracuse | Korinth nach Kerkyra und Syrakus | 733 BCE | 733 v. Chr. | Corinth 22.87,37.95; - 22.68,38.17; - 22.33,38.27; - 21.02,38.17; - 20.78,38.52; - 20.33,38.62; - 20.18,39.42; Kerkyra 19.95,39.6; - 19.78,39.27; - 17.78,39.27; Syracuse 15.31,37.06
+G s -706 | Sparta to Taras | Sparta nach Taras | 706 BCE | 706 v. Chr. | Gytheion 22.57,36.75; - 22.68,36.62; - 22.58,36.27; - 21.62,36.52; - 18.53,39.58; - 18.12,39.62; - 17.58,40.08; - 17.28,40.12; Taras 17.22,40.46
+G s -720--710 | Achaeans to Sybaris and Kroton | Achaier nach Sybaris und Kroton | c. 720–710 BCE | ca. 720–710 v. Chr. | Achaea 22.13,38.23; - 21.02,38.17; - 20.78,38.52; - 20.38,38.52; - 19.83,39.08; Kroton 17.16,39.08; - 17.38,39.27; - 17.33,39.48; - 17.03,39.77; Sybaris 16.52,39.72
+G s -688 | Rhodes and Crete to Gela | Rhodos und Kreta nach Gela | 688 BCE | 688 v. Chr. | Lindos 28.1,36.08; - 28.12,35.92; - 27.93,35.73; - 27.68,35.73; - 27.38,36.02; - 22.83,35.98; - 22.12,36.42; - 15.03,36.42; - 14.43,36.58; - 14.23,36.77; Gela 14.25,37.05
+G s -600--540 | Phokaia to Massalia and Emporion | Phokaia nach Massalia und Emporion | c. 600–575 BCE | ca. 600–575 v. Chr. | Phokaia 26.74,38.67; - 26.58,38.83; - 25.52,38.83; - 25.18,38.48; - 25.18,37.88; - 23.12,35.98; - 22.83,35.98; - 22.08,36.48; - 21.62,36.52; - 20.38,37.73; - 15.62,37.73; - 15.53,37.98; Strait of Messina 15.63,38.18; - 13.23,40.67; - 12.83,40.73; - 11.48,42.08; - 10.88,42.08; - 10.58,42.33; - 10.03,42.33; - 9.53,43.17; - 6.93,43.17; - 6.57,42.92; - 5.78,42.83; - 5.23,43.08; Massalia 5.36,43.28; - 5.12,43.12; - 4.48,43.12; - 3.48,42.12; Emporion 3.14,42.14
+G s -540 | Phocaeans flee the Persians | Phokaier fliehen vor den Persern | c. 545–540 BCE | ca. 545–540 v. Chr. | Alalia 9.53,42.1; - 9.68,41.92; - 11.62,41.92; - 12.83,40.73; - 13.33,40.67; - 15.62,38.38; Rhegion 15.62,38.1; - 15.62,39.38; - 15.12,39.88; Elea 15.14,40.16
+G s -631 | Thera to Kyrene | Thera nach Kyrene | c. 637–631 BCE | ca. 637–631 v. Chr. | Thera 25.47,36.33; - 25.33,36.17; - 23.93,36.17; - 23.27,35.52; Platea 23.2,32.6; - 23.27,32.73; - 22.88,33.12; - 22.02,33.12; Kyrene 21.86,32.93
+
+= pontos | -756--421 | 31.5,42.5,6.5 | Greek colonies on the Black Sea | Griechische Kolonien am Schwarzen Meer
+G s -675--631 | Miletos to Sinope and Trapezous | Milet nach Sinope und Trapezunt | c. 675–631 BCE | ca. 675–631 v. Chr. | Miletos 27.2,37.53; - 26.77,37.48; - 26.33,37.92; - 25.93,37.92; - 25.33,38.52; - 25.33,39.38; - 25.93,39.98; Abydos 26.38,40.2; - 26.68,40.42; - 27.33,40.58; - 27.83,40.58; Kyzikos 27.87,40.45; - 28.08,40.73; - 28.83,40.77; Bosporus 29.08,41.12; - 29.08,41.27; - 30.08,42.27; - 35.03,42.27; Sinope 35.15,42.05; - 38.93,41.98; - 39.73,41.17; Trapezous 39.72,41.02
+G s -650--550 | Miletos to Istros and Olbia | Milet nach Istros und Olbia | c. 650–590 BCE | ca. 650–590 v. Chr. | Miletos 27.2,37.53; - 26.77,37.48; - 26.33,37.92; - 25.93,37.92; - 25.33,38.52; - 25.33,39.38; - 25.93,39.98; Abydos 26.38,40.2; - 26.68,40.42; - 27.27,40.52; - 27.62,40.83; - 28.83,40.77; Bosporus 29.08,41.12; - 29.08,44.38; Istros 28.85,44.5; - 29.58,44.58; Borysthenes 31.4,46.58; Olbia 31.92,46.66
+G s -600--550 | Miletos to Pantikapaion | Milet nach Pantikapaion | c. 600 BCE | ca. 600 v. Chr. | Bosporus 29.08,41.12; - 29.08,41.27; - 31.98,44.17; - 34.12,44.17; - 34.73,44.58; - 35.12,44.58; - 35.43,44.77; - 36.48,44.83; - 36.58,44.92; Pantikapaion 36.49,45.33
+G s -685--658 | Megara to Kalchedon and Byzantion | Megara nach Kalchedon und Byzantion | c. 685–658 BCE | ca. 685–658 v. Chr. | Megara 23.35,37.97; - 23.77,37.62; - 24.12,37.62; - 24.48,37.83; - 24.77,38.17; - 24.88,38.92; - 25.93,39.98; Abydos 26.38,40.2; - 26.68,40.42; - 27.27,40.52; - 27.62,40.83; - 28.83,40.77; Kalchedon 29,40.97; Byzantion 28.99,41.02
+G s -421 | Herakleia to Chersonesos | Herakleia nach Chersonesos | c. 421 BCE | ca. 421 v. Chr. | Herakleia 31.4,41.3; - 31.28,41.38; - 31.28,42.67; - 33.23,44.62; Chersonesos 33.47,44.61
+
+= sicily | -480--307 | 13.4,37.2,14 | Carthage and the Greeks of Sicily | Karthago und die Griechen Siziliens
+P s -480 | Hamilcar to Himera | Hamilkar nach Himera | 480 BCE | 480 v. Chr. | Carthage 10.36,36.86; - 11.88,38.42; - 13.38,38.42; - 13.48,38.33; Panormus 13.38,38.14; - 13.73,38.12; Himera 13.82,38
+G a -480 | Gelon to Himera | Gelon nach Himera | 480 BCE | 480 v. Chr. | Syracuse 15.28,37.07; Leontinoi 14.997,37.283; Enna 14.28,37.565; Himera 13.82,37.97
+P s -409 | Hannibal Mago crosses | Hannibal Mago setzt über | 409 BCE | 409 v. Chr. | Carthage 10.36,36.86; - 11.18,37.73; Lilybaion 12.43,37.8
+P a -409 | Against Selinous and Himera | Gegen Selinunt und Himera | 409 BCE | 409 v. Chr. | Lilybaion 12.43,37.8; Selinous 12.83,37.58; Segesta 12.835,37.941; Himera 13.82,37.97
+P a -406--405 | Himilco along the south coast | Himilko an der Südküste | 406–405 BCE | 406–405 v. Chr. | Lilybaion 12.43,37.8; Selinous 12.83,37.58; Akragas 13.58,37.3; Gela 14.25,37.066; Kamarina 14.446,36.872
+G a -397 | Dionysius to Motya | Dionysios nach Motye | 397 BCE | 397 v. Chr. | Syracuse 15.28,37.07; Gela 14.25,37.066; Akragas 13.58,37.3; Selinous 12.83,37.58; Motya 12.468,37.868
+P a -396 | Himilco to Syracuse | Himilko nach Syrakus | 396 BCE | 396 v. Chr. | Panormus 13.36,38.114; Himera 13.82,37.97; Messana 15.55,38.19; Naxos 15.273,37.823; Katane 15.087,37.503; Syracuse 15.28,37.07
+G s -344 | Timoleon sails from Corinth | Timoleon segelt von Korinth | 344 BCE | 344 v. Chr. | Corinth 22.87,37.95; - 22.68,38.17; - 22.33,38.27; - 21.02,38.17; - 20.78,38.52; - 20.38,38.52; - 19.33,39.58; - 18.28,39.58; - 17.58,40.08; Metapontion 16.85,40.36; - 17.43,39.83; - 17.43,38.98; - 16.12,37.73; - 15.62,37.73; - 15.53,37.98; Rhegion 15.63,38.1; Tauromenion 15.31,37.85
+G s -310 | Agathocles lands in Africa | Agathokles landet in Afrika | August 310 BCE | August 310 v. Chr. | Syracuse 15.31,37.06; - 15.48,36.88; - 15.23,36.48; - 11.93,36.52; - 11.38,37.02; Latomiae 11,37.05
+G a -310--307 | Agathocles in Africa | Agathokles in Afrika | 310–307 BCE | 310–307 v. Chr. | Latomiae 11,37.03; Tunis 10.2,36.8; Hadrumetum 10.64,35.825; Tunis 10.2,36.8; Utica 10.062,37.057
+
+= punic1 | -264--238 | 12.6,37.3,10 | First Punic War | Erster Punischer Krieg
+R a -264--263 | Appius Claudius to Messana | Appius Claudius nach Messana | 264–263 BCE | 264–263 v. Chr. | Rome 12.49,41.89; Capua 14.25,41.09; Consentia 16.254,39.29; Rhegium 15.644,38.107; Messana 15.55,38.19; Syracuse 15.28,37.07
+R a -262--261 | March on Agrigentum | Marsch auf Agrigent | 262–261 BCE | 262–261 v. Chr. | Messana 15.55,38.19; Enna 14.28,37.565; Agrigentum 13.58,37.3
+R s -260 | Duilius to Mylae | Duilius nach Mylae | 260 BCE | 260 v. Chr. | Ostia 12.25,41.74; - 12.23,41.52; - 12.73,41.02; - 12.73,40.88; - 15.28,38.42; Mylae 15.25,38.3
+R s -256 | Regulus sails for Africa | Regulus segelt nach Afrika | 256 BCE | 256 v. Chr. | Messana 15.6,38.18; - 15.53,36.88; - 15.23,36.48; - 14.68,36.48; Ecnomus 13.95,36.98; - 11.58,37.02; - 11.38,36.83; Aspis 11.13,36.85
+R a -256--255 | Regulus to Tunis | Regulus nach Tunis | 256–255 BCE | 256–255 v. Chr. | Aspis 11.1,36.84; Adys 10.33,36.65; Tunis 10.2,36.8
+R s -255 | Fleet lost off Camarina | Flotte vor Kamarina verloren | 255 BCE | 255 v. Chr. | Cape Hermaea 11.05,37.15; - 13.33,37.12; - 13.83,36.88; Camarina 14.4,36.82
+P s -247--241 | Hamilcar Barca to Heircte and Eryx | Hamilkar Barkas nach Heirkte und Eryx | 247–241 BCE | 247–241 v. Chr. | Carthage 10.36,36.86; - 11.83,38.38; - 13.23,38.38; Heircte 13.35,38.2; - 13.23,38.38; - 12.62,38.38; Eryx 12.55,38.05
+R s -241 | Catulus to the Aegates | Catulus zu den Ägatischen Inseln | 242–10 March 241 BCE | 242–10. März 241 v. Chr. | Ostia 12.25,41.74; - 12.23,41.52; - 12.38,41.38; - 12.38,38.12; Drepana 12.48,38.03; Aegates 12.22,37.98
+P s -241 | Hanno’s supply fleet | Hannos Versorgungsflotte | March 241 BCE | März 241 v. Chr. | Carthage 10.36,36.86; - 11.43,37.98; Hiera 12,37.95; Aegates 12.22,37.98
+
+= barcids | -237--219 | -3,38.6,9 | The Barcids in Spain | Die Barkiden in Spanien
+P a -237--229 | Hamilcar Barca | Hamilkar Barkas | 237–229 BCE | 237–229 v. Chr. | Carthage 10.3,36.85; Hippo 7.748,36.88; Cirta 6.61,36.365; Iol 2.189,36.608; Siga -1.45,35.27; Strait -5.4,35.95; Gades -6.28,36.52; Kastilo -3.5,38; Akra Leuke -.48,38.35
+P a -220 | Hannibal to the Vaccaei | Hannibal gegen die Vaccäer | 220 BCE | 220 v. Chr. | New Carthage -.99,37.6; Kastilo -3.5,38; Helmantica -5.665,40.958; Tagus -4.02,39.86; New Carthage -.99,37.6
+P a -219 | Hannibal to Saguntum | Hannibal nach Sagunt | 219 BCE | 219 v. Chr. | New Carthage -.99,37.6; Akra Leuke -.48,38.35; Saguntum -.28,39.68
+
+= hannibal | -218--203 | 7.5,41.8,5.5 | Hannibal’s march | Hannibals Marsch
+P a -218 | Hannibal to the Rhône | Hannibal zur Rhone | spring – August 218 BCE | Frühjahr – August 218 v. Chr. | New Carthage -.99,37.6; Akra Leuke -.48,38.35; Saguntum -.28,39.68; Ebro .6,40.85; Tarraco 1.25,41.12; Emporion 3.05,42.13; Iliberris 2.97,42.6; Narbo 3.004,43.184; Nemausus 4.36,43.84; Rhône 4.75,43.95
+P a -218 | Over the Alps | Über die Alpen | September – October 218 BCE | September – Oktober 218 v. Chr. | Rhône 4.75,43.95; Isère 4.88,45; Druentia 5.6,44.7; Gap 6.08,44.56; Briançon 6.64,44.9; Pass? 6.72,44.93; Segusio 7.05,45.14; Taurini 7.68,45.07
+P a -218 | Ticinus and Trebia | Ticinus und Trebia | November – December 218 BCE | November – Dezember 218 v. Chr. | Taurini 7.68,45.07; Ticinus 9.1,45.18; Trebia 9.64,45.01; Bononia 11.343,44.494
+P a -217 | Through the marshes to Lake Trasimene | Durch die Sümpfe zum Trasimenischen See | spring – June 217 BCE | Frühjahr – Juni 217 v. Chr. | Bononia 11.343,44.494; Faesulae 11.29,43.81; Arretium 11.88,43.46; Trasimene 12.2,43.2
+P a -217 | Picenum, Apulia and Campania | Picenum, Apulien und Kampanien | summer – winter 217 BCE | Sommer – Winter 217 v. Chr. | Trasimene 12.2,43.2; Spoletium 12.74,42.73; Hadria 13.98,42.58; Luceria 15.335,41.507; Beneventum 14.78,41.13; Ager Falernus 14.0,41.18; Allifae 14.337,41.327; Gerunium 14.93,41.75
+P a -216 | To Cannae and Capua | Nach Cannae und Capua | summer – autumn 216 BCE | Sommer – Herbst 216 v. Chr. | Gerunium 14.93,41.75; Cannae 16.13,41.31; Compsa 15.33,40.81; Capua 14.25,41.09
+P a -215--212 | War in the south | Krieg im Süden | 215–212 BCE | 215–212 v. Chr. | Capua 14.25,41.09; Nola 14.53,40.93; Arpi 15.6,41.55; Cannae 16.13,41.31; Tarentum 17.24,40.476
+P a -211 | March on Rome | Zug vor Rom | 211 BCE | 211 v. Chr. | Capua 14.25,41.09; Casinum 13.83,41.49; Fregellae 13.53,41.535; Rome 12.53,41.9
+P r -211--203 | Back to Bruttium | Zurück nach Bruttium | 211–203 BCE | 211–203 v. Chr. | Rome 12.53,41.9; Fucinus 13.7,41.95; Luceria 15.335,41.507; Venusia 15.815,40.97; Thurii 16.49,39.72; Croton 17.127,39.08
+P s -203 | Hannibal recalled to Africa | Hannibal kehrt nach Afrika zurück | autumn 203 BCE | Herbst 203 v. Chr. | Croton 17.2,39.05; - 17.33,38.83; - 15.58,37.08; - 15.18,36.42; - 11.62,36.42; Leptis Minor 10.95,35.7; Hadrumetum 10.66,35.83
+
+= punic2 | -218--202 | 3,39.6,4.4 | Second Punic War: Spain and Africa | Zweiter Punischer Krieg: Spanien und Afrika
+R s -218 | Gnaeus Scipio to Emporion | Gnaeus Scipio nach Emporion | 218 BCE | 218 v. Chr. | Pisae 10.25,43.66; - 7.57,43.58; - 6.78,43.02; - 6.18,42.83; - 5.53,42.92; Massalia 5.36,43.2; - 5.23,43.02; - 4.38,43.02; - 3.48,42.12; Emporion 3.14,42.14
+R a -218--211 | The elder Scipios | Die älteren Scipionen | 218–211 BCE | 218–211 v. Chr. | Emporion 3.12,42.13; Tarraco 1.25,41.12; Ibera .52,40.81; Saguntum -.28,39.68; Kastilo -3.5,38
+R a -209 | Scipio takes New Carthage | Scipio nimmt Neukarthago | 209 BCE | 209 v. Chr. | Tarraco 1.25,41.12; Ebro .6,40.85; Saguntum -.28,39.68; Akra Leuke -.48,38.35; New Carthage -.99,37.6
+R a -208--206 | Baecula and Ilipa | Baecula und Ilipa | 208–206 BCE | 208–206 v. Chr. | Tarraco 1.25,41.12; Saguntum -.28,39.68; Baecula -3.5,37.95; Ilipa -5.95,37.52; Gades -6.28,36.52
+P a -208--207 | Hasdrubal to the Metaurus | Hasdrubal zum Metaurus | 208–207 BCE | 208–207 v. Chr. | Baecula -3.5,37.95; Tagus -3.4,40; - -2.4,42.2; Western Pyrenees -1.4,43.2; Tolosa 1.444,43.6; Arverni 3.087,45.778; Isère 4.88,45; Alps 6.72,44.93; Placentia 9.7,45.052; Ariminum 12.568,44.061; Metaurus 12.95,43.7
+P s -206--203 | Mago to Liguria | Mago nach Ligurien | 206–205 BCE | 206–205 v. Chr. | Gades -6.3,36.5; - -6.38,36.27; - -6.07,35.98; - -5.42,35.98; - -4.32,36.48; - -2.03,36.52; - -1.17,37.33; - -0.57,37.42; - 0.43,38.42; - 1.62,38.42; - 2.18,38.92; - 3.03,38.92; - 3.83,39.62; - 4.12,39.62; Minorca 4.3,39.85; - 4.48,39.83; Genua 8.93,44.36
+R s -204 | Scipio lands near Utica | Scipio landet bei Utica | 204 BCE | 204 v. Chr. | Lilybaeum 12.4,37.8; - 10.98,37.73; Cape of the Beautiful God 10.3,37.2
+R a -204--203 | Utica and the Great Plains | Utica und die Großen Felder | 204–203 BCE | 204–203 v. Chr. | Cape of the Beautiful God 10.24,37.15; Utica 10.062,37.057; Great Plains 8.85,36.55; Tunis 10.2,36.8
+R a -203 | Laelius and Masinissa to Cirta | Laelius und Massinissa nach Cirta | 203 BCE | 203 v. Chr. | Great Plains 8.85,36.55; Cirta 6.61,36.365
+P a -202 | Hannibal to Zama | Hannibal nach Zama | 202 BCE | 202 v. Chr. | Hadrumetum 10.64,35.825; Zama 9.28,36.11
+R a -202 | Scipio to Zama | Scipio nach Zama | 202 BCE | 202 v. Chr. | Tunis 10.2,36.8; Bagradas 9.6,36.7; Zama 9.28,36.11
+
+= punic3 | -149--146 | 10.2,36.9,40 | Third Punic War | Dritter Punischer Krieg
+R s | Consuls sail to Utica | Die Konsuln segeln nach Utica | 149 BCE | 149 v. Chr. | Lilybaeum 12.4,37.8; - 11.12,37.73; - 10.48,37.08; Utica 10.2,37.1
+R a | Siege of Carthage | Belagerung Karthagos | 149–146 BCE | 149–146 v. Chr. | Utica 10.062,37.057; - 10.1,36.93; Carthage 10.32,36.85
+R a -149--147 | Against Nepheris | Gegen Nepheris | 149–147 BCE | 149–147 v. Chr. | Carthage 10.32,36.85; Tunis 10.2,36.8; Nepheris 10.4,36.56

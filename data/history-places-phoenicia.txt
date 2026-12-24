@@ -1,0 +1,46 @@
+PhGadir -6.294 36.53 Gadir · Cádiz~Gadir · Cádiz
+PhHuelva -6.95 37.257 Huelva
+PhRebanadilla -4.49 36.66 La Rebanadilla · Málaga
+PhKition 33.63 34.917 Kition · Larnaca~Kition · Larnaka
+PhNora 9.015 38.985 Nora · Sardinia~Nora · Sardinien
+PhUtica 10.062 37.057 Utica
+PhSaCaleta 1.333 38.867 Sa Caleta · Ibiza
+PhIbiza 1.437 38.907 Eresus · Ibiza
+PhPithekoussai 13.885 40.755 Pithekoussai · Ischia~Pithekussai · Ischia
+PhSybaris 16.49 39.72 Sybaris
+PhKroton 17.127 39.08 Kroton · Crotone
+PhKyzikos 27.87 40.39 Kyzikos
+PhSinope 35.15 42.03 Sinope · Sinop
+PhLaLaja -.75 37.73 Bajo de la Campana
+PhMassalia 5.37 43.296 Massalia · Marseille
+PhPantikapaion 36.468 45.351 Pantikapaion · Kerch~Pantikapaion · Kertsch
+PhEmporion 3.12 42.134 Emporion · Empúries
+PhLipara 14.95 38.467 Lipara · Lipari
+PhAlalia 9.7 42.05 Off Alalia · Corsica~Vor Alalia · Korsika
+PhElea 15.155 40.16 Elea · Velia
+PhKerkouane 11.099 36.946 Kerkouane
+PhPyrgi 11.963 42.015 Pyrgi · Santa Severa
+PhTauric 33.493 44.611 Chersonesos · Sevastopol~Chersonesos · Sewastopol
+PhCapeBon 11 37.03 Latomiae · Cape Bon~Latomiae · Kap Bon
+PhAspis 11.1 36.84 Aspis · Kelibia
+PhCamarinaSea 14.38 36.8 Off Camarina~Vor Kamarina
+PhHeircte 13.35 38.17 Heircte · near Palermo~Heirkte · bei Palermo
+PhBagradas 10.1 36.95 River Bagradas~Fluss Bagradas
+PhKaralis 9.114 39.218 Karalis · Cagliari
+PhSpainEast -.48 38.35 South-eastern Spain~Südostspanien
+PhNewCarthage -.99 37.6 New Carthage · Cartagena~Neukarthago · Cartagena
+PhCissa 1.25 41.12 Cissa · near Tarragona~Cissa · bei Tarragona
+PhEbroMouth .87 40.72 Mouth of the Ebro~Ebromündung
+PhArno 11.0 43.8 Arno valley~Arnotal
+PhFalernus 14.05 41.17 Ager Falernus
+PhRomeGate 12.51 41.91 Before the walls of Rome~Vor den Mauern Roms
+PhBaetis -3.6 38.0 Upper Baetis~Oberer Baetis
+PhBaecula -3.5 37.95 Baecula
+PhVenusia 15.85 40.95 Near Venusia~Bei Venusia
+PhCampsUtica 10.13 37.02 Near Utica~Bei Utica
+PhCirta 6.61 36.365 Cirta · Constantine
+PhHarbour 10.326 36.844 Carthage · Harbours~Karthago · Häfen
+PhLibyssa 29.45 40.79 Libyssa · Gebze
+PhBorder 9.1 36.3 Western border of Carthage~Westgrenze Karthagos
+PhNepheris 10.4 36.56 Nepheris
+PhMalta 14.52 35.86 Malta
