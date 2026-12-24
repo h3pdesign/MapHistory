@@ -68,7 +68,7 @@ export function mongolMap(draw){
       ctx.globalAlpha=solid*(mongol?.85:.5);ctx.strokeStyle=mongol?ink.edge:ink.border;ctx.lineWidth=mongol?1.3:.7;ctx.stroke()
     }
     const near=Math.max(0,Math.log2(size/6)),width=Math.min(3,1+near*.4),kinds=[[],[],[],[]]
-    for(const r of from.routes)if((r.kind===0||r.kind===2||size>7)&&seen(r))kinds[r.kind].push(r)
+    if(!view.noRoutes)for(const r of from.routes)if((r.kind===0||r.kind===2||size>7)&&seen(r))kinds[r.kind].push(r)
     kinds.forEach((lines,i)=>tappable(view,known[i],{lines,quiet:true}))
     function stroke(items,colour,width,opacity,dash=[]){
       if(!items.length)return

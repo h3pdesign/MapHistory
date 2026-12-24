@@ -18,6 +18,7 @@ import {aqueducts} from './aqueducts.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
 import {trail,writeAlong} from './routeLabels.js'
 import {begin,centreFor,course,graticule,pointAt,screenPoint,tappable,upright} from './vectorMap.js'
+import {turningPicture} from './turning.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import './atlas.css'
@@ -232,7 +233,7 @@ export function createAtlas(){
     box.replaceChildren()
     box.hidden=!key
     if(!key)return
-    const api={setYears:chronicle.setYears,years:chronicle.years,camera:historyCamera,home:chronicle.home}
+    const api={setYears:chronicle.setYears,years:chronicle.years,camera:historyCamera,home:chronicle.home,showRoutes:chronicle.showRoutes}
     // The plans keep their place while a map renews its own controls.
     const own=Object.assign(document.createElement('div'),{className:'mapControls'})
     ground.controls(box,api,charts[selectedChart])
@@ -490,7 +491,7 @@ export function createAtlas(){
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
     if(turned)projection.angle(-turned)
-    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
+    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
     // Close to a city its own plan stands for rivers and roads of the wider maps.
     if(historical&&layer){view.city=ground.here(view);view.covers=ground.covers(view)}
     // Maps may draw more simply while the globe moves. Once it rests, a last picture shows everything.
@@ -499,8 +500,12 @@ export function createAtlas(){
     stood=camera
     clearTimeout(rest)
     if(view.moving)rest=setTimeout(draw,120)
+    // Close views show few maps at once, so only slow views from afar turn as a picture.
+    const turning=view.moving&&globe&&paint&&historical&&layer&&!comparison&&slow&&scale*Math.PI/180<200
+    if(!turning)turner.drop()
     scene=view
-    paint?.({w,h,dpr,globe,lon,lat,turned,projection,blend:layer?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1})
+    const relief=picture=>paint?.({w,h,dpr,globe,lon,lat,turned,projection,blend:layer?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1,picture})
+    if(!turning)relief()
     const path=geoPath(projection,ctx)
     function stroke(shape,ink,width,fill){
       ctx.beginPath();path(shape)
@@ -513,25 +518,33 @@ export function createAtlas(){
     }else{
       stroke(sphere,'#ffe7b077',1)
     }
-    if(paint&&zoom>1.8&&(layer||blend<.3)){
-      ctx.save()
-      if(layer&&charts[selectedChart].rivers)outside(charts[selectedChart].rivers,projection,w,h)
-      if(view.city)outside(view.city.box,projection,w,h)
-      streams(view)
-      ctx.restore()
+    // Rivers and the net of lines lie below the maps.
+    function below(ctx,view){
+      if(paint&&zoom>1.8&&(layer||blend<.3)){
+        ctx.save()
+        if(layer&&charts[selectedChart].rivers)outside(ctx,charts[selectedChart].rivers,view)
+        if(view.city)outside(ctx,view.city.box,view)
+        streams(ctx,view)
+        ctx.restore()
+      }
+      if(layer||blend<.8){
+        const {seen,line}=begin(ctx,view)
+        ctx.beginPath()
+        for(const piece of grid)if(seen(piece))line(piece,true)
+        ctx.lineWidth=.6;ctx.strokeStyle='#233c3c35';ctx.stroke()
+      }
+      ctx.lineJoin=ctx.lineCap='round'
     }
-    if(layer||blend<.8){
-      const {seen,line}=begin(ctx,view)
-      ctx.beginPath()
-      for(const piece of grid)if(seen(piece))line(piece,true)
-      ctx.lineWidth=.6;ctx.strokeStyle='#233c3c35';ctx.stroke()
+    let spent=performance.now()
+    if(!turning){
+      below(ctx,view)
+      if(layer)layer.base(ctx,view)
+      if(historical&&layer){waters.base(ctx,view);ground.base(ctx,view)}
     }
-    ctx.lineJoin=ctx.lineCap='round'
-    if(layer)layer.base(ctx,view)
-    if(historical&&layer){waters.base(ctx,view);ground.base(ctx,view)}
+    spent-=performance.now()
     if(layer?.credit&&get('credit').textContent!==layer.credit())get('credit').textContent=layer.credit()
     const key=get('routeKey')
-    key.hidden=historical?!comparison:!lines.length
+    key.hidden=historical?!comparison||view.noRoutes:!lines.length
     function route(geometry,ink,width){
       const dash={land:[11,6],polar:[11,6],port:[1,4],river:[6,3,1,3],air:[2,6]}
       function finish(mode){
@@ -570,16 +583,28 @@ export function createAtlas(){
     }
     if(historical){
       hits=[]
-      if(comparison)for(const f of lines){
+      if(comparison&&!view.noRoutes)for(const f of lines){
         tappable(view,aboutJourney(f.properties.journey_id),{lines:pieces(f.geometry)})
         route(f.geometry,color(f),1.8)
       }
-      if(chronicle.route()&&!chronicle.route().place)highlight(ctx,view,view.marks,chronicle.route())
+      const marked=chronicle.route()&&!chronicle.route().place&&chronicle.route()
+      if(marked)highlight(ctx,view,view.marks,marked)
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
+      if(turning){
+        const key=[selectedChart,view.years,view.noRoutes,w,h,dpr,language].join()
+        turner.update(view,dpr,key,boxes,(ctx,view,boxes)=>{
+          const {base,places}=layer.parts?.(ctx,view,boxes)||{base:[()=>layer.base(ctx,view)],places:[()=>layer.places(ctx,view,boxes)]}
+          return [()=>below(ctx,view),...base,()=>{waters.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},...places,()=>waters.places(ctx,view,boxes)]
+        })
+        relief(turner.shown())
+        return
+      }
+      spent+=performance.now()
       if(layer&&(!ground.places(ctx,view,boxes)||layer.ownNames))layer.places(ctx,view,boxes)
       if(layer)waters.places(ctx,view,boxes)
+      slow=performance.now()-spent>4
       chronicle.aboutTown()
-      if(comparison)named(boxes)
+      if(comparison&&!view.noRoutes)named(boxes)
       return
     }
     if(layer)layer.places(ctx,view)
@@ -649,7 +674,7 @@ export function createAtlas(){
   let rivers
   // Leave out the common rivers where a drawn map has its own.
   // A fifth number is the size in pixels per degree from which that counts.
-  function outside([west,south,east,north,from=0],projection,w,h){
+  function outside(ctx,[west,south,east,north,from=0],{projection,w,h}){
     if(projection.scale()*Math.PI/180<from)return
     if(globe&&geoDistance([(west+east)/2,(south+north)/2],[lon,lat])>1.4)return
     const corners=[[west,south],[east,south],[east,north],[west,north]].map(p=>projection(p))
@@ -659,7 +684,7 @@ export function createAtlas(){
     ctx.closePath()
     ctx.clip('evenodd')
   }
-  function streams(view){
+  function streams(ctx,view){
     if(!rivers){
       rivers=[]
       load('./earth/rivers.json').then(found=>{
@@ -686,7 +711,9 @@ export function createAtlas(){
     }
     ctx.globalAlpha=1
   }
-  let stood='',rest
+  // slow tells whether drawing the maps last took more than 4 ms.
+  let stood='',rest,slow=false
+  const turner=turningPicture()
   function draw(){if(!frame)frame=requestAnimationFrame(render)}
   new ResizeObserver(draw).observe(canvas)
   function hideEntry(){
@@ -1008,7 +1035,10 @@ export function createAtlas(){
     if(historical)await setMode(false)
     await showRoutes([row])
   }
-  const browse=catalogue(playArchive,showRoutes)
+  const browse=catalogue(playArchive,(rows,area)=>{
+    if(historical)chronicle.showRoutes()
+    return showRoutes(rows,area)
+  })
   get('chooseRoutes').onclick=get('archiveOpen').onclick=()=>{pauseTrip();browse()}
   get('showEveryRoute').onclick=()=>browse(true)
   onLanguage(()=>{
