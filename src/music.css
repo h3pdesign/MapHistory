@@ -1,0 +1,19 @@
+button.musicChoice,#atlas button.musicChoice,#battle button.musicChoice{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;min-width:32px;height:32px;padding:0 10px;flex:none;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--accent);font-size:13px;font-weight:600}
+button.musicChoice span,.battleTop button.musicChoice span{border:0;padding:0;font-size:inherit;color:inherit;display:inline}
+button.musicChoice svg{width:16px;height:16px}
+button.musicChoice[aria-pressed=true],#atlas button.musicChoice[aria-pressed=true],#battle button.musicChoice[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.musicPanel{position:fixed;inset:auto;margin:0;width:min(310px,calc(100vw - 16px));box-sizing:border-box;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#16302a;box-shadow:0 12px 34px #16302a33;font-size:13px;line-height:1.45;text-align:left;white-space:normal}
+.musicPanel small,.musicPanel strong{display:block}
+.musicPanel :is(small,p){color:var(--muted)}
+.musicPanel strong{margin-top:2px;font-size:16px;font-weight:650}
+.musicPanel p{margin:6px 0}
+.musicPanel a{color:var(--accent)}
+.musicPanel>div{display:flex;gap:8px;margin-top:12px}
+.musicPanel>div button,#battle .musicPanel>div button{display:inline-flex;flex:1;align-items:center;justify-content:center;gap:6px;width:auto;height:36px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--accent);font-size:13px;font-weight:600;white-space:nowrap}
+.musicPanel button svg{width:16px;height:16px}
+.musicPanel button:disabled{opacity:.45}
+.musicPanel label{display:flex;align-items:center;gap:10px;margin-top:12px}
+.musicPanel label[hidden]{display:none}
+.musicPanel label span{display:flex;border:0!important;padding:0!important}
+.musicPanel label input{flex:1;min-width:0;accent-color:var(--accent);background:linear-gradient(var(--line),var(--line)) center/100% 4px no-repeat}
+@media(max-width:760px){button.musicChoice span,.battleTop button.musicChoice span{display:none}button.musicChoice,#atlas button.musicChoice,#battle button.musicChoice{padding:0}}

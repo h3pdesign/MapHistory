@@ -1,5 +1,7 @@
 import {regions} from './regions.js'
 import {language,t,onLanguage,languageButton,translateTemplate,setLanguage} from './i18n.js'
+import {musicButton} from './musicSwitch.js'
+import {resumeMusic,setScene} from './music.js'
 import './style.css'
 import { archaeology } from './sites.js'
 import {Landmark, ChevronRight, Database, createElement, Layers, Map, MapPin, MapPinned, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, Eye, EyeOff, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X, Trash2, Settings2, FileImage, Globe, Check, LocateFixed, FlaskConical} from 'lucide'
@@ -15,6 +17,7 @@ const $=id=>document.getElementById(id)
 const dialog=document.querySelector('dialog')
 document.documentElement.lang=language
 const renderLabels=translateTemplate(document.body)
+musicButton(document.querySelector('header'))
 languageButton(document.querySelector('header'))
 window.setMapLanguage=setLanguage
 const mobile=matchMedia('(max-width:760px)')
@@ -162,7 +165,14 @@ const setLink=hash=>{
   if(!native)history.replaceState(null,'',hash===links.start?location.pathname+location.search:hash)
 }
 let section
+// History, expeditions and each battle choose their music themselves.
+const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700]}
+resumeMusic()
 function enter(id){
+  if(scenes[id]){
+    const [area,...years]=scenes[id]
+    setScene({area,years})
+  }
   section=id
   markSection(id)
 }
