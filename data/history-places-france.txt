@@ -80,7 +80,6 @@ FrrWetzlar 8.500 50.555 Wetzlar
 FrrRastatt 8.204 48.858 Rastatt
 FrrRome 12.483 41.893 Rome · Capitol~Rom · Kapitol
 FrrBern 7.448 46.948 Bern
-FrrVinegarHill -6.555 52.502 Vinegar Hill
 FrrCastlebar -9.299 53.855 Castlebar
 FrrNaples 14.2525 40.8384 Naples · Castel Nuovo~Neapel · Castel Nuovo
 FrrNaplesMarket 14.267 40.847 Naples · Piazza Mercato~Neapel · Piazza Mercato
