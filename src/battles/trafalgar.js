@@ -222,6 +222,8 @@ export default seaBattle({
     [7,9.4,1006,342,['Victory and Redoutable','Victory und Redoutable'],'VIC RED TEM FOU BUC NEF'],[8.6,10.4,1008,272,['Around Santísima Trinidad','Um die Santísima Trinidad'],'NEB TRI CON LEV AGU AFR'],
     [7.6,10.9,970,722,['Against Gravina’s squadron','Gegen Gravinas Geschwader'],'PRI REV DRE JUA DFC ILD THU ACB BER ARA'],[10.4,11.3,928,330,['Neptuno cut off','Neptuno abgeschnitten'],'NEO MIN SPA'],[10.2,11.1,999,232,['Last fight of Intrépide','Letzter Kampf der Intrépide'],'INT AFR ORI AJA LEV']],
   sea:{
+    // The moment and the parts of the printed plan that stay when the ships move: chart, compass and title.
+    printed:4,keep:[[4,504,457,363],[16,62,130,302],[484,640,284,202]],
     metres:8,wind:292,swell:270,
     // Light and weather by phase: height and compass bearing of the sun, clouds, height of the swell, haze.
     sky:[[0,3,100,.35,1.6,.3],[1,9,108,.3,1.6,.3],[2,24,126,.25,1.5,.25],[4,42,172,.22,1.4,.25],[8,40,196,.28,1.4,.4],[10,27,224,.38,1.5,.45],[11,12,240,.5,1.7,.5],[12,1.5,252,.62,1.9,.5],[12.5,-6,258,.9,2.6,.7],[13,-9,262,1,3.8,.9]],

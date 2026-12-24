@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft} from 'lucide'
+import {createElement,ArrowLeft,Rotate3d} from 'lucide'
 import {t,language,onLanguage,languageButton} from './i18n.js'
 import {battles,loadBattle} from './battles/index.js'
 import {createBattle} from './waterloo.js'
@@ -10,9 +10,9 @@ import './napoleon.css'
 export function createNapoleon(notice,adopt){
   const el=document.createElement('dialog')
   el.id='battles'
-  el.innerHTML=`<div class="battleTop"><button data-back>${createElement(ArrowLeft).outerHTML}</button><h1></h1><span>1800–1815</span><div class="spacer"></div></div><div class="page"><div class="intro"><p></p></div><div class="cards"></div></div>`
+  el.innerHTML=`<div class="battleTop"><button data-back>${createElement(ArrowLeft).outerHTML}</button><h1></h1><span>1800–1815</span><div class="spacer"></div></div><div class="page"><div class="intro"><p></p></div><div class="groups"></div></div>`
   document.body.append(el)
-  const back=el.querySelector('[data-back]'),cards=el.querySelector('.cards')
+  const back=el.querySelector('[data-back]'),groups=el.querySelector('.groups')
   let current,request=0
   const setHash=hash=>history.replaceState(null,'',location.pathname+location.search+hash)
 
@@ -22,10 +22,11 @@ export function createNapoleon(notice,adopt){
     const i=language==='de'?1:0
     el.setAttribute('aria-label',t('Napoleonic Battles'))
     el.querySelector('h1').textContent=t('Napoleonic Battles')
-    el.querySelector('p').textContent=t('Ten battles on printed plans, real terrain and the sea. Choose one to follow it phase by phase.')
+    el.querySelector('p').textContent=t('Battles on printed plans, real terrain and the sea. Choose one to follow it phase by phase.')
     back.title=t('Back to terrain')
     back.setAttribute('aria-label',back.title)
-    cards.innerHTML=battles.map(b=>`<button data-battle="${b.id}"><img src="./battles/${b.id}-thumb.webp" alt="" loading="lazy"><span class="when">${b.date[i]}</span><strong>${b.name[i]}</strong><span>${b.place[i]}</span><span>${b.sides[i]}</span><span class="outcome">${b.outcome[i]}</span></button>`).join('')
+    const card=b=>`<article><button data-battle="${b.id}"><img src="./battles/${b.id}-thumb.webp" alt="" loading="lazy"><span class="when">${b.date[i]}</span><strong>${b.name[i]}</strong><span>${b.place[i]}</span><span>${b.sides[i]}</span><span class="outcome">${b.outcome[i]}</span></button><button data-battle="${b.id}" data-relief aria-label="${b.name[i]}: ${t('3D view')}">${createElement(Rotate3d).outerHTML}${t('3D view')}</button></article>`
+    groups.innerHTML=[['Battles at sea',b=>b.sea],['Battles on land',b=>!b.sea]].map(([name,fits])=>`<h2>${t(name)}</h2><div class="cards${fits({sea:true})?' sea':''}">${battles.filter(fits).map(card).join('')}</div>`).join('')
   })
 
   function overview(){
@@ -59,9 +60,9 @@ export function createNapoleon(notice,adopt){
     request++
     if(el.open)el.close()
   }
-  cards.onclick=e=>{
+  groups.onclick=e=>{
     const card=e.target.closest('[data-battle]')
-    if(card)show(card.dataset.battle)
+    if(card)show(card.dataset.battle,'relief' in card.dataset)
   }
   back.onclick=close
   el.onclose=()=>{

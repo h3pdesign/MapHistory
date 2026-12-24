@@ -5,7 +5,7 @@ import {withParts,yearShown} from './plans.js'
 import {cityStages} from './cityStages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
-import {createElement,Swords,Anchor,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Route,ArrowRight,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
+import {createElement,Swords,Anchor,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
 import {download} from './export.js'
@@ -336,13 +336,26 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     more.onclick=()=>openRoutes([town])
   }
   async function note(section,row){
-    section.innerHTML='<small></small><h2></h2><p></p><div class="tripLinks" hidden><a class="openRoute" hidden></a><button class="followRoute" hidden></button><a class="openRoute" hidden></a></div><a target="_blank" rel="noopener" hidden></a>'
+    section.innerHTML='<small></small><h2></h2><p></p><div class="tripLinks" hidden><button class="followRoute" hidden></button><a class="openRoute" hidden></a></div><a target="_blank" rel="noopener" hidden></a>'
     const c=categories[row[3]]
     section.style.setProperty('--tone',c[2])
     section.querySelector('small').textContent=date(row)+' · '+place(row)+' · '+t(...c)
     section.querySelector('h2').textContent=title(row)
     const p=section.querySelector('p'),a=section.querySelector('a[target]')
     p.textContent='…'
+    const battle=battleOf(row)
+    if(battle){
+      const links=Object.assign(make('div'),{className:'battleLinks'})
+      const button=(icon,text,href)=>{
+        const a=Object.assign(make('a'),{href})
+        a.append(createElement(icon),text)
+        links.append(a)
+      }
+      button(battle.sea?Anchor:Swords,t('View the battle','Schlacht ansehen'),'#'+battle.id)
+      button(Rotate3d,'3D','#'+battle.id+'-3d')
+      // Above the text, where a small phone card shows it without scrolling.
+      p.before(links)
+    }
     try{
       const data=await read('notes-'+row.note[0])
       if(!section.isConnected)return
@@ -351,27 +364,19 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       a.hidden=false
       a.href=url
       a.textContent=(source?source+' · ':'')+new URL(url).hostname.replace(/^www\./,'')+' ↗'
-      const links=section.querySelector('.tripLinks'),[detail,page]=links.querySelectorAll('.openRoute')
-      const link=(a,href,where)=>{
-        const place=make('small',where)
-        place.append(createElement(ArrowRight))
-        a.href=href
-        a.append(place)
-        a.hidden=links.hidden=false
-      }
-      const battle=battleOf(row)
-      if(battle){
-        detail.textContent=t('Battle map · ','Schlachtplan · ')+t(...battle.name)
-        link(detail,'#'+battle.id,t('Napoleonic Battles','Napoleonische Schlachten'))
-      }
       if(!route)return
+      const links=section.querySelector('.tripLinks'),page=links.querySelector('.openRoute')
       const follow=section.querySelector('.followRoute')
       follow.hidden=false
       follow.replaceChildren(createElement(Play),t('Follow the journey','Reise verfolgen'))
       follow.onclick=()=>{stop();routes.play(route)}
       // The same expedition with all its stops in Discovering the World.
       page.append(row[3]==='x'?t('All stops','Alle Stationen'):'')
-      link(page,'#forster?route='+route,'Discovering the World')
+      const where=make('small','Discovering the World')
+      where.append(createElement(ArrowRight))
+      page.append(where)
+      page.href='#forster?route='+route
+      page.hidden=links.hidden=false
       page.onclick=e=>{e.preventDefault();stop();routes.open(route)}
       if(row[3]!=='x')routes.title(route).then(name=>{page.prepend(name)})
       if(row===selected&&trail!==route){trail=route;routes.show(route)}
