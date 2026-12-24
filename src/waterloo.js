@@ -8,7 +8,7 @@ import {demCredit} from './export.js'
 import {fleetOf} from './fleet.js'
 import './waterloo.css'
 
-// Play one battle of the Napoleonic theme. Data modules live in src/battles.
+// Play one battle. Data modules live in src/battles.
 const number=n=>n==null?'—':typeof n==='string'?tr(n):n.toLocaleString(language)
 function report([army,,name],{records,campaign,sea}){
   if(sea){
@@ -66,10 +66,12 @@ function position(unit,t){
 
 // The new battles share one kind of plan and one way of registering it.
 const planSources=({plan,links,notes})=>`
-      <p>Selected formations, schematic movements and compressed time. Positions are interpreted from the accounts below${plan.drawn?'':' and the printed plan'}. They are not measured. Symbols do not show troop strength.</p>
+      <p>Selected formations, schematic movements and compressed time. Positions are interpreted from the accounts below${plan.drawn||plan.survey?'':' and the printed plan'}. They are not measured. Symbols do not show troop strength.</p>
       ${notes.map(note=>`<p>${note}</p>`).join('')}
       <p>Accounts ·${links.map(([name,url])=>` <a target="_blank" rel="noopener" href="${url}">${name}</a>`).join(' ·')}</p>
-      ${plan.drawn?`<p>Chart · Drawn for this map, because the atlas of 1852 has no plan of this battle.</p>${plan.coast?`<p>Coast and hills are those of today, from <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a>.</p><p>DEM ${demCredit}</p>`:''}`:`<p>Plan · A. K. Johnston, <a target="_blank" rel="noopener" href="https://www.davidrumsey.com/luna/servlet/detail/${plan.sheet}">Atlas to Alison’s History of Europe</a>, Edinburgh 1852. Scan © Cartography Associates, David Rumsey Map Collection.</p>`}
+      ${plan.drawn?`<p>Chart · Drawn for this map, because the atlas of 1852 has no plan of this battle.</p>${plan.coast?`<p>Coast and hills are those of today, from <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a>.</p><p>DEM ${demCredit}</p>`:''}`:plan.survey?`<p>Map · <a target="_blank" rel="noopener" href="https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_SCAN-EM-40K">Carte de l’état-major 1:40,000</a>, surveyed between 1820 and 1866. IGN, Licence Ouverte. It shows the ground, not the troops.</p>
+      <p>3D uses modern <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a> elevations. Modern buildings, quarries and embankments are included.</p>
+      <p>DEM ${demCredit}</p>`:`<p>Plan · A. K. Johnston, <a target="_blank" rel="noopener" href="https://www.davidrumsey.com/luna/servlet/detail/${plan.sheet}">Atlas to Alison’s History of Europe</a>, Edinburgh 1852. Scan © Cartography Associates, David Rumsey Map Collection.</p>`}
       ${plan.landmarks?`<p>3D uses modern <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a> elevations. Modern lakes, quarries and embankments are included. Landmarks used for the fit: <b>${plan.landmarks}</b>. Average error: <b>${plan.rms}</b> m.</p>
       <p>DEM ${demCredit}</p>`:''}`
 const totalsTable=({totals,colours})=>`<details class="battleTotals" open><summary>Forces and losses</summary>
@@ -236,7 +238,7 @@ export function createBattle(data,battles,choose){
 
     nodes.forEach((node,i)=>{
       const {leader,strength,loss}=reports[i]
-      const text=mode==='Commanders'?(data.campaign?leader:tr(leader)).split(' · ')[0].split(' (')[0].replace(/^(Gen |Lt Col |Prince (of )?|Major |Marshal |Archduke |Grand Duke |Crown Prince |General |Marschall |Fürst |Erzherzog |Großfürst |Kronprinz |Erbprinz (von )?)/,''):mode==='Troops'||mode==='Guns'?strength:loss
+      const text=mode==='Commanders'?(data.campaign?leader:tr(leader)).split(' · ')[0].split(' (')[0].replace(/^(Gen |Lt Col |Prince (of )?|Major |Marshal |Archduke |Grand Duke |Crown Prince |General |Marschall |Fürst |Erzherzog |Großfürst |Kronprinz |Erbprinz (von )?|Prinz (von |zu )?)/,''):mode==='Troops'||mode==='Guns'?strength:loss
       if(sea){node.querySelector('.shipName').textContent=mode==='Activity'?tr(sea.ships[i].label):mode==='Commanders'?tr(leader).split(' · ').at(-1):text;return}
       const tag=node.querySelector('.tag')
       const width=Math.max(26,text.length*7+10)

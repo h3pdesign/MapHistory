@@ -75,7 +75,7 @@ struct Section: Identifiable {
                        route:.expeditions(nil),entries:journeys+types)
     }
     private static var battles:Section {
-        Section(id:"battles",title:["Napoleonic Battles","Napoleonische Schlachten"],
+        Section(id:"battles",title:["Battles","Schlachten"],
                 text:["Printed plans, real terrain and the sea, animated phase by phase.","Gedruckte Pläne, echtes Gelände und See, Phase für Phase animiert."],
                 route:.battles,entries:BattleInfo.all.map { b in Entry(title:b.name.map { "\(b.year) "+$0 },route:.battle(b.id)) })
     }
@@ -119,6 +119,7 @@ struct CollectionHome: View {
         "World atlas · Natural Earth II. Henry Roberts, 1784. Lowry & Sharpe, 1847. Karl von Spruner, c. 500. SDUK, 1844. Rand McNally, 1912, Library of Congress.",
         "Jean Janvier, 1762 · Andriveau-Goujon, 1812 · scans © Cartography Associates, David Rumsey Map Collection. Stonehenge, c. 1890–1900 · Library of Congress.",
         "Napoleonic battles · A. K. Johnston, Atlas to Alison’s History of Europe, Edinburgh 1852. Scans © Cartography Associates, David Rumsey Map Collection. Waterloo · J. W. Haweis, 1908.",
+        "Gravelotte, Sedan · Carte de l’état-major 1:40,000, 1820–1866. IGN, Licence Ouverte.",
         "Aarhus Vandværk · O. Jørgensen, 1922 · AarhusWiki. Århus Bygrunde · A. Hecht, 1858 · Klimadatastyrelsen. Cropped and georeferenced · creativecommons.org/licenses/by/4.0/",
         "Århus 1873 · scan by Sten Porse · Wikimedia Commons. Cropped and georeferenced · creativecommons.org/licenses/by-sa/3.0/",
         "Aarhus nye Turistforening, 1915 · AarhusWiki. P. H. Resen, 1670 · Atlas Danicus. Frems Amtskort · Generalstabens Topografiske Afdeling. US Army Map Service · 1958, 1962.",

@@ -2,7 +2,7 @@
 
 Every drawn map of [History of the World](history-of-the-world.md): what it shows, its sources and licences, its limits and how to rebuild it. Data files that are derived from ODbL or share-alike sources stay under the licence named in their section.
 
-**Contents:** [Ancient Egypt](#ancient-egypt) · [Mesopotamia](#mesopotamia) · [Hittite Empire](#hittite-empire) · [African kingdoms](#african-kingdoms) · [Ancient China](#ancient-china) · [Great Wall of China](#great-wall-of-china) · [Roman Empire](#roman-empire) · [Persia and Alexander](#persia-and-alexander) · [Persian empires](#persian-empires) · [Seleucid Empire](#seleucid-empire) · [Migration period](#migration-period) · [The Caliphates](#the-caliphates) · [Medieval Europe](#medieval-europe) · [Renaissance Europe](#renaissance-europe) · [Denmark](#denmark) · [German history](#german-history) · [Britain and Scotland](#britain-and-scotland) · [British expansion overseas](#british-expansion-overseas) · [Spanish, Portuguese and Dutch expansion](#spanish-portuguese-and-dutch-expansion) · [Byzantium and the Ottoman Empire](#byzantium-and-the-ottoman-empire) · [Crusades and crusader states](#crusades-and-crusader-states) · [Russian Empire](#russian-empire) · [Mongols, Timur and the Silk Road](#mongols-timur-and-the-silk-road) · [Khmer Empire and Thailand](#khmer-empire-and-thailand) · [Japan and the shoguns](#japan-and-the-shoguns) · [Minoan world](#minoan-world) · [Greek world](#greek-world) · [Phoenicians, Greek colonies and Carthage](#phoenicians-greek-colonies-and-carthage) · [Hundred Years' War](#hundred-years-war) · [Thirty Years' War](#thirty-years-war) · [Prussia](#prussia) · [American War of Independence](#american-war-of-independence) · [American Civil War](#american-civil-war) · [Canada](#canada) · [French history](#french-history) · [Louis XIV](#louis-xiv) · [Great Northern War](#great-northern-war) · [The Maya](#the-maya) · [Aztec Empire](#aztec-empire) · [Inca Empire](#inca-empire) · [Pirates of the Caribbean](#pirates-of-the-caribbean) · [South American wars of independence](#south-american-wars-of-independence) · [Seven Years’ War](#seven-years-war) · [French Revolution](#french-revolution) · [Napoleonic Europe](#napoleonic-europe) · [India](#india) · [History of the United States](#history-of-the-united-states) · [Korean history](#korean-history) · [Arctic and Antarctica](#arctic-and-antarctica) · [World Wars](#world-wars) · [Great Depression](#great-depression) · [Megalithic sites](#megalithic-sites) · [Naval battles](#naval-battles) · [Ancient shipwrecks](#ancient-shipwrecks)
+**Contents:** [Ancient Egypt](#ancient-egypt) · [Mesopotamia](#mesopotamia) · [Hittite Empire](#hittite-empire) · [African kingdoms](#african-kingdoms) · [Ancient China](#ancient-china) · [Great Wall of China](#great-wall-of-china) · [Roman Empire](#roman-empire) · [Persia and Alexander](#persia-and-alexander) · [Persian empires](#persian-empires) · [Seleucid Empire](#seleucid-empire) · [Migration period](#migration-period) · [The Caliphates](#the-caliphates) · [Medieval Europe](#medieval-europe) · [Renaissance Europe](#renaissance-europe) · [Denmark](#denmark) · [German history](#german-history) · [Britain and Scotland](#britain-and-scotland) · [British expansion overseas](#british-expansion-overseas) · [Spanish, Portuguese and Dutch expansion](#spanish-portuguese-and-dutch-expansion) · [Byzantium and the Ottoman Empire](#byzantium-and-the-ottoman-empire) · [Crusades and crusader states](#crusades-and-crusader-states) · [Knights Templar](#knights-templar) · [Russian Empire](#russian-empire) · [Mongols, Timur and the Silk Road](#mongols-timur-and-the-silk-road) · [Khmer Empire and Thailand](#khmer-empire-and-thailand) · [Japan and the shoguns](#japan-and-the-shoguns) · [Minoan world](#minoan-world) · [Greek world](#greek-world) · [Peloponnesian War](#peloponnesian-war) · [Phoenicians, Greek colonies and Carthage](#phoenicians-greek-colonies-and-carthage) · [Hundred Years' War](#hundred-years-war) · [Thirty Years' War](#thirty-years-war) · [Prussia](#prussia) · [American War of Independence](#american-war-of-independence) · [American Civil War](#american-civil-war) · [Canada](#canada) · [French history](#french-history) · [Louis XIV](#louis-xiv) · [Great Northern War](#great-northern-war) · [The Maya](#the-maya) · [Aztec Empire](#aztec-empire) · [Inca Empire](#inca-empire) · [Pirates of the Caribbean](#pirates-of-the-caribbean) · [South American wars of independence](#south-american-wars-of-independence) · [Seven Years’ War](#seven-years-war) · [French Revolution](#french-revolution) · [Napoleonic Europe](#napoleonic-europe) · [India](#india) · [History of the United States](#history-of-the-united-states) · [Korean history](#korean-history) · [Arctic and Antarctica](#arctic-and-antarctica) · [World Wars](#world-wars) · [Great Depression](#great-depression) · [Megalithic sites](#megalithic-sites) · [Naval battles](#naval-battles) · [Ancient shipwrecks](#ancient-shipwrecks)
 
 ## Roads of Europe
 
@@ -300,6 +300,19 @@ Routes cover 30 campaigns, from the People's Crusade of 1096 to the Hospitallers
 
 The borders are approximate, above all towards the desert and east of the Orontes. Many districts were shared or paid both sides. Each date stands for several years, so a town can change hands within them. Some corrections to the neighbours were needed: the source lets the Mamluks rule from 1241 instead of 1250 and gives northern Syria to the Mongols after 1260. The sites of Civetot, Xerigordon, Inab, La Forbie and Myriokephalon are uncertain. `python3 scripts/crusades.py <folder>` rebuilds the map.
 
+## Knights Templar
+
+**1119–1319 · Knights Templar** appears by itself when you choose **Knights Templar**. It shows about 170 castles, houses and seats of the order from Scotland to Galilee, over the borders of 13 dates between 1130 and 1319. A square marks a castle, a red cross a house, a red dot the seat of the master or the main house of a country. Each one tells on a click how long the order held it. Among the other maps of these years only the castles and houses appear, because those maps draw the realms.
+
+Routes cover 18 chapters, from Hugh of Payns' journey to the West in 1127 to Jacques de Molay's voyage to France and the siege of Miravet. Seven of them are shared with the maps of the Crusades and the Caliphates. The region has 46 events of its own and takes those of other maps that concern the order. After 1312 the seats of its successors remain: the Order of Christ in Portugal and the Order of Montesa in Valencia.
+
+- Borders: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The crusader states are those of the [Crusades](#crusades-and-crusader-states). Coasts: [Natural Earth](https://www.naturalearthdata.com), public domain.
+- Castles and their years: mainly the article [Templari](https://www.treccani.it/enciclopedia/templari_(Enciclopedia-dell'-Arte-Medievale)/) of the Enciclopedia dell'Arte Medievale, for German houses the [Templerlexikon](https://tu-dresden.de/gsw/fovog/textedaten/templerlexikon/templerniederlassungen) of TU Dresden, for England British History Online and Addison's history of 1842. Positions, and many French houses, come from [Wikidata](https://www.wikidata.org), CC0. The list stands in `scripts/templars.py`.
+- Routes: `data/campaigns/templars.txt`. The course between the named places is approximate, above all of the two journeys to the West and back.
+- Events: `data/chronology-templars.txt`, each with its own source.
+
+The list is a selection. The order had many hundreds of houses, and later owners confuse the record, since most went to the Hospitallers. For most houses the year in which the order received them was not found. They are shown from 1180 and say so on their card. La Roche Guillaume, La Roche Roussel and Caco are left out because their sites are disputed. Several castles in the Levant were lost and won back, and only the longer breaks are shown. The day of Jacques de Molay's death is given as 11, 18 or 19 March 1314. `python3 scripts/templars.py <folder>` rebuilds the map.
+
 ## Russian Empire
 
 **1462–1917 · Russian Empire** appears by itself when you choose that region. Its borders follow the timeline in 18 steps, from the Grand Principality of Moscow through the conquest of Siberia to Alaska, Central Asia and the eve of the First World War. Towns appear once they were founded. **Campaigns and the way east** holds 42 chapters, from Novgorod and the Ugra through Yermak, Bering, Russian America, Suvorov, the Caucasus and the Crimean War to the Trans-Siberian Railway and the Baltic Fleet’s voyage to Tsushima.
@@ -377,6 +390,42 @@ Build: `python3 scripts/japan.py FOLDER` and `python3 scripts/roads_east.py`, th
 ## Greek world
 
 The **Greek world** region joins the maps of its time. It opens with the colonies and Carthage, continues from 359 BCE with Persia, Alexander and his successors, and from 30 BCE with the Roman provinces. Its buttons lead from the colonies on the Black Sea to the Wars of the Successors. The **Roman world** does the same for its early years: before 91 BCE it shows Carthage and Rome, with buttons for the three Punic Wars, the Barcids in Spain and Hannibal’s march. [greekMap.js](../src/greekMap.js) and [romanMap.js](../src/romanMap.js) choose the map from the visible years.
+
+## Peloponnesian War
+
+**431–404 BCE · Peloponnesian War** appears by itself when you choose that region. It follows the war as Thucydides tells it and, from 411 BCE, Xenophon.
+
+- **The two alliances** in twelve stages from 435 to 404 BCE: Athens and the cities that paid it tribute, its allies with their own rule, cities that revolted, Sparta, the Peloponnesian League and Sparta's other allies, neutral cities and Persia. While the whole war is visible the map shows the sides of 431 BCE.
+- **116 routes** of armies and fleets in 16 campaigns, from Corcyra and Potidaea to Aegospotami. The passage for each stands in `data/campaigns/peloponnesian.txt`.
+- **The siege of Syracuse** in ten steps on the plan of the city, each with its walls, forts, attacks and a short account.
+- 60 events were added to those already there, each with a link to its passage.
+
+**Sources.** Thucydides and Xenophon's *Hellenica* in the English editions of the [Perseus Digital Library](https://www.perseus.tufts.edu/hopper/), coast from [Natural Earth](https://www.naturalearthdata.com/), public domain. Named places were compared with [Pleiades 4.1](https://doi.org/10.5281/zenodo.15540082). The main passages for the sides (T Thucydides, X *Hellenica*):
+
+| Region | Changes | Passages |
+| --- | --- | --- |
+| Allies at the start | both alliances | T 2.9 |
+| Corcyra, Rhegium, Leontini | with Athens 433 | T 1.44, 3.86 |
+| Olynthus and the Chalcidians | revolt 432 | T 1.58 |
+| Odrysian Thrace | with Athens 431 to 424 | T 2.29, 4.101 |
+| Lesbos | revolts 428, taken 427 | T 3.2, 3.50 |
+| Plataea | falls 427 | T 3.52–68 |
+| Sicily | 427 to 424, peace of Gela | T 3.86–90, 4.58–65 |
+| Cythera | Athenian 424 | T 4.53–57 |
+| Amphipolis, Acanthus | with Brasidas 424 | T 4.84–88, 4.102–106 |
+| Argos, Mantinea, Elis | with Athens 420, Mantinea back 417 | T 5.47, 5.81 |
+| Achaea | with Sparta 417 | T 5.82 |
+| Melos | taken 416 | T 5.84–116 |
+| Sicily and Italy | 415 to 413 | T 6.44–52, 6.88, 7.33, 7.57–58 |
+| Chios, Miletus, Ionia | revolt 412 | T 8.14–23 |
+| Rhodes, Hellespont, Byzantium, Thasos, Euboea | revolt 411 | T 8.44, 8.61–64, 8.80, 8.95 |
+| Chalcedon, Byzantium, Thasos | regained 408 to 407 | X 1.3, 1.4.9 |
+| Selinus, Himera, Acragas, Gela, Camarina | to Carthage 409 to 405 | X 1.1.37, 1.5.21, 2.3.5 |
+| All others | to Sparta 405 and 404 | X 2.2.1–9, 2.2.20, 2.3.6 |
+
+**Limits.** Nobody drew the borders of these cities. The regions were placed by hand after towns, rivers and mountains, so every line is approximate. Each region shows one side at a time: cities within it could differ, and Macedonia, which changed sides several times, keeps one colour. The cities of Asia are shown as Persian after 404, though that was settled only later. In Syracuse the course of the Athenian walls, the counter-walls and the forts is known only from the text, and Leon, Labdalum, the Circle and the forts on Plemmyrium have no certain site. The place of the surrender at the river Assinarus is approximate, and so are the places marked as such. Courses at sea are plausible lines between known stops.
+
+`python3 scripts/peloponnesian.py SOURCES` rebuilds the map and `scripts/campaigns.py` the routes and the siege from `data/campaigns/peloponnesian.txt` and `syracuse.txt`. The texts of the ten steps stand in [peloponnesianMap.js](../src/peloponnesianMap.js). `scripts/places.py` knows the new towns but was not run again, so 24 small ones have no founding date yet.
 
 ## Phoenicians, Greek colonies and Carthage
 
