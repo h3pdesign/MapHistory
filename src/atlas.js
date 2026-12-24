@@ -13,7 +13,7 @@ import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sail
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
-import {plans} from './plans.js'
+import {openRelief,plans} from './plans.js'
 import {aqueducts} from './aqueducts.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
 import {trail,writeAlong} from './routeLabels.js'
@@ -101,7 +101,7 @@ export function createAtlas(){
         <button id="dismiss" aria-label="Eintrag schließen"></button>
         <div class="placePicker"></div><div class="placeBody"></div>
       </article>
-      <div class="atlasZoom card"><button id="expandAtlas"></button>
+      <div class="atlasZoom card"><button id="cityRelief" hidden>3D</button><button id="expandAtlas"></button>
         <button id="near" aria-label="Vergrößern"></button>
         <button id="far" aria-label="Verkleinern"></button>
         <button id="home" aria-label="Gesamtansicht"></button>
@@ -241,6 +241,15 @@ export function createAtlas(){
     layer.controls?.(own,api)
     if(layer.controls)box.append(own)
     box.hidden=!box.childElementCount
+  }
+  // The plan in view can open in 3D.
+  function offerRelief(city){
+    const button=get('cityRelief')
+    button.hidden=!city
+    if(!city)return
+    button.title=language==='de'?'Stadt in 3D zeigen':'Show the city in 3D'
+    button.setAttribute('aria-label',button.title)
+    button.onclick=()=>openRelief(city,city.year)
   }
   const chartChoice=get('chartChoice')
   // Code and data of a drawn map arrive with its first use.
@@ -494,6 +503,7 @@ export function createAtlas(){
     const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
     // Close to a city its own plan stands for rivers and roads of the wider maps.
     if(historical&&layer){view.city=ground.here(view);view.covers=ground.covers(view)}
+    offerRelief(view.city?.relief?view.city:null)
     // Maps may draw more simply while the globe moves. Once it rests, a last picture shows everything.
     const camera=[lon,lat,scale,turned,tilt,globe,w,h].join()
     view.moving=camera!==stood
