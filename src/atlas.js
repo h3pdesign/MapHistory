@@ -493,6 +493,12 @@ export function createAtlas(){
     const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
     // Close to a city its own plan stands for rivers and roads of the wider maps.
     if(historical&&layer)view.city=ground.here(view)
+    // Maps may draw more simply while the globe moves. Once it rests, a last picture shows everything.
+    const camera=[lon,lat,scale,turned,tilt,globe,w,h].join()
+    view.moving=camera!==stood
+    stood=camera
+    clearTimeout(rest)
+    if(view.moving)rest=setTimeout(draw,120)
     scene=view
     paint?.({w,h,dpr,globe,lon,lat,turned,projection,blend:layer?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1})
     const path=geoPath(projection,ctx)
@@ -680,6 +686,7 @@ export function createAtlas(){
     }
     ctx.globalAlpha=1
   }
+  let stood='',rest
   function draw(){if(!frame)frame=requestAnimationFrame(render)}
   new ResizeObserver(draw).observe(canvas)
   function hideEntry(){
