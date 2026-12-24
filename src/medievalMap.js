@@ -80,11 +80,17 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
       ctx.globalAlpha=solid*.45*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.7;ctx.stroke()
     })
     function stroke(items,colour,width,opacity=1,dash=[]){
-      if(!items.length)return
-      ctx.beginPath()
-      items.forEach(line)
+      // The full picture returns as soon as the globe rests: soft bands and round ends of lines.
+      if(!items.length||view.moving&&width>4)return
+      if(view.moving){ctx.lineCap='butt';ctx.lineJoin='bevel'}
       ctx.globalAlpha=solid*opacity;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.setLineDash(dash)
-      ctx.stroke()
+      // Many short paths are drawn faster than a long one, but where they meet they show twice.
+      const some=view.moving?60:items.length
+      for(let i=0;i<items.length;i+=some){
+        ctx.beginPath()
+        for(let k=i;k<Math.min(i+some,items.length);k++)line(items[k])
+        ctx.stroke()
+      }
     }
     const kinds=[[],[],[],[]]
     for(const r of fine?detail.roads:map.roads)if((size>16||r.kind===0||r.kind===3)&&seen(r))kinds[r.kind].push(r)
