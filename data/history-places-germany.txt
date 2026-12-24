@@ -1,0 +1,118 @@
+DeReichenau 9.0622 47.6989 Reichenau
+DeFulda 9.6717 50.5540 Fulda
+DeLorsch 8.5695 49.6537 Lorsch
+DeCorvey 9.4102 51.7783 Corvey
+DeRegensburg 12.0946 49.0204 Regensburg
+DeGandersheim 10.0263 51.8700 Bad Gandersheim
+DeForchheim 11.0586 49.7197 Forchheim
+DeAachen 6.0839 50.7753 Aachen
+DeQuedlinburg 11.1371 51.7859 Quedlinburg
+DeMagdeburg 11.6346 52.1249 Magdeburg
+DeHavelberg 12.0790 52.8250 Havelberg
+DeBamberg 10.8826 49.8908 Bamberg
+DeHildesheim 9.9464 52.1489 Hildesheim
+DeKamba 8.3750 49.8520 Kamba on the Rhine~Kamba am Rhein
+DeSpeyer 8.4425 49.3172 Speyer
+DeBesancon 6.0241 47.2378 Besançon
+DeBodfeld 10.8386 51.7885 Bodfeld in the Harz~Bodfeld im Harz
+DeKaiserswerth 6.7345 51.2997 Kaiserswerth
+DeHomburg 10.6650 51.1150 Homburg on the Unstrut~Homburg an der Unstrut
+DeWormsD 8.3597 49.6303 Worms
+DeHohenmoelsen 12.0990 51.1560 Hohenmölsen
+DeMariaLaach 7.2526 50.4025 Maria Laach
+DeKoblenz 7.5979 50.3601 Koblenz
+DeFrankfurt 8.6818 50.1106 Frankfurt am Main
+DeRoncaglia 9.7900 45.0600 Roncaglia
+DeGelnhausen 9.1950 50.2000 Gelnhausen
+DeSaleph 33.9300 36.3780 River Saleph (Göksu)~Fluss Saleph (Göksu)
+DeWartburg 10.3064 50.9661 Wartburg
+DeMarburg 8.7694 50.8149 Marburg
+DeNaples 14.2670 40.8460 Naples~Neapel
+DeCologne 6.9583 50.9413 Cologne~Köln
+DeHelfta 11.5670 51.5010 Helfta
+DeGoellheim 8.0500 49.5940 Göllheim
+DeRothenburg 10.1867 49.3780 Rothenburg ob der Tauber
+DeMuehldorf 12.5220 48.2470 Mühldorf am Inn
+DeRhens 7.6050 50.2900 Rhens
+DeUlm 9.9920 48.3985 Ulm
+DeHeidelberg 8.7063 49.4106 Heidelberg
+DeDoeffingen 8.9200 48.7150 Döffingen
+DeConstance 9.1758 47.6633 Konstanz
+DeAgnetenberg 6.1250 52.5350 Agnietenberg near Zwolle~Agnetenberg bei Zwolle
+DeKues 7.0690 49.9130 Kues on the Moselle~Kues an der Mosel
+DeGhent 3.7250 51.0530 Ghent~Gent
+DeKoelnR 6.9592 50.9380 Cologne~Köln
+DeTuebingen 9.0530 48.5195 Tübingen
+DeMemmingen 10.1810 47.9850 Memmingen
+DeAugsburg 10.8950 48.3730 Augsburg
+DeSchmalkalden 10.4480 50.7210 Schmalkalden
+DeMuehlberg 13.2170 51.4330 Mühlberg on the Elbe~Mühlberg an der Elbe
+DeInnsbruck 11.3933 47.2685 Innsbruck
+DeChemnitz 12.9210 50.8330 Chemnitz
+DeBergen 11.6400 52.1130 Berge Abbey, Magdeburg~Kloster Berge, Magdeburg
+DeBonn 7.0990 50.7340 Bonn
+DeAuhausen 10.6240 49.0130 Auhausen
+DeWuerzburg 9.9392 49.7928 Würzburg
+DeHanover 9.7370 52.3720 Hanover~Hannover
+DeHamburg 9.9930 53.5500 Hamburg
+DeHalle 11.9700 51.4830 Halle (Saale)
+DeLeipzig 12.3731 51.3396 Leipzig
+DeSalzburg 13.0470 47.7980 Salzburg
+DeGoettingen 9.9350 51.5340 Göttingen
+DeDresden 13.7380 51.0520 Dresden
+DeKassel 9.4920 51.3150 Kassel
+DeWolfenbuettel 10.5300 52.1640 Wolfenbüttel
+DeMannheim 8.4640 49.4870 Mannheim
+DeMainz 8.2740 49.9990 Mainz
+DeWeimar 11.3290 50.9800 Weimar
+DeBraunau 13.0340 48.2580 Braunau am Inn
+DeWesel 6.6200 51.6590 Wesel
+DeStuttgart 9.1780 48.7780 Stuttgart
+DeHambach 8.1180 49.3250 Hambach Castle~Hambacher Schloss
+DeOffenbach 8.7660 50.1050 Offenbach am Main
+DeHelgoland 7.8860 54.1810 Heligoland~Helgoland
+DeTrier 6.6430 49.7560 Trier
+DeOffenburg 7.9410 48.4710 Offenburg
+DeKandern 7.7270 47.7080 Scheideck near Kandern~Scheideck bei Kandern
+DeFriedrichsdorf 8.6430 50.2560 Friedrichsdorf
+DeAugsburgR 10.8985 48.3675 Augsburg
+DeEisenach 10.3200 50.9760 Eisenach
+DeBayreuth 11.5790 49.9600 Bayreuth Festival Theatre~Festspielhaus Bayreuth
+DeBerlin 13.3920 52.5170 Berlin
+DeEssen 7.0110 51.4570 Essen
+DeBerlinV 13.3880 52.5140 Berlin
+DeKiel 10.1450 54.3650 Kiel-Holtenau
+DeWaterberg 17.2300 -20.4500 Waterberg
+DeZabern 7.3630 48.7410 Saverne~Zabern
+DeMunich 11.5750 48.1370 Munich~München
+DeBerlinG 13.2850 52.4830 Berlin-Grunewald
+DeDachau 11.4680 48.2680 Dachau
+DeBerlinO 13.3940 52.5166 Opernplatz, Berlin
+DeBadWiessee 11.7190 47.7130 Bad Wiessee
+DeBuchenwald 11.2490 51.0220 Buchenwald
+DeBelsen 9.9080 52.7580 Bergen-Belsen
+DeBerlinS 13.3873 52.5235 Admiralspalast, Berlin
+DeHerrenchiemsee 12.3970 47.8610 Herrenchiemsee
+DeWolfsburg 10.7900 52.4330 Wolfsburg
+DeHelmstedt 11.0400 52.2130 Border at Helmstedt~Grenze bei Helmstedt
+DeBern 7.4650 46.9630 Wankdorf Stadium, Bern~Wankdorfstadion, Bern
+DeSaarbruecken 6.9960 49.2340 Saarbrücken
+DeGodesberg 7.1560 50.6850 Bad Godesberg
+DeSchoeneberg 13.3440 52.4850 Schöneberg Town Hall, Berlin~Rathaus Schöneberg, Berlin
+DeBerlinC 13.3090 52.5130 Deutsche Oper, Berlin
+DeErfurt 11.0380 50.9730 Erfurt
+DeStammheim 9.1560 48.8540 Stuttgart-Stammheim
+DeKarlsruhe 8.4040 49.0090 Karlsruhe
+DeBonnH 7.0910 50.7270 Hofgarten, Bonn
+DeBonnB 7.1240 50.7190 Bundeshaus, Bonn
+DePrague 14.3980 50.0860 Lobkowicz Palace, Prague~Palais Lobkowicz, Prag
+DeBerlinReichstag 13.3762 52.5186 Reichstag, Berlin
+DeLichtenhagen 12.0750 54.1520 Rostock-Lichtenhagen
+DeBerlinM 13.3787 52.5139 Holocaust Memorial, Berlin~Holocaust-Mahnmal, Berlin
+DeDresdenF 13.7415 51.0519 Frauenkirche, Dresden
+DeEisenachN 10.2900 50.9870 Eisenach-Stregda
+DeBerlinB 13.3350 52.5048 Breitscheidplatz, Berlin
+DeGniezno 17.5970 52.5370 Gniezno~Gnesen
+DeSutri 12.2160 42.2460 Sutri
+DeKoenigsberg 20.5120 54.7100 Königsberg
+DeLegnano 8.9210 45.5950 Legnano
