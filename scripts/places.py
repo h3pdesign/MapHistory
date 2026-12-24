@@ -86,8 +86,8 @@ def inventory():
     for r in data('africa')['places']: add('africa',r[1],r[2],[r[3],r[4]],r[6],r[5])
     for m in('antarctica','arctic'):
         for r in data(m)['places']: add(m,r[2],r[3],r[6:8],r[4] or None,'P'+r[0])
-    for m in 'louis bolivar pirates northern sevenyears thirty prussia siam canada'.split():
-        for r in data(m)['places']: add(m,r[1],r[2],r[3:5],{'bolivar':1776,'pirates':r[6] if len(r)>6 else 1523}.get(m,year.get(m) or (r[6] if m in('prussia','siam','canada') else None)),r[5])
+    for m in 'louis bolivar pirates northern sevenyears thirty prussia siam canada habsburg'.split():
+        for r in data(m)['places']: add(m,r[1],r[2],r[3:5],{'bolivar':1776,'pirates':r[6] if len(r)>6 else 1523}.get(m,year.get(m) or (r[6] if m in('prussia','siam','canada','habsburg') else None)),r[5])
     for r in data('britain')['places']: add('britain',r[2],r[3],r[4:6],r[6],r[0])
     for m in 'byzantium ottoman hundred gallia russia'.split():
         for r in data(m)['places']: add(m,r[1],r[2],r[3:5],None if m!='hundred' else 1337,r[7],other=r[5])
@@ -417,9 +417,9 @@ def statements(items):
 def dates(p):
     text,read=TEXTS.get((p['map'],p['names'][0]),(None,None))
     if read: return [read]
-    # A town of the same name is not a prehistoric site.
     # Our own years for sites of the Netherlands. The databases give those of the town or village around them.
     if p['map']=='netherlands' and p['kind']!='t': return [['e' if p['kind'] in('Sc','Sm','Sb') else 'd',p['since'],9,int(p['since']<600 or p['since']<1450 and p['since']%10==0),'d']]
+    # A town of the same name is not a prehistoric site.
     if p['kind']=='Sf' or p['map']=='britain' and p['kind'] in('m','b'): return [['d',p['since'],9,1,'d']] if p['since']>-9000 or p['kind']=='Sf' else [['d',text[3],9,1,text[2]]] if text and len(text)>3 else []
     group=[p]+[q for q in GROUPS[root(p['k'])] if q is not p]; old=p['map'] in ANCIENT
     limit=min([q['since'] or BOUND.get(q['map'],2030) for q in group if (q['map'] in ANCIENT)==old]+([600] if old else []))

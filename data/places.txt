@@ -1033,3 +1033,8 @@ Sapporo|141.35|43.06|f|1869|9|https://www4.city.sapporo.jp/global/english/outlin
 Kobe|135.19|34.69|b|1167|9|https://archive.org/details/historyofjapanes00brin?q=Kiyomori
 Hakata|130.41|33.60|b|941|9|https://archive.org/details/historyofjapanes00brin?q=Sumitomo
 Hohhot|111.65|40.81|f|1575|8|https://www.chinaknowledge.de/History/Ming/ming-mongols.html
+Habsburg|8.181|47.463|f|1020|9c|https://www.museumaargau.ch/en/habsburg-castle/castle-history
+Trento|11.121|46.067|b|-222|9|https://www.treccani.it/enciclopedia/trento/
+Klosterneuburg|16.325|48.292|b|1106|9|https://www.treccani.it/enciclopedia/klosterneuburg_(Enciclopedia-Italiana)/
+Arad|21.313|46.175|b|1100|7|https://www.treccani.it/enciclopedia/arad_(Enciclopedia-Italiana)/
+Przemyśl|22.768|49.784|b|1100|7|https://www.treccani.it/enciclopedia/przemysl_(Enciclopedia-Italiana)/

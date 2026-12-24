@@ -1,0 +1,86 @@
+OrAlgiers 3.1000 36.7350 Algiers · Maison-Carrée~Algier · Maison-Carrée
+OrAnnecy 6.1270 45.8980 Annecy
+OrAracoeli 12.4834 41.8939 Rome · Santa Maria in Aracoeli~Rom · Santa Maria in Aracoeli
+OrAuschwitz 19.2035 50.0271 Auschwitz · Oświęcim
+OrBarcelona 2.1770 41.3830 Barcelona
+OrBeijing 116.3490 39.9010 Beijing · Nantang~Peking · Nantang
+OrBeuron 8.9680 48.0520 Beuron Archabbey~Erzabtei Beuron
+OrBobbio 9.3863 44.7672 Bobbio
+OrBrescia 10.2200 45.5400 Brescia
+OrCalatrava -3.8340 39.0750 Calatrava la Vieja
+OrCamaldoli 11.8210 43.7940 Camaldoli
+OrCamerino 13.0680 43.1350 Camerino
+OrCarmel 34.9710 32.8030 Mount Carmel · Wadi es-Siah~Berg Karmel · Wadi es-Siah
+OrCerfroid 3.1273 49.1091 Cerfroid
+OrDanilov 37.6300 55.7110 Moscow · Danilov Monastery~Moskau · Danilow-Kloster
+OrDeventer 6.1550 52.2510 Deventer
+OrDublin -6.2460 53.3350 Dublin · Baggot Street
+OrFontevraud 0.0520 47.1810 Fontevraud Abbey~Abtei Fontevraud
+OrFountains -1.5810 54.1100 Fountains Abbey
+OrGesu 12.4798 41.8959 Rome · Il Gesù~Rom · Il Gesù
+OrGethsemani -85.5290 37.6630 Gethsemani Abbey~Abtei Gethsemani
+OrGorze 5.9990 49.0520 Gorze
+OrGranada -3.6000 37.1800 Granada
+OrHirsau 8.7320 48.7380 Hirsau
+OrInda 6.0840 50.7750 Aachen
+OrJasnaGora 19.0970 50.8130 Częstochowa · Jasna Góra~Tschenstochau · Jasna Góra
+OrKirillov 38.3690 59.8570 Kirillo-Belozersky Monastery~Kloster Kirillo-Beloserski
+OrKolkata 88.3620 22.5490 Kolkata~Kalkutta
+OrKyivCaves 30.5570 50.4340 Kyiv · Monastery of the Caves~Kyjiw · Höhlenkloster
+OrLaTrappe 0.5710 48.6350 La Trappe
+OrLateran 12.5060 41.8860 Rome · Lateran~Rom · Lateran
+OrLatrobe -79.4020 40.2930 Latrobe · Saint Vincent Archabbey~Latrobe · Erzabtei Saint Vincent
+OrLavra 24.3830 40.1710 Great Lavra~Große Lavra
+OrLupiana -3.0520 40.6120 Lupiana
+OrLyon 4.8272 45.7607 Lyon
+OrMacarius 30.4750 30.2900 Monastery of Saint Macarius~Makarioskloster
+OrMaddalena 12.4770 41.9020 Rome · Santa Maria Maddalena~Rom · Santa Maria Maddalena
+OrMadrid -3.7070 40.4150 Madrid
+OrMarseille 5.3700 43.2965 Marseille
+OrMauerbach 16.1670 48.2560 Mauerbach Charterhouse~Kartause Mauerbach
+OrMelk 15.3340 48.2280 Melk Abbey~Stift Melk
+OrMeteora 21.6270 39.7260 Meteora
+OrMexico -99.1390 19.4320 Mexico City · San Francisco~Mexiko-Stadt · San Francisco
+OrMonteSenario 11.3360 43.8990 Monte Senario
+OrMontmartre 2.3410 48.8860 Paris · Montmartre
+OrMontreal -73.5540 45.5070 Montreal
+OrMorrone 13.9200 42.0850 Morrone near Sulmona~Morrone bei Sulmona
+OrNeamt 26.2014 47.2696 Neamț Monastery~Kloster Neamț
+OrPantaleo 12.4720 41.8980 Rome · San Pantaleo~Rom · San Pantaleo
+OrPaola 16.0410 39.3630 Paola
+OrPetersburg 30.3130 59.9400 Saint Petersburg~Sankt Petersburg
+OrPremontre 3.4130 49.5460 Prémontré
+OrQuirinal 12.4870 41.8995 Rome · Quirinal~Rom · Quirinal
+OrReims 4.0320 49.2540 Reims
+OrRila 23.3400 42.1330 Rila Monastery~Kloster Rila
+OrRupertsberg 7.8892 49.9658 Bingen · Rupertsberg
+OrSaintAntoine 5.2160 45.1750 Saint-Antoine-l’Abbaye
+OrSaintGall 9.3770 47.4230 Saint Gall~Sankt Gallen
+OrSaintGermain 2.3340 48.8540 Paris · Saint-Germain-des-Prés
+OrSaintOmer 2.2620 50.7480 Saint-Omer
+OrSaintServan -2.0180 48.6330 Saint-Servan
+OrSanDamiano 12.6190 43.0600 Assisi · San Damiano
+OrSanLazzaro 12.3610 45.4120 Venice · San Lazzaro degli Armeni~Venedig · San Lazzaro degli Armeni
+OrSanahin 44.6660 41.0870 Sanahin
+OrSantaMariaPopolo 12.4760 41.9110 Rome · Santa Maria del Popolo~Rom · Santa Maria del Popolo
+OrScala 14.6060 40.6540 Scala
+OrSempringham -0.3570 52.8790 Sempringham
+OrSolesmes -0.3020 47.8520 Solesmes
+OrSteyl 6.1200 51.3340 Steyl
+OrStudenica 20.5320 43.4860 Studenica
+OrStudios 28.9290 40.9960 Constantinople · Studios~Konstantinopel · Studioskloster
+OrSubiaco 13.1190 41.9170 Subiaco
+OrTaize 4.6770 46.5140 Taizé
+OrTheatines 12.4530 41.9020 Rome · Saint Peter’s~Rom · Peterskirche
+OrTibhirine 2.7170 36.2960 Tibhirine
+OrToulouse 1.4430 43.6040 Toulouse
+OrTrinitySergius 38.1310 56.3100 Trinity Lavra of Saint Sergius~Dreifaltigkeitskloster von Sergijew Possad
+OrTurin 7.6770 45.0810 Turin · Valdocco
+OrVadstena 14.8910 58.4510 Vadstena
+OrValsainte 7.1887 46.6493 La Valsainte
+OrVatican 12.4539 41.9022 Vatican~Vatikan
+OrVilnius 25.2880 54.6750 Vilnius
+OrVincent 2.3570 48.8770 Paris · Saint-Lazare
+OrVivarium 16.5700 38.7700 Vivarium near Squillace~Vivarium bei Squillace
+OrVolokolamsk 36.0997 56.1726 Joseph-Volokolamsk Monastery~Joseph-Wolokolamsk-Kloster
+OrZhaoqing 112.4720 23.0470 Zhaoqing

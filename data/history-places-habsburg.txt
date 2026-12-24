@@ -1,0 +1,91 @@
+HabCastle 8.181 47.463 Habsburg Castle~Schloss Habsburg
+HabDurnkrut 16.850 48.472 Dürnkrut
+HabAugsburg 10.898 48.369 Augsburg
+HabWindisch 8.224 47.479 Königsfelden, Windisch
+HabMorgarten 8.632 47.097 Morgarten
+HabKlagenfurt 14.308 46.624 Klagenfurt
+HabHofburg 16.365 48.208 Hofburg, Vienna~Hofburg, Wien
+HabBozen 11.355 46.498 Bozen · Bolzano~Bozen · Bolzano
+HabUniversity 16.377 48.209 Old University, Vienna~Alte Universität, Wien
+HabNeuberg 15.578 47.663 Neuberg an der Mürz
+HabTrieste 13.768 45.650 Trieste~Triest
+HabSempach 8.213 47.146 Sempach
+HabRome 12.454 41.902 St Peter’s, Rome~Petersdom, Rom
+HabInnsbruck 11.394 47.269 Innsbruck
+HabBurgos -3.704 42.341 Burgos
+HabDornach 7.618 47.480 Dornach
+HabGhent 3.719 51.057 Prinsenhof, Ghent~Prinsenhof, Gent
+HabTrent 11.121 46.067 Trento~Trient
+HabTazones -5.401 43.545 Tazones
+HabWels 14.030 48.156 Wels
+HabLinz 14.281 48.305 Linz
+HabPragueCastle 14.400 50.090 Prague Castle~Prager Burg
+HabTunis 10.171 36.798 Tunis
+HabCoudenberg 4.360 50.842 Coudenberg Palace, Brussels~Coudenberg-Palast, Brüssel
+HabYuste -5.739 40.114 Yuste
+HabKarlovac 15.552 45.491 Karlovac~Karlstadt · Karlovac
+HabSisak 16.392 45.470 Sisak~Sissek · Sisak
+HabKosice 21.258 48.720 Košice~Kaschau · Košice
+HabLieben 14.476 50.107 Lieben · Libeň, Prague~Lieben · Libeň, Prag
+HabLeopoldstadt 16.380 48.217 Leopoldstadt, Vienna~Leopoldstadt, Wien
+HabWienerNeustadt 16.243 47.812 Wiener Neustadt
+HabGraben 16.370 48.209 Graben, Vienna~Graben, Wien
+HabHarsany 18.412 45.852 Nagyharsány
+HabPressburg 17.105 48.142 Pressburg · Bratislava~Pressburg · Bratislava
+HabBelgrade 20.450 44.823 Belgrade Fortress~Festung Belgrad
+HabSlankamen 20.258 45.143 Slankamen
+HabAlbaIulia 23.573 46.069 Alba Iulia~Karlsburg · Alba Iulia
+HabSarajevo 18.434 43.859 Sarajevo
+HabSarajevoTown 18.426 43.857 Sarajevo
+HabMadridAlcazar -3.714 40.418 Alcázar, Madrid
+HabMunkacs 22.687 48.432 Munkács · Mukachevo~Munkács · Mukatschewo
+HabSzatmar 22.885 47.792 Szatmár · Satu Mare~Sathmar · Satu Mare
+HabPetrovaradin 19.862 45.253 Petrovaradin~Peterwardein
+HabKarlskirche 16.372 48.198 Karlskirche, Vienna~Karlskirche, Wien
+HabPozarevac 21.187 44.621 Požarevac~Passarowitz · Požarevac
+HabBelvedere 16.381 48.191 Belvedere, Vienna~Belvedere, Wien
+HabAugustinian 16.367 48.206 Augustinian Church, Vienna~Augustinerkirche, Wien
+HabFrankfurt 8.685 50.111 Frankfurt
+HabChancellery 16.367 48.211 Bohemian Court Chancellery, Vienna~Böhmische Hofkanzlei, Wien
+HabZoo 16.303 48.182 Schönbrunn Zoo, Vienna~Tiergarten Schönbrunn, Wien
+HabEszterhaza 16.872 47.621 Eszterháza · Fertőd
+HabSchonbrunn 16.312 48.185 Schönbrunn Palace, Vienna~Schloss Schönbrunn, Wien
+HabCzernowitz 25.935 48.292 Czernowitz · Chernivtsi~Czernowitz · Tscherniwzi
+HabPrague 14.426 50.087 Prague~Prag
+HabHospital 16.356 48.217 General Hospital, Vienna~Allgemeines Krankenhaus, Wien
+HabSvishtov 25.345 43.618 Svishtov~Sistowa · Swischtow
+HabBergisel 11.400 47.249 Bergisel
+HabMantua 10.791 45.164 Mantua
+HabNordbahnhof 16.395 48.224 Nordbahnhof, Vienna~Nordbahnhof, Wien
+HabTarnow 20.987 50.013 Tarnów
+HabHerrengasse 16.365 48.210 Herrengasse, Vienna~Herrengasse, Wien
+HabMilan 9.190 45.465 Milan~Mailand
+HabSlavCongress 14.420 50.082 Žofín, Prague~Sophieninsel, Prag
+HabCustoza 10.795 45.379 Custoza~Custozza
+HabPraterstern 16.392 48.218 Praterstern, Vienna~Praterstern, Wien
+HabOlomouc 17.262 49.597 Olomouc~Olmütz · Olomouc
+HabNovara 8.622 45.437 Novara
+HabDebrecen 21.624 47.531 Debrecen
+HabBuda 19.040 47.496 Buda Castle~Burg von Buda
+HabArad 21.333 46.189 Arad Fortress~Festung Arad
+HabSemmering 15.829 47.638 Semmering
+HabRing 16.361 48.203 Ringstrasse, Vienna~Ringstraße, Wien
+HabMiramare 13.713 45.702 Miramare Castle~Schloss Miramare
+HabQueretaro -100.410 20.594 Hill of the Bells, Querétaro~Glockenhügel, Querétaro
+HabMatthias 19.034 47.502 Matthias Church, Buda~Matthiaskirche, Buda
+HabOpera 16.369 48.203 State Opera, Vienna~Staatsoper, Wien
+HabRotunde 16.404 48.214 Rotunda in the Prater, Vienna~Rotunde im Prater, Wien
+HabParliamentBp 19.051 47.499 Budapest
+HabBallhausplatz 16.363 48.208 Ballhausplatz, Vienna~Ballhausplatz, Wien
+HabMayerling 16.098 48.047 Mayerling
+HabVienna 16.373 48.208 Vienna~Wien
+HabParliamentW 16.358 48.208 Parliament, Vienna~Parlament, Wien
+HabSecession 16.366 48.200 Secession, Vienna~Secession, Wien
+HabGeneva 6.150 46.209 Geneva~Genf
+HabIschl 13.622 47.715 Bad Ischl
+HabLaxenburg 16.356 48.068 Laxenburg
+HabNeustadtWorks 16.250 47.822 Wiener Neustadt
+HabCattaro 18.690 42.450 Bay of Cattaro · Kotor~Bucht von Cattaro · Kotor
+HabFeldkirch 9.597 47.240 Feldkirch
+HabBudaors 18.958 47.461 Budaörs
+HabMadeira -16.907 32.676 Monte, Madeira

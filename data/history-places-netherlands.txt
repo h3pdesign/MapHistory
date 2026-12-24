@@ -31,7 +31,6 @@ NlMuiderberg 5.12 52.327 Muiderberg
 NlWarns 5.404 52.872 Warns, Friesland
 NlLeuven 4.701 50.88 Leuven~Löwen
 NlKampen 5.916 52.558 Kampen
-NlDeventer 6.155 52.251 Deventer
 NlGrote 4.68 51.75 Grote Waard
 NlDelft 4.358 52.012 Delft
 NlHague 4.313 52.08 The Hague · Binnenhof~Den Haag · Binnenhof
