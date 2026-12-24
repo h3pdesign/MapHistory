@@ -42,7 +42,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <tr>
 <td valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#austerlitz-3d"><img src="docs/images/austerlitz.webp" alt="The battle of Austerlitz on 3D terrain with French and Allied units"></a>
-<p><strong>Napoleonic battles.</strong> Nine battles from Marengo to Waterloo, played phase by phase on printed plans and 3D terrain.</p>
+<p><strong>Napoleonic battles.</strong> Ten battles from Marengo to Waterloo, played phase by phase on printed plans and 3D terrain, with <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> as a 3D sea battle of 73 ships.</p>
 </td>
 <td valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#maps"><img src="docs/images/aarhus.webp" alt="A map of Aarhus from around 1900 laid over 3D terrain"></a>

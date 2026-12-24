@@ -1,0 +1,580 @@
+import * as T from 'three'
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {t as tr} from './i18n.js'
+import {dragMoves,trackpad} from './trackpad.js'
+import {seaLight,swellAt,common,shade,finish} from './seaLight.js'
+import {shipYard,pointsOf,lookOf} from './shipModel.js'
+import {seaSmoke,puff} from './seaSmoke.js'
+
+// The sea battle in 3D. Everything about one battle comes from data.sea, see docs/battles.md.
+// East is +x, south is +z, one unit is a metre.
+const rad=Math.PI/180
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v))
+const ease=k=>{k=clamp(k);return k*k*(3-2*k)}
+const mix=(a,b,k)=>a+(b-a)*k
+const turn=(a,b,k)=>a+(((b-a)%360+540)%360-180)*k
+
+const seaMaterial=(light,wake)=>new T.ShaderMaterial({uniforms:{...light.uniforms,...wake},
+  vertexShader:`
+varying vec3 vWorld;varying float vFlat;
+${common}
+void main(){
+  vec3 p=position;p.xz+=uEye.xz;
+  float far=length(position.xz);
+  float h=0.;
+  for(int i=0;i<6;i++){vec4 w=uWave[i];float k=uWave[i].z;h+=w.w*uSwell*sin(dot(w.xy,p.xz)*k-sqrt(9.81*k)*uTime)*smoothstep(26./k,8./k,far);}
+  p.y=h;vWorld=p;vFlat=far;
+  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+}`,
+  fragmentShader:`
+varying vec3 vWorld;varying float vFlat;
+uniform sampler2D uMarks;uniform vec4 uMarksAt;
+${common}${shade}
+void main(){
+  vec3 to=uEye-vWorld;float far=length(to);vec3 v=to/far;
+  vec2 slope=vec2(0.);float crest=0.;
+  for(int i=0;i<6;i++){
+    vec4 w=uWave[i];float a=w.w*uSwell,phase=dot(w.xy,vWorld.xz)*w.z-sqrt(9.81*w.z)*uTime,near=smoothstep(60./w.z,10./w.z,far);
+    slope+=w.xy*a*w.z*cos(phase)*near;crest+=a*sin(phase);
+  }
+  vec2 p=vWorld.xz,flow=uWind*uTime;
+  vec4 a=texture2D(uNoise,p*.021+flow*.011),b=texture2D(uNoise,p*.083-flow.yx*vec2(.013,-.013)+.37),c=texture2D(uNoise,p*.0043+flow*.0016);
+  float ripple=.10+.10*uSwell;
+  vec2 fine=(a.xy-.5)*ripple*1.5*smoothstep(1800.,60.,far)+(b.xy-.5)*ripple*1.7*smoothstep(420.,15.,far)+(c.xy-.5)*.16;
+  vec3 n=normalize(vec3(-slope.x-fine.x,1.,-slope.y-fine.y));
+  float facing=max(dot(n,v),.02);
+  float mirror=.02+.98*pow(1.-facing,5.);
+  mirror=min(mirror,.62+.25*smoothstep(3000.,200.,far));
+  vec3 r=reflect(-v,n);r.y=abs(r.y)+.03;
+  vec4 marks=vec4(0.);
+  vec2 q=(p-uMarksAt.xy)*uMarksAt.z+.5;
+  if(all(lessThan(abs(q-.5),vec2(.495))))marks=texture2D(uMarks,vec2(q.x,q.y));
+  float lit=sunlit(vWorld+vec3(0.,.3,0.));
+  float day=dot(uSunColour,vec3(.33))*.36+.12;
+  vec3 deep=mix(vec3(.007,.045,.062),vec3(.03,.05,.055),smoothstep(.5,1.,uCloud))*day*(.55+.45*lit);
+  vec3 through=vec3(.03,.17,.15)*day*clamp(crest*.22/(.4+uSwell*.5)+.28,0.,1.)*pow(max(dot(-v,vec3(uSun.x,0.,uSun.z)),0.)*.6+.4,2.);
+  vec3 colour=deep+through*.55;
+  vec3 sky=skyColour(normalize(r));
+  colour=mix(colour,sky*(.62+.3*c.z),mirror);
+  colour*=1.-.62*marks.g;
+  vec3 half2=normalize(uSun+v);
+  float glint=pow(max(dot(n,half2),0.),mix(90.,340.,smoothstep(900.,20.,far)))*lit*(1.-marks.g);
+  colour+=uSunColour*glint*1.5*(1.-smoothstep(.55,.9,uCloud));
+  float wild=smoothstep(1.7,3.4,uSwell);
+  float cap=smoothstep(.62-.22*wild,.8-.16*wild,a.z*.55+b.z*.2+crest/(uSwell*1.35+.2)*.22+wild*.1)*mix(.2,.75,wild)*smoothstep(4000.,500.,far);
+  float streak=wild*.35*smoothstep(.5,.8,texture2D(uNoise,vec2(dot(p,uWind),dot(p,vec2(-uWind.y,uWind.x)))*vec2(.004,.05)).z);
+  float foam=clamp(cap*(.35+.65*smoothstep(.2,.8,b.w))+streak*b.z+marks.r*smoothstep(.25,.75,b.w*.6+a.w*.5+marks.r*.35),0.,1.);
+  colour=mix(colour,(uSunColour*(.16+.2*lit)+uHorizon*.42+uZenith*.15),foam*.85);
+  colour+=uFlash*vec3(.9,.35,.08)*(.3+mirror)*.5;
+  gl_FragColor=vec4(inHaze(colour,vWorld),1.);
+  ${finish}
+}`})
+const skyMaterial=light=>new T.ShaderMaterial({uniforms:{...light.uniforms},side:T.BackSide,depthWrite:false,
+  vertexShader:'varying vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);gl_Position.z=gl_Position.w*.99999;}',
+  fragmentShader:`
+varying vec3 vDir;
+${common}
+float cover(vec2 p){
+  vec4 a=texture2D(uNoise,p*.045+uWind*uTime*.00022),b=texture2D(uNoise,p*.17+uWind*uTime*.0004+.3);
+  return a.z*.62+b.z*.25+b.w*.13;
+}
+void main(){
+  vec3 d=normalize(vDir);
+  vec3 c=skyColour(vec3(d.x,max(d.y,0.),d.z));
+  float s=max(dot(d,uSun),0.);
+  c+=uSunColour*(smoothstep(.99985,.99996,s)*9.+pow(s,900.)*1.3)*(1.-smoothstep(.55,.95,uCloud));
+  if(d.y>.004){
+    vec2 p=d.xz/(d.y+.09);
+    float want=mix(.74,.2,uCloud),k=cover(p),soft=mix(.2,.42,uCloud);
+    float body=smoothstep(want,want+soft,k);
+    float toward=cover(p+normalize(uSun.xz)*.22/(.3+uSun.y));
+    float light=clamp(.62+(k-toward)*2.6,0.,1.);
+    float grey=smoothstep(.5,1.,uCloud);
+    vec3 cloud=uSunColour*(.1+.3*light)*mix(1.,.35,body*.6)+uHorizon*.42+uZenith*.18;
+    cloud=mix(cloud,mix(uZenith*.75,uHorizon*.95,k),grey*.75);
+    cloud+=uSunColour*pow(s,12.)*.35*(1.-body)*(1.-grey);
+    c=mix(c,cloud,body*smoothstep(.0,.13,d.y)*mix(.86,.96,uCloud));
+  }
+  c+=uFlash*vec3(.5,.2,.05)*.25;
+  gl_FragColor=vec4(c,1.);
+  ${finish}
+}`})
+
+// Round grid: fine near the camera, coarse at the horizon.
+function seaMesh(rings,spokes){
+  const pos=[0,0,0],index=[]
+  for(let j=1;j<=rings;j++){
+    const r=1.6*(Math.pow(24000/1.6,j/rings))+j*.6
+    for(let i=0;i<spokes;i++){const a=i/spokes*Math.PI*2;pos.push(Math.cos(a)*r,0,Math.sin(a)*r)}
+  }
+  const at=(j,i)=>1+(j-1)*spokes+(i%spokes)
+  for(let i=0;i<spokes;i++)index.push(0,at(1,i+1),at(1,i))
+  for(let j=1;j<rings;j++)for(let i=0;i<spokes;i++)index.push(at(j,i),at(j,i+1),at(j+1,i),at(j,i+1),at(j+1,i+1),at(j+1,i))
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+  g.setIndex(index)
+  return g
+}
+
+// Flags on one sheet: white ensign, tricolour, Spanish ensign, Union Jack, St George, blue, white, Spanish cross flag.
+export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5}
+function flagSheet(){
+  const canvas=document.createElement('canvas');canvas.width=768;canvas.height=341
+  const c=canvas.getContext('2d'),W=256,H=170
+  const cell=(i,draw)=>{c.save();c.beginPath();c.rect(i%3*W,Math.floor(i/3)*(H+1),W,H);c.clip();c.translate(i%3*W,Math.floor(i/3)*(H+1));draw();c.restore()}
+  const fill=(colour,...r)=>{c.fillStyle=colour;c.fillRect(...r)}
+  const red='#b3161f',blue='#13255c',white='#e9e4d6'
+  const line=(colour,width,...p)=>{c.strokeStyle=colour;c.lineWidth=width;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[2],p[3]);c.stroke()}
+  const jack=(w,h)=>{
+    c.save();c.beginPath();c.rect(0,0,w,h);c.clip()
+    fill(blue,0,0,w,h)
+    for(const p of [[0,0,w,h],[w,0,0,h]]){line(white,h*.2,...p);line(red,h*.07,...p)}
+    fill(white,w/2-h*.17,0,h*.34,h);fill(white,0,h*.33,w,h*.34);fill(red,w/2-h*.1,0,h*.2,h);fill(red,0,h*.4,w,h*.2)
+    c.restore()
+  }
+  const george=()=>{fill(white,0,0,W,H);fill(red,W/2-15,0,30,H);fill(red,0,H/2-15,W,30)}
+  cell(0,()=>{george();fill(white,0,0,W/2-15,H/2-15);jack(W/2-15,H/2-15)})
+  cell(1,()=>{fill(blue,0,0,W/3,H);fill(white,W/3,0,W/3,H);fill(red,W*2/3,0,W/3+1,H)})
+  cell(2,()=>{fill(red,0,0,W,H);fill('#d9a521',0,H/4,W,H/2);fill(red,W*.27,H*.36,30,H*.28);fill('#d9a521',W*.27+7,H*.4,16,12)})
+  cell(3,()=>jack(W,H));cell(4,george);cell(5,()=>fill(blue,0,0,W,H))
+  const texture=new T.CanvasTexture(canvas)
+  texture.colorSpace=T.SRGBColorSpace
+  return texture
+}
+function flagLocker(scene,light,most){
+  const g=new T.InstancedBufferGeometry(),plane=new T.PlaneGeometry(1,1,14,5)
+  for(const k of ['position','uv'])g.setAttribute(k,plane.attributes[k])
+  g.setIndex(plane.index)
+  const at=new T.InstancedBufferAttribute(new Float32Array(most*4),4).setUsage(T.DynamicDrawUsage),what=new T.InstancedBufferAttribute(new Float32Array(most*2),2).setUsage(T.DynamicDrawUsage)
+  g.setAttribute('iAt',at);g.setAttribute('iWhat',what)
+  const sheet=flagSheet()
+  const mesh=new T.Mesh(g,new T.ShaderMaterial({side:T.DoubleSide,uniforms:{...light.uniforms,uSheet:{value:sheet}},
+    vertexShader:`
+attribute vec4 iAt;attribute vec2 iWhat;varying vec2 vUv2;varying vec3 vWorld,vN;varying float vCell;
+${common}
+void main(){
+  float u=position.x+.5,s=iAt.w,blow=clamp(.55+uSwell*.22,0.,1.);
+  vec2 dir=uWind,side=vec2(-dir.y,dir.x);
+  float w=u*7.-uTime*(4.+uSwell)+iWhat.y;
+  float sway=sin(w)*.13*u*s,sway2=cos(w)*.9*u;
+  vec3 p=iAt.xyz+vec3(dir.x,0.,dir.y)*u*s*1.5*mix(.8,1.,blow)+vec3(side.x,0.,side.y)*sway;
+  p.y+=(position.y-.5)*s-u*u*s*.55*(1.-blow);
+  vN=normalize(vec3(side.x,0.,side.y)-vec3(dir.x,0.,dir.y)*sway2*.35);
+  vUv2=uv;vCell=iWhat.x;vWorld=p;
+  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+}`,
+    fragmentShader:`
+varying vec2 vUv2;varying vec3 vWorld,vN;varying float vCell;uniform sampler2D uSheet;
+${common}
+void main(){
+  vec2 cell=vec2(mod(vCell,3.),floor(vCell/3.));
+  vec3 c=texture2D(uSheet,vec2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))*.5)).rgb;
+  float d=dot(normalize(vN),uSun);
+  c*=uSunColour*(.16+.3*abs(d))+uHorizon*.45+uZenith*.2;
+  gl_FragColor=vec4(inHaze(c,vWorld),1.);
+  ${finish}
+}`}))
+  mesh.frustumCulled=false
+  scene.add(mesh)
+  let n=0
+  return {begin(){n=0},add([x,y,z],size,cell,seed){if(n<most){at.setXYZW(n,x,y,z,size);what.setXY(n++,cell,seed)}},end(){g.instanceCount=n;at.needsUpdate=what.needsUpdate=true},dispose(){g.dispose();mesh.material.dispose();sheet.dispose()}}
+}
+
+// Foam and dark water around the hulls, drawn from above into a small picture that the sea reads.
+function wakes(light,most,size){
+  const target=new T.WebGLRenderTarget(size,size,{depthBuffer:false}),scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,0,1)
+  const g=new T.InstancedBufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3])
+  const at=new T.InstancedBufferAttribute(new Float32Array(most*4),4),form=new T.InstancedBufferAttribute(new Float32Array(most*4),4)
+  g.setAttribute('iAt',at);g.setAttribute('iForm',form)
+  const uniforms={uMarks:{value:target.texture},uMarksAt:{value:new T.Vector4(0,0,1/1000,0)}}
+  const mesh=new T.Mesh(g,new T.ShaderMaterial({uniforms:{uMarksAt:uniforms.uMarksAt},transparent:true,depthTest:false,depthWrite:false,side:T.DoubleSide,blending:T.CustomBlending,blendEquation:T.MaxEquation,blendSrc:T.OneFactor,blendDst:T.OneFactor,
+    vertexShader:`attribute vec4 iAt,iForm;uniform vec4 uMarksAt;varying vec2 vAt;varying vec4 vForm;
+void main(){
+  vec2 q=position.xy*vec2(iForm.x*2.1,iForm.y*3.);q.x-=iForm.x*1.1;
+  vAt=q;vForm=iForm;
+  vec2 f=iAt.zw,p=iAt.xy+f*q.x+vec2(-f.y,f.x)*q.y;
+  gl_Position=vec4((p-uMarksAt.xy)*uMarksAt.z*2.,0.,1.);
+}`,
+    fragmentShader:`varying vec2 vAt;varying vec4 vForm;
+void main(){
+  float L=vForm.x*.5,B=vForm.y*.5;
+  vec2 e=vec2(vAt.x/L,vAt.y/B);
+  float hull=length(vec2(pow(abs(e.x),1.6),e.y));
+  float ring=smoothstep(1.55,1.02,hull)*smoothstep(.6,1.,hull)*(.35+.5*vForm.w);
+  float back=-(vAt.x+L);
+  float tail=back>-4.?exp(-back/(L*2.4))*smoothstep(B*(.75+back/L*.35),0.,abs(vAt.y))*smoothstep(-4.,3.,back)*vForm.z:0.;
+  float bow=smoothstep(3.2,0.,abs(abs(vAt.y)-max(0.,(L-vAt.x)*.24+1.)))*smoothstep(L*1.15,L*.8,vAt.x)*smoothstep(-L*1.4,L*.6,vAt.x)*vForm.z;
+  float dark=smoothstep(2.3,.7,hull)*.85;
+  gl_FragColor=vec4(max(ring,max(tail,bow*.8)),dark,0.,1.);
+}`}))
+  mesh.frustumCulled=false
+  scene.add(mesh)
+  let n=0
+  return {uniforms,begin(x,z,extent){n=0;uniforms.uMarksAt.value.set(x,z,1/extent,0)},
+    add(x,z,h,L,B,speed,rough){at.setXYZW(n,x,z,Math.sin(h*rad),-Math.cos(h*rad));form.setXYZW(n++,L,B,speed,rough)},
+    end(renderer){g.instanceCount=n;at.needsUpdate=form.needsUpdate=true;renderer.setRenderTarget(target);renderer.clear();renderer.render(scene,camera);renderer.setRenderTarget(null)},
+    dispose(){target.dispose();g.dispose();mesh.material.dispose()}}
+}
+
+function rainfall(scene,light){
+  const n=1400,pos=new Float32Array(n*6),end=new Float32Array(n*2)
+  for(let i=0;i<n;i++){const p=[Math.random(),Math.random(),Math.random()];pos.set([...p,...p],i*6);end[i*2+1]=1}
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('aEnd',new T.BufferAttribute(end,1))
+  const strength={value:0}
+  const mesh=new T.LineSegments(g,new T.ShaderMaterial({uniforms:{...light.uniforms,uRain:strength},transparent:true,depthWrite:false,
+    vertexShader:`attribute float aEnd;uniform vec3 uEye;uniform float uTime;uniform vec2 uWind;varying float vA;
+void main(){vec3 v=vec3(uWind.x*9.,-17.,uWind.y*9.),box=vec3(46.,34.,46.);vec3 p=position*box+v*uTime;p=mod(p-uEye+box*.5,box)-box*.5+uEye;vA=smoothstep(23.,6.,length(p-uEye));p+=v*aEnd*.045;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
+    fragmentShader:'uniform float uRain;varying float vA;void main(){gl_FragColor=vec4(vec3(.62,.68,.72),.55*uRain*vA);}'}))
+  mesh.frustumCulled=false
+  scene.add(mesh)
+  return {set(v){strength.value=v;mesh.visible=v>.02},dispose(){g.dispose();mesh.material.dispose()}}
+}
+
+/**
+ * @param host element that gets the canvas
+ * @param options data of the battle, fleet from fleetOf(), time() in phases, playing(), changed() after a new picture, boom(distance) for sound
+ */
+export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
+  const {sea,units,barrages}=data,{ships}=sea,metres=sea.metres,height=data.plan.height
+  const phone=matchMedia('(pointer:coarse)').matches||innerWidth<700,still=matchMedia('(prefers-reduced-motion:reduce)').matches
+  const renderer=new T.WebGLRenderer({antialias:!phone||devicePixelRatio<2.5,powerPreference:'high-performance'})
+  renderer.toneMapping=T.ACESFilmicToneMapping
+  renderer.toneMappingExposure=1.05
+  renderer.setClearColor(0,0)
+  const canvas=renderer.domElement
+  host.prepend(canvas)
+  const scene=new T.Scene(),light=seaLight(sea),u=light.uniforms
+  const marks=wakes(light,ships.length,phone?512:1024)
+  const water=new T.Mesh(seaMesh(phone?110:170,phone?120:200),seaMaterial(light,marks.uniforms))
+  const dome=new T.Mesh(new T.SphereGeometry(1,32,20),skyMaterial(light))
+  water.frustumCulled=dome.frustumCulled=false
+  dome.renderOrder=3;water.renderOrder=2
+  scene.add(water,dome)
+  const yard=shipYard(scene,light,ships.length),flags=flagLocker(scene,light,ships.length*4),smoke=seaSmoke(scene,light,phone?900:2400),rain=rainfall(scene,light)
+  const parts=ships.map(s=>pointsOf(s.kind))
+  // Shadows of the ships near the point in view
+  const cast=new T.WebGLRenderTarget(phone?1024:2048,phone?1024:2048)
+  cast.depthTexture=new T.DepthTexture(cast.width,cast.height)
+  const castScene=new T.Scene(),castCamera=new T.OrthographicCamera(-150,150,150,-150,1,900),toMap=new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1)
+  u.uShadow.value=cast.depthTexture
+
+  const camera=new T.PerspectiveCamera(36,1,1,40000),controls=new OrbitControls(camera,canvas)
+  controls.maxPolarAngle=1.545
+  controls.minPolarAngle=.05
+  controls.minDistance=28
+  controls.maxDistance=8500
+  controls.enableDamping=!still
+  controls.screenSpacePanning=false
+  dragMoves(controls,false)
+
+  // How much each ship has suffered: shots received, up to 1.
+  const hits=ships.map((_,i)=>barrages.filter(b=>b[3]===units[i]).map(([from,to])=>[from,to]))
+  const battleFrom=ships.map((_,i)=>Math.min(...barrages.filter(b=>b[2]===units[i]||b[3]===units[i]).map(b=>b[0])))
+  const harm=(i,t)=>clamp(hits[i].reduce((sum,[a,b])=>sum+Math.max(0,Math.min(t,b)-a),0)*.11)
+  const number=new Map(units.map((unit,i)=>[unit,i]))
+  const guns=barrages.map(([from,to,a,b],i)=>({from,to,a:number.get(a),b:number.get(b),period:4+i*2.37%3.5,shift:i*3.71%7}))
+
+  const q=new T.Quaternion(),yaw=new T.Quaternion(),tilt=new T.Quaternion(),euler=new T.Euler(),v=new T.Vector3(),frustum=new T.Frustum(),both=new T.Matrix4(),sphere=new T.Sphere()
+  let w=0,h=0,clock=100,last=0,frame=0,lastT=-1,seen,state=[],mode={follow:true},goal,placed=false,slow=0,ratio=Math.min(2,devicePixelRatio),moved=true,view=''
+
+  const world=(x,y)=>[(x-600)*metres,(y-height/2)*metres]
+  function shipState(i,t,size){
+    const at=seen[i]
+    if(!at)return null
+    const ship=ships[i],p=parts[i],[x,z]=world(at.x,at.y),s=Math.sin(at.h*rad),c=Math.cos(at.h*rad),L=p.length*.36,B=p.beam*.45
+    const wave=(f,r)=>swellAt(light.set,size,x+s*f+c*r,z-c*f+s*r,u.uTime.value)
+    const bow=wave(L,0),aft=wave(-L,0),right=wave(0,B),left=wave(0,-B)
+    const sink=ship.sinking?ease((t-ship.sinking[0])/(ship.sinking[1]-ship.sinking[0])):0
+    // Wind on the sails: how far the yards are braced round and how well the sails fill.
+    const from=((sea.wind-at.h)%360+540)%360-180,brace=clamp((180-Math.abs(from))*.5,0,40)*Math.sign(from||1)
+    const full=clamp(Math.cos((from+180+brace)*rad)*1.25,-.25,1)
+    const lee=from>0?-1:1,roll=(Math.atan2(right-left,2*B)*.75)+lee*.02*(1+size*.4)+sink*.2
+    const pitch=Math.atan2(bow-aft,2*L)*.85+sink*.05
+    const y=(bow+aft+right+left)/4*.85-sink*5
+    // Model: bow +x, starboard +z.
+    yaw.setFromAxisAngle(v.set(0,1,0),(90-at.h)*rad)
+    tilt.setFromEuler(euler.set(roll,0,pitch,'YZX'))
+    return {i,x,z,y,h:at.h,q:yaw.clone().multiply(tilt),brace,full,lee}
+  }
+  const local=(s,[x,y,z=0])=>{v.set(x,y,z).applyQuaternion(s.q);return [v.x+s.x,v.y+s.y,v.z+s.z]}
+  const fall=(ship,m,t)=>{
+    const at=ship.masts[m]
+    if(at===undefined||t<at)return 0
+    // Falls, trails alongside for a while and is then cut away.
+    return Math.min(1,(t-at)/.09)+clamp((t-at-.5)/.3)
+  }
+
+  // Gunfire
+  function broadside(g,when,t,eye,sound){
+    const a=state[g.a],b=state[g.b]
+    if(!a||!b)return
+    const p=parts[g.a],dx=b.x-a.x,dz=b.z-a.z,gap=Math.hypot(dx,dz)
+    const s=Math.sin(a.h*rad),c=Math.cos(a.h*rad),side=dx*c+dz*s>0?1:-1,ahead=(dx*s-dz*c)/gap
+    const far=Math.hypot(a.x-eye.x,a.z-eye.z),n=far>2600?2:far>1100?4:phone?6:10,grow=far>1100?1.6:1
+    const worn=1-.5*harm(g.a,t),count=Math.max(1,Math.round(n*worn))
+    for(let k=0;k<count;k++){
+      const f=(k+.5)/count,deck=p.ports[k%p.ports.length],x=(.36-.78*f)*p.length,out=local(a,[x,deck,side*p.beam*.5])
+      const late=when+f*1.5+Math.random()*.25,skew=clamp(ahead,-.5,.5)*side
+      const go=[c*side+s*skew,0,s*side-c*skew].map(q=>q*(9+Math.random()*6)*Math.min(1,gap/30))
+      go[1]=.6+Math.random()
+      if(far<1800)smoke.puff(puff.flash,out,go.map(q=>q*.6),late,.22,.8,3.4*grow)
+      smoke.puff(puff.smoke,out,go,late,26+Math.random()*22,1.3*grow,(12+Math.random()*13)*grow)
+    }
+    if(gap>70&&far<1500)for(let k=0;k<3;k++){
+      const off=(Math.random()-.5)*60,over=(Math.random()-.4)*50,q=[b.x+dx/gap*over-dz/gap*off,.3,b.z+dz/gap*over+dx/gap*off],late=when+.9+Math.random()*1.4
+      for(let j=0;j<3;j++)smoke.puff(puff.splash,q,[Math.random()-.5,9+j*3+Math.random()*2,Math.random()-.5],late,2.2,.5,1.7-j*.3)
+    }
+    if(sound)boom?.(far)
+  }
+  function burn(s,when,strength){
+    const p=parts[s.i]
+    for(let k=0;k<2;k++){
+      const at=local(s,[(.42-Math.random()*.6)*p.length,p.deck+Math.random()*4,(Math.random()-.5)*p.beam*.6])
+      smoke.puff(puff.fire,at,[0,2+Math.random()*3,0],when,1+Math.random(),1.2*strength,4.2*strength)
+    }
+    smoke.puff(puff.dark,local(s,[(.35-Math.random()*.5)*p.length,p.deck+6,0]),[0,4,0],when,16+Math.random()*8,3,17*strength)
+  }
+  function explode(s,when,sound){
+    const at=[s.x,8,s.z]
+    for(let k=0;k<42;k++){const a=Math.random()*6.28,r=Math.random();smoke.puff(puff.fire,[at[0]+Math.cos(a)*r*14,4+Math.random()*16,at[2]+Math.sin(a)*r*14],[Math.cos(a)*r*34,20+Math.random()*50,Math.sin(a)*r*34],when+Math.random()*.4,1.2+Math.random()*1.5,6,24)}
+    for(let k=0;k<70;k++){const a=Math.random()*6.28,r=8+Math.random()*30;smoke.puff(puff.ember,at,[Math.cos(a)*r,22+Math.random()*42,Math.sin(a)*r],when+Math.random()*.2,4+Math.random()*4,.5,.3+Math.random()*.9)}
+    for(let k=0;k<46;k++){const a=Math.random()*6.28,r=Math.random()*20;smoke.puff(k%3?puff.dark:puff.smoke,[at[0]+Math.cos(a)*r,6+k*1.6,at[2]+Math.sin(a)*r],[Math.cos(a)*16,14+k*.7,Math.sin(a)*16],when+.3+Math.random(),30+Math.random()*14,9,34)}
+    if(sound)boom?.(Math.hypot(s.x-camera.position.x,s.z-camera.position.z)*.3,true)
+  }
+  function fight(t,from,to,sound){
+    const eye=camera.position
+    for(const g of guns){
+      if(t<g.from||t>=g.to)continue
+      for(let k=Math.floor((from+g.shift)/g.period)+1;k<=Math.floor((to+g.shift)/g.period);k++)broadside(g,k*g.period-g.shift,t,eye,sound)
+    }
+    for(let i=0;i<ships.length;i++){
+      const {fire}=ships[i],s=state[i]
+      if(fire&&s&&t>=fire[0]&&t<=fire[1]+.05)for(let k=Math.floor(from*5)+1;k<=Math.floor(to*5);k++)burn(s,k/5,.6+.6*ease((t-fire[0])/(fire[1]-fire[0])))
+    }
+  }
+
+  // Camera
+  function pose(shot){
+    const [,at,distance,bearing,pitch]=shot
+    let x,z,y=0
+    if(typeof at==='string'){
+      const i=fleet.index[at],s=seen[i]||fleet.at(Math.min(time(),(ships[i].blast||99)-.001))[i]
+      ;[x,z]=world(s.x,s.y);y=parts[i].height*.3
+    }else [x,z]=world(...at)
+    return {x,z,y,distance:distance*(w<h?1.3:1),bearing,pitch}
+  }
+  const between=(a,b,k)=>({x:mix(a.x,b.x,k),y:mix(a.y,b.y,k),z:mix(a.z,b.z,k),distance:Math.exp(mix(Math.log(a.distance),Math.log(b.distance),k)),bearing:turn(a.bearing,b.bearing,k),pitch:mix(a.pitch,b.pitch,k)})
+  function shotAt(t){
+    let i=sea.shots.findIndex(s=>s[0]>t)
+    if(i<0)i=sea.shots.length
+    const a=pose(sea.shots[Math.max(0,i-1)]),next=sea.shots[i]
+    return next?between(a,pose(next),ease((t-next[0]+.32)/.32)):a
+  }
+  function stand(p){
+    const a=p.bearing*rad,e=p.pitch*rad
+    controls.target.set(p.x,p.y,p.z)
+    camera.position.set(p.x-Math.sin(a)*Math.cos(e)*p.distance,p.y+Math.sin(e)*p.distance,p.z+Math.cos(a)*Math.cos(e)*p.distance)
+  }
+  const wide=()=>w<h?54:36
+  let tracked
+  function steer(t,dt){
+    if(mode.follow||mode.fly){
+      const want=mode.follow?shotAt(t):pose(mode.fly)
+      if(mode.follow&&!still)want.bearing+=5*Math.sin(clock*.07)
+      goal=goal&&placed&&!still?between(goal,want,1-Math.exp(-dt*(playing()?2.6:3.2))):want
+      placed=true
+      stand(goal)
+      if(mode.fly&&Math.abs(goal.distance/want.distance-1)<.01&&Math.hypot(goal.x-want.x,goal.z-want.z)<want.distance*.01){mode={ship:mode.ship};tracked=null}
+      moved=true
+    }else if(mode.ship!==undefined){
+      const s=state[mode.ship]
+      if(s){
+        if(tracked){const dx=s.x-tracked[0],dz=s.z-tracked[1];controls.target.x+=dx;controls.target.z+=dz;camera.position.x+=dx;camera.position.z+=dz}
+        tracked=[s.x,s.z]
+      }
+    }
+    if(!still||!mode.follow)controls.update(dt||.016)
+    const water=swellAt(light.set,u.uSwell.value,camera.position.x,camera.position.z,u.uTime.value)
+    if(camera.position.y<water+3.2)camera.position.y=water+3.2
+    camera.lookAt(controls.target)
+    const far=camera.position.distanceTo(controls.target)
+    camera.near=clamp(far*.012,.6,30)
+    camera.fov=wide()
+    camera.updateProjectionMatrix()
+    camera.updateMatrixWorld()
+  }
+  controls.addEventListener('start',()=>{if(mode.follow||mode.fly){mode={ship:mode.ship};tracked=null;goal=null;free?.()}})
+  controls.addEventListener('change',()=>{moved=true;if(still)request()})
+
+  function draw(dt){
+    const t=time()
+    seen=fleet.at(t)
+    const {size,storm}=light.at(t)
+    u.uTime.value=clock
+    state=ships.map((_,i)=>shipState(i,t,size))
+    steer(t,dt)
+    u.uEye.value.copy(camera.position)
+    // A jump in time clears the air and lets the smoke of the last half minute rise at once.
+    const jumped=lastT<0||t<lastT-.001||t>lastT+.25
+    if(jumped){smoke.clear();fight(t,clock-45,clock,false)}
+    else fight(t,clock-dt,clock,true)
+    u.uFlash.value=0
+    ships.forEach((ship,i)=>{
+      if(!ship.blast||t<ship.blast)return
+      const at=fleet.at(ship.blast-.002)[i],[x,z]=world(at.x,at.y)
+      if(!jumped&&lastT<ship.blast)ship.boom=clock
+      if(!jumped&&lastT<ship.blast)explode({i,x,z},clock,true)
+      else if(jumped&&t<ship.blast+.35){explode({i,x,z},clock-9,false);ship.boom=-1e6}
+      u.uFlash.value=Math.max(u.uFlash.value,1.2*Math.exp(-(clock-(ship.boom??-1e6))*2.2))
+      seen=fleet.at(t)
+    })
+    smoke.flush()
+    lastT=t
+
+    const target=controls.target,far=camera.position.distanceTo(target)
+    both.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
+    frustum.setFromProjectionMatrix(both)
+    yard.view.value.copy(both)
+    yard.begin();flags.begin();marks.begin(target.x,target.z,clamp(far*2.6,420,5200))
+    const order=state.filter(Boolean).map(s=>({s,d:Math.hypot(s.x-camera.position.x,s.y+15-camera.position.y,s.z-camera.position.z)})).sort((a,b)=>a.d-b.d)
+    let fine=phone?3:7
+    for(const {s,d} of order){
+      const ship=ships[s.i],p=parts[s.i]
+      const pace=playing()?1:.75,slow=t>battleFrom[s.i]+.1&&t<11.4?.35:1
+      marks.add(s.x,s.z,s.h,p.length,p.beam,t<12.6?.6*pace*slow:.3,clamp(size*.5))
+      sphere.center.set(s.x,s.y+p.height*.4,s.z);sphere.radius=p.height*1.1
+      const visible=frustum.intersectsSphere(sphere),near=Math.hypot(s.x-target.x,s.z-target.z)<230
+      if(!visible&&!near)continue
+      const detail=d<520&&visible&&fine-->0?2:d<(phone?900:1500)?1:0
+      const began=battleFrom[s.i],fought=ease((t-began+.25)/.4),gale=ease((t-12.2)/.6),british=ship.army===0,running=t>10.8&&!british&&!ship.struck&&t<12.4
+      const damage=harm(s.i,t)
+      const course=british?(1-fought)*(1-gale):running?.8:.06,top=mix(1,.42,gale)*(ship.struck&&t>ship.struck+.3?.75:1),gallant=(british?1-fought*.9:.8*(1-fought))*(1-gale)
+      const extra=british&&ship.kind!=='schooner'?ease((t-1.1)/.4)*(1-ease((t-Math.min(began,6.6)+.45)/.3)):0
+      yard.add(ship.kind,detail,{x:s.x,y:s.y,z:s.z,q:s.q,nation:ship.army,trim:[s.brace*rad,s.full,lookOf[ship.look],damage],
+        fall:['b','f','m','z'].map(m=>fall(ship,m,t)),top:[...['ft','mt','zt'].map(m=>fall(ship,m,t)),mix(british?.9:.8,.25,Math.max(gale,fought*.5))],
+        set:[course,top,gallant,extra]})
+      if(d>4200)continue
+      const colours=[flagOf.white,flagOf.french,flagOf.spanish][ship.army],seed=s.i*1.7
+      if(ship.struck===undefined||t<ship.struck){
+        const mizen=parts[s.i].masts.length>2?'z':'m',down=fall(ship,mizen,t)>0
+        flags.add(local(s,down?p.staff:p.ensign),p.length*.115,colours,seed)
+        if(british&&d<1500&&!fall(ship,'f',t)&&ship.kind>=64)flags.add(local(s,p.jack[0]),p.length*.05,flagOf.jack,seed+1)
+        if(british&&d<1500&&!fall(ship,'m',t)&&!fall(ship,'mt',t)&&ship.kind>=64)flags.add(local(s,p.jack[1]),p.length*.05,flagOf.jack,seed+2)
+        if(ship.flag){
+          // An admiral's flag flies at the main, a vice-admiral's at the fore, a rear-admiral's at the mizen.
+          const lead=units[s.i],mast={Admiral:1,'Vice-Admiral':0,'Rear-Admiral':2}[ship.flag],code='fmz'[mast]
+          if(!fall(ship,code,t)&&!fall(ship,code+'t',t))flags.add(local(s,[p.masts[mast][0],p.masts[mast][1]+.3]),p.length*.055,british?(ship.code==='ROY'?flagOf.blue:flagOf.george):colours,seed+3)
+        }
+      }
+    }
+    yard.end();flags.end()
+    renderer.autoClear=true
+    marks.end(renderer)
+    // One shadow map around the ship or place in view
+    const shadows=far<900&&storm<.7
+    u.uShadowOn.value=shadows?1:0
+    if(shadows){
+      const reach=clamp(far*.62,75,240),texel=2*reach/cast.width
+      const sx=Math.round(target.x/texel)*texel,sz=Math.round(target.z/texel)*texel
+      Object.assign(castCamera,{left:-reach,right:reach,top:reach,bottom:-reach})
+      castCamera.position.set(sx,20,sz).addScaledVector(u.uSun.value,450)
+      castCamera.lookAt(sx,20,sz)
+      castCamera.updateProjectionMatrix();castCamera.updateMatrixWorld()
+      both.multiplyMatrices(castCamera.projectionMatrix,castCamera.matrixWorldInverse)
+      yard.shadowView.value.copy(both)
+      u.uShadowFrom.value.multiplyMatrices(toMap,both)
+      castScene.clear()
+      for(const mesh of yard.casters())castScene.add(mesh)
+      renderer.setRenderTarget(cast);renderer.clear();renderer.render(castScene,castCamera);renderer.setRenderTarget(null)
+    }
+    rain.set(ease((t-12.35)/.4))
+    renderer.render(scene,camera)
+    const key=[t,...camera.position.toArray().map(n=>n.toFixed(1)),target.x.toFixed(1)].join()
+    if(key!==view){view=key;changed()}
+    moved=false
+  }
+  function tick(now){
+    frame=0
+    if(!w||!h)return
+    const dt=Math.min(.1,Math.max(0,(now-last)/1000))
+    last=now
+    if(!still)clock+=dt
+    draw(still?.05:dt)
+    if(still){if(playing()||mode.fly||goal&&moved&&!mode.follow)request()}
+    else{
+      // A slow device gets a smaller picture rather than a lower frame rate.
+      slow=slow*.95+dt*.05
+      if(slow>.034&&ratio>.9){ratio=Math.max(.9,ratio*.8);slow=.016;renderer.setPixelRatio(ratio);renderer.setSize(w,h,false)}
+      request()
+    }
+  }
+  function request(){if(!frame&&w&&h)frame=requestAnimationFrame(tick)}
+  function resize(){
+    w=host.clientWidth;h=host.clientHeight
+    if(!w||!h){cancelAnimationFrame(frame);frame=0;return}
+    renderer.setPixelRatio(ratio)
+    renderer.setSize(w,h,false)
+    camera.aspect=w/h
+    placed=false
+    last=performance.now()
+    request()
+  }
+  const observer=new ResizeObserver(resize)
+  observer.observe(host)
+
+  function zoom(k){
+    if(mode.follow||mode.fly){mode={ship:mode.ship};tracked=null;goal=null;free?.()}
+    v.copy(camera.position).sub(controls.target)
+    v.setLength(clamp(v.length()/k,controls.minDistance,controls.maxDistance))
+    camera.position.copy(controls.target).add(v)
+    moved=true;if(still)request()
+  }
+  const orbit=(a,b)=>{controls.dispatchEvent({type:'start'});controls.rotateLeft(a);controls.rotateUp(b);if(still)request()}
+  trackpad(canvas,{zoom,rotate:deg=>orbit(-deg*rad,0),swipe:(dx,dy)=>orbit(dx*Math.PI/h,dy*Math.PI/h)})
+  /** Follow the battle, fly to a ship by its code, or show a place [x,y] from a distance. */
+  function look(at,distance,bearing,pitch){
+    // Stand on the side of the ship that the sun lights.
+    const away=(i,s=seen?.[i]?.h??90)=>[s-128,s+128,s-52,s+52].map(b=>[b,Math.cos(b*rad-Math.atan2(-u.uSun.value.x,u.uSun.value.z))]).sort((a,b)=>b[1]-a[1])[0][0]
+    goal=placed||goal?{x:controls.target.x,y:controls.target.y,z:controls.target.z,distance:camera.position.distanceTo(controls.target),
+      bearing:Math.atan2(controls.target.x-camera.position.x,camera.position.z-controls.target.z)/rad,pitch:Math.asin(clamp((camera.position.y-controls.target.y)/camera.position.distanceTo(controls.target),-1,1))/rad}:null
+    if(at==='follow')mode={follow:true}
+    else if(typeof at==='string'){const i=fleet.index[at];mode={ship:i,fly:[0,at,parts[i].length*3.3,away(i),7]}}
+    else mode={fly:[0,at,distance,bearing,pitch]}
+    if(still)goal=null
+    request()
+  }
+  function screen([x,y,z]){v.set(x,y,z).project(camera);return v.z>1?null:[(v.x+1)*w/2,(1-v.y)*h/2]}
+  return {
+    canvas,resize,zoom,look,request,
+    reset:()=>look('follow'),
+    /** Where a ship's name goes: x, y and the distance in metres. */
+    label(i){
+      const s=state[i]
+      if(!s)return null
+      const at=screen([s.x,s.y+parts[i].height*1.06,s.z])
+      return at&&[...at,Math.hypot(s.x-camera.position.x,s.z-camera.position.z)]
+    },
+    pick(x,y){
+      let best=-1,least=Infinity
+      state.forEach((s,i)=>{
+        if(!s)return
+        const low=screen([s.x,s.y,s.z]),high=screen([s.x,s.y+parts[i].height,s.z])
+        if(!low||!high)return
+        const tall=low[1]-high[1],k=clamp((low[1]-y)/Math.max(tall,1)),off=Math.hypot(x-mix(low[0],high[0],k),y-mix(low[1],high[1],k)),d=Math.hypot(s.x-camera.position.x,s.z-camera.position.z)
+        const reach=Math.max(tall*.52*(1-.4*k),16)
+        if(off<reach&&d*(.5+off/reach)<least){least=d*(.5+off/reach);best=i}
+      })
+      return best
+    },
+    panMode(on){dragMoves(controls,on);canvas.setAttribute('aria-label',tr(data.title)+' · '+tr(on?'3D sea. Drag to move, right-drag to turn, scroll to zoom.':'3D sea. Drag to turn, right-drag to move, scroll to zoom.'))},
+    info:()=>({...renderer.info.render,ratio}),
+    dispose(){
+      observer.disconnect();cancelAnimationFrame(frame);w=0
+      controls.dispose();yard.dispose();flags.dispose();smoke.dispose();marks.dispose();rain.dispose();light.dispose();cast.dispose()
+      for(const m of [water,dome]){m.geometry.dispose();m.material.dispose()}
+      renderer.dispose();renderer.forceContextLoss()
+    }
+  }
+}
