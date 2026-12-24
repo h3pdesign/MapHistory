@@ -69,7 +69,8 @@ export function cityStages(dock,{show,open,event,leave}){
     // A year stands beside a name where the stage covers several.
     line(since===null?t('In the first year','Im ersten Jahr'):t('New','Neu'),stage.fresh.map(row=>building(row,since===null||first===year?'':stands(row,year)?short(row[2]):between(row[2],row[3],short))),since===null?'':'fresh')
     line(t('Gone','Verschwunden'),stage.gone.map(row=>building(row,first===year?'':t('until ','bis ')+short(row[3]))))
-    if(since!==null&&!stage.fresh.length&&!stage.gone.length&&!stage.renamed)story.append(make('p',stage.ground?t('The built-up area changes.','Die bebaute Fläche ändert sich.'):t('Changes to parts without a name.','Änderungen an Teilen ohne Namen.')))
+    if(since===null&&!stage.fresh.length)story.append(make('p',t('The first settlement. The plan names none of its parts yet.','Die erste Siedlung. Der Plan nennt noch keinen ihrer Teile.')))
+    else if(!stage.fresh.length&&!stage.gone.length&&!stage.renamed)story.append(make('p',stage.ground?t('The built-up area changes.','Die bebaute Fläche ändert sich.'):t('Changes to parts without a name.','Änderungen an Teilen ohne Namen.')))
     line(t('Events','Ereignisse'),events.map(row=>button(row[9+german],short(row[0]),()=>event(row))))
   }
   function labels(){

@@ -358,6 +358,8 @@ export function plans(draw){
         // Remains without a name lie on the ground and below the monuments.
         if(bare&&order.indexOf(kind)>order.indexOf('r'))remains()
         ctx.setLineDash(certainty===2?[5,4]:[])
+        // What a stage of the development adds stands out.
+        const late=part.since!=null&&added(item,part)
         if(areas.length&&trace(areas,ring)){
           if(kind==='g'){fill(ink.ground,.9);stroke(ink.edge,1,.7)}
           else if(kind==='h'){
@@ -369,6 +371,7 @@ export function plans(draw){
           else if(kind==='v'){fill(fills.v,.34);stroke(fills.v,1.2,.8)}
           else if(kind==='w')stroke(ink.wall,Math.max(1.2,Math.min(5,3*metre)))
           else{fill(fills[kind],['a','o'].includes(kind)?.6:[.9,.72,.45][certainty]);if(!'kdc'.includes(kind))stroke(ink.text,edge,certainty===2?.7:1)}
+          if(late)stroke(ink.fresh,'gj'.includes(kind)?1.6:2.6)
           // The edges that rise to the top of a pyramid.
           if(kind==='p'&&size>5000){
             ctx.beginPath()
@@ -392,16 +395,11 @@ export function plans(draw){
           else if(kind==='w'){stroke(ink.halo,Math.max(3,Math.min(9,6*metre)),.8);stroke(ink.wall,wallWide(metre))}
           else if(kind==='e')stroke(ink.rail,Math.max(.8,Math.min(2.6,2*metre)),.75)
           else stroke(ink.stone,Math.max(1.2,Math.min(4,3*metre)))
+          if(late)stroke(ink.fresh,kind==='r'?Math.max(1.2,streetWide(item.rank,metre)*.4):2)
         }
       }
       ctx.setLineDash([])
       if(bare)remains()
-      // What a stage of the development adds stands out.
-      if(part.since!=null)for(const item of items){
-        if(!added(item,part))continue
-        if(item.areas.length&&trace(item.areas,ring))stroke(ink.fresh,'gj'.includes(item.kind)?1.6:2.6)
-        if(item.lines.length&&trace(item.lines,solidLine))stroke(ink.fresh,item.kind==='r'?Math.max(1.2,streetWide(item.rank,metre)*.4):2)
-      }
     }
     ctx.restore()
   }
