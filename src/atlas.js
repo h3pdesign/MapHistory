@@ -11,7 +11,7 @@ import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sail
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {romanMap} from './romanMap.js'
-import {egyptMap} from './egyptMap.js'
+import {siteMap} from './siteMap.js'
 import {closest} from './closeUps.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
@@ -220,7 +220,8 @@ export function createAtlas(){
     draw()
   }
   const chartChoice=get('chartChoice')
-  const drawn={egypt:egyptMap(()=>draw()),rome200:romanMap(()=>draw())}
+  // Drawn maps read their data from the folder of the same name. Rome has its own drawing.
+  const drawn=Object.fromEntries(Object.keys(charts).filter(id=>charts[id].vector).map(id=>[id,id==='rome200'?romanMap(()=>draw()):siteMap(()=>draw(),id)]))
   // Drawn maps lie over the relief, so the last scanned sheet stays loaded.
   let selectedChart=chartChoice.value,scan=selectedChart,automatic=false
   function selectChart(name){

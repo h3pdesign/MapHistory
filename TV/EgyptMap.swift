@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Ancient Egypt: the flood plain, the Nile, sites and the ground plans of monuments.
-/// Port of src/egyptMap.js, keep the two in step.
+/// Port of src/siteMap.js, keep the two in step.
 final class EgyptMap: Sendable {
     struct Place: Sendable {let rank:Int;let at:Position;let name,other,kind:String;var half=0.0}
     struct Mark: Sendable {let kind:String;let rings:[MapShape]}
@@ -26,22 +26,22 @@ final class EgyptMap: Sendable {
             kind=try c.decode(String.self);rings=try c.decode([[Int]].self)
         }
     }
-    private struct Overview: Decodable {let flood,nile,lakes:[[Int]];let places,regions:[Row]}
-    private struct Fine: Decodable {let flood,nile,lakes,walls:[[Int]];let marks:[Plan];let labels:[Row]}
+    private struct Overview: Decodable {let flood,river,lakes:[[Int]];let places,regions:[Row]}
+    private struct Fine: Decodable {let flood,river,lakes,walls:[[Int]];let marks:[Plan];let labels:[Row]}
 
     let flood,nile,lakes:[MapShape],places,regions:[Place]
 
     init?() {
         guard let data:Overview=CollectionFiles.read("egypt/map") else {return nil}
         flood=data.flood.map { MapShape($0,unit:1000) }
-        nile=data.nile.map { MapShape($0,unit:2000) }
+        nile=data.river.map { MapShape($0,unit:2000) }
         lakes=data.lakes.map { MapShape($0,unit:1000) }
         places=data.places.map { Place(rank:$0.rank,at:$0.at,name:$0.words[0],other:$0.words[1],kind:$0.words[2]) }
         regions=data.regions.map { Place(rank:$0.rank,at:$0.at,name:$0.words[0].uppercased(),other:$0.words[1],kind:"") }
     }
     static func detail()->Detail? {
         guard let data:Fine=CollectionFiles.read("egypt/detail") else {return nil}
-        return Detail(flood:data.flood.map { MapShape($0,unit:10000) },nile:data.nile.map { MapShape($0,unit:20000) },
+        return Detail(flood:data.flood.map { MapShape($0,unit:10000) },nile:data.river.map { MapShape($0,unit:20000) },
                       lakes:data.lakes.map { MapShape($0,unit:10000) },walls:data.walls.map { MapShape($0,unit:1e6) },
                       marks:data.marks.map { Mark(kind:$0.kind,rings:$0.rings.map { MapShape($0,unit:1e6) }) },
                       labels:data.labels.map { Place(rank:$0.rank,at:$0.at,name:$0.words[0],other:"",kind:$0.words[1],half:$0.half) })
