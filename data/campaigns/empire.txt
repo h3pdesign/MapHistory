@@ -29,10 +29,10 @@ H s 1811 | Auchmuty and Lord Minto | Auchmuty und Lord Minto | June–August 181
 H a 1811 | Auchmuty | Auchmuty | August–September 1811 | August–September 1811 | Cilincing 106.94,-6.09; Batavia 106.81,-6.135; Meester Cornelis 106.865,-6.215; Buitenzorg 106.8,-6.6
 H s 1811 | Fleet to central Java | Flotte nach Mitteljava | September 1811 | September 1811 | Batavia 106.81,-6.1; off Cirebon 108.8,-6.4; Semarang 110.42,-6.95
 
-= canada1812 | 1812-1814 | -78,42,14 | 1812–14 War with the United States | 1812–14 Krieg mit den Vereinigten Staaten
-H a 1812 | Isaac Brock | Isaac Brock | August–October 1812 | August–Oktober 1812 | York -79.38,43.64; Long Point -80.35,42.63; Amherstburg -83.11,42.1; Detroit -83.05,42.33
-G a 1812 | American invasion on the Niagara | Amerikanischer Einmarsch am Niagara | October 1812 | Oktober 1812 | Lewiston -79.036,43.173; Queenston Heights -79.052,43.161
-G s 1813 | Raid on York | Überfall auf York | April 1813 | April 1813 | Sackets Harbor -76.12,43.95; Lake Ontario -77.8,43.6; York -79.41,43.63
++ canada/war1812 | B=H A=G
++ canada/war1812montreal | A=G
+
+= washington1814 | 1814 | -76.8,38.8,60 | 1814 Raid on Washington | 1814 Überfall auf Washington
 H a 1814 | Robert Ross | Robert Ross | August 1814 | August 1814 | Benedict -76.68,38.51; Upper Marlboro -76.75,38.815; Bladensburg -76.938,38.94; Washington -77.0365,38.8977
 
 = burma1824 | 1824-1826 | 95.5,18.5,10 | 1824–26 First war with Burma | 1824–26 Erster Krieg gegen Birma
