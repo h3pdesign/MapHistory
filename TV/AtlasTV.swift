@@ -22,6 +22,8 @@ struct AtlasTV: View {
                     MapSettings(model:model,tr:tr)
                 }else if model.tour != nil {
                     TourChapters(model:model,tr:tr)
+                }else if model.sail != nil {
+                    SailMoments(model:model,tr:tr)
                 }else if model.discovery {
                     if tab==2 {ShownJourneys(model:model,tr:tr)} else {JourneyFinder(model:model,tr:tr)}
                 }else {
@@ -44,6 +46,7 @@ struct AtlasTV: View {
                 } exit: {full=false}
         } dock: {
             if model.tour != nil {TourPlayer(model:model,tr:tr)}
+            else if model.sail != nil {SailPlayer(model:model,tr:tr)}
             else if model.discovery {StationDock(model:model,tr:tr)}
             else {EraDock(model:model,tr:tr)}
         }
@@ -54,7 +57,7 @@ struct AtlasTV: View {
         .onAppear {model.start()}
         .onDisappear {model.playing=false;DrawnMap.shared.closeCard()}
         .onPlayPauseCommand {model.toggle()}
-        .onExitCommand(perform:model.tour != nil && !full ? { model.endTour() }:nil)
+        .onExitCommand(perform:full ? nil:model.tour != nil ? { model.endTour() }:model.sail != nil ? { model.endSail() }:nil)
         .onChange(of:model.discovery) {tab=0}
     }
 
@@ -87,7 +90,13 @@ struct AtlasTV: View {
         if !model.discovery,let event=model.selected {
             EventCard(event:event,group:model.group,tr:tr,interactive:!full) { model.choose($0,near:model.group,centre:false) } follow: {
                 if let e=model.expeditions.first(where:{ $0.id==event.route }) {model.play([e])}
-            } close: {model.closeEvent()}
+            } hunt: {model.play($0)} close: {model.closeEvent()}
+        }else if full,let sail=model.sail {
+            Card(tone:.night) {
+                Text(SailPlayer.date(sail.time,tr)).font(.caption24).monospacedDigit()
+                Text(tr(sail.moment.name)).font(.story(36)).fixedSize(horizontal:false,vertical:true)
+                Text(tr(sail.moment.text)).font(.copy).lineSpacing(4).fixedSize(horizontal:false,vertical:true)
+            }.frame(width:560)
         }else if !model.discovery,let part=DrawnMap.shared.card {
             PlaceCard(part:part,tr:tr,interactive:!full)
         }else if model.discovery,model.tour==nil,let i=model.station,model.stations.indices.contains(i) {
@@ -108,10 +117,10 @@ private struct AtlasMap: View {
     @Environment(\.displayScale) private var scale
     @State private var size=CGSize.zero
     var body: some View {
-        let frame=model.frame(size:size,scale:scale,german:de) { EventLayout(model,$0,german:de,crosshair:crosshair).boxes }
+        let frame=model.frame(size:size,scale:scale,german:de) { model.sail==nil ? EventLayout(model,$0,german:de,crosshair:crosshair).boxes:[] }
         let tour=model.tour,sample=tour.map { $0.track.sample($0.time) }
         let routes=model.visibleRoutes,colors=Dictionary(uniqueKeysWithValues:routes.map { ($0.id,model.color($0.id)) })
-        let history = !model.discovery,groups=model.ranked.count,station=model.station
+        let history = !model.discovery,groups=model.sail==nil ? model.ranked.count:0,station=model.station
         WorldMap(camera:model.camera,chart:model.chart,opacity:model.opacity,gain:model.gain,tone:history ? .named(tone):nil) { ctx,projection in
             if projection.view.zoom>1.8,!model.chart.vector,model.chart.id.isEmpty || model.opacity<0.3 {
                 Rivers.draw(&ctx,projection,color:Color(hex:history ? BattleTone.river ?? "#2f7480":"#2f7480"))
@@ -493,7 +502,9 @@ private struct EventCard: View {
     let tr:Lang
     let interactive:Bool
     let pick:(Event)->Void
-    let follow,close:()->Void
+    let follow:()->Void
+    let hunt:(AtlasData.Hunt)->Void
+    let close:()->Void
     var body: some View {
         let kind=EventKind.named(event.category),i=group.firstIndex { $0.id==event.id } ?? 0
         Card(tone:kind.color) {
@@ -507,6 +518,9 @@ private struct EventCard: View {
             Text([event.source,URL(string:event.url)?.host()?.replacing(/^www\./,with:"") ?? ""].filter { !$0.isEmpty }.joined(separator:" · ")).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(1)
             if interactive,!event.route.isEmpty {
                 Button(action:follow) {Label(tr("Follow the journey","Reise verfolgen"),systemImage:"play.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
+            }
+            if interactive,let hunt=AtlasData.Hunt.of(event) {
+                Button {self.hunt(hunt)} label: {Label(tr(hunt.label),systemImage:"play.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
             }
             if interactive,let battle=BattleInfo.of(event) {
                 NavigationLink(value:Destination.battle(battle.id)) {Label(tr("Open the animated battle","Animierte Schlacht öffnen"),systemImage:"flag.2.crossed.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
@@ -658,6 +672,68 @@ private struct StationDock: View {
                 IconButton(title:tr("Whole view","Gesamtansicht"),icon:"arrow.counterclockwise") {model.overview()}
             }
             RouteKey(tr:tr)
+        }
+    }
+}
+
+/// The moments of a voyage, as a list.
+private struct SailMoments: View {
+    let model:AtlasModel
+    let tr:Lang
+    var body: some View {
+        if let sail=model.sail {
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(alignment:.leading,spacing:8) {
+                        Text(tr(sail.voyage.name)).font(.story(32)).fixedSize(horizontal:false,vertical:true)
+                        if let clock=sail.voyage.clock {Text(tr(clock)).font(.small).foregroundStyle(Color.quiet)}
+                        ForEach(sail.voyage.moments.indices,id:\.self) { i in
+                            let moment=sail.voyage.moments[i]
+                            Button {model.seekMoment(i)} label: {
+                                VStack(alignment:.leading,spacing:2) {
+                                    Text(SailPlayer.date(moment.at,tr,short:true)).font(.small).opacity(0.75)
+                                    Text(tr(moment.name))
+                                }.frame(maxWidth:.infinity,alignment:.leading)
+                            }.buttonStyle(.tv(.row,on:i==sail.at)).id(i)
+                        }
+                    }.padding(.vertical,8).padding(.horizontal,14).padding(.bottom,60)
+                }.padding(.horizontal,-14)
+                .onChange(of:sail.at) { _,i in withAnimation {proxy.scrollTo(i,anchor:.center)} }
+            }
+        }
+    }
+}
+
+/// Plays a hunt at sea by day and hour in place of the timeline, see src/dayPlayer.js.
+private struct SailPlayer: View {
+    @Bindable var model:AtlasModel
+    let tr:Lang
+    /// The clock of the campaign itself, so no time zone may change it.
+    static func date(_ minutes:Double,_ tr:Lang,short:Bool=false)->String {
+        let day=Date.FormatStyle(locale:tr.locale,timeZone:.gmt).day().month(short ? .abbreviated:.wide),hour=Date.FormatStyle(locale:tr.locale,timeZone:.gmt).hour(.twoDigits(amPM:.omitted)).minute(.twoDigits)
+        let date=Date(timeIntervalSince1970:minutes*60)
+        return date.formatted(short ? day:day.year())+", "+date.formatted(hour)
+    }
+    var body: some View {
+        if let sail=model.sail {
+            VStack(alignment:.leading,spacing:14) {
+                HStack(spacing:14) {
+                    Transport(model:model,tr:tr)
+                    ProgressView(value:sail.part).tint(Color.accent)
+                    Choice(title:tr("Speed","Tempo"),value:$model.speed,options:[(0.5,"½×"),(1,"1×"),(2,"2×"),(4,"4×")]).frame(width:220)
+                    IconButton(title:tr("Back to the timeline","Zurück zur Zeitleiste"),icon:"xmark") {model.endSail()}
+                }
+                HStack(alignment:.top,spacing:36) {
+                    VStack(alignment:.leading,spacing:8) {
+                        Text(tr(sail.moment.name)).font(.story(32)).lineLimit(1).minimumScaleFactor(0.7)
+                        Text(tr(sail.moment.text)).font(.copy).lineLimit(4).minimumScaleFactor(0.8)
+                    }.frame(maxWidth:.infinity,alignment:.leading)
+                    VStack(alignment:.leading,spacing:8) {
+                        Text(Self.date(sail.time,tr)).font(.label).foregroundStyle(Color.ink).monospacedDigit()
+                        Text("\(sail.at+1) / \(sail.voyage.moments.count)")
+                    }.font(.small).foregroundStyle(Color.quiet).frame(width:360,alignment:.leading)
+                }.frame(height:170,alignment:.top)
+            }
         }
     }
 }
