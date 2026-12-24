@@ -27,3 +27,8 @@ m|1|350||~|Bath house|Badehaus|at:34.89122,32.49905
 m|2|350|||-||osm:Terme
 t|2|90|300||Mithraeum|Mithräum|l:34.89410,32.49910
 t|2|300|640|?|Synagogue|Synagoge|l:34.89180,32.50580
+# Crusader town
+w|0|1251|||Wall and moat of Louis IX|Mauer und Graben Ludwigs IX.|wall:34.89307,32.50100|Louis IX of France had the town fortified in 1251 and 1252. Baybars took it in 1265.|Ludwig IX. von Frankreich ließ die Stadt 1251 und 1252 befestigen. Baibars nahm sie 1265 ein.
+f|1|1218|1265|~|Citadel on the harbour mole|Zitadelle auf der Hafenmole|l:34.88870,32.50090
+t|0|1101|1265|~|Cathedral of St Peter|Peterskathedrale|rect:34.89170,32.50105,55,22,100
+x|1|1251|1265|~|East Gate|Osttor|l:34.89320,32.50190
