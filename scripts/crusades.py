@@ -118,22 +118,22 @@ PROVINCES='''1115|1188|Oultrejordain|Oultrejordain|35.75,30.8
 1100|1187|Judaea|Judäa|35.05,31.6'''
 # Rank, name of the crusaders in English and German, today's name in English and German, position, kind and first year:
 # c capital, p patriarch, f castle.
-TOWNS='''0|Jerusalem||||35.2298,31.7784|c|1099
-0|Acre|Akkon|||35.0690,32.9225|c|1104
-0|Antioch|Antiochia|Antakya||36.165,36.204|p|1098
+TOWNS='''0|Jerusalem||||35.2298,31.7784|c|
+0|Acre|Akkon|||35.0690,32.9225|c|
+0|Antioch|Antiochia|Antakya||36.165,36.204|p|
 0|Constantinople|Konstantinopel|Istanbul||28.97,41.01|p|
 0|Rome|Rom|||12.48,41.9|p|
-1|Tripoli|Tripolis|||35.8440,34.4335|c|1102
-1|Edessa||Şanlıurfa||38.79,37.15|c|1098
-1|Tyre|Tyrus|Sur||35.1960,33.2705|p|1124
-1|Sidon||Saida||35.3705,33.5631||1110
-1|Beirut||||35.504,33.899||1110
-1|Jaffa||||34.7520,32.0545||1099
-1|Ascalon|Askalon|Ashkelon|Aschkelon|34.5470,31.6640||1099
-1|Caesarea|Cäsarea|||34.8920,32.5005||1101
-1|Nicosia|Nikosia|||33.364,35.176|c|1191
-1|Famagusta||||33.9430,35.1250||1191
-1|Rhodes|Rhodos|||28.2245,36.4450|c|1309
+1|Tripoli|Tripolis|||35.8440,34.4335|c|
+1|Edessa||Şanlıurfa||38.79,37.15|c|
+1|Tyre|Tyrus|Sur||35.1960,33.2705|p|
+1|Sidon||Saida||35.3705,33.5631||
+1|Beirut||||35.504,33.899||
+1|Jaffa||||34.7520,32.0545||
+1|Ascalon|Askalon|Ashkelon|Aschkelon|34.5470,31.6640||
+1|Caesarea|Cäsarea|||34.8920,32.5005||
+1|Nicosia|Nikosia|||33.364,35.176|c|
+1|Famagusta||||33.9430,35.1250||
+1|Rhodes|Rhodos|||28.2245,36.4450|c|
 1|Damascus|Damaskus|||36.3065,33.5116|c|
 1|Aleppo||||37.1625,36.1990|c|
 1|Cairo|Kairo|||31.2600,30.0460|c|
@@ -157,27 +157,27 @@ TOWNS='''0|Jerusalem||||35.2298,31.7784|c|1099
 1|Baghdad|Bagdad|||44.4,33.33|c|
 1|Mosul|Mossul|||43.13,36.34||
 1|Clairvaux||||4.789,48.147||1115
-2|Nazareth||||35.2978,32.7021|p|1099
-2|Bethlehem||||35.2075,31.7043||1099
-2|Hebron||||35.1108,31.5245||1099
-2|Nablus||||35.262,32.221||1099
-2|Tiberias||||35.5405,32.7870||1099
-2|Haifa||||34.985,32.823||1100
-2|Arsuf||||34.8065,32.1955||1101
-2|Ramla||||34.8700,31.9260||1099
-2|Lydda||Lod||34.8965,31.9530||1099
-2|Gaza||||34.4645,31.5040||1149
+2|Nazareth||||35.2978,32.7021|p|
+2|Bethlehem||||35.2075,31.7043||
+2|Hebron||||35.1108,31.5245||
+2|Nablus||||35.262,32.221||
+2|Tiberias||||35.5405,32.7870||
+2|Haifa||||34.985,32.823||
+2|Arsuf||||34.8065,32.1955||
+2|Ramla||||34.8700,31.9260||
+2|Lydda||Lod||34.8965,31.9530||
+2|Gaza||||34.4645,31.5040||
 2|Darum||Deir al-Balah||34.349,31.418|f|1170
-2|Byblos (Gibelet)|Byblos (Gibelet)|Jbeil||35.6455,34.1190||1104
-2|Tortosa||Tartus||35.8745,34.8895||1102
-2|Latakia|Latakia|||35.7780,35.5180||1103
-2|Jabala|Dschabala|Jableh||35.9280,35.3610||1109
+2|Byblos (Gibelet)|Byblos (Gibelet)|Jbeil||35.6455,34.1190||
+2|Tortosa||Tartus||35.8745,34.8895||
+2|Latakia|Latakia|||35.7780,35.5180||
+2|Jabala|Dschabala|Jableh||35.9280,35.3610||
 2|Tarsus|Tarsos|||34.8950,36.9170||
 2|Adana||||35.3310,36.9860||
-2|Sis||Kozan||35.807,37.448|c|1199
-2|Marash|Marasch|Kahramanmaraş||36.925,37.588||1104
+2|Sis||Kozan||35.807,37.448|c|
+2|Marash|Marasch|Kahramanmaraş||36.925,37.588||
 2|Turbessel||Gündoğan||37.5570,36.8730|f|1098
-2|Samosata||Samsat||38.476,37.548||1098
+2|Samosata||Samsat||38.476,37.548||
 2|Harran||||39.031,36.863||
 2|Homs||||36.7145,34.7230||
 2|Hama||||36.750,35.1350||
@@ -189,12 +189,12 @@ TOWNS='''0|Jerusalem||||35.2298,31.7784|c|1099
 2|Attalia||Antalya||30.704,36.885||
 2|Ephesus|Ephesos|Selçuk||27.37,37.95||
 2|Caesarea of Cappadocia|Kaisareia|Kayseri||35.49,38.73||
-2|Limassol||||33.0420,34.6720||1191
-2|Paphos||||32.41,34.757||1191
+2|Limassol||||33.0420,34.6720||
+2|Paphos||||32.41,34.757||
 2|Mansura||||31.381,31.041||1219
 2|Tinnis||||32.236,31.2||
 2|Bilbeis||||31.562,30.419||
-2|Ayla (Aqaba)|Aila (Akaba)|Aqaba|Akaba|35.0010,29.5210||1116
+2|Ayla (Aqaba)|Aila (Akaba)|Aqaba|Akaba|35.0010,29.5210||
 2|Krak des Chevaliers||Qalaat al-Hosn||36.2945,34.7570|f|1142
 2|Margat||Marqab||35.9490,35.1510|f|1140
 2|Saône||Sahyun||36.0570,35.5957|f|1108
@@ -202,14 +202,14 @@ TOWNS='''0|Jerusalem||||35.2298,31.7784|c|1099
 2|Montreal||Shobak|Schaubak|35.5605,30.5313|f|1115
 2|Safed||||35.4938,32.9690|f|1140
 2|Belvoir||||35.5210,32.5956|f|1168
-2|Montfort||||35.2258,33.0448|f|1229
+2|Montfort||||35.2258,33.0448|f|1226
 2|Beaufort||||35.5317,33.3240|f|1139
-2|Château Pèlerin||Atlit||34.9345,32.7065|f|1218
-2|Banias||||35.6945,33.2485||1129
+2|Château Pèlerin||Atlit||34.9345,32.7065|f|1217
+2|Banias||||35.6945,33.2485||
 2|Toron||Tebnine||35.4115,33.1950|f|1107
 2|Kyrenia||||33.3225,35.3415|f|1191
 2|Bodrum||||27.4295,37.0315|f|1407
-2|Kos||||27.2920,36.8955||1337
+2|Kos||||27.2920,36.8955||
 2|Brindisi||||17.946,40.638||
 2|Bari||||16.87,41.13||
 2|Durazzo||Durrës||19.45,41.31||
@@ -233,17 +233,17 @@ TOWNS='''0|Jerusalem||||35.2298,31.7784|c|1099
 2|Dartmouth||||-3.579,50.351||
 2|Bergen||||5.324,60.395||
 2|Clarence (Glarentza)|Clarence (Glarentza)|Kyllini||21.137,37.944||1255
-2|Athens|Athen|||23.726,37.972|c|1205
-2|Negroponte||Chalkis||23.595,38.463||1205
-2|Modon||Methoni||21.700,36.815||1206
-2|Candia||Heraklion||25.13,35.34||1204
+2|Athens|Athen|||23.726,37.972|c|
+2|Negroponte||Chalkis||23.595,38.463||
+2|Modon||Methoni||21.700,36.815||
+2|Candia||Heraklion||25.13,35.34||
 2|Nicopolis|Nikopolis|Nikopol||24.89,43.7||
 2|Varna|Warna|||27.91,43.2||
 2|Gallipoli||Gelibolu||26.67,40.41||
 2|Buda|Ofen|||19.04,47.5||
 2|Vienna|Wien|||16.37,48.21||
-3|Sebaste||Sebastia||35.1955,32.2765||1099
-3|Jericho||||35.444,31.871||1099
+3|Sebaste||Sebastia||35.1955,32.2765||
+3|Jericho||||35.444,31.871||
 3|Mirabel||Migdal Tsedek||34.9565,32.0830|f|1152
 3|Ibelin||Yavne||34.7465,31.8660|f|1141
 3|Blanchegarde||Tell es-Safi||34.8470,31.6995|f|1142
@@ -256,7 +256,7 @@ TOWNS='''0|Jerusalem||||35.2298,31.7784|c|1099
 3|Caco||Qaqun||34.9955,32.3600|f|1123
 3|Merle||Tel Dor||34.9165,32.6175|f|1187
 3|Le Destroit||Atlit||34.9430,32.7090|f|1105
-3|Caymont||Yokneam||35.1090,32.6635||1187
+3|Caymont||Yokneam||35.1090,32.6635||
 3|La Fève||Merhavia||35.3080,32.6060|f|1172
 3|Saforie||Sepphoris||35.2805,32.7535|f|1160
 3|Mount Tabor|Berg Tabor|||35.3905,32.6870|f|1099
@@ -272,7 +272,7 @@ TOWNS='''0|Jerusalem||||35.2298,31.7784|c|1099
 3|Pharaoh's Island|Pharaoneninsel|||34.8595,29.4635|f|1116
 3|Petra (Li Vaux Moyse)|Petra (Li Vaux Moyse)|Wadi Musa||35.4640,30.3275|f|1116
 3|Tafilah||||35.604,30.84|f|1140
-3|Botron||Batroun||35.658,34.255||1104
+3|Botron||Batroun||35.658,34.255||
 3|Nephin||Enfeh||35.7270,34.3565|f|1110
 3|Arqa (Archas)||||36.0445,34.5310|f|1109
 3|Gibelacar||Akkar||36.2495,34.5275|f|1109
@@ -282,33 +282,33 @@ TOWNS='''0|Jerusalem||||35.2298,31.7784|c|1099
 3|Ruad||Arwad||35.8570,34.8555|f|1300
 3|Coliath||Qlaiaat||36.0010,34.5910|f|1127
 3|Montferrand||Barin||36.416,34.950|f|1127
-3|Rafaniyya|Rafaniyya|||36.386,34.916||1126
-3|Maraclea||Kharab Maraqiyya||35.8906,35.0678||1109
+3|Rafaniyya|Rafaniyya|||36.386,34.916||
+3|Maraclea||Kharab Maraqiyya||35.8906,35.0678||
 3|Masyaf (Assassins)|Masyaf (Assassinen)|||36.3430,35.0664|f|1140
 3|Qadmus (Assassins)|Qadmus (Assassinen)|||36.161,35.101|f|1132
-3|Apamea||||36.398,35.42||1106
-3|Kafartab||||36.595,35.459||1100
+3|Apamea||||36.398,35.42||
+3|Kafartab||||36.595,35.459||
 3|Bourzey||Qalaat Barzuya||36.2620,35.6590|f|1103
 3|Balatanos||Qalaat al-Mahaliba||36.1050,35.4810|f|1118
-3|Saint Symeon|Sankt Symeon|Samandağ||35.93,36.12||1098
+3|Saint Symeon|Sankt Symeon|Samandağ||35.93,36.12||
 3|Baghras (Gaston)||Bakras||36.2237,36.4267|f|1137
 3|Trapessac||Darbsak||36.3655,36.532|f|1137
 3|Cursat||Kozkalesi||36.2070,36.0940|f|1155
 3|Harim (Harenc)||||36.5190,36.2080|f|1098
-3|Artah||||36.51,36.30||1098
+3|Artah||||36.51,36.30||
 3|Atharib||||36.829,36.137|f|1110
-3|Alexandretta||İskenderun||36.17,36.59||1097
-3|Mamistra||Yakapınar (Misis)||35.626,36.957||1097
+3|Alexandretta||İskenderun||36.17,36.59||
+3|Mamistra||Yakapınar (Misis)||35.626,36.957||
 3|Servantikar||Savranda||36.459,37.149|f|1098
-3|Anazarbus||Anavarza||35.9050,37.2640||1111
+3|Anazarbus||Anavarza||35.9050,37.2640||
 3|Corycus|Korykos|Kızkalesi||34.1560,36.4650|f|1199
 3|Seleucia|Seleukeia|Silifke||33.925,36.378|f|1210
 3|Lampron||Çamlıyayla||34.596,37.173|f|
 3|Ravendel||Ravanda||36.949,36.793|f|1098
 3|Hromgla||Rumkale||37.8390,37.2710|f|1150
-3|Birejik|Bira|Birecik||37.9765,37.0285||1099
-3|Saruj|Sarudsch|Suruç||38.427,36.976||1101
-3|Aintab||Gaziantep||37.383,37.066||1100
+3|Birejik|Bira|Birecik||37.9765,37.0285||
+3|Saruj|Sarudsch|Suruç||38.427,36.976||
+3|Aintab||Gaziantep||37.383,37.066||
 3|Kolossi||||32.9338,34.6655|f|1210
 3|Saint Hilarion|Sankt Hilarion|||33.2810,35.3121|f|1191
 3|Buffavento||||33.4100,35.2873|f|1191
