@@ -3,5 +3,6 @@ export default {
   author:'Natural Earth',credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory#napoleonic-europe',
   area:{id:'N',name:['Napoleonic Europe','Europa unter Napoleon'],view:[14,48,4]},
   span:[1796,1815],box:[-24.5,22,60,71.2],routes:'napoleon',
+  related:['france','sevenyears','britain','denmark','prussia','russia'],
   load:()=>import('../napoleonMap.js').then(m=>m.napoleonMap)
 }

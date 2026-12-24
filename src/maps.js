@@ -1,3 +1,5 @@
+import {relatedTo} from './related.js'
+
 // Every file in src/maps describes one drawn map. Its drawing code and data load when it is chosen.
 //   id        also names the preview public/<id>.webp
 //   year      place in the lists
@@ -14,6 +16,8 @@
 //             periodMap.js. Without it the map counts for a century from its year
 //   box       west, south, east, north of what it draws. Maps outside the view do not load there
 //   routes    its file in public/campaigns, if any. Its routes stay when a later map replaces the borders
+//   related   ids of maps or regions that belong to it, such as the next war. One of the two files is enough:
+//             the history panel links both ways. Ids of files still to come are left out until they exist
 //   load      gives a function (draw)=>({load,base,places}), see siteMap.js and romanMap.js.
 //             base(ctx,view) and places(ctx,view,boxes) run on every frame. view.years holds the first
 //             and last visible year in History of the World. An optional controls(host,api) fills a
@@ -27,7 +31,8 @@ export const maps=entries.filter(m=>m.load)
 export const groups={ancient:['Antiquity','Antike'],medieval:['Middle Ages','Mittelalter'],modern:['Modern era','Neuzeit']}
 // Regions in groups: wide ones first, then by period.
 const era=({group,year})=>group||(year<500?'ancient':year<1500?'medieval':'modern')
-const greek={year:-800,area:{id:'G',name:['Greek world','Griechische Welt'],view:[26,37,5]}}
+const greek={id:'greece',year:-800,span:[-800,-146],area:{id:'G',name:['Greek world','Griechische Welt'],view:[26,37,5]}}
+export const related=id=>relatedTo([greek,...entries],id)
 const dated=[greek,...entries.filter(m=>m.area)].sort((a,b)=>a.year-b.year)
 export const areaGroups=[
   {name:['Overview','Überblick'],areas:[

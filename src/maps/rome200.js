@@ -3,5 +3,6 @@ export default {
   author:'Itiner-e · Pleiades · AWMC',credit:'Itiner-e · Pleiades · AWMC',source:'https://github.com/h3pdesign/MapHistory#roman-empire',
   area:{id:'R',name:['Roman world','Römische Welt'],view:[15,41,4]},
   span:[-91,374],box:[-9.5,22.9,43.1,55.1],routes:'rome',
+  related:['greece','migrations','byzantium','caliphates','africa','britain'],
   load:()=>import('../romanMap.js').then(m=>m.romanMap)
 }
