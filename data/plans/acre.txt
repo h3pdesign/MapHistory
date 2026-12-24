@@ -1,0 +1,49 @@
+# Acre (Akko). scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+g|9|||~|-||poly:35.06806,32.92492 35.07300,32.92500 35.07795,32.92530 35.07885,32.92040 35.07823,32.91905 35.07724,32.92001 35.07699,32.91993 35.07361,32.92139 35.07352,32.92131 35.07171,32.92165 35.07062,32.92082 35.07017,32.92030 35.07027,32.92000 35.06956,32.91989 35.06917,32.91950 35.06912,32.91912 35.06891,32.91897 35.06890,32.91924 35.06851,32.91889 35.06818,32.91930 35.06797,32.91932 35.06752,32.91909 35.06632,32.91906 35.06605,32.91936 35.06558,32.91947 35.06539,32.91977 35.06538,32.92031 35.06574,32.92064 35.06607,32.92086 35.06645,32.92089 35.06756,32.92415 35.06775,32.92461
+g|9|1198||?|-||poly:35.06806,32.92492 35.07285,32.92500 35.07400,32.92745 35.07255,32.92930 35.06985,32.93040 35.06972,32.92995 35.06926,32.92885 35.06904,32.92858 35.06895,32.92735 35.06871,32.92668 35.06831,32.92596 35.06832,32.92542
+# Walls
+w|0||1191|?|City wall|Stadtmauer|line:35.06770,32.92440 35.06890,32.92400 35.07250,32.92470 35.07760,32.92490 35.07840,32.92060
+w|0|1192||?|Inner wall|Innere Mauer|line:35.06770,32.92440 35.06890,32.92400 35.07250,32.92470 35.07760,32.92490 35.07840,32.92060
+w|1|1198||?|Outer wall|Äußere Mauer|line:35.07270,32.92505 35.07795,32.92530 35.07885,32.92040
+w|1|1212||?|Double wall of Montmusard|Doppelmauer von Montmusard|line:35.07250,32.92470 35.07360,32.92740 35.07230,32.92900 35.06980,32.93005+line:35.07285,32.92500 35.07400,32.92745 35.07255,32.92930 35.06985,32.93040
+f|0|1187||?|Accursed Tower|Verfluchter Turm|rect:35.07760,32.92490,16,16,10
+f|0|1286||?|King’s Tower|Königsturm|circle:35.07800,32.92533,18
+f|2|1200||?|Patriarch’s Tower|Turm des Patriarchen|l:35.07850,32.92060
+x|1|1192||?|St Nicholas Gate|Nikolaustor|l:35.07820,32.92260
+x|1|1212||?|St Anthony’s Gate|Antoniustor|l:35.07260,32.92485
+x|2|1212||?|Gate of St Lazarus|Lazarustor|l:35.07200,32.92920
+# Harbour
+f|0||||Tower of the Flies|Fliegenturm|rect:35.07213,32.91858,30,18,115
+x|1|||~|Eastern mole|Östliche Mole|way:35.07060,32.92075 35.07130,32.91960 35.07205,32.91868,9
+x|1|||~|Southern mole|Südliche Mole|way:35.06891,32.91910 35.06960,32.91897 35.07040,32.91892,10
+h|1||||Harbour|Hafen|l:35.07010,32.91960
+x|2|1104||?|Chain of the harbour|Hafenkette|line:35.07045,32.91890 35.07200,32.91860
+x|1|1104||~|Court of the Chain (customs)|Hof der Kette (Zoll)|osm:חאן אל-עומדאן
+x|2|1104||?|Arsenal|Arsenal|l:35.07110,32.92130
+# Orders
+f|0|1160||~|Castle of the Templars|Burg der Templer|poly:35.06560,32.91948 35.06640,32.91935 35.06664,32.92039 35.06622,32.92069 35.06574,32.92064 35.06545,32.92000
+x|0|1187||~|Tunnel of the Templars|Tunnel der Templer|road:מנהרת הטמפלרים
+f|0|1149||~|Compound of the Hospitallers|Anlage der Johanniter|rect:35.06965,32.92340,95,82,80
+x|2|1200||~|Hall of the Hospitallers|Saal der Johanniter|l:35.06935,32.92320
+t|1|1149||~|Church of St John|Johanneskirche|osm:הסראיה
+x|1|1192||?|Hospital of the Teutonic Knights|Spital des Deutschen Ordens|l:35.07640,32.92330
+x|2|1192||?|Hospital of the Holy Spirit|Heilig-Geist-Spital|l:35.06720,32.91985
+x|1|1200||?|Hospital of St Anthony|Antoniusspital|l:35.07270,32.92580
+x|1|1191||?|Order of St Lazarus|Lazarusorden|l:35.07010,32.92940
+# Quarters
+j|0|1104|1258|~|Genoese quarter|Viertel der Genuesen|l:35.06810,32.92170
+j|2|1259||~|Former Genoese quarter|Ehemaliges Viertel der Genuesen|l:35.06810,32.92170
+j|0|1110||~|Venetian quarter|Viertel der Venezianer|l:35.07060,32.92155
+j|0|1168||~|Pisan quarter|Viertel der Pisaner|l:35.06790,32.92005
+j|0|1192||~|Montmusard|Montmusard|l:35.07090,32.92700
+x|1|1110||~|Venetian fondaco|Fondaco der Venezianer|osm:חאן אל-פראנג'
+x|1|1168||~|Pisan warehouse|Lagerhaus der Pisaner|osm:חאן א-שונה
+b|1|1104||?|Royal castle|Königsburg|l:35.07180,32.92430
+# Churches
+t|0|1104||?|Cathedral of the Holy Cross|Heilig-Kreuz-Kathedrale|l:35.07035,32.92275
+t|1|1110||~|Church of St Mark of the Venetians|Markuskirche der Venezianer|l:35.07005,32.92141
+t|1|1100||~|Church of St Andrew|Andreaskirche|osm:אנדראס הקדוש
+t|2|1187||?|Church and cemetery of St Nicholas|Kirche und Friedhof Sankt Nikolaus|l:35.08000,32.92200
+x|3|||~|-||osm:כנסיית פרנצ'יסקוס הקדוש מנזר ובי"ס
+j|1|1189||~|Toron (hill of Tell Akko)|Toron (Hügel Tell Akko)|l:35.08950,32.92120
