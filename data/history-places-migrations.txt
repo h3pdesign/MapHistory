@@ -1,0 +1,63 @@
+MigDon 40.6 47.5 Lower Don (approximate)~Unterer Don (ungefähr)
+MigDnieper 34.5 48 Lower Dnieper (approximate)~Unterer Dnjepr (ungefähr)
+MigDniester 28.9 47.4 Dniester (approximate)~Dnister (ungefähr)
+MigSalices 28.5 44.3 Ad Salices · Dobruja (approximate)~Ad Salices · Dobrudscha (ungefähr)
+MigDibaltum 27.28 42.37 Dibaltum · Debelt
+MigArgentaria 7.39 48.08 Argentaria · near Colmar~Argentaria · bei Colmar
+MigDarial 44.63 42.74 Darial Pass (approximate)~Darialschlucht (ungefähr)
+MigElis 21.63 37.76 Elis
+MigGoldenHorn 28.955 41.015 Constantinople · inside the walls~Konstantinopel · innerhalb der Mauern
+MigPollentia 7.9 44.68 Pollentia · Pollenzo
+MigFaesulae 11.29 43.807 Faesulae · Fiesole
+MigReims 4.034 49.254 Durocortorum · Reims
+MigPietroasa 26.57 45.09 Pietroasele
+MigLondon -0.086 51.512 Londinium · London
+MigBraga -8.43 41.55 Bracara · Braga
+MigBaetica -5.99 37.39 Hispalis · Seville~Hispalis · Sevilla
+MigBaeticaPlain -5 37.6 Baetica (approximate)~Baetica (ungefähr)
+MigCartagena -0.98 37.6 Carthago Nova · Cartagena
+MigCambrai 3.235 50.176 Cambrai
+MigAttila 20.4 46.4 Plain east of the Tisza (approximate)~Ebene östlich der Theiß (ungefähr)
+MigMerida -6.34 38.92 Emerita · Mérida
+MigValence 4.89 44.93 Valentia · Valence
+MigPalermo 13.36 38.12 Panormus · Palermo
+MigUtus 24.7 43.6 Utus · Vit (approximate)~Utus · Wit (ungefähr)
+MigMetz 6.18 49.12 Metz
+MigGarda 10.69 45.44 Lake Garda, south shore (approximate)~Gardasee, Südufer (ungefähr)
+MigNedao 17.8 46 Nedao · Pannonia (site unknown)~Nedao · Pannonien (Ort unbekannt)
+MigAylesford 0.48 51.3 Aylesford
+MigAlicante -0.48 38.35 Bay of Alicante~Bucht von Alicante
+MigAngers -0.55 47.47 Angers
+MigBalaton 17.8 46.7 Lake Balaton (approximate)~Plattensee (ungefähr)
+MigSelsey -0.79 50.73 Selsey (traditional site)~Selsey (überlieferter Ort)
+MigTournai 3.391 50.609 Tournai · Saint-Brice
+MigFavianis 15.58 48.39 Favianis · Mautern
+MigLauriacum 14.475 48.219 Lauriacum · Enns
+MigRugiland 15.8 48.55 Rugiland (approximate)~Rugiland (ungefähr)
+MigSandby 16.64 56.552 Sandby borg, Öland
+MigRavennaPalace 12.207 44.416 Ravenna · palace~Ravenna · Palast
+MigZulpich 6.65 50.69 Zülpich (approximate)~Zülpich (ungefähr)
+MigBadon -2.36 51.4 Mount Badon (site unknown)~Mons Badonicus (Ort unbekannt)
+MigDijon 5.04 47.32 Dijon
+MigOakington 0.07 52.26 Oakington, Cambridgeshire
+MigRaetia 9.53 46.85 Raetia (approximate)~Rätien (ungefähr)
+MigVouille 0.17 46.64 Vouillé
+MigHeruls 17.3 48.2 Danube plain (site unknown)~Donauebene (Ort unbekannt)
+MigCarisbrooke -1.314 50.687 Carisbrooke, Isle of Wight
+MigThuringia 11.6 51.25 Unstrut, Thuringia (approximate)~Unstrut, Thüringen (ungefähr)
+MigUppsala 17.63 59.9 Uppsala
+MigMilvian 12.467 41.936 Milvian Bridge~Milvische Brücke
+MigLongWall 27.95 41.3 Long Wall of Thrace~Lange Mauer in Thrakien
+MigFaventia 11.88 44.29 Faventia · Faenza
+MigSzolad 17.84 46.785 Szólád, Lake Balaton~Szólád, Plattensee
+MigBamburgh -1.71 55.609 Bamburgh
+MigTopirus 24.8 41.03 Topirus (approximate)~Topirus (ungefähr)
+MigSena 13.22 43.72 Sena Gallica · Senigallia
+MigTaginae 12.78 43.28 Taginae · Gualdo Tadino (approximate)~Taginae · Gualdo Tadino (ungefähr)
+MigLactarius 14.55 40.69 Mons Lactarius (approximate)~Mons Lactarius (ungefähr)
+MigGepidLand 19.8 45.3 Lower Tisza (site unknown)~Untere Theiß (Ort unbekannt)
+MigSarum -1.805 51.093 Old Sarum
+MigCapua 14.22 41.11 Casilinum · Capua
+MigMelantias 28.7 41.02 Melantias (approximate)~Melantias (ungefähr)
+MigAvarLand 19.3 46.8 Between Danube and Tisza (approximate)~Zwischen Donau und Theiß (ungefähr)
+MigCividale 13.43 46.094 Forum Iulii · Cividale
