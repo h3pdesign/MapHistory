@@ -1,0 +1,28 @@
+GwChu 112.43 33.49 Wall of Chu, Lushan~Mauer von Chu, Lushan
+GwQi 117.9 36.35 Wall of Qi, Shandong~Mauer von Qi, Shandong
+GwWei 109.93 34.8 Wall of Wei on the Luo~Mauer von Wei am Luo
+GwYinshan 109.9 40.72 Wall of Zhao, Baotou~Mauer von Zhao, Baotou
+GwYan 119.2 42.3 Wall of Yan, Chifeng~Mauer von Yan, Chifeng
+GwLintao 103.85 35.4 Lintao
+GwGuyang 110.05 41.18 Qin wall at Guyang~Qin-Mauer bei Guyang
+GwWuyuan 109.2 40.76 Wuyuan
+GwYumenguan 93.8641 40.3536 Jade Gate (Yumenguan)~Jadetor (Yumenguan)
+GwJuyan 101.05 41.75 Juyan
+GwOuter 108.0 42.12 Outer wall of the Han~Äußere Mauer der Han
+GwChicheng 115.85 40.95 Chicheng
+GwNorthernQi 113.1 40.35 Datong
+GwLingwu 106.4 38.1 Lingwu
+GwYulinSui 111.15 40.28 Yulin on the Yellow River~Yulin am Gelben Fluss
+GwArc 114.6 44.9 Mongolian Arc, Sükhbaatar~Mongolischer Bogen, Süchbaatar
+GwJin 117.4 43.9 Jin border wall, Linxi~Grenzwall der Jin, Linxi
+GwJuyong 116.0683 40.289 Juyongguan
+GwJiayuguan 98.2162 39.8015 Jiayuguan
+GwShanhaiguan 119.7536 40.0092 Shanhaiguan
+GwMutianyu 116.5658 40.4302 Mutianyu
+GwLiaodong 122.65 41.1 Wall of Liaodong~Mauer von Liaodong
+GwZijingguan 115.168 39.434 Zijingguan
+GwYulin 109.7261 38.3356 Yulin, Zhenbeitai
+GwBadaling 116.0072 40.3543 Badaling
+GwJinshanling 117.2379 40.6762 Jinshanling
+GwShahukou 112.315 40.2423 Shahukou
+GwSongshan 103.6 37.4 Songshan

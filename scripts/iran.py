@@ -6,7 +6,7 @@ SOURCES holds
   cliopatria.geojson   https://doi.org/10.5281/zenodo.24518977 (CC BY 4.0)
   ne_10m_land.geojson  Natural Earth (public domain)
 
-It writes public/iran and public/seleucids in the format of scripts/empires.py. From 550 to 300 BCE the realms are
+It writes public/iran and public/seleucids in the format of scripts/empires.py, with the outlines in a list of their own. From 550 to 300 BCE the realms are
 those that scripts/persia.py corrects for the map of Persia and Alexander, so that both maps agree.
 """
 import collections,gzip,json,multiprocessing,re,sys
@@ -400,11 +400,18 @@ def period(job):
         # Whole hundredths of a degree keep the file small.
         # The middle of the widest place keeps the name on land.
         spot=shapely.maximum_inscribed_circle(shown.simplify(.05),tolerance=.1).coords[0]
-        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,[[v*10 for v in r] for r in rings(area,.035,100,.01)]])
+        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(area,.035,100,.01)])
     rows.sort(key=lambda r:r[4])
     names=[[en,de,*at(where)] for start,end,en,de,where in (l.split('|') for l in PROVINCES.splitlines()) if int(start)<=year<=int(end)]
     print(folder,year,', '.join(f'{r[0]}:{r[4]}' for r in rows if r[4]),'| near:',', '.join(r[0] for r in rows if not r[4] and r[0]),'| no name:',', '.join(sorted(l[0] for l,_ in areas if l[2]==9)),flush=True)
     return dict(year=year,first=first,last=last,realms=rows,provinces=names)
+
+def share(periods):
+    """Outlines that stay the same from one date to another stand in the file once, in 1/100 degree. The realms hold their numbers."""
+    known={}
+    for p in periods:
+        for r in p['realms']: r[6]=[known.setdefault(tuple(ring),len(known)) for ring in r[6]]
+    return dict(shapes=[list(ring) for ring in known],periods=periods)
 
 def save(folder,name,data):
     out=root/'public'/folder;out.mkdir(exist_ok=True)
@@ -426,5 +433,5 @@ if __name__=='__main__':
     fine=dict(land=rings(LAND,.002,10000,.0001))
     for folder in PERIODS:
         first,last=PERIODS[folder][0][1],PERIODS[folder][-1][2]
-        save(folder,'map',dict(**land,periods=[d for (f,_),d in zip(jobs,done) if f==folder],places=[list(t) for t in towns if t[8]<=last and t[9]>=first]))
+        save(folder,'map',dict(**land,**share([d for (f,_),d in zip(jobs,done) if f==folder]),places=[list(t) for t in towns if t[8]<=last and t[9]>=first]))
         save(folder,'detail',fine)

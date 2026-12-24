@@ -1,0 +1,13 @@
+HedTaklamakan 80.75 39 Hotan River~Hotan-Fluss
+HedDandan 81.073 37.775 Dandan-Uiliq
+HedYangikol 87 40.75 Yangi-köl
+HedLoulan 89.92 40.52 Loulan
+HedLhasaRoad 91.4 31.7 Near Nagqu~Bei Nagqu
+HedShigatse 88.88 29.27 Tashilhunpo, Shigatse~Tashilhünpo, Shigatse
+HedIndus 81.7 31.25 Source of the Indus~Quelle des Indus
+HedShimla 77.172 31.103 Shimla~Simla
+HedPeking 116.4 39.91 Beijing~Peking
+HedEtsin 101.15 41.95 Ejin River~Ejin-Fluss
+HedKorla 86.153 41.765 Korla
+HedLopNor 90.4 40.45 Lop Nor
+HedStockholm 18.05 59.33 Stockholm

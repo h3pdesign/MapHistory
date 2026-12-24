@@ -514,7 +514,7 @@ export function createBattle(data,battles,choose){
     terrain.look(sea.ships[i].code)
     get('#seaLook').value=known<0?'free':known
   }
-  const [plus,minus,reset]=relief.querySelectorAll('button')
+  const [plus,minus,reset]=relief.querySelectorAll('.detailControls button')
   const hand=document.createElement('button')
   hand.innerHTML=icon(Hand)
   hand.title='Pan map with left mouse button'

@@ -279,8 +279,6 @@ Yangzhou|揚州|118.1,30.0|2
 Yizhou|益州|104.3,29.5|2
 Liangzhou|涼州|104.2,36.6|2
 Jiaozhi|交趾刺史部|107.6,22.3|1
-Later wall of the Ming||109.0,38.05|1
-Later wall of the Jin||118.5,45.8|2
 Weiyang Palace|未央宮|108.857,34.306|3
 Changle Palace|長樂宮|108.885,34.307|3'''
 # Main roads of the Qin and Han empires as chains of known stations. Between them the course is calculated.
@@ -404,15 +402,9 @@ for chain in roads.splitlines()+[straight]:
     ways+=[walk(a,b) for a,b in zip(stops,stops[1:])]
 print('roads',len(ways),'sections',round(sum(l.length for l in ways)*100),'km')
 
-# Remains of the walls of the Qin and Han.
-marks,labels,walls,ramparts,later=[],[],[],[],[]
+# scripts/greatwall.py builds the long walls of all periods.
+marks,labels,walls=[],[],[]
 rows=[{**r,'from':n} for n in('infra','landuse','land') for r in features(n)]
-for r in rows:
-    name=r['name']+' '+r['en']
-    if r['type']=='city_wall' and (re.search(r'(Han|Qin) dynasty Great Wall|Qin Great Wall|秦长城|汉长城|阳关长城|Yangguan',name) or r['name'] in('长城','Great Wall of China') and r['shape'].centroid.x<98.2 and r['shape'].centroid.x<96):
-        s=r['shape'];ramparts+=lines(s) if lines(s) else [LineString(p.exterior.coords) for p in polygons(s)]
-    # The walls of the Jin (12th century) and the Ming are drawn in another colour.
-    elif r['type']=='city_wall' and re.search('长城|Great Wall|城墙体',name):later+=lines(r['shape'])
 old=re.compile(r'秦咸阳城|阿房宫|未央宫|金沙遗址博|薄太后|窦皇后陵|里耶|城头山|兔子山|屈家岭|石家河|盘龙城|海昏侯|秦始皇|禹会村|良渚|河姆渡|郑州商都|汉函谷关|大河村|殷墟|石峧|云中郡|牛河梁|楼兰|交河|甲渠|汉庄城|冠宁|姜女石|汉文帝|汉墓|玉门关|阳关|炭河里|江村大墓|兵马俑|故城|城址|古墓|墓群|考古遗址|大明宫|大慈恩寺|台藏塔|太和城|固城|祭伯|九原岗|李范村')
 modern=re.compile('烈士|学|厂|惨案|管理|清城墙|铜官窑|御窑|元中都|卫城|八塔台')
 better={'秦咸阳城遗址保护区':'Xianyang','阿房宫考古遗址公园':'Epang Palace','西汉薄太后陵':'Tomb of Empress Dowager Bo','窦皇后陵':'Tomb of Empress Dou',
@@ -474,23 +466,13 @@ for name,x,y,wide,tall in mounds:
     shape=box(x-a,y-b,x+a,y+b)
     marks.append(['p',shape]);label(name,shape,'p')
 names=set();labels=[l for l in sorted(labels) if not(l[3] in names or names.add(l[3]))]
-print(len(marks),'ground plans',len(walls),'outlines',len(ramparts),'wall sections',round(sum(l.length for l in ramparts)*100),'km',len(labels),'names',len(places),'places')
+print(len(marks),'ground plans',len(walls),'outlines',len(labels),'names',len(places),'places')
 
 areas=sorted([int(rank),*map(float,at.split(',')),name,other] for name,other,at,rank in (row.split('|') for row in regions.splitlines()))
 out=root/'public/china';out.mkdir(exist_ok=True)
 def save(name,data):
     text=json.dumps(data,ensure_ascii=False,separators=(',',':'))
     (out/f'{name}.json').write_text(text);print(name,len(text)//1024,'KB')
-# For the overview, short remains of the wall that follow each other become one line.
-def chain(sections):
-    long=[]
-    for p in polygons(unary_union(sections).buffer(.02)):
-        points=np.concatenate([shapely.get_coordinates(l) for l in sections if p.intersects(l)])
-        points=points[np.argsort(points[:,0])]
-        bins=np.unique(np.floor(points[:,0]/.03),return_index=True)[1]
-        line=[tuple(g.mean(0)) for g in np.split(points,bins[1:])]
-        if len(line)>1:long.append(LineString(line))
-    return long
-save('map',{'river':rings(river,.004,2000,4e-4),'canals':strokes(streams,.008,2000,.3),'roads':strokes(ways,.012,2000),'ramparts':strokes(chain(ramparts),.004,2000),'causeways':strokes(later,.004,2000,.02),'places':places,'regions':areas,'steps':[4,8,18,40,85]})
-save('detail',{'river':rings(river,.0005,20000,1e-5),'canals':strokes(streams,.001,20000),'roads':strokes(ways,.002,20000),'ramparts':strokes(ramparts,.0001,20000),'causeways':strokes(later,.0003,20000),
+save('map',{'river':rings(river,.004,2000,4e-4),'canals':strokes(streams,.008,2000,.3),'roads':strokes(ways,.012,2000),'places':places,'regions':areas,'steps':[4,8,18,40,85]})
+save('detail',{'river':rings(river,.0005,20000,1e-5),'canals':strokes(streams,.001,20000),'roads':strokes(ways,.002,20000),
     'marks':[[k,rings(s,1e-6,1e6)] for k,s in marks],'walls':[pack(l.simplify(5e-6).coords,1e6) for l in walls],'labels':labels})
