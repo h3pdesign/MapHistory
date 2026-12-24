@@ -21,8 +21,10 @@ const title=r=>t(r[9],r[10]),place=r=>t(r[7],r[8])
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss')
 const make=(tag,label='')=>Object.assign(document.createElement(tag),{textContent:label})
 const cache=new Map()
+// The files keep their names when the data change. Without the check for a newer version, a browser could
+// combine a new page with old events and show a new region empty.
 function read(id){
-  if(!cache.has(id))cache.set(id,fetch('./history/'+id+'.json').then(response=>{
+  if(!cache.has(id))cache.set(id,fetch('./history/'+id+'.json',{cache:'no-cache'}).then(response=>{
     if(!response.ok)throw Error(id)
     return response.json()
   }).catch(error=>{cache.delete(id);throw error}))

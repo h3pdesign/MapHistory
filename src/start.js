@@ -75,7 +75,7 @@ export function createStart(go){
       <a href="https://h3pdesign.github.io/MapHistory/privacy.html" target="_blank" rel="noopener">${t('Privacy','Datenschutz')}</a>`
   }
   onLanguage(render)
-  fetch('./history/manifest.json').then(r=>r.json()).then(data=>{archive=data;render()}).catch(()=>{})
+  fetch('./history/manifest.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{archive=data;render()}).catch(()=>{})
   q('form').onsubmit=e=>{
     e.preventDefault()
     go('history','#history?area=A&q='+encodeURIComponent(input.value.trim()))
