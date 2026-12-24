@@ -39,12 +39,12 @@ final class RemoteTests: XCTestCase {
     func testStartPage() {
         let app=launch()
         focus(app.buttons["history"],.down,in:app)
-        for section in ["expeditions","battles","maps","research"] {focus(app.buttons[section],.down,in:app)}
+        for section in ["expeditions","battles","maps","research","genealogy"] {focus(app.buttons[section],.down,in:app)}
         snapshot("Start page")
         remote.press(.select)
-        XCTAssertTrue(app.staticTexts["Site map"].waitForExistence(timeout:30))
+        XCTAssertTrue(app.staticTexts["Rulers of France"].waitForExistence(timeout:30))
         remote.press(.menu)
-        XCTAssertTrue(app.buttons["research"].waitForExistence(timeout:15))
+        XCTAssertTrue(app.buttons["genealogy"].waitForExistence(timeout:15))
     }
 
     func testHistory() {
@@ -69,7 +69,7 @@ final class RemoteTests: XCTestCase {
 
     /// The website's own maps, drawn by its code. The Roman world opens with its map and the buttons that belong to it.
     func testRomanMap() {
-        let app=launch("history/8")
+        let app=launch("history/7")
         let credit=app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Itiner-e'")).firstMatch
         XCTAssertTrue(credit.waitForExistence(timeout:30))
         sleep(2)
@@ -88,7 +88,7 @@ final class RemoteTests: XCTestCase {
 
     /// Close up, a city shows its plan. In full screen the crosshair opens the card of a town.
     func testEgyptMap() {
-        let app=launch("history/7",["-at","31.13,29.976,7000"])
+        let app=launch("history/6",["-at","31.13,29.976,7000"])
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'OpenStreetMap'")).firstMatch.waitForExistence(timeout:30))
         sleep(2)
         snapshot("Giza")

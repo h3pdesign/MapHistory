@@ -56,7 +56,7 @@ struct Section: Identifiable {
     let route:Destination
     let entries:[Entry]
 
-    @MainActor static let all:[Section]=[history,expeditions,battles,maps,research]
+    @MainActor static let all:[Section]=[history,expeditions,battles,maps,research,genealogy]
 
     @MainActor private static var history:Section {
         let sheets:[(String,[String])]=[("spruner500",["Map c. 500","Karte ca. 500"]),("janvier1762",["Map 1762","Karte 1762"]),("europe1812",["Map 1812","Karte 1812"]),
@@ -67,7 +67,7 @@ struct Section: Identifiable {
         let maps=sheets.map { Entry(title:$0.1,route:.history(area:"U",chart:$0.0)) }
         return Section(id:"history",title:["History of the World","Weltgeschichte"],
                        text:["Battles, politics, nature, inventions, people and culture on a globe with a timeline.","Schlachten, Politik, Natur, Erfindungen, Menschen und Kultur auf einem Globus mit Zeitleiste."],
-                       route:.history(area:"A"),entries:[Entry(title:["Rulers and family trees","Herrscher und Stammbäume"],route:.rulers(.init())),Entry(title:["All inventions","Alle Erfindungen"],route:.inventions)]+cities+regions+maps)
+                       route:.history(area:"A"),entries:[Entry(title:["All inventions","Alle Erfindungen"],route:.inventions)]+cities+regions+maps)
     }
     @MainActor private static var expeditions:Section {
         let journeys=[Entry(title:["Cook and Forster","Cook und Forster"],route:.expeditions(nil)),Entry(title:["All expeditions","Alle Expeditionen"],route:.expeditions(""))]
@@ -92,6 +92,14 @@ struct Section: Identifiable {
                        lead:["How did social hierarchy become established in the Neolithic?","Wie etablierte sich soziale Hierarchie in der Jungsteinzeit?"],
                        text:["The dissertation follows social differences between 4000 and 1701 BCE. Dated sites and test questions examine it with open data.","Die Dissertation verfolgt soziale Unterschiede zwischen 4000 und 1701 v. Chr. Datierte Fundorte und Prüffragen untersuchen sie mit offenen Daten."],
                        route:.research(nil),entries:results+Study.all.filter { !$0.register }.map { Entry(title:$0.title,route:.research($0.id)) })
+    }
+    private static var genealogy:Section {
+        let thrones:[(String,[String])]=[("england",["England","England"]),("scotland",["Scotland","Schottland"]),("france",["France","Frankreich"]),("empire",["Holy Roman Empire and Germany","Reich und Deutschland"]),
+                                         ("austria",["Austria","Österreich"]),("denmark",["Denmark","Dänemark"]),("sweden",["Sweden","Schweden"]),("spain",["Spain","Spanien"]),
+                                         ("russia",["Russia","Russland"]),("poland",["Poland","Polen"]),("hungary",["Hungary","Ungarn"]),("byzantium",["Byzantium","Byzanz"])]
+        return Section(id:"genealogy",title:["Rulers and family trees","Herrscher und Stammbäume"],
+                       text:["Who ruled Europe from 324 to today, with parents, marriages and children. Every ruler leads to events and maps of the time.","Wer Europa von 324 bis heute regierte, mit Eltern, Ehen und Kindern. Jeder Herrscher führt zu Ereignissen und Karten seiner Zeit."],
+                       route:.rulers(.init()),entries:thrones.map { Entry(title:$0.1,route:.rulers(.init(throne:$0.0))) })
     }
 }
 
@@ -138,6 +146,7 @@ struct CollectionHome: View {
         "Rügen · Friedrich von Hagenow, 1829 · Gustav Müller, 1890s–1900s. © OpenStreetMap contributors · openstreetmap.org/copyright · ODbL. Wikidata · CC0. OpenFreeMap · © OpenMapTiles.",
         "Study regions · Hotham, The Megalith Highway 2026 (© OpenStreetMap contributors, ODbL). p3k14c, Bird et al. 2022. XRONOS, Roe et al. 2025. © Historic England 2026, contains Ordnance Survey data © Crown copyright and database right 2026. Bilotti 2024, Riksantikvarieämbetet.",
         "Fund og Fortidsminder · SLKS · CC0. Coordinates are approximate. Site records do not grant access.",
+        "Rulers and family trees · Wikidata, CC0. Portraits: Wikimedia Commons, with author and licence beside each picture. Cover: portraits in the public domain.",
         "Music · The British Grenadiers: US Army Strings. US Marine Band and discs of 1910 to 1923 from the National Jukebox, Library of Congress. Old notes from the music21 corpus, sounds from MuseScore General, MIT licence. New pieces: MapHistory. Their melodies are invented and are no evidence of how a period sounded."
     ]
     var body: some View {

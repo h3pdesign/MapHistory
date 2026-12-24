@@ -168,7 +168,7 @@ struct FamilyTV: View {
         HStack(spacing:24) {
             sign("child",tr("child","Kind"))
             if model.view.family {
-                sign("partner",tr("marriage","Ehe"))
+                HStack(spacing:10) {sign("partner","");Rings(tr:tr);Text(tr("marriage","Ehe"))}
                 sign("bond",tr("couple, no known marriage","Paar ohne bekannte Ehe"))
             }else {sign("mother",tr("through the mother","über die Mutter"))}
         }.font(.system(size:19)).foregroundStyle(Color.quiet).padding(.horizontal,18).padding(.vertical,10)
@@ -205,7 +205,9 @@ private struct PersonBox: View {
     let tr:Lang
     var body: some View {
         let own=model.rules(id),here=model.view.family ? Array(own.prefix(1)):own.filter { $0.throne.id==model.view.throne }
-        VStack(alignment:.leading,spacing:2*scale) {
+        HStack(spacing:8*scale) {
+            if model.portraits?.people[id] != nil {Face(id:id,size:44*scale,round:8*scale)}
+            VStack(alignment:.leading,spacing:2*scale) {
             Text(model.data?.people[id]?.name(tr) ?? "").font(.system(size:13.4*scale,weight:here.isEmpty ? .medium:.semibold)).lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.leading)
             Group {
                 if here.isEmpty {Text(model.life(id,tr))}
@@ -214,7 +216,26 @@ private struct PersonBox: View {
                     Text("\(Image(systemName:"crown.fill")) ")+Text(model.view.family ? tr(here[0].throne.name)+" "+years:years)
                 }
             }.font(.system(size:12.4*scale)).lineLimit(1).minimumScaleFactor(0.75).monospacedDigit().opacity(0.8)
+            }
         }.padding(.leading,13*scale).padding(.trailing,6*scale).frame(width:196*scale,height:60*scale,alignment:.leading)
+    }
+}
+/// The small picture of a person, where there is a portrait.
+private struct Face: View {
+    let id:String
+    let size,round:Double
+    var body: some View {
+        DrawingImage(file:"genealogy/portraits/\(id)-s.webp",size:80,ground:.tint).frame(width:size,height:size).clipShape(RoundedRectangle(cornerRadius:round)).accessibilityHidden(true)
+    }
+}
+/// Two linked rings stand for a marriage. They are drawn, because not every font has the sign.
+private struct Rings: View {
+    let tr:Lang
+    var body: some View {
+        HStack(spacing:-5) {
+            Circle().stroke(lineWidth:2).frame(width:13,height:13)
+            Circle().stroke(lineWidth:2).frame(width:13,height:13)
+        }.accessibilityElement().accessibilityLabel(tr("married","verheiratet"))
     }
 }
 private struct PersonStyle: ButtonStyle {
@@ -281,6 +302,7 @@ private struct RulerList: View {
                         Button {choose(row)} label: {
                             HStack(spacing:14) {
                                 RoundedRectangle(cornerRadius:3).fill(Color(hex:model.tone(row.id) ?? "#c9d2ce")).frame(width:6)
+                                if model.portraits?.people[row.id] != nil {Face(id:row.id,size:56,round:9)}
                                 VStack(alignment:.leading,spacing:3) {
                                     Text(model.data?.people[row.id]?.name(tr) ?? "")
                                     Text(detail(row)).font(.system(size:20)).opacity(0.75).lineLimit(2)
@@ -333,6 +355,11 @@ private struct PersonCard: View {
                 if !houses.isEmpty {Text(houses.map { tr(model.data?.houses[$0] ?? ["",""]) }.joined(separator:" · ")).font(.caption24).foregroundStyle(Color.accent)}
                 Text(p?.name(tr) ?? "").font(.story(38)).fixedSize(horizontal:false,vertical:true)
                 actions(id,own).padding(.top,4)
+                if let credit=model.portraits?.credit(id,tr) {
+                    DrawingImage(file:"genealogy/portraits/\(id).webp",size:640,ground:.clear).frame(maxWidth:.infinity).frame(height:320).padding(.top,8)
+                        .accessibilityElement().accessibilityLabel(tr("Portrait: ","Bildnis: ")+(p?.name(tr) ?? ""))
+                    Text(credit).font(.system(size:17)).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
+                }
                 if !own.isEmpty {
                     Heading(text:tr("Reigns","Herrschaft"))
                     ForEach(Array(own.enumerated()),id:\.offset) { _,r in
@@ -351,7 +378,7 @@ private struct PersonCard: View {
                 ForEach(Array(model.couples(id).enumerated()),id:\.offset) { i,c in
                     if let partner=c.partner {
                         if i==0 {Heading(text:tr("Partner and children","Partner und Kinder"))}
-                        relative(partner,bond(c)).padding(.top,i==0 ? 0:8)
+                        relative(partner,bond(c),rings:bond(c) != nil).padding(.top,i==0 ? 0:8)
                         VStack(spacing:4) {ForEach(c.children,id:\.self) { relative($0) }}
                             .padding(.leading,14).overlay(alignment:.leading) {Rectangle().fill(Color.hairline).frame(width:3)}.padding(.leading,16)
                     }else {people(tr("Children","Kinder"),c.children)}
@@ -387,16 +414,19 @@ private struct PersonCard: View {
                 .buttonStyle(.tv(.prominent)).focused(focus,equals:.card)
         }
     }
-    private func line(_ name:String,_ detail:String,_ tone:String?)->some View {
+    private func line(_ name:String,_ detail:String,_ tone:String?,rings:Bool=false)->some View {
         HStack(alignment:.firstTextBaseline,spacing:10) {
             if let tone {Circle().fill(Color(hex:tone)).frame(width:14,height:14).overlay {Circle().strokeBorder(.white,lineWidth:1.5)}}
             Text(name).font(.system(size:23,weight:.medium)).fixedSize(horizontal:false,vertical:true)
             Spacer(minLength:6)
-            Text(detail).font(.system(size:20)).monospacedDigit().opacity(0.75).multilineTextAlignment(.trailing).layoutPriority(1)
+            HStack(spacing:8) {
+                if rings {Rings(tr:tr)}
+                Text(detail).font(.system(size:20)).monospacedDigit().multilineTextAlignment(.trailing)
+            }.opacity(0.75).layoutPriority(1)
         }
     }
-    private func relative(_ id:String,_ detail:String?=nil)->some View {
-        Button {model.visit(id);moved()} label: {line(model.data?.people[id]?.name(tr) ?? "",detail ?? model.life(id,tr),model.tone(id))}.buttonStyle(.tv(.row))
+    private func relative(_ id:String,_ detail:String?=nil,rings:Bool=false)->some View {
+        Button {model.visit(id);moved()} label: {line(model.data?.people[id]?.name(tr) ?? "",detail ?? model.life(id,tr),model.tone(id),rings:rings)}.buttonStyle(.tv(.row))
     }
     @ViewBuilder private func people(_ title:String,_ ids:[String])->some View {
         if !ids.isEmpty {
@@ -406,7 +436,7 @@ private struct PersonCard: View {
     }
     private func bond(_ c:Couple)->String? {
         guard let from=c.first ?? c.last else {return nil}
-        return tr("married ","verh. ")+(c.first==nil ? "?–\(from)":FamilyTrees.years(from,c.last ?? from,tr))
+        return (c.first==nil ? "?–\(from)":FamilyTrees.years(from,c.last ?? from,tr))
     }
     @ViewBuilder private func fact(_ label:String,_ date:String?,_ at:Int?,_ own:[FamilyTrees.Rule])->some View {
         let place=at.flatMap { model.data?.places[$0] }

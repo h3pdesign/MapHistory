@@ -112,23 +112,24 @@ struct InventionsTV: View {
     }
 }
 
-/// Drawings read in the background, kept while there is room.
-@MainActor private enum Drawings {
+/// Drawings and portraits read in the background, kept while there is room.
+@MainActor enum Drawings {
     private static let kept=NSCache<NSString,UIImage>()
     static func ready(_ file:String,_ size:Int)->UIImage? {kept.object(forKey:"\(file) \(size)" as NSString)}
     static func read(_ file:String,_ size:Int) async->UIImage? {
         if let image=ready(file,size) {return image}
-        guard let image=await Task.detached(operation:{ CollectionFiles.image("inventions/"+file,limit:size) }).value else {return nil}
+        guard let image=await Task.detached(operation:{ CollectionFiles.image(file,limit:size) }).value else {return nil}
         kept.setObject(image,forKey:"\(file) \(size)" as NSString)
         return image
     }
 }
-private struct DrawingImage: View {
+struct DrawingImage: View {
     let file:String
     let size:Int
+    var ground=Color.white
     @State private var image:UIImage?
     var body: some View {
-        Color.white.overlay {if let image=image ?? Drawings.ready(file,size) {Image(uiImage:image).resizable().scaledToFit()}}
+        ground.overlay {if let image=image ?? Drawings.ready(file,size) {Image(uiImage:image).resizable().scaledToFit()}}
             .task(id:file) {
                 image=Drawings.ready(file,size)
                 let read=await Drawings.read(file,size)
@@ -141,7 +142,7 @@ private struct InventionTile: View {
     let tr:Lang
     var body: some View {
         VStack(alignment:.leading,spacing:4) {
-            DrawingImage(file:Connections.of(event)?.picture ?? "",size:480).aspectRatio(1.6,contentMode:.fit)
+            DrawingImage(file:"inventions/"+(Connections.of(event)?.picture ?? ""),size:480).aspectRatio(1.6,contentMode:.fit)
             Text(tr(event.title)).font(.system(size:22,weight:.semibold)).lineLimit(2,reservesSpace:true).multilineTextAlignment(.leading)
             Text(event.date(tr)+" · "+tr(event.place)).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(1)
         }.padding(14).frame(maxWidth:.infinity,alignment:.leading)
@@ -168,7 +169,7 @@ private struct InventionPage: View {
             }.focusSection()
             HStack(alignment:.top,spacing:60) {
                 VStack(alignment:.leading,spacing:10) {
-                    DrawingImage(file:more?.picture ?? "",size:1400).frame(maxWidth:.infinity,maxHeight:.infinity)
+                    DrawingImage(file:"inventions/"+(more?.picture ?? ""),size:1400).frame(maxWidth:.infinity,maxHeight:.infinity)
                         .accessibilityElement().accessibilityLabel(tr("Drawing: ","Zeichnung: ")+tr(event.title))
                     if let more {Text(more.caption(tr)).font(.small).foregroundStyle(Color.quiet)}
                 }.frame(maxWidth:.infinity)
