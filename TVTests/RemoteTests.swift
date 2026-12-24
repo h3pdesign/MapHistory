@@ -26,6 +26,8 @@ final class RemoteTests: XCTestCase {
             guard element.exists else {remote.press(direction);continue}
             if element.hasFocus {return}
             let from=current.frame,to=element.frame
+            // The focus of a menu lies on a part of its button.
+            if to.contains(CGPoint(x:from.midX,y:from.midY)) {return}
             if to.minY>=from.maxY-4 {remote.press(.down)}
             else if to.maxY<=from.minY+4 {remote.press(.up)}
             else {remote.press(to.midX>from.midX ? .right:.left)}
@@ -234,7 +236,8 @@ final class RemoteTests: XCTestCase {
         remote.press(.menu)
         XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:10))
         remote.press(.playPause)
-        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout:10))
+        // One period is left after Constantine.
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'After the Empire'")).firstMatch.waitForExistence(timeout:10))
         snapshot("Rome plays")
     }
 
