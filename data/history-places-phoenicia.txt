@@ -35,7 +35,7 @@ PhArno 11.0 43.8 Arno valley~Arnotal
 PhFalernus 14.05 41.17 Ager Falernus
 PhRomeGate 12.51 41.91 Before the walls of Rome~Vor den Mauern Roms
 PhBaetis -3.6 38.0 Upper Baetis~Oberer Baetis
-PhBaecula -3.5 37.95 Baecula
+PhBaecula -3.12 38.01 Baecula
 PhVenusia 15.85 40.95 Near Venusia~Bei Venusia
 PhCampsUtica 10.13 37.02 Near Utica~Bei Utica
 PhCirta 6.61 36.365 Cirta · Constantine

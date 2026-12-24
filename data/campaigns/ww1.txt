@@ -69,8 +69,8 @@ C a 1916 | German Ninth Army | Deutsche 9. Armee | Sep – Dec 1916 | Sept. – 
 C a 1916 | Advance through Dobruja | Vormarsch durch die Dobrudscha | Sep – Oct 1916 | Sept. – Okt. 1916 | Dobrich 27.83,43.57; Constanța 28.63,44.17; Cernavodă 28.03,44.34
 C a 1916 | Mackensen crosses the Danube | Mackensen überschreitet die Donau | Nov – Dec 1916 | Nov. – Dez. 1916 | Svishtov 25.35,43.62; Bucharest 26.10,44.43; Focșani 27.18,45.70
 E a 1916 | Allied advance to Monastir | Alliierter Vormarsch nach Monastir | Sep – Nov 1916 | Sept. – Nov. 1916 | Thessaloniki 22.94,40.64; Florina 21.41,40.78; Monastir (Bitola) 21.33,41.03
-E a 1918 | Breakthrough at Dobro Pole | Durchbruch bei Dobro Pole | 15 Sep – 1 Nov 1918 | 15. Sept. – 1. Nov. 1918 | Dobro Pole 21.88,41.17; Veles 21.78,41.72; Skopje 21.43,42.00; Niš 21.90,43.32; Belgrade 20.46,44.82
-C f | Macedonian front | Mazedonienfront | 1916–1918 | 1916–1918 | Vlorë 19.49,40.47; Pogradec 20.65,40.90; Monastir (Bitola) 21.33,41.03; Dobro Pole 21.88,41.17; Doiran 22.72,41.21; Serres 23.55,41.09; Struma mouth 23.96,40.79
+E a 1918 | Breakthrough at Dobro Pole | Durchbruch bei Dobro Pole | 15 Sep – 1 Nov 1918 | 15. Sept. – 1. Nov. 1918 | Dobro Pole 21.88,41.04; Veles 21.78,41.72; Skopje 21.43,42.00; Niš 21.90,43.32; Belgrade 20.46,44.82
+C f | Macedonian front | Mazedonienfront | 1916–1918 | 1916–1918 | Vlorë 19.49,40.47; Pogradec 20.65,40.90; Monastir (Bitola) 21.33,41.03; Dobro Pole 21.88,41.04; Doiran 22.72,41.21; Serres 23.55,41.09; Struma mouth 23.96,40.79
 C f 1917 | Romanian front, 1917 | Rumänische Front, 1917 | 1917 | 1917 | Vatra Dornei 25.36,47.35; Oituz Pass 26.60,46.13; Mărășești 27.23,45.88; Galați 28.05,45.44; Tulcea 28.79,45.18
 
 = italy | 1915-1918 | 12.3,46,24 | Italian Front 1915–1918 | Italienfront 1915–1918
