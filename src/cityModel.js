@@ -169,6 +169,8 @@ export function dome(m,x,z,r,y,rise,ink='lead',n=24,oculus=0){
 // A column with its base and capital; those of long colonnades are simpler.
 export function column(m,x,z,r,y0,y1,ink='marble',n=8,fine=true){
   const cap=Math.min(r*2.1,(y1-y0)*.16)
+  // Columns go into a list of their own, which a distant view leaves out.
+  m=m.posts||m
   if(fine)drum(m,x,z,r*1.4,r*1.15,y0,y0+r*.7,ink,n)
   drum(m,x,z,r,r*.86,y0,y1-cap,ink,n,fine?FLUTES:PLAIN,n)
   drum(m,x,z,r*.86,r*1.5,y1-cap,y1,ink,n)
@@ -194,10 +196,10 @@ export function extrude(m,{ring,holes},y0,y1,wall,roof=wall,kind=PLAIN,bay=3,sto
   if(roof)lid(m,{ring,holes},y1,roof)
 }
 export function lid(m,{ring,holes=[]},y,ink,slab=0){
-  const flat=r=>r.map(([x,z])=>new Vector2(x,z)),all=[ring,...holes].flat()
+  const flat=r=>r.map(([x,z])=>new Vector2(x,z)),all=[ring,...holes].flat(),f=slab?frame(ring):null
   for(const face of ShapeUtils.triangulateShape(flat(ring),holes.map(flat))){
     const [a,b,c]=face.map(i=>[all[i][0],y,all[i][1]]),up=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2])>0
-    const kind=slab?SLABS+.1:PLAIN,s=v=>slab?[v[0]/slab,v[2]/slab]:[0,0]
+    const kind=slab?SLABS+.1:PLAIN,s=v=>f?[((v[0]-f.x)*f.ux+(v[2]-f.z)*f.uz)/slab,((v[2]-f.z)*f.ux-(v[0]-f.x)*f.uz)/slab]:[0,0]
     up?m.tri(a,b,c,ink,kind,s(a),s(b),s(c)):m.tri(a,c,b,ink,kind,s(a),s(c),s(b))
   }
 }
@@ -341,7 +343,7 @@ function orders(y,h,n,bay,attic){
 const battlement=(m,f,a0,a1,b,y,ink='brick')=>{for(const s of [1,-1])m.quad(put(f,a0,s*b,y),put(f,a1,s*b,y),put(f,a1,s*b,y+1.5),put(f,a0,s*b,y+1.5),ink,MERLONS,Math.max(1,Math.round((a1-a0)/2)),1)}
 export const models={
   none(){},
-  paving:each((m,part,h,y)=>lid(m,part,y+.4,'paving')),
+  paving:each((m,part,h,y)=>lid(m,part,y+.4,'paving',3)),
   water:each((m,part,h,y)=>lid(m,part,y+.5,'water')),
   block:each((m,part,h,y)=>extrude(m,part,y-skirt,y+h,'marble','stone')),
   basin:each((m,part,h,y)=>{
@@ -689,8 +691,9 @@ export function houses({box:[x0,z0,x1,z1],free,take,streets,tall,kind,share=1}){
   return out
 }
 const walls=['#e3cfa8','#dcc096','#d3ab7c','#e8dabd','#cf9f78','#d9b58c','#c98f68'].map(hex),roofs=['#b26a4a','#a86143','#ba7752','#9d5b41','#b87350','#a96d50'].map(hex),thatch=[hex('#9a8253'),hex('#8a7449')]
-// simple: fewer parts, for the smaller graphics cards of phones.
-export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,huts,simple){
+// near: 0 the plain body for the distance, 1 fewer parts for phones, 2 everything.
+export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,huts,near=2){
+  const simple=near<2
   const f={x,z,ux,uz,l,w},at=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([a,b])=>{const [px,,pz]=put(f,a*l,b*w,0);return ground(px,pz)})
   const y=(Math.max(...at)+Math.min(...at))/2,low=Math.min(...at)-1,ink=walls[Math.floor(tint*97)%walls.length],roof=huts?thatch[Math.floor(tint*31)%2]:roofs[Math.floor(tint*61)%roofs.length]
   const rise=huts?h*.5:Math.min(l,w)*.2,floor=h/Math.max(1,Math.round(h/3.4)),over=.6
@@ -700,7 +703,13 @@ export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,huts,simple){
   const balcony=()=>{if(huts||simple||h<9||tint*13%1>.42)return;const s=tint<.5?1:-1,b=s*w/2,q=y+floor;box(m,f,-l*.42,l*.42,Math.min(b,b+s),Math.max(b,b+s),q,q+1.1,'wood')}
   if(!huts&&w>17&&shape<.62){
     // A block around a yard, its roofs sloping to both sides.
-    const d=w*.27,ring=(e,t)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>put(f,a*(l/2-e),b*(w/2-e),t)),o=ring(0,low),eave=ring(-over,y+h-.15),top=ring(d*.5,y+h+d*.22),in_=ring(d,y+h-.15),n=ring(d,y)
+    const d=w*.27
+    if(!near){
+      const ring=(e,t)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>put(f,a*(l/2-e),b*(w/2-e),t)),o=ring(0,low),top=ring(0,y+h),n=ring(d,y+h+.8),in_=ring(d,y)
+      for(let i=0;i<4;i++){const j=(i+1)%4,long=i%2?w:l;front(o[j],o[i],h,long);m.quad(top[j],top[i],n[i],n[j],roof,TILES,long,d);m.quad(in_[i],in_[j],n[j],n[i],ink,WINDOWS,Math.max(1,Math.round((long-2*d)/3.2)),h/floor)}
+      return
+    }
+    const ring=(e,t)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>put(f,a*(l/2-e),b*(w/2-e),t)),o=ring(0,low),eave=ring(-over,y+h-.15),top=ring(d*.5,y+h+d*.22),in_=ring(d,y+h-.15),n=ring(d,y)
     for(let i=0;i<4;i++){
       const j=(i+1)%4,long=i%2?w:l
       front(o[j],o[i],h,long)
@@ -711,6 +720,7 @@ export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,huts,simple){
     return
   }
   const cover=(a0,a1,b0,b1,h1,up)=>(shape>.8?hip:gable)(m,f,a0-over,a1+over,b0-over,b1+over,y+h1-.12,up,roof,ink)
+  if(!near&&!huts){block(-l/2,l/2,-w/2,w/2,h);gable(m,f,-l/2,l/2,-w/2,w/2,y+h,rise,roof,ink);return}
   if(huts){box(m,f,-l/2,l/2,-w/2,w/2,low,y+h,ink,null);gable(m,f,-l/2-.5,l/2+.5,-w/2-.5,w/2+.5,y+h,rise,roof,ink);return}
   if(!simple&&l>11&&shape<.45){
     // A lower wing at one end.
@@ -722,7 +732,9 @@ export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,huts,simple){
   }else{block(-l/2,l/2,-w/2,w/2,h);cover(-l/2,l/2,-w/2,w/2,h,rise)}
   balcony()
 }
-export function tree(m,x,z,y,h,kind){
+export function tree(m,x,z,y,h,kind,near=2){
+  // From afar a tree is a small cone or cap.
+  if(!near){const pine=kind>=.35&&kind<.6;drum(m,x,z,kind<.35?h*.13:h*.36,0,pine?y+h*.66:y+h*.1,y+h*.95,kind<.35?cypress:pine?crown[1]:bush[1],4);return}
   if(kind<.35)drum(m,x,z,h*.13,0,y,y+h,cypress,5)
   else if(kind<.6){drum(m,x,z,h*.03,h*.03,y,y+h*.7,'wood',3);drum(m,x,z,h*.12,h*.42,y+h*.66,y+h*.76,crown[0],6);drum(m,x,z,h*.42,0,y+h*.76,y+h,crown[1],6)}
   else{drum(m,x,z,h*.2,h*.34,y,y+h*.4,bush[0],6);drum(m,x,z,h*.34,0,y+h*.4,y+h*.85,bush[1],6)}
