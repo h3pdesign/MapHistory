@@ -235,10 +235,12 @@ export const planOf=({points:[lon,lat]},names)=>cities.find(c=>within(c.box,lon,
 let egypt
 const sitesOfEgypt=()=>egypt??=read('plans/egypt').catch(error=>{egypt=null;throw error})
 const planOfSite=({name,at,zoom,items})=>({id:'egypt/'+name[0],site:name[0],name,items,view:[...at,zoom],span:[Math.min(...items.map(i=>i[2]??-3000)),640]})
+// One copy of each file for the map and the stages, so that a stage can name the rows that stand.
+const asked={},planFile=name=>asked[name]??=read('plans/'+name).catch(error=>{delete asked[name];throw error})
 // A plan with its parts as they stand in its file.
 export async function withParts(plan){
   if(plan.items)return plan
-  const {items,unit}=await read('plans/'+plan.id)
+  const {items,unit}=await planFile(plan.id)
   return {...plan,items,unit}
 }
 // The same for the smaller sites of Egypt, which arrive with their file.
@@ -288,9 +290,10 @@ export function plans(draw){
   const files={},at=[0,0,0],fight=siege(draw)
   let siegePanel=null
   // The city or site whose development is open: {plan, year, since}, see src/cityStages.js.
+  // On the way to a new date, rows holds what stands already and growth how far its new ground has spread, see src/stages.js.
   let sites,stage=null
   // Each file is asked for once and drawn when it is there.
-  function file(name,prepare,get=()=>read('plans/'+name)){
+  function file(name,prepare,get=()=>planFile(name)){
     if(!(name in files)){
       files[name]=null
       get().then(data=>{files[name]=prepare(data);draw()}).catch(()=>setTimeout(()=>delete files[name],5000))
@@ -308,7 +311,7 @@ export function plans(draw){
       if(part.hidden!==away)part.hidden=away
     }
     if(sizeOf(view)<near)return null
-    if(stage&&!stage.plan.site&&within(stage.plan.box,view.lon,view.lat,.02))return {...cities.find(c=>c.id===stage.plan.id),year:stage.year,since:stage.since}
+    if(stage&&!stage.plan.site&&within(stage.plan.box,view.lon,view.lat,.02))return {...cities.find(c=>c.id===stage.plan.id),year:stage.year,since:stage.since,rows:stage.rows,growth:stage.growth}
     // Two plans of one place, such as Aquincum and Budapest, follow each other.
     const beside=by=>cities.find(c=>within(c.box,view.lon,view.lat,by)&&yearShown(c,view.years)!==null),found=beside(0)||beside(.02)
     return found?{...found,year:yearShown(found,view.years)}:null
@@ -319,7 +322,7 @@ export function plans(draw){
     if(size<near||years[0]>640||!within(egyptBox,view.lon,view.lat))return []
     const wide=Math.hypot(view.w,view.h)/2/size,k=Math.cos(view.lat*Math.PI/180)
     return (file('egypt',data=>data.map(site=>({...site,plan:planOfSite(site),items:unpack(site.items)})),sitesOfEgypt)||[])
-      .filter(({at:[lon,lat],reach})=>Math.hypot((lon-view.lon)*k,lat-view.lat)<wide+reach).map(site=>({...site,ruins:[],...stage?.plan.site===site.name[0]?{years:[stage.year,stage.year],since:stage.since}:{years}}))
+      .filter(({at:[lon,lat],reach})=>Math.hypot((lon-view.lon)*k,lat-view.lat)<wide+reach).map(site=>({...site,ruins:[],...stage?.plan.site===site.name[0]?{years:[stage.year,stage.year],since:stage.since,rows:stage.rows,growth:stage.growth}:{years}}))
   }
   // The plan whose development can be shown here: the city, or else the nearest site of Egypt.
   function nearest(view){
@@ -333,13 +336,13 @@ export function plans(draw){
     const city=here(view),found=temples(view).flatMap(({items})=>items.filter(i=>i.areas.length))
     return ([lon,lat])=>Boolean(city&&within(city.box,lon,lat)||found.some(({points:[x,y],half})=>Math.hypot(x-lon,y-lat)<Math.min(half,3e-4)))
   }
-  const shown=({row,name},{year,years,without})=>!without?.includes(name[0])&&(years?stands(row,...years):year===undefined||stands(row,year))
+  const shown=({row,name},{year,years,without,rows})=>!without?.includes(name[0])&&(rows?rows.has(row):years?stands(row,...years):year===undefined||stands(row,year))
   const added=(item,part)=>item.row[2]!==null&&item.row[2]>part.since&&shown(item,part)
   function scene(view){
     const size=sizeOf(view),list=temples(view)
     const main=here(view)
     if(size<near/3||!main&&!within(ancient,view.lon,view.lat))return list
-    if(main){const data=file(main.id,data=>city(data,main));if(data)list.push({...data,year:main.year,since:main.since,city:main,without:view.without})}
+    if(main){const data=file(main.id,data=>city(data,main));if(data)list.push({...data,year:main.year,since:main.since,rows:main.rows,growth:main.growth,city:main,without:view.without})}
     if(!old(view.years)||size<near||!within(ancient,view.lon,view.lat))return list
     sites=file('map',data=>data.sites.map(([name,other,lon,lat,radius,cell,index])=>({name,other,points:[lon,lat],reach:radius/111195,cell,index})))
     const wide=Math.hypot(view.w,view.h)/2/size
@@ -376,6 +379,12 @@ export function plans(draw){
     const fill=(colour,opacity)=>{ctx.globalAlpha=solid*fade*opacity;ctx.fillStyle=colour;ctx.fill('evenodd')}
     // Metres on the screen, for streets and walls.
     const metre=size/111195,edge=Math.min(1,size/16000)
+    // New ground spreads from the middle of the city, with a soft edge.
+    const spreading=({at,reach},colour)=>{
+      const [x,y]=view.projection(at),r=reach*size,paint=ctx.createRadialGradient(x,y,0,x,y,r)
+      paint.addColorStop(0,colour);paint.addColorStop(.8,colour);paint.addColorStop(1,colour+'00')
+      return paint
+    }
     for(const part of list){
       const {items,ruins,plain=[],year,city}=part
       let bare=true
@@ -398,7 +407,7 @@ export function plans(draw){
         // What a stage of the development adds stands out.
         const late=part.since!=null&&added(item,part)
         if(areas.length&&trace(areas,ring)){
-          if(kind==='g'){fill(ink.ground,.9);stroke(ink.edge,1,.7)}
+          if(kind==='g'){const tone=colour=>late&&part.growth?spreading(part.growth,colour):colour;fill(tone(ink.ground),.9);stroke(tone(ink.edge),1,.7)}
           else if(kind==='h'){
             // Water that the sea of the map continues has lines where its shores are.
             fill(ink.water,1)
@@ -408,7 +417,7 @@ export function plans(draw){
           else if(kind==='v'){fill(fills.v,.34);stroke(fills.v,1.2,.8)}
           else if(kind==='w')stroke(ink.wall,Math.max(1.2,Math.min(5,3*metre)))
           else{fill(fills[kind],['a','o'].includes(kind)?.6:[.9,.72,.45][certainty]);if(!'kdc'.includes(kind))stroke(ink.text,edge,certainty===2?.7:1)}
-          if(late)stroke(ink.fresh,'gj'.includes(kind)?1.6:2.6)
+          if(late&&!(kind==='g'&&part.growth))stroke(ink.fresh,'gj'.includes(kind)?1.6:2.6)
           // The edges that rise to the top of a pyramid.
           if(kind==='p'&&size>5000){
             ctx.beginPath()

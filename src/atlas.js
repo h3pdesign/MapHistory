@@ -15,6 +15,8 @@ import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
 import {cities,plans} from './plans.js'
+import {flow,still} from './flow.js'
+import {passage} from './stages.js'
 import {aqueducts} from './aqueducts.js'
 import {hadriansWall} from './hadriansWall.js'
 import {greatWall} from './greatWall.js'
@@ -529,7 +531,7 @@ export function createAtlas(){
         async title(id){return (await findExpedition(id))?.[language]||''},
         details:expeditionStops,
         towns:()=>scene.towns,
-        stage:ground.setStage,
+        stage:develop,
         async play(id){const row=await findExpedition(id);if(row)playArchive([row])},
         open:openExpedition,
         relief:openRelief
@@ -588,6 +590,9 @@ export function createAtlas(){
   }
   function render(){
     frame=0
+    if(!changing.step(picture))picture()
+  }
+  function picture(){
     const w=canvas.clientWidth,h=canvas.clientHeight
     if(!w||!h||!data)return
     if(solid?.ready)return followRelief()
@@ -842,7 +847,23 @@ export function createAtlas(){
   // slow tells whether drawing the maps last took more than 4 ms.
   let stood='',passed='',rest,slow=false
   const turner=turningPicture()
-  function draw(){if(!frame)frame=requestAnimationFrame(render)}
+  function again(){if(!frame)frame=requestAnimationFrame(render)}
+  function draw(){changing.touch();again()}
+  // The date of a city whose development is open. It fills up on the way to a later one. True: the map flows into it.
+  let developed=null
+  const changing=flow(canvas,()=>[lon,lat,zoom,turned,globe,angle.value,canvas.clientWidth,canvas.clientHeight,historical,Boolean(solid)].join(),again)
+  function develop(stage){
+    const before=developed
+    developed=stage
+    if(!stage||!before||solid||!historical||document.hidden||still()||before.plan.id!==stage.plan.id||before.year===stage.year){
+      changing.stop()
+      ground.setStage(stage)
+      return false
+    }
+    const steps=stage.year>before.year?passage(stage.plan.items,before.year,stage.year,stage.plan.view):[{}]
+    changing.begin(steps.map((step,i)=>()=>ground.setStage({...stage,...step,moment:i===steps.length-1?stage.moment:undefined})))
+    return true
+  }
   new ResizeObserver(draw).observe(canvas)
   function hideEntry(){
     popup.hidden=true
