@@ -1,18 +1,19 @@
 const look={
-  main:1,most:6,
+  main:1,most:9,
   tints:{1:'#8f5aa0',2:'#c08bab',3:'#b9a06a',4:'#b7a5cf'},
   names:{1:'#4f2162',2:'#7d3f62',3:'#6b5320',4:'#5a4580'},
   keys:{1:['Persian empire','Persisches Reich'],2:['Iranian dynasty','Iranische Dynastie'],3:['Other rulers of Iran','Andere Herrscher Irans'],4:['Dependent kingdom','Abhängiges Königreich']},
   // Among other maps, Alexander's draws these lands from 560 to 30 BCE, and those of the caliphs and the Mongols from 637 to 1368.
   own:(kind,{year})=>kind&&!(year>=-560&&year<=-30)&&(year<637||year>1368||kind===1),
+  // The years, the names and the year of the borders, because the last ones of an age show its fall.
   eras:[
-    [-700,-551,'Medes and Elam','Meder und Elam'],[-550,-331,'Achaemenids','Achämeniden'],
-    [-330,-248,'Alexander and Seleucids','Alexander und Seleukiden'],[-247,223,'Parthians','Parther'],
-    [224,650,'Sasanians','Sasaniden'],[651,869,'Caliphate','Kalifat'],
-    [870,1054,'Saffarids to Buyids','Saffariden bis Buyiden'],[1055,1220,'Seljuks and Khwarazm','Seldschuken und Choresmien'],
-    [1221,1379,'Mongols','Mongolen'],[1380,1500,'Timurids and Turkmens','Timuriden und Turkmenen'],
-    [1501,1722,'Safavids','Safawiden'],[1723,1747,'Afghans and Nader Shah','Afghanen und Nader Schah'],
-    [1748,1794,'Zand','Zand'],[1795,1925,'Qajars','Kadscharen']
+    [-700,-551,'Medes and Elam','Meder und Elam',-650],[-550,-331,'Achaemenids','Achämeniden',-500],
+    [-330,-248,'Alexander and Seleucids','Alexander und Seleukiden',-303],[-247,223,'Parthians','Parther',20],
+    [224,650,'Sasanians','Sasaniden',570],[651,869,'Caliphate','Kalifat'],
+    [870,1054,'Saffarids to Buyids','Saffariden bis Buyiden',1010],[1055,1220,'Seljuks and Khwarazm','Seldschuken und Choresmien',1080],
+    [1221,1379,'Mongols','Mongolen',1300],[1380,1500,'Timurids and Turkmens','Timuriden und Turkmenen',1400],
+    [1501,1722,'Safavids','Safawiden',1615],[1723,1747,'Afghans and Nader Shah','Afghanen und Nader Schah',1740],
+    [1748,1794,'Zand','Zand',1775],[1795,1925,'Qajars','Kadscharen',1820]
   ]
 }
 export default {

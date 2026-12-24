@@ -6,7 +6,8 @@ import {language} from './i18n.js'
 // Byzantium and the Ottoman Empire: borders that follow the visible years, towns and the campaigns.
 // scripts/empires.py builds the data. Another empire gives its own
 // look: tints, names (colours of the names) and keys for its classes of realms, and main for the class
-// whose colour the provinces take. most is that of campaignMap. With fine, each period has a file of its own with exact borders. See src/maps/russia.js.
+// whose colour the provinces take. most is that of campaignMap. With fine, each period has a file of its own with exact borders.
+// eras gives buttons for ages instead of dates, own the realms shown among other maps. See src/maps/russia.js and iran.js.
 const plain=['#d9c79c','#cdbd9d','#c9c3a2']
 // 1 Byzantium, 2 its successors, 3 crusader states, 4 Ottomans, 5 lands that paid them tribute.
 const byzantine={city:true,tints:{1:'#a3527a',2:'#c08bab',3:'#6f8fb5',4:'#4f8a5b',5:'#9dbd8c'},
@@ -18,8 +19,11 @@ const steps=[5,13,34,75]
 const serif='Georgia,"Times New Roman",serif'
 
 // The borders shown for the visible years: those of the last year, or the usual ones for the whole time.
-export function periodAt(periods,usual,years){
+// Years that match an age of look.eras show the borders of the year given there.
+export function periodAt(periods,usual,years,eras){
   if(!years||years[0]<=periods[0].last&&years[1]>=periods.at(-1).first)return periods.find(p=>p.year===usual)
+  const age=eras?.find(e=>e[4]&&e[0]===years[0]&&e[1]===years[1])
+  if(age)return periods.find(p=>p.year===age[4])
   return periods.findLast(p=>p.first<=years[1])||periods[0]
 }
 
@@ -83,7 +87,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     ctx.clip('evenodd')
     // Close to the city the colour gives way to the plan.
     const fade=Math.max(0,Math.min(1,1.7-near*.21))
-    const period=periodAt(map.periods,usual,view.years),close=look.fine&&size>45
+    const period=periodAt(map.periods,usual,view.years,look.eras),close=look.fine&&size>45
     if(close)sharpen(period)
     if(fade)for(const {kind,tint,rings,fine} of period.realms){
       if(hidden(kind,view,period))continue
@@ -101,21 +105,30 @@ export function empireMap(draw,folder,usual,look=byzantine){
   }
   function places(ctx,view,boxes=[]){
     if(!map)return
-    const {size,place}=begin(ctx,view),{globe,w,h}=view,german=Number(language==='de'),period=periodAt(map.periods,usual,view.years)
-    if(routes(view,size))campaigns.places(ctx,view,boxes)
-    if(closeUp(view,size))return
+    const {size,place}=begin(ctx,view),{globe,w,h}=view,german=Number(language==='de'),period=periodAt(map.periods,usual,view.years,look.eras)
     const spot=(p,edge)=>{
       place(vectors(p,globe),0,at)
       return at[2]>.05&&at[0]>edge&&at[0]<w-edge&&at[1]>edge&&at[1]<h-edge
     }
+    // With ages the main realm changes its name, so that name comes before those of the routes.
+    const first=look.eras&&size<220
+    if(first){
+      ctx.save()
+      ctx.globalAlpha=strength(view.alpha)
+      ctx.textBaseline='middle';ctx.lineJoin='round'
+      realms(true,r=>r.kind===main)
+      ctx.restore()
+    }
+    if(routes(view,size))campaigns.places(ctx,view,boxes)
+    if(closeUp(view,size))return
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
     ctx.textBaseline='middle';ctx.lineJoin='round'
     let named=0
-    function realms(ours){
+    function realms(ours,chosen=()=>true){
       ctx.textAlign='center'
       for(const r of period.realms){
-        if(!r.name[german]||Boolean(r.kind)!==ours||hidden(r.kind,view,period)||view.together&&boxes.named?.has(r.name[german])||!spot(r,0))continue
+        if(!r.name[german]||Boolean(r.kind)!==ours||!chosen(r)||hidden(r.kind,view,period)||view.together&&boxes.named?.has(r.name[german])||!spot(r,0))continue
         // Realms get their name once it fits into them.
         const large=Math.min(ours?22:15,(ours?10.5:9)+Math.max(0,Math.log2(r.reach*size/60))*(ours?2.4:1.3)),text=ours?r.name[german].toUpperCase():r.name[german]
         ctx.font=`${ours?'700':'italic 500'} ${large}px ${serif}`
@@ -178,7 +191,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     // Where another map of these years draws the main realm, it names the towns and provinces too.
     const towned=!hidden(main,view,period)
     if(towned)towns(0,0)
-    if(size<220)realms(true)
+    if(size<220)realms(true,first?r=>r.kind!==main:undefined)
     if(towned&&size>9)towns(1,1)
     if(towned&&size>18&&size<220)provinces()
     if(size>7&&size<160)realms(false)

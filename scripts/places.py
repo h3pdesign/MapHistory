@@ -110,11 +110,13 @@ def inventory():
     for r in data('mongols')['places']: add('mongols',r[1],r[2],r[3:5],1206,r[5])
     for r in data('napoleon')['towns']: add('napoleon',r[2],r[3],r[4:6],1812,r[1])
     for r in data('persia')['towns']: add('persia',r[3],r[4],r[1:3],r[5])
-    for m in('iran','seleucids'):
-        for r in data(m)['places']: add(m,r[1],r[2],r[3:5],r[8] if r[8]>-3000 else None,r[7],other=r[5])
     for r in data('phoenicia')['places']: add('phoenicia',r[2],r[3],r[7:9],r[4] or None,r[0],year=r[4],about=r[5])
     for line in re.search(r'const towns=`(.*?)`',(ROOT/'src/migrationsMap.js').read_text(),re.S)[1].strip().split('\n'):
         w=line.split(' '); add('migrations',float(w[1]),float(w[2]),[x.replace('_',' ') for x in w[3:5]],400)
+    # Most towns of Persia and the Seleucids stand on other maps too, and one record is enough.
+    for m in('iran','seleucids'):
+        for r in data(m)['places']:
+            if not any(r[3] in p['names'] and km(r[1],r[2],p['lon'],p['lat'])<8 for p in out): add(m,r[1],r[2],r[3:5],r[8] if r[8]>-3000 else None,r[7],other=r[5])
     # Single buildings on the ground plans, which show up close.
     for m in 'aztec inca maya mesopotamia egypt china'.split():
         for r in json.loads((ROOT/'public'/m/'detail.json').read_text())['labels']: add(m,r[1],r[2],[r[3]],year.get(m),r[4],part=True)

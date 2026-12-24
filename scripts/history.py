@@ -167,8 +167,8 @@ def prussian(year,x,y):
     return sum((b>y)!=(d>y) and x<(c-a)*(y-b)/(d-b)+a for r in rings for (a,b),(c,d) in zip(r,r[1:]+r[:1]))%2==1
 for i,r in enumerate(events):
     add=''
-    if -720<=r[0]<=1925 and r[3]!='x' and (iranian(r[5],r[6]) or 19<=r[5]<=95 and (concerns(r,*PERSIAN,*(['Persia'] if r[0]>-330 else [])) or 'P' in r[2] and r[0]<=-330 and r[5]>=26)):add+='4'
-    if -321<=r[0]<=-63 and r[3]!='x' and (concerns(r,*SELEUCID) or -312<=r[0]<=-150 and 'P' in r[2] and (r[5]>=35.5 and r[6]>=33 or r[5]>=43)):add+='q'
+    if -720<=r[0]<=1925 and r[3]!='x' and (iranian(r[5],r[6]) or 19<=r[5]<=95 and (concerns(r,*PERSIAN,*(['Persia'] if r[0]>-330 else [])) or 'P' in r[2] and 'z' not in r[2] and r[0]<=-330 and r[5]>=26)):add+='4'
+    if -321<=r[0]<=-63 and r[3]!='x' and (concerns(r,*SELEUCID) or -312<=r[0]<=-150 and 'P' in r[2] and 'z' not in r[2] and (r[5]>=35.5 and r[6]>=33 or r[5]>=43)):add+='q'
     if 330<=r[0]<=1453 and (19<=r[5]<=45 and 34.5<=r[6]<=45.5 or concerns(r,'Byzant','Constantinople')):add+='B'
     if 1299<=r[0]<=1700 and (19<=r[5]<=48 and (34.5 if r[0]<1516 else 29)<=r[6]<=45.5 or concerns(r,'Ottoman','Turkish','Suleiman')):add+='3'
     # Danish history elsewhere, such as in Norway, Estonia or England.

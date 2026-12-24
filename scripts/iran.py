@@ -198,12 +198,12 @@ TOWNS='''0|Ecbatana|Ekbatana|Hamadan||48.516,34.798|c||636
 0|Susa||||48.248,32.19|c||1200
 0|Babylon||||44.42,32.54|c||50
 0|Pasargadae|Pasargadai|||53.179,30.194|c|-546|-300
-0|Nineveh|Ninive|||43.153,36.36|c||-612
+0|Nineveh|Ninive|||43.162,36.358|c||-612
 0|Ctesiphon|Ktesiphon|||44.581,33.094|c|-140|700
 0|Seleucia on the Tigris|Seleukeia am Tigris|||44.522,33.094|c|-305|165
 0|Antioch|Antiochia|Antakya||36.16,36.2|c|-300|
 0|Baghdad|Bagdad|||44.4,33.34|c|762|
-0|Isfahan||Gabae|Gabai|51.67,32.65|c||
+0|Isfahan||Gabae|Gabai|51.67,32.66|c|224|
 0|Tehran|Teheran|||51.42,35.69|c|1220|
 0|Tabriz|Täbris|||46.29,38.08|c|700|
 0|Shiraz|Schiras|||52.54,29.61|c|693|
@@ -221,52 +221,52 @@ TOWNS='''0|Ecbatana|Ekbatana|Hamadan||48.516,34.798|c||636
 1|Samarkand||Maracanda|Marakanda|66.98,39.67|c|651|
 1|Bukhara|Buchara|||64.42,39.77|c|500|
 1|Sardis|Sardes|||28.04,38.488|||616
-1|Memphis||||31.25,29.85|||641
-1|Alexandria||||29.91,31.2||-331|
+1|Memphis||||31.255,29.849|||641
+1|Alexandria||||29.906,31.196||-331|
 1|Istakhr|Istachr|||52.909,29.981|c|-200|1000
 1|Ardashir-Khwarrah (Gur)|Ardaschir-Chwarrah (Gur)|Firuzabad||52.53,28.85|c|215|900
 1|Bishapur|Bischapur|||51.571,29.778|c|260|1000
 1|Gundeshapur|Gundischapur|||48.515,32.283||260|1100
-1|Nishapur|Nischapur|||58.8,36.17||270|
+1|Nishapur|Nischapur|||58.83,36.17||270|
 1|Kerman||||57.08,30.29||240|
-1|Yazd||||54.37,31.9||440|
-1|Qazvin|Qaswin|||50.0,36.27|c|260|
-1|Ardabil||||48.29,38.25||500|
-1|Herat||Alexandria in Aria|Alexandria in Areia|62.19,34.35|||
+1|Yazd||||54.369,31.897||440|
+1|Qazvin|Qaswin|||50.004,36.268|c|260|
+1|Ardabil||||48.293,38.251||500|
+1|Herat||Alexandria in Aria|Alexandria in Areia|62.19,34.345|||
 1|Kandahar||Alexandria in Arachosia|Alexandria in Arachosien|65.7,31.61|f|-330|
-1|Zaranj|Zarandsch|||61.86,30.96|c|-200|1400
-1|Ghazni||||68.42,33.55|c|680|
-1|Kabul||||69.17,34.53||400|
+1|Zaranj|Zarandsch|||61.86,30.95|c|-200|1400
+1|Ghazni||||68.418,33.553|c|680|
+1|Kabul||||69.175,34.53||400|
 1|Maragha||||46.24,37.39|c|720|
-1|Soltaniyeh|Soltanije|||48.796,36.435|c|1305|1600
+1|Soltaniyeh|Soltanije|||48.8,36.43|c|1305|1600
 1|Takht-e Soleyman|Tacht-e Soleiman|Ganzak||47.235,36.604||450|1300
-1|Hormuz|Hormus|||56.46,27.06|f|1300|1700
-1|Bandar Abbas||||56.27,27.18||1622|
+1|Hormuz|Hormus|||56.451,27.095|f|1300|1700
+1|Bandar Abbas||||56.28,27.18||1622|
 1|Bushehr|Buschehr|||50.84,28.97||1734|
 1|Tiflis||Tbilisi||44.8,41.69||480|
 1|Erivan|Eriwan|Yerevan|Jerewan|44.51,40.18|f|1500|
 1|Artaxata||||44.575,39.885|c|-185|400
-1|Tyre|Tyros|||35.195,33.27|||
-1|Damascus|Damaskus|||36.305,33.511|||
-1|Jerusalem||||35.235,31.778|||
+1|Tyre|Tyros|||35.2,33.27|||
+1|Damascus|Damaskus|||36.309,33.512|||
+1|Jerusalem||||35.23,31.78|||
 1|Delhi||||77.23,28.65||1060|
 1|Tus|Tus|||59.52,36.48|||1389
-1|Gurganj|Gurgandsch|||59.15,42.33|c|700|1390
+1|Gurganj|Gurgandsch|||59.14,42.32|c|700|1390
 2|Bisotun|Bisutun|||47.435,34.39||-520|
 2|Kermanshah|Kermanschah|||47.07,34.32||390|
 2|Dura-Europos||||40.73,34.747|f|-303|256
-2|Nisibis||||41.215,37.07|f||
-2|Edessa||Urfa||38.79,37.15||-303|
+2|Nisibis||||41.215,37.068|f||
+2|Edessa||Urfa||38.787,37.149||-303|
 2|Carrhae|Karrhai|Harran||39.03,36.86|||1260
 2|Amida||Diyarbakır||40.24,37.91|f|300|
-2|Dara||||40.94,37.18|f|506|1150
-2|Hira||||44.48,31.99|c|270|700
+2|Dara||||40.95,37.18|f|506|1150
+2|Hira||||44.4,31.96|c|270|700
 2|Basra||||47.82,30.51||638|
 2|Arbela||Erbil||44.009,36.191|||
 2|Mosul|Mossul|||43.13,36.34||640|
 2|Shushtar|Schuschtar|||48.857,32.045||260|
 2|Ahvaz|Ahwas|||48.67,31.32||230|
-2|Siraf||||52.34,27.67||360|1100
+2|Siraf||||52.34,27.667||360|1100
 2|Lar||||54.34,27.68||1200|
 2|Bam||||58.37,29.11|f|600|
 2|Kashan|Kaschan|||51.44,33.98||650|
@@ -276,7 +276,7 @@ TOWNS='''0|Ecbatana|Ekbatana|Hamadan||48.516,34.798|c||636
 2|Gorgan||||55.17,37.25||450|1300
 2|Astarabad||Gorgan||54.43,36.84||800|
 2|Alamut||||50.586,36.445|f|860|1256
-2|Damghan||||54.35,36.17||700|
+2|Damghan||||54.348,36.168||700|
 2|Urmia||||45.07,37.55||650|
 2|Khoy|Choi|||44.95,38.55||650|
 2|Ganja|Gandscha|||46.36,40.68|f|860|
@@ -287,30 +287,30 @@ TOWNS='''0|Ecbatana|Ekbatana|Hamadan||48.516,34.798|c||636
 2|Taxila||||72.82,33.745|||500
 2|Begram||||69.31,34.98||-329|300
 2|Ai Khanoum||||69.408,37.165||-300|-145
-2|Peshawar|Peschawar|||71.57,34.01||100|
+2|Peshawar|Peschawar|||71.58,34.01||100|
 2|Lahore||||74.32,31.57||1000|
 2|Khiva|Chiwa|||60.36,41.38||1000|
 2|Panjikent|Pandschikent|||67.62,39.49||450|770
 2|Apamea|Apameia|||36.4,35.42||-300|1150
 2|Seleucia Pieria|Seleukeia Pieria|||35.93,36.12||-300|500
-2|Laodicea|Laodikeia|Latakia||35.78,35.52||-300|
+2|Laodicea|Laodikeia|Latakia||35.777,35.519||-300|
 2|Apamea in Phrygia|Apameia in Phrygien|||30.17,38.07||-275|600
 2|Pergamon||||27.184,39.132||-399|700
 2|Ephesus|Ephesos|||27.341,37.941|||600
 2|Gordion||||31.995,39.655|||-180
 2|Miletus|Milet|||27.278,37.53|||600
 2|Gaza||||34.45,31.5|||
-2|Palmyra||||38.27,34.55|||750
+2|Palmyra||||38.268,34.551|||750
 2|Aleppo||Beroea|Beroia|37.16,36.2|||
-2|Zeugma||||37.87,37.06||-300|500
+2|Zeugma||||37.87,37.058||-300|500
 2|Charax||||47.58,30.89||-324|900
-2|Uruk||||45.64,31.32|||300
-2|Trebizond|Trapezunt|||39.72,41.005|||
+2|Uruk||||45.639,31.323|||300
+2|Trebizond|Trapezunt|||39.72,41|||
 2|Kars||||43.09,40.61|f|900|
 2|Erzurum||Theodosiopolis||41.28,39.91|f|420|
 2|Van||||43.34,38.5|f||
-2|Sanaa||||44.21,15.35||200|
-2|Aden||||45.03,12.79|||'''
+2|Sanaa||||44.215,15.354||200|
+2|Aden||||45.033,12.785|||'''
 
 def label(folder,name,year):
     if folder=='iran':
