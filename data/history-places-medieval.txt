@@ -18,3 +18,4 @@ Visby 18.2948 57.6409 Visby
 Malbork 19.0278 54.0398 Malbork Castle~Marienburg
 BergenBryggen 5.3245 60.3975 Bryggen, Bergen
 Stralsund 13.0909 54.3152 Stralsund
+NovgorodTransfiguration 31.2969 58.5169 Church of the Transfiguration, Novgorod~Verklärungskirche, Nowgorod

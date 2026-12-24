@@ -996,7 +996,7 @@ viking-seville|844|844|sea|Viking fleet · Abd al-Rahman II|From the Garonne to 
 viking-seine|845|845|river|Reginherus, called Ragnar|Up the Seine to Paris|Die Seine hinauf nach Paris|https://www.worldhistory.org/Viking_Raids_on_Paris/
 0.05 49.44 Seine estuary~Seinemündung|845|About 120 ships enter the river. Their leader Reginherus was later linked with the legend of Ragnar Lodbrok.|Rund 120 Schiffe laufen in den Fluss ein. Ihr Anführer Reginherus wurde später mit der Sage von Ragnar Lodbrok verbunden.
 1.088 49.443 Rouen||The town had been burned by another fleet four years earlier.|Vier Jahre zuvor hatte eine andere Flotte die Stadt niedergebrannt.
-2.35 48.853 Paris|845|The Vikings plunder the city and the abbey of Saint-Germain-des-Prés. Charles the Bald pays 7,000 pounds of silver.|Die Wikinger plündern die Stadt und die Abtei Saint-Germain-des-Prés. Karl der Kahle zahlt 7000 Pfund Silber.
+2.35 48.853 Paris|845|The Vikings plunder the city and the abbey of Saint-Germain-des-Prés. Charles the Bald pays 7,000 pounds of gold and silver.|Die Wikinger plündern die Stadt und die Abtei Saint-Germain-des-Prés. Karl der Kahle zahlt 7000 Pfund Gold und Silber.
 
 viking-med|859|859–861|sea|Björn Ironside · Hastein|Into the Mediterranean|Ins Mittelmeer|https://www.nationalgeographic.com/history/history-magazine/article/after-pillaging-france-and-spain-viking-raiders-set-their-sights-on-rome
 -2.1 47.27 Loire estuary?~Loiremündung?|859|The fleet leaves western France. Its starting point and command are uncertain.|Die Flotte verlässt Westfrankreich. Ausgangsort und Führung sind unsicher.
@@ -1126,7 +1126,7 @@ viking-ingvar|1036|c. 1036–1042|river|Ingvar the Far-Travelled|Towards Serklan
 32.3 60.0 Staraya Ladoga?~Alt-Ladoga?||The usual gateway to the rivers of Rus’.|Hier beginnt der übliche Weg über die Flüsse der Rus.
 30.52 50.45 Kyiv?~Kyjiw?||The saga lets Ingvar stay with Yaroslav for several years.|Der Saga nach bleibt Ingvar mehrere Jahre bei Jaroslaw.
 41.62 42.18 Mouth of the Rioni~Mündung des Rioni||A Georgian chronicle reports the landing of Varangians. Many scholars link them with Ingvar.|Eine georgische Chronik meldet die Landung von Warägern. Viele Fachleute verbinden sie mit Ingvar.
-43.4 42.05 Sasireti?||About 700 Varangians fight for King Bagrat IV of Georgia in the 1040s.|In den 1040er Jahren kämpfen etwa 700 Waräger für König Bagrat IV. von Georgien.
+44.4 41.95 Sasireti? · near Kaspi~Sasireti? · bei Kaspi||About 700 Varangians fight for King Bagrat IV of Georgia in the 1040s.|In den 1040er Jahren kämpfen etwa 700 Waräger für König Bagrat IV. von Georgien.
 49.4 40.4 Serkland? · Caspian Sea~Serkland? · Kaspisches Meer|c. 1041|Rune stones say that men died with Ingvar in the lands of the Muslims. Where they fell is unknown.|Runensteine berichten, dass Männer mit Ingvar im Land der Muslime starben. Wo sie fielen, ist unbekannt.
 
 viking-hardrada|1066|1066|sea|Harald Hardrada · Tostig Godwinson|The last great invasion|Die letzte große Invasion|https://www.english-heritage.org.uk/learn/histories/1066-and-the-norman-conquest/northern-battles-1066/
@@ -1136,3 +1136,39 @@ viking-hardrada|1066|1066|sea|Harald Hardrada · Tostig Godwinson|The last great
 -1.06 53.83 Riccall|1066-09|With Tostig’s ships the fleet goes up the Humber and Ouse.|Mit Tostigs Schiffen fährt die Flotte Humber und Ouse hinauf.
 -1.07 53.93 Fulford|1066-09-20|Harald defeats the northern earls. York surrenders.|Harald besiegt die Earls des Nordens. York ergibt sich.
 -0.914 53.99 Stamford Bridge|1066-09-25|King Harold surprises the Norwegians. Harald and Tostig are killed. Few ships return.|König Harold überrascht die Norweger. Harald und Tostig fallen. Nur wenige Schiffe kehren zurück.
+
+cortes|1519|1519–1521|land|Hernán Cortés · Malintzin · Tlaxcalan allies|From the Gulf coast to Tenochtitlan|Von der Golfküste nach Tenochtitlan|https://www.worldhistory.org/Hernan_Cortes/
+-92.65 18.53 Potonchan|1519-03|The Spanish fleet from Cuba lands on the coast of Tabasco. Among the women given to Cortés is Malintzin, who becomes his interpreter.|Die spanische Flotte aus Kuba landet an der Küste Tabascos. Unter den Frauen, die Cortés erhält, ist Malintzin, seine spätere Dolmetscherin.
+-96.38 19.67 Villa Rica, Veracruz|1519|Cortés founds a garrison on the coast and turns inland.|Cortés gründet einen Stützpunkt an der Küste und wendet sich ins Landesinnere.
+-96.404 19.447 Cempoala|1519-08|The Totonacs of this city support the march, which leaves on 16 August.|Die Totonaken der Stadt unterstützen den Marsch, der am 16. August beginnt.
+-96.92 19.53
+-97.24 19.5
+-97.72 19.84 Zautla|1519-08|The column crosses the mountains and a dry, cold plain. The exact path is uncertain.|Der Zug überquert das Gebirge und eine trockene, kalte Ebene. Der genaue Weg ist unsicher.
+-97.82 19.62
+-98.236 19.33 Tlaxcala|1519-09|After weeks of fighting the Tlaxcalans become allies against the Aztecs.|Nach wochenlangen Kämpfen werden die Tlaxcalteken Verbündete gegen die Azteken.
+-98.302 19.057 Cholula|1519-10|Spaniards and Tlaxcalans kill many people in the sacred city.|Spanier und Tlaxcalteken töten viele Menschen in der heiligen Stadt.
+-98.65 19.087
+-98.897 19.264
+-99.103 19.345
+-99.1325 19.4335 Tenochtitlan|1519-11-08|Moctezuma receives the strangers in his capital. Days later he is their hostage.|Moctezuma empfängt die Fremden in seiner Hauptstadt. Wenige Tage später ist er ihre Geisel.
+-99.188 19.459
+-99.17 19.68
+-98.75 19.7 Otumba|1520-07-07|Driven from the city on 30 June, the survivors break through a large Aztec army.|Nach der Flucht aus der Stadt am 30. Juni durchbrechen die Überlebenden ein großes Heer der Azteken.
+-98.24 19.335
+-98.882 19.509 Texcoco|1520-12-31|With new allies Cortés takes the city and prepares ships for the lake.|Mit neuen Verbündeten nimmt Cortés die Stadt ein und rüstet Schiffe für den See.
+-99.132 19.433 Tenochtitlan|1521-08-13|After a siege by land and water Cuauhtemoc is captured and the city falls.|Nach einer Belagerung zu Land und Wasser wird Cuauhtemoc gefangen genommen, die Stadt fällt.
+
+pizarro|1530|1530–1533|land|Francisco Pizarro · Diego de Almagro · Hernando de Soto|From Panama to Cusco|Von Panama nach Cusco|https://www.worldhistory.org/timeline/Francisco_Pizarro/
+-79.53 8.95 Panama|1530-12|Pizarro leaves on his third voyage to the south.|Pizarro bricht zu seiner dritten Fahrt nach Süden auf.
+-80.1 0 Coaque|1531-02|The force waits on the coast of present-day Ecuador for more men.|Die Truppe wartet an der Küste des heutigen Ecuador auf Verstärkung.
+-80.492 -3.601 Tumbes|1532-02|The Inca town has suffered in the civil war between Huáscar and Atahualpa.|Die Inkastadt hat im Bürgerkrieg zwischen Huáscar und Atahualpa gelitten.
+-80.69 -4.9
+-79.84 -6.0
+-78.516 -7.157 Cajamarca|1532-11-16|Atahualpa is captured in the square. He pays a ransom and is executed on 26 July 1533.|Atahualpa wird auf dem Platz gefangen. Er zahlt ein Lösegeld und wird am 26. Juli 1533 hingerichtet.
+-78.05 -7.816
+-76.816 -9.875
+-76.281 -10.921
+-75.484 -11.796 Jauja|1533|The Spaniards follow the great Inca road south. People who resent Inca rule help them.|Die Spanier folgen der großen Inkastraße nach Süden. Gegner der Inkaherrschaft helfen ihnen.
+-73.954 -13.653
+-72.88 -13.63
+-71.978 -13.517 Cusco|1533-11-15|Pizarro enters the capital. Manco Inca is crowned under Spanish control.|Pizarro zieht in die Hauptstadt ein. Manco Inca wird unter spanischer Kontrolle gekrönt.

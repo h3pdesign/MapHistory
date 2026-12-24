@@ -1,0 +1,71 @@
+AguadaFenix -91.727 17.852 Aguada Fénix
+Azcapotzalco -99.185 19.484 Azcapotzalco
+Bonampak -91.065 16.704 Bonampak
+Cajamarca -78.516 -7.157 Cajamarca
+Calakmul -89.811 18.105 Calakmul
+Caral -77.52 -10.893 Caral
+Champoton -90.723 19.35 Champotón
+ChanChan -79.075 -8.108 Chan Chan
+Chankillo -78.227 -9.556 Chankillo
+Chavin -77.178 -9.593 Chavín de Huántar
+ChiapaCorzo -93 16.7 Chiapa de Corzo
+ChichenItza -88.569 20.683 Chichén Itzá
+Cholula -98.302 19.057 Cholula
+Copan -89.142 14.838 Copán
+Cusco -71.978 -13.517 Cusco
+ElBaul -91.022 14.358 El Baúl
+ElMirador -89.92 17.755 El Mirador
+ElTajin -97.378 20.448 El Tajín
+GranPajaten -77.17 -7.45 Gran Pajatén
+Guanaja -85.9 16.47 Guanaja
+HuacasMoche -78.993 -8.133 Huacas de Moche
+HuanucoPampa -76.816 -9.875 Huánuco Pampa
+Huaxyacac -96.725 17.061 Oaxaca (Huaxyacac)
+HuixachtlanHill -99.09 19.343 Huixachtlan (Cerro de la Estrella)
+Iximche -90.996 14.736 Iximché
+Izapa -92.18 14.923 Izapa
+Jaina -90.484 20.209 Jaina
+JoyaCeren -89.356 13.827 Joya de Cerén
+Kaminaljuyu -90.549 14.633 Kaminaljuyú
+LaVenta -94.031 18.104 La Venta
+LimaPeru -77.03 -12.046 Lima
+Llullaillaco -68.537 -24.72 Llullaillaco
+MachuPicchu -72.5455 -13.1635 Machu Picchu
+Mani -89.394 20.388 Maní
+Mayapan -89.461 20.629 Mayapán
+Merida -89.624 20.967 Mérida (T’ho)
+MonteAlban -96.768 17.044 Monte Albán
+Nakbe -89.834 17.682 Nakbé
+Naranjo -89.262 17.134 Naranjo
+NazcaLines -75.135 -14.697 Nazca~Nazca-Linien
+Nojpeten -89.892 16.93 Nojpetén
+Otumba -98.75 19.7 Otumba
+Pachacamac -76.903 -12.256 Pachacamac
+Palenque -92.046 17.484 Palenque
+Paracas -76.28 -13.86 Paracas
+Potosi -65.753 -19.589 Potosí
+Quirigua -89.04 15.27 Quiriguá
+Quito -78.512 -0.22 Quito
+Sacsayhuaman -71.982 -13.508 Sacsayhuamán
+SanLorenzo -94.76 17.75 San Lorenzo
+Seibal -90.061 16.512 Seibal
+Sipan -79.602 -6.801 Sipán
+TakalikAbaj -91.736 14.646 Takalik Abaj
+Tenochtitlan -99.1325 19.4335 Tenochtitlan (Mexico City)~Tenochtitlan (Mexiko-Stadt)
+Teotihuacan -98.844 19.692 Teotihuacan
+Texcoco -98.882 19.509 Texcoco
+Tikal -89.624 17.222 Tikal
+Tilantongo -97.283 17.25 Tilantongo
+Tiwanaku -68.674 -16.555 Tiwanaku
+Tlatelolco -99.1375 19.451 Tlatelolco
+Tlaxcala -98.236 19.33 Tlaxcala
+Tomebamba -78.997 -2.906 Tomebamba (Cuenca)
+Tonina -92.01 16.901 Toniná
+Tula -99.341 20.063 Tula (Tollan)
+Tulum -87.429 20.215 Tulum
+Tzintzuntzan -101.574 19.624 Tzintzuntzan
+Utatlan -91.172 15.024 Q’umarkaj (Utatlán)
+Uxmal -89.771 20.359 Uxmal
+Vilcabamba -73.206 -12.903 Vilcabamba (Espíritu Pampa)
+WariCity -74.194 -13.061 Wari
+Xochicalco -99.297 18.804 Xochicalco
