@@ -2,9 +2,17 @@ import SwiftUI
 
 struct BattleInfo: Decodable,Identifiable {
     let id:String
+    /// A battle between ships, which has no terrain.
+    let sea:Bool?
     let year:Int
+    /// Longitude and latitude of the battlefield.
+    let at:[Double]
     let name,date,place,sides,outcome:[String]
     static let all:[BattleInfo]=CollectionFiles.read("battles") ?? []
+    /// The animated battle that an event of History of the World describes. Port of battleOf in src/battles/index.js.
+    static func of(_ event:Event)->BattleInfo? {
+        event.category=="b" || event.category=="w" ? all.first { $0.year==event.year && hypot(($0.at[0]-event.position.x)*0.65,$0.at[1]-event.position.y)<0.06 }:nil
+    }
 }
 
 struct Battle: Decodable {
@@ -21,7 +29,20 @@ struct Battle: Decodable {
         let losses:[Int]?
         let lossText,scope:[String]?
         let areas:[[String]]
+        /// A ship at every step of time: x, y and heading.
+        let track:[Double]?
+        let struck,weight:Double?
+        let label,fate:[String]?
+        func course(_ t:Double)->(at:CGPoint,heading:Double)? {
+            guard let track,t>=0,t<=until else {return nil}
+            let n=track.count/3,k=t*Double(Sea.steps),i=min(n-1,Int(k)),j=min(n-1,i+1),u=min(1,k-Double(i))
+            guard i>=0 else {return nil}
+            func mix(_ c:Int)->Double {track[3*i+c]+(track[3*j+c]-track[3*i+c])*u}
+            let turn=(track[3*j+2]-track[3*i+2]+540).truncatingRemainder(dividingBy:360)-180
+            return (CGPoint(x:mix(0),y:mix(1)),track[3*i+2]+turn*u)
+        }
         func position(_ t:Double)->CGPoint? {
+            if track != nil {return course(t)?.at}
             guard t>=0,t<=until,let a=path.last(where:{ $0[0]<=t }) else {return nil}
             guard let b=path.first(where:{ $0[0]>t }) else {return CGPoint(x:a[1],y:a[2])}
             let u=(t-a[0])/(b[0]-a[0])
@@ -36,10 +57,17 @@ struct Battle: Decodable {
         let name:[String]
         let units:[Unit]
     }
-    struct Fire:Decodable {let from,to:Double;let unit:Int;let x,y:Double}
+    struct Fire:Decodable {let from,to:Double;let unit:Int;let x,y:Double;let target:Int?}
+    /// The printed ships show only at the moment of the plan. Later clean paper covers them, except for the boxes to keep.
+    struct Sea:Decodable {
+        static let steps=20
+        let printed:Double
+        let keep:[[Double]]
+    }
     struct Notes:Decodable {let strength,loss:[String]}
     let start,gain,height:Double
     let campaign,music:Bool
+    let sea:Sea?
     let image:String
     let grid:Elevation.Grid
     let sources:[[String]]
@@ -55,8 +83,8 @@ struct Battle: Decodable {
     func activity(_ i:Int,_ t:Double)->(moving:CGPoint?,fight:Clash?,firing:Bool) {
         let unit=troops[i]
         var moving:CGPoint?
-        if let now=unit.position(t),let next=unit.position(min(unit.until,t+0.001)),next != now {moving=next}
-        let fight=clashes.first { c in t>=c.from && t<c.to && c.units.contains { $0.unit==i && t>=$0.from } }
+        if let now=unit.position(t),let next=unit.position(min(unit.until,t+0.001)),sea==nil ? next != now:hypot(next.x-now.x,next.y-now.y)>0.008 {moving=next}
+        let fight=t>=unit.struck ?? .infinity ? nil:clashes.first { c in t>=c.from && t<c.to && c.units.contains { $0.unit==i && t>=$0.from } }
         return (moving,fight,fire.contains { $0.unit==i && t>=$0.from && t<$0.to })
     }
 }
@@ -84,16 +112,16 @@ final class BattleModel {
     var end:Double {Double((battle?.phases.count ?? 1)-1)}
 
     func open(_ next:BattleInfo?=nil) {
-        let raised=battle==nil || camera.raised
+        let raised=battle==nil || battle?.sea != nil || camera.raised
         if let next {info=next}
         else if battle != nil {return}
         playing=false;progress=0;selected=nil;original=false
         battle=CollectionFiles.read("battle-"+info.id)
         guard let battle else {return}
         dem=Elevation("battle-"+info.id,battle.grid)
-        camera.open(aspect:1200/battle.height,gain:battle.gain,raised:raised)
+        camera.open(aspect:1200/battle.height,gain:battle.gain,raised:raised && battle.sea==nil)
         gain=battle.gain
-        if !battle.music {Music.shared.stop()}
+        Music.shared.set(Music.Scene(area:battle.sea==nil ? "w":"n",from:info.year,to:info.year,first:battle.music ? "grenadiers":nil))
     }
     func seek(_ value:Double) {playing=false;original=false;progress=min(end,max(0,value))}
     func step(_ by:Int) {seek(by>0 ? floor(progress)+1:ceil(progress)-1)}
@@ -137,18 +165,27 @@ struct BattlesTV: View {
                 HStack(alignment:.firstTextBaseline,spacing:24) {
                     Text(tr("Napoleonic Battles","Napoleonische Schlachten")).font(.system(size:44,weight:.bold))
                     Text("1800–1815").font(.label).foregroundStyle(Color.quiet)
+                    Spacer()
+                    MusicButton(tr:tr,wide:true)
                 }
-                Text(tr("Nine battles on printed plans and real terrain. Choose one to follow it phase by phase.","Neun Schlachten auf gedruckten Plänen und echtem Gelände. Eine auswählen und Phase für Phase verfolgen.")).font(.copy).foregroundStyle(Color.quiet)
+                Text(tr("Battles on printed plans, real terrain and the sea. Choose one to follow it phase by phase.","Schlachten auf gedruckten Plänen, echtem Gelände und See. Eine auswählen und Phase für Phase verfolgen.")).font(.copy).foregroundStyle(Color.quiet)
                 TonePicker(tr:tr).frame(width:520).padding(.bottom,20)
+                Text(tr("Battles at sea","Seeschlachten")).font(.story(36))
+                cards(true).padding(.bottom,36)
+                Text(tr("Battles on land","Landschlachten")).font(.story(36))
+                cards(false)
+            }.padding(.horizontal,90).padding(.vertical,60)
+        }.foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+            .onAppear {Music.shared.set(Music.Scene(area:"w",from:1800,to:1815))}
+    }
+    private func cards(_ sea:Bool)->some View {
                 LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:40,alignment:.top),count:3),spacing:44) {
-                    ForEach(BattleInfo.all) { battle in
+                    ForEach(BattleInfo.all.filter { ($0.sea ?? false)==sea }) { battle in
                         NavigationLink(value:Destination.battle(battle.id)) {
                             CoverCard(image:battle.id+"-thumb.webp",kicker:tr(battle.date),title:tr(battle.name),text:[tr(battle.place),tr(battle.outcome)],toned:true)
                         }.buttonStyle(CoverButton()).accessibilityLabel(tr(battle.name))
                     }
-                }
-            }.padding(.horizontal,90).padding(.vertical,60)
-        }.foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+                }.focusSection()
     }
 }
 
@@ -166,12 +203,9 @@ struct BattleTV: View {
     var body: some View {
         Workspace(full:full) {
             VStack(alignment:.leading,spacing:14) {
-                VStack(alignment:.leading,spacing:4) {
-                    Text(tr(model.info.name)).font(.system(size:36,weight:.bold))
-                    Text(tr(model.info.date)+" · "+tr(model.info.place)).font(.small).foregroundStyle(Color.quiet).lineLimit(1).minimumScaleFactor(0.7)
-                }
+                PageTitle(title:tr(model.info.name),note:tr(model.info.date)+" · "+tr(model.info.place),tr:tr)
                 HStack(spacing:10) {
-                    ForEach(Array([tr("Phases","Phasen"),tr("Units","Truppen"),tr("Map","Karte"),"Info"].enumerated()),id:\.offset) { i,name in
+                    ForEach(Array([tr("Phases","Phasen"),model.battle?.sea==nil ? tr("Units","Truppen"):tr("Ships","Schiffe"),tr("Map","Karte"),"Info"].enumerated()),id:\.offset) { i,name in
                         Button(name) {tab=i}.buttonStyle(.tv(on:tab==i))
                     }
                 }
@@ -214,7 +248,7 @@ struct BattleTV: View {
             model.tick(dt,input)
         }
         .onAppear {model.open()}
-        .onDisappear {model.playing=false;Music.shared.stop()}
+        .onDisappear {model.playing=false}
         .onPlayPauseCommand {model.toggle()}
         .task(id:model.battle?.image) {
             image=nil
@@ -256,8 +290,17 @@ private struct Battlefield: View {
     }
     private func draw(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ point:(Double,Double)->CGPoint) {
         let t=model.time,colors=battle.armies.map { Color(hex:$0.color) }
+        if let sea=battle.sea {
+            var paper=Path()
+            func box(_ x:Double,_ y:Double,_ w:Double,_ h:Double) {paper.addLines([point(x,y),point(x+w,y),point(x+w,y+h),point(x,y+h)]);paper.closeSubpath()}
+            box(9,9,1182,battle.height-18)
+            for k in sea.keep {box(k[0],k[1],k[2],k[3])}
+            // The scan multiplies its own paper with the chosen one.
+            let tone=BattleTone.named(tone).paper,bare=tone.x==tone.y && tone.y==tone.z ? SIMD3<Float>(0.965,0.937,0.878):.one,c=tone*bare
+            ctx.fill(paper,with:.color(Color(red:Double(c.x),green:Double(c.y),blue:Double(c.z)).opacity(min(1,abs(t-sea.printed)*3))),style:FillStyle(eoFill:true))
+        }
         for unit in battle.troops {
-            guard let a=unit.position(t-0.35),let b=unit.position(t),hypot(a.x-b.x,a.y-b.y)>20 else {continue}
+            guard let a=unit.position(t-0.35),let b=unit.position(t),hypot(a.x-b.x,a.y-b.y)>(battle.sea==nil ? 20:6) else {continue}
             var path=Path()
             path.move(to:point(a.x,a.y));path.addLine(to:point(b.x,b.y))
             ctx.stroke(path,with:.color(.white.opacity(0.7)),style:StrokeStyle(lineWidth:6,dash:[9,7]))
@@ -266,7 +309,7 @@ private struct Battlefield: View {
         if model.actions {
             for fire in battle.fire where t>=fire.from && t<fire.to {
                 guard let raw=battle.troops[fire.unit].position(t) else {continue}
-                let a=point(raw.x,raw.y),b=point(fire.x,fire.y),k=(t*4).truncatingRemainder(dividingBy:1),u=k<0 ? k+1:k
+                let end=fire.target.flatMap { battle.troops[$0].position(t) } ?? CGPoint(x:fire.x,y:fire.y),a=point(raw.x,raw.y),b=point(end.x,end.y),k=(t*4).truncatingRemainder(dividingBy:1),u=k<0 ? k+1:k
                 var line=Path()
                 line.move(to:a);line.addLine(to:b)
                 ctx.stroke(line,with:.color(Color(hex:"#5b3a00").opacity(0.8)),style:StrokeStyle(lineWidth:7,dash:[12,8]))
@@ -294,7 +337,47 @@ private struct Battlefield: View {
             ctx.draw(label,at:CGPoint(x:box.midX,y:box.midY))
         }
         if battle.campaign {directions(&ctx,t,colors,point)}
-        units(&ctx,battle,t,colors,point)
+        if battle.sea != nil {ships(&ctx,size,battle,t,colors,point)} else {units(&ctx,battle,t,colors,point)}
+    }
+    private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Hulk or battery":(7.6,2.7),"Fort":(7,5)]
+    /// Ships from above with their heading, and as many names as fit, the most important first.
+    private func ships(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ t:Double,_ colors:[Color],_ point:(Double,Double)->CGPoint) {
+        let o=point(0,0),unit=point(1200,0),k=hypot(unit.x-o.x,unit.y-o.y)/1200,yaw=model.camera.view.yaw
+        // About the same size on every scale, but never longer than the room between two ships allows.
+        let ink=min(1.3,max(0.5,1.8/k))*k
+        var boxes:[CGRect]=[],here:[Int:CGPoint]=[:]
+        for (i,ship) in battle.troops.enumerated() {
+            guard let (raw,heading)=ship.course(t),let (a,b)=Self.bows[ship.type] else {continue}
+            let at=point(raw.x,raw.y),turn=(heading-90)*Double.pi/180+yaw,color=colors[ship.army],down=t>=ship.struck ?? .infinity
+            guard at.x > -60,at.y > -60,at.x<size.width+60,at.y<size.height+60 else {continue}
+            here[i]=at
+            boxes.append(CGRect(x:at.x-(abs(cos(turn))*a+2.5)*ink,y:at.y-(abs(sin(turn))*a+2.5)*ink,width:2*(abs(cos(turn))*a+2.5)*ink,height:2*(abs(sin(turn))*a+2.5)*ink))
+            var hull=Path(),masts=Path()
+            hull.move(to:CGPoint(x:-a,y:-b*0.72))
+            hull.addQuadCurve(to:CGPoint(x:a*0.35,y:-b),control:CGPoint(x:-a*0.3,y:-b*1.1));hull.addQuadCurve(to:CGPoint(x:a,y:0),control:CGPoint(x:a*0.8,y:-b*0.7))
+            hull.addQuadCurve(to:CGPoint(x:a*0.35,y:b),control:CGPoint(x:a*0.8,y:b*0.7));hull.addQuadCurve(to:CGPoint(x:-a,y:b*0.72),control:CGPoint(x:-a*0.3,y:b*1.1))
+            hull.closeSubpath()
+            for x in [0.42,-0.05,-0.55] {masts.move(to:CGPoint(x:a*x,y:-b*1.5));masts.addLine(to:CGPoint(x:a*x,y:b*1.5))}
+            let place=CGAffineTransform(scaleX:ink,y:ink).concatenating(CGAffineTransform(rotationAngle:turn)).concatenating(CGAffineTransform(translationX:at.x,y:at.y))
+            let shape=hull.applying(place)
+            if i==model.selected {ctx.stroke(shape,with:.color(.gold),lineWidth:9)}
+            // The deck is pale once the flag is down.
+            ctx.fill(shape,with:.color(down ? Color(hex:"#f3ecd9"):color));ctx.stroke(shape,with:.color(down ? color:.white),lineWidth:down ? 2.5:1.5)
+            ctx.stroke(masts.applying(place),with:.color(down ? color:.white.opacity(0.8)),lineWidth:1.5)
+        }
+        let order=here.keys.sorted { a,b in
+            let x=(a==model.selected ? 99:battle.troops[a].weight ?? 0),y=(b==model.selected ? 99:battle.troops[b].weight ?? 0)
+            return x==y ? a<b:x>y
+        }
+        for i in order {
+            let at=here[i]!,ship=battle.troops[i],text=model.markers == .activity ? ship.label.map { tr($0) } ?? caption(ship):caption(ship)
+            let name=Text(text).font(.system(size:21,weight:.semibold)),s=ctx.resolve(name).measure(in:CGSize(width:400,height:50)),gap=7*ink
+            let spots=[CGPoint(x:at.x,y:at.y-gap-s.height/2),CGPoint(x:at.x,y:at.y+gap+s.height/2),CGPoint(x:at.x+gap+s.width/2,y:at.y),CGPoint(x:at.x-gap-s.width/2,y:at.y)]
+            guard let spot=spots.first(where:{ p in !boxes.contains { $0.intersects(CGRect(x:p.x-s.width/2,y:p.y-s.height/2+3,width:s.width,height:s.height-6)) } }) else {continue}
+            boxes.append(CGRect(x:spot.x-s.width/2,y:spot.y-s.height/2+3,width:s.width,height:s.height-6))
+            for (dx,dy) in [(-2.0,0.0),(2,0),(0,-2),(0,2)] {ctx.draw(name.foregroundStyle(.white.opacity(0.85)),at:CGPoint(x:spot.x+dx,y:spot.y+dy))}
+            ctx.draw(name.foregroundStyle(Color(hex:"#1d2b2f")),at:spot)
+        }
     }
     /// The approach before Waterloo and the pursuit after it lead off the plan.
     private func directions(_ ctx:inout GraphicsContext,_ t:Double,_ colors:[Color],_ point:(Double,Double)->CGPoint) {
@@ -366,7 +449,7 @@ private struct Battlefield: View {
     private func caption(_ unit:Battle.Troop)->String {
         switch model.markers {
         case .activity: unit.code
-        case .commanders: BattleText.surname(tr(unit.leader))
+        case .commanders: BattleText.surname(unit.track==nil ? tr(unit.leader):tr(unit.leader).components(separatedBy:" · ").last ?? "")
         case .troops: unit.strength.map(tr.number) ?? "—"
         case .losses: unit.loss.map(tr.number) ?? unit.lossText.map { tr($0) } ?? "—"
         }
@@ -458,13 +541,13 @@ private struct BattleSettings: View {
                 Button(action:start) {Label(tr("Full screen","Vollbild"),systemImage:"arrow.up.left.and.arrow.down.right")}.buttonStyle(.tv)
                 Choice(title:tr("Battle","Schlacht"),value:Binding(get:{model.info.id},set:{ id in model.open(BattleInfo.all.first { $0.id==id }) }),
                        options:BattleInfo.all.map { ($0.id,"\($0.year) · "+tr($0.name)) })
-                Choice(title:tr("View","Ansicht"),value:Binding(get:{model.camera.raised},set:{model.camera.set(raised:$0)}),options:[(true,tr("3D terrain","3D-Gelände")),(false,tr("2D map","2D-Karte"))])
+                if model.battle?.sea==nil {Choice(title:tr("View","Ansicht"),value:Binding(get:{model.camera.raised},set:{model.camera.set(raised:$0)}),options:[(true,tr("3D terrain","3D-Gelände")),(false,tr("2D map","2D-Karte"))])}
                 TonePicker(tr:tr)
                 Choice(title:tr("Markers","Symbole"),value:$model.markers,options:[
-                    (.activity,tr("Activity","Aktivität")),(.commanders,tr("Commanders","Befehlshaber")),(.troops,tr("Troops","Truppenstärke")),(.losses,tr("Casualties","Verluste"))])
+                    (.activity,tr("Activity","Aktivität")),(.commanders,tr("Commanders","Befehlshaber")),(.troops,model.battle?.sea==nil ? tr("Troops","Truppenstärke"):tr("Guns","Geschütze")),(.losses,tr("Casualties","Verluste"))])
                 if let note {Text(note).font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)}
                 Choice(title:tr("Relief","Überhöhung"),value:$model.gain,options:[1,4,8,12,16].map { (Double($0),"\($0)×") }).disabled(!model.camera.raised)
-                Switch(title:tr("Contours","Höhenlinien"),on:$model.contours)
+                if model.battle?.sea==nil {Switch(title:tr("Contours","Höhenlinien"),on:$model.contours)}
                 Switch(title:tr("Battle actions","Kampfhandlungen"),on:$model.actions)
                 Switch(title:tr("Original map","Originalkarte"),on:$model.original)
                 HStack(spacing:12) {
@@ -504,13 +587,14 @@ private struct BattleSources: View {
                             Text(tr(battle.armies[i].name)+" · "+tr(battle.armies[i].command))
                         }
                     }
-                    ForEach([("Cavalry",["Cavalry","Kavallerie"]),("Artillery",["Artillery","Artillerie"]),("Square",["Square","Karree"])],id:\.0) { type,name in
+                    if battle.sea != nil {Text(tr("A pale deck means that the flag is struck.","Ein helles Deck bedeutet: Flagge gestrichen."))}
+                    else {ForEach([("Cavalry",["Cavalry","Kavallerie"]),("Artillery",["Artillery","Artillerie"]),("Square",["Square","Karree"])],id:\.0) { type,name in
                         HStack(spacing:12) {
                             Canvas { ctx,size in insigniaMark(&ctx,type,CGPoint(x:size.width/2,y:size.height/2)) }.frame(width:46,height:24).background(Color.night,in:RoundedRectangle(cornerRadius:4))
                             Text(tr(name))
                         }
                     }
-                    Text(tr("Arrow · moving    Red dot · engaging    Gold dot · firing    Crossed swords · fighting","Pfeil · bewegt sich    Roter Punkt · im Gefecht    Goldener Punkt · feuert    Schwerter · Kampf"))
+                    Text(tr("Arrow · moving    Red dot · engaging    Gold dot · firing    Crossed swords · fighting","Pfeil · bewegt sich    Roter Punkt · im Gefecht    Goldener Punkt · feuert    Schwerter · Kampf"))}
                 }
                 if !battle.totals.isEmpty {
                     Reading {
@@ -539,7 +623,7 @@ private struct UnitCard: View {
     var body: some View {
         let unit=battle.troops[index],army=battle.armies[unit.army],color=Color(hex:army.color),t=model.time
         let state=battle.activity(index,t)
-        let doing=[state.moving != nil ? tr("Moving","In Bewegung"):nil,
+        let doing=[t>=unit.struck ?? .infinity ? tr("Flag struck","Flagge gestrichen"):nil,state.moving != nil ? tr("Moving","In Bewegung"):nil,
                    state.fight.map { tr("Engaging","Im Gefecht")+" · "+tr($0.name) } ?? (state.firing ? tr("Firing","Feuert"):nil)].compactMap { $0 }
         Card(tone:color) {
             Text(tr(army.name)+" · "+(unit.inSquare(t) ? tr("Square","Karree"):tr(unit.kind))).font(.caption24).foregroundStyle(color)
@@ -548,12 +632,14 @@ private struct UnitCard: View {
             Text(unit.position(t)==nil ? tr("Not on the map in this phase","In dieser Phase nicht auf der Karte"):doing.isEmpty ? tr("Holding","Hält Position"):doing.joined(separator:" · ")).font(.label).foregroundStyle(Color.accent)
             VStack(alignment:.leading,spacing:4) {
                 if let scope=unit.scope {Text(tr(scope))}
-                Text((battle.campaign ? tr("Campaign strength","Feldzugsstärke"):tr("Strength","Stärke"))+" "+(unit.strength.map(tr.number) ?? "—"))
+                Text((battle.campaign ? tr("Campaign strength","Feldzugsstärke"):battle.sea==nil ? tr("Strength","Stärke"):tr("Guns","Geschütze"))+" "+(unit.strength.map(tr.number) ?? "—"))
                 Text((battle.campaign ? (unit.army==2 ? tr("Losses on 18 June","Verluste am 18. Juni"):tr("Campaign losses","Feldzugsverluste")):tr("Losses","Verluste"))+" "+(unit.loss.map(tr.number) ?? unit.lossText.map { tr($0) } ?? "—"))
                 if let losses=unit.losses,losses.count==3 {
                     Text("\(tr.number(losses[0])) \(tr("killed","gefallen")) · \(tr.number(losses[1])) \(tr("wounded","verwundet")) · \(tr.number(losses[2])) \(tr("missing","vermisst"))")
                 }
-                Text(tr("Army command","Oberbefehl")+" · "+tr(army.command))
+                if let losses=unit.losses,losses.count==2 {Text("\(tr.number(losses[0])) \(tr("killed","gefallen")) · \(tr.number(losses[1])) \(tr("wounded","verwundet"))")}
+                if let fate=unit.fate {Text(tr(fate))}
+                Text((battle.sea==nil ? tr("Army command","Oberbefehl"):tr("Fleet command","Flottenführung"))+" · "+tr(army.command))
                 if !unit.areas.isEmpty {Text(tr("Actions","Einsätze")+" · "+unit.areas.map { tr($0) }.joined(separator:" / "))}
             }.font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
             if interactive {
@@ -581,9 +667,6 @@ private struct BattleDock: View {
                 ProgressView(value:model.progress,total:max(1,model.end)).tint(.accent)
                 Text("\(model.phase+1) / \(battle.phases.count)").font(.small).monospacedDigit()
                 Choice(title:tr("Speed","Tempo"),value:$model.speed,options:[(0.5,"½×"),(1,"1×"),(2,"2×"),(4,"4×")]).frame(width:220)
-                if battle.music {
-                    IconButton(title:tr("Music","Musik")+" · The British Grenadiers",icon:"music.note",on:Music.shared.playing) {Music.shared.toggle()}
-                }
             }
             VStack(alignment:.leading,spacing:8) {
                 Text(tr(phase.time)+" · "+tr(phase.name)).font(.story(32)).lineLimit(1).minimumScaleFactor(0.7)

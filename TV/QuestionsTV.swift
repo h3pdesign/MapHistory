@@ -43,11 +43,8 @@ struct QuestionsTV: View {
     var body: some View {
         HStack(spacing:0) {
             VStack(alignment:.leading,spacing:14) {
-                HStack {
-                    Text(tr("Research questions","Forschungsfragen")).font(.system(size:36,weight:.bold)).lineLimit(1).minimumScaleFactor(0.7)
-                    Spacer()
-                    Button(de ? "EN":"DE") {de.toggle()}.buttonStyle(.tv)
-                }
+                PageTitle(title:tr("Research questions","Forschungsfragen"),tr:tr)
+                Button(de ? "English":"Deutsch") {de.toggle()}.buttonStyle(.tv)
                 if let data=Questions.shared {
                     ScrollView {
                         VStack(alignment:.leading,spacing:6) {

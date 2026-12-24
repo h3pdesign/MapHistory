@@ -11,8 +11,7 @@ import {relatedTo} from './related.js'
 //             year shown at the start, when some events of the region are much later
 //   rivers    box west, south, east, north in which the map draws its own rivers, and optionally the
 //             size in pixels per degree from which it does so
-//   closeUps  boxes west, south, east, north with their closest zoom. Keep in step with
-//             AtlasModel.closest on Apple TV.
+//   closeUps  boxes west, south, east, north with their closest zoom
 //   span      first and last year that the map describes, for the view of all maps of a period in
 //             periodMap.js. Without it the map counts for a century from its year
 //   plans     first and last year of the city plans that it offers, if its places are older or younger than its span

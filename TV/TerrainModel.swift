@@ -123,6 +123,12 @@ struct BattleTone: Equatable,Identifiable {
         BattleTone(id:"blue",name:["Blue","Blau"],paper:[0.74,0.83,0.89],ink:[0.08,0.14,0.22],share:0.55,desk:[Color(hex:"#e0e9ee"),Color(hex:"#a5b8c4")],land:2,globe:[[0.21,0.30,0.38],[0.75,0.82,0.87],[0.08,0.19,0.30],[0.32,0.51,0.63]]),
         BattleTone(id:"grey",name:["Grey","Grau"],paper:[0.91,0.91,0.9],ink:[0.13,0.14,0.15],share:0.45,desk:[Color(hex:"#ececea"),Color(hex:"#bcbfbd")],land:3,globe:[[0.29,0.30,0.30],[0.83,0.83,0.81],[0.23,0.27,0.29],[0.52,0.57,0.59]])]
     static let key="battleTone"
+    /// Rivers on the coloured globe, in the notation of the web page.
+    static var river:String? {
+        let ground=named(UserDefaults.standard.string(forKey:key) ?? "").globe
+        guard let sea=ground.last else {return nil}
+        return "#"+[sea.x,sea.y,sea.z].map { String(format:"%02x",Int(($0*0.8*255).rounded())) }.joined()
+    }
     static func named(_ id:String)->BattleTone {all.first { $0.id==id } ?? all[0]}
 }
 
