@@ -1,0 +1,117 @@
+# Campaigns of the Caliphates, from the Hijra to Saladin.
+# Courses run between the places that the chronicles name and are generalised in between.
+side C | #1f6b45 | Armies of the caliphs | Heere der Kalifen
+side M | #7a4a8c | Rival Muslim powers and rebels | Muslimische Rivalen und Aufständische
+side O | #9a4a1e | Byzantines, Persians, Franks and others | Byzantiner, Perser, Franken und andere
+
+= arabia | 622-632 | 39.6,26.2,7 | Muhammad and Arabia | Mohammed und Arabien
+C a | The Hijra from Mecca to Medina | Die Hidschra von Mekka nach Medina | 622 | 622 | Mecca 39.826,21.423; - 39.3,21.9; - 39.25,22.9; - 39.2,23.9; Medina 39.611,24.468
+C a | To the wells of Badr | Zu den Brunnen von Badr | 624 | 624 | Medina 39.611,24.468; Badr 38.79,23.78
+M a | Meccans march on Uhud and the Trench | Mekkaner ziehen gegen Uhud und den Graben | 625 and 627 | 625 und 627 | Mecca 39.826,21.423; - 39.75,22.6; - 39.8,23.6; Uhud 39.61,24.5
+C a | To the oasis of Khaybar | Zur Oase Chaibar | 628 | 628 | Medina 39.611,24.468; - 39.3,25.1; Khaybar 39.292,25.699
+C a | Expedition to Mu'ta | Zug nach Mu'ta | 629 | 629 | Medina 39.611,24.468; - 37.95,26.79; Tabuk 36.565,28.384; Mu'ta 35.7,31.09
+C a | Mecca surrenders, Hunayn and Ta'if | Übergabe Mekkas, Hunain und Taif | 630 | 630 | Medina 39.611,24.468; - 39.9,23.3; Mecca 39.826,21.423; Hunayn 40.15,21.45; Ta'if 40.416,21.27
+C a | Expedition to Tabuk | Zug nach Tabuk | 630 | 630 | Medina 39.611,24.468; - 37.95,26.79; Tabuk 36.565,28.384
+
+= ridda | 632-634 | 42,29.5,5 | Arabia united, raids into Iraq | Einigung Arabiens, Vorstoß in den Irak
+C a | Khalid ibn al-Walid against the tribes | Chalid ibn al-Walid gegen die Stämme | 632 | 632 | Medina 39.611,24.468; Buzakha 41.5,27.2; Butah 43.5,26.3; Yamama 46.4,24.9
+C a | Into Iraq, to Hira and Firaz | In den Irak, nach Hira und Firaz | 633 | 633 | Yamama 46.4,24.9; - 47.3,27.6; Dhat al-Salasil 47.7,29.35; Madhar 47.1,31.4; Walaja 45.5,31.35; Hira 44.4,31.96; Anbar 43.717,33.38; Ayn al-Tamr 43.49,32.57; Firaz 40.97,34.45
+C a | Khalid crosses the desert to Syria | Chalid durchquert die Wüste nach Syrien | 634 | 634 | Hira 44.4,31.96; Ayn al-Tamr 43.49,32.57; Quraqir 38.9,31.4; Suwa 38.1,33.6; Palmyra 38.27,34.55; Marj Rahit 36.5,33.6; Bosra 36.48,32.52
+C a | To Oman | Nach Oman | 632–633 | 632–633 | Medina 39.611,24.468; - 43.5,24.7; Yamama 46.4,24.9; - 51.5,23.6; - 54.6,23.6; Dibba 56.26,25.6
+
+= syria | 634-640 | 37,32.5,9 | Conquest of Syria | Eroberung Syriens
+C a | Amr ibn al-As enters Palestine | Amr ibn al-As dringt in Palästina ein | 634 | 634 | Medina 39.611,24.468; - 37.6,26.6; - 35.9,28.4; Aqaba 35.001,29.53; Gaza 34.462,31.504; Ajnadayn 34.95,31.68
+C a | Army of the Balqa | Heer der Balqa | 634 | 634 | Medina 39.611,24.468; Tabuk 36.565,28.384; Ma'an 35.73,30.2; Amman 35.93,31.95; Bosra 36.48,32.52; Ajnadayn 34.95,31.68
+C a | To Fahl, Damascus and Homs | Nach Fahl, Damaskus und Homs | 634–636 | 634–636 | Ajnadayn 34.95,31.68; Fahl 35.61,32.45; Damascus 36.306,33.511; Homs 36.716,34.731
+O a | Byzantine army marches south | Byzantinisches Heer zieht nach Süden | 636 | 636 | Antioch 36.157,36.203; Homs 36.716,34.731; Baalbek 36.2,34.01; Yarmuk 35.95,32.81
+C r | Withdrawal to the Yarmuk | Rückzug an den Jarmuk | 636 | 636 | Homs 36.716,34.731; Damascus 36.306,33.511; Yarmuk 35.95,32.81
+O r | Byzantines leave Syria | Die Byzantiner räumen Syrien | 636–638 | 636–638 | Yarmuk 35.95,32.81; Damascus 36.306,33.511; Homs 36.716,34.731; Antioch 36.157,36.203; Tarsus 34.895,36.917
+C a | Umar travels to Jerusalem | Umar reist nach Jerusalem | 638 | 638 | Medina 39.611,24.468; - 37.6,26.6; Aqaba 35.001,29.53; - 35.7,31.2; Jabiya 36,32.93; Jerusalem 35.235,31.778
+C a | Into Upper Mesopotamia | Nach Obermesopotamien | 639–640 | 639–640 | Homs 36.716,34.731; Aleppo 37.157,36.199; Raqqa 39.03,35.945; Harran 39.031,36.864; Edessa 38.793,37.158; Nisibis 41.22,37.07
+
+= iran | 636-652 | 52.5,33,5 | Conquest of Iran | Eroberung Irans
+C a | Qadisiyya, Ctesiphon and Jalula | Qadisiya, Ktesiphon und Dschalula | 636–637 | 636–637 | Medina 39.611,24.468; Fayd 42.52,27.12; - 43.7,30.4; Qadisiyya 44.29,31.78; Ctesiphon 44.581,33.094; Jalula 45.15,34.27; Hulwan 45.86,34.465
+C a | From Basra into Khuzistan | Von Basra nach Chusistan | 638–642 | 638–642 | Basra 47.75,30.39; Ahvaz 48.67,31.32; Shushtar 48.857,32.045; Susa 48.257,32.19
+C a | Nahavand, Hamadan and Rayy | Nahawand, Hamadan und Rey | 642–644 | 642–644 | Kufa 44.401,32.03; - 44.95,33.4; Hulwan 45.86,34.465; Qarmisin 47.065,34.314; Nahavand 48.377,34.189; Hamadan 48.515,34.8; Rayy 51.44,35.59
+C a | Ibn Amir takes Fars and Khurasan | Ibn Amir nimmt Fars und Chorasan | 649–652 | 649–652 | Basra 47.75,30.39; - 50.2,30.6; Istakhr 52.909,29.981; Kirman 57.08,30.29; Tabas 56.93,33.6; Nishapur 58.83,36.17; Merv 62.17,37.663; Marw al-Rudh 63.35,35.6; Balkh 66.897,36.758
+O r | Flight of the last Persian king | Flucht des letzten Perserkönigs | 637–651 | 637–651 | Ctesiphon 44.581,33.094; Hulwan 45.86,34.465; Hamadan 48.515,34.8; Rayy 51.44,35.59; Isfahan 51.67,32.66; Istakhr 52.909,29.981; Kirman 57.08,30.29; Zaranj 61.86,30.95; Herat 62.19,34.345; Merv 62.17,37.663
+
+= egypt | 639-652 | 25,28,5 | Egypt and Barqa | Ägypten und Barka
+C a | Amr ibn al-As conquers Egypt | Amr ibn al-As erobert Ägypten | 639–642 | 639–642 | Gaza 34.462,31.504; al-Arish 33.8,31.1; Pelusium 32.545,31.02; Bilbays 31.56,30.42; Heliopolis 31.31,30.13; Babylon 31.23,30.006; Nikiu 30.85,30.55; Alexandria 29.95,31.18
+C a | To Barqa and Tripoli | Nach Barka und Tripolis | 642–643 | 642–643 | Alexandria 29.95,31.18; - 27.1,31.2; - 25.1,31.4; - 23.2,32; Barqa 20.89,32.45; - 20.4,30.7; - 19.2,30.1; - 16.5,31; - 15.2,32.1; Tripoli 13.18,32.85
+C a | Raid on Byzantine Africa | Zug gegen das byzantinische Afrika | 647 | 647 | Tripoli 13.18,32.85; - 11.6,32.9; Gabès 10.05,33.88; Sufetula 9.12,35.23
+C a | March to Dongola | Marsch nach Dongola | 652 | 652 | Babylon 31.23,30.006; - 30.76,28.08; - 31.7,26.56; Aswan 32.898,24.089; - 31.6,22.4; - 30.4,19.8; Dongola 30.75,18.22
+
+= civil | 656-692 | 41,30,5 | Civil wars | Bürgerkriege
+C a | Ali to Basra and Kufa | Ali nach Basra und Kufa | 656 | 656 | Medina 39.611,24.468; - 41.6,25.55; Fayd 42.52,27.12; - 44.5,30; Battle of the Camel 47.75,30.39; Kufa 44.401,32.03
+C a | Ali to Siffin | Ali nach Siffin | 657 | 657 | Kufa 44.401,32.03; Anbar 43.717,33.38; - 41,34.45; Siffin 38.87,35.87
+M a | Mu'awiya to Siffin | Mu'awiya nach Siffin | 657 | 657 | Damascus 36.306,33.511; Homs 36.716,34.731; Siffin 38.87,35.87
+M a | Husayn leaves for Kufa and dies at Karbala | Husain zieht nach Kufa und fällt bei Kerbela | 680 | 680 | Mecca 39.826,21.423; - 40.83,22.2; - 41.59,25.55; Fayd 42.52,27.12; - 43.6,30.1; Karbala 44.032,32.616
+C a | Umayyad army to Medina and Mecca | Heer der Umayyaden nach Medina und Mekka | 683 | 683 | Damascus 36.306,33.511; - 35.93,31.9; Tabuk 36.565,28.384; al-Harra 39.68,24.46; - 39.9,23; Mecca 39.826,21.423
+C a | Abd al-Malik retakes Iraq | Abd al-Malik gewinnt den Irak zurück | 691 | 691 | Damascus 36.306,33.511; Palmyra 38.27,34.55; - 40.4,34.9; Anbar 43.717,33.38; Maskin 44.2,33.8; Kufa 44.401,32.03
+C a | Al-Hajjaj besieges Mecca | Al-Haddschadsch belagert Mekka | 692 | 692 | Kufa 44.401,32.03; Fayd 42.52,27.12; - 41.59,25.55; Ta'if 40.416,21.27; Mecca 39.826,21.423
+
+= maghreb | 670-709 | 9,33,5 | Conquest of the Maghreb | Eroberung des Maghreb
+C a | Uqba founds Kairouan | Uqba gründet Kairouan | 670 | 670 | Barqa 20.89,32.45; - 20.4,30.7; - 18,29.5; Zawila 15.122,26.167; Ghadames 9.496,30.133; - 8.9,33.7; Kairouan 10.104,35.681
+C a | Uqba's ride to the Atlantic, by tradition | Uqbas Ritt zum Atlantik nach der Überlieferung | 681–683 | 681–683 | Kairouan 10.104,35.681; - 6.6,35.6; Tahert 1.315,35.42; - -1.315,34.883; Tangier -5.7,35.7; - -5.56,33.895; Sous -9.3,30.5
+M a | Kusayla defeats Uqba and takes Kairouan | Kusaila besiegt Uqba und nimmt Kairouan | 683 | 683 | Tahuda 5.9,34.8; - 7.9,35; Kairouan 10.104,35.681
+C a | Hassan ibn al-Nu'man takes Carthage | Hassan ibn an-Nu'man nimmt Karthago | 698 | 698 | Barqa 20.89,32.45; - 20.4,30.7; - 19.2,30.1; - 16.5,31; - 15.2,32.1; Tripoli 13.18,32.85; - 11.6,32.9; Gabès 10.05,33.88; Kairouan 10.104,35.681; Carthage 10.32,36.85
+C a | Musa ibn Nusayr reaches Tangier | Musa ibn Nusair erreicht Tanger | 705–709 | 705–709 | Kairouan 10.104,35.681; Constantine 6.614,36.366; Tahert 1.315,35.42; Tlemcen -1.315,34.883; Fez plain -4.977,34.065; Tangier -5.812,35.75
+
+= iberia | 711-759 | -1.5,42,8 | Iberia and Gaul | Iberien und Gallien
+C a | Tariq ibn Ziyad to Toledo | Tariq ibn Ziyad nach Toledo | 711 | 711 | Tangier -5.812,35.785; Gibraltar -5.35,36.14; Guadalete -5.95,36.55; Écija -5.08,37.54; Córdoba -4.779,37.879; Toledo -4.024,39.857
+C a | Musa ibn Nusayr to Seville and Mérida | Musa ibn Nusair nach Sevilla und Mérida | 712–714 | 712–714 | Ceuta -5.31,35.889; Algeciras -5.45,36.13; Carmona -5.64,37.47; Seville -5.99,37.386; Mérida -6.345,38.918; Toledo -4.024,39.857; Zaragoza -.878,41.656
+C a | To Narbonne and Toulouse | Nach Narbonne und Toulouse | 719–721 | 719–721 | Zaragoza -.878,41.656; Barcelona 2.12,41.42; Narbonne 2.98,43.184; Toulouse 1.44,43.6
+C a | Raid up the Rhône to Autun | Zug die Rhône hinauf nach Autun | 725 | 725 | Narbonne 2.98,43.184; Nîmes 4.36,43.84; Lyon 4.83,45.76; Autun 4.3,46.95
+C a | Abd al-Rahman al-Ghafiqi to Tours | Abd ar-Rahman al-Ghafiqi nach Tours | 732 | 732 | Pamplona -1.64,42.82; Bordeaux -.57,44.84; Poitiers .34,46.58; Battle .5,46.95
+O a | Charles Martel to Tours | Karl Martell nach Tours | 732 | 732 | Paris 2.35,48.85; Orléans 1.9,47.9; Tours .69,47.39; Battle .5,46.95
+O a | Pepin takes Narbonne | Pippin nimmt Narbonne | 752–759 | 752–759 | Lyon 4.83,45.76; Nîmes 4.36,43.84; Narbonne 2.98,43.184
+
+= east | 705-751 | 68,34,5 | Transoxiana and Sind | Transoxanien und Sind
+C a | Qutayba takes Bukhara and Samarkand | Qutaiba nimmt Buchara und Samarkand | 706–712 | 706–712 | Merv 62.17,37.663; Amul 63.58,39.03; Paykand 64.01,39.585; Bukhara 64.415,39.775; Samarkand 66.975,39.655
+C a | Campaign in Khwarazm | Feldzug nach Choresmien | 712 | 712 | Merv 62.17,37.663; - 61.9,40.3; Kath 61,41.68
+C a | Towards Tashkent and Isfijab | Nach Taschkent und Isfidschab | 713–714 | 713–714 | Samarkand 66.975,39.655; Tashkent 69.28,41.31; Isfijab 69.76,42.32
+C a | Muhammad ibn al-Qasim in Sind | Muhammad ibn al-Qasim in Sind | 711–713 | 711–713 | Shiraz 52.54,29.61; - 57.6,28.5; Makran 64.1,26.97; Daybul 67.52,24.78; Nirun 68.37,25.39; Brahmanabad 68.777,25.882; Alor 68.956,27.66; Multan 71.47,30.2
+C a | Abbasid army to Talas | Heer der Abbasiden nach Talas | 751 | 751 | Samarkand 66.975,39.655; Tashkent 69.28,41.31; Isfijab 69.76,42.32; Talas 71.37,42.55
+O a | Tang army to Talas | Heer der Tang nach Talas | 751 | 751 | Kucha 82.96,41.72; Aksu 80.26,41.17; - 78.4,41.45; - 75.25,42.746; Talas 71.37,42.55
+
+= abbasid | 744-756 | 40,34,3.6 | Fall of the Umayyads | Sturz der Umayyaden
+M a | The black banners from Khurasan | Die schwarzen Banner aus Chorasan | 747–749 | 747–749 | Merv 62.17,37.663; Tus 59.52,36.48; Nishapur 58.83,36.17; Gurgan 55.17,37.25; - 54.348,36.168; Rayy 51.44,35.59; Isfahan 51.67,32.66; Nahavand 48.377,34.189; Hulwan 45.86,34.465; - 44.6,33.3; Kufa 44.401,32.03
+M a | To the Zab and on to Egypt | Zum Zab und weiter nach Ägypten | 749–750 | 749–750 | Nahavand 48.377,34.189; Shahrazur 45.6,35.4; Zab 43.4,36.05; Mosul 43.13,36.345; Harran 39.031,36.864; Damascus 36.306,33.511; Ramla 34.868,31.926; - 33.8,31.1; Fustat 31.236,30.006; Busir 31.08,29.25
+C r | Flight of Marwan II | Flucht Marwans II. | 750 | 750 | Zab 43.4,36.05; Mosul 43.13,36.345; Harran 39.031,36.864; Homs 36.716,34.731; Damascus 36.306,33.511; Ramla 34.868,31.926; - 33.8,31.1; Fustat 31.236,30.006; Busir 31.08,29.25
+C r | Abd al-Rahman I escapes to Spain | Abd ar-Rahman I. entkommt nach Spanien | 750–756 | 750–756 | Rusafa 38.76,35.63; Damascus 36.306,33.511; Ramla 34.868,31.926; Fustat 31.236,30.006; - 27.1,31.2; - 23.2,32; Barqa 20.89,32.45; - 20.4,30.7; - 16.5,31; Tripoli 13.18,32.85; Kairouan 10.104,35.681; Tahert 1.315,35.42; Nekor -3.83,35.1; Almuñécar -3.69,36.73; Seville -5.99,37.386; Córdoba -4.779,37.879
+
+= brothers | 811-819 | 52,35,5.5 | War of the brothers | Bruderkrieg
+M a | Tahir marches from Khurasan to Baghdad | Tahir zieht von Chorasan nach Bagdad | 811–813 | 811–813 | Merv 62.17,37.663; Nishapur 58.83,36.17; Rayy 51.44,35.59; Hamadan 48.515,34.8; Hulwan 45.86,34.465; Ahvaz 48.67,31.32; Wasit 46.3,32.188; Ctesiphon 44.581,33.094; Baghdad 44.37,33.34
+C a | Al-Amin's army marches to Rayy | Al-Amins Heer zieht nach Rey | 811 | 811 | Baghdad 44.37,33.34; Hulwan 45.86,34.465; Hamadan 48.515,34.8; Rayy 51.44,35.59
+M a | Al-Ma'mun moves to Baghdad | Al-Ma'mun zieht nach Bagdad | 818–819 | 818–819 | Merv 62.17,37.663; Sarakhs 61.157,36.545; Tus 59.52,36.48; Nishapur 58.83,36.17; Rayy 51.44,35.59; Hamadan 48.515,34.8; Baghdad 44.37,33.34
+
+= sicily | 818-902 | 17,36,6.5 | Sicily and Crete | Sizilien und Kreta
+M s | Exiles from Córdoba to Alexandria | Vertriebene aus Córdoba nach Alexandria | 818 | 818 | Almería -2.467,36.8; - 1,37.2; - 8.6,37.8; - 11.4,37.4; - 12.4,35.6; - 16,34.6; - 22,33.9; - 27.5,32.2; Alexandria 29.9,31.25
+M s | From Alexandria to Crete | Von Alexandria nach Kreta | 823–828 | 823–828 | Alexandria 29.9,31.25; - 27.8,33.4; - 26.6,35; - 26,35.45; Chandax 25.13,35.34
+M s | The Aghlabids land in Sicily | Die Aghlabiden landen auf Sizilien | 827 | 827 | Sousse 10.68,35.83; - 11.4,36.6; Mazara 12.589,37.651
+M a | Palermo, Syracuse and Taormina | Palermo, Syrakus und Taormina | 827–902 | 827–902 | Mazara 12.589,37.651; Palermo 13.361,38.1; Enna 14.28,37.57; Syracuse 15.27,37.08; Taormina 15.27,37.86
+
+= fatimid | 902-973 | 18,33,3.6 | Rise of the Fatimids | Aufstieg der Fatimiden
+M a | The hidden imam travels to Sijilmasa | Der verborgene Imam reist nach Sidschilmasa | 902–905 | 902–905 | Salamiyya 37.05,35.01; Damascus 36.306,33.511; Ramla 34.868,31.926; Fustat 31.236,30.006; - 27.1,31.2; Barqa 20.89,32.45; - 20.4,30.7; - 16.5,31; Tripoli 13.18,32.85; Ouargla 5.33,31.95; Sijilmasa -4.278,31.281
+M a | The Kutama take Kairouan and free him | Die Kutama nehmen Kairouan und befreien ihn | 909 | 909 | Kutama land 5.6,36.2; Kairouan 10.104,35.681; Tahert 1.315,35.42; Sijilmasa -4.278,31.281
+M a | Jawhar marches to the Atlantic | Dschauhar zieht zum Atlantik | 958–960 | 958–960 | Mansuriya 10.098,35.65; Tahert 1.315,35.42; Fez -4.977,34.065; Sijilmasa -4.278,31.281
+M a | Jawhar conquers Egypt and Syria | Dschauhar erobert Ägypten und Syrien | 969–970 | 969–970 | Mansuriya 10.098,35.65; Gabès 10.05,33.88; Tripoli 13.18,32.85; - 15.2,32.1; - 16.5,31; - 20.4,30.7; Barqa 20.89,32.45; - 23.2,32; - 27.1,31.2; Alexandria 29.95,31.18; Cairo 31.261,30.046; Ramla 34.868,31.926; Damascus 36.306,33.511
+
+= seljuk | 1038-1060 | 53,35,5.5 | The Seljuks reach Baghdad | Die Seldschuken erreichen Bagdad
+M a | Tughril Beg from Khurasan to Baghdad | Tughril Beg von Chorasan nach Bagdad | 1038–1055 | 1038–1055 | Merv 62.17,37.663; Nishapur 58.83,36.17; Rayy 51.44,35.59; Isfahan 51.67,32.66; Hamadan 48.515,34.8; Hulwan 45.86,34.465; Baghdad 44.37,33.34
+
+= berbers | 1054-1212 | -3,34,5 | Almoravids and Almohads | Almoraviden und Almohaden
+M a | Almoravids found Marrakesh and take Fez | Almoraviden gründen Marrakesch und nehmen Fès | 1054–1082 | 1054–1082 | Awdaghust -10.417,17.433; - -8,20.3; - -5.6,28.2; Sijilmasa -4.278,31.281; Aghmat -7.8,31.422; Marrakesh -7.989,31.629; Fez -4.977,34.065; Tlemcen -1.315,34.883; Algiers 3.061,36.75
+M a | Yusuf ibn Tashfin wins at Zallaqa | Yusuf ibn Taschfin siegt bei Zallaqa | 1086 | 1086 | Marrakesh -7.989,31.629; - -5.56,33.895; Ceuta -5.31,35.889; Algeciras -5.45,36.13; Seville -5.99,37.386; Zallaqa -6.87,38.95
+M a | Almohads take Marrakesh | Almohaden nehmen Marrakesch | 1130–1147 | 1130–1147 | Tinmal -8.23,30.98; - -6.4,32.3; Tlemcen -1.315,34.883; Fez -4.977,34.065; Marrakesh -7.989,31.629
+M a | Almohads reach Tunis and Mahdia | Almohaden erreichen Tunis und Mahdia | 1152–1160 | 1152–1160 | Marrakesh -7.989,31.629; Fez -4.977,34.065; Tlemcen -1.315,34.883; Béjaïa 5.05,36.7; Constantine 6.614,36.366; Tunis 10.17,36.8; Mahdia 11.03,35.505
+M a | Al-Mansur wins at Alarcos | Al-Mansur siegt bei Alarcos | 1195 | 1195 | Marrakesh -7.989,31.629; Rabat -6.8,34.01; Ceuta -5.31,35.889; Algeciras -5.45,36.13; Seville -5.99,37.386; Córdoba -4.779,37.879; Alarcos -4,38.95
+O a | Christian kings to Las Navas de Tolosa | Christliche Könige nach Las Navas de Tolosa | 1212 | 1212 | Toledo -4.024,39.857; Calatrava -3.84,39.07; Las Navas -3.58,38.34
+M a | Muhammad al-Nasir to Las Navas de Tolosa | Muhammad an-Nasir nach Las Navas de Tolosa | 1212 | 1212 | Seville -5.99,37.386; Jaén -3.79,37.77; Las Navas -3.58,38.34
+
+= saladin | 1174-1192 | 35.6,32.6,12 | Saladin | Saladin
+M a | From Cairo to Damascus and Aleppo | Von Kairo nach Damaskus und Aleppo | 1174–1183 | 1174–1183 | Cairo 31.261,30.046; Aqaba 35.001,29.53; Bosra 36.48,32.52; Damascus 36.306,33.511; Homs 36.716,34.731; Hama 36.753,35.135; Aleppo 37.157,36.199
+M a | Hattin and Jerusalem | Hattin und Jerusalem | 1187 | 1187 | Damascus 36.306,33.511; Tiberias 35.541,32.787; Hattin 35.44,32.8; Acre 35.09,32.92; Ascalon 34.58,31.663; Jerusalem 35.235,31.778
+O a | Franks march to Hattin | Franken ziehen nach Hattin | 1187 | 1187 | Acre 35.09,32.92; Saffuriya 35.28,32.75; Hattin 35.44,32.8
+O a | Richard I from Acre to Jaffa | Richard I. von Akkon nach Jaffa | 1191 | 1191 | Acre 35.09,32.92; Caesarea 34.92,32.5; Arsuf 34.83,32.19; Jaffa 34.77,32.05

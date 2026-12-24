@@ -99,6 +99,16 @@ Borders of ancient empires were zones rather than lines. Those in deserts, in Ce
 
 `scripts/migrations.py` rebuilds the kingdoms and describes its inputs.
 
+### The Caliphates
+
+**622–1258 · The Caliphates** appears by itself when you choose **Islam and the Caliphates**. Over long spans it shows the conquests in three steps, to 633, 655 and 740. Buttons in the panel, or the timeline, lead through nine periods from the Hijra to the fall of Baghdad with the realms of each time. 16 campaigns with 80 routes follow the armies from Arabia to Spain, Central Asia and Sind, the fall of the Umayyads, the Fatimids, the Almohads and Saladin. **Trade routes** replaces them with 16 roads and sea routes, such as the Khurasan Road, the pilgrim road Darb Zubayda and the voyages from Basra to Guangzhou. Towns appear from the time of their foundation. The region has 165 events and links Ibn Fadlan to his journey in Discovering the World.
+
+- Realms: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: each period shows the borders of one year within it, borders were rounded and coasts fitted to [Natural Earth](https://www.naturalearthdata.com), public domain.
+- Towns and trade routes were listed by hand in `scripts/caliphates.py`, the armies in `data/campaigns/caliphates.txt`. Roads and sea routes join known stations and are approximate in between.
+- Events: `data/chronology-caliphates.txt`, with links to Encyclopaedia Iranica, the Metropolitan Museum, UNESCO, the Stanford Encyclopedia of Philosophy, MacTutor and others.
+
+Early Arabic accounts were written down generations later and often disagree by a year or more, as for Qadisiyya, Nahavand and Damascus. The sites of Yamama, Ajnadayn, Qadisiyya, Siffin, the Zab, Talas and Montgisard are approximate. Uqba's ride to the Atlantic is tradition. Borders in the Sahara and in Arabia were zones of influence. `python3 scripts/caliphates.py <folder>` rebuilds the map.
+
 ### Medieval Europe
 
 **1400 · Medieval Europe** appears by itself when you choose **Medieval Europe**. It is drawn from open research data like the Roman map. The year 1400 was chosen because roads and borders are best recorded for it. It shows the realms around 1400, the outline of the Holy Roman Empire (violet), 17 named routes such as the Via Francigena, the Way of St James and the Via Regia (blue), and about 2,900 towns and passes. Red lines are roads from late medieval and early modern sources, dashed where their course is uncertain. Grey-brown lines are Roman main roads. They fill the regions without an open medieval source, above all France, Italy, Hungary and the Balkans, and do not prove use in 1400. Squares mark towns and offices of the Hanse, violet dots archbishoprics. Close up, towns also show their university, fair or see.
