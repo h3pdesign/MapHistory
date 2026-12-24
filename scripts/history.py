@@ -19,8 +19,9 @@ INDEX,NOTES = 2048,64
 # a Arctic, s Antarctica, i Spanish, Portuguese and Dutch expansion, e British expansion overseas,
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
 # k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire, y Khmer Empire and Thailand,
-# o Korea, j Japan, t shoguns, w Great Wall of China, ä history of the USA (the plain letters are used up).
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwä'
+# o Korea, j Japan, t shoguns, w Great Wall of China, ñ crash of 1929 and Great Depression,
+# ä history of the USA.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñä'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -123,7 +124,7 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
         SELECT id,start_year,dates,people,title_en,title_de,expeditions.source,longitude,latitude,name_en,name_de,description_en,description_de
         FROM expeditions JOIN stops ON expedition_id=id AND sequence=1"""):
         trips.add(key)
-        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'H'*(key in ('hanno','necho','colaeus','pytheas'))+'Z'*(key=='cortes')+'I'*(key=='pizarro')+'1'*(key=='shackleton')+'F'*(key in ('battuta','bruce','park','livingstone'))\
+        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'H'*(key in ('hanno','necho','colaeus','pytheas'))+'Z'*(key=='cortes')+'Y'*(key=='cortes-honduras')+'I'*(key.startswith('pizarro'))+'1'*(key=='shackleton')+'F'*(key in ('battuta','bruce','park','livingstone'))\
             +'e'*(key in BRITISH)\
             +'b'*(key=='humboldt')\
             +'a'*(key in ARCTIC)+'s'*(key in ANTARCTIC)\
@@ -284,6 +285,11 @@ def in_states(x,y):
 for i,r in enumerate(events):
     if 'ä' not in r[2] and r[3]!='x' and '9' not in r[2] and (in_states(r[5],r[6]) or 1776<=r[0] and american.search(r[9]+' '+r[11]) and not aside.search(r[9])):
         events[i]=(*r[:2],r[2]+'ä',*r[3:])
+# The Great Depression: events of 1929 to 1939 anywhere that name the slump, its unemployed or the end of the gold standard.
+slump=re.compile(r"\b(?:economic|world|great) (?:crisis|depression)|\bthe depression|\bunemploy|gold standard|Jarrow March|Kanslergade|The Popular Front",re.I)
+for i,r in enumerate(events):
+    if 'ñ' not in r[2] and r[3]!='b' and 1929<=r[0]<=1939 and slump.search(r[9]+' '+r[11]):
+        events[i]=(*r[:2],r[2]+'ñ',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
