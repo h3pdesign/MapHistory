@@ -13,7 +13,7 @@ INDEX,NOTES = 2048,64
 # Napoleonic wars, American War of Independence, First and Second World War,
 # Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
 # Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
-# Seven Years' War, Denmark. 6, 8 and 9 are free.
+# Seven Years' War, Denmark, Louis XIV. 9 is free.
 AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
@@ -128,6 +128,10 @@ for i,r in enumerate(events):
     if 330<=r[0]<=1453 and (19<=r[5]<=45 and 34.5<=r[6]<=45.5 or concerns(r,'Byzant','Constantinople')):add+='B'
     if 1299<=r[0]<=1700 and (19<=r[5]<=48 and (34.5 if r[0]<1516 else 29)<=r[6]<=45.5 or concerns(r,'Ottoman','Turkish','Suleiman')):add+='3'
     if set(add)-set(r[2]):events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+add),*r[3:])
+# France under Louis XIV with the neighbours that he fought. Regional files can add events with 8.
+for i,r in enumerate(events):
+    if 1643<=r[0]<=1715 and '8' not in r[2] and (-5<=r[5]<=7 and 42.3<=r[6]<=51.2 and not (r[5]<1.6 and r[6]>50) or concerns(r,'Louis XIV','Turenne','Condé','France','French')):
+        events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'8'),*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
