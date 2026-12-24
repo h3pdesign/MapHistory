@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {cities,egyptBox,nameIn,planOf,regions,stands,yearShown} from './plans.js'
+import {cityOf,sectionOf} from './links.js'
 import rome200 from './maps/rome200.js'
 import china from './maps/china.js'
 import maya from './maps/maya.js'
@@ -63,6 +64,10 @@ test('every ancient site has its remains beside it',async()=>{
     assert.ok(name&&ancient&&Math.hypot((x-lon)*Math.cos(lat*Math.PI/180),y-lat)*111195<radius+3000,name)
     assert.ok(closest(lon,lat)>=16000,name)
   }
+})
+test('a link opens every city that has a 3D view',()=>{
+  for(const {id,relief} of cities)assert.equal(Boolean(cityOf('#'+id+'-3d')),Boolean(relief),id)
+  assert.equal(sectionOf('#rome-3d'),'history')
 })
 test('every smaller site of Egypt shows what stood there',async()=>{
   const sites=await read('egypt'),{places}=JSON.parse(await readFile(new URL('../public/egypt/map.json',import.meta.url)))
