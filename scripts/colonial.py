@@ -5,9 +5,10 @@ expansion.py is an example. build() takes
   names   lines  English|German|longitude,latitude|power or empty|first|last|width in degrees
   posts   lines  rank|English|German if different|longitude,latitude|kind|power first last, power first last
   lanes   lines  English|German|power|kind|first|last|longitude,latitude longitude,latitude ...
-  journeys  lines  power and the ids of its journeys in data/expeditions.txt
+  journeys  lines  power and the ids of its journeys in Discovering the World
 """
 import json
+import sqlite3
 from pathlib import Path
 import shapely
 from shapely.geometry import box,shape
@@ -99,10 +100,11 @@ def build(source,folder,span,powers,empires,states,names,posts,lanes,journeys=''
     for en,de,power,kind,first,last,line in fields(lanes,7):
         assert power in powers and kind in 'te',en
         data['lanes'].append([en,de,power,kind,int(first),int(last),pack([spot(p) for p in line.split()])])
-    known=[line.split('|')[0] for line in (root/'data/expeditions.txt').read_text().splitlines()]
+    with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?mode=ro',uri=True) as archive:
+        known={id for id, in archive.execute('SELECT id FROM expeditions')}
     for line in journeys.strip().splitlines():
         power,*ids=line.split()
-        assert power in powers and set(ids)<=set(known),line
+        assert power in powers and set(ids)<=known,line
         data.setdefault('journeys',[]).extend([i,power] for i in ids)
     out=root/'public'/folder
     out.mkdir(exist_ok=True)

@@ -1,0 +1,98 @@
+# Voyages of settlement and wars of the British expansion overseas. Format in scripts/campaigns.py.
+# The Seven Years' War, the American War of Independence, the war against the Dutch, the voyages in
+# Discovering the World and the World Wars have maps of their own.
+# Routes join documented stops. Their course in between, above all at sea, is approximate.
+title | Voyages and wars | Fahrten und Kriege
+side H | #8c2f3a | British | Briten
+side C | #3f6ea8 | Scots | Schotten
+side L | #5d5470 | Local states and peoples | Einheimische Staaten und Völker
+side R | #7a5a1e | Boers | Buren
+side W | #2e7d4f | Migrants from the colonies | Einwanderer aus den Kolonien
+side G | #5b8fb0 | Argentina and the United States | Argentinien und die Vereinigten Staaten
+
+= virginia | 1585-1620 | -58,41,2.6 | 1585–1620 First settlements in America | 1585–1620 Erste Siedlungen in Amerika
+H s 1585 | Roanoke colonists under Richard Grenville | Siedler für Roanoke unter Richard Grenville | April–June 1585 | April–Juni 1585 | Plymouth -4.14,50.36; off Ushant -6.5,48.6; Canary Islands -16.5,29.2; mid-Atlantic -40,17.5; off Dominica -61.6,15.7; Puerto Rico -66.8,17.95; Mona Passage -67.8,18.3; off the Bahamas -72,24.5; Roanoke -75.55,35.88
+H s 1606-1607 | Virginia Company under Christopher Newport | Virginia Company unter Christopher Newport | December 1606 – May 1607 | Dezember 1606 – Mai 1607 | London .05,51.505; off Dover 1.5,51.1; off Ushant -6.5,48.6; Canary Islands -16.5,29.2; mid-Atlantic -40,17; off Dominica -61.6,15.7; off Puerto Rico -67.9,18.4; off the Bahamas -72.5,25; Cape Henry -75.95,36.95; Jamestown -76.778,37.209
+H s 1620 | Pilgrims on the Mayflower | Pilgerväter auf der Mayflower | September–December 1620 | September–Dezember 1620 | Plymouth -4.14,50.36; off the Lizard -5.6,49.7; mid-Atlantic -35,47; off Cape Cod -69.7,41.9; Provincetown -70.18,42.04; Plymouth, Massachusetts -70.655,41.96
+
+= lancaster | 1601-1603 | 55,0,1.4 | 1601–03 First voyage of the East India Company | 1601–03 Erste Fahrt der Ostindien-Kompanie
+H s 1601-1603 | James Lancaster | James Lancaster | 1601–03 | 1601–03 | London .05,51.505; off Dover 1.5,51.1; off Ushant -6.5,48.6; Canary Islands -17,28.5; off Cape Verde -25,14; South Atlantic -30,-15; Table Bay 18.4,-33.9; off Cape Agulhas 20,-35.3; Antongil Bay 49.9,-15.9; Indian Ocean 70,-6; Aceh 95.32,5.58; Strait of Malacca 99,4.4; Malacca Strait 103.2,1.1; Bantam 106.16,-6.02
+
+= darien | 1698-1700 | -45,33,2.4 | 1698–1700 Scottish colony at Darien | 1698–1700 Schottische Kolonie in Darién
+C s 1698 | First fleet to New Caledonia | Erste Flotte nach Neukaledonien | July–November 1698 | Juli–November 1698 | Leith -3.17,55.99; off Aberdeen -1.6,57.2; Pentland Firth -3.1,58.72; off Lewis -8,58.6; off Ireland -11.5,53; Madeira -16.9,32.6; mid-Atlantic -40,20; off Antigua -61.2,17.8; Crab Island -65.45,18.1; Caribbean Sea -72,13.5; Darien -77.6,8.83
+
+= firstfleet | 1787-1788 | 70,-20,1.2 | 1787–88 The First Fleet | 1787–88 Die First Fleet
+H s 1787-1788 | Arthur Phillip with convicts and marines | Arthur Phillip mit Sträflingen und Seesoldaten | May 1787 – January 1788 | Mai 1787 – Januar 1788 | Portsmouth -1.1,50.78; off Ushant -6.5,48.6; Tenerife -16.23,28.46; off Cape Verde -25,14; Rio de Janeiro -43.17,-22.92; South Atlantic -15,-35; Cape Town 18.42,-33.9; off Cape Agulhas 20,-36; southern Indian Ocean 80,-41; off Tasmania 146.8,-44.2; off Cape Howe 151,-37.8; Botany Bay 151.2,-34; Sydney Cove 151.215,-33.856
+
+= java | 1811 | 103,-1,5 | 1811 Java | 1811 Java
+H s 1811 | Auchmuty and Lord Minto | Auchmuty und Lord Minto | June–August 1811 | Juni–August 1811 | Malacca 102.24,2.18; Singapore Strait 103.7,1.1; off western Borneo 108.6,1.2; Java Sea 108.4,-3.6; Cilincing 106.94,-6.09
+H a 1811 | Auchmuty | Auchmuty | August–September 1811 | August–September 1811 | Cilincing 106.94,-6.09; Batavia 106.81,-6.135; Meester Cornelis 106.865,-6.215; Buitenzorg 106.8,-6.6
+H s 1811 | Fleet to central Java | Flotte nach Mitteljava | September 1811 | September 1811 | Batavia 106.81,-6.1; off Cirebon 108.8,-6.4; Semarang 110.42,-6.95
+
+= canada1812 | 1812-1814 | -78,42,14 | 1812–14 War with the United States | 1812–14 Krieg mit den Vereinigten Staaten
+H a 1812 | Isaac Brock | Isaac Brock | August–October 1812 | August–Oktober 1812 | York -79.38,43.64; Long Point -80.35,42.63; Amherstburg -83.11,42.1; Detroit -83.05,42.33
+G a 1812 | American invasion on the Niagara | Amerikanischer Einmarsch am Niagara | October 1812 | Oktober 1812 | Lewiston -79.036,43.173; Queenston Heights -79.052,43.161
+G s 1813 | Raid on York | Überfall auf York | April 1813 | April 1813 | Sackets Harbor -76.12,43.95; Lake Ontario -77.8,43.6; York -79.41,43.63
+H a 1814 | Robert Ross | Robert Ross | August 1814 | August 1814 | Benedict -76.68,38.51; Upper Marlboro -76.75,38.815; Bladensburg -76.938,38.94; Washington -77.0365,38.8977
+
+= burma1824 | 1824-1826 | 95.5,18.5,10 | 1824–26 First war with Burma | 1824–26 Erster Krieg gegen Birma
+H s 1824 | Archibald Campbell | Archibald Campbell | May 1824 | Mai 1824 | Port Cornwallis, Andaman Islands 93.1,13.3; Andaman Sea 95.2,14.6; Rangoon 96.158,16.777
+H a 1825-1826 | Up the Irrawaddy | Den Irrawaddy aufwärts | February 1825 – February 1826 | Februar 1825 – Februar 1826 | Rangoon 96.158,16.777; Danubyu 95.58,17.26; Prome 95.215,18.82; Thayetmyo 95.18,19.32; Pagan 94.86,21.17; Yandabo 95.65,21.7
+L a 1824 | Maha Bandula | Maha Bandula | May 1824 | Mai 1824 | Mrauk U 93.19,20.6; Ramu 92.1,21.42
+
+= afghan1839 | 1838-1842 | 69,30.5,8 | 1838–42 First Afghan War | 1838–42 Erster Afghanischer Krieg
+H a 1838-1839 | Army of the Indus | Indus-Armee | December 1838 – August 1839 | Dezember 1838 – August 1839 | Ferozepore 74.6,30.93; Bahawalpur 71.68,29.4; Sukkur 68.86,27.71; Bolan Pass 67.35,29.75; Quetta 67.01,30.19; Kandahar 65.71,31.61; Ghazni 68.42,33.55; Kabul 69.18,34.52
+H r 1842 | Retreat of the Kabul garrison | Rückzug der Garnison von Kabul | January 1842 | Januar 1842 | Kabul 69.18,34.52; Khurd Kabul 69.38,34.39; Gandamak 70.03,34.3; Jalalabad 70.45,34.43
+H a 1842 | George Pollock | George Pollock | April–September 1842 | April–September 1842 | Peshawar 71.57,34.01; Khyber Pass 71.1,34.1; Jalalabad 70.45,34.43; Gandamak 70.03,34.3; Kabul 69.18,34.52
+
+= opium | 1839-1842 | 117,27,5 | 1839–42 First Opium War | 1839–42 Erster Opiumkrieg
+H s 1840 | George Elliot’s fleet | Flotte unter George Elliot | June–August 1840 | Juni–August 1840 | Macau 113.6,22.15; off Hong Kong 114.5,22; Taiwan Strait 119.3,24; Zhoushan 122.15,29.98; off Shandong 123.2,36.8; Bohai Strait 121,38.4; Dagu forts 117.8,38.95
+H s 1841 | Up the Pearl River | Den Perlfluss aufwärts | January–May 1841 | Januar–Mai 1841 | Hong Kong 114.13,22.29; off Lantau 113.8,22.35; Humen 113.62,22.8; Canton 113.254,23.1
+H s 1841-1842 | Hugh Gough and William Parker | Hugh Gough und William Parker | August 1841 – August 1842 | August 1841 – August 1842 | Hong Kong 114.2,22.25; off Shantou 117.2,22.9; Amoy 118.1,24.43; off Fujian 120.4,26.2; Zhoushan 122.15,29.98; Ningbo 121.555,29.88; Zhapu 121.1,30.57; Wusong 121.51,31.39; Zhenjiang 119.43,32.23; Nanking 118.745,32.087
+
+= sikh | 1845-1849 | 74,31.7,20 | 1845–49 Wars against the Sikhs | 1845–49 Kriege gegen die Sikhs
+H a 1845-1846 | Hugh Gough | Hugh Gough | December 1845 – February 1846 | Dezember 1845 – Februar 1846 | Ambala 76.78,30.38; Mudki 74.88,30.78; Ferozeshah 74.78,30.88; Sobraon 74.85,31.175; Kasur 74.45,31.12; Lahore 74.31,31.59
+H a 1848-1849 | Hugh Gough | Hugh Gough | November 1848 – February 1849 | November 1848 – Februar 1849 | Ferozepore 74.6,30.93; Lahore 74.31,31.59; Ramnagar 73.84,32.33; Chillianwala 73.61,32.66; Gujrat 74.079,32.574
+H a 1848-1849 | William Whish | William Whish | September 1848 – February 1849 | September 1848 – Februar 1849 | Multan 71.47,30.2; Jhang 72.32,31.27; Gujrat 74.079,32.574
+
+= rebellion1857 | 1857-1858 | 80,26.8,10 | 1857–58 Indian Rebellion | 1857–58 Indischer Aufstand
+L a 1857 | Rebel sepoys from Meerut | Aufständische Sepoys aus Meerut | 10–11 May 1857 | 10.–11. Mai 1857 | Meerut 77.7,28.997; Delhi 77.24,28.656
+H a 1857 | Delhi Field Force | Truppen gegen Delhi | May–June 1857 | Mai–Juni 1857 | Ambala 76.78,30.38; Karnal 76.98,29.69; Badli-ki-Serai 77.17,28.72; Delhi 77.24,28.656
+H a 1857 | Henry Havelock | Henry Havelock | July–September 1857 | Juli–September 1857 | Allahabad 81.85,25.43; Fatehpur 80.81,25.93; Cawnpore 80.366,26.459; Unnao 80.49,26.54; Lucknow 80.927,26.861
+H a 1857-1858 | Colin Campbell | Colin Campbell | October 1857 – March 1858 | Oktober 1857 – März 1858 | Calcutta 88.338,22.557; Raniganj 87.13,23.61; Benares 83.0,25.32; Allahabad 81.85,25.43; Cawnpore 80.366,26.459; Lucknow 80.927,26.861; Cawnpore 80.366,26.459; Fatehgarh 79.63,27.37; Cawnpore 80.366,26.459; Lucknow 80.927,26.861
+H a 1858 | Hugh Rose | Hugh Rose | January–June 1858 | Januar–Juni 1858 | Mhow 75.76,22.55; Saugor 78.74,23.84; Jhansi 78.58,25.46; Kalpi 79.74,26.12; Gwalior 78.17,26.22
+
+= abyssinia | 1867-1868 | 39.4,13.3,16 | 1867–68 Expedition to Abyssinia | 1867–68 Expedition nach Abessinien
+H a 1867-1868 | Robert Napier | Robert Napier | October 1867 – April 1868 | Oktober 1867 – April 1868 | Zula 39.65,15.25; Senafe 39.42,14.7; Adigrat 39.46,14.28; Antalo 39.42,13.28; Lake Ashenge 39.5,12.58; Magdala 39.27,11.35
+
+= asante | 1873-1874 | -1.5,5.9,40 | 1873–74 War against Asante | 1873–74 Krieg gegen die Asante
+H a 1874 | Garnet Wolseley | Garnet Wolseley | January–February 1874 | Januar–Februar 1874 | Cape Coast -1.24,5.105; Prasu -1.36,5.93; Amoafo -1.6,6.42; Kumasi -1.623,6.698
+
+= zulu | 1879 | 31,-28.4,30 | 1879 War against the Zulu | 1879 Krieg gegen die Zulu
+H a 1879 | Centre Column | Mittlere Kolonne | January 1879 | Januar 1879 | Helpmekaar 30.42,-28.44; Rorke’s Drift 30.535,-28.349; Isandlwana 30.651,-28.358
+L a 1879 | Zulu army | Heer der Zulu | January 1879 | Januar 1879 | oNdini 31.46,-28.32; Siphezi 30.857,-28.392; Isandlwana 30.651,-28.358; Rorke’s Drift 30.535,-28.349
+H a 1879 | Coastal Column | Küstenkolonne | January–April 1879 | Januar–April 1879 | Lower Tugela 31.42,-29.2; Nyezane 31.55,-28.99; Eshowe 31.47,-28.89
+H a 1879 | Lord Chelmsford | Lord Chelmsford | June–July 1879 | Juni–Juli 1879 | Koppie Allein 30.6,-27.95; Babanango 31.08,-28.38; Ulundi 31.43,-28.31
+
+= nile | 1882-1898 | 33,23,6 | 1882–98 Egypt and the Sudan | 1882–98 Ägypten und der Sudan
+H a 1882 | Garnet Wolseley | Garnet Wolseley | August–September 1882 | August–September 1882 | Ismailia 32.27,30.59; Kassassin 31.93,30.56; Tel el-Kebir 31.777,30.548; Zagazig 31.5,30.59; Cairo 31.24,30.05
+L a 1883-1885 | Forces of the Mahdi | Truppen des Mahdi | 1883–85 | 1883–85 | El Obeid 30.22,13.18; Omdurman 32.48,15.65; Khartoum 32.529,15.609
+H a 1884-1885 | Gordon relief expedition | Expedition zur Rettung Gordons | October 1884 – January 1885 | Oktober 1884 – Januar 1885 | Wadi Halfa 31.34,21.8; Dongola 30.48,19.18; Korti 31.55,18.1; Jakdul Wells 32.6,17.7; Abu Klea 33.2,17; Metemma 33.4,16.72; near Khartoum 32.5,15.68
+H a 1896-1898 | Herbert Kitchener | Herbert Kitchener | March 1896 – September 1898 | März 1896 – September 1898 | Wadi Halfa 31.34,21.8; Firket 30.6,20.93; Kerma 30.41,19.63; Dongola 30.48,19.18; Merowe 31.82,18.48; Abu Hamed 33.31,19.53; Berber 33.98,18.02; Atbara 33.98,17.68; Omdurman 32.49,15.755
+H a 1897-1898 | Desert railway | Wüstenbahn | 1897–98 | 1897–98 | Wadi Halfa 31.34,21.8; Station No. 6 32.6,20.75; Abu Hamed 33.31,19.53
+
+= boer | 1899-1902 | 27.5,-28.6,9 | 1899–1902 South African War | 1899–1902 Südafrikanischer Krieg
+R a 1899 | Piet Joubert | Piet Joubert | October 1899 | Oktober 1899 | Volksrust 29.88,-27.37; Newcastle 29.93,-27.76; Dundee 30.23,-28.17; Ladysmith 29.781,-28.56
+R a 1899 | Piet Cronjé | Piet Cronjé | October 1899 | Oktober 1899 | Lichtenburg 26.16,-26.15; Mafeking 25.644,-25.853
+H a 1899-1900 | Redvers Buller | Redvers Buller | November 1899 – June 1900 | November 1899 – Juni 1900 | Durban 31.029,-29.858; Pietermaritzburg 30.38,-29.6; Colenso 29.82,-28.73; Spion Kop 29.516,-28.65; Colenso 29.82,-28.73; Ladysmith 29.781,-28.56; Dundee 30.23,-28.17; Volksrust 29.88,-27.37
+H a 1900 | Lord Roberts | Lord Roberts | February–August 1900 | Februar–August 1900 | Cape Town 18.424,-33.92; Beaufort West 22.58,-32.35; De Aar 24.01,-30.65; Modder River 24.63,-29.04; Paardeberg 25.09,-28.98; Bloemfontein 26.21,-29.12; Kroonstad 27.23,-27.65; Johannesburg 28.05,-26.2; Pretoria 28.188,-25.747; Bergendal 30.0,-25.73; Komatipoort 31.95,-25.43
+H a 1900 | Relief of Mafeking | Entsatz von Mafeking | May 1900 | Mai 1900 | Kimberley 24.76,-28.74; Vryburg 24.73,-26.96; Mafeking 25.644,-25.853
+
+= windrush | 1948 | -40,37,2.4 | 1948 Empire Windrush | 1948 Empire Windrush
+W s 1948 | From the Caribbean to Tilbury | Aus der Karibik nach Tilbury | May–June 1948 | Mai–Juni 1948 | Port of Spain -61.53,10.65; off Grenada -62.5,12.5; Kingston -76.8,17.95; off Haiti -74.8,18.2; Windward Passage -74.1,20; Tampico -97.8,22.25; Gulf of Mexico -90,24; Havana -82.35,23.16; off Florida -79.6,26.5; Bermuda -64.8,32.29; mid-Atlantic -35,43; off the Lizard -5.6,49.6; off Dover 1.5,51.1; Tilbury .36,51.455
+
+= falklands | 1982 | -38,-15,1.6 | 1982 Falklands War | 1982 Falklandkrieg
+G s 1982 | Argentine landing | Argentinische Landung | 28 March – 2 April 1982 | 28. März – 2. April 1982 | Puerto Belgrano -62.1,-38.92; South Atlantic -59,-46; Stanley -57.8,-51.65
+H s 1982 | British task force | Britischer Flottenverband | April–May 1982 | April–Mai 1982 | Portsmouth -1.1,50.78; off Ushant -6.5,48.6; off Madeira -19,33; off Cape Verde -26,14; Ascension -14.45,-7.92; South Atlantic -35,-35; off South Georgia -42,-51; north of the Falklands -58,-50.6; San Carlos -59.05,-51.5
+H a 1982 | Commandos and Parachute Regiment | Commandos und Fallschirmjäger | May–June 1982 | Mai–Juni 1982 | San Carlos -59.05,-51.55; Teal Inlet -58.42,-51.57; Mount Kent -58.12,-51.67; Stanley -57.85,-51.692
+H a 1982 | 2 Para | 2. Fallschirmjägerbataillon | May 1982 | Mai 1982 | San Carlos -59.05,-51.55; Darwin -58.96,-51.81; Goose Green -58.97,-51.83
