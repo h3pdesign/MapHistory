@@ -20,9 +20,9 @@ INDEX,NOTES = 2048,64
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
 # k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire, y Khmer Empire and Thailand,
 # o Korea, j Japan, t shoguns, w Great Wall of China, ñ crash of 1929 and Great Depression,
-# ä history of the USA,
+# ä history of the USA, ö Canada,
 # ø modern China.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäø'
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöø'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -279,6 +279,29 @@ passing={(1846,'Andrew Kim Taegon, the first Korean priest'),(1869,'Great Northe
 for i,r in enumerate(events):
     if (r[0],r[9]) not in passing and 'ø' not in r[2] and r[0]>=1839 and r[3]!='x' and '9' not in r[2] and ('C' in r[2] or 119<=r[5]<=122.2 and 21.8<=r[6]<=26.5 or chinese.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'ø',*r[3:])
+# Canada: today's country in every age with its shores, see scripts/canada.py, events elsewhere that name it, and the journeys to its coasts and rivers.
+canadian=re.compile(r"\bCanad(?:a|ian)|\bQu[eé]bec|\bNewfoundland|\bNova Scotia|\bAcadia|\bNew France\b|Hudson[’']s Bay Company|\bKlondike|\bHalifax, Nova|\bVinland")
+to_canada={'vinland','cabot','cartier','cartier-2','frobisher','hudson','baffin','parry','ross-boothia','franklin','rae','mcclure','mackenzie','discovery','gjoa','sverdrup','st-roch'}
+canada=json.loads((root/'public/canada/map.json').read_text())
+def ring_of(numbers):
+    points=[]
+    for n in numbers:
+        line=canada['arcs'][n if n>=0 else ~n]
+        line=[(x/1000,y/1000) for x,y in zip(accumulate(line[::2]),accumulate(line[1::2]))]
+        points+=(line if n>=0 else line[::-1])[bool(points):]
+    return points
+# Provinces and territories have the tints 0 and 4. The neighbours keep their own shores.
+home,abroad=[],[]
+for state,_,rings,_,last in canada['shapes']:
+    if last==canada['shapes'][-1][4]:(home if canada['states'][state][4] in (0,4) else abroad).extend(map(ring_of,rings))
+def beside(x,y,ring):
+    return any((x-a-(t:=max(0,min(1,((x-a)*(c-a)+(y-b)*(d-b))/((c-a)**2+(d-b)**2 or 1))))*(c-a))**2+(y-b-t*(d-b))**2<.04 for (a,b),(c,d) in zip(ring,ring[1:]))
+def in_canada(x,y):
+    if not (-142<x<-50 and 41<y<84):return False
+    return sum(inside(x,y,r) for r in home)%2==1 or not any(inside(x,y,r) for r in abroad) and any(beside(x,y,r) for r in home)
+for i,r in enumerate(events):
+    if 'ö' not in r[2] and (r[15] in to_canada or r[3]!='x' and (in_canada(r[5],r[6]) or canadian.search(r[9]+' '+r[11]))):
+        events[i]=(*r[:2],r[2]+'ö',*r[3:])
 # The United States: events of all themes within today's borders, see scripts/usa.py, and events elsewhere that name the country or its forces.
 american=re.compile(r"\bUnited States|\bAmericans?\b(?! Museum)|\bUSS?\b|\bU\.S\.")
 # Named only in passing.

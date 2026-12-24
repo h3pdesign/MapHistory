@@ -121,9 +121,9 @@ function seaMesh(rings,spokes){
 }
 
 // Flags on one sheet. Before 1801 the Union Jack had no red saltire.
-export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13}
+export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13,russian:14,ottoman:15}
 function flagSheet(){
-  const canvas=document.createElement('canvas');canvas.width=768;canvas.height=853
+  const canvas=document.createElement('canvas');canvas.width=768;canvas.height=1026
   const c=canvas.getContext('2d'),W=256,H=170
   const cell=(i,draw)=>{c.save();c.beginPath();c.rect(i%3*W,Math.floor(i/3)*(H+1),W,H);c.clip();c.translate(i%3*W,Math.floor(i/3)*(H+1));draw();c.restore()}
   const fill=(colour,...r)=>{c.fillStyle=colour;c.fillRect(...r)}
@@ -148,6 +148,9 @@ function flagSheet(){
   cell(12,()=>fill(red,0,0,W,H))
   // Kingdom of Italy under Napoleon
   cell(13,()=>{fill(red,0,0,W,H);c.fillStyle=white;c.beginPath();c.moveTo(W/2,0);c.lineTo(W,H/2);c.lineTo(W/2,H);c.lineTo(0,H/2);c.fill();fill('#2c7a45',W/4,H/4,W/2,H/2)})
+  cell(14,()=>{fill(white,0,0,W,H);line('#2a4f9c',28,0,0,W,H);line('#2a4f9c',28,W,0,0,H)})
+  cell(15,()=>{fill(red,0,0,W,H);for(const [x,r,colour] of [[W*.42,46,white],[W*.42+16,37,red]]){c.fillStyle=colour;c.beginPath();c.arc(x,H/2,r,0,7);c.fill()}
+    c.fillStyle=white;c.beginPath();for(let k=0;k<16;k++){const a=k*Math.PI/8,r=k%2?9:22;c.lineTo(W*.66+Math.cos(a)*r,H/2+Math.sin(a)*r)}c.fill()})
   const texture=new T.CanvasTexture(canvas)
   texture.colorSpace=T.SRGBColorSpace
   return texture
@@ -179,7 +182,7 @@ varying vec2 vUv2;varying vec3 vWorld,vN;varying float vCell;uniform sampler2D u
 ${common}
 void main(){
   vec2 cell=vec2(mod(vCell,3.),floor(vCell/3.));
-  vec3 c=texture2D(uSheet,vec2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))*.2)).rgb;
+  vec3 c=texture2D(uSheet,vec2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))/6.)).rgb;
   float d=dot(normalize(vN),uSun);
   c*=uSunColour*(.16+.3*abs(d))+uHorizon*.45+uZenith*.2;
   gl_FragColor=vec4(inHaze(c,vWorld),1.);
@@ -458,7 +461,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
       const at=fleet.at(ship.blast-.002)[i],[x,z]=world(at.x,at.y)
       if(!jumped&&lastT<ship.blast)ship.boom=clock
       if(!jumped&&lastT<ship.blast)explode({i,x,z},clock,true)
-      else if(jumped&&t<ship.blast+.35){explode({i,x,z},clock-9,false);ship.boom=-1e6}
+      else if(jumped){ship.boom=-1e6;if(t<ship.blast+.35)explode({i,x,z},clock-9,false)}
       const glare=1.2*Math.exp(-(clock-(ship.boom??-1e6))*2.2)
       if(glare>.001){u.uFlash.value=glare;u.uFlashAt.value.set(x,z,6000)}
       seen=fleet.at(t)

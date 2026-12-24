@@ -185,6 +185,44 @@ final class RemoteTests: XCTestCase {
         }
     }
 
+    /// The card of the Bismarck plays the hunt by day and hour, on the map of its region.
+    func testHunt() {
+        let app=launch("history",["-find","Suffolk sights"])
+        let row=app.buttons.matching(NSPredicate(format:"label CONTAINS 'Bismarck' AND label CONTAINS '1941 CE'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout:15),app.buttons.allElementsBoundByIndex.map(\.label).joined(separator:"|"))
+        focus(row,.down,in:app)
+        remote.press(.select)
+        let hunt=app.buttons["Follow the hunt"]
+        XCTAssertTrue(hunt.waitForExistence(timeout:10))
+        remote.press(.right)
+        focus(hunt,.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout:20))
+        XCTAssertTrue(app.staticTexts["1 / 16"].exists)
+        remote.press(.playPause)
+        XCTAssertTrue(app.buttons["Back to the timeline"].exists)
+        snapshot("Hunt")
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["Back to the timeline"].waitForNonExistence(timeout:10))
+    }
+
+    /// The siege of Dybbøl plays step by step from the panel of its map.
+    func testSiege() {
+        let app=launch("history",["-region","6"])
+        let map=app.buttons["Map"]
+        XCTAssertTrue(map.waitForExistence(timeout:15))
+        focus(map,.right,in:app)
+        remote.press(.select)
+        let second=app.buttons["17 Apr"]
+        XCTAssertTrue(second.waitForExistence(timeout:20))
+        for _ in 0..<12 {remote.press(.down)}
+        focus(second,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Third parallel'")).firstMatch.waitForExistence(timeout:10))
+        sleep(3)
+        snapshot("Siege")
+    }
+
     func testTrafalgar() {
         let app=launch("battles/trafalgar")
         remote.press(.playPause)
