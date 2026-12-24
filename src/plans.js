@@ -15,6 +15,8 @@ export const cities=[
   {id:'paris',name:['Paris','Paris'],old:[360,'Lutetia','Lutetia'],view:[2.342,48.857,2300],box:[2.245,48.81,2.42,48.905],span:[-40,2026],usual:1789},
   {id:'berlin',name:['Berlin','Berlin'],old:[1709,'Berlin and Cölln','Berlin und Cölln'],view:[13.398,52.516,2300],box:[13.27,52.465,13.48,52.565],span:[1237,2026],usual:1800},
   {id:'hamburg',name:['Hamburg','Hamburg'],view:[9.991,53.55,2600],box:[9.91,53.515,10.07,53.6],span:[820,2026],usual:1750},
+  {id:'athens',name:['Athens','Athen'],view:[23.725,37.9735,2300],box:[23.615,37.92,23.75,37.995],span:[-800,600],usual:-410},
+  {id:'sparta',name:['Sparta','Sparta'],view:[22.4305,37.079,1900],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:-200},
   {id:'babylon',name:['Babylon','Babylon'],view:[44.426,32.541,1700],box:[44.4,32.51,44.46,32.58],span:[-1894,100],usual:-540}
 ]
 const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
