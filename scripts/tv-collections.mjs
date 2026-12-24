@@ -241,8 +241,8 @@ for(const {id} of battles){
       const [code,leader,strength,losses,scope,fate]=records[name],loss=sea&&scope?scope:losses
       return {...ship?.(i),fate:fate&&say(fate),army,type,kind:say(type),name:say(name),path,until:until??13,code,leader:say(leader||'—'),strength,
         square:square?[square[0]??7,square[1]??11]:null,scope:!sea&&scope?say(scope):null,
-        loss:sea?losses:Array.isArray(loss)?loss.reduce((a,b)=>a+b):typeof loss==='number'?loss:null,
-        lossText:typeof loss==='string'?say(loss):null,losses:Array.isArray(loss)?loss:null,
+        loss:sea?(typeof losses==="number"?losses:null):Array.isArray(loss)?loss.reduce((a,b)=>a+b):typeof loss==='number'?loss:null,
+        lossText:typeof (sea?losses:loss)==="string"?say(sea?losses:loss):null,losses:Array.isArray(loss)?loss:null,
         areas:Object.keys(sectors).filter(area=>sectors[area].includes(name)).map(say)}
     }),
     places:data.places.map(([x,y,name],i)=>({x,y,name:say(name),drop:data.labelOffsets?.[i]??0})),

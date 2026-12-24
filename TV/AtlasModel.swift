@@ -134,7 +134,7 @@ final class AtlasModel {
     private func tune() {
         if let trip=tour?.route.expedition {Music.shared.set(.init(area:trip.kind=="polar" ? "a":"x",from:trip.year,to:trip.year))}
         else if discovery {Music.shared.set(.init(area:"x",from:1768,to:1790))}
-        else {Music.shared.set(.init(area:area,from:selected?.year ?? span.0,to:selected?.year ?? span.1))}
+        else if !scope.isEmpty {Music.shared.set(.init(area:area,from:selected?.year ?? span.0,to:selected?.year ?? span.1))}
     }
     /// Move or resize the visible years, measured on the strip that shows them.
     func shift(_ by:Double=0,zoom:Double=1) {
