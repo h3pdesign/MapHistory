@@ -17,7 +17,7 @@ p|1|-2560|||Pyramid of Henutsen|Pyramide der Henutsen|square:31.13620,29.97788
 x|2|-2560|||Boat pits|Bootsgruben|osm:مراكب الشمس@31.13567,29.97976+osm:مراكب الشمس@31.13569,29.97863
 x|3|-2560|||Boat pit|Bootsgrube|at:31.13600,29.97811
 n|2|-2560|||Tomb of Hemiunu|Grab des Hemiunu|at:31.12994,29.97937
-n|2|-2550|||Tomb of Duaenre|Grab des Duaenre|at:31.13200,29.97839
+n|2|-2490||~|Tomb of Duaenre|Grab des Duaenre|at:31.13200,29.97839
 n|3|-2380|||Tomb of Seshemnefer III|Grab des Seschemnofer III.|at:31.13198,29.97992
 n|3|-2400|||Tomb of Penmeru|Grab des Penmeru|at:31.13189,29.98069
 j|1|-2560|||Western Cemetery|Westfriedhof|l:31.13070,29.97940

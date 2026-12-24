@@ -107,7 +107,7 @@ n|2|-1140|||Ramesses V and VI (KV 9)|Ramses V. und VI. (KV 9)|l:32.60133,25.7403
 n|3|-1130|||Ramesses VII (KV 1)|Ramses VII. (KV 1)|l:32.60196,25.74244
 n|3|-1110|||Ramesses IX (KV 6)|Ramses IX. (KV 6)|l:32.60185,25.74054
 n|3|-1370|||Yuya and Tjuyu (KV 46)|Juja und Tuja (KV 46)|l:32.60210,25.74005
-n|3|-1323|||Ay (WV 23)|Eje (WV 23)|l:32.59208,25.74151
+n|3|-1319||~|Ay (WV 23)|Eje (WV 23)|l:32.59208,25.74151
 # Valley of the Queens
 n|1|-1255|||Nefertari (QV 66)|Nefertari (QV 66)|l:32.59274,25.72794
 n|3|-1165|||Prince Amenherkhepshef (QV 55)|Prinz Amunherchepeschef (QV 55)|l:32.59195,25.72768
