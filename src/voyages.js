@@ -1,7 +1,7 @@
 // Campaigns that play by day and hour. scripts/campaigns.py writes their times to public/days.
 
 // Events of History of the World whose cards offer to play such a campaign, in the region that shows it.
-const voyages=[
+export const voyages=[
   {file:'ww2',id:'bismarck',area:'2',year:1941,words:/Bismarck\b(?! Sea)|Battle of the Denmark Strait/,label:['Follow the hunt','Die Jagd verfolgen']},
   {file:'empire',id:'titanic',area:'e',year:1912,words:/Titanic|Carpathia\b/,label:['Follow the voyage','Die Fahrt verfolgen']}
 ]

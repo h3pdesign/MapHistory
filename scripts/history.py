@@ -20,8 +20,8 @@ INDEX,NOTES = 2048,64
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
 # k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire, y Khmer Empire and Thailand,
 # o Korea, j Japan, t shoguns, w Great Wall of China, ñ crash of 1929 and Great Depression,
-# ä history of the USA, ç Cold War.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäç'
+# ä history of the USA, ö Canada, ç Cold War.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöç'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -272,6 +272,29 @@ held=realm('siam')
 for i,r in enumerate(events):
     if 'y' not in r[2] and r[3]!='x' and '9' not in r[2] and (siamese.search(r[9]+' '+r[11]) or r[0]>=50 and held(r[0],r[5],r[6])):
         events[i]=(*r[:2],r[2]+'y',*r[3:])
+# Canada: today's country in every age with its shores, see scripts/canada.py, events elsewhere that name it, and the journeys to its coasts and rivers.
+canadian=re.compile(r"\bCanad(?:a|ian)|\bQu[eé]bec|\bNewfoundland|\bNova Scotia|\bAcadia|\bNew France\b|Hudson[’']s Bay Company|\bKlondike|\bHalifax, Nova|\bVinland")
+to_canada={'vinland','cabot','cartier','cartier-2','frobisher','hudson','baffin','parry','ross-boothia','franklin','rae','mcclure','mackenzie','discovery','gjoa','sverdrup','st-roch'}
+canada=json.loads((root/'public/canada/map.json').read_text())
+def ring_of(numbers):
+    points=[]
+    for n in numbers:
+        line=canada['arcs'][n if n>=0 else ~n]
+        line=[(x/1000,y/1000) for x,y in zip(accumulate(line[::2]),accumulate(line[1::2]))]
+        points+=(line if n>=0 else line[::-1])[bool(points):]
+    return points
+# Provinces and territories have the tints 0 and 4. The neighbours keep their own shores.
+home,abroad=[],[]
+for state,_,rings,_,last in canada['shapes']:
+    if last==canada['shapes'][-1][4]:(home if canada['states'][state][4] in (0,4) else abroad).extend(map(ring_of,rings))
+def beside(x,y,ring):
+    return any((x-a-(t:=max(0,min(1,((x-a)*(c-a)+(y-b)*(d-b))/((c-a)**2+(d-b)**2 or 1))))*(c-a))**2+(y-b-t*(d-b))**2<.04 for (a,b),(c,d) in zip(ring,ring[1:]))
+def in_canada(x,y):
+    if not (-142<x<-50 and 41<y<84):return False
+    return sum(inside(x,y,r) for r in home)%2==1 or not any(inside(x,y,r) for r in abroad) and any(beside(x,y,r) for r in home)
+for i,r in enumerate(events):
+    if 'ö' not in r[2] and (r[15] in to_canada or r[3]!='x' and (in_canada(r[5],r[6]) or canadian.search(r[9]+' '+r[11]))):
+        events[i]=(*r[:2],r[2]+'ö',*r[3:])
 # The United States: events of all themes within today's borders, see scripts/usa.py, and events elsewhere that name the country or its forces.
 american=re.compile(r"\bUnited States|\bAmericans?\b(?! Museum)|\bUSS?\b|\bU\.S\.")
 # Named only in passing.
@@ -292,7 +315,7 @@ for i,r in enumerate(events):
         events[i]=(*r[:2],r[2]+'ñ',*r[3:])
 # The Cold War in all themes: events anywhere of 1945 to 1991 that name the blocs, their leaders, weapons or wars.
 cold=re.compile(r"\bSoviet|\bNATO\b|\bWarsaw Pact|[Cc]ommunis|\bCIA\b|\bCold War|\bBerlin Wall|\bWest Berlin|\bVietnam|\bViet Minh|\bNorth Korea|\bKhrushchev|\bGorbachev|\bKhmer Rouge|\bEast German|\b[Nn]uclear (?:war|weapon|bomb|missile|test)|[Aa]tomic bomb|[Hh]ydrogen bomb|\bMarshall Plan|\bUN troops|\bInchon|\bSolidarity\b")
-colder={'The Yalta Conference','Liberation and the 38th parallel','Jeju uprising','Republic of Korea','The Pusan Perimeter','Landing at Incheon','Chosin Reservoir','Evacuation of Hungnam','Armistice at Panmunjom','Mao proclaims the People’s Republic of China','Two German states founded','The inner German border is sealed','Nationalisation of the Suez Canal Company','British and French land in the Suez crisis','Kennedy in Berlin','Willy Brandt in Erfurt','Brandt kneels in Warsaw','The Carnation Revolution','Helsinki Final Act','Protest against new missiles','The Chernobyl disaster','The Baltic Way','Seventy thousand march in Leipzig','The army crushes the protests on Tiananmen Square','First free elections in the GDR','German reunification','Truman Doctrine','Cuban Missile Crisis','Bay of Pigs invasion','Senator McCarthy is censured','Explorer 1, the first US satellite','First American in space','Apollo 11 lands on the Moon','US combat troops land in Vietnam','Shots at Kent State University','Fall of Saigon','INF Treaty','Trinity, the first atomic bomb'}
+colder={'The DEW Line across the Arctic','Canadians hold Kapyong in Korea','Canada wins the Summit Series','The Yalta Conference','Liberation and the 38th parallel','Jeju uprising','Republic of Korea','The Pusan Perimeter','Landing at Incheon','Chosin Reservoir','Evacuation of Hungnam','Armistice at Panmunjom','Mao proclaims the People’s Republic of China','Two German states founded','The inner German border is sealed','Nationalisation of the Suez Canal Company','British and French land in the Suez crisis','Kennedy in Berlin','Willy Brandt in Erfurt','Brandt kneels in Warsaw','The Carnation Revolution','Helsinki Final Act','Protest against new missiles','The Chernobyl disaster','The Baltic Way','Seventy thousand march in Leipzig','The army crushes the protests on Tiananmen Square','First free elections in the GDR','German reunification','Truman Doctrine','Cuban Missile Crisis','Bay of Pigs invasion','Senator McCarthy is censured','Explorer 1, the first US satellite','First American in space','Apollo 11 lands on the Moon','US combat troops land in Vietnam','Shots at Kent State University','Fall of Saigon','INF Treaty','Trinity, the first atomic bomb'}
 passing={'The Soviet station Mirny','Vostok station','Egyptian missiles sink the Eilat','First surface ship at the North Pole','French agents sink the Rainbow Warrior','Battle of the Paracel Islands','Battle of Johnson South Reef','The prison S-21','Summer Olympics in Seoul'} # name the blocs only in passing
 for i,r in enumerate(events):
     if r[9] in passing or not 1945<=r[0]<=1991:continue

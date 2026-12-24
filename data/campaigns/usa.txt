@@ -13,6 +13,8 @@ side F | #7a3f8f | African Americans | Afroamerikaner
 + empire/virginia
 + expansion/north
 + expansion/netherland
++ canada/jolliet
++ canada/louisbourg1745
 = wagonroad | 1730-1810 | -81,37.8,9 | 1730–1810 Roads over the mountains | 1730–1810 Wege über die Berge
 T j 1730-1775 | Great Wagon Road to the Carolinas | Große Wagenstraße in die Carolinas | from about 1730 | ab etwa 1730 | Philadelphia -75.16,39.95; Lancaster -76.31,40.04; York -76.73,39.96; Winchester -78.16,39.19; Staunton -79.07,38.15; Roanoke -79.94,37.27; Salem -80.24,36.09; Salisbury -80.47,35.67; Camden -80.61,34.25; Augusta -81.97,33.47
 T j 1775-1810 | Wilderness Road to Kentucky | Wilderness Road nach Kentucky | from 1775 | ab 1775 | Long Island of the Holston -82.56,36.53; Cumberland Gap -83.68,36.6; Pineville -83.69,36.76; London -84.08,37.13; Boonesborough -84.27,37.9; Lexington -84.5,38.05; Louisville -85.76,38.25
@@ -44,7 +46,8 @@ F j | From Kentucky over the Ohio to Lake Erie | Von Kentucky über den Ohio zum
 F j | From Missouri through Illinois to Detroit | Von Missouri durch Illinois nach Detroit | about 1830–1865 | etwa 1830–1865 | Hannibal -91.36,39.71; Quincy -91.41,39.94; Galesburg -90.37,40.95; Princeton -89.46,41.37; Chicago -87.63,41.88; Battle Creek -85.18,42.32; Detroit -83.05,42.33; Chatham -82.18,42.4
 F s | Hidden on ships to New England | Auf Schiffen versteckt nach Neuengland | about 1830–1861 | etwa 1830–1861 | Norfolk -76.29,36.86; Philadelphia -75.14,39.95; New York -74.02,40.7; New Bedford -70.92,41.63; Boston -71.05,42.36
 F j | To freedom in Mexico | In die Freiheit nach Mexiko | about 1830–1865 | etwa 1830–1865 | San Antonio -98.49,29.42; Laredo -99.5,27.51; Monterrey -100.31,25.67
-+ empire/canada1812
++ canada/war1812
++ canada/war1812montreal
 = sea1812 | 1812-1814 | -60,8,1.4 | 1812–14 War at sea | 1812–14 Krieg auf See
 A s 1812 | USS Constitution against Guerriere | USS Constitution gegen Guerriere | Aug 1812 | Aug. 1812 | Boston -71.0,42.35; off Nova Scotia -64,43.5; Guerriere -55.8,41.7; Boston -71.0,42.35
 A s 1812-1814 | USS Essex to the Pacific | USS Essex im Pazifik | Oct 1812–March 1814 | Okt. 1812–März 1814 | Delaware Bay -75.0,38.8; Fernando de Noronha -32.4,-3.85; Santa Catarina -48.4,-27.5; Cape Horn -67.3,-56.4; Valparaíso -71.65,-33.0; Galápagos -90.5,-0.7; Nuku Hiva -140.1,-8.95; Valparaíso -71.65,-33.0
@@ -129,6 +132,7 @@ S s | Cervera’s squadron to Santiago | Cerveras Geschwader nach Santiago | Apr
 A s | Round South America to San Francisco | Um Südamerika nach San Francisco | Dec 1907–May 1908 | Dez. 1907–Mai 1908 | Hampton Roads -76.2,36.95; Port of Spain -61.6,10.65; Rio de Janeiro -43.1,-23.0; Punta Arenas -70.85,-53.2; Callao -77.2,-12.05; Magdalena Bay -112.1,24.5; San Francisco -122.55,37.78
 A s | Across the Pacific | Über den Pazifik | July–Nov 1908 | Juli–Nov. 1908 | San Francisco -122.55,37.78; Honolulu -157.87,21.28; Auckland -185.2,-36.8; Sydney -208.7,-33.85; Melbourne -215.1,-37.95; Albany -242.1,-35.05; Manila -239.15,14.55; Yokohama -220.3,35.4; Manila -239.15,14.55
 A s | Home through the Suez Canal | Heimfahrt durch den Suezkanal | Dec 1908–Feb 1909 | Dez. 1908–Feb. 1909 | Manila 120.85,14.55; Colombo 79.8,6.95; Suez 32.55,29.9; Port Said 32.35,31.3; Gibraltar -5.4,36.1; Hampton Roads -76.2,36.95
++ canada/klondike | S=T
 + ww1/west1918
 = migration | 1910-1970 | -92,37.5,4.8 | 1910–70 Great Migration | 1910–70 Große Wanderung
 F j | From the coast to the north-east | Von der Küste in den Nordosten | 1910–1970 | 1910–1970 | Savannah -81.09,32.08; Charleston -79.94,32.78; Richmond -77.44,37.54; Washington -77.01,38.9; Baltimore -76.61,39.29; Philadelphia -75.16,39.95; New York -73.95,40.81; Boston -71.06,42.36
