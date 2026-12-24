@@ -23,7 +23,7 @@ export const cities=[
   {id:'hamburg',region:'north',name:['Hamburg','Hamburg'],view:[9.991,53.55,2600],box:[9.91,53.515,10.07,53.6],span:[820,2026],usual:1750},
   {id:'beijing',region:'east',name:['Beijing','Peking'],old:[[1153,'Nanjing of the Liao','Nanjing der Liao'],[1215,'Zhongdu','Zhongdu'],[1267,'Yanjing','Yanjing'],[1369,'Dadu','Dadu'],[1403,'Beiping','Beiping']],view:[116.388,39.916,2300],box:[116.29,39.84,116.47,40],span:[938,2026],usual:1750},
   {id:'athens',region:'greece',name:['Athens','Athen'],view:[23.725,37.9735,2300],box:[23.615,37.92,23.75,37.995],span:[-800,600],usual:-410},
-  {id:'sparta',region:'greece',name:['Sparta','Sparta'],view:[22.4305,37.079,1900],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:-200}
+  {id:'sparta',region:'greece',name:['Sparta','Sparta'],view:[22.4285,37.079,2600],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:250}
 ]
 const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
 const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7186',shore:'#174a5a',stone:'#5d4034',rail:'#4b4f58'}
