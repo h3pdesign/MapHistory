@@ -1,3 +1,5 @@
+import {language} from './i18n.js'
+import {trail,writeAlong} from './routeLabels.js'
 import {begin,free,tappable,read,shape,strength,vectors,town,write} from './vectorMap.js'
 
 // Ancient regions as shapes and labels: the flood plain, rivers, sites and the ground plans of
@@ -7,6 +9,8 @@ import {begin,free,tappable,read,shape,strength,vectors,town,write} from './vect
 // river courses), roads (1/2000°, close 1/20000°), trails and
 // causeways (surviving roads, same units), ramparts (long walls, same units), realm (extent of a state,
 // 0 for the main one and 1 for a neighbour, then one ring, units of the lakes), and close up walls and marks (1/1000000°).
+// A map with `ways` knows its roads and causeways by name: each line then starts with the number of its way. See
+// network() in scripts/americas.py for what a way holds.
 const ink={plain:'#6f9440',edge:'#4d6b2c',water:'#2c7186',shore:'#174a5a',text:'#33211a',region:'#6b3f20',halo:'#fbf5e4',wall:'#5d4034',canal:'#2f7f95',road:'#7a3b22',realm:'#c98a4a',edgeOfRealm:'#8c2f1c',neighbour:'#7d8f9a'}
 const fills={p:'#e0b04c',t:'#b9543a',n:'#8a6b4a',x:'#ad9268',c:'#fbf5e4',f:'#5d4034',q:'#7d7a74',h:'#2c7186',o:'#6f9440',z:'#e0b04c',b:'#8d5c7c'}
 // Kinds: c city, t temple, n cemetery, p pyramid, z ziggurat, b palace, f fortress, q quarry,
@@ -18,29 +22,43 @@ const model=['Calculated over the terrain between known places, not surveyed','�
 const known=Object.fromEntries(Object.entries({
   mesopotamia:{roads:[['Main road of Mesopotamia','Hauptstraße Mesopotamiens'],model]},
   china:{roads:[['Main road of the Qin and Han empires','Hauptstraße der Qin- und Han-Zeit'],model]},
-  inca:{roads:[['Inca road, modelled course','Inkastraße, berechneter Verlauf'],model],trails:[['Qhapaq Ñan, the Inca road','Qhapaq Ñan, die Inkastraße'],['Surviving section','Erhaltener Abschnitt']]},
-  maya:{causeways:[['Maya causeway (sacbe)','Dammstraße der Maya (Sacbé)']]},
-  aztec:{causeways:[['Aztec causeway','Dammweg der Azteken']]}
+  inca:{trails:[['Qhapaq Ñan, the Inca road','Qhapaq Ñan, die Inkastraße'],['Surviving section','Erhaltener Abschnitt']]}
 }).map(([folder,layers])=>[folder,Object.entries(layers).map(([layer,[names,text]])=>[layer,{names,text,colour:ink.road}])]))
+
+// How the course of a named road is known.
+const courses={
+  m:['The drawn course is a model, the easiest way on foot between known places. It is not surveyed.','Der gezeichnete Verlauf ist ein Modell, der leichteste Fußweg zwischen bekannten Orten. Er ist nicht vermessen.'],
+  a:['The drawn course is approximate.','Der gezeichnete Verlauf ist ungefähr.'],
+  s:['The course follows the path mapped in OpenStreetMap.','Der Verlauf folgt dem in OpenStreetMap kartierten Pfad.']
+}
+export function aboutWay([en,de,short,kurz,when,wann,fact,wissen,course,long]){
+  const about=long?[`About ${long.toLocaleString('en')} km along the drawn line.`,`Etwa ${long.toLocaleString('de')} km entlang der gezeichneten Linie.`]:['','']
+  return {names:[en,de],dates:when?[when,wann]:undefined,label:[short,kurz],course,kind:'o',colour:ink.road,
+    text:[fact,wissen].map((words,i)=>[words,about[i],courses[course][i]].filter(Boolean).join(' '))}
+}
 
 const inside=([w,s,e,n],{points:[x,y]})=>x>w&&x<e&&y>s&&y<n
 
 export function siteMap(draw,folder){
   const at=[0,0,0]
   let map,detail,loading,wanted=false
+  // Lines of the named roads, together by road.
+  const named=(data,k)=>map.ways.map((about,i)=>({about,...Object.fromEntries(['roads','causeways'].map(layer=>[layer,(data[layer]||[]).filter(r=>r[0]===i).map(r=>shape(r.slice(1),2000*k))]))}))
   // The units are ten times finer in the close view.
   const layers=(data,k)=>Object.fromEntries([['flood',1000],['lakes',1000],['river',2000],['canals',2000],['channels',2000],['roads',2000],['trails',2000],['causeways',2000],['ramparts',2000]]
-    .map(([name,unit])=>[name,(data[name]||[]).map(r=>shape(r,unit*k))]).concat([['realm',[0,1].map(kind=>({kind,rings:(data.realm||[]).filter(r=>r[0]===kind).map(r=>shape(r.slice(1),1000*k))}))]]))
+    .map(([name,unit])=>[name,(map.ways&&(name==='roads'||name==='causeways')?[]:data[name]||[]).map(r=>shape(r,unit*k))]).concat([['realm',[0,1].map(kind=>({kind,rings:(data.realm||[]).filter(r=>r[0]===kind).map(r=>shape(r.slice(1),1000*k))}))]]))
   function load(){
     return loading??=read(folder+'/map').then(data=>{
-      map={
+      map={ways:data.ways?.map(aboutWay)}
+      if(map.ways)map.named=named(data,1)
+      Object.assign(map,{
         // A map with many places can show them earlier.
         steps:data.steps||steps,
         ...layers(data,1),
         places:data.places.map(([rank,lon,lat,name,other,kind])=>({rank,name,other,kind,points:[lon,lat]})),
         regions:data.regions.map(([rank,lon,lat,name,other])=>({rank,name:name.toUpperCase(),other,points:[lon,lat]}))
-      }
-    }).catch(error=>{loading=null;throw error})
+      })
+    }).catch(error=>{map=loading=null;throw error})
   }
   // The site that a single building belongs to.
   function whole(lon,lat,name){
@@ -56,7 +74,7 @@ export function siteMap(draw,folder){
     wanted=true
     read(folder+'/detail').then(data=>{
       detail={
-        ...layers(data,10),
+        ...layers(data,10),named:map.ways&&named(data,10),
         marks:data.marks.map(([kind,rings])=>({kind,rings:rings.map(r=>shape(r,1e6))})),walls:data.walls.map(w=>shape(w,1e6)),
         labels:data.labels.map(([rank,lon,lat,name,kind,half])=>({rank,name,kind,half,points:[lon,lat],part:whole(lon,lat,name)}))
       }
@@ -98,6 +116,23 @@ export function siteMap(draw,folder){
     if(size>25)lines(from.channels,ink.canal,Math.min(3,1+size/250),[8,4])
     area(from.river,ink.water,size>300?ink.shore:ink.water,size>300?1:1.5,solid)
     for(const [layer,about] of known[folder]||[])if(size>(layer==='causeways'?25:10))tappable(view,about,{lines:from[layer],quiet:true})
+    if(from.named){
+      const roads=[],causeways=[],rough=[]
+      for(const way of from.named){
+        const near=way.roads.concat(size>25?way.causeways:[]).filter(seen)
+        if(!near.length||size<=10)continue
+        tappable(view,way.about,{lines:near})
+        const into=way.about.course==='m'?roads:way.about.course==='a'?rough:causeways
+        into.push(...near)
+      }
+      lines(roads,ink.halo,Math.min(4,2.6+size/200))
+      lines(roads,ink.road,Math.min(2.4,1.3+size/200),[7,3.5])
+      const wide=Math.min(5,2.6+size/200)
+      lines(causeways.concat(rough),ink.wall,wide)
+      lines(causeways,ink.halo,wide*.5)
+      // Gaps in the light middle tell the approximate courses from the mapped ones.
+      lines(rough,ink.halo,wide*.5,[9,5])
+    }
     if(size>10)lines(from.roads,ink.road,Math.min(2,.7+size/200),[6,4])
     if(size>10){lines(from.trails,ink.halo,Math.min(4.5,1.8+size/150));lines(from.trails,ink.edgeOfRealm,Math.min(2.6,.9+size/150))}
     if(size>25){lines(from.causeways,ink.wall,Math.min(4.5,1.6+size/400));lines(from.causeways,ink.halo,Math.min(3,.8+size/500))}
@@ -136,7 +171,7 @@ export function siteMap(draw,folder){
   }
   function places(ctx,view,boxes=[]){
     if(!map)return
-    const {size,place}=begin(ctx,view),{globe,w,h}=view,taken=boxes
+    const {size,seen,place}=begin(ctx,view),{globe,w,h}=view,taken=boxes
     const spot=(p,edge)=>{
       place(vectors(p,globe),0,at)
       return at[2]>.05&&at[0]>edge&&at[0]<w-edge&&at[1]>edge&&at[1]<h-edge
@@ -194,6 +229,11 @@ export function siteMap(draw,folder){
       taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
       symbol(ctx,p.kind,x,y,r)
       if(named<160)tag(p,x,y,r,[13.5,12.5,12,11.5,11][p.rank],p.rank?500:700,mark)
+    }
+    // Names along the roads come after the towns, where there is room.
+    if(map.named&&size>14&&size<monuments[0])for(const way of (size>45&&detail||map).named){
+      const near=way.roads.concat(size>25?way.causeways:[]).filter(seen)
+      if(near.length)writeAlong(ctx,view,taken,trail(near,place,globe,size),way.about,{text:way.about.label[Number(language==='de')],colour:ink.road,halo:ink.halo,type:size>60?11:10})
     }
     if(detail&&size>monuments[0])for(const p of detail.labels){
       if(size<monuments[p.rank]||named>=160||!spot(p,4))continue

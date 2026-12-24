@@ -1,0 +1,17 @@
+# Tyre under the Fatimids and the Franks. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape | English note | German note
+g|9|||~|-||poly:35.19172,33.27245 35.19139,33.27324 35.19164,33.27349 35.19207,33.27438 35.19203,33.27495 35.19174,33.27524 35.19173,33.27538 35.19209,33.27544 35.19225,33.27575 35.19329,33.27622 35.19455,33.27600 35.19454,33.27564 35.19487,33.27550 35.19493,33.27537 35.19461,33.27446 35.19514,33.27384 35.19553,33.27369 35.19572,33.27386 35.19640,33.27364 35.19688,33.27386 35.19754,33.27395 35.19886,33.27390 35.19920,33.27000 35.19922,33.26772 35.19911,33.26767 35.19871,33.26780 35.19811,33.26780 35.19734,33.26799 35.19652,33.26795 35.19577,33.26772 35.19406,33.26784 35.19369,33.26779 35.19281,33.26717 35.19184,33.26698 35.19162,33.26729 35.19191,33.26743 35.19248,33.26858 35.19216,33.26890 35.19216,33.26924 35.19235,33.26952 35.19232,33.26999 35.19191,33.27066 35.19165,33.27079 35.19149,33.27140 35.19139,33.27189
+w|1|||?|Sea walls|Seemauern|line:35.19493,33.27537 35.19440,33.27590 35.19329,33.27615 35.19235,33.27570 35.19215,33.27495 35.19217,33.27438 35.19150,33.27324 35.19182,33.27245 35.19150,33.27189 35.19160,33.27140 35.19176,33.27085 35.19242,33.26999 35.19245,33.26952 35.19227,33.26890 35.19258,33.26858 35.19205,33.26735+line:35.19281,33.26728 35.19369,33.26789 35.19577,33.26783 35.19734,33.26808 35.19911,33.26780
+w|0|||?|Land walls|Landmauern|line:35.19886,33.27390 35.19920,33.27000 35.19915,33.26775+line:35.19915,33.27390 35.19950,33.27000 35.19945,33.26770+line:35.19945,33.27380 35.19980,33.27000 35.19975,33.26750|Three walls with high towers closed the isthmus. Their exact course under the modern town is not known.|Drei Mauern mit hohen Türmen riegelten die Landenge ab. Ihr genauer Verlauf unter der heutigen Stadt ist nicht bekannt.
+x|1|||?|Land gate|Landtor|l:35.19935,33.27120
+f|1|||?|Castle|Burg|l:35.19830,33.27290
+h|0||||Northern harbour|Nordhafen|l:35.19600,33.27480
+x|2|||?|Chain of the harbour|Hafenkette|line:35.19690,33.27440 35.19690,33.27540
+h|2|||?|Southern harbour (silted up)|Südhafen (verlandet)|l:35.19500,33.26690
+t|0|1129||~|Cathedral of the Holy Cross|Heilig-Kreuz-Kathedrale|rect:35.19510,33.27035,70,26,95|Begun about 1129 and damaged by the earthquake of 1202. Three apses faced east. Columns of red granite from older buildings still lie there.|Um 1129 begonnen und beim Erdbeben von 1202 beschädigt. Drei Apsiden wiesen nach Osten. Rote Granitsäulen älterer Bauten liegen noch dort.
+j|0|1124||~|Venetian quarter|Viertel der Venezianer|l:35.19520,33.27180|Venice received a third of the city for its help in the siege of 1124.|Venedig erhielt für seine Hilfe bei der Belagerung von 1124 ein Drittel der Stadt.
+j|1|1187||?|Quarters of the Genoese and Pisans|Viertel der Genuesen und Pisaner|l:35.19400,33.27460
+x|2|||~|Ruins of the Roman street|Ruinen der römischen Straße|l:35.19570,33.26880
+s|1|||~|Ruins of the Roman hippodrome|Ruinen des römischen Hippodroms|circus:35.20950,33.26800,480,90,180
+x|1|||?|Aqueduct from Ras al-Ain|Aquädukt von Ras al-Ain|line:35.19980,33.27060 35.20500,33.27090 35.21300,33.27100
+j|1||||Isthmus (dam of Alexander)|Landenge (Damm Alexanders)|l:35.20350,33.27000

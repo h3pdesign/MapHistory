@@ -1,0 +1,28 @@
+# Tripoli: the Frankish port at al-Mina, the castle and the new Mamluk town. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape | English note | German note
+g|9||1289|~|-||poly:35.81900,34.44700 35.81350,34.44600 35.81344,34.44426 35.81266,34.44557 35.81167,34.44636 35.81025,34.44748 35.80843,34.44720 35.80759,34.44731 35.80690,34.44819 35.80729,34.44912 35.80696,34.45007 35.80594,34.45099 35.80516,34.45178 35.80576,34.45235 35.80623,34.45306 35.80690,34.45313 35.80703,34.45359 35.80789,34.45420 35.81011,34.45530 35.81150,34.45560 35.81328,34.45510 35.81422,34.45429 35.81822,34.45237 35.81942,34.45137 35.81990,34.45000
+w|0||1289|?|Land wall and moat|Landmauer mit Graben|line:35.81942,34.45137 35.81990,34.45000 35.81900,34.44700 35.81350,34.44590|The Mamluks razed the port city in 1289, and its walls are gone. The course drawn here only closes the headland.|Die Mamluken ließen die Hafenstadt 1289 schleifen, ihre Mauern sind verschwunden. Die Linie schließt hier nur die Halbinsel ab.
+j|0||1289|~|Tripoli, the port city|Tripolis, die Hafenstadt|l:35.81250,34.45080
+j|0|1290||~|al-Mina, harbour of the new town|al-Mina, Hafen der neuen Stadt|l:35.81250,34.45080
+h|1||||Harbour|Hafen|l:35.81600,34.45620
+j|1|1109|1289|?|Genoese quarter|Viertel der Genuesen|l:35.81500,34.44900
+t|1|1109|1289|?|Cathedral of the port city|Kathedrale der Hafenstadt|l:35.81000,34.45300
+f|0|1103|||Castle of Raymond of Saint-Gilles|Burg Raimunds von Saint-Gilles|osm:قلعة طرابلس|Raymond of Toulouse began it in 1103 on the hill he called Mount Pilgrim, to besiege the port. The Mamluks later rebuilt much of it.|Raimund von Toulouse begann sie 1103 auf dem Hügel, den er Pilgerberg nannte, um die Hafenstadt zu belagern. Die Mamluken bauten vieles um.
+j|0|1103|1288|~|Mont Pèlerin (Mount Pilgrim)|Mont Pèlerin (Pilgerberg)|l:35.84400,34.43230
+g|9|1110|1288|?|-||poly:35.84180,34.43380 35.84360,34.43340 35.84500,34.43480 35.84560,34.43620 35.84380,34.43640 35.84200,34.43540
+j|2|1110|1288|?|Frankish suburb|Fränkische Vorstadt|l:35.84330,34.43560
+g|9|1289||~|-||poly:35.83880,34.42950 35.84080,34.42930 35.84360,34.43160 35.84500,34.43400 35.84590,34.43500 35.84630,34.43680 35.84650,34.43840 35.84500,34.43900 35.84280,34.43800 35.84130,34.43640 35.84080,34.43420 35.83960,34.43200
+j|0|1289||~|New town of the Mamluks|Neue Stadt der Mamluken|l:35.84320,34.43700
+h|0||||Abu Ali (Kadisha)|Abu Ali (Kadischa)|way:35.84930,34.42850 35.84780,34.42930 35.84730,34.43030 35.84560,34.43140 35.84530,34.43250 35.84570,34.43350 35.84640,34.43480 35.84670,34.43680 35.84700,34.43950 35.84750,34.44250 35.84730,34.44700 35.84680,34.45300 35.84660,34.45650,18
+t|1|1110|1289|?|Church of St Mary of the Tower|Kirche St. Maria vom Turm|l:35.84233,34.43450
+t|0|1294|||Great Mosque|Große Moschee|osm:المسجد المنصوري الكبير|Finished in 1294. A portal and the tower are held to come from a Frankish church.|1294 vollendet. Ein Portal und der Turm sollen von einer fränkischen Kirche stammen.
+x|2|1326||~|al-Qartawiyya madrasa|Madrasa al-Qartawiyya|l:35.84270,34.43435
+t|1|1310||~|al-Burtasi mosque and madrasa|Moschee und Madrasa al-Burtasi|osm:مسجد البرطاسي
+t|1|1315||~|al-Tawba mosque|Tawba-Moschee|osm:مسجد التوبة
+t|1|1336||~|Taynal mosque|Taynal-Moschee|l:35.83960,34.43060|Built on the site of a Carmelite church.|An der Stelle einer Karmeliterkirche errichtet.
+t|1|1350|||al-Attar mosque|al-Attar-Moschee|osm:مسجد العطار
+m|1|1298||~|Bath of Izz al-Din|Bad des Izz al-Din|l:35.84520,34.43580|Its portal reuses a Frankish relief of the Lamb and an inscription with the name of Saint James.|Am Portal sind ein fränkisches Relief mit dem Lamm und eine Inschrift mit dem Namen des heiligen Jakobus wiederverwendet.
+m|2|1333||~|al-Nuri bath|Bad al-Nuri|l:35.84255,34.43490
+x|1|1341|||Khan al-Khayyatin (tailors)|Khan al-Khayyatin (Schneider)|osm:خان الخياطين
+x|2|1350||~|Khan al-Askar (soldiers)|Khan al-Askar (Soldaten)|osm:خان العسكر
+f|0|1440||~|Lion Tower|Löwenturm|osm:برج السبع
