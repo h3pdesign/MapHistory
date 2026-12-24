@@ -13,6 +13,7 @@ holds all states for the overview, detail-YEAR.json the fine lines of one state.
 the one before, in 1/1000 of a degree (detail: 1/5000).
 """
 import json,sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
 import shapely
@@ -318,8 +319,8 @@ def rows(text):return [r.split('|') for r in text.strip().splitlines()]
 if __name__=='__main__':
     result=[]
     assert all(a[1]+1==b[0] for a,b in zip(states,states[1:]))
-    for first,last,year,realms in states:
-        fitted=fit(realms)
+    with ProcessPoolExecutor() as pool:every=list(pool.map(fit,[realms for *_,realms in states]))
+    for (first,last,year,_),fitted in zip(states,every):
         sets={}
         for name,unit,tolerance,least in (('map',1000,.035,.02),('detail',5000,.004,.0015)):
             simple=shapely.coverage_simplify(shapely.set_precision([a for _,a in fitted],1e-5),tolerance)
@@ -328,7 +329,8 @@ if __name__=='__main__':
         realm_rows=[]
         for (label,area),shapes in zip(fitted,sets['map']):
             biggest=max(parts(area),key=lambda p:p.area)
-            spot=shapely.maximum_inscribed_circle(biggest,tolerance=.1).coords[0]
+            # The largest area of the Greek states can lie on the Black Sea.
+            spot=(22.4,38.5) if label==greeks else shapely.maximum_inscribed_circle(biggest,tolerance=.1).coords[0]
             realm_rows.append([*label[:2],round(spot[0],2),round(spot[1],2),label[2],shapes])
         result.append([first,last,year,realm_rows])
         print(year,[(r[0],len(r[5])) for r in realm_rows],(out/f'detail{year}.json').stat().st_size//1024,'KB')
