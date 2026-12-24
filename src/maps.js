@@ -9,7 +9,8 @@ import {relatedTo} from './related.js'
 //   area      region of the history globe that opens with the map: id as in scripts/history.py,
 //             name, and view as longitude, latitude and zoom. Optional years are the first and last
 //             year shown at the start, when some events of the region are much later
-//   rivers    box west, south, east, north in which the map draws its own rivers
+//   rivers    box west, south, east, north in which the map draws its own rivers, and optionally the
+//             size in pixels per degree from which it does so
 //   closeUps  boxes west, south, east, north with their closest zoom. Keep in step with
 //             AtlasModel.closest on Apple TV.
 //   span      first and last year that the map describes, for the view of all maps of a period in

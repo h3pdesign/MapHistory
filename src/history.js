@@ -649,6 +649,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     return names(ctx,shown,w,h)
   }
   // Name the places of the most important markers wherever the text fits.
+  // Close up the site counts, further out the town: “Paris · Temple”.
   // Returns the areas in use so that a map below can keep its names clear of them.
   function names(ctx,shown,w,h){
     const boxes=shown.map(({x,y,half})=>[x-half-2,y-half-2,x+half+2,y+half+2])
@@ -658,7 +659,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     for(const {x,y,r,chosen,half} of shown.sort((a,b)=>b.weight-a.weight)){
       if(!r[4]&&zoom<9&&!chosen)continue
       ctx.font=(chosen||r[4]===2?'650':'550')+' 11.5px "Inter Variable",sans-serif'
-      const label=clip(ctx,place(r).split(' · ')[0],130),wide=ctx.measureText(label).width
+      const label=clip(ctx,place(r).split(' · ').at(zoom>400?-1:0),130),wide=ctx.measureText(label).width
       for(const [left,mid] of [[x+half+5,y],[x-half-5-wide,y],[x-wide/2,y+half+10],[x-wide/2,y-half-10]]){
         const box=[left-3,mid-8,left+wide+3,mid+8]
         if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2)continue
