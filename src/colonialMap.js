@@ -1,5 +1,7 @@
 import {begin,course,free,read,shape,strength,vectors,write} from './vectorMap.js'
 import {campaignMap,overlaps,smooth} from './campaignMap.js'
+import {expeditions,loadExpedition} from './catalogue.js'
+import {pieces,yearsOf} from './periodMap.js'
 import {language} from './i18n.js'
 
 // Overseas empires: possessions, posts and trade lanes that change with the timeline, below dated voyages
@@ -17,11 +19,13 @@ import {language} from './i18n.js'
 //            Kinds: c seat of government, f fort, p port or trading post, m mission, s mine
 //   lanes    [English,German,power,kind,first year,last year,line]. Kind t trade, e transport of enslaved people.
 //            Longitudes beyond 180 continue across the date line
+//   journeys [id in Discovering the World,power], optional. Drawn while at most JOURNEYS years are visible.
+//            The view of all maps draws every journey itself
 const ink={border:'#4a342c',text:'#33211a',people:'#4d4a6b',slave:'#3b2430',halo:'#fbf5e4'}
 // Screen pixels per degree from which each class of post appears.
 const steps=[3.5,9,22],serif='Georgia,"Times New Roman",serif'
 // With more groups of voyages than this in view, only a chosen one is drawn.
-const MOST=4
+const MOST=4,JOURNEYS=120
 const t=(en,de)=>language==='de'&&de||en
 // The year whose state the map shows.
 export const stateYear=(years,[first,last])=>Math.max(first,Math.min(last,years?years[1]:last))
@@ -30,7 +34,8 @@ export const holder=(owners,year)=>owners.find(([,first,last])=>during(year,[fir
 
 export function colonialMap(draw,folder){
   const at=[0,0,0],hidden=new Set(),campaigns=campaignMap(draw,folder,MOST,hidden)
-  let map,loading,note,noted
+  const batches=new Map()
+  let map,loading,note,noted,rows
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
       map={
@@ -44,7 +49,26 @@ export function colonialMap(draw,folder){
           return Object.assign(course(pairs),{en,de,power,slaves:kind==='e',years:[first,last]})
         })
       }
+      // Without the list of journeys the map still works.
+      if(data.journeys)expeditions().then(found=>{
+        const powers=new Map(data.journeys)
+        rows=found.filter(row=>powers.has(row.id)).map(row=>({...row,power:powers.get(row.id),years:yearsOf(row.years)}))
+        draw()
+      }).catch(()=>{})
     }).catch(error=>{loading=null;throw error})
+  }
+  // The journeys of the visible years. Their courses load when they first appear.
+  function journeys({years,together}){
+    if(together||!rows||!years||years[1]-years[0]>JOURNEYS)return []
+    const found=rows.filter(r=>!hidden.has(r.power)&&overlaps(r.years,years))
+    for(const row of found)if(!row.path){
+      row.path=[]
+      loadExpedition(row,batches).then(({path,modes})=>{
+        row.path=pieces({type:'MultiLineString',coordinates:path,modes})
+        draw()
+      }).catch(()=>{batches.delete(row.page);row.path=null})
+    }
+    return found
   }
   // Trade lanes of the visible years, but of a long view only those still in use at its end.
   const lanes=(years,year)=>map.lanes.filter(l=>!hidden.has(l.power)&&(!years||years[1]-years[0]>60?during(year,l.years):overlaps(l.years,years)))
@@ -79,6 +103,15 @@ export function colonialMap(draw,folder){
       ctx.globalAlpha=solid*.55;ctx.strokeStyle=ink.halo;ctx.lineWidth=width+1.8;ctx.stroke()
       ctx.globalAlpha=solid*.9;ctx.strokeStyle=map.powers[l.power][0];ctx.lineWidth=width
       ctx.setLineDash(l.slaves?[1,width*2.8]:[width*5,width*2.6]);ctx.stroke()
+    }
+    for(const row of journeys(view)){
+      const near=(row.path||[]).filter(seen)
+      if(!near.length)continue
+      ctx.beginPath()
+      for(const piece of near)line(piece)
+      ctx.setLineDash([])
+      ctx.globalAlpha=solid;ctx.strokeStyle=ink.halo;ctx.lineWidth=width+2.4;ctx.stroke()
+      ctx.strokeStyle=map.powers[row.power][0];ctx.lineWidth=width+.4;ctx.stroke()
     }
     ctx.restore()
     campaigns.base(ctx,view)
@@ -150,9 +183,23 @@ export function colonialMap(draw,folder){
     posts(0,0)
     if(size<400)names(map.names,letters)
     posts(1,1)
+    ctx.textAlign='left'
+    ctx.font=`italic 600 11.5px ${serif}`
+    for(const row of journeys(view)){
+      const near=(row.path||[]).filter(seen),name=row[language],wide=ctx.measureText(name).width
+      for(const part of [.5,.3,.7,.1,.9]){
+        const piece=near[Math.floor(part*near.length)]
+        if(!piece)break
+        const v=vectors(piece,globe)
+        place(v,Math.floor(v.length/6)*3,at)
+        const x=at[0]+7,y=at[1]-9,area=[x-2,y-8,x+wide+2,y+8]
+        if(at[2]<.05||area[0]<2||area[2]>w-2||area[1]<2||area[3]>h-2||!free(taken,area))continue
+        taken.push(area)
+        write(ctx,name,x,y,map.powers[row.power][0],ink.halo,3.2)
+        break
+      }
+    }
     if(size>4&&!view.together){
-      ctx.textAlign='left'
-      ctx.font=`italic 600 11.5px ${serif}`
       for(const l of lanes(years,year)){
         if(!seen(l))continue
         const v=vectors(l,globe),turn=place.turn?.(l),name=t(l.en,l.de),wide=ctx.measureText(name).width
@@ -186,7 +233,7 @@ export function colonialMap(draw,folder){
       }
       return b
     }))
-    key.append(make('small',t('● Port   ■ Fort   ◆ Mine   ▲ Mission   ╌╌ Trade   ····· Enslaved people','● Hafen   ■ Fort   ◆ Bergwerk   ▲ Mission   ╌╌ Handel   ····· Versklavte Menschen')))
+    key.append(make('small',t('● Port   ■ Fort   ◆ Mine   ▲ Mission   ╌╌ Trade   ── Journey   ····· Enslaved people','● Hafen   ■ Fort   ◆ Bergwerk   ▲ Mission   ╌╌ Handel   ── Reise   ····· Versklavte Menschen')))
     campaigns.controls(box,api)
     host.append(heading,list,note,key,...box.childNodes)
     draw()

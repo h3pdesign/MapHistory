@@ -5,6 +5,7 @@ expansion.py is an example. build() takes
   names   lines  English|German|longitude,latitude|power or empty|first|last|width in degrees
   posts   lines  rank|English|German if different|longitude,latitude|kind|power first last, power first last
   lanes   lines  English|German|power|kind|first|last|longitude,latitude longitude,latitude ...
+  journeys  lines  power and the ids of its journeys in data/expeditions.txt
 """
 import json
 from pathlib import Path
@@ -66,7 +67,7 @@ def spot(text):
     x,y=map(float,text.split(','))
     assert -180<=x<=360 and -90<=y<=90,text
     return x,y
-def build(source,folder,span,powers,empires,states,names,posts,lanes,tolerance=.012,least=.0006):
+def build(source,folder,span,powers,empires,states,names,posts,lanes,journeys='',tolerance=.012,least=.0006):
     fitted,runs=coast(source),{}
     # A part that stays the same from one state to the next is stored once with all its years.
     for power,first,last,area in states:
@@ -98,6 +99,11 @@ def build(source,folder,span,powers,empires,states,names,posts,lanes,tolerance=.
     for en,de,power,kind,first,last,line in fields(lanes,7):
         assert power in powers and kind in 'te',en
         data['lanes'].append([en,de,power,kind,int(first),int(last),pack([spot(p) for p in line.split()])])
+    known=[line.split('|')[0] for line in (root/'data/expeditions.txt').read_text().splitlines()]
+    for line in journeys.strip().splitlines():
+        power,*ids=line.split()
+        assert power in powers and set(ids)<=set(known),line
+        data.setdefault('journeys',[]).extend([i,power] for i in ids)
     out=root/'public'/folder
     out.mkdir(exist_ok=True)
     (out/'map.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')

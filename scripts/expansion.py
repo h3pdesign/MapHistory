@@ -219,7 +219,7 @@ posts='''
 2|Sena||35.03,-17.44|p|P 1531 1800
 2|Tete||33.587,-16.156|p|P 1531 1800
 2|Kilwa||39.513,-8.957|f|P 1505 1512
-1|Mombasa||39.68,-4.063|f|P 1593 1697,L 1698 1800
+1|Mombasa||39.68,-4.063|f|P 1593 1697,L 1698 1727,P 1728 1729,L 1730 1800
 2|Fort Frederik Hendrik, Mauritius||57.72,-20.375|f|N 1638 1709
 2|Socotra|Sokotra|54,12.65|f|P 1507 1511
 0|Hormuz|Hormus|56.451,27.095|f|P 1515 1621,L 1622 1800
@@ -356,33 +356,40 @@ posts='''
 
 # English | German | power | kind | first | last | stops. The course between ports is schematic.
 lanes='''
-Carreira da Índia|Carreira da Índia|P|t|1505|1800|-9.3,38.5 -17.5,31 -20.5,26 -25,15.8 -24,6 -31,-6 -33,-17 -24,-31 -5,-37 18.5,-36.5 30,-33.5 37.5,-24 41.2,-15.3 47,-5 58,6 73.6,15.3
+Carreira da Índia|Carreira da Índia|P|t|1505|1800|-9.3,38.5 -17.5,31 -20.5,26 -25,15.8 -24,6 -31,-6 -33,-17 -24,-31 -5,-37 18.5,-36.5 30,-33.5 37.5,-24 41.6,-15.3 42,-11.5 42.6,-9 47,-3 58,6 73.6,15.3
 Return voyage from India|Rückfahrt aus Indien|P|t|1505|1800|73.6,15.3 68,2 60,-14 50,-26.5 35,-33.5 18,-35.6 5,-25 -5.7,-16 -20,2 -31,20 -31,37 -26,38.7 -9.5,38.6
-Goa to Malacca and Macau|Goa nach Malakka und Macao|P|t|1557|1640|73.6,15.3 74.5,10 78,5.5 81,5.3 93,6.3 100,4 102.2,2 103.8,1.1 105,3 110,12 113.6,21.9
+Goa to Malacca and Macau|Goa nach Malakka und Macao|P|t|1557|1640|73.6,15.3 74.5,10 78,5.5 81,5.3 93,6.3 97,5.9 98.6,4.7 100.6,3 102.2,2 103.8,1.15 104.6,1.3 105,3 110,12 113.6,21.9
 Macau to Nagasaki|Macao nach Nagasaki|P|t|1571|1639|113.6,21.9 117.5,22.6 120.5,25.8 125,30 129.6,32.6
-Malacca to the Moluccas|Malakka zu den Molukken|P|t|1513|1605|102.2,2 104,1 107,-3 113,-5.8 119,-6.3 124,-6 127.6,-4 126.2,-1.5 127.2,.8
+Malacca to the Moluccas|Malakka zu den Molukken|P|t|1513|1605|102.2,2 103.6,1.1 104.6,1.25 105.9,.8 108.6,-1.5 109,-4 113,-5.8 119,-6.3 124,-6 127.6,-4 126.2,-1.5 127.2,.8
 Sugar from Brazil|Zucker aus Brasilien|P|t|1550|1800|-38.4,-13.2 -34,-9 -32.5,0 -36,18 -32,33 -26,38.2 -9.5,38.6
 From Angola to Brazil|Von Angola nach Brasilien|P|e|1575|1800|13,-8.8 5,-10 -12,-13.5 -28,-14.5 -38.3,-13.1
 From Angola to Rio de Janeiro|Von Angola nach Rio de Janeiro|P|e|1650|1800|13,-9 4,-15 -12,-21 -30,-24 -43,-23.2
 From the Bight of Benin to Bahia|Von der Bucht von Benin nach Bahia|P|e|1680|1800|2,6.1 2.5,2 -5,-3 -20,-9 -38.3,-13.1
-From Africa to Cartagena and Veracruz|Von Afrika nach Cartagena und Veracruz|P|e|1595|1640|13,-8.8 0,-5 -20,0 -45,9 -60,13.2 -75.6,10.6 -81,16 -86,21.6 -96,19.3
+From Africa to Cartagena and Veracruz|Von Afrika nach Cartagena und Veracruz|P|e|1595|1640|13,-8.8 0,-5 -20,0 -45,9 -60,13.2 -70,13.3 -74.5,11.8 -75.6,10.6 -81,16 -85.7,21.7 -87,22.8 -92,22 -96,19.3
 From São Tomé to Elmina|Von São Tomé nach Elmina|P|e|1500|1540|6.6,.5 4,2.5 -1.3,4.9
-Treasure fleet to the Indies|Silberflotte nach Amerika|S|t|1564|1778|-6.4,36.6 -12,31.5 -16.8,27.5 -30,20.5 -50,16 -61.5,15.3 -70,13.5 -75.6,10.6 -79.6,9.8
-Fleet to New Spain|Flotte nach Neuspanien|S|t|1564|1778|-61.5,15.3 -68,17 -77,18.8 -84.5,21 -89,23 -96,19.3
-Treasure fleet home|Heimfahrt der Silberflotte|S|t|1564|1778|-79.6,9.8 -80,13 -82,18 -85.3,21.8 -82.4,23.4 -79.8,25.5 -78.5,30 -65,36 -45,38.5 -28,38.7 -12,37 -6.4,36.6
-Manila galleon to Acapulco|Manila-Galeone nach Acapulco|S|t|1565|1800|120.7,14.2 121.5,12.8 124.3,12.7 130,17 141,29 155,36.5 180,39 210,39 232,38 239,33.5 248,22.5 255,18.5 260.1,16.7
-Manila galleon from Acapulco|Manila-Galeone aus Acapulco|S|t|1565|1800|260.1,16.7 250,13.5 220,12.5 180,12.8 146,13.3 130,13 124.3,12.7 121.5,12.8 120.7,14.2
-Silver from Peru|Silber aus Peru|S|t|1545|1776|-70.4,-18.5 -77.3,-12.2 -81.6,-5 -81,0 -79.5,8.8
-VOC outward voyage|Ausreise der VOC|N|t|1616|1795|4.6,53 2,51.3 -6,48.5 -15,40 -19,28 -26,14 -24,4 -32,-8 -31,-20 -15,-34 18.2,-34 40,-38 75,-38.5 98,-31 105,-12 105.2,-6.4 106.8,-5.9
-VOC homeward voyage|Heimreise der VOC|N|t|1616|1795|106.8,-5.9 105,-6.6 90,-12 60,-24 35,-34 18.2,-34 0,-20 -8,-13 -22,4 -36,25 -28,42 -12,49.5 -9,59 0,60.5 4,55 4.6,53
+Treasure fleet to the Indies|Silberflotte nach Amerika|S|t|1564|1778|-6.4,36.6 -12,31.5 -16.8,27.5 -30,20.5 -50,16 -61.5,15.3 -70,13.5 -74.5,11.8 -75.6,10.6 -79.6,9.8
+Fleet to New Spain|Flotte nach Neuspanien|S|t|1564|1778|-61.5,15.3 -68,17 -73,17.4 -77,18.9 -84.5,21 -89,23 -96,19.3
+Treasure fleet home|Heimfahrt der Silberflotte|S|t|1564|1778|-79.6,9.8 -80,13 -82,18 -85.4,21.8 -84.6,23 -82.4,23.4 -79.8,25.5 -78.5,30 -65,36 -45,38.5 -28,38.7 -12,37 -6.4,36.6
+Manila galleon to Acapulco|Manila-Galeone nach Acapulco|S|t|1565|1800|120.7,14.4 120.45,13.95 120.7,13.65 121.25,13.6 121.6,13.1 122,12.65 124,12.45 124.4,12.75 130,17 141,29 155,36.5 180,39 210,39 232,38 239,33.5 248,22.5 255,18.5 260.1,16.7
+Manila galleon from Acapulco|Manila-Galeone aus Acapulco|S|t|1565|1800|260.1,16.7 250,13.5 220,12.5 180,12.8 146,13.3 130,13 124.4,12.75 124,12.45 122,12.65 121.6,13.1 121.25,13.6 120.7,13.65 120.45,13.95 120.7,14.4
+Silver from Peru|Silber aus Peru|S|t|1545|1776|-70.5,-18.5 -73.5,-17.2 -76.8,-14.2 -77.5,-12.1 -80,-8.3 -81.7,-5 -81.3,-1 -79.5,8.8
+VOC outward voyage|Ausreise der VOC|N|t|1616|1795|4.6,53 2,51.3 -6,48.5 -15,40 -19,28 -26,14 -24,4 -32,-8 -31,-20 -15,-34 18.2,-34 18.2,-35.2 40,-38 75,-38.5 98,-31 104.5,-12 104.8,-6.5 105.75,-5.92 106.05,-5.75 106.8,-5.9
+VOC homeward voyage|Heimreise der VOC|N|t|1616|1795|106.8,-5.9 106.05,-5.75 105.75,-5.92 104.8,-6.6 90,-12 60,-24 35,-34.5 20,-35.4 18.2,-35 18.2,-34 0,-20 -8,-13 -22,4 -36,25 -28,42 -12,49.5 -9,59.5 -1,61.3 3,58 4,55 4.6,53
 Batavia to Dejima|Batavia nach Dejima|N|t|1641|1800|106.8,-5.9 107,1 110,11 116,20 120,24.8 125,30 129.7,32.6
-Batavia to the Moluccas|Batavia zu den Molukken|N|t|1619|1800|106.8,-5.9 113,-6 119.2,-5.6 124,-5.6 128.1,-3.9 129.8,-4.6
-Batavia to Ceylon and Surat|Batavia nach Ceylon und Surat|N|t|1640|1795|106.8,-5.9 104.8,-6.6 95,-2 83,4.5 80.1,5.7 76,8.6 73.5,15 72.3,20.8
-Coromandel cloth to Batavia|Tuch von Koromandel nach Batavia|N|t|1613|1781|80.4,13.3 88,8 95.5,5.9 100,3.8 103,1.3 106,-3 106.8,-5.9
+Batavia to the Moluccas|Batavia zu den Molukken|N|t|1619|1800|106.8,-5.9 113,-6 119.3,-5.75 121,-5.9 124,-5.9 128.1,-3.9 129.8,-4.6
+Batavia to Ceylon and Surat|Batavia nach Ceylon und Surat|N|t|1640|1795|106.8,-5.9 106.05,-5.75 105.75,-5.92 104.8,-6.5 101,-5.2 95,-2 83,4.5 80.1,5.7 76,8.6 73.5,15 72.3,20.8
+Coromandel cloth to Batavia|Tuch von Koromandel nach Batavia|N|t|1613|1781|80.4,13.3 88,8 95.5,6 97.2,5.8 98.6,4.7 100.6,3 102.2,2 103.6,1.1 104.6,1.25 105.9,.8 107,-1 106.9,-3.6 106.8,-5.9
 From Elmina to Curaçao|Von Elmina nach Curaçao|N|e|1650|1730|-1.3,4.9 -8,2.5 -25,2 -45,8 -60,12.5 -68.9,12
 From the Gold Coast to Suriname|Von der Goldküste nach Suriname|N|e|1668|1794|-1.3,4.9 -8,1.8 -25,.5 -45,4.5 -55.1,6.1
 Dutch transport from Angola to Recife|Niederländische Transporte von Angola nach Recife|N|e|1641|1648|13,-8.8 0,-7.5 -20,-7.5 -34.7,-8
 New Netherland trade|Handel mit Neu-Niederland|N|t|1624|1664|4.6,53 2,51.3 -6,48.7 -20,42 -45,40 -65,40.2 -73.9,40.4
 '''
 
-build(source,'expansion',[1415,1800],powers,['S','P','N'],states,names,posts,lanes)
+# Journeys of Discovering the World, by power. The map draws them in the colour of the empire.
+journeys='''
+P cadamosto cao dias covilha gama cabral vespucci-2 alvares barreto teixeira
+S columbus columbus-2 columbus-3 columbus-4 vespucci ponce balboa magellan cortes estevanico pizarro quesada desoto coronado orellana cabrillo urdaneta mendana quiros portola anza malaspina
+N barentsz houtman noort hudson-1609 lemaire hartog tasman merian vlamingh roggeveen
+'''
+
+build(source,'expansion',[1415,1800],powers,['S','P','N'],states,names,posts,lanes,journeys,tolerance=.018)
