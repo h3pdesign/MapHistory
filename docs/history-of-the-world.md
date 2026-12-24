@@ -32,7 +32,20 @@ Egypt:
 - **Philae** and **Abu Simbel** show the temples where they stand today. Philae was rebuilt on the island of Agilkia by 1980, Abu Simbel above its old place from 1964 to 1968.
 - **Memphis** (usual 580 BCE) and **Tanis** (usual 370 BCE) are mostly placed by hand. In Memphis buildings can lie some 200 metres off, because the city lies under a village and fields. In Tanis only the royal tombs have a surveyed outline.
 
-Years before about 700 BCE follow the high dates used in the events and can differ by some decades from other books. The Nile is the river of today; in antiquity it ran elsewhere at Giza, Memphis and Thebes.
+Mesopotamia:
+
+- **Ur** (from 3800 BCE, usual year 1850 BCE): the ziggurat, the temples of the precinct and the excavated houses with their walls are surveyed. The city wall and the two harbours are placed by hand.
+- **Uruk** (from 4000 BCE, usual 3050 BCE): the city wall and the ziggurat of Eanna come from OpenStreetMap. The White Temple is close to its place. The early temples of Eanna, the palace of Sinkashid and the three great late temples have about the right size, but their places are uncertain.
+- **Assur** (from 2600 BCE, usual 650 BCE): almost all temples, palaces and ziggurats on outlines in Pleiades, with the temples of Ishtar in three stages. The gate and the Parthian palace are simplified or uncertain.
+- **Nineveh** (usual 640 BCE), **Nimrud** (usual 670 BCE) and **Khorsabad** (717 to 612 BCE): walls, citadels and gates or palaces from Pleiades. Many buildings are simple rectangles at their known position. The outer wall of Nimrud is only roughly drawn.
+- **Mari** (from 2900 BCE, usual 1775 BCE): tell, palace and temple of Ishtar from Pleiades. The outer dike of 1,920 metres and the inner wall of 1,300 metres are drawn as full circles; the centre was fitted to the temple of Ishtar at the inner wall. The other temples are uncertain.
+- **Eridu, Girsu, Nippur** and **Lagash**: only the mounds of Eridu, the bridge and the edge of Girsu and the ziggurat of Nippur are surveyed. The rest is placed by hand from excavation reports, so buildings can lie a few hundred metres off, and the caption under the map says so.
+
+Persia:
+
+- **Persepolis** (518 BCE to 640, usual year 331 BCE): the terrace grows from Darius I to the Unfinished Gate and loses its palaces in the fire of 330 BCE. All great buildings and the tombs above the terrace have surveyed outlines. The four royal tombs of **Naqsh-e Rostam**, with a button of its own, are placed by hand on the cliff; only that of Darius I is known by an inscription, the other three are named in the usual order. Years follow the reigns of the builders.
+
+Years before about 700 BCE follow the high dates used in the events and can differ by some decades from other books; in Mesopotamia these are the dates of the middle chronology. The Nile is the river of today; in antiquity it ran elsewhere at Giza, Memphis and Thebes. The same holds for the Tigris and the Euphrates.
 
 Roman cities:
 
@@ -70,6 +83,10 @@ Inca cities and estates in Peru:
 - **Huánuco Pampa** (1470 to 1539, usual year 1530) and **Vilcashuamán** (1440 to 1533, usual year 1500), two provincial capitals with great plazas and stepped platforms.
 
 Building dates of Karnak follow [Digital Karnak](https://digitalkarnak.ucsc.edu/) of the University of California. Sizes at Amarna come from the [Amarna Project](https://www.amarnaproject.com/amarna-the-place/central-city/), the enclosure of Ptah in Memphis from the [Penn Museum](https://www.penn.museum/sites/bulletin/4248/), the buildings of Tanis and their kings from the [UCLA Encyclopedia of Egyptology](https://escholarship.org/uc/nelc_uee). Other years are reigns, from general reference knowledge.
+
+Positions in the Assyrian cities, the outlines of Assur, Mari and Girsu and the ziggurat of Nippur come from [Pleiades](https://pleiades.stoa.org/). The layout of Uruk follows the [German Archaeological Institute](https://www.dainst.org/fileadmin/Media/Publikationen__PDFs_/DAI_Orient_50_Jahre_Forschungen_im_Irak_1955-2005.pdf), Nippur the reports of the [University of Chicago](https://isac.uchicago.edu/node/2489), Lagash those of the [Penn Museum](https://web.sas.upenn.edu/lagash/?p=315) and a [survey from the air and by magnetometer](https://knowledge.uchicago.edu/record/5791/files/Dense-urbanism-and-economic-multi-centrism-at-third-millennium-BC-lagash.pdf), Girsu a chapter by [Sébastien Rey](https://www.eisenbrauns.org/sample_chapter/Rey_Chapter1.pdf) and a [study of the temple of Ningishzida](https://orbi.uliege.be/bitstream/2268/239456/1/Akkadica%20140-2%202019%201%20Thomas%26ColonnadIstria%20p105_148.pdf), Eridu the [new French excavation](https://www.cambridge.org/core/product/A05E7D8818C18FF61AA9A212CC42DFF6/core-reader), and Mari the pages of the [French Ministry of Culture](https://archeologie.culture.gouv.fr/mari/en/world-gods) and [Clio](https://www.clio.fr/BIBLIOTHEQUE/pdf/pdf_mari_capitale_sur_leuphrate.pdf). Where these give no size, the size of a building is from general reference knowledge.
+
+Persepolis follows the [Encyclopaedia Iranica](https://iranicaonline.org/articles/persepolis), [Livius](https://livius.org/articles/place/persepolis) and, for the owners of the tombs, the [University of Chicago](https://isac.uchicago.edu/node/2901).
 
 Greek and Punic cities:
 
