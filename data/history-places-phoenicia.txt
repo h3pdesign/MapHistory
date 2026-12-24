@@ -7,8 +7,8 @@ PhUtica 10.062 37.057 Utica
 PhSaCaleta 1.333 38.867 Sa Caleta · Ibiza
 PhIbiza 1.437 38.907 Eresus · Ibiza
 PhPithekoussai 13.885 40.755 Pithekoussai · Ischia~Pithekussai · Ischia
-PhSybaris 16.49 39.72 Sybaris
-PhKroton 17.127 39.08 Kroton · Crotone
+PhSybaris 16.4925 39.7195 Sybaris
+PhKroton 17.1265 39.0795 Kroton · Crotone
 PhKyzikos 27.87 40.39 Kyzikos
 PhSinope 35.15 42.03 Sinope · Sinop
 PhLaLaja -.75 37.73 Bajo de la Campana
@@ -17,7 +17,7 @@ PhPantikapaion 36.468 45.351 Pantikapaion · Kerch~Pantikapaion · Kertsch
 PhEmporion 3.12 42.134 Emporion · Empúries
 PhLipara 14.95 38.467 Lipara · Lipari
 PhAlalia 9.7 42.05 Off Alalia · Corsica~Vor Alalia · Korsika
-PhElea 15.155 40.16 Elea · Velia
+PhElea 15.1617 40.1587 Elea · Velia
 PhKerkouane 11.099 36.946 Kerkouane
 PhPyrgi 11.963 42.015 Pyrgi · Santa Severa
 PhTauric 33.493 44.611 Chersonesos · Sevastopol~Chersonesos · Sewastopol
