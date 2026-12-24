@@ -223,6 +223,42 @@ final class RemoteTests: XCTestCase {
         snapshot("Siege")
     }
 
+    /// The Second World War plays from date to date by itself.
+    func testHeldLand() {
+        let app=launch("history",["-region","2"])
+        let map=app.buttons["Map"]
+        XCTAssertTrue(map.waitForExistence(timeout:15))
+        focus(map,.right,in:app)
+        remote.press(.select)
+        let play=app.buttons.matching(identifier:"▶ Play").firstMatch
+        XCTAssertTrue(play.waitForExistence(timeout:20))
+        for _ in 0..<4 {remote.press(.down);usleep(200_000)}
+        focus(play,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["❚❚ Pause"].waitForExistence(timeout:5))
+        sleep(7)
+        snapshot("Held land")
+        remote.press(.select)
+        XCTAssertTrue(play.waitForExistence(timeout:5))
+    }
+
+    /// The siege of Syracuse goes from step to step.
+    func testSyracuse() {
+        let app=launch("history",["-region","ü"])
+        let map=app.buttons["Map"]
+        XCTAssertTrue(map.waitForExistence(timeout:15))
+        focus(map,.right,in:app)
+        remote.press(.select)
+        let step=app.buttons.matching(NSPredicate(format:"label BEGINSWITH '7. ' OR label == '7'")).firstMatch
+        XCTAssertTrue(step.waitForExistence(timeout:20),app.buttons.allElementsBoundByIndex.map(\.label).joined(separator:"|"))
+        for _ in 0..<4 {remote.press(.down);usleep(200_000)}
+        focus(step,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Next: '")).firstMatch.waitForExistence(timeout:10))
+        sleep(3)
+        snapshot("Syracuse")
+    }
+
     func testTrafalgar() {
         let app=launch("battles/trafalgar")
         remote.press(.playPause)

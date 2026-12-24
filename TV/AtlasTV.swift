@@ -256,14 +256,18 @@ private struct EventLayout {
     init(_ model:AtlasModel,_ projection:WorldProjection,german:Bool,crosshair:Bool) {
         guard !model.ranked.isEmpty else {return}
         let selected=model.selected,size=projection.size
+        // The map of the Second World War writes its date at the top.
+        let k=DrawnPicture.points,date=model.chart.id=="ww2" ? CGRect(x:size.width/2-135*k,y:0,width:270*k,height:58*k):CGRect.null
         for group in model.groups(projection).reversed() {
             let active=selected.flatMap { s in group.items.first { $0.id==s.id } },event=active ?? group.items[0],count=group.items.count
             guard let p=projection.point(active?.position ?? group.point),projection.visible(p,margin:30) else {continue}
             let wide=active != nil ? 40:count>1 ? 31+2.4*log2(Double(count)):[20.0,31,37][min(2,event.importance)]
+            if active==nil,date.intersects(CGRect(x:p.x-wide/2,y:p.y-wide/2,width:wide,height:wide)) {continue}
             marks.append(Mark(p:p,event:event,group:group,half:wide/2,weight:active != nil ? 1e9:Double(event.importance)*1e4+Double(count),chosen:active != nil))
         }
         // Names of the places of the most important markers go wherever the text fits.
         var taken=marks.map { CGRect(x:$0.p.x-$0.half-3,y:$0.p.y-$0.half-3,width:2*$0.half+6,height:2*$0.half+6) }
+        if !date.isNull {taken.append(date)}
         // Keep clear of the credit line.
         taken.append(CGRect(x:size.width-300,y:size.height-60,width:300,height:60))
         if crosshair {taken.append(CGRect(x:size.width/2-30,y:size.height/2-30,width:60,height:60))}

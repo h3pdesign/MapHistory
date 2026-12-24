@@ -1,0 +1,131 @@
+CwOttawa -75.672 45.428 Ottawa
+CwMoscowUSEmbassy 37.6137 55.7565 Moscow~Moskau
+CwFulton -91.954 38.849 Fulton, Missouri
+CwTabriz 46.292 38.080 Tabriz~Täbris
+CwBikini 165.38 11.60 Bikini Atoll~Bikini-Atoll
+CwSzklarska 15.52 50.83 Szklarska Poręba
+CwPragueOld 14.4208 50.0875 Prague~Prag
+CwBelgrade 20.462 44.812 Belgrade~Belgrad
+CwMoscowComecon 37.6135 55.7605 Moscow~Moskau
+CwSemipalatinsk 77.82 50.44 Semipalatinsk Test Site~Atomtestgelände Semipalatinsk
+CwGrammos 20.80 40.35 Mount Grammos~Grammos-Gebirge
+CwKremlin 37.6175 55.7520 Moscow · Kremlin~Moskau · Kreml
+CwPresidio -122.4665 37.7989 San Francisco
+CwEnewetak 162.19 11.67 Enewetak Atoll~Eniwetok-Atoll
+CwKuntsevo 37.479 55.728 Moscow · Kuntsevo~Moskau · Kunzewo
+CwSingSing -73.869 41.151 Ossining, New York
+CwBikiniBravo 165.27 11.70 Bikini Atoll~Bikini-Atoll
+CwGuatemala -90.513 14.642 Guatemala City~Guatemala-Stadt
+CwGenevaPalais 6.1405 46.2266 Geneva · Palais des Nations~Genf · Palais des Nations
+CwManila 120.979 14.587 Manila
+CwBandung 107.609 -6.921 Bandung
+CwWarsawPalace 21.0145 52.2432 Warsaw · Presidential Palace~Warschau · Präsidentenpalast
+CwBelvedere 16.3808 48.1915 Vienna · Belvedere~Wien · Belvedere
+CwGenevaSummit 6.152 46.213 Geneva~Genf
+CwKremlinCongress 37.6190 55.7508 Moscow · Kremlin~Moskau · Kreml
+CwBerlinTunnel 13.4965 52.4135 Berlin · Rudow
+CwPoznan 16.921 52.408 Poznań~Posen
+CwBaikonur 63.342 45.920 Baikonur Cosmodrome~Kosmodrom Baikonur
+CwBaikonurDog 63.335 45.925 Baikonur Cosmodrome~Kosmodrom Baikonur
+CwBerlinUltimatum 13.3806 52.5170 Berlin
+CwHavana -82.359 23.135 Havana~Havanna
+CwTrail 106.10 17.35 Trường Sơn · Laos
+CwCampDavid -77.465 39.648 Camp David
+CwSverdlovsk 61.35 56.65 Sverdlovsk (Yekaterinburg)~Swerdlowsk (Jekaterinburg)
+CwLeopoldville 15.313 -4.325 Léopoldville (Kinshasa)
+CwBeijingSoviet 116.429 39.944 Beijing~Peking
+CwElisabethville 27.48 -11.66 Élisabethville (Lubumbashi)
+CwGagarinField 45.997 51.271 Smelovka near Engels~Smelowka bei Engels
+CwViennaSummit 16.366 48.198 Vienna~Wien
+CwBelgradeNAM 20.4655 44.8065 Belgrade~Belgrad
+CwNdola 28.56 -12.98 Ndola
+CwCheckpointCharlie 13.3904 52.5075 Berlin · Checkpoint Charlie
+CwGlienicke 13.0903 52.4135 Glienicke Bridge~Glienicker Brücke
+CwNovocherkassk 40.094 47.412 Novocherkassk~Nowotscherkassk
+CwVientiane 102.61 17.966 Vientiane
+CwFechter 13.3938 52.5074 Berlin · Zimmerstrasse
+CwB59 -66.5 27.5 Sargasso Sea~Sargassosee
+CwCigli 27.01 38.51 Çiğli Air Base, Izmir~Luftwaffenbasis Çiğli, Izmir
+CwHotline 37.6215 55.7540 Moscow~Moskau
+CwBaikonurVostok 63.35 45.915 Baikonur Cosmodrome~Kosmodrom Baikonur
+CwTestBan 37.6160 55.7535 Moscow~Moskau
+CwSaigonDiem 106.695 10.777 Saigon
+CwKhrushchevOut 37.6235 55.7530 Moscow~Moskau
+CwPlainOfJars 103.18 19.43 Plain of Jars~Ebene der Tonkrüge
+CwBaikonurLeonov 63.328 45.918 Baikonur Cosmodrome~Kosmodrom Baikonur
+CwDongHoi 106.60 17.48 Đồng Hới
+CwSantoDomingo -69.90 18.475 Santo Domingo
+CwJakarta 106.906 -6.291 Jakarta · Lubang Buaya
+CwIaDrang 107.72 13.57 Ia Drang
+CwPalomares -1.793 37.249 Palomares
+CwAthensParliament 23.7367 37.9753 Athens~Athen
+CwGlassboro -75.119 39.706 Glassboro, New Jersey
+CwHiguera -64.208 -18.790 La Higuera
+CwKheSanh 106.73 16.655 Khe Sanh
+CwHue 107.577 16.470 Huế
+CwMyLai 108.874 15.178 Sơn Mỹ (My Lai)
+CwNPT 37.6200 55.7557 Moscow~Moskau
+CwMoscowTreaty 37.6170 55.7500 Moscow~Moskau
+CwGdynia 18.545 54.520 Gdynia~Gdingen
+CwLamSon 106.20 16.69 Sepon~Xepon
+CwBaikonurSalyut 63.31 46.07 Baikonur Cosmodrome~Kosmodrom Baikonur
+CwDhaka 90.399 23.733 Dhaka
+CwBeijingNixon 116.383 39.912 Beijing · Zhongnanhai~Peking · Zhongnanhai
+CwAnLoc 106.61 11.65 An Lộc
+CwSALT 37.6150 55.7510 Moscow · Kremlin~Moskau · Kreml
+CwReykjavikChess -21.877 64.140 Reykjavík
+CwBasicTreaty 13.4145 52.5185 East Berlin~Ost-Berlin
+CwHanoi 105.843 21.004 Hanoi
+CwParisKleber 2.2935 48.8705 Paris · Avenue Kléber
+CwSantiago -70.6538 -33.4430 Santiago · La Moneda
+CwSheremetyevo 37.415 55.973 Moscow · Sheremetyevo~Moskau · Scheremetjewo
+CwPokhran 71.75 27.095 Pokhran
+CwAddis 38.761 9.021 Addis Ababa~Addis Abeba
+CwVladivostok 132.10 43.28 Vladivostok~Wladiwostok
+CwMaputo 32.583 -25.966 Lourenço Marques (Maputo)
+CwBaikonurASTP 63.36 45.91 Baikonur Cosmodrome~Kosmodrom Baikonur
+CwLuanda 13.235 -8.815 Luanda
+CwHanoiUnion 105.837 21.037 Hanoi · Ba Đình
+CwCharter77 14.415 50.080 Prague~Prag
+CwJijiga 42.79 9.35 Jijiga · Ogaden~Jijiga · Ogaden
+CwKabulArg 69.180 34.523 Kabul · Arg
+CwStPeter 12.4567 41.9022 St Peter’s Square~Petersplatz
+CwHofburg 16.3655 48.2065 Vienna · Hofburg~Wien · Hofburg
+CwManagua -86.270 12.156 Managua
+CwNATOHQ 4.4215 50.8790 Brussels · NATO~Brüssel · NATO
+CwTajbeg 69.113 34.455 Kabul · Tajbeg Palace~Kabul · Tadschbeg-Palast
+CwGorky 43.998 56.230 Gorky (Nizhny Novgorod)~Gorki (Nischni Nowgorod)
+CwSanSalvador -89.223 13.707 San Salvador
+CwMariel -82.757 22.990 Mariel
+CwLuzhniki 37.5537 55.7158 Moscow · Luzhniki~Moskau · Luschniki
+CwKarlskrona 15.74 56.075 Karlskrona · Gåsefjärden
+CwOvalOffice -77.0374 38.8973 Washington · White House~Washington · Weißes Haus
+CwMoneron 141.23 46.57 off Moneron Island~vor der Insel Moneron
+CwMutlangen 9.80 48.83 Mutlangen
+CwGrenada -61.786 12.005 Point Salines, Grenada
+CwCasteau 3.98 50.50 NATO headquarters SHAPE, Casteau~NATO-Hauptquartier SHAPE, Casteau
+CwGenevaReagan 6.165 46.220 Geneva~Genf
+CwBaikonurMir 63.32 46.05 Baikonur Cosmodrome~Kosmodrom Baikonur
+CwHagueICJ 4.2955 52.0866 The Hague~Den Haag
+CwHofdi -21.906 64.1465 Reykjavík · Höfði
+CwRedSquare 37.6225 55.7512 Moscow · Red Square~Moskau · Roter Platz
+CwBrandenburgGate 13.3765 52.5163 Berlin · Brandenburg Gate~Berlin · Brandenburger Tor
+CwCuito 19.18 -15.16 Cuito Cuanavale
+CwTermez 67.41 37.225 Friendship Bridge near Termez~Brücke der Freundschaft bei Termes
+CwWarsawRound 21.0165 52.2450 Warsaw~Warschau
+CwSopron 16.62 47.76 near Sopron~bei Sopron (Ödenburg)
+CwSofia 23.332 42.697 Sofia
+CwNarodni 14.4185 50.0815 Prague · Národní~Prag · Národní
+CwMaltaSummit 14.545 35.825 Marsaxlokk Bay, Malta~Bucht von Marsaxlokk, Malta
+CwBucharest 26.0975 44.4395 Bucharest~Bukarest
+CwVilniusSeimas 25.262 54.690 Vilnius
+CwWindhoek 17.084 -22.566 Windhoek
+CwTwoPlusFour 37.6125 55.7300 Moscow~Moskau
+CwVilniusTower 25.215 54.687 Vilnius · TV Tower~Vilnius · Fernsehturm
+CwCernin 14.391 50.089 Prague · Černín Palace~Prag · Palais Czernin
+CwSTART 37.6180 55.7495 Moscow · Kremlin~Moskau · Kreml
+CwWhiteHouseMoscow 37.573 55.755 Moscow · White House~Moskau · Weißes Haus
+CwBelavezha 24.02 52.56 Viskuli, Belavezha Forest~Wiskuli, Belowescher Wald
+CwKremlinFlag 37.6165 55.7535 Moscow · Kremlin~Moskau · Kreml
+CwPueblo 127.75 39.33 off Wonsan~vor Wonsan
+CwPetrov 37.04 55.07 Serpukhov-15, Kurilovo~Serpuchow-15, Kurilowo
