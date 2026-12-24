@@ -63,7 +63,7 @@ ExpTheHague 4.313 52.080 The Hague~Den Haag
 ExpFortZeelandia 120.161 23.002 Fort Zeelandia, Taiwan
 ExpFortOrange -73.750 42.645 Fort Orange, Albany
 ExpNewAmsterdam -74.012 40.704 New Amsterdam~Neu-Amsterdam
-ExpMatanzas -81.560 23.070 Matanzas Bay~Bucht von Matanzas
+ExpMatanzas -81.542 23.056 Matanzas Bay~Bucht von Matanzas
 ExpRecifeOlinda -34.855 -8.010 Olinda
 ExpCuracao -68.935 12.105 Willemstad, Curaçao
 ExpRecifePalace -34.877 -8.061 Mauritsstad, Recife

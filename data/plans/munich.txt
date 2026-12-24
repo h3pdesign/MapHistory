@@ -144,12 +144,12 @@ t|2|1901|||Erlöserkirche||at:11.587831,48.164735,741
 t|2|1294|||Augustinerkirche||at:11.571108,48.138494,1654
 x|2|1896|||Munich Harras station|S-Bahnhof Harras|l:11.53631,48.11775
 s|2|1972|2015||Radstadion|Olympia-Radstadion|l:11.54111,48.16972
-x|2|1871|||München Süd station|München Süd|l:11.55250,48.12222
+x|2|1871|1985||München Süd station|München Süd|l:11.55250,48.12222
 t|2|1886|||Heilig Kreuz (Giesing)||at:11.577813,48.116377,1610
 x|2|1892|||München Isartal station|München Isartalbahnhof|l:11.55780,48.11720
 t|2|1839|||Mariahilfkirche||at:11.583694,48.125363,2015
 t|3|1250|||St. Jakob's Church|St. Jakob|at:11.572084,48.133965,1136
-x|3|1501|||Old Academy|Alte Akademie|l:11.56970,48.13890
+x|3|1501|||Old Academy|Alte Akademie|l:11.56970,48.13890|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
 x|3|1898|||Kabelsteg||l:11.58930,48.13451
 t|3|1908|||St. Maximilian||at:11.573811,48.126899,3153
 x|3|1889|||Bernheimer-Haus||at:11.5682,48.141211,1181
@@ -160,7 +160,7 @@ t|3|1931|||Synagogue on Reichenbachstraße|Synagoge an der Reichenbachstraße M�
 t|3|1902|||St. Joseph||at:11.567608,48.155451,2722
 t|3|1894|||St. Ursula||at:11.580425,48.16155,1803
 o|3|1973|||Ostpark||at:11.637045,48.114293,628812
-t|3|1401|||St. Georg (Bogenhausen)||at:11.601501,48.147839,339
+t|3|1401|||St. Georg (Bogenhausen)||at:11.601501,48.147839,339|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 x|3|1902|||Max-Joseph Bridge|Max-Joseph-Brücke|l:11.59833,48.14917
 a|3|1906|||Leonrodplatz||l:11.54700,48.15940
 x|3|1892|||Ludwig-Ferdinand-Brücke||l:11.51150,48.15850
@@ -184,7 +184,7 @@ b|3|1825|||Arco-Zinneberg Palace|Palais Arco-Zinneberg|at:11.57552,48.143369,103
 b|3|1754|||Maximilianstraße 2, Loggia|Palais Toerring-Jettenbach|at:11.577667,48.1391,3741
 x|3|1890|||Eisbachbrücke||l:11.58761,48.14327
 b|3|1718|||Castle Suresnes|Schloss Suresnes|at:11.589825,48.160516,448
-b|3|1701|||Schloss Biederstein||l:11.59670,48.16500
+b|3|1701|1944||Schloss Biederstein||l:11.59670,48.16500|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
 a|3|1872|||Orleansplatz||l:11.60350,48.12830
 x|3|1924|||Stauwehr Oberföhring||at:11.616353,48.168946,894
 x|3|1912|||Hauptzollamt Munich|Hauptzollamt München|at:11.531993,48.141157,565
@@ -212,4 +212,4 @@ x|3|1871|||Braunauer Eisenbahnbrücke||l:11.56190,48.11830
 x|3|1890|||Angertorstraße 3||l:11.57028,48.13139
 a|3|1860|||Gärtnerplatz||at:11.576027,48.131705,5813
 a|3|1800|||Lenbachplatz||l:11.56860,48.14080
-x|3|1596|||Maxburg||l:11.56980,48.14020
+x|3|1596|1944||Maxburg||l:11.56980,48.14020

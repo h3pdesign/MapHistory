@@ -63,7 +63,7 @@ x|2|1490|||John Knox House||l:-3.1852,55.9506
 x|2|1466|1817|~|Old Tolbooth|Altes Tolbooth|l:-3.1912,55.9495
 x|1|1897|||McEwan Hall||l:-3.1897,55.9452
 # Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
-f|0|1101||~|Edinburgh Castle||at:-3.201217,55.948275,1186
+f|0|1101||~|Edinburgh Castle||at:-3.201217,55.948275,1186|12th century, source gives no year|12. Jahrhundert, Quelle nennt kein Jahr
 x|0|2004|||Scottish Parliament|Schottisches Parlament|at:-3.17466,55.951888,9352
 b|0|1503|||Holyrood Palace||at:-3.171613,55.952695,2775
 x|0|1866|||National Museum of Scotland||at:-3.189336,55.947071,11547
@@ -100,9 +100,9 @@ x|1|1816|||Trinity House of Leith||at:-3.171345,55.972188,177
 x|1|1853|||Slateford railway station||l:-3.24410,55.92650
 s|1|1963|||Traverse Theatre||at:-3.204245,55.947577,4267
 x|1|1617|||Gladstone's Land|Gladstone’s Land|at:-3.193699,55.949445,105
-t|1|2002|||King's Gallery|Queen's Gallery|at:-3.173838,55.952583,429
+x|1|2002|||King's Gallery|Queen's Gallery|at:-3.173838,55.952583,429
 x|1|1774|||Dundas House||at:-3.19104,55.954497,2406
-x|1|1903|||Leith Central railway station||at:-3.170908,55.9702,1182
+x|1|1903|1952|?|Leith Central railway station||at:-3.170908,55.9702,1182
 s|1|1970|||Royal Commonwealth Pool||at:-3.1728,55.939036,7760
 s|1|1952|||Murrayfield Ice Rink||at:-3.243625,55.943117,5769
 s|2|1933|||Myreside Stadium||at:-3.223552,55.927837,896
@@ -112,33 +112,33 @@ t|2|1861|||Augustine Congregational Church||at:-3.191194,55.947654,434
 t|2|1894|||St Cuthbert's Church||at:-3.205055,55.949636,1136
 t|2|1852|||St Mary Star of the Sea RC Church||at:-3.16893,55.973147,991
 n|2|1718|||Old Calton Burial Ground||at:-3.186012,55.95347,3647
-t|2|1101|||Duddingston Kirk||at:-3.149042,55.941193,214
-x|2|1934|||Balgreen Halt railway station||l:-3.25200,55.93830
-x|2|1887|||Craiglockhart railway station||l:-3.22840,55.92800
+t|2|1101|||Duddingston Kirk||at:-3.149042,55.941193,214|12th century, source gives no year|12. Jahrhundert, Quelle nennt kein Jahr
+x|2|1934|1968||Balgreen Halt railway station||l:-3.25200,55.93830
+x|2|1887|1962||Craiglockhart railway station||l:-3.22840,55.92800
 x|2|1902|||Granton Gasworks railway station||at:-3.241331,55.97832,385
 f|2|1454||~|Merchiston Tower||at:-3.213892,55.933341,149
-x|2|1884|||Morningside Road railway station||l:-3.21040,55.92550
-t|2|1979|||Edinburgh Filmhouse||at:-3.20624,55.946452,577
+x|2|1884|1962||Morningside Road railway station||l:-3.21040,55.92550
+s|2|1979|||Edinburgh Filmhouse||at:-3.20624,55.946452,577
 t|2|1863|||Gillis Centre||at:-3.200435,55.934591,400
 t|2|1995|||Edinburgh International Conference Centre||at:-3.209597,55.946181,3182
-x|2|1884|||Newington railway station||l:-3.17270,55.93100
+x|2|1884|1962||Newington railway station||l:-3.17270,55.93100
 x|2|1889|||Teviot Row House||at:-3.188668,55.944901,1123
 t|2|1995|||Metropolitan Community Church of Edinburgh||at:-3.190943,55.947492,405
 t|2|1847|||St Columba's-by-the-Castle||at:-3.195495,55.948299,300
-x|2|1870|||Edinburgh Princes Street railway station||l:-3.20750,55.94920
+x|2|1870|1965||Edinburgh Princes Street railway station||l:-3.20750,55.94920
 t|2|1864|||Barclay Viewforth Church||at:-3.203463,55.940427,1068
 s|2|1970|||Gordon Aikman Lecture Theatre||at:-3.188119,55.942864,614
-x|2|1846|||Bonnington railway station||l:-3.18800,55.97250
+x|2|1846|1968||Bonnington railway station||l:-3.18800,55.97250
 x|2|1846|||Leith Citadel railway station||l:-3.17590,55.97730
 t|2|1932|||Edinburgh Synagogue||at:-3.174864,55.937892,779
-x|2|1832|||St Leonards railway station||l:-3.17570,55.94260
+x|2|1832|1968||St Leonards railway station||l:-3.17570,55.94260
 s|2|1763|||St Cecilia's Hall||at:-3.1864,55.948985,522
 t|2|1774|||St Patrick's Church||at:-3.184489,55.949662,735
-x|2|1884|||Gorgie East railway station||l:-3.23690,55.93380
+x|2|1884|1962||Gorgie East railway station||l:-3.23690,55.93380
 s|2|2006|||Meggetland Sports Complex||l:-3.23437,55.92820
-x|2|1902|||Pinkhill railway station||l:-3.26430,55.94170
-x|2|1879|||Murrayfield railway station||l:-3.23228,55.94583
-x|2|1884|||Blackford Hill railway station||l:-3.18752,55.92730
+x|2|1902|1968||Pinkhill railway station||l:-3.26430,55.94170
+x|2|1879|1962||Murrayfield railway station||l:-3.23228,55.94583
+x|2|1884|1962||Blackford Hill railway station||l:-3.18752,55.92730
 x|2|1973|||Potterrow Student Centre||at:-3.18803,55.946098,2777
 x|2|2014|||Edinburgh Student Housing Co-operative||at:-3.203424,55.940094,388
 s|2|1886|1984||Palladium Theatre||l:-3.20300,55.94500
@@ -146,24 +146,24 @@ t|2|1860|||St Catharine's Convent||at:-3.199338,55.9443,1194
 x|2|1968|||Argyle House||at:-3.200997,55.946704,2154
 t|2|1837|||Greenside Church||at:-3.182121,55.95698,502
 n|2|1846|||Rosebank Cemetery||at:-3.184984,55.96772,41984
-x|2|1868|||Leith Walk railway station||l:-3.18020,55.96210
-x|2|1869|||Abbeyhill railway station||l:-3.16702,55.95660
-x|2|1891|||Easter Road railway station||l:-3.17064,55.96126
-x|2|1879|||Granton Road railway station||l:-3.21361,55.97234
+x|2|1868|1930||Leith Walk railway station||l:-3.18020,55.96210
+x|2|1869|1964||Abbeyhill railway station||l:-3.16702,55.95660
+x|2|1891|1917||Easter Road railway station||l:-3.17064,55.96126
+x|2|1879|1962||Granton Road railway station||l:-3.21361,55.97234
 x|2|1842|||Trinity railway station||l:-3.20482,55.97913
-s|2|1880|||Royal Gymnasium Ground||at:-3.197366,55.960287,972
-x|2|1842|||Scotland Street railway station||l:-3.19556,55.96080
-s|2|1889|||New Logie Green||l:-3.19740,55.96490
-s|2|1865|||Powderhall Stadium||at:-3.194099,55.966878,842
+s|2|1880|1943|?|Royal Gymnasium Ground||at:-3.197366,55.960287,972
+x|2|1842|1868||Scotland Street railway station||l:-3.19556,55.96080
+s|2|1889|1899||New Logie Green||l:-3.19740,55.96490
+s|2|1865|1995|?|Powderhall Stadium||at:-3.194099,55.966878,842
 x|2|1963|||40 George Square||at:-3.186743,55.943385,2453
-x|2|1869|||Junction Road railway station||l:-3.17940,55.97486
+x|2|1869|1947||Junction Road railway station||l:-3.17940,55.97486
 x|2|1966|||Appleton Tower||at:-3.186772,55.944315,2275
 x|2|2008|||Informatics Forum||at:-3.187344,55.944774,1952
-x|2|1884|||Duddingston & Craigmillar railway station||l:-3.14190,55.93530
-x|2|1868|||Piershill railway station||l:-3.15140,55.95690
+x|2|1884|1962||Duddingston & Craigmillar railway station||l:-3.14190,55.93530
+x|2|1868|1964||Piershill railway station||l:-3.15140,55.95690
 s|2|1970|2018||Meadowbank Velodrome||l:-3.15151,55.95634
 t|2|1900|||Holyrood Abbey Church||at:-3.164041,55.957004,611
 x|3|1986|||Meadowbank Stadium railway station||l:-3.15770,55.95790
-x|3|1832|||Portobello (E&DR) railway station||at:-3.11805,55.949008,125
-x|3|1846|||Portobello (NBR) railway station||l:-3.11768,55.94950
-x|3|1832|||South Leith railway station||l:-3.16540,55.97650
+x|3|1832|1846|?|Portobello (E&DR) railway station||at:-3.11805,55.949008,125
+x|3|1846|1964||Portobello (NBR) railway station||l:-3.11768,55.94950
+x|3|1832|1905||South Leith railway station||l:-3.16540,55.97650

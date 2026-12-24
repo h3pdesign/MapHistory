@@ -140,6 +140,28 @@ function material(options){
   m.customProgramCacheKey=()=>'city'
   return m
 }
+// The ground: the sheet of the whole city, over it the sharp one. patch holds its middle, half its width, and 1 while it shows.
+function ground_(map,close,patch){
+  const m=new T.MeshLambertMaterial({map})
+  m.onBeforeCompile=shader=>{
+    shader.uniforms.closeMap={value:close};shader.uniforms.patch_={value:patch}
+    shader.vertexShader='varying vec2 vGround;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvGround=position.xz;')
+    shader.fragmentShader=`varying vec2 vGround;uniform sampler2D closeMap;uniform vec4 patch_;
+      float grain(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+        #define DOT(q) fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)
+        return mix(mix(DOT(i),DOT(i+vec2(1.,0.)),f.x),mix(DOT(i+vec2(0.,1.)),DOT(i+1.),f.x),f.y);}
+      `+shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+      {
+        vec2 at_=(vGround-patch_.xy)/patch_.z;
+        vec4 near_=texture2D(closeMap,vec2(at_.x,-at_.y)*.5+.5);
+        diffuseColor.rgb=mix(diffuseColor.rgb,near_.rgb,patch_.w*(1.-smoothstep(.82,.98,max(abs(at_.x),abs(at_.y)))));
+        // Earth and stone are never quite even.
+        float far=clamp(1.4-1.2*max(fwidth(vGround.x),fwidth(vGround.y)),0.,1.);
+        if(far>0.)diffuseColor.rgb*=1.+far*(.09*(grain(vGround*1.7)-.5)+.09*(grain(vGround*.23)-.5));
+      }`)
+  }
+  return m
+}
 // keep: the numbers stay in memory for a tap. The others live only on the graphics card.
 function geometry(mesh,keep){
   const g=new T.BufferGeometry(),n=mesh.count
@@ -282,13 +304,17 @@ function scene({city,items,buffer,host,names,year,show}){
   const sheet=document.createElement('canvas');sheet.width=phone?3072:4096;sheet.height=Math.round(sheet.width*z1/x1)
   const paint=sheet.getContext('2d'),texture=new T.CanvasTexture(sheet)
   texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
-  const floor=new T.Mesh(shape,new T.MeshLambertMaterial({map:texture}));floor.receiveShadow=true
+  // The ground around the place in view has a sheet of its own, drawn sharply once the view rests.
+  const close=document.createElement('canvas');close.width=close.height=phone?1536:2048
+  const closePaint=close.getContext('2d'),closeTexture=new T.CanvasTexture(close),patch=new T.Vector4(0,0,1,0)
+  closeTexture.colorSpace=T.SRGBColorSpace;closeTexture.anisotropy=texture.anisotropy
+  const floor=new T.Mesh(shape,ground_(texture,closeTexture,patch));floor.receiveShadow=true
   const beyond=new T.Mesh(new T.RingGeometry(1,60000,48).rotateX(-Math.PI/2),new T.MeshLambertMaterial({color:country}));beyond.position.y=2
   const stone=material({side:T.DoubleSide}),plaster=material({})
-  const monuments=new T.Mesh(new T.BufferGeometry(),stone),town=new T.Group()
-  for(const mesh of [monuments,floor])mesh.castShadow=true
-  monuments.receiveShadow=true
-  world.add(floor,beyond,monuments,town)
+  const monuments=new T.Mesh(new T.BufferGeometry(),stone),posts=new T.Mesh(new T.BufferGeometry(),stone),town=new T.Group()
+  for(const mesh of [monuments,posts,floor])mesh.castShadow=true
+  monuments.receiveShadow=posts.receiveShadow=true
+  world.add(floor,beyond,monuments,posts,town)
   // Where houses may stand: 1 metre in 4.
   const plot=document.createElement('canvas'),fine=4;plot.width=Math.ceil(2*x1/fine);plot.height=Math.ceil(2*z1/fine)
   const pen=plot.getContext('2d',{willReadFrequently:true})
@@ -302,32 +328,76 @@ function scene({city,items,buffer,host,names,year,show}){
   const cleared=city.clear.map(([from,to,ink,ring])=>[from,to,ink,ring.map(p=>place(...p))])
   const clear=()=>cleared.filter(([from,to])=>from<=year()&&(to??Infinity)>=year())
 
-  function draw(now,town_){
-    const s=sheet.width/(2*x1),next=random(3)
+  // s: pixels of a metre. The sharp sheet starts at x0, z0 and gets kerbs and paving.
+  function draw(paint,s,now,town_,x0=-x1,z0=-z1,near){
+    const next=random(3),W=2*x1*s,H=2*z1*s
     const fill=(rings,ink,alpha=1)=>{trace(paint,s,rings);paint.globalAlpha=alpha;paint.fillStyle=ink;paint.fill('evenodd');paint.globalAlpha=1}
-    paint.fillStyle=country;paint.fillRect(0,0,sheet.width,sheet.height)
+    paint.setTransform(1,0,0,1,-(x0+x1)*s,-(z0+z1)*s)
+    paint.fillStyle=country;paint.fillRect(0,0,W,H)
     // Fields and pastures.
     for(let i=0;i<900;i++){
-      paint.save();paint.translate(next()*sheet.width,next()*sheet.height);paint.rotate(Math.floor(next()*3)*.5+.2)
+      paint.save();paint.translate(next()*W,next()*H);paint.rotate(Math.floor(next()*3)*.5+.2)
       paint.globalAlpha=.28;paint.fillStyle=['#c3b878','#8f9f63','#b7a86c','#7f9258','#cbbd86'][Math.floor(next()*5)]
       paint.fillRect(0,0,(60+next()*170)*s,(50+next()*110)*s);paint.restore()
     }
     paint.lineJoin=paint.lineCap='round'
+    const line_=(ways,ink,width)=>{trace(paint,s,ways,false);paint.strokeStyle=ink;paint.lineWidth=width*s;paint.stroke()}
     if(town_){fill([town_],'#cdbb92');trace(paint,s,[town_]);paint.strokeStyle='#cdbb92';paint.lineWidth=24*s;paint.globalAlpha=.6;paint.stroke();paint.globalAlpha=1}
     for(const [,,ink,ring] of clear())fill([ring],ink)
     for(const item of now)if(item.kind==='o'){fill(ringsOf(item),'#7f9a58');trace(paint,s,ringsOf(item));paint.strokeStyle='#b8a878';paint.lineWidth=3*s;paint.stroke()}
     if(river){fill(ringsOf(river),colours.water);trace(paint,s,ringsOf(river));paint.strokeStyle='#8d8a5e';paint.lineWidth=5*s;paint.stroke()}
     for(const item of now)if(item.kind==='h'&&item!==river)fill(ringsOf(item),colours.water)
-    for(const pass of [0,1])for(const item of now)if(item.kind==='r'&&!item.bridge){
-      trace(paint,s,item.ways,false);paint.strokeStyle=pass?'#e4dac2':'#a8966f';paint.lineWidth=(wide(item.rank)+(pass?0:2.5))*s;paint.stroke()
+    const roads=now.filter(i=>i.kind==='r'&&!i.bridge)
+    for(const item of roads)line_(item.ways,'#9a8963',wide(item.rank)+(near?1.6:2.5))
+    // Raised walks on both sides of a roadway of dark stone. From afar both blend into one tone.
+    for(const item of roads)line_(item.ways,near?'#ddd0b0':'#c9bda2',wide(item.rank)+(near?1:0))
+    if(near){
+      const inView=(x,z)=>x>x0-3&&z>z0-3&&(x-x0)*s<paint.canvas.width+3*s&&(z-z0)*s<paint.canvas.height+3*s
+      for(const item of roads)line_(item.ways,'#80755f',wide(item.rank)*.7+.5)
+      for(const item of roads)line_(item.ways,'#a89d86',wide(item.rank)*.7)
+      // Single slabs, as large as those of the Via Appia.
+      if(s>1.1)for(const item of roads)for(const way of item.ways){
+        const half=wide(item.rank)*.35,rows=Math.max(3,Math.round(half*2/1.15)),step=half*2/rows
+        for(const [x,z,ux,uz] of along(way,1.25))if(inView(x,z))for(let k=0;k<rows;k++){
+          const b=-half+(k+.5)*step,a=(k%2)*.6+(next()-.5)*.3,tone=next()
+          paint.setTransform(ux*s,uz*s,-uz*s,ux*s,(x+a*ux-b*uz-x0)*s,(z+a*uz+b*ux-z0)*s)
+          paint.fillStyle=['#b4a991','#a0957e','#aba08a','#978c77','#bbb09a'][Math.floor(tone*5)]
+          paint.beginPath();paint.moveTo(-.55,-.3);paint.lineTo(-.2,-.5);paint.lineTo(.4,-.46);paint.lineTo(.56,.1);paint.lineTo(.2,.5);paint.lineTo(-.42,.42);paint.fill()
+        }
+      }
+      paint.setTransform(1,0,0,1,-(x0+x1)*s,-(z0+z1)*s)
     }
-    for(const item of now)if(item.kind==='a'||['temple','baths','bathsDome','court'].includes(item.model.kind))fill(item.parts.map(p=>p.ring),item.kind==='m'?'#b9b98a':'#d9cfb8')
+    for(const item of now)if(item.kind==='a'||['temple','baths','bathsDome','court'].includes(item.model.kind)){
+      const rings=item.parts.map(p=>p.ring)
+      fill(rings,item.kind==='m'?'#b9b98a':'#d9cfb8')
+      if(!near||item.kind==='m')continue
+      // Slabs of a square, laid along its long side as in lid() of cityModel.js.
+      for(const ring of rings){
+        const f=frame(ring),grid=[]
+        for(let b=-3*Math.floor(f.w/6);b<=f.w/2;b+=3)grid.push([[-f.l/2,b],[f.l/2,b]])
+        for(let a=-3*Math.floor(f.l/6);a<=f.l/2;a+=3)grid.push([[a,-f.w/2],[a,f.w/2]])
+        paint.save();trace(paint,s,[ring]);paint.clip()
+        trace(paint,s,grid.map(g=>g.map(([a,b])=>[f.x+a*f.ux-b*f.uz,f.z+a*f.uz+b*f.ux])),false);paint.strokeStyle='#8f836a';paint.globalAlpha=.3;paint.lineWidth=.12*s;paint.stroke()
+        paint.restore();trace(paint,s,[ring]);paint.strokeStyle='#a99d82';paint.lineWidth=.5*s;paint.stroke()
+      }
+    }
     // The edge fades into the country beyond.
     for(const [a,b,c,d] of [[0,0,1,0],[1,0,0,0],[0,0,0,1],[0,1,0,0]]){
-      const e=700*s,g=paint.createLinearGradient(a?sheet.width:0,b?sheet.height:0,a?sheet.width-e:c?e:0,b?sheet.height-e:d?e:0)
-      g.addColorStop(0,country);g.addColorStop(1,country+'00');paint.fillStyle=g;paint.fillRect(0,0,sheet.width,sheet.height)
+      const e=700*s,g=paint.createLinearGradient(a?W:0,b?H:0,a?W-e:c?e:0,b?H-e:d?e:0)
+      g.addColorStop(0,country);g.addColorStop(1,country+'00');paint.fillStyle=g;paint.fillRect(0,0,W,H)
     }
-    texture.needsUpdate=true
+  }
+  // Draws the sharp sheet again when the view has moved to another part or scale.
+  let standing=[],settled
+  function sharpen(force){
+    const {x,z}=controls.target,far=camera.position.distanceTo(controls.target),half=Math.max(150,Math.min(700,far*.95))
+    if(far>1500){patch.w=0;return}
+    if(!force&&patch.w&&Math.hypot(x-patch.x,z-patch.y)<patch.z*.3&&half<patch.z*1.3&&half>patch.z*.55)return
+    const began=performance.now()
+    patch.set(x,z,half,1)
+    draw(closePaint,close.width/(2*half),standing,settled,x-half,z-half,true)
+    closeTexture.needsUpdate=true
+    performance.measure('ground',{start:began})
   }
 
   // touch: which triangles belong to which monument
@@ -335,6 +405,7 @@ function scene({city,items,buffer,host,names,year,show}){
   function build(){
     const began=performance.now()
     const y0=year(),now=items.filter(i=>stands(i.row,y0)),mesh=new Mesh(),lift=city.river
+    mesh.posts=new Mesh()
     for(const item of now)item.bridge=item.kind==='r'&&/^Pons /.test(item.name[0])
     const grounds=now.filter(i=>i.kind==='g'),town_=grounds.at(-1)?.parts[0]?.ring
     land.reset()
@@ -409,11 +480,11 @@ function scene({city,items,buffer,host,names,year,show}){
       const share=huts?.3:y0<-378?.6:y0<=410?.97:Math.max(.25,.97-(y0-410)/230*.75)
       list=houses({box:bounds,free:free_,take,streets,tall,kind:huts?'huts':'town',share})
     }
-    // In squares of 700 metres, so that those outside the view are skipped.
-    const squares=new Map(),square=(x,z)=>{const key=Math.floor(x/700)+','+Math.floor(z/700);if(!squares.has(key))squares.set(key,new Mesh());return squares.get(key)}
-    for(const h of list)house(square(h.x,h.z),h,land.at,huts,phone)
+    // In squares of 700 metres, so that those outside the view are skipped and distant ones stay simple.
+    const squares=new Map(),square=(x,z)=>{const i=Math.floor(x/700),j=Math.floor(z/700),key=i+','+j;if(!squares.has(key))squares.set(key,{x:(i+.5)*700,z:(j+.5)*700,houses:[],trees:[]});return squares.get(key)}
+    for(const h of list)square(h.x,h.z).houses.push(h)
     const next=random(11),gardens=now.filter(i=>i.kind==='o'),wet=ringsOf(river)
-    const plant=(x,z,h)=>tree(square(x,z),x,z,land.at(x,z)-.3,h,next())
+    const plant=(x,z,h)=>square(x,z).trees.push([x,z,land.at(x,z)-.3,h,next()])
     for(const item of gardens){const a=frame(item.parts[0].ring);for(let i=0;i<a.l*a.w/260;i++){const x=a.x+(next()-.5)*a.l*1.1,z=a.z+(next()-.5)*a.l*1.1;if(inside(item.parts[0].ring,x,z))plant(x,z,7+next()*8)}}
     for(const [,,ink,ring] of clear())if(ink==='#b5b184'){const a=frame(ring);for(let i=0;i<420;i++){const x=a.x+(next()-.5)*a.l,z=a.z+(next()-.5)*a.l;if(inside(ring,x,z)&&!built.some(b=>{const f=frame(b.parts[0].ring);return Math.abs((x-f.x)*f.ux+(z-f.z)*f.uz)<f.l/2+5&&Math.abs((z-f.z)*f.ux-(x-f.x)*f.uz)<f.w/2+5}))plant(x,z,6+next()*8)}}
     for(const item of now)if(item.kind==='m'&&item.parts[0]?.holes.length){
@@ -430,21 +501,53 @@ function scene({city,items,buffer,host,names,year,show}){
       plant(x,z,h)
     }
     const swap=(object,made)=>{object.geometry.dispose();object.geometry=made}
-    swap(monuments,geometry(mesh,true));touch=mesh.parts
-    for(const old of town.children)old.geometry.dispose()
-    town.clear()
-    for(const part of squares.values()){const m=new T.Mesh(geometry(part),plaster);m.castShadow=m.receiveShadow=true;town.add(m)}
+    swap(monuments,geometry(mesh,true));touch=mesh.parts;swap(posts,geometry(mesh.posts))
+    clearTown()
+    // near: 0 for the distance, 1 for phones, 2 for everything.
+    blocks=[...squares.values()].map(q=>{
+      const make=near=>{
+        const part=new Mesh()
+        for(const h of q.houses)house(part,h,land.at,huts,near)
+        for(const t of q.trees)tree(part,...t,near)
+        const m=new T.Mesh(geometry(part),plaster);m.castShadow=m.receiveShadow=true;town.add(m)
+        return m
+      }
+      return {...q,make,far:make(0)}
+    })
     const position=shape.attributes.position
     for(let i=0;i<position.count;i++){
       const x=position.getX(i),z=position.getZ(i),edge=Math.min(1,Math.min(x1-Math.abs(x),z1-Math.abs(z))/600)
       position.setY(i,2.1+(land.heights[i]-2.1)*(edge*edge*(3-2*edge)))
     }
     position.needsUpdate=true;shape.computeVertexNormals();shape.computeBoundingSphere()
-    draw(now,town_)
+    standing=now;settled=town_
+    draw(paint,sheet.width/(2*x1),now,town_);texture.needsUpdate=true;sharpen(true)
     shown=now.filter(i=>i.name[0]&&i.kind!=='g'&&i.model.kind!=='gone')
     host.dataset.houses=list.length
     shade(true);redraw()
     performance.measure('city',{start:began})
+  }
+
+  /* Houses near the camera get their details, one square a frame. Those left behind lose them. */
+  let blocks=[]
+  const sight=new T.Frustum(),reach_=phone?750:1500
+  function clearTown(){for(const old of town.children)old.geometry.dispose();town.clear();blocks=[]}
+  function refine(){
+    let made=false,wanting=false
+    sight.setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+    for(const b of blocks){
+      const away=Math.hypot(b.x-camera.position.x,camera.position.y-30,b.z-camera.position.z)-350
+      if(b.near&&away>reach_*1.25){b.near.geometry.dispose();town.remove(b.near);b.near=null;b.far.visible=true;made=true}
+      else if(!b.near&&away<reach_&&sight.intersectsSphere(b.far.geometry.boundingSphere)){
+        if(made){wanting=true;continue}
+        b.near=b.make(phone?1:2);b.far.visible=false;made=true
+      }
+    }
+    // Columns are too thin to be seen from far away.
+    const thin=camera.position.distanceTo(controls.target)<(phone?1700:3000)
+    if(posts.visible!==thin){posts.visible=thin;made=true}
+    if(made)renderer.shadowMap.needsUpdate=true
+    return wanting
   }
 
   /* Shadows are drawn again only when the view has moved to another part or scale. */
@@ -508,7 +611,10 @@ function scene({city,items,buffer,host,names,year,show}){
       pending=0
       if(!w||!h||lost)return
       pace(now)
+      camera.updateMatrixWorld()
+      const more=refine()
       renderer.render(world,camera);title()
+      if(more)redraw()
     })
   }
   let holding=false
@@ -525,7 +631,7 @@ function scene({city,items,buffer,host,names,year,show}){
     holding=false
     camera.near=Math.max(2,camera.position.distanceTo(target)/60);camera.updateProjectionMatrix()
     redraw()
-    clearTimeout(settle);settle=setTimeout(()=>{if(coarse){coarse=false;renderer.setPixelRatio(sharp())}shade();redraw()},140)
+    clearTimeout(settle);settle=setTimeout(()=>{if(coarse){coarse=false;renderer.setPixelRatio(sharp())}shade();sharpen();redraw()},140)
   })
   function zoom(factor){
     const away=camera.position.clone().sub(controls.target),l=away.length()
@@ -592,10 +698,10 @@ function scene({city,items,buffer,host,names,year,show}){
     north(){const away=camera.position.clone().sub(controls.target),flat=Math.hypot(away.x,away.z);fly([controls.target.clone(),controls.target.clone().add(new T.Vector3(0,away.y,flat))])},
     dispose(){
       observer.disconnect();cancelAnimationFrame(pending);cancelAnimationFrame(flight);clearTimeout(settle);lost=true
-      controls.dispose();texture.dispose();shape.dispose();monuments.geometry.dispose();beyond.geometry.dispose()
-      for(const m of town.children)m.geometry.dispose()
+      controls.dispose();texture.dispose();closeTexture.dispose();shape.dispose();monuments.geometry.dispose();posts.geometry.dispose();beyond.geometry.dispose()
+      clearTown()
       for(const m of [stone,plaster,floor.material,beyond.material])m.dispose()
       sun.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss()
-      sheet.width=plot.width=0
+      sheet.width=close.width=plot.width=0
     }}
 }

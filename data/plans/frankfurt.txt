@@ -139,11 +139,11 @@ t|2|1905|1939||Synagoge Friedberger Anlage||l:8.69551,50.11478
 t|2|1929|||Holy Cross Church|Heilig-Kreuz-Kirche|at:8.718181,50.127148,967
 x|2|1882|||Alte Niederräder Brücke||l:8.63139,50.08920
 x|2|1979|||Neue Niederräder Brücke||l:8.63097,50.08920
-x|2|1882|||Main-Neckar-Brücke||l:8.65389,50.09583
+x|2|1882|1927||Main-Neckar-Brücke||l:8.65389,50.09583
 x|2|1906|||Jügelhaus||at:8.652338,50.118015,4142
 t|2|1955|||Matthäuskirche Frankfurt am Main|Matthäuskirche|at:8.657469,50.110446,1076
 x|2|1911|||Old police headquarters Frankfurt am Main|Altes Polizeipräsidium Frankfurt am Main|l:8.65917,50.10944
-x|2|1301|||Galluswarte||at:8.644549,50.103104,96
+x|2|1301|||Galluswarte||at:8.644549,50.103104,96|14th century, source gives no year|14. Jahrhundert, Quelle nennt kein Jahr
 x|2|2015|||St Martin Tower||at:8.628497,50.116726,1023
 x|2|1892|||E-Werk|Elektrizitätswerk Bockenheim|at:8.64046,50.117355,1559
 x|2|1954|||Bienenkorbhaus||at:8.685759,50.114357,1487
@@ -153,19 +153,19 @@ x|2|1959|2002||Zurich building|Zürich-Haus|l:8.67019,50.11610
 x|2|1960|||BHF-Bank-Hochhaus||at:8.668499,50.116377,606
 x|2|2006|||WestendDou|WestendDuo|at:8.666473,50.117327,517
 x|2|1885|||Café Bauer||at:8.678676,50.114273,378
-x|3|1895|||Hauptpostamt Frankfurt am Main||l:8.68152,50.11430
+x|3|1895|1944||Hauptpostamt Frankfurt am Main||l:8.68152,50.11430
 x|3|1892|1954||Alemanniahaus||l:8.67855,50.11409
 x|3|1884|1953||Haus Wolfseck||l:8.67905,50.11449
 x|3|1930|||Gewerkschaftshaus||at:8.667046,50.103577,1793
 x|3|2003|||Main Forum||l:8.66617,50.10300
 x|3|1977|||Hochhaus Union Investment|Union Investment-Hochhaus|at:8.668349,50.104029,1911
-s|3|1905|||Albert-Schumann-Theater||at:8.663975,50.108446,691
+s|3|1905|1961|?|Albert-Schumann-Theater||at:8.663975,50.108446,691
 x|3|1972|||Taunusanlage 11||at:8.668367,50.112703,612
 t|3|1927|||St. Boniface|St. Bonifatius|at:8.677341,50.098181,1144
 x|3|1949|||Ignatz-Bubis bridge|Ignatz-Bubis-Brücke|l:8.69278,50.10806
 x|3|1825|||Old City Library|Alte Stadtbibliothek|at:8.693091,50.109444,779
 a|3|1809|||Allerheiligentor||l:8.69399,50.11340
-x|3|1848|||Hanauer Bahnhof|Frankfurt Hanauer Bahnhof|l:8.70222,50.11330
+x|3|1848|1913||Hanauer Bahnhof|Frankfurt Hanauer Bahnhof|l:8.70222,50.11330
 s|3|1988|||Künstlerhaus Mousonturm||at:8.698816,50.119149,948
 x|3|1910|||Schwedlerbrücke||l:8.71802,50.11570
 x|3|2013|||East Harbour Bridge Frankfurt|Osthafenbrücke Frankfurt|l:8.71167,50.10640

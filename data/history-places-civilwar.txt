@@ -47,7 +47,7 @@ CwFredericksburg -77.4700 38.2950 Fredericksburg
 CwChickasawBayou -90.8478 32.4056 Chickasaw Bayou
 CwStonesRiver -86.4306 35.8685 Stones River · Murfreesboro
 CwWhiteHouse -77.0365 38.8977 Washington · White House
-CwGalveston -94.7936 29.3100 Galveston
+CwGalveston -94.785 29.318 Galveston
 CwChancellorsville -77.6484 38.3105 Chancellorsville
 CwPortGibson -91.0228 31.9557 Port Gibson
 CwChampionHill -90.5303 32.3297 Champion Hill

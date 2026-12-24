@@ -94,7 +94,7 @@ b|2|1402||~|Couwelaar Castle||at:4.455716,51.228324,332
 x|2|1554|||Museum Brouwershuis||at:4.403229,51.22726,138
 x|2|1918|||Antwerpen-Kiel railway station||l:4.36611,51.19444
 x|2|1963|||BP building||l:4.39750,51.19250
-n|2|1786|||Kiel Cemetery||l:4.38333,51.20000
+n|2|1786|1936||Kiel Cemetery||l:4.38333,51.20000
 x|2|1969|||Provinciehuis van Antwerpen||at:4.41029,51.19935,2605
 x|2|1422|||Sint-Nicolaasgodshuis||l:4.40606,51.22042
 s|2|1968|||Stadsschouwburg Antwerpen||at:4.409891,51.215714,6278

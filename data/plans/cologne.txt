@@ -122,11 +122,11 @@ n|2|1695|||Jüdischer Friedhof Deutz||at:6.981951,50.928023,21197
 x|2|1991|||Köln-Trimbornstraße station|Haltepunkt Köln Trimbornstraße|l:6.99728,50.93565
 t|2|1927|1938||Synagoge Körnerstraße|Synagoge Ehrenfeld|l:6.92455,50.95090
 o|2|2004|||Hiroshima-Nagasaki-Park||at:6.928019,50.933813,203351
-w|2|1201|||Ulrepforte||l:6.95064,50.92535
+w|2|1201|||Ulrepforte||l:6.95064,50.92535|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
 t|2|1460|||Klein Sankt Martin|Klein St. Martin|at:6.959125,50.935548,84
 t|2|1930|||St. Engelbert||at:6.974356,50.965556,977
 t|2|1958|||Neu St. Alban||at:6.937098,50.945808,333
-t|2|1101|||Alt St. Alban||at:6.958254,50.936905,494
+t|2|1101|||Alt St. Alban||at:6.958254,50.936905,494|12th century, source gives no year|12. Jahrhundert, Quelle nennt kein Jahr
 t|2|1335|1802||Cellitinnenkloster Klein-Nazareth||l:6.95147,50.94230
 b|2|1857|||Dom-Hotel||at:6.957262,50.940393,2135
 o|2|1919|||Rosengarten der Stadt Köln||at:6.961557,50.957626,3704
@@ -150,7 +150,7 @@ s|2|1902|||Opera House|Opernhaus am Habsburgerring|at:6.938352,50.93618,1126
 t|2|1893|||Herz-Jesu-Kirche|Herz Jesu|at:6.940033,50.930392,1358
 x|2|1908|||Drehbrücke|Deutzer Drehbrücke|l:6.97315,50.92770
 t|2|1961|||St. Hildegard in der Au||at:6.964802,50.960792,558
-w|2|901||~|Griechenpforte||l:6.94769,50.93080
+w|2|901||~|Griechenpforte||l:6.94769,50.93080|10th century, source gives no year|10. Jahrhundert, Quelle nennt kein Jahr
 s|2|1872|1943||Stadttheater in der Glockengasse||l:6.95089,50.93855
 x|2|2001|||Gerling Ring-Karree||at:6.940807,50.941041,420
 x|2|1969|||Buchhandlung Walther König||at:6.944826,50.938656,100

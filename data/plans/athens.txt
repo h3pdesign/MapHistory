@@ -248,18 +248,18 @@ t|1|1839|||Holy Trinity Church||at:23.645315,37.944335,1159
 x|1|1928|||Rentis mansion|Rentisgebäude|l:23.73838,37.97590
 x|2|1874|||Hotel Grande Bretagne||at:23.735402,37.97655,3872
 s|2|2004|||Faliro Olympic Beach Volleyball Centre||at:23.683034,37.940742,2899
-t|2|901||~|Pantanassa church||at:23.726128,37.976484,201
+t|2|901||~|Pantanassa church||at:23.726128,37.976484,201|10th century, source gives no year|10. Jahrhundert, Quelle nennt kein Jahr
 s|1|1895|||Piraeus Municipal Theatre|Theater in Piräus|at:23.646612,37.943441,1685
 t|2|1050||~|Agioi Asomatoi||at:23.721127,37.977676,76
 s|3|1965|||Lycabettus Theatre||at:23.747189,37.984049,2184
 s|2|2004|||Faliro Sports Pavilion Arena|Faliro Sports Pavilion|at:23.69112,37.936108,11184
 t|2|1904|||Etz Chaim Synagogue||at:23.719475,37.97848,274
 t|2|1925|||St. Gregory the Illuminator Cathedral||at:23.725216,37.957665,333
-t|2|1001||~|Church of the Transfiguration||at:23.726502,37.972904,69
-t|2|1001||~|Agia Aikaterini||at:23.730997,37.971079,326
+t|2|1001||~|Church of the Transfiguration||at:23.726502,37.972904,69|11th century, source gives no year|11. Jahrhundert, Quelle nennt kein Jahr
+t|2|1001||~|Agia Aikaterini||at:23.730997,37.971079,326|11th century, source gives no year|11. Jahrhundert, Quelle nennt kein Jahr
 s|2|1970|||Peiraios 260|Peiraios 360|at:23.68953,37.961087,839
 s|2|1970|||Municipal Stadium of Kallithea Grigoris Lambrakis|Municipal Stadium of Kallithea "Grigoris Lambrakis"|at:23.71457,37.959903,1474
-t|2|1001||~|Sotira Kotaki church||at:23.732344,37.972694,425
+t|2|1001||~|Sotira Kotaki church||at:23.732344,37.972694,425|11th century, source gives no year|11. Jahrhundert, Quelle nennt kein Jahr
 x|2|1874|||Megaro Mela||at:23.728254,37.981127,1439
 b|2|1885|||Loverdos Museum|Ziller-Loverdos-Villa|at:23.73417,37.982528,417
 x|1|1869|||Piraeus railway station|Piraeus|l:23.64300,37.94910
@@ -300,7 +300,7 @@ t|2|1858|||First Greek Evangelical Church|Erste Griechische Evangelische Kirche|
 t|2|1924|||Second Greek Evangelical Church|Zweite Griechische Evangelische Kirche|at:23.724019,37.963602,245
 t|2|1919|||Saint Sophia church||at:23.725379,37.969714,174
 x|2|1902|||Athens trilogy|Athener Trilogie|l:23.73329,37.98047
-t|2|401||~|Klematios basilica||at:23.739757,37.978903,144
+t|2|401||~|Klematios basilica||at:23.739757,37.978903,144|5th century, source gives no year|5. Jahrhundert, Quelle nennt kein Jahr
 b|2|1880|||Deligiorgis mansion||at:23.737903,37.977489,385
 x|2|1836|||Prokesch-Osten house|Prokesch Osten Villa|at:23.731837,37.98276,571
 x|2|1835|||Aiolos Hotel||at:23.727046,37.974857,479

@@ -5,7 +5,7 @@ import {withParts,yearShown} from './plans.js'
 import {cityStages} from './cityStages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
-import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Route,ArrowRight,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
+import {createElement,Swords,Anchor,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Route,ArrowRight,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
 import {download} from './export.js'
@@ -15,7 +15,7 @@ import './history.css'
 
 const t=(a,b)=>language==='en'?a:b
 const categories={
-  b:['Battles','Schlachten','#bb3826',Swords],p:['Politics','Politik','#6f4aaa',Landmark],
+  b:['Battles','Schlachten','#bb3826',Swords],w:['Naval battles','Seeschlachten','#1f3a73',Anchor],p:['Politics','Politik','#6f4aaa',Landmark],
   n:['Nature','Natur','#18795c',Leaf],i:['Inventions & science','Erfindungen & Wissen','#1166af',Lightbulb],
   d:['Births','Geburten','#ba5074',Star],l:['Lives','Lebenswege','#994c17',UserRound],c:['Culture','Kultur','#997216',Palette],
   x:['Expeditions','Expeditionen','#3b5d78',Compass]
@@ -42,6 +42,8 @@ function records(){
     for(const [i,row] of rows.entries()){
       row.note=[Math.floor(i/notes),i%notes]
       row.text=normalize(row.slice(7).join(' '))
+      // Naval battles carry the mark n beside their regions and get a sign of their own.
+      if(row[2].includes('n'))row[3]='w'
     }
     return rows
   }).catch(error=>{archive=null;throw error})
@@ -512,7 +514,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       if(token!==version)return
       const covered=covering(area.value),shown=inventions.checked||area.value==='9'
       inventions.disabled=area.value==='9'
-      scope=all.filter(r=>(area.value==='A'||r[2].includes(area.value)||r[2].includes('9')&&covered(r))&&(shown||!r[2].includes('9'))&&(!topic||topic===r[3])&&(!major.checked||r[4]===2)&&terms.every(w=>r.text.includes(w)))
+      scope=all.filter(r=>(area.value==='A'||r[2].includes(area.value)||r[2].includes('9')&&covered(r))&&(shown||!r[2].includes('9'))&&(!topic||topic===r[3]||topic==='b'&&r[3]==='w')&&(!major.checked||r[4]===2)&&terms.every(w=>r.text.includes(w)))
       if(range&&!stages.plan&&(!scope.length||range[1]<extent()[0]||range[0]>extent()[1]))range=null
       slice()
       results.scrollTop=0

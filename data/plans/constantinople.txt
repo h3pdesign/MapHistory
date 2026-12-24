@@ -258,12 +258,11 @@ t|2|1464|||Mahmut Pasha Mosque||at:28.971377,41.011198,1322
 t|2|1512|||Vasat Atik Ali Pasha Mosque||at:28.941776,41.024911,445
 t|2|1866|||St. Mary of Sakızağaç Cathedral||at:28.9797,41.035559,512
 n|2|1453|||Edirnekapı Martyr's Cemetery||at:28.930869,41.031806,110921
-s|2|401||~|Cistern of Aetius|Aetius-Zisterne|l:28.93920,41.02780
 t|2|1836|||Surp Yerrortutyun Armenian Catholic Church|Surp Yerrortutyun Katolik Kilisesi|at:28.975809,41.031497,696
 t|2|1735|||Hekimoğlu Ali Pasha Mosque||at:28.935016,41.006193,828
 t|3|1757|||Yeraltı Camii||at:28.976449,41.022533,439
 t|2|1591|||Kırmızı Beyoğlu Mosque||at:28.950804,41.041959,243
-s|3|1947|||Cemil Topuzlu Open-Air Theatre||at:28.990295,41.046003,741
+s|2|1947|||Cemil Topuzlu Open-Air Theatre||at:28.990295,41.046003,741
 t|3|1895|||Taksim Surp Harutyun Church||at:28.984023,41.035031,444
 s|3|1945|||Vefa Stadium||l:28.93900,41.02780
 x|3|1872|||Yedikule railway station||at:28.92695,40.993551,1373
@@ -294,37 +293,3 @@ t|3|1893|||Panayia Evangelistria Greek Orthodox Church||at:28.980246,41.042281,5
 t|3|1832|||Hristos Analipsis Rum Ortodoks Kilisesi||at:28.932081,40.9993,299
 t|3|1805|||Agios Konstantinos–Agia Eleni Church||at:28.928551,40.996758,869
 x|3|1872|||Yenikapı railway station||l:28.95249,41.00478
-t|3|1539|||Haseki Mosque (İstanbul)||at:28.941859,41.008588,635
-t|3|1830|||Yenikapı Ayios Teodoros Greek Orthodox Church||at:28.954543,41.006854,560
-t|3|1894|||Church of St Kyriaki, Kumkapı||at:28.966143,41.004869,129
-o|3|1931|||Istanbul University Alfred Heilbronn Botanical Garden|Botanischer Garten Istanbul|l:28.96361,41.01780
-t|3|1838|||Agios Nikolaos Church (Yavuz Sultan Selim)||at:28.956765,41.027416,544
-x|3|1901|||Marasli Greek Primary School||at:28.95258,41.028405,728
-t|3|1730|||Ayvansaray Panayia Balino Church||at:28.945256,41.03583,270
-t|3|1830|||Tur-i Sina Church||at:28.947739,41.033422,337
-t|3|1204|||Agios Dimitrios Kanavis Church||at:28.945,41.037132,553
-x|3|1875|||Maçka Armory||at:28.995194,41.044716,5635
-x|3|1875|||Akaretler Sıra Evleri||at:29.002545,41.042301,663
-t|3|1833|||Panayia Rum Ortodoks Kilisesi||at:29.00536,41.043675,352
-t|3|1804|||Panayia İsodion Church||at:28.975795,41.033076,659
-t|3|1846|||Armenian Evangelical Church||at:28.974133,41.036245,250
-t|3|1844|||Tarlabaşı Meryemana Metropolitan Church||at:28.978637,41.036948,720
-t|3|1861|||Agios Konstantinos and Agia Eleni Church||at:28.977127,41.037757,390
-t|3|1585|||Haci Evhad Mosque||at:28.923901,40.996697,270
-t|3|1834|||St George Kiparissas Church||at:28.933389,41.000857,257
-t|3|1830|||Agios Nikolaos Church (Samatya)||at:28.931508,40.999189,282
-n|3|1990|||Mausoleum of Adnan Menderes||l:28.92690,41.02530
-s|3|2011|||Fatih Mimar Sinan Stadium||at:28.933893,41.024183,995
-a|3|2014|||Yenikapı Square||l:28.94556,40.99861
-t|3|1601|||Köprülü Mehmet Paşa Mosque||at:28.971769,41.008266,125
-t|3|1706|||Kaptan-ı Derya Basmacızade İbrahim Paşa Mosque||at:28.962305,41.01279,219
-x|3|2022|||Kütüphane Troleybüs||l:28.96181,41.01195
-t|3|1530|||Emir Buhari Mosque||at:28.946394,41.020067,196
-t|3|1830|||Agios Georgios Church (Fatih)||at:28.947126,41.027991,40
-t|3|1458|||Wooden Minaret Mosque||l:28.94842,41.03171
-t|3|1871|||Karaki Hüseyin Çelebi Mosque||at:28.977808,41.013133,129
-t|3|1987|||Vezir Mosque||at:28.976502,41.01464,211
-t|3|1553|||Fadil Mehmet Efendi mosque||at:28.981996,41.028562,140
-t|3|1840|||Kefeli Church||at:28.979128,41.025081,498
-t|3|1831|||The Union Church of Istanbul||at:28.976262,41.030493,291
-s|3|1955|||Muammer Karaca Theater||at:28.976432,41.031076,656

@@ -77,7 +77,7 @@ BoAngosturaTown -63.548 8.137 Angostura (Ciudad Bolívar)
 BoTalca -71.62 -35.39 Cancha Rayada, Talca
 BoTalcaTown -71.655 -35.427 Talca
 BoMaipu -70.772 -33.501 Maipú
-BoTalcahuano -73.11 -36.72 Talcahuano
+BoTalcahuano -73.137 -36.72 Talcahuano
 BoQueseras -67.98 7.707 Las Queseras del Medio
 BoPisba -72.55 5.95 Páramo de Pisba
 BoVargas -73.08 5.735 Pantano de Vargas
@@ -90,7 +90,7 @@ BoValparaiso -71.627 -33.04 Valparaíso
 BoPisco -76.222 -13.711 Pisco
 BoGuayaquil -79.879 -2.194 Guayaquil
 BoGuayaquilTown -79.883 -2.19 Guayaquil
-BoCallao -77.15 -12.055 Callao
+BoCallao -77.165 -12.043 Callao
 BoCallaoFort -77.148 -12.063 Real Felipe, Callao
 BoPasco -76.256 -10.683 Cerro de Pasco
 BoSantaAna -70.334 9.468 Santa Ana de Trujillo
@@ -106,7 +106,7 @@ BoIpiranga -46.6095 -23.5855 Ipiranga, São Paulo
 BoSalvador -38.512 -12.973 Salvador da Bahia
 BoMoquegua -70.935 -17.195 Moquegua
 BoZepita -69.1 -16.48 Zepita
-BoMaracaibo -71.6 10.7 Lake Maracaibo~Maracaibo-See
+BoMaracaibo -71.56 10.73 Lake Maracaibo~Maracaibo-See
 BoJunin -75.974 -11.215 Junín
 BoAyacucho -74.13 -13.043 Quinua, Ayacucho
 BoPotosiHill -65.75 -19.618 Cerro Rico, Potosí

@@ -21,7 +21,8 @@
 .sectionCards section{grid-column:span 2;display:flex;flex-direction:column;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 /* History lists every map and keeps growing, so it has a row of its own and never stretches another card. */
 .sectionCards .history{grid-column:1/-1}
-.history .cover{height:200px}
+.history .cover{position:relative;height:260px}
+.history .cover img{position:absolute;inset:0}
 .sectionCards .research{grid-column:1/-1;flex-direction:row}
 .research .cover{flex:0 0 38%;height:auto}
 .research .cover img{object-position:50% 45%}
@@ -73,6 +74,7 @@
   .sectionCards{display:flex;flex-direction:column;gap:16px;padding-top:20px}
   .sectionCards .research,.sectionCards .expeditions{flex-direction:column}
   .cover,.history .cover,.research .cover,.expeditions .cover{flex:none;height:120px}
+  .history .cover{height:150px}
   .about,.research .about{padding:17px 16px}
   .about ul,.about ul:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about li a{padding:9px 0}

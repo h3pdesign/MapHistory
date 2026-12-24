@@ -84,7 +84,7 @@ RusSenate 30.3017 59.9357 St Petersburg · Senate Square~Sankt Petersburg · Sen
 RusSevastopolCity 33.525 44.612 Sevastopol~Sewastopol
 RusShelon 30.35 58.13 Shelon River, near Soltsy~Schelon bei Solzy
 RusShipka 25.33 42.70 Shipka and Sheynovo~Schipka und Scheinowo
-RusSinope 35.155 42.023 Sinope~Sinope
+RusSinope 35.153 42.015 Sinope~Sinope
 RusSitka -135.335 57.050 Sitka (New Archangel)~Sitka (Neu-Archangelsk)
 RusSlavoGreek 37.6219 55.7567 Moscow · Zaikonospassky monastery~Moskau · Saikonospasski-Kloster
 RusSmolensk 32.056 54.789 Smolensk

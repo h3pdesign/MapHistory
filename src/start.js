@@ -37,6 +37,10 @@ const sections=()=>[
     ]}
 ]
 
+// Pictures of the history card, which change slowly. Each has a cut for phones and a -wide one for large screens.
+const covers=['history','history-persia','history-caliphates','history-renaissance','history-roman','history-napoleon']
+const picture=(name,wide)=>`<picture>${wide?`<source media="(min-width:701px)" srcset="./start/${name}-wide.webp">`:''}<img src="./start/${name}.webp" alt=""></picture>`
+
 export function createStart(go){
   const el=document.createElement('dialog')
   el.id='start'
@@ -52,7 +56,7 @@ export function createStart(go){
   languageButton(el.querySelector('header'))
   const q=s=>el.querySelector(s),input=q('input')
   const year=y=>number(Math.abs(y)).replace(/[.,]/g,'')+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))
-  let archive
+  let archive,cover=0
   function render(){
     el.setAttribute('aria-label',t('Start page','Startseite'))
     q('h1').textContent=t('The history of the world, on maps','Die Geschichte der Welt auf Karten')
@@ -66,7 +70,7 @@ export function createStart(go){
       [battles.length,t('animated battles','animierte Schlachten')],[sheets,t('regional map sheets','regionale Kartenblätter')]
     ].map(([value,name])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')
     q('.sectionCards').innerHTML=sections().map(({id,name,kicker,lead,text,groups})=>`<section class="${id}">
-      <a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true"><picture>${id==='history'?'<source media="(min-width:701px)" srcset="./start/history-wide.webp">':''}<img src="./start/${id}.webp" alt=""></picture></a>
+      <a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true">${id==='history'?picture(covers[cover],true):picture(id)}</a>
       <div class="about">${kicker?`<div class="kicker">${kicker}</div>`:''}<h2><a href="${links[id]}">${name}${createElement(ArrowRight).outerHTML}</a></h2>${lead?`<p class="question">${lead}</p>`:''}<p>${text}</p>
       ${groups.map(([title,rows])=>`${title?`<h3>${title}</h3>`:''}<ul>${rows.map(([text,to])=>`<li><a href="${to.startsWith('#')?to:links[id]+to}">${text}</a></li>`).join('')}</ul>`).join('')}</div></section>`).join('')
     q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/MapHistory#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.</p>
@@ -76,6 +80,21 @@ export function createStart(go){
   }
   onLanguage(render)
   fetch('./history/manifest.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{archive=data;render()}).catch(()=>{})
+  const still=matchMedia('(prefers-reduced-motion: reduce)')
+  // The next picture loads only when its turn comes, and fades in once it is ready.
+  setInterval(async()=>{
+    if(!el.open||document.hidden||still.matches)return
+    const next=(cover+1)%covers.length,box=q('.history .cover'),old=box.lastElementChild
+    if(box.childElementCount>1)return
+    box.insertAdjacentHTML('beforeend',picture(covers[next],true))
+    const added=box.lastElementChild
+    try{await added.lastElementChild.decode()}catch{return added.remove()}
+    // A change of language draws the cards again.
+    if(!added.isConnected)return
+    cover=next
+    await added.animate({opacity:[0,1]},{duration:2500,easing:'ease-in-out'}).finished.catch(()=>{})
+    old.remove()
+  },9000)
   q('form').onsubmit=e=>{
     e.preventDefault()
     go('history','#history?area=A&q='+encodeURIComponent(input.value.trim()))

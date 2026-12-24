@@ -43,6 +43,12 @@ test('the inventions layer covers the world, most of all Europe from 1700 to 195
   const all=(await records()).filter(r=>r[2].includes('9')),europe=all.filter(r=>r[0]>=1700&&r[0]<=1950&&r[2].includes('U'))
   assert.ok(all.length>=1000&&europe.length>all.length/2,all.length+' '+europe.length)
 })
+test('naval battles of all ages lie apart from the land battles',async()=>{
+  const all=(await records()).filter(r=>r[2].includes('n'))
+  assert.ok(all.length>=500,String(all.length))
+  assert.ok(all.every(r=>r[3]==='b'))
+  for(const [from,to] of [[-600,0],[1,1000],[1001,1500],[1501,1700],[1701,1850],[1851,1913],[1914,1945],[1946,2030]])assert.ok(all.some(r=>r[0]>=from&&r[0]<=to),from+' '+to)
+})
 test('clusters keep every event, spread apart and open up when zooming in',async()=>{
   const ranked=(await records()).sort(byRank)
   let last=0

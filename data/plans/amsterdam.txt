@@ -158,7 +158,7 @@ s|2|1882|||Hollandsche Manege||at:4.871854,52.361372,1876
 x|2|1882|1976||Hirsch & Cie.|Hirsch & Cie|l:4.88254,52.36355
 w|2|1664|1862||Leidsepoort||l:4.88240,52.36343
 s|2|1637|1660||Schouwburg of Van Campen||l:4.88422,52.36929
-s|2|1617|||First Dutch Academy||at:4.884077,52.369371,364
+s|2|1617|1637|?|First Dutch Academy||at:4.884077,52.369371,364
 w|2|1837|||Haarlemmerpoort||at:4.88308,52.384967,574
 t|2|1854|||Church of Our Lady||at:4.883477,52.372756,3255
 x|2|1617|||West-Indisch Huis||l:4.89189,52.38000
@@ -183,7 +183,7 @@ x|3|1971|||A'DAM||at:4.902138,52.383772,1338
 x|3|1884|||Huis met de Kabouters||at:4.904207,52.355975,212
 w|3|1770|||Muiderpoort||at:4.919475,52.363733,364
 a|3|1873|||Jonas Daniël Meijerplein||at:4.904993,52.36727,5336
-x|3|1978|||Bijlmerbajes||l:4.92278,52.33944
+x|3|1978|2016||Bijlmerbajes||l:4.92278,52.33944
 x|3|2008|||Amsterdam University College||at:4.95093,52.355018,1522
 t|3|1952|||Sint-Josephkerk||at:4.845424,52.373158,1371
 t|3|1608|||Singelkerk||at:4.888333,52.367543,777
@@ -201,7 +201,7 @@ t|3|1663|||Petruskerk|Petruskerk (Sloterdijk)|at:4.846546,52.386715,303
 a|3|1930|||Europaplein||at:4.891271,52.342002,14381
 x|3|1932|||Zomerdijkstraat studio housing||l:4.90361,52.34250
 x|3|1927|||Huize Lydia||l:4.88112,52.35302
-t|3|1801|||Obrecht church||at:4.874702,52.355769,2022
+t|3|1801|||Obrecht church||at:4.874702,52.355769,2022|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
 x|3|1937|||Blauwe Theehuis||at:4.872583,52.358841,317
 t|3|1857|||De Duif||at:4.896793,52.361278,911
 a|3|1915|||Kleine-Gartmanplantsoen||at:4.883416,52.363358,2760

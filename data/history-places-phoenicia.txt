@@ -30,7 +30,7 @@ PhKaralis 9.114 39.218 Karalis · Cagliari
 PhSpainEast -.48 38.35 South-eastern Spain~Südostspanien
 PhNewCarthage -.984 37.6022 New Carthage · Cartagena~Neukarthago · Cartagena
 PhCissa 1.25 41.12 Cissa · near Tarragona~Cissa · bei Tarragona
-PhEbroMouth .87 40.72 Mouth of the Ebro~Ebromündung
+PhEbroMouth 0.881 40.72 Mouth of the Ebro~Ebromündung
 PhArno 11.0 43.8 Arno valley~Arnotal
 PhFalernus 14.05 41.17 Ager Falernus
 PhRomeGate 12.51 41.91 Before the walls of Rome~Vor den Mauern Roms
