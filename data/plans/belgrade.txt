@@ -1,0 +1,169 @@
+# Belgrade from Celtic and Roman Singidunum to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|-279|90|~|-||poly:20.4478,44.8240 20.4500,44.8230 20.4530,44.8232 20.4540,44.8215 20.4515,44.8200 20.4490,44.8215
+g|9|86|450|~|-||poly:20.4471,44.8240 20.4528,44.8270 20.4553,44.8246 20.4496,44.8216
+g|9|100|450|~|-||poly:20.4496,44.8216 20.4553,44.8246 20.4588,44.8218 20.4600,44.8198 20.4570,44.8175 20.4530,44.8188
+g|9|535|1950||-||poly:20.4475,44.8230 20.4478,44.8236 20.4490,44.8240 20.4503,44.8249 20.4512,44.8254 20.4519,44.8250 20.4524,44.8242 20.4527,44.8237 20.4515,44.8230 20.4500,44.8225 20.4492,44.8221 20.4486,44.8228
+g|9|1404|1950||-||poly:20.4475,44.8230 20.4462,44.8231 20.4454,44.8242 20.4455,44.8256 20.4465,44.8266 20.4485,44.8275 20.4518,44.8276 20.4520,44.8262 20.4519,44.8250 20.4512,44.8254 20.4503,44.8249 20.4490,44.8240 20.4478,44.8236
+g|9|1404|1950|~|-||poly:20.4520,44.8280 20.4600,44.8275 20.4650,44.8235 20.4620,44.8195 20.4570,44.8178 20.4520,44.8180 20.4495,44.8200 20.4500,44.8222 20.4535,44.8226 20.4540,44.8250
+g|9|1720|1950|~|-||poly:20.4495,44.8200 20.4500,44.8160 20.4540,44.8155 20.4600,44.8168 20.4645,44.8195 20.4680,44.8235 20.4620,44.8270 20.4560,44.8285 20.4520,44.8280 20.4545,44.8240 20.4535,44.8215
+g|9|1867|1950|~|-||poly:20.4500,44.8200 20.4500,44.8150 20.4520,44.8110 20.4560,44.8080 20.4640,44.8060 20.4720,44.8080 20.4790,44.8130 20.4780,44.8190 20.4690,44.8230 20.4620,44.8280 20.4520,44.8285 20.4545,44.8240
+g|9|1750|1950|~|-||poly:20.4080,44.8480 20.4090,44.8420 20.4150,44.8400 20.4180,44.8440 20.4140,44.8490
+g|9|1950|||-||built:belgrade_today,30
+h|0|||~|-||waters:45000
+r|3|1550||~|-||net:20.4520,44.8280 20.4600,44.8275 20.4650,44.8235 20.4620,44.8195 20.4570,44.8178 20.4520,44.8180 20.4495,44.8200 20.4500,44.8222 20.4535,44.8226 20.4540,44.8250
+r|3|1730||~|-||net:20.4495,44.8200 20.4500,44.8160 20.4540,44.8155 20.4600,44.8168 20.4645,44.8195 20.4680,44.8235 20.4620,44.8270 20.4560,44.8285 20.4520,44.8280 20.4545,44.8240 20.4535,44.8215 - poly:20.4520,44.8280 20.4600,44.8275 20.4650,44.8235 20.4620,44.8195 20.4570,44.8178 20.4520,44.8180 20.4495,44.8200 20.4500,44.8222 20.4535,44.8226 20.4540,44.8250
+r|3|1890||~|-||net:20.4500,44.8200 20.4500,44.8150 20.4520,44.8110 20.4560,44.8080 20.4640,44.8060 20.4720,44.8080 20.4790,44.8130 20.4780,44.8190 20.4690,44.8230 20.4620,44.8280 20.4520,44.8285 20.4545,44.8240 - poly:20.4520,44.8280 20.4600,44.8275 20.4650,44.8235 20.4620,44.8195 20.4570,44.8178 20.4520,44.8180 20.4495,44.8200 20.4500,44.8222 20.4535,44.8226 20.4540,44.8250 - poly:20.4495,44.8200 20.4500,44.8160 20.4540,44.8155 20.4600,44.8168 20.4645,44.8195 20.4680,44.8235 20.4620,44.8270 20.4560,44.8285 20.4520,44.8280 20.4545,44.8240 20.4535,44.8215
+r|3|1780||~|-||net:20.4080,44.8480 20.4090,44.8420 20.4150,44.8400 20.4180,44.8440 20.4140,44.8490 - poly:20.4520,44.8280 20.4600,44.8275 20.4650,44.8235 20.4620,44.8195 20.4570,44.8178 20.4520,44.8180 20.4495,44.8200 20.4500,44.8222 20.4535,44.8226 20.4540,44.8250 - poly:20.4495,44.8200 20.4500,44.8160 20.4540,44.8155 20.4600,44.8168 20.4645,44.8195 20.4680,44.8235 20.4620,44.8270 20.4560,44.8285 20.4520,44.8280 20.4545,44.8240 20.4535,44.8215 - poly:20.4500,44.8200 20.4500,44.8150 20.4520,44.8110 20.4560,44.8080 20.4640,44.8060 20.4720,44.8080 20.4790,44.8130 20.4780,44.8190 20.4690,44.8230 20.4620,44.8280 20.4520,44.8285 20.4545,44.8240
+r|2|1870|||-||net:main
+e|3|1884|||-||net:rail
+h|0||||Danube|Donau|l:20.4600,44.8310
+h|0||||Sava|Save|l:20.4450,44.8180
+w|0|90|450|?|Fort of the Legion IV Flavia|Lager der Legio IV Flavia|line:20.4471,44.8240 20.4528,44.8270 20.4553,44.8246 20.4496,44.8216 20.4471,44.8240
+w|0|535|1723|~|Upper Town|Obere Stadt|line:20.4475,44.8230 20.4478,44.8236 20.4490,44.8240 20.4503,44.8249 20.4512,44.8254 20.4519,44.8250 20.4524,44.8242 20.4527,44.8237 20.4515,44.8230 20.4500,44.8225 20.4492,44.8221 20.4486,44.8228 20.4475,44.8230
+w|0|1404|1723|~|Lower Town|Untere Stadt|line:20.4475,44.8230 20.4462,44.8231 20.4454,44.8242 20.4455,44.8256 20.4465,44.8266 20.4485,44.8275 20.4518,44.8276 20.4520,44.8262 20.4519,44.8250
+w|0|1723|||Belgrade Fortress|Festung Belgrad|wall:20.4492,44.8224+wall:20.4530,44.8235+wall:20.4480,44.8242+wall:20.4520,44.8265+wall:20.4490,44.8276+wall:20.4510,44.8279+wall:20.4457,44.8245+wall:20.4459,44.8240+wall:20.4502,44.8213+wall:20.4520,44.8219+wall:20.4524,44.8218+wall:20.4498,44.8256+wall:20.4475,44.8240+wall:20.4476,44.8270
+w|0|1720|1741|~|Austrian town wall|Österreichische Stadtbefestigung|line:20.44950,44.81950 20.45110,44.81733 20.45024,44.81720 20.45021,44.81563 20.45234,44.81603 20.45233,44.81665 20.45512,44.81616 20.45466,44.81558 20.45609,44.81442 20.45738,44.81565 20.45686,44.81621 20.46014,44.81699 20.46020,44.81633 20.46224,44.81589 20.46244,44.81740 20.46159,44.81769 20.46441,44.82001 20.46494,44.81946 20.46701,44.81982 20.46609,44.82119 20.46516,44.82113 20.46584,44.82387 20.46669,44.82358 20.46817,44.82485 20.46607,44.82554 20.46548,44.82502 20.46250,44.82800
+v|0|1521|1525|~|Taken by the Ottomans in 1521|1521 von den Osmanen erobert|poly:20.4475,44.8230 20.4462,44.8231 20.4454,44.8242 20.4455,44.8256 20.4465,44.8266 20.4485,44.8275 20.4518,44.8276 20.4520,44.8262 20.4519,44.8250 20.4512,44.8254 20.4503,44.8249 20.4490,44.8240 20.4478,44.8236
+v|0|1862|1863||Bombarded from the fortress in 1862|1862 aus der Festung beschossen|poly:20.4545,44.8240 20.4620,44.8240 20.4620,44.8195 20.4570,44.8178 20.4520,44.8180 20.4500,44.8200
+v|0|1941|1946|~|Air raids of 1941 and 1944|Luftangriffe von 1941 und 1944|poly:20.4545,44.8240 20.4640,44.8230 20.4660,44.8170 20.4640,44.8110 20.4560,44.8080 20.4510,44.8130 20.4500,44.8190
+j|0|-279|450|~|Singidunum||l:20.4540,44.8212
+j|0|1720|||Dorćol||l:20.4620,44.8235
+j|1|1720|||Savamala||l:20.4522,44.8140
+j|1|1867|||Vračar||l:20.4720,44.8050
+j|1|1750|||Zemun|Semlin|l:20.4110,44.8440
+j|1|1948|||New Belgrade|Neu-Belgrad|l:20.4260,44.8150
+r|0|100|||Knez Mihailova||road:Кнеза Михаила
+r|0|1840|||Terazije||road:Теразије
+r|1|1720|||Cara Dušana||road:Цара Душана
+r|1|1860|||Kralja Milana||road:Краља Милана
+r|1|1870|||Nemanjina||road:Немањина
+r|1|1890|||Bulevar kralja Aleksandra||road:Булевар краља Александра
+w|1|1460|||Nebojša Tower|Nebojša-Turm|l:20.4487,44.8276
+x|1|1521|1717|~|Batal Mosque|Batal-Moschee|l:20.4650,44.8120
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+t|0|2004|||Church of Saint Sava|Dom des Heiligen Sava|at:20.469188,44.798045,4462
+s|0|2004|||Belgrade Arena|Štark-Arena|at:20.421388,44.814123,15024
+x|1|1903|||National Museum of Serbia|Serbisches Nationalmuseum|at:20.459645,44.81679,2797
+t|1|1575|||Bajrakli Mosque|Bajrakli-Moschee|at:20.457567,44.8221,527
+o|1|1869|||Kalemegdan Park|Kalemegdan|at:20.450875,44.823391,431804
+x|0|1952|||Nikola Tesla Museum||at:20.470752,44.80515,289
+x|1|1941|1944||Semlin concentration camp|KZ Semlin (Sajmište)|l:20.44250,44.80806
+s|1|1869|||National Theatre|Nationaltheater Belgrad|at:20.461005,44.817006,2610
+t|1|1940|||St. Mark's Church|Kirche des Hl. Markus|at:20.468929,44.810449,2416
+t|0|1840|||St. Michael's Cathedral|Kathedrale Hl. Michael|at:20.452195,44.818084,787
+x|0|2012|||Ada Bridge|Savebrücke über die Ada Ciganlija|l:20.42619,44.79506
+x|0|1964|||Ušće Tower|Ušće Towers|l:20.43694,44.81611
+a|0|1866|||Republic Square|Platz der Republik|l:20.46011,44.81644
+x|1|1926|||University Library Svetozar Marković|Bibliothek der Universität Belgrad|at:20.474766,44.806145,1259
+s|1|1973|||Aleksandar Nikolić Hall|Hala Pionir|at:20.48504,44.815527,5255
+x|1|1965|||Museum of Contemporary Art|Museum für zeitgenössische Kunst|l:20.44222,44.81944
+x|0|1936|||House of the National Assembly|Haus der Nationalversammlung|at:20.465932,44.811727,4795
+x|1|1884|2018||Belgrade Main railway station|Bahnhof Belgrad|l:20.45556,44.80861
+x|1|1924|||Belgrade Military Museum||at:20.449806,44.821919,1997
+t|1|1925|||Belgrade Synagogue|Synagoge|at:20.457232,44.815283,279
+x|1|1990|||Belgrade Centre railway station|Bahnhof Belgrad Zentrum|at:20.453612,44.793553,48454
+x|1|1970|||Gazela Bridge|Gazela|l:20.44083,44.80278
+x|1|1957|||Branko's Bridge|Brankov most|l:20.44833,44.81472
+x|1|1974|||Beograđanka||at:20.463671,44.807223,2364
+x|1|1934|||Ethnographic Museum|Ethnographisches Museum|at:20.456459,44.819873,799
+o|1|1954|||Tašmajdan Park|Tašmajdan|at:20.470596,44.80922,64947
+x|1|1946|||Pančevo Bridge|Pančevo-Brücke|l:20.49200,44.82800
+t|1|1869|||Ružica Church|Rosenkirche|at:20.451296,44.8255,222
+x|1|1884|||Stari Dvor|Altes Palais|at:20.462601,44.810852,1861
+o|1|1936|||Belgrade Zoo|Zoologischer Garten Belgrad|at:20.453607,44.825851,49310
+t|1|1877|||Alexander Nevsky Cathedral|Alexander-Newski-Kirche|at:20.466092,44.820439,465
+o|1|1874|||Jevremovac botanic garden|Botanischer Garten Jevremovac|l:20.47389,44.81528
+x|1|1979|||New Railroad Bridge|Neue Belgrader Eisenbahnbrücke|l:20.43611,44.79944
+s|1|1957|||Omladinski stadion||at:20.492777,44.815317,9304
+t|1|1979|||Sava Centar||l:20.43030,44.80850
+n|1|1886|||Belgrade New Cemetery|Neuer Friedhof Belgrad|at:20.489284,44.808067,298482
+t|1|1924|||Co-cathedral of Christ the King|Crkva Krista Kralja|at:20.466914,44.806854,325
+s|1|1956|||Atelje 212|Atelier 212|at:20.468168,44.814352,916
+t|1|1863|||Church of the Ascension|Christi-Himmelfahrtskirche|at:20.46157,44.807931,387
+x|1|1942|||Old Sava Bridge|Save-Brücke|l:20.44778,44.81083
+x|1|1939|||Palace Albania|Palast Albanien|at:20.460191,44.815172,536
+t|1|1938|||Cathedral of the Blessed Virgin Mary||at:20.475853,44.794631,264
+t|2|1925|||Church of the Holy Trinity||at:20.469197,44.81125,1470
+s|2|1951|||FK Obilić Stadium|Stadion Obilić|l:20.49464,44.79159
+x|1|1405|||Despot Stefan Tower|Tor des Despoten|l:20.45111,44.82528
+t|2|1774|||Church of the Nativity of the Theotokos|Kirche Mariä Geburt (Zemun)|at:20.409571,44.844767,617
+x|2|1793|||Ičko’s House|Ičkos Haus|at:20.408526,44.84479,249
+t|2|1937|||Sveta Petka|Kirche der Heiligen Petka|at:20.451057,44.825746,110
+x|2|1935|||Building of the Patriarchate|Patriarchenpalast Belgrad|at:20.451674,44.817682,1765
+x|2|1941|||BIGZ building||l:20.44626,44.79691
+x|2|1995|||Vukov Spomenik railway station|Bahnhof Vukov spomenik|l:20.47734,44.80522
+x|2|1890|||National Bank building|Nationalbankgebäude|at:20.453733,44.818404,2075
+x|2|1957|||Dom Sindikata||at:20.462276,44.813131,1414
+x|2|1932|||Agrarian Bank Building|Gebäude der Agrarbank|at:20.463625,44.812693,852
+x|2|1895|||Krstić brothers' home|Dom braće Krstić|at:20.468517,44.805689,108
+t|2|1929|||Church of Saint Anthony of Padua||at:20.490564,44.796811,698
+x|2|1935|||Air force command building||at:20.413381,44.841611,2601
+t|2|1786|||Monastery of Saint Archangel Gabriel||l:20.41005,44.84125
+o|2|1961|||Park of Friendship|Park der Freundschaft in Neu Belgrad|at:20.432841,44.821744,782082
+o|2|1944|||Pioneers Park||l:20.46440,44.81050
+x|2|1908|||Vučo’s House on the Sava River|Vučina kuća na Savi|at:20.452716,44.813216,826
+s|2|1949|||Terazije Theatre||at:20.459429,44.81251,2001
+t|2|1937|||Vavedenje Monastery||l:20.44390,44.79190
+x|2|1993|||Karađorđe's Park railway station||l:20.46530,44.79310
+x|2|1908|||House of Leona Panajot|Haus von Leona Panajot|at:20.464676,44.819199,300
+x|2|1890|||“Saint Sava” House|Sveti-Sava-Haus|at:20.458185,44.824677,532
+x|2|1928|||Cvijeta Zuzorić Art Pavilion||l:20.45400,44.82250
+s|2|1947|||Belgrade Drama Theatre|Schauspielhaus Belgrad|at:20.48613,44.79704,2004
+t|2|1863|||Zemun Synagogue|Synagoge|at:20.408606,44.842829,267
+w|2|1401|||Zindan Gate|Zindan-Tor|at:20.451361,44.825147,174
+x|2|1926|||Ruski car Tavern||l:20.45920,44.81570
+x|2|1932|||Ilija M. Kolarac Endowment||at:20.456261,44.819094,1909
+x|2|1884|||Milan Piroćanac house|Haus von Milan Piroćanac|at:20.462184,44.817697,391
+x|2|1933|||Artisans Club Building|Gebäude des Handwerksverbandes|at:20.465973,44.815145,1199
+x|2|1927|||House of Milutin Milanković|Haus von Milutin Milanković|at:20.478741,44.815715,169
+x|2|1863|||Great School Building||at:20.45847,44.820865,294
+t|2|1752|||Franciscan monastery in Zemun|Franziskanerkloster zum hl. Johannes dem Täufer|at:20.411057,44.842495,742
+s|2|1974|||Pinki Hall||at:20.410815,44.840525,3707
+x|2|1910|||Mika Alas's House|Dom Mike Alasa|at:20.451145,44.817227,190
+x|2|1883|||House of the Veljković Family|Haus der Familie Veljković|at:20.463721,44.802177,342
+x|2|1879|||House of Vuk's Foundation||at:20.461604,44.811159,402
+x|2|1889|||Nikola Spasić Endowment Building||at:20.45699,44.817428,1144
+x|2|1907|||Building of Merchant Stamenković||at:20.455213,44.820214,503
+b|2|1899|||Anker Palace||at:20.461011,44.812208,485
+s|2|1870|||Cinema Balkan|Kino Balkan|at:20.462112,44.816476,335
+x|2|1896|||Jevrem Grujić's House|Heim des Jevrem Grujić|at:20.467766,44.814255,244
+t|2|1905|1941||Belgrade Bet Israel Synagogue||l:20.45972,44.82556
+x|2|1940|||Faculty of Law Building|Gebäude der Juristischen Fakultät|at:20.472617,44.807292,2902
+t|2|1935|||Saint Lazar Church in Zvezdara||at:20.494387,44.802734,262
+x|2|1896|||House of King Peter I of Serbia||at:20.438841,44.790902,231
+x|2|1928|||Former Army Headquarters Building||at:20.460952,44.804949,2071
+x|2|1902|||Palata Atina||at:20.461067,44.811945,862
+x|2|1872|||Nikola Pašić`s house||at:20.463414,44.818475,172
+x|2|1837|||Realka High School Building||at:20.454672,44.820935,339
+t|2|1690|1952||El Kal Synagogue||l:20.45722,44.82611
+s|2|1989|||Bitef Theater||at:20.468468,44.818168,388
+n|2|1954|||Cemetery of the liberators of Belgrade in 1944.||l:20.48547,44.81061
+s|2|1984|||Zvezdara teatar||at:20.497652,44.79766,1870
+t|2|1786|||Church of St. Archangel Michael and Gabriel||l:20.40890,44.84110
+s|2|1995|||Theater Slavija||at:20.467151,44.800861,888
+o|3|1936|||Park Proleće||at:20.454921,44.816704,3699
+x|3|1906|||Vračar Savings Bank House||at:20.4636,44.808742,808
+x|3|1902|||Home of the Society for the Beautification of Vračar|Haus der Gesellschaft zur Verschönerung von Vračar|at:20.465122,44.806257,613
+x|3|1824|||Doctor’s Tower||l:20.45430,44.79880
+x|3|1896|||Prometna Bank Palace||l:20.45771,44.81717
+x|3|1931|||Reuniona Palace||at:20.459726,44.816233,738
+x|3|1934|||Aero Club Building||at:20.45585,44.820115,499
+x|3|1930|||Кућа породице Христић-Мијушковић||at:20.460032,44.817775,551
+x|3|1884|||Kuća porodice Milovanović||at:20.460959,44.818487,452
+x|3|1912|||Spomen dom vajara Radete Stankovića||l:20.46040,44.81950
+x|3|1880|||Kuća Laze Pačua||l:20.46140,44.81850
+x|3|1869|||National Theater Building||l:20.46062,44.81695
+x|3|1924|||The building of the Society of Saint Sava||at:20.457756,44.82496,965
+x|3|1924|||House of Momir Korunović||at:20.468399,44.793723,160
+x|3|1836|||Božić house||l:20.45800,44.82100
+x|3|2016|||Krnjača Bridge railway station||l:20.49700,44.84000
+x|3|1972|||Puppet Theater Pinocchio|Puppet Theater "Pinocchio"|at:20.415421,44.839171,422
+x|3|1931|||Villa of Lazić and Mitrović||at:20.430791,44.792555,302
+x|3|1939|||Actress Marica Popović's villa||l:20.43792,44.79224
+s|3|1841|1944||Đumrukana||l:20.44985,44.81810
+x|3|1880|||Spanish House||at:20.450316,44.814518,429
+x|3|1688|||Long Bridge||l:20.44492,44.82133
+x|3|1929|||The building of the School of Economics||at:20.46524,44.816343,1494
+x|3|1879|||Red Cross Society House||at:20.461972,44.81833,725
