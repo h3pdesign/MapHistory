@@ -243,6 +243,7 @@ NavCamperduin 4.45 52.75 Off Camperduin~Vor Camperduin
 NavToryIsland -8.7 55.4 Off Tory Island~Vor Tory Island
 NavNevis2 -62.7 17.0 Off Nevis~Vor Nevis
 NavMalta 14.35 35.55 South of Malta~Südlich von Malta
+NavGuillaumeTell 15 36.4 Between Malta and Sicily~Zwischen Malta und Sizilien
 NavGibraltarNight -5.9 35.95 Strait of Gibraltar~Straße von Gibraltar
 NavAlgeciras3 -5.42 36.1 Bay of Algeciras~Bucht von Algeciras
 NavTripoliHarbour 13.195 32.913 Tripoli harbour~Hafen von Tripolis
@@ -252,7 +253,7 @@ NavSantoDomingo -70.15 18.2 Off Santo Domingo~Vor Santo Domingo
 NavDardanelles5 26.35 40.12 Dardanelles~Dardanellen
 NavMountAthos 25.0 40.05 Off Mount Athos~Vor dem Athos
 NavZealandPoint 11.3 56.03 Off Zealand Point~Vor Sjællands Odde
-NavFinland 22.9 59.0 Gulf of Finland~Finnischer Meerbusen
+NavFinland 23.95 59.42 Off Paldiski~Vor Paldiski
 NavBasqueRoads -1.18 45.98 Basque Roads~Reede der Île d'Aix
 NavGrandPortMauritius 57.73 -20.39 Grand Port, Mauritius~Grand Port, Mauritius
 NavLissa 16.2 43.12 Off Lissa~Vor Lissa
