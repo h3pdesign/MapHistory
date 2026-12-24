@@ -7,7 +7,7 @@ w|1|300||~|Late Roman wall|Spätrömische Mauer|line:14.2872,32.6410 14.2866,32.
 w|2|535|||Byzantine wall|Byzantinische Mauer|walls:Byzantine wall
 # The harbour has silted up
 h|0|60||~|Harbour|Hafen|poly:14.2972,32.6388 14.2982,32.6399 14.3008,32.6400 14.3016,32.6399 14.3016,32.6385 14.3009,32.6384 14.3005,32.6368 14.2988,32.6367 14.2974,32.6378
-h|2|||?|Wadi Lebda|Wadi Lebda|way:14.2925,32.6315 14.2938,32.6340 14.2955,32.6360 14.2972,32.6374 14.2982,32.6382,28
+h|2|||?|Wadi Lebda|Wadi Lebda|river:14.2925,32.6315 14.2938,32.6340 14.2955,32.6360 14.2972,32.6374 14.2982,32.6382,28,250,0
 x|0|210||~|Lighthouse|Leuchtturm|rect:14.3013,32.6402,21,21,20
 x|1|210||~|Harbour warehouses|Hafenspeicher|at:14.3009,32.6374
 t|2|205||~|Temple of Jupiter Dolichenus|Tempel des Jupiter Dolichenus|at:14.2975,32.6369

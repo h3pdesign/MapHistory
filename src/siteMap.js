@@ -1,6 +1,7 @@
 import {language} from './i18n.js'
 import {trail,writeAlong} from './routeLabels.js'
-import {begin,free,tappable,read,rounded,shape,strength,vectors,town,write} from './vectorMap.js'
+import {curved} from './planEdges.js'
+import {begin,free,measured,tappable,read,rounded,shape,strength,vectors,town,write} from './vectorMap.js'
 
 // Ancient regions as shapes and labels: the flood plain, rivers, sites and the ground plans of
 // monuments. Each region has a folder in public with map.json for the overview and detail.json for
@@ -11,8 +12,8 @@ import {begin,free,tappable,read,rounded,shape,strength,vectors,town,write} from
 // 0 for the main one and 1 for a neighbour, then one ring, units of the lakes), and close up walls and marks (1/1000000°).
 // A map with `ways` knows its roads and causeways by name: each line then starts with the number of its way. See
 // network() in scripts/americas.py for what a way holds.
-const ink={plain:'#76964a',edge:'#4d6b2c',bank:'#cdbf8b',water:'#2c7186',shore:'#174a5a',text:'#33211a',region:'#6b3f20',halo:'#fbf5e4',wall:'#5d4034',canal:'#2f7f95',road:'#7a3b22',realm:'#c98a4a',edgeOfRealm:'#8c2f1c',neighbour:'#7d8f9a'}
-const fills={p:'#e0b04c',t:'#b9543a',n:'#8a6b4a',x:'#ad9268',c:'#fbf5e4',f:'#5d4034',q:'#7d7a74',h:'#2c7186',o:'#6f9440',z:'#e0b04c',b:'#8d5c7c'}
+const ink={plain:'#76964a',edge:'#4d6b2c',bank:'#cdbf8b',water:'#2c7178',shore:'#174a5a',text:'#33211a',region:'#6b3f20',halo:'#fbf5e4',wall:'#5d4034',canal:'#2f7f95',road:'#7a3b22',realm:'#c98a4a',edgeOfRealm:'#8c2f1c',neighbour:'#7d8f9a'}
+const fills={p:'#e0b04c',t:'#b9543a',n:'#8a6b4a',x:'#ad9268',c:'#fbf5e4',f:'#5d4034',q:'#7d7a74',h:'#2c7178',o:'#6f9440',z:'#e0b04c',b:'#8d5c7c'}
 // Kinds: c city, t temple, n cemetery, p pyramid, z ziggurat, b palace, f fortress, q quarry,
 // h harbour, o oasis, x other ruins. Screen pixels per degree from which sites, areas and monuments get their name.
 const steps=[6,26,60,120,230],regions=[[9,260],[40,900],[90,1500],[1500,1e9],[4500,1e9],[9000,1e9]],monuments=[3000,7000,14000,26000]
@@ -42,6 +43,8 @@ export function aboutWay([en,de,short,kurz,when,wann,fact,wissen,course,long]){
 export function siteMap(draw,folder){
   const at=[0,0,0]
   let map,detail,loading,wanted=false
+  // Banks and shores get curves once they are close, those in view alone.
+  const soft=(item,closed)=>item.soft??=measured(curved(item.points,{closed}))
   // Lines of the named roads, together by road.
   const named=(data,k)=>map.ways.map((about,i)=>({about,...Object.fromEntries(['roads','causeways'].map(layer=>[layer,(data[layer]||[]).filter(r=>r[0]===i).map(r=>shape(r.slice(1),2000*k))]))}))
   // The units are ten times finer in the close view.
@@ -86,7 +89,8 @@ export function siteMap(draw,folder){
     const {size,seen,line,ring,place}=begin(ctx,view),solid=strength(view.alpha),{globe}=view
     if(size>45)refine()
     const from=size>45&&detail||map
-    const flood=size>900&&detail?detail.softFlood??=detail.flood.map(rounded):from.flood
+    const near=size>900&&detail,flood=near?detail.softFlood??=detail.flood.map(rounded):from.flood
+    const [lakes,river,canals,channels]=['lakes','river','canals','channels'].map((layer,i)=>near?from[layer].filter(seen).map(item=>soft(item,i<2)):from[layer])
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     function area(rings,fill,edge,width,opacity){
@@ -114,22 +118,22 @@ export function siteMap(draw,folder){
       for(const [width,opacity] of [[14,.1],[7,.14]]){ctx.globalAlpha=solid*close*opacity;ctx.strokeStyle=ink.edge;ctx.lineWidth=width;ctx.stroke()}
     }
     area(flood,ink.plain,ink.edge,.9-close*.2,view.alpha*(.85+close*.07))
-    area(from.lakes,ink.water,ink.shore,.7,solid)
+    area(lakes,ink.water,ink.shore,.7,solid)
     const lines=(shapes,colour,width,dash=[])=>{
       if(!shapes.length)return
       ctx.beginPath()
       shapes.filter(seen).forEach(line)
       ctx.globalAlpha=solid;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])
     }
-    if(size>25)lines(from.canals,ink.canal,Math.min(2.2,.5+size/300))
-    if(size>25)lines(from.channels,ink.canal,Math.min(3,1+size/250),[8,4])
+    if(size>25)lines(canals,ink.canal,Math.min(2.2,.5+size/300))
+    if(size>25)lines(channels,ink.canal,Math.min(3,1+size/250),[8,4])
     // A bank of mud and sand along the river.
-    if(close&&from.river.length){
+    if(close&&river.length){
       ctx.beginPath()
-      from.river.filter(seen).forEach(ring)
+      river.filter(seen).forEach(ring)
       ctx.globalAlpha=solid*close*.55;ctx.strokeStyle=ink.bank;ctx.lineWidth=Math.min(9,3+size/2500);ctx.stroke()
     }
-    area(from.river,ink.water,size>300?ink.shore:ink.water,size>300?1:1.5,solid)
+    area(river,ink.water,size>300?ink.shore:ink.water,size>300?1:1.5,solid)
     for(const [layer,about] of known[folder]||[])if(size>(layer==='causeways'?25:10))tappable(view,about,{lines:from[layer],quiet:true})
     if(from.named){
       const roads=[],causeways=[],rough=[]

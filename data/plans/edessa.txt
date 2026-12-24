@@ -11,7 +11,7 @@ x|1||1121|~|East Gate|Osttor|l:38.79640,37.15180
 x|1|||?|West Gate|Westtor|l:38.78430,37.15100
 h|0||||Pool of Abraham|Teich Abrahams|basin:Balıklıgöl
 h|1||||Ain Zeliha|Ain Zeliha|basin:Ayn-Zeliha Gölü
-h|1|||~|Daisan (Skirtos), diverted by Justinian|Daisan (Skirtos), von Justinian umgeleitet|way:38.78150,37.15200 38.78400,37.15480 38.78700,37.15680 38.79100,37.15880 38.79450,37.15680 38.79650,37.15350 38.79780,37.15100 38.79830,37.14700,16
+h|1|||~|Daisan (Skirtos), diverted by Justinian|Daisan (Skirtos), von Justinian umgeleitet|river:38.78150,37.15200 38.78400,37.15480 38.78700,37.15680 38.79100,37.15880 38.79450,37.15680 38.79650,37.15350 38.79780,37.15100 38.79830,37.14700,16,250,250
 t|0|554|1180|?|Cathedral of the Holy Wisdom|Kathedrale der Heiligen Weisheit|l:38.78620,37.14860|Rebuilt under Justinian after the flood, with a famous mosaic. Its place is not known for certain.|Unter Justinian nach der Flut neu gebaut und für seine Mosaiken berühmt. Die Lage ist nicht sicher bekannt.
 t|1|457|1183|?|Church of St John the Baptist|Kirche Johannes’ des Täufers|l:38.78581,37.14943
 t|1|435|1169|?|Church of St Stephen|Stephanskirche|l:38.78991,37.15112

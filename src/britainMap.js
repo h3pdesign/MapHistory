@@ -1,4 +1,4 @@
-import {begin,free,read,shape,spots,strength,tappable,town,vector,vectors,write} from './vectorMap.js'
+import {begin,free,read,shape,spots,strength,tappable,town,vector,vectors,write,veil} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 
@@ -72,13 +72,13 @@ export function britainMap(draw){
   }
   function base(ctx,view){
     if(!map)return
-    const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),{now,within}=state(view),near=Math.max(0,Math.log2(size/8))
+    const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),{now,within}=state(view),near=Math.max(0,Math.log2(size/8))
     if(size>70)refine()
     const fine=size>70&&detail||map,least=1.2/size,calm=size>400?.7:1
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     const land=fine.land.filter(r=>r.reach>least&&seen(r))
-    if(land.length){
+    if(fade&&land.length){
       ctx.save()
       ctx.beginPath();land.forEach(ring);ctx.clip()
       for(const r of now.realms){
@@ -91,11 +91,11 @@ export function britainMap(draw){
       const thick=Math.min(2.4,.9+near*.25)
       ctx.beginPath();for(const l of now.borders)if(seen(l))line(l,true)
       ctx.strokeStyle=ink.border
-      ctx.globalAlpha=solid*.2;ctx.lineWidth=thick+4;ctx.stroke()
-      ctx.globalAlpha=solid*.85;ctx.lineWidth=thick;ctx.stroke()
+      ctx.globalAlpha=solid*.2*fade;ctx.lineWidth=thick+4;ctx.stroke()
+      ctx.globalAlpha=solid*.85*fade;ctx.lineWidth=thick;ctx.stroke()
       ctx.restore()
       ctx.beginPath();land.forEach(ring)
-      ctx.globalAlpha=solid*.55;ctx.strokeStyle='#5d4034';ctx.lineWidth=.8;ctx.stroke()
+      ctx.globalAlpha=solid*.55*fade;ctx.strokeStyle='#5d4034';ctx.lineWidth=.8;ctx.stroke()
     }
     function stroke(items,colour,width,dash=[]){
       if(!items.length)return
