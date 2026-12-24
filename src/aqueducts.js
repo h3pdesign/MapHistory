@@ -6,8 +6,10 @@ import {language} from './i18n.js'
 // them from data/aqueducts.txt. The file loads once they come into view.
 // Screen pixels per degree from which aqueducts of each rank show, and from which their names do.
 const steps=[14,60,110,220],named=[34,150,300,600]
+// From here on the lines stand on arches.
+const arched=260
 const last=640,serif='Georgia,"Times New Roman",serif'
-// A bright channel between dark walls, unlike the rivers and roads.
+// A bright channel on a row of arches, unlike the rivers, roads and routes.
 export const ink={line:'#0073c4',water:'#4fd0ff',wall:'#063e6b',text:'#04467c',halo:'#fbf5e4',paper:'#fff'}
 const project='https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#aqueducts'
 const periods={
@@ -41,16 +43,24 @@ export function describe([,place,name,first,precision,km,fact,link],kind,sources
     known&&(ancient===today[de]?['Supplied ','Versorgte '][de]+ancient:de?`Versorgte ${ancient}, heute ${today[de]}`:`Supplied ${ancient}, today ${today[de]}`),
     km&&(de?`${km.toLocaleString('de')} km lang`:`${km.toLocaleString('en')} km long`),
     fact&&fact[de].replace(/\.$/,''),
-    [,['Marked at one known point, course not shown','An einer bekannten Stelle markiert, Verlauf nicht gezeigt'],['Marked at the town, course not shown','Bei der Stadt markiert, Verlauf nicht gezeigt']][kind]?.[de]
+    [,['Marked at one known point, course not shown','An einer bekannten Stelle markiert, Verlauf nicht gezeigt'],['Marked at the town, course not shown','Bei der Stadt markiert, Verlauf nicht gezeigt'],
+      ['Dashed: straight lines between known places, not the real course','Gestrichelt: gerade Linien zwischen bekannten Orten, nicht der wirkliche Verlauf']][kind]?.[de]
   ].filter(Boolean).join(' · '))
   return {names,dates,text,colour:ink.line,theme:source(link,sources)}
 }
+// The card of a bridge or tunnel on the way.
+function part(whole,how,title){
+  const what=how==='t'?['Tunnel of: ','Tunnel von: ']:['Bridge of: ','Brücke von: ']
+  return {...whole,names:[title,title],text:[0,1].map(de=>what[de]+whole.names[de])}
+}
 export function unpack({sources,items}){
   return items.map(row=>{
-    const [rank,,name,first,,,,,kind,lon,lat,extra,lines]=row,shapes=lines.map(l=>shape(l,1e6))
+    const [rank,,name,first,,,,,kind,lon,lat,extra,lines,rough=[],built=[]]=row,about=describe(row,kind,sources)
+    const shapes=lines.map(l=>shape(l,1e6)),ways=rough.map(l=>shape(l,1e6))
     return {rank,first,kind,name:Boolean(name),spots:{points:(extra.length?extra:[[lon,lat]]).flat().map(n=>n/1e6)},shapes,
       // How far all lines reach together, in degrees.
-      reach:Math.max(0,...shapes.map(s=>s.reach)),about:describe(row,kind,sources)}
+      reach:Math.max(0,...shapes.concat(ways).map(s=>s.reach)),about,ways,
+      built:built.map(([how,x,y,title])=>({tunnel:how==='t',spot:{points:[x/1e6,y/1e6]},about:part(about,how,title)}))}
   })
 }
 
@@ -73,6 +83,53 @@ function dot(ctx,x,y,open){
 function channel(ctx,wide){
   ctx.strokeStyle=ink.wall;ctx.lineWidth=wide+1.8;ctx.stroke()
   ctx.strokeStyle=ink.water;ctx.lineWidth=wide;ctx.stroke()
+}
+
+// The channel stands on small arches that hang on one side of it, all in one path. k is their size.
+const step=9
+function arcade(ctx,line,every=step,k=1){
+  const {width,height}=ctx.canvas,beyond=([x,y])=>(x<-20?1:x>width+20?2:0)|(y<-20?4:y>height+20?8:0)
+  let from=null,run=0
+  every*=k
+  const ends=line.filter(Boolean),side=ends.length&&ends.at(-1)[0]<ends[0][0]?-1:1
+  for(const to of line){
+    if(from&&to){
+      if(beyond(from)&beyond(to)){from=to;continue}
+      const dx=to[0]-from[0],dy=to[1]-from[1],far=Math.sqrt(dx*dx+dy*dy)||1,u=dx/far,v=dy/far,turn=Math.atan2(v,u)
+      let d=every-run
+      for(;d<=far;d+=every){
+        const x=from[0]+u*d,y=from[1]+v*d
+        if(beyond([x,y]))continue
+        // A round arch between two piers.
+        const nx=-v*side,ny=u*side,r=2.6*k,top=4*k,foot=6.5*k
+        ctx.moveTo(x-u*r+nx*foot,y-v*r+ny*foot)
+        ctx.lineTo(x-u*r+nx*top,y-v*r+ny*top)
+        ctx.arc(x+nx*top,y+ny*top,r,turn+Math.PI,turn,side<0)
+        ctx.lineTo(x+u*r+nx*foot,y+v*r+ny*foot)
+      }
+      run=far-(d-every)
+    }else run=every/2
+    from=to
+  }
+}
+// Bridges are three arches, tunnels a dark mouth.
+function structure(ctx,x,y,tunnel){
+  ctx.beginPath()
+  if(tunnel){
+    ctx.moveTo(x-6,y+5);ctx.lineTo(x-6,y);ctx.arc(x,y,6,Math.PI,0);ctx.lineTo(x+6,y+5);ctx.closePath()
+    ctx.fillStyle=ink.halo;ctx.strokeStyle=ink.wall;ctx.lineWidth=1.4;ctx.fill();ctx.stroke()
+    ctx.beginPath();ctx.moveTo(x-3.2,y+5);ctx.lineTo(x-3.2,y+.5);ctx.arc(x,y+.5,3.2,Math.PI,0);ctx.lineTo(x+3.2,y+5)
+    ctx.fillStyle=ink.wall;ctx.fill()
+    return
+  }
+  ctx.rect(x-10,y-5,20,3)
+  for(let i=-1;i<2;i++){
+    const m=x+i*6.4
+    ctx.moveTo(m-3.6,y-2);ctx.lineTo(m+3.6,y-2);ctx.lineTo(m+3.6,y+6);ctx.lineTo(m+2.2,y+6);ctx.lineTo(m+2.2,y+1.4)
+    ctx.arc(m,y+1.4,2.2,0,Math.PI,true);ctx.lineTo(m-2.2,y+6);ctx.lineTo(m-3.6,y+6);ctx.closePath()
+  }
+  ctx.strokeStyle=ink.halo;ctx.lineWidth=2.6;ctx.stroke()
+  ctx.fillStyle=ink.wall;ctx.fill()
 }
 
 export function aqueducts(draw){
@@ -104,29 +161,61 @@ export function aqueducts(draw){
     const list=scene(view)
     taken=[]
     if(!list.length)return
-    const {place,size,seen,line}=begin(ctx,view),shapes=[]
+    const {place,size,seen}=begin(ctx,view),drawn=[]
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
     ctx.lineJoin=ctx.lineCap='round'
     ctx.setLineDash([])
     for(const a of list)if(!small(a,size)){
-      const own=a.shapes.filter(seen)
-      if(!own.length)continue
-      shapes.push(own)
-      tappable({marks:view.marks,theme:a.about.theme},a.about,{lines:own})
+      const own=a.shapes.filter(seen),ways=a.ways.filter(seen)
+      if(!own.length&&!ways.length)continue
+      const lines=own.map(item=>trail([item],place,view.globe,size)),rough=ways.map(item=>trail([item],place,view.globe,size))
+      drawn.push([a,lines,rough])
+      tappable({marks:view.marks,theme:a.about.theme},a.about,{lines:own.concat(ways)})
     }
-    if(shapes.length){
-      const wide=Math.min(2.4,.9+size/2500)
-      ctx.beginPath()
-      for(const own of shapes)for(const item of own)line(item,true)
-      ctx.strokeStyle=ink.halo;ctx.lineWidth=wide+3.4;ctx.stroke()
-      // One after the other, so that aqueducts side by side stay apart. The most important comes last.
-      for(const own of shapes.reverse()){
-        ctx.beginPath()
-        for(const item of own)line(item,true)
-        channel(ctx,wide)
+    const wide=Math.min(2.2,.9+size/2500),k=Math.min(1,.45+size/1200),trace=lines=>{
+      for(const line of lines){
+        let open=false
+        for(const p of line){
+          if(!p)open=false
+          else if(open)ctx.lineTo(p[0],p[1])
+          else{ctx.moveTo(p[0],p[1]);open=true}
+        }
       }
     }
+    // One after the other, so that aqueducts side by side stay apart. The most important comes last.
+    for(const [,lines,rough] of drawn.reverse()){
+      ctx.beginPath()
+      trace(lines);trace(rough)
+      ctx.strokeStyle=ink.halo;ctx.lineWidth=wide+3.4;ctx.stroke()
+      if(size>=arched){
+        ctx.beginPath()
+        for(const line of lines)arcade(ctx,line,step,k)
+        // Few arches where only the direction is known.
+        for(const line of rough)arcade(ctx,line,step*3,k)
+        ctx.strokeStyle=ink.halo;ctx.lineWidth=1.9+k;ctx.stroke()
+        ctx.strokeStyle=ink.wall;ctx.lineWidth=.45+.7*k;ctx.stroke()
+      }
+      ctx.beginPath()
+      trace(lines)
+      channel(ctx,wide)
+      if(rough.length){
+        ctx.setLineDash([6,5]);ctx.lineCap='butt'
+        ctx.beginPath()
+        trace(rough)
+        ctx.strokeStyle=ink.line;ctx.lineWidth=wide+.4;ctx.stroke()
+        ctx.setLineDash([]);ctx.lineCap='round'
+      }
+    }
+    // Bridges and tunnels, close up.
+    for(const [a] of drawn)if(size>=Math.max(500,named[a.rank]*1.5))for(const {tunnel,spot,about} of a.built)
+      spots(view,place,{spots:spot},(x,y)=>{
+        const box=[x-11,y-8,x+11,y+8]
+        if(!free(taken,box))return
+        structure(ctx,x,y,tunnel)
+        taken.push(box)
+        tappable({marks:view.marks,theme:about.theme},about,{box})
+      })
     // Badges, the most important first. A line gets one if none is near. The less important begin as dots.
     for(const a of list){
       const line=!small(a,size),full=!a.rank||size>=steps[a.rank]*1.7,s=a.rank?.9:1.15
@@ -156,7 +245,7 @@ export function aqueducts(draw){
       if(size<named[a.rank])continue
       const text=a.about.names[german],own={marks:view.marks,theme:a.about.theme,w:view.w,h:view.h}
       if(!small(a,size)){
-        const parts=a.shapes.filter(seen)
+        const parts=(a.shapes.length&&a.kind!==3?a.shapes:a.ways).filter(seen)
         if(parts.length&&writeAlong(ctx,own,boxes,trail(parts,place,view.globe,size),a.about,{text,type:11,colour:ink.text,halo:ink.halo}))count++
         continue
       }
@@ -183,7 +272,16 @@ export function aqueducts(draw){
   function key(german){
     const box=Object.assign(document.createElement('div'),{className:'waterKey'})
     const signs=[
-      [['Course','Verlauf'],ctx=>{ctx.beginPath();ctx.moveTo(3,11);ctx.quadraticCurveTo(11,2,21,8);channel(ctx,2.2)}],
+      [['Course','Verlauf'],ctx=>{
+        ctx.beginPath();arcade(ctx,[[2,5],[25,5]],8);ctx.strokeStyle=ink.wall;ctx.lineWidth=1.15;ctx.stroke()
+        ctx.beginPath();ctx.moveTo(2,5);ctx.lineTo(22,5);channel(ctx,2)
+      }],
+      [['Approximate line','Ungefähre Linie'],ctx=>{
+        ctx.beginPath();arcade(ctx,[[-1,5],[23,5]],12);ctx.strokeStyle=ink.wall;ctx.lineWidth=1.15;ctx.stroke()
+        ctx.setLineDash([5,3]);ctx.lineCap='butt';ctx.beginPath();ctx.moveTo(1,5);ctx.lineTo(23,5);ctx.strokeStyle=ink.line;ctx.lineWidth=2.4;ctx.stroke()
+      }],
+      [['Bridge','Brücke'],ctx=>structure(ctx,12,8)],
+      [['Tunnel','Tunnel'],ctx=>structure(ctx,12,8,true)],
       [['Known place','Bekannte Stelle'],ctx=>badge(ctx,12,8,1)],
       [['At the town, course unknown','Bei der Stadt, Verlauf unbekannt'],ctx=>badge(ctx,12,8,1,true)]
     ]

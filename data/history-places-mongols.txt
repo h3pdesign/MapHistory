@@ -72,7 +72,7 @@ mgCaffa 35.39 45.03 Caffa (Feodosia)~Kaffa (Feodossija)
 mgTana 39.42 47.11 Tana (Azov)~Tana (Asow)
 mgKaraDjigach 74.7 42.85 Kara-Djigach~Kara-Dschigatsch
 mgConstantinople 28.98 41.01 Constantinople~Konstantinopel
-mgAlexandria 29.9 31.2 Alexandria
+mgAlexandria 29.9128 31.1992 Alexandria
 mgGaza 34.46 31.5 Gaza
 mgCairo 31.26 30.05 Cairo~Kairo
 mgMecca 39.826 21.4225 Mecca~Mekka

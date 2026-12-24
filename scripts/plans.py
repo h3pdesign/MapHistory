@@ -15,10 +15,11 @@ With names of cities after SOURCES only these and the sites are built. Without t
 A line in a city file holds
   kind | rank | first year | last year | certainty | English | German | shape, and if needed | English note | German note for the card
 kind      g ground of the city, v quarter that was destroyed, e railway, h water, i land that is now under water or built over, w wall, q aqueduct or canal, r street,
-          j district or hill, a square, t temple or church, x other building, s theatre, circus or stadium, m baths, b palace,
+          j district or hill (an area is tinted), a square, t temple or church, x other building, s theatre, circus or stadium, m baths, b palace,
           f fortress, n tomb, p pyramid, o garden, k bank of earth, d ditch, c pit or post hole, u sarsen stone, l bluestone, z area whose surveyed remains are drawn without names,
           y area whose surveyed remains are drawn with the names they have in OpenStreetMap; in place of the English name stand
           patterns of names to leave out, divided by semicolons. A z area with the name terraces shows its retaining walls too
+          An h line with areas and lines continues the sea of the map: the lines are its shores
 rank      from 0 (its name shows first) to 3, and 4 and 5 for names within a monument
 years     empty means open; below zero BCE
 certainty empty: known outline; ~: simplified; ?: position or shape uncertain
@@ -111,6 +112,8 @@ CITIES = {
     'gerasa': [35.87, 32.26, 35.915, 32.3],
     'volubilis': [-5.575, 34.06, -5.535, 34.09],
     'caesarea': [34.875, 32.47, 34.925, 32.53],
+    'jerusalem': [35.21, 31.76, 35.25, 31.79],
+    'acre': [35.055, 32.91, 35.095, 32.935],
     'antioch': [36.12, 36.16, 36.2, 36.25],
     'tikal': [-89.645, 17.205, -89.600, 17.240],
     'palenque': [-92.062, 17.474, -92.030, 17.495],

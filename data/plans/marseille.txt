@@ -28,7 +28,7 @@ w|0|1190|1665|~|Medieval city wall|Mittelalterliche Stadtmauer|line:5.3650,43.30
 w|0|1666|1799|~|Wall of Louis XIV|Mauer Ludwigs XIV.|line:5.3650,43.3007 5.3662,43.3033 5.3715,43.3021 5.3750,43.3018 5.3775,43.3016 5.3800,43.3008 5.3812,43.2985 5.3824,43.2955 5.3826,43.2932 5.3808,43.2912 5.3790,43.2907 5.3760,43.2905 5.3705,43.2898 5.3681,43.2895 5.3668,43.2894 5.3645,43.2905
 w|2|1666|||-||walls:Fragment du rempart de l'Agrandissement de Louis XIV
 x|2|-150|1100|~|Gate to Italy|Tor nach Italien|l:5.37455,43.29765
-x|2|1190|1838|~|Aix Gate|Tor nach Aix|l:5.37470,43.30170
+x|2|1190|1824|~|Aix Gate|Tor nach Aix|l:5.37470,43.30170
 # Greek and Roman city
 z||-600|600|||-|osm:Jardin des Vestiges
 j|1|-600|600||Hill of Saint-Laurent|Hügel Saint-Laurent|l:5.36330,43.29690
