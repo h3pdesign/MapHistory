@@ -54,3 +54,10 @@ test('campaigns have dated bilingual routes',async()=>{
     }
   }
 })
+
+test('long sea routes were led around land',async()=>{
+  const {campaigns}=JSON.parse(await readFile(new URL('../public/campaigns/russia.json',import.meta.url)))
+  const route=campaigns.flatMap(c=>c.routes).find(r=>r[1]==='s'&&r[3]==='Krusenstern around the world')
+  // 24 stops, and the points between them that lead around Europe, South America and Japan.
+  assert.ok(route.at(-1).length/2>40)
+})

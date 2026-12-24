@@ -13,11 +13,14 @@ to a part of the campaign, as in "F a 1810-1811". Years before the common era ar
 A line "+ sevenyears/russia" shares a campaign of another file, with its sides. The view of all maps draws it once.
 Sides of the same English name become one. Others can be matched: "+ sevenyears/russia | P=G" turns its P into G here.
 A line "title | English | German" replaces the heading Campaigns above the buttons.
+Routes by sea need only their stops. sealanes.py leads them around land. It needs NumPy and Shapely.
 Longitudes beyond 180 continue a route across the date line. Lines with # are comments.
 """
 import json
 import re
 from pathlib import Path
+
+from sealanes import way
 
 root = Path(__file__).resolve().parents[1]
 out = root/'public/campaigns'
@@ -58,10 +61,14 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 campaign = campaigns[-1]
                 span = years(limit[0]) if limit else campaign['years']
                 assert side in sides and kind in 'arsljf' and len(text)==4 and campaign['years'][0]<=span[0]<=span[1]<=campaign['years'][1]
-                points,last = [],(0,0)
+                stops = []
                 for place in places.split(';'):
                     x,y = map(float,place.split()[-1].split(','))
-                    assert -90<=y<=90 and -360<=x<=360 and (not points or abs(x-last[0]/1000)<180),place
+                    assert -90<=y<=90 and -360<=x<=360 and (not stops or abs(x-stops[-1][0])<180),place
+                    if stops and kind=='s':stops += way(stops[-1],(x,y))
+                    stops.append((x,y))
+                points,last = [],(0,0)
+                for x,y in stops:
                     point = (round(x*1000),round(y*1000))
                     points += [point[0]-last[0],point[1]-last[1]]
                     last = point
