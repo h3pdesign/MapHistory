@@ -1309,6 +1309,506 @@ necho|-600|c. 600 BCE|sea|Phoenician crews · Necho II|The voyage around Africa|
 22 33.4
 30.4 31.6 Nile Delta~Nildelta||The ships return to Egypt after about three years.|Nach etwa drei Jahren kehren die Schiffe nach Ägypten zurück.
 
+cadamosto|1455|1455|sea|Alvise Cadamosto · Antoniotto Usodimare|To the Senegal and the Gambia|Zum Senegal und zum Gambia|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/alvise-da-cadamosto
+-8.95 36.98 Sagres|1455-03|The Venetian merchant sails for Prince Henry of Portugal.|Der venezianische Kaufmann segelt im Dienst Heinrichs von Portugal.
+-12.5 34.5
+-16.7 32.55 Madeira||The settlers of the young colony grow sugar cane.|Die Siedler der jungen Kolonie bauen Zuckerrohr an.
+-17.2 30.5
+-18.4 28.2 Canary Islands~Kanarische Inseln||Cadamosto describes both the European settlements and the islands still held by the Guanches.|Cadamosto beschreibt die europäischen Siedlungen und die Inseln, die noch den Guanchen gehören.
+-17.9 25.5
+-17.6 21
+-17.2 18.5
+-16.75 15.9 Senegal River~Senegal||He trades horses for enslaved people with a Wolof ruler and describes the country.|Er tauscht bei einem Fürsten der Wolof Pferde gegen Versklavte und beschreibt das Land.
+-17.8 14.8
+-17.2 13.9
+-16.7 13.48 Gambia River~Gambia||People in canoes attack the ships, and the crews refuse to go further.|Einheimische greifen die Schiffe mit Kanus an, und die Mannschaften weigern sich weiterzufahren.
+
+cao|1482|1482–1484|sea|Diogo Cão|To the mouth of the Congo|Zur Mündung des Kongo|https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/diogo-cao
+-9.25 38.65 Lisbon~Lissabon|1482|King John II sends Cão to find the way around Africa.|König Johann II. schickt Cão auf die Suche nach dem Weg um Afrika.
+-12.5 34
+-18.5 27
+-18.3 20.5
+-18.2 14.5
+-15 8
+-9.5 4.8
+-7.4 4
+-1.9 4.4
+-1.35 5.05 Elmina|1482|The new castle on the Gold Coast serves as a base.|Die neue Festung an der Goldküste dient als Stützpunkt.
+2.5 4
+6 2.5
+8.7 -.8
+8.6 -2
+11 -5
+12.2 -6.05 Mouth of the Congo~Mündung des Kongo|1482|Cão sets up a stone pillar and sends messengers to the king of Kongo.|Cão stellt einen steinernen Pfeiler auf und schickt Boten zum König des Kongo.
+12.6 -8.5
+13 -11
+12.45 -13.42 Cape Santa Maria~Kap Santa Maria||He sets up a second pillar in what is now Angola and turns back.|Er stellt im heutigen Angola einen zweiten Pfeiler auf und kehrt um.
+
+covilha|1487|1487–1493|land|Pêro da Covilhã · Afonso de Paiva|In disguise to India and Ethiopia|Verkleidet nach Indien und Äthiopien|https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/pero-da-covilha
+-8.57 39.24 Santarém|1487|John II sends two Arabic-speaking agents to find the spice route and the land of Prester John.|Johann II. schickt zwei Arabisch sprechende Kundschafter aus, die den Gewürzweg und das Land des Priesterkönigs Johannes finden sollen.
+-.37 39.47 Valencia||From Spain they travel on by ship as merchants.|Von Spanien reisen sie als Händler mit dem Schiff weiter.
+2.17 41.36 Barcelona||The route follows the Mediterranean ports.|Der Weg folgt den Häfen des Mittelmeers.
+14.2 40.8 Naples~Neapel||They sail on to the island of the Knights.|Sie segeln weiter zur Insel der Ritter.
+28.23 36.46 Rhodes~Rhodos||They load honey to pass as traders.|Sie laden Honig, um als Händler zu gelten.
+29.88 31.22 Alexandria||Both fall ill with fever here.|Hier erkranken beide an Fieber.
+31.26 30.04 Cairo~Kairo||They join a caravan to the Red Sea.|Sie schließen sich einer Karawane zum Roten Meer an.
+33.6 28.2 Tor||A ship takes them down the Red Sea.|Ein Schiff bringt sie das Rote Meer hinab.
+45.03 12.78 Aden||The two part here. Paiva heads for Ethiopia, and Covilhã crosses to India.|Hier trennen sich die beiden. Paiva will nach Äthiopien, Covilhã fährt nach Indien.
+75.37 11.85 Cannanore||An Arab ship brings him to the coast of Malabar.|Ein arabisches Schiff bringt ihn an die Malabarküste.
+75.77 11.25 Calicut||He sees the pepper market that Vasco da Gama will reach ten years later.|Er sieht den Pfeffermarkt, den Vasco da Gama zehn Jahre später erreicht.
+73.8 15.45 Goa||The port deals in horses from Arabia.|Der Hafen handelt mit Pferden aus Arabien.
+56.45 27.08 Hormuz~Hormus||He notes the wealth of the island at the entrance to the Persian Gulf.|Er vermerkt den Reichtum der Insel am Eingang des Persischen Golfs.
+31.26 30.04 Cairo~Kairo|1490|Paiva has died. Covilhã sends the king a report on the ports of the Indian Ocean.|Paiva ist gestorben. Covilhã schickt dem König einen Bericht über die Häfen des Indischen Ozeans.
+39.2 21.48 Mecca~Mekka||He visits the holy city in Muslim dress.|Er besucht die heilige Stadt in muslimischer Kleidung.
+42.55 11.6
+39.6 9.8 Ethiopia~Äthiopien|1493|The emperor treats him well but never lets him leave. A Portuguese embassy still meets him in 1520.|Der Kaiser behandelt ihn gut, lässt ihn aber nie wieder ziehen. Noch 1520 trifft ihn eine portugiesische Gesandtschaft.
+
+quesada|1536|1536–1538|land|Gonzalo Jiménez de Quesada|Up the Magdalena to the Muisca|Den Magdalena hinauf zu den Muisca|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/jimenez-de-quesada-gonzalo-1509-1579
+-74.2 11.24 Santa Marta|1536-04-05|Some 670 Spaniards set out for the interior.|Rund 670 Spanier brechen ins Landesinnere auf.
+-73.9 10.2
+-73.97 9
+-73.85 7.06 La Tora · Barrancabermeja|1536|Hunger, disease and the river kill many. Cakes of salt show that a rich people lives in the mountains.|Hunger, Krankheit und der Fluss töten viele. Salzkuchen verraten, dass in den Bergen ein reiches Volk lebt.
+-73.67 6.01 Vélez|1537-03|Fewer than 200 men reach the highlands.|Weniger als 200 Mann erreichen das Hochland.
+-73.36 5.53 Tunja|1537|The Spaniards seize the treasure of a Muisca ruler.|Die Spanier rauben den Schatz eines Fürsten der Muisca.
+-74.08 4.6 Santafé de Bogotá|1538|Quesada founds a town. Soon Belalcázar arrives from Quito and Federmann from Venezuela.|Quesada gründet eine Stadt. Bald treffen Belalcázar aus Quito und Federmann aus Venezuela ein.
+
+urdaneta|1564|1564–1565|sea|Miguel López de Legazpi · Andrés de Urdaneta · Felipe de Salcedo|To the Philippines and back|Zu den Philippinen und zurück|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/urdaneta-andres-de-1508-1568
+-104.7 19.18 Navidad, Jalisco|1564-11|Four ships and about 350 men leave New Spain to settle the Philippines.|Vier Schiffe und rund 350 Mann verlassen Neuspanien, um sich auf den Philippinen festzusetzen.
+-120 11
+-150 9.5
+175 10
+144.6 13.3 Guam|1565-01|Trade with the CHamoru ends in fighting.|Der Handel mit den Chamorro endet in Kämpfen.
+132 12.6
+126.6 11.2
+125.3 10.1
+124.9 9.4
+124 9.65 Bohol|1565-03|Legazpi seals a pact of blood with the chief Sikatuna.|Legazpi schließt mit dem Fürsten Sikatuna einen Blutsbund.
+123.95 10.2 Cebu|1565-04-27|The Spaniards take the town and build a fort. Legazpi stays.|Die Spanier nehmen die Stadt und bauen ein Fort. Legazpi bleibt.
+124.3 10.9
+123.6 11.6
+123.3 12.3
+123.9 12.55
+124.4 12.75
+126 13.4
+134 24
+143 36.5
+165 39
+-160 39.5
+-135 38
+-122.5 35 California~Kalifornien|1565-09|After three months without land the coast comes in sight. Many of the crew are ill or dead.|Nach drei Monaten ohne Land kommt die Küste in Sicht. Viele aus der Mannschaft sind krank oder tot.
+-113 25.5
+-107 19
+-99.95 16.78 Acapulco|1565-10-08|The way back is found. The Manila galleons follow it for 250 years.|Der Rückweg ist gefunden. 250 Jahre lang folgen ihm die Manila-Galeonen.
+
+houtman|1595|1595–1597|sea|Cornelis de Houtman · Gerrit van Beuningen · Pieter Keyser|The first Dutch fleet to Java|Die erste niederländische Flotte nach Java|https://www.ebsco.com/research-starters/economics/dutch-dominate-southeast-asian-trade
+4.75 53 Texel|1595-04|Merchants of Amsterdam send four ships to buy pepper without the Portuguese.|Kaufleute aus Amsterdam schicken vier Schiffe, um ohne die Portugiesen Pfeffer zu kaufen.
+2.5 52
+1.4 50.9
+-6 48.5
+-17 33
+-25.5 17
+-27 0
+-30 -20
+5 -36
+18 -36
+22.1 -34.35 Mossel Bay|1595-08|The crews trade with Khoikhoi for cattle.|Die Mannschaften tauschen bei Khoikhoi Vieh ein.
+35 -34
+44 -27.5
+48.5 -26
+50.6 -17
+49.95 -15.75 Antongil Bay, Madagascar~Bucht von Antongil, Madagaskar|1596|Scurvy has killed many. Months pass on the island.|Skorbut hat viele getötet. Auf der Insel vergehen Monate.
+50.8 -16.2
+51.2 -14.5
+52 -11
+90 -5
+104.6 -6.3
+105.75 -5.92
+106.05 -5.75
+106.15 -5.98 Banten|1596-06|The sultan signs a treaty, but quarrels about prices end in arrests and gunfire.|Der Sultan schließt einen Vertrag, doch Streit um Preise endet mit Verhaftungen und Kanonenfeuer.
+106.4 -5.7
+110 -6
+114.6 -7
+115.1 -8 Bali|1597-02|Friendly weeks close the outward journey. Two sailors stay.|Freundliche Wochen beenden die Hinreise. Zwei Seeleute bleiben.
+114.6 -7.9
+114.43 -8.15
+114.52 -8.6
+114.6 -9.3
+80 -20
+45 -34
+18 -36.3
+-5.7 -16
+-24 5
+-30 30
+-9 48.3
+-3 49.5
+1.4 50.9
+2.5 52
+4.75 53 Texel|1597-08|Three ships and fewer than 90 of 249 men return. The cargo barely pays, but the way is known.|Drei Schiffe und weniger als 90 von 249 Mann kehren zurück. Die Ladung deckt kaum die Kosten, doch der Weg ist bekannt.
+
+noort|1598|1598–1601|sea|Olivier van Noort|The first Dutch voyage around the world|Die erste niederländische Weltumsegelung|https://www.atlasofmutualheritage.nl/en/page/10948/the-voyage-around-the-world-led-by-olivier-van-noort
+4 51.95 Rotterdam|1598|Four ships leave to trade and to harm Spain in the Pacific.|Vier Schiffe sollen Handel treiben und Spanien im Pazifik schaden.
+1.4 50.9
+-6 48.5
+-18 30
+-19 13
+-10 3
+7.45 1.68 Príncipe|1598-12|A fight with the Portuguese garrison costs lives.|Ein Kampf mit der portugiesischen Besatzung kostet Menschenleben.
+0 -8
+-28 -20
+-43.1 -23.1 Rio de Janeiro|1599-02|The Portuguese drive the Dutch away.|Die Portugiesen vertreiben die Niederländer.
+-47 -30
+-65.8 -47.75 Puerto Deseado|1599-09|The crews hunt penguins and seals for food.|Die Mannschaften jagen Pinguine und Robben.
+-67.5 -52.2
+-68.35 -52.45 Strait of Magellan~Magellanstraße|1599-11|On an island the sailors kill a group of Indigenous people. The passage takes months.|Auf einer Insel töten die Seeleute eine Gruppe Einheimischer. Die Durchfahrt dauert Monate.
+-69.5 -52.55
+-70.45 -52.85
+-70.7 -53.4
+-71 -53.95
+-71.5 -53.85
+-72.35 -53.55
+-73.35 -53.12
+-74.4 -52.75
+-75 -52.6
+-76.5 -48
+-74 -38
+-79 -14
+-95 -4
+-112 11
+-160 13
+144.6 13.3 Guam|1600-09|After three months on the ocean the ships trade for food.|Nach drei Monaten auf dem Ozean tauschen die Schiffe Lebensmittel ein.
+132 13
+125 12.9
+124.2 12.6
+122 12.7
+121.6 13.1
+121.25 13.6
+120.7 13.65
+120.45 13.95
+120.55 14.25 Manila Bay~Bucht von Manila|1600-12-14|Antonio de Morga attacks. The Spanish flagship San Diego sinks, and the Dutch lose one ship.|Antonio de Morga greift an. Das spanische Flaggschiff San Diego sinkt, die Niederländer verlieren ein Schiff.
+119 13.5
+115.8 7.5
+115 5.15 Brunei|1601-01|Only the flagship Mauritius is left.|Nur das Flaggschiff Mauritius ist noch übrig.
+109 3
+108.3 0
+108.9 -2
+109 -4.5
+112.5 -6.7 Gresik, Java|1601|Van Noort loads spices and heads for home.|Van Noort lädt Gewürze und nimmt Kurs auf die Heimat.
+112.8 -6.6
+114.5 -6.6
+115 -7.2
+114.6 -7.9
+114.43 -8.15
+114.52 -8.6
+114.6 -9.3
+80 -20
+45 -34
+18 -36.3
+-5.7 -16
+-24 5
+-30 30
+-9 48.3
+-3 49.5
+1.4 50.9
+4 51.95 Rotterdam|1601-08|Of 248 men, 45 return.|Von 248 Mann kehren 45 zurück.
+
+quiros|1605|1605–1607|sea|Pedro Fernández de Quirós · Luis Váez de Torres|Espiritu Santo and the Torres Strait|Espiritu Santo und die Torres-Straße|https://adb.anu.edu.au/biography/torres-luis-vaez-de-2741
+-77.2 -12.06 Callao|1605-12-21|Quirós leaves Peru with three ships to find the southern continent and win it for the Church.|Quirós verlässt Peru mit drei Schiffen, um den Südkontinent zu finden und für die Kirche zu gewinnen.
+-110 -22
+-128 -25
+-141.2 -18.1 Hao, Tuamotu|1606-02|Islanders and sailors meet on the atoll.|Inselbewohner und Seeleute begegnen sich auf dem Atoll.
+-161 -10
+-178 -9.5
+167.2 -9.9 Taumako|1606-04|The chief Tumai names dozens of islands to the south.|Der Häuptling Tumai nennt Dutzende Inseln im Süden.
+168.5 -12.5
+166.6 -14
+166.95 -15 Espiritu Santo|1606-05|Quirós takes the island for the southern continent. After fights with the people he sails off and returns to Mexico.|Quirós hält die Insel für den Südkontinent. Nach Kämpfen mit den Bewohnern segelt er fort und kehrt nach Mexiko zurück.
+166.3 -14.6
+165.8 -15.5
+163.5 -20.5
+155 -14
+150.9 -10.95 Southeastern New Guinea~Südöstliches Neuguinea|1606-07|Torres goes on alone and turns west along the coast.|Torres fährt allein weiter und wendet sich entlang der Küste nach Westen.
+147.5 -10.4
+145 -9
+143.3 -9.75
+142.2 -10.4 Torres Strait~Torres-Straße|1606-10|He sails between New Guinea and Australia. The discovery stays unknown for more than 150 years.|Er segelt zwischen Neuguinea und Australien hindurch. Die Entdeckung bleibt mehr als 150 Jahre unbekannt.
+140.5 -10
+137 -9
+134.5 -7.5
+132.5 -5
+131.2 -2.6
+129.3 -2.4
+127 -1.8
+126.6 1
+127.15 .8 Ternate|1607-01|Torres helps the Spanish garrison.|Torres unterstützt die spanische Besatzung.
+125.8 2
+121 4.5
+121.8 6.5
+121.8 9
+121.8 10.7
+121.2 11.8
+120.7 12.25
+120 13
+120 14
+120.5 14.3
+120.93 14.57 Manila|1607-05-22|Here his trace is lost.|Hier verliert sich seine Spur.
+
+hudson-1609|1609|1609|sea|Henry Hudson · Robert Juet|The Halve Maen on the Hudson|Die Halve Maen auf dem Hudson|https://www.let.rug.nl/usa/essays/general/the-united-states-of-america-and-the-netherlands/henry-hudson---an-englishman-in-dutch-service.php
+4.75 53 Texel|1609-04|The Dutch East India Company sends Hudson to look for a passage north of Russia.|Die Niederländische Ostindien-Kompanie schickt Hudson auf die Suche nach einer Durchfahrt nördlich von Russland.
+4 60
+9 68
+26 72.2 Off North Cape~Vor dem Nordkap|1609-05|Ice and cold stop the ship. Hudson turns west against his orders.|Eis und Kälte halten das Schiff auf. Hudson fährt gegen seinen Auftrag nach Westen.
+9 68
+-5.5 63
+-30 55
+-52 45
+-62 43
+-68.9 43.85 Coast of Maine~Küste von Maine|1609-07|The crew cuts a new mast and robs a village of the Penobscot.|Die Mannschaft schlägt einen neuen Mast und beraubt ein Dorf der Penobscot.
+-69.3 41.3
+-74 36.8
+-75.05 38.8 Delaware Bay|1609-08|Shoals show that this is no passage.|Untiefen zeigen, dass dies keine Durchfahrt ist.
+-73.6 39.5
+-73.8 40.4
+-74.02 40.5 New York Bay~Bucht von New York|1609-09|Lenape come aboard to trade. Days later there is a deadly fight.|Lenape kommen zum Handel an Bord. Tage später kommt es zu einem tödlichen Kampf.
+-74.02 40.72
+-73.9 41.1
+-73.96 41.5
+-73.94 42
+-73.75 42.65 Albany|1609-09|The river grows shallow. Dutch fur traders soon follow.|Der Fluss wird flach. Bald folgen niederländische Pelzhändler.
+
+lemaire|1615|1615–1616|sea|Willem Schouten · Jacob Le Maire|Around Cape Horn|Um Kap Hoorn|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/william-cornelius-schouten
+4.75 53 Texel|1615-06-14|Two ships from Hoorn look for a way that the East India Company does not control.|Zwei Schiffe aus Hoorn suchen einen Weg, den die Ostindien-Kompanie nicht beherrscht.
+2.5 52
+1.4 50.9
+-6 48.5
+-18 30
+-19 13
+-14.2 8.2 Sierra Leone|1615-08|The crews take on water and lemons.|Die Mannschaften nehmen Wasser und Zitronen auf.
+-18 2
+-32 -18
+-65.8 -47.75 Puerto Deseado|1615-12|The smaller ship Hoorn burns.|Das kleinere Schiff Hoorn verbrennt.
+-65.5 -52
+-64.9 -54.75 Le Maire Strait~Le-Maire-Straße|1616-01|A new passage opens beyond Tierra del Fuego.|Jenseits von Feuerland öffnet sich eine neue Durchfahrt.
+-67.3 -56.2 Cape Horn~Kap Hoorn|1616-01-29|The sailors name the cape after their home town.|Die Seeleute benennen das Kap nach ihrer Heimatstadt.
+-78 -56
+-79 -34
+-110 -18
+-138.8 -14.8 Tuamotu Islands~Tuamotu-Inseln|1616-04|The voyage reaches the northern atolls.|Die Fahrt erreicht die nördlichen Atolle.
+-173.8 -15.9 Tafahi, Tonga|1616-05|The Dutch meet Tongans at sea and trade and fight with them.|Die Niederländer begegnen Tongaern auf See, handeln und kämpfen mit ihnen.
+-178.1 -14.2 Futuna|1616-05|They stay two weeks and exchange gifts and music with the chiefs.|Sie bleiben zwei Wochen und tauschen mit den Fürsten Geschenke und Musik aus.
+170 -6
+153.5 -3.2 New Ireland~Neuirland|1616-06|The ship follows the coast towards New Guinea.|Das Schiff folgt der Küste nach Neuguinea.
+150.2 -1.9
+147 -1.4
+142 -2.2
+137 -.2
+134 .3
+129.3 .5
+128.7 2.8
+127.3 2.6
+127.2 .8 Ternate|1616-09-17|A Dutch fleet welcomes the travellers.|Eine niederländische Flotte empfängt die Reisenden.
+126.4 -.8
+125.2 -3.5
+123.6 -6.8
+117 -6
+107.5 -5.6
+106.85 -6.05 Jayakarta|1616-10|Coen does not believe the story. He seizes the ship and sends the men home.|Coen glaubt den Bericht nicht. Er beschlagnahmt das Schiff und schickt die Männer nach Hause.
+
+teixeira|1637|1637–1639|river|Pedro Teixeira · Cristóbal de Acuña|Up the Amazon to Quito|Den Amazonas hinauf nach Quito|https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/pedro-de-teixeira
+-49.5 -2.24 Cametá|1637-10-28|About 70 soldiers and more than 1,200 Indigenous people leave in some 70 large canoes.|Rund 70 Soldaten und über 1.200 Indigene brechen in etwa 70 großen Kanus auf.
+-51.2 -1.5
+-54.7 -2.42
+-58.5 -3.15
+-60 -3.1 Mouth of the Rio Negro~Mündung des Rio Negro||Teixeira records the dark river.|Teixeira verzeichnet den dunklen Fluss.
+-64.7 -3.35
+-69.9 -4.2
+-72.7 -3.4
+-75.2 -.95 Napo and Aguarico~Napo und Aguarico|1638|Part of the group waits here. On the way back Teixeira claims the land to the east for Portugal.|Ein Teil der Gruppe wartet hier. Auf dem Rückweg beansprucht Teixeira das Land im Osten für Portugal.
+-77.8 -.45
+-78.51 -.22 Quito|1638|The Spanish governor receives the Portuguese and sends the Jesuit Acuña back with them.|Der spanische Gouverneur empfängt die Portugiesen und schickt den Jesuiten Acuña mit ihnen zurück.
+-77.8 -.45
+-75.2 -.95
+-72.7 -3.4
+-69.9 -4.2
+-64.7 -3.35
+-60 -3.1
+-54.7 -2.42
+-51.2 -1.5
+-48.5 -1.45 Belém|1639-12-12|Portugal bases its claim to the Amazon on this journey.|Auf diese Reise stützt Portugal seinen Anspruch auf den Amazonas.
+
+vlamingh|1696|1696–1697|sea|Willem de Vlamingh|Black swans on the west coast of Australia|Schwarze Schwäne an der Westküste Australiens|https://adb.anu.edu.au/biography/vlamingh-willem-de-2760
+4.75 53 Texel|1696-05|Three ships search for a lost vessel of the East India Company.|Drei Schiffe suchen ein verschollenes Schiff der Ostindien-Kompanie.
+4 60
+-13 62
+-25 40
+-27 10
+-28 -20
+-12.4 -37.1 Tristan da Cunha|1696-08|The crews map the islands in the South Atlantic.|Die Mannschaften kartieren die Inseln im Südatlantik.
+18.35 -33.88 Cape Town~Kapstadt|1696-09|The ships rest at the Dutch colony.|Die Schiffe machen in der niederländischen Kolonie Station.
+18 -35
+22 -38
+77.5 -38.2 Amsterdam Island~Amsterdam-Insel|1696-11|There is no trace of the lost ship.|Vom verschollenen Schiff fehlt jede Spur.
+115.4 -31.95 Rottnest Island|1696-12-29|Vlamingh takes the quokkas for large rats. A boat explores the Swan River and catches black swans.|Vlamingh hält die Quokkas für große Ratten. Ein Boot erkundet den Swan River und fängt schwarze Schwäne.
+113.3 -28.5
+112.6 -26.5
+112.95 -25.45 Dirk Hartog Island|1697-02-03|The men find Hartog’s plate of 1616 and leave a new one.|Die Männer finden Hartogs Teller von 1616 und lassen einen neuen zurück.
+113 -21.5
+105 -9
+105.1 -6.2
+105.75 -5.92
+106.05 -5.75
+106.85 -6.05 Batavia|1697-03-20|The company is disappointed that no trade came of it.|Die Kompanie ist enttäuscht, dass kein Handel zustande kam.
+
+roggeveen|1721|1721–1722|sea|Jacob Roggeveen|To Easter Island|Zur Osterinsel|https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/voyage-mystery-european-discovery-easter-island
+4.75 53 Texel|1721-08|Three ships of the West India Company look for the southern continent.|Drei Schiffe der Westindien-Kompanie suchen den Südkontinent.
+2.5 52
+1.4 50.9
+-6 48.5
+-18 30
+-28 17
+-27 5
+-32 -15
+-44 -26
+-62 -51.3 Falkland Islands~Falklandinseln|1721-12|The ships pass the islands on the way south.|Die Schiffe passieren die Inseln auf dem Weg nach Süden.
+-62 -56
+-70 -60
+-82 -55
+-78.8 -33.6 Juan Fernández|1722-02|Roggeveen would like to found a colony here.|Roggeveen würde hier gern eine Kolonie gründen.
+-90 -27.5
+-109.45 -27.1 Easter Island · Rapa Nui~Osterinsel · Rapa Nui|1722-04-05|On Easter Day the Dutch see the island with its stone figures. During the landing they shoot several people.|Am Ostertag sehen die Niederländer die Insel mit ihren Steinfiguren. Bei der Landung erschießen sie mehrere Menschen.
+-130 -16
+-148.2 -15.75 Makatea|1722-06|One ship has been wrecked on an atoll.|Ein Schiff ist an einem Atoll gescheitert.
+-169.5 -14.1 Samoa|1722-06|The islands of Samoa come in sight.|Die Inseln Samoas kommen in Sicht.
+178 -5
+153.5 -3.2
+150.2 -1.9
+147 -1.4
+142 -2.2
+137 -.2
+134 .3
+129.3 .5
+128.6 -1.1
+126.6 -1.1
+125.2 -3.5
+123.6 -6.8
+117 -6
+107.5 -5.6
+106.85 -6.05 Batavia|1722|The East India Company seizes the ships for breaking its monopoly.|Die Ostindien-Kompanie beschlagnahmt die Schiffe wegen Verletzung ihres Monopols.
+
+portola|1769|1769–1770|land|Gaspar de Portolá · Junípero Serra · Juan Crespí|Overland to San Francisco Bay|Über Land zur Bucht von San Francisco|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/portola-gaspar-de-c-1717-1786
+-111.34 26.01 Loreto|1769-03|Soldiers, friars and Christian Indigenous people from Lower California go north.|Soldaten, Mönche und getaufte Indigene aus Niederkalifornien ziehen nach Norden.
+-112.6 27.4
+-114.1 29.7 Velicatá|1769-05|Serra founds a mission on the way.|Serra gründet unterwegs eine Mission.
+-115.9 31.2
+-117.19 32.75 San Diego|1769-07|Serra founds the first mission of Upper California. Portolá moves on.|Serra gründet die erste Mission Oberkaliforniens. Portolá zieht weiter.
+-118.24 34.06 Los Angeles|1769-08|The party camps by the river near a village of the Tongva.|Der Zug lagert am Fluss bei einem Dorf der Tongva.
+-119.7 34.42
+-120.65 35.28
+-121.2 36
+-121.9 36.6 Monterey|1769-10|The men do not recognise the bay from old descriptions.|Die Männer erkennen die Bucht nach alten Beschreibungen nicht.
+-122.45 37.6 San Francisco Bay~Bucht von San Francisco|1769-11|From a ridge they see the great bay as the first Europeans.|Von einem Höhenzug sehen sie als erste Europäer die große Bucht.
+-121.9 36.6
+-120.65 35.28
+-119.7 34.42
+-118.24 34.06
+-117.19 32.75 San Diego|1770-01|The hungry party returns. In June Portolá founds the fort at Monterey.|Der hungernde Zug kehrt zurück. Im Juni gründet Portolá das Fort in Monterey.
+
+anza|1775|1775–1776|land|Juan Bautista de Anza · Pedro Font|With settlers to San Francisco|Mit Siedlern nach San Francisco|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/anza-juan-bautista-de-1736-1788
+-111.05 31.61 Tubac|1775-10|About 240 people, most of them families with children, set out with cattle and horses.|Rund 240 Menschen, meist Familien mit Kindern, brechen mit Rindern und Pferden auf.
+-111 32.3
+-112.7 32.95
+-114.62 32.73 Yuma crossing~Furt bei Yuma|1775-11|The Quechan chief Salvador Palma helps the settlers across the Colorado.|Der Quechan-Häuptling Salvador Palma hilft den Siedlern über den Colorado.
+-116.2 33.2
+-116.6 33.6
+-118.1 34.1 San Gabriel|1776-01|The group rests at the mission.|Die Gruppe rastet in der Mission.
+-119.7 34.42
+-120.65 35.28
+-121.2 36
+-121.9 36.6 Monterey|1776-03|The settlers wait while Anza explores the bay further north.|Die Siedler warten, während Anza die Bucht weiter nördlich erkundet.
+-122.45 37.8 San Francisco|1776-03|Anza chooses the places for fort and mission. The settlers found them that year.|Anza wählt die Plätze für Fort und Mission. Die Siedler gründen sie noch im selben Jahr.
+
+malaspina|1789|1789–1794|sea|Alejandro Malaspina · José Bustamante|Science around the Spanish Empire|Wissenschaft rund um das spanische Reich|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/malaspina-alejandro-1754-1810
+-6.35 36.5 Cádiz|1789-07-30|Two ships leave with naturalists, astronomers and painters.|Zwei Schiffe brechen mit Naturforschern, Astronomen und Malern auf.
+-15 30.5
+-19 28
+-24 10
+-31 -8
+-38 -20
+-53 -35.5
+-56.2 -34.95 Montevideo|1789-09|The expedition surveys the Río de la Plata.|Die Expedition vermisst den Río de la Plata.
+-55.5 -36.5
+-63 -50
+-64 -55.5
+-70 -57.5
+-78 -52
+-75.5 -43
+-73.98 -41.86 Chiloé|1790-02|The scientists collect plants and notes on the people.|Die Forscher sammeln Pflanzen und Notizen über die Bewohner.
+-75 -38
+-77.2 -12.06 Callao|1790-05|The ships stay at Lima until September.|Die Schiffe bleiben bis September bei Lima.
+-82 -5
+-81 1
+-87 7
+-99.95 16.78 Acapulco|1791|A royal order sends the ships north in search of the Northwest Passage.|Ein königlicher Befehl schickt die Schiffe auf der Suche nach der Nordwestpassage nach Norden.
+-106 17.3
+-120 25
+-142 52
+-140.2 59.4 Yakutat Bay|1791-06|The bay leads only to a glacier. The artists draw the Tlingit.|Die Bucht führt nur zu einem Gletscher. Die Künstler zeichnen die Tlingit.
+-138 55
+-126.8 49.45 Nootka Sound|1791-08|The scientists meet the Mowachaht chief Maquinna.|Die Forscher treffen Maquinna, den Häuptling der Mowachaht.
+-127.5 45
+-125.5 40
+-123.3 37.3
+-122.1 36.7 Monterey|1791-09|Notes and drawings describe the missions.|Notizen und Zeichnungen beschreiben die Missionen.
+-121.5 32
+-107 18.5
+-99.95 16.78 Acapulco|1791-12|The ships cross the Pacific next.|Als Nächstes überqueren die Schiffe den Pazifik.
+-150 12
+170 13
+144.6 13.3 Guam|1792-02|The crews rest on the island.|Die Mannschaften ruhen sich auf der Insel aus.
+132 13
+125 12.9
+124.2 12.6
+122 12.7
+121.6 13.1
+121.25 13.6
+120.7 13.65
+120.45 13.95
+120.5 14.3
+120.93 14.57 Manila|1792|The naturalist Antonio Pineda dies on Luzon.|Der Naturforscher Antonio Pineda stirbt auf Luzon.
+120.5 14.3
+120 14
+120 13
+120.7 12.25
+121.2 11.8
+121.8 9
+121.7 7
+122.1 6.83
+122.7 6.45
+124 5
+126.8 5.5
+140 1.5
+160 -4
+172 -20
+166 -40
+166.5 -45.4 Doubtful Sound|1793-02|Boats chart the entrance of the fjord in New Zealand.|Boote kartieren die Einfahrt des Fjords in Neuseeland.
+162 -44
+151.35 -33.87 Sydney|1793-03|Malaspina studies the young British colony.|Malaspina studiert die junge britische Kolonie.
+160 -30
+172 -31
+178 -30
+-174.1 -18.75 Vavaʻu, Tonga|1793-05|He claims the islands for Spain. It remains without effect.|Er beansprucht die Inseln für Spanien. Es bleibt ohne Folgen.
+-160 -35
+-100 -30
+-77.2 -12.06 Callao|1793-07|The ships turn for home.|Die Schiffe treten die Heimreise an.
+-80 -30
+-79 -53
+-69 -57.5
+-56 -53.5
+-45 -35
+-33 -10
+-33 25
+-22 36.5
+-6.35 36.5 Cádiz|1794-09|Malaspina’s call for reform brings him to prison in 1795. His report stays unpublished for almost a century.|Malaspinas Ruf nach Reformen bringt ihn 1795 ins Gefängnis. Sein Bericht bleibt fast ein Jahrhundert unveröffentlicht.
+
 willoughby|1553|1553–1554|sea|Hugh Willoughby · Richard Chancellor|The first English search for the Northeast Passage|Die erste englische Suche nach der Nordostpassage|https://collections.dartmouth.edu/arctica-beta/html/EA15-79.html
 0.02 51.48 Thames · Deptford~Themse · Deptford|1553-05|Three ships leave London to find a northern sea route to China.|Drei Schiffe verlassen London, um einen nördlichen Seeweg nach China zu finden.
 17.2 69.75 Senja|1553-07|A storm separates the fleet. Chancellor waits at Vardø, then sails on to the White Sea and travels to Moscow.|Ein Sturm trennt die Flotte. Chancellor wartet in Vardø, segelt dann ins Weiße Meer und reist nach Moskau.

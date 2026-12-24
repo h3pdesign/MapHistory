@@ -71,7 +71,8 @@ export function room(campaigns){
 }
 
 // Set most to leave the map clear while more campaigns than that are visible and none is chosen.
-export function campaignMap(draw,file,most=Infinity){
+// Sides in the set hidden are left out.
+export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
   let data,loading,focus=null,mark=()=>{},crowd=''
   const at=[0,0,0]
   function load(){
@@ -103,7 +104,7 @@ export function campaignMap(draw,file,most=Infinity){
     focus=next
     mark()
   }
-  const routes=(campaigns,years)=>campaigns.flatMap(c=>c.routes).filter(r=>focus||!years||overlaps(r.years,years))
+  const routes=(campaigns,years)=>campaigns.flatMap(c=>c.routes).filter(r=>!hidden.has(r.side)&&(focus||!years||overlaps(r.years,years)))
   function base(ctx,view){
     if(!data)return
     const {size,seen,place}=begin(ctx,view),campaigns=visible(view.years,view.together),solid=strength(view.alpha)
@@ -111,7 +112,7 @@ export function campaignMap(draw,file,most=Infinity){
     // Many campaigns together: fine lines and few routes from afar, stronger lines and all routes close up.
     const near=Math.max(0,Math.min(1,(size-20)/60)),fine=Math.max(1.2,Math.min(1.6,size/14)),width=calm?fine+(full*.72-fine)*near:full
     if(calm){
-      const key=campaigns.map(c=>c.id)+'|'+view.years
+      const key=campaigns.map(c=>c.id)+'|'+view.years+'|'+[...hidden]
       if(key!==crowd){
         crowd=key
         const need=room(campaigns.map(c=>c.routes.filter(r=>shown.includes(r))))
