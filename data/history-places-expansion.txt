@@ -92,7 +92,7 @@ ExpMontevideo -56.204 -34.906 Montevideo
 ExpPortobeloRaid -79.655 9.555 Portobelo
 ExpCartagenaSiege -75.539 10.422 Castillo San Felipe, Cartagena
 ExpMadrid -3.712 40.417 Madrid
-ExpCaibate -54.417 -30.400 Caibaté
+ExpCaibate -54.348 -30.166 Caibaté
 ExpLisbonPombal -9.137 38.708 Lisbon~Lissabon
 ExpFortNassauBerbice -57.633 5.783 Fort Nassau, Berbice
 ExpSanDiego -117.194 32.759 San Diego
