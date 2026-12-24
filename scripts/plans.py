@@ -84,6 +84,19 @@ CITIES = {
     'calakmul': [-89.830, 18.088, -89.793, 18.122],
     'yaxchilan': [-90.982, 16.886, -90.948, 16.912],
     'tulum': [-87.440, 20.206, -87.418, 20.224],
+    'trier': [6.61, 49.73, 6.675, 49.78],
+    'cologne': [6.92, 50.915, 6.99, 50.965],
+    'lyon': [4.78, 45.73, 4.86, 45.79],
+    'nimes': [4.33, 43.815, 4.385, 43.86],
+    'arles': [4.605, 43.66, 4.655, 43.7],
+    'merida': [-6.38, 38.89, -6.305, 38.945],
+    'tarragona': [1.225, 41.095, 1.285, 41.135],
+    'milan': [9.15, 45.44, 9.22, 45.49],
+    'aquileia': [13.34, 45.745, 13.4, 45.795],
+    'ravenna': [12.16, 44.365, 12.26, 44.445],
+    'split': [16.42, 43.495, 16.51, 43.55],
+    'carnuntum': [16.82, 48.09, 16.93, 48.135],
+    'aquincum': [19.02, 47.5, 19.08, 47.59],
 }
 # Classes of buildings that are never ancient.
 MODERN = set('''residential house apartments detached terrace roof greenhouse hotel retail industrial commercial office school shed garage

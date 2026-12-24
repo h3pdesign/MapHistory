@@ -1,0 +1,28 @@
+# Cologne. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+g|9|-19|89|~|-||poly:6.9535,50.9410 6.9592,50.9412 6.9598,50.9375 6.9591,50.9343 6.9530,50.9328 6.9505,50.9345 6.9505,50.9395
+g|9|90||~|-||poly:6.9466,50.9410 6.9529,50.9414 6.9592,50.9415 6.9600,50.9390 6.9597,50.9365 6.9591,50.9339 6.9575,50.9335 6.9530,50.9325 6.9505,50.9309 6.9490,50.9306 6.9472,50.9311 6.9463,50.9324 6.9454,50.9345 6.9455,50.9370 6.9460,50.9393
+g|9|310||~|-||rect:6.97285,50.93760,150,150,92
+h|0||||Rhine|Rhein|water:Rhein
+h|1|-19|150|~|Harbour in an arm of the Rhine|Hafen in einem Rheinarm|way:6.9606,50.9440 6.9606,50.9415 6.9611,50.9390 6.9609,50.9365 6.9606,50.9340 6.9618,50.9315,55
+j|2|-19|150|~|Rhine island|Rheininsel|l:6.96230,50.93850
+w|0|90||~|City wall|Stadtmauer|line:6.9466,50.9410 6.9487,50.9411 6.9529,50.9414 6.9592,50.9415 6.9600,50.9390 6.9597,50.9365 6.9591,50.9339 6.9575,50.9335 6.9530,50.9325 6.9505,50.9309 6.9490,50.9306 6.9472,50.9311 6.9463,50.9324 6.9454,50.9345 6.9455,50.9370 6.9460,50.9393 6.9466,50.9410
+w|2|90|||-||walls:Römermauer 30+walls:Römermauer 32+walls:Römermauer am Mühlenbach+walls:Römermauer am Zeughaus
+x|0|90|||Roman Tower|Römerturm|osm:Römerturm@6.9466,50.9409
+x|2|90||~|North gate|Nordtor|l:6.95700,50.94140
+x|2|90||~|West gate|Westtor|l:6.94550,50.93640
+x|2|90||~|South gate|Südtor|l:6.95650,50.93330
+x|1|4|||Harbour tower (Ubiermonument)|Hafenturm (Ubiermonument)|osm:Ubiermonument
+r|0|-10||~|Cardo maximus||line:6.9570,50.9414 6.9562,50.9372 6.9565,50.9333
+r|0|-10||~|Decumanus maximus||line:6.9455,50.9364 6.9505,50.9366 6.9562,50.9368 6.9597,50.9370
+r|3|50||?|-||line:6.9461,50.9393 6.9599,50.9397+line:6.9462,50.9380 6.9599,50.9383+line:6.9455,50.9350 6.9593,50.9352+line:6.9485,50.9410 6.9478,50.9312+line:6.9508,50.9411 6.9502,50.9312+line:6.9535,50.9413 6.9530,50.9326+line:6.9582,50.9414 6.9580,50.9338
+a|0|-5||?|Forum||rect:6.95420,50.93670,220,150,92
+t|1|-9|400|?|Altar of the Ubii|Altar der Ubier|l:6.95350,50.93690
+b|0|15||~|Praetorium (governor's palace)|Praetorium (Statthalterpalast)|rect:6.95890,50.93800,170,60,2
+t|0|90|450|~|Capitoline temple|Kapitolstempel|temple:6.95855,50.93460,33,30,92
+m|1|80|400|~|Great baths|Große Thermen|rect:6.95130,50.93490,120,110,2
+b|1|220|355|~|House of the Dionysus mosaic|Haus mit dem Dionysosmosaik|l:6.95895,50.94070
+t|1|313||?|First bishop's church|Erste Bischofskirche|l:6.95850,50.94130
+t|0|350||~|Memorial church (Saint Gereon)|Memorialbau (Sankt Gereon)|osm:St. Gereon
+x|0|310|850|~|Bridge of Constantine|Brücke Konstantins|way:6.9600,50.9373 6.9717,50.9376,10
+f|0|310||~|Divitia fortress|Kastell Divitia|court:6.97285,50.93760,142,142,92,4

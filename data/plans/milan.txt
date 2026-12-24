@@ -1,0 +1,28 @@
+# Milan (Mediolanum). scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+g|9|-400|-50|?|-||poly:9.1820,45.4660 9.1815,45.4625 9.1840,45.4610 9.1880,45.4615 9.1900,45.4640 9.1885,45.4665 9.1850,45.4672
+g|9|-49||~|-||poly:9.1800,45.4655 9.1800,45.4620 9.1813,45.4600 9.1850,45.4597 9.1890,45.4604 9.1922,45.4633 9.1930,45.4655 9.1908,45.4680 9.1855,45.4686 9.1815,45.4674
+g|9|290||~|-||poly:9.1780,45.4660 9.1778,45.4605 9.1813,45.4600 9.1800,45.4655 9.1815,45.4674
+g|9|290||~|-||poly:9.1930,45.4655 9.1908,45.4680 9.1935,45.4690 9.1965,45.4675 9.1980,45.4650 9.1960,45.4632 9.1922,45.4633
+w|0|-49||~|City wall|Stadtmauer|line:9.1800,45.4655 9.1800,45.4620 9.1813,45.4600 9.1850,45.4597 9.1890,45.4604 9.1922,45.4633 9.1930,45.4655 9.1908,45.4680 9.1855,45.4686 9.1815,45.4674 9.1800,45.4655
+w|0|290||~|Wall of Maximian|Mauer Maximians|line:9.1815,45.4674 9.1780,45.4660 9.1778,45.4605 9.1813,45.4600+line:9.1908,45.4680 9.1935,45.4690 9.1965,45.4675 9.1980,45.4650 9.1960,45.4632 9.1922,45.4633
+x|1|290|||Tower of Maximian|Turm Maximians|osm:Torre di Massimiano
+x|2|-49||~|Porta Ticinensis||l:9.18130,45.46000
+x|2|-49||~|Porta Romana||l:9.18900,45.46040
+x|2|-49||~|Porta Vercellina||l:9.18000,45.46520
+r|0|-49||~|Cardo maximus||line:9.1855,45.4686 9.1862,45.4650 9.1862,45.4625 9.1855,45.4597
+r|0|-49||~|Decumanus maximus||line:9.1800,45.4653 9.1835,45.4647 9.1862,45.4636 9.1890,45.4604
+r|1|380||~|Colonnaded street to Rome|Säulenstraße nach Rom|line:9.1890,45.4604 9.1932,45.4582 9.1965,45.4562
+a|0|-49||~|Forum||rect:9.18590,45.46330,165,57,150
+s|0|-10||~|Theatre|Theater|theatre:9.18256,45.46529,95,225
+s|0|80|400|~|Amphitheatre|Amphitheater|oval:9.17880,45.45665,155,125,115,75,45
+s|0|290||~|Circus|Circus|circus:9.17930,45.46300,460,85,165
+b|0|290|||Imperial palace|Kaiserpalast|poly:9.180708,45.465272 9.180707,45.465346 9.180681,45.465358 9.180523,45.465338 9.180410,45.465296 9.180386,45.464943 9.180590,45.464902 9.180601,45.464951 9.180590,45.465056 9.180606,45.465075 9.180687,45.465056
+m|0|290||~|Baths of Hercules|Herkulesthermen|rect:9.19600,45.46500,125,105,150
+t|0|353||~|Cathedral of Saint Thecla|Kathedrale Santa Tecla|rect:9.18970,45.46420,68,45,95
+t|2|378||~|Baptistery of Saint John|Baptisterium San Giovanni|l:9.19050,45.46420
+t|0|370|||Basilica of Saint Lawrence|Basilika San Lorenzo|osm:Basilica di San Lorenzo Maggiore
+x|1|370|||Columns of Saint Lawrence|Säulen von San Lorenzo|osm:Colonne di San Lorenzo
+t|0|386|||Basilica of the Martyrs (Saint Ambrose)|Basilika der Märtyrer (Sant'Ambrogio)|osm:Basilica di Sant'Ambrogio
+t|1|382|||Basilica of the Apostles (San Nazaro)|Apostelbasilika (San Nazaro)|osm:Basilica San Nazaro in Brolo
+t|1|390|||Basilica of the Virgins (San Simpliciano)|Basilika der Jungfrauen (San Simpliciano)|osm:Basilica di San Simpliciano
