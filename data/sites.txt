@@ -274,3 +274,14 @@ korea|Gongsanseong|-|https://whc.unesco.org/en/list/1477|Hilltop fortress of Ung
 korea|Mireuksa|-|https://whc.unesco.org/en/list/1477|Site of the great temple of Baekje at Iksan, a second capital beside Sabi.|Stätte des großen Tempels von Baekje bei Iksan, einer zweiten Hauptstadt neben Sabi.
 korea|Wolseong Palace|-|https://whc.unesco.org/en/list/976|Ruined palace of the kings of Silla in Gyeongju. The observatory Cheomseongdae and the pond Anapji belong to the same area.|Ruine des Königspalasts von Silla in Gyeongju. Zum selben Gelände gehören die Sternwarte Cheomseongdae und der Teich Anapji.
 korea|Royal tombs of Silla|-|https://whc.unesco.org/en/list/976|Large earth mounds, most of them round domes. Excavations found double wooden coffins, gold, glass and fine pottery, and a winged horse painted on birch bark.|Große Erdhügel, meist rund gewölbt. Bei Grabungen fand man doppelte Holzsärge, Gold, Glas und feine Keramik und ein geflügeltes Pferd, auf Birkenrinde gemalt.
+usa|The Alamo|=Fall of the Alamo
+usa|Sutter’s Mill|=Gold in California
+usa|Promontory Summit|=First transcontinental railroad
+usa|Ellis Island|=Ellis Island opens
+usa|Yellowstone|=Yellowstone, the first national park
+usa|Fort McHenry|=Fort McHenry and the Star-Spangled Banner
+usa|Manzanar|=Japanese Americans are interned
+usa|Cape Canaveral|=Explorer 1, the first US satellite
+usa|Fort Vancouver|=The Oregon Treaty
+usa|Roanoke|=Colony on Roanoke Island
+usa|Fort Pitt|=France builds Fort Duquesne

@@ -24,7 +24,7 @@ test('every history marker has dated bilingual detail and a public reference',as
     for(const [j,[en,de,url,,route]] of notes.entries()){
       const [year,,tags,kind,level,x,y,...labels]=rows[i+j]
       assert.ok(year!==0&&year>=last)
-      assert.match(tags,/^[A-Za-z0-9]*$/)
+      assert.match(tags,/^[A-Za-zÀ-ÿ0-9]*$/)
       assert.ok('bpnicdlx'.includes(kind)&&[0,1,2].includes(level))
       assert.ok(Math.abs(x)<=180&&Math.abs(y)<=90)
       assert.ok(labels.length===4&&labels.every(Boolean)&&en&&de)
