@@ -168,7 +168,7 @@ Motya: 12.3,37.95; 12,36.8
 Illyria: 17,43
 Italy: 14,40.7; 12.7,42
 '''
-TINTS=['#3d6ea5','#86add0','#6fb0a8','#a8322a','#d07a66','#dfa58c','#d9a441','#c9c0a4','#9a7fb0','#bdb58f']
+TINTS=['#0f45b8','#4f8df5','#2fb39a','#b0180e','#e2623e','#f0a076','#f2a60c','#c9c0a4','#9a7fb0','#bdb58f']
 KEY=[[0,'Athens','Athen'],[1,'Cities that pay tribute to Athens','Städte, die Athen Tribut zahlen'],[2,'Allies of Athens with their own rule','Selbständige Verbündete Athens'],[6,'Revolted from Athens','Von Athen abgefallen'],
      [3,'Sparta','Sparta'],[4,'Peloponnesian League','Peloponnesischer Bund'],[5,'Other allies of Sparta','Andere Verbündete Spartas'],[7,'Neutral cities','Neutrale Städte'],[8,'Persian Empire','Persisches Reich'],[9,'Other kingdoms and peoples','Andere Reiche und Völker']]
 # Region: English and German name on the map, empty where its town names it or many cities share it. Then the tint from the

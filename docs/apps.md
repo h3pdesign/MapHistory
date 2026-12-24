@@ -12,9 +12,10 @@ Run `npm ci`, then open `MapHistory.xcodeproj` and run the MapHistory scheme on 
 
 Run `npm ci` before building the MapHistoryTV scheme for tvOS 18 or later. The build packages the battles, regional sheets, elevation grids, study regions and questions alongside the two SQLite archives. Everything runs offline in English and German. The start page follows the website, with search, key figures and the same five sections.
 
-- **History of the World** has all events with search, regions, related themes, coloured topics, naval battles, inventions, timeline and playback, on the globe or the flat map. All [drawn maps](historical-maps.md) of the website are here with their borders, campaigns, trade routes, roads, aqueducts and city plans. **Map** chooses one, switches routes and roads, and holds the buttons and keys that belong to it. In full screen, Select on a town or route opens its card, and once more shows the next route there.
+- **History of the World** has all events with search, regions, related themes, coloured topics, naval battles, shipwrecks, inventions, timeline and playback, on the globe or the flat map. All [drawn maps](historical-maps.md) of the website are here with their borders, campaigns, trade routes, roads, aqueducts and city plans. **Map** chooses one, switches routes and roads, and holds the buttons and keys that belong to it. In full screen, Select on a town or route opens its card, and once more shows the next route there.
+- **Rome and Athens in 3D** open from the start page. **Periods** goes to a time, Play goes through all of them, **Places** flies to a sight, and Select on a building in full screen opens its card.
 - **Discovering the World** has all journeys with search, filters and stations, and Cook's life and voyages.
-- **Napoleonic Battles** has the land battles on 3D terrain and the sea battles on their maps (the 3D sea is on the website only), with phases, units, animated movements and the **Map colours** choice.
+- **Napoleonic Battles** has the land battles on 3D terrain and the sea battles on the 3D sea of the website, with phases, units and animated movements. **Map** switches a sea battle to its flat map, chooses the camera, the ship names and the sounds, and has the **Map colours** choice for the others.
 - **Maps and terrain** has the regional sheets with relief, contours, sites and tools for measuring and pins. Pins last until you change the region.
 - **Research** has the study regions on the detailed 2D and 3D relief of the website, with dating filters and the chart of records over time, and the research questions.
 
@@ -24,6 +25,8 @@ Run `npm ci` before building the MapHistoryTV scheme for tvOS 18 or later. The b
 
 **Game controller.** In full screen the right stick moves the map, the left stick turns and tilts the terrain, and the triggers zoom. On the globe both sticks move the map. A selects, Y closes the full screen, and L1 and R1 go to the previous and next entry.
 
-Opening your own files, least-cost paths, water levels and all exports remain in the Mac and web editions, because tvOS has no file access. Sources appear as text, because tvOS has no web browser. Cities in 3D and the development of a city stage by stage are on the website and the Mac.
+Opening your own files, least-cost paths, water levels and all exports remain in the Mac and web editions, because tvOS has no file access. Sources appear as text, because tvOS has no web browser.
 
 **How the maps get there.** `scripts/tv-maps.mjs` packs `src/tv/maps.js` and the map modules of the website into one file, and lists the regions and maps for the menus. The app runs it in JavaScriptCore on a thread of its own (`TV/MapEngine.swift`). `src/tv/canvas.js` records what the maps draw as numbers, and `TV/MapCanvas.swift` draws them, so keep these two in step. A new file in `src/maps` needs nothing else to appear on Apple TV, as long as its data lie in a folder of `public` as JSON.
+
+**How the 3D scenes get there.** `scripts/tv-sea.mjs` packs the ships, coasts and courses of the sea battles and turns the shaders of `src/seaView.js` into `TV/Sea.metal`. `scripts/tv-cities.mjs` lets the website build Rome and Athens for each period and packs the result. It writes `TV/City.metal` from `TV/City.metal.in` and the wall patterns of `src/cityView.js`. Both run with every build. A new sea battle appears by itself. A new 3D city needs its name in `inThree` there, in `CityPlan.all` and on the start page. If a change on the website no longer fits, the build stops and names the place.

@@ -107,7 +107,7 @@ enum Archive {
         try query("events","SELECT id,year,importance,approximate,groups_text,category,longitude,latitude,title_en,title_de,place_en,place_de,description_en,description_de,source_url,source,route_id FROM events ORDER BY year,id") { s in
             let words=(8..<14).map { text(s,Int32($0)) }
             items.append(Event(id:Int(sqlite3_column_int(s,0)),year:Int(sqlite3_column_int(s,1)),importance:Int(sqlite3_column_int(s,2)),
-                approximate:sqlite3_column_int(s,3)==1,groups:text(s,4),category:text(s,4).contains("n") ? "w":text(s,5),
+                approximate:sqlite3_column_int(s,3)==1,groups:text(s,4),category:text(s,4).contains("z") ? "s":text(s,4).contains("n") ? "w":text(s,5),
                 position:Position(x:sqlite3_column_double(s,6),y:sqlite3_column_double(s,7)),
                 title:[words[0],words[1]],place:[words[2],words[3]],note:[words[4],words[5]],
                 url:text(s,14),source:text(s,15),route:text(s,16),terms:normalize(words[0..<4].joined(separator:" "))))

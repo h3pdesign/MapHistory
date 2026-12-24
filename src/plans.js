@@ -4,12 +4,14 @@ import {ink as aqueduct} from './aqueducts.js'
 import {trail,writeAlong} from './routeLabels.js'
 import {soften} from './planEdges.js'
 import {softFrame} from './softEdge.js'
+import {moments,siege,year as siegeYear} from './dybbol.js'
 
 // Ground plans of ancient cities and sites, drawn over whichever historical map is in use. scripts/plans.py
 // builds them from data/plans. A city shows the state of the last visible year. The remains of the other sites
 // have no dates. Everything loads once it comes into view.
 //   span   first and last year of the plan
 //   usual  the year shown while a long period is visible
+//   days   the year that is shown day by day, with its moments, see dybbol.js
 //   old    earlier names, each until a year
 //   region its place in the list of plans, one of `regions`
 //   note   what else the caption says
@@ -123,6 +125,7 @@ export const cities=[
   {id:'dresden',region:'north',name:['Dresden','Dresden'],view:[13.74,51.053,2300],box:[13.676,51.024,13.804,51.082],span:[1206,2026],usual:1750},
   {id:'koenigsberg',region:'north',name:['Kaliningrad','Kaliningrad'],old:[[1946,'Königsberg','Königsberg']],view:[20.51,54.71,2300],box:[20.448,54.683,20.572,54.737],span:[1255,2026],usual:1800},
   {id:'hedeby',region:'nordic',name:['Hedeby','Haithabu'],view:[9.567,54.4918,7500],box:[9.5,54.468,9.63,54.526],span:[750,2026],usual:980},
+  {id:'dybbol',region:'nordic',name:['Dybbøl redoubts','Düppeler Schanzen'],view:[9.7545,54.9075,5000],box:[9.674,54.867,9.816,54.945],span:[1862,2026],usual:1864,days:{year:siegeYear,moments}},
   {id:'krakow',region:'eastern',name:['Kraków','Krakau'],view:[19.938,50.06,2300],box:[19.882,50.031,19.994,50.089],span:[850,2026],usual:1500},
   {id:'kyiv',region:'eastern',name:['Kyiv','Kiew'],view:[30.522,50.455,2300],box:[30.451,50.405,30.593,50.495],span:[880,2026],usual:1100},
   {id:'novgorod',region:'eastern',name:['Novgorod','Nowgorod'],view:[31.275,58.522,3000],box:[31.22,58.493,31.33,58.551],span:[930,2026],usual:1400},
@@ -282,7 +285,7 @@ const ancient=[-12,20,50,58]
 const old=(years)=>!years||years[0]<=640&&years[1]>=-2500
 
 export function plans(draw){
-  const files={},at=[0,0,0]
+  const files={},at=[0,0,0],fight=siege(draw)
   // The city or site whose development is open: {plan, year, since}, see src/cityStages.js.
   let sites,stage=null
   // Each file is asked for once and drawn when it is there.
@@ -342,10 +345,11 @@ export function plans(draw){
     }
     return list
   }
+  const fought=({city,year})=>city?.days?.year===year
   function base(screen,view){
     const list=scene(view),city=list.filter(part=>part.city),others=list.filter(part=>!part.city)
     // Rivers and suburbs go on beyond a plan, so it fades out at its border.
-    if(city.length){const {ctx,finish}=softFrame(screen,view,city[0].city.box,city[0].cut);paint(ctx,view,city);finish()}
+    if(city.length){const {ctx,finish}=softFrame(screen,view,city[0].city.box,city[0].cut);paint(ctx,view,city);finish();if(fought(city[0]))fight.base(screen,view)}
     if(others.length)paint(screen,view,others)
   }
   function paint(ctx,view,list){
@@ -442,7 +446,7 @@ export function plans(draw){
     ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round'
     // The caption comes first, so that it always has its place.
     const main=list.find(l=>l.city),only=list.length===1&&list[0].site,temple=list.length===1&&list[0].years&&list[0].name[german]
-    const text=main?caption(main.city,german):only&&size>4000?`${only.name} · ${german?'Überreste aller Zeiten':'remains of all periods'}`:temple&&size>4000?`${temple} · ${pale[german]}`:''
+    const text=main&&fought(main)?nameIn(main.city,main.year,german)+' · '+fight.caption(german):main?caption(main.city,german):only&&size>4000?`${only.name} · ${german?'Überreste aller Zeiten':'remains of all periods'}`:temple&&size>4000?`${temple} · ${pale[german]}`:''
     if(text){
       ctx.font=`italic 13px ${serif}`
       // Beside the compass of a narrow map there is room for half of it.
@@ -453,6 +457,7 @@ export function plans(draw){
         write(ctx,part,w/2-wide/2,y,ink.text,ink.halo)
       })
     }
+    if(main&&fought(main))fight.places(ctx,view,boxes)
     const names=[]
     // What is new in a stage of the development is named first, and from further away.
     const fresh=new Set()
@@ -515,6 +520,16 @@ export function plans(draw){
       return b
     }
     const row=group=>{const list=make('div','','campaigns');list.append(...group.flatMap(c=>[button(c),...(c.also||[]).map(([en,de,...view])=>button(c,german?de:en,view))]));return list}
+    const battle=found.find(c=>c.days)
+    if(battle){
+      const {year}=battle.days,part=make('div','','siege')
+      fight.controls(part,view=>{
+        const now=api.years()
+        if(stage||!now||yearShown(battle,now)!==year)api.setYears(year,year)
+        api.camera(...view||battle.view)
+      })
+      host.append(part)
+    }
     host.append(make('div',['City plans','Stadtpläne'][german]+(found.some(c=>c.region==='egypt')?[' and temples',' und Tempel'][german]:''),'atlasHeading'))
     const solid=found.filter(c=>c.relief)
     if(solid.length){
@@ -546,5 +561,5 @@ export function plans(draw){
   }
   // The year in which a city is drawn, null outside its span.
   const yearOf=(plan,years)=>stage?.plan.id===plan.id?stage.year:yearShown(plan,years)
-  return {base,places,controls,here,yearOf,covers,nearest,setStage(next){stage=next}}
+  return {base,places,controls,here,yearOf,covers,nearest,setStage(next){stage=next;fight.go(next?.moment)}}
 }

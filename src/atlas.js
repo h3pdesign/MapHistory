@@ -235,10 +235,11 @@ export function createAtlas(){
     if(key===controlled)return
     controlled=key
     const box=el.querySelector('.mapControls')
+    chronicle?.renewDays()
     box.replaceChildren()
     box.hidden=!key
     if(!key)return
-    const api={setYears:chronicle.setYears,years:chronicle.years,camera:historyCamera,home:chronicle.home,showRoutes:chronicle.showRoutes,showRoads:chronicle.showRoads,openRelief}
+    const api={setYears:chronicle.setYears,years:chronicle.years,camera:historyCamera,home:chronicle.home,showRoutes:chronicle.showRoutes,showRoads:chronicle.showRoads,playDays:chronicle.playDays,playable:chronicle.offerDays,openRelief}
     // The plans keep their place while a map renews its own controls.
     const own=Object.assign(document.createElement('div'),{className:'mapControls'})
     ground.controls(box,api,charts[selectedChart])

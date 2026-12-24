@@ -40,3 +40,11 @@ Gesoriacum 1.61 50.73 Gesoriacum · Boulogne
 LondiniumConstantius -0.095 51.513 Londinium · London
 DaciaCapitulation 23.2 45.55 Dacian highlands~Dakisches Bergland
 ColoniaAgrippina 6.959 50.938 Colonia Agrippina · Cologne~Colonia Agrippina · Köln
+Labici 12.737 41.808 Labici · Monte Compatri (approximate)~Labici · Monte Compatri (ungefähr)
+ApolloniaIllyria 19.472 40.722 Apollonia · Illyria~Apollonia · Illyrien
+AlbaFucens 13.41 42.08 Alba Fucens
+TempleOfCaesar 12.4862 41.892 Rome · Temple of Caesar~Rom · Caesartempel
+VestalsRome 12.4866 41.8914 Rome · House of the Vestals~Rom · Haus der Vestalinnen
+BellonaTemple 12.4799 41.8924 Rome · Temple of Bellona~Rom · Bellonatempel
+JanusRome 12.4858 41.8929 Rome · Janus shrine (approximate)~Rom · Janustempel (ungefähr)
+PortusJulius 14.08 40.834 Portus Julius · Lucrine Lake~Portus Julius · Lukriner See

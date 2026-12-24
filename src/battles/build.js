@@ -60,7 +60,9 @@ export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,g
   const list=[]
   const units=ships.trim().split(/\n(?=[A-Z]{3}\|)/).map((entry,i)=>{
     const [head,...lines]=entry.split('\n')
-    const [code,army,kind,name,leader,count,killed,wounded,other,masts,struck,look,fate]=head.split('|')
+    const [code,army,kind,names,leader,count,killed,wounded,other,masts,struck,look,fate]=head.split('|')
+    const [name,german]=names.split('~')
+    if(german)de[name]=german
     const type=look==='hulk'?'Hulk or battery':looks[kind]||(+kind<85?'Two-decker':'Three-decker')
     let heading=0
     const path=lines.join(';').split(';').map(p=>p.trim().split(' ').map(Number)).map(([t,x,y,h=heading])=>[t,x,y,heading=h])
@@ -91,6 +93,6 @@ export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,g
     armies:armies.map(text),units,records,clashes,sectors,barrages,
     totals:totals.map(row=>row.map(text)),places:(places||[]).map(([x,y,name])=>[x,y,text(name)]),
     strengthNote:text(['Guns by rate. The number on board was often higher.','Geschütze nach Rang. An Bord waren oft mehr.']),
-    notes:notes.map(text),sea:{...sea,wind:sea.wind-up,swell:sea.swell-up,sky:sea.sky.map(([t,height,bearing,...more])=>[t,height,bearing-up,...more]),moon:sea.moon?.map(([t,height,bearing])=>[t,height,bearing-up]),ships:list,grapples,views:sea.views.map(v=>[typeof v[0]==='string'?v[0]:text(v[0]),...v.slice(1)])}
+    notes:notes.map(text),sea:{...sea,wind:sea.wind-up,swell:sea.swell-up,sky:sea.sky.map(([t,height,bearing,...more])=>[t,height,bearing-up,...more]),moon:sea.moon&&sea.moon.map(([t,height,bearing])=>[t,height,bearing-up]),ships:list,grapples,views:sea.views.map(v=>[typeof v[0]==='string'?v[0]:text(v[0]),...v.slice(1)])}
   }
 }

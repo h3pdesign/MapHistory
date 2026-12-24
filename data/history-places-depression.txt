@@ -1,0 +1,47 @@
+DepWallStreet -74.0110 40.7069 Wall Street, New York
+DepUnionBank -73.9855 40.7150 New York
+DepSenate -77.0091 38.8899 Capitol, Washington~Kapitol, Washington
+DepWhiteHouse -77.0365 38.8977 The White House, Washington~Weißes Haus, Washington
+DepAnacostia -76.9850 38.8650 Anacostia, Washington
+DepNashville -86.7816 36.1627 Nashville
+DepChicago -87.6298 41.8781 Chicago
+DepDearborn -83.1560 42.3030 Ford works, Dearborn~Ford-Werk, Dearborn
+DepSiouxCity -96.4003 42.4999 Sioux City
+DepNorris -84.0920 36.2240 Norris Dam, Tennessee~Norris-Damm, Tennessee
+DepBoiseCity -102.5130 36.7295 Boise City, Oklahoma
+DepHoover -114.7377 36.0161 Hoover Dam
+DepFlint -83.6875 43.0125 Flint
+DepNipomo -120.4760 35.0428 Nipomo, California~Nipomo, Kalifornien
+DepSalinas -121.6555 36.6777 Salinas, California~Salinas, Kalifornien
+DepPlacita -118.2390 34.0569 La Placita, Los Angeles
+DepRegina -104.6178 50.4452 Regina
+DepEstevan -102.9860 49.1390 Estevan
+DepOttawa -75.6998 45.4249 Parliament Hill, Ottawa
+DepStJohns -52.7080 47.5660 Colonial Building, St. John’s
+DepMarienthal 16.4500 47.9870 Marienthal, Gramatneusiedl
+DepBerlinBank 13.3930 52.5157 Behrenstraße, Berlin
+DepBasel 7.5890 47.5480 Basel
+DepLondonBank -0.0886 51.5142 Bank of England, London
+DepLondonConference -0.1764 51.4967 Geological Museum, London
+DepCambridge 0.1166 52.2042 King’s College, Cambridge
+DepLausanne 6.6290 46.5070 Lausanne-Ouchy
+DepParisBank 2.3395 48.8643 Bank of France, Paris~Banque de France, Paris
+DepParisKreuger 2.3100 48.8660 Paris
+DepLunde 17.8750 62.8830 Lunde, Ådalen
+DepBuenosAires -58.3702 -34.6081 Buenos Aires
+DepRio -43.1763 -22.9257 Rio de Janeiro
+DepSantos -46.3290 -23.9340 Santos
+DepSantiago -70.6537 -33.4430 La Moneda, Santiago de Chile
+DepLaPaz -68.1335 -16.4957 La Paz
+DepHavana -82.3568 23.1417 Havana~Havanna
+DepFyzabad -61.5450 10.1790 Fyzabad, Trinidad
+DepTokyo 139.7710 35.6862 Bank of Japan, Tokyo~Bank von Japan, Tokio
+DepSuwa 138.0530 36.0670 Okaya, Nagano
+DepShanghai 121.4850 31.2370 The Bund, Shanghai~Der Bund, Schanghai
+DepTharrawaddy 95.7900 17.6540 Tharrawaddy
+DepAccra -0.6000 6.0900 Gold Coast, cocoa country~Goldküste, Kakaogebiet
+DepPretoria 28.2120 -25.7410 Union Buildings, Pretoria
+DepSydney 151.2130 -33.8630 Sydney
+DepMelbourne 144.9730 -37.8110 Melbourne
+DepAuckland 174.7640 -36.8480 Queen Street, Auckland
+DepVienna 16.3640 48.2140 Creditanstalt, Vienna~Creditanstalt, Wien

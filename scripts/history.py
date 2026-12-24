@@ -19,8 +19,9 @@ INDEX,NOTES = 2048,64
 # a Arctic, s Antarctica, i Spanish, Portuguese and Dutch expansion, e British expansion overseas,
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
 # k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire, y Khmer Empire and Thailand,
-# o Korea, j Japan, t shoguns, w Great Wall of China. The plain letters are used up: ü Peloponnesian War.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwü'
+# o Korea, j Japan, t shoguns, w Great Wall of China, ñ crash of 1929 and Great Depression,
+# ü Peloponnesian War.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñü'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -123,11 +124,12 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
         SELECT id,start_year,dates,people,title_en,title_de,expeditions.source,longitude,latitude,name_en,name_de,description_en,description_de
         FROM expeditions JOIN stops ON expedition_id=id AND sequence=1"""):
         trips.add(key)
-        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'H'*(key in ('hanno','necho','colaeus','pytheas'))+'Z'*(key=='cortes')+'I'*(key=='pizarro')+'1'*(key=='shackleton')+'F'*(key in ('battuta','bruce','park','livingstone'))\
+        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'H'*(key in ('hanno','necho','colaeus','pytheas'))+'Z'*(key=='cortes')+'Y'*(key=='cortes-honduras')+'I'*(key.startswith('pizarro'))+'1'*(key=='shackleton')+'F'*(key in ('battuta','bruce','park','livingstone'))\
             +'e'*(key in BRITISH)\
             +'b'*(key=='humboldt')\
             +'a'*(key in ARCTIC)+'s'*(key in ANTARCTIC)\
-            +'r'*(key in ('nikitin','dezhnev','bering','russland','bellingshausen','toll','vilkitsky'))+'K'*(key in ('changchun','carpini','rubruck','polo','sauma','polo-return','battuta-steppe'))
+            +'r'*(key in ('nikitin','dezhnev','bering','russland','bellingshausen','toll','vilkitsky','hedin-1899'))+'K'*(key in ('changchun','carpini','rubruck','polo','sauma','polo-return','battuta-steppe') or key.startswith('hedin-'))\
+            +'C'*(key in ('hedin-1893','hedin-1899','hedin-1905'))+'4J'*(key=='hedin-1905')
         events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
 # The Napoleonic map covers Europe and the campaign in Egypt and Syria.
 for i,r in enumerate(events):
@@ -260,12 +262,25 @@ for i,r in enumerate(events):
 for i,r in enumerate(events):
     if 'ü' not in r[2] and r[3]!='x' and not set('z9')&set(r[2]) and -435<=r[0]<=-403 and (19<=r[5]<=30.5 and 34.7<=r[6]<=41.8 or r[0]<=-412 and 12<=r[5]<=18.6 and 36.6<=r[6]<=41):
         events[i]=(*r[:2],r[2]+'ü',*r[3:])
+# Japan in every age with Okinawa and Hokkaido, and events elsewhere that name it. The shoguns share those of 1180 to 1869.
+japan=re.compile(r"\bJapan|\bshogun|\bTokugawa|\bHideyoshi")
+passing={(845,'The Tang court closes Buddhist monasteries'),(1557,'Portuguese settle at Macau'),(1869,'Great Northern Telegraph Company'),(1948,'Burma becomes independent')} # name Japan only in passing
+def in_japan(x,y):return 122.5<=x<=131.5 and 24<=y<30.5 or 128.4<=x<=142 and 30.5<=y<34.75 or 131<=x<=142.5 and 34.75<=y<41.6 or 139.3<=x<=146.2 and 41.6<=y<=45.6
+for i,r in enumerate(events):
+    if r[3]!='x' and '9' not in r[2] and (r[0],r[9]) not in passing and (in_japan(r[5],r[6]) or japan.search(r[9]+' '+r[11])):
+        add=set('jt' if 1180<=r[0]<=1869 else 'j')-set(r[2])
+        if add:events[i]=(*r[:2],r[2]+''.join(sorted(add)),*r[3:])
 # The Khmer Empire and Thailand: their lands in the borders of the year, see scripts/siam.py, and events elsewhere that name them.
 siamese=re.compile(r"\bSiam(?:ese)?\b(?! cat| twin)|\bThai(?:land)?\b|\bKhmer|\bCambodia|\bAngkor")
 held=realm('siam')
 for i,r in enumerate(events):
     if 'y' not in r[2] and r[3]!='x' and '9' not in r[2] and (siamese.search(r[9]+' '+r[11]) or r[0]>=50 and held(r[0],r[5],r[6])):
         events[i]=(*r[:2],r[2]+'y',*r[3:])
+# The Great Depression: events of 1929 to 1939 anywhere that name the slump, its unemployed or the end of the gold standard.
+slump=re.compile(r"\b(?:economic|world|great) (?:crisis|depression)|\bthe depression|\bunemploy|gold standard|Jarrow March|Kanslergade|The Popular Front",re.I)
+for i,r in enumerate(events):
+    if 'ñ' not in r[2] and r[3]!='b' and 1929<=r[0]<=1939 and slump.search(r[9]+' '+r[11]):
+        events[i]=(*r[:2],r[2]+'ñ',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
