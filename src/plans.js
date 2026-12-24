@@ -165,7 +165,7 @@ export const cities=[
 export const egyptBox=[24.6,21.8,36.2,31.75]
 const parts={d:['Delta','Delta'],m:['Memphis to the Faiyum','Memphis bis Faijum'],c:['Middle Egypt','Mittelägypten'],u:['Upper Egypt','Oberägypten'],n:['Nubia','Nubien'],o:['Oases and deserts','Oasen und Wüsten']}
 const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
-const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7178',shore:'#174a5a',stone:'#5d4034',rail:'#4b4f58'}
+const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7178',shore:'#174a5a',stone:'#5d4034',rail:'#4b4f58',fresh:'#ffb000'}
 const fills={r:ink.street,h:ink.water,i:ink.ground,o:'#8fae66',v:'#c4452e',a:'#e6cd8c',x:'#ad9268',b:'#a3668c',t:'#b9543a',m:'#4f9aa0',s:'#7d5a9c',n:'#8a6b4a',p:'#e0b04c',f:'#6b5a50',k:'#efe8d2',d:'#5f6b48',c:'#4a3527',u:'#8b8f92',l:'#3f6a94',j:'#c98f62'}
 // Quarters take these in turn, so that neighbours differ.
 const quarters=['#b9737c','#c79a4b','#7d9a72','#7f8fb0']
@@ -224,7 +224,13 @@ export async function openRelief({id},year){
 export const planOf=({points:[lon,lat]},names)=>cities.find(c=>within(c.box,lon,lat,.02)&&[c.name,...(c.old||[]).map(o=>o.slice(1))].some(pair=>pair.some(name=>names.includes(name))))
 let egypt
 const sitesOfEgypt=()=>egypt??=read('plans/egypt').catch(error=>{egypt=null;throw error})
-const planOfSite=({name,at,zoom,items})=>({name,view:[...at,zoom],span:[Math.min(...items.map(i=>i[2]??-3000)),640]})
+const planOfSite=({name,at,zoom,items})=>({id:'egypt/'+name[0],site:name[0],name,items,view:[...at,zoom],span:[Math.min(...items.map(i=>i[2]??-3000)),640]})
+// A plan with its parts as they stand in its file.
+export async function withParts(plan){
+  if(plan.items)return plan
+  const {items,unit}=await read('plans/'+plan.id)
+  return {...plan,items,unit}
+}
 // The same for the smaller sites of Egypt, which arrive with their file.
 export async function siteOf({points:[lon,lat]}){
   if(!within(egyptBox,lon,lat))return
@@ -252,6 +258,8 @@ function cutAt({items,unit=1e6},box){
   }
   return cut
 }
+// What the card of a part says.
+export const openPart=(row,unit)=>({...unpack([row],unit)[0],theme})
 export function unpack(items,unit=1e6,straight=false){
   let quarter=0
   const outline=points=>measured(points,unit)
@@ -268,7 +276,8 @@ const old=(years)=>!years||years[0]<=640&&years[1]>=-2500
 
 export function plans(draw){
   const files={},at=[0,0,0]
-  let sites
+  // The city or site whose development is open: {plan, year, since}, see src/cityStages.js.
+  let sites,stage=null
   // Each file is asked for once and drawn when it is there.
   function file(name,prepare,get=()=>read('plans/'+name)){
     if(!(name in files)){
@@ -283,6 +292,7 @@ export function plans(draw){
   // The city whose plan fills the view.
   function here(view){
     if(sizeOf(view)<near)return null
+    if(stage&&!stage.plan.site&&within(stage.plan.box,view.lon,view.lat,.02))return {...cities.find(c=>c.id===stage.plan.id),year:stage.year,since:stage.since}
     // Two plans of one place, such as Aquincum and Budapest, follow each other.
     const beside=by=>cities.find(c=>within(c.box,view.lon,view.lat,by)&&yearShown(c,view.years)!==null),found=beside(0)||beside(.02)
     return found?{...found,year:yearShown(found,view.years)}:null
@@ -292,8 +302,15 @@ export function plans(draw){
     const size=sizeOf(view),years=view.years||[-Infinity,640]
     if(size<near||years[0]>640||!within(egyptBox,view.lon,view.lat))return []
     const wide=Math.hypot(view.w,view.h)/2/size,k=Math.cos(view.lat*Math.PI/180)
-    return (file('egypt',data=>data.map(site=>({...site,items:unpack(site.items)})),sitesOfEgypt)||[])
-      .filter(({at:[lon,lat],reach})=>Math.hypot((lon-view.lon)*k,lat-view.lat)<wide+reach).map(site=>({...site,ruins:[],years}))
+    return (file('egypt',data=>data.map(site=>({...site,plan:planOfSite(site),items:unpack(site.items)})),sitesOfEgypt)||[])
+      .filter(({at:[lon,lat],reach})=>Math.hypot((lon-view.lon)*k,lat-view.lat)<wide+reach).map(site=>({...site,ruins:[],...stage?.plan.site===site.name[0]?{years:[stage.year,stage.year],since:stage.since}:{years}}))
+  }
+  // The plan whose development can be shown here: the city, or else the nearest site of Egypt.
+  function nearest(view){
+    const city=here(view)
+    if(city||sizeOf(view)<few*500)return city
+    const far=({at:[lon,lat]})=>Math.hypot(lon-view.lon,lat-view.lat),[site]=temples(view).sort((a,b)=>far(a)-far(b))
+    return site&&far(site)<site.reach+.005?site.plan:null
   }
   // Whether something is drawn here with its dates, so that a map leaves out its own undated outline.
   function covers(view){
@@ -301,11 +318,12 @@ export function plans(draw){
     return ([lon,lat])=>Boolean(city&&within(city.box,lon,lat)||found.some(({points:[x,y],half})=>Math.hypot(x-lon,y-lat)<Math.min(half,3e-4)))
   }
   const shown=({row},{year,years})=>years?stands(row,...years):year===undefined||stands(row,year)
+  const added=(item,part)=>item.row[2]!==null&&item.row[2]>part.since&&shown(item,part)
   function scene(view){
     const size=sizeOf(view),list=temples(view)
     const main=here(view)
     if(size<near/3||!main&&!within(ancient,view.lon,view.lat))return list
-    if(main){const data=file(main.id,data=>city(data,main));if(data)list.push({...data,year:main.year,city:main})}
+    if(main){const data=file(main.id,data=>city(data,main));if(data)list.push({...data,year:main.year,since:main.since,city:main})}
     if(!old(view.years)||size<near||!within(ancient,view.lon,view.lat))return list
     sites=file('map',data=>data.sites.map(([name,other,lon,lat,radius,cell,index])=>({name,other,points:[lon,lat],reach:radius/111195,cell,index})))
     const wide=Math.hypot(view.w,view.h)/2/size
@@ -358,6 +376,8 @@ export function plans(draw){
         // Remains without a name lie on the ground and below the monuments.
         if(bare&&order.indexOf(kind)>order.indexOf('r'))remains()
         ctx.setLineDash(certainty===2?[5,4]:[])
+        // What a stage of the development adds stands out.
+        const late=part.since!=null&&added(item,part)
         if(areas.length&&trace(areas,ring)){
           if(kind==='g'){fill(ink.ground,.9);stroke(ink.edge,1,.7)}
           else if(kind==='h'){
@@ -369,6 +389,7 @@ export function plans(draw){
           else if(kind==='v'){fill(fills.v,.34);stroke(fills.v,1.2,.8)}
           else if(kind==='w')stroke(ink.wall,Math.max(1.2,Math.min(5,3*metre)))
           else{fill(fills[kind],['a','o'].includes(kind)?.6:[.9,.72,.45][certainty]);if(!'kdc'.includes(kind))stroke(ink.text,edge,certainty===2?.7:1)}
+          if(late)stroke(ink.fresh,'gj'.includes(kind)?1.6:2.6)
           // The edges that rise to the top of a pyramid.
           if(kind==='p'&&size>5000){
             ctx.beginPath()
@@ -392,6 +413,7 @@ export function plans(draw){
           else if(kind==='w'){stroke(ink.halo,Math.max(3,Math.min(9,6*metre)),.8);stroke(ink.wall,wallWide(metre))}
           else if(kind==='e')stroke(ink.rail,Math.max(.8,Math.min(2.6,2*metre)),.75)
           else stroke(ink.stone,Math.max(1.2,Math.min(4,3*metre)))
+          if(late)stroke(ink.fresh,kind==='r'?Math.max(1.2,streetWide(item.rank,metre)*.4):2)
         }
       }
       ctx.setLineDash([])
@@ -422,8 +444,16 @@ export function plans(draw){
       })
     }
     const names=[]
-    for(const part of list)for(const item of part.items)if(item.name[german]&&size>=steps[item.rank]&&shown(item,part))names.push(item)
-    names.sort((a,b)=>a.rank-b.rank||b.half-a.half)
+    // What is new in a stage of the development is named first, and from further away.
+    const fresh=new Set()
+    for(const part of list)for(const item of part.items){
+      if(!item.name[german]||!shown(item,part))continue
+      const late=part.since!=null&&added(item,part)
+      if(size<steps[item.rank]*(late?.4:1))continue
+      if(late)fresh.add(item)
+      names.push(item)
+    }
+    names.sort((a,b)=>fresh.has(b)-fresh.has(a)||a.rank-b.rank||b.half-a.half)
     // The name of an event at the same place says enough.
     const said=new Set(boxes.map(box=>box.text).filter(Boolean))
     for(const item of names){
@@ -504,5 +534,5 @@ export function plans(draw){
       fill()
     }
   }
-  return {base,places,controls,here,covers}
+  return {base,places,controls,here,covers,nearest,setStage(next){stage=next}}
 }
