@@ -17,7 +17,8 @@ test('every history marker has dated bilingual detail and a public reference',as
   }
   const files=await readdir(new URL('../public/history',import.meta.url))
   assert.equal(files.filter(f=>f.startsWith('notes-')).length,Math.ceil(count/batch))
-  let last=-Infinity,routes=0
+  let last=-Infinity
+  const trips=new Set()
   for(let i=0;i<count;i+=batch){
     const notes=await read('notes-'+i/batch)
     for(const [j,[en,de,url,,route]] of notes.entries()){
@@ -28,12 +29,15 @@ test('every history marker has dated bilingual detail and a public reference',as
       assert.ok(Math.abs(x)<=180&&Math.abs(y)<=90)
       assert.ok(labels.length===4&&labels.every(Boolean)&&en&&de)
       assert.equal(new URL(url).protocol,'https:')
-      assert.equal(kind==='x',!!route)
-      if(route)routes++
+      assert.ok(route||kind!=='x')
+      if(route)trips.add(route)
       last=year
     }
   }
-  assert.ok(routes>=90)
+  // Every expedition of Discovering the World appears here, and every link leads to one.
+  const {pages:shelves}=JSON.parse(await readFile(new URL('../public/expeditions/manifest.json',import.meta.url)))
+  const known=(await Promise.all(Array.from({length:shelves},async(_,i)=>JSON.parse(await readFile(new URL(`../public/expeditions/index-${i}.json`,import.meta.url)))))).flat().map(r=>r.id)
+  assert.deepEqual([...trips].sort(),known.sort())
 })
 test('clusters keep every event, spread apart and open up when zooming in',async()=>{
   const ranked=(await records()).sort(byRank)
