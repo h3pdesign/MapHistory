@@ -1,0 +1,15 @@
+# Year, English title and drawing in data/drawings, for the cards of the inventions.
+1495|Leonardo's parachute|leonardo-parachute
+1478|Leonardo’s self-moving cart|leonardo-cart
+1485|Leonardo’s armoured car|leonardo-armoured-car
+1488|Leonardo’s aerial screw|leonardo-aerial-screw
+1489|Leonardo’s flapping wings|leonardo-ornithopter
+1490|Leonardo’s giant crossbow|leonardo-crossbow
+1493|Leonardo’s ball bearing|leonardo-ball-bearing
+1495|Leonardo’s mechanical knight|leonardo-knight
+1497|Leonardo’s mitre gates for a canal lock|leonardo-lock-gate
+1500|Leonardo’s device to measure the air|leonardo-hygrometer
+1502|Leonardo’s bridge over the Golden Horn|leonardo-golden-horn-bridge
+1503|Leonardo’s digging machine|leonardo-excavator
+1508|Leonardo’s breathing tube for divers|leonardo-diver
+1515|Leonardo’s mechanical lion|leonardo-lion

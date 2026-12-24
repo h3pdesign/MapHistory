@@ -1,0 +1,37 @@
+LeoLantern 11.2563 43.7732 Florence · Dome lantern~Florenz · Kuppellaterne
+LeoVerrocchio 11.2632 43.7707 Florence · Verrocchio’s workshop~Florenz · Werkstatt Verrocchios
+LeoBargello 11.2580 43.7704 Florence · Bargello~Florenz · Bargello
+LeoScopeto 11.2440 43.7590 Florence · San Donato a Scopeto~Florenz · San Donato a Scopeto
+LeoAnnunziata 11.2608 43.7769 Florence · Santissima Annunziata~Florenz · Santissima Annunziata
+LeoSMariaNuova 11.2595 43.7733 Florence · Santa Maria Nuova~Florenz · Santa Maria Nuova
+LeoCouncilHall 11.2563 43.7693 Florence · Hall of the Five Hundred~Florenz · Saal der Fünfhundert
+LeoFiesole 11.2930 43.8060 Fiesole
+LeoCastello 9.1794 45.4705 Milan · Castello Sforzesco~Mailand · Castello Sforzesco
+LeoCorteVecchia 9.1912 45.4634 Milan · Corte Vecchia~Mailand · Corte Vecchia
+LeoMilanDome 9.1919 45.4642 Milan · Cathedral~Mailand · Dom
+LeoSanStefano 9.1960 45.4617 Milan · Santo Stefano~Mailand · Santo Stefano
+LeoGrazie 9.1709 45.4660 Milan · Santa Maria delle Grazie~Mailand · Santa Maria delle Grazie
+LeoSanMarco 9.1876 45.4735 Milan · San Marco lock~Mailand · Schleuse San Marco
+LeoPavia 9.1533 45.1847 Pavia · Cathedral~Pavia · Dom
+LeoPaviaCastle 9.1583 45.1903 Pavia · Visconti Castle~Pavia · Schloss der Visconti
+LeoGradisca 13.5000 45.8905 Gradisca d’Isonzo
+LeoTivoli 12.7740 41.9420 Tivoli · Hadrian’s Villa~Tivoli · Villa Hadriana
+LeoForli 12.0340 44.2160 Forlì · Ravaldino fortress~Forlì · Festung Ravaldino
+LeoFaenza 11.8830 44.2860 Faenza
+LeoCesenatico 12.3960 44.1990 Cesenatico
+LeoMagione 12.2050 43.1420 Magione
+LeoSenigallia 13.2200 43.7150 Senigallia
+LeoVerruca 10.5340 43.7070 Verruca · near Pisa~Verruca · bei Pisa
+LeoArno 10.4600 43.6800 Arno below Cascina~Arno unterhalb von Cascina
+LeoPiombino 10.5267 42.9253 Piombino
+LeoGoldenHorn 28.9680 41.0230 Constantinople · Golden Horn~Konstantinopel · Goldenes Horn
+LeoMombracco 7.3390 44.6810 Mombracco · near Saluzzo~Mombracco · bei Saluzzo
+LeoVaprio 9.5310 45.5750 Vaprio d’Adda
+LeoBelvedere 12.4545 41.9065 Vatican · Belvedere~Vatikan · Belvedere
+LeoPontine 13.0000 41.4500 Pontine Marshes~Pontinische Sümpfe
+LeoLyon 4.8320 45.7600 Lyon
+LeoLoches 0.9983 47.1283 Loches
+LeoRomorantin 1.7436 47.3594 Romorantin
+LeoSaintHubert 0.9860 47.4132 Amboise · Chapel of Saint-Hubert~Amboise · Kapelle Saint-Hubert
+LeoLouvre 2.3360 48.8606 Paris · Louvre
+LeoParisPrint 2.3470 48.8500 Paris

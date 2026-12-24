@@ -1,7 +1,8 @@
 """Shared steps for the maps of overseas empires drawn by src/colonialMap.js, which describes map.json.
 
 expansion.py is an example. build() takes
-  states  (power, first year, last year, area). Areas come from polities() or are drawn by hand
+  states  (power, first year, last year, area). Areas come from polities() or are drawn by hand.
+          A fifth value True keeps the area as it is, without fitting it to the coast
   names   lines  English|German|longitude,latitude|power or empty|first|last|width in degrees
   posts   lines  rank|English|German if different|longitude,latitude|kind|power first last, power first last
   lanes   lines  English|German|power|kind|first|last|longitude,latitude longitude,latitude ...
@@ -71,9 +72,9 @@ def spot(text):
 def build(source,folder,span,powers,empires,states,names,posts,lanes,journeys='',tolerance=.012,least=.0006):
     fitted,runs=coast(source),{}
     # A part that stays the same from one state to the next is stored once with all its years.
-    for power,first,last,area in states:
+    for power,first,last,area,*exact in states:
         for piece in parts(area,1e-5):
-            g=shapely.set_precision(fitted(piece).simplify(tolerance),GRID)
+            g=shapely.set_precision((piece if exact else fitted(piece)).simplify(tolerance),GRID)
             rings=tuple(tuple(pack(r.coords)) for p in parts(g,least) for r in [p.exterior,*p.interiors] if r.is_closed and shapely.Polygon(r).area>least)
             if not rings:continue
             years=runs.setdefault((power,rings),[])

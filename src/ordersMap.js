@@ -22,7 +22,7 @@ export const groups={
   O:['#1d6fa5','Orthodox monasteries','Orthodoxe Klöster','M-.8-5H.8V-4H2.2V-2.7H.8V-1.8H3.8V-.3H.8V1.6L2.6 2.6 2 3.8 .8 3.1V5H-.8V2.2L-2.6 1.2-2 0-.8 .7V-.3H-3.8V-1.8H-.8V-2.7H-2.2V-4H-.8Z'],
   E:['#a83e74','Eastern churches: Copts, Armenians, Syrians, Ethiopians','Kirchen des Ostens: Kopten, Armenier, Syrer, Äthiopier','M-2-5H2V-3.6H.8V-.8H3.6V-2H5V2H3.6V.8H.8V3.6H2V5H-2V3.6H-.8V.8H-3.6V2H-5V-2H-3.6V-.8H-.8V-3.6H-2Z'],
   P:['#5b8c1e','Protestant communities, beguines','Evangelische Gemeinschaften, Beginen','M0-5A5 5 0 1 0 0 5 5 5 0 1 0 0-5ZM0-2.6A2.6 2.6 0 1 1 0 2.6 2.6 2.6 0 1 1 0-2.6Z'],
-  U:['#777','Order not recorded','Orden nicht verzeichnet','M0-4.6L4.6 0 0 4.6-4.6 0Z']
+  U:['#777','No order, or not recorded','Ohne Orden oder nicht verzeichnet','M0-4.6L4.6 0 0 4.6-4.6 0Z']
 }
 // Periods to choose: years, names, and view as longitude, latitude and zoom.
 const periods=[
@@ -227,5 +227,5 @@ export function ordersMap(draw){
       journeys,make('div','atlasHeading',german?'Gebiete':'Areas'),views)
     routes.controls(journeys,api)
   }
-  return {load,base,places:names,controls,settle:routes.settle,pick:routes.pick,voyage:routes.voyage}
+  return {load,base,places:names,controls,controlsFirst:true,settle:routes.settle,pick:routes.pick,voyage:routes.voyage}
 }

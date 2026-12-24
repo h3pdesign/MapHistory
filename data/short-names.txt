@@ -484,6 +484,24 @@ The fleet turns to Baltimore | Towards Baltimore | Gegen Baltimore
 To freedom in Mexico | To Mexico | Nach Mexiko
 To the Isthmus of Panama | To Panama | Nach Panama
 Potawatomi Trail of Death | Trail of Death | Todesmarsch
+De Kock to Yogyakarta | De Kock | De Kock
+Diponegoro sent to exile | Diponegoro into exile | Diponegoro ins Exil
+Posts for Leopold II | Stanley | Stanley
+Relief of Emin Pasha | Stanley | Stanley
+Stairs from the east coast | Stairs to Katanga | Stairs nach Katanga
+Foureau and Lamy across the Sahara | Foureau and Lamy | Foureau und Lamy
+Herero driven into the desert | Herero driven out | Vertreibung der Herero
+Prisoners to Shark Island | Prisoners | Gefangene
+Spread of the rising | Maji Maji | Maji Maji
+People of the Jebel into camps | Deportation | Deportation
+Abd el-Krim towards Melilla | Abd el-Krim | Abd el-Krim
+To the edge of Fez | Abd el-Krim | Abd el-Krim
+French and Spanish to Targuist | French and Spanish | Franzosen und Spanier
+Airlift to Dien Bien Phu | French airlift | Französische Luftbrücke
+Troops from Lisbon to Angola | Portuguese troops | Portugiesische Truppen
+Rising in northern Angola | Rising in Angola | Aufstand in Angola
+Last Spanish soldiers leave | Spanish withdrawal | Spanischer Abzug
+Queen Ranavalona III into exile | Ranavalona III | Ranavalona III.
 The scattered community reaches Antioch | To Antioch | Nach Antiochia
 To the cities of Galatia | Paul to Galatia | Paulus nach Galatien
 As a prisoner to Malta and Puteoli | Paul to Malta | Paulus nach Malta
@@ -499,3 +517,19 @@ The pupils go to Bulgaria | Clement to Bulgaria | Clemens nach Bulgarien
 Flight across the Danube | Ulfilas to Moesia | Wulfila nach Mösien
 Gregory to Caesarea and back | Gregory to Caesarea | Gregor nach Caesarea
 Hamburg becomes a see | Ansgar to Hamburg | Ansgar nach Hamburg
+# Christian monastic orders
+Back through Danzig to Westphalia | Back to Westphalia | Zurück nach Westfalen
+Barefoot to the capital | To Mexico City | Nach Mexiko-Stadt
+Before Napoleon’s troops to Russia | Flight to Russia | Flucht nach Russland
+By ship to Monterey | To Monterey | Nach Monterey
+Friars go to Spain | Friars to Spain | Brüder nach Spanien
+From La Trappe to La Valsainte | To La Valsainte | Nach La Valsainte
+From Rome to a cave at Subiaco | To Subiaco | Nach Subiaco
+Her daughter brings her body home | Birgitta’s last journey | Birgittas letzte Reise
+On foot to Kyoto | To Kyoto | Nach Kyoto
+Return to La Trappe | To La Trappe | Nach La Trappe
+The order goes on at Mergentheim | To Mergentheim | Nach Mergentheim
+The seat moves to Königsberg | To Königsberg | Nach Königsberg
+Towards China, where he dies offshore | Towards China | Richtung China
+Up the Mississippi to Kentucky | To Kentucky | Nach Kentucky
+With his monks to Monte Cassino | To Monte Cassino | Nach Montecassino

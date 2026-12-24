@@ -57,7 +57,7 @@ J s 1541-1542 | From Lisbon to Goa | Von Lissabon nach Goa | April 1541 – May 
 J s 1545-1546 | To Malacca and the Moluccas | Nach Malakka und zu den Molukken | 1545 – 1546 | 1545 – 1546 | Mylapore 80.28,13.03; Malacca 102.24,2.19; Ambon 128.17,-3.7; Ternate 127.38,0.79
 J s 1549 | To Japan | Nach Japan | June – August 1549 | Juni – August 1549 | Malacca 102.24,2.19; Kagoshima 130.56,31.59
 J j 1550-1551 | On foot to Kyoto | Zu Fuß nach Kyoto | 1550 – 1551 | 1550 – 1551 | Kagoshima 130.56,31.59; Hirado 129.55,33.37; Yamaguchi 131.474,34.178; Kyoto 135.76,35.01
-J s 1552 | He dies off the coast of China | Er stirbt vor der Küste Chinas | 1552 | 1552 | Goa 73.82,15.48; Malacca 102.24,2.19; Shangchuan 112.77,21.7
+J s 1552 | Towards China, where he dies offshore | Richtung China, vor dessen Küste er stirbt | 1552 | 1552 | Goa 73.82,15.48; Malacca 102.24,2.19; Shangchuan 112.77,21.7
 
 = teresa | 1562-1582 | -4.7,40,24 | 1562–82 Teresa’s foundations | 1562–82 Die Gründungen Teresas
 N j 1567-1568 | Medina, Malagón, Valladolid | Medina, Malagón, Valladolid | 1567 – 1568 | 1567 – 1568 | Ávila -4.696,40.659; Medina del Campo -4.914,41.31; Ávila -4.696,40.659; Toledo -4.024,39.858; Malagón -3.854,39.169; Ávila -4.696,40.659; Valladolid -4.724,41.652
