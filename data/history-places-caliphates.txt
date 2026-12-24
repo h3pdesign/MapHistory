@@ -39,7 +39,6 @@ CaBelitung 107.6 -2.75 Off Belitung (approximate)~Vor Belitung (ungefähr)
 CaSiraf 52.34 27.667 Siraf
 CaMazara 12.589 37.651 Mazara del Vallo
 CaPalermo 13.361 38.115 Palermo
-CaSyracuse 15.293 37.06 Syracuse~Syrakus
 CaChandax 25.134 35.339 Chandax · Heraklion
 CaMalwiya 43.8797 34.2069 Samarra · Great Mosque~Samarra · Große Moschee
 CaSousse 10.6385 35.828 Sousse · Ribat
@@ -62,7 +61,6 @@ CaQala 4.787 35.818 Qal'a of Beni Hammad~Kalaa der Beni Hammad
 CaMarrakesh -7.989 31.629 Marrakesh~Marrakesch
 CaKutubiyya -7.9936 31.6241 Marrakesh · Kutubiyya~Marrakesch · Kutubija
 CaZallaqa -6.87 38.95 Zallaqa · Sagrajas
-CaKumbi -7.969 15.766 Koumbi Saleh
 CaTinmal -8.228 30.985 Tinmal
 CaRabat -6.8229 34.0241 Rabat · Hassan Tower~Rabat · Hassan-Turm
 CaAlarcos -4 38.95 Alarcos
@@ -75,7 +73,6 @@ CaAcre 35.069 32.921 Acre~Akkon
 CaArsuf 34.826 32.195 Arsuf
 CaAmida 40.237 37.914 Amida · Diyarbakır
 CaJam 64.516 34.396 Minaret of Jam~Minarett von Dscham
-CaKilwa 39.523 -8.957 Kilwa Kisiwani
 CaMustansiriyya 44.39 33.339 Baghdad · Mustansiriyya~Bagdad · Mustansirija
 CaNizamiyya 44.4 33.33 Baghdad · Nizamiyya (approximate)~Bagdad · Nizamija (ungefähr)
 CaBaghdadMarket 44.355 33.325 Baghdad · book market (approximate)~Bagdad · Büchermarkt (ungefähr)

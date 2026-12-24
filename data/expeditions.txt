@@ -1137,6 +1137,93 @@ viking-hardrada|1066|1066|sea|Harald Hardrada · Tostig Godwinson|The last great
 -1.07 53.93 Fulford|1066-09-20|Harald defeats the northern earls. York surrenders.|Harald besiegt die Earls des Nordens. York ergibt sich.
 -0.914 53.99 Stamford Bridge|1066-09-25|King Harold surprises the Norwegians. Harald and Tostig are killed. Few ships return.|König Harold überrascht die Norweger. Harald und Tostig fallen. Nur wenige Schiffe kehren zurück.
 
+changchun|1220|1220–1224|land|Qiu Chuji (Changchun)|A Daoist master visits Chinggis Khan|Ein daoistischer Meister bei Dschingis Khan|https://depts.washington.edu/silkroad/texts/changchun.html
+116.35 39.88 Yanjing (Beijing)~Yanjing (Peking)|Apr 1220|Invited by letter in 1219, the aged master travels from Shandong to the former Jin capital with his disciples.|Nach einer schriftlichen Einladung von 1219 reist der betagte Meister mit Schülern aus Shandong in die frühere Hauptstadt der Jin.
+115 41.2
+118.5 47.9 Camp of the khan’s brother~Lager des Bruders des Khans|Apr 1221|In late April the travellers reach the camp of Chinggis Khan’s youngest brother in eastern Mongolia. The position is approximate.|Ende April erreichen die Reisenden das Lager von Dschingis Khans jüngstem Bruder in der östlichen Mongolei. Die Lage ist ungefähr.
+102.5 47.5
+91 46.5 Altai|Sep 1221|The party crosses the mountains and the desert south of them on the way to the oases of the Silk Road.|Die Gruppe überquert das Gebirge und die Wüste südlich davon auf dem Weg zu den Oasen der Seidenstraße.
+89.2 44.1
+80.55 44.2 Almaliq~Almalik|1221|The master sees a town of orchards. Its name comes from the word for apple.|Der Meister sieht eine Stadt mit Obstgärten. Ihr Name kommt vom Wort für Apfel.
+71.4 42.9
+66.98 39.67 Samarkand|Dec 1221|He arrives on 3 December and spends the winter in the city, taken by the Mongols the year before.|Er kommt am 3. Dezember an und überwintert in der Stadt, die im Jahr zuvor an die Mongolen gefallen war.
+66.9 38.2
+68.8 35.6 Camp of Chinggis Khan~Lager Dschingis Khans|May 1222|The khan receives him on 16 May. In autumn they meet again, and the master explains his teaching.|Der Khan empfängt ihn am 16. Mai. Im Herbst treffen sie sich erneut, und der Meister erläutert seine Lehre.
+66.98 39.67
+71.4 42.9
+80.55 44.2 Almaliq~Almalik|May 1223|He took leave of the khan in April and now travels quickly home.|Im April hat er sich vom Khan verabschiedet und reist nun rasch heimwärts.
+91 45
+111 41.5
+116.35 39.88 Yanjing (Beijing)~Yanjing (Peking)|Jan 1224|The journey ends after more than three years. His disciple Li Zhichang wrote the account.|Die Reise endet nach mehr als drei Jahren. Sein Schüler Li Zhichang schrieb den Bericht.
+
+carpini|1245|1245–1247|land|John of Plano Carpini · Benedict of Poland|The pope’s envoy to the Great Khan|Gesandter des Papstes beim Großkhan|https://depts.washington.edu/silkroad/texts/carpini.html
+4.83 45.76 Lyon|Apr 1245|Pope Innocent IV sends the Franciscan to the Mongols four years after the invasion of Hungary. He leaves on 16 April.|Papst Innozenz IV. schickt den Franziskaner vier Jahre nach dem Einfall in Ungarn zu den Mongolen. Er bricht am 16. April auf.
+14.42 50.09
+17.03 51.11 Wrocław~Breslau|1245|The dukes of Silesia and Poland give the friars letters, escorts and furs to use as presents.|Die Herzöge von Schlesien und Polen geben den Mönchen Briefe, Begleiter und Pelze als Geschenke mit.
+19.94 50.06
+30.52 50.45 Kiev~Kiew|Feb 1246|They leave their own horses behind, because only Mongol horses find food under the snow.|Sie lassen ihre Pferde zurück, denn nur mongolische Pferde finden Futter unter dem Schnee.
+35 48
+46.5 49 Batu’s camp on the Volga~Batus Lager an der Wolga|Apr 1246|The friars must pass between two fires. Batu reads the pope’s letter and sends them on to the Great Khan.|Die Mönche müssen zwischen zwei Feuern hindurchgehen. Batu liest den Brief des Papstes und schickt sie weiter zum Großkhan.
+52 48
+66 44.5 Lower Syr Darya~Unterer Syrdarja|May 1246|They ride past many ruined towns in the former land of Khwarazm, changing horses several times a day.|Sie reiten an vielen zerstörten Städten im früheren Choresmien vorbei und wechseln mehrmals am Tag die Pferde.
+80.5 46
+92 48
+102.4 47.35 Syra Orda near Karakorum~Syra Orda bei Karakorum|Jul–Nov 1246|They arrive on 22 July and see Güyük enthroned in August. His reply asks the pope to submit.|Sie treffen am 22. Juli ein und erleben im August Güyüks Thronbesteigung. Seine Antwort fordert die Unterwerfung des Papstes.
+92 47.6
+66 45
+46.5 49 Batu’s camp on the Volga~Batus Lager an der Wolga|May 1247|After a winter ride in deep snow they reach Batu again on 9 May.|Nach einem Winterritt durch tiefen Schnee erreichen sie Batu am 9. Mai wieder.
+30.52 50.45 Kiev~Kiew|Jun 1247|The people greet them as if they had risen from the dead. From here they go home to report to the pope.|Die Bewohner begrüßen sie, als wären sie von den Toten auferstanden. Von hier reisen sie heim, um dem Papst zu berichten.
+
+rubruck|1253|1253–1255|land|William of Rubruck · Bartholomew of Cremona|A friar at Möngke’s court in Karakorum|Ein Mönch am Hof Möngkes in Karakorum|https://depts.washington.edu/silkroad/texts/rubruck.html
+28.98 41.01 Constantinople~Konstantinopel|May 1253|The Flemish Franciscan sails into the Black Sea on 7 May with a letter from King Louis IX of France.|Der flämische Franziskaner fährt am 7. Mai mit einem Brief König Ludwigs IX. von Frankreich ins Schwarze Meer.
+34.97 44.85 Soldaia (Sudak)|May 1253|From this trading port in the Crimea he sets out about 1 June with ox carts.|Von diesem Handelshafen auf der Krim bricht er um den 1. Juni mit Ochsenkarren auf.
+39.2 48
+44.8 49.6 Sartaq’s camp~Sartaqs Lager|Aug 1253|Batu’s son is said to be a Christian. He sends the friars on to his father. The position is approximate.|Batus Sohn soll Christ sein. Er schickt die Mönche zu seinem Vater weiter. Die Lage ist ungefähr.
+46.3 50.8 Batu’s camp on the Volga~Batus Lager an der Wolga|Aug–Sep 1253|They follow the moving camp along the river for five weeks. On 15 September a guide takes them east.|Fünf Wochen folgen sie dem wandernden Lager am Fluss. Am 15. September führt sie ein Begleiter nach Osten.
+58 50
+71.4 42.9 Talas valley~Talastal|Nov 1253|On 8 November they come to a town with vineyards and irrigated fields.|Am 8. November erreichen sie eine Stadt mit Weinbergen und bewässerten Feldern.
+80.25 45.66 Cailac (Qayaliq)|Nov 1253|In this market town Rubruck visits Buddhist temples and questions the priests about God.|In dieser Marktstadt besucht Rubruk buddhistische Tempel und befragt die Priester nach Gott.
+91 47
+102.84 47.2 Karakorum|1254|Möngke receives him on 4 January 1254. In the capital he meets people from many lands and religions.|Möngke empfängt ihn am 4. Januar 1254. In der Hauptstadt trifft er Menschen aus vielen Ländern und Religionen.
+75 48.5
+47.43 47.17 Sarai|1254|He returns by Batu’s camp and the new town on the lower Volga.|Er kehrt über Batus Lager und die neue Stadt an der unteren Wolga zurück.
+48.29 42.06
+44 39.9
+39.49 39.75
+32.49 37.87 Konya|1255|The way home leads across the Caucasus and Anatolia.|Der Heimweg führt über den Kaukasus und durch Anatolien.
+35.84 34.44 Tripoli~Tripolis|1255|Back in the Levant he writes his report to the king, who has already returned to France.|Zurück in der Levante schreibt er seinen Bericht an den König, der schon nach Frankreich zurückgekehrt ist.
+
+polo-return|1292|1292–1295|sea|Marco, Niccolò & Maffeo Polo|From China home to Venice|Von China heim nach Venedig|https://mostre.museogalileo.it/framauro/en/cosmography-and-sources/merchants-and-travelers/second-voyage-the-return-of-the-polos.html
+118.65 24.8 Zaiton (Quanzhou)|1292|Chinese junks carry the Polos and a princess who is to marry the Ilkhan of Persia. The port is among the largest in the world.|Chinesische Dschunken bringen die Polos und eine Prinzessin, die den Ilchan von Persien heiraten soll, auf den Weg. Der Hafen zählt zu den größten der Welt.
+109.8 12.5
+97.2 5.5 Sumatra||The book tells of a long wait on the island for favourable winds.|Das Buch erzählt vom langen Warten auf günstige Winde auf der Insel.
+80.3 5.8 Ceylon||The ships pass between the Nicobar and Andaman Islands and reach Ceylon, today Sri Lanka.|Die Schiffe fahren zwischen Nikobaren und Andamanen hindurch und erreichen Ceylon, das heutige Sri Lanka.
+76.5 8.85 Quilon||Marco Polo describes the pepper coast in the south-west of India.|Marco Polo beschreibt die Pfefferküste im Südwesten Indiens.
+56.5 26.95 Hormuz~Hormus||The voyage ends in the Persian Gulf. The family continues by land.|Die Seereise endet am Persischen Golf. Die Familie reist über Land weiter.
+46.29 38.08
+39.72 41 Trebizond~Trapezunt||The way through Persia and Armenia leads to the Black Sea.|Der Weg durch Persien und Armenien führt ans Schwarze Meer.
+28.98 41.01 Constantinople~Konstantinopel|1295|By ship the travellers return to waters known to Venetian merchants.|Per Schiff kehren die Reisenden in Gewässer zurück, die venezianische Kaufleute kennen.
+12.34 45.44 Venice~Venedig|1295|They come home after 24 years.|Sie kommen nach 24 Jahren nach Hause.
+
+battuta-steppe|1332|1332–1333|land|Ibn Battuta|Through the Golden Horde to India|Durch die Goldene Horde nach Indien|https://orias.berkeley.edu/resources-teachers/travels-ibn-battuta/journey/lands-golden-horde-chagatai-1332-1333
+35.15 42.03 Sinop|1332|After waiting over a month for good weather he crosses the Black Sea in a storm. The dates of this journey are debated.|Nach über einem Monat Warten auf gutes Wetter überquert er bei Sturm das Schwarze Meer. Die Daten dieser Reise sind umstritten.
+35.39 45.03 Caffa~Kaffa|1332|He counts about 200 ships in the harbour of the Genoese colony.|Im Hafen der genuesischen Kolonie zählt er rund 200 Schiffe.
+39.5 47.3
+47.9 46.55 Astrakhan~Astrachan|1332|He travels with the camp of Khan Özbeg, a whole town on wagons, and joins one of the khan’s wives on a visit to her father.|Er reist mit dem Lager Khan Özbegs, einer ganzen Stadt auf Wagen, und begleitet eine Frau des Khans zu ihrem Vater.
+38.5 47.5
+30.5 46.5
+28.98 41.01 Constantinople~Konstantinopel|1332|He stays more than a month, meets the emperor and sees the Hagia Sophia from outside.|Er bleibt über einen Monat, trifft den Kaiser und sieht die Hagia Sophia von außen.
+30.5 46.5
+38.5 47.5
+45.36 48.7 New Sarai~Neu-Sarai|1333|In winter he drives up the frozen Volga to the khan’s capital.|Im Winter fährt er auf der zugefrorenen Wolga zur Hauptstadt des Khans.
+53 47.5
+59.15 42.33 Urgench~Urgentsch|1333|The caravan crosses the dry steppe to Khwarazm, south of the Aral Sea.|Die Karawane durchquert die trockene Steppe nach Choresmien südlich des Aralsees.
+64.41 39.777 Bukhara~Buchara|1333|Most mosques and markets of the city still lie in ruins.|Die meisten Moscheen und Märkte der Stadt liegen noch in Trümmern.
+66 38.8 Camp of Tarmashirin~Lager Tarmaschirins|1333|He spends 54 days in the winter camp of the Chagatai khan near Qarshi.|Er bleibt 54 Tage im Winterlager des Tschagatai-Khans bei Karschi.
+66.9 36.76
+69 35.4 Hindu Kush~Hindukusch|1333|Snow, rockfalls and robbers threaten the caravan in the passes.|Schnee, Steinschlag und Räuber bedrohen die Karawane auf den Pässen.
+71.47 30.2 Multan|1333|He reaches India, where the sultan of Delhi is known to reward foreign scholars.|Er erreicht Indien, wo der Sultan von Delhi fremde Gelehrte bekanntlich reich belohnt.
+
 cortes|1519|1519–1521|land|Hernán Cortés · Malintzin · Tlaxcalan allies|From the Gulf coast to Tenochtitlan|Von der Golfküste nach Tenochtitlan|https://www.worldhistory.org/Hernan_Cortes/
 -92.65 18.53 Potonchan|1519-03|The Spanish fleet from Cuba lands on the coast of Tabasco. Among the women given to Cortés is Malintzin, who becomes his interpreter.|Die spanische Flotte aus Kuba landet an der Küste Tabascos. Unter den Frauen, die Cortés erhält, ist Malintzin, seine spätere Dolmetscherin.
 -96.38 19.67 Villa Rica, Veracruz|1519|Cortés founds a garrison on the coast and turns inland.|Cortés gründet einen Stützpunkt an der Küste und wendet sich ins Landesinnere.

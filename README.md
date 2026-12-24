@@ -20,9 +20,9 @@ Run `npm ci`, then open `MapHistory.xcodeproj` and run the MapHistory scheme on 
 
 [Open the historical globe](https://h3pdesign.github.io/MapHistory/#history). It starts in Egypt. Choose a civilisation or region, search in English or German, filter by topic or highlights, and select a marker. A numbered marker groups nearby events. Its ring shows how they divide into topics, and its label names the place of the most important one. Click a group for the list of its events. A large one also moves the map closer. The list stays one click away while you read an entry. Small dots are minor events. **Map colours** under **Base map** recolours the globe in green, parchment, blue or grey, or keeps its original colours, slightly darkened. The choice is shared with the battles and Research. The same list appears for repeated visits in Discovering the World. The timeline has one lane for each category. Drag on the strip below it to choose years, move the window or pull its edges. Arrow, plus and minus keys do the same. **All years** restores the full time range. Start playback to follow events chronologically. The expeditions of Discovering the World appear as events too: select one to see its route on the globe, or **Follow the journey** to play it. The card also links to the full journey in Discovering the World, and so do related events such as a battle fought on the way. The **Viking Age** has its own events and voyages, from the first raids to 1066 and the end of Norse Greenland. Routes added with **Expedition routes** stay visible across years. Both projections have a full-screen button above the zoom controls.
 
-The database holds 3,628 events and 113 expeditions, with overlapping Egyptian, Mesopotamian, Phoenician, Persian, Greek, Roman, Mediterranean, European, Chinese, Maya, Aztec and Inca groups. The dates follow historical numbering without a year zero. Some points represent sites of evidence or representative locations. Entries identify known uncertainties and name their source: museums, universities, journals, UNESCO and reference works. Only 52 of the first entries still link to Wikipedia. About 1,000 Greek and Roman entries link to ancient texts and chronologies at Attalus, LacusCurtius and Livius. The link supports the event and its date. Traditional or debated dates are marked as approximate. For the approximate reigns of Egyptian kings, the linked chronology supports the dates rather than every detail of the summary. Many European and prehistoric records come from the History Vision chronology, with German texts, categories and approximate places added here.
+The database holds 4,513 events and 118 expeditions, with overlapping Egyptian, Mesopotamian, Phoenician, African, Islamic, Persian, Greek, Roman, Mediterranean, European, Chinese, Maya, Aztec and Inca groups. The dates follow historical numbering without a year zero. Some points represent sites of evidence or representative locations. Entries identify known uncertainties and name their source: museums, universities, journals, UNESCO and reference works. Only 52 of the first entries still link to Wikipedia. About 1,000 Greek and Roman entries link to ancient texts and chronologies at Attalus, LacusCurtius and Livius. The link supports the event and its date. Traditional or debated dates are marked as approximate. For the approximate reigns of Egyptian kings, the linked chronology supports the dates rather than every detail of the summary. Many European and prehistoric records come from the History Vision chronology, with German texts, categories and approximate places added here.
 
-Under **Base map**, choose [ancient Egypt](#ancient-egypt), [Mesopotamia](#mesopotamia), the [Roman Empire](#roman-empire), the [migration period](#migration-period), [medieval Europe](#medieval-europe), [the Maya](#the-maya), the [Aztec Empire](#aztec-empire), the [Inca Empire](#inca-empire), [ancient China](#ancient-china), [Napoleonic Europe](#napoleonic-europe), the [World Wars](#world-wars) or one of five public domain sheets of Europe to lay over the globe or flat map. Each sheet was aligned to modern coordinates with control points on coasts and cities, then clipped at its printed edge. Older coastlines can still differ from modern positions, especially in eastern Europe. Zooming in replaces a sheet with its 8K version where the graphics hardware supports it.
+Under **Base map**, choose [ancient Egypt](#ancient-egypt), [Mesopotamia](#mesopotamia), the [African kingdoms](#african-kingdoms), the [Byzantine or Ottoman Empire](#byzantium-and-the-ottoman-empire), the [Roman Empire](#roman-empire), the [migration period](#migration-period), [medieval Europe](#medieval-europe), [the Maya](#the-maya), the [Aztec Empire](#aztec-empire), the [Inca Empire](#inca-empire), [ancient China](#ancient-china), the [Great Northern War](#great-northern-war), [Napoleonic Europe](#napoleonic-europe), the [World Wars](#world-wars) or one of five public domain sheets of Europe to lay over the globe or flat map. Each sheet was aligned to modern coordinates with control points on coasts and cities, then clipped at its printed edge. Older coastlines can still differ from modern positions, especially in eastern Europe. Zooming in replaces a sheet with its 8K version where the graphics hardware supports it.
 
 | Shows | Sheet |
 | --- | --- |
@@ -54,15 +54,26 @@ The river and the lakes follow their modern course, and the lost branches of the
 
 Rivers, marshes and the coast follow their modern course. The lost courses follow [Steinkeller 2001](https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/IndOc-Gulf/TigrisEuphrates-Steinkeller2001.pdf) in outline and are drawn from city to city. Roads are not surveyed either: they join towns known from the Assyrian King’s Road and the Persian Royal Road along the easiest ground. Modern reservoirs are left out, except in the most distant view. Sites and buildings of all periods appear together, many mounds have no mapped ground plan, and dates before about 1400 BC follow the middle chronology. `scripts/mesopotamia.py` rebuilds the files and describes its inputs, and `scripts/earth.py` rebuilds the relief.
 
+### African kingdoms
+
+**800 BCE–1900 · African kingdoms** appears by itself when you choose that region. It follows Kush, Aksum, Christian Nubia, Ghana, Mali, Songhai, Great Zimbabwe, the Swahili Coast, Ethiopia, Kongo, Benin, Asante and others through 30 realms, 98 places and 11 trade roads. It continues [ancient Egypt](#ancient-egypt) up the Nile. Realms, towns and roads appear in the years in which they existed. While more than 450 years are visible, short phases such as Kushite rule over Egypt stay hidden. The buttons under **Chapters** lead through eight periods with 29 routes, from Piye’s march to the Delta to the war between Ethiopia and Adal. The region adds 107 events in English and German. Events that belong to a journey, such as those of Ibn Battuta, James Bruce, Mungo Park and David Livingstone, link to it in [Discovering the World](#discovering-the-world).
+
+- Realms: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0. Its outlines were missing or did not fit the known sites for the Garamantes, Makuria, Alwa, Kanem, Songhai, Zagwe, Ife, Benin, Asante, Mapungubwe, Great Zimbabwe, Mutapa and Torwa. Those are hand-drawn heartlands.
+- Coasts: [Natural Earth](https://www.naturalearthdata.com/), public domain.
+- Places and trade roads were listed by hand in `scripts/africa.py`, routes in `data/campaigns/africa.txt` and events in `data/chronology-africa.txt`. Most positions were compared with Wikidata.
+
+Few of these kingdoms had surveyed borders, so all outlines are approximate and drawn with soft dashes. The site of Njimi is unknown and that of Niani is debated. The positions of Kirina, Tondibi, Wayna Daga, Eltekeh and Kukiya are approximate. Routes join known stops; the course across the Sahara and at sea is schematic. `scripts/africa.py` rebuilds the map.
+
 ### Ancient China
 
-**Ancient China** appears by itself when you choose **China**. It shows the Han Empire around the year 2 CE, when a census counted 57.5 million people: the capital Chang'an, the seats of its commanderies, main roads, passes, the oasis states of the Western Regions and the remains of the Qin and Han walls. Earlier capitals, Neolithic towns and royal tombs are marked with it. Zoom in around Xi'an to see the outlines of the Weiyang Palace, the burial mounds of the emperors and the pits of the Terracotta Army. Events run from the walled city of Liangzhu to modern times and link to the journeys of Zhang Qian, Faxian, Xuanzang, Marco Polo, Zheng He and Jorge Álvares.
+**Ancient China** appears by itself when you choose **China**. It shows the Han Empire around the year 2 CE, when a census counted 57.5 million people: the capital Chang'an, the provinces and the seats of the commanderies, main roads, passes, rivers and mountains, the neighbouring peoples, the oasis states of the Western Regions and the remains of the Qin and Han walls. About 190 main places were chosen by hand, among them earlier capitals, Neolithic towns and royal tombs. Some 1,400 further archaeological sites follow as you zoom in. Close up you see the outlines of the Weiyang Palace and other sites, the burial mounds of the emperors, the pits of the Terracotta Army, and the ground plans of the Forbidden City, the Temple of Heaven and the temple of Confucius in Qufu. Events run from the walled city of Liangzhu to modern times and link to the journeys of Zhang Qian, Faxian, Xuanzang, Marco Polo, Zheng He and Jorge Álvares.
 
-- Walls, pits, palaces, large rivers and lakes: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), through [Overture Maps](https://docs.overturemaps.org/attribution/) 2026-12-16.0, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The adapted files in `public/china` are available under the same licence.
+- Walls, pits, palaces, temples, large rivers and lakes: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), through [Overture Maps](https://docs.overturemaps.org/attribution/) 2026-12-16.0, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The adapted files in `public/china` are available under the same licence.
+- Further sites: [Wikidata](https://www.wikidata.org), CC0, in `data/china-sites.txt`. Sites whose names point to the time after about 930 were left out, but their dates are mostly not recorded, so some are later than the Han.
 - Other rivers: [Natural Earth](https://www.naturalearthdata.com/). Relief, and the height of the burial mounds: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/).
-- Commandery seats and other places were listed by hand and most positions compared with Wikidata. Seats are often known only to the nearest town.
+- Commandery seats and other main places were listed by hand and most positions compared with Wikidata. Seats are often known only to the nearest town.
 
-The roads were calculated over the terrain between known stations and are not surveyed. Commandery borders are not drawn, because no free data was available. The Ming walls near Beijing are left out as they are some 1,500 years younger. The Yellow River follows an approximate course from before 11 CE, other rivers their modern one. The sizes of the burial mounds are rounded. `scripts/china.py` rebuilds the files and `scripts/earth.py` the relief.
+The roads were calculated over the terrain between known stations and are not surveyed. Borders are not drawn, because no free data was available, and names of provinces and peoples stand roughly in the middle of their area. The pale line shows the much later walls of the Jin (12th century) and the Ming. The Yellow River follows an approximate course from before 11 CE, other rivers their modern one. The sizes of the burial mounds are rounded. `scripts/china.py` rebuilds the files and `scripts/earth.py` the relief.
 
 ### Roman Empire
 
@@ -101,7 +112,7 @@ Borders of ancient empires were zones rather than lines. Those in deserts, in Ce
 
 ### The Caliphates
 
-**622–1258 · The Caliphates** appears by itself when you choose **Islam and the Caliphates**. Over long spans it shows the conquests in three steps, to 633, 655 and 740. Buttons in the panel, or the timeline, lead through nine periods from the Hijra to the fall of Baghdad with the realms of each time. 16 campaigns with 80 routes follow the armies from Arabia to Spain, Central Asia and Sind, the fall of the Umayyads, the Fatimids, the Almohads and Saladin. **Trade routes** replaces them with 16 roads and sea routes, such as the Khurasan Road, the pilgrim road Darb Zubayda and the voyages from Basra to Guangzhou. Towns appear from the time of their foundation. The region has 165 events and links Ibn Fadlan to his journey in Discovering the World.
+**622–1258 · The Caliphates** appears by itself when you choose **Islam and the Caliphates**. Over long spans it shows the conquests in three steps, to 633, 655 and 740. Buttons in the panel, or the timeline, lead through nine periods from the Hijra to the fall of Baghdad with the realms of each time. 16 campaigns with 80 routes follow the armies from Arabia to Spain, Central Asia and Sind, the fall of the Umayyads, the Fatimids, the Almohads and Saladin. **Trade routes** replaces them with 16 roads and sea routes, such as the Khurasan Road, the pilgrim road Darb Zubayda and the voyages from Basra to Guangzhou. Towns appear from the time of their foundation. The region has 185 events and links Ibn Fadlan to his journey in Discovering the World.
 
 - Realms: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed here: each period shows the borders of one year within it, borders were rounded and coasts fitted to [Natural Earth](https://www.naturalearthdata.com), public domain.
 - Towns and trade routes were listed by hand in `scripts/caliphates.py`, the armies in `data/campaigns/caliphates.txt`. Roads and sea routes join known stations and are approximate in between.
@@ -121,6 +132,28 @@ Early Arabic accounts were written down generations later and often disagree by 
 - Further towns in the south and west: names and positions from [Stadestér 1.0](https://doi.org/10.5281/zenodo.17180328), MIT. They carry their modern names.
 
 Borders are general and small lordships are missing. The named routes follow the shortest way along these roads between stops set by hand, with straight lines across gaps such as the Gotthard. Main towns, their notes and the passes were listed by hand. `scripts/medieval.py` rebuilds the files and describes its inputs.
+
+### Byzantium and the Ottoman Empire
+
+**330–1453 · Byzantine Empire** and **1299–1699 · Ottoman Empire** each have a map that follows the timeline. Buttons choose one of 26 dates between 390 and 1699. The map then shows the borders of that time, the neighbours, the successor and crusader states after 1204 and the lands that paid tribute to the sultan. Towns carry their Greek and Turkish names. Arrows show 65 routes in 22 campaigns, from Belisarius in Africa in 533 to the relief of Vienna in 1683.
+
+**Plan of Constantinople** opens the city itself: the land and sea walls with their gates, the first wall of Constantine, the main streets and forums, the Hippodrome, the Great Palace, the harbours, the chain across the Golden Horn, and the churches and mosques that still stand. About 195 new events cover the founding, the sieges, the Fourth Crusade, the fall in 1453 and the Ottoman advance to Vienna.
+
+Sources: borders from [Cliopatria](https://zenodo.org/records/24518977) (CC BY 4.0), coasts from [Natural Earth](https://www.naturalearthdata.com/) (public domain), walls, buildings and the shoreline around Istanbul from [Overture Maps](https://overturemaps.org/) with data © OpenStreetMap contributors ([ODbL](https://opendatacommons.org/licenses/odbl/)). `public/constantinople` is available under the ODbL too. The events name their own sources: World History Encyclopedia, UNESCO, the Vienna city archive's history wiki, Treccani, Larousse, and the reference works at Encyclopedia.com.
+
+Borders are approximate and stand for a longer time than the year on the button. The source gives the Ottomans eastern Anatolia too early, so their land before 1395 is cut off there. The lines of the sea walls, Constantine's wall, streets, forums, harbours and palace were placed by hand after standard accounts. The shore is the modern one, except for the new land at Yenikapı. Courses between the named places of a campaign are approximate, and the site of Myriokephalon is uncertain. Run `python3 scripts/empires.py SOURCES` to rebuild both maps and the plan. The Apple TV app does not draw them yet.
+### Mongol Empire and Silk Road
+
+**1206–1368 · Mongol Empire and Silk Road** appears by itself when you choose **Mongol Empire & Silk Road**. It shows the empire, its khanates and their neighbours in 16 stages, the main land and sea routes of the Silk Road and about 95 towns with notes. The borders follow the last visible year. With the whole period visible they show the four khanates of 1294. Sixteen campaign buttons lead from China to Hungary, to Japan, Java and Syria, along Marco Polo's journey and along the Black Death. While the visible years end between 1347 and 1353, dots mark 195 towns that plague had reached. Red dots are new in the last visible year.
+
+The journeys of Changchun, John of Plano Carpini, William of Rubruck, Marco Polo, Rabban Bar Sauma and Ibn Battuta open in Discovering the World.
+
+- Borders: [Cliopatria](https://doi.org/10.5281/zenodo.24518977) (CC BY 4.0), smoothed and fitted to the coast of [Natural Earth](https://www.naturalearthdata.com/) (public domain).
+- Silk Road: [digitised routes by Kovács](https://doi.org/10.5281/zenodo.22734751) (CC BY 4.0). They combine many centuries, not only the Mongol period.
+- Plague towns: [plague outbreaks after Biraben, prepared by Hotham](https://doi.org/10.5281/zenodo.24136717) (CC BY 4.0). The list covers mainly western and central Europe, so gaps elsewhere do not mean that a place was spared. It names 1348 for Marseille and Alexandria, while the events follow newer studies with 1347.
+- Towns, notes, campaigns and routes were set by hand from the sources named with each event. Routes are simplified, and the sites of some battles and moving camps are approximate.
+
+Steppe borders were never lines on the ground. `scripts/mongols.py` rebuilds the files and describes its inputs.
 
 ### Phoenicians, Greek colonies and Carthage
 
@@ -145,6 +178,26 @@ Arrows show the advances, retreats and voyages of the Americans, British, French
 - Routes: `data/campaigns/revolution.txt`. They join documented stops from the same sources. The course between two stops, above all at sea, is approximate.
 
 Names of Native nations mark their approximate homelands, which had no fixed borders on a map like this. Vermont was claimed by New Hampshire and New York. `scripts/revolution.py` rebuilds the map and `scripts/earth.py` the relief.
+
+### American Civil War
+
+**1861–1865 · American Civil War** appears by itself when you choose that region. It shows the free states of the Union, the slave states that stayed in it, the Confederate states and the territories, with the main towns and forts. The region has 117 events from the Dred Scott decision to Juneteenth, each with its source. Arrows show the advances, retreats and voyages of both sides in 19 campaigns.
+
+- Borders: modern state lines of [Natural Earth](https://www.naturalearthdata.com), public domain, cut to the territories of late 1864. West Virginia left Virginia in June 1863. The western part of Dakota Territory is simplified.
+- Events: battles after the battle summaries of the [U.S. National Park Service](https://www.nps.gov/civilwar/index.htm), other events after the [Library of Congress](https://www.loc.gov/exhibits/civil-war-in-america/timeline.html). Dates, outcomes and losses were compared with the summaries in [J. B. Arnold’s open dataset](https://github.com/jrnold/acw_battle_data) (ODC-BY 1.0). Losses are estimates and sources differ.
+- Routes: `data/campaigns/civilwar.txt`. They join documented stops. The course between two stops, above all at sea, is approximate.
+
+`scripts/civilwar.py` rebuilds the map and `scripts/earth.py` the relief.
+
+### Great Northern War
+
+**1700–1721 · Great Northern War** appears by itself when you choose that region. It shows the states around 1700, the lands that Sweden lost in 1719 to 1721 in a paler blue, the main towns and forts, and 86 routes of the armies and fleets in 16 campaigns, from the Swedish landing on Zealand to the Russian raids on the Swedish coast. Choose a campaign to see its routes and dates alone. The region has 96 events, each with its source.
+
+- States: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Borders were rounded and coasts fitted to [Natural Earth](https://www.naturalearthdata.com). Saxony shares the colour of Poland, because one ruler held both.
+- Events: mainly Tacitus.nu, History of War, Store norske leksikon, Lex.dk, Populär Historia, town museums and archives. Strengths and losses are estimates and sources differ.
+- Routes: `data/campaigns/northern.txt`. They join documented stops. The course between two stops, above all at sea, is approximate.
+
+All dates follow the Gregorian calendar. Sweden and Russia then used calendars that were 10 or 11 days behind, so older books date Poltava to 27 or 28 June 1709 instead of 8 July. `scripts/northern.py` rebuilds the map. [realmsMap.js](src/realmsMap.js) draws it and can show the states of any other year.
 
 ### The Maya
 
@@ -178,6 +231,17 @@ Arrows show the advances, retreats and voyages of 17 campaigns from Italy in 179
 - Routes: `data/campaigns/napoleon.txt`. They join towns and battlefields named in the same sources. The course between two stops, above all at sea, is approximate.
 
 The borders are those of 1812 only and stay the same for every campaign. Hand-drawn stretches, mostly inside Germany, can be 10 to 20 km off. The smallest German states are merged or go without a name. Catalonia, annexed by France in 1812, is shown with Spain, which was at war throughout. Drained land such as Flevoland appears as land. `scripts/napoleon.py` rebuilds the map and `data/napoleon-towns.txt` lists the towns.
+
+### India
+
+**2600 BCE–1707 · India** appears by itself when you choose that region. It follows the visible years through eleven periods: the Indus cities, the time of the Buddha, the Mauryas, the Kushans and Satavahanas, the Guptas, Harsha and his southern rivals, the Cholas, the Sultanate of Delhi, Vijayanagara, and the Mughals before and after 1605. Choose a period to see its realms, places and routes alone. With all years visible the map shows the empire of Ashoka. Red dots are seats of rule, violet triangles holy sites and temples, teal squares places with an edict of Ashoka, blue dots ports. Its events run from the first farmers of Mehrgarh to the death of Aurangzeb, each with its source.
+
+- Realms: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), for one year in each period. The panel names that year. Borders were rounded and coasts fitted to [Natural Earth](https://www.naturalearthdata.com). Some states are missing in the source, such as Gujarat, Malwa and Mewar around 1500.
+- Places: listed by hand and compared with Wikidata. Edict sites follow the [UNESCO tentative list](https://whc.unesco.org/en/tentativelists/6803/).
+- Events: mainly the open textbook on Indian history of the [INFLIBNET Centre](https://ebooks.inflibnet.ac.in/icp01/), UNESCO, the Metropolitan Museum of Art and digitised books of the Library of Congress.
+- Routes: `data/campaigns/india.txt`. They join documented stops. The course between two stops is approximate, and the journeys of the Buddha follow tradition.
+
+Dates before about 320 BCE are debated, above all those of the Buddha. Coasts and rivers are modern, so the Ghaggar and the old mouths of the Indus are not shown as they were. `scripts/india.py` rebuilds the map and `scripts/earth.py` the relief.
 
 ### World Wars
 
@@ -245,7 +309,7 @@ Opening your own files, least-cost paths, water levels and all exports remain in
 
 [Open the globe](https://h3pdesign.github.io/MapHistory/#forster) and choose **Expeditions**. Search by name, ship, place or year. Combine a departure period, region and type, then choose **Show on map** to compare the matching journeys or **Play** to follow them chronologically. Tick specific journeys across searches to override the filters. **Clear selection** returns to the current results. **Show all on map** ignores both filters and picks. With empty filters these actions cover the whole archive. A region includes journeys with a recorded stop in its approximate geographic window. Windows overlap and routes remain intact. Use the player menu to skip journeys, the timeline to scrub and the station list to inspect individual stops. Timing is illustrative. Optional music uses the Waterloo recording as a soundtrack.
 
-The [SQLite archive](public/expeditions/expeditions.sqlite) contains 113 selected journeys and 719 bilingual stops. It includes all four Columbus voyages, two Vespucci voyages and separate tracks for [Bounty, the launch and the mutineers](https://en.wikipedia.org/wiki/Mutiny_on_the_Bounty). Some tracks cover only part of an expedition. Uncertain positions, schematic lines and estimated distances should not be used for navigation. Each journey links to further reading. The catalogue is selective and includes secondary sources.
+The [SQLite archive](public/expeditions/expeditions.sqlite) contains 118 selected journeys and 763 bilingual stops. It includes all four Columbus voyages, two Vespucci voyages and separate tracks for [Bounty, the launch and the mutineers](https://en.wikipedia.org/wiki/Mutiny_on_the_Bounty). Some tracks cover only part of an expedition. Uncertain positions, schematic lines and estimated distances should not be used for navigation. Each journey links to further reading. The catalogue is selective and includes secondary sources.
 
 Solid lines show sea passages. Long dashes mark land or ice, dots mark port connections, and alternating dashes and dots mark waterways. Routes are schematic reconstructions. The modern shoreline and the engraved chart can disagree. [Course adjustments](data/courses.json) are keyed by expedition and zero-based departure vertex in the original path. Each replacement lists travel mode and arrival coordinates in order. Review these indices when editing waypoints.
 
