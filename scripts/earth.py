@@ -53,7 +53,16 @@ MORE = {
                    4: [(-76.5, 40.5, -69.75, 45), (-78.75, 36, -74.25, 40.5), (-83.25, 31.5, -76.5, 36)]},
     # Constantinople with the Bosporus and the Golden Horn.
     'constantinople': {5: [(27.95, 40.55, 29.9, 41.4)], 6: [(28.65, 40.85, 29.3, 41.3)], 7: [(28.88, 40.96, 29.08, 41.1)]},
+    'mesopotamia': {4: [(45, 29.25, 49.5, 38.25)],
+        5: [(38.3, 35.7, 44.9, 37.1), (40.5, 33.8, 45.9, 35.9), (43.8, 30.5, 48.7, 34)],
+        6: [(44.1, 32.1, 44.95, 33.55), (45.1, 30.75, 46.6, 32.3), (43, 35.35, 43.55, 36.7)],
+        7: [(46.09, 30.95, 46.12, 30.97), (45.62, 31.31, 45.66, 31.34), (45.98, 30.8, 46, 30.83), (44.4, 32.5, 44.46, 32.56), (45.22, 32.11, 45.25, 32.14), (43.13, 36.33, 43.18, 36.38),
+            (43.32, 36.09, 43.35, 36.11), (43.25, 35.45, 43.27, 35.47), (43.22, 36.49, 43.25, 36.52), (48.23, 32.17, 48.27, 32.21), (48.51, 32, 48.53, 32.02), (40.88, 34.54, 40.9, 34.56),
+            (42.7, 35.57, 42.74, 35.6), (40.72, 34.74, 40.74, 34.75), (38.91, 37.21, 38.93, 37.23)]},
 }
+# Reservoirs of the 20th century in Iraq and Iran that the shorelines show as lakes, by their middle:
+# Tharthar, Razazah, Dukan, Darbandikhan and Dez.
+RESERVOIRS = [(43.26, 34), (43.61, 32.77), (44.94, 36.08), (45.82, 35.19), (48.51, 32.68)]
 
 
 @lru_cache(600)
@@ -153,6 +162,7 @@ def coast(west, north, step, nx, ny):
             if kind not in kinds or area < least or high < south or low > north: continue
             # Lake Nasser did not exist before 1964.
             if kind == 2 and area > 100 and 30 < points[0, 0] < 33.6 and 20 < low < 24.2: continue
+            if kind == 2 and any(math.hypot(points[:, 0].mean() - x, points[:, 1].mean() - y) < .05 for x, y in RESERVOIRS): continue
             for shift in (-360, 0, 360):
                 if last + shift < west or first + shift > east: continue
                 x = points[:, 0] + shift

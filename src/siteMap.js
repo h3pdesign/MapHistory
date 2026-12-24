@@ -3,7 +3,8 @@ import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
 // Ancient regions as shapes and labels: the flood plain, rivers, sites and the ground plans of
 // monuments. Each region has a folder in public with map.json for the overview and detail.json for
 // close views. Points count from the one before, in fractions of a degree. Every layer is optional:
-// flood, lakes (1/1000°, close 1/10000°), river, canals, roads (1/2000°, close 1/20000°), trails and
+// flood, lakes (1/1000°, close 1/10000°), river, canals, channels (lost
+// river courses), roads (1/2000°, close 1/20000°), trails and
 // causeways (surviving roads, same units), ramparts (long walls, same units), realm (extent of a state,
 // 0 for the main one and 1 for a neighbour, then one ring, units of the lakes), and close up walls and marks (1/1000000°).
 const ink={plain:'#6f9440',edge:'#4d6b2c',water:'#2c7186',shore:'#174a5a',text:'#33211a',region:'#6b3f20',halo:'#fbf5e4',wall:'#5d4034',canal:'#2f7f95',road:'#7a3b22',realm:'#c98a4a',edgeOfRealm:'#8c2f1c',neighbour:'#7d8f9a'}
@@ -16,7 +17,7 @@ export function siteMap(draw,folder){
   const at=[0,0,0]
   let map,detail,loading,wanted=false
   // The units are ten times finer in the close view.
-  const layers=(data,k)=>Object.fromEntries([['flood',1000],['lakes',1000],['river',2000],['canals',2000],['roads',2000],['trails',2000],['causeways',2000],['ramparts',2000]]
+  const layers=(data,k)=>Object.fromEntries([['flood',1000],['lakes',1000],['river',2000],['canals',2000],['channels',2000],['roads',2000],['trails',2000],['causeways',2000],['ramparts',2000]]
     .map(([name,unit])=>[name,(data[name]||[]).map(r=>shape(r,unit*k))]).concat([['realm',[0,1].map(kind=>({kind,rings:(data.realm||[]).filter(r=>r[0]===kind).map(r=>shape(r.slice(1),1000*k))}))]]))
   function load(){
     return loading??=read(folder+'/map').then(data=>{
@@ -71,6 +72,7 @@ export function siteMap(draw,folder){
       ctx.globalAlpha=solid;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])
     }
     if(size>25)lines(from.canals,ink.canal,Math.min(2.2,.5+size/300))
+    if(size>25)lines(from.channels,ink.canal,Math.min(3,1+size/250),[8,4])
     area(from.river,ink.water,size>300?ink.shore:ink.water,size>300?1:1.5,solid)
     if(size>10)lines(from.roads,ink.road,Math.min(2,.7+size/200),[6,4])
     if(size>10){lines(from.trails,ink.halo,Math.min(4.5,1.8+size/150));lines(from.trails,ink.edgeOfRealm,Math.min(2.6,.9+size/150))}

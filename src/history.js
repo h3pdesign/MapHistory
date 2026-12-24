@@ -544,7 +544,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     ctx.textBaseline='alphabetic'
     return boxes
   }
-  area.onchange=()=>{range=null;home();filter()}
+  area.onchange=()=>{range=region().years||null;home();filter()}
   topics.onclick=e=>{
     const button=e.target.closest('button')
     if(!button)return
