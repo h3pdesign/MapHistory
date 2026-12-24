@@ -46,6 +46,8 @@ export function empireMap(draw,folder,usual){
     read(folder+'/detail').then(data=>{detail=data.land.map(r=>shape(r,10000));draw()}).catch(()=>{wanted=false})
   }
   const closeUp=(view,size)=>size>900&&view.lon>28.5&&view.lon<29.5&&view.lat>40.7&&view.lat<41.4
+  // Over the plan the routes of a thousand years would cover the city, so they wait for a shorter time.
+  const routes=(view,size)=>!closeUp(view,size)||view.years&&view.years[1]-view.years[0]<=60
   function base(ctx,view){
     if(!map)return
     const {size,seen,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),near=Math.max(0,Math.log2(size/8))
@@ -69,12 +71,12 @@ export function empireMap(draw,folder,usual){
     }
     ctx.restore()
     if(closeUp(view,size))city.base(ctx,view)
-    campaigns.base(ctx,view)
+    if(routes(view,size))campaigns.base(ctx,view)
   }
   function places(ctx,view,boxes=[]){
     if(!map)return
     const {size,place}=begin(ctx,view),{globe,w,h}=view,german=Number(language==='de'),period=periodAt(map.periods,usual,view.years)
-    campaigns.places(ctx,view,boxes)
+    if(routes(view,size))campaigns.places(ctx,view,boxes)
     if(closeUp(view,size)){city.places(ctx,view,boxes);return}
     const spot=(p,edge)=>{
       place(vectors(p,globe),0,at)

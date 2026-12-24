@@ -1,0 +1,1415 @@
+# Archaeological sites of China from Wikidata (CC0), December 2026: longitude latitude kind rank|name|Chinese name. Kinds as in src/siteMap.js.
+75.2261 37.8706 n 4|Ji'erzankale Cemetery|吉尔赞喀勒墓地
+75.2338 37.7828 c 4|Tashkurgan Fort|石头城
+75.3682 37.2398 f 4|Gongzhubao|公主堡古城
+76.2535 39.6162 t 4|Moore Temple|莫尔寺
+78.9413 40.5543 t 4|Kisil Tag Buddhist Temple|克斯勒塔格佛寺
+79.0332 39.9790 c 4|Tuokuzisalai|唐王城
+79.6316 40.5388 x 4|Kuonaqilan|阔纳齐兰
+79.7961 31.6822 t 4|Piyang Grottoes|皮央石窟
+79.8245 37.1145 x 4|Yotkan|约特干
+80.1278 37.0029 n 4|Shanpula Tombs|山普拉古墓群
+80.1591 37.3491 t 3|Rawak Stupa|热瓦克佛寺
+80.5214 42.8319 t 4|Xiata|夏塔古城
+80.6408 31.1296 n 4|Gurugyam Cemetery|故如甲木墓地
+81.0650 37.1960 x 3|Farhad-beg-yailaki|铁提克日木
+81.0731 37.7746 x 3|Dandan Oilik|丹丹乌里克
+81.0830 37.0500 x 4|Balawaste|巴拉瓦斯特
+81.0979 36.9465 t 4|Domoko|达玛沟佛寺
+81.0990 44.7150 n 4|Ancient Tombs around Sayram Lake|赛里木湖古墓群
+81.5818 38.8706 c 4|Djoumboulak Koum|圆沙古城
+81.8354 38.5335 x 4|Kaladun|喀拉墩
+82.3366 44.7639 c 4|Dalete|达勒特古城
+82.3714 41.2561 c 4|Tonggusibashi|通古斯巴西城址
+82.4041 41.5227 c 4|Uxkat|乌什喀特古城
+82.4667 43.7653 q 4|Nulasai Copper Mine|奴拉赛铜矿
+82.5443 41.2993 c 4|Xiao Yantak Xahar|小央达克协海尔古城
+82.6967 41.6881 x 4|Wushitu'er and Xiahetu'er|乌什吐尔和夏合吐尔
+82.7719 37.8227 x 3|Niya|尼雅
+82.7794 43.8442 x 4|Jirentai Goukou|吉仁台沟口
+82.8986 41.7903 f 4|Kizilgaha Beacon Tower|克孜尔尕哈烽燧
+82.9028 41.7984 t 3|Kizilgaha caves|克孜尔尕哈石窟
+83.0470 41.8558 t 3|Subashi Temple|苏巴什佛寺
+83.0547 42.1138 t 3|Ah-ai Grotto|阿艾石窟
+83.6571 41.2533 c 4|Tangwangcheng|唐王城
+83.8199 37.7928 c 3|Endere|安迪尔古城
+84.3333 41.6762 c 4|Kuonaxiehai'er|阔纳协海尔古城
+84.4517 41.6197 c 4|Zhuo'erkute|卓尔库特古城
+85.4799 38.1218 n 4|Zaghunluq Tombs|扎滚鲁克古墓群
+86.0229 42.0926 t 4|Huolashan Buddhist Temple|霍拉山佛寺
+86.0373 46.6490 x 4|Luotuoshi Paleolithic|骆驼石旧石器
+86.1298 42.4194 n 4|Chawuhugu Ancient Tombs|察吾乎古墓群
+86.1363 47.1794 x 4|Tongtiandong|通天洞
+86.2409 44.3107 c 4|Manasi|玛纳斯古城
+86.3457 41.9316 t 3|Qigexing Buddhist Temple|七个星佛寺
+86.4188 41.4571 f 4|Beacons along Kongque River|孔雀河烽燧群
+86.5096 41.9611 c 4|Bogedaqin|博格达沁古城
+86.7884 44.1757 f 4|Beacons in Changji Prefecture|昌吉州境内烽燧群
+87.3073 44.0257 c 4|Changji|昌吉古城
+87.3162 48.1353 n 4|Kuokekegu Tombs|阔科克古墓群
+87.3846 42.1654 c 4|Lancheng|兰城
+87.5875 43.6408 c 4|Wulabo|乌拉泊古城
+87.7192 29.4121 t 4|Lin'en Cliff Inscriptions|林恩摩崖石刻
+87.8128 29.3589 n 4|Chamuqin Tombs|查木钦墓群
+88.0000 39.0333 x 4|Charklik|卡克里克
+88.2830 28.2474 t 4|Naijiaqiemu Grottoes|乃甲切木石窟
+88.6725 40.3364 n 3|Xiaohe Cemetery|小河墓地
+88.8064 31.4721 x 4|Ni'adi|尼阿底
+88.9065 27.4249 f 4|Yadong Custom House|亚东海关
+88.9355 40.6782 n 4|Loulan Tombs|楼兰墓群
+88.9394 39.2342 x 3|Miran|米兰
+88.9709 39.2269 x 4|Miran fort|米兰
+89.1915 44.0964 c 4|Bashbaliq|北庭故城
+89.5183 42.8685 t 4|Remains of Taizang Pagoda|台藏塔
+89.5206 42.8468 c 4|Qocho|高昌故城
+89.5233 42.9742 t 4|Boxiha Caves|伯西哈石窟
+89.5271 42.8815 n 3|Astana Cemetery|阿斯塔那古墓群
+89.5644 42.9172 t 4|Shengjinkou Caves|胜金口石窟
+89.5877 44.0308 c 4|Tangchaodun|唐朝墩古城
+89.6161 42.6002 c 4|Asa|阿萨古城
+89.6680 40.0944 c 4|South Lopnor|罗布泊南古城
+89.6947 42.8651 t 4|Tuyoq caves|吐峪沟石窟
+89.7520 42.7432 c 4|Liuzhong|柳中古城
+89.7630 43.6157 c 4|Shichengzi|石城子
+90.2738 30.8128 t 4|Qiduoshan Cave Rock Art|其多山洞穴岩画
+90.7983 28.3827 n 4|Jidui Turpan Tombs|吉堆吐蕃墓群
+90.8729 46.8029 n 4|Sanhaizi Tombs and Deer Stone|三海子墓葬及鹿石
+91.1979 28.1689 x 4|Jiedunzhuzong|杰顿珠宗
+92.1937 29.0656 x 4|Lhagyari Palace|拉加里王宫
+92.8222 43.0328 n 4|Yanbulaq Cemetery|焉不拉克古墓群
+92.8347 42.8853 n 4|Wubao Ancient Tombs|五堡墓群
+92.9072 42.9377 c 4|Lafuqueke|拉甫卻克古城
+92.9646 43.5697 x 4|Yuegongtai - Xiheigou|岳公台—西黑沟
+92.9817 43.0154 t 4|Baiyanggou Buddhist Temple|白杨沟佛寺
+93.0007 43.5982 c 4|Remains of the Old Balikun|巴里坤故城
+93.1806 43.6635 c 4|Dahe|大河古城
+93.2291 43.5202 x 4|Dongheigou|东黑沟
+93.2481 43.5289 x 4|Shirenzigou|石人子沟
+93.5008 42.8412 n 4|Hami Tianshan Beilu cemetery|哈密天山北路墓地
+93.6207 42.7825 f 4|Beacons in Hami Prefecture|哈密境內烽燧
+93.7109 43.1996 t 4|Huancaigou Stone Inscriptions|焕彩沟石刻
+94.7405 43.2549 n 4|Xinjiang Baiqier cemetery|新疆拜其尔墓地
+94.7482 40.1238 n 4|Foyemiaowan|西晋画像砖墓
+94.7786 39.6539 t 4|Five Temple Caves|五个庙石窟
+94.8386 40.1721 n 4|Foyemiaowan-Xindiantai cemetery|佛爷庙—新店台墓群
+95.2801 39.6668 t 4|Daheigou Rock Art|大黑沟岩画
+95.6000 40.3952 c 4|Liugongcheng|六工城
+95.8742 33.6600 n 4|Yushu Ancient Tombs|玉树古墓群
+95.9072 40.3072 c 4|Pochengzi|破城子
+95.9361 40.0592 t 3|Yulin Caves|榆林窟
+96.0386 40.2252 n 4|Tashi Tombs|踏实墓群
+96.2027 40.2467 c 3|Suoyang|锁阳城
+96.3812 33.2650 n 4|Zanie Tombs|杂涅墓群
+96.3854 36.4390 t 4|Talitaliha|塔里他里哈
+96.4241 40.1683 t 4|Eastern Thousand Buddha Caves|东千佛洞石窟
+96.7787 39.8933 t 4|Changma Grottoes|昌马石窟
+96.8089 41.8433 q 4|Mazongshan Jade Mine|马鬃山玉矿
+97.1220 31.1626 x 4|Xiao'enda|小恩达
+97.2084 31.0600 x 4|Karuo culture|卡若
+97.3352 35.8594 t 4|Tawendaliha|塔温搭里哈
+97.7421 40.2441 x 4|Shaguoliang|砂锅梁
+97.8446 24.0175 c 4|Pinglu City Ruin|平麓城址
+98.0975 36.0312 c 4|Kaoxiaotu|考肖图古城
+98.1638 39.8450 t 4|Heishan Rock Art|黑山岩画
+98.2985 36.1785 n 4|Reshui Tombs|热水墓群
+98.3410 39.6469 t 4|Wenshushan Grottoes|文殊山石窟
+98.4349 39.8516 n 4|Guoyuan-Xincheng Tombs|果园—新城墓群
+98.4812 25.0295 n 4|Graveyard of the National Heroes|国殇墓园
+99.0861 39.3654 x 4|Xihetan|西河滩
+99.1524 40.1470 x 4|Ganggangwa|缸缸洼
+99.1621 25.0848 c 4|Hanzhuang|汉庄城址
+99.2377 39.4581 c 4|Caogoujing|草沟井城址
+99.2447 40.2116 x 4|Huoshiliang|火石梁
+99.3791 26.2770 n 4|Shundang Cremation Tombs|顺荡火葬墓群
+99.4525 23.3672 x 4|Shifodong|石佛洞
+99.4932 39.3442 n 4|Xusanwan|许三湾城及墓群
+99.5121 26.7215 x 4|Yushuiping|玉水坪
+99.5694 39.3462 c 4|Luotuocheng|骆驼城
+99.6354 24.8176 x 4|Dadianshan|大甸山
+99.8364 26.3601 t 4|Shizhongshan Grottoes|石钟山石窟
+99.8965 26.4285 x 4|Xiangbi Cave|象鼻洞
+99.9188 26.4695 x 4|Haimenkou|海门口
+100.0889 26.0023 c 4|Deyuan|德源古城
+100.1189 25.7588 c 4|Sanyang|三阳城
+100.1579 25.6553 x 4|Malong|马龙
+100.1640 26.4656 x 4|Bianfu Cave (Yunnan)|鹤庆蝙蝠洞旧石器
+100.1982 25.6352 c 4|Taihe|太和城
+100.1993 25.6248 x 4|Wuzhishan|五指山
+100.2107 25.8402 x 4|Lu'eshan|鹿鹅山
+100.2221 25.3513 c 4|Longyutu Mountain|巄嶼图山城址
+100.2692 25.6861 x 4|Yinsuo Island|银梭岛
+100.2723 35.3320 x 4|Zongri|兔儿滩东
+100.2756 26.7829 x 4|Lijiang|丽江人
+100.3425 39.0152 x 4|Schwarzwasserstaat|黑水国
+100.4173 38.4843 t 4|Matisi Grottoes|马蹄寺石窟群
+100.4631 38.9400 c 4|City wall of Zhangye|甘州古城墙
+100.4710 24.5322 x 4|Manghuai|忙怀
+100.5489 25.4658 x 4|Xiaolongshan Site, Xiangyun|祥云小龙山
+100.5502 25.5062 x 4|Hongtupo|祥云红土坡
+100.5715 37.1315 c 4|Gahai|尕海古城
+100.5851 25.8478 x 4|Baiyangcun|白羊村
+100.6287 38.7165 x 4|Xihuishan|西灰山
+100.6776 38.6050 n 4|Wuba cemetery|五坝墓地
+100.7152 38.8600 n 4|Jiazidun Tombs|甲子墩墓群
+100.7447 38.6583 x 4|Donghuishan|东灰山
+100.7666 25.5058 x 4|Dabona|大波那
+100.8567 26.6042 n 4|Yingpancun tomb complex|营盘村墓群
+100.9185 38.4350 t 4|Tongzi Temple Grottoes|童子寺石窟
+100.9360 37.9700 f 4|Ebao|峨堡古城
+100.9636 38.3468 c 4|Baguanying|八卦营城址
+100.9802 36.9067 c 4|Xihai Commandery|西海郡故城
+101.5380 26.7181 x 4|Xiawan|下灣
+101.5597 25.0145 n 4|Wanjiaba Tombs|万家坝古墓群
+101.5844 27.4830 n 4|Laolongtou Cemetery|老龙头墓地
+101.6314 37.3719 c 4|Menyuan|门源古城
+101.7539 36.6552 x 4|Shenna|沈那
+101.9019 31.8058 t 4|Jiazha'erjia Cave Mural|甲扎尔甲山洞窟壁画
+101.9129 25.7060 x 4|Dadunzi|大墩子
+101.9892 26.3039 n 4|Shuipingliangzi Cemetery|水坪梁子墓地
+102.1549 32.1718 x 4|Haxiu|哈休
+102.1688 27.3698 n 4|Great Stone Tombs of Liangshan|凉山大石墓群
+102.4501 24.9599 t 4|Cliff inscriptions in Wenquan|温泉摩崖石刻群
+102.4896 27.8079 t 4|Boshenwahei Rock Painting|博什瓦黑岩画
+102.4908 37.9029 n 4|Hantanpo Tombs|旱滩坡墓群
+102.5610 36.4464 x 4|Liuwan|柳湾
+102.5744 35.3960 c 4|Bajiao Fortress|八角城城址
+102.6222 25.0686 n 4|Tomb Pagodas of Qiongzhu Temple|筇竹寺墓塔
+102.6373 37.9420 n 4|Leitai Han Tombs|雷台汉墓
+102.6471 37.7844 n 4|Mozuizi and Wubashan Tombs|磨咀子和五坝山墓群
+102.6881 24.7102 x 4|Hebosuo|河泊所
+102.7403 37.5656 t 3|Tiantishan Grottoes|天梯山石窟
+102.7406 37.7653 t 4|White Pagoda Temple|白塔寺
+102.7445 24.7568 c 4|Guchengcun Site, Jinning|晋宁古城村
+102.7871 24.4021 n 4|Lijiashan|李家山古墓群
+102.8044 35.8649 x 3|Lajia|喇家
+102.8176 29.7930 c 4|Yandao|严道城址
+102.8467 24.3076 x 4|Gantangqing|甘棠箐
+102.8574 36.3285 x 4|Machangyuan|马厂塬
+102.9309 30.1278 n 4|Fan Min Statue and Stele|樊敏阙及石刻
+103.0444 35.8055 t 3|Bingling Temple|炳靈寺石窟
+103.0528 30.0233 n 4|Gao Yi Tomb|高颐墓阙及石刻
+103.0561 35.6439 x 4|Xinzhuangping|新庄坪
+103.2420 34.0574 x 4|Rannao|然闹
+103.2671 35.6583 x 4|Linjia|林家
+103.3829 25.0677 x 4|Zhangkou Cave|张口洞
+103.3954 30.4449 t 4|Qionglai Grottoes|邛崃石窟
+103.4375 30.1637 t 4|Pujiang Grottoes|蒲江石窟
+103.4528 30.4207 t 4|Longxing Temple, Qionglai|邛崍龍興寺
+103.5790 30.4539 c 4|Gaoshan|高山古城
+103.5833 31.4766 c 4|Yingpanshan and Jiangweicheng|营盘山和姜维城
+103.6079 30.8785 c 4|Mangcheng|芒城
+103.6148 29.6940 n 4|Yanggong Que|杨公阙
+103.7276 35.3990 x 4|Bianjialin|边家林
+103.7552 27.3349 c 4|Ancient City Shushi|朱提故城
+103.7817 35.6184 x 4|Xindian|辛店
+103.7929 35.4856 x 3|Banshan|半山
+103.8028 29.7426 n 4|Ruifeng Cliff Tombs|瑞峰崖墓群
+103.8050 35.2065 t 4|Siwa|寺洼
+103.8151 31.6540 x 4|Yingpanshan|營盤山
+103.8281 25.4093 n 4|Luohanshan Ancient Tombs|罗汉山古墓群
+103.8330 35.4948 x 4|Qijiaping|齐家坪
+103.8542 34.6880 n 4|Mogou Site (including cemetery)|磨沟遗址及墓群
+103.8682 30.8236 x 4|Boluo Cun|波罗村
+103.8926 25.5293 n 4|Batatai Tombs|八塔台墓群
+104.0420 30.6638 x 4|Shi'erqiao|十二桥
+104.0522 30.4679 n 4|Tianjia Temple cliff tombs|田家寺墓地
+104.0835 30.6474 x 4|Shuijing Street Distillery|水井街酒坊
+104.1929 31.3434 x 4|Jiannanchun Brewery|剑南春酒坊
+104.2146 35.1348 n 4|Baling Bridge|灞陵桥
+104.2842 31.9408 f 4|Yongpingbao|永平堡古城
+104.3099 25.5361 x 4|Dahe|大河
+104.3202 30.8864 n 4|Baojialiangzi Cemetery|包家梁子墓地
+104.3328 28.4869 n 4|Shichengshan Rock Tombs|石城山崖墓群
+104.4083 31.2806 c 4|Ancient City Mianzhu|绵竹故城
+104.4091 28.8058 n 4|Huangsan Rock Tombs|黄伞崖墓群
+104.4209 27.2356 x 4|Kele|可乐
+104.5005 25.7110 n 4|Xiaochong Tombs|小冲墓群
+104.5453 31.4538 n 4|Hebian Jiulongshan Cliff Tombs|河边九龙山崖墓群
+104.6903 34.6895 t 4|Mutisi Grottoes|木梯寺石窟
+104.7070 23.1266 t 4|Dawangyan Rock Art|大王岩岩画
+104.7427 34.7899 x 4|Langjiaowa|狼叫屲
+104.7495 25.6261 x 4|Dadong|大洞
+104.7500 35.9349 x 4|Niumendong|牛门洞
+104.7691 31.4820 n 4|Que in Pingyang Prefecture|平阳府君阙
+104.8209 28.0337 n 4|Hanging Coffins of Bo|僰人悬棺葬（墓）
+104.8952 30.7526 n 4|Taliangzi Rock Tombs|塔梁子崖墓群
+104.9282 32.0262 x 4|Laojunshan Saltpeter Cave|老君山硝洞
+104.9507 34.8322 t 4|Shuiliandong - Daxiangshan Caves|水帘洞—大像山石窟
+104.9507 34.8322 t 4|Shuiliandong Grottoes|水帘洞石窟
+105.0123 28.6760 n 4|Qigedong Cliff Tombs|七个洞崖墓群
+105.0261 25.5352 x 4|Pu'an Tonggushan|普安铜鼓山
+105.0540 31.6535 t 4|Wolongshan Thousand Buddha Caves|卧龙山千佛岩石窟
+105.0604 25.2385 n 4|Xingyi Wantun Tombs|兴义万屯墓群
+105.0866 31.0847 c 4|Tongchuan Ancient City Wall|潼川古城墙
+105.0883 30.7657 n 4|Qijiang Rock Tombs|郪江崖墓群
+105.0926 34.7569 x 4|Maojiaping|毛家坪
+105.1162 30.0307 n 4|Tiefosi Cliff Tombs|铁佛寺崖墓群
+105.1416 25.3400 n 4|Jiaole Tombs|交乐墓群
+105.1603 34.1617 x 4|Shigouping|石沟坪
+105.1910 23.6866 x 4|Muyi|牡宜
+105.1991 25.0826 x 4|Longguang Guanyindong|龙广观音洞
+105.2391 29.5885 n 4|Shunhe Cliff Tombs|顺河崖墓群
+105.2728 34.2150 n 4|Dabuzi|大堡子山遗址及墓群
+105.2992 37.6855 t 3|Damaidi|大麦地岩画
+105.3122 34.7321 t 4|Daxiangshan Grottoes|大像山石窟
+105.3654 37.6987 q 4|Zhaobishan Copper Mine|照壁山铜矿
+105.4146 30.7326 x 4|Tai'an Brewery|射洪泰安作坊
+105.5393 36.5333 x 4|Caiyuan|菜园
+105.5447 34.5639 x 4|Xishanping|西山坪
+105.5633 32.2131 x 4|Jianmen Shudao National Park|剑门蜀道
+105.5660 29.0965 n 4|Luopanzui Tombs|罗盘嘴墓群
+105.6125 36.5396 c 4|Liuzhou|柳州城址
+105.6205 34.7061 x 4|Guataishan|卦台山
+105.6210 29.9261 t 4|Pilu Cave Stone Carvings|毗卢洞石刻造像
+105.6269 28.8761 c 4|Shenbicheng|神臂城
+105.6778 35.2405 c 4|Chengji|成纪故城
+105.7069 29.7133 t 3|Dazu Rock Carvings|大足石刻
+105.7129 26.2855 x 4|Chuandong|穿洞
+105.8403 23.4153 x 4|Gantuoyan|感驮岩
+105.8416 38.0584 x 4|Gezishan|鸽子山
+105.9000 38.7000 t 4|Baisigou Square Pagoda|拜寺口方塔
+105.9044 35.0125 x 4|Dadiwan|大地湾
+105.9678 26.8569 x 4|Guanyin Cave Site, Qianxi|黔西观音洞
+105.9848 28.8158 n 4|Hejiang Cliff Tombs|合江崖墓群
+105.9853 36.2744 t 3|Xumishan grottoes|须弥山石窟
+105.9865 26.2101 x 4|Ninggu|宁谷
+106.0051 35.5901 x 4|Yehezi|页河子
+106.0060 34.3501 t 3|Maijishan Grottoes|麦积山石窟
+106.0079 31.6194 x 4|Lingshan|灵山
+106.0217 38.7437 t 3|Helan Mountains perietal art|贺兰山岩画
+106.0311 32.6936 x 4|Zhongzipu|中子铺
+106.1000 34.4129 n 4|Fangmatan|放马滩墓群
+106.1316 34.7668 x 4|Liya|李崖
+106.1499 36.5356 c 4|Qiyingbeizui|七营北嘴城址
+106.1585 33.0152 n 4|Qiang People Cemetery, Ningqiang|宁强羌人墓地
+106.1672 35.0464 x 4|Majiayuan|马家塬
+106.1915 36.0228 c 4|Daying|大营城址
+106.2212 35.9767 n 4|Nanyuan Cemetery|南塬墓地
+106.2504 35.8537 c 4|Kaicheng|开城
+106.3139 35.1628 t 4|Yunya Temple|云崖寺石窟
+106.3819 34.9874 t 4|Heyu Cliff Inscriptions|河峪摩崖石刻
+106.4456 37.1133 c 4|Xiamaguan|下马关城址
+106.5018 38.2988 x 3|Shuidonggou|水洞沟
+106.5187 35.8027 x 4|Yaoheyuan|姚河塬
+106.5785 29.5567 x 4|Laogulou Administrative Office|老鼓楼衙署
+106.6587 35.0745 t 4|Shigong Temple Grottoes|石拱寺石窟
+106.8024 40.9599 t 4|Yinshan Rock Paintings|阴山岩画
+106.8672 23.7278 x 4|Nalai|那赖
+106.8987 39.7438 t 4|rock paintings of Zhuozi Mountain|桌子山岩画群
+106.9659 33.0681 t 4|Longgangsi|龙岗寺
+106.9862 22.3172 x 4|Sheba|舍巴
+106.9953 31.0594 n 4|Pujiawan Unnamed Que|蒲家湾汉阙
+106.9985 31.0570 n 4|Shen Fujun Towers|沈府君阙
+107.0068 23.5744 x 4|Cave Sites in Bubing Basin|布兵盆地洞穴
+107.0123 31.0450 n 4|Wangjiaping Unnamed Que|王家坪汉阙
+107.0303 38.1100 c 4|Xingwuying|兴武营城址
+107.0388 31.0241 n 4|Feng Huan Que|冯焕阙
+107.0414 31.0227 n 4|West Zhaojia Village Unnamed Que|赵家村西无铭阙
+107.0423 22.2483 t 3|Rock Paintings of Hua Mountain|花山岩画
+107.0446 31.0223 n 4|East Zhaojia Village Unnamed Que|赵家村东无铭阙
+107.0641 31.0032 c 4|Chengba|城坝
+107.1170 34.3346 x 4|Rujiazhuang|茹家庄
+107.1354 38.0868 n 4|Tang Tombs of Yinziliang|窨子梁唐墓
+107.1379 34.4880 x 4|Qiaozhen|桥镇
+107.1450 29.7042 x 4|Shituo|石沱
+107.1541 34.3857 x 4|Beishouling|北首岭
+107.1825 34.3426 n 4|Shigushan Cemetery|石鼓山墓地
+107.1964 29.6750 n 4|Beiyan Tomb Complex|北岩墓群
+107.1984 23.5682 x 4|Baigu and Gaolingpo|百谷和高岭坡
+107.2184 31.9264 t 4|Tongjiang Thousand Buddha Caves|通江千佛岩石窟
+107.2222 35.6609 t 4|Shikong Temple Grottoes|石空寺石窟
+107.2324 34.4689 x 4|Granary Site at Sunjianantou|孙家南头仓储
+107.2348 31.7938 t 4|Bairuxi Grottoes|白乳溪石窟
+107.2716 34.5702 x 4|Xuechi|血池
+107.2924 39.8394 t 4|Alzhai Caves|阿爾寨石窟
+107.3400 33.1977 x 4|Baoshan|宝山
+107.3507 35.3365 t 4|Wangmugong Caves|王母宫石窟
+107.3526 35.3473 t 4|Longxing Temple at Jiangzhou|泾州古城龙兴寺
+107.3659 37.9348 c 4|Zhangjiachang|张家场城址
+107.4486 35.3634 t 4|South Grotto Temple|南石窟寺
+107.4490 34.3548 n 4|Tomb of Duke of Qin at Taigongmiao|太公庙秦公墓
+107.4620 34.5711 x 4|Shuigou|水沟
+107.4887 22.5004 x 4|Hecun|何村
+107.4962 35.1467 x 4|Qiaocun|桥村
+107.5322 35.6110 t 4|North Grotto Temple|北石窟寺
+107.5571 41.6277 n 4|Mazongshan Tombs|马鬃山墓群
+107.5987 35.6878 x 4|Nanzuo|南佐
+107.6003 34.4882 x 4|Fenghuangshan|周公庙
+107.6773 34.2713 x 4|Chengshan Palace|成山宫
+107.6806 35.3674 x 4|Niujiaogou|牛角沟
+107.7142 34.4642 x 4|Zhaojiatai|赵家台
+107.7192 34.3133 x 4|Yangjiacun|杨家村
+107.7272 29.8736 n 4|Huinan Tombs|汇南墓群
+107.7418 32.9720 x 4|Lijiacun|李家村
+107.7502 31.5365 x 4|Luojiaba|罗家坝
+107.7586 23.1023 x 4|Yahuaidong|娅怀洞
+107.7665 28.1206 x 4|Manaoshan Fortification|玛瑙山营盘
+107.7856 34.6792 x 4|Palace of Nine Perfections|隋仁寿宫唐九成宫
+107.8016 33.0077 x 4|Hejiawan|何家湾
+107.8233 34.2809 c 4|Liuxiangcheng|柳巷城
+107.8347 34.6778 t 4|Cishansi Grottoes|慈善寺石窟
+107.8450 29.9992 q 4|Zinc-Smelting Sites in Chongqing|重庆冶锌
+107.8469 34.3361 f 4|Yijiabu|益家堡
+107.8484 30.0103 x 4|Gaojiazhen|高家镇
+107.8487 36.9907 c 4|Tiebiancheng|铁边城
+107.8958 35.1257 x 4|Nianzipo|碾子坡
+107.9171 25.5278 n 4|Sui People Tombs of Qiannan|黔南水族墓群
+107.9488 28.6192 n 4|Wuchuan Daping Tombs|务川大坪墓群
+107.9631 35.4120 x 4|Shijia|石家
+107.9639 35.4157 x 4|Shijia and Yucun|石家及遇村
+107.9639 35.4157 x 4|Yucun|遇村
+107.9923 35.0735 t 4|Dafosi Grottoes|大佛寺石窟
+107.9933 30.2264 n 4|Tudiyan Cemetery|土地岩墓地
+107.9987 24.9236 n 4|Fengtengshan Ancient Tombs|凤腾山古墓群
+108.0180 30.2865 n 4|Dingfang Que and Wuming Que|丁房阙—无铭阙
+108.0180 30.2865 n 4|Dingfang Que|丁房阙
+108.0455 34.8072 n 4|Wuling Temple Pagoda|武陵寺塔
+108.0469 34.1644 x 4|Xiyu|西峪
+108.0587 34.2512 x 4|Ancient "Tai" State|古邰国
+108.1218 34.3211 x 4|Zhengjiapo|郑家坡
+108.1353 30.3622 n 4|Zhuanwaxi|砖瓦溪墓地
+108.2147 34.5692 n 3|Qianling Mausoleum|唐乾陵
+108.3268 37.7087 c 4|Chengchuan|城川城址
+108.3647 30.8292 c 4|Tianshengcheng|天生城
+108.4172 31.1899 c 4|Kaixian|开县故城
+108.4686 22.7259 x 4|Dingsishan|顶蛳山
+108.4935 39.8702 c 4|Horoonqaidam|霍洛柴登城址
+108.5088 31.1431 n 4|Changbang|长塝墓地
+108.5318 36.6438 t 4|Chengtai Grottoes|城台石窟
+108.5433 37.7184 x 4|Xarusgol|萨拉乌苏
+108.5770 34.8850 n 4|Yunling Mausoleum of Han|汉云陵
+108.5976 34.6225 x 4|Zhengguo Canal|郑国渠首
+108.6622 24.5047 t 4|Huixianshan Cliff Inscriptions|会仙山摩崖石刻
+108.6827 34.2576 x 4|Remains of Shahe Ancient Bridge|沙河古桥
+108.7042 30.9211 n 4|Fengxiangbei|风箱背汉墓
+108.7061 34.2683 x 4|Dongmafang|东马坊
+108.7120 34.4500 n 4|Tomb of Zhaorong Shangguan|唐昭容上官氏墓
+108.7587 23.4541 c 4|Zhicheng|智城城址
+108.7912 30.9439 n 4|Matuo|马沱墓地
+108.7986 34.4653 n 4|Shunling Mausoleum|唐顺陵
+108.8009 41.1430 c 4|Woyezhen|沃野镇故城
+108.8251 34.8263 x 4|Duiyu Palace|祋祤宫
+108.8522 34.2414 x 4|Yuhuazhai|鱼化寨
+108.8619 32.7116 x 4|Liujiaying|刘家营
+108.8693 34.3544 x 4|Zhongweiqiao|中渭桥
+108.8743 35.8975 t 4|Shihong Temple Grottoes|石泓寺石窟
+108.8873 34.4226 n 4|Xingning Mausoleum|興寧陵
+108.9015 35.3368 x 4|Yuhua Palace|玉华宫
+108.9316 35.6681 t 4|Wan'an Temple Grottoes|万安禅院石窟
+108.9454 34.2027 x 4|Huanqiu|圜丘
+108.9774 34.7690 n 4|Yongkang Mausoleum|永康陵
+109.0185 34.4695 x 4|Yangguanzhai|杨官寨
+109.0203 19.0952 x 4|Xinchongdong|信冲洞
+109.0302 34.2145 n 4|Matengkong North Tombs|马腾空北墓葬群
+109.0661 34.3071 x 4|Baqiao|灞桥
+109.0679 35.4585 t 4|Grottoes of Yijun|宜君石窟群
+109.1117 34.4356 x 4|Dongweiqiao|东渭桥
+109.1360 34.2581 x 4|Laoniupo|老牛坡
+109.1666 34.3339 n 4|East Mausoleum of Qin|秦东陵
+109.1781 21.6673 x 4|Caoxiecun|草鞋村
+109.1864 21.6459 n 4|Hepu Han Tombs|合浦汉墓群
+109.1996 41.5904 c 4|Xin Hure|新忽热古城址
+109.2074 34.3653 x 4|Huaqing Palace|华清宫
+109.2079 34.3807 x 3|Jiangzhai|姜寨
+109.2155 27.5313 q 4|Wanshan Mercury Mine|万山汞矿
+109.2630 21.7498 c 4|Dalang ancient city|大浪古城
+109.2659 28.7746 n 4|Liye Daban Site and Tombs|里耶大板遗址与墓群
+109.2785 28.7802 c 4|Weijiazhai|魏家寨古城
+109.2824 38.2058 c 4|Dailaicheng|代来城城址
+109.3073 34.7348 n 4|Yongling Mausoleum|永陵
+109.3133 34.6425 c 3|Yueyang (Qin)|栎阳城
+109.3259 35.6917 n 4|Shijiahe Cemetery|黄陵史家河战国墓地
+109.3452 19.7453 c 4|Ancient City of Danzhou|儋州故城
+109.3461 34.2436 x 4|Chenjiawo|陈家窝
+109.3646 27.9133 f 4|Old Fortress in Fenghuang|凤凰古城堡
+109.3736 34.5839 x 4|Kangjia|康家
+109.4075 24.2819 x 4|Liyuzui|鲤鱼嘴
+109.4168 35.1917 n 4|Yongyuan Mausoleum|永垣陵
+109.4278 24.2136 x 4|Bailiandong|白莲洞
+109.4553 29.5561 t 4|Xianfo Temple Grottoes|仙佛寺石窟
+109.4686 34.9829 n 4|Qiao Mausoleum|唐橋陵
+109.4741 36.6804 x 4|Lushanmao|芦山峁
+109.4889 34.1850 x 4|Lantian Man|蓝田猿人
+109.4941 34.1835 x 4|Gongwangling|公王岭
+109.5209 34.9745 n 4|Hui Mausoleum of Tang|唐惠陵
+109.5279 37.1734 t 4|Zhongshan Grottoes|钟山石窟
+109.5382 30.2559 c 4|Shizhou|施州城址
+109.5481 18.3306 x 4|Luobidong|落笔洞
+109.5652 21.9283 c 4|Ancient City of Yuezhou|越州故城
+109.5688 31.0456 c 4|Baidicheng|白帝城
+109.5781 31.0372 t 4|Cliff Inscriptions at Yutang Gorge|瞿塘峡摩崖石刻
+109.6000 27.9525 c 4|Ancient City of Fenghuang|凤凰古城
+109.6349 30.8452 x 4|Yumidong|玉米洞
+109.6655 28.7377 c 4|Sifangcheng|四方城
+109.6658 30.8631 x 4|Longgupo Cave|龙骨坡
+109.6692 35.0344 n 4|Eighteen Tombs of the Tang Dynasty|唐十八陵
+109.6882 35.1344 x 4|Xiahexi|下河西
+109.6917 35.3711 n 4|Cang Jie Temple and Tomb|仓颉墓与庙
+109.7111 34.4900 x 4|Nansha|南沙
+109.7306 34.8667 x 4|Tianshuigou|甜水沟
+109.7634 38.3451 n 4|Han Tombs at Zoumaliang|走马梁汉墓群
+109.7736 18.3969 n 4|Tengqiao Tombs|藤桥墓群
+109.7751 40.5390 n 4|Zhaowan Tombs|召湾墓群
+109.7783 25.1722 t 4|Baishouyan Stone Inscriptions|百寿岩石刻
+109.8066 40.5684 x 4|Yanjialiang|燕家梁
+109.8183 27.1972 n 4|Qiancheng Chu-Han Tomb|黔城楚汉墓
+109.8186 40.5802 c 4|Machi|麻池城址
+109.8186 40.5802 n 4|Machi City Ruins and Zhaowan Tombs|麻池城址和召湾墓群
+109.8204 37.9659 c 4|Yinzhou|银州故城
+109.8232 35.0886 x 4|Chengyi Canal-Granary|徵邑漕仓
+109.8435 28.9878 x 4|Bu'ermen|不二门
+109.8509 35.3631 x 4|Liujiawa|刘家洼
+109.8808 35.3769 x 4|Liangzhou|良周
+109.8919 31.0725 n 4|Jiangdongzui|江东嘴墓地
+109.8960 35.5619 x 4|Yangjiafenshan|杨家坟山
+109.8989 33.8603 n 4|Shangluo Cliff Tombs|商洛崖墓群
+109.8994 31.1434 x 4|Pipazhou|琵琶洲
+109.9353 29.0158 c 4|Laosicheng|老司城
+109.9387 34.5393 x 4|Hengzhen|横阵
+109.9398 27.4278 n 4|Tianguotian|天锅田墓地
+109.9642 33.8474 x 4|Donglongshan|东龙山
+109.9860 33.8336 x 4|Zijing|紫荆
+110.0113 18.4503 x 4|Qiaoshan|桥山
+110.0388 33.1402 c 4|Shangjin|上津古城
+110.0729 34.5574 f 4|Great Wall of Wei|魏长城
+110.0747 30.6538 x 4|Jianshi Man|建始直立人
+110.0869 39.4155 x 4|Baiabao|白敖包
+110.0943 28.9829 c 4|Yangfeng|羊峰古城
+110.1390 41.2115 c 4|Bailingnao'er|白灵淖尔城址
+110.1569 27.3625 x 4|Gaomiao|高庙
+110.1598 34.1265 x 4|Huashilang|花石浪
+110.1618 34.6071 x 4|Jingshi Granary|京师仓
+110.1817 37.7485 n 4|Wohuwan cemetery|卧虎湾墓地
+110.1894 25.2084 x 4|Dayan|大岩
+110.1979 40.5671 x 4|Ashan|阿善
+110.2126 41.1195 f 4|Guyang Qin Great Wall|固阳秦长城
+110.2179 33.1271 x 4|Huanglongdong|黄龙洞
+110.2739 34.6063 c 4|Ancient Tongguan|潼关故城
+110.2742 34.5753 f 4|Remains of Shi'erliancheng Beacons|十二连城烽火台
+110.2778 25.2156 x 3|Zengpiyan|甑皮岩
+110.2846 34.6688 x 4|Kehe|匼河
+110.2948 25.2859 t 4|Stone inscriptions in Duxiu Hill|独秀峰摩崖石刻
+110.3001 34.6963 x 3|Xihoudu|西侯度
+110.3015 25.2746 t 4|Stone Inscriptions of Guilin|桂林石刻
+110.3149 19.7039 c 4|Ancient City Ding'an|定安故城
+110.3162 34.6217 x 4|Xiwangcun|西王村
+110.3169 39.6081 x 4|Zhukaigou|朱开沟
+110.3181 38.1131 x 4|Shiluoluoshan|石摞摞山
+110.3459 25.2016 x 4|Fuziyan|父子岩
+110.3889 32.8583 n 4|Qiaojiayuan|乔家院墓地
+110.4155 37.0744 c 4|Lijiaya|李家崖城址
+110.4226 19.9181 c 4|Zhuyaling|珠崖岭城址
+110.4395 36.1579 x 4|Longwangchan|龙王辿
+110.4742 25.5796 c 4|Qin Cities|秦城
+110.4750 38.9450 c 4|Ancient City of Linzhou|麟州故城
+110.4835 41.9630 c 4|Aolunsumu|敖伦苏木城
+110.4955 35.5132 n 4|Liangdai cemetery|梁带村芮国墓地
+110.5142 36.0242 x 4|Shizitan|柿子滩
+110.5207 34.9493 c 4|Jieliang|解梁古城
+110.5260 32.9945 x 4|Bailongdong|白龙洞
+110.5413 34.6090 x 4|Dongzhuang|东庄
+110.5846 32.8339 x 4|Xuetangliangzi|学堂梁子
+110.6074 35.0172 x 4|Chengcun|程村
+110.6401 32.7990 x 4|Dianzihe|店子河
+110.6560 34.5227 x 4|Beiyangping|北阳平
+110.6876 34.7211 c 4|Ancient Weicheng|古魏城
+110.6976 32.0590 x 4|Qilihe|七里河
+110.6982 26.0837 x 4|Xiaojin|晓锦
+110.6997 41.3612 c 4|Shuangyu|双玉古城
+110.7689 35.5324 n 4|Shanwang Cemetery|山王墓地
+110.7879 35.0652 c 4|Yishi|猗氏故城
+110.8307 34.7845 x 4|Potou|坡头
+110.8877 32.8159 x 4|Liuwan|刘湾
+110.8911 35.9943 t 4|Qianfodong Grottoes, Yingli|营里千佛洞石窟
+110.8944 38.5087 x 4|Bicun|碧村
+110.9414 35.5631 c 4|Yubicheng|玉壁城
+110.9654 36.7582 t 4|Qilijiaoqianfodong Grottoes|七里脚千佛洞石窟
+111.0535 40.2622 c 4|Shi'erliancheng|十二连城城址
+111.0697 30.2701 x 4|Changyang Man|长阳人
+111.0761 30.8425 n 4|Huangling Temple|黄陵庙
+111.0778 32.5081 x 4|Yuxu Palace|玉虚宫
+111.0840 36.8689 t 4|Qianfodong Grottoes, Shanshenyu|山神峪千佛洞石窟
+111.0883 41.7520 f 4|Andabaozi|安答堡子城址
+111.1131 37.5070 n 4|Mamaozhuang Tombs|马茂庄墓群
+111.1202 34.7884 c 4|Xiayangcheng|下阳城
+111.1423 32.6512 n 4|Niu Chang Tombs|牛场墓群
+111.1532 29.4312 n 4|Qilonggang Ancient Tombs|骑龙岗古墓群
+111.1568 34.7719 x 4|Miaodigou|庙底沟
+111.1571 32.5749 n 4|Lianhuachi|莲花池墓地
+111.1649 33.0070 x 4|Meipu Man|梅铺猿人
+111.1732 35.6830 n 4|Fengguzhuang Cemetery|冯古庄墓地
+111.1743 35.1842 c 4|Yuwangcheng|禹王城
+111.1927 41.3253 c 4|Kulu|圐圙古城
+111.2053 34.7874 n 4|Guo Tombs|三门峡虢国墓地
+111.2113 34.9747 c 4|Ancient City Yu State|虞国古城
+111.2166 37.7306 c 4|Nancun|南村城址
+111.2247 35.2140 x 4|Xiyincun|西阴村
+111.2403 29.6599 x 4|Zaoshi|皂市
+111.2900 35.2512 n 4|Cuijiahe Tombs|崔家河墓群
+111.2931 21.5624 n 4|Lady Xian's Grave|隋谯国夫人冼氏墓
+111.3098 35.2550 x 4|Dongxiafeng|东下冯
+111.3403 35.6062 x 4|Houmajing|侯马晋国
+111.4158 35.8356 x 4|Dingcun|丁村
+111.4296 32.9516 x 4|Xiawanggang|下王岗
+111.4324 39.9032 x 4|Zhaizigedan|寨子圪旦
+111.4409 39.9322 x 4|Chahekou|岔河口
+111.4525 33.3088 x 4|Laofengang|老坟岗
+111.4717 35.4860 x 4|Zhoujiazhuang|周家庄
+111.4737 25.3136 x 4|Guizailing|鬼崽岭
+111.4761 25.5816 x 3|Yuchanyan|玉蟾岩
+111.4900 28.9607 c 4|Cailingcheng|采菱城
+111.4979 35.9017 n 4|Taosibei Cemetery|陶寺北墓地
+111.5112 29.6678 x 4|Shanlonggang|杉龙岗
+111.5132 32.7342 n 4|Gejiagou cemetery|葛家沟墓地
+111.5199 31.2913 c 4|Nanxiangcheng|南襄城
+111.5207 42.0259 c 4|Shajing ancient city|砂井路总管府故城
+111.5223 42.0298 c 4|Shajinglu Zongguanfu|砂井路总管府故城
+111.5310 41.6685 c 4|Ancient City of Jingzhou Circuit|净州路故城
+111.5314 29.6800 c 4|Shenmingcheng|申鸣城
+111.5628 35.7357 x 4|Tianma-Qucun|曲村—天马
+111.5836 35.6961 n 4|Yangshe Cemetery|羊舌墓地
+111.5953 29.7086 n 4|Chu State Tombs at Jiuli|九里楚墓群
+111.6093 26.2084 t 4|Chaoyangyan Stone Inscriptions|朝阳岩石刻
+111.6103 26.1161 t 4|Danyan Stone Inscriptions|淡岩石刻
+111.6224 29.6667 x 4|Sunjiagang|孙家岗
+111.6598 33.7789 x 4|Qiliping|七里坪
+111.6600 24.3281 c 4|Linhe Old|临贺故城
+111.6737 29.6852 x 4|Pengtoushan|彭头山
+111.6868 35.7549 c 4|Weigou-Beishoucheng|苇沟—北寿城
+111.6906 22.8474 x 4|Modaoshan|磨刀山
+111.6963 33.7986 x 4|Sunjiadong|孙家洞
+111.7174 38.0266 c 4|Loufan|娄烦古城
+111.7237 22.7184 t 4|Longkanyan Cliff Inscriptions|龙龛岩摩崖石刻
+111.7383 32.2644 n 4|Bawangfen Tombs|霸王坟墓群
+111.7395 29.5861 x 4|Jigongdang|鸡公垱
+111.7491 37.2215 n 4|Donglongguan Tombs|东龙观墓群
+111.7494 35.6826 c 4|Nanliang|南梁古城
+111.7504 34.8244 x 4|Buzhaozhai|不召寨
+111.7719 40.4635 c 4|Tuchengzi|土城子古城
+111.7732 34.3902 x 4|Suyang|苏羊
+111.7808 29.7331 c 4|Jijiaocheng|鸡叫城
+111.7816 35.7458 x 4|Dahekou|大河口
+111.7842 29.6974 x 4|Shiligang|十里岗
+111.7872 29.7143 x 4|Dingjiagang|丁家岗
+111.7891 27.2497 c 4|Zhaoyang_Marquis_City_Site|昭阳侯城
+111.8170 29.6703 x 4|Youzhougang|优周岗
+111.8226 29.7744 x 4|Sanyuangong|三元宫
+111.8299 30.5056 x 4|Guanmiaoshan|关庙山
+111.8421 26.5681 t 4|Wuxi Cliff Inscriptions|浯溪摩崖石刻
+111.8469 29.7574 x 3|Bashidang|八十垱
+111.8507 34.7344 c 4|Ancient City of Xin'an|新安故城
+111.8533 29.0985 c 4|Han Dynasty Suoxian|索县汉代城址
+111.8670 38.2354 t 4|Jingju Temple Grottoes|静居寺石窟
+111.8697 29.6027 x 4|Huzhaoshan|虎爪山
+111.8714 22.3525 x 4|Dushizai|独石仔洞穴
+111.8901 40.8258 c 4|Fengzhou|丰州故城
+111.8976 29.9393 x 4|Guihuashu|桂花树
+111.9104 36.8987 x 4|Jingjie|旌介
+111.9162 30.5357 c 4|Jijiahu|季家湖城址
+111.9473 22.5753 q 4|Shiwang Coin Manufacturing|石望铸钱
+111.9706 34.7081 t 4|Hongqingsi Grottoes|鸿庆寺石窟
+111.9795 25.8409 n 4|Marquis of Chongling's|舂陵侯城
+111.9821 29.9318 c 4|Jimingcheng|鸡鸣城
+111.9864 32.2476 x 4|Fenghuangju|凤凰咀
+111.9892 25.3349 x 4|Shun Temple|舜帝庙
+111.9958 30.6825 x 4|Mopanshan|磨盘山
+112.0216 30.5146 c 4|Yinxiangcheng|阴湘城
+112.0331 25.5194 c 4|Lingdao|泠道故城
+112.0545 31.7184 n 4|Anleyan Tombs|安乐堰墓群
+112.0766 40.2353 n 4|Horinger Eastern Han Painted Tombs|和林格尔东汉壁画墓
+112.0775 30.4395 n 4|Balingshan Tombs|八岭山古墓群
+112.1063 28.1560 x 3|Tanheli|炭河里
+112.1324 32.6911 x 4|Baligang|八里岗
+112.1348 34.1833 x 4|Qiaobeicun|桥北村
+112.1503 29.4792 c 4|Huachenggang|划城岗
+112.1513 37.9083 x 4|Gujiao|古交
+112.1583 30.5375 n 4|Mashan Tombs|马山墓群
+112.1646 29.6108 x 4|Tangjiagang|汤家岗
+112.1843 30.5179 n 4|Jishan Chu Tombs|纪山楚墓群
+112.1851 31.6749 x 4|Guojiagang|郭家岗
+112.1903 30.4057 c 4|Jinancheng of Chu|楚纪南故城
+112.2035 38.8629 x 4|Fenyang Palace|汾阳宫
+112.2100 30.3503 c 4|Ancient City of Jingzhou|荆州古城
+112.2147 30.3935 x 4|Jigongshan|鸡公山
+112.2168 31.1692 x 4|Longwangshan|龙王山
+112.2194 34.3650 n 4|Xuyang Cemetery|徐阳墓地
+112.2274 30.3782 c 4|Yingcheng|郢城
+112.2341 30.6841 x 4|Majiayuan|马家垸
+112.2386 30.3741 n 4|Hujia Caochang cemetery|胡家草场墓地
+112.2748 28.7599 x 4|Malanzui|马栏嘴
+112.2886 32.8427 x 4|Taizigang|太子岗
+112.3037 31.6510 c 4|Chuhuangcheng|楚皇城城址
+112.3257 34.6941 x 4|Wangwan|王湾
+112.3479 39.4048 x 4|Zhiyu|峙峪
+112.3572 28.5918 c 4|Ancient City of Yiyang|益阳故城
+112.3787 37.7372 t 3|Tianlongshan Grottoes|天龙山石窟
+112.4023 29.3408 x 4|Tujiatai|涂家台
+112.4093 30.5889 c 4|Chenghe|城河
+112.4143 37.3049 x 4|Liangcun|梁村
+112.4271 37.7375 t 4|Tongzi Temple|童子寺
+112.4297 37.7321 t 4|Longshan Grotto|龙山石窟
+112.4371 34.6746 c 4|Wangcheng of Eastern Zhou Dynasty|东周王城
+112.4404 34.6022 n 4|Tomb of Cao Lian|曹连石棺墓
+112.4457 34.3961 x 4|Tumen|土门
+112.4526 34.6821 c 4|Luoyang City Tiantang|洛阳城天堂
+112.4539 23.0517 c 4|City Walls of Zhaoqing|肇庆古城墙
+112.4697 34.5556 t 3|Longmen Grottoes|龙门石窟
+112.4922 34.7132 c 4|Huiluo Granary|回洛仓城
+112.5220 29.6759 x 4|Zoumaling|走马岭
+112.5398 33.0138 q 4|Wafangzhuang Iron Works|瓦房庄冶铁
+112.5425 34.9464 t 4|Wanfoshan Grottoes|万佛山石窟
+112.5621 40.6023 x 4|Daihai|岱海
+112.5828 34.7753 n 4|Mangshan Tombs|邙山陵墓群
+112.5950 26.5960 q 4|Shuikoushan Lead-zinc Mining|水口山铅锌矿冶
+112.6082 37.8377 n 4|Wangjiafeng Tombs|王家峰墓群
+112.6114 35.0401 c 4|Capital of the Zhi State|轵国故城
+112.6152 33.0851 x 4|Huangshan|黄山
+112.6363 25.7073 q 4|Tongmuling Mining|桐木岭矿冶
+112.6509 34.5238 t 4|Shuiquan Grottoes|水泉石窟
+112.6588 34.1592 x 4|Lilou|李楼
+112.6690 26.9076 n 4|Jiangjiashan Tombs|蒋家山墓葬
+112.6740 25.3252 c 4|Dutou|渡头古城
+112.6903 33.4733 x 4|Xinghuashan and Xiaokongshan|杏花山南召猿人
+112.6953 36.7433 t 4|Nannieshui Stone Inscriptions|南涅水石刻
+112.7067 29.5128 x 4|Chegushan|车轱山
+112.7294 27.2466 t 4|Nanyue Cliff Inscriptions|南岳摩崖石刻
+112.7561 34.5910 c 4|Capital of the Liu State|刘国故城
+112.7605 30.2356 x 4|Longwan|龙湾
+112.7745 39.2299 n 4|Guangwu Han Tombs|广武汉墓群
+112.8127 34.4058 x 4|Nanwa|南洼
+112.8261 34.1750 x 4|Meishan|煤山
+112.8431 37.8189 n 4|Shitie Tombs|什贴墓群
+112.8431 31.9912 n 4|Jiuliandun Tombs|九连墩墓群
+112.8434 22.9562 x 4|Guye Midden|古椰贝丘
+112.8514 34.5903 c 4|Capital of the Hua State|滑国故城
+112.8527 41.5666 c 4|Kelimeng|克里孟城址
+112.9012 30.8326 x 4|Qujialing|屈家嶺
+112.9026 33.7335 q 4|Wangchenggang Iron Works|望城岗冶铁
+112.9135 35.1785 c 4|Capital of the Yu State|邘国故城
+112.9201 34.7034 x 4|Shaochai|稍柴
+112.9230 38.4813 x 4|Xihetou Tunnel Warfare|西河头地道战
+112.9333 32.2697 x 4|Diaolongbei|雕龙碑
+112.9589 35.9250 t 4|Yangtoushan Grottoes|羊头山石窟
+112.9673 34.1143 x 4|Yancun|阎村
+112.9770 34.4930 n 4|Shaoshi Que|少室阙
+112.9804 22.9238 q 4|Mount Xiqiao Quarry|西樵山采石场
+112.9877 33.2244 x 4|Baliqiao|八里桥
+113.0104 34.4619 t 4|Altar of Empress Wu Zetian|大周封祀坛
+113.0112 34.4612 t 4|Dazhou Fengsitan Yizhi|大周封祀坛
+113.0239 34.8133 t 4|Gongxian Grottoes|巩县石窟
+113.0266 33.8382 x 4|Xiaolizhuang|小李庄
+113.0359 34.6158 q 4|Tieshenggou Iron Works|铁生沟冶铁
+113.0413 34.4742 n 4|Qimu Que|启母阙
+113.0414 34.6195 q 4|Tieshenggou|铁生沟冶铁
+113.0448 25.8131 t 4|Suxianling Cliff Inscriptions|苏仙岭摩崖石刻群
+113.0575 28.8400 c 4|Luoziguocheng|罗子国城
+113.0678 34.4519 n 4|Taishi Que|太室阙
+113.0703 34.8035 x 4|Huadizui|花地嘴
+113.0948 35.0406 f 4|Xubu|徐堡古城址
+113.1154 33.6209 x 4|Yangnan|鲁山杨南
+113.1222 40.1097 t 3|Yungang Grottoes|雲岡石窟
+113.1250 33.7736 n 4|Ying Tombs|应国墓地
+113.1267 34.9444 n 4|Nanzhangqiang Cemetery|南张羌墓地
+113.1287 34.3984 c 4|Wangchenggang|王城岗
+113.1391 34.4103 c 4|Yangcheng|阳城
+113.1449 33.5320 x 4|Wenji|文集
+113.1465 34.4153 c 4|Wangchenggang and Yangcheng|王城岗及阳城
+113.1525 26.0715 t 4|Shilangtan Cliff Inscriptions|侍郎坦摩崖石刻群
+113.1852 35.1955 c 4|Fucheng|府城
+113.2011 23.2036 x 4|Shimen Tanquan|石门贪泉
+113.2049 31.7509 x 4|Anju|安居
+113.2253 27.7095 x 4|Moshan|磨山
+113.2321 35.4902 t 4|Tashuihe|塔水河
+113.2347 34.8573 n 4|Han Tombs at Changcun|苌村汉墓
+113.2387 21.8953 x 4|Baojingwan|宝镜湾
+113.2511 33.8497 c 4|Fucheng|父城
+113.2543 23.1252 c 4|west gate of Guangzhou City Wall|西门瓮城
+113.2625 33.3914 c 4|Bao'an|保安古城
+113.2712 35.2439 c 4|Shanyang|山陽故城
+113.2728 29.5843 x 4|Tonggushan|铜鼓山
+113.2729 29.5920 x 4|Dajitou|大矶头
+113.2843 33.4916 c 4|Yeyi|叶邑故城
+113.2867 34.5131 n 3|Dahuting|打虎亭汉墓
+113.3036 34.3389 n 4|Later Han Mausoleums|后汉皇陵
+113.3038 40.0647 c 4|Pingcheng|平城
+113.3087 31.3284 n 4|Sujialong Tombs|苏家垄墓群
+113.3158 34.8200 x 4|Xishicun|西史村
+113.3240 34.6453 x 4|Zhijidong|织机洞
+113.3379 40.0714 n 4|Shaling Tombs|沙岭墓群
+113.3435 34.9478 x 4|Qinwangzhai|秦王寨
+113.3444 31.7308 n 4|Leigudun Tombs|擂鼓墩古墓群
+113.3549 40.7555 x 4|Miaozigou|庙子沟
+113.3698 36.5057 n 4|Western Zhou Tombs at Lihou|西周黎侯墓群
+113.3710 30.9138 x 4|Taojiahu|陶家湖
+113.3736 22.5267 c 4|Xiangshan City Wall|铁城东门城墙
+113.3760 34.8574 x 4|Guanzhuang|官庄
+113.3772 31.7440 n 4|Zhoujiazhai|周家寨墓地
+113.3779 23.0507 n 4|Southern Han Mausoleums Museum|南汉二陵博物馆
+113.3891 31.7239 n 4|Yidigang Tombs|义地岗墓群
+113.4033 34.1906 x 4|Wadian|瓦店
+113.4278 34.0978 n 4|Zizioshu Yang cemetery|酸枣树杨墓地
+113.4305 34.8329 x 4|Niangniangzhai|娘娘寨
+113.4344 33.7313 c 4|Puchengdian|蒲城店
+113.4349 34.1014 n 4|Cui Zhang cemetery|崔张墓地
+113.4352 34.7212 c 4|Ancient City of Jing|京城古城址
+113.4542 33.2789 q 4|Iron Works in Wugang|舞钢冶铁
+113.4547 31.7435 x 4|Miaotaizi|庙台子
+113.4595 27.2297 n 4|Wangling Tombs|网岭墓群
+113.4701 34.7856 x 3|Guandimiao|關帝廟
+113.4819 34.8409 c 4|Dashigu|大师姑城址
+113.4942 34.6994 n 4|Luzhuang cemetery|荥阳鲁庄墓地
+113.5126 36.6711 t 4|Qianfodong Grottoes, Quli|曲里千佛洞石窟
+113.5240 34.5653 x 4|Lijiagou|李家沟
+113.5275 34.8766 q 4|Ancient City of Xingyang|古荥冶铁
+113.5307 34.8748 c 4|Ancient Xingyang|荥阳故城
+113.5312 34.9103 x 4|Xishan|西山
+113.5366 30.9130 x 4|Menbanwan|门板湾
+113.5417 32.6229 q 4|Xiahewan Iron Works|下河湾冶铁
+113.5434 34.8542 x 4|Houzhuangwang|后庄王
+113.5474 35.0816 x 4|Shangcun|商村
+113.5537 26.7955 n 4|Ancient City Wall of Chaling|茶陵城墙
+113.5562 34.4423 x 3|Xinzhai|新砦
+113.5580 34.8530 x 4|Xiaoshuangqiao|小双桥
+113.5714 34.6324 x 4|Laonainaimiao|老奶奶庙
+113.5792 24.6731 x 4|Shixia|石峡
+113.5960 34.5354 x 4|Quliang|曲梁
+113.6133 33.6004 t 4|Agangsi|阿岗寺
+113.6172 36.6433 t 4|Nüwa Palace|娲皇宫及石刻
+113.6189 37.5243 t 4|Shima Temple Grottoes|石马寺石窟
+113.6191 29.8847 t 4|Chibi Cliff Inscriptions|赤壁摩崖石刻
+113.6408 34.4319 x 4|Renhezhai|人和寨
+113.6436 22.4056 x 4|Dong'ao Bay Dune|东澳湾沙丘
+113.6485 34.4367 x 4|Peiligang|裴李岗
+113.6503 34.4656 c 4|Guchengzhai|古城寨城址
+113.6683 33.2527 q 4|Jiudian Iron Works|酒店冶铁
+113.6797 34.0690 x 4|Xuchang Man in Lingjing|灵井“许昌人”
+113.6804 37.8487 t 4|Kaihe Temple Grottoes|开河寺石窟
+113.6822 34.1614 x 4|Shigu|石固
+113.6882 34.3051 x 4|Tanghu|唐户
+113.6940 34.8437 x 4|Dahecun|大河村
+113.7001 34.5641 n 4|Shunling Mausoleum (Later Zhou)|后周顺陵
+113.7124 34.5613 c 4|Ancient City of Huayang|华阳故城
+113.7167 29.6157 c 4|Xindiantucheng|新店土城
+113.7178 22.8234 x 4|Cuntou Site, Dongguan|东莞村头
+113.7223 34.4123 c 4|Capital of Kingdom Zheng and Han|郑韩故城
+113.7224 34.4511 x 4|Wangjinglou|望京楼
+113.7234 29.4126 n 4|Longjiaoshan Cairn Tombs|龙窖山堆石墓群
+113.7238 34.7141 x 4|Shanggangyang|尚岗杨
+113.7303 34.3692 n 4|Gaolou Zhou Dynasty cemetery|新郑郜楼两周墓地
+113.7344 23.0298 x 4|Haogang Midden|蚝岗贝丘
+113.7445 34.7801 t 4|Jibocheng|祭伯城
+113.7570 33.3939 x 4|Dongqiao|董桥
+113.8053 35.4564 c 4|Gongcheng|共城城址
+113.8085 35.4548 x 4|Liulige|琉璃阁
+113.8228 35.4495 n 4|Gucun|固村墓群
+113.8333 35.4246 x 4|Archeological Mengzhuang|孟庄
+113.8958 30.9809 x 4|Yejiamiao|叶家庙
+113.9078 33.0326 t 4|Yangtaisi|杨台寺
+113.9272 33.8721 n 4|Luohe Guxiang cemetery|漯河固厢墓地
+113.9419 40.1179 n 4|Guchengbao Tombs|古城堡墓群
+113.9638 41.2526 c 4|Tuchengzi|土城子城址
+113.9653 36.6462 c 4|Guzhen|固镇古城
+113.9693 35.5554 t 4|Xiangquan Temple Grottoes|香泉寺石窟
+113.9726 31.2795 c 4|Caodianfangcheng|草店坊城
+113.9800 36.6703 t 4|Fahuadong Grottoes|法华洞石窟
+113.9866 36.8861 t 4|Changuo Temple|禅果寺
+114.0193 33.9894 c 4|Xudu|汉魏许都故城
+114.0321 33.6000 x 4|Haojiatai|郝家台
+114.0485 32.3624 c 4|Chengyang|城阳城址
+114.0644 34.0345 x 4|Xuyouzhai|许由寨
+114.0731 36.0422 t 4|Lingquan Temple Grottoes|灵泉寺石窟
+114.0768 34.0445 x 4|Liuzhuang|刘庄
+114.0862 40.3459 n 4|Shaliangpo Tombs|沙梁坡墓群
+114.1064 36.0392 t 4|Xiaonanhai Grottoes|小南海石窟
+114.1180 36.5756 x 4|Cishan|磁山
+114.1266 35.2890 c 4|Shamen|沙门城址
+114.1498 36.6205 x 4|Dongwannian|东万年
+114.1549 36.5335 t 3|Xiangtangshan Caves|响堂山石窟
+114.1600 22.3381 n 3|Lei Cheng Uk Han Tomb Museum|李鄭屋漢墓博物館
+114.1783 34.1858 c 4|Capital of the Cai State|鄢国故城
+114.1898 36.6521 x 4|Dongdahe|东大河
+114.1945 35.6186 c 4|Capital of the Wey State|卫国故城
+114.1972 38.3283 c 4|Capital of the Zhongshan Kingdom|中山古城
+114.2012 36.5332 t 4|Shuiyusi Grottoes|水浴寺石窟
+114.2361 35.7619 x 4|Xincun Site, Xunxian|浚县辛村
+114.2370 41.5501 c 4|Xitucheng|西土城
+114.2481 33.2749 c 4|Capital of the Cai State|蔡国故城
+114.2541 38.3560 n 4|Gangbei cemetery|岗北墓地
+114.2554 35.7627 x 4|Hebiliuzhuang|鹤壁刘庄
+114.2617 29.8879 c 4|Sunguohu|孙郭胡城址
+114.2676 22.2803 x 4|Fat Tau Chau Custom Station|佛頭洲稅關
+114.2701 36.2622 x 4|Xiaqiyuan|下七垣
+114.2709 35.7382 x 4|Dalaidian|大赉店
+114.2818 34.5953 c 4|Ancient City "Qifeng"|启封故城
+114.3108 36.2311 n 4|Gu'an Cemetery|固岸墓地
+114.3250 36.2667 x 4|Nanying|磁县南营
+114.3278 37.8803 t 4|Fenglongshan Grottoes|封龙山石窟
+114.3353 36.2793 c 4|Jiangwucheng|讲武城
+114.3493 35.9553 c 4|Youli|羑里城
+114.3696 36.5076 c 4|Nanchengcun|南城村
+114.3724 37.6603 x 4|Wanpoding|万坡顶
+114.3942 32.6062 n 4|Zhengyang Stone Que|正阳石阙
+114.4005 36.6307 n 4|Lincun Tombs|林村墓群
+114.4083 36.5453 n 4|Beizhangzhuang Tombs|北张庄墓群
+114.4087 36.6245 x 4|Jiangou|涧沟
+114.4175 37.0439 x 4|Dongxianxian|东先贤
+114.4185 36.7075 n 4|Mausoleums of the Zhao Kings|赵王陵
+114.4228 33.5193 c 4|Ancient City of Yangcheng|阳城故城
+114.4272 32.7878 t 4|Tiantangsi|天堂寺
+114.4281 36.7891 t 4|Zhushan Stone Inscriptions|朱山石刻
+114.4317 35.9399 x 4|Baiying|白营
+114.4328 36.8011 x 4|Shibeikou|石北口
+114.4333 32.7567 x 4|Runlou|闰楼
+114.4357 36.5727 c 4|Handan, Zhao|赵邯郸故城
+114.4397 37.0533 n 4|Xing State Cemetery|邢国墓地
+114.4433 37.8133 c 4|Changshan Jun Gucheng|常山郡故城
+114.4547 37.7176 n 4|Nanbailou Cemetery|南白楼墓地
+114.4744 37.1215 c 4|Luchenggang|鹿城岗城址
+114.4877 33.6018 n 4|Yangshanzhuang cemetery|商水杨单庄墓地
+114.4971 40.6799 n 4|Han Tombs at Beishacheng|北沙城懷安漢墓
+114.4997 39.7607 x 4|Shaizilingluo|筛子绫罗
+114.5209 37.7073 x 4|Xizhangcun|西张村
+114.5396 38.0924 c 4|Dongyuan|东垣古城
+114.5426 37.4557 x 4|Buyaocun|补要村
+114.5541 29.9903 c 4|Ewangcheng|鄂王城城址
+114.5597 32.0122 n 4|Tianhu Cemetery|天湖墓地
+114.5643 35.6681 c 4|Ancient City of Liyang|黎阳故城
+114.5765 33.1448 c 4|Capital of the Shen State|沈国故城
+114.5956 27.3994 n 4|Qifengshan tombs|起凤山汉墓群
+114.6136 42.0894 x 4|Xinglong|兴隆
+114.6347 28.7303 x 4|Shanbei|山背
+114.6369 37.3441 c 4|Bairencheng|柏人城址
+114.6595 39.8173 t 4|Gucheng Temple|故城寺
+114.6639 40.2160 x 3|Nihewan Basin|泥河湾
+114.6697 40.2228 x 4|Donggutuo|东谷坨
+114.6761 39.8838 c 4|Daiwangcheng|代王城
+114.7033 33.0588 t 4|Taizisi|台子寺
+114.7098 38.3812 x 4|Fuxitai|伏羲台
+114.7114 34.5178 x 4|Duangang|段岗
+114.7180 38.0442 x 4|Taixi|台西
+114.7325 38.1078 c 4|Jiumen|九门城址
+114.7618 27.8805 q 4|Fenghuangshan Iron Mine|凤凰山铁矿
+114.7621 35.7308 x 4|Sanyangzhuang|三杨庄
+114.7773 28.1489 x 4|Battle of Shanggao|上高会战
+114.7884 39.9236 f 4|Sanguan|三关
+114.8049 32.8842 n 4|Ancient City "Geling"|葛陵故城
+114.8170 43.2953 n 4|Enge'er River Tombs|恩格尔河墓群
+114.8436 33.4404 c 4|Nandun|南顿故城
+114.8717 33.2266 x 4|Hougaolaojia|后高老家
+114.8719 26.7769 c 4|Baikou|白口城址
+114.8879 30.4052 c 4|Wuwangcheng|吴王城
+114.8906 34.5270 x 4|Lutaigang|鹿台岗
+114.9143 33.6916 n 4|Shuangzhong Site, Huaiyang|淮阳双冢
+114.9236 33.7081 c 4|Pingliangtai|平粮台古城
+114.9323 40.0284 x 4|Zhuangke|庄窠
+114.9417 39.9480 x 4|Dongpo|东坡
+114.9931 41.5889 c 4|Jiuliancheng|九连城
+114.9942 32.1606 c 4|Capital of the Huang State|黄国故城
+114.9959 35.7010 x 3|Xishuipo|西水坡
+115.0237 40.6386 n 4|Xiabali Tombs|下八里墓群
+115.0300 38.8146 x 4|Beifangshui|北放水
+115.0303 35.7522 c 4|Qicheng|戚城
+115.0492 36.1562 x 4|Shiguan|史官
+115.0561 40.6125 c 4|Xuanhua|宣化古城
+115.0576 28.0473 x 4|Shinianshan|拾年山
+115.0767 29.9254 x 4|Dalupu|大路铺
+115.0843 35.6636 c 4|Capital of the Wey State in Puyang|濮阳卫国故城
+115.1179 33.6089 x 4|Duanzhai|段寨
+115.1447 27.9328 n 4|Wuping Tombs|吴平墓群
+115.1743 28.6358 x 4|Hualin Paper Mill|华林造纸作坊
+115.1829 34.0987 x 4|Lizhuang|李庄
+115.2108 36.3131 c 4|Damingfu Old Town|大名府故城
+115.2456 34.0747 c 4|Zhechengm Mengzhuang|柘城孟庄
+115.2521 28.9135 x 4|Laohudun|老虎墩
+115.2626 27.9932 c 4|Wucheng|吴城
+115.2884 28.8929 n 4|Eastern Zhou Tomb at Lizhou'ao|李洲坳东周墓葬
+115.2916 34.0857 c 4|Ancient City of Zhecheng|柘城故城
+115.3281 28.0372 c 4|Fanchengdui|樊城堆
+115.3450 27.7281 x 4|Jiebu Granary|界埠粮仓
+115.3632 38.6689 x 4|Ranzhuang Tunnel Warfare|冉庄地道战
+115.3682 38.9661 x 4|Yaozhuang|要庄
+115.3788 39.2887 x 3|Beifudi|北福地
+115.4123 25.9305 t 4|Luotianyan Stone Inscriptions|罗田岩石刻
+115.4170 39.0736 x 4|Dongheishan|东黑山
+115.4203 35.0533 n 4|Tombs of Dingtao King|定陶王墓地（王陵）
+115.4292 36.6256 c 4|Xiaocheng|萧城
+115.4412 40.9173 c 4|Taizi Cheng|太子城
+115.4802 32.3414 c 4|Capital of the Jiang State|蒋国故城
+115.4842 27.9156 c 4|Niutoucheng|牛头城址
+115.4900 35.1475 x 4|Anqiu Gudui|安邱堌堆
+115.4951 36.8496 c 4|Linqing|临清古城
+115.5027 30.4484 x 4|Maojiaju|毛家咀
+115.5311 35.1151 x 4|Shilipubei Gudui|十里铺北堌堆
+115.5404 29.7493 q 4|Ancient Copper Mine in Tongling|铜岭铜矿
+115.5483 33.8601 x 4|Taiqing Palace, Luyi|鹿邑太清宫
+115.5496 39.2414 n 4|Congzang Mass Burial Tombs|丛葬墓群
+115.5615 34.4223 n 4|Xugudui Tombs|徐堌堆墓群
+115.5659 37.5784 c 4|Jizhou|冀州古城
+115.6209 24.0477 x 4|Shixiongshan|狮雄山建筑
+115.6295 37.0798 c 4|Beizhou|贝州故城
+115.6594 33.9914 x 4|Gujing Gongjiu Liquor Brewery|古井贡酒酿造
+115.6611 32.1872 c 4|Capital of the Fan State|番国故城
+115.6622 39.1266 x 3|Nanzhuangtou|南莊頭
+115.6718 37.2199 x 4|Houdige|后底阁
+115.7496 41.7411 c 4|Xiaohongcheng|小宏城
+115.7519 34.8524 x 4|Lianggudui|梁堌堆
+115.7961 39.0732 c 4|Beizhang|容城北张
+115.8602 39.0474 x 4|Shangpo|上坡
+115.8976 32.7008 t 4|Taijiasi|台家寺
+115.9002 38.3951 c 4|Wuyuan|武垣城址
+115.9027 36.6558 x 4|Remains of Tuqiao Lock|土桥闸
+115.9150 39.5671 x 4|Dongxianpo Ducun|东仙坡杜村
+115.9248 39.6890 x 3|Zhoukoudian Peking Man|周口店
+115.9745 36.0842 x 4|Jingyanggang|景阳岗
+115.9833 42.2699 c 4|Silangcheng|四郎城古城
+115.9984 39.0409 x 4|Nanyang|南阳
+116.0332 39.6126 n 4|Liulihe Cemetery|琉璃河西周燕国墓地
+116.0506 38.7271 x 4|Yabazhuang|哑叭庄
+116.0664 38.8141 x 4|Sangezhuang|三各庄
+116.0797 39.8238 n 4|Pagoda of Yao Guangxiao|姚广孝墓塔
+116.0875 33.9600 x 4|Wangyoufang|王油坊
+116.1064 39.7525 n 4|Anzhuang cemetery|安庄墓地
+116.1086 38.9887 x 4|Underground Great Wall|边关地道
+116.1116 33.9564 x 4|Zaolütai|造律台
+116.1239 36.0113 t 4|Jiliangshan Rock Carvings|棘梁山石刻
+116.1832 39.7459 c 4|Guangyangcheng|汉代广阳城
+116.2017 39.7474 n 4|Guangyangcheng burial|廣陽城墓地
+116.2306 36.5792 x 4|Shangzhuang|尚庄
+116.2369 36.4053 x 4|Jiaochangpu|教场铺
+116.2453 42.3246 n 4|Zhenzishan Ancient Tombs|砧子山古墓群
+116.2993 27.5054 x 4|Guodishan|锅底山
+116.3620 29.1164 c 4|Xiaoyangcheng|鄡阳城
+116.4281 35.9511 t 4|Baifoshan Grottoes|白佛山石窟造像
+116.4370 33.8160 n 4|Gucheng Han Tombs|古城汉墓
+116.5253 35.7106 x 4|Jiabai|贾柏
+116.5581 33.6979 c 4|Linhuan|临涣城址
+116.5622 35.4461 n 4|Xiaowangzhuang Tombs|萧王庄墓群
+116.5952 30.5586 x 4|Xuejiagang|薛家岗
+116.6018 36.3983 n 4|Xiaotang Mountain Han Shrine|孝堂山郭氏墓石祠
+116.6239 35.6861 t 4|Xiwusi|西吴寺
+116.6680 43.4251 t 4|Heshigten Rock Art|克什克腾岩画群
+116.7056 39.9268 n 4|Houtun cemetery|后屯墓地
+116.7129 39.9143 c 4|Luxian Ancient City Site Park|路县故城
+116.7529 33.3535 t 4|Yuchi Temple|尉迟寺
+116.7681 35.4519 x 4|Wangyin|王因
+116.7916 30.8128 c 4|Sunjiacheng|孙家城
+116.8147 35.1934 x 4|Remain of Fushan Xihuang Temple|凫山羲皇庙
+116.8192 33.8455 x 4|Shishanzi|石山孜
+116.9483 30.1095 x 3|Hualong Cave|华龙洞
+116.9589 28.0929 n 4|Xianshuiyan|仙水岩崖墓群
+116.9836 35.3353 x 4|Yedian|野店
+116.9931 35.5075 n 4|Tombs of Han Dynasty Kings of Lu|汉鲁王墓
+116.9972 35.6173 c 4|Capital of Lu|曲阜鲁国故城
+117.0186 35.3094 c 4|Capital of the Zhu State|邾国故城
+117.0325 35.6074 x 4|Jingfu Palace|景灵宫
+117.0624 30.5753 x 4|Zhangsidun|张四墩
+117.0773 35.5965 n 4|Fangshan Tombs|防山墓群
+117.0857 35.9448 x 4|Dawenkou|大汶口
+117.0886 28.2642 x 4|Jiaoshan & Banlishan|角山板栗山
+117.1065 36.7112 x 4|Daxinzhuang|大辛庄
+117.1157 33.9739 t 4|Gutaisi|古台寺
+117.1177 36.2248 t 4|Stone inscriptions in Mount Tai|泰山石刻
+117.1260 31.9156 c 4|Three Kingdoms Site Park|合肥曹魏新城
+117.1280 34.0584 x 4|Xiaoshankou|小山口
+117.1731 28.7364 x 4|Xianren Cave and Diaotonghuan|仙人洞、吊桶环
+117.1732 28.7361 x 3|Xianren Cave|仙人洞
+117.1893 34.9076 c 4|Xuecheng|薛城
+117.1987 32.8920 x 4|Yuhuicun|禹会村
+117.2132 34.8943 x 4|Qianzhangda|前掌大
+117.2175 26.3554 x 4|Nanshan|南山
+117.2195 34.2459 n 4|Tombs of Han Dynasty Kings of Chu|漢楚王墓群
+117.2322 39.1089 x 4|Tianfei Palace|天妃宫
+117.2660 35.0954 x 4|Gangshang|岗上
+117.2671 37.1547 x 4|Liutaizi|刘台子
+117.2718 34.9262 x 4|Beixin|北辛
+117.2788 30.9215 t 4|Fushan Cliff Inscriptions|浮山摩崖石刻
+117.2959 40.1861 x 4|Shangzhai|上宅文化
+117.3194 32.9872 x 4|Shuangdun|双墩
+117.3229 38.3918 c 4|Fudicheng|郛堤城
+117.3317 36.7796 x 4|Jiaojia|焦家
+117.3358 36.7372 x 4|Xihe|西河
+117.3533 27.6069 x 4|Chihu|池湖
+117.3542 36.7358 c 3|Chengziya|城子崖
+117.3944 34.3930 n 4|Xuzhou Tombs|徐州墓群
+117.3993 34.9391 x 4|Jianxin|建新
+117.4178 31.8036 x 4|Yaoliu|药刘
+117.4344 28.3697 t 4|Nanyan Grotto|南岩石窟
+117.4481 26.2701 x 4|Wanshouyan|万寿岩
+117.4919 31.8919 x 4|Liudun|刘墩
+117.4973 35.6353 c 4|Capital of the Bian State|卞国故城
+117.4993 30.6383 t 4|Qishan Cliff Inscriptions|齐山摩崖石刻
+117.5035 26.7051 x 4|Yanzidong|岩仔洞
+117.5253 34.5408 c 4|Biyang State|偪阳故城
+117.5326 36.8452 x 4|Xiaojingshan|小荆山
+117.5503 30.9187 x 4|Tangjiadun|汤家墩
+117.5510 33.3264 x 4|Gaixia|垓下
+117.5628 34.8724 q 4|Former Chung Hsing Coal Mining Co.|华德中兴煤矿公司
+117.5707 36.3270 c 4|Yingcheng|嬴城
+117.5738 38.2959 x 4|Haifengzhen|海丰镇
+117.5764 24.7137 t 4|Xianzitan Petroglyphs|仙字潭摩崖石刻
+117.6222 35.1909 c 4|Nanwucheng|南武城故城
+117.6256 35.5164 n 4|Huangshengqing Que and Gongcao Que|皇圣卿阙、功曹阙
+117.6554 25.5020 x 4|Qihedong|奇和洞
+117.6608 24.5397 x 4|Lianhuachishan|莲花池山
+117.6696 40.5542 x 4|Sifangdong|四方洞
+117.7059 49.4918 x 4|Mogushan North|蘑菇山北
+117.7156 36.1716 x 4|Wenyang|汶阳
+117.7326 41.3199 c 4|Tuchengzi City Ruins, Longhua|隆化土城子城址
+117.7357 49.4132 n 4|Jalainur Tombs|扎赉诺尔墓群
+117.7601 36.1849 c 4|Capital of the Mou State|牟国故城
+117.7837 39.8770 x 4|Mengjiaquan|孟家泉
+117.7966 37.0718 x 4|Chenzhuang-Tangkou|陈庄—唐口
+117.7975 34.5208 x 4|Liulin|刘林
+117.8027 34.5083 c 4|Liangwangcheng|梁王城
+117.8240 40.6465 x 4|Fujianggou|付将沟
+117.8455 36.9441 x 4|Dinggong|丁公
+117.8639 31.5486 x 4|Yinshan Homo sapiens|银山智人
+117.8727 34.1337 c 4|Ancient City of Xiapi|下邳故城
+117.8809 28.2608 q 4|Gold Mine in Baojia|包家金矿
+117.9097 34.8879 c 4|Capital of the Zeng State|鄫国故城
+117.9380 35.3559 c 4|Feixian|费县故城
+117.9428 27.6497 x 4|Wuyi Jingshe|武夷精舍
+117.9486 27.6481 n 4|Wuyishan cliff tombs|武夷山崖墓群
+117.9722 37.0025 x 4|Shijia|史家
+118.0006 36.6518 x 4|Beishen|北沈
+118.0231 34.2078 n 4|Jianyaomiao cemetery|煎药庙西晋墓地
+118.0333 29.8072 t 4|Inscriptions of Mount Qiyun|齐云山石刻
+118.0439 27.5467 c 4|Minyue State's Imperial|城村汉城
+118.0484 31.4605 x 4|Lingjiatan|凌家滩
+118.0640 24.4505 x 4|Former Kulangsu Municipal Council|鼓浪屿工部局
+118.0944 31.0637 x 4|Renzidong|人字洞
+118.1260 36.2407 x 4|Yiyuan Man|沂源猿人
+118.1640 28.1763 q 4|Wufushan Silver-Lead Mine|五府山银铅矿
+118.1690 33.5823 x 4|Shunshanji|顺山集
+118.1699 30.1026 t 4|Cliff inscriptions of Huangshan|黄山摩崖石刻
+118.1772 39.5963 x 4|Tangshan earthquake|唐山大地震
+118.1902 35.4915 x 4|Daqingshan Breakout Battle, Linyi|临沂大青山突围战
+118.1930 37.1961 t 4|Longhua Temple|龙华寺
+118.1946 43.2687 c 4|Ancient City of Raozhou|饶州故城址
+118.1982 40.2144 c 4|Santunying|三屯营城址
+118.1986 40.0208 x 4|Guidi|龟地
+118.2034 31.8898 x 4|Hexian Man|和县猿人
+118.2200 33.5934 x 4|Hanjing|韩井
+118.2273 35.1648 c 4|Ancient City of Xiaogucheng|小谷城故城
+118.2378 43.2989 x 4|Baiyinchanghan|白音长汗
+118.2405 36.8977 x 4|Tonglin|桐林
+118.2711 28.4069 x 4|Sheshantou|社山头
+118.3251 34.2352 x 4|Huating|花厅
+118.3355 35.0693 n 4|Xiyanchi Tombs|洗砚池墓群
+118.3379 36.8898 c 3|Ancient Linzi|临淄齐国故城
+118.3412 35.0559 n 3|Yinqueshan Han Slips|银雀山汉墓
+118.3511 35.9507 n 4|Jiwanggu Tombs|纪王崮墓群
+118.3685 36.7837 n 4|Mausoleums of Tian Qi King|田齐王陵
+118.3790 30.8769 n 4|Burial Mounds of South Anhui|皖南土墩墓群
+118.3796 30.9067 c 4|Guniushan|牯牛山城址
+118.3814 36.8355 x 4|Houli|后李
+118.3942 37.0389 x 4|Fujia|傅家
+118.4175 37.0542 x 4|Wucun|五村
+118.4181 35.5450 n 4|Yinan tombs|北寨墓群
+118.4309 36.6490 t 3|Tuoshan|驼山石窟
+118.4368 27.0745 x 4|Beiyuan Yubei|北苑御焙
+118.4443 42.3736 c 4|Yinjiadian Mountain|尹家店山城
+118.4739 40.1573 x 4|Xizhai|西寨
+118.4779 33.0316 c 4|Sizhou|泗州城
+118.5106 28.0414 x 4|Mao'ershan|猫耳山
+118.5213 24.9525 t 4|Jiuri Mountain Rock Inscriptions|九日山摩崖石刻
+118.5261 36.4692 x 4|Xizhufeng|西朱封
+118.5444 28.0934 n 4|Pucheng mound tombs|浦城土墩墓群
+118.5808 41.2764 n 4|Stone Ram and Tiger Tombs|石羊石虎墓群
+118.5813 24.9138 x 4|Southern Clan Office|南外宗正司
+118.5820 24.9074 x 4|Maritime Trade Office (Quanzhou)|市舶司
+118.5832 24.8932 x 4|Shunji Bridge|顺济桥
+118.5842 24.8972 x 4|Remains of Deji Gate|德济门
+118.6128 42.3637 c 4|Sanzuodian Stone|三座店石城
+118.6217 42.1152 x 4|Taipingzhuang|太平庄
+118.6286 40.7791 x 4|Huazidong|化子洞
+118.6345 33.8419 n 4|Sanzhuang Tombs|三庄墓群
+118.6419 34.9558 x 4|Beigoutou|北沟头
+118.6548 24.6088 x 4|Anshan Dune|庵山沙丘
+118.6561 28.0483 x 4|Niubishan|牛鼻山
+118.6605 34.5868 n 4|Han Tombs at Yinwan|尹湾汉墓
+118.6710 42.1120 x 4|Jiazishan|架子山
+118.7052 34.4452 c 4|Quyangcheng|曲阳城
+118.7140 39.9422 x 4|Zhaocun|爪村
+118.7408 36.8150 x 4|Waisongtai|呙宋台
+118.7728 41.5389 x 4|Nanshangen|南山根
+118.7811 36.4361 x 4|Weijiazhuang|魏家庄
+118.8008 42.0523 x 4|Majiazi|马架子
+118.8080 41.3812 c 4|Heicheng|黑城城址
+118.8302 39.8434 x 4|Caijiafen|蔡家坟
+118.8400 32.0689 x 4|Remains of Buildings in Zhongshan|钟山建筑
+118.8416 41.6152 x 4|Xiaotang Shan|小塘山
+118.8420 32.9798 n 4|Dayunshan Han Tombs|大云山汉墓群
+118.8439 41.1983 c 4|Dingzicheng|顶子城
+118.8528 43.6831 t 4|Bayantala|巴彦塔拉
+118.8530 41.3907 n 4|Xiaoheishigou Tombs|小黑石沟墓群
+118.8561 40.0564 x 4|Wanjunshan|万军山
+118.8599 35.5341 x 4|Hangtou|杭头
+118.8656 30.8736 x 4|Chenshan|陈山
+118.9132 35.5873 x 4|Dazhucun|大朱家村
+118.9306 24.8792 c 4|Chongwu|崇武古城
+118.9581 32.1536 t 4|Thousand-buddha Grottoes, Nanjing|千佛崖石窟
+118.9582 30.6604 x 4|Maozhushan and Guanshan|毛竹山、官山
+118.9624 42.1412 x 4|Weijiawopu|魏家窝铺
+118.9706 48.4179 c 4|Bayanwula|巴彦乌拉城址
+118.9759 31.3124 c 4|Gucheng|固城
+118.9856 42.3036 x 4|Hongshan|红山
+118.9914 42.3219 x 4|Hongshanhou|红山后
+119.0131 42.1617 x 4|Yaowang Temple|药王庙
+119.0278 29.3515 x 4|Wuguidong|乌龟洞
+119.0483 42.2004 x 4|Erdaojingzi|二道井子
+119.1469 34.5689 n 4|Zhangzhuang|张庄墓地
+119.1500 26.1463 x 4|Tanshishan|昙石山
+119.1629 42.3533 x 4|Xiajiadian|夏家店
+119.1744 31.9855 c 4|Chengshangcun|城上村
+119.1783 28.5575 x 4|Haochuan|好川
+119.1790 31.1772 n 4|Burial Mounds in Jianpingzhen|建平镇土墩墓群
+119.1840 29.0616 t 3|Longyou Caves|龙游石窟
+119.2236 31.8794 n 4|Burial Mounds in Chuncheng|春城土墩墓群
+119.2440 34.3153 n 4|Dayishan Stone Coffin Tombs|大伊山石棺墓
+119.2500 44.4732 x 4|Fuhegoumen|富河沟门
+119.2571 34.6412 t 4|Inscriptions at Yulin Temple|郁林观石刻群
+119.2886 32.3999 n 4|Han Tombs at Miaoshan|庙山汉墓
+119.3036 36.5356 c 4|Capital of the Qi State|杞国故城
+119.3458 35.3030 c 4|Yaowangcheng|尧王城
+119.3491 34.6799 x 4|Tenghualuo|藤花落
+119.3641 43.8476 t 4|Zhenjizhisi Caves|真寂之寺石窟
+119.3812 36.8369 n 4|Changyi Xinzhi|昌邑辛置墓地
+119.3920 26.0574 t 4|Gushan Rock Carvings|鼓山摩崖石刻
+119.4539 32.2157 c 4|Tiewengcheng|铁瓮城
+119.4872 50.2963 c 4|Heishantou|黑山头城址
+119.4888 31.6845 x 4|Sanxingcun|三星村
+119.4996 44.7493 n 4|Xar But Tombs|沙日宝特墓群
+119.5083 32.8319 x 4|Longqiuzhuang|龙虬庄
+119.5089 35.3655 x 4|Donghaiyu|东海峪
+119.5212 35.6041 x 4|Dantu|丹土
+119.5245 39.8169 x 4|Qin Dynasty Beidahe Palace|北戴河秦行宫
+119.5608 35.5828 c 4|Liangchengzhen|两城镇
+119.5889 40.6320 n 4|Dongdazhangzi Ancient Tombs|东大杖子古墓群
+119.5957 31.4408 x 4|Xixi|西溪
+119.6124 49.3147 c 4|Haotetaohai|浩特陶海城址
+119.6187 31.8374 c 4|Katsuragi|葛城
+119.6444 44.0732 n 4|Baoshan and Hansumu Tombs|宝山、罕苏木墓群
+119.6565 30.7547 c 4|Anji|安吉古城
+119.6745 32.2079 n 4|Yandunshan Cemetery|烟墩山墓地
+119.6826 41.9726 c 4|Bajiazi|八家子城址
+119.6842 30.9158 x 4|Qiliting|七里亭
+119.6842 25.6376 t 4|Haitan Strait Underwater|海坛海峡水下
+119.6847 32.1118 x 4|Sunjiacun|孙家村
+119.6865 48.9252 x 4|Huiheshuiba|辉河水坝
+119.6985 36.0786 x 4|Xihuanggu'an|西皇姑庵
+119.7029 31.3564 x 4|Luotuodun|骆驼墩
+119.7298 30.2270 t 4|of Gongchen Temple|功臣寺
+119.7495 25.6237 x 4|Keqiutou|壳丘头
+119.7611 30.7551 x 4|Shangmakan|上马坎
+119.7647 36.0629 c 4|Captial of Fu State|祓国都城
+119.7724 44.5068 c 4|Chaganhaote|查干浩特城址
+119.7882 36.0503 x 4|Zhaojiazhuang|赵家庄
+119.7895 41.1209 x 4|Dongshanzui|东山嘴
+119.8225 49.3004 n 4|Xar Tal Cemetery|谢尔塔拉墓地
+119.8352 42.4836 c 4|Chengzishan|城子山
+119.8751 30.3826 c 4|Xiaogucheng|小古城
+119.8987 36.9893 x 4|Dongyueshi|东岳石
+119.9038 41.2323 x 4|Gezidong|鸽子洞
+119.9076 30.4188 c 4|Liyushan-Laohuling Dam|良渚古城外围水利工程
+119.9077 41.9482 c 4|Wuliancheng|五连城城址
+119.9093 30.1040 x 4|Sizhou Paper Mill|泗洲造纸作坊
+119.9140 30.8169 c 4|Chengshan|城山古城
+119.9195 31.7055 c 4|Chunqiu Yancheng|淹城
+119.9313 49.0728 x 4|Japanese Gas Test Site at Bayanhan|巴彦汗日本毒气实验场
+119.9358 36.9617 t 4|Tianzhu Mountain Cliff stone|天柱山摩崖石刻
+119.9714 29.4558 x 4|Shangshan|上山
+119.9901 30.4380 t 4|Dongming Temple|东明寺塔院
+120.0030 36.2596 x 4|Sanlihe|三里河
+120.0084 31.8884 c 4|Gaochengdun|高城墩
+120.0100 36.2814 x 4|Banqiaozhen|板桥镇
+120.0103 49.2385 n 4|Tuanjie Cemetery|团结墓地
+120.0119 30.4261 x 4|Yaoshan|瑶山
+120.0507 42.4954 x 4|Ningchang Circuit|宁昌路
+120.0783 49.2169 x 4|Hake|哈克
+120.0923 31.8165 t 4|Sidun|寺墩
+120.0931 41.8362 x 4|Caomaoshan|草帽山
+120.1042 30.7828 c 4|Xiagucheng|下菰城
+120.1111 31.5139 c 4|Helü|阖闾城
+120.1144 31.5120 c 4|Helücheng|阖闾城
+120.1272 30.8675 x 4|Pishan|毗山
+120.1408 32.5287 x 4|Tianmushan|天目山
+120.1415 30.8170 x 4|Qianshanyang|錢山漾
+120.1483 30.2117 n 4|Tomb of Wu Hanyue|吴汉月墓
+120.1508 42.3525 x 4|Zhaobaogou|赵宝沟
+120.1510 37.3807 c 4|Ancient City of Qucheng|曲城故城
+120.1685 30.2410 x 4|Deshou Palace|德寿宫
+120.1937 27.1252 t 4|Guoxing Temple|国兴寺
+120.1998 32.7559 x 4|Jiangzhuang|蒋庄
+120.2183 30.1442 x 3|Kuahuqiao|跨湖桥
+120.2244 42.3101 x 4|Wu'an Zhou|武安州
+120.2637 36.6838 n 4|Jimo|即墨故城及六曲山墓群
+120.2747 30.1273 n 4|Dongshushan Cemetery|东蜀山墓地
+120.3110 31.8433 c 4|Shecheng|佘城
+120.3332 29.3335 n 4|Burial Mounds of Dongyang|东阳土墩墓群
+120.4017 27.3392 q 4|Fanshan Alum Mine|矾山矾矿
+120.4048 31.9294 x 4|Dongshancun|东山村
+120.4560 36.8473 x 4|Xishabu|西沙埠
+120.4571 41.5771 c 4|Sanyanlongcheng|三燕龙城
+120.4644 30.6319 x 4|Luojiajiao|罗家角
+120.4829 31.3827 n 4|Zhenshan Cemetery|真山东周墓地
+120.5011 30.5248 x 4|Xindili|新地里
+120.5028 31.4948 n 4|Hongshan Tombs|鸿山墓群
+120.5041 30.7302 x 4|Tanjiawan|谭家湾
+120.5197 29.9344 n 4|Yinshan Mausoleum|印山越国王陵
+120.5231 27.6118 n 4|Dolmens in South Zhejiang|浙南石棚墓群
+120.5384 28.0909 x 4|Caowanshan|老鼠山
+120.5458 44.9284 n 4|Yuzhou City Ruins and Tombs|豫州城遗址及墓地
+120.5641 37.5928 c 4|Guicheng|归城城址
+120.6069 42.3000 x 4|Dadianzi|大甸子
+120.6123 31.8533 x 4|Huangsipu|黄泗浦
+120.6221 37.9671 x 4|Beizhuang|北庄
+120.6245 37.7463 x 4|Nanwangxu|南王绪
+120.6300 31.3015 x 4|Suzhou Weaving Department|苏州织造署
+120.6551 42.3720 x 4|Xinglonggou|兴隆沟
+120.7028 30.7053 x 4|Majiabang|马家浜
+120.7047 28.0115 x 4|Quyu Sluice|开平闸
+120.7074 41.1215 x 4|Shaguotun|沙锅屯
+120.7075 40.6208 c 4|Xingcheng Old Town|兴城古城
+120.7156 41.6577 n 4|Lamadong Cemetery|喇嘛洞墓地
+120.7167 41.6500 n 4|Lamadong Graveyard|喇嘛洞墓地
+120.7255 29.5575 x 4|Xiaohuangshan|小黄山
+120.7739 37.5224 n 4|Cunliji City Ruins and Tombs|村里集城址及墓群
+120.7855 42.2856 x 4|Xinglongwa|兴隆洼
+120.7924 30.6393 x 4|Xicaodun|西曹墩
+120.7941 31.3746 x 4|Caoxieshan|草鞋山
+120.8002 42.3366 c 4|Naimantuchengzi|奈曼土城子城址
+120.8445 31.4014 x 4|Chuodun|绰墩
+120.8528 41.0653 c 4|Taijitun|邰集屯城址
+120.8722 30.7458 x 4|Nanhebang|南河浜
+120.8994 45.5427 c 4|Tuliemaodu|吐列毛杜古城
+120.9204 31.2703 n 4|Zhaolingshan|赵陵山
+120.9395 36.7257 x 4|Landmine Warfare at Zhaotuan|赵疃地雷战
+121.1111 30.6578 x 4|Zhuangqiaofen|庄桥坟
+121.1184 31.4338 x 4|Taicang Maritime Granary|太仓海运仓
+121.1230 38.7634 n 4|Yujia Duntou Cemetery|于家砣头墓地
+121.1591 41.5760 t 4|Wanfotang Grottoes|万佛堂石窟
+121.1691 42.5011 x 4|Ling'an Circuit|灵安州
+121.1773 31.2010 x 4|Fuquanshan|福泉山
+121.1938 31.0638 x 4|Guangfulin|广富林
+121.2202 28.1189 x 4|Sanhetan|三合潭
+121.2436 36.9078 n 4|Zuiziqian Tombs|嘴子前墓群
+121.2608 30.0387 x 4|Zishan|鲻山
+121.3055 37.4377 x 4|Qiujiazhuang|邱家庄
+121.3411 44.4092 n 4|Nanbaoligaotu Ancient Cemetery|南宝力皋吐古墓地
+121.3574 37.5376 x 4|Baishicun|白石村
+121.3605 30.0266 x 4|Jingtoushan|井头山
+121.3742 39.0258 n 4|Sipingshan Cairn Burials|四平山积石墓地
+121.3792 30.0241 x 4|Tianluoshan|田螺山
+121.3867 31.0362 x 4|Maqiao|马桥
+121.3878 29.9549 c 4|Gouzhang|句章故城
+121.4098 38.9952 n 4|Han Tombs at Yingchengzi|营城子汉墓群
+121.4305 39.0091 n 4|Gangshang and Loushang Cemetery|岗上楼上墓地
+121.4338 39.0200 x 4|Shuangtuozi|双砣子
+121.5414 29.8733 x 4|Korean Embassy Site, Ningbo|高丽使馆
+121.5431 29.8763 x 4|Yongfeng Warehouse|永丰库
+121.5788 29.7234 x 4|Qian'ao Ancient|钱岙古
+121.6030 37.3706 x 4|Zhaogezhuang|照格庄
+121.6842 29.7486 n 4|Tombs near Dongqian Lake|东钱湖墓葬群
+121.6933 42.0711 c 4|Gaolintai|高林台城址
+121.7225 29.9610 x 4|Coastal Defences at Zhenhai|镇海口海防
+121.7256 41.6321 n 4|Longgang Tombs|龙岗墓群
+121.8015 42.1832 x 4|Chahai|查海
+121.8108 29.0792 x 4|Hua'ao Barrack|花岙兵营
+121.8796 29.4814 t 4|Tashan|塔山
+121.9329 39.4488 c 4|Zhangdian|张店古城
+122.2169 43.9814 x 4|Hamin|哈民
+122.3559 39.1855 x 4|Xiaozhushan|小珠山
+122.4612 36.9598 n 4|Liucun Stone Tombs|留村石墓群
+122.8730 42.0641 x 4|Gaotaishan|高台山
+122.9256 45.3760 c 4|Chengsijiazi|城四家子城址
+122.9507 45.3942 t 4|Shuangta|双塔屯东岗
+122.9742 40.5793 c 4|Haicheng Xianrendong|海城仙人洞
+123.0646 46.6088 t 4|Tazicheng|塔子城址
+123.3165 43.1148 c 4|Hanzhou|韩州城
+123.3251 40.1942 c 4|Wolongshan Mountain|卧龙山山城
+123.4085 41.8450 x 4|Xinle|新乐
+123.4933 46.1813 x 4|Xiangyangnangang|向阳南岗
+123.5696 47.0835 x 4|Laolongtou|老龙头
+123.5991 47.1072 x 4|Honghe|洪河
+123.6042 50.6309 x 4|Gaxiandong|嘎仙洞
+123.7044 41.4886 c 4|Bianniushan|边牛山城址
+123.7100 43.5100 x 4|Houtaiping|后太平
+123.8004 45.6469 x 4|Houtaomuga|后套木嘎
+123.8258 47.1427 x 4|Ang'angxi|昂昂溪
+123.9144 44.9619 x 4|"Chun Napo"|春捺钵
+123.9248 39.9715 x 4|Houwa|后洼
+123.9255 41.8952 n 4|Shijiagou Cemetery|施家沟墓地
+123.9947 45.7038 x 4|Hanshu|汉书
+123.9965 42.9357 c 4|Simiancheng|四面城城址
+124.1286 41.2307 x 4|Miaohoushan|庙后山
+124.1819 40.0231 x 4|Qianyang Cave|前阳洞穴
+124.3494 43.3617 c 4|Pianliancheng|偏脸城城址
+124.3507 41.3504 n 4|Machengzi Cemetery|马城子墓地
+124.3973 43.4083 n 4|Youyicun Tombs|友谊村墓群
+124.4330 43.8068 c 4|Wujiazi|五家子城址
+124.4406 45.4885 x 4|Baijinbao|白金宝
+124.4668 45.8832 x 4|Xiaolaha|小拉哈
+124.5175 42.9344 c 4|Cities of Yehe Tribe|叶赫部城址
+124.5351 42.4756 x 4|Tuanshan|团山
+124.6111 43.7954 c 4|Qinjiatun|秦家屯城址
+124.6152 43.9751 x 4|Daqingshan|大青山
+124.6867 44.4735 x 4|Wutaishan Site, Nong'an|农安五台山
+124.7873 43.1869 c 4|Erlonghu|二龙湖古城
+124.8364 41.7045 n 4|Yongling South|永陵南城址
+125.0623 41.3280 n 4|Fengjiabuzi Cemetery|冯家堡子墓地
+125.3112 41.2014 n 4|Yahe River Tombs|雅河流域墓群
+125.3292 41.2808 c 4|Xiaguchengzi|下古城子城址
+125.3322 41.2565 n 4|Wangjianglou Cemetery|望江楼墓地
+125.6859 44.6548 f 4|Lantouwobao|揽头窝堡
+125.7309 41.6617 c 4|Chibaisong|赤柏松古城
+125.8446 41.5993 n 4|Jiangyan Tombs|江沿墓群
+125.8501 41.5736 x 4|Longgang|龙岗
+125.8536 45.6789 c 4|Balicheng|八里城
+125.9249 41.6927 x 4|Wanfabozi|万发拨子
+125.9356 43.3451 x 4|Wujiazi|五家子
+126.0361 43.3050 x 4|Yufu|余富
+126.0576 45.0108 c 4|Shitouchengzi|石头城子城址
+126.1324 48.0781 c 4|Puyu Road|蒲与路故城
+126.1854 42.7363 c 4|Huifa|辉发城址
+126.2263 41.1577 n 4|Ancient Tombs on the Donggou River|洞沟古墓群
+126.4580 44.0940 c 4|Wula Tribe|乌拉部故城
+126.4611 44.1186 x 4|Dahaimeng|大海猛
+126.4901 41.4043 n 4|Liangmao Tombs|良茂墓群
+126.4974 43.8034 x 4|Xituanshan|西团山
+126.5376 44.3460 c 4|Gayahe|嘎呀河城址
+126.5994 43.8525 x 4|Dongtuanshan|东团山
+126.6066 43.8484 n 4|Mao'ershan Tombs|帽儿山墓地
+126.6175 43.1519 x 4|Shoushan Xianrendong|寿山仙人洞
+127.1338 45.4824 t 4|Yagou Stone Inscriptions|亚沟石刻
+127.2704 42.5523 x 4|Xintunzi Xishan|新屯子西山
+127.2889 41.6536 q 4|Baoshan - Liudaogou Bronze Works|宝山—六道沟冶铜
+127.3005 46.0069 x 4|Wangbozishan|王脖子山
+127.4871 49.9750 c 4|Aihui New City vestiges|瑷珲新城
+127.8144 43.8667 c 4|Qianjin|前进古城
+127.9525 41.4523 n 4|Gangouzi Tombs|干沟子墓群
+128.0272 48.6876 t 4|Oroqen Altar of Divine Spring|鄂伦春神泉祭坛
+128.0857 42.4526 x 4|Changbai Mountain Temple|长白山神庙
+128.2182 43.3161 n 4|Liudingshan Ancient Tombs|六顶山古墓群
+128.8481 42.1713 x 4|Shirengou|石人沟
+128.9584 42.0938 x 4|Helong Dadong|和龙大洞
+129.1417 44.1306 x 3|Shangjing Longquanfu|渤海国上京龙泉府
+129.2088 42.6815 n 3|Ancient Tombs at Longtou Mountain|龙头山古墓群
+129.5441 46.0408 c 4|Tuchengzi|土城子
+129.6069 43.2362 x 4|Baicaogou|百草沟
+129.7327 46.6708 c 4|Taowen Wanhufu|桃温万户府故城
+130.2626 42.8220 c 4|Wentehebu City Ruins and Peiyou|温特赫部城址与裴优城址
+130.2830 42.8580 c 4|Baliancheng|八连城
+130.5123 42.9025 c 4|Saqi|萨其城址
+130.6953 44.8701 c 4|Xiaosifangshan|小四方山城址
+130.7985 43.9290 c 4|Wupaishan|五排山城址
+130.8517 47.1686 c 4|Walihuotun|瓦里霍吞城址
+131.0557 45.2922 n 4|Daobeishan Cemetery|刀背山墓地
+131.1085 43.9683 x 4|Tuanjie|团结
+131.3978 45.3451 c 4|Guokuishan Mountain|锅盔山山城
+131.7469 47.2928 c 4|Aolimi|奥里米城址
+132.1949 47.6577 c 4|Zhongxing|中兴城址
+132.3723 45.3440 x 4|Xinkailiu|新开流
+132.8811 46.7764 c 4|Yanwodao|雁窝岛城址
+134.0228 46.7967 x 4|Xiaonanshan|小南山
+134.3778 48.3791 t 4|Ancient City "Mangjitazhan"|莽吉塔站故城

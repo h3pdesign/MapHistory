@@ -151,7 +151,7 @@ export function begin(ctx,view){
   }
   function ring(item){
     const v=vectors(item,globe),{projection}=view,[cx,cy]=projection.translate(),s=projection.scale(),turn=place.turn?.(item)
-    let x=1e9,y=1e9,first=true,side=0,held=false
+    let x=1e9,y=1e9,startX=0,startY=0,first=true,side=0,held=false
     for(let i=0;i<v.length;i+=3){
       place(v,i,at,turn)
       // Move points behind the globe to its rim.
@@ -161,13 +161,15 @@ export function begin(ctx,view){
       if(!first&&!held&&Math.abs(at[0]-x)+Math.abs(at[1]-y)<.8)continue
       else{
         if(held)ctx.lineTo(x,y)
-        first?ctx.moveTo(at[0],at[1]):ctx.lineTo(at[0],at[1])
+        if(first){ctx.moveTo(at[0],at[1]);startX=at[0];startY=at[1]}
+        else ctx.lineTo(at[0],at[1])
         held=false
       }
       x=at[0];y=at[1];side=edge;first=false
     }
     if(held)ctx.lineTo(x,y)
-    ctx.closePath()
+    // closePath looks at the whole path again each time, which is slow for hundreds of rings.
+    ctx.lineTo(startX,startY)
   }
   return {place,size,seen,line,ring}
 }
