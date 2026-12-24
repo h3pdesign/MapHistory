@@ -122,6 +122,7 @@ void paint(){
   float4 marks=float4(0.);
   float2 q=(p-light_.uMarksAt.xy)*light_.uMarksAt.z+.5;
   if(all(lessThan(abs(q-.5),float2(.495))))marks=uMarks.sample(edged,float2(q.x,q.y));
+  if(marks.b>.5&&light_.uMarksAt.z>.0008){discard_fragment();gone_=true;return;}
   float lit=sunlit(vWorld+float3(0.,.3,0.));
   float day=dot(light_.uSunColour,float3(.33))*.36+.12;
   float3 deep=mix(float3(.007,.045,.062),float3(.03,.05,.055),ramp(.5,1.,light_.uCloud))*day*(.55+.45*lit);
@@ -301,8 +302,10 @@ void paint(){
   #endif
   bool spanish=role==9;
   if(spanish)role=1;
-  if(role>4){float c=cos(iTrim.x),s=sin(iTrim.x);p.x-=kit_.uPivot[mast].x;p=float3(c*p.x-s*p.z,p.y,s*p.x+c*p.z)+float3(kit_.uPivot[mast].x,0.,0.);n=float3(c*n.x-s*n.z,n.y,s*n.x+c*n.z);role-=4;}
   float gone=0.;
+  // Gear of ships without masts: 10 on hulks, 11 where the last mast is gone.
+  if(role>9){gone=role==10?(iFall.x>2.5?0.:1.):(iFall[mast-1]>0.?0.:1.);role=0;mast=0;}
+  if(role>4){float c=cos(iTrim.x),s=sin(iTrim.x);p.x-=kit_.uPivot[mast].x;p=float3(c*p.x-s*p.z,p.y,s*p.x+c*p.z)+float3(kit_.uPivot[mast].x,0.,0.);n=float3(c*n.x-s*n.z,n.y,s*n.x+c*n.z);role-=4;}
   if(slot==5&&max(iFall.y,iTop.x)>.02)gone=1.;
   if(mast>0){
     float f=iFall[mast-1],g=mast>1?iTop[mast-2]:0.;
@@ -576,8 +579,10 @@ void paint(){
   #endif
   bool spanish=role==9;
   if(spanish)role=1;
-  if(role>4){float c=cos(iTrim.x),s=sin(iTrim.x);p.x-=kit_.uPivot[mast].x;p=float3(c*p.x-s*p.z,p.y,s*p.x+c*p.z)+float3(kit_.uPivot[mast].x,0.,0.);n=float3(c*n.x-s*n.z,n.y,s*n.x+c*n.z);role-=4;}
   float gone=0.;
+  // Gear of ships without masts: 10 on hulks, 11 where the last mast is gone.
+  if(role>9){gone=role==10?(iFall.x>2.5?0.:1.):(iFall[mast-1]>0.?0.:1.);role=0;mast=0;}
+  if(role>4){float c=cos(iTrim.x),s=sin(iTrim.x);p.x-=kit_.uPivot[mast].x;p=float3(c*p.x-s*p.z,p.y,s*p.x+c*p.z)+float3(kit_.uPivot[mast].x,0.,0.);n=float3(c*n.x-s*n.z,n.y,s*n.x+c*n.z);role-=4;}
   if(slot==5&&max(iFall.y,iTop.x)>.02)gone=1.;
   if(mast>0){
     float f=iFall[mast-1],g=mast>1?iTop[mast-2]:0.;
@@ -857,7 +862,9 @@ float3 inHaze(float3 c,float3 world){
 }
 
 void paint(){
-  float2 cell=float2(glmod(vCell,3.),floor(vCell/3.));
+  // The number arrives a little off on some devices.
+  float which=floor(vCell+.5);
+  float2 cell=float2(glmod(which,3.),floor(which/3.));
   float3 c=uSheet.sample(edged,float2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))/6.)).rgb;
   float d=dot(normalize(vN),light_.uSun);
   c*=light_.uSunColour*(.16+.3*abs(d))+light_.uHorizon*.45+light_.uZenith*.2;
@@ -906,12 +913,15 @@ void paint(){
   float L=vForm.x*.5,B=vForm.y*.5;
   float2 e=float2(vAt.x/L,vAt.y/B);
   float hull=length(float2(pow(abs(e.x),1.6),e.y));
-  float ring=ramp(1.55,1.02,hull)*ramp(.6,1.,hull)*(.35+.5*vForm.w);
+  float ring=ramp(1.55,1.02,hull)*ramp(.6,1.,hull)*(.35+.5*glmod(vForm.w,2.));
   float back=-(vAt.x+L);
   float tail=back>-4.?exp(-back/(L*2.4))*ramp(B*(.75+back/L*.35),0.,abs(vAt.y))*ramp(-4.,3.,back)*vForm.z:0.;
   float bow=ramp(3.2,0.,abs(abs(vAt.y)-max(0.,(L-vAt.x)*.24+1.)))*ramp(L*1.15,L*.8,vAt.x)*ramp(-L*1.4,L*.6,vAt.x)*vForm.z;
   float dark=ramp(2.3,.7,hull)*.85;
-  gl_FragColor=float4(max(ring,max(tail,bow*.8)),dark,0.,1.);
+  // Room inside the hull that the sea leaves out, on ships that float.
+  float s=e.x*.5,wide=B*(s>.24?sqrt(max(0.,1.-pow((s-.24)/.26,2.1))):1.-.6*pow(max(0.,(-.2-s)/.3),1.6));
+  float dry=step(1.5,vForm.w)*step(abs(e.x),.98)*step(abs(vAt.y),wide*.94-.2);
+  gl_FragColor=float4(max(ring,max(tail,bow*.8)),dark,dry,1.);
 }
 };
 vertex Out wakeVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],const device Each *all [[buffer(1)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
