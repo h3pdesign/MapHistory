@@ -10,6 +10,7 @@ A campaign starts with its id, first and last year and the longitude, latitude a
 Each route below it gives side, kind, name and dates in English and German, and its places.
 Kinds: a advance, r retreat, s by sea, l by air, j journey or trade, f front line. Years after the kind limit a route
 to a part of the campaign, as in "F a 1810-1811". Years before the common era are negative.
+A line "share napoleon | italy1796 egypt1798" shows campaigns of another file here as well, with the sides they need.
 A line "title | English | German" replaces the heading Campaigns above the buttons.
 Longitudes beyond 180 continue a route across the date line. Lines with # are comments.
 """
@@ -27,7 +28,7 @@ def years(text):
     assert first and last and first<=last,text
     return [first,last]
 
-for file in sorted((root/'data/campaigns').glob('*.txt')):
+def parse(file):
     sides,campaigns,title = {},[],[]
     for number,line in enumerate(file.read_text().splitlines(),1):
         if not line.strip() or line.startswith('#'):continue
@@ -41,6 +42,13 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 colour,*name = rest
                 assert re.fullmatch('#[0-9a-f]{6}',colour) and len(name)==2
                 sides[head[5:]] = [colour,*name]
+            elif head.startswith('share '):
+                others,found,_ = parse(file.with_name(head[6:]+'.txt'))
+                for ident in rest[0].split():
+                    campaign = next((c for c in found if c['id']==ident),None)
+                    assert campaign and ident not in [c['id'] for c in campaigns],ident
+                    campaigns.append(campaign)
+                    for key in sorted({r[0] for r in campaign['routes']}):sides.setdefault(key,others[key])
             elif head.startswith('= '):
                 when,view,*name = rest
                 view = [float(v) for v in view.split(',')]
@@ -63,6 +71,10 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 campaign['routes'].append([side,kind,span,*text,points])
         except (AssertionError,ValueError,AttributeError,IndexError) as error:
             raise SystemExit(f'{file.name}:{number}: {error or "wrong format"}\n{line}')
+    return sides,campaigns,title
+
+for file in sorted((root/'data/campaigns').glob('*.txt')):
+    sides,campaigns,title = parse(file)
     text = json.dumps(dict(sides=sides,campaigns=campaigns,**(dict(title=title) if title else {})),ensure_ascii=False,separators=(',',':'))+'\n'
     (out/(file.stem+'.json')).write_text(text)
     print(file.stem,len(campaigns),'campaigns,',sum(len(c['routes']) for c in campaigns),'routes,',len(text)//1024+1,'KB')

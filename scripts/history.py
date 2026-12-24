@@ -13,7 +13,7 @@ INDEX,NOTES = 2048,64
 # Napoleonic wars, American War of Independence, First and Second World War,
 # Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
 # Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
-# Seven Years' War, Denmark, Louis XIV. 9 is free.
+# Seven Years' War, French Revolution (0), Denmark (6). 8 and 9 are free.
 AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
@@ -119,6 +119,10 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
 for i,r in enumerate(events):
     if 1792<=r[0]<=1815 and -25<=r[5]<=45 and 22<=r[6]<=72 and 'N' not in r[2]:
         events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'N'),*r[3:])
+# The French Revolution covers Europe and the campaign in Egypt, which the Napoleonic map shares.
+for i,r in enumerate(events):
+    if 1789<=r[0]<=1799 and '0' not in r[2] and ('U' in r[2] or 'N' in r[2]):
+        events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'0'),*r[3:])
 # The Renaissance covers Europe with its journeys overseas. Regional files can add events with 5.
 for i,r in enumerate(events):
     if 1350<=r[0]<=1600 and 'U' in r[2] and '5' not in r[2]:
@@ -132,10 +136,6 @@ for i,r in enumerate(events):
     # Danish history elsewhere, such as in Norway, Estonia or England.
     if r[0]>=500 and concerns(r,'Danish','Denmark','Danes','Cnut','Christian IV','Jutland','Greenland'):add+='6'
     if set(add)-set(r[2]):events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+add),*r[3:])
-# France under Louis XIV with the neighbours that he fought. Regional files can add events with 8.
-for i,r in enumerate(events):
-    if 1643<=r[0]<=1715 and '8' not in r[2] and (-5<=r[5]<=7 and 42.3<=r[6]<=51.2 and not (r[5]<1.6 and r[6]>50) or concerns(r,'Louis XIV','Turenne','Condé','France','French')):
-        events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'8'),*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
