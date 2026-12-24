@@ -14,7 +14,7 @@ INDEX,NOTES = 2048,64
 # Napoleonic wars, American War of Independence, First and Second World War,
 # Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
 # Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
-# Seven Years' War, French Revolution (0), Denmark (6), Louis XIV (8). 9 is free. Small letters: r Russian Empire, g Britain and Scotland.
+# Seven Years' War, French Revolution (0), Denmark (6), Louis XIV (8). 9 marks inventions. Small letters: r Russian Empire, g Britain and Scotland.
 AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rg'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
