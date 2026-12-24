@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {geoNaturalEarth1} from 'd3-geo'
+import {framing} from './turning.js'
 
 // Match D3's screen coordinates, so the routes remain sharp above either surface.
 function flatMap(){
@@ -350,6 +351,52 @@ export async function createSurface(host,redraw=()=>{}){
         gl_FragColor=vec4(color,1.);
       }`
   })
+  // The drawn maps as a picture that turns with the Earth, see src/turning.js. Each dot of the screen finds its
+  // place on the globe and from there its place in the picture.
+  const maps={sheet:{value:null},size:{value:new T.Vector2()},high:{value:1},ratio:{value:1},now:{value:new T.Matrix3()},then:{value:new T.Matrix3()},nowAt:{value:new T.Vector3()},thenAt:{value:new T.Vector3()}}
+  const drawn=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+    uniforms:maps,transparent:true,premultipliedAlpha:true,depthTest:false,depthWrite:false,
+    vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+    fragmentShader:`
+      uniform sampler2D sheet;
+      uniform vec2 size;
+      uniform float high,ratio;
+      uniform mat3 now,then;
+      uniform vec3 nowAt,thenAt;
+      void main(){
+        vec2 q=(vec2(gl_FragCoord.x,high-gl_FragCoord.y)/ratio-nowAt.xy)/nowAt.z;
+        float rest=1.-dot(q,q);
+        if(rest<0.)discard;
+        // The rows of a matrix are the directions right, down and out of the screen.
+        vec3 p=then*(vec3(q,sqrt(rest))*now);
+        vec2 at=(thenAt.xy+thenAt.z*p.xy)/size;
+        if(p.z<0.||at.x<0.||at.y<0.||at.x>1.||at.y>1.)discard;
+        gl_FragColor=texture2D(sheet,at)*smoothstep(0.,.05,p.z);
+      }`
+  }))
+  drawn.frustumCulled=false
+  drawn.renderOrder=1
+  drawn.visible=false
+  scene.add(drawn)
+  function lay(picture,view){
+    drawn.visible=!!picture
+    if(!picture)return
+    const {canvas}=picture,old=maps.sheet.value
+    if(old?.image!==canvas||old.shows!==picture.version){
+      // Another size needs new room on the graphics card.
+      if(old&&(old.wide!==canvas.width||old.tall!==canvas.height)){old.dispose();maps.sheet.value=null}
+      const texture=maps.sheet.value||=Object.assign(new T.Texture(),{flipY:false,premultiplyAlpha:true,generateMipmaps:false,minFilter:T.LinearFilter,wide:canvas.width,tall:canvas.height})
+      texture.image=canvas
+      texture.shows=picture.version
+      texture.needsUpdate=true
+    }
+    const put=(matrix,at,{x,y,scale,right,down,out})=>{matrix.set(...right,...down,...out);at.set(x,y,scale)}
+    put(maps.now.value,maps.nowAt.value,framing(view))
+    put(maps.then.value,maps.thenAt.value,picture.then)
+    maps.size.value.set(picture.w,picture.h)
+    maps.ratio.value=ratio
+    maps.high.value=surface.height
+  }
   const sphere=new T.SphereGeometry(1,720,360)
   const flat=flatMap()
   const mesh=new T.Mesh(sphere,material)
@@ -372,7 +419,7 @@ export async function createSurface(host,redraw=()=>{}){
     uniforms.bounds.value.set((west+east)/720+.5,(south+north)/360+.5,(east-west)/360,(north-south)/180)
     if(previous!==chart)previous.dispose()
   }
-  function paint({w,h,dpr,globe,lon,lat,projection,blend,gain,tilt,tone,dim=1,turned=0}){
+  function paint({w,h,dpr,globe,lon,lat,projection,blend,gain,tilt,tone,dim=1,turned=0,picture}){
     if(w!==width||h!==height||dpr!==ratio){
       width=w;height=h;ratio=dpr
       renderer.setPixelRatio(dpr)
@@ -400,6 +447,7 @@ export async function createSurface(host,redraw=()=>{}){
     // The upright area around a turned view.
     const cos=Math.abs(Math.cos(turned*rad)),sin=Math.abs(Math.sin(turned*rad))
     terrain(lon,lat,scale,dpr,w*cos+h*sin,h*cos+w*sin,globe)
+    lay(picture,{projection,lon,lat,turned})
     renderer.render(scene,camera)
   }
   return Object.assign(paint,{setChart,maxSize:renderer.capabilities.maxTextureSize})

@@ -696,7 +696,7 @@ Thasos 24.71 40.78 Thasos
 Abdera 24.98 40.93 Abdera
 Aegina 23.43 37.75 Aegina~Ägina
 SalamisCyprus 33.9 35.18 Salamis · Cyprus~Salamis · Zypern
-Thurii 16.49 39.72 Thurii~Thurioi
+Thurii 16.4925 39.7195 Thurii~Thurioi
 Sybota 20.24 39.41 Sybota
 TheatreOfDionysus 23.7277 37.9704 Theatre of Dionysus~Dionysostheater
 Mytilene 26.55 39.11 Mytilene
@@ -735,7 +735,7 @@ Delphi 22.5 38.482 Delphi
 Cyrene 21.858 32.825 Cyrene~Kyrene
 Beneventum 14.78 41.13 Beneventum~Benevent
 Paestum 15.0015 40.4236 Paestum
-Tarentum 17.24 40.476 Tarentum~Tarent
+Tarentum 17.2385 40.4715 Tarentum~Tarent
 Argos 22.72 37.63 Argos
 Nicomedia 29.92 40.765 Nicomedia~Nikomedia
 Perga 30.854 36.961 Perga~Perge
@@ -874,12 +874,12 @@ RhoneCrossing 4.75 43.95 Lower Rhône~Untere Rhone
 AlpsPass 6.95 45.0 Western Alps~Westalpen
 Casilinum 14.213 41.111 Casilinum · Capua
 Petelia 17.05 39.11 Petelia · Strongoli
-Cumae 14.054 40.848 Cumae
+Cumae 14.0590 40.8478 Cumae
 Herdonea 15.63 41.31 Herdonea · Ordona
 Canusium 16.066 41.223 Canusium · Canosa
 Hecatompylos 54.04 35.96 Hecatompylos~Hekatompylos
 Phoenice 20.057 39.913 Phoenice · Finiq~Phoinike · Finiq
-Locri 16.237 38.209 Epizephyrian Locri~Lokroi Epizephyrioi
+Locri 16.2350 38.2140 Epizephyrian Locri~Lokroi Epizephyrioi
 GenoaG 8.93 44.408 Genua · Genoa~Genua
 Messene 21.920 37.175 Messene
 Abydus 26.405 40.195 Abydus · Dardanelles~Abydos · Dardanellen

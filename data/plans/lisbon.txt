@@ -1,0 +1,139 @@
+# Lisbon from Roman Olisipo to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|-200|714|~|-||poly:-9.1343,38.7145 -9.1318,38.7142 -9.1303,38.7118 -9.1298,38.7100 -9.1308,38.7088 -9.1345,38.7083 -9.1375,38.7090 -9.1370,38.7115 -9.1352,38.7125
+g|9|714|1375|~|-||poly:-9.1343,38.7145 -9.1318,38.7142 -9.1303,38.7118 -9.1290,38.7112 -9.1285,38.7100 -9.1308,38.7088 -9.1345,38.7083 -9.1395,38.7075 -9.1400,38.7135 -9.1360,38.7145
+g|9|1375|1550||-||poly:-9.1255,38.7122 -9.1268,38.7158 -9.1300,38.7185 -9.1362,38.7162 -9.1390,38.7185 -9.1418,38.7158 -9.1432,38.7135 -9.1437,38.7108 -9.1432,38.7062 -9.1370,38.7060 -9.1330,38.7078 -9.1290,38.7098
+g|9|1550|1780|~|-||poly:-9.1200,38.7180 -9.1240,38.7200 -9.1300,38.7195 -9.1362,38.7190 -9.1390,38.7215 -9.1430,38.7180 -9.1480,38.7190 -9.1540,38.7165 -9.1600,38.7110 -9.1610,38.7055 -9.1540,38.7050 -9.1432,38.7055 -9.1370,38.7060 -9.1330,38.7078 -9.1290,38.7098 -9.1230,38.7135
+g|9|1500|1880|~|-||poly:-9.2100,38.6995 -9.2100,38.6962 -9.1990,38.6965 -9.1960,38.6975 -9.1970,38.7000
+g|9|1780|1880|~|-||poly:-9.1160,38.7230 -9.1250,38.7260 -9.1350,38.7250 -9.1430,38.7260 -9.1500,38.7230 -9.1600,38.7190 -9.1720,38.7100 -9.1720,38.7030 -9.1610,38.7045 -9.1432,38.7055 -9.1370,38.7060 -9.1330,38.7078 -9.1290,38.7098 -9.1230,38.7135 -9.1190,38.7180
+g|9|1880|1950|~|-||poly:-9.1100,38.7290 -9.1200,38.7350 -9.1350,38.7420 -9.1500,38.7430 -9.1650,38.7300 -9.1750,38.7200 -9.1900,38.7080 -9.2100,38.7050 -9.2130,38.6950 -9.1950,38.6965 -9.1750,38.7010 -9.1610,38.7040 -9.1432,38.7050 -9.1370,38.7060 -9.1330,38.7078 -9.1290,38.7098 -9.1230,38.7135 -9.1160,38.7220
+g|9|1950|||-||built:lisbon_today,30
+h|0|||~|-||waters:45000
+r|3|1760||~|-||net:-9.1405,38.7142 -9.1362,38.7142 -9.1350,38.7075 -9.1402,38.7068
+r|3|900||~|-||net:-9.1343,38.7145 -9.1318,38.7142 -9.1303,38.7118 -9.1285,38.7112 -9.1285,38.7100 -9.1308,38.7088 -9.1350,38.7083 -9.1352,38.7125 - poly:-9.1405,38.7142 -9.1362,38.7142 -9.1350,38.7075 -9.1402,38.7068
+r|3|1375||~|-||net:-9.1255,38.7122 -9.1268,38.7158 -9.1300,38.7185 -9.1362,38.7162 -9.1390,38.7185 -9.1418,38.7158 -9.1432,38.7135 -9.1437,38.7108 -9.1432,38.7062 -9.1370,38.7060 -9.1330,38.7078 -9.1290,38.7098 - poly:-9.1405,38.7142 -9.1362,38.7142 -9.1350,38.7075 -9.1402,38.7068 - poly:-9.1343,38.7145 -9.1318,38.7142 -9.1303,38.7118 -9.1285,38.7112 -9.1285,38.7100 -9.1308,38.7088 -9.1350,38.7083 -9.1352,38.7125
+r|3|1600||~|-||net:-9.1200,38.7180 -9.1240,38.7200 -9.1300,38.7195 -9.1362,38.7190 -9.1390,38.7215 -9.1430,38.7180 -9.1480,38.7190 -9.1540,38.7165 -9.1600,38.7110 -9.1610,38.7055 -9.1540,38.7050 -9.1432,38.7055 - poly:-9.1405,38.7142 -9.1362,38.7142 -9.1350,38.7075 -9.1402,38.7068 - poly:-9.1343,38.7145 -9.1318,38.7142 -9.1303,38.7118 -9.1285,38.7112 -9.1285,38.7100 -9.1308,38.7088 -9.1350,38.7083 -9.1352,38.7125 - poly:-9.1255,38.7122 -9.1268,38.7158 -9.1300,38.7185 -9.1362,38.7162 -9.1390,38.7185 -9.1418,38.7158 -9.1432,38.7135 -9.1437,38.7108 -9.1432,38.7062 -9.1370,38.7060 -9.1330,38.7078 -9.1290,38.7098
+r|3|1800||~|-||net:-9.1160,38.7230 -9.1250,38.7260 -9.1350,38.7250 -9.1430,38.7260 -9.1500,38.7230 -9.1600,38.7190 -9.1720,38.7100 -9.1720,38.7030 -9.1610,38.7045 -9.1432,38.7055 -9.1290,38.7098 -9.1230,38.7135 -9.1190,38.7180 - poly:-9.1405,38.7142 -9.1362,38.7142 -9.1350,38.7075 -9.1402,38.7068 - poly:-9.1343,38.7145 -9.1318,38.7142 -9.1303,38.7118 -9.1285,38.7112 -9.1285,38.7100 -9.1308,38.7088 -9.1350,38.7083 -9.1352,38.7125 - poly:-9.1255,38.7122 -9.1268,38.7158 -9.1300,38.7185 -9.1362,38.7162 -9.1390,38.7185 -9.1418,38.7158 -9.1432,38.7135 -9.1437,38.7108 -9.1432,38.7062 -9.1370,38.7060 -9.1330,38.7078 -9.1290,38.7098 - poly:-9.1200,38.7180 -9.1240,38.7200 -9.1300,38.7195 -9.1362,38.7190 -9.1390,38.7215 -9.1430,38.7180 -9.1480,38.7190 -9.1540,38.7165 -9.1600,38.7110 -9.1610,38.7055 -9.1540,38.7050 -9.1432,38.7055
+r|3|1890||~|-||net:-9.1100,38.7290 -9.1200,38.7350 -9.1350,38.7420 -9.1500,38.7430 -9.1650,38.7300 -9.1750,38.7200 -9.1900,38.7080 -9.2100,38.7050 -9.2130,38.6950 -9.1950,38.6965 -9.1750,38.7010 -9.1610,38.7040 -9.1432,38.7050 -9.1370,38.7060 -9.1330,38.7078 -9.1290,38.7098 -9.1230,38.7135 -9.1160,38.7220 - poly:-9.1405,38.7142 -9.1362,38.7142 -9.1350,38.7075 -9.1402,38.7068 - poly:-9.1343,38.7145 -9.1318,38.7142 -9.1303,38.7118 -9.1285,38.7112 -9.1285,38.7100 -9.1308,38.7088 -9.1350,38.7083 -9.1352,38.7125 - poly:-9.1255,38.7122 -9.1268,38.7158 -9.1300,38.7185 -9.1362,38.7162 -9.1390,38.7185 -9.1418,38.7158 -9.1432,38.7135 -9.1437,38.7108 -9.1432,38.7062 -9.1370,38.7060 -9.1330,38.7078 -9.1290,38.7098 - poly:-9.1200,38.7180 -9.1240,38.7200 -9.1300,38.7195 -9.1362,38.7190 -9.1390,38.7215 -9.1430,38.7180 -9.1480,38.7190 -9.1540,38.7165 -9.1600,38.7110 -9.1610,38.7055 -9.1540,38.7050 -9.1432,38.7055 - poly:-9.1160,38.7230 -9.1250,38.7260 -9.1350,38.7250 -9.1430,38.7260 -9.1500,38.7230 -9.1600,38.7190 -9.1720,38.7100 -9.1720,38.7030 -9.1610,38.7045 -9.1432,38.7055 -9.1290,38.7098 -9.1230,38.7135 -9.1190,38.7180
+r|2|1870|||-||net:main
+e|3|1856|||-||net:rail
+h|0||||Tagus|Tejo|l:-9.1350,38.6980
+w|0|-50|450|?|Roman wall of Olisipo|Römische Mauer von Olisipo|line:-9.1343,38.7145 -9.1318,38.7142 -9.1303,38.7118 -9.1298,38.7100 -9.1308,38.7088 -9.1345,38.7085 -9.1355,38.7100 -9.1352,38.7125 -9.1343,38.7145
+w|0|900|1500|~|Moorish wall|Maurische Mauer (Cerca Moura)|line:-9.1340,38.7145 -9.1318,38.7142 -9.1303,38.7120 -9.1300,38.7100 -9.1308,38.7090 -9.1345,38.7090 -9.1352,38.7100 -9.1352,38.7125 -9.1340,38.7145
+w|0|1375|1755|~|Wall of King Ferdinand|Mauer König Ferdinands|line:-9.1255,38.7122 -9.1268,38.7158 -9.1300,38.7185 -9.1362,38.7162 -9.1390,38.7185 -9.1418,38.7158 -9.1432,38.7135 -9.1437,38.7108 -9.1432,38.7065 -9.1370,38.7065 -9.1330,38.7082 -9.1290,38.7100 -9.1255,38.7122
+s|0|20|500||Roman theatre|Römisches Theater|l:-9.1324,38.7109
+f|0|1050|||Castle of Saint George|Burg São Jorge|poly:-9.1345,38.7146 -9.1330,38.7146 -9.1325,38.7135 -9.1330,38.7128 -9.1342,38.7130 -9.1347,38.7138
+b|0|1511|1755|~|Ribeira Palace|Königspalast Ribeira|rect:-9.1382,38.7078,150,110,10
+s|1|1755|1755||Opera do Tejo (opened and destroyed in 1755)|Ópera do Tejo (1755 eröffnet und zerstört)|l:-9.1395,38.7072
+x|1|1504|1755|~|All Saints' Hospital|Allerheiligenhospital|rect:-9.1378,38.7136,100,100,10
+b|1|1450|1836|~|Estaus Palace (seat of the Inquisition)|Estaus-Palast (Sitz der Inquisition)|rect:-9.1395,38.7148,40,90,10
+v|0|1755|1765|~|Destroyed by earthquake, sea wave and fire in 1755|1755 durch Erdbeben, Flutwelle und Feuer zerstört|poly:-9.1437,38.7155 -9.1362,38.7158 -9.1345,38.7140 -9.1350,38.7110 -9.1330,38.7082 -9.1370,38.7065 -9.1440,38.7065 -9.1455,38.7105
+j|0|1500|||Alfama||l:-9.1290,38.7118
+j|0|1513|||Bairro Alto||l:-9.1447,38.7130
+j|0|1760|||Baixa (rebuilt after 1755)|Baixa (nach 1755 neu gebaut)|l:-9.1375,38.7108
+j|1|1150|||Mouraria||l:-9.1350,38.7155
+j|1|1500|||Belém||l:-9.2050,38.6985
+j|2|1700|||Estrela||l:-9.1590,38.7130
+j|2|1700|||Alcântara||l:-9.1770,38.7045
+j|2|1880|||Avenidas Novas||l:-9.1480,38.7370
+a|0|1500|1755||Terreiro do Paço (palace square)|Terreiro do Paço (Schlossplatz)|l:-9.1365,38.7075
+a|0|1775|||Praça do Comércio||at:-9.1365,38.7077
+a|0|1300|||Rossio||l:-9.1393,38.7138
+r|0|1886|||Avenida da Liberdade||road:Avenida da Liberdade
+r|0|1760|||Rua Augusta||road:Rua Augusta
+r|1|1760|||Rua do Ouro||road:Rua Áurea
+r|1|1760|||Rua da Prata||road:Rua da Prata
+r|1|1903|||Avenida Almirante Reis||road:Avenida Almirante Reis
+r|1|1500|||Rua Garrett (Chiado)||road:Rua Garrett
+r|2|1859|||Rua 24 de Julho|Avenida 24 de Julho|road:Avenida 24 de Julho
+q|1|1748|||Águas Livres Aqueduct|Aquädukt Águas Livres|osm:Aqueduto das Águas Livres
+o|1|1903|||Edward VII Park|Park Eduards VII.|l:-9.1530,38.7285
+f|0|1519|||Belém Tower|Turm von Belém|l:-9.2160,38.6916
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+t|0|1502|||Jerónimos Monastery|Mosteiro dos Jerónimos|at:-9.205518,38.697746,2620
+x|0|1966|||Bridge of 25 April|Brücke des 25. April|l:-9.17815,38.69418
+t|0|1150|||Lisbon Cathedral|Kathedrale von Lissabon|at:-9.1328,38.709818,3986
+x|0|1960|||Padrão dos Descobrimentos|Denkmal der Entdeckungen|at:-9.2057,38.693605,677
+x|0|1690|||Alvor Palace (Museum of Ancient Art)|Alvor-Palast (Museum für alte Kunst)|l:-9.16072,38.70530
+x|0|1969|||Calouste Gulbenkian Museum|Museum Calouste Gulbenkian|l:-9.15417,38.73667
+t|0|1682|||Church of Santa Engrácia|Igreja de Santa Engrácia|at:-9.124683,38.714978,2081
+t|0|1598|||São Bento Monastery, since 1834 Parliament|Kloster São Bento, seit 1834 Parlament|at:-9.153836,38.712671,8293
+t|0|1985|||Lisbon Central Mosque|Zentralmoschee Lissabon|at:-9.158765,38.735592,2261
+b|0|1802|||Palace of Ajuda|Palácio Nacional da Ajuda|at:-9.197833,38.707631,8546
+s|0|1793|||Teatro Nacional de São Carlos||at:-9.141714,38.709407,2164
+t|0|1147|||Monastery of São Vicente de Fora|Kloster São Vicente de Fora|at:-9.12749,38.714729,6826
+x|1|1873|||Rua Augusta Arch|Arco da Rua Augusta|at:-9.136816,38.708443,295
+t|1|1389|||Carmo Convent|Karmeliterkloster|at:-9.14016,38.712177,2175
+t|1|1790|||Estrela Basilica|Basílica da Estrela|at:-9.160913,38.713163,6804
+x|1|1890|||Rossio railway station|Bahnhof Lissabon Rossio|at:-9.141902,38.714625,8052
+x|1|1509|||Madre de Deus Convent (Azulejo Museum)|Kloster Madre de Deus (Azulejo-Museum)|l:-9.11389,38.72440
+x|1|1865|||Santa Apolónia Station|Bahnhof Lissabon Santa Apolónia|at:-9.122783,38.713959,3402
+x|1|1928|||Cais do Sodré railway station|Bahnhof Lissabon Cais do Sodré|at:-9.144636,38.705888,4928
+x|1|1909|||Tejo Power Station|Tejo-Kraftwerk|l:-9.19611,38.69556
+s|1|1956|||Estádio do Restelo||at:-9.208759,38.702582,16754
+x|1|1878|||Astronomical Observatory of Lisbon|Sternwarte Lissabon|at:-9.187434,38.710518,855
+s|1|1846|||Teatro Nacional D. Maria II||at:-9.139771,38.714779,1750
+t|1|1993|||Belém Cultural Center|Centro Cultural de Belém|at:-9.207612,38.695618,7729
+o|1|1884|||Lisbon Zoo|Zoo Lissabon|at:-9.171904,38.745367,247283
+x|1|2016|||Museum of Art, Architecture and Technology|Museu de Arte, Arquitetura e Tecnologia|at:-9.193624,38.695934,7573
+t|1|1241|||Igreja de São Domingos||l:-9.13845,38.71472
+s|1|1892|||Campo Pequeno Bullring|Praça de Touros do Campo Pequeno|at:-9.145195,38.74258,3272
+n|1|1833|||Prazeres Cemetery|Cemitério dos Prazeres|at:-9.171422,38.713366,118241
+x|1|1887|||Estação Ferroviária de Alcântara-Terra|Bahnhof Lissabon Alcântara-Terra|at:-9.173159,38.707541,2265
+t|1|1750|||Necessidades Palace|Palácio das Necessidades|at:-9.17095,38.707002,10767
+o|1|1878|||Jardim Botânico de Lisboa|Botanischer Garten Lissabon|at:-9.148856,38.718534,47384
+x|1|1890|||Alcântara-Mar train station|Bahnhof Lissabon Alcântara-Mar|at:-9.174147,38.702421,266
+t|1|1760|||Igreja da Memória||at:-9.201979,38.702973,508
+x|1|1732|||Livraria Bertrand||at:-9.141113,38.710627,167
+n|1|1833|||Alto de São João Cemetery|Cemitério do Alto de São João|at:-9.120374,38.729672,211199
+s|1|1926|||Estádio da Tapadinha||at:-9.180298,38.709818,1519
+o|1|1842|||Jardim da Estrela||at:-9.159053,38.714695,44764
+o|1|1864|||Jardim de São Pedro de Alcântara||at:-9.144126,38.715057,6280
+x|1|1891|||Hotel Avenida Palace||at:-9.141098,38.714763,904
+x|1|1999|||Carris Museum||l:-9.18056,38.70222
+o|1|1768|||Jardim Botânico da Ajuda||at:-9.200781,38.706161,35705
+s|2|1948|||Cinemateca Portuguesa||at:-9.148701,38.720825,404
+s|2|1922|||Teatro Maria Vitória||at:-9.146412,38.719342,1003
+x|2|1899|||Palacete Mayer||at:-9.145578,38.719319,829
+s|2|1867|||Teatro da Trindade||at:-9.14259,38.711887,977
+s|2|1890|||Coliseu dos Recreios||at:-9.140349,38.716645,4414
+x|2|1890|||Belém train station|Bahnhof Lissabon Belém|l:-9.19804,38.69615
+n|2|1724|||British Cemetery||at:-9.160433,38.716438,15115
+s|2|1894|||Teatro São Luiz||at:-9.142298,38.709267,1559
+t|2|1911|||Igreja dos Anjos||at:-9.134503,38.724471,672
+s|2|1913|||Teatro Politeama||at:-9.141058,38.716529,1082
+t|2|1736|||Igreja do Menino Deus||at:-9.131451,38.713639,684
+s|2|1928|||Campo das Salésias||l:-9.19556,38.70111
+s|2|1973|2016||Teatro da Cornucópia||l:-9.15403,38.71797
+s|2|1926|||Teatro Variedades||at:-9.145999,38.718937,878
+t|2|1582|||Capela e Convento das Flamengas||at:-9.178758,38.704394,1899
+n|2|1787|||Cemitério da Ajuda||at:-9.203909,38.708782,47499
+n|2|1822|||Cemitério Alemão||at:-9.164993,38.714373,2347
+t|2|1696|||Antigo Convento de Nossa Senhora de Jesus||at:-9.149696,38.713136,936
+x|2|1794|||Palace of the Dukes of Palmela||at:-9.153429,38.719304,632
+t|2|1768|||Capela de Nossa Senhora de Monserrate||at:-9.156602,38.721833,219
+o|2|1801|||Jardim Alfredo Keil||at:-9.145283,38.717881,7711
+s|2|1922|2015||Theatre ABC||l:-9.14685,38.71933
+s|2|2016|||Teatro Capitólio||at:-9.146662,38.718845,1206
+s|2|1845|||Teatro Ginásio||at:-9.142466,38.711263,1285
+a|2|1877|||Largo de Dona Estefânia||l:-9.14089,38.73166
+t|2|1952|||Cinema Império|Cine Imperio & Estudio|at:-9.134296,38.73634,1409
+s|2|1866|1957||Teatro Apolo||l:-9.13562,38.71695
+b|2|1501|||Palácio de Palhavã||at:-9.156931,38.736866,1821
+s|2|1977|||Pavilhão Acácio Rosa||at:-9.210028,38.70145,1917
+o|2|1997|||Parque Recreativo dos Moinhos de Santana||at:-9.206082,38.708828,52953
+b|2|1747|||Palácio Ludovice||at:-9.144211,38.714112,888
+s|2|1888|1967||Teatro da Avenida||l:-9.14431,38.71961
+t|2|2016|||Museu do Dinheiro||at:-9.138722,38.708623,741
+x|2|1983|1987||Portugal. Ministério do Trabalho e Segurança Social||l:-9.13813,38.74162
+n|2|1865|||Cemitério Judaico de Lisboa|Jüdische Friedhöfe|at:-9.118383,38.725274,4796
+o|2|2023|||Jardim do Caracol da Penha||at:-9.132771,38.729118,9379
+b|2|1367||~|Cadeia do Limoeiro||at:-9.130845,38.710535,701
+t|2|1591|1834||Convento do Desterro|Kloster Nossa Senhora do Desterro|l:-9.13611,38.72028
+o|2|1882|||Augusto Gil Garden||at:-9.131003,38.716043,1337
+s|2|1925|1940||Estádio das Amoreiras||l:-9.16328,38.72412
+x|2|1912|||Prédio na Avenida da Liberdade, 206-218|Avenida da Liberdade, nºs 206-218|at:-9.146375,38.721977,453
+x|2|1901|||Gebäude des Diário de Notícias||at:-9.148458,38.724687,1037
+x|2|1908|||Fábrica de Armamento de Braço de Prata||l:-9.10139,38.74385
+s|2|1949|||Estádio Engenheiro Carlos Salema||at:-9.110528,38.743584,1525

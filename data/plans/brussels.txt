@@ -1,0 +1,217 @@
+# Brussels from the castle on the island in the Senne to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|1000|1200|~|-||poly:4.3462,50.8480 4.3480,50.8502 4.3510,50.8500 4.3545,50.8475 4.3535,50.8455 4.3490,50.8455
+g|9|1050|1200|~|-||poly:4.3590,50.8440 4.3595,50.8425 4.3620,50.8420 4.3622,50.8445
+g|9|1200|1383||-||poly:4.3478,50.8508 4.3497,50.8512 4.3550,50.8511 4.3600,50.8490 4.3620,50.8470 4.3617,50.8408 4.3565,50.8410 4.3530,50.8424 4.3508,50.8434 4.3470,50.8458 4.3460,50.8480
+g|9|1383|1830||-||poly:4.3482,50.8580 4.3550,50.8561 4.3598,50.8546 4.3655,50.8535 4.3680,50.8525 4.3692,50.8478 4.3671,50.8430 4.3658,50.8407 4.3619,50.8386 4.3550,50.8358 4.3492,50.8333 4.3450,50.8330 4.3424,50.8339 4.3409,50.8389 4.3388,50.8448 4.3377,50.8481 4.3377,50.8500 4.3417,50.8530
+g|9|1830|1950|~|-||poly:4.3480,50.8650 4.3600,50.8680 4.3720,50.8660 4.3800,50.8560 4.3850,50.8450 4.3800,50.8370 4.3700,50.8290 4.3560,50.8260 4.3420,50.8270 4.3330,50.8330 4.3250,50.8420 4.3240,50.8510 4.3330,50.8590
+g|9|1950|||-||built:brussels_today,30
+r|3|1000||~|-||net:4.3462,50.8480 4.3480,50.8502 4.3510,50.8500 4.3545,50.8475 4.3535,50.8455 4.3490,50.8455
+r|3|1200||~|-||net:4.3478,50.8508 4.3497,50.8512 4.3550,50.8511 4.3600,50.8490 4.3620,50.8470 4.3617,50.8408 4.3565,50.8410 4.3530,50.8424 4.3508,50.8434 4.3470,50.8458 4.3460,50.8480 - poly:4.3462,50.8480 4.3480,50.8502 4.3510,50.8500 4.3545,50.8475 4.3535,50.8455 4.3490,50.8455
+r|3|1383||~|-||net:4.3482,50.8580 4.3550,50.8561 4.3598,50.8546 4.3655,50.8535 4.3680,50.8525 4.3692,50.8478 4.3671,50.8430 4.3658,50.8407 4.3619,50.8386 4.3550,50.8358 4.3492,50.8333 4.3450,50.8330 4.3424,50.8339 4.3409,50.8389 4.3388,50.8448 4.3377,50.8481 4.3377,50.8500 4.3417,50.8530 - poly:4.3462,50.8480 4.3480,50.8502 4.3510,50.8500 4.3545,50.8475 4.3535,50.8455 4.3490,50.8455 - poly:4.3478,50.8508 4.3497,50.8512 4.3550,50.8511 4.3600,50.8490 4.3620,50.8470 4.3617,50.8408 4.3565,50.8410 4.3530,50.8424 4.3508,50.8434 4.3470,50.8458 4.3460,50.8480
+r|3|1840||~|-||net:4.3480,50.8650 4.3600,50.8680 4.3720,50.8660 4.3800,50.8560 4.3850,50.8450 4.3800,50.8370 4.3700,50.8290 4.3560,50.8260 4.3420,50.8270 4.3330,50.8330 4.3250,50.8420 4.3240,50.8510 4.3330,50.8590 - poly:4.3462,50.8480 4.3480,50.8502 4.3510,50.8500 4.3545,50.8475 4.3535,50.8455 4.3490,50.8455 - poly:4.3478,50.8508 4.3497,50.8512 4.3550,50.8511 4.3600,50.8490 4.3620,50.8470 4.3617,50.8408 4.3565,50.8410 4.3530,50.8424 4.3508,50.8434 4.3470,50.8458 4.3460,50.8480 - poly:4.3482,50.8580 4.3550,50.8561 4.3598,50.8546 4.3655,50.8535 4.3680,50.8525 4.3692,50.8478 4.3671,50.8430 4.3658,50.8407 4.3619,50.8386 4.3550,50.8358 4.3492,50.8333 4.3450,50.8330 4.3424,50.8339 4.3409,50.8389 4.3388,50.8448 4.3377,50.8481 4.3377,50.8500 4.3417,50.8530
+r|2|1870|||-||net:main
+e|3|1835|||-||net:rail
+h|0|1561|||-||waters:3000;4.3700,50.9200 4.3100,50.9200 4.3377,50.8520 4.3417,50.8535 4.3482,50.8583 4.3560,50.8583
+h|0|1832|||-||waters:3000;4.3480,50.8584 4.3415,50.8536 4.3378,50.8490 4.3300,50.8380 4.3000,50.8200 4.2900,50.8500 4.3300,50.8650
+h|0|1000|1870|~|Senne|Zenne|way:4.3200,50.8330 4.3330,50.8380 4.3395,50.8405 4.3440,50.8440 4.3466,50.8460 4.3466,50.8484 4.3490,50.8503 4.3515,50.8530 4.3530,50.8565 4.3560,50.8640 4.3620,50.8720,12
+w|0|1200|1530|~|First wall|Erste Mauer|line:4.3478,50.8508 4.3497,50.8512 4.3550,50.8511 4.3600,50.8490 4.3620,50.8470 4.3617,50.8408 4.3565,50.8410 4.3530,50.8424 4.3508,50.8434 4.3470,50.8458 4.3460,50.8480 4.3478,50.8508
+w|0|1383|1820|~|Second wall|Zweite Mauer|line:4.3482,50.8580 4.3550,50.8561 4.3598,50.8546 4.3655,50.8535 4.3680,50.8525 4.3692,50.8478 4.3671,50.8430 4.3658,50.8407 4.3619,50.8386 4.3550,50.8358 4.3492,50.8333 4.3450,50.8330 4.3424,50.8339 4.3409,50.8389 4.3388,50.8448 4.3377,50.8481 4.3377,50.8500 4.3417,50.8530 4.3482,50.8580
+w|0|1675|1782|~|Bastions of the Spanish time|Bastionen der spanischen Zeit|line:4.34775,50.85766 4.34709,50.85784 4.34780,50.85906 4.34931,50.85818 4.34884,50.85782 4.35436,50.85628 4.35446,50.85674 4.35573,50.85709 4.35612,50.85625 4.35563,50.85590 4.35917,50.85480 4.35931,50.85525 4.36044,50.85562 4.36086,50.85486 4.36047,50.85447 4.36494,50.85361 4.36496,50.85399 4.36610,50.85433 4.36644,50.85356 4.36599,50.85330 4.36751,50.85270 4.36768,50.85306 4.36920,50.85300 4.36870,50.85209 4.36809,50.85213 4.36909,50.84824 4.36975,50.84843 4.37093,50.84774 4.36964,50.84714 4.36901,50.84737 4.36729,50.84343 4.36802,50.84343 4.36875,50.84267 4.36746,50.84232 4.36686,50.84258 4.36604,50.84112 4.36677,50.84108 4.36722,50.84008 4.36557,50.83999 4.36526,50.84041 4.36244,50.83889 4.36304,50.83863 4.36293,50.83772 4.36153,50.83792 4.36131,50.83836 4.35559,50.83604 4.35614,50.83573 4.35596,50.83489 4.35466,50.83511 4.35442,50.83555 4.34978,50.83355 4.35034,50.83325 4.34980,50.83228 4.34839,50.83279 4.34850,50.83325 4.34558,50.83304 4.34581,50.83268 4.34472,50.83211 4.34406,50.83290 4.34449,50.83318 4.34291,50.83372 4.34277,50.83335 4.34123,50.83337 4.34168,50.83429 4.34229,50.83426 4.34103,50.83846 4.34037,50.83826 4.33921,50.83868 4.34002,50.83936 4.34075,50.83933 4.33895,50.84437 4.33831,50.84415 4.33711,50.84457 4.33793,50.84526 4.33865,50.84524 4.33782,50.84773 4.33727,50.84755 4.33625,50.84800 4.33710,50.84858 4.33770,50.84848 4.33770,50.84962 4.33710,50.84952 4.33633,50.85032 4.33773,50.85061 4.33808,50.85029 4.34125,50.85266 4.34058,50.85285 4.34037,50.85370 4.34172,50.85372 4.34215,50.85334 4.34775,50.85766
+v|0|1695|1702|~|Bombarded by the French in 1695|1695 von den Franzosen beschossen|poly:4.3478,50.8485 4.3500,50.8500 4.3545,50.8498 4.3562,50.8475 4.3540,50.8440 4.3505,50.8430 4.3480,50.8455
+j|0|1000|||Saint-Géry Island|Insel Saint-Géry|l:4.3473,50.8480
+j|0|1200|||Coudenberg||l:4.3605,50.8432
+j|1|1200|||Sablon||l:4.3557,50.8405
+j|1|1383|||Marolles|Marollen|l:4.3470,50.8365
+j|1|1561|||Harbour quarter|Hafenviertel|l:4.3480,50.8540
+j|1|1838|||Leopold Quarter|Leopoldviertel|l:4.3720,50.8420
+j|2|1830|||Molenbeek||l:4.3320,50.8550
+j|2|1830|||Ixelles||l:4.3680,50.8330
+j|2|1830|||Saint-Gilles||l:4.3450,50.8280
+j|2|1830|||Schaerbeek||l:4.3760,50.8640
+j|2|1958|||European Quarter|Europaviertel|l:4.3810,50.8425
+a|0|1200|||Grand-Place||l:4.3524,50.8467
+a|1|1782|||Place Royale|Königsplatz|l:4.3595,50.8424
+a|1|1775|||Place des Martyrs||l:4.3563,50.8515
+b|0|1455|||Town Hall|Rathaus|l:4.3514,50.8465
+x|1|1619|||Manneken Pis||l:4.3500,50.8450
+x|1|1873|||Stock Exchange|Börse|osm:Bourse - Beurs
+x|1|1880|||Royal Museum of Fine Arts|Königliches Kunstmuseum|l:4.3577,50.8418
+x|1|1969|||Berlaymont||at:4.3830,50.8438,5000
+w|1|1381|||Halle Gate|Hallepoort|l:4.3450,50.8333
+x|2|1841|1952|~|First North Station|Erster Nordbahnhof|l:4.3575,50.8553
+r|0|1200|||Rue de la Madeleine||road:Rue de la Madeleine - Magdalenasteenweg
+r|0|1871|||Boulevard Anspach||road:Boulevard Anspach - Anspachlaan
+r|0|1777|||Rue Royale||road:Rue Royale - Koningsstraat
+r|0|1200|||Rue Haute||road:Rue Haute - Hoogstraat
+r|1|1864|||Avenue Louise||road:Avenue Louise - Louizalaan
+r|1|1200|||Rue de Flandre||road:Rue de Flandre - Vlaamsesteenweg
+r|1|1383|||Rue Neuve||road:Rue Neuve - Nieuwstraat
+r|1|1880|||Rue de la Loi||road:Rue de la Loi - Wetstraat
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+s|0|1917|||Lotto Park||at:4.296928,50.834143,14299
+t|0|1226|||Cathedral of St. Michael and St. Gudula|Kathedrale St. Michael und St. Gudula|at:4.360061,50.847843,4506
+t|0|1935|||National Basilica of the Sacred Heart|Nationalbasilika des Heiligen Herzens|at:4.316937,50.86708,7499
+b|0|1783|||Royal Palace of Brussels|Königlicher Palast|at:4.362272,50.841928,10372
+x|0|1869|||Brussels-South railway station|Bahnhof Bruxelles-Midi/Brussel-Zuid|at:4.336232,50.835657,29314
+x|0|1969|||Royal Library of Belgium|Königliche Bibliothek von Belgien|at:4.356198,50.843369,8936
+x|0|1883|||Palace of Justice of Brussels|Justizpalast von Brüssel|at:4.351605,50.836658,23580
+b|0|1894|||Hôtel Tassel||at:4.361983,50.827783,153
+x|0|1952|||Brussels-North railway station|Bahnhof Bruxelles-Nord/Brussel-Noord|at:4.360885,50.860389,3955
+o|0|1880|||Cinquantenaire Park|Jubelpark|at:4.393492,50.841037,325954
+x|0|1901|||Horta Museum|Horta-Museum|at:4.355519,50.824152,147
+x|0|1935|||Eastman clinic (House of European History)|Eastman-Klinik (Haus der europäischen Geschichte)|l:4.37876,50.83994
+s|1|1700|||Royal Theatre of La Monnaie|Brüsseler Opernhaus La Monnaie/De Munt|at:4.354241,50.8496,2084
+t|1|1978|||Great Mosque of Brussels|Große Moschee|at:4.387782,50.843496,1220
+x|1|1937|||Brussels-Central railway station|Bahnhof Bruxelles-Central/Brussel-Centraal|at:4.357011,50.8454,4200
+t|1|1907|||Chapel of the Resurrection|Chapelle de la Résurrection|at:4.378514,50.841425,176
+x|1|1906|||Waucquez department store (Comic Strip Centre)|Kaufhaus Waucquez (Comiczentrum)|at:4.360178,50.851249,1751
+t|1|1854|||Church of Our Lady of Laeken|Liebfrauenkirche|at:4.355606,50.878901,3312
+t|1|1875|||Great Synagogue of Europe|Große Synagoge von Europa|at:4.355161,50.838822,767
+x|1|1995|||Espace Léopold||at:4.375356,50.838626,461
+t|1|1450|||Church of Our Lady of Victories at the Sablon|Notre-Dame du Sablon/Onze-Lieve-Vrouw ten Zavel|at:4.356199,50.840333,2031
+x|1|1899|||Old England (Musical Instruments Museum)|Old England (Musikinstrumentenmuseum)|at:4.359159,50.842795,935
+b|1|1895|||Hôtel van Eetvelde||at:4.380415,50.84725,171
+x|0|1847|||Royal Saint-Hubert Galleries|Königlichen Sankt-Hubertus-Galerien|at:4.354967,50.847766,70
+x|1|1967|||South Tower|Tour du Midi|l:4.33778,50.83806
+x|1|1880|||Royal Museum of the Armed Forces and Military History|Königliches Museum der Armee|at:4.392788,50.841258,7887
+x|1|1891|||Museum of Natural Sciences of Belgium|Museum für Naturwissenschaften Belgien|at:4.376611,50.836677,2627
+s|1|1919|||Joseph Marien Stadium|Stade Joseph Marien|at:4.328775,50.818021,967
+x|1|1859|||Congress Column|Kongress-Säule|at:4.363482,50.850112,226
+t|1|1210|||Church of Our Lady of the Chapel|Kapellenkirche|at:4.351091,50.841534,2284
+x|1|1895|||Hotel Métropole||at:4.353671,50.851538,1351
+x|1|1965|||Madou Plaza Tower|Tour Madou|at:4.369975,50.849504,2173
+o|1|1901|||Josaphat Park|Josaphatpark|at:4.38326,50.86402,265501
+x|1|1900|||Cantillon Brewery|Brouwerij Cantillon|at:4.335576,50.841915,401
+x|1|1875|||Maison du Roi (City Museum)|Maison du Roi (Stadtmuseum)|at:4.352826,50.847005,664
+t|1|1101|||La Cambre Abbey|Abtei La Cambre|at:4.374566,50.819182,1430
+t|1|1849|||Church of St. James on Coudenberg||at:4.360238,50.841864,1624
+x|1|1983|||Finance Tower|Tour des Finances|at:4.364039,50.852972,5085
+t|1|1844|||St. Mary's Royal Church|Marienkirche|at:4.368696,50.859047,2069
+x|1|1976|||Delta railway station||l:4.40417,50.81889
+x|1|1969|||Brussels-Schuman railway station|Bahnhof Brüssel-Schuman|l:4.38072,50.84328
+x|1|1880|||Autoworld||at:4.392763,50.839345,28062
+o|2|1776|||Brussels Park||at:4.363653,50.844595,112805
+b|2|1909|||Corinthia Grand Hotel Astoria Brussels||at:4.365114,50.851268,1929
+x|2|1983|||World Trade Center||l:4.35694,50.86111
+b|2|1548|||Egmont Palace|Egmont-Palast|at:4.356956,50.838829,3901
+x|2|1976|||Astro Tower|Tour Astro|at:4.369472,50.851238,1859
+x|2|1976|||Meiser railway station|Bahnhof Meiser|l:4.39417,50.85500
+n|2|1879|||Saint-Josse-ten-Noode Cemetery|Friedhof Saint-Josse-ten-Noode|at:4.404281,50.857705,55285
+o|2|1880|||Leopold Park|Leopold-Park|at:4.378867,50.838232,74140
+x|2|1996|||Proximus Towers||at:4.358331,50.859677,10259
+x|2|2006|||Rogier Tower|Tour Rogier|at:4.359349,50.856416,4379
+s|2|1782|||Royal Park Theatre|Königliches Parktheater|at:4.365578,50.84545,3388
+x|2|1899|1965||Maison du Peuple|Volkshaus|l:4.35250,50.84111
+o|2|1826|||Botanical Garden of Brussels|Botanischer Garten Brüssel|at:4.364834,50.854712,49425
+n|2|1877|||Ixelles Cemetery||at:4.393316,50.815463,103491
+t|2|1657|||Church of St. John the Baptist at the Béguinage||at:4.35051,50.852735,1958
+x|2|1970|||Brusilia||at:4.379675,50.864823,1547
+t|2|1912|||Church of St. John Berchmans|St-Jean-Berchmans|at:4.40706,50.834838,1770
+b|0|1100|1731|~|Palace of Coudenberg|Coudenberg Palast|l:4.36069,50.84261
+x|2|1905|||Cauchie House|Cauchie Haus|at:4.395281,50.838312,136
+x|2|1871|||Brussels-West railway station|Bahnhof Brüssel-West|at:4.321764,50.849317,3287
+b|2|1824|||Academy Palace||at:4.365557,50.84215,2365
+b|2|1844|||Charlier Museum|Charliermuseum|at:4.370038,50.847553,418
+x|2|1880|||Etterbeek railway station||l:4.38944,50.82222
+x|2|1900|||Saint-Cyr House|Haus Saint-Cyr|at:4.383996,50.847858,84
+x|2|1905|||Villa Beau-Site||at:4.34101,50.821952,62
+s|2|1846|||Théâtre Royal des Galeries||at:4.355024,50.848523,657
+b|2|1760|||Palace of Charles of Lorraine|Palast Karls von Lothringen|at:4.356971,50.842992,1483
+b|2|1902|||Hôtel Hannon||at:4.352202,50.820881,161
+b|2|1897|||Hôtel Albert Ciamberlani||at:4.359455,50.827728,168
+b|2|1894|||Hôtel Otlet||at:4.359632,50.829604,246
+x|2|2015|||Germoir railway station||l:4.37955,50.82992
+x|2|1889|1963||National Shooting Range||l:4.40333,50.85278
+x|2|2009|||Triangle building|Triangle Building|at:4.386065,50.842762,7487
+x|2|1926|||Bordet railway station||l:4.40944,50.87722
+w|2|1200|||Black Tower||l:4.34972,50.85080
+x|2|1885|||Brussels Shot Tower||l:4.33960,50.84830
+x|2|1893|||Autrique House|Haus Autrique|at:4.373085,50.863089,161
+x|2|1902|||Solvay Library|Solvay-Bibliothek|at:4.378491,50.838564,739
+o|2|1911|||Astrid Park||at:4.298249,50.833012,152512
+x|2|1858|||Jette railway station||l:4.32857,50.88097
+t|2|1990|||Apostolic Armenian Church of Saint Mary Magdalene|Apostolische Armenische Kirche St. Maria Magdalena|at:4.365755,50.822896,236
+x|2|1932|||Flagey Building|Flagey-Gebäude|at:4.373074,50.826946,3956
+x|2|1898|||House & Atelier Horta|Haus & Atelier Horta|at:4.355398,50.824207,223
+b|2|1893|||Hankar House|Hankar-Haus|at:4.357777,50.827283,151
+x|2|1948|||Brussels-Congress railway station|Bahnhof Brüssel-Congress|at:4.361832,50.85214,361
+s|2|1930|||Hotel Le Plaza||at:4.35598,50.854484,2663
+t|2|1849|||Church of St. Joseph||at:4.370768,50.842625,2438
+x|2|1982|||Bockstael railway station||l:4.34840,50.87950
+o|2|1986|||Tenbosch Park||at:4.364306,50.820027,19827
+x|2|1952|||Brussels-Chapel railway station|Bahnhof Brüssel-Kapelle|l:4.34853,50.84122
+s|2|1878|||Royal Circus|Königlicher Zirkus|at:4.366019,50.848859,2059
+x|2|1883|||Tour and Taxis railway station||l:4.34250,50.87300
+t|2|1932|||Church of St. Teresa of Ávila||at:4.395353,50.855911,1142
+t|2|1954|||Church of St. Alice||at:4.385163,50.855066,830
+t|2|1908|||Church of St. Henry||at:4.409914,50.842026,1345
+x|2|1963|||Reyers Tower|Reyers-Turm|at:4.401637,50.852973,831
+x|2|1926|||Evere railway station||l:4.40111,50.86778
+a|2|2001|||Jean Rey Square||at:4.379974,50.840469,2292
+w|3|1562|1773||Rivage city gate||l:4.34742,50.85567
+x|3|1697|||The King of Spain||l:4.35209,50.84710
+x|3|2020|||Anderlecht railway station||l:4.29180,50.81790
+x|3|1983|||Simonis railway station||at:4.331096,50.863524,665
+t|3|1880|||Church of St. Francis Xavier||at:4.325818,50.836426,1576
+n|3|1864|||Molenbeek-Saint-Jean Cemetery||at:4.310652,50.860537,83840
+t|3|1936|||Church of St. Augustine||at:4.336791,50.816665,1419
+o|3|1882|||Forest Park||at:4.337644,50.822542,130752
+b|3|1779|||Hotel Errera||at:4.36057,50.844004,454
+b|3|1555|||Granvelle Palace||at:4.358409,50.844829,5594
+s|3|1997|||Cinéma Nova||at:4.355883,50.848233,751
+b|3|1903|||Hôtel Max Hallet||at:4.369572,50.82235,244
+x|3|1898|||Hôtel de Brouckère||at:4.368723,50.820938,192
+t|3|1670|||Church of Our Lady of the Rich Clares||at:4.346606,50.847157,905
+t|3|1907|||Church of the Holy Trinity||at:4.358017,50.824967,1666
+x|3|1912|||Van Rysselberghe House|Van Rysselberghe-Haus|at:4.36074,50.828103,36
+b|3|1882|||Hôtel Goblet d'Alviella||at:4.356741,50.829004,214
+o|3|2014|||Tour & Taxis Park||at:4.344101,50.869262,90287
+x|3|1972|||Manhattan Center||at:4.357465,50.856154,6695
+x|3|1970|||Bastion Tower||at:4.362947,50.83825,1262
+t|3|1846|||Church of St. Boniface||at:4.365678,50.8354,2170
+b|3|1778|||Lambermont||at:4.365742,50.843426,259
+t|3|1932|||Church of St. John the Baptist||at:4.340358,50.857071,1773
+x|3|1874|||Café de la Bourse|Le Grand Café|at:4.350048,50.848531,120
+x|3|1877|||Royal railway station|Königlicher Bahnhof Laeken|l:4.36124,50.87541
+x|3|2007|||Covent Garden||at:4.360367,50.856119,5449
+x|3|2020|||Iris Tower||at:4.361474,50.856989,1506
+x|3|2006|||Ellipse Building|Ellips Gebäude|at:4.359397,50.863025,1383
+x|3|1899|1950||Hôtel Aubecq||l:4.37220,50.81580
+x|3|1972|||IT Tower||at:4.372351,50.817147,1192
+t|3|1862|||Cathedral Church of Saint Nicholas the Wonderworker||at:4.359711,50.835999,97
+x|3|1904|||Jubilee Bridge|Jubiläumsbrücke|l:4.34255,50.86956
+x|3|1939|||Résidence de la Cambre||at:4.378066,50.817342,499
+t|3|1925|||Church of St. Susanna||at:4.389033,50.865865,1198
+x|3|1976|||Merode railway station||l:4.39987,50.83910
+o|3|1951|||Maelbeek Valley Garden||at:4.378697,50.844084,5514
+b|3|1896|||Hôtel Deprez-Van de Velde||at:4.380568,50.846541,241
+x|3|1638|||'t Hoeveke||at:4.396599,50.876655,92
+t|3|1287|||Old Church of St. Agatha||at:4.29215,50.860621,223
+t|3|1939|||Church of St. Joseph||at:4.297351,50.822814,1010
+t|3|1970|||Church of St. Martin||at:4.314661,50.872175,814
+o|3|1981|||King Baudouin Park||at:4.311457,50.881311,382522
+t|3|1937|||Church of St. Vincent de Paul||at:4.311315,50.848368,1087
+t|3|1869|||Church of St. Barbara||at:4.328152,50.84978,976
+t|3|1938|||New Church of St. Agatha||at:4.295267,50.863589,1042
+t|3|1934|||Church of Our Lady of the Annunciation||at:4.354005,50.816981,1235
+f|3|1672|1860||Fort of Monterey|Festung von Monterey|l:4.34405,50.82750
+x|3|1902|||De Beck||at:4.344583,50.826292,65
+x|3|1965|||Royal Building||at:4.343277,50.821564,864
+x|3|1894|||Hôtel Frison||at:4.354007,50.842638,106
+t|3|1621|1812||Jezuïetenkerk||l:4.35476,50.84335
+o|3|1876|||Square du Petit Sablon - Kleine Zavelsquare||at:4.356609,50.839502,2832
+s|3|1939|||Cinéma des Galeries||at:4.354945,50.84755,837
+x|3|1952|||Sabena Air Terminus||at:4.357319,50.846195,2271
+x|3|1976|||Blue Tower||at:4.369033,50.823043,3123
+x|3|1938|||Le Tonneau||at:4.373201,50.821725,256
+t|3|1249|1796||Monastery of the calced carmelites|Karmeliterkloster Brüssel|l:4.34931,50.84500
+t|3|1907|||Barnabites Church||at:4.350681,50.818699,815
+x|3|1966|||Louizatoren|Tour Louise|l:4.36194,50.82861
+x|3|1900|||Beukman House||l:4.35950,50.82700
+s|3|1874|1973||Alhambra Theatre|Théâtre de l'Alhambra|l:4.35302,50.85265
+x|3|1816|1860||Antwerp Gate|Antwerpener Tor|l:4.35306,50.85677
+x|3|1874|||Maison des Chats - Hier ist in den Kater en de Kat||at:4.354076,50.852091,60
+x|3|1997|||Baudouin Tower|Baudouin-Turm|at:4.356278,50.856437,2409
+x|3|2018|||Quatuor||at:4.353734,50.857119,5673

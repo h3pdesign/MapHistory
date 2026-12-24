@@ -51,7 +51,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   panel.className='historyPanel'
   dock.className='historyDock'
   panel.innerHTML=`
-    <div class="atlasHeading"></div><select id="historyArea"></select>
+    <div class="regionRow"><div class="atlasHeading"></div><label><input id="allRoutes" type="checkbox" checked><span></span></label></div>
+    <select id="historyArea"></select>
     <div class="relatedThemes" hidden></div>
     <div class="mapControls" hidden></div>
     <input type="search" id="historySearch">
@@ -78,7 +79,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   card.innerHTML='<button id="hideEvent"></button><div class="placePicker"></div><div class="placeBody"></div><button class="aboutTown" hidden></button>'
   map.append(markers,tip,card)
   const q=id=>el.querySelector('#'+id)
-  const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents'),inventions=q('inventions')
+  const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents'),inventions=q('inventions'),allRoutes=q('allRoutes')
   const scrub=q('eventScrub'),play=q('eraPlay'),results=q('historyResults'),count=q('historyCount')
   for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
   const lanes=q('eraLanes'),overview=q('eraOverview')
@@ -137,14 +138,15 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       if(icon){button.style.setProperty('--tone',tone);button.prepend(createElement(icon))}
       return button
     }))
-    panel.firstElementChild.textContent=t('Civilisation & region','Kulturraum & Region')
+    panel.querySelector('.atlasHeading').textContent=t('Civilisation & region','Kulturraum & Region')
     search.placeholder=t('Event, person or place','Ereignis, Person oder Ort')
-    panel.querySelector('label span').textContent=t('Highlights only','Nur Höhepunkte')
+    major.nextElementSibling.textContent=t('Highlights only','Nur Höhepunkte')
+    allRoutes.nextElementSibling.textContent=t('Routes','Routen')
     inventions.nextElementSibling.textContent=t('Inventions','Erfindungen')
     panel.querySelector(':scope>small').textContent=t('Selected events · approximate locations. Drag the timeline to move through the years. The lower strip chooses how many are visible.','Auswahl · ungefähre Orte. Ziehen Sie die Zeitleiste, um durch die Jahre zu gehen. Der untere Streifen bestimmt, wie viele sichtbar sind.')
     q('historyDB').textContent=t('Download SQLite','SQLite laden')
     routeLabel(routeCount)
-    for(const [id,label] of Object.entries({historyArea:panel.firstElementChild.textContent,historySearch:search.placeholder,eraPrev:t('Previous event','Vorheriges Ereignis'),eraNext:t('Next event','Nächstes Ereignis'),eventScrub:t('Timeline','Zeitleiste'),eraOverview:t('Visible years: arrow keys move, plus and minus zoom','Sichtbare Jahre: Pfeiltasten verschieben, Plus und Minus zoomen'),hideEvent:t('Close','Schließen'),clearRoutes:t('Remove routes','Routen entfernen')})){
+    for(const [id,label] of Object.entries({historyArea:panel.querySelector('.atlasHeading').textContent,historySearch:search.placeholder,eraPrev:t('Previous event','Vorheriges Ereignis'),eraNext:t('Next event','Nächstes Ereignis'),eventScrub:t('Timeline','Zeitleiste'),eraOverview:t('Visible years: arrow keys move, plus and minus zoom','Sichtbare Jahre: Pfeiltasten verschieben, Plus und Minus zoomen'),hideEvent:t('Close','Schließen'),clearRoutes:t('Remove routes','Routen entfernen')})){
       q(id).setAttribute('aria-label',label)
     }
     q('eraReset').textContent=t('All years','Alle Jahre')
@@ -766,6 +768,16 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     filter()
   }
   major.onchange=inventions.onchange=filter
+  allRoutes.onchange=()=>{
+    // The card of a hidden route closes, that of a town stays.
+    if(!allRoutes.checked&&routed?.found.some(({about})=>!about.place))closeCard()
+    else draw()
+  }
+  // Someone who chooses a campaign or an expedition wants to see it.
+  function showRoutes(){
+    allRoutes.checked=true
+    draw()
+  }
   // A search looks through all years unless the person chose some.
   search.oninput=()=>{
     if(preset){range=null;preset=false}
@@ -807,6 +819,6 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     slice()
     return span()
   }
-  return {render,home,years:span,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
+  return {render,home,years:span,showRoutes,noRoutes:()=>!allRoutes.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     setYears,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;version++;closeCard()}}
 }

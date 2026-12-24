@@ -1,0 +1,97 @@
+# The best known megalithic sites. scripts/megaliths.py puts them before the thousands from the databases.
+# kind first last Place|=English title of an event in data/chronology*.txt or data/history.txt, placed as in data/history-places*.txt
+# kind first last lon lat Name~Name de|@name in data/sites.txt, whose text also describes the site
+# kind first last lon lat Name~Name de|page|English|German. 0 0 for an unknown time.
+# The kinds are in KINDS of scripts/megaliths.py.
+pillars -9500 -8000 GobekliTepe|=Monumental enclosures at Göbekli Tepe
+pillars -10000 -8200 MegKarahan|=Pillars at Karahan Tepe
+circle -7400 -6000 MegAtlit|=Stone circle at Atlit Yam
+menhirs -4700 -3800 NabtaPlaya|=Standing stones of Nabta Playa
+circle -5300 -3000 MegAlmendres|=Almendres stone circle begun
+dolmen -4700 -2500 MegBougon|=First burial mounds at Bougon
+menhir -4500 -4000 Locmariaquer|=Grand Menhir raised at Locmariaquer
+menhirs -4500 -2000 MegClendy|=Standing stones of Clendy
+menhirs -4500 -3500 MegRajajil|=Pillars of Rajajil
+rows -4800 -2500 Carnac|=Carnac stone rows erected
+passage -4500 -3000 Barnenez|=Barnenez cairn begins on the Breton coast
+passage -4000 -3000 Gavrinis|=Gavrinis passage tomb raised in the Gulf of Morbihan
+passage -4000 -3500 MegHougueBie|=La Hougue Bie on Jersey
+menhirs -4100 -2300 MegPranu|=Tombs and standing stones of Pranu Muttedu
+rock -4000 -2500 MegSaflieni|=Underground tombs of Ħal Saflieni
+menhir -5010 -4810 Meada|=Meada menhir raised near Castelo de Vide, Portugal
+portal -3800 -3200 Poulnabrone|=Poulnabrone portal tomb receives its first dead
+court -4000 -2500 MegCreevykeel|=Court tomb of Creevykeel
+long -3800 -3400 DkBarkaer|=Long barrows at Barkær
+temple -3800 -2500 Gozo|=Ġgantija temples
+dolmen -3700 -2500 Antequera|=Menga dolmen built at Antequera
+long -3650 -2500 WestKennet|=West Kennet long barrow built in Wiltshire
+temple -3600 -2500 AgarQim|=Temple building spreads across the Maltese islands
+dolmen -3600 -3000 MegDamiya|=Dolmen field of Damiya
+temple -3550 -2400 MegAccoddi|=Stepped altar of Monte d'Accoddi
+long -3600 -3300 MegKuyavia|=Long barrows of Kuyavia
+dolmen -3500 -3100 MegTustrup|=Age of the dolmens in Denmark
+passage -3300 1050 MegEkornavallen|=Graves of Ekornavallen
+dolmen -3250 -1250 MegCaucasus|=First dolmens of the western Caucasus
+passage -3200 -2500 Newgrange|=Newgrange passage tomb
+passage -3200 -2500 MegKnowth|=Carved stones of Knowth
+passage -3200 -2500 MegLoughcrew|=Passage tombs of Loughcrew
+tholos -3200 -2200 LosMillares|=Los Millares megalithic cemetery comes into use
+passage -3300 -2900 MegKarleby|=Passage graves of Falbygden
+circle -3100 -2500 MegStenness|=Stones of Stenness raised
+passage -3000 -2500 MegZambujeiro|=Great dolmen of Zambujeiro
+passage -3000 -2500 MegSoto|=Dolmen de Soto
+gallery -3000 -2500 MegFees|=La Roche-aux-Fées
+circle -3000 -1500 Stonehenge|=The great stones of Stonehenge
+passage -3000 -2500 Maeshowe|=Maeshowe chambered tomb built on Orkney
+temple -3000 -2500 Tarxien|=Spiral reliefs adorn the Tarxien temples
+statue -3000 -2300 MegAosta|=Carved stelae at Aosta
+statue -3000 -2200 Laconi|=Statue-menhirs carved at Laconi, Sardinia
+circle -2900 -1500 BrCalanais|=Standing stones raised at Calanais
+circle -2850 -2200 Avebury|=Avebury henge and stone circles built
+statue -2700 -2000 MegPetitChasseur|=Tombs and stelae at Sion
+circle -2600 -2000 RingOfBrodgar|=Ring of Brodgar raised on Orkney
+tholos -2500 -2000 AntequeraElRomeral|=El Romeral tholos built at Antequera
+circle -4500 -2300 MegRujm|=Stone rings of Rujm el-Hiri
+circle -2000 -1500 MegOyu|=Stone circles of Ōyu
+menhirs -1900 -1700 MegZorats|=Tombs and stones of Zorats Karer
+statue -1800 -1000 MegFilitosa|=Carved warriors of Filitosa
+nuraghe -1600 -500 MegBarumini|=Towers of the Nuragic culture
+giants -1800 -1200 MegCoddu|=Giants' tomb of Coddu Vecchiu
+menhirs -2000 -1500 MegMudumal|=Standing stones of Mudumal
+deer -1200 -600 MegKhoid|=Deer stones of Mongolia
+circle -1100 -800 MegDrombeg|=Stone circle of Drombeg
+talayot -1000 -123 MegTrepuco|=Talayots and taulas on Menorca
+dolmen -1000 -300 MegGochang|=Dolmens of Gochang
+dolmen -1000 -300 MegHwasun|=Dolmens of Hwasun
+jars -1240 1300 MegJars|=Plain of Jars
+circle -250 1500 MegSine|=Stone circles of Senegambia
+terrace -117 -50 MegPadang|=Terraces of Gunung Padang
+statue -500 500 MegPokekea|=Statues and vats of Lore Lindu
+circle 50 200 MegOdry|=Stone circles of Odry
+statue 200 1900 MegCrossRiver|=Carved stones on the Cross River
+statue 1 900 MegAgustin|=Statues of San Agustín
+sphere 500 1500 MegDiquis|=Stone spheres of Costa Rica
+ship 540 650 MegAles|=Ale's Stones
+trilithon 1200 1300 MegHaamonga|=Haʻamonga ʻa Maui, a gate of stone
+platform 1200 1500 MegNanMadol|=Nan Madol, a city on the reef
+moai 1000 1600 MegRapaNui|=Moai of Rapa Nui
+circle -2500 -1500 -3.0985 54.6028 Castlerigg|@Castlerigg
+circle -2500 -1500 -1.7617 53.1690 Arbor Low|@Arbor Low
+circle -2500 -2000 -1.5709 51.9755 Rollright Stones~Steine von Rollright|@Rollright Stones
+circle -2500 -1500 -4.4578 50.5167 The Hurlers|@The Hurlers
+passage -3000 -2000 -4.2361 53.2077 Bryn Celli Ddu|@Bryn Celli Ddu
+portal -3800 -3200 -4.7700 51.9990 Pentre Ifan|@Pentre Ifan
+passage -4000 -2900 -8.5190 54.2500 Carrowmore|@Carrowmore
+passage -2000 -900 -4.0739 57.4731 Clava Cairns|@Clava Cairns
+circle -2000 -1500 -5.3130 55.5400 Machrie Moor|@Machrie Moor
+passage -3000 -1500 -5.4930 56.1290 Kilmartin Glen|@Kilmartin Glen
+circle 0 0 -5.944 35.404 Msoura|https://www.stonepages.com/news/archives/004222.html|An oval of 168 stones, about 59 by 56 metres, surrounds a mound in northern Morocco. The tallest stone is over 5 metres high.|Ein Oval aus 168 Steinen von etwa 59 mal 56 Metern umgibt einen Hügel im Norden Marokkos. Der höchste Stein misst über 5 Meter.
+statue 0 0 38.6121 8.4349 Tiya|https://whc.unesco.org/en/list/12|Thirty-six monuments, among them 32 carved stelae, stand south of Addis Ababa. Swords and signs cover them. Their age is not known.|Südlich von Addis Abeba stehen 36 Denkmäler, darunter 32 verzierte Stelen. Sie zeigen Schwerter und Zeichen. Ihr Alter ist nicht bekannt.
+menhirs 0 0 15.25 5.8902 Bouar|https://whc.unesco.org/en/tentativelists/4003/|Groups of standing stones on low mounds are spread over an area of 130 by 30 kilometres in the Central African Republic. Pierre Vidal studied them in 1966.|In der Zentralafrikanischen Republik stehen Gruppen von Menhiren auf flachen Hügeln, verteilt über 130 mal 30 Kilometer. Pierre Vidal erforschte sie 1966.
+dolmen 0 0 7.2333 36.55 Roknia|https://metalages2024.sciencesconf.org/567786|A cemetery of more than 3,000 megalithic tombs in northeastern Algeria.|Ein Gräberfeld mit mehr als 3.000 Megalithgräbern im Nordosten Algeriens.
+dolmen 0 0 76.456 15.4378 Hire Benakal|https://whc.unesco.org/en/tentativelists/6529|Almost 1,000 megalithic structures, most of them dolmens, stand on a rocky hill in Karnataka.|Fast 1.000 Megalithbauten, die meisten Dolmen, stehen auf einem Felshügel in Karnataka.
+passage 0 0 -5.4045 39.8357 Guadalperal|https://www.smithsonianmag.com/smart-news/drought-reveals-dolmen-guadalperal-popularly-dubbed-spanish-stonehenge-180973070/|About 140 stones of a tomb excavated by Hugo Obermaier in the 1920s. A reservoir flooded it in 1963. It appears only in dry years.|Etwa 140 Steine eines Grabes, das Hugo Obermaier in den 1920er Jahren ausgrub. Seit 1963 liegt es in einem Stausee und taucht nur in trockenen Jahren auf.
+long 0 0 8.3244 52.8919 Visbek Bride~Visbeker Braut|https://strassedermegalithkultur.de/en/site-28-visbek-bride|A frame of boulders 80 metres long and 7 metres wide surrounds a burial chamber. It once had about 100 stones.|Eine 80 Meter lange und 7 Meter breite Einfassung aus Findlingen umgibt eine Grabkammer. Einst zählte sie etwa 100 Steine.
+passage 0 0 6.7974 52.93 Hunebed D27, Borger|https://hunebedcentrum.eu/en/hunebed/|The largest hunebed of the Netherlands. Its heaviest stone weighs more than 20 tonnes.|Das größte Hünenbett der Niederlande. Sein schwerster Stein wiegt mehr als 20 Tonnen.
+circle 0 0 -6.9387 54.7015 Beaghmore|https://www.communities-ni.gov.uk/heritage-sites/beaghmore-stone-circles|Seven stone circles in County Tyrone, found under the peat in the 1940s.|Sieben Steinkreise in der Grafschaft Tyrone, in den 1940er Jahren unter dem Torf entdeckt.
+naveta -1600 -800 3.8916 40.0031 Naveta des Tudons|https://whc.unesco.org/en/list/1528|A tomb of large stones without mortar, shaped like an upturned boat. It is the best known of Menorca.|Ein Grab aus großen Steinen ohne Mörtel in Form eines umgedrehten Bootes, das bekannteste auf Menorca.

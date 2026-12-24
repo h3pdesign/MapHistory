@@ -1,6 +1,6 @@
 import {language} from './i18n.js'
 import {read} from './vectorMap.js'
-import {openRelief,planOf} from './plans.js'
+import {openRelief,planOf,siteOf} from './plans.js'
 
 // What a click or tap on a town or site of a drawn map opens. While a map draws, it adds a mark for each
 // place to view.towns through town() in vectorMap.js. The dates and the names of today come from
@@ -135,12 +135,17 @@ export function townLine(record,name){
 const books={
   a:['Atlas of Hillforts','Atlas of Hillforts','https://doi.org/10.5281/zenodo.23649936'],Q:['Wikidata','Wikidata','https://www.wikidata.org'],
   c:['Radiocarbon databank for Chinese archaeology','Datenbank der Radiokohlenstoffdaten zur Archäologie Chinas','https://doi.org/10.5281/zenodo.17107786'],
+  m:['Usual dates of megaliths','Übliche Zeiten von Megalithen','historical-maps.md#megalithic-sites'],
   g:['Phoenicians, Greek colonies and Carthage','Phönizier, griechische Kolonien und Karthago','historical-maps.md#phoenicians-greek-colonies-and-carthage'],
   o:['Arctic and Antarctica','Arktis und Antarktis','historical-maps.md#arctic-and-antarctica'],d:['MapHistory','MapHistory','historical-maps.md'],
   i:['Road book of Villuga, 1546','Straßenbuch von Villuga, 1546'],h:['Gough Map, about 1370','Gough-Karte, um 1370'],t:['List of medieval towns, about 1300','Liste mittelalterlicher Städte, um 1300']
 }
+const hosts={'openstreetmap.org':'OpenStreetMap','wikidata.org':'Wikidata','historicengland.org.uk':'Historic England'}
 function source(code){
-  if(code.startsWith('https'))return [new URL(code).hostname.replace(/^www\./,''),code]
+  if(code.startsWith('https')){
+    const host=new URL(code).hostname.replace(/^www\./,'')
+    return [hosts[host]||(code.endsWith('zenodo.25284765')?'National Monuments Service':host),code]
+  }
   const id=code.slice(1),book=!id&&books[code]
   if(book)return [t(...book),book[2]&&(book[2].startsWith('https')?'':'https://github.com/h3pdesign/MapHistory/blob/main/docs/')+book[2]]
   return {Q:['Wikidata','https://www.wikidata.org/wiki/'+code],p:['Pleiades','https://pleiades.stoa.org/places/'+id],v:['Viabundus','https://doi.org/10.5281/zenodo.25012263'],e:['Open Domesday','https://opendomesday.org/place/'+id+'/']}[code[0]]
@@ -151,21 +156,23 @@ export async function townCard(section,{about},open){
   const facts=make('dl','','townFacts'),foot=make('div','','townSources')
   section.style.setProperty('--tone',about.colour)
   section.append(make('h2',t(...about.names)),facts,foot)
-  const plan=open&&planOf(about.place,about.names)
-  if(plan){
-    const links=make('div','','tripLinks'),show=make('button',t('Show the ground plan','Grundriss zeigen'),'followRoute')
+  const offer=(plan,text)=>{
+    const links=make('div','','tripLinks'),show=make('button',text,'followRoute')
     show.onclick=()=>open(plan)
     links.append(show)
     if(plan.relief)links.append(Object.assign(make('button',t('Show the city in 3D','Stadt in 3D zeigen'),'followRoute'),{onclick:()=>openRelief(plan)}))
     foot.before(links)
   }
+  const plan=open&&planOf(about.place,about.names)
+  if(plan)offer(plan,t('Show the ground plan','Grundriss zeigen'))
   facts.textContent='…'
-  const record=await townRecord(about.place)
+  const [record,site]=await Promise.all([townRecord(about.place),open&&!plan&&siteOf(about.place).catch(()=>{})])
   if(!section.isConnected)return
+  if(site)offer(site,t('Show what stood here','Zeigen, was hier stand'))
   const dates=record?.[3]||[],row=(name,text)=>facts.append(make('dt',name),make('dd',text))
   facts.textContent=''
-  const site=sort(record),text=record?.[6]
-  if(site)row(t('What it is','Was es ist'),site)
+  const nature=sort(record),text=record?.[6]
+  if(nature)row(t('What it is','Was es ist'),nature)
   if(about.place.part)row(t('Belongs to','Gehört zu'),about.place.part)
   if(text){
     const [en,de,,year,...title]=text,story=make('div','','siteText')
@@ -174,12 +181,12 @@ export async function townCard(section,{about},open){
     story.append(make('p',t(en,de)))
     facts.before(story)
   }
-  if(!dates.some(([kind])=>'fhimedku'.includes(kind))&&!(site&&(dates.length||text)))row(site?t('Date','Datierung'):t('Founded','Gegründet'),t('Not known','Nicht bekannt'))
+  if(!dates.some(([kind])=>'fhimedku'.includes(kind))&&!(nature&&(dates.length||text)))row(nature?t('Date','Datierung'):t('Founded','Gegründet'),t('Not known','Nicht bekannt'))
   for(const date of dates)row(t(...kinds[date[0]]),when(date,record[0]))
   const today=record?now(record[4]):''
   if(today)row(t('Today','Heute'),today)
   const seen=new Set()
-  for(const code of [text?.[2],...dates.map(date=>date[4])].filter(Boolean)){
+  for(const code of [text?.[2],...dates.map(date=>date[4]),...(record?.[7]||[])].filter(Boolean)){
     const [name,link]=source(code)
     if(seen.has(name+link))continue
     seen.add(name+link)
