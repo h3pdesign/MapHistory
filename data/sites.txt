@@ -106,7 +106,7 @@ denmark|Copenhagen Castle|=Absalon’s castle at Copenhagen
 denmark|Hammershus|=Hammershus on Bornholm
 denmark|Kronborg|=Kronborg is completed
 denmark|Frederiksborg|=Frederiksborg Castle is completed
-denmark|Dybbøl redoubts|=Prussians storm Dybbøl
+denmark|Dybbøl redoubts|f 1861 9|https://lex.dk/Dybbøl|Ten Danish earthworks in an arc of 3 km, built in 1861 and 1862. Prussian troops stormed them on 18 April 1864. Zoom in to follow the siege.|Zehn dänische Erdwerke in einem Bogen von 3 km, 1861 und 1862 gebaut. Preußische Truppen erstürmten sie am 18. April 1864. Näher heran ist die Belagerung zu sehen.
 denmark|Esrum|=Cistercians at Esrum
 denmark|Sorø|=Absalon’s abbey at Sorø
 denmark|Maribo|=A Bridgettine abbey at Maribo
