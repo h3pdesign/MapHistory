@@ -13,8 +13,8 @@ INDEX,NOTES = 2048,64
 # Napoleonic wars, American War of Independence, First and Second World War,
 # Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
 # Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
-# Seven Years' War, Denmark. 6, 8 and 9 are free.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689'
+# Seven Years' War, Denmark. 6, 8 and 9 are free. Small letters: h Hundred Years' War.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689h'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -123,6 +123,10 @@ for i,r in enumerate(events):
 for i,r in enumerate(events):
     if 1350<=r[0]<=1600 and 'U' in r[2] and '5' not in r[2]:
         events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'5'),*r[3:])
+# The Hundred Years' War takes in all of France, Britain and the Low Countries. Its file adds events elsewhere.
+for i,r in enumerate(events):
+    if 1337<=r[0]<=1453 and 'h' not in r[2] and (-5.2<=r[5]<=8.3 and 42.3<=r[6]<=51.6 or -11<=r[5]<=2 and 49.8<=r[6]<=59):
+        events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'h'),*r[3:])
 # Byzantium, the Ottoman Empire and Denmark: their lands, and events elsewhere that name them.
 def concerns(r,*words):return any(w in t for t in r[9:13] for w in words)
 for i,r in enumerate(events):
