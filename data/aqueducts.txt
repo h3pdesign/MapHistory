@@ -754,7 +754,7 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
 2 Machaerus = Mukawir ; v:55197@35.62574,31.56648
 2 Tyrus = Tyre = Tyros ; v:23879@35.20949,33.27051 v:23885@35.21643,33.22836
 2 Volubilis = Walili ; v:19906@-5.55486,34.07391
-3 ? = Salvador ; v:57264@-7.39030,39.36752
+3 Ammaia = São Salvador da Aramenha ; v:57264@-7.39030,39.36752
 2 Tropaeum Traiani = Adamclisi ; v:13580@27.95228,44.09632 v:13583@27.92672,44.08634
 3 ? = Negureni ; v:13585@27.74218,44.09517
 3 ? = Veteranu ; v:13581@28.12921,44.16285
