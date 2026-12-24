@@ -36,13 +36,18 @@ final class AtlasModel {
 
     /// An event that opens at the start, by its number.
     @ObservationIgnored private var first:Int?
-    init(area:String,chart:String,query:String,event:Int?=nil) {
+    /// Years to open with, and a longitude and latitude or another region to look at.
+    struct Look:Hashable {let from,to:Int;var at:[Double]?;var region:String?}
+    @ObservationIgnored private var look:Look?
+    init(area:String,chart:String,query:String,event:Int?=nil,look:Look?=nil) {
         discovery=false
         first=event
         self.chart=chart.isEmpty ? .relief:.named(chart)
         self.area=area
         eventQuery=query
         if query.isEmpty,let years=AtlasData.area(area)?.years {range=(years[0],years[1]);preset=true}
+        self.look=look
+        if let look {range=(look.from,max(look.from+1,look.to));preset=false}
         regionChart()
     }
     init(journeys:String?) {
@@ -68,6 +73,8 @@ final class AtlasModel {
         tune()
         if discovery {if journeys==nil {showCook()} else {show(found)}} else {home(jump:true)}
         if let event=events.first(where:{ $0.id==first }) {visit(event)}
+        if let at=look?.at {camera.jump(lon:at[0],lat:at[1],zoom:40)}
+        else if let v=look?.region.flatMap(AtlasData.area)?.view {camera.jump(lon:v[0],lat:v[1],zoom:v[2])}
         #if DEBUG
         let at=(UserDefaults.standard.string(forKey:"at") ?? "").split(separator:",").compactMap { Double($0) }
         if UserDefaults.standard.bool(forKey:"flat") {camera.set(flat:true)}
@@ -115,6 +122,11 @@ final class AtlasModel {
     var span:(Int,Int) {range ?? extent}
     var index:Int? {selected.flatMap { s in rows.firstIndex { $0.id==s.id } }}
 
+    /// The middle of the visible years, where the family trees of Europe can open. Nil elsewhere and before them.
+    var rulingYear:Int? {
+        guard !discovery,let v=AtlasData.area(area)?.view,v[0] >= -25,v[0]<=45,v[1]>=34,span.1>=324 else {return nil}
+        return (max(324,span.0)+min(span.1,FamilyTrees.years.upperBound))/2
+    }
     func home(jump:Bool=false) {
         if discovery {return overview()}
         guard let v=AtlasData.area(area)?.view else {return}

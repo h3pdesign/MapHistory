@@ -10,7 +10,7 @@ struct AtlasTV: View {
     @AppStorage("languageDE") private var de=Lang.preferred
     private var tr:Lang {Lang(de:de)}
 
-    init(area:String,chart:String,query:String,event:Int?=nil) {_model=State(initialValue:AtlasModel(area:area,chart:chart,query:query,event:event))}
+    init(area:String,chart:String,query:String,event:Int?=nil,look:AtlasModel.Look?=nil) {_model=State(initialValue:AtlasModel(area:area,chart:chart,query:query,event:event,look:look))}
     /// With a type of journey, or an empty text for all of them, the archive opens in place of Cook and Forster.
     init(journeys:String?) {_model=State(initialValue:AtlasModel(journeys:journeys))}
 
@@ -344,6 +344,9 @@ private struct EventBrowser: View {
                     Switch(title:tr("Highlights only","Nur Höhepunkte"),on:$model.highlights)
                     Switch(title:tr("Inventions","Erfindungen"),on:$model.inventions).disabled(model.area=="9")
                     Button(action:browse) {Label(tr("Browse all inventions","Alle Erfindungen durchblättern"),systemImage:"square.grid.2x2")}.buttonStyle(.tv)
+                    if let year=model.rulingYear {
+                        NavigationLink(value:Destination.rulers(.init(area:model.area,year:year))) {Label(tr("Rulers and family trees","Herrscher und Stammbäume"),systemImage:"crown")}.buttonStyle(.tv)
+                    }
                     Text("\(tr.number(model.rows.count)) \(tr("events","Ereignisse")) · \(tr.number(model.placeCount)) \(tr("places","Orte"))").font(.small).foregroundStyle(Color.quiet).padding(.vertical,6)
                     ForEach(model.rows) { event in
                         let kind=EventKind.named(event.category)
@@ -555,7 +558,18 @@ private struct EventCard: View {
             if interactive,let battle=BattleInfo.of(event) {
                 NavigationLink(value:Destination.battle(battle.id)) {Label(tr("Open the animated battle","Animierte Schlacht öffnen"),systemImage:"flag.2.crossed.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
             }
-            if interactive {connected}
+            if interactive {
+                let rulers=FamilyLinks.of(event)
+                if !rulers.isEmpty {
+                    Text(tr("Family trees","Stammbäume")).font(.caption24).padding(.top,6)
+                    Flow(spacing:10) {
+                        ForEach(rulers) { person in
+                            NavigationLink(value:Destination.rulers(.init(person:person.id))) {Label(tr(person.name),systemImage:"crown")}.buttonStyle(.tv(on:false,wraps:true)).accessibilityIdentifier("ruler "+person.id)
+                        }
+                    }.frame(maxWidth:.infinity,alignment:.leading).focusSection()
+                }
+                connected
+            }
             if group.count>1 {
                 Divider().padding(.vertical,4)
                 HStack {
@@ -606,7 +620,7 @@ private struct EventCard: View {
                 ForEach(themes) { theme in
                     Button(tr(theme.name)) {model.visit(event,in:theme.id)}.buttonStyle(.tv(on:false,wraps:true))
                 }
-            }
+            }.frame(maxWidth:.infinity,alignment:.leading).focusSection()
         }
     }
     private func row(_ other:Event)->some View {

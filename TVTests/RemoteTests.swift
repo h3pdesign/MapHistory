@@ -69,7 +69,7 @@ final class RemoteTests: XCTestCase {
 
     /// The website's own maps, drawn by its code. The Roman world opens with its map and the buttons that belong to it.
     func testRomanMap() {
-        let app=launch("history/7")
+        let app=launch("history/8")
         let credit=app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Itiner-e'")).firstMatch
         XCTAssertTrue(credit.waitForExistence(timeout:30))
         sleep(2)
@@ -88,7 +88,7 @@ final class RemoteTests: XCTestCase {
 
     /// Close up, a city shows its plan. In full screen the crosshair opens the card of a town.
     func testEgyptMap() {
-        let app=launch("history/6",["-at","31.13,29.976,7000"])
+        let app=launch("history/7",["-at","31.13,29.976,7000"])
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'OpenStreetMap'")).firstMatch.waitForExistence(timeout:30))
         sleep(2)
         snapshot("Giza")
@@ -364,6 +364,79 @@ final class RemoteTests: XCTestCase {
         snapshot("From the start page")
         remote.press(.menu)
         XCTAssertTrue(app.buttons["Show on the map"].waitForExistence(timeout:5))
+    }
+
+    /// The remote walks through a family tree, also to people who do not stand straight ahead, into the card and back.
+    func testFamilyTree() {
+        let app=launch("genealogy/england",["-person","Q38370"])
+        func box(_ name:String)->XCUIElement {app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'person ' AND label BEGINSWITH %@",name)).firstMatch}
+        func arrive(_ name:String,line:UInt=#line) {
+            sleep(1)
+            let own=app.buttons.matching(NSPredicate(format:"hasFocus == true")).firstMatch
+            XCTAssertTrue(own.exists && own.label.hasPrefix(name),"The focus is on \(own.exists ? own.label:"nothing"), not on \(name)",line:line)
+        }
+        XCTAssertTrue(box("Henry VIII").waitForExistence(timeout:20))
+        arrive("Henry VIII")
+        remote.press(.down);arrive("Mary I")
+        remote.press(.right);arrive("Elizabeth I")
+        remote.press(.up);arrive("Henry VIII")
+        // The father stands far to the side.
+        remote.press(.up);arrive("Henry VII")
+        remote.press(.down);sleep(1)
+        snapshot("Family tree")
+        remote.press(.select)
+        sleep(1)
+        XCTAssertTrue(app.buttons["family"].hasFocus)
+        remote.press(.menu);sleep(1)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'person ' AND hasFocus == true")).firstMatch.exists,"Back did not lead to the tree")
+        remote.press(.select);sleep(1)
+        remote.press(.select);sleep(2)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Family of '")).firstMatch.exists)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'person ' AND hasFocus == true")).firstMatch.exists)
+        snapshot("Family")
+        remote.press(.menu);sleep(2)
+        XCTAssertTrue(app.staticTexts["Rulers of England"].exists)
+        // The list names the rulers of another year.
+        let row=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'ruler '")).firstMatch,before=row.label
+        for _ in 0..<12 where !app.buttons["100 years"].hasFocus && !row.hasFocus {remote.press(.left);usleep(400_000)}
+        focus(app.buttons["100 years"],.up,in:app)
+        remote.press(.select);sleep(1)
+        XCTAssertNotEqual(row.label,before)
+        focus(row,.down,in:app)
+        remote.press(.select);sleep(2)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'person ' AND hasFocus == true")).firstMatch.exists)
+        snapshot("Ruler of another year")
+    }
+    /// An event leads to the family of its ruler, and from there an event leads to the map.
+    func testRulersOnTheMap() {
+        let app=launch("genealogy",["-person","Q346"])
+        let mention=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'event '")).firstMatch
+        XCTAssertTrue(app.staticTexts["Louis IX of France"].firstMatch.waitForExistence(timeout:20))
+        sleep(2)
+        remote.press(.select);sleep(1)
+        XCTAssertTrue(app.buttons["tree"].hasFocus)
+        remote.press(.down);usleep(400_000)
+        focus(app.buttons["Show these years on the map"].firstMatch,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:15))
+        sleep(4)
+        snapshot("Years of a reign")
+        remote.press(.menu);sleep(2)
+        for _ in 0..<40 where !mention.exists || !mention.hasFocus {remote.press(.down);usleep(250_000)}
+        XCTAssertTrue(mention.hasFocus)
+        snapshot("Events of a ruler")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout:15))
+        sleep(3)
+        snapshot("Event of a ruler")
+        let ruler=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'ruler '")).firstMatch
+        XCTAssertTrue(ruler.exists)
+        for _ in 0..<4 where !app.buttons["Close"].hasFocus && !ruler.hasFocus {remote.press(.right);usleep(400_000)}
+        for _ in 0..<8 where !ruler.hasFocus {remote.press(.down);usleep(600_000)}
+        XCTAssertTrue(ruler.hasFocus)
+        remote.press(.select)
+        sleep(4);snapshot("Back to the family")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Family of '")).firstMatch.waitForExistence(timeout:15))
     }
 
     /// The siege of Syracuse goes from step to step.
