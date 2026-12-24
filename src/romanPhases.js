@@ -4,7 +4,7 @@ import {begin,read,shape,strength} from './vectorMap.js'
 // The Roman state for any year from 91 BCE to 284 CE: provinces, client states, land held for a few
 // years, and rival rulers in the civil wars. scripts/romephases.py builds the data.
 const tints=['#c98a63','#8faa6c','#d6b85f','#7fa48f','#b78fa6']
-const powers=['#b5543c','#7d8f3f','#c99a2e','#3f7f7a','#8a5f8f']
+const powers=['#b5543c','#7d8f3f','#c99a2e','#7a4f93','#2f7a75']
 const ink={border:'#5d4034',edge:'#a02a1f',halo:'#fbf5e4',won:'#cf6a35'}
 const first=-91,last=284
 export function romanPhases(draw){
@@ -23,12 +23,12 @@ export function romanPhases(draw){
     read('rome/phases-detail').then(d=>{detail=d.areas.map(rings=>rings.map(r=>shape(r,10000)));draw()}).catch(()=>{})
   }
   const at=(rows,year)=>rows.filter(([from,to])=>from<=year&&year<=to)
-  // Rulers of the chosen year, or else the first division that began within the chosen years.
+  // Rulers of the last visible year, or else the division among most rulers that began in the visible years.
   function division([from,to]){
     const now=at(data.rulers,to)
-    if(now.length||to-from>40)return now
-    const start=Math.min(...data.rulers.filter(r=>r[0]>=from&&r[0]<=to).map(r=>r[0]))
-    return data.rulers.filter(r=>r[0]===start)
+    if(now.length||to-from>50)return now
+    const starts=[...new Set(data.rulers.map(r=>r[0]))].filter(year=>year>=from&&year<=to)
+    return starts.map(year=>data.rulers.filter(r=>r[0]===year)).reduce((most,next)=>next.length>most.length?next:most,[])
   }
   // Runs once for each change of the visible years.
   function choose([from,to]){
