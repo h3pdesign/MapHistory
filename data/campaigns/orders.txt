@@ -1,0 +1,106 @@
+# Journeys of monks, nuns and friars, about 500 to 1879. scripts/campaigns.py describes the format.
+# Routes join places named in the accounts listed in docs/historical-maps.md. The course between them is approximate.
+title | Journeys and foundations | Reisen und Gründungen
+side M | #2b4a6f | Monks and hermits | Mönche und Einsiedler
+side W | #a06a10 | Cistercians and Trappists | Zisterzienser und Trappisten
+side F | #8c5a2e | Friars | Bettelbrüder
+side N | #a83e74 | Nuns and sisters | Nonnen und Schwestern
+side J | #b8501a | Jesuits | Jesuiten
+side K | #a3261e | Orders of knights | Ritterorden
+
+= benedict | 500-529 | 13.2,41.9,60 | c. 500–529 Benedict to Monte Cassino | um 500–529 Benedikt nach Montecassino
+M j 500 | From Rome to a cave at Subiaco | Von Rom in eine Höhle bei Subiaco | c. 500 | um 500 | Rome 12.49,41.89; Affile 13.097,41.885; Subiaco 13.119,41.917
+M j 529 | With his monks to Monte Cassino | Mit seinen Mönchen nach Montecassino | c. 529 | um 529 | Subiaco 13.119,41.917; Alatri 13.342,41.726; Aquino 13.704,41.494; Monte Cassino 13.814,41.49
+
++ christianity/columban590 | I=M
+
+= athos1051 | 1051 | 27.5,45,8 | 1051 From Athos to Kyiv | 1051 Vom Athos nach Kyjiw
+M j | Anthony brings the monastic life to Kyiv | Antonius bringt das Mönchsleben nach Kyjiw | by 1051 | bis 1051 | Athos 24.38,40.17; Thessalonica 22.94,40.64; Philippopolis 24.75,42.15; Dorostolon 27.27,44.12; Bilhorod 30.35,46.2; Kyiv 30.557,50.434
+
+= citeaux1098 | 1098-1115 | 4.6,47.6,40 | 1098–1115 Cîteaux and its first daughters | 1098–1115 Cîteaux und seine ersten Töchter
+W j 1098 | Robert leaves Molesme for Cîteaux | Robert verlässt Molesme und gründet Cîteaux | 1098 | 1098 | Molesme 4.377,47.965; Dijon 5.04,47.322; Cîteaux 5.093,47.128
+W j 1113 | La Ferté | La Ferté | 1113 | 1113 | Cîteaux 5.093,47.128; Chalon 4.854,46.781; La Ferté 4.873,46.667
+W j 1114 | Pontigny | Pontigny | 1114 | 1114 | Cîteaux 5.093,47.128; Vitteaux 4.542,47.398; Tonnerre 3.975,47.856; Pontigny 3.713,47.909
+W j 1115 | Bernard to Clairvaux | Bernhard nach Clairvaux | 1115 | 1115 | Cîteaux 5.093,47.128; Dijon 5.04,47.322; Châtillon 4.575,47.859; Clairvaux 4.789,48.146
+W j 1115 | Morimond | Morimond | 1115 | 1115 | Cîteaux 5.093,47.128; Dijon 5.04,47.322; Langres 5.334,47.863; Morimond 5.67,48.06
+
+= bernard1128 | 1132-1153 | 3,50,8 | 1132–53 Clairvaux sends out monks | 1132–53 Clairvaux sendet Mönche aus
+W j 1132 | To Rievaulx in Yorkshire | Nach Rievaulx in Yorkshire | 1132 | 1132 | Clairvaux 4.789,48.146; Reims 4.032,49.254; Wissant 1.663,50.886; Dover 1.313,51.128; London -0.11,51.513; York -1.08,53.96; Rievaulx -1.117,54.258
+W j 1142 | To Mellifont in Ireland | Nach Mellifont in Irland | 1142 | 1142 | Clairvaux 4.789,48.146; Paris 2.35,48.856; Rouen 1.095,49.443; Southampton -1.404,50.9; Bristol -2.59,51.454; Chester -2.892,53.19; Mellifont -6.466,53.742
+W j 1151 | To Esrum in Denmark | Nach Esrum in Dänemark | 1151 | 1151 | Clairvaux 4.789,48.146; Metz 6.176,49.12; Cologne 6.957,50.94; Bremen 8.807,53.076; Schleswig 9.566,54.51; Odense 10.388,55.396; Roskilde 12.08,55.642; Esrum 12.377,56.048
+W j 1153 | To Alcobaça in Portugal | Nach Alcobaça in Portugal | 1153 | 1153 | Clairvaux 4.789,48.146; Tours 0.689,47.394; Bordeaux -0.578,44.838; Burgos -3.704,42.341; Salamanca -5.664,40.965; Coimbra -8.42,40.21; Alcobaça -8.979,39.548
+
+= friars1217 | 1209-1224 | 5,45,8 | 1209–24 The first friars | 1209–24 Die ersten Bettelbrüder
+F j 1209 | Francis and his brothers go to the pope | Franziskus und seine Brüder gehen zum Papst | 1209 | 1209 | Assisi 12.61,43.07; Spoleto 12.738,42.735; Rieti 12.857,42.405; Rome 12.49,41.89
+F s 1219 | Francis sails to Egypt | Franziskus fährt nach Ägypten | 1219 | 1219 | Ancona 13.5,43.63; Acre 35.06,32.92; Damietta 31.85,31.5
+F j 1217 | Dominic sends friars to Paris | Dominikus schickt Brüder nach Paris | August 1217 | August 1217 | Toulouse 1.443,43.604; Limoges 1.261,45.834; Orléans 1.909,47.903; Paris 2.345,48.848
+F j 1217 | Friars go to Spain | Brüder gehen nach Spanien | August 1217 | August 1217 | Toulouse 1.443,43.604; Zaragoza -0.878,41.656; Madrid -3.707,40.415
+F j 1218 | Friars reach Bologna | Brüder erreichen Bologna | 1218 | 1218 | Rome 12.49,41.89; Florence 11.255,43.77; Bologna 11.343,44.494
+F j 1224 | Franciscans come to England | Franziskaner kommen nach England | September 1224 | September 1224 | Paris 2.35,48.856; Fécamp 0.38,49.757; Dover 1.313,51.128; Canterbury 1.08,51.28; London -0.11,51.513; Oxford -1.26,51.75
+
+= carmel1238 | 1238-1291 | 15,42,6 | 1238–91 Carmelites leave the Holy Land | 1238–91 Karmeliten verlassen das Heilige Land
+F s 1238 | Hermits sail to Cyprus | Einsiedler segeln nach Zypern | 1238 | 1238 | Haifa 34.98,32.83; Limassol 33.04,34.67
+F s 1238 | To Messina and Marseille | Nach Messina und Marseille | c. 1238 | um 1238 | Acre 35.06,32.92; Messina 15.57,38.19; Marseille 5.35,43.29
+F s 1242 | To Aylesford in England | Nach Aylesford in England | 1242 | 1242 | Marseille 5.35,43.29; Dover 1.33,51.12; Aylesford 0.473,51.304
+
+= vadstena | 1349-1374 | 14,50,7 | 1349–74 Birgitta in Rome | 1349–74 Birgitta in Rom
+N j 1349 | Birgitta leaves for Rome | Birgitta bricht nach Rom auf | 1349 | 1349 | Vadstena 14.891,58.451; Lund 13.193,55.704; Stralsund 13.09,54.315; Magdeburg 11.63,52.13; Augsburg 10.898,48.371; Milan 9.19,45.464; Rome 12.49,41.89
+N s 1371-1372 | Pilgrimage to Jerusalem | Pilgerfahrt nach Jerusalem | 1371 – 1372 | 1371 – 1372 | Naples 14.25,40.83; Messina 15.57,38.19; Famagusta 33.95,35.12; Jaffa 34.74,32.05; Jerusalem 35.23,31.778
+N j 1374 | Her daughter brings her body home | Ihre Tochter bringt den Leichnam heim | 1373 – 1374 | 1373 – 1374 | Rome 12.49,41.89; Vienna 16.373,48.208; Częstochowa 19.12,50.81; Danzig 18.654,54.35; Söderköping 16.32,58.48; Vadstena 14.891,58.451
+
+= twelve1524 | 1524 | -98,19.3,50 | 1524 Twelve Franciscans to Mexico | 1524 Zwölf Franziskaner nach Mexiko
+F s | From Spain to New Spain | Von Spanien nach Neuspanien | January – May 1524 | Januar – Mai 1524 | Sanlúcar -6.37,36.78; La Gomera -17.1,28.09; San Juan -66.12,18.47; Santo Domingo -69.88,18.46; Havana -82.36,23.15; San Juan de Ulúa -96.13,19.21
+F j | Barefoot to the capital | Barfuß in die Hauptstadt | May – June 1524 | Mai – Juni 1524 | San Juan de Ulúa -96.13,19.21; Xalapa -96.917,19.54; Tlaxcala -98.238,19.318; Mexico City -99.139,19.432
+
+= xavier1541 | 1541-1552 | 100,8,3 | 1541–52 Francis Xavier | 1541–52 Franz Xaver
+J s 1541-1542 | From Lisbon to Goa | Von Lissabon nach Goa | April 1541 – May 1542 | April 1541 – Mai 1542 | Lisbon -9.2,38.68; Mozambique 40.75,-15.03; Malindi 40.13,-3.22; Goa 73.82,15.48
+J s 1545-1546 | To Malacca and the Moluccas | Nach Malakka und zu den Molukken | 1545 – 1546 | 1545 – 1546 | Mylapore 80.28,13.03; Malacca 102.24,2.19; Ambon 128.17,-3.7; Ternate 127.38,0.79
+J s 1549 | To Japan | Nach Japan | June – August 1549 | Juni – August 1549 | Malacca 102.24,2.19; Kagoshima 130.56,31.59
+J j 1550-1551 | On foot to Kyoto | Zu Fuß nach Kyoto | 1550 – 1551 | 1550 – 1551 | Kagoshima 130.56,31.59; Hirado 129.55,33.37; Yamaguchi 131.474,34.178; Kyoto 135.76,35.01
+J s 1552 | Towards China, where he dies offshore | Richtung China, vor dessen Küste er stirbt | 1552 | 1552 | Goa 73.82,15.48; Malacca 102.24,2.19; Shangchuan 112.77,21.7
+
+= teresa | 1562-1582 | -4.7,40,24 | 1562–82 Teresa’s foundations | 1562–82 Die Gründungen Teresas
+N j 1567-1568 | Medina, Malagón, Valladolid | Medina, Malagón, Valladolid | 1567 – 1568 | 1567 – 1568 | Ávila -4.696,40.659; Medina del Campo -4.914,41.31; Ávila -4.696,40.659; Toledo -4.024,39.858; Malagón -3.854,39.169; Ávila -4.696,40.659; Valladolid -4.724,41.652
+N j 1570-1571 | Salamanca and Alba | Salamanca und Alba | 1570 – 1571 | 1570 – 1571 | Ávila -4.696,40.659; Salamanca -5.664,40.965; Alba de Tormes -5.514,40.826
+N j 1575-1576 | To Beas and Seville | Nach Beas und Sevilla | 1575 | 1575 | Ávila -4.696,40.659; Toledo -4.024,39.858; Malagón -3.854,39.169; Beas de Segura -2.888,38.253; Córdoba -4.779,37.879; Seville -5.99,37.386
+N j 1580-1582 | Palencia, Soria, Burgos | Palencia, Soria, Burgos | 1580 – 1582 | 1580 – 1582 | Valladolid -4.724,41.652; Palencia -4.532,42.01; Soria -2.468,41.764; Ávila -4.696,40.659; Burgos -3.704,42.341; Alba de Tormes -5.514,40.826
+
+= ricci1582 | 1582-1601 | 114.5,31,7 | 1582–1601 Matteo Ricci to Beijing | 1582–1601 Matteo Ricci nach Peking
+J j 1583 | From Macau to Zhaoqing | Von Macau nach Zhaoqing | September 1583 | September 1583 | Macau 113.55,22.19; Guangzhou 113.26,23.13; Zhaoqing 112.472,23.047
+J j 1589-1595 | To Shaozhou and Nanchang | Nach Shaozhou und Nanchang | 1589 – 1595 | 1589 – 1595 | Zhaoqing 112.472,23.047; Shaozhou 113.6,24.81; Ganzhou 114.93,25.85; Nanchang 115.89,28.68
+J j 1598-1601 | To Nanjing and Beijing | Nach Nanjing und Peking | 1598 – 1601 | 1598 – 1601 | Nanchang 115.89,28.68; Nanjing 118.78,32.05; Yangzhou 119.42,32.39; Linqing 115.7,36.85; Tianjin 117.2,39.13; Beijing 116.39,39.91
+
+= quebec1639 | 1639 | -30,48,3 | 1639 Ursulines to Quebec | 1639 Ursulinen nach Québec
+N s | Marie de l’Incarnation crosses the Atlantic | Marie de l’Incarnation überquert den Atlantik | 4 May – 1 August 1639 | 4. Mai – 1. August 1639 | Dieppe 1.08,49.93; Tadoussac -69.71,48.14; Québec -71.206,46.813
+
+= trappists1791 | 1791-1815 | 15,49.5,6 | 1791–1815 Flight of the Trappists | 1791–1815 Flucht der Trappisten
+W j 1791 | From La Trappe to La Valsainte | Von La Trappe nach La Valsainte | 1791 | 1791 | La Trappe 0.571,48.635; Paris 2.35,48.856; Besançon 6.024,47.238; Fribourg 7.162,46.806; La Valsainte 7.189,46.649
+W r 1798 | Before Napoleon’s troops to Russia | Vor Napoleons Truppen nach Russland | 1798 | 1798 | La Valsainte 7.189,46.649; Konstanz 9.175,47.66; Passau 13.46,48.57; Linz 14.286,48.306; Vienna 16.373,48.208; Brest 23.69,52.09; Orsha 30.42,54.51
+W r 1800 | Back through Danzig to Westphalia | Zurück über Danzig nach Westfalen | 1800 – 1801 | 1800 – 1801 | Brest 23.69,52.09; Warsaw 21.012,52.23; Danzig 18.654,54.35; Lübeck 10.687,53.866; Hamburg 9.993,53.551; Darfeld 7.27,52.02
+W j 1815 | Return to La Trappe | Rückkehr nach La Trappe | 1815 | 1815 | La Valsainte 7.189,46.649; Besançon 6.024,47.238; Paris 2.35,48.856; La Trappe 0.571,48.635
+
+= hospitallers | 1291-1834 | 22,38,6 | 1291–1834 Seats of the Hospitallers | 1291–1834 Sitze der Johanniter
+K s 1291 | From Acre to Cyprus | Von Akkon nach Zypern | 1291 | 1291 | Acre 35.06,32.92; Limassol 33.04,34.67
+K s 1306-1310 | From Cyprus to Rhodes | Von Zypern nach Rhodos | 1306 – 1310 | 1306 – 1310 | Limassol 33.04,34.67; Rhodes 28.23,36.45
+K s 1523-1530 | From Rhodes to Malta | Von Rhodos nach Malta | 1523 – 1530 | 1523 – 1530 | Rhodes 28.23,36.45; Candia 25.13,35.35; Messina 15.57,38.19; Civitavecchia 11.79,42.09; Nice 7.29,43.69; Syracuse 15.3,37.06; Malta 14.52,35.89
+K j 1798-1834 | After Malta to Rome | Nach dem Verlust Maltas nach Rom | 1798 – 1834 | 1798 – 1834 | Malta 14.52,35.89; Messina 15.55,38.19; Catania 15.087,37.502; Ferrara 11.62,44.836; Rome 12.48,41.905
+
+= teutonic | 1190-1809 | 20,44,6 | 1190–1809 Seats of the Teutonic Order | 1190–1809 Sitze des Deutschen Ordens
+K s 1291 | From Acre to Venice | Von Akkon nach Venedig | 1291 | 1291 | Acre 35.06,32.92; Venice 12.36,45.42
+K j 1309 | From Venice to Marienburg | Von Venedig nach Marienburg | 1309 | 1309 | Venice 12.335,45.437; Vienna 16.373,48.208; Wrocław 17.033,51.11; Toruń 18.605,53.011; Marienburg 19.028,54.04
+K r 1457 | The seat moves to Königsberg | Der Sitz kommt nach Königsberg | 1457 | 1457 | Marienburg 19.028,54.04; Elbing 19.404,54.156; Königsberg 20.51,54.71
+K r 1525-1527 | The order goes on at Mergentheim | Der Orden besteht in Mergentheim weiter | 1525 – 1527 | 1525 – 1527 | Königsberg 20.51,54.71; Berlin 13.405,52.52; Erfurt 11.03,50.978; Mergentheim 9.77,49.49
+K r 1809 | From Mergentheim to Vienna | Von Mergentheim nach Wien | 1809 | 1809 | Mergentheim 9.77,49.49; Regensburg 12.1,49.018; Vienna 16.373,48.208
+
+= serra1769 | 1769-1782 | -120,35.5,12 | 1769–82 Serra’s missions in California | 1769–82 Serras Missionen in Kalifornien
+F j 1769 | From Loreto to San Diego | Von Loreto nach San Diego | March – July 1769 | März – Juli 1769 | Loreto -111.343,26.01; Velicatá -114.9,29.97; San Diego -117.107,32.784
+F s 1770 | By ship to Monterey | Mit dem Schiff nach Monterey | April – June 1770 | April – Juni 1770 | San Diego -117.25,32.68; Monterey -121.91,36.62
+
+= newworld1846 | 1846-1848 | -50,45,2.6 | 1846–48 Monks to the United States | 1846–48 Mönche in die USA
+M s 1846 | Wimmer sails from Rotterdam | Wimmer fährt von Rotterdam ab | August – September 1846 | August – September 1846 | Rotterdam 4.0,51.95; New York -74.0,40.6
+M j 1846 | To Latrobe in Pennsylvania | Nach Latrobe in Pennsylvania | October 1846 | Oktober 1846 | New York -74.006,40.714; Carrolltown -78.708,40.603; Latrobe -79.402,40.293
+W s 1848 | Trappists of Melleray cross to New Orleans | Trappisten aus Melleray fahren nach New Orleans | October – December 1848 | Oktober – Dezember 1848 | Le Havre 0.05,49.48; New Orleans -89.4,29.1
+W j 1848 | Up the Mississippi to Kentucky | Auf dem Mississippi nach Kentucky | December 1848 | Dezember 1848 | New Orleans -90.065,29.951; Memphis -90.05,35.15; Louisville -85.758,38.257; Gethsemani -85.529,37.663
+
+= whitefathers | 1878-1879 | 36,-4,8 | 1878–79 White Fathers to the Great Lakes | 1878–79 Weiße Väter an die Großen Seen
+M j | From Bagamoyo to Lake Victoria | Von Bagamoyo zum Victoriasee | June 1878 – February 1879 | Juni 1878 – Februar 1879 | Bagamoyo 38.9,-6.44; Mpwapwa 36.486,-6.35; Tabora 32.8,-5.02; Kagei 33.1,-2.35; Entebbe 32.46,0.05
