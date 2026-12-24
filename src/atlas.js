@@ -351,7 +351,9 @@ export function createAtlas(){
       if(requested!==next)return
       chronicle=historyLayer(el,historyCamera,draw,()=>browse(),()=>{++request;comparison=null;update();draw()},{
         async show(id){const row=await findExpedition(id);if(row&&historical)showRoutes([row])},
-        async play(id){const row=await findExpedition(id);if(row)playArchive([row])}
+        async title(id){return (await findExpedition(id))?.[language]||''},
+        async play(id){const row=await findExpedition(id);if(row)playArchive([row])},
+        open:openExpedition
       })
     }
     endTrip()
@@ -844,6 +846,13 @@ export function createAtlas(){
     get('tripStart').disabled=rows.length===excluded.size
     return legend
   }
+  // One expedition with all its stops, as in a link such as #forster?route=vinland.
+  async function openExpedition(id){
+    const row=await findExpedition(id)
+    if(!row)return
+    if(historical)await setMode(false)
+    await showRoutes([row])
+  }
   const browse=catalogue(playArchive,showRoutes)
   get('chooseRoutes').onclick=get('archiveOpen').onclick=()=>{pauseTrip();browse()}
   get('showEveryRoute').onclick=()=>browse(true)
@@ -1184,6 +1193,7 @@ export function createAtlas(){
   return {
     get visible(){return el.open},
     close:()=>el.close(),
+    openExpedition,
     async open(historyMode=false){
       el.showModal()
       if(!data){
