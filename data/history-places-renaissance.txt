@@ -1,0 +1,6 @@
+FlorenceBaptistery 11.2550 43.7731 Florence · Baptistery~Florenz · Baptisterium
+SMariaNovella 11.2493 43.7746 Florence · Santa Maria Novella~Florenz · Santa Maria Novella
+MantuaSantAndrea 10.7945 45.1590 Mantua · Sant’Andrea
+ArezzoSanFrancesco 11.8808 43.4644 Arezzo · San Francesco
+VaticanLibrary 12.4544 41.9047 Vatican Library~Vatikanische Bibliothek
+AmboiseClosLuce 0.9920 47.4102 Amboise · Clos Lucé
