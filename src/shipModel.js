@@ -1,0 +1,545 @@
+import * as T from 'three'
+import {common,shade,finish} from './seaLight.js'
+
+// Sailing warships about 1800, built from a few measurements. The bow points to +x, starboard is +z, the water lies at y 0.
+// Typical forms of each rate, not surveys. One shader paints ports, bands, planks, windows and sailcloth, so detail costs no triangles.
+const classes={
+  four:{L:61,B:16.4,ports:[2.1,4.3,6.5,8.7],waist:9.7,upper:10.4,poop:12.6,masts:[55,61,45]},
+  three:{L:57,B:15.8,ports:[2.1,4.3,6.5],upperPort:8.8,waist:7.7,upper:9.9,poop:12.1,masts:[55,61,45]},
+  two:{L:53,B:14.7,ports:[2.1,4.5],upperPort:6.9,waist:5.8,upper:8,poop:10,masts:[50,56,41]},
+  frigate:{L:44,B:11.8,ports:[2.5],upperPort:4.8,waist:3.7,upper:5.8,masts:[41,46,34]},
+  brig:{L:29,B:8.6,ports:[1.8],waist:2.9,upper:2.9,masts:[29,32]},
+  schooner:{L:22,B:6.4,ports:[1.4],waist:2.3,upper:2.3,masts:[22,24],foreAft:true}
+}
+/** Class of model and its scale for the rates used in battle data. */
+export const modelOf={136:['four',1],112:['three',1.04],100:['three',1],98:['three',.97],80:['two',1.09],74:['two',1],64:['two',.93],frigate:['frigate',1],brig:['brig',1],schooner:['schooner',1]}
+export const lookOf={chequer:0,black:1,yellow1:2,yellow2:3,red1:4,spanish3:5,trinidad:6}
+const pitch=3.5
+const place=[.355,-.045,-.325]
+const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
+
+function shape(c){
+  const {L,B}=c
+  const sheer=s=>(2*s)**2*(s>0?.75:1.25)*L/57
+  const top=s=>c.poop&&s<-.335?c.poop:s<-.03||s>.225?c.upper:c.waist
+  const deck=s=>top(s)-(c.poop&&s<-.335?.95:1.25)
+  function half(s,y){
+    const bow=s>.24?Math.sqrt(Math.max(0,1-((s-.24)/.26)**(y>1?2.6:2.1))):1
+    const k=Math.max(0,(-.2-s)/.3),stern=1-(.24+.7*smooth(1.6,-3.6,y))*k**1.6
+    const under=y<0?1-.32*(y/-3.6)**2:1,home=1-.17*smooth(2.4,Math.max(c.upper,c.poop||0),y)
+    return B/2*bow*stern*under*home
+  }
+  function point(s,y,side){
+    const lift=sheer(s)*Math.min(1,(y+3.6)/3.6)
+    const rake=(s>.3?(s-.3)/.2*(y*.17):0)-(s<-.4?(-.4-s)/.1*Math.max(0,y)*.15:0)
+    return [s*L+rake,y+lift,side*half(s,y)]
+  }
+  return {sheer,top,deck,half,point}
+}
+
+function build(c,detail){
+  const {L,B}=c,{top,deck,half,point,sheer}=shape(c)
+  const pos=[],nor=[],uv=[],col=[],id=[],home=[],bill=[],index=[],rope=[],ropeCol=[],ropeId=[]
+  // Surface: 0 paint, 1 side, 2 stern, 3 deck, 4 sail. Mast: 1 bowsprit, 2 fore, 3 main, 4 mizen. Role: 1 mast, 2 above the top, +4 turns with the yard, 8 Spanish only.
+  let pen={surface:0,mast:0,role:0,slot:0,colour:[1,1,1]}
+  const using=(next,draw)=>{const old=pen;pen={...pen,...next};draw();pen=old}
+  function vertex(p,n,t=[0,0],away=[0,0,0],billow=0){
+    pos.push(...p);nor.push(...n);uv.push(...t);col.push(...pen.colour);id.push(pen.surface,pen.mast,pen.role,pen.slot);home.push(...away);bill.push(billow)
+    return pos.length/3-1
+  }
+  const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+  const unit=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)}
+  function sheet(nu,nv,at){
+    const first=pos.length/3
+    for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){
+      const u=i/nu,v=j/nv,e=.01,p=at(u,v)
+      const du=sub(at(Math.min(1,u+e),v).p,at(Math.max(0,u-e),v).p),dv=sub(at(u,Math.min(1,v+e)).p,at(u,Math.max(0,v-e)).p)
+      vertex(p.p,p.n||unit(cross(du,dv)),p.uv,p.home,p.billow)
+    }
+    for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=first+j*(nu+1)+i,b=a+nu+1;index.push(a,b,a+1,a+1,b,b+1)}
+  }
+  function quad(a,b,d,e,tex=[[0,0],[1,0],[1,1],[0,1]]){
+    const n=unit(cross(sub(b,a),sub(e,a))),k=[a,b,d,e].map((p,i)=>vertex(p,n,tex[i]))
+    index.push(k[0],k[1],k[2],k[0],k[2],k[3])
+  }
+  function box([x,y,z],[a,h,b],narrow=1){
+    const p=(i,j,k)=>[x+i*a/2*(j?narrow:1),y+j*h,z+k*b/2*(j?narrow:1)]
+    quad(p(-1,0,1),p(1,0,1),p(1,1,1),p(-1,1,1));quad(p(1,0,-1),p(-1,0,-1),p(-1,1,-1),p(1,1,-1))
+    quad(p(1,0,1),p(1,0,-1),p(1,1,-1),p(1,1,1));quad(p(-1,0,-1),p(-1,0,1),p(-1,1,1),p(-1,1,-1));quad(p(-1,1,1),p(1,1,1),p(1,1,-1),p(-1,1,-1))
+  }
+  function spar(a,b,r0,r1,sides=detail>1?8:detail?5:3){
+    const axis=unit(sub(b,a)),s=unit(cross(axis,Math.abs(axis[1])>.9?[1,0,0]:[0,1,0])),t=cross(axis,s),first=pos.length/3
+    for(const [p,r] of [[a,r0],[b,r1]])for(let i=0;i<=sides;i++){
+      const w=i/sides*Math.PI*2,n=s.map((v,k)=>v*Math.cos(w)+t[k]*Math.sin(w))
+      vertex(p.map((v,k)=>v+n[k]*r),n)
+    }
+    for(let i=0;i<sides;i++){const k=first+i,m=k+sides+1;index.push(k,m,k+1,k+1,m,m+1)}
+  }
+  function blob([x,y,z],[a,b,d],n=6){
+    sheet(n,n-2,(u,v)=>{const p=u*Math.PI*2,q=(v-.5)*Math.PI,w=[Math.cos(q)*Math.cos(p),Math.sin(q),-Math.cos(q)*Math.sin(p)];return {p:[x+a*w[0],y+b*w[1],z+d*w[2]],n:w}})
+  }
+  const line=(a,b)=>{for(const p of [a,b]){rope.push(...p);ropeCol.push(...pen.colour);ropeId.push(5,pen.mast,pen.role,pen.slot)}}
+
+  // Sides
+  const high=Math.max(c.upper,c.poop||0),cuts=[-.335,-.03,.225]
+  const n=[14,26,58][detail],stations=[]
+  for(let i=0;i<=n;i++){const k=i/n;stations.push(-.5+k+(k>.75?(1-(1-(k-.75)*4)**1.8-(k-.75)*4)*.25*.6:0))}
+  for(const cut of cuts)stations.push(cut-.0008,cut+.0008)
+  stations.sort((a,b)=>a-b)
+  const rows=detail>1?14:detail?8:4,levels=Array.from({length:rows+1},(_,j)=>-3.6+(high+3.6)*j/rows)
+  if(detail)levels.push(c.waist,c.upper)
+  levels.sort((a,b)=>a-b)
+  for(const side of [1,-1])using({surface:1},()=>{
+    const first=pos.length/3
+    for(const y0 of levels)for(const s of stations){
+      const y=Math.min(y0,top(s)),e=.004,q=Math.min(s,.492)
+      const a=point(Math.max(-.5,q-e),y,side),b=point(Math.min(.5,q+e),y,side),d=point(q,y-.3,side),f=point(q,y+.3,side)
+      const normal=unit(cross(sub(b,a),sub(f,d)).map(v=>v*-side))
+      vertex(point(s,y,side),normal[2]*side<-.2?[0,0,side]:normal,[s*L,y])
+    }
+    const w=stations.length
+    for(let j=0;j<levels.length-1;j++)for(let i=0;i<w-1;i++){
+      if(levels[j]>=Math.min(top(stations[i]),top(stations[i+1])))continue
+      const a=first+j*w+i,b=a+w
+      if(side>0)index.push(a,a+1,b,a+1,b+1,b);else index.push(a,b,a+1,a+1,b,b+1)
+    }
+    // Capping rail
+    if(detail)using({surface:0,colour:[.09,.08,.07]},()=>{
+      for(let i=0;i<w-1;i+=1){
+        const p=point(stations[i],top(stations[i]),side),q=point(stations[i+1],top(stations[i+1]),side)
+        if(Math.abs(p[1]-q[1])>1)continue
+        quad(...[[p[0],p[1]+.06,p[2]+side*.12],[q[0],q[1]+.06,q[2]+side*.12],[q[0],q[1]+.06,q[2]-side*.4],[p[0],p[1]+.06,p[2]-side*.4]])
+      }
+    })
+  })
+  // Stern and quarter galleries
+  using({surface:2},()=>{
+    const s=-.5,edge=v=>1.2+(high-1.2)*v
+    sheet(detail>1?10:4,detail>1?10:4,(u,v)=>{
+      const y=edge(v),k=u*2-1,p=point(s,y,1),w=p[2]
+      return {p:[p[0]-1.1*(1-k*k)*smooth(0,.5,v),p[1]+(v>.99?.7*(1-k*k):0),-k*w],uv:[k*w,y]}
+    })
+    if(detail&&c.upperPort)for(const side of [1,-1])sheet(6,6,(u,v)=>{
+      const y=3.1+(c.upper+.5-3.1)*v,q=-.5+.105*u,p=point(q,y,side),out=.95*Math.sin(Math.PI*Math.min(1,u*.75+.25))*smooth(0,.22,v)*(1-.45*smooth(.8,1,v))
+      return {p:[p[0],p[1],p[2]+side*(out+.03)],uv:[100+(q+.5)*L,y],n:unit([u<.1?-.7:.15,.05,side])}
+    })
+  })
+  // Decks and the bulkheads between them
+  using({surface:3},()=>{
+    for(let i=0;i<stations.length-1;i++){
+      const a=stations[i],b=stations[i+1]
+      if(a<-.498&&detail>1||b>.49)continue
+      const ya=deck(a),yb=deck(b),p=point(a,ya,1),q=point(b,yb,1)
+      if(b-a<.002&&Math.abs(ya-yb)>.2){
+        using({surface:0,colour:[.42,.29,.13]},()=>quad([p[0],p[1],-p[2]],[p[0],p[1],p[2]],[p[0],q[1],p[2]],[p[0],q[1],-p[2]]))
+        continue
+      }
+      quad([p[0],p[1],p[2]],[q[0],q[1],q[2]],[q[0],q[1],-q[2]],[p[0],p[1],-p[2]],[[a*L,p[2]],[b*L,q[2]],[b*L,-q[2]],[a*L,-p[2]]])
+    }
+  })
+  const deckAt=s=>deck(s)+sheer(s)
+  // Head, figurehead and stern lanterns
+  const stem=point(.5,c.waist*.8,1),tip=[stem[0]+L*.075,c.waist*.98+sheer(.5),0]
+  if(detail){
+    using({colour:[.05,.045,.04]},()=>{
+      const foot=point(.5,.6,1),up=point(.5,c.waist,1)
+      for(const z of [.28,-.28]){
+        const f=[foot[0],foot[1],z],m=[tip[0]-1.2,tip[1]-1.9,z],h=[tip[0],tip[1],z],r=[up[0]-.4,up[1],z]
+        z>0?quad(f,m,h,r):quad(r,h,m,f)
+      }
+      quad([foot[0],foot[1],.28],[foot[0],foot[1],-.28],[tip[0]-1.2,tip[1]-1.9,-.28],[tip[0]-1.2,tip[1]-1.9,.28])
+    })
+    using({colour:[.62,.45,.13]},()=>{
+      for(const side of [1,-1])for(const drop of [0,1.3]){
+        const a=point(.455,c.waist-drop,side),mid=[(a[0]+tip[0])/2,Math.min(a[1],tip[1])-.9-drop*.4,side*Math.abs(a[2])*.42]
+        spar(a,mid,.11,.1,4);spar(mid,[tip[0]-.3,tip[1]-.2-drop*.5,side*.25],.1,.08,4)
+      }
+    })
+    if(c.L>40)using({colour:[.78,.74,.64]},()=>{blob([tip[0]+.35,tip[1]+.35,0],[.55,1.15,.5]);blob([tip[0]+.55,tip[1]+1.75,0],[.33,.4,.33]);using({colour:[.6,.42,.1]},()=>blob([tip[0]+.2,tip[1]-.6,0],[.7,.5,.6]))})
+    if(c.upperPort)using({colour:[.7,.52,.18]},()=>{for(const z of c.poop?[-2.6,0,2.6]:[0]){const p=point(-.5,high,1);spar([p[0]-.6,p[1]+.4,z],[p[0]-1.5,p[1]+1.5,z],.06,.06,4);box([p[0]-1.6,p[1]+1.5,z],[.6,.95,.6],1.25)}})
+  }
+  // Guns and port lids
+  if(detail>1)for(const side of [1,-1]){
+    const all=c.ports.map((y,i)=>[y,i%2*.5,-.44,.37])
+    if(c.upperPort)all.push([c.upperPort,0,-.44,-.05],[c.upperPort,0,.25,.36])
+    for(const [y,shift,from,to] of all)for(let x=(Math.ceil(from*L/pitch-shift-.5)+shift+.5)*pitch;x<to*L;x+=pitch){
+      const p=point(x/L,y-.1,side),r=y===c.upperPort?.13:.19
+      using({colour:[.03,.03,.032]},()=>spar([p[0],p[1],p[2]-side*.3],[p[0],p[1]+.04,p[2]+side*1.15],r,r*.8,6))
+      if(y===c.upperPort||c.L<30)continue
+      const q=point(x/L,y+.5,side),w=.52,out=.72,a=[q[0]-w,q[1],q[2]+side*.03],b=[q[0]+w,q[1],q[2]+side*.03],d=[q[0]+w,q[1]+.42,q[2]+side*out],e=[q[0]-w,q[1]+.42,q[2]+side*out]
+      using({colour:[.33,.05,.035]},()=>side>0?quad(b,a,e,d):quad(a,b,d,e))
+      const lift=v=>[v[0],v[1]+.06,v[2]]
+      using({colour:[.04,.037,.034]},()=>side>0?quad(...[a,b,d,e].map(lift)):quad(...[b,a,e,d].map(lift)))
+    }
+  }
+  // Boats, hatches, wheel, anchors and crew
+  if(detail){
+    if(c.L>40)using({colour:[.5,.36,.18]},()=>{
+      for(const [x,z] of [[.1,-1.7],[.1,1.7],[.06,0]])sheet(8,4,(u,v)=>{const a=(v-.5)*Math.PI,w=Math.sin(Math.PI*Math.min(1,.08+u*.98))**.6;return {p:[(x-.085+.17*u)*L,deckAt(.1)+2.1-Math.cos(a)*1.1*w+(z?0:.9),z+Math.sin(a)*1.25*w]}})
+    })
+    using({colour:[.16,.12,.08]},()=>{for(const s of [.03,.17,-.12,-.2,.27])box([s*L,deckAt(s),0],[2.6,.35,2]);if(c.L>30)using({colour:[.3,.17,.07]},()=>box([-.24*L,deckAt(-.24),0],[.4,1.5,1.7]))})
+    using({colour:[.05,.05,.055]},()=>{for(const side of [1,-1]){const p=point(.4,c.upper-.6,side);spar([p[0]+.5,p[1]+.6,p[2]+side*.7],[p[0]-2.2,p[1]-2.6,p[2]+side*.35],.14,.14,4);spar([p[0]-3.4,p[1]-1.6,p[2]+side*.5],[p[0]-.9,p[1]-3.2,p[2]+side*.35],.12,.12,4)}})
+  }
+  if(detail>1){
+    let seed=17
+    const random=()=>(seed=seed*16807%2147483647)/2147483647
+    const coats=[[.10,.13,.25],[.10,.13,.25],[.55,.52,.45],[.42,.07,.05],[.3,.22,.14],[.6,.57,.5]]
+    for(let i=0;i<L*1.7;i++){
+      const s=random()<.7?-.46+random()*.42:.235+random()*.16,z=(random()*1.7-.85)*(half(s,deck(s))-1),y=deckAt(s),x=s*L
+      if(Math.abs(z)<.8)continue
+      using({colour:coats[Math.floor(random()*6)]},()=>box([x,y+.8,z],[.34,.68,.5]))
+      using({colour:[.55,.53,.48]},()=>box([x,y,z],[.28,.8,.36]))
+      using({colour:[.5,.33,.24]},()=>box([x,y+1.5,z],[.22,.25,.22]))
+    }
+  }
+
+  // Masts, yards, sails and rigging
+  const wood=[.55,.38,.16],dark=[.06,.05,.045]
+  const pivots=[[0,0,0],[.46*L,c.upper+.6,0]]
+  const nu=[2,5,10][detail],nv=[2,4,7][detail]
+  function square(x,yHigh,yLow,a,b,slot,depth=.16){
+    const height=yHigh-yLow
+    using({surface:4,slot,colour:[1,1,1]},()=>sheet(nu,nv,(u,v)=>{
+      const k=1-u*2,arch=slot===1?.1:.07,y=yHigh-height*v+arch*height*(1-k*k)*v*v,w=a+(b-a)*v
+      const billow=depth*height*(1-k*k*.8)*Math.sin(Math.PI*(.06+.8*v))
+      return {p:[x+billow,y,k*w],uv:[k*w,height*v],home:[-billow,yHigh-y-.25-.3*(1-k*k)*v,0],billow}
+    }))
+  }
+  c.masts.forEach((M,m)=>{
+    const s=c.masts.length===2?[.2,-.14][m]:place[m],x=s*L,foot=deckAt(s),mizen=m===2,k=[.93,1,.7][m],lower=.43*M,cross=.74*M,mast=m+2
+    pivots.push([x,foot+2.2,lower])
+    const r=B*(mizen?.021:.03)
+    using({colour:wood},()=>spar([x,foot-.5,0],[x,foot+2.4,0],r,r)) // the stump that stays
+    using({mast,role:1,colour:wood},()=>{
+      spar([x,foot+2.3,0],[x,lower+2,0],r,r*.8)
+      if(detail>1)using({colour:dark},()=>{for(let i=1;i<6;i++){const y=foot+2.3+(lower-foot-3)*i/6;spar([x,y,0],[x,y+.25,0],r*1.06,r*1.06)}})
+      using({colour:dark},()=>detail?box([x-.2,lower,0],[B*.17*k+1,.35,B*.3*k]):0)
+    })
+    using({mast,role:2,colour:wood},()=>{
+      spar([x+r*1.5,lower-.4,0],[x+r*1.5,cross+1.5,0],r*.66,r*.48);spar([x+r*2.4,cross,0],[x+r*2.4,M,0],r*.4,r*.18)
+      if(detail>1)using({colour:dark},()=>box([x+r,cross,0],[1,.2,B*.13*k]))
+    })
+    if(c.foreAft){
+      using({surface:4,mast,role:1,slot:6},()=>sheet(nu,nv,(u,v)=>{const reach=L*(m?.42:.27)*(1-.35*(1-v)),y0=foot+2.6,p=[x-.3-u*reach,y0+(1-v)*(lower-y0+u*3.4),0];return {p,uv:[u*reach,v*12],home:[x-.3-p[0],0,0],billow:-1.1*Math.sin(Math.PI*u)*Math.sin(Math.PI*(.15+.7*v)),n:[0,0,1]}}))
+      if(m)return
+    }
+    const yards=[[lower-2.2,.98*B*k,.2],[.70*M,.70*B*k,.15],[.865*M,.44*B*k,.1],[.955*M,.3*B*k,.07]]
+    yards.forEach(([y,w,thick],i)=>{
+      if(c.foreAft&&i!==1||!detail&&i===3)return
+      const role=(i?2:1)+4,front=x+r*(i?2.6:1.6)+.25
+      using({mast,role,colour:dark},()=>{spar([front,y,0],[front,y,w],thick,thick*.5);spar([front,y,-w],[front,y,0],thick*.5,thick)})
+      const below=yards[i-1]
+      if(i)using({mast,role},()=>square(front+.12,y-.15,below[0]+(i===1?1:.5),w*.93,below[1]*(i===1?.86:.9),i===1?2:3))
+      else if(!mizen&&!c.foreAft)using({mast,role},()=>square(front+.12,y-.15,Math.max(deckAt(s)+2.4,c.upper+3.6),w*.93,w*.9,1,.13))
+      if(detail>1){
+        using({mast,role,colour:dark},()=>{const up=Math.min(M-.5,y+M*.075);for(const z of [1,-1]){line([x,up,0],[front,y,z*w*.96]);if(i<2)for(const g of [.3,.62]){line([front,y,z*w*g],[front,y-.7,z*w*(g-.13)]);line([front,y-.7,z*w*(g-.13)],[front,y,z*w*(g-.28)])}}})
+      }
+      // Studding sails outside the topsail and the course on the approach
+      if(detail&&!mizen&&(i===1||i===0)&&c.L>40)using({mast,role:role,surface:4,slot:4},()=>{for(const z of [1,-1]){
+        const low=i?yards[0][0]+1:c.upper+4,wide=w*(i?.42:.4),inside=i?below[1]*.88:w*.95,up=i?w*.95:w*.95
+        sheet(3,3,(u,v)=>{const y1=y-.3-(y-.3-low)*v,edge=up+(inside-up)*v,p=[front+.25+.8*Math.sin(Math.PI*(.1+.7*v)),y1,z*(edge+wide*(z>0?1-u:u))];return {p,uv:[p[2],v*10],home:[front-p[0],y-p[1],z*w*.9-p[2]],billow:.8*Math.sin(Math.PI*(.1+.7*v))}})
+      }})
+    })
+    if(detail){
+      const side=point(s-.02,Math.min(top(s-.02),c.upper),1),steps=detail>1?7:3
+      using({mast,role:1,colour:dark},()=>{
+        for(const z of [1,-1]){
+          const low=i=>[x+.6-i*(5.4*k/steps),side[1]-.6,z*(side[2]+.55)],up=i=>[x+.3-i*.12,lower,z*.5]
+          for(let i=0;i<=steps;i++)line(low(i),up(i))
+          if(detail>1)for(let q=1;q<20;q++){const f=q/20,mix=i=>low(i).map((v,j)=>v+(up(i)[j]-v)*f);line(mix(0),mix(steps))}
+          using({role:2},()=>{for(let i=0;i<(detail>1?4:2);i++)line([x-.1-i*.45,lower+.3,z*B*.14*k],[x+r*1.5,cross,z*.25]);line([x-6*k,side[1]-.6,z*(side[2]+.4)],[x+r*1.5,cross,0]);line([x-6.8*k,side[1]-.6,z*(side[2]+.4)],[x+r*2.4,.93*M,0])})
+        }
+      })
+    }
+    // Spanker with its gaff and boom
+    if(m===c.masts.length-1&&!c.foreAft){
+      const y0=deckAt(-.45)+3.2,reach=c.L*.24,throat=lower-3,peak=lower+3
+      using({mast,role:1,colour:dark},()=>{spar([x-.3,y0,0],[x-reach*1.25,y0+1.2,0],.17,.1,5);spar([x-.3,throat,0],[x-reach*.85,peak,0],.14,.08,5)})
+      using({mast,role:9,colour:[.3,.2,.1]},()=>{const e=[x-reach*1.25,y0+1.2];spar([e[0],e[1]-1.7,0],[e[0],e[1]+1.9,0],.14,.14,4);spar([e[0],e[1]+.8,-1.1],[e[0],e[1]+.8,1.1],.14,.14,4)})
+      using({surface:4,mast,role:1,slot:6},()=>sheet(nu,nv,(u,v)=>{const wide=reach*(.82+.38*v),high0=throat+(peak-throat)*u,low0=y0+.5+u,y=high0+(low0-high0)*v,p=[x-.4-u*wide,y,0];return {p,uv:[u*wide,v*14],home:[x-.4-p[0],0,0],billow:-1.5*Math.sin(Math.PI*u)*Math.sin(Math.PI*(.15+.7*v)),n:[0,0,1]}}))
+    }
+  })
+  // Bowsprit, jib-boom and head sails
+  const [bx,by]=pivots[1],angle=.46,reach=L*(c.foreAft?.3:.52),out=k=>[bx+Math.cos(angle)*reach*k,by-.6+Math.sin(angle)*reach*k,0]
+  using({mast:1,role:1,colour:wood},()=>{spar(out(-.05),out(.58),B*.027,B*.02);spar(out(.5),out(1),B*.013,B*.007);if(detail&&!c.foreAft)using({colour:dark},()=>spar([...out(.42).slice(0,2),-B*.55],[...out(.42).slice(0,2),B*.55],.13,.13,5))})
+  const fore=c.masts[0],fx=pivots[2][0]
+  const jibs=[[.52,.72*fore,.2],[.78,.76*fore,.45],[.97,.92*fore,.74]].slice(0,detail?3:1)
+  jibs.forEach(([k,head,clew],i)=>{
+    const a=out(k),b=[fx+.5,head,0],d=[out(clew*.42)[0]-(i?1:3),by+1.5+(i?2.5:.4)+i*2,0]
+    using({mast:1,role:1,surface:4,slot:5},()=>sheet(nu,Math.max(2,nv-2),(u,v)=>{
+      const g=.05+.8*u,stay=a.map((q,j)=>q+(b[j]-q)*g),p=stay.map((q,j)=>q+(d[j]-q)*v)
+      return {p,uv:[v*12,u*20],home:stay.map((q,j)=>q-p[j]),billow:1.6*Math.sin(Math.PI*u)*Math.sin(Math.PI*v*.9),n:[0,0,1]}
+    }))
+    if(detail)using({mast:1,role:1,colour:dark},()=>line(a,b))
+  })
+  if(detail&&!c.foreAft)using({role:1,colour:dark},()=>{
+    const p=pivots
+    using({mast:1},()=>line(out(.55),[fx,.43*fore,0]))
+    for(let i=1;i<c.masts.length;i++)using({mast:i+2},()=>{line([p[i+1][0],p[i+1][1]+1,0],[p[i+2][0],p[i+2][2],0]);line([p[i+1][0],p[i+1][2],0],[p[i+2][0],.74*c.masts[i],0]);line([p[i+1][0],.74*c.masts[i-1],0],[p[i+2][0],.93*c.masts[i],0])})
+  })
+
+  // Wind every triangle to match its normals, so that front and back faces are told apart.
+  for(let i=0;i<index.length;i+=3){
+    const at=k=>pos.slice(3*index[i+k],3*index[i+k]+3),face=cross(sub(at(1),at(0)),sub(at(2),at(0)))
+    let same=0
+    for(let k=0;k<3;k++)for(let j=0;j<3;j++)same+=face[j]*nor[3*index[i+k]+j]
+    if(same<0)[index[i+1],index[i+2]]=[index[i+2],index[i+1]]
+  }
+  const make=(base,list)=>{for(const [name,array,size,kind=Float32Array,norm=false] of list)base.setAttribute(name,new T.BufferAttribute(new kind(array),size,norm));return base}
+  const bytes=list=>list.map(v=>Math.round(Math.max(0,Math.min(1,v))*255))
+  const mesh=make(new T.BufferGeometry(),[['position',pos,3],['normal',nor,3],['uv',uv,2],['aColour',bytes(col),3,Uint8Array,true],['aId',id,4,Uint8Array],['aHome',home,3],['aBillow',bill,1]])
+  mesh.setIndex(index)
+  const lines=rope.length?make(new T.BufferGeometry(),[['position',rope,3],['aColour',bytes(ropeCol),3,Uint8Array,true],['aId',ropeId,4,Uint8Array]]):null
+  return {mesh,lines,pivots}
+}
+
+const vertexShader=lines=>`
+${lines?'#define LINES':'attribute vec3 aHome;attribute float aBillow;'}
+attribute vec3 aColour;
+attribute vec4 aId;
+attribute vec4 iPlace,iTurn,iTrim,iFall,iTop,iSet;
+uniform vec3 uPivot[5];
+uniform mat4 uView;
+varying vec3 vWorld,vNormal2,vColour;
+varying vec2 vUv2;
+flat varying vec4 vKind; // surface, look, damage, nation
+varying float vCloth;
+${common}
+vec3 spin(vec3 v,vec4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
+void main(){
+  vec3 p=position;
+  #ifdef LINES
+  vec3 n=vec3(0.,1.,0.);
+  #else
+  vec3 n=normal;
+  #endif
+  int mast=int(aId.y+.5),role=int(aId.z+.5),slot=int(aId.w+.5);
+  vCloth=1.;
+  #ifndef LINES
+  if(slot>0){
+    float amount=slot==1?iSet.x:slot==2?iSet.y:slot==3?iSet.z:slot==4?iSet.w:slot==5?iTop.w:iTop.w;
+    vCloth=amount;
+    float flutter=1.+.06*sin(uTime*3.+p.y*.7+iPlace.x);
+    if(slot<5){p.x+=aBillow*(iTrim.y*flutter-1.);n=normalize(mix(vec3(1.,0.,0.),n,abs(iTrim.y)));}
+    else p.z+=aBillow*sign(iTrim.x+.0001)*-1.3*flutter;
+    p+=aHome*(1.-amount);
+    if(slot==4&&amount<.03)p=uPivot[mast]*vec3(1.,1.,0.);
+  }
+  #endif
+  bool spanish=role==9;
+  if(spanish)role=1;
+  if(role>4){float c=cos(iTrim.x),s=sin(iTrim.x);p.x-=uPivot[mast].x;p=vec3(c*p.x-s*p.z,p.y,s*p.x+c*p.z)+vec3(uPivot[mast].x,0.,0.);n=vec3(c*n.x-s*n.z,n.y,s*n.x+c*n.z);role-=4;}
+  float gone=0.;
+  if(mast>0){
+    float f=iFall[mast-1],g=mast>1?iTop[mast-2]:0.;
+    vec3 at=uPivot[mast];
+    if(g>0.&&role==2){
+      float a=min(g,1.)*min(g,1.)*2.7;p.yz-=vec2(at.z,0.);p.yz=vec2(cos(a)*p.y-sin(a)*p.z,sin(a)*p.y+cos(a)*p.z)+vec2(at.z,0.);n.yz=vec2(cos(a)*n.y-sin(a)*n.z,sin(a)*n.y+cos(a)*n.z);
+      gone=max(gone,g-1.);
+    }
+    if(f>0.){
+      float a=min(f,1.)*min(f,1.)*(mast==1?.7:1.72);
+      vec2 o=vec2(at.y,0.);
+      p.yz-=o;p.yz=vec2(cos(a)*p.y-sin(a)*p.z,sin(a)*p.y+cos(a)*p.z)+o;n.yz=vec2(cos(a)*n.y-sin(a)*n.z,sin(a)*n.y+cos(a)*n.z);
+      p.x-=min(f,1.)*(p.z)*.22;
+      gone=max(gone,f-1.);
+    }
+    #ifdef LINES
+    if(f>.02||(g>.02&&role==2))gone=1.;
+    #endif
+  }
+  vKind=vec4(aId.x,iTrim.z,iTrim.w,floor(iPlace.w));
+  float scale=fract(iPlace.w)*2.;
+  if(spanish&&floor(iPlace.w)<1.5)gone=1.;
+  vNormal2=spin(n,iTurn);
+  vec3 world=spin(p*scale,iTurn)+iPlace.xyz;
+  world.y-=gone*16.;
+  if(gone>=.999)world=vec3(0.,-9e4,0.);
+  vWorld=world;
+  vColour=aColour;
+  #ifdef LINES
+  vUv2=vec2(0.);
+  #else
+  vUv2=uv;
+  #endif
+  gl_Position=uView*vec4(world,1.);
+}`
+
+const fragmentShader=`
+varying vec3 vWorld,vNormal2,vColour;
+varying vec2 vUv2;
+flat varying vec4 vKind;
+varying float vCloth;
+uniform float uPorts[5];
+uniform float uLength,uWaist,uUpper;
+${common}${shade}
+float band(float a,float b,float y,float w){return clamp((y-a)/w+.5,0.,1.)*clamp((b-y)/w+.5,0.,1.);}
+float portsAt(vec2 q,float y,float shift,float from,float to,vec2 w){
+  if(y<=0.)return 0.;
+  float x=abs(fract(q.x/${pitch.toFixed(1)}-shift)-.5)*${pitch.toFixed(1)};
+  float inX=clamp((.5-x)/w.x+.5,0.,1.)*step(from*uLength,q.x)*step(q.x,to*uLength);
+  inX=mix(inX,.28*step(from*uLength,q.x)*step(q.x,to*uLength),smoothstep(1.2,3.,w.x));
+  return inX*band(y-.5,y+.46,q.y,w.y);
+}
+void main(){
+  int kind=int(vKind.x+.5),look=int(vKind.y+.5);
+  float damage=vKind.z,nation=vKind.w;
+  vec3 c=vColour,n=normalize(vNormal2);
+  if(!gl_FrontFacing)n=-n;
+  float gloss=0.,glow=0.;
+  vec3 view=normalize(uEye-vWorld);
+  if(kind==1){
+    vec2 q=vUv2,w=max(fwidth(q),vec2(.004));
+    vec3 black=vec3(.021,.02,.019),ochre=vec3(.40,.215,.035),red=vec3(.27,.035,.022),white=vec3(.62,.59,.5);
+    vec4 grain=texture2D(uNoise,q*vec2(.021,.19));
+    if(gl_FrontFacing){
+      float stripe=0.;vec3 paint=ochre;
+      bool each=look==0||look==3||look==5||look==6;
+      if(look==4||look==5||look==6)paint=red;
+      if(look==5)paint=mix(red,ochre,.35);
+      if(look!=1){
+        for(int i=0;i<4;i++){float y=uPorts[i];if(y>0.&&each)stripe=max(stripe,band(y-.72,y+.68,q.y,w.y));}
+        if(!each)stripe=band(uPorts[0]-.9,(uPorts[1]>0.?uPorts[1]:uPorts[0])+.85,q.y,w.y);
+      }
+      c=mix(black,paint,stripe);
+      if(look==6)for(int i=0;i<4;i++){float y=uPorts[i];c=mix(c,white,band(y+.74,y+1.3,q.y,w.y));}
+      if(look==1||look==4)c=mix(c,vec3(.33,.2,.06),band(uWaist-.42,uWaist-.24,q.y,w.y)*.8);
+      float port=0.;
+      for(int i=0;i<4;i++)port=max(port,portsAt(q,uPorts[i],mod(float(i),2.)*.5,-.44,.37,w));
+      port=max(port,max(portsAt(q,uPorts[4],0.,-.44,-.05,w),portsAt(q,uPorts[4],0.,.25,.36,w)));
+      c=mix(c,vec3(.006),port);
+      float plank=abs(fract(q.y/.31)-.5)*.31;
+      c*=1.-.34*(1.-smoothstep(.0,.02+w.y,plank))*(1.-smoothstep(.08,.25,w.y));
+      c*=.72+.5*grain.z;
+      c=mix(c,vec3(.13,.085,.05)*(.6+.8*grain.w),1.-smoothstep(.18,.32,q.y)); // copper
+      c*=mix(.5,1.,smoothstep(.2,1.5,q.y));
+      gloss=.35;
+      // Shot holes and splintered wood
+      vec4 hit=texture2D(uNoise,q*vec2(.11,.15)+nation*.31+floor(uLength)*.017);
+      float torn=smoothstep(.93-.13*damage,.97-.13*damage,hit.w);
+      c=mix(c,vec3(.36,.24,.13)*(.5+grain.w),torn*step(.4,q.y));
+      c=mix(c,vec3(.004),smoothstep(.96-.13*damage,.99-.13*damage,hit.w)*step(.4,q.y));
+    }else c=vec3(.38,.23,.075)*(.55+.6*grain.z);
+  }else if(kind==2){
+    vec2 q=vUv2,w=max(fwidth(q),vec2(.004));
+    bool side=q.x>50.;
+    if(side)q.x-=100.;
+    vec3 gold=vec3(.5,.33,.09);
+    c=vec3(.026,.024,.022);
+    float glass=0.,rail=0.;
+    for(int i=1;i<5;i++){
+      float y=uPorts[i];
+      if(y<=0.)continue;
+      float x=abs(fract(q.x/1.45+.5)-.5)*1.45;
+      float pane=clamp((.52-x)/w.x+.5,0.,1.)*band(y-.55,y+.62,q.y,w.y);
+      float bars=max(1.-smoothstep(.02,.03+w.x,abs(abs(x)-.18)),1.-smoothstep(.02,.03+w.y,abs(fract((q.y-y)*2.6)-.5)*.38));
+      glass=max(glass,pane*(1.-.6*bars*(1.-smoothstep(.1,.3,w.x))));
+      rail=max(rail,max(band(y-.98,y-.74,q.y,w.y),band(y+.8,y+.95,q.y,w.y)));
+      float post=(1.-smoothstep(.07,.1+w.x,abs(x-.725)))*band(y-.74,y+.8,q.y,w.y);
+      rail=max(rail,post*.8);
+    }
+    vec3 trim=int(look)==4||int(look)==6?mix(gold,vec3(.4,.06,.03),.45):gold;
+    c=mix(c,trim,rail);
+    vec3 r=reflect(-view,n);
+    c=mix(c,vec3(.02,.03,.035)+.14*skyColour(vec3(r.x,abs(r.y),r.z)),glass);
+    // French ships carried a tricolour lozenge on the stern (Fraser).
+    if(nation>.5&&nation<1.5&&!side){vec2 d=(q-vec2(0.,uUpper+.55))/vec2(1.9,.75);float inside=1.-smoothstep(.95,1.,abs(d.x)+abs(d.y));c=mix(c,d.x<-.3?vec3(.02,.05,.3):d.x<.3?vec3(.7):vec3(.5,.02,.02),inside);}
+    c=mix(c,vec3(.004),smoothstep(.95-.2*damage,.98-.2*damage,texture2D(uNoise,q*.06+.4).w));
+    gloss=.4;
+  }else if(kind==3){
+    vec2 w=fwidth(vUv2);
+    float seam=abs(fract(vUv2.y/.26)-.5)*.26;
+    c=vec3(.36,.255,.15)*(.7+.55*texture2D(uNoise,vUv2*vec2(.03,.4)).z);
+    c*=1.-.5*(1.-smoothstep(0.,.018+w.y,seam))*(1.-smoothstep(.06,.2,w.y));
+    c=mix(c,vec3(.1,.05,.035),damage*.5*texture2D(uNoise,vUv2*.04).z);
+  }else if(kind==4){
+    vec2 w=fwidth(vUv2);
+    vec4 stain=texture2D(uNoise,vUv2*.018+.13*nation);
+    c=vec3(.71,.635,.5)*(.8+.3*stain.z);
+    float seam=abs(fract(vUv2.x/.75)-.5)*.75;
+    c*=1.-.16*(1.-smoothstep(.0,.025+w.x,seam))*(1.-smoothstep(.2,.6,w.x));
+    if(vCloth>.5)c*=1.-.14*band(1.7,1.95,vUv2.y,max(w.y,.02))-.14*band(3.4,3.65,vUv2.y,max(w.y,.02));
+    c*=1.-.35*damage*stain.w;
+    if(vCloth>.4){
+      float hole=texture2D(uNoise,vUv2*.06+.21*nation+uLength*.013).w;
+      if(hole>1.-.17*damage)discard;
+    }
+    float facing=dot(n,uSun);
+    float lit=sunlit(vWorld+n*.25);
+    vec3 light=uSunColour*(max(facing,0.)*.62+max(-facing,0.)*.5*vec3(1.,.88,.66))*mix(.25,1.,lit);
+    vec3 ambient=mix(uHorizon*.42,uZenith*.4+uHorizon*.38,n.y*.5+.5);
+    gl_FragColor=vec4(inHaze(c*(light+ambient+uFlash*vec3(1.,.5,.15)),vWorld),1.);
+    ${finish}
+    return;
+  }
+  float lit=sunlit(vWorld+n*.18);
+  float d=max(dot(n,uSun),0.);
+  vec3 ambient=mix(uHorizon*vec3(.2,.25,.26),uZenith*.45+uHorizon*.45,n.y*.5+.5);
+  vec3 colour=c*(uSunColour*d*lit+ambient+uFlash*vec3(1.2,.6,.2));
+  float shine=pow(max(dot(n,normalize(uSun+view)),0.),42.)*gloss*lit;
+  colour+=uSunColour*shine*.12+skyColour(reflect(-view,n)*vec3(1.,-1.,1.)*sign(reflect(-view,n).y)*-1.)*gloss*.05*pow(1.-max(dot(n,view),0.),3.);
+  if(kind==5)colour=c*(uSunColour*.4+uHorizon*.5);
+  gl_FragColor=vec4(inHaze(colour,vWorld),1.);
+  ${finish}
+}`
+
+const slots=['iPlace','iTurn','iTrim','iFall','iTop','iSet']
+/** All ships of a scene: a few draws for each class and level of detail, however many ships there are. */
+export function shipYard(scene,light,most){
+  const kits=new Map(),view={value:new T.Matrix4()},shadowView={value:new T.Matrix4()}
+  const depth='precision highp float;void main(){gl_FragColor=vec4(1.);}'
+  function kit(name,detail){
+    const key=name+detail
+    if(kits.has(key))return kits.get(key)
+    const c=classes[name],{mesh,lines,pivots}=build(c,detail)
+    while(pivots.length<5)pivots.push([0,0,0])
+    const uniforms={...light.uniforms,uPivot:{value:pivots.map(p=>new T.Vector3(...p))},uPorts:{value:[...c.ports,0,0,0,0].slice(0,4).concat(c.upperPort||0)},uLength:{value:c.L},uWaist:{value:c.waist},uUpper:{value:c.upper}}
+    const store=Object.fromEntries(slots.map(s=>[s,new T.InstancedBufferAttribute(new Float32Array(most*4),4).setUsage(T.DynamicDrawUsage)]))
+    const part=(geometry,Kind,line)=>{
+      const g=new T.InstancedBufferGeometry()
+      for(const [k,a] of Object.entries(geometry.attributes))g.setAttribute(k,a)
+      g.setIndex(geometry.index)
+      for(const s of slots)g.setAttribute(s,store[s])
+      g.instanceCount=0
+      const object=new Kind(g,new T.ShaderMaterial({uniforms:{...uniforms,uView:view},vertexShader:vertexShader(line),fragmentShader,side:T.DoubleSide}))
+      object.frustumCulled=false
+      scene.add(object)
+      return object
+    }
+    const made={store,hull:part(mesh,T.Mesh,false),rope:lines&&part(lines,T.LineSegments,true),count:0,detail}
+    if(detail){
+      const {uShadow,uShadowFrom,...rest}=uniforms
+      made.cast=new T.Mesh(made.hull.geometry,new T.ShaderMaterial({uniforms:{...rest,uView:shadowView},vertexShader:vertexShader(false),fragmentShader:depth,side:T.DoubleSide}))
+      made.cast.frustumCulled=false
+    }
+    kits.set(key,made)
+    return made
+  }
+  return {
+    view,shadowView,
+    begin(){for(const k of kits.values())k.count=0},
+    /** state: x,y,z, quaternion, trim [brace, fill, look, damage], fall [4], top [3 + head sails], set [4], nation 0-2. */
+    add(kind,detail,s){
+      const [name,scale]=modelOf[kind],k=kit(name,detail),i=k.count++
+      k.store.iPlace.setXYZW(i,s.x,s.y,s.z,s.nation+scale/2)
+      k.store.iTurn.setXYZW(i,s.q.x,s.q.y,s.q.z,s.q.w)
+      k.store.iTrim.setXYZW(i,...s.trim);k.store.iFall.setXYZW(i,...s.fall);k.store.iTop.setXYZW(i,...s.top);k.store.iSet.setXYZW(i,...s.set)
+    },
+    end(){
+      for(const k of kits.values()){
+        for(const o of [k.hull,k.rope])if(o){o.geometry.instanceCount=k.count;o.visible=k.count>0}
+        if(k.count)for(const s of slots){k.store[s].clearUpdateRanges();k.store[s].addUpdateRange(0,k.count*4);k.store[s].needsUpdate=true}
+      }
+    },
+    casters:()=>[...kits.values()].filter(k=>k.cast&&k.count).map(k=>k.cast),
+    dispose(){for(const k of kits.values())for(const o of [k.hull,k.rope,k.cast])if(o){o.geometry.dispose();o.material.dispose()}}
+  }
+}
+/** Points on a ship in its own metres, for flags, guns and labels. */
+export function pointsOf(kind){
+  const [name,scale]=modelOf[kind],c=classes[name],n=c.masts.length,M=c.masts
+  const mast=i=>(n===2?[.2,-.14]:place)[Math.min(i,n-1)]*c.L*scale
+  return {length:c.L*scale,beam:c.B*scale,height:M[1]*scale,deck:c.upper*scale,ports:c.ports.map(y=>y*scale),masts:M.map((h,i)=>[mast(i),h*scale]),
+    ensign:n===3?[(place[2]-.21)*c.L*scale,(.43*M[2]+1.5)*scale]:[-.45*c.L*scale,c.masts[1]*.45*scale],staff:[-.53*c.L*scale,((c.poop||c.upper)+5)*scale],
+    jack:[[(.36+.14)*c.L*scale,.62*M[0]*scale],[.12*c.L*scale,.55*M[1]*scale]]}
+}

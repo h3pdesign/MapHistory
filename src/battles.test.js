@@ -2,6 +2,8 @@ import {sectionOf} from './links.js'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,statSync} from 'node:fs'
+import {fleetOf} from './fleet.js'
+import {modelOf,lookOf} from './shipModel.js'
 import {battleOf,battles} from './battles/index.js'
 
 for(const entry of battles){
@@ -15,6 +17,8 @@ for(const entry of battles){
     const inside=(x,y)=>x>=0&&x<=1200&&y>=0&&y<=b.plan.height
     const names=b.units.map(u=>u[2])
     assert.equal(new Set(names).size,names.length)
+    assert.equal(!!entry.sea,!!b.sea)
+    if(b.sea)for(const [en,de] of Object.entries(b.de))assert.ok(en&&de&&en!=='undefined',en)
     if(b.grid){
       assert.equal(statSync('public/'+b.grid.file).size,2*b.grid.nx*b.grid.ny)
       for(const [en,de] of Object.entries(b.de))assert.ok(en&&de&&en!=='undefined',en)
@@ -28,10 +32,43 @@ for(const entry of battles){
       assert.ok(b.sectors[sector].every(name=>names.includes(name)),sector)
     }
     for(const [from,to,unit,target] of b.barrages){
-      assert.ok(from<to&&inside(...target)&&unit[3][0][0]<=from&&to<=(unit[5]??13)+.001,unit[2])
+      assert.ok(from<to&&(b.sea?names.includes(target[2])&&target[3][0][0]<=from&&to<=target[5]:inside(...target))&&unit[3][0][0]<=from&&to<=(unit[5]??13)+.001,unit[2])
     }
   })
 }
+
+for(const {id} of battles.filter(b=>b.sea))test(id+' moves its ships without collisions or jumps',async()=>{
+  const {default:b}=await import(`./battles/${id}.js`)
+  const {ships,grapples,shots,views,metres}=b.sea,fleet=fleetOf(b),last=b.phases.length-1
+  assert.equal(new Set(ships.map(s=>s.code)).size,b.units.length)
+  for(const [,,a,c] of grapples)assert.ok(a in fleet.index&&c in fleet.index,a+' '+c)
+  for(const at of [...shots.map(s=>s[1]),...views.map(v=>v[1]||v[0])])assert.ok(Array.isArray(at)||at in fleet.index,at)
+  for(const s of ships){
+    assert.ok(modelOf[s.kind]&&s.look in lookOf,s.name)
+    for(const at of [...Object.values(s.masts),s.struck??0])assert.ok(at>=0&&at<=last,s.name)
+  }
+  let before
+  for(let t=0;t<=last;t+=.05){
+    const now=fleet.at(t)
+    now.forEach((p,i)=>{
+      if(!p)return
+      assert.ok(p.x>=0&&p.x<=1200&&p.y>=0&&p.y<=b.plan.height&&Number.isFinite(p.h),ships[i].name+' leaves the plan at '+t)
+      if(before?.[i]&&t<=12.02)assert.ok(Math.hypot(p.x-before[i].x,p.y-before[i].y)<20,ships[i].name+' jumps at '+t)
+      for(let j=0;j<i;j++)if(now[j])assert.ok(Math.hypot(p.x-now[j].x,p.y-now[j].y)*metres>13,ships[i].name+' on '+ships[j].name+' at '+t.toFixed(2))
+    })
+    before=now
+  }
+})
+
+test('Trafalgar adds up to the official returns',async()=>{
+  const {default:b}=await import('./battles/trafalgar.js')
+  const line=army=>b.sea.ships.filter(s=>s.army===army&&s.kind>=64)
+  assert.deepEqual([0,1,2].map(a=>line(a).length),[27,18,15])
+  assert.equal(line(0).reduce((n,s)=>n+b.records[s.name][2],0),2148)
+  const losses=line(0).map(s=>b.records[s.name][4])
+  assert.deepEqual([0,1].map(k=>losses.reduce((n,l)=>n+l[k],0)),[449,1241])
+  assert.equal(b.sea.ships.filter(s=>s.struck&&s.army).length,17)
+})
 
 test('links lead to their section',()=>{
   for(const [hash,id] of [['','start'],['#history?area=G','history'],['#forster-map','expeditions'],['#maps?region=rugen','maps'],['#research?region=aarhus','research'],['#unknown',null]])assert.equal(sectionOf(hash),id)
