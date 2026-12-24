@@ -49,7 +49,7 @@ export function statesMap(draw,folder){
       ctx.beginPath()
       near.forEach(ring)
       ctx.globalAlpha=alpha*.3;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
-      ctx.globalAlpha=alpha*(pale?.3:.58);ctx.fillStyle=map.tints[map.states[state].tint];ctx.fill('evenodd')
+      ctx.globalAlpha=alpha*(pale?.36:.72);ctx.fillStyle=map.tints[map.states[state].tint];ctx.fill('evenodd')
       ctx.globalAlpha=solid*.55;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
     }
     ctx.restore()

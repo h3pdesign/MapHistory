@@ -161,6 +161,12 @@ for cell in polygonize(unary_union(lines)):
     owner = next((n for n, area in enumerate(owners) if area.contains(inside)), None)
     if owner is not None: cells[owner].append(cell)
 areas = [(i, lost, shapely.set_precision(unary_union(c), 1e-5)) for (i, lost, _), c in zip(wide, cells) if c]
+# Rounding leaves small pieces of coast and islands without a state. They go to the nearest one.
+tree, extra = shapely.STRtree([a for *_, a in areas]), [[] for _ in areas]
+for piece in parts(land - unary_union([a for *_, a in areas])):
+    n = tree.nearest(piece)
+    if piece.area < .5 and areas[n][2].distance(piece) < .6: extra[n].append(piece.buffer(1e-4))
+areas = [(i, lost, unary_union([area, *more])) for (i, lost, area), more in zip(areas, extra)]
 print(len(areas), 'areas, land without a state', round((land - unary_union([a for *_, a in areas])).area, 1))
 
 for name, unit, tolerance, least in (('map', 1000, .012, 3e-3), ('detail', 10000, .002, 2e-4)):
