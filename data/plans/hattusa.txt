@@ -1,0 +1,53 @@
+# Hattusa, capital of the Hittites, with Yazılıkaya. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape | notes
+# Buildings are the foundations mapped in OpenStreetMap. The course of the city wall between its surveyed pieces is drawn by hand.
+g|9|-2000|-1651|?|-||round:34.6128,40.0212 34.6146,40.0216 34.6172,40.0198 34.6200,40.0172 34.6206,40.0158 34.6192,40.0149 34.6175,40.0156 34.6153,40.0170 34.6135,40.0182
+g|9|-1650|-1551|~|-||poly:34.6131,40.0203 34.6137,40.0211 34.6144,40.0217 34.6165,40.0207 34.6190,40.0190 34.6206,40.0171 34.6207,40.0157 34.6203,40.0150 34.6178,40.0151 34.6165,40.0157 34.6153,40.0163 34.6141,40.0174 34.6130,40.0178 34.6136,40.0187
+g|9|-1550|-1181|~|-||poly:34.6100,40.0101 34.6113,40.0091 34.6126,40.0080 34.6141,40.0070 34.6149,40.0065 34.6158,40.0062 34.6168,40.0061 34.6178,40.0062 34.6187,40.0066 34.6200,40.0070 34.6212,40.0076 34.6222,40.0084 34.6227,40.0093 34.6230,40.0103 34.6227,40.0114 34.6219,40.0128 34.6212,40.0140 34.6207,40.0152 34.6206,40.0171 34.6190,40.0190 34.6165,40.0207 34.6144,40.0217 34.6137,40.0211 34.6131,40.0203 34.6136,40.0187 34.6130,40.0178 34.6122,40.0165 34.6117,40.0150 34.6111,40.0135 34.6103,40.0120
+g|9|-800||?|-||round:34.6174,40.0152 34.6192,40.0173 34.6206,40.0171 34.6209,40.0152 34.6202,40.0136 34.6194,40.0126 34.6178,40.0128 34.6170,40.0140
+g|9|-1500|-1181|?|-||round:34.6313,40.0250 34.6318,40.0262 34.6330,40.0263 34.6338,40.0255 34.6334,40.0244 34.6322,40.0242
+g|9|-1400|-1181|?|-||round:34.6184,40.0222 34.6190,40.0243 34.6208,40.0249 34.6226,40.0240 34.6225,40.0222 34.6206,40.0216
+# Walls and gates
+w|0|-1550|-1181|~|City wall|Stadtmauer|line:34.6207,40.0152 34.6212,40.0140 34.6219,40.0128 34.6227,40.0114 34.6230,40.0103 34.6227,40.0093 34.6222,40.0084 34.6212,40.0076 34.6200,40.0070 34.6187,40.0066 34.6178,40.0062 34.6168,40.0061 34.6158,40.0062 34.6149,40.0065 34.6141,40.0070 34.6126,40.0080 34.6113,40.0091 34.6100,40.0101 34.6103,40.0120 34.6111,40.0135 34.6117,40.0150 34.6122,40.0165 34.6130,40.0178 34.6136,40.0187 34.6131,40.0203 34.6137,40.0211 34.6144,40.0217 34.6165,40.0207 34.6190,40.0190 34.6206,40.0171|The wall of the whole city was more than six kilometres long, with towers every 20 metres or so. Its course between the mapped pieces is approximate.|Die Mauer der ganzen Stadt war über sechs Kilometer lang, mit Türmen etwa alle 20 Meter. Zwischen den vermessenen Stücken ist ihr Verlauf ungefähr.
+w|1|-1600|-1181|~|Postern Wall|Poternenmauer|line:34.6130,40.0178 34.6141,40.0174 34.6153,40.0163 34.6165,40.0157 34.6178,40.0151|The older south wall of the city, with tunnels through its bank.|Die ältere Südmauer der Stadt mit Tunneln durch ihren Wall.
+k|0|-1500|-1181|~|Yerkapı rampart|Wall von Yerkapı|poly:34.6152,40.0061 34.6168,40.0057 34.6183,40.0061 34.6181,40.0066 34.6168,40.0064 34.6155,40.0066|A bank 250 metres long and 15 metres high carries the wall at the highest point of the city.|Ein 250 Meter langer und 15 Meter hoher Wall trägt die Mauer am höchsten Punkt der Stadt.
+x|0|-1500|-1181||Lion Gate|Löwentor|l:34.6100,40.0101|Two stone lions guard the outer side. The gate stood between two towers.|Zwei steinerne Löwen bewachen die Außenseite. Das Tor stand zwischen zwei Türmen.
+x|0|-1500|-1181||King’s Gate|Königstor|l:34.6227,40.0093|The figure once taken for a king is an armed god. The original stands in the museum of Ankara.|Die Figur, die man einst für einen König hielt, ist ein bewaffneter Gott. Das Original steht im Museum von Ankara.
+x|0|-1500|-1181||Sphinx Gate|Sphinxtor|l:34.6167,40.0062|Four sphinxes stood here. One came back from Berlin in 2011.|Hier standen vier Sphingen. Eine kam 2011 aus Berlin zurück.
+x|2|-1500|-1181||Tunnel|Poterne|line:34.6167,40.0058 34.6167,40.0065|A passage of 71 metres under the bank. Painted hieroglyphs were found on its stones in 2022.|Ein 71 Meter langer Gang unter dem Wall. 2022 fand man auf seinen Steinen gemalte Hieroglyphen.
+# Lower city
+t|0|-1500|-1181||Great Temple|Großer Tempel|wall:34.6153,40.0199|The largest temple, about 42 by 65 metres, was probably that of the Weather God of Hatti and the Sun Goddess of Arinna.|Der größte Tempel, etwa 42 mal 65 Meter, gehörte wohl dem Wettergott von Hatti und der Sonnengöttin von Arinna.
+j|1|-2000|-1181||Lower City|Unterstadt|l:34.6162,40.0182
+j|1|-1550|-1181||Upper City|Oberstadt|l:34.6165,40.0115
+x|1|-1400|-1181|~|House on the Slope|Haus am Hang|rect:34.6167,40.0188,36,32,45|Perhaps offices or a school for scribes. It burned down at the end of the empire.|Vielleicht Amtsräume oder eine Schreiberschule. Es brannte am Ende des Reiches nieder.
+j|2|-1950|-1700|?|Quarter of the Assyrian merchants|Viertel der assyrischen Händler|l:34.6146,40.0208
+# Citadel and centre
+j|0|-1650|-1181||Büyükkale, royal citadel|Büyükkale, Königsburg|poly:34.6178,40.0151 34.6186,40.0164 34.6194,40.0172 34.6206,40.0171 34.6207,40.0157 34.6203,40.0150|The palace of the great kings, with halls, courts and the archive in which 1906 the peace treaty with Egypt came to light.|Der Palast der Großkönige mit Hallen, Höfen und dem Archiv, in dem 1906 der Friedensvertrag mit Ägypten ans Licht kam.
+j|0|-800||~|Büyükkale, Phrygian fortress|Büyükkale, phrygische Burg|poly:34.6178,40.0151 34.6186,40.0164 34.6194,40.0172 34.6206,40.0171 34.6207,40.0157 34.6203,40.0150
+b|1|-1350|-1181||Building with seals|Westbau mit Siegeln|wall:34.6172,40.0141|More than 3,000 seal impressions of kings and officials lay in its cellar.|In seinem Keller lagen über 3.000 Siegelabdrücke von Königen und Beamten.
+x|1|-1210|-1181|~|Nişantaş inscription|Inschrift Nişantaş|l:34.6176,40.0146
+h|1|-1250|-1181||Eastern sacred pond|Östlicher Kultteich|poly:34.6189,40.0129 34.6195,40.0131 34.6200,40.0126 34.6196,40.0123 34.6190,40.0124
+x|1|-1205|-1181|~|Hieroglyphic chamber|Hieroglyphenkammer|l:34.6188,40.0133
+f|1|-650||~|Southern Citadel|Südburg|poly:34.6181,40.0130 34.6184,40.0138 34.6192,40.0139 34.6195,40.0134 34.6192,40.0129
+x|1|-1400|-1181||Sarıkale||wall:34.6153,40.0125|A steep rock with a building of the Hittite elite on top.|Ein steiler Felsen mit einem Bau der hethitischen Oberschicht.
+x|2|-1400|-1181|?|Yenicekale||l:34.6124,40.0104
+# Upper city
+j|0|-1500|-1181||Temple quarter|Tempelviertel|l:34.6172,40.0100
+t|1|-1500|-1181||Temple 2|Tempel 2|wall:34.6178,40.0077
+t|1|-1500|-1181||Temple 3|Tempel 3|wall:34.6192,40.0083
+t|1|-1500|-1181||Temple 4|Tempel 4|wall:34.6173,40.0088
+t|0|-1400|-1181||Temple 5|Tempel 5|wall:34.6212,40.0084|A double temple about 60 metres wide, with three small chapels in its court.|Ein Doppeltempel von etwa 60 Metern Breite mit drei kleinen Kapellen im Hof.
+t|2|-1500|-1181||Temple 30|Tempel 30|wall:34.6114,40.0095
+h|1|-1450|-1181||Southern ponds|Südteiche|lake:34.61405,40.0086+lake:34.6143,40.00855+lake:34.6143,40.00815+lake:34.6145,40.0080
+h|1||||Büyükkale stream|Büyükkale-Bach|basin:Büyükkale deresi
+h|2||||Yazır stream|Yazır-Bach|basin:Yazır deresi
+# Büyükkaya and Yazılıkaya
+j|0|-1400|-1181||Büyükkaya, granaries|Büyükkaya, Kornspeicher|l:34.6205,40.0232
+t|0|-1500|-1181|?|Yazılıkaya||court:34.6322,40.02525,48,32,20,9|A temple built before the open rock chambers in which more than 60 gods are carved.|Ein Tempel vor den offenen Felskammern, in denen über 60 Götter eingemeißelt sind.
+x|1|-1250|-1181|?|Chamber A, procession of the gods|Kammer A, Zug der Götter|poly:34.63242,40.02545 34.63262,40.02555 34.63278,40.02548 34.63268,40.02530 34.63250,40.02534
+x|2|-1250|-1181|?|Chamber B, for Tudhaliya IV|Kammer B, für Tudhalija IV.|poly:34.63284,40.02528 34.63296,40.02526 34.63292,40.02510 34.63280,40.02512
+# Other surveyed foundations
+z|||-1181||||poly:34.6136,40.0180 34.6131,40.0203 34.6144,40.0217 34.6190,40.0190 34.6180,40.0160 34.6153,40.0163
+z||-1650|-1181||||poly:34.6178,40.0150 34.6186,40.0165 34.6207,40.0171 34.6207,40.0149
+z||-1500|-1181||||poly:34.6101,40.0101 34.6141,40.0071 34.6187,40.0067 34.6222,40.0085 34.6230,40.0103 34.6205,40.0145 34.6178,40.0150 34.6130,40.0178 34.6111,40.0135
+z||-1400|-1181||||poly:34.6184,40.0215 34.6184,40.0246 34.6226,40.0246 34.6226,40.0215

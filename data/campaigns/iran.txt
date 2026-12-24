@@ -1,0 +1,128 @@
+# Persia from the Medes to the Qajars. scripts/campaigns.py describes the format.
+# Routes join places named in the sources. The course between them is approximate.
+side P | #7a2f6b | Persians | Perser
+side X | #a33d2a | Medes and Parthians | Meder und Parther
+side M | #b5261e | Alexander | Alexander
+side S | #17685f | Seleucids | Seleukiden
+side R | #1f5a99 | Romans and Byzantines | Römer und Byzantiner
+side C | #3b6b2f | Armies of the caliphs | Heere der Kalifen
+side N | #8a5a12 | Mongols and Timur | Mongolen und Timur
+side O | #2f7f79 | Ottomans | Osmanen
+side A | #a87a00 | Afghans | Afghanen
+side B | #4a4a8f | Russia and Britain | Russland und Großbritannien
+
+= medes | -614--585 | 43,37,7 | The Medes against Assyria and Lydia | Die Meder gegen Assyrien und Lydien
+X a -614--612 | Cyaxares to Assur and Nineveh | Kyaxares nach Assur und Ninive | 614–612 BCE | 614–612 v. Chr. | Ecbatana 48.516,34.798; Bisitun 47.435,34.39; Arrapha 44.39,35.47; Assur 43.26,35.457; Nineveh 43.153,36.36
+X a -610 | Medes and Babylonians take Harran | Meder und Babylonier nehmen Harran | 610 BCE | 610 v. Chr. | Nineveh 43.153,36.36; Nisibis 41.215,37.07; Harran 39.03,36.86
+X a -590--585 | War with Lydia | Krieg gegen Lydien | about 590–585 BCE | um 590–585 v. Chr. | Ecbatana 48.516,34.798; - 45.2,37.6; Lake Van 43.3,38.5; - 39.5,39.6; Halys 34.4,39.7
+
++ alexander/cyrus
++ alexander/cambyses
++ alexander/greece | G=R
++ alexander/west | G=R
++ alexander/iran
++ alexander/india
++ alexander/east | A=X B=S
++ alexander/rome | A=X R=R
+
+= vologases | 62 | 42,37,8 | Vologases I in Armenia | Vologaeses I. in Armenien
+X a | Vologases I into Armenia | Vologaeses I. nach Armenien | 62 | 62 | Ctesiphon 44.581,33.094; Assur 43.26,35.457; Nisibis 41.215,37.07; Tigranocerta 41.0,38.1; Rhandeia 39.5,38.8
+
++ rome/trajan:4,5,6 | R=R | 114-117 | 42.5,35.5,7 | Trajan in the east | Trajan im Osten
++ rome/antonines:3 | R=R | 161-166 | 40.5,35,8 | Avidius Cassius | Avidius Cassius
++ rome/severans:5 | R=R | 197-198 | 41,35,8 | Septimius Severus | Septimius Severus
+
+= ardashir | 224-240 | 48.5,32.5,7 | Ardashir I founds the Sasanian Empire | Ardaschir I. gründet das Sasanidenreich
+P a 224-226 | Ardashir I to Ctesiphon | Ardaschir I. nach Ktesiphon | 224–226 | 224–226 | Istakhr 52.909,29.981; Firuzabad 52.53,28.85; - 51.2,30.6; Isfahan 51.67,32.65; Hamadan 48.516,34.798; Ctesiphon 44.581,33.094
+P a 238-240 | Hatra and Nisibis | Hatra und Nisibis | 238–240 | 238–240 | Ctesiphon 44.581,33.094; Hatra 42.72,35.59; Nisibis 41.215,37.07
+
+= shapur1 | 243-260 | 41,35,7.5 | Shapur I against Rome | Schapur I. gegen Rom
+R a 243-244 | Gordian III down the Euphrates | Gordian III. den Euphrat hinab | 243–244 | 243–244 | Antioch 36.16,36.2; Zeugma 37.87,37.06; Carrhae 39.03,36.86; Resaina 40.07,36.85; Circesium 40.43,35.16; Dura-Europos 40.73,34.75; Misiche 43.8,33.4
+P a 253 | Shapur I to Antioch | Schapur I. nach Antiochia | about 253 | um 253 | Ctesiphon 44.581,33.094; Misiche 43.8,33.4; Anatha 42,34.37; Circesium 40.43,35.16; Barbalissus 38,36.05; Hierapolis 37.95,36.52; Antioch 36.16,36.2
++ rome/crisis:2 | E=P | 260 | 39,36.5,9 | Valerian is captured | Valerian wird gefangen
+
+= shapur2 | 337-363 | 41,35.3,8 | Shapur II and Julian | Schapur II. und Julian
+P a 359 | Shapur II to Amida | Schapur II. nach Amida | 359 | 359 | Ctesiphon 44.581,33.094; - 43.7,34.8; Nineveh 43.153,36.36; - 41.9,37; Amida 40.24,37.91
+P a 360 | Singara and Bezabde | Singara und Bezabde | 360 | 360 | Ctesiphon 44.581,33.094; Hatra 42.72,35.59; Singara 41.86,36.32; Bezabde 42.05,37.4
+R a 363 | Julian to Ctesiphon | Julian nach Ktesiphon | March–June 363 | März–Juni 363 | Antioch 36.16,36.2; Hierapolis 37.95,36.52; Carrhae 39.03,36.86; Callinicum 39.05,35.95; Circesium 40.43,35.16; Anatha 42,34.37; Pirisabora 43.72,33.38; Ctesiphon 44.581,33.094
+R r 363 | Retreat of the Romans | Rückzug der Römer | June–July 363 | Juni–Juli 363 | Ctesiphon 44.581,33.094; Samarra 43.87,34.2; Hatra 42.72,35.59; Nisibis 41.215,37.07
+
+= peroz | 474-484 | 56,36,5.5 | Peroz against the Hephthalites | Peroz gegen die Hephthaliten
+P a 484 | Last campaign of Peroz | Letzter Feldzug des Peroz | 484 | 484 | Ctesiphon 44.581,33.094; Hamadan 48.516,34.798; Ray 51.44,35.59; Damghan 54.34,36.17; Nishapur 58.8,36.21; Merv 62.19,37.66; Balkh 66.897,36.759
+
+= khosrow1 | 502-576 | 43,33,5.5 | Kavad I and Khosrow I | Kavad I. und Chosrau I.
+P a 502-503 | Kavad I takes Amida | Kavad I. nimmt Amida | 502–503 | 502–503 | Ctesiphon 44.581,33.094; Ganzak 47.2,36.6; Dvin 44.58,40; Theodosiopolis 41.28,39.91; Martyropolis 41,38.14; Amida 40.24,37.91
+P a 540 | Khosrow I to Antioch | Chosrau I. nach Antiochia | spring 540 | Frühjahr 540 | Ctesiphon 44.581,33.094; Circesium 40.43,35.16; Sura 38.72,35.9; Hierapolis 37.95,36.52; Beroea 37.16,36.2; Antioch 36.16,36.2
+P r 540 | Return through Mesopotamia | Rückkehr durch Mesopotamien | summer 540 | Sommer 540 | Antioch 36.16,36.2; Apamea 36.4,35.42; Beroea 37.16,36.2; Edessa 38.79,37.16; Dara 40.95,37.18; Nisibis 41.215,37.07; Ctesiphon 44.581,33.094
+P s 570-576 | Persian fleet to Yemen | Persische Flotte nach Jemen | about 570 | um 570 | Obolla 47.9,30.45; Suhar 56.8,24.4; - 60,22; Aden 45.03,12.75
+
+= khosrow2 | 604-622 | 37,35.5,6 | Khosrow II conquers the Near East | Chosrau II. erobert den Nahen Osten
+P a 604-613 | Dara, Edessa and Antioch | Dara, Edessa und Antiochia | 604–613 | 604–613 | Ctesiphon 44.581,33.094; Nisibis 41.215,37.07; Dara 40.95,37.18; Edessa 38.79,37.16; Hierapolis 37.95,36.52; Antioch 36.16,36.2
+P a 613-619 | Shahrbaraz to Jerusalem and Egypt | Schahrbaraz nach Jerusalem und Ägypten | 613–619 | 613–619 | Antioch 36.16,36.2; Damascus 36.305,33.511; Caesarea 34.89,32.5; Jerusalem 35.235,31.778; Gaza 34.45,31.5; Pelusium 32.545,31.04; Babylon in Egypt 31.23,30.006; Alexandria 29.91,31.2
+P a 615 | Shahin to Chalcedon | Schahin nach Chalkedon | 615 | 615 | Dvin 44.58,40; Theodosiopolis 41.28,39.91; Caesarea in Cappadocia 35.49,38.73; Ancyra 32.86,39.93; Chalcedon 29.03,40.985
++ byzantium/heraclius622 | B=R P=P
+
++ caliphates/iran | C=C O=P
++ caliphates/abbasid:1 | M=C | 747-749 | 53,35,5.5 | The black banners from Khurasan | Die schwarzen Banner aus Chorasan
+
+= saffarids | 861-876 | 57,32.5,5.5 | Yaqub the coppersmith | Yaqub der Kupferschmied
+P a 870 | Yaqub to Kabul | Yaqub nach Kabul | about 870 | um 870 | Zaranj 61.86,30.96; Bust 64.35,31.5; Ghazna 68.42,33.55; Kabul 69.175,34.53
+P a 873 | Yaqub takes Nishapur | Yaqub nimmt Nischapur | 873 | 873 | Zaranj 61.86,30.96; Herat 62.19,34.35; Nishapur 58.8,36.21
+P a 875-876 | March on Baghdad | Marsch auf Bagdad | 875–876 | 875–876 | Zaranj 61.86,30.96; Kerman 57.08,30.29; Istakhr 52.909,29.981; Ahvaz 48.68,31.32; Wasit 46.3,32.19; Dayr al-Aqul 45,33
+
+= buyids | 932-945 | 49.5,32.8,8 | The Buyids take Iran and Baghdad | Die Buyiden nehmen Iran und Bagdad
+P a 932-934 | Ali ibn Buya to Shiraz | Ali ibn Buya nach Schiras | 932–934 | 932–934 | Ray 51.44,35.59; Isfahan 51.67,32.65; Arrajan 50.27,30.65; Shiraz 52.53,29.61
+P a 936-945 | Ahmad ibn Buya to Baghdad | Ahmad ibn Buya nach Bagdad | 936–945 | 936–945 | Shiraz 52.53,29.61; Arrajan 50.27,30.65; Ahvaz 48.68,31.32; Wasit 46.3,32.19; Baghdad 44.36,33.34
+
++ caliphates/seljuk | M=C
++ mongols/khwarazm | M=N G=P
++ mongols/west1253 | I=N G=C
+
+= timur | 1381-1393 | 53,35,5.5 | Timur conquers Iran | Timur erobert Iran
+N a 1381-1384 | Herat and Mazandaran | Herat und Masenderan | 1381–1384 | 1381–1384 | Samarkand 66.98,39.67; Balkh 66.897,36.759; Herat 62.19,34.35; Nishapur 58.8,36.21; Astarabad 54.43,36.84; Ray 51.44,35.59; Soltaniyeh 48.796,36.434
+N a 1386-1388 | Tabriz, Isfahan and Shiraz | Täbris, Isfahan und Schiras | 1386–1388 | 1386–1388 | Samarkand 66.98,39.67; Merv 62.19,37.66; Nishapur 58.8,36.21; Ray 51.44,35.59; Tabriz 46.29,38.08; Tiflis 44.8,41.7; Lake Van 43.3,38.5; Hamadan 48.516,34.798; Isfahan 51.67,32.65; Shiraz 52.53,29.61
+N a 1392-1393 | Five Years’ Campaign to Baghdad | Fünfjähriger Feldzug nach Bagdad | 1392–1393 | 1392–1393 | Samarkand 66.98,39.67; Bukhara 64.42,39.77; Astarabad 54.43,36.84; Ray 51.44,35.59; Shushtar 48.85,32.05; Shiraz 52.53,29.61; Hamadan 48.516,34.798; Baghdad 44.36,33.34
+
+= ismail | 1499-1510 | 52,35.5,6 | Shah Ismail I unites Iran | Schah Ismail I. eint Iran
+P a 1499-1501 | Ismail I to Tabriz | Ismail I. nach Täbris | 1499–1501 | 1499–1501 | Lahijan 50,37.2; Ardabil 48.29,38.25; Erzincan 39.49,39.75; Shamakhi 48.64,40.63; Sharur 44.98,39.55; Tabriz 46.29,38.08
+P a 1503-1508 | Hamadan, Shiraz and Baghdad | Hamadan, Schiras und Bagdad | 1503–1508 | 1503–1508 | Tabriz 46.29,38.08; Hamadan 48.516,34.798; Isfahan 51.67,32.65; Shiraz 52.53,29.61; Isfahan 51.67,32.65; Hamadan 48.516,34.798; Baghdad 44.36,33.34
+P a 1510 | Against the Uzbeks at Merv | Gegen die Usbeken bei Merw | 1510 | 1510 | Isfahan 51.67,32.65; Damghan 54.34,36.17; Mashhad 59.61,36.29; Merv 62.19,37.66
++ ottoman/selim1514:1 | O=O | 1514 | 40,39.4,10 | 1514 Chaldiran | 1514 Tschaldiran
++ ottoman/iraq1534 | O=O
+
+= abbas | 1598-1624 | 53,34.5,5.8 | Shah Abbas I | Schah Abbas I.
+P a 1598 | Abbas I regains Herat | Abbas I. gewinnt Herat zurück | 1598 | 1598 | Isfahan 51.67,32.65; Damghan 54.34,36.17; Mashhad 59.61,36.29; Herat 62.19,34.35
+P a 1603-1604 | Tabriz and Yerevan | Täbris und Eriwan | 1603–1604 | 1603–1604 | Isfahan 51.67,32.65; Qazvin 50,36.27; Tabriz 46.29,38.08; Nakhchivan 45.41,39.21; Yerevan 44.51,40.18
+P a 1622 | Kandahar | Kandahar | 1622 | 1622 | Isfahan 51.67,32.65; Yazd 54.37,31.9; - 58.5,32.4; Farah 62.12,32.37; Kandahar 65.7,31.61
+P a 1623-1624 | Baghdad | Bagdad | 1623–1624 | 1623–1624 | Isfahan 51.67,32.65; Hamadan 48.516,34.798; Kermanshah 47.06,34.32; Baghdad 44.36,33.34
+
+= murad1638 | 1638 | 38,37.5,8 | Murad IV retakes Baghdad | Murad IV. gewinnt Bagdad zurück
+O a | Murad IV to Baghdad | Murad IV. nach Bagdad | 1638 | 1638 | Constantinople 28.98,41.01; Konya 32.49,37.87; Aleppo 37.16,36.2; Diyarbakır 40.24,37.91; Mosul 43.13,36.34; Baghdad 44.36,33.34
+
+= afghans | 1719-1722 | 58,31.5,6 | The Afghans take Isfahan | Die Afghanen nehmen Isfahan
+A a 1721-1722 | Mahmud Hotak to Isfahan | Mahmud Hotak nach Isfahan | 1721–1722 | 1721–1722 | Kandahar 65.7,31.61; Kerman 57.08,30.29; Yazd 54.37,31.9; Golnabad 51.95,32.7; Isfahan 51.67,32.65
++ russia/persia1722 | R=B
+
+= nader | 1726-1743 | 59,34,4 | Nader Shah | Nader Schah
+P a 1729-1730 | Nader drives out the Afghans | Nader vertreibt die Afghanen | 1729–1730 | 1729–1730 | Mashhad 59.61,36.29; Damghan 54.34,36.17; Tehran 51.42,35.68; Isfahan 51.67,32.65; Shiraz 52.53,29.61
+P a 1730-1735 | War with the Ottomans | Krieg mit den Osmanen | 1733–1735 | 1733–1735 | Hamadan 48.516,34.798; Baghdad 44.36,33.34; Kirkuk 44.39,35.47; Tabriz 46.29,38.08; Ganja 46.36,40.68; Yerevan 44.51,40.18
+P a 1737-1739 | Nader Shah to Delhi | Nader Schah nach Delhi | 1737–1739 | 1737–1739 | Isfahan 51.67,32.65; Kerman 57.08,30.29; Kandahar 65.7,31.61; Kabul 69.175,34.53; Peshawar 71.58,34.01; Lahore 74.32,31.57; Karnal 76.98,29.69; Delhi 77.21,28.65
+P a 1740 | Bukhara and Khiva | Buchara und Chiwa | 1740 | 1740 | Kabul 69.175,34.53; Kandahar 65.7,31.61; Herat 62.19,34.35; Balkh 66.897,36.759; Bukhara 64.42,39.77; Khiva 60.36,41.38; Mashhad 59.61,36.29
+
+= zand | 1775-1776 | 50.5,30,12 | Karim Khan takes Basra | Karim Khan nimmt Basra
+P a | Zand army to Basra | Heer der Zand nach Basra | 1775–1776 | 1775–1776 | Shiraz 52.53,29.61; Behbahan 50.24,30.6; Ahvaz 48.68,31.32; Basra 47.81,30.5
+
+= qajar | 1785-1797 | 51,35.5,6 | Agha Mohammad Khan unites Iran | Agha Mohammad Khan eint Iran
+P a 1785-1786 | From Astarabad to Tehran | Von Astarabad nach Teheran | 1785–1786 | 1785–1786 | Astarabad 54.43,36.84; Sari 53.06,36.56; Tehran 51.42,35.68; Isfahan 51.67,32.65
+P a 1791-1794 | Shiraz and Kerman | Schiras und Kerman | 1791–1794 | 1791–1794 | Tehran 51.42,35.68; Isfahan 51.67,32.65; Shiraz 52.53,29.61; Kerman 57.08,30.29
+P a 1795 | Sack of Tiflis | Plünderung von Tiflis | 1795 | 1795 | Tehran 51.42,35.68; Ardabil 48.29,38.25; Shusha 46.75,39.76; Ganja 46.36,40.68; Tiflis 44.8,41.7
++ russia/caucasus:1,2,3,4 | R=B O=P | 1804-1828 | 46.5,40,14 | Wars with Russia | Kriege mit Russland
+
+= herat | 1837-1857 | 56,32,6 | Herat and the war with Britain | Herat und der Krieg mit Großbritannien
+P a 1837-1838 | Mohammad Shah besieges Herat | Mohammad Schah belagert Herat | 1837–1838 | 1837–1838 | Tehran 51.42,35.68; Damghan 54.34,36.17; Nishapur 58.8,36.21; Herat 62.19,34.35
+P a 1856 | Persians take Herat | Perser nehmen Herat | March–October 1856 | März–Oktober 1856 | Mashhad 59.61,36.29; - 61.2,35.3; Herat 62.19,34.35
+B s 1856-1857 | British fleet to Bushehr | Britische Flotte nach Buschehr | November 1856 – March 1857 | November 1856 – März 1857 | Bombay 72.83,18.93; - 66,22; Bandar Abbas 56.27,27.1; Bushehr 50.84,28.97; Khorramshahr 48.19,30.43
+
+= tehran1909 | 1909 | 50.8,35,15 | The constitutionalists march on Tehran | Die Konstitutionalisten ziehen nach Teheran
+P a | From Rasht | Von Rascht | spring–July 1909 | Frühjahr–Juli 1909 | Rasht 49.58,37.28; Qazvin 50,36.27; Karaj 50.99,35.83; Tehran 51.42,35.68
+P a | Bakhtiari from Isfahan | Bachtiaren aus Isfahan | June–July 1909 | Juni–Juli 1909 | Isfahan 51.67,32.65; Qom 50.88,34.64; Tehran 51.42,35.68
