@@ -1,0 +1,215 @@
+# Barcelona from Roman Barcino to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|-10|1950||-||poly:2.1746,41.3838 2.1757,41.3846 2.1772,41.3849 2.1784,41.3840 2.1793,41.3828 2.1797,41.3820 2.1788,41.3812 2.1770,41.3809 2.1757,41.3815 2.1748,41.3827
+g|9|985|1260|~|-||poly:2.1735,41.3870 2.1790,41.3880 2.1835,41.3850 2.1830,41.3822 2.1797,41.3800 2.1757,41.3800 2.1730,41.3830
+g|9|1260|1950||-||poly:2.1700,41.3855 2.1732,41.3872 2.1768,41.3890 2.1808,41.3900 2.1826,41.3880 2.1858,41.3852 2.1838,41.3822 2.1800,41.3797 2.1768,41.3757 2.1752,41.3790 2.1728,41.3825
+g|9|1374|1950||-||poly:2.1700,41.3855 2.1640,41.3856 2.1622,41.3815 2.1643,41.3772 2.1690,41.3750 2.1748,41.3748 2.1768,41.3757 2.1752,41.3790 2.1728,41.3825
+g|9|1753|1950|~|-||poly:2.1862,41.3815 2.1888,41.3822 2.1912,41.3800 2.1905,41.3765 2.1888,41.3770 2.1880,41.3790
+g|9|1859|1950|~|-||poly:2.1530,41.3745 2.1430,41.3800 2.1540,41.3960 2.1700,41.4050 2.1830,41.4050 2.1900,41.3950 2.1880,41.3910 2.1830,41.3890 2.1808,41.3900 2.1768,41.3890 2.1700,41.3855 2.1640,41.3856 2.1622,41.3815 2.1643,41.3772 2.1680,41.3752 2.1650,41.3720
+g|9|1950|||-||built:barcelona_today,30
+h|0|||~|-||waters:45000
+r|3|1100||~|-||net:2.1735,41.3870 2.1790,41.3880 2.1835,41.3850 2.1830,41.3822 2.1797,41.3800 2.1757,41.3800 2.1730,41.3830
+r|3|1300||~|-||net:2.1700,41.3855 2.1732,41.3872 2.1768,41.3890 2.1808,41.3900 2.1826,41.3880 2.1858,41.3852 2.1838,41.3822 2.1800,41.3797 2.1768,41.3757 2.1752,41.3790 2.1728,41.3825 - poly:2.1735,41.3870 2.1790,41.3880 2.1835,41.3850 2.1830,41.3822 2.1797,41.3800 2.1757,41.3800 2.1730,41.3830
+r|3|1400||~|-||net:2.1700,41.3855 2.1640,41.3856 2.1622,41.3815 2.1643,41.3772 2.1690,41.3750 2.1748,41.3748 2.1768,41.3757 2.1752,41.3790 2.1728,41.3825 - poly:2.1735,41.3870 2.1790,41.3880 2.1835,41.3850 2.1830,41.3822 2.1797,41.3800 2.1757,41.3800 2.1730,41.3830 - poly:2.1700,41.3855 2.1732,41.3872 2.1768,41.3890 2.1808,41.3900 2.1826,41.3880 2.1858,41.3852 2.1838,41.3822 2.1800,41.3797 2.1768,41.3757 2.1752,41.3790 2.1728,41.3825
+r|3|1753||~|-||net:2.1862,41.3815 2.1888,41.3822 2.1912,41.3800 2.1905,41.3765 2.1888,41.3770 2.1880,41.3790 - poly:2.1735,41.3870 2.1790,41.3880 2.1835,41.3850 2.1830,41.3822 2.1797,41.3800 2.1757,41.3800 2.1730,41.3830 - poly:2.1700,41.3855 2.1732,41.3872 2.1768,41.3890 2.1808,41.3900 2.1826,41.3880 2.1858,41.3852 2.1838,41.3822 2.1800,41.3797 2.1768,41.3757 2.1752,41.3790 2.1728,41.3825 - poly:2.1700,41.3855 2.1640,41.3856 2.1622,41.3815 2.1643,41.3772 2.1690,41.3750 2.1748,41.3748 2.1768,41.3757 2.1752,41.3790 2.1728,41.3825
+r|3|1890||~|-||net:2.1530,41.3745 2.1430,41.3800 2.1540,41.3960 2.1700,41.4050 2.1830,41.4050 2.1900,41.3950 2.1880,41.3910 2.1830,41.3890 2.1808,41.3900 2.1768,41.3890 2.1700,41.3855 2.1640,41.3856 2.1622,41.3815 2.1643,41.3772 2.1680,41.3752 2.1650,41.3720 - poly:2.1735,41.3870 2.1790,41.3880 2.1835,41.3850 2.1830,41.3822 2.1797,41.3800 2.1757,41.3800 2.1730,41.3830 - poly:2.1700,41.3855 2.1732,41.3872 2.1768,41.3890 2.1808,41.3900 2.1826,41.3880 2.1858,41.3852 2.1838,41.3822 2.1800,41.3797 2.1768,41.3757 2.1752,41.3790 2.1728,41.3825 - poly:2.1700,41.3855 2.1640,41.3856 2.1622,41.3815 2.1643,41.3772 2.1690,41.3750 2.1748,41.3748 2.1768,41.3757 2.1752,41.3790 2.1728,41.3825 - poly:2.1862,41.3815 2.1888,41.3822 2.1912,41.3800 2.1905,41.3765 2.1888,41.3770 2.1880,41.3790
+r|2|1870|||-||net:main
+e|3|1848|||-||net:rail
+h|0||||Mediterranean|Mittelmeer|l:2.1850,41.3720
+h|1|-10|1640|~|Sea before the harbour mole|Meer vor dem Bau der Hafenmole|poly:2.1770,41.3752 2.1800,41.3790 2.1842,41.3818 2.1875,41.3838 2.1950,41.3870 2.1990,41.3860 2.1985,41.3780 2.1920,41.3690 2.1850,41.3650 2.1790,41.3680 2.1735,41.3720
+h|1|1640|1880|~|-||poly:2.1845,41.3815 2.1858,41.3808 2.1874,41.3788 2.1884,41.3765 2.1900,41.3738 2.1845,41.3695 2.1785,41.3700 2.1758,41.3735 2.1775,41.3757 2.1800,41.3790 2.1826,41.3806
+w|0|-10|1260||Roman walls|Römische Mauern|line:2.1746,41.3838 2.1757,41.3846 2.1772,41.3849 2.1784,41.3840 2.1793,41.3828 2.1797,41.3820 2.1788,41.3812 2.1770,41.3809 2.1757,41.3815 2.1748,41.3827 2.1746,41.3838
+w|0|1260|1854||Walls of James I|Mauern Jakobs I.|line:2.1700,41.3855 2.1732,41.3872 2.1768,41.3890 2.1808,41.3900 2.1826,41.3880 2.1858,41.3852 2.1838,41.3822 2.1800,41.3797 2.1768,41.3757 2.1752,41.3790 2.1728,41.3825 2.1700,41.3855
+w|0|1374|1854||Walls of the Raval|Mauern des Raval|line:2.1700,41.3855 2.1640,41.3856 2.1622,41.3815 2.1643,41.3772 2.1690,41.3750 2.1748,41.3748 2.1768,41.3757
+w|0|1716|1869|~|Citadel|Zitadelle|line:2.18458,41.38896 2.18388,41.38875 2.18299,41.39020 2.18512,41.39025 2.18518,41.38968 2.18752,41.39032 2.18709,41.39078 2.18874,41.39177 2.18932,41.39024 2.18861,41.39005 2.19009,41.38845 2.19057,41.38888 2.19228,41.38804 2.19065,41.38713 2.19013,41.38753 2.18887,41.38596 2.18958,41.38581 2.18916,41.38428 2.18743,41.38516 2.18781,41.38564 2.18569,41.38606 2.18570,41.38550 2.18367,41.38534 2.18418,41.38682 2.18492,41.38673 2.18458,41.38896
+v|0|985|990||Sacked by al-Mansur in 985|985 von al-Mansur geplündert|poly:2.1746,41.3838 2.1757,41.3846 2.1772,41.3849 2.1784,41.3840 2.1793,41.3828 2.1797,41.3820 2.1788,41.3812 2.1770,41.3809 2.1757,41.3815 2.1748,41.3827
+v|0|1714|1716||Siege of 1714|Belagerung von 1714|poly:2.1808,41.3900 2.1826,41.3880 2.1845,41.3862 2.1825,41.3850 2.1795,41.3885
+j|0|-10|||Barri Gòtic (Barcino)||l:2.1772,41.3830
+j|0|985|||La Ribera||l:2.1815,41.3853
+j|0|1374|||El Raval||l:2.1690,41.3800
+j|0|1753|||Barceloneta||l:2.1890,41.3797
+j|0|1859|||Eixample||l:2.1640,41.3910
+j|1|1200|||Gràcia||l:2.1565,41.4025
+j|2|1870|||Poblenou||l:2.2000,41.4000
+r|0|1440|||La Rambla||road:La Rambla
+r|0|1859|||Passeig de Gràcia||road:Passeig de Gràcia
+r|1|1859|||Avinguda Diagonal||road:Avinguda Diagonal
+r|1|1859|||Gran Via||road:Gran Via de les Corts Catalanes
+r|1|1823|||Carrer de Ferran||road:Carrer de Ferran
+r|1|1908|||Via Laietana||road:Via Laietana
+r|1|1150|||Carrer de Montcada||road:Carrer de Montcada
+a|1|-10|||Forum, Plaça Sant Jaume||l:2.1770,41.3827
+t|0|-10|400|~|Temple of Augustus|Augustustempel|l:2.1771,41.3834
+x|1|1283|||Royal Shipyards (Drassanes)|Königliche Werften (Drassanes)|l:2.1755,41.3753
+b|1|1302|||Palau Reial Major||l:2.1773,41.3843
+b|1|1401|||Palau de la Generalitat||l:2.1764,41.3828
+b|1|1392|||Llotja||l:2.1832,41.3824
+s|1|1847|||Liceu||l:2.1734,41.3802
+a|1|1200|||Born||l:2.1833,41.3853
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+t|0|1882|||Sagrada Família||at:2.174428,41.403505,5940
+s|0|1957|||Camp Nou||at:2.122049,41.380876,19332
+o|0|1914|||Park Güell||at:2.152458,41.414235,198852
+x|1|1877|||Casa Batlló||at:2.164696,41.391545,662
+x|0|1716|||Arsenal, now Parliament|Arsenal, heute Parlament|at:2.188883,41.38811,7567
+t|0|1298|||Cathedral|Kathedrale|at:2.176554,41.38393,5646
+s|1|1908|||Palau de la Música Catalana||at:2.175291,41.38765,1255
+s|0|1929|||Lluís Companys Olympic Stadium|Olympiastadion Barcelona|at:2.156496,41.36472,27190
+a|0|1902|||Plaça de Catalunya||at:2.170076,41.386874,14626
+x|0|1885|||Casa Vicens||at:2.150625,41.403506,349
+b|0|1890|||Palau Güell||at:2.174234,41.378825,532
+s|0|1982|2019||Miniestadi|Mini Estadi|l:2.11806,41.37972
+s|1|1990|||Palau Sant Jordi||at:2.152568,41.363467,21399
+x|1|1963|||Museu Picasso||l:2.18089,41.38522
+t|0|1329|||Santa Maria del Mar||at:2.182006,41.38378,2661
+s|1|1922|1966||Camp de Les Corts||l:2.13556,41.38583
+x|1|1888|||Arc de Triomf||at:2.180645,41.391042,272
+s|1|1922|1997||Estadi de Sarrià|Estadi Sarrià|l:2.13333,41.39306
+x|1|1840|||La Boqueria|Mercat de la Boqueria|at:2.171552,41.381736,6035
+s|1|1971|||Palau Blaugrana||at:2.120089,41.380032,4571
+o|1|1892|||Barcelona Zoo|Zoo Barcelona|at:2.190347,41.38808,132050
+o|1|1872|||Parc de la Ciutadella||at:2.186255,41.388416,158697
+x|1|1992|||Torre de Collserola||at:2.114264,41.41726,128
+x|1|1989|||Montjuïc Communications Tower|Torre de comunicacions de Montjuïc|at:2.150866,41.364256,1787
+x|1|1898|||Casa Calvet||at:2.17319,41.390765,602
+s|1|1909|||Camp del Carrer Indústria||at:2.14816,41.390331,2226
+x|1|1848|||Barcelona Estació de França|Bahnhof Barcelona-França|at:2.186353,41.38414,24778
+t|0|1320|||Santa Maria del Pi||at:2.173941,41.382013,2694
+f|0|1641|||Montjuïc Castle||at:2.166574,41.363361,5323
+b|1|1900|||Bellesguard||at:2.126844,41.40956,244
+n|1|1884|||Montjuïc Cemetery|Cementiri de Montjuïc|l:2.15363,41.35213
+a|1|1850|||Royal Square|Plaça Reial|at:2.175016,41.380091,4586
+x|1|1992|||Torre Mapfre||at:2.19735,41.387779,1068
+x|1|1936|||Maritime Museum of Barcelona|Museu Marítim de Barcelona|at:2.176082,41.375324,13583
+x|1|1888|||Castle of the Three Dragons|Castell dels Tres Dragons|at:2.183398,41.388076,1152
+x|1|1931|||Arc de Triomf station|Bahnhof Barcelona-Arc de Triomf|at:2.180632,41.392438,843
+s|1|1914|||La Monumental||at:2.180728,41.400104,251
+t|1|1765|||Basilica of Our Lady of Mercy||at:2.179681,41.379626,1388
+x|1|1905|||Casa de les Punxes||at:2.164029,41.398013,1430
+x|1|1887|||Güell Pavilions|Güell Pavillons|l:2.11927,41.38932
+s|1|1969|||Piscines Bernat Picornell|Bernat Picornell Schwimmstadion|at:2.149704,41.365694,3339
+b|1|1778|||Virreina Palace|Palau de la Virreina|at:2.171634,41.382348,1220
+s|2|1996|||Teatre Nacional de Catalunya||at:2.185709,41.399976,6477
+o|2|1901|||Tibidabo Amusement Park||l:2.12004,41.42175
+o|2|1983|||Parc de Joan Miró||at:2.148354,41.377932,51416
+o|2|1999|||Jardí Botànic de Barcelona||at:2.159503,41.36228,115956
+o|2|1863|||Plaça de Tetuan||at:2.175547,41.394898,6542
+s|2|1999|||L'Auditori|Auditori de Barcelona|at:2.185657,41.39854,8663
+t|1|950||~|Sant Pau del Camp||at:2.169667,41.376321,1089
+b|2|1924|||Royal Palace of Pedralbes|Palau Reial de Pedralbes|at:2.117046,41.388546,4230
+s|2|1976|||Teatre Lliure||at:2.157162,41.370634,3800
+s|2|1929|||Piscina Municipal de Montjuïc||at:2.165083,41.369185,1823
+x|2|1908|||Casa Fuster||at:2.15811,41.398176,1451
+x|2|1931|||Torre Jaume I||at:2.18011,41.372075,115
+b|2|1401||~|Casa de l'Ardiaca||at:2.175738,41.384136,727
+a|2|1857|||Plaça Urquinaona||at:2.173171,41.389245,1785
+x|2|1987|||Bac de Roda Bridge|Pont de Bac de Roda|l:2.19240,41.41620
+x|2|1862|1972||Estació del Nord||l:2.18274,41.39414
+s|2|1940|||Nou Sardenya||at:2.160868,41.411773,3208
+n|2|1775|||Poblenou Cemetery|Friedhof Poblenou|l:2.20111,41.39500
+t|2|1681|||Betlem Church|Bethlehem-Kirche|at:2.171286,41.3831,1815
+n|2|1985|||Fossar de la Pedrera||at:2.15388,41.35573,438959
+s|2|1928|||Teatre Grec||at:2.159655,41.369508,1625
+b|2|1899|||Palau Robert||at:2.159478,41.39607,774
+s|2|1788|||Teatre Principal||at:2.175079,41.37851,2653
+t|2|1201|1869||Monestir de Jonqueres||l:2.17420,41.38773
+o|2|1978|||Parc de les Aigües||at:2.165075,41.4132,17127
+o|2|2002|||Parc de Diagonal Mar||at:2.213427,41.408041,155103
+a|2|2007|||Plaza de Europa||at:2.125206,41.356912,7875
+x|2|1977|||Bellvitge railway station|Bahnhof Bellvitge|at:2.115288,41.354893,97
+s|2|1921|||Camp Municipal de Rugby La Foixarda||l:2.14683,41.36628
+x|2|1844|||Vapor Vell de Sants||at:2.134778,41.376895,731
+a|2|1983|||Plaça dels Països Catalans||l:2.14186,41.37996
+s|2|1991|||Pavelló de l'Espanya Industrial|Centre Esportiu Municipal l’Espanya Industrial|at:2.141859,41.377645,5989
+s|2|1893|||Velòdrom de la Bonanova||at:2.137692,41.396781,336
+o|2|1932|||Plaça de Francesc Macià|Plaza Francesc Macià|at:2.144501,41.392745,3005
+o|2|1987|||Creueta del Coll Park||at:2.146155,41.419018,83040
+b|2|1929|||Palace of Albéniz||at:2.155985,41.367463,1376
+s|2|1955|||Palau dels Esports de Barcelona|Barcelona Teatre Musical|at:2.155044,41.371578,5733
+t|2|1999|||World Trade Center Barcelona||at:2.182243,41.371301,12211
+o|2|1970|||Mossèn Costa i Llobera Gardens|Jardins de Mossèn Costa i Llobera|at:2.171445,41.367095,44399
+x|2|1903|||Casa Serra||l:2.15767,41.39551
+x|2|1904|1967||Casa Trinxet||l:2.15667,41.39417
+x|2|1906|||Casa Bonaventura Ferrer||l:2.15837,41.39690
+s|2|1923|||Coliseum||at:2.16599,41.388317,1322
+a|2|1836|||Plaça de la Vila de Gràcia||at:2.157576,41.400224,2155
+x|2|2005|||Edifici Gas Natural||at:2.190303,41.383444,3964
+b|2|1890|||Palau Macaya||at:2.169692,41.399927,572
+x|2|1900|||Sala hipòstila (Parc Güell)||l:2.15278,41.41375
+x|2|2011|||Diagonal Zero Zero||at:2.219633,41.412236,1685
+o|2|1984|||Parc de Can Sabaté||at:2.138362,41.363424,16719
+s|2|1944|||Club Natació Montjuïc||l:2.14412,41.36250
+x|2|1911|||Casa Muley Afid|Casa Muley-Afid|at:2.129067,41.403418,455
+o|2|2009|||Parc de Joan Reventós||at:2.117008,41.402086,16777
+x|2|1909|||Casaramona|CaixaForum Barcelona|at:2.14972,41.371482,5764
+x|2|2003|||Porta d’Europa||l:2.18139,41.36489
+a|2|1358|||Plaça Nova||at:2.175118,41.384167,1022
+x|2|1929|||Casa Ferran Guardiola||at:2.160006,41.386433,231
+s|2|1910|||El Molino||at:2.167216,41.37448,261
+s|2|1904|||Teatro Apolo||at:2.170661,41.375226,1037
+x|3|1907|||Casa Berenguer||l:2.16486,41.38864
+x|3|1883|||Casa Bruno Cuadros||at:2.173329,41.38143,126
+b|3|1889|||Palau Montaner|Palau Ramon Montaner|at:2.165146,41.395429,804
+s|3|1863|||Teatre Romea||at:2.171246,41.380304,1114
+x|3|1896|||Casa Martí||at:2.17356,41.385816,290
+x|3|1758|||Casa del gremi de velers||at:2.174991,41.387034,339
+o|3|1986|||Park el Clot|Parque del Clot|at:2.190014,41.407154,36429
+a|3|1929|||Plaça de Mossèn Jacint Verdaguer||l:2.16992,41.39914
+x|3|1924|||Casa Planells||at:2.174568,41.400584,76
+x|3|1887|||Palace of Justice of Barcelona|Justizpalast von Barcelona|at:2.182538,41.390731,6352
+s|3|1923|||Camp del Guinardó||at:2.167591,41.410302,859
+o|3|1985|||Parc de Sant Martí||at:2.198069,41.419686,14540
+x|3|1912|||La Magòria station||at:2.142141,41.370133,258
+n|3|1849|||Sarrià cemetery|Cementeri de Sarrià|at:2.127258,41.401029,4033
+o|3|1997|||Barcelona Scientific Park||l:2.11824,41.38150
+x|3|1979|||La Caixa towers||at:2.126703,41.387504,1000
+x|3|1906|||Cases Ramos||at:2.149401,41.40597,1147
+t|3|1687|||Church of Our Lady of Grace and Saint Joseph|Els Josepets|at:2.148692,41.406835,1425
+a|3|1946|||Plaça de Sants||at:2.135308,41.375867,4526
+x|3|1970|||Torre Godó||at:2.145779,41.392568,840
+t|3|1942|||Mare de Déu de la Bonanova||at:2.133029,41.406796,1646
+x|3|1911|||Casa Pere Company||at:2.148336,41.393056,610
+o|3|1970|||Jardins de Joan Maragall||at:2.15573,41.367736,54230
+x|3|1906|||Far de Montjuïc||at:2.165963,41.360964,237
+o|3|1930|||Jardín Botánico Histórico de Barcelona||at:2.152133,41.366992,23498
+o|3|1997|||Parc del Mirador del Poble Sec||at:2.168774,41.370784,58075
+s|3|1903|||Teatre Condal||at:2.164832,41.374725,484
+s|3|1905|||Teatre Victòria|Teatre Victoria|at:2.168741,41.37473,332
+s|3|1924|1948||Teatre Circ Olympia||l:2.16646,41.37608
+s|3|1900|1987||Teatre Talia||l:2.16504,41.37520
+s|3|1943|||Sala Apolo||at:2.169599,41.37425,1813
+x|3|1969|||Torre Banc de Sabadell||l:2.15539,41.39500
+x|3|1907|||Casa Evarist Juncosa||at:2.162143,41.392422,625
+o|3|1981|||Jardins de Walter Benjamin||at:2.175238,41.373451,4872
+b|3|1201||~|Palau Requesens||at:2.178717,41.383357,592
+b|3|1782|||Savassona Palace||at:2.171734,41.384453,865
+x|3|1904|||Casa Garriga-Nogués|Casa Garriga Nogués|at:2.165404,41.38874,1304
+x|3|1950|||Banco Español de Crédito||at:2.169312,41.387926,1145
+x|3|1911|||Casa Doctor Genové||at:2.172675,41.381389,117
+x|3|1889|||Casa Juncadella||at:2.165038,41.389391,1328
+x|3|1909|||Cases Josefa Villanueva||at:2.167022,41.395025,10186
+x|3|1902|||Editorial GG||at:2.174712,41.386735,1261
+x|3|2011|||La Sagrera - Meridiana station|Haltepunkt La Sagrera-Meridiana|at:2.186925,41.421908,185
+b|3|1652|1875||Hala dels Draps||l:2.18349,41.38352
+a|3|1928|||Plaça de la Sagrada Família||at:2.173166,41.402662,11276
+a|3|1984|||Plaça de Pablo Neruda||at:2.178709,41.402029,6761
+x|3|1900|||Palau de Mar||at:2.186039,41.380832,6210
+x|3|1897|||Central Vilanova||at:2.182934,41.392231,6501
+x|3|1890|||Casa de les Altures||at:2.16649,41.412989,571
+o|3|2006|||Barcelona Biomedical Research Park||l:2.19357,41.38421
+x|3|1906|||Catalana de Gas tower|Torre d'aigües de la Catalana de Gas|l:2.19250,41.38389
+x|3|2005|||Illa de la Llum||at:2.215151,41.40507,1047
+x|3|2007|||Torre Nova Diagonal||at:2.205809,41.407539,613
+o|3|2008|||Parc del Centre del Poblenou||l:2.20143,41.40776
+f|3|1858|1960||Castell del Camp de la Bota||l:2.22061,41.41070
+x|3|2022|||Antares||at:2.219139,41.412066,1111
+o|3|1960|||Jardí dels Drets Humans||at:2.136956,41.360943,11946
+x|3|1905|||Fàbrica Trinxet||at:2.121782,41.366881,2881
+t|3|1101|||Santa Eulàlia de Provençana||at:2.118729,41.365178,174
+x|3|2009|||Torres Europa||at:2.126593,41.356714,586
+o|3|1995|||Parc de la Font Florida||at:2.14124,41.367108,25638
+o|3|1910|||Baurier house|Haus Baurier|l:2.12570,41.40397
+x|3|1867|||Casa Piera||at:2.119901,41.400153,74
+x|3|1928|||Edicions Proa||at:2.125642,41.38955,1882
+o|3|1970|||Jardins de Vil·la Amèlia||at:2.122882,41.392397,22643

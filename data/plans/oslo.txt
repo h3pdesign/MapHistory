@@ -1,0 +1,145 @@
+# Oslo from the town on the Alna to today. The old town burnt down in 1624 and was built again as Christiania below Akershus.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|1000|1950|~|-||poly:10.7625,59.9025 10.7632,59.9058 10.7650,59.9078 10.7685,59.9082 10.7712,59.9070 10.7712,59.9040 10.7690,59.9025 10.7655,59.9015
+g|9|1624|1950||-||poly:10.7365,59.9098 10.7372,59.9118 10.7400,59.9130 10.7440,59.9136 10.7478,59.9130 10.7487,59.9112 10.7478,59.9095 10.7440,59.9072 10.7405,59.9080
+g|9|1740|1950|~|-||poly:10.7478,59.9130 10.7440,59.9136 10.7400,59.9130 10.7390,59.9160 10.7430,59.9190 10.7490,59.9180 10.7540,59.9160 10.7560,59.9125 10.7520,59.9110
+g|9|1840|1950|~|-||poly:10.7365,59.9100 10.7290,59.9120 10.7180,59.9120 10.7130,59.9170 10.7200,59.9250 10.7350,59.9290 10.7500,59.9290 10.7620,59.9250 10.7720,59.9190 10.7760,59.9120 10.7720,59.9065 10.7685,59.9085 10.7640,59.9080 10.7560,59.9115 10.7490,59.9180 10.7400,59.9190 10.7372,59.9130
+g|9|1950|||-||built:oslo_today,30
+h|0|||~|-||waters:45000
+r|3|1200||~|-||net:10.7625,59.9025 10.7632,59.9058 10.7650,59.9078 10.7685,59.9082 10.7712,59.9070 10.7712,59.9040 10.7690,59.9025 10.7655,59.9015
+r|3|1624||~|-||net:10.7365,59.9098 10.7372,59.9118 10.7400,59.9130 10.7440,59.9136 10.7478,59.9130 10.7487,59.9112 10.7478,59.9095 10.7440,59.9072 10.7405,59.9080 - poly:10.7625,59.9025 10.7632,59.9058 10.7650,59.9078 10.7685,59.9082 10.7712,59.9070 10.7712,59.9040 10.7690,59.9025 10.7655,59.9015
+r|3|1750||~|-||net:10.7478,59.9130 10.7440,59.9136 10.7400,59.9130 10.7390,59.9160 10.7430,59.9190 10.7490,59.9180 10.7540,59.9160 10.7560,59.9125 10.7520,59.9110 - poly:10.7625,59.9025 10.7632,59.9058 10.7650,59.9078 10.7685,59.9082 10.7712,59.9070 10.7712,59.9040 10.7690,59.9025 10.7655,59.9015 - poly:10.7365,59.9098 10.7372,59.9118 10.7400,59.9130 10.7440,59.9136 10.7478,59.9130 10.7487,59.9112 10.7478,59.9095 10.7440,59.9072 10.7405,59.9080
+r|3|1880||~|-||net:10.7365,59.9100 10.7290,59.9120 10.7180,59.9120 10.7130,59.9170 10.7200,59.9250 10.7350,59.9290 10.7500,59.9290 10.7620,59.9250 10.7720,59.9190 10.7760,59.9120 10.7720,59.9065 10.7685,59.9085 10.7640,59.9080 10.7560,59.9115 10.7490,59.9180 10.7400,59.9190 10.7372,59.9130 - poly:10.7625,59.9025 10.7632,59.9058 10.7650,59.9078 10.7685,59.9082 10.7712,59.9070 10.7712,59.9040 10.7690,59.9025 10.7655,59.9015 - poly:10.7365,59.9098 10.7372,59.9118 10.7400,59.9130 10.7440,59.9136 10.7478,59.9130 10.7487,59.9112 10.7478,59.9095 10.7440,59.9072 10.7405,59.9080 - poly:10.7478,59.9130 10.7440,59.9136 10.7400,59.9130 10.7390,59.9160 10.7430,59.9190 10.7490,59.9180 10.7540,59.9160 10.7560,59.9125 10.7520,59.9110
+r|2|1870|||-||net:main
+e|3|1854|||-||net:rail
+h|0||||Oslofjord||l:10.7300,59.9040
+h|1|1000|1860|~|Bjørvika before the land was filled|Bjørvika vor der Aufschüttung|poly:10.7490,59.9075 10.7500,59.9108 10.7540,59.9120 10.7580,59.9105 10.7615,59.9075 10.7622,59.9050 10.7618,59.9020 10.7560,59.9030 10.7520,59.9060
+f|0|1299|||Akershus||l:10.7363,59.9070
+w|0|1624|1686|~|Ramparts of Christiania|Wälle von Christiania|line:10.7365,59.9108 10.7372,59.9122 10.7400,59.9134 10.7440,59.9140 10.7480,59.9134 10.7492,59.9112
+v|0|1624|1640|~|Burnt in 1624|1624 abgebrannt|poly:10.7625,59.9025 10.7632,59.9058 10.7650,59.9078 10.7685,59.9082 10.7712,59.9070 10.7712,59.9040 10.7690,59.9025 10.7655,59.9015
+j|0|1000|||Old Town (Gamlebyen)|Altstadt (Gamlebyen)|l:10.7675,59.9052
+j|0|1624|||Kvadraturen||l:10.7430,59.9100
+j|1|1700|||Vaterland||l:10.7520,59.9128
+j|1|1740|||Hammersborg||l:10.7450,59.9165
+j|1|1840|||Grünerløkka||l:10.7590,59.9225
+j|1|1850|||Frogner||l:10.7120,59.9200
+j|1|1840|||Grønland||l:10.7610,59.9125
+t|0|1130|1660|~|St. Hallvard's Cathedral|Hallvardskathedrale|l:10.7685,59.9061
+t|1|1050|1540|~|St. Mary's Church|Marienkirche|l:10.7639,59.9031
+b|1|1050|1540|~|Royal manor|Königshof|l:10.7648,59.9027
+t|1|1100|1540|~|St. Clement's Church|Clemenskirche|l:10.7657,59.9053
+t|1|1239|1540|~|St. Olav's Priory|Olavskloster|l:10.7693,59.9066
+a|0|1050|1624|~|Market of old Oslo|Markt des alten Oslo|l:10.7667,59.9056
+r|0|1624|||Kongens gate||road:Kongens gate
+r|0|1624|||Kirkegata||road:Kirkegata
+r|0|1852|||Karl Johans gate||road:Karl Johans gate
+r|1|1624|||Rådhusgata||road:Rådhusgata
+r|1|1000|||Oslo gate||road:Oslo gate
+r|1|1740|||Storgata||road:Storgata
+a|1|1624|||Christiania torv||l:10.7412,59.9102
+a|1|1736|||Stortorvet||l:10.7455,59.9128
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+s|0|2008|||Oslo Opera House|Opernhaus Oslo|at:10.752681,59.907524,23997
+x|0|2021|||Munch Museum|Munch-Museum Oslo|at:10.755155,59.905624,4098
+b|0|1849|||Royal Palace|Königliches Schloss Oslo|at:10.727633,59.917199,3880
+t|0|1697|||Oslo Cathedral|Osloer Dom|at:10.747012,59.912512,1521
+s|0|1922|||Bislett Stadion|Bislett-Stadion|at:10.732291,59.92493,8346
+x|1|1950|||Oslo City Hall|Rathaus von Oslo|at:10.733725,59.912081,4282
+s|1|1899|||National Theatre Oslo|Nationaltheatret|at:10.734345,59.914366,2744
+x|0|1828|||Oslo Stock Exchange|Osloer Börse|at:10.747771,59.908835,1838
+o|0|1907|||Vigeland installation|Vigelandsanlegget|at:10.701652,59.92659,398899
+x|0|1987|||Oslo Central Station|Oslo Sentralstasjon|at:10.752844,59.910928,15310
+x|0|1936|||Fram Museum|Frammuseum|at:10.699552,59.903362,1361
+x|0|2005|||Nobel Peace Center (West Station of 1872)|Nobel-Friedenszentrum (Westbahnhof von 1872)|at:10.730209,59.911592,1275
+x|1|1926|||Viking Ship Museum|Vikingskipshuset|at:10.684127,59.904833,1967
+x|1|1894|||Norwegian Museum of Cultural History|Norsk Folkemuseum|l:10.68596,59.90691
+t|1|1884|||Gol Stave Church|Stabkirche Gol|at:10.683335,59.908008,132
+o|1|1914|||Frogner Park|Frognerpark|at:10.701652,59.92659,398899
+x|1|1866|||Parliament of Norway Building|Stortingsgebäude|at:10.74006,59.913012,2792
+t|1|1852|||St. Olav's Cathedral|St. Olav|at:10.744156,59.918425,521
+n|1|1808|||Vår Frelsers gravlund|Vår Frelsers Gravlund|at:10.74427,59.921349,80554
+s|1|1990|||Oslo Spektrum||at:10.754659,59.912964,5606
+b|1|1852|||Oscarshall|Oskarshall|at:10.692207,59.910276,332
+t|1|1920|||Oslo Synagogue|Synagoge Olso|at:10.743275,59.925806,315
+x|1|1914|||Norwegian Maritime Museum|Norsk Maritimt Museum|at:10.698478,59.902704,2046
+t|0|1100|||Old Aker Church|Gamle Aker kirke|at:10.747135,59.923707,657
+o|1|1814|||Oslo Botanical Garden|Botanischer Garten Oslo|at:10.770505,59.918728,143342
+t|1|1858|||Trinity Church||at:10.745173,59.916785,1318
+s|1|1837|||Christiania Theatre|Christiania Theater|at:10.741162,59.908506,2020
+o|1|1812|||Natural History Museum|Naturhistorisk Museum|at:10.770505,59.918728,143342
+x|1|1900|||Grefsen Station|Bahnhof Grefsen|l:10.78115,59.93941
+x|1|1951|2017||Jordal Amfi||l:10.78394,59.91123
+x|1|1904|||Tøyen Station||l:10.78060,59.92080
+x|1|1854|||Bryn Station||l:10.81894,59.90832
+s|1|1914|||Frogner stadion||at:10.708869,59.926788,2756
+t|1|1877|||Sofienberg Church||at:10.766098,59.922401,735
+t|1|1976|||Central Jamaat-e Ahl-e Sunnat||at:10.763926,59.914695,1540
+n|1|1902|||Vestre gravlund||at:10.697064,59.93194,236171
+s|1|1966|||Oslo Concert Hall|Konzerthalle Oslo|at:10.729823,59.913099,3909
+t|1|1903|||Fagerborg Church|Fagerborg kirke|at:10.729772,59.927284,835
+t|1|1880|||Kulturkirken Jakob||at:10.754419,59.91815,809
+t|1|1891|||Sagene Church||at:10.753074,59.937645,743
+x|1|1874|||Dyna Lighthouse|Dyna Fyr|at:10.688418,59.894863,83
+t|1|1907|||Frogner Church||at:10.706721,59.917538,1081
+x|2|1827|||Heggholmen Lighthouse|Heggholmen fyr|at:10.713808,59.885322,88
+t|2|1927|||Markus Church||at:10.739139,59.923818,420
+x|2|1854|||Oslo East Station|Østbanestasjonen|at:10.751433,59.910832,4566
+t|2|1869|||Grønland Church|Grønland kirke|at:10.767705,59.911118,958
+t|2|1923|||Bekkelaget Church||at:10.788266,59.884878,507
+t|2|1796|||Gamlebyen Church (Franciscan site)|Gamlebyen kirke (Ort der Franziskaner)|at:10.767726,59.903121,428
+x|2|1882|||Skarpsno station||l:10.69900,59.91494
+t|2|1968|||Bygdøy Church||at:10.678842,59.906169,436
+x|2|1971|||Chateau Neuf||at:10.712575,59.932484,1495
+t|2|1855|||Vestre Aker Church||at:10.729333,59.936667,797
+x|2|1916|||Dælenenga idrettspark||l:10.76436,59.92636
+x|2|1848|||Engebret Café||at:10.7421,59.908966,371
+t|2|1892|||Paulus Church||at:10.758342,59.926356,728
+t|2|1882|||Kampen Church|Kampen kirke|at:10.781972,59.911942,800
+t|2|1963|||Manglerud Church||at:10.810744,59.89641,819
+s|2|2001|||Vallhall Arena||at:10.806018,59.920592,12302
+t|1|1161|1540||Nonneseter Abbey|Kloster Nonneseter|l:10.76806,59.90861
+x|2|1892|||Kavringen fyr||l:10.72200,59.89980
+t|2|1886|||Uranienborg Church||at:10.719919,59.921137,957
+t|2|1911|||Piperviken småkirke|Pipervikskirken|at:10.726721,59.912272,723
+x|2|1841|||Grotten||at:10.731318,59.918682,233
+t|2|1912|||Lovisenberg Church||at:10.745187,59.933232,3315
+x|2|1745|||Paléet||at:10.749236,59.910338,2063
+t|2|1941|||Iladalen Church||at:10.752946,59.932841,709
+t|2|1966|||Lilleborg Church||at:10.765431,59.931493,1003
+x|2|1994|||Oslo Courthouse|Gerichtsgebäude Oslo|at:10.741888,59.915689,2653
+x|2|1857|||Møllergata 19||at:10.747901,59.915267,1054
+t|2|1902|||Vålerenga Church||at:10.787976,59.90677,881
+t|2|1960|||Hasle Church||at:10.784275,59.921444,621
+t|2|1860|||Østre Aker Church||at:10.820051,59.922159,806
+t|2|1971|||Sinsen Church||at:10.787417,59.931926,873
+t|2|1989|||Skøyen Church||at:10.687386,59.929268,847
+b|2|1939|||Villa Stenersen||at:10.698678,59.939262,194
+o|2|2012|||Tjuvholmen Sculpture Park|Skulpturenpark Tjuvholmen|at:10.722046,59.906635,3121
+t|2|1864|||Christ the Saviour Orthodox church||at:10.746204,59.92092,330
+t|2|1926|||Majorstuen Church||at:10.72114,59.931328,987
+t|2|1925|||Swedish Margaret Church||at:10.747203,59.916958,1121
+t|2|1907|||Tøyen Church||at:10.768002,59.914969,389
+x|2|2011|||Akrobaten||l:10.75964,59.90942
+x|2|1969|2020||Y-Block|Y-blokken|l:10.74580,59.91600
+o|2|1915|||Oslo Botanical Museum|Botanisches Museum|at:10.770505,59.918728,143342
+o|2|2006|||Peer Gynt Sculpture Park||at:10.792295,59.931909,4169
+t|2|1958|||Torshov Church||at:10.773407,59.938609,760
+s|2|1901|||Gamle Frogner stadion||l:10.70861,59.92583
+t|2|1974|||Døvekirken||at:10.726247,59.929542,431
+x|2|1895|||Skreddergården||at:10.741066,59.912556,294
+s|2|1936|||Jordal Idrettspark||at:10.783967,59.911174,6761
+x|2|1958|1977||Kværner Station||l:10.79500,59.90760
+s|2|2007|||KFUM Arena||l:10.78083,59.89000
+s|2|1926|2004||Frogner Kino||l:10.71000,59.91861
+x|2|1958|2000||Philipsbygget||l:10.71180,59.93013
+x|2|1928|||Majorstuhuset||at:10.715057,59.929155,1225
+b|2|1864|||Villa Filipstad||at:10.71846,59.910691,412
+o|2|2017|||Nedre Foss park||at:10.753586,59.9219,9409
+x|2|1933|||Steplagården||l:10.75936,59.91333
+x|2|1933|||Deichman main library at Hammersborg||l:10.74636,59.91652
+x|2|1932|||Holtangården||at:10.766002,59.911705,1487
+x|2|2016|||The Wedge||at:10.762156,59.907548,461
+x|3|2011|||Nordenga bridge|Nordenga bru|l:10.76319,59.90858
+x|3|1933|||Doblouggården||at:10.748941,59.912617,860
+o|3|2013|||Bjerkedalen park||at:10.821626,59.938753,39740
