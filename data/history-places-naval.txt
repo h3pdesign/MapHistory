@@ -414,3 +414,54 @@ NavOffConstantinople 29.0 41.03 Off Constantinople~Vor Konstantinopel
 NavOffSyracuse 15.283 37.055 Off Syracuse~Vor Syrakus
 NavOffSmyrna 27.125 38.427 Off Smyrna~Vor Smyrna
 NavOffPortArthur 121.26 38.77 Off Port Arthur~Vor Port Arthur
+NavSapriportis 17.05 40.4 Off Sapriportis near Tarentum~Vor Sapriportis bei Tarent
+NavKrk 14.62 44.9 Off Krk~Vor Krk
+NavGulfOfCorinth 22.5 38.2 Gulf of Corinth~Golf von Korinth
+NavThasos 24.85 40.6 Off Thasos~Vor Thasos
+NavMilazzo 15.28 38.29 Off Milazzo~Vor Milazzo
+NavNileDelta 32.6 31.2 Mouths of the Nile~Nilmündungen
+NavHuangtiandang 119.01 32.21 Huangtiandang on the Yangtze~Huangtiandang am Jangtse
+NavCaishi 118.41 31.67 Yangtze at Caishi~Jangtse bei Caishi
+NavKizugawa 135.4 34.63 Mouth of the Kizu River, Osaka~Mündung des Kizu, Osaka
+NavFormentera 1.43 38.79 Off Espalmador, Formentera~Vor Espalmador, Formentera
+NavFlushing 3.58 51.42 Off Flushing~Vor Vlissingen
+NavSacheon 127.97 34.96 Sacheon Bay~Bucht von Sacheon
+NavAngolpo 128.77 35.08 Off Angolpo~Vor Angolpo
+NavBusanHarbour 129.05 35.1 Busan harbour~Hafen von Busan
+NavMalaccaStrait2 102.2 2.13 Off Malacca~Vor Malakka
+NavDuyonRiver 102.31 2.16 Duyon River near Malacca~Fluss Duyon bei Malakka
+NavCapeStVincent4 -9.1 36.75 Off Cape St Vincent~Vor Kap São Vicente
+NavTaiwanTayouan 120.1 23.0 Off Fort Zeelandia, Taiwan~Vor Fort Zeelandia, Taiwan
+NavKhanderi 72.84 18.71 Off Khanderi south of Bombay~Vor Khanderi südlich von Bombay
+NavLesbosNorth 26.1 39.43 Off Lesbos~Vor Lesbos
+NavLesbosWest 25.75 39.15 Off Lesbos~Vor Lesbos
+NavAndros2 24.74 37.75 Between Andros and Gyaros~Zwischen Andros und Gyaros
+NavAndros3 24.6 37.95 Between Andros and Euboea~Zwischen Andros und Euböa
+NavAgiosEfstratios 25.1 39.68 Between Lemnos and Agios Efstratios~Zwischen Lemnos und Agios Efstratios
+NavCorfuChannel 19.98 39.8 Corfu Channel~Kanal von Korfu
+NavMountAthos2 24.75 40.0 Between Lemnos and Mount Athos~Zwischen Lemnos und dem Athos
+NavCapeMatapan2 22.6 36.3 Between Cape Matapan and Cythera~Zwischen Kap Matapan und Kythira
+NavRachGam 106.32 10.33 Mekong at My Tho~Mekong bei My Tho
+NavFidonisi 30.35 45.2 Off Snake Island~Vor der Schlangeninsel
+NavKerchStrait 36.5 45.05 Kerch Strait~Straße von Kertsch
+NavTendra 31.2 46.3 Off the Tendra Spit~Vor der Tendra-Nehrung
+NavKaliakra 28.6 43.33 Off Cape Kaliakra~Vor Kap Kaliakra
+NavMonteSantiago -57.85 -34.76 Río de la Plata off Ensenada~Río de la Plata vor Ensenada
+NavTagus -9.3 38.67 Mouth of the Tagus~Tejomündung
+NavCampeche -90.7 19.9 Off Campeche~Vor Campeche
+NavHeadOfPasses -89.25 29.15 Head of Passes, Mississippi~Head of Passes, Mississippi
+NavPlumPoint -89.92 35.66 Mississippi at Plum Point Bend~Mississippi an der Plum Point Bend
+NavAbtao -73.37 -41.8 Off Abtao Island~Vor der Insel Abtao
+NavVarna 28.35 43.12 Off Varna~Vor Warna
+NavHaifa 34.93 32.88 Off Haifa~Vor Haifa
+NavGulfOfTonkin 106.7 19.6 Gulf of Tonkin~Golf von Tonkin
+NavDongshan 117.75 23.5 Off Dongshan Island~Vor der Insel Dongshan
+NavWuqiu 119.5 25.05 Off Wuqiu~Vor Wuqiu
+NavRumani 32.75 31.2 Off Rumani, Sinai~Vor Rumani, Sinai
+NavDiu 70.7 20.35 Off Diu~Vor Diu
+NavBaltim 31.2 31.68 Off Baltim~Vor Baltim
+NavAlBakr 48.82 29.67 Off the Al-Bakr oil terminal~Vor dem Ölterminal al-Bakr
+NavFalklandsSouth -57.4 -52.8 Southeast of the Falkland Islands~Südöstlich der Falklandinseln
+NavBubiyan 48.4 29.6 Off Bubiyan~Vor Bubiyan
+NavVettilaikerni 80.5 9.65 Off Vettilaikerni~Vor Vettilaikerni
+NavBaengnyeong 124.6 37.93 Off Baengnyeong Island~Vor der Insel Baengnyeong

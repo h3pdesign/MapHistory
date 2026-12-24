@@ -534,11 +534,11 @@ Dates before about 320 BCE are debated, above all those of the Buddha. Coasts an
 
 ## Naval battles
 
-**Naval battles** have an anchor and a colour of their own and a line of their own on the timeline. The button **Naval battles** shows only them on any map, **Battles** shows them together with the land battles. Choose **Naval battles** as the region to see all 536 on the plain relief, from Alalia in about 540 BCE to the sinking of the Moskva in 2022.
+**Naval battles** have an anchor and a colour of their own and a line of their own on the timeline. The button **Naval battles** shows only them on any map, **Battles** shows them together with the land battles. Choose **Naval battles** as the region to see all 589 on the plain relief, from the mouths of the Nile in about 1175 BCE to the sinking of the Moskva in 2022.
 
-[chronology-naval.txt](../data/chronology-naval.txt) holds 402 of them. The other 134 were already in the database and carry the mark `n` as well. Fights on rivers and lakes, attacks on fleets in harbour, bombardments by fleets and single duels of warships count too. Landings, sieges with a blockade and raids by pirates do not.
+[chronology-naval.txt](../data/chronology-naval.txt) holds 455 of them. The other 134 were already in the database and carry the mark `n` as well. Fights on rivers and lakes, attacks on fleets in harbour, bombardments by fleets and single duels of warships count too. Landings, sieges with a blockade and raids by pirates do not.
 
 - Sources: every event links to one. The largest are Clowes, *The Royal Navy*, Anderson, *Naval Wars in the Baltic*, La Roncière, *Histoire de la marine française*, Mahan, Wilson, Corbett and Roskill at the [Internet Archive](https://archive.org/), where the link searches the book for a name from the passage. J. Rickard's [History of War](https://www.historyofwar.org/), [Treccani](https://www.treccani.it/) and national museums and journals cover much of the rest.
 - Points lie on the water where the fleets met, for many battles only roughly. A few stand on what is land today, because the water has silted up or was drained, such as the Haarlemmermeer and the Zwin at Damme.
 - Days follow the Gregorian calendar from 1582 on, those in the Baltic only from 1700 on. Numbers of ships and dead often differ between sources.
-- Thin: East Asia before 1590, the Byzantine and Arab war at sea, the wars of Venice with the Ottomans from 1684 to 1718, South-East Asia, India and Africa before 1500 and the years after 1945. Known battles without an accessible source are missing, such as Caishi in 1161, Sacheon and Busan in 1592, Mytilene in 1690, Corfu in 1716 and Imbros in 1717.
+- Thin: South-East Asia, India and Africa before 1500, East Asia before 1100, and the Byzantine and Arab war at sea. The place is approximate for the mouths of the Nile, Sapriportis, Curicta, Thasos, Huangtiandang and the battles between Venice and the Ottomans.
