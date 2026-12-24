@@ -1,0 +1,265 @@
+// Packs the 3D sea battles of the website for Apple TV: ship models, flags, coasts and the course of every ship.
+// The shaders become Metal code, so the water, sky, ships and smoke stay those of the website.
+import {mkdir,readFile,writeFile as write} from 'node:fs/promises'
+import {fileURLToPath} from 'node:url'
+import {build} from 'vite'
+import {loadBattle} from '../src/battles/index.js'
+
+const src=fileURLToPath(new URL('../src/',import.meta.url))
+// What the website keeps to itself in these files.
+const inner={'shipModel.js':'export {classes}','seaLight.js':'export {hours}','seaView.js':`export {T,seaMaterial,skyMaterial,seaMesh,flagLocker,wakes,rainfall,lanterns,seaLight,shipYard,pointsOf,seaSmoke,seaLand,shoalsOf}
+export {classes,modelOf,lookOf} from './shipModel.js'
+export {hours,waves} from './seaLight.js'`}
+
+/** A small picture with the few drawing commands that the flags and shoals use. */
+class Paint {
+  constructor(){this.size=[1,1];this.state={at:[0,0],box:[0,0,1e9,1e9]};this.kept=[];this.data=null}
+  set width(w){this.size[0]=w;this.data=null} get width(){return this.size[0]}
+  set height(h){this.size[1]=h;this.data=null} get height(){return this.size[1]}
+  getContext(){return this}
+  save(){this.kept.push(structuredClone(this.state))} restore(){this.state=this.kept.pop()}
+  translate(x,y){this.state.at[0]+=x;this.state.at[1]+=y}
+  beginPath(){this.path=[]} moveTo(x,y){this.path.push([x+this.state.at[0],y+this.state.at[1]])} lineTo(x,y){this.moveTo(x,y)}
+  rect(x,y,w,h){this.moveTo(x,y);this.moveTo(x+w,y);this.moveTo(x+w,y+h);this.moveTo(x,y+h)}
+  clip(){const xs=this.path.map(p=>p[0]),ys=this.path.map(p=>p[1]),b=this.state.box;this.state.box=[Math.max(b[0],Math.min(...xs)),Math.max(b[1],Math.min(...ys)),Math.min(b[2],Math.max(...xs)),Math.min(b[3],Math.max(...ys))]}
+  fillRect(...r){this.beginPath();this.rect(...r);this.fill()}
+  stroke(){
+    const [[a,b],[c,d]]=this.path,l=Math.hypot(c-a,d-b),x=-(d-b)/l*this.lineWidth/2,y=(c-a)/l*this.lineWidth/2
+    this.path=[[a+x,b+y],[c+x,d+y],[c-x,d-y],[a-x,b-y]]
+    this.fill(this.strokeStyle)
+  }
+  fill(colour=this.fillStyle){
+    const [w,h]=this.size,b=this.state.box,path=this.path,n=4,share=new Float32Array(w*h)
+    this.data??=new Uint8Array(w*h*4)
+    const hex=colour.length===4?colour.replace(/\w/g,'$&$&'):colour,rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))
+    if(rgb.some(Number.isNaN))throw Error('Unknown colour '+colour)
+    for(let y=0;y<h*n;y++){
+      const v=(y+.5)/n,cuts=[]
+      if(v<b[1]||v>b[3])continue
+      path.forEach(([x0,y0],i)=>{const [x1,y1]=path[(i+1)%path.length];if((y0>v)!==(y1>v))cuts.push(x0+(x1-x0)*(v-y0)/(y1-y0))})
+      cuts.sort((p,q)=>p-q)
+      for(let i=0;i+1<cuts.length;i+=2)for(let x=Math.max(0,Math.ceil(Math.max(cuts[i],b[0])*n-.5));x<Math.min(w*n,Math.min(cuts[i+1],b[2])*n-.5);x++)share[(y/n|0)*w+(x/n|0)]+=1/(n*n)
+    }
+    const blur=/blur\((\d+)px\)/.exec(this.filter||'')
+    if(blur)soften(share,w,h,+blur[1])
+    share.forEach((k,i)=>{if(k)for(let c=0;c<4;c++)this.data[i*4+c]+=((c<3?rgb[c]:255)-this.data[i*4+c])*Math.min(1,k)})
+  }
+}
+function soften(a,w,h,sigma){
+  const reach=Math.ceil(sigma*2.5),weights=Array.from({length:2*reach+1},(_,i)=>Math.exp(-((i-reach)**2)/(2*sigma*sigma))),all=weights.reduce((p,q)=>p+q)
+  for(const [step,size] of [[1,w],[w,h]]){
+    const from=a.slice()
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const at=step===1?x:y
+      let sum=0
+      for(let k=-reach;k<=reach;k++)if(at+k>=0&&at+k<size)sum+=weights[k+reach]*from[y*w+x+k*step]
+      a[y*w+x]=sum/all
+    }
+  }
+}
+
+async function sources(){
+  const made=await build({
+    configFile:false,logLevel:'error',root:src,publicDir:false,
+    plugins:[{name:'inner',transform(code,id){const more=inner[id.split('/').at(-1)];return more?code+'\n'+more:null}}],
+    build:{write:false,target:'esnext',minify:false,lib:{entry:src+'seaView.js',formats:['es']}}
+  })
+  return made[0].output[0].code
+}
+
+// Metal ---------------------------------------------------------------------------
+const lightFields=[['float4x4','projectionMatrix'],['float4x4','viewMatrix'],['float4x4','uShadowFrom'],...['uSun','uSunColour','uZenith','uHorizon','uEye','uFlashAt'].map(n=>['float3',n]),
+  ['float4','uWave',6],['float4','uMarksAt'],['float4','uShoalAt'],['float2','uWind'],...['uTime','uCloud','uHaze','uSwell','uFlash','uShadowOn','uRain'].map(n=>['float',n])]
+const kitFields=[['float3','uPivot',5],['float','uPorts',5],['float','uLength'],['float','uWaist'],['float','uUpper']]
+const textures={uNoise:['texture2d<float>',0,'tiled'],uShadow:['depth2d<float>',1,'nearby'],uMarks:['texture2d<float>',2,'edged'],uShoal:['texture2d<float>',3,'edged'],uSheet:['texture2d<float>',4,'edged']}
+const types={float:'float',vec2:'float2',vec3:'float3',vec4:'float4',int:'int',mat4:'float4x4'}
+const list=(source,word)=>[...source.matchAll(new RegExp('(flat )?'+word+' (\\w+) ([^;]+);','g'))].flatMap(([,flat,type,names])=>names.split(',').map(n=>({flat:!!flat,type:types[type],name:n.trim()})))
+const once=a=>a.filter((v,i)=>a.findIndex(w=>w.name===v.name)===i)
+const struct=(name,fields)=>`struct ${name} {${fields.map(([t,n,k])=>`${t} ${n}${k?`[${k}]`:''};`).join(' ')}};\n`
+function body(source,ship){
+  let s=source.replace(/(flat )?(varying|attribute|uniform) [^;]+;(\s*\/\/[^\n]*)?/g,'').replace(/precision \w+ \w+;/g,'')
+    .replace(/#include <tonemapping_fragment>/g,'gl_FragColor.rgb=filmic(gl_FragColor.rgb);').replace(/#include <colorspace_fragment>/g,'gl_FragColor.rgb=display(gl_FragColor.rgb);')
+    .replace(/texture2D\(uShadow,((?:[^()]|\([^()]*\))+)\)\.r/g,'uShadow.sample(nearby,$1)')
+    .replace(/texture2D\((\w+),/g,(_,n)=>`${n}.sample(${textures[n][2]},`)
+    .replace(/textureSize\((\w+),0\)/g,'int2($1.get_width(),$1.get_height())')
+    .replace(/void main\(\)/g,'void paint()').replace(/\bmat3\(/g,'turnOf(').replace(/\bmod\(/g,'glmod(').replace(/\bsmoothstep\(/g,'ramp(')
+    .replace(/\bdiscard;/g,'{discard_fragment();gone_=true;return;}').replace(/\b(vec[234])\b/g,(_,t)=>types[t])
+  const left=/#include|texture2D|\bmat[234]\b/.exec(s)
+  if(left)throw Error('Shader code not known to the TV app: '+left[0])
+  for(const [,n] of lightFields)s=s.replace(new RegExp('\\b'+n+'\\b','g'),'light_.'+n)
+  s=s.replace(/\buView\b/g,'view_')
+  if(ship)for(const [,n] of kitFields)s=s.replace(new RegExp('\\b'+n+'\\b','g'),'kit_.'+n)
+  return s
+}
+/** One vertex and one fragment function. given: what a vertex holds, in the order of the packed file; each: what an instance holds. */
+function metal(name,material,given,each=[],{ship=false,flip=false,points=false}={}){
+  const {vertexShader:v,fragmentShader:f}=material,varying=once([...list(v,'varying'),...list(f,'varying')])
+  for(const {name:n} of [...list(v,'uniform'),...list(f,'uniform')])if(![...lightFields,...kitFields].some(q=>q[1]===n.split('[')[0])&&!textures[n]&&n!=='uView')throw Error('Uniform not known to the TV app: '+n)
+  const uses=n=>new RegExp('\\b'+n+'\\b').test(f.replace(/uniform [^;]+;/g,'')),maps=Object.entries(textures).filter(([n])=>uses(n))
+  const packed={float:'float',float2:'packed_float2',float3:'packed_float3',float4:'packed_float4',bytes:'uchar4',colour:'uchar4'}
+  const read=([t,n],from)=>t==='bytes'?`m.${n}=float4(${from}.${n});`:t==='colour'?`m.${n}=float3(${from}.${n}.xyz)/255;`:`m.${n}=${from}.${n};`
+  const plain=t=>t==='bytes'?'float4':t==='colour'?'float3':t,member=a=>a.map(([t,n])=>`${plain(t)} ${n};`).join(' ')
+  const lines=/#define LINES/.test(v)
+  const heads='constant Light &light_ [[buffer(2)]]'+(ship?',constant Kit &kit_ [[buffer(3)]]':'')
+  return `
+namespace ${name} {
+${lines?'#define LINES\n':''}struct Point {${given.map(([t,n])=>`${packed[t]} ${n};`).join(' ')}};
+${each.length?`struct Each {${each.map(([t,n])=>`${packed[t]} ${n};`).join(' ')}};\n`:''}struct Out {float4 place [[position]];${points?' float dot [[point_size]];':''} ${varying.map(q=>`${q.type} ${q.name}${q.flat||q.type==='int'?' [[flat]]':''};`).join(' ')}};
+struct Vertex {
+constant Light &light_;${ship?' constant Kit &kit_;':''} constant float4x4 &view_;
+${member(given)} ${member(each)} ${varying.map(q=>`${q.type} ${q.name};`).join(' ')} float4 gl_Position; float gl_PointSize;
+${body(vertexOnly(v),ship).replace(/#define LINES/,'')}
+};
+struct Fragment {
+constant Light &light_;${ship?' constant Kit &kit_;':''} ${maps.map(([n,[t]])=>`${t} ${n};`).join(' ')}
+${varying.map(q=>`${q.type} ${q.name};`).join(' ')} bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+${body(f,ship)}
+};
+${lines?'#undef LINES\n':''}vertex Out ${name}Vertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],${each.length?'const device Each *all [[buffer(1)]],':''}${heads},constant float4x4 &view_ [[buffer(4)]]) {
+  Vertex m{light_,${ship?'kit_,':''}view_};
+  ${given.map(g=>read(g,'points[id]')).join('')}${each.map(g=>read(g,'all[nth]')).join('')}
+  m.paint();
+  Out o;o.place=m.gl_Position;${flip?'o.place.y=-o.place.y;':''}${points?'o.dot=m.gl_PointSize;':''}${varying.map(q=>`o.${q.name}=m.${q.name};`).join('')}
+  return o;
+}
+fragment float4 ${name}Ink(Out in [[stage_in]],bool front [[front_facing]],${points?'float2 spot [[point_coord]],':''}${heads}${maps.map(([n,[t,i]])=>`,${t} ${n} [[texture(${i})]]`).join('')}) {
+  Fragment m{light_,${ship?'kit_,':''}${maps.map(q=>q[0]).join(',')}};
+  ${varying.map(q=>`m.${q.name}=in.${q.name};`).join('')}m.gl_FrontFacing=front;${points?'m.gl_PointCoord=spot;':''}
+  m.paint();
+  return m.gl_FragColor;
+}
+}
+`
+}
+// The light functions that a vertex shader never calls would need textures there.
+const vertexOnly=s=>s
+const head=`// Made by scripts/tv-sea.mjs from the sea shaders in src. Change those, not this file.
+#include <metal_stdlib>
+using namespace metal;
+namespace sea {
+constexpr sampler tiled(filter::linear,mip_filter::linear,address::repeat);
+constexpr sampler edged(filter::linear,mip_filter::linear,address::clamp_to_edge);
+constexpr sampler nearby(filter::nearest,address::clamp_to_edge);
+${struct('Light',lightFields)}${struct('Kit',kitFields)}
+static float3x3 turnOf(float4x4 m) {return float3x3(m[0].xyz,m[1].xyz,m[2].xyz);}
+static float glmod(float a,float b) {return a-b*floor(a/b);}
+static float3 glmod(float3 a,float3 b) {return a-b*floor(a/b);}
+template<typename T> static T greaterThanOf(T a,T b) {return T(a>b);}
+static bool3 greaterThan(float3 a,float3 b) {return a>b;}
+static bool2 lessThan(float2 a,float2 b) {return a<b;}
+// Edges may run downwards, which the standard function does not promise.
+static float ramp(float a,float b,float x) {float k=saturate((x-a)/(b-a));return k*k*(3-2*k);}
+static float2 ramp(float a,float b,float2 x) {float2 k=saturate((x-a)/(b-a));return k*k*(3-2*k);}
+static float3 display(float3 c) {return select(pow(max(c,0.0031308f),1/2.4f)*1.055f-.055f,c*12.92f,c<=.0031308f);}
+static float3 filmic(float3 c) {
+    const float3x3 into=float3x3(float3(.59719,.076,.0284),float3(.35458,.90834,.13383),float3(.04823,.01566,.83777));
+    const float3x3 back=float3x3(float3(1.60475,-.10208,-.00327),float3(-.53108,1.10813,-.07276),float3(-.07367,-.00605,1.07602));
+    c=into*(c*1.05f/.6f);
+    c=(c*(c+.0245786f)-.000090537f)/(c*(.983729f*c+.432951f)+.238081f);
+    return saturate(back*c);
+}
+`
+
+/** out is the folder of the packed files, shaders the file for the Metal code. Either can be left out. */
+export async function packSea(out,battles,shaders){
+  const writeFile=(file,data)=>out||file===shaders?write(file,data):undefined
+  const M=await import('data:text/javascript;base64,'+Buffer.from(await sources()).toString('base64')),{T}=M
+  const before=globalThis.document
+  globalThis.document={createElement:()=>new Paint()}
+  try{
+    const added=[],scene={add:(...o)=>added.push(...o)},add=T.Object3D.prototype.add
+    T.Object3D.prototype.add=function(...o){added.push(...o);return this}
+    const last=()=>added.at(-1)
+    const light=M.seaLight({wind:0,swell:0,sky:[[0,30,0,0,1,0]]})
+    if(out)await mkdir(out+'/sea',{recursive:true})
+    const floats=a=>Buffer.from(Float32Array.from(a).buffer),words=a=>Buffer.from(Uint32Array.from(a).buffer)
+    /** Interleaves attributes. */
+    const weave=(g,given)=>{
+      const n=g.attributes.position.count,parts=given.map(([t,k])=>[t,g.attributes[k],{float:1,float2:2,float3:3,float4:4}[t]]),size=parts.reduce((s,[t,,c])=>s+(c?c*4:4),0),data=Buffer.alloc(n*size)
+      for(let i=0,o=0;i<n;i++)for(const [,a,c] of parts){
+        if(c)for(let j=0;j<c;j++,o+=4)data.writeFloatLE(a.array[i*a.itemSize+j]??0,o)
+        else for(let j=0;j<4;j++,o++)data[o]=j<a.itemSize?a.array[i*a.itemSize+j]:0
+      }
+      return data
+    }
+    const f3='float3',hull=[[f3,'position'],[f3,'normal'],['float2','uv'],[f3,'aHome'],['float','aBillow'],['colour','aColour'],['bytes','aId']],rope=[[f3,'position'],['colour','aColour'],['bytes','aId']]
+    const berth=['iPlace','iTurn','iTrim','iFall','iTop','iSet'].map(n=>['float4',n]),yard=M.shipYard(scene,light,1)
+    const kinds=Object.fromEntries(Object.entries(M.classes).map(([name])=>[name,Object.entries(M.modelOf).find(([,[n]])=>n===name)[0]]))
+    const kits=[]
+    let model
+    for(const [name,kind] of Object.entries(kinds))for(const detail of [0,1,2]){
+      added.length=0
+      yard.begin()
+      yard.add(kind,detail,{x:0,y:0,z:0,q:{x:0,y:0,z:0,w:1},nation:0,trim:[0,0,0,0],fall:[0,0,0,0],top:[0,0,0,0],set:[0,0,0,0]})
+      const [body,lines]=added,u=body.material.uniforms,file=name+detail
+      model??={hull:body.material};if(lines)model.rope??=lines.material
+      await writeFile(out+'/sea/'+file+'.hull',weave(body.geometry,hull))
+      await writeFile(out+'/sea/'+file+'.index',words(body.geometry.index.array))
+      if(lines)await writeFile(out+'/sea/'+file+'.rope',weave(lines.geometry,rope))
+      kits.push({name,detail,pivots:u.uPivot.value.flatMap(p=>[p.x,p.y,p.z]),ports:u.uPorts.value,length:u.uLength.value,waist:u.uWaist.value,upper:u.uUpper.value})
+    }
+    const grid=M.seaMesh(150,170)
+    await writeFile(out+'/sea/water.mesh',floats(grid.attributes.position.array));await writeFile(out+'/sea/water.index',words(grid.index.array))
+    const noise=light.uniforms.uNoise.value.image
+    await writeFile(out+'/sea/noise.rgba',Buffer.from(noise.data))
+    M.flagLocker(scene,light,1)
+    const flag=last(),sheet=flag.material.uniforms.uSheet.value.image
+    await writeFile(out+'/sea/flags.rgba',Buffer.from(sheet.data))
+    const cloth=flag.geometry
+    await writeFile(out+'/sea/flag.mesh',weave(cloth,[[f3,'position'],['float2','uv']]));await writeFile(out+'/sea/flag.index',words(cloth.index.array))
+    if(shaders){
+      const marks={uMarksAt:{value:null}},corner=[[f3,'position']],puff=['iFrom','iMove','iForm'].map(n=>['float4',n])
+      let code=head
+      code+=metal('water',M.seaMaterial(light,marks,{uShoal:{},uShoalAt:{}}),corner)+metal('sky',M.skyMaterial(light),corner)
+      code+=metal('hull',model.hull,hull,berth,{ship:true})+metal('rope',model.rope,rope,berth,{ship:true})
+      code+=metal('flag',flag.material,[[f3,'position'],['float2','uv']],[['float4','iAt'],['float2','iWhat']])
+      M.wakes(light,1,8);code+=metal('wake',last().material,corner,[['float4','iAt'],['float4','iForm']],{flip:true})
+      M.rainfall(scene,light);code+=metal('rain',last().material,[[f3,'position'],['float','aEnd']])
+      M.lanterns(scene,light,1);code+=metal('lantern',last().material,[['float4','position']],[],{points:true})
+      M.seaSmoke(scene,light,1);code+=metal('smoke',last().material,corner,puff)
+      const some=battles.find(b=>b.sea.land)
+      M.seaLand(scene,light,some.sea,some.sea.ships,some.units,{metres:some.sea.metres,height:some.plan.height})
+      code+=metal('coast',last().material,[[f3,'position'],[f3,'normal'],[f3,'aColour']])+'}\n'
+      const old=await readFile(shaders,'utf8').catch(()=>'')
+      if(old!==code)await writeFile(shaders,code)
+    }
+    const flagName=n=>{if(!(n in M.flagOf))throw Error('Unknown flag '+n);return M.flagOf[n]}
+    for(const data of out?battles:[]){
+      const {sea,units,barrages}=data,{metres,ships}=sea,height=data.plan.height,file=out+'/battle-'+data.id,step=.02
+      const {approach=[0,0],flight=[99,99],gale=99,ensigns=['white','french','spanish'],jack='jack',nations=[0,1,2],flags={}}=sea
+      const fleet=data.fleet,start=data.start,steps=Math.round((data.phases.length-1)/step)+1,course=new Float32Array(steps*ships.length*3),held=ships.map(()=>null)
+      for(let s=0;s<steps;s++)fleet.at(start+s*step).forEach((at,i)=>{
+        const was=held[i]
+        // A ship that is gone keeps her last place. Headings run on without a jump at north.
+        if(at)held[i]=[(at.x-600)*metres,(at.y-height/2)*metres,was?was[2]+((at.h-was[2])%360+540)%360-180:at.h]
+        course.set(held[i],(s*ships.length+i)*3)
+      })
+      await writeFile(file+'.course',Buffer.from(course.buffer))
+      added.length=0
+      M.seaLand(scene,light,sea,ships,units,{metres,height})
+      const coast=added.at(-1)
+      if(coast){await writeFile(file+'.coast',weave(coast.geometry,[[f3,'position'],[f3,'normal'],[f3,'aColour']]));await writeFile(file+'.coastindex',words(coast.geometry.index.array))}
+      const shoal=sea.shoals&&M.shoalsOf(sea.shoals,metres,height).uShoal.value.image
+      if(shoal)await writeFile(file+'.shoal',Buffer.from(shoal.data))
+      const number=Object.fromEntries(units.map((u,i)=>[u,i])),code=Object.fromEntries(ships.map((s,i)=>[s.code,i])),at=p=>typeof p==='string'?{ship:code[p]}:{x:(p[0]-600)*metres,z:(p[1]-height/2)*metres}
+      await writeFile(file+'.sea.json',JSON.stringify({
+        step,start,gale,approach,flight,wind:sea.wind,anchored:!!sea.anchored,lanterns:!!sea.lanterns,coast:!!coast,shoal:shoal?[shoal.width,shoal.height]:null,size:[1200*metres,height*metres],
+        nations,ensigns:ensigns.map(flagName),jack:flagName(jack),waves:M.waves(sea.swell).map(w=>w.slice(0,4)),sky:sea.sky,moon:sea.moon??null,
+        ships:ships.map((s,i)=>{
+          const p=M.pointsOf(s.kind),[model,scale]=M.modelOf[s.kind],m=s.masts
+          return {model:s.kind==='fort'?null:model,scale,army:s.army,look:M.lookOf[s.look]??0,big:s.kind>=50,schooner:s.kind==='schooner',hulk:!!s.hulk,until:units[i][5]??null,
+            masts:['b','f','m','z','ft','mt','zt'].map(k=>m[k]??null),struck:s.struck??null,blast:s.blast??null,sinking:s.sinking??null,fire:s.fire??null,
+            lead:s.flag?{Admiral:1,'Vice-Admiral':0,'Rear-Admiral':2}[s.flag]:null,colours:s.flag?flagName(flags[s.code]||'george'):0,label:[s.label,data.de?.[s.label]||s.label],
+            length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:p.ports,tops:p.masts,ensign:p.ensign,staff:p.staff,jacks:p.jack}
+        }),
+        guns:barrages.map(b=>[b[0],b[1],number[b[2]],number[b[3]]]),
+        shots:sea.shots.map(([t,p,...rest])=>({t,...at(p),view:rest})),
+        views:sea.views.map(([p,...rest])=>typeof p==='string'&&!rest.length?{...at(p),name:null}:{...at(rest[0]),name:data.say(p),view:rest.slice(1)})
+      }))
+    }
+    await writeFile(out+'/sea/kits.json',JSON.stringify({kits,hours:M.hours,flags:[sheet.width,sheet.height],noise:noise.width}))
+    T.Object3D.prototype.add=add
+  }finally{globalThis.document=before}
+}
+// Alone, it only brings the shaders up to date before the app is compiled.
+if(process.argv[1]===fileURLToPath(import.meta.url))await packSea(null,[await loadBattle('nile')],process.argv[2])
