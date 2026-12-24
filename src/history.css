@@ -111,6 +111,10 @@
 .stageText b{margin-right:8px;font-weight:650}
 .stageText .fresh b:before{content:'';display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;border:2px solid #ffb000;vertical-align:-1px}
 #atlas .stageText button{display:inline;min-height:0;margin-right:14px;padding:2px 0;font-size:13px;font-weight:450;text-align:left;color:var(--accent)}
+.dayPlayer input[type=range]{display:block;flex:none;width:100%;margin:8px 0 0}
+.dayPlayer .stageStrip{margin-top:2px}
+#atlas .dayPlayer .stageStrip button{min-width:96px}
+#atlas .battleLinks button{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;min-height:40px;margin:0;background:var(--accent);color:#fff;font-weight:600}
 .stageText small{margin-left:4px;color:var(--muted);font-size:11px}
 @media(max-width:760px){
  #atlas .developCity{top:52px;height:32px;padding:0 11px;font-size:12px}

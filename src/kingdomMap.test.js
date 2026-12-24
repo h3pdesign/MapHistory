@@ -39,3 +39,12 @@ test('no part of Korea belongs to two states in one year',()=>{
     assert.equal(new Set(seen).size,seen.length,String(year))
   }
 })
+test('the United States grow and no part belongs to two states in one year',()=>{
+  const {units,rows}=JSON.parse(readFileSync(new URL('../public/usa/map.json',import.meta.url)))
+  for(let year=1565;year<=2026;year++){
+    const seen=rows.filter(r=>r[0]<=year&&year<=r[1]).flatMap(r=>r[3])
+    assert.equal(new Set(seen).size,seen.length,String(year))
+  }
+  // Every part but the Philippines has an owner once Alaska and Hawaii are states.
+  assert.equal(territory(rows,[1960,1960]).owner.size,units.length-1)
+})

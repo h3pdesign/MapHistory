@@ -6,6 +6,8 @@ side P | #2f7a4d | Portuguese | Portugiesen
 side N | #d9822b | Dutch | Niederländer
 side B | #a8324e | English and British | Engländer und Briten
 side F | #3f5f9e | French | Franzosen
+side Z | #b8860b | Pizarro’s men | Anhänger Pizarros
+side M | #2f7f8c | Almagro’s men | Anhänger Almagros
 side L | #5d5470 | Local states and peoples | Einheimische Staaten und Völker
 
 = morocco | 1415-1578 | -7.5,33.5,14 | 1415–1578 Portugal in Morocco | 1415–1578 Portugal in Marokko
@@ -36,7 +38,6 @@ P s 1546 | Castro relieves Diu | Castro entsetzt Diu | November 1546 | November 
 = newspain | 1519-1546 | -96,18.5,9 | 1519–46 Mexico and Central America | 1519–46 Mexiko und Mittelamerika
 S a 1523-1524 | Alvarado to Guatemala | Alvarado nach Guatemala | December 1523–July 1524 | Dezember 1523–Juli 1524 | MexicoCity -99.13,19.43; Oaxaca -96.72,17.06; Tehuantepec -95.24,16.32; Soconusco -92.6,15.1; Quetzaltenango -91.52,14.83; Iximché -90.99,14.74
 L a 1523-1524 | Tlaxcalan and Nahua allies | Verbündete aus Tlaxcala und Nahua | 1523–1524 | 1523–1524 | Tlaxcala -98.24,19.32; Oaxaca -96.72,17.06; Tehuantepec -95.24,16.32; Soconusco -92.6,15.1; Quetzaltenango -91.52,14.83; Iximché -90.99,14.74
-S a 1524-1526 | Cortés to Honduras | Cortés nach Honduras | 1524–1525 | 1524–1525 | MexicoCity -99.13,19.43; Coatzacoalcos -94.42,18.13; Itzamkanac -91.3,18.1; Tayasal -89.89,16.93; Nito -88.75,15.82; Trujillo -85.95,15.92
 S a 1529-1531 | Nuño de Guzmán to Nueva Galicia | Nuño de Guzmán nach Neugalicien | 1529–1531 | 1529–1531 | MexicoCity -99.13,19.43; Tzintzuntzan -101.58,19.63; Guadalajara -103.35,20.67; Tepic -104.89,21.51; Culiacán -107.39,24.81
 S a 1527-1546 | The Montejos in Yucatán | Die Montejos in Yucatán | 1527–1546 | 1527–1546 | Campeche -90.53,19.85; Mérida -89.62,20.97; ChichénItzá -88.57,20.68; Valladolid -88.20,20.69
 
@@ -48,6 +49,19 @@ S r 1536-1537 | Almagro’s return through the desert | Almagros Rückweg durch 
 S a 1540-1553 | Valdivia to Chile | Valdivia nach Chile | 1540–1553 | 1540–1553 | Cusco -71.98,-13.52; Arequipa -71.54,-16.40; Tacna -70.25,-18.01; Atacama -68.2,-22.91; Copiapó -70.33,-27.37; Santiago -70.65,-33.44; Concepción -73.03,-36.74; Tucapel -73.32,-37.62
 L a 1553-1557 | Lautaro’s attacks | Lautaros Angriffe | 1553–1557 | 1553–1557 | Tucapel -73.32,-37.62; Concepción -73.03,-36.74; Mataquito -71.7,-35.05
 S a 1572 | Toledo’s troops to Vilcabamba | Toledos Truppen nach Vilcabamba | June 1572 | Juni 1572 | Cusco -71.98,-13.52; Ollantaytambo -72.26,-13.26; Vilcabamba -73.18,-12.90
+
+= almagro | 1537-1538 | -74.4,-13.4,18 | 1537–38 Pizarro against Almagro | 1537–38 Pizarro gegen Almagro
+Z a 1537 | Alvarado to Abancay | Alvarado nach Abancay | June–July 1537 | Juni–Juli 1537 | Jauja -75.48,-11.80; Huamanga -74.22,-13.16; Vilcas -73.95,-13.65; Abancay -72.88,-13.63
+M a 1537 | Almagro to Abancay | Almagro nach Abancay | July 1537 | Juli 1537 | Cusco -71.98,-13.52; Abancay -72.88,-13.63
+M a 1537 | Almagro to Chincha and Mala | Almagro nach Chincha und Mala | August–November 1537 | August–November 1537 | Cusco -71.98,-13.52; -72.9,-14.4; Nazca -74.94,-14.83; Ica -75.73,-14.07; Chincha -76.13,-13.42; Mala -76.63,-12.66
+Z a 1537 | Pizarro to Mala | Pizarro nach Mala | November 1537 | November 1537 | Lima -77.03,-12.05; Mala -76.63,-12.66
+M r 1538 | Almagro’s retreat to Cusco | Almagros Rückzug nach Cusco | early 1538 | Anfang 1538 | Chincha -76.13,-13.42; Huaytará -75.35,-13.60; Vilcas -73.95,-13.65; Abancay -72.88,-13.63; Cusco -71.98,-13.52
+Z a 1538 | Hernando Pizarro to Las Salinas | Hernando Pizarro nach Las Salinas | early 1538–6 April 1538 | Anfang 1538–6. April 1538 | Chincha -76.13,-13.42; Huaytará -75.35,-13.60; Ica -75.73,-14.07; Nazca -74.94,-14.83; -72.9,-14.4; LasSalinas -71.94,-13.54
+
+= chupas | 1541-1542 | -76,-5,5 | 1541–42 The younger Almagro | 1541–42 Almagro der Jüngere
+S a 1541-1542 | Vaca de Castro to Chupas | Vaca de Castro nach Chupas | spring 1541–September 1542 | Frühjahr 1541–September 1542 | Buenaventura -77.03,3.88; Cali -76.53,3.45; Popayán -76.61,2.44; Quito -78.51,-0.22; Piura -80.63,-5.19; Trujillo -79.03,-8.11; Huaura -77.60,-11.07; Jauja -75.48,-11.80; Huamanga -74.22,-13.16; Chupas -74.21,-13.25
+M a 1541 | The younger Almagro to Cusco | Almagro der Jüngere nach Cusco | 1541 | 1541 | Lima -77.03,-12.05; Jauja -75.48,-11.80; Huamanga -74.22,-13.16; Vilcas -73.95,-13.65; Abancay -72.88,-13.63; Cusco -71.98,-13.52
+M a 1542 | The younger Almagro to Chupas | Almagro der Jüngere nach Chupas | summer–September 1542 | Sommer–September 1542 | Cusco -71.98,-13.52; Abancay -72.88,-13.63; Vilcas -73.95,-13.65; Chupas -74.21,-13.25
 
 = brazil | 1530-1616 | -42,-15,5 | 1530–1616 Brazil | 1530–1616 Brasilien
 P s 1530-1532 | Martim Afonso de Sousa | Martim Afonso de Sousa | 1530–1532 | 1530–1532 | Lisbon -9.3,38.5; -18,30; -25.5,17; -31,0; Pernambuco -34.6,-8.1; -36.6,-11; Bahia -38.4,-13.2; -37.8,-17.8; -40.6,-23; Rio -43.1,-23.1; SãoVicente -46.3,-24.05

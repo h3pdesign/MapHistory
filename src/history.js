@@ -3,6 +3,8 @@ import {placeCard} from './placeCard.js'
 import {routeCard,spanText} from './routeCard.js'
 import {withParts,yearShown} from './plans.js'
 import {cityStages} from './cityStages.js'
+import {dayPlayer} from './dayPlayer.js'
+import {voyageOf} from './voyages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
 import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,X} from 'lucide'
@@ -114,6 +116,25 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       if(visible)slice()
     }
   })
+  // So does a campaign that plays by day and hour. A map tells which it has once its buttons are there.
+  const days=dayPlayer(dock,{camera})
+  const playable=new Map()
+  let awaited=null
+  function offerDays(file,run){
+    playable.set(file,run)
+    if(awaited?.file!==file||awaited.area!==area.value)return
+    const {id}=awaited
+    awaited=null
+    run(id)
+  }
+  function playVoyage(voyage){
+    stop()
+    closeCard()
+    if(area.value===voyage.area&&playable.has(voyage.file))return playable.get(voyage.file)(voyage.id)
+    awaited=voyage
+    area.value=voyage.area
+    area.dispatchEvent(new Event('change',{bubbles:true}))
+  }
   // Whether a plan has more than one stage. Its parts are read once.
   const divided=new Map()
   function develops(plan){
@@ -125,6 +146,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(!visible)return
     stop()
     closeCard()
+    days.close()
     camera(...plan.view)
     stages.open(parts)
   }
@@ -155,6 +177,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     clearInterval(playing)
     playing=null
     stages.pause()
+    days.pause()
     play.replaceChildren(createElement(Play),t('Play','Start'))
   }
   function seek(index){
@@ -360,6 +383,14 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       button(battle.sea?Anchor:Swords,t('View the battle','Schlacht ansehen'),'#'+battle.id)
       button(Rotate3d,'3D','#'+battle.id+'-3d')
       // Above the text, where a small phone card shows it without scrolling.
+      p.before(links)
+    }
+    const voyage=voyageOf(row)
+    if(voyage){
+      const links=Object.assign(make('div'),{className:'battleLinks'}),follow=make('button',t(...voyage.label))
+      follow.prepend(createElement(Play))
+      follow.onclick=()=>playVoyage(voyage)
+      links.append(follow)
       p.before(links)
     }
     try{
@@ -761,7 +792,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(!levels.has(size))levels.set(size,cluster(ranked,size))
     const shown=[]
     let i=0
-    for(const group of levels.get(size)){
+    // The ships of a campaign that plays stay free of events.
+    for(const group of days.on()?[]:levels.get(size)){
       const {point,items}=group
       const chosen=!!selected&&items.includes(selected),spot=chosen?{points:[selected[5],selected[6]]}:group
       group.points??=point
@@ -825,6 +857,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   function enter(){
     stages.close()
+    days.close()
     relatives()
     // Years that the person chose stay when they turn to the whole world.
     const kept=area.value==='A'&&!preset&&range
@@ -893,11 +926,14 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   function setYears(lo,hi){
     stop()
     stages.close()
+    days.close()
     preset=false
     range=lo&&scope.length?[Math.max(lo,Math.min(hi,extent()[0])),Math.min(hi,Math.max(lo,extent()[1]))]:null
     slice()
     return span()
   }
-  return {render,offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
-    setYears,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;stages.close();offerStages(null);version++;closeCard()}}
+  return {render,offerDays,playDays:days.open,
+    // The buttons of another map follow, and what this one played ends.
+    renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
+    setYears,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
 }
