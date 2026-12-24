@@ -35,12 +35,12 @@ final class AtlasModel {
     var discovery:Bool
     var chart:Chart
     var opacity=0.75
-    /// The Roman world opens with its map unless another sheet is already on.
+    /// Egypt and the Roman world open with their map unless another sheet is already on.
     @ObservationIgnored private var automatic=false
     func choose(chart id:String) {automatic=false;chart = .named(id)}
     private func regionChart() {
-        if area=="R" {
-            if chart.id.isEmpty {chart = .named("rome200");automatic=true}
+        if let id=["E":"egypt","R":"rome200"][area] {
+            if chart.id.isEmpty || automatic {chart = .named(id);automatic=true}
         }else if automatic {automatic=false;chart = .relief}
     }
     var gain=3.0
@@ -63,8 +63,14 @@ final class AtlasModel {
         tripKind=journeys ?? ""
     }
 
+    /// Pyramids and temples need a closer view than towns do. Matches src/egyptMap.js.
+    static func closest(_ lon:Double,_ lat:Double)->Double {
+        let x=remainder(lon,360)
+        return x>24.6 && x<36.2 && lat>21.8 && lat<31.75 ? 16000:240
+    }
+
     func start() {
-        camera.closest=discovery ? 80:240
+        camera.limit={ [weak self] lon,lat in self?.discovery==true ? 80:Self.closest(lon,lat) }
         guard events.isEmpty,!failed else {return}
         do {
             events=try Archive.events()
@@ -78,6 +84,7 @@ final class AtlasModel {
         if discovery {if journeys==nil {showCook()} else {show(found)}} else {home(jump:true)}
         #if DEBUG
         let at=(UserDefaults.standard.string(forKey:"at") ?? "").split(separator:",").compactMap { Double($0) }
+        if UserDefaults.standard.bool(forKey:"flat") {camera.set(flat:true)}
         if at.count==3 {camera.jump(lon:at[0],lat:at[1],zoom:at[2])}
         #endif
     }
@@ -350,7 +357,7 @@ final class AtlasModel {
         // Open a large group on the map first. Places that never separate go to the card.
         if best.items.count>12 {
             let (point,angle)=best.spread,zoom=projection.view.zoom
-            let closer=min(160,zoom*max(1.8,min(6,0.34*min(projection.size.width,projection.size.height)/max(1e-6,angle*projection.radius))))
+            let closer=min(Self.closest(point.x,point.y)*2/3,zoom*max(1.8,min(6,0.34*min(projection.size.width,projection.size.height)/max(1e-6,angle*projection.radius))))
             if angle*projection.radius*closer/zoom>90 {
                 camera.fly(lon:point.x,lat:point.y,zoom:closer)
                 return true

@@ -12,6 +12,7 @@ struct Chart: Identifiable, Equatable {
     static let all=[relief,
         Chart(id:"roberts1784",credit:"Henry Roberts · 1784",name:["1784 · Roberts","1784 · Roberts"],meridian:150),
         Chart(id:"sharpe1847",credit:"Lowry & Sharpe · 1847",name:["1847 · Lowry & Sharpe","1847 · Lowry & Sharpe"]),
+        Chart(id:"egypt",credit:"© OpenStreetMap · Pleiades",name:["Ancient Egypt","Altes Ägypten"],vector:true),
         Chart(id:"rome200",credit:"Itiner-e · Pleiades · AWMC",name:["200 · Roman Empire","200 · Römisches Reich"],vector:true),
         Chart(id:"spruner500",credit:"Karl von Spruner",name:["c. 500 · Spruner","ca. 500 · Spruner"],bounds:[-24,25,66,72]),
         Chart(id:"janvier1762",credit:"Jean Janvier · 1762 · David Rumsey Map Collection",name:["1762 · Janvier","1762 · Janvier"],bounds:[-34,28,76,74]),
@@ -22,7 +23,7 @@ struct Chart: Identifiable, Equatable {
 
     func image(detail:Bool)->UIImage? {
         switch id {
-        case "","rome200": nil
+        case "","egypt","rome200": nil
         case "sharpe1847": Bundle.main.path(forResource:id,ofType:"webp").flatMap { UIImage(contentsOfFile:$0) }
         // Keep the sharper sheets within the memory of the smallest Apple TV.
         default: CollectionFiles.image(detail && bounds != nil ? id+"-detail.webp":id+".webp",limit:6144)
@@ -70,6 +71,18 @@ struct WorldProjection {
         let r=radius*(1+(dem?.height(0.5+p.x/360,0.5-p.y/180) ?? 0)*(dem?.relief ?? 0)*gain)
         return CGPoint(x:size.width/2+cos(y)*sin(dx)*r,y:size.height/2+(sine*cos(y)*cos(dx)-cosine*sin(y))*r)
     }
+    /// Close up, the mesh covers only the view: its width and height in radians and two derivatives of the flat map.
+    var patch:SIMD4<Float>? {
+        guard view.zoom>60 else {return nil}
+        let phi=view.lat*Double.pi/180,a=phi*phi,b=a*a
+        let first=view.flat ? 1.007226+a*(0.045255+b*(-0.311325+0.259866*a-0.065076*b)):1
+        let second=view.flat ? phi*(0.09051+b*(-1.86795+a*2.078928-b*0.65076)):0
+        let tall=size.height/radius/first/squash*1.2
+        let polar=abs(phi)+tall/2
+        guard polar<1.4 else {return nil}
+        let wide=size.width/radius*1.2/(view.flat ? Self.naturalEarth(1,polar).x:cos(polar))
+        return SIMD4(Float(wide),Float(tall),Float(first),Float(second))
+    }
     func visible(_ p:CGPoint,margin:CGFloat=0)->Bool {
         p.x > -margin && p.y > -margin && p.x<size.width+margin && p.y<size.height+margin
     }
@@ -90,10 +103,11 @@ final class WorldCamera {
     private(set) var view=WorldView()
     @ObservationIgnored private var flight:(from:WorldView,to:WorldView,time:Double,duration:Double)?
     @ObservationIgnored var radius=500.0
-    /// Closest zoom. The relief of the globe is detailed enough for 240.
-    @ObservationIgnored var closest=240.0
+    /// Closest zoom at a longitude and latitude.
+    @ObservationIgnored var limit:(Double,Double)->Double={ _,_ in 240 }
 
     var target:WorldView {flight?.to ?? view}
+    var closest:Double {limit(target.lon,target.lat)}
     func set(flat:Bool) {view.flat=flat;flight=nil}
     func set(tilt:Double) {view.tilt=tilt}
     func jump(lon:Double,lat:Double,zoom:Double?=nil) {
@@ -105,7 +119,8 @@ final class WorldCamera {
         var to=view
         to.lon=view.lon+remainder(lon-view.lon,360)
         to.lat=min(90,max(-90,lat))
-        to.zoom=min(closest,max(1,zoom))
+        // Moving on from a region with a closer zoom keeps the scale.
+        to.zoom=min(max(limit(to.lon,to.lat),view.zoom),max(1,zoom))
         if UIAccessibility.isReduceMotionEnabled {view=to;return normalize()}
         flight=(view,to,0,duration ?? min(1.1,0.35+hypot(to.lon-view.lon,to.lat-view.lat)*0.006))
     }
@@ -120,7 +135,7 @@ final class WorldCamera {
         if input.move != .zero || input.zoom != 0 {
             flight=nil
             var next=view
-            next.zoom=min(closest,max(1,view.zoom*exp(input.zoom*dt*1.6)))
+            next.zoom=min(max(limit(view.lon,view.lat),view.zoom),max(1,view.zoom*exp(input.zoom*dt*1.6)))
             let degrees=900*dt/radius*180/Double.pi
             next.lon+=input.move.dx*degrees/max(0.3,cos(view.lat*Double.pi/180))
             next.lat=min(90,max(-90,view.lat-input.move.dy*degrees))
@@ -191,12 +206,15 @@ private struct WorldMesh: UIViewRepresentable {
         let b=chart.bounds ?? [0,0,360,180]
         let bounds=SIMD4(Float((b[0]+b[2])/720+0.5),Float(0.5-(b[1]+b[3])/360),Float((b[2]-b[0])/360),Float((b[3]-b[1])/180))
         // Pixels for each degree and for each point of the web map, which is seen from closer up.
-        let detail=SIMD4(Float(p.radius*scale)*rad,Float(1.5*scale),0,Float(p.gain))
+        let near=p.patch
+        let detail=SIMD4(Float(p.radius*scale)*rad,Float(1.5*scale),near==nil ? 0:1,Float(p.gain))
+        // Seen from close up, tiles count from the middle of the view, which keeps their places exact.
+        let spots=near==nil ? relief.spots:relief.places.map { $0.z<0 ? SIMD4(0,0,-1,0):SIMD4(Float(remainder($0.x-p.view.lon,360)),Float($0.y-p.view.lat),Float($0.z),0) }
         let focus=SIMD4(Float(p.view.lon)*rad,Float(p.view.lat)*rad,p.view.flat ? 1:0,Float(dem.relief*p.gain))
         let ground=tone?.globe ?? [],colours=(0..<4).map { ground.isEmpty ? SIMD3<Float>.zero:ground[$0] }
         let extra:[Float]=[ground.isEmpty ? 0:1,tone?.id==BattleTone.original.id ? 0.88:1,0,0]
-        view.show(MeshScene(pipeline:"world",images:[self.sheet,nil,nil],textures:relief.textures,spots:relief.spots,dem:dem,columns:720,rows:360) { size,cols,rows in
-            [SIMD4(cols,rows,Float(2*p.radius/size.width),Float(2*p.radius/size.height)),focus,sheet,bounds,detail]+zip(colours,extra).map { SIMD4($0,$1) }
+        view.show(MeshScene(pipeline:"world",images:[self.sheet,nil,nil],textures:relief.textures,spots:spots,dem:dem,columns:near==nil ? 720:120,rows:near==nil ? 360:80) { size,cols,rows in
+            [SIMD4(cols,rows,Float(2*p.radius/size.width),Float(2*p.radius/size.height)),focus,sheet,bounds,detail,near ?? .zero]+zip(colours,extra).map { SIMD4($0,$1) }
         })
     }
 }

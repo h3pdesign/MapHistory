@@ -37,10 +37,10 @@ struct AtlasTV: View {
                 .mapRemote(full) { model.camera.nudge($0,$1) } select: {
                     let projection=WorldProjection(size:stage,view:model.camera.view,gain:model.gain)
                     if !model.pick(projection) {
-                        if model.camera.target.zoom>=model.camera.closest*0.99 {model.home()} else {model.camera.zoom(by:1.7)}
+                        if model.camera.target.zoom>=model.camera.closest*0.99 {model.home()} else {model.camera.zoom(by:model.camera.target.zoom>60 ? 2.5:1.7)}
                     }
                 } hold: {
-                    model.camera.zoom(by:1/1.7)
+                    model.camera.zoom(by:model.camera.target.zoom>100 ? 0.4:1/1.7)
                 } exit: {full=false}
         } dock: {
             if model.tour != nil {TourPlayer(model:model,tr:tr)}
@@ -107,12 +107,14 @@ private struct AtlasMap: View {
         let routes=model.visibleRoutes,colors=Dictionary(uniqueKeysWithValues:routes.map { ($0.id,model.color($0.id)) })
         let selected=model.selected,history = !model.discovery,groups=model.ranked.count,station=model.station
         WorldMap(camera:model.camera,chart:model.chart,opacity:model.opacity,gain:model.gain,tone:history ? .named(tone):nil) { ctx,projection in
-            let roman=model.chart.vector ? RomanAtlas.shared.map.map { RomanPainter(map:$0,detail:RomanAtlas.shared.detail,projection:projection,alpha:model.opacity) }:nil
+            let layer=model.chart.vector ? DrawnMaps.shared.layer(model.chart.id,projection,alpha:model.opacity):nil
             if projection.view.zoom>1.8,model.chart.id.isEmpty || model.chart.vector || model.opacity<0.3 {
                 let ground=history ? BattleTone.named(tone).globe:[]
+                var ctx=ctx
+                if model.chart.id=="egypt",layer != nil,let own=EgyptPainter.river(projection) {ctx.clip(to:own,options:.inverse)}
                 Rivers.draw(&ctx,projection,color:ground.isEmpty ? Color(hex:"#2f7480"):Color(red:Double(ground[3].x)*0.8,green:Double(ground[3].y)*0.8,blue:Double(ground[3].z)*0.8))
             }
-            roman?.base(&ctx)
+            layer?.base(&ctx)
             func stroke(_ legs:[Leg],_ color:Color,_ width:Double) {
                 for leg in legs {
                     let path=projection.path(leg.points)
@@ -134,19 +136,19 @@ private struct AtlasMap: View {
                 for route in routes {stroke(route.legs,colors[route.id] ?? .accent,routes.count>12 ? 2.5:3.5)}
                 if history {
                     let boxes=groups>0 ? events(&ctx,projection,selected):[]
-                    roman?.places(&ctx,boxes)
+                    layer?.places(&ctx,boxes)
                 }else {
-                    roman?.places(&ctx,[])
+                    layer?.places(&ctx,[])
                     let all=model.stations
                     stops(ctx:&ctx,projection,all.enumerated().map { ($1.stop,colors[$1.route?.id ?? ""] ?? Color(hex:"#536375"),$0==station) },names:routes.count<4 || projection.view.zoom>2)
                 }
             }
             if crosshair {drawCrosshair(&ctx,projection.size)}
         }
-        .onChange(of:model.chart.vector,initial:true) {if model.chart.vector {RomanAtlas.shared.load()}}
-        .onChange(of:model.chart.vector && model.camera.view.zoom>4,initial:true) { _,near in
+        .onChange(of:model.chart.id,initial:true) {if model.chart.vector {DrawnMaps.shared.load(model.chart.id)}}
+        .onChange(of:model.chart.vector && model.camera.view.zoom>4 ? model.chart.id:"",initial:true) { _,id in
             // The finer courses take a moment to read, so ask for them a little ahead.
-            if near {RomanAtlas.shared.refine()}
+            if !id.isEmpty {DrawnMaps.shared.refine(id)}
         }
     }
     private func mark(_ ctx:inout GraphicsContext,at p:CGPoint,size:Double,color:Color,icon:String,ring:Color?=nil) {
@@ -323,7 +325,10 @@ private struct MapSettings: View {
                         model.camera.fly(lon:15,lat:48,zoom:3)
                     }
                 }),options:Chart.all.map { ($0.id,tr($0.name)) })
-                if model.chart.vector {
+                if model.chart.id=="egypt" {
+                    Text(tr("Zoom in on Giza, Saqqara or Karnak to see the ground plans of pyramids and temples. River and lakes follow their modern course.","In Gizeh, Sakkara oder Karnak zeigt die Karte aus der Nähe die Grundrisse von Pyramiden und Tempeln. Fluss und Seen folgen dem heutigen Verlauf.")).font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
+                }
+                if model.chart.id=="rome200" {
                     Text(tr("Red dots are leading cities, red squares legionary bases and outlined squares forts. Dashed roads are conjectured.","Rote Punkte sind bedeutende Städte, rote Quadrate Legionslager und umrandete Quadrate Kastelle. Gestrichelte Straßen sind vermutet.")).font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
                 }
                 if !model.discovery {TonePicker(tr:tr)}

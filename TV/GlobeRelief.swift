@@ -17,7 +17,8 @@ final class GlobeRelief {
     /// Cover, shade, shore, sea and the shared tiles, in the order of the shader.
     @ObservationIgnored private(set) var textures:[MTLTexture?]=[]
     /// West, north and size in degrees of the tile in each slot. A size below zero marks an empty one.
-    @ObservationIgnored private(set) var spots=[SIMD4<Float>](repeating:SIMD4(0,0,-1,0),count:slots)
+    @ObservationIgnored private(set) var places=[SIMD4<Double>](repeating:SIMD4(0,0,-1,0),count:slots)
+    var spots:[SIMD4<Float>] {places.map { SIMD4<Float>($0) }}
     @ObservationIgnored private var levels:[Level]=[]
     @ObservationIgnored private var held=[String](repeating:"",count:slots)
     @ObservationIgnored private var needed:[Tile]=[]
@@ -133,7 +134,7 @@ final class GlobeRelief {
               let slot=held.firstIndex(of:"") ?? held.firstIndex(where:{ !names.contains($0) }) else {return}
         atlas.replace(region:MTLRegionMake2D(0,0,pixels.width,pixels.height),mipmapLevel:0,slice:slot,withBytes:pixels.bytes,bytesPerRow:pixels.width,bytesPerImage:0)
         held[slot]=tile.name
-        spots[slot]=SIMD4(Float(tile.west),Float(tile.north),Float(tile.size),0)
+        places[slot]=SIMD4(tile.west,tile.north,tile.size,0)
         version+=1
     }
 }
