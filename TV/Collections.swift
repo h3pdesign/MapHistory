@@ -27,12 +27,13 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil),inventions,expeditions(String?),battles,battle(String),city(String),maps(String?),research(String?),questions
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions,rulers(FamilyTrees.Start),expeditions(String?),battles,battle(String),city(String),maps(String?),research(String?),questions
 
     @MainActor @ViewBuilder var page:some View {
         switch self {
-        case .history(let area,let chart,let query,let event): AtlasTV(area:area,chart:chart,query:query,event:event)
+        case .history(let area,let chart,let query,let event,let look): AtlasTV(area:area,chart:chart,query:query,event:event,look:look)
         case .inventions: InventionsPage()
+        case .rulers(let start): FamilyTV(start:start)
         case .expeditions(let type): AtlasTV(journeys:type)
         case .battles: BattlesTV()
         case .battle(let id): if let battle=BattleInfo.all.first(where:{ $0.id==id }) {BattleTV(battle)}
@@ -66,7 +67,7 @@ struct Section: Identifiable {
         let maps=sheets.map { Entry(title:$0.1,route:.history(area:"U",chart:$0.0)) }
         return Section(id:"history",title:["History of the World","Weltgeschichte"],
                        text:["Battles, politics, nature, inventions, people and culture on a globe with a timeline.","Schlachten, Politik, Natur, Erfindungen, Menschen und Kultur auf einem Globus mit Zeitleiste."],
-                       route:.history(area:"A"),entries:[Entry(title:["All inventions","Alle Erfindungen"],route:.inventions)]+cities+regions+maps)
+                       route:.history(area:"A"),entries:[Entry(title:["Rulers and family trees","Herrscher und Stammbäume"],route:.rulers(.init())),Entry(title:["All inventions","Alle Erfindungen"],route:.inventions)]+cities+regions+maps)
     }
     @MainActor private static var expeditions:Section {
         let journeys=[Entry(title:["Cook and Forster","Cook und Forster"],route:.expeditions(nil)),Entry(title:["All expeditions","Alle Expeditionen"],route:.expeditions(""))]
@@ -94,12 +95,20 @@ struct Section: Identifiable {
     }
 }
 
+/// The open pages. Everything opens on this one path, because links and single destinations of their own get in each other's way.
+@MainActor @Observable final class Pages {
+    var path:[Destination]
+    init(_ path:[Destination]) {self.path=path}
+    func open(_ page:Destination) {path.append(page)}
+}
+
 struct CollectionHome: View {
     /// Debug builds can open an entry directly, for example with -open maps/3 or -open battles/nile.
     private static var start:[Destination] {
         #if DEBUG
         let parts=(UserDefaults.standard.string(forKey:"open") ?? "").split(separator:"/")
         if parts.first=="inventions" {return [.inventions]}
+        if parts.first=="genealogy" {return [.rulers(.init(person:UserDefaults.standard.string(forKey:"person"),throne:parts.count>1 ? String(parts[1]):nil))]}
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
             guard parts.count>1 else {return [section.route]}
             return [section.id=="battles" ? .battle(String(parts[1])):CityPlan.all.contains(String(parts[1])) ? .city(String(parts[1])):Int(parts[1]).map { section.entries[$0].route } ?? section.route]
@@ -110,7 +119,7 @@ struct CollectionHome: View {
     @AppStorage("languageDE") private var de=Lang.preferred
     @State private var credits=false
     @State private var privacy=false
-    @State private var path=CollectionHome.start
+    @State private var pages=Pages(CollectionHome.start)
     private var tr:Lang {Lang(de:de)}
     private static let sources=[
         "github.com/h3pdesign/MapHistory · README · Sources, licences and map alignment",
@@ -132,10 +141,10 @@ struct CollectionHome: View {
         "Music · The British Grenadiers: US Army Strings. US Marine Band and discs of 1910 to 1923 from the National Jukebox, Library of Congress. Old notes from the music21 corpus, sounds from MuseScore General, MIT licence. New pieces: MapHistory. Their melodies are invented and are no evidence of how a period sounded."
     ]
     var body: some View {
-        NavigationStack(path:$path) {
+        NavigationStack(path:$pages.path) {
             ScrollView {
                 VStack(alignment:.leading,spacing:44) {
-                    StartHeader(tr:tr,credits:$credits) {path.append(.history(area:"A",query:$0))}
+                    StartHeader(tr:tr,credits:$credits) {pages.open(.history(area:"A",query:$0))}
                     ForEach(Section.all) { SectionRow(section:$0,tr:tr) }.padding(.horizontal,90)
                     HStack(spacing:30) {
                         Button(tr("Privacy policy","Datenschutz")) {privacy=true}.buttonStyle(.tv).accessibilityIdentifier("privacy")
@@ -148,6 +157,7 @@ struct CollectionHome: View {
             .onAppear {Music.shared.set(.start)}
             .navigationDestination(for:Destination.self) { $0.page }
         }
+        .environment(pages)
         .sheet(isPresented:$credits) {
             ScrollView {
                 VStack(alignment:.leading,spacing:8) {
