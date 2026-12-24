@@ -23,8 +23,8 @@ INDEX,NOTES = 2048,64
 # ä history of the USA, ö Canada, l Native peoples of North America, ç Cold War.
 # ü Peloponnesian War.
 # é Knights Templar, å modern Middle East,
-# ø modern China, ê establishing of Christianity.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøê'
+# ø modern China, ê establishing of Christianity, ó Leonardo da Vinci and his time.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêó'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -364,6 +364,11 @@ for i,r in enumerate(events):
     if r[9] in passing or not 1945<=r[0]<=1991:continue
     if 'ç' not in r[2] and (r[9] in colder or r[3]!='x' and '9' not in r[2] and '2' not in r[2] and cold.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'ç',*r[3:])
+# Leonardo da Vinci and his time: Italy from 1452 to 1519, the artists, scholars and wars around him, and the events that name him.
+def in_italy(x,y):return 6.6<=x<=13.9 and 36.5<=y<=46.6 or 13.9<x<=18.6 and 36.5<=y<=42.4 or 8<=x<=10 and 38.8<=y<=43.1
+for i,r in enumerate(events):
+    if 'ó' not in r[2] and 1452<=r[0]<=1519 and ('Leonardo da Vinci' in r[9]+' '+r[11] or r[3]!='x' and '9' not in r[2] and in_italy(r[5],r[6])):
+        events[i]=(*r[:2],r[2]+'ó',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
