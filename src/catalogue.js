@@ -62,7 +62,7 @@ export function catalogue(openRoute,showRoutes){
     area.replaceChildren(new Option(text('All regions','Alle Regionen'),'-1'),...regions.map(([en,de],i)=>new Option(text(en,de),i)))
     area.value=a
     area.setAttribute('aria-label',text('Region of stop','Region der Station'))
-    mode.replaceChildren(...[['','All types','Alle Arten'],['sea','Sea','Seefahrt'],['river','River','Fluss'],['land','Land','Landweg'],['polar','Polar','Polarreise']].map(([key,en,de])=>new Option(text(en,de),key)))
+    mode.replaceChildren(...[['','All types','Alle Arten'],['sea','Sea','Seefahrt'],['river','River','Fluss'],['land','Land','Landweg'],['polar','Polar','Polarreise'],['air','Air','Luftfahrt']].map(([key,en,de])=>new Option(text(en,de),key)))
     mode.value=m
     mode.setAttribute('aria-label',text('Journey type','Reiseart'))
     map.textContent=text('Show on map','Auf Karte zeigen')

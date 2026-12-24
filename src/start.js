@@ -21,7 +21,7 @@ const sections=()=>[
   {id:'expeditions',name:'Discovering the World',
     text:t('Voyages by sea, river, land and ice. Follow a journey stop by stop or compare several.','Reisen über See, Flüsse, Land und Eis. Folgen Sie einer Reise von Station zu Station oder vergleichen Sie mehrere.'),
     groups:[[t('Journeys','Reisen'),[[t('Cook and Forster','Cook und Forster'),''],[t('Viking voyages','Fahrten der Wikinger'),'?list&q=viking'],[t('Search all expeditions','Alle Expeditionen durchsuchen'),'?list']]],
-      [t('By type','Nach Art'),[['sea','Sea','Seefahrt'],['river','River','Fluss'],['land','Land','Landweg'],['polar','Polar','Polarreise']].map(([mode,en,de])=>[t(en,de),'?list='+mode])]]},
+      [t('By type','Nach Art'),[['sea','Sea','Seefahrt'],['river','River','Fluss'],['land','Land','Landweg'],['polar','Polar','Polarreise'],['air','Air','Luftfahrt']].map(([mode,en,de])=>[t(en,de),'?list='+mode])]]},
   {id:'battles',name:t('Napoleonic Battles','Napoleonische Schlachten'),
     text:t('Printed plans and real terrain, animated phase by phase.','Gedruckte Pläne und echtes Gelände, Phase für Phase animiert.'),
     groups:[['',battles.map(b=>[`<b>${b.year}</b> `+b.name[language==='de'?1:0],'#'+b.id])]]},

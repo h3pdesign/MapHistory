@@ -21,6 +21,11 @@ test('a later map of the same area leaves only the routes of the earlier one',()
   assert.equal(found.ww1.whole,false)
   assert.ok(at(1770,1812).revolution.whole)
 })
+test('a polar map lies over the others and replaces none',()=>{
+  const found=at(1930,2020)
+  assert.ok(found.arctic.whole&&found.antarctica.whole)
+  assert.ok(at(1900,1950).ww2.whole&&at(1900,1950).arctic.whole)
+})
 test('a map without a span or box still appears',()=>{
   const map={id:'new',year:1600}
   assert.deepEqual(spanOf(map),[1600,1699])

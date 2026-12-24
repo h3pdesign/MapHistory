@@ -13,8 +13,8 @@ INDEX,NOTES = 2048,64
 # Napoleonic wars, American War of Independence, First and Second World War,
 # Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
 # Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
-# Seven Years' War, Denmark. 6, 8 and 9 are free.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689'
+# Seven Years' War, Denmark. 6, 8 and 9 are free. Small letters: Arctic and Antarctica.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689as'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -64,6 +64,8 @@ def regions(x,y,year,key):
         I=-82<=x<=-62 and -36<=y<=2.5,
         P=-560<=year<=-30 and (26<=x<=80 and 22<=y<=43 or -500<=year<=-478 and x>=22 and 37<=y<=41.5
             or -360<=year<=-336 and key in 'Pella Aigai Chaeronea'.split() or -335<=year<=-30 and 20<=x<26 and 21<=y<=42),
+        a=y>=66,
+        s=y<=-60 or y<=-53 and -50<=x<=-20,
         D=500<=year<=1500 and -25<=x<=60 and 34.5<=y<=72 and not africa and not asia)
     return ''.join(k for k,inside in tests.items() if inside)
 
@@ -105,12 +107,15 @@ for line in lines('chronology*.txt'):
     events.append((year,int(when.startswith('~')),''.join(k for k in AREAS if k in groups),kind[0].lower(),level,*places[key],*text,url,credit,trip,None))
 # Each expedition starts at its first stop and keeps its route ID for the globe.
 trips=set()
+ARCTIC='pytheas viking-ottar viking-erik vinland frobisher barentsz hudson dezhnev bering franklin rae greenland gjoa willoughby baffin parry ross-boothia mcclure payer nares vega jeannette greely fram sverdrup toll vilkitsky maud st-roch norge nautilus'.split()
+ANTARCTIC='resolution mawson bellingshausen weddell biscoe durville wilkes ross-antarctic belgica borchgrevink scott-discovery drygalski nordenskjold scotia charcot charcot-2 nimrod shirase filchner ross-sea'.split()
 with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?mode=ro',uri=True) as archive:
     for key,year,dates,people,en,de,url,x,y,place,ort,note,detail in archive.execute("""
         SELECT id,start_year,dates,people,title_en,title_de,expeditions.source,longitude,latitude,name_en,name_de,description_en,description_de
         FROM expeditions JOIN stops ON expedition_id=id AND sequence=1"""):
         trips.add(key)
         groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'H'*(key in ('hanno','necho','colaeus','pytheas'))+'Z'*(key=='cortes')+'I'*(key=='pizarro')+'1'*(key=='shackleton')+'F'*(key in ('battuta','bruce','park','livingstone'))\
+            +'a'*(key in ARCTIC)+'s'*(key in ANTARCTIC)\
             +'K'*(key in ('changchun','carpini','rubruck','polo','sauma','polo-return','battuta-steppe'))
         events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
 # The Napoleonic map covers Europe and the campaign in Egypt and Syria.
