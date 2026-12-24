@@ -1,0 +1,51 @@
+# Troy I to IX and its bay. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape | notes
+origin 26.2387,39.9545,2
+h|0||-1701|?|Bay of Troy|Bucht von Troja|sea:+poly:26.1895,40.0045 26.2000,40.0095 26.2130,40.0068 26.2290,40.0037 26.2350,39.9995 26.2330,39.9950 26.2285,39.9900 26.2275,39.9840 26.2280,39.9760 26.2350,39.9690 26.2470,39.9655 26.2490,39.9625 26.2420,39.9608 26.2360,39.9596 26.2335,39.9565 26.2290,39.9510 26.2230,39.9460 26.2190,39.9400 26.2130,39.9360 26.2020,39.9365 26.1930,39.9430 26.1890,39.9520 26.1925,39.9620 26.1955,39.9720 26.1968,39.9790 26.1935,39.9880 26.1895,39.9970|Boreholes show that the sea once reached far south of the hill. The rivers filled the bay, and the shore of each period is an estimate.|Bohrungen zeigen, dass das Meer einst bis weit südlich des Hügels reichte. Die Flüsse füllten die Bucht, das Ufer jeder Zeit ist geschätzt.
+h|0|-1700|-701|?|Bay of Troy|Bucht von Troja|sea:+poly:26.1895,40.0045 26.2000,40.0095 26.2130,40.0068 26.2290,40.0037 26.2350,39.9995 26.2330,39.9950 26.2285,39.9900 26.2275,39.9840 26.2280,39.9760 26.2330,39.9700 26.2400,39.9660 26.2350,39.9620 26.2310,39.9580 26.2260,39.9530 26.2200,39.9490 26.2120,39.9460 26.2030,39.9465 26.1940,39.9500 26.1905,39.9560 26.1925,39.9620 26.1955,39.9720 26.1968,39.9790 26.1935,39.9880 26.1895,39.9970|How deep the bay still was in the time of Troy VI and VII is debated. Another view puts its end two kilometres or more further north.|Wie weit die Bucht zur Zeit von Troja VI und VII noch reichte, ist umstritten. Nach anderer Ansicht endete sie zwei Kilometer oder mehr weiter nördlich.
+h|0|-700||?|Bay|Bucht|sea:+poly:26.1895,40.0045 26.2000,40.0095 26.2130,40.0068 26.2290,40.0037 26.2350,39.9995 26.2330,39.9950 26.2285,39.9900 26.2270,39.9850 26.2230,39.9810 26.2160,39.9785 26.2080,39.9785 26.2010,39.9810 26.1955,39.9850 26.1925,39.9900 26.1895,39.9970|Strabo's distances put the shore about 3 kilometres from Ilion. Since then the rivers have filled the rest.|Nach Strabons Angaben lag das Ufer rund 3 Kilometer von Ilion entfernt. Seither haben die Flüsse auch den Rest gefüllt.
+h|1|-1700|-701|?|Scamander|Skamander|line:26.2130,39.9350 26.2110,39.9400 26.2095,39.9462
+h|1|-700||?|Scamander|Skamander|line:26.2130,39.9350 26.2090,39.9430 26.2070,39.9520 26.2080,39.9620 26.2050,39.9700 26.2070,39.9786
+h|1|-700||?|Simoeis||line:26.2700,39.9660 26.2550,39.9620 26.2430,39.9635 26.2330,39.9680 26.2240,39.9730 26.2170,39.9786
+# Ground of each phase
+g|9|-2950|-2351|?|-||round:26.23775,39.95770 26.23805,39.95810 26.23855,39.95812 26.23890,39.95780 26.23880,39.95740 26.23830,39.95728 26.23790,39.95738
+g|9|-2350|-2251|~|-||round:26.23760,39.95765 26.23785,39.95815 26.23840,39.95825 26.23900,39.95800 26.23915,39.95755 26.23870,39.95720 26.23810,39.95715 26.23772,39.95730
+g|9|-2250|-1701|?|-||round:26.23740,39.95765 26.23780,39.95820 26.23850,39.95830 26.23925,39.95805 26.23940,39.95750 26.23880,39.95708 26.23800,39.95702 26.23750,39.95722
+g|9|-1700|-951|?|-||round:26.2366,39.9578 26.2376,39.9583 26.2392,39.9583 26.2406,39.9575 26.2422,39.9566 26.2430,39.9553 26.2424,39.9540 26.2405,39.9534 26.2385,39.9532 26.2365,39.9535 26.2350,39.9546 26.2352,39.9562
+g|9|-950|-701|?|-||round:26.23740,39.95765 26.23780,39.95820 26.23850,39.95830 26.23925,39.95805 26.23940,39.95750 26.23880,39.95708 26.23800,39.95702 26.23750,39.95722
+g|9|-700|-331|?|-||round:26.2366,39.9578 26.2376,39.9583 26.2392,39.9583 26.2404,39.9577 26.2408,39.9562 26.2390,39.9553 26.2368,39.9557
+g|9|-330||?|-||round:26.2350,39.9572 26.2372,39.9586 26.2400,39.9590 26.2440,39.9582 26.2475,39.9570 26.2482,39.9545 26.2470,39.9522 26.2430,39.9510 26.2385,39.9507 26.2350,39.9516 26.2336,39.9540
+# Walls and gates
+w|0|-2950|-2351|?|Wall of Troy I|Mauer von Troja I|round:26.23775,39.95770 26.23805,39.95810 26.23855,39.95812 26.23890,39.95780 26.23880,39.95740 26.23830,39.95728 26.23790,39.95738
+x|1|-2950|-2351|~|South gate of Troy I|Südtor von Troja I|l:26.23830,39.95737
+w|0|-2350|-2251|~|Wall of Troy II|Mauer von Troja II|round:26.23760,39.95765 26.23785,39.95815 26.23840,39.95825 26.23900,39.95800 26.23915,39.95755 26.23870,39.95720 26.23810,39.95715 26.23772,39.95730
+x|0|-2350|-2251||Ramp and south-west gate|Rampe und Südwesttor|at:26.23792,39.95737|Next to it Schliemann found the gold he called the Treasure of Priam. It is about a thousand years older than any Trojan War.|Daneben fand Schliemann das Gold, das er Schatz des Priamos nannte. Es ist rund tausend Jahre älter als jeder Trojanische Krieg.
+x|1|-2350|-2251|~|South-east gate|Südosttor|l:26.23878,39.95732
+b|0|-2350|-2251|?|Great hall (megaron)|Große Halle (Megaron)|rect:26.23845,39.95770,35,14,145
+w|0|-1700|-951|~|Citadel wall of Troy VI|Burgmauer von Troja VI|line:26.23940,39.95800 26.23965,39.95765 26.23950,39.95735 26.23930,39.95705 26.23912,39.95682+line:26.23902,39.95678 26.23870,39.95684 26.23830,39.95690 26.23785,39.95702 26.23757,39.95715|About 540 metres round. The southern two thirds are preserved. Troy VI fell around 1300 BCE, probably in an earthquake.|Rund 540 Meter Umfang, die südlichen zwei Drittel sind erhalten. Troja VI ging um 1300 v. Chr. unter, wahrscheinlich durch ein Erdbeben.
+w|9|-1700|-951|?|-||line:26.23757,39.95715 26.23738,39.95738 26.23740,39.95770 26.23770,39.95803 26.23830,39.95822 26.23890,39.95820 26.23940,39.95800
+x|0|-1700|-951||South gate|Südtor|l:26.23907,39.95679
+x|0|-1700|-1151||East gate|Osttor|l:26.23968,39.95755
+x|1|-1700|-951||North-east bastion|Nordostbastion|at:26.23946,39.95797
+x|1|-1700|-951||East tower|Ostturm|osm:East Tower
+x|1|-1700|-951|~|West gate|Westtor|l:26.23752,39.95710
+b|2|-1700|-1301||House VI M|Haus VI M|at:26.23790,39.95709
+x|0|-1300|-1180|~|Crowded houses of Troy VIIa|Dichte Häuser von Troja VIIa|l:26.23925,39.95745|Troy VIIa burned around 1180 BCE. Many link this to Homer's war, but no find names the attackers, and it is debated whether the war took place at all.|Troja VIIa brannte um 1180 v. Chr. Viele verbinden das mit Homers Krieg, doch kein Fund nennt die Angreifer, und ob es den Krieg gab, ist umstritten.
+j|0|-1700|-951||Lower town|Unterstadt|l:26.23880,39.95530|Estimates range from 25 to 35 hectares. Critics hold that Troy was much smaller and no large city.|Geschätzt werden 25 bis 35 Hektar. Kritiker halten Troja für viel kleiner und nicht für eine große Stadt.
+d|0|-1500|-1180|~|Ditch|Graben|line:26.2352,39.9543 26.2364,39.9533 26.2384,39.95295+line:26.2386,39.95295 26.2406,39.9531 26.2424,39.9537|Cut into the rock about 400 metres south of the citadel, up to 4 metres wide, with a gap for a gate. Most see it as a defence, critics as a quarry or a water channel.|Etwa 400 Meter südlich der Burg in den Fels gehauen, bis zu 4 Meter breit, mit einer Lücke für ein Tor. Die meisten sehen darin eine Befestigung, Kritiker einen Steinbruch oder Wasserkanal.
+d|1|-1300|-1180|?|Outer ditch|Äußerer Graben|line:26.2347,39.9535 26.2362,39.9524 26.2385,39.9520 26.2410,39.9522 26.2430,39.9529
+x|1|-1500|-1180|~|Gate of the lower town|Tor der Unterstadt|l:26.23850,39.95310
+h|1|-2950|||Spring cave|Quellhöhle|l:26.23612,39.95574
+# Ilion
+z||||||-|poly:26.2360,39.9560 26.2360,39.9583 26.2399,39.9584 26.2399,39.9560
+t|0|-700|-301|?|Shrine of Athena|Heiligtum der Athena|l:26.23905,39.95785
+t|0|-300|500|~|Temple of Athena|Athenatempel|temple:26.23915,39.95790,36,16,100
+x|1|-230|500|?|Court of Athena|Hof der Athena|court:26.23905,39.95780,90,80,100,8
+t|1|-700|500|~|West sanctuary|Westheiligtum|l:26.23740,39.95700
+s|0|-300|500|?|Great theatre|Großes Theater|theatre:26.24045,39.95865,90,0
+x|1|-100|500|~|Council house|Rathaus (Bouleuterion)|rect:26.23915,39.95705,27,20,100
+s|1|1|500||Odeon||osm:Odeon
+m|1|100|500|~|Baths|Thermen|l:26.23830,39.95640
+a|1|-300|500|?|Agora||rect:26.23990,39.95690,60,55,100
+w|0|-280|500|?|City wall of Ilion|Stadtmauer von Ilion|round:26.2350,39.9572 26.2372,39.9586 26.2400,39.9590 26.2440,39.9582 26.2475,39.9570 26.2482,39.9545 26.2470,39.9522 26.2430,39.9510 26.2385,39.9507 26.2350,39.9516 26.2336,39.9540
+r|2|-280|500|?|-||grid:60,110

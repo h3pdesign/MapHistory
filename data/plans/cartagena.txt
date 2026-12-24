@@ -1,0 +1,43 @@
+# Cartagena from the Barcid capital to today. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape | notes
+g|9|-228|400|~|-||poly:-0.9876,37.6042 -0.9845,37.6048 -0.9815,37.6052 -0.9790,37.6054 -0.9774,37.6047 -0.9769,37.6035 -0.9768,37.6017 -0.9778,37.6001 -0.9795,37.5991 -0.9830,37.5988 -0.9853,37.5989 -0.9864,37.6000 -0.9870,37.6020
+g|9|401|625|~|-||poly:-0.9868,37.6018 -0.9845,37.6022 -0.9825,37.6015 -0.9808,37.6003 -0.9810,37.5991 -0.9830,37.5988 -0.9853,37.5989 -0.9864,37.6000
+g|9|626|1503|?|-||poly:-0.9853,37.6004 -0.9835,37.6010 -0.9815,37.6006 -0.9810,37.5992 -0.9830,37.5988 -0.9853,37.5989
+g|9|1504|1899|~|-||poly:-0.9882,37.6040 -0.9845,37.6048 -0.9815,37.6052 -0.9790,37.6054 -0.9774,37.6047 -0.9769,37.6035 -0.9768,37.6017 -0.9778,37.6001 -0.9795,37.5991 -0.9830,37.5987 -0.9860,37.5985 -0.9873,37.6000 -0.9887,37.6025
+g|9|1900|||-||built:cartagena_building,30
+h|0||1730|~|Mediterranean Sea|Mittelmeer|sea:+poly:-0.9960,37.5975 -0.9950,37.6010 -0.9925,37.6035 -0.9893,37.6035 -0.9880,37.6018 -0.9872,37.5998 -0.9860,37.5985 -0.9830,37.5985 -0.9793,37.5987 -0.9773,37.5997 -0.9763,37.6008 -0.9752,37.6003 -0.9745,37.5985 -0.9745,37.5960 -0.9800,37.5940 -0.9900,37.5945
+h|0|1731|||Mediterranean Sea|Mittelmeer|sea:
+h|0|-228|1730|?|Harbour|Hafen|l:-0.99120,37.60000
+h|0|-228|600|?|Lagoon|Lagune|poly:-0.9893,37.6052 -0.9850,37.6055 -0.9815,37.6058 -0.9790,37.6061 -0.9773,37.6058 -0.9760,37.6075 -0.9758,37.6110 -0.9775,37.6150 -0.9820,37.6185 -0.9890,37.6195 -0.9960,37.6170 -0.9990,37.6120 -0.9980,37.6075 -0.9945,37.6055|In 209 BCE Scipio's men waded through it and climbed the undefended wall, writes Polybius. How the water fell so low is disputed. The shore is known only roughly.|209 v. Chr. wateten Scipios Männer hindurch und erstiegen die unbewachte Mauer, schreibt Polybios. Warum das Wasser so tief stand, ist umstritten. Das Ufer ist nur ungefähr bekannt.
+h|0|601|1890|?|Almarjal marsh|Sumpf Almarjal|poly:-0.9880,37.6070 -0.9820,37.6072 -0.9780,37.6085 -0.9780,37.6115 -0.9810,37.6145 -0.9870,37.6155 -0.9940,37.6135 -0.9955,37.6095 -0.9930,37.6072
+h|2|-150|400|?|Channel from lagoon to harbour|Kanal von der Lagune zum Hafen|way:-0.9905,37.6054 -0.9900,37.6034,20
+x|2|-150|400|?|Bridge|Brücke|way:-0.9893,37.6043 -0.9912,37.6046,8
+j|0|-228|625||Citadel hill (Molinete)|Burghügel (Molinete)|l:-0.98520,37.60330
+j|0|-228|625||Hill of Aesculapius (Concepción)|Hügel des Aesculapius (Concepción)|l:-0.98200,37.60030
+j|1|-228|625||Hill of Aletes (San José)|Hügel des Aletes (San José)|l:-0.97880,37.60480
+j|1|-228|625||Hill of Vulcan (Despeñaperros)|Hügel des Vulcanus (Despeñaperros)|l:-0.97760,37.60150
+j|1|-228|625||Hill of Saturn (Monte Sacro)|Hügel des Saturn (Monte Sacro)|l:-0.98230,37.60440
+w|0|-228|400|~|City wall|Stadtmauer|line:-0.9876,37.6042 -0.9845,37.6048 -0.9815,37.6052 -0.9790,37.6054 -0.9774,37.6047 -0.9769,37.6035 -0.9768,37.6017 -0.9778,37.6001 -0.9795,37.5991 -0.9830,37.5988 -0.9853,37.5989 -0.9864,37.6000 -0.9870,37.6020 -0.9876,37.6042|Polybius gives a circuit of about 20 stades, some 3.6 kilometres. Only a piece at the hill of San José is excavated.|Polybios nennt einen Umfang von etwa 20 Stadien, rund 3,6 Kilometern. Ausgegraben ist nur ein Stück am Hügel San José.
+w|0|-228|400||Punic wall|Punische Mauer|line:-0.97872,37.60385 -0.97858,37.60434
+x|1|-228|400|~|Gate to the isthmus|Tor zur Landenge|l:-0.97790,37.60365|Here Scipio's first attack failed in 209 BCE.|Hier scheiterte 209 v. Chr. Scipios erster Angriff.
+b|0|-228|-209|?|Palace of Hasdrubal|Palast des Hasdrubal|l:-0.98570,37.60300|Polybius places a palace on the western hill. No remains have been identified.|Polybios nennt einen Palast auf dem westlichen Hügel. Reste sind nicht nachgewiesen.
+t|1|-228|400|?|Temple of Aesculapius|Tempel des Aesculapius|l:-0.98250,37.60000
+r|1|-228||~|Street to the harbour|Straße zum Hafen|road:Calle del Duque+road:Calle Cuatro Santos
+r|0|-40|600|~|Decumanus maximus||line:-0.9779,37.6036 -0.97950,37.60330 -0.98127,37.60304 -0.98330,37.60255 -0.98580,37.60222 -0.98730,37.60205
+r|2|-40|600|~|Cardo||line:-0.98430,37.60420 -0.98330,37.60255 -0.98260,37.60130
+x|0|-40|400||Molinete quarter (forum, baths, sanctuary of Isis)|Viertel am Molinete (Forum, Thermen, Isis-Heiligtum)|poly:-0.986342,37.603280 -0.986305,37.603244 -0.986425,37.603246 -0.986420,37.603113 -0.986482,37.602877 -0.986538,37.602732 -0.986447,37.602632 -0.986430,37.602591 -0.986276,37.602627 -0.986155,37.602543 -0.986124,37.602578 -0.986063,37.602702 -0.985976,37.602767 -0.985853,37.602820 -0.985320,37.602865 -0.985218,37.602891 -0.985127,37.602878 -0.984842,37.603010 -0.984781,37.603063 -0.984757,37.603120 -0.984776,37.603235 -0.985409,37.603260 -0.985421,37.603274 -0.985464,37.603280 -0.985487,37.603270 -0.985501,37.603235 -0.986229,37.603278 -0.986233,37.603305 -0.986255,37.603329 -0.986286,37.603334 -0.986323,37.603325 -0.986336,37.603306
+a|0|-20|400|~|Forum||rect:-0.98420,37.60245,95,50,75
+x|1|1|400||Augusteum||poly:-0.983091,37.602181 -0.982860,37.601923 -0.982999,37.601841 -0.983091,37.601934 -0.983153,37.602022 -0.983202,37.602103
+s|0|-5|450||Theatre|Theater|poly:-0.984286,37.599131 -0.984279,37.599173 -0.984290,37.599192 -0.984326,37.599237 -0.984351,37.599227 -0.984355,37.599245 -0.984444,37.599350 -0.984484,37.599409 -0.984466,37.599418 -0.984533,37.599524 -0.984558,37.599532 -0.984580,37.599518 -0.984762,37.599732 -0.984605,37.599829 -0.984571,37.599796 -0.984550,37.599832 -0.984599,37.599890 -0.984538,37.599927 -0.984143,37.600132 -0.983935,37.599875 -0.983819,37.599745 -0.983690,37.599814 -0.983638,37.599713 -0.983617,37.599729 -0.983578,37.599520 -0.983677,37.599368 -0.983706,37.599378 -0.983791,37.599269 -0.983867,37.599205 -0.983901,37.599186 -0.983966,37.599155 -0.984069,37.599125 -0.984221,37.599119|Opened between 5 and 1 BCE. A market and later Byzantine houses covered it.|Zwischen 5 und 1 v. Chr. eröffnet. Ein Markt und später byzantinische Häuser bedeckten es.
+s|0|70|400|~|Amphitheatre|Amphitheater|oval:-0.98016,37.60063,95,82,30,55,42|It lies under the bullring of 1854.|Es liegt unter der Stierkampfarena von 1854.
+b|1|-50|300||House of Fortuna|Haus der Fortuna|l:-0.98211,37.60221
+m|1|50|400|~|Baths|Thermen|l:-0.98500,37.60180
+n|1|-50|||Torre Ciega (tomb)|Torre Ciega (Grabbau)|osm:Torre Ciega
+w|1|589|625|~|Byzantine wall|Byzantinische Mauer|line:-0.9851,37.6000 -0.9843,37.6004 -0.9834,37.6003
+f|0|1280|||Concepción Castle|Burg Concepción|osm:Castillo de la Concepción
+t|0|1280|||Cathedral of Santa María|Kathedrale Santa María|osm:Catedral de Santa María
+w|1|1541|1770|~|Wall of Philip II|Mauer Philipps II.|walls:Muralla del Deán
+w|0|1770|||Wall of Charles III|Mauer Karls III.|walls:Muralla de Carlos III
+x|0|1782|||Naval arsenal|Marinearsenal|osm:Arsenal de Cartagena
+s|1|1854||~|Bullring|Stierkampfarena|circle:-0.98016,37.60063,76,44
+z||-228|600|||-|poly:-0.986342,37.603280 -0.986305,37.603244 -0.986425,37.603246 -0.986420,37.603113 -0.986482,37.602877 -0.986538,37.602732 -0.986447,37.602632 -0.986430,37.602591 -0.986276,37.602627 -0.986155,37.602543 -0.986124,37.602578 -0.986063,37.602702 -0.985976,37.602767 -0.985853,37.602820 -0.985320,37.602865 -0.985218,37.602891 -0.985127,37.602878 -0.984842,37.603010 -0.984781,37.603063 -0.984757,37.603120 -0.984776,37.603235 -0.985409,37.603260 -0.985421,37.603274 -0.985464,37.603280 -0.985487,37.603270 -0.985501,37.603235 -0.986229,37.603278 -0.986233,37.603305 -0.986255,37.603329 -0.986286,37.603334 -0.986323,37.603325 -0.986336,37.603306

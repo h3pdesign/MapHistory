@@ -1,0 +1,22 @@
+# Ur. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Outlines of excavated buildings from OpenStreetMap. City wall and harbours are placed by hand after Woolley's description.
+g|9|-3800|-400|?|-||oval:46.1062,30.9599,1150,720,140
+w|0|-2100|-1740|?|City wall|Stadtmauer|oval:46.1062,30.9599,1150,720,140,1100,670
+h|1|-2100|-400|?|North harbour|Nordhafen|poly:46.1049,30.9652 46.1064,30.9650 46.1069,30.9640 46.1054,30.9642
+h|1|-2100|-400|?|West harbour|Westhafen|poly:46.1000,30.9606 46.1010,30.9614 46.1022,30.9600 46.1012,30.9592
+j|0|-2100|-400||Sacred precinct of Nanna|Heiliger Bezirk des Nanna|poly:46.106473,30.961271 46.105419,30.960266 46.101755,30.962614 46.103750,30.964399 46.106797,30.961549
+t|0|-2100|||Ziggurat of Ur-Nammu|Zikkurat des Ur-Nammu|at:46.10313,30.96279
+a|1|-2100|-400|~|Court of Nanna|Hof des Nanna|rect:46.10385,30.96322,66,44,57
+t|1|-2050|-400||Giparu, house of the high priestess|Giparu, Haus der Hohepriesterin|at:46.10372,30.96195
+t|1|-2050|-400||Enunmah, storehouse of the god|Enunmah, Schatzhaus des Gottes|at:46.10445,30.96282
+x|2|-2040|-400|~|Edublalmah, gate and court of law|Edublalmah, Tor und Gerichtshalle|at:46.10411,30.96245
+b|1|-2090|-400|~|Ehursag, building of Shulgi|Ehursag, Bau des Schulgi|at:46.10505,30.96177
+t|2|-2090|-1740|?|Temple of Nimintabba|Tempel der Nimintabba|at:46.10475,30.96110
+n|0|-2600|-2000|~|Royal cemetery|Königsfriedhof|at:46.10616,30.96141
+n|1|-2050|-1740|~|Tombs of the kings of the Third Dynasty|Gräber der Könige der Dritten Dynastie|at:46.10570,30.96070
+j|1|-2000|-1740||Houses of Old Babylonian times|Häuser der altbabylonischen Zeit|l:46.10745,30.95930
+x|1|-1900|-1740|~|House of Ea-nasir, the copper merchant|Haus des Kupferhändlers Ea-nasir|at:46.10727,30.95982
+z|9|-2000|-1740||||poly:46.1066,30.9606 46.1082,30.9606 46.1082,30.9591 46.1066,30.9591
+b|1|-550|-400|?|Palace of the daughter of Nabonidus|Palast der Tochter Nabonids|rect:46.10520,30.96395,95,50,57
+w|2|-600|-400|?|Precinct wall of Nebuchadnezzar|Bezirksmauer Nebukadnezars|line:46.10210,30.96290 46.10390,30.96430 46.10700,30.96180 46.10520,30.96040 46.10210,30.96290

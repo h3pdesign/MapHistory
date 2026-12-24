@@ -1,6 +1,7 @@
 import {areaGroups,areas,closest,covering,related} from './maps.js'
 import {placeCard} from './placeCard.js'
 import {routeCard,spanText} from './routeCard.js'
+import {yearShown} from './plans.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
 import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Route,ArrowRight,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
@@ -222,6 +223,11 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     },note,line)
     aboutTown()
   }
+  function openPlan(plan){
+    closeCard()
+    if(yearShown(plan,span())===null)setYears(...plan.span)
+    camera(...plan.view)
+  }
   // Routes of the map near a tap: one opens at once, several as a list. No route closes the card of the last.
   function openRoutes(found,current=found.length===1?found[0]:null){
     if(!found.length){
@@ -235,7 +241,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     card.onpointerdown=stop
     card.style.setProperty('--tone',(current||found[0]).about.colour)
     const name=({about})=>t(...about.names),when=({about:{dates,years}})=>dates?t(...dates):years?spanText(years):''
-    placeCard(card,found,current,item=>when(item)+' · '+name(item),item=>openRoutes(found,item),(section,{about,theme})=>about.place?townCard(section,{about}):routeCard(section,{about,theme},{
+    placeCard(card,found,current,item=>when(item)+' · '+name(item),item=>openRoutes(found,item),(section,{about,theme})=>about.place?townCard(section,{about},openPlan):routeCard(section,{about,theme},{
       events:records,row:line,details:routes.details,
       choose:row=>{stop();choose(row,[row],false)},
       follow:id=>{stop();routes.play(id)},open:id=>{stop();routes.open(id)},
@@ -793,13 +799,14 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     labels()
     if(visible){list();heading();paintLanes();if(selected)choose(selected,group,false);else{if(listed)showCard(listed);if(routed)openRoutes(routed.found,routed.current);draw()}}
   })
+  // Limits the timeline to these years, or shows all of them. Returns the visible years.
+  function setYears(lo,hi){
+    stop()
+    preset=false
+    range=lo&&scope.length?[Math.max(lo,Math.min(hi,extent()[0])),Math.min(hi,Math.max(lo,extent()[1]))]:null
+    slice()
+    return span()
+  }
   return {render,home,years:span,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
-    // Limits the timeline to these years, or shows all of them. Returns the visible years.
-    setYears(lo,hi){
-      stop()
-      preset=false
-      range=lo&&scope.length?[Math.max(lo,Math.min(hi,extent()[0])),Math.min(hi,Math.max(lo,extent()[1]))]:null
-      slice()
-      return span()
-    },open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;version++;closeCard()}}
+    setYears,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;version++;closeCard()}}
 }

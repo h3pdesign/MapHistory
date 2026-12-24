@@ -15,7 +15,7 @@ MigLondon -0.086 51.512 Londinium · London
 MigBraga -8.43 41.55 Bracara · Braga
 MigBaetica -5.99 37.39 Hispalis · Seville~Hispalis · Sevilla
 MigBaeticaPlain -5 37.6 Baetica (approximate)~Baetica (ungefähr)
-MigCartagena -0.98 37.6 Carthago Nova · Cartagena
+MigCartagena -0.984 37.6022 Carthago Nova · Cartagena
 MigCambrai 3.235 50.176 Cambrai
 MigAttila 20.4 46.4 Plain east of the Tisza (approximate)~Ebene östlich der Theiß (ungefähr)
 MigMerida -6.34 38.92 Emerita · Mérida

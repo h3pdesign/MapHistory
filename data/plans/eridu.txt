@@ -1,0 +1,16 @@
+# Eridu. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# The mounds follow the tracks and outlines in OpenStreetMap; sizes after Safar, Mustafa and Lloyd. Buildings are placed by hand.
+g|9|-5400|-1740|~|-||round:45.9928,30.8182 45.9943,30.8200 45.9966,30.8205 45.9984,30.8199 46.0000,30.8172 46.0001,30.8156 45.9986,30.8137 45.9969,30.8132 45.9940,30.8144 45.9925,30.8160
+g|9|-2900|-2300|~|-||poly:45.9945,30.8266 45.9954,30.8266 45.9957,30.8257 45.9951,30.8254 45.9944,30.8251 45.9941,30.8259
+j|0|-5400|-1740||Main mound, Abu Shahrain|Haupthügel, Abu Schahrain|l:45.99690,30.81860
+j|1|-2900|-2300||North mound|Nordhügel|l:45.99490,30.82690
+t|0|-2100||~|Ziggurat of Enki, begun by Ur-Nammu|Zikkurat des Enki, begonnen von Ur-Nammu|rect:45.99610,30.81670,61.8,46.5,45
+x|2|-2100||~|Stairs of the ziggurat|Treppen der Zikkurat|rect:45.99636,30.81647,26,8,135
+t|1|-5400|-4500|?|First shrine|Erster Schrein|rect:45.99588,30.81645,5,4,45
+t|0|-4500|-3800|?|Temple of the Ubaid period|Tempel der Obed-Zeit|temple:45.99588,30.81645,24,13,45
+t|1|-3800|-2900|?|Temple of the Uruk period|Tempel der Uruk-Zeit|rect:45.99600,30.81660,45,35,45
+w|1|-2100||?|Wall of the sacred precinct|Mauer des heiligen Bezirks|line:45.99610,30.81845 45.99820,30.81670 45.99610,30.81495 45.99400,30.81670 45.99610,30.81845
+n|1|-4500|-3800|?|Cemetery of the Ubaid period|Friedhof der Obed-Zeit|rect:45.99470,30.81560,60,45,45
+b|0|-2900|-2300|?|Early Dynastic palace|Frühdynastischer Palast|rect:45.99475,30.82590,65,45,0
+b|1|-2900|-2300|?|Second building of the palace|Zweiter Palastbau|rect:45.99525,30.82590,65,40,0
