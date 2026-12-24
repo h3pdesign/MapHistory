@@ -1,0 +1,69 @@
+JpAshio 139.448 36.633 Ashio
+JpAsuka 135.820 34.479 Asuka
+JpBoNoTsu 130.217 31.270 Bō-no-tsu
+JpDaisenKofun 135.488 34.564 Sakai, Daisen Kofun
+JpDazaifuTenmangu 130.535 33.521 Dazaifu
+JpFortAkita 140.080 39.740 Fort Akita~Festung Akita
+JpFortIsawa 141.137 39.183 Fort Isawa~Festung Isawa
+JpFortTaga 140.988 38.307 Fort Taga~Festung Taga
+JpFujiwaraKyo 135.807 34.502 Fujiwara-kyō
+JpFukushimaPlant 141.033 37.421 Fukushima Daiichi
+JpFuwa 135.906 34.973 Seta
+JpHakataBay 130.330 33.630 Hakata Bay~Bucht von Hakata
+JpHashihaka 135.841 34.539 Hashihaka
+JpHeijo 135.794 34.692 Nara, Heijō Palace~Nara, Heijō-Palast
+JpHiei 135.841 35.070 Mount Hiei~Hiei
+JpHiraizumi 141.100 39.001 Hiraizumi
+JpHoryuji 135.734 34.614 Hōryūji
+JpIchiNoTani 135.105 34.643 Ichi-no-Tani
+JpItsukushima 132.320 34.296 Itsukushima
+JpIwai 139.895 36.045 Iwai
+JpIwatoyama 130.555 33.231 Iwatoyama
+JpKamaishi 141.890 39.273 Kamaishi
+JpKamakura 139.556 35.325 Kamakura
+JpKamegaoka 140.336 40.884 Kamegaoka
+JpKanezawa 140.552 39.371 Kanezawa
+JpKarafuto 142.780 46.640 Karafuto, Sakhalin~Karafuto, Sachalin
+JpKasumigaseki 139.751 35.674 Tokyo, Kasumigaseki~Tokio, Kasumigaseki
+JpKaunas 23.933 54.894 Kaunas
+JpKobe 135.180 34.691 Kobe~Kōbe
+JpKoromogawa 141.120 39.030 Koromogawa
+JpKoya 135.586 34.213 Mount Kōya~Kōya
+JpKurikara 136.821 36.662 Kurikara Pass~Kurikara-Pass
+JpKuriyagawa 141.113 39.727 Kuriyagawa
+JpKyoto2 135.781 35.026 Kyoto~Kyōto
+JpKyotoPalace 135.762 35.025 Kyoto, Imperial Palace~Kyōto, Kaiserpalast
+JpLondonEmbassy -0.1277 51.503 London
+JpMakimuku 135.834 34.549 Makimuku
+JpMinamata 130.390 32.203 Minamata
+JpMizuki 130.503 33.525 Mizuki
+JpMudan 120.780 22.130 Mudan
+JpMukdenRailway 123.465 41.833 Mukden
+JpNaha 127.681 26.212 Naha
+JpNeodani 136.613 35.613 Neodani
+JpNijoCastle 135.748 35.014 Kyoto, Nijō Castle~Kyōto, Burg Nijō
+JpOdaiYamamoto 140.553 41.066 Ōdai Yamamoto
+JpPortArthur 121.257 38.808 Port Arthur
+JpSanFrancisco -122.421 37.779 San Francisco
+JpSannaiMaruyama 140.697 40.811 Sannai-Maruyama
+JpSapporo 141.354 43.062 Sapporo
+JpShigisan 135.600 34.600 Kawachi
+JpShikanoshima 130.297 33.665 Shikanoshima
+JpShimbashi 139.760 35.666 Tokyo, Shimbashi~Tokio, Shimbashi
+JpShiroyama 130.549 31.598 Kagoshima, Shiroyama
+JpShunpanro 130.948 33.960 Shimonoseki, Shunpanrō
+JpShuri 127.719 26.217 Shuri
+JpSuita 135.533 34.809 Osaka, Suita
+JpSumidaTokyo 139.796 35.699 Tokyo~Tokio
+JpTabaruzaka 130.672 32.915 Tabaruzaka
+JpTagaCoast 141.030 38.280 Sendai Bay~Bucht von Sendai
+JpTodaiji 135.840 34.689 Nara, Tōdaiji
+JpToho 139.601 35.638 Tokyo, Tōhō Studios~Tokio, Tōhō-Studios
+JpTokyoPalace 139.754 35.684 Tokyo~Tokio
+JpTokyoStation 139.767 35.681 Tokyo Station~Bahnhof Tokio
+JpTomiokaMill 138.888 36.255 Tomioka
+JpUji 135.808 34.889 Uji
+JpUozu 137.390 36.823 Uozu
+JpYashima 134.110 34.352 Yashima
+JpYokohama 139.642 35.449 Yokohama
+JpYoshinogari 130.386 33.324 Yoshinogari

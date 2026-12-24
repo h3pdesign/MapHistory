@@ -1,0 +1,213 @@
+# Towns and sites on the maps of Japan and of the shoguns, read by scripts/japan.py.
+#   KIND RANK FIRST[-LAST] | lon,lat | English | German
+# KIND t = town. Sites: f find or settlement, g grave, c castle, palace, port office or works, x battlefield, p Buddhist temple,
+# s Shinto shrine, m church. FIRST is the year from which the map shows it, LAST the year in which it ends. Positions of sites: Wikidata (CC0).
+t 0 794 | 135.768,35.012 | Kyoto (Heian-kyō) | Kyōto (Heian-kyō)
+t 0 710 | 135.828,34.685 | Nara (Heijō-kyō)
+t 0 1457 | 139.76,35.683 | Edo, since 1868 Tokyo | Edo, seit 1868 Tokio
+t 0 645 | 135.505,34.685 | Osaka (Naniwa)
+t 0 1180 | 139.55,35.319 | Kamakura
+t 0 1610 | 136.906,35.172 | Nagoya
+t 0 1570 | 129.875,32.75 | Nagasaki
+t 0 664 | 130.515,33.514 | Dazaifu
+t 0 1100 | 130.405,33.597 | Hakata (Fukuoka)
+t 0 1589 | 132.457,34.393 | Hiroshima
+t 0 1601 | 140.872,38.262 | Sendai
+t 0 1602 | 130.555,31.595 | Kagoshima
+t 0 1583 | 136.655,36.562 | Kanazawa
+t 0 1454 | 140.73,41.772 | Hakodate
+t 0 1869 | 141.354,43.062 | Sapporo
+t 0 1300 | 127.682,26.213 | Naha
+t 0 1100 | 141.105,38.988 | Hiraizumi
+t 1 1200 | 135.473,34.58 | Sakai
+t 1 1868 | 135.188,34.691 | Kobe (Hyōgo)
+t 1 1859 | 139.643,35.447 | Yokohama
+t 1 1300 | 139.158,35.255 | Odawara
+t 1 1411 | 138.385,34.975 | Sunpu (Shizuoka)
+t 1 1519 | 138.568,35.664 | Kōfu
+t 1 1577 | 130.708,32.803 | Kumamoto
+t 1 1550 | 130.3,33.26 | Saga
+t 1 1300 | 129.553,33.369 | Hirado
+t 1 1300 | 131.607,33.239 | Funai (Ōita)
+t 1 1400 | 131.472,34.178 | Yamaguchi
+t 1 1604 | 131.399,34.408 | Hagi
+t 1 1600 | 130.945,33.957 | Shimonoseki
+t 1 1602 | 130.874,33.884 | Kokura
+t 1 1590 | 133.934,34.661 | Okayama
+t 1 1346 | 134.693,34.83 | Himeji
+t 1 1603 | 133.531,33.559 | Kōchi
+t 1 1585 | 134.555,34.07 | Tokushima
+t 1 1588 | 134.05,34.345 | Takamatsu
+t 1 1603 | 132.766,33.84 | Matsuyama
+t 1 1611 | 133.051,35.468 | Matsue
+t 1 1580 | 134.235,35.501 | Tottori
+t 1 1585 | 135.171,34.23 | Wakayama
+t 1 1575 | 136.219,36.063 | Fukui (Kitanoshō)
+t 1 1577 | 137.212,36.69 | Toyama
+t 1 1614 | 138.25,37.148 | Takada
+t 1 1868 | 139.036,37.916 | Niigata
+t 1 1384 | 139.93,37.493 | Aizu-Wakamatsu
+t 1 1356 | 140.34,38.25 | Yamagata
+t 1 1604 | 140.113,39.717 | Akita (Kubota)
+t 1 1599 | 141.151,39.7 | Morioka
+t 1 1611 | 140.467,40.603 | Hirosaki
+t 1 1626 | 140.747,40.822 | Aomori
+t 1 1606 | 140.107,41.43 | Matsumae
+t 1 1300 | 140.471,36.371 | Mito
+t 1 1400 | 139.883,36.559 | Utsunomiya
+t 1 1300 | 138.194,36.649 | Nagano (Zenkōji)
+t 1 1582 | 137.972,36.234 | Matsumoto
+t 1 1567 | 136.762,35.423 | Gifu
+t 1 1869 | 144.382,42.985 | Kushiro
+t 1 1880 | 140.995,43.19 | Otaru
+t 1 1890 | 142.365,43.771 | Asahikawa
+t 1 1889 | 129.716,33.18 | Sasebo
+t 1 1889 | 132.566,34.249 | Kure
+t 1 1889 | 135.333,35.475 | Maizuru
+t 1 1901 | 130.875,33.89 | Yawata (Kitakyushu)
+t 2 1455 | 139.486,35.925 | Kawagoe
+t 2 1530 | 137.16,34.955 | Okazaki
+t 2 1570 | 137.727,34.71 | Hamamatsu
+t 2 1604 | 136.26,35.274 | Hikone
+t 2 1603 | 136.45,35.02 | Seki
+t 2 1400 | 136.525,34.735 | Tsu (Anotsu)
+t 2 1300 | 136.7,34.49 | Yamada (Ise)
+t 2 1300 | 136.07,35.65 | Tsuruga
+t 2 1300 | 135.745,35.495 | Obama
+t 2 1300 | 133.36,34.39 | Tomonoura
+t 2 1300 | 133.2,34.41 | Onomichi
+t 2 1590 | 139.835,38.915 | Sakata
+t 2 1604 | 140.108,37.91 | Yonezawa
+t 2 1645 | 140.213,37.126 | Shirakawa
+t 2 1618 | 138.85,37.447 | Nagaoka
+t 2 1588 | 137.257,36.146 | Takayama
+t 2 1583 | 138.249,36.402 | Ueda
+t 2 1590 | 139.003,36.322 | Takasaki
+t 2 1300 | 132.33,34.3 | Miyajima
+t 2 1587 | 131.42,31.91 | Miyazaki
+t 2 1592 | 129.87,33.53 | Nagoya in Hizen
+t 2 1605 | 130.68,32.21 | Hitoyoshi
+t 2 1600 | 129.29,34.203 | Izuhara (Fuchū of Tsushima) | Izuhara (Fuchū auf Tsushima)
+t 2 1300 | 128.0,26.69 | Nakijin
+t 2 1600 | 129.495,28.378 | Naze
+t 2 1853 | 139.71,35.24 | Uraga
+t 2 1854 | 138.945,34.68 | Shimoda
+t 2 1884 | 139.67,35.28 | Yokosuka
+t 2 1300 | 140.33,41.02 | Tosaminato
+t 2 1300 | 136.725,34.45 | Uji (Ise)
+t 2 1601 | 136.685,35.065 | Kuwana
+t 2 1601 | 137.392,34.767 | Yoshida (Toyohashi)
+t 2 1889 | 143.196,42.924 | Obihiro
+t 2 1872 | 145.584,43.33 | Nemuro
+f 0 -14000 | 140.55,41.066 | Ōdai Yamamoto
+f 0 -28000 | 139.287,36.4 | Iwajuku
+f 0 -7500 | 130.802,31.712 | Uenohara
+f 1 -10000 | 135.901,35.554 | Torihama shell midden | Muschelhaufen Torihama
+f 0 -3900 | 140.696,40.812 | Sannai-Maruyama
+f 0 -5000 | 140.165,35.623 | Kasori shell mounds | Muschelhaufen Kasori
+f 1 -3000 | 138.24,36.011 | Togariishi
+f 1 -2000 | 140.804,40.272 | Ōyu stone circles | Steinkreise von Ōyu
+f 0 -1000 | 140.31,40.885 | Kamegaoka
+f 1 -2500 | 139.73,35.589 | Ōmori shell mound | Muschelhaufen Ōmori
+f 0 -900 | 130.453,33.565 | Itazuke
+f 0 -400 | 130.384,33.325 | Yoshinogari
+f 1 50 | 138.408,34.956 | Toro
+f 1 -300 | 135.8,34.57 | Karako-Kagi
+f 1 -100 | 132.852,35.377 | Kōjindani
+f 1 -100 | 133.448,35.46 | Mukibanda
+f 0 200 | 135.84,34.546 | Makimuku
+g 0 250 | 135.841,34.539 | Hashihaka tomb | Hashihaka-Grab
+g 0 430 | 135.487,34.564 | Daisen tomb (Nintoku) | Daisen-Grab (Nintoku)
+g 0 425 | 135.61,34.562 | Konda Gobyōyama tomb (Ōjin) | Konda-Gobyōyama-Grab (Ōjin)
+g 1 480 | 139.479,36.127 | Sakitama tombs, Inariyama sword | Sakitama-Gräber, Schwert von Inariyama
+g 1 410 | 131.385,32.12 | Saitobaru tombs | Hügelgräber von Saitobaru
+g 1 620 | 135.826,34.417 | Ishibutai
+g 1 700 | 135.806,34.462 | Takamatsuzuka
+g 1 527 | 130.553,33.23 | Iwatoyama tomb (Iwai) | Iwatoyama-Grab (Iwai)
+c 0 593-693 | 135.818,34.474 | Asuka palaces | Paläste von Asuka
+c 0 694-709 | 135.807,34.502 | Fujiwara-kyō
+c 1 744 | 135.7,34.94 | Nagaoka-kyō
+c 1 742-745 | 136.08,34.915 | Shigaraki palace | Palast Shigaraki
+c 1 667-672 | 135.853,35.027 | Ōtsu palace | Palast Ōtsu
+c 1 665 | 130.514,33.54 | Ōno fort | Festung Ōno
+c 0 724 | 140.988,38.307 | Fort Taga | Festung Taga
+c 1 733 | 140.08,39.74 | Fort Akita | Festung Akita
+c 0 802 | 141.139,39.183 | Fort Isawa | Festung Isawa
+c 1 803 | 141.105,39.685 | Fort Shiwa | Festung Shiwa
+c 1 1332 | 135.651,34.417 | Chihaya castle | Burg Chihaya
+c 1 1336 | 135.858,34.366 | Yoshino, Southern Court | Yoshino, Südhof
+c 0 1378 | 135.7595,35.0275 | Palace of Flowers, seat of the Ashikaga | Blumenpalast, Sitz der Ashikaga
+c 0 1576 | 136.139,35.156 | Azuchi castle | Burg Azuchi
+c 0 1594 | 135.777,34.94 | Fushimi castle | Burg Fushimi
+c 1 1471-1573 | 136.296,36.0 | Ichijōdani
+c 1 1520 | 138.577,35.687 | Tsutsujigasaki, seat of the Takeda | Tsutsujigasaki, Sitz der Takeda
+c 1 1400 | 138.206,37.147 | Kasugayama castle | Burg Kasugayama
+c 1 1400 | 133.185,35.361 | Gassan-Toda castle | Burg Gassan-Toda
+c 1 1400 | 132.71,34.674 | Kōriyama castle, seat of the Mōri | Burg Kōriyama, Sitz der Mōri
+c 1 1500 | 133.622,33.595 | Okō castle, seat of the Chōsokabe | Burg Okō, Sitz der Chōsokabe
+c 1 1525 | 136.277,35.459 | Odani castle | Burg Odani
+c 1 1400 | 136.844,35.217 | Kiyosu castle | Burg Kiyosu
+c 1 1400 | 136.158,35.146 | Kannonji castle | Burg Kannonji
+c 0 1537 | 136.939,35.388 | Inuyama castle | Burg Inuyama
+c 1 1584 | 139.252,35.653 | Hachiōji castle | Burg Hachiōji
+c 0 1429 | 127.719,26.217 | Shuri castle | Burg Shuri
+c 0 1637 | 130.256,32.633 | Hara castle | Burg Hara
+c 0 1526-1923 | 132.4375,35.107 | Iwami silver mine | Silberbergwerk Iwami
+c 0 1601-1989 | 138.258,38.04 | Sado gold mine | Goldbergwerk Sado
+c 0 1641-1859 | 129.873,32.7437 | Dejima
+c 0 1678-1872 | 129.035,35.1 | Choryang Waegwan, Japanese house in Busan | Choryang Waegwan, japanisches Handelshaus in Busan
+c 1 1857 | 140.757,41.797 | Goryōkaku fort | Festung Goryōkaku
+c 0 1872 | 138.8875,36.255 | Tomioka silk mill | Seidenfabrik Tomioka
+c 1 1857 | 131.411,34.411 | Shōka Sonjuku school in Hagi | Schule Shōka Sonjuku in Hagi
+c 1 1887-1974 | 129.738,32.628 | Hashima coal mine | Kohlebergwerk Hashima
+c 1 1886-2003 | 139.42,36.56 | Ashio copper mine | Kupferbergwerk Ashio
+c 1 1961 | 141.033,37.421 | Fukushima Daiichi nuclear plant | Kernkraftwerk Fukushima Daiichi
+c 0 1994 | 135.244,34.434 | Kansai airport | Flughafen Kansai
+p 0 607 | 135.734,34.614 | Hōryūji
+p 0 745 | 135.84,34.689 | Tōdaiji
+s 0 690 | 136.726,34.455 | Ise Shrine | Ise-Schrein
+s 0 659 | 132.685,35.402 | Izumo Shrine | Izumo-Schrein
+p 0 788 | 135.841,35.071 | Enryakuji on Mount Hiei | Enryakuji auf dem Hiei
+p 0 816 | 135.584,34.214 | Mount Kōya | Berg Kōya
+s 0 1168 | 132.32,34.296 | Itsukushima Shrine | Itsukushima-Schrein
+p 0 1053 | 135.808,34.889 | Byōdōin
+p 1 1124 | 141.1,39.001 | Chūsonji, Golden Hall | Chūsonji, Goldene Halle
+s 0 1063 | 139.556,35.326 | Tsurugaoka Hachimangū
+p 1 1253 | 139.555,35.332 | Kenchōji
+p 1 1282 | 139.547,35.338 | Engakuji
+p 0 1252 | 139.536,35.317 | Great Buddha of Kamakura | Großer Buddha von Kamakura
+p 1 1244 | 136.357,36.057 | Eiheiji
+p 0 1397 | 135.729,35.04 | Golden Pavilion | Goldener Pavillon
+p 1 1482 | 135.798,35.027 | Silver Pavilion | Silberner Pavillon
+s 0 1617 | 139.599,36.758 | Nikkō Tōshōgū
+p 1 798 | 135.785,34.995 | Kiyomizudera
+s 1 1100 | 135.774,33.84 | Kumano Hongū
+s 1 919 | 130.535,33.521 | Dazaifu Tenmangū
+s 1 725 | 131.375,33.526 | Usa Hachiman
+s 0 1869 | 139.743,35.694 | Yasukuni Shrine | Yasukuni-Schrein
+s 1 1920 | 139.699,35.676 | Meiji Shrine | Meiji-Schrein
+m 1 1864 | 129.87,32.734 | Ōura church | Kirche Ōura
+x 0 1180-1868 | 138.696,35.159 | Fujigawa 1180
+x 0 1185-1868 | 134.12,34.346 | Yashima 1185
+x 0 1184-1868 | 135.105,34.64 | Ichi-no-Tani 1184
+x 0 1185-1868 | 130.957,33.965 | Dan-no-ura 1185
+x 1 1221-1868 | 135.809,34.89 | Uji 1221
+x 0 1336-1868 | 135.166,34.68 | Minatogawa 1336
+x 1 1336-1868 | 130.445,33.628 | Tatarahama 1336
+x 1 1348-1868 | 135.649,34.732 | Shijōnawate 1348
+x 0 1560-1868 | 136.981,35.06 | Okehazama 1560
+x 0 1561-1868 | 138.186,36.591 | Kawanakajima 1561
+x 0 1555-1868 | 132.322,34.302 | Miyajima 1555
+x 0 1570-1868 | 136.322,35.416 | Anegawa 1570
+x 0 1573-1868 | 137.71,34.78 | Mikatagahara 1573
+x 0 1575-1868 | 137.525,34.921 | Nagashino 1575
+x 0 1582-1868 | 135.691,34.907 | Yamazaki 1582
+x 1 1583-1868 | 136.193,35.506 | Shizugatake 1583
+x 1 1584-1868 | 137.048,35.174 | Nagakute 1584
+x 1 1589-1868 | 140.066,37.562 | Suriagehara 1589
+x 0 1600-1868 | 136.462,35.37 | Sekigahara 1600
+x 0 1615-1868 | 135.511,34.654 | Tennōji 1615
+x 0 1868-1912 | 135.752,34.95 | Toba-Fushimi 1868
+x 1 1868-1912 | 139.774,35.716 | Ueno 1868
+x 0 1877-1912 | 130.7,32.878 | Tabaruzaka 1877
+x 1 1877-1912 | 130.55,31.597 | Shiroyama 1877
