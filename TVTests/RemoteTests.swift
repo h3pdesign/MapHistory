@@ -234,9 +234,11 @@ final class RemoteTests: XCTestCase {
         snapshot("Siege")
     }
 
-    /// The Second World War plays from date to date by itself.
-    func testHeldLand() {
-        let app=launch("history",["-region","2"])
+    /// The World Wars play from date to date by themselves.
+    func testHeldLand() {playDates("2","Held land")}
+    func testFirstWorldWar() {playDates("1","First World War")}
+    private func playDates(_ region:String,_ name:String) {
+        let app=launch("history",["-region",region])
         let map=app.buttons["Map"]
         XCTAssertTrue(map.waitForExistence(timeout:15))
         focus(map,.right,in:app)
@@ -248,7 +250,7 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.buttons["❚❚ Pause"].waitForExistence(timeout:5))
         sleep(7)
-        snapshot("Held land")
+        snapshot(name)
         remote.press(.select)
         XCTAssertTrue(play.waitForExistence(timeout:5))
     }
