@@ -5,8 +5,9 @@ const rad=Math.PI/180,METRES=111195
 // Bends up to this angle belong to a curve, sharper ones are corners.
 // Areas without a known border are rounder still.
 const CURVE=52*rad,KNOWN=30*rad,GENTLE=20*rad,STRAIGHT=8*rad
-// Legs shorter than this in metres need no points between their ends, and a curve gets one about every so many degrees.
-const SHORT=9,STEP=7*rad
+// Legs shorter than this in metres need no points between their ends, and a curve gets one about every so many degrees,
+// but none that would move it by less than FINE metres.
+const SHORT=9,STEP=7*rad,FINE=.25
 // Outlines with more points than HAND have steps rather than right angles, and those with more than HOUSES follow real
 // houses. The others are drawn by hand: bends smaller than a part of their size, at most so many metres, are left out.
 const HAND=14,HOUSES=150,PART=.008,LEAST=60
@@ -91,7 +92,8 @@ export function curved(points,{closed=false,limit=CURVE,free=false,shared,keep}=
     if(!from.way&&!to.way||leg.long*METRES<SHORT)return leg.made=[]
     const a=from.cut?at(from.p,leg,from.cut):from.p,b=to.cut?at(to.p,leg,-to.cut):to.p
     const u=from.way||leg,v=to.way||leg,reach=(leg.long-(from.cut||0)-(to.cut||0))/3
-    const p=at(a,u,reach),q=at(b,v,-reach),parts=Math.min(12,Math.ceil((Math.abs(turnOf(u,leg))+Math.abs(turnOf(leg,v)))*1.5/STEP))
+    const turns=Math.abs(turnOf(u,leg))+Math.abs(turnOf(leg,v)),off=reach*METRES*turns*3/8
+    const p=at(a,u,reach),q=at(b,v,-reach),parts=Math.min(12,Math.ceil(turns*1.5/STEP),Math.ceil(Math.sqrt(off/FINE)))
     const made=[]
     for(let k=1;k<parts;k++){
       const t=k/parts,s=1-t

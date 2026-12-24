@@ -13,11 +13,11 @@ import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sail
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
-import {plans} from './plans.js'
+import {openRelief,plans} from './plans.js'
 import {aqueducts} from './aqueducts.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
 import {trail,writeAlong} from './routeLabels.js'
-import {begin,centreFor,course,graticule,pointAt,screenPoint,tappable,upright} from './vectorMap.js'
+import {begin,centreFor,course,graticule,pointAt,screenPoint,slim,tappable,upright} from './vectorMap.js'
 import {turningPicture} from './turning.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
@@ -101,7 +101,7 @@ export function createAtlas(){
         <button id="dismiss" aria-label="Eintrag schließen"></button>
         <div class="placePicker"></div><div class="placeBody"></div>
       </article>
-      <div class="atlasZoom card"><button id="expandAtlas"></button>
+      <div class="atlasZoom card"><button id="cityRelief" hidden>3D</button><button id="expandAtlas"></button>
         <button id="near" aria-label="Vergrößern"></button>
         <button id="far" aria-label="Verkleinern"></button>
         <button id="home" aria-label="Gesamtansicht"></button>
@@ -241,6 +241,15 @@ export function createAtlas(){
     layer.controls?.(own,api)
     if(layer.controls)box.append(own)
     box.hidden=!box.childElementCount
+  }
+  // The plan in view can open in 3D.
+  function offerRelief(city){
+    const button=get('cityRelief')
+    button.hidden=!city
+    if(!city)return
+    button.title=language==='de'?'Stadt in 3D zeigen':'Show the city in 3D'
+    button.setAttribute('aria-label',button.title)
+    button.onclick=()=>openRelief(city,city.year)
   }
   const chartChoice=get('chartChoice')
   // Code and data of a drawn map arrive with its first use.
@@ -494,6 +503,7 @@ export function createAtlas(){
     const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
     // Close to a city its own plan stands for rivers and roads of the wider maps.
     if(historical&&layer){view.city=ground.here(view);view.covers=ground.covers(view)}
+    offerRelief(view.city?.relief?view.city:null)
     // Maps may draw more simply while the globe moves. Once it rests, a last picture shows everything.
     const camera=[lon,lat,scale,turned,tilt,globe,w,h].join()
     view.moving=camera!==stood
@@ -545,11 +555,12 @@ export function createAtlas(){
     if(layer?.credit&&get('credit').textContent!==layer.credit())get('credit').textContent=layer.credit()
     const key=get('routeKey')
     key.hidden=historical?!comparison||view.noRoutes:!lines.length
-    function route(geometry,ink,width){
+    function route(geometry,ink,wide){
+      const less=slim(scale*Math.PI/180,wide),width=wide*less
       const dash={land:[11,6],polar:[11,6],port:[1,4],river:[6,3,1,3],air:[2,6]}
       function finish(mode){
-        ctx.setLineDash(dash[mode]||[])
-        ctx.lineWidth=width+1.7;ctx.strokeStyle='#ffffe9ce';ctx.stroke()
+        ctx.setLineDash((dash[mode]||[]).map(d=>d*less))
+        ctx.lineWidth=width+1.7*less;ctx.strokeStyle='#ffffe9ce';ctx.stroke()
         ctx.lineWidth=width;ctx.strokeStyle=ink;ctx.stroke()
       }
       // The way of a journey in progress changes with every frame, so it is not worth keeping its pieces.

@@ -81,6 +81,22 @@ CITIES = {
     'lisbon': [-9.215, 38.677, -9.065, 38.749],
     'moscow': [37.506, 55.698, 37.73, 55.806],
     'petersburg': [30.189, 59.891, 30.441, 59.989],
+    'stockholm': [17.982, 59.29, 18.158, 59.362],
+    'warsaw': [20.931, 52.189, 21.093, 52.287],
+    'budapest': [18.968, 47.446, 19.128, 47.554],
+    'venice': [12.286, 45.413, 12.388, 45.459],
+    'florence': [11.212, 43.744, 11.3, 43.798],
+    'edinburgh': [-3.273, 55.919, -3.113, 55.981],
+    'dublin': [-6.34, 53.315, -6.19, 53.377],
+    'brussels': [4.289, 50.811, 4.417, 50.883],
+    'antwerp': [4.345, 51.183, 4.459, 51.255],
+    'bruges': [3.189, 51.189, 3.261, 51.229],
+    'munich': [11.508, 48.102, 11.642, 48.174],
+    'nuremberg': [11.03, 49.425, 11.126, 49.483],
+    'frankfurt': [8.619, 50.082, 8.745, 50.14],
+    'luebeck': [10.646, 53.844, 10.726, 53.89],
+    'dresden': [13.676, 51.024, 13.804, 51.082],
+    'koenigsberg': [20.448, 54.683, 20.572, 54.737],
     'constantinople': ('ist', [28.90, 40.98, 29.01, 41.05]),
     'athens': ('ath', [23.615, 37.92, 23.75, 37.995]),
     'sparta': ('spa', [22.405, 37.03, 22.46, 37.095]),
@@ -288,8 +304,9 @@ class City:
         return affinity.affine_transform(shape, [1 / METRES / math.cos(math.radians(lat)), 0, 0, 1 / METRES, lon, lat])
 
     def part(self, text):
-        if ' - ' in text:
-            whole, *without = map(self.part, text.split(' - '))
+        # A name such as "Rue Neuve - Nieuwstraat" holds the same sign, but no colon follows its first word.
+        if len(parts := re.split(r' - (?=[a-z]+:)', text)) > 1:
+            whole, *without = map(self.part, parts)
             return whole.difference(unary_union(without))
         how, rest = text.split(':', 1)
         if how == 'l':

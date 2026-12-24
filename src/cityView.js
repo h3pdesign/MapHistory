@@ -1,0 +1,541 @@
+import * as T from 'three'
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {createElement,X,Plus,Minus,Scan,Compass,Info} from 'lucide'
+import {language,onLanguage} from './i18n.js'
+import {stands,unpack} from './plans.js'
+import {free,read,write} from './vectorMap.js'
+import {dragMoves,trackpad} from './trackpad.js'
+import {demCredit} from './export.js'
+import {Mesh,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,models,random,tree,wall} from './cityModel.js'
+import './cityView.css'
+
+// An ancient city in 3D: its plan raised to buildings on the ground of its time. The city itself is described in a file
+// such as rome3d.js. Everything loads when the view opens and is freed when it closes.
+const t=(en,de)=>language==='de'?de:en
+const dated=year=>year<0?-year+t(' BCE',' v. Chr.'):year+t(' CE',' n. Chr.')
+const country='#a9b07c',haze='#d5dfe2',METRES=111195
+const usual={t:['temple',16],x:['block',10],m:['baths',18],b:['palace',12],n:['block',8],s:['block',12],a:['paving',0],o:['none',0],f:['block',10]}
+
+// Heights between the points of the ground, which building sites level.
+function landscape(ground,buffer,k){
+  const {west,south,east,north,nx,ny}=ground,data=new DataView(buffer),start=new Float32Array(nx*ny)
+  for(let i=0;i<start.length;i++)start[i]=data.getInt16(2*i,true)/10
+  const lon0=(west+east)/2,lat0=(south+north)/2,x1=(east-lon0)*k,z1=(lat0-south)*METRES,heights=start.slice()
+  const dx=2*x1/(nx-1),dz=2*z1/(ny-1)
+  const at=(x,z)=>{
+    const u=Math.max(0,Math.min(nx-1.001,(x+x1)/dx)),v=Math.max(0,Math.min(ny-1.001,(z+z1)/dz)),i=u|0,j=v|0,a=u-i,b=v-j,n=j*nx+i
+    // The same two triangles as the mesh.
+    return a+b<=1?heights[n]*(1-a-b)+heights[n+1]*a+heights[n+nx]*b:heights[n+nx+1]*(a+b-1)+heights[n+1]*(1-b)+heights[n+nx]*(1-a)
+  }
+  function level(ring,river){
+    let xa=Infinity,xb=-Infinity,za=Infinity,zb=-Infinity,sum=0,count=0
+    for(const [x,z] of ring){xa=Math.min(xa,x);xb=Math.max(xb,x);za=Math.min(za,z);zb=Math.max(zb,z);sum+=at(x,z);count++}
+    const cells=[],f=frame(ring)
+    for(let j=Math.max(0,Math.floor((za+z1)/dz)-1);j<=Math.min(ny-1,Math.ceil((zb+z1)/dz)+1);j++)for(let i=Math.max(0,Math.floor((xa+x1)/dx)-1);i<=Math.min(nx-1,Math.ceil((xb+x1)/dx)+1);i++){
+      const x=i*dx-x1-f.x,z=j*dz-z1-f.z
+      if(Math.abs(x*f.ux+z*f.uz)<f.l/2+dx*.75&&Math.abs(z*f.ux-x*f.uz)<f.w/2+dz*.75)cells.push(j*nx+i)
+      if(inside(ring,x+f.x,z+f.z)){sum+=heights[j*nx+i];count++}
+    }
+    const mean=Math.max(river+3,sum/count)
+    // Water keeps its level.
+    for(const c of cells)if(start[c]>river+.5)heights[c]=mean
+    return mean
+  }
+  return {at,level,x1,z1,dx,dz,heights,reset(){heights.set(start)}}
+}
+
+// Walls, windows, arches and tiles are drawn by the graphics card from the numbers of `pattern`: across, up, and the kind.
+function material(options){
+  const m=new T.MeshLambertMaterial({vertexColors:true,...options})
+  m.onBeforeCompile=shader=>{
+    shader.vertexShader='attribute vec3 pattern;varying vec3 vPattern;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPattern=pattern;')
+    shader.fragmentShader=`varying vec3 vPattern;
+      float arch(vec2 p,float half_,float spring){float d=p.y<spring?abs(p.x)-half_:length(vec2(p.x,p.y-spring))-half_;return d;}
+      `+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      {
+        int kind=int(vPattern.z+.5);
+        vec2 p=vPattern.xy,wide=fwidth(p);
+        // Details blur into an even tone before they flicker.
+        float far=clamp(1.6-2.2*max(wide.x,wide.y),0.,1.);
+        vec2 c=vec2(fract(p.x)-.5,fract(p.y));
+        if(kind==1){
+          float inside_=smoothstep(.0,wide.x+.02,.17-abs(c.x))*smoothstep(.0,wide.y+.02,.2-abs(c.y-.52));
+          diffuseColor.rgb*=mix(.9,1.-.62*inside_,far);
+        }else if(kind==2){
+          float d=arch(vec2(c.x,c.y),.31,.42),hole=(1.-smoothstep(-wide.x,wide.x,d))*step(.06,c.y);
+          diffuseColor.rgb*=mix(.74,1.-.66*hole-.12*step(.93,c.y),far);
+        }else if(kind==3){
+          diffuseColor.rgb*=mix(1.,.86+.2*smoothstep(.15,.5,abs(fract(p.x*1.1)-.5)),far)*(1.-.05*step(.5,fract(p.y*.35))*far);
+        }else if(kind==4){
+          if(arch(vec2(c.x,vPattern.y),.36,.56)<0.)discard;
+        }else if(kind==5){
+          float near_=clamp(1.6-2.2*wide.y,0.,1.);
+          diffuseColor.rgb*=mix(.9,.8+.24*step(.45,fract(p.y*.55)),near_)*(1.-.12*step(.48,abs(fract(p.y/11.)-.5)));
+        }else if(kind==6){
+          float gap=smoothstep(.0,wide.x+.03,abs(c.x)-.2)*0.;
+          gap=1.-smoothstep(.27,.27+wide.x+.03,abs(c.x));
+          gap*=step(c.y,.86);
+          diffuseColor.rgb*=mix(.62,1.-.68*gap,far);
+        }
+      }`)
+  }
+  m.customProgramCacheKey=()=>'city'
+  return m
+}
+// keep: the numbers stay in memory for a tap. The others live only on the graphics card.
+function geometry(mesh,keep){
+  const g=new T.BufferGeometry(),n=mesh.count
+  for(const [name,list,width,unit] of [['position',mesh.at,3],['normal',mesh.normal,4,true],['color',mesh.colour,4,true],['pattern',mesh.pattern,3]]){
+    const attribute=new T.BufferAttribute(list.slice(0,n*width),width,unit)
+    if(!keep||name!=='position')attribute.onUpload(function(){this.array=null})
+    g.setAttribute(name,attribute)
+  }
+  g.computeBoundingSphere()
+  return g
+}
+
+let dialog
+/** Opens the 3D view of a city at a year. closed() runs when it closes. */
+export async function openCity(id,year,closed){
+  if(dialog)return
+  const {[id+'3d']:city}=await ({rome:()=>import('./rome3d.js')})[id]()
+  const el=dialog=document.createElement('dialog'),icon=i=>createElement(i).outerHTML
+  el.id='city3d'
+  el.innerHTML=`<div class="cityTop"><h1></h1><span class="spacer"></span><button class="icon" data-info aria-expanded="false">${icon(Info)}</button><button class="icon" data-close>${icon(X)}</button></div>
+    <div class="cityScene"><canvas class="cityNames"></canvas><p class="cityWait"></p>
+      <div class="citySights"></div>
+      <section class="cityCard" hidden aria-live="polite"><button class="icon" data-hide>${icon(X)}</button><h2></h2><p class="cityDates"></p><p></p><p></p></section>
+      <section class="cityAbout" hidden></section>
+      <div class="detailControls"><button data-near>${icon(Plus)}</button><button data-far>${icon(Minus)}</button><button data-north>${icon(Compass)}</button><button data-home>${icon(Scan)}</button></div></div>
+    <div class="cityTime"><output></output><input type="range" min="${city.span[0]}" max="${city.span[1]}" step="1"><div class="cityPeriods"></div></div>`
+  document.body.append(el)
+  const q=s=>el.querySelector(s),host=q('.cityScene'),names=q('.cityNames'),card=q('.cityCard'),about=q('.cityAbout'),slider=q('input'),wait=q('.cityWait')
+  let stop=()=>{},done=false
+  el.addEventListener('close',()=>{done=true;stop();stopLabels();el.remove();dialog=null;closed?.()})
+  // The view below has its own keys.
+  el.addEventListener('keydown',e=>e.stopPropagation())
+  q('[data-close]').onclick=()=>el.close()
+  q('[data-hide]').onclick=()=>{card.hidden=true}
+  q('[data-info]').onclick=e=>{about.hidden=!about.hidden;e.currentTarget.setAttribute('aria-expanded',String(!about.hidden))}
+  year=Math.max(city.span[0],Math.min(city.span[1],year??city.usual))||1
+  slider.value=year
+  let world
+  const setYear=(next,at)=>{year=next||1;slider.value=year;labels();world?.build(at)}
+  function labels(){
+    q('h1').textContent=t(city.name[0]+' in 3D',city.name[1]+' in 3D')
+    el.setAttribute('aria-label',q('h1').textContent)
+    q('output').textContent=dated(year)
+    slider.setAttribute('aria-label',t('Year','Jahr'));slider.setAttribute('aria-valuetext',dated(year))
+    slider.style.setProperty('--pct',(year-city.span[0])/(city.span[1]-city.span[0])*100+'%')
+    for(const [s,en,de] of [['close','Close','Schließen'],['hide','Close','Schließen'],['info','About this view','Über diese Ansicht'],['near','Zoom in','Vergrößern'],['far','Zoom out','Verkleinern'],['north','Face north','Nach Norden'],['home','Whole city','Ganze Stadt']]){const b=q(`[data-${s}]`);b.title=t(en,de);b.setAttribute('aria-label',b.title)}
+    const make=(text,action,on)=>{const b=document.createElement('button');b.textContent=text;b.onclick=action;if(on)b.setAttribute('aria-pressed','true');return b}
+    q('.cityPeriods').replaceChildren(...city.periods.map(([y,name])=>make(t(...name)+' · '+dated(y),()=>setYear(y),y===year)))
+    q('.citySights').replaceChildren(...city.sights.map(([name,lon,lat,far,turn,from=-Infinity])=>make(t(...name),()=>{
+      const go=()=>world?.look(lon,lat,far,turn)
+      if(year<from){setYear(city.usual);go()}else go()
+    })))
+    wait.textContent=t('Building the city…','Die Stadt entsteht …')
+    about.innerHTML=t(`<h2>What is known, what is rebuilt</h2>
+      <p><b>Monuments</b> stand on the outlines and years of the city plan. Their volumes are simple. A card names the source of a height; heights without one are estimates from similar buildings.</p>
+      <p><b>Houses, trees and fields are invented.</b> They only show how densely the city was built. Ancient texts speak of height limits of 70 and later 60 Roman feet for blocks of flats, about 21 and 18 metres. That fewer houses stand after 410 stands for the shrinking city.</p>
+      <p><b>Ground:</b> today’s surface without its buildings, lowered in the valleys towards the ancient level. Only the Forum Boarium, about 9 metres above the sea, has a published height here. Elsewhere the ground can be several metres off.</p>`,
+      `<h2>Was bekannt ist, was ergänzt ist</h2>
+      <p><b>Bauwerke</b> stehen auf den Umrissen und Jahren des Stadtplans. Ihre Körper sind vereinfacht. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind nach ähnlichen Bauten geschätzt.</p>
+      <p><b>Häuser, Bäume und Felder sind erfunden.</b> Sie zeigen nur, wie dicht die Stadt bebaut war. Antike Texte nennen Höchstmaße von 70, später 60 römischen Fuß für Mietshäuser, etwa 21 und 18 Meter. Dass nach 410 weniger Häuser stehen, steht für die schrumpfende Stadt.</p>
+      <p><b>Gelände:</b> die heutige Oberfläche ohne ihre Gebäude, in den Tälern auf die antike Höhe zu abgesenkt. Nur das Forum Boarium hat hier eine veröffentlichte Höhe, etwa 9 Meter über dem Meer. Anderswo kann der Boden um mehrere Meter abweichen.</p>`)+
+      `<p>${city.sources.map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener">${name}</a>`).join(' · ')} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL)</p><p>${demCredit}</p>`
+    world?.redraw()
+  }
+  const stopLabels=onLanguage(labels)
+  let later
+  slider.oninput=()=>{
+    year=Number(slider.value)||1
+    q('output').textContent=dated(year);slider.style.setProperty('--pct',(year-city.span[0])/(city.span[1]-city.span[0])*100+'%')
+    clearTimeout(later);later=setTimeout(()=>!done&&setYear(year),160)
+  }
+  el.tabIndex=-1
+  el.showModal();el.focus()
+  try{
+    const [plan,buffer]=await Promise.all([read('plans/'+id),fetch('./'+city.ground.file).then(r=>{if(!r.ok)throw Error(city.ground.file);return r.arrayBuffer()})])
+    if(done)return
+    // Let the empty view appear first.
+    await new Promise(r=>setTimeout(r,30))
+    if(done)return
+    world=scene({city,items:unpack(plan.items,plan.unit),buffer,host,names,year:()=>year,show})
+    stop=()=>{clearTimeout(later);world.dispose()}
+    q('[data-near]').onclick=()=>world.zoom(1.5)
+    q('[data-far]').onclick=()=>world.zoom(1/1.5)
+    q('[data-north]').onclick=()=>world.north()
+    q('[data-home]').onclick=()=>world.home()
+    wait.hidden=true
+  }catch(e){
+    console.error(e)
+    wait.textContent=t('The 3D view could not be opened. It needs WebGL 2.','Die 3D-Ansicht ließ sich nicht öffnen. Sie braucht WebGL 2.')
+  }
+  function show(item){
+    card.hidden=!item
+    if(!item)return
+    const [dates,text,high]=card.querySelectorAll('p'),german=Number(language==='de'),{height,source,rough}=item.model
+    card.querySelector('h2').textContent=item.name[german]
+    dates.textContent=item.about.dates[german];text.textContent=item.about.text[german]
+    high.replaceChildren()
+    if(height){
+      const metres=(Math.round(height*10)/10).toLocaleString(language)
+      if(source){
+        high.append(t(`About ${metres} m high · `,`Etwa ${metres} m hoch · `))
+        high.append(Object.assign(document.createElement('a'),{textContent:source[0],href:source[1],target:'_blank',rel:'noopener'}))
+      }else high.append(t(`About ${metres} m high, estimated`,`Etwa ${metres} m hoch, geschätzt`))
+    }
+  }
+  return el
+}
+
+function scene({city,items,buffer,host,names,year,show}){
+  const {ground}=city,k=Math.cos((ground.south+ground.north)/360*Math.PI)*METRES,lon0=(ground.west+ground.east)/2,lat0=(ground.south+ground.north)/2
+  const place=(lon,lat)=>[(lon-lon0)*k,(lat0-lat)*METRES]
+  const land=landscape(ground,buffer,k),{x1,z1}=land,{nx,ny}=ground
+  const line=numbers=>{const {points}=numbers,out=[];for(let i=0;i<points.length;i+=2)out.push(place(points[i],points[i+1]));return out}
+  const ringOf=numbers=>{const r=line(numbers),a=r[0],b=r.at(-1);if(Math.hypot(a[0]-b[0],a[1]-b[1])<.2)r.pop();return r}
+  for(const item of items){
+    item.parts=areas(item.areas.map(ringOf).filter(r=>r.length>2));item.ways=item.lines.map(line);item.spot=place(...item.points)
+    const [kind,height,source]=city.models[item.name[0]]||usual[item.kind]||['none',0]
+    // A square with a colonnade in the plan gets one here too.
+    item.model=item.kind==='a'&&item.parts[0]?.holes.length&&!height?{kind:'court',height:11}:{kind:item.parts.length?kind:'none',height,source}
+  }
+  const river=items.find(i=>i.kind==='h'&&i.name[0]==='Tiber')
+  const phone=Math.min(innerWidth,innerHeight)<700
+
+  const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'}),canvas=renderer.domElement
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false
+  renderer.setClearColor(haze)
+  host.prepend(canvas)
+  canvas.tabIndex=0
+  const world=new T.Scene();world.fog=new T.Fog(haze,5500,19000)
+  world.add(new T.HemisphereLight('#e6effa','#a08c68',1.9))
+  const sun=new T.DirectionalLight('#fff0d2',2.6),aim=new T.Vector3(-.62,.68,.46).normalize()
+  sun.castShadow=true;sun.shadow.mapSize.setScalar(phone?2048:4096);sun.shadow.intensity=.75
+  world.add(sun,sun.target)
+  const camera=new T.PerspectiveCamera(38,1,5,40000),controls=new OrbitControls(camera,canvas)
+  Object.assign(controls,{maxPolarAngle:1.5,minPolarAngle:.02,minDistance:70,maxDistance:9000,screenSpacePanning:false,zoomSpeed:1.2})
+  dragMoves(controls)
+
+  /* The ground with everything that lies flat on it. */
+  const shape=new T.PlaneGeometry(2*x1,2*z1,nx-1,ny-1).rotateX(-Math.PI/2)
+  const sheet=document.createElement('canvas');sheet.width=phone?3072:4096;sheet.height=Math.round(sheet.width*z1/x1)
+  const paint=sheet.getContext('2d'),texture=new T.CanvasTexture(sheet)
+  texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
+  const floor=new T.Mesh(shape,new T.MeshLambertMaterial({map:texture}));floor.receiveShadow=true
+  const beyond=new T.Mesh(new T.RingGeometry(1,60000,48).rotateX(-Math.PI/2),new T.MeshLambertMaterial({color:country}));beyond.position.y=2
+  const stone=material({side:T.DoubleSide}),plaster=material({})
+  const monuments=new T.Mesh(new T.BufferGeometry(),stone),town=new T.Group()
+  for(const mesh of [monuments,floor])mesh.castShadow=true
+  monuments.receiveShadow=true
+  world.add(floor,beyond,monuments,town)
+  // Where houses may stand: 1 metre in 4.
+  const plot=document.createElement('canvas'),fine=4;plot.width=Math.ceil(2*x1/fine);plot.height=Math.ceil(2*z1/fine)
+  const pen=plot.getContext('2d',{willReadFrequently:true})
+  const trace=(ctx,scale,rings,close=true)=>{
+    ctx.beginPath()
+    for(const ring of rings){ring.forEach(([x,z],i)=>ctx[i?'lineTo':'moveTo']((x+x1)*scale,(z+z1)*scale));if(close)ctx.closePath()}
+  }
+  const ringsOf=item=>item.parts.flatMap(p=>[p.ring,...p.holes])
+  const wide=rank=>[9,7,5.5,5][rank]||5
+
+  const cleared=city.clear.map(([from,to,ink,ring])=>[from,to,ink,ring.map(p=>place(...p))])
+  const clear=()=>cleared.filter(([from,to])=>from<=year()&&(to??Infinity)>=year())
+
+  function draw(now,town_){
+    const s=sheet.width/(2*x1),next=random(3)
+    const fill=(rings,ink,alpha=1)=>{trace(paint,s,rings);paint.globalAlpha=alpha;paint.fillStyle=ink;paint.fill('evenodd');paint.globalAlpha=1}
+    paint.fillStyle=country;paint.fillRect(0,0,sheet.width,sheet.height)
+    // Fields and pastures.
+    for(let i=0;i<900;i++){
+      paint.save();paint.translate(next()*sheet.width,next()*sheet.height);paint.rotate(Math.floor(next()*3)*.5+.2)
+      paint.globalAlpha=.28;paint.fillStyle=['#c3b878','#8f9f63','#b7a86c','#7f9258','#cbbd86'][Math.floor(next()*5)]
+      paint.fillRect(0,0,(60+next()*170)*s,(50+next()*110)*s);paint.restore()
+    }
+    paint.lineJoin=paint.lineCap='round'
+    if(town_){fill([town_],'#cdbb92');trace(paint,s,[town_]);paint.strokeStyle='#cdbb92';paint.lineWidth=24*s;paint.globalAlpha=.6;paint.stroke();paint.globalAlpha=1}
+    for(const [,,ink,ring] of clear())fill([ring],ink)
+    for(const item of now)if(item.kind==='o'){fill(ringsOf(item),'#7f9a58');trace(paint,s,ringsOf(item));paint.strokeStyle='#b8a878';paint.lineWidth=3*s;paint.stroke()}
+    if(river){fill(ringsOf(river),colours.water);trace(paint,s,ringsOf(river));paint.strokeStyle='#8d8a5e';paint.lineWidth=5*s;paint.stroke()}
+    for(const item of now)if(item.kind==='h'&&item!==river)fill(ringsOf(item),colours.water)
+    for(const pass of [0,1])for(const item of now)if(item.kind==='r'&&!item.bridge){
+      trace(paint,s,item.ways,false);paint.strokeStyle=pass?'#e4dac2':'#a8966f';paint.lineWidth=(wide(item.rank)+(pass?0:2.5))*s;paint.stroke()
+    }
+    for(const item of now)if(item.kind==='a'||['temple','baths','bathsDome','court'].includes(item.model.kind))fill(item.parts.map(p=>p.ring),item.kind==='m'?'#b9b98a':'#d9cfb8')
+    // The edge fades into the country beyond.
+    for(const [a,b,c,d] of [[0,0,1,0],[1,0,0,0],[0,0,0,1],[0,1,0,0]]){
+      const e=700*s,g=paint.createLinearGradient(a?sheet.width:0,b?sheet.height:0,a?sheet.width-e:c?e:0,b?sheet.height-e:d?e:0)
+      g.addColorStop(0,country);g.addColorStop(1,country+'00');paint.fillStyle=g;paint.fillRect(0,0,sheet.width,sheet.height)
+    }
+    texture.needsUpdate=true
+  }
+
+  // touch: which triangles belong to which monument
+  let shown=[],marks=[],touch=[]
+  function build(){
+    const began=performance.now()
+    const y0=year(),now=items.filter(i=>stands(i.row,y0)),mesh=new Mesh(),lift=city.river
+    for(const item of now)item.bridge=item.kind==='r'&&/^Pons /.test(item.name[0])
+    const grounds=now.filter(i=>i.kind==='g'),town_=grounds.at(-1)?.parts[0]?.ring
+    land.reset()
+    // Large sites are levelled first, so that a temple stands on the terrace of its court.
+    const built=now.filter(i=>i.parts.length&&!'ghoij'.includes(i.kind)&&i.model.kind!=='none')
+    const size=i=>Math.abs(area(i.parts[0].ring))
+    built.sort((a,b)=>size(b)-size(a))
+    for(const item of built){
+      const {kind}=item.model
+      // Parts far from each other, as four temples in a row, share one level.
+      const levels=item.parts.map(p=>land.level(p.ring,lift))
+      item.base=kind==='camp'?levels[0]:Math.max(...levels.slice(0,1))
+    }
+    for(const item of built)item.base=Math.max(lift+2,land.at(frame(item.parts[0].ring).x,frame(item.parts[0].ring).z))
+    const front=/Venus Genetrix|Magna Mater/
+    for(const item of built){
+      const {kind,height}=item.model,o={}
+      if(kind==='circus'&&item.name[0]==='Circus Maximus')o.obelisks=[...y0>=-10?[[.02,24]]:[],...y0>=357?[[-.1,32]]:[]]
+      if(kind==='circus'&&/Stadium|Naumachia/.test(item.name[0]))o.spina=false
+      if(kind==='arena')o.rank=0
+      item.top=item.base+height
+      mesh.part(item,()=>models[kind](mesh,item.parts,height,item.base,o))
+    }
+    const walls=now.filter(i=>i.kind==='w'),nearest=([x,z])=>{
+      let best,far=130
+      for(const w of walls)for(const way of w.ways)for(const p of along(way,8)){const d=Math.hypot(p[0]-x,p[1]-z);if(d<far){far=d;best=p}}
+      return best
+    }
+    for(const item of walls){
+      const raised=city.walls.raised,[h,source]=city.walls[item.name[0]]||city.walls.default,high=!city.walls[item.name[0]]&&y0>=raised[0]?raised[1]:h
+      item.model={kind:'wall',height:high,source:source}
+      mesh.part(item,()=>{for(const way of item.ways)wall(mesh,way,high,land.at,city.walls[item.name[0]]?'stone':'brick',city.walls[item.name[0]]?0:29.6)})
+    }
+    for(const item of now){
+      if(item.kind==='x'&&/^Porta/.test(item.name[0])&&(!item.parts.length||item.model.kind==='gate')){
+        const p=nearest(item.spot)
+        if(!p)continue
+        const base=land.at(p[0],p[1]);item.top=base+15;item.model={kind:'none',height:15}
+        mesh.part(item,()=>models.gate(mesh,[],15,base,{direction:[p[2],p[3]],at:[p[0],p[1]]}))
+      }else if(item.kind==='q'){
+        const h=city.arcades[item.name[0]]||(!item.name[0]&&city.arcades['Aqua Claudia'])
+        if(h){item.model={kind:'arcade',height:h};mesh.part(item,()=>{for(const way of item.ways)aqueduct(mesh,way,h,land.at)})}
+      }else if(item.bridge)mesh.part(item,()=>{for(const way of item.ways)item.top=bridge(mesh,way,lift,land.at,item.name[0]==='Pons Sublicius')+2})
+    }
+
+    /* Houses, first as a map of what is free. */
+    const f=1/fine
+    pen.globalCompositeOperation='source-over';pen.fillStyle='#000';pen.fillRect(0,0,plot.width,plot.height)
+    if(town_){trace(pen,f,[town_]);pen.fillStyle='#fff';pen.fill()}
+    pen.fillStyle=pen.strokeStyle='#000';pen.lineJoin='round'
+    for(const item of now){
+      if('gzj'.includes(item.kind))continue
+      const line_='rwq'.includes(item.kind)
+      if(line_){trace(pen,f,item.ways,false);pen.lineWidth=(item.kind==='r'?wide(item.rank)+3:12)*f;pen.stroke()}
+      else if(item.parts.length&&item.model.kind!=='none'||'oh'.includes(item.kind)&&item.parts.length){trace(pen,f,item.parts.map(p=>p.ring));pen.fill('nonzero');pen.lineWidth=(item.kind==='h'?26:item.rank===0&&item.model.height>20?36:9)*f;pen.stroke()}
+    }
+    for(const [,,,ring] of clear()){trace(pen,f,[ring]);pen.fill()}
+    const {data}=pen.getImageData(0,0,plot.width,plot.height),open=new Uint8Array(plot.width*plot.height)
+    for(let i=0;i<open.length;i++)open[i]=data[i*4]>127?1:0
+    const spot=(x,z)=>{const i=Math.floor((x+x1)*f),j=Math.floor((z+z1)*f);return i<0||j<0||i>=plot.width||j>=plot.height?-1:j*plot.width+i}
+    const free_=(x,z)=>{const i=spot(x,z);return i>=0&&open[i]===1}
+    const take=r=>{for(let a=-r.l/2;a<=r.l/2;a+=2.5)for(let b=-r.w/2;b<=r.w/2;b+=2.5){const i=spot(r.x+a*r.ux-b*r.uz,r.z+a*r.uz+b*r.ux);if(i>=0)open[i]=0}}
+    const huts=y0<-600,[cx,cz]=place(12.487,41.8935),streets=now.filter(i=>i.kind==='r'&&!i.bridge).flatMap(i=>i.ways)
+    // Low houses at first; blocks of flats near the centre later.
+    const middle=huts?3.4:y0<-300?5.5:y0<-60?9.5:y0<64?13:15.5
+    const tall=(x,z)=>huts?middle:Math.max(5.5,middle*(1.12-Math.hypot(x-cx,z-cz)/4200))
+    let list=[],bounds
+    if(town_){
+      bounds=[Infinity,Infinity,-Infinity,-Infinity];for(const [x,z] of town_)bounds=[Math.min(bounds[0],x),Math.min(bounds[1],z),Math.max(bounds[2],x),Math.max(bounds[3],z)]
+      const share=huts?.3:y0<-378?.6:y0<=410?.97:Math.max(.25,.97-(y0-410)/230*.75)
+      list=houses({box:bounds,free:free_,take,streets,tall,kind:huts?'huts':'town',share})
+    }
+    // In squares of 700 metres, so that those outside the view are skipped.
+    const squares=new Map(),square=(x,z)=>{const key=Math.floor(x/700)+','+Math.floor(z/700);if(!squares.has(key))squares.set(key,new Mesh());return squares.get(key)}
+    for(const h of list)house(square(h.x,h.z),h,land.at,huts)
+    const next=random(11),gardens=now.filter(i=>i.kind==='o'),wet=ringsOf(river)
+    const plant=(x,z,h)=>tree(square(x,z),x,z,land.at(x,z)-.3,h,next())
+    for(const item of gardens){const a=frame(item.parts[0].ring);for(let i=0;i<a.l*a.w/260;i++){const x=a.x+(next()-.5)*a.l*1.1,z=a.z+(next()-.5)*a.l*1.1;if(inside(item.parts[0].ring,x,z))plant(x,z,7+next()*8)}}
+    for(const [,,ink,ring] of clear())if(ink==='#b5b184'){const a=frame(ring);for(let i=0;i<420;i++){const x=a.x+(next()-.5)*a.l,z=a.z+(next()-.5)*a.l;if(inside(ring,x,z)&&!built.some(b=>{const f=frame(b.parts[0].ring);return Math.abs((x-f.x)*f.ux+(z-f.z)*f.uz)<f.l/2+5&&Math.abs((z-f.z)*f.ux-(x-f.x)*f.uz)<f.w/2+5}))plant(x,z,6+next()*8)}}
+    for(const item of now)if(item.kind==='m'&&item.parts[0]?.holes.length){
+      const hole=item.parts[0].holes[0],a=frame(hole),b=item.parts[1]&&frame(item.parts[1].ring)
+      for(let i=0;i<a.l*a.w/900;i++){
+        const x=a.x+(next()-.5)*a.l*1.1,z=a.z+(next()-.5)*a.l*1.1
+        if(inside(hole,x,z)&&!(b&&Math.abs((x-b.x)*b.ux+(z-b.z)*b.uz)<b.l/2+22&&Math.abs((z-b.z)*b.ux-(x-b.x)*b.uz)<b.w/2+22))plant(x,z,8+next()*5)
+      }
+    }
+    for(let i=0;i<(phone?3500:5500);i++){
+      const x=(next()*2-1)*(x1-60),z=(next()*2-1)*(z1-60),h=5+next()*8
+      if(town_&&inside(town_,x,z)){if(next()<.25&&free_(x,z))plant(x,z,h);continue}
+      if(land.at(x,z)<lift+2.5||inside(wet[0],x,z)||built.some(b=>inside(b.parts[0].ring,x,z)))continue
+      plant(x,z,h)
+    }
+    const swap=(object,made)=>{object.geometry.dispose();object.geometry=made}
+    swap(monuments,geometry(mesh,true));touch=mesh.parts
+    for(const old of town.children)old.geometry.dispose()
+    town.clear()
+    for(const part of squares.values()){const m=new T.Mesh(geometry(part),plaster);m.castShadow=m.receiveShadow=true;town.add(m)}
+    const position=shape.attributes.position
+    for(let i=0;i<position.count;i++){
+      const x=position.getX(i),z=position.getZ(i),edge=Math.min(1,Math.min(x1-Math.abs(x),z1-Math.abs(z))/600)
+      position.setY(i,2.1+(land.heights[i]-2.1)*(edge*edge*(3-2*edge)))
+    }
+    position.needsUpdate=true;shape.computeVertexNormals();shape.computeBoundingSphere()
+    draw(now,town_)
+    shown=now.filter(i=>i.name[0]&&i.kind!=='g'&&i.model.kind!=='gone')
+    host.dataset.houses=list.length
+    shade(true);redraw()
+    performance.measure('city',{start:began})
+  }
+
+  /* Shadows are drawn again only when the view has moved to another part or scale. */
+  let shaded
+  function shade(force){
+    const reach=Math.min(4800,Math.max(260,camera.position.distanceTo(controls.target)*.95)),{x,z}=controls.target
+    if(!force&&shaded&&Math.hypot(x-shaded.x,z-shaded.z)<shaded.reach*.25&&reach<shaded.reach*1.35&&reach>shaded.reach*.6)return
+    shaded={x,z,reach}
+    sun.target.position.set(x,20,z);sun.position.copy(aim).multiplyScalar(6000).add(sun.target.position)
+    Object.assign(sun.shadow.camera,{left:-reach,right:reach,top:reach,bottom:-reach,near:100,far:13000});sun.shadow.camera.updateProjectionMatrix()
+    sun.shadow.normalBias=reach/900;sun.shadow.bias=-.0004
+    sun.target.updateMatrixWorld();renderer.shadowMap.needsUpdate=true
+  }
+
+  /* Names on their own sheet above the city. */
+  const ctx=names.getContext('2d'),v=new T.Vector3()
+  let w=0,h=0,pending,settle,lost=false
+  function title(){
+    const german=Number(language==='de'),ratio=names.width/w
+    ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);ctx.textBaseline='middle';ctx.lineJoin='round'
+    marks=[]
+    const boxes=[],said=new Set(),far=camera.position.distanceTo(controls.target)
+    const list=[]
+    for(const item of shown){
+      const district=item.kind==='j',lines='rwq'.includes(item.kind)
+      if(district?far<900:lines&&(far>1500||item.kind==='q'&&item.model.kind!=='arcade'))continue
+      const [x,z]=item.spot,y=item.top??land.at(x,z)
+      const away=Math.hypot(x-camera.position.x,y-camera.position.y,z-camera.position.z)
+      if(!district&&away>[14000,4200,1900,900,500,300][item.rank])continue
+      if(!item.top&&!district&&!lines&&item.model.kind==='none')continue
+      v.set(x,y+(district?14:3),z).project(camera)
+      if(v.z>1||Math.abs(v.x)>1||Math.abs(v.y)>1)continue
+      list.push([item,(v.x+1)*w/2,(1-v.y)*h/2,item.rank*2500+away+(district?1500:0)])
+    }
+    list.sort((a,b)=>a[3]-b[3])
+    for(const [item,x,y] of list){
+      const text=item.name[german],district=item.kind==='j'
+      if(said.has(text)||boxes.length>(phone?16:34))continue
+      const size=district?14:item.rank===0?13.5:12
+      ctx.font=`${district?'italic 600':item.rank<2?700:500} ${size}px Georgia,"Times New Roman",serif`
+      const wide_=ctx.measureText(text).width,up=district?0:16,box=[x-wide_/2-4,y-up-size*.8,x+wide_/2+4,y-up+size*.8]
+      if(box[0]<2||box[2]>w-2||box[1]<52||box[3]>h-2||!free(boxes,box))continue
+      boxes.push(box);said.add(text)
+      if(!district){ctx.strokeStyle='#33211a99';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y-up+size*.7);ctx.lineTo(x,y);ctx.stroke()}
+      write(ctx,text,x-wide_/2,y-up,district?'#5b3416':'#2b1c14','#fdf8ebdd',3.5)
+      marks.push([box,item])
+    }
+  }
+  // Where frames take long, the moving picture is drawn with fewer pixels and sharpened once it rests.
+  let last=0,late=0,coarse=false
+  const sharp=()=>Math.min(2,devicePixelRatio)
+  function pace(now){
+    const gap=now-last
+    last=now
+    if(gap<200)late=Math.max(0,late+(gap>28?1:-1))
+    if(late>8&&!coarse&&sharp()>1){coarse=true;renderer.setPixelRatio(Math.max(1,sharp()*.6))}
+  }
+  function redraw(){
+    if(pending||lost)return
+    pending=requestAnimationFrame(now=>{
+      pending=0
+      if(!w||!h||lost)return
+      pace(now)
+      renderer.render(world,camera);title()
+    })
+  }
+  let holding=false
+  controls.addEventListener('change',()=>{
+    if(holding)return
+    holding=true
+    // The view stays above the ground, and what it turns about lies on it.
+    const {target}=controls
+    target.x=Math.max(-x1*.9,Math.min(x1*.9,target.x));target.z=Math.max(-z1*.9,Math.min(z1*.9,target.z))
+    const lift=land.at(target.x,target.z)+6-target.y
+    if(Math.abs(lift)>.5){target.y+=lift*.2;camera.position.y+=lift*.2}
+    const floor_=land.at(camera.position.x,camera.position.z)+14
+    if(camera.position.y<floor_){camera.position.y=floor_;camera.lookAt(target)}
+    holding=false
+    camera.near=Math.max(2,camera.position.distanceTo(target)/60);camera.updateProjectionMatrix()
+    redraw()
+    clearTimeout(settle);settle=setTimeout(()=>{if(coarse){coarse=false;renderer.setPixelRatio(sharp())}shade();redraw()},140)
+  })
+  function zoom(factor){
+    const away=camera.position.clone().sub(controls.target),l=away.length()
+    camera.position.copy(controls.target).add(away.setLength(Math.max(controls.minDistance,Math.min(controls.maxDistance,l/factor))))
+    controls.update()
+  }
+  let flight
+  function fly(to,from=[controls.target.clone(),camera.position.clone()]){
+    cancelAnimationFrame(flight)
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){controls.target.copy(to[0]);camera.position.copy(to[1]);controls.update();return}
+    const start=performance.now()
+    const step=now=>{
+      const p=Math.min(1,(now-start)/900),e=p*p*(3-2*p)
+      controls.target.lerpVectors(from[0],to[0],e);camera.position.lerpVectors(from[1],to[1],e);controls.update()
+      if(p<1)flight=requestAnimationFrame(step)
+    }
+    flight=requestAnimationFrame(step)
+  }
+  // turn is the direction of the look, clockwise from north.
+  function goal(lon,lat,far,turn,down=far>2500?.88:1.02){
+    const [x,z]=place(lon,lat),target=new T.Vector3(x,land.at(x,z)+6,z),a=turn*Math.PI/180
+    // A narrow screen needs more distance for the same width.
+    const l=far*Math.max(1,Math.min(1.7,1.15/camera.aspect))
+    return [target,target.clone().add(new T.Vector3(-Math.sin(a)*Math.sin(down)*l,Math.cos(down)*l,Math.cos(a)*Math.sin(down)*l))]
+  }
+  const look=(...where)=>fly(goal(...where)),start=()=>city.sights[0].slice(1)
+  trackpad(canvas,{zoom,rotate:deg=>{controls.rotateLeft(-deg*Math.PI/180);controls.update()},swipe:(dx,dy)=>{controls.rotateLeft(dx*Math.PI/h);controls.rotateUp(dy*Math.PI/h);controls.update()}})
+  canvas.addEventListener('keydown',e=>{
+    const [turn,tip]={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key]||[]
+    if(turn!==undefined){controls.rotateLeft(turn*.12);controls.rotateUp(tip*.08);controls.update()}
+    else if('+=-'.includes(e.key))zoom(e.key==='-'?1/1.3:1.3)
+    else return
+    e.preventDefault()
+  })
+  let down
+  canvas.addEventListener('pointerdown',e=>{cancelAnimationFrame(flight);down=e.isPrimary?[e.clientX,e.clientY]:null})
+  canvas.addEventListener('pointerup',e=>{
+    if(!down||!e.isPrimary||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return
+    const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top
+    const named=marks.find(([[a,b,c,d]])=>x>=a-3&&x<=c+3&&y>=b-3&&y<=d+3)
+    if(named)return show(named[1])
+    const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(x/w*2-1,1-y/h*2),camera)
+    // Only the corners are still in memory.
+    const solid=new T.Mesh(new T.BufferGeometry(),stone);solid.geometry.setAttribute('position',monuments.geometry.attributes.position);solid.geometry.boundingSphere=monuments.geometry.boundingSphere
+    const [hit]=ray.intersectObject(solid),item=hit&&touch.find(([a,b])=>hit.faceIndex>=a&&hit.faceIndex<b)?.[2]
+    show(item?.name[0]?item:null)
+  })
+  function resize(){
+    w=host.clientWidth;h=host.clientHeight
+    if(!w||!h)return
+    const ratio=sharp()
+    renderer.setPixelRatio(ratio);renderer.setSize(w,h,false)
+    names.width=w*ratio;names.height=h*ratio
+    camera.aspect=w/h;camera.updateProjectionMatrix();redraw()
+  }
+  const observer=new ResizeObserver(resize);observer.observe(host)
+  // A phone may take the graphics card away while the page is in the background.
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true})
+  canvas.addEventListener('webglcontextrestored',()=>{lost=false;build()})
+  resize()
+  const [target,position]=goal(...start());controls.target.copy(target);camera.position.copy(position);controls.update()
+  build()
+  return {build,look,zoom,redraw,home:()=>look(...start()),
+    north(){const away=camera.position.clone().sub(controls.target),flat=Math.hypot(away.x,away.z);fly([controls.target.clone(),controls.target.clone().add(new T.Vector3(0,away.y,flat))])},
+    dispose(){
+      observer.disconnect();cancelAnimationFrame(pending);cancelAnimationFrame(flight);clearTimeout(settle);lost=true
+      controls.dispose();texture.dispose();shape.dispose();monuments.geometry.dispose();beyond.geometry.dispose()
+      for(const m of town.children)m.geometry.dispose()
+      for(const m of [stone,plaster,floor.material,beyond.material])m.dispose()
+      sun.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss()
+      sheet.width=plot.width=0
+    }}
+}

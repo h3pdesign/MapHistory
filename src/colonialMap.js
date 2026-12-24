@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vectors,town,write,veil} from './vectorMap.js'
+import {begin,free,tappable,read,shape,slim,strength,vectors,town,write,veil} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {SEA,rounded} from './curve.js'
 import {expeditions,journey,loadExpedition} from './catalogue.js'
@@ -96,16 +96,16 @@ export function colonialMap(draw,folder){
       // Inland limits are only known roughly, so they are soft.
       ctx.globalAlpha=solid*.55*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
     }
-    const width=Math.max(1,Math.min(2.6,.8+Math.log2(size/3)*.4))
+    const wide=Math.max(1,Math.min(2.6,.8+Math.log2(size/3)*.4)),less=slim(size,wide),width=wide*less
     for(const l of lanes(view,year)){
       if(!seen(l))continue
       tappable(view,l.about,{lines:[l]})
       ctx.beginPath()
       line(l)
       ctx.setLineDash([])
-      ctx.globalAlpha=solid*.55;ctx.strokeStyle=ink.halo;ctx.lineWidth=width+1.8;ctx.stroke()
+      ctx.globalAlpha=solid*.55;ctx.strokeStyle=ink.halo;ctx.lineWidth=width+1.8*less;ctx.stroke()
       ctx.globalAlpha=solid*.9;ctx.strokeStyle=map.powers[l.power][0];ctx.lineWidth=width
-      ctx.setLineDash(l.slaves?[1,width*2.8]:[width*5,width*2.6]);ctx.stroke()
+      ctx.setLineDash(l.slaves?[less,width*2.8]:[width*5,width*2.6]);ctx.stroke()
     }
     for(const row of journeys(view)){
       const near=(row.path||[]).filter(seen)
@@ -114,8 +114,8 @@ export function colonialMap(draw,folder){
       ctx.beginPath()
       for(const piece of near)line(piece)
       ctx.setLineDash([])
-      ctx.globalAlpha=solid;ctx.strokeStyle=ink.halo;ctx.lineWidth=width+2.4;ctx.stroke()
-      ctx.strokeStyle=map.powers[row.power][0];ctx.lineWidth=width+.4;ctx.stroke()
+      ctx.globalAlpha=solid;ctx.strokeStyle=ink.halo;ctx.lineWidth=width+2.4*less;ctx.stroke()
+      ctx.strokeStyle=map.powers[row.power][0];ctx.lineWidth=width+.4*less;ctx.stroke()
     }
     ctx.restore()
     campaigns.base(ctx,view)

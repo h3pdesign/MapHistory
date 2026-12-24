@@ -14,10 +14,11 @@ import {softFrame} from './softEdge.js'
 //   region its place in the list of plans, one of `regions`
 //   note   what else the caption says
 //   straight  walls that run straight from corner to corner, not in a curve
+//   relief true if it opens in 3D, see src/cityView.js. Such a city also stands in `reliefs` of src/links.js
 //   also   more buttons within the plan, each a name and a view
 export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka']}
 export const cities=[
-  {id:'rome',region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,640],usual:320},
+  {id:'rome',relief:true,region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,640],usual:320},
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
   {id:'constantinople',region:'east',name:['Constantinople','Konstantinopel'],old:[[330,'Byzantium','Byzantion']],view:[28.953,41.013,1900],box:[28.9,40.98,29.01,41.05],span:[-657,1699],usual:565},
   {id:'babylon',region:'mesopotamia',name:['Babylon','Babylon'],view:[44.426,32.541,1700],box:[44.4,32.51,44.46,32.58],span:[-1894,100],usual:-540},
@@ -98,6 +99,22 @@ export const cities=[
   {id:'lisbon',region:'west',name:['Lisbon','Lissabon'],old:[[714,'Olisipo','Olisipo'],[1147,'Al-Ushbuna','Al-Uschbuna']],view:[-9.137,38.716,2300],box:[-9.215,38.677,-9.065,38.749],span:[-200,2026],usual:1700},
   {id:'moscow',region:'eastern',name:['Moscow','Moskau'],view:[37.618,55.752,2300],box:[37.506,55.698,37.73,55.806],span:[1147,2026],usual:1700},
   {id:'petersburg',region:'eastern',name:['Saint Petersburg','Sankt Petersburg'],old:[[1914,'Saint Petersburg','Sankt Petersburg'],[1924,'Petrograd','Petrograd'],[1991,'Leningrad','Leningrad']],view:[30.315,59.94,2300],box:[30.189,59.891,30.441,59.989],span:[1703,2026],usual:1800},
+  {id:'stockholm',region:'nordic',name:['Stockholm','Stockholm'],view:[18.07,59.326,2300],box:[17.982,59.29,18.158,59.362],span:[1252,2026],usual:1750},
+  {id:'warsaw',region:'eastern',name:['Warsaw','Warschau'],view:[21.012,52.238,2300],box:[20.931,52.189,21.093,52.287],span:[1300,2026],usual:1770},
+  {id:'budapest',region:'north',name:['Budapest','Budapest'],old:[[1873,'Buda and Pest','Buda und Pest']],view:[19.048,47.499,2300],box:[18.968,47.446,19.128,47.554],span:[1230,2026],usual:1900},
+  {id:'venice',region:'italy',name:['Venice','Venedig'],view:[12.337,45.436,3600],box:[12.286,45.413,12.388,45.459],span:[810,2026],usual:1500},
+  {id:'edinburgh',region:'west',name:['Edinburgh','Edinburgh'],view:[-3.193,55.95,2300],box:[-3.273,55.919,-3.113,55.981],span:[1130,2026],usual:1830},
+  {id:'dublin',region:'west',name:['Dublin','Dublin'],view:[-6.265,53.346,2300],box:[-6.34,53.315,-6.19,53.377],span:[841,2026],usual:1800},
+  {id:'brussels',region:'west',name:['Brussels','Brüssel'],view:[4.353,50.847,2300],box:[4.289,50.811,4.417,50.883],span:[1000,2026],usual:1700},
+  {id:'florence',region:'italy',name:['Florence','Florenz'],view:[11.256,43.771,2300],box:[11.212,43.744,11.3,43.798],span:[-30,2026],usual:1500},
+  {id:'antwerp',region:'west',name:['Antwerp','Antwerpen'],view:[4.402,51.219,2300],box:[4.345,51.183,4.459,51.255],span:[980,2026],usual:1560},
+  {id:'bruges',region:'west',name:['Bruges','Brügge'],view:[3.225,51.209,3600],box:[3.189,51.189,3.261,51.229],span:[850,2026],usual:1400},
+  {id:'munich',region:'north',name:['Munich','München'],view:[11.575,48.138,2300],box:[11.508,48.102,11.642,48.174],span:[1158,2026],usual:1850},
+  {id:'nuremberg',region:'north',name:['Nuremberg','Nürnberg'],view:[11.078,49.454,3300],box:[11.03,49.425,11.126,49.483],span:[1050,2026],usual:1500},
+  {id:'frankfurt',region:'north',name:['Frankfurt','Frankfurt am Main'],view:[8.682,50.111,2300],box:[8.619,50.082,8.745,50.14],span:[794,2026],usual:1750},
+  {id:'luebeck',region:'north',name:['Lübeck','Lübeck'],view:[10.686,53.867,3300],box:[10.646,53.844,10.726,53.89],span:[1143,2026],usual:1400},
+  {id:'dresden',region:'north',name:['Dresden','Dresden'],view:[13.74,51.053,2300],box:[13.676,51.024,13.804,51.082],span:[1206,2026],usual:1750},
+  {id:'koenigsberg',region:'north',name:['Kaliningrad','Kaliningrad'],old:[[1946,'Königsberg','Königsberg']],view:[20.51,54.71,2300],box:[20.448,54.683,20.572,54.737],span:[1255,2026],usual:1800},
   {id:'beijing',region:'east',name:['Beijing','Peking'],old:[[1153,'Nanjing of the Liao','Nanjing der Liao'],[1215,'Zhongdu','Zhongdu'],[1267,'Yanjing','Yanjing'],[1369,'Dadu','Dadu'],[1403,'Beiping','Beiping']],view:[116.388,39.916,2300],box:[116.29,39.84,116.47,40],span:[938,2026],usual:1750},
   {id:'athens',region:'greece',name:['Athens','Athen'],view:[23.725,37.9735,2300],box:[23.615,37.92,23.75,37.995],span:[-800,600],usual:-410},
   {id:'sparta',region:'greece',name:['Sparta','Sparta'],view:[22.4285,37.079,2600],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:250},
@@ -187,6 +204,13 @@ export const nameIn=({name,old=[]},year,german)=>(old.find(([until])=>year<until
 // Whether something stood in a year or at any time until a later one.
 export const stands=([,,from,to],year,until=year)=>(from??-Infinity)<=until&&(to??Infinity)>=year
 const within=([w,s,e,n],lon,lat,by=0)=>lon>w-by&&lon<e+by&&lat>s-by&&lat<n+by
+// The view of a city in 3D loads when it opens. The address leads back to it; the Mac app keeps its own.
+export async function openRelief({id},year){
+  const link=hash=>{if(!window.webkit?.messageHandlers?.mapHistory)history.replaceState(null,'',hash)}
+  const {openCity}=await import('./cityView.js')
+  link('#'+id+'-3d')
+  await openCity(id,year,()=>{if(location.hash==='#'+id+'-3d')link('#history')})
+}
 // The plan of a town or site on a map, by its place and one of its names.
 export const planOf=({points:[lon,lat]},names)=>cities.find(c=>within(c.box,lon,lat,.02)&&[c.name,...(c.old||[]).map(o=>o.slice(1))].some(pair=>pair.some(name=>names.includes(name))))
 let egypt
@@ -219,7 +243,7 @@ function cutAt({items,unit=1e6},box){
   }
   return cut
 }
-function unpack(items,unit=1e6,straight=false){
+export function unpack(items,unit=1e6,straight=false){
   let quarter=0
   const outline=points=>measured(points,unit)
   return soften(items.map(row=>{
@@ -250,8 +274,9 @@ export function plans(draw){
   // The city whose plan fills the view.
   function here(view){
     if(sizeOf(view)<near)return null
-    const beside=by=>cities.find(c=>within(c.box,view.lon,view.lat,by)),found=beside(0)||beside(.02),year=found&&yearShown(found,view.years)
-    return found&&year!==null?{...found,year}:null
+    // Two plans of one place, such as Aquincum and Budapest, follow each other.
+    const beside=by=>cities.find(c=>within(c.box,view.lon,view.lat,by)&&yearShown(c,view.years)!==null),found=beside(0)||beside(.02)
+    return found?{...found,year:yearShown(found,view.years)}:null
   }
   // The smaller sites of Egypt in view, with what stood there at any time of the visible years.
   function temples(view){
@@ -442,6 +467,12 @@ export function plans(draw){
     }
     const row=group=>{const list=make('div','','campaigns');list.append(...group.flatMap(c=>[button(c),...(c.also||[]).map(([en,de,...view])=>button(c,german?de:en,view))]));return list}
     host.append(make('div',['City plans','Stadtpläne'][german]+(found.some(c=>c.region==='egypt')?[' and temples',' und Tempel'][german]:''),'atlasHeading'))
+    const solid=found.filter(c=>c.relief)
+    if(solid.length){
+      const list=make('div','','campaigns')
+      for(const c of solid)list.append(Object.assign(make('button',c.name[german]+' · 3D'),{onclick:()=>openRelief(c,yearShown(c,api.years()))}))
+      host.append(list)
+    }
     if(found.length<=few)return host.append(row(found))
     const fold=(name,content)=>{const part=make('details','','planRegion');part.append(make('summary',name),content);return part}
     // Many plans are folded up by region.

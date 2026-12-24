@@ -492,7 +492,7 @@ Dates before about 320 BCE are debated, above all those of the Buddha. Coasts an
 
 ## Megalithic sites
 
-**Megalithic sites worldwide** appears by itself when you choose **Megalithic sites**. It shows about 27,600 places where people set up large stones: dolmens, passage graves, gallery and court tombs, long barrows, standing stones, stone rows, circles and henges, stone ships, the nuraghi of Sardinia, the talayots of Menorca, temples, platforms and carved stones. Each of 13 groups has its own sign and colour, and the legend switches them on and off. From afar only the 92 best known sites and a few others show. More appear as you zoom in, up close with their names. A click tells the kind, the usual time of that kind and where the site is recorded. The best known sites have a text with its own source.
+**Megalithic sites worldwide** appears by itself when you choose **Megalithic sites**. It shows about 27,500 places where people set up large stones: dolmens, passage graves, gallery and court tombs, long barrows, standing stones, stone rows, circles and henges, stone ships, the nuraghi of Sardinia, the talayots of Menorca, temples, platforms and carved stones. Each of 13 groups has its own sign and colour, and the legend switches them on and off. From afar only the 92 best known sites and a few others show. More appear as you zoom in, up close with their names. A click tells the kind, the usual time of that kind and where the site is recorded. The best known sites have a text with its own source.
 
 - Europe: megaliths from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, through an [extract on Zenodo](https://doi.org/10.5281/zenodo.23685254), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). `public/megaliths/sites.json` is derived from it and stays under this licence.
 - Ireland: [megalithic tombs](https://doi.org/10.5281/zenodo.25284765) of the National Monuments Service, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -500,7 +500,7 @@ Dates before about 320 BCE are debated, above all those of the Buddha. Coasts an
 - Worldwide, and most of Scotland, Sweden and Sardinia: [Wikidata](https://www.wikidata.org), [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 - Best known sites and events: `data/megaliths.txt` and `data/chronology-megaliths.txt`, each with its own source.
 
-**Dates.** The registers rarely give any. A site therefore carries the usual time of its kind in its region, and its card says so. About 1,000 sites have no time, because their kind has no agreed one there. These always show. The main times used are:
+**Dates.** The registers rarely give any. A site therefore carries the usual time of its kind in its region, and its card says so. About 900 sites have no time, because their kind has no agreed one there. These always show. The main times used are:
 
 | Kind | Usual time |
 | --- | --- |
@@ -513,6 +513,6 @@ Dates before about 320 BCE are debated, above all those of the Buddha. Coasts an
 | Stone ships | 1000 BCE–1000 CE |
 | Nuraghi, talayots | 1800–900 BCE, 1000–123 BCE |
 
-**Limits.** This is every site that the open data hold, not every site that exists. Asia, Africa, America and the Pacific are thin: together they have a few hundred, although Korea alone counts tens of thousands of dolmens. Denmark, Poland, Bulgaria, Turkey and the Caucasus have gaps too. Sites of one kind within a short distance count once, so a few pairs may be merged and a few sites may stand twice. Modern stone circles and replicas were removed by their names and countries, which may have missed some. Kinds follow the registers and may differ from newer research. The map of Denmark has its own protected monuments, which take the place of these when both are shown up close.
+**Limits.** This is every site that the open data hold, not every site that exists. Asia, Africa, America and the Pacific are thin: together they have a few hundred, although Korea alone counts tens of thousands of dolmens. Denmark, Poland, Bulgaria, Turkey and the Caucasus have gaps too. Sites of one kind within a short distance count once, so a few pairs may be merged and a few sites may stand twice. A sample of about 980 sites was checked by hand, the rest only by scripts. Modern stone circles and replicas were removed by their names and countries, which may have missed some. Kinds follow the registers and may differ from newer research. The map of Denmark has its own protected monuments, which take the place of these when both are shown up close.
 
 `python3 -I scripts/megaliths.py <folder>` rebuilds the map; the script names the files it needs. The Apple TV app does not draw it yet.

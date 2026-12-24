@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vector,vectors,town,write,veil} from './vectorMap.js'
+import {begin,free,tappable,read,shape,slim,strength,vector,vectors,town,write,veil} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {SEA,rounded} from './curve.js'
 import {language} from './i18n.js'
@@ -82,14 +82,14 @@ export function caliphateMap(draw){
       area(fine?detail.periods[i][n]:r.rings,r.tint===9?neighbour:tints[r.tint],r.tint===9?.3:.56,r.tint===9?.3:.6)
     })
     if(!now)map.conquests.forEach((rings,n)=>area(fine?detail.conquests[n]:rings,stages[n],.6))
-    const lines=routes.filter(r=>seen(r.line)),width=Math.min(3.2,1.5+near*.35)
+    const lines=routes.filter(r=>seen(r.line)),wide=Math.min(3.2,1.5+near*.35),less=slim(size,wide),width=wide*less
     for(const r of lines)tappable(view,r.about,{lines:[r.line]})
     if(lines.length){
       const path=list=>{ctx.beginPath();for(const r of list)line(r.line)}
-      ctx.globalAlpha=solid*.75;ctx.strokeStyle=ink.halo;ctx.lineWidth=width+2.4
+      ctx.globalAlpha=solid*.75;ctx.strokeStyle=ink.halo;ctx.lineWidth=width+2.4*less
       path(lines);ctx.stroke()
       for(const [kind,dash] of [['l',[]],['s',[7,5]]]){
-        ctx.globalAlpha=solid*.95;ctx.strokeStyle=kind==='l'?ink.land:ink.sea;ctx.lineWidth=width;ctx.setLineDash(dash)
+        ctx.globalAlpha=solid*.95;ctx.strokeStyle=kind==='l'?ink.land:ink.sea;ctx.lineWidth=width;ctx.setLineDash(dash.map(d=>d*less))
         path(lines.filter(r=>r.kind===kind));ctx.stroke()
       }
       ctx.setLineDash([])

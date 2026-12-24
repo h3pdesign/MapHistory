@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vectors,town,write,veil} from './vectorMap.js'
+import {begin,free,tappable,read,shape,slim,strength,vectors,town,write,veil} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
@@ -59,9 +59,9 @@ export function africaMap(draw){
     if(roads.length){
       ctx.beginPath()
       roads.forEach(line)
-      const width=Math.min(2.2,.7+Math.log2(size/6)*.35)
-      ctx.globalAlpha=solid*.6;ctx.strokeStyle=ink.halo;ctx.lineWidth=width+1.8;ctx.stroke()
-      ctx.globalAlpha=solid*.85;ctx.strokeStyle=ink.road;ctx.lineWidth=width;ctx.setLineDash([1,width*2.6]);ctx.stroke();ctx.setLineDash([])
+      const wide=Math.min(2.2,.7+Math.log2(size/6)*.35),less=slim(size,wide),width=wide*less
+      ctx.globalAlpha=solid*.6;ctx.strokeStyle=ink.halo;ctx.lineWidth=width+1.8*less;ctx.stroke()
+      ctx.globalAlpha=solid*.85;ctx.strokeStyle=ink.road;ctx.lineWidth=width;ctx.setLineDash([less,width*2.6]);ctx.stroke();ctx.setLineDash([])
     }
     ctx.restore()
     campaigns.base(ctx,view)

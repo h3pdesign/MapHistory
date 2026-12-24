@@ -1,6 +1,6 @@
 import {language} from './i18n.js'
 import {read} from './vectorMap.js'
-import {planOf,siteOf} from './plans.js'
+import {openRelief,planOf,siteOf} from './plans.js'
 
 // What a click or tap on a town or site of a drawn map opens. While a map draws, it adds a mark for each
 // place to view.towns through town() in vectorMap.js. The dates and the names of today come from
@@ -160,6 +160,7 @@ export async function townCard(section,{about},open){
     const links=make('div','','tripLinks'),show=make('button',text,'followRoute')
     show.onclick=()=>open(plan)
     links.append(show)
+    if(plan.relief)links.append(Object.assign(make('button',t('Show the city in 3D','Stadt in 3D zeigen'),'followRoute'),{onclick:()=>openRelief(plan)}))
     foot.before(links)
   }
   const plan=open&&planOf(about.place,about.names)

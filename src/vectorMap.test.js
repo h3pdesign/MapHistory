@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {geoOrthographic,geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection} from 'd3-geo'
-import {begin,centreFor,course,pointAt,screenPoint} from './vectorMap.js'
+import {begin,centreFor,course,pointAt,screenPoint,slim} from './vectorMap.js'
 
 test('Points of the drawn maps match the projections of the atlas',()=>{
   const tilt=.6
@@ -66,4 +66,12 @@ test('An outline around the view still encloses all of it',()=>{
       assert.ok(inside,`${solid} from ${shift}: corner ${x},${y} is cut off`)
     }
   }
+})
+test('Routes are thinnest on the whole globe and grow steadily while zooming in',()=>{
+  const wide=size=>3*slim(size,3),sizes=[2,4,8,20,60,128,1000]
+  assert.equal(wide(4),1.5)
+  assert.ok(sizes.every((size,i)=>!i||wide(size)>=wide(sizes[i-1]))&&wide(1000)<3)
+  // Fine lines stay visible.
+  assert.equal(1.2*slim(3,1.2),.75)
+  assert.equal(slim(3,.6),1)
 })

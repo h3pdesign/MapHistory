@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vector,vectors,town,write,veil} from './vectorMap.js'
+import {begin,free,tappable,read,shape,slim,strength,vector,vectors,town,write,veil} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
@@ -70,16 +70,16 @@ export function mongolMap(draw){
     const near=Math.max(0,Math.log2(size/6)),width=Math.min(3,1+near*.4),kinds=[[],[],[],[]]
     if(!view.noRoutes)for(const r of from.routes)if((r.kind===0||r.kind===2||size>7)&&seen(r))kinds[r.kind].push(r)
     kinds.forEach((lines,i)=>tappable(view,known[i],{lines,quiet:true}))
-    function stroke(items,colour,width,opacity,dash=[]){
+    function stroke(items,colour,width,opacity,dash=[],less=slim(size,width)){
       if(!items.length)return
       ctx.beginPath()
       for(const item of items)line(item,!dash.length)
-      ctx.globalAlpha=solid*opacity;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke()
+      ctx.globalAlpha=solid*opacity;ctx.strokeStyle=colour;ctx.lineWidth=width*less;ctx.setLineDash(dash.map(d=>d*less));ctx.stroke()
     }
     stroke(kinds[3],ink.sea,width*.6,.45,[3,5])
     stroke(kinds[2],ink.sea,width*.9,.75,[7,5])
     stroke(kinds[1],ink.minor,width*.6,Math.min(.8,.4+near*.12))
-    stroke(kinds[0],ink.halo,width+2,.7)
+    stroke(kinds[0],ink.halo,width+2,.7,[],slim(size,width))
     stroke(kinds[0],ink.road,width,.95)
     ctx.restore()
     finish()
