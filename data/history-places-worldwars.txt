@@ -57,7 +57,7 @@ WWSusegana 12.25 45.85 Piave
 WWAmiens 2.30 49.89 Amiens
 WWBaku 49.87 40.41 Baku
 WWStMihiel 5.54 48.89 Saint-Mihiel
-WWDobroPole 21.88 41.17 Dobro Pole
+WWDobroPole 21.88 41.04 Dobro Pole
 WWGrandpre 4.87 49.34 Grandpré
 WWVittorioVeneto 12.30 45.99 Vittorio Veneto
 WWMoudros 25.27 39.87 Moudros~Mudros
@@ -69,7 +69,7 @@ WWTaierzhuang 117.733 34.56 Taierzhuang
 WWKhalkhin 118.6 47.65 Khalkhin Gol
 WWGrodno 23.83 53.68 Grodno
 WWSuomussalmi 28.91 64.885 Suomussalmi
-WWSumma 29.10 60.55 Summa
+WWSumma 29.01 60.51 Summa
 WWNarvik 17.43 68.44 Narvik
 WWEbenEmael 5.68 50.80 Eben-Emael
 WWRotterdam 4.48 51.92 Rotterdam
@@ -124,7 +124,7 @@ WWHengyang 112.61 26.89 Hengyang
 WWStTropez 6.65 43.25 Saint-Tropez
 WWFalaise -0.20 48.89 Falaise
 WWIasi 27.60 47.16 Iași~Jassy
-WWPeleliu 134.3 6.95 Peleliu
+WWPeleliu 134.25 7.01 Peleliu
 WWArnhem 5.91 51.98 Arnhem
 WWAachen 6.08 50.78 Aachen
 WWLeyteGulf 125.5 10.8 Leyte Gulf~Golf von Leyte
@@ -142,7 +142,7 @@ WWKoenigsberg 20.51 54.71 Königsberg
 WWTorgau 13.00 51.56 Torgau
 WWKarlshorst 13.540 52.486 Berlin-Karlshorst
 WWHiroshimaDome 132.4536 34.3955 Hiroshima
-WWNagasaki 129.8 32.7 Nagasaki
+WWNagasaki 129.863 32.774 Nagasaki
 WWMudanjiang 129.62 44.58 Mudanjiang
 WWTokyoBay 139.76 35.354 Tokyo Bay~Bucht von Tokio
 WWTokyoSumida 139.80 35.70 Tokyo~Tokio

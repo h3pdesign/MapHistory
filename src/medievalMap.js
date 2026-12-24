@@ -2,6 +2,7 @@ import {begin,free,read,shape,strength,vector,vectors,write} from './vectorMap.j
 import {language} from './i18n.js'
 
 // Europe around 1400: realms, roads, named routes and towns. scripts/medieval.py builds the data.
+// renaissanceMap.js draws Europe in 1494 with it and gives its own notes and marks for towns.
 const tints=['#c98a63','#8faa6c','#d6b85f','#7fa48f','#b78fa6','#8fa3bf']
 const ink={road:'#8c2f1c',minor:'#9a5a38',roman:'#7d6a5c',route:'#1f4e5f',border:'#5d4034',empire:'#7a3b78',text:'#33211a',realm:'#6b2f20',halo:'#fbf5e4',see:'#5b3a7a',hanse:'#1f6f78',pass:'#6b5a43'}
 // Screen pixels per degree from which each class of place appears.
@@ -20,17 +21,23 @@ function about(notes){
   }
   return words.join(' · ')
 }
-export function medievalMap(draw){
+// Outline and colour of a town, or nothing for a plain one.
+function mark(notes){
+  if(notes==='p')return ['peak',ink.pass]
+  if(/\b[hk]\b/.test(notes))return ['square',ink.hanse]
+  if(/\bs\b/.test(notes))return ['dot',ink.see]
+}
+export function medievalMap(draw,style={folder:'medieval',about,mark}){
   const at=[0,0,0],spot=new Float32Array(3)
   let map,detail,loading,wanted=false
   function load(){
-    return loading??=read('medieval/map').then(data=>{
+    return loading??=read(style.folder+'/map').then(data=>{
       map={
         realms:data.realms.map(([en,de,lon,lat,tint,rings])=>({en,de,at:[lon,lat],tint,rings:rings.map(r=>shape(r,1000))})),
         borders:data.borders.map(b=>shape(b,1000,1)),
         roads:data.roads.map(r=>shape(r,1000,1)),
         routes:data.routes.map(([en,de,line])=>({en,de,line:shape(line,1000)})),
-        places:data.places.map(([rank,lon,lat,en,de,notes])=>({rank,en,de,notes,points:[lon,lat]}))
+        places:data.places.map(([rank,lon,lat,en,de,notes])=>({rank,en,de,notes,mark:style.mark(notes),points:[lon,lat]}))
       }
       for(const r of map.realms)r.reach=Math.max(0,...r.rings.map(x=>x.reach))
     }).catch(error=>{loading=null;throw error})
@@ -38,7 +45,7 @@ export function medievalMap(draw){
   function refine(){
     if(wanted)return
     wanted=true
-    read('medieval/detail').then(data=>{
+    read(style.folder+'/detail').then(data=>{
       detail={realms:data.realms.map(rings=>rings.map(r=>shape(r,10000))),roads:data.roads.map(r=>shape(r,10000,1))}
       draw()
     }).catch(()=>{wanted=false})
@@ -166,13 +173,13 @@ export function medievalMap(draw){
       const r=[3.8,3,2.4,2.1,1.7][p.rank]*(size>60?1.2:1)
       if(!free(taken,[x-r,y-r,x+r,y+r]))continue
       taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
-      const pass=p.notes==='p',see=/\bs\b/.test(p.notes),hanse=/\b[hk]\b/.test(p.notes)
+      const [form,colour]=p.mark||[]
       ctx.beginPath()
-      if(pass){ctx.moveTo(x,y-r*1.4);ctx.lineTo(x+r*1.4,y+r);ctx.lineTo(x-r*1.4,y+r);ctx.closePath()}
-      else if(hanse)ctx.rect(x-r,y-r,2*r,2*r)
+      if(form==='peak'){ctx.moveTo(x,y-r*1.4);ctx.lineTo(x+r*1.4,y+r);ctx.lineTo(x-r*1.4,y+r);ctx.closePath()}
+      else if(form==='square')ctx.rect(x-r,y-r,2*r,2*r)
       else ctx.arc(x,y,r,0,7)
-      ctx.fillStyle=pass?ink.pass:hanse?ink.hanse:see?ink.see:p.rank===0?ink.road:ink.halo
-      ctx.fill();ctx.strokeStyle=p.rank===0||hanse||see||pass?ink.halo:ink.text;ctx.lineWidth=1.3;ctx.stroke()
+      ctx.fillStyle=colour||(p.rank===0?ink.road:ink.halo)
+      ctx.fill();ctx.strokeStyle=p.rank===0||colour?ink.halo:ink.text;ctx.lineWidth=1.3;ctx.stroke()
       marks.push([p,x,y,r])
     }
     if(size>13)routeNames(ctx,place,view,taken,size)
@@ -180,7 +187,7 @@ export function medievalMap(draw){
     let named=0
     for(const [p,x,y,r] of marks){
       if(named>=160)break
-      const type=[13.5,12,11.5,11,10.5][p.rank],name=t(p.en,p.de),note=p.notes&&size>60?about(p.notes):''
+      const type=[13.5,12,11.5,11,10.5][p.rank],name=t(p.en,p.de),note=p.notes&&size>60?style.about(p.notes):''
       ctx.font=`${p.rank?500:700} ${type}px ${serif}`
       let wide=ctx.measureText(name).width
       if(note){

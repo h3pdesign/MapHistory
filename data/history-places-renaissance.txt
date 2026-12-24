@@ -1,0 +1,63 @@
+FlorenceBaptistery 11.2550 43.7731 Florence · Baptistery~Florenz · Baptisterium
+SMariaNovella 11.2493 43.7746 Florence · Santa Maria Novella~Florenz · Santa Maria Novella
+MantuaSantAndrea 10.7945 45.1590 Mantua · Sant’Andrea
+ArezzoSanFrancesco 11.8808 43.4644 Arezzo · San Francesco
+VaticanLibrary 12.4544 41.9047 Vatican Library~Vatikanische Bibliothek
+AmboiseClosLuce 0.9920 47.4102 Amboise · Clos Lucé
+Arqua 11.7170 45.2700 Arquà Petrarca
+Chioggia 12.2786 45.2190 Chioggia
+FlorenceInnocenti 11.2614 43.7765 Florence · Foundling Hospital~Florenz · Findelhaus
+FlorenceSanLorenzo 11.2539 43.7750 Florence · San Lorenzo~Florenz · San Lorenzo
+Brancacci 11.2437 43.7678 Florence · Brancacci Chapel~Florenz · Brancacci-Kapelle
+SanMarcoFlorence 11.2590 43.7780 Florence · San Marco~Florenz · San Marco
+CastelNuovo 14.2528 40.8384 Naples · Castel Nuovo~Neapel · Castel Nuovo
+Gattamelata 11.8800 45.4016 Padua · Piazza del Santo
+MediciPalace 11.2560 43.7753 Florence · Medici Palace~Florenz · Medici-Palast
+MantuaCastle 10.7983 45.1603 Mantua · Ducal Palace~Mantua · Herzogspalast
+Pienza 11.6787 43.0766 Pienza
+VeniceMarciana 12.3390 45.4333 Venice · Marciana Library~Venedig · Biblioteca Marciana
+Caprese 11.9860 43.6410 Caprese Michelangelo
+VeniceZanipolo 12.3422 45.4394 Venice · Santi Giovanni e Paolo~Venedig · Santi Giovanni e Paolo
+PoggioCaiano 11.0564 43.8172 Poggio a Caiano
+StrozziPalace 11.2520 43.7713 Florence · Strozzi Palace~Florenz · Palazzo Strozzi
+KremlinFacets 37.6167 55.7503 Moscow · Palace of Facets~Moskau · Facettenpalast
+Fornovo 10.1000 44.6900 Fornovo di Taro
+Alcala -3.3632 40.4829 Alcalá de Henares
+Novara 8.6220 45.4460 Novara
+Tempietto 12.4664 41.8888 Rome · Tempietto~Rom · Tempietto
+ImolaTown 11.7130 44.3530 Imola
+Cerignola 15.9000 41.2650 Cerignola
+Garigliano 13.7600 41.2300 Garigliano
+PalazzoVecchio 11.2561 43.7694 Florence · Palazzo Vecchio~Florenz · Palazzo Vecchio
+Rothenburg 10.1780 49.3780 Rothenburg ob der Tauber
+NovaraField 8.7161 45.4314 Novara · battlefield~Novara · Schlachtfeld
+Perugia 12.3890 43.1110 Perugia
+UrbinoPalace 12.6366 43.7243 Urbino · Ducal Palace~Urbino · Herzogspalast
+Rialto 12.3364 45.4383 Venice · Fondaco dei Tedeschi~Venedig · Fondaco dei Tedeschi
+Agnadello 9.5600 45.4450 Agnadello
+Creglingen 10.0315 49.4583 Creglingen · Herrgottskirche
+RavennaField 12.1900 44.3870 Ravenna · battlefield~Ravenna · Schlachtfeld
+VeniceFrari 12.3265 45.4369 Venice · Frari~Venedig · Frarikirche
+Montepulciano 11.7760 43.0920 Montepulciano · San Biagio
+Farnesina 12.4675 41.8936 Rome · Villa Farnesina~Rom · Villa Farnesina
+Bicocca 9.2100 45.5180 Milan · Bicocca~Mailand · Bicocca
+PaviaPark 9.1650 45.1975 Pavia · Visconti Park~Pavia · Visconti-Park
+Cognac -0.3290 45.6950 Cognac
+OrvietoWell 12.1210 42.7230 Orvieto · St Patrick’s Well~Orvieto · Patriziusbrunnen
+CambraiTown 3.2360 50.1760 Cambrai
+CollegeFrance 2.3456 48.8492 Paris · Collège de France
+Coimbra -8.4260 40.2070 Coimbra
+Chambord 1.5172 47.6161 Chambord
+TowerLondon -0.0759 51.5081 London · Tower
+ScuolaSanMarco 12.3417 45.4397 Venice · Scuola di San Marco~Venedig · Scuola di San Marco
+VillaEste 12.7961 41.9625 Tivoli · Villa d’Este
+Siena 11.3318 43.3183 Siena
+VillaBarbaro 11.9764 45.8119 Maser · Villa Barbaro
+AntwerpHall 4.3994 51.2214 Antwerp · Town Hall~Antwerpen · Rathaus
+Avila -4.6980 40.6560 Ávila
+SanRocco 12.3252 45.4366 Venice · Scuola di San Rocco~Venedig · Scuola di San Rocco
+SanGiorgio 12.3432 45.4293 Venice · San Giorgio Maggiore~Venedig · San Giorgio Maggiore
+VillaRotonda 11.5601 45.5315 Vicenza · Villa Rotonda
+ToledoSantoTome -4.0280 39.8566 Toledo · Santo Tomé
+DogePalace 12.3404 45.4337 Venice · Doge’s Palace~Venedig · Dogenpalast
+SanLuigi 12.4746 41.8996 Rome · San Luigi dei Francesi~Rom · San Luigi dei Francesi

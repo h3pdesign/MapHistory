@@ -1,0 +1,58 @@
+# Campaigns of and against Byzantium, 533 to 1453. scripts/campaigns.py describes the format.
+# Routes join places named in the accounts listed in the README. The course between them is approximate.
+side B | #7a2350 | Byzantines | Byzantiner
+side P | #a06a00 | Persians | Perser
+side A | #2c7a47 | Arabs | Araber
+side S | #1f6f78 | Avars, Bulgarians and Rus’ | Awaren, Bulgaren und Rus
+side T | #b5561e | Seljuks and Ottomans | Seldschuken und Osmanen
+side L | #1f4e8f | Normans, crusaders and Venetians | Normannen, Kreuzfahrer und Venezianer
+
+= africa533 | 533-534 | 19,37.2,8.5 | 533 Belisarius in Africa | 533 Belisar in Afrika
+B s 533 | Belisarius’ fleet | Belisars Flotte | June – September 533 | Juni – September 533 | Constantinople 28.97,41.01; Heraclea 27.95,40.97; Abydos 26.4,40.2; - 25.3,38.4; Cape Malea 23.2,36.4; Methone 21.7,36.82; Zakynthos 20.8,37.75; Catania 15.09,37.5; - 14.6,36.4; Caput Vada 11.15,35.23
+B a 533 | March on Carthage | Marsch auf Karthago | September 533 | September 533 | Caput Vada 11.15,35.23; Leptis Minor 10.87,35.67; Hadrumetum 10.64,35.83; Grasse 10.35,36.3; Ad Decimum 10.23,36.72; Carthage 10.32,36.85
+B a 533-534 | Tricamarum and Hippo | Tricamarum und Hippo | December 533 – spring 534 | Dezember 533 – Frühjahr 534 | Carthage 10.32,36.85; Tricamarum 10.0,36.78; Hippo Regius 7.75,36.88
+
+= heraclius622 | 622-628 | 36.5,38.6,8 | 622–628 Heraclius against Persia | 622–628 Herakleios gegen Persien
+B a 624-625 | Heraclius to Dvin and Ganzak | Herakleios nach Dwin und Gandschak | 624 | 624 | Caesarea 35.49,38.73; Sebasteia 37.02,39.75; Theodosiopolis 41.28,39.91; Dvin 44.58,40.0; Ganzak 46.2,36.9
+P a 626 | Shahrbaraz to the Bosporus | Schahrbaraz zum Bosporus | 626 | 626 | Edessa 38.79,37.15; Caesarea 35.49,38.73; Ancyra 32.86,39.94; Chalcedon 29.03,40.99
+S a 626 | Avars and Slavs | Awaren und Slawen | June – August 626 | Juni – August 626 | Sirmium 19.61,44.97; Singidunum 20.45,44.82; Naissus 21.9,43.32; Serdica 23.32,42.7; Adrianople 26.56,41.68; Constantinople 28.92,41.02
+B a 627-628 | Heraclius to Nineveh | Herakleios nach Ninive | 627 – 628 | 627 – 628 | Phasis 41.65,42.15; Tiflis 44.8,41.69; Dvin 44.58,40.0; Nineveh 43.15,36.36; Dastagird 45.0,33.95; Ganzak 46.2,36.9
+
+= arabs717 | 717-718 | 31.5,38.6,12 | 717–718 Siege by the Arabs | 717–718 Belagerung durch die Araber
+A a 717 | Maslama | Maslama | 716 – August 717 | 716 – August 717 | Tarsus 34.9,36.92; Tyana 34.61,37.85; Amorium 31.29,39.02; Sardis 28.04,38.49; Pergamon 27.18,39.12; Abydos 26.4,40.2; Constantinople 28.92,41.02
+A s 717 | Arab fleet | Arabische Flotte | 1 September 717 | 1. September 717 | Tarsus 34.8,36.6; - 32.6,35.9; Rhodes 28.23,36.3; - 26.5,37.3; - 25.6,39.4; Abydos 26.3,40.1; - 27.8,40.75; Constantinople 28.99,40.99
+A r 718 | Arab withdrawal | Rückzug der Araber | 15 August 718 | 15. August 718 | Constantinople 28.92,41.02; Nicaea 29.72,40.43; Amorium 31.29,39.02; Tarsus 34.9,36.92
+
+= reconquest960 | 960-975 | 33,36.6,9 | 960–975 Crete, Antioch, Syria | 960–975 Kreta, Antiochia, Syrien
+B s 960-961 | Nikephoros Phokas to Crete | Nikephoros Phokas nach Kreta | 960 – 961 | 960 – 961 | Constantinople 28.97,41.01; Abydos 26.4,40.2; - 25.6,38.9; Phygela 27.2,37.85; - 25.7,36.2; Chandax 25.13,35.34
+B a 962-969 | Nikephoros to Cilicia and Antioch | Nikephoros nach Kilikien und Antiochia | 962 – 969 | 962 – 969 | Caesarea 35.49,38.73; Anazarbus 35.9,37.26; Mopsuestia 35.62,36.96; Tarsus 34.9,36.92; Antioch 36.16,36.2; Aleppo 37.16,36.2
+B a 975 | John Tzimiskes in Syria | Johannes Tzimiskes in Syrien | 975 | 975 | Antioch 36.16,36.2; Emesa 36.72,34.73; Baalbek 36.2,34.0; Damascus 36.31,33.51; Sidon 35.37,33.56; Beirut 35.5,33.9; Byblos 35.65,34.12; Laodikeia 35.78,35.52; Antioch 36.16,36.2
+
+= bulgaria971 | 971-1018 | 25,42.4,18 | 971–1018 Conquest of Bulgaria | 971–1018 Eroberung Bulgariens
+B a 971 | John Tzimiskes to the Danube | Johannes Tzimiskes zur Donau | April – July 971 | April – Juli 971 | Constantinople 28.97,41.01; Adrianople 26.56,41.68; Preslav 26.81,43.16; Pliska 27.13,43.39; Dorostolon 27.26,44.12
+B a 986 | Basil II to Serdica | Basileios II. nach Serdika | August 986 | August 986 | Constantinople 28.97,41.01; Adrianople 26.56,41.68; Philippopolis 24.75,42.15; Trajan’s Gate 23.92,42.36; Serdica 23.32,42.7
+B a 1000-1005 | Pliska, Skopje and Dyrrhachium | Pliska, Skopje und Dyrrhachion | 1000 – c. 1005 | 1000 – um 1005 | Philippopolis 24.75,42.15; Pliska 27.13,43.39; Philippopolis 24.75,42.15; Skopje 21.43,42; Dyrrhachium 19.45,41.31
+B a 1014 | Kleidion | Kleidion | July 1014 | Juli 1014 | Constantinople 28.97,41.01; Serres 23.55,41.09; Kleidion 23.02,41.36
+
+= manzikert | 1071 | 36.3,39.5,14 | 1071 Manzikert | 1071 Mantzikert
+B a | Romanos IV | Romanos IV. | March – August 1071 | März – August 1071 | Constantinople 28.97,41.01; Ancyra 32.86,39.94; Sebasteia 37.02,39.75; Theodosiopolis 41.28,39.91; Manzikert 42.54,39.14
+T a | Alp Arslan | Alp Arslan | Summer 1071 | Sommer 1071 | Aleppo 37.16,36.2; Mosul 43.13,36.34; Khoy 44.95,38.55; Ahlat 42.49,38.75; Manzikert 42.54,39.14
+
+= normans1081 | 1081-1085 | 20.6,40.4,28 | 1081–1085 War with the Normans | 1081–1085 Krieg mit den Normannen
+L s 1081 | Robert Guiscard | Robert Guiskard | May – October 1081 | Mai – Oktober 1081 | Otranto 18.49,40.15; Corfu 19.92,39.62; Avlona 19.45,40.46; Dyrrhachium 19.45,41.31
+L a 1081-1083 | March into Thessaly | Marsch nach Thessalien | 1082 – 1083 | 1082 – 1083 | Dyrrhachium 19.45,41.31; Kastoria 21.27,40.52; Ioannina 20.85,39.66; Larissa 22.42,39.64
+B a 1081 | Alexios I | Alexios I. | August – October 1081 | August – Oktober 1081 | Constantinople 28.97,41.01; Adrianople 26.56,41.68; Thessalonica 22.95,40.64; Ochrid 20.8,41.11; Dyrrhachium 19.45,41.31
+
+= crusade1202 | 1202-1204 | 21,41.4,12 | 1202–1204 Fourth Crusade | 1202–1204 Vierter Kreuzzug
+L s | Crusaders and Venetians | Kreuzfahrer und Venezianer | October 1202 – June 1203 | Oktober 1202 – Juni 1203 | Venice 12.4,45.4; Pula 13.8,44.85; Zara 15.2,44.12; - 16.6,42.6; - 18.6,41.4; Corfu 19.85,39.6; - 20.8,37.4; Cape Malea 23.2,36.4; Euboea 24.4,37.9; - 25.5,39.3; Abydos 26.4,40.2; Constantinople 28.99,41.0
+L a 1204 | Boniface to Thessalonica | Bonifatius nach Thessalonike | 1204 | 1204 | Constantinople 28.97,41.01; Adrianople 26.56,41.68; Thessalonica 22.95,40.64
+
+= nicaea1259 | 1259-1261 | 25.4,40.8,22 | 1259–1261 Return to Constantinople | 1259–1261 Rückkehr nach Konstantinopel
+B a 1259 | John Palaiologos to Pelagonia | Johannes Palaiologos nach Pelagonia | 1259 | 1259 | Thessalonica 22.95,40.64; Kastoria 21.27,40.52; Ochrid 20.8,41.11; Pelagonia 21.34,41.03
+B a 1261 | Strategopoulos | Strategopulos | July 1261 | Juli 1261 | Callipolis 26.67,40.41; Selymbria 28.25,41.08; Constantinople 28.92,41.0
+
+= fall1453 | 1452-1453 | 27.8,40.9,70 | 1453 Fall of Constantinople | 1453 Fall Konstantinopels
+T a 1453 | Mehmed II | Mehmed II. | March – 5 April 1453 | März – 5. April 1453 | Edirne 26.56,41.68; Arcadiopolis 27.36,41.4; Selymbria 28.25,41.08; Constantinople 28.92,41.02
+T s 1453 | Ottoman fleet | Osmanische Flotte | April 1453 | April 1453 | Gallipoli 26.69,40.4; - 27.6,40.75; - 28.7,40.9; - 29.02,41.01; Diplokionion 29.0,41.04
+T a 1453 | Ships across the hill of Galata | Schiffe über den Hügel von Galata | 22 April 1453 | 22. April 1453 | Diplokionion 29.0,41.04; - 28.982,41.035; Golden Horn 28.963,41.031
+L s 1453 | Giustiniani | Giustiniani | January 1453 | Januar 1453 | Genoa 8.93,44.35; - 9.3,42.7; - 11.6,40.3; Messina 15.6,38.2; - 18.5,36.6; Cape Malea 23.2,36.4; Chios 26.15,38.37; - 25.7,39.6; Abydos 26.4,40.2; Constantinople 28.97,41.0

@@ -1,0 +1,6 @@
+export default {
+  id:'sevenyears',year:1756,group:'modern',label:['1753–1763 · Seven Years’ War','1753–1763 · Siebenjähriger Krieg'],
+  author:'Natural Earth · Cliopatria',credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory#seven-years-war',
+  area:{id:'7',name:['Seven Years’ War','Siebenjähriger Krieg'],view:[13,51.3,4.5]},
+  load:()=>import('../realmsMap.js').then(m=>draw=>m.realmsMap(draw,'sevenyears'))
+}
