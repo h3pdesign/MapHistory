@@ -1,0 +1,34 @@
+# English | German | power | kind: t trade, e transport of enslaved people | first | last year | stops, scripts/sealanes.py leads the course between them around land
+Beaver furs from Canada|Biberfelle aus Kanada|F|t|1608|1759|-69.6,48.1 -66,49.6 -60,47.5 -50,46 -25,47.5 -1.6,46.1
+Slave ships from Nantes to the Gulf of Guinea|Sklavenschiffe von Nantes zum Golf von Guinea|F|t|1688|1793|-2.4,47.1 -11,43 -18,28 -18.6,14.5 -13,7 -4,3.8 2,6.1
+From Ouidah to Saint-Domingue|Von Ouidah nach Saint-Domingue|F|e|1688|1791|2,6.1 1,.5 -20,1 -45,10 -60,15.6 -68,19.6 -72.2,19.9
+From Gorée to Martinique|Von Gorée nach Martinique|F|e|1678|1793|-17.5,14.6 -30,14 -45,14 -61.2,14.7
+Sugar and coffee from Saint-Domingue|Zucker und Kaffee aus Saint-Domingue|F|t|1697|1791|-72.2,19.9 -71,23 -60,32 -35,42 -10,46 -1.3,45.6
+Compagnie des Indes, Lorient–Pondicherry|Compagnie des Indes, Lorient–Pondicherry|F|t|1719|1769|-3.4,47.6 -13,42 -20,27 -26,8 -27,-10 -20,-28 5,-37 20,-36.5 40,-32 55.2,-20.8 57.4,-20.1 65,-5 78,4 80,11.9
+Convicts to French Guiana|Sträflinge nach Französisch-Guayana|F|t|1852|1938|-1.4,46.1 -10,43.5 -18,30 -35,15 -52.2,5.1
+Convicts to New Caledonia|Sträflinge nach Neukaledonien|F|t|1864|1897|-1.4,46.1 -12,42 -20,25 -28,5 -30,-15 -15,-36 20,-41 80,-43 130,-44 150,-45 163,-32 166.4,-22.4
+Marseille–Algiers|Marseille–Algier|F|t|1830|1962|5.3,43.2 4.6,40.5 3.1,36.9
+Messageries Maritimes, Marseille–Saigon|Messageries Maritimes, Marseille–Saigon|F|t|1869|1954|5.3,43.2 9.3,41.3 15.6,38 25,34 32.3,31.4 33,28.5 38,20 43.3,12.6 52,12.5 72,8 80,5.5 95,6 100.5,3 104,1.1 107.2,10.2
+Bordeaux–Dakar–Congo|Bordeaux–Dakar–Kongo|F|t|1889|1960|-1.3,45.6 -10,43.5 -16,30 -17.6,14.6 -14,8 -4.2,4.9 2.5,6.1 9.2,.4 11.7,-4.8
+Copenhagen–Christiansborg|Kopenhagen–Christiansborg|D|t|1672|1803|12.6,55.8 11,57.8 5,58 -10,58.5 -14,45 -19,28 -18.5,13 -13,6.5 -4,3.8 -.2,5.4
+From Christiansborg to St Thomas|Von Christiansborg nach St. Thomas|D|e|1673|1802|-.2,5.4 -1,1 -20,1 -45,10 -60,16.6 -64.9,18.2
+Sugar to Copenhagen|Zucker nach Kopenhagen|D|t|1672|1916|-64.9,18.2 -62,24 -40,42 -10,58.7 5,58 11,57.8 12.6,55.8
+Copenhagen–Tranquebar|Kopenhagen–Tranquebar|D|t|1620|1839|12.6,55.8 11,57.8 5,58 -10,58.5 -16,40 -22,20 -27,-8 -20,-28 5,-37 20,-36.5 40,-34 62,-20 78,3 80,11
+Greenland trade|Grönlandhandel|D|t|1721|1950|12.6,55.8 11,57.8 5,58.6 -10,59.5 -42,58.8 -50,61 -52,64.1
+Swedish ships to the Delaware|Schwedische Schiffe zum Delaware|W|t|1638|1655|11.7,57.6 5,58 -10,58.5 -20,40 -35,25 -58,18 -70,28 -74.8,38.8 -75.4,39.6
+Furs from Sitka to Okhotsk|Pelze von Sitka nach Ochotsk|R|t|1804|1866|224.4,56.9 208,57 193.5,54.2 180,52 162,51 156,50.4 151,54 143.4,59.2
+Slave ships to Havana|Sklavenschiffe nach Havanna|S|e|1801|1866|3.4,6.2 2,1 -20,1 -45,10 -60,18 -74,22.5 -80,23.7 -82.4,23.3
+Sugar and tobacco from Cuba|Zucker und Tabak aus Kuba|S|t|1818|1898|-82.4,23.3 -79.8,26.5 -70,33 -40,40 -15,37 -6.5,36.4
+Manila steamers by Suez|Dampfer nach Manila über Suez|S|t|1870|1898|-6.5,36.2 -4,36 10,37.8 25,34 32.3,31.4 33,28.5 38,20 43.3,12.6 52,12.5 80,5.5 95,6 100.5,3 104.5,1.2 112,8 120.6,14.4
+Slave ships from Angola to Rio|Sklavenschiffe von Angola nach Rio|P|e|1801|1850|13,-8.8 5,-12 -20,-19 -43.1,-23.1
+Lisbon–Luanda–Lourenço Marques|Lissabon–Luanda–Lourenço Marques|P|t|1880|1975|-9.4,38.6 -16,30 -23.4,14.8 -14,5 0,1 6.6,.4 13,-8.8 13,-22 17.5,-34.6 27,-35 33,-26
+Cape route to Batavia|Kaproute nach Batavia|N|t|1816|1870|4.6,52.4 1.4,51.1 -7,48.5 -20,28 -26,8 -28,-15 -10,-36 20,-39 75,-36 103,-12 105.5,-6.4 106.8,-6
+Steamers to the East Indies by Suez|Dampfer nach Ostindien über Suez|N|t|1870|1957|4.6,52.4 1.4,51.1 -7,48.5 -9.9,38 -5.6,36 10,37.8 25,34 32.3,31.4 33,28.5 38,20 43.3,12.6 52,12.5 80,5.5 94.5,5.9 98.4,3.9 104,1 106.8,-6
+Contract workers from Java to Suriname|Vertragsarbeiter von Java nach Suriname|N|t|1890|1939|106.8,-6 105.5,-6.4 90,-14 50,-31 20,-36.5 5,-28 -30,-3 -55.1,6
+Indian contract workers to Suriname|Indische Vertragsarbeiter nach Suriname|B|t|1873|1916|88,21.4 84,8 70,-12 40,-32 20,-36.5 5,-28 -30,-3 -55.1,6
+Woermann Line to West and South West Africa|Woermann-Linie nach West- und Südwestafrika|G|t|1884|1914|8.4,54 3,53 1.4,51.1 -7,48.5 -16,30 -18.4,14 -13,7 -4,4 1.2,6 9.4,3.8 8,-8 14.4,-22.7 15,-26.7
+German East Africa Line|Deutsche Ost-Afrika-Linie|G|t|1890|1914|8.4,54 3,53 1.4,51.1 -7,48.5 -9.9,38 -5.6,36 10,37.8 25,34 32.3,31.4 33,28.5 38,20 43.3,12.6 52,12.5 50,3 39.6,-6.7
+Norddeutscher Lloyd to Qingdao|Norddeutscher Lloyd nach Tsingtau|G|t|1898|1914|8.4,54 3,53 1.4,51.1 -7,48.5 -9.9,38 -5.6,36 10,37.8 25,34 32.3,31.4 33,28.5 38,20 43.3,12.6 52,12.5 80,5.5 95,6 100.5,3 104.5,1.2 113.9,21.8 122.4,30.5 120.5,35.9
+Rubber and ivory from the Congo|Kautschuk und Elfenbein vom Kongo|K|t|1885|1960|12.2,-6 8,-3 -5,2 -18.5,13 -16,30 -7,48.5 1.4,51.1 3.4,51.5
+Naples–Massawa–Mogadishu|Neapel–Massaua–Mogadischu|I|t|1890|1940|14.2,40.7 15.6,38 25,34 32.3,31.4 33,28.5 39,19 40,16 43.3,12.6 52,12.5 50,4 45.5,1.9
+Settlers to Libya|Siedler nach Libyen|I|t|1911|1940|14.2,40.7 12,38.5 12.4,36.3 13.2,33
