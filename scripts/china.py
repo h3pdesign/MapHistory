@@ -355,17 +355,18 @@ for file in sorted(overture.glob('b_*.parquet')):
         marks.append([kind,square(r['shape']) if kind=='p' else r['shape']]);label(pits[r['name']],r['shape'],kind)
 # Earth mounds of the emperors: name, approximate centre from Wikidata, width and height of the base in metres.
 # The centre moves to the highest point of the terrain nearby.
-mounds=[('Tomb of the First Emperor',109.2540,34.3814,350,345),('Maoling · Emperor Wu',108.5696,34.3383,231,234),('Changling · Emperor Gaozu',108.8791,34.4342,165,145),
+mounds=[('Tomb of the First Emperor',109.2540,34.3814,350,345),('Maoling · Emperor Wu',108.5696,34.3383,231,234),('Changling · Emperor Gaozu',108.8765,34.4348,165,145),('Tomb of Empress Lü',108.8812,34.4339,155,135),
     ('Anling · Emperor Hui',108.8415,34.4230,170,140),('Yangling · Emperor Jing',108.9407,34.4438,168,168),('Weiling · Emperor Yuan',108.7392,34.3903,168,168),('Duling · Emperor Xuan',109.0227,34.1810,175,175)]
 for name,x,y,wide,tall in mounds:
     step=1/7200
     near=earth.elevation(x-60*step,y+60*step,step,120,120,12)
     rise=nd.gaussian_filter(near,2)-nd.gaussian_filter(near,14)
+    rise=rise[48:72,48:72]
     r,c=np.unravel_index(rise.argmax(),rise.shape)
-    to=(x+(c-59.5)*step,y-(r-59.5)*step)
+    to=(x+(c-11.5)*step,y-(r-11.5)*step)
     away=math.hypot((to[0]-x)*92000,(to[1]-y)*111195)
     print(f'  {name}: mound {rise.max():.0f} m above its surroundings, {away:.0f} m from the given point')
-    if away<450:x,y=to
+    x,y=to
     a,b=wide/2/111195/math.cos(math.radians(y)),tall/2/111195
     shape=box(x-a,y-b,x+a,y+b)
     marks.append(['p',shape]);label(name,shape,'p')

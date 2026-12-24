@@ -53,7 +53,9 @@ def regions(x,y,year,key):
             or -264<=year<=-146 and key in 'Carthage GreatPlains Tunis Epidamnus Cynoscephalae Magnesia Apamea CallinicusLarissa Epirus Thermopylae'.split(),
         M=-6<=x<=36.6 and 18<=y<=45.6 and not (x>27.5 and y>41.2 or x<2.5 and y>43.2),
         U=-25<=x<=(70 if y>50 else 45) and y<=82 and not africa and not asia,
-        D=500<=year<=1500 and -25<=x<=60 and 34.5<=y<=72 and not africa and not asia)
+        D=500<=year<=1500 and -25<=x<=60 and 34.5<=y<=72 and not africa and not asia,
+        # China with the Tarim Basin and Tibet, without the lands south of the Himalaya, Korea and Japan.
+        C=73.5<=x<=135 and 18<=y<=50 and (x>97.5 or y>(35.5 if x<80 else 28.5)) and not (x>124.5 and y<38.7 or x>130.5 and y<42 or x<109 and y<21.5))
     return ''.join(k for k,inside in tests.items() if inside)
 
 def lines(pattern):
