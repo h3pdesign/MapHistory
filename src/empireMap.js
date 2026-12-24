@@ -1,4 +1,4 @@
-import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
+import {begin,course,free,read,shape,strength,vectors,write} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {siteMap} from './siteMap.js'
 import {language} from './i18n.js'
@@ -7,7 +7,7 @@ import {language} from './i18n.js'
 // Constantinople and the campaigns. scripts/empires.py builds the data. Another empire gives its own
 // look: tints, names (colours of the names) and keys for its classes of realms, and main for the class
 // whose colour the provinces take. most is that of campaignMap. under(ctx,view) can draw roads below the
-// campaigns. See src/maps/russia.js.
+// campaigns. With fine, each period has a file of its own with exact borders. See src/maps/russia.js.
 const plain=['#d9c79c','#cdbd9d','#c9c3a2']
 // 1 Byzantium, 2 its successors, 3 crusader states, 4 Ottomans, 5 lands that paid them tribute.
 const byzantine={city:'constantinople',tints:{1:'#a3527a',2:'#c08bab',3:'#6f8fb5',4:'#4f8a5b',5:'#9dbd8c'},
@@ -50,6 +50,20 @@ export function empireMap(draw,folder,usual,look=byzantine){
     wanted=true
     read(folder+'/detail').then(data=>{detail=data.land.map(r=>shape(r,10000));draw()}).catch(()=>{wanted=false})
   }
+  // Exact borders of one period. Neighbours share their lines, and ~n runs line n backwards.
+  function sharpen(period){
+    if(period.asked)return
+    period.asked=true
+    read(folder+'/'+period.year).then(data=>{
+      const lines=data.lines.map(line=>{
+        let x=0,y=0
+        return Array.from({length:line.length/2},(_,i)=>[(x+=line[i*2])/1000,(y+=line[i*2+1])/1000])
+      })
+      const back=lines.map(line=>[...line].reverse())
+      data.realms.forEach((rings,i)=>{period.realms[i].fine=rings.map(ring=>course(ring.flatMap(n=>n<0?back[~n]:lines[n])))})
+      draw()
+    }).catch(()=>{period.asked=false})
+  }
   const closeUp=(view,size)=>city&&size>900&&view.lon>28.5&&view.lon<29.5&&view.lat>40.7&&view.lat<41.4
   // Over the plan the routes of a thousand years would cover the city, so they wait for a shorter time.
   const routes=(view,size)=>!closeUp(view,size)||view.years&&view.years[1]-view.years[0]<=60
@@ -65,8 +79,10 @@ export function empireMap(draw,folder,usual,look=byzantine){
     ctx.clip('evenodd')
     // Close to the city the colour gives way to the plan.
     const fade=Math.max(0,Math.min(1,1.7-near*.21))
-    if(fade)for(const {kind,tint,rings} of periodAt(map.periods,usual,view.years).realms){
-      const inside=rings.filter(seen)
+    const period=periodAt(map.periods,usual,view.years),close=look.fine&&size>45
+    if(close)sharpen(period)
+    if(fade)for(const {kind,tint,rings,fine} of period.realms){
+      const inside=(close&&fine||rings).filter(seen)
       if(!inside.length)continue
       ctx.beginPath()
       inside.forEach(ring)

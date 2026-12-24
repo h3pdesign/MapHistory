@@ -20,7 +20,7 @@ import collections,csv,json,re,sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import shapely
-from shapely.geometry import Point,Polygon,box,shape
+from shapely.geometry import LineString,Point,Polygon,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
 
 root=Path(__file__).resolve().parents[1]
@@ -344,12 +344,12 @@ Free zone (Vichy),Freie Zone (Vichy),1,*;corse
 French Republic,Französische Republik,1,*;corse'''
 # States of Cliopatria whose land the tables above describe.
 OWN=re.compile(r"^(French|First French|Second French|Bourbon Kingdom|Vichy|Kingdom of (France|the Franks|Arles|Soissons|Brittany|Majorca)|West Franks|Salian|Ripuarian|Brythons$|Breton Kingdoms|Aquitaine|Duchy of (Normandy|Brittany|Aquitaine|Gascony|Burgundy|Lorraine)|County of (Toulouse|Flanders|Champagne|Nevers|Bl|Poitou|Auvergne|Périgord|Touraine|Anjou|Armagnac|Foix|Artois|Maine|Béarn|Boulogne|Barcelona|Besalú|Rosellón|Pallars|Ribagorza|Savoy)|House of (Bourbon|Valois)|Dauphiné|Free County|Comtat|Gall)")
-JOIN=[(r'Emirate of Córdoba','Córdoba','Córdoba'),(r'Caliphate of Córdoba','Caliphate of Córdoba','Kalifat von Córdoba'),
+JOIN=[(r'Kingdom of Asturias','Asturias','Asturien'),(r'Emirate of Córdoba','Córdoba','Córdoba'),(r'Caliphate of Córdoba','Caliphate of Córdoba','Kalifat von Córdoba'),
     (r'Kingdom of (Mercia|Wessex|Sussex|Kent|Essex|East Anglia)|Anglo-Saxon|Hwicce|Wihtgar','Anglo-Saxons','Angelsachsen'),
     (r'Powys|Brycheiniog|Morgannwg|Gwent|Gwynedd|Dumnonia|Dyfed|Deheubarth','Britons','Briten'),
     (r'Holy Roman Empire|Electorate|House of (Ascania|Luxembourg)|Margraviate|County of (Brabant|Holland)|Duchy of (Bavaria|Luxembourg)','Holy Roman Empire','Heiliges Römisches Reich'),
     (r'House of Habsburg|Habsburg Monarchy','Habsburg lands','Habsburger Länder'),
-    (r'(Kingdom|Crown) of (Castile|León)|Kingdom of Asturias','Castile and León','Kastilien und León'),
+    (r'(Kingdom|Crown) of (Castile|León)','Castile and León','Kastilien und León'),
     (r'Spain$','Spain','Spanien'),(r'Iberian Union','Spanish Habsburgs','Spanische Habsburger'),
     (r'Crown of Aragon|County of (Urgell|Berga|Ampuria|Aragon)','Crown of Aragon','Krone Aragón'),(r'Kingdom of (Navarre|Pamplona)','Navarre','Navarra'),
     (r'Kingdom of England|Commonwealth of England','England','England'),(r'Great Britain','Great Britain','Großbritannien'),(r'United Kingdom','United Kingdom','Vereinigtes Königreich'),
@@ -361,7 +361,8 @@ JOIN=[(r'Emirate of Córdoba','Córdoba','Córdoba'),(r'Caliphate of Córdoba','
     (r'German Confederation|Kingdom of (Bavaria|Württemberg|Hanover|Prussia|Saxony)|Baden|Hesse|Nassau|Brunswick|Saxe|Waldeck|Lippe|Hohenzollern|Westphalia|Würzburg|Regensberg|Berg$','German states','Deutsche Staaten'),
     (r'Austria','Austria','Österreich'),(r'Alamannia','Alemanni','Alemannen'),(r'Frisia','Frisians','Friesen'),(r'Thuringia','Thuringians','Thüringer'),(r'Bavarians','Bavarians','Baiern'),
     (r'Suebi','Suebi','Sueben'),(r'Greek City','Greek cities','Griechische Städte'),(r'Giudicato','Sardinia','Sardinien'),(r'Byzantine|Eastern Roman','Byzantium','Byzanz'),(r'Vandal','Vandals','Vandalen'),(r'Corsican Republic','Corsican Republic','Korsische Republik'),(r'Roman (Republic|Empire)','Rome','Rom'),
-    (r'Capetian House of Anjou','Provence','Provence'),(r'Germanic|Germani','Germanic peoples','Germanen')]
+    (r'Capetian House of Anjou','Provence','Provence'),(r'Germanic|Germani','Germanic peoples','Germanen'),
+    (r'Kingdom of Sardinia','Sardinia-Piedmont','Sardinien-Piemont'),(r'^Luxembourg','Luxembourg','Luxemburg'),(r'Modena|Parma','Italian duchies','Italienische Herzogtümer')]
 # Names of the provinces, shown between these years.
 SHOWN='''Alsace|Elsass
 Anjou|Anjou
@@ -673,11 +674,92 @@ def roads():
     print(len(order),'relays,',len(links),'stretches of post road,',len(roman),'Roman roads')
     return dict(years=years,relays=[[round(v,3) for v in relays[k]] for k in order],post=[[order[a],order[b],bits] for (a,b),bits in links.items()],roman=roman)
 
+def lines(rings,fine):
+    """The rings of one period cut where borders meet, so that neighbours share each line. A ring lists
+    its lines by number, ~n backwards."""
+    loops=[]
+    for ring in rings:
+        x=y=0;line=[]
+        for a,b in zip(ring[::2],ring[1::2]):
+            x+=a;y+=b
+            if not line or line[-1]!=(x,y):line.append((x,y))
+        if line[0]==line[-1]:line.pop()
+        loops.append(line)
+    beside={}
+    for line in loops:
+        for i,q in enumerate(line):
+            pair={line[i-1],line[(i+1)%len(line)]}
+            beside[q]=pair if beside.get(q,pair)==pair else None
+    known,arcs={},[]
+    def add(line):
+        back=line[::-1];forward=line<=back;key=tuple(line if forward else back)
+        if key not in known:
+            known[key]=len(arcs)
+            arcs.append([(round(x),round(y)) for x,y in LineString(key).simplify(fine).coords])
+        return known[key] if forward else ~known[key]
+    out=[]
+    for line in loops:
+        cuts=[i for i,q in enumerate(line) if beside[q] is None] or [line.index(min(line))]
+        line=line[cuts[0]:]+line[:cuts[0]+1];cuts=[c-cuts[0] for c in cuts]
+        out.append([add(line[a:b+1]) for a,b in zip(cuts,[*cuts[1:],len(line)-1])])
+    return arcs,out
+def steps(line):return [v for (x,y),(u,w) in zip(line,[(0,0),*line]) for v in (x-u,y-w)]
+
+def split(period):
+    """The overview of a period, and its exact borders for a file of their own."""
+    rings=[r for realm in period['realms'] for r in realm[6]]
+    arcs,exact=lines(rings,8);rough,wide=lines(rings,45)
+    fine,overview,exact,wide=[],[],iter(exact),iter(wide)
+    for realm in period['realms']:
+        fine.append([next(exact) for _ in realm[6]])
+        joined=[[p for n in next(wide) for p in (rough[n] if n>=0 else rough[~n][::-1])[1:]] for _ in realm[6]]
+        overview.append([*realm[:6],[steps([*r,r[0]]) for r in joined if len(r)>2 and Polygon(r).area>1500]])
+    return {**period,'realms':overview},dict(lines=[steps(a) for a in arcs],realms=fine)
+
 def save(name,data):
     out=root/'public/gallia';out.mkdir(exist_ok=True)
     text=json.dumps(data,ensure_ascii=False,separators=(',',':'))
     (out/(name+'.json')).write_text(text+'\n')
     print(name,len(text)//1024,'KB')
+
+# Towns without Roman roots, from about the year in which they are first named or were founded.
+LATER=dict(l.rsplit(' ',1) for l in '''Lille 1066
+Brussels 979
+Caen 1025
+Montpellier 985
+Brest 1240
+La Rochelle 1130
+Perpignan 927
+Calais 1181
+Nancy 1061
+Versailles 1038
+Le Havre 1517
+Bruges 850
+Ghent 630
+Luxembourg 963
+Ajaccio 1492
+Bastia 1380
+Saint-Étienne 1195
+Mulhouse 803
+Chambéry 1057
+Annecy 1107
+Blois 584
+Cherbourg 1026
+Quimper 600
+Pau 1100
+Foix 1002
+Montauban 1144
+Le Puy 590
+Moulins 990
+Aurillac 894
+Dunkirk 1067
+Sedan 1424
+Colmar 823
+Belfort 1226
+Dole 1000
+Niort 940
+Lourdes 778
+Arcachon 1857'''.splitlines())
 
 if __name__=='__main__':
     jobs=[]
@@ -691,7 +773,10 @@ if __name__=='__main__':
     towns=[]
     for row in TOWNS.splitlines():
         rank,en,de,old,where,kind=row.split('|')
-        towns.append([int(rank),*map(float,where.split(',')),en,de,old,'',kind])
+        towns.append([int(rank),*map(float,where.split(',')),en,de,old,'',kind,*([int(LATER[en])] if en in LATER else [])])
+    exact=[split(p) for p in done]
+    for p,fine in exact:save(str(p['year']),fine)
+    done=[p for p,_ in exact]
     save('map',dict(land=rings(land.simplify(.01),1000,.001),periods=done,places=towns))
     save('detail',dict(land=rings(land.simplify(.0008),10000,.00001)))
     save('roads',roads())
