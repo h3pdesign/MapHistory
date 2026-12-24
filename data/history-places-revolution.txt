@@ -55,10 +55,10 @@ RevKettleCreek -82.8858 33.6908 Kettle Creek
 RevBrierCreek -81.4828 32.8116 Brier Creek
 RevStonoFerry -80.1339 32.757 Stono Ferry
 RevStonyPoint -73.9735 41.2418 Stony Point
-RevPenobscot -68.8056 44.391 Penobscot Bay · Castine
+RevPenobscot -68.813 44.38 Penobscot Bay · Castine
 RevNewtown -76.7333 42.0453 Newtown
 RevChenussio -77.84 42.77 Chenussio · Genesee
-RevFlamborough -0.0833 54.1163 Flamborough Head
+RevFlamborough 0.12 54.12 Flamborough Head
 RevBatonRouge -91.1876 30.4507 Baton Rouge
 RevMobile -88.0415 30.6861 Mobile
 RevPensacola -87.2169 30.4213 Pensacola

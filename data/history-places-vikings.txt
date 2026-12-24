@@ -33,7 +33,7 @@ AshdownV -1.25 51.55 Ashdown, Berkshire
 Torksey -0.75 53.3 Torksey
 Repton -1.55 52.84 Repton
 EdingtonV -2.1 51.28 Edington
-Hafrsfjord 5.65 58.93 Hafrsfjord
+Hafrsfjord 5.608 58.93 Hafrsfjord
 WormsMetz 8.36 49.63 Worms
 Truso 19.45 54.07 Truso, near Elbląg~Truso bei Elbing
 SaintClair 1.69 49.2 Saint-Clair-sur-Epte
@@ -67,7 +67,7 @@ RoskildeFjord 12.08 55.66 Roskilde
 Fulford -1.07 53.93 Fulford, York
 StamfordBridge -0.914 53.99 Stamford Bridge
 Hvalsey -45.782 60.828 Hvalsey, Greenland~Hvalsey, Grönland
-Lisbon844 -9.139 38.714 Lisbon~Lissabon
+Lisbon844 -9.17 38.69 Lisbon~Lissabon
 HagiaSophiaV 28.98 41.0086 Constantinople · Hagia Sophia~Konstantinopel · Hagia Sophia
 WolinExile 14.617 53.843 Jumne? · Wolin
 Shaftesbury -2.198 51.005 Shaftesbury
