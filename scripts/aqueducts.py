@@ -16,6 +16,7 @@ shapes  a:1,2 lines of the Ancient World Mapping Center, by position in the file
         p:1,2 records of Pleiades. Their shape counts only where a: is missing and it is no mere map square
         o:Name_with_lines[@lon,lat] bridges in OpenStreetMap, near a point if the name is common
         w:Q1@lon,lat a point of Wikidata
+        v:1@lon,lat a point of vici.org
         x:lon,lat the town, for aqueducts whose course is not in the data
         @Town the same by its title in Pleiades
 """
@@ -133,9 +134,9 @@ for e in entries:
                 parts = [g for g in parts if g.distance(Point(*map(float, where.split(',')))) < .03]
             assert parts, token
             found += [l for g in parts for l in lines(g)]
-        elif how == 'w':
+        elif how in ('w', 'v'):
             number, where = rest.split('@')
-            link = 'w' + number
+            link = link or how + number
             points.append(Point(*map(float, where.split(','))))
         elif how == 'x':
             stand = Point(*map(float, rest.split(',')))
