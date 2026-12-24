@@ -17,8 +17,8 @@ INDEX,NOTES = 2048,64
 # Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
 # Seven Years' War, French Revolution (0), Denmark (6), Louis XIV (8). 9 marks inventions. Small letters: r Russian Empire, g Britain and Scotland, p Prussia,
 # a Arctic, s Antarctica, i Spanish, Portuguese and Dutch expansion, e British expansion overseas,
-# c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdh'
+# c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhf'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -215,6 +215,18 @@ for i,r in enumerate(events):
     away=(x<-12 or x>45 or y<36 and (x<-4.8 or y<30)) and (year>=1492 or x>-30)
     if r[15] in sailed or away and overseas.search(r[9]+' '+r[11]) or r[9] in ('Dutch East India Company founded','Iberian Union','Valladolid debate','Peace of Utrecht','Portugal restores its independence','Peace of Paris'):
         events[i]=(*r[:2],r[2]+'i',*r[3:])
+# French history in all themes: the land of today's France, and events anywhere that name it, its rulers or explorers.
+gaul=[(-5.4,48.8),(-1.9,50),(1.3,50.9),(2.5,51.15),(4.2,50.1),(5.9,49.6),(8.3,49),(7.55,47.55),(6.9,47.3),(5.9,46.3),(6.8,46.45),(7.1,45.4),(6.6,45.05),(7.1,44.2),(7.55,43.75),(6.3,42.9),(3.25,43.1),(3.2,42.4),(1.9,42.35),(0,42.65),(-1.9,43.35),(-1.5,45.5),(-2.6,47),(-5.1,47.8)]
+def inside(x,y,ring):
+    return sum((y1>y)!=(y2>y) and x<(x2-x1)*(y-y1)/(y2-y1)+x1 for (x1,y1),(x2,y2) in zip(ring,ring[1:]+ring[:1]))%2
+french=re.compile(r"\bFrance|\bFrench|\bFrank(?:s|ish)\b|\bGauls?\b|\bGallic|\bNapoleon|\bBonaparte|\bCharlemagne|\bParisian|^Treaties of Rome")
+explorers={'pytheas','rubruck','verrazzano','cartier','cartier-2','baret','laperouse','davidneel'}
+# Named only in passing, or the Franks of Franconia and Frankfurt.
+passing={'Colline Metallifere','Roskilde','Passau','Oxford','Pergolesi','Stresemann','Anne Frank','Elytis','Shackleton','bicycle patent','Chrome yellow','Hall\'s aluminium','Frances Phipps','Cathedral of Christ the Saviour'}
+for i,r in enumerate(events):
+    if 'f' in r[2]:continue
+    if inside(r[5],r[6],gaul) or 8.5<=r[5]<=9.6 and 41.35<=r[6]<=43.05 or r[15] in explorers or french.search(r[9]+' '+r[11]) and not any(w in t for t in (r[7],r[9]) for w in passing):
+        events[i]=(*r[:2],r[2]+'f',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
