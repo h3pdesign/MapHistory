@@ -92,7 +92,7 @@ t|1|1251|||Ognissanti Church|Ognissanti|at:11.246165,43.772591,1770
 a|1|1869|||Piazzale Michelangelo||at:11.264993,43.762828,8819
 t|1|1882|||Great Synagogue of Florence|Große Synagoge von Florenz|at:11.266351,43.772714,1508
 t|1|978||~|Badia Fiorentina||l:11.25772,43.77043
-b|1|1301||~|Palazzo Davanzati||at:11.252865,43.770083,498
+b|1|1301||~|Palazzo Davanzati||at:11.252865,43.770083,498|14th century, source gives no year|14. Jahrhundert, Quelle nennt kein Jahr
 s|1|1862|2021||Teatro Comunale di Firenze||l:11.23900,43.77500
 a|1|1551|||Loggia del Mercato Nuovo||l:11.25429,43.76999
 t|1|500|1375|~|Santa Reparata||l:11.25653,43.77346
@@ -100,18 +100,18 @@ f|1|1595|||Fort Belvedere|Forte Belvedere|at:11.253738,43.763054,14841
 t|1|1648|||San Gaetano|Santi Michele e Gaetano|at:11.251793,43.772402,1202
 x|1|1906|||Museo Stibbert||at:11.255148,43.793342,2437
 f|1|1537|||Fortezza da Basso||at:11.248745,43.781428,1418
-t|1|1001||~|Santi Apostoli||at:11.252132,43.769208,273
+t|1|1001||~|Santi Apostoli||at:11.252132,43.769208,273|11th century, source gives no year|11. Jahrhundert, Quelle nennt kein Jahr
 t|2|1689|||San Frediano in Cestello||at:11.244005,43.769959,1358
 n|2|1865|||English Cemetery|Cimitero degli Inglesi|at:11.268233,43.777473,5874
 o|2|1545|||Botanical Garden of Florence||at:11.261301,43.779226,24359
-t|2|1001||~|San Salvi||at:11.286765,43.771985,657
+t|2|1001||~|San Salvi||at:11.286765,43.771985,657|11th century, source gives no year|11. Jahrhundert, Quelle nennt kein Jahr
 x|2|1896|||Firenze Campo di Marte railway station|Bahnhof Firenze Campo di Marte|at:11.276105,43.777775,690
 t|2|1739|||Santa Felicita||at:11.25258,43.766841,660
 x|2|1775|||La Specola||at:11.247154,43.764183,2751
 t|2|1243|||Santi Simone e Giuda||at:11.260486,43.76982,574
 x|2|1957|||Ponte alle Grazie||l:11.25873,43.76621
 x|2|1955|||Ponte Amerigo Vespucci||l:11.24247,43.77197
-t|2|1401|||Church of Santa Maria Maddalena dei Pazzi|Santa Maria Maddalena dei Pazzi|at:11.264856,43.774162,1101
+t|2|1401|||Church of Santa Maria Maddalena dei Pazzi|Santa Maria Maddalena dei Pazzi|at:11.264856,43.774162,1101|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 x|2|1288|||Hospital of Santa Maria Nuova|Krankenhaus Santa Maria Nuova|at:11.259661,43.773577,13179
 t|2|1060||~|San Felice church|San Felice|at:11.247628,43.765202,861
 x|2|1218|1944||Ponte alla Carraia||l:11.24725,43.77024
@@ -120,7 +120,7 @@ t|2|1899|||Russian Church||at:11.254851,43.783834,379
 t|2|1326|||San Giovannino dei Cavalieri||at:11.25889,43.780054,894
 n|2|1860|||Cimitero Evangelico agli Allori||at:11.230265,43.747977,31099
 t|2|1660|||San Jacopo sopr'Arno|San Jacopo sopr’Arno|at:11.25069,43.768135,302
-t|2|1001||~|Santa Lucia dè Magnoli|Santa Lucia dei Magnoli|at:11.25683,43.765538,235
+t|2|1001||~|Santa Lucia dè Magnoli|Santa Lucia dei Magnoli|at:11.25683,43.765538,235|11th century, source gives no year|11. Jahrhundert, Quelle nennt kein Jahr
 o|2|1865|||Giardino delle rose|Giardino delle Rose|at:11.262945,43.762988,10174
 s|2|1985|||Nelson Mandela Forum||at:11.283149,43.776849,7352
 x|2|1284|||Torre della Zecca||at:11.268392,43.766375,85
@@ -129,11 +129,11 @@ w|2|1332|||Porta San Frediano||at:11.240175,43.770508,442
 x|2|2012|||Florence Courthouse|Justizpalast|at:11.225501,43.795448,16329
 o|2|2005|||Giardino Bardini||l:11.25799,43.76473
 w|2|1328|||Porta Romana||at:11.241897,43.760734,218
-t|2|1401|||San Barnaba||at:11.253879,43.777922,323
+t|2|1401|||San Barnaba||at:11.253879,43.777922,323|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 t|2|1579|||San Giovannino degli Scolopi||at:11.255475,43.774803,601
 s|2|1854|||Teatro Verdi||at:11.26068,43.770032,2599
 t|2|1184|||Church of San Niccolò Oltrarno|Kirche San Niccolò Oltrarno|at:11.261175,43.764608,619
-t|2|1401|1808||Church of St. Mary of the Angels|Kirche Santa Maria degli Angeli|l:11.26088,43.77452
+t|2|1401|1808||Church of St. Mary of the Angels|Kirche Santa Maria degli Angeli|l:11.26088,43.77452|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 t|2|1346|||San Michele Visdomini||at:11.258094,43.77386,531
 a|2|1865|||Piazza Cesare Beccaria||at:11.27093,43.770709,10298
 x|2|1848|||Firenze Porta al Prato railway station||l:11.23790,43.77870
@@ -146,23 +146,23 @@ t|2|1094||~|San Paolino|San Paolino Apostolo|at:11.247801,43.772661,1333
 t|2|1602|||Oratorio dei Vanchetoni||at:11.247074,43.773098,615
 t|2|1771|||San Benedetto||at:11.257171,43.772372,127
 t|2|1498|||San Salvatore al Monte||at:11.265238,43.761403,998
-t|2|1401|||San Martino del Vescovo||at:11.257392,43.77071,1730
+t|2|1401|||San Martino del Vescovo||at:11.257392,43.77071,1730|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 x|2|1988|||Firenze Statuto railway station||l:11.25030,43.78740
 w|2|1285|||Porta al Prato||at:11.239948,43.777918,198
 b|2|1860|||Villa Romana||at:11.23906,43.754032,459
 x|2|1835|||Ponte alla Vittoria||l:11.23440,43.77490
 b|2|2008|||Annigoni Museum|Museo Annigoni|l:11.25493,43.76288
-t|2|1401|||San Giorgio alla Costa||at:11.254929,43.765306,347
+t|2|1401|||San Giorgio alla Costa||at:11.254929,43.765306,347|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 t|2|1880|||St Mark's English Church||at:11.249237,43.767639,117
 t|2|1640|||Santi Agostino e Cristina||at:11.255389,43.765342,541
 t|2|1362|||San Giovanni della Calza||at:11.241822,43.761091,269
-t|2|1001||~|San Leonardo in Arcetri||at:11.255334,43.759714,227
+t|2|1001||~|San Leonardo in Arcetri||at:11.255334,43.759714,227|11th century, source gives no year|11. Jahrhundert, Quelle nennt kein Jahr
 s|2|1817|||Teatro Goldoni|Theater Goldoni|at:11.244441,43.764764,2393
-x|2|1501|||Ponte Rosso||l:11.26230,43.78620
+x|2|1501|||Ponte Rosso||l:11.26230,43.78620|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
 x|3|2001|||Le Cure train station||at:11.268479,43.786841,840
 x|3|1999|||Firenze San Marco Vecchio train station|Firenze San Marco Vecchio|l:11.26770,43.79100
-b|3|1501|||Palazzo dell'Arte della Lana||at:11.254592,43.77073,484
-t|3|1201|||San Procolo||at:11.258547,43.770803,307
+b|3|1501|||Palazzo dell'Arte della Lana||at:11.254592,43.77073,484|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+t|3|1201|||San Procolo||at:11.258547,43.770803,307|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
 t|3|901||~|San Remigio||at:11.258457,43.768362,432
 t|3|1568|||Oratory of St Thomas Aquinas||at:11.261495,43.773094,4482
 t|3|1434|||Rotunda of Santa Maria degli Angeli|Rotonde von Brunelleschi|at:11.260154,43.775304,646
@@ -178,7 +178,7 @@ t|3|1880|||Sant'Ilario a Colombaia||at:11.239133,43.757548,289
 t|3|1187|||San Donato in Polverosa||at:11.22614,43.79051,290
 t|3|1786|||Santa Maria al Pignone||at:11.235298,43.772899,480
 s|3|1920|1950||Stadio Velodromo Libertas||l:11.23590,43.78680
-m|3|1901|||Municipal bath of Florence||l:11.24650,43.76680
+m|3|1901|||Municipal bath of Florence||l:11.24650,43.76680|20th century, source gives no year|20. Jahrhundert, Quelle nennt kein Jahr
 t|3|1068|1892|~|San Donato dei Vecchietti||l:11.25242,43.77187
 t|3|1900|||Adorazione Perpetua||at:11.242858,43.776075,549
 t|3|1885|||Santa Lucia sul Prato||at:11.243618,43.774583,288

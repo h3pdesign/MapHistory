@@ -186,7 +186,7 @@ x|3|1931|||Średnicowy Bridge|Średnicowy-Brücke|l:21.03750,52.23880
 x|3|2024|||Vistula pedestrian and bicycle bridge||l:21.02561,52.24631
 t|3|1642|||Church of Our Lady of Loreto||at:21.027687,52.256679,872
 o|3|1905|||Skaryszewski Park|Skaryszew-Park|at:21.055568,52.242266,402536
-x|3|2001|||Praga Koneser Center|Praga-Zentrum Koneser|l:21.04389,52.25444
+x|3|2001|||Praga Koneser Center|Praga-Zentrum Koneser|l:21.04389,52.25444|21st century, source gives no year|21. Jahrhundert, Quelle nennt kein Jahr
 n|3|1945|||Warsaw Insurgents Cemetery|Friedhof der Warschauer Aufständischen|at:20.93401,52.226647,15967
 x|3|2008|||Warszawa Aleje Jerozolimskie railway station||l:20.94083,52.20611
 n|3|1867|||Powązki Tatar Cemetery|Tatarisch-Islamischer Friedhof|at:20.964995,52.25302,5500
@@ -195,17 +195,16 @@ n|3|1890|||Cmentarz Karaimski|Karaitenfriedhof|at:20.941777,52.232718,1097
 x|3|2020|||The Warsaw Hub||at:20.984487,52.229099,305
 o|3|1958|||Park Morskie Oko||at:21.030302,52.203889,59775
 b|3|1712|||Lubomirski Palace|Lubomirski-Palast|at:21.001418,52.239435,1168
-b|3|1701|||Wesslow Palace|Wessel-Palast|at:21.013769,52.243711,582
+b|3|1701|||Wesslow Palace|Wessel-Palast|at:21.013769,52.243711,582|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
 b|3|1875|||Konstanty Zamoyski Palace|Zamoyski-Palast|at:21.024052,52.234443,490
 f|3|1827|||Xth Pavilion of the Citadel Warsaw|X. Pavillon der Zitadelle Warschau|at:21.001305,52.266538,2046
-s|3|1748|||Operalnia||l:21.00861,52.24056
+s|3|1748|1772||Operalnia||l:21.00861,52.24056
 b|3|1770|||Symonowicz Palace|Symonowicz-Palast|at:21.041412,52.227747,258
 x|3|1927|||Warszawa Raków||l:20.93583,52.19444
 x|3|1985|||Warszawa Wola||at:20.961428,52.221878,764
 x|3|2025|||The Bridge||at:20.98357,52.233117,1552
 t|3|1880|||Calvinist Church|Reformierte Kirche|at:20.996695,52.243265,1586
 o|3|1676|||Krasiński Garden|Krasiński-Garten|at:21.002294,52.24815,76092
-x|3|1845|||Vienna Station|Dworzec Wiedeński|l:21.00944,52.22972
 t|3|1883|||Church of Saints Peter and Paul|St. Peter und Paul|at:21.007452,52.226503,1412
 t|3|1783|||Graveyard chapel of St. Barbara church|Barbarakirche|at:21.00784,52.226089,132
 b|3|1776|||White House in Łazienki|Weißes Haus|at:21.03156,52.215295,223
@@ -216,7 +215,6 @@ s|3|1949|||TR Warszawa||at:21.021139,52.214985,999
 b|3|1643|||Kazanowski Palace|Kazanowski-Palast|at:21.015365,52.24508,2104
 b|3|1731|||Małachowski Palace|Małachowski-Palais|at:21.012598,52.24639,440
 t|3|1818|1944||Holy Trinity Church||l:21.01146,52.24761
-w|3|1201|||City walls of Warsaw|Stadtmauer|l:21.00953,52.24978
 b|3|1875|||Janasz Palace|Janasz-Palast|at:21.005667,52.237299,272
 t|3|1936|||Divine Mercy and Saint Faustina church||at:20.983492,52.239928,368
 x|3|2000|||City Gate||at:20.982219,52.237334,2207

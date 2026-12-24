@@ -75,31 +75,31 @@ t|1|1930|||Kreuzkirche||at:20.522657,54.705683,849
 x|1|1930|||Kaliningrad North railway station|Bahnhof Kaliningrad Sewerny|at:20.500152,54.721354,584
 s|1|1910|||Kaliningrad Regional Drama Theatre|Regionales Dramentheater Kaliningrad|at:20.492549,54.719552,2835
 t|1|1907|1976||Lutherkirche||l:20.51778,54.69750
-t|1|1623|||Altrossgarten Church|Altroßgärter Kirche|at:20.52426,54.716783,252
+t|1|1623|1945|?|Altrossgarten Church|Altroßgärter Kirche|at:20.52426,54.716783,252
 t|1|1354|1970||Löbenicht Church|Löbenichtsche Kirche|l:20.52023,54.71082
 x|1|1853|||Dohna Tower|Dohnaturm|at:20.52306,54.722247,1249
 t|1|1258|1950||Steindamm Church|Steindammer Kirche|l:20.50738,54.71389
 x|1|1853|||Wrangel Tower|Wrangelturm|at:20.514194,54.722525,1067
 a|1|1810|||Paradeplatz||at:20.510435,54.713503,2450
-t|1|1537|||Haberberg Church|Haberberger Trinitatis-Kirche|at:20.502613,54.696076,517
+t|1|1537|1945|?|Haberberg Church|Haberberger Trinitatis-Kirche|at:20.502613,54.696076,517
 t|1|1936|||Ratshof Church|Ratshöfer Kirche|at:20.453348,54.711742,774
 x|1|1924|||Reichssender Königsberg||l:20.49776,54.71954
-t|1|1640|||Sackheim Church|Sackheimer Kirche|at:20.523694,54.710623,319
+t|1|1640|1944|?|Sackheim Church|Sackheimer Kirche|at:20.523694,54.710623,319
 o|1|1984|||Sculpture Park (Kaliningrad)|Skulpturenpark Kaliningrad|at:20.509844,54.706828,104480
-t|1|1694|||Kneiphof Town Hall|Kneiphöfisches Rathaus|l:20.50860,54.70636
-t|1|1905|||Kalthof Church|Kalthöfische Kirche|at:20.553072,54.724564,260
+x|1|1694|1944||Kneiphof Town Hall|Kneiphöfisches Rathaus|l:20.50860,54.70636
+t|1|1905|1980|?|Kalthof Church|Kalthöfische Kirche|at:20.553072,54.724564,260
 x|1|1903|||Villa Schmidt (Amalienau)||l:20.46667,54.71583
 t|1|1815|1938||Old Synagogue|Alte Synagoge|l:20.51518,54.70567
 t|1|1845|1945||New Altstadt Church|Neue Altstädtische Kirche|l:20.50981,54.70960
-s|1|1809|||Stadttheater Königsberg||l:20.51000,54.71000
+s|1|1809|1944||Stadttheater Königsberg||l:20.51000,54.71000
 a|1|1803|||Kaiser-Wilhelm-Platz||l:20.50868,54.70957
 x|1|2011|||Second Flyover Bridge, Kaliningrad, Russia|Kaliningrader Hochstraßen|l:20.52361,54.70750
 x|1|1972|||Trestle bridge in Kaliningrad||l:20.50722,54.70583
 x|2|2005|||Anniversary Bridge|Jubiläumsbrücke|l:20.51472,54.70241
 f|2|1843|||Kronprinz Barracks|Defensionskaserne Kronprinz|at:20.532373,54.716837,9691
 f|2|1851|||Grolmann Bastion|Bastion Grolman|at:20.533408,54.717492,2906
-x|2|1865|||Konigsberg Pillauer station|Pillauer Bahnhof|l:20.49828,54.70864
+x|2|1865|1929||Konigsberg Pillauer station|Pillauer Bahnhof|l:20.49828,54.70864
 x|2|1913|||Kunsthalle Königsberg||at:20.513416,54.72206,868
-x|2|1853|||Königsberg Ostbahnhof||l:20.49833,54.68611
+x|2|1853|1929||Königsberg Ostbahnhof||l:20.49833,54.68611
 o|2|1927|||Park Yuzhny||at:20.514208,54.693035,527680
 s|2|1931|1944||Alhambra||l:20.50638,54.71208

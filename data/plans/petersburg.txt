@@ -76,7 +76,7 @@ x|0|1825|||Mikhailovsky Palace (Russian Museum)|Michaelspalast (Russisches Museu
 t|0|1907|||Church of the Savior on Blood|Auferstehungskirche|at:30.328828,59.940097,1543
 t|0|1811|||Kazan Cathedral|Kasaner Kathedrale|at:30.324639,59.934464,5601
 t|0|1733|||Peter and Paul Cathedral|Peter-und-Paul-Kathedrale|at:30.316417,59.950198,1802
-t|0|1921|||Saint Petersburg Mosque|Sankt Petersburger Moschee|at:30.32398,59.955118,1471
+t|0|1913|||Saint Petersburg Mosque|Sankt Petersburger Moschee|at:30.32398,59.955118,1471
 x|0|1727|||Kunstkamera|Kunstkammer|l:30.30444,59.94167
 t|1|1835|||Trinity Cathedral|Dreifaltigkeitskathedrale|at:30.30585,59.916467,3344
 s|1|1925|||Petrovsky Stadium|Petrowski|at:30.285003,59.95196,10888
@@ -111,7 +111,7 @@ t|1|1783|||Cathedral of the Vladimir Icon of the Mother of God||at:30.348292,59.
 x|2|1912|||Hotel Astoria||at:30.308781,59.933045,2502
 b|2|1714|||Summer Palace of Peter I|Sommer-Palais Peters des Großen|at:30.336093,59.947227,402
 x|1|1611|1703||Nyenschantz|Nyenschanz|l:30.40677,59.94377
-b|2|1822|||Yelagin Palace|Elagin-Palaswt|at:30.270036,59.979316,1186
+b|2|1822|||Yelagin Palace|Jelagin-Palast|at:30.270036,59.979316,1186
 x|2|1851|||Varshavsky railway station|Warschauer Bahnhof|at:30.30732,59.906974,14326
 s|2|1783|1886||Bolshoi Kamenny Theatre|Bolschoi-Theater|l:30.29806,59.92583
 x|2|1904|||Singer House|Singer-Haus|at:30.325242,59.935921,1369
@@ -121,7 +121,8 @@ x|2|1903|||Trinity Bridge|Troizki-Brücke|l:30.32741,59.94875
 x|2|1785|||Great Gostiny Dvor|Gostiny Dwor|at:30.332125,59.933078,33480
 x|2|1846|||Dostoevsky Museum||at:30.350589,59.927028,1496
 t|2|1740|||Saint Sampson's Cathedral||at:30.342996,59.968415,1196
-x|2|1826|||Egyptian Bridge|Ägyptische Brücke|l:30.29722,59.91722
+x|2|1826|1905||Egyptian Bridge|Ägyptische Brücke|l:30.29722,59.91722
+x|2|1955|||Egyptian Bridge (new)|Ägyptische Brücke (neu)|l:30.29722,59.91722
 t|2|1764|||Saint Andrew's Cathedral, St Petersburg||at:30.283251,59.9398,936
 x|2|1788|||Razumovsky Palace|Rasumowski-Palast|at:30.319084,59.933569,17105
 t|2|1780|||Saint Catherine's Armenian Church||at:30.332282,59.935381,482
@@ -230,4 +231,4 @@ s|3|1987|||Na Neve Theatre||at:30.309225,59.91408,3492
 x|3|1733|||Semyonovsky Bridge|Semjonowski-Brücke|l:30.32694,59.92522
 f|3|1703|||Trubetskoy Bastion||at:30.313281,59.948504,84
 o|3|1842|||Alexander Park||at:30.306964,59.953268,183118
-t|3|1711|||Old Trinity Cathedral||at:30.326745,59.954138,2186
+t|3|1711|1933|?|Old Trinity Cathedral||at:30.326745,59.954138,2186

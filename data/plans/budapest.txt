@@ -67,7 +67,8 @@ x|0|1884|||Budapest Keleti railway station|Budapest Keleti pályaudvar|at:19.083
 x|1|1907|||Franz Liszt Academy of Music|Franz-Liszt-Musikakademie|at:19.064549,47.503338,2484
 x|1|1880|||Andrássy út 60 (House of Terror)|Andrássy út 60 (Haus des Terrors)|at:19.065019,47.506897,608
 b|1|1806|||Sándor Palace|Sándor-Palast|at:19.03782,47.49802,2266
-x|1|1903|||Elisabeth Bridge|Elisabethbrücke|l:19.04917,47.49083
+x|1|1903|1945||Elisabeth Bridge|Elisabethbrücke|l:19.04917,47.49083
+x|1|1964|||Elisabeth Bridge (new)|Elisabethbrücke (neu)|l:19.04917,47.49083
 s|1|1953|2017||Ferenc Puskás Stadium|Puskás Ferenc Stadion|l:19.09820,47.50309
 o|1|1811|||City Park|Stadtwäldchen|at:19.087602,47.514576,1021052
 x|1|1877|||Budapest-Nyugati railway station|Budapest Nyugati pályaudvar|at:19.057218,47.510514,12816
@@ -108,7 +109,7 @@ t|2|1888|||Újlaki Synagogue|Synagoge Leó-Frankel-Straße|at:19.037234,47.52152
 x|2|1897|||Danube Palace||l:19.04917,47.50028
 x|2|1877|||Connective Railway Bridge|Verbindungsbahnbrücke|l:19.06733,47.46843
 x|2|1965|||Semmelweis Museum of Medical History|Semmelweis-Museum für Medizingeschichte|l:19.04321,47.49335
-x|2|1946|||Kossuth Bridge|Kossuthbrücke|l:19.04500,47.50639
+x|2|1946|1960||Kossuth Bridge|Kossuthbrücke|l:19.04500,47.50639
 s|2|1896|||Millenáris Sporttelep||at:19.094101,47.505767,1315
 t|2|1725|||Nativity of Virgin Mary church|Universitätskirche|at:19.058098,47.490727,899
 t|2|1791|||Cathedral of the Assumption|Metropolitankirche der Entschlafung der Gottesmutter|at:19.050905,47.493362,755
@@ -214,6 +215,6 @@ a|3|2000|||Kéthly Anna Square||at:19.065607,47.498352,974
 t|3|1931|||Church of Heroes||at:19.060755,47.496434,373
 s|3|2001|||National Dance Theater|Nationales Tanztheater|at:19.03782,47.49802,2266
 s|3|1842|1937||Budai Színkör||l:19.03307,47.49679
-f|3|1601|||Karakas pasha tower||at:19.037053,47.496426,161
+f|3|1601|||Karakas pasha tower||at:19.037053,47.496426,161|17th century, source gives no year|17. Jahrhundert, Quelle nennt kein Jahr
 x|3|1881|||Andrássy út 88–90.||l:19.06889,47.50979
 x|3|1884|||Andrássy út MÁV Railway House||at:19.070101,47.508841,3247

@@ -67,18 +67,18 @@ s|1|1913|||Stadio Pierluigi Penzo||l:12.36373,45.42776
 t|1|1554|||San Francesco della Vigna||at:12.348644,45.438076,161
 t|1|1534|||San Salvador||at:12.336549,45.436688,1434
 t|1|1621|||San Pietro di Castello||at:12.359815,45.434541,2192
-t|1|1301|||Madonna dell'Orto|Madonna dell’Orto|at:12.332545,45.446513,1694
+t|1|1301|||Madonna dell'Orto|Madonna dell’Orto|at:12.332545,45.446513,1694|14th century, source gives no year|14. Jahrhundert, Quelle nennt kein Jahr
 b|1|1509|||Ca' Vendramin Calergi|Palazzo Vendramin-Calergi|l:12.32972,45.44222
-t|1|1101|||San Giacomo di Rialto||at:12.335461,45.438497,440
+t|1|1101|||San Giacomo di Rialto||at:12.335461,45.438497,440|12th century, source gives no year|12. Jahrhundert, Quelle nennt kein Jahr
 x|1|1682|||Customs house (Punta della Dogana)|Zollhaus (Punta della Dogana)|at:12.336287,45.43074,3812
 t|1|1668|||San Moisè||at:12.336167,45.433087,888
 b|1|1478||~|Scuola Grande di San Rocco||at:12.325268,45.436542,1232
-t|1|1301|||Santo Stefano||at:12.331091,45.433657,1628
+t|1|1301|||Santo Stefano||at:12.331091,45.433657,1628|14th century, source gives no year|14. Jahrhundert, Quelle nennt kein Jahr
 t|1|1672|||Santa Maria degli Scalzi|Santa Maria di Nazareth|at:12.322015,45.441478,1118
 t|1|1724|||Gesuati|Santa Maria del Rosario|at:12.327277,45.429536,1391
 t|1|1530|||San Giorgio dei Greci||at:12.344833,45.435427,436
 t|1|1492|||Santa Maria Formosa||at:12.341036,45.437033,1040
-t|2|1501|||San Sebastiano||at:12.320061,45.431989,518
+t|2|1501|||San Sebastiano||at:12.320061,45.431989,518|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
 a|2|1933|||Piazzale Roma||l:12.31810,45.43800
 b|2|1479||~|Palazzo Dario||at:12.332222,45.430873,250
 t|2|966||~|Santa Maria Zobenigo||at:12.332796,45.432616,545
@@ -86,24 +86,24 @@ t|2|829||~|San Giovanni in Bragora||at:12.346985,45.434338,724
 t|2|1745|||Santa Maria della Pietà||at:12.344928,45.434174,921
 x|2|1580|||Ponte delle Guglie||l:12.32556,45.44361
 t|2|1575|||Santi Apostoli||at:12.336744,45.440491,974
-t|2|1101|||San Nicolò dei Mendicoli||at:12.315899,45.432524,897
+t|2|1101|||San Nicolò dei Mendicoli||at:12.315899,45.432524,897|12th century, source gives no year|12. Jahrhundert, Quelle nennt kein Jahr
 t|2|1437|||Scuola Grande di San Marco||at:12.341516,45.439785,1032
-t|2|1001||~|Chiesa di San Pantalon|San Pantalon|at:12.324732,45.435714,1132
+t|2|1001||~|Chiesa di San Pantalon|San Pantalon|at:12.324732,45.435714,1132|11th century, source gives no year|11. Jahrhundert, Quelle nennt kein Jahr
 t|2|1489|||Church of Saint Roch|San Rocco|at:12.325267,45.436948,712
 x|2|1538|||Procuratie|Prokuratien|l:12.33778,45.43417
 t|2|1504|||San Giovanni Grisostomo|San Giovanni Crisostomo|at:12.337261,45.439157,399
 t|2|1581|||Le Zitelle|Chiesa delle Zitelle|at:12.339338,45.426721,2239
 t|2|1148|||I Gesuiti|Santa Maria Assunta|at:12.339119,45.443326,1864
-t|2|1401|||San Michele in Isola||at:12.347068,45.448631,3238
+t|2|1401|||San Michele in Isola||at:12.347068,45.448631,3238|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 t|2|1602|||Tolentini|San Nicola da Tolentino|at:12.321986,45.43758,1473
-b|2|1401||~|Palazzo Pisani Moretta||at:12.329271,45.436007,762
+b|2|1401||~|Palazzo Pisani Moretta||at:12.329271,45.436007,762|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 t|2|976||~|San Giacomo dell'Orio|San Giacomo dall’Orio|at:12.327424,45.440121,814
 t|2|1738|||San Simeone Piccolo||at:12.322378,45.440202,185
 t|2|1685|||San Samuele||at:12.328292,45.433619,586
 t|2|1100|||San Polo||at:12.329682,45.437157,1001
 t|2|1760|||San Geremia||at:12.325332,45.442644,2292
-x|2|1201|||Ca' Farsetti|Ca’ Farsetti|at:12.334034,45.436224,1486
-s|2|1637|||Teatro San Cassiano||at:12.330543,45.438645,371
+x|2|1201|||Ca' Farsetti|Ca’ Farsetti|at:12.334034,45.436224,1486|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
+s|2|1637|1812|?|Teatro San Cassiano||at:12.330543,45.438645,371
 t|2|1450|||San Giobbe||at:12.320402,45.444982,959
 s|2|1678|||Teatro Malibran||at:12.338118,45.438968,1422
 x|2|1260|||Scuola della Carità (Accademia)||at:12.330907,45.428975,4823
@@ -112,18 +112,18 @@ t|2|1570|||San Zulian||at:12.338647,45.435808,494
 t|2|1723|||San Bartolomeo||at:12.336463,45.437552,476
 t|2|1618|||Angelo San Raffaele|Anzolo Rafael|at:12.318994,45.432444,1293
 t|2|1286|||Santa Maria dei Carmini||at:12.322318,45.433354,1500
-s|2|1677|||Teatro San Angelo|Teatro Sant’Angelo|at:12.330062,45.435139,2305
+s|2|1677|1803|?|Teatro San Angelo|Teatro Sant’Angelo|at:12.330062,45.435139,2305
 t|2|967||~|Chiesa di San Simeone profeta||at:12.324512,45.440697,529
 t|2|1760|||La Maddalena|Santa Maria Maddalena in Cannaregio|at:12.331107,45.442989,426
 t|2|1550|||Spanish Synagogue|Spanische Synagoge|at:12.325503,45.444558,976
 s|2|1755|||Teatro San Benedetto||at:12.333264,45.435322,2028
-t|2|601||~|Church of Santa Maria e San Donato|Basilika St. Marien und St. Donatus|at:12.357177,45.457495,1060
+t|2|601||~|Church of Santa Maria e San Donato|Basilika St. Marien und St. Donatus|at:12.357177,45.457495,1060|7th century, source gives no year|7. Jahrhundert, Quelle nennt kein Jahr
 x|2|1895|||Stucky Mill|Stucky-Mühle|at:12.318893,45.427707,9461
 x|2|1225|||Fondaco dei Turchi||l:12.32792,45.44199
 t|2|1028||~|San Trovaso||at:12.326027,45.430788,1087
 t|2|1001||~|San Vidal||at:12.329526,45.432424,831
-s|2|1656|||Teatro San Samuele||at:12.32883,45.432986,524
-t|2|701||~|San Cassiano|San Cassan|at:12.332137,45.439707,756
+s|2|1656|1894|?|Teatro San Samuele||at:12.32883,45.432986,524
+t|2|701||~|San Cassiano|San Cassan|at:12.332137,45.439707,756|8th century, source gives no year|8. Jahrhundert, Quelle nennt kein Jahr
 t|2|982||~|San Giorgio Monastery|Kloster San Giorgio Maggiore|at:12.343611,45.429025,8904
 x|2|1550|||Granary (Naval Museum)|Getreidespeicher (Marinemuseum)|at:12.350202,45.432714,1431
 t|2|1505|||Ognissanti Church|Chiesa di Ognissanti|at:12.323347,45.431274,543
@@ -132,29 +132,29 @@ t|2|1680|||Sant'Antonin|Sant’Antonin|at:12.346526,45.435555,823
 t|2|1749|||San Barnaba||at:12.325459,45.433069,788
 b|2|1582|||Palazzo Balbi||at:12.32705,45.435,624
 x|2|1503|||Ponte dei Tre Archi|Ponte di Tre Archi|l:12.32083,45.44556
-t|2|1101|||San Marcuola||at:12.328685,45.442929,967
+t|2|1101|||San Marcuola||at:12.328685,45.442929,967|12th century, source gives no year|12. Jahrhundert, Quelle nennt kein Jahr
 s|2|1622|||Teatro Goldoni||at:12.334544,45.436575,3095
-t|2|1401|||Sant'Aponal|Sant’Aponal|at:12.332602,45.437967,595
-t|2|801||~|San Nicolò al Lido|San Nicolò di Lido|at:12.380851,45.427926,835
+t|2|1401|||Sant'Aponal|Sant’Aponal|at:12.332602,45.437967,595|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+t|2|801||~|San Nicolò al Lido|San Nicolò di Lido|at:12.380851,45.427926,835|9th century, source gives no year|9. Jahrhundert, Quelle nennt kein Jahr
 o|3|1810|||Giardini della Biennale||l:12.35793,45.42902
 t|3|1331|||Sant’Andrea della Zirada||at:12.316288,45.438252,668
-t|3|801||~|Sant'Eufemia|Sant’Eufemia|at:12.323656,45.426874,574
-t|3|1401|||San Gregorio|Chiesa di San Gregorio|at:12.333958,45.430666,752
-t|3|801||~|San Marziale|San Marzilian|at:12.332938,45.443823,637
+t|3|801||~|Sant'Eufemia|Sant’Eufemia|at:12.323656,45.426874,574|9th century, source gives no year|9. Jahrhundert, Quelle nennt kein Jahr
+t|3|1401|||San Gregorio|Chiesa di San Gregorio|at:12.333958,45.430666,752|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+t|3|801||~|San Marziale|San Marzilian|at:12.332938,45.443823,637|9th century, source gives no year|9. Jahrhundert, Quelle nennt kein Jahr
 t|3|1188|||Santa Maria degli Angeli||at:12.348791,45.458572,722
-t|3|1401|||San Giovanni Evangelista||at:12.326099,45.438146,383
+t|3|1401|||San Giovanni Evangelista||at:12.326099,45.438146,383|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 t|3|1502|||Santa Maria Mater Domini||at:12.330338,45.440051,339
 t|3|1575|||Italian Synagogue|Italienische Synagoge|at:12.327183,45.445101,1343
-t|3|1001||~|San Zan Degola|San Zan Degolà|at:12.327905,45.4416,310
+t|3|1001||~|San Zan Degola|San Zan Degolà|at:12.327905,45.4416,310|11th century, source gives no year|11. Jahrhundert, Quelle nennt kein Jahr
 t|3|1338|||Sant'Alvise||at:12.329131,45.44733,619
 t|3|996||~|San Fantin||at:12.334268,45.43388,646
 t|3|1013||~|San Beneto||at:12.332389,45.435657,288
-t|3|1001||~|San Luca||at:12.333793,45.435762,468
+t|3|1001||~|San Luca||at:12.333793,45.435762,468|11th century, source gives no year|11. Jahrhundert, Quelle nennt kein Jahr
 t|3|1071||~|San Giovanni Elemosinario||at:12.33454,45.438672,498
 t|3|1661|||San Basso||at:12.33935,45.434968,284
-t|3|801||~|San Lio||at:12.338586,45.437561,512
+t|3|801||~|San Lio||at:12.338586,45.437561,512|9th century, source gives no year|9. Jahrhundert, Quelle nennt kein Jahr
 t|3|1351|||San Canciano|San Canzian|at:12.338634,45.440111,574
-t|3|1401|||Sant'Elena||at:12.365659,45.42712,1161
+t|3|1401|||Sant'Elena||at:12.365659,45.42712,1161|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 t|3|1588|||San Francesco di Paola||at:12.354174,45.432603,468
 t|3|1494|1810||Santa Maria della Visitazione||l:12.32663,45.42956
 t|3|1601|||San Lazzaro dei Mendicanti||at:12.342599,45.441194,767
@@ -170,19 +170,19 @@ t|3|1926|||St George's Church|Chiesa di Saint George|at:12.330367,45.430698,229
 t|3|1506|||Spirito Santo|Chiesa dello Spirito Santo|at:12.33175,45.428595,749
 t|3|936||~|Abbazia della Misericordia|Santa Maria della Misericordia|at:12.335207,45.443939,439
 t|3|1575|||Chiesa dell'Ospedaletto|Kirche des Ospedaletto|at:12.342895,45.438906,516
-s|3|1638|||Teatro Santi Giovanni e Paolo||at:12.340523,45.439908,940
+s|3|1638|1715|?|Teatro Santi Giovanni e Paolo||at:12.340523,45.439908,940
 t|3|973||~|San Tomà||at:12.327739,45.435701,860
-b|3|1301||~|Palazzo Caotorta Angaran||at:12.327266,45.435079,178
-b|3|1101||~|Palazzo Grimani Marcello||at:12.330246,45.436358,613
-t|3|1601|||Santa Teresa Church|Chiesa delle Terese|at:12.316237,45.433141,455
+b|3|1301||~|Palazzo Caotorta Angaran||at:12.327266,45.435079,178|14th century, source gives no year|14. Jahrhundert, Quelle nennt kein Jahr
+b|3|1101||~|Palazzo Grimani Marcello||at:12.330246,45.436358,613|12th century, source gives no year|12. Jahrhundert, Quelle nennt kein Jahr
+t|3|1601|||Santa Teresa Church|Chiesa delle Terese|at:12.316237,45.433141,455|17th century, source gives no year|17. Jahrhundert, Quelle nennt kein Jahr
 t|3|1500|||Santa Maria Maggiore||at:12.316928,45.435016,781
-b|3|1601|||Palazzo Clary|Palazzo Clary-Ficquelmont|at:12.324544,45.430265,735
+b|3|1601|||Palazzo Clary|Palazzo Clary-Ficquelmont|at:12.324544,45.430265,735|17th century, source gives no year|17. Jahrhundert, Quelle nennt kein Jahr
 t|3|1693|||Le Eremite||at:12.324518,45.4319,114
-b|3|1501|||Palazzo Barozzi Emo Treves de Bonfili|Palazzo Batrozzi Treves de Bonfili|at:12.335647,45.432267,1109
+b|3|1501|||Palazzo Barozzi Emo Treves de Bonfili|Palazzo Batrozzi Treves de Bonfili|at:12.335647,45.432267,1109|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
 o|3|1834|||Giardini Papadopoli||at:12.320691,45.438469,8106
 t|3|1677|1810||Santa Giustina||l:12.34611,45.43806
 t|3|1687|||Santa Maria del Pianto||at:12.345401,45.439848,792
-b|3|1501|||Palazzo Priuli Ruzzini||at:12.340563,45.437788,418
+b|3|1501|||Palazzo Priuli Ruzzini||at:12.340563,45.437788,418|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
 b|3|1697|||Centre de musique romantique française|Palazzetto Bru Zane – Centre de musique romantique française|at:12.326676,45.438751,311
 b|3|1985|||Museo di Palazzo Mocenigo|Palazzo Mocenigo a San Stae|at:12.33001,45.440684,1124
 t|3|1538|||Scola Levantina||at:12.326073,45.444914,1013
@@ -199,5 +199,5 @@ t|3|1581|||San Gallo||at:12.33687,45.434552,104
 t|3|1815|||Nome di Gesù|Chiesa del Nome di Gesù|at:12.316749,45.439072,416
 t|3|1343|1900||San Giacomo della Giudecca||l:12.33080,45.42540
 t|3|1556|||Convent of Santa Maria Maddalena|Convento delle Convertite|at:12.32168,45.426051,617
-t|3|901|1813|~|San Vio|Chiesa di San Vio|l:12.33024,45.43056
+t|3|901|1813|~|San Vio|Chiesa di San Vio|l:12.33024,45.43056|10th century, source gives no year|10. Jahrhundert, Quelle nennt kein Jahr
 t|3|1108|1835||San Cipriano||l:12.34967,45.45744

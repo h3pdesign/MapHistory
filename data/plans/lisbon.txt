@@ -74,7 +74,7 @@ x|1|1909|||Tejo Power Station|Tejo-Kraftwerk|l:-9.19611,38.69556
 s|1|1956|||Estádio do Restelo||at:-9.208759,38.702582,16754
 x|1|1878|||Astronomical Observatory of Lisbon|Sternwarte Lissabon|at:-9.187434,38.710518,855
 s|1|1846|||Teatro Nacional D. Maria II||at:-9.139771,38.714779,1750
-t|1|1993|||Belém Cultural Center|Centro Cultural de Belém|at:-9.207612,38.695618,7729
+x|1|1993|||Belém Cultural Center|Centro Cultural de Belém|at:-9.207612,38.695618,7729
 o|1|1884|||Lisbon Zoo|Zoo Lissabon|at:-9.171904,38.745367,247283
 x|1|2016|||Museum of Art, Architecture and Technology|Museu de Arte, Arquitetura e Tecnologia|at:-9.193624,38.695934,7573
 t|1|1241|||Igreja de São Domingos||l:-9.13845,38.71472
@@ -104,7 +104,7 @@ s|2|1894|||Teatro São Luiz||at:-9.142298,38.709267,1559
 t|2|1911|||Igreja dos Anjos||at:-9.134503,38.724471,672
 s|2|1913|||Teatro Politeama||at:-9.141058,38.716529,1082
 t|2|1736|||Igreja do Menino Deus||at:-9.131451,38.713639,684
-s|2|1928|||Campo das Salésias||l:-9.19556,38.70111
+s|2|1928|1956||Campo das Salésias||l:-9.19556,38.70111
 s|2|1973|2016||Teatro da Cornucópia||l:-9.15403,38.71797
 s|2|1926|||Teatro Variedades||at:-9.145999,38.718937,878
 t|2|1582|||Capela e Convento das Flamengas||at:-9.178758,38.704394,1899
@@ -113,19 +113,19 @@ n|2|1822|||Cemitério Alemão||at:-9.164993,38.714373,2347
 t|2|1696|||Antigo Convento de Nossa Senhora de Jesus||at:-9.149696,38.713136,936
 x|2|1794|||Palace of the Dukes of Palmela||at:-9.153429,38.719304,632
 t|2|1768|||Capela de Nossa Senhora de Monserrate||at:-9.156602,38.721833,219
-o|2|1801|||Jardim Alfredo Keil||at:-9.145283,38.717881,7711
+o|2|1801|||Jardim Alfredo Keil||at:-9.145283,38.717881,7711|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
 s|2|1922|2015||Theatre ABC||l:-9.14685,38.71933
 s|2|2016|||Teatro Capitólio||at:-9.146662,38.718845,1206
 s|2|1845|||Teatro Ginásio||at:-9.142466,38.711263,1285
 a|2|1877|||Largo de Dona Estefânia||l:-9.14089,38.73166
-t|2|1952|||Cinema Império|Cine Imperio & Estudio|at:-9.134296,38.73634,1409
+x|2|1952|||Cinema Império|Cine Imperio & Estudio|at:-9.134296,38.73634,1409
 s|2|1866|1957||Teatro Apolo||l:-9.13562,38.71695
-b|2|1501|||Palácio de Palhavã||at:-9.156931,38.736866,1821
+b|2|1501|||Palácio de Palhavã||at:-9.156931,38.736866,1821|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
 s|2|1977|||Pavilhão Acácio Rosa||at:-9.210028,38.70145,1917
 o|2|1997|||Parque Recreativo dos Moinhos de Santana||at:-9.206082,38.708828,52953
 b|2|1747|||Palácio Ludovice||at:-9.144211,38.714112,888
 s|2|1888|1967||Teatro da Avenida||l:-9.14431,38.71961
-t|2|2016|||Museu do Dinheiro||at:-9.138722,38.708623,741
+x|2|2016|||Museu do Dinheiro||at:-9.138722,38.708623,741
 x|2|1983|1987||Portugal. Ministério do Trabalho e Segurança Social||l:-9.13813,38.74162
 n|2|1865|||Cemitério Judaico de Lisboa|Jüdische Friedhöfe|at:-9.118383,38.725274,4796
 o|2|2023|||Jardim do Caracol da Penha||at:-9.132771,38.729118,9379

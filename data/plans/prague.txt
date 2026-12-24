@@ -161,22 +161,22 @@ b|2|1764|||Archbishop Palace|Erzbischöfliches Palais|at:14.397435,50.090285,316
 x|2|1975|||Kotva Department Store|Kotva|at:14.427094,50.088955,5486
 x|2|1973|||Federal Assembly|Parlament|l:14.43211,50.07989
 t|2|1863|||Smíchov Synagogue||at:14.403114,50.071751,544
-t|2|1301|||Church of St. Apollinaire|Kollegiatstift St. Apollinaris|at:14.423756,50.070843,543
-t|2|1101|||Rotunda of the Finding of the Holy Cross|Rotunde Heilig Kreuz|at:14.414738,50.082823,67
+t|2|1301|||Church of St. Apollinaire|Kollegiatstift St. Apollinaris|at:14.423756,50.070843,543|14th century, source gives no year|14. Jahrhundert, Quelle nennt kein Jahr
+t|2|1101|||Rotunda of the Finding of the Holy Cross|Rotunde Heilig Kreuz|at:14.414738,50.082823,67|12th century, source gives no year|12. Jahrhundert, Quelle nennt kein Jahr
 t|3|1727|||Church of St John Nepomucene of the Rock|Kirche St. Johannes von Nepomuk am Felsen|at:14.418583,50.072279,582
-x|3|1201|||Stone Bell House|Haus zur steinernen Glocke|at:14.42224,50.087867,616
+x|3|1201|||Stone Bell House|Haus zur steinernen Glocke|at:14.42224,50.087867,616|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
 b|3|1715|||Schönborn Palace|Palais Schönborn|at:14.400951,50.087108,2339
 x|3|1970|2019||Transgas||l:14.43353,50.07867
 x|3|1925|||Trade Fair Palace|Messepalast|at:14.432336,50.101199,8519
 t|3|1863|||Church of Saints Cyril and Methodius|St. Cyrill und Method (Karlín)|at:14.44802,50.091407,2036
 n|3|1885|||Vinohrady Cemetery|Friedhof Vinohrady|at:14.481556,50.076309,119785
 x|3|1898|||The City of Prague Museum|Museum der Hauptstadt Prag|at:14.438497,50.089971,1104
-x|3|1401|||At the Minute|Haus zur Minute|at:14.419986,50.086726,129
+x|3|1401|||At the Minute|Haus zur Minute|at:14.419986,50.086726,129|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 b|3|1541|||Martinický palác||at:14.395254,50.090173,1495
 x|3|1890|||Storch House|Haus zum Storch|at:14.422116,50.087087,238
 s|3|1958|||Theatre on the Balustrade|Divadlo Na zábradlí|at:14.414402,50.084983,545
-t|3|1301|||St. Stephen's Church|Kirche St. Stephan|at:14.424842,50.07636,940
-t|3|1301|||Church of Saint Castulus||at:14.424396,50.091306,763
+t|3|1301|||St. Stephen's Church|Kirche St. Stephan|at:14.424842,50.07636,940|14th century, source gives no year|14. Jahrhundert, Quelle nennt kein Jahr
+t|3|1301|||Church of Saint Castulus||at:14.424396,50.091306,763|14th century, source gives no year|14. Jahrhundert, Quelle nennt kein Jahr
 x|3|1840|||Praha Masarykovo nádraží|Bahnhof Praha Masarykovo nádraží|at:14.435115,50.087508,1049
 o|3|1969|||Prague Botanical Garden||at:14.416225,50.120618,237115
 x|3|1880|||Praha-Vršovice railway station|Bahnhof Prag-Werschowitz|at:14.448005,50.06477,728
@@ -198,33 +198,33 @@ s|3|1953|2003||Stadion Eden||l:14.47167,50.06750
 n|3|1876|||Malvazinky Cemetery|Malvazinky-Friedhof|at:14.387087,50.061619,71526
 n|3|1739|||Břevnov cemetery||at:14.35166,50.08566,16569
 t|3|1849|||Košíře Synagogue|Košíře-Synagoge|l:14.38410,50.06808
-t|3|1601|||Saint Michael church|Erzengel-Michael-Kirche|at:14.397923,50.07865,537
-t|3|1201|||Church of Saint John the Baptist Na Prádle|St. Johannes der Täufer an der Bleiche|at:14.4065,50.082007,209
-t|3|1301|||St. Wenceslas Church in Zderaz|St. Wenzel am Zderaz|at:14.416428,50.075331,814
+t|3|1929|||Saint Michael church|Erzengel-Michael-Kirche|at:14.397923,50.07865,537|wooden church of the 17th or 18th century from Carpathian Ruthenia, moved here in 1929|Holzkirche des 17. oder 18. Jahrhunderts aus der Karpatenukraine, 1929 hierher versetzt
+t|3|1201|||Church of Saint John the Baptist Na Prádle|St. Johannes der Täufer an der Bleiche|at:14.4065,50.082007,209|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
+t|3|1301|||St. Wenceslas Church in Zderaz|St. Wenzel am Zderaz|at:14.416428,50.075331,814|14th century, source gives no year|14. Jahrhundert, Quelle nennt kein Jahr
 b|3|1717|||Michnův letohrádek|Sommerpalais Michna|at:14.426955,50.073714,116
 b|3|1697|||Liechtenstein Palace|Palais Liechtenstein (Kampa)|at:14.40908,50.085475,1256
-s|3|1739|||Kotzen Theatre|Theater an der Kotzen|at:14.422082,50.085198,1555
+s|3|1739|1783|?|Kotzen Theatre|Theater an der Kotzen|at:14.422082,50.085198,1555
 x|3|1891|||Hanau pavilion|Hanavský-Pavillon|at:14.41261,50.093658,120
 b|3|1702|||Lobkowitz Palace|Palais Lobkowicz|at:14.397972,50.087139,1141
 x|3|1868|1947||Franz Joseph Bridge|Franz-Joseph-Brücke|l:14.42700,50.09420
 x|3|2007|||Palladium||at:14.429765,50.089478,9783
 t|3|1908|||Church of Saint Anthony of Padua||at:14.435083,50.098726,1111
 t|3|1893|1945||Synagogue in Vinohrady|Synagoge|l:14.44050,50.07440
-t|3|1301|||Church of Saint Henry and Saint Cunigunde|Kirche St. Heinrich und Kunigunde|at:14.430486,50.084884,1074
+t|3|1301|||Church of Saint Henry and Saint Cunigunde|Kirche St. Heinrich und Kunigunde|at:14.430486,50.084884,1074|14th century, source gives no year|14. Jahrhundert, Quelle nennt kein Jahr
 t|3|1860|||Synagogue in Karlín||at:14.44465,50.091644,356
 x|3|2022|||Štvanice Footbridge|Štvanice-Brücke|l:14.44588,50.09670
 x|3|1882|||Vinohrady Water Tower|Wasserturm Vinohrady|at:14.449193,50.075146,896
 a|3|1896|||Jiřího z Poděbrad Square|Náměstí Jiřího z Poděbrad|at:14.451031,50.07778,2116
-t|3|1981|||Prague Congress Centre|Kongresszentrum Prag|at:14.428585,50.062183,16311
+x|3|1981|||Prague Congress Centre|Kongresszentrum Prag|at:14.428585,50.062183,16311
 x|3|1938|||Praha-Stodůlky||l:14.34600,50.06220
 x|3|1863|||Praha-Veleslavín railway station||at:14.346332,50.094834,275
 x|3|1989|||Praha-Žvahov||l:14.40240,50.04565
-x|3|1501|||Malostranská vodárenská věž|Kleinseitner Wasserturm|at:14.40929,50.076117,79
+x|3|1501|||Malostranská vodárenská věž|Kleinseitner Wasserturm|at:14.40929,50.076117,79|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
 t|3|1880|||Church of Saint Wenceslaus||at:14.404729,50.073387,1324
 x|3|2000|||Golden Angel||at:14.403705,50.071406,2651
 x|3|1872|||Praha-Vyšehrad railway station|Bahnhof Praha-Vyšehrad|l:14.42000,50.06780
-b|3|1501|||Tyršův dům||at:14.405286,50.083506,3697
+b|3|1501|||Tyršův dům||at:14.405286,50.083506,3697|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
 b|3|1726|||Vrtbovský palác|Palais Vrtba|at:14.403364,50.086635,1734
 b|3|1660|||Nostitz Palace|Palais Nostitz|at:14.405616,50.085229,2747
-s|3|1401|||Malostranská beseda||at:14.404863,50.088309,567
+s|3|1401|||Malostranská beseda||at:14.404863,50.088309,567|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 t|3|1611|||Church of the Holy Saviour|Evangelische Salvatorkirche|at:14.420767,50.089135,1136

@@ -92,7 +92,7 @@ t|1|1893|||Trinitatiskirche||at:13.770914,51.052675,950
 x|1|1894|||Dresden-Friedrichstadt railway station|Bahnhof Dresden-Friedrichstadt|l:13.70420,51.05560
 t|1|1894|1963||Reformed Church|Reformierte Kirche|l:13.73830,51.04780
 s|1|1969|||Rundkino|Rundkino Dresden|at:13.736964,51.044955,1918
-t|1|1901|||Jakobikirche||l:13.72439,51.05332
+t|1|1901|1945||Jakobikirche||l:13.72439,51.05332
 x|1|1990|||Saxon Landtag|Sächsischer Landtag|l:13.73316,51.05678
 s|1|1667|1888||Opernhaus am Taschenberg||l:13.73590,51.05250
 t|1|1301|1727||Frauenkirche||l:13.74118,51.05197
@@ -100,7 +100,7 @@ x|1|1993|||State Archives Dresden|Hauptstaatsarchiv Dresden|at:13.746867,51.0598
 a|1|1817|||Albertplatz||at:13.746252,51.063092,26527
 x|1|1929|||Hochhaus am Albertplatz||at:13.746428,51.064059,237
 o|2|1935|||Rosengarten||at:13.756107,51.059878,23580
-t|2|1852|||St Francis Xavier Church|St. Franziskus Xaverius|l:13.74550,51.06180
+t|2|1852|1957||St Francis Xavier Church|St. Franziskus Xaverius|l:13.74550,51.06180
 t|2|1909|||Church of Reconciliation|Versöhnungskirche|at:13.799109,51.042441,910
 x|2|1914|||Erlweinspeicher||at:13.731851,51.057436,2655
 f|2|1589|||Jungfernbastei||l:13.74475,51.05286
@@ -108,10 +108,10 @@ x|2|1993|||Heizkraftwerk Nossener Brücke||at:13.7084,51.04211,7820
 x|2|1910|||Beyer-Bau||at:13.729428,51.029722,3523
 t|2|1997|||Theaterruine St. Pauli||at:13.749033,51.07524,751
 x|2|1912|1945||ReKa|Residenz-Kaufhaus|l:13.73730,51.04670
-s|2|1755|||Morettisches Opernhaus||at:13.737073,51.054536,972
+s|2|1755|1841|?|Morettisches Opernhaus||at:13.737073,51.054536,972
 x|2|1838|||Leipziger Bahnhof||at:13.737811,51.065651,1350
 x|2|1901|1945||Schössergasse 2|Herzfeldsches Geschäftshaus|l:13.73840,51.05010
-s|2|1871|||Residenz-Theater||at:13.749325,51.046907,8243
+s|2|1872|1945|?|Residenz-Theater||at:13.749325,51.046907,8243
 x|2|1842|1945||Belvedere||l:13.74510,51.05290
 s|2|1873|1950||Albert-Theater||l:13.74780,51.06310
 t|2|1887|||Martin-Luther-Kirche||at:13.756975,51.064169,1239
@@ -163,7 +163,7 @@ x|3|1848|1895||Böhmischer Bahnhof||l:13.73012,51.04089
 x|3|1664|1760||Lusthaus im Italienischen Garten||l:13.73327,51.04358
 x|3|1912|||AOK Verwaltungsgebäude|AOK-Verwaltungsgebäude|l:13.72671,51.04627
 x|3|1907|1933||Julius Jahn & Sohn||l:13.72869,51.04611
-s|3|1898|||Central-Theater||at:13.735638,51.046411,6462
+s|3|1898|1945|?|Central-Theater||at:13.735638,51.046411,6462
 x|3|1978|2007||Centrum Warenhaus|Centrum Warenhaus (Prager Straße)|l:13.73540,51.04580
 x|3|1891|1945||Viktoriahaus||l:13.73720,51.04710
 x|3|1906|1964||Güntzbad||l:13.74850,51.05280
@@ -176,7 +176,7 @@ x|3|1827|||Torhäuser Leipziger Tor||l:13.73830,51.06140
 x|3|1899|1978||Ehemaliges Heizkraftwerk Dresden, Altstadt|Staatliches Fernheiz- und Elektrizitätswerk|l:13.73390,51.05570
 x|3|1870|||Alter Schlachthof Dresden|Alter Schlachthof|at:13.734058,51.069673,2777
 t|3|1404|1545||Augustinerkloster Dresden||l:13.74300,51.05710
-x|3|1843|||Café Reale||at:13.743477,51.052824,6804
+x|3|1843|1886|?|Café Reale||at:13.743477,51.052824,6804
 s|3|1972|2008||Eissporthalle Pieschener Allee||l:13.72690,51.06190
 x|3|1965|2007||Gaststätte Am Zwinger|HO-Gaststätte „Am Zwinger“|l:13.73440,51.05120
 x|3|1830|1952||Postgebäude am Antonsplatz||l:13.73290,51.05070
@@ -195,9 +195,9 @@ x|3|1888|||Amtsgericht am Sachsenplatz||l:13.75650,51.05430
 a|3|1875|||Sachsenplatz||l:13.75690,51.05500
 a|3|1877|||Rosa-Luxemburg-Platz||l:13.75292,51.05868
 w|3|1632|1812||Black Gate|Schwarzes Tor|l:13.74663,51.06140
-x|3|1847|||Schlesischer Bahnhof||at:13.740451,51.065874,11392
+x|3|1847|1901|?|Schlesischer Bahnhof||at:13.740451,51.065874,11392
 x|3|1930|||Reichsbankgebäude|Reichsbank|at:13.745873,51.051179,2417
-x|3|1874|||Königliches Gymnasium Dresden-Neustadt||l:13.75714,51.06249
+x|3|1874|1945||Königliches Gymnasium Dresden-Neustadt||l:13.75714,51.06249
 x|3|1930|||Haus Dr. Geyer||at:13.776714,51.033866,211
 t|3|1892|||Saint Thomas Church|Thomaskirche|at:13.78192,51.034234,404
 b|3|1906|||Comeniusstraße 32||at:13.765831,51.042881,415
@@ -209,5 +209,5 @@ t|3|1858|||Diakonissenhauskirche Dresden||at:13.76242,51.063852,487
 x|3|1913|||United AG Zigarettenmaschinenfabrik||at:13.796688,51.040879,2029
 t|3|1950|||Zionskirche||at:13.794578,51.047121,370
 b|3|1892|||Pernwaldhaus||at:13.797245,51.056686,496
-t|3|1949|||College of Church Music Dresden|Hochschule für Kirchenmusik Dresden|at:13.799274,51.057448,241
+x|3|1949|||College of Church Music Dresden|Hochschule für Kirchenmusik Dresden|at:13.799274,51.057448,241
 x|3|1893|1979||Villa Fliederhof||l:13.79780,51.05650

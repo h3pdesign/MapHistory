@@ -135,7 +135,7 @@ t|2|1355|||Maria am Gestade||at:16.370658,48.212866,997
 x|2|1841|2010||Wien Südbahnhof||l:16.38010,48.18660
 t|2|1627|||Jesuit Church|Jesuitenkirche|at:16.377685,48.209126,1358
 x|2|1786|||Demel||at:16.367172,48.208698,589
-s|2|1847|||Carltheater||at:16.384637,48.21512,904
+s|2|1847|1944|?|Carltheater||at:16.384637,48.21512,904
 b|2|1692|||Palais Augarten||at:16.379932,48.222323,1539
 n|2|1784|||St. Marx Cemetery|Sankt Marxer Friedhof|at:16.402064,48.182898,55508
 o|2|1817|||Volksgarten||at:16.361787,48.208035,49186
@@ -205,7 +205,7 @@ t|3|1784|||Reformed City Church|Reformierte Stadtkirche|at:16.368765,48.206878,6
 t|3|1903|1938||Synagoge Neudeggergasse||l:16.35190,48.20720
 t|3|1638|||Servite Church|Servitenkirche|at:16.363638,48.220682,1574
 x|3|1905|||Zacherlhaus||at:16.371627,48.209904,660
-b|3|1873|||Hotel Metropole|Hotel Métropole|at:16.373891,48.21341,3122
+b|3|1873|1945|?|Hotel Metropole|Hotel Métropole|at:16.373891,48.21341,3122
 x|3|1971|||Spittelau incinerator|Müllverbrennungsanlage Spittelau|at:16.359585,48.23429,6529
 t|3|1892|1938||Polnische Schul||l:16.37750,48.21830
 x|3|1883|||Wien Rennweg railway station|Haltestelle Wien Rennweg|at:16.386017,48.195742,4407

@@ -83,7 +83,8 @@ x|1|1851|||Leningradsky railway station|Leningrader Bahnhof|at:37.655108,55.7764
 x|1|2006|||Triumph Palace|Triumph-Palace|at:37.520382,55.798182,20243
 t|1|1489|||Cathedral of the Annunciation|Mariä-Verkündigungs-Kathedrale|at:37.616872,55.750003,503
 x|1|1922|||Shukhov Tower|Schuchow-Radioturm|l:37.61139,55.71722
-t|1|1636|||Kazan Cathedral|Kasaner Kathedrale|at:37.619209,55.755469,508
+t|1|1636|1936||Kazan Cathedral|Kasaner Kathedrale|at:37.619209,55.755469,508
+t|1|1993|||Kazan Cathedral (rebuilt)|Kasaner Kathedrale (wieder aufgebaut)|at:37.619209,55.755469,508
 s|1|1980|||Olympiysky Sports Complex|Olimpijski|at:37.626414,55.781015,31076
 x|1|2015|||OKO||l:37.53436,55.74958
 x|1|1918|||Moscow Kiyevsky railway station|Kiewer Bahnhof|at:37.565416,55.743119,13839
@@ -136,10 +137,12 @@ t|2|1379|1930||Simonov Monastery|Simonowkloster|l:37.65717,55.71389
 t|2|1845|||Yelokhovo Cathedral|Epiphanien-Kathedrale zu Jelochowo|at:37.674703,55.772589,1822
 w|2|1495|||Troitskaya Tower||at:37.61452,55.752275,523
 x|2|1954|||Kudrinskaya Square Building||at:37.580877,55.759155,5842
-w|2|1535|||Iberian Gate and Chapel|Auferstehungstor|l:37.61797,55.75564
-a|2|1401|||Cathedral Square|Kathedralenplatz|at:37.61756,55.750646,8323
+w|2|1535|1931||Iberian Gate and Chapel|Auferstehungstor|l:37.61797,55.75564
+w|2|1995|||Iberian Gate and Chapel (rebuilt)|Auferstehungstor (wieder aufgebaut)|l:37.61797,55.75564
+a|2|1401|||Cathedral Square|Kathedralenplatz|at:37.61756,55.750646,8323|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 b|2|1651|||Amusement Palace|Lustpalast|at:37.6144,55.751227,658
-x|2|1935|||Hotel Moskva|Hotel Moskwa|l:37.61655,55.75659
+x|2|1935|2004||Hotel Moskva|Hotel Moskwa|l:37.61655,55.75659
+x|2|2014|||Hotel Moskva (rebuilt)|Hotel Moskwa (wieder aufgebaut)|l:37.61655,55.75659
 t|2|1906|||Moscow Choral Synagogue|Choral-Synagoge|at:37.635111,55.755449,1277
 x|2|1938|||Bolshoy Moskvoretsky Bridge|Große Moskwa-Brücke|l:37.62444,55.74917
 x|2|1877|||Polytechnical Museum|Polytechnisches Museum|at:37.629485,55.757777,10447
@@ -184,12 +187,12 @@ x|3|2016|||Ugreshskaya||l:37.69759,55.71853
 x|3|2016|||Novokhokhlovskaya||l:37.71706,55.72424
 x|3|2016|||Kutuzovskaya||l:37.53484,55.73872
 b|3|1913|||Spaso House||at:37.588458,55.750792,1549
-t|3|1601|||Church of St. John the Warrior||at:37.611127,55.732782,659
+t|3|1601|||Church of St. John the Warrior||at:37.611127,55.732782,659|17th century, source gives no year|17. Jahrhundert, Quelle nennt kein Jahr
 t|3|1687|||Kadashi Church|Christi-Auferstehungs-Kirche zu Kadaschi|at:37.622446,55.743266,1060
 s|3|1925|||Yermolova Theatre|Jermolowa-Theater|at:37.612029,55.757674,5118
 s|3|1987|||Chekhov Moscow Art Theatre|Tschechow-Kunsttheater Moskau|at:37.612923,55.760505,4986
-t|3|1301|||Sretensky Monastery|Sretenski-Kloster|at:37.630177,55.765675,693
-t|3|1201|||Epiphany Monastery||at:37.623198,55.755804,1174
+t|3|1301|||Sretensky Monastery|Sretenski-Kloster|at:37.630177,55.765675,693|14th century, source gives no year|14. Jahrhundert, Quelle nennt kein Jahr
+t|3|1201|||Epiphany Monastery||at:37.623198,55.755804,1174|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
 b|3|1815|1921||Lazarev Institute of Oriental Languages|Lasarew-Institut für Orientalische Sprachen|l:37.63498,55.76005
 x|3|1928|||Tsentrosoyuz building||at:37.641198,55.767521,6819
 n|3|1771|||Preobrazhenskoye Cemetery|Preobraschenskoje-Friedhof|at:37.721187,55.790569,161559
@@ -201,7 +204,7 @@ o|3|1992|||Muzeon Park|Skulpturenpark Moskau|at:37.600241,55.727094,679866
 t|3|1649|||Nativity Church at Putinki|Kirche zu Ehren der Geburt der Jungfrau Maria zu Putinki|at:37.606924,55.76702,485
 t|3|1908|||Marfo-Mariinsky Convent|Martha-Maria-Kloster|at:37.623246,55.737645,571
 t|3|1628|||Trinity Church in Nikitniki|Dreifaltigkeitskirche in Nikitniki|at:37.631425,55.754056,488
-t|3|1401|||Ivanovsky Convent|Kloster Johannes der Täufer|at:37.640059,55.754558,1147
+t|3|1401|||Ivanovsky Convent|Kloster Johannes der Täufer|at:37.640059,55.754558,1147|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 t|3|1516|||St Vladimir's Church||at:37.64048,55.755343,432
 s|3|1924|||Moscow Academic Theatre of Satire|Satiretheater|at:37.595425,55.768395,2913
 t|3|2013|||Armenian Cathedral of Moscow||at:37.621394,55.788216,872
@@ -212,7 +215,7 @@ n|3|1915|||Memorial park complex of the heroes of the First World War||at:37.512
 t|3|1682|||Saint Sophia Church||at:37.621876,55.747687,585
 s|3|1987|||Theatre of Nations||at:37.612384,55.765668,465
 s|3|1990|||Helikon Opera|Helikon-Oper|at:37.595505,55.751991,5190
-t|3|1401|||Greater Church of the Ascension||at:37.595457,55.757734,1763
-t|3|1301|||Nativity Convent||at:37.624005,55.765647,633
+t|3|1401|||Greater Church of the Ascension||at:37.595457,55.757734,1763|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+t|3|1301|||Nativity Convent||at:37.624005,55.765647,633|14th century, source gives no year|14. Jahrhundert, Quelle nennt kein Jahr
 t|3|1635|||Intercession Monastery||at:37.670644,55.738192,449
 b|3|1927|||Rusakov Workers' Club|Russakow-Arbeiterklub|at:37.687245,55.791272,1192
