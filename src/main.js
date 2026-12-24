@@ -11,6 +11,7 @@ import { save, demCredit } from './export.js'
 import { BookOpenText } from 'lucide'
 import {markSection,sectionTabs,studyTabs} from './sections.js'
 import {cityOf,links,sectionOf} from './links.js'
+import {app,macApp as native} from './app.js'
 import {withPro} from './pro.js'
 
 const icons={FlaskConical,Landmark,ChevronRight,Globe,Layers, Map, MapPin, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X}
@@ -99,7 +100,6 @@ function editPin(p) {
 }
 let start,atlas,battle,research,questions,genealogy
 const query=link=>new URLSearchParams(link.split('?')[1])
-const native=window.webkit?.messageHandlers?.mapHistory
 const openers={
   async start(){
     start??=adopt((await import('./start.js')).createStart(go),'header')
@@ -399,7 +399,7 @@ function regionLabels(){
 onLanguage(()=>{
   renderLabels()
   document.title=t('MapHistory · 3D terrain viewer')
-  native?.postMessage({language})
+  app?.postMessage({language})
   if(d){regionLabels();mapLabels();refreshModels();update()}
 })
 async function preset(r) {
@@ -580,7 +580,7 @@ $('help').onclick=()=>modal('Viewer guide',`<p><b>Explore</b><br>Scroll to zoom.
 <p><b>Archaeology</b><br>Turn on the layer and use Site legend on the map to select categories. Choose None first to isolate a category. Click Archaeology in Layers to search and filter by period.</p>
 <p><b>Compare with today</b><br>Switch on Modern map and adjust its opacity. Open Archaeology to search, filter and download the database. Numbered circles group sites near each other on screen. Select a record to centre it.</p>
 <p><b>Measure and mark</b><br>Select two points for horizontal distance. Click A or B to clear. Select Pin and click the terrain to add a marker. Click its name to edit or delete it. Press Escape to return to navigation.</p>
-<p><b>Import and export</b><br>Load terrain first, then a map or model. The model settings control scale, orientation and placement. Export before reloading or replacing the region. All files are local to this session.</p>${native?'':`<p><b>Mac and Apple TV beta</b><br><a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">Join on TestFlight</a></p>`}`)
+<p><b>Import and export</b><br>Load terrain first, then a map or model. The model settings control scale, orientation and placement. Export before reloading or replacing the region. All files are local to this session.</p>${app?'':`<p><b>Mac and Apple TV beta</b><br><a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">Join on TestFlight</a></p>`}`)
 $('expand').onclick=async()=>{
   if(document.fullscreenElement) return document.exitFullscreen()
   try { await document.documentElement.requestFullscreen() }
