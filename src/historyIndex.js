@@ -100,3 +100,13 @@ export function pickLabels(ranked,x,width,room=136){
   }
   return taken
 }
+
+// The chapter of an introduction that covers at least half of the visible years, or none.
+export function chapterAt(chapters,[lo,hi]){
+  let best=null,most=(hi-lo+1)/2
+  for(const chapter of chapters){
+    const [from,to]=chapter.years,shared=Math.min(hi,to)-Math.max(lo,from)+1
+    if(shared>=most&&(!best||shared>most)){best=chapter;most=shared}
+  }
+  return best
+}

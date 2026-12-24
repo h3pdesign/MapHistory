@@ -65,6 +65,8 @@ for(const file of await readdir('public/earth'))await copy('earth/'+file)
 // The drawn maps, with the code that draws them.
 await packMaps(out)
 await copy('atlas-core.json')
+// Introductions to the regions, with their chapters by years.
+await copy('history/introductions.json','introductions.json')
 await mkdir(out+'/genealogy/portraits',{recursive:true})
 for(const file of await readdir('public/genealogy/portraits'))await copy('genealogy/portraits/'+file)
 const others=['earth','research','battles','history','atlas-detail','start','icons','inventions']
