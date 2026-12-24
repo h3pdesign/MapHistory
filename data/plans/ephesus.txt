@@ -1,0 +1,58 @@
+# Ephesus. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+g|9|-650|-280|?|-||poly:27.3595,37.9478 27.3650,37.9470 27.3690,37.9495 27.3690,37.9530 27.3650,37.9530 27.3600,37.9510
+g|9|-290||~|-||poly:27.3370,37.9398 27.3390,37.9382 27.3412,37.9370 27.3440,37.9354 27.3470,37.9345 27.3503,37.9345 27.3512,37.9362 27.3500,37.9385 27.3478,37.9410 27.3470,37.9440 27.3478,37.9462 27.3468,37.9482 27.3445,37.9484 27.3400,37.9480 27.3370,37.9465 27.3366,37.9430
+h|0|-290||~|Harbour|Hafen|poly:27.3366,37.9434 27.3368,37.9412 27.3358,37.9399 27.3330,37.9398 27.3315,37.9410 27.3316,37.9432 27.3340,37.9441
+h|2|100||?|Harbour canal|Hafenkanal|way:27.3318,37.9420 27.3250,37.9438 27.3150,37.9462 27.3080,37.9480,70
+w|0|-290||?|Wall of Lysimachus|Mauer des Lysimachos|line:27.3358,37.9398 27.3330,37.9380 27.3325,37.9350 27.3360,37.9328 27.3400,37.9330 27.3445,37.9342 27.3503,37.9343 27.3515,37.9362 27.3502,37.9388 27.3480,37.9412 27.3472,37.9440 27.3480,37.9462 27.3468,37.9484
+x|0|-100|||Magnesian Gate|Magnesisches Tor|osm:Gate of Magnesia
+x|2|-100||?|Koressian Gate|Koressisches Tor|l:27.34420,37.94640
+# Streets
+r|0|-50|||Arcadian Way|Arkadiane|road:Arkadiane
+r|0|-290|||Curetes Street|Kuretenstraße|road:Curetes Street
+r|0|-290|||Marble Street|Marmorstraße|road:Marble Street
+r|3|100|||-||road:Academy Street+road:Bath Street
+# Lower city
+s|0|-200|||Great Theatre|Großes Theater|osm:Tiyatro
+x|0|117|||Library of Celsus|Celsus-Bibliothek|osm:Celsus Kütüphanesi
+a|0|-250||~|Lower Agora|Untere Agora|court:27.34045,37.94005,154,154,104,12
+x|1|-3|||Gate of Mazaeus and Mithridates|Tor des Mazaeus und Mithridates|osm:South Gate (Gate of Mazeus and Mithridates)
+t|1|130|||Serapeum|Serapeion|osm:Serapeion
+m|1|120|||Theatre Gymnasium|Theatergymnasium|osm:Theatre Gymnasium
+m|0|92||~|Harbour Baths|Hafenthermen|rect:27.3380,37.9432,160,170,104
+x|2|120||~|Halls of Verulanus|Hallen des Verulanus|court:27.34020,37.94285,190,205,14,14
+t|0|400||~|Church of Mary|Marienkirche|rect:27.33930,37.94490,260,30,104
+t|1|130||~|Temple of Hadrian Olympius|Olympieion des Hadrian|court:27.33920,37.94640,230,150,104,10+temple:27.33920,37.94640,85,57,104
+s|0|60|||Stadium|Stadion|osm:Stadyum
+m|1|149|||Baths of Vedius|Vediusgymnasium|osm:Vedius Gymnasium
+x|2|200|||Market hall|Markthalle|osm:Market
+b|2|450|||Byzantine palace|Byzantinischer Palast|osm:Bizans Sarayı
+# Curetes Street
+t|0|138|||Temple of Hadrian|Hadrianstempel|osm:Hadrian Tapınağı
+b|0|20|||Terrace House 1|Hanghaus 1|osm:Yamaç Ev 1
+b|0|20|||Terrace House 2|Hanghaus 2|osm:Yamaç Ev 2
+m|1|120|||Baths of Varius|Variusthermen|osm:Varius Hamamı
+x|2|120|||Latrine|Latrine|osm:Public Latrines
+b|2|120|||So-called House of Pleasure|Sogenanntes Freudenhaus|osm:House of Pleasure
+n|2|-40|||Octagon|Oktogon|osm:Oktogon
+x|2|114|||Hadrian's Gate|Hadrianstor|osm:Hadrian's Gate
+x|1|104|||Fountain of Trajan|Trajansbrunnen|osm:Traian Çeşmesi
+# Upper city
+a|0|-20||~|State Agora|Staatsagora|rect:27.34430,37.93640,160,58,104
+x|1|11|||Basilica Stoa|Basilika-Stoa|road:Βasilica Stoa
+s|0|150||~|Odeon|Odeion|theatre:27.34510,37.93692,46,194
+x|1|-20|||Prytaneion|Prytaneion|osm:Prytaneion
+t|2|-20||?|Temple on the State Agora|Tempel auf der Staatsagora|osm:İsis Tapınağı
+t|1|84|||Temple of Domitian|Tempel des Domitian|osm:Domitian Tapınağı
+n|2|-40|||Monument of Memmius|Memmiusbau|osm:Memmius Anıtı
+x|2|97|||Fountain of Pollio|Pollio-Brunnen|osm:Fountain of Pollio
+x|2|80|||Water palace of Laecanius Bassus|Wasserpalast des Laecanius Bassus|osm:Hydrekdocheion (Water reservoir)
+m|1|150|||Upper Baths|Obere Thermen|osm:Thermes and Gymnasium
+m|1|200|||East Gymnasium|Ostgymnasium|osm:East Gymnasium
+n|3|200|||So-called tomb of Luke|Sogenanntes Lukasgrab|osm:Tomb of Saint Luke (misleading)
+# Outside the city
+t|0|-560|401|~|Temple of Artemis|Tempel der Artemis|temple:27.36390,37.94970,125,65,284
+t|0|565||~|Basilica of Saint John|Johannesbasilika|rect:27.36795,37.95175,130,50,94
+f|1|600||~|Fortress of Ayasuluk|Festung Ayasuluk|osm:Ayasolouk
+j|2|250|||Cave of the Seven Sleepers|Siebenschläferhöhle|l:27.35260,37.94290
+z|9||||||poly:27.3375,37.9398 27.3412,37.9372 27.3440,37.9353 27.3466,37.9362 27.3440,37.9382 27.3430,37.9405 27.3430,37.9422 27.3400,37.9425
