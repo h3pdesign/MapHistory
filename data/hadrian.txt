@@ -1,0 +1,79 @@
+# Hadrian's Wall: forts and named places. scripts/hadrian.py adds outlines and lines from the surveys.
+# Fort      F name in WallGIS | shown name | Latin | first year | ~ for about | size | English | German | source
+# Building  B fort | English | German | first year | outline or point | English | German
+# Sources are e (English Heritage page of that fort) or empty (WallGIS).
+F South Shields|South Shields|Arbeia|163|~|188 × 113 m|Guarded the mouth of the Tyne. Around 208 it became the supply base for the campaigns in Scotland, most of it filled with granaries|Bewachte die Mündung des Tyne. Um 208 wurde es Nachschublager für die Feldzüge in Schottland und bestand großenteils aus Getreidespeichern|
+F Wallsend|Wallsend|Segedunum|122|~|138 × 120 m|Eastern end of the Wall. A short branch ran from the fort down to the Tyne|Östliches Ende des Walls. Ein kurzer Abzweig lief vom Kastell zum Tyne hinab|
+F Newcastle upon Tyne|Newcastle|Pons Aelius|175|~|95 × 67 m|Small fort at Hadrian's bridge over the Tyne, added later. It probably stood apart from the Wall. Much of it lies under the castle|Kleines, später erbautes Kastell an Hadrians Tynebrücke. Es stand vermutlich frei hinter dem Wall. Vieles liegt unter der Burg|
+F Benwell|Benwell|Condercum|124|~|171 × 121 m|Cavalry fort, now under houses. A causeway across the Vallum with the base of its gate can still be seen|Reiterkastell, heute überbaut. Ein Übergang über das Vallum mit dem Fundament seines Tores ist erhalten|
+F Rudchester|Rudchester|Vindobala|124|~|157 × 117 m|A third of the fort projected north of the Wall. A temple of Mithras stood to the south-west|Ein Drittel des Kastells ragte nördlich über den Wall hinaus. Im Südwesten stand ein Mithrastempel|
+F Halton Chesters|Halton Chesters|Onnum|124|~|140 × 125 m|Lay close to the Portgate, where Dere Street passed the Wall. Enlarged to the west in the early 3rd century|Lag nahe der Portgate, wo die Dere Street den Wall kreuzte. Im frühen 3. Jahrhundert nach Westen erweitert|
+F Chesters|Chesters|Cilurnum|124|~|177 × 131 m|Cavalry fort beside the bridge over the North Tyne, built over the levelled Wall and turret 27a. Its bath house is among the best preserved in Britain|Reiterkastell an der Brücke über den North Tyne, über dem abgetragenen Wall und Turm 27a erbaut. Sein Badehaus gehört zu den besterhaltenen in Britannien|https://www.english-heritage.org.uk/visit/places/chesters-roman-fort-and-museum-hadrians-wall/history/
+F Carrawburgh|Carrawburgh|Brocolitia|130|~|140 × 112 m|Added later over the filled ditch of the Vallum. A temple of Mithras stood outside|Später über dem verfüllten Graben des Vallums erbaut. Vor den Mauern stand ein Mithrastempel|
+F Housesteads|Housesteads|Vercovicium|124|~|186 × 112 m|The most complete fort of the Wall, on the edge of the Whin Sill. It replaced turret 36b and held about 800 men|Das am vollständigsten erhaltene Kastell des Walls, an der Kante des Whin Sill. Es ersetzte Turm 36b und fasste etwa 800 Mann|https://www.english-heritage.org.uk/visit/places/housesteads-roman-fort-hadrians-wall/history/
+F Chesterholm|Vindolanda|Vindolanda|85|~|154 × 93 m|Older than the Wall and a mile south of it, on the Stanegate. The writing tablets were found here. The outline shows the stone fort of the 3rd century|Älter als der Wall und gut einen Kilometer südlich davon an der Stanegate. Hier wurden die Schreibtafeln gefunden. Der Umriss zeigt das Steinkastell des 3. Jahrhunderts|
+F Great Chesters|Great Chesters|Aesica|128||129 × 109 m|Built behind the finished Wall in place of milecastle 43. An aqueduct about 10 km long brought water|Hinter dem fertigen Wall anstelle von Meilenkastell 43 erbaut. Eine rund 10 km lange Leitung brachte Wasser|
+F Carvoran|Carvoran|Magna|85|~|135 × 111 m|Stood on the Stanegate before the Wall. The Vallum passes north of it and leaves it outside|Stand schon vor dem Wall an der Stanegate. Das Vallum läuft nördlich vorbei und schließt es aus|
+F Birdoswald|Birdoswald|Banna|124|~|178 × 123 m|First stood on the Turf Wall, which was later replaced by a stone wall further north. Timber halls were built over the granaries after Roman rule|Stand zuerst am Rasensodenwall, der später weiter nördlich durch eine Mauer ersetzt wurde. Nach der Römerzeit entstanden Holzhallen über den Speichern|https://www.english-heritage.org.uk/visit/places/birdoswald-roman-fort-hadrians-wall/history/
+F Castlesteads|Castlesteads|Camboglanna|124|~||Stood between Wall and Vallum without touching the Wall. A garden covers it today|Stand zwischen Wall und Vallum, ohne den Wall zu berühren. Heute liegt ein Garten darüber|
+F Stanwix|Stanwix|Uxelodunum|124|~|194 × 213 m|The largest fort of the Wall, for a cavalry unit of a thousand men, the ala Petriana|Das größte Kastell des Walls, für eine Reitertruppe von tausend Mann, die ala Petriana|
+F Carlisle|Carlisle|Luguvalium|72|||Founded in timber in 72 or 73, fifty years before the Wall. The town beside it became the largest in the area|Im Jahr 72 oder 73 aus Holz erbaut, fünfzig Jahre vor dem Wall. Die Stadt daneben wurde die größte der Gegend|
+F Burgh-by-Sands|Burgh by Sands|Aballava|124|~|156 × 125 m|Watched the fords across the Solway. A unit of Aurelian Moors is recorded here in the 3rd century|Überwachte die Furten des Solway. Im 3. Jahrhundert ist hier eine Truppe aurelianischer Mauren bezeugt|
+F Drumburgh|Drumburgh|Congabata|124|~|82 × 96 m|The smallest fort of the Wall, on a low hill above the Solway marshes|Das kleinste Kastell des Walls, auf einem niedrigen Hügel über den Marschen des Solway|
+F Bowness-on-Solway|Bowness-on-Solway|Maia|122|~|128 × 188 m|Western end of the Wall. Fortlets and towers continued down the Cumbrian coast|Westliches Ende des Walls. Kleinkastelle und Türme setzten die Reihe an der Küste Cumbrias fort|
+F Corbridge|Corbridge|Coria|85|~||Base on the Stanegate where Dere Street crossed the Tyne. The fort gave way to a town after about 160|Stützpunkt an der Stanegate, wo die Dere Street den Tyne überquerte. Nach etwa 160 trat eine Stadt an die Stelle des Kastells|https://www.english-heritage.org.uk/visit/places/corbridge-roman-town-hadrians-wall/history-and-stories/history/description/
+
+B Housesteads|Headquarters|Stabsgebäude|124|h:388,310 465,293 483,353 403,376|Principia, with courtyard, hall and the shrine of the standards|Principia mit Hof, Halle und Fahnenheiligtum
+B Housesteads|Commander's house|Haus des Kommandanten|124|h:378,393 478,369 492,442 394,464|Praetorium, rooms around a courtyard on the slope|Praetorium, Räume um einen Innenhof am Hang
+B Housesteads|Hospital|Lazarett|124|h:327,316 378,305 392,378 341,391|Behind the headquarters, with small rooms around a courtyard|Hinter dem Stabsgebäude, mit kleinen Räumen um einen Hof
+B Housesteads|Granaries|Getreidespeicher|124|h:374,257 448,238 455,281 386,299|Floors on pillars and buttressed walls kept the grain dry|Böden auf Pfeilern und verstrebte Mauern hielten das Getreide trocken
+B Housesteads|Barracks|Mannschaftsbaracke|124|h:454,211 603,174 609,205 468,240|One century of up to 80 men, later rebuilt as separate small houses|Eine Zenturie mit bis zu 80 Mann, später in einzelne Häuschen umgebaut
+B Housesteads|Barracks|Mannschaftsbaracke|124|h:468,243 609,215 616,250 479,274|One century of up to 80 men, later rebuilt as separate small houses|Eine Zenturie mit bis zu 80 Mann, später in einzelne Häuschen umgebaut
+B Housesteads|Latrines|Latrinen|124|h:627,434 661,424 664,437 631,447|Wooden seats over a drain, flushed with rainwater from tanks|Holzsitze über einem Kanal, mit Regenwasser aus Becken gespült
+B Housesteads|East gate|Osttor|124|h:660,333|Main gate of the fort|Haupttor des Kastells
+B Housesteads|North gate|Nordtor|124|h:434,184|Opened to the north on the edge of the cliff|Öffnete sich nach Norden an der Felskante
+B Housesteads|South gate|Südtor|124|h:512,464|Led to the civilian settlement on the slope|Führte zur Zivilsiedlung am Hang
+B Housesteads|West gate|Westtor|124|h:164,392|Among the best preserved gates of the Wall|Eines der besterhaltenen Tore des Walls
+B Housesteads|Houses of the settlement|Häuser der Siedlung|200|h:523,506 565,494 574,526 532,541|Shops and homes stood outside the south gate|Läden und Wohnhäuser standen vor dem Südtor
+B Housesteads|Knag Burn Gate|Tor am Knag Burn|300|-2.32862,55.01465|Gate through the Wall of the 4th century, with a guard room on each side|Durchgang des 4. Jahrhunderts im Wall mit je einer Wachstube auf beiden Seiten
+B Chesters|Headquarters|Stabsgebäude|124|c:1074,321 1131,344 1098,432 1037,404|Principia, with courtyard, hall and a vaulted strongroom|Principia mit Hof, Halle und gewölbter Schatzkammer
+B Chesters|Commander's house|Haus des Kommandanten|124|c:1148,386 1221,411 1202,461 1136,433|Praetorium with heated rooms and its own baths|Praetorium mit beheizten Räumen und eigenem Bad
+B Chesters|Barracks|Mannschaftsbaracke|124|c:1198,227 1263,267 1256,284 1190,250|Cavalry barracks|Baracke der Reiter
+B Chesters|Barracks|Mannschaftsbaracke|124|c:1180,267 1254,294 1239,352 1172,308|Cavalry barracks|Baracke der Reiter
+B Chesters|Bath house|Badehaus|124|c:1363,528 1420,548 1402,605 1350,580|Changing room, hot, warm and cold rooms by the river. Walls stand to great height|Umkleideraum, Heiß-, Warm- und Kaltbad am Fluss. Die Mauern stehen noch hoch an
+B Chesters|East gate|Osttor|124|-2.13864,55.02586|Opened north of the Wall, which met the fort here|Öffnete sich nördlich des Walls, der hier auf das Kastell traf
+B Chesters|North gate|Nordtor|124|-2.13912,55.02664|Main gate to the north|Haupttor nach Norden
+B Chesters|West gate|Westtor|124|-2.14043,55.02629|Opened north of the Wall|Öffnete sich nördlich des Walls
+B Chesters|South gate|Südtor|124|-2.14014,55.02523|Led to the civilian settlement|Führte zur Zivilsiedlung
+B Chesters|Bridge abutment|Brückenwiderlager|122|-2.13578,55.0251|Eastern end of the bridge that carried the Wall over the North Tyne|Östliches Ende der Brücke, die den Wall über den North Tyne führte
+B Birdoswald|Granaries|Getreidespeicher|205|b:250,1145 338,1119 346,1147 258,1170|One of two granaries of the early 3rd century|Einer von zwei Speichern des frühen 3. Jahrhunderts
+B Birdoswald|Granaries|Getreidespeicher|205|b:258,1172 347,1145 353,1176 266,1203|One of two granaries of the early 3rd century. Large timber halls later stood here|Einer von zwei Speichern des frühen 3. Jahrhunderts. Später standen hier große Holzhallen
+B Birdoswald|East gate|Osttor|124|b:556,1035|Main gate, one of the best preserved of the Wall|Haupttor, eines der besterhaltenen des Walls
+B Birdoswald|West gate|Westtor|124|b:213,1137|Main gate beside the granaries|Haupttor neben den Speichern
+B Birdoswald|South gate|Südtor|124|b:490,1410|Faced the steep bank above the Irthing|Lag am Steilhang über dem Irthing
+B Birdoswald|Willowford bridge|Brücke von Willowford|122|-2.5921,54.99136|Eastern end of the bridge that carried the Wall over the Irthing. The river has moved west since|Östliches Ende der Brücke, die den Wall über den Irthing führte. Der Fluss fließt heute weiter westlich
+B Chesterholm|Headquarters|Stabsgebäude|213|v:289,278 376,253 407,362 325,390|Principia of the stone fort of the 3rd century|Principia des Steinkastells aus dem 3. Jahrhundert
+B Chesterholm|Commander's house|Haus des Kommandanten|213|v:390,250 470,228 497,326 418,352|Praetorium of the stone fort beside the headquarters|Praetorium des Steinkastells neben dem Stabsgebäude
+B Chesterholm|Granaries|Getreidespeicher|213|v:222,312 280,292 309,382 250,402|Granary and stores|Speicher und Lager
+B Chesterholm|Barracks|Mannschaftsbaracke|213|v:143,117 180,106 218,242 184,258|Barracks of the stone fort|Baracke des Steinkastells
+B Chesterholm|Barracks|Mannschaftsbaracke|213|v:182,106 215,96 268,260 230,272|Barracks of the stone fort|Baracke des Steinkastells
+B Chesterholm|Bath house|Badehaus|213|-2.36176,54.99154|In the settlement west of the fort|In der Siedlung westlich des Kastells
+B Chesterholm|Early bath house|Frühes Badehaus|100|-2.35987,54.99018|Older than the Wall|Älter als der Wall
+B Corbridge|Granaries|Getreidespeicher|205|o:1034,335 1061,343 1037,421 1010,413|Raised floor with ventilators, among the best preserved in Britain|Erhöhter Boden mit Lüftungsschlitzen, einer der besterhaltenen in Britannien
+B Corbridge|Granaries|Getreidespeicher|205|o:1065,344 1093,353 1069,431 1041,422|Raised floor with ventilators, among the best preserved in Britain|Erhöhter Boden mit Lüftungsschlitzen, einer der besterhaltenen in Britannien
+B Corbridge|Courtyard building|Hofgebäude|180|o:1164,259 1334,316 1277,494 1106,435|67 by 65.5 m, never finished. Goods were probably sold here|67 mal 65,5 m, nie vollendet. Vermutlich wurden hier Waren verkauft
+B Corbridge|Fountain|Brunnen|180|o:1088,420|Public fountain fed by an aqueduct|Öffentlicher Brunnen, von einem Aquädukt gespeist
+B Corbridge|Legionary compounds|Lager der Legionäre|205|o:973,422 1307,540 1251,681 927,558|Two walled compounds for detachments of the Second and Sixth Legions|Zwei ummauerte Lager für Abteilungen der 2. und 6. Legion
+B South Shields|Headquarters|Stabsgebäude|163|s:320,309 386,271 433,353 367,391|Principia, rebuilt several times|Principia, mehrmals umgebaut
+B South Shields|Granaries|Getreidespeicher|163|s:234,374 276,348 315,415 273,440|Double granary of the first stone fort|Doppelspeicher des ersten Steinkastells
+B South Shields|Granaries|Getreidespeicher|208|s:291,480 313,467 367,553 345,567|One of the granaries of the supply base|Einer der Speicher des Nachschublagers
+B South Shields|Granaries|Getreidespeicher|208|s:322,462 344,449 398,535 376,549|One of the granaries of the supply base|Einer der Speicher des Nachschublagers
+B South Shields|Granaries|Getreidespeicher|208|s:354,444 376,431 428,517 406,531|One of the granaries of the supply base|Einer der Speicher des Nachschublagers
+B South Shields|Granaries|Getreidespeicher|208|s:387,424 409,410 462,496 440,510|One of the granaries of the supply base|Einer der Speicher des Nachschublagers
+B South Shields|Commander's house|Haus des Kommandanten|300|s:542,584 662,510 689,552 567,626|Courtyard house of the late fort in Mediterranean style|Hofhaus des späten Kastells nach mediterraner Art
+B South Shields|West gate|Westtor|163|s:182,357|Rebuilt in full size on its foundations in the 1980s|In den 1980er Jahren in voller Größe auf den Fundamenten nachgebaut
+B Great Chesters|Strongroom|Schatzkammer|128|g:384,1072|Vaulted cellar of the headquarters, still standing|Gewölbter Keller des Stabsgebäudes, noch erhalten
+B Great Chesters|Barracks|Mannschaftsbaracke|128|g:273,1168 347,1161 350,1191 276,1201|Row of rooms in the south-west of the fort|Raumreihe im Südwesten des Kastells
+B Great Chesters|Bath house|Badehaus|128|-2.4633,54.99356|Outside the fort to the south-east|Südöstlich vor dem Kastell
+B Carrawburgh|Temple of Mithras|Mithrastempel|200|-2.22255,55.03387|Small temple with three altars to Mithras|Kleiner Tempel mit drei Altären für Mithras
+B Halton Chesters|Portgate|Portgate|122|-2.02155,55.01267|Gate where Dere Street passed the Wall on the way to Scotland|Tor, durch das die Dere Street nach Schottland führte
