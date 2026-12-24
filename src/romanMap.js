@@ -1,7 +1,7 @@
 import {campaignMap} from './campaignMap.js'
 import {romanPhases} from './romanPhases.js'
 import {phoeniciaMap} from './phoeniciaMap.js'
-import {begin,free as clear,tappable,read,shape,strength,vector,vectors} from './vectorMap.js'
+import {begin,free as clear,tappable,read,shape,strength,vector,vectors,town} from './vectorMap.js'
 
 // The Roman Empire around 200 CE as lines and labels, so it stays sharp at every zoom. When the visible
 // years end between 91 BCE and 284 CE, the map shows the territory of that time instead.
@@ -139,7 +139,9 @@ export function romanMap(draw){
       const [x,y,z]=at
       if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
       const r=[3.6,3,2.4,2.1,1.7][p.rank]*(size>60?1.2:1),square=p.fort||legion
+      const mark=town(view,p,x,y,r)
       if(!free(x-r,y-r,x+r,y+r))continue
+      mark.drawn=true
       taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
       ctx.beginPath()
       if(square)ctx.rect(x-r,y-r,2*r,2*r)
@@ -154,7 +156,7 @@ export function romanMap(draw){
       for(const [left,mid] of [[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-type*.8],[x-wide/2,y+r+type*.8]]){
         const box=[left-2,mid-type/2-2,left+wide+2,mid+tall]
         if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(...box))continue
-        taken.push(box);named++
+        taken.push(mark.box=box);named++
         const write=(text,dy)=>{
           ctx.strokeStyle=ink.halo;ctx.lineWidth=3;ctx.strokeText(text,left,mid+dy)
           ctx.fillStyle=ink.text;ctx.fillText(text,left,mid+dy)

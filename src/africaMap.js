@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vectors,town,write} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
@@ -92,7 +92,9 @@ export function africaMap(draw){
       for(const p of shown(map.places,years)){
         if(p.rank<low||p.rank>high||size<steps[p.rank]||!spot(p,4))continue
         const [x,y]=at,r=[3.8,3.2,2.7][p.rank],type=[13,12,11.5][p.rank]
+        const mark=town(view,p,x,y,r)
         if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+        mark.drawn=true
         taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
         symbol(ctx,p.kind,x,y,r)
         if(named>=160)continue
@@ -102,7 +104,7 @@ export function africaMap(draw){
         for(const [left,mid] of [[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-type*.8],[x-wide/2,y+r+type*.8]]){
           const area=[left-2,mid-type/2-2,left+wide+2,mid+type/2+2]
           if(area[0]<2||area[2]>w-2||area[1]<2||area[3]>h-2||!free(taken,area))continue
-          taken.push(area);named++
+          taken.push(mark.box=area);named++
           write(ctx,name,left,mid,ink.text,ink.halo)
           break
         }

@@ -1,4 +1,4 @@
-#atlas:not(.historical) :is(.eventTip,.historyPanel,.historyDock,.historyMarkers,.eventCard){display:none}
+#atlas:not(.historical) :is(.historyPanel,.historyDock,.historyMarkers,.eventCard){display:none}
 #atlas[open].historical:not(.immersive){grid-template-rows:64px minmax(0,1fr) 220px}
 .historical .atlasPanel{grid-row:2/4}
 .historyPanel{display:grid;gap:10px;margin-bottom:24px;padding:0;border:0}
@@ -63,6 +63,9 @@
 .openRoute svg{width:13px;height:13px;margin-left:4px;vertical-align:middle}
 .eventCard{position:absolute;top:15px;right:16px;background:#fff;width:min(315px,82%);border-radius:12px;padding:14px 18px;font-size:13px;line-height:1.5;max-height:70%;overflow:auto;z-index:2}
 :is(.routeStops,.routeEvents):empty{display:none}
+#atlas .aboutTown:not([hidden]){display:flex;align-items:center;gap:4px;min-height:32px;margin:8px 0 0;padding:0 10px;border:1px solid var(--edge);font-size:12px;font-weight:600}
+.aboutTown[hidden]{display:none}
+.aboutTown svg{width:13px;height:13px}
 .routeStops ol{margin:4px 0 8px;padding:0;list-style:none}
 .routeStops li{display:grid;grid-template-columns:86px 1fr;gap:8px;padding:3px 0;border-top:1px solid var(--line);font-size:12px;line-height:1.4}
 .routeStops time{color:var(--muted)}

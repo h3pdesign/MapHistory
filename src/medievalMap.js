@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vector,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vector,vectors,town,write} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
@@ -187,7 +187,9 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
       const [x,y,z]=at
       if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
       const r=[3.8,3,2.4,2.1,1.7][p.rank]*(size>60?1.2:1)
+      const mark=town(view,p,x,y,r)
       if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+      mark.drawn=true
       taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
       const [form,colour]=p.mark||[]
       ctx.beginPath()
@@ -196,12 +198,12 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
       else ctx.arc(x,y,r,0,7)
       ctx.fillStyle=colour||(p.rank===0?ink.road:ink.halo)
       ctx.fill();ctx.strokeStyle=p.rank===0||colour?ink.halo:ink.text;ctx.lineWidth=1.3;ctx.stroke()
-      marks.push([p,x,y,r])
+      marks.push([p,x,y,r,mark])
     }
     if(size>13)routeNames(ctx,place,view,taken,size)
     ctx.textAlign='left'
     let named=0
-    for(const [p,x,y,r] of marks){
+    for(const [p,x,y,r,mark] of marks){
       if(named>=160)break
       const type=[13.5,12,11.5,11,10.5][p.rank],name=t(p.en,p.de),note=p.notes&&size>60?style.about(p.notes):''
       ctx.font=`${p.rank?500:700} ${type}px ${serif}`
@@ -214,7 +216,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
       for(const [left,mid] of [[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-low-1],[x-wide/2,y+r+type*.8]]){
         const box=[left-2,mid-type/2-2,left+wide+2,mid+low]
         if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(taken,box))continue
-        taken.push(box);named++
+        taken.push(mark.box=box);named++
         ctx.font=`${p.rank?500:700} ${type}px ${serif}`
         write(ctx,name,left,mid,ink.text,ink.halo)
         if(note){ctx.font=`italic ${type-1.5}px ${serif}`;write(ctx,note,left,mid+type,ink.realm,ink.halo)}

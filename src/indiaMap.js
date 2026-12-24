@@ -1,4 +1,4 @@
-import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
+import {begin,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 
@@ -94,7 +94,9 @@ export function indiaMap(draw){
       for(const p of map.places){
         if(!(p.when&bit)||p.rank<low||p.rank>high||size<steps[p.rank]||named>=120||!spot(p,4))continue
         const [x,y]=at,seat=p.seat&bit,r=[3.8,3.2,2.7,2.3][p.rank],type=[13,12.5,12,11.5][p.rank]
+        const mark=town(view,p,x,y,r)
         if(!free(boxes,[x-r,y-r,x+r,y+r]))continue
+        mark.drawn=true
         boxes.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath()
         if(p.kind==='e'||p.kind==='f')ctx.rect(x-r,y-r,2*r,2*r)
@@ -108,7 +110,7 @@ export function indiaMap(draw){
         for(const [left,mid] of [[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-type*.8],[x-wide/2,y+r+type*.8]]){
           const area=[left-2,mid-type/2-2,left+wide+2,mid+type/2+2]
           if(area[0]<2||area[2]>w-2||area[1]<2||area[3]>h-2||!free(boxes,area))continue
-          boxes.push(area);named++
+          boxes.push(mark.box=area);named++
           write(ctx,p.name,left,mid,ink.text,ink.halo)
           break
         }
