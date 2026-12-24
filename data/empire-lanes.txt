@@ -1,0 +1,18 @@
+# English | German | power | kind: t trade, e transport of enslaved people | first | last year | course
+Newfoundland cod|Kabeljau aus Neufundland|B|t|1583|1850|-2.7,51.4 -5.6,51.2 -10,51 -25,51 -45,48.5 -52.6,47.5
+Tobacco from Virginia|Tabak aus Virginia|B|t|1619|1775|-76,36.9 -70,38.5 -50,44 -25,49.5 -10,50.6 -5,50.8 -2.9,51.4
+Middle Passage from the Gold Coast|Mittelpassage von der Goldküste|B|e|1663|1807|-1.3,5 -4,3 -12,2 -30,6 -48,11 -59.3,13 -68,15.5 -76.6,17.6
+Middle Passage from Bonny and Calabar|Mittelpassage von Bonny und Calabar|B|e|1680|1807|7.1,4.2 5.5,1.5 -5,-.5 -20,0 -38,7 -55,12 -61.2,14.6 -70,16 -76.6,17.6
+Goods for the slave trade|Waren für den Sklavenhandel|B|t|1663|1807|-3.3,53.4 -5.3,52.2 -8,50 -12,44 -17,33 -19,20 -18.5,13 -13.5,7.5 -8,3.7 -1.4,4.9
+Sugar from the West Indies|Zucker von den Westindischen Inseln|B|t|1655|1870|-76.8,17.7 -74.2,19.6 -73,24 -60,33 -35,44 -12,50.5 -5.4,52 -4,53.5
+East India Company, London–Bombay|Ostindien-Kompanie, London–Bombay|B|t|1613|1869|1.4,51.2 -5.5,49 -13,42 -19,28 -26,10 -28,-8 -22,-25 0,-37 18,-36.5 32,-34 43,-20 46,-8 55,5 72.6,18.7
+East Indiamen, Madras–Calcutta|Ostindienfahrer, Madras–Kalkutta|B|t|1690|1869|18,-36.5 40,-36 65,-25 80,-8 84,4 80.8,12.8 84,16 88,21
+Tea from Canton|Tee aus Kanton|B|t|1713|1869|113.9,22 110.5,14 106.5,6 106.2,-3 105.5,-6.5 90,-12 60,-25 32,-35 18,-36 2,-22 -10,-8 -22,8 -22,30 -12,45 -5.5,49 1.3,51.1
+Opium from Calcutta to China|Opium von Kalkutta nach China|B|t|1773|1911|88,21 91,14 94.5,7 98,5 101.5,2.3 104,1.2 107,6 111,14 113.9,22
+Furs from Hudson Bay|Pelze aus der Hudson Bay|B|t|1670|1930|-92.2,57.2 -86,59.5 -79,62.6 -70,61.6 -60,60.3 -40,59 -20,58.9 -5,59 -1,58 1.8,53 1.3,51.6
+Wool from Sydney by Cape Horn|Wolle aus Sydney um Kap Hoorn|B|t|1830|1890|151.4,-33.9 160,-42 178,-52 210,-56 250,-57 292,-56.7 305,-48 325,-30 331,-5 335,20 325,38 345,48.5 355,49.4 359.3,50.2
+Suez route to India|Suezroute nach Indien|B|t|1869|1967|1.3,51 -5.5,48.7 -10,43 -9.5,37 -5.6,35.95 3,37.6 11,37.6 14.6,35.7 25,33.5 32.3,31.4 32.6,29.8 36,25 40,18 43.3,12.6 45,12.4 55,14.5 72.6,18.7
+Suez route to Australia|Suezroute nach Australien|B|t|1869|1967|45,12.4 52,12.8 65,9.5 79.6,6.6 90,-5 105,-23 115,-34.8 118,-35.6 135,-37.5 144,-39 147,-39.4 150.3,-37.6 151.4,-33.9
+Steamers to Singapore and Hong Kong|Dampfer nach Singapur und Hongkong|B|t|1869|1967|79.6,6.6 80.6,5.6 94,6 98,5 101.5,2.3 104,1.2 107,6 111,14 114.1,22.1
+Liverpool–New York and Halifax|Liverpool–New York und Halifax|B|t|1840|1967|-3.3,53.5 -5.5,52 -10,51 -30,49 -50,43.5 -63.3,44.3 -69.5,41.2 -73.8,40.5
+Mail to Cape Town|Postdampfer nach Kapstadt|B|t|1857|1977|-1.3,50.6 -5.8,48.7 -12,42 -17.2,32.6 -19,20 -18.5,12 -9,0 5,-18 17,-33 18.2,-33.9
