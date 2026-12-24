@@ -339,7 +339,7 @@ private struct Battlefield: View {
         if battle.campaign {directions(&ctx,t,colors,point)}
         if battle.sea != nil {ships(&ctx,size,battle,t,colors,point)} else {units(&ctx,battle,t,colors,point)}
     }
-    private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1)]
+    private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Hulk or battery":(7.6,2.7),"Fort":(7,5)]
     /// Ships from above with their heading, and as many names as fit, the most important first.
     private func ships(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ t:Double,_ colors:[Color],_ point:(Double,Double)->CGPoint) {
         let o=point(0,0),unit=point(1200,0),k=hypot(unit.x-o.x,unit.y-o.y)/1200,yaw=model.camera.view.yaw

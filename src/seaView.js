@@ -313,9 +313,11 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     const bow=wave(L,0),aft=wave(-L,0),right=wave(0,B),left=wave(0,-B)
     const sink=ship.sinking?ease((t-ship.sinking[0])/(ship.sinking[1]-ship.sinking[0])):0
     // Wind on the sails: how far the yards are braced round and how well the sails fill.
-    const from=((sea.wind-at.h)%360+540)%360-180,brace=clamp((180-Math.abs(from))*.5,0,40)*Math.sign(from||1)
+    const from=((sea.wind-at.h)%360+540)%360-180,side=clamp(from/14,-1,1)*clamp((180-Math.abs(from))/14),brace=clamp((180-Math.abs(from))*.5,0,40)*clamp(from/14,-1,1)
     const full=clamp(Math.cos((from+180+brace)*rad)*1.25,-.25,1)
-    const lee=from>0?-1:1,roll=(Math.atan2(right-left,2*B)*.75)+lee*.02*(1+size*.4)+sink*.2
+    // A turning ship leans outwards.
+    const before=fleet.at(Math.max(0,t-.01))[i],lean=ship.kind==='fort'?0:clamp((((at.h-(before??at).h)%360+540)%360-180)*.012,-.05,.05)
+    const lee=-side,roll=(Math.atan2(right-left,2*B)*.75)+lee*.02*(1+size*.4)-lean+sink*.2
     const pitch=Math.atan2(bow-aft,2*L)*.85+sink*.05
     const y=(bow+aft+right+left)/4*.85-sink*5
     // Model: bow +x, starboard +z.
@@ -480,8 +482,8 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     for(const {s,d} of order){
       const ship=ships[s.i],p=parts[s.i]
       if(ship.kind!=='fort'){
-      const going=way(s.i,t),pace=playing()?1:.75,slow=t>battleFrom[s.i]+.1&&t<storming-.8?.35:1
-      marks.add(s.x,s.z,s.h,p.length,p.beam,t<storming+.4?.6*pace*slow*going:.3,clamp(size*.5))
+      const going=way(s.i,t),pace=playing()?1:.75,slow=1-.65*ease((t-battleFrom[s.i]+.1)/.4)*ease((storming-.6-t)/.4)
+      marks.add(s.x,s.z,s.h,p.length,p.beam,mix(.6*pace*slow*going,.3,ease((t-storming-.2)/.4)),clamp(size*.5))
       }
       sphere.center.set(s.x,s.y+p.height*.4,s.z);sphere.radius=p.height*1.1
       const visible=frustum.intersectsSphere(sphere),near=Math.hypot(s.x-target.x,s.z-target.z)<230

@@ -60,6 +60,21 @@ for(const {id} of battles.filter(b=>b.sea))test(id+' moves its ships without col
   }
 })
 
+for(const {id} of battles.filter(b=>b.sea))test(id+' sails smoothly at 60 pictures a second',async()=>{
+  const {default:b}=await import(`./battles/${id}.js`),fleet=fleetOf(b),last=b.phases.length-1,frame=1/1440
+  let a,c
+  for(let t=0;t<last-.05;t+=frame){
+    const now=fleet.at(t)
+    if(a)now.forEach((p,i)=>{
+      if(!p||!a[i]||!c[i])return
+      const name=b.sea.ships[i].name+' at '+t.toFixed(3),spin=(q,r)=>((r.h-q.h)%360+540)%360-180
+      assert.ok(Math.hypot(p.x-2*c[i].x+a[i].x,p.y-2*c[i].y+a[i].y)*b.sea.metres<.12,name+' changes speed at once')
+      assert.ok(Math.abs(spin(c[i],p))<.8&&Math.abs(spin(c[i],p)-spin(a[i],c[i]))<.05,name+' turns at once')
+    })
+    a=c;c=now
+  }
+})
+
 test('Trafalgar adds up to the official returns',async()=>{
   const {default:b}=await import('./battles/trafalgar.js')
   const line=army=>b.sea.ships.filter(s=>s.army===army&&s.kind>=64)
