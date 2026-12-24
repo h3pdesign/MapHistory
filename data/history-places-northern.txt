@@ -1,0 +1,86 @@
+GnwLeipzig 12.373 51.34 Leipzig
+GnwTonning 8.943 54.317 Tönning
+GnwHumlebaek 12.545 55.963 Humlebæk
+GnwTravendal 10.30 53.88 Traventhal
+GnwRiga 24.105 56.95 Riga
+GnwNarva 28.201 59.375 Narva~Narwa
+GnwDuna 24.05 56.96 Düna near Riga~Düna bei Riga
+GnwArchangel 40.45 64.72 Archangel, mouth of the Dvina~Archangelsk, Dwinamündung
+GnwRauge 26.92 57.73 Rauge
+GnwErastfer 26.82 58.0 Erastfer
+GnwPeipus 27.3 58.45 Lake Peipus~Peipussee
+GnwWarsaw 21.012 52.25 Warsaw~Warschau
+GnwKliszow 20.53 50.6 Kliszów
+GnwKrakow 19.938 50.061 Kraków~Krakau
+GnwHummelshof 26.05 57.91 Hummelshof
+GnwMarienburg 27.05 57.42 Marienburg, Livonia~Marienburg, Livland
+GnwLadoga 31.4 60.3 Lake Ladoga~Ladogasee
+GnwNoteborg 31.038 59.954 Nöteborg
+GnwNyenskans 30.41 59.944 Nyenskans
+GnwSaladen 24.36 56.25 Saladen
+GnwPultusk 21.096 52.703 Pułtusk
+GnwThorn 18.604 53.01 Thorn
+GnwSysterback 29.978 60.121 Systerbäck
+GnwEmajogi 27.2 58.42 Mouth of the Embach~Embachmündung
+GnwDorpat 26.721 58.381 Dorpat
+GnwJakobstadt 25.86 56.5 Jakobstadt
+GnwPosen 16.934 52.408 Posen
+GnwPunitz 16.806 51.764 Punitz
+GnwGemauerthof 23.35 56.45 Gemauerthof
+GnwGrodno 23.826 53.678 Grodno
+GnwFraustadt 16.32 51.805 Fraustadt
+GnwAltranstadt 12.2 51.29 Altranstädt
+GnwKalisz 18.092 51.761 Kalisz~Kalisch
+GnwHolowczyn 29.92 54.06 Holowczyn
+GnwMalatitze 31.54 53.858 Malatitze
+GnwRajovka 31.6 54.3 Rajovka
+GnwTatarsk 31.58 54.27 Tatarsk
+GnwLesnaya 30.92 53.55 Lesnaya~Lesnaja
+GnwBaturyn 32.877 51.344 Baturyn
+GnwVeprik 34.17 50.37 Veprik
+GnwSich 34.1 47.6 Zaporozhian Sich~Saporoger Sitsch
+GnwPerevolochna 34.117 48.817 Perevolochna~Perewolotschna
+GnwRaa 12.735 55.998 Råå
+GnwHelsingborg 12.71 56.05 Helsingborg
+GnwViborg 28.729 60.716 Viborg~Wiborg
+GnwPernau 24.497 58.386 Pernau
+GnwKexholm 30.129 61.029 Kexholm
+GnwKoge 12.35 55.45 Køge Bay~Køgebucht
+GnwReval 24.745 59.437 Reval
+GnwStanilesti 28.2 46.62 Stănilești on the Pruth~Stănilești am Pruth
+GnwStralsund 13.088 54.315 Stralsund
+GnwStade 9.476 53.6 Stade
+GnwGadebusch 11.09 53.71 Gadebusch
+GnwAltona 9.936 53.55 Altona
+GnwBender 29.481 46.835 Bender
+GnwHelsinki 24.953 60.17 Helsingfors
+GnwKaris 23.66 60.07 Karis
+GnwPalkane 24.27 61.34 Pälkäne
+GnwStorkyro 22.4 62.98 Napo, Storkyro
+GnwNyslott 28.888 61.864 Nyslott
+GnwHanko 23.0 59.93 Rilax Bay near Hangö~Rilaxbucht bei Hangö
+GnwUmea 20.263 63.826 Umeå
+GnwFemern 11.0 54.6 Off Fehmarn~Vor Fehmarn
+GnwStresow 13.573 54.353 Groß Stresow, Rügen
+GnwKajaneborg 27.729 64.227 Kajaneborg
+GnwHoland 11.5 59.8 Høland
+GnwChristiania 10.736 59.908 Akershus, Christiania
+GnwNorderhov 10.29 60.12 Norderhov
+GnwMoss 10.66 59.434 Moss
+GnwFredriksten 11.399 59.12 Fredriksten
+GnwDynekilen 11.2 59.02 Dynekilen
+GnwWismar 11.465 53.893 Wismar
+GnwStromstad 11.171 58.94 Strömstad
+GnwTrondheim 10.395 63.431 Trondheim~Drontheim
+GnwHandol 12.35 63.2 Tydal mountains~Tydalgebirge
+GnwSandhamn 18.92 59.29 Stockholm archipelago~Stockholmer Schären
+GnwNorrkoping 16.192 58.588 Norrköping
+GnwGavle 17.17 60.68 Gävle
+GnwStaket 18.3 59.28 Baggensstäket
+GnwMarstrand 11.577 57.886 Marstrand
+GnwStockholm 18.071 59.325 Stockholm
+GnwLedsund 20.2 59.97 Ledsund, Åland
+GnwFrederiksborg 12.301 55.935 Frederiksborg
+GnwSoderhamn 17.06 61.3 Söderhamn
+GnwNystad 21.41 60.8 Nystad
+GnwLemberg 24.032 49.842 Lemberg (Lviv)~Lemberg
