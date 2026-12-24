@@ -1,0 +1,80 @@
+CaMecca 39.826 21.423 Mecca~Mekka
+CaBadr 38.79 23.78 Badr
+CaUhud 39.612 24.503 Mount Uhud~Berg Uhud
+CaTrench 39.596 24.477 Medina · the Trench~Medina · der Graben
+CaKhaybar 39.292 25.699 Khaybar~Chaibar
+CaMuta 35.7 31.09 Mu'ta
+CaProphetsMosque 39.6112 24.4681 Medina · Prophet's Mosque~Medina · Prophetenmoschee
+CaYamama 46.4 24.9 Aqraba · Yamama (approximate)~Aqraba · Yamama (ungefähr)
+CaHira 44.4 31.96 al-Hira~Hira
+CaAjnadayn 34.95 31.68 Ajnadayn (approximate)~Adschnadain (ungefähr)
+CaYarmuk 35.95 32.81 Yarmuk (approximate)~Jarmuk (ungefähr)
+CaQadisiyya 44.29 31.78 al-Qadisiyya (approximate)~al-Qadisiya (ungefähr)
+CaBasra 47.75 30.39 Old Basra · Zubayr~Alt-Basra · Zubair
+CaKufa 44.401 32.03 Kufa
+CaHeliopolis 31.31 30.13 Heliopolis
+CaNahavand 48.377 34.189 Nahavand~Nahawand
+CaMerv 62.17 37.663 Merv~Merw
+CaJeddah 39.187 21.484 Jeddah~Dschidda
+CaSiffin 38.87 35.87 Siffin (approximate)~Siffin (ungefähr)
+CaCarthage 10.323 36.853 Carthage~Karthago
+CaPaykand 64.01 39.585 Paykand~Paikend
+CaBukhara 64.415 39.775 Bukhara~Buchara
+CaSamarkand 66.975 39.67 Samarkand · Afrasiab
+CaNarbonne 3.003 43.184 Narbonne
+CaPanjikent 67.62 39.488 Panjikent~Pandschakent
+CaAnjar 35.93 33.726 Anjar~Andschar
+CaAmra 36.587 31.802 Quseir Amra~Qusair Amra
+CaTangier -5.812 35.785 Tangier~Tanger
+CaZab 43.4 36.05 Great Zab (approximate)~Großer Zab (ungefähr)
+CaTalas 71.4 42.55 Talas (approximate)~Talas (ungefähr)
+CaAlmunecar -3.692 36.734 Almuñécar
+CaCordobaMosque -4.7794 37.8789 Córdoba · Great Mosque~Córdoba · Große Moschee
+CaZaragoza -0.878 41.656 Zaragoza~Saragossa
+CaFez -4.977 34.065 Fez~Fès
+CaRaqqa 39.03 35.945 Raqqa~Rakka
+CaTus 59.52 36.48 Tus
+CaTarsus 34.895 36.917 Tarsus
+CaBelitung 107.6 -2.75 Off Belitung (approximate)~Vor Belitung (ungefähr)
+CaSiraf 52.34 27.667 Siraf
+CaMazara 12.589 37.651 Mazara del Vallo
+CaPalermo 13.361 38.115 Palermo
+CaChandax 25.134 35.339 Chandax · Heraklion
+CaMalwiya 43.8797 34.2069 Samarra · Great Mosque~Samarra · Große Moschee
+CaSousse 10.6385 35.828 Sousse · Ribat
+CaIsfahan 51.6853 32.6697 Isfahan · Friday Mosque~Isfahan · Freitagsmoschee
+CaIsfahanTown 51.67 32.65 Isfahan
+CaZabid 43.315 14.195 Zabid
+CaRabadha 41.29 24.63 al-Rabadha · Darb Zubayda~ar-Rabadha · Darb Zubaida
+CaHasa 49.6 25.4 al-Ahsa~al-Hasa
+CaMadinaZahra -4.867 37.888 Medina Azahara
+CaMansuriya 10.098 35.65 al-Mansuriyya~al-Mansurija
+CaRaqqada 10.057 35.596 Raqqada
+CaCairoFatimid 31.2615 30.0485 Cairo · Fatimid city~Kairo · Stadt der Fatimiden
+CaAqmar 31.2618 30.0517 Cairo · al-Aqmar Mosque~Kairo · al-Aqmar-Moschee
+CaMuqattam 31.28 30.025 Cairo · Muqattam (approximate)~Kairo · Muqattam (ungefähr)
+CaGhazna 68.42 33.56 Ghazni~Ghasni
+CaQabus 55.169 37.258 Gonbad-e Qabus
+CaHamadan 48.515 34.8 Hamadan
+CaShiraz 52.54 29.61 Shiraz~Schiras
+CaQala 4.787 35.818 Qal'a of Beni Hammad~Kalaa der Beni Hammad
+CaMarrakesh -7.989 31.629 Marrakesh~Marrakesch
+CaKutubiyya -7.9936 31.6241 Marrakesh · Kutubiyya~Marrakesch · Kutubija
+CaZallaqa -6.87 38.95 Zallaqa · Sagrajas
+CaTinmal -8.228 30.985 Tinmal
+CaRabat -6.8229 34.0241 Rabat · Hassan Tower~Rabat · Hassan-Turm
+CaAlarcos -4 38.95 Alarcos
+CaNavas -3.58 38.34 Las Navas de Tolosa
+CaGiralda -5.9925 37.3862 Seville · Giralda~Sevilla · Giralda
+CaEdessa 38.793 37.158 Edessa · Urfa
+CaAleppo 37.163 36.199 Aleppo
+CaMontgisard 34.93 31.86 Montgisard (approximate)~Montgisard (ungefähr)
+CaAcre 35.069 32.921 Acre~Akkon
+CaArsuf 34.826 32.195 Arsuf
+CaAmida 40.237 37.914 Amida · Diyarbakır
+CaJam 64.516 34.396 Minaret of Jam~Minarett von Dscham
+CaMustansiriyya 44.39 33.339 Baghdad · Mustansiriyya~Bagdad · Mustansirija
+CaNizamiyya 44.4 33.33 Baghdad · Nizamiyya (approximate)~Bagdad · Nizamija (ungefähr)
+CaBaghdadMarket 44.355 33.325 Baghdad · book market (approximate)~Bagdad · Büchermarkt (ungefähr)
+CaMasudi 39.3 -6.15 Zanzibar~Sansibar
+CaGuangzhou 113.26 23.13 Guangzhou
