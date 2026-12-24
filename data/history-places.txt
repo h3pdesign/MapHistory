@@ -6,7 +6,7 @@ Adrianople 26.56 41.72 Adrianople~Adrianopel
 Aegates 12.26 37.98 Aegates~Ägatische Inseln
 Aigai 22.32 40.48 Aigai
 Alesia 4.5 47.54 Alesia
-Alexandria 29.91 31.2 Alexandria
+Alexandria 29.9128 31.1992 Alexandria
 Amarna 30.9 27.65 Amarna
 Andros 24.83 37.8 Strofilas
 Antikythera 23.31 35.89 Antikythera
@@ -514,7 +514,7 @@ Karlowitz 20.03 45.2 Karlowitz
 Narva 28.19 59.377 Narva
 Coalbrookdale -2.485 52.638 Coalbrookdale
 Dudley -2.08 52.51 Dudley
-Marseille 5.37 43.296 Marseille
+Marseille 5.3695 43.2981 Marseille
 DresdenFrauenkirche 13.7416 51.0519 Dresden · Frauenkirche
 Bury -2.3 53.593 Bury
 PotsdamSanssouci 13.0385 52.4043 Potsdam · Sanssouci
@@ -746,7 +746,7 @@ Tunis 10.3 36.75 Tunis
 LilybaeumMarsala 12.43 37.8 Lilybaeum · Marsala
 DrepanaTrapani 12.5 38.02 Drepana · Trapani
 EpidamnusDurres 19.45 41.31 Epidamnus · Durrës
-CarthagoNovaCartagena -0.99 37.6 Carthago Nova · Cartagena
+CarthagoNovaCartagena -0.984 37.6022 Carthago Nova · Cartagena
 Telamon 11.11 42.56 Telamon
 Sellasia 22.45 37.17 Sellasia
 Saguntum -0.28 39.68 Saguntum~Sagunt
@@ -816,7 +816,7 @@ DamascusUmayyadMosque 36.3065 33.5116 Damascus · Umayyad Mosque~Damaskus · Uma
 Hattin 35.44 32.8 Hattin
 BirguMalta 14.52 35.89 Birgu · Malta
 Valletta 14.5136 35.8989 Valletta
-Troy 26.239 39.957 Troy · Hisarlık~Troja · Hisarlık
+Troy 26.2387 39.9574 Troy · Hisarlık~Troja · Hisarlık
 Caudium 14.60 41.13 Caudine Forks~Kaudinische Pässe
 Gela 14.25 37.066 Gela
 Paraitakene 52.0 32.6 Paraitakene

@@ -9,7 +9,7 @@ j|0||||Altis|Altis|l:21.6306,37.6382
 w|1|-350||~|Wall of the Altis|Mauer der Altis|line:21.62905,37.6389 21.62945,37.63757 21.63130,37.63763
 w|1|267||~|Late wall|Spätantike Mauer|line:21.6300,37.6379 21.6301,37.63715 21.63065,37.63700 21.6312,37.63712 21.6308,37.6380
 # Temples and altars
-t|0|-650|||Temple of Hera|Heratempel|osm:Ναός Ήρας
+t|0|-600||~|Temple of Hera|Heratempel|osm:Ναός Ήρας
 t|0|-456|520||Temple of Zeus|Zeustempel|osm:Ναός Διός
 t|0|-390|||Metroon|Metroon|osm:Μητρώον
 t|0|-338|||Philippeion|Philippeion|osm:Φιλίππειον
