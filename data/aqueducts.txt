@@ -7,6 +7,7 @@ source siphons | Siphons in aqueducts, W. D. Schram | http://www.romanaqueducts.
 source ephesus | G. Wiplinger, Water for Roman Ephesus | https://www.babesch.org/new_site/wp-content/uploads/2023/01/BABESCH_Byvanck_Lecture_2019_Wiplinger.pdf
 source athens | The aqueducts of Athens, W. D. Schram | http://www.romanaqueducts.info/aquasite/athens1/index.html
 source merida | The aqueducts of Mérida, W. D. Schram | http://www.romanaqueducts.info/aquasite/merida/index.html
+source lyon | The dating of the aqueducts of Lyon, Gallia 2023 | https://doi.org/10.4000/11udb
 source nimes | The aqueduct of Nîmes, W. D. Schram | http://www.romanaqueducts.info/aquasite/nimes/
 source segovia | The aqueduct of Segovia, W. D. Schram | http://www.romanaqueducts.info/aquasite/segovia/
 source patara | The aqueduct of Patara, W. D. Schram | http://www.romanaqueducts.info/aquasite/patara/index.html
@@ -192,23 +193,26 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
   src nimes
 0 Lugdunum = Lyon ; a:90 p:812127749 o:Aqueduc_de_Beaunant@4.78,45.73
   name Gier aqueduct | Gier-Aquädukt
-  date 50 ~
+  date 110 ~
   km 86
-  fact The longest of the four aqueducts of Lyon, with four large siphons of lead pipes. Its date lies between the mid 1st and early 2nd century. | Der längste der vier Aquädukte von Lyon mit vier großen Dükern aus Bleirohren. Er entstand zwischen der Mitte des 1. und dem frühen 2. Jahrhundert.
-  src stats
+  fact The longest of the four aqueducts of Lyon, with four large siphons of lead pipes. It was built in the first half of the 2nd century; older books date it to the 1st. | Der längste der vier Aquädukte von Lyon mit vier großen Dükern aus Bleirohren. Er entstand in der ersten Hälfte des 2. Jahrhunderts, ältere Bücher nennen das 1. Jahrhundert.
+  src lyon
 2 Lugdunum = Lyon ; a:91
   name Yzeron aqueduct | Yzeron-Aquädukt
   date -10 ~
-  src siphons
+  fact Probably built around the turn of the era. | Wahrscheinlich um die Zeitenwende gebaut.
+  src lyon
 1 Lugdunum = Lyon ; a:92
   name Brévenne aqueduct | Brévenne-Aquädukt
-  date 25 ~
+  date 50 ~
   km 70
-  src stats
+  fact Built about the middle of the 1st century. | Um die Mitte des 1. Jahrhunderts gebaut.
+  src lyon
 2 Lugdunum = Lyon ; a:214
   name Mont d’Or aqueduct | Mont-d’Or-Aquädukt
   date -50 ~
-  src siphons
+  fact Often called the oldest of the four aqueducts of Lyon, but no find has confirmed its date yet. | Er gilt oft als der älteste der vier Aquädukte von Lyon. Bestätigt ist das Alter durch Funde noch nicht.
+  src lyon
 2 Vienna = Vienne ; a:215,216 p:168368
 1 Arelate = Arles ; a:198 p:148739
   date 50 ~
