@@ -16,8 +16,8 @@ INDEX,NOTES = 2048,64
 # Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
 # Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
 # Seven Years' War, French Revolution (0), Denmark (6), Louis XIV (8). 9 marks inventions. Small letters: r Russian Empire, g Britain and Scotland, p Prussia,
-# a Arctic, s Antarctica, i Spanish, Portuguese and Dutch expansion, e British expansion overseas, h Hundred Years' War.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasieh'
+# a Arctic, s Antarctica, i Spanish, Portuguese and Dutch expansion, e British expansion overseas, c Pirates of the Caribbean, h Hundred Years' War.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiech'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
