@@ -75,6 +75,7 @@ export function kingdomMap(draw,folder){
     if(size>70)refine('detail',data=>{detail=outline(data,10000)})
     if(size>450)refine('monuments',data=>{
       monuments={kinds:data.kinds,cells:data.cells.map(c=>shape(c,10000,1)),names:data.names.map(([kind,lon,lat,name])=>point(lon,lat,{kind,name}))}
+      explain()
     })
     const fine=size>70&&detail||map
     ctx.save()
@@ -122,9 +123,9 @@ export function kingdomMap(draw,folder){
     stroke(kind[2],ink.edge,thick+4,.2)
     stroke(kind[2],ink.edge,thick,.9)
     if(size>130){
-      const walls=map.walls.filter(w=>!years||w.first<=years[1])
-      stroke(walls,ink.halo,near*.9+2,.8)
-      stroke(walls,ink.wall,near*.9,.9)
+      const wide=Math.min(4.5,near*.9),walls=map.walls.filter(w=>!years||w.first<=years[1])
+      stroke(walls,ink.halo,wide+2,.8)
+      stroke(walls,ink.wall,wide,.9)
     }
     ctx.restore()
     campaigns.base(ctx,view)
@@ -212,8 +213,8 @@ export function kingdomMap(draw,folder){
         const [x,y,z]=at
         if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
         // Ring fortresses in their true size.
-        const true_=p.wide?p.wide/2/111195*size:0,r=true_>7?true_:site?3.4:[3.6,3,2.4][p.rank],type=site?11.5:[13,12,11.5][p.rank]
-        if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+        const real=p.wide?p.wide/2/111195*size:0,r=real>7?real:site?3.4:[3.6,3,2.4][p.rank],type=site?11.5:[13,12,11.5][p.rank]
+        if(r<7&&!free(taken,[x-r,y-r,x+r,y+r]))continue
         taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath()
         if(p.kind==='c')ctx.rect(x-r*.85,y-r*.85,r*1.7,r*1.7)
@@ -244,18 +245,19 @@ export function kingdomMap(draw,folder){
     if(!note||!state)return
     const german=Number(language==='de'),small=text=>Object.assign(document.createElement('small'),{textContent:text}),{year,current,lost}=state
     const from=Math.min(...map.rows.map(r=>r[0]))
-    const parts=[]
+    const parts=[],tone=(colour,name)=>{
+      const span=Object.assign(document.createElement('span'),{textContent:name})
+      span.style.setProperty('--tone',colour)
+      parts.push(span)
+    }
     if(current.length){
       const last=Math.min(year,new Date().getFullYear())
       parts.push(small((german?'Gebiet im Jahr ':'Territory in ')+last))
-      for(const [key,[colour,...name]] of Object.entries(map.statuses))if(current.some(r=>r[2]===key)){
-        const span=Object.assign(document.createElement('span'),{textContent:name[german]})
-        span.style.setProperty('--tone',colour)
-        parts.push(span)
-      }
+      for(const [key,[colour,...name]] of Object.entries(map.statuses))if(current.some(r=>r[2]===key))tone(colour,name[german])
       if(lost.size)parts.push(small(german?'Gestrichelt: in diesen Jahren verloren.':'Dashed: lost in these years.'))
     }else if(year<from)parts.push(small(german?`Grenzen ab ${from}.`:`Borders from ${from} on.`))
-    parts.push(small(german?'Näher heran: Straßen, Flüsse, Klöster, Burgen und Denkmäler.':'Zoom in for roads, rivers, monasteries, castles and monuments.'))
+    if(monuments)monuments.kinds.forEach((kind,i)=>{if(kind[2]<=year)tone(marks[i],kind[german])})
+    else parts.push(small(german?'Näher heran: Straßen, Flüsse, Klöster, Burgen und Denkmäler.':'Zoom in for roads, rivers, monasteries, castles and monuments.'))
     note.replaceChildren(...parts)
   }
   function controls(host,api){

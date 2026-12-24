@@ -233,8 +233,8 @@ print('land')
 shores = list(shorelines())
 frame = box(-6.5, 49.5, 32, 71.5)
 land = unary_union([shapely.make_valid(p) for p in shores if p.intersects(frame)]) & frame
-# The Limfjord and the lagoons of the west coast count as lakes in GSHHG.
-fjords = unary_union([shapely.make_valid(p) for p in shorelines('2', 8) if box(7.9, 55.5, 10.5, 57.3).contains(p)])
+# The Limfjord, the Schlei and the lagoons of the west coast count as lakes in GSHHG.
+fjords = unary_union([shapely.make_valid(p) for p in shorelines('2', 8) if box(7.9, 54.4, 10.5, 57.3).contains(p)])
 land -= fjords
 print('units')
 units = cells(collect(), land)
