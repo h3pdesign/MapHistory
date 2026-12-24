@@ -3,5 +3,6 @@ export default {
   author:'Natural Earth · geoBoundaries',credit:'geoBoundaries · © OpenStreetMap',source:'https://github.com/h3pdesign/MapHistory#world-wars',
   area:{id:'2',name:['Second World War','Zweiter Weltkrieg'],view:[20,48,3],years:[1937,1945]},
   span:[1937,1945],box:[-180,-60,180,84],routes:'ww2',
+  related:['britain','denmark','russia'],
   load:()=>import('../worldWarMap.js').then(m=>draw=>m.worldWarMap(draw,'ww2',1939))
 }

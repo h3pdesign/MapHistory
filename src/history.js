@@ -1,4 +1,4 @@
-import {areaGroups,areas,closest} from './maps.js'
+import {areaGroups,areas,closest,related} from './maps.js'
 import {placeCard} from './placeCard.js'
 import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,ArrowRight,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
@@ -47,6 +47,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   dock.className='historyDock'
   panel.innerHTML=`
     <div class="atlasHeading"></div><select id="historyArea"></select>
+    <div class="relatedThemes" hidden></div>
     <div class="mapControls" hidden></div>
     <input type="search" id="historySearch">
     <div class="topics" role="group"></div>
@@ -94,6 +95,24 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     q('historyRoutes').textContent=t('Expedition routes','Expeditionsrouten')+(n?' · '+n:' +')
     q('clearRoutes').hidden=!n
   }
+  // Buttons to the themes before, beside and after this one.
+  function relatives(){
+    const box=panel.querySelector('.relatedThemes'),found=related(area.value),list=make('div')
+    box.hidden=!found.length
+    list.className='campaigns'
+    list.append(...found.map(({area:{id,name},side})=>{
+      const b=make('button',t(...name))
+      if(side<0)b.prepend(createElement(ChevronLeft))
+      if(side>0)b.append(createElement(ChevronRight))
+      b.onclick=()=>{
+        area.value=id
+        area.dispatchEvent(new Event('change',{bubbles:true}))
+        area.focus({preventScroll:true})
+      }
+      return b
+    }))
+    box.replaceChildren(Object.assign(make('div',t('Related themes','Verwandte Themen')),{className:'atlasHeading'}),list)
+  }
   function labels(){
     const a=area.value||'A'
     area.replaceChildren(...areaGroups.map(({name,areas})=>{
@@ -103,6 +122,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       return group
     }))
     area.value=a
+    relatives()
     topics.setAttribute('aria-label',t('Topics','Themen'))
     topics.replaceChildren(...[['',['All','Alle']],...Object.entries(categories)].map(([id,[en,de,tone,icon]])=>{
       const button=make('button',t(en,de))
@@ -649,6 +669,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     return boxes
   }
   function enter(){
+    relatives()
     // Years that the person chose stay when they turn to the whole world.
     const kept=area.value==='A'&&!preset&&range
     preset=!kept&&!search.value.trim()&&!!region().years
