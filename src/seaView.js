@@ -315,6 +315,14 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
   const q=new T.Quaternion(),yaw=new T.Quaternion(),tilt=new T.Quaternion(),euler=new T.Euler(),v=new T.Vector3(),frustum=new T.Frustum(),both=new T.Matrix4(),sphere=new T.Sphere()
   let w=0,h=0,clock=100,last=0,frame=0,lastT=-1,seen,state=[],mode={follow:true},goal,placed=false,slow=0,ratio=Math.min(2,devicePixelRatio),moved=true,view=''
 
+  // `winds` holds [phase, bearing] where the wind goes round. Sails follow it, waves and smoke keep the bearing of `wind`.
+  const windAt=t=>{
+    const all=sea.winds
+    if(!all)return sea.wind
+    const next=all.find(([at])=>at>t),was=all.findLast(([at])=>at<=t)??all[0]
+    return next?was[1]+((next[1]-was[1])%360+540)%360*((t-was[0])/(next[0]-was[0]))-180*((t-was[0])/(next[0]-was[0])):was[1]
+  }
+
   const world=(x,y)=>[(x-600)*metres,(y-height/2)*metres]
   function shipState(i,t,size){
     const at=seen[i]
@@ -324,7 +332,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     const bow=wave(L,0),aft=wave(-L,0),right=wave(0,B),left=wave(0,-B)
     const sink=ship.sinking?ease((t-ship.sinking[0])/(ship.sinking[1]-ship.sinking[0])):0
     // Wind on the sails: how far the yards are braced round and how well the sails fill.
-    const from=((sea.wind-at.h)%360+540)%360-180,side=clamp(from/14,-1,1)*clamp((180-Math.abs(from))/14),brace=clamp((180-Math.abs(from))*.5,0,40)*clamp(from/14,-1,1)
+    const from=((windAt(t)-at.h)%360+540)%360-180,side=clamp(from/14,-1,1)*clamp((180-Math.abs(from))/14),brace=clamp((180-Math.abs(from))*.5,0,40)*clamp(from/14,-1,1)
     const full=clamp(Math.cos((from+180+brace)*rad)*1.25,-.25,1)
     // A turning ship leans outwards.
     const before=fleet.at(Math.max(0,t-.01))[i],lean=ship.kind==='fort'?0:clamp((((at.h-(before??at).h)%360+540)%360-180)*.012,-.05,.05)

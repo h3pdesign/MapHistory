@@ -86,7 +86,7 @@ test('Trafalgar adds up to the official returns',async()=>{
 })
 
 test('the naval battles add up to the returns in Clowes',async()=>{
-  const sums={nile:[218,677,11],copenhagen:[255,688,12],stvincent:[73,227,4],camperdown:[203,622,11],sandomingo:[74,264,5],lissa:[45,145,3],finisterre:[41,162,2],ortegal:[24,111,4],algeciras:[121,252,1],gibraltar:[18,102,1],groix:[31,113,3],audierne:[3,34,0],toryisland:[15,72,4],basqueroads:[13,29,3],maltaconvoy:[1,9,2],guillaumetell:[17,110,1],puloaura:[1,1,0],zealandpoint:[5,48,1],vsevolod:[9,53,1],tamatave:[25,86,1],pirano:[27,99,1],lyngor:[9,35,2],grandport:[105,170,2]}
+  const sums={genoa:[68,284,2],hyeres:[11,28,1],cornwallis:[0,12,0],dardanelles:[26,130,13],nile:[218,677,11],copenhagen:[255,688,12],stvincent:[73,227,4],camperdown:[203,622,11],sandomingo:[74,264,5],lissa:[45,145,3],finisterre:[41,162,2],ortegal:[24,111,4],algeciras:[121,252,1],gibraltar:[18,102,1],groix:[31,113,3],audierne:[3,34,0],toryisland:[15,72,4],basqueroads:[13,29,3],maltaconvoy:[1,9,2],guillaumetell:[17,110,1],puloaura:[1,1,0],zealandpoint:[5,48,1],vsevolod:[9,53,1],tamatave:[25,86,1],pirano:[27,99,1],lyngor:[9,35,2],grandport:[105,170,2]}
   for(const [id,[killed,wounded,taken]] of Object.entries(sums)){
     const {default:b}=await import(`./battles/${id}.js`)
     const british=b.sea.ships.filter(s=>!s.army).map(s=>b.records[s.name][4]||[0,0])
