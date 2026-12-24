@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
-import {lanes,overlaps,smooth} from './campaignMap.js'
+import {lanes,overlaps,room,smooth} from './campaignMap.js'
 test('smooth routes pass through every place without large detours',()=>{
   const places=[2.35,48.86,8.4,49,10,48.4,16.4,48.2,16.76,49.13],line=smooth(places,7)
   for(let i=0;i<5;i++)for(const k of [0,1])assert.ok(Math.abs(line[i*14+k]-places[i*2+k])<1e-9)
@@ -11,6 +11,17 @@ test('smooth routes pass through every place without large detours',()=>{
 test('routes on the same road get lanes of their own',()=>{
   const road=[1,1,2,2,3,3]
   assert.deepEqual(lanes([road,[3,3,2,2],[8,8,9,9],[0,0,1,1,2,2]]),[0,1,0,1])
+})
+test('main routes show from afar and crowded ones wait for a closer view',()=>{
+  const route=(kind,...points)=>({kind,points}),line=[10,50,11,50,12,50,13,50,14,50]
+  const main=route('a',...line,15,50),second=route('a',...line),back=route('r',...line,15,50,16,50),front=route('f',...line)
+  const other=route('a',...line),far=route('a',-60,10,-61,10)
+  const need=room([[back,second,main,front],[other,far]])
+  assert.equal(need.get(main),0)
+  assert.equal(need.get(other),0)
+  assert.equal(need.get(front),0)
+  assert.equal(need.get(far),0)
+  assert.ok(need.get(second)>0&&need.get(back)>need.get(second))
 })
 test('campaigns have dated bilingual routes',async()=>{
   const folder=new URL('../public/campaigns/',import.meta.url)
