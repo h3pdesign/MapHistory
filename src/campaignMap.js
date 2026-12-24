@@ -84,9 +84,9 @@ export function campaignMap(draw,file){
     for(const r of routes(campaigns,view.years)){
       r.trace=null
       if(!seen(r))continue
-      const v=vectors(r,view.globe),trace=[],aside=r.lane*width*1.4
+      const v=vectors(r,view.globe),turn=place.turn?.(r),trace=[],aside=r.lane*width*1.4
       for(let i=0;i<v.length;i+=3){
-        place(v,i,at)
+        place(v,i,at,turn)
         if(at[2]>0)trace.push([at[0]+aside,at[1]+aside])
         else if(trace.length)break
       }

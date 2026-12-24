@@ -23,7 +23,7 @@ final class AtlasModel {
     static let areas=[
         Area(id:"E",name:["Egypt","Ägypten"],lon:31,lat:27,zoom:6),Area(id:"G",name:["Greek world","Griechische Welt"],lon:26,lat:37,zoom:5),
         Area(id:"R",name:["Roman world","Römische Welt"],lon:15,lat:41,zoom:4),Area(id:"M",name:["Mediterranean","Mittelmeer"],lon:19,lat:37,zoom:3.8),
-        Area(id:"U",name:["Europe","Europa"],lon:14,lat:47,zoom:3),Area(id:"A",name:["All regions","Alle Regionen"],lon:20,lat:36,zoom:2)]
+        Area(id:"V",name:["Viking Age","Wikingerzeit"],lon:5,lat:60,zoom:2.2),Area(id:"U",name:["Europe","Europa"],lon:14,lat:47,zoom:3),Area(id:"A",name:["All regions","Alle Regionen"],lon:20,lat:36,zoom:2)]
     static let periods:[(from:Int,to:Int,name:[String])]=[
         (.min,.max,["All periods","Alle Epochen"]),(-10000,500,["Before 500","Vor 500"]),(500,1492,["500–1491","500–1491"]),(1492,1600,["1492–1599","1492–1599"]),
         (1600,1700,["1600–1699","1600–1699"]),(1700,1800,["1700–1799","1700–1799"]),(1800,1900,["1800–1899","1800–1899"]),(1900,.max,["Since 1900","Ab 1900"])]

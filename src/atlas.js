@@ -4,13 +4,14 @@ import {language,onLanguage,translateTemplate,languageButton} from './i18n.js'
 import english from './atlas.en.json'
 import labels from './atlas-ui.en.json'
 const tr=text=>language==='en'&&Object.hasOwn(labels,text)?labels[text]:text
-import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPath,geoGraticule10,geoDistance} from 'd3-geo'
+import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPath,geoDistance} from 'd3-geo'
 import {courseSections,voyageTrack,expeditionLeader} from './voyage.js'
 import {periodMusic} from './periodMusic.js'
 import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
+import {begin,course,graticule} from './vectorMap.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import './atlas.css'
@@ -290,7 +291,7 @@ export function createAtlas(){
     }finally{chartChoice.disabled=false}
   }
   angle.oninput=gain.oninput=alpha.oninput=old.onchange=sheet
-  const sphere={type:'Sphere'},grid=geoGraticule10()
+  const sphere={type:'Sphere'},grid=graticule()
   const enabled=new Set(Object.keys(journeys))
   let earth,data,original,stops=[],lines=[],hits=[],active,globe=false,lon,lat,zoom,scale,frame
   let comparison,chronicle,historical=false,chartBefore
@@ -350,7 +351,9 @@ export function createAtlas(){
       if(requested!==next)return
       chronicle=historyLayer(el,historyCamera,draw,()=>browse(),()=>{++request;comparison=null;update();draw()},{
         async show(id){const row=await findExpedition(id);if(row&&historical)showRoutes([row])},
-        async play(id){const row=await findExpedition(id);if(row)playArchive([row])}
+        async title(id){return (await findExpedition(id))?.[language]||''},
+        async play(id){const row=await findExpedition(id);if(row)playArchive([row])},
+        open:openExpedition
       })
     }
     endTrip()
@@ -400,7 +403,7 @@ export function createAtlas(){
     projection.scale(scale).clipExtent([[0,0],[w,h]])
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
-    const layer=blend&&drawn[selectedChart],view=layer&&{projection,globe,lon,lat,tilt,w,h,alpha:blend,years:historical?chronicle.years():null}
+    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,w,h,alpha:blend,years:historical?chronicle.years():null}
     paint?.({w,h,dpr,globe,lon,lat,projection,blend:layer?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1})
     const path=geoPath(projection,ctx)
     function stroke(shape,ink,width,fill){
@@ -417,10 +420,15 @@ export function createAtlas(){
     if(paint&&zoom>1.8&&(layer||blend<.3)){
       ctx.save()
       if(layer&&charts[selectedChart].rivers)outside(charts[selectedChart].rivers,projection,w,h)
-      streams(projection,w,h)
+      streams(view)
       ctx.restore()
     }
-    if(layer||blend<.8)stroke(grid,'#233c3c35',.6)
+    if(layer||blend<.8){
+      const {seen,line}=begin(ctx,view)
+      ctx.beginPath()
+      for(const piece of grid)if(seen(piece))line(piece,true)
+      ctx.lineWidth=.6;ctx.strokeStyle='#233c3c35';ctx.stroke()
+    }
     ctx.lineJoin=ctx.lineCap='round'
     if(layer)layer.base(ctx,view)
     const key=get('routeKey')
@@ -438,7 +446,7 @@ export function createAtlas(){
     if(historical){
       hits=[]
       if(comparison)for(const f of lines)route(f.geometry,color(f),1.8)
-      const boxes=chronicle.render(projection,globe?[lon,lat]:null,w,h,comparison?lines.length:0,zoom,ctx)
+      const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
       if(layer)layer.places(ctx,view,boxes)
       return
     }
@@ -512,27 +520,27 @@ export function createAtlas(){
     ctx.closePath()
     ctx.clip('evenodd')
   }
-  function streams(projection,w,h){
+  function streams(view){
     if(!rivers){
       rivers=[]
       load('./earth/rivers.json').then(found=>{
-        rivers=found.map(([rank,coordinates])=>{
-          const [x,y]=coordinates[0][coordinates[0].length>>1]
-          let reach=0
-          for(const line of coordinates)for(const p of line)reach=Math.max(reach,geoDistance(p,[x,y]))
-          return {rank,middle:[x,y],reach,shape:{type:'MultiLineString',coordinates}}
-        })
+        // Each rank is one stroke. Ranks arrive in order.
+        const ranks=new Map()
+        for(const [rank,lines] of found){
+          if(!ranks.has(rank))ranks.set(rank,[])
+          for(const points of lines)ranks.get(rank).push(course(points))
+        }
+        rivers=[...ranks]
         draw()
       }).catch(()=>{})
     }
-    const most=2+2.6*Math.log2(zoom),view=Math.hypot(w,h)/2/scale,seen=globe?Math.asin(Math.min(1,view)):view*1.6
-    const path=geoPath(projection,ctx)
+    const most=2+2.6*Math.log2(zoom),{seen,line}=begin(ctx,view)
     ctx.lineJoin=ctx.lineCap='round'
     ctx.strokeStyle=historical&&tone.globe?`rgb(${tone.globe[3].map(c=>Math.round(c*205))})`:'#2f7480'
-    for(const {rank,middle,reach,shape} of rivers){
+    for(const [rank,courses] of rivers){
       if(rank>most)break
-      if(geoDistance(middle,[lon,lat])>seen+reach)continue
-      ctx.beginPath();path(shape)
+      ctx.beginPath()
+      for(const course of courses)if(seen(course))line(course,true)
       ctx.globalAlpha=.85*Math.min(1,most-rank+.25)
       ctx.lineWidth=Math.min(2.2,.55+.16*(most-rank))
       ctx.stroke()
@@ -837,6 +845,13 @@ export function createAtlas(){
     list.scrollTop=previous
     get('tripStart').disabled=rows.length===excluded.size
     return legend
+  }
+  // One expedition with all its stops, as in a link such as #forster?route=vinland.
+  async function openExpedition(id){
+    const row=await findExpedition(id)
+    if(!row)return
+    if(historical)await setMode(false)
+    await showRoutes([row])
   }
   const browse=catalogue(playArchive,showRoutes)
   get('chooseRoutes').onclick=get('archiveOpen').onclick=()=>{pauseTrip();browse()}
@@ -1178,6 +1193,7 @@ export function createAtlas(){
   return {
     get visible(){return el.open},
     close:()=>el.close(),
+    openExpedition,
     async open(historyMode=false){
       el.showModal()
       if(!data){
