@@ -47,7 +47,7 @@ export function battle({id,title,grid:{gain,...grid},plan,phases,armies,units,pl
   }
 }
 
-const officers=[[/\bRear-Admiral\b/g,'Konteradmiral'],[/\bVice-Admiral\b/g,'Vizeadmiral'],[/\bCapt\b/g,'Kapitän'],[/\bLieut\b/g,'Leutnant'],[/\bCommander\b/g,'Fregattenkapitän'],[/\bCommodore\b/g,'Kommodore'],[/Senyavin/g,'Senjawin'],[/Khanykov/g,'Khanykow'],[/Rudnev/g,'Rudnew']]
+const officers=[[/\bRear-Admiral\b/g,'Konteradmiral'],[/\bVice-Admiral\b/g,'Vizeadmiral'],[/\bCapt\b/g,'Kapitän'],[/\bLieut\b/g,'Leutnant'],[/\bCommander\b/g,'Fregattenkapitän'],[/\bCommodore\b/g,'Kommodore'],[/Senyavin/g,'Senjawin'],[/Khanykov/g,'Khanykow'],[/Rudnev/g,'Rudnew'],[/\bOttoman\b/g,'Osmanischer']]
 const looks={frigate:'Frigate or brig',brig:'Frigate or brig',schooner:'Frigate or brig',raft:'Frigate or brig',fort:'Fort'}
 // Looks that also say what stands on the deck: hulk has no masts but a signal pole, wreck has nothing, bare only its lower masts.
 const paint={hulk:'yellow1',wreck:'black',bare:'yellow1'}
@@ -98,6 +98,6 @@ export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,r
     armies:armies.map(text),units,records,clashes,sectors,barrages,
     totals:totals.map(row=>row.map(text)),places:(places||[]).map(([x,y,name])=>[x,y,text(name)]),
     strengthNote:text(['Guns by rate. The number on board was often higher.','Geschütze nach Rang. An Bord waren oft mehr.']),
-    notes:notes.map(text),sea:{...sea,wind:sea.wind-up,swell:sea.swell-up,sky:sea.sky.map(([t,height,bearing,...more])=>[t,height,bearing-up,...more]),moon:sea.moon&&sea.moon.map(([t,height,bearing])=>[t,height,bearing-up]),ships:list,grapples,views:sea.views.map(v=>[typeof v[0]==='string'?v[0]:text(v[0]),...v.slice(1)])}
+    notes:notes.map(text),sea:{...sea,wind:sea.wind-up,winds:sea.winds?.map(([t,bearing])=>[t,bearing-up]),swell:sea.swell-up,sky:sea.sky.map(([t,height,bearing,...more])=>[t,height,bearing-up,...more]),moon:sea.moon&&sea.moon.map(([t,height,bearing])=>[t,height,bearing-up]),ships:list,grapples,views:sea.views.map(v=>[typeof v[0]==='string'?v[0]:text(v[0]),...v.slice(1)])}
   }
 }
