@@ -1,0 +1,266 @@
+# Beijing: the Liao and Jin city in the south-west, Dadu of the Mongols, the walled city of the Ming and Qing, and today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Ground
+g|9|938|1152|~|-||poly:116.34158,39.87848 116.34114,39.87857 116.34080,39.87880 116.34056,39.87915 116.34047,39.87958 116.34003,39.89811 116.34010,39.89855 116.34019,39.89874 116.34039,39.89898 116.34075,39.89920 116.34119,39.89926 116.36441,39.89853 116.36484,39.89844 116.36503,39.89834 116.36526,39.89812 116.36545,39.89775 116.36550,39.89741 116.36550,39.87915 116.36541,39.87870 116.36524,39.87842 116.36509,39.87827 116.36470,39.87807 116.36435,39.87802
+g|9|1153|1266|~|-||poly:116.31087,39.85762 116.31042,39.85767 116.31004,39.85787 116.30977,39.85821 116.30967,39.85852 116.30965,39.85873 116.31199,39.87892 116.31680,39.90079 116.31698,39.90121 116.31729,39.90150 116.31759,39.90164 116.31794,39.90167 116.34305,39.90100 116.36915,39.89858 116.36959,39.89845 116.36985,39.89826 116.36999,39.89809 116.37016,39.89766 116.37350,39.87997 116.37582,39.86516 116.37583,39.86491 116.37577,39.86459 116.37561,39.86430 116.37537,39.86407 116.37507,39.86392 116.37483,39.86387 116.35259,39.86140 116.33799,39.86000
+g|9|1267|1552|~|-||poly:116.34109,39.87997 116.34066,39.88006 116.34031,39.88030 116.34008,39.88065 116.34000,39.88109 116.34000,39.89785 116.34002,39.89810 116.34013,39.89840 116.34033,39.89866 116.34059,39.89886 116.34090,39.89896 116.34115,39.89898 116.36892,39.89850 116.37683,39.89762 116.37703,39.89756 116.37730,39.89740 116.37745,39.89725 116.37761,39.89698 116.37770,39.89657 116.37766,39.89624 116.37323,39.87986 116.37304,39.87946 116.37264,39.87914 116.37234,39.87904 116.37211,39.87903
+g|9|1267|1370||-||poly:116.34830,39.97420 116.37250,39.97430 116.40000,39.97430 116.42640,39.97420 116.42700,39.95850 116.42730,39.94100 116.42720,39.93850 116.42820,39.92370 116.42920,39.90630 116.41100,39.90630 116.39130,39.90610 116.36800,39.90580 116.35070,39.90560 116.35040,39.92420 116.34980,39.93650 116.34900,39.94500 116.34830,39.96000
+g|9|1371|1418||-||poly:116.42920,39.90630 116.41100,39.90630 116.39130,39.90610 116.36800,39.90580 116.35070,39.90560 116.35040,39.92420 116.34980,39.93650 116.34940,39.94000 116.34940,39.94180 116.36070,39.94590 116.36620,39.94720 116.37350,39.94790 116.37600,39.94750 116.39760,39.94770 116.42740,39.94770 116.42730,39.94100 116.42720,39.93850 116.42820,39.92370
+g|9|1419|||-||poly:116.42910,39.90000 116.41470,39.89970 116.39690,39.89960 116.39160,39.89940 116.36970,39.89880 116.35400,39.89840 116.35080,39.90080 116.35040,39.92420 116.34980,39.93650 116.34940,39.94000 116.34940,39.94180 116.36070,39.94590 116.36620,39.94720 116.37350,39.94790 116.37600,39.94750 116.39760,39.94770 116.42740,39.94770 116.42730,39.94100 116.42720,39.93850 116.42820,39.92370 116.42940,39.90270
+g|9|1420|1552|~|-||poly:116.38386,39.89834 116.38396,39.89869 116.38423,39.89904 116.38461,39.89926 116.38497,39.89931 116.41069,39.89959 116.41113,39.89951 116.41148,39.89929 116.41173,39.89895 116.41183,39.89854 116.41109,39.89318 116.41092,39.89280 116.41078,39.89264 116.41052,39.89246 116.41019,39.89235 116.39211,39.88904 116.39169,39.88912 116.38384,39.89217 116.38363,39.89228 116.38339,39.89248 116.38318,39.89285 116.38312,39.89326
+g|9|1553|||-||poly:116.42910,39.89970 116.43120,39.89870 116.43600,39.89750 116.43660,39.89170 116.43870,39.87760 116.43710,39.87410 116.43630,39.87120 116.41680,39.87180 116.40280,39.87160 116.39310,39.87110 116.38160,39.87060 116.34550,39.86800 116.34520,39.86930 116.34460,39.87390 116.34410,39.88180 116.34420,39.89170 116.34390,39.89820 116.34800,39.89850 116.35080,39.89950 116.35400,39.89840 116.36970,39.89880 116.39160,39.89940 116.39690,39.89960 116.41470,39.89970
+g|9|1952|1979|~|-||poly:116.29984,39.99389 116.29999,39.99432 116.30027,39.99463 116.30066,39.99482 116.30111,39.99484 116.39000,39.98199 116.44957,39.96016 116.44986,39.96000 116.45008,39.95978 116.45021,39.95959 116.46995,39.92005 116.46998,39.91968 116.46802,39.88049 116.46796,39.88014 116.46780,39.87985 116.44030,39.85527 116.44002,39.85508 116.43973,39.85499 116.37000,39.85001 116.31061,39.85792 116.31038,39.85797 116.31009,39.85812 116.30986,39.85835 116.30973,39.85856 116.29212,39.89475 116.29201,39.89515 116.29202,39.94012
+g|9|1980|||-||built:beijing_today,30
+# Water
+h|0|1179|1419||Taiye Lake|Taiye-See|basin:北海
+h|9|1179|1419||-||basin:中海
+h|0|1420|||Beihai (North Lake)|Beihai (Nordsee)|basin:北海
+h|1|1420|||Zhonghai (Middle Lake)|Zhonghai (Mittlerer See)|basin:中海
+h|1|1420|||Nanhai (South Lake)|Nanhai (Südsee)|basin:南海
+h|1|938|||Qianhai (Front Lake)|Qianhai (Vorderer See)|basin:前海
+h|1|938|||Houhai (Rear Lake)|Houhai (Hinterer See)|basin:什刹后海
+h|1|938|||Xihai (Jishuitan)||basin:西海
+h|1|1420|||Moat of the Forbidden City|Wassergraben der Verbotenen Stadt|basin:筒子河
+h|1|1293|||Tonghui Canal|Tonghui-Kanal|basin:通惠河
+h|1|1293|1955||Jade River|Jadefluss|basin:玉河
+h|2|1420|1925||Daming Canal|Daming-Graben|basin:大明濠
+h|1|1553|||Moat of the Outer City|Graben der Äußeren Stadt|basin:南护城河
+h|1|1267|1370||Moat of Dadu|Graben von Dadu|basin:土城沟
+h|9|1371|||-||basin:土城沟
+h|1|1420|||Moat|Stadtgraben|basin:护城河
+h|9|1420|1970||-||basin:护城河（已盖板）
+h|2|1420|||Changpu River|Changpu-Fluss|basin:菖蒲河
+h|9|1420|||-||basin:金水河（已盖板）
+h|2|938|||Yuyuantan||basin:玉渊潭
+h|9|1153|1300|?|-||line:116.31100,39.89050 116.32500,39.89000 116.33800,39.88700 116.34200,39.88000 116.34800,39.87200 116.35260,39.86200 116.35260,39.86000
+# Streets. The lanes of today inside the walls largely keep the plan of 1267
+r|3|1267||~|-||net:116.42920,39.90630 116.41100,39.90630 116.39130,39.90610 116.36800,39.90580 116.35070,39.90560 116.35040,39.92420 116.34980,39.93650 116.34940,39.94000 116.34940,39.94180 116.36070,39.94590 116.36620,39.94720 116.37350,39.94790 116.37600,39.94750 116.39760,39.94770 116.42740,39.94770 116.42730,39.94100 116.42720,39.93850 116.42820,39.92370!景山前街;文津街;府右街;北河沿大街;南河沿大街;东二环;西二环;北二环;南二环;平安里西大街;金融大街;金宝街;建国门内大街;复兴门内大街;祈年大街;菜市口大街;两广路;广安门内大街辅路;广渠门内大街辅路;永定门内大街辅路;菜市口大街辅路;太平桥大街;北京站街;北京站东街;北京站西街;闹市口大街;德胜门西大街;德胜门东大街;安定门东大街;安定门西大街;宣武门西大街;宣武门东大街;前门西大街;前门东大街;崇文门东大街;崇文门西大街;朝阳门南大街;朝阳门北大街;东直门南大街;东直门北大街;建国门北大街;建国门南大街;阜成门北大街;阜成门南大街;复兴门北大街;复兴门南大街;西直门南大街;西直门北大街;武定侯街;广场东侧路;广场西侧路;人民大会堂西路;五四大街;永定门西滨河路;永定门东滨河路;右安门东滨河路;右安门西滨河路;左安门西滨河路;左安门东滨河路;广安门南滨河路;广安门北滨河路;广渠门南滨河路;广渠门北滨河路;天坛东路;体育馆路;光明路;龙潭路;龙潭东路;幸福大街;白纸坊东街;北京南站路;永定门东街;永定门西街;玉蜓桥;陶然亭路;太平街
+r|3|1419||~|-||net:116.42910,39.90000 116.41470,39.89970 116.39690,39.89960 116.39160,39.89940 116.36970,39.89880 116.35400,39.89840 116.35070,39.90560 116.36800,39.90580 116.39130,39.90610 116.41100,39.90630 116.42920,39.90630!景山前街;文津街;府右街;北河沿大街;南河沿大街;东二环;西二环;北二环;南二环;平安里西大街;金融大街;金宝街;建国门内大街;复兴门内大街;祈年大街;菜市口大街;两广路;广安门内大街辅路;广渠门内大街辅路;永定门内大街辅路;菜市口大街辅路;太平桥大街;北京站街;北京站东街;北京站西街;闹市口大街;德胜门西大街;德胜门东大街;安定门东大街;安定门西大街;宣武门西大街;宣武门东大街;前门西大街;前门东大街;崇文门东大街;崇文门西大街;朝阳门南大街;朝阳门北大街;东直门南大街;东直门北大街;建国门北大街;建国门南大街;阜成门北大街;阜成门南大街;复兴门北大街;复兴门南大街;西直门南大街;西直门北大街;武定侯街;广场东侧路;广场西侧路;人民大会堂西路;五四大街;永定门西滨河路;永定门东滨河路;右安门东滨河路;右安门西滨河路;左安门西滨河路;左安门东滨河路;广安门南滨河路;广安门北滨河路;广渠门南滨河路;广渠门北滨河路;天坛东路;体育馆路;光明路;龙潭路;龙潭东路;幸福大街;白纸坊东街;北京南站路;永定门东街;永定门西街;玉蜓桥;陶然亭路;太平街
+r|3|1553||~|-||net:116.34410,39.89820 116.36970,39.89860 116.41470,39.89950 116.43500,39.89750 116.43660,39.88900 116.41200,39.88900 116.39900,39.88900 116.38500,39.88200 116.37200,39.87600 116.34410,39.87800!景山前街;文津街;府右街;北河沿大街;南河沿大街;东二环;西二环;北二环;南二环;平安里西大街;金融大街;金宝街;建国门内大街;复兴门内大街;祈年大街;菜市口大街;两广路;广安门内大街辅路;广渠门内大街辅路;永定门内大街辅路;菜市口大街辅路;太平桥大街;北京站街;北京站东街;北京站西街;闹市口大街;德胜门西大街;德胜门东大街;安定门东大街;安定门西大街;宣武门西大街;宣武门东大街;前门西大街;前门东大街;崇文门东大街;崇文门西大街;朝阳门南大街;朝阳门北大街;东直门南大街;东直门北大街;建国门北大街;建国门南大街;阜成门北大街;阜成门南大街;复兴门北大街;复兴门南大街;西直门南大街;西直门北大街;武定侯街;广场东侧路;广场西侧路;人民大会堂西路;五四大街;永定门西滨河路;永定门东滨河路;右安门东滨河路;右安门西滨河路;左安门西滨河路;左安门东滨河路;广安门南滨河路;广安门北滨河路;广渠门南滨河路;广渠门北滨河路;天坛东路;体育馆路;光明路;龙潭路;龙潭东路;幸福大街;白纸坊东街;北京南站路;永定门东街;永定门西街;玉蜓桥;陶然亭路;太平街
+r|2|1955|||-||net:main
+r|1|1267|||East Drum Tower Street|Östliche Trommelturmstraße|road:鼓楼东大街
+r|1|1267|||West Drum Tower Street|Westliche Trommelturmstraße|road:鼓楼西大街
+r|1|1267|||Di’anmen Outer Street|Äußere Di’anmen-Straße|road:地安门外大街
+r|1|1267|||Dongsi North Street|Nördliche Dongsi-Straße|road:东四北大街
+r|1|1267|||Dongsi South Street|Südliche Dongsi-Straße|road:东四南大街
+r|1|1267|||Dongdan North Street|Nördliche Dongdan-Straße|road:东单北大街
+r|1|1267|||Xisi North Street|Nördliche Xisi-Straße|road:西四北大街
+r|1|1267|||Xisi South Street|Südliche Xisi-Straße|road:西四南大街
+r|1|1267|||Xidan North Street|Nördliche Xidan-Straße|road:西单北大街
+r|1|1267|||Xinjiekou South Street|Südliche Xinjiekou-Straße|road:新街口南大街
+r|1|1267|||Xinjiekou North Street|Nördliche Xinjiekou-Straße|road:新街口北大街
+r|1|1267|||Chaoyangmen Inner Street|Innere Chaoyangmen-Straße|road:朝阳门内大街
+r|1|1267|||Fuchengmen Inner Street|Innere Fuchengmen-Straße|road:阜成门内大街
+r|1|1267|||Dongzhimen Inner Street|Innere Dongzhimen-Straße|road:东直门内大街
+r|1|1267|||Xizhimen Inner Street|Innere Xizhimen-Straße|road:西直门内大街
+r|1|1267|||Andingmen Inner Street|Innere Andingmen-Straße|road:安定门内大街
+r|1|1267|||Jiaodaokou South Street|Südliche Jiaodaokou-Straße|road:交道口南大街
+r|2|1267|||Nanluoguxiang||road:南锣鼓巷
+r|2|1267|||Guozijian Street|Guozijian-Straße|road:国子监街
+r|2|1267|||Yandai Xiejie||road:烟袋斜街
+r|1|1420|||Wangfujing Street|Wangfujing-Straße|road:王府井大街
+r|1|1420|||Dongjiaominxiang (Legation Street)|Dongjiaominxiang (Gesandtschaftsstraße)|road:东交民巷
+r|1|1420|||Xijiaominxiang||road:西交民巷
+r|1|1420|||Chongwenmen Inner Street|Innere Chongwenmen-Straße|road:崇文门内大街
+r|1|1420|||Xuanwumen Inner Street|Innere Xuanwumen-Straße|road:宣武门内大街
+r|1|1420|||Qianmen Street|Qianmen-Straße|road:前门大街
+r|1|1420|||Deshengmen Inner Street|Innere Deshengmen-Straße|road:德胜门内大街
+r|0|1420|||East Chang’an Avenue|Östliche Chang’an-Allee|road:东长安街
+r|0|1420|||West Chang’an Avenue|Westliche Chang’an-Allee|road:西长安街
+r|2|1420|||Dashilan||road:大栅栏街
+r|2|1420|||Liulichang||road:琉璃厂东街
+r|2|1420|||Ox Street (Niujie)|Rindergasse (Niujie)|road:牛街
+r|1|1553|||Chongwenmen Outer Street|Äußere Chongwenmen-Straße|road:崇文门外大街
+r|1|1553|||Xuanwumen Outer Street|Äußere Xuanwumen-Straße|road:宣武门外大街
+r|1|1553|||Guang’anmen Inner Street|Innere Guang’anmen-Straße|road:广安门内大街
+r|1|1553|||Luomashi Street|Luomashi-Straße|road:骡马市大街
+r|1|1553|||Tianqiao South Street|Südliche Tianqiao-Straße|road:天桥南大街
+r|1|1553|||Yongdingmen Inner Street|Innere Yongdingmen-Straße|road:永定门内大街
+# Railways
+e|2|1901|1958|~|-||line:116.46400,39.90100 116.43660,39.90050 116.43000,39.89920 116.41470,39.89890 116.39550,39.89880
+e|2|1901|1958|~|-||line:116.32500,39.89600 116.34400,39.89930 116.35100,39.89920 116.36970,39.89800 116.38800,39.89860
+e|3|1959|||-||net:rail
+# Walls. Those of the Liao and Jin are known only in part
+w|0|938|1152|?|Walls of Liao Nanjing|Mauern der Liao-Stadt Nanjing|line:116.34050,39.87850 116.34000,39.89930 116.36550,39.89850 116.36550,39.87800 116.34050,39.87850
+w|0|1153|1370|?|Walls of Zhongdu|Mauern von Zhongdu|line:116.30950,39.85750 116.31200,39.87900 116.31700,39.90170 116.34300,39.90100 116.37000,39.89850 116.37350,39.88000 116.37600,39.86400 116.35260,39.86140 116.33800,39.86000 116.30950,39.85750
+w|1|1371|||Fenghuangzui, remains of Zhongdu’s wall|Fenghuangzui, Reste der Mauer von Zhongdu|line:116.30950,39.85770 116.31250,39.85790
+w|0|1267|1370|~|Walls of Dadu (rammed earth)|Mauern von Dadu (Stampflehm)|line:116.34830,39.97420 116.37250,39.97430 116.40000,39.97430 116.42640,39.97420 116.42700,39.95850 116.42730,39.94100 116.42720,39.93850 116.42820,39.92370 116.42920,39.90630 116.41100,39.90630 116.39130,39.90610 116.36800,39.90580 116.35070,39.90560 116.35040,39.92420 116.34980,39.93650 116.34900,39.94500 116.34830,39.96000 116.34830,39.97420
+w|1|1371||~|Earth wall of Dadu|Erdwall von Dadu|line:116.34900,39.95000 116.34830,39.96000 116.34830,39.97420 116.37250,39.97430 116.40000,39.97430 116.42640,39.97420
+w|0|1371|1418|~|City wall of Beiping|Stadtmauer von Beiping|line:116.42920,39.90630 116.41100,39.90630 116.39130,39.90610 116.36800,39.90580 116.35070,39.90560 116.35040,39.92420 116.34980,39.93650 116.34940,39.94000 116.34940,39.94180 116.36070,39.94590 116.36620,39.94720 116.37350,39.94790 116.37600,39.94750 116.39760,39.94770 116.42740,39.94770 116.42730,39.94100 116.42720,39.93850 116.42820,39.92370 116.42920,39.90630
+w|0|1419|1968||Inner City wall|Mauer der Inneren Stadt|line:116.42910,39.90000 116.41470,39.89970 116.39690,39.89960 116.39160,39.89940 116.36970,39.89880 116.35400,39.89840 116.35080,39.90080 116.35040,39.92420 116.34980,39.93650 116.34940,39.94000 116.34940,39.94180 116.36070,39.94590 116.36620,39.94720 116.37350,39.94790 116.37600,39.94750 116.39760,39.94770 116.42740,39.94770 116.42730,39.94100 116.42720,39.93850 116.42820,39.92370 116.42940,39.90270 116.42910,39.90000
+w|1|1969|||Remains of the Ming wall|Reste der Ming-Mauer|line:116.42910,39.90000 116.41800,39.89980
+w|0|1553|1957||Outer City wall|Mauer der Äußeren Stadt|line:116.42910,39.89970 116.43120,39.89870 116.43600,39.89750 116.43660,39.89170 116.43870,39.87760 116.43710,39.87410 116.43630,39.87120 116.41680,39.87180 116.40280,39.87160 116.39310,39.87110 116.38160,39.87060 116.34550,39.86800 116.34520,39.86930 116.34460,39.87390 116.34410,39.88180 116.34420,39.89170 116.34390,39.89820 116.34800,39.89850 116.35080,39.89950
+w|1|1420|1923|~|Imperial City wall|Mauer der Kaiserstadt|line:116.37070,39.91320 116.37500,39.91320 116.37500,39.90580 116.38620,39.90600 116.38620,39.90750 116.39130,39.90750 116.40090,39.90740 116.40050,39.91900 116.40010,39.93200 116.39050,39.93220 116.37100,39.93180 116.37150,39.92300 116.37070,39.91320
+w|1|1924|||Imperial City wall|Mauer der Kaiserstadt|line:116.37500,39.90580 116.38620,39.90600 116.38620,39.90750 116.39130,39.90750 116.40050,39.90740
+w|1|1901|1946|~|Wall of the Legation Quarter|Mauer des Gesandtschaftsviertels|line:116.39500,39.89980 116.39500,39.90350 116.39850,39.90350 116.39850,39.90650 116.41030,39.90660 116.41100,39.89980
+w|1|1267|1370|?|Palace city of Dadu|Palaststadt von Dadu|poly:116.38650,39.91420 116.39500,39.91410 116.39530,39.92320 116.38630,39.92330
+w|0|1420||~|-||poly:116.38655,39.91215 116.39545,39.91230 116.39505,39.92105 116.38615,39.92090
+w|1|1153|1215|?|Jin imperial palace|Kaiserpalast der Jin|poly:116.33850,39.87600 116.33850,39.88500 116.34750,39.88500 116.34750,39.87600
+# Gates. Yuan names first, then those of the Ming from about 1436
+f|1|1267|1370|~|Lizheng Gate|Lizheng-Tor|rect:116.39130,39.90620,45,22,90
+f|1|1267|1370|~|Wenming Gate|Wenming-Tor|rect:116.41100,39.90630,45,22,90
+f|1|1267|1370|~|Shuncheng Gate|Shuncheng-Tor|rect:116.36800,39.90580,45,22,90
+f|1|1267|1435|~|Pingze Gate|Pingze-Tor|rect:116.35040,39.92350,45,22,0
+f|1|1436|1965|~|Fuchengmen||rect:116.35040,39.92350,50,25,0
+f|1|1267|1435|~|Heyi Gate|Heyi-Tor|rect:116.34950,39.94000,45,22,0
+f|1|1436|1969|~|Xizhimen||rect:116.34950,39.94000,50,25,0
+f|1|1267|1435|~|Chongren Gate|Chongren-Tor|rect:116.42730,39.94050,45,22,0
+f|1|1436|1965|~|Dongzhimen||rect:116.42730,39.94050,50,25,0
+f|1|1267|1435|~|Qihua Gate|Qihua-Tor|rect:116.42820,39.92400,45,22,0
+f|1|1436|1953|~|Chaoyangmen||rect:116.42820,39.92400,50,25,0
+f|1|1267|1370|~|Suqing Gate|Suqing-Tor|rect:116.34830,39.96000,45,22,0
+f|1|1267|1370|~|Guangxi Gate|Guangxi-Tor|rect:116.42700,39.95850,45,22,0
+f|1|1267|1370|~|Jiande Gate|Jiande-Tor|rect:116.37250,39.97430,45,22,90
+f|1|1267|1370|~|Anzhen Gate|Anzhen-Tor|rect:116.40050,39.97430,45,22,90
+f|1|1371|1920|~|Deshengmen||rect:116.37330,39.94790,50,25,90
+f|1|1371|1969|~|Andingmen||rect:116.40180,39.94770,50,25,90
+f|1|1419|1966|~|Chongwenmen||rect:116.41150,39.89970,50,25,90
+f|1|1419|1965|~|Xuanwumen||rect:116.36820,39.89880,50,25,90
+f|1|1553|1957|~|Yongdingmen||rect:116.39310,39.87110,38,18,90
+f|1|1553|1953|~|Zuo’anmen||rect:116.43350,39.87120,38,18,90
+f|1|1553|1958|~|You’anmen||rect:116.35800,39.86890,38,18,88
+f|1|1553|1957|~|Guang’anmen||rect:116.34410,39.88830,38,18,0
+f|1|1553|1953|~|Guangqumen||rect:116.43670,39.89200,38,18,0
+f|1|1553|1958|~|Dongbianmen||rect:116.43250,39.89840,38,18,100
+f|1|1553|1952|~|Xibianmen||rect:116.34600,39.89840,38,18,90
+f|0|1420|||Zhengyangmen (Front Gate)|Zhengyangmen (Vorderes Tor)|osm:正阳门@116.39162,39.89918
+f|2|1439|||Arrow tower of Zhengyangmen|Pfeilturm des Zhengyangmen|osm:正阳门箭楼@116.39166,39.89797
+f|1|1439|||Deshengmen arrow tower|Pfeilturm des Deshengmen|osm:德胜门箭楼@116.37331,39.94853
+f|1|1439|||South-east corner tower|Südostturm|osm:北京城东南角楼@116.42914,39.90011
+f|1|2004|||Yongdingmen (rebuilt)|Yongdingmen (Nachbau)|osm:永定门@116.39312,39.87106
+b|1|1420|||Tian’anmen (Gate of Heavenly Peace)|Tian’anmen (Tor des Himmlischen Friedens)|osm:天安门@116.39126,39.90734
+b|1|1420|||Duanmen||osm:端门@116.39118,39.90900
+b|1|1420|||Meridian Gate|Mittagstor|osm:午门@116.39101,39.91226
+b|1|1420|||Gate of Divine Might|Tor der Göttlichen Kraft|osm:神武门@116.39058,39.92092
+b|2|1420|||East Glorious Gate|Östliches Blumentor|osm:东华门@116.39519,39.91371
+b|2|1420|||West Glorious Gate|Westliches Blumentor|osm:西华门@116.38671,39.91343
+b|2|1420|||Gate of Supreme Harmony|Tor der Höchsten Harmonie|osm:太和门@116.39089,39.91396
+b|1|1420|||Hall of Supreme Harmony|Halle der Höchsten Harmonie|osm:太和殿@116.39081,39.91590
+b|2|1420|||Hall of Central Harmony|Halle der Mittleren Harmonie|osm:中和殿@116.39079,39.91648
+b|2|1420|||Hall of Preserving Harmony|Halle der Wahrung der Harmonie|osm:保和殿@116.39077,39.91700
+b|1|1420|||Palace of Heavenly Purity|Palast der Himmlischen Reinheit|osm:乾清宫@116.39067,39.91875
+b|2|1420|||Palace of Earthly Tranquillity|Palast der Irdischen Ruhe|osm:坤宁宫@116.39064,39.91937
+b|3|1420|||Hall of Military Prowess|Halle der Militärischen Tapferkeit|osm:武英殿@116.38833,39.91415
+b|3|1420|||Hall of Literary Glory|Halle der Literarischen Blüte|osm:文华殿@116.39307,39.91428
+b|2|1537|||Hall of Mental Cultivation|Halle der Pflege des Herzens|osm:养心殿@116.38942,39.91836
+o|0|1420|||Jingshan (Coal Hill)|Jingshan (Kohlehügel)|osm:景山公园@116.39039,39.92443
+x|2|1750|||Wanchun Pavilion|Wanchun-Pavillon|osm:万春亭@116.3905,39.9235
+t|2|1749|||Shouhuang Hall|Shouhuang-Halle|osm:寿皇殿@116.39033,39.92652
+o|9|1420|||-||osm:中山公园@116.38797,39.90910
+t|1|1651|||White Dagoba in Beihai|Weiße Dagoba im Beihai|osm:白塔@116.3830,39.9244
+x|0|1420|||Bell Tower|Glockenturm|osm:钟楼@116.3896,39.9410
+x|0|1420|||Drum Tower|Trommelturm|osm:鼓楼@116.3897,39.9393
+o|0|1950|||-||osm:天坛公园@116.40442,39.88045
+t|0|1420|||Hall of Prayer for Good Harvests|Halle der Ernteopfer|osm:祈年殿@116.40662,39.88225
+t|1|1530|||Imperial Vault of Heaven|Halle des Himmelsgewölbes|osm:皇穹宇@116.40692,39.87714
+o|0|1530|||Altar of Earth|Erdaltar|osm:地坛公园@116.40901,39.95254
+o|0|1530|||Altar of the Sun|Sonnenaltar|osm:日坛公园@116.43737,39.91424
+o|0|1530|||Altar of the Moon|Mondaltar|osm:月坛公园@116.34596,39.91514
+t|0|1420|||Altar of Agriculture|Altar des Ackerbaus|osm:太岁殿@116.38618,39.87688
+t|1|1530|||Temple of Past Emperors|Tempel der Früheren Kaiser|osm:历代帝王庙@116.36120,39.92344
+t|1|1466|||Guangji Temple|Guangji-Tempel|osm:广济寺@116.36616,39.92355
+t|0|1120|||Tianning Temple Pagoda (Liao)|Pagode des Tianning-Tempels (Liao)|osm:天宁寺塔@116.33978,39.89374
+t|1|996|||Niujie Mosque (996 by tradition)|Niujie-Moschee (996 nach der Überlieferung)|osm:牛街礼拜寺邦克楼@116.35846,39.88443
+t|1|1302|||Temple of Confucius|Konfuziustempel|osm:大成殿@116.40831,39.94551
+x|1|1784|||Biyong Hall of the Imperial Academy|Biyong-Halle der Kaiserlichen Akademie|osm:辟雍@116.40701,39.94547
+t|1|1744|||Lama Temple|Lamatempel|osm:万福阁@116.41096,39.94734
+b|1|1534|||Imperial Archives|Kaiserliches Archiv|osm:皇史宬大殿@116.39767,39.90855
+t|1|1443|||Zhihua Temple|Zhihua-Tempel|osm:智化殿@116.42610,39.91632
+t|0|1904|||South Cathedral (building of 1904)|Südkathedrale (Bau von 1904)|osm:宣武门天主堂@116.36921,39.89951
+t|1|1904|||East Church (building of 1904)|Ostkirche (Bau von 1904)|osm:王府井天主堂@116.40591,39.91595
+t|1|1888|||North Church (Beitang)|Nordkirche (Beitang)|osm:西什库天主堂@116.37254,39.92391
+s|2|1712|||Zhengyici Theatre|Zhengyici-Theater|osm:正乙祠@116.37983,39.89730
+s|1|1807|||Huguang Guild Hall|Huguang-Gildenhaus|osm:北京湖广会馆@116.37766,39.88748
+t|1|1733|||Great Bell Temple|Tempel der Großen Glocke|osm:大钟寺古钟博物馆@116.33174,39.96802
+t|1|1473|||Five Pagoda Temple|Tempel der Fünf Pagoden|osm:金刚宝座塔@116.32421,39.94361
+o|1|1908|||Zoo||osm:北京动物园@116.33057,39.94056
+x|0|1906|||Zhengyangmen East Station (until 1959)|Ostbahnhof Zhengyangmen (bis 1959)|osm:中国铁道博物馆（正阳门展馆）@116.39415,39.89846
+x|1|1958|||Monument to the People’s Heroes|Denkmal der Volkshelden|osm:人民英雄纪念碑@116.39143,39.90319
+x|0|1959|||Great Hall of the People|Große Halle des Volkes|osm:人民大会堂@116.38733,39.90350
+x|0|1977|||Mausoleum of Mao Zedong|Mausoleum Mao Zedongs|osm:毛主席纪念堂@116.39154,39.90111
+x|0|1959|||National Museum|Nationalmuseum|osm:中国国家博物馆@116.39539,39.90372
+x|0|1959|||Beijing Station|Bahnhof Peking|osm:北京站@116.42104,39.90227
+x|1|1959|||Cultural Palace of Nationalities|Kulturpalast der Nationalitäten|osm:民族文化宫@116.36267,39.90682
+x|1|1959|||Military Museum|Militärmuseum|osm:中国人民革命军事博物馆
+x|1|1954|||Exhibition Centre (Soviet)|Ausstellungszentrum (sowjetisch)|osm:北京展览馆
+s|0|2007|||National Centre for the Performing Arts|Nationales Zentrum für Darstellende Künste|osm:国家大剧院@116.38355,39.90334
+x|0|2012|||CCTV Headquarters|CCTV-Zentrale|osm:中央电视台总部大楼@116.45796,39.91381
+s|0|2008|||National Stadium (Bird’s Nest)|Nationalstadion (Vogelnest)|osm:国家体育场@116.39028,39.99141
+# Areas whose surveyed buildings are drawn
+z|9|1420|||-||poly:116.38670,39.91230 116.39530,39.91240 116.39490,39.92090 116.38630,39.92080
+z|9|1420|||-||osm:天坛公园
+z|9|1420|||-||poly:116.39180,39.90780 116.39180,39.91180 116.39600,39.91180 116.39600,39.90780
+z|9|1694|||-||poly:116.40960,39.94400 116.40960,39.94900 116.41260,39.94900 116.41260,39.94400
+z|9|1306|||-||poly:116.40550,39.94360 116.40550,39.94680 116.40930,39.94680 116.40930,39.94360
+z|9|1777|||-||poly:116.37950,39.93450 116.37950,39.93780 116.38250,39.93780 116.38250,39.93450
+z|9|1420|||-||poly:116.38500,39.87580 116.38500,39.87780 116.38730,39.87780 116.38730,39.87580
+z|9|1279|||-||poly:116.35630,39.92300 116.35630,39.92520 116.35780,39.92520 116.35780,39.92300
+# Buildings placed by hand
+h|1|938||~|Lotus Pond|Lotusteich|oval:116.3092,39.8912,420,280,90
+o|9|1420|1949|~|-||poly:116.39660,39.87330 116.39640,39.88350 116.39750,39.88620 116.40000,39.88740 116.40700,39.88770 116.41350,39.88760 116.41580,39.88620 116.41680,39.88350 116.41700,39.87330
+t|0|1420|||Temple of Heaven|Himmelstempel|l:116.40660,39.88000
+b|0|1420|||Forbidden City|Verbotene Stadt|l:116.39080,39.91800
+t|1|1530|||Circular Mound Altar|Rundaltar des Himmels|circle:116.40690,39.87560,55
+t|1|1420||~|Imperial Ancestral Temple|Kaiserlicher Ahnentempel|court:116.39370,39.91000,250,200,358,32
+t|1|1420||~|Altar of Land and Grain|Altar der Erde und des Korns|rect:116.38860,39.91030,60,60,358
+b|2|1694|1743||Residence of Prince Yinzhen|Residenz des Prinzen Yinzhen|l:116.41110,39.94650
+t|0|1279|||White Dagoba of Miaoying Temple|Weiße Dagoba des Miaoying-Tempels|circle:116.3571,39.9243,31
+t|1|938||~|Fayuan Temple (Minzhong Temple, 645)|Fayuan-Tempel (Minzhong-Tempel, 645)|court:116.36370,39.88380,180,70,0,11
+t|1|938||~|White Cloud Temple|Tempel der Weißen Wolke|court:116.33870,39.89960,170,80,0,13
+t|1|1322||~|Dongyue Temple|Dongyue-Tempel|court:116.43780,39.92420,170,75,0,12
+t|2|1284||~|Huguo Temple|Huguo-Tempel|court:116.36900,39.93470,190,65,0,10
+t|2|1452|1976|~|Longfu Temple|Longfu-Tempel|court:116.40900,39.92540,200,70,0,11
+t|2|1343||~|Bailin Temple|Bailin-Tempel|court:116.41370,39.94550,150,70,0,11
+t|2|1376|||Temple of Wen Tianxiang|Tempel des Wen Tianxiang|l:116.40400,39.93430
+t|2|1447|||Dongsi Mosque|Dongsi-Moschee|l:116.41080,39.92190
+t|2|1723|||West Church|Westkirche|l:116.35970,39.93860
+x|0|1442||~|Observatory|Sternwarte|rect:116.42810,39.90610,40,40,0
+x|1|1415|1905|~|Examination Compound|Prüfungsgelände|court:116.42550,39.90950,300,230,0,37
+b|1|1777|||Prince Gong’s Mansion|Palast des Prinzen Gong|osm:恭王府@116.37995,39.93593
+t|2|1420||~|Palace of Abstinence|Palast des Fastens|court:116.40250,39.87970,150,150,0,24
+h|2|1153|1949|~|Yuzao Pond of the Jin palace|Yuzao-Teich des Jin-Palastes|osm:鱼藻池遗址
+b|1|1267|1370|?|Longfu Palace (Yuan)|Longfu-Palast (Yuan)|court:116.37550,39.91650,400,300,0,48
+b|1|1308|1370|?|Xingsheng Palace (Yuan)|Xingsheng-Palast (Yuan)|court:116.37500,39.92620,420,300,0,48
+b|1|1267|1370|?|Daming Hall (Yuan)|Daming-Halle (Yuan)|rect:116.39080,39.91700,60,36,90
+x|1|1272|1419|?|Drum Tower (Yuan)|Trommelturm (Yuan)|rect:116.38730,39.94020,45,35,90
+b|1|1153|1215|?|Da’an Hall (Jin)|Da’an-Halle (Jin)|rect:116.34310,39.87960,70,40,90
+x|1|1153|1215|~|Water gate of Zhongdu|Wassertor von Zhongdu|rect:116.35260,39.86140,44,8,0
+w|2|1420|1914|~|Thousand Step Corridor|Tausend-Schritte-Galerie|line:116.39050,39.90150 116.39040,39.90600 116.38600,39.90600 116.38600,39.90720
+w|9|1420|1914|~|-||line:116.39240,39.90150 116.39230,39.90600 116.39680,39.90600 116.39680,39.90720
+x|1|1420|1954|~|Great Ming Gate (from 1644 Great Qing Gate)|Tor der Großen Ming (ab 1644 Großen Qing)|rect:116.39150,39.90130,35,12,90
+x|1|1420|1954|~|Di’anmen||rect:116.39030,39.93220,38,14,90
+x|2|1420|1912|~|Dong’anmen||rect:116.40050,39.91460,38,14,0
+x|2|1420|1950|~|Xi’anmen||rect:116.37140,39.92350,38,14,0
+a|0|1420|1953||Dongsi (Four Eastern Arches)|Dongsi (Vier östliche Ehrenbögen)|l:116.41120,39.92420
+a|0|1420|1953||Xisi (Four Western Arches)|Xisi (Vier westliche Ehrenbögen)|l:116.36670,39.92380
+a|0|1651|1957||Tian’anmen Square|Platz am Tor des Himmlischen Friedens|poly:116.39060,39.90170 116.39045,39.90600 116.38650,39.90600 116.38650,39.90700 116.39650,39.90710 116.39650,39.90610 116.39225,39.90610 116.39235,39.90170
+a|0|1958|||Tian’anmen Square|Platz am Tor des Himmlischen Friedens|poly:116.38935,39.89990 116.38900,39.90680 116.39395,39.90695 116.39420,39.90000
+x|2|1644|1911||Caishikou execution ground|Richtplatz Caishikou|l:116.36870,39.88950
+x|2|1470|1899||Hanlin Academy|Hanlin-Akademie|l:116.40030,39.90540
+x|2|1861|1949||British Legation|Britische Gesandtschaft|l:116.39990,39.90430
+x|2|1903|1949||American Legation|Amerikanische Gesandtschaft|l:116.39520,39.90010
+x|2|1861|1949||French Legation|Französische Gesandtschaft|l:116.40450,39.90130
+x|2|1886|1941||Japanese Legation|Japanische Gesandtschaft|l:116.40210,39.90150
+x|2|1903|1943||Italian Legation|Italienische Gesandtschaft|l:116.40510,39.90500
+x|1|1918|||Red Building of Peking University|Rotes Gebäude der Peking-Universität|l:116.39850,39.92460
+x|1|1931|||National Library (old building)|Nationalbibliothek (alter Bau)|l:116.37910,39.92210
+x|1|1962|||National Art Museum|Nationales Kunstmuseum|l:116.40270,39.92380
+x|1|1921|||Peking Union Medical College||l:116.41050,39.91150
+x|1|2010|||China World Tower||l:116.45220,39.91090
+# Destroyed
+v|1|1900|1901|~|Burnt on 16 June 1900|Verbrannt am 16. Juni 1900|poly:116.38746,39.89500 116.38716,39.89510 116.38705,39.89524 116.38700,39.89540 116.38700,39.89795 116.38705,39.89811 116.38716,39.89824 116.38740,39.89835 116.39160,39.89885 116.39182,39.89883 116.39202,39.89867 116.39210,39.89851 116.39287,39.89552 116.39285,39.89530 116.39270,39.89510 116.39241,39.89500
+t|0|1605|1903||South Church (Nantang)|Südkirche (Nantang)|l:116.36920,39.89950
+t|1|1655|1903||East Church (Dongtang)|Ostkirche (Dongtang)|l:116.40590,39.91590
+# Districts
+j|0|938|1152||Nanjing (Youzhou), southern capital of the Liao|Nanjing (Youzhou), Südliche Hauptstadt der Liao|l:116.35300,39.89000
+j|0|1153|1215||Zhongdu, capital of the Jin|Zhongdu, Hauptstadt der Jin|l:116.35300,39.89100
+j|0|1216|1552||Old city (Zhongdu)|Alte Stadt (Zhongdu)|l:116.35400,39.88900
+j|0|1267|1370||Dadu, capital of the Yuan|Dadu, Hauptstadt der Yuan|l:116.40800,39.95600
+j|0|1420|1911||Imperial City|Kaiserstadt|l:116.38000,39.92900
+j|0|1553|||Inner City|Innere Stadt|l:116.41800,39.93100
+j|0|1553|||Outer City|Äußere Stadt|l:116.38000,39.88450
+j|1|1861|1949||Legation Quarter|Gesandtschaftsviertel|l:116.40250,39.90320
+j|1|1912|1955||Tianqiao, entertainment quarter|Tianqiao, Vergnügungsviertel|l:116.39250,39.88300
+j|1|1949|||Zhongnanhai||l:116.37550,39.91100
+j|1|2008|||Olympic Green|Olympiapark|l:116.38500,39.98800
+j|1|1993|||Central Business District|Geschäftszentrum (CBD)|l:116.45500,39.90900
