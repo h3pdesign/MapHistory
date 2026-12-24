@@ -11,7 +11,7 @@ EdirneUcSerefeli 26.5538 41.678 Edirne · Üç Şerefeli Mosque~Edirne · Üç-�
 KrujeO 19.793 41.508 Krujë
 RumeliHisari 29.0561 41.0848 Rumeli Hisarı · Bosporus
 SmederevoO 20.93 44.669 Smederevo
-BosniaO 17.47 44.34 Bosnia · Jajce~Bosnien · Jajce
+BosniaO 17.27 44.34 Bosnia · Jajce~Bosnien · Jajce
 MytileneO 26.556 39.107 Lesbos · Mytilene~Lesbos · Mytilene
 NegroponteO 23.59 38.463 Negroponte · Chalkis
 Otlukbeli 39.99 39.98 Otlukbeli

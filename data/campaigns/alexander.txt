@@ -14,7 +14,7 @@ side R | #7d1f1f | Romans | Römer
 P a -550 | Cyrus takes Ecbatana | Kyros nimmt Ekbatana | 550 BCE | 550 v. Chr. | Pasargadae 53.179,30.194; Gabae 51.67,32.65; Ecbatana 48.516,34.798
 P a -547 | Campaign against Croesus | Feldzug gegen Kroisos | about 547 BCE | um 547 v. Chr. | Ecbatana 48.516,34.798; Arbela 44.009,36.191; Nisibis 41.215,37.07; Melitene 38.36,38.38; Pteria 34.6,40; Gordion 31.995,39.655; Sardis 28.04,38.488
 P a -545--540 | Conquest of the east | Eroberung des Ostens | between 545 and 540 BCE | zwischen 545 und 540 v. Chr. | Ecbatana 48.516,34.798; Rhagae 51.44,35.59; Hecatompylos 54.04,35.96; Merv 62.19,37.66; Maracanda 66.98,39.67; Cyropolis 69,39.92
-P a -539 | March on Babylon | Zug nach Babylon | autumn 539 BCE | Herbst 539 v. Chr. | Ecbatana 48.516,34.798; Bisitun 47.435,34.39; Opis 44.5,33.2; Sippar 44.25,33.06; Babylon 44.42,32.54
+P a -539 | March on Babylon | Zug nach Babylon | autumn 539 BCE | Herbst 539 v. Chr. | Ecbatana 48.516,34.798; Bisitun 47.435,34.39; Opis 44.701,33.184; Sippar 44.25,33.06; Babylon 44.42,32.54
 P a -530 | Last campaign, against the Massagetae | Letzter Feldzug gegen die Massageten | 530 BCE | 530 v. Chr. | Pasargadae 53.179,30.194; Ecbatana 48.516,34.798; Rhagae 51.44,35.59; Merv 62.19,37.66; - 63.2,40.5
 
 = cambyses | -526--510 | 46,35,3 | Cambyses and Darius | Kambyses und Dareios
@@ -35,7 +35,7 @@ G s -479 | Greek fleet to Mycale | Griechische Flotte nach Mykale | 479 BCE | 47
 
 = tenthousand | -401--399 | 38,37,6 | March of the Ten Thousand | Zug der Zehntausend
 G a -401 | Cyrus the Younger marches inland | Kyros der Jüngere zieht ins Landesinnere | spring to September 401 BCE | Frühjahr bis September 401 v. Chr. | Sardis 28.04,38.488; Celaenae 30.165,38.07; Iconium 32.49,37.87; Tarsus 34.892,36.916; Issus 36.19,36.84; Thapsacus 38,36.8; - 40.6,34.9; Cunaxa 44,33.3
-G r -401--400 | Retreat to the Black Sea | Rückzug zum Schwarzen Meer | September 401 – spring 400 BCE | September 401 – Frühjahr 400 v. Chr. | Cunaxa 44,33.3; Opis 44.5,33.2; Greater Zab 43.35,36; - 42.5,37.4; - 41.8,38.7; - 41,39.9; Trapezus 39.72,41.005
+G r -401--400 | Retreat to the Black Sea | Rückzug zum Schwarzen Meer | September 401 – spring 400 BCE | September 401 – Frühjahr 400 v. Chr. | Cunaxa 44,33.3; Opis 44.701,33.184; Greater Zab 43.35,36; - 42.5,37.4; - 41.8,38.7; - 41,39.9; Trapezus 39.72,41.005
 G s -400--399 | Along the coast | Entlang der Küste | 400–399 BCE | 400–399 v. Chr. | Trapezus 39.72,41.005; Cerasus 38.387,40.917; Sinope 35.15,42.03; Heraclea 31.41,41.28; Chalcedon 29.03,40.985; Byzantium 28.984,41.012
 
 = west | -334--331 | 34,35,6.5 | Alexander: to Egypt and Babylon | Alexander: bis Ägypten und Babylon
@@ -43,7 +43,7 @@ M a -334--333 | Asia Minor | Kleinasien | spring 334 – summer 333 BCE | Frühj
 M a -333 | To Issus | Nach Issos | summer – November 333 BCE | Sommer – November 333 v. Chr. | Gordion 31.995,39.655; Ancyra 32.86,39.93; - 34.5,38.2; Tarsus 34.892,36.916; - 36.15,36.6; Issus 36.19,36.84
 P a -333 | Darius III marches to Issus | Dareios III. zieht nach Issos | autumn 333 BCE | Herbst 333 v. Chr. | Babylon 44.42,32.54; - 41,34.6; Thapsacus 38,36.8; - 36.7,36.9; Issus 36.19,36.84
 M a -333--331 | Phoenicia, Egypt and Siwa | Phönikien, Ägypten und Siwa | winter 333 – spring 331 BCE | Winter 333 – Frühjahr 331 v. Chr. | Issus 36.19,36.84; Byblus 35.646,34.12; Sidon 35.371,33.563; Tyre 35.195,33.27; Gaza 34.45,31.5; Pelusium 32.545,31.04; Memphis 31.25,29.85; Alexandria 29.91,31.2; Paraetonium 27.24,31.35; Siwa 25.54,29.2; Memphis 31.25,29.85
-M a -331 | To Gaugamela and Babylon | Nach Gaugamela und Babylon | spring – October 331 BCE | Frühjahr – Oktober 331 v. Chr. | Memphis 31.25,29.85; Pelusium 32.545,31.04; Gaza 34.45,31.5; Tyre 35.195,33.27; - 36.8,35; Thapsacus 38,36.8; Carrhae 39.03,36.86; Nisibis 41.215,37.07; - 42.6,36.9; Gaugamela 43.45,36.56; Arbela 44.009,36.191; Opis 44.5,33.2; Babylon 44.42,32.54
+M a -331 | To Gaugamela and Babylon | Nach Gaugamela und Babylon | spring – October 331 BCE | Frühjahr – Oktober 331 v. Chr. | Memphis 31.25,29.85; Pelusium 32.545,31.04; Gaza 34.45,31.5; Tyre 35.195,33.27; - 36.8,35; Thapsacus 38,36.8; Carrhae 39.03,36.86; Nisibis 41.215,37.07; - 42.6,36.9; Gaugamela 43.45,36.56; Arbela 44.009,36.191; Opis 44.701,33.184; Babylon 44.42,32.54
 
 = iran | -331--327 | 59,35,5 | Alexander: Iran and Central Asia | Alexander: Iran und Zentralasien
 M a -331--330 | To Persepolis | Nach Persepolis | November 331 – January 330 BCE | November 331 – Januar 330 v. Chr. | Babylon 44.42,32.54; Susa 48.248,32.19; Persian Gate 51.6,30.75; Persepolis 52.891,29.935
@@ -59,7 +59,7 @@ M s -326--325 | Down the Indus | Den Indus hinab | November 326 – July 325 BCE
 M a -325--324 | Through the Gedrosian desert | Durch die Gedrosische Wüste | August 325 – early 324 BCE | August 325 – Anfang 324 v. Chr. | Pattala 68.4,25.4; Rhambacia 66.3,26.2; - 64,25.9; Pura 60.7,27.2; - 57.7,28.2; Persepolis 52.891,29.935; Susa 48.248,32.19
 M a -325--324 | Craterus | Krateros | summer – December 325 BCE | Sommer – Dezember 325 v. Chr. | - 68.8,27.7; - 67.5,29.6; Alexandria in Arachosia 65.66,31.6; Drangiana 61.6,31.2; - 57.7,28.2
 M s -325--324 | Nearchus | Nearchos | September 325 – early 324 BCE | September 325 – Anfang 324 v. Chr. | Pattala 68.4,25.4; - 66.8,24.8; - 64,25; - 60.5,25.1; - 57.3,25.6; Harmozia 56.95,27.1; - 54,26.4; - 51,28.3; - 49.6,29.9; Susa 48.248,32.19
-M a -324--323 | Last journey to Babylon | Letzte Reise nach Babylon | 324–323 BCE | 324–323 v. Chr. | Susa 48.248,32.19; Opis 44.5,33.2; Bisitun 47.435,34.39; Ecbatana 48.516,34.798; Babylon 44.42,32.54
+M a -324--323 | Last journey to Babylon | Letzte Reise nach Babylon | 324–323 BCE | 324–323 v. Chr. | Susa 48.248,32.19; Opis 44.701,33.184; Bisitun 47.435,34.39; Ecbatana 48.516,34.798; Babylon 44.42,32.54
 
 = successors | -321--301 | 42,35,4.6 | Wars of the Successors | Diadochenkriege
 D a -321--320 | Perdiccas attacks Egypt | Perdikkas greift Ägypten an | about 320 BCE | um 320 v. Chr. | Tarsus 34.892,36.916; Damascus 36.305,33.511; Gaza 34.45,31.5; Pelusium 32.545,31.04; Memphis 31.25,29.85
