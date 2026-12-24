@@ -1,4 +1,4 @@
-"""Build the lands of the Habsburgs in nineteen stages from 1265 to 1914, and the towns of their map.
+"""Build the lands of the Habsburgs in twenty-one stages from 1265 to 1914, and the towns of their map.
 
 Usage: python3 scripts/habsburg.py SOURCES   (needs NumPy and Shapely 2.1, takes a few minutes; years of stages after SOURCES build only these)
 
@@ -40,7 +40,9 @@ stages = [(int(a), int(b), int(c), en, de) for a, b, c, en, de in (row.split('|'
 1680|1648|1698|After the Peace of Westphalia|Nach dem Westfälischen Frieden
 1700|1699|1700|Hungary won back|Ungarn zurückerobert
 1710|1701|1713|War of the Spanish Succession|Spanischer Erbfolgekrieg
-1725|1714|1739|The greatest extent in the west|Größte Ausdehnung im Westen
+1715|1714|1717|The Spanish inheritance|Das spanische Erbe
+1725|1718|1734|The greatest extent|Größte Ausdehnung
+1738|1735|1739|Naples and Sicily lost|Verlust von Neapel und Sizilien
 1760|1740|1771|Maria Theresa without Silesia|Maria Theresia ohne Schlesien
 1785|1772|1796|Galicia and Bukovina|Galizien und Bukowina
 1799|1797|1804|Venice for the Netherlands|Venedig statt der Niederlande
@@ -330,7 +332,7 @@ def early(states, year, crown):
         if year > 1737: take('Tuscany', 'Toskana', 4, (11.2, 43.4), box(9.6, 42.2, 12.4, 44.2))
     if year >= 1526:
         take('Bohemia', 'Böhmen', 2, (14.6, 49.75), crown['Kingdom of Bohemia'].buffer(.12) - austria - crown['Kingdom of Hungary'])
-        if year == 1725: take('', '', 4, (0, 0), danube)
+        if year in (1725, 1738): take('', '', 4, (0, 0), danube)
         take('Hungary', 'Ungarn', 3, (18.4, 48.1) if year < 1687 else (19.6, 47.2), crown['Kingdom of Hungary'].buffer(.12) - austria)
         if year >= 1772: take('Galicia', 'Galizien', 4, (23, 49.6), box(18.9, 47.2, 27.5, 54))
         if year >= 1797:
@@ -391,8 +393,9 @@ if __name__ == '__main__':
                 area = shape(f['geometry'])
                 if area.intersects(core): states.setdefault(year, {})[about['Name']] = solid(area) & window
     # Under its Polish kings Saxony is missing in the source.
-    states[1725]['Electorate of Saxony'] = states[1760].get('Electorate of Saxony', states[1680]['Electorate of Saxony'])
-    states[1725]['Polish-Lithuanian Commonwealth'] -= states[1725]['Electorate of Saxony'].buffer(.1)
+    for year in (1715, 1725, 1738):
+        states[year]['Electorate of Saxony'] = states[1760].get('Electorate of Saxony', states[1680]['Electorate of Saxony'])
+        states[year]['Polish-Lithuanian Commonwealth'] -= states[year]['Electorate of Saxony'].buffer(.1)
     if 'Electorate of Saxony' not in states[1760]:
         states[1760]['Electorate of Saxony'] = states[1725]['Electorate of Saxony']
         states[1760]['Polish-Lithuanian Commonwealth'] -= states[1760]['Electorate of Saxony'].buffer(.1)

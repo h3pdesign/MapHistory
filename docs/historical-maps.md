@@ -554,7 +554,7 @@ Each stage shows one year, given in `scripts/prussia.py`, and stands for the yea
 
 ## Habsburg Empire
 
-**1020–1918 · Habsburg Empire** appears by itself when you choose **Habsburg Empire**. It follows the family from its castle in the Aargau to the exile of the last emperor in 1922, with the Austrian and the Spanish line. The borders change with the last visible year in 19 stages. Colours tell the Austrian lands, the lands of the kings of Spain and the lands of the Bohemian and Hungarian crowns apart. The region adds 121 events, each with its source.
+**1020–1918 · Habsburg Empire** appears by itself when you choose **Habsburg Empire**. It follows the family from its castle in the Aargau to the exile of the last emperor in 1922, with the Austrian and the Spanish line. The borders change with the last visible year in 21 stages. Colours tell the Austrian lands, the lands of the kings of Spain and the lands of the Bohemian and Hungarian crowns apart. The region adds 121 events, each with its source.
 
 Arrows show wars and journeys of its own, from the Marchfeld in 1278 to Madeira in 1921, with the travels of Charles V, the wars against the Ottomans, the frigate Novara and Maximilian of Mexico. Others come from the maps of the Ottoman Empire, the Thirty Years’ War, Louis XIV, Prussia, the Seven Years’ War, the French Revolution, Napoleonic Europe, France, Russia and the First World War.
 
