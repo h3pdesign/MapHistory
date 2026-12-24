@@ -1,0 +1,110 @@
+# Places on the map of Denmark, read by scripts/denmark.py. Towns come from Viabundus.
+# kind rank first or first-last | longitude,latitude | English | German (left out if the same)
+# Kinds: f prehistoric find or settlement, g seat or market of the Iron Age and Viking Age,
+# c castle or fortress, m monastery, b cathedral. Rank 0 shows first. Places that remain have no last year.
+f 1 -11000 | 11.496,55.488 | Bromme
+f 0 -7000 | 11.232,55.49 | Mullerup
+f 0 -5000 | 12.565,55.855 | Vedbæk
+f 0 -5400 | 9.181,56.801 | Ertebølle
+f 1 -4500 | 9.834,55.384 | Tybrind Vig
+f 1 -4500 | 9.967,56.003 | Ringkloster
+f 1 -3800 | 10.573,56.304 | Barkær
+f 0 -3400 | 10.09,55.21 | Sarup
+f 1 -3300 | 8.8,56.99 | Hov flint mines | Feuersteingruben Hov
+f 1 -2800 | 15.011,55.027 | Rispebjerg
+f 0 -1400 | 11.572,55.887 | Trundholm, Sun Chariot | Trundholm, Sonnenwagen
+f 0 -1370 | 9.297,55.612 | Egtved
+f 0 -1350 | 9.992,56.201 | Borum Eshøj
+f 1 -1300 | 9.251,55.241 | Skrydstrup
+f 1 -1365 | 8.478,56.141 | Muldbjerg
+f 1 -900 | 12.239,55.754 | Veksø
+f 1 -1000 | 10.044,55.244 | Lusehøj
+f 0 -350 | 9.847,55.008 | Hjortspring
+f 1 -400 | 9.41,56.16 | Tollund
+f 1 -250 | 9.628,56.225 | Grauballe
+f 0 -300 | 9.568,56.78 | Borremose
+f 1 -100 | 9.55,56.82 | Gundestrup
+f 1 -50 | 8.421,56.0 | Dejbjerg
+f 1 1 | 9.852,56.049 | Alken Enge
+f 1 20 | 11.232,54.74 | Hoby
+f 0 200 | 9.93,56.05 | Illerup Ådal
+f 0 200 | 12.223,55.374 | Himlingøje
+f 1 200 | 10.289,55.451 | Vimose
+f 0 300 | 9.729,54.959 | Nydam
+f 0 400 | 8.813,54.959 | Gallehus, Golden Horns | Gallehus, Goldhörner
+g 0 200-600 | 10.70,55.15 | Gudme
+g 1 200-700 | 10.782,55.139 | Lundeborg
+g 0 100-1000 | 13.171,55.667 | Uppåkra
+g 0 -100-850 | 15.117,55.125 | Sorte Muld
+g 0 500-1050 | 11.969,55.617 | Lejre
+g 0 550-1050 | 11.28,55.57 | Tissø
+g 0 400-1050 | 9.91,57.078 | Lindholm Høje
+g 1 700-1050 | 9.888,57.028 | Bejsebakken
+g 0 804-1066 | 9.566,54.491 | Hedeby | Haithabu
+g 0 958 | 9.42,55.756 | Jelling
+g 1 726-1000 | 10.607,55.907 | Kanhave Canal | Kanhave-Kanal
+g 1 925 | 10.615,55.445 | Ladby
+g 1 970 | 9.591,56.421 | Mammen
+g 1 1000-1250 | 9.22,56.94 | Løgstør, Lendrup
+c 0 1268 | 9.474,55.492 | Koldinghus
+c 0 1160 | 12.58,55.676 | Copenhagen Castle | Schloss Kopenhagen
+c 0 1170 | 11.912,55.007 | Vordingborg Castle | Burg Vordingborg
+c 0 1170 | 10.787,55.313 | Nyborg Castle | Schloss Nyborg
+c 0 1290 | 14.755,55.271 | Hammershus
+c 1 1130 | 14.907,55.114 | Gamleborg
+c 0 1120-1658 | 8.756,55.33 | Riberhus
+c 1 1170 | 10.967,55.333 | Sprogø
+c 1 1170 | 11.086,55.68 | Kalundborg Castle | Burg Kalundborg
+c 1 1200 | 9.933,56.027 | Skanderborg Castle | Schloss Skanderborg
+c 1 1215 | 11.391,55.771 | Dragsholm
+c 1 1340 | 12.505,56.019 | Gurre
+c 1 1313-1500 | 10.467,56.275 | Kalø
+c 0 1313 | 9.418,56.451 | Borgvold
+c 0 1265 | 9.541,54.512 | Gottorf
+c 0 1411 | 9.425,54.793 | Duburg, Flensburg
+c 0 1200 | 9.783,54.907 | Sønderborg Castle | Schloss Sonderburg
+c 1 1411 | 9.41,55.04 | Brundlund
+c 1 1280 | 8.867,54.932 | Tønder Castle | Schloss Tondern
+c 0 1420-1574 | 12.619,56.04 | Krogen
+c 0 1574 | 12.623,56.038 | Kronborg
+c 0 1310 | 12.698,56.048 | Kärnan, Helsingborg
+c 0 1434 | 12.987,55.605 | Malmöhus
+c 0 1549 | 12.822,55.873 | Landskrona Citadel | Zitadelle Landskrona
+c 0 1285 | 12.24,57.105 | Varberg Fortress | Festung Varberg
+c 1 1499 | 14.231,55.501 | Glimmingehus
+c 0 1560 | 12.301,55.935 | Frederiksborg
+c 1 1606 | 12.577,55.686 | Rosenborg
+c 0 1539 | 9.925,57.048 | Aalborghus
+c 1 1722 | 12.396,55.982 | Fredensborg
+c 0 1554 | 10.49,55.18 | Egeskov
+c 1 1481 | 10.335,57.242 | Voergaard
+c 1 1490 | 10.35,56.44 | Gammel Estrup
+c 0 1650 | 9.757,55.567 | Fredericia Fortress | Festung Fredericia
+c 0 1684 | 15.19,55.32 | Christiansø
+c 0 1690 | 9.67,54.305 | Rendsburg Fortress | Festung Rendsburg
+c 0 1663 | 12.594,55.691 | Copenhagen Citadel | Kastell Kopenhagen
+c 1 1861-1864 | 9.757,54.907 | Dybbøl redoubts | Düppeler Schanzen
+m 0 1151-1559 | 12.38,56.05 | Esrum
+m 0 1144 | 13.23,56.09 | Herrevad
+m 0 1158-1573 | 9.213,56.869 | Vitskøl
+m 0 1162-1580 | 11.557,55.43 | Sorø
+m 0 1172-1560 | 9.749,56.052 | Øm
+m 0 1173-1548 | 8.95,55.057 | Løgum | Lügumkloster
+m 0 1160 | 11.79,55.445 | Ringsted
+m 0 1130 | 9.799,57.369 | Børglum
+m 1 1110-1547 | 8.32,56.77 | Vestervig
+m 0 1416-1621 | 11.50,54.774 | Maribo
+m 1 1446-1588 | 9.98,56.65 | Mariager
+m 0 1165-1580 | 11.36,55.39 | Antvorskov
+m 1 1200-1536 | 9.425,56.447 | Asmild
+m 0 1095-1536 | 10.389,55.396 | St Canute’s, Odense | St. Knud, Odense
+m 1 1192-1582 | 9.544,54.832 | Ryd | Rüde
+m 1 1261-1571 | 14.349,56.086 | Bäckaskog
+m 1 1135-1600 | 13.35,55.665 | Dalby
+b 0 948 | 8.76,55.328 | Ribe Cathedral | Dom zu Ribe
+b 0 948 | 9.569,54.515 | Schleswig Cathedral | Schleswiger Dom
+b 0 948 | 10.21,56.157 | Aarhus Cathedral | Dom zu Aarhus
+b 0 988 | 10.388,55.395 | Odense Cathedral | Dom zu Odense
+b 0 1022 | 12.08,55.643 | Roskilde Cathedral | Dom zu Roskilde
+b 0 1060 | 13.193,55.704 | Lund Cathedral | Dom zu Lund
+b 0 1060 | 9.41,56.45 | Viborg Cathedral | Dom zu Viborg
