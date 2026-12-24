@@ -77,7 +77,6 @@ a|1|1968|||Sergels torg||l:18.06444,59.33250
 s|1|1926|||Stockholm Concert Hall|Konserthuset|at:18.063179,59.335061,2881
 t|1|1642|||German Church|Tyska kyrkan|at:18.071693,59.324116,789
 n|1|1827|||Norra begravningsplatsen||at:18.020924,59.358612,608237
-o|1|1936|||Millesgården||at:18.121448,59.358637,4200
 o|1|1883|||Gröna Lund||l:18.09611,59.32306
 t|1|1892|||St. Eric's Cathedral|Domkirche St. Erich|at:18.072435,59.313557,1468
 t|1|1870|||Stockholm Synagogue|Große Synagoge Stockholm|at:18.073752,59.332047,3146
@@ -95,7 +94,7 @@ t|1|1695|||Katarina Church Stockholm|Katharinenkirche Stockholm|at:18.07813,59.3
 x|1|1907|||Thiel Gallery|Thielska galleriet|at:18.148731,59.322252,853
 s|1|1960|2015||Söderstadion||l:18.08194,59.29583
 b|1|1898|||Hallwyl Museum||at:18.0744,59.333252,850
-x|2|1974|||The House of Culture|Kulturhuset|at:18.065068,59.332045,3606
+x|1|1974|||The House of Culture|Kulturhuset|at:18.065068,59.332045,3606
 b|2|1700|||Tessin Palace|Tessinsches Palais|at:18.073188,59.325633,930
 x|2|1685|||South Town Hall (City Museum)|Südliches Rathaus (Stadtmuseum)|l:18.07056,59.31972
 x|2|1850|||Beckholmen||l:18.10000,59.32083
@@ -153,7 +152,7 @@ t|2|1930|||Philadelphia Church||at:18.034485,59.339378,1404
 x|2|1946|||Skanstullsbron||l:18.07917,59.30333
 a|2|1946|||Gullmarsplan||l:18.08111,59.29861
 t|2|1903|||Saint Matthews Church||at:18.042454,59.345341,908
-o|3|1885|||Vasaparken||at:18.041487,59.339676,53912
+o|2|1885|||Vasaparken||at:18.041487,59.339676,53912
 x|3|1647|||Admiralty House||at:18.081215,59.325659,432
 x|3|1946|||Strömbron||l:18.07310,59.32880
 o|3|1893|||Norra Bantorget||at:18.054364,59.335011,7420
@@ -218,3 +217,4 @@ t|3|1956|||Bethlehem Church||at:18.058546,59.342917,711
 t|3|1889|||St. George's Greek Orthodox Cathedral||at:18.062839,59.34606,570
 n|3|1906|||Stureparken||at:18.077328,59.342531,5302
 s|3|1906|||Östermalms IP||l:18.08360,59.34720
+x|3|1992|||Beckholmsbron||l:18.10206,59.32200

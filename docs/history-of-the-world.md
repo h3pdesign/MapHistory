@@ -38,6 +38,10 @@ More cities of Europe, from their beginnings to today:
 - **Warsaw** (from 1300, usual year 1770): the Old and New Town, the ramparts of 1621 and 1770, the Ghetto and its wall, and the destruction of 1943 and 1944. Rebuilt monuments keep the year of the first building, except the Royal Castle.
 - **Budapest** (from 1230, usual year 1900): Buda on its hill and walled Pest, their suburbs, the sieges of 1686 and 1945 and the flood of 1838. Before 430 the plan of Aquincum takes its place.
 - **Venice** (from 810, usual year 1500): the islands around Rialto and St Mark's, and the canals, alleys, churches and palaces of the later city. The canals are those of today, although many were filled in the 19th century.
+- **Florence** (from 30 BCE, usual year 1500): the Roman colony with its grid, the four rings of walls up to Arnolfo's of 1333, the old market and ghetto cleared from 1885, and the streets at the Ponte Vecchio blown up in 1944.
+- **Edinburgh** (from 1130, usual year 1830): the Old Town and Canongate, the Flodden and Telfer walls, the Nor' Loch, Leith and the New Town from 1767.
+- **Dublin** (from 841, usual year 1800): the Viking town at the black pool, the walled medieval town, the Georgian city and the Easter Rising. The Liffey has its shore of today; it was wider before the quays were built.
+- **Brussels** (from 1000, usual year 1700): the island in the Senne, both rings of walls, the bombardment of 1695 and the Senne until it was covered in 1870. The course of the Senne and the bastions are simplified.
 
 In these plans most dates of buildings come from Wikidata, checked by reading, and the outlines from OpenStreetMap. A building shows its outline of today from its first year on; before 1100, and for palaces and castles before 1500, it is drawn paler. Streets are those of today that lie in the built-up ground of the time. Its edge, the lines of vanished walls and the shape of bastions are drawn by hand and can be some 50 metres off, and the number of bastions is simplified. Buildings without a known year are left out.
 

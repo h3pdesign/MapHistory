@@ -83,6 +83,10 @@ CITIES = {
     'warsaw': [20.931, 52.189, 21.093, 52.287],
     'budapest': [18.968, 47.446, 19.128, 47.554],
     'venice': [12.286, 45.413, 12.388, 45.459],
+    'florence': [11.212, 43.744, 11.3, 43.798],
+    'edinburgh': [-3.273, 55.919, -3.113, 55.981],
+    'dublin': [-6.34, 53.315, -6.19, 53.377],
+    'brussels': [4.289, 50.811, 4.417, 50.883],
     'constantinople': ('ist', [28.90, 40.98, 29.01, 41.05]),
     'athens': ('ath', [23.615, 37.92, 23.75, 37.995]),
     'sparta': ('spa', [22.405, 37.03, 22.46, 37.095]),
@@ -290,8 +294,9 @@ class City:
         return affinity.affine_transform(shape, [1 / METRES / math.cos(math.radians(lat)), 0, 0, 1 / METRES, lon, lat])
 
     def part(self, text):
-        if ' - ' in text:
-            whole, *without = map(self.part, text.split(' - '))
+        # A name such as "Rue Neuve - Nieuwstraat" holds the same sign, but no colon follows its first word.
+        if len(parts := re.split(r' - (?=[a-z]+:)', text)) > 1:
+            whole, *without = map(self.part, parts)
             return whole.difference(unary_union(without))
         how, rest = text.split(':', 1)
         if how == 'l':
