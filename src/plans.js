@@ -1,5 +1,6 @@
 import {begin,free,read,shape,strength,tappable,vectors,write} from './vectorMap.js'
 import {language} from './i18n.js'
+import {ink as aqueduct} from './aqueducts.js'
 
 // Ground plans of ancient cities and sites, drawn over whichever historical map is in use. scripts/plans.py
 // builds them from data/plans. A city shows the state of the last visible year. The remains of the other sites
@@ -77,6 +78,8 @@ const fills={h:ink.water,i:ink.ground,o:'#8fae66',v:'#c4452e',a:'#e6cd8c',x:'#ad
 const order='gvhioareqxbtmsnpfw'
 // Screen pixels per degree from which names of each rank show, and from which plans show at all.
 const steps=[3500,9000,17000,34000],near=1400,few=8
+// Here the lines of water are aqueducts, drawn like those outside the city. Elsewhere they are rivers and canals.
+const aqueducts=new Set(['rome','constantinople','caesarea','split','aquincum','merida'])
 const serif='Georgia,"Times New Roman",serif',long=400
 const dated=(year,german)=>year<0?-year+(german?' v. Chr.':' BCE'):String(year)
 
@@ -160,7 +163,7 @@ export function plans(draw){
     const fill=(colour,opacity)=>{ctx.globalAlpha=solid*fade*opacity;ctx.fillStyle=colour;ctx.fill('evenodd')}
     // Metres on the screen, for streets and walls.
     const metre=size/111195,edge=Math.min(1,size/16000)
-    for(const {items,ruins,plain=[],year} of list){
+    for(const {items,ruins,plain=[],year,city} of list){
       let bare=true
       const remains=()=>{
         bare=false
@@ -200,6 +203,9 @@ export function plans(draw){
             const wide=Math.max(1,Math.min(14,[16,9,6,5][item.rank]*metre))
             if(certainty<2)stroke(ink.kerb,wide+1.4)
             stroke(certainty<2?ink.street:ink.kerb,wide)
+          }else if(kind==='q'&&aqueducts.has(city?.id)){
+            const wide=Math.max(1.4,Math.min(4,3*metre))
+            stroke(aqueduct.wall,wide+1.8);stroke(aqueduct.water,wide)
           }else if(kind==='q'||kind==='h')stroke(ink.water,Math.max(1.3,Math.min(5,4*metre)))
           else if(kind==='w'){stroke(ink.halo,Math.max(3,Math.min(9,6*metre)),.8);stroke(ink.wall,Math.max(1.6,Math.min(6,4*metre)))}
           else if(kind==='e')stroke(ink.rail,Math.max(.8,Math.min(2.6,2*metre)),.75)
