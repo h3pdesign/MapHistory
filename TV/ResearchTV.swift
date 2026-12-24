@@ -176,17 +176,13 @@ struct ResearchTV: View {
     var body: some View {
         Workspace(full:full) {
             VStack(alignment:.leading,spacing:14) {
-                HStack {
-                    VStack(alignment:.leading,spacing:4) {
-                        Text(tr("Site map","Fundkarte")).font(.system(size:36,weight:.bold))
-                        Text(tr("PhD project · Social Spaces and Structures","Promotionsprojekt · Soziale Räume und Strukturen")).font(.small).foregroundStyle(Color.quiet).lineLimit(1).minimumScaleFactor(0.7)
-                    }
-                    Spacer()
+                PageTitle(title:tr("Site map","Fundkarte"),note:tr("PhD project · Social Spaces and Structures","Promotionsprojekt · Soziale Räume und Strukturen"),tr:tr)
+                HStack(spacing:12) {
+                    NavigationLink(value:Destination.questions) {
+                        HStack {Label(tr("Research questions","Forschungsfragen"),systemImage:"questionmark.circle");Spacer(minLength:0);Image(systemName:"chevron.right")}
+                    }.buttonStyle(.tv(.row))
                     IconButton(title:tr("Full screen","Vollbild"),icon:"arrow.up.left.and.arrow.down.right") {full=true}
                 }
-                NavigationLink(value:Destination.questions) {
-                    HStack {Label(tr("Research questions","Forschungsfragen"),systemImage:"questionmark.circle");Spacer(minLength:0);Image(systemName:"chevron.right")}
-                }.buttonStyle(.tv(.row))
                 HStack(spacing:10) {
                     ForEach(Array([tr("Map","Karte"),tr("Sites","Orte"),tr("Summary","Auswertung"),tr("Method","Methode")].enumerated()),id:\.offset) { i,name in
                         Button(name) {tab=i}.buttonStyle(.tv(on:tab==i))
@@ -223,7 +219,7 @@ struct ResearchTV: View {
             if input.toggleFull {full.toggle()}
             model.tick(dt,input)
         }
-        .onAppear {if model.region==nil {model.open(start)}}
+        .onAppear {Music.shared.set(.stones);if model.region==nil {model.open(start)}}
         .onDisappear {model.playing=false}
         .onPlayPauseCommand {model.toggle()}
     }

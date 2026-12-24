@@ -1,0 +1,167 @@
+import CoreGraphics
+import Foundation
+import JavaScriptCore
+
+/// One view that the map code should draw. Lengths are in points of the web page.
+struct MapFrame: Equatable, Sendable {
+    var chart="",area="",german=false
+    var globe=true,lon=0.0,lat=0.0,tilt=0.0,zoom=1.0
+    var width=0.0,height=0.0,scale=1.0,density=1.0
+    var alpha=0.75,river="#2f7480"
+    var years=[0,0],extent=[0,0],heard=0
+    var history=true,routes=true,roads=true
+    /// True for a rough picture with room at its edges, while the map moves under a stick.
+    var moving=false
+    var boxes:[Box]=[]
+    struct Box:Equatable,Sendable {let left,top,right,bottom:Double;var text=""}
+
+    fileprivate var values:[String:Any] {
+        ["chart":chart,"area":area,"lang":german ? "de":"en","globe":globe,"lon":lon,"lat":lat,"tilt":tilt,"zoom":zoom,"w":width,"h":height,"scale":scale,"dpr":density,
+         "alpha":alpha,"river":river,"years":years,"extent":extent,"heard":heard,"history":history,"noRoutes":!routes,"noRoads":!roads,
+         "boxes":boxes.map { [$0.left,$0.top,$0.right,$0.bottom,$0.text] as [Any] }]
+    }
+}
+struct MapPicture: @unchecked Sendable {
+    let image:CGImage
+    let frame:MapFrame
+    let credit:String
+    /// False while the data of the map are still on their way.
+    let ready:Bool
+}
+/// A button, key or text that a map adds to the panel, or a part of the card of a town or route.
+struct MapPart: Decodable, Equatable, Sendable {
+    let tag:String
+    let kind,text,tone:String?
+    let on:Bool?
+    let press,image:Int?
+    let parts:[MapPart]?
+    fileprivate var pictures:[Int] {(image.map { [$0] } ?? [])+(parts ?? []).flatMap(\.pictures)}
+}
+/// What the map code asks the app to do.
+struct MapMessage: Decodable, Sendable {
+    let panel,card:MapPart?
+    let years:[Int]?
+    let heard:Int?
+    let camera:[Double]?
+    let home,routes,roads:Bool?
+    let follow,area:String?
+}
+
+/// Runs the map code of the website, src/tv/maps.js, on a thread of its own and draws its pictures.
+final class MapEngine: @unchecked Sendable {
+    private let folder:URL
+    private let show:@Sendable (MapPicture)->Void
+    private let hear:@Sendable (MapMessage,[Int:CGImage])->Void
+    private let gate=NSCondition()
+    // Shared between threads, behind the gate.
+    private var jobs:[@Sendable (MapEngine)->Void]=[]
+    private var next:MapFrame?
+    private var stale=false,closed=false
+    // Only for the thread of the engine.
+    private var js:JSContext?
+    private let canvas=MapCanvas()
+    private var code:JSValue?
+    private var last:MapFrame?
+
+    init(folder:URL,show:@escaping @Sendable (MapPicture)->Void,hear:@escaping @Sendable (MapMessage,[Int:CGImage])->Void) {
+        self.folder=folder;self.show=show;self.hear=hear
+        let thread=Thread { [weak self] in
+            self?.start()
+            while true {
+                guard let turn=self?.wait() else {return}
+                autoreleasepool {turn()}
+            }
+        }
+        // The map code nests deeply, so it needs more room than other threads get.
+        thread.stackSize=8<<20
+        thread.qualityOfService = .userInitiated
+        thread.name="Maps"
+        thread.start()
+    }
+    /// Asks for a picture. Only the latest view counts.
+    func draw(_ frame:MapFrame) {gate.withLock {next=frame;gate.signal()}}
+    func press(_ key:Int) {add { _=$0.code?.invokeMethod("press",withArguments:[key]) }}
+    /// Looks for a town or route in the middle of the last picture. The card arrives as a message.
+    func pick(found:@escaping @Sendable (Bool)->Void) {
+        add { found($0.code?.invokeMethod("pick",withArguments:[])?.toBool() ?? false) }
+    }
+    func closeCard() {add { _=$0.code?.invokeMethod("show",withArguments:[]) }}
+    private func add(_ job:@escaping @Sendable (MapEngine)->Void) {gate.withLock {jobs.append(job);gate.signal()}}
+
+    /// The next piece of work: messages before pictures.
+    private func wait()->(()->Void)? {
+        gate.lock()
+        defer {gate.unlock()}
+        while jobs.isEmpty,next==nil,!stale || last==nil {gate.wait()}
+        if !jobs.isEmpty {
+            let job=jobs.removeFirst()
+            return {job(self)}
+        }
+        let frame=next ?? last!
+        next=nil;stale=false
+        return {self.render(frame)}
+    }
+    private func render(_ frame:MapFrame) {
+        last=frame
+        guard let made=code?.invokeMethod("picture",withArguments:[frame.values]),let values=made.toDictionary(),
+              let id=values["canvas"] as? Int,let image=canvas.image(id) else {return}
+        show(MapPicture(image:image,frame:frame,credit:values["credit"] as? String ?? "",ready:values["ready"] as? Bool ?? false))
+    }
+
+    private final class Handle: NSObject {
+        let gone:()->Void
+        init(_ gone:@escaping ()->Void) {self.gone=gone}
+        deinit {gone()}
+    }
+    private func start() {
+        guard let js=JSContext(),let source=try? String(contentsOf:folder.appendingPathComponent("maps.js"),encoding:.utf8),let native=JSValue(newObjectIn:js) else {return}
+        self.js=js
+        js.exceptionHandler={ _,error in
+            NSLog("Maps: %@ %@",error?.toString() ?? "",error?.objectForKeyedSubscript("stack")?.toString() ?? "")
+        }
+        let canvas=canvas,folder=folder
+        var buffer:JSValue?
+        func set<T>(_ name:String,_ block:T) {native.setObject(block,forKeyedSubscript:name as NSString)}
+        let keep:@convention(block) (JSValue)->Void={buffer=$0}
+        let run:@convention(block) (Int)->Void={ [unowned js] count in
+            guard let bytes=JSObjectGetTypedArrayBytesPtr(js.jsGlobalContextRef,buffer?.jsValueRef,nil) else {return}
+            canvas.run(bytes.assumingMemoryBound(to:Double.self),count)
+        }
+        let shape:@convention(block) (Int,JSValue,Double,Double)->NSObject={ [unowned js] id,points,lon,lat in
+            let context=js.jsGlobalContextRef,value=points.jsValueRef
+            let count=JSObjectGetTypedArrayLength(context,value,nil)
+            var numbers:[Double]=[]
+            if let bytes=JSObjectGetTypedArrayBytesPtr(context,value,nil) {
+                let from=UnsafeRawPointer(bytes)
+                numbers=JSValueGetTypedArrayType(context,value,nil)==kJSTypedArrayTypeFloat64Array ?
+                    Array(UnsafeBufferPointer(start:from.assumingMemoryBound(to:Double.self),count:count)):
+                    UnsafeBufferPointer(start:from.assumingMemoryBound(to:Float.self),count:count).map(Double.init)
+            }
+            canvas.add(MapOutline(numbers,lon:lon,lat:lat),id:id)
+            return Handle {canvas.forget(id)}
+        }
+        let font:@convention(block) (Int,Double,Double,Bool,Bool)->Void={canvas.font($0,size:$1,weight:$2,italic:$3,serif:$4)}
+        let word:@convention(block) (Int,String)->Void={canvas.name($0,$1)}
+        let measure:@convention(block) (Int,Double,String)->Double={canvas.measure($0,$1,$2)}
+        let read:@convention(block) (String)->Any?={try? String(contentsOf:folder.appendingPathComponent($0),encoding:.utf8)}
+        let after:@convention(block) (Int,Double)->Void={ [weak self] id,wait in
+            let ring:@Sendable (MapEngine)->Void={ _=$0.code?.invokeMethod("ring",withArguments:[id]) }
+            if wait<=0 {self?.add(ring)} else {DispatchQueue.global().asyncAfter(deadline:.now()+wait/1000) { [weak self] in self?.add(ring) }}
+        }
+        let redraw:@convention(block) ()->Void={ [weak self] in self?.gate.withLock {self?.stale=true} }
+        let post:@convention(block) (String)->Void={ [weak self] text in
+            guard let self else {return}
+            do {
+                let message=try JSONDecoder().decode(MapMessage.self,from:Data(text.utf8))
+                let wanted=(message.panel?.pictures ?? [])+(message.card?.pictures ?? [])
+                self.hear(message,Dictionary(wanted.compactMap { id in canvas.image(id).map { (id,$0) } },uniquingKeysWith:{ a,_ in a }))
+            }catch {NSLog("Maps: %@",String(describing:error))}
+        }
+        let log:@convention(block) (String)->Void={NSLog("Maps: %@",$0)}
+        set("buffer",keep);set("run",run);set("shape",shape);set("font",font);set("word",word);set("measure",measure)
+        set("read",read);set("after",after);set("redraw",redraw);set("post",post);set("log",log)
+        js.setObject(native,forKeyedSubscript:"native" as NSString)
+        js.evaluateScript(source)
+        code=js.evaluateScript("atlas")
+    }
+}

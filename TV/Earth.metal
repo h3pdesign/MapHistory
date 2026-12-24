@@ -371,3 +371,31 @@ fragment float4 researchInk(TerrainPoint p [[stage_in]],constant Terrain &t [[bu
     float3 grain=mix(float3(dot(c,float3(.2126f,.7152f,.0722f))),c,share);
     return half4(half3(ink+(paper-ink)*grain)*color.a,color.a);
 }
+
+// The drawn maps of the atlas. Their picture belongs to an earlier or later view, and these find the place of each pixel in it.
+// Sizes hold the width and height of the screen and of the picture.
+static half4 drawnInk(float2 place,float2 size,texture2d<half> picture) {
+    constexpr sampler ink(filter::linear,address::clamp_to_edge);
+    float2 at=place/size+.5f;
+    return any(at<0) || any(at>1) ? half4(0):picture.sample(ink,at);
+}
+// Radii are those of the screen and of the picture. The rows turn a point of the screen into the view of the picture.
+[[ stitchable ]] half4 drawnGlobe(float2 position,half4 color,float4 size,float2 radii,float3 across,float3 up,float3 out,texture2d<half> picture) {
+    float2 p=(position-size.xy/2)*float2(1,-1)/radii.x;
+    float r=dot(p,p);
+    if(r>1)return half4(0);
+    float3 q=float3(p,sqrt(1-r));
+    if(dot(out,q)<0)return half4(0);
+    return drawnInk(float2(dot(across,q),-dot(up,q))*radii.y,size.zw,picture);
+}
+// Radii, then the shares that the tilt leaves of the height. Middle: height of the screen on the map, the way from there to the picture, and the turn.
+[[ stitchable ]] half4 drawnFlat(float2 position,half4 color,float4 size,float4 radii,float3 middle,texture2d<half> picture) {
+    float2 p=position-size.xy/2;
+    float rise=-p.y/(radii.x*radii.z),y=middle.x+rise,phi=y;
+    for(int i=0;i<4;i++){
+        float a=phi*phi,b=a*a;
+        phi-=(phi*(1.007226f+a*(.015085f+b*(-.044475f+.028874f*a-.005916f*b)))-y)/(1.007226f+a*(.045255f+b*(-.311325f+.259866f*a-.065076f*b)));
+    }
+    float a=phi*phi,b=a*a,wide=.8707f-.131979f*a+b*(-.013791f+b*(.003971f*a-.001529f*b));
+    return drawnInk(float2((p.x/radii.x+middle.z*wide)*radii.y,-(rise+middle.y)*radii.y*radii.w),size.zw,picture);
+}

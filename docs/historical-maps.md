@@ -216,7 +216,7 @@ The [plan of Constantinople](history-of-the-world.md#city-plans) shows the city 
 
 Sources: borders from [Cliopatria](https://zenodo.org/records/24518977) (CC BY 4.0), coasts from [Natural Earth](https://www.naturalearthdata.com/) (public domain), the shoreline around Istanbul from [Overture Maps](https://overturemaps.org/) with data © OpenStreetMap contributors ([ODbL](https://opendatacommons.org/licenses/odbl/)). The events name their own sources: World History Encyclopedia, UNESCO, the Vienna city archive's history wiki, Treccani, Larousse, and the reference works at Encyclopedia.com.
 
-Borders are approximate and stand for a longer time than the year on the button. The source gives the Ottomans eastern Anatolia too early, so their land before 1395 is cut off there. The shore is the modern one, except for the new land at Yenikapı. Courses between the named places of a campaign are approximate, and the site of Myriokephalon is uncertain. Run `python3 scripts/empires.py SOURCES` to rebuild both maps. The Apple TV app does not draw them yet.
+Borders are approximate and stand for a longer time than the year on the button. The source gives the Ottomans eastern Anatolia too early, so their land before 1395 is cut off there. The shore is the modern one, except for the new land at Yenikapı. Courses between the named places of a campaign are approximate, and the site of Myriokephalon is uncertain. Run `python3 scripts/empires.py SOURCES` to rebuild both maps.
 
 ## Crusades and crusader states
 
@@ -229,7 +229,7 @@ Routes cover 30 campaigns, from the People's Crusade of 1096 to the Hospitallers
 - Routes: `data/campaigns/crusades.txt`, after the article Crociate in the Enciclopedia Italiana and Encyclopedia.com. The course between the named places is approximate.
 - Events: `data/chronology-crusades.txt`, each with its own source.
 
-The borders are approximate, above all towards the desert and east of the Orontes. Many districts were shared or paid both sides. Each date stands for several years, so a town can change hands within them. Some corrections to the neighbours were needed: the source lets the Mamluks rule from 1241 instead of 1250 and gives northern Syria to the Mongols after 1260. The sites of Civetot, Xerigordon, Inab, La Forbie and Myriokephalon are uncertain. `python3 scripts/crusades.py <folder>` rebuilds the map. The Apple TV app does not draw it yet.
+The borders are approximate, above all towards the desert and east of the Orontes. Many districts were shared or paid both sides. Each date stands for several years, so a town can change hands within them. Some corrections to the neighbours were needed: the source lets the Mamluks rule from 1241 instead of 1250 and gives northern Syria to the Mongols after 1260. The sites of Civetot, Xerigordon, Inab, La Forbie and Myriokephalon are uncertain. `python3 scripts/crusades.py <folder>` rebuilds the map.
 
 ## Russian Empire
 
@@ -530,7 +530,7 @@ Dates before about 320 BCE are debated, above all those of the Buddha. Coasts an
 
 **Limits.** This is every site that the open data hold, not every site that exists. Asia, Africa, America and the Pacific are thin: together they have a few hundred, although Korea alone counts tens of thousands of dolmens. Denmark, Poland, Bulgaria, Turkey and the Caucasus have gaps too. Sites of one kind within a short distance count once, so a few pairs may be merged and a few sites may stand twice. A sample of about 980 sites was checked by hand, the rest only by scripts. Modern stone circles and replicas were removed by their names and countries, which may have missed some. Kinds follow the registers and may differ from newer research. The map of Denmark has its own protected monuments, which take the place of these when both are shown up close.
 
-`python3 -I scripts/megaliths.py <folder>` rebuilds the map; the script names the files it needs. The Apple TV app does not draw it yet.
+`python3 -I scripts/megaliths.py <folder>` rebuilds the map; the script names the files it needs.
 
 ## Naval battles
 
