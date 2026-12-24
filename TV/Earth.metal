@@ -95,6 +95,15 @@ static float smoothTile(texture2d_array<float> atlas,float2 at,uint slot,float b
     #undef TAP
 }
 
+// Shaded relief, distance to the shore in cells and cells per pixel from one tile.
+static float3 tileGround(texture2d_array<float> atlas,float2 place,float4 tile,uint slot,float pixels) {
+    float rate=tileSide/tile.z/pixels;
+    float2 at=float2(place.x-tile.x,tile.y-place.y)*tileSide/tile.z+2;
+    float light=atlas.sample(gridSampler,at/float2(tileFull,tileFull*2),slot,level(0)).r;
+    if(rate<.8f)light=mix(smoothTile(atlas,at,slot,0),light,smoothstep(.4f,.8f,rate));
+    return float3(light,smoothTile(atlas,at,slot,tileFull),rate);
+}
+
 fragment float4 worldInk(WorldPoint p [[stage_in]],constant World &w [[buffer(0)]],constant float4 *spots [[buffer(1)]],
                          texture2d<float> chart [[texture(0)]],texture2d<float> cover [[texture(4)]],
                          texture2d<float> shadeMap [[texture(5)]],texture2d<float> shoreMap [[texture(6)]],
@@ -108,19 +117,17 @@ fragment float4 worldInk(WorldPoint p [[stage_in]],constant World &w [[buffer(0)
     float overview=shadeMap.sample(globeSampler,uv).r,softShade=smoothWorld(shadeMap,uv),rate=15/pixels;
     float3 ground=float3(rate<.8f ? mix(softShade,overview,smoothstep(.4f,.8f,rate)):overview,shoreMap.sample(globeSampler,uv).r,rate);
     float2 place=w.detail.z>.5f ? p.off:float2(fract(uv.x)*360-180,90-uv.y*180);
-    float3 best=float3(0,0,1e3f);
-    int slot=-1;
+    // The sharpest tile here and the next one below it, which shows until the first has faded in.
+    float4 best=float4(0,0,1e3f,1),under=best;
+    int slot=-1,lower=-1;
     for(int i=0;i<reliefSlots;i++) {
-        float3 s=spots[i].xyz;
-        if(s.z>0 && s.z<best.z && place.x>=s.x && place.x<s.x+s.z && place.y<=s.y && place.y>s.y-s.z) {best=s;slot=i;}
+        float4 s=spots[i];
+        if(s.z<=0 || place.x<s.x || place.x>=s.x+s.z || place.y>s.y || place.y<=s.y-s.z)continue;
+        if(s.z<best.z) {under=best;lower=slot;best=s;slot=i;}
+        else if(s.z<under.z) {under=s;lower=i;}
     }
-    if(slot>=0) {
-        rate=tileSide/best.z/pixels;
-        float2 at=float2(place.x-best.x,best.y-place.y)*tileSide/best.z+2;
-        float light=atlas.sample(gridSampler,at/float2(tileFull,tileFull*2),uint(slot),level(0)).r;
-        if(rate<.8f)light=mix(smoothTile(atlas,at,uint(slot),0),light,smoothstep(.4f,.8f,rate));
-        ground=float3(light,smoothTile(atlas,at,uint(slot),tileFull),rate);
-    }
+    if(lower>=0 && best.w<1)ground=mix(ground,tileGround(atlas,place,under,uint(lower),pixels),under.w);
+    if(slot>=0)ground=mix(ground,tileGround(atlas,place,best,uint(slot),pixels),best.w);
     float relief=1+(ground.x*1.1f-.6f)*.88f*strength;
     float shoreline=(ground.y-.5f)*16/clamp(ground.z,.02f,1.6f);
     float ocean=clamp(.5f-shoreline,0.f,1.f);
