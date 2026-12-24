@@ -74,6 +74,10 @@ CITIES = {
     'prague': [14.338, 50.045, 14.492, 50.125],
     'copenhagen': [12.498, 55.64, 12.658, 55.72],
     'amsterdam': [4.821, 52.335, 4.969, 52.407],
+    'madrid': [-3.759, 40.372, -3.641, 40.462],
+    'lisbon': [-9.215, 38.677, -9.065, 38.749],
+    'moscow': [37.506, 55.698, 37.73, 55.806],
+    'petersburg': [30.189, 59.891, 30.441, 59.989],
     'constantinople': ('ist', [28.90, 40.98, 29.01, 41.05]),
     'athens': ('ath', [23.615, 37.92, 23.75, 37.995]),
     'sparta': ('spa', [22.405, 37.03, 22.46, 37.095]),
@@ -296,8 +300,8 @@ class City:
                 if layer not in self.layers:
                     continue
                 rows, shapes, tree = self.layers[layer]
-                # A protected area is no building.
-                found += [shapes[i] for i in sorted(tree.query(spot, 'within')) if 'Polygon' in shapes[i].geom_type and shapes[i].area * square >= float(least) and rows[i]['class'] not in ('nature_reserve', 'national_park')]
+                # A protected area is no building, nor is anything larger than the city.
+                found += [shapes[i] for i in sorted(tree.query(spot, 'within')) if 'Polygon' in shapes[i].geom_type and shapes[i].area * square >= float(least) and shapes[i].area < box(*self.box).area and rows[i]['class'] not in ('nature_reserve', 'national_park')]
             if not found:
                 raise SystemExit(f'{self.name}: nothing {text}')
             whole = shapely.make_valid(min(found, key=lambda s: s.area))

@@ -1,0 +1,219 @@
+# Madrid from the Moorish fortress of Mayrit to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|865|1110|~|-||poly:-3.7155,40.4185 -3.7128,40.4185 -3.7115,40.4165 -3.7110,40.4150 -3.7125,40.4140 -3.7145,40.4142 -3.7155,40.4160
+g|9|1110|1450|~|-||poly:-3.7155,40.4185 -3.7128,40.4190 -3.7100,40.4185 -3.7085,40.4170 -3.7080,40.4145 -3.7085,40.4125 -3.7100,40.4112 -3.7130,40.4115 -3.7150,40.4140
+g|9|1450|1625|~|-||poly:-3.7155,40.4185 -3.7128,40.4215 -3.7085,40.4208 -3.7040,40.4185 -3.7010,40.4170 -3.6985,40.4125 -3.7030,40.4100 -3.7080,40.4085 -3.7130,40.4095 -3.7155,40.4130
+g|9|1625|1868||-||poly:-3.7195,40.4170 -3.7185,40.4205 -3.7180,40.4240 -3.7125,40.4290 -3.7060,40.4298 -3.7020,40.4293 -3.6955,40.4278 -3.6893,40.4250 -3.6886,40.4200 -3.6800,40.4215 -3.6760,40.4150 -3.6780,40.4085 -3.6885,40.4085 -3.6920,40.4075 -3.7030,40.4052 -3.7110,40.4068 -3.7160,40.4090 -3.7185,40.4140
+g|9|1868|1910|~|-||poly:-3.7195,40.4170 -3.7170,40.4340 -3.7050,40.4420 -3.6900,40.4430 -3.6760,40.4400 -3.6710,40.4300 -3.6720,40.4150 -3.6740,40.4050 -3.6850,40.3990 -3.7000,40.3980 -3.7130,40.3990 -3.7200,40.4070
+g|9|1910|1950|~|-||poly:-3.7195,40.4180 -3.7170,40.4380 -3.7100,40.4560 -3.6750,40.4580 -3.6550,40.4400 -3.6550,40.4100 -3.6650,40.3900 -3.7000,40.3850 -3.7250,40.3870 -3.7350,40.4000 -3.7250,40.4080
+g|9|1950|||-||built:madrid_today,30
+h|0|||~|-||waters:45000
+r|3|1110||~|-||net:-3.7155,40.4185 -3.7128,40.4190 -3.7100,40.4185 -3.7085,40.4170 -3.7080,40.4145 -3.7085,40.4125 -3.7100,40.4112 -3.7130,40.4115 -3.7150,40.4140
+r|3|1561||~|-||net:-3.7155,40.4185 -3.7128,40.4215 -3.7085,40.4208 -3.7040,40.4185 -3.7010,40.4170 -3.6985,40.4125 -3.7030,40.4100 -3.7080,40.4085 -3.7130,40.4095 -3.7155,40.4130 - poly:-3.7155,40.4185 -3.7128,40.4190 -3.7100,40.4185 -3.7085,40.4170 -3.7080,40.4145 -3.7085,40.4125 -3.7100,40.4112 -3.7130,40.4115 -3.7150,40.4140
+r|3|1650||~|-||net:-3.7195,40.4170 -3.7185,40.4205 -3.7180,40.4240 -3.7125,40.4290 -3.7060,40.4298 -3.7020,40.4293 -3.6955,40.4278 -3.6893,40.4250 -3.6886,40.4200 -3.6800,40.4215 -3.6760,40.4150 -3.6780,40.4085 -3.6885,40.4085 -3.6920,40.4075 -3.7030,40.4052 -3.7110,40.4068 -3.7160,40.4090 -3.7185,40.4140 - poly:-3.7155,40.4185 -3.7128,40.4190 -3.7100,40.4185 -3.7085,40.4170 -3.7080,40.4145 -3.7085,40.4125 -3.7100,40.4112 -3.7130,40.4115 -3.7150,40.4140 - poly:-3.7155,40.4185 -3.7128,40.4215 -3.7085,40.4208 -3.7040,40.4185 -3.7010,40.4170 -3.6985,40.4125 -3.7030,40.4100 -3.7080,40.4085 -3.7130,40.4095 -3.7155,40.4130
+r|3|1870||~|-||net:-3.7195,40.4170 -3.7170,40.4340 -3.7050,40.4420 -3.6900,40.4430 -3.6760,40.4400 -3.6710,40.4300 -3.6720,40.4150 -3.6740,40.4050 -3.6850,40.3990 -3.7000,40.3980 -3.7130,40.3990 -3.7200,40.4070 - poly:-3.7155,40.4185 -3.7128,40.4190 -3.7100,40.4185 -3.7085,40.4170 -3.7080,40.4145 -3.7085,40.4125 -3.7100,40.4112 -3.7130,40.4115 -3.7150,40.4140 - poly:-3.7155,40.4185 -3.7128,40.4215 -3.7085,40.4208 -3.7040,40.4185 -3.7010,40.4170 -3.6985,40.4125 -3.7030,40.4100 -3.7080,40.4085 -3.7130,40.4095 -3.7155,40.4130 - poly:-3.7195,40.4170 -3.7185,40.4205 -3.7180,40.4240 -3.7125,40.4290 -3.7060,40.4298 -3.7020,40.4293 -3.6955,40.4278 -3.6893,40.4250 -3.6886,40.4200 -3.6800,40.4215 -3.6760,40.4150 -3.6780,40.4085 -3.6885,40.4085 -3.6920,40.4075 -3.7030,40.4052 -3.7110,40.4068 -3.7160,40.4090 -3.7185,40.4140
+r|3|1920||~|-||net:-3.7195,40.4180 -3.7170,40.4380 -3.7100,40.4560 -3.6750,40.4580 -3.6550,40.4400 -3.6550,40.4100 -3.6650,40.3900 -3.7000,40.3850 -3.7250,40.3870 -3.7350,40.4000 -3.7250,40.4080 - poly:-3.7155,40.4185 -3.7128,40.4190 -3.7100,40.4185 -3.7085,40.4170 -3.7080,40.4145 -3.7085,40.4125 -3.7100,40.4112 -3.7130,40.4115 -3.7150,40.4140 - poly:-3.7155,40.4185 -3.7128,40.4215 -3.7085,40.4208 -3.7040,40.4185 -3.7010,40.4170 -3.6985,40.4125 -3.7030,40.4100 -3.7080,40.4085 -3.7130,40.4095 -3.7155,40.4130 - poly:-3.7195,40.4170 -3.7185,40.4205 -3.7180,40.4240 -3.7125,40.4290 -3.7060,40.4298 -3.7020,40.4293 -3.6955,40.4278 -3.6893,40.4250 -3.6886,40.4200 -3.6800,40.4215 -3.6760,40.4150 -3.6780,40.4085 -3.6885,40.4085 -3.6920,40.4075 -3.7030,40.4052 -3.7110,40.4068 -3.7160,40.4090 -3.7185,40.4140 - poly:-3.7195,40.4170 -3.7170,40.4340 -3.7050,40.4420 -3.6900,40.4430 -3.6760,40.4400 -3.6710,40.4300 -3.6720,40.4150 -3.6740,40.4050 -3.6850,40.3990 -3.7000,40.3980 -3.7130,40.3990 -3.7200,40.4070
+r|2|1870|||-||net:main
+e|3|1851|||-||net:rail
+h|1||||Manzanares||l:-3.7215,40.4150
+w|0|865|1100|~|Moorish wall|Maurische Mauer|line:-3.7155,40.4160 -3.7145,40.4142 -3.7125,40.4140 -3.7110,40.4150 -3.7115,40.4165 -3.7128,40.4185 -3.7155,40.4185
+w|0|1110|1560|~|Christian wall|Christliche Mauer|line:-3.7155,40.4185 -3.7128,40.4190 -3.7100,40.4185 -3.7085,40.4170 -3.7080,40.4145 -3.7085,40.4125 -3.7100,40.4112 -3.7130,40.4115 -3.7150,40.4140 -3.7155,40.4160
+w|0|1625|1868|~|Fence of Philip IV|Umzäunung Philipps IV.|line:-3.7195,40.4170 -3.7185,40.4205 -3.7180,40.4240 -3.7125,40.4290 -3.7060,40.4298 -3.7020,40.4293 -3.6955,40.4278 -3.6893,40.4250 -3.6886,40.4200 -3.6800,40.4215 -3.6760,40.4150 -3.6780,40.4085 -3.6885,40.4085 -3.6920,40.4075 -3.7030,40.4052 -3.7110,40.4068 -3.7160,40.4090 -3.7185,40.4140 -3.7195,40.4170
+f|0|865|1734|~|Alcázar (castle, later royal palace)|Alcázar (Burg, später Königspalast)|rect:-3.7143,40.4180,130,100,0
+b|0|1633|1808|~|Buen Retiro Palace|Buen-Retiro-Palast|rect:-3.6900,40.4160,250,200,5
+x|2|1625|1868||Puerta de Atocha (gate)|Puerta de Atocha (Tor)|l:-3.6925,40.4080
+x|2|1625|1868||Puerta de Segovia (gate)|Puerta de Segovia (Tor)|l:-3.7185,40.4140
+x|2|1625|1867||Puerta de Bilbao (gate)|Puerta de Bilbao (Tor)|l:-3.7020,40.4293
+x|2|1625|1868||Puerta de Santa Bárbara (gate)|Puerta de Santa Bárbara (Tor)|l:-3.6955,40.4277
+j|1|1860|||Salamanca (district)|Salamanca (Viertel)|l:-3.6820,40.4290
+j|1|1860|||Chamberí||l:-3.7010,40.4350
+j|1|1860|||Argüelles||l:-3.7170,40.4290
+j|2|1500|||Lavapiés||l:-3.7010,40.4085
+j|2|1500|||La Latina||l:-3.7110,40.4105
+j|2|1700|||Malasaña||l:-3.7045,40.4265
+j|2|1927|||University City|Universitätsstadt|l:-3.7290,40.4470
+j|2|1950|||Vallecas||l:-3.6620,40.3920
+v|1|1936|1940|~|Front line and ruins of the Civil War|Front und Ruinen des Bürgerkriegs|poly:-3.7230,40.4250 -3.7200,40.4330 -3.7230,40.4500 -3.7330,40.4480 -3.7330,40.4350 -3.7270,40.4250
+a|0|1619|||Plaza Mayor||rect:-3.7074,40.4154,122,94,97
+a|0|1500|||Puerta del Sol||at:-3.7035,40.4169
+a|1|1782|||Plaza de Cibeles||l:-3.6931,40.4193
+r|0|1910|||Gran Vía||road:Gran Vía
+r|0|1561|||Calle Mayor||road:Calle Mayor
+r|0|1561|||Calle de Alcalá||road:Calle de Alcalá
+r|1|1561|||Calle de Atocha||road:Calle de Atocha
+r|1|1561|||Calle de Toledo||road:Calle de Toledo
+r|1|1561|||Calle del Arenal||road:Calle del Arenal
+r|1|1561|||Calle de Segovia||road:Calle de Segovia
+r|1|1600|||Calle de Fuencarral||road:Calle de Fuencarral
+r|1|1600|||Calle de Hortaleza||road:Calle de Hortaleza
+r|1|1600|||Calle de San Bernardo||road:Calle de San Bernardo
+r|1|1767|||Paseo del Prado||road:Paseo del Prado
+r|1|1860|||Paseo de la Castellana||road:Paseo de la Castellana
+r|1|1864|||Calle de Serrano||road:Calle de Serrano
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+x|0|1819|||Museo del Prado||at:-3.69221,40.413815,9374
+s|1|1947|||Santiago Bernabéu Stadium|Santiago-Bernabéu-Stadion|at:-3.687354,40.453044,38862
+x|0|1892|||National Library|Nationalbibliothek|l:-3.69021,40.42382
+x|0|1966|2019||Vicente Calderón Stadium|Estadio Vicente Calderón|l:-3.72056,40.40167
+x|0|1788|||General Hospital (Reina Sofía Museum)|Hospital General (Museum Reina Sofía)|l:-3.69400,40.40857
+b|0|1764|||Royal Palace|Königspalast|at:-3.715113,40.417824,19112
+t|0|1993|||Almudena Cathedral|Almudena-Kathedrale|at:-3.714589,40.415711,6397
+x|0|1806|||Villahermosa Palace (Thyssen Museum)|Villahermosa-Palast (Museum Thyssen)|at:-3.694993,40.41597,3265
+o|0|1633|||Buen Retiro Park|Retiro-Park|at:-3.683285,40.414946,1143912
+x|0|1892|||Atocha station|Bahnhof Atocha|at:-3.691335,40.406984,12871
+x|0|1893|||National Museum of Archaeology|Museo Arqueológico Nacional de España|at:-3.689129,40.423554,14185
+t|0|1972|||Temple of Debod|Tempel von Debod|at:-3.717725,40.424037,264
+s|1|1850|||Teatro Real||at:-3.710579,40.41822,5788
+s|1|1972|||Campo de Fútbol de Vallecas||at:-3.659442,40.391852,7787
+s|1|1931|||Las Ventas||at:-3.663906,40.432072,10114
+x|1|1774|||Royal Academy of Fine Arts of San Fernando|Real Academia de Bellas Artes de San Fernando|at:-3.700855,40.417975,2555
+a|1|1911|||Plaza de España||at:-3.712098,40.423605,6080
+x|1|1988|||Torre Picasso||at:-3.693025,40.450343,1878
+w|0|1778|||Puerta de Alcalá||at:-3.688726,40.419984,355
+s|1|1924|||Estadio Chamartín|Estadio de Chamartín|at:-3.687354,40.453044,38862
+s|1|1960|||Palacio de Deportes de la Comunidad de Madrid|Palacio de Deportes|at:-3.671788,40.423862,13220
+o|1|1781|||Royal Botanic Garden|Königlicher Botanischer Garten|at:-3.690689,40.411487,78767
+x|1|1911|||Sorolla Museum|Museo Sorolla|at:-3.692458,40.435509,591
+o|1|1562|||Casa de Campo Park|Casa de Campo|l:-3.75595,40.42291
+x|1|1953|||Edificio España||at:-3.710923,40.424088,4500
+x|1|1957|||Torre de Madrid||at:-3.712337,40.42447,2709
+s|1|2002|||Madrid Arena||at:-3.738214,40.413074,10049
+s|1|1908|||Palacio Vistalegre||at:-3.739075,40.386263,7673
+t|1|1559|||Convent of Las Descalzas Reales|Monasterio de las Descalzas Reales|at:-3.706254,40.41866,3520
+b|1|1850|||Palacio de las Cortes||at:-3.696583,40.416402,3433
+w|1|1827|||Gate of Toledo|Puerta de Toledo|at:-3.711623,40.406738,176
+s|1|1923|||Estadio Metropolitano de Madrid|Stadium Metropolitano|at:-3.716429,40.447326,516
+t|1|1784|||Royal Basilica of Saint Francis the Great||at:-3.714479,40.410435,3288
+x|1|1985|||Torre Europa||at:-3.691617,40.451633,1633
+x|1|1875|||National Museum of Anthropology||at:-3.689019,40.407757,854
+b|1|1919|||Post Palace (Cybele Palace)|Postpalast (Kybele-Palast)|at:-3.691812,40.418845,11421
+x|1|1726|||Hospice (History Museum)|Hospiz (Stadtmuseum)|at:-3.700732,40.425833,2018
+s|1|1856|||Teatro de la Zarzuela||at:-3.697193,40.417257,1751
+b|1|1877|||Palace of Linares||at:-3.69198,40.419921,1148
+a|1|1844|||Oriente square||at:-3.712222,40.418105,372
+x|1|1956|||Arco de la Victoria||at:-3.720197,40.435906,201
+b|1|1770|||Liria Palace|Palacio de Liria|at:-3.712348,40.427696,2398
+t|2|1988|||Madrid Central Mosque|Zentralmoschee Madrid|at:-3.700867,40.456761,399
+s|2|1912|||Campo de O'Donnell|Estadio de O’Donnell|at:-3.674941,40.421749,359
+o|2|1969|||Parque de Atracciones de Madrid||l:-3.75083,40.41278
+o|2|1906|||Parque del Oeste||at:-3.726008,40.42957,736072
+a|2|1866|||Plaza del Callao||at:-3.705812,40.419857,3711
+x|2|1584|||Bridge of Segovia||at:-3.722857,40.413966,4800
+x|2|1982|||Torrespaña||at:-3.664196,40.420516,439
+t|2|1992|||Beth Yaacov Synagogue|Synagoge|at:-3.699861,40.435394,356
+t|2|1616|||Royal Convent of La Encarnación|Real Monasterio de la Encarnación|at:-3.711552,40.420004,3105
+t|2|1745|||Pontifical Basilica of St. Michael|Päpstliche Basilika St. Michael|at:-3.709659,40.414394,867
+x|2|1976|||Torres de Colón||at:-3.691131,40.42584,1540
+t|2|1671|||Church of Sacramento||at:-3.712256,40.414683,970
+t|2|1622|||St. Isidore's Collegiate Church|San Isidro|at:-3.706903,40.412881,2901
+x|2|1732|||Bridge of Toledo||at:-3.715134,40.399122,6559
+x|2|1637|||Casón del Buen Retiro||at:-3.689594,40.415232,1633
+x|2|1969|||Torres Blancas||at:-3.671866,40.439889,1185
+x|2|1942|||Nuevos Ministerios||at:-3.693948,40.443901,30962
+t|2|1951|||Basilica of Nuestra Señora de Atocha||at:-3.683482,40.405535,1698
+s|2|1910|||Campo de Ciudad Lineal|Estadio Antonio Borrachero|at:-3.653035,40.449907,688
+x|2|1790|||Royal Observatory of Madrid||at:-3.687647,40.408442,517
+x|2|1911|||Metropolis Building|Metropolis-Haus|at:-3.697386,40.418766,712
+x|2|1899|||Power station (CaixaForum)|Kraftwerk (CaixaForum)|l:-3.69290,40.41090
+o|2|2011|||Madrid Río||at:-3.721496,40.416802,61893
+x|2|1979|2005||Windsor Tower|Torre Windsor|l:-3.69444,40.44694
+o|2|1844|||Campo del Moro||at:-3.717772,40.418076,200203
+x|2|1967|||Recoletos||at:-3.690956,40.423334,34
+x|2|1944|2008||Carabanchel Prison|Cárcel de Carabanchel|l:-3.75530,40.38150
+s|2|1583|||Teatro Español||at:-3.699895,40.414896,1880
+b|2|1777|||Palacio de Buenavista||at:-3.694888,40.42114,5957
+x|2|1910|||Hotel Ritz||at:-3.692726,40.41555,1749
+t|2|1505|||Church of Saint Jerome the Royal|San Jerónimo el Real|at:-3.690951,40.414505,1234
+n|2|1821|||Monument to the Fallen for Spain||at:-3.692879,40.416405,7008
+s|2|1940|||Estadio Nacional Complutense|Estadio Nacional Universidad Complutense|l:-3.72852,40.43783
+x|2|1929|||Telefónica Building|Edificio Telefónica|at:-3.701905,40.420357,2215
+t|2|1930|||Basilica of Jesus de Medinaceli|Basilika Jesús de Medinaceli|at:-3.695892,40.414206,369
+s|2|1949|||Lope de Vega Theatre||at:-3.708833,40.421782,502
+o|2|1970|||Park of Saint Isidore||at:-3.727937,40.397872,232191
+x|2|1862|||Puente de los Franceses|Eisenbahnbrücke Puente los Franceses|l:-3.73594,40.43367
+t|2|1904|||Basilica of St. Vincent de Paul||at:-3.694908,40.436908,1180
+x|2|1891|||Bank of Spain headquarters||at:-3.694687,40.418266,14355
+s|2|1885|||Teatro María Guerrero||at:-3.692843,40.422865,969
+s|2|1922|||Teatro Monumental||at:-3.698926,40.412471,306
+t|2|1914|||Basilica of the Immaculate Conception||at:-3.682446,40.424732,1388
+x|2|1884|||Modelo Prison||l:-3.72008,40.43353
+o|2|1998|||Manzanares Linear Park||at:-3.670592,40.349295,1726523
+x|2|1924|||Hotel Florida||at:-3.705113,40.419596,2967
+s|2|1853|||Circo Price||at:-3.698447,40.405604,2649
+x|2|1996|||Delicias railway station|Bahnhof Delicias|at:-3.692797,40.400389,1044
+x|2|1845|||Instituto San Isidro||at:-3.707142,40.412555,2273
+s|2|1875|||Teatro de la Comedia||at:-3.700669,40.415605,1239
+s|2|1957|||Estadio de Vallehermoso|Estadio Vallehermoso|at:-3.710978,40.441437,6488
+x|2|1970|||Palacio de Congresos||at:-3.69185,40.45331,8202
+b|2|1897|||Palacio de Fomento||at:-3.690341,40.408901,5997
+s|2|1873|||Teatro Apolo||at:-3.696296,40.419421,1999
+t|2|1758|||Church of Santa Barbara||at:-3.693873,40.424436,1249
+o|2|1967|||Berlin Park||at:-3.67563,40.450502,48535
+x|2|1622|||Colegio Imperial de Madrid||l:-3.70742,40.41304
+w|2|1755|||Puerta de Hierro||l:-3.74460,40.45333
+s|3|1926|||Cine Callao||at:-3.706275,40.419968,819
+s|3|1871|||Teatro Eslava||at:-3.706533,40.417061,604
+x|3|1717|||Cuartel del Conde-Duque|Conde-Duque-Kulturzentrum|at:-3.711475,40.427557,10144
+x|3|1894|||Beti Jai fronton||l:-3.69112,40.43100
+b|3|1701|||Bauer Palace|Palacio Bauer|at:-3.707107,40.424607,1168
+x|3|1924|||Palacio de la Prensa||at:-3.705935,40.420696,1389
+x|3|1860|1939||Montaña barracks||l:-3.71764,40.42403
+x|3|1782|||Palace of Marqués de Grimaldi||at:-3.712333,40.420804,1435
+t|3|1880|||Cathedral of the Redeemer||at:-3.698558,40.426359,655
+b|3|1916|||Instituto Valencia of Don Juan|Institut Valencia von Don Juan|at:-3.690282,40.433248,786
+x|3|1973|||Torre de Valencia||at:-3.679352,40.42127,2581
+o|3|1992|||Crystal Palace of Arganzuela|Kristallpalast von Arganzuela|l:-3.69997,40.39371
+n|3|1854|||British Cemetery|Britischer Friedhof|at:-3.722619,40.395053,2622
+o|3|1956|||Rosaleda Gardens||at:-3.726008,40.42957,736072
+x|3|1968|||Puente de Praga||l:-3.70465,40.39503
+x|3|2011|||Arganzuela Bridge||l:-3.71169,40.39763
+x|3|1928|||La Adriática Building||at:-3.705394,40.42,553
+b|3|1690|||Palacio del Príncipe de Anglona||at:-3.711041,40.413427,1430
+b|3|1550|||Archbishop's Palace|Erzbischöflicher Palast|at:-3.709376,40.414227,2311
+x|3|1843|||Viana Palace||at:-3.70611,40.41367,1562
+s|3|1892|||Fiesta Alegre fronton||at:-3.719428,40.429997,1287
+s|3|1930|||Muñoz Seca Theater||at:-3.703288,40.418373,374
+s|3|2009|||Teatros del Canal||at:-3.705154,40.438221,5615
+x|3|1917|||Edificio Grassy||at:-3.698107,40.419123,934
+x|3|1951|||Casa Sindical||l:-3.69397,40.41341
+o|3|1970|||Jardines del Descubrimiento||at:-3.689091,40.424851,16389
+o|3|1987|||Park of the Hill of Uncle Pius||at:-3.656039,40.397938,156207
+o|3|1953|||Parque de Calero||l:-3.65278,40.43500
+x|3|1909|||Queen Victoria's Bridge||l:-3.72664,40.42475
+x|3|1974|||Puente de San Isidro||l:-3.72260,40.40381
+x|3|2009|||Bridge of the Principality of Andorra||l:-3.72287,40.40508
+b|3|1750|||Palacio del Duque del Infantado||at:-3.711743,40.411393,778
+x|3|1880|||Delicias Railway Station|Bahnhof Madrid Delicias|at:-3.691501,40.39873,10392
+s|3|1925|||Gran Teatro Pavón|Teatro Pavón|at:-3.706106,40.410109,845
+s|3|2002|||Teatro Valle-Inclán||at:-3.700322,40.408047,1473
+x|3|1888|||Fundición Richard Gans||at:-3.71755,40.431162,699
+x|3|1898|||Cine Madrid||at:-3.703645,40.418381,1949
+s|3|1924|||Teatro Chueca||at:-3.696656,40.432365,1085
+b|3|1920|||Palacio de los Condes de Guevara||at:-3.696795,40.427219,1185
+x|3|1920|||Casa de Don Tomás de Allende||at:-3.700048,40.416413,601
+s|3|1916|||Teatro Reina Victoria||at:-3.699798,40.416459,617
+x|3|1769|||Real Casa de la Aduana||l:-3.70183,40.41728
+s|3|1880|||Teatro Lara||at:-3.704621,40.42228,990
+s|3|1916|||Cine Ideal||at:-3.703886,40.413661,1215
+s|3|1932|||Teatro Nuevo Apolo||at:-3.703293,40.412118,901
+s|3|1843|||Teatro Variedades||at:-3.699837,40.412199,349
+s|3|1891|||Frontón Jai Alai||at:-3.689054,40.408458,1270
+s|3|1906|||Cine Bogart||at:-3.698257,40.417142,763
+t|3|1827|||Church of San Ildefonso||at:-3.70181,40.423963,964
+x|3|1858|||Former Banco Urquijo||at:-3.695858,40.419372,1631
+x|3|1926|||Círculo de Bellas Artes||at:-3.696514,40.418207,1703
+x|3|1973|||Castellana 77||at:-3.692756,40.448239,1857
+s|3|1913|||Teatro Infanta Isabel||at:-3.695386,40.42219,647
+x|3|1888|||Casa-Palacio de Don Juan Manuel González-Longoria||at:-3.691325,40.41759,658
+x|3|1857|||Palacio de los Condes de Armíldez de Toledo||at:-3.696299,40.423574,565
+s|3|1930|||Cine Barceló||at:-3.699712,40.42702,796
+s|3|1918|||Teatro Maravillas||at:-3.703111,40.428765,646
+w|3|1891|||Puerta de España||l:-3.68863,40.41668
+x|3|1914|||Palacio Oriol||at:-3.689179,40.417782,768
+s|3|1922|||New Jai Alai||at:-3.690936,40.418746,1483
+x|3|1749|1874||Plaza de toros de la Puerta de Alcalá||l:-3.68776,40.42148
+b|3|1880|||Mansion of the Marquis of Portago||at:-3.688757,40.422101,951
+t|3|1101|||Ermita de San Pelayo y San Isidoro||at:-3.680381,40.420572,286
+x|3|2014|||Platea Madrid||at:-3.688462,40.426085,3754
+x|3|1858|||Palacio de Xifré||at:-3.69431,40.413297,4769
