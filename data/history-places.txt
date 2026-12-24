@@ -66,7 +66,7 @@ Pelusium 32.545 31.04 Pelusium
 Pharos 29.8854 31.2139 Pharos
 Pharsalus 22.38 39.3 Pharsalus~Pharsalos
 Philippi 24.29 41.01 Philippi
-Piraeus 23.64 37.94 Piraeus~Piräus
+Piraeus 23.6465 37.943 Piraeus~Piräus
 Plataea 23.27 38.22 Plataea~Plataiai
 Pompeii 14.49 40.75 Pompeii~Pompeji
 Pompey 12.4765 41.8952 Curia Pompeia
@@ -82,7 +82,7 @@ Sardis 28.04 38.49 Sardis~Sardes
 Sesklo 22.84 39.36 Sesklo
 Siwa 25.54 29.2 Siwa
 Sophia 28.98 41.0085 Hagia Sophia
-Sparta 22.43 37.08 Sparta
+Sparta 22.4255 37.0822 Sparta
 Stagira 23.795 40.59 Stagira~Stageira
 Syracuse 15.29 37.07 Syracuse~Syrakus
 Thebes 32.64 25.7 Thebes · Luxor~Theben · Luxor
@@ -714,7 +714,7 @@ Cnidus 27.375 36.687 Cnidus~Knidos
 Arginusae 26.7 39.0 Arginusae~Arginusen
 Aegospotami 26.6 40.27 Aegospotami~Aigospotamoi
 Phrygia 30.45 38.8 Phrygia~Phrygien
-Munichia 23.655 37.94 Munichia~Munichia
+Munichia 23.6568 37.9395 Munichia~Munichia
 Cunaxa 44.0 33.3 Cunaxa~Kunaxa
 Allia 12.53 41.96 Allia
 Epidaurus 23.079 37.596 Epidaurus~Epidauros
@@ -1032,7 +1032,7 @@ Hatra 42.718 35.588 Hatra
 SelinusCilicia 32.29 36.265 Selinus · Cilicia~Selinus · Kilikien
 Eleusis 23.539 38.041 Eleusis
 Antinoopolis 30.875 27.81 Antinoopolis
-Olympieion 23.733 37.969 Athens · Olympieion~Athen · Olympieion
+Olympieion 23.7331 37.9694 Athens · Olympieion~Athen · Olympieion
 Betar 35.136 31.73 Betar
 Bucolia 30.6 31.3 Northern Nile Delta~Nördliches Nildelta
 Quadi 18.4 48.2 Land of the Quadi~Land der Quaden

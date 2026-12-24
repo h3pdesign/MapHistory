@@ -4,7 +4,7 @@ Reads data/plans and writes public/plans: map.json (what lies where), one file f
 five degrees with the remains of the sites in sites.txt.
 
 SOURCES holds extracts of Overture Maps release 2026-12-16.0, which come from OpenStreetMap (ODbL), as parquet files:
-rome_, alex_, ist_ and bab_ building, infrastructure, land_use, segment and water, for the boxes in CITIES, and sites_ building,
+rome_, alex_, ist_, ath_, spa_ and bab_ building, infrastructure, land_use, segment and water, for the boxes in CITIES, and sites_ building,
 infrastructure and land_use for the circles in sites.txt. Needs pyarrow, numpy and Shapely.
 
 A line in a city file holds
@@ -46,6 +46,8 @@ CITIES = {
     'rome': ('rome', [12.44, 41.86, 12.55, 41.93]),
     'alexandria': ('alex', [29.84, 31.14, 29.97, 31.23]),
     'constantinople': ('ist', [28.90, 40.98, 29.01, 41.05]),
+    'athens': ('ath', [23.615, 37.92, 23.75, 37.995]),
+    'sparta': ('spa', [22.405, 37.03, 22.46, 37.095]),
     'babylon': ('bab', [44.40, 32.51, 44.46, 32.58]),
 }
 # Classes of buildings that are never ancient.
