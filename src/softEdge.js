@@ -68,7 +68,13 @@ function extent(strip,place,{globe,projection},across,down){
 export function softEdge(screen,view,folder){
   const plain={ctx:screen,finish(){}}
   if(!edges[folder])return plain
-  const {place,seen,size}=begin(screen,view),near=stripsOf(folder).map((strip,n)=>[strip,edges[folder][n][2]]).filter(([strip])=>seen(strip[0]))
+  const {place,seen,size}=begin(screen,view),across=Math.ceil(view.w/COARSE),down=Math.ceil(view.h/COARSE),near=[]
+  stripsOf(folder).forEach((strip,n)=>{
+    if(!seen(strip[0]))return
+    // The strips are long, so most of those that pass the test above still lie outside the view.
+    const box=extent(strip[0],place,view,across,down)
+    if(box[0]<box[2]&&box[1]<box[3])near.push([strip,edges[folder][n][2],box])
+  })
   if(!near.length)return plain
   layer??=document.createElement('canvas').getContext('2d')
   const {canvas}=layer,{width,height}=screen.canvas
@@ -76,15 +82,12 @@ export function softEdge(screen,view,folder){
   layer.setTransform(screen.getTransform())
   return {ctx:layer,finish(){
     mask??=document.createElement('canvas').getContext('2d')
-    const across=Math.ceil(view.w/COARSE),down=Math.ceil(view.h/COARSE)
     clean(mask,across,down)
     const {ring}=begin(mask,view)
     layer.save()
     layer.globalAlpha=1
     layer.globalCompositeOperation='destination-out'
-    for(const [strip,wide] of near){
-      const [x,y,right,bottom]=extent(strip[0],place,view,across,down)
-      if(x>=right||y>=bottom)continue
+    for(const [strip,wide,[x,y,right,bottom]] of near){
       mask.setTransform(1,0,0,1,0,0)
       mask.clearRect(0,0,across,down)
       mask.scale(1/COARSE,1/COARSE)
