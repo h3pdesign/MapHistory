@@ -7,6 +7,7 @@ import {language} from './i18n.js'
 //   kingdomMap(draw,'denmark')
 // reads map.json, detail.json (close views) and monuments.json (closer still) from public/denmark and the
 // campaigns of the same name. scripts/denmark.py builds the files and describes them.
+// A second map of one country names the folder with the files of its close views, kingdomMap(draw,'shogun','japan').
 const ink={border:'#5d4034',edge:'#a02a1f',text:'#33211a',state:'#6b2f20',halo:'#fbf5e4',water:'#5b93ad',wall:'#5a2d1c',site:'#7a3f8c'}
 const marks=['#7a5a33','#3f3a36','#6d6152','#a02a1f','#8f2a1e','#4a5a2c','#4a4a55','#2f5f7a','#2f5f7a','#7a3f8c']
 // Screen pixels per degree from which each class of town and site appears.
@@ -38,8 +39,9 @@ export function monument({kinds,cells,names},id,i){
   return (cell.places??=[])[i]??=names.find(m=>m.kind===cell.kind&&Math.abs(m.points[0]-lon)<2e-4&&Math.abs(m.points[1]-lat)<2e-4)
     ||{names:[kind[3],kind[4]],points:[lon,lat],record:record(kind,lon,lat)}
 }
-export function kingdomMap(draw,folder){
-  const at=[0,0,0],spot=new Float32Array(3),campaigns=campaignMap(draw,folder,1)
+// With more campaigns in the visible years than most and none chosen, the map stays clear of routes.
+export function kingdomMap(draw,folder,close=folder,most=1){
+  const at=[0,0,0],spot=new Float32Array(3),campaigns=campaignMap(draw,folder,most)
   let map,detail,monuments,loading,chosen,state,note
   const wanted=new Set()
   function outline(data,unit){
@@ -53,7 +55,7 @@ export function kingdomMap(draw,folder){
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
       map={
-        ...outline(data,1000),rows:data.rows,stages:data.stages,statuses:data.statuses,periods:data.periods,
+        ...outline(data,1000),rows:data.rows,stages:data.stages,hint:data.hint,quiet:data.quiet||[],statuses:data.statuses,periods:data.periods,
         towns:data.towns.map(([rank,first,last,lon,lat,en,de])=>point(lon,lat,{rank,years:[first,last],names:[en,de||en]})),
         sites:[
           ...data.sites.map(([kind,rank,first,last,lon,lat,en,de])=>point(lon,lat,{kind,rank,years:[first,last],names:[en,de||en]})),
@@ -69,7 +71,7 @@ export function kingdomMap(draw,folder){
   function refine(file,use){
     if(wanted.has(file))return
     wanted.add(file)
-    read(folder+'/'+file).then(data=>{use(data);draw()}).catch(()=>wanted.delete(file))
+    read(close+'/'+file).then(data=>{use(data);draw()}).catch(()=>wanted.delete(file))
   }
   function pick(years=[-1e5,1e4]){
     if(years.join()!==chosen){chosen=years.join();state=territory(map.rows,years,map.stages);explain()}
@@ -77,6 +79,8 @@ export function kingdomMap(draw,folder){
   }
   // Finds and markets of early times leave the map of later centuries.
   const early=p=>'fgr'.includes(p.kind)
+  // With all maps together, a map of a single war shows the lands of its years.
+  const silent=({together,years})=>Boolean(together&&years&&map.quiet.some(([first,last])=>first<=years[1]&&years[1]<=last))
   const visible=(p,years)=>!years||overlaps(p.years,years)&&!(early(p)&&years[0]>1100)
   function base(ctx,view){
     if(!map)return
@@ -86,7 +90,7 @@ export function kingdomMap(draw,folder){
       monuments={kinds:data.kinds,cells:data.cells.map(c=>shape(c,10000,1)),names:data.names.map(([kind,lon,lat,name])=>point(lon,lat,{kind,name,record:record(data.kinds[kind],lon,lat,name)}))}
       explain()
     })
-    const fine=size>70&&detail||map
+    const fine=size>70&&detail||map,quiet=silent(view)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     const trace=units=>{
@@ -95,14 +99,14 @@ export function kingdomMap(draw,folder){
       for(const unit of units)for(const r of fine.areas[unit])if(seen(r)){ring(r);some=true}
       return some
     }
-    for(const [key,[colour]] of Object.entries(map.statuses)){
+    if(!quiet)for(const [key,[colour]] of Object.entries(map.statuses)){
       if(!trace([...owner].filter(([,row])=>row[2]===key).map(([unit])=>unit)))continue
       // Close views keep the relief clear.
       const calm=size>400?.7:1
       ctx.globalAlpha=alpha*.3*calm;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.6*calm;ctx.fillStyle=colour;ctx.fill('evenodd')
     }
-    if(lost.size&&trace(lost.keys())){
+    if(!quiet&&lost.size&&trace(lost.keys())){
       ctx.globalAlpha=alpha*.3;ctx.fillStyle=ink.edge;ctx.fill('evenodd')
       ctx.globalAlpha=solid*.8*fade;ctx.strokeStyle=ink.edge;ctx.lineWidth=1.1;ctx.setLineDash([4,4]);ctx.stroke();ctx.setLineDash([])
     }
@@ -119,7 +123,7 @@ export function kingdomMap(draw,folder){
       if(size>130)stroke(fine.rivers,ink.water,Math.min(2.6,.5+near*.22),.8)
     }
     const thick=Math.min(2.4,.9+near*.25),kind=[[],[],[]]
-    for(const b of fine.borders)kind[division(owner,b.a,b.b)].push(b)
+    if(!quiet)for(const b of fine.borders)kind[division(owner,b.a,b.b)].push(b)
     stroke(kind[1],ink.border,thick*.8,.75*fade,[6,3])
     stroke(kind[2],ink.edge,thick+4,.2*fade)
     stroke(kind[2],ink.edge,thick,.9*fade)
@@ -178,7 +182,7 @@ export function kingdomMap(draw,folder){
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
     ctx.textBaseline='middle';ctx.lineJoin='round'
-    if(size<420){
+    if(size<420&&!silent(view)){
       const letters=Math.min(19,9+Math.max(0,Math.log2(size/8))*2)
       ctx.textAlign='center';ctx.font=`600 ${letters}px ${serif}`
       if('letterSpacing' in ctx)ctx.letterSpacing=letters*.12+'px'
@@ -230,6 +234,9 @@ export function kingdomMap(draw,folder){
         else if(p.kind==='p'||p.kind==='a')(p.kind==='p'?[-1.5,.1]:[-.8]).forEach(top=>{
           ctx.moveTo(x,y+r*top);ctx.lineTo(x+r*1.5,y+r*(top+.95));ctx.lineTo(x+r*.7,y+r*(top+.95));ctx.lineTo(x+r*.7,y+r*(top+1.6));ctx.lineTo(x-r*.7,y+r*(top+1.6));ctx.lineTo(x-r*.7,y+r*(top+.95));ctx.lineTo(x-r*1.5,y+r*(top+.95));ctx.closePath()
         })
+        // A torii gate for the shrines of Japan, crossed lines for a battlefield.
+        else if(p.kind==='s'){ctx.rect(x-r*1.4,y-r*1.2,r*2.8,1.8);ctx.rect(x-r,y-r*.2,2*r,1.2);ctx.rect(x-r*.9,y-r*1.2,1.6,r*2.5);ctx.rect(x+r*.9-1.6,y-r*1.2,1.6,r*2.5)}
+        else if(p.kind==='x'){const a=r*1.2,b=r*.8;for(const s of [1,-1]){ctx.moveTo(x-s*a,y-b);ctx.lineTo(x-s*b,y-a);ctx.lineTo(x+s*a,y+b);ctx.lineTo(x+s*b,y+a);ctx.closePath()}}
         else ctx.arc(x,y,r,0,7)
         if(p.kind==='r'){ctx.strokeStyle=ink.halo;ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle=ink.wall;ctx.lineWidth=2.6;ctx.stroke()}
         else{
@@ -267,7 +274,7 @@ export function kingdomMap(draw,folder){
       if(lost.size)parts.push(small(german?'Gestrichelt: in diesen Jahren verloren.':'Dashed: lost in these years.'))
     }else if(year<from)parts.push(small(german?`Grenzen ab ${from}.`:`Borders from ${from} on.`))
     if(monuments)monuments.kinds.forEach((kind,i)=>{if(kind[2]<=year)tone(marks[i],kind[german])})
-    else parts.push(small(german?'Näher heran: Straßen, Flüsse, Klöster, Burgen und Denkmäler.':'Zoom in for roads, rivers, monasteries, castles and monuments.'))
+    else parts.push(small((map.hint||['Zoom in for roads, rivers, monasteries, castles and monuments.','Näher heran: Straßen, Flüsse, Klöster, Burgen und Denkmäler.'])[german]))
     note.replaceChildren(...parts)
   }
   function controls(host,api){

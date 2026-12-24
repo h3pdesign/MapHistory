@@ -69,6 +69,7 @@ show africa | 1942-11-01
 show east1941 | 1941-12-05
 show east1942 | 1942-11-01
 show pacific1941 | 1942-06-30
+show bismarck | 1940-08-31
 show khalkhin | 1939-08-31
 show atlantic | 1942-11-01
 show mideast | 1941-12-05

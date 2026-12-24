@@ -50,7 +50,7 @@ export function cityStages(dock,{show,open,event,leave}){
   }
   function text(){
     const german=Number(language==='de'),stage=stages[at],{first,year,since}=stage
-    q('strong').textContent=nameIn(plan,year,german)+' · '+between(first,year,fmt)
+    q('strong').textContent=nameIn(plan,year,german)+' · '+(stage.told?stage.told.date[german]:between(first,year,fmt))
     q('[data-prev]').disabled=!at
     q('[data-next]').disabled=at===stages.length-1
     ;[...strip.children].forEach((b,i)=>i===at?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))
@@ -65,12 +65,13 @@ export function cityStages(dock,{show,open,event,leave}){
     const building=(row,when)=>button(row[5+german],when,()=>open(openPart(row,plan.unit)))
     story.replaceChildren()
     story.scrollTop=0
+    if(stage.told)story.append(make('p',`${stage.told.title[german]}. ${stage.told.text[german]}`))
     if(stage.renamed)story.append(make('p',t('The city is now called ','Die Stadt heißt nun ')+nameIn(plan,year,german)+'.'))
     // A year stands beside a name where the stage covers several.
     line(since===null?t('In the first year','Im ersten Jahr'):t('New','Neu'),stage.fresh.map(row=>building(row,since===null||first===year?'':stands(row,year)?short(row[2]):between(row[2],row[3],short))),since===null?'':'fresh')
     line(t('Gone','Verschwunden'),stage.gone.map(row=>building(row,first===year?'':t('until ','bis ')+short(row[3]))))
     if(since===null&&!stage.fresh.length)story.append(make('p',t('The first settlement. The plan names none of its parts yet.','Die erste Siedlung. Der Plan nennt noch keinen ihrer Teile.')))
-    else if(!stage.fresh.length&&!stage.gone.length&&!stage.renamed)story.append(make('p',stage.ground?t('The built-up area changes.','Die bebaute Fläche ändert sich.'):t('Changes to parts without a name.','Änderungen an Teilen ohne Namen.')))
+    else if(!stage.told&&!stage.fresh.length&&!stage.gone.length&&!stage.renamed)story.append(make('p',stage.ground?t('The built-up area changes.','Die bebaute Fläche ändert sich.'):t('Changes to parts without a name.','Änderungen an Teilen ohne Namen.')))
     line(t('Events','Ereignisse'),events.map(row=>button(row[9+german],short(row[0]),()=>event(row))))
   }
   function labels(){
@@ -82,8 +83,8 @@ export function cityStages(dock,{show,open,event,leave}){
     }
     strip.setAttribute('aria-label',t('Stages of the city','Entwicklungsstufen der Stadt'))
     if(!plan)return
-    strip.replaceChildren(...stages.map(({year},i)=>{
-      const b=make('button',short(year))
+    strip.replaceChildren(...stages.map(({year,told},i)=>{
+      const b=make('button',told?told.label[Number(language==='de')]:short(year))
       b.onclick=()=>{pause();go(i)}
       return b
     }))
@@ -103,7 +104,8 @@ export function cityStages(dock,{show,open,event,leave}){
   q('[data-close]').onclick=close
   onLanguage(labels)
   // A plan that shows fewer years, as in 3D, has stages only within them.
-  const divide=plan=>stagesOf(bounds?{...plan,span:bounds}:plan)
+  // A year told day by day becomes one stage for each of its moments.
+  const divide=plan=>stagesOf(bounds?{...plan,span:bounds}:plan).flatMap(stage=>plan.days?.year===stage.year?plan.days.moments.map((told,moment)=>({...stage,told,moment,...moment?{fresh:[],gone:[],renamed:false}:{}})):[stage])
   return {
     pause,close,
     limit(span){

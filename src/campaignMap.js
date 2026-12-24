@@ -1,6 +1,7 @@
 import {SEA,rounded} from './curve.js'
 import {language} from './i18n.js'
 import {writeAlong} from './routeLabels.js'
+import {reached,trackOf} from './voyages.js'
 import {begin,free,tappable,read,shape,slim,strength,vectors,write} from './vectorMap.js'
 
 // Routes of armies and fleets, drawn over the relief or over another drawn map.
@@ -27,6 +28,17 @@ export function lanes(routes){
     done.push({parts,lane})
     return lane
   })
+}
+
+// Marks routes that an earlier campaign of the same file has too, such as a voyage in a war and in the life of
+// its captain. They show only when their own campaign is chosen. Shared campaigns can be hidden, so they do not count.
+export function twins(campaigns){
+  const known=new Set()
+  for(const {routes} of campaigns.filter(c=>!c.shared))for(const r of routes){
+    const key=[r.side,r.kind,r.years,r.names,r.dates,r.points].join('|')
+    r.twin=known.has(key)
+    known.add(key)
+  }
 }
 
 // From how many pixels per degree each route shows while many campaigns share the map. The longest advance
@@ -56,6 +68,8 @@ export function room(campaigns){
 // view.noFronts leaves them to the map.
 export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
   let data,loading,focus=null,mark=()=>{},crowd=''
+  // The minutes of a campaign that plays by day and hour, otherwise null.
+  let clock=null
   const at=[0,0,0]
   function load(){
     return loading??=read('campaigns/'+file).then(({sides,campaigns,title,short})=>{
@@ -64,9 +78,10 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
         return {...c,routes:c.routes.map(([side,kind,years,en,de,when,wann],n)=>{
           const item=rounded(courses[n],kind==='s'?SEA:undefined)
           const about={names:[en,de],dates:[when,wann],years,colour:sides[side][0],kind,side:sides[side].slice(1),campaign:c.name,stops:[file,c.id,n],points:courses[n].points}
-          return Object.assign(item,{about,side,kind,years,lane:lane[n],colour:sides[side][0],names:[en,de],dates:[when,wann]})
+          return Object.assign(item,{places:courses[n].points,about,side,kind,years,lane:lane[n],colour:sides[side][0],names:[en,de],dates:[when,wann]})
         })}
       })}
+      twins(data.campaigns)
     }).catch(error=>{loading=null;throw error})
   }
   // A chosen campaign stays alone on the map until the visible years change.
@@ -82,9 +97,29 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
   }
   function pick(next){
     focus=next
+    clock=null
     mark()
   }
-  const routes=(campaigns,{years,noRoutes,noFronts})=>campaigns.flatMap(c=>c.routes).filter(r=>(r.kind==='f'?!noFronts:!noRoutes)&&!hidden.has(r.side)&&(focus||!years||overlaps(r.years,years)))
+  const routes=(campaigns,{years,noRoutes,noFronts})=>campaigns.flatMap(c=>c.routes).filter(r=>(r.kind==='f'?!noFronts:!noRoutes)&&!hidden.has(r.side)&&(focus||!r.twin&&(!years||overlaps(r.years,years))))
+  // Loads the times of a campaign once and gives each of its ships a track.
+  async function voyage(campaign){
+    if(!campaign.days)return null
+    const [stem,id]=campaign.days,entry=(await read('days/'+stem))[id]
+    for(const [n,[times,lost]] of Object.entries(entry.routes)){
+      const r=campaign.routes[n]
+      r.track??=trackOf(r.places,r.points,times)
+      r.lost=lost
+    }
+    return entry
+  }
+  // How far a ship has come. One whose next voyage has begun leaves the end of the last, and aircraft go home.
+  function passed(r){
+    if(clock===null||!r.track)return Infinity
+    const end=r.track.keys.at(-1)[0]
+    if(clock>end&&(r.kind==='l'||focus.campaign.routes.some(o=>o!==r&&o.track&&o.names[0]===r.names[0]&&o.track.keys[0][0]>=end&&o.track.keys[0][0]<=clock)))r.gone=true
+    else r.gone=false
+    return reached(r.track,clock)
+  }
   function base(ctx,view){
     // The roads lie below the armies.
     view.roads?.(ctx,true)
@@ -104,15 +139,25 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     for(const r of shown){
-      r.trace=null
+      r.trace=r.ship=null
       const open=!calm||!r.need?1:Math.min(1,(size/r.need-1)*6)
       if(open<=0||!seen(r))continue
+      const until=passed(r)
+      if(until===null)continue
       const v=vectors(r,view.globe),turn=place.turn?.(r),trace=[],aside=r.lane*width*1.4
       for(let i=0;i<v.length;i+=3){
         place(v,i,at,turn)
-        if(at[2]>0)trace.push([at[0]+aside,at[1]+aside])
+        const spot=at[2]>0&&[at[0]+aside,at[1]+aside]
+        // The ship is on its way from the last point to this one.
+        if(i/3>until){
+          const before=trace.at(-1),part=until-(i/3-1)
+          if(spot&&before)trace.push(before.map((from,k)=>from+(spot[k]-from)*part))
+          break
+        }
+        if(spot)trace.push(spot)
         else if(trace.length)break
       }
+      if(until<Infinity&&!r.gone)r.ship=trace.at(-1)
       if(trace.length<2)continue
       r.trace=trace
       tappable(view,r.about,{trace})
@@ -120,7 +165,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
       let bx,by
       // The arrowhead points along the last stretch of the line.
       for(let i=trace.length-2;i>=0;i--){[bx,by]=trace[i];if(Math.hypot(ex-bx,ey-by)>width*3.2)break}
-      const long=Math.hypot(ex-bx,ey-by)||1,ux=(ex-bx)/long,uy=(ey-by)/long,head=Math.max(5,wide*2.6)*less,arrow=r.kind!=='f'
+      const long=Math.hypot(ex-bx,ey-by)||1,ux=(ex-bx)/long,uy=(ey-by)/long,head=Math.max(5,wide*2.6)*less,arrow=r.kind!=='f'&&until===Infinity
       const path=()=>{
         ctx.beginPath()
         trace.forEach(([x,y],i)=>{
@@ -147,6 +192,34 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
     }
     ctx.restore()
   }
+  // The ships of a campaign that plays, with their names. A cross marks one that is lost.
+  function ships(ctx,shown,boxes,{w,h}){
+    const german=Number(language==='de')
+    for(const r of shown)boxes.push([r.ship[0]-7,r.ship[1]-7,r.ship[0]+7,r.ship[1]+7])
+    ctx.textBaseline='middle';ctx.textAlign='left'
+    ctx.font='700 12.5px Georgia,"Times New Roman",serif'
+    for(const r of shown){
+      const [x,y]=r.ship,sunk=r.lost&&clock>=r.track.keys.at(-1)[0]
+      ctx.beginPath()
+      if(sunk){
+        ctx.moveTo(x-5,y-5);ctx.lineTo(x+5,y+5);ctx.moveTo(x+5,y-5);ctx.lineTo(x-5,y+5)
+        ctx.strokeStyle=halo;ctx.lineWidth=6;ctx.stroke()
+        ctx.strokeStyle=r.colour;ctx.lineWidth=3;ctx.stroke()
+      }else{
+        ctx.arc(x,y,5,0,7)
+        ctx.fillStyle=r.colour;ctx.fill()
+        ctx.strokeStyle=halo;ctx.lineWidth=2;ctx.stroke()
+      }
+      const name=r.names[german],wide=ctx.measureText(name).width
+      for(const [left,mid] of [[x+10,y],[x-10-wide,y],[x-wide/2,y-15],[x-wide/2,y+15],[x+10,y-13],[x+10,y+13],[x-10-wide,y-13],[x-10-wide,y+13],[x+14,y-27],[x+14,y+27],[x-14-wide,y-27],[x-14-wide,y+27]]){
+        const box=[left-2,mid-7,left+wide+2,mid+7]
+        if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(boxes,box))continue
+        boxes.push(box)
+        write(ctx,name,left,mid,r.colour,halo,3.4)
+        break
+      }
+    }
+  }
   // Names and dates of the routes, along their lines where there is room, otherwise beside them. Adds the space they use to boxes.
   function places(ctx,view,boxes=[]){
     if(!data)return
@@ -157,7 +230,9 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
     ctx.lineJoin='round'
     const type=size<14?11:12.5
     // The main route of each campaign chooses its place first.
-    const shown=routes(campaigns,view).filter(r=>r.trace).sort((a,b)=>(a.need||0)-(b.need||0))
+    const all=routes(campaigns,view)
+    if(clock!==null)ships(ctx,all.filter(r=>r.ship),boxes,view)
+    const shown=all.filter(r=>r.trace&&(clock===null||!r.track)).sort((a,b)=>(a.need||0)-(b.need||0))
     for(const r of shown){
       const trace=r.trace
       // From afar only what fits along the lines.
@@ -204,6 +279,10 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
         if(campaign){api.showRoutes();owner.pick({campaign,span});api.camera(...campaign.view)}
         else api.home()
         draw()
+        // Its times arrive a moment later. By then the person may have chosen something else.
+        if(campaign?.days&&api.playDays)owner.voyage(campaign).then(entry=>{
+          if(owner.focused(campaign))api.playDays({name:campaign.name,...entry,show:owner.tick,leave:()=>owner.tick(null)})
+        }).catch(error=>console.error(error))
       }
       return b
     })
@@ -214,6 +293,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
     for(const [map] of guests)map.follow(mark)
     mark()
     list.append(...buttons)
+    api.playable?.(file,id=>buttons.find(b=>b.campaign?.days?.join()===file+','+id)?.click())
     const sides=offers.flatMap(([c,map])=>map.sides(c)).filter(([,name],i,all)=>all.findIndex(s=>s[1]===name)===i)
     key.append(...sides.map(([colour,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',colour);return s}))
     const kinds=new Set(offers.flatMap(([c])=>c.routes.map(r=>r.kind)))
@@ -222,7 +302,9 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
     host.append(heading,list,key)
   }
   const self={
-    load,base,places,controls,settle,pick,
+    load,base,places,controls,settle,pick,voyage,
+    tick(minutes){clock=focus?minutes:null;draw()},
+    focused:campaign=>focus?.campaign===campaign,
     chosen:()=>focus?.campaign,
     follow:run=>{mark=run},
     sides:campaign=>campaign.routes.map(r=>data.sides[r.side]),

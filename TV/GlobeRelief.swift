@@ -16,7 +16,7 @@ final class GlobeRelief {
     private(set) var ready=false
     /// Cover, shade, shore, sea and the shared tiles, in the order of the shader.
     @ObservationIgnored private(set) var textures:[MTLTexture?]=[]
-    /// West, north and size in degrees of the tile in each slot. A size below zero marks an empty one.
+    /// West, north and size in degrees of the tile in each slot, and how far it has faded in. A size below zero marks an empty one.
     @ObservationIgnored private(set) var places=[SIMD4<Double>](repeating:SIMD4(0,0,-1,0),count:slots)
     var spots:[SIMD4<Float>] {places.map { SIMD4<Float>($0) }}
     @ObservationIgnored private var levels:[Level]=[]
@@ -131,12 +131,25 @@ final class GlobeRelief {
     }
     private func place(_ tile:Tile,_ pixels:Pixels) {
         let names=Set(needed.map(\.name))
-        guard names.contains(tile.name),let atlas=textures.last ?? nil,
+        guard names.contains(tile.name),
               let slot=held.firstIndex(of:"") ?? held.firstIndex(where:{ !names.contains($0) }) else {return}
-        atlas.replace(region:MTLRegionMake2D(0,0,pixels.width,pixels.height),mipmapLevel:0,slice:slot,withBytes:pixels.bytes,bytesPerRow:pixels.width,bytesPerImage:0)
+        let used=places[slot].z>0
         held[slot]=tile.name
-        places[slot]=SIMD4(tile.west,tile.north,tile.size,0)
-        version+=1
+        places[slot]=SIMD4(0,0,-1,0)
+        if used {version+=1}
+        Task {
+            // Pictures under way may still read the old tile.
+            if used {try? await Task.sleep(for:.milliseconds(80))}
+            guard held[slot]==tile.name,let atlas=textures.last ?? nil else {return}
+            atlas.replace(region:MTLRegionMake2D(0,0,pixels.width,pixels.height),mipmapLevel:0,slice:slot,withBytes:pixels.bytes,bytesPerRow:pixels.width,bytesPerImage:0)
+            // A new tile fades in over the coarser one below it.
+            for step in 1...12 {
+                guard held[slot]==tile.name else {return}
+                places[slot]=SIMD4(tile.west,tile.north,tile.size,Double(step)/12)
+                version+=1
+                if step<12 {try? await Task.sleep(for:.milliseconds(25))}
+            }
+        }
     }
 }
 

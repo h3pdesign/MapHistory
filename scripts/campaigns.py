@@ -18,12 +18,21 @@ Part of a campaign is shared with the numbers of its routes, its years, view and
 A line "title | English | German" replaces the heading Campaigns above the buttons.
 Routes by sea need only their stops. sealanes.py leads them around land. It needs NumPy and Shapely.
 Labels along the lines have at most three words, see scripts/shorten.py and data/short-names.txt.
+A place may end with a time, "Lodi 9.5,45.31 @1796-05-10T09:00". A campaign with times plays by day and hour, see
+src/voyages.js. The ship moves evenly between two times, places without one lie on its way, and the same place twice
+lets it wait. An x after the last time marks it as lost there. Lines below the campaign add its moments, with a view
+of their own or without, and may name the clock:
+! 1941-05-24T06:00 -31.8,63.3,45 | Hood blows up | Die Hood explodiert | A sentence. | Ein Satz.
+clock | Ship's time | Bordzeit
+The times go to public/days, which loads when someone plays the campaign.
 Longitudes beyond 180 continue a route across the date line. Lines with # are comments.
 """
 import json
 import re
+from calendar import timegm
 from collections import defaultdict
 from pathlib import Path
+from time import strptime
 from shorten import short
 
 from sealanes import way
@@ -33,6 +42,8 @@ out = root/'public/campaigns'
 out.mkdir(exist_ok=True)
 named = root/'public/stops'
 named.mkdir(exist_ok=True)
+timed = root/'public/days'
+timed.mkdir(exist_ok=True)
 
 spelled = {'IleAVache':'Île-à-Vache','CastelodeVide':'Castelo de Vide','BarLeDuc':'Bar-le-Duc','VitryLeFrancois':'Vitry-le-François'}
 def spell(name):
@@ -48,9 +59,11 @@ def years(text):
     assert first and last and first<=last,text
     return [first,last]
 
+minutes = lambda text:timegm(strptime(text,'%Y-%m-%dT%H:%M'))//60
+
 files,stops = {},defaultdict(list)
 for file in sorted((root/'data/campaigns').glob('*.txt')):
-    sides,campaigns,title = {},[],[]
+    sides,campaigns,title,days = {},[],[],defaultdict(lambda:dict(routes={},moments=[]))
     for number,line in enumerate(file.read_text().splitlines(),1):
         if not line.strip() or line.startswith('#'):continue
         try:
@@ -63,6 +76,15 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 colour,*name = rest
                 assert re.fullmatch('#[0-9a-f]{6}',colour) and len(name)==2
                 sides[head[5:]] = [colour,*name]
+            elif head=='clock':
+                days[campaigns[-1]['id']]['clock'] = rest
+                assert len(rest)==2
+            elif head.startswith('! '):
+                when,*view = head[2:].split()
+                view = [float(v) for v in view[0].split(',')] if view else None
+                moments = days[campaigns[-1]['id']]['moments']
+                assert len(rest)==4 and (not view or len(view)==3) and (not moments or moments[-1][0]<=minutes(when))
+                moments.append([minutes(when),*rest,view])
             elif head.startswith('+ '):
                 name,_,part = head[2:].partition(':')
                 own = None
@@ -82,8 +104,9 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 campaign = campaigns[-1]
                 span = years(limit[0]) if limit else campaign['years']
                 assert side in sides and kind in 'arsljdf' and len(text)==4 and campaign['years'][0]<=span[0]<=span[1]<=campaign['years'][1]
-                course,names = [],[]
+                course,names,times,lost = [],[],[],False
                 for place in places.split(';'):
+                    place,_,when = place.partition('@')
                     *name,at = place.split()
                     x,y = map(float,at.split(','))
                     name = spell(' '.join(name))
@@ -92,6 +115,10 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                     assert -90<=y<=90 and -360<=x<=360 and (not course or abs(x-course[-1][0])<180),place
                     if course and kind=='s':course += way(course[-1],(x,y))
                     course.append((x,y))
+                    if when:
+                        assert not lost and (not times or times[-1][1]<=minutes(when.strip('x '))),place
+                        lost = when.strip().endswith('x')
+                        times.append([len(course)-1,minutes(when.strip('x '))])
                 points,last = [],(0,0)
                 for x,y in course:
                     point = (round(x*1000),round(y*1000))
@@ -100,8 +127,17 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 assert len(points)>=4
                 campaign['routes'].append([side,kind,span,*text,points])
                 stops[(file.stem,campaign['id'])].append(names)
+                if times:
+                    assert len(times)>1 and times[0][0]==0 and times[-1][0]==len(course)-1
+                    days[campaign['id']]['routes'][len(campaign['routes'])-1] = [times,lost]
         except (AssertionError,ValueError,AttributeError,IndexError) as error:
             raise SystemExit(f'{file.name}:{number}: {error or "wrong format"}\n{line}')
+    if days:
+        for ident,entry in days.items():
+            assert entry['routes'] and entry['moments'],f'{file.name}: {ident} needs times and moments'
+            # Where to find the times. Shared campaigns keep this address.
+            next(c for c in campaigns if c.get('id')==ident)['days'] = [file.stem,ident]
+        (timed/(file.stem+'.json')).write_text(json.dumps(days,ensure_ascii=False,separators=(',',':'))+'\n')
     files[file.stem] = dict(sides=sides,campaigns=campaigns,**(dict(title=title) if title else {}))
 
 # Which routes of the other campaign a shared one has, by its list of routes.
@@ -126,7 +162,7 @@ def share(name,match,sides,line,own):
     if own:
         if len(routes)!=len(own['part']):raise SystemExit(f'{line}: no such route')
         parts[id(routes)] = own['part']
-        found = [{**found[0],'years':own['years'],'view':own['view'],'name':own['name']}]
+        found = [{**{k:v for k,v in found[0].items() if k!='days'},'years':own['years'],'view':own['view'],'name':own['name']}]
     return {**found[0],'id':f'{stem}-{ident}','shared':True,'routes':routes}
 
 for stem,data in files.items():

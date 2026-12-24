@@ -1,6 +1,7 @@
 import {language} from './i18n.js'
 import {trail,writeAlong} from './routeLabels.js'
 import {curved} from './planEdges.js'
+import {german} from './siteNames.js'
 import {begin,free,measured,tappable,read,rounded,shape,strength,vectors,town,write} from './vectorMap.js'
 
 // Ancient regions as shapes and labels: the flood plain, rivers, sites and the ground plans of
@@ -58,8 +59,8 @@ export function siteMap(draw,folder){
         // A map with many places can show them earlier.
         steps:data.steps||steps,
         ...layers(data,1),
-        places:data.places.map(([rank,lon,lat,name,other,kind])=>({rank,name,other,kind,points:[lon,lat]})),
-        regions:data.regions.map(([rank,lon,lat,name,other])=>({rank,name:name.toUpperCase(),other,points:[lon,lat]}))
+        places:data.places.map(([rank,lon,lat,name,other,kind])=>({rank,name,names:[name,german(name)],others:[other,german(other)],kind,points:[lon,lat]})),
+        regions:data.regions.map(([rank,lon,lat,name,other])=>({rank,names:[name,german(name)].map(n=>n.toUpperCase()),others:[other,german(other)],points:[lon,lat]}))
       })
     }).catch(error=>{map=loading=null;throw error})
   }
@@ -79,7 +80,7 @@ export function siteMap(draw,folder){
       detail={
         ...layers(data,10),named:map.ways&&named(data,10),
         marks:data.marks.map(([kind,rings])=>({kind,rings:rings.map(r=>shape(r,1e6))})),walls:data.walls.map(w=>shape(w,1e6)),
-        labels:data.labels.map(([rank,lon,lat,name,kind,half])=>({rank,name,kind,half,points:[lon,lat],part:whole(lon,lat,name)}))
+        labels:data.labels.map(([rank,lon,lat,name,kind,half])=>({rank,name,names:[name,german(name)],kind,half,points:[lon,lat],part:whole(lon,lat,name)}))
       }
       draw()
     }).catch(()=>{})
@@ -190,7 +191,7 @@ export function siteMap(draw,folder){
   }
   function places(ctx,view,boxes=[]){
     if(!map)return
-    const {size,seen,place}=begin(ctx,view),{globe,w,h}=view,taken=boxes
+    const {size,seen,place}=begin(ctx,view),{globe,w,h}=view,taken=boxes,de=Number(language==='de')
     const spot=(p,edge)=>{
       place(vectors(p,globe),0,at)
       return at[2]>.05&&at[0]>edge&&at[0]<w-edge&&at[1]>edge&&at[1]<h-edge
@@ -201,15 +202,15 @@ export function siteMap(draw,folder){
     let named=0
     function tag(p,x,y,r,type,weight,mark={}){
       ctx.font=`${weight} ${type}px Georgia,"Times New Roman",serif`
-      const second=p.other&&size>60,wide=Math.max(ctx.measureText(p.name).width,second?ctx.measureText(p.other).width*.92:0),low=second?type+5:type/2+2
+      const name=p.names[de],other=p.others?.[de],second=other&&size>60,wide=Math.max(ctx.measureText(name).width,second?ctx.measureText(other).width*.92:0),low=second?type+5:type/2+2
       // Large ground plans carry their name inside.
       const inside=p.half*size>Math.min(20,wide*.42)?[[x-wide/2,y]]:[]
       for(const [left,mid] of [...inside,[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-low-1],[x-wide/2,y+r+type*.8]]){
         const area=[left-2,mid-type/2-2,left+wide+2,mid+low]
         if(area[0]<2||area[2]>w-2||area[1]<2||area[3]>h-2||!free(taken,area))continue
         taken.push(mark.box=area);named++
-        write(ctx,p.name,left,mid,ink.text,ink.halo)
-        if(second){ctx.font=`italic ${type-1.5}px Georgia,"Times New Roman",serif`;write(ctx,p.other,left,mid+type,ink.region,ink.halo)}
+        write(ctx,name,left,mid,ink.text,ink.halo)
+        if(second){ctx.font=`italic ${type-1.5}px Georgia,"Times New Roman",serif`;write(ctx,other,left,mid+type,ink.region,ink.halo)}
         break
       }
     }
@@ -221,14 +222,14 @@ export function siteMap(draw,folder){
         const [x,y]=at,letters=p.rank<3?Math.min(20,10+Math.log2(size/8)*1.8):12.5
         ctx.font=`600 ${letters}px Georgia,"Times New Roman",serif`
         if('letterSpacing' in ctx)ctx.letterSpacing=letters*.14+'px'
-        const wide=ctx.measureText(p.name).width,second=p.other&&size>14
+        const name=p.names[de],other=p.others[de],wide=ctx.measureText(name).width,second=other&&size>14
         for(const shift of [0,-1.6,1.6,-3.2,3.2]){
           const mid=y+shift*letters,bounds=[x-wide/2-2,mid-letters*.7,x+wide/2+2,mid+letters*(second?1.7:.7)]
           if(!free(taken,bounds))continue
           taken.push(bounds)
-          write(ctx,p.name,x,mid,ink.region,ink.halo,2.5)
+          write(ctx,name,x,mid,ink.region,ink.halo,2.5)
           if('letterSpacing' in ctx)ctx.letterSpacing='0px'
-          if(second){ctx.font=`italic ${letters*.82}px Georgia,"Times New Roman",serif`;write(ctx,p.other,x,mid+letters*1.1,ink.region,ink.halo,2.5)}
+          if(second){ctx.font=`italic ${letters*.82}px Georgia,"Times New Roman",serif`;write(ctx,other,x,mid+letters*1.1,ink.region,ink.halo,2.5)}
           break
         }
         if('letterSpacing' in ctx)ctx.letterSpacing='0px'
@@ -252,7 +253,7 @@ export function siteMap(draw,folder){
     // Names along the roads come after the towns, where there is room.
     if(map.named&&!view.noRoads&&size>14&&size<monuments[0])for(const way of (size>45&&detail||map).named){
       const near=way.roads.concat(size>25?way.causeways:[]).filter(seen)
-      if(near.length)writeAlong(ctx,view,taken,trail(near,place,globe,size),way.about,{text:way.about.label[Number(language==='de')],colour:ink.road,halo:ink.halo,type:size>60?11:10})
+      if(near.length)writeAlong(ctx,view,taken,trail(near,place,globe,size),way.about,{text:way.about.label[de],colour:ink.road,halo:ink.halo,type:size>60?11:10})
     }
     if(detail&&size>monuments[0])for(const p of detail.labels){
       if(size<monuments[p.rank]||named>=160||!spot(p,4)||view.covers?.(p.points))continue

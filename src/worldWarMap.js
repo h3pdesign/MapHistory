@@ -54,7 +54,8 @@ export function worldWarMap(draw,id,start,dated){
   function places(ctx,view,boxes=[]){
     if(!states)return
     const taken=boxes
-    if(!view.together)land?.caption(ctx,view,taken)
+    // A campaign that plays by the hour shows its own time.
+    if(!view.together&&!campaigns.chosen()?.days)land?.caption(ctx,view,taken)
     campaigns.places(ctx,land?{...view,noFronts:true}:view,taken)
     const {size,place}=begin(ctx,view),{globe,w,h}=view,german=Number(language==='de'),solid=strength(view.alpha)
     ctx.save()

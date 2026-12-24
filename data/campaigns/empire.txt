@@ -8,6 +8,8 @@ side C | #3f6ea8 | Scots | Schotten
 side L | #5d5470 | Local states and peoples | Einheimische Staaten und Völker
 side R | #7a5a1e | Boers | Buren
 side W | #2e7d4f | Migrants from the colonies | Einwanderer aus den Kolonien
+side T | #1f4e79 | White Star Line | White Star Line
+side K | #b3541e | Cunard Line | Cunard Line
 side G | #5b8fb0 | Argentina and the United States | Argentinien und die Vereinigten Staaten
 
 = virginia | 1585-1620 | -58,41,2.6 | 1585–1620 First settlements in America | 1585–1620 Erste Siedlungen in Amerika
@@ -87,6 +89,28 @@ R a 1899 | Piet Cronjé | Piet Cronjé | October 1899 | Oktober 1899 | Lichtenbu
 H a 1899-1900 | Redvers Buller | Redvers Buller | November 1899 – June 1900 | November 1899 – Juni 1900 | Durban 31.029,-29.858; Pietermaritzburg 30.38,-29.6; Colenso 29.82,-28.73; Spion Kop 29.516,-28.65; Colenso 29.82,-28.73; Ladysmith 29.781,-28.56; Dundee 30.23,-28.17; Volksrust 29.88,-27.37
 H a 1900 | Lord Roberts | Lord Roberts | February–August 1900 | Februar–August 1900 | Cape Town 18.424,-33.92; Beaufort West 22.58,-32.35; De Aar 24.01,-30.65; Modder River 24.63,-29.04; Paardeberg 25.09,-28.98; Bloemfontein 26.21,-29.12; Kroonstad 27.23,-27.65; Johannesburg 28.05,-26.2; Pretoria 28.188,-25.747; Bergendal 30.0,-25.73; Komatipoort 31.95,-25.43
 H a 1900 | Relief of Mafeking | Entsatz von Mafeking | May 1900 | Mai 1900 | Kimberley 24.76,-28.74; Vryburg 24.73,-26.96; Mafeking 25.644,-25.853
+
+# Times are ship's time as on board, from Halpern's chronology (titanicology.com), the reports of the two inquiries and the fact sheet
+# of Royal Museums Greenwich. In the night of the sinking both ships had almost the same time, two hours ahead of New York.
+# Places without a time are bends of an assumed course.
+= titanic | 1912 | -38,46,2.6 | 1912 The Titanic and the Carpathia | 1912 Titanic und Carpathia
+clock | Ship's time | Bordzeit
+T s | Titanic | Titanic | 2–4 April 1912 | 2.–4. April 1912 | Belfast -5.9,54.62 @1912-04-02T20:00; Belfast Lough -5.65,54.7; -5.3,54.68; Irish Sea -5.3,53.5; Smalls Lighthouse -5.85,51.72 @1912-04-03T07:20; Land’s End -5.95,50.0 @1912-04-03T12:30; off the Lizard -5.2,49.8; English Channel -3,50.05; off the Isle of Wight -1.2,50.45; -.95,50.68; Southampton -1.395,50.89 @1912-04-04T01:00
+T s | Titanic | Titanic | 10–15 April 1912 | 10.–15. April 1912 | Southampton -1.395,50.89 @1912-04-10T12:15; -.95,50.68; Cherbourg -1.62,49.67 @1912-04-10T18:35; Cherbourg -1.62,49.67 @1912-04-10T20:10; off the Lizard -5.2,49.75; off Land’s End -6.2,49.75; Queenstown -8.25,51.76 @1912-04-11T11:30; Queenstown -8.25,51.76 @1912-04-11T13:30; Daunt’s Rock -8.267,51.717 @1912-04-11T13:55; off Fastnet -9.6,51.3; North Atlantic -20.717,50.1 @1912-04-12T12:00; North Atlantic -33.167,47.367 @1912-04-13T12:00; North Atlantic -44.517,43.033 @1912-04-14T12:00; The Corner -47,42 @1912-04-14T17:50; Iceberg -49.917,41.758 @1912-04-14T23:40; Wreck of the Titanic -49.947,41.725 @1912-04-15T02:20x
+K s | Carpathia | Carpathia | 11–15 April 1912 | 11.–15. April 1912 | New York -74.012,40.742 @1912-04-11T12:00; -74.04,40.62; Ambrose Channel -73.817,40.45; Call for help -49.217,41.167 @1912-04-15T00:35; Lifeboats -49.96,41.66 @1912-04-15T04:05
+K s | Carpathia | Carpathia | 15–18 April 1912 | 15.–18. April 1912 | Lifeboats -49.96,41.66 @1912-04-15T04:05; Wreckage -50,41.617 @1912-04-15T08:50; South of the ice field -50.467,41.25 @1912-04-15T12:00; North Atlantic -51.75,41.25 @1912-04-15T16:27; Nantucket Shoals -69.467,40.55; Ambrose Channel -73.817,40.45; -74.04,40.62; New York -74.012,40.742 @1912-04-18T21:25
+! 1912-04-02T20:00 -4,52.4,16 | Trials completed | Probefahrt beendet | Titanic leaves Belfast after one day of sea trials. | Nach einem Tag Probefahrt verlässt die Titanic Belfast.
+! 1912-04-10T12:15 -4,50.6,20 | Maiden voyage begins | Beginn der Jungfernfahrt | Titanic leaves Southampton for New York. | Die Titanic läuft von Southampton nach New York aus.
+! 1912-04-10T18:35 -4,50.6,20 | Cherbourg | Cherbourg | 274 passengers come aboard. | 274 Passagiere kommen an Bord.
+! 1912-04-11T11:30 -6,50.8,18 | Queenstown | Queenstown | 120 more passengers join the ship at today’s Cobh, her last port of call. | Im heutigen Cobh, dem letzten Hafen, steigen 120 weitere Passagiere zu.
+! 1912-04-14T09:12 -46.5,42.6,14 | First ice warning | Erste Eiswarnung | Caronia reports icebergs and field ice at 42° N, between 49° and 51° W. | Die Caronia meldet Eisberge und Feldeis auf 42° N zwischen 49° und 51° W.
+! 1912-04-14T17:50 -46.5,42.6,14 | The Corner | Der Wendepunkt | Titanic turns west towards New York and keeps her speed. | Die Titanic dreht nach Westen Richtung New York und behält ihr Tempo bei.
+! 1912-04-14T23:40 -49.6,41.5,90 | Collision | Kollision | The starboard side strikes an iceberg. | Die Steuerbordseite streift einen Eisberg.
+! 1912-04-15T00:27 -49.6,41.5,90 | Call for help | Notruf | The first distress call goes out. Carpathia, some 58 miles away, turns a few minutes later. | Der erste Notruf geht hinaus. Die rund 58 Seemeilen entfernte Carpathia dreht wenige Minuten später um.
+! 1912-04-15T00:40 -49.6,41.5,90 | First lifeboat | Erstes Rettungsboot | Boat 7 is lowered. The boats have room for 1,178 of about 2,200 people. | Boot 7 wird gefiert. Die Boote bieten 1.178 von rund 2.200 Menschen Platz.
+! 1912-04-15T02:20 -49.6,41.5,90 | Titanic sinks | Die Titanic sinkt | About 1,500 people die in the icy water. | Etwa 1.500 Menschen sterben im eiskalten Wasser.
+! 1912-04-15T04:10 -49.6,41.5,90 | Rescue | Rettung | Carpathia picks up the first lifeboat and by morning has taken on some 700 survivors. | Die Carpathia nimmt das erste Rettungsboot auf und hat am Morgen rund 700 Überlebende an Bord.
+! 1912-04-18T21:25 -62,41.5,6 | New York | New York | Carpathia lands the survivors. | Die Carpathia bringt die Überlebenden an Land.
 
 = windrush | 1948 | -40,37,2.4 | 1948 Empire Windrush | 1948 Empire Windrush
 W s 1948 | From the Caribbean to Tilbury | Aus der Karibik nach Tilbury | May–June 1948 | Mai–Juni 1948 | Port of Spain -61.53,10.65; off Grenada -62.5,12.5; Kingston -76.8,17.95; off Haiti -74.8,18.2; Windward Passage -74.1,20; Tampico -97.8,22.25; Gulf of Mexico -90,24; Havana -82.35,23.16; off Florida -79.6,26.5; Bermuda -64.8,32.29; mid-Atlantic -35,43; off the Lizard -5.6,49.6; off Dover 1.5,51.1; Tilbury .36,51.455

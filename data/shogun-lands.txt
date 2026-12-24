@@ -1,0 +1,514 @@
+# Who held which provinces of Japan under the shoguns, read by scripts/japan.py for the map of public/shogun.
+#   colour KEY | #colour | English | German    a house or a group, as the key of the map names it
+#   FIRST-LAST                                 the years of the picture that follows
+#   KEY | provinces | English | German         a land; without a name it is only coloured
+# Provinces are written as in scripts/japan.py. Mutsu (-s south, -a Aizu, -h Pacific coast, -m Sendai, -i Hiraizumi,
+# -n Nambu, -t Tsugaru), Dewa (-s Shōnai, -m Yamagata, -y Yonezawa, -a Akita, -n north), Shinano, Omi and Yamato (-n, -s)
+# are cut into parts. Each picture stands for its years as a whole and gives a province to the house that held most of it.
+colour kama | #c9503f | Shogun's own provinces and Kamakura's direct rule | Eigene Provinzen des Shōguns und Gebiet Kamakuras
+colour court | #d9b25c | Court provinces with military governors of the shogun | Provinzen des Hofes mit Militärgouverneuren des Shōguns
+colour fuji | #7d9a5b | Northern Fujiwara, to 1189 | Nördliche Fujiwara, bis 1189
+colour roku | #e09a55 | Under the shogun's deputies in Kyoto (Rokuhara) | Unter den Statthaltern des Shōguns in Kyōto (Rokuhara)
+colour chin | #b77a4a | Under the shogun's deputies in Kyushu and Nagato | Unter den Statthaltern des Shōguns auf Kyūshū und in Nagato
+colour north | #d2804a | Northern Court and Ashikaga | Nordhof und Ashikaga
+colour south | #5f7fb8 | Southern Court | Südhof
+colour both | #a98fb0 | Fought over by both courts | Zwischen beiden Höfen umkämpft
+colour kubo | #8a6fae | Ashikaga of Kamakura and Koga | Ashikaga von Kamakura und Koga
+colour hoso | #c9503f | Hosokawa | Hosokawa
+colour hata | #7d9a5b | Hatakeyama | Hatakeyama
+colour shib | #d8a23c | Shiba | Shiba
+colour yama | #4f8a8b | Yamana | Yamana
+colour akam | #b56a8c | Akamatsu and Uragami | Akamatsu und Uragami
+colour isshi | #9db06a | Isshiki | Isshiki
+colour kyog | #8c7a5b | Kyōgoku and Rokkaku | Kyōgoku und Rokkaku
+colour ouch | #5f7fb8 | Ōuchi | Ōuchi
+colour uesu | #6b9ac4 | Uesugi | Uesugi
+colour ooth | #cbbf9a | Other houses, temples and leagues | Andere Häuser, Tempel und Bünde
+colour east | #c9503f | Eastern army of the Hosokawa | Ostheer der Hosokawa
+colour west | #4f8a8b | Western army of the Yamana | Westheer der Yamana
+colour ezo | #a9b79a | Ezo and Ryukyu, outside the shogunate | Ezo und Ryūkyū, außerhalb des Shōgunats
+colour amag | #a3673f | Amago | Amago
+colour mori | #5f7fb8 | Mōri | Mōri
+colour mats | #c9503f | Miyoshi | Miyoshi
+colour oda | #d2954a | Oda Nobunaga | Oda Nobunaga
+colour toku | #7d9a5b | Tokugawa Ieyasu | Tokugawa Ieyasu
+colour ima | #b56a8c | Imagawa | Imagawa
+colour take | #b8433a | Takeda | Takeda
+colour hojo | #8a6fae | Later Hōjō | Spätere Hōjō
+colour asak | #4f8a8b | Asakura and Azai | Asakura und Azai
+colour ikko | #6b7080 | Ikkō leagues of the Honganji | Ikkō-Bünde des Honganji
+colour chos | #9db06a | Chōsokabe | Chōsokabe
+colour otom | #d8c24a | Ōtomo | Ōtomo
+colour ryuz | #c98aa8 | Ryūzōji | Ryūzōji
+colour shim | #3f7f6a | Shimazu | Shimazu
+colour date | #7a5a33 | Date | Date
+colour hide | #d8a23c | Toyotomi Hideyoshi and his men | Toyotomi Hideyoshi und seine Gefolgsleute
+colour siege | #c9503f | Eastern side of Tokugawa Ieyasu | Ostseite Tokugawa Ieyasus
+colour ishi | #5f7fb8 | Western side of Ishida Mitsunari | Westseite Ishida Mitsunaris
+colour split | #c7b08a | Lords on both sides or neutral | Fürsten auf beiden Seiten oder neutral
+colour shog | #c9503f | Mostly shogun's land and small lords | Meist Land des Shōguns und kleine Fürsten
+colour kin | #d98a4a | Houses of the Tokugawa and Matsudaira | Häuser der Tokugawa und Matsudaira
+colour fudai | #d9b25c | Hereditary vassals of the Tokugawa | Erbliche Gefolgsleute der Tokugawa (Fudai)
+colour toza | #6b9ac4 | Outside lords (tozama) | Außenfürsten (Tozama)
+colour ryu | #4f8a8b | Ryukyu Kingdom under Satsuma | Königreich Ryūkyū unter Satsuma
+colour imp | #d9b25c | For the emperor by spring 1868 | Im Frühjahr 1868 aufseiten des Kaisers
+colour lead | #d2804a | Satsuma, Chōshū, Tosa and Hizen | Satsuma, Chōshū, Tosa und Hizen
+colour alli | #5f7fb8 | Northern alliance and Aizu | Nordbund und Aizu
+
+1185-1188
+kama | musashi sagami izu suruga kazusa shimosa shinano echigo bungo | Shogun's provinces | Provinzen des Shōguns
+court | yamashiro yamato kawachi izumi settsu iga ise shima owari mikawa totomi kai awa hitachi omi mino hida kozuke shimotsuke wakasa echizen kaga noto etchu sado tanba tango tajima inaba hoki izumo iwami oki harima mimasaka bizen bitchu bingo aki suo nagato kii awaji awa-s sanuki iyo tosa | Court provinces | Provinzen des Hofes
+court | chikuzen chikugo buzen hizen higo hyuga osumi satsuma iki tsushima amami | Kyushu | Kyūshū
+fuji | mutsu dewa | Northern Fujiwara | Nördliche Fujiwara
+ezo | ezo matsumae | Ezo
+ezo | okinawa | Okinawa
+
+1189-1221
+kama | musashi sagami izu suruga kazusa shimosa shinano echigo | Shogun's provinces | Provinzen des Shōguns
+kama | mutsu dewa | Mutsu and Dewa, taken in 1189 | Mutsu und Dewa, 1189 erobert
+court | yamashiro yamato kawachi izumi settsu iga ise shima owari mikawa totomi kai awa hitachi omi mino hida kozuke shimotsuke wakasa echizen kaga noto etchu sado tanba tango tajima inaba hoki izumo iwami oki harima mimasaka bizen bitchu bingo aki suo nagato kii awaji awa-s sanuki iyo tosa | Court provinces | Provinzen des Hofes
+court | chikuzen chikugo buzen bungo hizen higo hyuga osumi satsuma iki tsushima amami | Kyushu | Kyūshū
+ezo | ezo matsumae | Ezo
+ezo | okinawa | Okinawa
+
+1222-1333
+kama | musashi sagami izu suruga kazusa shimosa shinano echigo totomi kai awa hitachi kozuke shimotsuke hida etchu noto sado mikawa mutsu dewa | Kamakura | Kamakura
+roku | yamashiro yamato kawachi izumi settsu iga ise shima owari omi mino wakasa echizen kaga tanba tango tajima inaba hoki izumo iwami oki harima mimasaka bizen bitchu bingo aki kii awaji awa-s sanuki iyo tosa | Rokuhara (Kyoto) | Rokuhara (Kyōto)
+chin | suo nagato | Nagato
+chin | chikuzen chikugo buzen bungo hizen higo hyuga osumi satsuma iki tsushima amami | Kyushu | Kyūshū
+ezo | ezo matsumae | Ezo
+ezo | okinawa | Okinawa
+
+1334-1392
+north | yamashiro settsu tanba tango tajima inaba hoki izumo iwami oki harima mimasaka bizen bitchu bingo aki suo nagato omi mino hida wakasa echizen kaga noto etchu owari mikawa sado | Northern Court | Nordhof
+north | awa-s sanuki awaji tosa | Hosokawa | Hosokawa
+north | musashi sagami izu suruga kazusa awa shimosa totomi kai hitachi kozuke shimotsuke | Ashikaga of Kamakura | Ashikaga von Kamakura
+south | yamato kii kawachi izumi ise iga shima | Southern Court | Südhof
+both | shinano echigo mutsu dewa | |
+both | iyo | |
+both | chikuzen chikugo buzen bungo hizen higo hyuga osumi satsuma iki tsushima | Kyushu | Kyūshū
+ezo | ezo matsumae | Ezo
+ezo | okinawa amami | Ryukyu | Ryūkyū
+
+1393-1440
+hoso | awa-s sanuki tosa awaji | Hosokawa
+hoso | settsu tanba izumi | Hosokawa
+hoso | bitchu | |
+hata | kawachi kii | Hatakeyama
+hata | etchu noto | Hatakeyama
+shib | echizen | Shiba
+shib | owari totomi | Shiba
+yama | tajima inaba hoki | Yamana
+yama | iwami bingo aki | Yamana
+akam | harima bizen mimasaka | Akamatsu
+isshi | tango wakasa | Isshiki
+isshi | mikawa | Isshiki
+kyog | izumo oki | Kyōgoku
+kyog | hida | |
+kyog | omi | Kyōgoku and Rokkaku | Kyōgoku und Rokkaku
+ouch | suo nagato buzen chikuzen | Ōuchi
+uesu | echigo sado | Uesugi
+kubo | musashi sagami izu kazusa awa shimosa hitachi kozuke shimotsuke kai | Ashikaga of Kamakura | Ashikaga von Kamakura
+kubo | mutsu dewa | |
+ooth | yamashiro | Shogun and court | Shōgun und Hof
+ooth | yamato | Kōfukuji
+ooth | iga ise shima | |
+ooth | mino | Toki
+ooth | kaga | Togashi
+ooth | suruga | Imagawa
+ooth | shinano | Ogasawara
+ooth | iyo | Kōno
+ooth | hizen iki | Shibukawa
+ooth | tsushima | Sō
+ooth | bungo chikugo | Ōtomo
+ooth | higo | Kikuchi
+ooth | satsuma osumi hyuga | Shimazu
+ezo | ezo matsumae | Ezo
+ezo | okinawa amami | Ryukyu | Ryūkyū
+
+1441-1466
+hoso | awa-s sanuki tosa awaji | Hosokawa
+hoso | settsu tanba izumi | Hosokawa
+hoso | bitchu | |
+hoso | mikawa | |
+hata | kawachi kii | Hatakeyama
+hata | etchu noto | Hatakeyama
+shib | echizen | Shiba
+shib | owari totomi | Shiba
+yama | tajima inaba hoki harima mimasaka bizen | Yamana
+yama | iwami bingo aki | Yamana
+isshi | tango | Isshiki
+ooth | wakasa | Takeda
+kyog | izumo oki | Kyōgoku
+kyog | hida | |
+kyog | omi | Kyōgoku and Rokkaku | Kyōgoku und Rokkaku
+ouch | suo nagato buzen chikuzen | Ōuchi
+uesu | echigo sado | Uesugi
+uesu | kozuke musashi sagami izu | Uesugi
+kubo | shimosa kazusa awa hitachi shimotsuke | Ashikaga of Koga | Ashikaga von Koga
+ooth | mutsu-n mutsu-t dewa-n dewa-a | Nambu and Andō | Nambu und Andō
+ooth | mutsu-m mutsu-i | Ōsaki and Kasai | Ōsaki und Kasai
+ooth | mutsu-s mutsu-h mutsu-a dewa-m dewa-s dewa-y | Date, Ashina and others | Date, Ashina und andere
+ooth | yamashiro | Shogun and court | Shōgun und Hof
+ooth | yamato | Kōfukuji
+ooth | iga ise shima | |
+ooth | mino | Toki
+ooth | kaga | Togashi
+ooth | suruga | Imagawa
+ooth | shinano | Ogasawara
+ooth | kai | Takeda
+ooth | iyo | Kōno
+ooth | hizen iki | Shibukawa
+ooth | tsushima | Sō
+ooth | bungo chikugo | Ōtomo
+ooth | higo | Kikuchi
+ooth | satsuma osumi hyuga | Shimazu
+ezo | ezo matsumae | Ezo
+ezo | okinawa amami | Ryukyu | Ryūkyū
+
+1467-1477
+east | awa-s sanuki tosa awaji | Hosokawa
+east | settsu tanba izumi yamashiro | Hosokawa
+east | bitchu mikawa | |
+east | harima bizen mimasaka | Akamatsu
+east | wakasa | Takeda
+east | izumo oki hida omi-n | Kyōgoku
+east | kaga | Togashi
+east | etchu | Hatakeyama Masanaga
+east | suruga | Imagawa
+west | tajima inaba hoki | Yamana
+west | iwami bingo aki | Yamana
+west | suo nagato buzen chikuzen | Ōuchi
+west | tango | Isshiki
+west | mino | Toki
+west | omi-s | Rokkaku
+west | kawachi kii | Hatakeyama Yoshinari
+west | noto | Hatakeyama
+west | echizen owari totomi | Shiba
+west | iyo | Kōno
+uesu | echigo sado kozuke musashi sagami izu | Uesugi
+kubo | shimosa kazusa awa hitachi shimotsuke | Ashikaga of Koga | Ashikaga von Koga
+ooth | mutsu dewa | Date, Nambu and others | Date, Nambu und andere
+ooth | yamato iga ise shima | |
+ooth | shinano kai | |
+ooth | hizen iki | |
+ooth | tsushima | Sō
+ooth | bungo chikugo | Ōtomo
+ooth | higo | Kikuchi
+ooth | satsuma osumi hyuga | Shimazu
+ezo | ezo matsumae | Ezo
+ezo | okinawa amami | Ryukyu | Ryūkyū
+
+1478-1545
+hoso | awa-s sanuki awaji settsu tanba izumi yamashiro | Hosokawa
+hata | kawachi kii | Hatakeyama
+hata | noto etchu | Hatakeyama
+ouch | suo nagato buzen chikuzen | Ōuchi
+ouch | aki | |
+amag | izumo oki hoki | Amago
+yama | tajima inaba | Yamana
+yama | bingo | |
+akam | harima bizen mimasaka | Akamatsu and Uragami | Akamatsu und Uragami
+kyog | omi-n | Kyōgoku
+kyog | omi-s | Rokkaku
+asak | echizen | Asakura
+ikko | kaga | Ikkō league | Ikkō-Bund
+ima | suruga totomi | Imagawa
+take | kai | Takeda
+hojo | izu sagami | Hōjō
+uesu | musashi kozuke | Uesugi
+uesu | echigo sado | Uesugi and Nagao | Uesugi und Nagao
+kubo | shimosa | Ashikaga of Koga | Ashikaga von Koga
+shib | owari | Shiba
+otom | bungo chikugo | Ōtomo
+shim | satsuma osumi | Shimazu
+date | mutsu-s dewa-y | Date
+ooth | mutsu-a | Ashina
+ooth | mutsu-h | Sōma and Iwaki | Sōma und Iwaki
+ooth | mutsu-m mutsu-i | Ōsaki and Kasai | Ōsaki und Kasai
+ooth | mutsu-n mutsu-t | Nambu
+ooth | dewa-n dewa-a | Andō
+ooth | dewa-m dewa-s | Mogami
+ooth | hitachi | Satake
+ooth | shimotsuke | Utsunomiya
+ooth | awa kazusa | Satomi
+ooth | mino | Toki
+ooth | shinano | Ogasawara and others | Ogasawara und andere
+ooth | mikawa | Matsudaira
+ooth | hida | |
+ooth | wakasa tango | |
+ooth | ise shima iga | Kitabatake
+ooth | yamato | Kōfukuji
+ooth | bitchu | |
+ooth | iwami | |
+ooth | iyo | Kōno
+ooth | tosa | Ichijō and others | Ichijō und andere
+ooth | hizen iki | Shōni
+ooth | tsushima | Sō
+ooth | higo | Kikuchi
+ooth | hyuga | Itō
+ezo | ezo matsumae | Ezo
+ezo | okinawa amami | Ryukyu Kingdom | Königreich Ryūkyū
+
+1546-1567
+mats | awa-s sanuki awaji settsu izumi kawachi yamashiro tanba yamato | Miyoshi
+hata | kii | Hatakeyama
+hata | noto | Hatakeyama
+mori | aki suo nagato bingo iwami | Mōri
+amag | izumo oki hoki mimasaka | Amago
+yama | tajima inaba | Yamana
+akam | harima bizen | Akamatsu and Uragami | Akamatsu und Uragami
+kyog | omi-s | Rokkaku
+asak | omi-n | Azai
+asak | echizen | Asakura
+ikko | kaga | Ikkō league | Ikkō-Bund
+ima | suruga totomi mikawa | Imagawa
+oda | owari | Oda
+take | kai shinano-s | Takeda
+hojo | izu sagami musashi | Hōjō
+hojo | kozuke shimosa | |
+uesu | echigo shinano-n sado etchu | Uesugi (Nagao)
+otom | bungo chikugo buzen chikuzen | Ōtomo
+shim | satsuma osumi | Shimazu
+date | mutsu-s dewa-y | Date
+ooth | mutsu-a | Ashina
+ooth | mutsu-h | Sōma and Iwaki | Sōma und Iwaki
+ooth | mutsu-m mutsu-i | Ōsaki and Kasai | Ōsaki und Kasai
+ooth | mutsu-n mutsu-t | Nambu
+ooth | dewa-n dewa-a | Andō
+ooth | dewa-m dewa-s | Mogami and Daihōji | Mogami und Daihōji
+ooth | hitachi | Satake
+ooth | shimotsuke | Utsunomiya
+ooth | awa kazusa | Satomi
+ooth | mino | Saitō
+ooth | hida | |
+ooth | wakasa tango | |
+ooth | ise shima iga | Kitabatake
+ooth | bitchu | |
+ooth | iyo | Kōno
+ooth | tosa | Ichijō and others | Ichijō und andere
+ryuz | hizen iki | Ryūzōji
+ooth | tsushima | Sō
+ooth | higo | Sagara, Aso and others | Sagara, Aso und andere
+ooth | hyuga | Itō
+ezo | ezo matsumae | Ezo
+ezo | okinawa amami | Ryukyu Kingdom | Königreich Ryūkyū
+
+1568-1574
+oda | owari mino ise omi yamashiro iga shima | Oda Nobunaga
+oda | settsu izumi kawachi yamato wakasa echizen | |
+toku | mikawa totomi | Tokugawa
+take | kai shinano suruga kozuke | Takeda
+hojo | izu sagami musashi shimosa | Hōjō
+uesu | echigo sado etchu | Uesugi Kenshin
+ikko | kaga | Ikkō league | Ikkō-Bund
+hata | noto | Hatakeyama
+mats | awa-s sanuki awaji | Miyoshi
+mori | aki suo nagato bingo iwami izumo oki hoki bitchu | Mōri
+yama | tajima inaba | Yamana
+akam | harima | Akamatsu
+ooth | bizen mimasaka | Ukita and Uragami | Ukita und Uragami
+chos | tosa | Chōsokabe
+otom | bungo chikugo buzen chikuzen | Ōtomo
+ryuz | hizen iki | Ryūzōji
+shim | satsuma osumi | Shimazu
+date | mutsu-s dewa-y | Date
+ooth | mutsu-a | Ashina
+ooth | mutsu-h | Sōma and Iwaki | Sōma und Iwaki
+ooth | mutsu-m mutsu-i | Ōsaki and Kasai | Ōsaki und Kasai
+ooth | mutsu-n mutsu-t | Nambu
+ooth | dewa-n dewa-a | Andō
+ooth | dewa-m dewa-s | Mogami and Daihōji | Mogami und Daihōji
+ooth | hitachi | Satake
+ooth | shimotsuke | Utsunomiya
+ooth | awa kazusa | Satomi
+ooth | hida | |
+ooth | tanba tango | Hatano and Isshiki | Hatano und Isshiki
+ooth | kii | Saika, Negoro
+ooth | iyo | Kōno
+ooth | tsushima | Sō
+ooth | higo | Sagara, Aso and others | Sagara, Aso und andere
+ooth | hyuga | Itō
+ezo | ezo matsumae | Ezo
+ezo | okinawa amami | Ryukyu Kingdom | Königreich Ryūkyū
+
+1575-1582
+oda | owari mino ise omi yamashiro iga shima settsu izumi kawachi yamato wakasa echizen kaga noto hida tanba tango tajima harima bizen mimasaka inaba awaji | Oda Nobunaga
+oda | kai shinano kozuke | Taken from the Takeda, 1582 | 1582 von den Takeda erobert
+toku | mikawa totomi suruga | Tokugawa
+hojo | izu sagami musashi shimosa | Hōjō
+uesu | echigo sado etchu | Uesugi
+mori | aki suo nagato bingo iwami izumo oki hoki bitchu | Mōri
+chos | tosa awa-s sanuki | Chōsokabe
+otom | bungo chikuzen buzen | Ōtomo
+ryuz | hizen iki chikugo | Ryūzōji
+shim | satsuma osumi hyuga | Shimazu
+date | mutsu-s dewa-y | Date
+ooth | mutsu-a | Ashina
+ooth | mutsu-h | Sōma and Iwaki | Sōma und Iwaki
+ooth | mutsu-m mutsu-i | Ōsaki and Kasai | Ōsaki und Kasai
+ooth | mutsu-n mutsu-t | Nambu
+ooth | dewa-n dewa-a | Andō
+ooth | dewa-m dewa-s | Mogami and Daihōji | Mogami und Daihōji
+ooth | hitachi | Satake
+ooth | shimotsuke | Utsunomiya
+ooth | awa kazusa | Satomi
+ooth | kii | Saika, Negoro
+ooth | iyo | Kōno
+ooth | tsushima | Sō
+ooth | higo | Sagara, Aso and others | Sagara, Aso und andere
+ezo | ezo matsumae | Ezo
+ezo | okinawa amami | Ryukyu Kingdom | Königreich Ryūkyū
+
+1583-1589
+hide | owari mino ise omi yamashiro iga shima settsu izumi kawachi yamato kii wakasa echizen kaga noto etchu hida tanba tango tajima harima bizen mimasaka inaba awaji awa-s sanuki iyo | Hideyoshi
+toku | mikawa totomi suruga kai shinano | Tokugawa
+hojo | izu sagami musashi shimosa kozuke | Hōjō
+uesu | echigo sado | Uesugi
+mori | aki suo nagato bingo iwami izumo oki hoki bitchu | Mōri
+chos | tosa | Chōsokabe
+hide | chikuzen chikugo buzen higo | Kyushu campaign, 1587 | Feldzug nach Kyūshū, 1587
+otom | bungo | Ōtomo
+ryuz | hizen iki | Ryūzōji
+shim | satsuma osumi hyuga | Shimazu
+date | mutsu-s mutsu-a dewa-y | Date Masamune
+ooth | mutsu-h | Sōma and Iwaki | Sōma und Iwaki
+ooth | mutsu-m mutsu-i | Ōsaki and Kasai | Ōsaki und Kasai
+ooth | mutsu-n mutsu-t | Nambu
+ooth | dewa-n dewa-a | Andō
+ooth | dewa-m dewa-s | Mogami
+ooth | hitachi | Satake
+ooth | shimotsuke | Utsunomiya
+ooth | awa kazusa | Satomi
+ooth | tsushima | Sō
+ezo | ezo matsumae | Ezo
+ezo | okinawa amami | Ryukyu Kingdom | Königreich Ryūkyū
+
+1590-1598
+hide | owari mino ise omi yamashiro iga shima settsu izumi kawachi yamato kii wakasa echizen hida tanba tango tajima harima inaba awaji awa-s sanuki iyo mikawa totomi suruga kai shinano | Hideyoshi
+hide | chikuzen chikugo buzen bungo higo | Hideyoshi's lords | Fürsten Hideyoshis
+hide | kaga noto etchu | Maeda
+hide | bizen mimasaka | Ukita
+toku | izu sagami musashi shimosa kazusa kozuke | Tokugawa
+uesu | echigo sado dewa-s | Uesugi
+mori | aki suo nagato bingo iwami izumo oki hoki bitchu | Mōri
+chos | tosa | Chōsokabe
+ryuz | hizen iki | Nabeshima and Ryūzōji | Nabeshima und Ryūzōji
+shim | satsuma osumi hyuga | Shimazu
+date | mutsu-m mutsu-i | Date
+hide | mutsu-a mutsu-s dewa-y | Gamō
+ooth | mutsu-h | Sōma and Iwaki | Sōma und Iwaki
+ooth | mutsu-n | Nambu
+ooth | mutsu-t | Tsugaru
+ooth | dewa-n dewa-a | Akita
+ooth | dewa-m | Mogami
+ooth | hitachi | Satake
+ooth | shimotsuke | Utsunomiya
+ooth | awa | Satomi
+ooth | tsushima | Sō
+ezo | ezo matsumae | Ezo
+ezo | okinawa amami | Ryukyu Kingdom | Königreich Ryūkyū
+
+1599-1602
+siege | izu sagami musashi shimosa kazusa kozuke shimotsuke awa | Tokugawa Ieyasu
+siege | suruga totomi mikawa owari kai | Lords along the Tōkaidō | Fürsten am Tōkaidō
+siege | kaga etchu noto | Maeda
+siege | mutsu-m mutsu-i | Date
+siege | dewa-m | Mogami
+siege | echigo sado | Hori
+siege | buzen | Kuroda
+siege | iyo awa-s sanuki | |
+siege | mutsu-n | Nambu
+siege | mutsu-t | Tsugaru
+ishi | aki suo nagato bingo iwami izumo oki hoki bitchu | Mōri
+ishi | bizen mimasaka | Ukita
+ishi | mutsu-a mutsu-s dewa-y dewa-s | Uesugi
+ishi | tosa | Chōsokabe
+ishi | satsuma osumi hyuga | Shimazu
+ishi | chikuzen chikugo | Kobayakawa and others | Kobayakawa und andere
+ishi | hizen | Nabeshima
+ishi | omi mino | Ishida and others | Ishida und andere
+split | yamashiro settsu izumi kawachi yamato | Toyotomi
+split | kii ise iga shima | |
+split | tanba tango tajima harima inaba awaji wakasa echizen hida | |
+split | shinano | |
+split | higo bungo iki tsushima | |
+split | hitachi mutsu-h | Satake
+split | dewa-n dewa-a | |
+ezo | ezo matsumae | Ezo
+ezo | okinawa amami | Ryukyu Kingdom | Königreich Ryūkyū
+
+1603-1867
+shog | musashi sagami izu kazusa awa shimosa | Shogun's land and small lords | Land des Shōguns und kleine Fürsten
+shog | yamashiro yamato kawachi settsu izumi | Shogun's land and small lords | Land des Shōguns und kleine Fürsten
+shog | kai | |
+shog | hida | Hida, shogun's land from 1692 | Hida, ab 1692 Land des Shōguns
+shog | sado | Sado mines | Bergwerke von Sado
+shog | iwami oki | |
+shog | bungo | |
+kin | owari | Owari
+kin | kii | Kii
+kin | hitachi | Mito
+kin | echizen | Fukui
+kin | izumo | Matsue
+kin | mutsu-a | Aizu
+fudai | omi | Hikone and others | Hikone und andere
+fudai | mino mikawa totomi suruga | |
+fudai | shinano kozuke shimotsuke | |
+fudai | echigo | |
+fudai | harima tanba wakasa | |
+fudai | tango tajima | |
+fudai | buzen | Kokura
+fudai | mutsu-s mutsu-h | |
+fudai | dewa-s | Shōnai
+fudai | bitchu mimasaka | |
+fudai | sanuki iyo | |
+toza | ise iga shima | Tsu
+toza | kaga noto etchu | Kaga (Maeda)
+toza | mutsu-m mutsu-i | Sendai (Date)
+toza | mutsu-n | Morioka (Nambu)
+toza | mutsu-t | Hirosaki (Tsugaru)
+toza | dewa-n dewa-a | Akita (Satake)
+toza | dewa-y | Yonezawa (Uesugi)
+toza | dewa-m | |
+toza | inaba hoki | Tottori (Ikeda)
+toza | bizen | Okayama (Ikeda)
+toza | aki bingo | Hiroshima (Asano)
+toza | suo nagato | Chōshū (Mōri)
+toza | awa-s awaji | Tokushima (Hachisuka)
+toza | tosa | Tosa (Yamauchi)
+toza | chikuzen | Fukuoka (Kuroda)
+toza | chikugo | Kurume and Yanagawa | Kurume und Yanagawa
+toza | hizen | Saga (Nabeshima)
+toza | iki | |
+toza | tsushima | Tsushima (Sō)
+toza | higo | Kumamoto (Hosokawa)
+toza | satsuma osumi hyuga amami | Satsuma (Shimazu)
+toza | matsumae | Matsumae
+ezo | ezo | Ezo
+ryu | okinawa | Ryukyu Kingdom | Königreich Ryūkyū
+
+1868-1869
+lead | satsuma osumi hyuga amami | Satsuma
+lead | suo nagato | Chōshū
+lead | tosa | Tosa
+lead | hizen | Hizen (Saga)
+imp | chikuzen chikugo buzen bungo higo iki tsushima | |
+imp | aki bingo bizen bitchu mimasaka iwami izumo oki hoki inaba | |
+imp | harima tajima tango tanba wakasa echizen kaga noto etchu sado | |
+imp | awaji awa-s sanuki iyo | |
+imp | yamashiro yamato kawachi izumi settsu kii iga ise shima omi | Imperial government | Kaiserliche Regierung
+imp | mino hida owari mikawa totomi suruga kai shinano | |
+imp | izu sagami musashi kazusa awa shimosa hitachi kozuke shimotsuke | Edo, handed over in May | Edo, im Mai übergeben
+imp | dewa-n dewa-a | Akita
+alli | mutsu-a | Aizu
+alli | dewa-s | Shōnai
+alli | dewa-y dewa-m | Yonezawa and others | Yonezawa und andere
+alli | mutsu-m mutsu-i | Sendai
+alli | mutsu-s mutsu-h | Nihonmatsu and others | Nihonmatsu und andere
+alli | mutsu-n | Morioka
+imp | mutsu-t | Hirosaki
+alli | echigo | Nagaoka and others | Nagaoka und andere
+alli | matsumae | Republic of Ezo, 1869 | Republik Ezo, 1869
+ezo | ezo | Ezo
+ryu | okinawa | Ryukyu Kingdom | Königreich Ryūkyū
