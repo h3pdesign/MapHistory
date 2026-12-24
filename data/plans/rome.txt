@@ -240,7 +240,9 @@ t|1|-290|||Four Republican temples|Vier Tempel der Republik|rect:12.47682,41.895
 a|2|-106||~|Porticus Minucia||court:12.47830,41.89545,110,95,5,8
 t|3|-179||~|Temple in Via delle Botteghe Oscure (Nymphs?)|Tempel in der Via delle Botteghe Oscure (Nymphen?)|rect:12.47915,41.89530,40,22,5
 # Central Campus Martius
-t|0|-27|||Pantheon||osm:Pantheon
+# Podium of the first temple under the porch of today: Platner and Ashby 1929. Newer research doubts that it faced south.
+t|0|-27|110|?|Pantheon of Agrippa|Pantheon des Agrippa|rect:12.476805,41.898898,44,20,86.5
+t|0|126|||Pantheon||osm:Pantheon
 x|2|-25|||Basilica of Neptune|Neptunbasilika|rect:12.47680,41.89818,45,20,85
 m|1|-19||~|Baths of Agrippa|Agrippathermen|rect:12.47690,41.89715,120,85,355
 h|3|-19||~|Stagnum of Agrippa|Stagnum Agrippae|rect:12.47555,41.89700,150,80,355
