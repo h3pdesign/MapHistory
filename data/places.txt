@@ -105,7 +105,6 @@ Chuquisaca (Sucre)|-65.26|-19.05|f|1538|9|https://www.treccani.it/enciclopedia/s
 Cihuatán|-89.17|13.98|t|900 to 1250|9|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/cihuatan
 Cishan|114.12|36.58|k|-8200 to -5600|9c|c
 Cobá|-87.73|20.49|t|600 to 800|9|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/coba
-Cochabamba|-77.86|-6.88|f|1574|9|https://www.treccani.it/enciclopedia/cochabamba/
 Comalcalco|-93.20|18.28|t|-200 to 950|9|https://www.inah.gob.mx/zonas/zona-arqueologica-de-comalcalco
 Concepción|-72.98|-36.73|f|1550|9|https://www.treccani.it/enciclopedia/concepcion_(Enciclopedia-Italiana)/
 Corbie|2.51|49.91|f|700|7|https://www.treccani.it/enciclopedia/corbie/

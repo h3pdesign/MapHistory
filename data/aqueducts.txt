@@ -801,7 +801,7 @@ source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://
   date 70 ~
   fact Built about 60 to 80 CE, with water from the Zerhoun hills. Changed in the 2nd and 3rd centuries. | Um 60 bis 80 n. Chr. gebaut, mit Wasser aus den Zerhoun-Bergen. Im 2. und 3. Jahrhundert verändert.
   src volubilis
-3 ? = Salvador ; v:57264@-7.39030,39.36752
+3 Ammaia = São Salvador da Aramenha ; v:57264@-7.39030,39.36752
 2 Tropaeum Traiani = Adamclisi ; v:13580@27.95228,44.09632 v:13583@27.92672,44.08634
 3 ? = Negureni ; v:13585@27.74218,44.09517
 3 ? = Veteranu ; v:13581@28.12921,44.16285
