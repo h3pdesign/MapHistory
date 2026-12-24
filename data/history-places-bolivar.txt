@@ -63,12 +63,12 @@ BoPampatar -63.794 10.999 Margarita
 BoKingston -76.793 17.968 Kingston
 BoSipeSipe -66.35 -17.45 Sipe-Sipe (Viluma)
 BoPortAuPrince -72.338 18.543 Port-au-Prince
-BoCachiri -73.0 7.5 Cachirí
-BoPurificacion -58.05 -31.55 Purificación
+BoCachiri -72.986 7.538 Cachirí
+BoLasPiedras -56.22 -34.73 Las Piedras
 BoIndiaMuerta -54.295 -34.094 India Muerta
 BoMendoza -68.841 -32.8895 Mendoza
 BoPlumerillo -68.815 -32.84 El Plumerillo, Mendoza
-BoUspallata -69.95 -32.82 Uspallata Pass~Uspallata-Pass
+BoUspallata -70.071 -32.825 Uspallata Pass~Uspallata-Pass
 BoChacabuco -70.685 -32.995 Chacabuco
 BoRecife -34.877 -8.063 Recife
 BoSanFelix -62.622 8.318 San Félix
@@ -83,7 +83,7 @@ BoPisba -72.55 5.95 Páramo de Pisba
 BoVargas -73.08 5.735 Pantano de Vargas
 BoBoyaca -73.434 5.45 Boyacá Bridge~Brücke von Boyacá
 BoValdivia -73.4 -39.88 Corral, Valdivia
-BoCadiz -5.93 36.93 Las Cabezas de San Juan
+BoCadiz -5.937 36.98 Las Cabezas de San Juan
 BoCadizCortes -6.297 36.534 Cádiz
 BoTacuarembo -55.692 -31.093 Tacuarembó
 BoValparaiso -71.627 -33.04 Valparaíso
