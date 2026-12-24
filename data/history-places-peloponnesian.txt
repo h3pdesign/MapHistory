@@ -1,0 +1,30 @@
+PwMethone 21.7044 36.8143 Methone · Messenia~Methone · Messenien
+PwSame 20.645 38.252 Same · Cephallenia~Same · Kephallenia
+PwKerameikos 23.7185 37.9785 Athens · Kerameikos~Athen · Kerameikos
+PwPnyx 23.7195 37.9717 Athens · Pnyx~Athen · Pnyx
+PwBisanthe 27.515 40.975 Bisanthe · Tekirdağ
+PwSpartolos 23.16 40.316 Spartolus (approximate)~Spartolos (ungefähr)
+PwStratus 21.3195 38.6717 Stratus · Acarnania~Stratos · Akarnanien
+PwDoberus 22.753 41.388 Doberus (approximate)~Doberos (ungefähr)
+PwOrobiai 23.214 38.8225 Orobiae · Rovies~Orobiai · Rovies
+PwHeraclea 22.44 38.795 Heraclea in Trachis~Herakleia Trachinia
+PwAegitium 22.169 38.490 Aegitium (approximate)~Aigition (ungefähr)
+PwOlpae 21.13 38.93 Olpae (approximate)~Olpai (ungefähr)
+PwSolygeia 22.985 37.855 Solygeia · Galataki
+PwLyncus 21.43 40.92 Lyncestis (approximate)~Lynkestis (ungefähr)
+PwMende 23.42 39.965 Mende
+PwOlympieion 15.257 37.0535 Syracuse · Olympieum~Syrakus · Olympieion
+PwEpipolae 15.248 37.0935 Syracuse · Epipolae~Syrakus · Epipolai
+PwEuryelus 15.2235 37.0912 Syracuse · Euryelus~Syrakus · Euryelos
+PwMarsh 15.262 37.0665 Syracuse · marsh by the Great Harbour~Syrakus · Sumpf am Großen Hafen
+PwCircle 15.264 37.088 Syracuse · Athenian Circle~Syrakus · Rundfort der Athener
+PwPlemmyrium 15.3 37.037 Syracuse · Plemmyrium~Syrakus · Plemmyrion
+PwNight 15.243 37.0935 Syracuse · western Epipolae~Syrakus · westliche Epipolai
+PwCamp 15.27 37.066 Syracuse · Athenian camp~Syrakus · Lager der Athener
+PwHarbour 15.285 37.056 Syracuse · Great Harbour~Syrakus · Großer Hafen
+PwQuarries 15.2782 37.0775 Syracuse · quarries~Syrakus · Steinbrüche
+PwAssinarus 15.095 36.878 Assinarus (approximate)~Assinaros (ungefähr)
+PwMycalessus 23.503 38.418 Mycalessus · Ritsona~Mykalessos · Ritsona
+PwErineus 21.985 38.335 Off Erineus · Achaea~Vor Erineos · Achaia
+PwMiletus 27.27 37.525 Miletus~Milet
+PwCamirus 27.921 36.337 Camirus · Rhodes~Kameiros · Rhodos
