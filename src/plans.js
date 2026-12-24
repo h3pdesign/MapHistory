@@ -1,6 +1,7 @@
 import {begin,free,read,shape,strength,tappable,vectors,write} from './vectorMap.js'
 import {language} from './i18n.js'
 import {ink as aqueduct} from './aqueducts.js'
+import {trail,writeAlong} from './routeLabels.js'
 
 // Ground plans of ancient cities and sites, drawn over whichever historical map is in use. scripts/plans.py
 // builds them from data/plans. A city shows the state of the last visible year. The remains of the other sites
@@ -80,15 +81,40 @@ export const cities=[
   {id:'teotihuacan',region:'mexico',name:['Teotihuacan','Teotihuacán'],view:[-98.847,19.6905,5500],box:[-98.878,19.662,-98.812,19.712],span:[-100,650],usual:500}
 ]
 const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
-const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7186',shore:'#174a5a',stone:'#5d4034',rail:'#4b4f58'}
-const fills={h:ink.water,i:ink.ground,o:'#8fae66',v:'#c4452e',a:'#e6cd8c',x:'#ad9268',b:'#a3668c',t:'#b9543a',m:'#4f9aa0',s:'#7d5a9c',n:'#8a6b4a',p:'#e0b04c',f:'#6b5a50'}
+const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7178',shore:'#174a5a',stone:'#5d4034',rail:'#4b4f58'}
+const fills={h:ink.water,i:ink.ground,o:'#8fae66',v:'#c4452e',a:'#e6cd8c',x:'#ad9268',b:'#a3668c',t:'#b9543a',m:'#4f9aa0',s:'#7d5a9c',n:'#8a6b4a',p:'#e0b04c',f:'#6b5a50',j:'#c98f62'}
+// Quarters take these in turn, so that neighbours differ.
+const quarters=['#b9737c','#c79a4b','#7d9a72','#7f8fb0']
 // What lies below comes first. Lines have a place in this order too.
-const order='gvhioareqxbtmsnpfw'
+const order='gvhijoareqxbtmsnpfw'
 // Screen pixels per degree from which names of each rank show, and from which plans show at all.
 const steps=[3500,9000,17000,34000],near=1400,few=8
 // Here the lines of water are aqueducts, drawn like those outside the city. Elsewhere they are rivers and canals.
 const aqueducts=new Set(['rome','constantinople','caesarea','split','aquincum','merida'])
 const serif='Georgia,"Times New Roman",serif',long=400
+// How wide a street or wall is on the screen.
+const streetWide=(rank,metre)=>Math.max(1,Math.min(14,[16,9,6,5][rank]*metre))
+const wallWide=metre=>Math.max(1.6,Math.min(6,4*metre))
+// The pieces of a line within the map, so that a name finds its middle there.
+function inside(line,w,h){
+  const out=[]
+  for(let i=1;i<line.length;i++){
+    const a=line[i-1],b=line[i]
+    if(!a||!b)continue
+    let from=0,to=1
+    for(const [start,way,end] of [[a[0],b[0]-a[0],w],[a[1],b[1]-a[1],h]]){
+      if(!way){if(start<0||start>end)to=-1;continue}
+      const one=-start/way,two=(end-start)/way
+      from=Math.max(from,Math.min(one,two));to=Math.min(to,Math.max(one,two))
+    }
+    if(from>=to)continue
+    const at=f=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]
+    if(from>0||!out.length||!out.at(-1))out.push(...out.length?[null]:[],at(from))
+    out.push(at(to))
+    if(to<1)out.push(null)
+  }
+  return out
+}
 const dated=(year,german)=>year<0?-year+(german?' v. Chr.':' BCE'):String(year)
 
 // The year of a city that stands for the visible ones, or null if it did not exist then or its plan has ended.
@@ -106,9 +132,10 @@ const what={v:['Destroyed quarter','Zerstörtes Viertel'],e:['Railway','Eisenbah
 const spell=(from,to)=>[0,1].map(german=>from!=null&&to!=null?dated(from,german)+(german?' bis ':' to ')+dated(to,german):from!=null?(german?'ab ':'from ')+dated(from,german):to!=null?(german?'bis ':'until ')+dated(to,german):'')
 
 function unpack(items){
+  let quarter=0
   return items.map(row=>{
     const [kind,rank,from,to,certainty,en,de,lon,lat,half,areas,lines]=row
-    return {row,kind,rank,certainty,name:[en,de],points:[lon,lat],half,
+    return {row,kind,rank,certainty,tint:kind==='j'&&areas.length?quarters[quarter++%quarters.length]:null,name:[en,de],points:[lon,lat],half,
       areas:areas.map(r=>shape(r,1e6)),lines:lines.map(r=>shape(r,1e6)),
       about:{names:[en,de],dates:spell(from,to),text:[0,1].map(i=>[what[kind][i],sure[certainty]?.[i]].filter(Boolean).join(' · ')),colour:fills[kind]||ink.wall}}
   }).sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind))
@@ -190,9 +217,13 @@ export function plans(draw){
         if(bare&&order.indexOf(kind)>order.indexOf('r'))remains()
         ctx.setLineDash(certainty===2?[5,4]:[])
         if(areas.length&&trace(areas,ring)){
-          if(kind==='g'){fill(ink.ground,.82);stroke(ink.edge,1,.7)}
-          else if(kind==='h'){fill(ink.water,.95);stroke(ink.shore,.8)}
-          else if(kind==='i'){fill(ink.ground,.95);stroke(ink.edge,1)}
+          if(kind==='g'){fill(ink.ground,.9);stroke(ink.edge,1,.7)}
+          else if(kind==='h'){
+            // Water that the sea of the map continues has lines where its shores are.
+            fill(ink.water,1)
+            if(!lines.length)stroke(ink.shore,.8)
+          }else if(kind==='j')fill(item.tint,.3)
+          else if(kind==='i'){fill(ink.ground,item.name[0]?.95:1);if(item.name[0])stroke(ink.edge,1)}
           else if(kind==='v'){fill(fills.v,.34);stroke(fills.v,1.2,.8)}
           else if(kind==='w')stroke(ink.wall,Math.max(1.2,Math.min(5,3*metre)))
           else{fill(fills[kind],['a','o'].includes(kind)?.6:[.9,.72,.45][certainty]);stroke(ink.text,edge,certainty===2?.7:1)}
@@ -208,14 +239,15 @@ export function plans(draw){
         }
         if(lines.length&&trace(lines,certainty===2?item=>line(item):solidLine)){
           if(kind==='r'){
-            const wide=Math.max(1,Math.min(14,[16,9,6,5][item.rank]*metre))
-            if(certainty<2)stroke(ink.kerb,wide+1.4)
-            stroke(certainty<2?ink.street:ink.kerb,wide)
+            const wide=streetWide(item.rank,metre),faint=item.rank<3?1:Math.min(1,.35+metre*2)
+            if(certainty<2)stroke(ink.kerb,wide+1.4,faint)
+            stroke(certainty<2?ink.street:ink.kerb,wide,faint)
           }else if(kind==='q'&&aqueducts.has(city?.id)){
             const wide=Math.max(1.4,Math.min(4,3*metre))
             stroke(aqueduct.wall,wide+1.8);stroke(aqueduct.water,wide)
-          }else if(kind==='q'||kind==='h')stroke(ink.water,Math.max(1.3,Math.min(5,4*metre)))
-          else if(kind==='w'){stroke(ink.halo,Math.max(3,Math.min(9,6*metre)),.8);stroke(ink.wall,Math.max(1.6,Math.min(6,4*metre)))}
+          }else if(kind==='h'&&areas.length)stroke(ink.shore,1.1,.8)
+          else if(kind==='q'||kind==='h')stroke(ink.water,Math.max(1.3,Math.min(5,4*metre)))
+          else if(kind==='w'){stroke(ink.halo,Math.max(3,Math.min(9,6*metre)),.8);stroke(ink.wall,wallWide(metre))}
           else if(kind==='e')stroke(ink.rail,Math.max(.8,Math.min(2.6,2*metre)),.75)
           else stroke(ink.stone,Math.max(1.2,Math.min(4,3*metre)))
         }
@@ -229,7 +261,7 @@ export function plans(draw){
   function places(ctx,view,boxes=[]){
     const list=scene(view),size=sizeOf(view)
     if(!list.length)return false
-    const {place}=begin(ctx,view),{globe,w,h}=view,german=Number(language==='de')
+    const {place}=begin(ctx,view),{globe,w,h}=view,german=Number(language==='de'),metre=size/111195
     let named=0
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
@@ -239,23 +271,37 @@ export function plans(draw){
     const text=main?caption(main.city,german):only&&size>4000?`${only.name} · ${german?'Überreste aller Zeiten':'remains of all periods'}`:''
     if(text){
       ctx.font=`italic 13px ${serif}`
-      const wide=ctx.measureText(text).width
-      boxes.push([w/2-wide/2-4,12,w/2+wide/2+4,32])
-      write(ctx,text,w/2-wide/2,22,ink.text,ink.halo)
+      // Beside the compass of a narrow map there is room for half of it.
+      const parts=ctx.measureText(text).width>w-180?text.split(/ · (?=pale|blass)/):[text]
+      parts.forEach((part,i)=>{
+        const wide=ctx.measureText(part).width,y=22+i*17
+        boxes.push([w/2-wide/2-4,y-10,w/2+wide/2+4,y+10])
+        write(ctx,part,w/2-wide/2,y,ink.text,ink.halo)
+      })
     }
     const names=[]
     for(const {items,year} of list)for(const item of items)if(item.name[german]&&size>=steps[item.rank]&&(year===undefined||stands(item.row,year)))names.push(item)
     names.sort((a,b)=>a.rank-b.rank||b.half-a.half)
+    // The name of an event at the same place says enough.
+    const said=new Set(boxes.map(box=>box.text).filter(Boolean))
     for(const item of names){
       if(named>=130)break
+      if(said.has(item.name[german]))continue
+      // Streets, walls and canals carry their names along the line, once they are long enough for them.
+      if('rwq'.includes(item.kind)&&item.lines.length){
+        const wide=item.kind==='r'?streetWide(item.rank,metre):item.kind==='w'?wallWide(metre):4
+        const line=inside(trail(item.lines,place,globe,size),w,h)
+        if(writeAlong(ctx,view,boxes,line,item.about,{text:item.name[german],type:item.rank<2?12:11,colour:item.kind==='q'?ink.shore:item.kind==='w'?ink.wall:ink.text,halo:ink.halo,gap:wide/2+1.5}))named++
+        continue
+      }
       place(vectors(item,globe),0,at)
       const [x,y]=at,district=item.kind==='j'
       if(at[2]<.05||x<4||x>w-4||y<4||y>h-4)continue
       const type=district?13:[13.5,12.5,12,11.5][item.rank],half=Math.min(70,item.half*size*Math.cos(item.points[1]*Math.PI/180))
       ctx.font=`${district?'italic 600':item.rank<2?700:500} ${type}px ${serif}`
       const text=item.name[german],wide=ctx.measureText(text).width,high=type*.62
-      const middle=[x-wide/2,y],beside=[[x+half+4,y],[x-half-4-wide,y],[x-wide/2,y-half-type],[x-wide/2,y+half+type]]
-      for(const [left,mid] of district||!item.areas.length||half>Math.min(22,wide*.42)?[middle,[x-wide/2,y-type*1.3],[x-wide/2,y+type*1.3]]:beside){
+      const row=(up,east=0)=>[x-wide/2+east,y+up*type*1.3],middle=item.tint?[row(0),row(-1),row(1),row(-2),row(2),row(0,-half/2),row(0,half/2),row(3),row(-3)]:[row(0),row(-1),row(1)],beside=[[x+half+4,y],[x-half-4-wide,y],[x-wide/2,y-half-type],[x-wide/2,y+half+type]]
+      for(const [left,mid] of district||!item.areas.length||half>Math.min(22,wide*.42)?middle:beside){
         const box=[left-2,mid-high,left+wide+2,mid+high]
         if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(boxes,box))continue
         boxes.push(box);named++

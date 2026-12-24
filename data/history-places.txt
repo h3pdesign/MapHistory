@@ -6,7 +6,7 @@ Adrianople 26.56 41.72 Adrianople~Adrianopel
 Aegates 12.26 37.98 Aegates~Ägatische Inseln
 Aigai 22.32 40.48 Aigai
 Alesia 4.5 47.54 Alesia
-Alexandria 29.91 31.2 Alexandria
+Alexandria 29.9128 31.1992 Alexandria
 Amarna 30.9 27.65 Amarna
 Andros 24.83 37.8 Strofilas
 Antikythera 23.31 35.89 Antikythera
