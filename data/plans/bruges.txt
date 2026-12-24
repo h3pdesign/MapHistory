@@ -65,13 +65,13 @@ t|0|950|1799|~|St. Donatian's Cathedral|Sint-Donaaskathedraal|l:3.22722,51.20917
 x|0|1470|||Gruuthuse palace|Gruuthuse-Palast|at:3.224589,51.205238,385
 t|0|1643|||St. Walburga|Sankt Walburga|at:3.229139,51.211433,1802
 x|0|1890|||Sint-Leocollege||at:3.229517,51.214405,1788
-s|0|1912|||Klokke Stadion|Albert Dyserynckstadion|l:3.20213,51.19674
+s|0|1912|1975||Klokke Stadion|Albert Dyserynckstadion|l:3.20213,51.19674
 t|1|1318|1783||Chartreuse du Val-de-Grâce|Genadedal|l:3.23839,51.21167
 s|1|1869|||City Theatre|Stadttheater|at:3.223716,51.210125,649
 t|1|1885|||Sacred Heart Church|Herz-Jesu-Kirche|at:3.223969,51.212106,1423
 t|1|1851|||St. Mary Magdalene|Sankt Maria Magdalena|at:3.232039,51.20519,1443
 x|1|1910|||Brugge-Sint-Pieters railway station||l:3.20182,51.22310
-x|1|1501|||De Gouden Haspe and De Kleine Haspe|De Gouden Haspe en De Kleine Haspe|at:3.224989,51.207029,159
+x|1|1501|||De Gouden Haspe and De Kleine Haspe|De Gouden Haspe en De Kleine Haspe|at:3.224989,51.207029,159|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
 x|1|1294|1787||Waterhalle||l:3.22502,51.20895
 x|1|1928|||Woning Billiet||at:3.209606,51.212138,103
 x|1|1909|||Oude Waggelwaterbrug||l:3.20151,51.21729

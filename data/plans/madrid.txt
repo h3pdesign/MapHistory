@@ -71,7 +71,7 @@ x|1|1774|||Royal Academy of Fine Arts of San Fernando|Real Academia de Bellas Ar
 a|1|1911|||Plaza de España||at:-3.712098,40.423605,6080
 x|1|1988|||Torre Picasso||at:-3.693025,40.450343,1878
 w|0|1778|||Puerta de Alcalá||at:-3.688726,40.419984,355
-s|1|1924|||Estadio Chamartín|Estadio de Chamartín|at:-3.687354,40.453044,38862
+s|1|1924|1946|?|Estadio Chamartín|Estadio de Chamartín|at:-3.687354,40.453044,38862
 s|1|1960|||Palacio de Deportes de la Comunidad de Madrid|Palacio de Deportes|at:-3.671788,40.423862,13220
 o|1|1781|||Royal Botanic Garden|Königlicher Botanischer Garten|at:-3.690689,40.411487,78767
 x|1|1911|||Sorolla Museum|Museo Sorolla|at:-3.692458,40.435509,591
@@ -83,7 +83,7 @@ s|1|1908|||Palacio Vistalegre||at:-3.739075,40.386263,7673
 t|1|1559|||Convent of Las Descalzas Reales|Monasterio de las Descalzas Reales|at:-3.706254,40.41866,3520
 b|1|1850|||Palacio de las Cortes||at:-3.696583,40.416402,3433
 w|1|1827|||Gate of Toledo|Puerta de Toledo|at:-3.711623,40.406738,176
-s|1|1923|||Estadio Metropolitano de Madrid|Stadium Metropolitano|at:-3.716429,40.447326,516
+s|1|1923|1966|?|Estadio Metropolitano de Madrid|Stadium Metropolitano|at:-3.716429,40.447326,516
 t|1|1784|||Royal Basilica of Saint Francis the Great||at:-3.714479,40.410435,3288
 x|1|1985|||Torre Europa||at:-3.691617,40.451633,1633
 x|1|1875|||National Museum of Anthropology||at:-3.689019,40.407757,854
@@ -95,7 +95,7 @@ a|1|1844|||Oriente square||at:-3.712222,40.418105,372
 x|1|1956|||Arco de la Victoria||at:-3.720197,40.435906,201
 b|1|1770|||Liria Palace|Palacio de Liria|at:-3.712348,40.427696,2398
 t|2|1988|||Madrid Central Mosque|Zentralmoschee Madrid|at:-3.700867,40.456761,399
-s|2|1912|||Campo de O'Donnell|Estadio de O’Donnell|at:-3.674941,40.421749,359
+s|2|1912|1923|?|Campo de O'Donnell|Estadio de O’Donnell|at:-3.674941,40.421749,359
 o|2|1969|||Parque de Atracciones de Madrid||l:-3.75083,40.41278
 o|2|1906|||Parque del Oeste||at:-3.726008,40.42957,736072
 a|2|1866|||Plaza del Callao||at:-3.705812,40.419857,3711
@@ -112,7 +112,7 @@ x|2|1637|||Casón del Buen Retiro||at:-3.689594,40.415232,1633
 x|2|1969|||Torres Blancas||at:-3.671866,40.439889,1185
 x|2|1942|||Nuevos Ministerios||at:-3.693948,40.443901,30962
 t|2|1951|||Basilica of Nuestra Señora de Atocha||at:-3.683482,40.405535,1698
-s|2|1910|||Campo de Ciudad Lineal|Estadio Antonio Borrachero|at:-3.653035,40.449907,688
+s|2|1910|1924|?|Campo de Ciudad Lineal|Estadio Antonio Borrachero|at:-3.653035,40.449907,688
 x|2|1790|||Royal Observatory of Madrid||at:-3.687647,40.408442,517
 x|2|1911|||Metropolis Building|Metropolis-Haus|at:-3.697386,40.418766,712
 x|2|1899|||Power station (CaixaForum)|Kraftwerk (CaixaForum)|l:-3.69290,40.41090
@@ -137,17 +137,17 @@ x|2|1891|||Bank of Spain headquarters||at:-3.694687,40.418266,14355
 s|2|1885|||Teatro María Guerrero||at:-3.692843,40.422865,969
 s|2|1922|||Teatro Monumental||at:-3.698926,40.412471,306
 t|2|1914|||Basilica of the Immaculate Conception||at:-3.682446,40.424732,1388
-x|2|1884|||Modelo Prison||l:-3.72008,40.43353
+x|2|1884|1940||Modelo Prison||l:-3.72008,40.43353
 o|2|1998|||Manzanares Linear Park||at:-3.670592,40.349295,1726523
-x|2|1924|||Hotel Florida||at:-3.705113,40.419596,2967
-s|2|1853|||Circo Price||at:-3.698447,40.405604,2649
+x|2|1924|1964|?|Hotel Florida||at:-3.705113,40.419596,2967
+s|2|2007|||Circo Price||at:-3.698447,40.405604,2649
 x|2|1996|||Delicias railway station|Bahnhof Delicias|at:-3.692797,40.400389,1044
 x|2|1845|||Instituto San Isidro||at:-3.707142,40.412555,2273
 s|2|1875|||Teatro de la Comedia||at:-3.700669,40.415605,1239
 s|2|1957|||Estadio de Vallehermoso|Estadio Vallehermoso|at:-3.710978,40.441437,6488
 x|2|1970|||Palacio de Congresos||at:-3.69185,40.45331,8202
 b|2|1897|||Palacio de Fomento||at:-3.690341,40.408901,5997
-s|2|1873|||Teatro Apolo||at:-3.696296,40.419421,1999
+s|2|1873|1929|?|Teatro Apolo||at:-3.696296,40.419421,1999
 t|2|1758|||Church of Santa Barbara||at:-3.693873,40.424436,1249
 o|2|1967|||Berlin Park||at:-3.67563,40.450502,48535
 x|2|1622|||Colegio Imperial de Madrid||l:-3.70742,40.41304
@@ -156,7 +156,7 @@ s|3|1926|||Cine Callao||at:-3.706275,40.419968,819
 s|3|1871|||Teatro Eslava||at:-3.706533,40.417061,604
 x|3|1717|||Cuartel del Conde-Duque|Conde-Duque-Kulturzentrum|at:-3.711475,40.427557,10144
 x|3|1894|||Beti Jai fronton||l:-3.69112,40.43100
-b|3|1701|||Bauer Palace|Palacio Bauer|at:-3.707107,40.424607,1168
+b|3|1701|||Bauer Palace|Palacio Bauer|at:-3.707107,40.424607,1168|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
 x|3|1924|||Palacio de la Prensa||at:-3.705935,40.420696,1389
 x|3|1860|1939||Montaña barracks||l:-3.71764,40.42403
 x|3|1782|||Palace of Marqués de Grimaldi||at:-3.712333,40.420804,1435
@@ -172,7 +172,7 @@ x|3|1928|||La Adriática Building||at:-3.705394,40.42,553
 b|3|1690|||Palacio del Príncipe de Anglona||at:-3.711041,40.413427,1430
 b|3|1550|||Archbishop's Palace|Erzbischöflicher Palast|at:-3.709376,40.414227,2311
 x|3|1843|||Viana Palace||at:-3.70611,40.41367,1562
-s|3|1892|||Fiesta Alegre fronton||at:-3.719428,40.429997,1287
+s|3|1892|1975|?|Fiesta Alegre fronton||at:-3.719428,40.429997,1287
 s|3|1930|||Muñoz Seca Theater||at:-3.703288,40.418373,374
 s|3|2009|||Teatros del Canal||at:-3.705154,40.438221,5615
 x|3|1917|||Edificio Grassy||at:-3.698107,40.419123,934
@@ -188,7 +188,7 @@ x|3|1880|||Delicias Railway Station|Bahnhof Madrid Delicias|at:-3.691501,40.3987
 s|3|1925|||Gran Teatro Pavón|Teatro Pavón|at:-3.706106,40.410109,845
 s|3|2002|||Teatro Valle-Inclán||at:-3.700322,40.408047,1473
 x|3|1888|||Fundición Richard Gans||at:-3.71755,40.431162,699
-x|3|1898|||Cine Madrid||at:-3.703645,40.418381,1949
+x|3|1898|2014|?|Cine Madrid||at:-3.703645,40.418381,1949
 s|3|1924|||Teatro Chueca||at:-3.696656,40.432365,1085
 b|3|1920|||Palacio de los Condes de Guevara||at:-3.696795,40.427219,1185
 x|3|1920|||Casa de Don Tomás de Allende||at:-3.700048,40.416413,601
@@ -197,8 +197,8 @@ x|3|1769|||Real Casa de la Aduana||l:-3.70183,40.41728
 s|3|1880|||Teatro Lara||at:-3.704621,40.42228,990
 s|3|1916|||Cine Ideal||at:-3.703886,40.413661,1215
 s|3|1932|||Teatro Nuevo Apolo||at:-3.703293,40.412118,901
-s|3|1843|||Teatro Variedades||at:-3.699837,40.412199,349
-s|3|1891|||Frontón Jai Alai||at:-3.689054,40.408458,1270
+s|3|1843|1888|?|Teatro Variedades||at:-3.699837,40.412199,349
+s|3|1891|1910|?|Frontón Jai Alai||at:-3.689054,40.408458,1270
 s|3|1906|||Cine Bogart||at:-3.698257,40.417142,763
 t|3|1827|||Church of San Ildefonso||at:-3.70181,40.423963,964
 x|3|1858|||Former Banco Urquijo||at:-3.695858,40.419372,1631
@@ -214,6 +214,6 @@ x|3|1914|||Palacio Oriol||at:-3.689179,40.417782,768
 s|3|1922|||New Jai Alai||at:-3.690936,40.418746,1483
 x|3|1749|1874||Plaza de toros de la Puerta de Alcalá||l:-3.68776,40.42148
 b|3|1880|||Mansion of the Marquis of Portago||at:-3.688757,40.422101,951
-t|3|1101|||Ermita de San Pelayo y San Isidoro||at:-3.680381,40.420572,286
+t|3|1101|||Ermita de San Pelayo y San Isidoro||at:-3.680381,40.420572,286|12th century, source gives no year|12. Jahrhundert, Quelle nennt kein Jahr
 x|3|2014|||Platea Madrid||at:-3.688462,40.426085,3754
 x|3|1858|||Palacio de Xifré||at:-3.69431,40.413297,4769

@@ -89,7 +89,7 @@ s|1|1871|||Gaiety Theatre||at:-6.261551,53.340509,1480
 s|1|1953|||Tolka Park||at:-6.251569,53.367798,1089
 s|1|1868|||RDS Arena||at:-6.229868,53.325226,2910
 x|1|1850|||Mountjoy Prison||at:-6.267987,53.361904,5512
-t|1|2010|||Convention Centre Dublin||at:-6.239501,53.348325,5803
+x|1|2010|||Convention Centre Dublin||at:-6.239501,53.348325,5803
 s|1|1928|||Gate Theatre|Gate-Theater|at:-6.26223,53.353147,880
 x|1|1922|||Government Buildings||at:-6.252957,53.339198,5210
 x|1|1965|||Liberty Hall||at:-6.255345,53.348465,280
@@ -135,7 +135,7 @@ s|2|2008|||Light House Cinema||at:-6.279024,53.348922,2858
 t|2|1866|||St. Ann's Church, Dawson Street||at:-6.258998,53.340768,491
 t|2|1707|||Church of St. Nicholas Within||at:-6.2711,53.342384,974
 t|2|1700|||St. Mary's Church||at:-6.266917,53.34858,591
-s|2|1821|||Theatre Royal||at:-6.2561,53.346246,4588
+s|2|1821|1880|?|Theatre Royal||at:-6.2561,53.346246,4588
 a|2|1839|||Pearse Square||at:-6.242142,53.343476,5051
 n|2|1718|||Ballybough Cemetery||l:-6.24139,53.36250
 s|2|1964|||Donnybrook Stadium||at:-6.23374,53.320679,1225
@@ -161,10 +161,10 @@ s|3|1967|||Focus Theatre||at:-6.253933,53.334428,97
 t|3|1938|||Church of the Immaculate Conception||at:-6.272941,53.344563,1909
 w|3|1240|||St Audeon's Gate||l:-6.27399,53.34397
 t|3|1685|1983||St. Peter's Church, Aungier Street||l:-6.26609,53.33940
-s|3|1637|||Werburgh Street Theatre||at:-6.269276,53.341804,1021
+s|3|1637|1641|?|Werburgh Street Theatre||at:-6.269276,53.341804,1021
 o|3|1865|||Iveagh Gardens||at:-6.261017,53.335028,35091
 x|3|1964|||Hawkins House||l:-6.25821,53.34660
-s|3|1829|||Queen's Theatre||at:-6.254844,53.344984,1281
+s|3|1829|1969|?|Queen's Theatre||at:-6.254844,53.344984,1281
 x|3|1853|||Campanile||at:-6.257315,53.344404,93
 s|3|1959|||Eblana Theatre||at:-6.251772,53.349818,2464
 t|3|1757|||St. Mark's Church|St. Mark’s Church|at:-6.251022,53.34484,646

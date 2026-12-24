@@ -191,7 +191,7 @@ n|3|1694|||Jewish Northern Cemetery|Mosaisk Nordre Begravelsesplads|at:12.556988
 x|3|2019|||Lille Langebro||l:12.57984,55.67103
 t|3|1912|||Isaiah Church||at:12.578395,55.692424,487
 t|3|1666|||Holmen Cemetery|Holmens Kirkegård|l:12.57980,55.69340
-x|3|1861|||Women's Prison||l:12.59170,55.67240
+x|3|1861|1928||Women's Prison||l:12.59170,55.67240
 x|3|2016|||Inner Harbour Bridge|Innere Hafenbrücke|l:12.59490,55.67850
 t|3|1932|||Kildevæld Church||at:12.567314,55.713773,501
 t|3|1944|||Simon Peter's Church||at:12.624223,55.6471,654

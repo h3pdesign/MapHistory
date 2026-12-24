@@ -62,7 +62,7 @@ x|0|1952|||Brussels-North railway station|Bahnhof Bruxelles-Nord/Brussel-Noord|a
 o|0|1880|||Cinquantenaire Park|Jubelpark|at:4.393492,50.841037,325954
 x|0|1901|||Horta Museum|Horta-Museum|at:4.355519,50.824152,147
 x|0|1935|||Eastman clinic (House of European History)|Eastman-Klinik (Haus der europäischen Geschichte)|l:4.37876,50.83994
-s|1|1700|||Royal Theatre of La Monnaie|Brüsseler Opernhaus La Monnaie/De Munt|at:4.354241,50.8496,2084
+s|1|1819|||Royal Theatre of La Monnaie|Brüsseler Opernhaus La Monnaie/De Munt|at:4.354241,50.8496,2084
 t|1|1978|||Great Mosque of Brussels|Große Moschee|at:4.387782,50.843496,1220
 x|1|1937|||Brussels-Central railway station|Bahnhof Bruxelles-Central/Brussel-Centraal|at:4.357011,50.8454,4200
 t|1|1907|||Chapel of the Resurrection|Chapelle de la Résurrection|at:4.378514,50.841425,176
@@ -85,7 +85,7 @@ x|1|1965|||Madou Plaza Tower|Tour Madou|at:4.369975,50.849504,2173
 o|1|1901|||Josaphat Park|Josaphatpark|at:4.38326,50.86402,265501
 x|1|1900|||Cantillon Brewery|Brouwerij Cantillon|at:4.335576,50.841915,401
 x|1|1875|||Maison du Roi (City Museum)|Maison du Roi (Stadtmuseum)|at:4.352826,50.847005,664
-t|1|1101|||La Cambre Abbey|Abtei La Cambre|at:4.374566,50.819182,1430
+t|1|1101|||La Cambre Abbey|Abtei La Cambre|at:4.374566,50.819182,1430|12th century, source gives no year|12. Jahrhundert, Quelle nennt kein Jahr
 t|1|1849|||Church of St. James on Coudenberg||at:4.360238,50.841864,1624
 x|1|1983|||Finance Tower|Tour des Finances|at:4.364039,50.852972,5085
 t|1|1844|||St. Mary's Royal Church|Marienkirche|at:4.368696,50.859047,2069
@@ -159,7 +159,7 @@ n|3|1864|||Molenbeek-Saint-Jean Cemetery||at:4.310652,50.860537,83840
 t|3|1936|||Church of St. Augustine||at:4.336791,50.816665,1419
 o|3|1882|||Forest Park||at:4.337644,50.822542,130752
 b|3|1779|||Hotel Errera||at:4.36057,50.844004,454
-b|3|1555|||Granvelle Palace||at:4.358409,50.844829,5594
+b|3|1555|1931|?|Granvelle Palace||at:4.358409,50.844829,5594
 s|3|1997|||Cinéma Nova||at:4.355883,50.848233,751
 b|3|1903|||Hôtel Max Hallet||at:4.369572,50.82235,244
 x|3|1898|||Hôtel de Brouckère||at:4.368723,50.820938,192

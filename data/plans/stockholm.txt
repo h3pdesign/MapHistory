@@ -86,7 +86,7 @@ x|1|1753|||Stockholm Observatory|Observatorium Stockholm|at:18.05467,59.341511,4
 b|1|1827|||Rosendal Palace|Schloss Rosendal|l:18.11833,59.32889
 t|1|2000|||Stockholm Mosque|Stockholmer Moschee|at:18.07514,59.315844,1602
 b|1|1674|||Swedish House of Nobility|Riddarhuset|at:18.065779,59.32595,985
-x|1|1967|||Kaknästornet|Kaknästurm|l:18.12639,59.33500
+x|1|1967|||Kaknästornet|Kaknästornet|l:18.12639,59.33500
 x|1|1936|||Katarina Elevator|Katarinahissen|at:18.07317,59.319919,20
 x|1|1905|||Prince Eugens Waldemarsudde|Prinz Eugens Waldemarsudde|l:18.11306,59.32000
 x|1|1938|||Maritime Museum|Maritimes Museum|at:18.115891,59.332501,2135
@@ -104,7 +104,7 @@ x|2|1935|||Västerbron||l:18.02722,59.32444
 b|2|1802|||Wrangel Palace|Wrangelsches Palais|at:18.062786,59.32509,1739
 t|2|1737|||Hedvig Eleonora Church|Hedwig-Eleonora-Kirche|at:18.080595,59.335226,1461
 x|2|1874|||Grand Hôtel|Grand Hôtel Stockholm|at:18.075657,59.329837,4202
-s|2|1911|||Tranebergs Idrottsplats|Tranebergs IP|l:17.98811,59.33470
+s|2|1911|1935||Tranebergs Idrottsplats|Tranebergs IP|l:17.98811,59.33470
 t|2|1906|||Sofia Church|Sophiakirche|at:18.088309,59.312286,1240
 t|2|1774|||Adolf Fredrik Church|Adolf-Friedrich-Kirche|at:18.060111,59.337913,1211
 x|2|1897|||Djurgårdsbron||l:18.09389,59.33111
@@ -161,7 +161,7 @@ t|3|1974|||Immanuel Church||at:18.063194,59.342488,777
 x|3|1924|||Kungstornen||at:18.065619,59.336096,285
 x|3|1947|||Pålsundsbron||l:18.03418,59.32023
 s|3|1983|||Solnahallen||at:17.989124,59.358978,5190
-t|3|1101|||Solna Church|Kirche von Solna|at:18.024039,59.353015,277
+t|3|1101|||Solna Church|Kirche von Solna|at:18.024039,59.353015,277|12th century, source gives no year|12. Jahrhundert, Quelle nennt kein Jahr
 s|3|1937|||Zinkensdamms IP||l:18.05000,59.31560
 x|3|1984|||Johanneshovsbron||l:18.07750,59.30306
 x|3|1925|||Skansbron||l:18.07972,59.30333
@@ -172,7 +172,7 @@ o|3|1852|||Berzelii park||at:18.074694,59.332296,7628
 o|3|1830|||Strömparterren||at:18.070615,59.328265,3937
 x|3|1868|||Blanch's Café|Blanchs Café|at:18.069849,59.332236,1130
 x|3|1640|||Sparreska palatset, Riddarholmen||at:18.063642,59.324431,534
-s|3|1801|||Djurgårdsteatern||l:18.09917,59.32750
+s|3|1801|1929||Djurgårdsteatern||l:18.09917,59.32750
 x|3|1630|||Hessensteinska palatset|Palais Hessenstein|at:18.064825,59.325287,672
 x|3|1931|||Riksbron||l:18.06706,59.32822
 x|3|2020|||Guldbron||l:18.07264,59.32117
@@ -198,13 +198,13 @@ x|3|1992|||Bofills båge||at:18.066965,59.314214,3231
 o|3|1899|||Tantolunden||l:18.04167,59.31250
 x|3|2002|||Fredriksdalsbron||l:18.08083,59.30139
 s|3|1915|||Hammarby IP||l:18.08500,59.30640
-s|3|1928|||Johanneshovs IP||l:18.08194,59.29583
+s|3|1928|1967||Johanneshovs IP||l:18.08194,59.29583
 x|3|1969|||Barnhusbron||l:18.04667,59.33514
 x|3|1690|||Piperska palatset||at:18.067489,59.323782,425
 x|3|1939|||Medborgarhuset||at:18.072442,59.31435,3248
 x|3|1670|||Lillienhoff Palace||at:18.072364,59.31549,315
-s|3|1875|||Swedish Theatre||at:18.077122,59.330061,1085
-s|3|1842|||Mindre teatern||at:18.072862,59.331212,1076
+s|3|1875|1925|?|Swedish Theatre||at:18.077122,59.330061,1085
+s|3|1842|1863|?|Mindre teatern||at:18.072862,59.331212,1076
 x|3|1928|||Matchstick Palace||at:18.069524,59.331811,1636
 x|3|1656|||Schering Rosenhanes palats||at:18.062806,59.325706,1420
 x|3|1919|||Stadshusbron||l:18.05689,59.32797
