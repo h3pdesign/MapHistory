@@ -1,0 +1,98 @@
+PrsRimini 12.568 44.060 Rimini
+PrsThorn 18.604 53.011 Thorn · Toruń~Thorn · Toruń
+PrsElbing 19.405 54.156 Elbing · Elbląg~Elbing · Elbląg
+PrsChristburg 19.350 53.921 Christburg · Dzierzgoń~Christburg · Dzierzgoń
+PrsNatangia 20.640 54.380 Natangia~Natangen
+PrsSudovia 22.500 54.150 Sudovia · Suwałki region~Sudauen · Region Suwałki
+PrsFrankfurtOder 14.551 52.342 Frankfurt (Oder)
+PrsDanzig 18.653 54.349 Danzig · Gdańsk~Danzig · Gdańsk
+PrsMarienburg 19.028 54.040 Malbork Castle~Marienburg
+PrsRudau 20.460 54.872 Rudau · Melnikovo~Rudau · Melnikowo
+PrsVisby 18.299 57.641 Visby
+PrsKustrin 14.643 52.583 Küstrin · Kostrzyn~Küstrin · Kostrzyn
+PrsKonstanz 9.176 47.663 Constance~Konstanz
+PrsMarienwerder 18.934 53.736 Marienwerder · Kwidzyn~Marienwerder · Kwidzyn
+PrsBerlinSchloss 13.402 52.517 Berlin Palace~Berliner Schloss
+PrsGrunewald 13.262 52.467 Grunewald Hunting Lodge~Jagdschloss Grunewald
+PrsMemel 21.135 55.708 Memel · Klaipėda~Memel · Klaipėda
+PrsXanten 6.453 51.662 Xanten
+PrsKonigsberg 20.510 54.710 Königsberg · Kaliningrad~Königsberg · Kaliningrad
+PrsHevelius 18.650 54.355 Danzig · Pfefferstadt~Danzig · Pfefferstadt
+PrsOranienburg 13.238 52.753 Oranienburg
+PrsPraga 21.050 52.255 Praga · Warsaw~Praga · Warschau
+PrsWehlau 21.233 54.622 Wehlau · Znamensk~Wehlau · Snamensk
+PrsOliva 18.558 54.411 Oliva Abbey~Kloster Oliva
+PrsRathenow 12.337 52.605 Rathenow
+PrsFehrbellin 12.824 52.779 Fehrbellin · Hakenberg
+PrsStettin 14.561 53.426 Stettin · Szczecin~Stettin · Szczecin
+PrsSplitter 21.850 55.080 Splitter · Tilsit
+PrsGrossFriedrichsburg -2.136 4.790 Groß Friedrichsburg · Princes Town~Groß Friedrichsburg · Princes Town
+PrsHalle 11.970 51.486 Halle
+PrsFrancke 11.971 51.478 Halle · Francke Foundations~Halle · Franckesche Stiftungen
+PrsCharlottenburg 13.296 52.521 Charlottenburg Palace~Schloss Charlottenburg
+PrsGumbinnen 22.200 54.590 Gumbinnen · Gusev~Gumbinnen · Gussew
+PrsPotsdam 13.061 52.395 Potsdam City Palace~Potsdamer Stadtschloss
+PrsRheinsberg 12.889 53.099 Rheinsberg
+PrsCrossen 15.093 52.048 Crossen · Krosno Odrzańskie~Crossen · Krosno Odrzańskie
+PrsMollwitz 17.400 50.846 Mollwitz · Małujowice~Mollwitz · Małujowice
+PrsChotusitz 15.395 49.950 Chotusitz · Chotusice~Chotusitz · Chotusice
+PrsMendelssohn 13.403 52.521 Berlin · Spandauer Straße
+PrsHohenfriedberg 16.300 50.935 Hohenfriedberg · Dobromierz~Hohenfriedberg · Dobromierz
+PrsSoor 15.930 50.520 Soor · Hajnice~Soor · Hajnice
+PrsKesselsdorf 13.592 51.039 Kesselsdorf
+PrsOderbruch 14.140 52.720 Oderbruch
+PrsNeuesPalais 13.015 52.401 New Palace, Potsdam~Neues Palais, Potsdam
+PrsMarmorpalais 13.071 52.413 Marble House, Potsdam~Marmorpalais, Potsdam
+PrsParetz 12.875 52.470 Paretz
+PrsStralsund 13.091 54.314 Stralsund
+PrsUni 13.394 52.518 University of Berlin~Universität Berlin
+PrsHohenzieritz 13.103 53.447 Hohenzieritz
+PrsBreslau 17.032 51.110 Breslau · Wrocław~Breslau · Wrocław
+PrsNeueWache 13.396 52.518 Neue Wache, Berlin
+PrsPfaueninsel 13.131 52.433 Peacock Island~Pfaueninsel
+PrsEssen 6.991 51.461 Essen
+PrsClausewitz 13.379 52.517 Berlin
+PrsZollverein 13.391 52.510 Berlin · Wilhelmstraße
+PrsPotsdamerBahnhof 13.376 52.508 Potsdamer Bahnhof, Berlin
+PrsWeavers 16.560 50.700 Peterswaldau · Pieszyce~Peterswaldau · Pieszyce
+PrsSiemens 13.381 52.503 Berlin · Schöneberger Straße
+PrsAlexanderplatz 13.413 52.522 Alexanderplatz, Berlin
+PrsRastatt 8.204 48.859 Rastatt
+PrsLandtag 13.396 52.511 Prussian House of Representatives, Berlin~Preußisches Abgeordnetenhaus, Berlin
+PrsOlmutz 17.251 49.594 Olmütz · Olomouc~Olmütz · Olomouc
+PrsLeipzig 12.375 51.340 Leipzig
+PrsGastein 13.134 47.115 Bad Gastein
+PrsLangensalza66 10.660 51.120 Langensalza · Merxleben
+PrsNachod 16.180 50.418 Nachod · Náchod~Nachod · Náchod
+PrsGitschin 15.352 50.437 Gitschin · Jičín~Gitschin · Jičín
+PrsPrag 14.421 50.087 Prague~Prag
+PrsReichstag67 13.389 52.509 Berlin · Leipziger Straße
+PrsKollwitz 20.505 54.708 Königsberg · Kaliningrad~Königsberg · Kaliningrad
+PrsWilhelmshaven 8.129 53.519 Wilhelmshaven
+PrsEms 7.726 50.333 Bad Ems
+PrsWorth 7.745 48.940 Wörth
+PrsMarsLaTour 5.890 49.100 Mars-la-Tour
+PrsGravelotte 6.018 49.127 Gravelotte · Saint-Privat
+PrsParis70 2.352 48.857 Paris
+PrsLisaine 6.761 47.577 Héricourt
+PrsFrankfurt71 8.682 50.112 Frankfurt
+PrsKultur 13.381 52.516 Ministry of Culture, Berlin~Kultusministerium, Berlin
+PrsSiegessaule 13.373 52.518 Königsplatz, Berlin
+PrsKonigshutte 18.945 50.297 Königshütte · Chorzów~Königshütte · Chorzów
+PrsBerlinReichstag 13.386 52.509 Reichstag, Leipziger Straße~Reichstag, Leipziger Straße
+PrsReichskanzlei 13.382 52.511 Reich Chancellery, Berlin~Reichskanzlei, Berlin
+PrsHelgoland 7.886 54.182 Heligoland~Helgoland
+PrsBerlinReichstagsbau 13.376 52.519 Reichstag, Berlin
+PrsKopenick 13.574 52.446 Köpenick Town Hall~Rathaus Köpenick
+PrsTreptow 13.469 52.488 Treptow Park, Berlin~Treptower Park, Berlin
+PrsCecilienhof 13.071 52.419 Cecilienhof, Potsdam
+PrsPosen 16.934 52.408 Posen · Poznań~Posen · Poznań
+PrsKapp 13.380 52.516 Wilhelmstraße, Berlin
+PrsAllenstein 20.480 53.777 Allenstein · Olsztyn~Allenstein · Olsztyn
+PrsRathaus 13.409 52.518 Red Town Hall, Berlin~Rotes Rathaus, Berlin
+PrsAnnaberg 18.170 50.456 Annaberg · Góra Świętej Anny~Annaberg · Góra Świętej Anny
+PrsGarnison 13.055 52.395 Garrison Church, Potsdam~Garnisonkirche, Potsdam
+PrsWolfsschanze 21.494 54.080 Wolf’s Lair near Rastenburg~Wolfsschanze bei Rastenburg
+PrsPillau 19.910 54.643 Pillau · Baltiysk~Pillau · Baltijsk
+PrsKontrollrat 13.357 52.492 Allied Control Council, Berlin~Alliierter Kontrollrat, Berlin
+PrsBerlinDom 13.401 52.516 Berlin

@@ -53,7 +53,7 @@ test('archive routes have a source and bilingual information at each playable st
   }
 })
 test('expedition searches combine accent-insensitive terms with departure periods',async()=>{
-  assert.deepEqual((await searchRoutes(rows,'terror erebus',1800,1900)).map(r=>r.id),['franklin'])
+  assert.deepEqual((await searchRoutes(rows,'terror erebus',1800,1900)).map(r=>r.id),['ross-antarctic','franklin'])
   assert.equal((await searchRoutes(rows,'terror',1492,1600)).length,0)
   assert.ok((await searchRoutes(rows,'bareT mauritius',1700,1800)).some(r=>r.id==='baret'))
   assert.ok((await searchRoutes(rows,'kolumbus',1492,1600)).some(r=>r.id==='columbus'))

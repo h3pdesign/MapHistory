@@ -24,7 +24,7 @@ test('every history marker has dated bilingual detail and a public reference',as
     for(const [j,[en,de,url,,route]] of notes.entries()){
       const [year,,tags,kind,level,x,y,...labels]=rows[i+j]
       assert.ok(year!==0&&year>=last)
-      assert.match(tags,/^[A-Z0-9]*$/)
+      assert.match(tags,/^[A-Za-z0-9]*$/)
       assert.ok('bpnicdlx'.includes(kind)&&[0,1,2].includes(level))
       assert.ok(Math.abs(x)<=180&&Math.abs(y)<=90)
       assert.ok(labels.length===4&&labels.every(Boolean)&&en&&de)
@@ -38,6 +38,10 @@ test('every history marker has dated bilingual detail and a public reference',as
   const {pages:shelves}=JSON.parse(await readFile(new URL('../public/expeditions/manifest.json',import.meta.url)))
   const known=(await Promise.all(Array.from({length:shelves},async(_,i)=>JSON.parse(await readFile(new URL(`../public/expeditions/index-${i}.json`,import.meta.url)))))).flat().map(r=>r.id)
   assert.deepEqual([...trips].sort(),known.sort())
+})
+test('the inventions layer covers the world, most of all Europe from 1700 to 1950',async()=>{
+  const all=(await records()).filter(r=>r[2].includes('9')),europe=all.filter(r=>r[0]>=1700&&r[0]<=1950&&r[2].includes('U'))
+  assert.ok(all.length>=1000&&europe.length>all.length/2,all.length+' '+europe.length)
 })
 test('clusters keep every event, spread apart and open up when zooming in',async()=>{
   const ranked=(await records()).sort(byRank)

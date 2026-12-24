@@ -27,7 +27,7 @@ final class AtlasModel {
     static let periods:[(from:Int,to:Int,name:[String])]=[
         (.min,.max,["All periods","Alle Epochen"]),(-10000,500,["Before 500","Vor 500"]),(500,1492,["500–1491","500–1491"]),(1492,1600,["1492–1599","1492–1599"]),
         (1600,1700,["1600–1699","1600–1699"]),(1700,1800,["1700–1799","1700–1799"]),(1800,1900,["1800–1899","1800–1899"]),(1900,.max,["Since 1900","Ab 1900"])]
-    static let kinds:[(id:String,name:[String])]=[("",["All types","Alle Arten"]),("sea",["Sea","Seefahrt"]),("river",["River","Fluss"]),("land",["Land","Landweg"]),("polar",["Polar","Polarreise"])]
+    static let kinds:[(id:String,name:[String])]=[("",["All types","Alle Arten"]),("sea",["Sea","Seefahrt"]),("river",["River","Fluss"]),("land",["Land","Landweg"]),("polar",["Polar","Polarreise"]),("air",["Air","Luftfahrt"])]
     private static let inks=["endeavour":"#0063cd","resolution":"#d54a08","discovery":"#b20a71","rhein":"#008256","russland":"#7941bf"]
     static let cook=["endeavour","resolution","discovery"]
 
@@ -65,8 +65,8 @@ final class AtlasModel {
 
     /// Boxes with west, south, east, north and their closest zoom. Keep in step with the closeUps in src/maps.
     private static let closeUps:[(Double,Double,Double,Double,Double)]=[
-        (24.6,21.8,36.2,31.75,16000),(-93,24,-59,50,480),(0,43,24,59.5,480),(-108,24,-74,50,480),(108.2,34,109.6,34.7,16000),(116.2,39.75,116.6,40.05,16000),(116.9,35.5,117.1,35.7,16000),(73,20,124,45,1500),(36.7,29.2,49.6,38.2,16000),
-        (-19,-36,52,23,480),(28.8,40.9,29.15,41.15,16000)
+        (2.2,48.78,2.47,48.94,16000),(24.6,21.8,36.2,31.75,16000),(-93,24,-59,50,480),(0,43,24,59.5,480),(-108,24,-74,50,480),(108.2,34,109.6,34.7,16000),(116.2,39.75,116.6,40.05,16000),(116.9,35.5,117.1,35.7,16000),(73,20,124,45,1500),(36.7,29.2,49.6,38.2,16000),
+        (-19,-36,52,23,480),(28.8,40.9,29.15,41.15,16000),(-11,49.7,2.1,61.1,4000),(-5.5,42,11.5,53,480)
     ]
     static func closest(_ lon:Double,_ lat:Double)->Double {
         let x=remainder(lon,360)
@@ -261,7 +261,7 @@ final class AtlasModel {
         guard queue.indices.contains(i),let route=try? Archive.route(queue[i]),let track=VoyageTrack(route) else {return}
         if !discovery {fromHistory=true;discovery=true}
         let kind=queue[i].kind
-        tour=Tour(queue:queue,index:i,track:track,ink:Color(hex:Self.inks[route.id] ?? (kind=="polar" ? "#006094":kind=="land" ? "#8f3c7c":"#bd480e")))
+        tour=Tour(queue:queue,index:i,track:track,ink:Color(hex:Self.inks[route.id] ?? (kind=="polar" || kind=="air" ? "#006094":kind=="land" ? "#8f3c7c":"#bd480e")))
         follow=true
         recentre()
         playing=route.stops.count>1
