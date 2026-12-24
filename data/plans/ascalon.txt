@@ -10,7 +10,7 @@ x|0||1190|~|Jerusalem Gate|Jerusalemer Tor|l:34.55078,31.66440
 x|0||1190|~|Jaffa Gate|Jaffator|l:34.54905,31.66760
 x|0||1190|~|Gaza Gate|Gazator|l:34.54640,31.65912
 x|1||1190|?|Sea Gate|Seetor|l:34.54420,31.66410
-f|1|1150|1190|?|Tower of the Hospitallers|Turm der Johanniter|l:34.54170,31.66050
+f|1|1177|1190|?|Tower of the Hospitallers|Turm der Johanniter|l:34.54170,31.66050
 t|1|1153|1187|?|Cathedral of St Paul (Great Mosque)|Paulskathedrale (Große Moschee)|l:34.54720,31.66420|The Franks turned the Great Mosque into a church after they took the city in 1153. Its place is not certain.|Die Franken machten die Große Moschee nach der Einnahme der Stadt 1153 zur Kirche. Ihre Lage ist nicht sicher.
 t|1||1190|~|Church of St Mary of the Green|Kirche St. Maria im Grünen|l:34.54990,31.66370
 f|0|1240|1247|?|Castle of 1241|Burg von 1241|l:34.54760,31.66790|Begun by Theobald of Champagne and finished by Richard of Cornwall in April 1241. It fell in 1247.|Von Theobald von Champagne begonnen und von Richard von Cornwall im April 1241 vollendet. Sie fiel 1247.
