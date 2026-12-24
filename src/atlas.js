@@ -111,7 +111,7 @@ export function createAtlas(){
         <button id="far" aria-label="Verkleinern"></button>
         <button id="home" aria-label="Gesamtansicht"></button>
       </div>
-      <div class="mapFoot"><span id="credit"></span> · Natural Earth · Routen schematisch</div>
+      <details class="mapFoot" open><summary>Quellen</summary><p><span id="credit"></span> · Natural Earth · Routen schematisch</p></details>
     </div>
     <div class="atlasPanel"><button id="switchAtlas"></button>
       <div class="tripList">
@@ -443,6 +443,12 @@ export function createAtlas(){
     get('atlasTitle').textContent=historical?(language==='de'?'Weltgeschichte':'History of the World'):'Discovering the World'
     get('switchAtlas').replaceChildren(historical?'Discovering the World':language==='de'?'Weltgeschichte':'History of the World',createElement(ArrowRight))
   }
+  // The sources show at first, as OpenStreetMap asks, and fold away after a few seconds or once the map moves.
+  const foot=el.querySelector('.mapFoot')
+  let folding
+  const fold=()=>{clearTimeout(folding);foot.open=false}
+  foot.onclick=()=>clearTimeout(folding)
+  for(const event of ['pointerdown','wheel'])el.querySelector('.atlasMap').addEventListener(event,e=>{if(!foot.contains(e.target))fold()},{capture:true,passive:true})
   let flight
   function cancelFlight(){cancelAnimationFrame(flight)}
   for(const event of ['pointerdown','wheel','keydown'])el.addEventListener(event,cancelFlight,true)
@@ -1621,6 +1627,9 @@ export function createAtlas(){
       }
       if(!globe&&location.hash!=='#forster-map')changeProjection(true)
       modeLabels()
+      foot.open=true
+      clearTimeout(folding)
+      folding=setTimeout(fold,6000)
       await setMode(historyMode)
       if(!historyMode)journeyMusic()
       draw()

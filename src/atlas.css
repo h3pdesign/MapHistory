@@ -29,7 +29,10 @@
 #cityRelief{border-bottom:1px solid var(--line);font-weight:650}
 #cityRelief button{display:block;border-radius:0;padding:0}
 #cityRelief [aria-pressed=true]{background:var(--accent);color:#fff}
-.mapFoot{position:absolute;bottom:12px;left:12px;font-size:11px;color:#fff;background:#0d2b35b8;padding:3px 8px;border-radius:6px;pointer-events:none}
+.mapFoot{position:absolute;bottom:12px;left:12px;font-size:11px;color:#fff;background:#0d2b35b8;padding:3px 8px;border-radius:6px}
+.mapFoot summary{cursor:pointer;font-weight:600}
+.mapFoot[open]{max-width:calc(100% - 100px)}
+.mapFoot p{margin:2px 0 3px}
 .atlasPanel{grid-column:1;grid-row:2;overflow:auto;padding:21px 20px;font-size:13px;border-right:1px solid var(--line);scrollbar-width:thin}
 .atlasHeading{margin-bottom:8px}
 .sheetControl{margin:14px 0 22px}
