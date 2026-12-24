@@ -267,6 +267,7 @@ export function plans(draw){
       const group=found.filter(c=>c.region===id)
       if(!group.length)continue
       const part=make('details','','planRegion')
+      part.open=group.length===found.length
       part.append(make('summary',`${name[german]} · ${group.length}`),row(group))
       host.append(part)
     }
