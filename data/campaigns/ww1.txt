@@ -135,3 +135,111 @@ E a 1918 | Advance through Flanders | Vormarsch durch Flandern | Sep – Nov 191
 E a 1918 | Meuse–Argonne offensive | Maas-Argonnen-Offensive | 26 Sep – 11 Nov 1918 | 26. Sept. – 11. Nov. 1918 | Verdun 5.38,49.16; Grandpré 4.87,49.34; Sedan 4.94,49.70
 C f 1918 | Front, July 1918 | Front, Juli 1918 | Jul 1918 | Juli 1918 | Nieuwpoort 2.75,51.14; Diksmuide 2.87,51.03; Ypres 2.89,50.85; Bailleul 2.74,50.74; La Bassée 2.81,50.53; Arras 2.78,50.29; Albert 2.65,50.00; Montdidier 2.57,49.65; Noyon 3.00,49.58; Château-Thierry 3.40,49.04; Reims 4.03,49.26; Verdun 5.38,49.16; Saint-Mihiel 5.54,48.89; Pont-à-Mousson 6.06,48.90; Seille 6.45,48.75; Badonviller 6.89,48.50; Saint-Dié 6.95,48.29; Thann 7.10,47.81; Pfetterhouse 7.17,47.50
 C f 1918 | Armistice line | Waffenstillstandslinie | 11 Nov 1918 | 11. Nov. 1918 | Ghent 3.72,51.05; Ath 3.78,50.63; Mons 3.95,50.45; Maubeuge 3.97,50.28; Mézières 4.72,49.76; Sedan 4.94,49.70; Stenay 5.19,49.49; Pont-à-Mousson 6.06,48.90; Seille 6.45,48.75; Badonviller 6.89,48.50; Saint-Dié 6.95,48.29; Thann 7.10,47.81; Pfetterhouse 7.17,47.50
+
+= west1916 | 1915-1917 | 4,49.9,28 | Western Front 1915–1917 | Westfront 1915–1917
+E a 1915 | Battle of Loos | Schlacht bei Loos | 25 Sep – Oct 1915 | 25. Sept. – Okt. 1915 | Béthune 2.64,50.53; Loos 2.79,50.46; Hulluch 2.82,50.49
+E a 1915 | Autumn battle in Champagne | Herbstschlacht in der Champagne | 25 Sep – Nov 1915 | 25. Sept. – Nov. 1915 | Châlons 4.36,48.96; Suippes 4.53,49.13; Tahure 4.63,49.24
+C a 1916 | Attack on Verdun | Angriff auf Verdun | 21 Feb – Jul 1916 | 21. Feb. – Juli 1916 | Ville-devant-Chaumont 5.40,49.37; Bois des Caures 5.40,49.28; Fort Douaumont 5.44,49.217; Fort Vaux 5.47,49.20; Fleury 5.43,49.20
+C a 1916 | Attack west of the Meuse | Angriff westlich der Maas | Mar – May 1916 | März – Mai 1916 | Forges 5.30,49.26; Le Mort-Homme 5.25,49.23
+E a 1916 | Along the Voie Sacrée to Verdun | Auf der Voie Sacrée nach Verdun | Feb – Dec 1916 | Feb. – Dez. 1916 | Bar-le-Duc 5.16,48.77; Souilly 5.28,49.03; Verdun 5.38,49.16; Fort Douaumont 5.44,49.217
+E a 1916 | British attack on the Somme | Britischer Angriff an der Somme | 1 Jul – 18 Nov 1916 | 1. Juli – 18. Nov. 1916 | Amiens 2.30,49.89; Albert 2.65,50.00; Pozières 2.73,50.04; Courcelette 2.75,50.06; Le Transloy 2.88,50.05
+E a 1916 | French attack on the Somme | Französischer Angriff an der Somme | Jul – Nov 1916 | Juli – Nov. 1916 | Bray 2.72,49.94; Curlu 2.82,49.97; Bouchavesnes 2.92,49.99
+C r 1917 | Withdrawal to the Hindenburg Line | Rückzug in die Siegfriedstellung | 16 Mar – 5 Apr 1917 | 16. März – 5. April 1917 | Roye 2.79,49.70; Ham 3.07,49.75; Saint-Quentin 3.29,49.85
+C r 1917 | Withdrawal from Bapaume | Rückzug von Bapaume | Mar 1917 | März 1917 | Bapaume 2.85,50.10; Quéant 2.98,50.18; Cambrai 3.24,50.18
+E a 1917 | Battle of Arras | Schlacht von Arras | 9 Apr – 16 May 1917 | 9. April – 16. Mai 1917 | Arras 2.78,50.29; Monchy-le-Preux 2.90,50.27; Bullecourt 2.93,50.19
+E a 1917 | Canadians take Vimy Ridge | Kanadier nehmen die Höhe von Vimy | 9–12 Apr 1917 | 9.–12. April 1917 | Mont-Saint-Éloi 2.69,50.35; Vimy Ridge 2.77,50.38; Vimy 2.81,50.37
+E a 1917 | Nivelle’s offensive | Nivelle-Offensive | 16 Apr – 9 May 1917 | 16. April – 9. Mai 1917 | Fismes 3.68,49.31; Craonne 3.79,49.44; Berry-au-Bac 3.90,49.40
+E a 1917 | Messines Ridge | Höhenzug von Messines | 7–14 Jun 1917 | 7.–14. Juni 1917 | Kemmel 2.83,50.78; Messines 2.90,50.765; Oosttaverne 2.92,50.79
+E a 1917 | From Ypres to Passchendaele | Von Ypern nach Passendale | 31 Jul – 10 Nov 1917 | 31. Juli – 10. Nov. 1917 | Ypres 2.89,50.85; Pilckem 2.89,50.89; Langemark 2.92,50.91; Passchendaele 3.02,50.90
+
+= gallipoli | 1915-1916 | 26.3,40.2,330 | Gallipoli 1915 | Gallipoli 1915
+E s 1915 | Fleet attack on the Dardanelles | Flottenangriff auf die Dardanellen | 18 Mar 1915 | 18. März 1915 | Tenedos 26.0,39.87; Entrance 26.16,40.025; Kepez Bay 26.36,40.09
+E s 1915 | Landing at Cape Helles | Landung am Kap Helles | 25 Apr 1915 | 25. April 1915 | Tenedos 26.0,39.87; V Beach 26.18,40.043
+E s 1915 | French diversion at Kum Kale | Französisches Ablenkungsmanöver bei Kum Kale | 25–27 Apr 1915 | 25.–27. April 1915 | Tenedos 26.0,39.87; Kum Kale 26.195,40.008
+E s 1915 | Landing at Anzac Cove | Landung in der Anzac-Bucht | 25 Apr 1915 | 25. April 1915 | Imbros 26.02,40.22; Anzac Cove 26.272,40.246
+E a 1915 | Attacks on Krithia | Angriffe auf Krithia | Apr – Aug 1915 | April – Aug. 1915 | V Beach 26.19,40.045; Krithia (Alçıtepe) 26.223,40.088
+E a 1915 | To Chunuk Bair | Zum Chunuk Bair | 6–10 Aug 1915 | 6.–10. Aug. 1915 | Anzac Cove 26.277,40.24; Rhododendron Ridge 26.295,40.249; Chunuk Bair 26.309,40.252
+E s 1915 | Landing at Suvla Bay | Landung in der Suvla-Bucht | 6 Aug 1915 | 6. Aug. 1915 | Imbros 26.02,40.22; Suvla Bay 26.235,40.295
+C a 1915 | Mustafa Kemal’s 19th Division | Mustafa Kemals 19. Division | 25 Apr 1915 | 25. April 1915 | Bigali 26.355,40.226; Chunuk Bair 26.309,40.252; Baby 700 26.293,40.243
+C a 1915 | Reserves from Bulair | Reserven aus Bolayır | Apr – Aug 1915 | April – Aug. 1915 | Gelibolu 26.67,40.41; Yalova 26.53,40.30; Anafarta 26.33,40.30
+
+= armenians | 1915-1916 | 38.7,37.8,13 | Deportation of the Armenians 1915–1916 | Deportation der Armenier 1915–1916
+C d | From Erzurum to the desert | Von Erzurum in die Wüste | from May 1915 | ab Mai 1915 | Erzurum 41.27,39.91; Erzincan 39.49,39.75; Kemah 39.04,39.60; Malatya 38.32,38.35; Urfa 38.79,37.16; Ras al-Ayn 40.07,36.85; Deir ez-Zor 40.14,35.34
+C d | From Sivas | Aus Sivas | from Jul 1915 | ab Juli 1915 | Sivas 37.02,39.75; Kangal 37.39,39.23; Malatya 38.32,38.35; Suruç 38.43,36.98; Aleppo 37.16,36.20
+C d | From Trabzon | Aus Trapezunt | from Jul 1915 | ab Juli 1915 | Trabzon 39.72,41.00; Gümüşhane 39.48,40.46; Erzincan 39.49,39.75
+C d | From Harput | Aus Harput | from Jul 1915 | ab Juli 1915 | Harput 39.26,38.70; Diyarbakır 40.23,37.91; Mardin 40.74,37.31; Ras al-Ayn 40.07,36.85
+C d | From western Anatolia by rail | Aus Westanatolien mit der Bahn | from Aug 1915 | ab Aug. 1915 | Izmit 29.92,40.77; Eskişehir 30.52,39.78; Konya 32.49,37.87; Bozantı 34.86,37.43; Aleppo 37.16,36.20
+C d | Along the Euphrates | Den Euphrat hinab | 1915–1916 | 1915–1916 | Aleppo 37.16,36.20; Meskene 38.07,35.98; Raqqa 39.01,35.95; Deir ez-Zor 40.14,35.34
+E s | Rescue from Musa Dagh | Rettung vom Musa Dagh | Sep 1915 | Sept. 1915 | Musa Dagh 35.88,36.17; Port Said 32.32,31.30
+E r | Flight from Van to the Caucasus | Flucht aus Van in den Kaukasus | Jul – Aug 1915 | Juli – Aug. 1915 | Van 43.38,38.50; Iğdır 44.04,39.92; Echmiadzin 44.29,40.17
+
+= uboats | 1914-1918 | -8,50,4 | U-boats and blockade 1914–1918 | U-Boote und Blockade 1914–1918
+C s 1915 | U 20 sinks the Lusitania | U 20 versenkt die Lusitania | 30 Apr – 13 May 1915 | 30. April – 13. Mai 1915 | Emden 6.8,53.6; 3,57; -2,60; -9,58; -11,53.5; Old Head of Kinsale -8.5,51.4
+E s 1915 | Last voyage of the Lusitania | Letzte Fahrt der Lusitania | 1–7 May 1915 | 1.–7. Mai 1915 | New York -73.9,40.5; -50,42.5; -25,49.5; Old Head of Kinsale -8.5,51.4
+C s 1916 | Merchant submarine Deutschland | Handels-U-Boot Deutschland | Jun – Aug 1916 | Juni – Aug. 1916 | Bremerhaven 8.4,53.6; 2,60; -10,60.5; -45,45; Baltimore -76.4,39.1
+C s 1917-1918 | U-boats from Flanders | U-Boote aus Flandern | 1917–1918 | 1917–1918 | Zeebrugge 3.2,51.35; Dover Strait 1.45,51.0; Western Approaches -7,49.3
+C s 1917-1918 | U-boats to the Atlantic | U-Boote in den Atlantik | 1917–1918 | 1917–1918 | Wilhelmshaven 8.0,53.7; 3,58; -1.5,60.3; -10,57; South-west of Ireland -12,51
+C s 1915-1918 | U-boats from Cattaro | U-Boote aus Cattaro | 1915–1918 | 1915–1918 | Kotor 18.5,42.4; Strait of Otranto 18.9,40.2; 18.5,36.5; Western Mediterranean 6,38.5
+C s 1918 | U 151 off the American coast | U 151 vor der amerikanischen Küste | Apr – Jul 1918 | April – Juli 1918 | Kiel 10.2,54.5; 11,57.5; 0,60.8; -20,55; -60,38; Cape Charles -75.3,37
+E s 1917-1918 | Atlantic convoys | Atlantikgeleitzüge | May 1917 – Nov 1918 | Mai 1917 – Nov. 1918 | Hampton Roads -76.0,36.95; -50,43; -20,50.5; Liverpool -3.3,53.5
+E s 1917 | First convoy from Gibraltar | Erster Geleitzug aus Gibraltar | May 1917 | Mai 1917 | Gibraltar -5.6,35.95; -12,38; -12,48; Plymouth -4.2,50.25
+E s 1914-1917 | Northern Patrol | Nordpatrouille | 1914–1917 | 1914–1917 | Shetland -0.8,60.7; Faroe Islands -6,62.6; Iceland -13.0,64.4
+
+= air | 1914-1918 | 5,50.8,14 | War in the air 1914–1918 | Luftkrieg 1914–1918
+C l 1915 | First airship raid on Britain | Erster Luftschiffangriff auf Großbritannien | 19–20 Jan 1915 | 19.–20. Jan. 1915 | Fuhlsbüttel 10.0,53.63; Great Yarmouth 1.73,52.61; King’s Lynn 0.40,52.75
+C l 1915 | First airship raid on London | Erster Luftschiffangriff auf London | 31 May 1915 | 31. Mai 1915 | Evere 4.40,50.87; Margate 1.38,51.39; London -0.09,51.52
+C l 1917-1918 | Gotha bombers to London | Gotha-Bomber nach London | Jun 1917 – May 1918 | Juni 1917 – Mai 1918 | Gontrode 3.80,50.98; Foulness 0.90,51.60; London -0.09,51.52
+C l 1917 | Gotha bombers to Folkestone | Gotha-Bomber nach Folkestone | 25 May 1917 | 25. Mai 1917 | Gontrode 3.80,50.98; Gravesend 0.37,51.44; Folkestone 1.18,51.08
+C l 1917 | Airship L 59 to Africa | Luftschiff L 59 nach Afrika | 21–25 Nov 1917 | 21.–25. Nov. 1917 | Yambol 26.50,42.48; Smyrna 27.14,38.42; Crete 26.0,35.0; Mersa Matruh 27.24,31.35; Dakhla 29.0,25.5; West of Khartoum 30.0,16.5
+E l 1914 | Raid on the airship sheds at Friedrichshafen | Angriff auf die Luftschiffhallen in Friedrichshafen | 21 Nov 1914 | 21. Nov. 1914 | Belfort 6.86,47.64; Schaffhausen 8.63,47.70; Friedrichshafen 9.48,47.65
+E l 1916 | French raid on Karlsruhe | Französischer Angriff auf Karlsruhe | 22 Jun 1916 | 22. Juni 1916 | Nancy 6.18,48.69; Karlsruhe 8.40,49.01
+E l 1918 | British bombers to the Rhine | Britische Bomber an den Rhein | Jun – Nov 1918 | Juni – Nov. 1918 | Nancy 6.18,48.69; Mannheim 8.47,49.49
+E l 1918 | British bombers to Cologne | Britische Bomber nach Köln | 1918 | 1918 | Nancy 6.18,48.69; Trier 6.64,49.76; Cologne 6.96,50.94
+E l 1918 | D’Annunzio’s leaflets over Vienna | D’Annunzios Flugblätter über Wien | 9 Aug 1918 | 9. Aug. 1918 | Padua 11.80,45.40; Klagenfurt 14.31,46.62; Vienna 16.37,48.21
+
+= persia | 1915-1918 | 48,35.5,8 | Persia 1915–1918 | Persien 1915–1918
+R a 1915-1916 | Baratov’s march through Persia | Baratows Marsch durch Persien | Nov 1915 – Jun 1916 | Nov. 1915 – Juni 1916 | Anzali 49.46,37.47; Qazvin 50.00,36.27; Hamadan 48.51,34.80; Kermanshah 47.07,34.31; Khanaqin 45.38,34.35
+C a 1916 | Ottoman advance to Hamadan | Osmanischer Vormarsch nach Hamadan | Jun – Aug 1916 | Juni – Aug. 1916 | Khanaqin 45.38,34.35; Kermanshah 47.07,34.31; Hamadan 48.51,34.80
+R a 1917 | Russians return to the Diyala | Russen kehren an die Diyala zurück | Mar – Apr 1917 | März – April 1917 | Hamadan 48.51,34.80; Kermanshah 47.07,34.31; Khanaqin 45.38,34.35
+E a 1918 | Dunsterforce to Baku | Dunsterforce nach Baku | Jan – Sep 1918 | Jan. – Sept. 1918 | Baghdad 44.38,33.33; Kermanshah 47.07,34.31; Hamadan 48.51,34.80; Qazvin 50.00,36.27; Anzali 49.46,37.47; Baku 49.87,40.41
+C a 1918 | Ottomans in Tabriz | Osmanen in Täbris | Jun 1918 | Juni 1918 | Van 43.38,38.50; Khoy 44.95,38.55; Tabriz 46.29,38.08
+C j 1915 | Niedermayer and Hentig to Kabul | Niedermayer und Hentig nach Kabul | Apr – Oct 1915 | April – Okt. 1915 | Baghdad 44.38,33.33; Kermanshah 47.07,34.31; Isfahan 51.67,32.65; Tabas 56.92,33.60; Birjand 59.22,32.87; Herat 62.20,34.35; Kabul 69.17,34.53
+E a 1916 | South Persia Rifles | South Persia Rifles | 1916 | 1916 | Bandar Abbas 56.28,27.18; Kerman 57.08,30.28; Yazd 54.37,31.90; Isfahan 51.67,32.65; Shiraz 52.53,29.61
+
+= senussi | 1915-1917 | 26,24,6 | Sahara and Sudan 1915–1917 | Sahara und Sudan 1915–1917
+C a 1915 | Senussi attack on Egypt | Angriff der Senussi auf Ägypten | Nov – Dec 1915 | Nov. – Dez. 1915 | Sollum 25.17,31.55; Sidi Barrani 25.92,31.61; Mersa Matruh 27.0,31.33
+E a 1916 | British reconquest of the coast | Rückeroberung der Küste | Feb – Mar 1916 | Feb. – März 1916 | Mersa Matruh 27.24,31.35; Agagia 26.0,31.45; Sollum 25.17,31.55
+C a 1916 | Senussi in the oases | Senussi in den Oasen | Feb 1916 | Feb. 1916 | Siwa 25.52,29.20; Bahariya 28.87,28.35; Farafra 27.97,27.06; Dakhla 29.0,25.5
+E a 1917 | Armoured cars to Siwa | Panzerwagen nach Siwa | Feb 1917 | Feb. 1917 | Mersa Matruh 27.24,31.35; Girba 25.35,29.45; Siwa 25.52,29.20
+E a 1916 | Conquest of Darfur | Eroberung von Darfur | Mar – May 1916 | März – Mai 1916 | El Obeid 30.22,13.18; An Nahud 28.43,12.70; Beringia 25.45,13.75; El Fasher 25.35,13.63
+
+= pacific1914 | 1914-1917 | 160,0,1.5 | Pacific 1914 | Pazifik 1914
+E s 1914 | New Zealanders to Samoa | Neuseeländer nach Samoa | 15–29 Aug 1914 | 15.–29. Aug. 1914 | Wellington 174.8,-41.4; Nouméa 166.4,-22.4; Suva 178.4,-18.2; Apia 188.25,-13.75
+E s 1914 | Australians to New Guinea | Australier nach Neuguinea | Aug – Sep 1914 | Aug. – Sept. 1914 | Sydney 151.3,-33.8; Port Moresby 147.1,-9.6; Rabaul 152.2,-4.25
+E s 1914 | Japanese to the Marshall and Caroline Islands | Japaner zu den Marshall- und Karolineninseln | Sep – Oct 1914 | Sept. – Okt. 1914 | Yokosuka 139.7,35.2; Jaluit 169.6,5.9; Pohnpei 158.2,7.0; Truk (Chuuk) 151.8,7.4
+E s 1914 | Japanese to Yap and Palau | Japaner nach Yap und Palau | Oct 1914 | Okt. 1914 | Sasebo 129.6,33.1; Yap 138.1,9.4; Palau 134.4,7.3
+
+= russia1918 | 1917-1918 | 62,57,3 | Russia after the revolution 1917–1918 | Russland nach der Revolution 1917–1918
+C j 1917 | Lenin’s journey in the sealed train | Lenins Reise im plombierten Zug | 9–16 Apr 1917 | 9.–16. April 1917 | Zurich 8.54,47.38; Gottmadingen 8.78,47.74; Frankfurt 8.68,50.11; Berlin 13.40,52.52; Sassnitz 13.64,54.52; Trelleborg 13.16,55.37; Stockholm 18.07,59.33; Haparanda 24.14,65.84; Petrograd 30.36,59.96
+E a 1918 | Czechoslovak Legion along the Trans-Siberian | Tschechoslowakische Legion an der Transsibirischen Bahn | May – Aug 1918 | Mai – Aug. 1918 | Penza 45.00,53.20; Samara 50.15,53.20; Ufa 55.97,54.74; Chelyabinsk 61.40,55.16; Omsk 73.37,54.99; Novonikolayevsk (Novosibirsk) 82.92,55.03; Krasnoyarsk 92.87,56.01; Irkutsk 104.28,52.29; Chita 113.50,52.03; Harbin 126.63,45.75; Vladivostok 131.89,43.12
+E a 1918 | Legion takes Kazan and Simbirsk | Legion nimmt Simbirsk und Kasan ein | Jul – Aug 1918 | Juli – Aug. 1918 | Samara 50.15,53.20; Simbirsk (Ulyanovsk) 48.40,54.32; Kazan 49.11,55.80
+E s 1918 | Allies to Murmansk and Archangel | Alliierte nach Murmansk und Archangelsk | Mar – Aug 1918 | März – Aug. 1918 | Scapa Flow -3.0,58.9; 5,68; 25,72; Murmansk 33.6,69.3; Archangel 40.4,64.7
+E s 1918 | Japanese to Vladivostok | Japaner nach Wladiwostok | Apr – Aug 1918 | April – Aug. 1918 | Tsuruga 136.0,35.8; Vladivostok 131.9,43.0
+C s 1918 | Germans land in Finland | Deutsche landen in Finnland | Apr 1918 | April 1918 | Danzig 18.8,54.45; Hanko 22.95,59.8
+C a 1918 | Germans take Helsinki | Deutsche nehmen Helsinki ein | 3–13 Apr 1918 | 3.–13. April 1918 | Hanko 22.97,59.82; Karis 23.66,60.07; Helsinki 24.94,60.17
+C a 1918 | Mannerheim’s Whites to Tampere and Vyborg | Mannerheims Weiße nach Tampere und Wyborg | Mar – Apr 1918 | März – April 1918 | Vaasa 21.62,63.10; Tampere 23.76,61.50; Lahti 25.66,60.98; Vyborg 28.73,60.71
+C s 1918 | Germans to Georgia | Deutsche nach Georgien | May – Jun 1918 | Mai – Juni 1918 | Sevastopol 33.5,44.6; Poti 41.6,42.15
+
+= overseas | 1914-1918 | 40,25,1 | Soldiers and workers from overseas | Soldaten und Arbeiter aus Übersee
+E s 1914 | Indian Corps to France | Indisches Korps nach Frankreich | Aug – Oct 1914 | Aug. – Okt. 1914 | Bombay (Mumbai) 72.8,18.9; Aden 45.0,12.7; Suez 32.55,29.9; Port Said 32.32,31.30; Marseille 5.3,43.25
+E s 1914-1918 | West African riflemen | Westafrikanische Schützen | 1914–1918 | 1914–1918 | Dakar -17.4,14.65; -18.5,24; Gibraltar -5.6,35.95; Marseille 5.3,43.25
+E s 1914-1918 | Soldiers from Algeria | Soldaten aus Algerien | 1914–1918 | 1914–1918 | Algiers 3.1,36.85; Marseille 5.3,43.25
+E s 1914 | First Canadian contingent | Erstes kanadisches Kontingent | 3–14 Oct 1914 | 3.–14. Okt. 1914 | Gaspé -64.2,48.8; -50,47; -20,50; Plymouth -4.2,50.25
+E j 1917-1918 | Chinese workers across Canada | Chinesische Arbeiter durch Kanada | 1917–1918 | 1917–1918 | Vancouver -123.12,49.28; Winnipeg -97.14,49.90; Montreal -73.55,45.51; Halifax -63.58,44.65
+E s 1917-1918 | Chinese workers across the Pacific | Chinesische Arbeiter über den Pazifik | 1917–1918 | 1917–1918 | Weihaiwei 122.3,37.5; 141,41.5; 180,49; Vancouver 236.6,49.3
+E s 1917-1918 | Chinese workers to Europe | Chinesische Arbeiter nach Europa | 1917–1918 | 1917–1918 | Halifax -63.5,44.5; -40,48; Liverpool -3.3,53.5
+E s 1915-1918 | Soldiers and workers from Indochina | Soldaten und Arbeiter aus Indochina | 1915–1918 | 1915–1918 | Haiphong 106.9,20.7; Singapore 103.9,1.2; Colombo 79.8,6.9; Suez 32.55,29.9; Marseille 5.3,43.25
+E s 1916 | Russian brigade by the Indian Ocean | Russische Brigade durch den Indischen Ozean | Feb – Apr 1916 | Feb. – April 1916 | Dalian 121.7,38.8; Singapore 103.9,1.2; Colombo 79.8,6.9; Suez 32.55,29.9; Marseille 5.3,43.25
+E s 1917 | Portuguese corps to France | Portugiesisches Korps nach Frankreich | Jan – Oct 1917 | Jan. – Okt. 1917 | Lisbon -9.3,38.65; -10.5,43.5; Brest -4.6,48.3
+E s 1916 | South Africans to East Africa | Südafrikaner nach Ostafrika | Dec 1915 – 1916 | Dez. 1915 – 1916 | Durban 31.1,-29.9; Mombasa 39.7,-4.1
+E s 1918 | Siamese to Marseille | Siamesen nach Marseille | Jun – Jul 1918 | Juni – Juli 1918 | Bangkok 100.6,13.3; Singapore 103.9,1.2; Colombo 79.8,6.9; Suez 32.55,29.9; Marseille 5.3,43.25

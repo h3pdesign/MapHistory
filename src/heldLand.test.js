@@ -11,10 +11,14 @@ test('the stage follows the visible years, a view of the whole war shows the usu
   assert.equal(date([1939,1939]),'1939-10-06')
   assert.equal(date([1944,1944]),'1944-12-15')
   assert.equal(date([1945,1945]),'1945-08-14')
+  const first=await read('ww1/stages')
+  assert.equal(first.stages[stageOf(first,null)][0],'1916-12-31')
+  assert.equal(first.stages[stageOf(first,[1914,1914])][0],'1914-12-31')
+  assert.equal(first.stages[stageOf(first,[1918,1918])][0],'1918-11-11')
   assert.equal(dateText('1944-06-15',true),'15. Juni 1944')
 })
-test('stages of the Second World War are complete',async()=>{
-  const {sides,shows,zones,stages}=await read('ww2/stages'),{states}=await read('ww2/map'),{campaigns}=await read('campaigns/ww2')
+async function complete(id){
+  const {sides,shows,zones,stages}=await read(id+'/stages'),{states}=await read(id+'/map'),{campaigns}=await read('campaigns/'+id)
   const days=stages.map(s=>s[0])
   assert.deepEqual(days,[...new Set(days)].sort())
   assert.ok(stages.every(([,en,de])=>en&&de))
@@ -28,7 +32,16 @@ test('stages of the Second World War are complete',async()=>{
     }
     assert.ok(fronts.every(([en,de,points])=>en&&de&&points.length>7),date)
   }
-  const side=(day,name)=>stages[days.indexOf(day)][3][states.findIndex(s=>s[0]===name)]?.[1]
+  return (day,name)=>stages[days.indexOf(day)][3][states.findIndex(s=>s[0]===name)]?.[1]
+}
+test('stages of the First World War are complete',async()=>{
+  const side=await complete('ww1')
+  assert.equal(side('1915-09-30','Serbia'),'E')
+  assert.equal(side('1916-12-31','Serbia'),'C')
+  assert.equal(side('1916-12-31','Montenegro'),'C')
+})
+test('stages of the Second World War are complete',async()=>{
+  const side=await complete('ww2')
   assert.equal(side('1940-08-31','France'),'X')
   assert.equal(side('1945-05-08','France'),'W')
   assert.equal(side('1942-06-30','Philippines'),'J')

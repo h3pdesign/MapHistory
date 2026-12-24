@@ -16,6 +16,7 @@ data/fronts/<id>.txt describes the days for the states in public/<id>/map.json. 
 
   = 1941-12-05 | Caption | Bildunterschrift         a stage. What it does not mention stays as in the one before
   ~ East | Eastern Front | Ostfront | 30.2,59.9 …   a front of this day, longitude and latitude of its points
+                                                    "same" instead of points keeps the line of the last stage
   X Poland; Greece                                  a side holds whole states
   X Soviet Union | East 20,43 20,60                 or the land between a front and further points. The first line
   S Poland | East Poland                            about a state in a stage replaces what held before, the next
@@ -175,7 +176,7 @@ def build(file):
                 stages.append([after,*rest]);fronts = {};fresh = set()
             elif word=='~':
                 en,de,points = rest if len(rest)==3 else ('','',rest[0])
-                fronts[after] = (en,de,curve(numbers(points)))
+                fronts[after] = (en,de,lines[after] if points=='same' else curve(numbers(points)))
                 lines = {**lines,after:fronts[after][2]}
             elif word=='name':labels[number(after)] = rest
             elif word=='free':
