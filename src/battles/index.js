@@ -1,8 +1,11 @@
 // The Napoleonic Battles theme. Each entry loads its own module on demand.
+// `sea` marks battles between ships, which have no terrain.
 // `at` is the battlefield, which ties events of History of the World to the battle.
 export const battles=[
   {id:'marengo',year:1800,at:[8.68,44.89],name:['Marengo','Marengo'],date:['14 June 1800','14. Juni 1800'],place:['Piedmont, Italy','Piemont, Italien'],
     sides:['France against Austria','Frankreich gegen Österreich'],outcome:['A lost battle is turned by Desaix and Kellermann in the last hours of the day.','Desaix und Kellermann wenden am Abend eine schon verlorene Schlacht.']},
+  {id:'trafalgar',sea:true,year:1805,at:[-6.26,36.29],name:['Trafalgar','Trafalgar'],date:['21 October 1805','21. Oktober 1805'],place:['Off Cape Trafalgar, Spain','Vor Kap Trafalgar, Spanien'],
+    sides:['Britain against France and Spain','Großbritannien gegen Frankreich und Spanien'],outcome:['Nelson breaks the enemy line in two columns, wins the sea for Britain and dies in Victory.','Nelson durchbricht die feindliche Linie in zwei Kolonnen, sichert Großbritannien die See und stirbt auf der Victory.']},
   {id:'austerlitz',year:1805,at:[16.76,49.13],name:['Austerlitz','Austerlitz'],date:['2 December 1805','2. Dezember 1805'],place:['Moravia, Czechia','Mähren, Tschechien'],
     sides:['France against Russia and Austria','Frankreich gegen Russland und Österreich'],outcome:['Napoleon lures the Allies south and breaks their centre on the Pratzen Heights.','Napoleon lockt die Verbündeten nach Süden und durchbricht ihre Mitte auf dem Pratzen.']},
   {id:'jena',year:1806,at:[11.57,50.94],name:['Jena','Jena'],date:['14 October 1806','14. Oktober 1806'],place:['Thuringia, Germany','Thüringen, Deutschland'],
@@ -21,8 +24,8 @@ export const battles=[
     sides:['France against the Anglo-Allied and Prussian armies','Frankreich gegen Briten, Verbündete und Preußen'],outcome:['Wellington holds the ridge until Blücher arrives. Napoleon’s rule ends.','Wellington hält den Höhenzug, bis Blücher eintrifft. Napoleons Herrschaft endet.']}
 ]
 
-// The battle that an event of History of the World describes, if it has its own page.
-export const battleOf=([year,,,kind,,lon,lat])=>kind==='b'?battles.find(b=>b.year===year&&Math.hypot((b.at[0]-lon)*.65,b.at[1]-lat)<.06):undefined
+// Naval battles have the kind w. The battle that an event of History of the World describes, if it has its own page.
+export const battleOf=([year,,,kind,,lon,lat])=>kind==='b'||kind==='w'?battles.find(b=>b.year===year&&Math.hypot((b.at[0]-lon)*.65,b.at[1]-lat)<.06):undefined
 
 export async function loadBattle(id){
   const {default:data}=await import(`./${id}.js`)
