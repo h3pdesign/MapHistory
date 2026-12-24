@@ -348,7 +348,9 @@ export function plans(draw){
   function paint(ctx,view,list){
     const {size,seen,line,ring,place}=begin(ctx,view),solid=strength(view.alpha),fade=Math.min(1,(size-near)/1200+.25)
     ctx.save()
-    ctx.lineJoin=ctx.lineCap='round'
+    // While the globe moves, thousands of round corners and narrow kerbs would cost more than all the rest.
+    ctx.lineCap=view.moving?'butt':'round'
+    ctx.lineJoin=view.moving?'bevel':'round'
     const trace=(shapes,how)=>{
       const seenOnes=shapes.filter(seen)
       if(!seenOnes.length)return false
@@ -407,8 +409,9 @@ export function plans(draw){
         if(lines.length&&trace(lines,certainty===2?item=>line(item):solidLine)){
           if(kind==='r'){
             const wide=streetWide(item.rank,metre),faint=item.rank<3?1:Math.min(1,.35+metre*2)
-            if(certainty<2)stroke(ink.kerb,wide+1.4,faint)
-            stroke(certainty<2?ink.street:ink.kerb,wide,faint)
+            const plain=view.moving&&wide<2&&lines.length>300
+            if(certainty<2)stroke(ink.kerb,wide+(plain?.6:1.4),faint)
+            if(!plain)stroke(certainty<2?ink.street:ink.kerb,wide,faint)
           }else if(kind==='q'&&aqueducts.has(city?.id)){
             const wide=Math.max(1.4,Math.min(4,3*metre))
             stroke(aqueduct.wall,wide+1.8);stroke(aqueduct.water,wide)

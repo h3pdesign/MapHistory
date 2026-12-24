@@ -95,18 +95,18 @@ t|1|1003||~|Deutz Abbey|Benediktinerabtei St. Heribert, Deutz|at:6.969629,50.937
 o|1|1864|||Flora und Botanischer Garten Köln|Flora|at:6.970212,50.961243,111254
 n|1|1810|||Melaten-Friedhof||at:6.917046,50.940393,420160
 x|1|1959|||Severinsbrücke||l:6.96789,50.93081
+t|2|1861|1938||Glockengasse Synagogue|Synagoge Glockengasse|l:6.95280,50.93820
 x|1|1923|||Köln-Ehrenfeld station|Bahnhof Köln-Ehrenfeld|l:6.91770,50.95160
-t|1|1857|||Glockengasse Synagogue|Synagoge Glockengasse|l:6.95280,50.93820
+x|1|1910|||South Bridge|Südbrücke|l:6.97322,50.91706
 x|1|1859|1909||Cathedral Bridge|Dombrücke|l:6.96611,50.94139
-x|1|1946|||South Bridge|Südbrücke|l:6.97322,50.91706
 t|1|1350|1942||Antoniterkirche||l:6.95315,50.93622
 x|1|1855|||Köln-Nippes station|Bahnhof Köln-Nippes|l:6.94180,50.95880
 t|1|1629|||St. Mariä Himmelfahrt||at:6.956673,50.943052,2016
 s|1|1986|||Kölner Philharmonie||at:6.960021,50.940778,6745
 x|1|1925|||Hansahochhaus||l:6.95139,50.94890
 t|1|1334|||Cologne Charterhouse|Kartause Köln|at:6.955729,50.92445,416
+s|2|1962|||Schauspiel Köln||at:6.950796,50.937432,2602
 t|1|1968|||Christi Auferstehung||at:6.916492,50.935231,638
-s|1|1898|||Schauspiel Köln||at:6.950796,50.937432,2602
 x|1|1990|||Köln Hansaring station|Haltepunkt Köln Hansaring|at:6.952599,50.94913,690
 x|1|1928|||Messeturm Köln||l:6.96972,50.94440
 t|1|1896|||St. Agnes||at:6.957402,50.954904,2062
@@ -131,6 +131,8 @@ t|2|1335|1802||Cellitinnenkloster Klein-Nazareth||l:6.95147,50.94230
 b|2|1857|||Dom-Hotel||at:6.957262,50.940393,2135
 o|2|1919|||Rosengarten der Stadt Köln||at:6.961557,50.957626,3704
 n|2|1614|||Cologne Mülheim Protestant Cemetery|Evangelischer Friedhof Köln-Mülheim|at:7.012343,50.962427,8325
+s|2|1902|1958||Opera House|Opernhaus am Habsburgerring|l:6.93857,50.93621
+w|2|50|1826|~|Pfaffenpforte||l:6.95630,50.94132
 t|2|1958|||St. Johannes der Täufer||at:6.921052,50.92419,923
 t|2|1930|||St. Karl Borromäus||at:6.922586,50.922065,710
 o|2|1908|||Lortzingplatz||at:6.911869,50.931304,3944
@@ -146,7 +148,6 @@ t|2|1975|||Matthäuskirche||at:6.921807,50.93286,721
 t|2|1961|||St. Laurentius||at:6.925219,50.928969,359
 t|2|1962|||Kirche Vom Guten Hirten|St. Petrus und Paulus|at:6.914195,50.934274,788
 t|2|1902|||St. Matthias||at:6.967399,50.909521,1001
-s|2|1902|||Opera House|Opernhaus am Habsburgerring|at:6.938352,50.93618,1126
 t|2|1893|||Herz-Jesu-Kirche|Herz Jesu|at:6.940033,50.930392,1358
 x|2|1908|||Drehbrücke|Deutzer Drehbrücke|l:6.97315,50.92770
 t|2|1961|||St. Hildegard in der Au||at:6.964802,50.960792,558
@@ -156,7 +157,6 @@ x|2|2001|||Gerling Ring-Karree||at:6.940807,50.941041,420
 x|2|1969|||Buchhandlung Walther König||at:6.944826,50.938656,100
 t|2|1969|2019||St. Monika||l:6.93857,50.96481
 t|2|1188|1818||St Laurentius Church|St. Laurenz|l:6.95793,50.93850
-w|2|1||~|Pfaffenpforte||l:6.95630,50.94132
 x|2|1895|||Haus Schierenberg||at:6.959745,50.949828,333
 s|2|1981|||Kölner Filmhaus||at:6.949649,50.949154,502
 x|2|1969|||Lanxess Tower||at:6.970452,50.937464,2169

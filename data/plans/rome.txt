@@ -395,8 +395,8 @@ b|1|1576|||Villa Medici||at:12.482466,41.908304,1663
 t|1|641||~|Santa Croce in Gerusalemme||at:12.516131,41.887901,2357
 t|1|1518|||San Luigi dei Francesi||at:12.474543,41.899587,1292
 b|1|1506|||Villa Farnesina||at:12.467333,41.893628,825
+s|2|1911|1957||Stadio Nazionale|Stadio Nazionale del PNF|l:12.47222,41.92722
 b|1|1633|||Palazzo Barberini||at:12.490034,41.903473,6593
-s|1|1910|1957||Stadio Nazionale|Stadio Nazionale del PNF|l:12.47222,41.92722
 t|1|1140|||Santa Maria in Trastevere||at:12.469501,41.889423,2474
 b|1|1580|||Palazzo Chigi||at:12.48002,41.901408,2874
 t|1|1562|||Santa Maria degli Angeli e dei Martiri||at:12.497331,41.903424,4990
@@ -417,9 +417,9 @@ a|2|1887|||Piazza della Repubblica||l:12.49639,41.90250
 t|2|1643|||Sant'Ivo alla Sapienza|Sant’Ivo alla Sapienza|at:12.474885,41.89819,726
 t|2|501||~|Santi Cosma e Damiano||at:12.487469,41.892226,1183|6th century, source gives no year|6. Jahrhundert, Quelle nennt kein Jahr
 t|2|1523|||Basilica of San Giovanni dei Fiorentini|San Giovanni dei Fiorentini|at:12.464775,41.899469,1894
+t|2|833||~|San Marco||at:12.481801,41.896069,4732
 t|2|1401|||Basilica of Saint Augustine in Campo Marzio|Sant’Agostino in Campo Marzio|at:12.474271,41.900937,1811|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 s|2|1957|||Stadio Flaminio||at:12.472961,41.926933,11835
-t|2|1750|||Basilica of St. Mark the Evangelist|San Marco|at:12.481801,41.896069,4732
 t|2|1567|||Sant'Andrea al Quirinale|Sant’Andrea al Quirinale|at:12.489352,41.900671,599
 t|2|1589|||San Bernardo alle Terme||at:12.494525,41.903586,697
 t|2|901||~|San Bartolomeo all'Isola|San Bartolomeo all’Isola|at:12.478351,41.890272,663|10th century, source gives no year|10. Jahrhundert, Quelle nennt kein Jahr
@@ -444,6 +444,7 @@ t|2|701||~|San Silvestro in Capite||at:12.480518,41.903137,1165|8th century, sou
 t|2|1603|||Santa Susanna||at:12.493668,41.904289,1439
 t|2|401||~|San Giovanni a Porta Latina||at:12.501969,41.877235,444|5th century, source gives no year|5. Jahrhundert, Quelle nennt kein Jahr
 b|2|1505|||Palazzo Madama||at:12.47416,41.898959,5171
+t|2|1218|||Santi Bonifacio e Alessio||at:12.478704,41.883797,1387
 t|2|1130|||San Lorenzo in Lucina||at:12.478725,41.903214,1279
 t|2|830||~|San Giorgio in Velabro||at:12.483162,41.889641,644
 n|2|1835|||Campo Verano||at:12.526287,41.902686,801678
@@ -453,7 +454,6 @@ t|2|1575|||Santa Maria in Vallicella||at:12.469183,41.898374,2033
 t|2|1401|||Nostra Signora del Sacro Cuore||at:12.47365,41.89827,831|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 n|2|1821|||Protestant Cemetery|Protestantischer Friedhof|at:12.47928,41.876019,19716
 t|2|501||~|San Nicola in Carcere||at:12.47995,41.89111,918|6th century, source gives no year|6. Jahrhundert, Quelle nennt kein Jahr
-t|2|1860|||Santi Bonifacio e Alessio||at:12.478704,41.883797,1387
 x|2|1238|||Torre dei Conti||at:12.487944,41.893583,374
 w|2|1475|||Porta del Popolo||at:12.475997,41.911528,230
 t|2|820||~|Santa Maria in Domnica||at:12.495519,41.884686,928
@@ -521,6 +521,8 @@ t|3|1741|||Santi Sergio e Bacco||at:12.490837,41.895071,124
 t|3|501||~|San Teodoro|San Teodoro al Palatino|at:12.484687,41.890481,647|6th century, source gives no year|6. Jahrhundert, Quelle nennt kein Jahr
 t|3|1922|||Christuskirche||at:12.491706,41.908975,614
 x|3|1888|||Garibaldi Bridge|Ponte Garibaldi|l:12.47444,41.89111
+t|3|1765|||Santa Maria del Priorato||at:12.477381,41.883326,354
+o|3|1565|||Farnese Gardens|Farnesinische Gärten|l:12.48639,41.89028
 t|3|1401|||Santa Dorotea||at:12.468135,41.892205,592|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 t|3|1675|||Chiesa di San Giuliano dei Fiamminghi|San Giuliano dei Fiamminghi|at:12.475685,41.895862,374
 t|3|1920|||Sacro Cuore di Cristo Re||at:12.465425,41.917458,2148
@@ -528,7 +530,6 @@ t|3|1450|||Santa Maria della Pietà in Camposanto dei Teutonici|Santa Maria dell
 b|3|1931|||Governorate's Palace|Governatoratspalast|at:12.451244,41.902317,2794
 t|3|1737|||Santa Maria dell'Orazione e Morte|Santa Maria dell’Orazione e Morte|at:12.469611,41.894335,432
 t|3|1735|||Santi Celso e Giuliano||at:12.46676,41.900747,438
-t|3|901||~|Santa Maria del Priorato||at:12.477381,41.883326,354|10th century, source gives no year|10. Jahrhundert, Quelle nennt kein Jahr
 t|3|1896|||Church of Sant'Anselmo all'Aventino|Sant’Anselmo all’Aventino|at:12.477926,41.882198,1292
 x|3|1924|||Roma Porta San Paolo railway station|Bahnhof Roma Porta San Paolo|l:12.48177,41.87597
 t|3|1888|||Sant'Antonio da Padova in Via Merulana|Sant’Antonio da Padova in Via Merulana|at:12.504221,41.888847,1311
@@ -537,7 +538,6 @@ t|3|1936|||Minor Basilica of the Immaculate Heart of Mary|Sacro Cuore Immacolato
 t|3|1628|||Santa Caterina a Magnanapoli||at:12.486871,41.895858,856
 t|3|1650|||Santi Vincenzo e Anastasio a Trevi||at:12.483891,41.900677,481
 t|3|1630|||San Francesco di Paola ai Monti|San Francesco di Paola dei Calabresi|at:12.49149,41.893812,458
-o|3|1630|||Farnese Gardens|Farnesinische Gärten|l:12.48639,41.89028
 t|3|1910|||San Camillo de Lellis||at:12.494351,41.907034,1625
 t|3|901||~|San Sebastiano al Palatino||at:12.488534,41.889699,353|10th century, source gives no year|10. Jahrhundert, Quelle nennt kein Jahr
 t|3|1936|||Santa Maria Ausiliatrice|Basilica di Santa Maria Ausiliatrice|at:12.530211,41.874433,2337

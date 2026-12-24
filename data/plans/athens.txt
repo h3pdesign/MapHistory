@@ -242,9 +242,9 @@ t|1|1935|||Beth Shalom Synagogue|Beth Shalom-Synagoge|at:23.72036,37.978143,405
 t|1|1065||~|Agii Theodori||at:23.730058,37.979336,160
 s|2|1901|||National Theatre|Nationaltheater|at:23.725342,37.984794,841
 x|1|1921|||Maximos Mansion|Villa Maximos|at:23.740707,37.973488,833
+t|2|1031||~|Holy Trinity (Russian church)|Dreifaltigkeitskirche (russische Kirche)|at:23.645315,37.944335,1159
 x|3|2000|||National Museum of Contemporary Art|Nationales Museum für Zeitgenössische Kunst|at:23.725263,37.963016,3180
 s|3|1976|||Athens Conservatoire|Athener Konservatorium|at:23.743421,37.973457,4659
-t|1|1839|||Holy Trinity Church||at:23.645315,37.944335,1159
 x|1|1928|||Rentis mansion|Rentisgebäude|l:23.73838,37.97590
 x|2|1874|||Hotel Grande Bretagne||at:23.735402,37.97655,3872
 s|2|2004|||Faliro Olympic Beach Volleyball Centre||at:23.683034,37.940742,2899
@@ -276,12 +276,12 @@ x|2|1884|||Rentis railway station|Rentis|l:23.66851,37.96246
 x|2|1884|||Rouf railway station||l:23.70410,37.97380
 x|2|1896|||Skopeftirion||at:23.700918,37.954402,2205
 t|2|1955|||Church of Hagios Demetrios Loumbardiaris||at:23.720331,37.970062,150
-s|2|1950|||Greek Film Archive||at:23.712603,37.980923,713
 s|2|1957|||Olympia Theatre||at:23.733286,37.982441,577
 t|2|1889|||Saint Nicholas church||at:23.738913,37.983388,690
 x|2|1933|||Sarogleio Mansion||at:23.743279,37.974701,1903
 x|2|1884|||Peloponnese railway station of Athens|Athen Peloponnes-Bahnhof|at:23.719144,37.989581,1425
 x|2|1932|||The Blue Condominium of Exarcheia|Blaues Apartmenthaus|at:23.735477,37.986442,1006
+t|3|1940|||Church of Saint Photini, Nea Smyrni|Kirche der heiligen Fotini, Nea Smyrni|at:23.717927,37.947143,706
 t|3|1850|||Hagia Irene Church||at:23.73043,37.973659,50
 a|2|1834|||Monastiraki Square||at:23.725947,37.976361,2979
 x|1|1885|||Academy of Athens|Akademie von Athen|l:23.73358,37.97976
@@ -294,16 +294,14 @@ s|2|2017|||Sofia Befon Palaio Faliro Indoor Hall||at:23.689302,37.932939,2288
 t|2|1924|||Agia Marina church (Thisseio)||at:23.71897,37.973698,464
 t|2|1898|||Church of the Saviour||at:23.715941,37.955561,551
 t|2|1983|||St. Karapet church||at:23.719914,37.956274,122
-t|2|1940|||Ναός Αγίας Φωτεινής Νέας Σμύρνης||at:23.717927,37.947143,706
 x|2|1966|||National Bank of Greece Cultural Foundation|Kulturstiftung der Griechischen  Nationalbank|at:23.731156,37.97338,431
 t|2|1858|||First Greek Evangelical Church|Erste Griechische Evangelische Kirche|at:23.731423,37.970287,439
 t|2|1924|||Second Greek Evangelical Church|Zweite Griechische Evangelische Kirche|at:23.724019,37.963602,245
 t|2|1919|||Saint Sophia church||at:23.725379,37.969714,174
-x|2|1902|||Athens trilogy|Athener Trilogie|l:23.73329,37.98047
 t|2|401||~|Klematios basilica||at:23.739757,37.978903,144|5th century, source gives no year|5. Jahrhundert, Quelle nennt kein Jahr
 b|2|1880|||Deligiorgis mansion||at:23.737903,37.977489,385
 x|2|1836|||Prokesch-Osten house|Prokesch Osten Villa|at:23.731837,37.98276,571
 x|2|1835|||Aiolos Hotel||at:23.727046,37.974857,479
 t|2|1852|||Church of the Panagia Grigorousa||at:23.72599,37.974723,275
-t|3|1871|||Church of Agios Konstantinos Omonia||at:23.725132,37.984331,1146
-b|3|1908|||Livieratos Mansion||at:23.730614,37.990171,416
+t|2|1871|||Church of Agios Konstantinos Omonia||at:23.725132,37.984331,1146
+b|2|1908|||Livieratos Mansion||at:23.730614,37.990171,416

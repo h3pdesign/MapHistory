@@ -112,10 +112,10 @@ t|2|1577|||San Sebastiano||at:9.1861,45.462278,777
 t|2|1330|||San Gottardo in Corte Church||at:9.191939,45.462795,358
 t|2|1892|||Central Synagogue of Milan|Synagoge|at:9.198922,45.460263,724
 x|2|1891|||Milano Scalo Romana railway station|Bahnhof Milano Scalo Romana|l:9.21326,45.44587
+t|2|1250|||San Cristoforo sul Naviglio Church||at:9.15484,45.447743,318
 w|2|1814|||Porta Ticinese||at:9.180207,45.452486,267
 w|2|1828|||Porta Garibaldi||at:9.186966,45.480765,203
 w|1|1171|||Archi di Porta Nuova|Porta Nuova|at:9.194861,45.472137,182
-t|2|1927|||San Cristoforo sul Naviglio Church||at:9.15484,45.447743,318
 s|2|1935|||Velodromo Vigorelli|Velodromo Maspes-Vigorelli|at:9.157348,45.481462,10227
 x|2|2003|||Milano Nord Domodossola railway station||l:9.16194,45.48111
 o|2|1956|||Basilicas Park|Basiliken Park|l:9.18004,45.45578
