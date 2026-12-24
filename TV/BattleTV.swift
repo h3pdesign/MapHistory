@@ -192,24 +192,26 @@ struct BattlesTV: View {
         ScrollView {
             VStack(alignment:.leading,spacing:14) {
                 HStack(alignment:.firstTextBaseline,spacing:24) {
-                    Text(tr("Napoleonic Battles","Napoleonische Schlachten")).font(.system(size:44,weight:.bold))
-                    Text("1800–1815").font(.label).foregroundStyle(Color.quiet)
+                    Text(tr("Battles","Schlachten")).font(.system(size:44,weight:.bold))
+                    Text("1794–1870").font(.label).foregroundStyle(Color.quiet)
                     Spacer()
                     MusicButton(tr:tr,wide:true)
                 }
                 Text(tr("Battles on printed plans, real terrain and the sea. Choose one to follow it phase by phase.","Schlachten auf gedruckten Plänen, echtem Gelände und See. Eine auswählen und Phase für Phase verfolgen.")).font(.copy).foregroundStyle(Color.quiet)
                 TonePicker(tr:tr).frame(width:520).padding(.bottom,20)
-                Text(tr("Battles at sea","Seeschlachten")).font(.story(36))
-                cards(true).padding(.bottom,36)
-                Text(tr("Battles on land","Landschlachten")).font(.story(36))
-                cards(false)
+                Text(tr("Napoleonic battles at sea","Napoleonische Schlachten zur See")).font(.story(36))
+                cards { $0.sea ?? false }.padding(.bottom,36)
+                Text(tr("Napoleonic battles on land","Napoleonische Schlachten an Land")).font(.story(36))
+                cards { !($0.sea ?? false) && $0.year<1816 }.padding(.bottom,36)
+                Text(tr("Franco-Prussian War","Deutsch-Französischer Krieg")).font(.story(36))
+                cards { $0.year==1870 }
             }.padding(.horizontal,90).padding(.vertical,60)
         }.foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
             .onAppear {Music.shared.set(Music.Scene(area:"w",from:1800,to:1815))}
     }
-    private func cards(_ sea:Bool)->some View {
+    private func cards(_ fits:(BattleInfo)->Bool)->some View {
                 LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:40,alignment:.top),count:3),spacing:44) {
-                    ForEach(BattleInfo.all.filter { ($0.sea ?? false)==sea }) { battle in
+                    ForEach(BattleInfo.all.filter(fits)) { battle in
                         NavigationLink(value:Destination.battle(battle.id)) {
                             CoverCard(image:battle.id+"-thumb.webp",kicker:tr(battle.date),title:tr(battle.name),text:[tr(battle.place),tr(battle.outcome)],toned:true)
                         }.buttonStyle(CoverButton()).accessibilityLabel(tr(battle.name))
