@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {geoOrthographic,geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection} from 'd3-geo'
-import {begin,course,screenPoint} from './vectorMap.js'
+import {begin,centreFor,course,pointAt,screenPoint} from './vectorMap.js'
 
 test('Points of the drawn maps match the projections of the atlas',()=>{
   const tilt=.6
@@ -15,6 +15,23 @@ test('Points of the drawn maps match the projections of the atlas',()=>{
   for(const [projection,view] of views)for(const place of [[12.48,41.89],[-2.99,53.4],[36.3,33.5],[32.9,24.1]]){
     const [x,y]=projection(place),at=screenPoint(place,{projection,...view})
     assert.ok(Math.hypot(at[0]-x,at[1]-y)<.02,`${place}: ${at} instead of ${x},${y}`)
+  }
+})
+test('A place stays under the fingers while the map is pinched',()=>{
+  for(const globe of [true,false])for(const [lon,lat] of [[15,41],[-175,-24],[178,62]])for(const tilt of globe?[0]:[0,.6]){
+    const before={globe,lon,lat,tilt,scale:400},held=pointAt(before,90,-70)
+    const same=centreFor(before,held,90,-70)
+    assert.ok(Math.hypot(same[0]-lon,same[1]-lat)<1e-6,`${same} instead of ${lon},${lat}`)
+    const scale=1500,[east,north]=centreFor({...before,scale},held,40,110)
+    const raw=(x,y)=>{const p=geoNaturalEarth1Raw(x,y);return [p[0],p[1]*Math.cos(tilt)]}
+    const projection=globe?geoOrthographic().rotate([-east,-north]):geoProjection(raw).rotate([-east,0]).center([0,north])
+    const [x,y]=projection.scale(scale).translate([0,0])(held)
+    assert.ok(Math.hypot(x-40,y-110)<.05,`${globe} ${lon},${lat}: ${x},${y}`)
+  }
+  // Off the globe and beyond the edge of the flat map the numbers stay usable.
+  for(const globe of [true,false])for(const y of [-900,900]){
+    const view={globe,lon:0,lat:20,scale:100}
+    for(const v of [...pointAt(view,900,y),...centreFor(view,[10,60],900,y)])assert.ok(Number.isFinite(v))
   }
 })
 test('Shapes on both sides of the date line are drawn beside each other',()=>{

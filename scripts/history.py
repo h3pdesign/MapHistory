@@ -55,6 +55,9 @@ def regions(x,y,year,key):
             or -264<=year<=-146 and key in 'Carthage GreatPlains Tunis Epidamnus Cynoscephalae Magnesia Apamea CallinicusLarissa Epirus Thermopylae'.split(),
         M=-6<=x<=36.6 and 18<=y<=45.6 and not (x>27.5 and y>41.2 or x<2.5 and y>43.2),
         U=-25<=x<=(70 if y>50 else 45) and y<=82 and not africa and not asia,
+        Y=-94.2<=x<=-85.5 and 13<=y<=22,
+        Z=-105<=x<=-93.9 and 14<=y<=23.5 and not (x>-94.2 and y<17.5),
+        I=-82<=x<=-62 and -36<=y<=2.5,
         D=500<=year<=1500 and -25<=x<=60 and 34.5<=y<=72 and not africa and not asia)
     return ''.join(k for k,inside in tests.items() if inside)
 
@@ -100,8 +103,12 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
         SELECT id,start_year,dates,people,title_en,title_de,expeditions.source,longitude,latitude,name_en,name_de,description_en,description_de
         FROM expeditions JOIN stops ON expedition_id=id AND sequence=1"""):
         trips.add(key)
-        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'1'*(key=='shackleton')
+        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'Z'*(key=='cortes')+'I'*(key=='pizarro')+'1'*(key=='shackleton')
         events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
+# The Napoleonic map covers Europe and the campaign in Egypt and Syria.
+for i,r in enumerate(events):
+    if 1792<=r[0]<=1815 and -25<=r[5]<=45 and 22<=r[6]<=72 and 'N' not in r[2]:
+        events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'N'),*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
