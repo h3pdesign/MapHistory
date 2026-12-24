@@ -405,7 +405,7 @@ final class SeaScene {
         for (i,ship) in plan.ships.enumerated() {
             guard let blast=ship.blast,t>=blast,let at=place(i,blast-0.002) else {continue}
             if !jumped,lastT<blast {booms[i]=clock;explode(at.x,at.y,clock,true)}
-            else if jumped,t<blast+0.35 {explode(at.x,at.y,clock-9,false);booms[i]=nil}
+            else if jumped {booms[i]=nil;if t<blast+0.35 {explode(at.x,at.y,clock-9,false)}}
             let glare=1.2*exp(-(clock-(booms[i] ?? -1e6))*2.2)
             if glare>0.001 {light.flash=Float(glare);light.flashAt=SIMD3(Float(at.x),Float(at.y),6000)}
         }

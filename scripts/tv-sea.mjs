@@ -20,6 +20,7 @@ class Paint {
   save(){this.kept.push(structuredClone(this.state))} restore(){this.state=this.kept.pop()}
   translate(x,y){this.state.at[0]+=x;this.state.at[1]+=y}
   beginPath(){this.path=[]} moveTo(x,y){this.path.push([x+this.state.at[0],y+this.state.at[1]])} lineTo(x,y){this.moveTo(x,y)}
+  arc(x,y,r,from,to){for(let i=0;i<64;i++){const a=from+(Math.min(to-from,2*Math.PI))*i/64;this.lineTo(x+r*Math.cos(a),y+r*Math.sin(a))}}
   rect(x,y,w,h){this.moveTo(x,y);this.moveTo(x+w,y);this.moveTo(x+w,y+h);this.moveTo(x,y+h)}
   clip(){const xs=this.path.map(p=>p[0]),ys=this.path.map(p=>p[1]),b=this.state.box;this.state.box=[Math.max(b[0],Math.min(...xs)),Math.max(b[1],Math.min(...ys)),Math.min(b[2],Math.max(...xs)),Math.min(b[3],Math.max(...ys))]}
   fillRect(...r){this.beginPath();this.rect(...r);this.fill()}
