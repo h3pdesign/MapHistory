@@ -15,7 +15,7 @@ export const cities=[
   {id:'sparta',name:['Sparta','Sparta'],view:[22.4305,37.079,1900],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:-200},
   {id:'babylon',name:['Babylon','Babylon'],view:[44.426,32.541,1700],box:[44.4,32.51,44.46,32.58],span:[-1894,100],usual:-540}
 ]
-const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory#city-plans'}
+const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
 const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7186',shore:'#174a5a',stone:'#5d4034'}
 const fills={h:ink.water,i:ink.ground,o:'#8fae66',a:'#e6cd8c',x:'#ad9268',b:'#a3668c',t:'#b9543a',m:'#4f9aa0',s:'#7d5a9c',n:'#8a6b4a',f:'#6b5a50'}
 // What lies below comes first. Lines have a place in this order too.

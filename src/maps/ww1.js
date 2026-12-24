@@ -1,6 +1,6 @@
 export default {
   id:'ww1',year:1914,group:'modern',label:['1914 · First World War','1914 · Erster Weltkrieg'],
-  author:'Natural Earth · geoBoundaries',credit:'geoBoundaries · © OpenStreetMap',source:'https://github.com/h3pdesign/MapHistory#world-wars',
+  author:'Natural Earth · geoBoundaries',credit:'geoBoundaries · © OpenStreetMap',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#world-wars',
   area:{id:'1',name:['First World War','Erster Weltkrieg'],view:[18,48,3],years:[1914,1918]},
   span:[1914,1918],box:[-180,-60,180,84],routes:'ww1',
   related:['ww2','britain','prussia','russia'],
