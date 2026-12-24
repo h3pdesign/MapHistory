@@ -1,4 +1,4 @@
-import {areas,closest} from './maps.js'
+import {areaGroups,areas,closest} from './maps.js'
 import {placeCard} from './placeCard.js'
 import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,ArrowRight,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
@@ -95,7 +95,12 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   function labels(){
     const a=area.value||'E'
-    area.replaceChildren(...areas.map(({id,name})=>new Option(t(...name),id)))
+    area.replaceChildren(...areaGroups.map(({name,areas})=>{
+      const group=make('optgroup')
+      group.label=t(...name)
+      group.append(...areas.map(({id,name})=>new Option(t(...name),id)))
+      return group
+    }))
     area.value=a
     topics.setAttribute('aria-label',t('Topics','Themen'))
     topics.replaceChildren(...[['',['All','Alle']],...Object.entries(categories)].map(([id,[en,de,tone,icon]])=>{
