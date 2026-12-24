@@ -101,7 +101,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
     if(size>30)stroke(kinds[0],ink.halo,width+1.8,.7)
     stroke(kinds[0],ink.road,width,.9)
     kinds.forEach((lines,i)=>{if(i!==2||size>30)tappable(view,known[i],{lines,quiet:true})})
-    const ways=map.routes.filter(r=>seen(r.line)),routes=ways.map(r=>r.line)
+    const ways=view.noRoutes?[]:map.routes.filter(r=>seen(r.line)),routes=ways.map(r=>r.line)
     for(const r of ways)tappable(view,r.about,{lines:[r.line]})
     stroke(routes,ink.halo,width+3,.7)
     stroke(routes,ink.route,width+1,.95)
@@ -206,7 +206,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
       ctx.fill();ctx.strokeStyle=p.rank===0||colour?ink.halo:ink.text;ctx.lineWidth=1.3;ctx.stroke()
       marks.push([p,x,y,r,mark])
     }
-    if(size>13)routeNames(ctx,place,view,taken,size)
+    if(size>13&&!view.noRoutes)routeNames(ctx,place,view,taken,size)
     ctx.textAlign='left'
     let named=0
     for(const [p,x,y,r,mark] of marks){
