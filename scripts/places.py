@@ -76,7 +76,7 @@ def inventory():
         if names: out.append(dict(map=m,lon=lon,lat=lat,names=names,since=since,kind=kind,**more))
     data=lambda m:json.loads((ROOT/'public'/m/'map.json').read_text())
     year=dict(aztec=1519,inca=1530,maya=750,civilwar=1861,revolution=1775,louis=1643,northern=1700,sevenyears=1753,thirty=1618,medieval=1300,renaissance=1494)
-    for m in 'aztec inca maya mesopotamia egypt china constantinople paris'.split():
+    for m in 'aztec inca maya mesopotamia egypt china paris'.split():
         for r in data(m)['places']: add(m,r[1],r[2],[r[3]],year.get(m),r[5],other=r[4])
     for r in data('rome')['places']: add('rome',r[1],r[2],[r[3]],200,'fort' if r[4]=='fort' else 'c',pid=r[5])
     for r in data('africa')['places']: add('africa',r[1],r[2],[r[3],r[4]],r[6],r[5])
@@ -111,9 +111,9 @@ def inventory():
     return out
 PLACES=inventory()
 ANCIENT={'rome','egypt','mesopotamia','persia','phoenicia','migrations'}
-SITES=ANCIENT|{'aztec','inca','maya','china','india','gallia','byzantium','africa','constantinople'}
+SITES=ANCIENT|{'aztec','inca','maya','china','india','gallia','byzantium','africa'}
 # A later refounding does not date a town that the map shows earlier.
-BOUND=dict(rome=200,egypt=600,mesopotamia=600,maya=1500,china=1500,india=1700,ottoman=1650,persia=-30,phoenicia=-146,byzantium=1450,migrations=500,gallia=1800,constantinople=1450,paris=1700,caliphates=1250,africa=1880)
+BOUND=dict(rome=200,egypt=600,mesopotamia=600,maya=1500,china=1500,india=1700,ottoman=1650,persia=-30,phoenicia=-146,byzantium=1450,migrations=500,gallia=1800,paris=1700,caliphates=1250,africa=1880)
 for p in PLACES:
     # Names in brackets, after a dot or a comma count as names of their own.
     p['also']=[x.strip() for n in p['names'] for x in re.split(r'[()·,/]| or | and ',n) if len(x.strip())>2 and x.strip()[0].isupper() and x.strip()!=n and 'abbey' not in x.lower()]
@@ -142,7 +142,7 @@ def match_pleiades():
     for k,d in ANTIQUE.items():
         if d['at'] and d['types']&TYPES: grid[int(d['at'][0]//.1),int(d['at'][1]//.1)].append(k)
     for p in PLACES:
-        if 'pid' in p or p['map'] not in ANCIENT|{'gallia','byzantium','caliphates','africa','ottoman','constantinople'}: continue
+        if 'pid' in p or p['map'] not in ANCIENT|{'gallia','byzantium','caliphates','africa','ottoman'}: continue
         best=None; words=p['own']|({norm(p.get('other') or '')}-{''})
         for a in(-1,0,1):
             for b in(-1,0,1):
@@ -184,7 +184,7 @@ def match_items():
 match_items()
 FACTS={}
 # Items named after the lost city that give no name of today, or an awkward one
-NOW={'Q31915930':('Cádiz','Cádiz'),'Q13695':('Mexico City','Mexiko-Stadt'),'Q16869':('Istanbul','Istanbul')}
+NOW={'Q4120832':('Kaliningrad','Kaliningrad'),'Q31915930':('Cádiz','Cádiz'),'Q13695':('Mexico City','Mexiko-Stadt'),'Q16869':('Istanbul','Istanbul')}
 def facts(ids):
     ids=sorted(set(ids)-set(FACTS)); parts=[ids[i:i+300] for i in range(0,len(ids),300)]
     v=lambda part:'VALUES ?i {'+' '.join('wd:'+x for x in part)+'} '
@@ -324,7 +324,8 @@ for d in ANTIQUE.values():
 SPAN={k:v.most_common(1)[0][0] for k,v in SPAN.items()}
 def settled(pid):
     """The first period that Pleiades gives for a place"""
-    found=[SPAN[t] for *_,periods,remains in ANTIQUE[pid]['spans'] for t in periods if t in SPAN]
+    # The overview of 1200 BCE only names modern towns for orientation.
+    found=[SPAN[t] for *_,periods,remains in ANTIQUE[pid]['spans'] for t in periods if t in SPAN and t!='1200-bc-middle-east']
     found=[x for x in found if -12000<=x[0]<1000 and x[1] is not None]
     return min(found) if found else None
 DOMESDAY=collections.defaultdict(list)
@@ -359,7 +360,9 @@ def statements(items):
         for k,s in by.items():
             s=[x for x in sorted(s) if x[0]==min(s)[0]]
             kind='m' if k=='P1249' else 'h' if s[0][2]==6 or s[0][1]<-2000 and f['kind']=='l' else 'f'
-            out.append([kind,*s[0][1:],i])
+            _,y,precision,about=s[0]
+            # No founding year before 800 BCE is known exactly.
+            out.append([kind,y,precision,int(about or precision==9 and y<=-800),i])
     return out
 def dates(p):
     # A town of the same name is not a prehistoric site.
@@ -389,18 +392,21 @@ def dates(p):
         if q['map']=='phoenicia' and q.get('year'): found=[d for d in found if d[0]!='f']+[['f',q['year'],9,int(bool(q['about'])),'g']]
         if q['map'] in('arctic','antarctica') and q['since']: found=[d for d in found if d[0]!='f']+[['f',q['since'],9,0,'o']]
         if q['map'] in('germany','denmark','britain') and q['since'] and q['since']>-9000 and q['kind']!='t' and not found: found.append(['d' if q['kind'] in('Sf','b') else 'e',q['since'],9,int(q['since']<0 or q['kind'] in('b','p')),'d'])
-    for q in group:
+    # The place's own date comes last and wins.
+    for q in reversed(group):
         for n in q['own']:
             for lon,lat,d in READ.get(n,()):
-                if km(q['lon'],q['lat'],lon,lat)<12 and (not old or d[1]<=limit): found=[x for x in found if x[0]!=d[0] and not(d[0]=='f' and x[0] in 'mhe' and x[1]>=d[1])]+[d]
+                if km(q['lon'],q['lat'],lon,lat)<12 and (not old or d[1]<=limit): found=[x for x in found if x[0]!=d[0] and not(d[0]=='f' and x[0] in 'mhe' and x[1]>=d[1]) and not(x[0]=='f' and (d[0] in 'bmh' or d[1:3]==x[1:3]))]+[d]
     best={}
     for d in found:
         if d[0] not in best or (d[1],-d[2])<(best[d[0]][1],-best[d[0]][2]): best[d[0]]=d
     if 'f' in best and 'm' in best and best['m'][1]==best['f'][1]: del best['m']
     spans=[(*settled(q['pid']),q['pid']) for q in group if 'pid' in q and settled(q['pid'])]
     if spans:
-        a,b,pid=min(spans)
-        if not any(k in best and best[k][1]<=b for k in 'fmh'): best['s']=['s',a,b,0,f'p{pid}']
+        a,b,pid=min(spans); f=best.get('f')
+        # Such a founding is a later charter or a conquest, unless an encyclopedia has it.
+        if f and f[4][0]=='Q' and f[1]>max(200,b+100): del best['f']
+        if not any(k in best and best[k][1]<=b for k in 'fmh') and not('b' in best and best['b'][1]<a) and not('f' in best and best['f'][4].startswith('https')): best['s']=['s',a,b,0,f'p{pid}']
     if not any(k in best for k in 'fmehd'):
         for q in group:
             d=known(q)

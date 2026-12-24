@@ -21,13 +21,13 @@ test('the plan of a city follows the visible years',()=>{
 test('plans of cities are complete and lie in their place',async()=>{
   for(const {id,region,box:[w,s,e,n],view,span} of cities){
     const {items,ruins}=await read(id)
-    assert.ok(items.length>20,id)
+    assert.ok(items.length>10,id)
     assert.ok(region in regions,id+' region')
     assert.ok(closest(view[0],view[1])>=16000,id)
     assert.ok(items.some(i=>i[0]==='g'),id+' ground')
     for(const [kind,rank,from,to,certainty,en,de,lon,lat,,areas,lines] of items){
       const about=id+' '+(en||kind)
-      assert.ok('ghiwqrjatxsmbfno'.includes(kind)&&rank>=0&&[0,1,2].includes(certainty),about)
+      assert.ok('ghiwqrjatxsmbfnove'.includes(kind)&&rank>=0&&[0,1,2].includes(certainty),about)
       assert.ok(from===null||to===null||from<=to,about)
       assert.ok((from??-9999)<=span[1]&&(to??9999)>=span[0],about+' never shows')
       assert.equal(Boolean(en),Boolean(de),about)

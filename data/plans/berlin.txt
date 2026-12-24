@@ -1,0 +1,271 @@
+# Berlin from the two towns of Berlin and Cölln to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground
+g|9|1237|1658||-||poly:13.41400,52.51430 13.41498,52.51583 13.41368,52.51738 13.41236,52.51929 13.41230,52.52030 13.40699,52.52109 13.40446,52.52149 13.40220,52.52070 13.40350,52.51900 13.40550,52.51650 13.40900,52.51450
+g|9|1237|1658||-||poly:13.40100,52.51880 13.40300,52.51850 13.40500,52.51600 13.40850,52.51350 13.41080,52.51220 13.40850,52.51180 13.40400,52.51220 13.40050,52.51500 13.39900,52.51720
+g|9|1658|1690||-||poly:13.40150,52.52280 13.40580,52.52340 13.41000,52.52220 13.41280,52.51980 13.41500,52.51700 13.41630,52.51420 13.41350,52.51200 13.40850,52.51030 13.40350,52.51060 13.39950,52.51270 13.39680,52.51500 13.39550,52.51780 13.39650,52.52060
+g|9|1674|1690|~|-||poly:13.39525,52.51851 13.39543,52.51847 13.39558,52.51837 13.39607,52.51763 13.39610,52.51746 13.39607,52.51728 13.39597,52.51713 13.39582,52.51703 13.39564,52.51700 13.39069,52.51699 13.38436,52.51658 13.38411,52.51666 13.38394,52.51687 13.38375,52.51795 13.38384,52.51825 13.38397,52.51837 13.38413,52.51844 13.38850,52.51871
+g|9|1690|1740|~|-||poly:13.38344,52.51824 13.38368,52.51848 13.38379,52.51866 13.38702,52.52553 13.38722,52.52578 13.38758,52.52600 13.38778,52.52606 13.38810,52.52606 13.39213,52.52516 13.39246,52.52513 13.39268,52.52517 13.39298,52.52531 13.39322,52.52553 13.39466,52.52766 13.39480,52.52783 13.39504,52.52802 13.39535,52.52814 13.40125,52.52958 13.40156,52.52959 13.40930,52.52872 13.41568,52.52717 13.41827,52.52584 13.41863,52.52557 13.41880,52.52530 13.41888,52.52499 13.41888,52.52467 13.41878,52.52437 13.41858,52.52409 13.41702,52.52239 13.41687,52.52212 13.41680,52.52182 13.41682,52.52151 13.41788,52.51610 13.41810,52.51562 13.41841,52.51535 13.42084,52.51451 13.42115,52.51435 13.42138,52.51414 13.42154,52.51386 13.42161,52.51355 13.42161,52.51334 13.42153,52.51304 13.42137,52.51276 13.42114,52.51255 13.42095,52.51245 13.41652,52.51102 13.40524,52.50831 13.39817,52.50707 13.39051,52.50671 13.38657,52.50646 13.38636,52.50650 13.38608,52.50665 13.38584,52.50686 13.38571,52.50706 13.38122,52.51572 13.38118,52.51605 13.38120,52.51627 13.38128,52.51648 13.38146,52.51676
+g|9|1740|1840|~|-||poly:13.37927,52.51605 13.37949,52.51630 13.37959,52.51649 13.38027,52.51886 13.38026,52.51916 13.37963,52.52290 13.37969,52.52322 13.37978,52.52342 13.37991,52.52360 13.38016,52.52381 13.38728,52.52717 13.40129,52.52959 13.40950,52.52869 13.41568,52.52717 13.41964,52.52517 13.43281,52.52319 13.43318,52.52297 13.43340,52.52269 13.43571,52.51871 13.43581,52.51848 13.43587,52.51816 13.43583,52.51784 13.43570,52.51755 13.43549,52.51730 13.43521,52.51713 13.42490,52.51372 13.42452,52.51350 13.42437,52.51334 13.42421,52.51306 13.42414,52.51263 13.42453,52.50971 13.42453,52.50937 13.42444,52.50907 13.42426,52.50881 13.42402,52.50861 13.42381,52.50850 13.41120,52.50375 13.41080,52.50367 13.40409,52.50339 13.40377,52.50342 13.40338,52.50359 13.39899,52.50659 13.39859,52.50672 13.39817,52.50669 13.39788,52.50656 13.39764,52.50636 13.39239,52.50053 13.39202,52.50031 13.39171,52.50024 13.39128,52.50031 13.39091,52.50053 13.38657,52.50536 13.37981,52.50952 13.37952,52.50976 13.37933,52.51008 13.37779,52.51380 13.37770,52.51425 13.37775,52.51457 13.37795,52.51494
+g|9|1705|1870|~|-||poly:13.29628,52.51874 13.29629,52.51897 13.29638,52.51917 13.29655,52.51932 13.29676,52.51939 13.29930,52.51949 13.29951,52.51943 13.29972,52.51926 13.29982,52.51904 13.30148,52.51192 13.30147,52.51158 13.30127,52.51132 13.30107,52.51123 13.30089,52.51122 13.29775,52.51141 13.29752,52.51147 13.29731,52.51165 13.29721,52.51191
+g|9|1840|1875|~|-||poly:13.36228,52.52495 13.37432,52.53703 13.37462,52.53717 13.37509,52.53721 13.39013,52.53546 13.41202,52.53271 13.41243,52.53252 13.41266,52.53229 13.41544,52.52759 13.41565,52.52733 13.41593,52.52715 13.43311,52.52315 13.44065,52.51790 13.44097,52.51757 13.44635,52.50381 13.44643,52.50336 13.44634,52.50294 13.44609,52.50258 13.44572,52.50235 13.44153,52.50123 13.42660,52.49927 13.42045,52.49619 13.42004,52.49606 13.41971,52.49608 13.40691,52.49840 13.40661,52.49842 13.38784,52.49309 13.38741,52.49309 13.38389,52.49372 13.38355,52.49384 13.36895,52.50570 13.36596,52.50850 13.36573,52.50878 13.36561,52.50908 13.36560,52.50952 13.36571,52.50983 13.36598,52.51017 13.36637,52.51037 13.37658,52.51237 13.37688,52.51248 13.37707,52.51260 13.37728,52.51285 13.37913,52.51567 13.37924,52.51598 13.37925,52.51631 13.37916,52.51662 13.37905,52.51681 13.37527,52.52118 13.37491,52.52146 13.37458,52.52155 13.36280,52.52308 13.36250,52.52320 13.36225,52.52339 13.36206,52.52365 13.36196,52.52395 13.36195,52.52427 13.36199,52.52448 13.36213,52.52477
+g|9|1875|1910|~|-||poly:13.29931,52.51861 13.31492,52.51485 13.31525,52.51489 13.31555,52.51502 13.31572,52.51515 13.32830,52.52708 13.32860,52.52730 13.32893,52.52740 13.32918,52.52740 13.34215,52.52643 13.34259,52.52649 13.34296,52.52671 13.34323,52.52705 13.34334,52.52748 13.34422,52.54553 13.34428,52.54586 13.34448,52.54621 13.34483,52.54648 13.35215,52.55033 13.35251,52.55041 13.38155,52.55230 13.41368,52.55360 13.41393,52.55359 13.41425,52.55348 13.41452,52.55329 13.41468,52.55309 13.42388,52.53931 13.42409,52.53908 13.44757,52.52622 13.45925,52.51607 13.45953,52.51571 13.45963,52.51540 13.45965,52.51519 13.45955,52.51477 13.45929,52.51440 13.44692,52.50276 13.44651,52.50256 13.44186,52.50130 13.44155,52.50116 13.42531,52.48817 13.42502,52.48782 13.42472,52.48708 13.42460,52.48690 13.42437,52.48668 13.42409,52.48654 13.42377,52.48648 13.42353,52.48650 13.40789,52.48908 13.38795,52.49299 13.38764,52.49301 13.34973,52.48217 13.34938,52.48212 13.34906,52.48218 13.34876,52.48233 13.34853,52.48256 13.34834,52.48295 13.34631,52.49662 13.34616,52.49703 13.34586,52.49735 13.33139,52.50392 13.30724,52.50658 13.30691,52.50666 13.30664,52.50682 13.30647,52.50699 13.29833,52.51679 13.29811,52.51720 13.29806,52.51742 13.29808,52.51775 13.29826,52.51815 13.29848,52.51838 13.29887,52.51858
+g|9|1910|||-||built:berlin_today,30
+o|0|1527|||-||poly:13.37692,52.51617 13.37703,52.51246 13.37163,52.51119 13.35150,52.50954 13.33800,52.51360 13.33800,52.51600 13.35000,52.51850 13.36600,52.51850 13.37500,52.51950
+# The Spree, moats and canals
+h|0||||-||water:Spree!Panke
+h|0||||Spree||l:13.41700,52.51220
+h|0||||Spree||l:13.35600,52.51950
+h|2|1658|1879|~|Königsgraben (moat)|Königsgraben|line:13.40000,52.52220 13.40220,52.52360 13.40620,52.52410 13.41080,52.52260 13.41380,52.52000 13.41600,52.51680 13.41800,52.51350
+h|2|1658|1883|~|Festungsgraben (moat)|Festungsgraben|line:13.41500,52.51100 13.40850,52.50950 13.40300,52.50990 13.39850,52.51220 13.39550,52.51500 13.39450,52.51780 13.39620,52.52100
+h|1|1850|||Landwehrkanal||basin:Landwehrkanal
+h|1|1852|1926|~|Luisenstadt Canal|Luisenstädtischer Kanal|line:13.41224,52.49875 13.41411,52.49859 13.41650,52.50200 13.41492,52.50248 13.41743,52.50414 13.41800,52.50570 13.42050,52.50730 13.42823,52.50737 13.42900,52.50920
+h|2|1859|||Berlin-Spandau Canal|Berlin-Spandauer Schifffahrtskanal|basin:Berlin-Spandauer Schifffahrtskanal
+h|2|1850|||Humboldthafen||basin:Humboldthafen
+h|2|1923|||Westhafen||basin:Westhafen I+basin:Westhafen II
+# Walls and gates
+w|0|1250|1683||Town wall|Stadtmauer|line:13.41400,52.51430 13.41498,52.51583 13.41368,52.51738 13.41236,52.51929 13.41230,52.52030 13.40699,52.52109 13.40446,52.52149 13.40220,52.52070
+w|1|1250|1683|~|Town wall of Cölln|Stadtmauer von Cölln|line:13.41080,52.51220 13.40850,52.51180 13.40400,52.51220 13.40050,52.51500 13.39900,52.51720
+w|0|1683|1740|~|Fortress of Memhardt|Memhardts Festung|line:13.40030,52.52227 13.40027,52.52301 13.40078,52.52381 13.40180,52.52347 13.40253,52.52294 13.40477,52.52326 13.40509,52.52392 13.40580,52.52450 13.40649,52.52382 13.40681,52.52311 13.40899,52.52249 13.40975,52.52296 13.41078,52.52319 13.41090,52.52237 13.41067,52.52162 13.41213,52.52038 13.41317,52.52055 13.41428,52.52043 13.41400,52.51970 13.41333,52.51913 13.41447,52.51767 13.41566,52.51748 13.41680,52.51704 13.41623,52.51656 13.41531,52.51633 13.41599,52.51487 13.41703,52.51443 13.41797,52.51379 13.41678,52.51360 13.41563,52.51367 13.41417,52.51253 13.41467,52.51192 13.41476,52.51121 13.41339,52.51128 13.41230,52.51159 13.40970,52.51071 13.40957,52.50998 13.40895,52.50923 13.40793,52.50975 13.40730,52.51037 13.40470,52.51053 13.40410,52.50994 13.40310,52.50953 13.40262,52.51034 13.40254,52.51110 13.40046,52.51220 13.39946,52.51190 13.39827,52.51190 13.39836,52.51262 13.39885,52.51325 13.39745,52.51445 13.39628,52.51443 13.39509,52.51466 13.39562,52.51527 13.39649,52.51567 13.39581,52.51713 13.39471,52.51744 13.39372,52.51797 13.39466,52.51836 13.39574,52.51847 13.39626,52.51993 13.39549,52.52049 13.39500,52.52121 13.39648,52.52131 13.39770,52.52113 13.40030,52.52227
+w|0|1734|1867|~|Customs wall (Akzisemauer)|Akzisemauer|line:13.44550,52.50150 13.45008,52.50750 13.44203,52.51673 13.44095,52.51769 13.43312,52.52317 13.42495,52.52816 13.41568,52.52718 13.40940,52.52871 13.40134,52.52961 13.38723,52.52717 13.38242,52.52742 13.37950,52.52880 13.37450,52.52350 13.37520,52.52150 13.37697,52.51778 13.37750,52.51630 13.37656,52.50984 13.37918,52.50702 13.38369,52.50349 13.39165,52.49862 13.40666,52.49845 13.41859,52.49887 13.42654,52.49927 13.44164,52.50124 13.44450,52.50100
+x|1|1734|1867|~|Potsdamer Tor||l:13.37656,52.50984
+x|1|1734|1867|~|Hallesches Tor||l:13.39165,52.49862
+x|1|1734|1867|~|Kottbusser Tor||l:13.41859,52.49887
+x|1|1734|1867|~|Schlesisches Tor||l:13.44164,52.50124
+x|1|1734|1867|~|Frankfurter Tor||l:13.44095,52.51769
+x|1|1734|1867|~|Landsberger Tor||l:13.43312,52.52317
+x|1|1734|1867|~|Prenzlauer Tor||l:13.41568,52.52718
+x|1|1734|1867|~|Schönhauser Tor||l:13.40940,52.52871
+x|1|1734|1867|~|Rosenthaler Tor||l:13.40134,52.52961
+x|1|1734|1867|~|Oranienburger Tor||l:13.38723,52.52717
+x|1|1839|1867|~|Anhalter Tor||l:13.38238,52.50451
+x|2|1300|1658|~|Spandauer Tor||l:13.40446,52.52149
+x|2|1300|1658|~|Georgentor (Oderberger Tor)||l:13.41230,52.52030
+x|2|1300|1658|~|Stralauer Tor||l:13.41498,52.51583
+x|2|1300|1658|~|Gertraudentor||l:13.40050,52.51500
+x|2|1300|1658|~|Köpenicker Tor||l:13.41080,52.51220
+w|0|1961|1989||Berlin Wall|Berliner Mauer|line:13.39750,52.56500 13.39770,52.55450 13.39995,52.55133 13.40100,52.54800 13.40126,52.54661 13.40458,52.54064 13.39594,52.53824 13.39012,52.53546 13.38758,52.53338 13.37947,52.54021 13.37453,52.53727 13.37327,52.53805 13.36861,52.53586 13.36900,52.53350 13.37220,52.52900 13.37450,52.52620 13.37480,52.52220 13.37750,52.52050 13.37720,52.51880 13.37680,52.51630 13.37656,52.50984 13.37918,52.50702 13.38553,52.50743 13.39033,52.50769 13.39908,52.50817 13.40441,52.50788 13.40782,52.50620 13.41172,52.50491 13.41426,52.50407 13.41472,52.50485 13.41743,52.50414 13.41800,52.50620 13.42199,52.50512 13.42823,52.50737 13.43150,52.50800 13.44000,52.50450 13.44520,52.50120 13.45350,52.49650 13.45017,52.49649 13.44541,52.49370 13.44017,52.48960 13.44419,52.48748 13.45121,52.48685 13.45626,52.48426 13.46400,52.48000 13.47200,52.47350 13.47900,52.46750
+x|0|1961|1990||Checkpoint Charlie||l:13.39033,52.50769
+x|2|1961|1990||Bornholmer Straße crossing|Grenzübergang Bornholmer Straße|l:13.39770,52.55450
+x|2|1961|1990||Oberbaumbrücke crossing|Grenzübergang Oberbaumbrücke|l:13.44550,52.50180
+x|2|1961|1990||Invalidenstraße crossing|Grenzübergang Invalidenstraße|l:13.37350,52.52680
+x|2|1961|1990||Chausseestraße crossing|Grenzübergang Chausseestraße|l:13.37453,52.53727
+x|2|1961|1990||Heinrich-Heine-Straße crossing|Grenzübergang Heinrich-Heine-Straße|l:13.41172,52.50491
+# Streets
+r|1|1237|||Spandauer Straße||road:Spandauer Straße
+r|1|1237|||Stralauer Straße||road:Stralauer Straße
+r|1|1237|||Klosterstraße||road:Klosterstraße
+r|1|1237|||Breite Straße||road:Breite Straße
+r|1|1237|||Jüdenstraße||road:Jüdenstraße
+r|2|1237|||Poststraße||road:Poststraße
+r|2|1237|||Rosenstraße||road:Rosenstraße
+r|2|1237|||Waisenstraße||road:Waisenstraße
+r|2|1237|||Fischerinsel||road:Fischerinsel
+r|2|1237|||Littenstraße||road:Littenstraße
+r|2|1237|||Parochialstraße||road:Parochialstraße
+r|2|1237|||Scharrenstraße||road:Scharrenstraße
+r|0|1647|||Unter den Linden||road:Unter den Linden
+r|1|1688|||Friedrichstraße||road:Friedrichstraße
+r|1|1688|||Leipziger Straße||road:Leipziger Straße
+r|1|1688|||Wilhelmstraße||road:Wilhelmstraße
+r|1|1688|||Oranienburger Straße||road:Oranienburger Straße
+r|1|1688|||Rosenthaler Straße||road:Rosenthaler Straße
+r|1|1688|||Lindenstraße||road:Lindenstraße
+r|1|1688|||Köpenicker Straße||road:Köpenicker Straße
+r|1|1688|||Alte Jakobstraße||road:Alte Jakobstraße
+r|2|1688|||Charlottenstraße||road:Charlottenstraße
+r|2|1688|||Behrenstraße||road:Behrenstraße
+r|2|1688|||Französische Straße||road:Französische Straße
+r|2|1688|||Jägerstraße||road:Jägerstraße
+r|2|1688|||Taubenstraße||road:Taubenstraße
+r|2|1688|||Mohrenstraße||road:Anton-Wilhelm-Amo-Straße
+r|2|1688|||Kronenstraße||road:Kronenstraße
+r|2|1688|||Markgrafenstraße||road:Markgrafenstraße
+r|2|1688|||Mauerstraße||road:Mauerstraße
+r|2|1688|||Kochstraße||road:Kochstraße
+r|2|1688|||Zimmerstraße||road:Zimmerstraße
+r|2|1688|||Dorotheenstraße||road:Dorotheenstraße
+r|2|1688|||Große Hamburger Straße||road:Große Hamburger Straße
+r|2|1688|||Sophienstraße||road:Sophienstraße
+r|2|1688|||Linienstraße||road:Linienstraße
+r|2|1688|||Oberwallstraße||road:Oberwallstraße
+r|2|1688|||Niederwallstraße||road:Niederwallstraße
+r|2|1688|||Wallstraße||road:Wallstraße
+r|2|1688|||Schützenstraße||road:Schützenstraße
+r|2|1688|||Krausenstraße||road:Krausenstraße
+r|2|1688|||Alte Schönhauser Straße||road:Alte Schönhauser Straße
+r|2|1688|||Neue Schönhauser Straße||road:Neue Schönhauser Straße
+r|1|1740|||Chausseestraße||road:Chausseestraße
+r|1|1740|||Brunnenstraße||road:Brunnenstraße
+r|1|1740|||Schönhauser Allee||road:Schönhauser Allee
+r|1|1740|||Prenzlauer Allee||road:Prenzlauer Allee
+r|1|1740|||Landsberger Allee||road:Landsberger Allee
+r|1|1740|||Potsdamer Straße||road:Potsdamer Straße
+r|1|1740|||Otto-Suhr-Allee||road:Otto-Suhr-Allee
+r|1|1740|||Invalidenstraße||road:Invalidenstraße
+r|1|1740|||Luisenstraße||road:Luisenstraße
+r|1|1740|||Frankfurter Straße (Karl-Marx-Allee)||road:Karl-Marx-Allee
+r|1|1845|||Oranienstraße||road:Oranienstraße
+r|1|1845|||Adalbertstraße||road:Adalbertstraße
+r|1|1845|||Heinrich-Heine-Straße||road:Heinrich-Heine-Straße
+r|1|1845|||Prinzenstraße||road:Prinzenstraße
+r|1|1845|||Kottbusser Straße||road:Kottbusser Straße
+r|1|1845|||Ackerstraße||road:Ackerstraße
+r|1|1845|||Bernauer Straße||road:Bernauer Straße
+r|1|1845|||Alt-Moabit||road:Alt-Moabit
+r|1|1845|||Turmstraße||road:Turmstraße
+r|1|1845|||Tiergartenstraße||road:Tiergartenstraße
+r|1|1845|||Skalitzer Straße||road:Skalitzer Straße
+r|1|1845|||Gitschiner Straße||road:Gitschiner Straße
+r|1|1845|||Stresemannstraße||road:Stresemannstraße
+r|1|1845|||Torstraße||road:Torstraße
+r|1|1845|||Mehringdamm||road:Mehringdamm
+r|1|1845|||Köthener Straße||road:Köthener Straße
+r|1|1845|||Annenstraße||road:Annenstraße
+r|1|1880|||Kurfürstendamm||road:Kurfürstendamm
+r|1|1880|||Kantstraße||road:Kantstraße
+r|1|1880|||Yorckstraße||road:Yorckstraße
+r|1|1880|||Gneisenaustraße||road:Gneisenaustraße
+r|1|1880|||Bülowstraße||road:Bülowstraße
+r|1|1880|||Tauentzienstraße||road:Tauentzienstraße
+r|1|1880|||Danziger Straße||road:Danziger Straße
+r|1|1880|||Eberswalder Straße||road:Eberswalder Straße
+r|1|1880|||Warschauer Straße||road:Warschauer Straße
+r|1|1880|||Petersburger Straße||road:Petersburger Straße
+r|1|1880|||Frankfurter Allee||road:Frankfurter Allee
+r|1|1880|||Seestraße||road:Seestraße
+r|1|1880|||Müllerstraße||road:Müllerstraße
+r|1|1880|||Kottbusser Damm||road:Kottbusser Damm
+r|1|1880|||Karl-Liebknecht-Straße||road:Karl-Liebknecht-Straße
+r|1|1880|||Bismarckstraße||road:Bismarckstraße
+r|1|1880|||Hardenbergstraße||road:Hardenbergstraße
+r|1|1880|||Hauptstraße||road:Hauptstraße
+r|1|1935|||East-West Axis (Straße des 17. Juni)|Ost-West-Achse (Straße des 17. Juni)|road:Straße des 17. Juni
+r|3|1890|||-||net:main
+r|2|1300|||Long Bridge (Rathausbrücke)|Lange Brücke (Rathausbrücke)|road:Rathausbrücke
+r|2|1237|||Mühlendamm||road:Mühlendamm
+r|2|1824|||Schloßbrücke||road:Schlossbrücke
+r|2|1724|||Oberbaumbrücke||road:Oberbaumbrücke
+r|2|1891|||Moltkebrücke||road:Moltkebrücke
+e|3|1882|||-||net:rail
+# Churches, palaces and public buildings
+t|0|1237|||Nikolaikirche||osm:Nikolaikirche
+t|0|1270|||Marienkirche||osm:St. Marienkirche
+t|1|1703|||Parochialkirche||osm:Parochialkirche
+t|1|1713|||Sophienkirche||osm:Sophienkirche
+t|1|1705|||-||osm:Französische Friedrichstadtkirche
+x|1|1785|||French Cathedral|Französischer Dom|osm:Französischer Dom
+x|1|1785|||German Cathedral|Deutscher Dom|osm:Deutscher Dom
+t|1|1773|||St Hedwig’s Cathedral|St.-Hedwigs-Kathedrale|osm:St. Hedwigs-Kathedrale Berlin
+b|0|1706|||Arsenal (Zeughaus)||osm:Zeughaus
+b|0|1699|||Charlottenburg Palace|Schloss Charlottenburg|osm:Schloss Charlottenburg
+s|0|1742|||Opera House|Opernhaus|osm:Staatsoper Unter den Linden
+b|1|1766|||Prince Henry’s Palace (University)|Palais des Prinzen Heinrich (Universität)|osm:Humboldt-Universität zu Berlin
+x|1|1780|||Royal Library|Königliche Bibliothek|osm:Alte Bibliothek
+b|1|1733|||Kronprinzenpalais||osm:Kronprinzenpalais
+b|2|1733|||Prinzessinnenpalais||osm:Prinzessinnenpalais
+b|1|1766|||Ephraim-Palais||osm:Ephraim-Palais
+b|1|1670|||Alter Marstall||osm:Alter Marstall
+x|0|1791|||Brandenburg Gate|Brandenburger Tor|osm:Brandenburger Tor
+b|1|1786|||Bellevue Palace|Schloss Bellevue|osm:Schloss Bellevue
+x|1|1818|||Neue Wache||osm:Neue Wache
+s|1|1821|||Schauspielhaus||osm:Konzerthaus Berlin
+x|0|1830|||Altes Museum||osm:Altes Museum
+t|1|1831|||Friedrichswerdersche Kirche||osm:Friedrichswerdersche Kirche
+x|1|1855|||Neues Museum||osm:Neues Museum
+x|1|1876|||National Gallery|Nationalgalerie|osm:Alte Nationalgalerie
+x|1|1904|||Kaiser-Friedrich-Museum (Bode Museum)|Kaiser-Friedrich-Museum (Bode-Museum)|osm:Bode-Museum
+x|1|1930|||Pergamon Museum|Pergamonmuseum|osm:Pergamonmuseum
+t|0|1905|||Cathedral|Dom|osm:Berliner Dom
+t|1|1866|||New Synagogue|Neue Synagoge|osm:Neue Synagoge
+x|0|1869|||Red Town Hall|Rotes Rathaus|osm:Rotes Rathaus
+x|0|1894|||Reichstag||osm:Reichstagsgebäude
+x|1|1847|||Hamburger Bahnhof||osm:Hamburger Bahnhof
+x|1|1881|||Museum of Decorative Arts (Gropius-Bau)|Kunstgewerbemuseum (Gropius-Bau)|osm:Gropius-Bau
+x|1|1882|||Börse station (Hackescher Markt)|Bahnhof Börse (Hackescher Markt)|osm:S-Bahnhof Hackescher Markt
+x|1|1882|||Alexanderplatz Station|Bahnhof Alexanderplatz|osm:Bahnhof Alexanderplatz
+x|1|1908|||Märkisches Museum||osm:Märkisches Museum
+x|0|1941|||Tempelhof Airport||osm:Flughafen Tempelhof
+x|0|1969|||TV Tower|Fernsehturm|osm:Berliner Fernsehturm
+s|1|1963|||Philharmonie||osm:Philharmonie
+x|0|2006|||Central Station|Hauptbahnhof|osm:Berlin Hauptbahnhof
+x|0|2001|||Federal Chancellery||osm:Bundeskanzleramt
+b|0|2020|||Humboldt Forum (rebuilt palace)|Humboldt Forum (wiederaufgebautes Schloss)|osm:Berliner Schloss
+x|1|2001|||Jewish Museum|Jüdisches Museum|osm:Jüdisches Museum Berlin
+f|1|1942|||Humboldthain Flak Tower|Flakturm Humboldthain|osm:Flakturm Humboldthain
+o|1|1844|||Zoo||osm:Zoologischer Garten
+o|2|1846|||Volkspark Friedrichshain||osm:Volkspark Friedrichshain
+o|1|1697|||Palace gardens|Schlossgarten|osm:Schlosspark Charlottenburg
+o|2|1894|||Viktoriapark||osm:Viktoriapark
+o|0|1527|||Tiergarten||l:13.35800,52.51300
+b|0|1443|1950||Berlin Palace|Berliner Schloss|osm:Berliner Schloss
+t|1|1230|1747|~|St Peter’s (Petrikirche)|Petrikirche|rect:13.40477,52.51399,50,25,105
+t|1|1297|1747|~|Dominican Church (old cathedral)|Dominikanerkirche (alter Dom)|rect:13.40120,52.51600,60,25,105
+t|1|1747|1893|~|Old Cathedral|Alter Dom|rect:13.40080,52.51900,90,40,30
+x|1|1270|1866|~|Old Town Hall|Altes Rathaus|rect:13.40731,52.51850,45,25,30
+t|1|1739|1945|~|Trinity Church (Dreifaltigkeitskirche)|Dreifaltigkeitskirche|rect:13.38677,52.51104,25,25,0
+t|1|1735|1950|~|Garrison Church|Garnisonkirche|rect:13.40375,52.52156,55,30,120
+x|0|1838|1959|~|Potsdamer Bahnhof||rect:13.37570,52.50730,180,60,170
+x|0|1841|1959|~|Anhalter Bahnhof||rect:13.38170,52.50300,170,62,215
+x|1|1842|1965|~|Stettiner Bahnhof||rect:13.38680,52.53250,150,90,155
+x|1|1871|1959|~|Lehrter Bahnhof||rect:13.36950,52.52550,190,65,20
+x|1|1866|1975|~|Görlitzer Bahnhof||rect:13.43650,52.49750,150,60,130
+x|1|1842|||Schlesischer Bahnhof (Ostbahnhof)||l:13.43450,52.51040
+x|1|1882|||Friedrichstraße Station|Bahnhof Friedrichstraße|l:13.38700,52.52030
+x|1|1882|||Zoo Station|Bahnhof Zoo|l:13.33250,52.50700
+t|0|1895|||Kaiser Wilhelm Memorial Church|Kaiser-Wilhelm-Gedächtniskirche|l:13.33520,52.50490
+s|1|1844|1951|~|Kroll Opera House|Krolloper|rect:13.37120,52.51770,90,60,90
+x|1|1873|1938|~|Victory Column (first site)|Siegessäule (erster Standort)|circle:13.37230,52.51860,20
+x|0|1939|||Victory Column|Siegessäule|circle:13.35010,52.51450,20
+b|0|1939|1949|~|New Reich Chancellery|Neue Reichskanzlei|rect:13.38150,52.51120,420,45,80
+b|1|1878|1949|~|Reich Chancellery|Reichskanzlei|rect:13.38282,52.51209,60,60,80
+f|2|1943|1947|~|Führerbunker||rect:13.38130,52.51250,22,20,80
+b|1|1739|1932|~|Prince Albrecht Palace|Prinz-Albrecht-Palais|rect:13.38465,52.50689,60,50,80
+b|1|1933|1949|~|SS and Gestapo headquarters|Zentrale von SS und Gestapo|rect:13.38465,52.50689,60,50,80
+x|0|1976|2008||Palace of the Republic|Palast der Republik|rect:13.40240,52.51770,180,86,150
+x|1|1897|1955|~|Wertheim department store|Warenhaus Wertheim|rect:13.38110,52.51008,200,90,80
+f|2|1849|1955|~|Moabit Cell Prison|Zellengefängnis Moabit|rect:13.36650,52.52700,150,150,20
+a|0|1805|||Alexanderplatz||l:13.41320,52.52190
+a|1|1700|||Gendarmenmarkt||l:13.39270,52.51360
+a|1|1734|||Pariser Platz||l:13.37880,52.51630
+a|0|1838|||Potsdamer Platz||l:13.37640,52.50940
+a|1|1237|||Molkenmarkt||l:13.40920,52.51620
+a|2|1270|||Neuer Markt||l:13.40600,52.52030
+a|2|1237|1964||Cöllnischer Fischmarkt||l:13.40550,52.51420
+a|1|1741|||Opera Square (Bebelplatz)|Opernplatz (Bebelplatz)|l:13.39390,52.51650
+a|1|1573|||Lustgarten||l:13.39980,52.51850
+x|1|1710|||Charité||l:13.37750,52.52650
+t|1|1250|1945||Franciscan Church|Franziskaner-Klosterkirche|rect:13.41180,52.51850,52,18,60
+x|1|1936||~|Air Ministry (Ministry of Finance)|Reichsluftfahrtministerium (Finanzministerium)|rect:13.38430,52.50820,260,120,170
+x|1|1907||~|KaDeWe||rect:13.34120,52.50150,95,85,65
+x|1|1968|||New National Gallery|Neue Nationalgalerie|rect:13.36760,52.50680,65,65,20
+x|1|2005||~|Holocaust Memorial|Holocaust-Mahnmal|rect:13.37870,52.51390,150,125,170
+s|1|1914||~|Volksbühne||rect:13.41170,52.52690,75,45,150
+# Destroyed quarters
+v|0|1945|1955|~|Centre destroyed by bombs and fighting, 1943–45|Innenstadt, durch Bomben und Kämpfe zerstört, 1943–45|poly:13.37592,52.51224 13.37623,52.51235 13.37657,52.51263 13.37673,52.51292 13.37681,52.51335 13.37519,52.52068 13.37525,52.52119 13.37546,52.52155 13.37570,52.52175 13.37591,52.52185 13.38702,52.52612 13.38745,52.52620 13.41188,52.52150 13.41226,52.52124 13.41789,52.51558 13.41824,52.51539 13.42106,52.51441 13.42123,52.51429 13.42144,52.51405 13.42157,52.51376 13.42162,52.51345 13.42159,52.51324 13.42149,52.51294 13.42130,52.51269 13.42105,52.51249 13.41680,52.51111 13.41640,52.51088 13.41098,52.50365 13.40695,52.49881 13.40661,52.49858 13.40620,52.49849 13.39166,52.49971 13.38363,52.50349 13.36903,52.50574 13.36864,52.50599 13.36596,52.50850 13.36579,52.50868 13.36564,52.50898 13.36559,52.50941 13.36571,52.50983 13.36598,52.51017 13.36637,52.51037
+v|1|1945|1957|~|Hansaviertel, destroyed 1943|Hansaviertel, zerstört 1943|poly:13.34214,52.51790 13.34194,52.51779 13.33859,52.51423 13.33833,52.51414 13.33808,52.51427 13.33800,52.51450 13.33803,52.51603 13.33992,52.51876 13.34018,52.51886 13.34357,52.51883 13.34378,52.51877 13.34391,52.51861 13.34390,52.51833 13.34370,52.51815
+# Districts and sectors
+j|0|1237|1800||Berlin||l:13.40850,52.51850
+j|0|1237|1800||Cölln||l:13.40350,52.51450
+j|1|1662|||Friedrichswerder||l:13.39750,52.51500
+j|0|1674|||Dorotheenstadt||l:13.38700,52.51800
+j|0|1688|||Friedrichstadt||l:13.38950,52.51050
+j|1|1699|||Spandauer Vorstadt||l:13.39900,52.52620
+j|1|1700|1920||Königsstadt||l:13.42300,52.52300
+j|1|1700|1920||Stralauer Vorstadt||l:13.43300,52.51400
+j|1|1802|||Luisenstadt||l:13.41800,52.50800
+j|1|1705|||Charlottenburg||l:13.30400,52.51500
+j|1|1800|||Moabit||l:13.34300,52.52900
+j|1|1800|||Wedding||l:13.36200,52.54800
+j|1|1270|||Schöneberg||l:13.35500,52.48700
+j|1|1920|||Kreuzberg||l:13.40300,52.49700
+j|1|1360|||Neukölln (Rixdorf)||l:13.44000,52.47800
+j|1|1920|||Friedrichshain||l:13.45000,52.51500
+j|1|1870|||Prenzlauer Berg||l:13.42400,52.54000
+j|1|1240|||Tempelhof||l:13.38500,52.47000
+j|1|1300|||Wilmersdorf||l:13.32000,52.48700
+j|1|1866|||Gesundbrunnen||l:13.38500,52.55100
+j|0|1945|1990||Soviet sector|Sowjetischer Sektor|l:13.42500,52.52900
+j|0|1945|1990||British sector|Britischer Sektor|l:13.35000,52.51000
+j|0|1945|1990||American sector|Amerikanischer Sektor|l:13.39500,52.49250
+j|0|1945|1990||French sector|Französischer Sektor|l:13.35500,52.55400

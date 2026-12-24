@@ -403,17 +403,16 @@ The borders are those of 1756 only and stay the same for every campaign. In Germ
 
 ## French Revolution
 
-**1789–1799 · French Revolution** appears by itself when you choose that region. It shows France and its neighbours at ten dates from early 1789 to March 1799 and follows the visible years: the provinces of the old kingdom, from 1791 the departments, then the lands France took, occupied or turned into sister republics. **Great Fear 1789** colours 497 places by the days on which the panic of that summer reached them. **Plan of Paris** opens the city inside the Wall of the Farmers-General, with the Bastille, the Temple, the Tuileries and the Manège, which are gone today.
+**1789–1799 · French Revolution** appears by itself when you choose that region. It shows France and its neighbours at ten dates from early 1789 to March 1799 and follows the visible years: the provinces of the old kingdom, from 1791 the departments, then the lands France took, occupied or turned into sister republics. **Great Fear 1789** colours 497 places by the days on which the panic of that summer reached them. Close up, the [plan of Paris](history-of-the-world.md#city-plans) shows the city inside the Wall of the Farmers-General, with the Bastille, the Temple, the Tuileries and the Manège, which are gone today.
 
 Arrows show 17 campaigns, from the women’s march to Versailles and the flight to Varennes to Suvorov in Switzerland. The four from 1796 on in Italy, Germany, Egypt and the Alps are the same as on the map of [Napoleonic Europe](#napoleonic-europe), with the same events. Lines with `+` in `data/campaigns/napoleon.txt` take them over there. In the view of all regions the Napoleonic map takes over in 1800. The region adds 135 events, among them Saint-Domingue, Kościuszko’s rising and the French landings in Ireland.
 
 - Borders and provinces of 1789: [Atlas de l’Ancien Régime](https://github.com/t-fressin/atlas-ancien-regime), CC BY-SA 4.0. The derived `public/france` files are under the same licence. Everything else is put together from provinces and departments of [Natural Earth](https://www.naturalearthdata.com), public domain, and cut by hand where an old border crossed them.
 - Great Fear: [dataset on Zenodo](https://doi.org/10.5281/zenodo.21797226), CC BY 4.0.
-- Paris: buildings, streets, parks and the Seine from [OpenStreetMap](https://www.openstreetmap.org/copyright) through Overture Maps, ODbL. The derived `public/paris` files are under the same licence. Vanished buildings and the wall are drawn by hand.
 - Events: mainly the [Encyclopédie Larousse](https://www.larousse.fr/encyclopedie/divers/R%C3%A9volution_fran%C3%A7aise_1789-1799/140733), J. Rickard’s [HistoryOfWar.org](https://www.historyofwar.org) and reference works on Encyclopedia.com. Mignet’s History of the French Revolution and the Encyclopaedia Britannica of 1911 fill gaps. Strengths of armies are estimates, some from the [CDB90 database](https://zenodo.org/records/23931975).
 - Routes: `data/campaigns/france.txt`. They join towns and battlefields named in the same sources. The course between two stops is schematic.
 
-Hand-drawn borders can be 10 to 20 km off. The Holy Roman Empire is shown without its hundreds of small states, except a few larger ones. Borders change only at the ten dates, so a conquest can appear some months late. Streets of Paris are those of today that already existed, and vanished buildings are accurate to 20 to 50 m. The Bastille and the Tuileries stay on the plan for all years. `scripts/france.py` and `scripts/paris.py` rebuild both, `data/france-towns.txt` lists the towns.
+Hand-drawn borders can be 10 to 20 km off. The Holy Roman Empire is shown without its hundreds of small states, except a few larger ones. Borders change only at the ten dates, so a conquest can appear some months late. `scripts/france.py` rebuilds the map, `data/france-towns.txt` lists the towns.
 
 ## Napoleonic Europe
 
