@@ -21,6 +21,10 @@ import {trail,writeAlong} from './routeLabels.js'
 //            Kinds: c seat of government, f fort, p port or trading post, m mission, s mine
 //   lanes    [English,German,power,kind,first year,last year,line]. Kind t trade, e transport of enslaved people.
 //            Longitudes beyond 180 continue across the date line
+//   parts    [[folder,{letter there:letter here}],...], optional. Other maps of this kind whose content is added,
+//            so that no data are stored twice. Powers without a letter here are left out
+//   home     shapes of the powers themselves, optional. The view of all maps draws those other maps itself, so
+//            there parts and home are left out
 //   journeys [id in Discovering the World,power], optional. Drawn while at most JOURNEYS years are visible.
 //            The view of all maps draws every journey itself
 const ink={border:'#4a342c',text:'#33211a',people:'#4d4a6b',slave:'#3b2430',halo:'#fbf5e4'}
@@ -38,22 +42,34 @@ export function colonialMap(draw,folder){
   const at=[0,0,0],hidden=new Set(),campaigns=campaignMap(draw,folder,MOST,hidden)
   const batches=new Map()
   let map,loading,note,noted,rows
+  // Shapes, names, posts and lanes of a file. Letters stands for the powers of another map, see parts above.
+  function content({shapes,names=[],posts=[],lanes=[]},powers,letters){
+    const as=l=>letters?letters[l]:l,extra=Boolean(letters)
+    return {
+      shapes:shapes.filter(s=>as(s[0])).map(([power,first,last,rings])=>({extra,power:as(power),years:[first,last],rings:rings.map(r=>shape(r,1000))})),
+      names:names.filter(n=>!n[4]||as(n[4])).map(([en,de,lon,lat,power,first,last,wide])=>({extra,en,de,power:power&&as(power),years:[first,last],wide,points:[lon,lat]})),
+      posts:posts.map(([rank,lon,lat,en,de,kind,owners])=>({extra,rank,en,de,kind,owners:owners.filter(([o])=>as(o)).map(([o,...years])=>[as(o),...years]),points:[lon,lat]})),
+      lanes:lanes.filter(l=>as(l[2])).map(([en,de,power,kind,first,last,line])=>{
+        const lane=rounded(shape(line,1000),SEA),[colour,...side]=powers[as(power)]
+        return Object.assign(lane,{extra,en,de,power:as(power),slaves:kind==='e',years:[first,last],about:{names:[en,de],years:[first,last],kind,side,colour,points:lane.points}})
+      })
+    }
+  }
   function load(){
-    return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
-      map={
-        span:data.span,powers:data.powers,empires:data.empires,
-        shapes:data.shapes.map(([power,first,last,rings])=>({power,years:[first,last],rings:rings.map(r=>shape(r,1000))})),
-        names:data.names.map(([en,de,lon,lat,power,first,last,wide])=>({en,de,power,years:[first,last],wide,points:[lon,lat]})),
-        posts:data.posts.map(([rank,lon,lat,en,de,kind,owners])=>({rank,en,de,kind,owners,points:[lon,lat]})),
-        lanes:data.lanes.map(([en,de,power,kind,first,last,line])=>{
-          const lane=rounded(shape(line,1000),SEA),[colour,...side]=data.powers[power]
-          return Object.assign(lane,{en,de,power,slaves:kind==='e',years:[first,last],about:{names:[en,de],years:[first,last],kind,side,colour,points:lane.points}})
-        })
-      }
+    return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(async([data])=>{
+      const {powers,parts=[],home=[]}=data,own=content(data,powers),same=Object.fromEntries(Object.keys(powers).map(l=>[l,l]))
+      const others=await Promise.all(parts.map(([other])=>read(other+'/map')))
+      const all=[own,content({shapes:home},powers,same),...others.map((part,i)=>content(part,powers,parts[i][1]))]
+      map={span:data.span,powers,empires:data.empires,joined:parts.length>0}
+      for(const kind of ['shapes','names','posts','lanes'])map[kind]=all.flatMap(c=>c[kind])
+      // Peoples and states that this map names itself are not taken from the others.
+      const named=new Set(own.names.map(n=>n.en))
+      map.names=map.names.filter(n=>!n.extra||n.power||!named.has(n.en))
+      others.forEach((part,i)=>data.journeys.push(...part.journeys.map(([id,power])=>[id,parts[i][1][power]]).filter(j=>j[1])))
       // Without the list of journeys the map still works.
       if(data.journeys)expeditions().then(found=>{
         const powers=new Map(data.journeys)
-        rows=found.filter(row=>powers.has(row.id)).map(row=>({...row,power:powers.get(row.id),years:yearsOf(row.years),about:journey(row,data.powers[powers.get(row.id)][0])}))
+        rows=found.filter(row=>row.page!==null&&powers.has(row.id)).map(row=>({...row,power:powers.get(row.id),years:yearsOf(row.years),about:journey(row,data.powers[powers.get(row.id)][0])}))
         draw()
       }).catch(()=>{})
     }).catch(error=>{loading=null;throw error})
@@ -71,9 +87,9 @@ export function colonialMap(draw,folder){
     }
     return found
   }
-  // Trade lanes of the visible years, but of a long view only those still in use at its end.
+  // Trade lanes of the visible years, but of a long view, or with the lanes of several maps, only those in use at its end.
   // A chosen group of voyages has the map to itself.
-  const lanes=({years,noRoutes},year)=>noRoutes||campaigns.chosen()?[]:map.lanes.filter(l=>!hidden.has(l.power)&&(!years||years[1]-years[0]>60?during(year,l.years):overlaps(l.years,years)))
+  const lanes=({years,noRoutes,together},year)=>noRoutes||campaigns.chosen()?[]:map.lanes.filter(l=>!hidden.has(l.power)&&!(l.extra&&together)&&(!years||map.joined||years[1]-years[0]>60?during(year,l.years):overlaps(l.years,years)))
   function explain(year){
     if(!note||noted===year+language)return
     noted=year+language
@@ -85,8 +101,8 @@ export function colonialMap(draw,folder){
     if(!view.together)explain(year)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    if(fade)for(const {power,years,rings} of map.shapes){
-      if(hidden.has(power)||!during(year,years))continue
+    if(fade)for(const {power,years,rings,extra} of map.shapes){
+      if(hidden.has(power)||!during(year,years)||extra&&view.together)continue
       const near=rings.filter(seen)
       if(!near.length)continue
       ctx.beginPath()
@@ -144,7 +160,7 @@ export function colonialMap(draw,folder){
     function posts(low,high){
       ctx.textAlign='left'
       for(const p of map.posts){
-        if(p.rank<low||p.rank>high||size<steps[p.rank])continue
+        if(p.rank<low||p.rank>high||size<steps[p.rank]||p.extra&&view.together)continue
         const power=holder(p.owners,year)
         // A post that passed to another power stays visible with either of its empires.
         if(!power||p.owners.every(([o])=>hidden.has(o)||!map.empires.includes(o))||hidden.has(power)||!spot(p,4))continue
@@ -168,9 +184,11 @@ export function colonialMap(draw,folder){
       }
     }
     function names(items,letters){
+      const said=new Set()
       ctx.textAlign='center'
       for(const p of items){
         if(!during(year,p.years)||hidden.has(p.power)||!spot(p,0))continue
+        if(p.extra&&view.together||said.has(p.en))continue
         const [x,y]=at,own=Boolean(p.power),name=own?t(p.en,p.de).toUpperCase():t(p.en,p.de),tall=own?letters:letters*.95
         ctx.font=`${own?600:'italic 500'} ${tall}px ${serif}`
         if('letterSpacing' in ctx)ctx.letterSpacing=tall*(own?.1:.03)+'px'
@@ -179,6 +197,7 @@ export function colonialMap(draw,folder){
           const mid=y+shift*tall,area=[x-wide/2-2,mid-tall*.6,x+wide/2+2,mid+tall*.6]
           if(!free(taken,area))continue
           taken.push(area)
+          said.add(p.en)
           write(ctx,name,x,mid,own?ink.text:ink.people,ink.halo,2.6)
           break
         }
@@ -217,7 +236,8 @@ export function colonialMap(draw,folder){
         for(const part of [.5,.4,.6,.3,.7,.2,.8]){
           place(v,Math.round(part*(v.length/3-1))*3,at,turn)
           const x=at[0]+7,y=at[1]-9,area=[x-2,y-8,x+wide+2,y+8]
-          if(at[2]<.05||area[0]<2||area[2]>w-2||area[1]<2||area[3]>h-2||!free(taken,area))continue
+          // Near the edge of the globe the text would stand beside it.
+          if(at[2]<.3||area[0]<2||area[2]>w-2||area[1]<2||area[3]>h-2||!free(taken,area))continue
           taken.push(area)
           tappable(view,l.about,{box:area})
           write(ctx,name,x,y,l.slaves?ink.slave:map.powers[l.power][0],ink.halo,3.2)
