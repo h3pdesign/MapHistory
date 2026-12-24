@@ -20,7 +20,7 @@ export function cityStages(dock,{show,open,event,leave}){
   el.innerHTML='<div class="eraRow"><strong></strong><div class="spacer"></div><button data-prev></button><button data-play></button><button data-next></button><button data-close></button></div><div class="stageStrip" role="group"></div><div class="stageText"></div>'
   dock.append(el)
   const q=s=>el.querySelector(s),strip=q('.stageStrip'),story=q('.stageText'),play=q('[data-play]')
-  let plan=null,stages=[],at=0,playing,events=[]
+  let plan=null,stages=[],at=0,playing,events=[],bounds=null
   for(const [name,icon] of [['prev',ChevronLeft],['next',ChevronRight],['close',X]])q(`[data-${name}]`).append(createElement(icon))
   function pause(){
     clearInterval(playing)
@@ -102,14 +102,26 @@ export function cityStages(dock,{show,open,event,leave}){
   q('[data-next]').onclick=()=>{pause();go(at+1)}
   q('[data-close]').onclick=close
   onLanguage(labels)
+  // A plan that shows fewer years, as in 3D, has stages only within them.
+  const divide=plan=>stagesOf(bounds?{...plan,span:bounds}:plan)
   return {
     pause,close,
+    limit(span){
+      bounds=span
+      if(!plan)return
+      const {year}=stages[at],on=playing
+      stages=divide(plan)
+      at=Math.max(0,stages.findLastIndex(s=>s.year<=year))
+      events=show(plan,stages[at])
+      labels()
+      if(on&&at<stages.length-1)start()
+    },
     get plan(){return plan},
     // Opens with the first stage and plays, unless the person prefers less motion.
     open(next){
       pause()
       plan=next
-      stages=stagesOf(next)
+      stages=divide(next)
       el.hidden=false
       dock.classList.add('developing')
       at=0

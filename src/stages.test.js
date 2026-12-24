@@ -31,3 +31,8 @@ test('the development of every city is complete and in order',async()=>{
     }
   }
 })
+test('a city in 3D has stages only within its years there',async()=>{
+  const {items}=JSON.parse(await readFile(new URL('../public/plans/rome.json',import.meta.url)))
+  const {span}=(await import('./rome3d.js')).rome3d,stages=stagesOf({...cities.find(c=>c.id==='rome'),items,span})
+  assert.ok(stages.length>5&&stages.every(s=>s.year>=span[0]&&s.year<=span[1]))
+})

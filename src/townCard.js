@@ -1,6 +1,6 @@
 import {language} from './i18n.js'
 import {read} from './vectorMap.js'
-import {openRelief,planOf,siteOf} from './plans.js'
+import {planOf,siteOf} from './plans.js'
 
 // What a click or tap on a town or site of a drawn map opens. While a map draws, it adds a mark for each
 // place to view.towns through town() in vectorMap.js. The dates and the names of today come from
@@ -150,8 +150,8 @@ function source(code){
   if(book)return [t(...book),book[2]&&(book[2].startsWith('https')?'':'https://github.com/h3pdesign/MapHistory/blob/main/docs/')+book[2]]
   return {Q:['Wikidata','https://www.wikidata.org/wiki/'+code],p:['Pleiades','https://pleiades.stoa.org/places/'+id],v:['Viabundus','https://doi.org/10.5281/zenodo.25012263'],e:['Open Domesday','https://opendomesday.org/place/'+id+'/']}[code[0]]
 }
-// open(plan) shows the ground plan of the place, where there is one, develop(plan) its stages if develops(plan).
-export async function townCard(section,{about},open,{develops,develop}={}){
+// open(plan) shows the ground plan of the place, where there is one, develop(plan) its stages if develops(plan), relief(plan) its view in 3D.
+export async function townCard(section,{about},open,{develops,develop,relief}={}){
   const make=(tag,text='',name='')=>Object.assign(document.createElement(tag),{textContent:text,className:name})
   const facts=make('dl','','townFacts'),foot=make('div','','townSources')
   section.style.setProperty('--tone',about.colour)
@@ -160,7 +160,7 @@ export async function townCard(section,{about},open,{develops,develop}={}){
     const links=make('div','','tripLinks'),show=make('button',text,'followRoute')
     show.onclick=()=>open(plan)
     links.append(show)
-    if(plan.relief)links.append(Object.assign(make('button',t('Show the city in 3D','Stadt in 3D zeigen'),'followRoute'),{onclick:()=>openRelief(plan)}))
+    if(plan.relief&&relief)links.append(Object.assign(make('button',t('Show the city in 3D','Stadt in 3D zeigen'),'followRoute'),{onclick:()=>relief(plan)}))
     foot.before(links)
     if(develops&&await develops(plan).catch(()=>false))links.append(Object.assign(make('button',t('Show its development','Entwicklung zeigen'),'followRoute'),{onclick:()=>develop(plan)}))
   }

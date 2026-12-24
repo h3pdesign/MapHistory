@@ -217,13 +217,6 @@ export const nameIn=({name,old=[]},year,german)=>(old.find(([until])=>year<until
 // Whether something stood in a year or at any time until a later one.
 export const stands=([,,from,to],year,until=year)=>(from??-Infinity)<=until&&(to??Infinity)>=year
 const within=([w,s,e,n],lon,lat,by=0)=>lon>w-by&&lon<e+by&&lat>s-by&&lat<n+by
-// The view of a city in 3D loads when it opens. The address leads back to it; the Mac app keeps its own.
-export async function openRelief({id},year){
-  const link=hash=>{if(!window.webkit?.messageHandlers?.mapHistory)history.replaceState(null,'',hash)}
-  const {openCity}=await import('./cityView.js')
-  link('#'+id+'-3d')
-  await openCity(id,year,()=>{if(location.hash==='#'+id+'-3d')link('#history')})
-}
 // The plan of a town or site on a map, by its place and one of its names.
 export const planOf=({points:[lon,lat]},names)=>cities.find(c=>within(c.box,lon,lat,.02)&&[c.name,...(c.old||[]).map(o=>o.slice(1))].some(pair=>pair.some(name=>names.includes(name))))
 let egypt
@@ -516,7 +509,7 @@ export function plans(draw){
     const solid=found.filter(c=>c.relief)
     if(solid.length){
       const list=make('div','','campaigns')
-      for(const c of solid)list.append(Object.assign(make('button',c.name[german]+' · 3D'),{onclick:()=>openRelief(c,yearShown(c,api.years()))}))
+      for(const c of solid)list.append(Object.assign(make('button',c.name[german]+' · 3D'),{onclick:()=>api.openRelief(c)}))
       host.append(list)
     }
     if(found.length<=few)return host.append(row(found))
@@ -541,5 +534,7 @@ export function plans(draw){
       fill()
     }
   }
-  return {base,places,controls,here,covers,nearest,setStage(next){stage=next}}
+  // The year in which a city is drawn, null outside its span.
+  const yearOf=(plan,years)=>stage?.plan.id===plan.id?stage.year:yearShown(plan,years)
+  return {base,places,controls,here,yearOf,covers,nearest,setStage(next){stage=next}}
 }
