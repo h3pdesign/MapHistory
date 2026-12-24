@@ -47,11 +47,11 @@ x|1|120|1760||Cripplegate||l:-0.09380,51.51800
 x|1|300|1761||Aldersgate||l:-0.09684,51.51709
 x|1|200|1777||Newgate||l:-0.10195,51.51624
 x|1|200|1760||Ludgate||l:-0.10252,51.51407
-x|2|1300|1789|~|Temple Bar||rect:-0.11207,51.51383,12,20,90
+x|2|1293|1878|~|Temple Bar||rect:-0.11207,51.51383,12,20,90
 w|1|1642|1647|~|Lines of Communication (Civil War)|Befestigung im Bürgerkrieg|line:-0.05600,51.50450 -0.06100,51.51760 -0.07805,51.52718 -0.08745,51.52530 -0.10350,51.52586 -0.11591,51.52437 -0.12550,51.52050 -0.13583,51.51587 -0.14197,51.50710 -0.15150,51.50300 -0.14000,51.49600 -0.12700,51.49050 -0.12250,51.48700 -0.10800,51.49600 -0.09984,51.49559 -0.08502,51.49432 -0.07039,51.49872 -0.05800,51.50250
 f|0|1078|||Tower of London|Tower von London|osm:White Tower
 f|9|1280||~|-||poly:-0.07850,51.50780 -0.07780,51.50930 -0.07570,51.50950 -0.07420,51.50850 -0.07480,51.50730
-f|1|1213|1666|~|Baynard’s Castle||rect:-0.09970,51.51120,90,45,95
+f|1|1275|1666|~|Baynard’s Castle||rect:-0.09970,51.51120,90,45,95
 # Londinium
 x|0|100|300|~|Forum and Basilica|Forum und Basilika|court:-0.08385,51.51279,160,160,172,35
 s|0|70|410||Amphitheatre|Amphitheater|oval:-0.09190,51.51555,100,85,80,62,46
@@ -60,7 +60,8 @@ m|1|80|200|~|Huggin Hill Baths|Thermen am Huggin Hill|rect:-0.09553,51.51135,70,
 b|1|80|300|?|Governor’s Palace|Statthalterpalast|rect:-0.0903,51.5113,120,90,85
 n|2|50|410||Eastern cemetery|Östliches Gräberfeld|l:-0.07299,51.51146
 n|2|50|410||Western cemetery|Westliches Gräberfeld|l:-0.09947,51.51892
-r|0|50|1000|~|Roman bridge|Römische Brücke|line:-0.08680,51.50940 -0.08800,51.50620
+r|0|50|400|~|Roman bridge|Römische Brücke|line:-0.08680,51.50940 -0.08800,51.50620
+r|0|990|1209|~|Timber bridge|Holzbrücke|line:-0.08680,51.50940 -0.08800,51.50620
 r|1|50|600|~|Ermine Street|Ermine Street|road:Bishopsgate
 r|1|50|600|~|-||road:Shoreditch High Street
 r|1|50|600|~|-||road:Kingsland Road
@@ -130,26 +131,26 @@ r|2|886|||Bankside||road:Bankside
 r|1|1610|||Long Acre||road:Long Acre
 r|1|1610|||Drury Lane||road:Drury Lane
 r|1|1610|||Piccadilly||road:Piccadilly
-r|1|1610|||Pall Mall||road:Pall Mall
+r|1|1661|||Pall Mall||road:Pall Mall
 r|1|1610|||Haymarket||road:Haymarket
 r|1|1610|||Oxford Street||road:Oxford Street
-r|1|1610|||Bond Street||road:Bond Street
+r|1|1686|||Bond Street||road:Bond Street
 r|1|1610|||Brick Lane||road:Brick Lane
 r|1|1610|||Old Street||road:Old Street
 r|1|1610|||Whitechapel Road||road:Whitechapel Road
-r|1|1610|||Commercial Street||road:Commercial Street
+r|1|1845|||Commercial Street||road:Commercial Street
 r|2|1680|||Old Bond Street||road:Old Bond Street
-r|2|1680|||New Bond Street||road:New Bond Street
+r|2|1700|||New Bond Street||road:New Bond Street
 r|2|1680|||Berwick Street||road:Berwick Street
 r|2|1680|||Dean Street||road:Dean Street
 r|2|1680|||Wardour Street||road:Wardour Street
 r|2|1680|||Gerrard Street||road:Gerrard Street
 r|2|1680|||Great Russell Street||road:Great Russell Street
 r|2|1680|||Great Ormond Street||road:Great Ormond Street
-r|2|1680|||Harley Street||road:Harley Street
-r|2|1680|||Wigmore Street||road:Wigmore Street
-r|2|1680|||Brook Street||road:Brook Street
-r|2|1680|||Mount Street||road:Mount Street
+r|2|1720|||Harley Street||road:Harley Street
+r|2|1720|||Wigmore Street||road:Wigmore Street
+r|2|1720|||Brook Street||road:Brook Street
+r|2|1720|||Mount Street||road:Mount Street
 r|2|1680|||Park Lane||road:Park Lane
 r|2|1680|||Bow Street||road:Bow Street
 r|2|1680|||Saint James's Street||road:St. James's Street
@@ -158,40 +159,40 @@ r|1|1757|||New Road (Euston Road)||road:Euston Road
 r|1|1757|||Marylebone Road||road:Marylebone Road
 r|1|1757|||Pentonville Road||road:Pentonville Road
 r|1|1757|||City Road||road:City Road
-r|1|1800|||Regent Street||road:Regent Street
-r|1|1800|||Commercial Road||road:Commercial Road
-r|1|1800|||Blackfriars Road||road:Blackfriars Road
-r|1|1800|||Waterloo Road||road:Waterloo Road
-r|1|1800|||Baker Street||road:Baker Street
-r|1|1800|||Gower Street||road:Gower Street
-r|1|1800|||Edgware Road||road:Edgware Road
-r|1|1800|||King's Road||road:King's Road
+r|1|1819|||Regent Street||road:Regent Street
+r|1|1803|||Commercial Road||road:Commercial Road
+r|1|1769|||Blackfriars Road||road:Blackfriars Road
+r|1|1817|||Waterloo Road||road:Waterloo Road
+r|1|1755|||Baker Street||road:Baker Street
+r|1|1780|||Gower Street||road:Gower Street
+r|1|886|||Edgware Road||road:Edgware Road
+r|1|1830|||King's Road||road:King's Road
 r|1|1800|||Knightsbridge||road:Knightsbridge
 r|1|1800|||Brompton Road||road:Brompton Road
-r|1|1800|||Old Kent Road||road:Old Kent Road
+r|1|886|||Old Kent Road||road:Old Kent Road
 r|1|1800|||Kennington Road||road:Kennington Road
 r|1|1800|||Bayswater Road||road:Bayswater Road
-r|1|1800|||Mile End Road||road:Mile End Road
-r|1|1800|||Kingsland Road||road:Kingsland Road
+r|1|886|||Mile End Road||road:Mile End Road
+r|1|886|||Kingsland Road||road:Kingsland Road
 r|1|1800|||Hackney Road||road:Hackney Road
-r|1|1800|||Tottenham Court Road||road:Tottenham Court Road
-r|1|1845|||New Oxford Street||road:New Oxford Street
-r|1|1845|||Victoria Street||road:Victoria Street
-r|1|1845|||Farringdon Road||road:Farringdon Road
-r|1|1845|||Clerkenwell Road||road:Clerkenwell Road
-r|1|1845|||Queen Victoria Street||road:Queen Victoria Street
-r|1|1845|||Victoria Embankment||road:Victoria Embankment
-r|1|1845|||Shaftesbury Avenue||road:Shaftesbury Avenue
-r|1|1845|||Charing Cross Road||road:Charing Cross Road
-r|1|1845|||Northumberland Avenue||road:Northumberland Avenue
-r|1|1845|||Holborn Viaduct||road:Holborn Viaduct
-r|1|1845|||Great Eastern Street||road:Great Eastern Street
-r|1|1845|||Cromwell Road||road:Cromwell Road
-r|1|1845|||Exhibition Road||road:Exhibition Road
-r|1|1845|||Southwark Street||road:Southwark Street
+r|1|886|||Tottenham Court Road||road:Tottenham Court Road
+r|1|1847|||New Oxford Street||road:New Oxford Street
+r|1|1851|||Victoria Street||road:Victoria Street
+r|1|1856|||Farringdon Road||road:Farringdon Road
+r|1|1878|||Clerkenwell Road||road:Clerkenwell Road
+r|1|1871|||Queen Victoria Street||road:Queen Victoria Street
+r|1|1870|||Victoria Embankment||road:Victoria Embankment
+r|1|1886|||Shaftesbury Avenue||road:Shaftesbury Avenue
+r|1|1887|||Charing Cross Road||road:Charing Cross Road
+r|1|1876|||Northumberland Avenue||road:Northumberland Avenue
+r|1|1869|||Holborn Viaduct||road:Holborn Viaduct
+r|1|1876|||Great Eastern Street||road:Great Eastern Street
+r|1|1855|||Cromwell Road||road:Cromwell Road
+r|1|1855|||Exhibition Road||road:Exhibition Road
+r|1|1864|||Southwark Street||road:Southwark Street
 r|1|1905|||Kingsway||road:Kingsway
 r|1|1905|||Aldwych||road:Aldwych
-r|1|1905|||The Mall||road:The Mall
+r|1|1660|||The Mall||road:The Mall
 r|3|1870|||-||net:main
 r|0|1209|1831|~|Old London Bridge|Alte London Bridge|line:-0.08660,51.50930 -0.08770,51.50620
 r|1|1831|||London Bridge||road:London Bridge
@@ -225,7 +226,7 @@ b|1|1622|||Banqueting House||osm:Banqueting House
 b|1|1776|||Somerset House||osm:Somerset House
 b|0|1703|||Buckingham House (Palace)|Buckingham House (Palast)|osm:Buckingham Palace
 b|1|1689|||Kensington Palace|Kensington-Palast|osm:Kensington Palace
-x|1|1694|||Bank of England|Bank von England|osm:Bank of England
+x|1|1734|||Bank of England|Bank von England|osm:Bank of England
 x|1|1571|||Royal Exchange|Börse (Royal Exchange)|osm:Royal Exchange@-0.08717,51.51363
 b|1|1752|||Mansion House||osm:Mansion House
 x|1|1758|||Horse Guards||osm:Horse Guards
