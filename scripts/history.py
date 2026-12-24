@@ -10,8 +10,10 @@ out = root / 'public/history'
 out.mkdir(exist_ok=True)
 INDEX,NOTES = 2048,64
 # Egypt, Greece, Rome, Mediterranean, Europe, Mesopotamia, China, Maya, Aztecs, Inca, medieval Europe, Vikings,
-# Napoleonic wars, American War of Independence, First and Second World War.
-AREAS = 'EGRMUSCYZIDVNW12'
+# Napoleonic wars, American War of Independence, First and Second World War,
+# Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
+# Thirty Years' War, Great Northern War, Ottomans, Persia.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ34'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -53,9 +55,12 @@ def regions(x,y,year,key):
             or -264<=year<=-146 and key in 'Carthage GreatPlains Tunis Epidamnus Cynoscephalae Magnesia Apamea CallinicusLarissa Epirus Thermopylae'.split(),
         M=-6<=x<=36.6 and 18<=y<=45.6 and not (x>27.5 and y>41.2 or x<2.5 and y>43.2),
         U=-25<=x<=(70 if y>50 else 45) and y<=82 and not africa and not asia,
-        D=500<=year<=1500 and -25<=x<=60 and 34.5<=y<=72 and not africa and not asia,
         # China with the Tarim Basin and Tibet, without the lands south of the Himalaya, Korea and Japan.
-        C=73.5<=x<=135 and 18<=y<=50 and (x>97.5 or y>(35.5 if x<80 else 28.5)) and not (x>124.5 and y<38.7 or x>130.5 and y<42 or x<109 and y<21.5))
+        C=73.5<=x<=135 and 18<=y<=50 and (x>97.5 or y>(35.5 if x<80 else 28.5)) and not (x>124.5 and y<38.7 or x>130.5 and y<42 or x<109 and y<21.5),
+        Y=-94.2<=x<=-85.5 and 13<=y<=22,
+        Z=-105<=x<=-93.9 and 14<=y<=23.5 and not (x>-94.2 and y<17.5),
+        I=-82<=x<=-62 and -36<=y<=2.5,
+        D=500<=year<=1500 and -25<=x<=60 and 34.5<=y<=72 and not africa and not asia)
     return ''.join(k for k,inside in tests.items() if inside)
 
 def lines(pattern):
@@ -100,7 +105,7 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
         SELECT id,start_year,dates,people,title_en,title_de,expeditions.source,longitude,latitude,name_en,name_de,description_en,description_de
         FROM expeditions JOIN stops ON expedition_id=id AND sequence=1"""):
         trips.add(key)
-        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))
+        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'Z'*(key=='cortes')+'I'*(key=='pizarro')
         events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips

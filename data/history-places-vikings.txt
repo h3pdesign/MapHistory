@@ -69,3 +69,5 @@ StamfordBridge -0.914 53.99 Stamford Bridge
 Hvalsey -45.782 60.828 Hvalsey, Greenland~Hvalsey, Grönland
 Lisbon844 -9.139 38.714 Lisbon~Lissabon
 HagiaSophiaV 28.98 41.0086 Constantinople · Hagia Sophia~Konstantinopel · Hagia Sophia
+WolinExile 14.617 53.843 Jumne? · Wolin
+Shaftesbury -2.198 51.005 Shaftesbury

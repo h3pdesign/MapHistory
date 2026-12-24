@@ -1,0 +1,41 @@
+Sacriportus 12.98 41.74 Sacriportus
+Praeneste 12.89 41.84 Praeneste · Palestrina
+CampusMartius 12.477 41.9 Rome · Campus Martius~Rom · Marsfeld
+OrchomenusBoeotia 22.98 38.49 Orchomenus · Boeotia~Orchomenos · Böotien
+Bibracte 4.04 46.92 Bibracte · Mont Beuvray
+QuiberonBay -2.9 47.5 Quiberon Bay~Bucht von Quiberon
+Deal 1.4 51.22 Coast near Deal~Küste bei Deal
+ThamesFord -0.3 51.45 Thames ford (approximate)~Themsefurt (ungefähr)
+Uxellodunum 1.72 44.95 Uxellodunum · Puy d’Issolud
+PaphosR 32.41 34.76 Paphos
+Metulum 15.2 45.2 Metulum (approximate)~Metulum (ungefähr)
+Siscia 16.37 45.48 Siscia · Sisak
+Haemus 24.9 43.2 South of the Danube~Südlich der Donau
+AugustaPraetoria 7.32 45.74 Augusta Praetoria · Aosta
+LowerRhine 6.2 51.3 Lower Rhine~Niederrhein
+AlpesMaritimaeR 7.1 44.05 Maritime Alps~Seealpen
+FrisianCoast 5.4 53.1 Frisian coast~Friesische Küste
+LippeFort 7.18 51.74 Lippe (approximate)~Lippe (ungefähr)
+Rhodope 24.6 41.7 Rhodope Mountains~Rhodopen
+Waldgirmes 8.54 50.59 Waldgirmes
+LippeSource 8.6 51.74 Upper Lippe~Obere Lippe
+ElbeFleet 10.5 53.35 Lower Elbe~Untere Elbe
+CarnuntumMarch 16.6 48.3 Danube near Carnuntum~Donau bei Carnuntum
+AtlasR -4.6 32.4 Atlas Mountains~Atlasgebirge
+Ordovices -3.1 52.5 Welsh hills (approximate)~Bergland in Wales (ungefähr)
+PolemonPontus 37.8 40.95 Eastern Pontus · Fatsa region~Ostpontus · Raum Fatsa
+Segusio 7.05 45.14 Segusio · Susa
+VeteraR 6.47 51.64 Vetera · Xanten
+TreverisBridge 6.63 49.75 Trier · Moselle bridge~Trier · Moselbrücke
+PersianGulfHead 47.9 30.4 Head of the Persian Gulf~Nördlicher Persischer Golf
+Mesene 44.6 33.1 Ctesiphon~Ktesiphon
+EuphratesFrontier 40.2 35.3 Euphrates frontier~Euphratgrenze
+Opitergium 12.49 45.78 Opitergium · Oderzo
+IazygesPlain 20.2 47 Plain east of the Danube~Ebene östlich der Donau
+NisibisSeverus 41.2 37.05 Nisibis · Nusaybin
+AugustaVindelicum 10.9 48.37 Augusta Vindelicum · Augsburg
+TyanaR 34.61 37.85 Tyana
+AncyraR 32.86 39.95 Ankara
+Gesoriacum 1.61 50.73 Gesoriacum · Boulogne
+LondiniumConstantius -0.095 51.513 Londinium · London
+DaciaCapitulation 23.2 45.55 Dacian highlands~Dakisches Bergland
