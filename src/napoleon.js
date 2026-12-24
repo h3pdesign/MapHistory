@@ -28,7 +28,7 @@ export function createNapoleon(notice,adopt){
     back.title=t('Back to terrain')
     back.setAttribute('aria-label',back.title)
     const card=b=>`<article><button data-battle="${b.id}"><img src="./battles/${b.id}-thumb.webp" alt="" loading="lazy"><span class="when">${b.date[i]}</span><strong>${b.name[i]}</strong><span>${b.place[i]}</span><span>${b.sides[i]}</span><span class="outcome">${b.outcome[i]}</span></button><button data-battle="${b.id}" data-relief aria-label="${b.name[i]}: ${t('3D view')}">${createElement(Rotate3d).outerHTML}${t('3D view')}</button></article>`
-    groups.innerHTML=[['Napoleonic battles at sea',b=>b.sea],['Napoleonic battles on land',b=>!b.sea&&b.year<1816],['Franco-Prussian War',b=>b.year===1870]].map(([name,fits])=>`<h2>${t(name)}</h2><div class="cards${fits({sea:true})?' sea':''}">${battles.filter(fits).map(card).join('')}</div>`).join('')
+    groups.innerHTML=[['Napoleonic battles at sea',b=>b.sea&&!b.apart],['Other naval battles, 1799–1815',b=>b.apart],['Napoleonic battles on land',b=>!b.sea&&b.year<1816],['Franco-Prussian War',b=>b.year===1870]].map(([name,fits])=>`<h2>${t(name)}</h2><div class="cards${fits({sea:true,apart:true})||fits({sea:true})?' sea':''}">${battles.filter(fits).map(card).join('')}</div>`).join('')
   })
 
   function overview(){

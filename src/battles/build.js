@@ -48,7 +48,7 @@ export function battle({id,title,grid:{gain,...grid},plan,phases,armies,units,pl
 }
 
 const officers=[[/\bRear-Admiral\b/g,'Konteradmiral'],[/\bVice-Admiral\b/g,'Vizeadmiral'],[/\bCapt\b/g,'Kapitän'],[/\bLieut\b/g,'Leutnant'],[/\bCommander\b/g,'Fregattenkapitän'],[/\bCommodore\b/g,'Kommodore'],[/Senyavin/g,'Senjawin'],[/Khanykov/g,'Khanykow'],[/Rudnev/g,'Rudnew'],[/\bOttoman\b/g,'Osmanischer']]
-const looks={frigate:'Frigate or brig',brig:'Frigate or brig',schooner:'Frigate or brig',raft:'Frigate or brig',fort:'Fort'}
+const looks={frigate:'Frigate or brig',brig:'Frigate or brig',schooner:'Frigate or brig',raft:'Frigate or brig',corvette:'Frigate or brig',gunboat:'Gunboat or boat',boat:'Gunboat or boat',fort:'Fort'}
 // Looks that also say what stands on the deck: hulk has no masts but a signal pole, wreck has nothing, bare only its lower masts.
 const paint={hulk:'yellow1',wreck:'black',bare:'yellow1'}
 // A battle at sea: the units are ships with headings, masts and flags. src/fleet.js moves them.
@@ -77,7 +77,7 @@ export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,r
     records[name]=[code,leader,+count,loss,killed!==''?[+killed,+(wounded||0)]:undefined,fate&&text(rigs[code]?fates[fate].map((s,k)=>s+'. '+rigs[code][k]):fates[fate])]
     const mast={}
     for(const m of masts?masts.split(' '):[]){const [,part,at]=m.match(/^([bfmz]t?)([\d.]+)$/);mast[part]=+at}
-    list.push({code,kind,look:paint[look]||look,army:+army,name,label:name.replace('HMS ',''),hulk:look==='hulk'||look==='wreck',wreck:look==='wreck',bare:look==='bare',flag:leader.match(/(?:Vice-|Rear-)?Admiral/g)?.at(-1),masts:mast,struck:struck?+struck:undefined,
+    list.push({code,kind,look:paint[look]||look,army:+army,name,label:name.replace(/^(HMS|USS) /,''),hulk:look==='hulk'||look==='wreck',wreck:look==='wreck',bare:look==='bare',flag:leader.match(/(?:Vice-|Rear-)?Admiral/g)?.at(-1),masts:mast,struck:struck?+struck:undefined,
       fire:fire[code],blast:blast[code],sinking:sinking[code]})
     return codes[code]=[+army,type,name,path,undefined,blast[code]??until??end]
   })
@@ -90,7 +90,7 @@ export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,r
     const [from,to,a,b]=entry.trim().split(' ')
     return [+from,Math.min(+to,codes[a][5],codes[b][5]),codes[a],codes[b]]
   })
-  const samples=['Three-decker','Two-decker','Frigate or brig','Hulk or battery','Fort'].filter(type=>units.some(u=>u[1]===type)).map(type=>[type,''])
+  const samples=['Three-decker','Two-decker','Frigate or brig','Gunboat or boat','Hulk or battery','Fort'].filter(type=>units.some(u=>u[1]===type)).map(type=>[type,''])
   return {
     start:0,joins:{},...rest,id,de,samples,title:text(title),
     plan:{...plan,image:`./battles/${id}.webp`,alt:text(plan.drawn?['Sea chart of the battle, drawn for this map','Seekarte der Schlacht, für diese Karte gezeichnet']:['Plan of the battle, 1852','Schlachtplan, 1852']),ratio:1200/plan.height,scan:plan.drawn?3600:4200},

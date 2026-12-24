@@ -5,7 +5,7 @@ The folder holds <id>.f32: heights in metres as 32-bit numbers, one per arc seco
 from Copernicus GLO-30 (https://copernicus-dem-30m.s3.amazonaws.com) for the box `ground`. Needs numpy and Pillow.
 One unit of a chart is `metres`; x runs from `west`, y from `north`. Coast and hills are those of today, except where
 `sea` clears later harbours and `isles` (x, y, half width, half height, metres high) puts back what they swallowed. `shoals`
-are drawn on the chart and handed to the 3D view, `lines` (a boom) on the chart only.
+are drawn on the chart and handed to the 3D view, `level` is the height of a lake, `marsh` joins scattered reeds to land, `lines` (a boom) on the chart only.
 """
 import json
 import sys
@@ -82,6 +82,32 @@ CHARTS = {
                    names=[(690, 580, 'Salvore'), (1110, 400, 'Pirano')]),
     'lyngor': dict(metres=6, height=780, west=9.045, north=58.655, ground=(9.02, 58.59, 9.24, 58.68), title=['LYNGØR', '6 July 1812'], at=(1000, 640), rose=(1090, 480), wind=337,
                    names=[(230, 240, 'Norway'), (705, 385, 'Steinsøya'), (560, 630, 'Askerøya')]),
+    'constellation': dict(metres=5, height=820, title=['CONSTELLATION AND INSURGENTE', '9 February 1799'], at=(230, 740), rose=(1090, 110), wind=22,
+                          note='Caribbean Sea, about 15 miles east of Nevis'),
+    'philadelphia': dict(metres=5, height=950, west=13.155, north=32.932, ground=(13.12, 32.86, 13.28, 32.95), title=['TRIPOLI', '16 February 1804'], at=(230, 90), rose=(170, 330), wind=45,
+                         sea=[[(330, 560), (430, 440), (780, 200), (1130, 120), (1300, 500), (1140, 560), (1060, 640), (900, 690), (790, 770), (640, 790), (560, 760), (500, 700), (455, 690), (400, 640)]],
+                         shoals=[[(440, 640), (500, 560), (580, 500), (600, 520), (540, 590), (470, 660)], [(640, 470), (740, 390), (770, 410), (670, 490)], [(830, 350), (930, 280), (960, 300), (860, 375)]],
+                         names=[(330, 780, 'Tripoli'), (760, 860, 'Barbary')]),
+    'guerriere': dict(metres=5, height=820, title=['CONSTITUTION AND GUERRIERE', '19 August 1812'], at=(960, 720), rose=(1090, 110), wind=315,
+                      note='Atlantic, 41° 40′ N, 55° 48′ W'),
+    'macedonian': dict(metres=6, height=820, title=['UNITED STATES AND MACEDONIAN', '25 October 1812'], at=(960, 720), rose=(130, 110), wind=157,
+                       note='Atlantic, 29° N, 29° 30′ W'),
+    'java': dict(metres=5, height=900, title=['CONSTITUTION AND JAVA', '29 December 1812'], at=(960, 90), rose=(1090, 740), wind=22,
+                 note='Atlantic, off San Salvador in Brazil'),
+    'chesapeake': dict(metres=5, height=820, title=['SHANNON AND CHESAPEAKE', '1 June 1813'], at=(960, 90), rose=(170, 660), wind=240,
+                       note='Massachusetts Bay, 18 miles east of Boston light'),
+    'erie': dict(metres=6, height=820, title=['LAKE ERIE', '10 September 1813'], at=(190, 80), rose=(1090, 700), wind=135,
+                 note='Off Put-in-Bay, near the western end of the lake'),
+    'essex': dict(metres=8, height=800, west=-71.665, north=-32.985, ground=(-71.72, -33.10, -71.52, -32.96), title=['VALPARAISO', '28 March 1814'], at=(930, 90), rose=(170, 160), wind=180,
+                  sea=[[(420, 520), (560, 500), (560, 640), (480, 640), (462, 600)]], names=[(440, 740, 'Valparaíso'), (150, 640, 'Punta de los Ángeles')]),
+    'buceo': dict(metres=17, height=800, west=-56.30, north=-34.855, ground=(-56.36, -35.04, -55.94, -34.80), title=['BUCEO', '14 to 17 May 1814'], at=(180, 660), rose=(1090, 680), wind=112,
+                  sea=[[(330, 200), (420, 150), (520, 200), (520, 330), (480, 370), (380, 330)]], names=[(560, 440, 'Montevideo'), (215, 300, 'Cerro'), (890, 340, 'Buceo')]),
+    'plattsburgh': dict(metres=6, height=950, west=-73.455, north=44.710, ground=(-73.52, 44.62, -73.31, 44.76), level=27.6, title=['PLATTSBURGH', '11 September 1814'], at=(330, 640), rose=(1090, 760), wind=45,
+                        names=[(80, 300, 'Plattsburgh'), (800, 130, 'Cumberland Head'), (440, 925, 'Crab Island')]),
+    'borgne': dict(metres=8, height=900, west=-89.50, north=30.155, ground=(-89.75, 30.00, -89.35, 30.25), marsh=True, title=['LAKE BORGNE', '14 December 1814'], at=(190, 90), rose=(1090, 760), wind=67,
+                   isles=[(520, 690, 130, 34, 1.5), (330, 760, 90, 40, 1.5), (700, 790, 120, 26, 1.5)], names=[(830, 110, 'St Joseph Island'), (520, 740, 'Malheureux Islands')]),
+    'penguin': dict(metres=10, height=860, west=-12.385, north=-37.02, ground=(-12.44, -37.14, -12.20, -36.98), title=['TRISTAN DA CUNHA', '23 March 1815'], at=(960, 80), rose=(170, 170), wind=202,
+                    names=[(890, 700, 'Tristan da Cunha')]),
 }
 K, SEA, INK = 3, (226, 226, 211), (62, 56, 46)
 FONT = '/usr/share/fonts/truetype/liberation/LiberationSerif-%s.ttf'
@@ -129,6 +155,10 @@ def draw(name, c, folder):
         ew, ns = 111320 * cos(radians(c['north'])), 110900
         place = lambda x, y: (c['west'] + x * c['metres'] / ew, c['north'] - y * c['metres'] / ns)
         cell = lambda x, y: ((place(x, y)[0] - w) * 3600, (n - place(x, y)[1]) * 3600)
+        if 'level' in c:
+            field = np.maximum(field - c['level'], 0)
+        if c.get('marsh'):
+            field = np.where(blur((field > .4).astype('f4'), 6) > .2, np.maximum(field, 1), 0).astype('f4')
         cleared = Image.new('L', field.shape[::-1])
         for outline in c.get('sea', []):
             ImageDraw.Draw(cleared).polygon([cell(*p) for p in outline], fill=1)
