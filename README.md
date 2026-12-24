@@ -42,7 +42,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <tr>
 <td valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#austerlitz-3d"><img src="docs/images/austerlitz.webp" alt="The battle of Austerlitz on 3D terrain with French and Allied units"></a>
-<p><strong>Napoleonic battles.</strong> Twenty-two battles from the First of June 1794 to Waterloo, played phase by phase on printed plans or sea charts and in 3D. Thirteen are sea battles, among them the <a href="https://h3pdesign.github.io/MapHistory/#nile-3d">Nile</a> by night and <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> with 73 ships.</p>
+<p><strong>Battles.</strong> Twenty-nine battles from the First of June 1794 to Waterloo and the war of 1870, played phase by phase on printed plans or sea charts and in 3D. Eighteen are sea battles, among them the <a href="https://h3pdesign.github.io/MapHistory/#nile-3d">Nile</a> by night and <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> with 73 ships.</p>
 </td>
 <td valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#maps"><img src="docs/images/aarhus.webp" alt="A map of Aarhus from around 1900 laid over 3D terrain"></a>
@@ -85,7 +85,7 @@ The **Start** tab or the MapHistory logo returns to the start page. Each section
 | --- | --- |
 | History of the World | [`#history`](https://h3pdesign.github.io/MapHistory/#history) |
 | Discovering the World | [`#forster`](https://h3pdesign.github.io/MapHistory/#forster) |
-| Napoleonic battles | [`#battles`](https://h3pdesign.github.io/MapHistory/#battles) |
+| Battles | [`#battles`](https://h3pdesign.github.io/MapHistory/#battles) |
 | Regional maps, import and export | [`#maps`](https://h3pdesign.github.io/MapHistory/#maps) |
 | Research and its questions | [`#research`](https://h3pdesign.github.io/MapHistory/#research), [`#questions`](https://h3pdesign.github.io/MapHistory/#questions) |
 
@@ -115,7 +115,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Historical maps](docs/historical-maps.md) | Every drawn map: contents, sources, licences, limits and how to rebuild it |
 | [Event database and maps](docs/event-database.md) | File formats, and how to add events, regions, maps and campaigns |
 | [Discovering the World](docs/expeditions.md) | The expedition archive, its charts, and the voyages of Cook and Forster |
-| [Napoleonic battles](docs/battles.md) | Plans, terrain, sources, and how to add a battle |
+| [Battles](docs/battles.md) | Plans, terrain, sources, and how to add a battle |
 | [Regional maps](docs/regional-maps.md) | Using the terrain viewer, archaeological records, import, export, and sheet sources |
 | [Research](docs/research.md) | Study regions, data, methods and research questions |
 | [Mac and Apple TV apps](docs/apps.md) | Building, features and controls |

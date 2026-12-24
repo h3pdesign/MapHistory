@@ -37,6 +37,7 @@ class Element{
       return node
     })
   }
+  click(){this.onclick?.()}
   append(...nodes){this.childNodes.push(...this.take(nodes));changed()}
   prepend(...nodes){this.childNodes.unshift(...this.take(nodes));changed()}
   before(...nodes){

@@ -1,15 +1,21 @@
-// The Napoleonic Battles theme. Each entry loads its own module on demand.
+// The battles with a page of their own. Each entry loads its own module on demand.
 // `sea` marks battles between ships, which have no terrain.
 // `at` is the battlefield, which ties events of History of the World to the battle.
 export const battles=[
   {id:'june',sea:true,year:1794,at:[-18.5,47.8],name:['First of June','Erster Juni'],date:['1 June 1794','1. Juni 1794'],place:['Atlantic, west of Brittany','Atlantik, westlich der Bretagne'],
     sides:['Britain against France','Großbritannien gegen Frankreich'],outcome:['Howe bears down in one broad front and takes six ships. The French grain convoy gets through.','Howe läuft in breiter Front an und erobert sechs Schiffe. Der französische Getreidekonvoi kommt durch.']},
+  {id:'groix',sea:true,year:1795,at:[-3.55,47.6],name:['Groix','Groix'],date:['23 June 1795','23. Juni 1795'],place:['Off Lorient, Brittany','Vor Lorient, Bretagne'],
+    sides:['Britain against France','Großbritannien gegen Frankreich'],outcome:['Bridport chases a French fleet to its own coast, takes three ships and lets nine escape.','Bridport jagt eine französische Flotte bis vor ihre Küste, erobert drei Schiffe und lässt neun entkommen.']},
+  {id:'audierne',sea:true,year:1797,at:[-4.45,47.9],name:['Droits de l’Homme','Droits de l’Homme'],date:['13 and 14 January 1797','13. und 14. Januar 1797'],place:['Bay of Audierne, Brittany','Bucht von Audierne, Bretagne'],
+    sides:['Britain against France','Großbritannien gegen Frankreich'],outcome:['Two frigates fight a ship of the line through a night of storm until all three are among the breakers.','Zwei Fregatten bekämpfen eine Sturmnacht lang ein Linienschiff, bis alle drei vor der Brandung stehen.']},
   {id:'stvincent',sea:true,year:1797,at:[-9.4,36.85],name:['Cape St Vincent','Kap St. Vincent'],date:['14 February 1797','14. Februar 1797'],place:['Off Cape St Vincent, Portugal','Vor Kap St. Vincent, Portugal'],
     sides:['Britain against Spain','Großbritannien gegen Spanien'],outcome:['Jervis cuts a fleet of twice his number in two. Nelson leaves the line and boards two ships.','Jervis teilt eine fast doppelt so starke Flotte. Nelson verlässt die Linie und entert zwei Schiffe.']},
   {id:'camperdown',sea:true,year:1797,at:[4.45,52.75],name:['Camperdown','Camperduin'],date:['11 October 1797','11. Oktober 1797'],place:['Off the coast of Holland','Vor der Küste Hollands'],
     sides:['Britain against the Batavian Republic','Großbritannien gegen die Batavische Republik'],outcome:['Duncan breaks through in two groups between the Dutch and their own shallow coast and takes eleven ships.','Duncan bricht in zwei Gruppen zwischen die Niederländer und ihre eigene flache Küste und erobert elf Schiffe.']},
   {id:'nile',sea:true,year:1798,at:[30.1,31.33],name:['Battle of the Nile','Seeschlacht bei Abukir'],date:['1–3 August 1798','1.–3. August 1798'],place:['Aboukir Bay, Egypt','Bucht von Abukir, Ägypten'],
     sides:['Britain against France','Großbritannien gegen Frankreich'],outcome:['Nelson attacks a fleet at anchor by night from both sides. Bonaparte’s army is cut off in Egypt.','Nelson greift eine ankernde Flotte bei Nacht von beiden Seiten an. Bonapartes Heer ist in Ägypten abgeschnitten.']},
+  {id:'toryisland',sea:true,year:1798,at:[-8.7,55.4],name:['Tory Island','Tory Island'],date:['12 October 1798','12. Oktober 1798'],place:['Off Donegal, Ireland','Vor Donegal, Irland'],
+    sides:['Britain against France','Großbritannien gegen Frankreich'],outcome:['Warren catches a French squadron with troops for Ireland. The rebel leader Wolfe Tone is taken.','Warren stellt ein französisches Geschwader mit Truppen für Irland. Der Rebellenführer Wolfe Tone wird gefangen.']},
   {id:'marengo',year:1800,at:[8.68,44.89],name:['Marengo','Marengo'],date:['14 June 1800','14. Juni 1800'],place:['Piedmont, Italy','Piemont, Italien'],
     sides:['France against Austria','Frankreich gegen Österreich'],outcome:['A lost battle is turned by Desaix and Kellermann in the last hours of the day.','Desaix und Kellermann wenden am Abend eine schon verlorene Schlacht.']},
   {id:'copenhagen',sea:true,year:1801,at:[12.62,55.7],name:['Copenhagen','Kopenhagen'],date:['2 April 1801','2. April 1801'],place:['Off Copenhagen, Denmark','Vor Kopenhagen, Dänemark'],
@@ -32,6 +38,10 @@ export const battles=[
     sides:['France against Prussia and Saxony','Frankreich gegen Preußen und Sachsen'],outcome:['The French climb out of the Saale valley by night and defeat Hohenlohe piecemeal.','Die Franzosen ersteigen nachts den Rand des Saaletals und schlagen Hohenlohe Stück für Stück.']},
   {id:'eylau',year:1807,at:[20.64,54.39],name:['Eylau','Preußisch Eylau'],date:['7–8 February 1807','7.–8. Februar 1807'],place:['East Prussia, now Bagrationovsk, Russia','Ostpreußen, heute Bagrationowsk, Russland'],
     sides:['France against Russia and Prussia','Frankreich gegen Russland und Preußen'],outcome:['A battle in driving snow ends without a clear victor and at terrible cost.','Eine Schlacht im Schneesturm endet ohne klaren Sieger und mit furchtbaren Verlusten.']},
+  {id:'athos',sea:true,year:1807,at:[25,40.05],name:['Athos','Athos'],date:['1 July 1807','1. Juli 1807'],place:['Between Lemnos and Mount Athos','Zwischen Lemnos und dem Berg Athos'],
+    sides:['Russia against the Ottoman Empire','Russland gegen das Osmanische Reich'],outcome:['Senyavin sends two ships against each Ottoman flagship and scatters a stronger fleet.','Senjawin schickt gegen jedes osmanische Flaggschiff zwei Schiffe und zerstreut eine stärkere Flotte.']},
+  {id:'basqueroads',sea:true,year:1809,at:[-1.18,45.98],name:['Basque Roads','Île d’Aix'],date:['11–13 April 1809','11.–13. April 1809'],place:['Mouth of the Charente, France','Mündung der Charente, Frankreich'],
+    sides:['Britain against France','Großbritannien gegen Frankreich'],outcome:['Cochrane drives a whole fleet onto the shoals with fire ships. His admiral hesitates to finish it.','Cochrane treibt mit Brandern eine ganze Flotte auf die Untiefen. Sein Admiral zögert, sie zu vernichten.']},
   {id:'wagram',year:1809,at:[16.56,48.3],name:['Wagram','Wagram'],date:['5–6 July 1809','5.–6. Juli 1809'],place:['Marchfeld, Austria','Marchfeld, Österreich'],
     sides:['France and its allies against Austria','Frankreich und Verbündete gegen Österreich'],outcome:['Davout turns the Austrian left while a grand battery holds the centre.','Davout umfasst den linken Flügel der Österreicher, eine große Batterie hält die Mitte.']},
   {id:'grandport',sea:true,year:1810,at:[57.73,-20.39],name:['Grand Port','Grand Port'],date:['20 to 28 August 1810','20. bis 28. August 1810'],place:['Mauritius, Indian Ocean','Mauritius, Indischer Ozean'],
@@ -45,7 +55,11 @@ export const battles=[
   {id:'leipzig',year:1813,at:[12.41,51.31],name:['Leipzig','Leipzig'],date:['16–19 October 1813','16.–19. Oktober 1813'],place:['Saxony, Germany','Sachsen, Deutschland'],
     sides:['France and its allies against the Sixth Coalition','Frankreich und Verbündete gegen die sechste Koalition'],outcome:['The Battle of the Nations ends French rule east of the Rhine.','Die Völkerschlacht beendet die französische Herrschaft östlich des Rheins.']},
   {id:'waterloo',year:1815,at:[4.41,50.68],name:['Waterloo','Waterloo'],date:['18 June 1815','18. Juni 1815'],place:['South of Brussels, Belgium','Südlich von Brüssel, Belgien'],
-    sides:['France against the Anglo-Allied and Prussian armies','Frankreich gegen Briten, Verbündete und Preußen'],outcome:['Wellington holds the ridge until Blücher arrives. Napoleon’s rule ends.','Wellington hält den Höhenzug, bis Blücher eintrifft. Napoleons Herrschaft endet.']}
+    sides:['France against the Anglo-Allied and Prussian armies','Frankreich gegen Briten, Verbündete und Preußen'],outcome:['Wellington holds the ridge until Blücher arrives. Napoleon’s rule ends.','Wellington hält den Höhenzug, bis Blücher eintrifft. Napoleons Herrschaft endet.']},
+  {id:'gravelotte',year:1870,at:[6.018,49.127],name:['Gravelotte','Gravelotte'],date:['18 August 1870','18. August 1870'],place:['West of Metz, France','Westlich von Metz, Frankreich'],
+    sides:['Prussia, Saxony and Hesse against France','Preußen, Sachsen und Hessen gegen Frankreich'],outcome:['The largest battle of the war. The Guard bleeds on the slope of Saint-Privat, but the French are shut up in Metz.','Die größte Schlacht des Krieges. Die Garde verblutet am Hang von Saint-Privat, doch die Franzosen werden in Metz eingeschlossen.']},
+  {id:'sedan',year:1870,at:[4.94,49.702],name:['Sedan','Sedan'],date:['1 September 1870','1. September 1870'],place:['Ardennes, France','Ardennen, Frankreich'],
+    sides:['Prussia, Bavaria and Saxony against France','Preußen, Bayern und Sachsen gegen Frankreich'],outcome:['Two armies close a ring around Sedan. Napoleon III surrenders, and his empire falls three days later.','Zwei Armeen schließen den Ring um Sedan. Napoleon III. ergibt sich, drei Tage später fällt sein Kaiserreich.']}
 ]
 
 // Naval battles have the kind w. The battle that an event of History of the World describes, if it has its own page.
