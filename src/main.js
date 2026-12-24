@@ -154,7 +154,7 @@ async function openAtlas(historyMode){
 const views=()=>[...document.querySelectorAll('dialog.view')]
 const pick=(id,value)=>{
   $(id).value=value
-  $(id).dispatchEvent(new Event('change'))
+  $(id).dispatchEvent(new Event('change',{bubbles:true}))
 }
 const setLink=hash=>{
   if(!native)history.replaceState(null,'',hash===links.start?location.pathname+location.search:hash)

@@ -269,6 +269,8 @@ def pack(points,unit):
 folder=awmc/'Cultural-Data/political_shading'
 window=box(-26,20,58,60)
 empire=unary_union([p.buffer(0) for p in polygons(folder/'roman_empire_ce_200_extent/roman_empire_ce_200_extent.geojson')])
+# The source keeps southern Scotland, which Rome had left in the 160s. The frontier was Hadrian's Wall again.
+empire=empire.difference(shapely.Polygon([(-10,54.4),(-5.6,54.45),(-4.4,54.6),(-3.7,54.78),(-3.2,54.93),(-2.9,54.98),(-1.4,54.99),(5,55),(5,58),(-10,58)]))
 near=empire.simplify(.05).buffer(.4,quad_segs=2)
 land=unary_union([p.simplify(.0015).buffer(0).intersection(window) for p in polygons(ne)]).intersection(near)
 land=unary_union([p for p in parts(land,'Polygon') if p.area>.0003])

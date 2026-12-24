@@ -1,0 +1,7 @@
+export default {
+  id:'maya',year:250,group:'ancient',label:['The Maya','Die Maya'],
+  author:'OpenStreetMap · Cliopatria',credit:'© OpenStreetMap · Cliopatria',source:'https://github.com/h3pdesign/MapHistory#the-maya',
+  area:{id:'Y',name:['Maya','Maya'],view:[-90,17.4,12]},
+  closeUps:[[-94.2,13,-86,22,16000]],
+  load:()=>import('../siteMap.js').then(m=>draw=>m.siteMap(draw,'maya'))
+}

@@ -11,7 +11,7 @@ import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sail
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
-import {begin,course,graticule} from './vectorMap.js'
+import {begin,centreFor,course,graticule,pointAt} from './vectorMap.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import './atlas.css'
@@ -293,7 +293,7 @@ export function createAtlas(){
   angle.oninput=gain.oninput=alpha.oninput=old.onchange=sheet
   const sphere={type:'Sphere'},grid=graticule()
   const enabled=new Set(Object.keys(journeys))
-  let earth,data,original,stops=[],lines=[],hits=[],active,globe=false,lon,lat,zoom,scale,frame
+  let earth,data,original,stops=[],lines=[],hits=[],active,globe=false,lon,lat,zoom,scale,frame,middle
   let comparison,chronicle,historical=false,chartBefore
   const expand=get('expandAtlas')
   const native=window.webkit?.messageHandlers?.mapHistory
@@ -401,6 +401,7 @@ export function createAtlas(){
     projection.fitExtent([[pad,pad],[w-pad,h-pad-12]],sphere)
     scale=projection.scale()*zoom
     projection.scale(scale).clipExtent([[0,0],[w,h]])
+    middle={at:projection.translate(),fit:scale/zoom}
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
     const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,w,h,alpha:blend,years:historical?chronicle.years():null}
@@ -1077,8 +1078,9 @@ export function createAtlas(){
   get('far').onclick=()=>magnify(1/1.5)
   trackpad(canvas,{
     swipe:(dx,dy)=>move(dx,dy),
-    rotate:degrees=>{if(globe)move(-degrees*scale/57.3,0)},
-    zoom:magnify
+    // Fingers on the map are followed below. Safari reports them here as well.
+    rotate:degrees=>{if(globe&&!fingers.size)move(-degrees*scale/57.3,0)},
+    zoom:k=>{if(!fingers.size)magnify(k)}
   })
   function move(dx,dy){
     if(tour)follow.setAttribute('aria-pressed','false')
@@ -1098,35 +1100,89 @@ export function createAtlas(){
     const dist=p=>Math.hypot(p.x-e.offsetX,p.y-e.offsetY)
     return hits.filter(p=>dist(p)<(e.pointerType==='touch'?18:11)).sort((a,b)=>dist(a)-dist(b))[0]?.f
   }
-  let drag
-  canvas.onpointerdown=e=>{
-    if(!e.isPrimary)return
-    canvas.setPointerCapture(e.pointerId)
-    drag={x:e.clientX,y:e.clientY,distance:0}
+  const fingers=new Map()
+  let drag,pinch,dragged=-Infinity
+  // Markers lie above the canvas, so a finger may also start on one of them.
+  const onMap=e=>e.target===canvas||e.pointerType==='touch'&&!!e.target.closest('.historyMarkers,#tripPin')
+  // The place between two fingers stays between them while they spread and move.
+  function hold(){
+    const [a,b]=[...fingers.values()],box=canvas.getBoundingClientRect()
+    return {x:(a.x+b.x)/2-box.left-middle.at[0],y:(a.y+b.y)/2-box.top-middle.at[1],
+      distance:Math.max(20,Math.hypot(a.x-b.x,a.y-b.y))}
   }
-  canvas.onpointermove=e=>{
-    if(!drag&&e.pointerType!=='touch'&&!pinned){
+  const camera=()=>({globe,lon,lat,scale:middle.fit*zoom,tilt:globe?0:Number(angle.value)*Math.PI/180})
+  function startPinch(){
+    drag=null
+    for(const id of fingers.keys())canvas.setPointerCapture(id)
+    pinch=hold()
+    pinch.point=pointAt(camera(),pinch.x,pinch.y)
+  }
+  function movePinch(){
+    const last=pinch
+    pinch={...hold(),point:last.point}
+    magnify(pinch.distance/last.distance)
+    if(tour&&follow.getAttribute('aria-pressed')==='true')return
+    // Close to a pole a small step sideways would spin the globe.
+    if(globe&&Math.abs(pinch.point[1])>70)move(pinch.x-last.x,pinch.y-last.y)
+    else [lon,lat]=centreFor(camera(),pinch.point,pinch.x,pinch.y)
+  }
+  host.addEventListener('pointerdown',e=>{
+    if(!onMap(e))return
+    if(e.pointerType==='touch'){
+      if(e.isPrimary)fingers.clear()
+      fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+      if(fingers.size===2&&middle)startPinch()
+      if(fingers.size>1)return
+    }else if(!e.isPrimary)return
+    pinch=null
+    if(e.target===canvas)canvas.setPointerCapture(e.pointerId)
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,distance:0}
+  })
+  host.addEventListener('pointermove',e=>{
+    if(!drag&&e.target===canvas&&e.pointerType!=='touch'&&!pinned){
       const f=hit(e)
       if(f){canvas.style.cursor='pointer';entry(f,false)}
       else hideEntry()
     }
-    if(!drag||!e.isPrimary)return
+    const finger=fingers.get(e.pointerId)
+    if(finger){finger.x=e.clientX;finger.y=e.clientY}
+    if(pinch&&finger)return movePinch()
+    if(drag?.id!==e.pointerId)return
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y
     drag.distance+=Math.hypot(dx,dy)
     drag.x=e.clientX;drag.y=e.clientY
-    if(drag.distance>4)move(dx,dy)
-  }
+    if(drag.distance>4){
+      if(!canvas.hasPointerCapture(e.pointerId))canvas.setPointerCapture(e.pointerId)
+      move(dx,dy)
+    }
+  })
   canvas.onpointerleave=()=>{if(!pinned)hideEntry()}
-  canvas.onpointercancel=()=>{drag=null}
-  canvas.onpointerup=e=>{
-    if(!drag||!e.isPrimary)return
-    if(drag.distance<=4){
+  function lift(e){
+    const pinched=pinch&&fingers.has(e.pointerId)
+    fingers.delete(e.pointerId)
+    if(pinched){
+      dragged=e.timeStamp
+      pinch=null
+      if(fingers.size>1)startPinch()
+      // The finger that stays goes on moving the map and never counts as a tap.
+      else for(const [id,{x,y}] of fingers)drag={id,x,y,distance:Infinity}
+      return
+    }
+    if(drag?.id!==e.pointerId)return
+    if(drag.distance>4)dragged=e.timeStamp
+    else if(e.type==='pointerup'&&e.target===canvas){
       const f=hit(e)
       if(f)focus(f)
       else hideEntry()
     }
     drag=null
   }
+  host.addEventListener('pointerup',lift)
+  host.addEventListener('pointercancel',lift)
+  // A drag or pinch that began on a marker does not open it.
+  host.addEventListener('click',e=>{if(e.timeStamp-dragged<400&&e.target.closest('.historyMarkers,#tripPin'))e.stopPropagation()},true)
+  // Safari would otherwise enlarge the whole page.
+  host.addEventListener('gesturestart',e=>{if(fingers.size)e.preventDefault()})
   get('leave').onclick=()=>el.close()
   el.onclose=()=>{
     if(el.classList.contains('immersive'))fullscreen(false)
