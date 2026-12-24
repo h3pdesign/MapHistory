@@ -1,0 +1,25 @@
+# Volubilis. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+g|9|-250|40|~|-||poly:-5.5561,34.0735 -5.5545,34.0737 -5.5532,34.0730 -5.5530,34.0712 -5.5545,34.0703 -5.5563,34.0706 -5.5567,34.0720
+g|9|41|285|~|-||poly:-5.5592,34.0735 -5.5575,34.0750 -5.5556,34.0758 -5.5538,34.0771 -5.5524,34.0772 -5.5515,34.0767 -5.5517,34.0748 -5.5517,34.0735 -5.5525,34.0720 -5.5530,34.0703 -5.5550,34.0700 -5.5575,34.0703 -5.5583,34.0712 -5.5586,34.0722
+g|9|286||~|-||poly:-5.5592,34.0735 -5.5575,34.0745 -5.5557,34.0741 -5.5550,34.0730 -5.5553,34.0712 -5.5563,34.0703 -5.5583,34.0712 -5.5586,34.0722
+h|0|||~|Oued Khoumane||basin:Oued Khoumane
+w|0|168||~|Wall of Marcus Aurelius|Mauer des Marc Aurel|line:-5.5592,34.0735 -5.5575,34.0750 -5.5556,34.0758 -5.5538,34.0771 -5.5524,34.0772 -5.5515,34.0767 -5.5517,34.0748 -5.5517,34.0735 -5.5525,34.0720 -5.5530,34.0703 -5.5550,34.0700 -5.5575,34.0703 -5.5583,34.0712 -5.5586,34.0722 -5.5592,34.0735
+x|0|168|||Tangier Gate|Tanger-Tor|l:-5.55165,34.07670
+r|0|41|||Decumanus maximus||road:Decumanus maximus
+r|1|41|||Cardo||road:Cardo
+r|3|41|||-||paths:pedestrian
+x|0|217|||Arch of Caracalla|Caracallabogen|osm:Arc de triomphe de Caracalla
+x|0|210||~|Basilica|Basilika|rect:-5.55463,34.07310,42,22,168
+t|0|218|||Capitolium|Kapitol|at:-5.55459,34.07281
+a|0|60|||Forum||at:-5.55493,34.07310
+t|1|-50|||Temple B (Saturn)|Tempel B (Saturn)|osm:Temple B
+m|1|60||~|Northern Baths|Nordthermen|l:-5.55440,34.07420
+b|0|80||~|Gordian Palace|Palast des Gordian|l:-5.55346,34.07592
+b|1|80||~|House of Venus|Haus der Venus|l:-5.55274,34.07486
+b|1|80||~|House of the Ephebe|Haus des Epheben|l:-5.55570,34.07435
+b|1|80||~|House of the Columns|Haus der Säulen|l:-5.55527,34.07462
+b|1|80||~|House of the Labours of Hercules|Haus der Taten des Herkules|l:-5.55450,34.07488
+b|2|80||~|House of Flavius Germanus|Haus des Flavius Germanus|l:-5.55438,34.07508
+b|2|80||?|House of Orpheus|Haus des Orpheus|l:-5.55480,34.07195
+z|9|41|||||poly:-5.5553,34.0716 -5.5541,34.0716 -5.5541,34.0737 -5.5553,34.0737

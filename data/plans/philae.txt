@@ -1,0 +1,19 @@
+# Philae. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# The temples stand on Agilkia since 1980; Philae itself, 300 metres to the south-east, is under water. The plan shows
+# them where they stand now, in their old arrangement. Outlines from OpenStreetMap.
+g|9|-690||~|-||at:32.88425,24.02540
+h|0|||~|Nile|Nil|lake:32.88300,24.02540
+t|0|-280|||Temple of Isis|Isis-Tempel|at:32.88410,24.02569
+x|1|-370||~|First pylon|Erster Pylon|rect:32.88401,24.02527,45,7,106
+t|1|-250|||Birth house and court|Geburtshaus und Hof|at:32.88391,24.02546
+x|2|-370|||Hall of Nectanebo I|Halle Nektanebos’ I.|at:32.88386,24.02441
+x|3|-370|||Vestibule of Nectanebo I|Vorhalle Nektanebos’ I.|at:32.88375,24.02444
+t|1|-210|||Temple of Arensnuphis|Arensnuphis-Tempel|at:32.88399,24.02463
+t|1|-170|||Temple of Hathor|Hathor-Tempel|at:32.88446,24.02547
+x|1|-10|||Western colonnade|Westliche Kolonnade|at:32.88372,24.02494
+x|2|-10|||Eastern colonnade|Östliche Kolonnade|at:32.88398,24.02489
+t|1|-13|||Temple of Augustus|Tempel des Augustus|at:32.88455,24.02622
+t|2|45|||Temple of Harendotes|Harendotes-Tempel|at:32.88400,24.02592
+t|0|105|||Trajan’s Kiosk|Trajanskiosk|at:32.88469,24.02513
+x|2|298||~|Gate of Diocletian|Tor des Diokletian|at:32.88432,24.02644

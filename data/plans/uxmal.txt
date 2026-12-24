@@ -1,0 +1,22 @@
+# Uxmal. scripts/plans.py describes the columns.
+g|9|600|||-||oval:-89.77130,20.36045,1000,640,8
+w|2|850||?|-||oval:-89.77130,20.36045,1000,640,8
+w|1|850||?|City wall|Stadtmauer|l:-89.7736,20.3633
+f|2|700|||North Group|Nordgruppe|at:-89.77141,20.36404
+t|0|600|899|~|Pyramid of the Magician, early temples|Pyramide des Zauberers, frühe Tempel|with:-89.76967,20.36085
+t|0|900|||Pyramid of the Magician|Pyramide des Zauberers|with:-89.76967,20.36085
+b|1|850|||Quadrangle of the Birds|Hof der Vögel|at:-89.77005,20.36064+at:-89.77004,20.36134
+b|0|906|||Nunnery Quadrangle|Nonnenviereck|at:-89.77028,20.36128,4000
+b|0|900|||House of the Governor|Gouverneurspalast|with:-89.77115,20.35873
+b|1|900|||House of the Turtles|Haus der Schildkröten|at:-89.77119,20.35951
+s|1|905|||Ball court|Ballspielplatz|at:-89.77094,20.36023
+t|0|650|||Great Pyramid|Große Pyramide|with:-89.77210,20.35822
+b|1|700|||House of the Doves|Taubenhaus|at:-89.77278,20.35857
+t|2|700|||South Temple|Südtempel|at:-89.77284,20.35764
+n|1|700|||Cemetery Group|Friedhofsgruppe|at:-89.77305,20.36106+at:-89.77332,20.36091
+x|2|895|||Platform of the Stelae|Stelenplattform|at:-89.77217,20.36203
+x|2|900|||Round building|Rundbau|at:-89.77339,20.35942
+x|3|900|||Jaguar throne|Jaguarthron|at:-89.77067,20.35851
+x|3|900|||Stone column (La Picota)|Steinsäule (La Picota)|at:-89.77077,20.35855
+t|1|680|||House of the Old Woman|Haus der Alten|at:-89.76975,20.35684
+z|9|700|||||poly:-89.7738,20.3600 -89.7715,20.3600 -89.7696,20.3592 -89.7705,20.3576 -89.7738,20.3576

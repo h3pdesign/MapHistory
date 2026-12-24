@@ -1,0 +1,16 @@
+# Kom Ombo. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Outlines from OpenStreetMap.
+g|9|-1450||?|-||poly:32.9270,24.4515 32.9282,24.4506 32.9298,24.4512 32.9302,24.4528 32.9285,24.4537 32.9272,24.4530
+h|0||||Nile|Nil|water:النيل
+t|0|-170|||Double temple of Sobek and Haroeris|Doppeltempel für Sobek und Haroëris|at:32.92877,24.45200
+t|1|-170|||Hypostyle halls and sanctuaries|Säulensäle und Sanktuare|at:32.92833,24.45209
+w|1|-10|||-||at:32.92888,24.45195
+a|2|20||~|Court of Tiberius|Hof des Tiberius|osm:Grande Cour
+t|2|90|||Chapel of Hathor|Hathor-Kapelle|at:32.92846,24.45162
+h|2|-170|||Well with stairs|Brunnen mit Treppen|at:32.92799,24.45238
+t|2|-140||~|Birth house|Geburtshaus|rect:32.92795,24.45200,26,18,136
+x|2|-55||~|Gate of Ptolemy XII|Tor Ptolemaios’ XII.|rect:32.92820,24.45150,14,10,44
+j|2|-170|||Shrine of Sobek|Sobek-Heiligtum|l:32.92860,24.45215
+j|2|-170|||Shrine of Haroeris|Haroëris-Heiligtum|l:32.92838,24.45236
+z|9|-10|||||poly:32.9277,24.4513 32.9290,24.4508 32.9298,24.4520 32.9283,24.4532 32.9275,24.4525

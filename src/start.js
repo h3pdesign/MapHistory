@@ -66,7 +66,7 @@ export function createStart(go){
       [battles.length,t('animated battles','animierte Schlachten')],[sheets,t('regional map sheets','regionale Kartenblätter')]
     ].map(([value,name])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')
     q('.sectionCards').innerHTML=sections().map(({id,name,kicker,lead,text,groups})=>`<section class="${id}">
-      <a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true"><img src="./start/${id}.webp" alt=""></a>
+      <a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true"><picture>${id==='history'?'<source media="(min-width:701px)" srcset="./start/history-wide.webp">':''}<img src="./start/${id}.webp" alt=""></picture></a>
       <div class="about">${kicker?`<div class="kicker">${kicker}</div>`:''}<h2><a href="${links[id]}">${name}${createElement(ArrowRight).outerHTML}</a></h2>${lead?`<p class="question">${lead}</p>`:''}<p>${text}</p>
       ${groups.map(([title,rows])=>`${title?`<h3>${title}</h3>`:''}<ul>${rows.map(([text,to])=>`<li><a href="${to.startsWith('#')?to:links[id]+to}">${text}</a></li>`).join('')}</ul>`).join('')}</div></section>`).join('')
     q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/MapHistory#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.</p>
