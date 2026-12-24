@@ -20,7 +20,7 @@ TywJutland 9.402 56.453 Jutland, Viborg~Jütland, Viborg
 TywStade 9.476 53.601 Stade
 TywRochelle -1.151 46.16 La Rochelle
 TywPeenemunde 13.772 54.137 Peenemünde, Usedom
-TywBarwalde 14.51 52.93 Bärwalde (Mieszkowice)
+TywBarwalde 14.493 52.787 Bärwalde (Mieszkowice)
 TywNeubrandenburg 13.261 53.557 Neubrandenburg
 TywWerben 11.967 52.867 Werben (Elbe)
 TywBreitenfeld 12.3333 51.4 Breitenfeld
