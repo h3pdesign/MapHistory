@@ -213,8 +213,8 @@ Yanshi|偃師 · early Shang|112.77,34.72|c|3
 Xinzheng|鄭韓故城 · Zheng and Han|113.73,34.40|c|3
 Daliang|大梁 · capital of Wei|114.33,34.79|c|3
 Lingshou|靈壽 · capital of Zhongshan|114.27,38.32|c|3
-Forbidden City|紫禁城 · from 1420 CE|116.397,39.917|b|3
-Temple of Heaven|天壇 · from 1420 CE|116.4107,39.8822|t|3
+Forbidden City|紫禁城 · from 1420 CE|116.3908,39.9158|b|3
+Temple of Heaven|天壇 · from 1420 CE|116.4066,39.8822|t|3
 Chengcun|城村 · Minyue|118.03,27.55|c|2'''
 regions='''Han Empire|漢|112.3,31.9|0
 Xiongnu|匈奴|107.5,43.2|0
@@ -450,7 +450,7 @@ for file in sorted(overture.glob('b_*.parquet')):
 # Whole ground plans: the Forbidden City, the Temple of Heaven and the temple of Confucius in Qufu.
 halls={'太和殿':'Hall of Supreme Harmony','中和殿':'Hall of Central Harmony','保和殿':'Hall of Preserving Harmony','乾清宫':'Palace of Heavenly Purity','坤宁宫':'Palace of Earthly Tranquility','养心殿':'Hall of Mental Cultivation','午门':'Meridian Gate','神武门':'Gate of Divine Might','东华门':'East Glorious Gate','西华门':'West Glorious Gate','太和门':'Gate of Supreme Harmony',
 '祈年殿':'Hall of Prayer for Good Harvests','皇穹宇':'Imperial Vault of Heaven','圜丘':'Circular Mound Altar','大成殿':'Hall of Great Perfection','奎文阁':'Kuiwen Pavilion','大成门':'Gate of Great Perfection'}
-for file,area,every in (('b_gugong',box(116.3912,39.9119,116.4026,39.9222),True),('b_gugong',box(116.403,39.873,116.418,39.888),False),('b_qufu',box(116.9835,35.5905,116.9878,35.5985),True)):
+for file,area,every in (('b_gugong',box(116.3857,39.9110,116.3962,39.9212),True),('b_gugong',box(116.398,39.873,116.415,39.8885),False),('b_qufu',box(116.9832,35.592,116.9858,35.5985),True)):
     for r in features(file):
         if not area.covers(r['shape']) or not (every or re.search('[殿门宇丘]$',r['name'])):continue
         if r['shape'].area*1e10<60:continue
