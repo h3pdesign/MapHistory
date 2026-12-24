@@ -1,0 +1,117 @@
+# Movements of peoples in the migration period, 375 to 569. scripts/campaigns.py describes the format.
+# Routes join places named by the sources in the README. The course between them is approximate, and
+# none of them shows how many people moved. Points without a name (-) only shape the line.
+# scripts/migrations.py gives the kingdoms the colours of these sides.
+side R | #b5261e | Romans | Römer
+side V | #1f5a99 | Visigoths | Westgoten
+side O | #0e7c7b | Ostrogoths | Ostgoten
+side H | #5a3a22 | Huns | Hunnen
+side N | #ad2a78 | Vandals and Alans | Vandalen und Alanen
+side S | #6a7b1e | Suebi | Sueben
+side B | #7b4fa6 | Burgundians | Burgunden
+side F | #2f7d32 | Franks and Alamanni | Franken und Alamannen
+side A | #c06a00 | Angles, Saxons and Jutes | Angeln, Sachsen und Jüten
+side C | #4f7f9f | Britons | Briten
+side L | #94701a | Lombards | Langobarden
+side W | #4a4f5c | Avars | Awaren
+side K | #5d6bc4 | Slavs, Bulgars and Kutrigurs | Slawen, Bulgaren und Kutriguren
+
+= huns | 375-395 | 32,45,5 | The Huns and the Danube 375–395 | Hunnen und Donau 375–395
+H a 375-376 | Huns drive west | Hunnen drängen nach Westen | c. 375–376 | um 375–376 | Volga 45.5,48.5; Don 40.6,47.5; - 38,48; Dnieper 34.8,47.9; - 31.5,47.6; Dniester 29.4,47
+V a 376-378 | Goths cross the Danube to Adrianople | Goten über die Donau nach Adrianopel | 376–378 | 376–378 | Dniester 28.9,47.4; - 27.9,45.9; Durostorum 27.26,44.12; Marcianopolis 27.58,43.22; Ad Salices 28.5,44.3; Marcianopolis 27.58,43.22; Cabyle 26.48,42.55; Adrianople 26.56,41.68
+V r 376 | Athanaric withdraws to the Carpathians | Athanarich weicht in die Karpaten aus | 376 | 376 | Dniester 28.9,47.4; Prut 27.6,46.6; - 26.6,45.6; Carpathians 25.4,45.5
+V a 378 | Goths before Constantinople | Goten vor Konstantinopel | 378 | 378 | Adrianople 26.56,41.68; Perinthus 27.96,40.97; Constantinople 28.94,41.02
+R a 378 | Valens | Valens | summer 378 | Sommer 378 | Antioch 36.16,36.2; Tarsus 34.9,36.92; Ancyra 32.86,39.94; Nicomedia 29.92,40.77; Constantinople 28.94,41.02; Adrianople 26.56,41.68
+H a 395 | Hun raid across the Caucasus | Hunnenzug über den Kaukasus | 395 | 395 | Don 40.6,47.5; - 43.5,44.6; Darial Pass 44.63,42.74; - 44,41; Armenia 41.5,39.7; Melitene 38.36,38.38; Cilicia 36.4,37.4; Antioch 36.16,36.2
+
+= alaric | 395-418 | 11,42.5,4.6 | The Visigoths 395–418 | Westgoten 395–418
+V a 395-397 | Alaric in Greece | Alarich in Griechenland | 395–397 | 395–397 | Lower Moesia 25.3,43.6; Constantinople 28.7,41.1; - 25.4,41; Thessalonica 22.95,40.64; Tempe 22.56,39.88; Thermopylae 22.54,38.8; Piraeus 23.64,37.94; Eleusis 23.54,38.04; Corinth 22.88,37.91; Argos 22.72,37.63; Sparta 22.43,37.08; Elis 21.6,37.75; Epirus 20.75,39.3
+V a 401-402 | First invasion of Italy | Erster Einfall in Italien | 401–402 | 401–402 | Epirus 20.75,39.3; - 19.8,42.3; Sirmium 19.61,44.97; Emona 14.51,46.05; Aquileia 13.37,45.77; Verona 10.99,45.44; Milan 9.19,45.46; Hasta 8.21,44.9; Pollentia 7.9,44.68
+R a 402 | Stilicho | Stilicho | early 402 | Anfang 402 | Raetia 9.53,46.85; Como 9.08,45.81; Milan 9.19,45.46; Hasta 8.21,44.9; Pollentia 7.9,44.68
+V a 408-410 | Alaric to Rome and Cosenza | Alarich nach Rom und Cosenza | 408–410 | 408–410 | Emona 14.51,46.05; Aquileia 13.37,45.77; Cremona 10.02,45.13; Bononia 11.34,44.49; Ariminum 12.57,44.06; Narnia 12.52,42.52; Rome 12.49,41.89; Capua 14.25,41.08; Nola 14.53,40.93; Rhegium 15.65,38.11; Consentia 16.25,39.3
+V a 411-414 | Athaulf leads the Goths to Gaul | Athaulf führt die Goten nach Gallien | 411–414 | 411–414 | Consentia 16.25,39.3; Rome 12.49,41.89; Pisa 10.4,43.72; Genoa 8.93,44.41; Mont Genèvre 6.72,44.93; Valence 4.89,44.93; Narbonne 3,43.18; Toulouse 1.44,43.6; Bordeaux -.58,44.84
+V a 415-417 | Goths in Spain | Goten in Spanien | 415–417 | 415–417 | Bordeaux -.58,44.84; Toulouse 1.44,43.6; Narbonne 3,43.18; Barcelona 2.18,41.38; Tarragona 1.25,41.12; Valencia -.38,39.47; Cartagena -.98,37.6; Cádiz -6.29,36.53
+V a 418 | Settlement in Aquitaine | Ansiedlung in Aquitanien | 418 | 418 | Cádiz -6.29,36.53; Seville -5.99,37.39; Toledo -4.02,39.86; Saragossa -.88,41.65; Toulouse 1.44,43.6
+
+= rhine | 405-443 | 3,45.5,4.6 | Across the Rhine 405–443 | Über den Rhein 405–443
+O a 405-406 | Radagaisus | Radagaisus | 405–406 | 405–406 | Pannonia 18.3,47.6; Emona 14.51,46.05; Aquileia 13.37,45.77; Verona 10.99,45.44; Bononia 11.34,44.49; Florence 11.26,43.77; Faesulae 11.29,43.81
+N a 406-409 | Vandals and Alans through Gaul | Vandalen und Alanen durch Gallien | 406–409 | 406–409 | Middle Danube 18.5,48.3; - 12.3,49.3; Mainz 8.27,50; Trier 6.64,49.75; Reims 4.03,49.25; Amiens 2.3,49.89; Paris 2.35,48.85; Orléans 1.91,47.9; Bordeaux -.58,44.84; Pyrenees -1.32,43.02
+S a 406-409 | Suebi through Gaul | Sueben durch Gallien | 406–409 | 406–409 | Middle Danube 17,48.6; - 12.3,49.3; Mainz 8.27,50; Trier 6.64,49.75; Reims 4.03,49.25; Amiens 2.3,49.89; Paris 2.35,48.85; Orléans 1.91,47.9; Bordeaux -.58,44.84; Pyrenees -1.32,43.02
+S a 409-411 | Suebi to Gallaecia | Sueben nach Gallaecia | 409–411 | 409–411 | Pyrenees -1.32,43.02; Burgos -3.7,42.34; Astorga -6.06,42.46; Braga -8.43,41.55
+N a 409-411 | Vandals and Alans across Spain | Vandalen und Alanen durch Spanien | 409–411 | 409–411 | Pyrenees -1.32,43.02; Burgos -3.7,42.34; Mérida -6.34,38.92; Seville -5.99,37.39
+N a 419-422 | Asding Vandals move south | Hasdingen ziehen nach Süden | 419–422 | 419–422 | Gallaecia -7.4,42.3; Mérida -6.34,38.92; Seville -5.99,37.39
+B a 406-413 | Burgundians to Worms | Burgunden nach Worms | c. 406–413 | um 406–413 | Main 10.2,49.8; Mainz 8.27,50; Worms 8.36,49.63
+B a 443 | Survivors settled in Sapaudia | Überlebende kommen in die Sapaudia | 443 | 443 | Worms 8.36,49.63; Strasbourg 7.75,48.58; Basel 7.59,47.56; Geneva 6.14,46.2
+
+= vandals | 425-468 | 7,38.5,4.9 | The Vandals at sea 425–468 | Vandalen zur See 425–468
+N s 425 | Raid on the Balearics | Raubzug zu den Balearen | c. 425 | um 425 | Cartagena -.98,37.6; - .8,38.4; Mallorca 2.65,39.4
+N a 428-429 | March to the straits | Zug zur Meerenge | 428–429 | 428–429 | Seville -5.99,37.39; Julia Traducta -5.6,36.02
+N s 429 | Crossing to Africa | Überfahrt nach Afrika | May 429 | Mai 429 | Julia Traducta -5.6,36.02; Tingi -5.8,35.8
+N a 429-439 | Geiseric to Carthage | Geiserich nach Karthago | 429–439 | 429–439 | Tingi -5.8,35.8; - -4,34.6; Altava -1.2,34.9; - 2.3,36.1; Cirta 6.61,36.37; Hippo Regius 7.75,36.88; Carthage 10.32,36.85
+N s 440 | Attack on Sicily | Angriff auf Sizilien | 440 | 440 | Carthage 10.32,36.85; - 11.3,37.5; Lilybaeum 12.44,37.8; - 12.6,38.3; Palermo 13.36,38.12
+N s 455 | Geiseric sacks Rome | Geiserich plündert Rom | June 455 | Juni 455 | Carthage 10.32,36.85; - 10.9,38; - 11.2,40.2; Portus 12.24,41.77
+N s 455-460 | Corsica, Sardinia and the Balearics | Korsika, Sardinien und Balearen | after 455 | nach 455 | Carthage 10.32,36.85; Cagliari 9.11,39.21; - 10.1,40.4; Aleria 9.6,42.1
+R s 468 | Basiliscus against Carthage | Basiliskos gegen Karthago | 468 | 468 | Constantinople 28.98,41; - 26.2,40; - 24.2,37.4; - 22.6,36.2; - 18,36.6; Syracuse 15.4,37; - 13.2,36.7; Cape Bon 11.1,37.12
+
+= attila | 441-454 | 15,46,4.6 | Attila 441–454 | Attila 441–454
+H a 441-443 | Huns into the Balkans | Hunnen auf dem Balkan | 441–443 | 441–443 | Tisza 20.4,46.4; Margus 21.05,44.72; Viminacium 21.23,44.74; Naissus 21.9,43.32; Serdica 23.32,42.7; Philippopolis 24.75,42.15; Arcadiopolis 27.36,41.4; Chersonesus 26.8,40.5
+H a 447 | Second Balkan campaign | Zweiter Balkanfeldzug | 447 | 447 | - 24.4,44.4; Utus 24.7,43.6; Marcianopolis 27.58,43.22; - 27.6,42.3; Constantinople 28.7,41.1
+H a 447 | Towards Thermopylae | Richtung Thermopylen | 447 | 447 | Naissus 21.9,43.32; Vardar 21.8,41.6; Thessalonica 22.7,40.7; Larissa 22.42,39.64; Thermopylae 22.54,38.8
+R a 449 | Embassy of Priscus | Gesandtschaft des Priskos | 449 | 449 | Constantinople 28.98,41.01; Adrianople 26.56,41.68; Philippopolis 24.75,42.15; Serdica 23.32,42.7; Naissus 21.9,43.32; Margus 21.05,44.72; Attila’s residence 20.4,46.4
+H a 451 | Attila in Gaul | Attila in Gallien | spring 451 | Frühjahr 451 | Tisza 20.4,46.4; Vindobona 16.37,48.21; Regensburg 12.1,49.02; Mainz 8.27,50; Metz 6.18,49.12; Reims 4.03,49.25; Paris 2.6,48.75; Orléans 1.91,47.9
+R a 451 | Aetius | Aetius | 451 | 451 | Arles 4.63,43.68; Lyon 4.83,45.76; Clermont 3.09,45.78; Orléans 1.91,47.9; Troyes 4.08,48.3
+V a 451 | Theoderic I | Theoderich I. | 451 | 451 | Toulouse 1.44,43.6; Limoges 1.26,45.83; Orléans 1.91,47.9; Troyes 4.08,48.3
+H r 451 | Attila withdraws | Attila zieht ab | summer 451 | Sommer 451 | Orléans 1.91,47.9; Troyes 4.08,48.3; Metz 6.18,49.12; Mainz 8.27,50; Regensburg 12.1,49.02
+H a 452 | Attila in Italy | Attila in Italien | 452 | 452 | Tisza 20.4,46.4; Emona 14.51,46.05; Aquileia 13.37,45.77; Vicenza 11.55,45.55; Verona 10.99,45.44; Milan 9.19,45.46; Pavia 9.16,45.19; Lake Garda 10.69,45.44
+
+= britain | 441-568 | -1,52.3,8 | Angles, Saxons and Jutes 441–568 | Angeln, Sachsen und Jüten 441–568
+A s | Jutes to Kent | Jüten nach Kent | from the mid-5th century | ab Mitte des 5. Jahrhunderts | Jutland 8.3,55.6; - 6.5,54.6; - 4,53; - 2.6,51.7; Thanet 1.42,51.33
+A s | Saxons to the Thames | Sachsen zur Themse | from the mid-5th century | ab Mitte des 5. Jahrhunderts | Elbe mouth 8.6,53.9; - 6.5,53.9; - 3.6,52.7; - 1.8,51.7; Thames .6,51.5
+A s | Angles to East Anglia and the Humber | Angeln nach Ostanglien und zum Humber | from the mid-5th century | ab Mitte des 5. Jahrhunderts | Angeln 8.8,54.7; - 7,54.7; - 4,54; - 1.8,53.7; Humber .1,53.6
+A s 477-491 | Ælle to Sussex | Ælle nach Sussex | 477, by tradition | 477, der Überlieferung nach | Elbe mouth 8.6,53.9; - 6.5,53.9; - 3.6,52.7; - 2,51.3; - 1,50.75; - 0,50.55; Selsey -.79,50.72
+A s 495-530 | Cerdic and Cynric to Wessex | Cerdic und Cynric nach Wessex | 495, by tradition | 495, der Überlieferung nach | - -.5,50.55; Solent -1.3,50.78; Southampton Water -1.38,50.88
+A a 508-552 | Up the Avon to Old Sarum | Den Avon hinauf nach Old Sarum | 508–552 | 508–552 | Southampton Water -1.38,50.88; Charford -1.73,50.97; Old Sarum -1.8,51.09
+A s 547 | Ida to Bamburgh | Ida nach Bamburgh | 547, by tradition | 547, der Überlieferung nach | Humber .1,53.6; - .1,54.3; - -1.2,55.2; Bamburgh -1.71,55.61
+C s | Britons to Brittany | Briten in die Bretagne | 5th–6th century | 5.–6. Jahrhundert | Exeter -3.4,50.6; - -3.7,49.8; Brittany -3.6,48.75
+
+= ostrogoths | 473-493 | 18.5,43.5,7 | Theoderic to Italy 473–493 | Theoderich nach Italien 473–493
+O a 473-476 | From Pannonia to Moesia | Von Pannonien nach Moesien | c. 473–476 | um 473–476 | Lake Balaton 17.8,46.7; Sirmium 19.61,44.97; Naissus 21.9,43.32; Stobi 21.97,41.55; Edessa 22.04,40.8; Pella 22.52,40.76; - 24.5,41.6; Novae 25.39,43.61
+O a 478-479 | Across Macedonia to Dyrrhachium | Durch Makedonien nach Dyrrhachium | 478–479 | 478–479 | Novae 25.39,43.61; Philippopolis 24.75,42.15; Stobi 21.97,41.55; Thessalonica 22.8,40.7; Heraclea 21.34,41.01; Lychnidus 20.8,41.11; Dyrrhachium 19.45,41.31
+O a 488-489 | March to Italy | Zug nach Italien | autumn 488–August 489 | Herbst 488–August 489 | Novae 25.39,43.61; Viminacium 21.23,44.74; Singidunum 20.45,44.82; Sirmium 19.61,44.97; Siscia 16.37,45.48; Emona 14.51,46.05; Isonzo 13.5,45.9
+O a 489-493 | War against Odoacer | Krieg gegen Odoaker | 489–493 | 489–493 | Isonzo 13.5,45.9; Verona 10.99,45.44; Milan 9.19,45.46; Pavia 9.16,45.19; Adda 9.7,45.3; - 11.2,44.7; Ravenna 12.2,44.42
+R a 487 | Odoacer destroys the Rugian kingdom | Odoaker zerstört das Rugierreich | 487 | 487 | Ravenna 12.2,44.42; Aquileia 13.37,45.77; Virunum 14.36,46.7; Lauriacum 14.48,48.21; Favianis 15.58,48.39
+
+= franks | 481-534 | 4,47.5,7 | Clovis and his sons 481–534 | Chlodwig und seine Söhne 481–534
+F a 486 | Clovis against Syagrius | Chlodwig gegen Syagrius | 486 | 486 | Tournai 3.39,50.61; Cambrai 3.24,50.18; Soissons 3.32,49.38
+F a 496 | Against the Alamanni | Gegen die Alamannen | c. 496 | um 496 | Reims 4.03,49.25; Metz 6.18,49.12; Trier 6.64,49.75; Zülpich 6.65,50.69
+F a 500 | Against Gundobad | Gegen Gundobad | c. 500 | um 500 | Reims 4.03,49.25; Troyes 4.08,48.3; Dijon 5.04,47.32; Lyon 4.83,45.76; Avignon 4.81,43.95
+F a 507-508 | Vouillé and Aquitaine | Vouillé und Aquitanien | 507–508 | 507–508 | Paris 2.35,48.85; Orléans 1.91,47.9; Tours .69,47.39; Vouillé .17,46.64; Bordeaux -.58,44.84; Toulouse 1.44,43.6; Angoulême .16,45.65; Tours .69,47.39; Paris 2.35,48.85
+V r 507 | Visigoths fall back to Spain | Westgoten weichen nach Spanien | after 507 | nach 507 | Vouillé .17,46.64; Toulouse 1.44,43.6; Narbonne 3,43.18; Barcelona 2.18,41.38
+O a 508 | Ostrogoths relieve Arles | Ostgoten entsetzen Arles | 508 | 508 | Ravenna 12.2,44.42; Pavia 9.16,45.19; Genoa 8.93,44.41; Nice 7.27,43.7; Arles 4.63,43.68
+F a 529-531 | Conquest of Thuringia | Eroberung Thüringens | c. 531 | um 531 | Metz 6.18,49.12; Mainz 8.27,50; Fulda 9.68,50.55; Unstrut 11.5,51.25
+F a 532-534 | Conquest of Burgundy | Eroberung Burgunds | 532–534 | 532–534 | Orléans 1.91,47.9; Autun 4.3,46.95; Lyon 4.83,45.76; Vienne 4.87,45.52
+
+= gothicwar | 535-554 | 13,42.4,10 | The Gothic War 535–554 | Der Gotenkrieg 535–554
+R s 535 | Belisarius takes Sicily | Belisar nimmt Sizilien | 535 | 535 | Constantinople 28.98,41; - 26.2,40; - 24.2,37.4; - 22.6,36.2; - 18.5,36.8; Catania 15.1,37.5; Syracuse 15.29,37.06; - 14.6,36.5; - 12.3,37.3; Palermo 13.36,38.12
+R a 536 | Belisarius to Rome | Belisar nach Rom | June–December 536 | Juni–Dezember 536 | Messina 15.55,38.19; Rhegium 15.65,38.11; - 16.1,39.4; - 15.3,40.2; Naples 14.25,40.85; Cumae 14.05,40.85; Rome 12.49,41.89
+O a 537-538 | Witigis besieges Rome | Witigis belagert Rom | 537–538 | 537–538 | Ravenna 12.2,44.42; - 12.9,43.6; - 12.6,42.7; Rome 12.49,41.89
+R a 538-540 | Belisarius to Ravenna | Belisar nach Ravenna | 538–540 | 538–540 | Rome 12.49,41.89; Firmum 13.72,43.16; Auximum 13.48,43.49; Ariminum 12.57,44.06; Ravenna 12.2,44.42
+F a 539 | Theudebert crosses the Po | Theudebert überquert den Po | 539 | 539 | Vienne 4.87,45.52; Mont Genèvre 6.72,44.93; Turin 7.69,45.07; Pavia 9.16,45.19; Dertona 8.86,44.9
+O a 541-543 | Totila wins back the south | Totila gewinnt den Süden zurück | 541–543 | 541–543 | Pavia 9.16,45.19; Verona 10.99,45.44; Faventia 11.88,44.29; Mugello 11.4,43.97; - 12.2,43; Beneventum 14.78,41.13; Naples 14.25,40.85
+O a 550 | Totila crosses to Sicily | Totila setzt nach Sizilien über | 550 | 550 | Rome 12.49,41.89; Centumcellae 11.8,42.09; Rome 12.49,41.89; - 14.2,41.1; - 15.9,39.6; Rhegium 15.65,38.11; Messina 15.55,38.19; Syracuse 15.29,37.06
+R a 552 | Narses to Taginae and Rome | Narses nach Taginae und Rom | 552 | 552 | Salona 16.48,43.54; Senia 14.9,44.99; Aquileia 13.37,45.77; - 12.4,45.3; Ravenna 12.2,44.42; Ariminum 12.57,44.06; Taginae 12.78,43.24; Rome 12.49,41.89
+O a 552 | Teia’s last march | Tejas letzter Zug | July–autumn 552 | Juli–Herbst 552 | Pavia 9.16,45.19; - 11.2,44.5; - 13.6,43; - 14.7,42; Nuceria 14.63,40.75; Mons Lactarius 14.53,40.7
+F a 553-554 | Butilin and Leuthari | Butilin und Leuthari | 553–554 | 553–554 | - 10.5,46.4; Verona 10.99,45.44; Parma 10.33,44.8; - 12.6,43.4; Samnium 14.4,41.7; Rhegium 15.9,38.4; Capua 14.22,41.11
+
+= balkans | 540-559 | 24,43,8 | Raids across the Danube 540–559 | Einfälle über die Donau 540–559
+K a 540 | Bulgars to the Long Wall and Greece | Bulgaren zur Langen Mauer und nach Griechenland | 540 | 540 | - 28,45.3; Lower Moesia 26.6,43.6; Adrianople 26.56,41.68; Long Wall 27.95,41.3; - 25.5,41; Thessalonica 22.95,40.64; Thessaly 22.42,39.64; Isthmus 23,37.95
+K a 548 | Slavs to Dyrrhachium | Slawen nach Dyrrhachium | 548 | 548 | - 23.6,44.4; Naissus 21.9,43.32; Scupi 21.39,42.02; Dyrrhachium 19.45,41.31
+K a 549 | Slavs take Topirus | Slawen nehmen Topirus | 549 | 549 | - 26.4,44.3; - 25.6,42.7; Hebrus 25.9,41.9; Topirus 24.8,41.03
+K a 559 | Zabergan before Constantinople | Zabergan vor Konstantinopel | 559 | 559 | - 33,47; - 29.5,45.8; Lower Danube 28,45; Marcianopolis 27.58,43.22; - 27.3,42; Melantias 28.6,41.03
+K a 559 | Kutrigurs to Thermopylae | Kutriguren zu den Thermopylen | 559 | 559 | Marcianopolis 27.58,43.22; Philippopolis 24.75,42.15; Thessalonica 22.95,40.64; Larissa 22.42,39.64; Thermopylae 22.54,38.8
+
+= lombards | 489-569 | 18,47,6 | Lombards and Avars 489–569 | Langobarden und Awaren 489–569
+L a 489 | From the Elbe to the Danube | Von der Elbe an die Donau | until 489 | bis 489 | Lower Elbe 10.8,53.2; - 12,51.9; Bohemia 14.4,50.1; Rugiland 15.8,48.6
+L a 508-546 | Into the plains of the Danube | In die Ebenen der Donau | c. 508–546 | um 508–546 | Rugiland 15.8,48.6; - 17,48.2; Szólád 17.84,46.79
+L a 568-569 | Alboin to Italy | Alboin nach Italien | 568–569 | 568–569 | Szólád 17.84,46.79; Poetovio 15.87,46.42; Emona 14.51,46.05; Cividale 13.43,46.09; Vicenza 11.55,45.55; Verona 10.99,45.44; Milan 9.19,45.46; Pavia 9.16,45.19
+W a 558-568 | Avars to the Carpathian Basin | Awaren ins Karpatenbecken | 558–568 | 558–568 | - 48,46.5; North Caucasus 43,45; Don 39.6,47.3; Dnieper 33,47.5; Lower Danube 28.4,45.3; Iron Gates 22.6,44.6; Sirmium 19.61,44.97; Tisza 19.9,46.6
