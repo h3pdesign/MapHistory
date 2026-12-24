@@ -7,6 +7,7 @@ import {language} from './i18n.js'
 //   kingdomMap(draw,'denmark')
 // reads map.json, detail.json (close views) and monuments.json (closer still) from public/denmark and the
 // campaigns of the same name. scripts/denmark.py builds the files and describes them.
+// A second map of one country names the folder with the files of its close views, kingdomMap(draw,'shogun','japan').
 const ink={border:'#5d4034',edge:'#a02a1f',text:'#33211a',state:'#6b2f20',halo:'#fbf5e4',water:'#5b93ad',wall:'#5a2d1c',site:'#7a3f8c'}
 const marks=['#7a5a33','#3f3a36','#6d6152','#a02a1f','#8f2a1e','#4a5a2c','#4a4a55','#2f5f7a','#2f5f7a','#7a3f8c']
 // Screen pixels per degree from which each class of town and site appears.
@@ -38,7 +39,7 @@ export function monument({kinds,cells,names},id,i){
   return (cell.places??=[])[i]??=names.find(m=>m.kind===cell.kind&&Math.abs(m.points[0]-lon)<2e-4&&Math.abs(m.points[1]-lat)<2e-4)
     ||{names:[kind[3],kind[4]],points:[lon,lat],record:record(kind,lon,lat)}
 }
-export function kingdomMap(draw,folder){
+export function kingdomMap(draw,folder,close=folder){
   const at=[0,0,0],spot=new Float32Array(3),campaigns=campaignMap(draw,folder,1)
   let map,detail,monuments,loading,chosen,state,note
   const wanted=new Set()
@@ -69,7 +70,7 @@ export function kingdomMap(draw,folder){
   function refine(file,use){
     if(wanted.has(file))return
     wanted.add(file)
-    read(folder+'/'+file).then(data=>{use(data);draw()}).catch(()=>wanted.delete(file))
+    read(close+'/'+file).then(data=>{use(data);draw()}).catch(()=>wanted.delete(file))
   }
   function pick(years=[-1e5,1e4]){
     if(years.join()!==chosen){chosen=years.join();state=territory(map.rows,years,map.stages);explain()}

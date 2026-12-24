@@ -1,0 +1,170 @@
+# Wars and journeys of the time of the shoguns, 1180 to 1869. Format in scripts/campaigns.py.
+# Months are those of the Western calendar, before 1582 the Julian one. The Japanese year began up to seven weeks later.
+# Routes join documented stops. Their course in between is approximate, above all at sea.
+title | Wars and journeys | Kriege und Reisen
+side G | #c0392b | Minamoto and Kamakura | Minamoto und Kamakura
+side H | #7b3f8c | Taira | Taira
+side C | #b8860b | Emperor and court | Kaiser und Hof
+side A | #1f7a6d | Ashikaga and their constables | Ashikaga und ihre Militärgouverneure
+side K | #8c1c13 | Takeda | Takeda
+side U | #2f6db0 | Uesugi | Uesugi
+side I | #8e5572 | Imagawa | Imagawa
+side O | #c8641b | Oda Nobunaga | Oda Nobunaga
+side N | #4d5a66 | Akechi, Shibata and other rivals | Akechi, Shibata und andere Gegner
+side T | #a67c00 | Toyotomi Hideyoshi and his house | Toyotomi Hideyoshi und sein Haus
+side E | #4a7a3a | Tokugawa | Tokugawa
+side W | #34508f | Western army of 1600 | Westarmee von 1600
+side S | #0f766e | Shimazu of Satsuma | Shimazu von Satsuma
+side R | #6b4a2f | Rebels of Shimabara and Amakusa | Aufständische von Shimabara und Amakusa
+side M | #b3264f | Emperor Meiji, Satsuma and Chōshū | Kaiser Meiji, Satsuma und Chōshū
+side J | #7a5a86 | Embassies and travellers | Gesandtschaften und Reisende
+side P | #1d4f9e | Western powers | Westliche Mächte
+
+= genpei | 1180-1185 | 135.5,35,16 | 1180–85 Genpei War | 1180–85 Genpei-Krieg
+G s 1180 | Minamoto no Yoritomo | Minamoto no Yoritomo | September 1180 | September 1180 | Manazuru 139.16,35.14; Sunosaki 139.77,34.97
+G a 1180 | Minamoto no Yoritomo | Minamoto no Yoritomo | October–November 1180 | Oktober–November 1180 | Awa 139.86,34.99; Kazusa 140.08,35.51; Ichikawa 139.91,35.74; Kamakura 139.55,35.32; Hakone 139.02,35.19; Fujigawa 138.66,35.14
+H a 1180 | Taira no Koremori | Taira no Koremori | October–November 1180 | Oktober–November 1180 | Fukuhara 135.16,34.69; Kyoto 135.76,35.01; Nagoya 136.9,35.17; Sunpu 138.385,34.975; Fujigawa 138.66,35.14
+H r 1180 | Taira no Koremori | Taira no Koremori | November 1180 | November 1180 | Fujigawa 138.66,35.14; Sunpu 138.385,34.975; Nagoya 136.9,35.17; Kyoto 135.76,35.01
+G a 1181-1183 | Minamoto no Yoshinaka | Minamoto no Yoshinaka | 1181–August 1183 | 1181–August 1183 | Kiso 137.66,35.84; Yokotagawara 138.143,36.559; Echigo 138.25,37.17; Toyama 137.21,36.69; Kurikara 136.821,36.662; Shinohara 136.36,36.356; Echizen 136.19,35.89; Mount Hiei 135.84,35.07; Kyoto 135.76,35.01
+H r 1183 | Flight of the Taira | Flucht der Taira | August 1183 | August 1183 | Kyoto 135.76,35.01; Fukuhara 135.16,34.69
+H s 1183 | Flight of the Taira | Flucht der Taira | August–autumn 1183 | August–Herbst 1183 | Fukuhara 135.16,34.69; Yashima 134.12,34.346; Dan-no-ura 130.957,33.965; Hakata 130.4,33.6
+G a 1184 | Minamoto no Noriyori | Minamoto no Noriyori | January–March 1184 | Januar–März 1184 | Kamakura 139.55,35.32; Sunpu 138.385,34.975; Nagoya 136.9,35.17; Seta 135.905,34.973; Kyoto 135.76,35.01; Ikuta 135.19,34.695
+G a 1184 | Minamoto no Yoshitsune | Minamoto no Yoshitsune | February–March 1184 | Februar–März 1184 | Nagoya 136.9,35.17; Iga 136.13,34.77; Uji 135.809,34.89; Kyoto 135.76,35.01; Mikusayama 135.022,34.947; Ichi-no-Tani 135.105,34.64
+G a 1184-1185 | Minamoto no Noriyori | Minamoto no Noriyori | September 1184–spring 1185 | September 1184–Frühjahr 1185 | Kyoto 135.76,35.01; Himeji 134.69,34.84; Aki 132.45,34.4; Suō 131.56,34.03; Bungo 131.61,33.24
+G s 1185 | Minamoto no Yoshitsune | Minamoto no Yoshitsune | March 1185 | März 1185 | Watanabe 135.45,34.67; Katsuura 134.61,33.97
+G s 1185 | Minamoto no Yoshitsune | Minamoto no Yoshitsune | March–April 1185 | März–April 1185 | Yashima 134.12,34.346; Suō 131.56,34.03; Dan-no-ura 130.957,33.965
+H s 1185 | Last fleet of the Taira | Letzte Flotte der Taira | March–April 1185 | März–April 1185 | Yashima 134.12,34.346; Itsukushima 132.3,34.25; Dan-no-ura 130.957,33.965
+
+= oshu1189 | 1189 | 140.2,37.6,17 | 1189 Fall of Hiraizumi | 1189 Fall von Hiraizumi
+G a | Minamoto no Yoritomo | Minamoto no Yoritomo | August–October 1189 | August–Oktober 1189 | Kamakura 139.55,35.32; Oyama 139.8,36.31; Shirakawa 140.21,37.13; Atsukashiyama 140.55,37.885; Taga 140.988,38.307; Hiraizumi 141.11,38.99; Kuriyagawa 141.13,39.72
+G a | Coastal column | Küstenabteilung | August–September 1189 | August–September 1189 | Kamakura 139.55,35.32; Hitachi 140.47,36.37; Iwaki 140.89,37.05; Natori 140.89,38.17; Taga 140.988,38.307
+G a | Northern column | Nordabteilung | August–September 1189 | August–September 1189 | Kōzuke 139.05,36.39; Echigo 138.25,37.17; Nezugaseki 139.545,38.56; Shōnai 139.83,38.75
+
+= jokyu1221 | 1221 | 136.8,35.6,19 | 1221 Jōkyū War | 1221 Jōkyū-Krieg
+G a | Hōjō Yasutoki and Tokifusa | Hōjō Yasutoki und Tokifusa | June–July 1221 | Juni–Juli 1221 | Kamakura 139.55,35.32; Sunpu 138.385,34.975; Hashimoto 137.55,34.69; Nagoya 136.9,35.17; Sunomata 136.69,35.36; Seta 135.905,34.973; Uji 135.809,34.89; Kyoto 135.76,35.01
+G a | Takeda and Ogasawara | Takeda und Ogasawara | June–July 1221 | Juni–Juli 1221 | Kai 138.57,35.66; Suwa 138.11,36.04; Ōidado 137.03,35.44; Sunomata 136.69,35.36; Seta 135.905,34.973; Kyoto 135.76,35.01
+G a | Hōjō Tomotoki | Hōjō Tomotoki | June–July 1221 | Juni–Juli 1221 | Echigo 138.25,37.17; Toyama 137.21,36.69; Tonami 136.96,36.65; Kanazawa 136.66,36.565; Echizen 136.19,35.89; Kyoto 135.76,35.01
+C j | Exile of Go-Toba | Verbannung Go-Tobas | July–August 1221 | Juli–August 1221 | Kyoto 135.76,35.01; Himeji 134.69,34.84; Izumo 133.3,35.57; Oki 133.1,36.1
+
++ mongols/japan
+
+= kenmu | 1331-1338 | 134.5,35,13 | 1331–38 Go-Daigo and Takauji | 1331–38 Go-Daigo und Takauji
+C j 1332-1333 | Go-Daigo in exile and back | Go-Daigos Verbannung und Rückkehr | April 1332–July 1333 | April 1332–Juli 1333 | Kyoto 135.76,35.01; Himeji 134.69,34.84; Mimasaka 134.0,35.06; Izumo 133.3,35.57; Oki 133.1,36.1; Senjōsan 133.584,35.424; Himeji 134.69,34.84; Kyoto 135.76,35.01
+A a 1333 | Ashikaga Takauji changes sides | Ashikaga Takauji wechselt die Seite | April–June 1333 | April–Juni 1333 | Kamakura 139.55,35.32; Sunpu 138.385,34.975; Nagoya 136.9,35.17; Kyoto 135.76,35.01; Shinomura 135.545,35.015; Kyoto 135.76,35.01
+C a 1333 | Nitta Yoshisada | Nitta Yoshisada | June–July 1333 | Juni–Juli 1333 | Ikushina 139.29,36.29; Kotesashi 139.423,35.797; Kumegawa 139.467,35.773; Bubaigawara 139.469,35.668; Inamuragasaki 139.525,35.302; Kamakura 139.55,35.32
+A a 1335-1336 | Ashikaga Takauji | Ashikaga Takauji | August 1335–February 1336 | August 1335–Februar 1336 | Kyoto 135.76,35.01; Yahagi 137.14,34.93; Sunpu 138.385,34.975; Kamakura 139.55,35.32; Takenoshita 138.96,35.35; Nagoya 136.9,35.17; Seta 135.905,34.973; Uji 135.809,34.89; Kyoto 135.76,35.01
+C a 1335-1336 | Kitabatake Akiie | Kitabatake Akiie | January–February 1336 | Januar–Februar 1336 | Taga 140.988,38.307; Shirakawa 140.21,37.13; Kamakura 139.55,35.32; Nagoya 136.9,35.17; Ōtsu 135.86,35.01; Kyoto 135.76,35.01
+A s 1336 | Ashikaga Takauji flees west | Ashikaga Takauji flieht nach Westen | March 1336 | März 1336 | Hyōgo 135.17,34.67; Tomo 133.38,34.37; Shimonoseki 130.94,33.96; Hakata 130.4,33.6
+A s 1336 | Ashikaga Takauji returns | Ashikaga Takauji kehrt zurück | May–July 1336 | Mai–Juli 1336 | Hakata 130.4,33.6; Shimonoseki 130.94,33.96; Tomo 133.38,34.37; Hyōgo 135.17,34.67
+A a 1336 | Ashikaga Takauji | Ashikaga Takauji | July 1336 | Juli 1336 | Minatogawa 135.166,34.68; Yamazaki 135.691,34.907; Kyoto 135.76,35.01
+C j 1337 | Go-Daigo to Yoshino | Go-Daigo nach Yoshino | January 1337 | Januar 1337 | Kyoto 135.76,35.01; Nara 135.83,34.685; Yoshino 135.858,34.366
+
+= onin | 1467-1477 | 134.8,35,17 | 1467–77 Ōnin War | 1467–77 Ōnin-Krieg
+A a 1467 | Ōuchi Masahiro for the West | Ōuchi Masahiro für den Westen | summer–autumn 1467 | Sommer–Herbst 1467 | Yamaguchi 131.47,34.18; Aki 132.45,34.4; Himeji 134.69,34.84; Hyōgo 135.17,34.67; Kyoto 135.76,35.01
+A r 1477 | Ōuchi Masahiro goes home | Ōuchi Masahiro zieht heim | December 1477 | Dezember 1477 | Kyoto 135.76,35.01; Sakai 135.47,34.58; Tomo 133.38,34.37; Yamaguchi 131.47,34.18
+A a 1471 | Asakura Takakage takes Echizen | Asakura Takakage nimmt Echizen | 1471 | 1471 | Kyoto 135.76,35.01; Tsuruga 136.07,35.65; Echizen 136.19,35.89; Ichijōdani 136.296,36
+
+= kawanakajima | 1553-1573 | 138.3,36,24 | 1553–73 Shingen and Kenshin | 1553–73 Shingen und Kenshin
+U a 1560-1561 | Kenshin to Odawara | Kenshin nach Odawara | autumn 1560–spring 1561 | Herbst 1560–Frühjahr 1561 | Kasugayama 138.21,37.147; Mikuni Pass 138.82,36.77; Numata 139.05,36.65; Maebashi 139.07,36.39; Matsuyama 139.42,36.04; Odawara 139.155,35.25; Kamakura 139.55,35.32
+U a 1561 | Kenshin | Kenshin | September–October 1561 | September–Oktober 1561 | Kasugayama 138.21,37.147; Zenkōji 138.19,36.66; Mount Saijo 138.18,36.555; Kawanakajima 138.186,36.59
+K a 1561 | Shingen | Shingen | September–October 1561 | September–Oktober 1561 | Kōfu 138.57,35.68; Suwa 138.11,36.04; Unno 138.31,36.37; Kaizu 138.196,36.565; Kawanakajima 138.186,36.59
+K a 1569 | Shingen to Odawara | Shingen nach Odawara | September–November 1569 | September–November 1569 | Kōfu 138.57,35.68; Usui Pass 138.65,36.36; Hachigata 139.2,36.11; Hachiōji 139.252,35.653; Odawara 139.155,35.25; Mise Pass 139.29,35.53; Kōfu 138.57,35.68
+K a 1572-1573 | Shingen’s march to the west | Shingens Zug nach Westen | November 1572–spring 1573 | November 1572–Frühjahr 1573 | Kōfu 138.57,35.68; Takatō 138.06,35.83; Akiba 137.86,34.98; Futamata 137.81,34.86; Mikatagahara 137.71,34.78; Noda 137.42,34.9
+
+= nobunaga | 1560-1582 | 136.6,35.3,24 | 1560–82 Oda Nobunaga | 1560–82 Oda Nobunaga
+I a 1560 | Imagawa Yoshimoto | Imagawa Yoshimoto | June 1560 | Juni 1560 | Sunpu 138.385,34.975; Hamamatsu 137.72,34.71; Okazaki 137.16,34.955; Kutsukake 136.99,35.07; Okehazama 136.981,35.06
+O a 1560 | Nobunaga | Nobunaga | June 1560 | Juni 1560 | Kiyosu 136.844,35.217; Atsuta 136.91,35.127; Okehazama 136.981,35.06
+O a 1568 | Nobunaga enters Kyoto | Nobunaga zieht in Kyōto ein | September–November 1568 | September–November 1568 | Gifu 136.76,35.43; Sekigahara 136.46,35.37; Kannonji 136.158,35.146; Ōtsu 135.86,35.01; Kyoto 135.76,35.01; Settsu 135.55,34.85
+O a 1570 | Nobunaga to Echizen | Nobunaga nach Echizen | May 1570 | Mai 1570 | Kyoto 135.76,35.01; Wakasa 135.85,35.45; Tsuruga 136.07,35.65
+O r 1570 | Nobunaga | Nobunaga | May 1570 | Mai 1570 | Tsuruga 136.07,35.65; Kutsuki 135.91,35.36; Kyoto 135.76,35.01
+O a 1570 | Nobunaga and Ieyasu | Nobunaga und Ieyasu | July 1570 | Juli 1570 | Gifu 136.76,35.43; Sekigahara 136.46,35.37; Anegawa 136.322,35.416
+O a 1573 | Nobunaga against Asakura and Azai | Nobunaga gegen Asakura und Azai | August–September 1573 | August–September 1573 | Gifu 136.76,35.43; Odani 136.277,35.459; Tsuruga 136.07,35.65; Ichijōdani 136.296,36; Odani 136.277,35.459
+K a 1575 | Takeda Katsuyori | Takeda Katsuyori | May–June 1575 | Mai–Juni 1575 | Kōfu 138.57,35.68; Takatō 138.06,35.83; Nagashino 137.525,34.921
+O a 1575 | Nobunaga and Ieyasu | Nobunaga und Ieyasu | June 1575 | Juni 1575 | Gifu 136.76,35.43; Nagoya 136.9,35.17; Okazaki 137.16,34.955; Nagashino 137.525,34.921
+O a 1582 | Oda Nobutada | Oda Nobutada | March–April 1582 | März–April 1582 | Gifu 136.76,35.43; Iida 137.82,35.51; Takatō 138.06,35.83; Suwa 138.11,36.04; Kōfu 138.57,35.68; Tenmokuzan 138.812,35.651
+
+= hideyoshi | 1577-1590 | 135.5,34.9,13 | 1577–90 Hideyoshi unites Japan | 1577–90 Hideyoshi eint Japan
+O a 1577-1582 | Hideyoshi for Nobunaga | Hideyoshi für Nobunaga | November 1577–May 1582 | November 1577–Mai 1582 | Azuchi 136.14,35.156; Kyoto 135.76,35.01; Himeji 134.69,34.84; Miki 134.99,34.8; Tottori 134.24,35.507; Himeji 134.69,34.84; Takamatsu 133.823,34.692
+N a 1582 | Akechi Mitsuhide | Akechi Mitsuhide | June–July 1582 | Juni–Juli 1582 | Kameyama 135.577,35.013; Kyoto 135.76,35.01; Sakamoto 135.87,35.06; Azuchi 136.14,35.156; Yamazaki 135.691,34.907
+T a 1582 | Hideyoshi’s forced march | Hideyoshis Gewaltmarsch | June–July 1582 | Juni–Juli 1582 | Takamatsu 133.823,34.692; Okayama 133.93,34.66; Himeji 134.69,34.84; Amagasaki 135.42,34.72; Yamazaki 135.691,34.907
+N a 1583 | Shibata Katsuie | Shibata Katsuie | April–June 1583 | April–Juni 1583 | Kitanoshō 136.22,36.063; Tsuruga 136.07,35.65; Shizugatake 136.193,35.506
+T a 1583 | Hideyoshi | Hideyoshi | June 1583 | Juni 1583 | Ōgaki 136.61,35.36; Sekigahara 136.46,35.37; Shizugatake 136.193,35.506; Tsuruga 136.07,35.65; Kitanoshō 136.22,36.063
+T a 1584 | Hideyoshi | Hideyoshi | April–May 1584 | April–Mai 1584 | Osaka 135.51,34.68; Gifu 136.76,35.43; Inuyama 136.94,35.388; Komaki 136.914,35.291
+E a 1584 | Tokugawa Ieyasu | Tokugawa Ieyasu | March–May 1584 | März–Mai 1584 | Hamamatsu 137.72,34.71; Okazaki 137.16,34.955; Kiyosu 136.844,35.217; Komaki 136.914,35.291; Nagakute 137.048,35.174
+T a 1585 | Hashiba Hidenaga on Shikoku | Hashiba Hidenaga auf Shikoku | summer 1585 | Sommer 1585 | Sakai 135.47,34.58; Awaji 134.85,34.29; Kizu 134.52,34.05; Ichinomiya 134.46,34.04
+S a 1586 | Shimazu to the north | Shimazu nach Norden | summer 1586 | Sommer 1586 | Kagoshima 130.55,31.6; Yatsushiro 130.6,32.5; Kumamoto 130.71,32.805; Iwaya 130.52,33.525
+T a 1587 | Hideyoshi on Kyushu | Hideyoshi auf Kyūshū | April–June 1587 | April–Juni 1587 | Osaka 135.51,34.68; Himeji 134.69,34.84; Aki 132.45,34.4; Shimonoseki 130.94,33.96; Kokura 130.874,33.884; Akizuki 130.69,33.47; Kumamoto 130.71,32.805; Yatsushiro 130.6,32.5; Taiheiji 130.31,31.82
+T a 1587 | Hidenaga on Kyushu | Hidenaga auf Kyūshū | March–May 1587 | März–Mai 1587 | Kokura 130.874,33.884; Bungo 131.61,33.24; Nobeoka 131.67,32.58; Takajō 131.47,32.16
+T a 1590 | Hideyoshi against the Hōjō | Hideyoshi gegen die Hōjō | April–August 1590 | April–August 1590 | Kyoto 135.76,35.01; Nagoya 136.9,35.17; Sunpu 138.385,34.975; Numazu 138.86,35.1; Yamanaka 138.99,35.16; Odawara 139.155,35.25
+T a 1590 | Maeda and Uesugi | Maeda und Uesugi | March–July 1590 | März–Juli 1590 | Kanazawa 136.66,36.565; Kasugayama 138.21,37.147; Ueda 138.245,36.404; Usui Pass 138.65,36.36; Hachigata 139.2,36.11; Hachiōji 139.252,35.653
+T a 1590 | Hideyoshi to Aizu | Hideyoshi nach Aizu | August–September 1590 | August–September 1590 | Odawara 139.155,35.25; Kamakura 139.55,35.32; Utsunomiya 139.883,36.56; Shirakawa 140.21,37.13; Aizu 139.93,37.49
+
+= tensho | 1582-1590 | 60,20,2 | 1582–90 Christian boys to Rome | 1582–90 Christliche Gesandtschaft nach Rom
+J s 1582-1584 | Four boys from Kyushu | Vier Jungen aus Kyūshū | February 1582–August 1584 | Februar 1582–August 1584 | Nagasaki 129.8,32.7; Macau 113.6,22.1; Malacca 102.2,2.15; Cochin 76.1,9.9; Goa 73.7,15.4; Cape of Good Hope 18.2,-35.3; Saint Helena -5.8,-15.9; Lisbon -9.4,38.6
+J j 1584-1585 | Four boys from Kyushu | Vier Jungen aus Kyūshū | September 1584–February 1585 | September 1584–Februar 1585 | Lisbon -9.14,38.71; Évora -7.91,38.57; Toledo -4.02,39.86; Madrid -3.7,40.42; Murcia -1.13,37.98; Alicante -0.48,38.35
+J s 1585 | Four boys from Kyushu | Vier Jungen aus Kyūshū | February–March 1585 | Februar–März 1585 | Alicante -0.45,38.3; Livorno 10.25,43.53
+J j 1585 | Four boys from Kyushu | Vier Jungen aus Kyūshū | March 1585 | März 1585 | Livorno 10.31,43.55; Pisa 10.4,43.72; Florence 11.25,43.77; Siena 11.33,43.32; Rome 12.48,41.9
+
+= sekigahara1600 | 1600 | 137,35.8,17 | 1600 Sekigahara | 1600 Sekigahara
+E a | Tokugawa Ieyasu | Tokugawa Ieyasu | July–October 1600 | Juli–Oktober 1600 | Osaka 135.51,34.68; Fushimi 135.777,34.94; Nagoya 136.9,35.17; Sunpu 138.385,34.975; Edo 139.75,35.69; Oyama 139.8,36.31; Edo 139.75,35.69; Sunpu 138.385,34.975; Kiyosu 136.844,35.217; Gifu 136.76,35.43; Akasaka 136.58,35.39; Sekigahara 136.46,35.37
+E a | Vanguard of Fukushima and Ikeda | Vorhut unter Fukushima und Ikeda | September 1600 | September 1600 | Oyama 139.8,36.31; Sunpu 138.385,34.975; Kiyosu 136.844,35.217; Gifu 136.76,35.43; Akasaka 136.58,35.39
+E a | Tokugawa Hidetada arrives late | Tokugawa Hidetada kommt zu spät | October 1600 | Oktober 1600 | Utsunomiya 139.883,36.56; Takasaki 139.0,36.32; Karuizawa 138.6,36.35; Ueda 138.245,36.404; Shiojiri 137.95,36.11; Kiso 137.66,35.84; Ōtsu 135.86,35.01
+W a | Ishida Mitsunari and Ukita Hideie | Ishida Mitsunari und Ukita Hideie | August–October 1600 | August–Oktober 1600 | Osaka 135.51,34.68; Fushimi 135.777,34.94; Ōtsu 135.86,35.01; Sekigahara 136.46,35.37; Ōgaki 136.61,35.36; Sekigahara 136.46,35.37
+W a | Naoe Kanetsugu for the Uesugi | Naoe Kanetsugu für die Uesugi | October–November 1600 | Oktober–November 1600 | Yonezawa 140.105,37.91; Hataya 140.21,38.24; Hasedō 140.275,38.205
+W r | Shimazu Yoshihiro | Shimazu Yoshihiro | October–November 1600 | Oktober–November 1600 | Sekigahara 136.46,35.37; Suzuka Pass 136.33,34.89; Nara 135.83,34.685; Sakai 135.47,34.58; Hyūga 131.42,31.91; Kagoshima 130.55,31.6
+
+= ryukyu1609 | 1609 | 129,28.9,15 | 1609 Satsuma takes Ryukyu | 1609 Satsuma nimmt Ryūkyū
+S s | Kabayama Hisataka | Kabayama Hisataka | April–May 1609 | April–Mai 1609 | Yamagawa 130.64,31.2; Amami 129.4,28.35; Tokunoshima 128.95,27.75; Okinoerabu 128.6,27.37; Unten 127.98,26.7
+S a | Kabayama Hisataka | Kabayama Hisataka | May 1609 | Mai 1609 | Unten 127.98,26.7; Shuri 127.72,26.217
+
+= hasekura | 1613-1620 | 215,25,1.6 | 1613–20 Hasekura to Rome | 1613–20 Hasekura nach Rom
+J s 1613-1614 | Hasekura Tsunenaga | Hasekura Tsunenaga | October 1613–January 1614 | Oktober 1613–Januar 1614 | Tsukinoura 141.45,38.35; North Pacific 180,42; Cape Mendocino 235,40.2; Acapulco 260.1,16.8
+J j 1614 | Hasekura Tsunenaga | Hasekura Tsunenaga | January–June 1614 | Januar–Juni 1614 | Acapulco -99.9,16.86; Mexico City -99.13,19.43; Puebla -98.2,19.04; Veracruz -96.13,19.2
+J s 1614 | Hasekura Tsunenaga | Hasekura Tsunenaga | June–October 1614 | Juni–Oktober 1614 | Veracruz -96.05,19.25; Havana -82.35,23.2; Sanlúcar -6.45,36.75
+J j 1614-1615 | Hasekura Tsunenaga | Hasekura Tsunenaga | October 1614–October 1615 | Oktober 1614–Oktober 1615 | Sanlúcar -6.35,36.78; Seville -5.99,37.39; Córdoba -4.78,37.88; Madrid -3.7,40.42; Zaragoza -0.88,41.65; Barcelona 2.17,41.38
+J s 1615 | Hasekura Tsunenaga | Hasekura Tsunenaga | October 1615 | Oktober 1615 | Barcelona 2.2,41.35; Saint-Tropez 6.67,43.28; Genoa 8.9,44.38; Civitavecchia 11.75,42.08
+
+= osaka1614 | 1614-1615 | 137,35,17 | 1614–15 Sieges of Osaka | 1614–15 Belagerungen von Osaka
+E a 1614 | Tokugawa Ieyasu | Tokugawa Ieyasu | November–December 1614 | November–Dezember 1614 | Sunpu 138.385,34.975; Nagoya 136.9,35.17; Kyoto 135.76,35.01; Nara 135.83,34.685; Osaka 135.51,34.68
+E a 1614 | Tokugawa Hidetada | Tokugawa Hidetada | November–December 1614 | November–Dezember 1614 | Edo 139.75,35.69; Sunpu 138.385,34.975; Nagoya 136.9,35.17; Fushimi 135.777,34.94; Hirakata 135.65,34.81; Osaka 135.51,34.68
+E a 1615 | Ieyasu and Hidetada | Ieyasu und Hidetada | June 1615 | Juni 1615 | Kyoto 135.76,35.01; Fushimi 135.777,34.94; Yao 135.6,34.62; Tennōji 135.511,34.654; Osaka 135.51,34.68
+T a 1615 | Gotō and Sanada | Gotō und Sanada | June 1615 | Juni 1615 | Osaka 135.51,34.68; Dōmyōji 135.62,34.568; Tennōji 135.511,34.654
+
+= shimabara1637 | 1637-1638 | 130.4,32.8,45 | 1637–38 Shimabara | 1637–38 Shimabara
+R a | Amakusa Shirō | Amakusa Shirō | December 1637–January 1638 | Dezember 1637–Januar 1638 | Hondo 130.19,32.46; Tomioka 130.04,32.52; Hondo 130.19,32.46; Hara 130.256,32.633
+R a | Peasants of Shimabara | Bauern von Shimabara | December 1637–January 1638 | Dezember 1637–Januar 1638 | Arima 130.27,32.66; Shimabara 130.37,32.79; Hara 130.256,32.633
+E a | Matsudaira Nobutsuna | Matsudaira Nobutsuna | December 1637–April 1638 | Dezember 1637–April 1638 | Edo 139.75,35.69; Nagoya 136.9,35.17; Osaka 135.51,34.68; Kokura 130.874,33.884; Saga 130.3,33.26; Hara 130.256,32.633
+
+= joseon | 1607-1811 | 134,35,11 | 1607–1811 Embassies from Korea | 1607–1811 Gesandtschaften aus Korea
+J s | Embassy of Joseon | Gesandtschaft aus Joseon | twelve times, 1607–1811 | zwölfmal, 1607–1811 | Busan 129.05,35.1; Fuchū of Tsushima 129.3,34.2; Iki 129.7,33.8; Ainoshima 130.36,33.76; Shimonoseki 130.94,33.96; Kaminoseki 132.11,33.83; Kamagari 132.73,34.18; Tomonoura 133.38,34.37; Ushimado 134.17,34.61; Murotsu 134.5,34.76; Osaka 135.42,34.66
+J j | Embassy of Joseon | Gesandtschaft aus Joseon | eleven times to Kyoto or Edo, 1607–1764 | elfmal nach Kyōto oder Edo, 1607–1764 | Osaka 135.51,34.68; Yodo 135.72,34.905; Kyoto 135.76,35.01; Hikone 136.26,35.275; Ōgaki 136.61,35.36; Nagoya 136.9,35.17; Okazaki 137.16,34.955; Hamamatsu 137.72,34.71; Sunpu 138.385,34.975; Hakone 139.02,35.19; Odawara 139.155,35.25; Edo 139.75,35.69
+
+= edo | 1633-1862 | 136.5,35.5,11 | 1633–1862 Journeys to Edo | 1633–1862 Reisen nach Edo
+E j 1635-1862 | Alternate attendance: Shimazu | Wechselnde Anwesenheit: Shimazu | every other year, 1635–1862 | jedes zweite Jahr, 1635–1862 | Kagoshima 130.55,31.6; Sendai of Satsuma 130.3,31.82; Yatsushiro 130.6,32.5; Kumamoto 130.71,32.805; Kokura 130.874,33.884; Shimonoseki 130.94,33.96; Aki 132.45,34.4; Himeji 134.69,34.84; Osaka 135.51,34.68; Kyoto 135.76,35.01; Nagoya 136.9,35.17; Sunpu 138.385,34.975; Odawara 139.155,35.25; Edo 139.75,35.69
+E j 1635-1862 | Alternate attendance: Maeda | Wechselnde Anwesenheit: Maeda | every other year, 1635–1862 | jedes zweite Jahr, 1635–1862 | Kanazawa 136.66,36.565; Toyama 137.21,36.69; Takada 138.25,37.11; Zenkōji 138.19,36.66; Ueda 138.245,36.404; Karuizawa 138.6,36.35; Takasaki 139.0,36.32; Edo 139.75,35.69
+E j 1635-1862 | Alternate attendance: Date | Wechselnde Anwesenheit: Date | every other year, 1635–1862 | jedes zweite Jahr, 1635–1862 | Sendai 140.87,38.26; Shirakawa 140.21,37.13; Utsunomiya 139.883,36.56; Edo 139.75,35.69
+J j 1633-1850 | Dutch court journey | Hofreise der Niederländer | yearly 1633–1790, then every fourth year to 1850 | jährlich 1633–1790, dann alle vier Jahre bis 1850 | Nagasaki 129.87,32.75; Saga 130.3,33.26; Kokura 130.874,33.884; Shimonoseki 130.94,33.96; Murotsu 134.5,34.76; Osaka 135.51,34.68; Kyoto 135.76,35.01; Kuwana 136.69,35.065; Nagoya 136.9,35.17; Hamamatsu 137.72,34.71; Sunpu 138.385,34.975; Hakone 139.02,35.19; Odawara 139.155,35.25; Edo 139.75,35.69
+
+= basho1689 | 1689 | 138.8,37.2,15 | 1689 Bashō’s narrow road | 1689 Bashōs schmaler Pfad
+J j | Matsuo Bashō and Sora | Matsuo Bashō und Sora | May–October 1689 | Mai–Oktober 1689 | Edo 139.75,35.69; Sōka 139.8,35.83; Nikkō 139.6,36.75; Shirakawa 140.21,37.13; Sendai 140.87,38.26; Matsushima 141.06,38.37; Hiraizumi 141.11,38.99; Yamadera 140.435,38.31; Sakata 139.83,38.92; Kisakata 139.9,39.21; Niigata 139.04,37.92; Izumozaki 138.71,37.54; Kanazawa 136.66,36.565; Kaga 136.31,36.3; Tsuruga 136.07,35.65; Ōgaki 136.61,35.36
+
+= perry1853 | 1853-1854 | 134,33.5,9 | 1853–54 Perry | 1853–54 Perry
+P s 1853 | Matthew Perry | Matthew Perry | May–July 1853 | Mai–Juli 1853 | Shanghai 122.2,31.1; Naha 127.62,26.2; Ogasawara 142.15,27.1; Naha 127.62,26.2; Uraga 139.73,35.23
+P s 1854 | Matthew Perry | Matthew Perry | February–June 1854 | Februar–Juni 1854 | Naha 127.62,26.2; Uraga 139.73,35.23; Yokohama 139.65,35.44; Shimoda 138.95,34.66; Hakodate 140.68,41.75; Shimoda 138.95,34.66
+
+= straits1863 | 1863-1866 | 133,33.7,13 | 1863–66 Satsuma and Chōshū | 1863–66 Satsuma und Chōshū
+P s 1863 | Augustus Kuper | Augustus Kuper | August 1863 | August 1863 | Yokohama 139.65,35.44; off Shikoku 134,32.6; Kagoshima 130.6,31.57
+P s 1864 | British, French, Dutch and Americans | Briten, Franzosen, Niederländer und Amerikaner | August–September 1864 | August–September 1864 | Yokohama 139.65,35.44; Himeshima 131.65,33.74; Shimonoseki 130.96,33.95
+M a 1864 | Chōshū to Kyoto | Chōshū nach Kyōto | July–August 1864 | Juli–August 1864 | Hagi 131.4,34.41; Yamaguchi 131.47,34.18; Aki 132.45,34.4; Osaka 135.51,34.68; Yamazaki 135.691,34.907; Kyoto 135.76,35.01
+E a 1866 | Second campaign against Chōshū | Zweiter Feldzug gegen Chōshū | July–October 1866 | Juli–Oktober 1866 | Osaka 135.51,34.68; Himeji 134.69,34.84; Hiroshima 132.46,34.39; Iwakuni 132.22,34.17
+
+= boshin | 1868-1869 | 138.6,37.6,10 | 1868–69 Boshin War | 1868–69 Boshin-Krieg
+E a 1868 | Army of the last shogun | Armee des letzten Shōguns | January 1868 | Januar 1868 | Osaka 135.51,34.68; Yodo 135.72,34.905; Toba 135.745,34.95
+M a 1868 | Tōkaidō army | Armee der Tōkaidō | March–May 1868 | März–Mai 1868 | Kyoto 135.76,35.01; Nagoya 136.9,35.17; Sunpu 138.385,34.975; Odawara 139.155,35.25; Edo 139.75,35.69; Ueno 139.774,35.716
+M a 1868 | Tōsandō army | Armee der Tōsandō | March–November 1868 | März–November 1868 | Kyoto 135.76,35.01; Ōgaki 136.61,35.36; Kiso 137.66,35.84; Suwa 138.11,36.04; Takasaki 139.0,36.32; Edo 139.75,35.69; Utsunomiya 139.883,36.56; Shirakawa 140.21,37.13; Nihonmatsu 140.43,37.59; Bonari Pass 140.243,37.596; Aizu 139.93,37.49
+M a 1868 | Hokurikudō army | Armee der Hokurikudō | April–November 1868 | April–November 1868 | Kyoto 135.76,35.01; Fukui 136.22,36.06; Kanazawa 136.66,36.565; Takada 138.25,37.11; Nagaoka 138.85,37.447; Niigata 139.04,37.92; Aizu 139.93,37.49
+E a 1868 | Ōtori Keisuke and Hijikata Toshizō | Ōtori Keisuke und Hijikata Toshizō | May–October 1868 | Mai–Oktober 1868 | Edo 139.75,35.69; Oyama 139.8,36.31; Utsunomiya 139.883,36.56; Imaichi 139.69,36.72; Aizu 139.93,37.49; Sendai 140.87,38.26
+E s 1868 | Enomoto Takeaki | Enomoto Takeaki | October–December 1868 | Oktober–Dezember 1868 | Edo Bay 139.8,35.5; Matsushima 141.15,38.25; Miyako 142,39.64; Washinoki 140.6,42.15
+E a 1868 | Enomoto’s troops on Ezo | Enomotos Truppen auf Ezo | December 1868 | Dezember 1868 | Washinoki 140.53,42.12; Hakodate 140.71,41.77; Matsumae 140.11,41.43; Esashi 140.12,41.87
+M s 1869 | Imperial fleet | Kaiserliche Flotte | March–May 1869 | März–Mai 1869 | Edo Bay 139.8,35.5; Miyako 142,39.64; Aomori 140.74,40.9; Otobe 140.1,41.97
+M a 1869 | Imperial army on Ezo | Kaiserliche Armee auf Ezo | May–June 1869 | Mai–Juni 1869 | Otobe 140.13,41.97; Esashi 140.12,41.87; Matsumae 140.11,41.43; Hakodate 140.71,41.77
