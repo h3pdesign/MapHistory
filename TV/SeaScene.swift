@@ -61,6 +61,8 @@ struct SeaPlan: Decodable {
     let jack:Int
     let waves,sky,guns:[[Double]]
     let moon:[[Double]]?
+    /// A night without a moon has neither disc nor glitter.
+    let moonless:Bool
     let ships:[Ship]
     let shots,views:[Shot]
     private enum CodingKeys:CodingKey {case step,start,gale,wind,approach,flight,size,anchored,lanterns,coast,shoal,nations,ensigns,jack,waves,sky,guns,moon,ships,shots,views}
@@ -73,7 +75,8 @@ struct SeaPlan: Decodable {
         shoal=try c.decodeIfPresent([Int].self,forKey:.shoal) ?? [];nations=try c.decode([Int].self,forKey:.nations);ensigns=try c.decode([Int].self,forKey:.ensigns)
         jack=try c.decode(Int.self,forKey:.jack)
         waves=try c.decode([[Double]].self,forKey:.waves);sky=try c.decode([[Double]].self,forKey:.sky);guns=try c.decode([[Double]].self,forKey:.guns)
-        moon=try c.decodeIfPresent([[Double]].self,forKey:.moon)
+        moonless=(try? c.decode(Bool.self,forKey:.moon))==false
+        moon=moonless ? nil:try c.decodeIfPresent([[Double]].self,forKey:.moon)
         ships=try c.decode([Ship].self,forKey:.ships);shots=try c.decode([Shot].self,forKey:.shots);views=try c.decode([Shot].self,forKey:.views)
     }
 }
@@ -230,7 +233,8 @@ final class SeaScene {
         let night=height < -9 ? plan.moon.map { keyed($0,t) }:nil
         let up=max(night?[0] ?? height,4)*rad,a=(night?[1] ?? now[1])*rad
         light.sun=SIMD3(Float(sin(a)*cos(up)),Float(sin(up)),Float(-cos(a)*cos(up)))
-        light.sunColour=SIMD3((6..<9).map { Float(c[$0]*(1-0.8*grey)) })
+        let lit=plan.moonless ? clamp((height+9)/5):1
+        light.sunColour=SIMD3((6..<9).map { Float(c[$0]*(1-0.8*grey)*lit) })
         light.zenith=dull(0,[0.25,0.29,0.33]);light.horizon=dull(3,[0.46,0.51,0.53])
         light.cloud=Float(cloud);light.haze=Float(now[4]);light.swell=Float(size)
         return (size,grey,clamp((-height-5)/8))

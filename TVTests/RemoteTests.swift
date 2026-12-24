@@ -173,6 +173,18 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Map colours'")).firstMatch.waitForExistence(timeout:10))
     }
 
+    /// Every battle of the website opens. In a debug build, data that the app cannot read stop it.
+    func testEveryBattle() {
+        for id in ["june","stvincent","camperdown","nile","copenhagen","algeciras","gibraltar","finisterre","trafalgar","ortegal","sandomingo","grandport","lissa",
+                   "marengo","austerlitz","jena","eylau","wagram","salamanca","borodino","leipzig"] {
+            let app=launch("battles/"+id)
+            XCTAssertTrue(app.buttons["Phases"].waitForExistence(timeout:15),id)
+            sleep(1)
+            XCTAssertEqual(app.state,.runningForeground,id)
+            app.terminate()
+        }
+    }
+
     func testTrafalgar() {
         let app=launch("battles/trafalgar")
         remote.press(.playPause)
