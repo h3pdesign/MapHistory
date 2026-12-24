@@ -104,7 +104,8 @@ final class GlobeRelief {
                     let x=((column%around)+around)%around
                     guard l.tiles.contains("\(x)-\(y)") else {continue}
                     let dx=(l.west+(Double(column)+0.5)*l.size-view.lon)*cos(view.lat/deg),dy=l.north-(Double(y)+0.5)*l.size-view.lat
-                    near.append(Tile(name:"\(k)-\(x)-\(y)",west:l.west+Double(x)*l.size,north:l.north-Double(y)*l.size,size:l.size,far:hypot(dx,dy)))
+                    let left=l.west+Double(x)*l.size
+                    near.append(Tile(name:"\(k)-\(x)-\(y)",west:left<180 ? left:left-360,north:l.north-Double(y)*l.size,size:l.size,far:hypot(dx,dy)))
                 }
             }
             guard !near.isEmpty else {continue}

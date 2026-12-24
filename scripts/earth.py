@@ -3,20 +3,18 @@
 Usage: python3 scripts/earth.py SOURCES [LEVEL ...]   (needs NumPy, SciPy, Pillow and OpenCV)
 
 SOURCES holds
-  t/ZOOM/X-Y.png  Terrain Tiles in Terrarium encoding, zoom 6 for the world, zoom 7
-                  for 37° W to 91° E and 1° S to 73° N, zoom 8 for 19° W to 64° E and 8° N to 73° N,
-                  zoom 9 for 10° W to 46° E and 28° N to 48° N, zoom 10
-                  for 27° E to 36° E and 21.4° N to 31.5° N, zoom 11 and 12 for PARTS, from
+  t/ZOOM/X-Y.png  Terrain Tiles in Terrarium encoding. Missing ones are downloaded from
                   https://elevation-tiles-prod.s3.amazonaws.com/terrarium/ZOOM/X/Y.png
   g/              basemap_data_hires from PyPI, unpacked (GSHHG shorelines, LGPL)
   rivers_lake_centerlines.json, rivers_europe.json
                   Natural Earth 1:10m, from https://github.com/nvkelso/natural-earth-vector
   lc/             NE2_HR_LC.zip from https://naturalearth.s3.amazonaws.com/10m_raster/, unpacked
 
-LEVEL is world, rivers, or 0 to 7. Without one, everything is built. Each tile stacks two grey
+LEVEL is world, rivers, or 0 to 7, or index to list the present files again. Without one,
+everything is built. A level can name one region of MORE, such as 5:china. Each tile stacks two grey
 pictures with a two pixel border: shaded relief above, distance to the shore below.
 """
-import json, math, os, sys
+import json, math, os, sys, urllib.request
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from pathlib import Path
@@ -37,12 +35,28 @@ PARTS = {6: [(29.9, 30.1, 32.5, 31.4), (30.4, 28.9, 31.4, 30.1), (30.6, 27.5, 31
              (32.4, 25.1, 32.9, 26.1), (32.7, 23.9, 33, 25.2), (32.7, 23.1, 33, 24), (31.55, 22.25, 32.6, 22.95)],
          7: [(31, 29.75, 31.35, 30.1), (31.1, 29.35, 31.25, 29.6), (30.86, 29.2, 31.1, 29.4), (32.55, 25.65, 32.7, 25.78), (31.87, 26.15, 31.96, 26.21), (30.86, 27.58, 31.0, 27.7),
              (32.82, 23.98, 32.92, 24.12), (32.64, 26.1, 32.7, 26.18), (32.84, 24.95, 32.9, 25.0), (32.76, 25.07, 32.83, 25.15), (31.6, 22.3, 31.66, 22.37), (32.9, 24.42, 32.95, 24.48)]}
+# Further regions with finer tiles: for each level the boxes to cover, west, south, east and north.
+# File names count from the west and north of LEVELS, which must stay as they are. Columns run
+# around the Earth and rows north of the origin are negative.
+MORE = {}
 
 
 @lru_cache(600)
 def terrarium(z, x, y):
     n = 2 ** z
-    a = np.asarray(Image.open(source / f't/{z}/{x % n}-{min(n - 1, max(0, y))}.png').convert('RGB'), np.float32)
+    x, y = x % n, min(n - 1, max(0, y))
+    file = source / f't/{z}/{x}-{y}.png'
+    if not file.exists():
+        file.parent.mkdir(parents=True, exist_ok=True)
+        part = file.with_suffix(f'.{os.getpid()}')
+        for attempt in range(5):
+            try:
+                part.write_bytes(urllib.request.urlopen(f'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png', timeout=60).read())
+                break
+            except OSError:
+                if attempt == 4: raise
+        part.rename(file)
+    a = np.asarray(Image.open(file).convert('RGB'), np.float32)
     return a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
 
 
@@ -134,14 +148,15 @@ def edge(values): return grey(.5 + values / (2 * REACH))
 
 
 def tile(job):
-    level, col, row = job
+    level, col, row, more = job
     size, z, (west, _, _, north) = LEVELS[level]
     step = size / SIZE
     margin = 16
     a, b = west + col * size, north - row * size
-    if level in PARTS and not any(w < a + size and e > a and s < b and n > b - size for w, s, e, n in PARTS[level]): return None
+    if a >= 180: a -= 360
+    if not more and level in PARTS and not any(w < a + size and e > a and s < b and n > b - size for w, s, e, n in PARTS[level]): return None
     n = SIZE + 2 * margin
-    left, top = west + col * size - margin * step, north - row * size + margin * step
+    left, top = a - margin * step, b + margin * step
     distance = coast(left, top, step, n, n)
     cut = slice(margin - BORDER, n - margin + BORDER)
     # Open sea needs no finer tile.
@@ -223,8 +238,13 @@ if __name__ == '__main__':
     if 'rivers' in wanted: rivers()
     jobs = []
     for level, (size, _, (west, south, east, north)) in LEVELS.items():
-        if str(level) in wanted:
-            jobs += [(level, c, r) for r in range(round((north - south) / size)) for c in range(round((east - west) / size))]
+        base = {(c, r) for r in range(round((north - south) / size)) for c in range(round((east - west) / size))}
+        if str(level) in wanted: jobs += [(level, c, r, False) for c, r in sorted(base)]
+        for region, boxes in MORE.items():
+            if not {str(level), f'{level}:{region}'} & set(wanted): continue
+            found = {(c % round(360 / size), r) for w, s, e, n in boxes.get(level, ())
+                     for c in range(math.floor((w - west) / size), math.ceil((e - west) / size)) for r in range(math.floor((north - n) / size), math.ceil((north - s) / size))}
+            jobs += [(level, c, r, True) for c, r in sorted(found - (base if level not in PARTS else set()))]
     if jobs:
         with ProcessPoolExecutor(4, initializer=cv2.setNumThreads, initargs=(1,)) as pool: list(pool.map(tile, jobs, chunksize=2))
     index = {level: {'size': size, 'west': area[0], 'north': area[3], 'tiles': sorted(p.stem[2:] for p in (out / 'earth').glob(f'{level}-*.webp'))} for level, (size, _, area) in LEVELS.items()}

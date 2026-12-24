@@ -11,7 +11,8 @@ import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sail
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {romanMap} from './romanMap.js'
-import {egyptMap,closest} from './egyptMap.js'
+import {egyptMap} from './egyptMap.js'
+import {closest} from './closeUps.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import './atlas.css'
@@ -29,15 +30,16 @@ const cook={
   resolution:{dash:[],symbol:'M5 0A5 5 0 1 1-5 0A5 5 0 1 1 5 0',ships:'Resolution & Adventure'},
   discovery:{dash:[],symbol:'M0 -6L6 5H-6Z',ships:'Resolution & Discovery'}
 }
-// Regional sheets list west, south, east and north in degrees.
+// Regional sheets list west, south, east and north in degrees. Drawn maps name the region of the
+// history globe that opens with them, and the box in which they have their own, finer rivers.
 const commons='https://commons.wikimedia.org/wiki/File:'
 const roberts={author:'Henry Roberts',credit:'Roberts 1784',file:'A_general_chart_exhibiting_the_discoveries_made_by_captain_James_Cook_in_this_and_his_two_preceedings_voyages.jpg'}
 const charts={
   roberts1784:roberts,
   'roberts-detail':roberts,
   sharpe1847:{author:'Lowry & Sharpe',credit:'Lowry & Sharpe 1847',file:'World_on_Mercator%27s_projection,_1847.jpg'},
-  egypt:{label:'Altes Ägypten',author:'OpenStreetMap · Pleiades',credit:'© OpenStreetMap · Pleiades',source:'https://github.com/h3pdesign/MapHistory#ancient-egypt',vector:true},
-  rome200:{label:'200 · Römisches Reich',author:'Itiner-e · Pleiades · AWMC',credit:'Itiner-e · Pleiades · AWMC',source:'https://github.com/h3pdesign/MapHistory#roman-empire',vector:true},
+  egypt:{label:'Altes Ägypten',author:'OpenStreetMap · Pleiades',credit:'© OpenStreetMap · Pleiades',source:'https://github.com/h3pdesign/MapHistory#ancient-egypt',vector:true,area:'E',rivers:[29.4,23.96,33.4,31.7]},
+  rome200:{label:'200 · Römisches Reich',author:'Itiner-e · Pleiades · AWMC',credit:'Itiner-e · Pleiades · AWMC',source:'https://github.com/h3pdesign/MapHistory#roman-empire',vector:true,area:'R'},
   spruner500:{author:'Karl von Spruner',credit:'Spruner · 500',file:'K.v._Spruner%27s_histor._Atlas_N%C2%BA_3_-_Europa_im_Anfange_des_VI._Jahrhunderts.jpg',bounds:[-24,25,66,72],detail:true},
   janvier1762:{author:'Jean Janvier',credit:'Janvier 1762',source:'https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~327995~90096530',bounds:[-34,28,76,74],detail:true},
   europe1812:{author:'Andriveau-Goujon',credit:'Andriveau-Goujon · 1812',source:'https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~202831~3001102',bounds:[-24,28,56,66],detail:true},
@@ -227,9 +229,9 @@ export function createAtlas(){
     get('chartCredit').textContent=charts[name].author
     el.querySelector('.sheetControl img').src='./'+(name==='roberts-detail'?'roberts1784':name)+'.webp'
   }
-  // Egypt and the Roman world open with their map unless another sheet is already on.
+  // Regions with a drawn map open with it unless another sheet is already on.
   async function regionChart(){
-    const wanted=()=>historical&&{E:'egypt',R:'rome200'}[get('historyArea').value],name=wanted()
+    const wanted=()=>historical&&Object.keys(charts).find(id=>charts[id].area===get('historyArea').value),name=wanted()
     if(!name){
       if(!automatic)return
       automatic=old.checked=false
@@ -388,7 +390,7 @@ export function createAtlas(){
     }
     if(paint&&zoom>1.8&&(layer||blend<.3)){
       ctx.save()
-      if(selectedChart==='egypt'&&layer)outsideEgypt(projection,w,h)
+      if(layer&&charts[selectedChart].rivers)outside(charts[selectedChart].rivers,projection,w,h)
       streams(projection,w,h)
       ctx.restore()
     }
@@ -474,10 +476,10 @@ export function createAtlas(){
   }
   // Rivers appear by rank while zooming in.
   let rivers
-  // The Egyptian map has its own, finer Nile north of the First Cataract.
-  function outsideEgypt(projection,w,h){
-    if(globe&&geoDistance([31.4,28],[lon,lat])>1.4)return
-    const corners=[[29.4,23.96],[33.4,23.96],[33.4,31.7],[29.4,31.7]].map(p=>projection(p))
+  // Leave out the common rivers where a drawn map has its own.
+  function outside([west,south,east,north],projection,w,h){
+    if(globe&&geoDistance([(west+east)/2,(south+north)/2],[lon,lat])>1.4)return
+    const corners=[[west,south],[east,south],[east,north],[west,north]].map(p=>projection(p))
     ctx.beginPath()
     ctx.rect(0,0,w,h)
     corners.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p))

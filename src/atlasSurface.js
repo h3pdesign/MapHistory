@@ -89,7 +89,8 @@ export async function createSurface(host,redraw=()=>{}){
         const x=T.MathUtils.euclideanModulo(col,Math.round(360/size)),id=x+'-'+y
         if(!tiles.has(id))continue
         const dx=(west+(col+.5)*size-lon)*Math.cos(lat/deg),dy=north-(y+.5)*size-lat
-        near.push({name:k+'-'+id,west:west+x*size,north:north-y*size,size,far:Math.hypot(dx,dy)})
+        const left=west+x*size
+        near.push({name:k+'-'+id,west:left<180?left:left-360,north:north-y*size,size,far:Math.hypot(dx,dy)})
       }
       if(!near.length)continue
       near.sort((a,b)=>a.far-b.far)
