@@ -1,0 +1,122 @@
+BoVilaRica -43.504 -20.386 Vila Rica (Ouro Preto)
+BoCaracas -66.914 10.506 Caracas
+BoCaracasTown -66.9185 10.5085 Caracas
+BoCaracasCabildo -66.9155 10.5045 Caracas, Plaza Mayor
+BoCoroHills -69.55 11.13 Sierra of Coro~Sierra von Coro
+BoRomeSacro 12.5335 41.9365 Monte Sacro, Rome~Monte Sacro, Rom
+BoYapeyu -56.818 -29.469 Yapeyú
+BoCumana -64.175 10.457 Cumaná
+BoChillan -72.103 -36.607 Chillán
+BoQuito -78.5125 -0.2202 Quito
+BoQuitoTown -78.508 -0.2165 Quito
+BoQuitoPalace -78.514 -0.2235 Quito, royal barracks~Quito, königliche Kaserne
+BoChimborazo -78.82 -1.47 Chimborazo
+BoGonaives -72.688 19.447 Gonaïves
+BoOcumareCoast -67.77 10.49 Ocumare de la Costa
+BoLaVela -69.57 11.46 La Vela de Coro
+BoBuenosAires -58.3725 -34.608 Buenos Aires, Plaza Mayor
+BoBuenosAiresTown -58.378 -34.603 Buenos Aires
+BoBuenosAiresPort -58.366 -34.611 Buenos Aires, harbour~Buenos Aires, Hafen
+BoMontevideo -56.204 -34.906 Montevideo
+BoMontevideoSiege -56.17 -34.88 El Cerrito, Montevideo
+BoRio -43.174 -22.903 Rio de Janeiro
+BoRioPalace -43.2245 -22.9055 Rio de Janeiro, São Cristóvão
+BoChuquisaca -65.26 -19.048 Chuquisaca (Sucre)
+BoLaPaz -68.1335 -16.4957 La Paz
+BoCartagena -75.551 10.424 Cartagena
+BoCartagenaTown -75.548 10.4215 Cartagena
+BoBogota -74.0758 4.5981 Santa Fe de Bogotá
+BoBogotaTown -74.072 4.602 Bogotá
+BoBogotaPalace -74.0775 4.5958 Bogotá, San Carlos Palace~Bogotá, Palast San Carlos
+BoSantiago -70.6503 -33.4378 Santiago de Chile
+BoSantiagoTown -70.655 -33.442 Santiago de Chile
+BoSuipacha -65.61 -21.55 Suipacha
+BoHuaqui -68.919 -16.629 Huaqui (Guaqui)
+BoTacuari -56.27 -27.2 Tacuarí River~Fluss Tacuarí
+BoAsuncion -57.637 -25.282 Asunción
+BoAtSea -46 -28.5 South Atlantic~Südatlantik
+BoLaGuaira -66.932 10.601 La Guaira
+BoLaVictoria -67.333 10.228 La Victoria
+BoPuertoCabello -68.009 10.478 Puerto Cabello
+BoTucuman -65.21 -26.838 Tucumán
+BoTucumanHouse -65.204 -26.833 Tucumán, House of Independence~Tucumán, Haus der Unabhängigkeit
+BoSalta -65.41 -24.775 Salta
+BoSaltaHills -65.32 -24.72 Hills of Salta~Hügel von Salta
+BoSanLorenzo -60.733 -32.744 San Lorenzo
+BoCucuta -72.505 7.89 Cúcuta
+BoRosario -72.476 7.834 Villa del Rosario, Cúcuta
+BoTrujillo -70.434 9.366 Trujillo (Venezuela)
+BoMaturin -63.183 9.746 Maturín
+BoAraure -69.22 9.57 Araure
+BoSanMateo -67.418 10.21 San Mateo
+BoLaPuerta -67.38 9.95 La Puerta
+BoUrica -64.005 9.716 Urica
+BoVilcapugio -66.559 -19.039 Vilcapugio
+BoAyohuma -66.127 -18.855 Ayohuma
+BoFlorida -63.381 -18.564 La Florida
+BoPasto -77.281 1.214 Pasto
+BoRancagua -70.7405 -34.1705 Rancagua
+BoLircay -71.66 -35.4 Lircay
+BoRoble -72.42 -36.73 El Roble
+BoCuzco -71.9785 -13.5165 Cuzco
+BoPampatar -63.794 10.999 Margarita
+BoKingston -76.793 17.968 Kingston
+BoSipeSipe -66.35 -17.45 Sipe-Sipe (Viluma)
+BoPortAuPrince -72.338 18.543 Port-au-Prince
+BoCachiri -73.0 7.5 Cachirí
+BoPurificacion -58.05 -31.55 Purificación
+BoIndiaMuerta -54.295 -34.094 India Muerta
+BoMendoza -68.841 -32.8895 Mendoza
+BoPlumerillo -68.815 -32.84 El Plumerillo, Mendoza
+BoUspallata -69.95 -32.82 Uspallata Pass~Uspallata-Pass
+BoChacabuco -70.685 -32.995 Chacabuco
+BoRecife -34.877 -8.063 Recife
+BoSanFelix -62.622 8.318 San Félix
+BoAngostura -63.5525 8.14 Angostura (Ciudad Bolívar)
+BoAngosturaTown -63.548 8.137 Angostura (Ciudad Bolívar)
+BoTalca -71.62 -35.39 Cancha Rayada, Talca
+BoTalcaTown -71.655 -35.427 Talca
+BoMaipu -70.772 -33.501 Maipú
+BoTalcahuano -73.11 -36.72 Talcahuano
+BoQueseras -67.98 7.707 Las Queseras del Medio
+BoPisba -72.55 5.95 Páramo de Pisba
+BoVargas -73.08 5.735 Pantano de Vargas
+BoBoyaca -73.434 5.45 Boyacá Bridge~Brücke von Boyacá
+BoValdivia -73.4 -39.88 Corral, Valdivia
+BoCadiz -5.93 36.93 Las Cabezas de San Juan
+BoCadizCortes -6.297 36.534 Cádiz
+BoTacuarembo -55.692 -31.093 Tacuarembó
+BoValparaiso -71.627 -33.04 Valparaíso
+BoPisco -76.222 -13.711 Pisco
+BoGuayaquil -79.879 -2.194 Guayaquil
+BoGuayaquilTown -79.883 -2.19 Guayaquil
+BoCallao -77.15 -12.055 Callao
+BoCallaoFort -77.148 -12.063 Real Felipe, Callao
+BoPasco -76.256 -10.683 Cerro de Pasco
+BoSantaAna -70.334 9.468 Santa Ana de Trujillo
+BoLima -77.0305 -12.0455 Lima, Plaza Mayor
+BoLimaTown -77.036 -12.05 Lima
+BoCarabobo -68.17 10.005 Carabobo
+BoPanama -79.535 8.952 Panama~Panama
+BoIca -75.68 -14.03 Macacona, Ica
+BoBombona -77.47 1.18 Bomboná
+BoPichincha -78.529 -0.2185 Pichincha
+BoHuachi -78.64 -1.27 Huachi, Ambato
+BoIpiranga -46.6095 -23.5855 Ipiranga, São Paulo
+BoSalvador -38.512 -12.973 Salvador da Bahia
+BoMoquegua -70.935 -17.195 Moquegua
+BoZepita -69.1 -16.48 Zepita
+BoMaracaibo -71.6 10.7 Lake Maracaibo~Maracaibo-See
+BoJunin -75.974 -11.215 Junín
+BoAyacucho -74.13 -13.043 Quinua, Ayacucho
+BoPotosiHill -65.75 -19.618 Cerro Rico, Potosí
+BoChiloe -73.83 -41.87 Ancud, Chiloé
+BoAgraciada -58.427 -33.808 La Agraciada
+BoItuzaingo -54.9 -30.22 Ituzaingó (Passo do Rosário)
+BoOcana -73.356 8.234 Ocaña
+BoTarqui -79.07 -3.07 Portete de Tarqui
+BoValenciaCongress -68.0045 10.183 Valencia
+BoBerruecos -77.17 1.5 Berruecos
+BoSantaMarta -74.1795 11.2255 San Pedro Alejandrino, Santa Marta
+BoNavarro -59.277 -35.005 Navarro
+BoLondon -0.1445 51.5225 London, Grafton Street~London, Grafton Street
