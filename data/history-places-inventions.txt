@@ -37,6 +37,7 @@ InvBloomington -88.994 40.484 Bloomington
 InvBolton -2.433 53.583 Bolton
 InvBolzano 11.340 46.491 Bolzano~Bozen
 InvBonn 7.095 50.734 Bonn
+InvBorkum 6.670 53.588 Borkum
 InvBoston -71.060 42.358 Boston
 InvBrantRock -70.640 42.080 Brant Rock
 InvBratislava 17.107 48.148 Bratislava~Pressburg
@@ -92,7 +93,7 @@ InvDresden 13.738 51.051 Dresden
 InvDuluth -92.107 46.783 Duluth
 InvDuren 6.493 50.804 Düren
 InvDusseldorf 6.779 51.223 Düsseldorf
-InvEastlakeAlabama -86.800 33.400 Eastlake (Alabama)
+InvEastlakeAlabama -86.730 33.565 Eastlake (Alabama)
 InvEberswalde 13.820 52.835 Eberswalde
 InvEddystoneRocks -4.265 50.180 Eddystone Rocks
 InvEdinburgh -3.196 55.952 Edinburgh
@@ -286,6 +287,7 @@ InvRugby -1.264 52.371 Rugby
 InvSaintDenis 2.354 48.936 Saint-Denis
 InvSaintPaul -93.093 44.944 Saint Paul
 InvSaintPetersburg 30.314 59.939 Saint Petersburg~Sankt Petersburg
+InvSalta 47.067 42.400 Salta, Dagestan
 InvSanDiego -117.165 32.716 San Diego
 InvSanFrancisco -122.419 37.775 San Francisco
 InvSaxonburg -79.810 40.750 Saxonburg
@@ -320,7 +322,7 @@ InvStuttgart 9.177 48.782 Stuttgart
 InvSunderland -1.382 54.905 Sunderland
 InvSwansea -3.943 51.621 Swansea
 InvTerni 12.643 42.563 Terni
-InvTianjin 117.177 39.142 Tianjin
+InvThaonLesVosges 6.420 48.251 Thaon-les-Vosges
 InvTitusville -79.674 41.627 Titusville
 InvToba 136.842 34.483 Toba
 InvTokyo 139.692 35.690 Tokyo~Tokio
@@ -357,6 +359,7 @@ InvWoburn -71.152 42.479 Woburn
 InvWolfenbuttel 10.541 52.164 Wolfenbüttel
 InvWorsley -2.385 53.500 Worsley
 InvWuppertal 7.130 51.260 Wuppertal
+InvWutongqiao 103.815 29.407 Wutongqiao, Sichuan
 InvYonkers -73.898 40.930 Yonkers
 InvYpsilanti -83.613 42.241 Ypsilanti
 InvZabrze 18.786 50.325 Zabrze~Zabrze (Hindenburg)
