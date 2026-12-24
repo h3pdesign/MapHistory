@@ -12,20 +12,20 @@ test('Points of the drawn maps match the projections of the atlas',()=>{
     [geoNaturalEarth1().scale(700).translate([500,300]).rotate([-175,0]).center([0,38]),{globe:false,lon:175,lat:38}]
   ]
   views.push([geoNaturalEarth1().scale(700).translate([500,300]).rotate([165,0]).center([0,38]),{globe:false,lon:-165,lat:38}])
-  for(const [projection,view] of views)for(const place of [[12.48,41.89],[-2.99,53.4],[36.3,33.5],[32.9,24.1]]){
-    const [x,y]=projection(place),at=screenPoint(place,{projection,...view})
+  for(const turned of [0,35,-120])for(const [projection,view] of views)for(const place of [[12.48,41.89],[-2.99,53.4],[36.3,33.5],[32.9,24.1]]){
+    const [x,y]=projection.angle(-turned)(place),at=screenPoint(place,{projection,turned,...view})
     assert.ok(Math.hypot(at[0]-x,at[1]-y)<.02,`${place}: ${at} instead of ${x},${y}`)
   }
 })
 test('A place stays under the fingers while the map is pinched',()=>{
-  for(const globe of [true,false])for(const [lon,lat] of [[15,41],[-175,-24],[178,62]])for(const tilt of globe?[0]:[0,.6]){
-    const before={globe,lon,lat,tilt,scale:400},held=pointAt(before,90,-70)
+  for(const globe of [true,false])for(const [lon,lat] of [[15,41],[-175,-24],[178,40]])for(const tilt of globe?[0]:[0,.6])for(const turned of [0,50,170]){
+    const before={globe,lon,lat,tilt,turned,scale:400},held=pointAt(before,90,-70)
     const same=centreFor(before,held,90,-70)
     assert.ok(Math.hypot(same[0]-lon,same[1]-lat)<1e-6,`${same} instead of ${lon},${lat}`)
     const scale=1500,[east,north]=centreFor({...before,scale},held,40,110)
     const raw=(x,y)=>{const p=geoNaturalEarth1Raw(x,y);return [p[0],p[1]*Math.cos(tilt)]}
     const projection=globe?geoOrthographic().rotate([-east,-north]):geoProjection(raw).rotate([-east,0]).center([0,north])
-    const [x,y]=projection.scale(scale).translate([0,0])(held)
+    const [x,y]=projection.angle(-turned).scale(scale).translate([0,0])(held)
     assert.ok(Math.hypot(x-40,y-110)<.05,`${globe} ${lon},${lat}: ${x},${y}`)
   }
   // Off the globe and beyond the edge of the flat map the numbers stay usable.

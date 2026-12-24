@@ -16,7 +16,7 @@ import {closest,groups,maps} from './maps.js'
 import {plans} from './plans.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
 import {trail,writeAlong} from './routeLabels.js'
-import {begin,centreFor,course,graticule,pointAt,screenPoint,tappable} from './vectorMap.js'
+import {begin,centreFor,course,graticule,pointAt,screenPoint,tappable,upright} from './vectorMap.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import './atlas.css'
@@ -86,15 +86,15 @@ export function createAtlas(){
       <button id="tripStart">Reise abspielen</button>
       <div id="routeKey" hidden></div>
       <button id="tripPin" hidden></button>
-      <div class="windRose" aria-hidden="true">
-        <svg viewBox="-35 -44 70 80">
+      <button class="windRose" id="northUp" aria-label="Nach Norden ausrichten" title="Nach Norden ausrichten" disabled>
+        <svg viewBox="-35 -44 70 80" aria-hidden="true">
           <circle r="26"/><circle r="20" stroke-dasharray="1 3"/>
           <path d="M-17 -17L17 17M-17 17L17 -17"/>
           <path d="M0 -30L5 -5L29 0L5 5L0 30L-5 5L-29 0L-5 -5Z"/>
           <path fill="currentColor" d="M0 -30L5 -5L0 0ZM0 0L29 0L5 5ZM0 0L0 30L-5 5ZM0 0L-29 0L-5 -5Z"/>
           <text y="-34" text-anchor="middle" fill="currentColor" stroke="none">N</text>
         </svg>
-      </div>
+      </button>
       <article id="entry" hidden>
         <button id="dismiss" aria-label="Eintrag schließen"></button>
         <div class="placePicker"></div><div class="placeBody"></div>
@@ -321,7 +321,7 @@ export function createAtlas(){
   const enabled=new Set(Object.keys(journeys))
   // The view of the last frame. Its marks tell which routes are where on the screen.
   let scene={marks:[],towns:[]}
-  let earth,data,original,stops=[],lines=[],hits=[],active,globe=false,lon,lat,zoom,scale,frame,middle
+  let earth,data,original,stops=[],lines=[],hits=[],active,globe=false,lon,lat,zoom,scale,frame,middle,turned=0
   let comparison,chronicle,historical=false,chartBefore
   const expand=get('expandAtlas')
   const native=window.webkit?.messageHandlers?.mapHistory
@@ -373,6 +373,31 @@ export function createAtlas(){
     }
     flight=requestAnimationFrame(move)
   }
+  // Turns the map clockwise. The compass shows it and sets north up again.
+  const northUp=get('northUp')
+  let righting
+  function turnTo(degrees){
+    turned=((degrees+180)%360+360)%360-180
+    northUp.disabled=!turned
+    northUp.style.setProperty('--turned',turned+'deg')
+    draw()
+  }
+  function turnBy(degrees){
+    cancelAnimationFrame(righting)
+    if(!pinned)hideEntry()
+    turnTo(turned+degrees)
+  }
+  northUp.onclick=()=>{
+    cancelAnimationFrame(righting)
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return turnTo(0)
+    const start=performance.now(),from=turned
+    function step(now){
+      const t=clamp((now-start)/300,0,1)
+      turnTo(from*(1-t*t*(3-2*t)))
+      if(t<1)righting=requestAnimationFrame(step)
+    }
+    righting=requestAnimationFrame(step)
+  }
   let requested=false
   async function setMode(next){
     requested=next
@@ -393,6 +418,8 @@ export function createAtlas(){
     hideEntry()
     active=null
     cancelFlight()
+    cancelAnimationFrame(righting)
+    turnTo(0)
     historical=next
     chartChoice.querySelector(`[value=${period}]`).disabled=!next
     el.classList.toggle('historical',next)
@@ -460,9 +487,10 @@ export function createAtlas(){
     middle={at:projection.translate(),fit:scale/zoom}
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
-    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,w,h,alpha:blend,years:historical?chronicle.years():null,theme:layer?charts[selectedChart]:null,marks:[],towns:[]}
+    if(turned)projection.angle(-turned)
+    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,theme:layer?charts[selectedChart]:null,marks:[],towns:[]}
     scene=view
-    paint?.({w,h,dpr,globe,lon,lat,projection,blend:layer?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1})
+    paint?.({w,h,dpr,globe,lon,lat,turned,projection,blend:layer?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1})
     const path=geoPath(projection,ctx)
     function stroke(shape,ink,width,fill){
       ctx.beginPath();path(shape)
@@ -745,7 +773,7 @@ export function createAtlas(){
       title.textContent=p.name+' · '+formatDate(p.date)
       const [x,y]=point(active)
       box.append(title,document.createElement('br'),tr(currentJourney(p.journey_id)[0])+' · '+coord(y,2)+'° '+(y<0?'S':'N')+' · '+coord(x,2)+'° '+(x<0?'W':east()))
-    }else box.textContent=tr(stops.length?'Wähle eine Station auf der Karte oder in der Liste. Scrollen zum Zoomen, Umschalt + Scrollen zum Drehen des Globus.':'Schalte eine Reise ein, um ihre Stationen zu sehen.')
+    }else box.textContent=tr(stops.length?'Wähle eine Station auf der Karte oder in der Liste. Scrollen zum Zoomen, Umschalt + Scrollen zum Drehen des Globus, Umschalt + Ziehen oder zwei Finger zum Drehen der Karte.':'Schalte eine Reise ein, um ihre Stationen zu sehen.')
     draw()
   }
   function focus(f){
@@ -1177,6 +1205,7 @@ export function createAtlas(){
   get('globe').onclick=()=>changeProjection(true)
   get('world').onclick=()=>changeProjection(false)
   get('home').onclick=()=>{
+    northUp.click()
     if(historical)return chronicle.home()
     if(!tour)return overview()
     zoom=tripZoom(tour.id)
@@ -1192,10 +1221,25 @@ export function createAtlas(){
   trackpad(canvas,{
     swipe:(dx,dy)=>move(dx,dy),
     // Fingers on the map are followed below. Safari reports them here as well.
-    rotate:degrees=>{if(globe&&!fingers.size)move(-degrees*scale/57.3,0)},
+    rotate(degrees,twist){
+      if(fingers.size)return
+      if(twist){
+        // A pinch on a trackpad always twists a little.
+        const before=loose(twisted)
+        twisted+=degrees
+        turnBy(loose(twisted)-before)
+      }else if(globe)spin(-degrees*scale/57.3,0)
+    },
     zoom:k=>{if(!fingers.size)magnify(k)}
   })
-  function move(dx,dy){
+  let twisted=0
+  const loose=angle=>Math.sign(angle)*Math.max(0,Math.abs(angle)-10)
+  canvas.addEventListener('gesturestart',()=>{twisted=0})
+  canvas.addEventListener('gestureend',settle)
+  // Close to north the map comes to rest there.
+  function settle(){if(turned&&Math.abs(turned)<6)northUp.click()}
+  const move=(dx,dy)=>spin(...upright(dx,dy,turned))
+  function spin(dx,dy){
     if(tour)follow.setAttribute('aria-pressed','false')
     hideEntry()
     lon=(lon-dx*57.3/scale+540)%360-180
@@ -1205,7 +1249,7 @@ export function createAtlas(){
   }
   canvas.onkeydown=e=>{
     const dir={ArrowUp:[0,28],ArrowDown:[0,-28],ArrowLeft:[28,0],ArrowRight:[-28,0]}[e.key]
-    if(dir){e.preventDefault();move(...dir)}
+    if(dir){e.preventDefault();e.shiftKey&&dir[0]?turnBy(-dir[0]/28*15):move(...dir)}
     if(e.key==='+'||e.key==='=')magnify(1.4)
     if(e.key==='-')magnify(1/1.4)
   }
@@ -1223,19 +1267,28 @@ export function createAtlas(){
   function hold(){
     const [a,b]=[...fingers.values()],box=canvas.getBoundingClientRect()
     return {x:(a.x+b.x)/2-box.left-middle.at[0],y:(a.y+b.y)/2-box.top-middle.at[1],
-      distance:Math.max(20,Math.hypot(a.x-b.x,a.y-b.y))}
+      distance:Math.max(20,Math.hypot(a.x-b.x,a.y-b.y)),angle:Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI}
   }
-  const camera=()=>({globe,lon,lat,scale:middle.fit*zoom,tilt:globe?0:Number(angle.value)*Math.PI/180})
+  const camera=()=>({globe,lon,lat,scale:middle.fit*zoom,turned,tilt:globe?0:Number(angle.value)*Math.PI/180})
   function startPinch(){
     drag=null
     for(const id of fingers.keys())canvas.setPointerCapture(id)
-    pinch=hold()
+    pinch={...hold(),twist:0,turning:false}
+    pinch.first=pinch.distance
     pinch.point=pointAt(camera(),pinch.x,pinch.y)
   }
   function movePinch(){
     const last=pinch
-    pinch={...hold(),point:last.point}
+    pinch={...last,...hold()}
     magnify(pinch.distance/last.distance)
+    const step=((pinch.angle-last.angle+540)%360+360)%360-180
+    pinch.twist+=step
+    if(pinch.turning)turnBy(step)
+    else{
+      // Fingers that pinch always twist a little. The map turns once they clearly go around each other.
+      const around=Math.abs(pinch.twist)*Math.PI/360*pinch.distance
+      pinch.turning=Math.abs(pinch.twist)>12&&around>14&&around>.7*Math.abs(pinch.distance-pinch.first)/2
+    }
     if(tour&&follow.getAttribute('aria-pressed')==='true')return
     // Close to a pole a small step sideways would spin the globe.
     if(globe&&Math.abs(pinch.point[1])>70)move(pinch.x-last.x,pinch.y-last.y)
@@ -1276,7 +1329,8 @@ export function createAtlas(){
     drag.x=e.clientX;drag.y=e.clientY
     if(drag.distance>slack(e)){
       if(!canvas.hasPointerCapture(e.pointerId))canvas.setPointerCapture(e.pointerId)
-      move(dx,dy)
+      if(e.shiftKey&&e.pointerType==='mouse')turnBy(dx/2)
+      else move(dx,dy)
     }
   })
   canvas.onpointerleave=()=>{chronicle?.peek();if(!pinned)hideEntry()}
@@ -1287,13 +1341,14 @@ export function createAtlas(){
     if(pinched){
       dragged=e.timeStamp
       pinch=null
+      settle()
       if(fingers.size>1)startPinch()
       // The finger that stays goes on moving the map and never counts as a tap.
       else for(const [id,{x,y}] of fingers)drag={id,x,y,distance:Infinity}
       return
     }
     if(drag?.id!==e.pointerId)return
-    if(drag.distance>slack(e))dragged=e.timeStamp
+    if(drag.distance>slack(e)){dragged=e.timeStamp;settle()}
     else if(e.type==='pointerup'&&e.target===canvas){
       // A town lies on the routes that meet there, so it comes before them.
       const f=hit(e),touch=e.pointerType==='touch',town=!f&&!tour&&townOf(e,touch?14:5)

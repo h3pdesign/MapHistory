@@ -19,8 +19,10 @@
 .atlasMap canvas:active{cursor:grabbing}
 .atlasSurface{pointer-events:none;filter:drop-shadow(0 10px 24px #04141988)}
 .isGlobe .atlasSurface{filter:drop-shadow(0 0 18px #76dedc30) drop-shadow(0 16px 36px #00131aad)}
-.windRose{position:absolute;top:17px;left:20px;pointer-events:none;color:#fff;opacity:.9;filter:drop-shadow(0 1px 3px #0e2730b0)}
-.windRose svg{width:63px;height:74px;stroke:currentColor;fill:none;stroke-width:.7;font:11px var(--serif)}
+#atlas .windRose{position:absolute;top:17px;left:20px;display:block;padding:0;border-radius:14px;background:none;color:#fff;opacity:.9;filter:drop-shadow(0 1px 3px #0e2730b0);touch-action:none}
+#atlas .windRose:disabled{pointer-events:none}
+#atlas .windRose:enabled{background:#fff;color:var(--text);opacity:1;filter:none;box-shadow:var(--floating)}
+.windRose svg{display:block;transform:rotate(var(--turned,0deg));width:63px;height:74px;stroke:currentColor;fill:none;stroke-width:.7;font:11px var(--serif)}
 .atlasZoom.card,#atlas .atlasZoom{position:absolute;z-index:2;bottom:40px;right:20px;overflow:hidden;background:#fff;color:var(--text);border:0;border-radius:10px;box-shadow:var(--floating)}
 .atlasZoom button{width:40px;height:40px}
 .atlasZoom button+button{border-top:1px solid var(--line);border-radius:0}
@@ -68,7 +70,7 @@
 #atlas #dismiss{position:absolute;right:4px;top:4px}
 #atlas #dismiss svg{width:16px}
 .entrySource a{white-space:nowrap}
-@media(max-width:970px){.atlasBar small{display:none}.windRose{left:10px;top:10px}.windRose svg{width:43px;height:52px}}
+@media(max-width:970px){.atlasBar small{display:none}#atlas .windRose{left:10px;top:10px}.windRose svg{width:43px;height:52px}}
 @media(max-width:760px){
   #atlas[open]{grid-template-columns:100%;grid-template-rows:56px minmax(175px,55%) minmax(0,1fr)}
   .atlasBar{padding:0 10px;gap:8px}.atlasBar h1{font-size:17px}

@@ -372,7 +372,7 @@ export async function createSurface(host,redraw=()=>{}){
     uniforms.bounds.value.set((west+east)/720+.5,(south+north)/360+.5,(east-west)/360,(north-south)/180)
     if(previous!==chart)previous.dispose()
   }
-  function paint({w,h,dpr,globe,lon,lat,projection,blend,gain,tilt,tone,dim=1}){
+  function paint({w,h,dpr,globe,lon,lat,projection,blend,gain,tilt,tone,dim=1,turned=0}){
     if(w!==width||h!==height||dpr!==ratio){
       width=w;height=h;ratio=dpr
       renderer.setPixelRatio(dpr)
@@ -384,6 +384,7 @@ export async function createSurface(host,redraw=()=>{}){
     camera.updateProjectionMatrix()
     mesh.geometry=globe?sphere:flat
     const rad=Math.PI/180
+    camera.rotation.z=turned*rad
     mesh.rotation.set(globe?lat*rad:-tilt,globe?-(90+lon)*rad:0,0,'XYZ')
     uniforms.roundEarth.value=globe
     uniforms.offset.value=globe?0:lon/360
@@ -396,7 +397,9 @@ export async function createSurface(host,redraw=()=>{}){
     uniforms.pixels.value=scale*dpr*Math.PI/180
     tone?.forEach((c,i)=>uniforms.tones.value[i].set(...c))
     chartTiles(lon,lat,scale*dpr*2*Math.PI,blend)
-    terrain(lon,lat,scale,dpr,w,h,globe)
+    // The upright area around a turned view.
+    const cos=Math.abs(Math.cos(turned*rad)),sin=Math.abs(Math.sin(turned*rad))
+    terrain(lon,lat,scale,dpr,w*cos+h*sin,h*cos+w*sin,globe)
     renderer.render(scene,camera)
   }
   return Object.assign(paint,{setChart,maxSize:renderer.capabilities.maxTextureSize})

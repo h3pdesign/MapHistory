@@ -40,7 +40,7 @@ export function trackpad(canvas,{swipe,rotate,zoom}) {
       gesture.scale=e.scale
     }
     if(Number.isFinite(e.rotation)&&e.rotation!==gesture.rotation){
-      rotate(e.rotation-gesture.rotation)
+      rotate(e.rotation-gesture.rotation,true)
       gesture.rotation=e.rotation
     }
   })
