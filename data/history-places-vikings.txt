@@ -1,0 +1,73 @@
+Salme 22.25 58.17 Salme, Saaremaa
+RibeTown 8.77 55.33 Ribe
+LadogaOld 32.3 60 Staraya Ladoga~Alt-Ladoga
+Iona -6.39 56.335 Iona
+Rathlin -6.2 55.29 Rathlin Island~Rathlin
+StPatricksIsland -6.07 53.585 St Patrick’s Island~St. Patrick’s Island
+Hedeby 9.566 54.491 Hedeby~Haithabu
+BirkaTown 17.544 59.335 Birka
+KaupangTown 10.08 59.03 Kaupang, Skiringssal
+Oseberg 10.45 59.31 Oseberg
+Sheppey 0.83 51.41 Isle of Sheppey~Insel Sheppey
+Corunna -8.4 43.37 A Coruña
+Thanet 1.36 51.35 Isle of Thanet~Insel Thanet
+LoughNeagh -6.4 54.62 Lough Neagh
+Carlingford -6.12 54.04 Carlingford Lough
+ToursTown 0.685 47.394 Tours
+Wearmouth -1.375 54.913 Wearmouth
+Portland -2.44 50.55 Portland, Dorset
+Ingelheim 8.07 49.98 Ingelheim
+Bolghar 49.05 54.97 Bolghar~Bolgar
+AlgecirasPort -5.45 36.13 Algeciras
+Nekor -3.83 35.1 Nekor
+Camargue 4.6 43.5 Camargue
+Luni 10.017 44.064 Luni
+Reydarfjord -14.2 65.03 Reyðarfjörður
+Reykjavik -21.94 64.147 Reykjavík
+TorshavnFaroe -6.77 62.01 Faroe Islands~Färöer
+JorvikYork -1.08 53.958 York · Jorvik
+NovgorodV 31.28 58.52 Novgorod~Nowgorod
+Dumbarton -4.563 55.936 Dumbarton Rock
+Hoxne 1.2 52.35 East Anglia~Ostanglien
+AshdownV -1.25 51.55 Ashdown, Berkshire
+Torksey -0.75 53.3 Torksey
+Repton -1.55 52.84 Repton
+EdingtonV -2.1 51.28 Edington
+Hafrsfjord 5.65 58.93 Hafrsfjord
+WormsMetz 8.36 49.63 Worms
+Truso 19.45 54.07 Truso, near Elbląg~Truso bei Elbing
+SaintClair 1.69 49.2 Saint-Clair-sur-Epte
+Cuerdale -2.66 53.755 Cuerdale
+Waterford -7.11 52.26 Waterford
+Ladby 10.62 55.43 Ladby
+BakuBay 50.0 40.3 Off Baku~Vor Baku
+Barda 47.13 40.374 Barda
+Brunanburh -3.0 53.33 Brunanburh? · Wirral
+FiveBoroughs -1.13 52.95 Five Boroughs~Fünf Burgen
+ItilV 47.9 46.1 Itil, Volga delta~Itil, Wolgadelta
+Silistra 27.26 44.12 Dorostolon
+Khortytsia 35.08 47.83 Khortytsia~Chortyzja
+Trelleborg 11.265 55.394 Trelleborg
+Fyrkat 9.77 56.623 Fyrkat
+TaraHill -6.61 53.578 Tara
+Brattahlid -45.516 61.153 Brattahlíð
+Herjolfsnes -44.7 59.99 Southern Greenland~Südgrönland
+LAnseAuxMeadows -55.533 51.596 L’Anse aux Meadows
+MaldonE 0.7 51.715 Maldon
+ChersonV 33.49 44.61 Chersonesos
+Trondheim 10.4 63.43 Trondheim · Nidaros
+SvolderSea 13.2 54.8 Svolder? · near Rügen~Svolder? · bei Rügen
+Clontarf -6.21 53.365 Clontarf, Dublin
+Gainsborough -0.77 53.4 Gainsborough
+Ashingdon 0.68 51.61 Assandun? · Ashingdon
+Stiklestad 11.56 63.8 Stiklestad
+SicilyV 15.29 37.07 Sicily · Syracuse~Sizilien · Syrakus
+Gripsholm 17.219 59.256 Gripsholm
+RoskildeFjord 12.08 55.66 Roskilde
+Fulford -1.07 53.93 Fulford, York
+StamfordBridge -0.914 53.99 Stamford Bridge
+Hvalsey -45.782 60.828 Hvalsey, Greenland~Hvalsey, Grönland
+Lisbon844 -9.139 38.714 Lisbon~Lissabon
+HagiaSophiaV 28.98 41.0086 Constantinople · Hagia Sophia~Konstantinopel · Hagia Sophia
+WolinExile 14.617 53.843 Jumne? · Wolin
+Shaftesbury -2.198 51.005 Shaftesbury

@@ -19,25 +19,30 @@ export function firstFrom(rows,year){
 // not on the view, which keeps markers still while the globe turns.
 export function cluster(ranked,angle){
   const size=2*Math.sin(Math.min(angle,Math.PI)/2),cells=new Map(),groups=[]
+  // Cells that share a number only add candidates, because the distance decides.
+  const cell=(i,j,k)=>Math.imul(i,73856093)^Math.imul(j,19349663)^Math.imul(k,83492791)
   for(const row of ranked){
-    const c=Math.cos(row[6]*rad)
-    const v=[c*Math.cos(row[5]*rad),c*Math.sin(row[5]*rad),Math.sin(row[6]*rad)]
-    const [i,j,k]=v.map(n=>Math.floor((n+1)/size))
+    const [x,y,z]=row.v??=vector(row)
+    const i=Math.floor((x+1)/size),j=Math.floor((y+1)/size),k=Math.floor((z+1)/size)
     let best,near=size*size
     for(let a=i-1;a<=i+1;a++)for(let b=j-1;b<=j+1;b++)for(let d=k-1;d<=k+1;d++){
-      for(const group of cells.get(a+','+b+','+d)||[]){
-        const gap=(group.v[0]-v[0])**2+(group.v[1]-v[1])**2+(group.v[2]-v[2])**2
+      const found=cells.get(cell(a,b,d))
+      if(found)for(const group of found){
+        const v=group.v,gap=(v[0]-x)**2+(v[1]-y)**2+(v[2]-z)**2
         if(gap<near){near=gap;best=group}
       }
     }
     if(best){best.items.push(row);continue}
-    const group={v,point:[row[5],row[6]],items:[row]}
-    const key=i+','+j+','+k
-    if(!cells.has(key))cells.set(key,[])
-    cells.get(key).push(group)
+    const group={v:row.v,point:[row[5],row[6]],items:[row]},key=cell(i,j,k)
+    if(cells.has(key))cells.get(key).push(group)
+    else cells.set(key,[group])
     groups.push(group)
   }
   return groups
+}
+function vector(row){
+  const c=Math.cos(row[6]*rad)
+  return [c*Math.cos(row[5]*rad),c*Math.sin(row[5]*rad),Math.sin(row[6]*rad)]
 }
 
 // Share of each category in a group, largest first, as parts of a full turn.
@@ -50,10 +55,7 @@ export function mix(items){
 
 // Middle of a group on the sphere and the angle from there to its farthest event.
 export function spread(items){
-  const vectors=items.map(row=>{
-    const c=Math.cos(row[6]*rad)
-    return [c*Math.cos(row[5]*rad),c*Math.sin(row[5]*rad),Math.sin(row[6]*rad)]
-  })
+  const vectors=items.map(vector)
   const sum=[0,1,2].map(i=>vectors.reduce((n,v)=>n+v[i],0)),length=Math.hypot(...sum)||1
   const [x,y,z]=sum.map(n=>n/length)
   const far=Math.max(...vectors.map(v=>Math.hypot(v[0]-x,v[1]-y,v[2]-z)))

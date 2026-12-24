@@ -1,0 +1,84 @@
+RevBoston -71.0565 42.3588 Boston
+RevGriffinsWharf -71.0525 42.3536 Boston · Griffin’s Wharf
+RevLexington -71.2308 42.4494 Lexington
+RevBunkerHill -71.0608 42.3764 Charlestown · Breed’s Hill
+RevCambridge -71.1217 42.3766 Cambridge, Massachusetts
+RevDorchester -71.0464 42.3327 Boston · Dorchester Heights
+RevCarpentersHall -75.1472 39.9481 Philadelphia · Carpenters’ Hall
+RevIndependenceHall -75.15 39.9489 Philadelphia · Independence Hall
+RevPhiladelphia -75.1452 39.9526 Philadelphia
+RevTiconderoga -73.3875 43.8417 Fort Ticonderoga
+RevStJohns -73.2517 45.2989 Fort Saint-Jean
+RevMontreal -73.5538 45.508 Montreal
+RevQuebec -71.2085 46.8125 Quebec City~Québec
+RevDeadRiver -70.45 45.25 Dead River, Maine
+RevNorfolk -76.2859 36.8468 Norfolk, Virginia
+RevGreatBridge -76.2392 36.7214 Great Bridge
+RevMooresCreek -78.1097 34.4578 Moores Creek Bridge
+RevSullivansIsland -79.8577 32.7594 Sullivan’s Island
+RevBrooklyn -73.981 40.665 Brooklyn
+RevHarlem -73.9636 40.8119 Harlem Heights
+RevKipsBay -73.9747 40.7364 Kip’s Bay
+RevNewYork -74.0135 40.7033 New York
+RevValcour -73.4303 44.6106 Valcour Island
+RevWhitePlains -73.78 41.03 White Plains
+RevFortWashington -73.938 40.853 Fort Washington
+RevFortLee -73.9631 40.8503 Fort Lee
+RevTrenton -74.7647 40.2203 Trenton
+RevPrinceton -74.675 40.33 Princeton
+RevRidgefield -73.5014 41.3053 Ridgefield
+RevMorristown -74.4667 40.7964 Morristown
+RevHubbardton -73.1386 43.6953 Hubbardton
+RevStanwix -75.4553 43.2106 Fort Stanwix
+RevOriskany -75.3694 43.1772 Oriskany
+RevBennington -73.3044 42.9386 Bennington · Walloomsac
+RevSaratoga -73.6375 42.9989 Saratoga
+RevSchuylerville -73.5818 43.1 Saratoga · Schuylerville
+RevHighlandForts -73.9897 41.3228 Fort Montgomery
+RevCoochsBridge -75.7267 39.6397 Cooch’s Bridge
+RevBrandywine -75.5901 39.872 Brandywine
+RevPaoli -75.5194 40.0283 Paoli
+RevGermantown -75.1743 40.0399 Germantown
+RevFortMercer -75.1874 39.8692 Fort Mercer
+RevFortMifflin -75.2132 39.8749 Fort Mifflin
+RevWhitemarsh -75.23 40.12 Whitemarsh
+RevValleyForge -75.4389 40.0969 Valley Forge
+RevMonmouth -74.2995 40.2589 Monmouth
+RevNewport -71.263 41.596 Portsmouth, Rhode Island
+RevNewportTown -71.3128 41.4901 Newport, Rhode Island
+RevCherryValley -74.7564 42.7942 Cherry Valley
+RevKaskaskia -89.9164 37.9214 Kaskaskia
+RevVincennes -87.5356 38.6792 Vincennes
+RevSavannah -81.0944 32.0817 Savannah
+RevPortRoyal -80.74 32.47 Port Royal Island
+RevKettleCreek -82.8858 33.6908 Kettle Creek
+RevBrierCreek -81.4828 32.8116 Brier Creek
+RevStonoFerry -80.1339 32.757 Stono Ferry
+RevStonyPoint -73.9735 41.2418 Stony Point
+RevPenobscot -68.8056 44.391 Penobscot Bay · Castine
+RevNewtown -76.7333 42.0453 Newtown
+RevChenussio -77.84 42.77 Chenussio · Genesee
+RevFlamborough -0.0833 54.1163 Flamborough Head
+RevBatonRouge -91.1876 30.4507 Baton Rouge
+RevMobile -88.0415 30.6861 Mobile
+RevPensacola -87.2169 30.4213 Pensacola
+RevCharleston -79.9325 32.7861 Charleston
+RevWaxhaws -80.6258 34.742 Waxhaws
+RevRamsours -81.2591 35.4784 Ramsour’s Mill
+RevCamden -80.6139 34.3646 Camden
+RevKingsMountain -81.3806 35.1425 Kings Mountain
+RevWestPoint -73.955 41.395 West Point
+RevRichmond -77.4344 37.5341 Richmond, Virginia
+RevCowpens -81.816 35.1368 Cowpens
+RevCowansFord -80.9519 35.4283 Cowan’s Ford
+RevDan -78.8996 36.6961 Dan River · Boyd’s Ferry
+RevGuilford -79.844 36.132 Guilford Court House
+RevHobkirk -80.6072 34.2744 Hobkirk’s Hill
+RevNinetySix -82.0217 34.1469 Ninety Six
+RevGreenSpring -76.8031 37.2575 Green Spring
+RevCapes -75.5392 36.9675 Chesapeake Bay
+RevEutaw -80.2987 33.4073 Eutaw Springs
+RevYorktown -76.5025 37.2308 Yorktown
+RevBlueLicks -83.9946 38.4284 Blue Licks
+RevNewburgh -74.06 41.4728 Newburgh · New Windsor
+RevPhilipsburg -73.84 41.02 Philipsburg

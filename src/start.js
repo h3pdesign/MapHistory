@@ -4,7 +4,7 @@ import {battles} from './battles/index.js'
 import './battles/tones.js'
 import {regions,studyRegions} from './regions.js'
 import german from './research.de.json'
-import {areas} from './maps.js'
+import {areaGroups} from './maps.js'
 import {links,sectionOf} from './links.js'
 import './start.css'
 
@@ -15,12 +15,12 @@ const sections=()=>[
   {id:'history',name:t('History of the World','Weltgeschichte'),
     text:t('Battles, politics, nature, inventions, people and culture on a globe with a timeline.','Schlachten, Politik, Natur, Erfindungen, Menschen und Kultur auf einem Globus mit Zeitleiste.'),
     groups:[
-      [t('Regions','Regionen'),areas.map(({id,name})=>[t(...name),'?area='+id])],
+      ...areaGroups.map(({name,areas})=>[t(...name),areas.map(({id,name})=>[t(...name),'?area='+id])]),
       [t('Old maps of Europe','Alte Europakarten'),[['spruner500','c. 500','ca. 500'],['janvier1762','1762'],['europe1812','1812'],['sduk1844','1844'],['rand1912','1912']].map(([chart,en,de=en])=>[t(en,de),'?area=U&chart='+chart])]
     ]},
   {id:'expeditions',name:'Discovering the World',
     text:t('Voyages by sea, river, land and ice. Follow a journey stop by stop or compare several.','Reisen über See, Flüsse, Land und Eis. Folgen Sie einer Reise von Station zu Station oder vergleichen Sie mehrere.'),
-    groups:[[t('Journeys','Reisen'),[[t('Cook and Forster','Cook und Forster'),''],[t('Search all expeditions','Alle Expeditionen durchsuchen'),'?list']]],
+    groups:[[t('Journeys','Reisen'),[[t('Cook and Forster','Cook und Forster'),''],[t('Viking voyages','Fahrten der Wikinger'),'?list&q=viking'],[t('Search all expeditions','Alle Expeditionen durchsuchen'),'?list']]],
       [t('By type','Nach Art'),[['sea','Sea','Seefahrt'],['river','River','Fluss'],['land','Land','Landweg'],['polar','Polar','Polarreise']].map(([mode,en,de])=>[t(en,de),'?list='+mode])]]},
   {id:'battles',name:t('Napoleonic Battles','Napoleonische Schlachten'),
     text:t('Printed plans and real terrain, animated phase by phase.','Gedruckte Pläne und echtes Gelände, Phase für Phase animiert.'),

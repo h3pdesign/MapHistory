@@ -33,18 +33,36 @@ export function smooth(points,steps=7){
 }
 export const overlaps=(a,b)=>a[0]<=b[1]&&a[1]>=b[0]
 
+// Gives routes that share a stretch their own lanes, so that neither hides the other.
+export function lanes(routes){
+  const done=[]
+  return routes.map(points=>{
+    const stops=[],parts=new Set()
+    for(let i=0;i<points.length;i+=2)stops.push(points[i].toFixed(3)+','+points[i+1].toFixed(3))
+    stops.slice(1).forEach((stop,i)=>parts.add([stops[i],stop].sort().join(' ')))
+    const used=done.filter(d=>[...parts].some(part=>d.parts.has(part))).map(d=>d.lane)
+    let lane=0
+    while(used.includes(lane))lane++
+    done.push({parts,lane})
+    return lane
+  })
+}
+
 export function campaignMap(draw,file){
   let data,loading,focus=null,buttons=[]
   const at=[0,0,0]
   function load(){
     return loading??=read('campaigns/'+file).then(({sides,campaigns})=>{
-      data={sides,campaigns:campaigns.map(c=>({...c,routes:c.routes.map(([side,kind,years,en,de,when,wann,places])=>{
-        const route=shape(places,1000),line=smooth(route.points)
-        let x=0,y=0
-        // The smooth line bends a little beyond its places.
-        const item=shape(line.flatMap(v=>v).map((v,i)=>{const whole=Math.round(v*2000),step=whole-(i%2?y:x);if(i%2)y=whole;else x=whole;return step}),2000)
-        return Object.assign(item,{side,kind,years,colour:sides[side][0],names:[en,de],dates:[when,wann]})
-      })}))}
+      data={sides,campaigns:campaigns.map(c=>{
+        const courses=c.routes.map(r=>shape(r.at(-1),1000)),lane=lanes(courses.map(r=>r.points))
+        return {...c,routes:c.routes.map(([side,kind,years,en,de,when,wann],n)=>{
+          const route=courses[n],line=smooth(route.points)
+          let x=0,y=0
+          // The smooth line bends a little beyond its places.
+          const item=shape(line.flatMap(v=>v).map((v,i)=>{const whole=Math.round(v*2000),step=whole-(i%2?y:x);if(i%2)y=whole;else x=whole;return step}),2000)
+          return Object.assign(item,{side,kind,years,lane:lane[n],colour:sides[side][0],names:[en,de],dates:[when,wann]})
+        })}
+      })}
     }).catch(error=>{loading=null;throw error})
   }
   // A chosen campaign stays alone on the map until the visible years change.
@@ -66,10 +84,10 @@ export function campaignMap(draw,file){
     for(const r of routes(campaigns,view.years)){
       r.trace=null
       if(!seen(r))continue
-      const v=vectors(r,view.globe),trace=[]
+      const v=vectors(r,view.globe),turn=place.turn?.(r),trace=[],aside=r.lane*width*1.4
       for(let i=0;i<v.length;i+=3){
-        place(v,i,at)
-        if(at[2]>0)trace.push([at[0],at[1]])
+        place(v,i,at,turn)
+        if(at[2]>0)trace.push([at[0]+aside,at[1]+aside])
         else if(trace.length)break
       }
       if(trace.length<2)continue

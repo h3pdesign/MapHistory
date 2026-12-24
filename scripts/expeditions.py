@@ -121,7 +121,7 @@ def compile_archive(db):
             if len(chunk)==8:
                 files.append(chunk)
                 chunk={}
-        terms=normal(' '.join([key,years,people,en,de,places,*[p[2] for p in stops]]))
+        terms=normal(' '.join([key,'wikinger viking'*(key.startswith('viking-') or key in ('vinland','fadlan')),years,people,en,de,places,*[p[2] for p in stops]]))
         areas=[i for i,(_,_,w,s,e,n) in enumerate(regions)
                if any(s<=y<=n and (w<=x<=e if w<=e else x>=w or x<=e) for x,y,*_ in stops)]
         index.append(dict(id=key,areas=areas,year=year,years=years,kind=kind,people=people,en=en,de=de,count=len(stops),page=shard,terms=terms))

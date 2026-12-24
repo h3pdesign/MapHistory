@@ -1,0 +1,21 @@
+Aachen 6.0839 50.7747 Aachen
+SantiagoDeCompostela -8.5446 42.8806 Santiago de Compostela
+SanGimignano 11.0431 43.4677 San Gimignano
+Vezelay 3.7487 47.4664 Vézelay
+Durham -1.5762 54.7732 Durham
+Fontenay 4.3890 47.6394 Fontenay Abbey~Abtei Fontenay
+Chartres 1.4878 48.4478 Chartres
+Provins 3.2992 48.5603 Provins
+Artlenburg 10.4869 53.3750 Artlenburg
+Roskilde 12.0803 55.6427 Roskilde
+LondonSteelyard -0.0908 51.5113 The Steelyard, London~Stalhof, London
+NovgorodPeterhof 31.2847 58.5185 Peterhof, Novgorod~Peterhof, Nowgorod
+NovgorodSophia 31.2767 58.5220 Saint Sophia, Novgorod~Sophienkathedrale, Nowgorod
+Schollenen 8.5903 46.6470 Schöllenen Gorge~Schöllenenschlucht
+GotthardPass 8.5672 46.5592 Gotthard Pass~Gotthardpass
+KrakowMarket 19.9373 50.0617 Kraków~Krakau
+Visby 18.2948 57.6409 Visby
+Malbork 19.0278 54.0398 Malbork Castle~Marienburg
+BergenBryggen 5.3245 60.3975 Bryggen, Bergen
+Stralsund 13.0909 54.3152 Stralsund
+NovgorodTransfiguration 31.2969 58.5169 Church of the Transfiguration, Novgorod~Verklärungskirche, Nowgorod
