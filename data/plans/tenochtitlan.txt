@@ -36,8 +36,8 @@ b|0|1502||?|Palace of Moctezuma II|Palast Moctezumas II.|poly:-99.1322,19.4323 -
 b|0|1469||?|Palace of Axayacatl|Palast des Axayacatl|poly:-99.1344,19.4349 -99.1360,19.4351 -99.1363,19.4337 -99.1346,19.4334
 t|2|||~|Shrine of Ehecatl at the causeway|Ehecatl-Schrein am Dammweg|at:-99.13271,19.42528
 t|0|1337|||Templo Mayor of Tlatelolco|Templo Mayor von Tlatelolco|at:-99.13738,19.45117+at:-99.13786,19.45110+at:-99.13760,19.45110+at:-99.13772,19.45120+at:-99.13767,19.45118
-t|1|1337|||Calendar Temple|Kalendertempel|at:-99.13768,19.45081
-t|1|1337|||Temple of Ehecatl|Tempel des Ehecatl|at:-99.13801,19.45069
-x|1|1337|||Great Base (Gran Basamento)|Großer Sockel (Gran Basamento)|at:-99.13753,19.45166
+t|1|1337||?|Calendar Temple|Kalendertempel|at:-99.13768,19.45081
+t|1|1454||~|Temple of Ehecatl|Tempel des Ehecatl|at:-99.13801,19.45069
+x|1|1337||?|Great Base (Gran Basamento)|Großer Sockel (Gran Basamento)|at:-99.13753,19.45166
 a|1|1350||?|Market of Tlatelolco|Markt von Tlatelolco|l:-99.1352,19.4516
 z|9|1337|||||poly:-99.13818,19.4506 -99.13812,19.4518 -99.13700,19.4521 -99.13695,19.4515 -99.13730,19.4513 -99.13740,19.4506
