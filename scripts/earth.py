@@ -38,7 +38,11 @@ PARTS = {6: [(29.9, 30.1, 32.5, 31.4), (30.4, 28.9, 31.4, 30.1), (30.6, 27.5, 31
 # Further regions with finer tiles: for each level the boxes to cover, west, south, east and north.
 # File names count from the west and north of LEVELS, which must stay as they are. Columns run
 # around the Earth and rows north of the origin are negative.
-MORE = {}
+MORE = {
+    'medieval': {4: [(-6.7, 47.3, 24.7, 56.2), (-6.7, 56.3, -2.3, 58.4), (4.6, 58.6, 11.2, 62.9)]},
+    'revolution': {1: [(-90, 28, -62, 49)], 2: [(-90, 28, -63, 49)], 3: [(-90, 28, -63, 49)],
+                   4: [(-76.5, 40.5, -69.75, 45), (-78.75, 36, -74.25, 40.5), (-83.25, 31.5, -76.5, 36)]},
+}
 
 
 @lru_cache(600)

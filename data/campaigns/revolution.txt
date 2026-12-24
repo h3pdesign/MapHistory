@@ -1,0 +1,93 @@
+# Advances and retreats of the American War of Independence. scripts/campaigns.py describes the format.
+# Routes join documented stops. The course between them is approximate. Points at sea have no name.
+side A | #1f5a99 | Americans | Amerikaner
+side B | #b5261e | British and allies | Briten und Verbündete
+side F | #6b4fa3 | French | Franzosen
+side S | #b8790a | Spanish | Spanier
+
+= boston | 1775-1776 | -71.6,42.9,22 | Boston 1775–1776 | Boston 1775–1776
+B a | Smith to Concord | Smith nach Concord | 18–19 April 1775 | 18.–19. April 1775 | Boston -71.0565,42.3588; Lexington -71.2308,42.4494; Concord -71.3489,42.4604
+A a | Knox brings the guns | Knox holt die Geschütze | December 1775 – January 1776 | Dezember 1775 – Januar 1776 | Fort Ticonderoga -73.3875,43.8417; Fort George -73.7114,43.4203; Albany -73.7562,42.6526; Springfield -72.5898,42.1015; Worcester -71.8023,42.2626; Framingham -71.4489,42.2793; Cambridge -71.1217,42.3766
+B s | British leave Boston | Briten verlassen Boston | from 17 March 1776 | ab 17. März 1776 | Boston -71.0565,42.3588; - -70.2,42.3; - -66.5,42.8; - -64,44; Halifax -63.5752,44.6488
+
+= canada | 1775-1776 | -71.6,45,14 | Invasion of Canada | Feldzug nach Kanada
+A a | Montgomery | Montgomery | August – December 1775 | August – Dezember 1775 | Fort Ticonderoga -73.3875,43.8417; Crown Point -73.4369,44.0288; Île aux Noix -73.266,45.125; Fort Saint-Jean -73.2517,45.2989; Montreal -73.5538,45.508; Sorel -73.113,46.042; Trois-Rivières -72.5477,46.3432; Quebec -71.2085,46.8125
+A a | Arnold through Maine | Arnold durch Maine | September – November 1775 | September – November 1775 | Cambridge -71.1217,42.3766; Newburyport -70.8787,42.8126; - -70.3,43.3; - -69.8,43.7; Fort Western -69.7655,44.3165; Fort Halifax -69.63,44.5397; Norridgewock Falls -69.84,44.77; Great Carrying Place -70.07,45.17; Dead River -70.45,45.25; Lake Mégantic -70.885,45.49; Sartigan -70.65,46.1; Point Lévis -71.17,46.81; Quebec -71.2085,46.8125
+A r | American retreat | Rückzug der Amerikaner | May – July 1776 | Mai – Juli 1776 | Quebec -71.2085,46.8125; Trois-Rivières -72.5477,46.3432; Sorel -73.113,46.042; Fort Saint-Jean -73.2517,45.2989; Île aux Noix -73.266,45.125; Crown Point -73.4369,44.0288; Fort Ticonderoga -73.3875,43.8417
+B a | Carleton | Carleton | June – October 1776 | Juni – Oktober 1776 | Quebec -71.2085,46.8125; Trois-Rivières -72.5477,46.3432; Sorel -73.113,46.042; Fort Saint-Jean -73.2517,45.2989; Valcour Island -73.4303,44.6106; Crown Point -73.4369,44.0288
+
+= newyork | 1776 | -74.2,40.8,60 | New York and New Jersey | New York und New Jersey
+B s | Howe’s fleet | Howes Flotte | June – July 1776 | Juni – Juli 1776 | Halifax -63.5752,44.6488; - -64,43.6; - -69,40.6; - -72,40.2; Sandy Hook -74,40.45; Staten Island -74.09,40.61
+B a | Howe | Howe | 22 August – 16 November 1776 | 22. August – 16. November 1776 | Staten Island -74.09,40.61; Gravesend -73.975,40.585; Jamaica Pass -73.895,40.68; Brooklyn -73.981,40.665; Kip’s Bay -73.9747,40.7364; Throgs Neck -73.795,40.81; Pell’s Point -73.8105,40.8662; White Plains -73.78,41.03; Fort Washington -73.938,40.853
+A r | Washington leaves New York | Washington räumt New York | 29 August – November 1776 | 29. August – November 1776 | Brooklyn -73.981,40.665; New York -74.0135,40.7033; Harlem Heights -73.9636,40.8119; White Plains -73.78,41.03; North Castle -73.7,41.13; Peekskill -73.9235,41.2901; Hackensack -74.0435,40.8859
+A r | Washington crosses New Jersey | Washington durch New Jersey | 20 November – 8 December 1776 | 20. November – 8. Dezember 1776 | Fort Lee -73.9631,40.8503; Hackensack -74.0435,40.8859; Newark -74.1724,40.7357; New Brunswick -74.4518,40.4862; Princeton -74.6672,40.3487; Trenton -74.7647,40.2203
+B a | Cornwallis | Cornwallis | 20 November – 8 December 1776 | 20. November – 8. Dezember 1776 | Fort Lee -73.9631,40.8503; Hackensack -74.0435,40.8859; Newark -74.1724,40.7357; New Brunswick -74.4518,40.4862; Princeton -74.6672,40.3487; Trenton -74.7647,40.2203
+B s | Landing at Newport | Landung in Newport | December 1776 | Dezember 1776 | New York -74.0135,40.7033; - -73.7,40.82; - -72.8,41.12; - -71.8,41.22; Newport -71.3128,41.4901
+
+= trenton | 1776-1777 | -74.65,40.45,150 | Trenton and Princeton | Trenton und Princeton
+A a | Washington crosses the Delaware | Washington überquert den Delaware | 25–26 December 1776 | 25.–26. Dezember 1776 | McConkey’s Ferry -74.868,40.297; Trenton -74.7647,40.2203
+B a | Cornwallis | Cornwallis | 2 January 1777 | 2. Januar 1777 | Princeton -74.6672,40.3487; Trenton -74.7647,40.2203
+A a | Washington to Morristown | Washington nach Morristown | 2–6 January 1777 | 2.–6. Januar 1777 | Trenton -74.7647,40.2203; Princeton -74.6672,40.3487; Somerset Court House -74.588,40.507; Morristown -74.481,40.7968
+
+= saratoga | 1777 | -74.4,43.6,26 | Saratoga 1777 | Saratoga 1777
+B a | Burgoyne | Burgoyne | 17 June – 7 October 1777 | 17. Juni – 7. Oktober 1777 | Fort Saint-Jean -73.2517,45.2989; Valcour Island -73.4303,44.6106; Crown Point -73.4369,44.0288; Fort Ticonderoga -73.3875,43.8417; Skenesborough -73.4346,43.5545; Fort Ann -73.4878,43.4142; Fort Edward -73.5847,43.2683; Fort Miller -73.5779,43.1609; Saratoga -73.5818,43.1; Bemis Heights -73.6375,42.9989
+B a | St. Leger | St. Leger | July – August 1777 | Juli – August 1777 | Montreal -73.5538,45.508; - -75.5,44.7; - -76.5,44.1; Oswego -76.5067,43.4547; Fort Stanwix -75.4553,43.2106
+B a | Baum | Baum | 11–16 August 1777 | 11.–16. August 1777 | Fort Miller -73.5779,43.1609; Cambridge -73.3812,43.0281; Bennington -73.3044,42.9386
+A r | St. Clair | St. Clair | 5–12 July 1777 | 5.–12. Juli 1777 | Fort Ticonderoga -73.3875,43.8417; Hubbardton -73.1386,43.6953; Castleton -73.18,43.61; Fort Edward -73.5847,43.2683
+A a | Arnold relieves Fort Stanwix | Arnold entsetzt Fort Stanwix | August 1777 | August 1777 | Stillwater -73.653,42.938; Fort Dayton -74.99,43.027; Fort Stanwix -75.4553,43.2106
+B a | Clinton up the Hudson | Clinton den Hudson hinauf | 3–16 October 1777 | 3.–16. Oktober 1777 | New York -74.0135,40.7033; Peekskill -73.9235,41.2901; Fort Montgomery -73.9897,41.3228; Kingston -73.9973,41.932
+B r | Burgoyne’s retreat | Burgoynes Rückzug | 8–10 October 1777 | 8.–10. Oktober 1777 | Bemis Heights -73.6375,42.9989; Saratoga -73.5818,43.1
+
+= philadelphia | 1777-1778 | -75.2,40.05,60 | Philadelphia and Monmouth | Philadelphia und Monmouth
+B s | Howe by sea | Howe über See | 23 July – 25 August 1777 | 23. Juli – 25. August 1777 | Sandy Hook -74,40.45; - -73.7,39.6; - -74.6,38.6; - -75.3,37.2; - -75.9,36.98; - -76.15,37.6; - -76.35,38.6; - -76.2,39.3; Head of Elk -75.8333,39.6068
+B a | Howe | Howe | 25 August – 26 September 1777 | 25. August – 26. September 1777 | Head of Elk -75.8333,39.6068; Cooch’s Bridge -75.7267,39.6397; Kennett Square -75.7116,39.8468; Brandywine -75.5901,39.872; Tredyffrin -75.46,40.06; Fatland Ford -75.44,40.115; Germantown -75.1743,40.0399; Philadelphia -75.1452,39.9526
+A a | Washington | Washington | August – September 1777 | August – September 1777 | Middlebrook -74.55,40.57; Philadelphia -75.1452,39.9526; Wilmington -75.5466,39.7447; Brandywine -75.5901,39.872
+A r | Washington after Brandywine | Washington nach dem Brandywine | 11 September – 19 December 1777 | 11. September – 19. Dezember 1777 | Brandywine -75.5901,39.872; Chester -75.3557,39.8496; Germantown -75.1743,40.0399; Warren Tavern -75.54,40.035; Parker’s Ford -75.57,40.21; Skippack -75.4,40.22; Germantown -75.1743,40.0399; Whitemarsh -75.23,40.12; Valley Forge -75.4389,40.0969
+B r | Clinton to New York | Clinton nach New York | 18 June – 5 July 1778 | 18. Juni – 5. Juli 1778 | Philadelphia -75.1452,39.9526; Haddonfield -75.0377,39.8915; Mount Holly -74.7877,39.9929; Allentown -74.5835,40.1776; Monmouth -74.2995,40.2589; Sandy Hook -74,40.45; New York -74.0135,40.7033
+A a | Washington to Monmouth | Washington nach Monmouth | 19–28 June 1778 | 19.–28. Juni 1778 | Valley Forge -75.4389,40.0969; Coryell’s Ferry -74.9513,40.3643; Hopewell -74.7616,40.3893; Englishtown -74.3582,40.2973; Monmouth -74.2995,40.2589
+
+= west | 1778-1779 | -82.5,40.6,9 | The western frontier | Die Grenze im Westen
+A a | Clark to the Illinois country | Clark ins Illinois-Land | May – July 1778 | Mai – Juli 1778 | Redstone -79.884,40.024; Fort Pitt -80.0123,40.4417; Wheeling -80.7209,40.064; - -82.6,38.42; - -84.5,39.1; Falls of the Ohio -85.7585,38.2627; - -87.5,37.93; Fort Massac -88.6872,37.1439; Kaskaskia -89.9164,37.9214; Cahokia -90.1728,38.5619
+B a | Hamilton | Hamilton | October – December 1778 | Oktober – Dezember 1778 | Detroit -83.0458,42.3314; - -83.4,41.7; Miami towns -85.12,41.08; Ouiatenon -86.9639,40.4064; Vincennes -87.5356,38.6792
+A a | Clark to Vincennes | Clark nach Vincennes | 5–23 February 1779 | 5.–23. Februar 1779 | Kaskaskia -89.9164,37.9214; Little Wabash -88.42,38.66; St. Francisville -87.65,38.59; Vincennes -87.5356,38.6792
+A a | Sullivan | Sullivan | June – September 1779 | Juni – September 1779 | Easton -75.2099,40.6884; Wyoming -75.8813,41.2459; Tioga -76.5,41.98; Newtown -76.7333,42.0453; Seneca Lake -76.92,42.4; Kanadaseaga -77.01,42.87; Canandaigua -77.28,42.88; Chenussio -77.84,42.77
+A a | James Clinton | James Clinton | June – August 1779 | Juni – August 1779 | Canajoharie -74.5711,42.9031; Otsego Lake -74.92,42.7; Unadilla -75.31,42.32; Tioga -76.5,41.98
+
+= south | 1778-1780 | -80.3,32.8,24 | Savannah and Charleston | Savannah und Charleston
+B s | Campbell to Georgia | Campbell nach Georgia | November – December 1778 | November – Dezember 1778 | New York -74.0135,40.7033; Sandy Hook -74,40.45; - -73.3,38.5; - -74.3,35; - -78,32.7; - -80.7,31.95; Savannah -81.0912,32.0809
+B a | Campbell | Campbell | January 1779 | Januar 1779 | Savannah -81.0912,32.0809; Ebenezer -81.18,32.376; Augusta -81.9661,33.4709
+B a | Prévost | Prévost | April – June 1779 | April – Juni 1779 | Savannah -81.0912,32.0809; Purrysburg -81.1192,32.2975; Coosawhatchie -80.93,32.59; Charleston -79.9325,32.7761; Stono Ferry -80.1339,32.757
+A a | Lincoln to Savannah | Lincoln nach Savannah | September 1779 | September 1779 | Charleston -79.9325,32.7761; Coosawhatchie -80.93,32.59; Ebenezer -81.18,32.376; Savannah -81.0912,32.0809
+F s | d’Estaing | d’Estaing | September 1779 | September 1779 | - -73.5,22.5; - -77,27.5; - -80,31.2; Savannah -81.0912,32.0809
+B s | Clinton to Charleston | Clinton nach Charleston | December 1779 – February 1780 | Dezember 1779 – Februar 1780 | New York -74.0135,40.7033; Sandy Hook -74,40.45; - -73,38; - -73.8,34.6; - -77.5,32; - -80.6,31.9; Johns Island -80.05,32.68
+B a | Siege of Charleston | Belagerung von Charleston | February – May 1780 | Februar – Mai 1780 | Johns Island -80.05,32.68; Charleston -79.9325,32.7761
+B a | Tarleton | Tarleton | May 1780 | Mai 1780 | Charleston -79.9325,32.7761; Monck’s Corner -80.0131,33.196; Nelson’s Ferry -80.35,33.48; Camden -80.6072,34.2465; Waxhaws -80.6258,34.742
+
+= carolinas | 1780-1781 | -80.3,35,15 | The Carolinas | Die Carolinas
+A a | Gates | Gates | July – August 1780 | Juli – August 1780 | Hillsborough -79.0997,36.0754; Buffalo Ford -79.68,35.66; Mask’s Ferry -79.95,35.05; Lynches Creek -80.4,34.52; Rugeley’s Mill -80.62,34.41; Camden battlefield -80.6139,34.3646
+B a | Cornwallis to Charlotte | Cornwallis nach Charlotte | August – September 1780 | August – September 1780 | Charleston -79.9325,32.7761; Monck’s Corner -80.0131,33.196; Nelson’s Ferry -80.35,33.48; Camden -80.6072,34.2465; Camden battlefield -80.6139,34.3646; Waxhaws -80.6258,34.742; Charlotte -80.8431,35.2271
+B a | Ferguson | Ferguson | September – October 1780 | September – Oktober 1780 | Ninety Six -82.0217,34.1469; Gilbert Town -81.95,35.4; Kings Mountain -81.3806,35.1425
+A a | Overmountain Men | Overmountain Men | 26 September – 7 October 1780 | 26. September – 7. Oktober 1780 | Sycamore Shoals -82.2558,36.3425; Quaker Meadows -81.72,35.76; Gilbert Town -81.95,35.4; Cowpens -81.816,35.1368; Kings Mountain -81.3806,35.1425
+B r | Cornwallis to Winnsboro | Cornwallis nach Winnsboro | October 1780 | Oktober 1780 | Charlotte -80.8431,35.2271; Winnsboro -81.0867,34.3807
+A a | Morgan | Morgan | December 1780 – January 1781 | Dezember 1780 – Januar 1781 | Charlotte -80.8431,35.2271; Cowpens -81.816,35.1368
+A r | Race to the Dan | Wettlauf zum Dan | January – February 1781 | Januar – Februar 1781 | Cowpens -81.816,35.1368; Ramsour’s Mill -81.2591,35.4784; Sherrald’s Ford -80.99,35.6; Salisbury -80.4742,35.671; Trading Ford -80.39,35.72; Guilford Court House -79.844,36.132; Boyd’s Ferry -78.99,36.69
+B a | Cornwallis after Greene | Cornwallis hinter Greene her | January – March 1781 | Januar – März 1781 | Winnsboro -81.0867,34.3807; Ramsour’s Mill -81.2591,35.4784; Cowan’s Ford -80.9519,35.4283; Salisbury -80.4742,35.671; Shallow Ford -80.51,36.08; Salem -80.2453,36.0877; Boyd’s Ferry -78.99,36.69; Hillsborough -79.0997,36.0754; Guilford Court House -79.844,36.132
+B r | Cornwallis to Wilmington | Cornwallis nach Wilmington | 18 March – 7 April 1781 | 18. März – 7. April 1781 | Guilford Court House -79.844,36.132; Ramsey’s Mill -79.14,35.62; Cross Creek -78.8784,35.0527; Wilmington -77.9486,34.2352
+A a | Greene returns south | Greene kehrt nach Süden zurück | April – September 1781 | April – September 1781 | Guilford Court House -79.844,36.132; Ramsey’s Mill -79.14,35.62; Hobkirk’s Hill -80.6072,34.2744; Ninety Six -82.0217,34.1469; High Hills of Santee -80.5,33.93; Eutaw Springs -80.2987,33.4073
+B a | Rawdon relieves Ninety Six | Rawdon entsetzt Ninety Six | June 1781 | Juni 1781 | Charleston -79.9325,32.7761; Orangeburg -80.8556,33.4918; Ninety Six -82.0217,34.1469
+
+= yorktown | 1781 | -75.6,38.6,13 | Yorktown 1781 | Yorktown 1781
+B s | Arnold to Virginia | Arnold nach Virginia | 20 December 1780 – 4 January 1781 | 20. Dezember 1780 – 4. Januar 1781 | New York -74.0135,40.7033; Sandy Hook -74,40.45; - -73.7,39.2; - -75,37.2; - -75.95,36.98; - -76.4,36.98; Westover -77.1525,37.3107
+B a | Arnold | Arnold | 4–20 January 1781 | 4.–20. Januar 1781 | Westover -77.1525,37.3107; Richmond -77.4344,37.5341; Westover -77.1525,37.3107; Portsmouth -76.2983,36.8354
+A a | Lafayette | Lafayette | April – August 1781 | April – August 1781 | Head of Elk -75.8333,39.6068; Baltimore -76.6122,39.2904; Richmond -77.4344,37.5341; Ely’s Ford -77.69,38.36; Williamsburg -76.7075,37.2707
+B a | Cornwallis | Cornwallis | 25 April – July 1781 | 25. April – Juli 1781 | Wilmington -77.9486,34.2352; Halifax -77.5889,36.3282; Petersburg -77.4019,37.2279; Hanover -77.37,37.76; Elk Hill -78.09,37.74; Richmond -77.4344,37.5341; Williamsburg -76.7075,37.2707; Green Spring -76.8031,37.2575; Portsmouth -76.2983,36.8354
+B s | Cornwallis to Yorktown | Cornwallis nach Yorktown | August 1781 | August 1781 | Portsmouth -76.2983,36.8354; - -76.3,37.05; - -76.3,37.23; Yorktown -76.5025,37.2308
+F a | Rochambeau | Rochambeau | 18 June – 28 September 1781 | 18. Juni – 28. September 1781 | Providence -71.4128,41.824; Hartford -72.6734,41.7658; Ridgefield -73.5014,41.3053; Philipsburg -73.84,41.02; King’s Ferry -73.965,41.24; Chatham -74.384,40.7409; Princeton -74.6672,40.3487; Trenton -74.7647,40.2203; Philadelphia -75.1452,39.9526; Chester -75.3557,39.8496; Head of Elk -75.8333,39.6068; Baltimore -76.6122,39.2904; Annapolis -76.4922,38.9784; - -76.35,38.6; - -76.15,37.6; - -76.3,37.05; Williamsburg -76.7075,37.2707; Yorktown -76.5025,37.2308
+A a | Washington | Washington | 19 August – 28 September 1781 | 19. August – 28. September 1781 | Philipsburg -73.84,41.02; King’s Ferry -73.965,41.24; Chatham -74.384,40.7409; New Brunswick -74.4518,40.4862; Trenton -74.7647,40.2203; Philadelphia -75.1452,39.9526; Chester -75.3557,39.8496; Head of Elk -75.8333,39.6068; Baltimore -76.6122,39.2904; Mount Vernon -77.0861,38.708; Williamsburg -76.7075,37.2707; Yorktown -76.5025,37.2308
+F s | de Grasse | de Grasse | August 1781 | August 1781 | - -74.5,22.5; - -78.5,26.5; - -79.3,30; - -75.5,34.5; - -75.3,36.8; - -75.95,36.98
+B s | Graves | Graves | 31 August – 5 September 1781 | 31. August – 5. September 1781 | New York -74.0135,40.7033; Sandy Hook -74,40.45; - -73.8,39; - -74.6,37.4; - -75.45,36.97
+
+= gulf | 1779-1781 | -87.6,28.6,11 | Gálvez on the Gulf | Gálvez am Golf
+S a | Gálvez up the Mississippi | Gálvez den Mississippi hinauf | August – September 1779 | August – September 1779 | New Orleans -90.0633,29.9584; Fort Bute -91.1369,30.3236; Baton Rouge -91.1876,30.4507
+S s | Gálvez to Mobile | Gálvez nach Mobile | January – March 1780 | Januar – März 1780 | New Orleans -90.0633,29.9584; - -89.4,29.2; - -88.9,29.0; - -88.2,29.8; - -88.03,30.2; Mobile -88.0415,30.6861
+S s | Gálvez to Pensacola | Gálvez nach Pensacola | February – May 1781 | Februar – Mai 1781 | Havana -82.353,23.143; - -84.5,25.5; - -86.8,29; - -87.3,30.31; Pensacola -87.2169,30.4213

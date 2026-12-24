@@ -111,7 +111,7 @@ export function romanPhases(draw){
     }
     function stroke(items,colour,width,opacity,dash=[]){
       ctx.beginPath()
-      for(const l of items)if(seen(l))line(l)
+      for(const l of items)if(seen(l))line(l,!dash.length)
       ctx.globalAlpha=solid*opacity;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.setLineDash(dash)
       ctx.stroke()
     }

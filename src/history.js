@@ -1,8 +1,8 @@
 import {areas,closest} from './maps.js'
 import {placeCard} from './placeCard.js'
-import {geoDistance} from 'd3-geo'
-import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
+import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,ArrowRight,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
+import {begin,vectors} from './vectorMap.js'
 import {download} from './export.js'
 import {byRank,cluster,mix,spread,firstFrom,pickLabels,ticks,timeScale,zoomStep} from './historyIndex.js'
 import './history.css'
@@ -190,12 +190,12 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     },note,line)
   }
   async function note(section,row){
-    section.innerHTML='<small></small><h2></h2><p></p><button class="followRoute" hidden></button><a target="_blank" rel="noopener" hidden></a>'
+    section.innerHTML='<small></small><h2></h2><p></p><div class="tripLinks" hidden><button class="followRoute"></button><a class="openRoute"></a></div><a target="_blank" rel="noopener" hidden></a>'
     const c=categories[row[3]]
     section.style.setProperty('--tone',c[2])
     section.querySelector('small').textContent=date(row)+' · '+place(row)+' · '+t(...c)
     section.querySelector('h2').textContent=title(row)
-    const p=section.querySelector('p'),a=section.querySelector('a')
+    const p=section.querySelector('p'),a=section.querySelector('a[target]')
     p.textContent='…'
     try{
       const data=await read('notes-'+row.note[0])
@@ -207,9 +207,17 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       a.textContent=(source?source+' · ':'')+new URL(url).hostname.replace(/^www\./,'')+' ↗'
       if(!route)return
       const follow=section.querySelector('.followRoute')
-      follow.hidden=false
+      section.querySelector('.tripLinks').hidden=false
       follow.replaceChildren(createElement(Play),t('Follow the journey','Reise verfolgen'))
       follow.onclick=()=>{stop();routes.play(route)}
+      // The same expedition with all its stops in Discovering the World.
+      const page=section.querySelector('.openRoute')
+      page.href='#forster?route='+route
+      const place=make('small','Discovering the World')
+      place.append(createElement(ArrowRight))
+      page.append(row[3]==='x'?t('All stops','Alle Stationen'):'',place)
+      page.onclick=e=>{e.preventDefault();stop();routes.open(route)}
+      if(row[3]!=='x')routes.title(route).then(name=>{page.prepend(name)})
       if(row===selected&&trail!==route){trail=route;routes.show(route)}
     }catch{p.textContent=t('Entry unavailable','Eintrag nicht verfügbar')}
   }
@@ -454,7 +462,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     pool.push(button)
     return button
   }
-  function render(projection,centre,w,h,n,k,ctx){
+  function render(view,n,k,ctx){
+    const {w,h,globe,projection}=view,{place:locate}=begin(ctx,view),at=[0,0,0]
     if(routeCount!==n)routeLabel(n)
     if(k!==zoom)tip.hidden=true
     zoom=k
@@ -464,10 +473,11 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     let i=0
     for(const group of levels.get(size)){
       const {point,items}=group
-      const chosen=!!selected&&items.includes(selected),spot=chosen?[selected[5],selected[6]]:point
-      if(centre&&geoDistance(spot,centre)>Math.PI/2)continue
-      const [x,y]=projection(spot)
-      if(x<0||x>w||y<0||y>h)continue
+      const chosen=!!selected&&items.includes(selected),spot=chosen?{points:[selected[5],selected[6]]}:group
+      group.points??=point
+      locate(vectors(spot,globe),0,at)
+      const [x,y,front]=at
+      if(front<0||x<0||x>w||y<0||y>h)continue
       const b=pool[i++]||marker(),r=chosen?selected:items[0],c=categories[r[3]],many=items.length>1&&!chosen
       const wide=many?Math.round(20+1.5*Math.log2(items.length)):chosen?26:[13,20,24][r[4]]
       b.hidden=false
