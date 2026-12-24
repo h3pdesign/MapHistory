@@ -29,6 +29,7 @@ export const edges={
   hittites:[['s',28.1,2.2]],
   peloponnesian:[['e',36,4.5],['n',43.2,2]],
   canada:[['s',37,5,-130,-70]],
+  natives:[['s',27.2,3,-118,-96]],
   siam:[['e',113,5,-8,40],['n',27.5,5,80,120],['s',-4,3,80,120],['w',88,3,-8,40]]
 }
 const STEPS=32,strips=new Map()

@@ -3,8 +3,8 @@ const look={
   tints:{1:'#8f5aa0',2:'#c08bab',3:'#b9a06a',4:'#b7a5cf'},
   names:{1:'#4f2162',2:'#7d3f62',3:'#6b5320',4:'#5a4580'},
   keys:{1:['Persian empire','Persisches Reich'],2:['Iranian dynasty','Iranische Dynastie'],3:['Other rulers of Iran','Andere Herrscher Irans'],4:['Dependent kingdom','Abhängiges Königreich']},
-  // Among other maps, Alexander's draws these lands from 560 to 30 BCE, and those of the caliphs and the Mongols from 637 to 1368.
-  own:(kind,{year})=>kind&&!(year>=-560&&year<=-30)&&(year<637||year>1368||kind===1),
+  // Among other maps, Alexander's draws these lands from 560 to 30 BCE, and those of the caliphs and the Mongols from 637 to 1507.
+  own:(kind,{year})=>kind&&!(year>=-560&&year<=-30)&&(year<637||year>1507||kind===1),
   // The years, the names and the year of the borders, because the last ones of an age show its fall.
   eras:[
     [-700,-551,'Medes and Elam','Meder und Elam',-650],[-550,-331,'Achaemenids','Achämeniden',-500],
