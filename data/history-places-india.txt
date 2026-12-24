@@ -97,3 +97,5 @@ IndBurhanpur 76.23 21.31 Burhanpur
 IndKashmir 74.8 34.09 Srinagar
 IndKoppam 74.68 16.6 Krishna near Koppam~Krishna bei Koppam
 IndGaur 88.129 24.868 Gaur
+IndTulapur 73.99 18.67 Tulapur
+IndRaichur 77.36 16.2 Raichur
