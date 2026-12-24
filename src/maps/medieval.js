@@ -4,5 +4,5 @@ export default {
   area:{id:'D',name:['Medieval Europe','Europa im Mittelalter'],view:[10,48.5,4]},
   span:[1300,1469],box:[-24.5,34.6,60,71.2],
   related:['renaissance','mongols','britain','denmark'],
-  load:()=>import('../medievalMap.js').then(m=>m.medievalMap)
+  load:()=>import('../medievalMap.js').then(m=>draw=>m.medievalMap(draw))
 }

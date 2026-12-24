@@ -17,7 +17,7 @@ INDEX,NOTES = 2048,64
 # Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
 # Seven Years' War, French Revolution (0), Denmark (6), Louis XIV (8). 9 marks inventions. Small letters: r Russian Empire, g Britain and Scotland, p Prussia,
 # a Arctic, s Antarctica.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpas'
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasd'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -158,6 +158,21 @@ for i,r in enumerate(events):
     if r[0]>=500 and concerns(r,'Danish','Denmark','Danes','Cnut','Christian IV','Jutland','Greenland'):add+='6'
     if 1226<=r[0]<=1947 and r[3]!='x' and (concerns(r,*PRUSSIAN) or prussian(r[0],r[5],r[6])):add+='p'
     if set(add)-set(r[2]):events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+add),*r[3:])
+# Germany: today's country in every age, the Empire north of the Alps and the later German states in the borders of the
+# year, see scripts/germany.py, and events elsewhere that name the Empire.
+german=json.loads((root/'public/germany/map.json').read_text())
+shapes=[[[(x/1000,y/1000) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))] for r in area] for area in german['areas']]
+frames=[(min(p[0] for r in a for p in r),min(p[1] for r in a for p in r),max(p[0] for r in a for p in r),max(p[1] for r in a for p in r)) if a else (0,0,0,0) for a in shapes]
+def within(unit,x,y):
+    w,s,e,n=frames[unit]
+    return w<=x<=e and s<=y<=n and sum((b>y)!=(d>y) and x<(c-a)*(y-b)/(d-b)+a for r in shapes[unit] for (a,b),(c,d) in zip(r,r[1:]+r[:1]))%2==1
+def in_germany(year,x,y):
+    if not (2<x<23 and 46.4<y<56):return False
+    rows=[r for r in german['rows'] if r[0]==1990 or r[0]<=year<=r[1] and r[2] not in 'PFLx']
+    return any(within(u,x,y) for r in rows for u in r[3])
+for i,r in enumerate(events):
+    if 'd' not in r[2] and (in_germany(r[0],r[5],r[6]) or 962<=r[0]<=1806 and r[3]!='x' and concerns(r,'Holy Roman','Heilige Römische Reich','Heiligen Römischen','Frederick Barbarossa','Emperor Frederick','Hohenstaufen','Charles V ','Maximilian I ','Westphalia')):
+        events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'d'),*r[3:])
 # Britain and Ireland, without the coast of France. Regional files can add events elsewhere with g.
 for i,r in enumerate(events):
     if -11<=r[5]<=2 and 49.8<=r[6]<=61.5 and not (r[6]<50.3 and r[5]>-.5 or r[5]>1.55 and r[6]<51.1) and 'g' not in r[2]:

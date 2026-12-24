@@ -13,11 +13,12 @@ const marks=['#7a5a33','#3f3a36','#6d6152','#a02a1f','#8f2a1e','#4a5a2c','#4a4a5
 const towns=[22,55,110],sites=[45,150],roads=[0,24,60,130,240]
 const serif='Georgia,"Times New Roman",serif'
 
-// The territory at the end of the visible years, and what was given up within them.
-export function territory(rows,[from,to]){
+// The territory at the end of the visible years, and what was given up within them. Maps made of stages draw each
+// with areas of its own, so nothing counts as given up.
+export function territory(rows,[from,to],stages){
   const owner=new Map(),lost=new Map(),current=rows.filter(r=>r[0]<=to&&to<=r[1])
   for(const row of current)for(const unit of row[3])owner.set(unit,row)
-  if(to-from<=160)for(const row of rows)if(row[1]>=from&&row[1]<to)for(const unit of row[3])if(!owner.has(unit))lost.set(unit,row)
+  if(!stages&&to-from<=160)for(const row of rows)if(row[1]>=from&&row[1]<to)for(const unit of row[3])if(!owner.has(unit))lost.set(unit,row)
   return {year:to,owner,lost,current}
 }
 // Whether the line between two parts of the realm is a border: 0 none, 1 within the realm, 2 its outer border.
@@ -25,6 +26,8 @@ export function division(owner,a,b){
   const x=owner.get(a),y=owner.get(b)
   if(!x&&!y||x===y)return 0
   if(!x||!y)return 2
+  // Capital letters mark lands of a ruler outside the realm, such as Prussia beyond the Holy Roman Empire.
+  if((x[2]<'a')!==(y[2]<'a'))return 2
   return x[2]===y[2]&&(x[2]==='k'||!x[4]||!y[4])?0:1
 }
 
@@ -44,7 +47,7 @@ export function kingdomMap(draw,folder){
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
       map={
-        ...outline(data,1000),rows:data.rows,statuses:data.statuses,periods:data.periods,
+        ...outline(data,1000),rows:data.rows,stages:data.stages,statuses:data.statuses,periods:data.periods,
         towns:data.towns.map(([rank,first,last,lon,lat,en,de])=>point(lon,lat,{rank,years:[first,last],names:[en,de||en]})),
         sites:[
           ...data.sites.map(([kind,rank,first,last,lon,lat,en,de])=>point(lon,lat,{kind,rank,years:[first,last],names:[en,de||en]})),
@@ -63,7 +66,7 @@ export function kingdomMap(draw,folder){
     read(folder+'/'+file).then(data=>{use(data);draw()}).catch(()=>wanted.delete(file))
   }
   function pick(years=[-1e5,1e4]){
-    if(years.join()!==chosen){chosen=years.join();state=territory(map.rows,years);explain()}
+    if(years.join()!==chosen){chosen=years.join();state=territory(map.rows,years,map.stages);explain()}
     return state
   }
   // Finds and markets of early times leave the map of later centuries.

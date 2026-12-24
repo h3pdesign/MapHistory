@@ -318,7 +318,7 @@ def pieces(rows, rounded):
         coast = shore.intersects(l) and (shore & l).length > l.length * .5
         arcs.append(smooth(l) if rounded and not coast else l)
     tree, result = shapely.STRtree([a for *_, a in rows]), []
-    for near, unit in ((.02, 1000), (.0028 if not rounded else .004, 10000)):
+    for near, unit in ((.02, 1000), (.0032 if not rounded else .0046, 10000)):
         lines = [a.simplify(near) for a in arcs]
         cells = [c for c in polygonize(unary_union(lines)) if c.area > (.004 if unit == 1000 else .0007)]
         areas, sides = [[] for _ in rows], defaultdict(set)
@@ -405,8 +405,8 @@ for n in csv.DictReader(open(source / 'viabundus/nodes.csv', encoding='utf-8-sig
 towns.sort(key=lambda t: t[0])
 
 print('monuments')
-# Name, first year from which they show, and their Wikidata classes.
-MONUMENTS = [('Castles', 'Burgen', 1000, 'Q23413 Q17715832'), ('Castle mounds', 'Burgställe', 1000, 'Q1021645'), ('Hillforts', 'Wallanlagen', -800, 'Q744099'), ('Monasteries', 'Klöster', 750, 'Q44613 Q160742'), ('Palaces', 'Schlösser', 1500, 'Q751876 Q16560')]
+# Name, first year from which they show, and their Wikidata classes. The first kind waits for the closest views.
+MONUMENTS = [('Castle mounds', 'Burgställe', 1000, 'Q1021645'), ('Castles', 'Burgen', 1000, 'Q23413 Q17715832'), ('Hillforts', 'Wallanlagen', -800, 'Q744099'), ('Monasteries', 'Klöster', 750, 'Q44613 Q160742'), ('Palaces', 'Schlösser', 1500, 'Q751876 Q16560')]
 kinds, best = {q: i for i, k in enumerate(MONUMENTS) for q in k[3].split()}, {}
 for q, rows in json.load(open(source / 'monuments.json')).items():
     for ident, at, name, links in rows:
@@ -425,6 +425,6 @@ def save(name, data):
     (out / f'{name}.json').write_text(text + '\n', encoding='utf-8')
     print(name, len(text) // 1000, 'kB', len(gzip.compress(text.encode())) // 1000, 'kB compressed')
 save('map', dict(stages=1, statuses=STATUSES, periods=PERIODS, rows=map_rows, areas=coarse[0], borders=coarse[1], roads=[w for w in ways(.012, 1000) if w[1] < 3], towns=towns, sites=sites, posts=[], rings=[], walls=[], lakes=[]))
-save('detail', dict(areas=fine[0], borders=fine[1], roads=ways(.0015, 10000), rivers=[], lakes=[]))
+save('detail', dict(areas=fine[0], borders=fine[1], roads=ways(.002, 10000), rivers=[], lakes=[]))
 save('monuments', monuments)
 save('empire', empire_rows)
