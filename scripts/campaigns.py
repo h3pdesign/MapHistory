@@ -10,7 +10,8 @@ A campaign starts with its id, first and last year and the longitude, latitude a
 Each route below it gives side, kind, name and dates in English and German, and its places.
 Kinds: a advance, r retreat, s by sea, l by air, j journey or trade, f front line. Years after the kind limit a route
 to a part of the campaign, as in "F a 1810-1811". Years before the common era are negative.
-A line "share napoleon | italy1796 egypt1798" shows campaigns of another file here as well, with the sides they need.
+A line "+ sevenyears/russia" shares a campaign of another file, with its sides. The view of all maps draws it once.
+Sides of the same English name become one. Others can be matched: "+ sevenyears/russia | P=G" turns its P into G here.
 A line "title | English | German" replaces the heading Campaigns above the buttons.
 Longitudes beyond 180 continue a route across the date line. Lines with # are comments.
 """
@@ -28,7 +29,8 @@ def years(text):
     assert first and last and first<=last,text
     return [first,last]
 
-def parse(file):
+files = {}
+for file in sorted((root/'data/campaigns').glob('*.txt')):
     sides,campaigns,title = {},[],[]
     for number,line in enumerate(file.read_text().splitlines(),1):
         if not line.strip() or line.startswith('#'):continue
@@ -42,17 +44,13 @@ def parse(file):
                 colour,*name = rest
                 assert re.fullmatch('#[0-9a-f]{6}',colour) and len(name)==2
                 sides[head[5:]] = [colour,*name]
-            elif head.startswith('share '):
-                others,found,_ = parse(file.with_name(head[6:]+'.txt'))
-                for ident in rest[0].split():
-                    campaign = next((c for c in found if c['id']==ident),None)
-                    assert campaign and ident not in [c['id'] for c in campaigns],ident
-                    campaigns.append(campaign)
-                    for key in sorted({r[0] for r in campaign['routes']}):sides.setdefault(key,others[key])
+            elif head.startswith('+ '):
+                match = dict(pair.split('=') for pair in ' '.join(rest).split())
+                campaigns.append(dict(shared=head[2:],match=match,line=f'{file.name}:{number}'))
             elif head.startswith('= '):
                 when,view,*name = rest
                 view = [float(v) for v in view.split(',')]
-                assert len(name)==2 and len(view)==3 and head[2:] not in [c['id'] for c in campaigns]
+                assert len(name)==2 and len(view)==3 and head[2:] not in [c.get('id') for c in campaigns]
                 campaigns.append(dict(id=head[2:],years=years(when),view=view,name=name,routes=[]))
             else:
                 side,kind,*limit = head.split()
@@ -71,10 +69,25 @@ def parse(file):
                 campaign['routes'].append([side,kind,span,*text,points])
         except (AssertionError,ValueError,AttributeError,IndexError) as error:
             raise SystemExit(f'{file.name}:{number}: {error or "wrong format"}\n{line}')
-    return sides,campaigns,title
+    files[file.stem] = dict(sides=sides,campaigns=campaigns,**(dict(title=title) if title else {}))
 
-for file in sorted((root/'data/campaigns').glob('*.txt')):
-    sides,campaigns,title = parse(file)
-    text = json.dumps(dict(sides=sides,campaigns=campaigns,**(dict(title=title) if title else {})),ensure_ascii=False,separators=(',',':'))+'\n'
-    (out/(file.stem+'.json')).write_text(text)
-    print(file.stem,len(campaigns),'campaigns,',sum(len(c['routes']) for c in campaigns),'routes,',len(text)//1024+1,'KB')
+def share(name,match,sides,line):
+    """A copy of a campaign of another file."""
+    stem,_,ident = name.partition('/')
+    found = [c for c in files.get(stem,{}).get('campaigns',[]) if c.get('id')==ident]
+    if not found or not set(match.values())<=set(sides):raise SystemExit(f'{line}: no such campaign or side')
+    routes = []
+    for side,*rest in found[0]['routes']:
+        colour,*names = files[stem]['sides'][side]
+        same = match.get(side) or next((key for key,(_,english,_) in sides.items() if english==names[0]),None)
+        if not same:sides[same := f'{stem}-{side}'] = [colour,*names]
+        routes.append([same,*rest])
+    return {**found[0],'id':f'{stem}-{ident}','shared':True,'routes':routes}
+
+for stem,data in files.items():
+    if any('line' in c for c in data['campaigns']):
+        data['campaigns'] = sorted([share(c['shared'],c['match'],data['sides'],c['line']) if 'line' in c else c for c in data['campaigns']],key=lambda c:c['years'][0])
+    campaigns = data['campaigns']
+    text = json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
+    (out/(stem+'.json')).write_text(text)
+    print(stem,len(campaigns),'campaigns,',sum(len(c['routes']) for c in campaigns),'routes,',len(text)//1024+1,'KB')
