@@ -1,0 +1,15 @@
+# Ollantaytambo, estate of Pachacuti. scripts/plans.py describes the columns.
+g|9|1440||~|-||round:-72.26757,-13.25670 -72.26595,-13.25534 -72.26498,-13.25502 -72.26391,-13.25607 -72.26299,-13.25544 -72.26175,-13.25576 -72.26229,-13.25880 -72.26423,-13.25906 -72.26585,-13.25849 -72.26746,-13.25786
+h|1||||Urubamba River|Urubamba|water:Río Urubamba
+h|2||||Patacancha River|Patacancha|basin:Río Patacancha
+r|3|1440||~|-||net:-72.26428,-13.25838 -72.26342,-13.25623 -72.26299,-13.25563 -72.26175,-13.25576 -72.26262,-13.25870
+j|0|1440|||Qosqo Ayllu (town of the courtyards)|Qosqo Ayllu (Stadt der Höfe)|l:-72.26283,-13.25744
+j|1|1440||?|Araqhama|Araqhama|l:-72.26509,-13.25786
+t|0|1440|||Temple of the Sun, unfinished|Sonnentempel, unvollendet|l:-72.2673,-13.2573
+o|0|1440|||Great terraces|Große Terrassen|at:-72.26560,-13.25617
+x|1|1440|||Ceremonial fountain|Kultbrunnen|l:-72.26526,-13.25690
+w|1|1440|||Outer wall|Äußere Mauer|wall:-72.26711,-13.25760
+x|1|1440|||Pinkuylluna storehouses|Speicher von Pinkuylluna|l:-72.26186,-13.25797
+z|9|1440|||terraces||poly:-72.26617,-13.25634 -72.26585,-13.25576 -72.26542,-13.25523 -72.26509,-13.25529 -72.26477,-13.25592 -72.26531,-13.25649 -72.26547,-13.25697 -72.26585,-13.25697 -72.26598,-13.25670
+z|9|1440|||terraces||poly:-72.26757,-13.25670 -72.26733,-13.25639 -72.26706,-13.25733 -72.26730,-13.25744
+z|9|1440|||terraces||poly:-72.26208,-13.25712 -72.26159,-13.25707 -72.26089,-13.25581 -72.26046,-13.25607 -72.26084,-13.25791 -72.26202,-13.25828
