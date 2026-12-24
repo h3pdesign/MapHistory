@@ -1,7 +1,7 @@
 // Every file in src/maps describes one drawn map. Its drawing code and data load when it is chosen.
 //   id        also names the preview public/<id>.webp
 //   year      place in the lists
-//   group     ancient, medieval or modern
+//   group     ancient, medieval or modern, in the lists of maps and of regions
 //   label     English and German
 //   author, credit, source
 //   area      region of the history globe that opens with the map: id as in scripts/history.py,
@@ -15,15 +15,22 @@
 //             box in the history panel when the map appears or the language changes. api has
 //             setYears(first,last), setYears() for all, camera(lon,lat,zoom) and home().
 //             campaignMap.js draws army routes this way
-// A region without a map of its own needs only id, year and area.
+// A region without a map of its own needs only id, year, group and area.
 const entries=Object.values(import.meta.glob('./maps/*.js',{eager:true,import:'default'})).sort((a,b)=>a.year-b.year)
 export const maps=entries.filter(m=>m.load)
 export const groups={ancient:['Antiquity','Antike'],medieval:['Middle Ages','Mittelalter'],modern:['Modern era','Neuzeit']}
-export const areas=[
-  ...[{year:-800,area:{id:'G',name:['Greek world','Griechische Welt'],view:[26,37,5]}},...entries.filter(m=>m.area)].sort((a,b)=>a.year-b.year).map(m=>m.area),
-  {id:'M',name:['Mediterranean','Mittelmeer'],view:[19,37,3.8]},
-  {id:'U',name:['Europe','Europa'],view:[14,47,3]},
-  {id:'A',name:['All regions','Alle Regionen'],view:[20,36,2]}
-]
+// Regions in groups: wide ones first, then by period.
+const era=({group,year})=>group||(year<500?'ancient':year<1500?'medieval':'modern')
+const greek={year:-800,area:{id:'G',name:['Greek world','Griechische Welt'],view:[26,37,5]}}
+const dated=[greek,...entries.filter(m=>m.area)].sort((a,b)=>a.year-b.year)
+export const areaGroups=[
+  {name:['Overview','Überblick'],areas:[
+    {id:'A',name:['All regions','Alle Regionen'],view:[20,36,2]},
+    {id:'U',name:['Europe','Europa'],view:[14,47,3]},
+    {id:'M',name:['Mediterranean','Mittelmeer'],view:[19,37,3.8]}
+  ]},
+  ...Object.entries(groups).map(([id,name])=>({name,areas:dated.filter(m=>era(m)===id).map(m=>m.area)}))
+].filter(group=>group.areas.length)
+export const areas=areaGroups.flatMap(group=>group.areas)
 const closeUps=entries.flatMap(m=>m.closeUps||[])
 export const closest=(lon,lat)=>closeUps.reduce((most,[w,s,e,n,limit])=>lon>w&&lon<e&&lat>s&&lat<n?Math.max(most,limit):most,240)

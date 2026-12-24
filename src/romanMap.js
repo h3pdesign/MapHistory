@@ -1,6 +1,9 @@
+import {campaignMap} from './campaignMap.js'
+import {romanPhases} from './romanPhases.js'
 import {begin,free as clear,read,shape,strength,vector,vectors} from './vectorMap.js'
 
-// The Roman Empire around 200 CE as lines and labels, so it stays sharp at every zoom.
+// The Roman Empire around 200 CE as lines and labels, so it stays sharp at every zoom. When the visible
+// years end between 91 BCE and 284 CE, the map shows the territory of that time instead.
 // scripts/rome.py builds the data.
 const tints=['#c98a63','#8faa6c','#d6b85f','#7fa48f','#b78fa6']
 const ink={main:'#8c2f1c',minor:'#9a5a38',edge:'#a02a1f',border:'#5d4034',wall:'#33241d',text:'#33211a',province:'#6b2f20',halo:'#fbf5e4'}
@@ -8,9 +11,10 @@ const ink={main:'#8c2f1c',minor:'#9a5a38',edge:'#a02a1f',border:'#5d4034',wall:'
 const steps=[5,15,34,75,150]
 export function romanMap(draw){
   let map,detail,loading,wanted=false
+  const phases=romanPhases(draw),routes=campaignMap(draw,'rome')
   const at=[0,0,0],spot=new Float32Array(3)
   function load(){
-    return loading??=read('rome/map').then(data=>{
+    return loading??=Promise.all([read('rome/map'),routes.load()]).then(([data])=>{
       map={
         provinces:data.provinces.map(([name,lon,lat,tint,rings])=>({name:name.toUpperCase(),at:[lon,lat],tint,rings:rings.map(r=>shape(r,1000))})),
         borders:data.borders.map(b=>shape(b,1000,1)),
@@ -32,12 +36,13 @@ export function romanMap(draw){
   // Land, borders and roads. These lie below routes and events.
   function base(ctx,view){
     if(!map)return
-    const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha)
+    const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),phase=phases.pick(view.years),year=phase?.year??200
     if(size>26)refine()
     const fine=size>26&&detail
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    map.provinces.forEach((p,i)=>{
+    if(phase)phases.base(ctx,view)
+    else map.provinces.forEach((p,i)=>{
       const rings=(fine?detail.provinces[i]:p.rings).filter(seen)
       if(!rings.length)return
       ctx.beginPath()
@@ -48,18 +53,21 @@ export function romanMap(draw){
     })
     function stroke(items,colour,width,opacity=1,dash=[]){
       ctx.beginPath()
-      items.forEach(line)
+      for(const item of items)line(item,!dash.length)
       ctx.globalAlpha=solid*opacity;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.setLineDash(dash)
       ctx.stroke()
     }
     const near=Math.max(0,Math.log2(size/8))
-    const roads=(fine?detail.roads:map.roads).filter(seen),kind=k=>roads.filter(r=>r.kind===k)
+    // The road data describe the second century.
+    const roads=year<98?[]:(fine?detail.roads:map.roads).filter(seen),kind=k=>roads.filter(r=>r.kind===k)
     const main=kind(0),minor=kind(1),width=Math.min(3.2,.8+near*.42)
-    if(size>11)stroke(minor,ink.minor,width*.5,Math.min(.85,.35+near*.12))
+    // Behind the routes of armies the roads step back.
+    const calm=phase?.close&&size<60?.45:1
+    if(size>11)stroke(minor,ink.minor,width*.5,Math.min(.85,.35+near*.12)*calm)
     if(fine)stroke(kind(2),ink.minor,width*.55,.8,[5,4])
-    if(size>30)stroke(main,ink.halo,width+2,.75)
-    stroke(main,ink.main,width,.92)
-    const borders=map.borders.filter(seen),edge=k=>borders.filter(b=>b.kind===k)
+    if(size>30)stroke(main,ink.halo,width+2,.75*calm)
+    stroke(main,ink.main,width*Math.sqrt(calm),.92*calm)
+    const borders=map.borders.filter(b=>(!phase||b.kind===1&&year>=-7||b.kind===3&&year>=160)&&seen(b)),edge=k=>borders.filter(b=>b.kind===k)
     const thick=Math.min(2.2,1+near*.25)
     stroke(edge(0),ink.halo,thick+1.8,.55)
     stroke(edge(0),ink.border,thick,.9,[7,3,1.5,3])
@@ -69,11 +77,13 @@ export function romanMap(draw){
     if(size>18)stroke(edge(3),ink.wall,thick+.8,.9)
     ctx.setLineDash([])
     ctx.restore()
+    if(phase?.close)routes.base(ctx,view)
   }
   // Province names, towns, forts and legionary bases. Names keep clear of the boxes already in use.
   function places(ctx,view,boxes=[]){
     if(!map)return
-    const {size,place}=begin(ctx,view),{globe,w,h}=view,solid=strength(view.alpha)
+    const {size,place}=begin(ctx,view),{globe,w,h}=view,solid=strength(view.alpha),phase=phases.pick(view.years),year=phase?.year??200
+    if(phase?.close)routes.places(ctx,view,boxes)
     ctx.save()
     ctx.textBaseline='middle';ctx.lineJoin='round'
     const taken=[...boxes],free=(...box)=>clear(taken,box)
@@ -82,7 +92,7 @@ export function romanMap(draw){
     ctx.globalAlpha=solid*Math.max(.45,Math.min(.95,1.6-size/130))
     ctx.font=`600 ${letters}px Georgia,"Times New Roman",serif`
     if('letterSpacing' in ctx)ctx.letterSpacing=letters*.14+'px'
-    for(const p of map.provinces){
+    for(const p of phase?.units||map.provinces){
       vector(...p.at,globe,spot,0);place(spot,0,at)
       const [x,y,z]=at,room=p.reach*size
       if(z<.1||x<0||x>w||y<0||y>h)continue
@@ -105,23 +115,26 @@ export function romanMap(draw){
     ctx.textAlign='left';ctx.globalAlpha=solid
     let named=0
     for(const p of map.places){
-      if(size<steps[p.rank]&&!(p.legion&&size>22))continue
+      const legion=year>=193&&year<=235?p.legion:''
+      if(size<steps[p.rank]&&!(legion&&size>22))continue
+      // Small places are recorded for the time of the road network. Before it only the major towns appear.
+      if(phase&&(year<98&&p.rank>1||year<phase.founded[p.name]))continue
       const v=vectors(p,globe)
       place(v,0,at)
       const [x,y,z]=at
       if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
-      const r=[3.6,3,2.4,2.1,1.7][p.rank]*(size>60?1.2:1),square=p.fort||p.legion
+      const r=[3.6,3,2.4,2.1,1.7][p.rank]*(size>60?1.2:1),square=p.fort||legion
       if(!free(x-r,y-r,x+r,y+r))continue
       taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
       ctx.beginPath()
       if(square)ctx.rect(x-r,y-r,2*r,2*r)
       else ctx.arc(x,y,r,0,7)
-      ctx.fillStyle=p.legion||p.rank===0?ink.edge:ink.halo
-      ctx.fill();ctx.strokeStyle=p.legion||p.rank===0?ink.halo:ink.text;ctx.lineWidth=1.3;ctx.stroke()
+      ctx.fillStyle=legion||p.rank===0?ink.edge:ink.halo
+      ctx.fill();ctx.strokeStyle=legion||p.rank===0?ink.halo:ink.text;ctx.lineWidth=1.3;ctx.stroke()
       if(named>=160)continue
       const type=[13,12,11.5,11,10.5][p.rank]
       ctx.font=`${p.rank?500:700} ${type}px Georgia,"Times New Roman",serif`
-      const second=p.legion&&size>45,wide=Math.max(p.wide??=ctx.measureText(p.name).width,second?ctx.measureText(p.legion).width*.9:0)
+      const second=legion&&size>45,wide=Math.max(p.wide??=ctx.measureText(p.name).width,second?ctx.measureText(legion).width*.9:0)
       const tall=second?type+5:type/2+2
       for(const [left,mid] of [[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-type*.8],[x-wide/2,y+r+type*.8]]){
         const box=[left-2,mid-type/2-2,left+wide+2,mid+tall]
@@ -132,11 +145,15 @@ export function romanMap(draw){
           ctx.fillStyle=ink.text;ctx.fillText(text,left,mid+dy)
         }
         write(p.name,0)
-        if(second){ctx.font=`italic ${type-1.5}px Georgia,"Times New Roman",serif`;write(p.legion,type)}
+        if(second){ctx.font=`italic ${type-1.5}px Georgia,"Times New Roman",serif`;write(legion,type)}
         break
       }
     }
     ctx.restore()
   }
-  return {load,base,places}
+  function controls(host,api){
+    routes.controls(host,api)
+    phases.key(host)
+  }
+  return {load,base,places,controls}
 }
