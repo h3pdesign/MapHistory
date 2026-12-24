@@ -22,7 +22,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <tr>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/roman.webp" alt="The Roman Empire with its provinces, roads and events"></a>
-<p><strong>History of the World.</strong> Almost 8,000 events and journeys from the Ice Age to today, each with its source, on one timeline and more than 40 drawn maps.</p>
+<p><strong>History of the World.</strong> More than 9,000 events and journeys from the Ice Age to today, each with its source, on one timeline and more than 40 drawn maps.</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
@@ -42,7 +42,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <tr>
 <td valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#austerlitz-3d"><img src="docs/images/austerlitz.webp" alt="The battle of Austerlitz on 3D terrain with French and Allied units"></a>
-<p><strong>Napoleonic battles.</strong> Fourteen battles from Cape St Vincent to Waterloo, played phase by phase on printed plans and in 3D. Five are sea battles, among them the <a href="https://h3pdesign.github.io/MapHistory/#nile-3d">Nile</a> by night and <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> with 73 ships.</p>
+<p><strong>Napoleonic battles.</strong> Seventeen battles from the First of June 1794 to Waterloo, played phase by phase on printed plans or sea charts and in 3D. Eight are sea battles, among them the <a href="https://h3pdesign.github.io/MapHistory/#nile-3d">Nile</a> by night and <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> with 73 ships.</p>
 </td>
 <td valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#maps"><img src="docs/images/aarhus.webp" alt="A map of Aarhus from around 1900 laid over 3D terrain"></a>

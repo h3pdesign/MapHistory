@@ -18,8 +18,9 @@ INDEX,NOTES = 2048,64
 # Seven Years' War, French Revolution (0), Denmark (6), Louis XIV (8). 9 marks inventions. Small letters: r Russian Empire, g Britain and Scotland, p Prussia,
 # a Arctic, s Antarctica, i Spanish, Portuguese and Dutch expansion, e British expansion overseas,
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
-# k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, o Korea, j Japan, t shoguns.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzojt'
+# k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire, y Khmer Empire and Thailand,
+# o Korea, j Japan, t shoguns.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojt'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -146,21 +147,32 @@ for i,r in enumerate(events):
         events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'h'),*r[3:])
 # Byzantium, the Ottoman Empire, Denmark and Prussia: their lands, and events elsewhere that name them.
 def concerns(r,*words):return any(w in t for t in r[9:13] for w in words)
+# Persia: Iran itself in every age, the lands of its empires in their time, and events elsewhere that name them.
+PERSIAN='Persian','Parthia','Sasanian','Sassanid','Safavid','Qajar','Seljuk','Ilkhan','Tamerlane','Timur '
+def iranian(x,y):
+    # The south-west ends at the Zagros and Khuzistan, without the cities on the Tigris.
+    return 44<=x<=63.5 and 25.2<=y<=39.8 and y>(38.5-(x-44)*2.1 if x<48 else 30.4 if x<49 else 27.5 if x<51 else 25.2) and not (x>61.5 and y>37)
+SELEUCID='Seleuc','Antiochus','Antioch','Demetrius I','Laodice','Maccab','Hasmon','Achaeus','Molon','Tigranes'
 # Prussia: the lands of the Teutonic Order, Brandenburg and Prussia in the borders of the year, see scripts/prussia.py.
 PRUSSIAN='Prussia','Preuß','Brandenburg','Hohenzollern','Teutonic','Deutscher Orden','Deutschen Orden'
-stages=[]
-for name,first,last,*_ in json.loads((root/'public/prussia/map.json').read_text())['stages']:
-    data=json.loads((root/f'public/prussia/{name}.json').read_text())
-    rings=[]
-    for state,_,shapes in data['shapes']:
-        # Tints 0 to 4 are those of the Order, Brandenburg and Prussia.
-        if data['states'][state][4]<5:rings+=[[(x/1000,y/1000) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))] for r in shapes]
-    stages.append((first,last,rings))
-def prussian(year,x,y):
-    rings=next((s[2] for s in stages if s[0]<=year<=s[1]),[])
-    return sum((b>y)!=(d>y) and x<(c-a)*(y-b)/(d-b)+a for r in rings for (a,b),(c,d) in zip(r,r[1:]+r[:1]))%2==1
+def realm(folder):
+    """Tells whether a place lay in the lands of a map whose borders follow the timeline. Tints 0 to 4 are those of the country itself."""
+    stages=[]
+    for name,first,last,*_ in json.loads((root/f'public/{folder}/map.json').read_text())['stages']:
+        data=json.loads((root/f'public/{folder}/{name}.json').read_text())
+        rings=[]
+        for state,_,shapes in data['shapes']:
+            if data['states'][state][4]<5:rings+=[[(x/1000,y/1000) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))] for r in shapes]
+        stages.append((first,last,rings))
+    def inside(year,x,y):
+        rings=next((s[2] for s in stages if s[0]<=year<=s[1]),[])
+        return sum((b>y)!=(d>y) and x<(c-a)*(y-b)/(d-b)+a for r in rings for (a,b),(c,d) in zip(r,r[1:]+r[:1]))%2==1
+    return inside
+prussian=realm('prussia')
 for i,r in enumerate(events):
     add=''
+    if -720<=r[0]<=1925 and r[3]!='x' and (iranian(r[5],r[6]) or 19<=r[5]<=95 and (concerns(r,*PERSIAN,*(['Persia'] if r[0]>-330 else [])) or 'P' in r[2] and 'z' not in r[2] and r[0]<=-330 and r[5]>=26)):add+='4'
+    if -321<=r[0]<=-63 and r[3]!='x' and (concerns(r,*SELEUCID) or -312<=r[0]<=-150 and 'P' in r[2] and 'z' not in r[2] and (r[5]>=35.5 and r[6]>=33 or r[5]>=43)):add+='q'
     if 330<=r[0]<=1453 and (19<=r[5]<=45 and 34.5<=r[6]<=45.5 or concerns(r,'Byzant','Constantinople')):add+='B'
     if 1299<=r[0]<=1700 and (19<=r[5]<=48 and (34.5 if r[0]<1516 else 29)<=r[6]<=45.5 or concerns(r,'Ottoman','Turkish','Suleiman')):add+='3'
     # Danish history elsewhere, such as in Norway, Estonia or England.
@@ -234,6 +246,22 @@ crusading=re.compile(r"\b(?:C|c)rusad|Templar|Hospitaller|Saladin|Teutonic Order
 for i,r in enumerate(events):
     if 'k' not in r[2] and r[3]!='x' and '9' not in r[2] and 1095<=r[0]<=1530 and (32<=r[5]<=39.5 and 29.2<=r[6]<=38 and r[0]<=1522 or crusading.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'k',*r[3:])
+# The Minoan world: the Aegean of the Bronze Age, and events elsewhere that name its peoples. Its file adds the rediscovery.
+minoan=re.compile(r"\bMinoan|\bMycenaean|\bAhhiyawa|\bAegean|\bCret(?:e|an)|\bKeftiu")
+for i,r in enumerate(events):
+    if 'v' not in r[2] and r[3]!='x' and -3500<=r[0]<=-1050 and (19<=r[5]<=30.5 and 34.7<=r[6]<=41.8 or minoan.search(r[9]+' '+r[11])):
+        events[i]=(*r[:2],r[2]+'v',*r[3:])
+# The Hittites: Anatolia and northern Syria until the end of the Neo-Hittite kingdoms, and events of that time anywhere that name them.
+hittite=re.compile(r"Hittit|\bHatt[iu]|Mitanni|Kadesh|Anatolia|Sea Peoples")
+for i,r in enumerate(events):
+    if 'u' not in r[2] and r[3]!='x' and '9' not in r[2] and -2600<=r[0]<=-680 and (26<=r[5]<=39.5 and 34.4<=r[6]<=42.3 or hittite.search(r[9]+' '+r[11])):
+        events[i]=(*r[:2],r[2]+'u',*r[3:])
+# The Khmer Empire and Thailand: their lands in the borders of the year, see scripts/siam.py, and events elsewhere that name them.
+siamese=re.compile(r"\bSiam(?:ese)?\b(?! cat| twin)|\bThai(?:land)?\b|\bKhmer|\bCambodia|\bAngkor")
+held=realm('siam')
+for i,r in enumerate(events):
+    if 'y' not in r[2] and r[3]!='x' and '9' not in r[2] and (siamese.search(r[9]+' '+r[11]) or r[0]>=50 and held(r[0],r[5],r[6])):
+        events[i]=(*r[:2],r[2]+'y',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)

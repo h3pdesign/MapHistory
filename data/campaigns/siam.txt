@@ -1,0 +1,86 @@
+title | Khmer Empire and Thailand | Khmer-Reich und Thailand
+# Sources: Briggs, The Ancient Khmer Empire (1951), for the wars and roads of Angkor; Wood, A History of Siam (1926), for the wars of Siam with Burma,
+# Cambodia and Laos until 1910. The lines join the towns that the books name; the ways between them are the likely ones, not surveyed roads.
+side K | #a8481f | Khmer | Khmer
+side S | #7a3fa0 | Siam and Thailand | Siam und Thailand
+side B | #2f6d4a | Burma | Birma
+side C | #1f7a8c | Champa | Champa
+side M | #4a5fb0 | Lan Na and Laos | Lan Na und Laos
+side V | #b03050 | Vietnam | Vietnam
+side F | #35509a | France | Frankreich
+side J | #b5822a | Japan | Japan
+side T | #6b5a45 | Travellers and envoys | Reisende und Gesandte
+= siamKhmerWars | 1128-1220 | 106.5,14.5,8 | Wars of Angkor 1128–1220 | Kriege Angkors 1128–1220
+K a 1128-1150 | Attack on Dai Viet | Angriff auf Dai Viet | 1128 | 1128 | Angkor 103.866,13.43; Sambor Prei Kuk 105.043,12.871; Savannakhet 104.75,16.57; Lao Bao Pass 106.6,16.62; Nghe An 105.692,18.673
+K a 1145-1150 | Conquest of Vijaya | Eroberung von Vijaya | 1145 | 1145 | Angkor 103.866,13.43; Stung Treng 105.97,13.52; Pleiku 108,13.98; Vijaya 109.066,13.925
+C s 1177-1181 | Cham fleet | Flotte der Cham | 1177 | 1177 | Vijaya 109.23,13.75; Panduranga 109.05,11.5; Mekong Delta 106.8,9.9
+C a 1177-1181 | Up the Mekong to Angkor | Den Mekong hinauf nach Angkor | 1177 | 1177 | Mekong Delta 106.8,9.9; Phnom Penh 104.917,11.565; Kampong Chhnang 104.67,12.25; Tonle Sap 104.05,12.9; Angkor 103.866,13.43
+K a 1190-1220 | Jayavarman VII takes Champa | Jayavarman VII. nimmt Champa ein | 1190–1203 | 1190–1203 | Angkor 103.866,13.43; Sambor Prei Kuk 105.043,12.871; Stung Treng 105.97,13.52; Pleiku 108,13.98; Vijaya 109.066,13.925; Panduranga 108.98,11.57
+= siamRoads | 1181-1431 | 103.8,14.2,12 | Royal roads of Angkor | Königsstraßen von Angkor
+K j | Royal road to Phimai | Königsstraße nach Phimai | about 225 km, with rest houses and hospitals | rund 225 km, mit Rasthäusern und Spitälern | Angkor 103.866,13.43; Banteay Chmar road 103.62,13.85; Ta Muen 103.266,14.349; Phanom Rung 102.94,14.532; Phimai 102.494,15.221
+K j | Royal road east | Königsstraße nach Osten | by Beng Mealea to Preah Khan of Kompong Svay | über Beng Mealea zum Preah Khan von Kompong Svay | Angkor 103.866,13.43; Beng Mealea 104.238,13.476; Preah Khan of Kompong Svay 104.755,13.404
+K j | Royal road south-east | Königsstraße nach Südosten | by the bridge of Kampong Kdei to Sambor Prei Kuk | über die Brücke von Kampong Kdei nach Sambor Prei Kuk | Angkor 103.866,13.43; Kampong Kdei 104.339,13.127; Kampong Thom 104.89,12.71; Sambor Prei Kuk 105.043,12.871
+K j | Road to Koh Ker and Wat Phu | Straße nach Koh Ker und Wat Phu | 10th–13th century | 10.–13. Jahrhundert | Beng Mealea 104.238,13.476; Koh Ker 104.537,13.783; Wat Phu 105.822,14.848
+K j | Road to the west | Straße nach Westen | 11th–13th century | 11.–13. Jahrhundert | Angkor 103.866,13.43; Sisophon 102.97,13.59; Sdok Kak Thom 102.737,13.843; Prachinburi 101.37,14.05; Lopburi 100.614,14.799
+= siamZhou | 1296-1297 | 112,19,24 | Zhou Daguan’s journey 1296–97 | Zhou Daguans Reise 1296–97
+T s | Zhou Daguan’s voyage | Zhou Daguans Seereise | from February 1296 | ab Februar 1296 | Wenzhou 120.9,27.9; off Hainan 111.6,18.6; off Champa 109.6,13; Mekong Delta 106.8,9.9
+T j | Zhou Daguan to Angkor | Zhou Daguan nach Angkor | until August 1296 | bis August 1296 | Mekong Delta 106.8,9.9; Phnom Penh 104.917,11.565; Kampong Chhnang 104.67,12.25; Tonle Sap 104.05,12.9; Angkor 103.866,13.43
+= siamMengrai | 1262-1296 | 99.5,19.2,5 | Mengrai founds Lan Na 1262–96 | Mengrai gründet Lan Na 1262–96
+M a | Mengrai moves south | Mengrai zieht nach Süden | 1262–1296 | 1262–1296 | Chiang Saen 100.083,20.274; Chiang Rai 99.832,19.909; Fang 99.213,19.917; Lamphun 99.003,18.578; Chiang Mai 98.987,18.788
+= siamAngkor | 1350-1431 | 102.2,14,7 | Ayutthaya against Angkor 1350–1431 | Ayutthaya gegen Angkor 1350–1431
+S a | Ayutthaya takes Angkor | Ayutthaya nimmt Angkor ein | 1430–31 | 1430–31 | Ayutthaya 100.561,14.352; Prachinburi 101.37,14.05; Aranyaprathet 102.5,13.69; Sisophon 102.97,13.59; Angkor 103.866,13.43
+K r 1431-1431 | The court moves south | Der Hof zieht nach Süden | after 1431 | nach 1431 | Angkor 103.866,13.43; Tonle Sap 104.05,12.9; Kampong Chhnang 104.67,12.25; Phnom Penh 104.917,11.565
+S a 1371-1378 | Boromaracha I against Sukhothai | Boromaracha I. gegen Sukhothai | 1371–1378 | 1371–1378 | Ayutthaya 100.561,14.352; Nakhon Sawan 100.13,15.7; Phitsanulok 100.262,16.824; Kamphaeng Phet 99.522,16.488
+= siamLanNa | 1441-1475 | 99.8,16.8,7 | Ayutthaya and Lan Na 1441–75 | Ayutthaya und Lan Na 1441–75
+M a | Tilokarat marches south | Tilokarat zieht nach Süden | 1451–1463 | 1451–1463 | Chiang Mai 98.987,18.788; Lampang 99.49,18.29; Sawankhalok 99.788,17.43; Sukhothai 99.704,17.017; Phitsanulok 100.262,16.824
+S a | Trailok defends the north | Trailok verteidigt den Norden | 1463 | 1463 | Ayutthaya 100.561,14.352; Nakhon Sawan 100.13,15.7; Phitsanulok 100.262,16.824
+= siamBurma1548 | 1548-1569 | 99.2,16.2,9 | Burmese invasions 1548–69 | Birmanische Einfälle 1548–69
+B a 1548-1549 | Tabinshwehti by Three Pagodas | Tabinshwehti über die Drei Pagoden | 1548–49 | 1548–49 | Martaban 97.6,16.53; Three Pagodas Pass 98.38,15.3; Kanchanaburi 99.42,14.1; Suphan Buri 100.12,14.47; Ayutthaya 100.561,14.352
+B r 1549-1549 | Burmese retreat | Birmanischer Rückzug | 1549 | 1549 | Ayutthaya 100.561,14.352; Kamphaeng Phet 99.522,16.488; Mae Lamao 98.814,16.743; Martaban 97.6,16.53
+B a 1563-1564 | Bayinnaung takes the north | Bayinnaung nimmt den Norden ein | Nov 1563 – Feb 1564 | Nov. 1563 – Febr. 1564 | Pegu 96.48,17.336; Martaban 97.6,16.53; Mae Lamao 98.814,16.743; Kamphaeng Phet 99.522,16.488; Sukhothai 99.704,17.017; Sawankhalok 99.788,17.43; Phitsanulok 100.262,16.824; Nakhon Sawan 100.13,15.7; Ayutthaya 100.561,14.352
+B a 1568-1569 | Bayinnaung takes Ayutthaya | Bayinnaung nimmt Ayutthaya ein | Dec 1568 – Aug 1569 | Dez. 1568 – Aug. 1569 | Pegu 96.48,17.336; Martaban 97.6,16.53; Mae Lamao 98.814,16.743; Phitsanulok 100.262,16.824; Nakhon Sawan 100.13,15.7; Ayutthaya 100.561,14.352
+= siamNaresuan | 1584-1605 | 99.8,15.8,10 | Wars of Naresuan 1584–1605 | Kriege Naresuans 1584–1605
+B a 1584-1586 | Prince of Bassein repelled | Prinz von Bassein abgewehrt | Dec 1584 – Jan 1585 | Dez. 1584 – Jan. 1585 | Martaban 97.6,16.53; Three Pagodas Pass 98.38,15.3; Kanchanaburi 99.42,14.1; Suphan Buri 100.12,14.47
+B a 1592-1593 | Burmese crown prince | Birmanischer Kronprinz | Dec 1592 – Jan 1593 | Dez. 1592 – Jan. 1593 | Martaban 97.6,16.53; Three Pagodas Pass 98.38,15.3; Kanchanaburi 99.42,14.1; Nong Sarai 100.001,14.666
+S a 1592-1593 | Naresuan to Nong Sarai | Naresuan nach Nong Sarai | January 1593 | Januar 1593 | Ayutthaya 100.561,14.352; Pa Mok 100.44,14.49; Nong Sarai 100.001,14.666
+S a 1593-1594 | Naresuan takes Lovek | Naresuan nimmt Lovek ein | May 1593 – July 1594 | Mai 1593 – Juli 1594 | Ayutthaya 100.561,14.352; Prachinburi 101.37,14.05; Aranyaprathet 102.5,13.69; Battambang 103.198,13.102; Pursat 103.92,12.54; Boribo 104.4,12.42; Lovek 104.754,11.865
+S a 1599-1600 | Naresuan at Pegu and Toungoo | Naresuan vor Pegu und Taungu | 1599–1600 | 1599–1600 | Ayutthaya 100.561,14.352; Kanchanaburi 99.42,14.1; Three Pagodas Pass 98.38,15.3; Martaban 97.6,16.53; Pegu 96.48,17.336; Toungoo 96.44,18.94
+S a 1604-1605 | Naresuan’s last campaign | Naresuans letzter Feldzug | 1604–05 | 1604–05 | Ayutthaya 100.561,14.352; Nakhon Sawan 100.13,15.7; Chiang Mai 98.987,18.788; Fang 99.213,19.917; Mueang Hang 98.94,20.48
+= siamEmbassies | 1684-1688 | 60,20,75 | Siam and Louis XIV 1684–88 | Siam und Ludwig XIV. 1684–88
+F s 1685-1685 | Chaumont’s embassy | Gesandtschaft Chaumonts | March–Sept 1685 | März–Sept. 1685 | Brest -4.6,48.35; Cape of Good Hope 18.2,-34.2; Banten 106.1,-5.9; Bangkok 100.55,13.4
+S s 1685-1686 | Kosa Pan sails to France | Kosa Pan segelt nach Frankreich | Dec 1685 – June 1686 | Dez. 1685 – Juni 1686 | Bangkok 100.55,13.4; Banten 106.1,-5.9; Cape of Good Hope 18.2,-34.2; Brest -4.6,48.35
+= siamFall | 1759-1767 | 99.6,15.8,10 | Fall of Ayutthaya 1759–67 | Fall Ayutthayas 1759–67
+B a 1759-1760 | Alaungpaya’s invasion | Einfall Alaungpayas | 1759 – April 1760 | 1759 – April 1760 | Martaban 97.6,16.53; Tavoy 98.19,14.08; Tenasserim 99.01,12.09; Kui Buri 99.86,12.08; Phetchaburi 99.95,13.11; Ratchaburi 99.81,13.53; Ayutthaya 100.561,14.352
+B r 1760-1760 | Alaungpaya’s retreat | Rückzug Alaungpayas | April–May 1760 | April–Mai 1760 | Ayutthaya 100.561,14.352; Kamphaeng Phet 99.522,16.488; Mae Lamao 98.814,16.743; Martaban 97.6,16.53
+B a 1765-1767 | Northern army | Nordarmee | June 1765 – April 1767 | Juni 1765 – April 1767 | Chiang Mai 98.987,18.788; Tak 99.12,16.88; Sawankhalok 99.788,17.43; Sukhothai 99.704,17.017; Nakhon Sawan 100.13,15.7; Ayutthaya 100.561,14.352
+B a 1765-1767 | Southern army | Südarmee | Oct 1765 – April 1767 | Okt. 1765 – April 1767 | Tenasserim 99.01,12.09; Phetchaburi 99.95,13.11; Ratchaburi 99.81,13.53; Thonburi 100.488,13.744; Ayutthaya 100.561,14.352
+= siamTaksin | 1767-1779 | 101.2,15.6,12 | Wars of Taksin 1767–79 | Kriege Taksins 1767–79
+S a 1767-1767 | Taksin breaks out | Taksin bricht aus | Jan–June 1767 | Jan.–Juni 1767 | Ayutthaya 100.561,14.352; Prachinburi 101.37,14.05; Chonburi 100.98,13.36; Rayong 101.28,12.68; Chanthaburi 102.105,12.61
+S s 1767-1767 | Taksin returns by sea | Taksin kehrt zur See zurück | Oct 1767 | Okt. 1767 | Chanthaburi 102.05,12.4; Thonburi 100.55,13.4
+S a 1769-1771 | Taksin in Cambodia | Taksin in Kambodscha | 1769–1771 | 1769–1771 | Thonburi 100.488,13.744; Prachinburi 101.37,14.05; Aranyaprathet 102.5,13.69; Battambang 103.198,13.102; Oudong 104.75,11.817
+S a 1774-1775 | Taksin takes Chiang Mai | Taksin nimmt Chiang Mai ein | Nov 1774 – Jan 1775 | Nov. 1774 – Jan. 1775 | Thonburi 100.488,13.744; Nakhon Sawan 100.13,15.7; Tak 99.12,16.88; Lampang 99.49,18.29; Chiang Mai 98.987,18.788
+B a 1775-1776 | Maha Thiha Thura’s invasion | Einfall Maha Thiha Thuras | 1775–76 | 1775–76 | Martaban 97.6,16.53; Mae Lamao 98.814,16.743; Tak 99.12,16.88; Sukhothai 99.704,17.017; Phitsanulok 100.262,16.824
+S a 1778-1779 | Vientiane taken | Vientiane eingenommen | 1778–79 | 1778–79 | Thonburi 100.488,13.744; Nakhon Ratchasima 102.1,14.97; Nong Khai 102.74,17.88; Vientiane 102.606,17.963
+= siamNineArmies | 1785-1786 | 99.3,14,12 | Nine Armies’ War 1785–86 | Krieg der neun Armeen 1785–86
+B a | Main army by Three Pagodas | Hauptheer über die Drei Pagoden | 1785 | 1785 | Martaban 97.6,16.53; Three Pagodas Pass 98.38,15.3; Lat Ya 99.36,14.13
+B a | Northern armies | Nordarmeen | 1785–86 | 1785–86 | Chiang Saen 100.083,20.274; Lampang 99.49,18.29; Phitsanulok 100.262,16.824
+B a | Attack on the peninsula | Angriff auf die Halbinsel | 1785 | 1785 | Mergui 98.6,12.44; Chumphon 99.18,10.49; Nakhon Si Thammarat 99.97,8.43
+S a | Siamese stand at Lat Ya | Siamesen halten Lat Ya | 1785 | 1785 | Bangkok 100.492,13.751; Ratchaburi 99.81,13.53; Kanchanaburi 99.503,14.041; Lat Ya 99.36,14.13
+= siamAnou | 1826-1828 | 102.5,16.2,8 | War with Chao Anou 1827–28 | Krieg gegen Chao Anou 1827–28
+M a | Chao Anou marches south | Chao Anou zieht nach Süden | early 1827 | Anfang 1827 | Vientiane 102.606,17.963; Khon Kaen 102.83,16.43; Nakhon Ratchasima 102.1,14.97; Saraburi 100.91,14.53
+S a | Siamese army takes Vientiane | Siamesisches Heer nimmt Vientiane ein | 1827 | 1827 | Bangkok 100.492,13.751; Saraburi 100.91,14.53; Nakhon Ratchasima 102.1,14.97; Khon Kaen 102.83,16.43; Nong Bua Lamphu 102.44,17.2; Vientiane 102.606,17.963
+= siamMouhot | 1858-1861 | 102.5,15.8,12 | Henri Mouhot 1858–61 | Henri Mouhot 1858–61
+T j | Mouhot to Angkor | Mouhot nach Angkor | 1859–60 | 1859–60 | Bangkok 100.492,13.751; Chanthaburi 102.105,12.61; Kampot 104.18,10.61; Oudong 104.75,11.817; Tonle Sap 104.05,12.9; Angkor 103.866,13.43; Battambang 103.198,13.102; Prachinburi 101.37,14.05; Bangkok 100.492,13.751
+T j 1860-1861 | Mouhot to Luang Prabang | Mouhot nach Luang Prabang | 1860–61 | 1860–61 | Bangkok 100.492,13.751; Saraburi 100.91,14.53; Chaiyaphum 102.03,15.81; Loei 101.73,17.49; Pak Lay 101.41,18.21; Luang Prabang 102.135,19.89
+= siamPaknam | 1893-1893 | 101.5,15,12 | Paknam crisis 1893 | Paknam-Krise 1893
+F s | French gunboats | Französische Kanonenboote | 13 July 1893 | 13. Juli 1893 | Saigon 107.1,10.2; Cape Ca Mau 104.5,8.3; Chao Phraya bar 100.59,13.4
+F a | French advance on the Mekong | Französischer Vormarsch am Mekong | April–July 1893 | April–Juli 1893 | Saigon 106.7,10.776; Kratie 106.02,12.49; Stung Treng 105.97,13.52; Khong 105.85,14.12
+= siamJapan | 1941-1945 | 99.8,11.5,14 | Thailand and Japan 1941–45 | Thailand und Japan 1941–45
+J s 1941-1941 | Japanese landings | Japanische Landungen | 8 Dec 1941 | 8. Dez. 1941 | Cape Ca Mau 104.5,8.3; Gulf of Thailand 102.3,9; Songkhla 100.75,7.25
+J s 1941-1941 | Landing at Prachuap | Landung in Prachuap | 8 Dec 1941 | 8. Dez. 1941 | Gulf of Thailand 102.3,9; Prachuap Khiri Khan 99.9,11.8
+J a 1941-1942 | From Bangkok to Burma | Von Bangkok nach Birma | Dec 1941 – Jan 1942 | Dez. 1941 – Jan. 1942 | Battambang 103.198,13.102; Bangkok 100.492,13.751; Nakhon Sawan 100.13,15.7; Tak 99.12,16.88; Mae Sot 98.57,16.71; Moulmein 97.63,16.49
+J j 1942-1945 | Burma Railway | Birma-Eisenbahn | 415 km, June 1942 – Oct 1943 | 415 km, Juni 1942 – Okt. 1943 | Ban Pong 99.88,13.82; Kanchanaburi 99.503,14.041; Hintok 98.953,14.355; Konkoita 98.543,14.945; Three Pagodas Pass 98.38,15.3; Thanbyuzayat 97.73,15.97
+= siamCambodia1978 | 1978-1979 | 105,12.3,7 | Fall of the Khmer Rouge 1978–79 | Sturz der Roten Khmer 1978–79
+V a | Vietnamese army takes Phnom Penh | Vietnamesisches Heer nimmt Phnom Penh ein | 25 Dec 1978 – 7 Jan 1979 | 25. Dez. 1978 – 7. Jan. 1979 | Tay Ninh 106.1,11.31; Kampong Cham 105.46,11.99; Phnom Penh 104.917,11.565
+V a | Vietnamese advance from the north-east | Vietnamesischer Vormarsch aus dem Nordosten | Dec 1978 – Jan 1979 | Dez. 1978 – Jan. 1979 | Pleiku 108,13.98; Stung Treng 105.97,13.52; Siem Reap 103.86,13.362
+V a | Vietnamese advance to the west | Vietnamesischer Vormarsch nach Westen | January 1979 | Januar 1979 | Phnom Penh 104.917,11.565; Pursat 103.92,12.54; Battambang 103.198,13.102; Sisophon 102.97,13.59

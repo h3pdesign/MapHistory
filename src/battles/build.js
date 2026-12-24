@@ -86,7 +86,7 @@ export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,g
   const samples=['Three-decker','Two-decker','Frigate or brig','Hulk or battery','Fort'].filter(type=>units.some(u=>u[1]===type)).map(type=>[type,''])
   return {
     start:0,joins:{},...rest,id,de,samples,title:text(title),
-    plan:{...plan,image:`./battles/${id}.webp`,alt:text(['Plan of the battle, 1852','Schlachtplan, 1852']),ratio:1200/plan.height,scan:4200},
+    plan:{...plan,image:`./battles/${id}.webp`,alt:text(plan.drawn?['Sea chart of the battle, drawn for this map','Seekarte der Schlacht, für diese Karte gezeichnet']:['Plan of the battle, 1852','Schlachtplan, 1852']),ratio:1200/plan.height,scan:plan.drawn?3600:4200},
     phases:phases.map(([time,name,note])=>[text(time),text(name),text(note)]),
     armies:armies.map(text),units,records,clashes,sectors,barrages,
     totals:totals.map(row=>row.map(text)),places:(places||[]).map(([x,y,name])=>[x,y,text(name)]),

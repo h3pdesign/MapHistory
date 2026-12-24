@@ -1,0 +1,47 @@
+# The Hittites, their allies and enemies, about 1950 to 705 BCE. scripts/campaigns.py describes the format.
+# The texts name lands and towns, seldom roads. The course between them is approximate.
+side H | #a02c1c | Hittites | Hethiter
+side E | #b07d12 | Egypt | Ägypten
+side A | #5a4a94 | Assyria | Assyrien
+side S | #2c6f8f | Sea Peoples | Seevölker
+title | Campaigns and trade | Feldzüge und Handel
+= kanesh | -1950--1750 | 39.2,37.6,12 | Assyrian caravans to Kanesh | Assyrische Karawanen nach Kaneš
+A j | Caravans with tin and cloth | Karawanen mit Zinn und Stoffen | c. 1950–1750 BCE | um 1950–1750 v. Chr. | Assur 43.26,35.456; Nineveh 43.153,36.36; Nisibis 41.215,37.07; Harran 39.032,36.864; Samsat 38.481,37.58; Elbistan 37.2,38.2; Kanesh 35.635,38.851
+A j | Onward to Hattush | Weiter nach Hattuš | c. 1950–1750 BCE | um 1950–1750 v. Chr. | Kanesh 35.635,38.851; Ankuwa 35.261,39.606; Hattush 34.615,40.018
+A j | Onward to Purushanda | Weiter nach Purušhanda | c. 1950–1750 BCE | um 1950–1750 v. Chr. | Kanesh 35.635,38.851; Nevşehir 34.71,38.62; Purushanda 33.84,38.41
+= anitta | -1755--1735 | 35.2,39.6,18 | Pithana and Anitta | Pithana und Anitta
+H a | Anitta against Hattusa and Zalpa | Anitta gegen Hattuša und Zalpa | c. 1740 BCE | um 1740 v. Chr. | Kanesh 35.635,38.851; Ankuwa 35.261,39.606; Hattusa 34.615,40.02; Zalpa 35.95,41.65
+= babylon | -1650--1595 | 39.5,36.3,9 | To Aleppo and Babylon | Nach Aleppo und Babylon
+H a | Hattusili I to Alalakh | Hattušili I. nach Alalach | c. 1640 BCE | um 1640 v. Chr. | Hattusa 34.615,40.02; Kanesh 35.635,38.851; Tuwanuwa 34.611,37.848; CilicianGates 34.785,37.28; Adana 35.33,36.99; BelenPass 36.2,36.49; Alalakh 36.385,36.238
+H a | Mursili I to Babylon | Muršili I. nach Babylon | c. 1600–1595 BCE | um 1600–1595 v. Chr. | Hattusa 34.615,40.02; Kanesh 35.635,38.851; Elbistan 37.2,38.2; Maraş 36.93,37.585; Aleppo 37.163,36.199; Emar 38.018,35.988; Terqa 40.57,34.92; Hit 42.83,33.64; Babylon 44.42,32.54
+= suppiluliuma | -1344--1322 | 37.8,37.6,12 | Suppiluliuma I against Mitanni | Šuppiluliuma I. gegen Mittani
+H a | Through Isuwa to Washukanni | Durch Išuwa nach Waššukanni | c. 1340 BCE | um 1340 v. Chr. | Hattusa 34.615,40.02; Samuha 36.53,39.63; Isuwa 39.1,38.7; Alshe 40.1,38.2; Washukanni 40.071,36.826
+H a | From Mitanni through Syria | Von Mittani durch Syrien | c. 1340 BCE | um 1340 v. Chr. | Washukanni 40.071,36.826; Aleppo 37.163,36.199; Alalakh 36.385,36.238; Qatna 36.866,34.835; Kadesh 36.519,34.556
+H a | Siege of Carchemish | Belagerung von Karkemisch | c. 1327 BCE | um 1327 v. Chr. | Hattusa 34.615,40.02; Kanesh 35.635,38.851; Elbistan 37.2,38.2; Maraş 36.93,37.585; Carchemish 38.016,36.829
+= arzawa | -1319--1311 | 31.5,39,12 | Mursili II in the west and east | Muršili II. im Westen und Osten
+H a | To Apasa, capital of Arzawa | Nach Apaša, Hauptstadt von Arzawa | c. 1318 BCE | um 1318 v. Chr. | Hattusa 34.615,40.02; Gordion 31.99,39.65; Sallapa 31.5,39.3; Astarpa 30.55,38.76; Beycesultan 29.7,38.254; Apasa 27.366,37.951
+H a | To the Seha River Land | Ins Šeha-Flussland | c. 1317 BCE | um 1317 v. Chr. | Apasa 27.366,37.951; Karabel 27.504,38.329; SehaRiverLand 27.4,39.08
+H a | Against Azzi-Hayasa | Gegen Azzi-Hajaša | c. 1312–1311 BCE | um 1312–1311 v. Chr. | Hattusa 34.615,40.02; Samuha 36.53,39.63; Kemah 39.03,39.6; Azzi 39.8,40.1
+= kadesh | -1274--1274 | 34.6,35.2,10 | Kadesh 1274 BCE | Kadesch 1274 v. Chr.
+H a | Muwatalli II to Kadesh | Muwatalli II. nach Kadesch | spring 1274 BCE | Frühjahr 1274 v. Chr. | Tarhuntassa 33.55,36.95; CilicianGates 34.785,37.28; Adana 35.33,36.99; BelenPass 36.2,36.49; Aleppo 37.163,36.199; Hamath 36.749,35.136; Kadesh 36.519,34.556
+E a | Ramesses II to Kadesh | Ramses II. nach Kadesch | April–May 1274 BCE | April–Mai 1274 v. Chr. | PiRamesses 31.822,30.799; Sile 32.33,30.86; Gaza 34.46,31.5; Megiddo 35.184,32.585; Hazor 35.568,33.018; Kumidi 35.82,33.62; Kadesh 36.519,34.556
+E r | Ramesses II returns | Rückkehr Ramses’ II. | summer 1274 BCE | Sommer 1274 v. Chr. | Kadesh 36.519,34.556; Damascus 36.306,33.511; Megiddo 35.184,32.585; Gaza 34.46,31.5; PiRamesses 31.822,30.799
+H a | Hittites follow to Damascus | Hethiter folgen bis Damaskus | summer 1274 BCE | Sommer 1274 v. Chr. | Kadesh 36.519,34.556; Damascus 36.306,33.511
+= bride | -1246--1246 | 34,35.4,8 | A princess travels to Egypt | Eine Prinzessin reist nach Ägypten
+H j | Journey of the bride | Reise der Braut | 1246 BCE | 1246 v. Chr. | Hattusa 34.615,40.02; Kanesh 35.635,38.851; Tuwanuwa 34.611,37.848; Adana 35.33,36.99; Aleppo 37.163,36.199; Kadesh 36.519,34.556; Megiddo 35.184,32.585; Gaza 34.46,31.5; PiRamesses 31.822,30.799
+= last | -1237--1207 | 35.3,37.8,9 | The last great kings | Die letzten Großkönige
+H a | Tudhaliya IV into the Lukka lands | Tudhalija IV. in die Lukka-Länder | c. 1230 BCE | um 1230 v. Chr. | Hattusa 34.615,40.02; Yalburt 32.03,38.47; EflatunPınar 31.674,37.825; Lukka 29.5,36.75
+H a | Tudhaliya IV to Nihriya | Tudhalija IV. nach Nihrija | c. 1230 BCE | um 1230 v. Chr. | Hattusa 34.615,40.02; Samuha 36.53,39.63; Melid 38.361,38.382; Nihriya 40.2,37.95
+A a | Tukulti-Ninurta I to Nihriya | Tukulti-Ninurta I. nach Nihrija | c. 1230 BCE | um 1230 v. Chr. | Assur 43.26,35.456; Nineveh 43.153,36.36; Nisibis 41.215,37.07; Nihriya 40.2,37.95
+H s | Suppiluliuma II to Alashiya | Šuppiluliuma II. nach Alašija | c. 1210 BCE | um 1210 v. Chr. | Ura 33.95,36.3; Alashiya 33.95,35.15
+= collapse | -1200--1175 | 31.5,35.6,6 | Sea Peoples | Seevölker
+S s | Raids by sea | Überfälle zur See | c. 1200–1187 BCE | um 1200–1187 v. Chr. | Lukka 29.5,36.1; Alashiya 33.95,35.15; Ugarit 35.75,35.6
+S a | By land towards Egypt | Zu Land gegen Ägypten | c. 1185–1175 BCE | um 1185–1175 v. Chr. | Tarsus 34.896,36.914; Alalakh 36.385,36.238; Amurru 35.97,34.65; Gaza 34.46,31.5; Sile 32.33,30.86
+= assyria9 | -858--853 | 39.5,36,11 | Shalmaneser III in Syria | Salmanassar III. in Syrien
+A a | To the Amanus and the sea | Zum Amanus und ans Meer | 858–857 BCE | 858–857 v. Chr. | Nineveh 43.153,36.36; Guzana 40.04,36.827; TilBarsip 38.12,36.67; Sam'al 36.679,37.104; Kunulua 36.376,36.248; Mediterranean 35.98,36.08
+A a | To Qarqar | Nach Qarqar | 853 BCE | 853 v. Chr. | Nineveh 43.153,36.36; Guzana 40.04,36.827; TilBarsip 38.12,36.67; Aleppo 37.163,36.199; Qarqar 36.33,35.74
+= assyria8 | -743--705 | 38.8,37.4,10 | Assyria takes the kingdoms | Assyrien nimmt die Königreiche
+A a -743--740 | Tiglath-Pileser III to Arpad | Tiglatpileser III. nach Arpad | 743–740 BCE | 743–740 v. Chr. | Nineveh 43.153,36.36; Harran 39.032,36.864; Arpad 37.096,36.473
+A a -720--720 | Sargon II to Hamath | Sargon II. nach Hamath | 720 BCE | 720 v. Chr. | Nineveh 43.153,36.36; Harran 39.032,36.864; Aleppo 37.163,36.199; Hamath 36.749,35.136
+A a -717--717 | Sargon II to Carchemish | Sargon II. nach Karkemisch | 717 BCE | 717 v. Chr. | Nineveh 43.153,36.36; Guzana 40.04,36.827; Carchemish 38.016,36.829
+A a -713--705 | Sargon II to Melid and Tabal | Sargon II. nach Melid und Tabal | 713–705 BCE | 713–705 v. Chr. | Nineveh 43.153,36.36; Amida 40.24,37.91; Melid 38.361,38.382; Tabal 35.6,38.75

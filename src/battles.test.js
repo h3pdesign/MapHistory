@@ -85,8 +85,8 @@ test('Trafalgar adds up to the official returns',async()=>{
   assert.equal(b.sea.ships.filter(s=>s.struck&&s.army).length,17)
 })
 
-test('the naval battles of the 1790s and Copenhagen add up to the returns in Clowes',async()=>{
-  const sums={nile:[218,677,11],copenhagen:[255,688,12],stvincent:[73,227,4],camperdown:[203,622,11]}
+test('the naval battles add up to the returns in Clowes',async()=>{
+  const sums={nile:[218,677,11],copenhagen:[255,688,12],stvincent:[73,227,4],camperdown:[203,622,11],sandomingo:[74,264,5],lissa:[45,145,3]}
   for(const [id,[killed,wounded,taken]] of Object.entries(sums)){
     const {default:b}=await import(`./battles/${id}.js`)
     const british=b.sea.ships.filter(s=>!s.army).map(s=>b.records[s.name][4]||[0,0])
@@ -94,6 +94,15 @@ test('the naval battles of the 1790s and Copenhagen add up to the returns in Clo
     const lost=b.sea.ships.filter(s=>s.army&&s.struck!==undefined).length
     assert.ok(Math.abs(lost-taken)<=2,id+' '+lost)
   }
+})
+
+test('the First of June has the fleets and losses of the returns, without Audacious',async()=>{
+  const {default:b}=await import('./battles/june.js')
+  const line=army=>b.sea.ships.filter(s=>s.army===army&&s.kind>=64)
+  assert.deepEqual([0,1].map(a=>line(a).length),[25,26])
+  const losses=b.sea.ships.filter(s=>!s.army).map(s=>b.records[s.name][4]||[0,0])
+  assert.deepEqual([0,1].map(k=>losses.reduce((n,l)=>n+l[k],0)),[284,840])
+  assert.equal(line(1).filter(s=>s.struck!==undefined).length,7)
 })
 
 test('links lead to their section',()=>{
