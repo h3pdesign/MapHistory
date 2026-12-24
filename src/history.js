@@ -365,6 +365,59 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     more.replaceChildren(t('About ','Über ')+t(...town.about.names),createElement(ArrowRight))
     more.onclick=()=>openRoutes([town])
   }
+  // Leads from the card of an event to another one, or to the same one on the map of another theme.
+  async function visit(row,id=area.value){
+    stop()
+    if(id!==area.value){
+      area.value=id
+      await enter()
+    }
+    if(!scope.includes(row)){
+      search.value=topic=''
+      for(const b of topics.children)b.setAttribute('aria-pressed',false)
+      major.checked=false
+      if(row[2].includes('9'))inventions.checked=true
+      area.value='A'
+      await enter()
+    }
+    const [lo,hi]=span(),half=Math.max(25,(hi-lo)/2)
+    if(row[0]<lo||row[0]>hi)setRange(row[0]-half,row[0]+half)
+    choose(row)
+  }
+  function drawing(name,row){
+    const patent=Array.isArray(name),figure=make('figure'),img=Object.assign(new Image(),{alt:t('Drawing: ','Zeichnung: ')+title(row),src:'./inventions/'+(patent?'us'+name[0]+'.webp':name+'.svg')})
+    figure.className='inventionDrawing'
+    figure.append(img,make('figcaption',patent?t('Patent drawing, US ','Patentzeichnung, US ')+name[0].toLocaleString(language)+' ('+name[1]+')':t('Simplified drawing','Vereinfachte Zeichnung')))
+    return figure
+  }
+  // Events before and after an invention, and the themes to which it belongs.
+  async function connections(section,row,ties){
+    const all=await records(),box=make('div')
+    if(!section.isConnected)return
+    box.className='connected'
+    if(ties){
+      box.append(make('strong',t('Connected with','Verbunden mit')))
+      for(const [i,en,de] of [...ties].sort((a,b)=>a[0]-b[0])){
+        const b=make('button'),other=all[i]
+        line(b,other)
+        b.lastChild.lastChild.textContent=date(other)+' · '+t(en,de)
+        b.onclick=()=>visit(other)
+        box.append(b)
+      }
+    }
+    const themes=row[2].includes('9')?areas.filter(({id})=>row[2].includes(id)&&!'AUMn9'.includes(id)&&id!==area.value):[]
+    if(themes.length){
+      const list=make('div')
+      list.className='campaigns'
+      list.append(...themes.map(({id,name})=>{
+        const b=make('button',t(...name))
+        b.onclick=()=>visit(row,id)
+        return b
+      }))
+      box.append(make('strong',t('Part of these themes','Teil dieser Themen')),list)
+    }
+    if(box.childElementCount)section.querySelector('a[target]').before(box)
+  }
   async function note(section,row){
     section.innerHTML='<small></small><h2></h2><p></p><div class="tripLinks" hidden><button class="followRoute" hidden></button><a class="openRoute" hidden></a></div><a target="_blank" rel="noopener" hidden></a>'
     const c=categories[row[3]]
@@ -397,11 +450,13 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     try{
       const data=await read('notes-'+row.note[0])
       if(!section.isConnected)return
-      const [en,de,url,source,route]=data[row.note[1]]
+      const [en,de,url,source,route,picture,ties]=data[row.note[1]]
       p.textContent=t(en,de)
       a.hidden=false
       a.href=url
       a.textContent=(source?source+' · ':'')+new URL(url).hostname.replace(/^www\./,'')+' ↗'
+      if(picture)p.before(drawing(picture,row))
+      if(picture||ties)connections(section,row,ties)
       if(!route)return
       const links=section.querySelector('.tripLinks'),page=links.querySelector('.openRoute')
       const follow=section.querySelector('.followRoute')
@@ -865,7 +920,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     preset=!kept&&!search.value.trim()&&!!region().years
     range=search.value.trim()?null:kept||region().years||null
     home()
-    filter()
+    return filter()
   }
   area.onchange=enter
   topics.onclick=e=>{

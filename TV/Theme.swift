@@ -206,12 +206,11 @@ struct Card<Content:View>: View {
     var body: some View {
         VStack(alignment:.leading,spacing:12) {content}
             .padding(26)
-            .background(.white,in:RoundedRectangle(cornerRadius:20))
+            .background {RoundedRectangle(cornerRadius:20).fill(.white).shadow(color:.black.opacity(0.25),radius:20,y:8)}
             .overlay(alignment:.leading) {
                 if let tone {UnevenRoundedRectangle(topLeadingRadius:20,bottomLeadingRadius:20).fill(tone).frame(width:7)}
             }
             .foregroundStyle(Color.ink)
-            .shadow(color:.black.opacity(0.25),radius:20,y:8)
     }
 }
 

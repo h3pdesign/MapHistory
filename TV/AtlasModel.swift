@@ -70,6 +70,7 @@ final class AtlasModel {
         if let id=UserDefaults.standard.string(forKey:"region") {area=id}
         rails=UserDefaults.standard.bool(forKey:"rails")
         if at.count==3 {camera.jump(lon:at[0],lat:at[1],zoom:at[2])}
+        if let event=events.first(where:{ $0.id==UserDefaults.standard.integer(forKey:"event") }) {visit(event)}
         if let id=UserDefaults.standard.string(forKey:"hunt"),let hunt=AtlasData.hunts.first(where:{ $0.id==id }) {play(hunt)}
         #endif
     }
@@ -216,6 +217,33 @@ final class AtlasModel {
         guard centre else {return}
         let zoom=event.category=="x" ? 1.7:max(4,AtlasData.area(area)?.view[2] ?? 4)
         camera.fly(lon:event.position.x,lat:event.position.y,zoom:zoom)
+    }
+    /// Events before and after an event, with the reason why they belong together.
+    func ties(of event:Event)->[(event:Event,reason:[String])] {
+        (Connections.of(event)?.ties ?? []).compactMap { tie in events.first { $0.id==tie.id }.map { ($0,tie.reason) } }.sorted { $0.0.year<$1.0.year }
+    }
+    /// The other regions to which an invention belongs.
+    func themes(of event:Event)->[AtlasData.Area] {
+        guard event.groups.contains("9") else {return []}
+        return event.groups.filter { !"AUMn9".contains($0) && String($0) != area }.compactMap { AtlasData.area(String($0)) }
+    }
+    /// Leads from the card of an event to another one, or to the same one in another region.
+    func visit(_ event:Event,in region:String?=nil) {
+        playing=false
+        if let region {area=region}
+        if !scope.contains(where:{ $0.id==event.id }) {
+            eventQuery="";kind="";highlights=false
+            if event.groups.contains("9") {inventions=true}
+            area="A"
+        }
+        let (low,high)=span
+        if event.year<low || event.year>high {
+            let half=max(25,(high-low)/2),(first,last)=extent
+            range=(max(first,event.year-half),min(last,event.year+half))
+            preset=false
+            slice()
+        }
+        choose(event)
     }
     func closeEvent() {
         selected=nil;group=[]

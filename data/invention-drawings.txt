@@ -1,0 +1,1230 @@
+# Year, English title and drawing in data/drawings, for the cards of the inventions.
+-3500|Wagons drawn on the Bronocice pot|wagon
+-3500|Wheel and axle from Stare gmajne|wheel-early
+-3200|Proto-cuneiform accounting tablets at Uruk|clay-tablet
+-2600|Writing begins to record speech|clay-tablet
+-1050|Phoenician alphabet|alphabet
+-600|Early electrum coins|coin
+-399|Catapults are developed at Syracuse|trebuchet
+-269|Ctesibius builds a pump and a water organ|pump
+-250|Archimedes and mechanics|archimedes-screw
+-100|Antikythera mechanism|mechanism
+-45|Julian calendar takes effect|calendar
+60|Hero’s steam sphere|steam-sphere
+100|Cai Lun improves the making of paper|paper-making
+132|Zhang Heng presents an instrument that detects earthquakes|quake-vessel
+678|Greek fire saves the capital|greek-fire
+740|A printed Buddhist charm|book-print
+795|Paper in Baghdad|paper-making
+850|Ingenious devices of the Banu Musa|automaton
+868|The Diamond Sutra is printed|book-print
+1000|Al-Zahrawi's handbook of surgery|book-print
+1040|Movable type of Bi Sheng|movable-type
+1044|A Song handbook records recipes for gunpowder|book-print
+1119|Sailors use the magnetic compass at sea|compass
+1206|Al-Jazari's machines|automaton
+1234|Books from movable metal type|movable-type
+1377|Book printed with metal type|movable-type
+1415|Brunelleschi rediscovers linear perspective|perspective
+1420|Brunelleschi's hoist|crane-hoist
+1428|Ulugh Beg’s observatory|observatory-stone
+1434|Jang Yeong-sil’s striking water clock|water-clock
+1441|The rain gauge|rain-gauge
+1446|Hangul, an alphabet for everyone|alphabet
+1450|Gutenberg’s printing workshop|movable-type
+1453|Urban's great cannon shells the walls|cannon
+1492|Behaim's Nuremberg globe|globe-map
+1501|Petrucci's printed Odhecaton|book-print
+1510|Portable watch by Henlein|pocket-watch
+1569|Mercator's world map|map-chart
+1582|Gregorian calendar introduced|calendar
+1589|Stocking frame|sewing-machine
+1590|Compound microscope|microscope
+1592|Galileo's thermoscope|thermometer
+1605|Weekly printed news in Strasbourg|newspaper
+1608|Telescope patent application in the Netherlands|telescope
+1613|The Donguibogam|book-print
+1614|Napier's logarithms|slide-rule
+1620|Drebbel's submarine|submarine
+1622|Slide rule|slide-rule
+1623|Schickard's calculating clock|calculating-machine
+1642|Pascal's calculating machine|calculating-machine
+1643|Torricelli's mercury barometer|mercury-barometer
+1654|Guericke's vacuum demonstration at Regensburg|vacuum-spheres
+1656|Huygens' pendulum clock|clock
+1665|Hooke's Micrographia|microscope
+1668|Reflecting telescope|telescope-reflecting
+1673|Leibniz's stepped-drum calculator|calculating-machine
+1676|Leeuwenhoek reports microorganisms|microscope
+1679|Papin’s pressure cooker|pressure-cooker
+1684|The machine of Marly|pump
+1690|Papin's steam piston|steam-engine
+1690|Clarinet|clarinet
+1698|Savery's steam pump patent|steam-engine
+1700|Cristofori's early piano in Florence|piano
+1701|Tull's seed drill|seed-drill
+1704|Prussian blue|powder-chemical
+1707|Papin's steam pump|steam-engine
+1708|European hard-paste porcelain|porcelain
+1709|Gusmão's hot-air balloon|balloon
+1709|Darby smelts iron with coke|blast-furnace
+1711|Tuning fork|tuning-fork
+1712|Newcomen's atmospheric engine|steam-engine
+1714|Fahrenheit's mercury thermometer|thermometer
+1722|Réaumur's treatise on steel|crucible
+1724|Fahrenheit's hypsobarometer|barometer
+1728|Modern dentistry|tooth
+1728|Spectacles with side arms|glasses
+1730|Hadley's octant|sextant
+1730|Réaumur thermometer|thermometer
+1733|First baby carriage|rickshaw
+1733|Kay's flying shuttle|loom
+1735|Pitot tube|pitot-tube
+1740|Crucible steel|crucible
+1742|Franklin stove|stove
+1742|Celsius scale|thermometer
+1743|Sheffield plate|rolling-mill
+1745|Vaucanson's automatic loom|loom
+1745|Leyden jar|leyden-jar
+1746|Lead chamber process|powder-chemical
+1747|Sugar found in beet|sugar-beet
+1750|Segner's water wheel|water-turbine
+1752|Franklin's lightning rod|lightning-rod
+1752|Machine that writes down piano music|player-piano
+1754|Diviš's lightning conductor|lightning-rod
+1754|Lomonosov's model helicopter|helicopter
+1755|Sign language school|sign-language
+1757|Marine sextant|sextant
+1758|Dollond's achromatic telescope|telescope
+1758|Derby rib machine|sewing-machine
+1759|Smeaton's cement that sets under water|cement-kiln
+1760|Knaus writing automaton|automaton
+1760|Merlin's roller skates|skates
+1761|Bridgewater Canal|canal
+1761|Percussion of the chest|stethoscope-tube
+1761|Harrison's marine chronometer tested|marine-chronometer
+1762|Perret's safety razor|razor
+1764|Spinning jenny|textile-spinning
+1766|Schäffer's washing machine|washing-tub
+1769|Watt patents a separate condenser|steam-engine
+1769|Water frame|textile-spinning
+1769|Speaking machine and chess Turk|automaton
+1769|Cugnot's steam carriage|steam-carriage
+1770|Rubber eraser|rubber-band
+1771|Arkwright's cotton mill at Cromford|textile-spinning
+1772|Soda water|bottle
+1773|Deluc's hygrometer|hygrometer
+1774|Recycled paper|paper-machine
+1774|Le Sage's electric telegraph|telegraph-needle
+1775|Cylinder boring machine|lathe
+1775|S-bend water closet|water-closet
+1775|Electrophorus|electrophorus
+1775|Turtle submarine|submarine
+1778|Bramah's water closet|water-closet
+1779|Spinning mule|textile-spinning
+1779|Iron Bridge completed|bridge-arch
+1780|Copying press|duplicator
+1780|Artificial insemination|ivf
+1781|Sun-and-planet gear|gears
+1783|A balloon carries animals aloft|balloon
+1783|Hydrogen balloon|balloon
+1783|First free flight of humans|balloon
+1783|Pyroscaphe steamboat|paddle-steamer
+1783|Parachute trial by Lenormand|parachute
+1783|Hair hygrometer|hygrometer
+1783|Montgolfier balloon flights|balloon
+1784|Puddling process|crucible
+1784|Bramah lock|lock
+1784|Bifocal glasses|glasses
+1784|Tilloch's stereotype printing|typesetting
+1785|Power loom|loom
+1785|Chlorine bleaching|chemistry-flask
+1785|Torsion balance of Coulomb|torsion-balance
+1787|Fitch's steamboat|paddle-steamer
+1788|Centrifugal governor|steam-engine
+1788|Baader's blowing engine|bellows
+1789|Wool-combing machine|textile-spinning
+1789|Hardtmuth's stoneware|porcelain
+1790|Slater's cotton mill|textile-spinning
+1790|Automatic flour mill|flour-mill
+1790|Watt's pressure gauge|pressure-gauge
+1791|Barber's gas turbine patent|jet-engine
+1791|Leblanc soda process|factory-chemical
+1792|The guillotine is used for the first time|guillotine
+1792|Gas lighting|gas-lamp
+1794|Ball bearing patent|ball-bearing
+1794|Observation balloon at Fleurus|balloon
+1794|Cotton gin|cotton-gin
+1794|Liebherr's gear cutter|gears
+1794|Chappe's optical telegraph|telegraph-optical
+1795|Hydraulic press|hydraulic-press
+1795|Conté's pencil|pencil
+1795|Metric system adopted in France|document-idea
+1796|Jenner tests a smallpox vaccine|vaccine
+1796|Roman cement|cement-kiln
+1796|Kunz's orchestrion|orchestrion
+1796|Senefelder invents lithography|lithography
+1797|Parachute jump from a balloon|parachute
+1798|Keyed trumpet|brass
+1798|Zinc furnace in Silesia|blast-furnace
+1798|Stevens' steamboat Polacca|paddle-steamer
+1799|Bleaching powder|powder-chemical
+1799|Cayley's idea of the aeroplane|glider
+1799|Laughing gas tested|mask-anaesthesia
+1799|Lebon's thermolamp|gas-lamp
+1800|Volta describes the electric battery|voltaic-pile
+1800|Screw-cutting lathe|lathe
+1800|Nautilus submarine|submarine
+1801|Puffing Devil|locomotive
+1801|Block-making machines|block-machine
+1801|Beet sugar factory|sugar-beet
+1803|Fourdrinier paper machine|paper-machine
+1803|Woolf's boiler|boiler
+1803|Multitubular boiler|boiler
+1803|Platinum pyrometer|thermometer
+1804|Shrapnel shell in use|shell
+1804|Morphine|medicine-bottle
+1804|Food preserved by heat|tin-can
+1804|Jacquard's punched-card loom|jacquard
+1804|Trevithick's railway locomotive|locomotive
+1805|Congreve rocket|rocket-early
+1806|Beaufort wind scale|anemometer
+1806|Carbon paper|duplicator
+1806|Paper sizing with resin|paper-machine
+1807|Pyréolophore|gas-engine
+1807|Fulton's steamboat|paddle-steamer
+1807|Clocks in mass production|clock
+1808|Berblinger's artificial leg|prosthesis-leg
+1808|Nail-making machine|block-machine
+1809|Sömmerring's electric telegraph|telegraph-needle
+1809|Weaving straw with silk|loom
+1809|Reflecting goniometer|spectroscope
+1809|Davy's electric arc light|arc-lamp
+1810|Tin can patent|tin-can
+1810|Degen's banknote engraving machine|duplicator
+1811|Wurm's flax spinning machine|textile-spinning
+1811|Semolina purifier|flour-mill
+1812|Henry Bell's Comet steams on the Clyde|paddle-steamer
+1812|Rack railway at Middleton|rack-railway
+1812|Koenig's cylinder press|printing-press
+1812|Dendrometer for measuring trees|sextant
+1812|Canning begins in America|tin-can
+1814|Stephenson's first locomotive|locomotive
+1814|Madersperger's sewing machine|sewing-machine
+1815|Miner's safety lamp|miner-lamp
+1815|Metronome|metronome
+1815|Steering with pivoted wheels|car-early
+1816|McAdam's roads|road-section
+1816|Stirling engine|stirling-engine
+1816|Stethoscope|stethoscope-tube
+1816|Printing from zinc plates|lithography
+1816|Wallpaper with rainbow effect|board-wall
+1817|Kaleidoscope|kaleidoscope
+1817|Running machine|bicycle-running
+1817|Ackermann brings lithography to England|lithography
+1817|Knuckle-lever coin press|stamp-press
+1818|Tunnelling shield|tunnel-shield
+1818|Blundell's blood transfusion|blood-transfusion
+1818|Brass instrument valves|brass
+1818|Amici's reflecting microscope|microscope
+1818|Milling machine|milling-machine
+1819|Blanchard's copying lathe|copying-lathe
+1819|Chrome yellow dye for textiles|powder-chemical
+1819|Gabelsberger shorthand|shorthand
+1820|Hancock's masticator|rubber-machine
+1820|Galvanic multiplier|meter
+1820|Quinine isolated|medicine-bottle
+1820|Tschuggmall's automata|automaton
+1820|Drummond's limelight lamp|gas-lamp
+1821|Faraday's electric rotation|electric-motor
+1821|Thermoelectric effect|thermocouple
+1821|Hand-held harmonica|harmonica
+1821|Gauss's heliotrope|mirror-scale
+1821|Dry scouring|fabric
+1821|Hot-air central heating|heating
+1822|Babbage's difference engine|babbage-engine
+1822|First French gas works|gasworks
+1822|Fresnel's lighthouse lens|fresnel-lens
+1823|Waterproof fabric|fabric
+1823|Döbereiner's lamp|lighter-dobereiner
+1823|Nickel silver (Argentan)|crucible
+1823|Double opera glasses|binoculars
+1824|Portland cement|cement-kiln
+1824|Waterproof cloth by Reithoffer|fabric
+1824|Welded iron tubes|steel-tube
+1824|Braille's reading system|braille-text
+1825|Stockton and Darlington Railway opens|locomotive
+1825|Electromagnet|electromagnet
+1825|Wire cable suspension bridge|bridge-suspension
+1825|Iron piano frame|piano
+1825|Aluminium isolated|chemistry-apparatus
+1825|Thaumatrope|phenakistiscope
+1826|Telford's bridge over the Menai Strait|bridge-suspension
+1826|Friction matches|match
+1826|Mirror reading for instruments|mirror-scale
+1826|Continuous still|distillation-column
+1827|Fourneyron's water turbine|water-turbine
+1827|Multitubular boiler|boiler
+1827|Ressel's ship propeller|ship-propeller
+1827|Ruchadlo plough|plough
+1827|Bright gold for porcelain|porcelain
+1827|Barlow's fluid lens|lens
+1827|Niépce's first surviving photograph|photo-print
+1828|Hot blast|blast-furnace
+1828|Needle gun|rifle
+1828|Artificial ultramarine in Meissen|powder-chemical
+1829|Rocket wins at Rainhill|locomotive
+1829|Concertina|concertina
+1829|Field glasses by Plössl|binoculars
+1830|Lawnmower|lawnmower
+1830|Thimonnier's sewing machine|sewing-machine
+1830|Cooper's locomotive|locomotive
+1830|Gurney's steam bus|steam-carriage
+1830|Liverpool and Manchester Railway opens|locomotive
+1831|Chloroform discovered|mask-anaesthesia
+1831|McCormick reaper|reaper
+1831|Disinfection by heat|bacteria
+1831|Faraday discovers electromagnetic induction|dynamo
+1832|Boehm flute|flute
+1832|Pixii's generator|dynamo
+1832|Phenakistiscope|phenakistiscope
+1832|Schilling's telegraph|telegraph-needle
+1833|Telegraph of Gauss and Weber|telegraph-needle
+1834|Hansom cab|hansom-cab
+1834|Perkins's refrigerating machine|ice-machine
+1834|Jacobi's electric motor|electric-motor
+1834|Peltier effect|thermocouple
+1834|Electric pendulum clock|electric-clock
+1834|Heilmann's embroidery and knitting machines|loom
+1834|Zoetrope|zoetrope
+1835|Talbot's paper negative|photo-print
+1835|Bass tuba|tuba
+1835|Silver mirror reaction|glass-sheet
+1835|Kliegl's typesetting machine|typesetting
+1835|Wax matches (cerini)|match
+1836|Daniell cell|battery-cell
+1836|Screw propeller patent|ship-propeller
+1836|Colt revolver|revolver
+1836|Page's induction coil|coil-spark
+1836|Ericsson's screw propeller|ship-propeller
+1836|Noiseless matches|match
+1837|Needle telegraph|telegraph-needle
+1837|Pitman shorthand|shorthand
+1837|Steel plough|plough
+1837|Bigelow's carpet loom|loom
+1837|Henschel turbine|water-turbine
+1837|Babbage's Analytical Engine|babbage-engine
+1838|Stereoscope|stereoscope
+1838|Great Western crosses the Atlantic|paddle-steamer
+1838|Steinheil's telegraph and earth return|telegraph-needle
+1838|Electrotyping|electrolysis-cell
+1838|Morse shows his telegraph code|telegraph-key
+1839|Steam hammer|steam-hammer
+1839|Grove's fuel cell principle|fuel-cell
+1839|Photovoltaic effect|solar-panel
+1839|Vulcanised rubber|rubber-machine
+1839|Saxonia, first practical German locomotive|locomotive
+1839|Babbitt metal|crucible
+1839|Daguerreotype announced|camera-plate
+1840|Kindergarten|kindergarten
+1840|Theory of artificial fertiliser|fertiliser
+1840|Macmillan's pedal bicycle|velocipede
+1840|Penny Black postage stamp|postage-stamp
+1841|Calotype|photo-print
+1841|Bunsen's carbon-zinc battery|battery-cell
+1841|Whipple's iron truss bridge|bridge-truss
+1841|Wire rope by Roebling|bridge-suspension
+1841|Instant photographs|camera-plate
+1842|Saxophone|saxophone
+1842|Pilsner beer|beer-glass
+1842|Superphosphate fertiliser|fertiliser
+1843|SS Great Britain|screw-ship
+1843|Aneroid barometer|barometer
+1843|Multiple-effect evaporator|sugar
+1843|Sugar cubes|sugar
+1843|Draper's light meter|meter
+1843|Kuhn's steel pens|fountain-pen
+1843|Lovelace's notes on the Analytical Engine|babbage-engine
+1844|Wood pulp paper|paper-machine
+1844|Morse telegraph line|telegraph-key
+1844|Safety match|match
+1844|Laughing gas for pulling teeth|mask-anaesthesia
+1845|Rubber band|rubber-band
+1845|Thomson's aerial wheel|tyre
+1845|Howe's sewing machine|sewing-machine
+1845|Uchatius friction igniter|match
+1845|Chartophone|concertina
+1846|Guncotton|explosive-powder
+1846|Ether anaesthesia|mask-anaesthesia
+1846|Tschulik's typesetting machine|typesetting
+1846|Stöhrer's pointer telegraph|telegraph-pointer
+1847|Simpson introduces chloroform|mask-anaesthesia
+1847|Pointer telegraph by Siemens|telegraph-pointer
+1847|Krupp's cast-steel gun|cannon
+1847|Kymograph|ecg
+1847|Ether in field surgery|mask-anaesthesia
+1847|Rotary printing press|rotary-press
+1847|Continuous draw gear for trains|railway-carriage
+1847|Typewriter for the blind|typewriter
+1847|Mitscherlich's saccharimeter|spectroscope
+1847|Adjustable alarm clock|electric-clock
+1847|Nitroglycerin|chemistry-apparatus
+1847|Semmelweis's handwashing|bacteria
+1849|Cayley's glider lifts a boy|glider
+1849|Bourdon pressure gauge|pressure-gauge
+1849|Safety pin|safety-pin
+1849|Krnka's breech-loading rifle|rifle
+1849|Corliss steam engine|steam-engine-horizontal
+1849|Minié bullet|bullet
+1849|Francis turbine|water-turbine
+1850|Britannia tubular bridge|bridge-tube
+1850|Bogardus's iron buildings|frame-building
+1850|Heusinger valve gear|locomotive
+1850|Rudolph Sack's iron plough|plough
+1850|Heating railway carriages with waste heat|railway-carriage
+1850|Hankel's electrometer|meter
+1851|Wet collodion photography|camera-plate
+1851|Channel telegraph cable|sea-cable
+1851|Crystal Palace|hall-glass
+1851|Brandtaucher submarine|submarine
+1851|Ophthalmoscope|eye
+1851|Seamless railway tyre|tyre
+1851|Singer sewing machine|sewing-machine
+1851|Langstroth's beehive|beehive
+1851|Fire alarm telegraph|fire-alarm
+1851|Gorrie's ice machine|ice-machine
+1851|Kaufmann's Orchestrion|orchestrion
+1851|Yale lock|yale-lock
+1851|Foucault's pendulum|pendulum
+1852|Foucault's gyroscope|gyroscope
+1852|Gall's method of improving wine|wine
+1852|Werder testing machine|testing-machine
+1852|Nature printing|lithography
+1852|Giffard's powered airship|airship
+1853|Hypodermic syringe|syringe
+1853|Pravaz syringe|syringe
+1853|Kerosene lamp|oil-lamp
+1853|Safety elevator|lift
+1853|Photogalvanography|camera-plate
+1853|Lancaster's centre-fire cartridge|bullet
+1853|Gessner's double raising machine|textile-spinning
+1853|Gintl's electrochemical telegraph|telegraph-key
+1853|Pneumatic post|pneumatic-post
+1854|Internal combustion engine by Barsanti and Matteucci|gas-engine
+1854|Kerosene|oil-derrick
+1854|Breithaupt time fuse|shell
+1854|Polar planimeter|planimeter
+1854|Carbolic disinfectant powder|medicine-bottle
+1854|Aluminium made by a chemical process|chemistry-apparatus
+1855|Parkesine|molecule
+1855|Armstrong gun|cannon
+1855|Bunsen burner|bunsen-burner
+1855|Geissler tube|filament-tube
+1855|Lambot's concrete boat|concrete
+1855|Ravizza's writing machine|typewriter
+1856|Mauveine|chemistry-flask
+1856|Caselli's Pantelegraph|fax-picture
+1856|Thonet bentwood chair|chair
+1856|Ingold's cutter for watch gears|pocket-watch
+1856|Condensed milk|milk
+1856|Bessemer process|bessemer-converter
+1857|Laryngoscope in the clinic|laryngoscope
+1857|Photoheliograph|camera-plate
+1858|Atlantic telegraph cable|sea-cable
+1858|Aerial photograph|balloon
+1858|Mason jar|jar
+1858|Machine for sewing on soles|shoe-machine
+1858|Pencil with an eraser|rubber-band
+1859|Rankine cycle|steam-engine-horizontal
+1859|Spectral analysis|spectroscope
+1859|Cocaine isolated|medicine-bottle
+1859|Lead-acid battery|accumulator
+1859|Carré's refrigerating machine|ice-machine
+1859|Ironclad La Gloire|ironclad
+1859|Drake oil well|oil-derrick
+1859|Coston flares|flare
+1859|Suspension bridge for railways|bridge-suspension
+1859|Meidinger cell|battery-cell
+1860|Swan's carbon lamp experiment|light-bulb
+1860|Lenoir's gas engine|gas-engine
+1860|Pacinotti's ring dynamo|dynamo
+1860|Paper pulp from straw|paper-machine
+1860|Henry repeating rifle|rifle
+1860|Marey's pulse writer|ecg
+1861|Philipp Reis transmits speech by wire|telephone-early
+1861|Colour photograph|photo-print
+1861|Regenerative furnace|blast-furnace
+1861|Kravogl's mercury vacuum pump|vacuum-pump
+1861|Pozdech bell frame|bell
+1861|Aerial ropeway trials|ropeway
+1861|Potash fertiliser from salt waste|fertiliser
+1861|Kim Jeong-ho’s great map of Korea|map-chart
+1862|Beau de Rochas's four-stroke principle|gas-engine
+1862|Gatling gun|gatling
+1862|Ironclad Monitor|ironclad
+1862|Principle of electric power transmission|power-line
+1863|Linoleum|board-wall
+1863|Stock ticker|ticker
+1863|Nobel's detonator|dynamite
+1863|Tower clock with free pendulum|clock
+1863|Hofmann's violets|chemistry-flask
+1863|Steerable roller skates|skates
+1863|Bullock's web printing press|rotary-press
+1863|London's first underground railway|underground
+1864|Otto and Langen's atmospheric engine|gas-engine
+1864|Pasteurisation|bacteria
+1864|Martin's open-hearth steel|blast-furnace
+1864|Marcus car|car-early
+1864|Mitterhofer's typewriter|typewriter
+1864|Magirus fire ladder|fire-ladder
+1864|Peaucellier linkage|linkage
+1865|Lister begins antiseptic surgery|bacteria
+1865|Solvay process|factory-chemical
+1865|Pullman sleeping car|railway-carriage
+1865|Steamroller and traction engine|road-roller
+1866|Lasting Atlantic cable|sea-cable
+1866|Clinical thermometer|thermometer
+1866|Whitehead torpedo|torpedo
+1866|Dynamo principle|dynamo
+1866|Short-beam analytical balance|balance
+1866|Leclanché cell|battery-cell
+1866|Schumann's armoured gun turret|gun-turret
+1866|Aplanat camera lens|lens
+1866|First American bicycle patent|velocipede
+1867|Nestlé's infant food|milk
+1867|Monier's reinforced concrete|concrete
+1867|Water-tube boiler|boiler
+1867|Dynamite|dynamite
+1867|Kravogl's electric wheel|electric-motor
+1867|Pintsch gas pressure regulator|pressure-gauge
+1868|Mushet's tool steel|tool-steel
+1868|Synthetic alizarin|molecule
+1868|Sholes typewriter|typewriter
+1868|First traffic lights|traffic-light
+1868|Refrigerated railway wagon|railway-carriage
+1869|Chloral hydrate as a sleeping drug|medicine-bottle
+1869|Margarine|butter
+1869|Westinghouse air brake|brake
+1869|Beach tunnelling shield|tunnel-shield
+1869|McGaffey's hand vacuum sweeper|vacuum-cleaner
+1869|Chewing gum from chicle|chewing-gum
+1870|Ariel high bicycle|bicycle-high
+1870|Celluloid|molecule
+1870|Ingersoll rock drill|rock-drill
+1870|Hansen writing ball|writing-ball
+1870|Electric block signalling|railway-signal
+1870|Rickshaw|rickshaw
+1871|Gramme dynamo|dynamo
+1871|Meucci's telephone caveat|telephone-early
+1871|Rigi rack railway|rack-railway
+1871|Machine for flat-bottomed bags|paper-bag
+1871|Mauser rifle|rifle
+1871|Corrugated cardboard|cardboard
+1872|Microscopes calculated by theory|microscope
+1872|McCoy's automatic lubricator|engine-cylinder
+1872|Vaseline|cream-jar
+1873|Light sensitivity of selenium|solar-panel
+1873|Dye sensitising of film|camera-plate
+1873|Golgi stain|bacteria
+1873|Riveted jeans|clothing-trousers
+1873|Schulhof's air locomotive|locomotive
+1873|Stolze's gas turbine|jet-engine
+1873|Gruson's armoured turret|gun-turret
+1873|Reithmann's four-stroke engine|gas-engine
+1873|Flange lubrication for wheels|locomotive
+1873|Cable car|cable-car
+1874|Rectifier effect in crystals|crystal-detector
+1874|Vanillin|powder-chemical
+1874|Baudot code|ticker
+1874|Photographic revolver|film-strip
+1874|Barbed wire|barbed-wire
+1874|Eads Bridge|bridge-arch
+1874|Principle of the moving-coil speaker|loudspeaker
+1875|Crookes radiometer|radiometer
+1875|Milk chocolate|sweets
+1875|Turning extension ladder|fire-ladder
+1875|Blasting gelatine|dynamite
+1876|Plimsoll line|plimsoll
+1876|Four-stroke engine|gas-engine
+1876|Linde's ammonia refrigerator|refrigerator
+1876|Bell's telephone|telephone-early
+1876|First book bound with wire|book-print
+1876|Körting's steam jet atomiser|boiler
+1876|Decimal order for libraries|document-idea
+1876|Bissell's carpet sweeper|carpet-sweeper
+1877|Praxinoscope|zoetrope
+1877|Liquid oxygen|liquefied-gas
+1877|Forlanini's steam helicopter|helicopter
+1877|Phonograph|phonograph
+1877|Berliner's microphone|microphone
+1877|Pressed hard glass|glass-sheet
+1877|Crematory furnace of Friedrich Siemens|coke-oven
+1877|Hardy vacuum brake|brake
+1877|Jaffé halftone process|photo-print
+1877|Frémy's synthetic rubies|crystal
+1878|Horse in motion|film-strip
+1878|Photogravure|photo-print
+1878|Křižík's arc lamp and signals|arc-lamp
+1878|Differential arc lamp|arc-lamp
+1878|Cream separator|centrifugal-separator
+1879|Swan's electric lamp|light-bulb
+1879|Siemens's electric railway|tram
+1879|Saccharin|powder-chemical
+1879|Conching|sweets
+1879|Edison's light bulb|light-bulb
+1879|Brush arc street lights|arc-lamp
+1879|Cash register|cash-register
+1879|Regenerative gas lamp|gas-lamp
+1879|Heckel's contrabassoon|clarinet
+1879|Lee rifle with box magazine|rifle
+1879|Standard time zones|globe-map
+1880|Electric lift|lift
+1880|Synthetic indigo|molecule
+1880|Pelton wheel|pelton-wheel
+1880|Eastman's dry plates|camera-plate
+1880|Bush roller chain|chain
+1880|Hydroquinone developer|camera-plate
+1880|Snellen's reform eye|eye
+1880|Photophone|telephone-early
+1880|Milne's seismograph|seismograph
+1881|Anthrax vaccine|vaccine
+1881|Halftone printing (autotype)|photo-print
+1881|First electric tram in Berlin|tram
+1882|Electric trolley vehicle|trolleybus
+1882|Long-distance power line to Munich|power-line
+1882|Adhesive plaster|plaster
+1882|Chronophotographic gun|film-strip
+1882|Artificial pneumothorax|syringe
+1882|Abt rack|rack-railway
+1882|Pearl Street power station|power-station
+1882|Electric iron|iron
+1882|Ferranti dynamo|dynamo
+1882|Electric Christmas lights|light-bulb
+1883|Daimler's light petrol engine|car-early
+1883|Antipyrine|medicine-bottle
+1883|Oxygen and nitrogen liquefied|liquefied-gas
+1883|Shoe-lasting machine|shoe-machine
+1883|Electric thermostat|thermostat
+1883|Kjeldahl nitrogen method|powder-chemical
+1883|Pure yeast culture|petri-dish
+1883|Self-exciting alternator|dynamo
+1883|Colour-sensitive collodion emulsion|camera-plate
+1883|Selenium solar cell|solar-panel
+1884|Steam turbine|steam-turbine
+1884|Nipkow disk|nipkow-disk
+1884|Jena optical glass|lens
+1884|Gram staining|bacteria
+1884|Gaulard's transformer line|power-line
+1884|Airship La France|airship
+1884|Artificial silk|fibre
+1884|Waterman fountain pen|fountain-pen
+1884|Mimeograph|duplicator
+1884|Czapski's standard cell|battery-cell
+1884|Kraft paper|paper-machine
+1884|Maxim machine gun|machine-gun
+1884|Smokeless powder|explosive-powder
+1884|Roller coaster|roller-coaster
+1885|Rover safety bicycle|bicycle
+1885|Daimler's motorcycle|motorcycle
+1885|Seamless steel tubes|steel-tube
+1885|Rotating magnetic field|electric-motor
+1885|Gas mantle|gas-lamp
+1885|Closed-core transformer|transformer
+1885|Skyscraper with a metal frame|skyscraper
+1885|Linotype|typesetting
+1885|Friable pill|medicine-bottle
+1885|Ferranti transformer|transformer
+1885|Power line from Creil to Paris|power-line
+1885|Evaporated milk|milk
+1885|Bordeaux mixture against mildew|wine
+1885|Pasteur's rabies vaccine|vaccine
+1886|Benz presents a motor car|car-early
+1886|Apochromatic objective|lens
+1886|Aluminium by electrolysis|electrolysis-cell
+1886|Maggi seasoning and soup|soup
+1886|Hall's aluminium process|electrolysis-cell
+1886|Dishwasher|dishwasher
+1886|Coca-Cola|bottle
+1886|Graphophone|phonograph
+1886|Mannlicher repeating rifle|rifle
+1886|Lever arch mechanism|paper-clip
+1886|Wired glass|glass-sheet
+1886|Automatic sea light|lighthouse
+1886|Hillischer's sleeping gas|mask-anaesthesia
+1886|Automatic rotary microtome|microtome
+1886|Hertz produces radio waves|wireless-telegraph
+1887|Petri dish|petri-dish
+1887|Gramophone and disc record|gramophone
+1887|Celluloid roll film|film-strip
+1887|Railway induction telegraph|ticker
+1887|Automatic lift doors|lift
+1887|Ballistite|explosive-powder
+1887|Anschütz's electric viewer of moving pictures|projector
+1887|Metal gasket|engine-cylinder
+1887|Monotype typesetting machine|typesetting
+1887|Toothpaste in tubes|toothpaste
+1888|Pneumatic tyre|tyre
+1888|Contact lenses|eye
+1888|Kodak camera|camera-box
+1888|Tesla's induction motor|electric-motor
+1888|Electric tram network|tram
+1888|Revolving door|revolving-door
+1888|Burroughs adding machine|adding-machine
+1888|Precision voltmeter|meter
+1888|Schindler's electric iron|iron
+1888|Paper drinking straw|drink-glass
+1888|Loud's ballpoint pen|ballpoint-pen
+1888|Le Prince films a garden scene|film-strip
+1889|Lilienthal's book on bird flight|glider
+1889|Electricity meter|meter
+1889|Punched card tabulator|punched-card
+1889|Flexible Flyer sled|sled
+1889|Popper's surface condenser|boiler
+1889|Lysol disinfectant|medicine-bottle
+1889|Spectroheliograph|spectroscope
+1889|Screw-in fuse|fuse
+1889|Mond gas|gas-generator
+1889|Riefler precision pendulum clock|clock
+1889|Cordite|explosive-powder
+1889|Jukebox|record-disc
+1890|Forth Bridge opens|bridge-cantilever
+1890|Diphtheria antitoxin|vaccine
+1890|Anastigmat lens|lens
+1890|Ader's Éole leaves the ground|monoplane
+1890|Branly's coherer|wireless-telegraph
+1890|Control stick for aircraft|aircraft-control
+1890|Pilger rolling mill for tubes|rolling-mill
+1890|Rotary gravure printing|rotary-press
+1890|Three-phase transformer|transformer
+1890|Babcock milk test|centrifuge
+1890|Toilet paper on a roll|paper-roll
+1891|Lilienthal's gliding flights|glider
+1891|Three-phase power to Frankfurt|power-line
+1891|Colour photography by interference|photo-print
+1891|Automatic telephone exchange|telephone-exchange
+1891|Solar water heater|solar-heater
+1891|Basketball|basketball
+1891|Kinetoscope|projector
+1891|Fingerprint identification|fingerprint
+1891|Schindler's electric heating element|toaster
+1891|Swiss Army knife|pocketknife
+1891|Tesla coil|tesla-coil
+1891|Carborundum|crystal
+1892|Dewar flask|thermos
+1892|Fingerprint identification|fingerprint
+1892|Hennebique's concrete frame|frame-building
+1892|Reynaud's animated shows|projector
+1892|Crown cap|crown-cap
+1892|Inclined moving stairway|escalator
+1892|Lenard window|filament-tube
+1892|Two-stroke gas engine with opposed pistons|gas-engine
+1892|Superheated steam engine|locomotive
+1892|Mercury arc lamp|mercury-lamp
+1892|Beer mats of wood pulp|beer-glass
+1892|Braille typewriter|typewriter
+1892|Tractor with a petrol engine|tractor
+1892|Viscose rayon|fibre
+1893|Diesel engine|engine-cylinder
+1893|Vacuum photocell|photocell
+1893|Carburettor|carburettor
+1893|Telephone newspaper|telephone-early
+1893|Ferris wheel|ferris-wheel
+1893|Finsen's light therapy|sun-lamp
+1893|Cultured pearls|pearl
+1893|Box kite|box-kite
+1893|Steward's mop|broom-mop
+1893|Judson's clasp locker|zip
+1894|Lodge's wireless demonstration|wireless-telegraph
+1894|Hildebrand and Wolfmüller motorcycle|motorcycle
+1894|Plasterboard|board-wall
+1894|Cereal flakes|cereal
+1894|Hörbiger plate valve|seal-ring
+1895|Röntgen discovers X-rays|xray
+1895|Air liquefaction|liquefied-gas
+1895|Bioscop film show|projector
+1895|Bose's millimetre waves|wireless-telegraph
+1895|Rocking bathtub|bathtub
+1895|Slot machine|slot-machine
+1895|Popov demonstrates a radio receiver|wireless-telegraph
+1895|Marconi's wireless telegraphy|wireless-telegraph
+1895|Lumière brothers' public film screening|projector
+1896|Motor truck|lorry
+1896|Méliès's trick films|projector
+1896|Blood pressure cuff|pressure-gauge
+1896|Invar|pocket-watch
+1896|Rangefinder with telephoto lens|camera-small
+1896|Zeiss Planar lens|lens
+1896|Pneumatophore breathing apparatus|hood-breathing
+1896|Szczepanik's anamorphic lens|lens
+1896|Alpine ski binding|ski
+1896|Mass-produced dry battery|dry-battery
+1897|Turbinia at Spithead|screw-ship
+1897|Cathode-ray tube|cathode-ray-tube
+1897|Aspirin|medicine-bottle
+1897|Industrial indigo|chemistry-flask
+1897|Nernst lamp|mercury-lamp
+1897|Railway coupler by Beard|coupler
+1897|Holland submarine|submarine
+1897|Toyoda power loom|loom
+1897|Kite balloon|balloon
+1897|Hensoldt prism binoculars|binoculars
+1897|Universal gear hobbing machine|gears
+1897|Hotchkiss machine gun|machine-gun
+1897|Telectroscope|nipkow-disk
+1897|Cinéorama|projector
+1897|Falling drop method|drop-counter
+1898|Mauser 98 bolt|rifle
+1898|Renault's direct drive|car-classic
+1898|Osmium lamp|light-bulb
+1898|Radio-controlled boat|remote-boat
+1898|Tapered roller bearing|ball-bearing
+1898|Telegraphone|tape
+1898|Improved match machine|match
+1898|Pollák–Virág high-speed telegraph|ticker
+1898|Optical pyrometer of Féry|spectroscope
+1899|Coupled radio transmitter|wireless-telegraph
+1899|Lohner-Porsche electric car|car-early
+1899|Escalator|escalator
+1899|Paper clip by Vaaler|paper-clip
+1899|Regenerative coke oven|coke-oven
+1899|Hanging gas mantle|gas-lamp
+1899|Deep-groove ball bearing|ball-bearing
+1899|Golf tee|golf
+1899|Electric torch|torch
+1900|First Zeppelin airship|airship
+1900|Pupin coil|radio-waves
+1900|Voice by radio|radio-waves
+1900|Gyroscopic ship stabiliser|gyroscope
+1900|Radium concentrated with bromide|geiger-counter
+1900|Murphy bed|folding-bed
+1900|Wiechert seismograph|seismograph
+1900|Knorr single-chamber brake|brake
+1900|Brownie camera|camera-box
+1901|Booth's vacuum cleaner|vacuum-cleaner
+1901|First Mercedes|car-classic
+1901|Suspension railway|suspension-railway
+1901|Electrocardiograph|ecg
+1901|Radio signal across the Atlantic|radio-waves
+1901|Mercury vapour lamp|mercury-lamp
+1901|Safety razor with disposable blade|razor
+1901|Adrenaline|medicine-bottle
+1901|Hardening of fats|vessel-pressure
+1901|Eternit fibre cement|board-wall
+1901|Ilgner converter|dynamo
+1901|First Puch motor car|car-early
+1901|Stereocomparator|stereoscope
+1901|First trolleybus line in Germany|trolleybus
+1901|Indian motorcycle|motorcycle
+1901|Giorgi's system of units|meter
+1901|Blood groups|blood-transfusion
+1902|High-voltage spark plug|spark-plug
+1902|Ostwald process|factory-chemical
+1902|Teddy bear|teddy
+1902|Claude's air liquefaction|liquefied-gas
+1902|Telekino remote control|remote-boat
+1902|Air conditioning|air-conditioner
+1902|Bowden cable|disc-brake
+1902|Disc brake for cars|disc-brake
+1903|Barbital, the first barbiturate|medicine-bottle
+1903|Lighter flint|lighter
+1903|Theory of space flight|rocket
+1903|Chromatography|chemistry-apparatus
+1903|Windscreen wiper|wiper
+1903|Automatic bottle machine|bottle-machine
+1903|Wright brothers' powered flight|biplane
+1903|Nitrogen from the air|factory-chemical
+1903|Arc transmitter|radio-waves
+1903|Scheimpflug's panoramic camera|camera-plate
+1903|Swing axle|axle-suspension
+1903|Seeberograph film camera|film-strip
+1903|Karl Jatho's motor hops|biplane
+1903|Ultramicroscope|microscope
+1903|Subcutin local anaesthetic|medicine-bottle
+1903|Paper plate|cutlery
+1903|Ice cream cone|ice-cream
+1903|Crayola crayons|pencil
+1904|Fleming valve|vacuum-tube
+1904|Hülsmeyer's telemobiloscope|radar
+1904|Phototelegraphy|fax-picture
+1904|Novocaine|medicine-bottle
+1904|Electricity from geothermal steam|steam-turbine
+1904|Tracked tractor|tracked-vehicle
+1904|Déri motor|electric-motor
+1904|Mollier diagram|diagram
+1904|Isolated organ bath|kidney-machine
+1905|Binet's intelligence test|brain
+1905|Hydrofoil|hydrofoil
+1905|Corneal transplant|eye
+1905|Sheet glass drawn from the melt|glass-sheet
+1905|Holzwarth's explosion gas turbine|jet-engine
+1905|Petrol pump|petrol-pump
+1906|HMS Dreadnought|battleship
+1906|Permanent wave|hairdresser
+1906|Lieben tube|vacuum-tube
+1906|Audion|vacuum-tube
+1906|Voice by radio at Brant Rock|radio-waves
+1906|Santos-Dumont's 14-bis|biplane
+1906|Bahýľ's petrol car|car-classic
+1906|Pirani vacuum gauge|vacuum-tube
+1906|Thermos flask|thermos
+1906|Parseval airship|airship
+1907|Autochrome|photo-print
+1907|Cornu's helicopter|helicopter
+1907|Belinograph|fax-picture
+1907|Rosing's cathode-ray television|cathode-ray-tube
+1907|Bakelite|molecule
+1907|Electrostatic precipitator|precipitator
+1907|Sun valve|lighthouse
+1907|Shaking conveyor for coal|conveyor
+1908|Gyrocompass|gyroscope
+1908|Paper coffee filter|coffee-filter
+1908|Cellophane|film-wrap
+1908|Toblerone|sweets
+1908|Portable vacuum cleaner|vacuum-cleaner
+1908|Ford Model T|car-classic
+1908|Counting atoms with electricity|geiger-counter
+1909|Duralumin|crucible
+1909|Haber's ammonia synthesis|vessel-pressure
+1909|Salvarsan|vaccine
+1909|pH scale|chemistry-flask
+1909|Open-air ice rink|ice-rink
+1909|Metal spraying|spray-can
+1909|Revelli's automatic rifle|rifle
+1909|Blériot flies across the Channel|monoplane
+1909|Electric toaster|toaster
+1910|Thick cantilever wing|biplane
+1910|Neon light|neon
+1910|Etrich Taube|monoplane
+1910|Ductile tungsten|light-bulb
+1910|Rotary gravure for newspapers|rotary-press
+1910|Campbell bridge|meter
+1910|Electric washing machine|washing-machine
+1911|Nivea cream|cream-jar
+1911|Olivetti M1 typewriter|typewriter
+1911|Outboard motor|outboard-motor
+1911|Curtiss seaplane|seaplane
+1911|High-pressure boiler|vessel-pressure
+1911|Cloud chamber|cloud-chamber
+1912|X-ray crystallography|crystal
+1912|Stainless chromium-nickel steel|crucible
+1912|PVC patent|polymer
+1912|Chess automaton|chess-automaton
+1912|Electric self-starter|car-classic
+1912|Formica|molecule
+1913|Haber-Bosch plant at Oppau|factory-chemical
+1913|Feedback in tube transmitters|radio-waves
+1913|Coal liquefaction|factory-chemical
+1913|Mammography studies|xray
+1913|Kaplan turbine|water-turbine
+1913|Four-engined aircraft|biplane
+1913|Coolidge X-ray tube|xray
+1913|Moving assembly line|car-classic
+1913|Gas-filled light bulb|light-bulb
+1913|Electric traffic light|traffic-light
+1913|Maag gear grinding machine|gears
+1913|Eversharp mechanical pencil|pencil
+1913|Filled chocolates|sweets
+1913|Stainless steel cutlery|cutlery
+1913|Zip fastener|zip
+1913|Crossword puzzle|crossword
+1914|Prototype of the Leica|camera-small
+1914|Morgan safety hood|hood-breathing
+1914|Portable gas lantern|oil-lamp
+1914|Modern brassiere|brassiere
+1914|Blood kept liquid for transfusion|blood-transfusion
+1915|Junkers J 1 all-metal aircraft|monoplane
+1915|Interrupter gear|interrupter-gear
+1915|Charcoal gas mask|gas-mask
+1915|Pyrex|glassware
+1915|Stodola's artificial hand|prosthesis-hand
+1915|Steel helmet|helmet
+1916|Screen grid tube|vacuum-tube
+1916|Self-service grocery|shop-shelves
+1916|Tanks go into battle for the first time|tank
+1917|Active sonar|sonar
+1917|Czochralski method|crystal-growing
+1917|Electric hand drill|hand-drill
+1917|KS steel|electromagnet
+1917|Tanks for liquid oxygen|liquefied-gas
+1918|Enigma cipher machine|enigma
+1918|Superheterodyne receiver|radio-set
+1918|Submachine gun MP 18|machine-gun
+1919|Mass spectrograph|atom
+1919|Junkers F 13 airliner|airliner
+1919|Free-fall parachute|parachute
+1919|Jaray's lever-driven bicycle|bicycle
+1919|Nistri's aerial survey instruments|aerial-survey
+1920|Shortt clock|clock
+1920|Theremin|theremin
+1920|Mihály's sound on film|film-strip
+1920|Interchangeable socket wrenches|wrench
+1920|Regular radio broadcasting|radio-set
+1921|Adhesive bandage|plaster
+1921|Graphical calculator|diagram
+1921|Insulin|medicine-bottle
+1921|Rumpler Tropfenwagen|car-streamlined
+1921|Tri-Ergon sound film|film-strip
+1921|Lie detector|ecg
+1921|BCG vaccine against tuberculosis|vaccine
+1921|Leaded petrol|chemistry-flask
+1922|Polarography|chemistry-apparatus
+1923|Industrial methanol|factory-chemical
+1923|Diesel lorry|lorry
+1923|Autogiro|autogiro
+1923|Three-position traffic signal|traffic-light
+1923|Iconoscope application|cathode-ray-tube
+1923|Marx generator|coil-spark
+1923|Planetarium projector|planetarium
+1924|Electroencephalogram|brain
+1924|Haemodialysis on a patient|kidney-machine
+1924|Motorway|motorway
+1924|Ultracentrifuge|centrifuge
+1924|Automatic circuit breaker|circuit-breaker
+1924|Kleenex|sponge-tissue
+1925|Fischer-Tropsch process|factory-chemical
+1925|Tubular steel chair|chair-tubular
+1925|Chainsaw|chainsaw
+1925|Masking tape|adhesive-tape
+1925|Dynamic loudspeaker of Rice and Kellogg|loudspeaker
+1926|Baird's television|nipkow-disk
+1926|Magnetic electron lens theory|electron-microscope
+1926|Fluorescent lamp patent|fluorescent-lamp
+1926|Tihanyi's charge-storage tube|cathode-ray-tube
+1926|Blowout preventer|blowout-preventer
+1926|Liquid-fuel rocket|rocket-early
+1926|Plasticised PVC|polymer
+1926|Aerosol spray can|spray-can
+1926|Pentode|vacuum-tube
+1926|Maybach overdrive gearbox|gearbox
+1926|Pure ductile titanium and hafnium|crucible
+1926|Electric steam iron|iron
+1927|Bosch diesel injection pump|engine-cylinder
+1927|Cerebral angiography|xray
+1927|Electronic television|television
+1927|Quartz clock|electric-clock
+1927|Negative feedback amplifier|telephone-exchange
+1928|Fleming discovers penicillin|mould
+1928|Transatlantic television|television
+1928|Magnetic tape|tape
+1928|Geiger-Müller counter|geiger-counter
+1928|Prestressed concrete|concrete
+1928|Iron lung|iron-lung
+1928|Permanent wave machine|hairdresser
+1928|Barometric altimeter|barometer
+1928|Ondes Martenot|synthesiser
+1928|Neumann condenser microphone|microphone
+1928|Sliced bread|bread-slicer
+1928|Freon for refrigerators|refrigerator
+1928|Bubble gum|chewing-gum
+1929|Cardiac catheter|heart
+1929|Buna synthetic rubber|polymer
+1929|Coaxial cable|sea-cable
+1929|Miele's electric dishwasher|dishwasher
+1929|Ball-bearing turntable for trailers|lorry
+1930|Whittle's jet engine patent|jet-engine
+1930|Schmidt telescope|telescope-reflecting
+1930|Transparent adhesive tape|adhesive-tape
+1930|Quick-frozen food|frozen-food
+1930|Cyclotron|particle-accelerator
+1930|Electrophoresis|chemistry-apparatus
+1930|Trautonium|synthesiser
+1930|Quick-freezing of fruit|frozen-food
+1930|Car radio|radio-set
+1931|Electron microscope|electron-microscope
+1931|Ardenne's electronic television|television
+1931|Balloon into the stratosphere|balloon
+1931|Flight simulator|flight-simulator
+1931|Differential analyser|diagram
+1931|Electronic stroboscope|stroboscope
+1931|Neoprene|polymer
+1931|Schmidt pulse tube|flying-bomb
+1931|Two-part disc wheel|tyre
+1931|Electric shaver|shaver
+1931|Electric guitar|electric-guitar
+1932|Cockcroft-Walton accelerator|particle-accelerator
+1932|Prontosil|medicine-bottle
+1932|Phase-contrast microscope|microscope
+1932|Enigma broken in Poland|enigma
+1932|Lebedev's synthetic rubber|polymer
+1932|Lego|lego
+1932|Magnetic drum memory|disk-memory
+1932|Radial shaft seal (Simmerring)|seal-ring
+1932|Heinl feed-water heater|boiler
+1932|Papst external rotor motor|electric-motor
+1932|Zippo lighter|lighter
+1933|Polyethylene|vessel-pressure
+1933|Plexiglas|polymer
+1933|Synthetic vitamin C|medicine-bottle
+1933|FM radio|radio-waves
+1933|Tampon with applicator|medicine-bottle
+1934|Liquid-fuel rockets A2|rocket-early
+1934|Citroën Traction Avant|car-modern
+1934|Tatra 77 streamlined car|car-streamlined
+1934|pH meter|meter
+1934|Principle of the Curta calculator|curta
+1934|Patent on the nuclear chain reaction|nuclear-fission
+1934|Cat's eye road studs|road-stud
+1935|British radar test|radar
+1935|Magnetophon tape recorder|tape
+1935|Nylon|fabric
+1935|Kodachrome|film-strip
+1935|Parking meter|parking-meter
+1935|Gas ballast pump|vacuum-pump
+1935|Richter scale|seismograph
+1935|Douglas DC-3|airliner
+1936|Focke-Wulf Fw 61 helicopter|helicopter
+1936|Kine Exakta reflex camera|camera-small
+1936|Phillips screw|screw
+1936|Kamm tail|car-streamlined
+1936|Regular television service|television
+1936|Turing's paper on computable numbers|document-idea
+1937|Polyurethane|polymer
+1937|Relay adding circuit|relay
+1937|Dish radio telescope|radio-telescope
+1937|Bombardier snow bus|tracked-vehicle
+1937|Olivetti teleprinter|ticker
+1937|Shopping trolley|shopping-trolley
+1937|Whittle's jet engine runs|jet-engine
+1938|Total hip replacement|hip-joint
+1938|Zuse Z1|computer-room
+1938|Perlon|fibre
+1938|Electroshock therapy|brain
+1938|Ballpoint pen|ballpoint-pen
+1938|Bomba cryptologic machine|code-machine
+1938|LSD|medicine-bottle
+1938|Instant coffee|coffee
+1938|Xerography|photocopier
+1938|Teflon|polymer
+1938|Kroll process|crucible
+1938|Lignite gas generator|gas-generator
+1938|Nuclear fission|nuclear-fission
+1939|First jet aircraft|jet-aircraft
+1939|DDT as an insecticide|powder-chemical
+1939|Gas turbine power station|power-station
+1939|Sikorsky's helicopter|helicopter
+1939|Audio oscillator|meter
+1939|Atanasoff-Berry computer|computer-room
+1939|Swept wing|swept-wing
+1939|Plastic football helmet|helmet-football
+1939|View-Master|stereoscope
+1940|Penicillin made into a drug|mould
+1940|Turing's Bombe|code-machine
+1940|Campini's jet aircraft|jet-aircraft
+1940|Blood bank|blood-transfusion
+1940|Refrigerated lorry|lorry
+1940|Cavity magnetron|magnetron
+1940|Jeep|jeep
+1941|Polyester fibre|fabric
+1941|Gloster E.28/39 flies|jet-aircraft
+1941|Zuse Z3|computer-room
+1941|Hou's soda process|factory-chemical
+1942|A4 rocket reaches space|rocket
+1942|Frequency hopping|radio-waves
+1942|Nuclear reactor|nuclear-reactor
+1942|Fluid catalytic cracking|distillation-column
+1942|Bazooka|shell
+1943|Colossus|computer-room
+1943|Aqua-Lung|diving-lung
+1943|Kolff's artificial kidney|kidney-machine
+1943|Printed circuit|circuit-board
+1943|Streptomycin|medicine-bottle
+1944|Harvard Mark I|computer-room
+1944|Cluedo|board-game
+1944|Flying bombs on London|flying-bomb
+1945|Clarke proposes communications satellites|satellite-panels
+1945|Plankalkül programming language|program-code
+1945|Microwave oven|microwave-oven
+1946|Bikini|clothing-swim
+1946|Radial tyre|tyre
+1946|Vespa|motorcycle
+1946|Gaggia's espresso with crema|coffee
+1946|ENIAC|computer-room
+1946|Telephone in the car|mobile-phone
+1947|Holography|hologram
+1947|AK-47|rifle
+1947|Instant photography|camera-box
+1947|Transistor|transistor
+1947|Laminated ski|ski
+1947|Proton linear accelerator|particle-accelerator
+1948|Coulter counter|cell-counter
+1948|Electronic synthesiser by Le Caine|synthesiser
+1948|Long-playing record|record-disc
+1949|EDSAC|computer-room
+1949|De Havilland Comet|airliner
+1949|Ice resurfacer|zamboni
+1949|Bar code|barcode
+1949|Centre-pivot irrigation|irrigation
+1949|Lithium for mania|medicine-bottle
+1949|Expanded polystyrene|polymer
+1950|Light curtain for machine safety|photocell
+1950|Squeeze sponge mop|broom-mop
+1950|Diners Club card|card-payment
+1951|UNIVAC computer|computer-room
+1951|Electricity from nuclear power|nuclear-power
+1952|Compiler for computer programs|program-code
+1953|Heart-lung machine|heart
+1953|Polyethylene without high pressure|polymer
+1954|Silicon solar cell|solar-panel
+1954|Transistor radio|radio-portable
+1954|Kidney transplant|kidney-machine
+1954|Industrial robot|robot-arm
+1955|Polio vaccine|vaccine
+1955|Caesium atomic clock|atomic-clock
+1955|Velcro|velcro
+1956|Container ship|container-ship
+1956|Hard disk|disk-memory
+1956|Video recorder|tape
+1957|Sputnik circles the Earth|satellite
+1958|Integrated circuit|chip
+1958|Implanted heart pacemaker|pacemaker
+1959|Three-point seat belt|car-modern
+1959|Hovercraft|hovercraft
+1959|Xerox 914 office copier|photocopier
+1960|Laser|laser
+1960|Contraceptive pill|medicine-bottle
+1962|Telstar carries live television|satellite-panels
+1962|Light-emitting diode|led
+1963|Compact cassette|cassette
+1964|Moog synthesiser|synthesiser
+1964|BASIC programming language|program-code
+1965|Kevlar|fibre
+1967|Heart transplant|heart
+1967|Cash machine|card-payment
+1968|Computer mouse and windows shown|computer-mouse
+1969|ARPANET, the forerunner of the internet|network
+1970|Glass fibre for telephone calls|glass-fibre
+1971|Microprocessor|chip
+1971|E-mail between computers|email
+1971|CT scanner|ct-scanner
+1972|Scientific pocket calculator|curta
+1973|Handheld mobile phone|mobile-phone
+1973|Ethernet|network
+1973|Magnetic resonance imaging|ct-scanner
+1973|Genes moved between species|dna
+1974|Rubik's Cube|rubiks-cube
+1974|Smart card|card-payment
+1975|Digital camera|camera-digital
+1976|Apple computer|personal-computer
+1977|Public-key encryption RSA|code-key
+1977|Reading DNA letter by letter|dna
+1978|First GPS satellite|satellite-panels
+1978|First baby born by IVF|ivf
+1979|Walkman|headphone-player
+1980|Post-it notes|adhesive-tape
+1981|Scanning tunnelling microscope|electron-microscope
+1981|IBM Personal Computer|personal-computer
+1982|Compact disc|compact-disc
+1983|Polymerase chain reaction|dna
+1984|Genetic fingerprint|dna
+1984|3D printing|laser
+1989|World Wide Web|web-globe
+1991|Lithium-ion battery on sale|dry-battery
+1991|Linux|program-code
+1992|Bright blue light-emitting diode|led
+1995|MP3|headphone-player
+1996|Dolly the sheep cloned|sheep
+1997|Toyota Prius hybrid car|car-modern
+2004|Graphene|graphene
+2007|iPhone|smartphone
+2012|CRISPR gene scissors|dna
+2020|mRNA vaccine|vaccine
