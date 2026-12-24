@@ -1808,3 +1808,506 @@ malaspina|1789|1789–1794|sea|Alejandro Malaspina · José Bustamante|Science a
 -33 25
 -22 36.5
 -6.35 36.5 Cádiz|1794-09|Malaspina’s call for reform brings him to prison in 1795. His report stays unpublished for almost a century.|Malaspinas Ruf nach Reformen bringt ihn 1795 ins Gefängnis. Sein Bericht bleibt fast ein Jahrhundert unveröffentlicht.
+
+willoughby|1553|1553–1554|sea|Hugh Willoughby · Richard Chancellor|The first English search for the Northeast Passage|Die erste englische Suche nach der Nordostpassage|https://collections.dartmouth.edu/arctica-beta/html/EA15-79.html
+0.02 51.48 Thames · Deptford~Themse · Deptford|1553-05|Three ships leave London to find a northern sea route to China.|Drei Schiffe verlassen London, um einen nördlichen Seeweg nach China zu finden.
+17.2 69.75 Senja|1553-07|A storm separates the fleet. Chancellor waits at Vardø, then sails on to the White Sea and travels to Moscow.|Ein Sturm trennt die Flotte. Chancellor wartet in Vardø, segelt dann ins Weiße Meer und reist nach Moskau.
+51.6 72 Land in the east~Land im Osten|1553-08-14|Willoughby sights a coast, probably Novaya Zemlya. Ice and shallow water keep him from landing.|Willoughby sichtet eine Küste, wahrscheinlich Nowaja Semlja. Eis und flaches Wasser verhindern eine Landung.
+38.45 68.42 Mouth of the Varzina~Mündung der Warsina|1553-09-18|The two ships stop for the winter on the Kola coast. Nobody survives. Russian fishermen find the ships the next year.|Die beiden Schiffe gehen an der Kolaküste ins Winterlager. Niemand überlebt. Russische Fischer finden die Schiffe im Jahr darauf.
+
+baffin|1616|1616|sea|Robert Bylot · William Baffin|Discovery · Around Baffin Bay|Discovery · Rund um die Baffinbucht|https://www.biographi.ca/en/bio.php?BioId=34160
+0.37 51.45 Gravesend|1616-03-26|Bylot commands the Discovery, the ship of Hudson’s last voyage. Baffin is his pilot.|Bylot führt die Discovery, das Schiff von Hudsons letzter Reise. Baffin ist sein Lotse.
+-56.9 72.75 Sanderson’s Hope||The ship passes the farthest point that John Davis reached in 1587.|Das Schiff passiert den nördlichsten Punkt, den John Davis 1587 erreichte.
+-73.2 77.75 Smith Sound~Smithsund||At 77°45′ N the crew sets a northern record for this sea that stands for 236 years.|Bei 77°45′ N stellt die Mannschaft einen nördlichen Rekord für dieses Meer auf, der 236 Jahre hält.
+-79.2 76.1 Jones Sound~Jonessund||Baffin names the great openings in the coast after the backers of the voyage.|Baffin benennt die großen Öffnungen der Küste nach den Geldgebern der Reise.
+-79.5 74.2 Lancaster Sound~Lancastersund||Ice blocks the entrance. Nobody aboard sees that the Northwest Passage begins here.|Eis versperrt die Einfahrt. Niemand an Bord erkennt, dass hier die Nordwestpassage beginnt.
+
+parry|1819|1819–1820|sea|William Edward Parry|Hecla and Griper · Halfway through the Northwest Passage|Hecla und Griper · Halb durch die Nordwestpassage|https://www.biographi.ca/en/bio/parry_william_edward_8E.html
+0.02 51.48 Deptford|1819-05-04|The naval ships Hecla and Griper leave the Thames.|Die Marineschiffe Hecla und Griper verlassen die Themse.
+-61 62 Davis Strait~Davisstraße|1819-06-28|Parry works his way through the ice towards Lancaster Sound.|Parry arbeitet sich durch das Eis zum Lancastersund vor.
+-82 74.2 Lancaster Sound~Lancastersund|1819-08|The way west is open. The mountains that John Ross had reported here in 1818 do not exist.|Der Weg nach Westen ist frei. Die Berge, die John Ross 1818 hier gemeldet hatte, gibt es nicht.
+-110 74.7 110° West|1819-09-04|South of Melville Island the ships cross 110° W and win a prize of 5,000 pounds.|Südlich der Melville-Insel überqueren die Schiffe 110° W und gewinnen einen Preis von 5.000 Pfund.
+-110.75 74.78 Winter Harbour|1819–1820|The ships stay frozen in until 1 August 1820. Thick ice then turns them back.|Die Schiffe bleiben bis zum 1. August 1820 eingefroren. Danach zwingt dickes Eis zur Umkehr.
+-1.75 57.5 Peterhead|1820-10-30|Parry reaches Scotland. No ship gets this far west from the Atlantic again for more than 30 years.|Parry erreicht Schottland. Mehr als 30 Jahre lang kommt kein Schiff vom Atlantik aus wieder so weit nach Westen.
+
+parry-pole|1827|1827|polar|William Edward Parry · James Clark Ross|Sledge boats towards the North Pole|Mit Schlittenbooten Richtung Nordpol|https://www.biographi.ca/en/bio/parry_william_edward_8E.html
+19.9 80.6 Walden Island~Waldenøya|1827-06-21|Two boats on runners leave the Hecla north of Spitsbergen.|Nördlich von Spitzbergen verlassen zwei Boote auf Kufen die Hecla.
+19.4 82.75 82°45′ N|1827-07-26|The ice drifts south almost as fast as the men march. They gain one mile in five days and turn back. Their record lasts until 1876.|Das Eis treibt fast so schnell nach Süden, wie die Männer marschieren. In fünf Tagen gewinnen sie eine Meile und kehren um. Ihr Rekord hält bis 1876.
+16.8 79.95 Sorgfjorden|1827-08-21|The crews are back aboard the Hecla.|Die Mannschaften sind wieder an Bord der Hecla.
+
+ross-boothia|1829|1829–1833|sea|John Ross · James Clark Ross · Netsilik Inuit|Victory · Four winters on Boothia|Victory · Vier Winter auf Boothia|https://www.biographi.ca/en/bio.php?BioId=38292
+0.02 51.48 London|1829-05-23|John Ross leaves with the paddle steamer Victory.|John Ross bricht mit dem Raddampfer Victory auf.
+-81 74.1 Lancaster Sound~Lancastersund|1829-08-06|Ross sails through the sound that he had declared closed in 1818.|Ross fährt durch den Sund, den er 1818 für geschlossen erklärt hatte.
+-91.6 72.6 Fury Beach||The crew takes on stores that Parry’s wrecked ship Fury left behind in 1825.|Die Mannschaft lädt Vorräte, die 1825 von Parrys verlorenem Schiff Fury zurückblieben.
+-91.85 69.98 Felix Harbour|1829–1832|Ice holds the ship. Netsilik Inuit visit, trade and draw maps of the coast.|Eis hält das Schiff fest. Netsilik-Inuit kommen zu Besuch, treiben Handel und zeichnen Karten der Küste.
+-96.77 70.09 North Magnetic Pole~Magnetischer Nordpol|1831-06-01|James Clark Ross is the first to locate the North Magnetic Pole. It has since moved more than 2,000 km.|James Clark Ross bestimmt als Erster die Lage des magnetischen Nordpols. Seither ist dieser mehr als 2.000 km gewandert.
+-91.6 70.1 Victory abandoned~Aufgabe der Victory|1832|The crew leaves the ship and hauls boats to Fury Beach for a fourth winter.|Die Mannschaft verlässt das Schiff und zieht Boote zum Fury Beach, wo sie den vierten Winter verbringt.
+-91.55 72.62 Somerset House|1832–1833|They live in a hut built from the timber of the Fury.|Sie leben in einer Hütte aus dem Holz der Fury.
+-82.5 74.05 Rescue~Rettung|1833-08-26|In open boats they meet a whaler. It is the Isabella, once Ross’s own ship.|In offenen Booten treffen sie einen Walfänger. Es ist die Isabella, einst Ross’ eigenes Schiff.
+-3.35 58.98 Stromness|1833-10-12|The survivors land in Orkney. Three men have died in four years.|Die Überlebenden landen auf Orkney. In vier Jahren sind drei Männer gestorben.
+
+qitdlarssuaq|1850|c. 1850–1875|polar|Qitdlarssuaq · Uqi|An Inuit migration to Greenland|Eine Wanderung der Inuit nach Grönland|https://www.thecanadianencyclopedia.ca/en/article/qitdlarssuaq
+-78 72.7 Pond Inlet|1850|After a blood feud the shaman Qitdlarssuaq leads his people north from Baffin Island.|Nach einer Blutfehde führt der Schamane Qitdlarssuaq seine Leute von der Baffininsel nach Norden.
+-82.4 74.6 Devon Island~Devon-Insel|1853|The group meets Captain Inglefield, whose Greenlandic interpreter tells them of Inuit farther north.|Die Gruppe trifft Kapitän Inglefield. Dessen grönländischer Dolmetscher erzählt von Inuit weiter im Norden.
+-81 77.3 Ellesmere Island~Ellesmere-Insel|1859–1862|About 50 people set out in 1859. Uqi and at least 24 others later turn back.|Etwa 50 Menschen brechen 1859 auf. Uqi und mindestens 24 weitere kehren später um.
+-74.6 78.65 Smith Sound~Smithsund||They cross the sea ice between Ellesmere Island and Greenland.|Sie überqueren das Meereis zwischen der Ellesmere-Insel und Grönland.
+-72.6 78.31 Etah|c. 1863|The newcomers bring back kayaks, fish spears and bows and arrows, which the Inughuit had lost.|Die Ankömmlinge bringen Kajak, Fischspeer sowie Pfeil und Bogen zurück, die den Inughuit verloren gegangen waren.
+-74.7 78.6 Cape Herschel~Kap Herschel|c. 1875|Qitdlarssuaq dies on the way back to Baffin Island. The survivors return to Greenland. The site is approximate.|Qitdlarssuaq stirbt auf dem Rückweg zur Baffininsel. Die Überlebenden kehren nach Grönland zurück. Der Ort ist ungefähr.
+
+mcclure|1850|1850–1854|sea|Robert McClure · Johann Miertsching · Bedford Pim|Investigator · First to cross the Northwest Passage|Investigator · Erste Durchquerung der Nordwestpassage|https://www.biographi.ca/en/bio.php?id_nbr=5136
+-157.87 21.29 Honolulu|1850-07|HMS Investigator sails from the Pacific to search for Franklin.|HMS Investigator läuft vom Pazifik aus, um Franklin zu suchen.
+-166.6 69 Cape Lisburne~Kap Lisburne|1850-07|McClure meets HMS Herald and goes on alone.|McClure trifft HMS Herald und fährt allein weiter.
+-117.8 72.75 Prince of Wales Strait~Prince-of-Wales-Straße|1850–1851|The ship winters here. From a hill McClure sees the last unknown stretch of the passage.|Das Schiff überwintert hier. Von einem Hügel aus sieht McClure das letzte unbekannte Stück der Passage.
+-119 74.12 Mercy Bay|1851–1853|After sailing around Banks Island the ship freezes in for good. The crew falls ill with scurvy.|Nach der Umrundung der Banksinsel friert das Schiff endgültig ein. Die Mannschaft erkrankt an Skorbut.
+-109 74.93 HMS Resolute|1853|Lieutenant Pim finds the ship just in time. The crew walks over the ice to the Resolute.|Leutnant Pim findet das Schiff gerade noch rechtzeitig. Die Mannschaft geht über das Eis zur Resolute.
+-91.88 74.7 Beechey Island~Beechey-Insel|1854-04|Sledges bring the men to a supply ship. They are the first to cross the passage, by ship and on foot.|Mit Schlitten erreichen die Männer ein Versorgungsschiff. Sie haben die Passage als Erste durchquert, zu Schiff und zu Fuß.
+0.9 51.5 England|1854-09-28|McClure returns after more than four years.|McClure kehrt nach mehr als vier Jahren zurück.
+
+payer|1872|1872–1874|sea|Karl Weyprecht · Julius Payer|Tegetthoff · Discovery of Franz Josef Land|Tegetthoff · Entdeckung von Franz-Josef-Land|https://www.polarresearch.at/the-discovery-of-franz-josef-land-150-years-ago-and-its-impact-on-international-polar-research/
+18.96 69.66 Tromsø|1872-07-14|The Austro-Hungarian ship Admiral Tegetthoff heads for the Northeast Passage.|Das österreichisch-ungarische Schiff Admiral Tegetthoff fährt Richtung Nordostpassage.
+63 76.4 Beset in the ice~Im Eis eingeschlossen|1872-08-21|Pack ice closes around the ship north of Novaya Zemlya. It never comes free again.|Nördlich von Nowaja Semlja schließt sich das Packeis um das Schiff. Es kommt nie wieder frei.
+59.5 79.7 Land in sight~Land in Sicht|1873-08-30|After a year of drifting the crew sights unknown mountains and names them after Emperor Franz Joseph.|Nach einem Jahr Drift sichtet die Mannschaft unbekannte Berge und benennt sie nach Kaiser Franz Joseph.
+59.2 81.81 Cape Fligely~Kap Fligely|1874-04|Payer’s sledge party reaches the northern tip of the islands.|Payers Schlittengruppe erreicht die Nordspitze der Inselgruppe.
+58.6 79.85 Tegetthoff abandoned~Aufgabe der Tegetthoff|1874-05-20|The crew drags three boats south over the ice. The drift takes back most of what they gain.|Die Mannschaft zieht drei Boote über das Eis nach Süden. Die Drift nimmt ihr den größten Teil des Weges wieder.
+57 77.7
+52.4 72.5 Novaya Zemlya~Nowaja Semlja|1874-08|After almost three months Russian fishermen take the men aboard.|Nach fast drei Monaten nehmen russische Fischer die Männer an Bord.
+31.15 70.4 Vardø|1874-09-04|Weyprecht telegraphs from Norway that all but one of the crew are alive. Otto Krisch had died of tuberculosis.|Weyprecht telegrafiert aus Norwegen, dass alle bis auf einen leben. Otto Krisch war an Tuberkulose gestorben.
+
+nares|1875|1875–1876|sea|George Nares · Albert Markham · Henry Stephenson|Alert and Discovery · British Arctic Expedition|Alert und Discovery · Britische Arktisexpedition|https://collections.dartmouth.edu/arctica-beta/html/EA15-52.html
+-1.1 50.75 Portsmouth|1875-05-29|Two naval ships leave to reach the North Pole through Smith Sound.|Zwei Marineschiffe laufen aus, um durch den Smithsund den Nordpol zu erreichen.
+-53.7 69.22 Disko|1875-07-06|The expedition takes on coal and about 55 dogs.|Die Expedition nimmt Kohle und etwa 55 Hunde an Bord.
+-65 81.72 Discovery Harbour|1875-08-25|HMS Discovery stays here for the winter. The Alert goes on.|HMS Discovery bleibt für den Winter hier. Die Alert fährt weiter.
+-61.6 82.47 Floeberg Beach|1875–1876|The Alert winters at 82°28′ N, farther north than any ship before.|Die Alert überwintert auf 82°28′ N, weiter nördlich als je ein Schiff zuvor.
+-64 83.33 83°20′ N|1876-05-12|Markham’s sledge party sets a new record. Scurvy has crippled it, and most men must be carried back.|Markhams Schlittengruppe stellt einen Rekord auf. Skorbut hat sie gelähmt, die meisten Männer müssen zurückgetragen werden.
+-61.6 82.47 Floeberg Beach · Return~Floeberg Beach · Rückkehr|1876-06|With so many sick, Nares gives up the second winter.|Wegen der vielen Kranken verzichtet Nares auf den zweiten Winter.
+-1.1 50.75 Portsmouth · Return~Portsmouth · Rückkehr|1876-11-02|Nares comes home and doubts that the pole can be reached this way.|Nares kehrt heim und bezweifelt, dass der Pol auf diesem Weg erreichbar ist.
+
+vega|1878|1878–1879|sea|Adolf Erik Nordenskiöld · Louis Palander|Vega · First through the Northeast Passage|Vega · Erste Fahrt durch die Nordostpassage|https://www.loc.gov/item/2021666103
+15.59 56.1 Karlskrona|1878-06-22|The steamship Vega leaves Sweden.|Das Dampfschiff Vega verlässt Schweden.
+18.96 69.66 Tromsø|1878-07|Nordenskiöld comes aboard. Three other ships go along as far as Siberia.|Nordenskiöld kommt an Bord. Drei weitere Schiffe fahren bis Sibirien mit.
+80.3 73.5 Dikson||In the estuary of the Yenisei the crew finds a good harbour.|In der Mündung des Jenissei findet die Mannschaft einen guten Hafen.
+104.25 77.78 Cape Chelyuskin~Kap Tscheljuskin|1878-08|The Vega is the first ship known to round the northern tip of Asia.|Die Vega umrundet als erstes bekanntes Schiff die Nordspitze Asiens.
+-173.6 67.12 Pitlekaj|1878–1879|New ice stops the ship a few days short of the Bering Strait. The crew spends the winter near Chukchi villages.|Neues Eis hält das Schiff wenige Tage vor der Beringstraße auf. Die Mannschaft verbringt den Winter nahe bei Dörfern der Tschuktschen.
+-169.5 66.05 Bering Strait~Beringstraße|1879-07|The Northeast Passage is complete.|Die Nordostpassage ist geschafft.
+139.7 35.4 Yokohama|1879-09-02|The Vega reaches Japan. She returns through the Suez Canal and is the first ship to sail around Europe and Asia.|Die Vega erreicht Japan. Sie kehrt durch den Suezkanal zurück und umrundet als erstes Schiff Europa und Asien.
+
+jeannette|1879|1879–1881|sea|George W. De Long · George Melville|USS Jeannette · Crushed in the Siberian ice|USS Jeannette · Im sibirischen Eis zerdrückt|https://www.history.navy.mil/research/histories/ship-histories/danfs/j/jeannette.html
+-122.5 37.8 San Francisco|1879-07-08|The US Navy expedition hopes for open water around the pole.|Die Expedition der US-Marine hofft auf offenes Wasser rund um den Pol.
+-171 65.6 St Lawrence Bay~Lorenzbucht|1879-08-27|The Jeannette leaves the Siberian coast and steams north.|Die Jeannette verlässt die sibirische Küste und dampft nach Norden.
+-175.9 71.5 Herald Island~Heraldinsel|1879-09-04|Soon afterwards the pack closes in. The ship drifts for 21 months.|Kurz darauf schließt sich das Packeis. Das Schiff treibt 21 Monate lang.
+158.1 76.72 Jeannette Island~Jeannette-Insel|1881-05|The crew sights two unknown islands and names them Jeannette and Henrietta.|Die Mannschaft sichtet zwei unbekannte Inseln und nennt sie Jeannette und Henrietta.
+155 77.25 Ship lost~Untergang|1881-06-13|Ice crushes the hull. The men haul boats and sledges south.|Das Eis zerdrückt den Rumpf. Die Männer ziehen Boote und Schlitten nach Süden.
+149 76.6 Bennett Island~Bennett-Insel|1881-07|De Long lands on another unknown island before going on to Siberia.|De Long landet auf einer weiteren unbekannten Insel, bevor es weiter nach Sibirien geht.
+126.6 73.45 Lena Delta~Lenadelta|1881-09|A storm sinks one of three boats. Melville’s crew finds help. De Long and most of his men starve in the delta.|Ein Sturm versenkt eines der drei Boote. Melvilles Mannschaft findet Hilfe. De Long und die meisten seiner Männer verhungern im Delta.
+
+greely|1881|1881–1884|sea|Adolphus Greely · David Brainard · James Lockwood · Thorlip Christiansen|Lady Franklin Bay · A polar year that ended in famine|Lady Franklin Bay · Ein Polarjahr endet im Hunger|https://www.army.mil/article/280652/greely_expedition_to_lady_franklin_bay_history_in_the_cecom_archive
+-52.65 47.56 St John’s|1881-07|A US Army party of 25 sails for the first International Polar Year.|Eine Gruppe der US-Armee mit 25 Männern fährt zum ersten Internationalen Polarjahr aus.
+-64.8 81.74 Fort Conger|1881-08|The men build a station on Ellesmere Island and record weather, tides and magnetism.|Die Männer bauen eine Station auf der Ellesmere-Insel und messen Wetter, Gezeiten und Magnetfeld.
+-56 82.3
+-40.8 83.4 Lockwood Island~Lockwood-Insel|1882-05|Lockwood, Brainard and the Greenlander Christiansen go farther north than anyone before.|Lockwood, Brainard und der Grönländer Christiansen gelangen weiter nach Norden als je ein Mensch zuvor.
+-56 82.3
+-64.8 81.74 Fort Conger · Departure~Fort Conger · Aufbruch|1883-08|Two relief ships have failed to arrive. Greely leaves the station by boat.|Zwei Versorgungsschiffe sind ausgeblieben. Greely verlässt die Station mit Booten.
+-74.2 78.75 Cape Sabine~Kap Sabine|1883–1884|The party starves through the winter. Seven men are alive when rescue comes in June 1884. One dies soon after.|Die Gruppe hungert den Winter hindurch. Sieben Männer leben noch, als im Juni 1884 Rettung kommt. Einer stirbt wenig später.
+-70.7 43.05 Portsmouth, New Hampshire|1884-08-01|Greely and five other survivors come home.|Greely und fünf weitere Überlebende kehren heim.
+
+peary-greenland|1891|1891–1892|polar|Robert Peary · Eivind Astrup|Across North Greenland|Quer durch Nordgrönland|https://collections.dartmouth.edu/arctica-beta/html/EA15-55.html
+-70 77.7 McCormick Bay|1891|Peary, his wife Josephine and five others build a winter house. Inughuit families come to live beside it and supply furs and dogs.|Peary, seine Frau Josephine und fünf weitere bauen ein Winterhaus. Familien der Inughuit lassen sich daneben nieder und liefern Pelze und Hunde.
+-62 79.5
+-50 82
+-34 81.6 Independence Bay~Independence Fjord|1892-07-04|After crossing the ice sheet Peary and Astrup look down on a fjord in the north-east.|Nach der Überquerung des Inlandeises blicken Peary und Astrup auf einen Fjord im Nordosten.
+-52 80
+-70 77.7 McCormick Bay · Return~McCormick Bay · Rückkehr|1892-08|The two return after about 1,200 miles. Five of 20 dogs survive.|Die beiden kehren nach rund 1.200 Meilen zurück. Fünf von 20 Hunden überleben.
+
+fram|1893|1893–1896|sea|Fridtjof Nansen · Otto Sverdrup|Fram · Drift across the Arctic Ocean|Fram · Drift durch das Nordpolarmeer|https://frammuseum.no/polar-history/expeditions/the-first-fram-expedition-1893-1896/
+10.72 59.88 Kristiania|1893-06-24|Nansen wants to let the ice carry a ship across the polar sea. The Fram is built to be lifted, not crushed.|Nansen will ein Schiff vom Eis durch das Polarmeer tragen lassen. Die Fram ist so gebaut, dass Druck sie hebt.
+31.15 70.4 Vardø|1893-07-21|The Fram leaves Norway and follows the coast of Siberia.|Die Fram verlässt Norwegen und folgt der Küste Sibiriens.
+104.25 77.8 Cape Chelyuskin~Kap Tscheljuskin|1893-09|The ship rounds the northern tip of Asia.|Das Schiff umrundet die Nordspitze Asiens.
+133.5 78.8 In the ice~Im Eis|1893-09-22|The ice closes north-west of the New Siberian Islands. The drift begins.|Nordwestlich der Neusibirischen Inseln schließt sich das Eis. Die Drift beginnt.
+118 81
+102 84.07 Nansen leaves~Nansen bricht auf|1895-03-14|Nansen and Johansen set off for the pole with dogs. Sverdrup takes command of the ship.|Nansen und Johansen brechen mit Hunden zum Pol auf. Sverdrup übernimmt das Schiff.
+66 85.95 85°57′ N|1895-10-16|The Fram reaches her highest latitude.|Die Fram erreicht ihre höchste Breite.
+30 84.5
+14 81.2 Out of the ice~Frei vom Eis|1896-08-13|North of Spitsbergen the ship comes free after almost three years.|Nördlich von Spitzbergen kommt das Schiff nach fast drei Jahren frei.
+20.95 70.05 Skjervøy|1896-08-20|All aboard reach Norway in good health. The drift proves a current across the Arctic Ocean.|Alle an Bord erreichen Norwegen gesund. Die Drift beweist eine Strömung quer durch das Nordpolarmeer.
+
+andree|1897|1897|air|Salomon August Andrée · Nils Strindberg · Knut Frænkel|Örnen · By balloon towards the North Pole|Örnen · Im Ballon Richtung Nordpol|https://research.chalmers.se/publication/543889/file/543889_Fulltext.pdf
+10.9 79.72 Danes Island~Danskøya|1897-07-11|Three Swedes rise in a hydrogen balloon. Most of the drag ropes for steering fall off at the start.|Drei Schweden steigen mit einem Wasserstoffballon auf. Beim Start gehen die meisten Schleppseile zum Steuern verloren.
+25 82.3
+29.87 82.93 On the ice~Auf dem Eis|1897-07-14|Ice weighs the balloon down. After almost three days it lands for good.|Eis drückt den Ballon nieder. Nach fast drei Tagen landet er endgültig.
+35 81.8
+31.4 80.09 White Island~Kvitøya|1897-10|After 88 days on the ice the men reach the island and soon die. Their diaries and photographs are found in 1930.|Nach 88 Tagen auf dem Eis erreichen die Männer die Insel und sterben bald darauf. Ihre Tagebücher und Fotos werden 1930 gefunden.
+
+sverdrup|1898|1898–1902|sea|Otto Sverdrup · Per Schei · Gunnar Isachsen|Second Fram expedition · New islands west of Ellesmere|Zweite Fram-Expedition · Neue Inseln westlich von Ellesmere|https://frammuseum.no/en/polar-history/expeditions/the-second-fram-expedition-1898-1902/
+10.72 59.88 Kristiania|1898-06|Sverdrup sails to explore northern Greenland.|Sverdrup fährt aus, um Nordgrönland zu erforschen.
+-56.4 72.75 Upernavik||The expedition stops at settlements in West Greenland.|Die Expedition macht an Siedlungen in Westgrönland Halt.
+-74.6 78.76 Rice Strait~Rice-Straße|1898–1899|Ice blocks the way north. The physician Johan Svendsen dies here.|Eis versperrt den Weg nach Norden. Der Arzt Johan Svendsen stirbt hier.
+-84.4 76.45 Harbour Fjord~Hafenfjord|1899–1900|Sverdrup moves to Jones Sound and explores the unknown west by dog sled.|Sverdrup wechselt in den Jonessund und erkundet mit Hundeschlitten den unbekannten Westen.
+-88.9 76.4 Goose Fjord~Gänsefjord|1900–1902|Ice keeps the ship here for two winters, one more than planned.|Eis hält das Schiff zwei Winter lang fest, einen mehr als geplant.
+-92 78
+-102.5 78.7 Ringnes Islands~Ringnes-Inseln|1901-03|Sledge parties map Axel Heiberg and the Ringnes Islands. Some 200,000 square kilometres are new to maps.|Schlittengruppen kartieren die Axel-Heiberg-Insel und die Ringnes-Inseln. Rund 200.000 Quadratkilometer kommen neu auf die Karten.
+-92 78
+-88.9 76.4 Goose Fjord · Departure~Gänsefjord · Abfahrt|1902-08|The ice finally releases the Fram.|Das Eis gibt die Fram endlich frei.
+4.8 59.3 Utsira|1902-09-18|The 14 survivors reach Norway. Canada later takes over the islands.|Die 14 Überlebenden erreichen Norwegen. Die Inseln kommen später an Kanada.
+
+cagni|1899|1899–1900|polar|Umberto Cagni · Luigi Amedeo of Savoy|Stella Polare · Italians towards the pole|Stella Polare · Italiener Richtung Pol|https://www.treccani.it/enciclopedia/umberto-cagni_(Dizionario-Biografico)/
+57.9 81.8 Teplitz Bay~Teplitzbucht|1899-09-08|The ship of the Duke of the Abruzzi anchors at Rudolf Island. The duke loses part of a finger to frostbite and Cagni takes over the sledge journey.|Das Schiff des Herzogs der Abruzzen ankert an der Rudolfinsel. Der Herzog verliert durch Erfrierung einen Teil eines Fingers, Cagni übernimmt die Schlittenreise.
+60 84.5
+65 86.58 86°34′ N|1900-04-25|Cagni goes a little farther than Nansen had. Three men sent back earlier under Francesco Querini are lost.|Cagni kommt etwas weiter als Nansen. Drei Männer, die er mit Francesco Querini zurückgeschickt hatte, bleiben verschollen.
+50 83.2
+57.9 81.8 Teplitz Bay · Return~Teplitzbucht · Rückkehr|1900-06-23|Thaw and drift almost carry the party past the island. It arrives with five dogs left.|Tauwetter und Drift treiben die Gruppe beinahe an der Insel vorbei. Sie kommt mit fünf Hunden an.
+
+toll|1900|1900–1902|sea|Eduard von Toll · Friedrich Seeberg · Nikolai Dyakonov · Vasily Gorokhov|Zarya · The search for Sannikov Land|Sarja · Die Suche nach Sannikowland|https://collections.dartmouth.edu/arctica-beta/html/EA15-75.html
+29.75 60 Kronstadt|1900-06|Toll wants to find an island that a hunter had reported north of Siberia. It does not exist.|Toll will eine Insel finden, die ein Jäger nördlich von Sibirien gemeldet hatte. Es gibt sie nicht.
+80.3 73.5 Dikson|1900-08|The Zarya enters the Kara Sea.|Die Sarja erreicht die Karasee.
+95.1 76.15 Taymyr Peninsula~Taimyrhalbinsel|1900–1901|The ship is frozen in for eleven months.|Das Schiff friert für elf Monate ein.
+104.25 77.8 Cape Chelyuskin~Kap Tscheljuskin|1901-09-01|Toll lands at the northern tip of Asia.|Toll geht an der Nordspitze Asiens an Land.
+137.1 75.4 Kotelny Island~Kotelny-Insel|1901–1902|The expedition spends a second winter on the New Siberian Islands.|Die Expedition verbringt einen zweiten Winter auf den Neusibirischen Inseln.
+149.5 76.65 Bennett Island~Bennett-Insel|1902|Toll goes ahead by sledge and kayak with Seeberg and two local hunters. The ship cannot reach them. They leave on 8 November and vanish. Alexander Kolchak finds their camp in 1903.|Toll reist mit Seeberg und zwei einheimischen Jägern auf Schlitten und im Kajak voraus. Das Schiff kann sie nicht erreichen. Am 8. November brechen sie auf und verschwinden. Alexander Koltschak findet 1903 ihr Lager.
+
+karluk|1913|1913–1914|polar|Robert Bartlett · Kataktovik · Kiruk|Karluk · Lost ship and Wrangel Island|Karluk · Schiffbruch und Wrangelinsel|https://www.thecanadianencyclopedia.ca/en/article/when-canada-invaded-russia-feature
+-145 70.4 Beset off Alaska~Vor Alaska im Eis|1913-08|The main ship of the Canadian Arctic Expedition is caught in the ice and drifts west. Its leader Stefansson has gone ashore to hunt.|Das Hauptschiff der Kanadischen Arktisexpedition bleibt im Eis stecken und treibt nach Westen. Sein Leiter Stefansson ist zur Jagd an Land gegangen.
+-165 72.6
+-174 72.3 Karluk sinks~Untergang der Karluk|1914-01-11|The ice crushes the ship. The people aboard camp on the floes.|Das Eis zerdrückt das Schiff. Die Menschen an Bord lagern auf den Schollen.
+-178 71.2 Wrangel Island~Wrangelinsel|1914-03|The survivors reach the island. Kiruk, an Iñupiaq seamstress with two small daughters, keeps them in boots and clothes.|Die Überlebenden erreichen die Insel. Kiruk, eine Näherin der Iñupiat mit zwei kleinen Töchtern, hält ihre Stiefel und Kleider instand.
+179.5 69.9 Siberian coast~Sibirische Küste|1914-04|Captain Bartlett and the hunter Kataktovik cross the ice to get help.|Kapitän Bartlett und der Jäger Kataktovik überqueren das Eis, um Hilfe zu holen.
+-170.2 66.15 East Cape~Ostkap|1914-04|Chukchi families feed the two men on their way of about 1,000 km. The survivors on the island are picked up on 7 September.|Familien der Tschuktschen versorgen die beiden auf ihrem Weg von rund 1.000 km. Die Überlebenden auf der Insel werden am 7. September abgeholt.
+
+vilkitsky|1914|1914–1915|sea|Boris Vilkitsky · Pyotr Novopashenny|Taimyr and Vaigach · The Northern Sea Route from the east|Taimyr und Waigatsch · Der Nördliche Seeweg von Osten|https://www.usni.org/magazines/proceedings/1954/december/discussions-comments-and-notes
+131.9 43.05 Vladivostok|1914-07-07|Two Russian icebreaking steamers leave for the Atlantic. A year earlier they discovered Severnaya Zemlya.|Zwei russische Eisbrecher brechen zum Atlantik auf. Ein Jahr zuvor haben sie Sewernaja Semlja entdeckt.
+-169.5 66.05 Bering Strait~Beringstraße|1914-08|The ships turn west along the Arctic coast.|Die Schiffe wenden sich an der Eismeerküste nach Westen.
+104.25 77.85 Cape Chelyuskin~Kap Tscheljuskin|1914-09|The strait between the mainland and the new islands now bears Vilkitsky’s name.|Die Meerenge zwischen dem Festland und den neuen Inseln trägt heute Wilkizkis Namen.
+100 76.8 Taymyr coast~Küste von Taimyr|1914–1915|Both ships are frozen in for the winter.|Beide Schiffe frieren für den Winter ein.
+40.5 64.65 Arkhangelsk~Archangelsk|1915-09-14|The Northeast Passage has been sailed from east to west for the first time.|Die Nordostpassage ist erstmals von Osten nach Westen durchfahren.
+
+maud|1918|1918–1925|sea|Roald Amundsen · Harald Sverdrup · Oscar Wisting|Maud · Seven years in the Siberian Arctic|Maud · Sieben Jahre in der sibirischen Arktis|https://frammuseum.no/en/polar-history/expeditions/the-maud-expedition-1918-1925/
+31.15 70.4 Vardø|1918-07-18|Amundsen wants to repeat Nansen’s drift and reach the pole.|Amundsen will Nansens Drift wiederholen und den Pol erreichen.
+80.3 73.5 Dikson|1918-08-31|The Maud takes on fuel at the last telegraph station.|Die Maud übernimmt an der letzten Telegrafenstation Treibstoff.
+105.6 77.55 Maudhavn|1918–1919|The first winter is spent near Cape Chelyuskin. Peter Tessem and Paul Knutsen later leave with the mail and die on the way.|Der erste Winter vergeht nahe Kap Tscheljuskin. Peter Tessem und Paul Knutsen ziehen später mit der Post los und sterben unterwegs.
+167.5 69.95 Ayon Island~Ajon-Insel|1919–1920|Harald Sverdrup lives with Chukchi reindeer herders for seven months and writes about their life.|Harald Sverdrup lebt sieben Monate bei Rentierhirten der Tschuktschen und beschreibt ihr Leben.
+-165.5 64.45 Nome|1920-07|Amundsen has completed the Northeast Passage. With the Gjøa voyage he has now sailed around the Arctic Ocean.|Amundsen hat die Nordostpassage vollendet. Zusammen mit der Fahrt der Gjøa hat er nun das Nordpolarmeer umrundet.
+-175 71.3 Into the ice~Ins Eis|1922|Oscar Wisting takes the ship into the pack while Amundsen turns to flying.|Oscar Wisting fährt mit dem Schiff ins Packeis, während Amundsen sich dem Fliegen zuwendet.
+175 73.5
+160 76 East of the New Siberian Islands~Östlich der Neusibirischen Inseln|1924|The drift goes no farther. Sverdrup’s measurements become a basis of modern oceanography.|Die Drift führt nicht weiter. Sverdrups Messungen werden zu einer Grundlage der modernen Ozeanografie.
+170 71.5
+-169.5 66.05 Bering Strait~Beringstraße|1925-08|The Maud comes out of the ice. Creditors have her seized soon afterwards.|Die Maud kommt aus dem Eis. Gläubiger lassen sie bald darauf beschlagnahmen.
+
+rasmussen|1921|1921–1924|polar|Knud Rasmussen · Arnarulunguaq · Qaavigarsuaq|Fifth Thule Expedition · By dog sled from Greenland to Alaska|Fünfte Thule-Expedition · Mit Hundeschlitten von Grönland nach Alaska|https://www.danes.dk/en/knud-rasmussen-and-the-fifth-thule-expedition/
+-68.8 76.55 Thule|1921|Greenlanders and Danes set out to study all Inuit peoples of North America.|Grönländer und Dänen brechen auf, um alle Inuit-Völker Nordamerikas kennenzulernen.
+-83.6 65.9 Danish Island~Dänische Insel|1921–1923|From a hut near Repulse Bay the group visits the Iglulik and Caribou Inuit. The shaman Aua and his wife Orulo tell of their lives.|Von einer Hütte nahe der Repulse Bay besucht die Gruppe die Iglulik- und die Karibu-Inuit. Der Schamane Aua und seine Frau Orulo erzählen aus ihrem Leben.
+-95.9 68.6 King William Island~King-William-Insel|1923|Rasmussen, Arnarulunguaq and Qaavigarsuaq go on alone and spend the summer with the Netsilik.|Rasmussen, Arnarulunguaq und Qaavigarsuaq ziehen allein weiter und verbringen den Sommer bei den Netsilik.
+-108 68.6 Kent Peninsula~Kent-Halbinsel|1923–1924|They winter among the Copper Inuit.|Sie überwintern bei den Kupfer-Inuit.
+-134.9 69.2 Mackenzie Delta|1924|The journey continues along the coast to Alaska.|Die Reise geht an der Küste weiter nach Alaska.
+-156.7 71.25 Point Barrow|1924-05|Rasmussen finds that he understands the Iñupiat. One language family links Greenland and Alaska.|Rasmussen stellt fest, dass er die Iñupiat versteht. Eine Sprachfamilie verbindet Grönland und Alaska.
+-165.4 64.5 Nome|1924-08|The longest dog sled journey of its time ends after some 6,000 km. Soviet officials send Rasmussen back from Siberia after one night.|Die längste Hundeschlittenreise ihrer Zeit endet nach rund 6.000 km. In Sibirien schicken sowjetische Beamte Rasmussen nach einer Nacht zurück.
+
+n25|1925|1925|air|Roald Amundsen · Lincoln Ellsworth · Hjalmar Riiser-Larsen|N24 and N25 · Flying boats on the polar ice|N24 und N25 · Flugboote auf dem Polareis|https://frammuseum.no/en/polar-history/expeditions/the-n24-n25-flight-towards-the-north-pole-1925/
+11.9 78.93 Ny-Ålesund|1925-05-21|Two Dornier flying boats with six men take off for the pole.|Zwei Dornier-Flugboote mit sechs Männern starten Richtung Pol.
+-10.3 87.72 87°43′ N|1925-05|Both land between the floes. The men spend more than three weeks levelling a runway on the ice.|Beide landen zwischen den Schollen. Mehr als drei Wochen lang ebnen die Männer eine Startbahn auf dem Eis.
+22.5 80.35 Nordaustlandet|1925-06-15|All six return in one aircraft. The world had thought them dead.|Alle sechs kehren in einer Maschine zurück. Die Welt hatte sie für tot gehalten.
+
+norge|1926|1926|air|Roald Amundsen · Umberto Nobile · Lincoln Ellsworth|Norge · By airship over the North Pole|Norge · Im Luftschiff über den Nordpol|https://frammuseum.no/en/polar-history/expeditions/the-norge-flight-1926/
+12.6 41.8 Rome · Ciampino~Rom · Ciampino|1926|The Italian airship, designed by Nobile, flies to Spitsbergen in stages.|Das von Nobile entworfene italienische Luftschiff fliegt in Etappen nach Spitzbergen.
+1.25 52.4 Pulham||The first stage crosses France to eastern England.|Die erste Etappe führt über Frankreich nach Ostengland.
+10.7 59.9 Oslo||The airship goes on by way of Norway.|Das Luftschiff fliegt über Norwegen weiter.
+30.1 59.55 Gatchina~Gattschina||It waits near Leningrad until the hangar on Spitsbergen is ready.|Bei Leningrad wartet es, bis die Halle auf Spitzbergen fertig ist.
+29.75 70.07 Vadsø||The mooring mast still stands today.|Der Ankermast steht noch heute.
+11.9 78.93 Ny-Ålesund|1926-05-11|Sixteen men and Nobile’s dog Titina leave for Alaska.|Sechzehn Männer und Nobiles Hündin Titina brechen nach Alaska auf.
+0 90 North Pole~Nordpol|1926-05-12|The crew drops three flags. This is the first visit to the pole that nobody disputes.|Die Besatzung wirft drei Flaggen ab. Es ist der erste unbestrittene Besuch am Pol.
+-156.8 71.3
+-166.36 65.26 Teller|1926-05-14|After 72 hours in the air the Norge lands in Alaska. It is the first crossing of the Arctic Ocean.|Nach 72 Stunden in der Luft landet die Norge in Alaska. Es ist die erste Überquerung des Nordpolarmeers.
+
+wilkins-arctic|1928|1928|air|Hubert Wilkins · Carl Ben Eielson|From Alaska to Spitsbergen by aeroplane|Mit dem Flugzeug von Alaska nach Spitzbergen|https://www.south-pole.com/p0000106.htm
+-156.7 71.3 Point Barrow|1928-04|A Lockheed Vega on skis takes off for Europe.|Eine Lockheed Vega auf Kufen startet Richtung Europa.
+-95 84
+-40 84.4
+14 78.1 Spitsbergen~Spitzbergen|1928-04|After 20 hours and 20 minutes the two men land in a snowstorm. No aeroplane had crossed the Arctic Ocean before.|Nach 20 Stunden und 20 Minuten landen die beiden im Schneesturm. Noch nie hatte ein Flugzeug das Nordpolarmeer überquert.
+
+italia|1928|1928|air|Umberto Nobile · Finn Malmgren · František Běhounek|Italia · The airship disaster|Italia · Die Katastrophe des Luftschiffs|https://iris.unito.it/bitstream/2318/2108102/1/s00016-025-00338-9.pdf
+11.9 78.93 Ny-Ålesund|1928-05-23|Sixteen people leave on the third research flight.|Sechzehn Menschen brechen zum dritten Forschungsflug auf.
+-30 82.8
+0 90 North Pole~Nordpol|1928-05-24|The Italia reaches the pole just after midnight. The wind is too strong to land.|Die Italia erreicht kurz nach Mitternacht den Pol. Der Wind ist für eine Landung zu stark.
+27 82
+28.2 81.23 Crash on the ice~Absturz auf das Eis|1928-05-25|One man dies at once and six drift away with the envelope for ever. The others radio for help from a red tent. Amundsen disappears while searching. The icebreaker Krasin rescues the last survivors on 12 July.|Ein Mann stirbt sofort, sechs treiben mit der Hülle davon und bleiben verschollen. Die anderen funken aus einem roten Zelt um Hilfe. Amundsen verschwindet auf der Suche nach ihnen. Der Eisbrecher Krassin rettet am 12. Juli die letzten Überlebenden.
+
+wegener|1930|1930|polar|Alfred Wegener · Rasmus Villumsen · Fritz Loewe|To Eismitte in winter|Im Winter nach Eismitte|https://www.environmentandsociety.org/sites/default/files/wegenerdiaries2020-version2_0_0.pdf
+-51.1 71.18 West coast~Westküste|1930-09|Wegener takes supplies to the station in the middle of the ice sheet.|Wegener bringt Vorräte zur Station in der Mitte des Inlandeises.
+-39.9 71.18 Eismitte|1930-10|Three men stay to measure weather and ice through the winter.|Drei Männer bleiben und messen den Winter hindurch Wetter und Eis.
+-46.8 71.18 Wegener’s grave~Wegeners Grab|1930-11|Wegener and the Greenlander Rasmus Villumsen start back on 1 November. Wegener dies on the way. Villumsen buries him and is never seen again. The site is approximate.|Wegener und der Grönländer Rasmus Villumsen brechen am 1. November zur Küste auf. Wegener stirbt unterwegs. Villumsen begräbt ihn und wird nie wieder gesehen. Der Ort ist ungefähr.
+
+papanin|1937|1937–1938|polar|Ivan Papanin · Ernst Krenkel · Pyotr Shirshov · Yevgeny Fyodorov|North Pole-1 · The first drifting station|Nordpol-1 · Die erste Driftstation|https://www2.whoi.edu/site/beaufortgyre/history/north-pole-drifting-stations-1930s-1980s/
+-78 89.43 Landing near the pole~Landung nahe dem Pol|1937-05|Soviet aircraft land on a floe three metres thick. Four men stay behind with a dog, a tent and a radio.|Sowjetische Flugzeuge landen auf einer drei Meter dicken Scholle. Vier Männer bleiben mit Hund, Zelt und Funkgerät zurück.
+0 88
+-4 84
+-8 78
+-19.8 70.9 Greenland Sea~Grönlandsee|1938-02|After 274 days and more than 2,600 km the floe has almost melted away. Icebreakers take the crew off.|Nach 274 Tagen und mehr als 2.600 km ist die Scholle fast zerfallen. Eisbrecher holen die Besatzung ab.
+
+st-roch|1940|1940–1942|sea|Henry Larsen|St Roch · Northwest Passage from west to east|St. Roch · Nordwestpassage von West nach Ost|https://www.thecanadianencyclopedia.ca/en/timeline/arctic-exploration
+-123.1 49.3 Vancouver|1940-06-23|A schooner of the Canadian police sails for Halifax through the Arctic.|Ein Schoner der kanadischen Polizei fährt durch die Arktis nach Halifax.
+-117.9 71.55 Walker Bay|1940–1941|The crew spends the first winter on Victoria Island.|Die Mannschaft verbringt den ersten Winter an der Victoria-Insel.
+-96.1 70.6 Pasley Bay|1941–1942|A second winter follows on Boothia. One man dies of a heart attack.|Auf Boothia folgt ein zweiter Winter. Ein Mann stirbt an einem Herzinfarkt.
+-94.5 72 Bellot Strait~Bellotstraße|1942-08|The ship squeezes through the narrow strait between ice and rock.|Das Schiff zwängt sich zwischen Eis und Fels durch die enge Straße.
+-63.55 44.6 Halifax|1942-10-11|St Roch is the first ship to sail the passage from west to east. In 1944 she returns in one season.|Die St. Roch durchfährt die Passage als erstes Schiff von West nach Ost. 1944 kehrt sie in einem einzigen Sommer zurück.
+
+nautilus|1958|1958|sea|William R. Anderson|USS Nautilus · Under the North Pole|USS Nautilus · Unter dem Nordpol|https://ussnautilus.org/1014-2/
+-157.95 21.3 Pearl Harbor|1958-07-23|The first nuclear submarine leaves on a secret mission.|Das erste Atom-U-Boot bricht zu einem geheimen Einsatz auf.
+-168.9 65.9 Bering Strait~Beringstraße|1958-07|The boat passes through shallow water between Asia and America.|Das Boot passiert flaches Wasser zwischen Asien und Amerika.
+-156 71.6 Point Barrow|1958-08-01|Nautilus finds a deep valley in the sea floor and dives under the ice with 116 people aboard.|Die Nautilus findet ein tiefes Tal im Meeresboden und taucht mit 116 Menschen unter das Eis.
+0 90 North Pole~Nordpol|1958-08-03|At 11.15 p.m. Eastern Time the boat is the first vessel known to reach the pole.|Um 23.15 Uhr Ostküstenzeit erreicht das Boot als erstes bekanntes Fahrzeug den Pol.
+-2 79 Greenland Sea~Grönlandsee|1958-08-05|After 1,830 miles under the ice Nautilus surfaces and reports: Nautilus 90 North.|Nach 1.830 Meilen unter dem Eis taucht die Nautilus auf und meldet: Nautilus 90 North.
+
+herbert|1968|1968–1969|polar|Wally Herbert · Roy Koerner · Allan Gill · Kenneth Hedges|British Trans-Arctic Expedition · On foot across the Arctic Ocean|Britische Transarktis-Expedition · Zu Fuß über das Nordpolarmeer|https://wallyherbert.com/about/
+-156.7 71.35 Point Barrow|1968-02|Four men with dog sleds set out over the pack ice.|Vier Männer brechen mit Hundeschlitten über das Packeis auf.
+-165 77
+-163 81.6 Summer camp~Sommerlager|1968-07|The ice becomes too broken to travel. The camp drifts through summer and the polar night.|Das Eis ist zu brüchig für die Weiterreise. Das Lager treibt durch den Sommer und die Polarnacht.
+0 90 North Pole~Nordpol|1969-04-06|They reach the pole 60 years to the day after Peary’s claim. Nobody disputes this journey over the ice.|Sie erreichen den Pol genau 60 Jahre nach dem von Peary beanspruchten Tag. Diese Reise über das Eis bezweifelt niemand.
+20.4 80.8 Vesle Tavleøya|1969-05|The first surface crossing of the Arctic Ocean ends after 3,800 miles near Spitsbergen.|Die erste Überquerung des Nordpolarmeers auf dem Eis endet nach 3.800 Meilen bei Spitzbergen.
+
+mosaic|2019|2019–2020|sea|Markus Rex · 20 nations|MOSAiC · A year in the ice with Polarstern|MOSAiC · Ein Jahr im Eis mit der Polarstern|https://thebarentsobserver.com/en/2020/08/mosaic-climate-expedition-shares-scary-photos-north-pole
+18.96 69.66 Tromsø|2019-09-20|The German research icebreaker Polarstern leaves for the largest Arctic expedition so far.|Der deutsche Forschungseisbrecher Polarstern bricht zur bisher größten Arktisexpedition auf.
+137 85 The floe~Die Scholle|2019-10|The ship lets itself freeze in north of Siberia, as the Fram did in 1893.|Das Schiff lässt sich nördlich von Sibirien einfrieren, wie 1893 die Fram.
+93 86.5
+14 84
+0 79.5 Fram Strait~Framstraße|2020-07|The floe breaks up at the edge of the ice after ten months.|Nach zehn Monaten zerbricht die Scholle am Eisrand.
+0 90 North Pole~Nordpol|2020-08-19|Polarstern reaches the pole quickly through soft ice and open water.|Durch weiches Eis und offenes Wasser erreicht die Polarstern rasch den Pol.
+8.58 53.57 Bremerhaven|2020-10-12|The expedition returns with the most complete record of the Arctic climate over a year.|Die Expedition bringt die bislang vollständigsten Messreihen zum arktischen Klima über ein Jahr zurück.
+
+bellingshausen|1819|1819–1821|sea|Fabian von Bellingshausen · Mikhail Lazarev|Vostok and Mirny · First sight of the Antarctic ice shelf|Wostok und Mirny · Erster Blick auf das antarktische Schelfeis|https://www.south-pole.com/p0000073.htm
+29.75 60 Kronstadt|1819-07|Two Russian ships leave for the far south.|Zwei russische Schiffe brechen in den äußersten Süden auf.
+-1.1 50.75 Portsmouth|1819-09-05|The expedition sails on after buying charts and instruments in England.|Nach dem Kauf von Karten und Instrumenten in England fährt die Expedition weiter.
+-38.5 -54.6 South Georgia~Südgeorgien|1819-12|Bellingshausen charts the south coast that Cook had left open.|Bellingshausen kartiert die Südküste, die Cook ausgelassen hatte.
+-27 -57 South Sandwich Islands~Südliche Sandwichinseln|1820-01|Three more islands are discovered.|Drei weitere Inseln werden entdeckt.
+-2.23 -69.35 The ice shelf~Das Schelfeis|1820-01-28|The crews see an ice front that belongs to Antarctica. Many regard this as the discovery of the continent. The British navigator Bransfield saw the peninsula two days later.|Die Mannschaften sehen eine Eisfront, die zur Antarktis gehört. Viele halten dies für die Entdeckung des Kontinents. Der Brite Bransfield sah zwei Tage später die Halbinsel.
+40 -66
+151.21 -33.86 Sydney|1820-04-11|The ships rest in Australia and spend the winter in the Pacific.|Die Schiffe ruhen in Australien und verbringen den Winter im Pazifik.
+158.9 -54.6 Macquarie Island~Macquarieinsel|1820-11|They return south past Macquarie Island.|Über die Macquarieinsel geht es wieder nach Süden.
+-150 -65
+-90.6 -68.5 Peter I Island~Peter-I.-Insel|1821-01-22|This is the first land seen south of the Antarctic Circle.|Es ist das erste Land, das südlich des Polarkreises gesichtet wird.
+-76 -68.9 Alexander Island~Alexander-I.-Insel|1821-01-28|The coast is named after Tsar Alexander I.|Die Küste wird nach Zar Alexander I. benannt.
+-60 -62.9 South Shetland Islands~Südliche Shetlandinseln|1821-02|Bellingshausen meets the American sealer Nathaniel Palmer.|Bellingshausen trifft den amerikanischen Robbenfänger Nathaniel Palmer.
+-43.1 -23 Rio de Janeiro|1821-03|The ships are repaired in Brazil.|Die Schiffe werden in Brasilien ausgebessert.
+29.75 60 Kronstadt · Return~Kronstadt · Rückkehr|1821-08-04|The voyage around Antarctica ends after two years.|Nach zwei Jahren endet die Fahrt um die Antarktis.
+
+weddell|1822|1822–1824|sea|James Weddell · Matthew Brisbane|Jane and Beaufoy · Into the Weddell Sea|Jane und Beaufoy · Ins Weddellmeer|https://www.south-pole.com/p0000075.htm
+0.02 51.48 London|1822-09-17|Two small sealing ships leave England.|Zwei kleine Robbenfänger verlassen England.
+-45 -60.4 South Orkney Islands~Südliche Orkneyinseln|1823-01-13|Weddell charts the islands but finds too few seals.|Weddell kartiert die Inseln, findet aber zu wenige Robben.
+-34.27 -74.25 74°15′ S|1823-02-20|In an open sea Weddell gets 344 km farther south than Cook. Nobody passes this point in this sea for 80 years.|In offenem Meer kommt Weddell 344 km weiter nach Süden als Cook. In diesem Meer gelangt 80 Jahre lang niemand weiter.
+-36.7 -53.9 South Georgia~Südgeorgien|1823-03|The crews hunt seals on the way back.|Auf dem Rückweg jagen die Mannschaften Robben.
+-57.8 -51.65 Falkland Islands~Falklandinseln|1823|They spend the southern winter in the Falklands.|Den Südwinter verbringen sie auf den Falklandinseln.
+0.02 51.48 London · Return~London · Rückkehr|1824-07|The seal species Weddell drew now bears his name.|Die von Weddell gezeichnete Robbenart trägt heute seinen Namen.
+
+biscoe|1830|1830–1833|sea|John Biscoe|Tula and Lively · Around Antarctica for seals|Tula und Lively · Auf Robbenjagd rund um die Antarktis|https://adb.anu.edu.au/biography/biscoe-john-1784
+0.02 51.48 London|1830-07|The firm Enderby sends two ships to hunt seals and look for land.|Die Firma Enderby schickt zwei Schiffe auf Robbenjagd und Landsuche.
+49.5 -65.7 Enderby Land~Enderbyland|1831-02-28|Biscoe sights black mountains above the ice. Scurvy kills most of the crew before Hobart.|Biscoe sichtet schwarze Berge über dem Eis. Skorbut tötet bis Hobart die meisten der Mannschaft.
+147.33 -42.88 Hobart|1831-05|The survivors recover in Tasmania.|Die Überlebenden erholen sich in Tasmanien.
+-69.3 -67.2 Adelaide Island~Adelaide-Insel|1832-02|Biscoe names the island after the queen.|Biscoe benennt die Insel nach der Königin.
+-64.3 -64.8 Graham Land~Grahamland|1832-02-21|He lands and claims the coast for Britain.|Er geht an Land und beansprucht die Küste für Großbritannien.
+-57.8 -51.65 Falkland Islands~Falklandinseln|1832|The Lively is wrecked here. Biscoe has sailed around Antarctica, the third to do so.|Die Lively strandet hier. Biscoe hat die Antarktis umrundet, als Dritter überhaupt.
+0.02 51.48 London · Return~London · Rückkehr|1833-02|Biscoe comes home with few seal skins.|Biscoe kehrt mit wenigen Robbenfellen heim.
+
+durville|1837|1837–1840|sea|Jules Dumont d’Urville · Charles Hector Jacquinot|Astrolabe and Zélée · Adélie Land|Astrolabe und Zélée · Adélieland|https://www.south-pole.com/p0000077.htm
+5.93 43.1 Toulon|1837-09-07|King Louis-Philippe wants the French ships to go farther south than Weddell.|König Louis-Philippe will, dass die französischen Schiffe weiter nach Süden kommen als Weddell.
+-70.9 -53.6 Strait of Magellan~Magellanstraße|1837-12|The ships survey the strait.|Die Schiffe vermessen die Meerenge.
+-43 -63 Edge of the pack~Rand des Packeises|1838-01|Ice stops the ships again and again.|Eis hält die Schiffe immer wieder auf.
+-57.5 -63 Louis-Philippe Land~Louis-Philippe-Land|1838-02-27|D’Urville charts the northern tip of the Antarctic Peninsula.|D’Urville kartiert die Nordspitze der Antarktischen Halbinsel.
+-73.1 -36.7 Talcahuano|1838-04-06|Many sick men recover in Chile. The ships then spend more than a year in the Pacific.|Viele Kranke erholen sich in Chile. Danach verbringen die Schiffe mehr als ein Jahr im Pazifik.
+178 -17.5
+105.3 -5.9
+100 -38
+147.33 -42.88 Hobart|1839-12|Dysentery has killed many of the crew.|Die Ruhr hat viele Männer getötet.
+140 -66.6 Adélie Land~Adélieland|1840-01|The crew lands on a rocky islet. D’Urville names the coast after his wife Adèle.|Die Mannschaft landet auf einer Felseninsel. D’Urville benennt die Küste nach seiner Frau Adèle.
+147.33 -42.88 Hobart · Return~Hobart · Rückkehr|1840-02|The expedition goes on to New Zealand and home.|Die Expedition fährt weiter nach Neuseeland und dann heim.
+5.93 43.1 Toulon · Return~Toulon · Rückkehr|1840-11-06|The ships are back after more than three years.|Nach mehr als drei Jahren sind die Schiffe zurück.
+
+wilkes|1838|1838–1842|sea|Charles Wilkes · William Hudson|United States Exploring Expedition|Forschungsexpedition der Vereinigten Staaten|https://www.south-pole.com/p0000079.htm
+-76.3 37 Hampton Roads|1838-08-18|Six American ships leave with scientists and artists.|Sechs amerikanische Schiffe brechen mit Forschern und Künstlern auf.
+-68.1 -55.5 Orange Harbour|1839-02|Two ships try to reach the south from Tierra del Fuego. The schooner Sea Gull is lost.|Zwei Schiffe versuchen von Feuerland aus nach Süden zu kommen. Der Schoner Sea Gull geht verloren.
+-77.1 -12 Callao|1839|The ships cross the Pacific and survey islands.|Die Schiffe queren den Pazifik und vermessen Inseln.
+-149.5 -17.4
+151.21 -33.86 Sydney|1839-12-26|The fleet leaves for the ice, badly equipped for the cold.|Die Flotte fährt ins Eis, schlecht gegen die Kälte gerüstet.
+158 -65.6
+110 -65.2 Wilkes Land~Wilkesland|1840|From January to February Wilkes follows about 2,400 km of coast and is the first to speak of an Antarctic continent.|Von Januar bis Februar folgt Wilkes rund 2.400 km Küste und spricht als Erster von einem antarktischen Kontinent.
+100 -64.2 Shackleton Ice Shelf~Shackleton-Schelfeis|1840-02-21|Ice blocks the way west and Wilkes turns back.|Eis versperrt den Weg nach Westen, Wilkes kehrt um.
+151.21 -33.86 Sydney · Return~Sydney · Rückkehr|1840-03|The survey goes on in Fiji, Hawaii and Oregon.|Die Vermessung geht in Fidschi, Hawaii und Oregon weiter.
+178 -17.5
+-157.87 21.29
+-124.1 46.25 Columbia River|1841|Parties explore the coast and the interior. One ship is wrecked on the bar.|Gruppen erkunden Küste und Landesinneres. Ein Schiff strandet an der Mündung.
+121 14.5
+18.4 -33.9
+-74 40.6 New York|1842-06|The collections become a foundation of the Smithsonian.|Die Sammlungen werden zu einem Grundstock der Smithsonian Institution.
+
+ross-antarctic|1839|1839–1843|sea|James Clark Ross · Francis Crozier · Joseph Dalton Hooker|Erebus and Terror · The Ross Sea|Erebus und Terror · Das Rossmeer|https://www.south-pole.com/p0000081.htm
+1.2 51.4 Thames estuary~Themsemündung|1839-10-05|Ross wants to find the South Magnetic Pole.|Ross will den magnetischen Südpol finden.
+69.6 -48.7 Kerguelen|1840-05|The crews measure the Earth’s magnetism for two months.|Die Mannschaften messen zwei Monate lang das Erdmagnetfeld.
+147.33 -42.88 Hobart|1840-08-16|Ross hears that French and American ships have been south and chooses a course farther east.|Ross erfährt, dass Franzosen und Amerikaner im Süden waren, und wählt einen Kurs weiter östlich.
+174 -66.9
+171.2 -71.95 Possession Island~Possession-Insel|1841-01-12|After crossing the pack the ships reach open sea and a high mountain coast.|Nach dem Packeis erreichen die Schiffe offenes Meer und eine hohe Gebirgsküste.
+169 -77.2 Mount Erebus|1841-01-28|The crews see an active volcano and behind it a wall of ice, today the Ross Ice Shelf.|Die Mannschaften sehen einen aktiven Vulkan und dahinter eine Eiswand, heute das Ross-Schelfeis.
+147.33 -42.88 Hobart · Return~Hobart · Rückkehr|1841-04-06|All aboard are in good health.|Alle an Bord sind gesund.
+174.1 -35.27 Bay of Islands|1841|The ships leave from New Zealand for a second season.|Von Neuseeland aus beginnt die zweite Fahrt.
+-161.5 -78.05 The Barrier~Die Barriere|1842-02|Ross reaches 78° S, a record for 58 years.|Ross erreicht 78° S, ein Rekord für 58 Jahre.
+-120 -62
+-57.85 -51.55 Falkland Islands~Falklandinseln|1842|The crews winter at Port Louis.|Die Mannschaften überwintern in Port Louis.
+-55 -63.8 Antarctic Peninsula~Antarktische Halbinsel|1843-01|The third season in the Weddell Sea brings heavy ice.|Die dritte Fahrt ins Weddellmeer trifft auf schweres Eis.
+-14.9 -71.5
+18.4 -33.9
+1.18 51.08 Folkestone|1843-09-04|The same ships sail for the Northwest Passage with Franklin two years later.|Dieselben Schiffe fahren zwei Jahre später mit Franklin zur Nordwestpassage.
+
+belgica|1897|1897–1899|sea|Adrien de Gerlache · Roald Amundsen · Frederick Cook · Henryk Arctowski|Belgica · First winter in the Antarctic ice|Belgica · Erste Überwinterung im antarktischen Eis|https://www.south-pole.com/p0000083.htm
+4.4 51.23 Antwerp~Antwerpen|1897-08-16|A Belgian expedition with scientists of several nations sets out.|Eine belgische Expedition mit Forschern mehrerer Nationen bricht auf.
+-70.9 -53.16 Punta Arenas|1897-12|The ship passes through the Strait of Magellan.|Das Schiff fährt durch die Magellanstraße.
+-62.2 -64.3 Gerlache Strait~Gerlachestraße|1898-01|The crew makes about 20 landings and maps the strait. The sailor Carl Wiencke is swept overboard and lost.|Die Mannschaft geht etwa 20-mal an Land und kartiert die Straße. Der Matrose Carl Wiencke geht über Bord und ertrinkt.
+-85.27 -71.5 Frozen in~Eingefroren|1898-03|The Belgica is trapped for a year. Émile Danco dies. Cook and Amundsen fight scurvy with fresh penguin and seal meat.|Die Belgica sitzt ein Jahr lang fest. Émile Danco stirbt. Cook und Amundsen bekämpfen Skorbut mit frischem Pinguin- und Robbenfleisch.
+-95 -70
+-102 -70.75 Free again~Wieder frei|1899-03-14|The crew saws a channel through the ice.|Die Mannschaft sägt einen Kanal durch das Eis.
+-70.9 -53.16 Punta Arenas · Return~Punta Arenas · Rückkehr|1899-03-28|The ship reaches Chile and later returns to Antwerp.|Das Schiff erreicht Chile und kehrt später nach Antwerpen zurück.
+
+borchgrevink|1898|1898–1900|sea|Carsten Borchgrevink · Louis Bernacchi · Per Savio · Ole Must|Southern Cross · First winter on the continent|Southern Cross · Erste Überwinterung auf dem Kontinent|https://www.south-pole.com/p0000087.htm
+0.02 51.48 London|1898-08-23|A British-funded expedition with a mostly Norwegian crew leaves.|Eine britisch finanzierte Expedition mit meist norwegischer Mannschaft bricht auf.
+147.33 -42.88 Hobart|1898-12-19|The Southern Cross heads for the ice with about 75 dogs, the first in Antarctica.|Die Southern Cross fährt mit rund 75 Hunden ins Eis, den ersten in der Antarktis.
+170.2 -71.3 Cape Adare~Kap Adare|1899-02-17|Ten men spend the winter in two huts, which still stand. The Sámi Per Savio and Ole Must drive the dogs. The zoologist Nicolai Hanson dies.|Zehn Männer überwintern in zwei Hütten, die noch stehen. Die Samen Per Savio und Ole Must führen die Hunde. Der Zoologe Nicolai Hanson stirbt.
+-164.5 -78.4 Ross Ice Shelf~Ross-Schelfeis|1900-02-16|Borchgrevink, Savio and William Colbeck go onto the ice and reach 78°50′ S, a new record.|Borchgrevink, Savio und William Colbeck betreten das Eis und erreichen 78°50′ S, einen neuen Rekord.
+168.1 -46.9 Stewart Island~Stewartinsel|1900-03|From New Zealand the news of the winter goes around the world.|Von Neuseeland aus geht die Nachricht von der Überwinterung um die Welt.
+
+scott-discovery|1901|1901–1904|sea|Robert Falcon Scott · Ernest Shackleton · Edward Wilson|Discovery · National Antarctic Expedition|Discovery · Nationale Antarktisexpedition|https://www.south-pole.com/p0000089.htm
+-1.3 50.77 Cowes|1901-08-06|Britain sends a ship built for ice and science.|Großbritannien schickt ein Schiff, das für Eis und Forschung gebaut ist.
+172.72 -43.6 Lyttelton|1901-12-21|The Discovery takes on supplies in New Zealand.|Die Discovery nimmt in Neuseeland Vorräte auf.
+170.5 -71.4 Cape Adare~Kap Adare|1902-01|The ship reaches the continent.|Das Schiff erreicht den Kontinent.
+-155 -77 King Edward VII Land~König-Edward-VII.-Land|1902-01-30|Scott discovers land at the eastern end of the ice shelf.|Scott entdeckt Land am Ostende des Schelfeises.
+166.62 -77.85 Hut Point|1902-02|The ship freezes in at Ross Island for two winters.|Das Schiff friert an der Ross-Insel für zwei Winter ein.
+163 -82.28 82°17′ S|1902-12-31|Scott, Wilson and Shackleton turn back with scurvy. All their dogs die.|Scott, Wilson und Shackleton kehren mit Skorbut um. Alle ihre Hunde sterben.
+166.62 -77.85 Hut Point · Departure~Hut Point · Abfahrt|1904-02-14|Two relief ships and explosives free the Discovery.|Zwei Hilfsschiffe und Sprengladungen befreien die Discovery.
+172.72 -43.6 Lyttelton · Return~Lyttelton · Rückkehr|1904-04-01|The expedition brings back maps of the coast and the first look at the polar plateau.|Die Expedition bringt Küstenkarten und erste Eindrücke vom Polarplateau mit.
+-1.1 50.75 Spithead|1904-09-10|The ship is home. Today she lies in Dundee.|Das Schiff ist zurück. Heute liegt es in Dundee.
+
+drygalski|1901|1901–1903|sea|Erich von Drygalski · Hans Gazert · Ernst Vanhöffen|Gauss · German South Polar Expedition|Gauß · Deutsche Südpolarexpedition|https://www.south-pole.com/p0000085.htm
+10.15 54.33 Kiel|1901-08-11|The research ship Gauss leaves with five scientists.|Das Forschungsschiff Gauß läuft mit fünf Wissenschaftlern aus.
+18.4 -33.9 Cape Town~Kapstadt|1901-11|The ship calls at the Cape.|Das Schiff läuft das Kap an.
+69.9 -49.35 Kerguelen|1902-01|A second station stays on the islands to take the same measurements.|Eine zweite Station bleibt auf den Inseln und misst zur gleichen Zeit.
+89.6 -66.03 Kaiser Wilhelm II Land~Kaiser-Wilhelm-II.-Land|1902-02-21|The ship is trapped for almost a year. Drygalski rises in a balloon and sees an extinct volcano, the Gaussberg.|Das Schiff sitzt fast ein Jahr fest. Drygalski steigt mit einem Ballon auf und sieht einen erloschenen Vulkan, den Gaußberg.
+89.2 -66.8 Gaussberg~Gaußberg|1902|Sledge parties reach the volcano.|Schlittengruppen erreichen den Vulkan.
+89.6 -66.03 Out of the ice~Frei vom Eis|1903-02-08|A trail of ash and rubbish absorbs the sun and melts a way out.|Eine Spur aus Asche und Abfall nimmt Sonnenwärme auf und schmilzt einen Weg ins Freie.
+18.4 -33.9 Cape Town · Return~Kapstadt · Rückkehr|1903-06|Berlin refuses a second season.|Berlin lehnt eine zweite Fahrt ab.
+10.15 54.33 Kiel · Return~Kiel · Rückkehr|1903-11-23|The results fill 20 volumes.|Die Ergebnisse füllen 20 Bände.
+
+nordenskjold|1901|1901–1903|sea|Otto Nordenskjöld · Carl Anton Larsen · José María Sobral|Antarctic · Three parties lost and found|Antarctic · Drei Gruppen verschollen und gerettet|https://www.south-pole.com/p0000091.htm
+11.95 57.7 Gothenburg~Göteborg|1901-10-16|The Swedish expedition sails for the Weddell Sea.|Die schwedische Expedition fährt zum Weddellmeer.
+-58.4 -34.6 Buenos Aires|1901-12|The Argentine officer José Sobral joins the party.|Der argentinische Offizier José Sobral kommt an Bord.
+-57 -64.36 Snow Hill|1902-02|Nordenskjöld and five men build a hut for one winter. It becomes two.|Nordenskjöld und fünf Männer bauen eine Hütte für einen Winter. Es werden zwei.
+-56.99 -63.4 Hope Bay|1902-12-29|Three men go ashore to fetch the winter party. They cannot reach it and survive in a stone hut.|Drei Männer gehen an Land, um die Überwinterer zu holen. Sie kommen nicht durch und überleben in einer Steinhütte.
+-56.3 -63.6 Ship lost~Untergang des Schiffs|1903-02-12|Ice crushes the Antarctic. The crew crosses the floes.|Eis zerdrückt die Antarctic. Die Mannschaft zieht über die Schollen.
+-55.78 -63.58 Paulet Island~Paulet-Insel|1903-02-28|The crew lives through the winter on penguins and seals. Ole Wennersgaard dies.|Die Mannschaft übersteht den Winter mit Pinguinen und Robben. Ole Wennersgaard stirbt.
+-57 -64.36 Snow Hill · Rescue~Snow Hill · Rettung|1903-11|All three parties find one another just as the Argentine corvette Uruguay arrives.|Alle drei Gruppen finden sich, gerade als die argentinische Korvette Uruguay eintrifft.
+-58.4 -34.6 Buenos Aires · Return~Buenos Aires · Rückkehr|1903-12|Crowds welcome the survivors.|Eine Menschenmenge empfängt die Überlebenden.
+
+scotia|1902|1902–1904|sea|William Speirs Bruce|Scotia · Scottish National Antarctic Expedition|Scotia · Schottische Nationale Antarktisexpedition|https://www.south-pole.com/p0000093.htm
+-4.65 55.55 Troon|1902-11-02|Bruce leaves Scotland to study the Weddell Sea.|Bruce verlässt Schottland, um das Weddellmeer zu erforschen.
+-57.8 -51.65 Falkland Islands~Falklandinseln|1903-01|The Scotia takes on supplies.|Die Scotia nimmt Vorräte auf.
+-17.2 -70.42 70°25′ S|1903-02-22|Ice forces the ship to turn north.|Eis zwingt das Schiff nach Norden.
+-44.74 -60.74 Laurie Island~Laurie-Insel|1903|The crew builds Omond House and a weather station. Argentina takes it over in 1904 and has run it ever since.|Die Mannschaft baut Omond House und eine Wetterstation. Argentinien übernimmt sie 1904 und betreibt sie bis heute.
+-58.4 -34.6 Buenos Aires|1903-12-24|Bruce arranges the handover of the station.|Bruce vereinbart die Übergabe der Station.
+-44.74 -60.74 Laurie Island · Second call~Laurie-Insel · Zweiter Halt|1904-02|Argentine observers move in.|Argentinische Beobachter ziehen ein.
+-22 -74.02 Coats Land~Coatsland|1904-03|Bruce discovers the coast of the inner Weddell Sea.|Bruce entdeckt die Küste des inneren Weddellmeers.
+18.4 -33.9 Cape Town~Kapstadt|1904-05|The ship crosses the South Atlantic and measures its depth.|Das Schiff quert den Südatlantik und misst seine Tiefe.
+-5.3 55.45 Firth of Clyde|1904-07|Bruce’s crew receives no Polar Medal. He blames the head of the Royal Geographical Society.|Bruces Mannschaft erhält keine Polarmedaille. Er gibt dem Präsidenten der Royal Geographical Society die Schuld.
+
+charcot|1903|1903–1905|sea|Jean-Baptiste Charcot|Français · French Antarctic Expedition|Français · Französische Antarktisexpedition|https://www.south-pole.com/p0000095.htm
+0.1 49.48 Le Havre|1903-08|Charcot pays for much of the ship himself.|Charcot bezahlt einen großen Teil des Schiffs selbst.
+-58.4 -34.6 Buenos Aires|1903-11|Argentina helps with coal and supplies.|Argentinien hilft mit Kohle und Vorräten.
+-64 -65.08 Booth Island~Booth-Insel|1904|The ship winters in a small bay on the west side of the peninsula.|Das Schiff überwintert in einer kleinen Bucht an der Westseite der Halbinsel.
+-69 -67.3 Off Alexander Island~Vor der Alexander-I.-Insel|1905-01-13|The Français strikes a rock. The crew pumps by hand to keep her afloat.|Die Français läuft auf einen Felsen. Die Mannschaft hält sie mit Handpumpen über Wasser.
+-65.03 -42.77 Puerto Madryn|1905-03|About 1,000 km of coast are newly charted.|Rund 1.000 km Küste sind neu kartiert.
+
+charcot-2|1908|1908–1910|sea|Jean-Baptiste Charcot · Marguerite Cléry|Pourquoi-Pas? · Second French Antarctic Expedition|Pourquoi-Pas? · Zweite Französische Antarktisexpedition|https://www.south-pole.com/p0000096.htm
+0.1 49.48 Le Havre|1908-08-15|Charcot sails with a new ship. His wife goes along as far as Punta Arenas.|Charcot fährt mit einem neuen Schiff. Seine Frau begleitet ihn bis Punta Arenas.
+-70.9 -53.16 Punta Arenas|1908-12|The ship leaves for the peninsula.|Das Schiff fährt zur Halbinsel.
+-64.14 -65.17 Petermann Island~Petermann-Insel|1909|The expedition winters here with electric light and a library of 1,500 books.|Die Expedition überwintert hier mit elektrischem Licht und 1.500 Büchern.
+-76 -69.5 Charcot Land~Charcotland|1910-01-11|Charcot sights new land and names it after his father. It is now known to be an island.|Charcot sichtet neues Land und benennt es nach seinem Vater. Heute ist es als Insel bekannt.
+-124 -69.9 124° West|1910-01|The ship follows the edge of the pack to the west.|Das Schiff folgt dem Rand des Packeises nach Westen.
+-70.9 -53.16 Punta Arenas · Return~Punta Arenas · Rückkehr|1910-02-11|The expedition has charted about 2,000 km of coast.|Die Expedition hat rund 2.000 km Küste kartiert.
+0.23 49.43 Seine estuary · Rouen~Seinemündung · Rouen|1910-06-05|Rouen welcomes the ship.|Rouen empfängt das Schiff.
+
+nimrod|1908|1908–1909|polar|Ernest Shackleton · Eric Marshall · Jameson Adams · Frank Wild|Nimrod · 180 kilometres from the South Pole|Nimrod · 180 Kilometer vor dem Südpol|https://www.south-pole.com/p0000097.htm
+172.72 -43.6 Lyttelton|1908-01-01|The overloaded Nimrod is towed to the ice.|Die überladene Nimrod wird bis ans Eis geschleppt.
+166.17 -77.55 Cape Royds~Kap Royds|1908-02|The men build a hut below Mount Erebus and in March climb the volcano for the first time.|Die Männer bauen eine Hütte unter dem Mount Erebus und besteigen im März als Erste den Vulkan.
+168 -81
+171 -83.5 Beardmore Glacier~Beardmore-Gletscher|1908-12|Four men find a way through the mountains to the plateau. The last pony falls into a crevasse.|Vier Männer finden einen Weg durch die Berge auf das Plateau. Das letzte Pony stürzt in eine Spalte.
+162 -88.38 88°23′ S|1909-01-09|Shackleton turns back to save his men. No one had been so far south.|Shackleton kehrt um, um seine Männer zu retten. Niemand war je so weit im Süden.
+168.5 -84
+168 -81
+166.62 -77.85 Hut Point|1909-03|Everyone reaches the ship alive.|Alle erreichen lebend das Schiff.
+
+mawson-magnetic|1908|1908–1909|polar|Edgeworth David · Douglas Mawson · Alistair Mackay|Nimrod · To the South Magnetic Pole|Nimrod · Zum magnetischen Südpol|https://www.south-pole.com/p0000097.htm
+166.17 -77.55 Cape Royds~Kap Royds|1908-10|Three men haul two sledges along the sea ice of the coast.|Drei Männer ziehen zwei Schlitten über das Meereis der Küste.
+163.3 -76.2
+162 -75.3 Drygalski Ice Tongue~Drygalski-Eiszunge|1908-12|They leave the coast here and climb to the plateau.|Hier verlassen sie die Küste und steigen auf das Plateau.
+155.27 -72.42 South Magnetic Pole~Magnetischer Südpol|1909-01-16|The party raises a flag at the pole it has calculated. Later studies place the pole of that year somewhat farther away.|Die Gruppe hisst eine Flagge am berechneten Pol. Spätere Untersuchungen setzen den damaligen Pol etwas weiter entfernt an.
+162 -75.3 Drygalski Ice Tongue · Rescue~Drygalski-Eiszunge · Rettung|1909-02|The Nimrod picks the men up after 1,260 miles without dogs or ponies.|Die Nimrod holt die Männer nach 1.260 Meilen ohne Hunde oder Ponys ab.
+
+shirase|1910|1910–1912|sea|Nobu Shirase · Yamabe Yasunosuke · Hanamori Shinkichi|Kainan Maru · Japanese Antarctic Expedition|Kainan Maru · Japanische Antarktisexpedition|https://www.south-pole.com/p0000105.htm
+139.77 35.6 Tokyo~Tokio|1910-11|Shirase leaves with a small fishing boat. Two Ainu from Sakhalin drive his dogs.|Shirase bricht mit einem kleinen Fischerboot auf. Zwei Ainu von Sachalin führen seine Hunde.
+174.8 -41.32 Wellington|1911-02-07|New Zealand newspapers doubt that the ship can reach the ice.|Neuseeländische Zeitungen bezweifeln, dass das Schiff bis ins Eis kommt.
+171 -73.8 Ross Sea~Rossmeer|1911-03|Winter comes early and the ship turns back.|Der Winter kommt früh, das Schiff kehrt um.
+151.21 -33.86 Sydney|1911-05-01|The crew camps through the winter. The geologist Edgeworth David speaks up for them.|Die Mannschaft überwintert in einem Lager. Der Geologe Edgeworth David setzt sich für sie ein.
+-162.5 -78.3 Kainan Bay|1912-01-16|The Japanese meet Amundsen’s ship Fram at the ice edge.|Die Japaner treffen an der Eiskante Amundsens Schiff Fram.
+-156.62 -80.08 80°05′ S|1912-01-28|A dash patrol goes as far as food allows and raises the flag.|Ein schneller Vorstoß geht so weit, wie die Vorräte reichen, und hisst die Flagge.
+-162.5 -78.3 Kainan Bay · Return~Kainan Bay · Rückkehr|1912-02|The dogs have run very fast. All men return safely.|Die Hunde sind sehr schnell gelaufen. Alle Männer kehren gesund zurück.
+139.7 35.4 Yokohama|1912-06-20|The expedition is celebrated. Shirase spends years paying off its debts.|Die Expedition wird gefeiert. Shirase zahlt jahrelang ihre Schulden ab.
+
+filchner|1911|1911–1912|sea|Wilhelm Filchner · Richard Vahsel · Alfred Kling|Deutschland · Second German Antarctic Expedition|Deutschland · Zweite Deutsche Antarktisexpedition|https://www.south-pole.com/p0000103.htm
+8.58 53.55 Bremerhaven|1911-05-04|Filchner wants to find out whether Antarctica is one landmass.|Filchner will klären, ob die Antarktis eine einzige Landmasse ist.
+-36.5 -54.28 Grytviken|1911-10-18|The whaler Carl Anton Larsen helps with coal and advice.|Der Walfänger Carl Anton Larsen hilft mit Kohle und Rat.
+-34.57 -77.75 Vahsel Bay~Vahselbucht|1912-01|The ship discovers the Luitpold Coast and a great ice shelf, now named after Filchner. The hut stands on ice that breaks away in February.|Das Schiff entdeckt die Luitpoldküste und ein großes Schelfeis, das heute Filchners Namen trägt. Die Hütte steht auf Eis, das im Februar abbricht.
+-41 -71 Adrift~Im Treibeis|1912|The ship drifts north for nine months. Captain Vahsel dies and the party is bitterly divided.|Das Schiff treibt neun Monate nach Norden. Kapitän Vahsel stirbt, und die Mannschaft ist tief zerstritten.
+-36.57 -63.62 Free again~Wieder frei|1912-11|The ice opens.|Das Eis öffnet sich.
+-36.5 -54.28 Grytviken · Return~Grytviken · Rückkehr|1912-12-19|The expedition breaks up in South Georgia.|Die Expedition löst sich in Südgeorgien auf.
+
+ross-sea|1914|1914–1917|sea|Aeneas Mackintosh · Ernest Joyce · Arnold Spencer-Smith|Ross Sea Party · Depots for Shackleton|Rossmeer-Gruppe · Vorräte für Shackleton|https://nzaht.org/conserve/explorer-bases/scotts-hut-cape-evans/history-of-other-expeditions/
+147.33 -42.88 Hobart|1914-12-24|The Aurora leaves to lay supplies for Shackleton’s crossing from the other side.|Die Aurora fährt aus, um Vorräte für Shackletons Durchquerung von der anderen Seite anzulegen.
+166.4 -77.64 Cape Evans~Kap Evans|1915-01-16|In May a storm tears the ship away. Ten men are left with little equipment.|Im Mai reißt ein Sturm das Schiff fort. Zehn Männer bleiben mit wenig Ausrüstung zurück.
+168.5 -80.5
+171 -83.5 Mount Hope|1916-01-26|The men lay the last depot. Shackleton never comes.|Die Männer legen das letzte Depot an. Shackleton kommt nie.
+168.5 -80
+166.62 -77.85 Hut Point|1916-03|Spencer-Smith dies of scurvy on the way. Mackintosh and Hayward vanish on thin sea ice in May.|Spencer-Smith stirbt unterwegs an Skorbut. Mackintosh und Hayward verschwinden im Mai auf dünnem Meereis.
+166.4 -77.64 Cape Evans · Rescue~Kap Evans · Rettung|1917-01-10|Shackleton arrives with the Aurora and takes the seven survivors home.|Shackleton trifft mit der Aurora ein und holt die sieben Überlebenden heim.
+174.8 -41.32 Wellington|1917-02|The survivors reach New Zealand.|Die Überlebenden erreichen Neuseeland.
+
+wilkins-antarctic|1928|1928|air|Hubert Wilkins · Carl Ben Eielson|First flights over Antarctica|Die ersten Flüge über die Antarktis|https://www.south-pole.com/p0000106.htm
+-60.65 -62.97 Deception Island|1928-12-20|After a first short flight in November Wilkins and Eielson take off from a whaling harbour.|Nach einem ersten kurzen Flug im November starten Wilkins und Eielson von einem Walfanghafen.
+-61.5 -66
+-64.25 -71.33 71°20′ S|1928-12-20|They photograph about 1,000 km of unknown coast before a storm forces them back.|Sie fotografieren rund 1.000 km unbekannte Küste, bevor ein Sturm sie zur Umkehr zwingt.
+-61 -66
+-60.65 -62.97 Deception Island · Return~Deception Island · Rückkehr|1928-12-20|Eleven hours in the air change how polar land is explored.|Elf Stunden in der Luft verändern die Erforschung der Polargebiete.
+
+byrd|1929|1929|air|Richard E. Byrd · Bernt Balchen · Harold June · Ashley McKinley|Floyd Bennett · Flight over the South Pole|Floyd Bennett · Flug über den Südpol|https://www.south-pole.com/p0000107.htm
+-163.8 -78.5 Little America|1929-11-28|A three-engined Ford takes off with four men.|Eine dreimotorige Ford startet mit vier Männern.
+-164.5 -85.4 Liv Glacier~Liv-Gletscher||The crew throws out food to climb over the pass.|Die Besatzung wirft Proviant ab, um über den Pass zu steigen.
+0 -90 South Pole~Südpol|1929-11-29|The aircraft circles above the pole.|Das Flugzeug kreist über dem Pol.
+-164 -85.3
+-163.8 -78.5 Little America · Return~Little America · Rückkehr|1929-11-29|After almost 19 hours the crew is back.|Nach fast 19 Stunden ist die Besatzung zurück.
+
+ellsworth|1935|1935|air|Lincoln Ellsworth · Herbert Hollick-Kenyon|Polar Star · First flight across Antarctica|Polar Star · Erster Flug über die Antarktis|https://frammuseum.no/en/polar-history/explorers/lincoln-ellsworth-1880-1951-en/
+-56 -63.5 Dundee Island~Dundee-Insel|1935-11-22|Two men take off for the Ross Sea, some 3,700 km away.|Zwei Männer starten zum rund 3.700 km entfernten Rossmeer.
+-64 -71
+-104 -79.2 First camp~Erstes Lager|1935-11-23|They land on the ice sheet four times. A blizzard holds them for days.|Viermal landen sie auf dem Inlandeis. Ein Schneesturm hält sie tagelang fest.
+-140 -80
+-163.8 -78.5 Little America|1935-12-15|The fuel runs out just short of the goal. They walk the rest and wait a month in Byrd’s empty station for a ship.|Kurz vor dem Ziel geht der Treibstoff aus. Den Rest gehen sie zu Fuß und warten in Byrds leerer Station einen Monat auf ein Schiff.
+
+fuchs|1957|1957–1958|polar|Vivian Fuchs · Edmund Hillary|Commonwealth Trans-Antarctic Expedition|Transantarktische Expedition des Commonwealth|https://sirvivianfuchs.com/biography/tae.html
+-37.2 -77.98 Shackleton Base|1957-11-24|Twelve men leave the Weddell Sea with tracked vehicles and dogs.|Zwölf Männer verlassen das Weddellmeer mit Kettenfahrzeugen und Hunden.
+-30 -81.95 South Ice||A small inland station marks the start of unknown ground.|Eine kleine Station im Inland markiert den Beginn des unbekannten Gebiets.
+0 -90 South Pole~Südpol|1958-01-19|Hillary has come from the other side by farm tractor and got there first, on 4 January.|Hillary ist von der anderen Seite mit Ackertraktoren gekommen und schon am 4. Januar eingetroffen.
+146 -83
+158 -79.5
+166.77 -77.85 Scott Base|1958-03-02|The first land crossing of Antarctica takes 99 days and 2,158 miles.|Die erste Durchquerung der Antarktis auf dem Landweg dauert 99 Tage und 2.158 Meilen.
+
+arnesen|1994|1994|polar|Liv Arnesen|First woman alone to the South Pole|Die erste Frau allein zum Südpol|https://ukaht.org/latest-news/women-in-antarctica-a-timeline-of-herstory/
+-79.5 -80 Hercules Inlet|1994-11|The Norwegian Liv Arnesen skis off without support.|Die Norwegerin Liv Arnesen bricht auf Skiern ohne Unterstützung auf.
+-82 -85
+0 -90 South Pole~Südpol|1994-12-24|After 1,200 km and 50 days she reaches the pole.|Nach 1.200 km und 50 Tagen erreicht sie den Pol.
+
+ousland|1996|1996–1997|polar|Børge Ousland|Alone across Antarctica|Allein durch die Antarktis|https://americanalpineclub.org/publications/aaj/antarctica-solo-unsupported-continental-crossing/
+-45.5 -78.3 Berkner Island~Berkner-Insel|1996-11-15|The Norwegian Børge Ousland starts at the edge of the ice shelf.|Der Norweger Børge Ousland startet am Rand des Schelfeises.
+-50 -84
+0 -90 South Pole~Südpol||He passes the station and goes on without help.|Er zieht an der Station vorbei ohne Hilfe weiter.
+-165 -85.5
+166.77 -77.85 Scott Base|1997-01-17|After 64 days he is the first to have crossed the continent alone. A sail helps him pull his sledge.|Nach 64 Tagen hat er als Erster den Kontinent allein durchquert. Ein Segel hilft ihm beim Ziehen des Schlittens.

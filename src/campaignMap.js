@@ -48,10 +48,32 @@ export function lanes(routes){
   })
 }
 
+// From how many pixels per degree each route shows while many campaigns share the map. The longest advance
+// of each campaign comes first, then the others, retreats last. A route waits until there is room between
+// those before it: each cell of two degrees holds one line for every 22 pixels of its width.
+export function room(campaigns){
+  const cells=new Map(),need=new Map()
+  const long=({points:p})=>{let sum=0;for(let i=2;i<p.length;i+=2)sum+=Math.hypot((p[i]-p[i-2])*Math.cos(p[i+1]*Math.PI/180),p[i+1]-p[i-1]);return sum}
+  const ranked=campaigns.flatMap(routes=>routes.map(r=>({r,long:long(r),back:Number(r.kind==='r')}))
+    .sort((a,b)=>a.back-b.back||b.long-a.long).map((item,rank)=>({...item,rank})))
+  for(const {r,rank} of ranked.sort((a,b)=>a.rank-b.rank||b.long-a.long)){
+    const touched=new Set(),p=r.points
+    for(let i=0;i<p.length;i+=2){
+      const row=Math.floor(p[i+1]/2)
+      touched.add(row*1000+Math.floor(p[i]*Math.cos((row*2+1)*Math.PI/180)/2))
+    }
+    let before=0
+    for(const cell of touched){const n=cells.get(cell)||0;before+=n;cells.set(cell,n+1)}
+    // Front lines and the main route of a campaign always show.
+    need.set(r,rank&&r.kind!=='f'?before/touched.size*11:0)
+  }
+  return need
+}
+
 // Set most to leave the map clear while more campaigns than that are visible and none is chosen.
 // Sides in the set hidden are left out.
 export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
-  let data,loading,focus=null,mark=()=>{}
+  let data,loading,focus=null,mark=()=>{},crowd=''
   const at=[0,0,0]
   function load(){
     return loading??=read('campaigns/'+file).then(({sides,campaigns,title})=>{
@@ -86,12 +108,23 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
   function base(ctx,view){
     if(!data)return
     const {size,seen,place}=begin(ctx,view),campaigns=visible(view.years,view.together),solid=strength(view.alpha)
-    const calm=campaigns.length>3,width=Math.max(1.6,Math.min(4.6,1.1+Math.log2(size/5)*.75))*(calm?.72:1)
+    const calm=campaigns.length>3,shown=routes(campaigns,view.years),full=Math.max(1.6,Math.min(4.6,1.1+Math.log2(size/5)*.75))
+    // Many campaigns together: fine lines and few routes from afar, stronger lines and all routes close up.
+    const near=Math.max(0,Math.min(1,(size-20)/60)),fine=Math.max(1.2,Math.min(1.6,size/14)),width=calm?fine+(full*.72-fine)*near:full
+    if(calm){
+      const key=campaigns.map(c=>c.id)+'|'+view.years+'|'+[...hidden]
+      if(key!==crowd){
+        crowd=key
+        const need=room(campaigns.map(c=>c.routes.filter(r=>shown.includes(r))))
+        for(const r of shown)r.need=need.get(r)
+      }
+    }
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    for(const r of routes(campaigns,view.years)){
+    for(const r of shown){
       r.trace=null
-      if(!seen(r))continue
+      const open=!calm||!r.need?1:Math.min(1,(size/r.need-1)*6)
+      if(open<=0||!seen(r))continue
       const v=vectors(r,view.globe),turn=place.turn?.(r),trace=[],aside=r.lane*width*1.4
       for(let i=0;i<v.length;i+=3){
         place(v,i,at,turn)
@@ -104,7 +137,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
       let bx,by
       // The arrowhead points along the last stretch of the line.
       for(let i=trace.length-2;i>=0;i--){[bx,by]=trace[i];if(Math.hypot(ex-bx,ey-by)>width*3.2)break}
-      const long=Math.hypot(ex-bx,ey-by)||1,ux=(ex-bx)/long,uy=(ey-by)/long,head=width*2.6,arrow=r.kind!=='f'
+      const long=Math.hypot(ex-bx,ey-by)||1,ux=(ex-bx)/long,uy=(ey-by)/long,head=Math.max(5,width*2.6),arrow=r.kind!=='f'
       const path=()=>{
         ctx.beginPath()
         trace.forEach(([x,y],i)=>{
@@ -114,16 +147,17 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
         if(arrow)ctx.lineTo(ex-ux*head*.8,ey-uy*head*.8)
       }
       const tip=grow=>{
-        const h=head+grow,b=width*1.45+grow
+        const h=head+grow,b=head*.56+grow
         ctx.beginPath()
         ctx.moveTo(ex+ux*grow,ey+uy*grow)
         ctx.lineTo(ex-ux*h-uy*b,ey-uy*h+ux*b);ctx.lineTo(ex-ux*h+uy*b,ey-uy*h-ux*b)
         ctx.closePath();ctx.fill()
       }
-      ctx.globalAlpha=solid*(calm?.8:.95)
-      ctx.strokeStyle=ctx.fillStyle=halo;ctx.lineWidth=width+(calm?1.5:2.4);ctx.setLineDash([])
+      ctx.globalAlpha=solid*open*(calm?.75+.05*near:.95)
+      ctx.strokeStyle=ctx.fillStyle=halo;ctx.lineWidth=width+(calm?1.3+.2*near:2.4);ctx.setLineDash([])
       path();ctx.stroke()
       if(arrow)tip(1.3)
+      ctx.globalAlpha=solid*open*.95
       ctx.strokeStyle=ctx.fillStyle=r.colour;ctx.lineWidth=width;ctx.setLineDash(dashes[r.kind]||[])
       path();ctx.stroke();ctx.setLineDash([])
       if(arrow)tip(0)
@@ -196,6 +230,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
     key.append(...sides.map(([colour,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',colour);return s}))
     const kinds=new Set(offers.flatMap(([c])=>c.routes.map(r=>r.kind)))
     key.append(make('small',[['a','━▶ Advance','━▶ Vormarsch'],['r','╍▶ Retreat','╍▶ Rückzug'],['j','━▶ Journey or trade','━▶ Reise oder Handel'],['s','┈▶ By sea','┈▶ Zur See'],['l','━ ━▶ By air','━ ━▶ Aus der Luft'],['f','━━ Front','━━ Front']].filter(k=>kinds.has(k[0])).map(k=>k[1+german]).join('   ')))
+    if(offers.length>3)key.append(make('small',german?'Näher heran erscheinen weitere Routen.':'Zoom in to see more routes.'))
     host.append(heading,list,key)
   }
   const self={
