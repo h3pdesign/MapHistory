@@ -27,7 +27,7 @@ final class AtlasModel {
     static let periods:[(from:Int,to:Int,name:[String])]=[
         (.min,.max,["All periods","Alle Epochen"]),(-10000,500,["Before 500","Vor 500"]),(500,1492,["500–1491","500–1491"]),(1492,1600,["1492–1599","1492–1599"]),
         (1600,1700,["1600–1699","1600–1699"]),(1700,1800,["1700–1799","1700–1799"]),(1800,1900,["1800–1899","1800–1899"]),(1900,.max,["Since 1900","Ab 1900"])]
-    static let kinds:[(id:String,name:[String])]=[("",["All types","Alle Arten"]),("sea",["Sea","Seefahrt"]),("river",["River","Fluss"]),("land",["Land","Landweg"]),("polar",["Polar","Polarreise"])]
+    static let kinds:[(id:String,name:[String])]=[("",["All types","Alle Arten"]),("sea",["Sea","Seefahrt"]),("river",["River","Fluss"]),("land",["Land","Landweg"]),("polar",["Polar","Polarreise"]),("air",["Air","Luftfahrt"])]
     private static let inks=["endeavour":"#0063cd","resolution":"#d54a08","discovery":"#b20a71","rhein":"#008256","russland":"#7941bf"]
     static let cook=["endeavour","resolution","discovery"]
 
@@ -261,7 +261,7 @@ final class AtlasModel {
         guard queue.indices.contains(i),let route=try? Archive.route(queue[i]),let track=VoyageTrack(route) else {return}
         if !discovery {fromHistory=true;discovery=true}
         let kind=queue[i].kind
-        tour=Tour(queue:queue,index:i,track:track,ink:Color(hex:Self.inks[route.id] ?? (kind=="polar" ? "#006094":kind=="land" ? "#8f3c7c":"#bd480e")))
+        tour=Tour(queue:queue,index:i,track:track,ink:Color(hex:Self.inks[route.id] ?? (kind=="polar" || kind=="air" ? "#006094":kind=="land" ? "#8f3c7c":"#bd480e")))
         follow=true
         recentre()
         playing=route.stops.count>1

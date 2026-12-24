@@ -16,6 +16,7 @@ import {relatedTo} from './related.js'
 //   span      first and last year that the map describes, for the view of all maps of a period in
 //             periodMap.js. Without it the map counts for a century from its year
 //   box       west, south, east, north of what it draws. Maps outside the view do not load there
+//   over      true for a map that lies over those of the same time, such as a polar map, and never replaces one
 //   land      box of its borders, if its routes reach much further
 //   routes    its file in public/campaigns, if any. Its routes stay when a later map replaces the borders
 //   joined    true for a map that shows several others. The view of all maps leaves it out

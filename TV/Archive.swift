@@ -45,6 +45,7 @@ struct Leg: Sendable {
     var dash:[CGFloat] {
         switch mode {
         case "land","polar": [16,9]
+        case "air": [3,9]
         case "port": [2,7]
         case "river": [9,5,2,5]
         default: []
