@@ -1,7 +1,7 @@
 # Towns and sites on the maps of Japan and of the shoguns, read by scripts/japan.py.
 #   KIND RANK FIRST[-LAST] | lon,lat | English | German
-# KIND t = town. Sites: f find or settlement, g grave, c castle, palace, port office or works, b battlefield, m temple or
-# shrine. FIRST is the year from which the map shows it, LAST the year in which it ends. Positions of sites: Wikidata (CC0).
+# KIND t = town. Sites: f find or settlement, g grave, c castle, palace, port office or works, x battlefield, p Buddhist temple,
+# s Shinto shrine, m church. FIRST is the year from which the map shows it, LAST the year in which it ends. Positions of sites: Wikidata (CC0).
 t 0 794 | 135.768,35.012 | Kyoto (Heian-kyō) | Kyōto (Heian-kyō)
 t 0 710 | 135.828,34.685 | Nara (Heijō-kyō)
 t 0 1457 | 139.76,35.683 | Edo, since 1868 Tokyo | Edo, seit 1868 Tokio
@@ -163,51 +163,51 @@ c 1 1887-1974 | 129.738,32.628 | Hashima coal mine | Kohlebergwerk Hashima
 c 1 1886-2003 | 139.42,36.56 | Ashio copper mine | Kupferbergwerk Ashio
 c 1 1961 | 141.033,37.421 | Fukushima Daiichi nuclear plant | Kernkraftwerk Fukushima Daiichi
 c 0 1994 | 135.244,34.434 | Kansai airport | Flughafen Kansai
-m 0 607 | 135.734,34.614 | Hōryūji
-m 0 745 | 135.84,34.689 | Tōdaiji
-m 0 690 | 136.726,34.455 | Ise Shrine | Ise-Schrein
-m 0 659 | 132.685,35.402 | Izumo Shrine | Izumo-Schrein
-m 0 788 | 135.841,35.071 | Enryakuji on Mount Hiei | Enryakuji auf dem Hiei
-m 0 816 | 135.584,34.214 | Mount Kōya | Berg Kōya
-m 0 1168 | 132.32,34.296 | Itsukushima Shrine | Itsukushima-Schrein
-m 0 1053 | 135.808,34.889 | Byōdōin
-m 1 1124 | 141.1,39.001 | Chūsonji, Golden Hall | Chūsonji, Goldene Halle
-m 0 1063 | 139.556,35.326 | Tsurugaoka Hachimangū
-m 1 1253 | 139.555,35.332 | Kenchōji
-m 1 1282 | 139.547,35.338 | Engakuji
-m 0 1252 | 139.536,35.317 | Great Buddha of Kamakura | Großer Buddha von Kamakura
-m 1 1244 | 136.357,36.057 | Eiheiji
-m 0 1397 | 135.729,35.04 | Golden Pavilion | Goldener Pavillon
-m 1 1482 | 135.798,35.027 | Silver Pavilion | Silberner Pavillon
-m 0 1617 | 139.599,36.758 | Nikkō Tōshōgū
-m 1 798 | 135.785,34.995 | Kiyomizudera
-m 1 1100 | 135.774,33.84 | Kumano Hongū
-m 1 919 | 130.535,33.521 | Dazaifu Tenmangū
-m 1 725 | 131.375,33.526 | Usa Hachiman
-m 0 1869 | 139.743,35.694 | Yasukuni Shrine | Yasukuni-Schrein
-m 1 1920 | 139.699,35.676 | Meiji Shrine | Meiji-Schrein
+p 0 607 | 135.734,34.614 | Hōryūji
+p 0 745 | 135.84,34.689 | Tōdaiji
+s 0 690 | 136.726,34.455 | Ise Shrine | Ise-Schrein
+s 0 659 | 132.685,35.402 | Izumo Shrine | Izumo-Schrein
+p 0 788 | 135.841,35.071 | Enryakuji on Mount Hiei | Enryakuji auf dem Hiei
+p 0 816 | 135.584,34.214 | Mount Kōya | Berg Kōya
+s 0 1168 | 132.32,34.296 | Itsukushima Shrine | Itsukushima-Schrein
+p 0 1053 | 135.808,34.889 | Byōdōin
+p 1 1124 | 141.1,39.001 | Chūsonji, Golden Hall | Chūsonji, Goldene Halle
+s 0 1063 | 139.556,35.326 | Tsurugaoka Hachimangū
+p 1 1253 | 139.555,35.332 | Kenchōji
+p 1 1282 | 139.547,35.338 | Engakuji
+p 0 1252 | 139.536,35.317 | Great Buddha of Kamakura | Großer Buddha von Kamakura
+p 1 1244 | 136.357,36.057 | Eiheiji
+p 0 1397 | 135.729,35.04 | Golden Pavilion | Goldener Pavillon
+p 1 1482 | 135.798,35.027 | Silver Pavilion | Silberner Pavillon
+s 0 1617 | 139.599,36.758 | Nikkō Tōshōgū
+p 1 798 | 135.785,34.995 | Kiyomizudera
+s 1 1100 | 135.774,33.84 | Kumano Hongū
+s 1 919 | 130.535,33.521 | Dazaifu Tenmangū
+s 1 725 | 131.375,33.526 | Usa Hachiman
+s 0 1869 | 139.743,35.694 | Yasukuni Shrine | Yasukuni-Schrein
+s 1 1920 | 139.699,35.676 | Meiji Shrine | Meiji-Schrein
 m 1 1864 | 129.87,32.734 | Ōura church | Kirche Ōura
-b 0 1180-1868 | 138.696,35.159 | Fujigawa 1180
-b 0 1185-1868 | 134.12,34.346 | Yashima 1185
-b 0 1184-1868 | 135.105,34.64 | Ichi-no-Tani 1184
-b 0 1185-1868 | 130.957,33.965 | Dan-no-ura 1185
-b 1 1221-1868 | 135.809,34.89 | Uji 1221
-b 0 1336-1868 | 135.166,34.68 | Minatogawa 1336
-b 1 1336-1868 | 130.445,33.628 | Tatarahama 1336
-b 1 1348-1868 | 135.649,34.732 | Shijōnawate 1348
-b 0 1560-1868 | 136.981,35.06 | Okehazama 1560
-b 0 1561-1868 | 138.186,36.591 | Kawanakajima 1561
-b 0 1555-1868 | 132.322,34.302 | Miyajima 1555
-b 0 1570-1868 | 136.322,35.416 | Anegawa 1570
-b 0 1573-1868 | 137.71,34.78 | Mikatagahara 1573
-b 0 1575-1868 | 137.525,34.921 | Nagashino 1575
-b 0 1582-1868 | 135.691,34.907 | Yamazaki 1582
-b 1 1583-1868 | 136.193,35.506 | Shizugatake 1583
-b 1 1584-1868 | 137.048,35.174 | Nagakute 1584
-b 1 1589-1868 | 140.066,37.562 | Suriagehara 1589
-b 0 1600-1868 | 136.462,35.37 | Sekigahara 1600
-b 0 1615-1868 | 135.511,34.654 | Tennōji 1615
-b 0 1868-1912 | 135.752,34.95 | Toba-Fushimi 1868
-b 1 1868-1912 | 139.774,35.716 | Ueno 1868
-b 0 1877-1912 | 130.7,32.878 | Tabaruzaka 1877
-b 1 1877-1912 | 130.55,31.597 | Shiroyama 1877
+x 0 1180-1868 | 138.696,35.159 | Fujigawa 1180
+x 0 1185-1868 | 134.12,34.346 | Yashima 1185
+x 0 1184-1868 | 135.105,34.64 | Ichi-no-Tani 1184
+x 0 1185-1868 | 130.957,33.965 | Dan-no-ura 1185
+x 1 1221-1868 | 135.809,34.89 | Uji 1221
+x 0 1336-1868 | 135.166,34.68 | Minatogawa 1336
+x 1 1336-1868 | 130.445,33.628 | Tatarahama 1336
+x 1 1348-1868 | 135.649,34.732 | Shijōnawate 1348
+x 0 1560-1868 | 136.981,35.06 | Okehazama 1560
+x 0 1561-1868 | 138.186,36.591 | Kawanakajima 1561
+x 0 1555-1868 | 132.322,34.302 | Miyajima 1555
+x 0 1570-1868 | 136.322,35.416 | Anegawa 1570
+x 0 1573-1868 | 137.71,34.78 | Mikatagahara 1573
+x 0 1575-1868 | 137.525,34.921 | Nagashino 1575
+x 0 1582-1868 | 135.691,34.907 | Yamazaki 1582
+x 1 1583-1868 | 136.193,35.506 | Shizugatake 1583
+x 1 1584-1868 | 137.048,35.174 | Nagakute 1584
+x 1 1589-1868 | 140.066,37.562 | Suriagehara 1589
+x 0 1600-1868 | 136.462,35.37 | Sekigahara 1600
+x 0 1615-1868 | 135.511,34.654 | Tennōji 1615
+x 0 1868-1912 | 135.752,34.95 | Toba-Fushimi 1868
+x 1 1868-1912 | 139.774,35.716 | Ueno 1868
+x 0 1877-1912 | 130.7,32.878 | Tabaruzaka 1877
+x 1 1877-1912 | 130.55,31.597 | Shiroyama 1877

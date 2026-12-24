@@ -341,9 +341,15 @@ for data, names, kind in zip(*(table.column(c).to_pylist() for c in ('geometry',
     elif kind in ('lake', 'water') and g.geom_type == 'Polygon' and g.area > .0001 and land.contains(g.centroid): lakes.append(g)
 
 
+# The course of a river through a lake is a line of the data only.
+still = unary_union(lakes)
+
+
 def streams(tolerance, unit, least):
     found = []
     for lines in rivers.values():
+        lines = [part for l in lines for part in getattr(l.difference(still), 'geoms', [l.difference(still)]) if not part.is_empty]
+        if not lines: continue
         s = linemerge(lines) if len(lines) > 1 else lines[0]
         found += [pack(l.simplify(tolerance).coords, unit) for l in getattr(s, 'geoms', [s]) if l.length > least]
     return found
