@@ -35,6 +35,8 @@ The History globe zooms in to about a metre per pixel across the Roman, Greek an
 
 **Development of …** on the map, once a city plan fills the view, and **Show its development** on the card of a town play the history of the city in stages. The timeline makes room for the stages, a play button, and a text for each stage with what is new, what is gone and up to three events. New parts have a yellow outline. A name opens its card, and × brings the timeline back.
 
+From one stage to the next the city fills up in about three seconds: new ground spreads from the middle, and new parts appear in the order of their years, within a year from the middle to the edge. Several parts of one year without a finer date follow this order only for the eye. Going back in time is one soft change. `passage` in `src/stages.js` makes the order, `src/flow.js` blends at most eight pictures into each other, so no more than these have to be drawn. Moving the map or a system setting for less motion shows the new date at once.
+
 `src/stages.js` forms the stages only from the first and last years of the parts in `data/plans`, so a new city needs nothing more. Years close together share a stage, at most twelve after the first, unless a destroyed quarter would never show. A stage shows the city in its last year. Machu Picchu, Ollantaytambo, Pisac, Choquequirao, Huánuco Pampa and Cempoala have no button, because their parts carry a single date. The 101 smaller sites of Egypt have one where their parts have several dates.
 
 ### Rome in 3D
@@ -51,7 +53,7 @@ Zoomed in on Rome, **2D | 3D** above the zoom buttons switches the map between t
 
 ### Athens in 3D
 
-Athens opens in the same way as Rome, also with the link `#athens-3d`. It shows the city from 600 BCE to 600 CE: the Acropolis on its rock, the Agora, theatres, city walls, the Long Walls down to Piraeus, and the hills and the sea around. When time moves forward, new buildings rise out of the ground and their names turn red, in Rome too.
+Athens opens in the same way as Rome, also with the link `#athens-3d`. It shows the city from 600 BCE to 600 CE: the Acropolis on its rock, the Agora, theatres, city walls, the Long Walls down to Piraeus, and the hills and the sea around. When time moves forward, new monuments rise out of the ground one after another, the older first, and their names turn red. Houses rise on ground where none stood before, from the middle of the city outwards. What is gone fades away. All this holds for Rome too.
 
 - **From the plan:** outlines, names and years. The Temple of Olympian Zeus stays unfinished until 131, the stadium has banks of earth until about 140, and the Theatre of Dionysus wooden benches until about 330 BCE.
 - **Estimated:** all heights without a source on the card, the colours, the roof of the Odeion of Perikles, and the inside of courts and sanctuaries. The buttresses on the south wall of the Acropolis are later than the ancient wall.

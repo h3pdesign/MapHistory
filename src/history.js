@@ -109,7 +109,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       kept??={range,preset}
       range=[from,year]
       preset=false
-      routes.stage({plan,year,since,moment})
+      if(routes.stage({plan,year,since,moment}))fadeMarkers()
       slice()
       const [lon,lat]=plan.view,[w,s,e,n]=plan.box||[lon-.03,lat-.03,lon+.03,lat+.03]
       return ranked.filter(r=>r[4]&&r[5]>w&&r[5]<e&&r[6]>s&&r[6]<n).slice(0,3).sort((a,b)=>a[0]-b[0])
@@ -123,6 +123,18 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       if(visible)slice()
     }
   })
+  // The events of the years before fade out while the new ones fade in.
+  function fadeMarkers(){
+    if(markers.childElementCount){
+      const ghost=markers.cloneNode(true)
+      ghost.inert=true
+      ghost.style.pointerEvents='none'
+      ghost.setAttribute('aria-hidden','true')
+      markers.before(ghost)
+      ghost.animate({opacity:[1,0]},{duration:700,easing:'ease-in-out'}).finished.catch(()=>{}).then(()=>ghost.remove())
+    }
+    markers.animate({opacity:[0,1]},{duration:900,easing:'ease-in-out'})
+  }
   // So does a campaign that plays by day and hour. A map tells which it has once its buttons are there.
   const days=dayPlayer(dock,{camera})
   const playable=new Map()
