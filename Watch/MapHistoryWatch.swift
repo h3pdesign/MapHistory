@@ -78,6 +78,8 @@ enum Archive {
     }
 }
 
+enum Page: Hashable { case timeline }
+
 struct HomeView: View {
     @Environment(\.scenePhase) private var phase
     @State private var today = Archive.today
@@ -92,11 +94,13 @@ struct HomeView: View {
                     }
                 }
                 Section {
-                    NavigationLink { ChronicleView() } label: { Label(tr("Timeline", "Zeitleiste"), systemImage: "clock.arrow.circlepath") }
+                    NavigationLink(value: Page.timeline) { Label(tr("Timeline", "Zeitleiste"), systemImage: "clock.arrow.circlepath") }
                     Button { Archive.events.randomElement().map { path.append($0) } } label: { Label(tr("Surprise me", "Zufälliges Ereignis"), systemImage: "shuffle") }
                 }
             }
             .navigationTitle("MapHistory")
+            // Every page goes through the path, because events do not open from a page outside it.
+            .navigationDestination(for: Page.self) { _ in ChronicleView() }
             .navigationDestination(for: Event.self) { EventView(event: $0) }
         }
         // A new day can begin while the app rests in the background.
@@ -144,11 +148,12 @@ struct ChronicleView: View {
                     .focusable()
                     .focused($isFocused)
                     .digitalCrownRotation($position, from: 0, through: Double(events.count - 1), by: 1, sensitivity: .low)
+                    // In the tint of the app the arrows would vanish on buttons of the same colour.
                     .toolbar {
                         ToolbarItemGroup(placement: .bottomBar) {
-                            Button(tr("Back a century", "Ein Jahrhundert zurück"), systemImage: "backward.fill") { leap(-100) }
+                            Button(tr("Back a century", "Ein Jahrhundert zurück"), systemImage: "backward.fill") { leap(-100) }.tint(nil)
                             Spacer()
-                            Button(tr("On a century", "Ein Jahrhundert weiter"), systemImage: "forward.fill") { leap(100) }
+                            Button(tr("On a century", "Ein Jahrhundert weiter"), systemImage: "forward.fill") { leap(100) }.tint(nil)
                         }
                     }
             }
