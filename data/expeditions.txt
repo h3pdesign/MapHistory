@@ -1590,7 +1590,7 @@ bellingshausen|1819|1819–1821|sea|Fabian von Bellingshausen · Mikhail Lazarev
 weddell|1822|1822–1824|sea|James Weddell · Matthew Brisbane|Jane and Beaufoy · Into the Weddell Sea|Jane und Beaufoy · Ins Weddellmeer|https://www.south-pole.com/p0000075.htm
 0.02 51.48 London|1822-09-17|Two small sealing ships leave England.|Zwei kleine Robbenfänger verlassen England.
 -45 -60.4 South Orkney Islands~Südliche Orkneyinseln|1823-01-13|Weddell charts the islands but finds too few seals.|Weddell kartiert die Inseln, findet aber zu wenige Robben.
--34.27 -74.25 74°15′ S|1823-02-20|In an open sea Weddell gets 344 km farther south than Cook. Nobody passes this point in this sea for 80 years.|In offenem Meer kommt Weddell 344 km weiter nach Süden als Cook. In diesem Meer gelangt 80 Jahre lang niemand weiter.
+-34.27 -74.25 74°15′ S|1823-02-20|In an open sea Weddell gets 344 km farther south than Cook. Nobody gets farther south in this sea until 1912.|In offenem Meer kommt Weddell 344 km weiter nach Süden als Cook. In diesem Meer kommt bis 1912 niemand weiter nach Süden.
 -36.7 -53.9 South Georgia~Südgeorgien|1823-03|The crews hunt seals on the way back.|Auf dem Rückweg jagen die Mannschaften Robben.
 -57.8 -51.65 Falkland Islands~Falklandinseln|1823|They spend the southern winter in the Falklands.|Den Südwinter verbringen sie auf den Falklandinseln.
 0.02 51.48 London · Return~London · Rückkehr|1824-07|The seal species Weddell drew now bears his name.|Die von Weddell gezeichnete Robbenart trägt heute seinen Namen.
