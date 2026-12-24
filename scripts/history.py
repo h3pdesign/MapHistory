@@ -127,7 +127,8 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
             +'e'*(key in BRITISH)\
             +'b'*(key=='humboldt')\
             +'a'*(key in ARCTIC)+'s'*(key in ANTARCTIC)\
-            +'r'*(key in ('nikitin','dezhnev','bering','russland','bellingshausen','toll','vilkitsky'))+'K'*(key in ('changchun','carpini','rubruck','polo','sauma','polo-return','battuta-steppe'))
+            +'r'*(key in ('nikitin','dezhnev','bering','russland','bellingshausen','toll','vilkitsky','hedin-1899'))+'K'*(key in ('changchun','carpini','rubruck','polo','sauma','polo-return','battuta-steppe') or key.startswith('hedin-'))\
+            +'C'*(key in ('hedin-1893','hedin-1899','hedin-1905'))+'4J'*(key=='hedin-1905')
         events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
 # The Napoleonic map covers Europe and the campaign in Egypt and Syria.
 for i,r in enumerate(events):
