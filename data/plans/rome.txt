@@ -273,7 +273,7 @@ t|3|94||?|Temple of the Flavian family|Tempel des flavischen Geschlechts|court:1
 m|0|305|||Baths of Diocletian|Diokletiansthermen|court:12.49880,41.90290,380,365,60,12+rect:12.49855,41.90320,250,170,150
 x|0|23|||Castra Praetoria||poly:12.50500,41.90800 12.50866,41.90891 12.51004,41.90536 12.50706,41.90439
 # Across the Tiber
-s|2|-2|||Naumachia of Augustus|Naumachie des Augustus|oval:12.47130,41.88760,536,357,45
+s|2|-2|300||Naumachia of Augustus|Naumachie des Augustus|oval:12.47130,41.88760,536,357,45
 n|0|139|||Mausoleum of Hadrian|Hadriansmausoleum|osm:Castel Sant’Angelo
 s|1|40|160|~|Circus of Gaius and Nero|Circus des Gaius und Nero|circus:12.45430,41.90160,500,95,270
 t|0|333||~|Old St Peter's Basilica|Alt-Sankt-Peter|rect:12.45380,41.90220,120,64,90+court:12.45510,41.90220,60,55,90,8

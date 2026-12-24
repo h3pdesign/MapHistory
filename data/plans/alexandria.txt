@@ -27,7 +27,6 @@ r|3|-331||~|-||grid:330,278
 # Harbour. The royal port sank and was surveyed under water
 i|0|-280||~|Heptastadion|Heptastadion|way:-1320;330 -1320;1550,30
 x|0|-280|1303|~|Lighthouse of Pharos|Leuchtturm von Pharos|rect:29.88545,31.21385,30,30,20+court:29.88545,31.21385,100,100,20,5
-x|1|1477|||Fort Qaitbay|Kait-Bay-Festung|osm:قلعة قايتباي
 t|3|-280||?|Temple of Isis Pharia|Tempel der Isis Pharia|rect:29.88350,31.21050,40,25,65
 i|1|-300|365|~|Antirhodos, royal island|Antirhodos, Königsinsel|poly:29.8985,31.2068 29.9012,31.2076 29.9016,31.2071 29.9004,31.2067 29.9007,31.2055 29.9001,31.2054 29.8997,31.2065 29.8987,31.2062
 i|1|-300|365|~|Poseidium peninsula|Halbinsel Poseidion|poly:29.9037,31.2040 29.9047,31.2047 29.9030,31.2072 29.9022,31.2082 29.9014,31.2079 29.9024,31.2064

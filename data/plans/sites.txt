@@ -1,7 +1,7 @@
 # Ancient sites with ground plans on the maps of the Greek and Roman world. scripts/plans.py reads this file.
 # Modern name | ancient name | longitude,latitude of the middle | radius in metres | a, if every building there is ancient; n, if every building with a name is
 # Italy
-Pompeii|Pompeii|14.4870,40.7505|850|a
+Pompeii|Pompeii|14.4888,40.7508|680|a
 Herculaneum|Herculaneum|14.3482,40.8060|220|a
 Oplontis|Oplontis|14.4522,40.7570|110|a
 Stabiae|Stabiae|14.4900,40.7035|500|
@@ -55,7 +55,7 @@ Aquileia|Aquileia|13.3700,45.7700|800|
 Sirmione|Villa of the Catulli|10.6065,45.5005|200|a
 Trieste|Tergeste|13.7720,45.6470|300|
 # Sicily, Sardinia and Malta
-Syracuse|Syrakousai|15.2790,37.0755|500|
+Syracuse, Neapolis|Syrakousai|15.2765,37.0755|230|a
 Ortygia|Ortygia|15.2935,37.0610|600|
 Agrigento, Valley of the Temples|Akragas|13.5890,37.2895|1200|a
 Selinunte|Selinous|12.8290,37.5840|1100|a
@@ -70,7 +70,11 @@ Motya|Motya|12.4690,37.8680|500|a
 Nora|Nora|9.0165,38.9845|350|a
 Tharros|Tharros|8.4400,39.8735|400|a
 # Greece
-Athens|Athenai|23.7260,37.9730|1000|
+Athens, Acropolis|Athenai|23.7262,37.9713|230|n
+Athens, Agora|Athenai|23.7226,37.9750|190|a
+Athens, Roman Agora|Athenai|23.7257,37.9752|105|n
+Athens, Olympieion|Athenai|23.7331,37.9693|110|a
+Athens, Kerameikos|Athenai|23.7185,37.9783|110|a
 Eleusis|Eleusis|23.5385,38.0415|250|n
 Piraeus|Peiraieus|23.6460,37.9370|900|
 Sounion|Sounion|24.0245,37.6505|200|a
@@ -121,7 +125,7 @@ Assos|Assos|26.3370,39.4880|450|
 Pergamon|Pergamon|27.1840,39.1320|600|a
 Pergamon, Asklepieion|Asklepieion|27.1655,39.1190|250|a
 Sardis|Sardeis|28.0400,38.4880|300|a
-Smyrna|Smyrna|27.1385,38.4185|200|
+Smyrna, Agora|Smyrna|27.1388,38.4186|90|n
 Ephesus|Ephesos|27.3410,37.9410|900|a
 Priene|Priene|27.2980,37.6590|400|a
 Miletus|Miletos|27.2780,37.5300|700|a

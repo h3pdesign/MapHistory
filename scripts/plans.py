@@ -63,12 +63,12 @@ WORDS = [
     ('x', r'basilica (di mass|ulpia|roman|civil|foren)|foro |forum|fòrum|agora|αγορ[άα]|στο[άα]|^stoa|gymnas|palaestra|palestra|ginnasio|macellum|horrea|arco di|arc de triomphe|arch of|triumph|nymph|ninfeo|porta nigra|propyl|προπ[ύυ]λ|treasury|θησαυρ|tholos|bibliot.*(cels|adr)|library of (cels|had)|tetrapylon|colonn|roman ruins|principia|praetor|porte de mars|porta (rosa|pr[æa]tor)|muraille romaine|muralla romana|trophée des alpes|pont du gard|acueducto de seg|forumul|bazilika na man|vestibul|roman (stoa|villa)|kaiserth', 'Ruins'),
 ]
 # What stands on or beside a site but is no part of it.
-NOT = r"""muse[oou]|museum|m[üu]ze|musée|μουσε|متحف|αρχαιολογικ|hotel|ristorante|restaurant|gasthof|caf[eé]|bar |cinema|shop$|cineland|\bb&b\b|auto si|
+NOT = r"""muse[oou]|museum|m[üu]ze|musée|μουσε|متحف|αρχαιολογικ|hotel|ristorante|restaurant|gasthof|caf[eé]|bar |cinema|shop$|cineland|\bb&b\b|auto si|dodecà|
 kiosk|cabina|biglietter|ticket|visitor|ingresso|entrance$|eingang|antiquarium|anqituarium|parking|toilet|bus station|cable car|esterco|museum shop|
 albergo|auberge|farmac|parrocchia|chiesa|église|iglesia|igreja|biblioteca|misericordia|missioni|direttore|sede |sediul|pensiune|societ[ày]|jeunes|
 poste italiane|fondazione|ospizio|fabbricato|servizi|san paolino|san pantaleo|san salvatore|madonna|plastico|palazzo d|club$|on the sea|caesarstone|
 diving|shopping|mall$|bank of|επ[ώω]ν|national bank|antiques|workshop|replica|vod[áa]rna|housami|verrière|torre (di san|del faro|laura|di velia|del coltel|árabe|8|28)|
-villa (athena|aurea|ettore|vergil)|saint (paraskevi|john)|agia|ayios|св\.""".replace('\n', '')
+villa (athena|aurea|ettore|vergil)|saint (paraskevi|john|sym|phil|george of)|transfig|grigor|torre del teatro|case caruso|namazg|agia|ayios|св\.""".replace('\n', '')
 # In living towns names mislead (a gymnasium is a school, a temple a church), so what counts there was picked by hand.
 ONLY = r"""^(arena di|ar[èe]nes d|les ar[èe]nes|acueducto de seg|temple de diane|tempio di (vesta|giove|diana)|tempio della sibilla|anfiteatro|resti del primo anf|macellum|obelisco del tempio|arco di (traiano|druso|ottaviano|riccardo)|
 teatro (romano|greco)|mausoleo di (pomponio|galla)|domus (del chir|romane)|capitolium|colonne di san lor|porta pr|mausoleo candia|colonnato romano|

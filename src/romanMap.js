@@ -74,8 +74,8 @@ export function romanMap(draw){
     tappable(view,known[0],{lines:main,quiet:true})
     if(size>11)tappable(view,known[1],{lines:minor,quiet:true})
     if(fine)tappable(view,known[2],{lines:kind(2),quiet:true})
-    // Behind the routes of armies the roads step back.
-    const calm=phase?.close&&size<60?.45:1
+    // Behind the routes of armies and over the ground plans of cities the roads step back.
+    const calm=phase?.close&&size<60?.45:.4+.6*fade
     if(size>11)stroke(minor,ink.minor,width*.5,Math.min(.85,.35+near*.12)*calm)
     if(fine)stroke(kind(2),ink.minor,width*.55,.8,[5,4])
     if(size>30)stroke(main,ink.halo,width+2,.75*calm)

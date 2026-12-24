@@ -147,6 +147,15 @@ export function plans(draw){
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
     ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round'
+    // The caption comes first, so that it always has its place.
+    const main=list.find(l=>l.city),only=list.length===1&&list[0].site
+    const text=main?caption(main.city,german):only&&size>4000?`${only.name} · ${german?'Überreste aller Zeiten':'remains of all periods'}`:''
+    if(text){
+      ctx.font=`italic 13px ${serif}`
+      const wide=ctx.measureText(text).width
+      boxes.push([w/2-wide/2-4,12,w/2+wide/2+4,32])
+      write(ctx,text,w/2-wide/2,22,ink.text,ink.halo)
+    }
     const names=[]
     for(const {items,year} of list)for(const item of items)if(item.name[german]&&size>=steps[item.rank]&&(year===undefined||stands(item.row,year)))names.push(item)
     names.sort((a,b)=>a.rank-b.rank||b.half-a.half)
@@ -167,13 +176,6 @@ export function plans(draw){
         tappable(view,item.about,{box,theme})
         break
       }
-    }
-    const main=list.find(l=>l.city),only=list.length===1&&list[0].site
-    const text=main?caption(main.city,german):only&&size>4000?`${only.name} · ${german?'Überreste aller Zeiten':'remains of all periods'}`:''
-    if(text){
-      ctx.font=`italic 13px ${serif}`
-      const wide=ctx.measureText(text).width,box=[w/2-wide/2-4,12,w/2+wide/2+4,32]
-      if(free(boxes,box)){boxes.push(box);write(ctx,text,w/2-wide/2,22,ink.text,ink.halo)}
     }
     ctx.restore()
     return Boolean(main)
@@ -197,7 +199,7 @@ export function plans(draw){
       }
       return b
     }))
-    host.prepend(make('div',german?'Stadtpläne':'City plans','atlasHeading'),list)
+    host.append(make('div',german?'Stadtpläne':'City plans','atlasHeading'),list)
   }
   return {base,places,controls,here}
 }

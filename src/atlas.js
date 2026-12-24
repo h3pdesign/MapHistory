@@ -230,8 +230,11 @@ export function createAtlas(){
     box.hidden=!key
     if(!key)return
     const api={setYears:chronicle.setYears,years:chronicle.years,camera:historyCamera,home:chronicle.home}
-    layer.controls?.(box,api)
+    // The plans keep their place while a map renews its own controls.
+    const own=Object.assign(document.createElement('div'),{className:'mapControls'})
     ground.controls(box,api,charts[selectedChart])
+    layer.controls?.(own,api)
+    if(layer.controls)box.append(own)
     box.hidden=!box.childElementCount
   }
   const chartChoice=get('chartChoice')
