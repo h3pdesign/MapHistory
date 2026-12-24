@@ -14,12 +14,15 @@ to a part of the campaign, as in "F a 1810-1811". Years before the common era ar
 A line "+ sevenyears/russia" shares a campaign of another file, with its sides. The view of all maps draws it once.
 Sides of the same English name become one. Others can be matched: "+ sevenyears/russia | P=G" turns its P into G here.
 A line "title | English | German" replaces the heading Campaigns above the buttons.
+Routes by sea need only their stops. sealanes.py leads them around land. It needs NumPy and Shapely.
 Longitudes beyond 180 continue a route across the date line. Lines with # are comments.
 """
 import json
 import re
 from collections import defaultdict
 from pathlib import Path
+
+from sealanes import way
 
 root = Path(__file__).resolve().parents[1]
 out = root/'public/campaigns'
@@ -70,14 +73,18 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 campaign = campaigns[-1]
                 span = years(limit[0]) if limit else campaign['years']
                 assert side in sides and kind in 'arsljf' and len(text)==4 and campaign['years'][0]<=span[0]<=span[1]<=campaign['years'][1]
-                points,last,names = [],(0,0),[]
+                course,names = [],[]
                 for place in places.split(';'):
                     *name,at = place.split()
                     x,y = map(float,at.split(','))
                     name = spell(' '.join(name))
                     # A dash, a question mark or nothing marks a bend of the line.
                     if name and not re.search(r'^-|\?$|^(turning point|steppe)$',name) and name not in names[-1:]:names.append(name)
-                    assert -90<=y<=90 and -360<=x<=360 and (not points or abs(x-last[0]/1000)<180),place
+                    assert -90<=y<=90 and -360<=x<=360 and (not course or abs(x-course[-1][0])<180),place
+                    if course and kind=='s':course += way(course[-1],(x,y))
+                    course.append((x,y))
+                points,last = [],(0,0)
+                for x,y in course:
                     point = (round(x*1000),round(y*1000))
                     points += [point[0]-last[0],point[1]-last[1]]
                     last = point
