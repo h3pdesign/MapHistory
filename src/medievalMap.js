@@ -54,6 +54,8 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
       draw()
     }).catch(()=>{wanted=false})
   }
+  // The named ways of the medieval map run on its roads, so either switch hides them.
+  const bare=view=>view.noRoutes||view.noRoads&&style.folder==='medieval'
   // Realms, borders and named routes. These lie below events.
   function base(screen,view){
     if(!map)return
@@ -95,7 +97,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
     finish()
     // Roads and named routes lie above the land and need no fading.
     view.roads?.(screen)
-    const ways=view.noRoutes||view.noRoads?[]:map.routes.filter(r=>seen(r.line)),width=Math.min(2.8,.6+near*.4),less=slim(size,width+1),above=begin(screen,view)
+    const ways=bare(view)?[]:map.routes.filter(r=>seen(r.line)),width=Math.min(2.8,.6+near*.4),less=slim(size,width+1),above=begin(screen,view)
     if(!ways.length)return
     screen.save()
     screen.lineJoin=screen.lineCap='round'
@@ -196,7 +198,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
       ctx.fill();ctx.strokeStyle=p.rank===0||colour?ink.halo:ink.text;ctx.lineWidth=1.3;ctx.stroke()
       marks.push([p,x,y,r,mark])
     }
-    if(size>13&&!view.noRoutes&&!view.noRoads)routeNames(ctx,place,view,taken,size)
+    if(size>13&&!bare(view))routeNames(ctx,place,view,taken,size)
     ctx.textAlign='left'
     let named=0
     for(const [p,x,y,r,mark] of marks){
