@@ -1,0 +1,156 @@
+# Advances and retreats of the Hundred Years' War, 1337 to 1453. The format is described in scripts/campaigns.py.
+# Places are towns and battlefields named in the accounts listed in the README. The lines between
+# them are schematic. Dates follow the Julian calendar.
+side E | #b3261e | English and Gascons | Engländer und Gascogner
+side F | #1d4f9e | French | Franzosen
+side B | #6a3d9a | Burgundians | Burgunder
+side C | #a06a00 | Castilians | Kastilier
+side S | #353b45 | Scots | Schotten
+side G | #2c7a47 | Free Companies | Freie Kompanien
+
+= flanders | 1337-1340 | 2.9,50.7,24 | 1337–40 Flanders and Sluys | 1337–40 Flandern und Sluis
+E s 1337 | Raid on Cadzand | Überfall auf Cadzand | November 1337 | November 1337 | London -0.128,51.507; Thames 1.2,51.5; Cadzand 3.408,51.368
+F s 1338 | Raid on Southampton | Überfall auf Southampton | October 1338 | Oktober 1338 | Harfleur 0.198,49.507; Channel -0.6,50.2; Solent -1.25,50.75; Southampton -1.404,50.907
+E a 1339 | Edward III to the Thiérache | Eduard III. in die Thiérache | September–October 1339 | September–Oktober 1339 | Antwerp 4.4,51.221; Valenciennes 3.523,50.358; Cambrai 3.235,50.176; Origny-Sainte-Benoite 3.489,49.837; La Capelle 3.917,49.978
+F a 1339 | Philip VI | Philipp VI. | October 1339 | Oktober 1339 | Compiègne 2.822,49.414; Saint-Quentin 3.286,49.848; Buironfosse 3.835,49.965
+F s 1340 | French fleet | Französische Flotte | June 1340 | Juni 1340 | Harfleur 0.198,49.507; Boulogne-sur-Mer 1.614,50.726; Strait 1.75,51.05; Sluis 3.35,51.33
+E s 1340 | Edward III to Sluys | Eduard III. nach Sluis | 22–24 June 1340 | 22.–24. Juni 1340 | Orwell 1.3,51.95; North Sea 2.4,51.65; Sluis 3.35,51.33
+E a 1340 | Siege of Tournai | Belagerung von Tournai | July–September 1340 | Juli–September 1340 | Sluis 3.35,51.33; Bruges 3.224,51.209; Ghent 3.725,51.054; Tournai 3.39,50.607
+F a 1340 | Philip VI to Bouvines | Philipp VI. nach Bouvines | July–September 1340 | Juli–September 1340 | Arras 2.78,50.289; Bouvines 3.186,50.579
+
+= brittany | 1341-1364 | -2.6,48,38 | 1341–64 War for Brittany | 1341–64 Krieg um die Bretagne
+F a 1341 | John of Normandy to Nantes | Johann von der Normandie nach Nantes | Autumn 1341 | Herbst 1341 | Angers -0.552,47.471; Champtoceaux -1.267,47.337; Nantes -1.554,47.217
+F a 1342 | Charles of Blois | Karl von Blois | 1342 | 1342 | Nantes -1.554,47.217; Rennes -1.681,48.114; Hennebont -3.279,47.804
+E s 1342 | Walter Mauny relieves Hennebont | Walter Mauny entsetzt Hennebont | 1342 | 1342 | Southampton -1.404,50.907; Channel -3.5,49.7; Ushant -5.5,48.5; Penmarch -4.7,47.6; Hennebont -3.279,47.804
+E s 1342 | Edward III to Brest | Eduard III. nach Brest | October 1342 | Oktober 1342 | Portsmouth -1.087,50.806; Channel -3.2,49.6; Ushant -5.4,48.6; Brest -4.486,48.391
+E a 1342-1343 | Edward III to Vannes | Eduard III. nach Vannes | November 1342–January 1343 | November 1342–Januar 1343 | Brest -4.486,48.391; Quimperlé -3.55,47.873; Vannes -2.762,47.655
+F a 1347 | Charles of Blois to La Roche-Derrien | Karl von Blois nach La Roche-Derrien | June 1347 | Juni 1347 | Rennes -1.681,48.114; Guingamp -3.151,48.562; La Roche-Derrien -3.26,48.746
+F a 1352 | Guy de Nesle to Mauron | Guy de Nesle nach Mauron | August 1352 | August 1352 | Rennes -1.681,48.114; Mauron -2.286,48.082
+E a 1352 | Walter Bentley to Mauron | Walter Bentley nach Mauron | August 1352 | August 1352 | Ploërmel -2.398,47.932; Mauron -2.286,48.082
+F a 1364 | Charles of Blois and du Guesclin | Karl von Blois und Du Guesclin | September 1364 | September 1364 | Guingamp -3.151,48.562; Josselin -2.548,47.956; Auray -2.982,47.668
+
+= gascony1345 | 1345-1346 | 0.4,45.2,36 | 1345–46 Lancaster in Gascony | 1345–46 Lancaster in der Gascogne
+E s 1345 | Lancaster to Bordeaux | Lancaster nach Bordeaux | Summer 1345 | Sommer 1345 | Southampton -1.404,50.907; Channel -3.5,49.6; Ushant -5.6,48.5; Biscay -3,46.3; Gironde -1.25,45.6; Bordeaux -0.579,44.838
+E a 1345 | Bergerac and Auberoche | Bergerac und Auberoche | August–October 1345 | August–Oktober 1345 | Bordeaux -0.579,44.838; Libourne -0.244,44.915; Bergerac 0.487,44.854; Périgueux 0.718,45.184; Auberoche 0.893,45.204; La Réole -0.041,44.581; Aiguillon 0.338,44.301
+F a 1346 | John of Normandy before Aiguillon | Johann von der Normandie vor Aiguillon | April–August 1346 | April–August 1346 | Angoulême 0.159,45.649; Agen 0.619,44.203; Aiguillon 0.338,44.301
+E a 1346 | Ride to Poitiers | Ritt nach Poitiers | September–October 1346 | September–Oktober 1346 | La Réole -0.041,44.581; Saint-Jean-d'Angély -0.521,45.944; Lusignan 0.123,46.435; Poitiers 0.335,46.581
+
+= crecy | 1346-1347 | 0.9,49.9,24 | 1346 Crécy and Calais | 1346 Crécy und Calais
+E s 1346 | Edward III lands in Normandy | Eduard III. landet in der Normandie | 11–12 July 1346 | 11.–12. Juli 1346 | Portsmouth -1.087,50.806; Solent -1.1,50.7; Saint-Vaast-la-Hougue -1.268,49.588
+E a 1346 | Edward III through Normandy | Eduard III. durch die Normandie | July–August 1346 | Juli–August 1346 | Saint-Vaast-la-Hougue -1.268,49.588; Valognes -1.469,49.509; Carentan -1.248,49.303; Saint-Lô -1.092,49.114; Caen -0.364,49.181; Lisieux 0.226,49.146; Elbeuf 1.008,49.286; Vernon 1.485,49.092; Poissy 2.045,48.929; Airaines 1.943,49.965; Acheux-en-Vimeu 1.677,50.066; Blanchetaque 1.745,50.155; Crécy-en-Ponthieu 1.883,50.252
+F a 1346 | Philip VI | Philipp VI. | August 1346 | August 1346 | Saint-Denis 2.354,48.936; Amiens 2.298,49.892; Airaines 1.943,49.965; Abbeville 1.835,50.105; Crécy-en-Ponthieu 1.883,50.252
+E a 1346 | March to Calais | Marsch nach Calais | August–September 1346 | August–September 1346 | Crécy-en-Ponthieu 1.883,50.252; Montreuil 1.763,50.464; Boulogne-sur-Mer 1.614,50.726; Calais 1.856,50.947
+F a 1347 | Failed relief of Calais | Gescheiterter Entsatz von Calais | June–August 1347 | Juni–August 1347 | Amiens 2.298,49.892; Hesdin 2.037,50.374; Sangatte 1.757,50.947
+S a 1346 | David II to Durham | David II. nach Durham | October 1346 | Oktober 1346 | Edinburgh -3.189,55.953; Carlisle -2.936,54.895; Neville's Cross -1.6,54.77
+
+= poitiers | 1355-1357 | 0.9,46,20 | 1355–56 The Black Prince and Poitiers | 1355–56 Der Schwarze Prinz und Poitiers
+E a 1355 | Black Prince to Narbonne | Der Schwarze Prinz nach Narbonne | October–November 1355 | Oktober–November 1355 | Bordeaux -0.579,44.838; Arouille -0.193,43.999; Auch 0.589,43.645; Toulouse 1.443,43.604; Castelnaudary 1.954,43.318; Carcassonne 2.351,43.216; Narbonne 3.004,43.185
+E r 1355 | Return to Bordeaux | Rückkehr nach Bordeaux | November–December 1355 | November–Dezember 1355 | Narbonne 3.004,43.185; Carcassonne 2.351,43.216; Toulouse 1.443,43.604; La Réole -0.041,44.581; Bordeaux -0.579,44.838
+E a 1356 | Black Prince to the Loire | Der Schwarze Prinz an die Loire | August–September 1356 | August–September 1356 | Bergerac 0.487,44.854; Périgueux 0.718,45.184; Brantôme 0.649,45.364; Rochechouart 0.821,45.823; Issoudun 1.993,46.948; Vierzon 2.068,47.222; Romorantin-Lanthenay 1.743,47.358; Montlouis-sur-Loire 0.827,47.388
+E r 1356 | Back towards Poitiers | Zurück nach Poitiers | September 1356 | September 1356 | Montlouis-sur-Loire 0.827,47.388; Châtellerault 0.545,46.817; Chauvigny 0.647,46.569; Nouaillé-Maupertuis 0.414,46.509
+F a 1356 | John II | Johann II. | September 1356 | September 1356 | Chartres 1.488,48.447; Blois 1.327,47.593; Amboise 0.983,47.411; Loches 0.995,47.129; Chauvigny 0.647,46.569; Poitiers 0.335,46.581; Nouaillé-Maupertuis 0.414,46.509
+E a 1356 | Lancaster in Normandy | Lancaster in der Normandie | June–July 1356 | Juni–Juli 1356 | Saint-Vaast-la-Hougue -1.268,49.588; Carentan -1.248,49.303; Lisieux 0.226,49.146; Évreux 1.153,49.023; Verneuil-sur-Avre 0.928,48.739
+E r 1356 | March with the captive king | Marsch mit dem gefangenen König | September–October 1356 | September–Oktober 1356 | Nouaillé-Maupertuis 0.414,46.509; Couhé 0.181,46.299; Bordeaux -0.579,44.838
+E s 1357 | John II to England | Johann II. nach England | April–May 1357 | April–Mai 1357 | Bordeaux -0.579,44.838; Gironde -1.25,45.6; Biscay -4.2,46.5; Ushant -5.8,48.7; Plymouth -4.142,50.371
+
+= reims | 1359-1360 | 3,49.1,24 | 1359–60 Reims and Brétigny | 1359–60 Reims und Brétigny
+E a 1359 | Edward III to Reims | Eduard III. nach Reims | October–December 1359 | Oktober–Dezember 1359 | Calais 1.856,50.947; Arras 2.78,50.289; Cambrai 3.235,50.176; Saint-Quentin 3.286,49.848; Reims 4.029,49.265
+E a 1360 | Edward III to Paris | Eduard III. nach Paris | January–April 1360 | Januar–April 1360 | Reims 4.029,49.265; Châlons-en-Champagne 4.364,48.957; Troyes 4.078,48.299; Tonnerre 3.973,47.855; Guillon 4.093,47.514; Corbeil-Essonnes 2.475,48.61; Montrouge 2.321,48.816
+E r 1360 | Peace and departure | Frieden und Abzug | April–May 1360 | April–Mai 1360 | Montrouge 2.321,48.816; Chartres 1.488,48.447; Brétigny 1.547,48.42; Honfleur 0.233,49.419
+F s 1360 | Raid on Winchelsea | Überfall auf Winchelsea | March 1360 | März 1360 | Le Crotoy 1.625,50.216; Channel 1.1,50.6; Winchelsea 0.708,50.925
+
+= companies | 1361-1369 | 0.4,43.8,13 | 1361–69 Free Companies and Spain | 1361–69 Freie Kompanien und Spanien
+G a 1361-1362 | Free Companies on the Rhône | Freie Kompanien an der Rhône | 1361–1362 | 1361–1362 | Pont-Saint-Esprit 4.648,44.256; Le Puy-en-Velay 3.885,45.043; Brignais 4.754,45.674
+F a 1364 | Du Guesclin to Cocherel | Du Guesclin nach Cocherel | April–May 1364 | April–Mai 1364 | Mantes-la-Jolie 1.717,48.991; Rouen 1.103,49.443; Cocherel 1.36,49.07
+E a 1364 | The captal of Buch for Navarre | Der Captal de Buch für Navarra | May 1364 | Mai 1364 | Évreux 1.153,49.023; Cocherel 1.36,49.07
+G a 1365-1366 | Du Guesclin leads the companies to Spain | Du Guesclin führt die Kompanien nach Spanien | Autumn 1365–spring 1366 | Herbst 1365–Frühjahr 1366 | Chalon-sur-Saône 4.854,46.781; Avignon 4.808,43.949; Montpellier 3.877,43.611; Perpignan 2.895,42.697; Barcelona 2.177,41.383; Zaragoza -0.883,41.65; Calahorra -1.965,42.303; Burgos -3.7,42.341
+E a 1367 | Black Prince to Nájera | Der Schwarze Prinz nach Nájera | February–April 1367 | Februar–April 1367 | Dax -1.051,43.707; Saint-Jean-Pied-de-Port -1.238,43.163; Roncesvalles -1.32,43.009; Pamplona -1.65,42.817; Vitoria-Gasteiz -2.673,42.847; Logroño -2.446,42.47; Nájera -2.729,42.418; Burgos -3.7,42.341
+C a 1367 | Henry of Trastámara | Heinrich von Trastámara | March–April 1367 | März–April 1367 | Burgos -3.7,42.341; Nájera -2.729,42.418
+C a 1369 | Henry and du Guesclin to Montiel | Heinrich und Du Guesclin nach Montiel | March 1369 | März 1369 | Toledo -4.033,39.867; Montiel -2.862,38.696
+
+= reconquest | 1369-1380 | 1,47.4,14 | 1369–80 French reconquest | 1369–80 Französische Rückeroberung
+E a 1370 | Knolles | Knolles | July–December 1370 | Juli–Dezember 1370 | Calais 1.856,50.947; Arras 2.78,50.289; Noyon 2.999,49.581; Reims 4.029,49.265; Troyes 4.078,48.299; Paris 2.352,48.857; Vendôme 1.066,47.793; Pontvallain 0.191,47.75
+F a 1370 | Du Guesclin to Pontvallain | Du Guesclin nach Pontvallain | November–December 1370 | November–Dezember 1370 | Caen -0.364,49.181; Alençon 0.092,48.43; Le Mans 0.197,48.004; Pontvallain 0.191,47.75
+E r 1370 | Knolles to Derval | Knolles nach Derval | December 1370 | Dezember 1370 | Pontvallain 0.191,47.75; Derval -1.671,47.667
+E a 1370 | Black Prince to Limoges | Der Schwarze Prinz nach Limoges | September 1370 | September 1370 | Cognac -0.329,45.696; Limoges 1.262,45.834
+C s 1372 | Castilian fleet to La Rochelle | Kastilische Flotte nach La Rochelle | June 1372 | Juni 1372 | Santander -3.8,43.467; Biscay -2.6,45; La Rochelle -1.151,46.159
+E s 1372 | Pembroke to La Rochelle | Pembroke nach La Rochelle | June 1372 | Juni 1372 | Southampton -1.404,50.907; Channel -3.5,49.6; Ushant -5.6,48.5; Biscay -3,46.6; La Rochelle -1.151,46.159
+F a 1372-1373 | Du Guesclin in Poitou | Du Guesclin im Poitou | 1372–March 1373 | 1372–März 1373 | Montmorillon 0.871,46.426; Poitiers 0.335,46.581; Thouars -0.215,46.975; Chizé -0.347,46.117; Niort -0.462,46.325
+E a 1373 | John of Gaunt across France | John of Gaunt quer durch Frankreich | August–December 1373 | August–Dezember 1373 | Calais 1.856,50.947; Amiens 2.298,49.892; Soissons 3.322,49.381; Reims 4.029,49.265; Troyes 4.078,48.299; Moulins 3.333,46.565; Tulle 1.771,45.268; Brive-la-Gaillarde 1.533,45.159; Bergerac 0.487,44.854; Bordeaux -0.579,44.838
+F s 1377 | Jean de Vienne on the English coast | Jean de Vienne an der englischen Küste | Summer 1377 | Sommer 1377 | Harfleur 0.198,49.507; Rye 0.733,50.95; Hastings 0.583,50.855; Channel -0.6,50.4; Wight -1.2,50.55
+E a 1380 | Buckingham to Brittany | Buckingham in die Bretagne | July–December 1380 | Juli–Dezember 1380 | Calais 1.856,50.947; Arras 2.78,50.289; Reims 4.029,49.265; Troyes 4.078,48.299; Sens 3.283,48.198; Vendôme 1.066,47.793; Rennes -1.681,48.114; Nantes -1.554,47.217
+
+= roosebeke | 1382-1388 | 1.5,51.3,17 | 1382–88 Flanders and invasion plans | 1382–88 Flandern und Invasionspläne
+F a 1382 | Charles VI to Roosebeke | Karl VI. nach Roosebeke | November 1382 | November 1382 | Arras 2.78,50.289; Lille 3.058,50.632; Comines 3.008,50.761; Ypres 2.885,50.851; Roosebeke 3.012,50.932
+E a 1383 | Bishop Despenser's crusade | Kreuzzug des Bischofs Despenser | May–October 1383 | Mai–Oktober 1383 | Calais 1.856,50.947; Gravelines 2.127,50.986; Bourbourg 2.198,50.946; Dunkirk 2.376,51.038; Ypres 2.885,50.851
+F s 1385 | Jean de Vienne to Scotland | Jean de Vienne nach Schottland | May 1385 | Mai 1385 | Sluis 3.35,51.33; North Sea 2.4,53; North Sea -0.8,55.8; Leith -3.17,55.98
+F a 1385 | French and Scots into England | Franzosen und Schotten nach England | Summer 1385 | Sommer 1385 | Edinburgh -3.189,55.953; Wark on Tweed -2.277,55.641; Carlisle -2.936,54.895
+E a 1385 | Richard II to Edinburgh | Richard II. nach Edinburgh | August 1385 | August 1385 | Newcastle upon Tyne -1.613,54.978; Berwick-upon-Tweed -2.002,55.769; Edinburgh -3.189,55.953
+E s 1386 | John of Gaunt to Castile | John of Gaunt nach Kastilien | July 1386 | Juli 1386 | Plymouth -4.142,50.371; Ushant -6,48.6; Biscay -7.8,45.5; A Coruña -8.396,43.371
+
+= agincourt | 1415 | 1.3,50.1,38 | 1415 Harfleur and Agincourt | 1415 Harfleur und Azincourt
+E s | Henry V to Harfleur | Heinrich V. nach Harfleur | 11–14 August 1415 | 11.–14. August 1415 | Southampton -1.404,50.907; Solent -1.1,50.7; Harfleur 0.198,49.507
+E a | March to Agincourt | Marsch nach Azincourt | 8–25 October 1415 | 8.–25. Oktober 1415 | Harfleur 0.198,49.507; Fécamp 0.379,49.758; Dieppe 1.075,49.925; Eu 1.42,50.047; Abbeville 1.835,50.105; Boves 2.391,49.846; Nesle 2.91,49.758; Voyennes 2.983,49.772; Péronne 2.933,49.929; Doullens 2.34,50.157; Frévent 2.288,50.276; Blangy-sur-Ternoise 2.169,50.422; Azincourt 2.128,50.463
+F a | French army | Französisches Heer | October 1415 | Oktober 1415 | Rouen 1.103,49.443; Amiens 2.298,49.892; Péronne 2.933,49.929; Bapaume 2.851,50.104; Azincourt 2.128,50.463
+E a | To Calais | Nach Calais | 26–29 October 1415 | 26.–29. Oktober 1415 | Azincourt 2.128,50.463; Guînes 1.87,50.869; Calais 1.856,50.947
+
+= normandy | 1417-1422 | 1.3,48.5,24 | 1417–22 Conquest of Normandy | 1417–22 Eroberung der Normandie
+E a 1417-1419 | Henry V to Rouen | Heinrich V. nach Rouen | August 1417–January 1419 | August 1417–Januar 1419 | Touques 0.102,49.343; Caen -0.364,49.181; Argentan -0.02,48.744; Alençon 0.092,48.43; Falaise -0.198,48.897; Louviers 1.166,49.215; Pont-de-l'Arche 1.154,49.303; Rouen 1.103,49.443
+E a 1419 | To Pontoise | Nach Pontoise | February–July 1419 | Februar–Juli 1419 | Rouen 1.103,49.443; Vernon 1.485,49.092; Mantes-la-Jolie 1.717,48.991; Pontoise 2.101,49.051
+B a 1418 | Burgundians into Paris | Burgunder nach Paris | May 1418 | Mai 1418 | Pontoise 2.101,49.051; Paris 2.352,48.857
+E a 1420 | Troyes to Paris | Von Troyes nach Paris | May–December 1420 | Mai–Dezember 1420 | Pontoise 2.101,49.051; Provins 3.299,48.559; Troyes 4.078,48.299; Sens 3.283,48.198; Montereau-Fault-Yonne 2.948,48.383; Melun 2.659,48.54; Paris 2.352,48.857
+E a 1421 | Clarence to Baugé | Clarence nach Baugé | March 1421 | März 1421 | Bernay 0.598,49.089; Montfort-le-Gesnois 0.417,48.05; Luché-Pringé 0.076,47.704; Angers -0.552,47.471; Beaufort-en-Vallée -0.216,47.439; Baugé -0.1,47.55
+S a 1421 | Scots and French to Baugé | Schotten und Franzosen nach Baugé | March 1421 | März 1421 | Tours 0.688,47.393; Le Lude 0.153,47.645; Baugé -0.1,47.55
+E r 1421 | Salisbury's retreat | Rückzug Salisburys | March 1421 | März 1421 | Baugé -0.1,47.55; La Flèche -0.076,47.7; Le Mans 0.197,48.004
+E a 1421-1422 | Henry V to Meaux | Heinrich V. nach Meaux | October 1421–May 1422 | Oktober 1421–Mai 1422 | Paris 2.352,48.857; Lagny-sur-Marne 2.707,48.878; Meaux 2.888,48.959
+E j 1422 | Death of Henry V | Tod Heinrichs V. | August 1422 | August 1422 | Senlis 2.587,49.207; Corbeil-Essonnes 2.475,48.61; Vincennes 2.439,48.848
+
+= bedford | 1423-1429 | 1.9,48.3,24 | 1423–29 Bedford to Orléans | 1423–29 Bedford bis Orléans
+E a 1423 | Salisbury to Cravant | Salisbury nach Cravant | July 1423 | Juli 1423 | Montereau-Fault-Yonne 2.948,48.383; Auxerre 3.567,47.797; Cravant 3.691,47.683
+S a 1423 | Stewart of Darnley to Cravant | Stewart of Darnley nach Cravant | July 1423 | Juli 1423 | Bourges 2.396,47.079; Gien 2.625,47.698; Cravant 3.691,47.683
+E a 1424 | Bedford to Verneuil | Bedford nach Verneuil | August 1424 | August 1424 | Rouen 1.103,49.443; Évreux 1.153,49.023; Ivry-la-Bataille 1.461,48.884; Verneuil-sur-Avre 0.928,48.739
+S a 1424 | Scots and French to Verneuil | Schotten und Franzosen nach Verneuil | August 1424 | August 1424 | Tours 0.688,47.393; Nogent-le-Roi 1.529,48.649; Verneuil-sur-Avre 0.928,48.739
+E a 1425 | Salisbury in Maine | Salisbury in Maine | 1425 | 1425 | Alençon 0.092,48.43; Le Mans 0.197,48.004
+F a 1427 | Dunois and La Hire to Montargis | Dunois und La Hire nach Montargis | September 1427 | September 1427 | Orléans 1.904,47.902; Montargis 2.732,47.997
+E a 1428 | Salisbury to Orléans | Salisbury nach Orléans | August–October 1428 | August–Oktober 1428 | Chartres 1.488,48.447; Janville 1.882,48.201; Meung-sur-Loire 1.698,47.829; Beaugency 1.632,47.778; Jargeau 2.125,47.865; Orléans 1.904,47.902
+E a 1429 | Fastolf's supply train | Fastolfs Versorgungszug | February 1429 | Februar 1429 | Paris 2.352,48.857; Étampes 2.162,48.435; Rouvray-Saint-Denis 1.945,48.278; Orléans 1.904,47.902
+F a 1429 | Clermont to Rouvray | Clermont nach Rouvray | February 1429 | Februar 1429 | Blois 1.327,47.593; Rouvray-Saint-Denis 1.945,48.278
+
+= joan | 1429-1431 | 2.9,48.6,24 | 1429–31 Joan of Arc | 1429–31 Jeanne d’Arc
+F j 1429 | Joan rides to Chinon | Jeanne reitet nach Chinon | February–March 1429 | Februar–März 1429 | Vaucouleurs 5.665,48.602; Saint-Urbain-Maconcourt 5.182,48.401; Bar-sur-Aube 4.706,48.233; Auxerre 3.567,47.797; Gien 2.625,47.698; Sainte-Catherine-de-Fierbois 0.654,47.157; Chinon 0.243,47.167; Poitiers 0.335,46.581; Tours 0.688,47.393
+F a 1429 | Relief of Orléans | Entsatz von Orléans | April–May 1429 | April–Mai 1429 | Tours 0.688,47.393; Blois 1.327,47.593; Chécy 2.027,47.894; Orléans 1.904,47.902
+F a 1429 | Loire campaign | Feldzug an der Loire | June 1429 | Juni 1429 | Orléans 1.904,47.902; Jargeau 2.125,47.865; Meung-sur-Loire 1.698,47.829; Beaugency 1.632,47.778; Patay 1.696,48.048
+E a 1429 | Fastolf to Patay | Fastolf nach Patay | June 1429 | Juni 1429 | Paris 2.352,48.857; Étampes 2.162,48.435; Janville 1.882,48.201; Meung-sur-Loire 1.698,47.829; Patay 1.696,48.048
+F a 1429 | March to Reims | Zug nach Reims | June–July 1429 | Juni–Juli 1429 | Gien 2.625,47.698; Auxerre 3.567,47.797; Saint-Florentin 3.725,48.002; Troyes 4.078,48.299; Châlons-en-Champagne 4.364,48.957; Reims 4.029,49.265
+F a 1429 | From Reims to Paris | Von Reims nach Paris | July–September 1429 | Juli–September 1429 | Reims 4.029,49.265; Corbeny 3.824,49.462; Vailly-sur-Aisne 3.516,49.409; Soissons 3.322,49.381; Château-Thierry 3.403,49.046; Provins 3.299,48.559; Crépy-en-Valois 2.888,49.234; Montépilloy 2.698,49.209; Compiègne 2.822,49.414; Senlis 2.587,49.207; Saint-Denis 2.354,48.936; Paris 2.352,48.857
+F r 1429 | Back to the Loire | Zurück an die Loire | September 1429 | September 1429 | Saint-Denis 2.354,48.936; Lagny-sur-Marne 2.707,48.878; Provins 3.299,48.559; Sens 3.283,48.198; Gien 2.625,47.698
+F a 1429 | Joan on the upper Loire | Jeanne an der oberen Loire | October–December 1429 | Oktober–Dezember 1429 | Bourges 2.396,47.079; Saint-Pierre-le-Moûtier 3.118,46.791; La Charité-sur-Loire 3.019,47.177
+F a 1430 | Joan to Compiègne | Jeanne nach Compiègne | March–May 1430 | März–Mai 1430 | Melun 2.659,48.54; Lagny-sur-Marne 2.707,48.878; Crépy-en-Valois 2.888,49.234; Compiègne 2.822,49.414
+B a 1430 | Philip the Good to Compiègne | Philipp der Gute nach Compiègne | May 1430 | Mai 1430 | Péronne 2.933,49.929; Montdidier 2.57,49.648; Noyon 2.999,49.581; Compiègne 2.822,49.414
+B j 1430 | Joan as a prisoner | Jeanne als Gefangene | May–December 1430 | Mai–Dezember 1430 | Compiègne 2.822,49.414; Beaulieu-les-Fontaines 2.913,49.66; Beaurevoir 3.309,49.996; Arras 2.78,50.289; Le Crotoy 1.625,50.216; Saint-Valery-sur-Somme 1.629,50.188; Eu 1.42,50.047; Dieppe 1.075,49.925; Rouen 1.103,49.443
+
+= recovery | 1435-1444 | 1.5,47.8,15 | 1435–44 Paris and the south-west | 1435–44 Paris und der Südwesten
+F a 1435 | La Hire to Gerberoy | La Hire nach Gerberoy | May 1435 | Mai 1435 | Beauvais 2.087,49.434; Gerberoy 1.85,49.534
+F a 1436 | Richemont into Paris | Richemont nach Paris | April 1436 | April 1436 | Pontoise 2.101,49.051; Saint-Denis 2.354,48.936; Paris 2.352,48.857
+B a 1436 | Philip the Good before Calais | Philipp der Gute vor Calais | June–July 1436 | Juni–Juli 1436 | Ghent 3.725,51.054; Gravelines 2.127,50.986; Calais 1.856,50.947
+F a 1437 | Charles VII into Paris | Karl VII. nach Paris | August–November 1437 | August–November 1437 | Gien 2.625,47.698; Montereau-Fault-Yonne 2.948,48.383; Melun 2.659,48.54; Saint-Denis 2.354,48.936; Paris 2.352,48.857
+F a 1441 | Charles VII to Pontoise | Karl VII. nach Pontoise | May–September 1441 | Mai–September 1441 | Laon 3.621,49.564; Creil 2.483,49.258; Conflans-Sainte-Honorine 2.094,48.997; Pontoise 2.101,49.051
+F a 1442 | Charles VII in the south-west | Karl VII. im Südwesten | June–December 1442 | Juni–Dezember 1442 | Toulouse 1.443,43.604; Tartas -0.809,43.833; Saint-Sever -0.572,43.757; Dax -1.051,43.707; Agen 0.619,44.203; La Réole -0.041,44.581; Montauban 1.355,44.017
+F a 1443 | The dauphin relieves Dieppe | Der Dauphin entsetzt Dieppe | August 1443 | August 1443 | Paris 2.352,48.857; Compiègne 2.822,49.414; Abbeville 1.835,50.105; Dieppe 1.075,49.925
+
+= normandy1449 | 1449-1450 | -0.2,49.1,30 | 1449–50 Normandy regained | 1449–50 Rückgewinnung der Normandie
+E a 1449 | Surienne takes Fougères | Surienne nimmt Fougères | March 1449 | März 1449 | Verneuil-sur-Avre 0.928,48.739; Fougères -1.2,48.352
+F a 1449 | Dunois to Rouen | Dunois nach Rouen | July–October 1449 | Juli–Oktober 1449 | Verneuil-sur-Avre 0.928,48.739; Évreux 1.153,49.023; Vernon 1.485,49.092; Mantes-la-Jolie 1.717,48.991; Lisieux 0.226,49.146; Argentan -0.02,48.744; Pont-de-l'Arche 1.154,49.303; Rouen 1.103,49.443
+F a 1449 | Bretons into the Cotentin | Bretonen in das Cotentin | September–November 1449 | September–November 1449 | Dinan -2.05,48.456; Coutances -1.445,49.045; Saint-Lô -1.092,49.114; Carentan -1.248,49.303; Fougères -1.2,48.352
+F a 1449-1450 | Harfleur and Honfleur | Harfleur und Honfleur | December 1449–February 1450 | Dezember 1449–Februar 1450 | Rouen 1.103,49.443; Harfleur 0.198,49.507; Honfleur 0.233,49.419
+E a 1450 | Kyriell to Formigny | Kyriell nach Formigny | March–April 1450 | März–April 1450 | Portsmouth -1.087,50.806; Cherbourg-Octeville -1.625,49.639; Valognes -1.469,49.509; Formigny -0.899,49.337
+F a 1450 | Clermont to Formigny | Clermont nach Formigny | April 1450 | April 1450 | Carentan -1.248,49.303; Formigny -0.899,49.337
+F a 1450 | Richemont to Formigny | Richemont nach Formigny | April 1450 | April 1450 | Saint-Lô -1.092,49.114; Trévières -0.904,49.309; Formigny -0.899,49.337
+F a 1450 | The last strongholds | Die letzten Festungen | May–August 1450 | Mai–August 1450 | Formigny -0.899,49.337; Vire -0.889,48.839; Avranches -1.357,48.684; Bayeux -0.704,49.279; Caen -0.364,49.181; Falaise -0.198,48.897; Cherbourg-Octeville -1.625,49.639
+
+= gascony1453 | 1451-1453 | -0.6,45,32 | 1451–53 Castillon and Bordeaux | 1451–53 Castillon und Bordeaux
+F a 1451 | Dunois to Bordeaux and Bayonne | Dunois nach Bordeaux und Bayonne | May–August 1451 | Mai–August 1451 | Angoulême 0.159,45.649; Blaye -0.664,45.127; Bourg -0.557,45.04; Fronsac -0.267,44.917; Bordeaux -0.579,44.838; Dax -1.051,43.707; Bayonne -1.476,43.492
+E s 1452 | Talbot to Bordeaux | Talbot nach Bordeaux | October 1452 | Oktober 1452 | Plymouth -4.142,50.371; Ushant -5.8,48.6; Biscay -3,46.3; Soulac-sur-Mer -1.125,45.511; Bordeaux -0.579,44.838
+F a 1453 | Bureau and the French army to Castillon | Bureau und das französische Heer nach Castillon | June–July 1453 | Juni–Juli 1453 | Saint-Jean-d'Angély -0.521,45.944; Angoulême 0.159,45.649; Castillon-la-Bataille -0.044,44.853
+E a 1453 | Talbot to Castillon | Talbot nach Castillon | 16–17 July 1453 | 16.–17. Juli 1453 | Bordeaux -0.579,44.838; Libourne -0.244,44.915; Castillon-la-Bataille -0.044,44.853
+F a 1453 | Fall of Bordeaux | Fall von Bordeaux | July–October 1453 | Juli–Oktober 1453 | Castillon-la-Bataille -0.044,44.853; Cadillac -0.317,44.636; Bordeaux -0.579,44.838

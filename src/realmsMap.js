@@ -14,7 +14,9 @@ import {language} from './i18n.js'
 //             line n backwards
 //   periods   optional [first year, English name, German name] for a button for each set of borders
 //   lands     [English name, German name, longitude, latitude] of regions, written small. A second line follows ' · '
-//   places    [rank 0-3, longitude, latitude, English name, German name, c town or f fort]
+//   places    [rank 0-3, longitude, latitude, English name, German name, c town, f fort, p pirate haven or w wreck].
+//             First and last year can follow
+//   key       optional [tint, English name, German name] for a key to the colours
 // scripts/northern.py is an example that builds these files.
 // Borders that follow the timeline: map.json has, in place of states, shapes and lands,
 //   stages    [year of the borders, first and last year, English name, German name]
@@ -22,7 +24,7 @@ import {language} from './i18n.js'
 //   own       number of the first tints that belong to the country itself. Together with other maps only its lands show
 // and each stage its own files, such as 1766.json and 1766-detail.json. Then a place can end with its first
 // year on the map. scripts/prussia.py is an example.
-const ink={border:'#5d4034',text:'#33211a',state:'#6b2f20',land:'#4d4a6b',halo:'#fbf5e4'}
+const ink={border:'#5d4034',text:'#33211a',state:'#6b2f20',land:'#4d4a6b',halo:'#fbf5e4',haven:'#1d1a20'}
 // Screen pixels per degree from which each class of town appears.
 const steps=[7,17,34,70]
 const serif='Georgia,"Times New Roman",serif'
@@ -83,8 +85,8 @@ export function realmsMap(draw,folder,most){
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(async([data])=>{
       const own={
-        tints:data.tints,stages:data.stages,usual:data.usual,own:data.own,
-        places:data.places.map(([rank,lon,lat,en,de,kind,since=-Infinity])=>({rank,name:[en,de],kind,since,points:[lon,lat]}))
+        tints:data.tints,key:data.key,stages:data.stages,usual:data.usual,own:data.own,
+        places:data.places.map(([rank,lon,lat,en,de,kind,since=-Infinity,until=Infinity])=>({rank,name:[en,de],kind,since,until,points:[lon,lat]}))
       }
       sheet=data.stages?await open(data.usual):Object.assign(unfold(data),{file:'detail'})
       sheet.year=data.usual
@@ -137,7 +139,9 @@ export function realmsMap(draw,folder,most){
   function places(ctx,view,boxes=[]){
     if(!map)return
     const {size,place}=begin(ctx,view),{globe,w,h}=view,taken=boxes,german=Number(language==='de')
-    const last=!map.stages||sheet.year===map.usual?Infinity:view.years?.[1]??Infinity
+    const last=map.stages&&sheet.year===map.usual?Infinity:view.years?.[1]??Infinity
+    // The last borders stand for all years.
+    const from=view.years?.[0]??map.periods?.at(-1).last??-Infinity
     campaigns.places(ctx,view,taken)
     const spot=(p,edge)=>{
       place(vectors(p,globe),0,at)
@@ -150,14 +154,16 @@ export function realmsMap(draw,folder,most){
     function towns(low,high){
       ctx.textAlign='left'
       for(const p of map.places){
-        if(p.rank<low||p.rank>high||p.since>last||size<steps[p.rank]||named>=160||!spot(p,4))continue
+        if(p.rank<low||p.rank>high||p.since>last||p.until<from||size<steps[p.rank]||named>=160||!spot(p,4))continue
         const [x,y]=at,r=[3.8,3.2,2.6,2.2][p.rank],type=[13,12.5,12,11.5][p.rank]
         if(!free(taken,[x-r,y-r,x+r,y+r]))continue
         taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath()
         if(p.kind==='f')ctx.rect(x-r,y-r,2*r,2*r)
+        else if(p.kind==='p'){const d=r*1.5;ctx.moveTo(x,y-d);ctx.lineTo(x+d,y);ctx.lineTo(x,y+d);ctx.lineTo(x-d,y);ctx.closePath()}
+        else if(p.kind==='w'){ctx.moveTo(x-r,y-r);ctx.lineTo(x+r,y+r);ctx.moveTo(x+r,y-r);ctx.lineTo(x-r,y+r)}
         else ctx.arc(x,y,r,0,7)
-        ctx.fillStyle=p.rank?ink.halo:ink.state;ctx.fill()
+        ctx.fillStyle=p.kind==='p'?ink.haven:p.rank?ink.halo:ink.state;ctx.fill()
         ctx.strokeStyle=p.rank?ink.text:ink.halo;ctx.lineWidth=1.3;ctx.stroke()
         ctx.font=`${p.rank<2?700:500} ${type}px ${serif}`
         const name=p.name[german],wide=ctx.measureText(name).width
@@ -216,6 +222,12 @@ export function realmsMap(draw,folder,most){
       })
       list.append(...buttons)
       host.append(heading,list)
+      if(map.key){
+        const key=make('div','')
+        key.className='campaignKey'
+        key.append(...map.key.map(([tint,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',map.tints[tint]);return s}))
+        host.append(key)
+      }
     }
     campaigns.controls(host,api)
   }

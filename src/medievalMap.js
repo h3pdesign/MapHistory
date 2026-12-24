@@ -148,7 +148,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
     ctx.font=`600 ${letters}px ${serif}`
     spacing(ctx,letters*.14)
     for(const r of map.realms){
-      if(!r.en)continue
+      if(!r.en||view.together&&taken.named?.has(t(r.en,r.de)))continue
       vector(...r.at,globe,spot,0);place(spot,0,at)
       const [x,y,z]=at,room=r.reach*size
       if(z<.1||x<0||x>w||y<0||y>h)continue
@@ -159,6 +159,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
         const top=y-tall/2-shift*room,box=[x-wide/2,top,x+wide/2,top+tall]
         if(!free(taken,box))continue
         taken.push(box)
+        if(view.together)(taken.named??=new Set()).add(t(r.en,r.de))
         words.forEach((word,i)=>write(ctx,word,x,top+(i+.5)*letters*1.15,ink.realm,ink.halo,2.5))
         break
       }
