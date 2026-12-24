@@ -9,11 +9,11 @@ const ink={border:'#5d4034',edge:'#7a2417',road:'#7a4a12',minor:'#94703f',sea:'#
 // Screen pixels per degree from which each class of town appears.
 const steps=[4,12,26]
 const serif='Georgia,"Times New Roman",serif'
-// The four khanates, shown while the visible years reach beyond the period.
+// The four khanates, shown while the visible years cover the whole period.
 const usual=1294
 export function stageOf(stages,years){
   const last=years?.[1]
-  if(last===undefined||last<stages[0][0]||last>1400)return stages.find(s=>s[0]===usual)
+  if(last===undefined||last<stages[0][0]||last>1400||years[0]<=stages[0][0]&&last>=stages.at(-1)[0])return stages.find(s=>s[0]===usual)
   return stages.findLast(s=>s[0]<=last)
 }
 export function mongolMap(draw){
@@ -163,9 +163,8 @@ export function mongolMap(draw){
     ctx.restore()
   }
   function caption(year){
-    if(note.year===year)return
-    note.year=year
-    note.textContent=language==='de'?`Grenzen um ${year}. Sie folgen dem letzten sichtbaren Jahr.`:`Borders around ${year}. They follow the last visible year.`
+    const text=language==='de'?`Grenzen um ${year}. Wähle einen kürzeren Zeitraum, dann folgen sie dem letzten sichtbaren Jahr.`:`Borders around ${year}. Choose a shorter period and they follow its last year.`
+    if(note.textContent!==text)note.textContent=text
   }
   function controls(host,api){
     campaigns.controls(host,api)

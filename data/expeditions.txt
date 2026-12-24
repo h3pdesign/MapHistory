@@ -1223,3 +1223,88 @@ battuta-steppe|1332|1332–1333|land|Ibn Battuta|Through the Golden Horde to Ind
 66.9 36.76
 69 35.4 Hindu Kush~Hindukusch|1333|Snow, rockfalls and robbers threaten the caravan in the passes.|Schnee, Steinschlag und Räuber bedrohen die Karawane auf den Pässen.
 71.47 30.2 Multan|1333|He reaches India, where the sultan of Delhi is known to reward foreign scholars.|Er erreicht Indien, wo der Sultan von Delhi fremde Gelehrte bekanntlich reich belohnt.
+
+cortes|1519|1519–1521|land|Hernán Cortés · Malintzin · Tlaxcalan allies|From the Gulf coast to Tenochtitlan|Von der Golfküste nach Tenochtitlan|https://www.worldhistory.org/Hernan_Cortes/
+-92.65 18.53 Potonchan|1519-03|The Spanish fleet from Cuba lands on the coast of Tabasco. Among the women given to Cortés is Malintzin, who becomes his interpreter.|Die spanische Flotte aus Kuba landet an der Küste Tabascos. Unter den Frauen, die Cortés erhält, ist Malintzin, seine spätere Dolmetscherin.
+-96.38 19.67 Villa Rica, Veracruz|1519|Cortés founds a garrison on the coast and turns inland.|Cortés gründet einen Stützpunkt an der Küste und wendet sich ins Landesinnere.
+-96.404 19.447 Cempoala|1519-08|The Totonacs of this city support the march, which leaves on 16 August.|Die Totonaken der Stadt unterstützen den Marsch, der am 16. August beginnt.
+-96.92 19.53
+-97.24 19.5
+-97.72 19.84 Zautla|1519-08|The column crosses the mountains and a dry, cold plain. The exact path is uncertain.|Der Zug überquert das Gebirge und eine trockene, kalte Ebene. Der genaue Weg ist unsicher.
+-97.82 19.62
+-98.236 19.33 Tlaxcala|1519-09|After weeks of fighting the Tlaxcalans become allies against the Aztecs.|Nach wochenlangen Kämpfen werden die Tlaxcalteken Verbündete gegen die Azteken.
+-98.302 19.057 Cholula|1519-10|Spaniards and Tlaxcalans kill many people in the sacred city.|Spanier und Tlaxcalteken töten viele Menschen in der heiligen Stadt.
+-98.65 19.087
+-98.897 19.264
+-99.103 19.345
+-99.1325 19.4335 Tenochtitlan|1519-11-08|Moctezuma receives the strangers in his capital. Days later he is their hostage.|Moctezuma empfängt die Fremden in seiner Hauptstadt. Wenige Tage später ist er ihre Geisel.
+-99.188 19.459
+-99.17 19.68
+-98.75 19.7 Otumba|1520-07-07|Driven from the city on 30 June, the survivors break through a large Aztec army.|Nach der Flucht aus der Stadt am 30. Juni durchbrechen die Überlebenden ein großes Heer der Azteken.
+-98.24 19.335
+-98.882 19.509 Texcoco|1520-12-31|With new allies Cortés takes the city and prepares ships for the lake.|Mit neuen Verbündeten nimmt Cortés die Stadt ein und rüstet Schiffe für den See.
+-99.132 19.433 Tenochtitlan|1521-08-13|After a siege by land and water Cuauhtemoc is captured and the city falls.|Nach einer Belagerung zu Land und Wasser wird Cuauhtemoc gefangen genommen, die Stadt fällt.
+
+pizarro|1530|1530–1533|land|Francisco Pizarro · Diego de Almagro · Hernando de Soto|From Panama to Cusco|Von Panama nach Cusco|https://www.worldhistory.org/timeline/Francisco_Pizarro/
+-79.53 8.95 Panama|1530-12|Pizarro leaves on his third voyage to the south.|Pizarro bricht zu seiner dritten Fahrt nach Süden auf.
+-80.1 0 Coaque|1531-02|The force waits on the coast of present-day Ecuador for more men.|Die Truppe wartet an der Küste des heutigen Ecuador auf Verstärkung.
+-80.492 -3.601 Tumbes|1532-02|The Inca town has suffered in the civil war between Huáscar and Atahualpa.|Die Inkastadt hat im Bürgerkrieg zwischen Huáscar und Atahualpa gelitten.
+-80.69 -4.9
+-79.84 -6.0
+-78.516 -7.157 Cajamarca|1532-11-16|Atahualpa is captured in the square. He pays a ransom and is executed on 26 July 1533.|Atahualpa wird auf dem Platz gefangen. Er zahlt ein Lösegeld und wird am 26. Juli 1533 hingerichtet.
+-78.05 -7.816
+-76.816 -9.875
+-76.281 -10.921
+-75.484 -11.796 Jauja|1533|The Spaniards follow the great Inca road south. People who resent Inca rule help them.|Die Spanier folgen der großen Inkastraße nach Süden. Gegner der Inkaherrschaft helfen ihnen.
+-73.954 -13.653
+-72.88 -13.63
+-71.978 -13.517 Cusco|1533-11-15|Pizarro enters the capital. Manco Inca is crowned under Spanish control.|Pizarro zieht in die Hauptstadt ein. Manco Inca wird unter spanischer Kontrolle gekrönt.
+
+colaeus|-638|c. 638 BCE|sea|Colaeus|Samian traders reach Tartessos|Händler aus Samos erreichen Tartessos|https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/4G*.html
+26.94 37.68 Samos||Herodotus tells of a Samian ship bound for Egypt under Colaeus. The year is derived from the settlement of Cyrene and is approximate.|Herodot erzählt von einem Schiff aus Samos, das unter Kolaios nach Ägypten will. Das Jahr ist aus der Besiedlung Kyrenes erschlossen und ungefähr.
+26.6 36.9
+27.1 35.5
+26.6 34.7
+23.2 32.6 Platea · Gulf of Bomba~Platea · Golf von Bomba||Winds drive the ship to the island off Libya. The Samians leave food for a year with Corobius, who waits there for settlers from Thera.|Winde treiben das Schiff zur Insel vor Libyen. Die Samier lassen Korobios, der dort auf Siedler aus Thera wartet, Vorräte für ein Jahr zurück.
+20 33.8
+11.6 37.4
+7 37.6
+0 36.7
+-5.5 35.97 Pillars of Heracles~Säulen des Herakles||An east wind is said to carry them on through the strait. The course between Libya and Spain is conjectural.|Ostwind soll sie weiter durch die Meerenge getragen haben. Der Kurs zwischen Libyen und Spanien ist hypothetisch.
+-6.6 36.4
+-6.9 37.1 Tartessos · Huelva?||The Samians trade with great profit. From a tenth of it, six talents, they give a bronze vessel to the temple of Hera on Samos. The site of Tartessos is uncertain.|Die Samier machen großen Gewinn. Von einem Zehntel davon, sechs Talenten, stiften sie dem Heratempel auf Samos ein Bronzegefäß. Die Lage von Tartessos ist unsicher.
+
+necho|-600|c. 600 BCE|sea|Phoenician crews · Necho II|The voyage around Africa|Die Fahrt um Afrika|https://www.livius.org/sources/content/herodotus/herodotus-on-the-first-circumnavigation-of-africa/
+32.6 29.8 Red Sea · Gulf of Suez~Rotes Meer · Golf von Sues||Herodotus reports that King Necho II sends Phoenicians to sail around Africa. The account is debated and the whole course is conjectural.|Herodot berichtet, dass König Necho II. Phönizier um Afrika segeln lässt. Der Bericht ist umstritten und der gesamte Kurs hypothetisch.
+34.2 27
+37.8 21
+41 15.5
+43.2 12.5
+51.7 12.2
+50 7
+44 0
+40.7 -7
+41.3 -15 East Africa~Ostafrika||The crews land each autumn, sow grain and wait for the harvest before sailing on. This stop is only an example.|Die Mannschaften gehen jeden Herbst an Land, säen Getreide und warten die Ernte ab, bevor sie weitersegeln. Dieser Halt ist nur ein Beispiel.
+36.5 -22
+33.5 -28
+27 -34.4
+20 -35.2 Southern Africa~Südliches Afrika||The sailors say that the sun stood on their right as they sailed west. Herodotus does not believe it, yet it fits the southern hemisphere.|Die Seeleute erzählen, auf der Fahrt nach Westen habe die Sonne zu ihrer Rechten gestanden. Herodot glaubt es nicht, doch auf der Südhalbkugel trifft es zu.
+17.3 -32
+12.5 -20
+11.2 -8
+8.2 0
+5 3.5
+-7.8 3.7
+-14 8.5
+-18 14.8
+-17.4 21
+-13.5 28.2
+-9.9 32
+-6.6 35.6
+-5.5 35.97 Pillars of Heracles~Säulen des Herakles||In the third year they pass the strait into the Mediterranean.|Im dritten Jahr fahren sie durch die Meerenge ins Mittelmeer.
+0 36.6
+8 37.6
+11.6 37.4
+14.5 34.6
+22 33.4
+30.4 31.6 Nile Delta~Nildelta||The ships return to Egypt after about three years.|Nach etwa drei Jahren kehren die Schiffe nach Ägypten zurück.

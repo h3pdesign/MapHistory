@@ -1,0 +1,162 @@
+Montenotte 8.33 44.42 Montenotte
+Millesimo 8.2 44.36 Millesimo
+DegoLiguria 8.31 44.45 Dego
+MondoviTown 7.82 44.39 Mondovì
+LodiTown 9.51 45.32 Lodi
+Borghetto 10.72 45.35 Borghetto on the Mincio~Borghetto am Mincio
+Altenkirchen 7.64 50.69 Altenkirchen
+EttlingenTown 8.4 48.94 Ettlingen
+LonatoTown 10.48 45.46 Lonato
+Castiglione 10.49 45.39 Castiglione delle Stiviere
+NeresheimTown 10.33 48.75 Neresheim
+AmbergTown 11.86 49.44 Amberg
+WurzburgField 9.98 49.82 Würzburg
+RoveretoTown 11.04 45.89 Rovereto
+BassanoTown 11.73 45.77 Bassano
+BiberachTown 9.79 48.1 Biberach
+Schliengen 7.58 47.76 Schliengen
+CaldieroTown 11.18 45.42 Caldiero
+ArcoleTown 11.28 45.36 Arcole
+RivoliField 10.81 45.57 Rivoli Veronese
+MantuaFort 10.8 45.16 Mantua
+Campoformido 13.16 46.02 Campo Formio
+JaffaOld 34.75 32.05 Jaffa
+AcreOld 35.07 32.92 Acre~Akkon
+MountTabor 35.3 32.63 Mount Tabor~Berg Tabor
+Magnano 10.95 45.33 Magnano
+CassanoAdda 9.52 45.53 Cassano d’Adda
+ZurichHills 8.58 47.39 Zürich
+TrebbiaRiver 9.59 45.0 Trebbia · Piacenza
+AboukirLand 30.06 31.31 Aboukir~Abukir
+NoviLigure 8.79 44.76 Novi Ligure
+LimmatDietikon 8.4 47.41 Limmat at Dietikon~Limmat bei Dietikon
+Heliopolis1800 31.31 30.13 Heliopolis
+GenoaSiege 8.93 44.41 Genoa~Genua
+GreatStBernard 7.17 45.87 Great St Bernard Pass~Großer St. Bernhard
+Montebello1800 9.1 45.0 Casteggio and Montebello~Casteggio und Montebello
+MarengoField 8.68 44.89 Marengo
+HohenlindenTown 11.99 48.16 Hohenlinden
+LunevilleTown 6.49 48.59 Lunéville
+AlexandriaCanope 29.98 31.24 Canopus · Alexandria~Kanopus · Alexandria
+CopenhagenRoads 12.62 55.7 Copenhagen Roads~Reede von Kopenhagen
+AmiensTown 2.3 49.89 Amiens
+NotreDame1804 2.35 48.853 Notre-Dame · Paris
+Finisterre1805 -11.5 43.5 Off Cape Finisterre~Vor Kap Finisterre
+WertingenTown 10.68 48.56 Wertingen
+Elchingen 10.09 48.45 Elchingen
+UlmSurrender 9.99 48.41 Ulm
+AmstettenTown 14.87 48.12 Amstetten
+Durnstein 15.52 48.4 Dürnstein
+Schongrabern 16.07 48.6 Hollabrunn and Schöngrabern~Hollabrunn und Schöngrabern
+Pressburg1805 17.11 48.14 Pressburg · now Bratislava~Pressburg · heute Bratislava
+SchleizTown 11.81 50.58 Schleiz
+SaalfeldTown 11.37 50.65 Saalfeld
+AuerstedtField 11.65 51.09 Auerstedt and Hassenhausen~Auerstedt und Hassenhausen
+HalleSaale 11.97 51.48 Halle
+PrenzlauTown 13.86 53.32 Prenzlau
+LubeckTown 10.69 53.87 Lübeck
+MagdeburgFort 11.64 52.13 Magdeburg
+Berlin1806 13.38 52.516 Berlin
+PultuskTown 21.09 52.71 Pułtusk
+Mohrungen 19.93 53.91 Mohrungen · now Morąg~Mohrungen · heute Morąg
+EylauField 20.64 54.39 Preussisch Eylau · now Bagrationovsk~Preußisch Eylau · heute Bagrationowsk
+DanzigSiege 18.65 54.35 Danzig · now Gdańsk~Danzig · heute Gdańsk
+Heilsberg 20.58 54.13 Heilsberg · now Lidzbark~Heilsberg · heute Lidzbark
+FriedlandField 21.02 54.44 Friedland · now Pravdinsk~Friedland · heute Prawdinsk
+TilsitNeman 21.89 55.09 Tilsit · now Sovetsk~Tilsit · heute Sowetsk
+Lisbon1807 -9.14 38.71 Lisbon~Lissabon
+ZaragozaFirst -0.88 41.65 Zaragoza~Saragossa
+MedinaRioseco -5.04 41.88 Medina de Rioseco
+BailenField -3.77 38.1 Bailén
+Rolica -9.18 39.31 Roliça
+Vimeiro -9.32 39.18 Vimeiro
+Espinosa -3.55 43.08 Espinosa de los Monteros
+Gamonal -3.67 42.35 Gamonal · Burgos
+TudelaTown -1.61 42.06 Tudela
+Somosierra -3.58 41.13 Somosierra Pass~Somosierra-Pass
+SahagunTown -5.03 42.37 Sahagún
+UclesTown -2.86 39.98 Uclés
+CorunnaField -8.42 43.34 Corunna~La Coruña
+ZaragozaSecond -0.87 41.65 Zaragoza~Saragossa
+VallsTown 1.25 41.29 Valls
+MedellinTown -5.96 38.96 Medellín
+PortoDouro -8.61 41.14 Oporto~Porto
+AlcanizTown -0.13 41.05 Alcañiz
+TalaveraField -4.83 39.97 Talavera de la Reina
+Almonacid -3.86 39.72 Almonacid de Toledo
+TamamesTown -6.11 40.66 Tamames
+OcanaTown -3.5 39.96 Ocaña
+GironaFort 2.82 41.99 Girona
+SacileTown 12.5 45.95 Sacile
+TeugnHausen 12.01 48.88 Teugn and Hausen~Teugn und Hausen
+AbensbergTown 11.85 48.81 Abensberg
+LandshutTown 12.15 48.54 Landshut
+Eggmuhl 12.18 48.84 Eggmühl
+RegensburgTown 12.1 49.01 Regensburg
+EbelsbergTown 14.33 48.25 Ebelsberg · Linz
+PiaveRiver 12.32 45.83 Piave
+AspernField 16.5 48.21 Aspern and Essling~Aspern und Eßling
+RaabTown 17.65 47.68 Raab · now Győr~Raab · heute Győr
+WagramField 16.56 48.3 Deutsch-Wagram
+ZnaimTown 16.05 48.85 Znaim · now Znojmo~Znaim · heute Znojmo
+Schonbrunn1809 16.31 48.185 Schönbrunn · Vienna~Schönbrunn · Wien
+CiudadRodrigo1810 -6.53 40.6 Ciudad Rodrigo
+CoaBridge -6.95 40.73 Côa bridge · Almeida~Côa-Brücke · Almeida
+Bussaco -8.34 40.34 Buçaco ridge~Höhenzug von Buçaco
+TorresVedras -9.26 39.09 Torres Vedras
+Barrosa -6.18 36.37 Barrosa
+FuentesOnoro -6.81 40.59 Fuentes de Oñoro
+AlbueraField -6.82 38.71 La Albuera
+TarragonaFort 1.25 41.12 Tarragona
+SaguntoField -0.28 39.68 Sagunto
+CiudadRodrigo1812 -6.54 40.6 Ciudad Rodrigo
+BadajozFort -6.97 38.88 Badajoz
+ArapilesField -5.63 40.89 Los Arapiles · Salamanca
+NiemenKaunas 23.93 54.87 Niemen · near Kaunas~Memel bei Kaunas
+MogilevField 30.27 53.76 Saltanovka · Mogilev~Saltanowka · Mogiljow
+Ostrovno 29.88 55.14 Ostrovno · Vitebsk~Ostrowno · Witebsk
+PolotskTown 28.79 55.49 Polotsk~Polozk
+SmolenskCity 32.05 54.78 Smolensk
+Valutino 32.2 54.82 Valutino~Walutina Gora
+Shevardino 35.79 55.5 Shevardino~Schewardino
+Tarutino 36.94 55.16 Tarutino
+Maloyaroslavets 36.46 55.01 Maloyaroslavets~Malojaroslawez
+VyazmaTown 34.3 55.21 Vyazma~Wjasma
+KrasnyTown 31.43 54.56 Krasny~Krasnoi
+BerezinaRiver 28.35 54.33 Studienka · Berezina~Studjanka · Beresina
+Tauroggen 22.29 55.25 Tauroggen · now Tauragė~Tauroggen · heute Tauragė
+MockernTown 11.95 52.14 Möckern · Magdeburg
+LutzenField 12.18 51.23 Großgörschen · Lützen
+BautzenField 14.52 51.17 Bautzen
+VitoriaField -2.73 42.85 Vitoria
+Sorauren -1.61 42.87 Sorauren · Pamplona
+SanSebastianFort -1.98 43.32 San Sebastián
+Grossbeeren 13.31 52.35 Großbeeren
+KatzbachRiver 16.1 51.13 Katzbach · near Liegnitz~Katzbach bei Liegnitz
+DresdenField 13.74 51.03 Dresden
+KulmBohemia 13.94 50.7 Kulm · now Chlumec~Kulm · heute Chlumec
+DennewitzField 13.0 51.96 Dennewitz
+Wartenburg 12.78 51.81 Wartenburg on the Elbe~Wartenburg an der Elbe
+Liebertwolkwitz 12.46 51.28 Liebertwolkwitz
+HanauField 8.95 50.13 Hanau
+Nivelle -1.55 43.31 Nivelle
+BrienneTown 4.53 48.39 Brienne-le-Château
+LaRothiere 4.55 48.35 La Rothière
+Champaubert 3.78 48.88 Champaubert
+Montmirail 3.5 48.87 Montmirail
+ChateauThierry 3.4 49.03 Château-Thierry
+Vauchamps 3.62 48.88 Vauchamps
+MontereauTown 2.95 48.39 Montereau
+OrthezTown -0.77 43.49 Orthez
+CraonneRidge 3.75 49.44 Craonne
+LaonHill 3.62 49.56 Laon
+ReimsTown 4.03 49.25 Reims
+ArcisAube 4.14 48.54 Arcis-sur-Aube
+FereChampenoise 3.99 48.75 Fère-Champenoise
+MontmartreHill 2.343 48.887 Montmartre · Paris
+FontainebleauPalace 2.7 48.402 Fontainebleau
+ToulouseField 1.46 43.61 Toulouse
+TolentinoField 13.33 43.22 Tolentino
+LignyField 4.57 50.51 Ligny
+QuatreBras 4.45 50.57 Quatre-Bras
+WavreTown 4.61 50.72 Wavre
