@@ -7,7 +7,7 @@ const tabs=[
   ['start',House,['Start','Start'],['Start page','Startseite']],
   ['history',History,['History','Geschichte'],['History of the World','Weltgeschichte']],
   ['expeditions',Compass,['Expeditions','Expeditionen'],['Discovering the World','Discovering the World']],
-  ['battles',Swords,['Battles','Schlachten'],['Napoleonic Battles','Napoleonische Schlachten']],
+  ['battles',Swords,['Battles','Schlachten'],['Battles, phase by phase','Schlachten, Phase für Phase']],
   ['maps',Mountain,['Maps','Karten'],['Regional maps in 3D','Regionale Karten in 3D']],
   ['research',Microscope,['Research','Forschung'],['Site map and research questions','Fundkarte und Forschungsfragen']]
 ]

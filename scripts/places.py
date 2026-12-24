@@ -93,6 +93,7 @@ def inventory():
         for r in data(m)['places']: add(m,r[1],r[2],r[3:5],None if m!='hundred' else 1337,r[7],other=r[5])
     for r in data('crusades')['places']: add('crusades',r[1],r[2],r[3:5],r[8] if len(r)>8 else 1095,r[7],other=r[5])
     for r in data('hittites')['places']: add('hittites',r[1],r[2],r[3:5],None,'M' if r[3] in('Karabel','Sirkeli','Fraktin','İvriz','Kızıldağ','Gavurkale') else 't' if r[3] in('Yazılıkaya','Eflatun Pınar','Yalburt') else '')
+    for r in data('peloponnesian')['places']: add('peloponnesian',r[1],r[2],r[3:5],-404)
     for r in data('caliphates')['places']: add('caliphates',r[1],r[2],r[3:5],r[5] or 700)
     for m in('civilwar','revolution'):
         for r in data(m)['places']: add(m,r[1],r[2],[r[3]],year[m],r[4])
@@ -131,7 +132,7 @@ NAMED={'Heuneburg':'H','Oppidum of Manching':'d','Walhalla':'M','Hermann Monumen
     'Iwami silver mine':'q','Sado gold mine':'q','Hashima coal mine':'q','Ashio copper mine':'q','Tomioka silk mill':'i','Fukushima Daiichi nuclear plant':'i','Kansai airport':'i','Dejima':'P','Choryang Waegwan, Japanese house in Busan':'P','Goryōkaku fort':'F','Ōno fort':'F',
     'Fort Taga':'F','Fort Akita':'F','Fort Isawa':'F','Fort Shiwa':'F','Shōka Sonjuku school in Hagi':'M','Ōyu stone circles':'s','Ōdai Yamamoto':'s','Sannai-Maruyama':'s','Yoshinogari':'s'}
 for p in PLACES: p['sort']='K' if 'concentration camp' in p['names'][0] else NAMED.get(p['names'][0]) or SORTS.get(p['map'],{}).get(p['kind'])
-ANCIENT={'hittites','rome','egypt','mesopotamia','persia','seleucids','phoenicia','migrations'}
+ANCIENT={'hittites','rome','egypt','mesopotamia','persia','seleucids','phoenicia','migrations','peloponnesian'}
 SITES=ANCIENT|{'aztec','inca','maya','china','india','gallia','byzantium','africa','iran'}
 # A later refounding does not date a town that the map shows earlier.
 BOUND=dict(rome=200,hittites=-700,egypt=600,mesopotamia=600,maya=1500,china=1500,india=1700,ottoman=1650,persia=-30,seleucids=-64,iran=1920,phoenicia=-146,byzantium=1450,migrations=500,gallia=1800,paris=1700,caliphates=1250,crusades=1500,africa=1880)
