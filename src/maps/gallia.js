@@ -1,6 +1,6 @@
 export default {
   id:'gallia',year:987,group:'medieval',label:['French history · France through the ages','Französische Geschichte · Frankreich im Wandel der Zeit'],
-  author:'Atlas de l’Ancien Régime · Cliopatria · Verdier et al.',credit:'Atlas Ancien Régime / Seshat / Verdier / MapHistory',source:'https://github.com/h3pdesign/MapHistory#french-history',
+  author:'Atlas de l’Ancien Régime · Cliopatria · Verdier et al.',credit:'Atlas Ancien Régime / Seshat / MapHistory',source:'https://github.com/h3pdesign/MapHistory#french-history',
   area:{id:'f',name:['French history','Französische Geschichte'],view:[2.6,46.7,8.5]},
   closeUps:[[-6,41,10.5,52.6,480]],
   span:[-600,2026],box:[-6,41,10.5,52.6],routes:'gallia',
