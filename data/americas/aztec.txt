@@ -1,0 +1,171 @@
+[sites]
+Tenochtitlan|Mexico City|-99.1325,19.4335|c|0
+Texcoco|Tetzcoco|-98.882,19.509|c|0
+Tlacopan|Tacuba|-99.188,19.459|c|0
+Tlatelolco|Market city|-99.1375,19.4510|c|1
+Tlaxcallan|Tlaxcala, independent|-98.236,19.330|c|0
+Cholollan|Cholula|-98.302,19.057|c|0
+Tzintzuntzan|Tarascan capital|-101.574,19.624|c|0
+Teotihuacan|c. 100 BCE–550 CE|-98.844,19.692|c|0
+Tollan|Tula, Toltec|-99.341,20.063|c|1
+Cempoala|Totonac|-96.404,19.447|c|1
+Xochicalco|c. 650–900|-99.297,18.804|c|1
+El Tajín|c. 600–1100|-97.378,20.448|c|1
+Monte Albán|Zapotec|-96.768,17.044|c|0
+Mitla|Mictlan|-96.359,16.927|c|1
+Cuauhnahuac|Cuernavaca|-99.234,18.921|c|1
+Huaxtepec|Oaxtepec|-98.970,18.905|c|2
+Tepecoacuilco||-99.466,18.298|c|2
+Tlachco|Taxco|-99.606,18.556|c|2
+Cihuatlan|Zihuatanejo|-101.550,17.640|c|1
+Quauhtitlan|Cuautitlán|-99.177,19.671|c|2
+Axocopan|Ajacuba|-99.120,20.090|c|2
+Atotonilco|Atotonilco de Tula|-99.218,20.003|c|2
+Hueypochtlan|Hueypoxtla|-99.075,19.956|c|3
+Atotonilco el Grande||-98.669,20.286|c|2
+Xilotepec|Jilotepec|-99.532,19.952|c|2
+Quahuacan|Cahuacán|-99.455,19.640|c|3
+Tolocan|Toluca|-99.657,19.292|c|1
+Ocuilan||-99.417,18.985|c|3
+Malinalco||-99.503,18.953|t|1
+Xocotitlan|Jocotitlán|-99.787,19.707|c|3
+Tlachquiauhco|Tlaxiaco|-97.679,17.269|c|1
+Coixtlahuaca||-97.318,17.719|c|1
+Coyolapan|Cuilápam|-96.783,16.994|c|2
+Huaxyacac|Oaxaca|-96.725,17.061|f|1
+Chalco||-98.897,19.264|c|1
+Tepeyacac|Tepeaca|-97.901,18.966|c|1
+Tlapan|Tlapa|-98.576,17.546|c|1
+Tlalcozauhtitlan|Tlalcozotitlán|-99.110,17.900|c|3
+Cuauhtochco|Huatusco|-96.560,18.823|f|2
+Cuetlaxtlan|Cotaxtla|-96.396,18.835|c|1
+Tlatlauhquitepec||-97.497,19.852|c|2
+Tochpan|Tuxpan|-97.404,20.957|h|1
+Tochtepec|Tuxtepec|-96.122,18.088|c|1
+Xoconochco|Soconusco|-92.640,15.200|c|1
+Xochimilco||-99.103,19.262|c|1
+Coyohuacan|Coyoacán|-99.162,19.350|c|2
+Itztapalapan|Iztapalapa|-99.092,19.358|c|1
+Huitzilopochco|Churubusco|-99.148,19.357|c|3
+Azcapotzalco|Tepanec capital|-99.185,19.484|c|1
+Culhuacan||-99.106,19.337|c|2
+Chapultepec|Springs|-99.182,19.421|t|2
+Tepeyac||-99.117,19.485|t|3
+Cuitlahuac|Tláhuac|-99.003,19.270|c|3
+Mixquic||-98.964,19.225|c|3
+Xaltocan||-99.047,19.715|c|2
+Tzompanco|Zumpango|-99.099,19.797|c|3
+Ecatepec||-99.052,19.601|c|3
+Tenayuca||-99.169,19.533|p|2
+Santa Cecilia Acatitlan||-99.174,19.553|p|3
+Huexotla||-98.873,19.476|c|2
+Coatlinchan||-98.873,19.448|c|3
+Texcotzingo|Royal gardens|-98.818,19.497|t|2
+Tepetlaoztoc||-98.820,19.573|c|3
+Acolman||-98.912,19.637|c|3
+Otompan|Otumba|-98.750,19.700|c|2
+Huexotzinco|Huejotzingo, independent|-98.405,19.160|c|1
+Tizatlan||-98.218,19.338|c|3
+Cacaxtla|c. 650–900|-98.340,19.244|c|2
+Cuicuilco|c. 800–50 BCE|-99.182,19.302|p|2
+Cerro de la Estrella|New Fire ceremony|-99.090,19.344|t|2
+Mount Tlaloc|Shrine|-98.713,19.412|t|2
+Tepoztlan|Tepozteco|-99.101,19.001|t|2
+Teopanzolco||-99.222,18.930|p|3
+Calixtlahuaca|Matlatzinco|-99.690,19.335|c|2
+Oztoman|Border fort|-100.010,18.270|f|2
+Quiahuiztlan|Totonac|-96.415,19.670|n|2
+Castillo de Teayo||-97.633,20.750|p|2
+Cuyuxquihui||-97.256,20.310|c|3
+Tututepec|Mixtec, independent|-97.600,16.117|c|1
+Tilantongo|Mixtec|-97.283,17.250|c|2
+Zaachila|Zapotec capital|-96.749,16.953|c|2
+Yagul||-96.450,16.958|c|2
+Guiengola|Zapotec fort|-95.323,16.386|f|2
+Tehuacan||-97.348,18.448|c|2
+Teotitlan|Teotitlán del Camino|-97.072,18.132|c|2
+Yohualichan||-97.503,20.062|t|3
+Cantona|c. 600–1000|-97.490,19.552|c|2
+Chalcatzingo|Olmec style, c. 700 BCE|-98.771,18.677|t|2
+Metztitlan|Independent|-98.763,20.594|c|2
+Pachuca|Green obsidian|-98.690,20.170|q|1
+Otumba quarry|Obsidian|-98.770,19.690|q|4
+Ucareo|Obsidian|-100.690,19.900|q|3
+Ihuatzio||-101.622,19.578|c|2
+Pátzcuaro||-101.609,19.514|c|2
+Tehuantepec||-95.241,16.324|c|2
+Xicalanco|Trading port|-91.870,18.620|h|1
+Coatzacoalcos||-94.420,18.140|h|2
+Potonchan||-92.640,18.530|h|2
+San Lorenzo|Olmec, c. 1200 BCE|-94.760,17.750|c|2
+Tres Zapotes|Olmec|-95.433,18.467|c|3
+[regions]
+Anahuac|Basin of Mexico|-98.95,19.62|1
+Tlaxcallan||-98.12,19.42|1
+Michoacán|Tarascan state|-102.0,19.15|0
+Totonacapan||-97.0,20.0|1
+Huasteca|Cuextlan|-98.35,21.35|0
+Mixtecapan|Mixteca|-97.55,17.55|1
+Zapotecapan||-96.35,17.25|1
+Matlatzinco||-99.85,19.15|1
+Tlalhuica||-99.05,18.75|1
+Yopitzinco|Independent|-99.15,16.98|1
+Anahuac Xicalanco||-93.1,18.05|1
+Lake Texcoco||-99.02,19.47|1
+Lake Xochimilco|Chinampas|-99.085,19.285|3
+Lake Chalco||-98.96,19.255|1
+Lake Xaltocan||-99.07,19.68|1
+Templo Mayor||-99.1314,19.4349|3
+Moctezuma's palace||-99.1311,19.4325|4
+Avenue of the Dead||-98.8455,19.688|4
+Citadel||-98.8468,19.6817|4
+[plans]
+-99.1315,19.4350|.0035|town
+-99.1375,19.4510|.0025|town
+-98.8455,19.690|.0105
+-98.8475,19.6815|.0055
+-99.341,20.063|.010|town
+-98.302,19.057|.006|town
+-99.169,19.533|.002|town
+-99.174,19.553|.002|town
+-99.297,18.804|.008
+-99.101,19.001|.002|town
+-99.503,18.953|.004|town
+-99.222,18.930|.003|town
+-99.690,19.335|.007|town
+-96.768,17.044|.009
+-96.359,16.927|.005|town
+-96.450,16.958|.005
+-97.378,20.446|.010
+-96.404,19.446|.007|town
+-98.340,19.245|.007|town
+-98.818,19.497|.006|town
+-98.873,19.476|.005|town
+-99.090,19.344|.002|town
+-98.218,19.338|.002|town
+-96.416,19.670|.004
+-97.633,20.750|.002|town
+-101.574,19.624|.005|town
+-99.182,19.302|.004|town
+-97.490,19.555|.020
+-95.323,16.386|.008
+-98.893,19.329|.003|town
+-101.622,19.578|.006|town
+-96.749,16.953|.003|town
+-97.503,20.062|.003|town
+-98.771,18.677|.005|town
+[causeways]
+-99.1375,19.4510 -99.127,19.468 -99.117,19.485
+-99.1330,19.4365 -99.155,19.441 -99.172,19.450 -99.188,19.459
+-99.1315,19.4325 -99.1325,19.410 -99.137,19.385 -99.148,19.357 -99.162,19.350
+-99.1370,19.385 -99.122,19.363 -99.106,19.360 -99.092,19.358
+-99.1375,19.4510 -99.1330,19.4365
+-99.003,19.291 -99.003,19.270 -99.003,19.250
+[dikes]
+-99.092,19.488 -99.078,19.455 -99.080,19.410 -99.090,19.362
+[shore]
+-99.178,19.425 -99.170,19.395 -99.160,19.365 -99.140,19.338 -99.128,19.310 -99.128,19.285 -99.112,19.268 -99.085,19.258 -99.050,19.247 -99.000,19.238 -98.955,19.232 -98.915,19.240 -98.902,19.262 -98.915,19.285 -98.945,19.300 -98.990,19.300 -99.040,19.298 -99.075,19.312 -99.098,19.330 -99.108,19.352 -99.085,19.366 -99.040,19.372 -98.985,19.385 -98.950,19.410 -98.925,19.440 -98.905,19.480 -98.905,19.525 -98.925,19.565 -98.955,19.590 -98.985,19.615 -98.985,19.650 -98.985,19.690 -99.005,19.735 -99.060,19.775 -99.110,19.790 -99.145,19.770 -99.140,19.735 -99.115,19.705 -99.095,19.670 -99.070,19.635 -99.045,19.605 -99.045,19.570 -99.070,19.535 -99.100,19.500 -99.130,19.482 -99.165,19.470
+[islands]
+-99.150,19.430 -99.148,19.418 -99.133,19.413 -99.119,19.419 -99.115,19.434 -99.119,19.447 -99.128,19.458 -99.142,19.459 -99.149,19.450
+-99.054,19.724 -99.040,19.724 -99.038,19.708 -99.052,19.706
+-99.010,19.276 -98.996,19.276 -98.996,19.264 -99.010,19.264
