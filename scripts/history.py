@@ -20,8 +20,9 @@ INDEX,NOTES = 2048,64
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
 # k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire, y Khmer Empire and Thailand,
 # o Korea, j Japan, t shoguns, w Great Wall of China, ñ crash of 1929 and Great Depression,
+# ä history of the USA.
 # ü Peloponnesian War.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñü'
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäü'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -276,6 +277,19 @@ held=realm('siam')
 for i,r in enumerate(events):
     if 'y' not in r[2] and r[3]!='x' and '9' not in r[2] and (siamese.search(r[9]+' '+r[11]) or r[0]>=50 and held(r[0],r[5],r[6])):
         events[i]=(*r[:2],r[2]+'y',*r[3:])
+# The United States: events of all themes within today's borders, see scripts/usa.py, and events elsewhere that name the country or its forces.
+american=re.compile(r"\bUnited States|\bAmericans?\b(?! Museum)|\bUSS?\b|\bU\.S\.")
+# Named only in passing.
+aside=re.compile('Necker|Constitution of Cádiz|Gournia|Edward VIII|Marshal Sarit|wartime bomb|Wartime bombs')
+union=json.loads((root/'public/usa/map.json').read_text())
+rings=[[(x/1000,y/1000) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))] for u in {u for r in union['rows'] if r[1]>=2026 for u in r[3]} for r in union['areas'][u]]
+frames=[(min(p[0] for p in r),min(p[1] for p in r),max(p[0] for p in r),max(p[1] for p in r)) for r in rings]
+def in_states(x,y):
+    # Harbours and capes may lie just outside the simplified coast.
+    return any(sum(w<=a<=e and s<=b<=n and inside(a,b,r) for r,(w,s,e,n) in zip(rings,frames))%2 for a,b in ((x,y),(x-.05,y),(x+.05,y),(x,y-.05),(x,y+.05)))
+for i,r in enumerate(events):
+    if 'ä' not in r[2] and r[3]!='x' and '9' not in r[2] and (in_states(r[5],r[6]) or 1776<=r[0] and american.search(r[9]+' '+r[11]) and not aside.search(r[9])):
+        events[i]=(*r[:2],r[2]+'ä',*r[3:])
 # The Great Depression: events of 1929 to 1939 anywhere that name the slump, its unemployed or the end of the gold standard.
 slump=re.compile(r"\b(?:economic|world|great) (?:crisis|depression)|\bthe depression|\bunemploy|gold standard|Jarrow March|Kanslergade|The Popular Front",re.I)
 for i,r in enumerate(events):
