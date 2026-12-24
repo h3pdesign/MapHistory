@@ -1,0 +1,156 @@
+BrStarCarr -0.423 54.2145 Star Carr
+BrCheddar -2.7655 51.282 Cheddar · Gough’s Cave
+BrCalanais -6.7451 58.1975 Calanais
+BrMustFarm -0.1773 52.5552 Must Farm
+BrStanwick -1.714 54.505 Stanwick
+BrBennachie -2.53 57.29 Bennachie (site uncertain)~Bennachie (Ort unsicher)
+BrInchtuthil -3.423 56.54 Inchtuthil
+BrPortchester -1.1139 50.8375 Portchester
+BrTraprain -2.672 55.9633 Traprain Law
+BrDegsastan -2.72 55.25 Dawston, Liddesdale (site uncertain)~Dawston, Liddesdale (Ort unsicher)
+BrChester -2.891 53.19 Chester
+BrSuttonHoo 1.338 52.089 Sutton Hoo
+BrHatfield -0.93 53.585 Hatfield Chase
+BrHeavenfield -2.1 55.025 Heavenfield
+BrOswestry -3.053 52.86 Oswestry
+BrWinwaed -1.43 53.82 Winwæd (near Leeds, uncertain)~Winwæd (bei Leeds, unsicher)
+BrWhitby -0.607 54.489 Whitby
+BrDunnichen -2.8 56.628 Dunnichen
+BrFarne -1.656 55.618 Inner Farne
+BrJarrow -1.472 54.9803 Jarrow
+BrDunadd -5.4786 56.086 Dunadd
+BrOffasDyke -3.089 52.348 Offa’s Dyke near Knighton~Offa’s Dyke bei Knighton
+BrWroughton -1.792 51.525 Wroughton
+BrForteviot -3.536 56.339 Forteviot
+BrEamont -2.74 54.648 Eamont Bridge
+BrCarham -2.323 55.64 Carham
+BrPitgaveny -3.285 57.668 Pitgaveny, Elgin
+BrLumphanan -2.699 57.128 Lumphanan
+BrDunfermline -3.4635 56.0699 Dunfermline
+BrEly 0.264 52.3986 Ely
+BrMynyddCarn -4.85 51.95 Mynydd Carn (site uncertain)~Mynydd Carn (Ort unsicher)
+BrAlnwick -1.706 55.418 Alnwick
+BrMelrose -2.7178 55.5991 Melrose
+BrStandard -1.437 54.375 Northallerton
+BrRenfrew -4.387 55.878 Renfrew
+BrLincoln -0.539 53.235 Lincoln
+BrLargs -4.869 55.783 Largs
+BrLewes -0.02 50.88 Lewes
+BrEvesham -1.947 52.106 Evesham
+BrPerth -3.431 56.395 Perth
+BrCilmeri -3.46 52.15 Cilmeri
+BrCaernarfon -4.2769 53.1393 Caernarfon
+BrRhuddlan -3.4647 53.289 Rhuddlan
+BrKinghorn -3.188 56.066 Kinghorn
+BrGeddington -0.685 52.438 Geddington
+BrBerwick -2.007 55.771 Berwick-upon-Tweed
+BrDunbar -2.516 55.99 Dunbar
+BrStirlingBridge -3.935 56.129 Stirling Bridge
+BrFalkirk -3.76 55.993 Falkirk
+BrSmithfield -0.101 51.519 London · Smithfield
+BrScone -3.438 56.423 Scone
+BrLoudoun -4.211 55.612 Loudoun Hill
+BrMyton -1.33 54.09 Myton-on-Swale
+BrArbroath -2.5826 56.562 Arbroath
+BrByland -1.16 54.23 Byland
+BrDupplin -3.54 56.365 Dupplin Moor
+BrHalidon -2.052 55.79 Halidon Hill
+BrNevillesCross -1.6 54.778 Neville’s Cross, Durham
+BrKilkenny -7.252 52.65 Kilkenny
+BrOtterburn -2.195 55.237 Otterburn
+BrGlyndyfrdwy -3.26 52.978 Glyndyfrdwy
+BrHomildon -2.053 55.557 Homildon Hill
+BrShrewsbury -2.72 52.753 Battlefield, Shrewsbury
+BrHarlaw -2.41 57.305 Harlaw
+BrStAndrews -2.794 56.341 St Andrews
+BrArkinholm -2.998 55.152 Arkinholm · Langholm
+BrWakefield -1.49 53.659 Sandal, Wakefield
+BrTowton -1.273 53.837 Towton
+BrKirkwall -2.96 58.981 Kirkwall
+BrBarnet -0.2 51.664 Barnet
+BrTewkesbury -2.161 51.985 Tewkesbury
+BrStoke -0.89 53.035 East Stoke
+BrSauchieburn -3.93 56.075 Sauchieburn
+BrFinlaggan -6.172 55.835 Finlaggan, Islay
+BrHolyrood -3.172 55.9527 Edinburgh · Holyrood
+BrFlodden -2.175 55.627 Flodden
+BrPontefract -1.304 53.695 Pontefract
+BrSolwayMoss -3.02 55.01 Solway Moss
+BrAncrum -2.613 55.538 Ancrum Moor
+BrMaryRose -1.104 50.766 The Solent, off Portsmouth~Solent vor Portsmouth
+BrPinkie -3.02 55.928 Pinkie, Musselburgh
+BrNorwich 1.297 52.63 Norwich
+BrStGiles -3.1909 55.9495 Edinburgh · St Giles’
+BrLeith -3.17 55.976 Leith
+BrKirkOField -3.187 55.9474 Edinburgh · Kirk o’ Field
+BrLangside -4.269 55.828 Langside, Glasgow
+BrPlymouth -4.142 50.365 Plymouth
+BrNorthBerwick -2.717 56.059 North Berwick
+BrKinsale -8.56 51.71 Kinsale
+BrDerry -7.322 54.996 Londonderry
+BrGreyfriars -3.1922 55.9468 Edinburgh · Greyfriars
+BrNewburn -1.743 54.983 Newburn
+BrMarstonMoor -1.264 53.966 Marston Moor
+BrTippermuir -3.54 56.388 Tippermuir
+BrInverlochy -5.082 56.833 Inverlochy
+BrNaseby -0.996 52.414 Naseby
+BrKilsyth -4.03 55.98 Kilsyth
+BrPhiliphaugh -2.877 55.538 Philiphaugh
+BrPreston -2.68 53.768 Preston
+BrDrogheda -6.348 53.715 Drogheda
+BrWorcester -2.22 52.18 Worcester
+BrRullionGreen -3.25 55.856 Rullion Green
+BrBothwell -4.058 55.795 Bothwell Bridge
+BrSedgemoor -2.927 51.114 Sedgemoor
+BrKilliecrankie -3.78 56.743 Killiecrankie
+BrGlencoe -5.099 56.683 Glencoe
+BrParliamentHouse -3.1905 55.949 Edinburgh · Parliament House
+BrSheriffmuir -3.9 56.199 Sheriffmuir
+BrGlenshiel -5.324 57.166 Glen Shiel
+BrFortAugustus -4.68 57.145 Fort Augustus
+BrGrassmarket -3.195 55.9476 Edinburgh · Grassmarket
+BrPrestonpans -2.968 55.958 Prestonpans
+BrFalkirkMuir -3.813 55.99 Falkirk Muir
+BrCulloden -4.095 57.478 Culloden
+BrNewTown -3.198 55.954 Edinburgh · New Town
+BrCromford -1.555 53.109 Cromford
+BrNewLanark -3.783 55.662 New Lanark
+BrKilmarnock -4.496 55.611 Kilmarnock
+BrBlaenavon -3.089 51.777 Blaenavon
+BrVinegarHill -6.553 52.502 Vinegar Hill, Enniscorthy
+BrPontcysyllte -3.0878 52.9705 Pontcysyllte
+BrNottingham -1.149 52.954 Nottingham
+BrHelensburgh -4.733 56.003 Helensburgh
+BrStrathnaver -4.242 58.345 Strathnaver · Rosal
+BrPeterloo -2.248 53.4775 Manchester · St Peter’s Field
+BrCarmarthen -4.306 51.856 Carmarthen
+BrMenai -4.163 53.2201 Menai Bridge
+BrBristol -2.597 51.453 Bristol
+BrTolpuddle -2.294 50.749 Tolpuddle
+BrNewport -2.997 51.585 Newport
+BrEfailwen -4.711 51.8958 Efailwen
+BrGeorgeStreet -3.1936 55.9541 Edinburgh · St Andrew’s Church
+BrRochdale -2.159 53.619 Rochdale
+BrBalmoral -3.23 57.041 Balmoral
+BrRoyalInfirmary -4.235 55.864 Glasgow Royal Infirmary
+BrTayBridge -2.988 56.438 Tay Bridge
+BrPortree -6.196 57.413 Portree, Skye
+BrForthBridge -3.388 56.0000 Forth Bridge
+BrBradford -1.753 53.794 Bradford
+BrQuintinshill -3.065 55.014 Quintinshill
+BrIolaire -6.338 58.188 Holm, Stornoway
+BrGeorgeSquare -4.25 55.8611 Glasgow · George Square
+BrScapaFlow -3.15 58.895 Scapa Flow
+BrStKilda -8.571 57.812 St Kilda
+BrInvergordon -4.168 57.688 Invergordon
+BrFortBelvedere -0.6121 51.4044 Fort Belvedere
+BrClydebank -4.405 55.9 Clydebank
+BrTilbury 0.363 51.45 Tilbury
+BrTrafford -2.37 53.454 Trafford General Hospital, Davyhulme
+BrSouthBank -0.116 51.505 London · South Bank
+BrAberfan -3.346 51.689 Aberfan
+BrAberdeen -2.094 57.145 Aberdeen
+BrOrgreave -1.372 53.376 Orgreave
+BrHillsborough -6.084 54.461 Hillsborough
+BrPiperAlpha 0.251 58.461 Piper Alpha platform, North Sea~Plattform Piper Alpha, Nordsee
+BrLockerbie -3.358 55.121 Lockerbie

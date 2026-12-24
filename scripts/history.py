@@ -13,8 +13,8 @@ INDEX,NOTES = 2048,64
 # Napoleonic wars, American War of Independence, First and Second World War,
 # Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
 # Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
-# Seven Years' War, Denmark. 6, 8 and 9 are free.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689'
+# Seven Years' War, Denmark, Britain and Scotland (small g). 6, 8 and 9 are free.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689g'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -132,6 +132,10 @@ for i,r in enumerate(events):
     # Danish history elsewhere, such as in Norway, Estonia or England.
     if r[0]>=500 and concerns(r,'Danish','Denmark','Danes','Cnut','Christian IV','Jutland','Greenland'):add+='6'
     if set(add)-set(r[2]):events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+add),*r[3:])
+# Britain and Ireland, without the coast of France. Regional files can add events elsewhere with g.
+for i,r in enumerate(events):
+    if -11<=r[5]<=2 and 49.8<=r[6]<=61.5 and not (r[6]<50.3 and r[5]>-.5 or r[5]>1.55 and r[6]<51.1) and 'g' not in r[2]:
+        events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'g'),*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
