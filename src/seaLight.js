@@ -4,8 +4,8 @@ import * as T from 'three'
 const rad=Math.PI/180
 const lerp=(a,b,k)=>a+(b-a)*k
 
-// Sun height in degrees, then the colours of the zenith, the horizon and the sun.
-const hours=[[-9,[.10,.13,.16],[.27,.31,.33],[.25,.27,.3]],[0,[.13,.21,.36],[.62,.34,.22],[1.7,.72,.3]],[7,[.19,.34,.57],[.74,.6,.47],[2.4,1.55,.9]],
+// Sun height in degrees, then the colours of the zenith, the horizon and the sun. Deep below the horizon it is the moon that shines.
+const hours=[[-16,[.03,.05,.095],[.075,.1,.145],[.4,.47,.58]],[-9,[.10,.13,.16],[.27,.31,.33],[.36,.39,.46]],[0,[.13,.21,.36],[.62,.34,.22],[1.7,.72,.3]],[7,[.19,.34,.57],[.74,.6,.47],[2.4,1.55,.9]],
   [25,[.13,.31,.6],[.66,.77,.86],[2.7,2.3,1.85]],[45,[.10,.28,.6],[.6,.74,.86],[2.9,2.65,2.3]]]
 
 /** Values between the keyframes [phase, ...numbers]. */
@@ -63,10 +63,10 @@ function noiseTile(){
   return texture
 }
 
-export function seaLight({wind,swell,sky}){
+export function seaLight({wind,swell,sky,moon}){
   const set=waves(swell),v3=()=>({value:new T.Vector3()})
   const u={
-    uTime:{value:0},uSun:v3(),uSunColour:v3(),uZenith:v3(),uHorizon:v3(),uCloud:{value:0},uHaze:{value:0},uSwell:{value:1},uFlash:{value:0},
+    uTime:{value:0},uSun:v3(),uSunColour:v3(),uZenith:v3(),uHorizon:v3(),uCloud:{value:0},uHaze:{value:0},uSwell:{value:1},uFlash:{value:0},uFlashAt:{value:new T.Vector3(0,0,1)},
     uWind:{value:new T.Vector2(-Math.sin(wind*rad),Math.cos(wind*rad))},uNoise:{value:noiseTile()},
     uWave:{value:set.map(w=>new T.Vector4(...w))},uEye:v3(),
     uShadow:{value:null},uShadowFrom:{value:new T.Matrix4()},uShadowOn:{value:0}
@@ -75,7 +75,7 @@ export function seaLight({wind,swell,sky}){
     const [height,bearing,cloud,size,haze]=keyed(sky,t),[zenith,horizon,sun]=keyed(hours,height)
     const grey=Math.max(0,(cloud-.45)/.55),light=.25+.75*Math.max(.35,Math.min(1,(height+12)/30))
     const dull=(colour,to)=>colour.map((c,i)=>lerp(c,to[i]*light,grey*.85))
-    const up=Math.max(height,4)*rad,a=bearing*rad
+    const night=moon&&height<-9&&keyed(moon,t),up=night?Math.max(night[0],4)*rad:Math.max(height,4)*rad,a=(night?night[1]:bearing)*rad
     u.uSun.value.set(Math.sin(a)*Math.cos(up),Math.sin(up),-Math.cos(a)*Math.cos(up))
     u.uSunColour.value.fromArray(sun).multiplyScalar(1-.8*grey)
     u.uZenith.value.fromArray(dull(zenith,[.25,.29,.33]))
@@ -83,14 +83,14 @@ export function seaLight({wind,swell,sky}){
     u.uCloud.value=cloud
     u.uHaze.value=haze
     u.uSwell.value=size
-    return {size,storm:grey}
+    return {size,storm:grey,dark:Math.max(0,Math.min(1,(-height-5)/8))}
   }
   return {uniforms:u,set,at,dispose:()=>u.uNoise.value.dispose()}
 }
 
 export const common=`
 uniform float uTime,uCloud,uHaze,uSwell,uFlash,uShadowOn;
-uniform vec3 uSun,uSunColour,uZenith,uHorizon,uEye;
+uniform vec3 uSun,uSunColour,uZenith,uHorizon,uEye,uFlashAt;
 uniform vec2 uWind;
 uniform sampler2D uNoise;
 uniform vec4 uWave[6];
@@ -100,6 +100,8 @@ vec3 skyColour(vec3 d){
   float clear=1.-.85*smoothstep(.45,1.,uCloud);
   return c+uSunColour*(pow(s,6.)*.07+pow(s,48.)*.16)*clear;
 }
+// Light of a burning or exploding ship, weaker with the distance.
+float flashAt(vec3 world){float d=length(world.xz-uFlashAt.xy)/uFlashAt.z;return uFlash/(1.+d*d);}
 vec3 inHaze(vec3 c,vec3 world){
   vec3 d=world-uEye;float far=length(d);
   float k=1.-exp(-pow(far*(.000035+.00013*uHaze)/(1.+uEye.y/700.),1.25));

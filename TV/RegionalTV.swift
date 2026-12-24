@@ -166,7 +166,7 @@ struct RegionalTV: View {
     var body: some View {
         Workspace(full:full) {
             VStack(alignment:.leading,spacing:14) {
-                Text(tr("Maps and terrain","Karten und Gelände")).font(.system(size:36,weight:.bold))
+                PageTitle(title:tr("Maps and terrain","Karten und Gelände"),tr:tr)
                 HStack(spacing:12) {
                     Button(tr("Map","Karte")) {tab=0}.buttonStyle(.tv(on:tab==0))
                     Button(tr("Sites","Fundorte")) {tab=1;model.showSites=true}.buttonStyle(.tv(on:tab==1))
@@ -205,7 +205,7 @@ struct RegionalTV: View {
             if input.step != 0 {model.step(input.step)}
             model.camera.advance(dt,input)
         }
-        .onAppear {if model.region==nil,let first=Region.all.first(where:{ $0.id==start }) ?? Region.all.first {model.open(first)}}
+        .onAppear {Music.shared.set(.start);if model.region==nil,let first=Region.all.first(where:{ $0.id==start }) ?? Region.all.first {model.open(first)}}
         .task(id:"\(model.region?.id ?? "")/\(model.sheet)") {
             guard let region=model.region else {return}
             image=nil

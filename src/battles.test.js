@@ -53,7 +53,7 @@ for(const {id} of battles.filter(b=>b.sea))test(id+' moves its ships without col
     now.forEach((p,i)=>{
       if(!p)return
       assert.ok(p.x>=0&&p.x<=1200&&p.y>=0&&p.y<=b.plan.height&&Number.isFinite(p.h),ships[i].name+' leaves the plan at '+t)
-      if(before?.[i]&&t<=12.02)assert.ok(Math.hypot(p.x-before[i].x,p.y-before[i].y)<20,ships[i].name+' jumps at '+t)
+      if(before?.[i]&&t<=(b.sea.gale??last+.18)-.18)assert.ok(Math.hypot(p.x-before[i].x,p.y-before[i].y)*metres<190,ships[i].name+' jumps at '+t)
       for(let j=0;j<i;j++)if(now[j])assert.ok(Math.hypot(p.x-now[j].x,p.y-now[j].y)*metres>13,ships[i].name+' on '+ships[j].name+' at '+t.toFixed(2))
     })
     before=now
@@ -68,6 +68,17 @@ test('Trafalgar adds up to the official returns',async()=>{
   const losses=line(0).map(s=>b.records[s.name][4])
   assert.deepEqual([0,1].map(k=>losses.reduce((n,l)=>n+l[k],0)),[449,1241])
   assert.equal(b.sea.ships.filter(s=>s.struck&&s.army).length,17)
+})
+
+test('the naval battles of the 1790s and Copenhagen add up to the returns in Clowes',async()=>{
+  const sums={nile:[218,677,11],copenhagen:[255,688,12],stvincent:[73,227,4],camperdown:[203,622,11]}
+  for(const [id,[killed,wounded,taken]] of Object.entries(sums)){
+    const {default:b}=await import(`./battles/${id}.js`)
+    const british=b.sea.ships.filter(s=>!s.army).map(s=>b.records[s.name][4]||[0,0])
+    assert.deepEqual([0,1].map(k=>british.reduce((n,l)=>n+l[k],0)),[killed,wounded],id)
+    const lost=b.sea.ships.filter(s=>s.army&&s.struck!==undefined).length
+    assert.ok(Math.abs(lost-taken)<=2,id+' '+lost)
+  }
 })
 
 test('links lead to their section',()=>{

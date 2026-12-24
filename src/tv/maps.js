@@ -1,0 +1,207 @@
+// Draws the maps of History of the World for the Apple TV app, with the same code as the website. The app gives a
+// view and gets a picture, see TV/MapEngine.swift. What render() of src/atlas.js draws below the events comes from here.
+import {describe,onChange,press,pressable,ring} from './browser.js'
+import {flush} from './canvas.js'
+import {geoDistance,geoNaturalEarth1Raw,geoOrthographic,geoProjection} from 'd3-geo'
+import {areaGroups,areas,groups,maps,related} from '../maps.js'
+import {language,setLanguage} from '../i18n.js'
+import {cities,plans,yearShown} from '../plans.js'
+import {aqueducts} from '../aqueducts.js'
+import {roads} from '../roads.js'
+import {periodMap} from '../periodMap.js'
+import {hasEmpire,withEmpire} from '../empireBorder.js'
+import {highlight,nearby,routeCard} from '../routeCard.js'
+import {spotAt,townAt,townCard} from '../townCard.js'
+import {begin,course,graticule,read} from '../vectorMap.js'
+
+const native=globalThis.native,make=(tag,text='',name='')=>Object.assign(document.createElement(tag),{textContent:text,className:name})
+const entries=Object.values(import.meta.glob('../maps/*.js',{eager:true,import:'default'}))
+const charts=Object.fromEntries(maps.map(m=>[m.id,m]))
+charts.period={load:async()=>periodMap}
+// Cities in 3D need WebGL, which the Apple TV has not.
+for(const city of cities)delete city.relief
+
+// What the app needs before the first map: regions, maps and how close the view may come. Written by scripts/tv-maps.mjs.
+export const info=()=>({
+  groups:areaGroups.map(({name,areas})=>({name,areas:areas.map(({id,name,view,years})=>{
+    const entry=entries.find(m=>m.area?.id===id)
+    return {id,name,view,years,map:entry?.load&&entry.id,box:entry?.box,span:entry?.span,related:related(id).map(({area,side})=>({id:area.id,side}))}
+  })})),
+  maps:Object.entries(groups).map(([id,name])=>({name,maps:maps.filter(m=>m.group===id).map(({id,label,credit})=>({id,label,credit}))})),
+  closeUps:entries.flatMap(m=>m.closeUps||[])
+})
+
+const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
+const draw=()=>native.redraw()
+const layers=new Map(),arriving={},ground=plans(draw),waters=aqueducts(draw),ways=roads(draw),grid=graticule()
+let frame={},scene,rivers,chosen=null,controlled=''
+
+function prepare(id){
+  return arriving[id]??=charts[id].load().then(async create=>{
+    const map=create(draw,{maps,prepare,release})
+    await map.load()
+    const layer=id!=='period'&&hasEmpire(charts[id])?withEmpire(map,draw,charts[id]):map
+    layers.set(id,layer)
+    return layer
+  }).catch(error=>{delete arriving[id];throw error})
+}
+function release(id){
+  if(id===frame.chart)return
+  delete arriving[id];layers.delete(id)
+}
+function layerOf(id){
+  if(!charts[id])return null
+  if(!layers.has(id))prepare(id).then(draw).catch(error=>console.error(error))
+  return layers.get(id)
+}
+
+// Rivers appear by rank while zooming in. A map with its own rivers leaves these out within its box.
+function streams(view,zoom,ink){
+  if(!rivers){
+    rivers=[]
+    read('earth/rivers').then(found=>{
+      const ranks=new Map()
+      for(const [rank,lines] of found){
+        if(!ranks.has(rank))ranks.set(rank,[])
+        for(const points of lines)ranks.get(rank).push(course(points))
+      }
+      rivers=[...ranks]
+      draw()
+    })
+  }
+  const most=2+2.6*Math.log2(zoom),{seen,line}=begin(ctx,view)
+  ctx.lineJoin=ctx.lineCap='round'
+  ctx.strokeStyle=ink
+  for(const [rank,courses] of rivers){
+    if(rank>most)break
+    ctx.beginPath()
+    for(const course of courses)if(seen(course))line(course,true)
+    ctx.globalAlpha=.85*Math.min(1,most-rank+.25)
+    ctx.lineWidth=Math.min(2.2,.55+.16*(most-rank))
+    ctx.stroke()
+  }
+  ctx.globalAlpha=1
+}
+function outside([west,south,east,north,from=0],{projection,globe,lon,lat,w,h}){
+  if(projection.scale()*Math.PI/180<from)return
+  if(globe&&geoDistance([(west+east)/2,(south+north)/2],[lon,lat])>1.4)return
+  ctx.beginPath()
+  ctx.rect(0,0,w,h)
+  ;[[west,south],[east,south],[east,north],[west,north]].map(p=>projection(p)).forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p))
+  ctx.closePath()
+  ctx.clip('evenodd')
+}
+
+// Draws one view. Lengths are in points of the web page, dpr is their size in pixels.
+export function picture(next){
+  if(next.lang!==language)setLanguage(next.lang)
+  // The app has not yet heard of the years that a button chose.
+  if(next.heard<asked)next.years=wanted
+  if(next.chart!==frame.chart){chosen=null;show(null)}
+  frame=next
+  const {w,h,dpr,globe,lon,lat,tilt,scale,alpha,noRoutes,noRoads,zoom,river,history}=frame,years=history?frame.years:null,layer=layerOf(frame.chart)
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
+  ctx.setTransform(dpr,0,0,dpr,0,0)
+  if(!layer){flush();return {credit:'',ready:false,canvas:canvas.canvas.id}}
+  const projection=globe?geoOrthographic().rotate([-lon,-lat]):geoProjection((a,b)=>{const [x,y]=geoNaturalEarth1Raw(a,b);return [x,y*Math.cos(tilt)]}).rotate([-lon,0]).center([0,lat])
+  projection.scale(scale).translate([w/2,h/2]).clipExtent([[0,0],[w,h]])
+  const theme=charts[frame.chart].id?charts[frame.chart]:null
+  const view=scene={projection,globe,lon,lat,tilt,turned:0,w,h,alpha,years,noRoutes,noRoads,theme,marks:[],towns:[],spots:[],moving:false}
+  if(history){view.city=ground.here(view);view.covers=ground.covers(view)}
+  if(zoom>1.8){
+    ctx.save()
+    if(theme?.rivers)outside(theme.rivers,view)
+    if(view.city)outside(view.city.box,view)
+    streams(view,zoom,river)
+    ctx.restore()
+  }
+  const {seen,line}=begin(ctx,view)
+  ctx.beginPath()
+  for(const piece of grid)if(seen(piece))line(piece,true)
+  ctx.lineWidth=.6;ctx.strokeStyle='#233c3c35';ctx.stroke()
+  ctx.lineJoin=ctx.lineCap='round'
+  let done=false
+  view.roads=(ctx,armies)=>{if(!done){done=true;ways.base(ctx,view,armies)}}
+  layer.base(ctx,view)
+  view.roads(ctx)
+  if(history){waters.base(ctx,view);ground.base(ctx,view)}
+  if(chosen&&!chosen.place)highlight(ctx,view,view.marks,chosen)
+  const boxes=frame.boxes.map(([a,b,c,d,text])=>Object.assign([a,b,c,d],{text}))
+  if(!history||!ground.places(ctx,view,boxes)||layer.ownNames)layer.places(ctx,view,boxes)
+  ways.places(ctx,view,boxes)
+  if(history)waters.places(ctx,view,boxes)
+  flush()
+  controls(layer)
+  return {credit:layer.credit?.()||theme?.credit||'',ready:true,canvas:canvas.canvas.id}
+}
+
+// The buttons and keys of the maps -----------------------------------------------------------------
+const panel=make('div'),card=make('div')
+panel.rooted=card.rooted=true
+let asked=0,wanted=null
+const say=message=>native.post(JSON.stringify(message))
+const api={
+  years:()=>asked>(frame.heard??0)?wanted:frame.years,
+  setYears(lo,hi){
+    const [first,last]=frame.extent
+    wanted=lo?[Math.max(lo,Math.min(hi,first)),Math.min(hi,Math.max(lo,last))]:[first,last]
+    say({years:lo?wanted:null,heard:++asked})
+    return wanted
+  },
+  camera:(lon,lat,zoom)=>say({camera:[lon,lat,zoom]}),
+  home:()=>say({home:true}),
+  showRoutes:()=>say({routes:true}),
+  showRoads:()=>say({roads:true})
+}
+function controls(layer){
+  const key=frame.chart+language
+  if(key===controlled)return
+  controlled=key
+  const chart=charts[frame.chart],own=make('div')
+  panel.replaceChildren()
+  layer.controls?.(own,api)
+  panel.append(own)
+  ways.controls(panel,api,chart)
+  if(chart.aqueducts!==false)waters.controls(panel,api,chart)
+  ground.controls(panel,api,chart)
+}
+// Opens the town or the routes in the middle of the last picture. Once more, it goes on to the next route there.
+export function pick(){
+  if(!scene)return false
+  const x=scene.w/2,y=scene.h/2,town=townAt(scene.towns,x,y,18)||spotAt(scene.spots,x,y,18)
+  const here=town?[town]:nearby(scene.marks,scene,x,y,20),at=here.findIndex(f=>f.about===chosen)
+  if(at>=0&&here.length>1)show(here,here[(at+1)%here.length])
+  else show(here.length?here:null)
+  return here.length>0
+}
+export function show(found,current=found?.[0]){
+  const before=chosen
+  chosen=current?.about||null
+  card.replaceChildren()
+  if(found){
+    const section=make('div'),{about,theme}=current
+    card.append(section)
+    if(found.length>1)card.append(make('div',language==='de'?'Auch hier':'Also here','atlasHeading'),...found.filter(f=>f!==current).map(other=>
+      Object.assign(make('button',other.about.names[Number(language==='de')]),{onclick:()=>show(found,other)})))
+    if(about.place)townCard(section,{about},plan=>{
+      show(null)
+      if(yearShown(plan,api.years())===null)api.setYears(...plan.span)
+      api.camera(...plan.view)
+    }).catch(error=>console.error(error))
+    else routeCard(section,{about,theme},{follow:id=>say({follow:id}),
+      region:theme?.area&&!areas.some(a=>a.id===theme.area.id&&a.id===frame.area)?id=>say({area:id}):null})
+  }
+  if(chosen!==before)draw()
+}
+let due=false,said=''
+onChange(()=>{
+  if(due)return
+  due=true
+  setTimeout(()=>{
+    due=false
+    pressable.clear()
+    const text=JSON.stringify({panel:describe(panel),card:card.childElementCount?{...describe(card),tone:card.children[0].style['--tone']}:null})
+    if(text!==said){said=text;flush();native.post(text)}
+  })
+})
+export {press,ring}
