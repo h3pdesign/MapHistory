@@ -137,6 +137,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Megalithic tombs of Ireland](https://doi.org/10.5281/zenodo.25284765), National Monuments Service | Megalithic sites in Ireland | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Dataset after the Atlas of Hillforts](https://doi.org/10.5281/zenodo.23649936) | Hillforts in Britain | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Historic England, with Ordnance Survey data © Crown copyright and database right 2026 | Battlefields, sites in Wessex, earthworks around Stonehenge, megalithic sites, remains of old roads | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) |
+| [Ship wrecks](https://emodnet.ec.europa.eu/geonetwork/emodnet/api/records/e965088b-a265-4517-84df-c49b156af8a7), EMODnet Human Activities, entries of the Oxford Roman Economy Project | 267 smaller ancient shipwrecks | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Riksantikvarieämbetet, [register of ancient remains](https://pub.raa.se/nedladdning/datauttag/lamningar_v1/) | Old roads in Sweden and their state | Public domain |
 | [David Rumsey Map Collection](https://www.davidrumsey.com/) | Battle plans, maps of Europe | Maps in the public domain, scans © Cartography Associates |
 | [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/) and [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) | Terrain and relief | See the credit below |
