@@ -1,4 +1,4 @@
-AguadaFenix -91.727 17.852 Aguada Fénix
+AguadaFenix -91.15 17.8 Aguada Fénix
 Azcapotzalco -99.185 19.484 Azcapotzalco
 Bonampak -91.065 16.704 Bonampak
 Cajamarca -78.516 -7.157 Cajamarca

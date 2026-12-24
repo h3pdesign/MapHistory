@@ -1,0 +1,171 @@
+# Towns, fortresses and nations on the map of the Seven Years' War, with their names of 1756.
+# Rank 0 to 2, kind (c capital, t town, f fortress, n lands of a Native nation), longitude, latitude, name
+0 c -0.128 51.507 London
+0 c 2.352 48.857 Paris
+0 c 13.400 52.518 Berlin
+0 c 16.373 48.208 Vienna~Wien
+0 c 30.314 59.940 St Petersburg~Sankt Petersburg
+0 c 18.071 59.325 Stockholm
+0 c -3.704 40.417 Madrid
+0 c -9.139 38.711 Lisbon~Lissabon
+0 c 13.738 51.051 Dresden
+0 c 9.735 52.372 Hanover~Hannover
+0 c 21.014 52.248 Warsaw~Warschau
+0 c 28.977 41.008 Constantinople~Konstantinopel
+0 c 12.570 55.680 Copenhagen~Kopenhagen
+0 c 4.312 52.080 The Hague~Den Haag
+1 c 4.352 50.847 Brussels~Brüssel
+1 c 11.576 48.137 Munich~München
+1 c 9.497 51.313 Kassel
+1 c 9.178 48.777 Stuttgart
+1 c 8.464 49.489 Mannheim
+1 c 12.483 41.895 Rome~Rom
+1 c 14.250 40.836 Naples~Neapel
+1 c 7.686 45.071 Turin
+1 c 12.336 45.434 Venice~Venedig
+1 c 11.256 43.769 Florence~Florenz
+1 c 10.527 52.264 Brunswick~Braunschweig
+1 f 14.421 50.087 Prague~Prag
+1 f 17.039 51.110 Breslau
+1 f 11.640 52.130 Magdeburg
+1 f 20.511 54.710 Königsberg
+1 f 18.653 54.348 Danzig
+1 f 14.560 53.428 Stettin
+1 t 12.374 51.340 Leipzig
+1 t 9.993 53.551 Hamburg
+1 t 8.682 50.111 Frankfurt
+1 t 4.900 52.373 Amsterdam
+1 t 37.618 55.752 Moscow~Moskau
+1 t 24.106 56.949 Riga
+1 t 19.040 47.500 Buda~Ofen
+1 t 17.107 48.144 Pressburg
+1 t -6.260 53.344 Dublin
+1 t -3.190 55.950 Edinburgh
+1 f 5.369 43.296 Marseille
+1 f 5.931 43.121 Toulon
+1 f -4.486 48.383 Brest
+1 f -5.353 36.140 Gibraltar
+1 t -6.288 36.530 Cádiz~Cadiz
+1 f 4.265 39.866 Port Mahon
+2 f 16.892 49.594 Olmütz
+2 f 16.488 50.840 Schweidnitz
+2 f 16.655 50.436 Glatz
+2 f 17.334 50.474 Neisse
+2 f 14.553 52.349 Frankfurt an der Oder
+2 f 14.650 52.588 Küstrin
+2 f 15.565 54.176 Kolberg
+2 f 16.091 51.663 Glogau
+2 f 13.187 52.536 Spandau
+2 t 14.988 51.153 Görlitz
+2 t 14.424 51.181 Bautzen
+2 f 12.996 51.560 Torgau
+2 f 12.646 51.867 Wittenberg
+2 f 13.941 50.962 Pirna
+2 t 15.833 50.210 Königgrätz
+2 t 16.608 49.195 Brünn
+2 t 12.371 50.080 Eger
+2 t 15.592 49.396 Iglau
+2 t 14.286 48.306 Linz
+2 t 11.030 50.978 Erfurt
+2 t 11.077 49.454 Nuremberg~Nürnberg
+2 t 9.932 49.794 Würzburg
+2 f 8.271 50.000 Mainz
+2 f 6.608 51.659 Wesel
+2 f 7.626 51.962 Münster
+2 t 6.957 50.938 Cologne~Köln
+2 t 6.776 51.226 Düsseldorf
+2 f 8.917 52.289 Minden
+2 f 9.357 52.104 Hameln
+2 t 9.935 51.533 Göttingen
+2 f 9.477 53.601 Stade
+2 f 8.673 50.584 Giessen~Gießen
+2 f 7.751 48.581 Strasbourg~Straßburg
+2 t 8.807 53.076 Bremen
+2 f 7.206 53.367 Emden
+2 f 13.088 54.315 Stralsund
+2 f 21.137 55.710 Memel
+2 t 20.811 54.644 Tapiau
+2 t 16.934 52.409 Posen
+2 t 18.598 53.011 Thorn
+2 f 2.377 51.035 Dunkirk~Dünkirchen
+2 f 0.107 49.490 Le Havre
+2 t -1.616 49.640 Cherbourg
+2 t -2.026 48.649 Saint-Malo
+2 f -1.151 46.160 La Rochelle
+2 f -0.962 45.943 Rochefort
+2 t -1.090 50.800 Portsmouth
+2 t -4.142 50.367 Plymouth
+2 f -6.906 40.726 Almeida
+2 f -6.532 40.597 Ciudad Rodrigo
+2 t -8.720 42.240 Vigo
+0 t -71.056 42.359 Boston
+0 t -74.014 40.703 New York
+0 t -75.145 39.953 Philadelphia
+0 c -71.208 46.813 Quebec
+0 f -73.554 45.508 Montreal
+1 f -59.985 45.892 Louisbourg
+1 f -63.575 44.649 Halifax
+1 t -73.756 42.653 Albany
+1 t -76.708 37.271 Williamsburg
+1 t -79.933 32.776 Charles Town
+1 f -80.012 40.442 Fort Duquesne
+1 f -83.046 42.331 Detroit
+1 t -90.063 29.958 New Orleans
+1 f -81.312 29.895 St. Augustine
+1 f -52.712 47.565 St. John’s
+2 f -73.388 43.842 Fort Carillon
+2 f -73.435 44.030 Fort Saint-Frédéric
+2 f -73.711 43.420 Fort William Henry
+2 f -73.585 43.268 Fort Edward
+2 f -76.507 43.462 Oswego
+2 f -76.479 44.233 Fort Frontenac
+2 f -79.064 43.262 Fort Niagara
+2 f -79.985 41.942 Fort Le Boeuf
+2 f -80.084 42.129 Fort Presque Isle
+2 f -79.587 39.815 Fort Necessity
+2 f -78.763 39.653 Fort Cumberland
+2 t -78.164 39.186 Winchester
+2 f -84.727 45.787 Michilimackinac
+2 f -89.914 37.967 Fort de Chartres
+2 f -64.291 45.864 Fort Beauséjour
+2 t -72.548 46.343 Trois-Rivières
+2 t -56.180 46.780 Saint-Pierre
+1 n -76.9 42.95 Haudenosaunee
+2 n -81.6 40.5 Lenape
+2 n -83.3 39.4 Shawnee
+2 n -84.4 35.5 Cherokee
+2 n -86.3 32.9 Muscogee (Creek)~Muskogee (Creek)
+2 n -89.0 34.4 Chickasaw
+2 n -89.3 32.6 Choctaw
+2 n -85.8 41.0 Miami
+2 n -71.0 45.8 Abenaki
+2 n -65.6 47.4 Mi’kmaq
+2 n -83.9 43.6 Odawa and Ojibwe~Odawa und Ojibwe
+0 c -82.350 23.140 Havana~Havanna
+1 t -76.793 17.971 Kingston
+1 c -99.133 19.433 Mexico City~Mexiko-Stadt
+1 t -61.067 14.603 Fort-Royal
+1 t -61.731 15.994 Basse-Terre
+1 t -72.340 18.543 Port-au-Prince
+1 t -72.204 19.758 Cap-Français
+2 t -59.617 13.097 Bridgetown
+2 t -61.845 17.121 St. John’s, Antigua
+2 t -61.750 12.052 Fort Royal, Grenada
+1 f -75.549 10.423 Cartagena
+0 f 88.345 22.565 Calcutta~Kalkutta
+0 f 80.287 13.080 Madras
+0 f 79.833 11.934 Pondicherry
+1 t 72.835 18.935 Bombay
+1 c 77.241 28.656 Delhi
+1 c 88.268 24.182 Murshidabad
+1 c 78.474 17.361 Hyderabad~Haidarabad
+2 c 79.329 12.916 Arcot
+2 f 78.697 10.828 Trichinopoly
+2 f 88.364 22.867 Chandannagar
+2 t 81.136 16.180 Masulipatam
+2 f 79.774 11.744 Fort St David
+2 t 85.137 25.611 Patna
+2 t 88.399 22.890 Chinsurah
+0 f 120.975 14.591 Manila
+1 f -16.505 16.025 Saint-Louis
+1 f -17.398 14.667 Gorée

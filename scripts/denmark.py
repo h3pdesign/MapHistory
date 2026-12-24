@@ -80,7 +80,7 @@ STATUSES = dict(k=('#d4493d', 'Kingdom of Denmark', 'Königreich Dänemark'), f=
 # Buttons for the periods: first and last year, name, longitude, latitude and zoom.
 PERIODS = [
     (-11000, -1701, 'Stone Age', 'Steinzeit', 11, 56, 60), (-1700, -501, 'Bronze Age', 'Bronzezeit', 10.8, 56, 60), (-500, 749, 'Iron Age', 'Eisenzeit', 11, 55.9, 60),
-    (750, 1042, 'Vikings and Cnut', 'Wikinger und Knut', 7, 56.5, 20), (1043, 1241, 'Age of the Valdemars', 'Waldemarzeit', 13, 56, 30), (1242, 1396, 'Decline and Atterdag', 'Verfall und Atterdag', 13, 56.3, 36),
+    (750, 1042, 'Vikings and Cnut', 'Wikinger und Knut', 11, 56.3, 45), (1043, 1241, 'Age of the Valdemars', 'Waldemarzeit', 13, 56, 30), (1242, 1396, 'Decline and Atterdag', 'Verfall und Atterdag', 13, 56.3, 36),
     (1397, 1522, 'Kalmar Union', 'Kalmarer Union', 13, 60, 10), (1523, 1644, 'Reformation to Christian IV', 'Reformation bis Christian IV.', 13, 60, 13),
     (1645, 1660, 'Loss of the east', 'Verlust des Ostens', 12, 56.2, 45), (1661, 1814, 'Absolutism', 'Absolutismus', 11, 58.5, 17), (1815, 1864, 'Golden Age and Schleswig', 'Goldenes Zeitalter und Schleswig', 10.6, 55.7, 55),
     (1865, 1920, 'Democracy and reunion', 'Demokratie und Wiedervereinigung', 10.8, 56, 60), (1921, 2026, 'Modern Denmark', 'Modernes Dänemark', 10.8, 56, 60)]

@@ -2,5 +2,6 @@ export default {
   id:'caliphates',year:750,group:'medieval',label:['622–1258 · The Caliphates','622–1258 · Die Kalifate'],
   author:'Cliopatria · MapHistory',credit:'Cliopatria · Natural Earth · MapHistory',source:'https://github.com/h3pdesign/MapHistory#the-caliphates',
   area:{id:'L',name:['Islam and the Caliphates','Islam und die Kalifate'],view:[36,31,2.3]},
+  span:[622,1258],box:[-18,5,90,48],routes:'caliphates',
   load:()=>import('../caliphateMap.js').then(m=>m.caliphateMap)
 }

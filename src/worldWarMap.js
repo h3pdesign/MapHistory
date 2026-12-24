@@ -46,7 +46,7 @@ export function worldWarMap(draw,id,start){
   }
   function places(ctx,view,boxes=[]){
     if(!states)return
-    const taken=[...boxes]
+    const taken=boxes
     campaigns.places(ctx,view,taken)
     const {size,place}=begin(ctx,view),{globe,w,h}=view,german=Number(language==='de'),solid=strength(view.alpha)
     ctx.save()

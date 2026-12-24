@@ -1,0 +1,64 @@
+# Journeys of artists and scholars and the Italian Wars, 1396 to 1577. The format is described in scripts/campaigns.py.
+# Stops are named in the accounts listed in the README. The lines between them are schematic.
+title | Journeys and wars | Reisen und Kriege
+side A | #8a3f8f | Artists | Künstler
+side S | #1f6b5c | Scholars | Gelehrte
+side P | #6b5333 | Printers | Drucker
+side F | #1d4f9e | French | Franzosen
+side I | #a06a00 | Imperial and Spanish | Kaiserliche und Spanier
+side V | #b3261e | Italian states | Italienische Staaten
+
+= greeks | 1396-1440 | 19.5,42,11 | Greek scholars come to Italy | Griechische Gelehrte in Italien
+S s 1396-1397 | Manuel Chrysoloras | Manuel Chrysoloras | 1396–1397 | 1396–1397 | Constantinople 28.977,41.008; 26.2,40.0; 25.0,38.2; 23.3,36.2; 20.5,37.5; 19.3,39.8; 18.2,42.0; 15.0,43.7; Venice 12.338,45.434; Bologna 11.343,44.494; Florence 11.255,43.773
+S s 1437-1439 | Pletho and Bessarion with the emperor | Plethon und Bessarion mit dem Kaiser | 1437–1439 | 1437–1439 | Constantinople 28.977,41.008; 26.2,40.0; 24.6,38.0; 23.1,36.2; Modon 21.6,36.75; Corfu 19.8,39.6; 18.2,42.0; 15.0,43.7; Venice 12.338,45.434; Ferrara 11.620,44.837; Florence 11.255,43.773
+= printing | 1462-1476 | 7.5,47.5,11 | The press spreads | Der Buchdruck breitet sich aus
+P j 1464-1467 | Sweynheym and Pannartz | Sweynheym und Pannartz | 1464–1467 | 1464–1467 | Mainz 8.271,50.000; Augsburg 10.898,48.369; Innsbruck 11.394,47.268; Verona 10.993,45.439; Florence 11.255,43.773; Subiaco 13.043,41.925; Rome 12.480,41.897
+P j 1469 | John of Speyer | Johannes von Speyer | 1469 | 1469 | Mainz 8.271,50.000; Speyer 8.431,49.317; Augsburg 10.898,48.369; Innsbruck 11.394,47.268; Trent 11.121,46.070; Venice 12.338,45.434
+P j 1471-1476 | William Caxton | William Caxton | 1471–1476 | 1471–1476 | Cologne 6.957,50.941; Louvain 4.701,50.879; Bruges 3.225,51.209; 2.5,51.35; Westminster -0.127,51.499
+= leonardo | 1482-1516 | 8.5,45.2,16 | Leonardo da Vinci | Leonardo da Vinci
+A j 1482 | To the court of Milan | An den Hof von Mailand | c. 1482 | um 1482 | Florence 11.255,43.773; Bologna 11.343,44.494; Piacenza 9.693,45.052; Milan 9.189,45.464
+A j 1499-1500 | Mantua, Venice, Florence | Mantua, Venedig, Florenz | 1499–1500 | 1499–1500 | Milan 9.189,45.464; Mantua 10.795,45.160; Venice 12.338,45.434; Bologna 11.343,44.494; Florence 11.255,43.773
+A j 1502 | Engineer of Cesare Borgia | Ingenieur Cesare Borgias | 1502 | 1502 | Florence 11.255,43.773; Urbino 12.637,43.725; Pesaro 12.913,43.910; Rimini 12.568,44.060; Cesena 12.242,44.139; Imola 11.713,44.354
+A j 1506-1508 | Back to Milan | Zurück nach Mailand | 1506–1508 | 1506–1508 | Florence 11.255,43.773; Parma 10.328,44.801; Milan 9.189,45.464
+A j 1513 | To Rome | Nach Rom | 1513 | 1513 | Milan 9.189,45.464; Florence 11.255,43.773; Rome 12.480,41.897
+A j 1516 | To Amboise | Nach Amboise | 1516 | 1516 | Rome 12.480,41.897; Florence 11.255,43.773; Milan 9.189,45.464; Lyon 4.834,45.764; Amboise 0.983,47.411
+= durer | 1494-1521 | 8,48.6,14 | Albrecht Dürer | Albrecht Dürer
+A j 1494-1495 | First journey to Italy | Erste Italienreise | 1494–1495 | 1494–1495 | Nuremberg 11.077,49.454; Augsburg 10.898,48.369; Innsbruck 11.394,47.268; Trent 11.121,46.070; Verona 10.993,45.439; Venice 12.338,45.434
+A j 1505-1507 | Second stay in Venice | Zweiter Aufenthalt in Venedig | 1505–1507 | 1505–1507 | Nuremberg 11.077,49.454; Augsburg 10.898,48.369; Venice 12.338,45.434; Bologna 11.343,44.494
+A j 1520-1521 | Journey to the Netherlands | Reise in die Niederlande | 1520–1521 | 1520–1521 | Nuremberg 11.077,49.454; Bamberg 10.887,49.891; Frankfurt 8.683,50.111; Mainz 8.271,50.000; Cologne 6.957,50.941; Antwerp 4.402,51.221; Brussels 4.352,50.847; Aachen 6.084,50.775; Cologne 6.957,50.941; Nijmegen 5.865,51.846; ’s-Hertogenbosch 5.304,51.690; Antwerp 4.402,51.221; Bruges 3.225,51.209; Ghent 3.725,51.054
+= raphael | 1500-1508 | 12,42.9,45 | Raphael | Raffael
+A j 1500-1508 | Raphael | Raffael | 1500–1508 | 1500–1508 | Urbino 12.637,43.725; Perugia 12.389,43.111; Florence 11.255,43.773; Rome 12.480,41.897
+= erasmus | 1495-1535 | 6,47.5,11 | Erasmus of Rotterdam | Erasmus von Rotterdam
+S j 1495-1499 | Paris and England | Paris und England | 1495–1499 | 1495–1499 | Cambrai 3.236,50.176; Paris 2.347,48.859; Calais 1.853,50.951; London -0.092,51.513; Oxford -1.258,51.752
+S j 1506-1509 | Italy | Italien | 1506–1509 | 1506–1509 | Paris 2.347,48.859; Lyon 4.834,45.764; Turin 7.686,45.073; Bologna 11.343,44.494; Venice 12.338,45.434; Padua 11.877,45.407; Siena 11.332,43.318; Rome 12.480,41.897
+S j 1514-1521 | Basel and Louvain | Basel und Löwen | 1514–1521 | 1514–1521 | London -0.092,51.513; Calais 1.853,50.951; Louvain 4.701,50.879; Strasbourg 7.751,48.582; Basel 7.592,47.557
+S j 1529-1535 | Freiburg and back | Freiburg und zurück | 1529–1535 | 1529–1535 | Basel 7.592,47.557; Freiburg 7.852,47.996; Basel 7.592,47.557
+= copernicus | 1491-1503 | 15.5,48,10 | Copernicus the student | Kopernikus als Student
+S j 1491-1495 | Kraków | Krakau | 1491–1495 | 1491–1495 | Toruń 18.605,53.011; Kraków 19.938,50.062
+S j 1496-1500 | Bologna and Rome | Bologna und Rom | 1496–1500 | 1496–1500 | Toruń 18.605,53.011; Wrocław 17.034,51.110; Nuremberg 11.077,49.454; Innsbruck 11.394,47.268; Bologna 11.343,44.494; Rome 12.480,41.897
+S j 1501-1503 | Padua and Ferrara | Padua und Ferrara | 1501–1503 | 1501–1503 | Frombork 19.682,54.357; Wrocław 17.034,51.110; Vienna 16.373,48.209; Padua 11.877,45.407; Ferrara 11.620,44.837
+= elgreco | 1567-1577 | 10.5,40,8 | El Greco | El Greco
+A s 1567-1577 | El Greco | El Greco | 1567–1577 | 1567–1577 | Candia 25.134,35.340; 22.7,36.0; 20.3,37.9; 18.6,41.2; 15.0,43.7; Venice 12.338,45.434
+A j 1570-1577 | Rome and Toledo | Rom und Toledo | 1570–1577 | 1570–1577 | Venice 12.338,45.434; Parma 10.328,44.801; Rome 12.480,41.897; Genoa 8.934,44.408; Barcelona 2.176,41.384; Madrid -3.704,40.415; Toledo -4.024,39.857
+
+= naples1494 | 1494-1495 | 10.3,43.4,18 | 1494 The French march to Naples | 1494 Der Zug nach Neapel
+F a | Charles VIII | Karl VIII. | September 1494 – February 1495 | September 1494 – Februar 1495 | Lyon 4.834,45.764; Grenoble 5.725,45.188; Briançon 6.643,44.897; Turin 7.686,45.073; Asti 8.206,44.900; Pavia 9.155,45.186; Piacenza 9.693,45.052; Pontremoli 9.880,44.376; Sarzana 9.962,44.113; Lucca 10.504,43.843; Pisa 10.401,43.723; Florence 11.255,43.773; Siena 11.332,43.318; Viterbo 12.105,42.417; Rome 12.480,41.897; Capua 14.214,41.106; Naples 14.256,40.848
+F r 1495 | Return to France | Rückweg nach Frankreich | May–October 1495 | Mai–Oktober 1495 | Naples 14.256,40.848; Capua 14.214,41.106; Rome 12.480,41.897; Siena 11.332,43.318; Pisa 10.401,43.723; Pontremoli 9.880,44.376; Fornovo 10.100,44.690; Asti 8.206,44.900; Vercelli 8.423,45.320; Turin 7.686,45.073; Lyon 4.834,45.764
+V a 1495 | Francesco Gonzaga with the League | Francesco Gonzaga mit der Liga | July 1495 | Juli 1495 | Mantua 10.795,45.160; Parma 10.328,44.801; Fornovo 10.100,44.690; Novara 8.622,45.447
+= milan1499 | 1499-1500 | 9.4,46,36 | 1499 The fall of Milan | 1499 Der Fall Mailands
+F a 1499 | Trivulzio takes Milan | Trivulzio nimmt Mailand | August–September 1499 | August–September 1499 | Asti 8.206,44.900; Alessandria 8.615,44.913; Pavia 9.155,45.186; Milan 9.189,45.464
+V a 1500 | Ludovico Sforza returns | Ludovico Sforza kehrt zurück | January–April 1500 | Januar–April 1500 | Innsbruck 11.394,47.268; Bormio 10.373,46.468; Como 9.085,45.810; Milan 9.189,45.464; Vigevano 8.856,45.316; Novara 8.622,45.447
+= naples1503 | 1502-1504 | 15,41.2,60 | 1503 The Spaniards win Naples | 1503 Spanien gewinnt Neapel
+I a 1503 | Gonzalo de Córdoba | Gonzalo de Córdoba | April–May 1503 | April–Mai 1503 | Barletta 16.281,41.319; Cerignola 15.900,41.265; Benevento 14.777,41.130; Naples 14.256,40.848
+I a 1503-1504 | From the Garigliano to Gaeta | Vom Garigliano nach Gaeta | December 1503 – January 1504 | Dezember 1503 – Januar 1504 | Naples 14.256,40.848; Capua 14.214,41.106; Garigliano 13.790,41.250; Gaeta 13.572,41.213
+= cambrai1509 | 1509-1512 | 10.8,45.1,55 | 1509 War of the League of Cambrai | 1509 Krieg der Liga von Cambrai
+F a 1509 | Louis XII | Ludwig XII. | May 1509 | Mai 1509 | Milan 9.189,45.464; Cassano 9.523,45.526; Agnadello 9.558,45.444; Brescia 10.220,45.540; Peschiera 10.688,45.439
+F a 1512 | Gaston de Foix | Gaston de Foix | February–April 1512 | Februar–April 1512 | Bologna 11.343,44.494; Brescia 10.220,45.540; Mantua 10.795,45.160; Ferrara 11.620,44.837; Ravenna 12.202,44.417
+= marignano1515 | 1515 | 7.2,45.1,34 | 1515 Marignano | 1515 Marignano
+F a | Francis I crosses the Alps | Franz I. überquert die Alpen | August–October 1515 | August–Oktober 1515 | Lyon 4.834,45.764; Grenoble 5.725,45.188; Embrun 6.495,44.564; Col de Larche 6.899,44.422; Cuneo 7.549,44.390; Turin 7.686,45.073; Vercelli 8.423,45.320; Novara 8.622,45.447; Marignano 9.320,45.357; Milan 9.189,45.464
+= pavia1525 | 1524-1525 | 7.6,44.8,34 | 1525 Pavia | 1525 Pavia
+F a 1524 | Francis I | Franz I. | October 1524 | Oktober 1524 | Avignon 4.806,43.951; Embrun 6.495,44.564; Col de Larche 6.899,44.422; Cuneo 7.549,44.390; Turin 7.686,45.073; Milan 9.189,45.464; Pavia 9.155,45.186
+I a 1525 | Lannoy, Pescara and Bourbon | Lannoy, Pescara und Bourbon | January–February 1525 | Januar–Februar 1525 | Lodi 9.503,45.314; Pavia 9.155,45.186
+= rome1527 | 1526-1527 | 11.4,44.2,24 | 1527 The Sack of Rome | 1527 Sacco di Roma
+I a | Frundsberg’s Landsknechts | Frundsbergs Landsknechte | November 1526 – February 1527 | November 1526 – Februar 1527 | Bolzano 11.355,46.498; Trent 11.121,46.070; Governolo 10.957,45.087; Piacenza 9.693,45.052
+I a 1527 | Charles of Bourbon | Karl von Bourbon | February–May 1527 | Februar–Mai 1527 | Piacenza 9.693,45.052; Bologna 11.343,44.494; Arezzo 11.880,43.463; Viterbo 12.105,42.417; Rome 12.480,41.897

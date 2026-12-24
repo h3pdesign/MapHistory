@@ -22,7 +22,8 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString,MultiLineString,Point,box,shape
-from shapely.ops import linemerge,polygonize,unary_union
+from shapely.ops import linemerge,unary_union
+from realms import build,pack,parts,rings
 
 root=Path(__file__).resolve().parents[1]
 source=Path(sys.argv[1])
@@ -349,86 +350,12 @@ Imperial road|Heerstraße|20.45,44.82 21.9,43.32 23.32,42.7 24.75,42.15 26.56,41
 Via Egnatia|Via Egnatia|19.45,41.31 20.8,41.11 22.95,40.64 24.41,40.94 25.87,40.92 27.95,40.97 28.98,41.01
 Novgorod road|Nowgoroder Straße|24.11,56.95 26.72,58.38 28.33,57.82 31.28,58.52'''
 
-def parts(g,kind):
-    return [p for p in getattr(g,'geoms',[g]) if p.geom_type==kind and not p.is_empty]
-def pack(points,unit):
-    """Longitude and latitude as whole steps from the previous point."""
-    out,x,y=[],0,0
-    for a,b in points:
-        a,b=round(a*unit),round(b*unit)
-        if out and (a,b)==(x,y):continue
-        out+=[a-x,b-y]
-        x,y=a,b
-    return out
 def at(text):return tuple(map(float,text.split(',')))
 
-# Realms. The source coast is general, so carry each area to the finer Natural Earth coast.
-rows=[(r+'|').split('|') for r in realms.strip().splitlines()]
-wanted={r[0]:r for r in rows}
-shapes,empire={},None
-for f in json.load(open(source/'cliopatria.geojson'))['features']:
-    p=f['properties']
-    if not p['FromYear']<=YEAR<=p['ToYear'] or p['Type']!='POLITY':continue
-    if p['Name'] in wanted:shapes[p['Name']]=shapely.make_valid(shape(f['geometry'])).intersection(window)
-    if p['Name']=='(Holy Roman Empire)':empire=shapely.make_valid(shape(f['geometry']))
-for name in wanted:
-    if name not in shapes:print('no area for',name)
-# The source gives the Germiyanids a second area in Upper Mesopotamia, and counts Livonia to the Empire.
-shapes['Germiyanids']=shapes['Germiyanids'].intersection(box(27,36,34,42))
-empire=max(parts(empire,'Polygon'),key=lambda p:p.area)
-land=unary_union([shape(f['geometry']).simplify(.0015).buffer(0).intersection(window) for f in json.load(open(source/'ne_10m_land.geojson'))['features']])
-land=unary_union([p for p in parts(land,'Polygon') if p.area>.0004])
-total=unary_union([g.buffer(0) for g in shapes.values()])
-coast=land.boundary.simplify(.03).buffer(.16,quad_segs=1)
-missing=land.intersection(total.buffer(.15,quad_segs=2)).difference(total).intersection(coast)
-areas,used=[],None
-for name,_ in sorted(shapes.items(),key=lambda s:s[1].area):
-    area=shapes[name].buffer(0)
-    if used:area=area.difference(used)
-    used=unary_union([used,area]) if used else area
-    gap=missing.intersection(area.buffer(.15,quad_segs=2))
-    missing=missing.difference(gap)
-    area=area.intersection(land).union(gap).buffer(.002,quad_segs=1).buffer(-.002,quad_segs=1)
-    areas.append((wanted[name],area))
-# The source draws borders as steps of its grid. Round the lines between two realms, keep the coast,
-# and give enclaves smaller than a few places to the realm around them.
-def smooth(line):
-    points=np.array(line.simplify(.07).coords)
-    for _ in range(3):
-        if len(points)<3:break
-        a,b=points[:-1],points[1:]
-        points=np.vstack([points[:1],np.stack([a*.75+b*.25,a*.25+b*.75],1).reshape(-1,2)[1:-1],points[-1:]])
-    return LineString(points)
-shore=land.boundary.simplify(.01).buffer(.03,quad_segs=1)
-shapely.prepare(shore)
-net=unary_union([a.boundary for _,a in areas])
-arcs=[l if shore.intersects(l) and shore.intersection(l).length>l.length*.5 else smooth(l) for l in parts(linemerge(net),'LineString')]
-owners=[a for _,a in areas]
-shapely.prepare(owners)
-cells=[[] for _ in areas]
-for cell in polygonize(unary_union(arcs)):
-    if cell.area<.0004:continue
-    inside=cell.representative_point()
-    owner=next((i for i,a in enumerate(owners) if a.contains(inside)),None)
-    if owner is None:continue
-    if cell.area<.05 and owners[owner].area>.3:
-        beside=[(cell.boundary.intersection(a.boundary.buffer(.03)).length,i) for i,a in enumerate(owners) if i!=owner and a.distance(cell)<.03]
-        if beside and max(beside)[0]>cell.length*.8:owner=max(beside)[1]
-    cells[owner].append(cell)
-areas=[(row,unary_union(c)) for (row,_),c in zip(areas,cells) if c]
-# Neighbours never share a colour.
-tint={}
-for i,(row,area) in sorted(enumerate(areas),key=lambda a:-a[1][1].area):
-    near=area.buffer(.05,quad_segs=1)
-    taken=collections.Counter(tint[j] for j in tint if near.intersects(areas[j][1]))
-    tint[i]=min(range(6),key=lambda c:(taken[c],(c+i)%6))
-print(len(areas),'realms')
+# The source gives the Germiyanids a second area in Upper Mesopotamia.
+def correct(shapes):shapes['Germiyanids']=shapes['Germiyanids'].intersection(box(27,36,34,42))
+areas,tint,borders,limit=build(source,YEAR,[(r+'|').split('|') for r in realms.strip().splitlines()],window,correct)
 europe=unary_union([a.simplify(.02).buffer(.08,quad_segs=1) for _,a in areas])
-inland=land.boundary.simplify(.03).buffer(.13,quad_segs=1)
-def inner(line):return parts(linemerge(g) if (g:=line.difference(inland)).geom_type=='MultiLineString' else g,'LineString')
-borders=[(0,l) for l in inner(unary_union([a.simplify(.003).boundary for _,a in areas]))]
-borders=[(k,l) for k,l in borders if l.length>.05]
-limit=[(1,smooth(l)) for l in inner(empire.buffer(0).boundary) if l.length>.3]
 
 # Roads: 0 main, 1 other, 2 uncertain course, 3 Roman road where no medieval source is available.
 roads=[]
@@ -544,8 +471,6 @@ for size,x,y,name in sorted(found):
     if (name:=plain(name)) and window.contains(Point(x,y)) and onroad(x,y,.06):add(2 if size<=-9000 else 3 if size<=-3500 else 4,x,y,name,room=.05)
 places.sort(key=lambda p:p[0])
 
-def rings(area,tolerance,unit,least):
-    return [pack(r.coords,unit) for p in parts(area.simplify(tolerance),'Polygon') if p.area>least for r in [p.exterior,*p.interiors]]
 out=root/'public/medieval'
 out.mkdir(exist_ok=True)
 def save(name,data):
