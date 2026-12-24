@@ -1,0 +1,111 @@
+RusAcademy 30.3046 59.9411 St Petersburg · Academy of Sciences~Sankt Petersburg · Akademie der Wissenschaften
+RusAdrianople 26.556 41.677 Adrianople (Edirne)~Adrianopel (Edirne)
+RusAigun 127.49 49.98 Aigun
+RusAlbazin 124.10 53.38 Albazin on the Amur~Albasin am Amur
+RusAlma 33.62 44.82 Alma River~Fluss Alma
+RusAnadyrsk 170.41 64.73 Anadyrsk
+RusAndrusovo 31.51 54.30 Andrusovo~Andrussowo
+RusArchangel 37.6178 55.7500 Moscow · Cathedral of the Archangel~Moskau · Erzengel-Kathedrale
+RusArchangelsk 40.51 64.54 Archangel~Archangelsk
+RusArtsAcademy 30.2903 59.9376 St Petersburg · Academy of Arts~Sankt Petersburg · Akademie der Künste
+RusAslanduz 47.41 39.44 Aslanduz~Aslandus
+RusAstrakhan 48.032 46.349 Astrakhan~Astrachan
+RusBakhchisaray 33.882 44.749 Bakhchisaray~Bachtschyssaraj
+RusBaku 49.837 40.366 Baku
+RusBeringStrait -168.9 65.9 Bering Strait~Beringstraße
+RusBlackRiver 30.3006 59.9956 St Petersburg · Black River~Sankt Petersburg · Tschornaja Retschka
+RusBodaybo 115.0 58.2 Nadezhdinsky mine, near Bodaybo~Mine Nadeschdinski bei Bodaibo
+RusBolotnaya 37.6175 55.7453 Moscow · Bolotnaya Square~Moskau · Bolotnaja-Platz
+RusBolshoi 37.6186 55.7601 Moscow · Bolshoi Theatre~Moskau · Bolschoi-Theater
+RusBolshoiKamenny 30.2965 59.9258 St Petersburg · Bolshoi Kamenny Theatre~Sankt Petersburg · Bolschoi-Kamenny-Theater
+RusBronzeHorseman 30.3022 59.9364 St Petersburg · Bronze Horseman~Sankt Petersburg · Eherner Reiter
+RusChesme 26.29 38.33 Chesme (Çeşme)~Tschesme (Çeşme)
+RusChirikov -133.5 55.3 Alexander Archipelago~Alexanderarchipel
+RusChristSaviour 37.6055 55.7447 Moscow · Cathedral of Christ the Saviour~Moskau · Christ-Erlöser-Kathedrale
+RusDeulino 38.13 56.36 Deulino~Deulino
+RusDormition 37.6169 55.7511 Moscow · Dormition Cathedral~Moskau · Mariä-Entschlafens-Kathedrale
+RusElisavetgrad 32.262 48.51 Elisavetgrad (Kropyvnytskyi)~Jelisawetgrad (Kropywnyzkyj)
+RusFortRoss -123.244 38.514 Fort Ross
+RusGeoSociety 30.3315 59.9345 St Petersburg~Sankt Petersburg
+RusGeokTepe 57.96 38.16 Geok-Tepe~Gök-Tepe
+RusGeorgievsk 43.47 44.15 Georgievsk~Georgijewsk
+RusGimry 46.84 42.76 Gimry, Dagestan~Gimry, Dagestan
+RusGunib 46.96 42.39 Gunib
+RusHarbin 126.63 45.75 Harbin
+RusHelsinki 24.9525 60.1695 Helsinki
+RusIzmail 28.84 45.34 Izmail~Ismail
+RusJassy 27.59 47.16 Jassy (Iași)
+RusKagul 28.40 45.68 Kagul, near Vulcănești~Kagul bei Vulcănești
+RusKainarji 27.517 43.967 Küçük Kaynarca (Kaynardzha)
+RusKashlyk 68.52 58.15 Kashlyk (Sibir)~Kaschlyk (Sibir)
+RusKazanUni 49.1214 55.7903 Kazan · University~Kasan · Universität
+RusKhiva 60.36 41.378 Khiva~Chiwa
+RusKhodynka 37.547 55.785 Moscow · Khodynka Field~Moskau · Chodynkafeld
+RusKlushino 34.97 55.67 Klushino~Kluschino
+RusKokand 70.94 40.53 Kokand
+RusKolomenskoye 37.671 55.667 Kolomenskoye~Kolomenskoje
+RusKonka 35.4 47.5 Konka River~Fluss Konka
+RusKremlin 37.6175 55.752 Moscow · Kremlin~Moskau · Kreml
+RusKronstadt 29.767 59.992 Kronstadt
+RusKyakhta 106.45 50.35 Kyakhta~Kjachta
+RusMichael 30.3375 59.9402 St Petersburg · St Michael’s Castle~Sankt Petersburg · Michaelsschloss
+RusMilitary 30.3560 59.9447 St Petersburg · Military Medical Academy~Sankt Petersburg · Militärmedizinische Akademie
+RusMoika 30.2988 59.9294 Petrograd · Yusupov Palace~Petrograd · Jussupow-Palast
+RusMoscow 37.6175 55.752 Moscow~Moskau
+RusMoscowUni 37.6180 55.7553 Moscow · old university site at Red Square~Moskau · erster Sitz der Universität am Roten Platz
+RusMukden 123.43 41.80 Mukden (Shenyang)
+RusNarva 28.201 59.375 Narva~Narwa
+RusNerchinsk 116.55 51.98 Nerchinsk~Nertschinsk
+RusOchakov 31.54 46.61 Ochakov~Otschakow
+RusOdessa 30.733 46.485 Odessa
+RusOkhotsk 141.85 58.87 Mouth of the Ulya, Sea of Okhotsk~Mündung der Ulja, Ochotskisches Meer
+RusOrenburg 55.10 51.765 Orenburg
+RusPalaceSquare 30.3158 59.9390 St Petersburg · Palace Square~Sankt Petersburg · Palastplatz
+RusParis 2.319 48.861 Paris
+RusPeterPaul 30.3166 59.9500 St Petersburg · Peter and Paul Fortress~Sankt Petersburg · Peter-und-Paul-Festung
+RusPeterhof 29.9087 59.8840 Peterhof
+RusPetersburg 30.3159 59.9390 St Petersburg~Sankt Petersburg
+RusPetersburgUni 30.2990 59.9418 St Petersburg · University~Sankt Petersburg · Universität
+RusPlevna 24.617 43.417 Plevna (Pleven)~Plewna (Plewen)
+RusPortArthur 121.26 38.81 Port Arthur (Lüshun)
+RusPortsmouth -70.74 43.08 Portsmouth, New Hampshire
+RusPorvoo 25.658 60.397 Porvoo~Porvoo (Borgå)
+RusPotemkinShip 31.8 46.3 Black Sea, near Tendra~Schwarzes Meer bei Tendra
+RusPraga 21.045 52.255 Warsaw · Praga~Warschau · Praga
+RusPrintingYard 37.6215 55.7575 Moscow · Printing Yard~Moskau · Druckhof
+RusPskov 28.329 57.822 Pskov~Pskow
+RusRedSquare 37.6208 55.7537 Moscow · Red Square~Moskau · Roter Platz
+RusRyazan 39.75 54.635 Ryazan~Rjasan
+RusRymnik 27.2 45.4 Rymnik, near Râmnicu Sărat~Rymnik bei Râmnicu Sărat
+RusSamarkand 66.975 39.655 Samarkand
+RusSanStefano 28.82 40.965 San Stefano (Yeşilköy)
+RusSemenovsky 30.3290 59.9210 St Petersburg · Semyonov Square~Sankt Petersburg · Semjonow-Platz
+RusSenate 30.3017 59.9357 St Petersburg · Senate Square~Sankt Petersburg · Senatsplatz
+RusSevastopolCity 33.525 44.612 Sevastopol~Sewastopol
+RusShelon 30.35 58.13 Shelon River, near Soltsy~Schelon bei Solzy
+RusShipka 25.33 42.70 Shipka and Sheynovo~Schipka und Scheinowo
+RusSinope 35.155 42.023 Sinope~Sinope
+RusSitka -135.335 57.050 Sitka (New Archangel)~Sitka (Neu-Archangelsk)
+RusSlavoGreek 37.6219 55.7567 Moscow · Zaikonospassky monastery~Moskau · Saikonospasski-Kloster
+RusSmolensk 32.056 54.789 Smolensk
+RusSochi 39.72 43.585 Sochi~Sotschi
+RusSolovki 35.71 65.024 Solovetsky Islands~Solowezki-Inseln
+RusStolbovo 32.05 60.00 Stolbovo, near Tikhvin~Stolbowo bei Tichwin
+RusTashkent 69.24 41.31 Tashkent~Taschkent
+RusTauride 30.3763 59.9477 St Petersburg · Tauride Palace~Sankt Petersburg · Taurisches Palais
+RusTbilisi 44.807 41.693 Tbilisi~Tiflis
+RusTsushima 129.9 34.6 Tsushima Strait~Tsushimastraße
+RusTurkmanchay 47.39 37.585 Turkmanchay~Turkmantschai
+RusTver 35.92 56.86 Tver~Twer
+RusUfa 55.94 54.72 Ufa
+RusUglich 38.32 57.53 Uglich~Uglitsch
+RusUnkiar 29.09 41.14 Hünkâr İskelesi, Bosporus~Hünkâr İskelesi, Bosporus
+RusUralsk 51.37 51.23 Yaitsk (Oral)~Jaizk (Oral)
+RusVladivostok 131.886 43.115 Vladivostok~Wladiwostok
+RusVolga 49.5 53.45 Volga near Stavropol (Tolyatti)~Wolga bei Stawropol (Toljatti)
+RusWarsaw 21.012 52.248 Warsaw~Warschau
+RusWenden 25.270 57.313 Wenden (Cēsis)
+RusWinterPalace 30.3127 59.9404 St Petersburg · Winter Palace~Sankt Petersburg · Winterpalast
+RusYakutsk 129.73 62.03 Yakutsk~Jakutsk
+RusYaroslavl 39.90 57.62 Yaroslavl~Jaroslawl
+RusYasnaya 37.526 54.069 Yasnaya Polyana~Jasnaja Poljana
