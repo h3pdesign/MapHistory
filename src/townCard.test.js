@@ -30,6 +30,9 @@ test('says which kind of date is known',()=>{
   assert.equal(townLine([0,0,'',[['m',1200,7,1,'Q1']]]),'First recorded about 12th century')
   assert.equal(townLine([0,0,'',[['s',-30,300,0,'p1']]]),'Known from the period 30 BCE to 300 CE')
   assert.equal(townLine([0,0,'',[['s',-550,-330,0,'p1']]]),'Known from the period 550–330 BCE')
+  assert.equal(townLine([0,0,'',[['k',-2300,-1900,1,'c']]]),'Radiocarbon dates about 2300–1900 BCE')
+  assert.equal(townLine([0,0,'',[['k',-1400,-1400,1,'c']]]),'Radiocarbon dates about 1400 BCE')
+  assert.equal(townLine([0,0,'',[['t',-150,800,0,'c']]]),'Heyday 150 BCE to 800 CE')
   assert.equal(townLine([0,0,'',[]]),'Founding date not known')
 })
 test('finds the nearest of thousands of small marks',()=>{
@@ -51,8 +54,8 @@ test('records are complete and small',()=>{
     for(const [lon,lat,name,dates,today] of JSON.parse(text)){
       assert.ok(Math.floor(lon/10)===x&&Math.floor(lat/10)===y&&name,file)
       for(const [kind,year,precision,about,source] of dates){
-        assert.ok('fhmedrsb'.includes(kind)&&year&&year<2030&&source,name)
-        assert.ok(kind==='s'?precision>=year:[6,7,8,9].includes(precision),name+precision)
+        assert.ok('fhimedktrsb'.includes(kind)&&year&&year<2030&&source,name)
+        assert.ok('sitk'.includes(kind)?precision>=year:[6,7,8,9].includes(precision),name+precision)
         assert.ok(about===0||about===1,name)
       }
       assert.ok(['','l','r','a','n'].includes(today[0])&&today.length===4,name)

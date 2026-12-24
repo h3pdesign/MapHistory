@@ -70,7 +70,7 @@ The aqueducts are written in `data/aqueducts.txt`. `scripts/aqueducts.py` builds
 
 Every town and site on the drawn maps opens a card. It says which kind of date is known: founded, first recorded, a town since, inhabited since, or only the period from which a place is known. Where no founding year is known, the card says so. Places of the ancient world also show their name of today, or that they no longer exist and which town their ruins are near.
 
-`scripts/places.py` compares about 17,000 places with the sources below and writes `public/places`, one file for each field of ten degrees, loaded when a town there is first asked for. Matches are made by name and distance, not by hand, so a few can be wrong. Many dates in Wikidata have no source of their own. Dates that were read in an encyclopedia are in `data/places.txt` and win over the databases. The archaeological sites of China, the Maya, the Aztecs and the Inca mostly have no date yet.
+`scripts/places.py` compares about 17,000 places with the sources below and writes `public/places`, one file for each field of ten degrees, loaded when a town there is first asked for. Matches are made by name and distance, not by hand, so a few can be wrong. Many dates in Wikidata have no source of their own. Dates that were read in an encyclopedia, at a heritage office or in a databank are in `data/places.txt` and win over the databases. For 213 sites in China the card shows the span of the radiocarbon dates taken there. That span holds the middle 80 percent of the samples, so it is not the time of founding, and a site may have been used before and after it. About 1,200 other sites in China, mostly later city walls and tombs, and many smaller sites of the Maya, the Aztecs and the Inca have no date yet.
 
 Sites such as Stonehenge or Ertebølle also say what they are. About 215 well-known ones have a short text with its source, from `data/sites.txt`: either their own or that of an event in the database. The 25,669 monuments of Denmark, the 9,694 castles, monasteries and palaces of Germany and the 4,147 hillforts of Britain answer to a click as well. Their registers give no date for each, so the card shows when that kind of monument was usual. `spots()` in `src/vectorMap.js` keeps such large numbers fast: they become places only under the mouse.
 
@@ -79,4 +79,6 @@ Sites such as Stonehenge or Ertebølle also say what they are. About 215 well-kn
 - [Wikidata](https://www.wikidata.org), CC0, for founding dates, first records and names of today
 - [Open Domesday places](https://doi.org/10.5281/zenodo.23674172), for English towns that existed by 1086
 - [Natural Earth](https://www.naturalearthdata.com), for the countries of today
-- encyclopedia.com and the Enciclopedia Italiana, for about 100 towns, linked on their cards
+- [Radiocarbon databank for Chinese archaeology 2023.4](https://doi.org/10.5281/zenodo.17107786), CC BY 4.0, for sites in China, matched by name and place
+- [Instituto Nacional de Antropología e Historia](https://www.inah.gob.mx/zonas-arqueologicas), for about 35 sites in Mexico, linked on their cards
+- encyclopedia.com and the Enciclopedia Italiana, for about 200 towns and sites, linked on their cards
