@@ -4,8 +4,9 @@ import {readFile} from 'node:fs/promises'
 import {cities,nameIn,regions,stands,yearShown} from './plans.js'
 import rome200 from './maps/rome200.js'
 import china from './maps/china.js'
+import maya from './maps/maya.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/plans/'+file+'.json',import.meta.url)))
-const closest=(lon,lat)=>Math.max(240,...[...rome200.closeUps,...china.closeUps].filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
+const closest=(lon,lat)=>Math.max(240,...[...rome200.closeUps,...china.closeUps,...maya.closeUps].filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
 const start=numbers=>[numbers[0]/1e6,numbers[1]/1e6]
 
 test('the plan of a city follows the visible years',()=>{

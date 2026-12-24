@@ -1,0 +1,22 @@
+# Calakmul, Maya Ox Te' Tuun. scripts/plans.py describes the columns.
+g|9|-400|||-||round:-89.8160,18.1098 -89.8155,18.1060 -89.8130,18.1035 -89.8090,18.1020 -89.8068,18.1030 -89.8065,18.1060 -89.8020,18.1075 -89.8020,18.1098 -89.8080,18.1100
+a|0|-300||~|Central Plaza|Zentralplatz|poly:-89.81045,18.1070 -89.81000,18.1070 -89.80995,18.1055 -89.81035,18.1055
+t|0|-300|||Structure II, Great Pyramid|Bau II, Große Pyramide|at:-89.81050,18.10508
+t|0|650|||Structure I|Bau I|at:-89.80848,18.10318
+b|1|400|||Structure III, palace|Bau III, Palast|at:-89.80912,18.10540
+t|1|-200|||Structure IV|Bau IV|at:-89.80978,18.10647
+t|2|500|||Structure V|Bau V|at:-89.81045,18.10595
+t|1|-200|||Structure VI|Bau VI|at:-89.81062,18.10670
+t|1|600|||Structure VII|Bau VII|at:-89.81014,18.10731
+x|2|600|||Structure VIII|Bau VIII|at:-89.80974,18.10737
+s|1|700|||Ball court (Structure XI)|Ballspielplatz (Bau XI)|at:-89.81278,18.10752
+b|2|600|||Structure XIII|Bau XIII|at:-89.81259,18.10808
+b|2|600|||Structure XIV|Bau XIV|at:-89.81205,18.10726
+b|2|600|||Structure XV|Bau XV|at:-89.81234,18.10656
+b|3|600|||Structure XVII|Bau XVII|at:-89.81289,18.10615
+b|0|600|||Great Acropolis (Structure XX)|Große Akropolis (Bau XX)|at:-89.81392,18.10778
+x|0|600|||Chiik Nahb, painted market|Chiik Nahb, bemalter Markt|at:-89.81060,18.10876
+b|1|600|||Residences of Chan Chi'ich|Wohnviertel Chan Chi'ich|at:-89.80863,18.10836
+t|2|600|||Northeast Group|Nordostgruppe|at:-89.80309,18.10880
+w|1|600|||North wall|Nordmauer|at:-89.81451,18.10900
+z|9|600|||||poly:-89.8155,18.1097 -89.8155,18.1070 -89.8118,18.1055 -89.8060,18.1055 -89.8018,18.1075 -89.8018,18.1092 -89.8080,18.1097
