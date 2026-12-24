@@ -20,7 +20,7 @@ INDEX,NOTES = 2048,64
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
 # k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire, y Khmer Empire and Thailand,
 # o Korea, j Japan, t shoguns, w Great Wall of China.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtw'
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwé'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -247,6 +247,14 @@ crusading=re.compile(r"\b(?:C|c)rusad|Templar|Hospitaller|Saladin|Teutonic Order
 for i,r in enumerate(events):
     if 'k' not in r[2] and r[3]!='x' and '9' not in r[2] and 1095<=r[0]<=1530 and (32<=r[5]<=39.5 and 29.2<=r[6]<=38 and r[0]<=1522 or crusading.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'k',*r[3:])
+# The Templars: events that name them, and the battles and councils in which they took part.
+templar=re.compile(r"\bTemplar|\bTemple Church|Jacques de Molay")
+beside={(1187,'Battle of Hattin'),(1187,'Saladin takes Jerusalem'),(1177,'Saladin is defeated at Montgisard'),(1191,'Crusaders retake Acre'),(1212,'Battle of Las Navas de Tolosa'),
+        (1244,'The army of the kingdom is destroyed'),(1250,'Louis IX is captured in Egypt'),(1291,'The fall of Acre'),(1291,'The last castles are abandoned')}
+for i,r in enumerate(events):
+    if 'é' not in r[2] and r[3]!='x' and '9' not in r[2] and ((r[0],r[9]) in beside or 1110<=r[0]<=1330 and templar.search(r[9]+' '+r[11])):
+        beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'é',*r[3:])
+assert not beside,beside
 # The Minoan world: the Aegean of the Bronze Age, and events elsewhere that name its peoples. Its file adds the rediscovery.
 minoan=re.compile(r"\bMinoan|\bMycenaean|\bAhhiyawa|\bAegean|\bCret(?:e|an)|\bKeftiu")
 for i,r in enumerate(events):

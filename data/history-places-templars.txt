@@ -1,0 +1,36 @@
+TeSoure -8.6261 40.0569 Soure
+TeHolborn -0.1115 51.5180 London · Holborn
+TeGranyena 1.2453 41.6240 Granyena
+TeZaragoza -0.877 41.656 Zaragoza~Saragossa
+TeGirona 2.8260 41.9870 Girona
+TeRome 12.5057 41.8860 Rome · Lateran~Rom · Lateran
+TeParis 2.3622 48.8653 Paris · Temple
+TeTortosa 0.5210 40.8150 Tortosa
+TeGaza 34.4645 31.5040 Gaza
+TeAscalon 34.5470 31.6640 Ascalon~Askalon
+TeMiravet 0.5936 41.0356 Miravet
+TeCalatrava -3.8370 39.0730 Calatrava
+TeTomar -8.4176 39.6034 Tomar
+TeAhamant 35.9340 31.9550 Ahamant · Amman
+TeSafed 35.4938 32.9690 Safed
+TeCoria -6.5360 39.9841 Coria
+TeLondon -0.1104 51.5132 London · New Temple
+TeCresson 35.3150 32.7300 Springs of Cresson (approximate)~Quellen von Cresson (ungefähr)
+TeHattin 35.4595 32.8005 Hattin
+TeCyprus 33.3640 35.1760 Nicosia~Nikosia
+TeAcre 35.0650 32.9210 Acre · house of the Templars~Akkon · Haus der Templer
+TeMonzon 0.1916 41.9091 Monzón
+TeMessina 15.5540 38.1930 Messina
+TeJerez -6.7701 38.3189 Jerez de los Caballeros
+TeXivert 0.2551 40.3079 Xivert
+TeForbie 34.5450 31.5850 La Forbie
+TePerugia 12.4093 43.1106 Perugia
+TeSidon 35.3705 33.5631 Sidon
+TeBeaune 4.8389 47.0242 Beaune
+TePeniscola 0.4079 40.3588 Peñíscola
+TeLimassol 33.0420 34.6720 Limassol
+TeChinon 0.2428 47.1669 Chinon
+TeSaintAntoine 2.3740 48.8530 Paris · near Saint-Antoine~Paris · bei Saint-Antoine
+TeVienne 4.8744 45.5256 Vienne
+TeMontesa -0.6430 38.9510 Montesa
+TeCastroMarim -7.4425 37.2197 Castro Marim
