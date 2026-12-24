@@ -64,16 +64,17 @@ export function room(campaigns){
 }
 
 // Set most to leave the map clear while more campaigns than that are visible and none is chosen.
-// Sides in the set hidden are left out. With view.noRoutes only front lines remain.
+// Sides in the set hidden are left out. With view.noRoutes only front lines remain,
+// view.noFronts leaves them to the map.
 export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
   let data,loading,focus=null,mark=()=>{},crowd=''
   // The minutes of a campaign that plays by day and hour, otherwise null.
   let clock=null
   const at=[0,0,0]
   function load(){
-    return loading??=read('campaigns/'+file).then(({sides,campaigns,title,short})=>{
+    return loading??=read('campaigns/'+file).then(({sides,campaigns,title,short,unit=1000})=>{
       data={title,sides,short,campaigns:campaigns.map(c=>{
-        const courses=c.routes.map(r=>shape(r.at(-1),1000)),lane=lanes(courses.map(r=>r.points))
+        const courses=c.routes.map(r=>shape(r.at(-1),unit)),lane=lanes(courses.map(r=>r.points))
         return {...c,routes:c.routes.map(([side,kind,years,en,de,when,wann],n)=>{
           const item=rounded(courses[n],kind==='s'?SEA:undefined)
           const about={names:[en,de],dates:[when,wann],years,colour:sides[side][0],kind,side:sides[side].slice(1),campaign:c.name,stops:[file,c.id,n],points:courses[n].points}
@@ -99,7 +100,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
     clock=null
     mark()
   }
-  const routes=(campaigns,{years,noRoutes})=>campaigns.flatMap(c=>c.routes).filter(r=>(!noRoutes||r.kind==='f')&&!hidden.has(r.side)&&(focus||!r.twin&&(!years||overlaps(r.years,years))))
+  const routes=(campaigns,{years,noRoutes,noFronts})=>campaigns.flatMap(c=>c.routes).filter(r=>(r.kind==='f'?!noFronts:!noRoutes)&&!hidden.has(r.side)&&(focus||!r.twin&&(!years||overlaps(r.years,years))))
   // Loads the times of a campaign once and gives each of its ships a track.
   async function voyage(campaign){
     if(!campaign.days)return null
@@ -296,7 +297,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
     const sides=offers.flatMap(([c,map])=>map.sides(c)).filter(([,name],i,all)=>all.findIndex(s=>s[1]===name)===i)
     key.append(...sides.map(([colour,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',colour);return s}))
     const kinds=new Set(offers.flatMap(([c])=>c.routes.map(r=>r.kind)))
-    key.append(make('small',[['a','━▶ Advance','━▶ Vormarsch'],['r','╍▶ Retreat','╍▶ Rückzug'],['j','━▶ Journey or trade','━▶ Reise oder Handel'],['s','┈▶ By sea','┈▶ Zur See'],['l','━ ━▶ By air','━ ━▶ Aus der Luft'],['f','━━ Front','━━ Front']].filter(k=>kinds.has(k[0])).map(k=>k[1+german]).join('   ')))
+    key.append(make('small',[['a','━▶ Advance','━▶ Vormarsch'],['r','╍▶ Retreat','╍▶ Rückzug'],['j','━▶ Journey or trade','━▶ Reise oder Handel'],['d','━▶ Deportation','━▶ Deportation'],['s','┈▶ By sea','┈▶ Zur See'],['l','━ ━▶ By air','━ ━▶ Aus der Luft'],['f','━━ Front','━━ Front']].filter(k=>kinds.has(k[0])).map(k=>k[1+german]).join('   ')))
     if(offers.length>3)key.append(make('small',german?'Näher heran erscheinen weitere Routen.':'Zoom in to see more routes.'))
     host.append(heading,list,key)
   }

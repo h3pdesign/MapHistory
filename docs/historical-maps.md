@@ -2,7 +2,7 @@
 
 Every drawn map of [History of the World](history-of-the-world.md): what it shows, its sources and licences, its limits and how to rebuild it. Data files that are derived from ODbL or share-alike sources stay under the licence named in their section.
 
-**Contents:** [Railways](#railways) · [Ancient Egypt](#ancient-egypt) · [Mesopotamia](#mesopotamia) · [Hittite Empire](#hittite-empire) · [African kingdoms](#african-kingdoms) · [Ancient China](#ancient-china) · [Great Wall of China](#great-wall-of-china) · [Roman Empire](#roman-empire) · [Persia and Alexander](#persia-and-alexander) · [Persian empires](#persian-empires) · [Seleucid Empire](#seleucid-empire) · [Migration period](#migration-period) · [The Caliphates](#the-caliphates) · [Medieval Europe](#medieval-europe) · [Renaissance Europe](#renaissance-europe) · [Denmark](#denmark) · [German history](#german-history) · [Britain and Scotland](#britain-and-scotland) · [British expansion overseas](#british-expansion-overseas) · [Spanish, Portuguese and Dutch expansion](#spanish-portuguese-and-dutch-expansion) · [Byzantium and the Ottoman Empire](#byzantium-and-the-ottoman-empire) · [Crusades and crusader states](#crusades-and-crusader-states) · [Russian Empire](#russian-empire) · [Mongol Empire and Silk Road](#mongol-empire-and-silk-road) · [Khmer Empire and Thailand](#khmer-empire-and-thailand) · [Japan and the shoguns](#japan-and-the-shoguns) · [Minoan world](#minoan-world) · [Greek world](#greek-world) · [Phoenicians, Greek colonies and Carthage](#phoenicians-greek-colonies-and-carthage) · [Hundred Years' War](#hundred-years-war) · [Thirty Years' War](#thirty-years-war) · [Prussia](#prussia) · [American War of Independence](#american-war-of-independence) · [American Civil War](#american-civil-war) · [Canada](#canada) · [French history](#french-history) · [Louis XIV](#louis-xiv) · [Great Northern War](#great-northern-war) · [The Maya](#the-maya) · [Aztec Empire](#aztec-empire) · [Inca Empire](#inca-empire) · [Pirates of the Caribbean](#pirates-of-the-caribbean) · [South American wars of independence](#south-american-wars-of-independence) · [Seven Years’ War](#seven-years-war) · [French Revolution](#french-revolution) · [Napoleonic Europe](#napoleonic-europe) · [India](#india) · [History of the United States](#history-of-the-united-states) · [Korean history](#korean-history) · [Arctic and Antarctica](#arctic-and-antarctica) · [World Wars](#world-wars) · [Great Depression](#great-depression) · [Megalithic sites](#megalithic-sites) · [Naval battles](#naval-battles) · [Ancient shipwrecks](#ancient-shipwrecks)
+**Contents:** [Railways](#railways) · [Ancient Egypt](#ancient-egypt) · [Mesopotamia](#mesopotamia) · [Hittite Empire](#hittite-empire) · [African kingdoms](#african-kingdoms) · [Ancient China](#ancient-china) · [Great Wall of China](#great-wall-of-china) · [Roman Empire](#roman-empire) · [Persia and Alexander](#persia-and-alexander) · [Persian empires](#persian-empires) · [Seleucid Empire](#seleucid-empire) · [Migration period](#migration-period) · [The Caliphates](#the-caliphates) · [Medieval Europe](#medieval-europe) · [Renaissance Europe](#renaissance-europe) · [Denmark](#denmark) · [German history](#german-history) · [Britain and Scotland](#britain-and-scotland) · [British expansion overseas](#british-expansion-overseas) · [Spanish, Portuguese and Dutch expansion](#spanish-portuguese-and-dutch-expansion) · [Byzantium and the Ottoman Empire](#byzantium-and-the-ottoman-empire) · [Crusades and crusader states](#crusades-and-crusader-states) · [Knights Templar](#knights-templar) · [Russian Empire](#russian-empire) · [Mongols, Timur and the Silk Road](#mongols-timur-and-the-silk-road) · [Khmer Empire and Thailand](#khmer-empire-and-thailand) · [Japan and the shoguns](#japan-and-the-shoguns) · [Minoan world](#minoan-world) · [Greek world](#greek-world) · [Peloponnesian War](#peloponnesian-war) · [Phoenicians, Greek colonies and Carthage](#phoenicians-greek-colonies-and-carthage) · [Hundred Years' War](#hundred-years-war) · [Thirty Years' War](#thirty-years-war) · [Prussia](#prussia) · [American War of Independence](#american-war-of-independence) · [American Civil War](#american-civil-war) · [Canada](#canada) · [Native peoples of North America](#native-peoples-of-north-america) · [French history](#french-history) · [Louis XIV](#louis-xiv) · [Great Northern War](#great-northern-war) · [The Maya](#the-maya) · [Aztec Empire](#aztec-empire) · [Inca Empire](#inca-empire) · [Pirates of the Caribbean](#pirates-of-the-caribbean) · [South American wars of independence](#south-american-wars-of-independence) · [Seven Years’ War](#seven-years-war) · [French Revolution](#french-revolution) · [Napoleonic Europe](#napoleonic-europe) · [India](#india) · [History of the United States](#history-of-the-united-states) · [Korean history](#korean-history) · [Modern Middle East](#modern-middle-east) · [Arctic and Antarctica](#arctic-and-antarctica) · [World Wars](#world-wars) · [Great Depression](#great-depression) · [Cold War](#cold-war) · [Megalithic sites](#megalithic-sites) · [Naval battles](#naval-battles) · [Ancient shipwrecks](#ancient-shipwrecks)
 
 ## Roads of Europe
 
@@ -130,7 +130,7 @@ Borders of ancient empires were zones rather than lines. Those in deserts, in Ce
 - Routes: `data/campaigns/iran.txt`. They join places named in accounts of the wars, and the course between them is approximate.
 - Events: `data/chronology-iran.txt`, with links to encyclopedias at [Encyclopedia.com](https://www.encyclopedia.com) and to UNESCO. The region also takes in all other events in Iran and those that name its empires. The battlefield of Golnabad and Dayr al-Aqul are placed approximately.
 
-In **All regions** the map leaves 560 to 30 BCE to Alexander's map, and most neighbours to those of the caliphs and the Mongols from 637 to 1368. `scripts/iran.py` rebuilds this map and the next and holds the table of realms.
+In **All regions** the map leaves 560 to 30 BCE to Alexander's map, and most neighbours to those of the caliphs and the Mongols from 637 to 1507. `scripts/iran.py` rebuilds this map and the next and holds the table of realms.
 
 ## Seleucid Empire
 
@@ -310,6 +310,19 @@ Routes cover 30 campaigns, from the People's Crusade of 1096 to the Hospitallers
 
 The borders are approximate, above all towards the desert and east of the Orontes. Many districts were shared or paid both sides. Each date stands for several years, so a town can change hands within them. Some corrections to the neighbours were needed: the source lets the Mamluks rule from 1241 instead of 1250 and gives northern Syria to the Mongols after 1260. The sites of Civetot, Xerigordon, Inab, La Forbie and Myriokephalon are uncertain. `python3 scripts/crusades.py <folder>` rebuilds the map.
 
+## Knights Templar
+
+**1119–1319 · Knights Templar** appears by itself when you choose **Knights Templar**. It shows about 170 castles, houses and seats of the order from Scotland to Galilee, over the borders of 13 dates between 1130 and 1319. A square marks a castle, a red cross a house, a red dot the seat of the master or the main house of a country. Each one tells on a click how long the order held it. Among the other maps of these years only the castles and houses appear, because those maps draw the realms.
+
+Routes cover 18 chapters, from Hugh of Payns' journey to the West in 1127 to Jacques de Molay's voyage to France and the siege of Miravet. Seven of them are shared with the maps of the Crusades and the Caliphates. The region has 46 events of its own and takes those of other maps that concern the order. After 1312 the seats of its successors remain: the Order of Christ in Portugal and the Order of Montesa in Valencia.
+
+- Borders: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The crusader states are those of the [Crusades](#crusades-and-crusader-states). Coasts: [Natural Earth](https://www.naturalearthdata.com), public domain.
+- Castles and their years: mainly the article [Templari](https://www.treccani.it/enciclopedia/templari_(Enciclopedia-dell'-Arte-Medievale)/) of the Enciclopedia dell'Arte Medievale, for German houses the [Templerlexikon](https://tu-dresden.de/gsw/fovog/textedaten/templerlexikon/templerniederlassungen) of TU Dresden, for England British History Online and Addison's history of 1842. Positions, and many French houses, come from [Wikidata](https://www.wikidata.org), CC0. The list stands in `scripts/templars.py`.
+- Routes: `data/campaigns/templars.txt`. The course between the named places is approximate, above all of the two journeys to the West and back.
+- Events: `data/chronology-templars.txt`, each with its own source.
+
+The list is a selection. The order had many hundreds of houses, and later owners confuse the record, since most went to the Hospitallers. For most houses the year in which the order received them was not found. They are shown from 1180 and say so on their card. La Roche Guillaume, La Roche Roussel and Caco are left out because their sites are disputed. Several castles in the Levant were lost and won back, and only the longer breaks are shown. The day of Jacques de Molay's death is given as 11, 18 or 19 March 1314. `python3 scripts/templars.py <folder>` rebuilds the map.
+
 ## Russian Empire
 
 **1462–1917 · Russian Empire** appears by itself when you choose that region. Its borders follow the timeline in 18 steps, from the Grand Principality of Moscow through the conquest of Siberia to Alaska, Central Asia and the eve of the First World War. Towns appear once they were founded. **Campaigns and the way east** holds 41 chapters, from Novgorod and the Ugra through Yermak, Bering, Russian America, Suvorov, the Caucasus and the Crimean War to the Baltic Fleet’s voyage to Tsushima.
@@ -321,9 +334,9 @@ The region joins what other themes already tell about Russia: 145 events of its 
 
 Cliopatria leaves out Chukotka beyond 180 degrees; it is coloured with the land west of it. Borders in Siberia and the steppe mark claims rather than firm control, and one step stands for the years around it. Routes join documented stops, and their course in between is approximate. Dates are Gregorian from 1700, before that Julian as in the sources. `scripts/russia.py` rebuilds the map from the files named at its top.
 
-## Mongol Empire and Silk Road
+## Mongols, Timur and the Silk Road
 
-**1206–1368 · Mongol Empire and Silk Road** appears by itself when you choose **Mongol Empire & Silk Road**. It shows the empire, its khanates and their neighbours in 16 stages, the main land and sea routes of the Silk Road and about 95 towns with notes. The borders follow the last visible year. With the whole period visible they show the four khanates of 1294. Sixteen campaign buttons lead from China to Hungary, to Japan, Java and Syria, along Marco Polo's journey and along the Black Death. While the visible years end between 1347 and 1353, dots mark 195 towns that plague had reached. Red dots are new in the last visible year.
+**1162–1758 · Mongols, Timur and the Silk Road** appears by itself when you choose **Mongols, Timur & Silk Road**. It shows the steppe before Chinggis Khan, his empire and its khanates, the empire of Timur and his heirs, and the Mongols of the steppe until the fall of the Dzungars, with their neighbours in 42 stages, the main land and sea routes of the Silk Road (until 1500) and about 115 towns with notes. Seven buttons set the years of an age. The borders follow the last visible year. With the whole period visible they show the four khanates of 1294. Campaign buttons lead from Temüjin's first wars to China and Hungary, to Japan, Java and Syria, along Marco Polo's journey and the Black Death, with Timur to Delhi, Ankara and Yelets, and later to Tumu, Lhasa and the Ili. While the visible years end between 1347 and 1353, dots mark 195 towns that plague had reached. Red dots are new in the last visible year.
 
 The journeys of Changchun, John of Plano Carpini, William of Rubruck, Marco Polo, Rabban Bar Sauma and Ibn Battuta open in Discovering the World.
 
@@ -331,6 +344,11 @@ The journeys of Changchun, John of Plano Carpini, William of Rubruck, Marco Polo
 - Silk Road: [digitised routes by Kovács](https://doi.org/10.5281/zenodo.22734751) (CC BY 4.0). They combine many centuries, not only the Mongol period.
 - Plague towns: [plague outbreaks after Biraben, prepared by Hotham](https://doi.org/10.5281/zenodo.24136717) (CC BY 4.0). The list covers mainly western and central Europe, so gaps elsewhere do not mean that a place was spared. It names 1348 for Marseille and Alexandria, while the events follow newer studies with 1347.
 - Towns, notes, campaigns and routes were set by hand from the sources named with each event. Routes are simplified, and the sites of some battles and moving camps are approximate.
+
+- Before 1206 the peoples of the steppe have names but no borders, after [Pelliot](https://www.treccani.it/enciclopedia/mongoli_(Enciclopedia-Italiana)/). Temüjin's year of birth (1155, 1162 or 1167), the dates of his first wars and most of their sites are uncertain, above all Baljuna.
+- After 1368 the source is coarse. From 1530 to 1580 it gives the Tümed of Altan Khan much of the west, where the Oirats lived.
+
+In **All regions** the map leaves most neighbours after 1368 to the maps of Europe, Russia, Persia, India and the Ottomans, and draws Timur's empire, the Turkmens and China itself.
 
 Steppe borders were never lines on the ground. `scripts/mongols.py` rebuilds the files and describes its inputs.
 
@@ -382,6 +400,42 @@ Build: `python3 scripts/japan.py FOLDER` and `python3 scripts/roads_east.py`, th
 ## Greek world
 
 The **Greek world** region joins the maps of its time. It opens with the colonies and Carthage, continues from 359 BCE with Persia, Alexander and his successors, and from 30 BCE with the Roman provinces. Its buttons lead from the colonies on the Black Sea to the Wars of the Successors. The **Roman world** does the same for its early years: before 91 BCE it shows Carthage and Rome, with buttons for the three Punic Wars, the Barcids in Spain and Hannibal’s march. [greekMap.js](../src/greekMap.js) and [romanMap.js](../src/romanMap.js) choose the map from the visible years.
+
+## Peloponnesian War
+
+**431–404 BCE · Peloponnesian War** appears by itself when you choose that region. It follows the war as Thucydides tells it and, from 411 BCE, Xenophon.
+
+- **The two alliances** in twelve stages from 435 to 404 BCE: Athens and the cities that paid it tribute, its allies with their own rule, cities that revolted, Sparta, the Peloponnesian League and Sparta's other allies, neutral cities and Persia. While the whole war is visible the map shows the sides of 431 BCE.
+- **116 routes** of armies and fleets in 16 campaigns, from Corcyra and Potidaea to Aegospotami. The passage for each stands in `data/campaigns/peloponnesian.txt`.
+- **The siege of Syracuse** in ten steps on the plan of the city, each with its walls, forts, attacks and a short account.
+- 60 events were added to those already there, each with a link to its passage.
+
+**Sources.** Thucydides and Xenophon's *Hellenica* in the English editions of the [Perseus Digital Library](https://www.perseus.tufts.edu/hopper/), coast from [Natural Earth](https://www.naturalearthdata.com/), public domain. Named places were compared with [Pleiades 4.1](https://doi.org/10.5281/zenodo.15540082). The main passages for the sides (T Thucydides, X *Hellenica*):
+
+| Region | Changes | Passages |
+| --- | --- | --- |
+| Allies at the start | both alliances | T 2.9 |
+| Corcyra, Rhegium, Leontini | with Athens 433 | T 1.44, 3.86 |
+| Olynthus and the Chalcidians | revolt 432 | T 1.58 |
+| Odrysian Thrace | with Athens 431 to 424 | T 2.29, 4.101 |
+| Lesbos | revolts 428, taken 427 | T 3.2, 3.50 |
+| Plataea | falls 427 | T 3.52–68 |
+| Sicily | 427 to 424, peace of Gela | T 3.86–90, 4.58–65 |
+| Cythera | Athenian 424 | T 4.53–57 |
+| Amphipolis, Acanthus | with Brasidas 424 | T 4.84–88, 4.102–106 |
+| Argos, Mantinea, Elis | with Athens 420, Mantinea back 417 | T 5.47, 5.81 |
+| Achaea | with Sparta 417 | T 5.82 |
+| Melos | taken 416 | T 5.84–116 |
+| Sicily and Italy | 415 to 413 | T 6.44–52, 6.88, 7.33, 7.57–58 |
+| Chios, Miletus, Ionia | revolt 412 | T 8.14–23 |
+| Rhodes, Hellespont, Byzantium, Thasos, Euboea | revolt 411 | T 8.44, 8.61–64, 8.80, 8.95 |
+| Chalcedon, Byzantium, Thasos | regained 408 to 407 | X 1.3, 1.4.9 |
+| Selinus, Himera, Acragas, Gela, Camarina | to Carthage 409 to 405 | X 1.1.37, 1.5.21, 2.3.5 |
+| All others | to Sparta 405 and 404 | X 2.2.1–9, 2.2.20, 2.3.6 |
+
+**Limits.** Nobody drew the borders of these cities. The regions were placed by hand after towns, rivers and mountains, so every line is approximate. Each region shows one side at a time: cities within it could differ, and Macedonia, which changed sides several times, keeps one colour. The cities of Asia are shown as Persian after 404, though that was settled only later. In Syracuse the course of the Athenian walls, the counter-walls and the forts is known only from the text, and Leon, Labdalum, the Circle and the forts on Plemmyrium have no certain site. The place of the surrender at the river Assinarus is approximate, and so are the places marked as such. Courses at sea are plausible lines between known stops.
+
+`python3 scripts/peloponnesian.py SOURCES` rebuilds the map and `scripts/campaigns.py` the routes and the siege from `data/campaigns/peloponnesian.txt` and `syracuse.txt`. The texts of the ten steps stand in [peloponnesianMap.js](../src/peloponnesianMap.js). `scripts/places.py` knows the new towns but was not run again, so 24 small ones have no founding date yet.
 
 ## Phoenicians, Greek colonies and Carthage
 
@@ -474,6 +528,23 @@ Arrows show 19 journeys, trades and wars: Champlain, Jolliet and Marquette, the 
 **Limits.** Pale colours are claims. New France, Rupert’s Land and the North-Western Territory were claims over the lands of First Nations and Inuit, who are named on the map but have no drawn borders. The settled area of New France, the watershed of Hudson Bay and the border of Quebec from 1763 are drawn by hand. Some short-lived lines are left out, such as those of the Stickeen Territories, the disputed west of Ontario before 1889 and the changes of the districts between 1882 and 1897. In the United States and Mexico the map only gives the outline of each time.
 
 Build: `python3 scripts/canada.py SOURCES`, then `scripts/campaigns.py` and `scripts/history.py`.
+
+## Native peoples of North America
+
+**Ice Age–today · Native peoples of North America** appears by itself when you choose **Native peoples of North America**. It runs from the footprints at White Sands through the mound builders, the Ancestral Pueblos, the confederacies and nations of the time of contact, wars, treaties and forced removals to the nations of today, from Mexico to the Arctic. The Maya, Aztecs and Inca have maps of their own.
+
+The colours show the ten culture areas and, in the last visible year, the land that Native peoples had not yet ceded or lost. Pale colours mark land whose claim stayed open or was settled by a modern treaty. From 1870 the reservations and reserves appear with their borders of today. Zoom in for 190 peoples with their own names, 33 cultures and confederacies, 157 places, 12 trade roads, 3,036 small reserves and the names and years of the cessions. The region adds 173 events and shares about 45 with other themes. Arrows show 21 migrations, wars and removals, among them the Trail of Tears. The maps of the United States and Canada share many of them.
+
+- Cessions in the United States: the 1899 maps of Charles C. Royce as [Tribal Lands Ceded to the United States](https://data.fs.usda.gov/geodata/edw/datasets.php) of the US Forest Service, public domain. Nations and dates: [Wovoka.org](https://doi.org/10.5281/zenodo.23584965), www.wovoka.org/land, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Canada: historic and modern treaties of Crown-Indigenous Relations and Northern Affairs Canada, reserves of Natural Resources Canada, [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada).
+- Reservations of today: US Census Bureau 2023, public domain. States and lakes: [Natural Earth](https://www.naturalearthdata.com).
+- Peoples, cultures, places and trade roads: `data/natives.txt`, drawn and dated by hand. Points were compared with Wikidata.
+- Events: `data/chronology-natives.txt`, above all after [Native Voices](https://www.nlm.nih.gov/nativevoices/timeline/index.html) of the National Library of Medicine, [The Canadian Encyclopedia](https://www.thecanadianencyclopedia.ca), the National Park Service and Encyclopedia.com.
+- Routes: `data/campaigns/natives.txt`. They join documented stops. The course between them is approximate.
+
+**Limits.** Homelands overlapped, were shared and moved, so the map gives names without borders and draws cultures and confederacies as soft, approximate shapes. The culture areas are a later classification by scholars. A cession is the view of the state that made the treaty. Many were forced, disputed or never understood as a sale. Royce begins in 1784: the years in the old colonies, Texas, California, Alaska, Quebec and the Atlantic provinces are estimates for whole districts. Before the year 1000 the map shows cultures and places only. Mexico south of the first missions is not covered. Reservations were often larger than their borders of today.
+
+Build: `python3 scripts/natives.py SOURCES`, or with `--texts` after a change in `data/natives.txt`, then `scripts/campaigns.py` and `scripts/history.py`.
 
 ## French history
 
@@ -638,6 +709,22 @@ Arrows show 11 wars, from Gwanggaeto’s march to Silla in 400 to the Korean War
 
 To rebuild, run `python3 scripts/korea.py FOLDER`, whose header lists the files it needs.
 
+## Modern Middle East
+
+**1918 to today · Modern Middle East** appears by itself when you choose **Modern Middle East**. It runs from the end of the Ottoman Empire to 2026. The borders follow the last visible year in 21 steps: the British and French mandates, the Kingdom of Saudi Arabia, the armistice lines of 1949, the lands held after 1967, Sinai's return, divided Cyprus, the two Yemens, and the lands of armed groups in Lebanon, Iraq, Syria and Yemen. Ten buttons lead through the ages.
+
+Five colours tell how a land was ruled: independent, under British rule, French mandate, occupied, annexed or disputed, and self-governing or held by armed groups. Within one colour, tints only keep neighbours apart. Zoom in for more towns and relief with cells of about 60 m.
+
+The region adds 133 events, each with its source, and shares the older ones that concern it, among them the founding of Israel, the Oslo Accords and the sea fights of 1967 and 1973. Arrows show 21 wars and journeys, from the Greek landing at Smyrna in 1919 to the fall of Assad in 2024, and the campaigns of 1941 in Iraq, Syria and Iran are shared with the Second World War.
+
+- Borders: [Natural Earth](https://www.naturalearthdata.com/) (public domain). `scripts/mideast.py` cuts the lands of today into pieces, and its table `STATES` says who held each piece in which years. The Israeli lines of 1975 and 1980 in Sinai, the zones in southern Lebanon and the lands of armed groups in Iraq and Syria are drawn by hand from published descriptions.
+- Events: above all the Encyclopedia of the Modern Middle East and North Africa and the Dictionary of the Israeli-Palestinian Conflict on [encyclopedia.com](https://www.encyclopedia.com/), then the [Council on Foreign Relations](https://www.cfr.org/), the [House of Commons Library](https://commonslibrary.parliament.uk/), [Human Rights Watch](https://www.hrw.org/), the United Nations and news archives, in `data/chronology-mideast.txt`.
+- Routes: `data/campaigns/mideast.txt`. They join places named in the accounts.
+
+**Limits.** Following the United Nations, the map shows the West Bank with East Jerusalem, the Gaza Strip and the Golan Heights as occupied and not as part of a state. Occupied or disputed land carries the name of the power that held it, which is no statement about the right to it. Many borders in Arabia were never surveyed before the later 20th century and are shown as they run today. Lands held by armed groups changed from month to month, so one picture stands for several years. The numbers of dead are those of the linked sources and are often disputed. Events of 2025 and 2026 are recent, and their accounts may still change. The course of routes between their stops is approximate.
+
+To rebuild the borders, run `python3 scripts/mideast.py FOLDER`, whose header lists the files it needs.
+
 ## History of the United States
 
 **History of the USA · colonies to today** appears by itself when you choose **History of the USA**. It runs from Saint Augustine in 1565 to Artemis I. The map shows who held which part in the last visible year, in about 230 stages: the colonies of Spain, France, Britain, the Netherlands and Sweden, the thirteen states and their western claims, every territory and state since 1787, the Republic of Texas, the Confederate states, the lands gained from France, Spain, Britain, Mexico and Russia, and those overseas. Fifteen buttons lead through the periods.
@@ -670,11 +757,14 @@ To rebuild, run `python3 scripts/usa.py FOLDER`, whose header lists the files it
 
 **Inventions** in the history panel shows or hides 1,064 inventions on any map. A region with its own map shows those of its area and years. It is on at the start. Choose **Inventions** as the region to see them alone. They run from the wheel to the cloned sheep Dolly, and 768 of them are European from 1700 to 1950. [chronology-inventions.txt](../data/chronology-inventions.txt) holds 969 of them. The other 95 were already in the database and carry the mark `9` as well. Each one names its source, mostly biographies at [Encyclopedia.com](https://www.encyclopedia.com/) (including the Dictionary of Scientific Biography), the [Deutsche Biographie](https://www.deutsche-biographie.de/), the [National Inventors Hall of Fame](https://www.invent.org/), [Treccani](https://www.treccani.it/) and the [Austrian Biographical Lexicon](https://www.biographien.ac.at/). Points mark the town of the invention, first demonstration or workshop, not the building. Many inventions had several fathers. The year is that of the patent, first working example or first use, as the text says.
 
-**1914 · First World War** and **1939 · Second World War** show the states of July 1914 and August 1939, drawn at screen resolution. They open when you choose the war as a region. A state takes the colour of its side from the year in which it entered the war, so the map changes as you move the timeline. Colonies follow their mother country. The first war also lists Shackleton’s Endurance expedition, which sailed as it began, with its route in [Discovering the World](expeditions.md). The buttons under **Campaigns** show 12 campaigns of the first war and 17 of the second with about 300 advances, retreats, landings, air raids and front lines. The [event list](../data/chronology-worldwars.txt) adds 208 battles and turning points in English and German. **All years** also shows what the bombing left behind, from the bomb that killed three experts in Göttingen in 2010 to finds in 2026.
+**1914 · First World War** and **1939 · Second World War** show the states of July 1914 and August 1939, drawn at screen resolution. They open when you choose the war as a region. A state takes the colour of its side from the year in which it entered the war, so the map changes as you move the timeline. Colonies follow their mother country. The first war also lists Shackleton’s Endurance expedition, which sailed as it began, with its route in [Discovering the World](expeditions.md). The buttons under **Campaigns** show 12 campaigns of the first war and 23 of the second with their advances, retreats, landings, air raids, deportations and front lines. The [event list](../data/chronology-worldwars.txt) adds 309 battles and turning points in English and German. **All years** also shows what the bombing left behind, from the bomb that killed three experts in Göttingen in 2010 to finds in 2026.
+
+**The second war day by day.** Its map shows who held which land on 17 dates, from the end of 1937 to 14 August 1945, with the main front lines. Paler land is occupied by the side of that colour, and Partisan areas in Yugoslavia and Albania have their own. The date stands at the top of the map. Buttons choose a date and a play button runs through them. Otherwise the map takes the last date within the visible years, or that of the chosen campaign.
 
 **Hunt for the Bismarck 1941** plays by day and hour. Bismarck, Prinz Eugen, ten British ships and groups and the Catalina that found her move along their courses from 18 May to 1 June, with 16 moments to stop at. Choose it under **Campaigns**, or **Follow the hunt** on the card of one of its eight events.
 
-- Borders: [worldwars.py](../scripts/worldwars.py) joins today's provinces and districts into the states of the time, so a border follows the present administrative line nearest to the old one and can be some kilometres off. Sources are [Natural Earth](https://www.naturalearthdata.com/) (public domain) and [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0). Its districts for Poland, Lithuania, Russia and Slovakia come from OpenStreetMap under the [ODbL](https://opendatacommons.org/licenses/odbl/). The borders do not change during a war. The front lines show who held the land.
+- Borders: [worldwars.py](../scripts/worldwars.py) joins today's provinces and districts into the states of the time, so a border follows the present administrative line nearest to the old one and can be some kilometres off. Sources are [Natural Earth](https://www.naturalearthdata.com/) (public domain) and [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0). Its districts for Poland, Lithuania, Russia and Slovakia come from OpenStreetMap under the [ODbL](https://opendatacommons.org/licenses/odbl/). The borders of the first war do not change. Its front lines show who held the land.
+- Land held from 1937 to 1945: [fronts/ww2.txt](../data/fronts/ww2.txt), drawn by hand for this map and turned into areas by `scripts/fronts.py`. A front joins towns whose day of capture is known. It is right to about 30 km near them and rougher in between, above all in China, Burma and the Partisan areas. The front of June 1944 was compared with the map [Europe in April 1944](https://germanhistorydocs.org/en/nazi-germany-1933-1945/europe-in-april-1944) of the Research Institute for Military History. Small pockets and many islands are left out.
 - Campaigns: the routes in [ww1.txt](../data/campaigns/ww1.txt) and [ww2.txt](../data/campaigns/ww2.txt) join towns named in the accounts. The lines between them are schematic. Main sources are [1914-1918-online](https://encyclopedia.1914-1918-online.net/), the [Imperial War Museums](https://www.iwm.org.uk/), the [National Army Museum](https://www.nam.ac.uk/), the [Naval History and Heritage Command](https://www.history.navy.mil/) and Earl F. Ziemke's [Stalingrad to Berlin](https://ibiblio.org/hyperwar/USA/USA-EF-Defeat/).
 - The hunt for the Bismarck: positions and times come from the signals in the [Admiralty war diary](https://www.kbismarck.com/admiralty-war-diary.html), the despatches of [Tovey](https://www.hmshood.org.uk/reference/official/adm234/adm234-509tovey.htm) and [Somerville](https://kbismarck.com/somerville-dispatch.html), the [London Gazette](https://thegazette.co.uk/London/issue/38098/supplement/4864/data.pdf) for Dorsetshire, and the [German account](https://kbismarck.com/bismarck-atlantic-operation.html) of the operation. The ships reckoned their positions without seeing the sun for days, so reports of the same hour differ by up to 30 km and more, and the lines balance them. Drawn without a reported position: the way through the Baltic and the Belts, the Bismarck between losing contact on 25 May and the Catalina, her last night, and Prinz Eugen after 24 May, whose meetings with two tankers are known by day only. Times before 23 May are those of the German account.
 - Casualty figures are estimates and differ between sources. Each event links to the one it uses. Recent bomb finds rest partly on press reports.
@@ -686,6 +776,20 @@ Choose **Great Depression, 1929** as the region to follow the crash of 1929 and 
 - Sources: mostly the *Encyclopedia of the Great Depression* and the *Encyclopedia of Latin American History and Culture* at [Encyclopedia.com](https://www.encyclopedia.com) and [Federal Reserve History](https://www.federalreservehistory.org), then archives, central banks, national libraries and universities. Every event links to one.
 
 **Limits.** Points mark a parliament, central bank or town that stands for a whole country. That is most approximate for the Prairies, the Dust Bowl, the Gold Coast and the Japanese silk villages. Numbers of the unemployed, and of people sent to Mexico, are estimates that differ between books.
+
+## Cold War
+
+**1945–1991 · Cold War** appears by itself when you choose **Cold War**. The map covers the whole world from 1946 to 1991 and colours every state by its camp: the United States and NATO, their other allies, the Soviet Union and the Warsaw Pact, its other allies, China and its allies after the break with Moscow, non-aligned or neutral states, and colonies or occupied land. Nine buttons lead through the periods. In between, the map follows the timeline year by year, so it shows for example the independence of 17 African states in 1960. Each year shows the state of its last day, which is why the Soviet Union is gone in 1991. While all years are visible, the map shows 1985.
+
+The region adds 131 events, from the defection of Igor Gouzenko in 1945 to the end of the Soviet Union, and shares about 85 with other regions, among them the Berlin Airlift, the Hungarian Uprising and the Korean War. Arrows show 16 crises, wars and flights: the Iron Curtain, the air corridors to Berlin, Hungary 1956, Prague 1968, the U-2, Gagarin’s orbit, Cuba, the Congo, Vietnam with the Ho Chi Minh Trail, Bangladesh, Santo Domingo and Grenada, Angola, the Ogaden, Afghanistan, Flight 007 and Mathias Rust. The Korean War is shared with [Korean history](#korean-history).
+
+- Borders: [coldwar.py](../scripts/coldwar.py) joins the countries and provinces of [Natural Earth](https://www.naturalearthdata.com/) (public domain). The table `STATES` in it gives every change with its year.
+- Events: [chronology-coldwar.txt](../data/chronology-coldwar.txt), mostly after the [Milestones](https://history.state.gov/milestones) of the Office of the Historian in the US Department of State and encyclopedia.com, then the National Security Archive, NASA, the Berlin Wall Foundation and other institutions. Many of these sources are American. Events that name the blocs also come from the other lists.
+- Routes: [coldwar.txt](../data/campaigns/coldwar.txt), put together from general accounts, with the stops at known places.
+
+**Limits.** The colours simplify. Allied means a treaty, bases or massive military aid, and the first year is our choice where relations grew slowly, for example Egypt from 1967 to 1975, Iraq from 1972 or Somalia before 1977. Many non-aligned states leaned to one side, such as India after its treaty with Moscow in 1971. China and Albania change colour in 1961, although their break with Moscow took years. Borders follow the present lines nearest to the old ones: the two Vietnams meet on a parallel at the Ben Hai river, the Berlin Wall is drawn roughly, and Kashmir and other disputed land follow Natural Earth. Trieste, the zones within occupied Germany and Austria, and short-lived states such as Katanga and Biafra are left out. Flights and sea routes are approximate. Gagarin’s orbit is calculated from its inclination and length. Death tolls differ between sources.
+
+To rebuild, run `python3 scripts/coldwar.py FOLDER`, whose header lists the files it needs.
 
 ## Megalithic sites
 

@@ -1,0 +1,412 @@
+# Native peoples of North America, read by scripts/natives.py. Positions are approximate:
+# homelands overlapped and moved, and many had no borders in the European sense.
+
+[peoples]
+# rank | common name~German if different | the people's own name | longitude,latitude | first year | last year
+# Names stand where the people lived in these years. After about 1880 the reservations of today take over.
+0|Unangax̂ (Aleut)~Unangax̂ (Aleuten)|Unangax̂|-168,53.3|1450|2026
+0|Iñupiat|Iñupiat|-157,69.6|1450|2026
+0|Yup’ik|Yup’ik|-161.5,60.8|1450|2026
+1|Sugpiaq (Alutiiq)|Sugpiaq|-153.8,57.4|1450|2026
+1|Inuvialuit|Inuvialuit|-131.5,69.3|1450|2026
+0|Inuit|Inuit|-93,66|1450|2026
+1|Inuit of Nunavik~Inuit von Nunavik|Nunavimmiut|-74.5,60|1450|2026
+1|Inuit of Labrador~Inuit von Labrador|Nunatsiavummiut|-62.3,56.6|1450|2026
+1|Inuit of Baffin Island~Inuit der Baffininsel|Inuit|-70.5,67.6|1450|2026
+0|Kalaallit|Kalaallit|-50.5,66.8|1450|2026
+1|Dena’ina|Dena’ina|-152.6,61.2|1450|2026
+1|Ahtna|Ahtna|-145,62.2|1450|2026
+1|Koyukon|Denaa|-155.5,65.4|1450|2026
+2|Tanana|Dena|-147.5,64.3|1450|2026
+0|Gwich’in|Gwich’in|-141,66.9|1450|2026
+1|Tutchone|Dän|-137,62.3|1450|2026
+2|Kaska|Dene|-129.3,60.2|1450|2026
+1|Sahtú Dene|Sahtú Dene|-124.5,65.3|1450|2026
+1|Tłı̨chǫ (Dogrib)|Tłı̨chǫ|-116.6,63.6|1450|2026
+0|Dene (Chipewyan)|Dënesųłı̨né|-105.5,60.3|1450|2026
+1|Dane-zaa (Beaver)|Dane-zaa|-120.4,56.6|1450|2026
+1|Dakelh (Carrier)|Dakelh|-124.4,54.2|1450|2026
+1|Tsilhqot’in|Tsilhqot’in|-124,51.9|1450|2026
+0|Cree|Nêhiyawak|-100.5,55|1450|2026
+1|James Bay Cree~Cree der James Bay|Eeyou|-76,52.6|1450|2026
+0|Innu|Innu|-65.5,52.5|1450|2026
+2|Atikamekw|Atikamekw|-73.6,48.4|1450|2026
+1|Beothuk|Beothuk|-56.4,49|1450|1829
+0|Ojibwe|Anishinaabe|-88.3,50|1450|2026
+1|Tlingit|Lingít|-134.3,58.2|1450|2026
+0|Haida|X̱aayda|-132.2,53.2|1450|2026
+1|Tsimshian|Ts’msyen|-129.6,54.2|1450|2026
+2|Nisga’a|Nisg̱a’a|-129.1,55.2|1450|2026
+2|Gitxsan|Gitxsan|-127.6,55.4|1450|2026
+2|Heiltsuk|Haíɫzaqv|-128,52.3|1450|2026
+2|Nuxalk|Nuxalk|-126.6,52.5|1450|2026
+1|Kwakwaka’wakw|Kwakwa̱ka̱’wakw|-126.6,50.8|1450|2026
+1|Nuu-chah-nulth|Nuučaan̓uł|-126,49.4|1450|2026
+0|Coast Salish~Küsten-Salish|Coast Salish|-122.8,48.3|1450|2026
+2|Makah|Qʷidiččaʔa·tx̌|-124.5,48.2|1450|2026
+2|Quinault|Quinault|-123.9,47.4|1450|2026
+1|Chinook|Chinook|-123.4,46.1|1450|1870
+2|Kalapuya|Kalapuya|-123.1,44.6|1450|1856
+2|Coos|Coos|-124,43.4|1450|1856
+2|Rogue River peoples~Völker am Rogue River|Takelma, Shasta|-123.2,42.4|1450|1856
+2|Yurok|Yurok|-123.9,41.3|1450|2026
+2|Hupa|Natinixwe|-123.4,41.05|1450|2026
+2|Karuk|Karuk|-123.2,41.7|1450|2026
+1|Secwépemc (Shuswap)|Secwépemc|-120.3,51.2|1450|2026
+2|Nlaka’pamux|Nlaka’pamux|-121.3,50.1|1450|2026
+2|Syilx (Okanagan)|Syilx|-119.4,49.5|1450|2026
+1|Ktunaxa (Kutenai)|Ktunaxa|-115.6,49.5|1450|2026
+1|Yakama|Yakama|-120.6,46.6|1450|2026
+0|Nez Perce|Nimíipuu|-116.4,46|1450|1877
+2|Cayuse and Umatilla~Cayuse und Umatilla|Imatalamłáma, Weyíiletpuu|-118.7,45.5|1450|2026
+2|Spokane|Spokane|-117.9,47.8|1450|2026
+2|Coeur d’Alene|Schitsu’umsh|-116.6,47.4|1450|2026
+1|Salish (Flathead)|Séliš|-113.9,46.9|1450|2026
+2|Klamath and Modoc~Klamath und Modoc|Maklaks|-121.5,42.3|1450|1873
+1|Northern Paiute~Nördliche Paiute|Numu|-118.8,41.2|1450|2026
+1|Western Shoshone~Westliche Schoschonen|Newe|-116.2,39.8|1450|2026
+0|Shoshone~Schoschonen|Newe|-110.3,42.6|1450|2026
+2|Bannock|Bannock|-112.9,43.4|1450|2026
+2|Goshute|Goshute|-113.8,40.2|1450|2026
+2|Washoe|Wašišiw|-119.8,39|1450|2026
+0|Ute|Núuchi-u|-108.6,39|1450|2026
+1|Southern Paiute~Südliche Paiute|Nuwuvi|-113.8,37.2|1450|2026
+2|Pomo|Pomo|-123.1,39.1|1450|2026
+2|Wintu|Wintu|-122.4,40.6|1450|2026
+2|Yana|Yana|-121.7,40.3|1450|1867
+2|Maidu|Maidu|-121.2,39.7|1450|2026
+1|Miwok|Miwok|-120.6,38.2|1450|2026
+2|Ohlone|Ohlone|-121.6,37|1450|1834
+1|Yokuts|Yokuts|-119.9,36.4|1450|2026
+1|Chumash|Chumash|-119.8,34.65|1450|2026
+2|Tongva|Tongva|-118.1,34|1450|2026
+2|Cahuilla|Cahuilla|-116.4,33.7|1450|2026
+2|Kumeyaay|Kumeyaay|-116.4,32.8|1450|2026
+1|Hopi|Hopi|-110.5,35.9|1450|2026
+2|Zuni|A:shiwi|-108.85,35.07|1450|2026
+2|Acoma|Haak’u|-107.6,34.8|1450|2026
+1|Pueblos of the Rio Grande~Pueblos am Rio Grande|Tiwa, Tewa, Towa, Keres|-106.2,35.7|1450|2026
+0|Navajo|Diné|-109.2,36.6|1500|2026
+0|Apache|Ndé|-108.6,33|1500|1886
+1|Jicarilla Apache|Abáachi|-105.2,36.6|1600|1883
+1|Mescalero Apache|Mashgalénde|-104.8,32.6|1600|1873
+1|Akimel O’odham (Pima)|Akimel O’odham|-111.9,33.1|1450|2026
+1|Tohono O’odham (Papago)|Tohono O’odham|-112.3,31.9|1450|2026
+2|Havasupai and Hualapai~Havasupai und Hualapai|Havasu ’Baaja, Hwal’bay|-113,35.9|1450|2026
+2|Yavapai|Yavapai|-112.7,34.6|1450|2026
+2|Mojave|Aha Makhav|-114.5,34.9|1450|2026
+2|Quechan|Kwatsáan|-114.6,32.9|1450|2026
+2|Karankawa|Karankawa|-96.9,28.4|1450|1858
+2|Coahuiltecan peoples~Coahuilteken|Coahuiltecan|-99,27.8|1450|1800
+2|Tonkawa|Tickanwa·tic|-97.3,30.5|1600|1859
+0|Blackfoot|Niitsitapi|-112.6,50.3|1650|2026
+2|Gros Ventre|A’aninin|-108.8,48.3|1700|2026
+1|Assiniboine|Nakoda|-104.6,49.6|1650|2026
+2|Tsuut’ina|Tsuut’ina|-114.3,51.2|1700|2026
+1|Plains Cree~Plains-Cree|Nêhiyawak|-108.4,52.7|1700|2026
+0|Crow|Apsáalooke|-107.9,45.6|1600|2026
+0|Lakota|Lakȟóta|-102,44.3|1770|2026
+0|Dakota|Dakhóta|-94.9,45.1|1450|1862
+1|Yankton and Yanktonai~Yankton und Yanktonai|Iháŋktȟuŋwaŋ|-98.3,45.4|1700|2026
+0|Cheyenne|Tsétsêhéstâhese|-103.4,41|1780|1876
+1|Arapaho|Hinono’eino|-105,39.7|1780|1876
+0|Comanche|Nʉmʉnʉʉ|-101.2,33.4|1720|1875
+1|Kiowa|Cáuigù|-99.7,35.2|1790|1875
+1|Kiowa|Cáuigù|-103.6,43.6|1680|1789
+1|Pawnee|Chaticks si Chaticks|-98.7,41.2|1500|1875
+1|Osage|Wazhazhe|-93.8,37.8|1600|1825
+2|Kaw (Kansa)|Kaáⁿze|-96.3,39.2|1650|1872
+2|Omaha|Umoⁿhoⁿ|-96.6,42.2|1700|2026
+2|Ponca|Páⁿka|-98,42.7|1700|1877
+2|Otoe and Missouria~Otoe und Missouria|Jiwere|-96,40.7|1700|1881
+2|Iowa|Báxoje|-93.8,41.8|1600|1836
+1|Mandan and Hidatsa~Mandan und Hidatsa|Nueta, Hiraacá|-101.4,47.4|1450|2026
+2|Arikara|Sahnish|-100.4,45.7|1600|1862
+1|Wichita|Kitikiti’sh|-98.3,36.6|1450|1867
+0|Haudenosaunee (Iroquois)~Haudenosaunee (Irokesen)|Haudenosaunee|-76.4,43|1450|1784
+2|Seneca|Onöndowa’ga:’|-77.6,42.5|1450|2026
+2|Onondaga|Onöñda’gega’|-76.1,42.6|1450|2026
+2|Oneida|Onʌyoteˀa·ká·|-75.3,43.3|1450|2026
+2|Mohawk|Kanien’kehá:ka|-74.4,43.3|1450|1783
+0|Wendat (Huron)~Wendat (Huronen)|Wendat|-79.7,44.6|1450|1650
+2|Neutral~Neutrale|Attawandaron|-80,43.2|1500|1651
+2|Erie|Erie|-79.9,42|1500|1656
+1|Susquehannock|Susquehannock|-76.6,40.3|1500|1677
+0|Lenape (Delaware)|Lënape|-75,40.3|1450|1758
+0|Mi’kmaq|L’nu|-63.8,45.6|1450|2026
+2|Wolastoqiyik (Maliseet)|Wolastoqiyik|-67.3,46.5|1450|2026
+2|Passamaquoddy|Peskotomuhkati|-67.5,45.2|1450|2026
+1|Abenaki|Wabanaki|-70.8,44.7|1450|2026
+2|Massachusett|Massachusett|-71.1,42.35|1450|1676
+1|Wampanoag|Wôpanâak|-70.7,41.85|1450|2026
+2|Narragansett|Narragansett|-71.6,41.5|1450|2026
+2|Pequot|Pequot|-72,41.4|1500|2026
+2|Mohican|Muhheconeok|-73.6,42.4|1450|1785
+1|Powhatan|Tsenacommacah|-76.9,37.5|1500|1677
+2|Nanticoke|Nentego|-75.6,38.6|1450|1750
+0|Shawnee|Shaawanwaki|-83.4,39.2|1720|1831
+0|Miami|Myaamia|-86,40.6|1650|1846
+1|Illinois|Inoka|-89.3,39.9|1500|1803
+1|Potawatomi|Bodéwadmi|-87.2,41.8|1680|1838
+1|Odawa (Ottawa)|Odaawaa|-85,45|1650|2026
+1|Sauk and Meskwaki~Sauk und Meskwaki|Thâkîwaki, Meskwaki|-90.8,41.8|1740|1842
+2|Kickapoo|Kiikaapoa|-88.6,40.6|1720|1832
+2|Menominee|Omāēqnomenēwak|-88.2,45|1450|2026
+2|Ho-Chunk|Hoocąk|-89.9,43.9|1450|2026
+1|Algonquin|Omàmiwinini|-77,46.2|1450|2026
+1|Métis|Métis|-97.3,50.1|1800|2026
+0|Cherokee|Tsalagi|-84.2,35.5|1500|1838
+0|Muscogee (Creek)|Mvskoke|-85.8,32.8|1540|1836
+0|Choctaw|Chahta|-89.2,32.4|1540|1833
+1|Chickasaw|Chikasha|-88.6,34.5|1540|1837
+0|Seminole|Seminole|-81.6,27.9|1750|2026
+1|Calusa|Calusa|-81.9,26.7|1450|1760
+1|Timucua|Timucua|-82,29.8|1450|1763
+2|Apalachee|Apalachee|-84.2,30.5|1450|1704
+2|Catawba|Iswa|-81,34.9|1500|2026
+2|Tuscarora|Skarù·ręʔ|-77.6,35.5|1500|1722
+2|Yamasee|Yamasee|-80.8,32.6|1683|1715
+1|Natchez|Natchez|-91.2,31.6|1500|1731
+2|Quapaw|Okáxpa|-91.5,34.3|1600|1834
+1|Caddo|Hasí:nay|-94.6,31.8|1450|1859
+2|Chitimacha|Chitimacha|-91.4,29.9|1450|2026
+2|Houma|Houma|-90.7,29.6|1700|2026
+2|Lumbee|Lumbee|-79.1,34.6|1750|2026
+
+[nations]
+# Peoples in the lands to which they were removed, and large nations of today. Same fields.
+1|Cherokee Nation|Tsalagihi Ayeli|-95.1,35.9|1839|2026
+1|Muscogee Nation|Mvskoke Etvlwv|-96.1,35.55|1836|2026
+1|Choctaw Nation|Chahta Okla|-95.3,34.45|1831|2026
+1|Chickasaw Nation|Chikasha|-97,34.4|1837|2026
+2|Seminole Nation|Seminole|-96.65,35.1|1842|2026
+1|Osage Nation|Wazhazhe|-96.5,36.7|1872|2026
+2|Lenape (Delaware)|Lënape|-95,39.3|1829|1867
+2|Shawnee|Shaawanwaki|-94.8,38.8|1831|1869
+2|Potawatomi|Bodéwadmi|-96.1,39.4|1847|2026
+2|Sauk and Meskwaki~Sauk und Meskwaki|Thâkîwaki, Meskwaki|-95.6,38.5|1846|1869
+2|Mohawk of Akwesasne~Mohawk von Akwesasne|Akwesasne|-74.65,45|1755|2026
+2|Six Nations of the Grand River~Sechs Nationen am Grand River|Ohswé:ken|-80.1,43.05|1784|2026
+2|Huron-Wendat|Wendake|-71.35,46.87|1697|2026
+2|Eastern Band of Cherokee~Östliche Cherokee|Tsalagiyi Detsadanilvgi|-83.3,35.48|1839|2026
+2|Mississippi Choctaw|Chahta|-89.1,32.8|1834|2026
+2|Northern Cheyenne~Nördliche Cheyenne|Tsétsêhéstâhese|-106.6,45.5|1884|2026
+2|Cheyenne and Arapaho~Cheyenne und Arapaho|Tsistsistas, Hinono’eino|-98.6,35.8|1869|2026
+2|Comanche and Kiowa~Comanche und Kiowa|Nʉmʉnʉʉ, Cáuigù|-98.6,34.75|1876|2026
+2|San Carlos and White Mountain Apache~San-Carlos- und White-Mountain-Apache|Ndé|-109.95,33.6|1872|2026
+2|Mescalero Apache|Mashgalénde|-105.7,33.2|1874|2026
+2|Jicarilla Apache|Abáachi|-106.95,36.6|1887|2026
+2|Nez Perce|Nimíipuu|-116.5,46.3|1878|2026
+
+[realms]
+# English|German|first|last|label|tint|outline of longitude,latitude|p for a phase shown only when few centuries are visible
+Old Copper culture|Alte Kupferkultur|-4000|-1000|-88.8,45.2|1|-93,44.5 -92.5,47 -88,48.6 -84.5,47.5 -83.5,45 -86,42.5 -90,42.5|
+Poverty Point culture|Poverty-Point-Kultur|-1700|-1100|-91.3,32.2|2|-92.6,33.6 -91.2,35 -89.8,34.2 -89.6,31.6 -89.3,30.2 -91.2,30 -92.6,31.4|
+Adena culture|Adena-Kultur|-500|100|-82.6,39|0|-85.6,40 -83.6,41 -81.2,40.6 -80.2,39.6 -80.8,38 -82.8,37.4 -85.2,37.8 -86,39|
+Ohio Hopewell|Ohio-Hopewell|1|400|-83.2,39.6|3|-85.3,40.2 -83.4,40.9 -81.8,40.2 -81.6,39 -83.2,38.4 -85.2,38.7|
+Havana Hopewell|Havana-Hopewell|-50|400|-90.4,40|3|-91.8,41.8 -90,42.2 -88.9,41.2 -89.4,39.4 -90.8,38.6 -92,39.8|
+Marksville culture|Marksville-Kultur|1|400|-91.4,31.6|3|-92.6,31.8 -91.4,33.8 -90.3,33.8 -90.4,31 -91,29.9 -92.4,30.4|
+Hohokam|Hohokam|300|1450|-112.1,32.9|2|-113.5,33.6 -112.2,34.5 -111.1,34 -110.3,32.9 -110.6,31.7 -112,31.7 -113.3,32.4|
+Mogollon|Mogollon|200|1400|-108.3,32.8|4|-110.2,34.2 -108.4,34.6 -106.6,33.6 -105.7,32 -106.8,30.8 -108.8,30.9 -110,32.1|
+Ancestral Pueblo|Vorfahren der Pueblos|500|1300|-109.2,36.6|0|-112.6,37.3 -110.8,38 -108.4,37.9 -106.4,36.9 -105.8,35.4 -107.2,34.6 -109.4,34.7 -111.6,35.2 -112.7,36.2|
+Chaco network|Netz von Chaco|850|1150|-108.2,36.1|1|-109.9,37.4 -108.2,37.6 -107,36.8 -106.9,35.5 -108,34.8 -109.6,35.1 -110.1,36.2|p
+Fremont culture|Fremont-Kultur|700|1300|-111.3,39.4|3|-114,41.4 -111.8,42 -109.2,41 -108.8,39.4 -110,38 -112.4,37.7 -114,39|
+Casas Grandes|Casas Grandes|1200|1450|-107.9,30.2|5|-109.2,31.2 -107.8,31.7 -106.7,30.9 -106.9,29.6 -108.2,29.1 -109.2,30|
+Mississippian culture|Mississippi-Kultur|1000|1500|-88.2,35.4|1|-91.4,39.2 -89.8,39.6 -87.6,38.2 -84.6,36.2 -82.4,35.4 -81.4,33.8 -82.6,32 -85,31.2 -88,30.8 -89.8,32.6 -91,34.4 -91.2,36.6|
+Plaquemine culture|Plaquemine-Kultur|1200|1700|-91.2,31.9|4|-92,33 -90.9,33.6 -90.4,32 -90.7,30.4 -91.6,29.8 -92,31|
+Caddo culture|Caddo-Kultur|900|1680|-94.6,33.2|0|-96,34.4 -94.6,35.6 -93.2,34.4 -93,32.6 -93.8,31 -95.4,31.2 -96.2,32.8|
+Oneota culture|Oneota-Kultur|1000|1650|-92.4,42.9|2|-96.6,43.6 -94,45 -90.6,44.8 -88,44.6 -87.9,42.6 -90.6,41.4 -93.4,40.2 -96,41|
+Fort Ancient culture|Fort-Ancient-Kultur|1000|1650|-83.4,38.9|5|-85.4,39.6 -83.6,40 -81.8,39 -81.3,37.9 -82.8,37.6 -85,38.4|
+Plains Village culture|Dorfkulturen der Plains|1000|1500|-99.7,45.6|4|-102,47.8 -100.4,48 -99.2,46 -98,43.8 -99,42.6 -100.6,43.8 -101.4,46|
+Dorset culture|Dorset-Kultur|-800|1300|-79,68.6|5|-117,73.5 -110,76.5 -92,79.5 -75,82.3 -62,82 -64,76.5 -66,69 -62,65.5 -64,58.6 -61,55 -56,51.5 -57.5,50 -62,54.5 -68,57.8 -78,57.8 -82,62 -92,64.5 -99,67.6 -112,68|
+Thule culture|Thule-Kultur|1000|1600|-104,70.2|3|-168,65 -166,69 -156,71.8 -140,70.6 -126,72.4 -118,75.5 -100,77.5 -80,79 -68,79 -56,75 -51,70 -51,62 -45,59.8 -46,61.5 -54,67.5 -62,66 -66,61 -62,57 -65,58.4 -78,60 -84,64.5 -94,62 -97,66.5 -112,66.8 -126,69 -141,69 -158,69.6 -162,66.4|
+Haudenosaunee Confederacy|Bund der Haudenosaunee|1450|1784|-76.4,43.6|0|-79,43.2 -77.4,43.4 -76,43.8 -74.4,43.9 -73.7,43 -74.6,42.2 -76.6,41.9 -78.8,42|
+Wendat Confederacy|Bund der Wendat|1450|1649|-79.8,45|3|-80.2,44.9 -79.2,44.8 -79.1,44.3 -80,44.2 -80.4,44.5|
+Tsenacommacah (Powhatan)|Tsenacommacah (Powhatan)|1580|1646|-76.7,37.9|1|-77.5,38.3 -76.4,38 -75.8,37.4 -76,36.8 -77.1,36.8 -77.6,37.5|
+Wabanaki Confederacy|Wabanaki-Bund|1680|1760|-68.6,45.7|5|-71.6,44.6 -70.6,46 -68,47.6 -65,47.9 -61,46.6 -61.4,45.2 -65.6,43.5 -68,44.5 -70.4,43.6|
+Illinois Confederation|Bund der Illinois|1650|1763|-89.5,40.2|2|-91.4,41.4 -89.4,41.9 -88,40.8 -88.2,38.8 -89.4,37.6 -90.4,38.8|
+Council of Three Fires|Rat der Drei Feuer|1650|1833|-85.6,44.2|4|-90.4,46.9 -87,46.8 -84.2,46.6 -82.8,45 -82.8,43.2 -85.4,42 -87.6,42 -87.4,44.4|
+Muscogee Confederacy|Muskogee-Bund|1690|1814|-85.4,33|2|-87.6,33.6 -85.4,34 -83.2,33.6 -82,31.8 -84.4,31 -87.4,31.4|
+Western Confederacy|Westliche Konföderation|1785|1795|-84.5,40.7|1|-88,41.4 -85.6,42 -83,41.6 -81.6,40.8 -82.2,39 -84.6,38.7 -87.4,38.6 -88.2,39.8|p
+Iron Confederacy (Cree, Nakoda)|Eiserner Bund (Cree, Nakoda)|1700|1870|-105.2,52.2|5|-113,54.4 -108,54.2 -101,52.8 -98.6,50.4 -100.6,48.6 -106,49 -110.4,51.4 -112.4,52.6|
+Blackfoot Confederacy|Blackfoot-Bund|1730|1877|-112.4,49.4|1|-114.4,52.4 -112.4,52.2 -109.8,50.6 -109.6,48.4 -111.4,47.2 -113.2,47.8 -114.6,50.4|
+Comanchería|Comanchería|1750|1875|-100.8,34.6|0|-103.8,36.8 -102,38 -100,37.4 -98.6,35.4 -97.8,32.6 -98.4,30.4 -100.4,30 -102.4,31 -103.6,33.6|
+Lakota and allies|Lakota und Verbündete|1780|1877|-103.2,45.5|3|-107.2,45.6 -104.6,46.8 -101,46.2 -99.8,43.4 -101,41.6 -104.4,41.6 -106.8,43.4|
+Red River Métis|Métis am Red River|1812|1870|-97.8,49.6|4|-98.8,50.4 -97.2,50.8 -96.4,49.8 -96.8,48.6 -98.4,48.6 -99.2,49.4|
+
+[trade]
+# English|German|first|last|places on the way
+Obsidian from Yellowstone|Obsidian aus dem Yellowstone|1|400|-110.7,44.8 -107.5,45.3 -104.5,46.8 -101.2,47.1 -97,44.5 -93.5,42.8 -90.6,41.4 -87.5,40.2 -83.1,39.4
+Copper from Lake Superior|Kupfer vom Oberen See|-3000|400|-88.6,47.4 -88.8,45.5 -88.2,43.6 -87.8,41.8 -86,40.6 -83.1,39.4
+Shells from the Gulf|Muscheln vom Golf|1|1500|-84.9,29.8 -84.9,32 -85.3,34.2 -86.3,36.2 -85.9,38 -83.1,39.4
+Cahokia’s river trade|Flusshandel von Cahokia|1000|1350|-90.1,38.7 -91,40.4 -90.8,42.7 -92.5,44.6
+Goods for Cahokia from the south|Güter aus dem Süden für Cahokia|1000|1350|-91.1,30.5 -91,32.5 -90.6,34.5 -89.6,36.3 -89.3,37.2 -90.1,38.7
+Macaws and copper bells to Chaco|Aras und Kupferglocken nach Chaco|900|1150|-107.95,30.37 -108.1,32 -108.4,33.9 -107.96,36.06
+Pacific shells to the Pueblos|Pazifikmuscheln zu den Pueblos|700|1400|-119.2,34.2 -117.3,34.1 -114.6,34.6 -112,34.8 -110.6,35.6 -107.96,36.06
+Grease trail|Fettpfad|1000|1885|-126.8,52.4 -125.3,52.5 -124.2,53 -122.6,53
+Fair of The Dalles and Celilo|Markt von The Dalles und Celilo|1000|1855|-123.9,46.2 -122.7,45.6 -121,45.65 -119,46 -116.9,46.4 -114.3,46.7
+Mandan trade villages|Handelsdörfer der Mandan|1500|1837|-108.6,43 -106.5,44.9 -103.5,46.8 -101.4,47.3 -99.5,48.9 -97.1,49.9
+Great Warpath|Großer Kriegspfad|1400|1800|-75.1,40.2 -77.6,39.5 -79.1,38.1 -80.9,37.1 -82.6,36.5 -84.2,35.6 -85.3,34.9
+Natchez Trace|Natchez Trace|1200|1820|-91.4,31.55 -90.2,32.4 -89.2,33.5 -88.7,34.3 -87.7,34.8 -87.2,35.7 -86.8,36.2
+
+[places]
+# rank|English|German if different|longitude,latitude|kind|first last
+# Kinds: m mounds, p pueblo or stone building, v village or town, c capital or council place, o early camp, quarry or hunting place,
+# r sacred place or rock art, n seat of a nation today.
+0|White Sands footprints|Fußspuren von White Sands|-106.33,32.78|o|-21000 -9000
+0|Clovis (Blackwater Draw)||-103.33,34.28|o|-11200 -7000
+1|Folsom||-104.07,36.88|o|-10500 -8000
+1|Meadowcroft||-80.49,40.29|o|-14000 1300
+1|Paisley Caves|Paisley-Höhlen|-120.55,42.76|o|-12000 -8000
+1|Anzick||-110.66,46.03|o|-10900 -10700
+1|Bluefish Caves|Bluefish-Höhlen|-140.75,67.13|o|-22000 -10000
+1|Upward Sun River||-146.2,64.3|o|-11500 -8000
+0|Head-Smashed-In Buffalo Jump||-113.65,49.75|o|-3500 1850
+1|L’Anse Amour||-56.87,51.47|r|-5500 -5400
+1|Port au Choix||-57.36,50.71|v|-2400 1300
+1|Windover||-80.84,28.54|r|-6000 -5000
+1|Koster||-90.55,39.21|v|-6500 1200
+0|Watson Brake||-92.13,32.37|m|-3500 -2800
+0|Poverty Point||-91.41,32.64|m|-1700 -1100
+1|Grave Creek Mound||-80.745,39.917|m|-250 -150
+1|Miamisburg Mound||-84.28,39.63|m|-500 100
+0|Serpent Mound||-83.43,39.025|m|-300 1100
+0|Hopewell Mound Group||-83.09,39.36|m|1 400
+1|Mound City||-83.005,39.376|m|1 400
+0|Newark Earthworks|Erdwerke von Newark|-82.43,40.05|m|100 400
+2|Fort Ancient||-84.09,39.4|m|1 400
+1|Pinson Mounds||-88.68,35.5|m|1 300
+2|Marksville||-92.05,31.13|m|1 400
+1|Crystal River||-82.63,28.91|m|-200 1000
+1|Kolomoki||-84.93,31.47|m|350 750
+2|Effigy Mounds||-91.19,43.09|m|700 1200
+0|Cahokia||-90.062,38.66|c|700 1350
+1|Moundville||-87.63,33.005|c|1000 1450
+1|Etowah||-84.807,34.125|c|1000 1550
+1|Spiro||-94.57,35.31|c|800 1450
+1|Ocmulgee||-83.607,32.836|c|900 1150
+2|Angel Mounds||-87.45,37.94|c|1100 1450
+2|Aztalan||-88.86,43.065|c|1050 1200
+2|Winterville||-91.06,33.49|c|1000 1450
+2|Emerald Mound||-91.247,31.636|m|1200 1730
+1|Grand Village of the Natchez|Großes Dorf der Natchez|-91.38,31.525|c|1200 1730
+2|Town Creek||-79.93,35.18|m|1150 1400
+1|Key Marco||-81.73,25.94|v|500 1500
+0|Pueblo Bonito (Chaco)||-107.962,36.06|p|850 1150
+0|Mesa Verde (Cliff Palace)||-108.473,37.167|p|1190 1300
+1|Aztec Ruins||-107.998,36.836|p|1100 1290
+2|Salmon Ruins||-107.97,36.71|p|1088 1285
+1|Canyon de Chelly||-109.47,36.13|p|350 1300
+1|Betatakin||-110.537,36.684|p|1250 1300
+2|Hovenweep||-109.075,37.385|p|1200 1300
+2|Chimney Rock||-107.306,37.192|p|1076 1140
+2|Wupatki||-111.37,35.52|p|1100 1250
+2|Montezuma Castle||-111.838,34.612|p|1100 1425
+1|Snaketown||-111.92,33.19|v|300 1100
+1|Casa Grande||-111.532,32.995|p|1350 1450
+2|Pueblo Grande||-111.985,33.446|p|450 1450
+2|Tonto||-111.11,33.645|p|1250 1450
+1|Gila Cliff Dwellings|Felshäuser am Gila|-108.272,33.227|p|1276 1300
+0|Paquimé||-107.947,30.366|p|1200 1450
+2|Bandelier||-106.27,35.78|p|1150 1550
+1|Pecos||-105.69,35.55|p|1100 1838
+2|Gran Quivira||-106.09,34.26|p|1300 1672
+0|Taos Pueblo||-105.546,36.438|p|1300 2026
+0|Acoma||-107.582,34.896|p|1100 2026
+0|Oraibi||-110.64,35.877|p|1100 2026
+2|Awatovi||-110.28,35.72|p|1200 1700
+1|Zuni (Halona)||-108.85,35.07|p|1350 2026
+2|Hawikuh||-108.985,34.93|p|1400 1680
+2|Ohkay Owingeh||-106.07,36.05|p|1300 2026
+1|Newspaper Rock (Petrified Forest)||-109.79,34.96|r|650 1500
+1|Barrier Canyon rock art|Felsbilder im Barrier Canyon|-110.21,38.65|r|-2000 500
+1|Ozette||-124.67,48.155|v|-50 1917
+1|Ts’ishaa||-125.29,48.93|v|-3000 1880
+1|SG̱ang Gwaay||-131.22,52.095|v|500 1885
+2|Skidegate||-132.01,53.26|v|1700 2026
+2|Kiusta||-133.03,54.17|v|1000 1850
+1|Marpole||-123.14,49.21|v|-400 400
+2|Alert Bay||-126.93,50.585|v|1870 2026
+2|Yuquot||-126.61,49.592|v|-2300 2026
+1|Celilo Falls|Celilo-Fälle|-120.97,45.65|v|-8000 1957
+1|Kettle Falls||-118.12,48.63|v|-7000 1940
+2|Kinomage Waapkong (Peterborough)||-78.04,44.615|r|900 1400
+1|Writing-on-Stone||-111.62,49.08|r|-1000 1900
+0|Bighorn Medicine Wheel|Medizinrad am Bighorn|-107.92,44.826|r|1200 2026
+1|Pipestone||-96.32,44.01|o|1200 2026
+0|Bear Butte (Mato Paha)||-103.43,44.476|r|1400 2026
+1|Double Ditch||-100.81,46.94|v|1490 1785
+1|Knife River Villages|Dörfer am Knife River|-101.386,47.332|v|1500 1845
+2|On-a-Slant||-100.9,46.76|v|1575 1781
+2|Crow Creek||-99.33,43.98|v|1150 1400
+2|Etzanoa||-97.04,37.06|v|1450 1700
+0|Onondaga||-76.13,42.95|c|1450 2026
+1|Ganondagan||-77.41,42.96|v|1655 1687
+2|Kanatsiohareke (Mohawk castle)|Kanatsiohareke (Mohawk-Dorf)|-74.4,42.93|v|1580 1779
+2|Crawford Lake||-79.95,43.47|v|1300 1500
+1|Ossossané||-80.07,44.56|c|1550 1649
+0|Hochelaga||-73.575,45.505|v|1450 1600
+1|Stadacona||-71.22,46.82|v|1450 1600
+0|Werowocomoco||-76.65,37.41|c|1200 1609
+1|Pocumtuck||-72.6,42.55|v|1500 1676
+1|Sowams (Montaup)||-71.28,41.72|c|1500 1676
+2|Mystic Fort||-71.975,41.36|v|1630 1637
+1|Norridgewock||-69.88,44.76|v|1614 1724
+1|Shackamaxon||-75.13,39.965|c|1500 1735
+1|Kittanning||-79.52,40.81|v|1724 1756
+1|Kekionga||-85.13,41.09|c|1680 1794
+1|Prophetstown||-86.84,40.51|c|1808 1811
+2|Chillicothe (Old Town)||-83.94,39.73|c|1774 1780
+2|Saukenuk||-90.57,41.47|c|1750 1831
+1|Grand Village of Kaskaskia|Großes Dorf der Kaskaskia|-88.99,41.32|v|1600 1700
+1|Michilimackinac||-84.73,45.78|v|1671 1781
+2|Mo’ningwunakauning (Madeline Island)||-90.7,46.8|c|1400 1855
+0|Chota||-84.11,35.55|c|1700 1788
+1|Kituwah||-83.41,35.44|c|1000 1776
+0|New Echota||-84.909,34.541|c|1825 1838
+1|Coweta||-85.0,32.4|c|1690 1832
+1|Tukabatchee||-85.93,32.53|c|1690 1836
+2|Coosa||-84.7,34.6|c|1400 1600
+2|Nanih Waiya||-88.95,32.92|m|1 2026
+2|Mission San Luis de Apalachee||-84.32,30.449|v|1656 1704
+1|Nuvatukya’ovi (San Francisco Peaks)||-111.68,35.35|r|1000 2026
+0|Tahlequah||-94.97,35.915|n|1839 2026
+1|Okmulgee||-95.975,35.623|n|1867 2026
+1|Durant (Choctaw Nation)||-96.39,33.99|n|1975 2026
+2|Tuskahoma||-95.28,34.62|n|1884 1907
+1|Tishomingo||-96.68,34.236|n|1856 1907
+1|Ada (Chickasaw Nation)||-96.68,34.775|n|1975 2026
+1|Pawhuska||-96.337,36.668|n|1872 2026
+0|Window Rock||-109.05,35.68|n|1936 2026
+1|Pine Ridge||-102.556,43.026|n|1879 2026
+1|Rosebud||-100.85,43.23|n|1878 2026
+2|Fort Yates (Standing Rock)||-100.63,46.087|n|1874 2026
+2|Crow Agency||-107.46,45.6|n|1884 2026
+2|Browning||-113.01,48.557|n|1895 2026
+2|Lapwai||-116.80,46.405|n|1862 2026
+2|Toppenish||-120.31,46.378|n|1860 2026
+2|Sells||-111.88,31.91|n|1917 2026
+2|Fort Washakie||-108.88,43.006|n|1871 2026
+2|Fort Defiance||-109.075,35.745|n|1868 1936
+2|Cherokee (North Carolina)|Cherokee (North Carolina)|-83.31,35.48|n|1876 2026
+2|Red Lake||-95.016,47.877|n|1889 2026
+2|Keshena||-88.63,44.88|n|1854 2026
+2|Mashantucket||-71.96,41.47|n|1666 2026
+2|Mashpee||-70.48,41.648|n|1660 2026
+1|Iqaluit||-68.52,63.75|n|1942 2026
+2|Kuujjuaq||-68.4,58.1|n|1942 2026
+2|Nain||-61.69,56.54|n|1771 2026
+2|Utqiaġvik||-156.79,71.29|v|500 2026
+1|Tikiġaq (Point Hope)||-166.8,68.35|v|-300 2026
+2|Ipiutak||-166.8,68.36|v|100 200
+2|Unalaska||-166.53,53.88|v|-1000 2026
+2|Karluk||-154.44,57.57|v|1400 2026
+2|Sitka (Sheetʼká)||-135.34,57.05|v|1000 2026
+2|Klukwan||-135.89,59.4|v|1700 2026
+2|Resolute||-94.83,74.7|v|1953 2026
+1|Ohsweken||-80.12,43.07|n|1784 2026
+2|Kahnawake||-73.68,45.41|n|1716 2026
+2|Kanesatake||-74.12,45.48|n|1721 2026
+1|Batoche||-106.10,52.753|v|1872 1885
+2|Gitlaxt’aamiks||-129.22,55.2|n|1974 2026
+2|Behchokǫ̀||-116.05,62.8|n|1968 2026

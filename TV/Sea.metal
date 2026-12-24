@@ -858,7 +858,7 @@ float3 inHaze(float3 c,float3 world){
 
 void paint(){
   float2 cell=float2(glmod(vCell,3.),floor(vCell/3.));
-  float3 c=uSheet.sample(edged,float2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))*.2)).rgb;
+  float3 c=uSheet.sample(edged,float2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))/6.)).rgb;
   float d=dot(normalize(vN),light_.uSun);
   c*=light_.uSunColour*(.16+.3*abs(d))+light_.uHorizon*.45+light_.uZenith*.2;
   gl_FragColor=float4(inHaze(c,vWorld),1.);

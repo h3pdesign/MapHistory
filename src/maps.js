@@ -31,6 +31,7 @@ import {relatedTo} from './related.js'
 //             and last visible year in History of the World. An optional controls(host,api) fills a
 //             box in the history panel when the map appears or the language changes. api has
 //             setYears(first,last), setYears() for all, camera(lon,lat,zoom), home() and showRoutes().
+//             controlsFirst puts this box above the city plans.
 //             With view.noRoutes a map leaves out journeys, campaigns and trade, with view.noRoads its roads. A
 //             button that chooses routes or roads calls showRoutes() or showRoads() to bring them back.
 //             view.rails is set while railways.js shows its lines, so maps do not draw railways of their own.

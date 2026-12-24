@@ -16,7 +16,7 @@ import {begin,read,vectors} from './vectorMap.js'
 //   pick   in place of about, for networks of thousands of roads: gives what the card says about one of its lines
 const t=(en,de)=>language==='de'?de:en
 const pick=names=>names[Number(language==='de')]
-const kinds={a:['Advance','Vormarsch'],r:['Retreat','Rückzug'],j:['Journey or trade','Reise oder Handel'],s:['By sea','Zur See'],l:['By air','Aus der Luft'],f:['Front','Front'],t:['Trade route','Handelsroute'],e:['Transport of enslaved people','Transport versklavter Menschen'],o:['Road','Straße'],b:['Railway','Eisenbahn'],x:['Expedition','Expedition']}
+const kinds={a:['Advance','Vormarsch'],r:['Retreat','Rückzug'],j:['Journey or trade','Reise oder Handel'],d:['Deportation','Deportation'],s:['By sea','Zur See'],l:['By air','Aus der Luft'],f:['Front','Front'],t:['Trade route','Handelsroute'],e:['Transport of enslaved people','Transport versklavter Menschen'],o:['Road','Straße'],b:['Railway','Eisenbahn'],x:['Expedition','Expedition']}
 const year=y=>Math.abs(y)+(y<0?t(' BCE',' v. Chr.'):'')
 export const spanText=([from,to])=>from===to?year(from):(from<0&&to<0?-from:year(from))+'–'+year(to)+(from<0&&to>0?t(' CE',' n. Chr.'):'')
 

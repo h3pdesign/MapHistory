@@ -250,7 +250,7 @@ export function createAtlas(){
     greatwall.controls(box,api,charts[selectedChart])
     ways.controls(box,api,charts[selectedChart])
     layer.controls?.(own,api)
-    if(layer.controls)box.append(own)
+    if(layer.controls)box[layer.controlsFirst?'prepend':'append'](own)
     box.hidden=!box.childElementCount
   }
   // The plan in view can change to 3D and back.

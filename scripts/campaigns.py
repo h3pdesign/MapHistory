@@ -9,7 +9,7 @@ Each file covers one war or period:
 
 A campaign starts with its id, first and last year and the longitude, latitude and zoom of its view.
 Each route below it gives side, kind, name and dates in English and German, and its places.
-Kinds: a advance, r retreat, s by sea, l by air, j journey or trade, f front line. Years after the kind limit a route
+Kinds: a advance, r retreat, s by sea, l by air, j journey or trade, d deportation, f front line. Years after the kind limit a route
 to a part of the campaign, as in "F a 1810-1811". Years before the common era are negative.
 A line "+ sevenyears/russia" shares a campaign of another file, with its sides. The view of all maps draws it once.
 Sides of the same English name become one. Others can be matched: "+ sevenyears/russia | P=G" turns its P into G here.
@@ -18,6 +18,7 @@ Part of a campaign is shared with the numbers of its routes, its years, view and
 A line "title | English | German" replaces the heading Campaigns above the buttons.
 Routes by sea need only their stops. sealanes.py leads them around land. It needs NumPy and Shapely.
 Labels along the lines have at most three words, see scripts/shorten.py and data/short-names.txt.
+A line "unit | 100000" keeps points to 1/100000 of a degree, for the ground plan of a siege. Otherwise it is 1/1000.
 A place may end with a time, "Lodi 9.5,45.31 @1796-05-10T09:00". A campaign with times plays by day and hour, see
 src/voyages.js. The ship moves evenly between two times, places without one lie on its way, and the same place twice
 lets it wait. An x after the last time marks it as lost there. Lines below the campaign add its moments, with a view
@@ -63,12 +64,15 @@ minutes = lambda text:timegm(strptime(text,'%Y-%m-%dT%H:%M'))//60
 
 files,stops = {},defaultdict(list)
 for file in sorted((root/'data/campaigns').glob('*.txt')):
-    sides,campaigns,title,days = {},[],[],defaultdict(lambda:dict(routes={},moments=[]))
+    sides,campaigns,title,unit,days = {},[],[],1000,defaultdict(lambda:dict(routes={},moments=[]))
     for number,line in enumerate(file.read_text().splitlines(),1):
         if not line.strip() or line.startswith('#'):continue
         try:
             head,*rest = [part.strip() for part in line.split('|')]
             assert all([head,*rest])
+            if head=='unit':
+                unit = int(rest[0])
+                continue
             if head=='title':
                 title = rest
                 assert len(title)==2
@@ -103,7 +107,7 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 *text,places = rest
                 campaign = campaigns[-1]
                 span = years(limit[0]) if limit else campaign['years']
-                assert side in sides and kind in 'arsljf' and len(text)==4 and campaign['years'][0]<=span[0]<=span[1]<=campaign['years'][1]
+                assert side in sides and kind in 'arsljdf' and len(text)==4 and campaign['years'][0]<=span[0]<=span[1]<=campaign['years'][1]
                 course,names,times,lost = [],[],[],False
                 for place in places.split(';'):
                     place,_,when = place.partition('@')
@@ -121,7 +125,7 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                         times.append([len(course)-1,minutes(when.strip('x '))])
                 points,last = [],(0,0)
                 for x,y in course:
-                    point = (round(x*1000),round(y*1000))
+                    point = (round(x*unit),round(y*unit))
                     points += [point[0]-last[0],point[1]-last[1]]
                     last = point
                 assert len(points)>=4
@@ -138,7 +142,7 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
             # Where to find the times. Shared campaigns keep this address.
             next(c for c in campaigns if c.get('id')==ident)['days'] = [file.stem,ident]
         (timed/(file.stem+'.json')).write_text(json.dumps(days,ensure_ascii=False,separators=(',',':'))+'\n')
-    files[file.stem] = dict(sides=sides,campaigns=campaigns,**(dict(title=title) if title else {}))
+    files[file.stem] = dict(sides=sides,campaigns=campaigns,**(dict(title=title) if title else {}),**(dict(unit=unit) if unit!=1000 else {}))
 
 # Which routes of the other campaign a shared one has, by its list of routes.
 parts = {}

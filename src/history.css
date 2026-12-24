@@ -25,6 +25,9 @@
 .campaignKey{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11px;color:var(--muted)}
 .campaignKey span:before{content:'';display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle;background:var(--tone)}
 .campaignKey small{flex-basis:100%;white-space:pre-wrap}
+.siegeStep{display:grid;gap:4px;font-size:12.5px;line-height:1.5}
+.siegeStep p{margin:2px 0}
+#atlas .siegeNext{justify-self:start;min-height:28px;padding:0 9px;border:1px solid var(--edge);font-size:12px}
 .historyPanel label{display:flex;align-items:center;gap:8px;margin:2px 0}
 .historyPanel label input{order:1}
 .regionRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}

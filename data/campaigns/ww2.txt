@@ -3,6 +3,9 @@ side J | #b8620c | Japan | Japan
 side W | #1c5a9e | Western Allies | Westalliierte
 side S | #a82a2a | Soviet Union | Sowjetunion
 side N | #2f7a4a | China | China
+side P | #7a3d8c | Partisans and insurgents | Partisanen und Aufständische
+side D | #2b2b2b | Deported people | Deportierte
+side F | #1f7f86 | Finland | Finnland
 
 = china | 1937-1945 | 113,33,5 | China 1937–1945 | China 1937–1945
 J a 1937 | Advance into Shanxi | Vormarsch nach Shanxi | Jul – Nov 1937 | Juli – Nov. 1937 | Beijing 116.40,39.90; Zhangjiakou 114.88,40.81; Datong 113.30,40.08; Taiyuan 112.55,37.87
@@ -15,6 +18,11 @@ J a 1940 | Advance to Yichang | Vormarsch nach Yichang | May – Jun 1940 | Mai 
 J a 1944 | Operation Ichi-Go: Henan | Operation Ichi-gō: Henan | Apr – May 1944 | April – Mai 1944 | Kaifeng 114.35,34.80; Zhengzhou 113.65,34.76; Xuchang 113.85,34.03; Luoyang 112.45,34.62
 J a 1944 | Operation Ichi-Go: to Indochina | Operation Ichi-gō: nach Indochina | May – Dec 1944 | Mai – Dez. 1944 | Wuhan 114.30,30.59; Changsha 112.94,28.23; Hengyang 112.61,26.89; Guilin 110.29,25.27; Liuzhou 109.41,24.33; Nanning 108.32,22.82
 J f 1940 | Front in China, 1940 | Front in China, 1940 | 1940 | 1940 | Baotou 109.84,40.66; Fenglingdu 110.30,34.62; Kaifeng 114.35,34.80; Xinyang 114.09,32.13; Yichang 111.29,30.69; Yueyang 113.13,29.36; Nanchang 115.86,28.68; Hangzhou 120.16,30.27; Ningbo 121.55,29.87
+J a 1939 | To Nanchang | Nach Nanchang | Mar 1939 | März 1939 | Jiujiang 115.99,29.71; Xiushui River 115.6,29.05; Nanchang 115.86,28.68
+J a 1939 | First attack on Changsha | Erster Angriff auf Changsha | Sep – Oct 1939 | Sept. – Okt. 1939 | Yueyang 113.13,29.36; Miluo 113.07,28.80; Changsha 112.94,28.23
+J s 1939 | To Nanning | Nach Nanning | Nov 1939 | Nov. 1939 | Sanya 109.5,18.1; 108.7,20.8; Qinzhou 108.6,21.75; Nanning 108.32,22.82
+J a 1942 | Along the Zhejiang–Jiangxi railway | Entlang der Bahn Zhejiang–Jiangxi | May – Aug 1942 | Mai – Aug. 1942 | Hangzhou 120.16,30.27; Jinhua 119.65,29.08; Quzhou 118.87,28.97; Shangrao 117.97,28.45; Nanchang 115.86,28.68
+J a 1943 | Attack on Changde | Angriff auf Changde | Nov – Dec 1943 | Nov. – Dez. 1943 | Shashi 112.25,30.32; Lixian 111.75,29.64; Changde 111.70,29.03
 
 = poland | 1939-1940 | 23,53.5,8 | Poland and Finland 1939–1940 | Polen und Finnland 1939–1940
 X a 1939 | From Pomerania | Aus Pommern | Sep 1939 | Sept. 1939 | Stolp (Słupsk) 17.03,54.46; Chojnice 17.56,53.70; Bydgoszcz 18.00,53.12
@@ -35,6 +43,7 @@ X s | Landing at Oslo | Landung in Oslo | 9 Apr 1940 | 9. April 1940 | Swinemün
 X a | Advance through the valleys | Vormarsch durch die Täler | Apr – May 1940 | April – Mai 1940 | Oslo 10.75,59.91; Lillehammer 10.47,61.12; Dombås 9.12,62.08; Trondheim 10.40,63.43
 W s | Allied troops to Narvik | Alliierte Truppen nach Narvik | Apr – Jun 1940 | April – Juni 1940 | Scapa Flow -3.0,58.9; 9.0,66.5; 14.5,67.7; Narvik 17.43,68.44
 W s | Allied troops to Åndalsnes | Alliierte Truppen nach Åndalsnes | Apr – May 1940 | April – Mai 1940 | Scapa Flow -3.0,58.9; 5.8,62.9; Åndalsnes 7.69,62.57
+W s | Withdrawal from Narvik | Abzug aus Narvik | Jun 1940 | Juni 1940 | Harstad 16.4,68.75; 9.0,66.5; Scapa Flow -3.0,58.9
 
 = west1940 | 1940-1940 | 3.5,49.2,10 | France and the Low Countries 1940 | Frankreich, Belgien und Niederlande 1940
 X a | Panzers through the Ardennes | Panzer durch die Ardennen | 10–28 May 1940 | 10.–28. Mai 1940 | Bitburg 6.52,49.97; Bastogne 5.72,50.00; Sedan 4.94,49.70; Saint-Quentin 3.29,49.85; Amiens 2.30,49.89; Abbeville 1.83,50.11; Boulogne 1.61,50.73; Calais 1.86,50.95; Dunkirk 2.38,51.04
@@ -46,6 +55,7 @@ X a | To Normandy and Brittany | In die Normandie und Bretagne | Jun 1940 | Juni
 X a | To the Swiss border | Zur Schweizer Grenze | Jun 1940 | Juni 1940 | Rethel 4.37,49.51; Reims 4.03,49.26; Troyes 4.07,48.30; Dijon 5.04,47.32; Pontarlier 6.35,46.90
 X a | From Paris to Bordeaux | Von Paris nach Bordeaux | Jun 1940 | Juni 1940 | Paris 2.35,48.86; Orléans 1.91,47.90; Tours 0.69,47.39; Angoulême 0.16,45.65; Bordeaux -0.58,44.84
 X f | Demarcation line | Demarkationslinie | 25 Jun 1940 | 25. Juni 1940 | Saint-Jean-Pied-de-Port -1.24,43.16; Mont-de-Marsan -0.50,43.89; Angoulême 0.16,45.65; Tours 0.69,47.39; Vierzon 2.07,47.22; Moulins 3.33,46.57; Chalon-sur-Saône 4.85,46.78; Dole 5.49,47.09; Gex 6.06,46.33
+W s | Evacuation from western France | Evakuierung aus Westfrankreich | 15–25 Jun 1940 | 15.–25. Juni 1940 | Saint-Nazaire -2.25,47.2; -5.6,48.2; Plymouth -4.15,50.3
 
 = balkans1941 | 1940-1941 | 21.5,41,10 | Balkans and Crete 1940–1941 | Balkan und Kreta 1940–1941
 X a 1940 | Italian attack on Greece | Italienischer Angriff auf Griechenland | Oct – Nov 1940 | Okt. – Nov. 1940 | Gjirokastër 20.14,40.08; Ioannina 20.85,39.66
@@ -69,6 +79,11 @@ W a 1942-1943 | From El Alamein to Tunisia | Von El Alamein nach Tunesien | Nov 
 W s 1942 | Torch: Western Task Force | Torch: westlicher Verband | Oct – Nov 1942 | Okt. – Nov. 1942 | Norfolk -76.0,36.9; -40,32; Casablanca -7.62,33.60
 W s 1942 | Torch: from Britain | Torch: aus Großbritannien | Oct – Nov 1942 | Okt. – Nov. 1942 | Clyde -5.0,55.6; -13,53; -12,40; Gibraltar -5.6,35.95; Oran -0.63,35.75; Algiers 3.06,36.78
 W a 1942-1943 | Advance on Tunis | Vormarsch auf Tunis | Nov 1942 – May 1943 | Nov. 1942 – Mai 1943 | Algiers 3.06,36.78; Bône (Annaba) 7.75,36.90; Medjez el-Bab 9.61,36.65; Tunis 10.18,36.81
+X a 1940 | Italian conquest of British Somaliland | Italienische Eroberung Britisch-Somalilands | Aug 1940 | Aug. 1940 | Jijiga 42.79,9.35; Hargeisa 44.06,9.56; Tug Argan 44.60,9.85; Berbera 45.01,10.44
+W s 1940 | Free French and British attack on Dakar | Freie Franzosen und Briten vor Dakar | Sep 1940 | Sept. 1940 | Liverpool -3.2,53.45; -16,45; Freetown -13.3,8.5; Dakar -17.5,14.65
+W a 1940-1943 | Leclerc from Chad to Tripoli | Leclerc vom Tschad nach Tripolis | Dec 1940 – Jan 1943 | Dez. 1940 – Jan. 1943 | Fort-Lamy (N’Djamena) 15.05,12.11; Faya 19.10,17.93; Kufra 23.30,24.18; Zouar 16.52,20.45; Murzuk 13.92,25.92; Sabha 14.43,27.04; Tripoli 13.19,32.89
+W s 1942 | British landing on Madagascar | Britische Landung auf Madagaskar | Apr – May 1942 | April – Mai 1942 | Durban 31.1,-29.9; 41,-20; Diego Suarez 49.1,-12.2
+W a 1942 | To Tananarive | Nach Tananarive | Sep – Nov 1942 | Sept. – Nov. 1942 | Majunga (Mahajanga) 46.32,-15.72; Tananarive (Antananarivo) 47.52,-18.91; Fianarantsoa 47.08,-21.45
 
 # The hunt for the Bismarck. Times, positions and sources are described in docs/historical-maps.md#world-wars.
 = bismarck | 1941-1941 | -17,57,4.4 | Hunt for the Bismarck 1941 | Jagd auf die Bismarck 1941
@@ -135,6 +150,9 @@ S a 1943 | Liberation of Kyiv | Befreiung Kiews | Aug – Nov 1943 | Aug. – No
 S a 1943 | To Bryansk and Homel | Nach Brjansk und Gomel | Jul – Nov 1943 | Juli – Nov. 1943 | Orel 36.08,52.97; Bryansk 34.36,53.24; Homel 30.98,52.44
 S a 1943 | Recapture of Smolensk | Rückeroberung von Smolensk | Aug – Sep 1943 | Aug. – Sept. 1943 | Vyazma 34.30,55.21; Smolensk 32.05,54.78
 X f 1942 | Front, 18 November 1942 | Front, 18. November 1942 | 18 Nov 1942 | 18. Nov. 1942 | Leningrad 30.32,59.94; Shlisselburg 31.03,59.94; Novgorod 31.27,58.52; Demyansk 32.47,57.64; Velikiye Luki 30.52,56.34; Rzhev 34.33,56.26; Gzhatsk (Gagarin) 35.00,55.55; Kirov 34.30,54.08; Mtsensk 36.57,53.28; Tim 37.12,51.62; Voronezh 39.20,51.66; Pavlovsk 40.11,50.46; Serafimovich 42.73,49.58; Stalingrad 44.51,48.71; Elista 44.27,46.31; Mozdok 44.65,43.74; Nalchik 43.62,43.48; Tuapse road 39.28,44.31; Novorossiysk 37.77,44.72
+S a 1942 | From Toropets to Velikiye Luki | Von Toropez nach Welikije Luki | Jan – Feb 1942 | Jan. – Feb. 1942 | Ostashkov 33.11,57.15; Toropets 31.64,56.50; Velizh 31.19,55.61
+S a 1942 | Failed offensive at Kharkiv | Gescheiterte Offensive bei Charkiw | 12–28 May 1942 | 12.–28. Mai 1942 | Izium 37.26,49.21; Krasnohrad 35.45,49.38
+X a 1942 | Manstein on the Kerch peninsula | Manstein auf der Halbinsel Kertsch | 8–19 May 1942 | 8.–19. Mai 1942 | Feodosia 35.38,45.03; Kerch 36.47,45.36
 
 = east1944 | 1944-1945 | 24,51,5 | Eastern Front 1944–1945 | Ostfront 1944–1945
 S a 1944 | Relief of Leningrad | Befreiung Leningrads | Jan – Feb 1944 | Jan. – Feb. 1944 | Leningrad 30.32,59.94; Luga 29.85,58.74; Narva 28.19,59.38
@@ -163,6 +181,10 @@ S a 1945 | To Prague | Nach Prag | May 1945 | Mai 1945 | Berlin 13.40,52.52; Dre
 X f 1944 | Front, 22 June 1944 | Front, 22. Juni 1944 | 22 Jun 1944 | 22. Juni 1944 | Narva 28.19,59.38; Pskov 28.33,57.82; Nevel 29.93,56.02; Vitebsk 30.20,55.19; Orsha 30.42,54.51; Mahilyow 30.33,53.90; Zhlobin 30.03,52.89; Pinsk 26.10,52.12; Kovel 24.71,51.22; Brody 25.15,50.08; Kolomyia 25.04,48.53; Iași 27.60,47.16; Chișinău 28.86,47.01; Dniester 30.30,46.10
 X f 1945 | Front, 12 January 1945 | Front, 12. Januar 1945 | 12 Jan 1945 | 12. Jan. 1945 | Gołdap 22.30,54.31; Augustów 22.98,53.84; Różan 21.40,52.89; Warsaw 21.01,52.23; Magnuszew 21.38,51.77; Sandomierz 21.75,50.68; Jasło 21.47,49.75; Košice 21.26,48.72; Komárno 18.13,47.76; Lake Balaton 17.9,46.9; Osijek 18.69,45.55
 X f | Courland pocket | Kurland-Kessel | Oct 1944 – May 1945 | Okt. 1944 – Mai 1945 | Tukums 23.15,56.97; Saldus 22.49,56.67; Liepāja 21.01,56.51
+S a 1944 | Encirclement at Korsun | Kessel von Korsun | Jan – Feb 1944 | Jan. – Feb. 1944 | Bila Tserkva 30.12,49.80; Zvenyhorodka 30.96,49.08
+S a 1944 | Dukla Pass | Duklapass | Sep – Oct 1944 | Sept. – Okt. 1944 | Krosno 21.77,49.69; Dukla Pass 21.70,49.42; Svidník 21.57,49.31
+X a 1945 | Last German offensive at Lake Balaton | Letzte deutsche Offensive am Plattensee | 6–16 Mar 1945 | 6.–16. März 1945 | Székesfehérvár 18.41,47.19; Dunaföldvár 18.92,46.81
+X s 1945 | Flight across the Baltic | Flucht über die Ostsee | Jan – May 1945 | Jan. – Mai 1945 | Pillau (Baltiysk) 19.85,54.65; 18.9,54.85; 15.5,55.0; 11.6,54.4; Kiel 10.2,54.4
 
 = italy | 1943-1945 | 13.2,42,12 | Italy 1943–1945 | Italien 1943–1945
 W s 1943 | American landing on Sicily | Amerikanische Landung auf Sizilien | 10 Jul 1943 | 10. Juli 1943 | Tunis 10.18,36.81; Malta 14.5,35.9; Gela 14.25,37.07
@@ -180,6 +202,9 @@ W a 1945 | Spring offensive to the Brenner | Frühjahrsoffensive zum Brenner | A
 W a 1945 | To Venice and Trieste | Nach Venedig und Triest | Apr – May 1945 | April – Mai 1945 | Rimini 12.57,44.06; Ferrara 11.62,44.84; Venice 12.33,45.44; Trieste 13.77,45.65
 X f 1943-1944 | Gustav Line | Gustav-Linie | Nov 1943 – May 1944 | Nov. 1943 – Mai 1944 | Minturno 13.75,41.26; Monte Cassino 13.83,41.49; Ortona 14.40,42.35
 X f 1944-1945 | Gothic Line | Gotenstellung | Aug 1944 – Apr 1945 | Aug. 1944 – April 1945 | Massa 10.14,44.03; Futa Pass 11.28,44.09; Rimini 12.57,44.06
+W s 1943 | British landing at Taranto | Britische Landung in Tarent | 9 Sep 1943 | 9. Sept. 1943 | Bizerte 9.9,37.35; 15.8,37.3; Taranto 17.2,40.4
+W s 1943 | Free French to Corsica | Freie Franzosen nach Korsika | Sep – Oct 1943 | Sept. – Okt. 1943 | Algiers 3.06,36.85; 7.6,40.5; Ajaccio 8.65,41.9
+X a 1943 | Germans retake Kos and Leros | Deutsche erobern Kos und Leros zurück | Oct – Nov 1943 | Okt. – Nov. 1943 | Athens 23.73,37.98; Kos 27.10,36.85; Leros 26.85,37.13
 
 = west1944 | 1944-1945 | 6,49.7,7 | Western Front 1944–1945 | Westfront 1944–1945
 W s 1944 | American landing in Normandy | Amerikanische Landung in der Normandie | 6 Jun 1944 | 6. Juni 1944 | Southampton -1.40,50.88; Omaha Beach -0.87,49.37
@@ -203,6 +228,9 @@ W a 1945 | To Munich and the Brenner | Nach München und zum Brenner | Mar – M
 W a 1945 | Canadians in the Netherlands | Kanadier in den Niederlanden | Apr 1945 | April 1945 | Nijmegen 5.86,51.84; Arnhem 5.91,51.98; Groningen 6.57,53.22
 X f 1944 | Front, 15 December 1944 | Front, 15. Dezember 1944 | 15 Dec 1944 | 15. Dez. 1944 | Moerdijk 4.6,51.70; Nijmegen 5.86,51.84; Venlo 6.17,51.37; Geilenkirchen 6.12,50.97; Monschau 6.24,50.55; Echternach 6.42,49.81; Saarlouis 6.75,49.31; Wissembourg 7.94,49.04; Strasbourg 7.75,48.58; Sélestat 7.45,48.26; Thann 7.10,47.81; Mulhouse 7.34,47.75
 W f 1945 | Line of contact with the Soviet army | Berührungslinie mit der Sowjetarmee | 8 May 1945 | 8. Mai 1945 | Wismar 11.46,53.89; Ludwigslust 11.50,53.32; Wittenberge 11.75,53.00; Magdeburg 11.63,52.13; Eilenburg 12.63,51.46; Chemnitz 12.92,50.83; Karlovy Vary 12.87,50.23; Plzeň 13.38,49.74; České Budějovice 14.47,48.97; Linz 14.29,48.31; Liezen 14.24,47.57
+X a 1945 | Operation Nordwind | Unternehmen Nordwind | Jan 1945 | Jan. 1945 | Zweibrücken 7.36,49.25; Bitche 7.43,49.05; Haguenau 7.79,48.82
+W a 1945 | Colmar pocket | Brückenkopf Colmar | Jan – Feb 1945 | Jan. – Feb. 1945 | Sélestat 7.45,48.26; Colmar 7.36,48.08; Neuf-Brisach 7.53,48.02
+W a 1945 | Closing the Ruhr pocket | Schließung des Ruhrkessels | 24 Mar – 1 Apr 1945 | 24. März – 1. April 1945 | Wesel 6.62,51.66; Haltern 7.18,51.74; Beckum 8.04,51.76; Lippstadt 8.34,51.67
 
 = air | 1940-1945 | 7,51,6 | Air war over Europe 1940–1945 | Luftkrieg über Europa 1940–1945
 X l 1940-1941 | The Blitz | Der „Blitz“ | Sep 1940 – May 1941 | Sept. 1940 – Mai 1941 | Lille 3.06,50.63; London -0.10,51.51
@@ -215,6 +243,9 @@ W l 1943 | Raids on Schweinfurt | Angriffe auf Schweinfurt | Aug – Oct 1943 | 
 W l 1943-1944 | Bomber offensive against Berlin | Bomberoffensive gegen Berlin | Nov 1943 – Mar 1944 | Nov. 1943 – März 1944 | Lincoln -0.54,53.23; Berlin 13.40,52.52
 W l 1944 | From Italy to the oilfields | Aus Italien zu den Ölfeldern | Apr – Aug 1944 | April – Aug. 1944 | Foggia 15.54,41.46; Ploiești 26.02,44.94
 W l 1945 | Raids on Dresden | Angriffe auf Dresden | 13 Feb 1945 | 13. Feb. 1945 | Lincoln -0.54,53.23; Dresden 13.74,51.05
+W l 1942 | First US heavy bomber raid, on Rouen | Erster Angriff schwerer US-Bomber, auf Rouen | 17 Aug 1942 | 17. Aug. 1942 | Polebrook -0.38,52.47; Rouen 1.10,49.44
+W l 1944 | Raid on Nuremberg | Angriff auf Nürnberg | 30 Mar 1944 | 30. März 1944 | Lincoln -0.54,53.23; Charleroi 4.44,50.41; Fulda 9.68,50.55; Nuremberg 11.08,49.45
+X l 1944-1945 | V-2 rockets on London | V2-Raketen auf London | Sep 1944 – Mar 1945 | Sept. 1944 – März 1945 | The Hague 4.30,52.08; London -0.10,51.51
 
 = pacific1941 | 1941-1942 | 140,12,2 | Pacific 1941–1942 | Pazifik 1941–1942
 J s 1941 | Carrier fleet to Pearl Harbor | Trägerflotte nach Pearl Harbor | 26 Nov – 7 Dec 1941 | 26. Nov. – 7. Dez. 1941 | Hitokappu Bay 147.7,44.9; 170,43; 195.00,42; 201.80,26.5; Pearl Harbor 202.04,21.35
@@ -233,6 +264,9 @@ J s 1942 | To Midway | Nach Midway | May – Jun 1942 | Mai – Juni 1942 | Hash
 J s 1942 | To the Aleutians | Zu den Aleuten | Jun 1942 | Juni 1942 | Ominato 141.2,41.3; 160,48; Attu 173.1,52.9; Kiska 177.4,52.0
 J a 1942 | Kokoda Track | Kokoda-Pfad | Jul – Nov 1942 | Juli – Nov. 1942 | Buna 148.4,-8.65; Kokoda 147.74,-8.88; Ioribaiwa 147.50,-9.25
 J f 1942 | Japanese perimeter, August 1942 | Japanischer Machtbereich, August 1942 | Aug 1942 | Aug. 1942 | Kiska 177.4,52.0; 175,40; 172,20; 176,1; 163,-11.5; 151,-10.2; 141,-8.8; 128,-10.5; 114,-10.5; 103,-7; 94,5; 91.5,14; Akyab (Sittwe) 92.9,20.13; Myitkyina 97.40,25.38
+W l 1942 | Doolittle Raid | Doolittle-Angriff | 18 Apr 1942 | 18. April 1942 | USS Hornet 153.4,35.9; Tokyo 139.75,35.69; 135.5,33.2; 128,30.2; Quzhou 118.87,28.97
+J s 1942 | Raid into the Indian Ocean | Vorstoß in den Indischen Ozean | Mar – Apr 1942 | März – April 1942 | Staring Bay 122.7,-4.2; 125.0,-9.3; 112,-12; 92,-2; Colombo 79.6,6.8; Trincomalee 81.6,8.6
+J s 1942 | To Guadalcanal | Nach Guadalcanal | May – Nov 1942 | Mai – Nov. 1942 | Rabaul 152.3,-4.3; Shortland 155.9,-7.1; Guadalcanal 159.6,-9.1
 
 = pacific1943 | 1942-1945 | 140,12,2 | Pacific 1942–1945 | Pazifik 1942–1945
 W s 1942 | Landing on Guadalcanal | Landung auf Guadalcanal | 7 Aug 1942 | 7. Aug. 1942 | Fiji 179.3,-17.5; Guadalcanal 160.05,-9.4
@@ -248,14 +282,23 @@ W s 1945 | Australian landings on Borneo | Australische Landungen auf Borneo | M
 W s 1943 | Recapture of Attu | Rückeroberung von Attu | May 1943 | Mai 1943 | Cold Bay -162.8,55.0; -178,50.5; Attu -186.90,52.9
 W l 1945 | Firebombing of Tokyo | Brandbomben auf Tokio | 9 Mar 1945 | 9. März 1945 | Tinian 145.6,14.95; Tokyo 139.75,35.69
 W l 1945 | Atomic bombs | Atombomben | 6 – 9 Aug 1945 | 6 – 9. Aug. 1945 | Tinian 145.6,14.95; Hiroshima 132.45,34.40
+W a 1942-1943 | From Wau to Lae | Von Wau nach Lae | Jan – Sep 1943 | Jan. – Sept. 1943 | Wau 146.72,-7.34; Salamaua 147.05,-7.03; Lae 147.0,-6.73
+W s 1944-1945 | Submarines against Japan’s supplies | U-Boote gegen Japans Nachschub | 1944–1945 | 1944–1945 | Pearl Harbor 202.04,21.35; 180,24; Luzon Strait 121.0,20.4; South China Sea 113.5,14.5
+W s 1945 | Occupation force to Japan | Besatzungstruppen nach Japan | Aug – Sep 1945 | Aug. – Sept. 1945 | Okinawa 127.7,26.35; Tokyo Bay 139.75,35.3
 
-= burma | 1944-1945 | 96,21.5,9 | Burma 1944–1945 | Birma 1944–1945
+= burma | 1942-1945 | 96,21.5,9 | Burma 1942–1945 | Birma 1942–1945
 J a 1944 | Attack on Kohima | Angriff auf Kohima | Mar – Jul 1944 | März – Juli 1944 | Homalin 94.92,24.87; Kohima 94.11,25.67
 J a 1944 | Attack on Imphal | Angriff auf Imphal | Mar – Jul 1944 | März – Juli 1944 | Kalewa 94.30,23.20; Tiddim 93.67,23.37; Imphal 93.94,24.81
-W a | Slim to Mandalay | Slim nach Mandalay | Dec 1944 – Mar 1945 | Dez. 1944 – März 1945 | Imphal 93.94,24.81; Tamu 94.31,24.22; Mandalay 96.08,21.97
+W a 1944-1945 | Slim to Mandalay | Slim nach Mandalay | Dec 1944 – Mar 1945 | Dez. 1944 – März 1945 | Imphal 93.94,24.81; Tamu 94.31,24.22; Mandalay 96.08,21.97
 W a 1945 | Through Meiktila to Rangoon | Über Meiktila nach Rangun | Jan – May 1945 | Jan. – Mai 1945 | Kalewa 94.30,23.20; Meiktila 95.86,20.88; Toungoo 96.43,18.94; Rangoon (Yangon) 96.16,16.80
-W a | From Ledo to the Burma Road | Von Ledo zur Birmastraße | 1944–1945 | 1944–1945 | Ledo 95.74,27.29; Myitkyina 97.40,25.38; Lashio 97.75,22.94
+W a 1944-1945 | From Ledo to the Burma Road | Von Ledo zur Birmastraße | 1944–1945 | 1944–1945 | Ledo 95.74,27.29; Myitkyina 97.40,25.38; Lashio 97.75,22.94
 W s 1945 | Landing at Rangoon | Landung bei Rangun | May 1945 | Mai 1945 | Akyab (Sittwe) 92.9,20.13; 93.6,16.0; Rangoon (Yangon) 96.16,16.80
+W r 1942 | Retreat to India | Rückzug nach Indien | Mar – May 1942 | März – Mai 1942 | Rangoon (Yangon) 96.16,16.80; Prome (Pyay) 95.22,18.82; Yenangyaung 94.88,20.46; Mandalay 96.08,21.97; Kalewa 94.30,23.20; Imphal 93.94,24.81
+W a 1943 | First Chindit expedition | Erster Vorstoß der Chindits | Feb – Apr 1943 | Feb. – April 1943 | Imphal 93.94,24.81; Tonhe 94.95,24.95; Nankan 95.6,24.3; Tagaung 96.02,23.50
+W l 1944 | Chindits land behind the lines | Chindits landen hinter der Front | Mar 1944 | März 1944 | Silchar 92.80,24.82; Broadway 96.75,24.75
+W l 1942-1945 | The Hump | Der „Hump“ | Jul 1942 – Nov 1945 | Juli 1942 – Nov. 1945 | Chabua 95.12,27.46; Kunming 102.71,25.04
+N a 1944 | Chinese attack across the Salween | Chinesischer Angriff über den Saluen | May – Nov 1944 | Mai – Nov. 1944 | Baoshan 99.17,25.11; Tengchong 98.49,25.02; Longling 98.69,24.59
+W a 1942-1945 | Along the Arakan coast | Entlang der Küste von Arakan | Dec 1942 – Jan 1945 | Dez. 1942 – Jan. 1945 | Cox’s Bazar 91.98,21.43; Maungdaw 92.37,20.82; Akyab (Sittwe) 92.9,20.15
 
 = manchuria | 1945-1945 | 127,46,5 | Manchuria 1945 | Mandschurei 1945
 S a | Trans-Baikal Front | Transbaikalfront | Aug 1945 | Aug. 1945 | Tamsagbulag 117.3,47.2; Khingan 121.0,46.6; Changchun 125.32,43.88; Mukden (Shenyang) 123.43,41.80; Port Arthur 121.25,38.82
@@ -264,3 +307,65 @@ S a | Second Far Eastern Front | 2. Fernostfront | Aug 1945 | Aug. 1945 | Blagov
 S s | Landings in Korea | Landungen in Korea | Aug 1945 | Aug. 1945 | Vladivostok 132.0,43.0; Chongjin 129.8,41.75
 S a | Southern Sakhalin | Südsachalin | Aug 1945 | Aug. 1945 | Border at 50° N 142.6,50.3; Toyohara 142.73,46.96
 S s | Kuril Islands | Kurilen | Aug – Sep 1945 | Aug. – Sept. 1945 | Petropavlovsk 158.6,52.9; Shumshu 156.3,50.7
+S a | From Mongolia towards Beijing | Aus der Mongolei Richtung Peking | Aug 1945 | Aug. 1945 | Zamyn-Üüd 111.90,43.72; Dolon Nor 116.48,42.18; Zhangjiakou 114.88,40.81
+
+= khalkhin | 1939-1939 | 118,47.5,14 | Khalkhin Gol 1939 | Chalchin Gol 1939
+J a | Attack across the Khalkhin Gol | Angriff über den Chalchin Gol | Jul 1939 | Juli 1939 | Hailar 119.73,49.21; Nomonhan 118.90,47.75; Bain Tsagan 118.45,47.85
+S a | Zhukov’s encirclement | Schukows Kessel | 20–31 Aug 1939 | 20.–31. Aug. 1939 | Tamsagbulag 117.3,47.2; Khalkhgol 118.55,47.60; Nomonhan 118.90,47.75
+
+= atlantic | 1939-1945 | -32,46,3 | Battle of the Atlantic 1939–1945 | Atlantikschlacht 1939–1945
+W s | Convoys from Halifax to Liverpool | Geleitzüge von Halifax nach Liverpool | Sep 1939 – May 1945 | Sept. 1939 – Mai 1945 | Halifax -63.3,44.4; -50,46.5; -30,58; -15,58.5; -8,55.8; Liverpool -3.3,53.5
+W s 1939-1942 | Convoys from Freetown | Geleitzüge von Freetown | Sep 1939 – Oct 1942 | Sept. 1939 – Okt. 1942 | Freetown -13.4,8.5; -21,20; -21,40; -15,54; -8,55.8; Liverpool -3.3,53.5
+W s | Convoys to Gibraltar | Geleitzüge nach Gibraltar | 1939–1945 | 1939–1945 | Liverpool -3.3,53.5; -8,55.8; -17,51; -14,38; Gibraltar -5.6,35.95
+W s 1941-1945 | Arctic convoys to Murmansk | Nordmeergeleitzüge nach Murmansk | Aug 1941 – May 1945 | Aug. 1941 – Mai 1945 | Hvalfjörður -22.1,64.3; -25,66.4; -10,70.5; 10,73.8; 30,74; Murmansk 33.7,69.4
+W s 1942-1945 | Convoys to the Mediterranean | Geleitzüge ins Mittelmeer | Nov 1942 – 1945 | Nov. 1942 – 1945 | Norfolk -75.8,36.9; -45,33; Casablanca -7.8,33.7; Gibraltar -5.6,35.95
+X s 1939-1940 | U-boats from Kiel | U-Boote aus Kiel | 1939–1940 | 1939–1940 | Kiel 10.2,54.5; 11,57.2; 6,58; -2,60.5; Western Approaches -13,56
+X s 1940-1944 | U-boats from the French coast | U-Boote von der französischen Küste | Jul 1940 – Aug 1944 | Juli 1940 – Aug. 1944 | Lorient -3.4,47.6; -12,49; North Atlantic -30,55
+X s 1942 | U-boats off the American coast | U-Boote vor der amerikanischen Küste | Jan – Aug 1942 | Jan. – Aug. 1942 | Lorient -3.4,47.6; -30,45; -60,41; Cape Hatteras -74.8,35.0
+X s 1942 | U-boats in the Caribbean | U-Boote in der Karibik | Feb – Nov 1942 | Feb. – Nov. 1942 | Lorient -3.4,47.6; -30,33; -55,17; Aruba -70.0,12.8
+X s 1939 | Admiral Graf Spee | Admiral Graf Spee | 21 Aug – 17 Dec 1939 | 21. Aug. – 17. Dez. 1939 | Wilhelmshaven 8.0,53.7; 3,58.5; -8,62.5; -30,50; -28,15; Pernambuco -32,-8; -5,-20; 10,-30; 36,-32; 10,-36; -10,-28; Montevideo -56.0,-35.1
+
+= mideast | 1941-1945 | 45,33.5,8 | Iraq, Syria and Iran 1941–1945 | Irak, Syrien und Iran 1941–1945
+W a 1941 | From Palestine to Baghdad | Von Palästina nach Bagdad | May 1941 | Mai 1941 | Haifa 35.00,32.80; Rutbah 40.28,33.04; Habbaniya 43.57,33.38; Baghdad 44.36,33.31
+W a 1941 | From Basra up the Tigris | Von Basra den Tigris hinauf | Apr – Jun 1941 | April – Juni 1941 | Basra 47.80,30.50; Amara 47.15,31.84; Kut 45.82,32.50; Baghdad 44.36,33.31
+W a 1941 | Along the coast to Beirut | Entlang der Küste nach Beirut | 8 Jun – 14 Jul 1941 | 8. Juni – 14. Juli 1941 | Haifa 35.00,32.80; Tyre 35.21,33.27; Damour 35.45,33.73; Beirut 35.50,33.89
+W a 1941 | To Damascus | Nach Damaskus | 8–21 Jun 1941 | 8.–21. Juni 1941 | Deraa 36.11,32.62; Kissoué 36.25,33.36; Damascus 36.30,33.51
+W a 1941 | From Iraq to Palmyra and Aleppo | Vom Irak nach Palmyra und Aleppo | Jun – Jul 1941 | Juni – Juli 1941 | Habbaniya 43.57,33.38; Palmyra 38.27,34.56; Homs 36.72,34.73
+W a 1941 | British into southern Iran | Briten im Süden Irans | 25–29 Aug 1941 | 25.–29. Aug. 1941 | Basra 47.80,30.50; Abadan 48.30,30.34; Ahvaz 48.68,31.32
+W a 1941 | British to Kermanshah | Briten nach Kermanschah | 25–29 Aug 1941 | 25.–29. Aug. 1941 | Khanaqin 45.38,34.35; Pai Tak 45.95,34.42; Kermanshah 47.07,34.31
+S a 1941 | Soviets to Tabriz and Qazvin | Sowjets nach Täbris und Qazvin | 25–31 Aug 1941 | 25.–31. Aug. 1941 | Julfa 45.63,38.94; Tabriz 46.29,38.08; Mianeh 47.71,37.42; Qazvin 50.00,36.27
+W j 1941-1945 | Persian Corridor | Persischer Korridor | 1941–1945 | 1941–1945 | Bandar Shahpur 49.08,30.43; Ahvaz 48.68,31.32; Arak 49.69,34.09; Tehran 51.39,35.69; Bandar Shah 54.07,36.90
+
+= lapland | 1941-1945 | 26,67,11 | Lapland and Murmansk 1941–1945 | Lappland und Murmansk 1941–1945
+X a 1941 | Mountain troops towards Murmansk | Gebirgsjäger Richtung Murmansk | Jun – Sep 1941 | Juni – Sept. 1941 | Kirkenes 30.05,69.73; Petsamo (Pechenga) 31.2,69.55; Litsa 32.10,69.28
+X a 1941 | Through Salla to the Murmansk railway | Über Salla zur Murmanbahn | Jul – Sep 1941 | Juli – Sept. 1941 | Rovaniemi 25.73,66.50; Salla 28.80,66.83; Alakurtti 30.33,66.97
+F a 1944-1945 | Finns drive the Germans out | Finnen vertreiben die Deutschen | Sep 1944 – Apr 1945 | Sept. 1944 – April 1945 | Oulu 25.47,65.01; Tornio 24.15,65.85; Rovaniemi 25.73,66.50; Muonio 23.68,67.95; Kilpisjärvi 20.80,69.05
+X r 1944 | German retreat to Norway | Deutscher Rückzug nach Norwegen | Oct 1944 – Jan 1945 | Okt. 1944 – Jan. 1945 | Salla 28.80,66.83; Ivalo 27.55,68.66; Karasjok 25.52,69.47; Lyngen 20.22,69.58
+
+= partisans | 1941-1945 | 19,45,8 | Partisans and uprisings 1941–1945 | Partisanen und Aufstände 1941–1945
+P a 1942 | Tito’s long march to Bihać | Titos langer Marsch nach Bihać | Jun – Nov 1942 | Juni – Nov. 1942 | Foča 18.78,43.51; Prozor 17.61,43.82; Livno 17.01,43.83; Bihać 15.87,44.81
+P a 1943 | Across the Neretva and Sutjeska | Über Neretva und Sutjeska | Jan – Jun 1943 | Jan. – Juni 1943 | Bihać 15.87,44.81; Prozor 17.61,43.82; Jablanica 17.76,43.66; Šćepan Polje 18.84,43.35; Tjentište 18.69,43.35; Vlasenica 18.94,44.18
+X l 1944 | Airborne raid on Drvar | Luftlandung bei Drvar | 25 May 1944 | 25. Mai 1944 | Zagreb 15.98,45.81; Drvar 16.38,44.37
+P a 1944 | Partisans into Serbia | Partisanen nach Serbien | Jul – Oct 1944 | Juli – Okt. 1944 | Berane 19.87,42.84; Valjevo 19.89,44.27; Belgrade 20.46,44.82
+P a 1945 | To Zagreb and Trieste | Nach Zagreb und Triest | Mar – May 1945 | März – Mai 1945 | Bihać 15.87,44.81; Rijeka 14.44,45.33; Trieste 13.77,45.65
+W s 1944 | British landing in Greece | Britische Landung in Griechenland | Oct 1944 | Okt. 1944 | Taranto 17.2,40.4; 19.5,37.0; 22.9,36.2; Piraeus 23.6,37.9
+X a 1944 | Suppression of the Slovak uprising | Niederschlagung des Slowakischen Aufstands | Aug – Oct 1944 | Aug. – Okt. 1944 | Žilina 18.74,49.22; Martin 18.92,49.07; Banská Bystrica 19.15,48.74
+P a 1944 | Slovak insurgents withdraw to the mountains | Slowakische Aufständische ziehen in die Berge | Oct 1944 | Okt. 1944 | Banská Bystrica 19.15,48.74; Donovaly 19.22,48.88; Prašivá 19.40,48.93
+
+= deportations | 1941-1945 | 19,50,5 | Deportations 1941–1945 | Deportationen 1941–1945
+D d 1942 | From Warsaw to Treblinka | Von Warschau nach Treblinka | 22 Jul – 21 Sep 1942 | 22. Juli – 21. Sept. 1942 | Warsaw 21.01,52.25; Małkinia 22.04,52.69; Treblinka 22.05,52.63
+D d 1942 | From Lwów to Bełżec | Von Lemberg nach Bełżec | Mar – Dec 1942 | März – Dez. 1942 | Lemberg (Lviv) 24.03,49.84; Bełżec 23.46,50.37
+D d 1942 | From Kraków to Bełżec | Von Krakau nach Bełżec | Jun – Oct 1942 | Juni – Okt. 1942 | Kraków 19.94,50.06; Bełżec 23.46,50.37
+D d 1942 | From Łódź to Chełmno | Von Łódź nach Chełmno | Jan – Sep 1942 | Jan. – Sept. 1942 | Łódź 19.46,51.77; Chełmno 18.72,52.15
+D d 1942-1944 | From Drancy to Auschwitz | Von Drancy nach Auschwitz | 1942–1944 | 1942–1944 | Drancy 2.45,48.92; Metz 6.18,49.12; Frankfurt 8.68,50.11; Dresden 13.74,51.05; Auschwitz 19.20,50.03
+D d 1942-1944 | From Westerbork to Auschwitz | Von Westerbork nach Auschwitz | Jul 1942 – Sep 1944 | Juli 1942 – Sept. 1944 | Westerbork 6.61,52.92; Hanover 9.74,52.37; Breslau (Wrocław) 17.03,51.11; Auschwitz 19.20,50.03
+D d 1943 | From Westerbork to Sobibór | Von Westerbork nach Sobibór | Mar – Jul 1943 | März – Juli 1943 | Westerbork 6.61,52.92; Berlin 13.40,52.52; Sobibór 23.59,51.45
+D d 1942-1944 | From Mechelen to Auschwitz | Von Mechelen nach Auschwitz | 1942–1944 | 1942–1944 | Mechelen 4.48,51.03; Cologne 6.96,50.94; Leipzig 12.37,51.34; Auschwitz 19.20,50.03
+D d 1943 | From Thessaloniki to Auschwitz | Von Thessaloniki nach Auschwitz | Mar – Aug 1943 | März – Aug. 1943 | Thessaloniki 22.94,40.64; Skopje 21.43,42.00; Belgrade 20.46,44.82; Vienna 16.37,48.21; Auschwitz 19.20,50.03
+D d 1943 | From Rome to Auschwitz | Von Rom nach Auschwitz | Oct 1943 | Okt. 1943 | Rome 12.50,41.90; Verona 10.99,45.44; Vienna 16.37,48.21; Auschwitz 19.20,50.03
+D d 1942-1944 | From Theresienstadt to Auschwitz | Von Theresienstadt nach Auschwitz | Oct 1942 – Oct 1944 | Okt. 1942 – Okt. 1944 | Theresienstadt 14.15,50.51; Prague 14.42,50.08; Auschwitz 19.20,50.03
+D d 1944 | From Hungary to Auschwitz | Aus Ungarn nach Auschwitz | 15 May – 9 Jul 1944 | 15. Mai – 9. Juli 1944 | Miskolc 20.78,48.10; Košice 21.26,48.72; Auschwitz 19.20,50.03
+D d 1941 | From Berlin to Riga | Von Berlin nach Riga | Nov 1941 | Nov. 1941 | Berlin 13.40,52.52; Königsberg 20.51,54.71; Riga 24.11,56.95
+D d 1941 | Volga Germans to Kazakhstan and Siberia | Wolgadeutsche nach Kasachstan und Sibirien | Sep 1941 | Sept. 1941 | Engels 46.11,51.48; Orenburg 55.10,51.77; Petropavl 69.15,54.87; Omsk 73.37,54.99
+D d 1944 | Chechens and Ingush to Central Asia | Tschetschenen und Inguschen nach Zentralasien | Feb – Mar 1944 | Feb. – März 1944 | Grozny 45.69,43.32; Astrakhan 48.03,46.35; Kyzylorda 65.51,44.85; Alma-Ata (Almaty) 76.95,43.24
+D d 1944 | Crimean Tatars to Uzbekistan | Krimtataren nach Usbekistan | 18–20 May 1944 | 18.–20. Mai 1944 | Simferopol 34.10,44.95; Saratov 46.03,51.53; Orenburg 55.10,51.77; Tashkent 69.24,41.30

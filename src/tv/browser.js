@@ -122,7 +122,12 @@ globalThis.console={log(){},warn(){},error:(...all)=>native.log(all.map(e=>e?.st
 const waiting=new Map()
 let timers=0
 globalThis.setTimeout=(run,ms=0)=>{waiting.set(++timers,run);native.after(timers,ms);return timers}
-globalThis.clearTimeout=id=>{waiting.delete(id)}
+globalThis.clearTimeout=globalThis.clearInterval=id=>{waiting.delete(id)}
+globalThis.setInterval=(run,ms=0)=>{
+  const id=++timers,again=()=>{waiting.set(id,()=>{again();run()});native.after(id,ms)}
+  again()
+  return id
+}
 export function ring(id){
   const run=waiting.get(id)
   waiting.delete(id)

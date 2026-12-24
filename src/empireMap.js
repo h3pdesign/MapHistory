@@ -7,7 +7,9 @@ import {language} from './i18n.js'
 // scripts/empires.py builds the data. Another empire gives its own
 // look: tints, names (colours of the names) and keys for its classes of realms, and main for the class
 // whose colour the provinces take. most is that of campaignMap. With fine, each period has a file of its own with exact borders.
-// eras gives buttons for ages instead of dates, own the realms shown among other maps. See src/maps/russia.js and iran.js.
+// shades gives a class several tints, so that neighbours of one class differ.
+// eras gives buttons for ages instead of dates, own the realms shown among other maps, and towns keeps the towns there even without realms.
+// marks explains the signs of its places, and dots are the steps from which they appear, before their names. See src/maps/russia.js and iran.js.
 const plain=['#d9c79c','#cdbd9d','#c9c3a2']
 // 1 Byzantium, 2 its successors, 3 crusader states, 4 Ottomans, 5 lands that paid them tribute.
 const byzantine={city:true,tints:{1:'#a3527a',2:'#c08bab',3:'#6f8fb5',4:'#4f8a5b',5:'#9dbd8c'},
@@ -27,15 +29,22 @@ export function periodAt(periods,usual,years,eras){
   return periods.findLast(p=>p.first<=years[1])||periods[0]
 }
 
+// A house of a military order: a cross with arms of equal length.
+function cross(ctx,x,y,r){
+  const wide=r*1.5,arm=r*.5
+  ctx.moveTo(x-arm,y-wide)
+  for(const [a,b] of [[arm,-wide],[arm,-arm],[wide,-arm],[wide,arm],[arm,arm],[arm,wide],[-arm,wide],[-arm,arm],[-wide,arm],[-wide,-arm],[-arm,-arm]])ctx.lineTo(x+a,y+b)
+  ctx.closePath()
+}
 const dated=(year,german)=>year<0?-year+(german?' v. Chr.':' BCE'):String(year)
 export function empireMap(draw,folder,usual,look=byzantine){
-  const {tints,names,keys,main=folder==='ottoman'?4:1}=look
+  const {tints,shades,names,keys,main=folder==='ottoman'?4:1}=look
   const at=[0,0,0],campaigns=campaignMap(draw,folder,look.most),{city}=look
   let map,detail,loading,wanted=false
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
       // Outlines shared by several periods stand in a list, and the realms hold their numbers.
-      const shared=data.shapes?.map(r=>shape(r,100))
+      const shared=data.shapes?.map(r=>shape(r,data.unit||100))
       map={
         land:data.land.map(r=>shape(r,1000)),
         periods:data.periods.map(p=>({...p,
@@ -45,7 +54,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
           }),
           provinces:p.provinces.map(([en,de,lon,lat])=>({name:[en,de],points:[lon,lat]}))
         })),
-        places:data.places.map(([rank,lon,lat,en,de,other,anders,kind,from=-Infinity,to=Infinity])=>({rank,kind,from,to,name:[en,de||en],other:[other,anders||other],points:[lon,lat]}))
+        places:data.places.map(([rank,lon,lat,en,de,other,anders,kind,from=-Infinity,to=Infinity,card])=>({rank,kind,from,to,record:card&&[lon,lat,en,...card],name:[en,de||en],other:[other,anders||other],points:[lon,lat]}))
       }
     }).catch(error=>{loading=null;throw error})
   }
@@ -98,7 +107,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
       ctx.beginPath()
       inside.forEach(ring)
       ctx.globalAlpha=alpha*(kind?.28:.22)*fade;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
-      ctx.globalAlpha=alpha*(kind?.58:.38)*fade;ctx.fillStyle=tints[kind]||plain[tint];ctx.fill('evenodd')
+      ctx.globalAlpha=alpha*(kind?.58:.38)*fade;ctx.fillStyle=shades?.[kind]?.[tint]||tints[kind]||plain[tint%3];ctx.fill('evenodd')
       ctx.globalAlpha=solid*(kind?.75:.4)*fade;ctx.strokeStyle=names[kind]||ink.border;ctx.lineWidth=kind?Math.min(2.2,1+near*.2):.8;ctx.stroke()
     }
     ctx.restore()
@@ -153,7 +162,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     function towns(low,high){
       ctx.textAlign='left'
       for(const p of map.places){
-        if(p.rank<low||p.rank>high||p.from>period.last||p.to<period.first||size<steps[p.rank]||named>=150||!spot(p,4))continue
+        if(p.rank<low||p.rank>high||p.from>period.last||p.to<period.first||size<(look.dots||steps)[p.rank]||named>=150||!spot(p,4))continue
         const [x,y]=at,r=[4.4,3.4,2.7,2.3][p.rank],type=[14,12.5,12,11.5][p.rank]
         const mark=town(view,p,x,y,r)
         if(!free(boxes,[x-r,y-r,x+r,y+r]))continue
@@ -161,9 +170,11 @@ export function empireMap(draw,folder,usual,look=byzantine){
         boxes.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath()
         if(p.kind==='f')ctx.rect(x-r,y-r,2*r,2*r)
+        else if(p.kind==='t')cross(ctx,x,y,r)
         else ctx.arc(x,y,r,0,7)
-        ctx.fillStyle=p.kind==='c'?ink.capital:p.kind==='p'?names[1]:ink.halo;ctx.fill()
-        ctx.strokeStyle=p.kind==='c'||p.kind==='p'?ink.halo:ink.text;ctx.lineWidth=1.3;ctx.stroke()
+        ctx.fillStyle=p.kind==='c'||p.kind==='t'?ink.capital:p.kind==='p'?names[1]:ink.halo;ctx.fill()
+        ctx.strokeStyle='cpt'.includes(p.kind||' ')?ink.halo:ink.text;ctx.lineWidth=p.kind==='t'?.8:1.3;ctx.stroke()
+        if(size<steps[p.rank])continue
         const other=size>45&&p.other[german]
         ctx.font=`italic ${type-1.5}px ${serif}`
         const second=other?ctx.measureText(other).width:0
@@ -191,7 +202,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
       }
     }
     // Where another map of these years draws the main realm, it names the towns and provinces too.
-    const towned=!hidden(main,view,period)
+    const towned=look.towns||!hidden(main,view,period)
     if(towned)towns(0,0)
     if(size<220)realms(true,first?r=>r.kind!==main:undefined)
     if(towned&&size>9)towns(1,1)
@@ -219,6 +230,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     }))
     const kinds=new Set(map.periods.flatMap(p=>p.realms.map(r=>r.kind)))
     key.append(...Object.entries(keys).filter(([k])=>kinds.has(Number(k))).map(([k,label])=>{const s=make('span',label[german]);s.style.setProperty('--tone',tints[k]);return s}))
+    if(look.marks)key.append(make('small',look.marks[german]))
     host.append(heading,list,key)
     campaigns.controls(host,api)
   }
