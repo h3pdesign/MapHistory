@@ -1,5 +1,5 @@
 # Advances and retreats of the armies, 1796 to 1815. The format is described in scripts/campaigns.py.
-# Places are towns and battlefields named in the accounts listed in the README. The lines between
+# Places are towns and battlefields named in the accounts listed in docs/historical-maps.md. The lines between
 # them are schematic. F stands for France with its allies and satellites.
 side F | #1d4f9e | French and allies | Franzosen und Verbündete
 side A | #a06a00 | Austrians | Österreicher

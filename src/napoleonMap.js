@@ -1,6 +1,6 @@
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
-import {begin,free,read,shape,strength,vector,vectors,write} from './vectorMap.js'
+import {begin,free,read,shape,strength,vector,vectors,town,write} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 
 // Europe in 1812: states, capitals and fortresses below the routes of the campaigns.
@@ -105,7 +105,9 @@ export function napoleonMap(draw){
       const [x,y,z]=at
       if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
       const r=[3.4,2.8,2.3][t.rank]*(size>60?1.2:1)
+      const mark=town(view,t,x,y,r)
       if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+      mark.drawn=true
       taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
       ctx.beginPath()
       // Red dots are capitals, squares are fortresses.
@@ -119,7 +121,7 @@ export function napoleonMap(draw){
       for(const [left,mid] of [[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-type*.8],[x-wide/2,y+r+type*.8]]){
         const box=[left-2,mid-type/2-2,left+wide+2,mid+type/2+2]
         if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(taken,box))continue
-        taken.push(box)
+        taken.push(mark.box=box)
         write(ctx,name,left,mid,ink.text,ink.halo)
         break
       }

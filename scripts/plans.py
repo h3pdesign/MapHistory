@@ -4,11 +4,10 @@ Reads data/plans and writes public/plans: map.json (what lies where), one file f
 five degrees with the remains of the sites in sites.txt.
 
 SOURCES holds extracts of Overture Maps release 2026-12-16.0, which come from OpenStreetMap (ODbL), as parquet files:
-rome_, alex_ and ist_ building, infrastructure, land_use, segment and water, for the boxes in CITIES, and sites_ building,
-infrastructure and land_use for the circles in sites.txt. london_, paris_, berlin_ and hamburg_ hold the same layers as rome_.
-Their segments also have the
-column tunnel, true where rail_flags has is_tunnel. london_today and so on hold the bounds of all buildings of today, and
-london_1893 those of about 1893 from https://zenodo.org/records/25199855 (CC BY 4.0). Needs pyarrow, numpy and Shapely.
+rome_, alex_, ist_, bab_, london_, paris_, berlin_ and hamburg_ building, infrastructure, land_use, segment and water, for the
+boxes in CITIES, and sites_ building, infrastructure and land_use for the circles in sites.txt. The segments of the last four
+also have the column tunnel, true where rail_flags has is_tunnel. london_today and so on hold the bounds of all buildings of
+today, and london_1893 those of about 1893 from https://zenodo.org/records/25199855 (CC BY 4.0). Needs pyarrow, numpy and Shapely.
 
 A line in a city file holds
   kind | rank | first year | last year | certainty | English | German | shape
@@ -56,6 +55,7 @@ CITIES = {
     'berlin': ('berlin', [13.27, 52.465, 13.48, 52.565]),
     'hamburg': ('hamburg', [9.91, 53.515, 10.07, 53.60]),
     'constantinople': ('ist', [28.90, 40.98, 29.01, 41.05]),
+    'babylon': ('bab', [44.40, 32.51, 44.46, 32.58]),
 }
 # Classes of buildings that are never ancient.
 MODERN = set('''residential house apartments detached terrace roof greenhouse hotel retail industrial commercial office school shed garage
@@ -306,6 +306,8 @@ def entry(kind, rank, years, sure, english, german, shapes):
     if areas:
         big = max(areas, key=lambda s: s.area)
         spot = unary_union([shapely.make_valid(a) for a in areas]).centroid
+        if kind == 'h' and not big.contains(spot):
+            spot = big.representative_point()
         west, _, east, _ = big.bounds
         half = (east - west) / 2
     elif lines:

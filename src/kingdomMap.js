@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vector,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vector,vectors,town,write} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 
@@ -200,12 +200,12 @@ export function kingdomMap(draw,folder){
     }
     let count=0
     ctx.textAlign='left'
-    function label(p,x,y,r,type,colour){
+    function label(p,x,y,r,type,colour,mark){
       const name=p.names[german],wide=ctx.measureText(name).width
       for(const [left,mid] of [[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-type*.8],[x-wide/2,y+r+type*.8]]){
         const box=[left-2,mid-type/2-2,left+wide+2,mid+type/2+2]
         if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(taken,box))continue
-        taken.push(box);count++
+        taken.push(mark.box=box);count++
         write(ctx,name,left,mid,colour,ink.halo)
         return
       }
@@ -219,7 +219,9 @@ export function kingdomMap(draw,folder){
         if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
         // Ring fortresses in their true size.
         const real=p.wide?p.wide/2/111195*size:0,r=real>7?real:site?3.4:[3.6,3,2.4][p.rank],type=site?11.5:[13,12,11.5][p.rank]
+        const mark=town(view,p,x,y,r)
         if(r<7&&!free(taken,[x-r,y-r,x+r,y+r]))continue
+        mark.drawn=true
         taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath()
         if(p.kind==='c')ctx.rect(x-r*.85,y-r*.85,r*1.7,r*1.7)
@@ -233,7 +235,7 @@ export function kingdomMap(draw,folder){
           if(!site){ctx.strokeStyle=ink.text;ctx.lineWidth=1.3;ctx.stroke()}
         }
         ctx.font=`${site?'italic 500':p.rank?500:700} ${type}px ${serif}`
-        label(p,x,y,r,type,site?p.kind==='f'?ink.site:ink.wall:ink.text)
+        label(p,x,y,r,type,site?p.kind==='f'?ink.site:ink.wall:ink.text,mark)
       }
     }
     row(map.towns.filter(t=>!t.rank),towns)

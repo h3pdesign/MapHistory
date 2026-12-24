@@ -1,5 +1,5 @@
 # Campaigns of and against the Ottomans, 1326 to 1683. scripts/campaigns.py describes the format.
-# Routes join places named in the accounts listed in the README. The course between them is approximate.
+# Routes join places named in the accounts listed in docs/historical-maps.md. The course between them is approximate.
 side O | #1f6b3a | Ottomans | Osmanen
 side B | #7a2350 | Byzantines | Byzantiner
 side H | #1f4e8f | Hungarians, Habsburgs and allies | Ungarn, Habsburger und Verbündete

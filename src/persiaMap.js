@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vectors,write,veil} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vectors,town,write,veil} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
@@ -89,7 +89,9 @@ export function persiaMap(draw){
       for(const p of map.towns){
         if(p.rank!==rank||named>=120||!during(p,year)||!spot(p,4))continue
         const [x,y]=at,r=[3.8,3,2.4][rank],type=[13,12,11.5][rank],name=p.names[german]
+        const mark=town(view,p,x,y,r)
         if(!free(boxes,[x-r,y-r,x+r,y+r]))continue
+        mark.drawn=true
         boxes.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath();ctx.arc(x,y,r,0,7)
         ctx.fillStyle=rank?ink.halo:ink.realm;ctx.fill()
@@ -99,7 +101,7 @@ export function persiaMap(draw){
         for(const [left,mid] of [[x+r+4,y],[x-r-4-long,y],[x-long/2,y-r-type*.8],[x-long/2,y+r+type*.8]]){
           const area=[left-2,mid-type/2-2,left+long+2,mid+type/2+2]
           if(area[0]<2||area[2]>w-2||area[1]<2||area[3]>h-2||!free(boxes,area))continue
-          boxes.push(area);named++
+          boxes.push(mark.box=area);named++
           write(ctx,name,left,mid,ink.text,ink.halo)
           break
         }

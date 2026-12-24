@@ -185,6 +185,13 @@ export async function read(file){
 export function tappable(view,about,where){
   view.marks?.push({about,theme:view.theme,...where})
 }
+// Notes a town or site while a map draws, so that a tap finds it. The map then sets drawn if there was space for it,
+// and box to the space of its name. See townCard.js.
+export function town(view,place,x,y,r){
+  const mark={place,x,y,r,theme:view.theme}
+  view.towns?.push(mark)
+  return mark
+}
 // True where a box overlaps none of the boxes in use.
 export function free(taken,[a,b,c,d]){
   for(let i=0;i<taken.length;i++){

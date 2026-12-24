@@ -1,4 +1,4 @@
-import {begin,course,free,read,shape,strength,vectors,write} from './vectorMap.js'
+import {begin,course,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
@@ -140,7 +140,9 @@ export function empireMap(draw,folder,usual,look=byzantine){
       for(const p of map.places){
         if(p.rank<low||p.rank>high||p.from>period.last||size<steps[p.rank]||named>=150||!spot(p,4))continue
         const [x,y]=at,r=[4.4,3.4,2.7,2.3][p.rank],type=[14,12.5,12,11.5][p.rank]
+        const mark=town(view,p,x,y,r)
         if(!free(boxes,[x-r,y-r,x+r,y+r]))continue
+        mark.drawn=true
         boxes.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath()
         if(p.kind==='f')ctx.rect(x-r,y-r,2*r,2*r)
@@ -155,7 +157,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
         for(const [left,mid] of [[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-drop],[x-wide/2,y+r+type*.8]]){
           const box=[left-2,mid-type/2-2,left+wide+2,mid+drop]
           if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(boxes,box))continue
-          boxes.push(box);named++
+          boxes.push(mark.box=box);named++
           write(ctx,p.name[german],left,mid,ink.text,ink.halo)
           if(other){ctx.font=`italic ${type-1.5}px ${serif}`;write(ctx,other,left,mid+type,ink.other,ink.halo)}
           break

@@ -1,5 +1,5 @@
 # Movements of peoples in the migration period, 375 to 569. scripts/campaigns.py describes the format.
-# Routes join places named by the sources in the README. The course between them is approximate, and
+# Routes join places named by the sources in docs/historical-maps.md. The course between them is approximate, and
 # none of them shows how many people moved. Points without a name (-) only shape the line.
 # scripts/migrations.py gives the kingdoms the colours of these sides.
 side R | #b5261e | Romans | Römer

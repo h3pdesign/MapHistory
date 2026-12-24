@@ -1,5 +1,5 @@
 # Campaigns of and against Byzantium, 533 to 1453. scripts/campaigns.py describes the format.
-# Routes join places named in the accounts listed in the README. The course between them is approximate.
+# Routes join places named in the accounts listed in docs/historical-maps.md. The course between them is approximate.
 side B | #7a2350 | Byzantines | Byzantiner
 side P | #a06a00 | Persians | Perser
 side A | #2c7a47 | Arabs | Araber

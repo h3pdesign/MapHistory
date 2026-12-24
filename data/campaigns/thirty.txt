@@ -1,5 +1,5 @@
 # Advances and retreats of the Thirty Years' War, 1618 to 1648. The format is described in scripts/campaigns.py.
-# Places are towns and battlefields named in the accounts listed in the README. The lines between
+# Places are towns and battlefields named in the accounts listed in docs/historical-maps.md. The lines between
 # them are schematic. Dates follow the Gregorian calendar.
 side I | #a06a00 | Emperor, Catholic League and Bavaria | Kaiser, Katholische Liga und Bayern
 side E | #b3261e | Spain | Spanien

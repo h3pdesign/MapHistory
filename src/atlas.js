@@ -1,5 +1,6 @@
 import {placeCard} from './placeCard.js'
 import {highlight,nearby,routeCard} from './routeCard.js'
+import {townAt,townCard} from './townCard.js'
 import {catalogue,dates,findExpedition,journey,loadExpedition,localRoute} from './catalogue.js'
 import {language,onLanguage,translateTemplate,languageButton} from './i18n.js'
 import english from './atlas.en.json'
@@ -49,7 +50,7 @@ const charts={
 for(const map of maps)charts[map.id]={...map,vector:true}
 // Everything of the visible years together, for regions without a map of their own.
 const period='period'
-charts[period]={vector:true,label:['All maps of the visible years','Alle Karten der sichtbaren Jahre'],author:'MapHistory',credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory#event-database-and-maps',load:()=>import('./periodMap.js').then(m=>m.periodMap)}
+charts[period]={vector:true,label:['All maps of the visible years','Alle Karten der sichtbaren Jahre'],author:'MapHistory',credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/event-database.md#event-database-and-maps',load:()=>import('./periodMap.js').then(m=>m.periodMap)}
 const landMarker=new Path2D('M-5 -5H5V5H-5Z')
 const markers=Object.fromEntries(Object.entries(cook).map(([id,v])=>[id,new Path2D(v.symbol)]))
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
@@ -319,7 +320,7 @@ export function createAtlas(){
   const sphere={type:'Sphere'},grid=graticule()
   const enabled=new Set(Object.keys(journeys))
   // The view of the last frame. Its marks tell which routes are where on the screen.
-  let scene={marks:[]}
+  let scene={marks:[],towns:[]}
   let earth,data,original,stops=[],lines=[],hits=[],active,globe=false,lon,lat,zoom,scale,frame,middle
   let comparison,chronicle,historical=false,chartBefore
   const expand=get('expandAtlas')
@@ -383,6 +384,7 @@ export function createAtlas(){
         async show(id){const row=await findExpedition(id);if(row&&historical)showRoutes([row])},
         async title(id){return (await findExpedition(id))?.[language]||''},
         details:expeditionStops,
+        towns:()=>scene.towns,
         async play(id){const row=await findExpedition(id);if(row)playArchive([row])},
         open:openExpedition
       })
@@ -458,7 +460,7 @@ export function createAtlas(){
     middle={at:projection.translate(),fit:scale/zoom}
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
-    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,w,h,alpha:blend,years:historical?chronicle.years():null,theme:layer?charts[selectedChart]:null,marks:[]}
+    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,w,h,alpha:blend,years:historical?chronicle.years():null,theme:layer?charts[selectedChart]:null,marks:[],towns:[]}
     // Close to a city its own plan stands for rivers and roads of the wider maps.
     if(historical&&layer)view.city=ground.here(view)
     scene=view
@@ -536,9 +538,10 @@ export function createAtlas(){
         tappable(view,aboutJourney(f.properties.journey_id),{lines:pieces(f.geometry)})
         route(f.geometry,color(f),1.8)
       }
-      if(chronicle.route())highlight(ctx,view,view.marks,chronicle.route())
+      if(chronicle.route()&&!chronicle.route().place)highlight(ctx,view,view.marks,chronicle.route())
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
       if(layer&&(!ground.places(ctx,view,boxes)||layer.ownNames))layer.places(ctx,view,boxes)
+      chronicle.aboutTown()
       if(comparison)named(boxes)
       return
     }
@@ -557,7 +560,7 @@ export function createAtlas(){
       tappable(view,aboutJourney(f.properties.journey_id),{lines:pieces(f.geometry)})
       route(f.geometry,color(f),comparison?1.85:2.2)
     }
-    if(preview?.about)highlight(ctx,view,view.marks,preview.about)
+    if(preview?.about&&!preview.about.place)highlight(ctx,view,view.marks,preview.about)
     ctx.setLineDash([])
     hits=[]
     for(const f of stops){
@@ -700,7 +703,7 @@ export function createAtlas(){
     popup.classList.add('pinned')
     popup.style.setProperty('--ink',(current||found[0]).about.colour)
     const german=Number(language==='de')
-    placeCard(popup,found,current,({about})=>about.dates[german]+' · '+about.names[german],item=>openRoutes(found,place,item),(section,{about})=>routeCard(section,{about},{
+    placeCard(popup,found,current,({about})=>about.dates[german]+' · '+about.names[german],item=>openRoutes(found,place,item),(section,{about})=>about.place?townCard(section,{about}):routeCard(section,{about},{
       details:expeditionStops,
       follow:comparison?id=>playArchive([comparison.rows.find(r=>r.id===id)]):tourNames[about.expedition]&&(id=>startTrip(id))
     }))
@@ -1243,6 +1246,7 @@ export function createAtlas(){
   }
   host.addEventListener('pointerdown',e=>{
     if(!onMap(e))return
+    chronicle?.peek()
     if(e.pointerType==='touch'){
       if(e.isPrimary)fingers.clear()
       fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
@@ -1259,8 +1263,11 @@ export function createAtlas(){
       if(f){canvas.style.cursor='pointer';entry(f,false)}
       else{
         hideEntry()
+        const town=tour||e.buttons?null:townOf(e,5)
+        chronicle?.peek(town)
         // Networks of thousands of roads can be opened too, but are not worth a search with every movement.
-        if(!tour&&!e.buttons&&nearby(scene.marks.filter(m=>!m.quiet),scene,e.offsetX,e.offsetY,9).length)canvas.style.cursor='pointer'
+        if(town)canvas.style.cursor='pointer'
+        else if(!tour&&!e.buttons&&nearby(scene.marks.filter(m=>!m.quiet),scene,e.offsetX,e.offsetY,9).length)canvas.style.cursor='pointer'
       }
     }
     const finger=fingers.get(e.pointerId)
@@ -1275,7 +1282,8 @@ export function createAtlas(){
       move(dx,dy)
     }
   })
-  canvas.onpointerleave=()=>{if(!pinned)hideEntry()}
+  canvas.onpointerleave=()=>{chronicle?.peek();if(!pinned)hideEntry()}
+  const townOf=({offsetX:x,offsetY:y},reach)=>townAt(scene.towns,x,y,reach)||(historical?chronicle.townAt(x,y):null)
   function lift(e){
     const pinched=pinch&&fingers.has(e.pointerId)
     fingers.delete(e.pointerId)
@@ -1290,7 +1298,10 @@ export function createAtlas(){
     if(drag?.id!==e.pointerId)return
     if(drag.distance>slack(e))dragged=e.timeStamp
     else if(e.type==='pointerup'&&e.target===canvas){
-      const f=hit(e),found=f||tour?[]:nearby(scene.marks,scene,e.offsetX,e.offsetY,e.pointerType==='touch'?20:9)
+      // A town lies on the routes that meet there, so it comes before them.
+      const f=hit(e),touch=e.pointerType==='touch',town=!f&&!tour&&townOf(e,touch?14:5)
+      const found=town?[town]:f||tour?[]:nearby(scene.marks,scene,e.offsetX,e.offsetY,touch?20:9)
+      chronicle?.peek()
       if(historical)chronicle.openRoutes(found)
       else if(f)focus(f)
       else if(found.length)openRoutes(found,pointAt(camera(),e.offsetX-middle.at[0],e.offsetY-middle.at[1]))

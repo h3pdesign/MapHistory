@@ -6,7 +6,8 @@ SOURCES holds
   t/ZOOM/X-Y.png  Terrain Tiles in Terrarium encoding. Missing ones are downloaded from
                   https://elevation-tiles-prod.s3.amazonaws.com/terrarium/ZOOM/X/Y.png
   g/              basemap_data_hires from PyPI, unpacked (GSHHG shorelines, LGPL)
-  ov/water.parquet water around Constantinople from Overture Maps (OpenStreetMap, ODbL), see empires.py
+  ov/water.parquet, ov/alexandria.parquet
+                  water around Constantinople and Alexandria from Overture Maps (OpenStreetMap, ODbL), see plans.py
   rivers_lake_centerlines.json, rivers_europe.json
                   Natural Earth 1:10m, from https://github.com/nvkelso/natural-earth-vector
   lc/             NE2_HR_LC.zip from https://naturalearth.s3.amazonaws.com/10m_raster/, unpacked
@@ -67,6 +68,10 @@ MORE = {
                     (12.58, 56.02, 12.63, 56.06), (12.5, 54.94, 12.57, 54.99), (9.74, 54.88, 9.8, 54.92), (10.4, 56.1, 10.6, 56.25)]},
     # Constantinople with the Bosporus and the Golden Horn.
     'constantinople': {5: [(27.95, 40.55, 29.9, 41.4)], 6: [(28.65, 40.85, 29.3, 41.3)], 7: [(28.88, 40.96, 29.08, 41.1)]},
+    # Rome, the Bay of Naples, Athens with the Peloponnese, and Alexandria.
+    'classical': {5: [(11.4, 41.1, 13.4, 42.4), (13.6, 40.3, 15.1, 41.2), (21.4, 36.5, 24.2, 38.6)],
+                  6: [(12.1, 41.6, 12.9, 42.1), (14, 40.6, 14.7, 41), (22.6, 37.5, 24.1, 38.2)],
+                  7: [(12.23, 41.7, 12.6, 41.98), (14.3, 40.7, 14.55, 40.85), (23.55, 37.9, 23.8, 38.05), (29.82, 31.14, 29.99, 31.25)]},
     'civilwar': {1: [(-108, 24, -80, 49)], 2: [(-108, 24, -80, 45)], 3: [(-99, 28, -76.5, 40.5), (-108, 31, -103.6, 36)],
                  4: [(-81, 36.1, -78.8, 40.4), (-87.7, 32, -83.3, 36.6), (-91.2, 31.6, -89.6, 33.6), (-90, 34, -87.8, 36.6)]},
     'caribbean': {1: [(-98, 7, -58, 31)], 2: [(-98, 7, -58, 31)], 3: [(-91, 7, -59.5, 28), (-97.5, 17, -90, 22)],
@@ -151,20 +156,20 @@ def shorelines():
     return found
 
 
-# Overture Maps water around Constantinople, and the new land at Yenikapı, which was sea.
-ISTANBUL = 28.88, 29.08, 40.96, 41.1
+# Overture Maps water around Constantinople and Alexandria, and the new land at Yenikapı, which was sea.
 LANDFILL = [(28.938, 41.0008), (28.9473, 41.0022), (28.9516, 41.0038), (28.9558, 41.0032), (28.962, 41.0022), (28.962, 40.9944), (28.9377, 40.9944)]
+FINE = {'water': ((28.88, 29.08, 40.96, 41.1), [LANDFILL]), 'alexandria': ((29.84, 29.96, 31.15, 31.24), [])}
 
 
 @lru_cache
-def istanbul():
+def seas(name):
     import pyarrow.parquet as pq
     import shapely
-    w, e, s, n = ISTANBUL
-    rows = pq.read_table(source / 'ov/water.parquet', columns=['subtype', 'geometry']).to_pylist()
+    w, e, s, n = FINE[name][0]
+    rows = pq.read_table(source / f'ov/{name}.parquet', columns=['subtype', 'geometry']).to_pylist()
     clip = shapely.box(w - .01, s - .01, e + .01, n + .01)
-    seas = [clip.intersection(shapely.from_wkb(r['geometry'])) for r in rows if r['subtype'] in ('ocean', 'physical')]
-    return [np.array(p.exterior.coords) for g in seas for p in getattr(g, 'geoms', [g]) if p.geom_type == 'Polygon' and not p.is_empty]
+    found = [clip.intersection(shapely.from_wkb(r['geometry'])) for r in rows if r['subtype'] in ('ocean', 'physical')]
+    return [np.array(p.exterior.coords) for g in found for p in getattr(g, 'geoms', [g]) if p.geom_type == 'Polygon' and not p.is_empty]
 
 
 shores = None
@@ -194,16 +199,15 @@ def coast(west, north, step, nx, ny):
                     foot = (90 + north) / step * k + 60
                     p = np.r_[p, [[p[-1, 0], foot], [p[0, 0], foot]]]
                 if len(p) > 2: cv2.fillPoly(canvas, [p.astype(np.int32)], fill)
-    w, e, s, n = ISTANBUL
-    if step < .001 and west < e and east > w and south < n and north > s:
+    for name, ((w, e, s, n), filled) in FINE.items():
+        if step > .001 or west > e or east < w or south > n or north < s: continue
         # The shorelines above are some 200 m off at the Golden Horn.
         def fill(points, value):
             p = (np.array(points) - (west, north)) / (step, -step) * k
             cv2.fillPoly(canvas, [np.clip(p, -40000, 40000).round().astype(np.int32)], value)
         kept = canvas.copy()
         canvas[:] = 1
-        for ring in istanbul(): fill(ring, 0)
-        fill(LANDFILL, 0)
+        for ring in seas(name) + filled: fill(ring, 0)
         x, y = west + (np.arange(nx * k) + .5) * step / k, north - (np.arange(ny * k) + .5) * step / k
         canvas = np.where(((y > s) & (y < n))[:, None] & ((x > w) & (x < e)), canvas, kept)
     land = canvas > 0

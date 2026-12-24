@@ -7,7 +7,7 @@ const look={
 }
 export default {
   id:'hundred',year:1337,group:'medieval',label:['1337–1453 · Hundred Years’ War','1337–1453 · Hundertjähriger Krieg'],
-  author:'Cliopatria · IGN · MapHistory',credit:'Cliopatria / IGN / MapHistory',source:'https://github.com/h3pdesign/MapHistory#hundred-years-war',
+  author:'Cliopatria · IGN · MapHistory',credit:'Cliopatria / IGN / MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#hundred-years-war',
   area:{id:'h',name:['Hundred Years’ War','Hundertjähriger Krieg'],view:[1.2,48.2,9]},
   span:[1337,1453],box:[-11,41.5,10,59],routes:'hundred',
   related:['medieval','britain','gallia','renaissance'],

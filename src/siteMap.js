@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vectors,town,write} from './vectorMap.js'
 
 // Ancient regions as shapes and labels: the flood plain, rivers, sites and the ground plans of
 // monuments. Each region has a folder in public with map.json for the overview and detail.json for
@@ -132,7 +132,7 @@ export function siteMap(draw,folder){
     ctx.globalAlpha=strength(view.alpha)
     ctx.textBaseline='middle';ctx.lineJoin='round'
     let named=0
-    function tag(p,x,y,r,type,weight){
+    function tag(p,x,y,r,type,weight,mark={}){
       ctx.font=`${weight} ${type}px Georgia,"Times New Roman",serif`
       const second=p.other&&size>60,wide=Math.max(ctx.measureText(p.name).width,second?ctx.measureText(p.other).width*.92:0),low=second?type+5:type/2+2
       // Large ground plans carry their name inside.
@@ -140,7 +140,7 @@ export function siteMap(draw,folder){
       for(const [left,mid] of [...inside,[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-low-1],[x-wide/2,y+r+type*.8]]){
         const area=[left-2,mid-type/2-2,left+wide+2,mid+low]
         if(area[0]<2||area[2]>w-2||area[1]<2||area[3]>h-2||!free(taken,area))continue
-        taken.push(area);named++
+        taken.push(mark.box=area);named++
         write(ctx,p.name,left,mid,ink.text,ink.halo)
         if(second){ctx.font=`italic ${type-1.5}px Georgia,"Times New Roman",serif`;write(ctx,p.other,left,mid+type,ink.region,ink.halo)}
         break
@@ -175,10 +175,12 @@ export function siteMap(draw,folder){
       // Ground plans replace the symbols of single monuments.
       if(size>9000&&'ptnzb'.includes(p.kind))continue
       const [x,y]=at,r=[4,3.4,3,2.6,2.2][p.rank]
+      const mark=town(view,p,x,y,r)
       if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+      mark.drawn=true
       taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
       symbol(ctx,p.kind,x,y,r)
-      if(named<160)tag(p,x,y,r,[13.5,12.5,12,11.5,11][p.rank],p.rank?500:700)
+      if(named<160)tag(p,x,y,r,[13.5,12.5,12,11.5,11][p.rank],p.rank?500:700,mark)
     }
     if(detail&&size>monuments[0])for(const p of detail.labels){
       if(size<monuments[p.rank]||named>=160||!spot(p,4))continue

@@ -401,7 +401,7 @@ for k,(title,x,y) in sorted(known.items(),key=lambda p:-links[p[0]]):
     fort=bool(kinds[k]&{'fort','fort-2'})
     if k in used or k not in roman or not(fort or kinds[k]&{'settlement','urban','station','port'}):continue
     name=clean(title)
-    if not name or len(name)>26 or not name[0].isupper() or any(c in name for c in '[]?*.…0123456789') or 'nnamed' in name or 'ettlement' in name:continue
+    if not name or len(name)>26 or not name[0].isupper() or any(c in name for c in '[]?*.…0123456789') or 'nnamed' in name or 'ettlement' in name or name=='Untitled':continue
     p=Point(x,y)
     if not reach.contains(p) or not len(network.query(p,'dwithin',.03)):continue
     if any(abs(a-x)<.02 and abs(b-y)<.02 for a,b in taken):continue
