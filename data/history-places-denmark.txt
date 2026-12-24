@@ -1,0 +1,110 @@
+DkVig 11.6 55.85 Vig
+DkTaderup 11.93 54.83 Tåderup
+DkVedbaek 12.569 55.851 Vedbæk
+DkBromme 11.496 55.488 Bromme
+DkErtebolle 9.181 56.801 Ertebølle
+DkTybrind 9.834 55.384 Tybrind Vig
+DkBarkaer 10.573 56.304 Barkær
+DkSarup 10.09 55.21 Sarup
+DkSkarpsalling 9.385 56.909 Skarpsalling
+DkHov 8.8 56.99 Hov flint mines~Feuersteingruben von Hov
+DkFaeno 9.694 55.488 Fænø
+DkRorby 11.162 55.645 Rørby
+DkTrundholm 11.572 55.887 Trundholm Bog~Moor von Trundholm
+DkEgtved 9.297 55.612 Egtved
+DkMuldbjerg 8.478 56.141 Muldbjerg
+DkBorum 9.992 56.201 Borum Eshøj
+DkSkrydstrup 9.251 55.241 Skrydstrup
+DkVikso 12.239 55.754 Veksø
+DkBrudevaelte 12.28 55.83 Brudevælte Bog~Moor von Brudevælte
+DkHjortspring 9.847 55.008 Hjortspring Bog~Moor von Hjortspring
+DkTollund 9.41 56.16 Bjældskovdal
+DkGrauballe 9.628 56.225 Grauballe
+DkGundestrup 9.55 56.82 Gundestrup
+DkHuldremose 10.631 56.444 Huldremose, Djursland
+DkDejbjerg 8.421 56.0 Dejbjerg
+DkHoby 11.232 54.74 Hoby
+DkHimlingoje 12.223 55.374 Himlingøje
+DkVimose 10.289 55.451 Vimose Bog~Moor von Vimose
+DkGudme 10.70 55.15 Gudme
+DkGallehus 8.813 54.959 Gallehus
+DkSorteMuld 15.117 55.125 Sorte Muld
+DkTisso 11.28 55.575 Tissø
+DkDanevirke 9.50 54.483 Danevirke~Danewerk
+DkKanhave 10.607 55.907 Kanhave Canal~Kanhave-Kanal
+DkMammen 9.591 56.421 Mammen
+DkAggersborg 9.255 56.995 Aggersborg
+DkOdense 10.389 55.396 Odense
+DkLund 13.193 55.704 Lund
+DkDalby 13.35 55.665 Dalby
+DkHaraldsted 11.767 55.49 Haraldsted
+DkGrathe 9.29 56.243 Grathe Heath~Grathe Heide
+DkArkona 13.437 54.677 Arkona
+DkRingsted 11.79 55.445 Ringsted
+DkSoro 11.557 55.43 Sorø
+DkEsrum 12.38 56.05 Esrum Abbey~Kloster Esrum
+DkOm 9.749 56.052 Øm Abbey~Kloster Øm
+DkReval 24.745 59.437 Tallinn~Reval
+DkLyo 10.15 55.04 Lyø
+DkBornhoved 10.233 54.067 Bornhöved
+DkVordingborg 11.912 55.007 Vordingborg
+DkSchleswig 9.57 54.514 Schleswig
+DkNyborg 10.79 55.313 Nyborg
+DkFinderup 9.285 56.413 Finderup
+DkHammershus 14.755 55.271 Hammershus
+DkRanders 10.036 56.46 Randers
+DkSkanor 12.85 55.417 Skanör
+DkRoad 9.41 56.45 Viborg
+DkHaderslev 9.49 55.25 Haderslev~Hadersleben
+DkMalmo 13.0 55.606 Malmö
+DkMaribo 11.50 54.774 Maribo
+DkFlensburg 9.436 54.783 Flensburg
+DkHelsingor 12.613 56.036 Helsingør
+DkKronborg 12.621 56.039 Kronborg
+DkRonneby 15.279 56.17 Ronneby
+DkHemmingstedt 9.067 54.15 Hemmingstedt
+DkStockholm 18.071 59.325 Stockholm
+DkAalborg 9.92 57.048 Aalborg
+DkOksnebjerg 10.002 55.269 Øksnebjerg
+DkHalmstad 12.857 56.674 Halmstad
+DkAxtorna 12.638 57.041 Axtorna
+DkKalmar 16.355 56.658 Kalmar
+DkKnared 13.32 56.52 Knäred
+DkKristianstad 14.157 56.029 Kristianstad
+DkFrederiksborg 12.301 55.935 Frederiksborg Castle~Schloss Frederiksborg
+DkTranquebar 79.855 11.027 Tranquebar
+DkBromsebro 16.0 56.30 Brömsebro
+DkFredericia 9.755 55.565 Fredericia
+DkLittleBelt 9.80 55.33 Little Belt~Kleiner Belt
+DkRonne 14.70 55.10 Rønne
+DkAccra -0.183 5.547 Christiansborg, Accra
+DkThomas -64.93 18.342 Saint Thomas
+DkCroix -64.748 17.736 Saint Croix
+DkOland 16.75 56.15 off Öland~vor Öland
+DkKogeBay 12.45 55.40 Køge Bay~Køgebucht
+DkFrederiksstad 12.594 55.684 Frederiksstaden, Copenhagen~Frederiksstaden, Kopenhagen
+DkGodthab -51.74 64.18 Nuuk
+DkSerampore 88.34 22.75 Serampore
+DkTsarskoye 30.40 59.716 Tsarskoye Selo~Zarskoje Selo
+DkKiel 10.14 54.323 Kiel
+DkEidsvoll 11.258 60.328 Eidsvoll
+DkKoge 12.18 55.457 Køge
+DkAgger 8.23 56.73 Agger
+DkRodding 9.06 55.37 Rødding
+DkBov 9.367 54.842 Bov~Bau
+DkIsted 9.511 54.586 Idstedt
+DkDybbol 9.757 54.907 Dybbøl~Düppel
+DkAls 9.8 54.95 Als~Alsen
+DkVienna 16.373 48.208 Vienna~Wien
+DkEsbjerg 8.45 55.467 Esbjerg
+DkHjedding 8.612 55.79 Hjedding
+DkFredericiaFerry 9.772 55.537 Strib
+DkSkagen 10.58 57.725 Skagen
+DkStorstrom 11.88 54.965 Storstrøm
+DkThule -68.703 76.531 Thule Air Base, Pituffik~Thule Air Base, Pituffik
+DkGreatBelt 11.03 55.342 Great Belt~Großer Belt
+DkOresund 12.83 55.575 Øresund Bridge~Öresundbrücke
+DkNykobing 11.87 54.765 Nykøbing Falster
+DkAsle 13.69 58.179 Åsle
+DkKolding 9.474 55.492 Kolding
+DkGluckstadt 9.424 53.788 Glückstadt
