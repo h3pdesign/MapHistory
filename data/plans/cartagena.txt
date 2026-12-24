@@ -36,7 +36,7 @@ n|1|-50|||Torre Ciega (tomb)|Torre Ciega (Grabbau)|osm:Torre Ciega
 w|1|589|625|~|Byzantine wall|Byzantinische Mauer|line:-0.9851,37.6000 -0.9843,37.6004 -0.9834,37.6003
 f|0|1280|||Concepción Castle|Burg Concepción|osm:Castillo de la Concepción
 t|0|1280|||Cathedral of Santa María|Kathedrale Santa María|osm:Catedral de Santa María
-w|1|1541|1770|~|Wall of Philip II|Mauer Philipps II.|walls:Muralla del Deán
+w|1|1543|1770|~|Dean’s Wall (Muralla del Deán)|Mauer des Dekans (Muralla del Deán)|walls:Muralla del Deán
 w|0|1770|||Wall of Charles III|Mauer Karls III.|walls:Muralla de Carlos III
 x|0|1782|||Naval arsenal|Marinearsenal|osm:Arsenal de Cartagena
 s|1|1854||~|Bullring|Stierkampfarena|circle:-0.98016,37.60063,76,44
