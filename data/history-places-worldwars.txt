@@ -1,0 +1,159 @@
+WWLiege 5.57 50.63 Liège~Lüttich
+WWLome 1.22 6.13 Lomé
+WWCer 19.49 44.60 Mount Cer~Cer-Gebirge
+WWGumbinnen 22.20 54.59 Gumbinnen
+WWCharleroi 4.44 50.41 Charleroi
+WWKrasnik 22.22 50.92 Kraśnik
+WWTannenberg 20.10 53.50 Tannenberg
+WWHeligolandBight 7.6 54.3 Heligoland Bight~Deutsche Bucht
+WWLviv 24.03 49.84 Lemberg (Lviv)~Lemberg
+WWChateauThierry 3.40 49.04 Château-Thierry
+WWLoetzen 21.76 54.03 Lötzen
+WWSandfontein 18.55 -28.70 Sandfontein
+WWYpres 2.89 50.85 Ypres~Ypern
+WWCoronelSea -73.9 -36.98 Coronel
+WWTanga 39.10 -5.07 Tanga
+WWTsingtao 120.38 36.07 Tsingtao (Qingdao)~Tsingtau (Qingdao)
+WWLodz 19.46 51.77 Łódź
+WWValjevo 19.89 44.27 Valjevo
+WWFalklands -57.0 -52.8 Falkland Islands~Falklandinseln
+WWSarikamish 42.59 40.34 Sarıkamış
+WWDoggerBank 5.40 54.80 Dogger Bank~Doggerbank
+WWIsmailia 32.27 30.60 Ismailia
+WWAugustow 22.98 53.84 Augustów
+WWDardanelles 26.30 40.08 Dardanelles~Dardanellen
+WWPrzemysl 22.77 49.78 Przemyśl
+WWHelles 26.18 40.05 Cape Helles~Kap Helles
+WWGorlice 21.16 49.66 Gorlice
+WWKinsaleSea -8.53 51.42 Off the Old Head of Kinsale~Vor dem Old Head of Kinsale
+WWLens 2.83 50.43 Lens
+WWGorizia 13.62 45.94 Gorizia~Görz
+WWOtavi 17.34 -19.64 Otavi
+WWCetinje 18.92 42.39 Cetinje
+WWYaounde 11.52 3.87 Yaoundé
+WWErzurum 41.27 39.91 Erzurum
+WWNaroch 26.75 54.85 Lake Naroch~Naratschsee
+WWTrabzon 39.72 41.00 Trabzon~Trapezunt
+WWKut 45.82 32.51 Kut al-Amara
+WWAsiago 11.51 45.88 Asiago
+WWSkagerrak 6.0 56.7 Jutland Bank~Jütlandbank
+WWLutsk 25.34 50.75 Lutsk~Luzk
+WWMecca 39.83 21.42 Mecca~Mekka
+WWMorogoro 37.66 -6.82 Morogoro
+WWBitola 21.33 41.03 Monastir (Bitola)
+WWBucharest 26.10 44.43 Bucharest~Bukarest
+WWVimy 2.774 50.379 Vimy
+WWCheminDesDames 3.68 49.44 Chemin des Dames
+WWMessines 2.898 50.765 Messines~Messines (Mesen)
+WWBerezhany 24.94 49.45 Berezhany~Brzezany
+WWAqaba 35.01 29.53 Aqaba~Akaba
+WWPasschendaele 3.021 50.900 Passchendaele
+WWMarasesti 27.23 45.88 Mărășești
+WWKobarid 13.58 46.25 Caporetto (Kobarid)~Karfreit (Kobarid)
+WWCambrai 3.24 50.18 Cambrai
+WWStQuentin 3.29 49.85 Saint-Quentin
+WWZeebrugge 3.20 51.34 Zeebrugge
+WWSusegana 12.25 45.85 Piave
+WWAmiens 2.30 49.89 Amiens
+WWBaku 49.87 40.41 Baku
+WWStMihiel 5.54 48.89 Saint-Mihiel
+WWDobroPole 21.88 41.17 Dobro Pole
+WWGrandpre 4.87 49.34 Grandpré
+WWVittorioVeneto 12.30 45.99 Vittorio Veneto
+WWMoudros 25.27 39.87 Moudros~Mudros
+WWAbercorn 31.37 -8.84 Abercorn (Mbala)
+WWLugou 116.213 39.849 Marco Polo Bridge, Beijing~Marco-Polo-Brücke, Peking
+WWShanghai 121.47 31.23 Shanghai
+WWNanjing 118.78 32.06 Nanjing~Nanking
+WWTaierzhuang 117.733 34.56 Taierzhuang
+WWKhalkhin 118.6 47.65 Khalkhin Gol
+WWGrodno 23.83 53.68 Grodno
+WWSuomussalmi 28.91 64.885 Suomussalmi
+WWSumma 29.10 60.55 Summa
+WWNarvik 17.43 68.44 Narvik
+WWEbenEmael 5.68 50.80 Eben-Emael
+WWRotterdam 4.48 51.92 Rotterdam
+WWUxbridge -0.465 51.541 Uxbridge
+WWIoannina 20.85 39.66 Ioannina
+WWSidiBarrani 25.92 31.61 Sidi Barrani
+WWCoventry -1.508 52.408 Coventry
+WWKeren 38.45 15.78 Keren
+WWTobruk 23.96 32.08 Tobruk
+WWMaleme 23.83 35.53 Maleme
+WWBismarckSea -16.2 48.17 Atlantic west of Brest~Atlantik westlich von Brest
+WWBrest 23.69 52.10 Brest-Litovsk~Brest-Litowsk
+WWMinsk 27.56 53.90 Minsk
+WWSmolensk 32.05 54.78 Smolensk
+WWLeningrad 30.32 59.94 Leningrad
+WWBabynYar 30.449 50.471 Kyiv · Babyn Yar~Kyjiw · Babyn Jar
+WWVyazma 34.30 55.21 Vyazma~Wjasma
+WWPearlHarborBase -157.95 21.365 Pearl Harbor
+WWKotaBharu 102.3 6.2 Kota Bharu
+WWHongKong 114.17 22.32 Hong Kong~Hongkong
+WWWake 166.6 19.3 Wake Island
+WWSingapore 103.85 1.32 Singapore~Singapur
+WWDarwin 130.84 -12.46 Darwin
+WWRangoon 96.16 16.80 Rangoon (Yangon)~Rangun (Yangon)
+WWBataan 120.5 14.6 Bataan
+WWCoralSea 152.6 -11.8 Coral Sea~Korallenmeer
+WWGazala 23.36 32.15 Gazala
+WWMidway -178.5 28.8 Midway
+WWMaikop 40.10 44.61 Maikop
+WWGuadalcanal 160.05 -9.4 Guadalcanal
+WWDieppe 1.08 49.93 Dieppe
+WWKokoda 147.74 -8.88 Kokoda
+WWElAlamein 28.95 30.83 El Alamein
+WWKalach 43.53 48.69 Kalach-on-Don~Kalatsch
+WWBuna 148.4 -8.65 Buna
+WWKasserine 8.83 35.17 Kasserine
+WWKharkiv 36.23 49.99 Kharkiv~Charkiw
+WWAttu 173.1 52.9 Attu
+WWProkhorovka 36.73 51.04 Prokhorovka~Prochorowka
+WWSalerno 14.76 40.67 Salerno
+WWTarawa 173.0 1.4 Tarawa
+WWOrtona 14.40 42.35 Ortona
+WWAnzio 12.63 41.45 Anzio
+WWCassino 13.83 41.49 Monte Cassino
+WWKwajalein 167.7 9.0 Kwajalein
+WWKohima 94.11 25.67 Kohima
+WWSaipanIsland 145.75 15.19 Saipan
+WWPhilippineSea 142 14 Philippine Sea~Philippinensee
+WWBabruysk 29.22 53.14 Babruysk~Bobruisk
+WWCherbourg -1.62 49.63 Cherbourg
+WWHengyang 112.61 26.89 Hengyang
+WWStTropez 6.65 43.25 Saint-Tropez
+WWFalaise -0.20 48.89 Falaise
+WWIasi 27.60 47.16 Iași~Jassy
+WWPeleliu 134.3 6.95 Peleliu
+WWArnhem 5.91 51.98 Arnhem
+WWAachen 6.08 50.78 Aachen
+WWLeyteGulf 125.5 10.8 Leyte Gulf~Golf von Leyte
+WWWalcherenW 3.55 51.52 Walcheren
+WWBastogne 5.72 50.00 Bastogne
+WWBremen 8.80 53.08 Bremen
+WWLingayen 120.15 16.2 Lingayen
+WWMagnuszew 21.38 51.77 Magnuszew
+WWManila 120.98 14.60 Manila
+WWIwoJima 141.35 24.75 Iwojima
+WWRemagen 7.23 50.58 Remagen
+WWMandalay 96.08 21.97 Mandalay
+WWOkinawa 127.7 26.35 Okinawa
+WWKoenigsberg 20.51 54.71 Königsberg
+WWTorgau 13.00 51.56 Torgau
+WWKarlshorst 13.540 52.486 Berlin-Karlshorst
+WWHiroshimaDome 132.4536 34.3955 Hiroshima
+WWNagasaki 129.8 32.7 Nagasaki
+WWMudanjiang 129.62 44.58 Mudanjiang
+WWTokyoBay 139.76 35.354 Tokyo Bay~Bucht von Tokio
+WWTokyoSumida 139.80 35.70 Tokyo~Tokio
+WWGoettingen 9.925 51.538 Göttingen
+WWKoblenz 7.60 50.35 Koblenz
+WWMunichSchwabing 11.588 48.161 Munich · Schwabing~München · Schwabing
+WWAugsburgBomb 10.90 48.37 Augsburg
+WWHannoverList 9.745 52.395 Hanover~Hannover
+WWFrankfurtWestend 8.655 50.125 Frankfurt · Westend
+WWExeter -3.533 50.735 Exeter
+WWPlymouthKeyham -4.178 50.387 Plymouth · Keyham
+WWCologneDeutz 6.967 50.934 Cologne · Deutz~Köln · Deutz
+WWPforzheimOst 8.715 48.893 Pforzheim
+WWOranienburg 13.24 52.755 Oranienburg
