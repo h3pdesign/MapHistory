@@ -24,8 +24,8 @@ INDEX,NOTES = 2048,64
 # ü Peloponnesian War.
 # é Knights Templar, å modern Middle East,
 # ø modern China, ê establishing of Christianity, ó Leonardo da Vinci and his time, ô European colonies worldwide,
-# ú Christian orders, î Habsburg Empire.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúî'
+# ú Christian orders, î Habsburg Empire, ë history of the Netherlands.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîë'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -421,6 +421,22 @@ for i,r in enumerate(events):
         r=year<=1917 and 27<=x<=60 and 46<=y<=61,g=-5.6<=x<=1.8 and 50<=y<=60.9 or year<=1921 and -10.6<=x<=1.8 and 51.3<=y<=60.9,
         N=1800<=year<=1815 and -10<=x<=27 and 36<=y<=60,ø=chinese and year>=1839,î=year<=1918 and held(year,x,y))|{'6':danes(year,x,y),'0':1789<=year<=1799 and 'f' in marks,'1':1914<=year<=1918,'2':1939<=year<=1945}
     events[i]=(*r[:2],marks+''.join(k for k,here in themes.items() if here and k not in marks),*r[3:])
+# The Netherlands: events of all themes within today's borders, in Belgium and Luxembourg from 1384 to 1830, and elsewhere if they name the Dutch.
+# Those of the inventions and of the expeditions stay outside.
+dutch=re.compile(r"\bDutch\b(?! Harbor| Harbour)|\bNetherlands|\bHolland\b|\bBatavian|\bVOC\b|\bUnited Provinces\b(?! of)")
+low=json.loads((root/'public/netherlands/map.json').read_text())
+# Named only in passing.
+by_the_way={'Wessel spies out Marstrand','Roberts terrorises Martinique','The Haudenosaunee scatter the Wendat','Germany and Britain divide New Guinea','French settlers come to Mauritius'}
+def lands(year):
+    units={u for first,last,status,own,*_ in low['rows'] if first<=year<=last and status in 'ku' for u in own}
+    return [[(x/1000,y/1000) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))] for u in units for r in low['areas'][u]]
+today,united=lands(2026),lands(1829)
+def in_low(x,y,rings):
+    # Harbours and islands may lie just outside the simplified coast.
+    return 2<x<7.5 and 49.3<y<53.8 and any(sum(inside(a,b,r) for r in rings)%2 for a,b in ((x,y),(x-.04,y),(x,y-.04),(x,y+.04)))
+for i,r in enumerate(events):
+    if 'ë' not in r[2] and r[3]!='x' and '9' not in r[2] and (in_low(r[5],r[6],today) or 1384<=r[0]<=1830 and in_low(r[5],r[6],united) or r[9] not in by_the_way and dutch.search(r[9]+' '+r[11])):
+        events[i]=(*r[:2],r[2]+'ë',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)

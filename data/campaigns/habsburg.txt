@@ -58,6 +58,10 @@ O a 1600 | Ibrahim Pasha to Kanizsa | Ibrahim Pascha nach Kanizsa | autumn 1600 
 + thirty/noerdlingen | I=H E=H P=G S=G
 + ottoman/suleiman1521 | O=O H=H
 + ottoman/szigetvar1566 | O=O H=H
++ netherlands/alba1567 | S=H
++ netherlands/fadrique1572 | S=H
++ netherlands/parma1578 | S=H
++ netherlands/spinola1605 | S=H
 + ottoman/vienna1683 | O=O H=H K=H
 
 = turks1686 | 1686-1697 | 20,45.6,14 | 1686–97 Great Turkish War | 1686–97 Großer Türkenkrieg

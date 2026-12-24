@@ -1,0 +1,126 @@
+NlPesse 6.457 52.775 Pesse, Drenthe
+NlHardinxveld 4.835 51.827 Hardinxveld-Giessendam
+NlElsloo 5.77 50.948 Elsloo, Limburg
+NlRijckholt 5.744 50.798 Rijckholt
+NlBorger 6.797 52.93 Borger, Drenthe
+NlHattem 6.07 52.475 Hattem
+NlOss 5.531 51.756 Oss
+NlEzinge 6.443 53.309 Ezinge, Groningen
+NlKessel 5.42 51.80 Kessel, Brabant
+NlYde 6.593 53.115 Yde, Drenthe
+NlNijmegenHunner 5.885 51.84 Nijmegen · Hunnerberg~Nimwegen · Hunnerberg
+NlVoorburg 4.349 52.06 Forum Hadriani · Voorburg
+NlZwammerdam 4.72 52.103 Zwammerdam
+NlColijnsplaat 3.848 51.608 Colijnsplaat
+NlKatwijk 4.394 52.205 Katwijk · Rhine mouth~Katwijk · Rheinmündung
+NlDorestad 5.341 51.976 Dorestad
+NlUtrecht 5.121 52.091 Utrecht
+NlBoorne 5.75 53.08 Boorne, Friesland
+NlValkhof 5.871 51.848 Nijmegen · Valkhof~Nimwegen · Valkhof
+NlMeerssen 5.754 50.887 Meerssen
+NlEgmond 4.66 52.595 Egmond
+NlVlaardingen 4.342 51.912 Vlaardingen
+NlRochester 0.503 51.389 Rochester
+NlAne 6.651 52.614 Ane, Overijssel
+NlAmsterdam 4.893 52.373 Amsterdam
+NlAmsterdamDam 4.891 52.373 Amsterdam · Dam
+NlAmsterdamOude 4.898 52.3745 Amsterdam · Kalverstraat
+NlRotterdam 4.486 51.921 Rotterdam
+NlHoogwoud 4.94 52.72 Hoogwoud
+NlMuiderberg 5.12 52.327 Muiderberg
+NlWarns 5.404 52.872 Warns, Friesland
+NlLeuven 4.701 50.88 Leuven~Löwen
+NlKampen 5.916 52.558 Kampen
+NlGrote 4.68 51.75 Grote Waard
+NlDelft 4.358 52.012 Delft
+NlHague 4.313 52.08 The Hague · Binnenhof~Den Haag · Binnenhof
+NlGhent 3.725 51.054 Ghent~Gent
+NlBarneveld 5.585 52.139 Barneveld
+NlLeeuwarden 5.799 53.201 Leeuwarden
+NlArnhem 5.911 51.98 Arnhem
+NlBrussels 4.36 50.843 Brussels · Coudenberg~Brüssel · Coudenberg
+NlBrusselsGrand 4.3525 50.8467 Brussels · Grand-Place~Brüssel · Grand-Place
+NlSteenvoorde 2.582 50.81 Steenvoorde
+NlOosterweel 4.383 51.243 Oosterweel
+NlHeiligerlee 7.003 53.157 Heiligerlee
+NlBrielle 4.163 51.902 Brielle
+NlDordrecht 4.669 51.814 Dordrecht
+NlNaarden 5.163 52.295 Naarden
+NlHaarlem 4.637 52.381 Haarlem
+NlAlkmaar 4.749 52.632 Alkmaar
+NlMook 5.899 51.749 Mookerheyde~Mooker Heide
+NlLeiden 4.493 52.158 Leiden
+NlLeidenUni 4.485 52.157 Leiden University~Universität Leiden
+NlAntwerp 4.4 51.221 Antwerp~Antwerpen
+NlArras 2.777 50.291 Arras
+NlUtrechtChapter 5.119 52.0895 Utrecht · Chapter house~Utrecht · Kapitelsaal
+NlKallo 4.28 51.25 Kallo · Scheldt~Kallo · Schelde
+NlSluis 3.386 51.309 Sluis
+NlEmpel 5.327 51.729 Empel
+NlBreda 4.776 51.59 Breda
+NlGroningen 6.567 53.219 Groningen
+NlNieuwpoort 2.751 51.142 Nieuwpoort
+NlOstend 2.92 51.231 Ostend~Ostende
+NlMiddenbeemster 4.913 52.549 Beemster
+NlLoevestein 5.021 51.816 Loevestein
+NlBosch 5.304 51.689 ’s-Hertogenbosch~Herzogenbusch
+NlMaastricht 5.691 50.85 Maastricht
+NlAmsterdamTown 4.8913 52.3731 Amsterdam · Town hall~Amsterdam · Rathaus
+NlDelftPowder 4.364 52.0145 Delft
+NlBodegraven 4.747 52.083 Bodegraven
+NlAmsterdamSynagogue 4.9052 52.3672 Amsterdam · Portuguese Synagogue~Amsterdam · Portugiesische Synagoge
+NlUtrechtDom 5.1215 52.0907 Utrecht Cathedral~Dom zu Utrecht
+NlHellevoetsluis 4.13 51.82 Hellevoetsluis
+NlGroningenCoast 6.55 53.4 Coast of Groningen~Küste von Groningen
+NlWestkapelle 3.445 51.53 Westkapelle
+NlBergenZoom 4.288 51.494 Bergen op Zoom
+NlZwolle 6.091 52.513 Zwolle
+NlGoejan 4.811 52.014 Goejanverwellesluis
+NlTurnhout 4.943 51.323 Turnhout
+NlFraneker 5.544 53.187 Franeker
+NlLeidenPowder 4.4935 52.1557 Leiden · Steenschuur
+NlScheveningen 4.267 52.108 Scheveningen
+NlFrederiksoord 6.187 52.843 Frederiksoord
+NlAntwerpCitadel 4.393 51.208 Antwerp · Citadel~Antwerpen · Zitadelle
+NlLeuven2 4.72 50.885 Near Leuven~Bei Löwen
+NlUlrum 6.333 53.359 Ulrum
+NlHaarlemStation 4.638 52.388 Haarlem · Railway~Haarlem · Eisenbahn
+NlIJmuiden 4.6 52.463 IJmuiden
+NlNuenen 5.553 51.474 Nuenen
+NlZundert 4.655 51.47 Zundert
+NlJordaan 4.882 52.377 Amsterdam · Jordaan
+NlAmsterdamNieuwe 4.892 52.3738 Amsterdam · Nieuwe Kerk
+NlPeace 4.2956 52.0866 The Hague · Peace Palace~Den Haag · Friedenspalast
+NlHuisBosch 4.344 52.093 The Hague · Huis ten Bosch~Den Haag · Huis ten Bosch
+NlAmsterdamPort 4.901 52.379 Amsterdam · Central Station~Amsterdam · Hauptbahnhof
+NlVaals 6.018 50.771 Vaals · Electric fence~Vaals · Elektrozaun
+NlEijsden 5.71 50.775 Eijsden
+NlSchiphol 4.79 52.312 Schiphol
+NlStadium 4.854 52.3434 Amsterdam · Olympic Stadium~Amsterdam · Olympiastadion
+NlAfsluit 5.1 52.965 Afsluitdijk
+NlWieringermeer 5.02 52.85 Wieringermeer
+NlUtrechtNSB 5.117 52.093 Utrecht
+NlGrebbeberg 5.602 51.953 Grebbeberg
+NlJonas 4.904 52.369 Amsterdam · Jonas Daniël Meijerplein
+NlPutten 5.607 52.26 Putten
+NlNijmegenCentre 5.864 51.846 Nijmegen~Nimwegen
+NlAmsterdamHunger 4.885 52.37 Amsterdam
+NlTexel 4.8 53.08 Texel
+NlPalaceDam 4.8914 52.3732 Amsterdam · Royal Palace~Amsterdam · Königspalast
+NlBussum 5.166 52.278 Bussum
+NlHarmelen 4.96 52.089 Harmelen
+NlSlochteren 6.804 53.216 Slochteren
+NlHeerlen 5.98 50.888 Heerlen
+NlSpui 4.889 52.369 Amsterdam · Spui
+NlDePunt 6.61 53.115 De Punt, Drenthe
+NlMunich 11.546 48.173 Munich · Olympic Stadium~München · Olympiastadion
+NlAlmere 5.222 52.371 Almere
+NlSchelde 3.695 51.636 Eastern Scheldt barrier~Oosterschelde-Sturmflutwehr
+NlMaeslant 4.164 51.955 Maeslant barrier~Maeslant-Sturmflutwehr
+NlBijlmer 4.976 52.32 Amsterdam · Bijlmermeer
+NlEnschede 6.9 52.23 Enschede · Roombeek
+NlHilversum 5.171 52.239 Hilversum · Media Park
+NlRijksmuseum 4.885 52.36 Amsterdam · Rijksmuseum
+NlOosterpark 4.921 52.36 Amsterdam · Oosterpark
+NlNederhemert 5.17 51.76 Nederhemert
+NlDelftHooks 4.3585 52.0115 Delft
