@@ -59,7 +59,7 @@ export function colonialMap(draw,folder){
   }
   // The journeys of the visible years. Their courses load when they first appear.
   function journeys({years,together}){
-    if(together||!rows||!years||years[1]-years[0]>JOURNEYS)return []
+    if(campaigns.chosen()||together||!rows||!years||years[1]-years[0]>JOURNEYS)return []
     const found=rows.filter(r=>!hidden.has(r.power)&&overlaps(r.years,years))
     for(const row of found)if(!row.path){
       row.path=[]
@@ -71,7 +71,8 @@ export function colonialMap(draw,folder){
     return found
   }
   // Trade lanes of the visible years, but of a long view only those still in use at its end.
-  const lanes=(years,year)=>map.lanes.filter(l=>!hidden.has(l.power)&&(!years||years[1]-years[0]>60?during(year,l.years):overlaps(l.years,years)))
+  // A chosen group of voyages has the map to itself.
+  const lanes=(years,year)=>campaigns.chosen()?[]:map.lanes.filter(l=>!hidden.has(l.power)&&(!years||years[1]-years[0]>60?during(year,l.years):overlaps(l.years,years)))
   function explain(year){
     if(!note||noted===year+language)return
     noted=year+language

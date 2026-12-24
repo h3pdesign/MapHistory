@@ -1676,7 +1676,7 @@ roggeveen|1721|1721–1722|sea|Jacob Roggeveen|To Easter Island|Zur Osterinsel|h
 -90 -27.5
 -109.45 -27.1 Easter Island · Rapa Nui~Osterinsel · Rapa Nui|1722-04-05|On Easter Day the Dutch see the island with its stone figures. During the landing they shoot several people.|Am Ostertag sehen die Niederländer die Insel mit ihren Steinfiguren. Bei der Landung erschießen sie mehrere Menschen.
 -130 -16
--146.3 -15.8 Makatea|1722-06|One ship has been wrecked on an atoll.|Ein Schiff ist an einem Atoll gescheitert.
+-148.2 -15.75 Makatea|1722-06|One ship has been wrecked on an atoll.|Ein Schiff ist an einem Atoll gescheitert.
 -169.5 -14.1 Samoa|1722-06|The islands of Samoa come in sight.|Die Inseln Samoas kommen in Sicht.
 178 -5
 153.5 -3.2
