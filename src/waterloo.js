@@ -1,6 +1,7 @@
 import {language,t as tr,extraTexts,onLanguage,languageButton,translateTemplate} from './i18n.js'
-import {periodMusic} from './periodMusic.js'
-import {createElement,ArrowLeft,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Music,Hand,X,Plus,Minus,Scan} from 'lucide'
+import {setScene} from './music.js'
+import {musicButton} from './musicSwitch.js'
+import {createElement,ArrowLeft,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Hand,X,Plus,Minus,Scan} from 'lucide'
 import {mapDetail} from './mapDetail.js'
 import {tonePicker,onTone} from './battles/tones.js'
 import {demCredit} from './export.js'
@@ -83,7 +84,6 @@ export function createBattle(data,battles,choose){
     </svg>
     <div class="battleTop"><button aria-label="All battles" title="All battles" id="backBattle">${icon(ArrowLeft)}</button>
       <h1><select id="battleChoice" aria-label="Battle">${battles.map(b=>`<option value="${b.id}"${b.id===data.id?' selected':''}>${b.year} · ${b.name[0]}</option>`).join('')}</select></h1><span>${date[0]}</span><div class="spacer"></div>
-      <button id="battleMusic" ${data.music?'':'hidden'} aria-label="Music · The British Grenadiers" title="The British Grenadiers · US Army Strings" aria-pressed="false">${icon(Music)}</button>
       <button id="battleMode" aria-pressed="false">3D terrain</button>
       <button id="plateOnly" aria-pressed="false">Original map</button></div>
     <div class="field"><div class="battleInfo" hidden><button aria-label="Close troop details" hidden>${icon(X)}</button><div class="unitReport"></div></div></div>
@@ -132,7 +132,6 @@ export function createBattle(data,battles,choose){
     </div>`
   document.body.append(el)
   const get=s=>el.querySelector(s)
-  const stopMusic=periodMusic(get('#battleMusic'),()=>el.open)
   const field=get('.field'),scene=document.createElement('div')
   scene.innerHTML=`<img alt="${data.plan.alt}" src="${data.plan.image}" draggable="false">
     <svg viewBox="0 0 1200 ${height}" preserveAspectRatio="none" class="formations">
@@ -460,7 +459,6 @@ export function createBattle(data,battles,choose){
   get('#backBattle').onclick=()=>el.close()
   el.onclose=()=>{
     select(-1)
-    stopMusic()
     pause()
   }
   for(const option of picker.options)option.value=option.textContent
@@ -469,6 +467,9 @@ export function createBattle(data,battles,choose){
   get('.battlePanel').prepend(tones.label)
   const stopTone=onTone(()=>{if(layer.style.display)original(false)})
   get('#battleChoice').onchange=e=>choose(e.target.value,!relief.hidden)
+  const {year}=battles.find(b=>b.id===data.id)
+  setScene({area:'w',years:[year,year],first:data.music&&'grenadiers'})
+  const dropMusic=musicButton(get('.battleTop'))
   const stopButton=languageButton(get('.battleTop'))
   const stopLabels=onLanguage(()=>{
     renderLabels()
@@ -484,7 +485,7 @@ export function createBattle(data,battles,choose){
     if(terrain)syncHand()
   })
   el.destroy=()=>{
-    stopMusic()
+    dropMusic()
     pause()
     stopButton()
     stopLabels()

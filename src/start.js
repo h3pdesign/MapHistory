@@ -1,5 +1,6 @@
 import {createElement,ArrowRight,Search} from 'lucide'
 import {language,onLanguage,languageButton,t as label} from './i18n.js'
+import {musicButton} from './musicSwitch.js'
 import {battles} from './battles/index.js'
 import './battles/tones.js'
 import {regions,studyRegions} from './regions.js'
@@ -53,6 +54,7 @@ export function createStart(go){
     <div class="wrap sectionCards"></div>
     <footer class="wrap"></footer></div>`
   document.body.append(el)
+  musicButton(el.querySelector('header'))
   languageButton(el.querySelector('header'))
   const q=s=>el.querySelector(s),input=q('input')
   const year=y=>number(Math.abs(y)).replace(/[.,]/g,'')+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))

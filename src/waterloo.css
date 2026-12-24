@@ -83,7 +83,7 @@
   .reliefField .formations text{font-size:11px}
   .reliefField [role=button]>g{transform:scale(.7)}
 }
-#battleMusic[aria-pressed=true],#battle .detailControls [aria-pressed=true]{background:var(--accent);color:white}
+#battle .detailControls [aria-pressed=true]{background:var(--accent);color:white}
 .markerPicker{display:flex;align-items:center;gap:12px;margin:0 6px;font-size:12px;font-weight:650}
 .markerPicker select{flex:1;min-width:0;font:inherit;padding-block:7px}
 .markerNote{margin:7px 6px 16px;font-size:11px;line-height:1.45;color:var(--muted)}
@@ -98,7 +98,6 @@
 .firing .engaged{fill:#ffbf22;stroke:#592f02}
 #battle .glyph text,#battle .tag text{text-anchor:middle;font:700 12px system-ui;fill:white;stroke:none}
 @media(max-width:850px){
-  #battleMusic{width:30px;height:30px;flex-shrink:0}
   .battleInfo{font-size:10px;padding:5px 8px;top:5px;left:5px;line-height:1.35}
   .battleInfo strong{font-size:11px}
   .field .detailControls{grid-template-columns:repeat(2,32px)}

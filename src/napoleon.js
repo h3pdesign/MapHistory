@@ -1,5 +1,6 @@
 import {createElement,ArrowLeft} from 'lucide'
 import {t,language,onLanguage,languageButton} from './i18n.js'
+import {musicButton} from './musicSwitch.js'
 import {battles,loadBattle} from './battles/index.js'
 import {createBattle} from './waterloo.js'
 import {tonePicker} from './battles/tones.js'
@@ -17,6 +18,7 @@ export function createNapoleon(notice,adopt){
   const setHash=hash=>history.replaceState(null,'',location.pathname+location.search+hash)
 
   el.querySelector('.intro').append(tonePicker().label)
+  musicButton(el.querySelector('.battleTop'))
   languageButton(el.querySelector('.battleTop'))
   onLanguage(()=>{
     const i=language==='de'?1:0
