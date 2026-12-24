@@ -1,0 +1,311 @@
+# Paris from Lutetia to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground
+g|9|-40|300|~|-||poly:2.34768,48.85269 2.34800,48.85273 2.34830,48.85264 2.34977,48.85187 2.35001,48.85161 2.35010,48.85134 2.35007,48.85106 2.34998,48.85086 2.34949,48.85023 2.34941,48.84989 2.34950,48.84954 2.35031,48.84832 2.35033,48.84798 2.35019,48.84765 2.34925,48.84637 2.34894,48.84612 2.34552,48.84504 2.34257,48.84443 2.34235,48.84444 2.34208,48.84456 2.34192,48.84470 2.34181,48.84491 2.34099,48.84698 2.34094,48.84736 2.34105,48.84765 2.34257,48.85019 2.34284,48.85041 2.34622,48.85215
+g|9|-40|1190||-||poly:2.34050,48.85730 2.34400,48.85660 2.34850,48.85510 2.35180,48.85330 2.35240,48.85220 2.35000,48.85230 2.34550,48.85400 2.34200,48.85570
+g|9|300|1000|?|-||poly:2.34641,48.85223 2.34798,48.85276 2.34815,48.85271 2.35054,48.85127 2.35068,48.85105 2.35062,48.85080 2.34918,48.84993 2.34547,48.84965 2.34521,48.84973 2.34511,48.84989 2.34513,48.85012 2.34626,48.85213
+g|9|600|1000|?|-||poly:2.35438,48.85505 2.34931,48.85692 2.34920,48.85708 2.34918,48.85726 2.34924,48.85741 2.35067,48.85979 2.35081,48.85990 2.35104,48.85994 2.35125,48.85984 2.35540,48.85625 2.35552,48.85608 2.35554,48.85588 2.35549,48.85573 2.35537,48.85561 2.35464,48.85510
+g|9|1000|1190|~|-||poly:2.34263,48.85783 2.34242,48.85792 2.34222,48.85811 2.34210,48.85835 2.34208,48.85856 2.34241,48.86075 2.34259,48.86106 2.34289,48.86124 2.34326,48.86125 2.34830,48.86018 2.35073,48.86014 2.35093,48.86006 2.35111,48.85992 2.35303,48.85795 2.35723,48.85576 2.35737,48.85561 2.35747,48.85542 2.35749,48.85508 2.35727,48.85454 2.35709,48.85431 2.35678,48.85415 2.35650,48.85414
+g|9|1000|1190|~|-||poly:2.34475,48.84978 2.34336,48.85341 2.34335,48.85363 2.34340,48.85384 2.34352,48.85403 2.34368,48.85417 2.34388,48.85427 2.34409,48.85430 2.34431,48.85427 2.35397,48.85035 2.35421,48.85016 2.35432,48.84996 2.35437,48.84967 2.35434,48.84945 2.35418,48.84917 2.35285,48.84764 2.35266,48.84748 2.34920,48.84620 2.34891,48.84618 2.34431,48.84671 2.34405,48.84685 2.34391,48.84701 2.34381,48.84721 2.34379,48.84750 2.34388,48.84780 2.34470,48.84936 2.34475,48.84957
+g|9|1190|1370||-||poly:2.33380,48.85910 2.34051,48.86185 2.34273,48.86364 2.34511,48.86480 2.34903,48.86386 2.34999,48.86399 2.35241,48.86306 2.35516,48.86065 2.35876,48.85868 2.36170,48.85500 2.36112,48.85403 2.35983,48.85261 2.36200,48.85080 2.35604,48.84962 2.35271,48.84748 2.35056,48.84594 2.34917,48.84500 2.34537,48.84488 2.34297,48.84611 2.34085,48.84733 2.34051,48.85210 2.33839,48.85366 2.33776,48.85528 2.33680,48.85780
+g|9|1370|1560||-||poly:2.33300,48.86120 2.33552,48.86322 2.34145,48.86585 2.34418,48.86690 2.35247,48.86939 2.35542,48.86905 2.36332,48.86738 2.36733,48.86068 2.36850,48.85583 2.36850,48.85310 2.36225,48.85107 2.36143,48.85083 2.35604,48.84962 2.35271,48.84748 2.35056,48.84594 2.34917,48.84500 2.34537,48.84488 2.34297,48.84611 2.34085,48.84733 2.34051,48.85210 2.33839,48.85366 2.33776,48.85528 2.33680,48.85780
+g|9|1163|1560|~|-||poly:2.33378,48.85545 2.33400,48.85560 2.33507,48.85726 2.33529,48.85739 2.33554,48.85737 2.33575,48.85721 2.33796,48.85423 2.33805,48.85403 2.33803,48.85382 2.33789,48.85362 2.33769,48.85353 2.33221,48.85251 2.33190,48.85256 2.33176,48.85269 2.33081,48.85402 2.33075,48.85423 2.33082,48.85447 2.33107,48.85466
+g|9|1200|1560|~|-||poly:2.34881,48.84506 2.34906,48.84497 2.34929,48.84474 2.35120,48.84056 2.35124,48.84037 2.35119,48.84011 2.35110,48.83994 2.35090,48.83976 2.35021,48.83945 2.34990,48.83942 2.34596,48.84028 2.34178,48.84076 2.34154,48.84086 2.34133,48.84110 2.34124,48.84141 2.34129,48.84168 2.34277,48.84557 2.34287,48.84576 2.34307,48.84593 2.34332,48.84602 2.34354,48.84601
+g|9|1560|1670|~|-||poly:2.32831,48.86063 2.32338,48.86378 2.32318,48.86403 2.32307,48.86433 2.32304,48.86454 2.32326,48.86789 2.32343,48.86826 2.32373,48.86854 2.32525,48.86917 2.33009,48.87028 2.33996,48.87190 2.34305,48.87148 2.34787,48.87069 2.35184,48.86984 2.35226,48.86984 2.35265,48.86999 2.35295,48.87027 2.35463,48.87305 2.35489,48.87326 2.35519,48.87338 2.35541,48.87341 2.35574,48.87337 2.35604,48.87324 2.35629,48.87302 2.35704,48.87193 2.35723,48.87172 2.36305,48.86757 2.36332,48.86731 2.36843,48.85599 2.36873,48.85566 2.37355,48.85207 2.37376,48.85183 2.37388,48.85153 2.37391,48.85132 2.37388,48.85100 2.37376,48.85070 2.37363,48.85053 2.37339,48.85032 2.37317,48.85022 2.36849,48.84850 2.36000,48.84549 2.35195,48.84032 2.35172,48.84007 2.35158,48.83977 2.35154,48.83944 2.35158,48.83880 2.35152,48.83849 2.35142,48.83830 2.35121,48.83806 2.35085,48.83785 2.35054,48.83779 2.35022,48.83782 2.34990,48.83795 2.34599,48.84026 2.34133,48.84081 2.34090,48.84094 2.33184,48.84826 2.33159,48.84842 2.32552,48.84990 2.32529,48.84998 2.32502,48.85016 2.32481,48.85042 2.32469,48.85072 2.32466,48.85105 2.32473,48.85137 2.32795,48.85767 2.32868,48.85945 2.32872,48.85988 2.32859,48.86030
+g|9|1670|1790|~|-||poly:2.31691,48.84666 2.31665,48.84708 2.30954,48.85411 2.30636,48.85937 2.30626,48.85974 2.30612,48.86103 2.30619,48.86144 2.30635,48.86172 2.30668,48.86200 2.30698,48.86212 2.31651,48.86331 2.31692,48.86345 2.31717,48.86365 2.31736,48.86392 2.31746,48.86423 2.31746,48.86455 2.31741,48.86476 2.31524,48.86955 2.31521,48.86987 2.31524,48.87008 2.31537,48.87038 2.31558,48.87063 2.31575,48.87076 2.31605,48.87087 2.31627,48.87090 2.31659,48.87087 2.32284,48.86854 2.32316,48.86847 2.32348,48.86850 2.33323,48.87293 2.34027,48.87578 2.34061,48.87583 2.34824,48.87581 2.35623,48.87912 2.35668,48.87921 2.35700,48.87917 2.35720,48.87908 2.35746,48.87889 2.35760,48.87872 2.35933,48.87541 2.35951,48.87515 2.36694,48.86877 2.37145,48.86442 2.37785,48.85682 2.38209,48.85415 2.38235,48.85394 2.38470,48.85003 2.38646,48.84356 2.38651,48.84321 2.38641,48.84278 2.38623,48.84251 2.38607,48.84236 2.38568,48.84218 2.38524,48.84216 2.36927,48.84630 2.36885,48.84632 2.36845,48.84619 2.36813,48.84591 2.36523,48.84136 2.36508,48.84117 2.36482,48.84097 2.35213,48.83688 2.35169,48.83682 2.33965,48.83891 2.31829,48.84427 2.31788,48.84446 2.31759,48.84478
+g|9|1790|1850|~|-||poly:2.28624,48.85706 2.28598,48.85744 2.28591,48.85776 2.28591,48.85798 2.28694,48.86273 2.28705,48.86303 2.29002,48.86683 2.29306,48.87135 2.29502,48.87383 2.29783,48.87782 2.29806,48.87807 2.29843,48.87826 2.30934,48.88049 2.31573,48.88130 2.32142,48.88230 2.32740,48.88359 2.33250,48.88378 2.33718,48.88227 2.33752,48.88222 2.34416,48.88290 2.34959,48.88381 2.36012,48.88440 2.36564,48.88420 2.36605,48.88407 2.36997,48.88194 2.37026,48.88173 2.37045,48.88145 2.37055,48.88113 2.37043,48.87812 2.37049,48.87780 2.37072,48.87743 2.37669,48.87221 2.38023,48.86928 2.38335,48.86644 2.38695,48.86264 2.39040,48.85824 2.39076,48.85799 2.39441,48.85643 2.39480,48.85615 2.39815,48.85173 2.39826,48.85143 2.39892,48.84831 2.40109,48.84537 2.40123,48.84497 2.40124,48.84463 2.40086,48.84192 2.40075,48.84163 2.40057,48.84138 2.40020,48.84114 2.39616,48.83943 2.38960,48.83901 2.37977,48.84016 2.37946,48.84015 2.37908,48.84001 2.37570,48.83801 2.37266,48.83698 2.36804,48.83498 2.36273,48.83318 2.35554,48.83141 2.35090,48.82990 2.35043,48.82984 2.34346,48.83119 2.33724,48.83289 2.33289,48.83375 2.33252,48.83400 2.33233,48.83427 2.33064,48.83871 2.33046,48.83898 2.33011,48.83923 2.32521,48.84090 2.32105,48.84238 2.31329,48.84278 2.31297,48.84284 2.31260,48.84305 2.30967,48.84546 2.30939,48.84563 2.30302,48.84759 2.29853,48.84909 2.29382,48.85038 2.29349,48.85057 2.28943,48.85397 2.28798,48.85532
+g|9|1850|1925|~|-||poly:2.25791,48.84713 2.25774,48.84744 2.25768,48.84776 2.25772,48.84808 2.25786,48.84841 2.26712,48.86318 2.27394,48.87176 2.28346,48.88193 2.29191,48.88610 2.31313,48.89521 2.32850,48.89849 2.35939,48.89948 2.37099,48.89956 2.38597,48.89847 2.38621,48.89843 2.38650,48.89829 2.39692,48.89015 2.40776,48.87777 2.40790,48.87750 2.40796,48.87728 2.41005,48.86472 2.41199,48.85352 2.41222,48.84645 2.41213,48.84595 2.40795,48.83549 2.40778,48.83519 2.40745,48.83491 2.39883,48.83122 2.39000,48.82651 2.36526,48.81926 2.35984,48.81821 2.32507,48.82231 2.31887,48.82376 2.28723,48.83208 2.27717,48.83608 2.26470,48.83835 2.26433,48.83853 2.26410,48.83877
+g|9|1925|||-||built:paris_today,30
+# The Seine, its lost islands and the Bièvre
+h|0||||-||water:La Seine!Bassin
+h|0||||Seine||l:2.31100,48.86370
+h|0||||Seine||l:2.37000,48.84100
+h|2||1912|~|Bièvre|Bièvre|line:2.34400,48.82100 2.34594,48.83063 2.34815,48.83099 2.35138,48.83311 2.34972,48.83611 2.35146,48.84001 2.35596,48.84118 2.36171,48.84242 2.36550,48.84400
+h|3|1500|1843|~|Île Louviers channel|Seitenarm der Île Louviers|line:2.36553,48.84747 2.36225,48.85107
+h|2|1808|||Bassin de la Villette||basin:Bassin de la Villette
+h|2|1825|||Canal Saint-Martin||basin:Bassin Louis Blanc+basin:Bassin des Marais+basin:Bassin des Récollets+basin:Bassin du Combat
+h|2|1825|||Bassin de l’Arsenal||basin:Bassin de l'Arsenal
+# Walls
+w|1|308|1100|~|Late Roman wall|Spätrömische Mauer|line:2.34320,48.85650 2.34850,48.85480 2.35120,48.85340 2.35160,48.85250 2.34950,48.85270 2.34550,48.85430 2.34280,48.85570
+w|2|950|1190|?|Wall of the 10th–11th century|Mauer des 10.–11. Jahrhunderts|line:2.34150,48.85830 2.34235,48.86046 2.34252,48.86141 2.34830,48.86018 2.35089,48.86015 2.35299,48.85796 2.35500,48.85550
+w|0|1190|1533||Wall of Philip Augustus|Mauer Philipps II. August|line:2.33380,48.85910 2.34051,48.86185 2.34273,48.86364 2.34511,48.86480 2.34903,48.86386 2.34999,48.86399 2.35241,48.86306 2.35516,48.86065 2.35876,48.85868 2.36170,48.85500 2.36112,48.85403 2.35983,48.85261
+w|0|1215|1670||Wall of Philip Augustus (left bank)|Mauer Philipps II. August (linkes Ufer)|line:2.35604,48.84962 2.35271,48.84748 2.35056,48.84594 2.34917,48.84500 2.34537,48.84488 2.34297,48.84611 2.34085,48.84733 2.34051,48.85210 2.33839,48.85366 2.33776,48.85528 2.33680,48.85780
+w|0|1370|1670|~|Wall of Charles V|Mauer Karls V.|line:2.33300,48.86120 2.33552,48.86322 2.34145,48.86585 2.34418,48.86690 2.35247,48.86939 2.35542,48.86905 2.36332,48.86738 2.36733,48.86068 2.36850,48.85583 2.36850,48.85310 2.36225,48.85107 2.36143,48.85083
+w|1|1636|1670|~|Wall of Louis XIII (Fossés jaunes)|Mauer Ludwigs XIII. (Fossés jaunes)|line:2.32250,48.86350 2.32327,48.86838 2.32525,48.86917 2.33004,48.87027 2.34002,48.87192 2.34307,48.87148 2.34791,48.87068 2.35261,48.86968
+w|0|1787|1860||Wall of the Farmers-General|Mauer der Generalpächter|line:2.28580,48.85750 2.28700,48.86300 2.29000,48.86680 2.29310,48.87140 2.29500,48.87380 2.29810,48.87820 2.30340,48.87930 2.30940,48.88050 2.31570,48.88130 2.32140,48.88230 2.32740,48.88360 2.33250,48.88380 2.33740,48.88220 2.34420,48.88290 2.34950,48.88380 2.36020,48.88440 2.36580,48.88420 2.37060,48.88160 2.37040,48.87770 2.37670,48.87220 2.38020,48.86930 2.38340,48.86640 2.38690,48.86270 2.39050,48.85810 2.39470,48.85630 2.39820,48.85170 2.39890,48.84830 2.40130,48.84510 2.40080,48.84140 2.39610,48.83940 2.38960,48.83900 2.37940,48.84020 2.37570,48.83800 2.37270,48.83700 2.36810,48.83500 2.36280,48.83320 2.35550,48.83140 2.35060,48.82980 2.34340,48.83120 2.33720,48.83290 2.33250,48.83380 2.33050,48.83910 2.32520,48.84090 2.32100,48.84240 2.31290,48.84280 2.30950,48.84560 2.30300,48.84760 2.29850,48.84910 2.29370,48.85040 2.28940,48.85400 2.28800,48.85530
+w|0|1844|1925|~|Thiers Wall|Thiers-Befestigung|line:2.25745,48.84775 2.26717,48.86326 2.27390,48.87171 2.28345,48.88195 2.29195,48.88612 2.31313,48.89522 2.32862,48.89852 2.35275,48.89924 2.35941,48.89948 2.37106,48.89956 2.38633,48.89844 2.39692,48.89015 2.40790,48.87761 2.41005,48.86471 2.41201,48.85341 2.41223,48.84619 2.40777,48.83504 2.39887,48.83124 2.39000,48.82650 2.36519,48.81924 2.35990,48.81820 2.32516,48.82229 2.31889,48.82375 2.28713,48.83211 2.27717,48.83609 2.26437,48.83840 2.25745,48.84775
+x|1|1370|1670||Porte Saint-Denis||l:2.35247,48.86939
+x|2|1200|1550||Porte Saint-Honoré||l:2.34051,48.86185
+x|2|1200|1684||Porte Saint-Jacques||l:2.34297,48.84611
+x|2|1200|1672||Porte de Buci||l:2.33839,48.85366
+x|2|1200|1686||Porte Saint-Marcel||l:2.34917,48.84500
+x|1|1672|||Porte Saint-Denis||osm:Porte Saint-Denis
+x|1|1674|||Porte Saint-Martin||osm:Porte Saint-Martin
+# Lutetia
+s|0|90|300||Arena of Lutetia|Arena von Lutetia|oval:2.35290,48.84505,130,100,75,52,46
+m|0|200|1484||Baths of Cluny|Thermen von Cluny|osm:Hôtel de Cluny
+b|1|1485|||Hôtel de Cluny and Roman baths|Hôtel de Cluny und römische Thermen|osm:Hôtel de Cluny
+a|0|50|300|~|Forum|Forum|court:2.34239,48.84680,160,100,105,18
+s|1|100|300|~|Theatre|Theater|theatre:2.34182,48.85022,72,100
+m|2|100|300|~|Eastern baths|Ostthermen|rect:2.34663,48.84912,95,70,25
+m|2|100|300|~|Southern baths|Südthermen|rect:2.34116,48.84609,60,40,25
+b|1|300|508|?|Roman palace|Römischer Palast|rect:2.3445,48.8556,120,80,120
+r|0|-40|300||Cardo maximus|Cardo maximus|road:Rue Saint-Jacques
+r|3|-40|300|~|-||road:Rue Saint-Martin
+# Streets
+r|3|1100||~|-||net:2.33380,48.85910 2.34051,48.86185 2.34273,48.86364 2.34511,48.86480 2.34903,48.86386 2.34999,48.86399 2.35241,48.86306 2.35516,48.86065 2.35876,48.85868 2.36170,48.85500 2.36112,48.85403 2.35983,48.85261 2.36200,48.85080 2.35604,48.84962 2.35271,48.84748 2.35056,48.84594 2.34917,48.84500 2.34537,48.84488 2.34297,48.84611 2.34085,48.84733 2.34051,48.85210 2.33839,48.85366 2.33776,48.85528 2.33680,48.85780!Pont Neuf;Pont des Arts;Pont d'Arcole;Pont au Double;Pont Saint-Louis;Pont Louis-Philippe;Pont Marie;Pont de la Tournelle;Pont de Sully;Pont du Carrousel;Pont Royal;Pont Saint-Michel;Pont au Change;Pont Notre-Dame;Rue de Rivoli;Boulevard de Sébastopol;Boulevard Saint-Michel;Boulevard Saint-Germain;Rue de Turbigo;Rue Étienne Marcel;Rue du Louvre;Rue Rambuteau;Rue Beaubourg;Rue Monge;Rue des Écoles;Rue du Cardinal Lemoine;Rue Soufflot;Rue Danton;Rue des Halles;Avenue Victoria;Rue du Pont Neuf;Rue Lagrange;Rue de Lutèce;Rue d'Arcole;Rue de la Cité;Boulevard du Palais;Rue Saint-Antoine;Rue Pierre Lescot;Rue Berger;Rue du Renard;Rue de Lobau;Rue Racine;Rue de l'École de Médecine;Rue Jean du Bellay;Rue des Deux Ponts;Rue Saint-Louis en l'Île;Rue Dante;Rue Valette
+r|0|1000|||Rue Saint-Denis||road:Rue Saint-Denis
+r|0|1000|||Rue Saint-Martin||road:Rue Saint-Martin
+r|0|1000|||Rue Saint-Jacques||road:Rue Saint-Jacques
+r|0|1000|||Rue Saint-Honoré||road:Rue Saint-Honoré
+r|0|1000|||Rue Saint-Antoine||road:Rue Saint-Antoine
+r|1|1200|||Rue de la Harpe||road:Rue de la Harpe
+r|1|1200|||Rue Montmartre||road:Rue Montmartre
+r|1|1200|||Rue Montorgueil||road:Rue Montorgueil
+r|1|1200|||Rue du Temple||road:Rue du Temple
+r|1|1200|||Rue Vieille du Temple||road:Rue Vieille du Temple
+r|1|1200|||Rue Mouffetard||road:Rue Mouffetard
+r|1|1200|||Rue Saint-André des Arts||road:Rue Saint-André des Arts
+r|1|1200|||Rue François Miron||road:Rue François Miron
+r|2|1600|||Rue Saint-Louis en l'Île||road:Rue Saint-Louis en l'Île
+r|2|1600|||Rue des Deux Ponts||road:Rue des Deux Ponts
+r|2|1600|||Rue Dauphine||road:Rue Dauphine
+r|2|1600|||Rue Saint-Victor||road:Rue Saint-Victor
+r|2|1600|||Rue Mazarine||road:Rue Mazarine
+r|2|1600|||Rue de Turenne||road:Rue de Turenne
+r|2|1600|||Rue Poissonnière||road:Rue Poissonnière
+r|1|1680|||Rue du Faubourg Saint-Honoré||road:Rue du Faubourg Saint-Honoré
+r|1|1680|||Rue du Faubourg Saint-Denis||road:Rue du Faubourg Saint-Denis
+r|1|1680|||Rue du Faubourg Saint-Martin||road:Rue du Faubourg Saint-Martin
+r|1|1680|||Rue du Faubourg Saint-Antoine||road:Rue du Faubourg Saint-Antoine
+r|1|1680|||Rue du Faubourg Saint-Jacques||road:Rue du Faubourg Saint-Jacques
+r|1|1680|||Rue du Bac||road:Rue du Bac
+r|1|1680|||Rue de Vaugirard||road:Rue de Vaugirard
+r|1|1680|||Rue de Sèvres||road:Rue de Sèvres
+r|1|1680|||Rue de Grenelle||road:Rue de Grenelle
+r|1|1680|||Rue Saint-Dominique||road:Rue Saint-Dominique
+r|1|1680|||Rue de l'Université||road:Rue de l'Université
+r|1|1680|||Rue de Varenne||road:Rue de Varenne
+r|1|1680|||Rue de Charonne||road:Rue de Charonne
+r|1|1680|||Rue de Charenton||road:Rue de Charenton
+r|1|1680|||Rue du Faubourg Montmartre||road:Rue du Faubourg Montmartre
+r|1|1680|||Rue du Faubourg Poissonnière||road:Rue du Faubourg Poissonnière
+r|1|1680|||Rue de Richelieu||road:Rue de Richelieu
+r|1|1680|||Rue du Faubourg du Temple||road:Rue du Faubourg du Temple
+r|1|1680|||Boulevard de la Madeleine||road:Boulevard de la Madeleine
+r|1|1680|||Boulevard des Capucines||road:Boulevard des Capucines
+r|1|1680|||Boulevard des Italiens||road:Boulevard des Italiens
+r|1|1680|||Boulevard Montmartre||road:Boulevard Montmartre
+r|1|1680|||Boulevard Poissonnière||road:Boulevard Poissonnière
+r|1|1680|||Boulevard de Bonne Nouvelle||road:Boulevard de Bonne Nouvelle
+r|1|1680|||Boulevard Saint-Denis||road:Boulevard Saint-Denis
+r|1|1680|||Boulevard Saint-Martin||road:Boulevard Saint-Martin
+r|1|1680|||Boulevard du Temple||road:Boulevard du Temple
+r|1|1680|||Boulevard Beaumarchais||road:Boulevard Beaumarchais
+r|1|1680|||Boulevard des Filles du Calvaire||road:Boulevard des Filles du Calvaire
+r|1|1680|||Boulevard du Montparnasse||road:Boulevard du Montparnasse
+r|1|1680|||Boulevard des Invalides||road:Boulevard des Invalides
+r|0|1724|||Avenue des Champs-Élysées||road:Avenue des Champs-Élysées
+r|2|1810|||Rue de la Paix||road:Rue de la Paix
+r|2|1810|||Rue de Castiglione||road:Rue de Castiglione
+r|2|1810|||Rue La Fayette||road:Rue La Fayette
+r|2|1810|||Rue Soufflot||road:Rue Soufflot
+r|2|1810|||Rue Rambuteau||road:Rue Rambuteau
+r|0|1855|||Rue de Rivoli||road:Rue de Rivoli
+r|0|1855|||Boulevard de Sébastopol||road:Boulevard de Sébastopol
+r|1|1859|||Boulevard Saint-Michel||road:Boulevard Saint-Michel
+r|1|1859|||Boulevard de Strasbourg||road:Boulevard de Strasbourg
+r|1|1859|||Boulevard de Magenta||road:Boulevard de Magenta
+r|1|1859|||Boulevard Haussmann||road:Boulevard Haussmann
+r|1|1859|||Boulevard Malesherbes||road:Boulevard Malesherbes
+r|1|1859|||Boulevard Voltaire||road:Boulevard Voltaire
+r|1|1859|||Avenue Foch||road:Avenue Foch
+r|1|1859|||Avenue Kléber||road:Avenue Kléber
+r|1|1859|||Avenue de Friedland||road:Avenue de Friedland
+r|1|1859|||Avenue Hoche||road:Avenue Hoche
+r|1|1859|||Rue Monge||road:Rue Monge
+r|1|1859|||Rue de Turbigo||road:Rue de Turbigo
+r|1|1859|||Boulevard Arago||road:Boulevard Arago
+r|1|1859|||Rue Gay-Lussac||road:Rue Gay-Lussac
+r|1|1859|||Boulevard Henri IV||road:Boulevard Henri IV
+r|1|1859|||Avenue Daumesnil||road:Avenue Daumesnil
+r|1|1859|||Avenue George V||road:Avenue George V
+r|1|1859|||Rue de Rennes||road:Rue de Rennes
+r|1|1859|||Boulevard Richard-Lenoir||road:Boulevard Richard-Lenoir
+r|1|1859|||Avenue Bosquet||road:Avenue Bosquet
+r|1|1859|||Boulevard Barbès||road:Boulevard Barbès
+r|1|1878|||Boulevard Saint-Germain||road:Boulevard Saint-Germain
+r|1|1878|||Avenue de l'Opéra||road:Avenue de l'Opéra
+r|1|1878|||Avenue de la République||road:Avenue de la République
+r|1|1878|||Rue Réaumur||road:Rue Réaumur
+r|1|1878|||Rue du Louvre||road:Rue du Louvre
+r|1|1878|||Rue Étienne Marcel||road:Rue Étienne Marcel
+r|1|1913|||Boulevard Raspail||road:Boulevard Raspail
+r|1|1863|||Boulevard de Clichy||road:Boulevard de Clichy
+r|1|1863|||Boulevard de Rochechouart||road:Boulevard de Rochechouart
+r|1|1863|||Boulevard de la Chapelle||road:Boulevard de la Chapelle
+r|1|1863|||Boulevard de Belleville||road:Boulevard de Belleville
+r|1|1863|||Boulevard de Ménilmontant||road:Boulevard de Ménilmontant
+r|1|1863|||Boulevard de Courcelles||road:Boulevard de Courcelles
+r|1|1863|||Boulevard des Batignolles||road:Boulevard des Batignolles
+r|1|1863|||Boulevard de Grenelle||road:Boulevard de Grenelle
+r|1|1863|||Boulevard de Vaugirard||road:Boulevard de Vaugirard
+r|1|1863|||Boulevard Auguste Blanqui||road:Boulevard Auguste Blanqui
+r|3|1870|||-||net:main
+r|3|1973|||Boulevard Périphérique||road:Boulevard Périphérique Intérieur
+r|2|-40|||Pont Notre-Dame||road:Pont Notre-Dame
+r|2|900|||Pont au Change||road:Pont au Change
+r|2|1387|||Pont Saint-Michel||road:Pont Saint-Michel
+r|2|1607|||Pont Neuf||road:Pont Neuf
+r|2|1635|||Pont Marie||road:Pont Marie
+r|2|1656|||Pont de la Tournelle||road:Pont de la Tournelle
+r|2|1689|||Pont Royal||road:Pont Royal
+r|2|1791|||Pont de la Concorde||road:Pont de la Concorde
+r|2|1807|||Pont d'Austerlitz||road:Pont d'Austerlitz
+r|2|1814|||Pont d'Iéna||road:Pont d'Iéna
+r|2|1804|||Pont des Arts||road:Pont des Arts
+r|2|1856|||Pont de l'Alma||road:Pont de l'Alma
+r|2|1900|||Pont Alexandre III||road:Pont Alexandre III
+e|3|1860|||-||net:rail
+# Churches, palaces and public buildings
+t|0|1163|||Notre-Dame||osm:Cathédrale Notre-Dame de Paris
+t|0|1248|||Sainte-Chapelle||osm:Sainte-Chapelle
+b|0|1000|||Palais de la Cité|Palais de la Cité|osm:Palais de Justice de Paris
+t|0|1014|||Saint-Germain-des-Prés||osm:Église Saint-Germain des Prés
+t|1|1147|||Saint-Pierre de Montmartre||osm:Église Saint-Pierre de Montmartre
+t|1|1130|||Saint-Martin-des-Champs||osm:Ancienne Église Saint-Martin des Champs
+t|1|1170|||Saint-Julien-le-Pauvre||osm:Église Saint-Julien-le-Pauvre
+t|1|1230|||Saint-Séverin||osm:Église Saint-Séverin
+t|1|1230|||Saint-Germain-l’Auxerrois||osm:Église Saint-Germain l'Auxerrois
+t|2|1240|||Collège des Bernardins||osm:Collège des Bernardins
+t|1|1420|||Saint-Merri||osm:Église Saint-Merri
+t|2|1494|||Saint-Gervais||osm:Église Saint-Gervais
+t|2|1420|||Saint-Nicolas-des-Champs||osm:Église Saint-Nicolas-des-Champs
+t|2|1450|||Saint-Médard||osm:Église Saint-Médard@2.35051,48.83992
+t|2|1429|||Saint-Laurent||osm:Église Saint-Laurent
+x|1|1523|||Tour Saint-Jacques||osm:Tour Saint-Jacques
+t|1|1532|||Saint-Eustache||osm:Église Saint-Eustache
+t|1|1500|||Saint-Étienne-du-Mont||osm:Église Saint-Étienne-du-Mont
+b|1|1475|||Hôtel de Sens||osm:Hôtel de Sens
+b|2|1705|||Hôtel de Soubise||osm:Hôtel de Soubise
+b|2|1548|||Hôtel Carnavalet||osm:Hôtel Carnavalet
+x|1|1500|||Cordeliers||osm:Réfectoire des Cordeliers
+b|0|1853|||Louvre||osm:Palais du Louvre
+b|1|1628|||Hôtel de Sully||osm:Hôtel de Sully
+b|0|1625|||Luxembourg Palace|Palais du Luxembourg|osm:Palais du Luxembourg
+b|0|1633|||Palais-Royal||osm:Palais Royal
+t|1|1641|||Saint-Paul-Saint-Louis||osm:Église Saint-Paul-Saint-Louis
+t|1|1626|||Carmes||osm:Église Saint-Joseph des Carmes
+t|1|1646|||Saint-Sulpice||osm:Église Saint-Sulpice
+t|1|1653|||Saint-Roch||osm:Église Saint-Roch
+t|1|1642|||-||osm:Église Saint-Thomas d'Aquin
+t|1|1667|||Val-de-Grâce||osm:Église du Val-de-Grâce
+t|1|1656|||Salpêtrière||osm:Chapelle Saint-Louis de la Salpêtrière
+x|1|1688|||Collège des Quatre-Nations (Institut)||osm:Institut de France
+x|1|1672|||Observatory|Observatorium|osm:Observatoire de Paris
+t|0|1676|||Invalides||osm:Hôtel des Invalides
+b|1|1728|||Palais Bourbon (National Assembly)|Palais Bourbon (Nationalversammlung)|osm:Palais Bourbon
+b|1|1722|||Élysée||osm:Palais de l'Élysée
+x|1|1767|||Halle au Blé|Getreidehalle|osm:Bourse de Commerce
+t|0|1790|||Panthéon||osm:Panthéon
+x|1|1775|||Mint|Münze|osm:Hôtel de la Monnaie
+s|1|1782|||Odéon||osm:Odéon–Théâtre de l'Europe
+b|2|1787|||Hôtel de Salm||osm:Palais de la Légion d'Honneur
+x|1|1774|||Hôtel de la Marine||osm:Hôtel de la Marine
+x|1|1788|||Rotonde de la Villette||osm:Rotonde de la Villette
+x|1|1826|||Stock Exchange|Börse|osm:Palais Brongniart
+x|0|1836|||Arc de Triomphe||osm:Arc de Triomphe
+t|1|1836|||Notre-Dame-de-Lorette||osm:Église Notre-Dame-de-Lorette
+t|1|1844|||Saint-Vincent-de-Paul||osm:Église Saint-Vincent-de-Paul@2.35192,48.87896
+t|1|1871|||Saint-Augustin||osm:Église Saint-Augustin
+t|1|1842|||Madeleine||osm:Église de la Madeleine
+s|0|1875|||Opera|Oper|osm:Opéra Garnier
+x|0|1889|||Eiffel Tower|Eiffelturm|osm:Tour Eiffel
+x|0|1900|||Grand Palais||osm:Grand Palais
+x|1|1900|||Petit Palais||osm:Petit Palais, Musée des beaux-arts de la Ville de Paris
+t|0|1914|||Sacré-Cœur||osm:Basilique du Sacré-Cœur
+x|1|1900|||Gare d’Orsay (Musée d’Orsay)||osm:Musée d'Orsay
+x|1|1889|||Gare Saint-Lazare||osm:Gare Saint-Lazare
+x|1|1864|||Gare du Nord||osm:Gare du Nord
+x|1|1900|||Gare de Lyon||osm:Gare de Lyon
+x|1|1867|||Gare d'Austerlitz||osm:Gare d'Austerlitz
+x|1|1937|||Palais de Chaillot||osm:Palais de Chaillot
+x|1|1937|||Palais de Tokyo||osm:Palais de Tokyo
+x|0|1977|||Centre Pompidou||osm:Centre Georges Pompidou
+x|0|1973|||Tour Montparnasse||osm:Tour Montparnasse
+x|1|1989|||Louvre Pyramid|Louvre-Pyramide|osm:Pyramide du Louvre
+x|1|1987|||Institut du monde arabe||osm:Institut du Monde arabe
+o|1|1564|||Tuileries Garden|Tuileriengarten|osm:Jardin des Tuileries
+o|1|1635|||Jardin des Plantes||osm:Jardin des Plantes
+o|1|1625|||Jardin du Luxembourg||osm:Jardin du Luxembourg
+o|1|1765|||Champ-de-Mars||osm:Champ-de-Mars
+o|2|1778|||Parc Monceau||osm:Parc Monceau
+o|1|1867|||Buttes-Chaumont||osm:Parc des Buttes-Chaumont
+o|1|1804|||Père Lachaise Cemetery|Friedhof Père Lachaise|osm:Cimetière du Père-Lachaise
+o|2|1824|||Montparnasse Cemetery|Friedhof Montparnasse|osm:Cimetière du Montparnasse
+o|2|1825|||Montmartre Cemetery|Friedhof Montmartre|osm:Cimetière de Montmartre
+o|2|1878|||Parc Montsouris||osm:Parc Montsouris
+t|1|540|1163|~|Saint-Étienne Cathedral|Kathedrale Saint-Étienne|rect:2.34870,48.85310,70,36,115
+t|1|510|1807|~|Abbey of Sainte-Geneviève|Abtei Sainte-Geneviève|rect:2.34745,48.84633,75,30,115
+b|0|1546|1609|~|Louvre||court:2.33830,48.86035,85,80,115,14
+b|0|1610|1852|~|Louvre||way:2.33792,48.86118 2.33981,48.86075 2.33914,48.85952 2.33731,48.85995 2.33792,48.86118,20+way:2.33686,48.86006 2.33662,48.85968,32+way:2.33675,48.85953 2.33041,48.86104,20
+f|0|1202|1545|~|Castle of the Louvre|Burg Louvre|court:2.33830,48.86035,78,72,115,14+circle:2.33830,48.86035,16
+f|0|1370|1789||Bastille|Bastille|poly:2.36885,48.85345 2.36940,48.85350 2.36950,48.85290 2.36895,48.85283
+f|0|1240|1808|~|Temple|Temple|rect:2.36080,48.86420,20,20,25
+f|9|1240|1808|~|-||poly:2.35970,48.86468 2.36199,48.86314 2.36349,48.86453 2.36306,48.86714
+f|1|1130|1802|~|Grand Châtelet||rect:2.34740,48.85750,50,45,20
+f|2|1130|1782|~|Petit Châtelet||rect:2.34710,48.85300,25,20,25
+b|0|1564|1883|~|Tuileries Palace|Tuilerienpalast|rect:2.33140,48.86215,270,30,27
+b|1|1361|1543|?|Hôtel Saint-Pol|Hôtel Saint-Pol|poly:2.36277,48.85467 2.36568,48.85374 2.36226,48.85134 2.36047,48.85237
+b|1|1388|1563|?|Hôtel des Tournelles||rect:2.36600,48.85630,200,150,25
+n|1|1130|1786|~|Cemetery of the Innocents|Friedhof der Unschuldigen|rect:2.34800,48.86060,120,60,110
+x|1|1250|1760|~|Gallows of Montfaucon|Galgen von Montfaucon|rect:2.36835,48.87600,14,12,25
+b|0|1357||~|Hôtel de Ville||rect:2.35250,48.85640,140,85,115
+t|1|1130|1797|~|Abbey of Saint-Victor|Abtei Saint-Victor|rect:2.35620,48.84650,90,35,115
+t|2|1218|1792|~|Jacobins (Saint-Jacques)|Jakobiner (Saint-Jacques)|rect:2.34294,48.84716,60,25,115
+x|1|1789|1794|~|Jacobin Club|Jakobinerklub|rect:2.33125,48.86685,45,22,115
+x|1|1789|1803|~|Salle du Manège (National Assembly)|Salle du Manège (Nationalversammlung)|rect:2.32745,48.86500,62,17,115
+f|2|1522|1854|~|Abbaye prison|Gefängnis Abbaye|rect:2.33498,48.85325,25,22,115
+f|2|1780|1845|~|La Force prison|Gefängnis La Force|rect:2.36193,48.85607,70,40,115
+x|0|1853|1971|~|Les Halles (Baltard)|Markthallen (Baltard)|rect:2.34500,48.86180,280,130,112
+x|0|1878|1935|~|Trocadéro Palace|Palais du Trocadéro|rect:2.28850,48.86240,60,400,315
+x|1|1909|1959|~|Vélodrome d’Hiver||rect:2.28920,48.85390,180,90,45
+x|1|1810|||Vendôme Column|Vendôme-Säule|circle:2.32944,48.86746,8
+x|1|1840|||July Column|Julisäule|circle:2.36915,48.85318,10
+x|2|1852|1969||Gare Montparnasse (old station)|Alter Bahnhof Montparnasse|l:2.32350,48.84250
+x|1|1969|||Gare Montparnasse||l:2.32050,48.84050
+x|1|1871|||Communards’ Wall|Mauer der Föderierten|l:2.40030,48.85930
+a|1|1612|||Place Royale (des Vosges)||l:2.36550,48.85560
+a|1|1699|||Place Vendôme||l:2.33000,48.86730
+a|1|1772|||Place de la Concorde||l:2.32120,48.86560
+a|2|1607|||Place Dauphine||l:2.34250,48.85650
+a|1|1200|||Place de Grève (Hôtel de Ville)||l:2.35120,48.85660
+a|1|1137|1969||Les Halles (market)|Les Halles (Markt)|l:2.34470,48.86270
+x|1|1253|||Sorbonne||l:2.34310,48.84850
+x|1|1751|||École militaire||l:2.30400,48.85170
+r|2|-40|||Petit Pont||line:2.34720,48.85360 2.34680,48.85300
+x|1|1849||~|Gare de l’Est||rect:2.35920,48.87700,150,95,25
+s|1|1989||~|Opéra Bastille||rect:2.37050,48.85230,190,120,110
+x|1|1996||~|National Library|Nationalbibliothek|rect:2.37580,48.83370,330,190,125
+# Districts
+j|0|-40|360||Lutetia||l:2.34650,48.84900
+j|0|360|||Île de la Cité||l:2.34650,48.85530
+j|1|1614|||Île Saint-Louis||l:2.35650,48.85170
+j|0|1200|||Quartier Latin||l:2.34600,48.85000
+j|1|1100|||Marais||l:2.36000,48.85850
+j|1|1500|||Faubourg Saint-Antoine||l:2.37800,48.85150
+j|1|1300|||Faubourg Saint-Marcel||l:2.35500,48.83850
+j|1|1650|||Faubourg Saint-Germain||l:2.32200,48.85550
+j|1|1650|||Faubourg Saint-Honoré||l:2.31700,48.87150
+j|1|1100|||Montmartre||l:2.34000,48.88600
+j|1|1800|||Belleville||l:2.38500,48.87100
+j|1|1830|||Batignolles||l:2.31900,48.88500
+j|1|1700|||Montparnasse||l:2.32600,48.84300
+j|1|1200|||Vaugirard||l:2.29900,48.84100
+j|1|1824|||Grenelle||l:2.29000,48.84800
+j|1|1200|||Passy||l:2.27900,48.85700
+j|1|1200|||Auteuil||l:2.26500,48.84800
+j|1|1800|||La Villette||l:2.38000,48.88700
+j|1|1850|||Ménilmontant||l:2.39500,48.86600
+j|1|1200|||Bercy||l:2.38300,48.83700
+j|1|1850|||La Chapelle||l:2.36000,48.88700

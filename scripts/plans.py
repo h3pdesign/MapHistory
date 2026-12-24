@@ -5,11 +5,14 @@ five degrees with the remains of the sites in sites.txt.
 
 SOURCES holds extracts of Overture Maps release 2026-12-16.0, which come from OpenStreetMap (ODbL), as parquet files:
 rome_, alex_ and ist_ building, infrastructure, land_use, segment and water, for the boxes in CITIES, and sites_ building,
-infrastructure and land_use for the circles in sites.txt. Needs pyarrow, numpy and Shapely.
+infrastructure and land_use for the circles in sites.txt. london_, paris_, berlin_ and hamburg_ hold the same layers as rome_.
+Their segments also have the
+column tunnel, true where rail_flags has is_tunnel. london_today and so on hold the bounds of all buildings of today, and
+london_1893 those of about 1893 from https://zenodo.org/records/25199855 (CC BY 4.0). Needs pyarrow, numpy and Shapely.
 
 A line in a city file holds
   kind | rank | first year | last year | certainty | English | German | shape
-kind      g ground of the city, h water, i land that is now under water or built over, w wall, q aqueduct or canal, r street,
+kind      g ground of the city, v quarter that was destroyed, e railway, h water, i land that is now under water or built over, w wall, q aqueduct or canal, r street,
           j district or hill, a square, t temple or church, x other building, s theatre, circus or stadium, m baths, b palace,
           f fortress, n tomb, o garden, z area whose surveyed remains are drawn without names
 rank      from 0 (its name shows first) to 3
@@ -18,10 +21,13 @@ certainty empty: known outline; ~: simplified; ?: position or shape uncertain
 German    empty means the same as in English; the name - means none
 shape     parts joined by +. Points are lon,lat, or along;across in metres from the origin line of the file.
           Azimuths count clockwise from north. Lengths are in metres.
-  osm:Name[@lon,lat]  road:Name  walls:Name      outlines and lines in OpenStreetMap; water:Name takes the area of the river
+  osm:Name[@lon,lat]  road:Name  walls:Name      outlines and lines in OpenStreetMap; water:Name takes the area of the river, water:Name!Word leaves out ponds and what has this word in its name
   rect:POINT,length,width,azimuth        temple: the same with an inner cella        court: the same and the depth of its wings
   theatre:POINT,diameter,azimuth of the stage        circle:POINT,diameter[,inner diameter]
   oval:POINT,length,width,azimuth[,arena length,width]        circus:POINT,length,width,azimuth of the round end
+  road:Name@lon,lat,radius  only the part of a road within a circle        basin:Name  a lake, canal or dock by name, as an area or else as a line
+  net:main  main roads of today        net:rail  railways of today above ground        net:POINTS!Name;Name  streets of today inside an area, without those named
+  built:EXTRACT,metres[,near lon,lat]  ground covered by the buildings of an extract, with gaps up to twice the metres closed
   poly:POINTS  line:POINTS  way:POINTS,width  grid:along,across (streets inside the ground of the city)  l:POINT (name only)
 """
 import collections
@@ -45,6 +51,10 @@ METRES = 111195
 CITIES = {
     'rome': ('rome', [12.44, 41.86, 12.55, 41.93]),
     'alexandria': ('alex', [29.84, 31.14, 29.97, 31.23]),
+    'london': ('london', [-0.22, 51.465, 0.02, 51.555]),
+    'paris': ('paris', [2.245, 48.81, 2.42, 48.905]),
+    'berlin': ('berlin', [13.27, 52.465, 13.48, 52.565]),
+    'hamburg': ('hamburg', [9.91, 53.515, 10.07, 53.60]),
     'constantinople': ('ist', [28.90, 40.98, 29.01, 41.05]),
 }
 # Classes of buildings that are never ancient.
@@ -154,16 +164,44 @@ class City:
             k = math.cos(math.radians(points[0][1]))
             flat = LineString([(x * k, y) for x, y in points]).buffer(float(width) / 2 / METRES, cap_style='flat')
             return affinity.affine_transform(flat, [1 / k, 0, 0, 1, 0, 0])
+        if how == 'net':
+            rows, shapes, _ = self.layers['segment']
+            area, omit = box(*self.box), set()
+            if rest in ('main', 'rail'):
+                fits = (lambda r: r['class'] in ('trunk', 'primary', 'secondary', 'tertiary')) if rest == 'main' else (lambda r: r['class'] in ('standard_gauge', 'light_rail') and not r['tunnel'])
+            else:
+                corners, _, names = rest.partition('!')
+                area, omit = shapely.make_valid(Polygon([self.point(p) for p in corners.split()])), set(names.split(';'))
+                fits = lambda r: named(r) and named(r) not in omit and r['class'] in ('primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street', 'pedestrian')
+            merged = linemerge(unary_union([s for r, s in zip(rows, shapes) if fits(r) and s.geom_type == 'LineString' and s.intersects(area)]).intersection(area))
+            # Pieces of a few metres, such as crossings and sidings, add nothing.
+            return MultiLineString([s.simplify(2e-5) for s in shapely.get_parts(merged) if s.length > 3e-4])
+        if how == 'built':
+            extract, by, *near = rest.split(',')
+            grow = float(by) / METRES
+            west, south, east, north = shapely.bounds(shapely.from_wkb(pq.read_table(source / f'{extract}.parquet', columns=['geometry'])['geometry'].to_numpy())).T
+            wide = grow / math.cos(math.radians(self.box[1]))
+            inside = (east > self.box[0]) & (west < self.box[2]) & (north > self.box[1]) & (south < self.box[3])
+            whole = shapely.union_all(shapely.box(west - wide, south - grow, east + wide, north + grow)[inside]).buffer(-grow * .9).intersection(box(*self.box)).simplify(1e-4)
+            # Single houses and small gaps would be noise.
+            return shapely.MultiPolygon([Polygon(p.exterior, [h for h in p.interiors if Polygon(h).area > 4e-6]) for p in shapely.get_parts(shapely.make_valid(whole)) if p.geom_type == 'Polygon' and p.area > 4e-6])
         if how == 'grid':
             along, across = map(float, rest.split(','))
             out = [LineString([self.point(f'{i * along};-3000'), self.point(f'{i * along};3000')]) for i in range(-9, 11)]
             out += [LineString([self.point(f'-3500;{i * across}'), self.point(f'3500;{i * across}')]) for i in range(-6, 5) if i]
             return MultiLineString(out).intersection(self.ground.buffer(-2e-4))
-        if how in ('osm', 'road', 'water', 'walls'):
+        if how in ('osm', 'road', 'water', 'walls', 'basin'):
+            rest, _, omit = rest.partition('!')
             name, _, near = rest.partition('@')
-            layers = {'osm': ('building', 'land_use', 'infrastructure'), 'road': ('segment',), 'water': ('water',), 'walls': ('infrastructure',)}[how]
+            circle = near.split(',')
+            if how == 'road' and len(circle) == 3:
+                near, k = '', math.cos(math.radians(float(circle[1])))
+                circle = affinity.scale(Point(float(circle[0]), float(circle[1])).buffer(float(circle[2]) / METRES), 1 / k, 1)
+            else:
+                circle = None
+            layers = {'osm': ('building', 'land_use', 'infrastructure'), 'road': ('segment',), 'water': ('water',), 'walls': ('infrastructure',), 'basin': ('water',)}[how]
             for layer in layers:
-                found = [s for s in self.by[layer, name] if s.geom_type != 'Point' and (how not in ('osm',) or 'Polygon' in s.geom_type)]
+                found = [s for s in self.by[layer, name] if s.geom_type != 'Point' and (how != 'osm' or 'Polygon' in s.geom_type)]
                 if near and found:
                     at = Point(self.point(near))
                     found = [min(found, key=lambda s: s.distance(at))]
@@ -171,12 +209,21 @@ class City:
                     break
             else:
                 raise SystemExit(f'{self.name}: no {text}')
+            if how == 'basin':
+                # Narrow canals are only lines in some places.
+                found = [s for s in found if 'Polygon' in s.geom_type] or [unary_union(found)]
             area = box(*self.box)
-            if how == 'osm':
-                return shapely.make_valid(unary_union(found))
+            if circle:
+                area = area.intersection(circle)
+            if how in ('osm', 'basin'):
+                whole = shapely.make_valid(unary_union(found))
+                return whole.intersection(area) if how == 'basin' else whole
             if how == 'water':
                 # Only the parts that are areas; lines along them would be drawn twice.
                 river = [s for r, s in zip(*self.layers['water'][:2]) if r['subtype'] == 'river' and 'Polygon' in s.geom_type]
+                if omit:
+                    river = [s for r, s in zip(*self.layers['water'][:2]) if r['subtype'] == 'river' and 'Polygon' in s.geom_type and omit not in named(r)]
+                    return shapely.MultiPolygon([p for p in shapely.get_parts(unary_union(river).intersection(area)) if p.geom_type == 'Polygon' and p.area > 3e-6])
                 return unary_union(river).intersection(area)
             merged = unary_union(found).intersection(area)
             if how == 'walls' and 'Polygon' in ' '.join(s.geom_type for s in found):
@@ -235,6 +282,8 @@ class City:
                 raise SystemExit(f'{self.name} {number}: {len(fields)} fields')
             kind, rank, first, last, sure, english, german, text = fields
             shapes = [self.part(p) for p in text.split('+')]
+            if all(s.is_empty for s in shapes):
+                raise SystemExit(f'{self.name} {number}: nothing inside the box for {text}')
             if kind == 'g':
                 self.ground = shapes[0]
             years = [int(first) if first else None, int(last) if last else None]

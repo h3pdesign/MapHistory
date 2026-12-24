@@ -1,0 +1,336 @@
+# London from Londinium to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground
+g|9|50|120|?|-||poly:-0.09057,51.51142 -0.09065,51.51165 -0.09062,51.51192 -0.09004,51.51309 -0.08984,51.51329 -0.08621,51.51410 -0.08179,51.51351 -0.08159,51.51339 -0.08089,51.51261 -0.08079,51.51246 -0.08073,51.51225 -0.08081,51.51194 -0.08099,51.51174 -0.08316,51.51062 -0.08643,51.50956 -0.08972,51.51017 -0.08992,51.51034
+g|9|120|410|~|-||poly:-0.07570,51.50780 -0.07620,51.50980 -0.07650,51.51120 -0.07674,51.51352 -0.07822,51.51451 -0.08164,51.51608 -0.08361,51.51635 -0.08891,51.51728 -0.08960,51.51739 -0.09380,51.51800 -0.09600,51.51850 -0.09620,51.51680 -0.09684,51.51709 -0.09960,51.51680 -0.10120,51.51700 -0.10195,51.51624 -0.10252,51.51407 -0.10250,51.51120 -0.09299,51.51106 -0.08646,51.50954 -0.08381,51.50935 -0.07850,51.50880
+g|9|50|410|?|-||poly:-0.08872,51.50677 -0.08853,51.50676 -0.08833,51.50666 -0.08728,51.50574 -0.08712,51.50550 -0.08716,51.50517 -0.08788,51.50375 -0.08806,51.50355 -0.08827,51.50348 -0.09182,51.50327 -0.09395,51.50306 -0.09416,51.50311 -0.09435,51.50329 -0.09440,51.50360 -0.09406,51.50566 -0.09399,51.50584 -0.09384,51.50599 -0.09366,51.50605
+g|9|670|886|~|-||poly:-0.12661,51.50766 -0.12700,51.50764 -0.12721,51.50771 -0.12739,51.50784 -0.12758,51.50809 -0.12793,51.50893 -0.12790,51.50931 -0.12706,51.51181 -0.12685,51.51206 -0.12214,51.51575 -0.12191,51.51583 -0.12159,51.51581 -0.11866,51.51474 -0.11540,51.51319 -0.11520,51.51305 -0.11501,51.51281 -0.11494,51.51243 -0.11505,51.51207 -0.11589,51.51095 -0.11618,51.51075
+g|9|886|1200|~|-||poly:-0.07570,51.50780 -0.07620,51.50980 -0.07650,51.51120 -0.07674,51.51352 -0.07822,51.51451 -0.08164,51.51608 -0.08361,51.51635 -0.08891,51.51728 -0.08960,51.51739 -0.09380,51.51800 -0.09600,51.51850 -0.09620,51.51680 -0.09684,51.51709 -0.09960,51.51680 -0.10120,51.51700 -0.10195,51.51624 -0.10252,51.51407 -0.10250,51.51120 -0.09299,51.51106 -0.08646,51.50954 -0.08381,51.50935 -0.07850,51.50880
+g|9|1000|1550|~|-||poly:-0.08860,51.50681 -0.08060,51.50466 -0.08034,51.50449 -0.08016,51.50424 -0.08009,51.50394 -0.08014,51.50364 -0.08025,51.50343 -0.08042,51.50327 -0.08063,51.50316 -0.08086,51.50312 -0.08680,51.50349 -0.08703,51.50347 -0.09235,51.50102 -0.09259,51.50095 -0.09282,51.50095 -0.09304,51.50101 -0.09323,51.50113 -0.09501,51.50301 -0.09770,51.50603 -0.09784,51.50624 -0.09791,51.50655 -0.09786,51.50685 -0.09770,51.50712 -0.09744,51.50730 -0.09714,51.50737
+g|9|1200|1550|~|-||poly:-0.10252,51.51120 -0.11353,51.51090 -0.11384,51.51100 -0.11402,51.51111 -0.11424,51.51135 -0.11439,51.51164 -0.11444,51.51185 -0.11442,51.51218 -0.11432,51.51249 -0.11413,51.51275 -0.11387,51.51295 -0.11241,51.51341 -0.11212,51.51355 -0.11196,51.51368 -0.11177,51.51393 -0.11164,51.51433 -0.11165,51.51465 -0.11174,51.51495 -0.11272,51.51656 -0.11286,51.51688 -0.11290,51.51710 -0.11287,51.51742 -0.11275,51.51772 -0.11262,51.51790 -0.11237,51.51810 -0.11207,51.51823 -0.11132,51.51829 -0.11103,51.51837 -0.10332,51.52179 -0.10308,51.52187 -0.10276,51.52189 -0.10234,51.52177 -0.10201,51.52150 -0.10183,51.52122 -0.10170,51.52060 -0.10156,51.52032 -0.10135,51.52008 -0.10098,51.51988 -0.10057,51.51983 -0.09761,51.52005 -0.09724,51.52002 -0.09301,51.51852 -0.08902,51.51734 -0.08858,51.51739 -0.08173,51.51959 -0.08138,51.51965 -0.08095,51.51957 -0.08076,51.51947 -0.08051,51.51924 -0.08035,51.51896 -0.08029,51.51875 -0.08028,51.51842 -0.08032,51.51821 -0.08064,51.51760 -0.08074,51.51718 -0.08067,51.51676 -0.08045,51.51640 -0.08010,51.51615 -0.07558,51.51406 -0.07531,51.51389 -0.07162,51.50945 -0.07140,51.50906 -0.07135,51.50864 -0.07142,51.50833 -0.07165,51.50798 -0.07189,51.50778 -0.07219,51.50766 -0.07253,51.50763 -0.07565,51.50780 -0.07850,51.50879 -0.08379,51.50935 -0.08646,51.50954 -0.09311,51.51106
+g|9|1050|1550|~|-||poly:-0.12416,51.50170 -0.12405,51.50149 -0.12403,51.50125 -0.12444,51.49794 -0.12449,51.49778 -0.12461,51.49761 -0.12478,51.49749 -0.12494,51.49745 -0.12870,51.49699 -0.12894,51.49701 -0.12918,51.49715 -0.12933,51.49746 -0.12964,51.49936 -0.12810,51.50373 -0.12794,51.50397 -0.12773,51.50409 -0.12681,51.50439 -0.12659,51.50440 -0.12638,51.50432
+g|9|1550|1660|~|-||poly:-0.12741,51.50723 -0.12728,51.50762 -0.12708,51.51125 -0.12705,51.51148 -0.12694,51.51177 -0.12675,51.51201 -0.12647,51.51220 -0.12306,51.51400 -0.12279,51.51419 -0.12260,51.51446 -0.12249,51.51478 -0.12248,51.51511 -0.12257,51.51562 -0.12247,51.51605 -0.12222,51.51641 -0.12185,51.51663 -0.11138,51.51827 -0.11101,51.51844 -0.10568,51.52223 -0.10537,51.52239 -0.09822,51.52328 -0.09428,51.52452 -0.09386,51.52449 -0.09355,51.52435 -0.08786,51.52084 -0.08756,51.52075 -0.08713,51.52076 -0.08683,51.52088 -0.08071,51.52441 -0.08018,51.52484 -0.07988,51.52496 -0.07967,51.52499 -0.07935,51.52495 -0.07897,51.52477 -0.07874,51.52454 -0.07856,51.52416 -0.07854,51.52371 -0.07892,51.52091 -0.07888,51.52069 -0.07876,51.52040 -0.07847,51.52008 -0.07207,51.51541 -0.06005,51.50952 -0.05554,51.50782 -0.05536,51.50771 -0.05513,51.50747 -0.05499,51.50718 -0.05493,51.50685 -0.05498,51.50653 -0.05518,51.50614 -0.05551,51.50587 -0.05585,51.50575 -0.06991,51.50302 -0.07731,51.50237 -0.07759,51.50224 -0.07783,51.50204 -0.08106,51.49842 -0.08144,51.49819 -0.08188,51.49813 -0.09303,51.50128 -0.09331,51.50149 -0.09701,51.50501 -0.09738,51.50524 -0.10329,51.50622 -0.10363,51.50633 -0.10389,51.50652 -0.10404,51.50668 -0.10414,51.50687 -0.10423,51.50719 -0.10419,51.50762 -0.10396,51.50825 -0.10395,51.50847 -0.10402,51.50879 -0.10418,51.50908 -0.10434,51.50924 -0.10472,51.50945 -0.10505,51.50950 -0.11765,51.50949 -0.11806,51.50937 -0.11832,51.50918 -0.12244,51.50503 -0.12258,51.50471 -0.12430,51.49825 -0.12439,51.49802 -0.12457,51.49775 -0.12483,51.49755 -0.12513,51.49743 -0.12843,51.49705 -0.12864,51.49709 -0.12895,51.49723 -0.12912,51.49737 -0.12931,51.49764 -0.12942,51.49798 -0.12963,51.49914 -0.12964,51.49952 -0.12898,51.50449
+g|9|1660|1740|~|-||poly:-0.13073,51.50330 -0.13058,51.50371 -0.13061,51.50415 -0.13080,51.50455 -0.13114,51.50483 -0.13939,51.50744 -0.13979,51.50766 -0.13994,51.50781 -0.14011,51.50809 -0.14018,51.50841 -0.14016,51.50873 -0.13921,51.51167 -0.13609,51.51555 -0.13592,51.51572 -0.13566,51.51589 -0.12748,51.51777 -0.11759,51.52028 -0.11263,51.52178 -0.10191,51.52241 -0.09818,51.52329 -0.08746,51.52530 -0.07900,51.52698 -0.07868,51.52697 -0.07838,51.52686 -0.07812,51.52668 -0.07793,51.52643 -0.07781,51.52610 -0.07731,51.52385 -0.07720,51.52356 -0.07448,51.52023 -0.07232,51.51591 -0.07214,51.51565 -0.07182,51.51541 -0.07152,51.51531 -0.05003,51.51151 -0.03975,51.50930 -0.03942,51.50918 -0.03916,51.50898 -0.03893,51.50862 -0.03886,51.50830 -0.03888,51.50797 -0.03900,51.50767 -0.03921,51.50742 -0.03947,51.50723 -0.05100,51.50300 -0.05576,51.50014 -0.05606,51.50001 -0.07037,51.49872 -0.08138,51.49799 -0.09309,51.50129 -0.10398,51.50698 -0.10436,51.50728 -0.10478,51.50805 -0.10492,51.50822 -0.10509,51.50837 -0.10540,51.50851 -0.11771,51.50946 -0.11811,51.50933 -0.11836,51.50914 -0.12228,51.50522 -0.12246,51.50498 -0.12257,51.50470 -0.12479,51.49588 -0.12494,51.49559 -0.12517,51.49536 -0.12546,51.49521 -0.12578,51.49515 -0.12931,51.49574 -0.13286,51.49736 -0.13316,51.49755 -0.13337,51.49780 -0.13349,51.49810 -0.13353,51.49832 -0.13352,51.49854 -0.13342,51.49885
+g|9|1740|1800|~|-||poly:-0.14841,51.51455 -0.14808,51.51464 -0.14781,51.51483 -0.14623,51.51659 -0.14605,51.51675 -0.14577,51.51690 -0.13418,51.52002 -0.13393,51.52006 -0.13359,51.52003 -0.12795,51.51794 -0.12765,51.51788 -0.12734,51.51789 -0.12706,51.51800 -0.11878,51.52232 -0.11834,51.52235 -0.11288,51.52182 -0.11258,51.52183 -0.10021,51.52639 -0.09990,51.52641 -0.08750,51.52531 -0.07838,51.52711 -0.07805,51.52714 -0.07773,51.52706 -0.07165,51.52480 -0.05646,51.52003 -0.04000,51.51350 -0.02420,51.51042 -0.02382,51.51022 -0.02360,51.50998 -0.02346,51.50969 -0.02341,51.50937 -0.02346,51.50905 -0.02354,51.50885 -0.02383,51.50850 -0.03274,51.50121 -0.03302,51.50104 -0.03333,51.50096 -0.04810,51.49900 -0.07030,51.49872 -0.09264,51.50099 -0.09309,51.50089 -0.09650,51.49932 -0.09694,51.49927 -0.09726,51.49934 -0.09748,51.49945 -0.10407,51.50371 -0.10437,51.50384 -0.10470,51.50388 -0.10503,51.50382 -0.10532,51.50367 -0.11156,51.49908 -0.11187,51.49891 -0.11230,51.49885 -0.11262,51.49892 -0.11284,51.49903 -0.12116,51.50417 -0.12156,51.50432 -0.12187,51.50433 -0.12218,51.50425 -0.12245,51.50408 -0.12266,51.50385 -0.12279,51.50357 -0.12474,51.49435 -0.12490,51.49408 -0.12514,51.49387 -0.12542,51.49373 -0.12584,51.49369 -0.12615,51.49376 -0.12636,51.49387 -0.12932,51.49572 -0.13415,51.49708 -0.13438,51.49717 -0.13465,51.49736 -0.13484,51.49762 -0.13496,51.49792 -0.13498,51.49825 -0.13490,51.49856 -0.13260,51.50211 -0.13249,51.50241 -0.13247,51.50262 -0.13251,51.50293 -0.13259,51.50313 -0.13278,51.50339 -0.13303,51.50358 -0.14009,51.50756 -0.14053,51.50765 -0.14097,51.50756 -0.15002,51.50361 -0.15053,51.50357 -0.15083,51.50366 -0.15109,51.50384 -0.15714,51.51175 -0.15734,51.51217 -0.15738,51.51249 -0.15735,51.51271 -0.15722,51.51301 -0.15701,51.51326 -0.15673,51.51344 -0.15653,51.51351
+g|9|1800|1870|~|-||poly:-0.16879,51.48730 -0.16874,51.48767 -0.16889,51.49309 -0.16877,51.49352 -0.16858,51.49379 -0.15868,51.50199 -0.15819,51.50218 -0.15255,51.50305 -0.15219,51.50327 -0.15193,51.50361 -0.15183,51.50403 -0.15190,51.50446 -0.15212,51.50483 -0.15952,51.51284 -0.15988,51.51310 -0.16021,51.51318 -0.16044,51.51319 -0.17544,51.51168 -0.17579,51.51170 -0.17609,51.51180 -0.17637,51.51201 -0.18067,51.51625 -0.18083,51.51665 -0.18083,51.51708 -0.18067,51.51748 -0.18036,51.51779 -0.17994,51.51796 -0.17009,51.51983 -0.15733,51.52203 -0.14385,51.52406 -0.14348,51.52427 -0.14323,51.52462 -0.13880,51.53385 -0.13858,51.53410 -0.13819,51.53432 -0.13786,51.53437 -0.13761,51.53434 -0.12110,51.53101 -0.12072,51.53100 -0.10598,51.53317 -0.10570,51.53331 -0.09582,51.54030 -0.09560,51.54043 -0.09524,51.54052 -0.07663,51.54233 -0.07619,51.54229 -0.05713,51.53254 -0.05139,51.52800 -0.05112,51.52784 -0.03550,51.52491 -0.03507,51.52474 -0.03482,51.52452 -0.03469,51.52431 -0.02844,51.51244 -0.02818,51.51211 -0.02791,51.51195 -0.02761,51.51186 -0.02740,51.51186 -0.01007,51.51297 -0.00971,51.51285 -0.00358,51.50978 -0.00327,51.50949 -0.00312,51.50921 -0.00307,51.50900 -0.00309,51.50858 -0.00317,51.50838 -0.00334,51.50811 -0.00368,51.50786 -0.00412,51.50775 -0.03283,51.50599 -0.03328,51.50576 -0.03925,51.50063 -0.03948,51.50027 -0.03956,51.49996 -0.03951,51.49954 -0.03937,51.49925 -0.02994,51.48789 -0.02811,51.48465 -0.02798,51.48432 -0.02797,51.48390 -0.02808,51.48359 -0.02819,51.48341 -0.02851,51.48313 -0.02892,51.48299 -0.02924,51.48300 -0.02957,51.48311 -0.06011,51.49833 -0.06051,51.49845 -0.06083,51.49843 -0.06121,51.49826 -0.07641,51.48805 -0.09276,51.48470 -0.09316,51.48453 -0.09340,51.48431 -0.09352,51.48413 -0.09360,51.48393 -0.09364,51.48361 -0.09280,51.47583 -0.09287,51.47552 -0.09309,51.47517 -0.09344,51.47492 -0.09374,51.47483 -0.09406,51.47483 -0.09438,51.47493 -0.11127,51.48284 -0.11161,51.48294 -0.12621,51.48458 -0.14500,51.48600 -0.16855,51.48367 -0.16887,51.48375 -0.16922,51.48399 -0.16946,51.48435 -0.16954,51.48467 -0.16948,51.48512
+g|9|1870|1940||-||built:london_1893,45
+g|9|1940|||-||built:london_today,30
+# Rivers and docks
+h|0||||-||water:River Thames!Lock
+h|0||||Thames|Themse|l:-0.12050,51.50750
+h|0||||Thames|Themse|l:-0.04000,51.50600
+h|3|50|300|?|-||poly:-0.10250,51.51120 -0.09850,51.51140 -0.09299,51.51106 -0.08982,51.51016 -0.08646,51.50954 -0.08381,51.50935 -0.07850,51.50880 -0.07850,51.50750 -0.09000,51.50880 -0.10250,51.51000
+h|2||1737|~|Fleet|Fleet|line:-0.12350,51.53100 -0.11570,51.52974 -0.11152,51.52340 -0.10670,51.52160 -0.10532,51.51854 -0.10445,51.51528 -0.10419,51.51254 -0.10430,51.51080
+h|2||1450|~|Walbrook|Walbrook|line:-0.08700,51.51950 -0.08761,51.51707 -0.08735,51.51473 -0.08981,51.51335 -0.09073,51.51170 -0.09129,51.51045 -0.09100,51.51040
+h|1|1805|1969|~|London Docks|London Docks|poly:-0.06800,51.50800 -0.06150,51.50770 -0.06150,51.50550 -0.06800,51.50520
+h|2|1828|1969|~|-||poly:-0.05850,51.50750 -0.05450,51.50770 -0.05450,51.50600 -0.05850,51.50580
+h|1|1828|||St Katharine Docks||basin:West Dock+basin:East Dock@-0.0698,51.5073+basin:Central Basin
+h|1|1802|||West India Docks||basin:North Dock
+h|2|1802|||South Dock||basin:South Dock
+h|1|1868|||Millwall Docks||basin:Millwall Outer Dock
+h|3|1868|||-||basin:Millwall Inner Dock
+h|1|1806|||East India Docks||basin:East India Dock Basin
+h|1|1807|||Greenland Dock||basin:Greenland Dock
+h|2|1831|||Shadwell Basin||basin:Shadwell Basin
+h|2|1820|||Regent’s Canal Dock (Limehouse Basin)||basin:Limehouse Basin
+h|3|1802|||-||basin:Blackwall Basin
+h|2|1820|||Regent’s Canal||basin:Regents Canal
+# Walls and forts
+w|0|200|1760||London Wall|Londoner Stadtmauer|line:-0.07570,51.50780 -0.07620,51.50980 -0.07650,51.51120 -0.07674,51.51352 -0.07822,51.51451 -0.08164,51.51608 -0.08361,51.51635 -0.08891,51.51728 -0.08960,51.51739 -0.09380,51.51800 -0.09600,51.51850 -0.09620,51.51680 -0.09684,51.51709 -0.09960,51.51680 -0.10120,51.51700 -0.10195,51.51624 -0.10252,51.51407
+w|2|1280|1760|~|-||line:-0.10252,51.51407 -0.10416,51.51371 -0.10400,51.51120
+w|1|270|1100|~|Riverside wall|Ufermauer|line:-0.10250,51.51160 -0.09299,51.51106 -0.08646,51.50954 -0.08381,51.50935 -0.07700,51.50830
+f|1|120|410|~|Roman fort|Römisches Kastell|poly:-0.09600,51.51850 -0.09350,51.51820 -0.09300,51.51620 -0.09580,51.51640
+x|1|200|1761||Aldgate||l:-0.07674,51.51352
+x|1|200|1760||Bishopsgate||l:-0.08164,51.51608
+x|1|1415|1762||Moorgate||l:-0.08891,51.51728
+x|1|120|1760||Cripplegate||l:-0.09380,51.51800
+x|1|300|1761||Aldersgate||l:-0.09684,51.51709
+x|1|200|1777||Newgate||l:-0.10195,51.51624
+x|1|200|1760||Ludgate||l:-0.10252,51.51407
+x|2|1300|1789|~|Temple Bar||rect:-0.11207,51.51383,12,20,90
+w|1|1642|1647|~|Lines of Communication (Civil War)|Befestigung im Bürgerkrieg|line:-0.05600,51.50450 -0.06100,51.51760 -0.07805,51.52718 -0.08745,51.52530 -0.10350,51.52586 -0.11591,51.52437 -0.12550,51.52050 -0.13583,51.51587 -0.14197,51.50710 -0.15150,51.50300 -0.14000,51.49600 -0.12700,51.49050 -0.12250,51.48700 -0.10800,51.49600 -0.09984,51.49559 -0.08502,51.49432 -0.07039,51.49872 -0.05800,51.50250
+f|0|1078|||Tower of London|Tower von London|osm:White Tower
+f|9|1280||~|-||poly:-0.07850,51.50780 -0.07780,51.50930 -0.07570,51.50950 -0.07420,51.50850 -0.07480,51.50730
+f|1|1213|1666|~|Baynard’s Castle||rect:-0.09970,51.51120,90,45,95
+# Londinium
+x|0|100|300|~|Forum and Basilica|Forum und Basilika|court:-0.08385,51.51279,160,160,172,35
+s|0|70|410||Amphitheatre|Amphitheater|oval:-0.09190,51.51555,100,85,80,62,46
+t|1|240|380|~|Temple of Mithras|Mithrastempel|temple:-0.09044,51.51233,18,8,85
+m|1|80|200|~|Huggin Hill Baths|Thermen am Huggin Hill|rect:-0.09553,51.51135,70,35,85
+b|1|80|300|?|Governor’s Palace|Statthalterpalast|rect:-0.0903,51.5113,120,90,85
+n|2|50|410||Eastern cemetery|Östliches Gräberfeld|l:-0.07299,51.51146
+n|2|50|410||Western cemetery|Westliches Gräberfeld|l:-0.09947,51.51892
+r|0|50|1000|~|Roman bridge|Römische Brücke|line:-0.08680,51.50940 -0.08800,51.50620
+r|1|50|600|~|Ermine Street|Ermine Street|road:Bishopsgate
+r|1|50|600|~|-||road:Shoreditch High Street
+r|1|50|600|~|-||road:Kingsland Road
+r|1|50|600|~|Watling Street|Watling Street|road:Newgate Street
+r|1|50|600|~|-||road:Holborn Viaduct
+r|1|50|600|~|-||road:High Holborn
+r|1|50|600|~|Road to Silchester|Straße nach Silchester|road:Oxford Street
+r|1|50|600|~|Stane Street|Stane Street|road:Borough High Street
+r|1|50|600|~|-||road:Cannon Street
+r|1|50|600|~|-||road:Fenchurch Street
+r|1|50|600|~|-||road:Fleet Street
+r|1|50|600|~|-||road:Gracechurch Street
+r|1|50|600|~|-||road:Cheapside
+r|1|50|600|~|-||road:Lombard Street
+r|1|50|600|~|-||road:Aldgate High Street
+r|1|50|600|~|Road to Colchester|Straße nach Colchester|road:Mile End Road
+r|1|50|600|~|-||road:Whitechapel High Street
+r|1|50|600|~|-||road:Whitechapel Road
+# Streets
+r|3|900||~|-||net:-0.07570,51.50780 -0.07620,51.50980 -0.07650,51.51120 -0.07674,51.51352 -0.07822,51.51451 -0.08164,51.51608 -0.08361,51.51635 -0.08891,51.51728 -0.08960,51.51739 -0.09380,51.51800 -0.09600,51.51850 -0.09620,51.51680 -0.09684,51.51709 -0.09960,51.51680 -0.10120,51.51700 -0.10195,51.51624 -0.10252,51.51407 -0.10250,51.51120 -0.09299,51.51106 -0.08646,51.50954 -0.08381,51.50935 -0.07850,51.50880!London Wall;Queen Victoria Street;Moorgate;King William Street;Byward Street;Wood Street Car Park
+r|0|886|||Cheapside||road:Cheapside
+r|0|886|||Bishopsgate||road:Bishopsgate
+r|0|886|||Cornhill||road:Cornhill
+r|0|886|||Fleet Street||road:Fleet Street
+r|0|886|||Strand||road:Strand
+r|0|886|||Borough High Street||road:Borough High Street
+r|0|886|||Thames Street||road:Thames Street
+r|1|886|||Leadenhall Street||road:Leadenhall Street
+r|1|886|||Fenchurch Street||road:Fenchurch Street
+r|1|886|||Lombard Street||road:Lombard Street
+r|1|886|||Poultry||road:Poultry
+r|1|886|||Cannon Street||road:Cannon Street
+r|1|886|||Eastcheap||road:Eastcheap
+r|1|886|||Newgate Street||road:Newgate Street
+r|1|886|||Ludgate Hill||road:Ludgate Hill
+r|1|886|||Aldersgate Street||road:Aldersgate Street
+r|1|886|||Threadneedle Street||road:Threadneedle Street
+r|1|886|||Upper Thames Street||road:Upper Thames Street
+r|1|886|||Lower Thames Street||road:Lower Thames Street
+r|1|886|||Gracechurch Street||road:Gracechurch Street
+r|1|886|||Aldgate High Street||road:Aldgate High Street
+r|1|886|||High Holborn||road:High Holborn
+r|1|886|||Whitehall||road:Whitehall
+r|1|886|||Shoreditch High Street||road:Shoreditch High Street
+r|1|886|||Bermondsey Street||road:Bermondsey Street
+r|1|886|||Tooley Street||road:Tooley Street
+r|1|886|||Chancery Lane||road:Chancery Lane
+r|1|886|||Saint John Street||road:St. John Street
+r|2|886|||Milk Street||road:Milk Street
+r|2|886|||Bread Street||road:Bread Street
+r|2|886|||Wood Street||road:Wood Street
+r|2|886|||Lime Street||road:Lime Street
+r|2|886|||Mark Lane||road:Mark Lane
+r|2|886|||Old Jewry||road:Old Jewry
+r|2|886|||Coleman Street||road:Coleman Street
+r|2|886|||Old Broad Street||road:Old Broad Street
+r|2|886|||Carter Lane||road:Carter Lane
+r|2|886|||Bow Lane||road:Bow Lane
+r|2|886|||Watling Street||road:Watling Street
+r|2|886|||Fetter Lane||road:Fetter Lane
+r|2|886|||Fish Street Hill||road:Fish Street Hill
+r|2|886|||Pudding Lane||road:Pudding Lane
+r|2|886|||Houndsditch||road:Houndsditch
+r|2|886|||Whitechapel High Street||road:Whitechapel High Street
+r|2|886|||Long Lane||road:Long Lane
+r|2|886|||Bankside||road:Bankside
+r|1|1610|||Long Acre||road:Long Acre
+r|1|1610|||Drury Lane||road:Drury Lane
+r|1|1610|||Piccadilly||road:Piccadilly
+r|1|1610|||Pall Mall||road:Pall Mall
+r|1|1610|||Haymarket||road:Haymarket
+r|1|1610|||Oxford Street||road:Oxford Street
+r|1|1610|||Bond Street||road:Bond Street
+r|1|1610|||Brick Lane||road:Brick Lane
+r|1|1610|||Old Street||road:Old Street
+r|1|1610|||Whitechapel Road||road:Whitechapel Road
+r|1|1610|||Commercial Street||road:Commercial Street
+r|2|1680|||Old Bond Street||road:Old Bond Street
+r|2|1680|||New Bond Street||road:New Bond Street
+r|2|1680|||Berwick Street||road:Berwick Street
+r|2|1680|||Dean Street||road:Dean Street
+r|2|1680|||Wardour Street||road:Wardour Street
+r|2|1680|||Gerrard Street||road:Gerrard Street
+r|2|1680|||Great Russell Street||road:Great Russell Street
+r|2|1680|||Great Ormond Street||road:Great Ormond Street
+r|2|1680|||Harley Street||road:Harley Street
+r|2|1680|||Wigmore Street||road:Wigmore Street
+r|2|1680|||Brook Street||road:Brook Street
+r|2|1680|||Mount Street||road:Mount Street
+r|2|1680|||Park Lane||road:Park Lane
+r|2|1680|||Bow Street||road:Bow Street
+r|2|1680|||Saint James's Street||road:St. James's Street
+r|2|1680|||Jermyn Street||road:Jermyn Street
+r|1|1757|||New Road (Euston Road)||road:Euston Road
+r|1|1757|||Marylebone Road||road:Marylebone Road
+r|1|1757|||Pentonville Road||road:Pentonville Road
+r|1|1757|||City Road||road:City Road
+r|1|1800|||Regent Street||road:Regent Street
+r|1|1800|||Commercial Road||road:Commercial Road
+r|1|1800|||Blackfriars Road||road:Blackfriars Road
+r|1|1800|||Waterloo Road||road:Waterloo Road
+r|1|1800|||Baker Street||road:Baker Street
+r|1|1800|||Gower Street||road:Gower Street
+r|1|1800|||Edgware Road||road:Edgware Road
+r|1|1800|||King's Road||road:King's Road
+r|1|1800|||Knightsbridge||road:Knightsbridge
+r|1|1800|||Brompton Road||road:Brompton Road
+r|1|1800|||Old Kent Road||road:Old Kent Road
+r|1|1800|||Kennington Road||road:Kennington Road
+r|1|1800|||Bayswater Road||road:Bayswater Road
+r|1|1800|||Mile End Road||road:Mile End Road
+r|1|1800|||Kingsland Road||road:Kingsland Road
+r|1|1800|||Hackney Road||road:Hackney Road
+r|1|1800|||Tottenham Court Road||road:Tottenham Court Road
+r|1|1845|||New Oxford Street||road:New Oxford Street
+r|1|1845|||Victoria Street||road:Victoria Street
+r|1|1845|||Farringdon Road||road:Farringdon Road
+r|1|1845|||Clerkenwell Road||road:Clerkenwell Road
+r|1|1845|||Queen Victoria Street||road:Queen Victoria Street
+r|1|1845|||Victoria Embankment||road:Victoria Embankment
+r|1|1845|||Shaftesbury Avenue||road:Shaftesbury Avenue
+r|1|1845|||Charing Cross Road||road:Charing Cross Road
+r|1|1845|||Northumberland Avenue||road:Northumberland Avenue
+r|1|1845|||Holborn Viaduct||road:Holborn Viaduct
+r|1|1845|||Great Eastern Street||road:Great Eastern Street
+r|1|1845|||Cromwell Road||road:Cromwell Road
+r|1|1845|||Exhibition Road||road:Exhibition Road
+r|1|1845|||Southwark Street||road:Southwark Street
+r|1|1905|||Kingsway||road:Kingsway
+r|1|1905|||Aldwych||road:Aldwych
+r|1|1905|||The Mall||road:The Mall
+r|3|1870|||-||net:main
+r|0|1209|1831|~|Old London Bridge|Alte London Bridge|line:-0.08660,51.50930 -0.08770,51.50620
+r|1|1831|||London Bridge||road:London Bridge
+r|1|1750|||Westminster Bridge||road:Westminster Bridge
+r|1|1769|||Blackfriars Bridge||road:Blackfriars Bridge
+r|1|1816|||Vauxhall Bridge||road:Vauxhall Bridge
+r|1|1817|||Waterloo Bridge||road:Waterloo Bridge
+r|1|1819|||Southwark Bridge||road:Southwark Bridge
+r|1|1771|||Battersea Bridge||road:Battersea Bridge
+r|1|1858|||Chelsea Bridge||road:Chelsea Bridge
+r|1|1862|||Lambeth Bridge||road:Lambeth Bridge
+r|1|1873|||Albert Bridge||road:Albert Bridge
+r|1|1894|||Tower Bridge||road:Tower Bridge
+r|1|2000|||Millennium Bridge||road:Millennium Bridge
+e|3|1870|||-||net:rail
+# Destroyed quarters
+v|0|1666|1672|~|Burnt in the Great Fire, 2–6 September 1666|Verbrannt im Großen Feuer, 2.–6. September 1666|poly:-0.11061,51.51392 -0.10990,51.51412 -0.10962,51.51431 -0.10937,51.51468 -0.10928,51.51500 -0.10910,51.51667 -0.10898,51.51698 -0.10870,51.51732 -0.10841,51.51748 -0.10819,51.51753 -0.10783,51.51753 -0.10489,51.51709 -0.10138,51.51722 -0.09701,51.51709 -0.09587,51.51687 -0.09553,51.51694 -0.09411,51.51765 -0.09369,51.51777 -0.08988,51.51742 -0.08966,51.51738 -0.08936,51.51724 -0.08555,51.51486 -0.08387,51.51442 -0.08194,51.51362 -0.08167,51.51346 -0.08037,51.51199 -0.07971,51.51045 -0.07966,51.51002 -0.07979,51.50961 -0.08006,51.50927 -0.08043,51.50907 -0.08075,51.50902 -0.08657,51.50957 -0.09304,51.51105 -0.10246,51.51080 -0.11022,51.51099 -0.11062,51.51112 -0.11080,51.51124 -0.11101,51.51148 -0.11117,51.51190 -0.11134,51.51289 -0.11125,51.51333 -0.11099,51.51369
+v|0|1940|1958|~|Destroyed in the Blitz, 1940–41|Zerstört im Blitz, 1940–41|poly:-0.09701,51.51466 -0.09719,51.51475 -0.09736,51.51493 -0.09746,51.51530 -0.09736,51.51962 -0.09725,51.51991 -0.09702,51.52011 -0.09307,51.52091 -0.08848,51.51951 -0.08825,51.51939 -0.08809,51.51920 -0.08802,51.51890 -0.08808,51.51861 -0.08877,51.51750 -0.08902,51.51726 -0.09416,51.51566 -0.09442,51.51538 -0.09467,51.51462 -0.09484,51.51444 -0.09501,51.51435 -0.09534,51.51433
+v|2|1940|1958|~|-||poly:-0.09653,51.51287 -0.09639,51.51287 -0.09299,51.51202 -0.09290,51.51194 -0.09286,51.51181 -0.09297,51.51122 -0.09308,51.51112 -0.09322,51.51110 -0.09808,51.51190 -0.09826,51.51204 -0.09827,51.51222 -0.09814,51.51235
+# Churches, palaces and public buildings
+t|0|1065|||-|Westminster Abbey|osm:Westminster Abbey
+b|0|1097|||Westminster Hall||osm:Westminster Hall
+b|0|1840|||Houses of Parliament||osm:Palace of Westminster
+t|0|1697|||St Paul’s Cathedral|St Paul’s Cathedral|osm:St Paul's Cathedral
+t|1|1123|||St Bartholomew the Great||osm:St Bartholomew-The Great
+t|1|1185|||Temple Church||osm:Temple Church
+t|0|1212|||St Mary Overie (Southwark Cathedral)||osm:Southwark Cathedral
+x|1|1411|||Guildhall||osm:Guildhall
+b|1|1200|||Lambeth Palace||osm:Lambeth Palace
+b|1|1622|||Banqueting House||osm:Banqueting House
+b|1|1776|||Somerset House||osm:Somerset House
+b|0|1703|||Buckingham House (Palace)||osm:Buckingham Palace
+b|1|1689|||Kensington Palace||osm:Kensington Palace
+x|1|1694|||-|Bank von England|osm:Bank of England
+x|1|1571|||-|Börse (Royal Exchange)|osm:Royal Exchange@-0.08717,51.51363
+b|1|1752|||Mansion House||osm:Mansion House
+x|1|1758|||Horse Guards||osm:Horse Guards
+x|1|1817|||-|Zollhaus|osm:Custom House@-0.08242,51.50881
+x|0|1753|||British Museum||osm:British Museum
+t|1|1633|||St Paul’s, Covent Garden||osm:St Paul's Church@-0.12370,51.51155
+x|1|1868|||Smithfield Market||osm:Smithfield Market
+x|2|1881|||Leadenhall Market||osm:Leadenhall Market
+x|1|1871|||Royal Albert Hall||osm:Royal Albert Hall
+x|1|1881|||Natural History Museum||osm:Natural History Museum
+x|1|1909|||Victoria and Albert Museum||osm:Victoria and Albert Museum
+x|1|1897|||Tate Britain||osm:Tate Britain
+x|2|1907|||Old Bailey||osm:Central Criminal Court
+x|1|1922|||County Hall||osm:County Hall
+x|1|1933|||-|Kraftwerk Battersea|osm:Battersea Power Station
+x|1|1951|||Royal Festival Hall||osm:Royal Festival Hall
+x|1|1952|||Bankside Power Station (Tate Modern)||osm:Tate Modern
+f|0|1894|||Tower Bridge||osm:Tower Bridge North Tower
+f|9|1894|||-||osm:Tower Bridge South Tower
+x|2|1912|||Admiralty Arch||osm:Admiralty Arch
+x|1|2004|||30 St Mary Axe||osm:30 St Mary Axe
+x|0|2012|||The Shard||osm:The Shard
+s|1|1997|||Shakespeare’s Globe||osm:Shakespeare's Globe
+b|1|1635|||Queen’s House, Greenwich||osm:Queen's House@-0.00375,51.48119
+x|1|1837|||Euston Station||osm:Euston Railway Station
+x|1|1852|||King’s Cross||osm:London King's Cross Railway Station
+x|1|1868|||St Pancras||osm:St Pancras International Station
+x|1|1854|||Paddington||osm:London Paddington Railway Station
+x|1|1848|||Waterloo Station||osm:London Waterloo Station
+x|1|1860|||Victoria Station||osm:Victoria Station
+x|2|1864|||Charing Cross Station||osm:Charing Cross Railway Station
+o|0|1637|||Hyde Park||osm:Hyde Park
+o|1|1728|||Kensington Gardens||osm:Kensington Gardens
+o|1|1532|||St James’s Park||osm:St. James's Park
+o|1|1820|||Regent’s Park||osm:The Regent's Park
+o|1|1845|||Victoria Park||osm:Victoria Park
+o|2|1660|||Green Park||osm:The Green Park
+o|1|1858|||Battersea Park||osm:Battersea Park
+o|1|1433|||Greenwich Park||osm:Greenwich Park
+t|0|1087|1666|~|Old St Paul’s|Alte St Paul’s Cathedral|rect:-0.09845,51.51385,178,32,83+rect:-0.09820,51.51388,88,30,173
+b|0|1050|1834|~|Palace of Westminster||rect:-0.12480,51.49880,190,70,10
+b|0|1530|1698|~|Whitehall Palace|Palast von Whitehall|rect:-0.12460,51.50400,330,150,8
+b|1|1245|1381|~|Savoy Palace|Savoy-Palast|rect:-0.12030,51.51020,120,90,65
+t|2|1276|1538|~|Blackfriars|Dominikaner (Blackfriars)|rect:-0.10291,51.51230,110,60,85
+t|2|1225|1538|~|Greyfriars|Franziskaner (Greyfriars)|rect:-0.09831,51.51552,92,27,85
+t|2|1108|1532|~|Holy Trinity Priory|Dreifaltigkeitspriorat|rect:-0.07713,51.51383,90,30,85
+t|2|1197|1539|~|St Mary Spital||rect:-0.07772,51.52064,80,25,85
+t|2|1089|1539|~|Bermondsey Abbey|Abtei Bermondsey|rect:-0.08120,51.49830,95,30,85
+t|2|1371|1537|~|Charterhouse|Kartause (Charterhouse)|rect:-0.09970,51.52070,90,80,10
+s|1|1576|1598|~|The Theatre|The Theatre|circle:-0.07992,51.52448,22,14
+s|1|1577|1624|~|Curtain Theatre|Curtain Theatre|rect:-0.08007,51.52318,30,22,85
+s|0|1599|1644|~|Globe Theatre|Globe Theatre|circle:-0.09450,51.50675,30,18
+s|1|1587|1605|~|Rose Theatre|Rose Theatre|circle:-0.09570,51.50710,22,14
+f|1|1188|1902|~|Newgate Prison|Newgate-Gefängnis|rect:-0.10158,51.51593,85,45,170
+f|2|1197|1846|~|Fleet Prison|Fleet-Gefängnis|rect:-0.10402,51.51510,60,35,175
+f|2|1811|1842|~|Marshalsea|Marshalsea-Gefängnis|rect:-0.09231,51.50175,60,25,60
+f|2|1816|1890|~|Millbank Prison|Millbank-Gefängnis|rect:-0.12770,51.49120,260,260,30
+x|2|1676|1815|~|Bethlem Hospital (Bedlam)|Bethlem-Hospital (Bedlam)|rect:-0.08717,51.51764,165,15,85
+x|0|1851|1852|~|Crystal Palace (Great Exhibition)|Kristallpalast (Weltausstellung)|rect:-0.16970,51.50300,124,563,0
+x|1|1196|1783|~|Tyburn gallows|Galgen von Tyburn|l:-0.15989,51.51324
+x|1|1876|1982|~|Billingsgate Market|Fischmarkt Billingsgate|rect:-0.08390,51.50900,85,60,85
+a|1|1656|||Covent Garden||l:-0.12290,51.51190
+x|1|1838||~|National Gallery||rect:-0.12830,51.50890,140,45,80
+a|1|1844|||Trafalgar Square||l:-0.12810,51.50800
+a|2|1819|||Piccadilly Circus||l:-0.13470,51.51000
+a|2|1631|||Leicester Square||l:-0.13030,51.51030
+a|1|1123|1868||Smithfield||l:-0.10132,51.51934
+x|2|1677|||Monument||l:-0.08600,51.51010
+x|2|1920|||Cenotaph|Kenotaph|l:-0.12620,51.50270
+x|1|1965|||Post Office Tower||l:-0.13890,51.52150
+x|1|1991|||Canary Wharf||l:-0.01960,51.50500
+x|1|2000|||London Eye||l:-0.11960,51.50330
+x|1|1836|||London Bridge Station||l:-0.08550,51.50500
+x|1|1874|||Liverpool Street Station||l:-0.08150,51.51850
+x|2|1982|||Barbican||l:-0.09380,51.52000
+x|2|1940|1945||Cabinet War Rooms||l:-0.12900,51.50210
+# Districts
+j|0|50|600||Londinium||l:-0.08800,51.51400
+j|1|50|410||Southwark||l:-0.09050,51.50450
+j|0|670|886||Lundenwic||l:-0.12150,51.51200
+j|1|600|886||Old Roman city, mostly empty|Alte Römerstadt, fast leer|l:-0.09000,51.51400
+j|0|886|||City of London||l:-0.09200,51.51450
+j|0|1050|||Westminster||l:-0.13000,51.49850
+j|0|1100|||Southwark||l:-0.09350,51.50350
+j|1|1550|||Clerkenwell||l:-0.10500,51.52400
+j|1|1550|||Shoreditch||l:-0.07900,51.52650
+j|1|1600|||Whitechapel||l:-0.06600,51.51650
+j|1|1680|||Spitalfields||l:-0.07400,51.51970
+j|1|1560|||Wapping||l:-0.06000,51.50500
+j|1|1630|||Holborn||l:-0.11800,51.51800
+j|1|1680|||Soho||l:-0.13300,51.51350
+j|1|1720|||Mayfair||l:-0.14750,51.51000
+j|1|1665|||St James’s||l:-0.13650,51.50700
+j|1|1740|||Marylebone||l:-0.15300,51.51900
+j|1|1700|||Bloomsbury||l:-0.12550,51.52150
+j|1|1600|||Lambeth||l:-0.11700,51.49500
+j|1|1100|||Bermondsey||l:-0.07500,51.49800
+j|1|1620|||Rotherhithe||l:-0.05000,51.50000
+j|1|1780|||Chelsea||l:-0.16500,51.48700
+j|1|1826|||Belgravia||l:-0.15300,51.49800
+j|1|1820|||Kensington||l:-0.18700,51.49900
+j|1|1820|||Paddington||l:-0.17700,51.51900
+j|1|1795|||Camden Town||l:-0.14200,51.53900
+j|1|1300|||Islington||l:-0.10300,51.53800
+j|1|1750|||Bethnal Green||l:-0.06000,51.52800
+j|1|1700|||Limehouse||l:-0.03100,51.51150
+j|1|1800|||Isle of Dogs||l:-0.01800,51.49500
+j|1|1500|||Greenwich||l:-0.00800,51.48000
