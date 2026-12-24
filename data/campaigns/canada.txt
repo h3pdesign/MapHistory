@@ -1,0 +1,105 @@
+# Journeys, trade and wars in the history of Canada. Format in scripts/campaigns.py.
+# Routes join places named in The Canadian Encyclopedia and the Dictionary of Canadian Biography. The course between them is approximate.
+# The marches of 1870 and 1885 against the Métis belong to events in chronology-natives.txt.
+title | Journeys, trade and wars | Reisen, Handel und Kriege
+side F | #2f5597 | French | Franzosen
+side B | #b3261e | British and Canadians | Briten und Kanadier
+side A | #4a7a94 | Americans | Amerikaner
+side T | #7a5a1e | Fur trade | Pelzhandel
+side S | #2e7d4f | Settlers and seekers of gold | Siedler und Goldsucher
+side C | #6b4fa3 | Canadian Pacific Railway | Canadian Pacific Railway
+
+= champlain | 1609-1616 | -76,45,12 | 1609–16 Champlain inland | 1609–16 Champlain im Landesinneren
+F a 1609 | Champlain with his allies to the lake | Champlain mit Verbündeten zum See | June–July 1609 | Juni–Juli 1609 | Quebec -71.206,46.813; Sorel -73.113,46.042; Chambly -73.29,45.45; Lake Champlain -73.35,44.6; Ticonderoga -73.39,43.85
+F j 1615-1616 | Champlain to the Wendat | Champlain zu den Wendat | from July 1615 | ab Juli 1615 | Montreal -73.554,45.505; Ottawa River -75.7,45.43; Allumette Island -77.08,45.87; Mattawa -78.7,46.32; Lake Nipissing -79.8,46.25; French River -80.9,45.95; Georgian Bay -80.6,45.3; Wendat country -79.95,44.73
+F a 1615 | Attack on the Haudenosaunee | Angriff auf die Haudenosaunee | September–October 1615 | September–Oktober 1615 | Wendat country -79.95,44.73; Lake Simcoe -79.4,44.55; Trent River -77.8,44.3; Bay of Quinte -77.2,44.1; Lake Ontario -76.4,43.85; Onondaga town -75.8,43.0
+
+= jolliet | 1673-1674 | -88,42,9 | 1673 Jolliet and Marquette | 1673 Jolliet und Marquette
+F j 1673 | Jolliet and Marquette to the Mississippi | Jolliet und Marquette zum Mississippi | May–July 1673 | Mai–Juli 1673 | St Ignace -84.72,45.868; Green Bay -88.0,44.53; Fox River -88.9,43.9; Portage -89.45,43.54; Prairie du Chien -91.15,43.0; Mouth of the Missouri -90.15,38.8; Mouth of the Ohio -89.15,37.0; Mouth of the Arkansas -91.1,33.85
+F r 1673 | Return by the Illinois River | Rückweg über den Illinois River | July–September 1673 | Juli–September 1673 | Mouth of the Arkansas -91.1,33.85; Mouth of the Illinois -90.45,38.95; Peoria -89.6,40.7; Chicago -87.65,41.88; Green Bay -87.5,44.9
+
+= hudsonbay1686 | 1686-1697 | -80,51,6 | 1686–97 War for Hudson Bay | 1686–97 Krieg um die Hudson Bay
+F a 1686 | De Troyes and Iberville to James Bay | De Troyes und Iberville zur James Bay | March–July 1686 | März–Juli 1686 | Montreal -73.554,45.505; Mattawa -78.7,46.32; Lake Timiskaming -79.5,47.3; Lake Abitibi -79.8,48.7; Moose Fort -80.594,51.256; Rupert House -78.75,51.49; Fort Albany -81.66,52.21
+F s 1697 | Iberville to York Factory | Iberville nach York Factory | July–September 1697 | Juli–September 1697 | Plaisance -53.968,47.2; - -51.8,50; - -56,58; Hudson Strait -70,61.6; Hudson Bay -82,60; York Factory -92.2,57.2
+
+= quebec1690 | 1690 | -66,45.5,12 | 1690 Phips against New France | 1690 Phips gegen Neufrankreich
+B s 1690 | Phips to Port-Royal | Phips nach Port-Royal | May 1690 | Mai 1690 | Boston -71.0,42.35; - -68,43.2; Port-Royal -65.75,44.7
+B s 1690 | Phips to Quebec | Phips nach Québec | August–October 1690 | August–Oktober 1690 | Boston -71.0,42.35; - -65.8,42.9; - -60,45; - -60.3,47.3; Gaspé -64.2,48.8; Tadoussac -69.6,48.12; Quebec -71.18,46.83
+
+= louisbourg1745 | 1745 | -64.5,44.5,14 | 1745 Louisbourg | 1745 Louisbourg
+B s 1745 | Pepperrell’s New Englanders | Pepperrells Neuengländer | March–June 1745 | März–Juni 1745 | Boston -71.0,42.35; - -66,42.9; Canso -61.0,45.3; Louisbourg -60.05,45.87
+
+= verendrye | 1690-1755 | -99,52,6 | 1690–1755 Ways into the prairies | 1690–1755 Wege in die Prärie
+T j 1690-1692 | Henry Kelsey | Henry Kelsey | 1690–1692 | 1690–1692 | York Factory -92.305,57.003; Hayes River -94.6,55.4; Lake Winnipeg -98,53.9; The Pas -101.25,53.82; Prairies south of the Saskatchewan -103.5,51.9
+F j 1731-1738 | La Vérendrye and his sons | La Vérendrye und seine Söhne | 1731–1738 | 1731–1738 | Montreal -73.554,45.505; Michilimackinac -84.73,45.78; Kaministiquia -89.253,48.394; Fort Saint-Pierre -93.4,48.61; Fort Saint-Charles -94.95,49.35; Fort Maurepas -96.4,50.5; Winnipeg -97.131,49.888; Portage la Prairie -98.29,49.97; Mandan towns -101.3,47.35
+T j 1754-1755 | Anthony Henday | Anthony Henday | June 1754 – June 1755 | Juni 1754 – Juni 1755 | York Factory -92.305,57.003; The Pas -101.25,53.82; Saskatoon -106.7,52.2; Battle River -110,52.7; Red Deer -113.8,52.27
+
+= voyageurs | 1779-1821 | -95,51,6 | 1779–1821 Canoes of the North West Company | 1779–1821 Kanus der North West Company
+T j | Montreal to Lake Superior | Von Montreal zum Oberen See | each summer from May | jeden Sommer ab Mai | Lachine -73.67,45.44; Ottawa River -75.7,45.43; Mattawa -78.7,46.32; Lake Nipissing -79.8,46.25; French River -80.9,45.95; Georgian Bay -82.2,45.95; Sault Ste Marie -84.35,46.51; Michipicoten -84.95,47.93; Fort William -89.27,48.345
+T j | Fort William to Lake Athabasca | Von Fort William zum Athabascasee | each summer from July | jeden Sommer ab Juli | Fort William -89.27,48.345; Rainy Lake -93.4,48.61; Lake of the Woods -94.6,49.4; Winnipeg River -96.3,50.63; Grand Rapids -99.28,53.18; Cumberland House -102.27,53.957; Frog Portage -103.5,55.5; Île-à-la-Crosse -107.89,55.45; Methye Portage -109.8,56.65; Fort Chipewyan -111.15,58.716
+T j | York boats of the Hudson’s Bay Company | York-Boote der Hudson’s Bay Company | from the 1770s | ab den 1770er Jahren | York Factory -92.305,57.003; Oxford House -95.27,54.95; Norway House -97.84,53.99; Cumberland House -102.27,53.957; Fort Edmonton -113.49,53.544
+
+= pacific1800 | 1805-1811 | -120,50.5,12 | 1805–11 Fraser and Thompson to the Pacific | 1805–11 Fraser und Thompson zum Pazifik
+T j 1808 | Simon Fraser | Simon Fraser | 28 May – 2 July 1808 | 28. Mai – 2. Juli 1808 | Fort George -122.738,53.913; Quesnel -122.49,52.98; Lillooet -121.94,50.69; Lytton -121.58,50.23; Yale -121.434,49.562; Musqueam -123.2,49.23
+T j 1810-1811 | David Thompson | David Thompson | October 1810 – July 1811 | Oktober 1810 – Juli 1811 | Rocky Mountain House -114.92,52.36; Athabasca Pass -118.18,52.38; Boat Encampment -118.4,52.1; Kettle Falls -118.1,48.62; Mouth of the Snake -119.03,46.2; Fort Astoria -123.83,46.19
+
+= loyalists | 1783-1784 | -70,44,9 | 1783–84 Loyalists go north | 1783–84 Loyalisten ziehen nach Norden
+S s 1783 | Loyalist fleets to Nova Scotia | Schiffe der Loyalisten nach Neuschottland | April–November 1783 | April–November 1783 | New York -74.0,40.6; - -71,40.6; - -66.2,43; Shelburne -65.3,43.6
+S s 1783 | Loyalists to Saint John | Loyalisten nach Saint John | from May 1783 | ab Mai 1783 | New York -74.0,40.6; - -71,40.6; - -67,43.3; Saint John -66.05,45.22
+S j 1784 | Loyalists to the upper St Lawrence | Loyalisten zum oberen Sankt-Lorenz-Strom | spring 1784 | Frühjahr 1784 | Sorel -73.113,46.042; Montreal -73.554,45.505; Cornwall -74.73,45.02; Kingston -76.478,44.233
+
++ sevenyears/ohio | B=B F=F
++ sevenyears/lakes | B=B F=F
++ sevenyears/canada | B=B F=F
++ revolution/canada | A=A B=B
+
+= war1812 | 1812-1814 | -79,43.6,20 | 1812–14 War on the lakes and the Niagara | 1812–14 Krieg an den Seen und am Niagara
+B a 1812 | Isaac Brock | Isaac Brock | August–October 1812 | August–Oktober 1812 | York -79.38,43.64; Long Point -80.35,42.63; Amherstburg -83.11,42.1; Detroit -83.05,42.33
+B a 1812 | Roberts takes Michilimackinac | Roberts nimmt Michilimackinac | 16–17 July 1812 | 16.–17. Juli 1812 | Fort St Joseph -83.94,46.06; Fort Mackinac -84.617,45.852
+A a 1812 | American invasion on the Niagara | Amerikanischer Einmarsch am Niagara | October 1812 | Oktober 1812 | Lewiston -79.036,43.173; Queenston Heights -79.052,43.161
+A s 1813 | Raid on York | Überfall auf York | April 1813 | April 1813 | Sackets Harbor -76.12,43.95; Lake Ontario -77.8,43.6; York -79.41,43.63
+A a 1813 | Americans to Stoney Creek | Amerikaner bis Stoney Creek | May–June 1813 | Mai–Juni 1813 | Fort George -79.061,43.251; Forty Mile Creek -79.56,43.2; Stoney Creek -79.765,43.217
+A a 1813 | Harrison pursues Procter | Harrison verfolgt Procter | September–October 1813 | September–Oktober 1813 | Put-in-Bay -82.82,41.66; Amherstburg -83.11,42.1; Detroit -83.05,42.33; Chatham -82.18,42.41; Moraviantown -81.88,42.57
+A a 1814 | Jacob Brown on the Niagara | Jacob Brown am Niagara | July 1814 | Juli 1814 | Buffalo -78.88,42.89; Fort Erie -78.92,42.89; Chippawa -79.028,43.046; Lundy’s Lane -79.095,43.089
+
+= war1812montreal | 1813 | -74.6,44.8,30 | 1813 Attack towards Montreal | 1813 Angriff in Richtung Montreal
+A a 1813 | Wilkinson down the St Lawrence | Wilkinson den Sankt-Lorenz-Strom hinab | October–November 1813 | Oktober–November 1813 | Sackets Harbor -76.12,43.95; French Creek -76.08,44.24; Ogdensburg -75.49,44.7; Crysler’s Farm -75.07,44.942; French Mills -74.57,45.0
+A a 1813 | Hampton to the Châteauguay | Hampton zum Châteauguay | September–October 1813 | September–Oktober 1813 | Plattsburgh -73.45,44.7; Chateaugay -74.08,44.93; Allans Corners -73.95,45.15
+
+= cariboo | 1858-1865 | -115,52,6 | 1858–65 Gold on the Fraser and in the Cariboo | 1858–65 Gold am Fraser und im Cariboo
+S s 1858 | Miners from San Francisco | Goldsucher aus San Francisco | from April 1858 | ab April 1858 | San Francisco -122.55,37.8; - -124.8,40.4; - -125.2,46; Cape Flattery -124.9,48.45; Victoria -123.4,48.38
+S j 1862-1865 | Cariboo Road | Cariboo Road | 1862–1865 | 1862–1865 | Yale -121.434,49.562; Lytton -121.58,50.23; Ashcroft -121.28,50.72; Clinton -121.59,51.09; Quesnel -122.49,52.98; Barkerville -121.514,53.069
+S j 1862 | Overlanders of 1862 | Overlander von 1862 | June–October 1862 | Juni–Oktober 1862 | Fort Garry -97.131,49.888; Fort Ellice -101.2,50.4; Fort Carlton -106.53,52.87; Fort Edmonton -113.49,53.544; Yellowhead Pass -118.46,52.89; Tête Jaune Cache -119.43,52.97; Quesnel -122.49,52.98
+
+= northwest1870 | 1870 | -92,48.5,12 | 1870 Wolseley to the Red River | 1870 Wolseley zum Red River
+B a 1870 | Garnet Wolseley | Garnet Wolseley | May–August 1870 | Mai–August 1870 | Toronto -79.383,43.647; Collingwood -80.22,44.5; Sault Ste Marie -84.35,46.51; Prince Arthur’s Landing -89.22,48.44; Fort Frances -93.4,48.61; Rat Portage -94.49,49.77; Fort Garry -97.131,49.888
+
+= northwest1874 | 1874 | -106,49.8,14 | 1874 March of the Mounted Police | 1874 Marsch der Berittenen Polizei
+B j 1874 | James Macleod and George French | James Macleod und George French | July–October 1874 | Juli–Oktober 1874 | Dufferin -97.205,49.026; Turtle Mountain -100.2,49.05; Roche Percée -102.8,49.07; Old Wives Lake -106,50.05; Cypress Hills -109.5,49.55; Sweet Grass Hills -111.4,49.0; Fort Whoop-Up -112.89,49.57; Fort Macleod -113.396,49.727
+
+= northwest1885 | 1885 | -108,52,14 | 1885 March to the North-West | 1885 Marsch in den Nordwesten
+B a 1885 | Frederick Middleton | Frederick Middleton | April–July 1885 | April–Juli 1885 | Fort Qu’Appelle -103.79,50.77; Humboldt -105.12,52.2; Fish Creek -106.02,52.53; Batoche -106.1,52.75; Prince Albert -105.753,53.203; Battleford -108.29,52.72; Fort Pitt -109.79,53.65
+B a 1885 | William Otter | William Otter | April–May 1885 | April–Mai 1885 | Swift Current -107.8,50.29; Battleford -108.29,52.72; Cut Knife Hill -108.95,52.75
+B a 1885 | Thomas Strange | Thomas Strange | April–May 1885 | April–Mai 1885 | Calgary -114.066,51.046; Fort Edmonton -113.49,53.544; Frog Lake -110.35,53.83; Frenchman’s Butte -109.6,53.62
+
+= pacificrailway | 1881-1886 | -98,49.5,6 | 1881–86 Canadian Pacific Railway | 1881–86 Canadian Pacific Railway
+C j 1881-1886 | Canadian Pacific Railway | Canadian Pacific Railway | finished 7 November 1885 | fertig am 7. November 1885 | Montreal -73.554,45.505; Ottawa -75.7,45.424; North Bay -79.46,46.31; Sudbury -80.991,46.492; White River -85.28,48.59; Port Arthur -89.22,48.44; Rat Portage -94.49,49.77; Winnipeg -97.131,49.888; Brandon -99.952,49.848; Regina -104.61,50.451; Medicine Hat -110.68,50.04; Calgary -114.066,51.046; Kicking Horse Pass -116.28,51.45; Rogers Pass -117.52,51.301; Craigellachie -118.725,50.975; Kamloops -120.327,50.676; Yale -121.434,49.562; Port Moody -122.86,49.28; Vancouver -123.112,49.285
+
+= klondike | 1896-1899 | -136,61,12 | 1896–99 Klondike Gold Rush | 1896–99 Goldrausch am Klondike
+S j 1897-1898 | Over the Chilkoot Pass | Über den Chilkoot-Pass | 1897–1898 | 1897–1898 | Dyea -135.36,59.505; Sheep Camp -135.27,59.62; Chilkoot Pass -135.238,59.697; Bennett Lake -134.99,59.84; Tagish -134.27,60.31; Whitehorse -135.055,60.721; Fort Selkirk -137.39,62.78; Dawson -139.432,64.06
+S j 1897-1898 | Over the White Pass | Über den White Pass | 1897–1898 | 1897–1898 | Skagway -135.31,59.455; White Pass -135.14,59.625; Bennett Lake -134.99,59.84
+S s 1897-1898 | Steamers to Skagway | Dampfer nach Skagway | from July 1897 | ab Juli 1897 | Seattle -122.4,47.6; Vancouver Island -125.3,48.45; - -129.4,50.8; - -131.3,54.2; Wrangell -132.7,56.3; Juneau -134.6,58.2; Skagway -135.33,59.4
+S s 1897-1898 | All-water route | Ganz auf dem Wasser | from July 1897 | ab Juli 1897 | Seattle -122.4,47.6; - -125.3,48.45; - -145,53; Unimak Pass -165,54.2; - -168,59; St Michael -162.1,63.5
+S j 1897-1898 | Up the Yukon | Den Yukon hinauf | from July 1897 | ab Juli 1897 | St Michael -162.1,63.5; Mouth of the Yukon -163.8,62.8; Nulato -158.1,64.72; Rampart -150.15,65.5; Fort Yukon -145.25,66.56; Eagle -141.2,64.79; Dawson -139.432,64.06
+S j 1897-1899 | Overland from Edmonton | Über Land von Edmonton | 1897–1899 | 1897–1899 | Edmonton -113.49,53.544; Fort Chipewyan -111.15,58.716; Fort Simpson -121.35,61.86; Fort Norman -125.33,64.9; Fort McPherson -134.88,67.43; Fort Yukon -145.25,66.56; Eagle -141.2,64.79; Dawson -139.432,64.06
+
+= komagata | 1914 | 160,35,2.6 | 1914 Komagata Maru | 1914 Komagata Maru
+S s 1914 | Komagata Maru to Vancouver | Komagata Maru nach Vancouver | April–May 1914 | April–Mai 1914 | Hong Kong 114.2,22.25; Shanghai 122.2,31.2; Moji 130.95,33.95; Yokohama 139.75,35.2; - 165,46; - 190,50; - 220,50; Cape Flattery 235.1,48.45; Vancouver 236.8,49.3
+
++ ww1/west1918:6,7 | E=B | 1918 | 3.4,50,40 | 1918 Canadians in the Hundred Days | 1918 Kanadier in den Hundert Tagen
+
+= stlaurent | 1942 | -62,48,14 | 1942 U-boats in the Gulf of St Lawrence | 1942 U-Boote im Sankt-Lorenz-Golf
+B s 1942 | Night ferry Caribou | Nachtfähre Caribou | 13–14 October 1942 | 13.–14. Oktober 1942 | North Sydney -60.2,46.27; Sinking of the Caribou -59.47,47.32
+
+= hope1980 | 1980 | -68,47,9 | 1980 Terry Fox’s Marathon of Hope | 1980 Terry Fox’ Marathon der Hoffnung
+S j 1980 | Terry Fox | Terry Fox | 12 April – 1 September 1980 | 12. April – 1. September 1980 | St John’s -52.711,47.565; Gander -54.609,48.957; Port aux Basques -59.14,47.57; Sydney -60.194,46.137; Halifax -63.574,44.648; Charlottetown -63.126,46.235; Moncton -64.778,46.088; Fredericton -66.643,45.961; Quebec -71.206,46.813; Montreal -73.554,45.505; Ottawa -75.7,45.424; Toronto -79.383,43.647; Sudbury -80.991,46.492; Sault Ste Marie -84.35,46.51; Wawa -84.77,47.99; Thunder Bay -89.17,48.486

@@ -22,6 +22,6 @@ export default {
   area:{id:'å',name:['Modern Middle East','Moderner Naher Osten'],view:[44,29.5,4.6],years:[1948,1957]},
   span:[1918,2026],box:[19,8,71,47],land:[25,12,63,42],routes:'mideast',
   closeUps:[[34,29.4,36.8,34.8,4000],[32,27.5,35,31.5,1200],[43,29,49,34,1200]],
-  related:['ww1','ww2','iran','ottoman','empire','russia','gallia','egypt','mesopotamia','caliphates','naval'],
+  related:['ww1','ww2','usa','iran','ottoman','empire','russia','gallia','egypt','mesopotamia','caliphates','naval'],
   load:()=>import('../empireMap.js').then(m=>draw=>m.empireMap(draw,'mideast',1950,look))
 }

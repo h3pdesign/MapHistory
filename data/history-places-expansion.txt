@@ -103,3 +103,14 @@ ExpSocorro -73.261 6.468 Socorro
 ExpOuroPretoTiradentes -43.503 -20.385 Ouro Preto
 ExpSalvadorTailors -38.513 -12.976 Salvador, Bahia
 ExpAmsterdam 4.902 52.370 Amsterdam
+ExpItzamkanac -90.837 18.122 Itzamkanac (El Tigre)
+ExpPuertoCaballos -87.94 15.84 Puerto Caballos (Puerto Cortés)
+ExpPuebloQuemado -77.5 5.6 Pueblo Quemado, Colombia~Pueblo Quemado, Kolumbien
+ExpAtacamesSea -80.45 -0.1 Off the coast of Ecuador~Vor der Küste Ecuadors
+ExpGallo -78.65 1.983 Isla del Gallo
+ExpTumbes -80.492 -3.601 Tumbes
+ExpLaPazBaja -110.31 24.155 La Paz, Baja California~La Paz, Niederkalifornien
+ExpAbancay -72.93 -13.64 Abancay
+ExpMala -76.632 -12.658 Mala
+ExpSalinas -71.94 -13.54 Las Salinas
+ExpChupas -74.21 -13.25 Chupas

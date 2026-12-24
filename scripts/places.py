@@ -86,8 +86,8 @@ def inventory():
     for r in data('africa')['places']: add('africa',r[1],r[2],[r[3],r[4]],r[6],r[5])
     for m in('antarctica','arctic'):
         for r in data(m)['places']: add(m,r[2],r[3],r[6:8],r[4] or None,'P'+r[0])
-    for m in 'louis bolivar pirates northern sevenyears thirty prussia siam'.split():
-        for r in data(m)['places']: add(m,r[1],r[2],r[3:5],{'bolivar':1776,'pirates':r[6] if len(r)>6 else 1523}.get(m,year.get(m) or (r[6] if m in('prussia','siam') else None)),r[5])
+    for m in 'louis bolivar pirates northern sevenyears thirty prussia siam canada'.split():
+        for r in data(m)['places']: add(m,r[1],r[2],r[3:5],{'bolivar':1776,'pirates':r[6] if len(r)>6 else 1523}.get(m,year.get(m) or (r[6] if m in('prussia','siam','canada') else None)),r[5])
     for r in data('britain')['places']: add('britain',r[2],r[3],r[4:6],r[6],r[0])
     for m in 'byzantium ottoman hundred gallia russia'.split():
         for r in data(m)['places']: add(m,r[1],r[2],r[3:5],None if m!='hundred' else 1337,r[7],other=r[5])
@@ -96,7 +96,7 @@ def inventory():
     for r in data('caliphates')['places']: add('caliphates',r[1],r[2],r[3:5],r[5] or 700)
     for m in('civilwar','revolution'):
         for r in data(m)['places']: add(m,r[1],r[2],[r[3]],year[m],r[4])
-    for m in('denmark','germany','korea','japan'): # the shoguns share the places of Japan
+    for m in('denmark','germany','korea','japan','usa'): # the shoguns share the places of Japan
         d=data(m)
         for r in d['towns']: add(m,r[3],r[4],r[5:7],r[1],'t')
         for r in d['sites']: add(m,r[4],r[5],r[6:8],r[2],'S'+r[0])
@@ -125,7 +125,7 @@ def inventory():
 PLACES=inventory()
 # What a site is, by the kind on its map. Towns, also those with walls, have no sort.
 GROUND=dict(t='t',n='n',p='y',z='z',b='p',f='F',q='q',h='h',o='o',x='x')
-SORTS=dict(hittites=dict(M='M',t='t'),britain=dict(m='s',b='b',c='c',a='a',f='f',i='i',p='k'),denmark=dict(Sf='d',Sg='g',Sc='c',Sm='a',Sb='B',ring='r',post='P'),germany=dict(Sf='d',Sg='f',Sc='c',Sm='a',Sb='B'),korea=dict(Sf='d',Sg='n',Sc='c',Sp='t',Sa='A'),japan=dict(Sf='d',Sg='n',Sc='c',Ss='t',Sp='t',Sm='a',Sx='J'),
+SORTS=dict(hittites=dict(M='M',t='t'),britain=dict(m='s',b='b',c='c',a='a',f='f',i='i',p='k'),denmark=dict(Sf='d',Sg='g',Sc='c',Sm='a',Sb='B',ring='r',post='P'),germany=dict(Sf='d',Sg='f',Sc='c',Sm='a',Sb='B'),korea=dict(Sf='d',Sg='n',Sc='c',Sp='t',Sa='A'),japan=dict(Sf='d',Sg='n',Sc='c',Ss='t',Sp='t',Sm='a',Sx='J'),usa=dict(Sc='F',Sm='a',Ss='N'),
     crusades=dict(f='c'),india=dict(h='w',f='F',e='e'),africa=dict(r='t',n='n',x='x',s='S',g='G'),arctic=dict(Pr='R',Pw='W',Pd='D'),antarctica=dict(Pr='R',Pw='W',Pd='D'),**{m:GROUND for m in 'aztec inca maya mesopotamia egypt china'.split()})
 NAMED={'Heuneburg':'H','Oppidum of Manching':'d','Walhalla':'M','Hermann Monument':'M','Helmstedt–Marienborn crossing':'C','Point Alpha':'C','Glienicke Bridge':'C','Stasi prison Hohenschönhausen':'C','Kanhave Canal':'d','Dolaucothi':'q','Uppåkra':'g','Onyeo Mountain (Jolbon)':'g','Sanggyeong, capital of Balhae':'g','Junggyeong of Balhae':'g','Dolmens of Gochang':'n','Dolmens of Hwasun':'n','Dolmens of Ganghwa':'n',
     'Iwami silver mine':'q','Sado gold mine':'q','Hashima coal mine':'q','Ashio copper mine':'q','Tomioka silk mill':'i','Fukushima Daiichi nuclear plant':'i','Kansai airport':'i','Dejima':'P','Choryang Waegwan, Japanese house in Busan':'P','Goryōkaku fort':'F','Ōno fort':'F',
@@ -439,10 +439,11 @@ def dates(p):
         # Japan's years for towns are those from which the map shows them. The rounded ones of its sites say no more either.
         if q['map']=='japan' and q['kind']=='t' and not found: found.append(['b',q['since'],9,0,'d'])
         if q['map']=='japan' and q['kind'] in('Sg','Sc','Ss','Sp','Sm') and q['since']%100 and not found: found.append(['d',q['since'],9,int(q['kind']=='Sg'),'d'])
-        # Our dates of Korea were compared. Wikidata has openings of ports and legends there.
-        if q['map']=='korea': found=[d for d in found if d[1]==q['since']]
+        # Our dates of Korea and the USA were compared. Wikidata has openings of ports and legends there, or the year of a city charter here.
+        if q['map'] in('korea','usa'): found=[d for d in found if d[1]==q['since']]
         if q['map']=='korea' and q['kind']=='t' and not found: found.append(['b',q['since'],9,int(q['since']<200),'d'])
-        if q['map'] in('germany','denmark','britain','korea') and q['since'] and q['since']>-9000 and q['kind']!='t' and not found: found.append(['d' if q['kind'] in('Sf','b') else 'e',q['since'],9,int(q['since']<0 or q['kind'] in('b','p') or q['map']=='korea' and q['kind'] in('Sp','Sg')),'d'])
+        if q['map']=='usa' and q['kind']=='t' and not found: found.append(['f',q['since'],9,0,'d'])
+        if q['map'] in('germany','denmark','britain','korea','usa') and q['since'] and q['since']>-9000 and q['kind']!='t' and not found: found.append(['d' if q['kind'] in('Sf','Ss','b') else 'e',q['since'],9,int(q['since']<0 or q['kind'] in('b','p') or q['map']=='korea' and q['kind'] in('Sp','Sg')),'d'])
     # The place's own date comes last and wins.
     for q in reversed(group):
         for n in q['own']:
