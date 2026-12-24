@@ -1,0 +1,80 @@
+# Angkor, capital of the Khmer Empire. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Temples, walls, moats and reservoirs are surveyed. The basins that are dry today are drawn at their original size round the temple in their middle.
+# Years after Briggs, The Ancient Khmer Empire, and UNESCO 668. Houses were of wood: airborne laser scans show their mounds and lanes in the whole area drawn.
+g|9|889|1600|?||-|round:103.8440,13.4700 103.8760,13.4700 103.9130,13.4680 103.9300,13.4560 103.9280,13.4330 103.9120,13.4150 103.8850,13.4050 103.8560,13.4030 103.8400,13.4080 103.8380,13.4250 103.8395,13.4500
+j|0|1190|1600||Angkor Thom|Angkor Thom|poly:103.8446,13.4549 103.8729,13.4552 103.8733,13.4279 103.8454,13.4275
+# Reservoirs
+h|1|1050||~|West Baray|Westlicher Baray|rect:103.8002,13.4342,7800,2080,90
+h|1|890|1500|~|East Baray|Östlicher Baray|rect:103.9203,13.4467,7150,1740,90
+h|1|1190||~|Jayatataka, the North Baray|Jayatataka, der Nördliche Baray|poly:103.8781,13.4589 103.9114,13.4596 103.9114,13.4673 103.8782,13.4667
+h|2|889|1500|~|Indratataka, baray of Lolei|Indratataka, Baray von Lolei|rect:103.9742,13.3527,3800,800,90
+h|2|953|||Srah Srang, the royal bath|Srah Srang, das Königsbad|lake:103.90688,13.43146
+# Moats
+h|2|1150|||Moat of Angkor Wat|Graben von Angkor Wat|lake:103.8606,13.4149+lake:103.8606,13.4103
+h|2|1190|||Moat of Angkor Thom|Graben von Angkor Thom|lake:103.8445,13.4315+lake:103.8440,13.4481+lake:103.8739,13.4345+lake:103.8736,13.4507+lake:103.8737,13.4439
+h|3|1191||||-|lake:103.8767,13.4603+lake:103.8766,13.4636+lake:103.8683,13.4606+lake:103.8682,13.4635
+h|3|881|||Moat of the Bakong|Graben des Bakong|lake:103.9743,13.3371+lake:103.9756,13.3353
+h|3|1186||||-|lake:103.89756,13.42943+lake:103.89747,13.43047
+h|3|1190||||-|lake:103.91438,13.46510+lake:103.91253,13.46478+lake:103.91254,13.46436
+# Walls
+w|1|1190|||Walls of Angkor Thom|Mauern von Angkor Thom|line:103.8446,13.4549 103.8729,13.4552 103.8733,13.4279 103.8454,13.4275 103.8446,13.4549
+w|2|1150|||Outer wall of Angkor Wat|Außenmauer von Angkor Wat|wall:103.8618,13.4150+wall:103.8618,13.4100+wall:103.8660,13.4162+wall:103.8713,13.4150+wall:103.8713,13.4100+wall:103.8660,13.4089
+w|2|1010|||Wall of the royal palace|Mauer des Königspalastes|wall:103.85306,13.44690+wall:103.85790,13.44462+wall:103.85789,13.44692
+w|3|1191||||-|wall:103.8685,13.4635+wall:103.8685,13.4600+wall:103.8764,13.4635+wall:103.8764,13.4600+wall:103.8720,13.4651+wall:103.8720,13.4589
+w|3|1186||||-|line:103.8854,13.4377 103.8947,13.4380 103.8949,13.4321 103.8856,13.4318 103.8854,13.4377
+w|3|1186||||-|line:103.8951,13.4319 103.9017,13.4323 103.9020,13.4280 103.8954,13.4276 103.8951,13.4319
+# Causeways and gates
+r|1|1150|||Causeway of Angkor Wat|Dammweg von Angkor Wat|at:103.8606,13.4125+line:103.8620,13.4125 103.8655,13.4125
+r|1|1190|||South Gate with gods and demons|Südtor mit Göttern und Dämonen|at:103.85952,13.42698
+r|2|1190|||North Gate|Nordtor|at:103.85903,13.45559
+r|2|1190|||Victory Gate|Siegestor|at:103.87369,13.44610
+r|2|1190|||Gate of the Dead|Totentor|at:103.87381,13.44149
+r|2|1190|||West Gate|Westtor|line:103.8436,13.4410 103.8450,13.4410
+r|2|1190||~|Victory Way|Siegesstraße|line:103.8600,13.4459 103.8731,13.4461
+r|3|1190||~||-|line:103.8594,13.4279 103.8593,13.4405+line:103.8594,13.4420 103.8590,13.4550+line:103.8450,13.4410 103.8580,13.4412+line:103.8602,13.4412 103.8733,13.4415
+# Royal roads
+r|2|1050||?|Road to the north-west and Phimai|Straße nach Nordwesten und Phimai|line:103.8590,13.4562 103.8560,13.4650 103.8440,13.4790
+r|2|1050||?|Road to the east, to Beng Mealea|Straße nach Osten, nach Beng Mealea|line:103.8738,13.4461 103.8860,13.4570 103.9390,13.4572 103.9890,13.4600
+# Pre-Angkor and the ninth century, Roluos
+t|2|800|||Prasat Prei Khmeng|Prasat Prei Khmeng|with:103.7575,13.4280
+t|1|880|||Preah Ko|Preah Ko|with:103.97286,13.34389
+p|1|881|||Bakong|Bakong|with:103.9741,13.3359
+t|2|893|||Lolei|Lolei|with:103.97417,13.35244+rect:103.9742,13.3527,90,80,90
+p|1|907|||Phnom Bakheng|Phnom Bakheng|with:103.85610,13.42377
+t|2|910|||Phnom Bok|Phnom Bok|with:103.9833,13.4662
+t|2|921|||Prasat Kravan|Prasat Kravan|with:103.89981,13.41971
+t|2|948|||Baksei Chamkrong|Baksei Chamkrong|with:103.8583,13.4252
+p|1|953|||East Mebon|Östlicher Mebon|with:103.92086,13.44661+with:103.91971,13.44685+with:103.91973,13.44636
+p|1|961|||Pre Rup|Pre Rup|with:103.92057,13.43498+with:103.92007,13.43498
+# Around 1000 and the eleventh century
+p|1|1000|||Ta Keo|Ta Keo|with:103.88239,13.44470+with:103.88301,13.44471+with:103.88284,13.44471
+p|1|1000|||Phimeanakas, temple of the palace|Phimeanakas, Tempel des Palastes|with:103.8562,13.4457
+b|1|1010||?|Royal palace of wood|Königspalast aus Holz|rect:103.8573,13.4458,170,130,90
+x|2|1010|||North Khleang|Nördlicher Khleang|with:103.8608,13.4472
+x|2|1010|||South Khleang|Südlicher Khleang|with:103.8608,13.4445
+t|0|1060|||Baphuon|Baphuon|with:103.8562,13.4438
+t|1|1060|||West Mebon|Westlicher Mebon|at:103.8002,13.4342
+# Angkor Wat and its time
+t|0|1150|||Angkor Wat|Angkor Wat|with:103.8659,13.4125+with:103.8669,13.4125+with:103.8674,13.4125
+z|9|1150|||||poly:103.8615,13.4140 103.8685,13.4140 103.8685,13.4110 103.8615,13.4110
+t|2|1130|||Thommanon|Thommanon|temple:103.8780,13.4474,26,12,90
+t|2|1140|||Chau Say Tevoda|Chau Say Tevoda|temple:103.8780,13.4445,26,12,90
+t|1|1150|||Banteay Samré|Banteay Samré|at:103.95913,13.44217
+t|3|1150|||Preah Pithu|Preah Pithu|with:103.8620,13.4487+with:103.86062,13.44838+with:103.86118,13.44838
+# Jayavarman VII, 1181 to about 1218
+t|0|1186|||Ta Prohm|Ta Prohm|with:103.88923,13.43483+with:103.89046,13.43484+with:103.89013,13.43487
+t|1|1186|||Banteay Kdei|Banteay Kdei|with:103.89894,13.42995+with:103.89845,13.42994
+t|0|1191|||Preah Khan|Preah Khan|with:103.87163,13.46193+with:103.87229,13.46193
+t|1|1191|||Neak Pean|Neak Pean|with:103.89484,13.46319
+h|3|1191||||-|lake:103.89484,13.46304+lake:103.89530,13.46316+lake:103.89484,13.46273+lake:103.89437,13.46314
+t|2|1191|||Ta Som|Ta Som|rect:103.9130,13.4646,30,30,90
+t|2|1191|||Ta Nei|Ta Nei|at:103.8856,13.4525
+t|0|1200|||Bayon|Bayon|with:103.8594,13.4412
+z|9|1200|||||poly:103.8581,13.4420 103.8603,13.4420 103.8603,13.4404 103.8581,13.4404
+x|1|1200|||Terrace of the Elephants|Elefantenterrasse|with:103.85887,13.44579
+x|1|1200|||Terrace of the Leper King|Terrasse des Leprakönigs|with:103.8589,13.4477
+t|2|1200|||Preah Palilay|Preah Palilay|with:103.8552,13.4490
+t|3|1200|||Tep Pranam|Tep Pranam|with:103.8576,13.4485
+x|3|1215|||Towers of Prasat Suor Prat|Türme von Prasat Suor Prat|at:103.8606,13.4477+at:103.8606,13.4474+at:103.8606,13.4471+at:103.86065,13.44673+at:103.86066,13.44637+at:103.8606,13.4454+at:103.8606,13.4450+at:103.8606,13.4446
+a|1|1190|||Royal square|Königsplatz|at:103.85955,13.44649
