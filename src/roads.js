@@ -25,14 +25,26 @@ const unknown=['State today not recorded in the source','Heutiger Zustand in der
 const states=[
   ['Still visible as an earthwork or structure when it was recorded','Bei der Aufnahme noch als Erdwerk oder Bauwerk sichtbar'],
   ['Levelled, seen only as traces in crops or soil','Eingeebnet, nur noch als Spur in Bewuchs oder Boden erkennbar'],
-  ['Recorded monument','Erfasstes Denkmal']
+  ['Recorded monument','Erfasstes Denkmal'],
+  ['Not damaged when it was recorded','Bei der Aufnahme nicht beschädigt'],
+  ['Slightly damaged','Gering beschädigt'],
+  ['Damaged','Beschädigt'],
+  ['Severely damaged','Stark beschädigt'],
+  ['Destroyed','Zerstört'],
+  ['State not recorded','Zustand nicht erfasst']
 ]
+// Of these nothing can be seen above the ground.
+const gone=state=>state===1||state===7
+// The registers and the part of the map that each belongs to: west, south, east, north.
+const areas={remains:[-11,49,2,56],sweden:[10,55,25,70]}
 const project='https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#roads-of-europe'
 const registers={
   h:id=>({credit:'Historic England',source:id?'https://www.heritagegateway.org.uk/Gateway/Results_Single.aspx?uid='+id+'&resourceID=19191':project}),
   l:id=>({credit:'Historic England',source:'https://historicengland.org.uk/listing/the-list/list-entry/'+id}),
-  i:id=>({credit:'National Monuments Service',source:'https://heritagedata.maps.arcgis.com/apps/webappviewer/index.html?id=0c9eb9575b544081b0d296436d8f60f8&query=18a4b61b268-layer-9%2CSMRS%2C'+id})
+  i:id=>({credit:'National Monuments Service',source:'https://heritagedata.maps.arcgis.com/apps/webappviewer/index.html?id=0c9eb9575b544081b0d296436d8f60f8&query=18a4b61b268-layer-9%2CSMRS%2C'+id}),
+  s:id=>({credit:'Riksantikvarieämbetet',source:'https://pub.raa.se/visa/objekt/lamning/'+uuid(id)})
 }
+const uuid=id=>[...atob(id.replace(/-/g,'+').replace(/_/g,'/'))].map(c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-')
 const both=text=>Array.isArray(text)?text:[text,text]
 const since=y=>y<0?[`from ${-y} BCE`,`ab ${-y} v. Chr.`]:[`from ${y} CE`,`ab ${y} n. Chr.`]
 const overlap=(first,last,years)=>first<=years[1]&&last>=years[0]
@@ -63,14 +75,14 @@ export function remain({kinds},[kind,state,first,last,words,id]){
   const span=de=>first<0&&last<=0?`${y(first)}–${y(last)} ${de?'v. Chr.':'BCE'}`:first<0?`${y(first)} ${de?'v. Chr.':'BCE'} – ${last} ${de?'n. Chr.':'CE'}`:`${first}–${last}`
   return {
     names:named?[words,words]:[en,de],dates:dated?[span(0),span(1)]:['Date unknown','Zeit unbekannt'],colour:ink.remains,
-    text:[0,1].map(de=>[states[state][de],named?[en,de][de]:words&&(de?'Eintrag (englisch): ':'')+words].filter(Boolean).join(' · ')),
+    text:[0,1].map(de=>[states[state][de],named?[en,de][de]:words&&(de&&register!=='s'?'Eintrag (englisch): ':'')+words].filter(Boolean).join(' · ')),
     theme:registers[register](id)
   }
 }
 
 export function roads(draw){
-  let map,remains,key='',chosen=[]
-  const asked=new Set(),cells=new Map(),at=[0,0,0]
+  let map,key='',chosen=[]
+  const remains=[],asked=new Set(),cells=new Map(),at=[0,0,0]
   function fetch(file,use){
     if(asked.has(file))return
     asked.add(file)
@@ -173,42 +185,46 @@ export function roads(draw){
   const rankOf=id=>id==='ferry'?-1:+id.match(/\d/)[0]
   // Remains from the registers: a line along the feature, or a mark where it is short.
   function leftovers(ctx,view,size,solid){
-    fetch('remains',data=>{
-      remains=data.rows.map(row=>{
-        const [x,y,dx,dy]=row.slice(6),where=[[x/1e5,y/1e5]]
-        if(dx!==undefined)where.push([(x+dx)/1e5,(y+dy)/1e5])
-        return {...course(where),state:row[1],first:row[2],last:row[3],row}
+    for(const [file,[west,south,east,north]] of Object.entries(areas))if(view.lon>west&&view.lon<east&&view.lat>south&&view.lat<north){
+      fetch(file,data=>{
+        for(const row of data.rows){
+          const where=[]
+          let x=0,y=0
+          for(let i=6;i<row.length;i+=2)where.push([(x+=row[i])/1e5,(y+=row[i+1])/1e5])
+          remains.push({...course(where),state:row[1],first:row[2],last:row[3],row,data})
+        }
       })
-      remains.kinds=data.kinds
-    })
-    if(!remains)return
+    }
+    if(!remains.length)return
     const years=view.years||[-1e4,1e4],tall=Math.hypot(view.w,view.h)/size*.55,wide=tall/Math.max(.2,Math.cos(view.lat*Math.PI/180)),{line,seen,place}=begin(ctx,view)
     if(years[0]>1900)return
     const inside=remains.filter(r=>Math.abs(r.centre[0]-view.lon)<wide&&Math.abs(r.centre[1]-view.lat)<tall&&(!r.first&&!r.last||overlap(r.first,r.last,years))&&seen(r))
     if(!inside.length)return
     ctx.globalAlpha=solid
     const long=r=>r.points.length>2&&r.reach*size>9
-    for(const state of [1,0]){
-      const lines=inside.filter(r=>r.state===state&&long(r))
-      ctx.setLineDash(state?[2.5,3]:[]);ctx.lineCap='butt'
+    for(const lost of [true,false]){
+      const lines=inside.filter(r=>gone(r.state)===lost&&long(r))
+      ctx.setLineDash(lost?[2.5,3]:[]);ctx.lineCap='butt'
       ctx.beginPath();lines.forEach(r=>line(r))
-      if(!state){ctx.strokeStyle=ink.halo;ctx.lineWidth=4.6;ctx.stroke()}
+      if(!lost){ctx.strokeStyle=ink.halo;ctx.lineWidth=4.6;ctx.stroke()}
       ctx.strokeStyle=ink.remains;ctx.lineWidth=2.4;ctx.stroke()
     }
     ctx.setLineDash([])
-    const r=Math.min(4,1.6+Math.log2(size/closest)*.6)
+    const r=Math.min(4.4,2.2+Math.log2(size/closest)*.6)
     for(const item of inside)if(!long(item)){
       place(vectors(item,view.globe),0,at)
       sign(ctx,at[0],at[1],r,item.state)
     }
-    const card=item=>item.about??=Object.assign(remain(remains,item.row),{item})
+    const card=item=>item.about??=Object.assign(remain(item.data,item.row),{item})
     view.marks?.push({lines:inside,quiet:true,pick:card})
   }
-  // A diamond: full where something is visible or a monument is on record, open where it is levelled.
+  // A diamond: full where something is visible or a monument is on record, open where it is levelled or destroyed.
   function sign(ctx,x,y,r,state){
     ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath()
-    ctx.fillStyle=state===1?ink.halo:ink.remains;ctx.fill()
-    ctx.strokeStyle=state===1?ink.remains:ink.halo;ctx.lineWidth=1.2;ctx.stroke()
+    // The light edge lies below, or it would cover a small diamond.
+    if(!gone(state)){ctx.strokeStyle=ink.halo;ctx.lineWidth=2;ctx.stroke()}
+    ctx.fillStyle=gone(state)?ink.halo:ink.remains;ctx.fill()
+    if(gone(state)){ctx.strokeStyle=ink.remains;ctx.lineWidth=1;ctx.stroke()}
   }
   // Names along the lines take the space that the map and its events leave free.
   function places(ctx,view,boxes){
@@ -245,8 +261,8 @@ export function roads(draw){
     const signs=[
       ...Object.keys(eras).filter(id=>overlap(...reach[id],span)).map(id=>[short[id],stroke(ink[id],3)]),
       [courses[1],stroke('#555',3.6)],[courses[2],stroke('#555',1.8)],[['Course presumed or straight line','Verlauf vermutet oder gerade Linie'],stroke('#555',1.8,[5,3])],
-      [['Remains visible (England)','Reste sichtbar (England)'],stroke(ink.remains,3)],[['Remains levelled (England)','Reste eingeebnet (England)'],stroke(ink.remains,3,[3,3])],
-      [['Recorded monument (England, Ireland)','Erfasstes Denkmal (England, Irland)'],ctx=>sign(ctx,12,8,5,2)]
+      [['Remains visible or on record','Reste sichtbar oder erfasst'],stroke(ink.remains,3)],[['Remains levelled or destroyed','Reste eingeebnet oder zerstört'],stroke(ink.remains,3,[3,3])],
+      [['Recorded monument or short stretch','Erfasstes Denkmal oder kurzes Stück'],ctx=>sign(ctx,12,8,5,2)]
     ]
     for(const [names,paint] of signs){
       const item=document.createElement('span'),canvas=Object.assign(document.createElement('canvas'),{width:72,height:48}),ctx=canvas.getContext('2d')

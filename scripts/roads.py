@@ -11,7 +11,9 @@ SOURCES holds
   aim.json, nhle.json roads, trackways and hollow ways of Historic England's Aerial Investigation and Mapping data and
                       of the National Heritage List (Open Government Licence)
   ie.json             class "Road" of the Sites and Monuments Record of Ireland (CC BY 4.0)
-The three registers are lists of features with attributes and geometry, as their ArcGIS services return them.
+  sweden.gpkg         lämningar_sverige.gpkg of https://pub.raa.se/nedladdning/datauttag/lamningar_v1/, the register of
+                      ancient remains of the Swedish National Heritage Board (public domain)
+The registers of England and Ireland are lists of features with attributes and geometry, as their ArcGIS services return them.
 Other roads are in data/roads.txt, which explains its form. Needs shapely, numpy, scipy, pyproj, pyshp and fiona.
 
 public/roads/map.json      all of Europe in 1/1000 degree, with the roads of data/roads.txt
@@ -20,8 +22,9 @@ public/roads/LON_LAT.json  the full courses of ten by ten degrees in 1/10000 deg
   roads  period, rank (0 main road to 3), course (1 certain, 2 roughly known, 3 presumed, 4 ferry), first year,
          last year, number in about, then the line
 public/roads/remains.json  the registers: kinds, and rows for src/roads.js
+public/roads/sweden.json   the same for Sweden, whose register also says how damaged a road is
 """
-import collections,csv,gzip,html,json,re,sqlite3,sys
+import base64,collections,csv,gzip,html,json,re,sqlite3,sys,uuid
 from pathlib import Path
 import fiona,numpy as np,pyproj,shapefile,shapely
 from scipy.sparse import coo_matrix
@@ -245,7 +248,7 @@ def axis(area):
     return [*area.representative_point().coords[0]]
 def remain(which,state,first,last,where,name,link):
     n=[round(v*1e5) for v in where]
-    rows.append([which,state,first,last,name,link,n[0],n[1],*([n[2]-n[0],n[3]-n[1]] if len(n)>2 else [])])
+    rows.append([which,state,first,last,name,link,n[0],n[1],*(n[i]-n[i-2] for i in range(2,len(n)))])
 features=lambda name:[(f['attributes'],f['geometry']) for f in (lambda d:d if isinstance(d,list) else d['features'])(json.load(open(source/name))) if f.get('geometry')]
 seen=set()
 for a,g in features('aim.json'):
@@ -276,5 +279,29 @@ for a,g in features('ie.json'):
     remain(kind(*name,'i'),2,0,0,[g['x'],g['y']],note,a['SMRS'])
 rows.sort(key=lambda r:(r[6]//50000,r[7]//50000))
 save('remains.json',{'kinds':kinds,'rows':rows})
+print(collections.Counter((kinds[r[0]][0],r[1]) for r in rows))
+
+# Sweden: old roads and systems of roads, without railways and entries that were withdrawn.
+kinds,rows=[],[]
+DAMAGE={'Ej skadad':3,'Ringa åverkan':4,'Åverkan':5,'Grov skada':6,'Förstörd':7}
+SWEDISH={'Hålväg':('Hollow way','Hohlweg'),'Kavelbro':('Road of logs over wet ground','Knüppeldamm'),'Fägata':('Cattle path','Viehtrift'),'Kyrkväg/-stig':('Church path','Kirchweg'),
+    'Landsväg':('Old highway','Alte Landstraße'),'Vägbank':('Road on a bank','Straßendamm')}
+register=sqlite3.connect(source/'sweden.gpkg');metric=pyproj.Transformer.from_crs(3006,4326,always_xy=True)
+wanted={u:(kind,name,damage) for u,kind,name,damage in register.execute("select uuid,lamningstyp,lamningsnamn,skadestatus from lamning where lamningstyp in ('Färdväg','Färdvägssystem') and aktualitetstatus not like 'Utgår%'")}
+says=collections.defaultdict(set)
+for u,value in register.execute("select lamning_uuid,varde from egenskap where typ in ('Typ','Användning')"):
+    if u in wanted:says[u].add(value)
+for table in ('linestring','polygon','point'):
+    for u,blob in register.execute(f'select lamning_uuid,geometri from {table}'):
+        if u not in wanted or 'Järnväg/banvall' in says[u]:continue
+        g=shapely.from_wkb(blob[8+(0,32,48,48,64)[blob[3]>>1&7]:]);kind_,name,damage=wanted[u]
+        names=next((SWEDISH[v] for v in SWEDISH if v in says[u]),('Several old roads side by side','Mehrere alte Wege nebeneinander') if kind_=='Färdvägssystem' else ('Old road','Alter Weg'))
+        for l in parts(g,'LineString') if table=='linestring' else [g]:
+            if table=='linestring':xy=np.array(l.simplify(8).coords)[:,:2]
+            else:xy=np.array([l.representative_point().coords[0][:2]])
+            where=np.column_stack(metric.transform(xy[:,0],xy[:,1])).ravel()
+            remain(kind(*names,'s'),DAMAGE.get(damage,8),0,0,[*where],name or '',base64.b64encode(uuid.UUID(u).bytes,b'-_').decode()[:22])
+rows.sort(key=lambda r:(r[6]//50000,r[7]//50000))
+save('sweden.json',{'kinds':kinds,'rows':rows})
 print(collections.Counter((kinds[r[0]][0],r[1]) for r in rows))
 print(collections.Counter((r[0],r[1],r[2]) for r in roads),round(sum(metres(np.array(r[6].coords)) for r in roads if r[2]<4)/1000),'km')
