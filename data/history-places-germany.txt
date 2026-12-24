@@ -13,7 +13,6 @@ DeBamberg 10.8826 49.8908 Bamberg
 DeHildesheim 9.9464 52.1489 Hildesheim
 DeKamba 8.3750 49.8520 Kamba on the Rhine~Kamba am Rhein
 DeSpeyer 8.4425 49.3172 Speyer
-DeBesancon 6.0241 47.2378 Besançon
 DeBodfeld 10.8386 51.7885 Bodfeld in the Harz~Bodfeld im Harz
 DeKaiserswerth 6.7345 51.2997 Kaiserswerth
 DeHomburg 10.6650 51.1150 Homburg on the Unstrut~Homburg an der Unstrut
@@ -116,3 +115,4 @@ DeGniezno 17.5970 52.5370 Gniezno~Gnesen
 DeSutri 12.2160 42.2460 Sutri
 DeKoenigsberg 20.5120 54.7100 Königsberg
 DeLegnano 8.9210 45.5950 Legnano
+DePayerne 6.9380 46.8210 Payerne~Payerne (Peterlingen)
