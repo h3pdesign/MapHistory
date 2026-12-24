@@ -18,6 +18,21 @@ export function shape(numbers,unit,skip=0){
   }
   return measure(points,skip?numbers[0]:0)
 }
+// The same outline with its corners rounded off, for close views.
+export function rounded({points}){
+  // A ring may end where it starts.
+  const last=points.length-2
+  if(last>4&&Math.abs(points[0]-points[last])+Math.abs(points[1]-points[last+1])<1e-5)points=points.subarray(0,last)
+  for(let times=0;times<2;times++){
+    const n=points.length,out=new points.constructor(n*2)
+    for(let i=0;i<n;i+=2){
+      const j=(i+2)%n
+      for(let k=0;k<2;k++){out[i*2+k]=points[i+k]*.75+points[j+k]*.25;out[i*2+2+k]=points[i+k]*.25+points[j+k]*.75}
+    }
+    points=out
+  }
+  return measure(points,0)
+}
 // The place at a screen offset from the middle of the map, and the middle that puts a place at
 // such an offset. Offsets beyond the globe count as its rim.
 function onGlobe(x,y,scale){

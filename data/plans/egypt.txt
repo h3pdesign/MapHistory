@@ -1,0 +1,336 @@
+# The main temple, or what is known to have stood there, at the larger ancient sites of Egypt that have no plan of their own.
+# scripts/plans.py reads this file and describes the shapes. Sites are named as in scripts/egypt.py.
+# @English | German | longitude,latitude,pixels per degree | group: d Delta, m Memphis to Faiyum, c Middle Egypt, u Upper Egypt, n Nubia, o oases and deserts
+# then lines as in the plans of cities: kind | rank | first year | last year | certainty | English | German | shape
+# certainty ~ means that the place is known and the shape simplified, ? that place, size or shape is uncertain. Inner rooms are always a scheme.
+# Places were compared with Sentinel-2 pictures (10 m). Kings after the chronology of the Metropolitan Museum.
+@Heliopolis|Heliopolis|31.3050,30.1300,8000|d
+w|1|-1400||?|Enclosure of the sun temple|Umfassungsmauer des Sonnentempels|rect:31.3040,30.1303,1100,900,100
+t|0|-2650||?|Temple of Ra-Atum|Tempel des Re-Atum|egyptian:31.3052,30.1300,240,90,280
+x|0|-1920||~|Obelisk of Senusret I|Obelisk Sesostris’ I.|circle:31.3075,30.1294,12
+t|1|-1250||?|Temple of Ramesses II|Tempel Ramses’ II.|egyptian:31.3000,30.1312,110,45,280
+@Avaris|Auaris|31.8240,30.7885,9000|d
+g|9|-1900|-1070|?|-||round:31.8170,30.7830 31.8280,30.7830 31.8290,30.7890 31.8260,30.7930 31.8190,30.7920 31.8160,30.7880
+h|2|-1750|-1070|?|Harbour basin|Hafenbecken|rect:31.8205,30.7898,300,200,60
+t|0|-1720|-1450|~|Temple III, a temple of the Syrian storm god|Tempel III, Tempel des syrischen Wettergottes|rect:31.8255,30.7872,32,21,330
+b|1|-1600|-1530|?|Palace of the Hyksos king Khayan|Palast des Hyksoskönigs Chajan|rect:31.8206,30.7866,120,88,10
+t|1|-1320|-1070|?|Temple of Seth|Seth-Tempel|egyptian:31.8262,30.7855,180,75,270
+b|1|-1470|-1390|?|Palaces of Thutmose III|Paläste Thutmosis’ III.|rect:31.8130,30.7890,240,160,40
+@Pi-Ramesses|Piramesse|31.8370,30.7990,9000|d
+g|9|-1290|-1070|?|-||round:31.8290,30.7970 31.8350,30.7930 31.8420,30.7950 31.8440,30.8010 31.8400,30.8050 31.8310,30.8030
+b|0|-1280|-1070|?|Palace of Ramesses II|Palast Ramses’ II.|rect:31.8365,30.8018,200,140,20
+t|0|-1270|-1070|?|Temple of Amun-Ra-Horakhty-Atum|Tempel des Amun-Re-Harachte-Atum|egyptian:31.8350,30.7995,220,80,270
+x|1|-1270|-1070|?|Stables and chariot garrison|Pferdeställe und Streitwagengarnison|rect:31.8392,30.7985,170,100,20
+@Bubastis|Bubastis|31.5135,30.5718,12000|d
+g|9|-3000||~|-||round:31.5085,30.5715 31.5125,30.5752 31.5165,30.5745 31.5190,30.5700 31.5170,30.5675 31.5130,30.5685
+t|0|-1870||~|Temple of Bastet|Bastet-Tempel|egyptian:31.5140,30.5712,180,50,105
+x|2|-850||~|Festival hall of Osorkon II|Festhalle Osorkons II.|l:31.51440,30.57110
+x|2|-350||~|Hall of Nectanebo II|Halle Nektanebos’ II.|l:31.51320,30.57140
+t|1|-2280||?|Ka temple of Pepi I|Ka-Tempel Pepis I.|rect:31.5108,30.5728,95,60,10
+b|1|-1800||?|Palace of the Middle Kingdom|Palast des Mittleren Reichs|rect:31.5160,30.5722,110,90,20
+n|1|-900||?|Cemetery of the cats|Katzenfriedhof|rect:31.5122,30.5750,150,70,45
+@Sais|Sais|30.7685,30.9695,9000|d
+w|1|-650||?|Enclosure at Kom Rebwa|Umfassungsmauer von Kom Rebwa|rect:30.7690,30.9712,750,675,0
+t|0|-660||?|Temple of Neith with the tombs of the Saite kings|Neith-Tempel mit den Gräbern der Saitenkönige|egyptian:30.7690,30.9698,200,80,270
+h|2|-660||?|Sacred lake|Heiliger See|rect:30.7690,30.9728,90,70,90
+g|2|-3000||~|The Great Pit, the old town|Die Große Grube, die alte Stadt|oval:30.7672,30.9664,420,380,90
+@Buto|Buto|30.7450,31.1960,10000|d
+g|9|-3500||~|-||round:30.7390,31.1990 30.7435,31.1997 30.7475,31.1965 30.7465,31.1935 30.7410,31.1905 30.7385,31.1940
+j|1|-3500|||Town mounds|Stadthügel|l:30.74130,31.19790
+w|1|-570||~|Enclosure|Umfassungsmauer|rect:30.7454,31.1967,300,200,58
+t|0|-570||~|Temple of Wadjet|Tempel der Wadjet|egyptian:30.7455,31.1967,65,31,238
+@Mendes|Mendes|31.5155,30.9580,10000|d
+g|9|-3000||~|-||round:31.5120,30.9580 31.5160,30.9625 31.5215,30.9610 31.5215,30.9530 31.5170,30.9490 31.5140,30.9530
+w|1|-560||?|Enclosure|Umfassungsmauer|poly:31.5126,30.9582 31.5145,30.9608 31.5180,30.9604 31.5172,30.9568 31.5143,30.9562
+t|0|-560||~|Temple of the ram god Banebdjedet|Tempel des Widdergottes Banebdjedet|egyptian:31.5150,30.9586,190,60,20
+x|0|-560|||Naos of Amasis, one of four granite shrines|Naos des Amasis, einer von vier Granitschreinen|circle:31.5147,30.9578,8
+@Thmuis|Thmuis|31.5170,30.9395,9000|d
+g|9|-450||~|-||round:31.5120,30.9440 31.5200,30.9450 31.5225,30.9390 31.5190,30.9340 31.5130,30.9350
+j|0|-450|||Town of the Greek and Roman period|Stadt der griechisch-römischen Zeit|l:31.51720,30.93960
+@Sebennytos|Sebennytos|31.2400,30.9620,12000|d
+t|0|-370||?|Temple of Onuris-Shu|Tempel des Onuris-Schu|egyptian:31.2388,30.9626,100,45,90
+@Athribis|Athribis (Benha)|31.1860,30.4690,12000|d
+t|0|-560||?|Temple of Khentekhtai|Tempel des Chentechtai|egyptian:31.1870,30.4702,100,45,180
+@Naukratis|Naukratis|30.5915,30.9000,11000|d
+g|9|-620||~|-||round:30.5890,30.9025 30.5930,30.9035 30.5945,30.9000 30.5935,30.8965 30.5900,30.8960 30.5885,30.8990
+t|0|-600||?|Sanctuary of Apollo|Apollon-Heiligtum|temple:30.5912,30.9012,30,15,280
+t|1|-570||?|Hellenion|Hellenion|rect:30.5928,30.9018,110,75,10
+t|1|-600||?|Sanctuary of Aphrodite|Aphrodite-Heiligtum|temple:30.5914,30.8992,14,8,280
+w|1|-300||?|Great Temenos, temple of Amun-Ra|Großer Temenos, Tempel des Amun-Re|rect:30.5925,30.8982,260,230,10
+@Leontopolis|Leontopolis|31.3555,30.6828,10000|d
+t|0|-860||?|Temple of the lion god Mahes|Tempel des Löwengottes Mahes|egyptian:31.3560,30.6832,110,45,270
+@Xois|Xois|30.9480,31.0880,10000|d
+t|0|-1250||?|Temple of Xois|Tempel von Xois|egyptian:30.9478,31.0890,100,45,270
+@Busiris|Busiris|31.2400,30.9128,10000|d
+t|0|-2400||?|Temple of Osiris|Osiris-Tempel|egyptian:31.2395,30.9125,100,45,270
+@Behbeit el-Hagar|Behbeit el-Hagar|31.2892,31.0280,14000|d
+w|1|-370||?|Enclosure|Umfassungsmauer|rect:31.2890,31.0282,362,241,100
+t|0|-370||~|Temple of Isis|Isis-Tempel|egyptian:31.2894,31.0278,80,55,280
+@Letopolis|Letopolis|31.1340,30.1235,10000|d
+t|0|-2600||?|Temple of Horus of Letopolis|Tempel des Horus von Letopolis|egyptian:31.1345,30.1235,100,45,180
+@Terenuthis|Terenuthis|30.7000,30.4300,10000|d
+t|0|-300||?|Temple of Hathor, built by Ptolemy I|Hathor-Tempel Ptolemaios’ I.|egyptian:30.7000,30.4300,50,25,90
+n|1|-300|400|?|Kom Abu Billo cemetery|Friedhof Kom Abu Billo|rect:30.6965,30.4310,300,200,45
+@Per-Sopdu|Per-Sopdu|31.6095,30.5540,10000|d
+t|0|-370||?|Temple of Sopdu with the naoi of Nectanebo I|Tempel des Sopdu mit den Naoi Nektanebos’ I.|egyptian:31.6095,30.5540,75,40,90
+@Per-Atum|Per-Atum|32.0990,30.5525,11000|d
+w|1|-610||?|Enclosure|Umfassungsmauer|rect:32.0988,30.5526,210,210,10
+t|0|-610||?|Temple of Atum|Atum-Tempel|egyptian:32.0984,30.5524,80,35,100
+x|1|-600||?|Storehouses|Lagerhäuser|rect:32.0995,30.5530,80,60,10
+@Tjaru|Tjaru|32.3670,30.9352,8000|d
+f|0|-1550|-1070|?|Fortress of Tjaru (Tell Heboua)|Festung Sile (Tell Heboua)|court:32.3669,30.9352,800,400,90,14
+@Pelusium|Pelusium|32.5455,31.0420,10000|d
+f|0|-500|1118|~|Fortress|Festung|court:32.5445,31.0412,400,200,80,8
+s|1|150||~|Roman theatre|Römisches Theater|theatre:32.5461,31.0425,110,180
+@Tell el-Balamun|Tell el-Balamun|31.5715,31.2590,8000|d
+w|1|-370||?|Enclosure of the 30th Dynasty|Umfassungsmauer der 30. Dynastie|rect:31.5715,31.2590,420,410,20
+t|0|-1280||?|Temple of Amun|Amun-Tempel|egyptian:31.5718,31.2592,130,50,290
+@Tell el-Yahudiya|Tell el-Jahudija|31.3330,30.2930,9000|d
+k|0|-1700||?|Earth rampart|Erdwall|court:31.3330,30.2930,450,450,0,40
+b|1|-1170||?|Palace of Ramesses III|Palast Ramses’ III.|rect:31.3322,30.2927,70,45,0
+t|1|-160|73|?|Temple of Onias|Tempel des Onias|rect:31.3352,30.2940,50,20,270
+@Taposiris Magna|Taposiris Magna|29.5186,30.9458,16000|d
+w|0|-280||~|Temple of Osiris|Osiris-Tempel|rect:29.5186,30.9458,84,84,75
+@Canopus|Kanopos|30.0835,31.3050,9000|d
+t|0|-240|391|?|Serapeum, temple of Serapis|Serapeum, Tempel des Serapis|temple:30.0830,31.3045,100,45,90
+@Thonis-Heracleion|Thonis-Herakleion|30.1330,31.3130,9000|d
+t|0|-450|-140|?|Temple of Amun-Gereb, sunk in the sea|Tempel des Amun-Gereb, im Meer versunken|egyptian:30.1330,31.3130,150,60,90
+h|1|-700|-140|?|Harbour basins|Hafenbecken|rect:30.1352,31.3125,250,150,20
+
+@Abu Rawash|Abu Roasch|31.0748,30.0322,14000|m
+p|0|-2525|||Pyramid of Djedefre|Pyramide des Djedefre|square:31.07494,30.03214
+t|1|-2525||~|Mortuary temple|Totentempel|rect:31.07610,30.03225,45,35,0
+r|2|-2525||~|Causeway|Aufweg|line:31.07640,30.03310 31.08050,30.03900 31.08600,30.04550
+@Zawyet el-Aryan|Saujet el-Arjan|31.1571,29.9365,7000|m
+p|0|-2640||~|Layer Pyramid|Schichtpyramide|rect:31.1611,29.9328,84,84,0
+p|1|-2520||?|Unfinished pyramid|Unvollendete Pyramide|rect:31.1517,29.9398,200,200,0
+@Lisht|Lischt|31.2232,29.5675,6500|m
+p|0|-1950|||Pyramid of Senusret I|Pyramide Sesostris’ I.|square:31.22116,29.56018
+w|3|-1950||~|-||rect:31.22150,29.56018,240,260,90
+t|1|-1950||~|Mortuary temple of Senusret I|Totentempel Sesostris’ I.|egyptian:31.22230,29.56018,80,30,90
+r|2|-1950||~|Causeway of Senusret I|Aufweg Sesostris’ I.|line:31.22290,29.56018 31.22750,29.55970
+p|0|-1970|||Pyramid of Amenemhat I|Pyramide Amenemhets I.|square:31.22530,29.57484
+t|1|-1970||~|Mortuary temple of Amenemhat I|Totentempel Amenemhets I.|rect:31.22605,29.57484,45,25,90
+@Meidum|Meidum|31.1575,29.3890,12000|m
+p|0|-2600|||Pyramid of Meidum|Pyramide von Meidum|rect:31.15713,29.38837,144,144,0
+t|1|-2600||~|Small temple at the pyramid|Kleiner Tempel an der Pyramide|rect:31.15795,29.38837,10,9,90
+r|2|-2600||~|Causeway|Aufweg|line:31.15820,29.38830 31.16030,29.38790
+n|1|-2600|||Mastaba 17|Mastaba 17|at:31.15858,29.38962
+n|2|-2600||?|Tombs of Rahotep and Nefermaat|Gräber von Rahotep und Nefermaat|rect:31.15560,29.39340,120,60,0+rect:31.15640,29.39420,80,50,0
+@Hawara|Hawara|30.8990,29.2733,12000|m
+p|0|-1840|||Pyramid of Amenemhat III|Pyramide Amenemhets III.|square:30.89886,29.27418
+t|0|-1840||~|The Labyrinth, mortuary temple of Amenemhat III|Das Labyrinth, Totentempel Amenemhets III.|egyptian:30.8989,29.27230,244,305,180
+n|1|50||?|Cemetery of the mummy portraits|Friedhof der Mumienporträts|rect:30.8995,29.2762,250,120,90
+@Lahun|Illahun|30.9745,29.2358,7500|m
+p|0|-1880|||Pyramid of Senusret II|Pyramide Sesostris’ II.|square:30.97074,29.23618
+t|1|-1880||?|Valley temple|Taltempel|rect:30.98020,29.23350,60,45,0
+j|0|-1880|-1700|?|Kahun, town of the pyramid builders|Kahun, Stadt der Pyramidenarbeiter|l:30.97980,29.23600
+w|1|-1880|-1700|?|-||rect:30.97980,29.23600,350,400,0
+@Gurob|Gurob|30.9515,29.2022,11000|m
+b|0|-1450|-1190|?|Palace of the royal women|Palast der königlichen Frauen|rect:30.9512,29.2025,240,230,20
+@Crocodilopolis (Shedet)|Krokodilopolis (Schedet)|30.8340,29.3230,9000|m
+w|1|-1840||?|Enclosure|Umfassungsmauer|rect:30.8335,29.3228,240,200,0
+t|0|-1840||?|Temple of the crocodile god Sobek|Tempel des Krokodilgottes Sobek|egyptian:30.8335,29.3228,150,60,180
+@Karanis|Karanis|30.9032,29.5186,18000|m
+g|9|-250|500|?|-||round:30.8985,29.5185 30.9030,29.5212 30.9085,29.5195 30.9070,29.5165 30.9010,29.5162
+t|0|60||~|South temple, of Pnepheros and Petesuchos|Südtempel des Pnepheros und Petesuchos|egyptian:30.90300,29.51790,22,15,90
+t|0|-30||~|North temple|Nordtempel|egyptian:30.90300,29.51970,18,11,0
+@Medinet Madi|Medinet Madi|30.6421,29.1931,26000|m
+t|0|-1810||~|Temple of Renenutet, Sobek and Horus|Tempel der Renenutet, des Sobek und des Horus|egyptian:30.64210,29.19310,60,16,180
+r|1|-100||~|Processional way with sphinxes|Prozessionsstraße mit Sphingen|line:30.64210,29.19275 30.64210,29.19150
+@Qasr Qarun (Dionysias)|Qasr Qarun (Dionysias)|30.4184,29.4060,20000|m
+t|0|-280||~|Temple of Sobek-Ra|Tempel des Sobek-Re|with:30.41828,29.40566
+f|1|290|450|?|Roman fortress|Römische Festung|court:30.4150,29.4056,94,81,0,4
+@Qasr el-Sagha|Qasr el-Sagha|30.6778,29.5951,40000|m
+t|0|-1870|||Temple of the Middle Kingdom, never finished|Nie vollendeter Tempel des Mittleren Reichs|with:30.67782,29.59513
+@Soknopaiou Nesos|Soknopaiou Nesos|30.6690,29.5340,16000|m
+w|1|-240|250|~|Enclosure|Umfassungsmauer|rect:30.6690,29.5344,123,84,0
+t|0|-240|250|~|Temple of Soknopaios|Tempel des Soknopaios|egyptian:30.6690,29.5343,60,19,180
+@Tebtunis|Tebtynis|30.7575,29.1070,16000|m
+w|1|-300||?|Enclosure|Umfassungsmauer|rect:30.7565,29.1060,114,53,0
+t|0|-300||?|Temple of Soknebtunis|Tempel des Soknebtynis|egyptian:30.7565,29.1058,50,24,0
+r|1|-300||?|Processional way|Prozessionsstraße|line:30.7565,29.1067 30.7565,29.1088
+
+@Heracleopolis|Herakleopolis|30.9345,29.0857,11000|c
+g|9|-3000||~|-||round:30.9335,29.0885 30.9375,29.0905 30.9395,29.0860 30.9385,29.0830 30.9345,29.0830
+t|0|-1870||~|Temple of the ram god Heryshef|Tempel des Widdergottes Herischef|egyptian:30.9348,29.0855,70,34,170
+n|1|-1000||?|Tombs of the 22nd Dynasty|Gräber der 22. Dynastie|rect:30.9360,29.0865,50,30,0
+@El-Hiba (Ankyronpolis)|El-Hibe (Ankyronpolis)|30.9220,28.7843,12000|c
+w|1|-1050||?|Town wall|Stadtmauer|round:30.9205,28.7862 30.9225,28.7865 30.9235,28.7835 30.9225,28.7815 30.9210,28.7830
+t|0|-940||?|Temple of Amun of Shoshenq I|Amun-Tempel Scheschonqs I.|egyptian:30.9220,28.7840,30,18,270
+@Oxyrhynchus|Oxyrhynchos|30.6555,28.5365,9000|c
+g|9|-300||?|-||round:30.6510,28.5385 30.6560,28.5410 30.6600,28.5380 30.6590,28.5320 30.6530,28.5315
+s|0|150||?|Theatre|Theater|theatre:30.6540,28.5345,121,180
+t|0|-250|391|?|Serapeum|Serapeum|temple:30.6560,28.5365,60,25,90
+@Akoris (Tehna)|Akoris (Tehna)|30.7758,28.1835,12000|c
+g|9|-1200||~|-||round:30.7752,28.1855 30.7768,28.1862 30.7780,28.1835 30.7768,28.1810 30.7755,28.1815
+t|0|-1250||?|Rock temple of Amun and Sobek|Felstempel des Amun und Sobek|egyptian:30.7772,28.1828,45,18,350
+@Zawyet el-Amwat|Saujet el-Amwat|30.8260,28.0520,12000|c
+p|0|-2610||?|Small step pyramid|Kleine Stufenpyramide|rect:30.8260,28.0520,23,23,0
+@Beni Hasan|Beni Hassan|30.8752,27.9308,24000|c
+n|0|-1950|||Tomb of Amenemhat|Grab des Amenemhet|rect:30.87542,27.93150,13,12,90
+n|0|-1900|||Tomb of Khnumhotep II|Grab Chnumhoteps II.|rect:30.87542,27.93125,13,12,90
+n|1|-2000|||Tomb of Baqet III|Grab Baqets III.|rect:30.87542,27.93060,13,11,90
+n|1|-2000|||Tomb of Khety|Grab des Cheti|rect:30.87525,27.93000,13,11,90
+j|2|-2100|||39 rock tombs of the Middle Kingdom|39 Felsgräber des Mittleren Reichs|l:30.87630,27.92940
+@Speos Artemidos|Speos Artemidos|30.8731,27.9042,30000|c
+t|0|-1470||~|Rock temple of Pakhet, cut under Hatshepsut|Felstempel der Pachet aus der Zeit Hatschepsuts|egyptian:30.87310,27.90400,13,13,0
+@Antinoopolis|Antinoupolis|30.8745,27.8085,9000|c
+g|9|130||~|-||round:30.8715,27.8095 30.8735,27.8135 30.8800,27.8130 30.8820,27.8070 30.8800,27.8030 30.8755,27.8045
+t|0|-1270||?|Temple of Ramesses II|Tempel Ramses’ II.|egyptian:30.8724,27.8088,80,32,230
+s|1|130||?|Theatre|Theater|theatre:30.8765,27.8060,80,330
+s|1|130||?|Hippodrome|Hippodrom|circus:30.8845,27.8105,300,75,20
+@Hermopolis|Hermopolis|30.8030,27.7818,9000|c
+w|1|-370||?|Enclosure of the 30th Dynasty|Umfassungsmauer der 30. Dynastie|rect:30.8025,27.7825,637,603,5
+t|0|-370||?|Temple of Thoth|Thot-Tempel|egyptian:30.8018,27.7832,120,57,185
+t|1|-1210||?|Temple of Amun|Amun-Tempel|egyptian:30.8003,27.7812,70,32,185
+x|1|-1270||?|Pylon of Ramesses II|Pylon Ramses’ II.|rect:30.8018,27.7810,65,10,95
+t|1|440||~|Basilica, on the ground of a Ptolemaic temple|Basilika auf dem Grund eines ptolemäischen Tempels|rect:30.8037,27.7817,66,32,90
+@Tuna el-Gebel|Tuna el-Gebel|30.7390,27.7370,9000|c
+n|0|-300||?|Tomb of Petosiris|Grab des Petosiris|temple:30.7390,27.7370,25,12,0
+n|1|-600||?|Galleries of the ibis and baboon mummies|Galerien der Ibis- und Pavianmumien|rect:30.7378,27.7378,200,90,20
+@Deir el-Bersha|Deir el-Berscha|30.9000,27.7500,12000|c
+n|0|-1850||?|Tomb of Djehutihotep and the nomarchs of the Hare nome|Grab des Djehutihotep und der Fürsten des Hasengaus|rect:30.9000,27.7500,120,20,90
+@Meir|Meir|30.7200,27.4560,12000|c
+n|0|-2300|-1780|?|Tombs of the nomarchs of Cusae|Gräber der Fürsten von Kusae|rect:30.7200,27.4560,250,30,0
+@Cusae|Kusae|30.8185,27.4402,12000|c
+t|0|-2300||?|Temple of Hathor|Hathor-Tempel|egyptian:30.8185,27.4402,70,30,90
+@Asyut|Assiut|31.1730,27.1740,7000|c
+t|0|-2100||?|Temple of the jackal god Wepwawet|Tempel des Schakalgottes Upuaut|egyptian:31.1790,27.1785,100,45,45
+n|0|-1950||?|Tomb of Hepdjefai I and the nomarchs|Grab des Hepdjefai I. und der Gaufürsten|rect:31.1680,27.1605,55,30,30
+@Badari|Badari|31.4240,26.9650,11000|c
+n|0|-4400|-4000|?|Cemeteries of the first farmers of Upper Egypt|Friedhöfe der ersten Bauern Oberägyptens|rect:31.4240,26.9650,200,100,0
+@Qau el-Kebir|Qau el-Kebir|31.5165,26.8990,11000|c
+t|0|-170|1821|?|Temple of Antaeus, washed away by the Nile in 1821|Tempel des Antaios, 1821 vom Nil weggespült|egyptian:31.5150,26.8985,70,45,270
+n|1|-1850||?|Terraced tombs of the nomarchs|Terrassengräber der Gaufürsten|rect:31.5200,26.9010,120,50,0
+
+@Athribis (Wannina)|Athribis (Wannina)|31.6665,26.5110,13000|u
+t|0|-80||~|Temple of the lion goddess Repit|Tempel der Löwengöttin Repit|egyptian:31.6668,26.5108,75,45,165
+t|1|-110||?|Temple of Ptolemy IX|Tempel Ptolemaios’ IX.|egyptian:31.6655,26.5115,60,30,165
+@Akhmim|Achmim|31.7462,26.5655,13000|u
+t|0|-1250||~|Temple precinct with the statue of Meritamun|Tempelbezirk mit der Statue der Meritamun|at:31.74635,26.56517
+t|0|-1450||?|Great temple of Min|Großer Tempel des Min|egyptian:31.7455,26.5672,200,80,225
+@Thinis|Thinis|31.9000,26.3300,11000|u
+j|0|-3200||?|City of the first kings, not found so far|Stadt der ersten Könige, bisher nicht gefunden|l:31.90000,26.33000
+@Beit Khallaf|Bet Challaf|31.7900,26.3200,12000|u
+n|0|-2640||?|Mastaba K 1, from the time of Djoser|Mastaba K 1 aus der Zeit Djosers|rect:31.7900,26.3200,85,45,0
+@Diospolis Parva|Diospolis Parva|32.2830,26.0200,11000|u
+t|0|-150||?|Temples of the Ptolemaic and Roman period|Tempel der ptolemäischen und römischen Zeit|egyptian:32.2830,26.0200,60,30,0
+@Coptos|Koptos|32.8162,25.9960,12000|u
+w|1|-280||?|Enclosure|Umfassungsmauer|rect:32.8164,25.9960,280,240,80
+t|0|-280||~|Temple of Min and Isis|Tempel des Min und der Isis|egyptian:32.8165,25.9966,100,45,262
+t|1|-1900||?|Middle temple|Mittlerer Tempel|egyptian:32.8160,25.9956,55,22,262
+t|1|-150||?|South temple, chapel of Geb|Südtempel, Kapelle des Geb|egyptian:32.8158,25.9948,30,15,262
+@Naqada|Naqada|32.7262,25.9485,11000|u
+n|0|-3100||?|Royal tomb of Neithhotep|Königsgrab der Neithhotep|rect:32.7230,25.8980,54,27,20
+t|0|-1900||?|Temple of Seth at Nubt|Seth-Tempel von Ombos|egyptian:32.7280,25.9500,60,30,70
+n|1|-4000|-3000|?|Cemetery with more than 2,000 graves|Friedhof mit über 2000 Gräbern|rect:32.7240,25.9465,350,250,20
+@Qus|Qus|32.7630,25.9150,12000|u
+t|0|-110||?|Temple of Haroeris and Heqet|Tempel des Haroeris und der Heket|egyptian:32.7630,25.9150,60,35,270
+@Medamud|Medamud|32.7087,25.7337,14000|u
+w|1|-250||?|Enclosure|Umfassungsmauer|rect:32.7088,25.7336,190,160,20
+t|0|-1870||~|Temple of Montu|Month-Tempel|egyptian:32.7089,25.7338,95,42,290
+h|1|-1450||?|Sacred lake|Heiliger See|rect:32.7082,25.7328,18,16,20
+@Hermonthis (Armant)|Hermonthis (Armant)|32.5443,25.6225,12000|u
+t|0|-2030||~|Temple of Montu-Ra with the pylon of Thutmose III|Tempel des Month-Re mit dem Pylon Thutmosis’ III.|egyptian:32.5443,25.6229,120,47,315
+t|1|-45|1861|?|Birth house of Cleopatra VII, pulled down in 1861|Geburtshaus Kleopatras VII., 1861 abgerissen|temple:32.5452,25.6220,46,18,315
+@Tod|Et-Tod|32.5335,25.5830,18000|u
+t|0|-1950||~|Temple of Montu|Month-Tempel|egyptian:32.53380,25.58300,60,27,275
+x|1|-1450||~|Barque station of Thutmose III|Barkenstation Thutmosis’ III.|temple:32.53320,25.58330,17,10,275
+@Gebelein|Gebelein|32.4835,25.4835,10000|u
+t|0|-2900||?|Temple of Hathor on the eastern hill|Hathor-Tempel auf dem Osthügel|egyptian:32.4850,25.4850,50,30,90
+n|1|-2100||?|Tomb of Iti|Grab des Iti|rect:32.4815,25.4860,30,20,60
+@Mo'alla|Moalla|32.5140,25.4700,12000|u
+n|0|-2100||?|Tomb of Ankhtifi|Grab des Anchtifi|rect:32.5140,25.4700,25,8,315
+@Esna|Esna|32.5563,25.2933,20000|u
+t|0|50|||Temple of Khnum, the columned hall|Chnum-Tempel, der Säulensaal|at:32.55620,25.29347
+t|1|-180||?|Temple behind it, below the town|Tempel dahinter, unter der Stadt|rect:32.55555,25.29355,50,37,95
+@Nekheb (El Kab)|Necheb (Elkab)|32.7982,25.1207,8500|u
+g|9|-3000||~|-||poly:32.7986,25.1238 32.8021,25.1200 32.7984,25.1173 32.7942,25.1200
+w|0|-370||~|Town wall, 11 metres thick|Stadtmauer, 11 Meter dick|line:32.7986,25.1238 32.8021,25.1200 32.7984,25.1173 32.7942,25.1200 32.7986,25.1238
+t|0|-1450||?|Temple of the vulture goddess Nekhbet|Tempel der Geiergöttin Nechbet|egyptian:32.7976,25.1189,95,32,135
+t|1|-1400||?|Temple of Thoth|Thot-Tempel|egyptian:32.7971,25.1187,60,20,135
+n|1|-1500|||Rock tombs, among them Ahmose son of Ibana|Felsgräber, darunter Ahmose, Sohn der Ibana|l:32.79860,25.12750
+@Nekhen (Hierakonpolis)|Nechen (Hierakonpolis)|32.7780,25.0960,9000|u
+g|9|-3500||~|-||poly:32.7777,25.0984 32.7800,25.0988 32.7812,25.0980 32.7808,25.0963 32.7785,25.0962 32.7772,25.0970
+t|0|-3100||?|Temple of Horus, find place of the Narmer Palette|Horus-Tempel, Fundort der Narmer-Palette|rect:32.7783,25.0968,48,30,45
+f|0|-2680||?|Enclosure of Khasekhemwy, the “Fort”|Umfassung des Chasechemui, das „Fort“|court:32.7722,25.0925,74,65,40,5
+@Gebel el-Silsila|Gebel es-Silsila|32.9320,24.6410,8000|u
+t|0|-1310||?|Rock temple of Horemheb|Felstempel des Haremhab|rect:32.9300,24.6428,21,12,95
+x|0|-1550||~|Sandstone quarries|Sandsteinbrüche|rect:32.9346,24.6440,350,60,10+rect:32.9335,24.6395,250,50,15
+
+@Kalabsha|Kalabscha|32.8670,23.5540,18000|n
+t|0|-25|||Temple of Mandulis, moved in 1963|Tempel des Mandulis, 1963 versetzt|egyptian:32.8670,23.5540,72,36,90
+@Beit el-Wali|Beit el-Wali|32.8650,23.5530,26000|n
+t|0|-1275||~|Rock temple of Ramesses II|Felstempel Ramses’ II.|egyptian:32.8650,23.5530,25,10,90
+@Dendur|Dendur|32.9310,23.3830,26000|n
+t|0|-15|||Temple of Isis, in New York since 1978|Isis-Tempel, seit 1978 in New York|temple:32.9310,23.3830,13,7,90
+@Gerf Hussein|Gerf Hussein|32.9000,23.2833,20000|n
+t|0|-1235||?|Rock temple of Ptah and Ramesses II|Felstempel des Ptah und Ramses’ II.|egyptian:32.9000,23.2833,70,28,90
+@Dakka|Dakka|32.7500,23.1830,18000|n
+t|0|-220||?|Temple of Thoth|Thot-Tempel|egyptian:32.7500,23.1830,55,25,0
+@Kubban|Kuban|32.7670,23.1830,14000|n
+f|0|-1950|-1070|?|Fortress guarding the road to the gold mines|Festung an der Straße zu den Goldminen|court:32.7670,23.1830,125,70,0,6
+@Wadi es-Sebua|Wadi es-Sebua|32.5330,22.7670,14000|n
+t|0|-1240||?|Temple of Ramesses II with an avenue of sphinxes|Tempel Ramses’ II. mit Sphingenallee|egyptian:32.5330,22.7670,109,40,135
+@Amada|Amada|32.2500,22.7170,24000|n
+t|0|-1440||?|Temple of Amun and Ra-Horakhty|Tempel des Amun und Re-Harachte|egyptian:32.2500,22.7170,22,9,120
+@Derr|Derr|32.2000,22.7330,22000|n
+t|0|-1250||?|Rock temple of Ramesses II|Felstempel Ramses’ II.|egyptian:32.2000,22.7330,33,14,330
+@Aniba|Aniba|32.0170,22.6670,11000|n
+f|1|-1950|-1070|?|Town and fortress of Miam|Stadt und Festung Miam|court:32.0170,22.6670,400,200,60,8
+t|0|-1470|-1070|?|Temple of Horus of Miam|Tempel des Horus von Miam|egyptian:32.0178,22.6675,50,25,150
+@Qasr Ibrim|Qasr Ibrim|31.9915,22.6502,16000|n
+f|0|-1000|1811|?|Fortress on the rock|Festung auf dem Felsen|court:31.9915,22.6502,220,120,30,5
+t|1|-680||?|Temple of Taharqa|Tempel des Taharqa|egyptian:31.9918,22.6500,20,10,210
+t|1|700|1500|?|Cathedral|Kathedrale|rect:31.9912,22.6504,32,19,90
+@Faras|Faras|31.4830,22.2000,12000|n
+t|0|-1330||?|Temple of Tutankhamun|Tempel des Tutanchamun|egyptian:31.4830,22.2000,55,25,90
+t|0|630|1200|?|Cathedral with the wall paintings, now in Warsaw and Khartoum|Kathedrale mit den Wandbildern, heute in Warschau und Khartum|rect:31.4850,22.2010,24,23,90
+@Buhen|Buhen|31.2830,21.9170,13000|n
+f|0|-1860|-1070|?|Fortress|Festung|court:31.2830,21.9170,150,138,0,6
+t|1|-1470|-1070|?|Temple of Horus, built by Hatshepsut|Horus-Tempel der Hatschepsut|temple:31.2833,21.9163,30,16,90
+
+@Hibis|Hibis|30.5560,25.4768,17000|o
+t|0|-520||~|Temple of Amun, built under Darius I|Amun-Tempel, unter Dareios I. gebaut|egyptian:30.5560,25.4768,44,19,90
+r|1|-380||~|Avenue with gateways|Allee mit Toren|line:30.5563,25.4768 30.5574,25.4768
+@Dush|Duch|30.7163,24.5802,20000|o
+t|0|80||~|Temple of Osiris and Isis|Tempel des Osiris und der Isis|egyptian:30.71630,24.58020,28,8,0
+f|1|80||~|Fort|Festung|court:30.71620,24.57980,95,60,0,3
+@Siwa|Siwa|25.5440,29.2000,9000|o
+t|0|-560||~|Temple of the oracle of Amun, visited by Alexander|Orakeltempel des Amun, den Alexander besuchte|egyptian:25.54460,29.20140,22,14,190
+t|0|-360||?|Temple of Umm Ubayda|Tempel von Umm Ubaida|egyptian:25.54410,29.19810,50,20,0
+n|1|-600|||Gebel el-Mawta, rock tombs|Gebel el-Mawta, Felsgräber|l:25.52530,29.21150
+@Deir el-Hagar|Deir el-Hagar|28.7805,25.6645,22000|o
+w|1|60||?|Enclosure|Umfassungsmauer|rect:28.7805,25.6645,80,42,90
+t|0|60||~|Temple of Amun, Mut and Khonsu|Tempel des Amun, der Mut und des Chons|egyptian:28.7804,25.6645,16,7,90
+@Mut el-Kharab|Mut el-Charab|28.9780,25.4840,12000|o
+w|1|-1100||?|Enclosure|Umfassungsmauer|rect:28.9780,25.4840,240,180,0
+t|0|-1450||?|Temple of Seth|Seth-Tempel|egyptian:28.9780,25.4840,60,25,90
+@Balat (Ayn Asil)|Balat (Ain Asil)|29.2670,25.5580,12000|o
+b|0|-2280|-2050|?|Palace of the governors of the oasis|Palast der Statthalter der Oase|rect:29.2670,25.5580,150,100,0
+@Bahariya|Bahrija|28.8575,28.3475,12000|o
+t|0|-560||?|Chapels of Ain el-Muftella|Kapellen von Ain el-Muftella|rect:28.8569,28.3466,12,8,0+rect:28.8571,28.3469,14,8,0
+n|1|-570|||Tomb of Banentiu, Qarat Qasr Salim|Grab des Banentiu, Qarat Qasr Salim|l:28.87230,28.35150
+@Serabit el-Khadim|Serabit el-Chadim|33.4594,29.0367,20000|o
+t|0|-1950|||Temple of Hathor, the lady of turquoise|Tempel der Hathor, der Herrin des Türkis|at:33.45941,29.03671
+@Wadi el-Jarf|Wadi al-Dscharf|32.6560,28.8890,9000|o
+h|0|-2560|-2530|?|Harbour of Khufu with its jetty|Hafen des Cheops mit seiner Mole|rect:32.6600,28.8890,200,30,90
+x|1|-2560|-2530|?|Galleries where the oldest papyri were found|Galerien, Fundort der ältesten Papyri|rect:32.6480,28.8880,120,40,0
+@Mersa Gawasis|Mersa Gawasis|34.0364,26.5572,11000|o
+h|0|-1950|-1750|?|Harbour for the voyages to Punt|Hafen für die Fahrten nach Punt|l:34.03700,26.55700
+x|1|-1950|-1750|?|Galleries with ropes and ship timbers|Galerien mit Tauen und Schiffshölzern|rect:34.0355,26.5578,80,25,60
+@Berenice|Berenike|35.4760,23.9100,11000|o
+t|0|-250||?|Temple of Serapis|Serapis-Tempel|egyptian:35.4758,23.9103,27,14,90
+h|1|-275|550|?|Harbour|Hafen|rect:35.4775,23.9080,250,120,0
+@Myos Hormos|Myos Hormos|34.2420,26.1568,11000|o
+h|0|-250|250|?|Harbour for the trade with India|Hafen für den Handel mit Indien|rect:34.2430,26.1570,220,90,30
+@Mons Claudianus|Mons Claudianus|33.4867,26.8092,16000|o
+f|0|80|250|?|Fort of the quarry|Festung am Steinbruch|court:33.4867,26.8092,75,70,20,3
+t|1|117|250|?|Temple of Serapis|Serapis-Tempel|temple:33.4863,26.8098,25,14,110
+@Mons Porphyrites|Mons Porphyrites|33.3010,27.2476,14000|o
+f|0|18|400|?|Fort of the porphyry quarries|Festung an den Porphyrbrüchen|court:33.3010,27.2476,85,55,0,3
+t|1|117|400|?|Temple of Serapis|Serapis-Tempel|temple:33.3014,27.2470,20,12,90
+@Zawyet Umm el-Rakham|Saujet Umm el-Racham|27.0437,31.3965,12000|o
+f|0|-1270|-1210|?|Fortress of Ramesses II|Festung Ramses’ II.|court:27.0437,31.3965,140,140,0,5
+t|1|-1270|-1210|?|Temple of Ptah and Sekhmet|Tempel des Ptah und der Sachmet|egyptian:27.0434,31.3968,20,12,0
