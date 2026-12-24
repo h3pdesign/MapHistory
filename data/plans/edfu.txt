@@ -1,0 +1,14 @@
+# Edfu. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Outlines from OpenStreetMap. Building history after the temple's own inscriptions.
+g|9|-2400||?|-||poly:32.8700,24.9795 32.8740,24.9800 32.8752,24.9785 32.8748,24.9765 32.8725,24.9755 32.8700,24.9768
+h|0||||Nile|Nil|water:نهر النيل
+j|1|-2400||~|Tell Edfu, the old town|Tell Edfu, die alte Stadt|l:32.87130,24.97800
+t|0|-237|||Temple of Horus|Horustempel|at:32.87372,24.97801
+t|1|-140|||First hypostyle hall|Erster Säulensaal|at:32.87349,24.97799
+t|2|-212|||Second hypostyle hall|Zweiter Säulensaal|at:32.87350,24.97816
+t|2|-212|||Hall of offerings|Opfersaal|at:32.87350,24.97823
+t|2|-212|||Sanctuary|Sanktuar|at:32.87351,24.97837
+t|1|-140|||Birth house|Geburtshaus|at:32.87294,24.97677
+x|0|-57||~|Pylon|Pylon|rect:32.87349,24.97732,68,11,92
+a|2|-116||~|Court of offerings|Opferhof|rect:32.87349,24.97760,46,42,92

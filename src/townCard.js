@@ -1,5 +1,6 @@
 import {language} from './i18n.js'
 import {read} from './vectorMap.js'
+import {planOf} from './plans.js'
 
 // What a click or tap on a town or site of a drawn map opens. While a map draws, it adds a mark for each
 // place to view.towns through town() in vectorMap.js. The dates and the names of today come from
@@ -85,13 +86,14 @@ function when([kind,year,precision,about]){
   const y=Math.abs(year)
   // The usual time of a kind of monument, with an open end where there is none.
   if(kind==='u')return precision?y+(year<0&&precision>0?era(year):'')+t(' to ',' bis ')+Math.abs(precision)+(precision<0?era(precision):year<0?t(' CE',' n. Chr.'):''):t('from about ','ab etwa ')+y+era(year)
-  if(kind==='s')return year<0&&precision>0?y+era(year)+t(' to ',' bis ')+precision+t(' CE',' n. Chr.'):y+'–'+Math.abs(precision)+era(precision)
-  const text=precision===6?order(Math.ceil(y/1000))+t(' millennium',' Jahrtausend'):precision===7?order(Math.ceil(y/100))+t(' century',' Jahrhundert'):precision===8?Math.floor(y/10)*10+t('s','er Jahre'):String(y)
+  if('sitk'.includes(kind)&&year!==precision)return (about?t('about ','etwa '):'')+(year<0&&precision>0?y+era(year)+t(' to ',' bis ')+precision+t(' CE',' n. Chr.'):y+'–'+Math.abs(precision)+era(precision))
+  const text=precision===year?String(y):precision===6?order(Math.ceil(y/1000))+t(' millennium',' Jahrtausend'):precision===7?order(Math.ceil(y/100))+t(' century',' Jahrhundert'):precision===8?Math.floor(y/10)*10+t('s','er Jahre'):String(y)
   return (about?t('about ','etwa '):'')+text+era(year)
 }
 const kinds={
   f:['Founded','Gegründet'],h:['Inhabited since','Besiedelt seit'],m:['First recorded','Erste Erwähnung'],
   d:['Dates from','Stammt von'],e:['Founded or first recorded','Gegründet oder erstmals erwähnt'],r:['Town since','Stadt seit'],
+  i:['Inhabited','Bewohnt'],t:['Heyday','Blütezeit'],k:['Radiocarbon dates','Radiokohlenstoffdaten'],
   s:['Known from the period','Bekannt aus der Zeit'],u:['Usual time of this kind','Übliche Zeit dieser Art'],b:['Existed by','Bestand spätestens']
 }
 const lands={}
@@ -116,6 +118,7 @@ export function townLine(record,name){
 }
 const books={
   a:['Atlas of Hillforts','Atlas of Hillforts','https://doi.org/10.5281/zenodo.23649936'],Q:['Wikidata','Wikidata','https://www.wikidata.org'],
+  c:['Radiocarbon databank for Chinese archaeology','Datenbank der Radiokohlenstoffdaten zur Archäologie Chinas','https://doi.org/10.5281/zenodo.17107786'],
   g:['Phoenicians, Greek colonies and Carthage','Phönizier, griechische Kolonien und Karthago','historical-maps.md#phoenicians-greek-colonies-and-carthage'],
   o:['Arctic and Antarctica','Arktis und Antarktis','historical-maps.md#arctic-and-antarctica'],d:['MapHistory','MapHistory','historical-maps.md'],
   i:['Road book of Villuga, 1546','Straßenbuch von Villuga, 1546'],h:['Gough Map, about 1370','Gough-Karte, um 1370'],t:['List of medieval towns, about 1300','Liste mittelalterlicher Städte, um 1300']
@@ -126,11 +129,19 @@ function source(code){
   if(book)return [t(...book),book[2]&&(book[2].startsWith('https')?'':'https://github.com/h3pdesign/MapHistory/blob/main/docs/')+book[2]]
   return {Q:['Wikidata','https://www.wikidata.org/wiki/'+code],p:['Pleiades','https://pleiades.stoa.org/places/'+id],v:['Viabundus','https://doi.org/10.5281/zenodo.25012263'],e:['Open Domesday','https://opendomesday.org/place/'+id+'/']}[code[0]]
 }
-export async function townCard(section,{about}){
+// open(plan) shows the ground plan of the place, where there is one.
+export async function townCard(section,{about},open){
   const make=(tag,text='',name='')=>Object.assign(document.createElement(tag),{textContent:text,className:name})
   const facts=make('dl','','townFacts'),foot=make('div','','townSources')
   section.style.setProperty('--tone',about.colour)
   section.append(make('h2',t(...about.names)),facts,foot)
+  const plan=open&&planOf(about.place,about.names)
+  if(plan){
+    const links=make('div','','tripLinks'),show=make('button',t('Show the ground plan','Grundriss zeigen'),'followRoute')
+    show.onclick=()=>open(plan)
+    links.append(show)
+    foot.before(links)
+  }
   facts.textContent='…'
   const record=await townRecord(about.place)
   if(!section.isConnected)return
@@ -146,7 +157,7 @@ export async function townCard(section,{about}){
     story.append(make('p',t(en,de)))
     facts.before(story)
   }
-  if(!dates.some(([kind])=>'fhmedu'.includes(kind))&&!(site&&(dates.length||text)))row(site?t('Date','Datierung'):t('Founded','Gegründet'),t('Not known','Nicht bekannt'))
+  if(!dates.some(([kind])=>'fhimedku'.includes(kind))&&!(site&&(dates.length||text)))row(site?t('Date','Datierung'):t('Founded','Gegründet'),t('Not known','Nicht bekannt'))
   for(const date of dates)row(t(...kinds[date[0]]),when(date))
   const today=record?now(record[4]):''
   if(today)row(t('Today','Heute'),today)

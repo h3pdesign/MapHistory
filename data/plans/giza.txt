@@ -1,0 +1,54 @@
+# Giza. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Outlines from OpenStreetMap. Causeways, temples without an outline, the harbour and the town are placed after the
+# excavation reports of Reisner, Junker, Hassan and Ancient Egypt Research Associates.
+g|9|-2600||~|-||poly:31.1215,29.9830 31.1270,29.9838 31.1330,29.9835 31.1385,29.9812 31.1402,29.9775 31.1404,29.9735 31.1412,29.9718 31.1408,29.9672 31.1370,29.9668 31.1330,29.9695 31.1255,29.9692 31.1215,29.9745
+h|2|-2560|-2300|?|Harbour of the pyramids|Hafen der Pyramiden|poly:31.1402,29.9764 31.1440,29.9766 31.1444,29.9724 31.1414,29.9722 31.1404,29.9740
+h|1|-2560|-2300|?|Khufu Canal, branch of the Nile|Cheops-Kanal, Arm des Nils|line:31.1452,29.9900 31.1458,29.9845 31.1450,29.9790 31.1454,29.9720 31.1462,29.9660 31.1466,29.9600
+# Khufu
+p|0|-2560|||Great Pyramid of Khufu|Große Pyramide des Cheops|square:31.13421,29.97917
+w|3|-2560||~|-||line:31.13278,29.97792 31.13562,29.97792 31.13562,29.98042 31.13278,29.98042 31.13278,29.97792
+t|2|-2560||~|Mortuary temple of Khufu|Totentempel des Cheops|rect:31.13582,29.97922,52,40,0
+r|1|-2560||?|Causeway of Khufu|Aufweg des Cheops|line:31.13604,29.97922 31.14300,29.98210
+t|2|-2560||?|Valley temple of Khufu|Taltempel des Cheops|rect:31.14320,29.98220,50,35,66
+p|1|-2560|||Pyramid of Hetepheres I|Pyramide der Hetepheres I.|square:31.13621,29.97887
+p|1|-2560|||Pyramid of Meritites I|Pyramide der Meritites I.|square:31.13621,29.97834
+p|1|-2560|||Pyramid of Henutsen|Pyramide der Henutsen|square:31.13620,29.97788
+x|2|-2560|||Boat pits|Bootsgruben|osm:مراكب الشمس@31.13567,29.97976+osm:مراكب الشمس@31.13569,29.97863
+x|3|-2560|||Boat pit|Bootsgrube|at:31.13600,29.97811
+n|2|-2560|||Tomb of Hemiunu|Grab des Hemiunu|at:31.12994,29.97937
+n|2|-2550|||Tomb of Duaenre|Grab des Duaenre|at:31.13200,29.97839
+n|3|-2380|||Tomb of Seshemnefer III|Grab des Seschemnofer III.|at:31.13198,29.97992
+n|3|-2400|||Tomb of Penmeru|Grab des Penmeru|at:31.13189,29.98069
+j|1|-2560|||Western Cemetery|Westfriedhof|l:31.13070,29.97940
+j|1|-2550|||Eastern Cemetery|Ostfriedhof|l:31.13740,29.97850
+# Khafre
+p|0|-2520|||Pyramid of Khafre|Pyramide des Chephren|square:31.13074,29.97599
+w|3|-2520||~|-||line:31.12940,29.97482 31.13204,29.97482 31.13204,29.97716 31.12940,29.97716 31.12940,29.97482
+p|3|-2520|||Subsidiary pyramid|Nebenpyramide|square:31.13075,29.97468
+t|1|-2520|||Mortuary temple of Khafre|Totentempel des Chephren|at:31.13254,29.97599
+r|1|-2520||~|Causeway of Khafre|Aufweg des Chephren|line:31.13312,29.97592 31.13800,29.97482
+t|1|-2520||~|Valley temple of Khafre|Taltempel des Chephren|rect:31.13826,29.97473,45,45,0
+x|0|-2520|||Great Sphinx|Große Sphinx|at:31.13751,29.97528
+t|1|-2520||~|Sphinx temple|Sphinxtempel|rect:31.13828,29.97521,46,44,0
+t|2|-1420||~|Temple of Amenhotep II|Tempel Amenophis’ II.|rect:31.13806,29.97560,32,24,130
+n|1|-2500|||Tomb of Khentkawes I|Grab der Chentkaus I.|at:31.13547,29.97339
+j|1|-2510|||Central Field|Zentralfeld|l:31.13600,29.97445
+# Menkaure
+p|0|-2490|||Pyramid of Menkaure|Pyramide des Mykerinos|square:31.12826,29.97251
+p|2|-2490|||Pyramid G III a|Pyramide G III a|square:31.12830,29.97162
+p|2|-2490|||Pyramid G III b|Pyramide G III b|square:31.12781,29.97163
+p|2|-2490|||Pyramid G III c|Pyramide G III c|square:31.12734,29.97162
+t|2|-2490||~|Mortuary temple of Menkaure|Totentempel des Mykerinos|rect:31.12912,29.97251,54,54,0
+r|1|-2490||~|Causeway of Menkaure|Aufweg des Mykerinos|line:31.12942,29.97251 31.13610,29.97251
+t|1|-2490|||Valley temple of Menkaure|Taltempel des Mykerinos|at:31.13637,29.97251
+x|2|-2490|||Quarry of Menkaure|Steinbruch des Mykerinos|at:31.13048,29.97119
+# The town of the builders
+w|0|-2520|||Wall of the Crow|Krähenmauer|walls:جدار الغراب
+x|1|-2520|-2470|?|Town of the pyramid builders|Stadt der Pyramidenbauer|poly:31.13850,29.97175 31.14080,29.97195 31.14075,29.97000 31.13870,29.97000
+x|3|-2520|-2470|?|Galleries|Galerien|rect:31.13935,29.97135,150,35,95+rect:31.13935,29.97092,150,35,95
+n|1|-2540||~|Tombs of the pyramid builders|Gräber der Pyramidenbauer|poly:31.13640,29.97110 31.13720,29.97120 31.13730,29.96990 31.13650,29.96990
+# Unnamed tombs
+z|9|-2560|||||poly:31.12600,29.98260 31.12830,29.98260 31.12980,29.98110 31.13080,29.98145 31.13260,29.98130 31.13270,29.97800 31.12700,29.97800
+z|9|-2550|||||poly:31.13360,29.97790 31.13630,29.97790 31.13640,29.97950 31.13840,29.97950 31.13840,29.97670 31.13400,29.97690
+z|9|-2510|||||poly:31.13280,29.97560 31.13740,29.97510 31.13800,29.97420 31.13660,29.97340 31.13450,29.97300 31.13290,29.97280 31.13280,29.97440

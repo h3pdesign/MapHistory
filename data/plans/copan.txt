@@ -1,0 +1,25 @@
+# Copán, Maya Oxwitik. scripts/plans.py describes the columns.
+g|9|426|||-||round:-89.1447,14.8395 -89.1436,14.8412 -89.1408,14.8412 -89.1398,14.8390 -89.1403,14.8362 -89.1408,14.8350 -89.1424,14.8350 -89.1436,14.8372
+# The river of today; it carried off the eastern edge of the Acropolis before it was moved
+h|0||||Copán River|Río Copán|water:Río Copán
+j|0|427|||Acropolis|Akropolis|l:-89.14150,14.83730
+f|1|427||~|-||with:-89.14143,14.83739,5000+with:-89.14220,14.83686,5000+with:-89.14123,14.83835,5000
+a|0|650||~|Great Plaza|Großer Platz|poly:-89.1427,14.8403 -89.1420,14.8404 -89.1417,14.8396 -89.1418,14.8390 -89.1427,14.8390
+x|2|730|||Structure 2 and the northern steps|Bau 2 und die nördlichen Stufen|with:-89.14267,14.83999,3000
+t|1|731|||Structure 4|Bau 4|with:-89.14207,14.83948
+s|0|738|||Ball court|Ballspielplatz|with:-89.14182,14.83855+rect:-89.14150,14.83855,30,14,0
+t|0|710|754|~|Temple 26|Tempel 26|rect:-89.14120,14.83826,48,44,0
+t|0|755||~|Temple 26 with the Hieroglyphic Stairway|Tempel 26 mit der Hieroglyphentreppe|rect:-89.14120,14.83826,48,44,0
+t|0|773||~|Temple 11, of the Inscriptions|Tempel 11, der Inschriften|rect:-89.14178,14.83763,45,24,88
+n|0|550|699|?|Rosalila temple|Rosalila-Tempel|rect:-89.14122,14.83705,18,12,88
+t|0|776||~|Temple 16, over Rosalila|Tempel 16, über Rosalila|rect:-89.14126,14.83705,44,40,88
+t|1|715||~|Temple 22|Tempel 22|rect:-89.14103,14.83790,28,16,88
+b|2|746||~|Temple 22A, council house|Tempel 22A, Ratshaus|rect:-89.14127,14.83788,18,12,88
+n|2|801||~|Temple 18|Tempel 18|rect:-89.14087,14.83680,15,13,88
+a|2|650||~|East Court|Osthof|rect:-89.14102,14.83758,32,28,0
+a|2|650||~|West Court|Westhof|rect:-89.14182,14.83722,34,48,0
+b|1|780|||Residence of Yax Pasaj|Residenz des Yax Pasaj|with:-89.14126,14.83611+with:-89.14090,14.83613+with:-89.14131,14.83568+with:-89.14155,14.83577+with:-89.14108,14.83572
+b|2|750|||Southern palace group|Südliche Palastgruppe|with:-89.14199,14.83618+with:-89.14220,14.83602+with:-89.14185,14.83588
+r|1|700||?|Causeway to Las Sepulturas|Damm nach Las Sepulturas|line:-89.1408,14.8402 -89.1370,14.8412 -89.1335,14.8420
+j|1|650||?|Las Sepulturas, houses of nobles|Las Sepulturas, Häuser des Adels|l:-89.1325,14.8421
+z|9|426|||||poly:-89.1441,14.8408 -89.1400,14.8408 -89.1400,14.8354 -89.1427,14.8354 -89.1436,14.8380

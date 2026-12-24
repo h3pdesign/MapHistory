@@ -1,0 +1,25 @@
+# Amarna, the city of Akhenaten. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Walls from OpenStreetMap. Sizes of the great buildings after the Amarna Project.
+g|9|-1347|-1325|?|-||poly:30.8880,27.6240 30.8905,27.6400 30.8940,27.6490 30.8965,27.6570 30.9000,27.6660 30.9015,27.6730 30.9070,27.6730 30.9065,27.6640 30.9050,27.6560 30.9050,27.6470 30.9025,27.6420 30.8990,27.6350 30.8950,27.6240
+h|0||||Nile|Nil|water:نهر النيل
+j|1|-1347|-1325||Central city|Stadtmitte|l:30.89900,27.64700
+j|1|-1347|-1325|~|Main city|Südstadt|l:30.89550,27.63800
+j|1|-1347|-1325|~|North suburb|Nordvorstadt|l:30.90250,27.65800
+j|2|-1347|-1325|~|Northern tombs|Nordgräber|l:30.92700,27.66350
+j|2|-1347|-1325|~|Southern tombs|Südgräber|l:30.92000,27.61550
+r|0|-1347|-1325|~|Royal Road|Königsstraße|line:30.89120,27.63000 30.89520,27.64460 30.89640,27.64970 30.89950,27.66000 30.90250,27.66950
+t|0|-1345|-1316|~|Great Aten Temple|Großer Aton-Tempel|court:30.90010,27.64870,800,300,105,6
+t|1|-1345|-1316|?|Long Temple|Langer Tempel|rect:30.89830,27.64920,210,32,105
+t|1|-1345|-1316|~|Sanctuary|Sanktuar|rect:30.90130,27.64830,48,32,105
+t|0|-1345|-1316|~|Small Aten Temple|Kleiner Aton-Tempel|court:30.89630,27.64530,191,111,105,5
+b|1|-1345|-1325|~|King’s House|Haus des Königs|court:30.89655,27.64655,138,120,105,4
+b|0|-1345|-1325|?|Great Palace|Großer Palast|rect:30.89455,27.64680,580,150,14
+b|2|-1335|-1325|?|Coronation Hall|Krönungshalle|rect:30.89385,27.64480,130,135,14
+x|2|-1345|-1325|?|Bridge over the Royal Road|Brücke über die Königsstraße|rect:30.89560,27.64680,40,9,105
+x|1|-1345|-1325|~|Records office, find spot of the Amarna letters|Archiv, Fundort der Amarna-Briefe|l:30.89840,27.64620
+x|2|-1345|-1325|~|Barracks of the police|Kaserne der Polizei|l:30.90130,27.64510
+b|0|-1345|-1325||North Palace|Nordpalast|at:30.90351,27.66995
+t|1|-1345|-1325|~|Kom el-Nana, sun temple|Kom el-Nana, Sonnentempel|l:30.88870,27.61934
+z|9|-1347|-1325||||poly:30.8925,27.6430 30.9045,27.6430 30.9045,27.6525 30.8960,27.6525
+z|9|-1347|-1325||||poly:30.9020,27.6690 30.9048,27.6690 30.9048,27.6710 30.9020,27.6710

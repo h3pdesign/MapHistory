@@ -26,6 +26,7 @@ function source(link,sources){
   if(typeof link==='number')return {credit:sources[link][0],source:sources[link][1]}
   if(link[0]==='p')return {credit:'Pleiades',source:'https://pleiades.stoa.org/places/'+link.slice(1)}
   if(link[0]==='w')return {credit:'Wikidata',source:'https://www.wikidata.org/wiki/'+link.slice(1)}
+  if(link[0]==='v')return {credit:'Vici.org',source:'https://vici.org/vici/'+link.slice(1)}
   return link==='a'?{credit:'Ancient World Mapping Center',source:'https://github.com/AWMC/geodata'}:{credit:'MapHistory',source:project}
 }
 // What the card says about one aqueduct.

@@ -1,0 +1,17 @@
+# Abu Simbel. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Both temples were cut from the cliff and rebuilt 65 metres higher and about 200 metres back from the river between
+# 1964 and 1968. The plan shows them where they stand now. Outlines from OpenStreetMap, rooms simplified.
+g|9|-1265||?|-||poly:31.6242,22.3362 31.6250,22.3357 31.6268,22.3372 31.6276,22.3383 31.6266,22.3391 31.6255,22.3384 31.6244,22.3374
+t|0|-1265|||Great temple of Ramesses II|Großer Tempel Ramses’ II.|at:31.62532,22.33689
+x|1|-1265||~|Façade with the four colossi|Fassade mit den vier Kolossen|rect:31.62563,22.33682,38,5,14
+t|2|-1265||~|Hall of the Osiris pillars|Halle der Osirispfeiler|rect:31.62550,22.33685,18,17,104
+t|2|-1265||~|Second hall|Zweite Halle|rect:31.62536,22.33688,8,11,104
+t|1|-1265||~|Sanctuary|Sanktuar|rect:31.62519,22.33691,7,4,104
+x|3|-1265||~|Side chambers|Seitenkammern|l:31.62536,22.33707
+a|3|-1265||~|Terrace|Terrasse|rect:31.62574,22.33680,14,40,104
+t|2|-1265||~|Sun chapel|Sonnenkapelle|rect:31.62572,22.33704,7,4,104
+t|2|-1265||~|South chapel|Südkapelle|rect:31.62562,22.33656,7,5,104
+t|0|-1260|||Temple of Hathor and Nefertari|Tempel der Hathor und der Nefertari|at:31.62661,22.33779
+x|2|-1260||~|Façade with six statues|Fassade mit sechs Statuen|rect:31.62676,22.33759,28,4,56
+t|3|-1260||~|Hall of the Hathor pillars|Halle der Hathorpfeiler|rect:31.62669,22.33769,11,10,146

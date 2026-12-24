@@ -15,6 +15,7 @@ import {relatedTo} from './related.js'
 //             AtlasModel.closest on Apple TV.
 //   span      first and last year that the map describes, for the view of all maps of a period in
 //             periodMap.js. Without it the map counts for a century from its year
+//   plans     first and last year of the city plans that it offers, if its places are older or younger than its span
 //   box       west, south, east, north of what it draws. Maps outside the view do not load there
 //   over      true for a map that lies over those of the same time, such as a polar map, and never replaces one
 //   land      box of its borders, if its routes reach much further

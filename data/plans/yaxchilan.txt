@@ -1,0 +1,23 @@
+# Yaxchilán, Maya Pa' Chan. scripts/plans.py describes the columns.
+g|9|359|||-||round:-90.9684,16.9011 -90.9680,16.8990 -90.9676,16.8960 -90.9658,16.8958 -90.9640,16.8975 -90.9625,16.8983 -90.9632,16.8992 -90.9643,16.9005 -90.9655,16.9011
+h|0||||Usumacinta|Usumacinta|water:Río Usumacinta
+a|0|450|||Great Plaza|Großer Platz|at:-90.96409,16.89932,5000+at:-90.96533,16.90041,1000
+r|1|756|||Great Stairway|Große Treppe|road:La Escalera grande
+t|0|756|||Structure 33, of Bird Jaguar IV|Bau 33, des Vogel-Jaguar IV.|at:-90.96479,16.89866
+b|0|726|||Structure 23, of Lady K'abal Xook|Bau 23, der K'abal Xook|at:-90.96446,16.89940
+x|2|732|||Structure 44, West Acropolis|Bau 44, Westakropolis|at:-90.96702,16.89973
+b|2|752|||Structure 42|Bau 42|at:-90.96687,16.89960
+b|2|740|||West Acropolis|Westakropolis|at:-90.96725,16.89970+at:-90.96716,16.89948+at:-90.96713,16.89989
+t|0|740|||Structure 41, South Acropolis|Bau 41, Südakropolis|with:-90.96654,16.89653
+t|1|755|||Structure 40|Bau 40|with:-90.96664,16.89676
+t|1|755|||Structure 39|Bau 39|with:-90.96668,16.89701
+b|2|755|||Structure 20|Bau 20|at:-90.96392,16.89863
+b|1|760|||Structure 21|Bau 21|at:-90.96406,16.89892
+b|3|752|||Structure 22|Bau 22|at:-90.96428,16.89923
+b|3|745|||Structure 24|Bau 24|at:-90.96449,16.89950
+b|2|520|||Structure 12|Bau 12|at:-90.96427,16.89991
+s|1|650|||Ball court (Structure 14)|Ballspielplatz (Bau 14)|at:-90.96453,16.89989
+b|3|755|||Structure 16|Bau 16|at:-90.96507,16.90027
+m|2|650|||Structure 17, steam bath|Bau 17, Dampfbad|at:-90.96523,16.90043
+b|1|700|||Structure 19, the Labyrinth|Bau 19, das Labyrinth|at:-90.96572,16.89998
+z|9|650|||||poly:-90.9682,16.9004 -90.9682,16.8990 -90.9664,16.8990 -90.9640,16.8984 -90.9638,16.8998 -90.9650,16.9004

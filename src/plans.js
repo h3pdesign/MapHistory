@@ -8,12 +8,14 @@ import {language} from './i18n.js'
 //   usual  the year shown while a long period is visible
 //   old    earlier names, each until a year
 //   region its place in the list of plans, one of `regions`
-export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],africa:['Egypt and Africa','Ägypten und Afrika'],west:['France, Spain and Britain','Frankreich, Spanien und Britannien'],north:['Rhine, Danube and Elbe','Rhein, Donau und Elbe']}
+//   note   what else the caption says
+//   also   more buttons within the plan, each a name and a view
+export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],africa:['North Africa','Nordafrika'],west:['France, Spain and Britain','Frankreich, Spanien und Britannien'],north:['Rhine, Danube and Elbe','Rhein, Donau und Elbe'],maya:['The Maya','Die Maya']}
 export const cities=[
   {id:'rome',region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,640],usual:320},
-  {id:'alexandria',region:'africa',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
+  {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
   {id:'constantinople',region:'east',name:['Constantinople','Konstantinopel'],old:[[330,'Byzantium','Byzantion']],view:[28.953,41.013,1900],box:[28.9,40.98,29.01,41.05],span:[-657,1699],usual:565},
-  {id:'babylon',region:'east',name:['Babylon','Babylon'],view:[44.426,32.541,1700],box:[44.4,32.51,44.46,32.58],span:[-1894,100],usual:-540},
+  {id:'babylon',region:'mesopotamia',name:['Babylon','Babylon'],view:[44.426,32.541,1700],box:[44.4,32.51,44.46,32.58],span:[-1894,100],usual:-540},
   {id:'timgad',region:'africa',name:['Timgad','Timgad'],view:[6.4676,35.4845,8500],box:[6.445,35.468,6.495,35.502],span:[100,700],usual:200},
   {id:'pompeii',region:'italy',name:['Pompeii','Pompeji'],view:[14.4875,40.7508,7000],box:[14.46,40.735,14.515,40.768],span:[-600,79],usual:79},
   {id:'herculaneum',region:'italy',name:['Herculaneum','Herculaneum'],view:[14.347,40.8066,15000],box:[14.335,40.795,14.362,40.816],span:[-400,79],usual:79},
@@ -32,13 +34,35 @@ export const cities=[
   {id:'hamburg',region:'north',name:['Hamburg','Hamburg'],view:[9.991,53.55,2600],box:[9.91,53.515,10.07,53.6],span:[820,2026],usual:1750},
   {id:'beijing',region:'east',name:['Beijing','Peking'],old:[[1153,'Nanjing of the Liao','Nanjing der Liao'],[1215,'Zhongdu','Zhongdu'],[1267,'Yanjing','Yanjing'],[1369,'Dadu','Dadu'],[1403,'Beiping','Beiping']],view:[116.388,39.916,2300],box:[116.29,39.84,116.47,40],span:[938,2026],usual:1750},
   {id:'athens',region:'greece',name:['Athens','Athen'],view:[23.725,37.9735,2300],box:[23.615,37.92,23.75,37.995],span:[-800,600],usual:-410},
-  {id:'sparta',region:'greece',name:['Sparta','Sparta'],view:[22.4285,37.079,2600],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:250}
+  {id:'sparta',region:'greece',name:['Sparta','Sparta'],view:[22.4285,37.079,2600],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:250},
+  {id:'giza',region:'egypt',name:['Giza','Gizeh'],view:[31.1328,29.9762,7500],box:[31.115,29.96,31.15,29.99],span:[-2600,640],usual:-2480},
+  {id:'saqqara',region:'egypt',name:['Saqqara and Abusir','Sakkara und Abusir'],view:[31.2165,29.8715,7500],box:[31.19,29.822,31.24,29.91],span:[-3000,850],usual:-360},
+  {id:'dahshur',region:'egypt',name:['Dahshur','Dahschur'],view:[31.2145,29.804,5000],box:[31.195,29.78,31.24,29.822],span:[-2600,640],usual:-1840},
+  {id:'thebes',region:'egypt',name:['Thebes','Theben'],view:[32.624,25.72,2300],box:[32.57,25.68,32.68,25.765],span:[-2050,640],usual:-1160,also:[['Karnak','Karnak',32.6575,25.7175,12000],['Valley of the Kings','Tal der Könige',32.6014,25.7402,24000],['Deir el-Bahari','Deir el-Bahari',32.6072,25.7378,24000]]},
+  {id:'memphis',region:'egypt',name:['Memphis','Memphis'],view:[31.253,29.852,4500],box:[31.235,29.835,31.27,29.87],span:[-3000,640],usual:-580},
+  {id:'amarna',region:'egypt',name:['Amarna','Amarna'],view:[30.8985,27.6475,7500],box:[30.87,27.605,30.94,27.685],span:[-1347,-1316],usual:-1335},
+  {id:'abydos',region:'egypt',name:['Abydos','Abydos'],view:[31.916,26.184,5000],box:[31.9,26.165,31.935,26.2],span:[-3300,640],usual:-1200},
+  {id:'dendera',region:'egypt',name:['Dendera','Dendera'],view:[32.6701,26.1422,24000],box:[32.665,26.137,32.675,26.147],span:[-2300,640],usual:150},
+  {id:'edfu',region:'egypt',name:['Edfu','Edfu'],view:[32.8728,24.9778,20000],box:[32.865,24.97,32.885,24.985],span:[-2400,640],usual:-50},
+  {id:'komombo',region:'egypt',name:['Kom Ombo','Kom Ombo'],view:[32.9284,24.4521,28000],box:[32.922,24.446,32.936,24.458],span:[-1450,640],usual:100},
+  {id:'elephantine',region:'egypt',name:['Elephantine','Elephantine'],view:[32.8864,24.0852,14000],box:[32.875,24.07,32.91,24.11],span:[-3200,850],usual:-20},
+  {id:'philae',region:'egypt',name:['Philae','Philae'],note:['moved to the island of Agilkia by 1980','bis 1980 auf die Insel Agilkia versetzt'],view:[32.8842,24.0254,28000],box:[32.872,24.012,32.897,24.039],span:[-690,640],usual:300},
+  {id:'abusimbel',region:'egypt',name:['Abu Simbel','Abu Simbel'],note:['moved up from the river 1964–1968','1964–1968 vom Ufer nach oben versetzt'],view:[31.626,22.3374,30000],box:[31.62,22.332,31.632,22.343],span:[-1265,640],usual:-1230},
+  {id:'tanis',region:'egypt',name:['Tanis','Tanis'],view:[31.8815,30.9775,11000],box:[31.873,30.967,31.893,30.985],span:[-1070,640],usual:-370},
+  {id:'tikal',region:'maya',name:['Tikal','Tikal'],view:[-89.6225,17.2222,8500],box:[-89.645,17.205,-89.6,17.24],span:[-350,900],usual:800},
+  {id:'palenque',region:'maya',name:['Palenque','Palenque'],view:[-92.0456,17.4838,15000],box:[-92.062,17.474,-92.03,17.495],span:[431,820],usual:750},
+  {id:'chichen',region:'maya',name:['Chichén Itzá','Chichén Itzá'],view:[-88.569,20.6815,11000],box:[-88.585,20.66,-88.553,20.698],span:[750,1250],usual:1100},
+  {id:'uxmal',region:'maya',name:['Uxmal','Uxmal'],view:[-89.7713,20.3603,14000],box:[-89.787,20.346,-89.756,20.374],span:[600,1000],usual:910},
+  {id:'copan',region:'maya',name:['Copán','Copán'],view:[-89.1415,14.838,15500],box:[-89.162,14.825,-89.118,14.853],span:[426,822],usual:810},
+  {id:'calakmul',region:'maya',name:['Calakmul','Calakmul'],view:[-89.81,18.1062,10000],box:[-89.83,18.088,-89.793,18.122],span:[-400,909],usual:700},
+  {id:'yaxchilan',region:'maya',name:['Yaxchilán','Yaxchilán'],view:[-90.9654,16.8987,15000],box:[-90.982,16.886,-90.948,16.912],span:[359,808],usual:770},
+  {id:'tulum',region:'maya',name:['Tulum','Tulum'],view:[-87.4293,20.2148,16000],box:[-87.44,20.206,-87.418,20.224],span:[1200,1550],usual:1450}
 ]
 const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
 const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7186',shore:'#174a5a',stone:'#5d4034',rail:'#4b4f58'}
-const fills={h:ink.water,i:ink.ground,o:'#8fae66',v:'#c4452e',a:'#e6cd8c',x:'#ad9268',b:'#a3668c',t:'#b9543a',m:'#4f9aa0',s:'#7d5a9c',n:'#8a6b4a',f:'#6b5a50',k:'#efe8d2',d:'#5f6b48',c:'#4a3527',u:'#8b8f92',l:'#3f6a94'}
+const fills={h:ink.water,i:ink.ground,o:'#8fae66',v:'#c4452e',a:'#e6cd8c',x:'#ad9268',b:'#a3668c',t:'#b9543a',m:'#4f9aa0',s:'#7d5a9c',n:'#8a6b4a',p:'#e0b04c',f:'#6b5a50',k:'#efe8d2',d:'#5f6b48',c:'#4a3527',u:'#8b8f92',l:'#3f6a94'}
 // What lies below comes first. Lines have a place in this order too.
-const order='gvhioarekdqxbtmsnfcluw'
+const order='gvhioarekdqxbtmsnpfcluw'
 // Screen pixels per degree from which names of each rank show, and from which plans show at all.
 const steps=[3500,9000,17000,34000,150000,400000],near=1400,few=8
 const serif='Georgia,"Times New Roman",serif',long=400
@@ -54,8 +78,10 @@ export function yearShown({span:[first,last],usual},years){
 export const nameIn=({name,old=[]},year,german)=>(old.find(([until])=>year<until)?.slice(1)||name)[german]
 export const stands=([,,from,to],year)=>(from??-Infinity)<=year&&(to??Infinity)>=year
 const within=([w,s,e,n],lon,lat,by=0)=>lon>w-by&&lon<e+by&&lat>s-by&&lat<n+by
+// The plan of a town or site on a map, by its place and one of its names.
+export const planOf=({points:[lon,lat]},names)=>cities.find(c=>within(c.box,lon,lat,.02)&&[c.name,...(c.old||[]).map(o=>o.slice(1))].some(pair=>pair.some(name=>names.includes(name))))
 const sure=[null,['Position known, shape simplified','Lage bekannt, Form vereinfacht'],['Position or shape uncertain','Lage oder Form unsicher']]
-const what={v:['Destroyed quarter','Zerstörtes Viertel'],e:['Railway','Eisenbahn'],g:['City','Stadt'],h:['Water','Gewässer'],i:['Land in antiquity','Antikes Land'],w:['Wall','Mauer'],q:['Aqueduct or canal','Aquädukt oder Kanal'],r:['Street','Straße'],j:['District','Stadtteil'],a:['Square','Platz'],t:['Temple or church','Tempel oder Kirche'],x:['Building','Bauwerk'],s:['Theatre or arena','Theater oder Arena'],m:['Baths','Thermen'],b:['Palace or house','Palast oder Haus'],f:['Fortress','Festung'],n:['Tomb','Grab'],o:['Garden','Garten'],k:['Bank of earth','Erdwall'],d:['Ditch','Graben'],c:['Pits or post holes','Gruben oder Pfostenlöcher'],u:['Sarsen stones','Sarsensteine'],l:['Bluestones','Blausteine']}
+const what={v:['Destroyed quarter','Zerstörtes Viertel'],e:['Railway','Eisenbahn'],g:['City','Stadt'],h:['Water','Gewässer'],i:['Land in antiquity','Antikes Land'],w:['Wall','Mauer'],q:['Aqueduct or canal','Aquädukt oder Kanal'],r:['Street','Straße'],j:['District','Stadtteil'],a:['Square','Platz'],t:['Temple or church','Tempel oder Kirche'],x:['Building','Bauwerk'],s:['Theatre, arena or ball court','Theater, Arena oder Ballspielplatz'],m:['Baths','Thermen'],b:['Palace or house','Palast oder Haus'],f:['Fortress','Festung'],n:['Tomb','Grab'],p:['Pyramid','Pyramide'],o:['Garden','Garten'],k:['Bank of earth','Erdwall'],d:['Ditch','Graben'],c:['Pits or post holes','Gruben oder Pfostenlöcher'],u:['Sarsen stones','Sarsensteine'],l:['Bluestones','Blausteine']}
 const spell=(from,to)=>[0,1].map(german=>from!=null&&to!=null?dated(from,german)+(german?' bis ':' to ')+dated(to,german):from!=null?(german?'ab ':'from ')+dated(from,german):to!=null?(german?'bis ':'until ')+dated(to,german):'')
 
 function unpack(items,unit=1e6){
@@ -66,6 +92,8 @@ function unpack(items,unit=1e6){
       about:{names:[en,de],dates:spell(from,to),text:[0,1].map(i=>[what[kind][i],sure[certainty]?.[i]].filter(Boolean).join(' · ')),colour:fills[kind]||ink.wall}}
   }).sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind))
 }
+// Where the remains of sites.txt lie.
+const ancient=[-12,20,50,58]
 const old=(years)=>!years||years[0]<=640&&years[1]>=-2500
 
 export function plans(draw){
@@ -85,15 +113,15 @@ export function plans(draw){
   // The city whose plan fills the view.
   function here(view){
     if(sizeOf(view)<near)return null
-    const found=cities.find(c=>within(c.box,view.lon,view.lat,.02)),year=found&&yearShown(found,view.years)
+    const beside=by=>cities.find(c=>within(c.box,view.lon,view.lat,by)),found=beside(0)||beside(.02),year=found&&yearShown(found,view.years)
     return found&&year!==null?{...found,year}:null
   }
   function scene(view){
     const size=sizeOf(view),list=[]
     const main=here(view)
-    if(size<near/3||!main&&!within([-12,20,50,58],view.lon,view.lat))return list
+    if(size<near/3||!main&&!within(ancient,view.lon,view.lat))return list
     if(main){const data=file(main.id,city);if(data)list.push({...data,year:main.year,city:main})}
-    if(!old(view.years)||size<near)return list
+    if(!old(view.years)||size<near||!within(ancient,view.lon,view.lat))return list
     sites=file('map',data=>data.sites.map(([name,other,lon,lat,radius,cell,index])=>({name,other,points:[lon,lat],reach:radius/111195,cell,index})))
     const wide=Math.hypot(view.w,view.h)/2/size
     for(const site of sites||[]){
@@ -107,7 +135,7 @@ export function plans(draw){
   function base(ctx,view){
     const list=scene(view)
     if(!list.length)return
-    const {size,seen,line,ring}=begin(ctx,view),solid=strength(view.alpha),fade=Math.min(1,(size-near)/1200+.25)
+    const {size,seen,line,ring,place}=begin(ctx,view),solid=strength(view.alpha),fade=Math.min(1,(size-near)/1200+.25)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     const trace=(shapes,how)=>{
@@ -126,6 +154,7 @@ export function plans(draw){
       let bare=true
       const remains=()=>{
         bare=false
+        ctx.setLineDash([])
         for(const part of ruins){
           if(year!==undefined&&!stands(part.years,year))continue
           if(size>4000&&trace(part.rings,ring)){fill(fills.x,.55);stroke(ink.stone,edge*.7,.8)}
@@ -146,6 +175,15 @@ export function plans(draw){
           else if(kind==='v'){fill(fills.v,.34);stroke(fills.v,1.2,.8)}
           else if(kind==='w')stroke(ink.wall,Math.max(1.2,Math.min(5,3*metre)))
           else{fill(fills[kind],['a','o'].includes(kind)?.6:[.9,.72,.45][certainty]);if(!'kdc'.includes(kind))stroke(ink.text,edge,certainty===2?.7:1)}
+          // The edges that rise to the top of a pyramid.
+          if(kind==='p'&&size>5000){
+            ctx.beginPath()
+            for(const area of areas)if(area.points.length===10&&seen(area)){
+              const corners=[0,3,6,9].map(i=>{place(vectors(area,view.globe),i,at);return [at[0],at[1]]})
+              for(const [a,b] of [[0,2],[1,3]]){ctx.moveTo(...corners[a]);ctx.lineTo(...corners[b])}
+            }
+            stroke(ink.text,edge,.8)
+          }
         }
         if(lines.length&&trace(lines,certainty===2?item=>line(item):solidLine)){
           if(kind==='r'){
@@ -206,24 +244,25 @@ export function plans(draw){
     return Boolean(main)
   }
   function caption(found,german){
-    const {year}=found,then=nameIn(found,year,german)
-    return german?`${then} um ${dated(year,1)} · blass: Lage oder Form unsicher`:`${then} around ${dated(year,0)}${year>0?' CE':''} · pale: position or shape uncertain`
+    const {year,note}=found,then=nameIn(found,year,german),more=note?' · '+note[german]:''
+    return german?`${then} um ${dated(year,1)}${more} · blass: Lage oder Form unsicher`:`${then} around ${dated(year,0)}${year>0?' CE':''}${more} · pale: position or shape uncertain`
   }
   // A button for each plan within the map in use.
-  function controls(host,api,{box=[-180,-90,180,90],span=[-Infinity,Infinity]}){
+  function controls(host,api,{box=[-180,-90,180,90],span=[-Infinity,Infinity],plans=span}){
+    span=plans
     const german=Number(language==='de'),found=cities.filter(c=>within(box,c.view[0],c.view[1])&&c.span[0]<=span[1]&&c.span[1]>=span[0])
     if(!found.length)return
     const make=(tag,text,className='')=>Object.assign(document.createElement(tag),{textContent:text,className})
-    const button=c=>{
-      const b=make('button',nameIn(c,span[1],german))
+    const button=(c,name,view)=>{
+      const b=make('button',name||nameIn(c,span[1],german))
       b.onclick=()=>{
         // A map that ends before the city got its later name shows the older one.
         if(yearShown(c,api.years())===null||nameIn(c,span[1],0)!==c.name[0])api.setYears(Math.max(c.span[0],span[0]),Math.min(c.span[1],span[1]))
-        api.camera(...c.view)
+        api.camera(...view||c.view)
       }
       return b
     }
-    const row=group=>{const list=make('div','','campaigns');list.append(...group.map(button));return list}
+    const row=group=>{const list=make('div','','campaigns');list.append(...group.flatMap(c=>[button(c),...(c.also||[]).map(([en,de,...view])=>button(c,german?de:en,view))]));return list}
     host.append(make('div',german?'Stadtpläne':'City plans','atlasHeading'))
     if(found.length<=few)return host.append(row(found))
     // Many plans are folded up by region.
@@ -231,6 +270,7 @@ export function plans(draw){
       const group=found.filter(c=>c.region===id)
       if(!group.length)continue
       const part=make('details','','planRegion')
+      part.open=group.length===found.length
       part.append(make('summary',`${name[german]} · ${group.length}`),row(group))
       host.append(part)
     }

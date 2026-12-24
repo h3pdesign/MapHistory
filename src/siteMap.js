@@ -23,6 +23,8 @@ const known=Object.fromEntries(Object.entries({
   aztec:{causeways:[['Aztec causeway','Dammweg der Azteken']]}
 }).map(([folder,layers])=>[folder,Object.entries(layers).map(([layer,[names,text]])=>[layer,{names,text,colour:ink.road}])]))
 
+const inside=([w,s,e,n],{points:[x,y]})=>x>w&&x<e&&y>s&&y<n
+
 export function siteMap(draw,folder){
   const at=[0,0,0]
   let map,detail,loading,wanted=false
@@ -100,12 +102,14 @@ export function siteMap(draw,folder){
     if(size>10){lines(from.trails,ink.halo,Math.min(4.5,1.8+size/150));lines(from.trails,ink.edgeOfRealm,Math.min(2.6,.9+size/150))}
     if(size>25){lines(from.causeways,ink.wall,Math.min(4.5,1.6+size/400));lines(from.causeways,ink.halo,Math.min(3,.8+size/500))}
     if(from.ramparts.length){lines(from.ramparts,ink.halo,Math.min(5,2.4+size/60));lines(from.ramparts,ink.wall,Math.min(3,1.2+size/100))}
+    // Where a plan with dates is drawn, the undated remains of the same place would lie below it.
+    const covered=item=>view.city&&inside(view.city.box,item)
     if(detail&&size>1200){
       ctx.beginPath()
-      detail.walls.filter(seen).forEach(line)
+      detail.walls.filter(item=>seen(item)&&!covered(item)).forEach(line)
       ctx.globalAlpha=solid*.85;ctx.strokeStyle=ink.wall;ctx.lineWidth=Math.min(2.4,size/9000);ctx.stroke()
       for(const {kind,rings} of detail.marks){
-        if(!seen(rings[0]))continue
+        if(!seen(rings[0])||covered(rings[0]))continue
         ctx.beginPath()
         rings.forEach(ring)
         ctx.globalAlpha=solid;ctx.fillStyle=fills[kind];ctx.fill('evenodd')
