@@ -2569,6 +2569,98 @@ ousland|1996|1996–1997|polar|Børge Ousland|Alone across Antarctica|Allein dur
 -165 -85.5
 166.77 -77.85 Scott Base|1997-01-17|After 64 days he is the first to have crossed the continent alone. A sail helps him pull his sledge.|Nach 64 Tagen hat er als Erster den Kontinent allein durchquert. Ein Segel hilft ihm beim Ziehen des Schlittens.
 
+cortes-honduras|1524|1524–1526|land|Hernán Cortés · Malintzin · Cuauhtemoc|Overland to Honduras|Über Land nach Honduras|https://gutenberg.org/files/59832/59832-h/59832-h.htm
+-99.1325 19.4335 Mexico City~Mexiko-Stadt|1524-10-12|Cristóbal de Olid has broken away in Honduras. Cortés marches against him with Spaniards and some 3,000 Mexicans, and takes the captive rulers along.|Cristóbal de Olid hat sich in Honduras losgesagt. Cortés zieht mit Spaniern und rund 3.000 Mexikanern gegen ihn und nimmt die gefangenen Herrscher mit.
+-97.1 18.85
+-94.42 18.13 Coatzacoalcos|1524|He reviews his men. Traders from Tabasco give him a map of the way ahead.|Er mustert seine Leute. Händler aus Tabasco geben ihm eine Karte des weiteren Weges.
+-93.2 18.05
+-91.8 17.75 Iztapan||Swamps and rivers bar the way. The men build about fifty bridges, one of them from a thousand tree trunks. The line through the lowlands is approximate.|Sümpfe und Flüsse versperren den Weg. Die Männer bauen etwa fünfzig Brücken, eine davon aus tausend Baumstämmen. Die Linie durch das Tiefland ist ungefähr.
+-90.837 18.122 Itzamkanac|1525-02-28|Cortés suspects a plot and has Cuauhtemoc and the ruler of Tlacopan hanged. The place is probably the ruin of El Tigre.|Cortés vermutet eine Verschwörung und lässt Cuauhtemoc und den Herrscher von Tlacopan hängen. Der Ort ist wahrscheinlich die Ruine El Tigre.
+-90.1 17.4
+-89.892 16.93 Nojpetén|1525|Canek, ruler of the Itza, receives him on the island in Lake Petén. Cortés leaves a lame horse behind.|Canek, der Herrscher der Itzá, empfängt ihn auf der Insel im Petén-Itzá-See. Cortés lässt ein lahmendes Pferd zurück.
+-89.45 16.3
+-88.75 15.83 Nito|1525|The starving column reaches a Spanish settlement on the Río Dulce and learns that Olid has been dead for months.|Der ausgehungerte Zug erreicht eine spanische Siedlung am Río Dulce und erfährt, dass Olid schon seit Monaten tot ist.
+-87.95 15.86 Puerto Caballos|1525-09-08|Cortés founds the town of Natividad beside the harbour, today Puerto Cortés.|Am Hafen, dem heutigen Puerto Cortés, gründet Cortés die Stadt Natividad.
+-85.955 15.925 Trujillo|1526-04-25|In Mexico his enemies have declared him dead. Storms drive him back twice before he gets away by ship.|In Mexiko haben ihn seine Gegner für tot erklärt. Zweimal werfen ihn Stürme zurück, bevor er mit dem Schiff fortkommt.
+-82.37 23.16 Cuba~Kuba|1526-05-16|A gale has carried him to Cuba. After a rest he sails on. The harbour shown is Havana.|Ein Sturm hat ihn nach Kuba getragen. Nach einer Rast segelt er weiter. Eingezeichnet ist der Hafen Havanna.
+-96.131 19.209 San Juan de Ulúa|1526-05|He lands after eight days, so worn that few people know him.|Nach acht Tagen geht er an Land, so abgezehrt, dass ihn kaum jemand erkennt.
+-97.1 19.45
+-99.1325 19.4335 Mexico City~Mexiko-Stadt|1526-06|The capital welcomes him back. Soon afterwards he loses the government of New Spain.|Die Hauptstadt empfängt ihn mit Jubel. Bald darauf verliert er die Regierung Neuspaniens.
+
+cortes-california|1535|1535–1536|sea|Hernán Cortés|A colony in Baja California|Eine Kolonie in Niederkalifornien|https://historicas.unam.mx/publicaciones/publicadigital/libros/249/249_04_04_HernanCortes.pdf
+-105.99 22.82 Chametla|1535-04|Three ships from Tehuantepec wait here. Cortés comes overland and embarks with as many people and horses as they can carry.|Hier warten drei Schiffe aus Tehuantepec. Cortés kommt über Land und nimmt so viele Menschen und Pferde an Bord, wie Platz haben.
+-107.4 23.1
+-109.1 23.9
+-109.7 24.42
+-110.05 24.44
+-110.3 24.385
+-110.42 24.3
+-110.33 24.17 Santa Cruz · La Paz|1535-05-03|He lands on the feast of the Holy Cross and takes possession of the land. Two years earlier the mutinous pilot Fortún Jiménez was killed on this coast.|Er landet am Fest der Kreuzauffindung und nimmt das Land in Besitz. Zwei Jahre zuvor war der meuternde Steuermann Fortún Jiménez an dieser Küste getötet worden.
+-110.42 24.3
+-110.3 24.385
+-109.7 24.6
+-108.35 25.1 Coast of Sinaloa~Küste von Sinaloa|1535|The supply ships are scattered or stranded. Cortés sails back himself for food. The landing place is approximate.|Die Versorgungsschiffe sind zerstreut oder gestrandet. Cortés segelt selbst zurück, um Lebensmittel zu holen. Der Landeplatz ist ungefähr.
+-109.7 24.5
+-110.3 24.385
+-110.42 24.3
+-110.33 24.17 Santa Cruz · La Paz|1535|Several settlers have starved. The dry land feeds no colony, and the Guaycura resist.|Mehrere Siedler sind verhungert. Das trockene Land ernährt keine Kolonie, und die Guaycura leisten Widerstand.
+-110.42 24.3
+-110.3 24.385
+-109.6 24.4
+-108.9 22.8
+-106.6 20.2
+-105.3 18.9
+-102.5 17.5
+-100.4 16.75
+-99.9 16.82 Acapulco|1536|Cortés comes home. The last colonists are fetched later in the year.|Cortés kehrt heim. Die letzten Siedler werden später im Jahr abgeholt.
+
+pizarro-1524|1524|1524–1525|sea|Francisco Pizarro · Diego de Almagro|First voyage south from Panama|Erste Fahrt von Panama nach Süden|https://press-files.anu.edu.au/downloads/press/p66561/html/ch03s04.html
+-79.53 8.95 Panama|1524-11|Pizarro sails in search of a rich land in the south. His partner Almagro follows later in a second ship.|Pizarro sucht ein reiches Land im Süden. Sein Partner Almagro folgt später mit einem zweiten Schiff.
+-79.12 8.42 Pearl Islands~Perleninseln|1524-11|The ship calls at the islands off Panama. Later a boat comes back here for food.|Das Schiff läuft die Inseln vor Panama an. Später holt ein Boot von hier Lebensmittel.
+-78.6 7.7
+-78.22 7.53 Puerto de Piñas|1524|Beyond this headland the coast is hardly known to the Spaniards.|Jenseits dieser Landspitze kennen die Spanier die Küste kaum.
+-77.95 6.95
+-77.65 6.5 Port of Famine~Hungerhafen||Rain, swamp and hunger kill many men while they wait for food. The exact site is not known.|Regen, Sumpf und Hunger töten viele Männer, während sie auf Nahrung warten. Die genaue Stelle ist nicht bekannt.
+-77.75 5.6 Pueblo Quemado|1525|The people of a fortified village beat Pizarro back. Almagro attacks it later and loses an eye. The site is uncertain.|Die Bewohner eines befestigten Dorfes schlagen Pizarro zurück. Almagro greift es später an und verliert ein Auge. Die Lage ist unsicher.
+-78.1 6.8
+-78.7 7.6
+-79.45 8.0
+-79.53 8.95 Panama|1525|About a quarter of the men are dead, and there is little gold to show.|Etwa ein Viertel der Männer ist tot, und es gibt kaum Gold vorzuweisen.
+
+pizarro-1526|1526|1526–1528|sea|Francisco Pizarro · Diego de Almagro · Bartolomé Ruiz|Second voyage to the edge of the Inca Empire|Zweite Fahrt an den Rand des Inkareichs|https://press-files.anu.edu.au/downloads/press/p66561/html/ch03s04.html
+-79.53 8.95 Panama|1526|Two ships leave with about 160 men.|Zwei Schiffe brechen mit etwa 160 Mann auf.
+-79.45 8.0
+-78.4 6.5
+-77.9 5.3
+-77.6 4.1 San Juan River~Río San Juan|1526|Pizarro waits in the swamps. The pilot Ruiz sails on across the Equator and meets a trading raft from Tumbes with fine cloth and silver.|Pizarro wartet in den Sümpfen. Der Steuermann Ruiz segelt über den Äquator und trifft ein Handelsfloß aus Tumbes mit feinen Stoffen und Silber.
+-78.6 3.2
+-79.4 1.6
+-79.9 0.95 Atacames|1526|Large towns and many warriors show that the land is rich. The Spaniards are too few and turn back.|Große Orte und viele Krieger zeigen, wie reich das Land ist. Die Spanier sind zu wenige und kehren um.
+-79.4 1.6
+-78.68 2.0 Isla del Gallo|1527|A ship comes to take everyone home. Pizarro is said to draw a line in the sand. Thirteen men cross it and stay with him.|Ein Schiff soll alle heimholen. Pizarro zieht der Überlieferung nach eine Linie in den Sand. Dreizehn Männer überschreiten sie und bleiben bei ihm.
+-78.9 2.3
+-78.62 2.75
+-78.22 2.93 Gorgona|1527|The small band holds out on the island for seven months until a ship arrives.|Die kleine Schar hält sieben Monate auf der Insel aus, bis ein Schiff kommt.
+-79.6 1.8
+-80.4 0.6
+-81.15 -1.2
+-81.15 -2.4
+-80.75 -3.2
+-80.5 -3.53 Tumbes|1527|The Spaniards see their first Inca city, with a fortress and a temple.|Die Spanier sehen ihre erste Inkastadt mit Festung und Tempel.
+-80.95 -3.75
+-81.5 -4.6
+-81.35 -6.1
+-80.2 -7.4
+-78.75 -8.98 Santa||At about nine degrees south they turn back with llamas, cloth and gold as proof.|Etwa neun Grad südlich des Äquators kehren sie um. Lamas, Stoffe und Gold dienen als Beweis.
+-80.4 -7.3
+-81.6 -5.6
+-81.7 -3.9
+-81.3 -1.5
+-80.5 0.7
+-79.4 3.5
+-79.3 6.9
+-79.53 8.95 Panama||After at least eighteen months Pizarro is back. He travels on to Spain to win the king for the conquest.|Nach mindestens achtzehn Monaten ist Pizarro zurück. Er reist nach Spanien weiter, um den König für die Eroberung zu gewinnen.
+
 hedin-1893|1893|1893–1897|land|Sven Hedin · Islam Bai|Pamir, Taklamakan and northern Tibet|Pamir, Taklamakan und Nordtibet|https://archive.org/details/in.ernet.dli.2015.280918
 55.1 51.77 Orenburg|1893-11-14|The Swedish geographer, 28 years old, leaves the railway and crosses the steppe by post coach in winter.|Der 28-jährige schwedische Geograf verlässt die Eisenbahn und fährt im Winter mit der Postkutsche durch die Steppe.
 58.56 51.23
