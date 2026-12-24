@@ -4,7 +4,7 @@ import {language} from './i18n.js'
 
 // Kingdoms, towns and trade roads of Africa in the visible years, below the routes of the chapters.
 // scripts/africa.py builds the data.
-const tints=['#c98a63','#8faa6c','#d6b85f','#7fa48f','#b78fa6','#8fa3bf']
+const tints=['#c98a63','#c9606c','#e0b84a','#4f97a6','#b78fa6','#8fa3bf']
 const ink={border:'#5d4034',road:'#8c4a1c',text:'#33211a',realm:'#6b2f20',land:'#6b5a43',halo:'#fbf5e4'}
 const fills={c:'#a8321f',t:'#fbf5e4',h:'#2c7186',r:'#5b3a7a',n:'#8a6b4a',x:'#ad9268',s:'#ffffff',g:'#e0b04c'}
 // Screen pixels per degree from which each class of place appears.
