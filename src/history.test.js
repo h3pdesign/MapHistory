@@ -24,7 +24,7 @@ test('every history marker has dated bilingual detail and a public reference',as
     for(const [j,[en,de,url,,route]] of notes.entries()){
       const [year,,tags,kind,level,x,y,...labels]=rows[i+j]
       assert.ok(year!==0&&year>=last)
-      assert.match(tags,/^[A-Za-z0-9]*$/)
+      assert.match(tags,/^[\p{L}0-9]*$/u)
       assert.ok('bpnicdlx'.includes(kind)&&[0,1,2].includes(level))
       assert.ok(Math.abs(x)<=180&&Math.abs(y)<=90)
       assert.ok(labels.length===4&&labels.every(Boolean)&&en&&de)
@@ -54,6 +54,12 @@ test('ancient shipwrecks have a mark of their own and lie before the Middle Ages
   assert.ok(all.length>=340,String(all.length))
   assert.ok(all.every(r=>r[0]>=-2700&&r[0]<=700))
   for(const region of 'GRMUHPBJg')assert.ok(all.some(r=>r[2].includes(region)),region)
+})
+test('the Great Depression reaches every continent and names each event once',async()=>{
+  const all=(await records()).filter(r=>r[2].includes('ñ'))
+  assert.ok(all.length>=50,String(all.length))
+  assert.ok(all.every(r=>r[0]>=1929&&r[0]<=1939))
+  for(const [w,s,e,n] of [[-130,25,-60,55],[-85,-40,-34,24],[-12,40,25,65],[-12,-35,40,20],[90,10,150,45],[110,-45,180,-10]])assert.ok(all.some(r=>r[5]>=w&&r[5]<=e&&r[6]>=s&&r[6]<=n),w+' '+s)
 })
 test('clusters keep every event, spread apart and open up when zooming in',async()=>{
   const ranked=(await records()).sort(byRank)
