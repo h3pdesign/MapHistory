@@ -20,6 +20,10 @@ test('a later map of the same area leaves only the routes of the earlier one',()
   assert.ok(found.ww2.whole)
   assert.equal(found.ww1.whole,false)
   assert.ok(at(1770,1812).revolution.whole)
+  assert.equal(at(1750,1815).sevenyears.whole,false)
+  // A country with a longer history leaves the maps of the continent in place.
+  const country={id:'country',year:0,span:[0,2025],box:[-9,49,2,61]}
+  assert.ok(active([country,...maps],[1900,1950]).find(a=>a.map.id==='ww2').whole)
 })
 test('a map without a span or box still appears',()=>{
   const map={id:'new',year:1600}
