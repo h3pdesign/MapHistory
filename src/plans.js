@@ -36,6 +36,9 @@ export const cities=[
   {id:'timgad',region:'africa',name:['Timgad','Timgad'],view:[6.4676,35.4845,8500],box:[6.445,35.468,6.495,35.502],span:[100,700],usual:200},
   {id:'pompeii',region:'italy',name:['Pompeii','Pompeji'],view:[14.4875,40.7508,7000],box:[14.46,40.735,14.515,40.768],span:[-600,79],usual:79},
   {id:'herculaneum',region:'italy',name:['Herculaneum','Herculaneum'],view:[14.347,40.8066,15000],box:[14.335,40.795,14.362,40.816],span:[-400,79],usual:79},
+  {id:'marseille',region:'west',name:['Marseille','Marseille'],old:[[-49,'Massalia','Massalia'],[600,'Massilia','Massilia']],view:[5.3700,43.2975,4600],box:[5.335,43.275,5.415,43.32],span:[-600,2026],usual:-150},
+  {id:'cartagena',region:'west',name:['Cartagena','Cartagena'],old:[[-209,'Qart Hadasht (New Carthage)','Qart Hadascht (Neukarthago)'],[625,'Carthago Nova','Carthago Nova']],view:[-0.9835,37.6035,4300],box:[-1.015,37.58,-0.955,37.63],span:[-228,2026],usual:100},
+  {id:'troy',region:'greece',name:['Troy','Troja'],old:[[-2350,'Troy I','Troja I'],[-2250,'Troy II','Troja II'],[-1700,'Troy III–V','Troja III–V'],[-1300,'Troy VI','Troja VI'],[-1180,'Troy VIIa','Troja VIIa'],[-950,'Troy VIIb','Troja VIIb'],[-700,'Troy, deserted','Troja, verlassen'],[-330,'Ilion (early Troy VIII)','Ilion (frühes Troja VIII)'],[-85,'Ilion (Troy VIII)','Ilion (Troja VIII)'],[501,'Ilium (Troy IX)','Ilium (Troja IX)']],note:['Trojan War: link to Homer debated','Trojanischer Krieg: Bezug zu Homer umstritten'],view:[26.2402,39.9550,9500],box:[26.15,39.935,26.29,40.02],span:[-2950,500],usual:-1250,also:[['Troy: citadel','Troja: Burg',26.2385,39.9574,16000],['Troy: old bay','Troja: alte Bucht',26.2150,39.9730,2100]]},
   {id:'tarragona',region:'west',name:['Tarragona (Tarraco)','Tarragona (Tarraco)'],view:[1.2530,41.1160,4300],box:[1.225,41.095,1.285,41.135],span:[-500,713],usual:150},
   {id:'merida',region:'west',name:['Mérida (Emerita Augusta)','Mérida (Emerita Augusta)'],view:[-6.3420,38.9160,4300],box:[-6.38,38.89,-6.305,38.945],span:[-25,713],usual:120},
   {id:'arles',region:'west',name:['Arles (Arelate)','Arles (Arelate)'],view:[4.6270,43.6765,4600],box:[4.605,43.66,4.655,43.7],span:[-550,600],usual:320},
@@ -129,10 +132,10 @@ const spell=(from,to)=>[0,1].map(german=>from!=null&&to!=null?dated(from,german)
 
 function unpack(items,unit=1e6){
   return items.map(row=>{
-    const [kind,rank,from,to,certainty,en,de,lon,lat,half,areas,lines]=row
+    const [kind,rank,from,to,certainty,en,de,lon,lat,half,areas,lines,note]=row
     return {row,kind,rank,certainty,name:[en,de],points:[lon,lat],half,
       areas:areas.map(r=>shape(r,unit)),lines:lines.map(r=>shape(r,unit)),
-      about:{names:[en,de],dates:spell(from,to),text:[0,1].map(i=>[what[kind][i],sure[certainty]?.[i]].filter(Boolean).join(' · ')),colour:fills[kind]||ink.wall}}
+      about:{names:[en,de],dates:spell(from,to),text:[0,1].map(i=>[what[kind][i],sure[certainty]?.[i],note?.[i]].filter(Boolean).join(' · ')),colour:fills[kind]||ink.wall}}
   }).sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind))
 }
 // Where the remains of sites.txt lie.

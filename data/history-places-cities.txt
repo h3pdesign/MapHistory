@@ -34,3 +34,5 @@ CityLegations 116.3999 39.9043 Beijing · Legation Quarter~Peking · Gesandtscha
 CityTiananmen 116.3914 39.9055 Beijing · Tian’anmen Square~Peking · Tian’anmen-Platz
 CityPalaceMuseum 116.3907 39.9188 Beijing · Forbidden City~Peking · Verbotene Stadt
 CityWall 116.4291 39.9000 Beijing · south-east corner tower~Peking · Südostturm
+CityFortNicolas 5.3625 43.2912 Marseille · Fort Saint-Nicolas
+CityBourse 5.3749 43.2976 Marseille · Garden of the Ruins~Marseille · Garten der Ruinen

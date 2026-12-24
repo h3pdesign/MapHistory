@@ -12,7 +12,7 @@ PhKroton 17.127 39.08 Kroton · Crotone
 PhKyzikos 27.87 40.39 Kyzikos
 PhSinope 35.15 42.03 Sinope · Sinop
 PhLaLaja -.75 37.73 Bajo de la Campana
-PhMassalia 5.37 43.296 Massalia · Marseille
+PhMassalia 5.3692 43.2981 Massalia · Marseille
 PhPantikapaion 36.468 45.351 Pantikapaion · Kerch~Pantikapaion · Kertsch
 PhEmporion 3.12 42.134 Emporion · Empúries
 PhLipara 14.95 38.467 Lipara · Lipari
@@ -28,7 +28,7 @@ PhHeircte 13.35 38.17 Heircte · near Palermo~Heirkte · bei Palermo
 PhBagradas 10.1 36.95 River Bagradas~Fluss Bagradas
 PhKaralis 9.114 39.218 Karalis · Cagliari
 PhSpainEast -.48 38.35 South-eastern Spain~Südostspanien
-PhNewCarthage -.99 37.6 New Carthage · Cartagena~Neukarthago · Cartagena
+PhNewCarthage -.984 37.6022 New Carthage · Cartagena~Neukarthago · Cartagena
 PhCissa 1.25 41.12 Cissa · near Tarragona~Cissa · bei Tarragona
 PhEbroMouth .87 40.72 Mouth of the Ebro~Ebromündung
 PhArno 11.0 43.8 Arno valley~Arnotal
