@@ -1,0 +1,45 @@
+ChJordan 35.5500 31.8370 Jordan · Al-Maghtas
+ChPisidia 31.1890 38.3060 Antioch in Pisidia~Antiochia in Pisidien
+ChPella 35.6130 32.4500 Pella · Tabaqat Fahl
+ChAmisus 36.3300 41.3000 Amisus · Samsun~Amisos · Samsun
+ChPepuza 29.4610 38.4080 Pepuza
+ChCallixtus 12.5110 41.8590 Rome · Catacombs of Callixtus~Rom · Calixtus-Katakombe
+ChNeocaesarea 36.9500 40.5900 Neocaesarea · Niksar~Neokaisareia · Niksar
+ChAnthony 31.2500 29.3500 Pispir on the Nile~Pispir am Nil
+ChVagharshapat 44.2910 40.1620 Vagharshapat · Etchmiadzin~Wagharschapat · Etschmiadsin
+ChElvira -3.7000 37.2300 Elvira near Granada~Elvira bei Granada
+ChLateran 12.5058 41.8859 Rome · Lateran~Rom · Lateran
+ChTabennisi 32.5700 26.1500 Tabennisi
+ChMtskheta 44.7210 41.8420 Mtskheta~Mzcheta
+ChSepulchre 35.2298 31.7785 Jerusalem · Church of the Holy Sepulchre~Jerusalem · Grabeskirche
+ChDurostorum 27.2600 44.1200 Durostorum · Silistra
+ChLiguge 0.3280 46.5170 Ligugé
+ChBuzau 26.8200 45.1500 River Buzău~Fluss Buzău
+ChWhithorn -4.4160 54.7330 Whithorn
+ChLerins 7.0480 43.5060 Lérins
+ChSimeon 36.8440 36.3340 Saint Simeon Stylites · Qalat Siman~Simeonskloster · Qalat Siman
+ChWicklow -6.0400 52.9800 Coast of Wicklow~Küste von Wicklow
+ChArmagh -6.6560 54.3480 Armagh
+ChMarSaba 35.3310 31.7050 Mar Saba
+ChSaintMaurice 7.0030 46.2190 Saint-Maurice
+ChNajran 44.1800 17.5000 Najran~Nadschran
+ChFaras 31.4800 22.2000 Faras
+ChClonmacnoise -7.9860 53.3260 Clonmacnoise
+ChSoba 32.6700 15.5200 Soba
+ChDorchester -1.1640 51.6440 Dorchester on Thames
+ChSelsey -0.7650 50.7550 Selsey
+ChGeismar 9.2700 51.1300 Geismar near Fritzlar~Geismar bei Fritzlar
+ChDokkum 5.9990 53.3260 Dokkum
+ChIrminsul 8.8470 51.4600 Eresburg · Obermarsberg
+ChMariaSaal 14.3490 46.6810 Maria Saal
+ChVerden 9.2350 52.9230 Verden an der Aller
+ChAttigny 4.5790 49.4790 Attigny
+ChLevyHradec 14.3740 50.1700 Levý Hradec
+ChNin 15.1830 44.2420 Nin
+ChStaraBoleslav 14.6770 50.1970 Stará Boleslav~Altbunzlau
+ChSambia 20.0500 54.7500 Coast of Prussia~Küste Preußens
+ChHusaby 13.3800 58.5270 Husaby
+ChBruno 23.8000 53.9000 Border of Rus' and Lithuania~Grenze zwischen der Rus und Litauen
+ChKeraits 104.0000 47.5000 Steppe of the Keraits~Steppe der Keraiten
+ChVyshhorod 30.4900 50.5840 Vyshhorod~Wyschhorod
+ChMoster 5.3830 59.7010 Moster

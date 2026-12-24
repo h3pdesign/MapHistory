@@ -23,8 +23,8 @@ INDEX,NOTES = 2048,64
 # ä history of the USA, ö Canada, l Native peoples of North America, ç Cold War.
 # ü Peloponnesian War.
 # é Knights Templar, å modern Middle East,
-# ø modern China.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçø'
+# ø modern China, ê establishing of Christianity.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøê'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -258,6 +258,17 @@ beside={(1187,'Battle of Hattin'),(1187,'Saladin takes Jerusalem'),(1177,'Saladi
 for i,r in enumerate(events):
     if 'é' not in r[2] and r[3]!='x' and '9' not in r[2] and ((r[0],r[9]) in beside or 1110<=r[0]<=1330 and templar.search(r[9]+' '+r[11])):
         beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'é',*r[3:])
+assert not beside,beside
+# The establishing of Christianity: events up to the schism of 1054 that name the faith, its people, places and councils, but not Buddhist ones, and a few that do not name it.
+christian=re.compile(r"\bChrist|[Cc]hurch|\b[Bb]ishop|Archbishop|\b[Pp]opes?\b|\b[Pp]apal|[Mm]issionar|\bmonks?\b|[Mm]onast|\b[Aa]bb(?:ey|ot|ess)|[Bb]apti|\b[Cc]athedral|\b[Gg]ospel|\bBible|Jesus|\b[Pp]atriarch|\bicons?\b|\b[Ss]aints?\b|\bSt\.? [A-Z]")
+beside={(203,'Perpetua and Felicity are executed'),(312,'Battle of the Milvian Bridge'),(313,'Agreement at Milan'),(363,'Work begins to rebuild the Jewish Temple'),(391,'Serapeum of Alexandria is destroyed'),
+        (393,'Ancient Olympic Games come to an end'),(614,'The Persians take Jerusalem'),(630,'The True Cross returns to Jerusalem'),(655,'Penda dies at the Winwæd'),(829,'Ansgar preaches at Birka'),
+        (863,'Cyril and Methodius in Moravia'),(863,'Cyril and Methodius go to Moravia'),(1000,'Otto III at the grave of Adalbert')}
+passing={'Storm saves a Roman army','Emperor Avitus is deposed','Great Mosque of Damascus','Tower of the ribat of Sousse','Asgeir burns Rouen','The Great Army winters at Repton','St Brice’s Day massacre','Cahokia, city of mounds'}
+for i,r in enumerate(events):
+    if 'ê' not in r[2] and r[3]!='x' and not set('9z')&set(r[2]) and r[9] not in passing and ((r[0],r[9]) in beside
+            or -6<=r[0]<=1054 and (r[5]<75 or 'Christian' in r[11]) and christian.search(r[9]+' '+r[11])):
+        beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'ê',*r[3:])
 assert not beside,beside
 # The Minoan world: the Aegean of the Bronze Age, and events elsewhere that name its peoples. Its file adds the rediscovery.
 minoan=re.compile(r"\bMinoan|\bMycenaean|\bAhhiyawa|\bAegean|\bCret(?:e|an)|\bKeftiu")
