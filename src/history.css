@@ -179,6 +179,7 @@
  #atlas[open]:not(.immersive):not(#_){grid-template-columns:230px minmax(0,1fr);grid-template-rows:var(--head) minmax(0,1fr) auto}
  #atlas:not(.immersive) .atlasMap{grid-column:2;grid-row:2}
  #atlas .atlasPanel{grid-column:1;grid-row:2/4;padding:10px 12px;border-top:0;border-right:1px solid var(--line)}
+ .baseMap{bottom:-10px;margin:18px -12px -10px;padding:0 12px}
  .historyDock{grid-column:2;grid-row:3;padding:4px 12px}
  #atlas:not(.immersive) .historyDock:not(.developing) #eraLanes{display:none}
  #eraOverview{height:24px;margin-top:3px}

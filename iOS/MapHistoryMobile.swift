@@ -30,7 +30,6 @@ struct MapScreen: View {
             .statusBarHidden(session.isImmersive)
             #endif
             .sheet(isPresented: $session.showsPro) { ProScreen(german: session.language == "de") }
-            .sheet(item: $session.export) { ExportPicker(file: $0.url).ignoresSafeArea() }
             .alert(session.language == "de" ? "Export nicht möglich" : "Export failed", isPresented: .constant(session.failure != nil)) {
                 Button("OK") { session.failure = nil }
             } message: { Text(session.failure ?? "") }
@@ -77,16 +76,11 @@ struct MapPage: UIViewRepresentable {
 
 @MainActor @Observable
 final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WKNavigationDelegate {
-    struct Export: Identifiable {
-        let url: URL
-        var id: URL { url }
-    }
     static let home = URL(string: "maphistory://app/index.html")!
 
     var language = MapSession.savedLanguage
     var showsPro = false
     var isImmersive = false
-    var export: Export?
     var failure: String?
     weak var browser: WKWebView?
 
@@ -164,22 +158,15 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
         }
     }
 
+    /// Asks where in Files an exported file goes.
     private func save(_ bytes: Data, as name: String) {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
         do {
             try bytes.write(to: url, options: .atomic)
-            export = Export(url: url)
+            let picker = UIDocumentPickerViewController(forExporting: [url], asCopy: true)
+            browser?.window?.rootViewController?.present(picker, animated: true)
         } catch {
             failure = error.localizedDescription
         }
     }
-}
-
-/// Asks where in Files an exported file goes.
-struct ExportPicker: UIViewControllerRepresentable {
-    let file: URL
-    func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
-        UIDocumentPickerViewController(forExporting: [file], asCopy: true)
-    }
-    func updateUIViewController(_ picker: UIDocumentPickerViewController, context: Context) {}
 }
