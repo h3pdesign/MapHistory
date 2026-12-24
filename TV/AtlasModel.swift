@@ -16,10 +16,10 @@ final class AtlasModel {
     var opacity=0.75
     /// Regions open with their map, or with all maps of the visible years, unless another sheet is already on.
     @ObservationIgnored private var automatic=false
-    func choose(chart id:String) {automatic=false;chart = .named(id)}
+    func choose(chart id:String) {endSail();automatic=false;chart = .named(id)}
     private func regionChart() {
-        // Inventions and naval battles stand on the plain relief, where the routes of centuries would hide them.
-        if area=="9" || area=="n" {
+        // Inventions, naval battles and shipwrecks stand on the plain relief, where the routes of centuries would hide them.
+        if ["9","n","z"].contains(area) {
             if automatic {automatic=false;chart = .relief}
         }else if chart.id.isEmpty || automatic {chart = .named(AtlasData.area(area)?.map ?? "period");automatic=true}
     }
@@ -65,7 +65,9 @@ final class AtlasModel {
         #if DEBUG
         let at=(UserDefaults.standard.string(forKey:"at") ?? "").split(separator:",").compactMap { Double($0) }
         if UserDefaults.standard.bool(forKey:"flat") {camera.set(flat:true)}
+        if let id=UserDefaults.standard.string(forKey:"region") {area=id}
         if at.count==3 {camera.jump(lon:at[0],lat:at[1],zoom:at[2])}
+        if let id=UserDefaults.standard.string(forKey:"hunt"),let hunt=AtlasData.hunts.first(where:{ $0.id==id }) {play(hunt)}
         #endif
     }
 
@@ -75,7 +77,7 @@ final class AtlasModel {
     /// True while the visible years are those with which the region opened.
     @ObservationIgnored private var preset=false
     private func openArea() {
-        closeEvent()
+        closeEvent();endSail()
         // Years of the person's own choice stay in the view of all regions.
         if area != "A" || preset || range==nil {
             range=AtlasData.area(area)?.years.map { ($0[0],$0[1]) }
@@ -149,11 +151,12 @@ final class AtlasModel {
         preset=false
         slice()
     }
-    func allYears() {range=nil;preset=false;slice()}
+    func allYears() {endSail();range=nil;preset=false;slice()}
     /// Counts the changes of the years that came from the buttons of a map.
     private(set) var heard=0
     private func act(_ m:MapMessage) {
         if let count=m.heard {
+            endSail()
             heard=count
             playing=false
             range=m.years.flatMap { $0.count==2 ? ($0[0],$0[1]):nil }
@@ -164,6 +167,15 @@ final class AtlasModel {
         if m.roads==true {roads=true}
         if let c=m.camera,c.count==3 {camera.fly(lon:c[0],lat:c[1],zoom:c[2])}
         if m.home==true {home()}
+        if let next=m.voyage,!discovery {
+            closeEvent()
+            sail=Sail(voyage:next)
+            lookAtMoment()
+            playing=next.moments.count>1
+            #if DEBUG
+            if UserDefaults.standard.object(forKey:"moment") != nil {seekMoment(UserDefaults.standard.integer(forKey:"moment"))}
+            #endif
+        }
         if let id=m.area,!discovery {area=id}
         if let id=m.follow,let trip=expeditions.first(where:{ $0.id==id }) {play([trip])}
     }
@@ -179,6 +191,7 @@ final class AtlasModel {
         f.alpha=opacity;f.river=BattleTone.river ?? "#2f7480"
         f.history = !discovery
         f.years=[span.0,span.1];f.extent=[extent.0,extent.1];f.heard=heard
+        if let sail {f.voyage=sail.voyage.count;f.clock=sail.time}
         f.routes=routes;f.roads=roads;f.moving=moving
         if !discovery {
             let dx=(f.width-size.width/k)/2,dy=(f.height-size.height/k)/2
@@ -283,6 +296,53 @@ final class AtlasModel {
         chooseStation(min(stations.count-1,max(0,(station ?? (by>0 ? -1:stations.count))+by)))
     }
 
+    // Voyages by day and hour -------------------------------------------------------
+    /// The clock of a hunt at sea. Its ships are drawn by the map.
+    struct Sail {
+        /// Seconds on the way from one moment to the next, and to read it.
+        static let way=4.2,read=4.3
+        let voyage:Voyage
+        /// The last moment reached, the seconds since then and the time in minutes.
+        var at=0,passed=0.0,time:Double
+        init(voyage:Voyage) {self.voyage=voyage;time=voyage.moments[0].at}
+        var moment:Voyage.Moment {voyage.moments[at]}
+        var last:Bool {at==voyage.moments.count-1}
+        var part:Double {(time-voyage.moments[0].at)/max(1,voyage.moments.last!.at-voyage.moments[0].at)}
+        mutating func go(_ i:Int) {at=min(voyage.moments.count-1,max(0,i));passed=0;time=moment.at}
+        /// Moves on and returns true when a new moment is reached.
+        mutating func advance(_ dt:Double)->Bool {
+            guard !last else {return false}
+            passed+=dt
+            let next=voyage.moments[at+1].at,part=min(1,max(0,(passed-Self.read)/Self.way))
+            if part==1 {go(at+1);return true}
+            // The map needs a moment for each picture, so the clock moves in small steps.
+            time=(moment.at+(next-moment.at)*(part*90).rounded()/90)
+            return false
+        }
+    }
+    private(set) var sail:Sail?
+    /// Opens the region of a hunt and plays it there.
+    func play(_ hunt:AtlasData.Hunt) {
+        closeEvent()
+        endSail()
+        if area != hunt.area {area=hunt.area}
+        chart = .named(AtlasData.area(hunt.area)?.map ?? hunt.file)
+        DrawnMap.shared.play(hunt)
+    }
+    func seekMoment(_ i:Int) {
+        playing=false
+        sail?.go(i)
+        lookAtMoment()
+    }
+    private func lookAtMoment() {
+        if let v=sail?.moment.view,v.count==3 {camera.fly(lon:v[0],lat:v[1],zoom:v[2])}
+    }
+    func endSail() {
+        guard sail != nil else {return}
+        playing=false
+        sail=nil
+    }
+
     // Tour ---------------------------------------------------------------------
     struct Tour {
         let queue:[Expedition]
@@ -301,6 +361,7 @@ final class AtlasModel {
 
     func play(_ queue:[Expedition],at i:Int=0) {
         guard queue.indices.contains(i),let route=try? Archive.route(queue[i]),let track=VoyageTrack(route) else {return}
+        endSail()
         if !discovery {fromHistory=true;discovery=true}
         let kind=queue[i].kind
         tour=Tour(queue:queue,index:i,track:track,ink:Color(hex:Self.inks[route.id] ?? (kind=="polar" || kind=="air" ? "#006094":kind=="land" ? "#8f3c7c":"#bd480e")))
@@ -339,11 +400,15 @@ final class AtlasModel {
     // Shared controls ------------------------------------------------------------
     func step(_ by:Int) {
         if let tour {seek(by>0 ? floor(tour.time)+1:ceil(tour.time)-1)}
+        else if let sail {seekMoment(sail.at+by)}
         else {playing=false;if discovery {stepStation(by)} else {stepEvent(by)}}
     }
     func toggle() {
         if var t=tour {
             if !playing && t.time>=t.end {t.time=0;tour=t}
+            playing.toggle()
+        }else if sail != nil {
+            if !playing,sail?.last==true {sail?.go(0);lookAtMoment()}
             playing.toggle()
         }else if discovery {
             let routes=visibleRoutes.map(\.expedition),current=station.flatMap { stations[$0].route?.id }
@@ -375,6 +440,9 @@ final class AtlasModel {
                     if t.index+1>=t.queue.count {playing=false}
                     else if elapsed>3.5/speed {play(t.queue,at:t.index+1)}
                 }
+            }else if sail != nil {
+                if sail?.advance(dt*speed)==true {lookAtMoment()}
+                if sail?.last==true {playing=false}
             }else {
                 elapsed+=dt
                 if elapsed>4.5 {
@@ -394,6 +462,7 @@ final class AtlasModel {
             station=best
             return true
         }
+        if sail != nil {return false}
         guard let best=groups(projection).min(by:{ near($0.point)<near($1.point) }),near(best.point)<60 else {return false}
         playing=false
         // Selecting an open group again shows its next event, so events that share one place can all be reached.

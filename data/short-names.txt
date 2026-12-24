@@ -350,7 +350,6 @@ By land towards Egypt | Sea Peoples | Seevölker
 Caravans with tin and cloth | Tin caravans | Zinnkarawanen
 Journey of the bride | Bride’s journey | Reise der Braut
 Hittites follow to Damascus | Hittite pursuit | Hethitische Verfolgung
-Maiden voyage of the Titanic | Titanic | Titanic
 End of the Tatars | End of Tatars | Ende der Tataren
 Victory over the Naimans | Against the Naimans | Gegen die Naimanen
 Flight of the Yuan court | Yuan court flees | Flucht der Yuan
@@ -361,3 +360,46 @@ Tokhtamysh invades Transoxiana | Tokhtamysh | Toktamisch
 Abu Said’s last campaign | Abu Said | Abu Said
 To meet Sonam Gyatso | Altan Khan | Altan Khan
 Qing to Ulan Butung | Qing 1690 | Qing 1690
+Attack on the Haudenosaunee | Champlain’s attack | Champlains Angriff
+Jolliet and Marquette to the Mississippi | Jolliet and Marquette | Jolliet und Marquette
+Return by the Illinois River | Jolliet returns | Jolliets Rückweg
+Montreal to Lake Superior | Voyageurs’ canoes | Kanus der Voyageurs
+Fort William to Lake Athabasca | Voyageurs’ canoes | Kanus der Voyageurs
+York boats of the Hudson’s Bay Company | York boats | York-Boote
+Loyalist fleets to Nova Scotia | Loyalist fleets | Schiffe der Loyalisten
+Americans to Stoney Creek | Dearborn’s Americans | Dearborns Amerikaner
+Miners from San Francisco | Miners’ steamers | Dampfer der Goldsucher
+Over the White Pass | Over White Pass | Über White Pass
+All-water route | All-water route | Ganz auf Wasser
+Overland from Edmonton | Overland from Edmonton | Landweg von Edmonton
+Night ferry Caribou | Ferry Caribou | Fähre Caribou
+James Macleod and George French | Mounted Police | Berittene Polizei
+Along the coast with Harriet Tubman | Harriet Tubman | Harriet Tubman
+Atchison, Topeka and Santa Fe | Santa Fe Railroad | Santa-Fe-Bahn
+Dewey to Manila Bay | Dewey to Manila | Dewey nach Manila
+From Kentucky over the Ohio to Lake Erie | Over the Ohio | Über den Ohio
+From Louisiana and Texas to California | Migration to California | Wanderung nach Kalifornien
+From Missouri through Illinois to Detroit | Through Illinois | Durch Illinois
+From North Point towards Baltimore | North Point | North Point
+From the Delta to Chicago | Migration to Chicago | Wanderung nach Chicago
+From Alabama to Detroit | Migration to Detroit | Wanderung nach Detroit
+From the coast to the north-east | Migration north-east | Wanderung nach Nordosten
+Freedom Riders to Jackson | Freedom Riders | Freiheitsfahrer
+Hidden on ships to New England | Hidden on ships | Versteckt auf Schiffen
+Home through the Suez Canal | Great White Fleet | Große Weiße Flotte
+Across the Pacific | Across the Pacific | Über den Pazifik
+Jackson to Pensacola and New Orleans | Andrew Jackson | Andrew Jackson
+Last attack on Fort Bowyer | Fort Bowyer | Fort Bowyer
+March from Selma to Montgomery | Selma to Montgomery | Selma nach Montgomery
+Miles lands on Puerto Rico | To Puerto Rico | Nach Puerto Rico
+Raids on Chesapeake Bay | Raids 1813 | Überfälle 1813
+Ross marches on Washington | March on Washington | Marsch auf Washington
+Scott lands at Veracruz | Landing at Veracruz | Landung in Veracruz
+Settlers down the Ohio | Down the Ohio | Den Ohio hinab
+Slave coffles from Virginia to Natchez | Slave coffles | Sklavenkolonnen
+Sold down the river | Slave trade | Sklavenhandel
+Texans take San Antonio | To San Antonio | Nach San Antonio
+The first Freedom Ride | Freedom Ride | Freiheitsfahrt
+The fleet turns to Baltimore | Towards Baltimore | Gegen Baltimore
+To freedom in Mexico | To Mexico | Nach Mexiko
+To the Isthmus of Panama | To Panama | Nach Panama

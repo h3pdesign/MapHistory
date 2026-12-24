@@ -1,0 +1,159 @@
+# Towns and sites of the USA map: kind, rank and years | longitude,latitude | English | German. Read by scripts/usa.py.
+# t town (rank 0 to 2), c fort, m mission, s early settlement or other site (rank 0 or 1).
+# Years are those of the first permanent settlement or the opening. Native towns and older sites are on the map of the Native peoples.
+t 1 1565 | -81.31,29.89 | St Augustine | St. Augustine
+t 1 1610 | -105.94,35.69 | Santa Fe | Santa Fe
+t 0 1624 | -74.01,40.71 | New York | New York
+t 1 1624 | -73.76,42.65 | Albany | Albany
+t 2 1626 | -70.89,42.52 | Salem | Salem
+t 0 1630 | -71.06,42.36 | Boston | Boston
+t 1 1635 | -72.68,41.76 | Hartford | Hartford
+t 1 1636 | -71.41,41.82 | Providence | Providence
+t 2 1638 | -72.93,41.31 | New Haven | New Haven
+t 2 1639 | -71.31,41.49 | Newport | Newport
+t 1 1670 | -79.93,32.78 | Charleston | Charleston
+t 0 1682 | -75.16,39.95 | Philadelphia | Philadelphia
+t 1 1682 | -76.29,36.85 | Norfolk | Norfolk
+t 2 1649 | -76.49,38.98 | Annapolis | Annapolis
+t 2 1633 | -76.71,37.27 | Williamsburg | Williamsburg
+t 1 1698 | -87.21,30.41 | Pensacola | Pensacola
+t 1 1701 | -83.05,42.33 | Detroit | Detroit
+t 1 1702 | -88.04,30.69 | Mobile | Mobile
+t 2 1706 | -106.65,35.08 | Albuquerque | Albuquerque
+t 2 1716 | -91.4,31.56 | Natchez | Natchez
+t 0 1718 | -90.07,29.95 | New Orleans | New Orleans
+t 0 1718 | -98.49,29.42 | San Antonio | San Antonio
+t 0 1729 | -76.61,39.29 | Baltimore | Baltimore
+t 2 1730 | -76.31,40.04 | Lancaster | Lancaster
+t 1 1733 | -81.09,32.08 | Savannah | Savannah
+t 1 1737 | -77.44,37.54 | Richmond | Richmond
+t 2 1736 | -81.97,33.47 | Augusta | Augusta
+t 2 1755 | -80.84,35.23 | Charlotte | Charlotte
+t 1 1758 | -80.0,40.44 | Pittsburgh | Pittsburgh
+t 0 1764 | -90.2,38.63 | St. Louis | St. Louis
+t 0 1769 | -117.16,32.72 | San Diego | San Diego
+t 1 1770 | -121.89,36.6 | Monterey | Monterey
+t 1 1775 | -110.97,32.22 | Tucson | Tucson
+t 2 1775 | -84.5,38.05 | Lexington | Lexington
+t 0 1776 | -122.42,37.77 | San Francisco | San Francisco
+t 1 1777 | -121.89,37.34 | San José | San José
+t 1 1778 | -85.76,38.25 | Louisville | Louisville
+t 1 1779 | -86.78,36.16 | Nashville | Nashville
+t 0 1781 | -118.24,34.05 | Los Angeles | Los Angeles
+t 1 1788 | -84.51,39.1 | Cincinnati | Cincinnati
+t 2 1788 | -81.45,39.42 | Marietta | Marietta
+t 0 1791 | -77.04,38.91 | Washington | Washington
+t 2 1786 | -81.03,34.0 | Columbia | Columbia
+t 2 1786 | -70.26,43.66 | Portland | Portland
+t 2 1791 | -83.92,35.96 | Knoxville | Knoxville
+t 2 1792 | -78.64,35.78 | Raleigh | Raleigh
+t 1 1796 | -81.69,41.5 | Cleveland | Cleveland
+t 1 1801 | -78.88,42.89 | Buffalo | Buffalo
+t 2 1803 | -77.61,43.16 | Rochester | Rochester
+t 2 1811 | -123.83,46.19 | Astoria | Astoria
+t 1 1812 | -83.0,39.96 | Columbus | Columbus
+t 1 1819 | -90.05,35.15 | Memphis | Memphis
+t 1 1821 | -86.16,39.77 | Indianapolis | Indianapolis
+t 2 1819 | -86.3,32.37 | Montgomery | Montgomery
+t 2 1821 | -90.18,32.3 | Jackson | Jackson
+t 2 1821 | -92.29,34.75 | Little Rock | Little Rock
+t 1 1824 | -82.46,27.95 | Tampa | Tampa
+t 2 1822 | -81.66,30.33 | Jacksonville | Jacksonville
+t 2 1824 | -84.28,30.44 | Tallahassee | Tallahassee
+t 2 1827 | -94.42,39.09 | Independence | Independence
+t 2 1829 | -122.61,45.36 | Oregon City | Oregon City
+t 0 1833 | -87.63,41.88 | Chicago | Chicago
+t 1 1836 | -95.37,29.76 | Houston | Houston
+t 2 1838 | -94.79,29.3 | Galveston | Galveston
+t 0 1837 | -84.39,33.75 | Atlanta | Atlanta
+t 1 1838 | -94.58,39.1 | Kansas City | Kansas City
+t 1 1838 | -93.09,44.95 | Saint Paul | Saint Paul
+t 1 1839 | -97.74,30.27 | Austin | Austin
+t 1 1839 | -87.91,43.04 | Milwaukee | Milwaukee
+t 2 1839 | -91.38,40.55 | Nauvoo | Nauvoo
+t 1 1841 | -96.8,32.78 | Dallas | Dallas
+t 1 1845 | -122.68,45.52 | Portland | Portland
+t 1 1847 | -111.89,40.76 | Salt Lake City | Salt Lake City
+t 1 1848 | -121.49,38.58 | Sacramento | Sacramento
+t 2 1849 | -97.33,32.76 | Fort Worth | Fort Worth
+t 0 1851 | -122.33,47.6 | Seattle | Seattle
+t 2 1843 | -93.62,41.59 | Des Moines | Des Moines
+t 1 1854 | -95.94,41.26 | Omaha | Omaha
+t 2 1854 | -95.24,38.97 | Lawrence | Lawrence
+t 2 1854 | -95.68,39.05 | Topeka | Topeka
+t 1 1856 | -93.27,44.98 | Minneapolis | Minneapolis
+t 0 1858 | -104.99,39.74 | Denver | Denver
+t 2 1858 | -119.77,39.16 | Carson City | Carson City
+t 2 1859 | -119.65,39.31 | Virginia City | Virginia City
+t 2 1859 | -106.49,31.76 | El Paso | El Paso
+t 2 1863 | -116.2,43.62 | Boise | Boise
+t 2 1864 | -112.04,46.59 | Helena | Helena
+t 2 1867 | -104.82,41.14 | Cheyenne | Cheyenne
+t 2 1868 | -119.81,39.53 | Reno | Reno
+t 1 1868 | -112.07,33.45 | Phoenix | Phoenix
+t 2 1870 | -97.34,37.69 | Wichita | Wichita
+t 2 1872 | -100.02,37.75 | Dodge City | Dodge City
+t 2 1871 | -96.79,46.88 | Fargo | Fargo
+t 1 1871 | -86.8,33.52 | Birmingham | Birmingham
+t 2 1872 | -100.78,46.81 | Bismarck | Bismarck
+t 2 1873 | -117.43,47.66 | Spokane | Spokane
+t 2 1876 | -103.73,44.38 | Deadwood | Deadwood
+t 2 1879 | -110.07,31.71 | Tombstone | Tombstone
+t 1 1880 | -134.42,58.3 | Juneau | Juneau
+t 1 1889 | -97.52,35.47 | Oklahoma City | Oklahoma City
+t 2 1882 | -95.99,36.15 | Tulsa | Tulsa
+t 0 1896 | -80.19,25.77 | Miami | Miami
+t 1 1901 | -147.72,64.84 | Fairbanks | Fairbanks
+t 1 1905 | -115.14,36.17 | Las Vegas | Las Vegas
+t 1 1914 | -149.9,61.22 | Anchorage | Anchorage
+t 0 1809 | -157.86,21.31 | Honolulu | Honolulu
+t 1 1799 | -135.33,57.05 | Sitka | Sitka
+t 2 1942 | -84.27,36.01 | Oak Ridge | Oak Ridge
+s 0 1607-1699 | -76.78,37.21 | Jamestown | Jamestown
+s 1 1585-1587 | -75.71,35.94 | Roanoke | Roanoke
+s 0 1620 | -70.66,41.96 | Plymouth | Plymouth
+s 1 1634 | -76.43,38.19 | St Mary’s City | St. Mary’s City
+s 1 1638-1655 | -75.54,39.74 | Fort Christina | Fort Christina
+s 1 1775 | -84.27,37.9 | Boonesborough | Boonesborough
+m 1 1629 | -106.29,34.26 | Salinas missions | Missionen von Salinas
+m 0 1718 | -98.486,29.426 | The Alamo | Alamo
+m 1 1720 | -98.48,29.36 | Mission San José | Mission San José
+m 0 1769 | -117.11,32.78 | Mission San Diego | Mission San Diego
+m 1 1770 | -121.92,36.54 | Mission Carmel | Mission Carmel
+m 1 1776 | -117.66,33.5 | Mission San Juan Capistrano | Mission San Juan Capistrano
+m 1 1786 | -119.71,34.44 | Mission Santa Barbara | Mission Santa Barbara
+m 1 1692 | -111.01,32.11 | Mission San Xavier del Bac | Mission San Xavier del Bac
+c 0 1672 | -81.31,29.9 | Castillo de San Marcos | Castillo de San Marcos
+c 1 1755 | -73.39,43.84 | Fort Ticonderoga | Fort Ticonderoga
+c 1 1754 | -80.01,40.44 | Fort Pitt | Fort Pitt
+c 0 1798 | -76.58,39.26 | Fort McHenry | Fort McHenry
+c 1 1829 | -79.87,32.75 | Fort Sumter | Fort Sumter
+c 1 1819 | -76.31,37.0 | Fort Monroe | Fort Monroe
+c 1 1825 | -122.66,45.63 | Fort Vancouver | Fort Vancouver
+c 1 1833-1849 | -103.43,38.04 | Bent’s Fort | Bent’s Fort
+c 0 1834-1890 | -104.55,42.21 | Fort Laramie | Fort Laramie
+c 1 1843 | -110.39,41.32 | Fort Bridger | Fort Bridger
+c 0 1839 | -121.47,38.57 | Sutter’s Fort | Sutters Fort
+c 1 1827 | -94.92,39.35 | Fort Leavenworth | Fort Leavenworth
+c 1 1812-1841 | -123.24,38.51 | Fort Ross | Fort Ross
+c 1 1846 | -82.87,24.63 | Fort Jefferson | Fort Jefferson
+s 1 1743 | -77.09,38.71 | Mount Vernon | Mount Vernon
+s 0 1772 | -78.45,38.01 | Monticello | Monticello
+s 1 1790 | -90.78,30.01 | Whitney Plantation | Plantage Whitney
+s 0 1848 | -120.89,38.8 | Sutter’s Mill | Sutters Mühle
+s 0 1869 | -112.55,41.62 | Promontory Summit | Promontory Summit
+s 0 1892-1954 | -74.04,40.7 | Ellis Island | Ellis Island
+s 1 1910-1940 | -122.43,37.87 | Angel Island | Angel Island
+s 1 1903 | -75.67,36.01 | Kitty Hawk | Kitty Hawk
+s 0 1872 | -110.83,44.46 | Yellowstone | Yellowstone
+s 1 1890 | -119.54,37.75 | Yosemite | Yosemite
+s 1 1919 | -112.11,36.06 | Grand Canyon | Grand Canyon
+s 0 1941 | -103.46,43.88 | Mount Rushmore | Mount Rushmore
+s 0 1935 | -114.74,36.02 | Hoover Dam | Hoover-Damm
+s 0 1943 | -106.3,35.88 | Los Alamos | Los Alamos
+s 1 1943 | -119.6,46.65 | Hanford | Hanford
+s 0 1942-1945 | -118.15,36.73 | Manzanar | Manzanar
+s 1 1942-1945 | -122.0,41.89 | Tule Lake | Tule Lake
+s 1 1942-1945 | -109.06,44.67 | Heart Mountain | Heart Mountain
+s 0 1950 | -80.57,28.45 | Cape Canaveral | Cape Canaveral
+s 1 1961 | -95.09,29.56 | Johnson Space Center | Johnson Space Center

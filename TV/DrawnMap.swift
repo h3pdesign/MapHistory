@@ -24,10 +24,20 @@ enum AtlasData {
     struct Group:Decodable {let name:[String];let areas:[Area]}
     private struct Map:Decodable {let id:String;let label:[String];let credit:String}
     private struct MapGroup:Decodable {let name:[String];let maps:[Map]}
-    private struct File:Decodable {let groups:[Group];let maps:[MapGroup];let closeUps:[[Double]]}
-    private static let file:File=CollectionFiles.read("atlas") ?? File(groups:[Group(name:["",""],areas:[])],maps:[],closeUps:[])
+    /// A campaign that plays by day and hour, offered on the cards of its events.
+    struct Hunt:Decodable {
+        let file,id,area,words:String
+        let year:Int
+        let label:[String]
+        static func of(_ event:Event)->Hunt? {
+            AtlasData.file.voyages.first { $0.year==event.year && event.title[0].range(of:$0.words,options:.regularExpression) != nil }
+        }
+    }
+    private struct File:Decodable {let groups:[Group];let maps:[MapGroup];let closeUps:[[Double]];let voyages:[Hunt]}
+    private static let file:File=CollectionFiles.read("atlas") ?? File(groups:[Group(name:["",""],areas:[])],maps:[],closeUps:[],voyages:[])
 
     static let groups=file.groups
+    static var hunts:[Hunt] {file.voyages}
     static let areas=groups.flatMap(\.areas)
     static func area(_ id:String)->Area? {areas.first { $0.id==id }}
     static let charts=file.maps.map { group in (name:group.name,charts:group.maps.map { Chart(id:$0.id,credit:$0.credit,name:$0.label,vector:true) }) }
@@ -67,6 +77,7 @@ final class DrawnMap {
         engine.draw(frame)
     }
     func press(_ part:MapPart) {if let key=part.press {engine.press(key)}}
+    func play(_ hunt:AtlasData.Hunt) {engine.play(hunt.file,hunt.id)}
     func closeCard() {if card != nil {card=nil;engine.closeCard()}}
     func pick(_ found:@escaping @MainActor @Sendable (Bool)->Void) {
         engine.pick { hit in Task { @MainActor in found(hit) } }

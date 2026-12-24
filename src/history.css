@@ -13,6 +13,7 @@
 #atlas .campaigns button{min-height:28px;padding:0 9px;border:1px solid var(--edge);font-size:12px}
 #atlas .campaigns [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 .planRegion{margin:4px 0}.planRegion .campaigns{padding:6px 0 4px}
+.siege{display:grid;gap:8px}.siegeText{margin:0;font-size:12px;line-height:1.45}
 .waterKey{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11px;color:var(--muted)}
 .waterKey span{display:inline-flex;align-items:center;gap:5px}
 .waterKey canvas{width:24px;height:16px}
@@ -110,6 +111,10 @@
 .stageText b{margin-right:8px;font-weight:650}
 .stageText .fresh b:before{content:'';display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;border:2px solid #ffb000;vertical-align:-1px}
 #atlas .stageText button{display:inline;min-height:0;margin-right:14px;padding:2px 0;font-size:13px;font-weight:450;text-align:left;color:var(--accent)}
+.dayPlayer input[type=range]{display:block;flex:none;width:100%;margin:8px 0 0}
+.dayPlayer .stageStrip{margin-top:2px}
+#atlas .dayPlayer .stageStrip button{min-width:96px}
+#atlas .battleLinks button{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;min-height:40px;margin:0;background:var(--accent);color:#fff;font-weight:600}
 .stageText small{margin-left:4px;color:var(--muted);font-size:11px}
 @media(max-width:760px){
  #atlas .developCity{top:52px;height:32px;padding:0 11px;font-size:12px}

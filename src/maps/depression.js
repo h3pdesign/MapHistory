@@ -1,0 +1,1 @@
+export default {id:'depression',year:1929,group:'modern',span:[1929,1939],area:{id:'ñ',name:['Great Depression, 1929','Weltwirtschaftskrise 1929'],view:[-30,32,1.6],years:[1929,1939]},related:['usa','canada','germany','britain','gallia','denmark','ww1','ww2']}

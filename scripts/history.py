@@ -19,8 +19,9 @@ INDEX,NOTES = 2048,64
 # a Arctic, s Antarctica, i Spanish, Portuguese and Dutch expansion, e British expansion overseas,
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
 # k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire, y Khmer Empire and Thailand,
-# o Korea, j Japan, t shoguns, w Great Wall of China.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtw'
+# o Korea, j Japan, t shoguns, w Great Wall of China, ñ crash of 1929 and Great Depression,
+# ä history of the USA, ö Canada.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäö'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -123,7 +124,7 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
         SELECT id,start_year,dates,people,title_en,title_de,expeditions.source,longitude,latitude,name_en,name_de,description_en,description_de
         FROM expeditions JOIN stops ON expedition_id=id AND sequence=1"""):
         trips.add(key)
-        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'H'*(key in ('hanno','necho','colaeus','pytheas'))+'Z'*(key=='cortes')+'I'*(key=='pizarro')+'1'*(key=='shackleton')+'F'*(key in ('battuta','bruce','park','livingstone'))\
+        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))+'H'*(key in ('hanno','necho','colaeus','pytheas'))+'Z'*(key=='cortes')+'Y'*(key=='cortes-honduras')+'I'*(key.startswith('pizarro'))+'1'*(key=='shackleton')+'F'*(key in ('battuta','bruce','park','livingstone'))\
             +'e'*(key in BRITISH)\
             +'b'*(key=='humboldt')\
             +'a'*(key in ARCTIC)+'s'*(key in ANTARCTIC)\
@@ -271,6 +272,47 @@ held=realm('siam')
 for i,r in enumerate(events):
     if 'y' not in r[2] and r[3]!='x' and '9' not in r[2] and (siamese.search(r[9]+' '+r[11]) or r[0]>=50 and held(r[0],r[5],r[6])):
         events[i]=(*r[:2],r[2]+'y',*r[3:])
+# Canada: today's country in every age with its shores, see scripts/canada.py, events elsewhere that name it, and the journeys to its coasts and rivers.
+canadian=re.compile(r"\bCanad(?:a|ian)|\bQu[eé]bec|\bNewfoundland|\bNova Scotia|\bAcadia|\bNew France\b|Hudson[’']s Bay Company|\bKlondike|\bHalifax, Nova|\bVinland")
+to_canada={'vinland','cabot','cartier','cartier-2','frobisher','hudson','baffin','parry','ross-boothia','franklin','rae','mcclure','mackenzie','discovery','gjoa','sverdrup','st-roch'}
+canada=json.loads((root/'public/canada/map.json').read_text())
+def ring_of(numbers):
+    points=[]
+    for n in numbers:
+        line=canada['arcs'][n if n>=0 else ~n]
+        line=[(x/1000,y/1000) for x,y in zip(accumulate(line[::2]),accumulate(line[1::2]))]
+        points+=(line if n>=0 else line[::-1])[bool(points):]
+    return points
+# Provinces and territories have the tints 0 and 4. The neighbours keep their own shores.
+home,abroad=[],[]
+for state,_,rings,_,last in canada['shapes']:
+    if last==canada['shapes'][-1][4]:(home if canada['states'][state][4] in (0,4) else abroad).extend(map(ring_of,rings))
+def beside(x,y,ring):
+    return any((x-a-(t:=max(0,min(1,((x-a)*(c-a)+(y-b)*(d-b))/((c-a)**2+(d-b)**2 or 1))))*(c-a))**2+(y-b-t*(d-b))**2<.04 for (a,b),(c,d) in zip(ring,ring[1:]))
+def in_canada(x,y):
+    if not (-142<x<-50 and 41<y<84):return False
+    return sum(inside(x,y,r) for r in home)%2==1 or not any(inside(x,y,r) for r in abroad) and any(beside(x,y,r) for r in home)
+for i,r in enumerate(events):
+    if 'ö' not in r[2] and (r[15] in to_canada or r[3]!='x' and (in_canada(r[5],r[6]) or canadian.search(r[9]+' '+r[11]))):
+        events[i]=(*r[:2],r[2]+'ö',*r[3:])
+# The United States: events of all themes within today's borders, see scripts/usa.py, and events elsewhere that name the country or its forces.
+american=re.compile(r"\bUnited States|\bAmericans?\b(?! Museum)|\bUSS?\b|\bU\.S\.")
+# Named only in passing.
+aside=re.compile('Necker|Constitution of Cádiz|Gournia|Edward VIII|Marshal Sarit|wartime bomb|Wartime bombs')
+union=json.loads((root/'public/usa/map.json').read_text())
+rings=[[(x/1000,y/1000) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))] for u in {u for r in union['rows'] if r[1]>=2026 for u in r[3]} for r in union['areas'][u]]
+frames=[(min(p[0] for p in r),min(p[1] for p in r),max(p[0] for p in r),max(p[1] for p in r)) for r in rings]
+def in_states(x,y):
+    # Harbours and capes may lie just outside the simplified coast.
+    return any(sum(w<=a<=e and s<=b<=n and inside(a,b,r) for r,(w,s,e,n) in zip(rings,frames))%2 for a,b in ((x,y),(x-.05,y),(x+.05,y),(x,y-.05),(x,y+.05)))
+for i,r in enumerate(events):
+    if 'ä' not in r[2] and r[3]!='x' and '9' not in r[2] and (in_states(r[5],r[6]) or 1776<=r[0] and american.search(r[9]+' '+r[11]) and not aside.search(r[9])):
+        events[i]=(*r[:2],r[2]+'ä',*r[3:])
+# The Great Depression: events of 1929 to 1939 anywhere that name the slump, its unemployed or the end of the gold standard.
+slump=re.compile(r"\b(?:economic|world|great) (?:crisis|depression)|\bthe depression|\bunemploy|gold standard|Jarrow March|Kanslergade|The Popular Front",re.I)
+for i,r in enumerate(events):
+    if 'ñ' not in r[2] and r[3]!='b' and 1929<=r[0]<=1939 and slump.search(r[9]+' '+r[11]):
+        events[i]=(*r[:2],r[2]+'ñ',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)

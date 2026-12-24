@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
-import {lanes,overlaps,room} from './campaignMap.js'
+import {lanes,overlaps,room,twins} from './campaignMap.js'
 import {smooth} from './curve.js'
 test('smooth routes pass through every place without large detours',()=>{
   const places=[2.35,48.86,8.4,49,10,48.4,16.4,48.2,16.76,49.13],line=smooth(places)
@@ -28,6 +28,12 @@ test('routes on the same road get lanes of their own',()=>{
   const road=[1,1,2,2,3,3]
   assert.deepEqual(lanes([road,[3,3,2,2],[8,8,9,9],[0,0,1,1,2,2]]),[0,1,0,1])
 })
+test('a voyage in two campaigns is drawn once',()=>{
+  const voyage=(years=[1716,1716])=>({side:'D',kind:'s',years,names:['a','b'],dates:['c','d'],points:[1,1,2,2]})
+  const war=[voyage()],life=[voyage([1719,1719]),voyage()],shared=[voyage()]
+  twins([{shared:true,routes:shared},{routes:war},{routes:life}])
+  assert.deepEqual([...shared,...war,...life].map(r=>Boolean(r.twin)),[false,false,false,true])
+})
 test('main routes show from afar and crowded ones wait for a closer view',()=>{
   const route=(kind,...points)=>({kind,points}),line=[10,50,11,50,12,50,13,50,14,50]
   const main=route('a',...line,15,50),second=route('a',...line),back=route('r',...line,15,50,16,50),front=route('f',...line)
@@ -48,7 +54,7 @@ test('campaigns have dated bilingual routes',async()=>{
       assert.ok(years[0]<=years[1]&&view.length===3&&name.every(Boolean)&&routes.length,file+' '+name[0])
       for(const [side,kind,span,...rest] of routes){
         const points=rest.pop()
-        assert.ok(sides[side]&&'arsljf'.includes(kind)&&overlaps(span,years)&&rest.length===4&&rest.every(Boolean),name[0])
+        assert.ok(sides[side]&&'arsljdf'.includes(kind)&&overlaps(span,years)&&rest.length===4&&rest.every(Boolean),name[0])
         assert.ok(points.length>=4&&points.length%2===0,name[0])
       }
     }
