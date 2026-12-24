@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,slim,strength,vectors,town,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,slim,strength,vectors,town,write,veil} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {SEA,rounded} from './curve.js'
 import {expeditions,journey,loadExpedition} from './catalogue.js'
@@ -81,11 +81,11 @@ export function colonialMap(draw,folder){
   }
   function base(ctx,view){
     if(!map)return
-    const {size,seen,line,ring}=begin(ctx,view),{alpha,years}=view,solid=strength(alpha),year=stateYear(years,map.span)
+    const {size,seen,line,ring}=begin(ctx,view),{years}=view,fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),year=stateYear(years,map.span)
     if(!view.together)explain(year)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    for(const {power,years,rings} of map.shapes){
+    if(fade)for(const {power,years,rings} of map.shapes){
       if(hidden.has(power)||!during(year,years))continue
       const near=rings.filter(seen)
       if(!near.length)continue
@@ -94,7 +94,7 @@ export function colonialMap(draw,folder){
       ctx.globalAlpha=alpha*.26;ctx.fillStyle=ink.halo;ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.56;ctx.fillStyle=map.powers[power][0];ctx.fill('evenodd')
       // Inland limits are only known roughly, so they are soft.
-      ctx.globalAlpha=solid*.55;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
+      ctx.globalAlpha=solid*.55*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
     }
     const wide=Math.max(1,Math.min(2.6,.8+Math.log2(size/3)*.4)),less=slim(size,wide),width=wide*less
     for(const l of lanes(view,year)){

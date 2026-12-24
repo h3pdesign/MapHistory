@@ -1,4 +1,4 @@
-import {begin,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
+import {begin,free,read,shape,strength,vectors,town,write,veil} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
@@ -121,11 +121,11 @@ export function realmsMap(draw,folder,most){
     if(!map)return
     choose(view.years)
     const {ctx,finish}=softEdge(screen,view,folder)
-    const {size,seen,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha)
+    const {size,seen,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha)
     if(size>45)refine(sheet)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    for(const {state,pale,rings} of current(size>45&&sheet.detail||sheet.shapes,view.years)){
+    if(fade)for(const {state,pale,rings} of current(size>45&&sheet.detail||sheet.shapes,view.years)){
       if(!shown(sheet.states[state],view))continue
       const near=rings.filter(seen)
       if(!near.length)continue
@@ -133,7 +133,7 @@ export function realmsMap(draw,folder,most){
       near.forEach(ring)
       ctx.globalAlpha=alpha*.3;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*(pale?.36:.72);ctx.fillStyle=map.tints[sheet.states[state].tint];ctx.fill('evenodd')
-      ctx.globalAlpha=solid*.55;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
+      ctx.globalAlpha=solid*.55*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
     }
     ctx.restore()
     finish()

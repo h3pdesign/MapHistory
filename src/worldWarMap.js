@@ -1,6 +1,6 @@
 import {language} from './i18n.js'
 import {campaignMap} from './campaignMap.js'
-import {begin,free,read,shape,strength,vector,write} from './vectorMap.js'
+import {begin,free,read,shape,strength,vector,write,veil} from './vectorMap.js'
 
 // The world at the start of a world war with its fronts and campaigns. States take the colour of
 // their side from the year in which they entered the war.
@@ -27,19 +27,19 @@ export function worldWarMap(draw,id,start){
   const joined=(s,years)=>s.year&&(!years||s.year<=years[1])
   function base(ctx,view){
     if(!states)return
-    const {size,seen,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha)
+    const {size,seen,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha)
     if(size>22)refine()
     const fine=size>22&&detail
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    states.forEach((s,i)=>{
+    if(fade)states.forEach((s,i)=>{
       const rings=(fine?detail[i]:s.rings).filter(seen)
       if(!rings.length)return
       ctx.beginPath()
       rings.forEach(ring)
       ctx.globalAlpha=alpha*.42;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.6;ctx.fillStyle=joined(s,view.years)?tints[s.side]:neutral;ctx.fill('evenodd')
-      ctx.globalAlpha=solid*.75;ctx.strokeStyle=ink.border;ctx.lineWidth=size>22?1.1:.7;ctx.stroke()
+      ctx.globalAlpha=solid*.75*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=size>22?1.1:.7;ctx.stroke()
     })
     ctx.restore()
     campaigns.base(ctx,view)
