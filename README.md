@@ -26,7 +26,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
-<p><strong>City plans.</strong> Ancient Rome, Athens, Sparta, Alexandria, Babylon and Constantinople, and London, Paris, Berlin and Hamburg from their beginnings to today. Walls, streets and churches appear and vanish with the timeline.</p>
+<p><strong>City plans.</strong> Ancient Rome, Athens, Sparta, Alexandria, Babylon and Constantinople, and London, Paris, Berlin, Hamburg and Beijing from their beginnings to today. Walls, streets and temples appear and vanish with the timeline.</p>
 </td>
 </tr>
 <tr>
@@ -127,7 +127,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | Source | Used for | Licence |
 | --- | --- | --- |
 | [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), partly through [Overture Maps](https://docs.overturemaps.org/attribution/) | Monuments, city plans, rivers, sites, modern maps | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the files derived from it |
-| [Ancient World Mapping Center](https://github.com/AWMC/geodata) | Roman provinces, frontiers, canals | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the files derived from it |
+| [Ancient World Mapping Center](https://github.com/AWMC/geodata) | Roman provinces, frontiers, canals, aqueducts | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the files derived from it |
 | [Cliopatria](https://doi.org/10.5281/zenodo.24518977), Seshat | Borders of many realms, changed here | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Itiner-e](https://doi.org/10.5281/zenodo.17122148) and [Viabundus](https://doi.org/10.5281/zenodo.25012263) | Roman and medieval roads, simplified | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Building footprints from the Ordnance Survey map of 1891–1896](https://doi.org/10.5281/zenodo.25199855) | Built-up ground of London around 1893, simplified | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
