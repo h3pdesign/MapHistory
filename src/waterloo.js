@@ -157,7 +157,7 @@ export function createBattle(data,battles,choose){
   document.body.append(el)
   const get=s=>el.querySelector(s)
   const field=get('.field'),scene=document.createElement('div')
-  scene.innerHTML=`<img alt="${data.plan.alt}" src="${data.plan.image}" draggable="false">
+  scene.innerHTML=`<img alt="${data.plan.alt}" src="${data.plan.image}" draggable="false">${sea?`<svg viewBox="0 0 1200 ${height}" preserveAspectRatio="none" class="paper"><path fill-rule="evenodd" d="M9 9H1191V${height-9}H9Z${sea.keep.map(([x,y,w,h])=>`M${x} ${y}h${w}v${h}h${-w}Z`).join('')}"/></svg>`:''}
     <svg viewBox="0 0 1200 ${height}" preserveAspectRatio="none" class="formations">
       <g class="pursuit" pointer-events="none">${(data.campaign?['French retreat','Prussian pursuit']:[]).map((name,i)=>`<g><path fill="${colours[i+1]}" stroke="white" d="M-5 -25h10v30h8L0 25 -13 5h8Z"/><text y="-31">${name}</text></g>`).join('')}</g>
       <g class="marches">${units.map(([army])=>`<path stroke="${colours[army]}"/>`).join('')}</g>
@@ -344,7 +344,8 @@ export function createBattle(data,battles,choose){
       transport()
     }
     action()
-    if(sea)get('.field:not(.reliefField) img').style.opacity=layer.style.display?1:.34+.66*Math.max(0,1-Math.abs(t-4)*3)
+    // Clean paper covers the printed ships except at the moment they show.
+    if(sea)get('.paper').style.opacity=Math.min(1,Math.abs(t-sea.printed)*3)
     const boxes=[]
     if(sea&&!relief.hidden)terrain?.request()
     if(sea)names()
@@ -550,7 +551,7 @@ export function createBattle(data,battles,choose){
   function original(on){
     layer.style.display=on?'none':''
     get('#plateOnly').setAttribute('aria-pressed',on)
-    if(sea&&relief.hidden)get('.field img').style.opacity=on?1:''
+    if(sea)get('.paper').style.display=on?'none':''
     if(on){select(-1);pause()}
   }
   function seek(value){pause();original(false);draw(value)}
