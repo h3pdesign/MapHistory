@@ -1,0 +1,69 @@
+# Olympia. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# The buildings are surveyed. Dates and the names of the treasuries, counted from the west, follow the Enciclopedia dell'Arte Antica.
+g|9||||-||osm:Ολυμπία
+q|0||||Alpheios|Alpheios|basin:Αλφειός
+q|1||||Kladeos|Kladeos|basin:Κλάδεος
+j|0||||Hill of Kronos|Kronos-Hügel|l:21.6310,37.6402
+j|0||||Altis|Altis|l:21.6306,37.6382
+w|1|-350||~|Wall of the Altis|Mauer der Altis|line:21.62905,37.6389 21.62945,37.63757 21.63130,37.63763
+w|1|267||~|Late wall|Spätantike Mauer|line:21.6300,37.6379 21.6301,37.63715 21.63065,37.63700 21.6312,37.63712 21.6308,37.6380
+# Temples and altars
+t|0|-650|||Temple of Hera|Heratempel|osm:Ναός Ήρας
+t|0|-456|520||Temple of Zeus|Zeustempel|osm:Ναός Διός
+t|0|-390|||Metroon|Metroon|osm:Μητρώον
+t|0|-338|||Philippeion|Philippeion|osm:Φιλίππειον
+o|0|-600|||Pelopion|Pelopion|osm:Πελοπείον
+x|1||393|?|Altar of Zeus|Zeusaltar|osm:Βωμός Διός
+x|2|-600|393||Altar of Hera|Heraaltar|osm:Βωμός Ήρας
+t|3|-400|393||Altar of the Mother of the Gods|Altar der Göttermutter|osm:Βωμός Μεγάλης Μητέρας
+x|1|-500|||Heroon|Heroon|osm:Ηρώον
+o|1|-500|393||Sanctuary of Demeter Chamyne|Heiligtum der Demeter Chamyne|osm:Ιερό της Δήμητρας Χαμύνης
+x|2|100|393||Altar of Demeter Chamyne|Altar der Demeter Chamyne|osm:Βωμός της Δήμητρας Χαμύνης
+# Treasuries on their terrace
+x|2|-480|||Treasury of Sicyon|Schatzhaus von Sikyon|osm:Θησαυρός Β
+x|2|-520|||Treasury of Syracuse|Schatzhaus von Syrakus|osm:Θησαυρός Γ
+x|3|-550|||Unknown treasury|Unbekanntes Schatzhaus|osm:Θησαυρός Δ
+x|2|-510|||Treasury of Epidamnos|Schatzhaus von Epidamnos|osm:Θησαυρός Ε
+x|2|-530|||Treasury of Byzantium|Schatzhaus von Byzanz|osm:Θησαυρός Ζ
+x|2|-540|||Treasury of Sybaris|Schatzhaus von Sybaris|osm:Θησαυρός Η
+x|2|-540|||Treasury of Cyrene|Schatzhaus von Kyrene|osm:Θησαυρός Θ
+x|3|-600|||Altar between the treasuries|Altar zwischen den Schatzhäusern|osm:Θησαυρός Ι
+x|2|-520|||Treasury of Selinous|Schatzhaus von Selinunt|osm:Θησαυρός Κ
+x|2|-560|||Treasury of Metapontion|Schatzhaus von Metapont|osm:Θησαυρός Λ
+x|2|-510|||Treasury of Megara|Schatzhaus von Megara|osm:Θησαυρός Μ
+x|1|-580|||Treasury of Gela|Schatzhaus von Gela|osm:Θησαυρός Ν
+x|2|-388|||Zanes, statues of Zeus paid by cheats|Zanes, Zeusstatuen aus Strafgeldern|osm:Αγάλματα Διός (Ζάνες)
+x|1|153|||Fountain of Herodes Atticus|Brunnen des Herodes Atticus|osm:Νυμφαίο Ηρώδου Αττικού
+# Stadium and training
+s|1|-560|-351|~|Older stadium|Älteres Stadion|poly:21.63172,37.63868 21.63182,37.63842 21.63352,37.63897 21.63340,37.63924
+s|0|-350|||Stadium|Stadion|osm:Στάδιον
+x|2|-20|||Vaulted entrance|Gewölbter Eingang|osm:Είσοδος σταδίου
+x|3|-350|||Seats of the judges|Tribüne der Kampfrichter|osm:Εξέδρα επισήμων
+s|1|-600|393|?|Hippodrome|Hippodrom|l:21.6370,37.6376
+x|0|-220|||Palaestra|Palästra|osm:Παλαίστρα
+x|0|-180|||Gymnasium|Gymnasion|osm:Γυμνάσιον
+x|2|-100|||Gate of the gymnasium|Tor des Gymnasions|osm:Προπύλαιον
+# Buildings of the sanctuary
+x|1|-500|||Prytaneion|Prytaneion|osm:Πρυτανείον
+x|0|-550|||Bouleuterion|Buleuterion|osm:Βουλευτήριον
+x|1|-350|||Echo Stoa|Echohalle|osm:Στοά τής Ηχούς
+x|1|-350|||South Stoa|Südhalle|osm:Νότια Στοά
+x|1|-370|||Southeast building|Südostbau|osm:Νοτιοανατολικό κτήριο
+x|0|-430|||Workshop of Pheidias|Werkstatt des Phidias|osm:Εργαστήριο Φειδία
+t|1|430|||Church in the workshop|Kirche in der Werkstatt|osm:Εργαστήριο Φειδία
+x|2|-430|||House of the Phaidryntai|Haus der Phaidrynten|osm:Οίκος Φαιδρυντών
+b|1|-350|||Theokoleon, house of the priests|Theokoleon, Haus der Priester|osm:Θεηκολεών
+b|0|-330|||Leonidaion, guest house|Leonidaion, Gästehaus|osm:Λεωνιδαίον
+b|1|65|||House of Nero|Haus des Nero|osm:Οικία Νέρωνα
+x|2|65|||Roman gate|Römisches Tor|osm:Ρωμαϊκή πύλη
+b|2|170|||Roman guest houses|Römische Gästehäuser|osm:Ξενώνες@21.62812,37.63763
+x|2|80|||Southwest building|Südwestbau|osm:Νοτιοδυτικό κτήριο
+x|3|200|||Octagon|Oktogon|osm:Οκτάγωνο
+# Baths
+m|1|-450|||Greek baths|Griechische Bäder|osm:Θέρμες
+m|2|-450|99||Swimming pool|Schwimmbecken|osm:Πισίνα
+m|2|100|||Kladeos baths|Kladeos-Thermen|osm:Πισίνα
+m|2|150|||Kronios baths|Kronios-Thermen|osm:Θέρμες Κρονίου
+m|2|200|||South baths|Südthermen|osm:Νότιες Θέρμες
+m|3|250|||Leonidaion baths|Leonidaion-Thermen|osm:Θέρμες Λεονιδαίου
