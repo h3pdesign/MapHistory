@@ -1,0 +1,165 @@
+# Wars and journeys of the Habsburgs, 1276 to 1922. Format in scripts/campaigns.py.
+# Routes follow the lives in the Deutsche Biographie, Truppendienst of the Austrian Armed Forces for Bosnia and habsburger.net for the exile.
+# Lines between the named places are drawn by hand.
+title | Wars and journeys | Kriege und Reisen
+side H | #b3261e | Habsburgs and allies | Habsburger und Verbündete
+side G | #353b45 | Opponents in the Empire | Gegner im Reich
+side U | #2c7a47 | Hungarians and Transylvanians | Ungarn und Siebenbürger
+side O | #1f6b5c | Ottomans | Osmanen
+side F | #1d4f9e | France | Frankreich
+side I | #6a3d9a | Piedmont and Italy | Piemont und Italien
+side J | #7a4b2a | Journeys | Reisen
+side C | #8a6a00 | Swiss Confederates | Eidgenossen
+
+= rudolf1276 | 1276-1278 | 14.6,48.9,22 | 1276–78 Rudolf wins Austria | 1276–78 Rudolf gewinnt Österreich
+H a 1276 | King Rudolf to Vienna | König Rudolf nach Wien | autumn 1276 | Herbst 1276 | Nuremberg 11.077,49.454; Regensburg 12.101,49.013; Passau 13.465,48.574; Linz 14.281,48.305; Ybbs 15.086,48.177; Vienna 16.37,48.21
+H a 1278 | Rudolf to the Marchfeld | Rudolf auf das Marchfeld | August 1278 | August 1278 | Vienna 16.37,48.21; Hainburg 16.941,48.147; Marchegg 16.909,48.262; Dürnkrut 16.85,48.472
+U a 1278 | Ladislaus IV of Hungary | Ladislaus IV. von Ungarn | August 1278 | August 1278 | Pressburg 17.105,48.142; Marchegg 16.909,48.262; Dürnkrut 16.85,48.472
+G a 1278 | Ottokar II of Bohemia | Ottokar II. von Böhmen | June–August 1278 | Juni–August 1278 | Prague 14.42,50.088; Brno 16.608,49.195; Drosendorf 15.618,48.868; Laa 16.386,48.72; Dürnkrut 16.85,48.472
+
+= swiss1315 | 1315-1386 | 8.4,47.2,90 | 1315–86 War with the Swiss | 1315–86 Krieg gegen die Eidgenossen
+H a 1315 | Duke Leopold I | Herzog Leopold I. | November 1315 | November 1315 | Baden 8.306,47.473; Zug 8.516,47.167; Oberägeri 8.612,47.136; Morgarten 8.632,47.097
+C a 1315 | Men of Schwyz | Die Schwyzer | November 1315 | November 1315 | Schwyz 8.653,47.021; Sattel 8.637,47.081; Morgarten 8.632,47.097
+H a 1386 | Duke Leopold III | Herzog Leopold III. | July 1386 | Juli 1386 | Brugg 8.208,47.486; Zofingen 7.945,47.288; Willisau 7.991,47.122; Sursee 8.111,47.171; Sempach 8.213,47.146
+C a 1386 | Swiss Confederates | Eidgenossen | July 1386 | Juli 1386 | Zurich 8.542,47.372; Gisikon 8.402,47.126; Sempach 8.213,47.146
+
+= bride1477 | 1477 | 9.8,49.6,16 | 1477 Maximilian rides to his bride | 1477 Maximilians Brautfahrt
+J j | Maximilian to Ghent | Maximilian nach Gent | May–August 1477 | Mai–August 1477 | Vienna 16.37,48.21; Graz 15.439,47.071; Salzburg 13.045,47.799; Augsburg 10.898,48.369; Frankfurt 8.682,50.111; Cologne 6.957,50.938; Maastricht 5.69,50.849; Brussels 4.352,50.847; Ghent 3.725,51.054
+
+= charles1517 | 1517-1556 | 0,46.5,9 | 1517–56 Journeys of Charles V | 1517–56 Reisen Karls V.
+J s 1517 | To Spain | Nach Spanien | September 1517 | September 1517 | Flushing 3.573,51.443; Tazones -5.401,43.545
+J j 1517 | To Valladolid | Nach Valladolid | autumn 1517 | Herbst 1517 | Tazones -5.401,43.545; San Vicente de la Barquera -4.4,43.385; Tordesillas -5.0,41.5; Valladolid -4.724,41.652
+J s 1520 | Back to the Netherlands | Zurück in die Niederlande | May–June 1520 | Mai–Juni 1520 | A Coruña -8.396,43.371; Dover 1.313,51.126; Flushing 3.573,51.443
+J j 1520-1521 | To Aachen and Worms | Nach Aachen und Worms | 1520–1521 | 1520–1521 | Brussels 4.352,50.847; Aachen 6.084,50.776; Cologne 6.957,50.938; Worms 8.36,49.632
+J s 1556 | Last voyage | Letzte Seereise | September 1556 | September 1556 | Flushing 3.573,51.443; Laredo -3.411,43.411
+J j 1556 | To Yuste | Nach Yuste | autumn 1556 | Herbst 1556 | Laredo -3.411,43.411; Burgos -3.704,42.341; Valladolid -4.724,41.652; Jarandilla -5.66,40.128; Yuste -5.739,40.114
+
+= tunis1535 | 1535 | 8.6,40,14 | 1535 Charles V at Tunis | 1535 Karl V. vor Tunis
+H s | The emperor’s fleet | Die Flotte des Kaisers | May–June 1535 | Mai–Juni 1535 | Barcelona 2.177,41.383; Cagliari 9.111,39.209; La Goulette 10.307,36.818
+H a | March on Tunis | Marsch auf Tunis | July 1535 | Juli 1535 | La Goulette 10.307,36.818; Tunis 10.171,36.798
+H s | Return to Sicily | Rückkehr nach Sizilien | August 1535 | August 1535 | La Goulette 10.307,36.818; Trapani 12.512,38.017
+H j | Triumph through Italy | Triumphzug durch Italien | 1535–1536 | 1535–1536 | Trapani 12.512,38.017; Palermo 13.361,38.115; Messina 15.554,38.193; Cosenza 16.254,39.29; Naples 14.25,40.84; Rome 12.483,41.893
+
+= hungary1527 | 1527 | 18.6,47.8,30 | 1527 Ferdinand in Hungary | 1527 Ferdinand in Ungarn
+H a | Ferdinand takes Buda | Ferdinand nimmt Buda | July–August 1527 | Juli–August 1527 | Vienna 16.37,48.21; Pressburg 17.105,48.142; Győr 17.635,47.687; Esztergom 18.74,47.793; Buda 19.04,47.496
+H a | Salm to Tokaj | Salm nach Tokaj | September 1527 | September 1527 | Buda 19.04,47.496; Eger 20.374,47.903; Tokaj 21.41,48.117
+H j | To the coronation | Zur Krönung | November 1527 | November 1527 | Buda 19.04,47.496; Székesfehérvár 18.411,47.191
+
+= turks1593 | 1593-1601 | 20,46.4,17 | 1593–1601 Long Turkish War | 1593–1601 Langer Türkenkrieg
+O a 1593 | Hasan Pasha to Sisak | Hasan Pascha nach Sissek | June 1593 | Juni 1593 | Banja Luka 17.191,44.772; Petrinja 16.279,45.441; Sisak 16.392,45.47
+H a 1593 | Relief of Sisak | Entsatz von Sissek | June 1593 | Juni 1593 | Karlovac 15.552,45.491; Zagreb 15.978,45.814; Sisak 16.392,45.47
+O a 1594 | Sinan Pasha to Győr | Sinan Pascha nach Raab | 1594 | 1594 | Belgrade 20.45,44.823; Osijek 18.695,45.561; Buda 19.04,47.496; Tata 18.33,47.65; Győr 17.635,47.687
+H a 1595 | Mansfeld to Esztergom | Mansfeld nach Gran | summer 1595 | Sommer 1595 | Pressburg 17.105,48.142; Komárom 18.12,47.755; Esztergom 18.74,47.793
+U a 1595 | Michael the Brave | Michael der Tapfere | 1595 | 1595 | Bucharest 26.1,44.43; Călugăreni 25.994,44.18; Târgoviște 25.457,44.925; Giurgiu 25.97,43.893
+O a 1596 | Mehmed III to Eger | Mehmed III. nach Erlau | 1596 | 1596 | Belgrade 20.45,44.823; Szeged 20.146,46.253; Szolnok 20.2,47.177; Eger 20.374,47.903; Mezőkeresztes 20.696,47.828
+H a 1598 | Schwarzenberg retakes Győr | Schwarzenberg erobert Raab | March 1598 | März 1598 | Vienna 16.37,48.21; Komárom 18.12,47.755; Győr 17.635,47.687
+O a 1600 | Ibrahim Pasha to Kanizsa | Ibrahim Pascha nach Kanizsa | autumn 1600 | Herbst 1600 | Belgrade 20.45,44.823; Osijek 18.695,45.561; Szigetvár 17.799,46.048; Kanizsa 16.989,46.453
++ thirty/bohemia | I=H E=H P=G T=U
++ thirty/noerdlingen | I=H E=H P=G S=G
++ ottoman/suleiman1521 | O=O H=H
++ ottoman/szigetvar1566 | O=O H=H
++ ottoman/vienna1683 | O=O H=H K=H
+
+= turks1686 | 1686-1697 | 20,45.6,14 | 1686–97 Great Turkish War | 1686–97 Großer Türkenkrieg
+H a 1686 | Charles of Lorraine to Buda | Karl von Lothringen nach Ofen | June–September 1686 | Juni–September 1686 | Esztergom 18.74,47.793; Vác 19.131,47.776; Buda 19.04,47.496
+H a 1687 | Lorraine to Mount Harsány | Lothringen zum Berg Harsány | summer 1687 | Sommer 1687 | Buda 19.04,47.496; Mohács 18.68,45.996; Osijek 18.695,45.561; Siklós 18.298,45.854; Nagyharsány 18.412,45.852
+H a 1687 | Winter in Transylvania | Winter in Siebenbürgen | autumn 1687 | Herbst 1687 | Szeged 20.146,46.253; Szolnok 20.2,47.177; Cluj 23.59,46.77; Sibiu 24.152,45.797
+H a 1688 | Max Emanuel to Belgrade | Max Emanuel nach Belgrad | summer 1688 | Sommer 1688 | Osijek 18.695,45.561; Petrovaradin 19.862,45.253; Zemun 20.41,44.843; Belgrade 20.45,44.823
+H a 1689 | Louis William to Vidin | Ludwig Wilhelm nach Widin | August–October 1689 | August–Oktober 1689 | Belgrade 20.45,44.823; Batočina 21.075,44.153; Niš 21.896,43.32; Vidin 22.88,43.99
+H a 1689 | Piccolomini to Skopje | Piccolomini nach Skopje | October 1689 | Oktober 1689 | Niš 21.896,43.32; Prokuplje 21.594,43.235; Pristina 21.166,42.663; Skopje 21.433,41.997
+O a 1690 | Köprülü Mustafa retakes Belgrade | Köprülü Mustafa erobert Belgrad | August–October 1690 | August–Oktober 1690 | Sofia 23.32,42.698; Niš 21.896,43.32; Smederevo 20.93,44.664; Belgrade 20.45,44.823
+H a 1691 | Louis William to Slankamen | Ludwig Wilhelm nach Slankamen | August 1691 | August 1691 | Petrovaradin 19.862,45.253; Slankamen 20.258,45.143
+H a 1697 | Prince Eugene to Zenta | Prinz Eugen nach Zenta | September 1697 | September 1697 | Petrovaradin 19.862,45.253; Bečej 20.047,45.617; Zenta 20.077,45.928
+H a 1697 | Eugene’s raid on Sarajevo | Eugens Zug nach Sarajevo | October 1697 | Oktober 1697 | Osijek 18.695,45.561; Brod 18.016,45.15; Doboj 18.087,44.732; Maglaj 18.1,44.548; Vranduk 17.904,44.291; Sarajevo 18.43,43.859
++ louis/italy1701 | K=H F=F
++ louis/danube1702 | K=H F=F B=H
++ louis/spain1702 | K=H F=F B=H E=F
+
+= eugene1716 | 1716-1717 | 20.6,45.2,40 | 1716–17 Prince Eugene | 1716–17 Prinz Eugen
+O a 1716 | Damat Ali Pasha | Damat Ali Pascha | July–August 1716 | Juli–August 1716 | Belgrade 20.45,44.823; Karlowitz 19.934,45.203; Petrovaradin 19.862,45.253
+H a 1716 | Eugene to Temesvár | Eugen nach Temeswar | August–October 1716 | August–Oktober 1716 | Petrovaradin 19.862,45.253; Zenta 20.077,45.928; Timișoara 21.228,45.756
+H a 1717 | Eugene to Belgrade | Eugen nach Belgrad | June–August 1717 | Juni–August 1717 | Petrovaradin 19.862,45.253; Pančevo 20.64,44.871; Višnjica 20.55,44.83; Belgrade 20.45,44.823
+O a 1717 | Halil Pasha to the relief | Halil Pascha zum Entsatz | August 1717 | August 1717 | Niš 21.896,43.32; Smederevo 20.93,44.664; Belgrade 20.45,44.823
+
+= turks1737 | 1737-1739 | 21.4,44.2,34 | 1737–39 Lost war in Serbia | 1737–39 Verlorener Krieg in Serbien
+H a 1737 | Seckendorff to Niš | Seckendorff nach Nisch | July 1737 | Juli 1737 | Belgrade 20.45,44.823; Paraćin 21.408,43.861; Niš 21.896,43.32
+H a 1739 | Wallis to Grocka | Wallis nach Grocka | July 1739 | Juli 1739 | Belgrade 20.45,44.823; Grocka 20.717,44.671
+O a 1739 | The grand vizier to Belgrade | Der Großwesir nach Belgrad | July–September 1739 | Juli–September 1739 | Niš 21.896,43.32; Smederevo 20.93,44.664; Grocka 20.717,44.671; Belgrade 20.45,44.823
++ prussia/silesia1740 | A=H P=G F=F
+
+= succession1741 | 1741-1743 | 14,48.9,22 | 1741–43 Bavaria and Bohemia | 1741–43 Bayern und Böhmen
+G a 1741 | Charles Albert of Bavaria | Karl Albrecht von Bayern | September–November 1741 | September–November 1741 | Passau 13.465,48.574; Linz 14.281,48.305; Sankt Pölten 15.623,48.204; České Budějovice 14.474,48.975; Prague 14.42,50.088
+H a 1741-1742 | Khevenhüller to Munich | Khevenhüller nach München | December 1741–February 1742 | Dezember 1741–Februar 1742 | Vienna 16.37,48.21; Steyr 14.421,48.042; Linz 14.281,48.305; Passau 13.465,48.574; Munich 11.576,48.137
+F r 1742 | Belle-Isle’s retreat from Prague | Belle-Isles Rückzug aus Prag | December 1742 | Dezember 1742 | Prague 14.42,50.088; Žatec 13.545,50.327; Cheb 12.374,50.08; Amberg 11.858,49.445
++ prussia/silesia1744 | A=H P=G
++ sevenyears/bohemia | P=G A=H
++ sevenyears/rossbach | P=G A=H F=H
++ sevenyears/silesia | P=G A=H R=H
+
+= turks1788 | 1788-1789 | 20.6,45,18 | 1788–89 Laudon and Coburg | 1788–89 Laudon und Coburg
+H a 1788 | Laudon in Bosnia | Laudon in Bosnien | August–October 1788 | August–Oktober 1788 | Zagreb 15.978,45.814; Dubica 16.808,45.189; Novi Grad 16.38,45.046
+H a 1789 | Laudon to Belgrade | Laudon nach Belgrad | September–October 1789 | September–Oktober 1789 | Petrovaradin 19.862,45.253; Zemun 20.41,44.843; Belgrade 20.45,44.823
+O a 1788 | The grand vizier in the Banat | Der Großwesir im Banat | August–September 1788 | August–September 1788 | Vidin 22.88,43.99; Orșova 22.396,44.725; Mehadia 22.367,44.904; Caransebeș 22.218,45.415
+H a 1789 | Coburg to the Rymnik | Coburg an den Rymnik | July–September 1789 | Juli–September 1789 | Czernowitz 25.935,48.292; Adjud 27.177,46.1; Focșani 27.18,45.7; Râmnicu Sărat 27.05,45.38
++ france/italy1796 | F=F A=H
++ france/germany1796 | F=F A=H
++ france/alps1799 | F=F A=H R=H
++ napoleon/marengo1800 | F=F A=H
++ napoleon/austerlitz1805 | F=F A=H R=H
++ napoleon/austria1809 | F=F A=H
+
+= hofer1809 | 1809-1810 | 11.4,46.6,60 | 1809 Rising in Tyrol | 1809 Tiroler Aufstand
+H a 1809 | Andreas Hofer to Bergisel | Andreas Hofer zum Bergisel | August 1809 | August 1809 | Sankt Leonhard 11.246,46.813; Sterzing 11.433,46.898; Brenner 11.505,47.002; Matrei 11.453,47.128; Bergisel 11.4,47.249
+G a 1809 | Lefebvre’s Bavarians and French | Lefebvres Bayern und Franzosen | August 1809 | August 1809 | Innsbruck 11.394,47.269; Brenner 11.505,47.002; Sterzing 11.433,46.898
+H d 1810 | Hofer is taken to Mantua | Hofer wird nach Mantua gebracht | January–February 1810 | Januar–Februar 1810 | Sankt Leonhard 11.246,46.813; Meran 11.16,46.671; Bozen 11.355,46.498; Trento 11.121,46.067; Verona 10.992,45.439; Mantua 10.791,45.164
++ napoleon/germany1813 | F=F A=H R=H P=H S=H
+
+= italy1848 | 1848-1849 | 9.8,45.3,44 | 1848–49 Radetzky in Italy | 1848–49 Radetzky in Italien
+H r 1848 | Radetzky leaves Milan | Radetzky räumt Mailand | March–April 1848 | März–April 1848 | Milan 9.19,45.465; Lodi 9.503,45.314; Montichiari 10.392,45.412; Verona 10.992,45.439
+I a 1848 | Charles Albert of Piedmont | Karl Albert von Piemont | March–May 1848 | März–Mai 1848 | Turin 7.686,45.07; Pavia 9.158,45.185; Lodi 9.503,45.314; Goito 10.67,45.25; Pastrengo 10.8,45.493
+H a 1848 | Radetzky retakes Milan | Radetzky erobert Mailand zurück | July–August 1848 | Juli–August 1848 | Verona 10.992,45.439; Custoza 10.795,45.379; Volta Mantovana 10.66,45.32; Cremona 10.024,45.133; Lodi 9.503,45.314; Milan 9.19,45.465
+H a 1849 | Radetzky to Novara | Radetzky nach Novara | March 1849 | März 1849 | Milan 9.19,45.465; Pavia 9.158,45.185; Mortara 8.737,45.253; Novara 8.622,45.437
+
+= hungary1848 | 1848-1849 | 18.6,47.7,28 | 1848–49 Vienna and Hungary | 1848–49 Wien und Ungarn
+H a 1848 | Jelačić crosses the Drava | Jelačić überschreitet die Drau | September–October 1848 | September–Oktober 1848 | Varaždin 16.337,46.306; Nagykanizsa 16.989,46.453; Székesfehérvár 18.411,47.191; Pákozd 18.544,47.215; Győr 17.635,47.687; Schwechat 16.476,48.141
+H a 1848 | Windisch-Graetz to Vienna | Windisch-Graetz nach Wien | October 1848 | Oktober 1848 | Prague 14.42,50.088; Brno 16.608,49.195; Mikulov 16.638,48.806; Vienna 16.37,48.21
+H a 1848-1849 | Windisch-Graetz to Pest | Windisch-Graetz nach Pest | December 1848–January 1849 | Dezember 1848–Januar 1849 | Vienna 16.37,48.21; Pressburg 17.105,48.142; Győr 17.635,47.687; Mór 18.204,47.372; Buda 19.04,47.496
+U a 1849 | Görgei’s spring campaign | Görgeis Frühjahrsfeldzug | April–May 1849 | April–Mai 1849 | Tiszafüred 20.76,47.62; Hatvan 19.683,47.666; Isaszeg 19.402,47.531; Vác 19.131,47.776; Nagysalló 18.541,48.098; Komárom 18.12,47.755; Buda 19.04,47.496
++ russia/hungary1849 | G=H
+
+= novara1857 | 1857-1859 | 60,5,1 | 1857–59 The Novara round the world | 1857–59 Die Novara um die Welt
+J s 1857-1858 | From Trieste to Sydney | Von Triest nach Sydney | April 1857–November 1858 | April 1857–November 1858 | Trieste 13.76,45.65; Gibraltar -5.355,36.14; Madeira -16.91,32.64; Rio de Janeiro -43.17,-22.9; Cape Town 18.42,-33.91; Saint Paul 77.53,-38.72; Galle 80.22,6.03; Madras 80.29,13.09; Car Nicobar 92.76,9.16; Singapore 103.85,1.28; Batavia 106.81,-6.11; Manila 120.97,14.59; Hong Kong 114.16,22.29; Shanghai 121.5,31.24; Sydney 151.21,-33.86
+J s 1858-1859 | From Sydney home | Von Sydney nach Hause | December 1858–August 1859 | Dezember 1858–August 1859 | Sydney 151.21,-33.86; Auckland 174.77,-36.84; Tahiti 210.43,-17.53; Valparaíso 288.37,-33.04; Gibraltar 354.645,36.14
+J s 1859 | Back to Trieste | Zurück nach Triest | August 1859 | August 1859 | Gibraltar -5.355,36.14; Trieste 13.76,45.65
+
+= mexico1864 | 1864-1868 | -45,33,3 | 1864–67 Maximilian in Mexico | 1864–67 Maximilian in Mexiko
+J s 1864 | The Novara to Mexico | Mit der Novara nach Mexiko | April–May 1864 | April–Mai 1864 | Miramare 13.713,45.7; Civitavecchia 11.79,42.09; Gibraltar -5.355,36.14; Madeira -16.91,32.64; Martinique -61.07,14.6; Veracruz -96.13,19.2
+H j 1864 | To Mexico City | Nach Mexiko-Stadt | June 1864 | Juni 1864 | Veracruz -96.13,19.2; Orizaba -97.1,18.85; Puebla -98.2,19.043; Mexico City -99.133,19.433
+H a 1867 | Last stand at Querétaro | Letzter Kampf in Querétaro | February–May 1867 | Februar–Mai 1867 | Mexico City -99.133,19.433; San Juan del Río -99.996,20.389; Querétaro -100.39,20.592
+J s 1867-1868 | Tegetthoff brings him home | Tegetthoff bringt ihn heim | November 1867–January 1868 | November 1867–Januar 1868 | Veracruz -96.13,19.2; Havana -82.36,23.15; Gibraltar -5.355,36.14; Trieste 13.76,45.65
+
++ gallia/italy1859 | F=F H=H
+= italy1866 | 1866 | 10.9,45.4,60 | 1866 Custoza | 1866 Custozza
+I a | La Marmora | La Marmora | June 1866 | Juni 1866 | Cremona 10.024,45.133; Goito 10.67,45.25; Custoza 10.795,45.379
+H a | Archduke Albrecht | Erzherzog Albrecht | June 1866 | Juni 1866 | Verona 10.992,45.439; Sona 10.83,45.437; Custoza 10.795,45.379
++ prussia/bohemia1866 | A=H P=G
+
+= bosnia1878 | 1878 | 17.9,44.3,52 | 1878 Occupation of Bosnia | 1878 Besetzung Bosniens
+H a | Philippovich to Sarajevo | Philippovich nach Sarajevo | 29 July–19 August 1878 | 29. Juli–19. August 1878 | Slavonski Brod 18.016,45.15; Doboj 18.087,44.732; Maglaj 18.1,44.548; Žepče 18.037,44.427; Zenica 17.907,44.203; Kiseljak 18.08,43.943; Sarajevo 18.43,43.859
+H a | Württemberg to Travnik | Württemberg nach Travnik | July–August 1878 | Juli–August 1878 | Stara Gradiška 17.244,45.148; Banja Luka 17.191,44.772; Jajce 17.271,44.342; Travnik 17.666,44.226
+H a | Jovanović to Mostar | Jovanović nach Mostar | 31 July–5 August 1878 | 31. Juli–5. August 1878 | Vrgorac 17.371,43.205; Ljubuški 17.547,43.197; Čitluk 17.7,43.229; Mostar 17.808,43.343
+H a | Szápáry to Tuzla | Szápáry nach Tuzla | August–September 1878 | August–September 1878 | Šamac 18.467,45.06; Doboj 18.087,44.732; Gračanica 18.309,44.703; Tuzla 18.676,44.538
+
++ ww1/east1914 | C=H R=O E=I
++ ww1/east1915 | C=H R=O E=I
++ ww1/east1916 | C=H R=O E=I
++ ww1/balkans1916 | C=H R=O E=I
++ ww1/balkans1914 | C=H R=O E=I
++ ww1/italy | C=H E=I
+
+= exile1918 | 1918-1922 | 6,43,8 | 1918–22 The last emperor in exile | 1918–22 Der letzte Kaiser im Exil
+J j 1918-1919 | From Vienna to Switzerland | Von Wien in die Schweiz | November 1918–May 1919 | November 1918–Mai 1919 | Schönbrunn 16.312,48.185; Eckartsau 16.8,48.144; Linz 14.281,48.305; Innsbruck 11.394,47.269; Feldkirch 9.597,47.24; Wartegg 9.516,47.482; Prangins 6.25,46.395
+J l 1921 | Flight to Hungary | Flug nach Ungarn | 20 October 1921 | 20. Oktober 1921 | Dübendorf 8.62,47.4; Dénesfa 17.03,47.455
+H a 1921 | To the gates of Budapest | Bis vor Budapest | 21–23 October 1921 | 21.–23. Oktober 1921 | Dénesfa 17.03,47.455; Sopron 16.59,47.685; Győr 17.635,47.687; Tata 18.33,47.65; Budaörs 18.958,47.461
+J j 1921 | Prisoner at Tihany | Gefangen in Tihany | October–November 1921 | Oktober–November 1921 | Budaörs 18.958,47.461; Tihany 17.89,46.914; Baja 18.954,46.18; Galați 28.05,45.435; Sulina 29.67,45.155
+J s 1921 | To Madeira | Nach Madeira | November 1921 | November 1921 | Sulina 29.75,45.15; Istanbul 28.98,41.0; Gibraltar -5.355,36.14; Funchal -16.91,32.64

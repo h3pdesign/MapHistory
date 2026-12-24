@@ -24,8 +24,8 @@ INDEX,NOTES = 2048,64
 # ü Peloponnesian War.
 # é Knights Templar, å modern Middle East,
 # ø modern China, ê establishing of Christianity, ó Leonardo da Vinci and his time, ô European colonies worldwide,
-# ú Christian orders.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôú'
+# ú Christian orders, î Habsburg Empire.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúî'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -399,6 +399,14 @@ def in_italy(x,y):return 6.6<=x<=13.9 and 36.5<=y<=46.6 or 13.9<x<=18.6 and 36.5
 for i,r in enumerate(events):
     if 'ó' not in r[2] and 1452<=r[0]<=1519 and ('Leonardo da Vinci' in r[9]+' '+r[11] or r[3]!='x' and '9' not in r[2] and in_italy(r[5],r[6])):
         events[i]=(*r[:2],r[2]+'ó',*r[3:])
+# The Habsburgs: the lands of both lines in the borders of the year, see scripts/habsburg.py, and events elsewhere that name them.
+austrian=re.compile(r"\bHabsburg|\bAustria|\bAustro-|\bMaria Theresa|\bMetternich|\bFranz Joseph|\bPrince Eugene")
+spanish=re.compile(r"\bCharles V\b(?! of (?:France|Lorraine))|\bPhilip II\b(?! of (?:France|Macedon))|\bMaximilian I\b|\bDuke of Alba")
+held=realm('habsburg')
+for i,r in enumerate(events):
+    text=r[9]+' '+r[11]
+    if 'î' not in r[2] and r[3]!='x' and '9' not in r[2] and 1020<=r[0]<=1922 and (r[0]<=1918 and held(r[0],r[5],r[6]) or r[0]>=1273 and austrian.search(text) or 1477<=r[0]<=1600 and spanish.search(text)):
+        events[i]=(*r[:2],r[2]+'î',*r[3:])
 # The theme or themes to which each invention from 1700 on belongs by its place and year, for the buttons on its card.
 def kingdom(folder):
     data=json.loads((root/f'public/{folder}/map.json').read_text())
@@ -411,7 +419,7 @@ for i,r in enumerate(events):
     states,chinese=in_states(x,y),100<=x<=122 and 20<=y<=41
     themes=dict(ä=states,ö=in_canada(x,y),X=states and 1861<=year<=1865,d=germans(year,x,y),j=in_japan(x,y),o=koreans(year,x,y),
         r=year<=1917 and 27<=x<=60 and 46<=y<=61,g=-5.6<=x<=1.8 and 50<=y<=60.9 or year<=1921 and -10.6<=x<=1.8 and 51.3<=y<=60.9,
-        N=1800<=year<=1815 and -10<=x<=27 and 36<=y<=60,ø=chinese and year>=1839)|{'6':danes(year,x,y),'0':1789<=year<=1799 and 'f' in marks,'1':1914<=year<=1918,'2':1939<=year<=1945}
+        N=1800<=year<=1815 and -10<=x<=27 and 36<=y<=60,ø=chinese and year>=1839,î=year<=1918 and held(year,x,y))|{'6':danes(year,x,y),'0':1789<=year<=1799 and 'f' in marks,'1':1914<=year<=1918,'2':1939<=year<=1945}
     events[i]=(*r[:2],marks+''.join(k for k,here in themes.items() if here and k not in marks),*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
