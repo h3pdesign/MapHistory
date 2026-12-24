@@ -1,5 +1,5 @@
 # Journeys of artists and scholars and the Italian Wars, 1396 to 1577. The format is described in scripts/campaigns.py.
-# Stops are named in the accounts listed in the README. The lines between them are schematic.
+# Stops are named in the accounts listed in docs/historical-maps.md. The lines between them are schematic.
 title | Journeys and wars | Reisen und Kriege
 side A | #8a3f8f | Artists | Künstler
 side S | #1f6b5c | Scholars | Gelehrte

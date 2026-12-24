@@ -1,0 +1,73 @@
+# Regional maps
+
+**Contents:** [Explore the maps](#explore-the-maps) · [Archaeological records](#archaeological-records) · [Rebuild the database](#rebuild-the-database) · [Bring your own data](#bring-your-own-data) · [Export and interoperability](#export-and-interoperability) · [Implementation and research](#implementation-and-research) · [Data and limitations](#data-and-limitations)
+
+## Explore the maps
+
+1. Scroll up or down to zoom. Hold **Shift** and scroll to rotate the 3D terrain or globe. Drag to move any map or terrain. In 3D, right-drag or choose **Orbit** to turn and tilt. On a trackpad, swipe sideways to turn or pinch to zoom. Safari also supports twisting to rotate. On touchscreens, pinch or turn with two fingers. The compass faces north when clicked. **2D** flattens the mesh and keeps the shading controls available.
+2. Use **Layers** to fade the map, show hillshading or contours and set vertical exaggeration. The regional default is 12× to make low relief visible. Select 1× for natural proportions. The scale bar refers to a horizontal screen line. Coordinates and elevation follow the pointer, defaulting to the centre of the dataset.
+3. Click the **Historic map** thumbnail to switch sheets. Aarhus Region covers circa 1900, 1922 and 1962. Use **Inspect current map** to view the sheet separately. Scroll or pinch to zoom, drag to pan, double-click or double-tap to toggle detail, and use **Fit map** to reset. **Find regional sheets** opens references for the Danish [1:20,000 surveys](https://datafordeler.dk/dataoversigt/historiske-kort-og-data/lave-maalebordsblade-wms/) and [1:25,000 editions](https://datafordeler.dk/dataoversigt/historiske-kort-og-data/danmarks-topografiske-kortvaerk-historisk-wms/). These external series are available for research and are not bundled. Aarhus City Centre covers 1670, 1796, 1858, 1873, circa 1900 and 1915. Outside a partial sheet the terrain remains visible.
+4. Choose **Measure** and click two points for horizontal great-circle distance. Click A or B to clear. Choose **Pin** and click a point, then click the label to rename or delete it.
+
+## Archaeological records
+
+Turn on **Archaeology** to display sites. Use **Site legend** on the map to toggle categories, or select **None** and check only the categories you want. Click **Archaeology** to browse records, search by name or number, and filter by period. Zoom in to separate clusters. Symbol and fill identify the first matching category. The outer ring identifies the period across all finds at the site. A dark numbered circle groups multiple categories. Record details list all distinct feature and date combinations.
+
+The [GeoPackage](../public/archaeology.gpkg) contains 4,194 location records, 5,635 associated entries and 11,467 event records in the 20 December 2026 snapshot. Open it in QGIS, or use SQLite and join `sites.key` to `finds.site_key` and `events.site_key`. The app uses a compact index generated from the same records. Source identifiers refer to records, so several records can describe one site or a group of monuments.
+
+| Map extent | Records | Default view |
+| --- | ---: | ---: |
+| Aarhus region including city | 2,284 | 2,117 |
+| Bryrup | 1,781 | 1,728 |
+| Rügen and adjacent coasts | 129 | 129 |
+
+Denmark uses the public [Fund og Fortidsminder GeoPackage](https://kulturarv.slks.dk/data) from Slots- og Kulturstyrelsen ([CC0 for register text](https://slks.dk/omraader/kulturarv/databaserne/rettigheder-til-data/)). Inclusion is based on the register point inside the map extent. Lines and polygons share locality records. The 321 city-centre records form a subset of Aarhus. The default omits 220 administrative or non-cultural records across Denmark's two extents. No personal notes, images or private records are included.
+
+The [SLKS dating scheme](https://slks.dk/fileadmin/user_upload/0_SLKS/Fotos/Fortidsminder_Diger/Arkaeologi_land/Fund_og_Fortidsminder/Datering.pdf) supplies the Danish periods. Date filters match a recorded find contained within a period. Broad or multiple dates retain their own ring. A site with several finds may match more than one filter. Date ranges include the register's original broad limits.
+
+Rügen is a partial inventory of public [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and [Wikidata](https://www.wikidata.org/) records. OpenStreetMap data and its derived database are provided under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), Wikidata under CC0. Shared Wikidata IDs and selected named matches suppress duplicate Wikidata entries. Distinct mapped features and groups retain their IDs. German periods are supplied only for selected named sites from the [Rügen heritage guide](https://lpv-ruegen.de/Konzept/Themenwege/Tafeln/Tafel_Heilige_Staetten_deutsch.pdf). Other records are undated. Locations are approximate and inclusion gives no permission to enter or disturb a site.
+
+### Rebuild the database
+
+With Python and GDAL bindings installed, run `python3 scripts/sites.py INPUT_DIR YYYY-MM-DD` using the Wikidata retrieval date. The input folder must contain the agency's unpacked `ff.gpkg`, the JSON result of [the Wikidata query](../scripts/rugen.rq) as `wd.json` and an OSM Overpass JSON response named `rugen.json` from [the regional query](../scripts/rugen.overpass). Data snapshots change. Check the counts and sources before republishing.
+
+## Bring your own data
+
+- **Terrain** accepts a north-up single-band elevation GeoTIFF in metres with horizontal EPSG 4326, 4258, 3857, WGS 84 UTM or ETRS89 UTM. The loader assumes metre heights with no scale or offset. Extract a local region in GIS software first. Files are limited to 150 MB and DEMs to 32 million input cells. The working grid has at most 1,200 samples on its longer axis. Projected data uses nearest-neighbour sampling into a WGS 84 rectangle. NoData stays missing. The display smooths the grid and approximates horizontal distances at the middle latitude. Avoid global extents, poles and antimeridian crossings.
+- **Historic map** accepts JPG, PNG or WebP. Enter its west, south, east and north edges in WGS 84 and optionally rotate clockwise about its centre. Reopen the map picker to adjust alignment. Images are clipped to the working region and scaled to a maximum side of 3,072 pixels. For distorted scans use [QGIS Georeferencer](https://docs.qgis.org/latest/en/docs/user_manual/working_with_raster/georeferencer.html) or [Allmaps](https://github.com/allmaps/allmaps) to warp against distributed ground control points before importing. Validate against independent landmarks.
+- **3D model** accepts self-contained GLB or glTF, OBJ geometry, STL and triangular PLY meshes. Use uncompressed assets with embedded textures. External sidecars, point clouds and geospatial model metadata are unsupported. The initial longest side is 15% of the region span. Set the actual size in metres, Y or Z up and rotation under model settings. Choose **Place on terrain** and click to anchor the base. Terrain exaggeration moves the base but preserves model proportions. Models are hidden in 2D.
+
+## Export and interoperability
+
+| Output | Contents |
+| --- | --- |
+| Elevation GeoTIFF | WGS 84 Float32 working grid in metres before display smoothing or exaggeration |
+| Historic map GeoTIFF | WGS 84 RGB of the fitted overlay, with transparency flattened onto white |
+| GeoJSON | WGS 84 region boundary, named pins with elevation and completed measurement with distance |
+| KML | Simple geometry for [Google My Maps import](https://support.google.com/mymaps/answer/3024836?hl=en). Create a map and use **Add layer → Import** |
+| KMZ | Historic image with transparency and a [KML ground overlay](https://developers.google.com/kml/documentation/kmzarchives) for Google Earth. Earth supplies the terrain |
+
+My Maps [does not support raster ground overlays](https://support.google.com/maps/thread/149039593/kml-file-working-perfectly-in-googl-earth-but-google-maps-my-maps-can-t-load-it?hl=en). These outputs exclude the 3D models and camera state.
+
+## Implementation and research
+
+- [Three-Geo](https://github.com/w3reality/three-geo) and [DEM-3D](https://github.com/MarcoJ03rgensen/DEM-3D) demonstrate textured terrain and local DEM viewing. A regular Three.js grid makes it possible to use the same UVs for the scan, picking and export. OrbitControls, a fixed orthographic scale, [on-demand rendering](https://threejs.org/manual/en/rendering-on-demand.html) and lazy loading of model parsers suit a local scene. Pointer rays traverse grid cells and test the same triangles that are drawn.
+- [MapLibre's terrain example](https://github.com/maplibre/maplibre-gl-js/blob/main/test/examples/3d-terrain.html) is a useful reference for continuous tiled coverage. [MARTINI](https://github.com/mapbox/martini) offers adaptive triangulation for larger height fields. At this scale a bounded grid avoids tile infrastructure and simplifies alignment. For much larger areas use tiled levels of detail, overviews and worker decoding.
+- [GeoTIFF.js](https://geotiffjs.github.io/geotiff.js/) handles raster I/O and Proj4js handles supported projected coordinates. [GDAL geotransforms](https://gdal.org/en/stable/tutorials/geotransforms_tut.html) define the pixel-edge convention. Input point samples receive a half-cell correction. Exports use pixel areas.
+
+## Data and limitations
+
+- [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/), N56 E010, cropped and bilinearly resampled. This is a modern digital surface model including structures and trees. Sea-level cells receive a blue tint in the bundled views. Local height errors, modern harbour works and shoreline changes can all affect comparisons. The [Copernicus credit](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) for the adapted grids follows.
+
+  produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+- [Aarhus Amt](https://commons.wikimedia.org/wiki/File:Aarhus_Amt.jpg), Frems Amtskort over Danmark, Generalstabens Topografiske Afdeling, circa 1900, public domain. The regional sheet uses an affine least-squares fit to 15 church locations from Danish Wikipedia. The roughly 122 m RMS residual describes the fit at those points. Independent positional accuracy is unknown. The inset provides the second city plan.
+- [Aarhus Vandværk, 1922](https://aarhuswiki.dk/wiki/Fil:Generalstabens_Kaart_over_Danmark_Aarhus_og_Omegn_1875_1922_wiki.jpg), O. Jørgensen, *Aarhus Vandværk 1872–1922*. Mains and pressure zones superimposed on the 1875 General Staff survey. Cropped and georeferenced from AarhusWiki under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The affine fit to nine church locations has about 91 m RMS residual. The sheet covers 79% of the terrain.
+- [Kort over Aarhus By og Skove, 1915](https://aarhuswiki.dk/wiki/Fil:Aarhus_bykort_1915.jpg), Aarhus nye Turistforening, via AarhusWiki. Rotated and cropped to the city centre using the two churches below.
+- [Århus 1873](https://commons.wikimedia.org/wiki/File:Århus_1873.JPG), scan by Sten Porse from J. P. Trap, 1879. The cropped and georeferenced adaptation in `public/town.jpg` is distributed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Keep the credit and licence with derivative images.
+- City sheets use a two-landmark similarity transform based on [Aarhus Cathedral](https://da.wikipedia.org/wiki/Aarhus_Domkirke) and [Vor Frue Kirke](https://da.wikipedia.org/wiki/Vor_Frue_Kirke_(Aarhus)). All city alignments are approximate. P.H. Resen’s [1670 illustrated view](https://commons.wikimedia.org/wiki/File:Aarhus,_1670.jpg) from *Atlas Danicus* is especially schematic. It and the [1796 plan](https://commons.wikimedia.org/wiki/File:Aarhus,_1796.jpg) reproduced in 1905 are public domain.
+- Klimadatastyrelsen via historiskekort.dk, cropped and georeferenced under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Århus Bygrunde, 1858](https://commons.wikimedia.org/wiki/File:Århus_Bygrunde_%281858-1870%29.jpg) was surveyed by A. Hecht for Trap. This sheet covers part of the city view.
+
+- Additional [US Army Map Service sheets](https://maps.lib.utexas.edu/maps/ams/northern_europe/) cover Aarhus (NO 32-12, printed 1962) and Bryrup (NO 32-11 and NN 32-2, printed 1958), aligned by the printed European Datum UTM grid. Bryrup also includes [Skanderborg Amt](https://commons.wikimedia.org/wiki/File:Skanderborg_Amt.jpg), circa 1900, fitted to eight church locations with roughly 320 m RMS residual.
+- Rügen includes [Friedrich von Hagenow, 1829](https://commons.wikimedia.org/wiki/File:Special_Charte_der_Insel_Rügen_-_1829.png) and [Gustav Müller, 1890s–1900s](https://commons.wikimedia.org/wiki/File:Grosse_Karte_der_Insel_Rügen_-_bearbeitet_von_Gust._Müller..._-_btv1b532428551.jpg). These public-domain sheets were warped against coastal landmarks. Decorative elements and inset maps over water are separate from the main geography. Rügen elevation was resampled to roughly 50 m for interactive viewing. Additional Copernicus source tiles are N54 E013, N55 E009 and N56 E009.
+- Modern overlays are 4,000-pixel lossless WebP maps rendered with MapLibre and [OpenFreeMap](https://openfreemap.org/), [© OpenMapTiles](https://openmaptiles.org/), data from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). They are snapshots, and exported historical rasters exclude them. For imported DEMs, an optional [terrestris WMS](https://terrestris.de/produkte/free-osm-wms/) request sends the bounds and image dimensions after confirmation. © OpenStreetMap contributors, © Natural Earth Data, © GEBCO Bathymetric Compilation Group 2019, © terrestris.

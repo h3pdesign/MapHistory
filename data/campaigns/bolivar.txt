@@ -1,5 +1,5 @@
 # Campaigns of the wars of independence in South America, 1780 to 1830. Format in scripts/campaigns.py.
-# Towns, passes and battlefields follow the accounts listed in the README. The lines between them are schematic,
+# Towns, passes and battlefields follow the accounts listed in docs/historical-maps.md. The lines between them are schematic,
 # and so are all courses at sea.
 title | Campaigns and journeys | Feldzüge und Reisen
 side V | #1f4e9c | Venezuela, New Granada and Colombia | Venezuela, Neugranada und Kolumbien

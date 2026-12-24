@@ -1,5 +1,5 @@
 # Advances and retreats of the Hundred Years' War, 1337 to 1453. The format is described in scripts/campaigns.py.
-# Places are towns and battlefields named in the accounts listed in the README. The lines between
+# Places are towns and battlefields named in the accounts listed in docs/historical-maps.md. The lines between
 # them are schematic. Dates follow the Julian calendar.
 side E | #b3261e | English and Gascons | Engländer und Gascogner
 side F | #1d4f9e | French | Franzosen

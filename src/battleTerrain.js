@@ -7,7 +7,7 @@ import {tone,onTone} from './battles/tones.js'
 import {dragMoves,trackpad} from './trackpad.js'
 
 // Least-squares fit from the 1200 × 702 plan to WGS 84 using the five
-// landmarks listed in the README. Use the same fit for the ink and troops.
+// landmarks listed in docs/battles.md. Use the same fit for the ink and troops.
 const a=.000103592739,b=.000000601309162,c=4.35482766
 const d=-.000000912686819,e=-.0000642089824,f=50.6941549
 const det=a*e-b*d

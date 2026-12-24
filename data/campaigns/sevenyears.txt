@@ -1,5 +1,5 @@
 # Advances, retreats and voyages of the Seven Years' War, 1753 to 1763. The format is described in scripts/campaigns.py.
-# Places are towns, forts and battlefields named in the accounts listed in the README. The lines between
+# Places are towns, forts and battlefields named in the accounts listed in docs/historical-maps.md. The lines between
 # them are schematic, above all at sea and in the forests of North America.
 side B | #b3261e | Britain and allies | Großbritannien und Verbündete
 side F | #1d4f9e | France | Frankreich
