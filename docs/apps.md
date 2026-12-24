@@ -31,3 +31,9 @@ Opening your own files, least-cost paths, water levels and all exports remain in
 **How the maps get there.** `scripts/tv-maps.mjs` packs `src/tv/maps.js` and the map modules of the website into one file, and lists the regions and maps for the menus. The app runs it in JavaScriptCore on a thread of its own (`TV/MapEngine.swift`). `src/tv/canvas.js` records what the maps draw as numbers, and `TV/MapCanvas.swift` draws them, so keep these two in step. A new file in `src/maps` needs nothing else to appear on Apple TV, as long as its data lie in a folder of `public` as JSON.
 
 **How the 3D scenes get there.** `scripts/tv-sea.mjs` packs the ships, coasts and courses of the sea battles and turns the shaders of `src/seaView.js` into `TV/Sea.metal`. `scripts/tv-cities.mjs` lets the website build Rome and Athens for each period and packs the result. It writes `TV/City.metal` from `TV/City.metal.in` and the wall patterns of `src/cityView.js`. Both run with every build. A new sea battle appears by itself. A new 3D city needs its name in `inThree` there, in `CityPlan.all` and on the start page. If a change on the website no longer fits, the build stops and names the place.
+
+## MapHistory Pro
+
+One purchase unlocks battles in 3D, Rome and Athens in 3D and the development of cities in both apps, and import and export on the Mac. A free trial of 7 days and a tip stand beside it. Everything else is free, and the website locks nothing.
+
+`Pro/ProStore.swift` holds the store for both apps, and `Pro/MapHistory.storekit` the test products. The Mac app tells its pages through `window.mapHistoryPro`, see `src/pro.js`. In debug builds `-pro YES` unlocks everything. `TVTests/ProTests.swift` and `MacTests/ProMacTests.swift` try the purchases without charge. To try the Mac screen by hand with prices, run `testByHand` with `TEST_RUNNER_HOLD=300`.

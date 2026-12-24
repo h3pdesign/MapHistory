@@ -17,6 +17,7 @@ import {openLink} from './links.js'
 import {byRank,cluster,mix,spread,firstFrom,pickLabels,ticks,timeScale,zoomStep} from './historyIndex.js'
 import {setScene} from './music.js'
 import './history.css'
+import {withPro} from './pro.js'
 
 const t=(a,b)=>language==='en'?a:b
 const categories={
@@ -145,7 +146,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(!divided.has(plan.id))divided.set(plan.id,withParts(plan).then(p=>stagesOf(p).length>1).catch(error=>{divided.delete(plan.id);throw error}))
     return divided.get(plan.id)
   }
-  async function develop(plan){
+  const develop=plan=>withPro(()=>showStages(plan))
+  async function showStages(plan){
     const parts=await withParts(plan)
     if(!visible)return
     stop()
@@ -156,7 +158,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   // The button on the map for the plan in view.
   const offer=make('button')
-  offer.className='developCity'
+  offer.className='developCity proSign'
   offer.hidden=true
   map.append(offer)
   let offered
@@ -436,13 +438,13 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     const battle=battleOf(row)
     if(battle){
       const links=Object.assign(make('div'),{className:'battleLinks'})
-      const button=(icon,text,href)=>{
-        const a=Object.assign(make('a'),{href})
+      const button=(icon,text,href,className='')=>{
+        const a=Object.assign(make('a'),{href,className})
         a.append(createElement(icon),text)
         links.append(a)
       }
       button(battle.sea?Anchor:Swords,t('View the battle','Schlacht ansehen'),'#'+battle.id)
-      button(Rotate3d,'3D','#'+battle.id+'-3d')
+      button(Rotate3d,'3D','#'+battle.id+'-3d','proSign')
       // Above the text, where a small phone card shows it without scrolling.
       p.before(links)
     }

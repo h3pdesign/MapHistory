@@ -8,6 +8,8 @@ targets:
     platform: macOS
     sources:
       - Mac
+      - path: Pro
+        excludes: ['*.storekit']
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.h3pdesign.MapHistory
@@ -46,6 +48,8 @@ targets:
     sources:
       - path: TV
         excludes: [Info.plist, City.metal.in]
+      - path: Pro
+        excludes: ['*.storekit']
       - path: public/history/events.sqlite
         buildPhase: resources
       - path: public/expeditions/expeditions.sqlite
@@ -80,7 +84,7 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: TV/Info.plist
         MARKETING_VERSION: 1.0.0
-        CURRENT_PROJECT_VERSION: 7
+        CURRENT_PROJECT_VERSION: 8
         SWIFT_VERSION: 6.0
         CODE_SIGN_STYLE: Automatic
         DEVELOPMENT_TEAM: CS727NF72U
@@ -90,6 +94,8 @@ targets:
     deploymentTarget: '18.0'
     sources:
       - TVTests
+      - path: Pro/MapHistory.storekit
+        buildPhase: resources
     dependencies:
       - target: MapHistoryTV
     settings:
@@ -97,11 +103,29 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: de.h3pdesign.MapHistory.tv.tests
         GENERATE_INFOPLIST_FILE: YES
         SWIFT_VERSION: 6.0
+  MapHistoryTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - MacTests
+      - path: Pro/MapHistory.storekit
+        buildPhase: resources
+    dependencies:
+      - target: MapHistory
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.h3pdesign.MapHistory.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: 6.0
+        CODE_SIGN_IDENTITY: '-'
+        CODE_SIGN_STYLE: Manual
 schemes:
   MapHistoryTV:
     build:
       targets:
         MapHistoryTV: all
+    run:
+      storeKitConfiguration: Pro/MapHistory.storekit
     test:
       targets: [MapHistoryTVTests]
     archive:
@@ -110,3 +134,7 @@ schemes:
     build:
       targets:
         MapHistory: all
+    run:
+      storeKitConfiguration: Pro/MapHistory.storekit
+    test:
+      targets: [MapHistoryTests]

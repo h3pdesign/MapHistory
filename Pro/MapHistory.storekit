@@ -1,0 +1,89 @@
+{
+  "appPolicies": {
+    "eula": "",
+    "policies": [
+      {
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": ""
+      }
+    ]
+  },
+  "identifier": "4D480010",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "9.99",
+      "familyShareable": true,
+      "internalID": "4D480011",
+      "localizations": [
+        {
+          "description": "Battles and cities in 3D, import and export.",
+          "displayName": "MapHistory Pro",
+          "locale": "en_US"
+        },
+        {
+          "description": "Schlachten und Städte in 3D, Import und Export.",
+          "displayName": "MapHistory Pro",
+          "locale": "de"
+        }
+      ],
+      "productID": "de.h3pdesign.MapHistory.pro",
+      "referenceName": "MapHistory Pro",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.00",
+      "familyShareable": false,
+      "internalID": "4D480012",
+      "localizations": [
+        {
+          "description": "Try everything in Pro free for 7 days.",
+          "displayName": "7-day Trial",
+          "locale": "en_US"
+        },
+        {
+          "description": "Alles aus Pro 7 Tage kostenlos testen.",
+          "displayName": "7 Tage testen",
+          "locale": "de"
+        }
+      ],
+      "productID": "de.h3pdesign.MapHistory.trial7",
+      "referenceName": "7-day Trial",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "5.99",
+      "familyShareable": false,
+      "internalID": "4D480013",
+      "localizations": [
+        {
+          "description": "A one-time tip. It unlocks nothing.",
+          "displayName": "Support Development",
+          "locale": "en_US"
+        },
+        {
+          "description": "Einmaliges Trinkgeld. Schaltet nichts frei.",
+          "displayName": "Entwicklung unterstützen",
+          "locale": "de"
+        }
+      ],
+      "productID": "de.h3pdesign.MapHistory.support",
+      "referenceName": "Support Development",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "",
+    "_developerTeamID": "CS727NF72U",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "DEU",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

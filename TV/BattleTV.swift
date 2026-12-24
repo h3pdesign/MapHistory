@@ -114,13 +114,13 @@ final class BattleModel {
     var gain=4.0 {didSet {camera.set(gain:gain)}}
 
     init(_ info:BattleInfo) {self.info=info}
-    var sailing:Bool {deep && scene != nil}
+    var sailing:Bool {deep && scene != nil && ProStore.shared.hasPro}
     var time:Double {progress+(battle?.start ?? 0)}
     var phase:Int {Int(progress)}
     var end:Double {Double((battle?.phases.count ?? 1)-1)}
 
     func open(_ next:BattleInfo?=nil) {
-        let raised=battle==nil || battle?.sea != nil || camera.raised
+        let raised=ProStore.shared.hasPro && (battle==nil || battle?.sea != nil || camera.raised)
         if let next {info=next}
         else if battle != nil {return}
         playing=false;progress=0;selected=nil;original=false
@@ -135,6 +135,12 @@ final class BattleModel {
         Music.shared.set(Music.Scene(area:battle.sea==nil ? "w":"n",from:info.year,to:info.year,first:battle.music ? "grenadiers":nil))
     }
     func close() {playing=false;SeaSound.shared.show(false)}
+    /// Shows the battle in 3D once Pro is unlocked, and on the plan when the trial has run out.
+    func unlock(_ on:Bool) {
+        if on {original=false;deep=true}
+        if battle?.sea==nil {camera.set(raised:on)}
+        SeaSound.shared.show(sailing)
+    }
     /// Select a formation or ship. In 3D the camera goes to the ship.
     func select(_ i:Int?) {
         selected=i
@@ -230,6 +236,7 @@ struct BattleTV: View {
     @State private var tab=0
     @State private var stage=CGSize(width:1300,height:700)
     @State private var image:UIImage?
+    @State private var pro=false
     @AppStorage("languageDE") private var de=Lang.preferred
     private var tr:Lang {Lang(de:de)}
 
@@ -247,7 +254,7 @@ struct BattleTV: View {
                 if let battle=model.battle {
                     switch tab {
                     case 1: UnitList(model:model,battle:battle,tr:tr)
-                    case 2: BattleSettings(model:model,tr:tr) {full=true}
+                    case 2: BattleSettings(model:model,tr:tr,pro:$pro) {full=true}
                     case 3: BattleSources(model:model,battle:battle,tr:tr)
                     default: PhaseList(model:model,battle:battle,tr:tr)
                     }
@@ -295,6 +302,8 @@ struct BattleTV: View {
             #endif
         }
         .onDisappear {model.close()}
+        .onChange(of:ProStore.shared.hasPro) {_,has in model.unlock(has)}
+        .fullScreenCover(isPresented:$pro) {ProTV(title:model.info.name.map { $0+" · 3D" }) {pro=false}}
         .onPlayPauseCommand {model.toggle()}
         .task(id:model.battle?.image) {
             image=nil
@@ -628,6 +637,7 @@ private struct SeaSettings: View {
 private struct BattleSettings: View {
     @Bindable var model:BattleModel
     let tr:Lang
+    @Binding var pro:Bool
     let start:()->Void
     @AppStorage("languageDE") private var de=Lang.preferred
     var body: some View {
@@ -636,8 +646,10 @@ private struct BattleSettings: View {
                 Button(action:start) {Label(tr("Full screen","Vollbild"),systemImage:"arrow.up.left.and.arrow.down.right")}.buttonStyle(.tv)
                 Choice(title:tr("Battle","Schlacht"),value:Binding(get:{model.info.id},set:{ id in model.open(BattleInfo.all.first { $0.id==id }) }),
                        options:BattleInfo.all.map { ($0.id,"\($0.year) · "+tr($0.name)) })
-                if model.battle?.sea==nil {Choice(title:tr("View","Ansicht"),value:Binding(get:{model.camera.raised},set:{model.camera.set(raised:$0)}),options:[(true,tr("3D terrain","3D-Gelände")),(false,tr("2D map","2D-Karte"))])}
-                if let scene=model.scene {
+                if !ProStore.shared.hasPro {
+                    Button {pro=true} label: {Label {HStack(spacing:12) {Text(tr("Show in 3D","In 3D zeigen"));ProMark()}} icon: {Image(systemName:"rotate.3d")}}.buttonStyle(.tv)
+                }else if model.battle?.sea==nil {Choice(title:tr("View","Ansicht"),value:Binding(get:{model.camera.raised},set:{model.camera.set(raised:$0)}),options:[(true,tr("3D terrain","3D-Gelände")),(false,tr("2D map","2D-Karte"))])}
+                if ProStore.shared.hasPro,let scene=model.scene {
                     Choice(title:tr("View","Ansicht"),value:$model.deep,options:[(true,tr("3D sea","3D-See")),(false,tr("2D map","2D-Karte"))])
                     if model.deep {SeaSettings(model:model,scene:scene,tr:tr)}
                 }
