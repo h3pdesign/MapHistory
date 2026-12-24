@@ -49,3 +49,34 @@ export function stagesOf({items,span:[start,end],old=[]},most=12){
       ground:[...fresh,...gone].some(row=>row[0]==='g'),renamed:nameAt(before)!==nameAt(year)}
   })
 }
+
+/**
+ * The way from one date to a later one, as at most `most` pictures between which the city fills up: {year, rows, growth}.
+ * rows is what stands by then: first what is older, within a year streets and water before buildings and the middle before the edge.
+ * New ground spreads from the middle, `growth` {at, reach} in degrees. The last picture is the new date itself.
+ */
+export function passage(items,before,after,middle,most=8){
+  const far=([,,,,,,,lon,lat])=>Math.hypot((lon-middle[0])*Math.cos(middle[1]*Math.PI/180),lat-middle[1])
+  const widest=rows=>Math.max(0,...rows.map(row=>far(row)+row[9]*1.42)),isGround=row=>row[0]==='g'
+  const comes=row=>row[2]!==null&&row[2]>before&&row[2]<=after,goes=row=>row[3]!==null&&row[3]>=before&&row[3]<after&&(comes(row)||stands(row,before))
+  const there=items.filter(row=>stands(row,before)),ground=items.filter(row=>isGround(row)&&comes(row)&&stands(row,after))
+  // Quarters that were destroyed and rebuilt in between show for a while too. Old ground stays until the new one covers it.
+  const events=items.filter(row=>!isGround(row)).flatMap(row=>[...comes(row)?[[row[2],1,row]]:[],...goes(row)?[[next(row[3]),0,row]]:[]])
+  const early=([kind])=>'hire'.includes(kind)?0:1
+  events.sort((a,b)=>a[0]-b[0]||b[1]-a[1]||early(a[2])-early(b[2])||far(a[2])-far(b[2]))
+  const count=ground.length?most:Math.max(1,Math.min(most,events.length))
+  const end=widest(ground)*1.3,start=Math.min(widest(there.filter(isGround)),end/2)
+  const rows=new Set([...there,...ground]),steps=[]
+  let year=before,done=0
+  for(let i=1;i<count;i++){
+    if(!events.length)year=Math.round(before+(after-before)*i/count)||1
+    for(;done<Math.round(events.length*i/count);done++){
+      const [when,enters,row]=events[done]
+      if(enters)rows.add(row)
+      else rows.delete(row)
+      year=when
+    }
+    steps.push({year,rows:new Set(rows),growth:ground.length?{at:middle,reach:start+(end-start)*i/count}:null})
+  }
+  return [...steps,{year:after}]
+}
