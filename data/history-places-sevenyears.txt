@@ -1,0 +1,117 @@
+SevLeBoeuf -79.985 41.942 Fort Le Boeuf
+SevDuquesne -80.012 40.442 Fort Duquesne
+SevJumonville -79.644 39.880 Jumonville Glen
+SevNecessity -79.587 39.814 Fort Necessity
+SevAlbany -73.756 42.653 Albany
+SevBoscawen -53.5 46.06 Off Newfoundland~Vor Neufundland
+SevBeausejour -64.291 45.865 Fort Beauséjour
+SevMonongahela -79.862 40.404 Monongahela River~Monongahela
+SevLakeGeorge -73.707 43.415 Lake George
+SevGrandPre -64.312 45.110 Grand-Pré
+SevWestminster -0.125 51.500 Westminster
+SevVersailles 2.121 48.805 Versailles
+SevFortBull -75.503 43.224 Fort Bull
+SevMinorca 4.55 39.80 Off Minorca~Vor Menorca
+SevPortMahon 4.306 39.865 Fort St Philip, Minorca~Fort St. Philip, Menorca
+SevCalcutta 88.338 22.565 Calcutta~Kalkutta
+SevOswego -76.514 43.462 Oswego
+SevDresden 13.738 51.051 Dresden
+SevLobositz 14.033 50.513 Lobositz
+SevPirna 13.941 50.962 Pirna
+SevChandernagore 88.364 22.867 Chandernagore~Chandannagar
+SevPortsmouth -1.12 50.80 Portsmouth
+SevReichenberg 15.056 50.767 Reichenberg
+SevPrague 14.557 50.076 Prague~Prag
+SevKolin 15.122 50.029 Kolín~Kolin
+SevPlassey 88.25 23.80 Plassey
+SevMemel 21.137 55.710 Memel
+SevHastenbeck 9.417 52.081 Hastenbeck
+SevWilliamHenry -73.711 43.420 Fort William Henry
+SevJagersdorf 21.48 54.62 Gross-Jägersdorf~Groß-Jägersdorf
+SevMoys 15.017 51.126 Moys
+SevZeven 9.281 53.296 Zeven
+SevRochefort -1.173 46.013 Île-d’Aix
+SevBerlin 13.408 52.519 Berlin
+SevRossbach 11.894 51.269 Rossbach~Roßbach
+SevBreslau 17.00 51.115 Breslau
+SevLeuthen 16.753 51.152 Leuthen
+SevKonigsberg 20.511 54.710 Königsberg
+SevSenegal -16.505 16.025 Saint-Louis
+SevCuddaloreSea 79.95 11.70 Off Cuddalore~Vor Cuddalore
+SevStDavid 79.774 11.744 Fort St David~Fort St. David
+SevOlmutz 17.252 49.594 Olmütz
+SevDomstadtl 17.443 49.738 Domstadtl
+SevKrefeld 6.511 51.303 Krefeld
+SevTiconderoga -73.388 43.842 Ticonderoga
+SevSandershausen 9.553 51.322 Sandershausen
+SevLouisbourg -59.985 45.892 Louisbourg
+SevCherbourg -1.625 49.643 Cherbourg
+SevNegapatamSea 80.0 10.77 Off Negapatam~Vor Nagapattinam
+SevZorndorf 14.654 52.672 Zorndorf
+SevFrontenac -76.479 44.233 Fort Frontenac
+SevStCast -2.257 48.630 Saint-Cast
+SevLutterberg 9.600 51.350 Lutterberg
+SevHochkirch 14.570 51.149 Hochkirch
+SevEaston -75.209 40.691 Easton
+SevNeisse 17.334 50.474 Neisse
+SevCondore 82.28 17.13 Condore
+SevGoree -17.398 14.667 Gorée
+SevMadras 80.287 13.080 Madras
+SevMasulipatam 81.145 16.170 Masulipatam
+SevBergen 8.753 50.155 Bergen
+SevGuadeloupe -61.731 15.994 Basse-Terre
+SevKay 15.533 52.100 Kay
+SevNiagara -79.063 43.263 Fort Niagara
+SevMontmorency -71.147 46.890 Montmorency
+SevMinden 8.891 52.328 Minden
+SevKunersdorf 14.613 52.353 Kunersdorf
+SevLagos -8.70 37.02 Lagos Bay~Bucht von Lagos
+SevPondicherrySea 80.05 11.60 Off Pondicherry~Vor Pondicherry
+SevFrischesHaff 14.140 53.804 Stettin Lagoon~Stettiner Haff
+SevQuebec -71.220 46.802 Plains of Abraham~Abraham-Ebene
+SevStFrancis -72.826 46.066 Saint-François
+SevQuiberon -3.0 47.45 Quiberon Bay~Bucht von Quiberon
+SevMaxen 13.803 50.924 Maxen
+SevMunster 7.626 51.963 Münster
+SevBedara 88.37 22.88 Bedara
+SevWandiwash 79.610 12.500 Wandiwash
+SevCarrickfergus -5.806 54.713 Carrickfergus
+SevSainteFoy -71.242 46.795 Sainte-Foy
+SevLandeshut 16.033 50.783 Landeshut
+SevRestigouche -66.721 48.005 Restigouche
+SevKorbach 8.867 51.283 Korbach
+SevEmsdorf 8.97 50.86 Emsdorf
+SevGlatz 16.655 50.436 Glatz
+SevWarburg 9.129 51.497 Warburg
+SevLoudoun -84.211 35.596 Fort Loudoun
+SevLiegnitz 16.167 51.217 Liegnitz
+SevFortLevis -75.47 44.73 Fort Lévis
+SevMontreal -73.554 45.508 Montreal
+SevKolberg 15.583 54.176 Kolberg
+SevKamp 6.516 51.502 Kloster Kamp
+SevKensington -0.188 51.505 Kensington Palace
+SevTorgau 12.915 51.573 Torgau
+SevPondicherry 79.833 11.933 Pondicherry
+SevLangensalza 10.647 51.108 Langensalza
+SevGrunberg 8.950 50.600 Grünberg
+SevDominica -61.388 15.301 Roseau
+SevBelleIle -3.154 47.347 Le Palais, Belle-Île
+SevVellinghausen 7.995 51.662 Vellinghausen
+SevParis 2.336 48.861 Paris
+SevBunzelwitz 16.45 50.88 Bunzelwitz
+SevSchweidnitz 16.488 50.843 Schweidnitz
+SevMartinique -61.067 14.603 Fort-Royal
+SevPetersburg 30.314 59.940 St Petersburg~Sankt Petersburg
+SevHamburg 9.993 53.551 Hamburg
+SevWilhelmsthal 9.400 51.400 Wilhelmsthal
+SevBurkersdorf 16.466 50.793 Burkersdorf
+SevHavana -82.356 23.150 Havana, Morro~Havanna, Morro
+SevReichenbach 16.65 50.72 Reichenbach
+SevAlmeida -6.906 40.726 Almeida
+SevValencia -7.243 39.413 Valencia de Alcántara
+SevVilaVelha -7.670 39.650 Vila Velha de Ródão
+SevManila 120.975 14.588 Manila
+SevFreiberg 13.343 50.912 Freiberg
+SevKassel 9.498 51.316 Kassel
+SevHubertusburg 12.940 51.277 Hubertusburg
+SevDetroit -83.046 42.329 Detroit
