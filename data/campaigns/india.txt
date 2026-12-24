@@ -1,5 +1,6 @@
 # India from the Indus cities to the Mughals. Each block is one period, with the id used in scripts/india.py.
 # Stops come from the sources of the events in chronology-india.txt; the course between them is approximate.
+title | Periods | Epochen
 side E | #a3341f | Leading empire | Führendes Reich
 side S | #7a3b78 | Southern kingdoms | Südliche Reiche
 side V | #1d4f9e | Invaders and rivals | Eroberer und Gegner
@@ -7,29 +8,29 @@ side T | #2f6f4f | Traders and pilgrims | Händler und Pilger
 
 = indus | -2600--1900 | 69,30,6 | Indus cities | Indus-Städte
 T s | Ships of Meluhha to Sumer | Schiffe aus Meluhha nach Sumer | c. 2300 BCE | um 2300 v. Chr. | Lothal 72.25,22.3; 70.5,20.6; 68.2,22.8; 64.5,24.8; Sutkagen-dor 61.7,24.9; 58.8,24.9; 56.9,26.1; 53.6,26.2; Dilmun 50.6,26.4; 49,29; Ur 46.1,30.96
-T t | Lapis lazuli from the Oxus | Lapislazuli vom Oxus | c. 2500 BCE | um 2500 v. Chr. | Shortugai 69.515,37.329; 69.1,35.3; 70.3,33.6; 71.1,32; Harappa 72.864,30.629
-T t | River trade on the Indus | Flusshandel auf dem Indus | c. 2500 BCE | um 2500 v. Chr. | Harappa 72.864,30.629; 71.4,29.7; 70.2,28.6; Mohenjo-daro 68.138,27.329; Chanhu-daro 68.323,26.173
+T j | Lapis lazuli from the Oxus | Lapislazuli vom Oxus | c. 2500 BCE | um 2500 v. Chr. | Shortugai 69.515,37.329; 69.1,35.3; 70.3,33.6; 71.1,32; Harappa 72.864,30.629
+T j | River trade on the Indus | Flusshandel auf dem Indus | c. 2500 BCE | um 2500 v. Chr. | Harappa 72.864,30.629; 71.4,29.7; 70.2,28.6; Mohenjo-daro 68.138,27.329; Chanhu-daro 68.323,26.173
 
 = buddha | -600--322 | 78.5,27.5,7 | Time of the Buddha | Zeit des Buddha
-T t | Places of the Buddha’s life | Stationen des Buddha | 6th–5th century BCE, tradition | 6.–5. Jh. v. Chr., Überlieferung | Lumbini 83.276,27.469; Vaishali 85.13,25.99; Rajagriha 85.42,25.028; Bodh Gaya 84.992,24.696; Sarnath 83.023,25.376; Shravasti 82.043,27.517; Kushinagar 83.89,26.74
+T j | Places of the Buddha’s life | Stationen des Buddha | 6th–5th century BCE, tradition | 6.–5. Jh. v. Chr., Überlieferung | Lumbini 83.276,27.469; Vaishali 85.13,25.99; Rajagriha 85.42,25.028; Bodh Gaya 84.992,24.696; Sarnath 83.023,25.376; Shravasti 82.043,27.517; Kushinagar 83.89,26.74
 V a -330--322 | Alexander in the Punjab | Alexander im Punjab | 327–325 BCE | 327–325 v. Chr. | Kabul valley 69.2,34.9; 71.4,34.5; Taxila 72.828,33.746; Hydaspes 73.6,32.8; Beas 75.4,31.6; 73.6,32.7; Multan 71.47,30.2; 70.3,28.6; Pattala 68.4,25.4
 
 = maurya | -321--185 | 78,23.5,4.6 | Ashoka and the Mauryas | Ashoka und die Maurya
 E a -261 | Kalinga war | Kalinga-Krieg | c. 261 BCE | um 261 v. Chr. | Pataliputra 85.138,25.61; 85.6,23.8; 86,21.9; Dhauli 85.843,20.189
 V a -305--303 | Seleucus on the Indus | Seleukos am Indus | 305 BCE | 305 v. Chr. | Bactra 66.9,36.76; 68.9,35.2; 70.3,34.4; Indus 72.2,33.9
-T t -302--298 | Megasthenes to Pataliputra | Megasthenes nach Pataliputra | c. 300 BCE | um 300 v. Chr. | Alexandria in Arachosia 65.7,31.603; 68.4,33.6; Taxila 72.828,33.746; 75.6,31.2; Mathura 77.674,27.504; Prayaga 81.85,25.43; Pataliputra 85.138,25.61
-T t -250 | Buddhist mission to Sri Lanka | Buddhistische Mission nach Sri Lanka | c. 250 BCE | um 250 v. Chr. | Pataliputra 85.138,25.61; Vidisha 77.806,23.525; Bharukaccha 72.998,21.705; 72.4,17.5; 74.6,11.5; 77.3,7.6; 79.6,8.3; Anuradhapura 80.403,8.35
+T j -302--298 | Megasthenes to Pataliputra | Megasthenes nach Pataliputra | c. 300 BCE | um 300 v. Chr. | Alexandria in Arachosia 65.7,31.603; 68.4,33.6; Taxila 72.828,33.746; 75.6,31.2; Mathura 77.674,27.504; Prayaga 81.85,25.43; Pataliputra 85.138,25.61
+T j -250 | Buddhist mission to Sri Lanka | Buddhistische Mission nach Sri Lanka | c. 250 BCE | um 250 v. Chr. | Pataliputra 85.138,25.61; Vidisha 77.806,23.525; Bharukaccha 72.998,21.705; 72.4,17.5; 74.6,11.5; 77.3,7.6; 79.6,8.3; Anuradhapura 80.403,8.35
 
 = kushan | -180-250 | 77,23.5,4.6 | Greeks, Kushans and Satavahanas | Griechen, Kuschan und Satavahana
 V a -180--145 | Indo-Greek advance | Vorstoß der Indo-Griechen | c. 180–145 BCE | um 180–145 v. Chr. | Bactra 66.9,36.76; 69.2,34.96; Taxila 72.828,33.746; Sagala 74.523,32.493; Mathura 77.674,27.504; Pataliputra 85.138,25.61
 T s 1-250 | Roman ships to Muziris | Römische Schiffe nach Muziris | 1st century CE | 1. Jh. n. Chr. | Gulf of Aden 45,12; 52,13; 60,12.8; 68,11.5; Muziris 76.2,10.152
 T s 1-250 | Roman ships to Barygaza | Römische Schiffe nach Barygaza | 1st century CE | 1. Jh. n. Chr. | Gulf of Aden 45,12; 52,14.4; 59,17.5; 67,20; Barygaza 72.7,21.6
-E t 50-250 | Kushan road to Bactria | Straße der Kuschan nach Baktrien | 2nd century CE | 2. Jh. n. Chr. | Mathura 77.674,27.504; Sagala 74.523,32.493; Taxila 72.828,33.746; Purushapura 71.57,34.01; Kapisa 69.27,34.96; Bactra 66.9,36.76
+E j 50-250 | Kushan road to Bactria | Straße der Kuschan nach Baktrien | 2nd century CE | 2. Jh. n. Chr. | Mathura 77.674,27.504; Sagala 74.523,32.493; Taxila 72.828,33.746; Purushapura 71.57,34.01; Kapisa 69.27,34.96; Bactra 66.9,36.76
 
 = gupta | 319-550 | 79.5,22.5,4.7 | Gupta Empire | Gupta-Reich
 E a 335-375 | Samudragupta’s march south | Samudraguptas Südfeldzug | c. 350 | um 350 | Pataliputra 85.138,25.61; Prayaga 81.85,25.43; Kosala 82.18,21.35; Pishtapura 82.25,17.12; Vengi 81.09,16.81; Palakka 80,14.4; Kanchi 79.7,12.839
 E a 388-415 | Chandragupta II against the Satraps | Chandragupta II. gegen die Satrapen | c. 395–400 | um 395–400 | Pataliputra 85.138,25.61; Vidisha 77.806,23.525; Ujjain 75.768,23.183; Girinagara 70.457,21.523
-T t 399-412 | Faxian | Faxian | 401–411 | 401–411 | Purushapura 71.57,34.01; Mathura 77.674,27.504; Kannauj 79.92,27.055; Pataliputra 85.138,25.61; Tamralipti 87.92,22.29
+T j 399-412 | Faxian | Faxian | 401–411 | 401–411 | Purushapura 71.57,34.01; Mathura 77.674,27.504; Kannauj 79.92,27.055; Pataliputra 85.138,25.61; Tamralipti 87.92,22.29
 T s 399-412 | Faxian to Sri Lanka | Faxian nach Sri Lanka | c. 409–411 | um 409–411 | Tamralipti 87.92,22; 86,18; 83,12.5; 81.7,9.3; Anuradhapura 80.403,8.35
 V a 455-550 | Hunas | Hunas | c. 484–530 | um 484–530 | Purushapura 71.57,34.01; Sagala 74.523,32.493; Gwalior 78.142,26.23; Eran 78.17,24.09
 
@@ -37,7 +38,7 @@ V a 455-550 | Hunas | Hunas | c. 484–530 | um 484–530 | Purushapura 71.57,34
 E a 610-640 | Harsha’s march on the Deccan | Harshas Zug zum Dekkan | c. 620–630 | um 620–630 | Kannauj 79.92,27.055; Gwalior 78.142,26.23; Ujjain 75.768,23.183; Narmada 76,22.25
 S a 610-640 | Pulakeshin II | Pulakeshin II. | c. 620–630 | um 620–630 | Badami 75.677,15.918; 75.3,18.6; 75.7,20.6; Narmada 76,22.15
 S a 640-645 | Pallavas take Badami | Pallava erobern Badami | 642 | 642 | Kanchipuram 79.7,12.839; 78.3,14.3; Badami 75.677,15.918
-T t 630-645 | Xuanzang | Xuanzang | 630–644 | 630–644 | Purushapura 71.57,34.01; Taxila 72.828,33.746; Srinagar 74.8,34.09; Mathura 77.674,27.504; Kannauj 79.92,27.055; Prayaga 81.85,25.43; Nalanda 85.444,25.137; Tamralipti 87.92,22.29; Dhauli 85.843,20.189; Amaravati 80.357,16.575; Kanchipuram 79.7,12.839; Badami 75.677,15.918; Bharukaccha 72.998,21.705; Valabhi 71.88,21.88; Ujjain 75.768,23.183; Multan 71.47,30.2
+T j 630-645 | Xuanzang | Xuanzang | 630–644 | 630–644 | Purushapura 71.57,34.01; Taxila 72.828,33.746; Srinagar 74.8,34.09; Mathura 77.674,27.504; Kannauj 79.92,27.055; Prayaga 81.85,25.43; Nalanda 85.444,25.137; Tamralipti 87.92,22.29; Dhauli 85.843,20.189; Amaravati 80.357,16.575; Kanchipuram 79.7,12.839; Badami 75.677,15.918; Bharukaccha 72.998,21.705; Valabhi 71.88,21.88; Ujjain 75.768,23.183; Multan 71.47,30.2
 V a 711-713 | Arab army in Sindh | Arabisches Heer in Sindh | 711–713 | 711–713 | Makran 62.3,25.6; Debal 67.52,24.75; 68.4,25.4; 68.9,27.7; Multan 71.47,30.2
 
 = chola | 950-1174 | 81,17,4 | Cholas and Ghaznavids | Chola und Ghaznawiden
@@ -52,14 +53,14 @@ V a 1175-1206 | Muhammad of Ghor | Muhammad von Ghur | 1191–1192 | 1191–1192
 V a 1193-1206 | Bakhtiyar to Bengal | Bakhtiyar nach Bengalen | c. 1202–1205 | um 1202–1205 | Chandawar 78.4,27.1; Varanasi 83.01,25.31; Nalanda 85.444,25.137; Lakhnauti 88.129,24.868
 E a 1306-1310 | Malik Kafur to Warangal | Malik Kafur nach Warangal | 1309–1310 | 1309–1310 | Delhi 77.21,28.64; Ujjain 75.768,23.183; Devagiri 75.213,19.943; Warangal 79.61,17.955
 E a 1310-1311 | Malik Kafur to Madurai | Malik Kafur nach Madurai | 1310–1311 | 1310–1311 | Devagiri 75.213,19.943; 76.3,16.4; Dwarasamudra 75.993,13.216; 78.1,11.6; Madurai 78.12,9.919
-E t 1327-1335 | Court moves to Daulatabad | Umzug nach Daulatabad | 1327 | 1327 | Delhi 77.21,28.64; Gwalior 78.142,26.23; Dhara 75.299,22.598; Daulatabad 75.213,19.943
-T t 1333-1347 | Ibn Battuta | Ibn Battuta | 1333–1342 | 1333–1342 | Multan 71.47,30.2; Delhi 77.21,28.64; Gwalior 78.142,26.23; Daulatabad 75.213,19.943; Cambay 72.62,22.3; 72.4,18; Calicut 75.78,11.25
+E j 1327-1335 | Court moves to Daulatabad | Umzug nach Daulatabad | 1327 | 1327 | Delhi 77.21,28.64; Gwalior 78.142,26.23; Dhara 75.299,22.598; Daulatabad 75.213,19.943
+T j 1333-1347 | Ibn Battuta | Ibn Battuta | 1333–1342 | 1333–1342 | Multan 71.47,30.2; Delhi 77.21,28.64; Gwalior 78.142,26.23; Daulatabad 75.213,19.943; Cambay 72.62,22.3; 72.4,18; Calicut 75.78,11.25
 V a 1398-1399 | Timur | Timur | 1398–1399 | 1398–1399 | Kabul 69.175,34.53; Indus 71.9,33; Multan 71.47,30.2; Bhatnair 74.32,29.58; Panipat 76.97,29.39; Delhi 77.21,28.64
 
 = vijayanagara | 1336-1525 | 77.5,16.5,6 | Vijayanagara and the sultanates | Vijayanagara und die Sultanate
 S a 1360-1377 | Kampana to Madurai | Kampana nach Madurai | c. 1371 | um 1371 | Vijayanagara 76.462,15.335; Kanchipuram 79.7,12.839; Srirangam 78.69,10.86; Madurai 78.12,9.919
 T s 1405-1433 | Ming fleet | Ming-Flotte | 1405–1407 | 1405–1407 | Malacca Strait 97.5,5.7; 88,5.6; Galle 80.2,5.8; 77.2,7.3; Calicut 75.6,11.25
-T t 1469-1472 | Afanasy Nikitin | Afanassi Nikitin | 1469–1472 | 1469–1472 | Chaul 72.93,18.56; Junnar 73.88,19.2; Bidar 77.53,17.92; Dabhol 73.17,17.59
+T j 1469-1472 | Afanasy Nikitin | Afanassi Nikitin | 1469–1472 | 1469–1472 | Chaul 72.93,18.56; Junnar 73.88,19.2; Bidar 77.53,17.92; Dabhol 73.17,17.59
 V s 1498 | Vasco da Gama | Vasco da Gama | 1498 | 1498 | Arabian Sea 60,4; 68,8.5; 74,11.6; Calicut 75.6,11.3
 V s 1510 | Portuguese to Goa | Portugiesen nach Goa | 1510 | 1510 | Cochin 76.1,9.966; 74.9,12; Goa 73.75,15.48
 
