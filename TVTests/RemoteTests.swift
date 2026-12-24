@@ -126,6 +126,7 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH '4 / '")).firstMatch.waitForExistence(timeout:10))
         snapshot("Another event at one place")
+        remote.press(.left)
         focus(app.buttons["Full screen"],.up,in:app)
         remote.press(.select)
         XCTAssertTrue(app.descendants(matching:.any)["fullMap"].firstMatch.waitForExistence(timeout:10))

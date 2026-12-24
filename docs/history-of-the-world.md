@@ -208,7 +208,7 @@ Limits: what has vanished was placed by hand after standard accounts, usually wi
 
 Stonehenge: earthworks and barrows from the aerial mapping of Historic England, © Historic England 2026, [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), stones, river and roads from Overture Maps. Dates follow English Heritage on [Stonehenge](https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/) and [Woodhenge](https://www.english-heritage.org.uk/visit/places/woodhenge/history/), and the [Royal Archaeological Institute](https://www.royalarchinst.org/sites/royalarchinst.org/files/2023-05/SMR_Wiltshire_Stonehenge.pdf) on Coneybury and the Avenue. The years of the trilithon that fell and was raised again come from [Silent Earth](https://www.silentearth.net/restorations-at-stonehenge-2/).
 
-`data/plans` holds the cities, the list of sites and, in `egypt.txt`, the smaller sites of Egypt. Run `python3 scripts/plans.py SOURCES` to rebuild; the script explains the format. The Apple TV app does not draw the plans yet.
+`data/plans` holds the cities, the list of sites and, in `egypt.txt`, the smaller sites of Egypt. Run `python3 scripts/plans.py SOURCES` to rebuild; the script explains the format.
 
 ## Aqueducts
 
