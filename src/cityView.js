@@ -389,7 +389,7 @@ function scene({city,items,buffer,host,names,year,show}){
       if('gzj'.includes(item.kind))continue
       const line_='rwq'.includes(item.kind)
       if(line_){trace(pen,f,item.ways,false);pen.lineWidth=(item.kind==='r'?wide(item.rank)+3:12)*f;pen.stroke()}
-      else if(item.parts.length&&item.model.kind!=='none'||'oh'.includes(item.kind)&&item.parts.length){trace(pen,f,item.parts.map(p=>p.ring));pen.fill('nonzero');pen.lineWidth=(item.kind==='h'?26:item.rank===0&&item.model.height>20?36:9)*f;pen.stroke()}
+      else if(item.parts.length&&item.model.kind!=='none'||'oh'.includes(item.kind)&&item.parts.length){for(const {ring} of item.parts){trace(pen,f,[ring]);pen.fill()}trace(pen,f,item.parts.map(p=>p.ring));pen.lineWidth=(item.kind==='h'?26:item.rank===0&&item.model.height>20?36:9)*f;pen.stroke()}
     }
     // The orchestra of a theatre is open in the plan.
     for(const item of now)if(item.model.kind==='theatre'){const a=frame(item.parts[0].ring);pen.beginPath();pen.arc((a.x+x1)*f,(a.z+z1)*f,a.w*f/2,0,7);pen.fill()}
