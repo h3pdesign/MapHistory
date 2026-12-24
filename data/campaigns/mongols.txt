@@ -1,0 +1,116 @@
+# Mongol campaigns, journeys along the Silk Road and the spread of the Black Death, 1209 to 1353.
+# Stops come from the sources of data/chronology-mongols.txt. The course between two stops is approximate.
+side M | #8c2f1c | Mongols | Mongolen
+side Y | #b8621b | Khubilai and the Yuan | Kubilai und die Yuan
+side I | #7a3b78 | Ilkhans | Ilchane
+side G | #2f6b4f | Opponents of the Mongols | Gegner der Mongolen
+side P | #1f4e8f | Marco Polo | Marco Polo
+side B | #26222b | Black Death | Schwarzer Tod
+
+= china1209 | 1209-1215 | 110,42,4 | Western Xia and Jin 1209–15 | Westliche Xia und Jin 1209–15
+M a 1209 | Chinggis Khan | Dschingis Khan | 1209 | 1209 | Kherlen 109.16,47.09; Gobi 105.5,43.2; Wulahai 107,41; Zhongxing 106.27,38.47
+M a 1211 | Chinggis Khan | Dschingis Khan | 1211 | 1211 | Kherlen 109.16,47.09; Gobi 112.5,43.8; Yehuling 114.7,41.1; Juyong Pass 116.07,40.29; Zhongdu 116.35,39.88
+M a 1213-1214 | Raids across the plain | Züge durch die Ebene | 1213–1214 | 1213–1214 | Juyong Pass 116.07,40.29; Baoding 115.48,38.87; Zhending 114.57,38.14; Jinan 117,36.67; Zhongdu 116.35,39.88
+M a 1215 | Fall of Zhongdu | Fall von Zhongdu | 1215 | 1215 | Dolon Nor 116.4,42.2; Gubeikou 117.15,40.69; Zhongdu 116.35,39.88
+G r 1214 | Jin court moves south | Hof der Jin zieht nach Süden | 1214 | 1214 | Zhongdu 116.35,39.88; Zhending 114.57,38.14; Kaifeng 114.35,34.79
+
+= khwarazm | 1218-1224 | 64,40,4 | Khwarazm 1218–24 | Choresmien 1218–24
+M a 1218 | Jebe against Qara Khitai | Dschebe gegen Kara Kitai | 1218 | 1218 | Irtysh 85.6,47.9; Almaliq 80.55,44.2; Balasagun 75.25,42.75; Kashgar 75.99,39.47
+M a 1219-1220 | Chinggis Khan and Tolui | Dschingis Khan und Tolui | 1219–1220 | 1219–1220 | Irtysh 85.6,47.9; Almaliq 80.55,44.2; Otrar 68.3,42.85; Bukhara 64.42,39.775; Samarkand 66.98,39.67
+M a 1219-1221 | Jochi down the Syr Darya | Dschötschi den Syrdarja hinab | 1219–1221 | 1219–1221 | Otrar 68.3,42.85; Sighnaq 66.95,44.16; Jand 64.2,44.9; Gurganj 59.15,42.33
+M a 1220-1221 | Chagatai and Ögedei | Tschagatai und Ögedei | 1220–1221 | 1220–1221 | Samarkand 66.98,39.67; Bukhara 64.42,39.775; Gurganj 59.15,42.33
+M a 1220-1221 | Chinggis Khan to the Indus | Dschingis Khan zum Indus | 1220–1221 | 1220–1221 | Samarkand 66.98,39.67; Termez 67.28,37.26; Balkh 66.9,36.76; Bamiyan 67.83,34.84; Ghazni 68.42,33.56; Indus 71.55,33
+M a 1221 | Tolui in Khorasan | Tolui in Chorasan | 1221 | 1221 | Balkh 66.9,36.76; Merv 62.19,37.66; Nishapur 58.83,36.18; Herat 62.19,34.34
+G r 1220 | Flight of Shah Muhammad | Flucht des Schahs Muhammad | 1220 | 1220 | Balkh 66.9,36.76; Nishapur 58.83,36.18; Rayy 51.45,35.59; Ashuradeh 53.95,36.9
+G r 1221 | Jalal al-Din | Dschalal ad-Din | 1221 | 1221 | Gurganj 59.15,42.33; Nishapur 58.83,36.18; Ghazni 68.42,33.56; Parwan 69.2,35.15; Ghazni 68.42,33.56; Indus 71.55,33
+M r 1222-1224 | Return to Mongolia | Rückkehr in die Mongolei | 1222–1224 | 1222–1224 | Indus 71.55,33; Bamiyan 67.83,34.84; Samarkand 66.98,39.67; Almaliq 80.55,44.2; Irtysh 85.6,47.9
+
+= caucasus | 1220-1223 | 47,42,4 | Jebe and Sübedei 1220–23 | Dschebe und Sübedei 1220–23
+M a 1220-1221 | Jebe and Sübedei | Dschebe und Sübedei | 1220–1221 | 1220–1221 | Samarkand 66.98,39.67; Balkh 66.9,36.76; Nishapur 58.83,36.18; Rayy 51.45,35.59; Hamadan 48.51,34.8; Tabriz 46.29,38.08; Tiflis 44.81,41.69
+M a 1222-1223 | Across the Caucasus | Über den Kaukasus | 1222–1223 | 1222–1223 | Tiflis 44.81,41.69; Derbent 48.29,42.06; Terek 45.5,43.6; Don 40,47.2; Sudak 34.97,44.85; Kalka 37.9,47.3
+M r 1223 | Return along the Volga | Rückkehr an der Wolga | 1223 | 1223 | Kalka 37.9,47.3; Dnieper 35.2,47.8; Volga 47,51; Aral 60,48
+G a 1223 | Rus’ princes and Kipchaks | Fürsten der Rus und Kiptschaken | spring 1223 | Frühjahr 1223 | Kiev 30.52,50.45; Dnieper 35.1,47.85; Kalka 37.9,47.3
+
+= xixia | 1226-1227 | 104,39,5 | End of Western Xia 1226–27 | Ende der Westlichen Xia 1226–27
+M a | Chinggis Khan | Dschingis Khan | 1226–1227 | 1226–1227 | Mongolia 104,44.5; Khara-Khoto 101.14,41.76; Ganzhou 100.45,38.93; Liangzhou 102.64,37.93; Lingzhou 106.33,38.1; Zhongxing 106.27,38.47
+M a 1227 | Chinggis Khan’s last march | Letzter Zug Dschingis Khans | 1227 | 1227 | Lingzhou 106.33,38.1; Liupan Mountains 106.25,35.6
+
+= jin1230 | 1230-1234 | 112,35.5,5 | End of the Jin 1230–34 | Ende der Jin 1230–34
+M a 1230-1232 | Ögedei | Ögedei | 1230–1232 | 1230–1232 | Datong 113.3,40.09; Taiyuan 112.55,37.87; Hezhong 110.4,34.85; Zhengzhou 113.65,34.75; Kaifeng 114.35,34.79
+M a 1231-1232 | Tolui through the Han valley | Tolui durch das Tal des Han | 1231–1232 | 1231–1232 | Fengxiang 107.4,34.52; Hanzhong 107.02,33.07; Junzhou 111.4,32.6; Sanfengshan 113.47,34.1; Kaifeng 114.35,34.79
+G r 1233-1234 | Last Jin emperor | Letzter Kaiser der Jin | 1233–1234 | 1233–1234 | Kaifeng 114.35,34.79; Guide 115.65,34.41; Caizhou 114.36,33
+M a 1233-1234 | Siege of Caizhou | Belagerung von Caizhou | 1233–1234 | 1233–1234 | Kaifeng 114.35,34.79; Caizhou 114.36,33
+
+= rus | 1236-1240 | 40,52.5,4 | Volga and Rus’ 1236–40 | Wolga und Rus 1236–40
+M a 1236-1238 | Batu and Sübedei | Batu und Sübedei | 1236–1238 | 1236–1238 | Ural 53,51.5; Bolghar 49.05,54.98; Ryazan 40.35,54.4; Kolomna 38.75,55.1; Moscow 37.62,55.75; Vladimir 40.41,56.13; Torzhok 34.96,57.04
+M a 1238 | Battle on the Sit | Schlacht am Sit | March 1238 | März 1238 | Vladimir 40.41,56.13; Rostov 39.41,57.19; Sit 38,58
+M r 1238 | Back to the steppe | Zurück in die Steppe | spring 1238 | Frühjahr 1238 | Torzhok 34.96,57.04; Kozelsk 35.78,54.04; Don 40,49.5
+M a 1239-1240 | Against Chernigov and Kiev | Gegen Tschernigow und Kiew | 1239–1240 | 1239–1240 | Don 40,49.5; Pereyaslav 31.45,50.07; Chernigov 31.3,51.49; Kiev 30.52,50.45
+
+= europe | 1241-1242 | 21,48,5 | Poland and Hungary 1241–42 | Polen und Ungarn 1241–42
+M a 1241 | Northern army | Nördliches Heer | Jan–Apr 1241 | Jan.–April 1241 | Kiev 30.52,50.45; Volodymyr 24.32,50.85; Sandomierz 21.75,50.68; Chmielnik 20.75,50.61; Kraków 19.94,50.06; Wrocław 17.03,51.11; Legnica 16.24,51.15; Moravia 17.25,49.6; Esztergom 18.74,47.8
+M a 1241 | Batu and Sübedei | Batu und Sübedei | Mar–Apr 1241 | März–April 1241 | Kiev 30.52,50.45; Halych 24.7,49.09; Verecke Pass 23.17,48.81; Pest 19.06,47.5; Mohi 20.93,47.98
+M a 1241 | Southern army | Südliches Heer | Mar–Apr 1241 | März–April 1241 | Halych 24.7,49.09; Siret 26.6,47.2; Sibiu 24.15,45.8; Várad 21.93,47.05; Pest 19.06,47.5
+M a 1241-1242 | Winter across the Danube | Im Winter über die Donau | Dec 1241–1242 | Dez. 1241–1242 | Pest 19.06,47.5; Esztergom 18.74,47.8; Zagreb 15.98,45.81; Trogir 16.25,43.52
+M r 1242 | Return through Bulgaria | Rückkehr durch Bulgarien | 1242 | 1242 | Trogir 16.25,43.52; Kotor 18.77,42.42; Serbia 20.7,43.3; Tarnovo 25.65,43.08; Danube delta 28.2,45.2; Dniester 30.5,46.8; Volga 45,48
+G r 1241-1242 | Flight of Béla IV | Flucht Bélas IV. | 1241–1242 | 1241–1242 | Mohi 20.93,47.98; Pressburg 17.11,48.14; Zagreb 15.98,45.81; Trogir 16.25,43.52
+
+= anatolia | 1242-1243 | 39.5,39.5,6 | Anatolia 1242–43 | Anatolien 1242–43
+M a | Baiju | Baidschu | 1242–1243 | 1242–1243 | Mughan 48,39.5; Erzurum 41.28,39.91; Erzincan 39.49,39.75; Köse Dağ 37.9,40.2; Sivas 37.02,39.75; Kayseri 35.49,38.72
+G a 1243 | Kaykhusraw II | Kaichosrau II. | 1243 | 1243 | Kayseri 35.49,38.72; Sivas 37.02,39.75; Köse Dağ 37.9,40.2
+
+= west1253 | 1253-1260 | 52,36,3.6 | Hülegü 1253–60 | Hülegü 1253–60
+I a 1253-1256 | Hülegü | Hülegü | 1253–1256 | 1253–1256 | Karakorum 102.84,47.2; Almaliq 80.55,44.2; Samarkand 66.98,39.67; Termez 67.28,37.26; Nishapur 58.83,36.18; Rayy 51.45,35.59; Alamut 50.59,36.44
+I a 1257-1258 | Hülegü to Baghdad | Hülegü nach Bagdad | 1257–1258 | 1257–1258 | Alamut 50.59,36.44; Hamadan 48.51,34.8; Kermanshah 47.07,34.31; Baghdad 44.4,33.34
+I a 1258 | Baiju from the west | Baidschu von Westen | Jan 1258 | Jan. 1258 | Mosul 43.13,36.34; Tikrit 43.68,34.6; Baghdad 44.4,33.34
+I a 1259-1260 | Into Syria | Nach Syrien | 1259–1260 | 1259–1260 | Baghdad 44.4,33.34; Maragha 46.24,37.39; Mayyafariqin 41.01,38.14; Edessa 38.79,37.16; Aleppo 37.16,36.2
+I a 1260 | Kitbuqa | Kitbuka | 1260 | 1260 | Aleppo 37.16,36.2; Homs 36.72,34.73; Damascus 36.31,33.51; Ayn Jalut 35.36,32.55
+G a 1260 | Mamluks | Mamluken | Jul–Sep 1260 | Juli–Sept. 1260 | Cairo 31.26,30.05; Gaza 34.46,31.5; Acre 35.07,32.92; Ayn Jalut 35.36,32.55; Damascus 36.31,33.51
+I r 1260 | Hülegü turns back | Hülegü kehrt um | spring 1260 | Frühjahr 1260 | Aleppo 37.16,36.2; Mayyafariqin 41.01,38.14; Tabriz 46.29,38.08
+
+= song1253 | 1253-1259 | 106,31,4 | Dali and Sichuan 1253–59 | Dali und Sichuan 1253–59
+Y a 1253 | Khubilai to Dali | Kubilai nach Dali | 1253 | 1253 | Lintao 103.86,35.38; Songpan 103.6,32.64; Dadu River 102.2,29.9; Jinsha River 100.3,27; Dali 100.16,25.69
+M a 1257-1258 | Uriyangkhadai to Đại Việt | Uriyangkhadai nach Đại Việt | 1257–1258 | 1257–1258 | Dali 100.16,25.69; Yunnan 102.7,25; Red River 104,22.5; Thăng Long 105.84,21.04
+M a 1258-1259 | Möngke | Möngke | 1258–1259 | 1258–1259 | Liupan Mountains 106.25,35.6; Hanzhong 107.02,33.07; Langzhong 105.97,31.56; Diaoyucheng 106.32,30.01
+Y a 1259 | Khubilai to the Yangtze | Kubilai an den Jangtse | 1259 | 1259 | Shangdu 116.18,42.36; Kaifeng 114.35,34.79; Ezhou 114.3,30.55
+
+= song1267 | 1267-1279 | 114,29,4 | Conquest of the Song 1267–79 | Eroberung der Song 1267–79
+Y a 1267-1273 | Siege of Xiangyang | Belagerung von Xiangyang | 1268–1273 | 1268–1273 | Kaifeng 114.35,34.79; Nanyang 112.53,33; Xiangyang 112.14,32.03
+Y a 1274-1276 | Bayan | Bayan | 1274–1276 | 1274–1276 | Xiangyang 112.14,32.03; Ezhou 114.3,30.55; Jiujiang 116,29.71; Jiankang 118.78,32.06; Changzhou 119.95,31.78; Hangzhou 120.17,30.25
+G r 1276-1279 | Flight of the Song court | Flucht des Hofs der Song | 1276–1279 | 1276–1279 | Hangzhou 120.17,30.25; Wenzhou 120.7,28; Fuzhou 119.3,26.08; Quanzhou 118.65,24.8; Gangzhou 110.6,20.9; Yamen 113.08,22.2
+Y a 1277-1279 | Zhang Hongfan | Zhang Hongfan | 1278–1279 | 1278–1279 | Yangzhou 119.43,32.4; Fuzhou 119.3,26.08; Chaozhou 116.63,23.66; Yamen 113.08,22.2
+
+= japan | 1274-1281 | 128.5,34,5.2 | Japan 1274 and 1281 | Japan 1274 und 1281
+Y s 1274 | First fleet | Erste Flotte | Oct–Nov 1274 | Okt.–Nov. 1274 | Happo 128.57,35.15; Tsushima 129.25,34.2; Iki 129.7,33.8; Hakata 130.38,33.62
+Y s 1281 | Eastern Route fleet | Flotte der Ostroute | 1281 | 1281 | Happo 128.57,35.15; Tsushima 129.25,34.2; Hakata 130.38,33.62; Iki 129.7,33.8; Takashima 129.75,33.42
+Y s 1281 | Southern fleet | Südliche Flotte | 1281 | 1281 | Ningbo 121.9,29.95; East China Sea 125.5,31.5; Hirado 129.5,33.35; Takashima 129.75,33.42
+
+= south | 1277-1293 | 108,14,3.6 | Burma, Vietnam, Java 1277–93 | Birma, Vietnam, Java 1277–93
+Y a 1277-1287 | Into Burma | Nach Birma | 1277–1287 | 1277–1287 | Dali 100.16,25.69; Yongchang 99.16,25.11; Tagaung 96,23.5; Pagan 94.86,21.17
+Y a 1284-1285 | Toghon to Thăng Long | Toghon nach Thăng Long | 1285 | 1285 | Yongzhou 108.37,22.82; Lạng Sơn 106.76,21.85; Thăng Long 105.84,21.04
+Y r 1288 | Retreat from Đại Việt | Rückzug aus Đại Việt | 1288 | 1288 | Thăng Long 105.84,21.04; Vạn Kiếp 106.4,21.15; Bạch Đằng 106.75,20.85
+Y s 1292-1293 | Fleet to Java | Flotte nach Java | 1292–1293 | 1292–1293 | Quanzhou 118.65,24.8; Paracels 112,17; Champa 109.8,13; Natuna 108,4.5; Karimata 108.8,-1.5; Tuban 112.06,-6.85; Kediri 112.02,-7.82
+
+= syria | 1281-1303 | 39,35,5 | Ilkhans in Syria 1281–1303 | Ilchane in Syrien 1281–1303
+I a 1281 | Möngke Temür | Möngke Temür | 1281 | 1281 | Kayseri 35.49,38.72; Aleppo 37.16,36.2; Homs 36.72,34.73
+I a 1299-1300 | Ghazan | Ghazan | 1299–1300 | 1299–1300 | Tabriz 46.29,38.08; Mosul 43.13,36.34; Aleppo 37.16,36.2; Homs 36.72,34.85; Damascus 36.31,33.51
+I a 1303 | Qutlugh-Shah | Kutlugh Schah | 1303 | 1303 | Mosul 43.13,36.34; Aleppo 37.16,36.2; Homs 36.72,34.73; Marj al-Suffar 36.27,33.25
+G a 1303 | Mamluks | Mamluken | 1303 | 1303 | Cairo 31.26,30.05; Gaza 34.46,31.5; Marj al-Suffar 36.27,33.25
+
+= polo | 1271-1295 | 76,30,2.2 | Marco Polo 1271–95 | Marco Polo 1271–95
+P s 1271 | By sea to Acre | Über See nach Akkon | 1271 | 1271 | Venice 12.34,45.44; Adriatic 17,42.3; Ionian Sea 19.6,38; Crete 24,34.3; Acre 35.07,32.92
+P a 1271-1275 | Outward by land | Hinreise über Land | 1271–1275 | 1271–1275 | Acre 35.07,32.92; Ayas 35.79,36.77; Erzincan 39.49,39.75; Tabriz 46.29,38.08; Yazd 54.37,31.9; Kerman 57.08,30.29; Hormuz 56.9,27.2; Kerman 57.08,30.29; Tabas 56.93,33.6; Balkh 66.9,36.76; Badakhshan 70.8,37.1; Kashgar 75.99,39.47; Khotan 79.92,37.11; Lop 88.2,39; Dunhuang 94.66,40.14; Ganzhou 100.45,38.93; Shangdu 116.18,42.36
+P s 1292-1293 | Return by sea | Rückreise über See | c. 1292–1293 | um 1292–1293 | Quanzhou 118.65,24.8; South China Sea 112,14; Champa 109.8,12.5; South China Sea 106,5; Singapore Strait 104.2,1.2; Strait of Malacca 100.5,3.3; Sumatra 97.2,5.6; Nicobar Islands 93.5,6.9; Ceylon 80.3,5.7; Quilon 76.5,8.85; Malabar 73.5,14; Gujarat 69,21; Makran 62,24.6; Hormuz 56.5,26.9
+P a 1293-1295 | Home by land and sea | Heimweg über Land und See | 1293–1295 | 1293–1295 | Hormuz 56.5,26.9; Kerman 57.08,30.29; Tabriz 46.29,38.08; Trebizond 39.72,41
+P s 1295 | Trebizond to Venice | Trapezunt nach Venedig | 1295 | 1295 | Trebizond 39.72,41; Black Sea 34,42.6; Constantinople 28.98,41; Aegean 25.5,38.6; Cape Malea 23.1,36.2; Negroponte 21,36.5; Adriatic 18.8,40.5; Venice 12.6,45.3
+
+= plague | 1338-1353 | 40,42,2.6 | Black Death 1338–53 | Schwarzer Tod 1338–53
+B a 1338-1346 | From the steppe to the Black Sea, presumed | Aus der Steppe zum Schwarzen Meer, vermutet | 1338–1346 | 1338–1346 | Issyk-Kul 74.9,42.85; Otrar 68.3,42.85; Urgench 59.15,42.33; Sarai 47.43,47.17; Tana 39.42,47.11
+B s 1346-1347 | Across the Black Sea | Über das Schwarze Meer | 1346–1347 | 1346–1347 | Tana 39.2,46.9; Kerch Strait 36.55,45.1; Caffa 35.5,44.95; Black Sea 32,43; Constantinople 28.98,41.05
+B s 1347 | To Alexandria | Nach Alexandria | autumn 1347 | Herbst 1347 | Constantinople 28.98,41; Aegean 25.6,38.5; Rhodes 27.9,35.7; Alexandria 29.9,31.25
+B s 1347 | To Sicily and Provence | Nach Sizilien und in die Provence | autumn 1347 | Herbst 1347 | Constantinople 28.98,41; Aegean 25.2,38; Cape Malea 23.1,36.2; Messina 15.57,38.18; Genoa 8.93,44.35; Marseille 5.35,43.27
+B a 1348 | Through Syria | Durch Syrien | 1348 | 1348 | Alexandria 29.9,31.2; Gaza 34.46,31.5; Damascus 36.31,33.51; Homs 36.72,34.73; Aleppo 37.16,36.2
+B a 1348 | Cairo and Mecca | Kairo und Mekka | 1348 | 1348 | Alexandria 29.9,31.2; Cairo 31.26,30.05; Aqaba 35,29.53; Medina 39.6,24.47; Mecca 39.83,21.42
+B a 1348-1349 | France and England | Frankreich und England | 1348–1349 | 1348–1349 | Marseille 5.35,43.3; Avignon 4.81,43.95; Paris 2.35,48.86; Calais 1.85,50.95; Melcombe Regis -2.45,50.61; London -0.1,51.51
+B s 1349 | To Bergen | Nach Bergen | 1349 | 1349 | London 0.6,51.45; North Sea 2.8,56; Bergen 5.3,60.39
+B a 1348-1353 | Central Europe and Rus’ | Mitteleuropa und Rus | 1348–1353 | 1348–1353 | Venice 12.34,45.44; Vienna 16.37,48.21; Prussia 19,53.5; Pskov 28.33,57.82; Novgorod 31.28,58.52; Moscow 37.62,55.75

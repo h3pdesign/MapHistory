@@ -8,8 +8,9 @@ Each file covers one war or period:
 
 A campaign starts with its id, first and last year and the longitude, latitude and zoom of its view.
 Each route below it gives side, kind, name and dates in English and German, and its places.
-Kinds: a advance, r retreat, s by sea, l by air, f front line. Years after the kind limit a route
+Kinds: a advance, r retreat, s by sea, l by air, j journey or trade, f front line. Years after the kind limit a route
 to a part of the campaign, as in "F a 1810-1811". Years before the common era are negative.
+A line "title | English | German" replaces the heading Campaigns above the buttons.
 Longitudes beyond 180 continue a route across the date line. Lines with # are comments.
 """
 import json
@@ -27,13 +28,16 @@ def years(text):
     return [first,last]
 
 for file in sorted((root/'data/campaigns').glob('*.txt')):
-    sides,campaigns = {},[]
+    sides,campaigns,title = {},[],[]
     for number,line in enumerate(file.read_text().splitlines(),1):
         if not line.strip() or line.startswith('#'):continue
         try:
             head,*rest = [part.strip() for part in line.split('|')]
             assert all([head,*rest])
-            if head.startswith('side '):
+            if head=='title':
+                title = rest
+                assert len(title)==2
+            elif head.startswith('side '):
                 colour,*name = rest
                 assert re.fullmatch('#[0-9a-f]{6}',colour) and len(name)==2
                 sides[head[5:]] = [colour,*name]
@@ -47,7 +51,7 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 *text,places = rest
                 campaign = campaigns[-1]
                 span = years(limit[0]) if limit else campaign['years']
-                assert side in sides and kind in 'arslf' and len(text)==4 and campaign['years'][0]<=span[0]<=span[1]<=campaign['years'][1]
+                assert side in sides and kind in 'arsljf' and len(text)==4 and campaign['years'][0]<=span[0]<=span[1]<=campaign['years'][1]
                 points,last = [],(0,0)
                 for place in places.split(';'):
                     x,y = map(float,place.split()[-1].split(','))
@@ -59,6 +63,6 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 campaign['routes'].append([side,kind,span,*text,points])
         except (AssertionError,ValueError,AttributeError,IndexError) as error:
             raise SystemExit(f'{file.name}:{number}: {error or "wrong format"}\n{line}')
-    text = json.dumps(dict(sides=sides,campaigns=campaigns),ensure_ascii=False,separators=(',',':'))+'\n'
+    text = json.dumps(dict(sides=sides,campaigns=campaigns,**(dict(title=title) if title else {})),ensure_ascii=False,separators=(',',':'))+'\n'
     (out/(file.stem+'.json')).write_text(text)
     print(file.stem,len(campaigns),'campaigns,',sum(len(c['routes']) for c in campaigns),'routes,',len(text)//1024+1,'KB')

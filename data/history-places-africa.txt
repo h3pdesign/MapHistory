@@ -1,0 +1,58 @@
+AfKurru 31.771 18.409 El-Kurru
+AfJebelBarkal 31.828 18.537 Jebel Barkal~Dschebel Barkal
+AfNuri 31.917 18.567 Nuri
+AfEltekeh 34.77 31.88 Eltekeh~Elteke
+AfMaharraqa 32.69 23.06 Hierasykaminos, Lower Nubia~Hierasykaminos, Unternubien
+AfNaqa 33.275 16.269 Naqa
+AfDjenneDjenno -4.540 13.890 Djenné-Djenno
+AfDjenne -4.555 13.906 Djenné
+AfYeha 39.017 14.283 Yeha
+AfGarama 13.067 26.533 Garama
+AfAksum 38.717 14.128 Aksum
+AfAdulis 39.661 15.264 Adulis
+AfZafarYemen 44.403 14.214 Zafar, Yemen~Zafar, Jemen
+AfOldDongola 30.744 18.223 Old Dongola~Alt-Dongola
+AfDebreDamo 39.290 14.374 Debre Damo
+AfAoudaghost -10.410 17.424 Aoudaghost
+AfKoumbiSaleh -7.971 15.756 Koumbi Saleh
+AfSijilmasa -4.280 31.280 Sijilmasa~Sidschilmasa
+AfKukiya 0.770 15.350 Kukiya
+AfKilwa 39.517 -8.982 Kilwa Kisiwani
+AfNjimi 15.300 14.100 Njimi, site unknown~Njimi, Lage unbekannt
+AfIgboUkwu 7.017 6.017 Igbo-Ukwu
+AfMapungubwe 29.388 -22.212 Mapungubwe
+AfGreatZimbabwe 30.933 -20.270 Great Zimbabwe~Groß-Simbabwe
+AfTimbuktu -3.007 16.773 Timbuktu
+AfGao -0.045 16.272 Gao
+AfOuadane -11.620 20.932 Ouadane
+AfOualata -7.024 17.298 Oualata
+AfLalibela 39.046 12.036 Lalibela
+AfKirina -8.000 12.300 Kirina, approximate~Kirina, ungefähr
+AfNiani -8.380 11.380 Niani, site debated~Niani, Lage umstritten
+AfBeninCity 5.614 6.318 Benin City~Benin-Stadt
+AfIfe 4.560 7.482 Ife
+AfAmharaLand 39.300 11.100 Amhara
+AfNgazargamu 12.228 13.047 Ngazargamu
+AfMbanzaKongo 14.250 -6.267 Mbanza Kongo
+AfDebreBerhan 39.533 9.679 Debre Berhan
+AfZvongombe 31.212 -16.707 Zvongombe
+AfKhami 28.423 -20.143 Khami
+AfIngombeIlede 28.733 -16.550 Ingombe Ilede
+AfKano 8.517 12.000 Kano
+AfElmina -1.350 5.083 Elmina
+AfCongoMouth 12.350 -6.070 Mouth of the Congo~Kongomündung
+AfCapeOfGoodHope 18.474 -34.357 Cape of Good Hope~Kap der Guten Hoffnung
+AfMalindi 40.117 -3.219 Malindi
+AfSofala 34.717 -20.150 Sofala
+AfMozambiqueIsland 40.733 -15.037 Island of Mozambique~Insel Mosambik
+AfHarar 42.128 9.311 Harar
+AfDebreLibanos 38.847 9.712 Debre Libanos
+AfWaynaDaga 37.700 12.200 Wayna Daga, approximate~Wayna Daga, ungefähr
+AfTondibi -0.230 16.650 Tondibi
+AfMombasa 39.667 -4.050 Mombasa
+AfGondar 37.467 12.600 Gondar
+AfMbwila 14.650 -7.433 Mbwila
+AfDanangombe 29.320 -19.950 Danangombe
+AfKumasi -1.625 6.700 Kumasi
+AfSegou -6.260 13.430 Ségou
+AfAdwa 38.900 14.167 Adwa~Adua
