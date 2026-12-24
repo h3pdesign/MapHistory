@@ -120,13 +120,13 @@ r|2|886|||Coleman Street||road:Coleman Street
 r|2|886|||Old Broad Street||road:Old Broad Street
 r|2|886|||Carter Lane||road:Carter Lane
 r|2|886|||Bow Lane||road:Bow Lane
-r|2|886|||Watling Street||road:Watling Street
+r|2|886|||Watling Street||road:Watling Street@-0.0944,51.5130,200
 r|2|886|||Fetter Lane||road:Fetter Lane
 r|2|886|||Fish Street Hill||road:Fish Street Hill
 r|2|886|||Pudding Lane||road:Pudding Lane
 r|2|886|||Houndsditch||road:Houndsditch
 r|2|886|||Whitechapel High Street||road:Whitechapel High Street
-r|2|886|||Long Lane||road:Long Lane
+r|2|886|||Long Lane||road:Long Lane@-0.0992,51.5195,200
 r|2|886|||Bankside||road:Bankside
 r|1|1610|||Long Acre||road:Long Acre
 r|1|1610|||Drury Lane||road:Drury Lane
@@ -142,27 +142,27 @@ r|1|1845|||Commercial Street||road:Commercial Street
 r|2|1680|||Old Bond Street||road:Old Bond Street
 r|2|1700|||New Bond Street||road:New Bond Street
 r|2|1680|||Berwick Street||road:Berwick Street
-r|2|1680|||Dean Street||road:Dean Street
+r|2|1680|||Dean Street||road:Dean Street@-0.1329,51.5141,300
 r|2|1680|||Wardour Street||road:Wardour Street
 r|2|1680|||Gerrard Street||road:Gerrard Street
 r|2|1680|||Great Russell Street||road:Great Russell Street
 r|2|1680|||Great Ormond Street||road:Great Ormond Street
 r|2|1720|||Harley Street||road:Harley Street
 r|2|1720|||Wigmore Street||road:Wigmore Street
-r|2|1720|||Brook Street||road:Brook Street
+r|2|1720|||Brook Street||road:Brook Street@-0.1471,51.5129,300
 r|2|1720|||Mount Street||road:Mount Street
-r|2|1680|||Park Lane||road:Park Lane
-r|2|1680|||Bow Street||road:Bow Street
+r|2|1680|||Park Lane||road:Park Lane@-0.1546,51.5083,700
+r|2|1680|||Bow Street||road:Bow Street@-0.1222,51.5132,150
 r|2|1680|||Saint James's Street||road:St. James's Street
 r|2|1680|||Jermyn Street||road:Jermyn Street
 r|1|1757|||New Road (Euston Road)||road:Euston Road
 r|1|1757|||Marylebone Road||road:Marylebone Road
 r|1|1757|||Pentonville Road||road:Pentonville Road
 r|1|1757|||City Road||road:City Road
-r|1|1819|||Regent Street||road:Regent Street
+r|1|1819|||Regent Street||road:Regent Street@-0.1397,51.5139,650
 r|1|1803|||Commercial Road||road:Commercial Road
 r|1|1769|||Blackfriars Road||road:Blackfriars Road
-r|1|1817|||Waterloo Road||road:Waterloo Road
+r|1|1817|||Waterloo Road||road:Waterloo Road@-0.1091,51.5016,500
 r|1|1755|||Baker Street||road:Baker Street
 r|1|1780|||Gower Street||road:Gower Street
 r|1|886|||Edgware Road||road:Edgware Road
@@ -177,7 +177,7 @@ r|1|886|||Kingsland Road||road:Kingsland Road
 r|1|1800|||Hackney Road||road:Hackney Road
 r|1|886|||Tottenham Court Road||road:Tottenham Court Road
 r|1|1847|||New Oxford Street||road:New Oxford Street
-r|1|1851|||Victoria Street||road:Victoria Street
+r|1|1851|||Victoria Street||road:Victoria Street@-0.1373,51.4979,650
 r|1|1856|||Farringdon Road||road:Farringdon Road
 r|1|1878|||Clerkenwell Road||road:Clerkenwell Road
 r|1|1871|||Queen Victoria Street||road:Queen Victoria Street
@@ -187,7 +187,7 @@ r|1|1887|||Charing Cross Road||road:Charing Cross Road
 r|1|1876|||Northumberland Avenue||road:Northumberland Avenue
 r|1|1869|||Holborn Viaduct||road:Holborn Viaduct
 r|1|1876|||Great Eastern Street||road:Great Eastern Street
-r|1|1855|||Cromwell Road||road:Cromwell Road
+r|1|1855|||Cromwell Road||road:Cromwell Road@-0.1870,51.4943,1000
 r|1|1855|||Exhibition Road||road:Exhibition Road
 r|1|1864|||Southwark Street||road:Southwark Street
 r|1|1905|||Kingsway||road:Kingsway

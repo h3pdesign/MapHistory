@@ -64,7 +64,7 @@ r|1|1663|||Leidsestraat||road:Leidsestraat
 r|1|1663|||Utrechtsestraat||road:Utrechtsestraat
 r|2|1613|||Rozengracht||road:Rozengracht
 r|2|1663|||Vijzelstraat||road:Vijzelstraat
-r|2|1895|||Raadhuisstraat||road:Raadhuisstraat
+r|2|1895|||Raadhuisstraat||road:Raadhuisstraat@4.8876,52.3736,300
 r|2|1880|||Overtoom||road:Overtoom
 w|1|1488|||St. Anthony's Gate, later weigh house (De Waag)|Sint-Antoniespoort, später Waage (De Waag)|at:4.9004,52.3727,200
 v|1|1943|1955|~|Jewish quarter, emptied and ruined in the war|Jüdisches Viertel, im Krieg entvölkert und verfallen|poly:4.9010,52.3705 4.9045,52.3718 4.9080,52.3705 4.9040,52.3680 4.9010,52.3690

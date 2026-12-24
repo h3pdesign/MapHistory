@@ -36,7 +36,7 @@ j|2|1830|||Südvorstadt||l:13.7300,51.0370
 j|2|1830|||Johannstadt||l:13.7680,51.0530
 j|2|1700|||Pirna suburb|Pirnaische Vorstadt|l:13.7510,51.0500
 r|0|1206|||Schloßstraße||road:Schloßstraße
-r|0|1685|||Hauptstraße||road:Hauptstraße
+r|0|1685|||Hauptstraße||road:Hauptstraße@13.7435,51.0601,350
 r|1|1685|||Königstraße||road:Königstraße
 r|1|1850|||Prager Straße||road:Prager Straße
 r|1|1206|||Seestraße||road:Seestraße

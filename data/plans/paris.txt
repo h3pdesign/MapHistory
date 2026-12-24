@@ -79,7 +79,7 @@ r|1|1680|||Rue du Faubourg Saint-Denis||road:Rue du Faubourg Saint-Denis
 r|1|1680|||Rue du Faubourg Saint-Martin||road:Rue du Faubourg Saint-Martin
 r|1|1680|||Rue du Faubourg Saint-Antoine||road:Rue du Faubourg Saint-Antoine
 r|1|1680|||Rue du Faubourg Saint-Jacques||road:Rue du Faubourg Saint-Jacques
-r|1|1680|||Rue du Bac||road:Rue du Bac
+r|1|1680|||Rue du Bac||road:Rue du Bac@2.3264,48.8549,650
 r|1|1680|||Rue de Vaugirard||road:Rue de Vaugirard
 r|1|1680|||Rue de Sèvres||road:Rue de Sèvres
 r|1|1680|||Rue de Grenelle||road:Rue de Grenelle
@@ -87,7 +87,7 @@ r|1|1680|||Rue Saint-Dominique||road:Rue Saint-Dominique
 r|1|1680|||Rue de l'Université||road:Rue de l'Université
 r|1|1680|||Rue de Varenne||road:Rue de Varenne
 r|1|1680|||Rue de Charonne||road:Rue de Charonne
-r|1|1680|||Rue de Charenton||road:Rue de Charenton
+r|1|1680|||Rue de Charenton||road:Rue de Charenton@2.3840,48.8425,1650
 r|1|1680|||Rue du Faubourg Montmartre||road:Rue du Faubourg Montmartre
 r|1|1680|||Rue du Faubourg Poissonnière||road:Rue du Faubourg Poissonnière
 r|1|1680|||Rue de Richelieu||road:Rue de Richelieu
@@ -98,7 +98,7 @@ r|1|1680|||Boulevard des Italiens||road:Boulevard des Italiens
 r|1|1680|||Boulevard Montmartre||road:Boulevard Montmartre
 r|1|1680|||Boulevard Poissonnière||road:Boulevard Poissonnière
 r|1|1680|||Boulevard de Bonne Nouvelle||road:Boulevard de Bonne Nouvelle
-r|1|1680|||Boulevard Saint-Denis||road:Boulevard Saint-Denis
+r|1|1680|||Boulevard Saint-Denis||road:Boulevard Saint-Denis@2.3542,48.8693,200
 r|1|1680|||Boulevard Saint-Martin||road:Boulevard Saint-Martin
 r|1|1680|||Boulevard du Temple||road:Boulevard du Temple
 r|1|1680|||Boulevard Beaumarchais||road:Boulevard Beaumarchais
@@ -106,7 +106,7 @@ r|1|1680|||Boulevard des Filles du Calvaire||road:Boulevard des Filles du Calvai
 r|1|1760|||Boulevard du Montparnasse||road:Boulevard du Montparnasse
 r|1|1760|||Boulevard des Invalides||road:Boulevard des Invalides
 r|0|1724|||Avenue des Champs-Élysées||road:Avenue des Champs-Élysées
-r|2|1810|||Rue de la Paix||road:Rue de la Paix
+r|2|1810|||Rue de la Paix||road:Rue de la Paix@2.3312,48.8693,200
 r|2|1810|||Rue de Castiglione||road:Rue de Castiglione
 r|2|1822|||Rue La Fayette||road:Rue La Fayette
 r|2|1810|||Rue Soufflot||road:Rue Soufflot
@@ -118,12 +118,12 @@ r|1|1859|||Boulevard de Strasbourg||road:Boulevard de Strasbourg
 r|1|1859|||Boulevard de Magenta||road:Boulevard de Magenta
 r|1|1859|||Boulevard Haussmann||road:Boulevard Haussmann
 r|1|1859|||Boulevard Malesherbes||road:Boulevard Malesherbes
-r|1|1859|||Boulevard Voltaire||road:Boulevard Voltaire
-r|1|1859|||Avenue Foch||road:Avenue Foch
+r|1|1859|||Boulevard Voltaire||road:Boulevard Voltaire@2.3802,48.8578,1550
+r|1|1859|||Avenue Foch||road:Avenue Foch@2.2849,48.8726,750
 r|1|1859|||Avenue Kléber||road:Avenue Kléber
 r|1|1859|||Avenue de Friedland||road:Avenue de Friedland
 r|1|1859|||Avenue Hoche||road:Avenue Hoche
-r|1|1859|||Rue Monge||road:Rue Monge
+r|1|1859|||Rue Monge||road:Rue Monge@2.3508,48.8443,700
 r|1|1859|||Rue de Turbigo||road:Rue de Turbigo
 r|1|1859|||Boulevard Arago||road:Boulevard Arago
 r|1|1859|||Rue Gay-Lussac||road:Rue Gay-Lussac
@@ -136,10 +136,10 @@ r|1|1859|||Avenue Bosquet||road:Avenue Bosquet
 r|1|1859|||Boulevard Barbès||road:Boulevard Barbès
 r|1|1878|||Boulevard Saint-Germain||road:Boulevard Saint-Germain
 r|1|1878|||Avenue de l'Opéra||road:Avenue de l'Opéra
-r|1|1892|||Avenue de la République||road:Avenue de la République
+r|1|1892|||Avenue de la République||road:Avenue de la République@2.3762,48.8649,900
 r|1|1897|||Rue Réaumur||road:Rue Réaumur
 r|1|1878|||Rue du Louvre||road:Rue du Louvre
-r|1|1878|||Rue Étienne Marcel||road:Rue Étienne Marcel
+r|1|1878|||Rue Étienne Marcel||road:Rue Étienne Marcel@2.3462,48.8645,450
 r|1|1913|||Boulevard Raspail||road:Boulevard Raspail
 r|1|1863|||Boulevard de Clichy||road:Boulevard de Clichy
 r|1|1863|||Boulevard de Rochechouart||road:Boulevard de Rochechouart
