@@ -1,4 +1,4 @@
-import {begin,course,free,tappable,read,shape,strength,vectors,town,write} from './vectorMap.js'
+import {begin,course,free,tappable,read,shape,slim,strength,vectors,town,write} from './vectorMap.js'
 import {expeditions,journey,loadExpedition} from './catalogue.js'
 import {pieces,yearsOf} from './periodMap.js'
 import {trail,writeAlong} from './routeLabels.js'
@@ -110,7 +110,7 @@ export function polarMap(which){
         if(years[1]>=1900)for(const item of map.track)if(seen(item))line(item)
         ctx.stroke()
         if(!view.noRoutes)journeys()
-        const shown=view.noRoutes?[]:visible(years),many=shown.length>8
+        const shown=view.noRoutes?[]:visible(years),many=shown.length>8,less=slim(size,many?1.5:2)
         ctx.globalAlpha=solid*(many?.8:1)
         for(const row of shown){
           const modes=new Map()
@@ -123,8 +123,8 @@ export function polarMap(which){
           for(const [mode,items] of modes){
             ctx.beginPath()
             for(const item of items)line(item)
-            ctx.setLineDash([]);ctx.strokeStyle=many?'#fbf8ef80':ink.halo;ctx.lineWidth=many?2.6:4;ctx.stroke()
-            ctx.setLineDash(dashes[mode]||[]);ctx.strokeStyle=colour(row);ctx.lineWidth=many?1.5:2;ctx.stroke()
+            ctx.setLineDash([]);ctx.strokeStyle=many?'#fbf8ef80':ink.halo;ctx.lineWidth=(many?2.6:4)*less;ctx.stroke()
+            ctx.setLineDash((dashes[mode]||[]).map(d=>d*less));ctx.strokeStyle=colour(row);ctx.lineWidth=(many?1.5:2)*less;ctx.stroke()
           }
         }
       }

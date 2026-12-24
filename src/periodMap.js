@@ -3,7 +3,7 @@ import {campaignMap,overlaps} from './campaignMap.js'
 import {expeditions,journey,loadExpedition} from './catalogue.js'
 import {pieces} from './voyage.js'
 import {trail,writeAlong} from './routeLabels.js'
-import {begin,course,free,tappable,strength,write} from './vectorMap.js'
+import {begin,course,free,slim,tappable,strength,write} from './vectorMap.js'
 
 export {pieces}
 
@@ -132,7 +132,7 @@ export function periodMap(draw,{maps,prepare,release}){
     voyages(ctx,view)
   }
   function voyages(ctx,view){
-    const {seen,line}=begin(ctx,view),modes=new Map()
+    const {size,seen,line}=begin(ctx,view),modes=new Map(),less=slim(size,1.5)
     for(const row of trips){
       const near=(journeys.get(row.id)||[]).filter(seen)
       if(near.length)tappable(view,row.about,{lines:near})
@@ -147,8 +147,8 @@ export function periodMap(draw,{maps,prepare,release}){
     for(const [mode,items] of modes){
       ctx.beginPath()
       for(const item of items)line(item)
-      ctx.setLineDash([]);ctx.strokeStyle=ink.halo;ctx.lineWidth=3;ctx.stroke()
-      ctx.setLineDash(dashes[mode]||[]);ctx.strokeStyle=ink.route;ctx.lineWidth=1.5;ctx.stroke()
+      ctx.setLineDash([]);ctx.strokeStyle=ink.halo;ctx.lineWidth=3*less;ctx.stroke()
+      ctx.setLineDash((dashes[mode]||[]).map(d=>d*less));ctx.strokeStyle=ink.route;ctx.lineWidth=1.5*less;ctx.stroke()
     }
     ctx.restore()
   }

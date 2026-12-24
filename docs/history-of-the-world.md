@@ -29,7 +29,7 @@ The History globe zooms in to about a metre per pixel across the Roman, Greek an
 **3D** beside the zoom buttons, **Rome · 3D** under *City plans*, the card of Rome and the link `#rome-3d` open ancient Rome as a city in space: hills and Tiber, streets, walls, aqueducts on their arches, and about 150 monuments. Drag to move, use two fingers or the right button to turn and tilt, pinch or scroll to zoom. Buttons lead to the Forum, the Colosseum and other places. The slider goes from 753 BCE to 640 CE, and the city changes with the plan. A click on a building or a name tells its years, how certain its place is, and its height.
 
 - **From the plan:** outlines, names and years of the monuments.
-- **Simplified:** their volumes. A height with a source names it on the card. All others are estimates from similar buildings, and the card says so.
+- **Simplified:** their volumes. One that was rebuilt often has its later form from its first year on; a few, such as the Pantheon, have both. A height with a source names it on the card. All others are estimates from similar buildings, and the card says so.
 - **Invented:** ordinary houses, trees and fields. They show only how densely the city was built. The number of houses that vanish after 410 is a guess, and so is the open northern Campus Martius until 50 CE, for which the plan has no line.
 - **Ground:** Copernicus GLO-30 without the buildings of today, lowered in the valleys towards the ancient level. Only the Forum Boarium has a published ancient height here (about 9 m, [Brock, Motta and Terrenato 2021](https://doi.org/10.1017/S0075435821000344)). Elsewhere it can be several metres off. Heights are not exaggerated.
 
@@ -53,6 +53,14 @@ More cities of Europe, from their beginnings to today:
 - **Edinburgh** (from 1130, usual year 1830): the Old Town and Canongate, the Flodden and Telfer walls, the Nor' Loch, Leith and the New Town from 1767.
 - **Dublin** (from 841, usual year 1800): the Viking town at the black pool, the walled medieval town, the Georgian city and the Easter Rising. The Liffey has its shore of today; it was wider before the quays were built.
 - **Brussels** (from 1000, usual year 1700): the island in the Senne, both rings of walls, the bombardment of 1695 and the Senne until it was covered in 1870. The course of the Senne and the bastions are simplified.
+- **Antwerp** (from 980, usual year 1560): the castle on the Scheldt, three medieval walls, the Spanish walls with the citadel, the fury of 1576 and the docks from 1811. The quay was moved inland in 1885; the plan has the shore of today for all years.
+- **Bruges** (from 850, usual year 1400): the count's castle, the first wall along the inner canals, the second of 1297 with its moat, markets and gates.
+- **Munich** (from 1158, usual year 1850): the market of Henry the Lion, the wall of 1337, the ramparts of 1645 and the royal suburbs.
+- **Nuremberg** (from 1050, usual year 1500): the castle, the two old towns on the Pegnitz, both rings of walls and the destruction of 1945.
+- **Frankfurt** (from 794, usual year 1750): the royal palace, the Staufen wall, the New Town and Sachsenhausen, the ramparts, the Judengasse and the destruction of 1944.
+- **Lübeck** (from 1143, usual year 1400): the merchants' town on its island, the churches, wall and ramparts. The canal east of the town was dug in 1900 in the bed of the Wakenitz; the plan shows it for all years.
+- **Dresden** (from 1206, usual year 1750): Altstadt and Altendresden, the fortress, the baroque New Town, and the bombardments of 1760 and 1945.
+- **Königsberg, now Kaliningrad** (from 1255, usual year 1800): castle, the three towns, bridges and ramparts. The old centre is gone, so its main streets are drawn by hand and pale.
 
 In these plans most dates of buildings come from Wikidata, checked by reading, and the outlines from OpenStreetMap. A building shows its outline of today from its first year on; before 1100, and for palaces and castles before 1500, it is drawn paler. Streets are those of today that lie in the built-up ground of the time. Its edge, the lines of vanished walls and the shape of bastions are drawn by hand and can be some 50 metres off, and the number of bastions is simplified. Buildings without a known year are left out.
 

@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vector,vectors,town,write,veil} from './vectorMap.js'
+import {begin,free,tappable,read,shape,slim,strength,vector,vectors,town,write,veil} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
@@ -95,14 +95,14 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
     finish()
     // Roads and named routes lie above the land and need no fading.
     view.roads?.(screen)
-    const ways=view.noRoutes?[]:map.routes.filter(r=>seen(r.line)),width=Math.min(2.8,.6+near*.4),above=begin(screen,view)
+    const ways=view.noRoutes||view.noRoads?[]:map.routes.filter(r=>seen(r.line)),width=Math.min(2.8,.6+near*.4),less=slim(size,width+1),above=begin(screen,view)
     if(!ways.length)return
     screen.save()
     screen.lineJoin=screen.lineCap='round'
     screen.beginPath()
     for(const r of ways){tappable(view,r.about,{lines:[r.line]});above.line(r.line,true)}
-    screen.globalAlpha=solid*.7;screen.strokeStyle=ink.halo;screen.lineWidth=width+3;screen.stroke()
-    screen.globalAlpha=solid*.95;screen.strokeStyle=ink.route;screen.lineWidth=width+1;screen.stroke()
+    screen.globalAlpha=solid*.7;screen.strokeStyle=ink.halo;screen.lineWidth=(width+3)*less;screen.stroke()
+    screen.globalAlpha=solid*.95;screen.strokeStyle=ink.route;screen.lineWidth=(width+1)*less;screen.stroke()
     screen.restore()
   }
   function spacing(ctx,px){if('letterSpacing' in ctx)ctx.letterSpacing=px+'px'}
@@ -196,7 +196,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
       ctx.fill();ctx.strokeStyle=p.rank===0||colour?ink.halo:ink.text;ctx.lineWidth=1.3;ctx.stroke()
       marks.push([p,x,y,r,mark])
     }
-    if(size>13&&!view.noRoutes)routeNames(ctx,place,view,taken,size)
+    if(size>13&&!view.noRoutes&&!view.noRoads)routeNames(ctx,place,view,taken,size)
     ctx.textAlign='left'
     let named=0
     for(const [p,x,y,r,mark] of marks){

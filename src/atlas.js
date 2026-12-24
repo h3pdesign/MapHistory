@@ -18,7 +18,7 @@ import {aqueducts} from './aqueducts.js'
 import {roads} from './roads.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
 import {trail,writeAlong} from './routeLabels.js'
-import {begin,centreFor,course,graticule,pointAt,screenPoint,tappable,upright} from './vectorMap.js'
+import {begin,centreFor,course,graticule,pointAt,screenPoint,slim,tappable,upright} from './vectorMap.js'
 import {turningPicture} from './turning.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
@@ -562,11 +562,12 @@ export function createAtlas(){
     if(layer?.credit&&get('credit').textContent!==layer.credit())get('credit').textContent=layer.credit()
     const key=get('routeKey')
     key.hidden=historical?!comparison||view.noRoutes:!lines.length
-    function route(geometry,ink,width){
+    function route(geometry,ink,wide){
+      const less=slim(scale*Math.PI/180,wide),width=wide*less
       const dash={land:[11,6],polar:[11,6],port:[1,4],river:[6,3,1,3],air:[2,6]}
       function finish(mode){
-        ctx.setLineDash(dash[mode]||[])
-        ctx.lineWidth=width+1.7;ctx.strokeStyle='#ffffe9ce';ctx.stroke()
+        ctx.setLineDash((dash[mode]||[]).map(d=>d*less))
+        ctx.lineWidth=width+1.7*less;ctx.strokeStyle='#ffffe9ce';ctx.stroke()
         ctx.lineWidth=width;ctx.strokeStyle=ink;ctx.stroke()
       }
       // The way of a journey in progress changes with every frame, so it is not worth keeping its pieces.
