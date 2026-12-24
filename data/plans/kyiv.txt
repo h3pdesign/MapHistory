@@ -1,0 +1,211 @@
+# Kyiv from the hills of the first princes to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|880|1037|~|-||poly:30.5135,50.4590 30.5170,50.4597 30.5195,50.4582 30.5182,50.4562 30.5150,50.4560 30.5128,50.4575
+g|9|1037|1240|~|-||poly:30.5065,50.4552 30.5080,50.4535 30.5110,50.4505 30.5134,50.4488 30.5175,50.4492 30.5225,50.4507 30.5240,50.4540 30.5235,50.4565 30.5195,50.4582 30.5170,50.4597 30.5135,50.4590 30.5110,50.4570
+g|9|1240|1830|~|-||poly:30.5110,50.4510 30.5134,50.4488 30.5185,50.4495 30.5225,50.4525 30.5235,50.4565 30.5195,50.4582 30.5170,50.4597 30.5135,50.4590 30.5118,50.4550
+g|9|950|1870|~|-||poly:30.5120,50.4622 30.5110,50.4660 30.5150,50.4702 30.5205,50.4697 30.5250,50.4680 30.5258,50.4635 30.5240,50.4602 30.5190,50.4610 30.5150,50.4615
+g|9|1051|1950|~|-||poly:30.5540,50.4362 30.5580,50.4360 30.5600,50.4320 30.5570,50.4312 30.5545,50.4330
+g|9|1700|1870|~|-||poly:30.5440,50.4440 30.5500,50.4440 30.5560,50.4400 30.5590,50.4370 30.5560,50.4300 30.5490,50.4310 30.5450,50.4370
+g|9|1830|1950|~|-||poly:30.5000,50.4640 30.4950,50.4560 30.4890,50.4470 30.4900,50.4390 30.5000,50.4330 30.5150,50.4320 30.5300,50.4350 30.5450,50.4310 30.5580,50.4280 30.5620,50.4320 30.5590,50.4375 30.5490,50.4430 30.5400,50.4490 30.5300,50.4555 30.5245,50.4605 30.5190,50.4612 30.5110,50.4620
+g|9|1870|1950|~|-||poly:30.5100,50.4620 30.5080,50.4680 30.5150,50.4760 30.5230,50.4760 30.5245,50.4690 30.5258,50.4635 30.5240,50.4602
+g|9|1950|||-||built:kyiv_today,30
+h|0|||~|-||waters:45000
+r|3|1037||~|-||net:30.5065,50.4552 30.5080,50.4535 30.5110,50.4505 30.5134,50.4488 30.5175,50.4492 30.5225,50.4507 30.5240,50.4540 30.5235,50.4565 30.5195,50.4582 30.5170,50.4597 30.5135,50.4590 30.5110,50.4570
+r|3|1000||~|-||net:30.5120,50.4622 30.5110,50.4660 30.5150,50.4702 30.5205,50.4697 30.5250,50.4680 30.5258,50.4635 30.5240,50.4602 30.5190,50.4610 30.5150,50.4615 - poly:30.5065,50.4552 30.5080,50.4535 30.5110,50.4505 30.5134,50.4488 30.5175,50.4492 30.5225,50.4507 30.5240,50.4540 30.5235,50.4565 30.5195,50.4582 30.5170,50.4597 30.5135,50.4590 30.5110,50.4570 - poly:30.5110,50.4510 30.5134,50.4488 30.5185,50.4495 30.5225,50.4525 30.5235,50.4565 30.5195,50.4582 30.5170,50.4597 30.5135,50.4590 30.5118,50.4550
+r|3|1750||~|-||net:30.5440,50.4440 30.5500,50.4440 30.5560,50.4400 30.5590,50.4370 30.5560,50.4300 30.5490,50.4310 30.5450,50.4370 - poly:30.5065,50.4552 30.5080,50.4535 30.5110,50.4505 30.5134,50.4488 30.5175,50.4492 30.5225,50.4507 30.5240,50.4540 30.5235,50.4565 30.5195,50.4582 30.5170,50.4597 30.5135,50.4590 30.5110,50.4570 - poly:30.5110,50.4510 30.5134,50.4488 30.5185,50.4495 30.5225,50.4525 30.5235,50.4565 30.5195,50.4582 30.5170,50.4597 30.5135,50.4590 30.5118,50.4550 - poly:30.5120,50.4622 30.5110,50.4660 30.5150,50.4702 30.5205,50.4697 30.5250,50.4680 30.5258,50.4635 30.5240,50.4602 30.5190,50.4610 30.5150,50.4615
+r|3|1850||~|-||net:30.5000,50.4640 30.4950,50.4560 30.4890,50.4470 30.4900,50.4390 30.5000,50.4330 30.5150,50.4320 30.5300,50.4350 30.5450,50.4310 30.5580,50.4280 30.5620,50.4320 30.5590,50.4375 30.5490,50.4430 30.5400,50.4490 30.5300,50.4555 30.5245,50.4605 30.5190,50.4612 30.5110,50.4620 - poly:30.5065,50.4552 30.5080,50.4535 30.5110,50.4505 30.5134,50.4488 30.5175,50.4492 30.5225,50.4507 30.5240,50.4540 30.5235,50.4565 30.5195,50.4582 30.5170,50.4597 30.5135,50.4590 30.5110,50.4570 - poly:30.5110,50.4510 30.5134,50.4488 30.5185,50.4495 30.5225,50.4525 30.5235,50.4565 30.5195,50.4582 30.5170,50.4597 30.5135,50.4590 30.5118,50.4550 - poly:30.5120,50.4622 30.5110,50.4660 30.5150,50.4702 30.5205,50.4697 30.5250,50.4680 30.5258,50.4635 30.5240,50.4602 30.5190,50.4610 30.5150,50.4615 - poly:30.5440,50.4440 30.5500,50.4440 30.5560,50.4400 30.5590,50.4370 30.5560,50.4300 30.5490,50.4310 30.5450,50.4370
+r|3|1880||~|-||net:30.5100,50.4620 30.5080,50.4680 30.5150,50.4760 30.5230,50.4760 30.5245,50.4690 30.5258,50.4635 30.5240,50.4602 - poly:30.5065,50.4552 30.5080,50.4535 30.5110,50.4505 30.5134,50.4488 30.5175,50.4492 30.5225,50.4507 30.5240,50.4540 30.5235,50.4565 30.5195,50.4582 30.5170,50.4597 30.5135,50.4590 30.5110,50.4570 - poly:30.5110,50.4510 30.5134,50.4488 30.5185,50.4495 30.5225,50.4525 30.5235,50.4565 30.5195,50.4582 30.5170,50.4597 30.5135,50.4590 30.5118,50.4550 - poly:30.5120,50.4622 30.5110,50.4660 30.5150,50.4702 30.5205,50.4697 30.5250,50.4680 30.5258,50.4635 30.5240,50.4602 30.5190,50.4610 30.5150,50.4615 - poly:30.5440,50.4440 30.5500,50.4440 30.5560,50.4400 30.5590,50.4370 30.5560,50.4300 30.5490,50.4310 30.5450,50.4370 - poly:30.5000,50.4640 30.4950,50.4560 30.4890,50.4470 30.4900,50.4390 30.5000,50.4330 30.5150,50.4320 30.5300,50.4350 30.5450,50.4310 30.5580,50.4280 30.5620,50.4320 30.5590,50.4375 30.5490,50.4430 30.5400,50.4490 30.5300,50.4555 30.5245,50.4605 30.5190,50.4612 30.5110,50.4620
+r|2|1870|||-||net:main
+e|3|1869|||-||net:rail
+h|0||||Dnieper|Dnepr|l:30.5330,50.4640
+w|0|989|1240|~|Rampart of Volodymyr|Wall des Wolodymyr|line:30.5135,50.4590 30.5170,50.4597 30.5195,50.4582 30.5182,50.4562 30.5150,50.4560 30.5128,50.4575 30.5135,50.4590
+w|0|1037|1240|~|Rampart of Yaroslav|Wall des Jaroslaw|line:30.5065,50.4552 30.5080,50.4535 30.5110,50.4505 30.5134,50.4488 30.5175,50.4492 30.5225,50.4507 30.5240,50.4540 30.5235,50.4565 30.5195,50.4582 30.5170,50.4597 30.5135,50.4590 30.5110,50.4570 30.5065,50.4552
+w|0|1706|1860|~|Pechersk fortress|Festung Petschersk|line:30.55085,50.43950 30.55001,50.43945 30.54989,50.44105 30.55216,50.44038 30.55179,50.43990 30.55421,50.43960 30.55415,50.44013 30.55598,50.44060 30.55629,50.43935 30.55554,50.43912 30.55793,50.43741 30.55841,50.43788 30.56038,50.43759 30.55954,50.43642 30.55866,50.43647 30.55984,50.43253 30.56064,50.43278 30.56204,50.43169 30.56002,50.43112 30.55948,50.43157 30.55752,50.42993 30.55834,50.42972 30.55763,50.42823 30.55571,50.42919 30.55618,50.42966 30.55282,50.43034 30.55278,50.42977 30.55054,50.42954 30.55083,50.43097 30.55172,50.43101 30.54978,50.43449 30.54906,50.43417 30.54741,50.43490 30.54886,50.43578 30.54966,50.43553 30.55085,50.43950
+f|0|1362|1651|~|Castle|Burg|l:30.5103,50.4612
+v|0|1240|1260|~|Destroyed by the Mongols in 1240|1240 von den Mongolen zerstört|poly:30.5065,50.4552 30.5080,50.4535 30.5110,50.4505 30.5134,50.4488 30.5175,50.4492 30.5225,50.4507 30.5240,50.4540 30.5235,50.4565 30.5195,50.4582 30.5170,50.4597 30.5135,50.4590 30.5110,50.4570
+v|0|1811|1816|~|Podil, burnt in 1811|Podil, 1811 abgebrannt|poly:30.5120,50.4622 30.5110,50.4660 30.5150,50.4702 30.5205,50.4697 30.5245,50.4680 30.5250,50.4635 30.5240,50.4602 30.5190,50.4610 30.5150,50.4615
+v|0|1941|1950|~|Khreshchatyk, blown up in 1941|Chreschtschatyk, 1941 gesprengt|poly:30.5215,50.4510 30.5255,50.4528 30.5268,50.4512 30.5235,50.4478 30.5215,50.4430 30.5190,50.4430 30.5203,50.4480
+j|0|880|||Upper town|Oberstadt|l:30.5160,50.4540
+j|0|950|||Podil||l:30.5180,50.4660
+j|0|1051|||Pechersk||l:30.5470,50.4380
+j|1|1830|||Lypky||l:30.5340,50.4450
+j|1|1870|||Shuliavka|Schuljawka|l:30.4850,50.4520
+j|2|1960|||Rusanivka|Russaniwka|l:30.5960,50.4380
+r|0|989|||Volodymyrska|Wolodymyrska|road:Володимирська вулиця
+r|0|1800|||Khreshchatyk|Chreschtschatyk|road:вулиця Хрещатик
+r|0|1100|||Andriivskyi Descent|Andreassteig|road:Андріївський узвіз
+r|1|1000|||Sahaidachnoho|Sahajdatschnoho|road:вулиця Петра Сагайдачного
+r|1|1050|||Velyka Zhytomyrska|Welyka Schytomyrska|road:Велика Житомирська вулиця
+r|1|1850|||Shevchenko Boulevard|Schewtschenko-Boulevard|road:бульвар Тараса Шевченка
+a|0|1876|||Independence Square (Maidan)|Unabhängigkeitsplatz (Majdan)|l:30.5235,50.4501
+a|0|1000|||Kontraktova Square|Kontraktowa-Platz|l:30.5175,50.4648
+s|1|1901|||Opera|Oper|l:30.5126,50.4466
+x|1|1932|||Main station|Hauptbahnhof|l:30.4886,50.4405
+x|1|1981|||Motherland Monument|Mutter-Heimat-Statue|l:30.5631,50.4265
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+t|0|1051||~|Monastery of the Caves (Lavra)|Höhlenkloster (Lawra)|at:30.558292,50.433962,695
+t|0|1037||~|Saint Sophia Cathedral|Sophienkathedrale|l:30.51444,50.45278
+s|0|1923|||Olimpiyskiy National Sports Complex|Olympiastadion Kiew|at:30.523017,50.433397,30730
+b|0|1755|||Mariinskyi Palace|Marienpalast|at:30.537436,50.448106,4458
+t|0|1113|||St. Michael's Monastery (rebuilt in 1999)|Sankt-Michaels-Kloster (1999 wieder aufgebaut)|l:30.52278,50.45556
+x|0|1903|||House with Chimaeras|Haus mit den Chimären|at:30.528554,50.445094,966
+t|0|1767|||St Andrew's Church|St.-Andreas-Kirche|at:30.517934,50.458966,1489
+f|0|1037||~|Golden Gate|Goldenes Tor|at:30.513366,50.448853,495
+x|0|1899|||National Art Museum of Ukraine|Nationales Kunstmuseum der Ukraine|at:30.530796,50.449408,1761
+x|0|1973|||Kyiv TV Tower|Fernsehturm Kiew|at:30.453467,50.471199,1433
+t|0|1896|||St Volodymyr's Cathedral|Wladimirkathedrale|at:30.508827,50.444941,1514
+x|0|1953|||Paton Bridge|Paton-Brücke|l:30.58344,50.42778
+t|1|1899|||St. Nicholas Roman Catholic Church|St.-Nikolaus-Kathedrale|at:30.517566,50.426907,1113
+x|1|1898|||Igor Sikorsky Kyiv Polytechnic Institute|Nationale Technische Universität|l:30.46083,50.44972
+s|1|1958|||Palace of Sports|Sportpalast Kiew|at:30.522338,50.437199,14109
+s|1|1933|||Valeriy Lobanovskyi Dynamo Stadium|Walerij-Lobanowskyj-Stadion|at:30.534158,50.450437,10840
+x|1|1944|||National Museum of the History of Ukraine|Nationales Historisches Museum der Ukraine|at:30.516139,50.45833,1601
+x|1|1992|||Ukrainian National Chernobyl Museum|Nationales Tschornobyl-Museum|at:30.517306,50.46651,922
+o|1|1909|||Kyiv Zoo|Kiewer Zoo|at:30.46496,50.455415,321730
+t|1|2002|||Cathedral of the Resurrection of Christ|Auferstehungskathedrale|at:30.587039,50.452461,1761
+t|1|1070||~|Vydubychi Monastery||l:30.56806,50.41667
+x|1|1981|||Museum of the Second World War|Museum des Zweiten Weltkriegs|at:30.563124,50.426603,12147
+t|1|1101|||Church of the Saviour at Berestove||at:30.554955,50.437394,381
+t|0|996|1240|~|Church of the Tithes|Zehntkirche|l:30.51750,50.45778
+n|1|1833|||Baikove Cemetery|Bajkowe-Friedhof|at:30.506542,50.418107,710573
+x|1|1843|||Red University Building|Rotes Universitätsgebäude|at:30.511168,50.442077,10098
+x|1|1938|||Government Building|Regierungsgebäude|at:30.533964,50.447827,5796
+x|1|1982|||Arch of Freedom of the Ukrainian People|Freiheitsbogen des ukrainischen Volkes|at:30.529837,50.454519,574
+x|1|1961|||Hotel Ukraine|Hotel Ukrajina|at:30.527162,50.448558,2208
+x|1|1982|||Monument to the Founders of Kyiv|Denkmal für die Kiewer Stadtgründer|l:30.56866,50.42915
+t|1|2000|||Ar-Rahma Mosque||at:30.499309,50.46494,2094
+t|1|1898|||Brodsky Synagogue|Brodsky-Synagoge|at:30.516705,50.433699,2117
+x|1|1912|||Besarabsky Market|Bessarabska-Markthalle|at:30.521597,50.442445,4025
+x|1|1920|||Ivan Franko National Academic Drama Theater|Nationales Iwan-Franko-Schauspielhaus|at:30.528358,50.445645,2783
+x|1|1976|||Pivnichnyi Bridge|Nordbrücke|l:30.53722,50.49111
+o|1|1983|||Hryshko National Botanical Garden|Nationaler Botanischer Garten Kiew|l:30.56225,50.41267
+x|1|1957|||Tomb of the Unknown Soldier||l:30.55320,50.43915
+t|1|1101|||Saint Cyril's Monastery||l:30.47177,50.48309
+x|1|2007|||Parus Business Centre||l:30.52736,50.43707
+x|1|1939|||Verkhovna Rada building|Werchowna Rada|at:30.536825,50.44743,4044
+x|1|1982|||Ukrainian House|Ukrainisches Haus|at:30.526772,50.453209,3313
+t|1|1817|||Co-Cathedral of St. Alexander|Alexanderkirche|at:30.524895,50.45335,1546
+t|2|1895|||Great Choral Synagogue|Podil-Synagoge|at:30.512175,50.470558,545
+t|2|1108|||Gate Church of the Trinity|Dreifaltigkeits-Torkirche|at:30.555149,50.434713,208
+x|2|1907|||House of the Weeping Widow|Haus der weinenden Witwe|l:30.52778,50.44361
+t|1|1136|1935||Pyrohoshcha Church|Pyrohoschtscha-Kirche|l:30.51639,50.46306
+n|1|882||~|Askold's Grave|Askolds Grab (Park)|l:30.55139,50.44389
+t|2|1910|||Galitska Synagogue|Halyzka-Synagoge|at:30.488233,50.445636,632
+x|2|2019|||Bridge over Saint Volodymyr Descent||l:30.52806,50.45517
+w|1|1037|1240|~|Lach Gates|Lеchen-Tor|l:30.52294,50.45096
+t|2|1139|||St. Cyril's Church|Kirche des heiligen Kyrill|at:30.472019,50.483504,630
+s|2|1979|||Kyiv National Academic Molodyi Theatre|Kiewer nationales akademisches junges Theater|at:30.517075,50.448325,937
+x|2|2013|||Gulliver||at:30.523171,50.438698,10675
+t|2|1866|||Trinity Monastery of St. Jonas||at:30.563587,50.41556,1161
+t|2|1001||~|Near Caves||at:30.561168,50.433914,309
+x|2|1853|1920||Nicholas Chain Bridge|Nikolaus-Kettenbrücke|l:30.56444,50.44222
+o|2|2006|||Kyiv in Miniature||l:30.58028,50.44917
+x|2|1803|||Kyiv Arsenal|Arsenalwerk|l:30.54485,50.44051
+s|2|1994|||Center of Contemporary Art Dakh|Center of Contemporary Art "Dakh"|at:30.523725,50.413954,1514
+s|2|1927|||Kyiv State Academic Puppet Theatre||at:30.530529,50.452136,1289
+o|2|1839|||A.V. Fomin Botanical Garden|Botanischer Garten Kiew|at:30.504591,50.443167,197937
+n|2|1972|||Mariinskyi Park|Mariinski park|l:30.53972,50.44694
+x|2|1927|||Pochaina||l:30.49881,50.48492
+t|2|1722|||Florivsky Convent||at:30.513393,50.463277,496
+t|2|1744|1935||Saints Peter and Paul Church, Podil|Katholische Kathedrale|l:30.51474,50.46420
+x|2|2011|||New Darnytskyi Bridge|Neue Darnyzkyj-Brücke|l:30.58583,50.41500
+t|2|2015|||Kyiv Islamic Cultural Center||at:30.455585,50.46061,995
+t|2|1889|||Pokrovsky Monastery|Pokrowskyj-Kloster|at:30.493692,50.45857,1858
+s|2|1882|||National Philharmonic of Ukraine|Nationale Philharmonie der Ukraine|at:30.528264,50.453306,1278
+o|2|1972|||Khreshchatyi Park|Chreschtschatyj-Park|l:30.53139,50.45306
+t|2|1685|||Church of the Intercession|Pokrowska-Kirche|at:30.518809,50.460915,524
+x|2|1870|||Struve Railroad Bridge|Struwe-Eisenbahnbrücke|l:30.58583,50.41639
+n|2|1878|||Lukianivske Cemetery|Lukjaniwska-Friedhof|l:30.45333,50.46778
+x|2|1904|||Castle of Richard the Lionheart|Schloss Richard Löwenherz|at:30.516005,50.46005,582
+s|2|1965|||CSK ZSU Stadium||l:30.47844,50.44472
+n|2|1894|||Jewish cemetery in Lukyanivka|Jüdischer Friedhof Kiew|l:30.45833,50.47250
+s|2|2005|||Bannikov Stadium||l:30.52528,50.42903
+x|2|1906|||Kiev-Tovarnyi||l:30.50442,50.43025
+x|2|1905|||National Bank of Ukraine||at:30.531915,50.447335,3356
+x|2|1910|||Bridge of Love||l:30.53424,50.45225
+t|2|1693|||Brotherhood Monastery||at:30.520764,50.465626,377
+t|2|2003|||Saint Nicholas Church on Water|St. Nikolai auf dem Wasser|at:30.526034,50.464635,75
+s|2|1982|||Kyiv Municipal Academic Opera and Ballet Theatre||at:30.51812,50.46559,2923
+x|2|2010|||Harbour Bridge||l:30.52750,50.46917
+o|2|1894|||Park of Eternal Glory||at:30.555765,50.438487,299789
+n|2|1701|||Zvirynetske cemetery||at:30.555221,50.424784,54933
+x|2|1965|||Rusanivka Metro Bridge||l:30.58452,50.44814
+s|2|1890|||National Circus of Ukraine|Nationalzirkus der Ukraine|at:30.492359,50.447853,4672
+t|2|1744|||Saint George Church||at:30.514135,50.451614,1606
+t|2|1746|||Exaltation of the Cross church, Podil|Kreuzerhöhungskirche|at:30.50847,50.462462,623
+x|2|1957|||Parkovyi footbridge||l:30.53439,50.45678
+s|2|1913|||Kyiv velotrack||l:30.50568,50.44866
+o|2|1860|||Taras Shevchenko Park|Schewtschenko-Park|l:30.51306,50.44167
+x|2|1913|1917||Monument to Peter Stolypin|Pjotr-Stolypin-Denkmal|l:30.52549,50.44954
+x|2|1951|||Дарницький міст|Darnyzkyj-Eisenbahnbrücke|l:30.58611,50.41639
+o|2|1972|||Ivan Bahryanyi Park||l:30.45444,50.45639
+n|2|1919|||Sovske cemetery||at:30.474877,50.407673,108810
+s|2|1925|||Lokomotyv Stadium||at:30.48041,50.438643,1174
+x|2|1974|||Ministry of Infrastructure of Ukraine Building||at:30.481281,50.449524,4269
+s|2|1939|||Start Stadium||l:30.48119,50.45600
+s|3|1912|1917||Sports Ground||l:30.49039,50.45922
+t|3|1891|||Chapel in honor of the Salvation of Alexander III||l:30.47414,50.46681
+s|3|1934|||Spartak Stadium||l:30.47485,50.48321
+s|3|1961|||Kyiv Municipal Academy of Variety and Circus Arts||at:30.499938,50.439127,994
+t|3|1878|||Baryshpolskoho Synagog||at:30.517069,50.406522,1467
+t|3|1884|||Church of the Ascension||at:30.510183,50.418497,284
+x|3|1892|1920||Brodsky Windmill||l:30.52500,50.46000
+t|3|1858|||Holy Trinity church on Nova Zabudova||at:30.516662,50.434473,664
+t|3|1899|||Merchant Synagogue|Kaufmannssynagoge|at:30.519754,50.438273,883
+t|3|1893|1930||St. Michael Church||l:30.52650,50.43944
+x|3|1963|||Rybalskyi Cable-stayed Bridge||l:30.52278,50.47278
+o|3|2015|||Park of the Heavenly Hundred||l:30.52167,50.45444
+s|3|1949|||Green theatre||at:30.546377,50.446906,910
+t|3|1615|||Kyivan Cave Monastery Press||at:30.558394,50.43552,1096
+o|3|1981|||Pecherskyi Landscape Park||l:30.561705,50.429217
+x|3|1915|1953||Bridges||l:30.58194,50.42764
+x|3|1906|1941||Rusanivka Old Bridge||l:30.58444,50.44814
+x|3|1925|||Evgenia Bosh Bridge||l:30.56453,50.44222
+o|3|2002|||Quercus grove, Peremohy 86, Kiev||at:30.46496,50.455415,321730
+o|3|1961|||Mykola Zerov Park||at:30.469183,50.430449,33060
+x|3|1894|||19 Tarasa Shevchenka Boulevard||at:30.499674,50.445386,346
+x|3|1971|||Flying saucer of Kiev||at:30.524759,50.411575,1645
+x|3|1951|||Kyiv Television and Radio Center||at:30.521643,50.448901,2760
+x|3|1901|||9 Arkhitektora Horodetskoho Street||at:30.52655,50.447818,387
+x|3|1897|||13 Arkhitektora Horodetskoho Street||l:30.52694,50.44722
+x|3|1908|||23 Velyka Zhytomyrska Street||at:30.512095,50.455209,365
+a|3|2016|||Lytovskyi Square||at:30.516829,50.453106,1332
+o|3|1980|||Peizazhna Alley||l:30.51547,50.45750
+x|3|1897|||25 Velyka Vasylkivska Street||at:30.516648,50.438857,778
+x|3|1912|||2b, Kontraktova Square||at:30.519992,50.463181,246
+s|3|1952|||Kinoteatr Kyiv|Kinoteatr Kyjiw|at:30.518184,50.439446,2366
+s|3|1907|1919||Театр Миколи Садовського||l:30.51839,50.43362
+s|3|1970|||Arsenal Stadium||l:30.54074,50.44241
+o|3|2013|||Totleben Fraxinus||l:30.54477,50.44323
+n|3|1772|1950||Schekavytskiy cemetery||l:30.50480,50.46683
+s|3|1931|||Kinoteatr Zhovten|Kinoteatr Schowten|at:30.510141,50.468353,1412
+x|3|1795|||Kyiv Assembly of the Nobility||l:30.52444,50.45056
+x|3|1924|||Kindergarten № 1 Eaglet|Kindergarten № 1 "Eaglet"|l:30.55000,50.44278
+x|3|1701|||Onufriy Tower, Kyiv Pechersk Lavra|Onuphrios-Turm|at:30.558682,50.436126,212
+x|3|1914|||Botanichna Railway Halt||l:30.56810,50.40780
+a|3|2019|||Latviyskyi Square||at:30.548994,50.439904,1872
+x|3|1966|||Venetian bridge||l:30.57528,50.44833
+o|3|1969|||Sputnik Park||at:30.455903,50.440548,188340
+o|3|1986|||Solomianka Landscape Park||l:30.48708,50.42528
+t|3|1878|||Синагога на Нижній Солом'янці||l:30.49411,50.43931
+s|3|1966|||KNUBA-Arena||at:30.469384,50.425018,4210
+n|3|1701|1930||Кудрявське кладовище||l:30.49350,50.45650
+s|3|1982|||Kinoteatr Kyivska Rus'||at:30.485074,50.45935,2123
+o|3|2008|||Фортечні ясени||l:30.52801,50.42836
+s|3|1931|||Kyiv Military District Theater||at:30.524455,50.44665,890
+x|3|1846|||4 Krutyi Descent||at:30.523375,50.442159,524
+x|3|1949|2005||Центральний критий ринок||l:30.50206,50.45249
+x|3|1914|||55-B Olesia Honchara Street||at:30.50155,50.449346,1306
+s|3|1991|||Чорний квадрат||at:30.504472,50.455206,539
+s|3|1987|||Актор||at:30.507703,50.45561,1097
+x|3|1897|||16a Yaroslaviv Val Street||at:30.510838,50.450674,517
+x|3|1916|||28 Striletska Street||at:30.510295,50.451647,438
+x|3|1898|||40/2 Volodymyrska Street||at:30.513891,50.44931,1303
+s|3|2010|||Chesnyi theatre||at:30.516503,50.452081,411
+s|3|1988|||Kyiv Academic Theatre Koleso|Kyiv Academic Theatre "Koleso"|at:30.515652,50.461154,151
+x|3|1086|1240|~|Янчин монастир||l:30.51688,50.45819
+x|3|2002|||Bridge over Institute Street||l:30.52670,50.44960
+x|3|1909|2010||Флігель Казанського||l:30.52578,50.45789
+s|3|2020|||Theatre of Playwrights|Theater of Playwrights|at:30.521973,50.460235,457
+x|3|1896|||Пам'ятник Миколі I (Київ)||l:30.51305,50.44174

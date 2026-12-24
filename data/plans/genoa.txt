@@ -1,0 +1,204 @@
+# Genoa from the hill of Castello to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|-450|1950|~|-||poly:8.9280,44.4052 8.9290,44.4067 8.9312,44.4066 8.9318,44.4050 8.9308,44.4037 8.9293,44.4043
+g|9|864|1950|~|-||poly:8.9276,44.4063 8.9285,44.4085 8.9312,44.4088 8.9335,44.4078 8.9340,44.4056 8.9322,44.4038 8.9312,44.4033 8.9297,44.4040
+g|9|1155|1950||-||poly:8.9271,44.4133 8.9298,44.4131 8.9322,44.4118 8.9345,44.4110 8.9350,44.4090 8.9347,44.4070 8.9343,44.4056 8.9333,44.4045 8.9322,44.4038 8.9312,44.4033 8.9297,44.4040 8.9285,44.4053 8.9276,44.4065 8.9272,44.4080 8.9280,44.4095 8.9276,44.4115
+g|9|1134|1950|~|-||poly:8.9205,44.4076 8.9245,44.4080 8.9276,44.4075 8.9276,44.4063 8.9240,44.4066 8.9207,44.4070
+g|9|1346|1950||-||poly:8.9205,44.4158 8.9225,44.4172 8.9265,44.4165 8.9300,44.4140 8.9335,44.4128 8.9375,44.4118 8.9390,44.4095 8.9394,44.4068 8.9405,44.4040 8.9400,44.4015 8.9370,44.3995 8.9345,44.4000 8.9325,44.4020 8.9312,44.4033 8.9322,44.4038 8.9343,44.4056 8.9347,44.4070 8.9345,44.4110 8.9322,44.4118 8.9271,44.4133 8.9235,44.4152
+g|9|1850|1950|~|-||poly:8.9120,44.4150 8.9200,44.4215 8.9330,44.4205 8.9400,44.4170 8.9470,44.4130 8.9570,44.4120 8.9560,44.3980 8.9480,44.3965 8.9370,44.3990 8.9405,44.4040 8.9390,44.4095 8.9335,44.4130 8.9265,44.4168 8.9205,44.4160
+g|9|1950|||-||built:genoa_today,30
+h|0|||~|-||waters:45000
+r|3|950||~|-||net:8.9276,44.4063 8.9285,44.4085 8.9312,44.4088 8.9335,44.4078 8.9340,44.4056 8.9322,44.4038 8.9312,44.4033 8.9297,44.4040
+r|3|1155||~|-||net:8.9271,44.4133 8.9298,44.4131 8.9322,44.4118 8.9345,44.4110 8.9350,44.4090 8.9347,44.4070 8.9343,44.4056 8.9333,44.4045 8.9322,44.4038 8.9312,44.4033 8.9297,44.4040 8.9285,44.4053 8.9276,44.4065 8.9272,44.4080 8.9280,44.4095 8.9276,44.4115 - poly:8.9276,44.4063 8.9285,44.4085 8.9312,44.4088 8.9335,44.4078 8.9340,44.4056 8.9322,44.4038 8.9312,44.4033 8.9297,44.4040
+r|3|1200||~|-||net:8.9205,44.4076 8.9245,44.4080 8.9276,44.4075 8.9276,44.4063 8.9240,44.4066 8.9207,44.4070 - poly:8.9276,44.4063 8.9285,44.4085 8.9312,44.4088 8.9335,44.4078 8.9340,44.4056 8.9322,44.4038 8.9312,44.4033 8.9297,44.4040 - poly:8.9271,44.4133 8.9298,44.4131 8.9322,44.4118 8.9345,44.4110 8.9350,44.4090 8.9347,44.4070 8.9343,44.4056 8.9333,44.4045 8.9322,44.4038 8.9312,44.4033 8.9297,44.4040 8.9285,44.4053 8.9276,44.4065 8.9272,44.4080 8.9280,44.4095 8.9276,44.4115
+r|3|1350||~|-||net:8.9205,44.4158 8.9225,44.4172 8.9265,44.4165 8.9300,44.4140 8.9335,44.4128 8.9375,44.4118 8.9390,44.4095 8.9394,44.4068 8.9405,44.4040 8.9400,44.4015 8.9370,44.3995 8.9345,44.4000 8.9325,44.4020 8.9312,44.4033 8.9322,44.4038 8.9343,44.4056 8.9347,44.4070 8.9345,44.4110 8.9322,44.4118 8.9271,44.4133 8.9235,44.4152 - poly:8.9276,44.4063 8.9285,44.4085 8.9312,44.4088 8.9335,44.4078 8.9340,44.4056 8.9322,44.4038 8.9312,44.4033 8.9297,44.4040 - poly:8.9271,44.4133 8.9298,44.4131 8.9322,44.4118 8.9345,44.4110 8.9350,44.4090 8.9347,44.4070 8.9343,44.4056 8.9333,44.4045 8.9322,44.4038 8.9312,44.4033 8.9297,44.4040 8.9285,44.4053 8.9276,44.4065 8.9272,44.4080 8.9280,44.4095 8.9276,44.4115 - poly:8.9205,44.4076 8.9245,44.4080 8.9276,44.4075 8.9276,44.4063 8.9240,44.4066 8.9207,44.4070
+r|3|1890||~|-||net:8.9120,44.4150 8.9200,44.4215 8.9330,44.4205 8.9400,44.4170 8.9470,44.4130 8.9570,44.4120 8.9560,44.3980 8.9480,44.3965 8.9370,44.3990 8.9405,44.4040 8.9390,44.4095 8.9335,44.4130 8.9265,44.4168 8.9205,44.4160 - poly:8.9276,44.4063 8.9285,44.4085 8.9312,44.4088 8.9335,44.4078 8.9340,44.4056 8.9322,44.4038 8.9312,44.4033 8.9297,44.4040 - poly:8.9271,44.4133 8.9298,44.4131 8.9322,44.4118 8.9345,44.4110 8.9350,44.4090 8.9347,44.4070 8.9343,44.4056 8.9333,44.4045 8.9322,44.4038 8.9312,44.4033 8.9297,44.4040 8.9285,44.4053 8.9276,44.4065 8.9272,44.4080 8.9280,44.4095 8.9276,44.4115 - poly:8.9205,44.4076 8.9245,44.4080 8.9276,44.4075 8.9276,44.4063 8.9240,44.4066 8.9207,44.4070 - poly:8.9205,44.4158 8.9225,44.4172 8.9265,44.4165 8.9300,44.4140 8.9335,44.4128 8.9375,44.4118 8.9390,44.4095 8.9394,44.4068 8.9405,44.4040 8.9400,44.4015 8.9370,44.3995 8.9345,44.4000 8.9325,44.4020 8.9312,44.4033 8.9322,44.4038 8.9343,44.4056 8.9347,44.4070 8.9345,44.4110 8.9322,44.4118 8.9271,44.4133 8.9235,44.4152
+r|2|1870|||-||net:main
+e|3|1854|||-||net:rail
+h|0||||Ligurian Sea|Ligurisches Meer|l:8.9150,44.3960
+h|1|-450|1876|~|Old harbour|Alter Hafen|poly:8.9046,44.4035 8.9060,44.4090 8.9090,44.4126 8.9130,44.4140 8.9180,44.4150 8.9213,44.4148 8.9243,44.4126 8.9262,44.4112 8.9268,44.4092 8.9270,44.4082 8.9245,44.4080 8.9200,44.4078 8.9196,44.4070 8.9238,44.4064 8.9272,44.4047 8.9300,44.4028 8.9325,44.4008 8.9345,44.3990 8.9385,44.3970 8.9430,44.3952 8.9430,44.3910 8.9060,44.3910
+w|0|864|1155|~|Carolingian walls|Karolingische Mauern|line:8.9276,44.4063 8.9285,44.4085 8.9312,44.4088 8.9335,44.4078 8.9340,44.4056 8.9322,44.4038 8.9312,44.4033 8.9297,44.4040 8.9285,44.4053 8.9276,44.4063
+w|0|1155|1346||Barbarossa walls|Barbarossa-Mauern|line:8.9271,44.4133 8.9298,44.4131 8.9322,44.4118 8.9345,44.4110 8.9350,44.4090 8.9347,44.4070 8.9343,44.4056 8.9333,44.4045 8.9322,44.4038 8.9312,44.4033 8.9297,44.4040 8.9285,44.4053 8.9276,44.4065
+w|0|1346|1880|~|Walls of the 14th century|Mauern des 14. Jahrhunderts|line:8.9205,44.4158 8.9225,44.4172 8.9265,44.4165 8.9300,44.4140 8.9335,44.4128 8.9375,44.4118 8.9390,44.4095 8.9394,44.4068 8.9405,44.4040 8.9400,44.4015 8.9370,44.3995 8.9345,44.4000 8.9325,44.4020 8.9312,44.4033
+w|0|1632||~|New Walls|Neue Mauern|line:8.9040,44.4048 8.9042,44.4110 8.9030,44.4200 8.9050,44.4270 8.9120,44.4300 8.9200,44.4320 8.9265,44.4318 8.9330,44.4270 8.9385,44.4230 8.9405,44.4190 8.9420,44.4180 8.9420,44.4172 8.9437,44.4161 8.9452,44.4165 8.9478,44.4155 8.9481,44.4140 8.9481,44.4120 8.9486,44.4105 8.9479,44.4092 8.9472,44.4070 8.9462,44.4045 8.9440,44.4018 8.9433,44.4008 8.9438,44.3998 8.9430,44.3980 8.9405,44.3970
+w|0|1155|||Porta Soprana||l:8.9343,44.4056
+j|0|-450|||Castello||l:8.9300,44.4053
+j|0|1155|||Maddalena||l:8.9320,44.4100
+j|1|1346|||Prè||l:8.9235,44.4148
+j|1|1346|||Portoria||l:8.9375,44.4075
+j|1|1550|||Carignano||l:8.9365,44.4020
+j|1|1134|||Molo||l:8.9240,44.4073
+r|0|1155|||Via San Lorenzo||road:Via San Lorenzo
+r|0|1558|||Via Garibaldi (Strada Nuova)||road:Via Garibaldi
+r|1|1606|||Via Balbi||road:Via Balbi
+r|1|1155|||Via di Prè||road:Via di Prè
+a|0|1879|||Piazza De Ferrari||l:8.9340,44.4072
+a|1|1155|||Banchi||l:8.9288,44.4094
+b|1|1530|||Palazzo del Principe (Doria)||l:8.9187,44.4163
+v|0|1684|1690|~|Bombarded by the French in 1684|1684 von den Franzosen beschossen|poly:8.9276,44.4063 8.9272,44.4080 8.9280,44.4095 8.9276,44.4115 8.9300,44.4120 8.9335,44.4078 8.9340,44.4056 8.9312,44.4033
+v|0|1942|1950|~|Damaged by air raids|Durch Luftangriffe beschädigt|poly:8.9276,44.4063 8.9272,44.4080 8.9285,44.4110 8.9335,44.4100 8.9350,44.4070 8.9340,44.4050 8.9312,44.4033
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+s|0|1910|||Stadio Luigi Ferraris||at:8.95334,44.416475,12114
+x|0|1963|2019||Polcevera Viaduct|Polcevera-Viadukt|l:8.88889,44.42583
+x|0|1128|||Lanterna (lighthouse)|Lanterna (Leuchtturm)|at:8.904643,44.404552,119
+b|0|1677|||Palazzo Rosso||at:8.932076,44.411148,657
+t|0|1118|||Genoa Cathedral|Kathedrale von Genua|at:8.931409,44.407628,2038
+b|0|1339||~|Doge's Palace|Palazzo Ducale|at:8.933284,44.407501,5054
+x|0|1860|||Genova Piazza Principe railway station|Bahnhof Genova Piazza Principe|l:8.92139,44.41722
+s|0|1826|||Opera Carlo Felice Genova|Teatro Carlo Felice|at:8.935341,44.407891,1466
+n|0|1851|||Monumental Cemetery of Staglieno|Monumentalfriedhof Staglieno|at:8.948337,44.432397,269128
+x|0|1905|||Genova Brignole railway station|Bahnhof Genova Brignole|at:8.947346,44.406754,1637
+x|0|2019|||Genoa-Saint George viaduct|San-Giorgio-Viadukt|l:8.88889,44.42583
+t|0|1552|||Santa Maria Assunta|Basilica di Santa Maria Assunta|at:8.935004,44.40205,2642
+b|1|1655|||Royal Palace of Genoa|Palazzo Reale|at:8.926075,44.414719,1616
+b|1|1548|||Palazzo Bianco||at:8.931761,44.411617,853
+x|1|1853|||Genova Sampierdarena railway station||at:8.887388,44.413181,1092
+b|1|1565|||Palazzo Doria Tursi||at:8.93253,44.411524,2072
+b|0|1260||~|Palazzo San Giorgio||at:8.928799,44.409177,1584
+t|1|1520|||Basilica della Santissima Annunziata del Vastato||at:8.928307,44.41435,2608
+t|1|1101|||San Donato||at:8.931569,44.405728,470
+t|1|1130|||Chiesa di Santa Maria di Castello|Santa Maria di Castello|at:8.929237,44.405593,1191
+t|1|1260|||Sant'Agostino Church|Sant'Agostino Kirche|at:8.932218,44.404781,1204
+t|1|1125|||San Matteo||at:8.933116,44.408218,301
+t|1|1684|||Nostra Signora della Consolazione e San Vincenzo martire|Chiesa della Consolazione|at:8.941332,44.405845,1216
+t|1|1301|||San Bartolomeo degli Armeni||at:8.944115,44.413167,931
+t|1|1180|||Commenda di San Giovanni di Pré||at:8.922062,44.41575,499
+b|1|1912|||Genoa Stock Exchange||at:8.935033,44.406721,2039
+b|1|1565|||Palazzo Podestà|Palazzo Nicolosio Lomellino|at:8.933359,44.411256,754
+b|1|1562|||Palazzo Baldassarre Lomellini||at:8.932864,44.410971,484
+b|1|1594|||Palazzo Belimbau|Palazzo Antoniotto Cattaneo|at:8.928158,44.413562,640
+b|1|1459||~|Palazzo Giacomo Spinola||at:8.935474,44.409908,384
+b|1|1558|||Palazzo Pallavicini Cambiaso|Palazzo Agostino Pallavicino|at:8.934463,44.410976,701
+f|1|1892|||Albertis Castle|Schloss Albertis|at:8.924795,44.418268,1424
+t|1|1770|||Santissimo Nome di Maria e degli Angeli Custodi||at:8.930647,44.408519,225
+t|1|1572|||San Pietro in Banchi||at:8.929844,44.408926,432
+t|1|1674|||San Filippo Neri||at:8.929161,44.412985,290
+b|1|1572|||Palazzo Ambrogio Di Negro|Palazzo di Ambrogio De Nigro|at:8.9298,44.409625,479
+b|1|1576|||Palazzo Angelo Giovanni Spinola||at:8.933725,44.411271,1248
+b|1|1563|||Palazzo Gio Battista Spinola||at:8.933784,44.410799,608
+t|1|1856|||Basilica di Santa Maria Immacolata|Santa Maria Immacolata|at:8.941324,44.411755,1475
+t|1|1935|||Synagogue|Synagoge|at:8.941706,44.412477,378
+t|1|1629|||Santi Vittore e Carlo||at:8.926257,44.415177,1214
+b|1|1561|||Palazzo Carrega-Cataldi|Palazzo Tobia Pallavicino|at:8.934013,44.410638,897
+b|2|1571|||Palazzo Lercari-Parodi|Palazzo Franco Lercari|at:8.934227,44.411109,1054
+b|2|1565|||Villa Di Negro Rosazza dello Scoglietto||at:8.911189,44.414312,498
+t|2|1733|||San Torpete||at:8.928963,44.407152,258
+s|2|1962|||Palasport di Genova||at:8.941126,44.39552,25126
+t|2|1494|||San Francesco da Paola|San Francesco di Paola|at:8.913555,44.418271,926
+t|2|1626|||San Luca||at:8.93021,44.41043,403
+b|2|1588|||Palazzo Cattaneo Adorno|Palazzo Lazzaro und Giacomo Spinola|at:8.933247,44.410894,630
+b|2|1544|||Palazzo Gerolamo Grimaldi||at:8.931595,44.411794,1068
+b|2|1567|||Palazzo Paolo e Niccolò Interiano||at:8.934997,44.410834,529
+t|2|1584|||Sant'Anna||at:8.936994,44.41555,774
+b|2|1501|||Villa Gruber De Mari||at:8.940235,44.415192,671
+t|2|1825|||San Sisto||at:8.925892,44.413877,426
+b|2|1570|||Palazzo Bartolomeo Lomellino||at:8.930148,44.413615,890
+b|2|1623|||Palazzo Giacomo Lomellini|Palazzo Giacomo Patrone Lomellini|at:8.929653,44.4136,978
+b|2|1558|||Palazzo Pantaleo Spinola||at:8.934411,44.410618,515
+w|1|1553|||Porta del Molo||at:8.924802,44.407936,587
+b|2|1560|||Palazzo Gio Vincenzo Imperiale||at:8.931937,44.408805,256
+b|2|1301||~|Palazzo Agostino Spinola||at:8.933598,44.408091,1459
+a|2|1278|||Piazza San Matteo||at:8.932876,44.408339,365
+a|2|1527|||Piazza Matteotti||at:8.93256,44.407103,5270
+b|2|1501|||Palazzo Doria De Fornari||at:8.933834,44.408363,1398
+x|2|1906|||Palazzo Zuccarino||at:8.941095,44.40474,693
+b|2|1610|||Palazzo Gio Battista Grimaldi|Palazzo di Gio Battista Grimaldi (Via San Luca)|at:8.930261,44.410576,358
+b|2|1671|||Palazzo Gio Carlo Brignole||at:8.931283,44.411334,676
+t|2|1661|||Santa Maria Maddalena||at:8.933038,44.41021,657
+b|2|1581|||Palazzo Clemente della Rovere||at:8.936052,44.40986,62
+s|2|1855|||Teatro Paganini||at:8.934419,44.41333,764
+t|2|1593|||Abbatial Church of Santa Maria della Sanità||at:8.940105,44.416119,596
+b|2|1601|||Palazzo Nicolò Lomellini||at:8.928795,44.413889,720
+b|2|1561|||Palazzo Spinola Tommaso|Palazzo Tomaso Spinola|at:8.93575,44.410072,278
+o|2|1803|||University of Genoa Botanic Garden||at:8.927107,44.416167,11118
+x|2|1701|||Ponte Carrega||l:8.96240,44.43583
+x|2|1966|||Torrente Bisagno Viaduct||l:8.95965,44.43329
+b|2|1502|||Villa Imperiale||l:8.96122,44.40803
+x|2|1931|||Punta Vagno Lighthouse||l:8.95275,44.39200
+w|1|1155|||Porta dei Vacca||at:8.927235,44.412947,37
+s|2|1857|||Teatro Gustavo Modena||at:8.889758,44.410555,997
+t|2|1700|||San Giorgio||at:8.929287,44.407165,433
+b|2|1532|||Palazzo Salvaghi||at:8.930735,44.406406,156
+t|2|1462|||Santa Maria in Passione||at:8.929922,44.405164,155
+t|2|1892|||Sacro Cuore e San Giacomo di Carignano||at:8.937667,44.400177,1309
+b|2|1618|||Palazzo Sinibaldo Fieschi||at:8.930806,44.407511,420
+t|2|1488|||Santissima Annunziata di Portoria||at:8.939256,44.407751,653
+t|2|1667|||Santa Croce e San Camillo de Lellis||at:8.937495,44.408124,492
+t|2|1250|1826||San Domenico||l:8.93481,44.40820
+a|2|1937|||Piazza Dante||l:8.93568,44.40530
+b|2|1916|||Palazzo della Banca d'Italia||at:8.934739,44.405984,1872
+b|2|1826|||Palazzo dell'Accademia ligustica di belle arti||at:8.934845,44.407628,1717
+t|2|1673|||Santa Fede||at:8.927264,44.413338,376
+b|2|1545|||Palazzo Domenico Grillo||at:8.931042,44.409393,263
+b|2|1611|||Palazzo Centurione Gio. Battista|Palazzo Gio Battista Centurione|at:8.929102,44.412129,300
+b|2|1601|||Palazzo Lomellini-Serra||at:8.927286,44.412789,442
+b|2|1509|||Palazzo Marc'Aurelio Rebuffo||at:8.927505,44.413058,1121
+b|2|1320||~|Palazzo Nicola Grimaldi||at:8.929985,44.410583,215
+t|2|1597|1942||San Nicola da Tolentino Church||l:8.93123,44.42000
+t|2|1956|||Saint Paul Church||at:8.939536,44.417752,688
+t|2|1695|||Santuario della Madonnetta||at:8.931749,44.421265,1522
+b|2|1401||~|Villa Piaggio||at:8.931544,44.417741,768
+f|3|1818|||Fort Castellaccio||l:8.93376,44.42886
+t|3|1593|||Santissima Concezione||at:8.9374,44.412745,230
+a|3|1155|||Piazza della Nunziata||l:8.92822,44.41381
+f|3|1747|||Forte Quezzi||at:8.963734,44.426595,1684
+f|3|1747|||Forte Santa Tecla||at:8.977114,44.412788,2628
+t|3|1900|||Nostra Signora del Rimedio||at:8.954981,44.403673,1937
+t|3|1787|||Sant'Antonio in Boccadasse||at:8.973366,44.389756,734
+x|3|1929|||Genoa Piazza Manin railway station||l:8.94879,44.41470
+t|3|1870|||San Teodoro Church||at:8.909686,44.413833,1119
+f|3|1818|1827||Forte Crocetta||l:8.89643,44.42409
+f|3|1633|||Forte Tenaglia||at:8.899144,44.424306,6822
+t|3|1665|||Natività di Maria Santissima||at:8.893648,44.417823,418
+t|3|1206|||Santa Maria della Cella||at:8.891512,44.409849,1394
+s|3|1920|||Stadio di Villa Scassi||l:8.89628,44.41113
+b|3|1401||~|Villa Doria delle Franzoniane||at:8.894838,44.411346,1088
+b|3|1565|||Villa Lercari Sauli||at:8.894598,44.410613,657
+t|3|1952|||San Giovanni Bosco e San Gaetano Church||at:8.887749,44.41593,1235
+f|3|1817|1889||Forte Belvedere||l:8.89092,44.41840
+t|3|1960|||Chiesa di Cristo Re||at:8.896829,44.413871,499
+b|3|1582|||Palazzo Vincenzo Giustiniani Banca||at:8.929809,44.407021,485
+x|3|2009|||Blue Pavilion||l:8.93972,44.39583
+t|3|1650|||Nostra Signora di Loreto||at:8.924323,44.423629,199
+f|3|1818|||Forte San Giorgio||at:8.921216,44.419534,2536
+t|3|1959|||Chiesa di Santa Caterina da Genova||at:8.922101,44.421062,776
+t|3|1588|||Visitazione di Maria Santissima||at:8.922814,44.417831,297
+b|3|1620|||Palazzo Gio Andrea Cicala||at:8.930363,44.407398,590
+b|3|1586|||Palazzo Giulio Pallavicini||at:8.933636,44.407727,523
+b|3|1589|||Palazzo Ottavio Imperiale||at:8.931691,44.409151,619
+b|3|1583|||Palazzetto Criminale||at:8.932229,44.407921,691
+t|3|1965|||Santa Maria dei Servi||at:8.946604,44.39791,1598
+t|3|1340|||Santa Maria in Via Lata||at:8.936682,44.403569,304
+b|3|1654|||Palazzo Giovanni Garibaldi||at:8.934327,44.409289,244
+s|3|1852|1899||Teatro Colombo||l:8.93748,44.40695
+b|3|1507|||Palazzo Gio. Batta Senarega||at:8.930567,44.409499,405
+x|3|1839|1885||Terrazze di marmo||l:8.92780,44.41146
+t|3|1302|||San Francesco di Castelletto||at:8.93208,44.412054,905
+b|3|1565|||Palazzo Agostino De Franchi||at:8.931113,44.410508,377
+b|3|1531|||Palazzo Jacopo Spinola||at:8.931237,44.410702,279
+t|3|1650|||Santi Gerolamo e Francesco Saverio||at:8.927111,44.415022,521
+t|3|1925|||San Bernardino||at:8.94316,44.416131,685
+x|3|1820|||Torre San Bernardino||at:8.943399,44.417739,260
+b|3|1701|||Villa Gnecco||at:8.936165,44.414227,212
+b|3|1899|||Palazzo Odero||at:8.936644,44.413613,1122
+x|3|1509|||Torre Specola||at:8.934198,44.427523,474
+t|3|1929|||Nostra Signora delle Grazie e San Gerolamo||at:8.9326,44.415288,929
+b|3|1620|||Palazzo Gerolamo Pallavicini||at:8.934269,44.409543,229
+b|3|1450||~|Palazzo Luciano Spinola di Luccoli||at:8.935884,44.410513,769
+t|3|1312|||San Bartolomeo dell'Olivella||at:8.930357,44.415813,348
+s|3|1869|||Cinema Sivori||at:8.934717,44.40994,291
+s|3|1897|||Campo sportivo di Ponte Carrega||l:8.96053,44.43515
+t|3|1955|||Santi Pietro e Teresa del Bambin Gesù||at:8.968789,44.397009,824
+t|3|1476|||San Francesco d'Albaro Church||at:8.960439,44.399423,1102
+f|3|1826|||Forte San Giuliano||at:8.959757,44.393252,648
+t|3|1299|||Santa Chiara Monastery||at:8.976385,44.406652,701
+f|3|1820|||Forte San Martino||at:8.969266,44.403529,5031
+t|3|1934|||Santa Sabina||at:8.966159,44.407955,622
+b|3|1501|||Villa Spinola||at:8.961947,44.403867,883
+t|3|1952|||Santi Pietro e Bernardo alla Foce||at:8.950525,44.394291,1110
+t|3|1872|||Santi Pietro e Paolo||at:8.948268,44.411327,4455
+t|3|1893|||Nostra Signora Assunta e Santa Zita||at:8.948777,44.403126,2225
+t|3|1954|||Nostra Signora del Rosario||at:8.957227,44.394253,690
+t|3|1963|||Chiesa di San Giuseppe Benedetto Cottolengo||at:8.957549,44.411905,762
+s|3|1991|||Teatro Ivo Chiesa||at:8.948141,44.404343,2122

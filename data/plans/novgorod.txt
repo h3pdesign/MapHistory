@@ -1,0 +1,77 @@
+# Novgorod from the first settlements on the Volkhov to today. The medieval streets are known from excavations; the grid of today is from 1778.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|930|1150|~|-||poly:31.2755,58.5272 31.2815,58.5272 31.2812,58.5240 31.2785,58.5232 31.2760,58.5240
+g|9|930|1150|~|-||poly:31.2690,58.5178 31.2735,58.5172 31.2770,58.5160 31.2768,58.5145 31.2700,58.5148
+g|9|930|1150|~|-||poly:31.2830,58.5200 31.2895,58.5205 31.2890,58.5150 31.2860,58.5145 31.2835,58.5165
+g|9|1044|1950||-||poly:31.2765,58.5234 31.2780,58.5231 31.2785,58.5225 31.2775,58.5208 31.2765,58.5190 31.2755,58.5184 31.2740,58.5187 31.2728,58.5200 31.2726,58.5212 31.2740,58.5225
+g|9|1150|1950|~|-||poly:31.2800,58.5316 31.2718,58.5315 31.2660,58.5300 31.2632,58.5285 31.2607,58.5250 31.2598,58.5222 31.2596,58.5195 31.2610,58.5160 31.2640,58.5138 31.2693,58.5126 31.2768,58.5130 31.2772,58.5150 31.2775,58.5178 31.2805,58.5215 31.2822,58.5250 31.2835,58.5290 31.2830,58.5316
+g|9|1150|1950|~|-||poly:31.2905,58.5293 31.2990,58.5270 31.3005,58.5245 31.2993,58.5220 31.3025,58.5175 31.3005,58.5140 31.2950,58.5100 31.2905,58.5088 31.2870,58.5135 31.2850,58.5155 31.2822,58.5180 31.2822,58.5205 31.2850,58.5240 31.2875,58.5270
+g|9|1950|||-||built:novgorod_today,30
+h|0|||~|-||waters:45000
+r|3|1778||~|-||net:31.2800,58.5316 31.2718,58.5315 31.2660,58.5300 31.2632,58.5285 31.2607,58.5250 31.2598,58.5222 31.2596,58.5195 31.2610,58.5160 31.2640,58.5138 31.2693,58.5126 31.2768,58.5130 31.2772,58.5150 31.2775,58.5178 31.2805,58.5215 31.2822,58.5250 31.2835,58.5290 31.2830,58.5316
+r|3|1778||~|-||net:31.2905,58.5293 31.2990,58.5270 31.3005,58.5245 31.2993,58.5220 31.3025,58.5175 31.3005,58.5140 31.2950,58.5100 31.2905,58.5088 31.2870,58.5135 31.2850,58.5155 31.2822,58.5180 31.2822,58.5205 31.2850,58.5240 31.2875,58.5270 - poly:31.2800,58.5316 31.2718,58.5315 31.2660,58.5300 31.2632,58.5285 31.2607,58.5250 31.2598,58.5222 31.2596,58.5195 31.2610,58.5160 31.2640,58.5138 31.2693,58.5126 31.2768,58.5130 31.2772,58.5150 31.2775,58.5178 31.2805,58.5215 31.2822,58.5250 31.2835,58.5290 31.2830,58.5316
+r|2|1870|||-||net:main
+e|3|1871|||-||net:rail
+h|0||||Volkhov|Wolchow|l:31.2840,58.5290
+w|0|1044|||Kremlin (Detinets)|Kreml (Detinez)|line:31.2765,58.5234 31.2780,58.5231 31.2785,58.5225 31.2775,58.5208 31.2765,58.5190 31.2755,58.5184 31.2740,58.5187 31.2728,58.5200 31.2726,58.5212 31.2740,58.5225 31.2765,58.5234
+w|0|1335|1700|~|Rampart of the Sophia side|Wall der Sophienseite|line:31.2800,58.5316 31.2718,58.5315 31.2660,58.5300 31.2632,58.5285 31.2607,58.5250 31.2598,58.5222 31.2596,58.5195 31.2610,58.5160 31.2640,58.5138 31.2693,58.5126 31.2768,58.5130
+w|0|1335|1700|~|Rampart of the Market side|Wall der Handelsseite|line:31.2905,58.5293 31.2990,58.5270 31.3005,58.5245 31.2993,58.5220 31.3025,58.5175 31.3005,58.5140 31.2950,58.5100 31.2905,58.5088
+v|0|1570|1580|~|Sacked by Ivan the Terrible in 1570|1570 von Iwan dem Schrecklichen geplündert|poly:31.2800,58.5316 31.2718,58.5315 31.2660,58.5300 31.2632,58.5285 31.2607,58.5250 31.2598,58.5222 31.2596,58.5195 31.2610,58.5160 31.2640,58.5138 31.2693,58.5126 31.2768,58.5130 31.2775,58.5178 31.2805,58.5215 31.2822,58.5250 31.2830,58.5316
+v|0|1941|1955|~|Destroyed in the war|Im Krieg zerstört|poly:31.2800,58.5316 31.2718,58.5315 31.2660,58.5300 31.2632,58.5285 31.2607,58.5250 31.2598,58.5222 31.2596,58.5195 31.2610,58.5160 31.2640,58.5138 31.2693,58.5126 31.2768,58.5130 31.2775,58.5178 31.2805,58.5215 31.2822,58.5250 31.2830,58.5316 - poly:31.2765,58.5234 31.2780,58.5231 31.2785,58.5225 31.2775,58.5208 31.2765,58.5190 31.2755,58.5184 31.2740,58.5187 31.2728,58.5200 31.2726,58.5212 31.2740,58.5225
+j|0|930|||Nerev End|Nerewer Ende|l:31.2745,58.5282
+j|0|930|||Lyudin End|Ljudin-Ende|l:31.2700,58.5160
+j|0|1150|||Zagorodsky End|Sagoroder Ende|l:31.2650,58.5222
+j|0|930|||Slavno End|Slawenski-Ende|l:31.2905,58.5165
+j|0|1150|||Plotnitsky End|Plotnizki-Ende|l:31.2925,58.5240
+a|0|1030|||Yaroslav's Court and market|Jaroslawhof und Markt|l:31.2852,58.5190
+x|0|980|1944|~|Great Bridge|Große Brücke|way:31.2790,58.5207 31.2830,58.5197,10
+r|0|1100|1778|~|Great Street|Große Straße|line:31.2768,58.5235 31.2772,58.5260 31.2778,58.5310
+r|1|1100|1778|~|Prussian Street|Preußische Straße|line:31.2727,58.5207 31.2690,58.5200 31.2600,58.5180
+r|1|1100|1778|~|Slavnaya Street|Slawnaja-Straße|line:31.2860,58.5195 31.2920,58.5210 31.2990,58.5222
+r|1|1100|1778|~|Ilyina Street|Iljina-Straße|line:31.2858,58.5188 31.2930,58.5165 31.3015,58.5150
+x|1|1180|1494|~|Gotland Court|Gotenhof|l:31.2848,58.5172
+x|0|1190|1494|~|St. Peter's Court (Hanse)|Peterhof (Hanse)|l:31.2858,58.5200
+w|1|1584|||White Tower|Weißer Turm|l:31.2693,58.5126
+x|1|1951|||Excavations: birch bark letters|Ausgrabungen: Birkenrindenbriefe|l:31.2768,58.5262
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+t|0|1050||~|Saint Sophia Cathedral|Sophienkathedrale|l:31.27667,58.52222
+x|0|1862|||Millennium Monument|Denkmal Tausend Jahre Russland|l:31.27523,58.52115
+t|1|1198|||Saviour Church on Nereditsa|Erlöserkirche (Nereditsa)|l:31.31147,58.49742
+t|0|1106|||Antoniev Monastery|Antoniuskloster|at:31.287178,58.53997,937
+t|0|1113|||Saint Nicholas Cathedral||at:31.28524,58.517786,730
+t|0|1374|||Church of the Transfiguration on Ilyina Street||at:31.295589,58.517446,283
+t|1|1207|||Church of St. Paraskevi||at:31.285519,58.518243,296
+t|0|1117|||Katholikon of the Antoniev Monastery||at:31.287976,58.540427,968
+t|0|1103|||Annunciation Church, Gorodishche||l:31.29908,58.49422
+t|0|1893|||Peter and Paul catholic church in Veliky Novgorod|Kirche der Heiligen Apostel Peter und Paul in Weliki Nowgorod|at:31.272831,58.528525,796
+s|0|1987|||Drama Theatre in Veliky Novgorod||at:31.281871,58.529704,3816
+t|0|1162|||Dukhov Convent||at:31.272209,58.532423,336
+t|1|1192|||Sts. Peter and Paul Church||at:31.258812,58.509353,314
+t|1|1536|||Saints Boris and Gleb Church in Plotniki||at:31.291104,58.531091,405
+t|1|1526|||Church of Apostle Philipp and Saint Nicholas|Philippus- und Nikolauskirche|at:31.293768,58.515393,566
+t|1|1130|||Saint John the Baptist Church at Opoki||at:31.286077,58.519761,346
+t|1|1381|||Saint Demetrius Church||at:31.290209,58.522395,509
+t|1|1383|||Church of John the Apostle on Vitka||l:31.29171,58.53264
+t|1|1519|||Kliment church||at:31.28991,58.521332,306
+o|1|1812|||Kremliovskiy Park||l:31.27250,58.52222
+t|1|1219|||Former Saint Michael church||at:31.263776,58.519493,303
+t|1|1467|||Saint Simeon Church in Zverin Monastery||at:31.276421,58.536331,219
+t|1|1356|||Saint George Church in the Market Place||at:31.28666,58.519357,195
+t|1|1902|||Desyatinny Monastery||l:31.26453,58.51792
+t|1|1407|||Saint Blaise Church on Volosova Street||at:31.269722,58.517598,160
+t|1|1510|||Holy Myrrhbearers Church||at:31.284483,58.517537,593
+t|1|1529|||Saint Procopius church||at:31.285071,58.517421,217
+t|1|1421|||St John the Alms Giver Church||at:31.275525,58.507629,258
+t|1|1379|||Church of the Nativity of the Theotokos on Mikhalitsa||l:31.29759,58.52522
+x|1|1673|||Clock Tower|Uhrturm|at:31.275388,58.522865,303
+n|1|1997|||Pankowka German military cemetery|Deutscher Soldatenfriedhof Pankowka|at:31.224059,58.501327,20146
+t|1|1554|||Nikolo-Kochanovskaya church||at:31.27772,58.528666,320
+t|1|1312|||Saint Nicholas the White church||at:31.278011,58.535077,361
+t|1|1899|||Church of the Protection of the Theotokos||at:31.276371,58.536034,826
+t|1|1198|||Elijah church on Slavno||at:31.291523,58.511068,510
+t|1|1759|||Church of the Entrance into Jerusalem in Veliky Novgorod||at:31.27684,58.521614,587
+t|1|1463|||Церковь Сергия Радонежского (Великий Новгород)||at:31.275576,58.522706,177
+t|1|1300|||Saint Michael the Archangel Church||at:31.285718,58.516134,373
+t|1|1362|||Annunciation Church on Market Place||at:31.286099,58.516253,288
+t|1|1557|||Church of Venerable Michael Maleinos on Mikhalitsa||at:31.297221,58.524875,437
