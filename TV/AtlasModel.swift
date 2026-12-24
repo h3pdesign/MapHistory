@@ -34,8 +34,11 @@ final class AtlasModel {
     /// Journeys to show first: nil for Cook and Forster, otherwise a type or an empty text for all.
     @ObservationIgnored private var journeys:String?
 
-    init(area:String,chart:String,query:String) {
+    /// An event that opens at the start, by its number.
+    @ObservationIgnored private var first:Int?
+    init(area:String,chart:String,query:String,event:Int?=nil) {
         discovery=false
+        first=event
         self.chart=chart.isEmpty ? .relief:.named(chart)
         self.area=area
         eventQuery=query
@@ -64,6 +67,7 @@ final class AtlasModel {
         filterExpeditions()
         tune()
         if discovery {if journeys==nil {showCook()} else {show(found)}} else {home(jump:true)}
+        if let event=events.first(where:{ $0.id==first }) {visit(event)}
         #if DEBUG
         let at=(UserDefaults.standard.string(forKey:"at") ?? "").split(separator:",").compactMap { Double($0) }
         if UserDefaults.standard.bool(forKey:"flat") {camera.set(flat:true)}
@@ -223,7 +227,7 @@ final class AtlasModel {
         (Connections.of(event)?.ties ?? []).compactMap { tie in events.first { $0.id==tie.id }.map { ($0,tie.reason) } }.sorted { $0.0.year<$1.0.year }
     }
     /// The other regions to which an invention belongs.
-    func themes(of event:Event)->[AtlasData.Area] {
+    static func themes(of event:Event,except area:String="")->[AtlasData.Area] {
         guard event.groups.contains("9") else {return []}
         return event.groups.filter { !"AUMn9".contains($0) && String($0) != area }.compactMap { AtlasData.area(String($0)) }
     }

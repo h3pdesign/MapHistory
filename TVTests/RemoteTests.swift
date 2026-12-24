@@ -69,7 +69,7 @@ final class RemoteTests: XCTestCase {
 
     /// The website's own maps, drawn by its code. The Roman world opens with its map and the buttons that belong to it.
     func testRomanMap() {
-        let app=launch("history/6")
+        let app=launch("history/7")
         let credit=app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Itiner-e'")).firstMatch
         XCTAssertTrue(credit.waitForExistence(timeout:30))
         sleep(2)
@@ -88,7 +88,7 @@ final class RemoteTests: XCTestCase {
 
     /// Close up, a city shows its plan. In full screen the crosshair opens the card of a town.
     func testEgyptMap() {
-        let app=launch("history/5",["-at","31.13,29.976,7000"])
+        let app=launch("history/6",["-at","31.13,29.976,7000"])
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'OpenStreetMap'")).firstMatch.waitForExistence(timeout:30))
         sleep(2)
         snapshot("Giza")
@@ -306,6 +306,64 @@ final class RemoteTests: XCTestCase {
         XCTAssertFalse(app.images["Drawing: Morse telegraph line"].exists,name)
         XCTAssertTrue(close.exists)
         snapshot("Linked event open")
+    }
+
+    /// The wall of inventions opens from the list of events, filters by period, leads on to the next one and to the map.
+    func testInventionWall() {
+        let app=launch("history",["-region","9"])
+        let browse=app.buttons["Browse all inventions"]
+        XCTAssertTrue(app.buttons["Map"].waitForExistence(timeout:20))
+        focus(browse,.down,in:app)
+        remote.press(.select)
+        let first=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'invention '")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout:20))
+        sleep(2)
+        snapshot("Inventions")
+        focus(app.buttons["1700–1799"],.down,in:app)
+        remote.press(.select)
+        sleep(2)
+        remote.press(.down)
+        sleep(1)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'invention ' AND hasFocus == true")).firstMatch.exists)
+        snapshot("Inventions of a period")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Show on the map"].waitForExistence(timeout:5))
+        sleep(1)
+        let place=app.staticTexts.matching(NSPredicate(format:"label MATCHES '[0-9]+ / [0-9]+'")).firstMatch,before=place.label
+        focus(app.buttons["nextInvention"],.up,in:app)
+        remote.press(.select)
+        sleep(1)
+        XCTAssertNotEqual(place.label,before)
+        snapshot("One invention")
+        remote.press(.menu)
+        sleep(1)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'invention ' AND hasFocus == true")).firstMatch.exists,"The wall has lost its place")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Show on the map"].waitForExistence(timeout:5))
+        sleep(1)
+        focus(app.buttons["Show on the map"],.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout:10))
+        sleep(2)
+        snapshot("Invention on the map")
+    }
+
+    /// From the start page, the map opens above the wall, and Back leads to the wall again.
+    func testInventionsFromStart() {
+        let app=launch("inventions")
+        let first=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'invention '")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout:20))
+        focus(first,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Show on the map"].waitForExistence(timeout:5))
+        sleep(1)
+        focus(app.buttons["Show on the map"],.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:15))
+        sleep(3)
+        snapshot("From the start page")
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["Show on the map"].waitForExistence(timeout:5))
     }
 
     /// The siege of Syracuse goes from step to step.

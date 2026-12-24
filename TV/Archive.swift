@@ -38,6 +38,10 @@ struct Connections: Decodable, Sendable {
     /// Number and year of the US patent from which the drawing comes.
     let patent:[Int]?
     let ties:[Tie]
+    func caption(_ tr:Lang)->String {
+        guard let patent else {return tr("Simplified drawing","Vereinfachte Zeichnung")}
+        return tr("Patent drawing, US ","Patentzeichnung, US ")+patent[0].formatted(.number.locale(Locale(identifier:tr.de ? "de":"en")))+" (\(patent[1]))"
+    }
     private static let all:[String:Connections]=CollectionFiles.read("connections") ?? [:]
     static func of(_ event:Event)->Connections? {all[String(event.id)]}
 }
