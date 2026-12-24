@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,slim,strength,vector,vectors,town,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,slim,strength,vector,vectors,town,write,veil} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
@@ -51,13 +51,13 @@ export function mongolMap(draw){
   function base(screen,view){
     if(!map)return
     const {ctx,finish}=softEdge(screen,view,'mongols')
-    const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),[year,realms]=stageOf(map.stages,view.years)
+    const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),[year,realms]=stageOf(map.stages,view.years)
     if(size>40)refine()
     const from=size>40&&detail||map
     if(note)caption(year)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    for(const {tint,id} of realms){
+    if(fade)for(const {tint,id} of realms){
       const rings=from.shapes[id].filter(seen)
       if(!rings.length)continue
       const mongol=tint<5
@@ -65,7 +65,7 @@ export function mongolMap(draw){
       rings.forEach(ring)
       ctx.globalAlpha=alpha*(mongol?.3:.2);ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*(mongol?.6:.45);ctx.fillStyle=tints[tint];ctx.fill('evenodd')
-      ctx.globalAlpha=solid*(mongol?.85:.5);ctx.strokeStyle=mongol?ink.edge:ink.border;ctx.lineWidth=mongol?1.3:.7;ctx.stroke()
+      ctx.globalAlpha=solid*(mongol?.85:.5)*fade;ctx.strokeStyle=mongol?ink.edge:ink.border;ctx.lineWidth=mongol?1.3:.7;ctx.stroke()
     }
     const near=Math.max(0,Math.log2(size/6)),width=Math.min(3,1+near*.4),kinds=[[],[],[],[]]
     if(!view.noRoutes)for(const r of from.routes)if((r.kind===0||r.kind===2||size>7)&&seen(r))kinds[r.kind].push(r)

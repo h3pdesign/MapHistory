@@ -38,6 +38,8 @@ export function rounded({points}){
   }
   return measure(points,0)
 }
+// The same from points as they are.
+export const measured=(numbers,unit=1e6)=>measure(new (unit>1e6?Float64Array:Float32Array)(numbers),0)
 // The place at a screen offset from the middle of the map, and the middle that puts a place at
 // such an offset. Offsets beyond the globe count as its rim.
 function onGlobe(x,y,scale){

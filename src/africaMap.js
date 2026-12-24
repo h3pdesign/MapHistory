@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,slim,strength,vectors,town,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,slim,strength,vectors,town,write,veil} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
@@ -7,7 +7,7 @@ import {rounded} from './curve.js'
 // scripts/africa.py builds the data.
 const tints=['#c98a63','#c9606c','#e0b84a','#4f97a6','#b78fa6','#8fa3bf']
 const ink={border:'#5d4034',road:'#8c4a1c',text:'#33211a',realm:'#6b2f20',land:'#6b5a43',halo:'#fbf5e4'}
-const fills={c:'#a8321f',t:'#fbf5e4',h:'#2c7186',r:'#5b3a7a',n:'#8a6b4a',x:'#ad9268',s:'#ffffff',g:'#e0b04c'}
+const fills={c:'#a8321f',t:'#fbf5e4',h:'#2c7178',r:'#5b3a7a',n:'#8a6b4a',x:'#ad9268',s:'#ffffff',g:'#e0b04c'}
 // Screen pixels per degree from which each class of place appears.
 const steps=[4,11,26],serif='Georgia,"Times New Roman",serif'
 // More centuries than this overlap too much for realms that only show a phase.
@@ -39,11 +39,11 @@ export function africaMap(draw){
   }
   function base(ctx,view){
     if(!map)return
-    const {size,seen,line,ring}=begin(ctx,view),{alpha,years}=view,solid=strength(alpha)
+    const {size,seen,line,ring}=begin(ctx,view),{years}=view,fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha)
     const long=!years||years[1]-years[0]>LONG
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    for(const {rings,tint} of shown(map.realms,years)){
+    if(fade)for(const {rings,tint} of shown(map.realms,years)){
       const near=rings.filter(seen)
       if(!near.length)continue
       ctx.beginPath()
@@ -51,8 +51,8 @@ export function africaMap(draw){
       ctx.globalAlpha=alpha*(long?.12:.28);ctx.fillStyle=ink.halo;ctx.fill('evenodd')
       ctx.globalAlpha=alpha*(long?.4:.55);ctx.fillStyle=tints[tint];ctx.fill('evenodd')
       // Borders are only known roughly, so they are soft.
-      ctx.globalAlpha=solid*.16;ctx.strokeStyle=ink.border;ctx.lineWidth=5;ctx.stroke()
-      ctx.globalAlpha=solid*.6;ctx.lineWidth=.9;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([])
+      ctx.globalAlpha=solid*.16*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=5;ctx.stroke()
+      ctx.globalAlpha=solid*.6*fade;ctx.lineWidth=.9;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([])
     }
     const ways=size>7&&!view.noRoutes?shown(map.trade,years).filter(r=>seen(r.line)):[],roads=ways.map(r=>r.line)
     for(const r of ways)tappable(view,r.about,{lines:[r.line]})

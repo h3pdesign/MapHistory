@@ -1,6 +1,6 @@
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
-import {begin,free,read,shape,strength,vector,vectors,town,write} from './vectorMap.js'
+import {begin,free,read,shape,strength,vector,vectors,town,write,veil} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 
 // Europe in 1812: states, capitals and fortresses below the routes of the campaigns.
@@ -35,12 +35,12 @@ export function napoleonMap(draw){
   function base(screen,view){
     if(!map)return
     const {ctx,finish}=softEdge(screen,view,'napoleon')
-    const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha)
+    const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha)
     if(size>40)refine()
     const fine=size>40&&detail
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    map.states.forEach((s,i)=>{
+    if(fade)map.states.forEach((s,i)=>{
       const rings=(fine?detail.states[i]:s.rings).filter(seen)
       if(!rings.length)return
       ctx.beginPath()
@@ -52,7 +52,7 @@ export function napoleonMap(draw){
     function stroke(kind,colour,width,opacity,dash=[]){
       ctx.beginPath()
       for(const b of borders)if(b.kind===kind)line(b,!dash.length)
-      ctx.globalAlpha=solid*opacity;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.setLineDash(dash)
+      ctx.globalAlpha=solid*opacity*fade;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.setLineDash(dash)
       ctx.stroke()
     }
     // Borders between powers, inside the Confederation, and around the French Empire.
