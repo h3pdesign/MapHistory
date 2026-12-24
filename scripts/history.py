@@ -17,8 +17,9 @@ INDEX,NOTES = 2048,64
 # Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
 # Seven Years' War, French Revolution (0), Denmark (6), Louis XIV (8). 9 marks inventions. Small letters: r Russian Empire, g Britain and Scotland, p Prussia,
 # a Arctic, s Antarctica, i Spanish, Portuguese and Dutch expansion, e British expansion overseas,
-# c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfb'
+# c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
+# k crusades and crusader states.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbk'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -228,6 +229,11 @@ for i,r in enumerate(events):
     if 'f' in r[2]:continue
     if inside(r[5],r[6],gaul) or 8.5<=r[5]<=9.6 and 41.35<=r[6]<=43.05 or r[15] in explorers or french.search(r[9]+' '+r[11]) and not any(w in t for t in (r[7],r[9]) for w in passing):
         events[i]=(*r[:2],r[2]+'f',*r[3:])
+# The crusades: the Levant and Cyprus from 1095 to the end of Hospitaller Rhodes, and events anywhere that name crusaders, their orders or main opponents.
+crusading=re.compile(r"\b(?:C|c)rusad|Templar|Hospitaller|Saladin|Teutonic Order is|Knights settle|Jacques de Molay|\bRhodes falls|Siege of Rhodes")
+for i,r in enumerate(events):
+    if 'k' not in r[2] and r[3]!='x' and '9' not in r[2] and 1095<=r[0]<=1530 and (32<=r[5]<=39.5 and 29.2<=r[6]<=38 and r[0]<=1522 or crusading.search(r[9]+' '+r[11])):
+        events[i]=(*r[:2],r[2]+'k',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
