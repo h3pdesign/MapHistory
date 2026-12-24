@@ -1,5 +1,5 @@
 import {language} from './i18n.js'
-import {begin,read,shape,strength} from './vectorMap.js'
+import {begin,read,shape,strength,veil} from './vectorMap.js'
 import {landYear} from './phoeniciaMap.js'
 
 // The Roman state for any year from 91 BCE to 284 CE: provinces, client states, land held for a few
@@ -93,7 +93,7 @@ export function romanPhases(draw){
     return state
   }
   function base(ctx,view){
-    const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),{fills,lost,lines}=state
+    const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),{fills,lost,lines}=state
     if(size>26)refine()
     const areas=size>26&&detail||data.areas
     function trace(list){

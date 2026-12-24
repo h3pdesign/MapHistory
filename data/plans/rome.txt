@@ -1,0 +1,291 @@
+# Ancient Rome. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Ground of the city: the archaic town, the Republic inside its wall, and the great city of the emperors
+g|9|-753|-378||-||poly:12.4812,41.8938 12.4835,41.8953 12.4868,41.8948 12.4900,41.8925 12.4895,41.8890 12.4880,41.8862 12.4845,41.8868 12.4815,41.8885 12.4800,41.8905
+g|9|-378|-60||-||poly:12.4803,41.8878 12.4790,41.8906 12.4812,41.8934 12.4822,41.8950 12.4835,41.8956 12.4858,41.8985 12.4875,41.9007 12.4905,41.9032 12.4943,41.9063 12.4965,41.9078 12.4987,41.9074 12.5003,41.9050 12.5017,41.9018 12.5023,41.8979 12.5014,41.8958 12.5008,41.8930 12.5005,41.8900 12.4985,41.8880 12.4952,41.8856 12.4935,41.8838 12.4915,41.8838 12.4896,41.8790 12.4870,41.8778 12.4829,41.8801 12.4800,41.8805 12.4775,41.8820 12.4772,41.8835 12.4785,41.8857
+g|9|-60|||-||poly:12.4750,41.9112 12.4775,41.9118 12.4840,41.9088 12.4884,41.9095 12.4960,41.9110 12.5020,41.9088 12.5045,41.9080 12.5090,41.9070 12.5100,41.9000 12.5103,41.8975 12.5155,41.8915 12.5186,41.8888 12.5150,41.8875 12.5087,41.8857 12.4990,41.8822 12.5030,41.8755 12.5015,41.8735 12.4940,41.8740 12.4870,41.8767 12.4805,41.8762 12.4720,41.8735 12.4700,41.8755 12.4708,41.8800 12.4740,41.8840 12.4690,41.8835 12.4650,41.8860 12.4630,41.8887 12.4650,41.8915 12.4676,41.8922 12.4672,41.8960 12.4645,41.9000 12.4680,41.9018 12.4725,41.9035 12.4747,41.9060
+h|3||||Tiber|Tiber|water:Tevere
+# Walls, bridges and aqueducts
+w|1|-378|270|~|Servian Wall|Servianische Mauer|line:12.4803,41.8874 12.4806,41.8895 12.4803,41.8912 12.4812,41.8934 12.4822,41.8950 12.4835,41.8956 12.4850,41.8962 12.4868,41.8964 12.4860,41.8975 12.4858,41.8987 12.4875,41.9007 12.4905,41.9032 12.4943,41.9063 12.4965,41.9078 12.4987,41.9074 12.5003,41.9050 12.5011,41.9028 12.5017,41.9018 12.5024,41.8998 12.5023,41.8979 12.5014,41.8958 12.5008,41.8930 12.5005,41.8900 12.4985,41.8880 12.4970,41.8866 12.4952,41.8856 12.4935,41.8840 12.4915,41.8838 12.4900,41.8815 12.4896,41.8790 12.4870,41.8778 12.4845,41.8792 12.4829,41.8801 12.4822,41.8804 12.4800,41.8805 12.4775,41.8820 12.4772,41.8835 12.4785,41.8857 12.4803,41.8874
+w|0|271|||Aurelian Walls|Aurelianische Mauer|line:12.4747,41.9075 12.4748,41.9113 12.4760,41.9115 12.4788,41.9120 12.4800,41.9103 12.4834,41.9092 12.4850,41.9088 12.4875,41.9090 12.4884,41.9095 12.4904,41.9097 12.4929,41.9107 12.4950,41.9108 12.4970,41.9108 12.4989,41.9106 12.5002,41.9099 12.5013,41.9093 12.5024,41.9085 12.5039,41.9079 12.5050,41.9083 12.5085,41.9088 12.5099,41.9054 12.5070,41.9044 12.5075,41.9025 12.5084,41.9008 12.5095,41.8989 12.5103,41.8975 12.5128,41.8951 12.5143,41.8937 12.5153,41.8920 12.5152,41.8914 12.5162,41.8903 12.5186,41.8890 12.5183,41.8884 12.5170,41.8878 12.5151,41.8874 12.5146,41.8876 12.5121,41.8868 12.5093,41.8859 12.5087,41.8857 12.5068,41.8851 12.5052,41.8843 12.5030,41.8831 12.5007,41.8829 12.4990,41.8823 12.4987,41.8816 12.4998,41.8800 12.5007,41.8792 12.5025,41.8782 12.5030,41.8770 12.5025,41.8765 12.5027,41.8755 12.5028,41.8740 12.5015,41.8735 12.4993,41.8733 12.4970,41.8733 12.4944,41.8738 12.4916,41.8749 12.4905,41.8759 12.4888,41.8771 12.4869,41.8767 12.4850,41.8765 12.4829,41.8765 12.4814,41.8766 12.4805,41.8762 12.4775,41.8746 12.4719,41.8735 12.4700,41.8755 12.4699,41.8785 12.4712,41.8810 12.4745,41.8838
+w|3|271|||-||line:12.4738,41.8841 12.4722,41.8841 12.4695,41.8848 12.4665,41.8868 12.4640,41.8884 12.4616,41.8887 12.4646,41.8894 12.4668,41.8912 12.4676,41.8923 12.4690,41.8931
+w|3|271||~|-||line:12.4698,41.8925 12.4690,41.8942 12.4675,41.8965 12.4655,41.8982 12.4645,41.8997 12.4655,41.9012 12.4685,41.9018 12.4715,41.9026 12.4738,41.9042 12.4747,41.9075
+x|2|271|||Porta Flaminia||l:12.4760,41.9113
+x|2|271|||Porta Pinciana||osm:Porta Pinciana
+x|2|271||~|Porta Salaria||l:12.4981,41.9107
+x|2|271|||Porta Nomentana||l:12.5021,41.9086
+x|1|271|||Porta Tiburtina||osm:Porta San Lorenzo
+x|1|52|||Porta Praenestina (Porta Maggiore)||osm:Porta Maggiore
+x|2|271|||Porta Asinaria||osm:Porta Asinaria
+x|2|271|||Porta Metrovia||l:12.4988,41.8822
+x|2|271|||Porta Latina||l:12.5025,41.8765
+x|1|271|||Porta Appia||osm:Porta San Sebastiano
+x|2|271||~|Porta Ardeatina||l:12.4944,41.8739
+x|1|271|||Porta Ostiensis||l:12.4815,41.8763
+x|2|271||~|Porta Portuensis||l:12.4735,41.8838
+x|2|271||~|Porta Aurelia||l:12.4615,41.8887
+x|2|271|||Porta Septimiana||l:12.4676,41.8922
+x|2|-378|||Porta Capena||l:12.4910,41.8840
+x|2|-378|||Porta Collina||l:12.4987,41.9073
+x|2|-378|||Porta Esquilina (Arch of Gallienus)|Porta Esquilina (Gallienusbogen)|osm:Arco di Gallieno
+x|3|-378|||Porta Viminalis||l:12.5016,41.9020
+x|2|10|||Porta Caelimontana (Arch of Dolabella)|Porta Caelimontana (Dolabellabogen)|osm:Porta Caelimontana
+x|3|-378||?|Porta Carmentalis||l:12.4805,41.8911
+x|3|-378||?|Porta Trigemina||l:12.4801,41.8872
+x|3|-378||~|Porta Fontinalis||l:12.4832,41.8954
+x|3|-378||~|Porta Raudusculana||l:12.4829,41.8801
+x|3|-378||~|Porta Naevia||l:12.4896,41.8790
+r|2|-179|||Pons Aemilius||line:12.4785,41.8892 12.4804,41.8896
+r|2|-62|||Pons Fabricius||line:12.4779,41.8913 12.4785,41.8908
+r|2|-46|||Pons Cestius||line:12.4770,41.8903 12.4776,41.8898
+r|2|-12||~|Pons Agrippae||line:12.4703,41.8920 12.4712,41.8926
+r|2|60||~|Pons Neronianus||line:12.4631,41.9009 12.4650,41.9002
+r|1|134|||Pons Aelius|Aeliusbrücke|line:12.4664,41.9026 12.4666,41.9013
+r|3|-600|-100|?|Pons Sublicius||line:12.4786,41.8879 12.4800,41.8881
+r|3|280||~|Pons Probi||line:12.4768,41.8848 12.4783,41.8858
+q|1|52||~|Aqua Claudia||line:12.5152,41.8914 12.5130,41.8903 12.5110,41.8893 12.5071,41.8876 12.5045,41.8872 12.5015,41.8868 12.4985,41.8862 12.4958,41.8851 12.4952,41.8856
+q|3|80||~|-||line:12.4952,41.8856 12.4935,41.8864 12.4915,41.8869 12.4896,41.8871 12.4886,41.8874
+q|2|-144||~|Aqua Marcia, Tepula and Iulia|Aqua Marcia, Tepula und Iulia|line:12.5152,41.8916 12.5128,41.8951 12.5105,41.8972 12.5084,41.9008 12.5060,41.9025 12.5016,41.9030
+q|2|-19||~|Aqua Virgo||line:12.4822,41.9090 12.4838,41.9050 12.4838,41.9027 12.4826,41.9008 12.4805,41.8996 12.4784,41.8994
+q|3|-312|52|?|Aqua Appia (underground)|Aqua Appia (unterirdisch)|line:12.5152,41.8914 12.5044,41.8889 12.4968,41.8850 12.4912,41.8838 12.4830,41.8830 12.4802,41.8868
+# Streets. Where a street of today keeps the line of the ancient one, road takes it from there
+r|0|-220|||Via Lata||road:Via del Corso
+r|1|-312|||Via Appia||line:12.4900,41.8845 12.4925,41.8829 12.4957,41.8800 12.4972,41.8784 12.5015,41.8735 12.5030,41.8715
+r|1|-300|||Via Latina||road:Via di Porta Latina
+r|1|-300||~|Alta Semita||road:Via Venti Settembre+road:Via del Quirinale
+r|1|-300||~|Vicus Longus||line:12.4866,41.8946 12.4885,41.8965 12.4907,41.8996 12.4940,41.9026 12.4963,41.9040
+r|1|-300|||Vicus Patricius||road:Via Urbana
+r|1|-300|||Clivus Suburanus||road:Via in Selci
+r|2|-300||~|Argiletum||line:12.4857,41.8928 12.4868,41.8936 12.4885,41.8945 12.4915,41.8947 12.4936,41.8948
+r|1|-600|||Via Sacra||road:Via Sacra
+r|2|-600|||Via Nova||road:Via Nova
+r|2|-600|||Clivus Capitolinus||road:Clivus Capitolinus
+r|2|-600|||Clivus Victoriae||road:Clivus Victoriae
+r|2|-600|||Vicus Iugarius||road:Vico Jugario
+r|2|-600||~|Vicus Tuscus||line:12.4856,41.8918 12.4848,41.8910 12.4838,41.8902 12.4828,41.8893
+r|2|-200|||Clivus Scauri||line:12.4903,41.8861 12.4912,41.8863 12.4923,41.8864
+r|2|-238|||Clivus Publicius||road:Clivo dei Publicii
+r|2|-300||~|Vicus Armilustri||road:Via di Santa Sabina
+r|2|-300||~|Vicus Piscinae Publicae||road:Viale Aventino
+r|2|-200||~|Via Tecta (Via Recta)||road:Via dei Coronari
+r|2|-200|||Via Aurelia||road:Via della Lungaretta
+r|2|-200||~|Via Triumphalis||road:Via di San Gregorio
+r|2|-300||~|Via Labicana||line:12.4943,41.8905 12.5000,41.8900 12.5025,41.8897 12.5075,41.8900 12.5150,41.8911 12.5195,41.8890
+r|2|-300||~|Via Praenestina||line:12.5014,41.8958 12.5040,41.8942 12.5075,41.8930 12.5120,41.8920 12.5152,41.8914 12.5200,41.8913
+r|2|-300||~|Via Tiburtina||line:12.5014,41.8958 12.5050,41.8960 12.5103,41.8975 12.5150,41.8990
+r|2|-300||~|Via Nomentana||line:12.4987,41.9073 12.5021,41.9086 12.5045,41.9105
+r|2|-300||~|Via Salaria||line:12.4987,41.9073 12.4981,41.9107 12.4992,41.9130
+r|2|-300||~|Via Ostiensis||line:12.4801,41.8872 12.4785,41.8850 12.4790,41.8800 12.4815,41.8763 12.4800,41.8730
+r|2|-100||~|Via Portuensis||line:12.4765,41.8880 12.4735,41.8838 12.4700,41.8800
+r|2|-200||~|Via Asinaria||line:12.5040,41.8870 12.5087,41.8857 12.5110,41.8835
+# Hills and districts
+j|1||||Capitolium|Kapitol|l:12.4826,41.8930
+j|1||||Palatinus|Palatin|l:12.4868,41.8895
+j|1||||Aventinus|Aventin|l:12.4808,41.8834
+j|1||||Caelius|Caelius|l:12.4962,41.8868
+j|1||||Esquilinus|Esquilin|l:12.5025,41.8930
+j|1||||Oppius|Oppius|l:12.4962,41.8931
+j|1||||Cispius|Cispius|l:12.4975,41.8972
+j|1||||Viminalis|Viminal|l:12.4945,41.8995
+j|1||||Quirinalis|Quirinal|l:12.4888,41.9010
+j|1||||Pincius (Collis hortulorum)|Pincio (Collis hortulorum)|l:12.4835,41.9080
+j|1||||Campus Martius|Marsfeld|l:12.4750,41.9015
+j|1||||Transtiberim|Trastevere|l:12.4705,41.8880
+j|1||||Ianiculum|Ianiculum|l:12.4632,41.8915
+j|1||||Vaticanum|Vaticanum|l:12.4575,41.9010
+j|1||||Subura|Subura|l:12.4920,41.8953
+j|2||||Velabrum|Velabrum|l:12.4835,41.8898
+j|2||||Velia|Velia|l:12.4895,41.8920
+j|2||||Emporium|Emporium|l:12.4715,41.8800
+# Forum Romanum
+a|0|-600|||Forum Romanum||poly:12.48465,41.89262 12.48605,41.89200 12.48585,41.89175 12.48440,41.89235
+x|1|-29|||Curia Iulia||osm:Curia Iulia
+x|2|-338||~|Rostra||rect:12.48460,41.89262,24,10,28
+x|1|203|||Arch of Septimius Severus|Septimius-Severus-Bogen|osm:Arco di Settimio Severo@12.4847,41.8928
+x|1|-46|||Basilica Iulia||temple:12.48474,41.89193,101,49,120
+x|1|-179|||Basilica Aemilia||temple:12.48614,41.89267,96,32,128
+t|1|-497|||Temple of Saturn|Saturntempel|temple:12.48423,41.89242,36,22,25
+t|1|-367||~|Temple of Concord|Concordiatempel|temple:12.48428,41.89284,45,24,26
+t|2|87|||Temple of Vespasian|Vespasianstempel|temple:12.48394,41.89268,33,22,118
+x|1|-78|||Tabularium||osm:Palazzo Senatorio
+t|1|-484|||Temple of Castor|Castortempel|temple:12.48570,41.89172,50,30,27
+t|2|-29|||Temple of the Deified Caesar|Tempel des Divus Iulius|temple:12.48624,41.89196,27,26,118
+x|3|-19|||Arch of Augustus|Augustusbogen|osm:Arco di Augusto
+x|2|-600|||Regia||rect:12.48652,41.89190,27,12,118
+t|1|-600|||Temple of Vesta|Vestatempel|circle:12.48622,41.89170,15
+x|1|-600|||House of the Vestals|Haus der Vestalinnen|court:12.48682,41.89133,110,46,118,12
+t|1|141|||Temple of Antoninus and Faustina|Tempel des Antoninus und der Faustina|osm:Tempio di Antonino e Faustina@12.4866,41.8921
+t|2|307|||Temple of Romulus|Romulustempel|osm:Tempio di Romolo
+x|0|312|||Basilica of Maxentius|Maxentiusbasilika|temple:12.48845,41.89190,100,65,118
+t|0|135|||Temple of Venus and Roma|Tempel der Venus und der Roma|court:12.48978,41.89077,145,100,108,6+rect:12.48978,41.89077,100,46,108
+x|1|81|||Arch of Titus|Titusbogen|osm:Arco di Tito
+x|3|-7|||Lapis Niger||rect:12.48505,41.89277,10,9,30
+x|3|-184|-46|~|Basilica Porcia||rect:12.48478,41.89300,30,20,30
+x|3|608|||Column of Phocas|Phokassäule|circle:12.48476,41.89246,8
+x|3|-445|||Lacus Curtius||rect:12.48512,41.89232,10,8,118
+x|3|-20|||Horrea Agrippiana||rect:12.48505,41.89084,55,45,30
+x|3|80||~|Horrea Vespasiani||rect:12.48765,41.89105,60,50,28
+# Capitol
+t|0|-509||~|Temple of Jupiter Optimus Maximus|Jupitertempel|temple:12.48180,41.89240,62,54,155
+t|2|-344||?|Temple of Juno Moneta|Tempel der Juno Moneta|rect:12.48320,41.89392,40,25,125
+t|3|-192|||Temple of Veiovis|Veiovistempel|rect:12.48352,41.89279,26,16,28
+j|3||||Tarpeian Rock|Tarpejischer Fels|l:12.4826,41.8915
+# Imperial forums
+a|1|-46|||Forum of Caesar|Caesarforum|court:12.48515,41.89362,124,45,140,8
+t|2|-46|||Temple of Venus Genetrix|Tempel der Venus Genetrix|temple:12.48473,41.89417,33,23,140
+a|0|-2|||Forum of Augustus|Augustusforum|court:12.48650,41.89408,110,82,50,9
+t|1|-2|||Temple of Mars Ultor|Tempel des Mars Ultor|temple:12.48687,41.89431,47,36,50
+a|1|97|||Forum of Nerva|Nervaforum|court:12.48680,41.89335,114,42,50,4
+t|3|97|||Temple of Minerva|Minervatempel|rect:12.48715,41.89362,24,18,50
+a|1|75|||Temple of Peace|Friedenstempel|court:12.48768,41.89275,135,110,140,12
+a|0|112|||Forum of Trajan|Trajansforum|court:12.48540,41.89482,120,92,140,14
+x|0|112|||Basilica Ulpia||temple:12.48461,41.89550,150,58,50
+x|0|113|||Trajan's Column|Trajanssäule|osm:Colonna di Traiano
+t|2|125||?|Temple of the Deified Trajan|Tempel des Divus Traianus|temple:12.48385,41.89618,55,32,140
+x|1|110|||Trajan's Markets|Trajansmärkte|osm:Museo dei Fori Imperiali+osm:Corpo Centrale
+x|3|123|||Athenaeum of Hadrian|Athenaeum Hadrians|rect:12.48345,41.89590,45,22,75
+# Palatine
+b|1|15||~|House of Tiberius|Haus des Tiberius|rect:12.48590,41.89000,150,115,35
+b|0|92|||Palace of the emperors|Kaiserpaläste|court:12.48655,41.88884,130,82,40,24+court:12.48680,41.88800,100,80,40,22
+s|2|92|||Stadium of the palace|Palaststadion|circus:12.48750,41.88760,160,48,225
+b|2|-28|||House of Augustus|Haus des Augustus|osm:Casa di Augusto
+b|3|-75|||House of Livia|Haus der Livia|rect:12.48576,41.88920,30,22,40
+t|1|-28|||Temple of Apollo|Apollontempel|osm:Tempio di Apollo
+t|2|-191|||Temple of Magna Mater|Tempel der Magna Mater|temple:12.48482,41.88945,33,17,40
+t|3|-294|||Temple of Victory|Victoriatempel|rect:12.48515,41.88931,33,19,40
+t|2|221||~|Temple of Elagabalus|Tempel des Elagabal|poly:12.48853,41.89023 12.48960,41.88998 12.48904,41.88872 12.48779,41.88910
+x|2|203||~|Septizodium||rect:12.48880,41.88575,90,14,25
+m|2|195|||Severan baths|Severische Thermen|osm:Terme di Massenzio+osm:Arcate severiane
+b|3|64|||Cryptoporticus of Nero|Kryptoportikus Neros|line:12.48690,41.89010 12.48605,41.88925
+x|3|-750||~|Hut of Romulus|Hütte des Romulus|circle:12.48462,41.88925,6
+# Valley of the Colosseum, Oppian and Esquiline
+s|0|80|||Colosseum|Kolosseum|osm:Colosseo
+s|1|90|||Ludus Magnus||rect:12.49490,41.88995,100,72,105+oval:12.49490,41.88995,63,42,105
+x|2|90|||Meta Sudans||circle:12.49068,41.89007,16
+x|2|64|||Colossus of Nero|Koloss des Nero|rect:12.49099,41.89087,17,15,108
+x|0|315|||Arch of Constantine|Konstantinsbogen|osm:Arco di Costantino
+b|1|64|104|~|Golden House of Nero|Goldenes Haus Neros|rect:12.49555,41.89125,240,60,97
+h|2|64|72|~|Lake of Nero's palace|See im Palast Neros|oval:12.49235,41.89025,200,165,105
+m|2|80||~|Baths of Titus|Titusthermen|court:12.49365,41.89135,125,110,8,10+rect:12.49365,41.89165,105,45,98
+m|0|109|||Baths of Trajan|Trajansthermen|court:12.49700,41.89245,315,300,36,10+rect:12.49725,41.89275,190,150,126
+x|2|109|||Cisterns (Sette Sale)|Zisternen (Sette Sale)|osm:Cisterna delle Sette Sale
+a|2|-7|64|~|Portico of Livia|Portikus der Livia|court:12.49640,41.89420,115,75,35,10
+a|3|64||~|Portico of Livia (rebuilt)|Portikus der Livia (erneuert)|court:12.49640,41.89420,115,75,35,10
+x|2|-30|||Auditorium of Maecenas|Auditorium des Maecenas|osm:Auditorium di Mecenate
+x|2|226|||Nymphaeum of Severus Alexander|Nymphäum des Severus Alexander|osm:Ninfeo di Alessandro Severo
+x|2|320|||So-called Minerva Medica|Sogenannte Minerva Medica|circle:12.51189,41.89398,30
+x|3|-20||?|Market of Livia|Markt der Livia|court:12.50060,41.89700,80,50,60,8
+o|2|-30||~|Gardens of Maecenas|Gärten des Maecenas|poly:12.5018,41.8950 12.5040,41.8938 12.5028,41.8915 12.5012,41.8922
+o|2|20||~|Horti Lamiani|Horti Lamiani|poly:12.5045,41.8958 12.5085,41.8942 12.5075,41.8920 12.5042,41.8932
+o|2|260||~|Horti Liciniani|Horti Liciniani|poly:12.5095,41.8955 12.5128,41.8943 12.5140,41.8925 12.5100,41.8930
+t|2|80||~|Temple of Isis|Isistempel|osm:Tempio di Iside a via Labicana
+t|2|352||~|Basilica Liberiana (Santa Maria Maggiore)||osm:Basilica di Santa Maria Maggiore
+# Caelian and Lateran
+t|1|75|||Temple of the Deified Claudius|Tempel des Divus Claudius|court:12.49190,41.88795,200,180,160,14+rect:12.49190,41.88795,52,32,70
+x|2|100||~|Castra Peregrina||rect:12.49500,41.88450,110,70,150
+x|2|193|312|~|Barracks of the imperial horse guards|Kaserne der Gardereiter|rect:12.50560,41.88590,150,110,95
+t|0|318|||Lateran Basilica|Lateranbasilika|osm:Basilica di San Giovanni in Laterano
+t|3|432|||Lateran Baptistery|Lateranbaptisterium|osm:Battistero Lateranense
+t|1|468|||Santo Stefano Rotondo||osm:Basilica di Santo Stefano Rotondo+circle:12.49670,41.88465,64,40
+t|3|410|||Santi Giovanni e Paolo||osm:Basilica dei Santi Giovanni e Paolo
+t|3|390|||San Clemente||osm:Basilica di San Clemente al Laterano
+# South-east: the Sessorian palace
+s|1|220|||Amphitheatrum Castrense||oval:12.51508,41.88765,88,76,95,45,33
+b|2|220||~|Sessorian Palace|Sessorium|rect:12.51600,41.88870,200,110,110
+s|1|215|275|~|Circus Varianus||circus:12.52030,41.88765,565,120,105
+n|2|-30|||Tomb of the baker Eurysaces|Grab des Bäckers Eurysaces|osm:Sepolcro del fornaio Eurisace
+t|3|40|||Underground basilica|Unterirdische Basilika|rect:12.51647,41.89179,12,9,100
+# Circus Maximus and cattle market
+s|0|-600|-46|~|Circus Maximus (early track)|Circus Maximus (frühe Bahn)|circus:12.48555,41.88610,620,110,127
+s|0|-46|||Circus Maximus||circus:12.48555,41.88610,620,140,127
+x|3|81|||Arch of Titus in the Circus|Titusbogen im Circus|rect:12.48848,41.88435,17,15,127
+t|1|-300|||Temple of Portunus|Portunustempel|osm:Tempio di Portuno
+t|1|-120|||Temple of Hercules Victor|Tempel des Hercules Victor|osm:Tempio di Ercole Vincitore
+x|2|-500||?|Ara Maxima of Hercules|Ara Maxima des Hercules|rect:12.48155,41.88808,31,22,100
+x|2|350|||Arch of Janus|Janusbogen|osm:Arco di Giano
+x|3|204|||Arch of the Argentarii|Argentarierbogen|osm:Arco degli Argentari
+t|2|-560|||Temples of Fortuna and Mater Matuta|Tempel der Fortuna und der Mater Matuta|rect:12.48095,41.89072,20,20,170+rect:12.48125,41.89066,20,20,170
+t|2|-260|||Three temples of the Forum Holitorium|Drei Tempel am Forum Holitorium|rect:12.47985,41.89125,26,13,65+rect:12.47994,41.89108,31,15,65+rect:12.48000,41.89092,26,11,65
+a|2|-600||~|Forum Boarium||poly:12.4806,41.8896 12.4824,41.8892 12.4822,41.8882 12.4808,41.8880
+t|2|-293||~|Temple of Aesculapius|Äskulaptempel|rect:12.47800,41.89035,35,18,130
+# Aventine and the river port
+t|2|-540||?|Temple of Diana|Dianatempel|temple:12.48300,41.88360,65,36,45
+t|2|-392||?|Temple of Juno Regina|Tempel der Juno Regina|rect:12.47935,41.88440,45,25,45
+m|2|105||~|Baths of Sura|Thermen des Sura|rect:12.48340,41.88410,75,55,60
+m|2|252||~|Baths of Decius|Deciusthermen|rect:12.48110,41.88280,95,65,50
+t|3|425|||Santa Sabina||osm:Basilica di Santa Sabina all'Aventino
+x|1|-193|||Porticus Aemilia||rect:12.47409,41.88000,487,60,53
+x|1|-108||~|Horrea Galbana||court:12.47470,41.87860,200,155,53,25
+x|1|-30|||Monte Testaccio||oval:12.47620,41.87600,250,190,0
+n|1|-12|||Pyramid of Cestius|Cestiuspyramide|osm:Piramide di Caio Cestio
+# Via Appia
+m|0|216|||Baths of Caracalla|Caracallathermen|court:12.49210,41.87875,400,340,135,14+rect:12.49260,41.87925,214,112,135
+n|2|-298|||Tomb of the Scipios|Grab der Scipionen|rect:12.50041,41.87590,18,16,130
+x|3|205|||So-called Arch of Drusus|Sogenannter Drususbogen|osm:Arco di Druso
+n|3|10|||Columbaria of the Vigna Codini|Kolumbarien der Vigna Codini|rect:12.50130,41.87520,22,14,40
+t|3|-388||?|Temple of Mars|Marstempel|rect:12.50330,41.87150,30,18,140
+# Southern Campus Martius
+s|1|-221|||Circus Flaminius||poly:12.47870,41.89225 12.47830,41.89165 12.47540,41.89265 12.47590,41.89335
+a|1|-146|||Portico of Octavia|Portikus der Octavia|court:12.47870,41.89300,132,119,15,8+rect:12.47848,41.89300,40,20,15+rect:12.47892,41.89300,40,20,15
+a|3|-29||~|Portico of Philippus|Portikus des Philippus|court:12.47740,41.89345,110,90,15,8
+s|0|-13|||Theatre of Marcellus|Marcellustheater|theatre:12.47935,41.89190,130,225
+t|2|-34|||Temple of Apollo Sosianus|Tempel des Apollo Sosianus|temple:12.47958,41.89240,40,21,15
+t|3|-296|||Temple of Bellona|Bellonatempel|rect:12.47990,41.89244,40,20,15
+s|1|-13|||Theatre of Balbus|Balbustheater|theatre:12.47775,41.89435,95,270
+a|3|-13|||Crypta Balbi||court:12.47895,41.89440,65,50,95,7
+s|0|-55|||Theatre of Pompey|Pompeiustheater|theatre:12.47375,41.89520,150,97
+a|1|-55|||Portico of Pompey|Portikus des Pompeius|court:12.47560,41.89498,180,135,97,10
+x|1|-55|||Curia of Pompey, where Caesar was killed|Curia des Pompeius, Ort des Mordes an Caesar|rect:12.47655,41.89525,24,21,97
+t|1|-290|||Four Republican temples|Vier Tempel der Republik|rect:12.47682,41.89566,27,15,97+circle:12.47690,41.89540,19+rect:12.47682,41.89518,30,17,97+rect:12.47680,41.89492,37,23,97
+a|2|-106||~|Porticus Minucia||court:12.47830,41.89545,110,95,5,8
+t|3|-179||~|Temple in Via delle Botteghe Oscure (Nymphs?)|Tempel in der Via delle Botteghe Oscure (Nymphen?)|rect:12.47915,41.89530,40,22,5
+# Central Campus Martius
+t|0|-27|||Pantheon||osm:Pantheon
+x|2|-25|||Basilica of Neptune|Neptunbasilika|rect:12.47680,41.89818,45,20,85
+m|1|-19||~|Baths of Agrippa|Agrippathermen|rect:12.47690,41.89715,120,85,355
+h|3|-19||~|Stagnum of Agrippa|Stagnum Agrippae|rect:12.47555,41.89700,150,80,355
+a|1|-26||~|Saepta Iulia||court:12.47820,41.89840,310,120,355,14
+x|2|-7||~|Diribitorium||rect:12.47825,41.89655,118,43,85
+t|1|-43||~|Sanctuary of Isis and Serapis|Heiligtum der Isis und des Serapis|court:12.47950,41.89830,230,60,355,6
+a|2|81||~|Porticus Divorum||court:12.48030,41.89640,195,75,355,8
+m|1|62||~|Baths of Nero|Nerothermen|rect:12.47480,41.89935,190,120,356
+s|0|86|||Stadium of Domitian|Stadion des Domitian|circus:12.47317,41.89905,275,106,354
+s|2|92||~|Odeon of Domitian|Odeon des Domitian|theatre:12.47270,41.89655,95,60
+t|1|145|||Temple of the Deified Hadrian|Tempel des Divus Hadrianus|osm:Tempio di Adriano
+t|2|119||~|Temple of Matidia|Tempel der Matidia|rect:12.47750,41.90010,65,38,355
+x|0|193|||Column of Marcus Aurelius|Mark-Aurel-Säule|circle:12.47999,41.90085,9
+x|3|161||~|Column of Antoninus Pius|Säule des Antoninus Pius|rect:12.47850,41.90130,12,12,0
+# Northern Campus Martius
+n|0|-28|||Mausoleum of Augustus|Augustusmausoleum|osm:Mausoleo di Augusto
+x|1|-9||~|Ara Pacis (first site)|Ara Pacis (erster Standort)|rect:12.47965,41.90300,12,11,20
+x|2|-10||~|Horologium of Augustus|Sonnenuhr des Augustus|rect:12.47830,41.90150,70,12,18
+t|1|274||~|Temple of the Sun|Sonnentempel|court:12.48080,41.90290,126,86,340,8+circle:12.48080,41.90290,30
+x|3|41||~|Arch of Claudius|Claudiusbogen|rect:12.48105,41.89885,15,8,80
+x|3|303||~|Arcus Novus of Diocletian|Arcus Novus Diokletians|rect:12.48131,41.89811,15,8,80
+o|1|-60||~|Gardens of Lucullus|Gärten des Lucullus|poly:12.4808,41.9072 12.4835,41.9086 12.4850,41.9060 12.4828,41.9048
+# Quirinal, Viminal and beyond
+o|1|-34||~|Gardens of Sallust|Gärten des Sallust|poly:12.4910,41.9055 12.4965,41.9085 12.4988,41.9076 12.4972,41.9100 12.4920,41.9095 12.4895,41.9075
+x|2|126|||Hall in the Gardens of Sallust|Saal in den Gärten des Sallust|circle:12.49693,41.90809,26
+t|1|217||~|Temple of Serapis|Serapistempel|rect:12.48565,41.89885,135,98,115
+m|1|315||~|Baths of Constantine|Konstantinsthermen|rect:12.48760,41.89865,150,90,40
+t|2|-293||?|Temple of Quirinus|Quirinustempel|temple:12.48860,41.90110,57,37,55
+t|3|94||?|Temple of the Flavian family|Tempel des flavischen Geschlechts|court:12.49310,41.90480,110,80,55,8
+m|0|305|||Baths of Diocletian|Diokletiansthermen|court:12.49880,41.90290,380,365,60,12+rect:12.49855,41.90320,250,170,150
+x|0|23|||Castra Praetoria||poly:12.50500,41.90800 12.50866,41.90891 12.51004,41.90536 12.50706,41.90439
+# Across the Tiber
+s|2|-2|||Naumachia of Augustus|Naumachie des Augustus|oval:12.47130,41.88760,536,357,45
+n|0|139|||Mausoleum of Hadrian|Hadriansmausoleum|osm:Castel Sant’Angelo
+s|1|40|160|~|Circus of Gaius and Nero|Circus des Gaius und Nero|circus:12.45430,41.90160,500,95,270
+t|0|333||~|Old St Peter's Basilica|Alt-Sankt-Peter|rect:12.45380,41.90220,120,64,90+court:12.45510,41.90220,60,55,90,8
+s|3|109||~|Naumachia of Trajan|Naumachie Trajans|circus:12.46030,41.90770,300,120,8
+n|3|-20||?|Meta Romuli||rect:12.46360,41.90266,30,30,0
+x|3|180|||Excubitorium of the fire brigade|Wache der Feuerwehr|rect:12.47265,41.88935,22,14,100
+b|2|-20|||Villa Farnesina|Villa Farnesina|rect:12.46670,41.89370,90,45,150
+t|3|-120||~|Syrian sanctuary|Syrisches Heiligtum|rect:12.46520,41.88420,35,14,100
+o|2|-44||?|Gardens of Caesar|Gärten Caesars|poly:12.4640,41.8850 12.4690,41.8830 12.4695,41.8790 12.4650,41.8800
+# Remains that OpenStreetMap draws in detail
+z||-600|||-||poly:12.4836,41.8930 12.4851,41.8931 12.4880,41.8925 12.4906,41.8913 12.4911,41.8905 12.4908,41.8893 12.4896,41.8865 12.4868,41.8864 12.4836,41.8893 12.4850,41.8915
+z||-50|||-||poly:12.4840,41.8960 12.4850,41.8960 12.4875,41.8936 12.4880,41.8932 12.4868,41.8925 12.4843,41.8945
+z||216|||-||poly:12.4898,41.8795 12.4915,41.8806 12.4950,41.8788 12.4928,41.8768
+z||-290|||-||poly:12.4764,41.8959 12.4772,41.8959 12.4772,41.8949 12.4764,41.8949
+z||109|||-||poly:12.4940,41.8923 12.4984,41.8936 12.4990,41.8922 12.4983,41.8904 12.4940,41.8908

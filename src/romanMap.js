@@ -1,7 +1,7 @@
 import {campaignMap} from './campaignMap.js'
 import {romanPhases} from './romanPhases.js'
 import {phoeniciaMap} from './phoeniciaMap.js'
-import {begin,free as clear,tappable,read,shape,strength,vector,vectors} from './vectorMap.js'
+import {begin,free as clear,tappable,read,shape,strength,vector,vectors,veil} from './vectorMap.js'
 
 // The Roman Empire around 200 CE as lines and labels, so it stays sharp at every zoom. When the visible
 // years end between 91 BCE and 284 CE, the map shows the territory of that time instead.
@@ -44,7 +44,7 @@ export function romanMap(draw){
   function base(ctx,view){
     if(!map)return
     routes.settle(view.years);early.campaigns.settle(view.years)
-    const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),phase=phases.pick(view.years),past=before(view.years)
+    const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),phase=phases.pick(view.years),past=before(view.years)
     if(past)return early.base(ctx,{...view,years:past})
     const year=phase?.year??200
     if(size>26)refine()
@@ -59,7 +59,7 @@ export function romanMap(draw){
       rings.forEach(ring)
       ctx.globalAlpha=alpha*.3;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.36;ctx.fillStyle=tints[p.tint];ctx.fill('evenodd')
-      ctx.globalAlpha=solid*.5;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
+      ctx.globalAlpha=solid*.5*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
     })
     function stroke(items,colour,width,opacity=1,dash=[]){
       ctx.beginPath()

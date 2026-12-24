@@ -1,0 +1,381 @@
+"""Build the ground plans of ancient cities and sites: python3 scripts/plans.py SOURCES
+
+Reads data/plans and writes public/plans: map.json (what lies where), one file for each city, and one for each square of
+five degrees with the remains of the sites in sites.txt.
+
+SOURCES holds extracts of Overture Maps release 2026-12-16.0, which come from OpenStreetMap (ODbL), as parquet files:
+rome_, alex_ and ist_ building, infrastructure, land_use, segment and water, for the boxes in CITIES, and sites_ building,
+infrastructure and land_use for the circles in sites.txt. Needs pyarrow, numpy and Shapely.
+
+A line in a city file holds
+  kind | rank | first year | last year | certainty | English | German | shape
+kind      g ground of the city, h water, i land that is now under water or built over, w wall, q aqueduct or canal, r street,
+          j district or hill, a square, t temple or church, x other building, s theatre, circus or stadium, m baths, b palace,
+          f fortress, n tomb, o garden, z area whose surveyed remains are drawn without names
+rank      from 0 (its name shows first) to 3
+years     empty means open; below zero BCE
+certainty empty: known outline; ~: simplified; ?: position or shape uncertain
+German    empty means the same as in English; the name - means none
+shape     parts joined by +. Points are lon,lat, or along;across in metres from the origin line of the file.
+          Azimuths count clockwise from north. Lengths are in metres.
+  osm:Name[@lon,lat]  road:Name  walls:Name      outlines and lines in OpenStreetMap; water:Name takes the area of the river
+  rect:POINT,length,width,azimuth        temple: the same with an inner cella        court: the same and the depth of its wings
+  theatre:POINT,diameter,azimuth of the stage        circle:POINT,diameter[,inner diameter]
+  oval:POINT,length,width,azimuth[,arena length,width]        circus:POINT,length,width,azimuth of the round end
+  poly:POINTS  line:POINTS  way:POINTS,width  grid:along,across (streets inside the ground of the city)  l:POINT (name only)
+"""
+import collections
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+import pyarrow.parquet as pq
+import shapely
+from shapely import affinity
+from shapely.geometry import LineString, MultiLineString, Point, Polygon, box
+from shapely.ops import linemerge, unary_union
+
+root, source = Path(__file__).resolve().parents[1], Path(sys.argv[1])
+METRES = 111195
+
+# id: extract and box. src/plans.js has the names and years.
+CITIES = {
+    'rome': ('rome', [12.44, 41.86, 12.55, 41.93]),
+    'alexandria': ('alex', [29.84, 31.14, 29.97, 31.23]),
+    'constantinople': ('ist', [28.90, 40.98, 29.01, 41.05]),
+}
+# Classes of buildings that are never ancient.
+MODERN = set('''residential house apartments detached terrace roof greenhouse hotel retail industrial commercial office school shed garage
+garages hut public warehouse service university hospital kiosk civic government allotment_house shelter parking train_station mosque college
+farm_auxiliary transportation dormitory semidetached_house farm barn toilets stable bungalow cabin guardhouse supermarket static_caravan
+kindergarten sports_centre stadium grandstand carport cowshed sty bunker'''.split())
+# Words for ancient remains in the names of OpenStreetMap, their kind, and the English word.
+WORDS = [
+    ('s', r'^arena (di|in pula)|^ar[èe]nes d|^les ar[èe]nes|anfiteatro|amphith|amfitheat|αμφιθ|amfiteat|amphitheater|amfiteatr', 'Amphitheatre'),
+    ('s', r'teatro (romano|antico|greco|grande|piccolo|di dion|ellen)|th[ée][âa]tre (antique|romain|gall)|theat(re|er) of|ancient theat|roman theat|greek theat|αρχα[ίι]ο θ[έε]ατρο|r[öo]mi?s?c?h?e?s? theater|antik tiyatro|^tiyatro$|^theatre$|^theater$|odeon|odeion|ωδε[ίι]ο|bouleuterion|circo romano|hippodrom|stadion$|στ[άα]διο αρχ|^stadium of|المسرح الروماني|المسرح اله|north theater', 'Theatre'),
+    ('t', r'tempio|temple d|temple of|^temple|ναός (του|της) (δ[ίι]α|απ|αθην|αρτ|ποσ|ηρ|ασκ|αφρ)|templo (de|romano)|tapınağ|tapınak|jupiterov hram|tempel|capitolium|kapitol|pantheon|parthenon|παρθεν|erechth|ερ[έε]χθ|serap|maison carr[ée]e', 'Temple'),
+    ('m', r'terme (di|del|roman|centr|stab|sub|dei|della)|thermes|thermae|roman bath|r[öo]mische? (therm|bad)|baths of|hamam[ıi] \(roma|bäder|kaisertherm|barbaratherm|termas romanas|римске терме|velike gradske terme|roman baths', 'Baths'),
+    ('b', r'^domus|^casa (di|del|dei|della|degli|delle|dell)|^villa (di|dei|del|roman|adri)|^insula|roman villa|villa romaine|^maison (d|a)', 'House'),
+    ('n', r'mausole|tomba|tumulo|tomb of|heroon|ηρ[ώω]ο|necropol|hypog|halikarnas mozolesi|маузолеј', 'Tomb'),
+    ('x', r'basilica (di mass|ulpia|roman|civil|foren)|foro |forum|fòrum|agora|αγορ[άα]|στο[άα]|^stoa|gymnas|palaestra|palestra|ginnasio|macellum|horrea|arco di|arc de triomphe|arch of|triumph|nymph|ninfeo|porta nigra|propyl|προπ[ύυ]λ|treasury|θησαυρ|tholos|bibliot.*(cels|adr)|library of (cels|had)|tetrapylon|colonn|roman ruins|principia|praetor|porte de mars|porta (rosa|pr[æa]tor)|muraille romaine|muralla romana|trophée des alpes|pont du gard|acueducto de seg|forumul|bazilika na man|vestibul|roman (stoa|villa)|kaiserth', 'Ruins'),
+]
+# What stands on or beside a site but is no part of it.
+NOT = r"""muse[oou]|museum|m[üu]ze|musée|μουσε|متحف|αρχαιολογικ|hotel|ristorante|restaurant|gasthof|caf[eé]|bar |cinema|shop$|cineland|\bb&b\b|auto si|
+kiosk|cabina|biglietter|ticket|visitor|ingresso|entrance$|eingang|antiquarium|anqituarium|parking|toilet|bus station|cable car|esterco|museum shop|
+albergo|auberge|farmac|parrocchia|chiesa|église|iglesia|igreja|biblioteca|misericordia|missioni|direttore|sede |sediul|pensiune|societ[ày]|jeunes|
+poste italiane|fondazione|ospizio|fabbricato|servizi|san paolino|san pantaleo|san salvatore|madonna|plastico|palazzo d|club$|on the sea|caesarstone|
+diving|shopping|mall$|bank of|επ[ώω]ν|national bank|antiques|workshop|replica|vod[áa]rna|housami|verrière|torre (di san|del faro|laura|di velia|del coltel|árabe|8|28)|
+villa (athena|aurea|ettore|vergil)|saint (paraskevi|john)|agia|ayios|св\.""".replace('\n', '')
+# In living towns names mislead (a gymnasium is a school, a temple a church), so what counts there was picked by hand.
+ONLY = r"""^(arena di|ar[èe]nes d|les ar[èe]nes|acueducto de seg|temple de diane|tempio di (vesta|giove|diana)|tempio della sibilla|anfiteatro|resti del primo anf|macellum|obelisco del tempio|arco di (traiano|druso|ottaviano|riccardo)|
+teatro (romano|greco)|mausoleo di (pomponio|galla)|domus (del chir|romane)|capitolium|colonne di san lor|porta pr|mausoleo candia|colonnato romano|
+odeon of h|parthenon|old parth|erech|stoa of att|αρχα[ίι]|ancient theat|north theater|theatre$|temple of|halikarnas|apollon|roman theat|east baths|upper temple|
+macellum|nymph|the (baths of pl|temple|north tet|roman baths|great city)|amphith|principia|praetor|triumph|porta praet|casa del mitreo|templo (de |romano)|
+amfiteatre|teatro|roman walls|muralla|maison carr|pont du|théâtre (antique|du nym)|théatre antique|thermes de const|arc de triomphe|temple d.(auguste|cyb)|pseudo-temple|
+trophée|porte de mars|porta nigra|matronentempel|römische (thermen|forumsth)|hafentempel|tempel auf|caerleon roman|amfitea|vestib|jupiterov|velike|bazilika na man|
+gymnasium$|εκθ|παρθ|ερ[έε]χ|στο[άα] |ωδε|τα |νυμφ|tapınak|antik tiyatro|iznik|i̇znik|المسرح|arch of|roman temple|حم|معبد)""".replace('\n', '')
+
+
+def read(name):
+    rows = pq.read_table(source / f'{name}.parquet').to_pylist()
+    shapes = shapely.from_wkb([r['geometry'] for r in rows])
+    return rows, shapes, shapely.STRtree(shapes)
+
+
+def named(row):
+    return (row['names'] or {}).get('primary') or ''
+
+
+def rings(shape):
+    out = []
+    for p in shapely.get_parts(shape):
+        if p.geom_type == 'Polygon' and not p.is_empty:
+            out.append([p.exterior, *p.interiors])
+    return out
+
+
+def pack(coords):
+    """Points in millionths of a degree, each counted from the one before."""
+    now = np.round(np.asarray(coords)[:, :2] * 1e6).astype(int)
+    keep = np.r_[True, np.any(np.diff(now, axis=0) != 0, axis=1)]
+    now = now[keep]
+    return np.vstack([now[:1], np.diff(now, axis=0)]).ravel().tolist()
+
+
+def simple(shape, by=2.5e-6):
+    return shapely.make_valid(shape.simplify(by))
+
+
+class City:
+    def __init__(self, name):
+        self.name = name
+        extract, self.box = CITIES[name]
+        self.layers = {t: read(f'{extract}_{t}') for t in ('building', 'infrastructure', 'land_use', 'segment', 'water')}
+        self.by = collections.defaultdict(list)
+        for t, (rows, shapes, _) in self.layers.items():
+            for row, shape in zip(rows, shapes):
+                if named(row):
+                    self.by[t, named(row)].append(shape)
+        self.origin = None
+        self.ground = None
+
+    def point(self, text):
+        if ';' in text:
+            along, across = map(float, text.split(';'))
+            lon, lat, azimuth = self.origin
+            a = math.radians(azimuth)
+            east, north = along * math.sin(a) - across * math.cos(a), along * math.cos(a) + across * math.sin(a)
+            return lon + east / METRES / math.cos(math.radians(lat)), lat + north / METRES
+        lon, lat = map(float, text.split(','))
+        return lon, lat
+
+    def lay(self, shape, where, azimuth):
+        """A shape drawn in metres, its long axis to the north, turned and put in its place."""
+        lon, lat = where
+        shape = affinity.rotate(shape, -azimuth, origin=(0, 0))
+        return affinity.affine_transform(shape, [1 / METRES / math.cos(math.radians(lat)), 0, 0, 1 / METRES, lon, lat])
+
+    def part(self, text):
+        how, rest = text.split(':', 1)
+        if how == 'l':
+            return Point(self.point(rest))
+        if how in ('poly', 'line', 'way'):
+            width = None
+            if how == 'way':
+                rest, width = rest.rsplit(',', 1)
+            points = [self.point(p) for p in rest.split()]
+            if how == 'poly':
+                return shapely.make_valid(Polygon(points))
+            if how == 'line':
+                return LineString(points)
+            k = math.cos(math.radians(points[0][1]))
+            flat = LineString([(x * k, y) for x, y in points]).buffer(float(width) / 2 / METRES, cap_style='flat')
+            return affinity.affine_transform(flat, [1 / k, 0, 0, 1, 0, 0])
+        if how == 'grid':
+            along, across = map(float, rest.split(','))
+            out = [LineString([self.point(f'{i * along};-3000'), self.point(f'{i * along};3000')]) for i in range(-9, 11)]
+            out += [LineString([self.point(f'-3500;{i * across}'), self.point(f'3500;{i * across}')]) for i in range(-6, 5) if i]
+            return MultiLineString(out).intersection(self.ground.buffer(-2e-4))
+        if how in ('osm', 'road', 'water', 'walls'):
+            name, _, near = rest.partition('@')
+            layers = {'osm': ('building', 'land_use', 'infrastructure'), 'road': ('segment',), 'water': ('water',), 'walls': ('infrastructure',)}[how]
+            for layer in layers:
+                found = [s for s in self.by[layer, name] if s.geom_type != 'Point' and (how not in ('osm',) or 'Polygon' in s.geom_type)]
+                if near and found:
+                    at = Point(self.point(near))
+                    found = [min(found, key=lambda s: s.distance(at))]
+                if found:
+                    break
+            else:
+                raise SystemExit(f'{self.name}: no {text}')
+            area = box(*self.box)
+            if how == 'osm':
+                return shapely.make_valid(unary_union(found))
+            if how == 'water':
+                # Only the parts that are areas; lines along them would be drawn twice.
+                river = [s for r, s in zip(*self.layers['water'][:2]) if r['subtype'] == 'river' and 'Polygon' in s.geom_type]
+                return unary_union(river).intersection(area)
+            merged = unary_union(found).intersection(area)
+            if how == 'walls' and 'Polygon' in ' '.join(s.geom_type for s in found):
+                return merged
+            return linemerge(merged) if merged.geom_type == 'MultiLineString' else merged
+        # The rest are shapes in metres around one point.
+        if ';' in rest:
+            where, *numbers = rest.split(',')
+        else:
+            lon, lat, *numbers = rest.split(',')
+            where = f'{lon},{lat}'
+        where, n = self.point(where), [float(v) for v in numbers]
+        if how == 'circle':
+            shape = Point(0, 0).buffer(n[0] / 2, 16)
+            if len(n) > 1:
+                shape = shape.difference(Point(0, 0).buffer(n[1] / 2, 16))
+            return self.lay(shape, where, 0)
+        if how == 'theatre':
+            size, azimuth = n
+            r = size / 2
+            half = Point(0, 0).buffer(r, 24).intersection(box(-r, -r, r, r * .12))
+            stage = Point(0, 0).buffer(r * .36, 16).intersection(box(-r, -r, r, r * .12))
+            return self.lay(half.difference(stage).union(box(-r * .85, r * .2, r * .85, r * .42)), where, azimuth)
+        long, wide, azimuth = n[:3]
+        frame = box(-wide / 2, -long / 2, wide / 2, long / 2)
+        if how == 'court':
+            shape = frame.difference(frame.buffer(-n[3], join_style='mitre'))
+        elif how == 'temple':
+            inner = box(-wide * .3, -long * .36, wide * .3, long * .24)
+            shape = frame.difference(inner).union(inner.buffer(-wide * .06, join_style='mitre'))
+        elif how == 'oval':
+            shape = affinity.scale(Point(0, 0).buffer(1, 24), wide / 2, long / 2)
+            if len(n) > 3:
+                shape = shape.difference(affinity.scale(Point(0, 0).buffer(1, 24), n[4] / 2, n[3] / 2))
+        elif how == 'circus':
+            r = wide / 2
+            whole = box(-r, -long / 2, r, long / 2 - r).union(Point(0, long / 2 - r).buffer(r, 16))
+            depth = wide * .16
+            shape = whole.difference(whole.buffer(-depth)).union(box(-wide * .02, -long * .28, wide * .02, long * .3))
+        elif how == 'rect':
+            shape = frame
+        else:
+            raise SystemExit(f'{self.name}: unknown shape {text}')
+        return self.lay(shape, where, azimuth)
+
+    def build(self):
+        items, zones = [], []
+        for number, line in enumerate((root / f'data/plans/{self.name}.txt').read_text().splitlines(), 1):
+            if not line or line[0] == '#':
+                continue
+            if line.startswith('origin '):
+                self.origin = tuple(map(float, line[7:].split(',')))
+                continue
+            fields = line.split('|')
+            if len(fields) != 8:
+                raise SystemExit(f'{self.name} {number}: {len(fields)} fields')
+            kind, rank, first, last, sure, english, german, text = fields
+            shapes = [self.part(p) for p in text.split('+')]
+            if kind == 'g':
+                self.ground = shapes[0]
+            years = [int(first) if first else None, int(last) if last else None]
+            if kind == 'z':
+                zones.append((shapes[0], years))
+                continue
+            items.append(entry(kind, int(rank or 3), years, {'': 0, '~': 1, '?': 2}[sure], english, german, shapes))
+        ruins = []
+        for zone, years in zones:
+            outlines, walls = remains([zone], self.layers['building'], self.layers['infrastructure'], 'a')
+            ruins.append([years, [[pack(r.coords) for r in p] for _, _, s in outlines for p in rings(s)], [pack(w.coords) for w in walls]])
+        return {'items': items, 'ruins': ruins}
+
+
+def entry(kind, rank, years, sure, english, german, shapes):
+    areas, lines, dots = [], [], []
+    for shape in shapes:
+        for part in shapely.get_parts(shape):
+            {'Polygon': areas, 'LineString': lines, 'LinearRing': lines, 'Point': dots}.get(part.geom_type, []).append(part)
+    if areas:
+        big = max(areas, key=lambda s: s.area)
+        spot = unary_union([shapely.make_valid(a) for a in areas]).centroid
+        west, _, east, _ = big.bounds
+        half = (east - west) / 2
+    elif lines:
+        long = max(lines, key=lambda s: s.length)
+        spot, half = long.interpolate(.5, normalized=True), 0
+    else:
+        spot, half = dots[0], 0
+    name = '' if english == '-' else english
+    # A ring that a line closes stays a line; the rings of an area follow each other in one list.
+    return [kind, rank, *years, sure, name, german if german and german != '-' else name, round(spot.x, 6), round(spot.y, 6), round(half, 6),
+            [pack(r.coords) for a in areas for p in rings(simple(a)) for r in p], [pack(s.simplify(4e-6).coords) for s in lines]]
+
+
+def remains(zones, buildings, structures, ancient, more=()):
+    """Outlines (kind, name, shape) and walls inside the zones. Outside purely ancient ground only names tell what is old.
+    ancient: 'a' for all buildings, 'n' for all with a name, '' for those named after ancient things."""
+    outlines, walls = {}, {}
+    for zone in zones:
+        rows, shapes, tree = buildings
+        for i in tree.query(zone, 'intersects'):
+            row, shape = rows[i], shapes[i]
+            if 'Polygon' not in shape.geom_type or row['sources'][0]['dataset'] != 'OpenStreetMap':
+                continue
+            name = named(row)
+            kind = next((k for k, pattern, _ in WORDS if re.search(pattern, name, re.I)), None)
+            if not kind and (not ancient or ancient == 'n' and not name or row['class'] in MODERN or row['subtype'] in ('residential', 'commercial', 'industrial', 'education', 'medical')):
+                continue
+            if kind and not ancient and row['class'] in MODERN - {'public', 'civic', 'roof', 'stadium'}:
+                continue
+            if re.search(NOT, called(name, row), re.I) or re.search(NOT, name, re.I) or not ancient and name and not re.search(ONLY, name, re.I):
+                continue
+            outlines[i] = (kind or 'x', name, simple(shape))
+        # Some ruins are mapped as areas, walls or bridges.
+        for n, (rows, shapes, tree) in enumerate([structures, *more]):
+            for i in tree.query(zone, 'intersects'):
+                name = named(rows[i])
+                kind = name and next((k for k, pattern, _ in WORDS if re.search(pattern, name, re.I)), None)
+                if not kind or not ancient and not re.search(ONLY, name, re.I) or re.search(NOT, name, re.I) or rows[i]['class'] in ('information', 'artwork', 'viewpoint') or name in {o[1] for o in outlines.values()}:
+                    continue
+                if 'Polygon' in shapes[i].geom_type and shapes[i].area * METRES ** 2 < 60000 and dict(rows[i]['source_tags'] or []).get('historic'):
+                    outlines[n + 1, i] = (kind, name, simple(shapes[i]))
+        rows, shapes, tree = structures
+        if ancient:
+            for i in tree.query(zone, 'intersects'):
+                if rows[i]['class'] in ('wall', 'city_wall', 'defensive', 'aqueduct'):
+                    for part in shapely.get_parts(shapes[i]):
+                        if part.geom_type == 'Polygon':
+                            part = part.exterior
+                        if part.geom_type in ('LineString', 'LinearRing') and part.length > 1e-5:
+                            walls[i, len(walls)] = LineString(part.coords).simplify(4e-6)
+    return list(outlines.values()), list(walls.values())
+
+
+# Names of remains in English, as far as a pattern gives them safely.
+TRANSLATE = [(r"^Tempio (?:di|del|della|dei|degli|dell['’])\s*", 'Temple of '), (r"^Casa (?:di|del|della|dei|degli|delle|dell['’])\s*", 'House of '),
+             (r"^Terme (?:di|del|della|dei|dell['’])\s*", 'Baths of '), (r'^Teatro Romano.*', 'Roman theatre'), (r'^Anfiteatro.*', 'Amphitheatre'),
+             (r'^Teatro Greco.*', 'Greek theatre'), (r'^(Amphithéâtre|Amfiteatro|Anfiteatro).*', 'Amphitheatre'), (r'^Théâtre (antique|romain).*', 'Roman theatre'),
+             (r'^Römisches Theater.*', 'Roman theatre'), (r'^Antik Tiyatro.*|^Tiyatro$', 'Theatre'), (r'^Temple d[eu]( la)? |^Temple d[’\']', 'Temple of ')]
+
+
+def called(row_name, row):
+    names = row['names'] or {}
+    common = dict(names.get('common') or [])
+    if common.get('en'):
+        return common['en']
+    for pattern, english in TRANSLATE:
+        if re.search(pattern, row_name):
+            return re.sub(pattern, english, row_name)
+    return row_name
+
+
+def main():
+    out = root / 'public/plans'
+    out.mkdir(exist_ok=True)
+    save = lambda name, data: (out / f'{name}.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
+    index = {'sites': []}
+    for name in CITIES:
+        city = City(name)
+        data = city.build()
+        save(name, data)
+        print(name, len(data['items']), 'items', sum(len(r[1]) for r in data['ruins']), 'remains', sum(len(r[2]) for r in data['ruins']), 'walls')
+    buildings, structures, grounds = (read(f'sites_{t}') for t in ('building', 'infrastructure', 'land_use'))
+    english = {}
+    for row in buildings[0]:
+        if named(row):
+            english.setdefault(named(row), called(named(row), row))
+    cells = collections.defaultdict(list)
+    for line in (root / 'data/plans/sites.txt').read_text().splitlines():
+        if not line or line[0] == '#':
+            continue
+        modern, ancient, where, radius, flag = line.split('|')
+        lon, lat = map(float, where.split(','))
+        if any(b[0] < lon < b[2] and b[1] < lat < b[3] for _, b in CITIES.values()):
+            continue
+        k = math.cos(math.radians(lat))
+        zone = affinity.affine_transform(Point(0, 0).buffer(int(radius) / METRES, 24), [1 / k, 0, 0, 1, lon, lat])
+        outlines, walls = remains([zone], buildings, structures, flag, [grounds])
+        cell = f'{math.floor(lon / 5) * 5}_{math.floor(lat / 5) * 5}'
+        seen, items, plain = set(), [], []
+        for kind, name, shape in outlines:
+            title = english.get(name, name)
+            # Other alphabets and long descriptions stay without a name.
+            if title and title not in seen and len(title) < 46 and re.fullmatch(r"[\u0000-\u024f’–]+", title):
+                seen.add(title)
+                size = shape.area * k * METRES ** 2
+                german = title
+                items.append(entry(kind, 1 if size > 2500 else 2 if size > 600 else 3, [None, None], 0, title, german, [shape]))
+            else:
+                plain.append([kind, [pack(r.coords) for p in rings(shape) for r in p]])
+        if not items and not plain and not walls:
+            print('nothing at', modern)
+            continue
+        cells[cell].append({'items': items, 'plain': plain, 'walls': [pack(w.coords) for w in walls]})
+        index['sites'].append([modern, ancient, lon, lat, int(radius), cell, len(cells[cell]) - 1])
+    for cell, sites in cells.items():
+        save(cell, sites)
+    save('map', index)
+    print(len(index['sites']), 'sites in', len(cells), 'files')
+
+
+if __name__ == '__main__':
+    main()

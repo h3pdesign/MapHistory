@@ -1,0 +1,72 @@
+# Ancient Alexandria. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Points with a semicolon are metres along the Canopic Way and across it, to the north, from the crossing with the street of
+# today that runs past the mosque of Nabi Daniel. The grid follows the survey of Mahmoud el-Falaki (1866).
+origin 29.9012,31.1960,65.3
+# The sea reached both sides of the causeway that is now a wide neck of land, and covered the docks of today
+h|9|||~|-||poly:29.8730,31.2005 29.8750,31.1980 29.8780,31.1960 29.8800,31.1945 29.8835,31.1935 29.8871,31.1942 29.8905,31.1958 29.8940,31.1975 29.8975,31.1990 29.9000,31.2006 29.8998,31.2030 29.8965,31.2035 29.8930,31.2018 29.8915,31.2025 29.8905,31.2045 29.8895,31.2070 29.8878,31.2098 29.8866,31.2094 29.8850,31.2075 29.8830,31.2050 29.8800,31.2030 29.8760,31.2015
+h|9|||~|-||poly:29.8600,31.1770 29.8615,31.1830 29.8690,31.1920 29.8770,31.1950 29.8800,31.1945 29.8803,31.1890 29.8790,31.1860 29.8755,31.1838 29.8725,31.1790 29.8680,31.1755
+h|1|||?|Lake Mareotis|Mareotis-See|poly:29.8600,31.1640 29.8750,31.1700 29.8850,31.1730 29.8950,31.1740 29.9050,31.1755 29.9150,31.1785 29.9300,31.1785 29.9450,31.1795 29.9600,31.1700 29.9500,31.1480 29.8700,31.1480
+j|0||||Great Harbour (Megas Limen)|Großer Hafen (Megas Limen)|l:29.8955,31.2065
+j|0||||Eunostos Harbour|Eunostos-Hafen|l:29.8755,31.1935
+j|1||||Pharos island|Insel Pharos|l:29.8765,31.2050
+j|2|-331||?|Kibotos|Kibotos|l:29.8812,31.1912
+g|9|-331||~|-||poly:-2250;-550 -2260;150 -2150;330 -1700;330 -1320;330 -900;390 -450;440 0;500 350;590 700;720 960;850 1150;1060 1500;1120 2050;980 2740;870 2840;0 2820;-520 1900;-720 700;-980 -350;-1240 -900;-1440 -1400;-1360 -1900;-950
+# Walls and gates
+w|0|-300||~|City wall|Stadtmauer|line:-2150;330 -2260;150 -2250;-550 -1900;-950 -1400;-1360 -900;-1440 -350;-1240 700;-980 1900;-720 2820;-520 2840;0 2740;870
+w|3|881||~|Walls of Ibn Tulun|Mauer des Ibn Tulun|line:-1320;330 -1500;-250 -1150;-560 200;-640 1100;-420 1400;0 1330;700
+x|1|-300||~|Gate of the Sun (Canopic Gate)|Sonnentor (Kanopisches Tor)|rect:2840;0,24,30,65
+x|1|-300||~|Gate of the Moon (Necropolis Gate)|Mondtor (Nekropolentor)|rect:-2255;0,24,30,65
+q|1|-331||~|Canal to the Nile|Kanal zum Nil|line:29.9600,31.2060 29.9361,31.1986 29.9310,31.1918 29.9180,31.1865 29.9062,31.1820 29.9000,31.1793 29.8930,31.1762 29.8896,31.1780 29.8888,31.1832 29.8845,31.1848 29.8800,31.1870
+# Streets
+r|0|-331|||Canopic Way|Kanopische Straße|line:-2250;0 2840;0
+r|1|-331||~|Street of the Soma|Straße des Soma|line:0;500 0;-1130
+r|1|-331||~|Street to the palaces|Straße zu den Palästen|line:1320;1080 1320;-830
+r|1|-331||~|Dromos of the Serapeum|Dromos des Serapeums|line:-990;370 -990;-1110
+r|3|-331||~|-||grid:330,278
+# Harbour. The royal port sank and was surveyed under water
+i|0|-280||~|Heptastadion|Heptastadion|way:-1320;330 -1320;1550,30
+x|0|-280|1303|~|Lighthouse of Pharos|Leuchtturm von Pharos|rect:29.88545,31.21385,30,30,20+court:29.88545,31.21385,100,100,20,5
+x|1|1477|||Fort Qaitbay|Kait-Bay-Festung|osm:قلعة قايتباي
+t|3|-280||?|Temple of Isis Pharia|Tempel der Isis Pharia|rect:29.88350,31.21050,40,25,65
+i|1|-300|365|~|Antirhodos, royal island|Antirhodos, Königsinsel|poly:29.8985,31.2068 29.9012,31.2076 29.9016,31.2071 29.9004,31.2067 29.9007,31.2055 29.9001,31.2054 29.8997,31.2065 29.8987,31.2062
+i|1|-300|365|~|Poseidium peninsula|Halbinsel Poseidion|poly:29.9037,31.2040 29.9047,31.2047 29.9030,31.2072 29.9022,31.2082 29.9014,31.2079 29.9024,31.2064
+b|2|-31|365|~|Timonium of Mark Antony|Timonium des Marcus Antonius|rect:29.90165,31.20800,60,25,130
+t|2|-280|365|?|Temple of Poseidon|Poseidontempel|rect:29.90345,31.20545,40,22,150
+i|0|-331||~|Cape Lochias|Kap Lochias|poly:29.9066,31.2098 29.9058,31.2118 29.9040,31.2136 29.9030,31.2155 29.9038,31.2165 29.9055,31.2152 29.9072,31.2130 29.9088,31.2112 29.9100,31.2100
+b|2|-300|365|~|Palace on Lochias|Palast auf Lochias|rect:29.90625,31.21240,150,60,140
+j|2|-300|365||Royal Harbour|Königlicher Hafen|l:29.9045,31.2115
+j|2|-300|365||Second harbour|Zweiter Hafen|l:29.9045,31.2085
+j|2|-300|365||Port of Antirhodos|Hafen von Antirhodos|l:29.9015,31.2060
+x|2|-280||?|Emporium and warehouses|Emporium und Speicher|rect:-420;390,420,60,65
+x|2|-280||?|Shipyards|Schiffswerften|rect:-960;350,320,45,65
+# Royal quarter
+b|0|-320|272|?|Palace quarter (Brucheion)|Palastviertel (Brucheion)|poly:680;620 960;760 1150;960 1310;960 1310;150 680;150
+x|0|-290|272|?|Museum and Great Library|Museion und Große Bibliothek|court:500;300,230,180,65,20
+n|0|-300|272|?|Soma: tomb of Alexander|Soma: Grab Alexanders|court:150;110,110,110,65,8+circle:150;110,40
+s|2|-280||?|Theatre of Dionysus|Theater des Dionysos|theatre:600;500,110,335
+t|0|-30|912|~|Caesareum|Caesareum|court:140;385,150,110,335,10+temple:140;370,60,32,335
+x|1|-13|1877|~|Cleopatra's Needles|Nadeln der Kleopatra|rect:115;485,8,8,65+rect:165;485,8,8,65
+# Centre
+x|1|-280||?|Gymnasium|Gymnasion|court:560;-110,185,140,65,12
+j|2|-300||?|Paneion|Paneion|l:29.9052,31.1953
+s|1|300|640||Roman theatre (Kom el-Dikka)|Römisches Theater (Kom el-Dikka)|osm:Roman Amphitheatre
+m|2|330|640||Imperial baths|Kaiserthermen|rect:262;-181,55,95,65
+x|2|480|640||Lecture halls|Hörsäle|rect:182;-150,14,170,65
+b|3|100|300||Villa of the Birds|Villa der Vögel|rect:210;-250,25,22,65
+t|3|370||~|Church of Athanasius (Attarine Mosque)|Kirche des Athanasius (Attarin-Moschee)|rect:-430;-40,60,45,65
+t|3|300||?|Church of St Theonas|Kirche des Theonas|rect:-1900;120,60,40,65
+# South-west
+t|0|-246|391||Serapeum|Serapeum|court:29.89660,31.18215,174,77,155,8+rect:29.89640,31.18245,40,24,155
+x|0|298|||Pompey's Pillar (Column of Diocletian)|Pompeiussäule (Diokletianssäule)|circle:29.89645,31.18223,9
+s|1|-280||?|Lageion (racecourse)|Lageion (Rennbahn)|circus:29.89370,31.18080,560,75,245
+n|1|100|400||Catacombs of Kom el-Shoqafa|Katakomben von Kom el-Schukafa|rect:29.89303,31.17855,55,45,65
+j|1|-331||?|Rhakotis|Rhakotis|l:29.8935,31.1865
+j|2|-280||?|Delta, the Jewish quarter|Delta, das jüdische Viertel|l:29.9195,31.2065
+# Cemeteries and suburbs
+n|2|-320|||Shatby necropolis|Nekropole von Schatbi|rect:29.91703,31.21136,130,70,65
+n|2|-300|||Alabaster Tomb|Alabastergrab|rect:29.91930,31.20700,12,10,65
+n|2|-250|||Anfushi tombs|Gräber von Anfuschi|rect:29.87600,31.20560,70,45,65
+n|2|-280|||Western necropolis (Gabbari)|Westliche Nekropole (Gabbari)|rect:29.87900,31.18350,280,110,40
+n|2|-250|||Tombs of Mustafa Kamel|Gräber von Mustafa Kamil|rect:29.94680,31.23130,90,45,40
+x|1|-30|||Camp of Nicopolis|Lager von Nikopolis|court:29.95002,31.23335,220,205,40,6

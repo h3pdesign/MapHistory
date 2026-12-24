@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vectors,write,veil} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
@@ -47,7 +47,7 @@ export function persiaMap(draw){
   const during=(item,[from,to])=>item.from<=to&&item.to>=from
   function base(ctx,view){
     if(!map)return
-    const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),{realms,year}=state(view)
+    const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),{realms,year}=state(view)
     const detail=size>26&&refine(year)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
@@ -58,7 +58,7 @@ export function persiaMap(draw){
       near.forEach(ring)
       ctx.globalAlpha=alpha*.3;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.62;ctx.fillStyle=tints[r.tint];ctx.fill('evenodd')
-      ctx.globalAlpha=solid*.7;ctx.strokeStyle=ink.border;ctx.lineWidth=1;ctx.stroke()
+      ctx.globalAlpha=solid*.7*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=1;ctx.stroke()
     })
     if(during(map.road,[shown.from,shown.to])&&size>9&&seen(map.road)){
       tappable(view,map.road.about,{lines:[map.road]})

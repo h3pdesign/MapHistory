@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vector,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vector,vectors,write,veil} from './vectorMap.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
 
@@ -63,7 +63,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
   // Realms, borders and roads. These lie below routes and events.
   function base(ctx,view){
     if(!map)return
-    const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha)
+    const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha)
     if(size>55)refine()
     const fine=size>55&&detail,near=Math.max(0,Math.log2(size/8))
     ctx.save()
@@ -75,7 +75,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
       rings.forEach(ring)
       ctx.globalAlpha=alpha*.3;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.46;ctx.fillStyle=tints[r.tint];ctx.fill('evenodd')
-      ctx.globalAlpha=solid*.45;ctx.strokeStyle=ink.border;ctx.lineWidth=.7;ctx.stroke()
+      ctx.globalAlpha=solid*.45*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.7;ctx.stroke()
     })
     function stroke(items,colour,width,opacity=1,dash=[]){
       if(!items.length)return

@@ -1,0 +1,203 @@
+import {begin,free,read,shape,strength,tappable,vectors,write} from './vectorMap.js'
+import {language} from './i18n.js'
+
+// Ground plans of ancient cities and sites, drawn over whichever historical map is in use. scripts/plans.py
+// builds them from data/plans. A city shows the state of the last visible year. The remains of the other sites
+// have no dates. Everything loads once it comes into view.
+//   span   first and last year of the plan
+//   usual  the year shown while a long period is visible
+//   old    name until a year
+export const cities=[
+  {id:'rome',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,640],usual:320},
+  {id:'alexandria',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
+  {id:'constantinople',name:['Constantinople','Konstantinopel'],old:[330,'Byzantium','Byzantion'],view:[28.953,41.013,1900],box:[28.9,40.98,29.01,41.05],span:[-657,1699],usual:565}
+]
+const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory#city-plans'}
+const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7186',shore:'#174a5a',stone:'#5d4034'}
+const fills={h:ink.water,i:ink.ground,o:'#8fae66',a:'#e6cd8c',x:'#ad9268',b:'#a3668c',t:'#b9543a',m:'#4f9aa0',s:'#7d5a9c',n:'#8a6b4a',f:'#6b5a50'}
+// What lies below comes first. Lines have a place in this order too.
+const order='ghioarqxbtmsnfw'
+// Screen pixels per degree from which names of each rank show, and from which plans show at all.
+const steps=[3500,9000,17000,34000],near=1400
+const serif='Georgia,"Times New Roman",serif',long=400
+const dated=(year,german)=>year<0?-year+(german?' v. Chr.':' BCE'):String(year)
+
+// The year of a city that stands for the visible ones, or null if it did not exist then or its plan has ended.
+export function yearShown({span:[first,last],usual},years){
+  if(!years)return usual
+  const [from,to]=years
+  if(to<first||from>last)return null
+  return to-from>long&&from<=usual&&to>=usual?usual:Math.min(to,last)
+}
+export const stands=([,,from,to],year)=>(from??-Infinity)<=year&&(to??Infinity)>=year
+const within=([w,s,e,n],lon,lat,by=0)=>lon>w-by&&lon<e+by&&lat>s-by&&lat<n+by
+const sure=[null,['Position known, shape simplified','Lage bekannt, Form vereinfacht'],['Position or shape uncertain','Lage oder Form unsicher']]
+const what={g:['City','Stadt'],h:['Water','Gewässer'],i:['Land in antiquity','Antikes Land'],w:['Wall','Mauer'],q:['Aqueduct or canal','Aquädukt oder Kanal'],r:['Street','Straße'],j:['District','Stadtteil'],a:['Square','Platz'],t:['Temple or church','Tempel oder Kirche'],x:['Building','Bauwerk'],s:['Theatre or arena','Theater oder Arena'],m:['Baths','Thermen'],b:['Palace or house','Palast oder Haus'],f:['Fortress','Festung'],n:['Tomb','Grab'],o:['Garden','Garten']}
+const spell=(from,to)=>[0,1].map(german=>from!=null&&to!=null?dated(from,german)+(german?' bis ':' to ')+dated(to,german):from!=null?(german?'ab ':'from ')+dated(from,german):to!=null?(german?'bis ':'until ')+dated(to,german):'')
+
+function unpack(items){
+  return items.map(row=>{
+    const [kind,rank,from,to,certainty,en,de,lon,lat,half,areas,lines]=row
+    return {row,kind,rank,certainty,name:[en,de],points:[lon,lat],half,
+      areas:areas.map(r=>shape(r,1e6)),lines:lines.map(r=>shape(r,1e6)),
+      about:{names:[en,de],dates:spell(from,to),text:[0,1].map(i=>[what[kind][i],sure[certainty]?.[i]].filter(Boolean).join(' · ')),colour:fills[kind]||ink.wall}}
+  }).sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind))
+}
+const old=(years)=>!years||years[0]<=640&&years[1]>=-2500
+
+export function plans(draw){
+  const files={},at=[0,0,0]
+  let sites
+  // Each file is asked for once and drawn when it is there.
+  function file(name,prepare){
+    if(!(name in files)){
+      files[name]=null
+      read('plans/'+name).then(data=>{files[name]=prepare(data);draw()}).catch(()=>setTimeout(()=>delete files[name],5000))
+    }
+    return files[name]
+  }
+  const city=data=>({items:unpack(data.items),ruins:data.ruins.map(([years,rings,walls])=>({years:[0,0,...years],rings:rings.flat().map(r=>shape(r,1e6)),walls:walls.map(w=>shape(w,1e6))}))})
+  const cell=data=>data.map(site=>({items:unpack(site.items),ruins:[{years:[],rings:[],walls:site.walls.map(w=>shape(w,1e6))}],plain:site.plain.map(([kind,rings])=>({kind,rings:rings.map(r=>shape(r,1e6))}))}))
+  const sizeOf=view=>view.projection.scale()*Math.PI/180
+  // The city whose plan fills the view.
+  function here(view){
+    if(sizeOf(view)<near)return null
+    const found=cities.find(c=>within(c.box,view.lon,view.lat,.02)),year=found&&yearShown(found,view.years)
+    return found&&year!==null?{...found,year}:null
+  }
+  function scene(view){
+    const size=sizeOf(view),list=[]
+    if(size<near/3||!within([-12,20,50,58],view.lon,view.lat))return list
+    const main=here(view)
+    if(main){const data=file(main.id,city);if(data)list.push({...data,year:main.year,city:main})}
+    if(!old(view.years)||size<near)return list
+    sites=file('map',data=>data.sites.map(([name,other,lon,lat,radius,cell,index])=>({name,other,points:[lon,lat],reach:radius/111195,cell,index})))
+    const wide=Math.hypot(view.w,view.h)/2/size
+    for(const site of sites||[]){
+      const [lon,lat]=site.points
+      if(Math.hypot((lon-view.lon)*Math.cos(lat*Math.PI/180),lat-view.lat)>wide+site.reach)continue
+      const data=file(site.cell,cell)?.[site.index]
+      if(data)list.push({...data,site})
+    }
+    return list
+  }
+  function base(ctx,view){
+    const list=scene(view)
+    if(!list.length)return
+    const {size,seen,line,ring}=begin(ctx,view),solid=strength(view.alpha),fade=Math.min(1,(size-near)/1200+.25)
+    ctx.save()
+    ctx.lineJoin=ctx.lineCap='round'
+    const trace=(shapes,how)=>{
+      const seenOnes=shapes.filter(seen)
+      if(!seenOnes.length)return false
+      ctx.beginPath()
+      seenOnes.forEach(how)
+      return true
+    }
+    const solidLine=item=>line(item,true)
+    const stroke=(colour,width,opacity=1)=>{ctx.globalAlpha=solid*fade*opacity;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.stroke()}
+    const fill=(colour,opacity)=>{ctx.globalAlpha=solid*fade*opacity;ctx.fillStyle=colour;ctx.fill('evenodd')}
+    // Metres on the screen, for streets and walls.
+    const metre=size/111195,edge=Math.min(1,size/16000)
+    for(const {items,ruins,plain=[],year} of list){
+      let bare=true
+      const remains=()=>{
+        bare=false
+        for(const part of ruins){
+          if(year!==undefined&&!stands(part.years,year))continue
+          if(size>4000&&trace(part.rings,ring)){fill(fills.x,.55);stroke(ink.stone,edge*.7,.8)}
+          if(size>6000&&trace(part.walls,solidLine))stroke(ink.stone,Math.min(2.2,.4+size/40000),.8)
+        }
+        for(const {kind,rings} of plain)if(trace(rings,ring)){fill(fills[kind],.7);stroke(ink.stone,edge*.7)}
+      }
+      for(const item of items){
+        const {kind,certainty,areas,lines}=item
+        if(year!==undefined&&!stands(item.row,year))continue
+        // Remains without a name lie on the ground and below the monuments.
+        if(bare&&order.indexOf(kind)>order.indexOf('r'))remains()
+        ctx.setLineDash(certainty===2?[5,4]:[])
+        if(areas.length&&trace(areas,ring)){
+          if(kind==='g'){fill(ink.ground,.82);stroke(ink.edge,1,.7)}
+          else if(kind==='h'){fill(ink.water,.95);stroke(ink.shore,.8)}
+          else if(kind==='i'){fill(ink.ground,.95);stroke(ink.edge,1)}
+          else if(kind==='w')stroke(ink.wall,Math.max(1.2,Math.min(5,3*metre)))
+          else{fill(fills[kind],['a','o'].includes(kind)?.6:[.9,.72,.45][certainty]);stroke(ink.text,edge,certainty===2?.7:1)}
+        }
+        if(lines.length&&trace(lines,certainty===2?item=>line(item):solidLine)){
+          if(kind==='r'){
+            const wide=Math.max(1,Math.min(14,[16,9,6,5][item.rank]*metre))
+            if(certainty<2)stroke(ink.kerb,wide+1.4)
+            stroke(certainty<2?ink.street:ink.kerb,wide)
+          }else if(kind==='q')stroke(ink.water,Math.max(1.3,Math.min(5,4*metre)))
+          else if(kind==='w'){stroke(ink.halo,Math.max(3,Math.min(9,6*metre)),.8);stroke(ink.wall,Math.max(1.6,Math.min(6,4*metre)))}
+          else stroke(ink.stone,Math.max(1.2,Math.min(4,3*metre)))
+        }
+      }
+      ctx.setLineDash([])
+      if(bare)remains()
+    }
+    ctx.restore()
+  }
+  // Returns true where the plan of a city takes the place of the names of the map.
+  function places(ctx,view,boxes=[]){
+    const list=scene(view),size=sizeOf(view)
+    if(!list.length)return false
+    const {place}=begin(ctx,view),{globe,w,h}=view,german=Number(language==='de')
+    let named=0
+    ctx.save()
+    ctx.globalAlpha=strength(view.alpha)
+    ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round'
+    const names=[]
+    for(const {items,year} of list)for(const item of items)if(item.name[german]&&size>=steps[item.rank]&&(year===undefined||stands(item.row,year)))names.push(item)
+    names.sort((a,b)=>a.rank-b.rank||b.half-a.half)
+    for(const item of names){
+      if(named>=130)break
+      place(vectors(item,globe),0,at)
+      const [x,y]=at,district=item.kind==='j'
+      if(at[2]<.05||x<4||x>w-4||y<4||y>h-4)continue
+      const type=district?13:[13.5,12.5,12,11.5][item.rank],half=Math.min(70,item.half*size*Math.cos(item.points[1]*Math.PI/180))
+      ctx.font=`${district?'italic 600':item.rank<2?700:500} ${type}px ${serif}`
+      const text=item.name[german],wide=ctx.measureText(text).width,high=type*.62
+      const middle=[x-wide/2,y],beside=[[x+half+4,y],[x-half-4-wide,y],[x-wide/2,y-half-type],[x-wide/2,y+half+type]]
+      for(const [left,mid] of district||!item.areas.length||half>Math.min(22,wide*.42)?[middle,[x-wide/2,y-type*1.3],[x-wide/2,y+type*1.3]]:beside){
+        const box=[left-2,mid-high,left+wide+2,mid+high]
+        if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(boxes,box))continue
+        boxes.push(box);named++
+        write(ctx,text,left,mid,district?ink.district:item.kind==='h'?ink.shore:ink.text,ink.halo)
+        tappable(view,item.about,{box,theme})
+        break
+      }
+    }
+    const main=list.find(l=>l.city),only=list.length===1&&list[0].site
+    const text=main?caption(main.city,german):only&&size>4000?`${only.name} · ${german?'Überreste aller Zeiten':'remains of all periods'}`:''
+    if(text){
+      ctx.font=`italic 13px ${serif}`
+      const wide=ctx.measureText(text).width,box=[w/2-wide/2-4,12,w/2+wide/2+4,32]
+      if(free(boxes,box)){boxes.push(box);write(ctx,text,w/2-wide/2,22,ink.text,ink.halo)}
+    }
+    ctx.restore()
+    return Boolean(main)
+  }
+  function caption({name,old,year},german){
+    const then=old&&year<old[0]?old[1+german]:name[german]
+    return german?`${then} um ${dated(year,1)} · blass: Lage oder Form unsicher`:`${then} around ${dated(year,0)}${year>0?' CE':''} · pale: position or shape uncertain`
+  }
+  // A button for each plan within the map in use.
+  function controls(host,api,{box=[-180,-90,180,90],span=[-Infinity,Infinity]}){
+    const german=Number(language==='de'),found=cities.filter(c=>within(box,c.view[0],c.view[1])&&c.span[0]<=span[1]&&c.span[1]>=span[0])
+    if(!found.length)return
+    const make=(tag,text,className='')=>Object.assign(document.createElement(tag),{textContent:text,className})
+    const list=make('div','','campaigns')
+    list.append(...found.map(c=>{
+      const [year,...names]=c.old||[-Infinity],b=make('button',span[1]<year?names[german]:c.name[german])
+      b.onclick=()=>{
+        // A map that ends before the city got its later name shows the older one.
+        if(yearShown(c,api.years())===null||span[1]<year)api.setYears(Math.max(c.span[0],span[0]),Math.min(c.span[1],span[1]))
+        api.camera(...c.view)
+      }
+      return b
+    }))
+    host.prepend(make('div',german?'Stadtpläne':'City plans','atlasHeading'),list)
+  }
+  return {base,places,controls,here}
+}

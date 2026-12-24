@@ -1,0 +1,271 @@
+# Ancient sites with ground plans on the maps of the Greek and Roman world. scripts/plans.py reads this file.
+# Modern name | ancient name | longitude,latitude of the middle | radius in metres | a, if every building there is ancient; n, if every building with a name is
+# Italy
+Pompeii|Pompeii|14.4870,40.7505|850|a
+Herculaneum|Herculaneum|14.3482,40.8060|220|a
+Oplontis|Oplontis|14.4522,40.7570|110|a
+Stabiae|Stabiae|14.4900,40.7035|500|
+Ostia|Ostia|12.2895,41.7545|900|a
+Portus|Portus|12.2640,41.7790|800|a
+Tivoli, Hadrian’s Villa|Villa Hadriana|12.7745,41.9415|750|a
+Tivoli|Tibur|12.7990,41.9640|600|
+Palestrina|Praeneste|12.8930,41.8400|400|
+Paestum|Poseidonia, Paestum|15.0055,40.4205|700|a
+Velia|Elea|15.1545,40.1600|500|n
+Cumae|Kyme, Cumae|14.0545,40.8480|700|n
+Baiae|Baiae|14.0695,40.8185|350|
+Pozzuoli|Puteoli|14.1225,40.8260|800|
+Naples|Neapolis|14.2570,40.8520|700|
+Capua|Capua|14.2500,41.0860|700|
+Benevento|Beneventum|14.7760,41.1310|800|
+Minturno|Minturnae|13.7690,41.2420|400|a
+Terracina|Tarracina|13.2480,41.2910|900|
+Sperlonga|Villa of Tiberius|13.4490,41.2510|300|a
+Capri, Villa Jovis|Villa Iovis|14.2625,40.5583|200|a
+Alba Fucens|Alba Fucens|13.4090,42.0790|450|a
+Sepino|Saepinum|14.6175,41.4330|300|a
+Venosa|Venusia|15.8290,40.9690|350|a
+Metaponto|Metapontion|16.8170,40.3830|500|a
+Locri|Lokroi Epizephyrioi|16.2350,38.2120|1100|
+Lucera|Luceria|15.3450,41.5090|300|
+Lecce|Lupiae|18.1720,40.3525|300|
+Cerveteri, Banditaccia|Caere|12.1000,42.0060|600|a
+Tarquinia, Ara della Regina|Tarquinii|11.8010,42.2590|300|a
+Vulci|Vulci|11.6310,42.4190|600|a
+Cosa|Cosa|11.2865,42.4110|400|n
+Bolsena|Volsinii Novi|11.9890,42.6480|300|a
+Roselle|Rusellae|11.1640,42.8290|450|a
+Fiesole|Faesulae|11.2945,43.8080|150|a
+Volterra|Volaterrae|10.8600,43.4035|300|
+Luni|Luna|10.0170,44.0640|450|a
+Arezzo|Arretium|11.8800,43.4600|200|
+Gubbio|Iguvium|12.5715,43.3480|200|
+Spoleto|Spoletium|12.7380,42.7340|400|
+Assisi|Asisium|12.6155,43.0710|350|
+Urbisaglia|Urbs Salvia|13.3850,43.1990|400|a
+Rimini|Ariminum|12.5680,44.0600|700|
+Ravenna|Ravenna|12.2000,44.4180|700|
+Verona|Verona|10.9950,45.4400|900|
+Brescia|Brixia|10.2265,45.5400|300|
+Milan|Mediolanum|9.1830,45.4630|900|
+Aosta|Augusta Praetoria|7.3190,45.7380|450|
+Turin|Augusta Taurinorum|7.6860,45.0730|400|
+Susa|Segusio|7.0440,45.1360|250|
+Aquileia|Aquileia|13.3700,45.7700|800|
+Sirmione|Villa of the Catulli|10.6065,45.5005|200|a
+Trieste|Tergeste|13.7720,45.6470|300|
+# Sicily, Sardinia and Malta
+Syracuse|Syrakousai|15.2790,37.0755|500|
+Ortygia|Ortygia|15.2935,37.0610|600|
+Agrigento, Valley of the Temples|Akragas|13.5890,37.2895|1200|a
+Selinunte|Selinous|12.8290,37.5840|1100|a
+Segesta|Egesta|12.8380,37.9415|700|a
+Taormina|Tauromenion|15.2920,37.8522|300|
+Morgantina|Morgantina|14.4790,37.4300|500|a
+Solunto|Solus|13.5310,38.0930|300|a
+Villa del Casale|Villa Romana del Casale|14.3345,37.3650|150|a
+Catania|Katane|15.0850,37.5035|400|
+Tindari|Tyndaris|15.0400,38.1450|350|a
+Motya|Motya|12.4690,37.8680|500|a
+Nora|Nora|9.0165,38.9845|350|a
+Tharros|Tharros|8.4400,39.8735|400|a
+# Greece
+Athens|Athenai|23.7260,37.9730|1000|
+Eleusis|Eleusis|23.5385,38.0415|250|n
+Piraeus|Peiraieus|23.6460,37.9370|900|
+Sounion|Sounion|24.0245,37.6505|200|a
+Brauron|Brauron|23.9940,37.9260|150|a
+Rhamnous|Rhamnous|24.0270,38.2220|400|a
+Aegina, Aphaia|Aphaia|23.5333,37.7545|150|a
+Corinth|Korinthos|22.8790,37.9060|400|n
+Isthmia|Isthmia|22.9930,37.9160|250|a
+Nemea|Nemea|22.7110,37.8085|400|a
+Mycenae|Mykenai|22.7560,37.7305|400|a
+Tiryns|Tiryns|22.7998,37.5995|200|a
+Argos|Argos|22.7195,37.6315|300|
+Epidaurus|Epidauros|23.0765,37.5980|500|a
+Sparta|Sparte|22.4240,37.0825|450|n
+Mystras|Mystras|22.3670,37.0745|400|n
+Messene|Messene|21.9205,37.1755|500|a
+Megalopolis|Megale Polis|22.1270,37.4100|300|a
+Olympia|Olympia|21.6300,37.6380|350|a
+Bassae|Bassai|21.9003,37.4297|100|a
+Pylos, Palace of Nestor|Pylos|21.6952,37.0274|100|a
+Delphi|Delphoi|22.5010,38.4820|500|a
+Orchomenos|Orchomenos|22.9750,38.4935|200|
+Dodona|Dodone|20.7875,39.5465|200|a
+Nikopolis|Nikopolis|20.7350,39.0150|1200|
+Dion|Dion|22.4920,40.1720|600|n
+Pella|Pella|22.5205,40.7600|800|n
+Vergina|Aigai|22.3150,40.4830|700|
+Olynthos|Olynthos|23.3540,40.2960|400|a
+Thessaloniki|Thessalonike|22.9490,40.6360|700|
+Amphipolis|Amphipolis|23.8420,40.8240|600|a
+Philippi|Philippoi|24.2850,41.0125|500|a
+Samothrace|Sanctuary of the Great Gods|25.5300,40.5005|250|a
+Delos|Delos|25.2680,37.4000|700|a
+Thera|Thera|25.4780,36.3635|350|a
+Akrotiri|Akrotiri|25.4035,36.3515|120|a
+Knossos|Knosos|25.1630,35.2980|250|a
+Phaistos|Phaistos|24.8145,35.0513|150|a
+Malia|Malia|25.4930,35.2930|250|a
+Gortyn|Gortyn|24.9480,35.0600|500|
+Kos|Kos|27.2890,36.8920|500|
+Kos, Asklepieion|Asklepieion|27.2575,36.8760|150|a
+Rhodes|Rhodos|28.2125,36.4400|400|
+Lindos|Lindos|28.0880,36.0915|200|a
+Samos, Heraion|Heraion|26.8856,37.6720|250|a
+# Asia Minor and Cyprus
+Troy|Ilion|26.2390,39.9575|300|a
+Assos|Assos|26.3370,39.4880|450|
+Pergamon|Pergamon|27.1840,39.1320|600|a
+Pergamon, Asklepieion|Asklepieion|27.1655,39.1190|250|a
+Sardis|Sardeis|28.0400,38.4880|300|a
+Smyrna|Smyrna|27.1385,38.4185|200|
+Ephesus|Ephesos|27.3410,37.9410|900|a
+Priene|Priene|27.2980,37.6590|400|a
+Miletus|Miletos|27.2780,37.5300|700|a
+Didyma|Didyma|27.2563,37.3849|150|a
+Aphrodisias|Aphrodisias|28.7240,37.7085|600|a
+Hierapolis|Hierapolis|29.1270,37.9270|900|n
+Laodicea|Laodikeia|29.1080,37.8360|900|a
+Bodrum|Halikarnassos|27.4240,37.0380|300|
+Knidos|Knidos|27.3745,36.6860|600|a
+Xanthos|Xanthos|29.3185,36.3560|400|a
+Patara|Patara|29.3170,36.2630|700|a
+Perge|Perge|30.8530,36.9600|700|n
+Aspendos|Aspendos|31.1720,36.9390|500|a
+Side|Side|31.3890,36.7670|500|
+Termessos|Termessos|30.4640,36.9830|500|a
+Sagalassos|Sagalassos|30.5190,37.6780|500|a
+Ankara|Ankyra|32.8580,39.9440|300|
+Hattusa|Hattusa|34.6150,40.0150|900|a
+Aizanoi|Aizanoi|29.6110,39.2015|500|
+Iznik|Nikaia|29.7200,40.4290|900|
+Paphos|Nea Paphos|32.4060,34.7580|500|a
+Kourion|Kourion|32.8870,34.6645|500|a
+Salamis|Salamis|33.9020,35.1860|700|a
+# Syria, Arabia and Judaea
+Antioch|Antiocheia|36.1650,36.2050|600|
+Apamea|Apameia|36.4010,35.4190|800|a
+Palmyra|Tadmor|38.2690,34.5510|900|a
+Baalbek|Heliopolis|36.2045,34.0065|250|a
+Byblos|Gubla, Byblos|35.6460,34.1190|200|a
+Tyre|Tyros|35.2050,33.2700|900|
+Damascus|Damaskos|36.3070,33.5115|400|
+Bosra|Bostra|36.4820,32.5180|400|n
+Jerash|Gerasa|35.8910,32.2800|800|
+Petra|Petra|35.4450,30.3290|1000|a
+Caesarea|Caesarea Maritima|34.8920,32.4980|700|a
+Jerusalem|Hierosolyma|35.2330,31.7780|600|
+Masada|Masada|35.3537,31.3156|350|a
+Beit She’an|Skythopolis|35.5020,32.5010|400|a
+Dura-Europos|Dura-Europos|40.7300,34.7470|500|a
+# North Africa
+Carthage|Carthago|10.3270,36.8540|900|
+Dougga|Thugga|9.2190,36.4225|400|a
+El Djem|Thysdrus|10.7070,35.2965|300|
+Sbeitla|Sufetula|9.1200,35.2410|450|a
+Bulla Regia|Bulla Regia|8.7550,36.5590|400|a
+Thuburbo Majus|Thuburbo Maius|9.9030,36.4020|400|a
+Kerkouane|Kerkouane|11.0995,36.9465|250|a
+Leptis Magna|Lepcis Magna|14.2910,32.6370|1000|a
+Sabratha|Sabratha|12.4850,32.8060|600|a
+Tripoli|Oea|13.1750,32.8965|200|
+Cyrene|Kyrene|21.8550,32.8230|700|n
+Apollonia|Apollonia|21.9700,32.9020|400|n
+Ptolemais|Ptolemais|20.9540,32.7070|700|n
+Timgad|Thamugadi|6.4690,35.4850|600|a
+Djémila|Cuicul|5.7370,36.3190|400|a
+Lambaesis|Lambaesis|6.2580,35.4890|700|
+Tipasa|Tipasa|2.4430,36.5940|500|
+Cherchell|Caesarea in Mauretania|2.1900,36.6080|500|
+Guelma|Calama|7.4320,36.4640|300|
+Hippo Regius|Hippo Regius|7.7510,36.8820|400|a
+Volubilis|Volubilis|-5.5545,34.0735|600|a
+Lixus|Lixus|-6.1090,35.1995|400|a
+# Spain and Portugal
+Mérida|Augusta Emerita|-6.3430,38.9170|900|
+Italica|Italica|-6.0460,37.4425|500|a
+Córdoba|Corduba|-4.7780,37.8830|600|
+Baelo Claudia|Baelo Claudia|-5.7750,36.0895|250|a
+Cádiz|Gades|-6.2940,36.5290|200|
+Cartagena|Carthago Nova|-0.9840,37.6000|400|
+Tarragona|Tarraco|1.2560,41.1160|600|
+Empúries|Emporion, Emporiae|3.1185,42.1345|400|a
+Segovia|Segovia|-4.1180,40.9480|350|
+Segóbriga|Segobriga|-2.8130,39.8860|400|a
+Zaragoza|Caesaraugusta|-0.8770,41.6540|400|
+Numantia|Numantia|-2.4440,41.8095|300|a
+Lugo|Lucus Augusti|-7.5560,43.0110|450|
+Astorga|Asturica Augusta|-6.0550,42.4560|350|
+Conímbriga|Conimbriga|-8.4935,40.0990|350|a
+Évora|Ebora|-7.9075,38.5725|200|
+# Gaul and Germany
+Nîmes|Nemausus|4.3570,43.8370|700|
+Pont du Gard|Pont du Gard|4.5353,43.9473|200|
+Arles|Arelate|4.6300,43.6775|600|
+Orange|Arausio|4.8070,44.1380|500|
+Glanum|Glanum|4.8325,43.7745|300|a
+Vaison-la-Romaine|Vasio|5.0740,44.2420|350|
+Fréjus|Forum Iulii|6.7350,43.4340|700|
+Marseille|Massalia|5.3740,43.2970|400|
+Vienne|Vienna|4.8750,45.5250|500|
+Saint-Romain-en-Gal|Vienna, west bank|4.8690,45.5290|250|a
+Lyon|Lugdunum|4.8200,45.7600|450|
+Autun|Augustodunum|4.3000,46.9500|900|
+Saintes|Mediolanum Santonum|-0.6320,45.7440|600|
+Périgueux|Vesunna|0.7130,45.1800|450|
+Bordeaux|Burdigala|-0.5830,44.8480|250|
+La Turbie|Tropaeum Alpium|7.4015,43.7455|100|
+Paris|Lutetia|2.3480,48.8500|500|
+Reims|Durocortorum|4.0310,49.2610|300|
+Trier|Augusta Treverorum|6.6430,49.7530|800|
+Cologne|Colonia Agrippina|6.9560,50.9390|500|
+Xanten|Colonia Ulpia Traiana|6.4440,51.6670|600|
+Mainz|Mogontiacum|8.2680,49.9960|500|
+Saalburg|Saalburg|8.5668,50.2716|200|a
+Avenches|Aventicum|7.0420,46.8810|700|
+Augst|Augusta Raurica|7.7210,47.5330|500|
+Regensburg|Castra Regina|12.0980,49.0190|350|
+# Britain
+London|Londinium|-0.0910,51.5130|900|
+Bath|Aquae Sulis|-2.3597,51.3811|120|
+Chester|Deva|-2.8870,53.1900|400|
+York|Eboracum|-1.0840,53.9620|400|
+Caerleon|Isca|-2.9560,51.6090|400|
+St Albans|Verulamium|-0.3560,51.7510|600|
+Silchester|Calleva Atrebatum|-1.0830,51.3570|550|
+Wroxeter|Viroconium|-2.6440,52.6740|250|
+Housesteads|Vercovicium|-2.3308,55.0133|150|a
+Chesters|Cilurnum|-2.1393,55.0253|200|
+Birdoswald|Banna|-2.6030,54.9896|200|
+Vindolanda|Vindolanda|-2.3610,54.9911|200|a
+Corbridge|Coria|-2.0300,54.9783|200|a
+Fishbourne|Fishbourne|-0.8100,50.8366|130|
+Dover|Dubris|1.3240,51.1280|150|
+Richborough|Rutupiae|1.3320,51.2937|200|a
+# The Danube, the Balkans and the Black Sea
+Vienna|Vindobona|16.3710,48.2110|350|
+Petronell|Carnuntum|16.8650,48.1130|900|
+Budapest, Óbuda|Aquincum|19.0490,47.5640|400|
+Pécs|Sopianae|18.2235,46.0770|150|
+Pula|Pola|13.8480,44.8700|450|
+Poreč|Parentium|13.5930,45.2285|250|
+Zadar|Iader|15.2240,44.1155|200|
+Split|Palace of Diocletian|16.4403,43.5082|170|
+Solin|Salona|16.4830,43.5390|600|
+Sremska Mitrovica|Sirmium|19.6120,44.9660|400|
+Gamzigrad|Felix Romuliana|22.1860,43.8990|250|a
+Viminacium|Viminacium|21.2240,44.7370|700|n
+Butrint|Bouthroton|20.0205,39.7455|300|a
+Durrës|Dyrrachion|19.4450,41.3120|300|
+Apollonia in Illyria|Apollonia|19.4720,40.7210|500|
+Stobi|Stoboi|21.9750,41.5510|300|a
+Heraclea Lyncestis|Herakleia|21.3420,41.0110|200|a
+Plovdiv|Philippopolis|24.7500,42.1470|500|
+Adamclisi|Tropaeum Traiani|27.9550,44.0980|600|a
+Histria|Istros|28.7740,44.5470|400|a
+Constanța|Tomis|28.6600,44.1730|200|
+Sarmizegetusa Regia|Sarmizegetusa Regia|23.3100,45.6220|250|a
+Ulpia Traiana|Ulpia Traiana Sarmizegetusa|22.7870,45.5130|400|n
