@@ -1,4 +1,4 @@
-import {begin,course} from './vectorMap.js'
+import {begin,course,vectors} from './vectorMap.js'
 
 // Some maps show their neighbours only up to a line of longitude or latitude where their data end. There
 // the colours fade out instead of stopping at a straight cut. Each edge: side, the line in degrees, the
@@ -38,31 +38,68 @@ function stripsOf(folder){
   return strips.get(folder)
 }
 const smooth=t=>t*t*(3-2*t)
-let layer
+// The fading is smooth, so its mask has one dot for 3 by 3 pixels and is then enlarged. At full size
+// the many strips took longer than the map itself.
+const COARSE=3
+let layer,mask
+function clean(ctx,width,height){
+  const {canvas}=ctx
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+  ctx.setTransform(1,0,0,1,0,0)
+  ctx.globalAlpha=1
+  ctx.clearRect(0,0,width,height)
+}
+// The part of the mask that a strip covers, in whole dots.
+const at=[0,0,0]
+function extent(strip,place,{globe,projection},across,down){
+  const v=vectors(strip,globe),turn=place.turn?.(strip),[cx,cy]=projection.translate(),s=projection.scale()
+  let west=1e9,north=1e9,east=-1e9,south=-1e9
+  for(let i=0;i<v.length;i+=3){
+    place(v,i,at,turn)
+    // As in ring, points behind the globe lie on its rim.
+    const k=at[2]<0?s/(Math.hypot(at[0]-cx,at[1]-cy)||1):1,x=cx+(at[0]-cx)*k,y=cy+(at[1]-cy)*k
+    west=Math.min(west,x);east=Math.max(east,x);north=Math.min(north,y);south=Math.max(south,y)
+  }
+  return [Math.max(0,Math.floor(west/COARSE)-2),Math.max(0,Math.floor(north/COARSE)-2),Math.min(across,Math.ceil(east/COARSE)+2),Math.min(down,Math.ceil(south/COARSE)+2)]
+}
 // Gives the context to draw the lands on and a function that puts them on the map with soft edges.
 // Without such an edge in view this is the map itself.
 export function softEdge(screen,view,folder){
   const plain={ctx:screen,finish(){}}
   if(!edges[folder])return plain
-  const {seen}=begin(screen,view),near=stripsOf(folder).filter(strip=>seen(strip[0]))
+  const {place,seen,size}=begin(screen,view),near=stripsOf(folder).map((strip,n)=>[strip,edges[folder][n][2]]).filter(([strip])=>seen(strip[0]))
   if(!near.length)return plain
   layer??=document.createElement('canvas').getContext('2d')
   const {canvas}=layer,{width,height}=screen.canvas
-  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
-  layer.setTransform(1,0,0,1,0,0)
-  layer.globalAlpha=1
-  layer.clearRect(0,0,width,height)
+  clean(layer,width,height)
   layer.setTransform(screen.getTransform())
   return {ctx:layer,finish(){
-    const {ring}=begin(layer,view)
+    mask??=document.createElement('canvas').getContext('2d')
+    const across=Math.ceil(view.w/COARSE),down=Math.ceil(view.h/COARSE)
+    clean(mask,across,down)
+    const {ring}=begin(mask,view)
     layer.save()
+    layer.globalAlpha=1
     layer.globalCompositeOperation='destination-out'
-    layer.fillStyle='#000'
-    for(const strip of near)strip.forEach((shape,i)=>{
-      // The narrowest strip clears all that is left at the edge itself.
-      layer.globalAlpha=1-smooth((STEPS-1-i)/STEPS)/smooth((STEPS-i)/STEPS)
-      layer.beginPath();ring(shape);layer.fill()
-    })
+    for(const [strip,wide] of near){
+      const [x,y,right,bottom]=extent(strip[0],place,view,across,down)
+      if(x>=right||y>=bottom)continue
+      mask.setTransform(1,0,0,1,0,0)
+      mask.clearRect(0,0,across,down)
+      mask.scale(1/COARSE,1/COARSE)
+      // From afar, strips narrower than a dot of the mask are left out.
+      const dots=wide*size/COARSE,skip=dots<8?4:dots<16?2:1
+      let left=1
+      for(let i=0;i<STEPS;i+=skip){
+        // The narrowest strip clears all that is left at the edge itself.
+        const rest=i+skip<STEPS?smooth((STEPS-i-(skip+1)/2)/STEPS):0
+        mask.globalAlpha=1-rest/left
+        mask.beginPath();ring(strip[i]);mask.fill()
+        left=rest
+      }
+      const box=[x,y,right-x,bottom-y]
+      layer.drawImage(mask.canvas,...box,...box.map(v=>v*COARSE))
+    }
     layer.restore()
     screen.save()
     screen.setTransform(1,0,0,1,0,0)

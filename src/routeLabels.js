@@ -93,17 +93,20 @@ function measure(ctx,font,text){
   const key=font+text
   if(!widths.has(key)){
     if(widths.size>4000)widths.clear()
+    ctx.font=font
     widths.set(key,ctx.measureText(text).width)
   }
   return widths.get(key)
 }
+// Math.hypot is several times slower, and every frame asks thousands of times.
+const length=(x,y)=>Math.sqrt(x*x+y*y)
 // The point that lies far pixels along the line from a point in segment i, forwards or backwards.
 function walk(line,i,from,far,step,passed){
   let [x,y]=from
   for(let k=step>0?i+1:i;k>=0&&k<line.length;k+=step){
     const next=line[k]
     if(!next)return null
-    const long=Math.hypot(next[0]-x,next[1]-y)
+    const long=length(next[0]-x,next[1]-y)
     if(long>=far){const f=far/(long||1);return [x+(next[0]-x)*f,y+(next[1]-y)*f]}
     far-=long;[x,y]=next
     passed.push(next)
@@ -135,6 +138,10 @@ export function fit(line,wide,type,{w,h},taken,gap=2){
   let long=0
   for(let i=1;i<line.length;i++)if(line[i]&&line[i-1])long+=Math.abs(line[i][0]-line[i-1][0])+Math.abs(line[i][1]-line[i-1][1])
   if(long<wide)return null
+  // How far each point lies along its piece of the line, and how long that piece is, so that most tries end early.
+  const run=new Float64Array(line.length),whole=new Float64Array(line.length)
+  for(let i=1;i<line.length;i++)if(line[i]&&line[i-1])run[i]=run[i-1]+length(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1])
+  for(let i=line.length-1;i>=0;i--)whole[i]=line[i+1]?whole[i+1]:run[i]
   // About one try for every 15 pixels is enough.
   const tries=Math.min(parts.length,Math.ceil(long/15))
   for(let n=0;n<tries;n++){
@@ -142,10 +149,12 @@ export function fit(line,wide,type,{w,h},taken,gap=2){
     if(!a||!b)continue
     const mid=[a[0]+(b[0]-a[0])*(u-i),a[1]+(b[1]-a[1])*(u-i)]
     if(mid[0]<type||mid[0]>w-type||mid[1]<type||mid[1]>h-type)continue
+    const gone=run[i]+(run[i+1]-run[i])*(u-i)
+    if(gone<wide/2+2.9||whole[i]-gone<wide/2+2.9)continue
     const passed=[mid],start=walk(line,i,mid,wide/2+3,-1,passed),end=start&&walk(line,i,mid,wide/2+3,1,passed)
     if(!end)continue
     let dx=end[0]-start[0],dy=end[1]-start[1]
-    const chord=Math.hypot(dx,dy)
+    const chord=length(dx,dy)
     if(chord<wide*.86)continue
     // Upright text reads from left to right.
     if(dx<0){dx=-dx;dy=-dy}
@@ -181,7 +190,6 @@ export function writeAlong(ctx,view,taken,line,about,{short,text,colour=about.co
   for(const [words,high] of forms){
     if(!words)return false
     const face=`italic 600 ${high}px ${serif}`
-    ctx.font=face
     const long=measure(ctx,face,words),found=fit(line,long,high,view,taken,gap)
     if(!found)break
     text=words;font=face;wide=long;spot=found
@@ -202,11 +210,11 @@ export function writeAlong(ctx,view,taken,line,about,{short,text,colour=about.co
       return [letter,s,bulge*(1-(2*s/chord)**2),Math.atan(-8*bulge*s/chord**2)]
     })
     ctx.strokeStyle=halo;ctx.lineWidth=3;ctx.fillStyle=colour
+    const {a,b,c,d:e,e:left,f:top}=ctx.getTransform()
     for(const draw of ['strokeText','fillText'])for(const [letter,s,d,turn] of letters){
-      ctx.save()
-      ctx.translate(s,d);ctx.rotate(turn)
+      const cos=Math.cos(turn),sin=Math.sin(turn)
+      ctx.setTransform(a*cos+c*sin,b*cos+e*sin,c*cos-a*sin,e*cos-b*sin,a*s+c*d+left,b*s+e*d+top)
       ctx[draw](letter,0,0)
-      ctx.restore()
     }
   }
   ctx.restore()
