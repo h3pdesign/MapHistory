@@ -449,10 +449,10 @@ Arrows show the routes of France, its rebels and its opponents in 22 campaigns, 
 
 ## Great Northern War
 
-**1700–1721 · Great Northern War** appears by itself when you choose that region. It shows the states around 1700, the lands that Sweden lost in 1719 to 1721 in a paler blue, the main towns and forts, and 86 routes of the armies and fleets in 16 campaigns, from the Swedish landing on Zealand to the Russian raids on the Swedish coast. Choose a campaign to see its routes and dates alone. The region has 96 events, each with its source.
+**1700–1721 · Great Northern War** appears by itself when you choose that region. It shows the states around 1700, the lands that Sweden lost in 1719 to 1721 in a paler blue, the main towns and forts, and 95 routes of the armies and fleets in 17 campaigns, from the Swedish landing on Zealand to the Russian raids on the Swedish coast. Choose a campaign to see its routes and dates alone. **Tordenskiold 1710–20** follows the voyages of the naval hero, whose life from his birth in Trondheim in 1690 to his duel in 1720 is told in events. The region has 111 events, each with its source.
 
 - States: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Borders were rounded and coasts fitted to [Natural Earth](https://www.naturalearthdata.com). Saxony shares the colour of Poland, because one ruler held both.
-- Events: mainly Tacitus.nu, History of War, Store norske leksikon, Lex.dk, Populär Historia, town museums and archives. Strengths and losses are estimates and sources differ.
+- Events: mainly Tacitus.nu, History of War, Store norske leksikon, Lex.dk with the Dansk Biografisk Leksikon, Populär Historia, town museums and archives. Strengths and losses are estimates and sources differ.
 - Routes: `data/campaigns/northern.txt`. They join documented stops. The course between two stops, above all at sea, is approximate.
 
 All dates follow the Gregorian calendar. Sweden and Russia then used calendars that were 10 or 11 days behind, so older books date Poltava to 27 or 28 June 1709 instead of 8 July. `scripts/northern.py` rebuilds the map. [realmsMap.js](../src/realmsMap.js) draws it and can show the states of any other year.

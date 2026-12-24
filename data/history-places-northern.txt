@@ -84,3 +84,10 @@ GnwFrederiksborg 12.301 55.935 Frederiksborg
 GnwSoderhamn 17.06 61.3 Söderhamn
 GnwNystad 21.41 60.8 Nystad
 GnwLemberg 24.032 49.842 Lemberg (Lviv)~Lemberg
+GnwCopenhagen 12.59 55.682 Copenhagen~Kopenhagen
+GnwGothenburg 11.838 57.686 Nya Älvsborg, Gothenburg~Nya Älvsborg, Göteborg
+GnwNyaVarvet 11.891 57.685 Nya Varvet, Gothenburg~Nya Varvet, Göteborg
+GnwSkagerrak 9.2 58.1 Skagerrak
+GnwRugenSea 13.4 54.8 Off Rügen~Vor Rügen
+GnwBulk 10.21 54.47 Bülk, near Kiel~Bülk bei Kiel
+GnwGleidingen 9.838 52.276 Gleidingen, near Hildesheim~Gleidingen bei Hildesheim
