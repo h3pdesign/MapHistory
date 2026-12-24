@@ -4,11 +4,13 @@ struct AtlasTV: View {
     @State private var model:AtlasModel
     @State private var full=false
     @State private var tab=0
+    @State private var wall=InventionWall()
+    @State private var browsing=false
     @State private var stage=CGSize(width:1300,height:700)
     @AppStorage("languageDE") private var de=Lang.preferred
     private var tr:Lang {Lang(de:de)}
 
-    init(area:String,chart:String,query:String) {_model=State(initialValue:AtlasModel(area:area,chart:chart,query:query))}
+    init(area:String,chart:String,query:String,event:Int?=nil) {_model=State(initialValue:AtlasModel(area:area,chart:chart,query:query,event:event))}
     /// With a type of journey, or an empty text for all of them, the archive opens in place of Cook and Forster.
     init(journeys:String?) {_model=State(initialValue:AtlasModel(journeys:journeys))}
 
@@ -27,7 +29,7 @@ struct AtlasTV: View {
                 }else if model.discovery {
                     if tab==2 {ShownJourneys(model:model,tr:tr)} else {JourneyFinder(model:model,tr:tr)}
                 }else {
-                    EventBrowser(model:model,tr:tr)
+                    EventBrowser(model:model,tr:tr) {model.playing=false;browsing=true}
                 }
             }
         } stage: {
@@ -51,6 +53,7 @@ struct AtlasTV: View {
             else {EraDock(model:model,tr:tr)}
         }
         .onFrame(full:full) { dt,input in
+            if browsing {return}
             if input.toggleFull {full.toggle()}
             model.tick(dt,input)
         }
@@ -59,6 +62,12 @@ struct AtlasTV: View {
         .onPlayPauseCommand {model.toggle()}
         .onExitCommand(perform:full ? nil:model.tour != nil ? { model.endTour() }:model.sail != nil ? { model.endSail() }:nil)
         .onChange(of:model.discovery) {tab=0}
+        .fullScreenCover(isPresented:$browsing) {
+            InventionsTV(wall:wall) { event,region in
+                browsing=false
+                model.visit(event,in:region)
+            }
+        }
     }
 
     private var hint:String {
@@ -303,6 +312,7 @@ struct SearchField: View {
 private struct EventBrowser: View {
     @Bindable var model:AtlasModel
     let tr:Lang
+    let browse:()->Void
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
@@ -333,6 +343,7 @@ private struct EventBrowser: View {
                     }.accessibilityElement(children:.contain).accessibilityLabel(tr("Topics","Themen"))
                     Switch(title:tr("Highlights only","Nur Höhepunkte"),on:$model.highlights)
                     Switch(title:tr("Inventions","Erfindungen"),on:$model.inventions).disabled(model.area=="9")
+                    Button(action:browse) {Label(tr("Browse all inventions","Alle Erfindungen durchblättern"),systemImage:"square.grid.2x2")}.buttonStyle(.tv)
                     Text("\(tr.number(model.rows.count)) \(tr("events","Ereignisse")) · \(tr.number(model.placeCount)) \(tr("places","Orte"))").font(.small).foregroundStyle(Color.quiet).padding(.vertical,6)
                     ForEach(model.rows) { event in
                         let kind=EventKind.named(event.category)
@@ -577,7 +588,7 @@ private struct EventCard: View {
     }
     /// Events before and after this one, and the other regions of an invention.
     @ViewBuilder private var connected:some View {
-        let ties=model.ties(of:event),themes=model.themes(of:event)
+        let ties=model.ties(of:event),themes=AtlasModel.themes(of:event,except:model.area)
         if !ties.isEmpty {
             Text(tr("Connected with","Verbunden mit")).font(.caption24).padding(.top,6)
             ForEach(ties,id:\.event.id) { other,reason in
@@ -628,7 +639,7 @@ private struct Drawing: View {
                 Image(uiImage:image).resizable().scaledToFit().frame(maxWidth:.infinity).frame(height:(more.patent==nil ? 190:260)*share)
                     .accessibilityLabel(tr("Drawing: ","Zeichnung: ")+title)
             }
-            Text(more.patent.map { tr("Patent drawing, US \($0[0].formatted(.number.locale(Locale(identifier:"en")))) (\($0[1]))","Patentzeichnung, US \($0[0].formatted(.number.locale(Locale(identifier:"de")))) (\($0[1]))") } ?? tr("Simplified drawing","Vereinfachte Zeichnung"))
+            Text(more.caption(tr))
                 .font(.system(size:19)).foregroundStyle(Color.quiet)
         }
     }
