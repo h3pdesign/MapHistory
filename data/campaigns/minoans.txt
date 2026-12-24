@@ -1,0 +1,38 @@
+# Sea trade, settlement and contacts of the Minoans and Mycenaeans, 3000 to 1100 BCE.
+# Stops are places with finds from the other end of the route. Courses at sea and between two stops
+# are approximate, and no single ship need have sailed a whole route.
+side C | #2c7a86 | Cyclades | Kykladen
+side M | #b0402f | Minoan Crete | Minoisches Kreta
+side Y | #7a5a18 | Mycenaean Greece | Mykenisches Griechenland
+side T | #6b4a86 | Lands of the East | Länder des Ostens
+title | Voyages and trade | Fahrten und Handel
+
+= obsidian | -3000--2000 | 25,36.6,14 | Obsidian and metals of the islands | Obsidian und Metalle der Inseln
+C s | Melian obsidian to Crete | Obsidian aus Melos nach Kreta | c. 3000–2000 BCE | ca. 3000–2000 v. Chr. | Phylakopi 24.505,36.76; Akrotiri 25.4,36.345; Knossos 25.14,35.345; Mochlos 25.907,35.19
+C s | Melian obsidian to Keros and Syros | Obsidian aus Melos nach Keros und Syros | c. 2750–2250 BCE | ca. 2750–2250 v. Chr. | Phylakopi 24.505,36.76; Dhaskalio 25.604,36.885; Naxos 25.37,37.11; Chalandriani 24.94,37.49
+C s | Melian obsidian to the mainland | Obsidian aus Melos zum Festland | c. 3000–2000 BCE | ca. 3000–2000 v. Chr. | Phylakopi 24.505,36.76; Lerna 22.73,37.55
+C s | Metals of Kythnos and Seriphos | Metalle von Kythnos und Seriphos | c. 3000–2200 BCE | ca. 3000–2200 v. Chr. | Kythnos 24.47,37.43; Seriphos 24.54,37.14; Dhaskalio 25.604,36.885; Mochlos 25.907,35.19
+
+= minoantrade | -2000--1450 | 26.5,35.6,8 | Minoan trade | Minoischer Handel
+M s | The Western String to Laurion | Die Inselkette nach Laurion | c. 1700–1450 BCE | ca. 1700–1450 v. Chr. | Knossos 25.14,35.345; Akrotiri 25.4,36.345; Phylakopi 24.505,36.76; Ayia Irini 24.325,37.668; Laurion 24.06,37.71
+M s | Crete to Cythera and the Peloponnese | Kreta nach Kythera und zur Peloponnes | c. 2000–1450 BCE | ca. 2000–1450 v. Chr. | Knossos 25.14,35.345; Kydonia 24.02,35.52; Kastri 23.07,36.22; Lakonia 22.6,36.77
+M s | Crete to Rhodes and Miletus | Kreta nach Rhodos und Milet | c. 1700–1450 BCE | ca. 1700–1450 v. Chr. | Palaikastro 26.28,35.2; Karpathos 27.24,35.51; Trianda 28.16,36.42; Kos 27.29,36.9; Miletus 27.2,37.53
+M s | Crete to Cyprus and Ugarit | Kreta nach Zypern und Ugarit | c. 1900–1450 BCE | ca. 1900–1450 v. Chr. | Zakros 26.27,35.095; Karpathos 27.24,35.51; Trianda 28.16,36.42; Cyprus 33,34.65; Ugarit 35.76,35.61
+M s | Down the coast to Kabri and Avaris | An der Küste nach Kabri und Avaris | c. 1700–1450 BCE | ca. 1700–1450 v. Chr. | Ugarit 35.76,35.61; Byblos 35.64,34.12; Kabri 35.08,33.01; Nile delta 32.6,31.1; Avaris 31.824,30.786
+M s | Straight across to Egypt | Direkt hinüber nach Ägypten | c. 1900–1450 BCE | ca. 1900–1450 v. Chr. | Kommos 24.755,35.013; Marsa Matruh 27.24,31.37; Nile delta 32.6,31.1; Avaris 31.824,30.786
+
+= tin | -1800--1750 | 38.5,35.2,9 | Tin for Crete | Zinn für Kreta
+T j | Tin from Mari to Ugarit | Zinn von Mari nach Ugarit | c. 1765 BCE | ca. 1765 v. Chr. | Mari 40.888,34.552; Tuttul 39.05,35.96; Emar 38.1,36; Aleppo 37.16,36.2; Ugarit 35.785,35.602
+M s | Cretans carry tin home | Kreter bringen Zinn heim | c. 1765 BCE | ca. 1765 v. Chr. | Ugarit 35.76,35.61; Cyprus 33,34.65; Trianda 28.16,36.42; Karpathos 27.24,35.51; Knossos 25.14,35.345
+
+= keftiu | -1480--1425 | 29,31.5,7 | Cretan envoys in Egypt | Kretische Gesandte in Ägypten
+M s | Envoys from Keftiu to Thebes | Gesandte aus Keftiu nach Theben | c. 1470–1430 BCE | ca. 1470–1430 v. Chr. | Kommos 24.755,35.013; Marsa Matruh 27.24,31.37; Nile delta 31.42,31.6
+M j | Up the Nile to the vizier | Den Nil hinauf zum Wesir | c. 1470–1430 BCE | ca. 1470–1430 v. Chr. | Nile delta 31.42,31.5; Memphis 31.255,29.85; Tell el-Amarna 30.9,27.65; Abydos 31.92,26.19; Thebes 32.64,25.7
+
+= mycenaeans | -1450--1100 | 26,36.4,8 | Mycenaeans overseas | Mykener in Übersee
+Y s | Mycenaeans to Crete | Mykener nach Kreta | c. 1450–1400 BCE | ca. 1450–1400 v. Chr. | Mycenae 22.8,37.56; Kastri 23.07,36.22; Kydonia 24.02,35.52; Knossos 25.14,35.345
+Y s | Mycenaeans to Rhodes and Miletus | Mykener nach Rhodos und Milet | c. 1400–1200 BCE | ca. 1400–1200 v. Chr. | Tiryns 22.79,37.56; Phylakopi 24.505,36.76; Naxos 25.37,37.11; Miletus 27.2,37.53; Kos 27.29,36.9; Trianda 28.16,36.42
+Y s | Pottery and oil to Cyprus and Ugarit | Keramik und Öl nach Zypern und Ugarit | c. 1400–1200 BCE | ca. 1400–1200 v. Chr. | Trianda 28.16,36.42; Cyprus 33.6,34.9; Ugarit 35.76,35.61
+Y s | Mycenaean pottery to Troy | Mykenische Keramik nach Troja | c. 1400–1200 BCE | ca. 1400–1200 v. Chr. | Tiryns 22.79,37.56; Laurion 24.06,37.71; Troy 26.16,39.98
+Y s | Mycenaeans to Italy | Mykener nach Italien | c. 1500–1100 BCE | ca. 1500–1100 v. Chr. | Pylos 21.67,36.95; Scoglio del Tonno 17.22,40.47; Thapsos 15.25,37.15; Lipari 14.97,38.47
+Y s | Cretan jars to Tiryns and Thebes | Kretische Krüge nach Tiryns und Theben | c. 1350–1200 BCE | ca. 1350–1200 v. Chr. | Kydonia 24.02,35.52; Tiryns 22.79,37.56

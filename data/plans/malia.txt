@@ -1,0 +1,25 @@
+# Malia. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape | notes
+# The walls are those surveyed in OpenStreetMap. Parts are named from https://www.efa.gr/malia-le-palais-2/ and
+# https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-12-narrative/. The edge of the town is a guess.
+h|9||||-||sea:
+g|9|-2600|-1901|?|-||round:25.491578,35.293809 25.492900,35.293899 25.493781,35.293540 25.493892,35.292640 25.493120,35.292191 25.492019,35.292370 25.491468,35.293000
+g|9|-1900|-1200|?|-||round:25.489264,35.294079 25.490366,35.295068 25.492239,35.295608 25.494002,35.295248 25.495104,35.294079 25.495214,35.292460 25.494222,35.291291 25.492459,35.290932 25.490476,35.291561 25.489264,35.292820
+z|||||-||poly:25.492569,35.293540 25.493561,35.293612 25.493627,35.293315 25.493451,35.292460 25.492680,35.292478 25.492437,35.292622 25.492503,35.293000
+b|0|-1900|-1700|?|First palace|Erster Palast|poly:25.492658,35.293297 25.493043,35.293270 25.493231,35.293540 25.493539,35.293468 25.493451,35.293072 25.493561,35.292946 25.493473,35.292721 25.493319,35.292640 25.493253,35.292505 25.492999,35.292532 25.492702,35.292595 25.492547,35.292802 25.492603,35.293072
+b|0|-1699|-1450|~|Palace of Malia|Palast von Malia|poly:25.492658,35.293297 25.493043,35.293270 25.493231,35.293540 25.493539,35.293468 25.493451,35.293072 25.493561,35.292946 25.493473,35.292721 25.493319,35.292640 25.493253,35.292505 25.492999,35.292532 25.492702,35.292595 25.492547,35.292802 25.492603,35.293072
+a|0|-1900|-1450|~|Central Court|Zentralhof|rect:25.493153,35.292874,48,23,16
+a|1|-1900|-1450|~|North Court|Nordhof|rect:25.493209,35.293396,14,9,16
+a|0|-1900|-1450|~|West Court|Westhof|poly:25.492393,35.293198 25.492580,35.293216 25.492569,35.292892 25.492503,35.292784 25.492371,35.292766 25.492239,35.292892
+x|0|-1900|-1450||Eight round silos|Acht runde Silos|circle:25.492533,35.292728,4.6+circle:25.492582,35.292718,4.6+circle:25.492632,35.292707,4.6+circle:25.492681,35.292696,4.6+circle:25.492513,35.292665,4.6+circle:25.492561,35.292653,4.6+circle:25.492610,35.292641,4.6+circle:25.492660,35.292630,4.6|Two rows of four, probably for grain.|Zwei Reihen zu vier, wohl für Getreide.
+x|0|-1699|-1450|~|West Magazines|Westmagazine|poly:25.492636,35.293162 25.492823,35.293117 25.492768,35.292874 25.492801,35.292820 25.492569,35.292874 25.492591,35.292928 25.492636,35.293063
+x|1|-1699|-1450|~|Pillar crypt and loggia|Pfeilerkrypta und Loggia|rect:25.492900,35.293036,12,12,16
+x|1|-1699|-1450||East Magazines|Ostmagazine|poly:25.493374,35.293000 25.493545,35.292955 25.493462,35.292730 25.493291,35.292771
+x|1|-1699|-1450|~|Hall of six pillars|Saal der sechs Pfeiler|rect:25.493319,35.293162,13,10,106
+x|1|-1699|-1450|~|South entrance|Südeingang|l:25.492999,35.292568
+x|1|-1699|-1450|~|Royal rooms|Königliche Räume|rect:25.492801,35.293216,18,12,106
+x|0|-1850|-1700||Hypostyle Crypt|Hypostyle Krypta|poly:25.492063,35.293710 25.492603,35.293751 25.492625,35.293540 25.492349,35.293517 25.492344,35.293562 25.492074,35.293540|Rooms half below the ground beside a large open square. They may have been meeting rooms.|Halb unterirdische Räume neben einem großen offenen Platz. Vielleicht dienten sie für Versammlungen.
+a|1|-1850|-1700|?|Agora||rect:25.492845,35.293854,40,29,5
+x|0|-1800|-1700|~|Quartier Mu||rect:25.491049,35.293872,58,60,2|Two large houses with workshops of potters, seal cutters and metalworkers. Burnt around 1700 BCE.|Zwei große Häuser mit Werkstätten für Keramik, Siegel und Metall. Um 1700 v. Chr. verbrannt.
+j|1|-1699|-1200|?|Houses around the palace|Häuser um den Palast|l:25.491743,35.292236
+n|0|-1900|-1650|?|Chrysolakkos cemetery|Friedhof Chrysolakkos|rect:25.494222,35.296867,40,30,5|The golden pendant with two bees comes from here. The position is approximate.|Von hier stammt der goldene Anhänger mit zwei Bienen. Die Lage ist nur ungefähr bekannt.
