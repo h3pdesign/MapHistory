@@ -56,6 +56,30 @@ struct FamilyDrawing: Decodable, Sendable {
     var boxes:[Box]=[]
     var lines:[Line]=[]
 }
+/// Portraits from Wikimedia Commons with their authors and licences, packed by scripts/portraits.py.
+struct Portraits: Decodable, Sendable {
+    struct Portrait:Decodable,Sendable {
+        let file,author:String
+        let licence:Int
+        init(from decoder:any Decoder) throws {
+            var row=try decoder.unkeyedContainer()
+            file=try row.decode(String.self);author=try row.decode(String.self);licence=try row.decode(Int.self)
+        }
+    }
+    /// Name and address of each licence.
+    let licences:[[String]]
+    let people:[String:Portrait]
+    func credit(_ id:String,_ tr:Lang)->String? {
+        guard let own=people[id] else {return nil}
+        let licence=licences[own.licence],name=switch licence[0] {
+        case "Public domain": tr("Public domain","Gemeinfrei")
+        case "No restrictions": tr("No restrictions","Ohne Einschränkung")
+        default: licence[0]
+        }
+        let address=licence[1].replacing(/^https?:\/\//,with:"")
+        return ([own.author,name]+(licence[0].hasPrefix("CC") ? [address]:[])+["commons.wikimedia.org/wiki/File:"+own.file]).filter { !$0.isEmpty }.joined(separator:" · ")
+    }
+}
 struct Couple: Decodable, Sendable {let partner:String?;let first,last:Int?;let children:[String]}
 
 /// Runs the layout of the website, packed by scripts/tv-collections.mjs. After loading it is used on the main thread only.
@@ -88,6 +112,8 @@ private final class FamilyLayout: @unchecked Sendable {
     static let years=324...Calendar(identifier:.gregorian).component(.year,from:.now)
 
     private(set) var data:Genealogy?
+    /// The trees also work without pictures.
+    private(set) var portraits:Portraits?
     private(set) var failed=false
     private(set) var view=View(family:false,throne:"",root:"")
     private(set) var drawing=FamilyDrawing()
@@ -105,7 +131,7 @@ private final class FamilyLayout: @unchecked Sendable {
     @ObservationIgnored private var index:[(id:String,terms:String)]=[]
     @ObservationIgnored private var archive:[String:Int]=[:]
 
-    private struct Loaded:Sendable {let data:Genealogy;let layout:FamilyLayout;let index:[(id:String,terms:String)];let archive:[String:Int]}
+    private struct Loaded:Sendable {let data:Genealogy;let portraits:Portraits?;let layout:FamilyLayout;let index:[(id:String,terms:String)];let archive:[String:Int]}
     nonisolated private static func read()->Loaded? {
         guard let text=try? String(contentsOf:CollectionFiles.url("genealogy/genealogy.json"),encoding:.utf8),let layout=FamilyLayout(text),
               let data=try? JSONDecoder().decode(Genealogy.self,from:Data(text.utf8)) else {return nil}
@@ -115,7 +141,7 @@ private final class FamilyLayout: @unchecked Sendable {
         let index=data.people.map { id,p in (id:id,terms:Archive.normalize(([p.n,p.de ?? ""]+(lands[id] ?? [])).joined(separator:" ")),rank:lands[id]==nil ? 1:0,born:Self.year(p.b) ?? 9999) }
             .sorted { ($0.rank,$0.born,$0.id)<($1.rank,$1.born,$1.id) }.map { (id:$0.id,terms:$0.terms) }
         let events=((try? Archive.events()) ?? []).map { ("\($0.year) \($0.title[0])",$0.id) }
-        return Loaded(data:data,layout:layout,index:index,archive:Dictionary(events,uniquingKeysWith:{ a,_ in a }))
+        return Loaded(data:data,portraits:CollectionFiles.read("genealogy/portraits"),layout:layout,index:index,archive:Dictionary(events,uniquingKeysWith:{ a,_ in a }))
     }
     func load(_ start:Start) async {
         guard data==nil else {return}
@@ -125,6 +151,7 @@ private final class FamilyLayout: @unchecked Sendable {
             for r in throne.rulers {reigns[r.person,default:[]].append(Rule(throne:throne,from:r.from,to:r.to,house:r.house))}
         }
         tones=layout?.ask("tones") ?? []
+        portraits=read.portraits
         data=read.data
         year=min(Self.years.upperBound,max(Self.years.lowerBound,start.year ?? year))
         open(start)
@@ -176,7 +203,7 @@ private final class FamilyLayout: @unchecked Sendable {
         let own=drawing.boxes[i]
         return drawing.boxes.indices.compactMap { j->(Int,Double)? in
             let x=drawing.boxes[j].x-own.x,y=drawing.boxes[j].y-own.y
-            if dy != 0 {return y*dy>30 ? (j,abs(y)+max(0,abs(x)-90)*0.6+abs(x)*0.02):nil}
+            if dy != 0 {return y*dy>30 ? (j,abs(y)+max(0,abs(x)-106)*0.6+abs(x)*0.02):nil}
             return x*dx>30 && abs(y)<50 ? (j,abs(x)+abs(y)):nil
         }.min { $0.1<$1.1 }?.0
     }
