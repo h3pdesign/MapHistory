@@ -1,0 +1,64 @@
+"""Rebuild the army routes in public/campaigns from data/campaigns/*.txt.
+
+Each file covers one war or period:
+
+  side F | #1d4f9e | French | Franzosen
+  = italy1796 | 1796-1797 | 10.4,45.2,18 | Italy 1796–97 | Italien 1796–97
+  F a | Army of Italy | Italienarmee | Apr–May 1796 | April–Mai 1796 | Savona 8.48,44.31; Lodi 9.5,45.31
+
+A campaign starts with its id, first and last year and the longitude, latitude and zoom of its view.
+Each route below it gives side, kind, name and dates in English and German, and its places.
+Kinds: a advance, r retreat, s by sea, f front line. Years after the kind limit a route
+to a part of the campaign, as in "F a 1810-1811". Years before the common era are negative.
+Longitudes beyond 180 continue a route across the date line. Lines with # are comments.
+"""
+import json
+import re
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+out = root/'public/campaigns'
+out.mkdir(exist_ok=True)
+
+def years(text):
+    first,last = re.fullmatch(r'(-?\d+)(?:-(-?\d+))?',text).groups()
+    first,last = int(first),int(last or first)
+    assert first and last and first<=last,text
+    return [first,last]
+
+for file in sorted((root/'data/campaigns').glob('*.txt')):
+    sides,campaigns = {},[]
+    for number,line in enumerate(file.read_text().splitlines(),1):
+        if not line.strip() or line.startswith('#'):continue
+        try:
+            head,*rest = [part.strip() for part in line.split('|')]
+            assert all([head,*rest])
+            if head.startswith('side '):
+                colour,*name = rest
+                assert re.fullmatch('#[0-9a-f]{6}',colour) and len(name)==2
+                sides[head[5:]] = [colour,*name]
+            elif head.startswith('= '):
+                when,view,*name = rest
+                view = [float(v) for v in view.split(',')]
+                assert len(name)==2 and len(view)==3 and head[2:] not in [c['id'] for c in campaigns]
+                campaigns.append(dict(id=head[2:],years=years(when),view=view,name=name,routes=[]))
+            else:
+                side,kind,*limit = head.split()
+                *text,places = rest
+                campaign = campaigns[-1]
+                span = years(limit[0]) if limit else campaign['years']
+                assert side in sides and kind in 'arsf' and len(text)==4 and campaign['years'][0]<=span[0]<=span[1]<=campaign['years'][1]
+                points,last = [],(0,0)
+                for place in places.split(';'):
+                    x,y = map(float,place.split()[-1].split(','))
+                    assert -90<=y<=90 and -360<=x<=360 and (not points or abs(x-last[0]/1000)<180),place
+                    point = (round(x*1000),round(y*1000))
+                    points += [point[0]-last[0],point[1]-last[1]]
+                    last = point
+                assert len(points)>=4
+                campaign['routes'].append([side,kind,span,*text,points])
+        except (AssertionError,ValueError,AttributeError,IndexError) as error:
+            raise SystemExit(f'{file.name}:{number}: {error or "wrong format"}\n{line}')
+    text = json.dumps(dict(sides=sides,campaigns=campaigns),ensure_ascii=False,separators=(',',':'))+'\n'
+    (out/(file.stem+'.json')).write_text(text)
+    print(file.stem,len(campaigns),'campaigns,',sum(len(c['routes']) for c in campaigns),'routes,',len(text)//1024+1,'KB')
