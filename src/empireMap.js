@@ -6,7 +6,8 @@ import {language} from './i18n.js'
 // Byzantium and the Ottoman Empire: borders that follow the visible years, towns, a plan of
 // Constantinople and the campaigns. scripts/empires.py builds the data. Another empire gives its own
 // look: tints, names (colours of the names) and keys for its classes of realms, and main for the class
-// whose colour the provinces take. most is that of campaignMap. See src/maps/russia.js.
+// whose colour the provinces take. most is that of campaignMap. under(ctx,view) can draw roads below the
+// campaigns. See src/maps/russia.js.
 const plain=['#d9c79c','#cdbd9d','#c9c3a2']
 // 1 Byzantium, 2 its successors, 3 crusader states, 4 Ottomans, 5 lands that paid them tribute.
 const byzantine={city:'constantinople',tints:{1:'#a3527a',2:'#c08bab',3:'#6f8fb5',4:'#4f8a5b',5:'#9dbd8c'},
@@ -23,6 +24,7 @@ export function periodAt(periods,usual,years){
   return periods.findLast(p=>p.first<=years[1])||periods[0]
 }
 
+const dated=(year,german)=>year<0?-year+(german?' v. Chr.':' BCE'):String(year)
 export function empireMap(draw,folder,usual,look=byzantine){
   const {tints,names,keys,main=folder==='ottoman'?4:1}=look
   const at=[0,0,0],campaigns=campaignMap(draw,folder,look.most),city=look.city&&siteMap(draw,look.city)
@@ -73,6 +75,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
       ctx.globalAlpha=solid*(kind?.75:.4)*fade;ctx.strokeStyle=names[kind]||ink.border;ctx.lineWidth=kind?Math.min(2.2,1+near*.2):.8;ctx.stroke()
     }
     ctx.restore()
+    look.under?.(ctx,view)
     if(closeUp(view,size))city.base(ctx,view)
     if(routes(view,size))campaigns.base(ctx,view)
   }
@@ -155,7 +158,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     if(size>7&&size<160)realms(false)
     towns(2,3)
     // The year of the borders, because they stand for a longer time.
-    const text=(german?'Grenzen um ':'Borders around ')+period.year
+    const text=(german?'Grenzen um ':'Borders around ')+dated(period.year,german)
     ctx.font=`italic 13px ${serif}`;ctx.textAlign='left'
     const wide=ctx.measureText(text).width,box=[w/2-wide/2-4,h-30,w/2+wide/2+4,h-10]
     if(!view.together&&free(boxes,box)){boxes.push(box);write(ctx,text,w/2-wide/2,h-20,ink.text,ink.halo)}
@@ -167,8 +170,8 @@ export function empireMap(draw,folder,usual,look=byzantine){
     const heading=make('div',german?'Grenzen um':'Borders around'),list=make('div'),key=make('div'),plan=make('button',german?'Plan von Konstantinopel':'Plan of Constantinople')
     heading.className='atlasHeading';list.className='campaigns';key.className='campaignKey'
     list.append(...map.periods.map(p=>{
-      const b=make('button',String(p.year))
-      b.title=p.first+'–'+p.last
+      const b=make('button',dated(p.year,german))
+      b.title=dated(p.first,german)+'–'+dated(p.last,german)
       b.onclick=()=>{api.setYears(p.first,p.last);api.home();draw()}
       return b
     }))
