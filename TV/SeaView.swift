@@ -1,0 +1,274 @@
+import MetalKit
+import SwiftUI
+
+/// The picture of a 3D sea battle. The shaders in Sea.metal come from the website.
+struct SeaPicture: UIViewRepresentable {
+    let scene:SeaScene
+    let frame:Int
+    func makeUIView(context:Context)->SeaCanvas {SeaCanvas()}
+    func updateUIView(_ view:SeaCanvas,context:Context) {view.show(scene)}
+}
+
+final class SeaCanvas: MTKView {
+    private struct Mesh {let points,index:MTLBuffer;let count:Int}
+    private struct Kit {let hull:Mesh;let rope:MTLBuffer?;let ropes:Int;let facts:MTLBuffer}
+    private enum Blend {case none,over,light,ready,most}
+    private var scene:SeaScene?
+    private var stock:[SeaScene.Berth:Kit]=[:]
+    private var pipelines:[String:MTLRenderPipelineState]=[:]
+    private var water,cloth,coast:Mesh?
+    private var noise,sheet,shoal,marks,shade,blank:MTLTexture?
+    private var rain:MTLBuffer?
+    private var near,far,free:MTLDepthStencilState?
+    private let queue:MTLCommandQueue?
+    /// Pixels for each point. A slow device gets a smaller picture rather than a lower frame rate.
+    private var ratio=1.5,slow=1.0/60,last=0.0
+
+    init() {
+        let device=MTLCreateSystemDefaultDevice()
+        queue=device?.makeCommandQueue()
+        super.init(frame:.zero,device:device)
+        isPaused=true
+        enableSetNeedsDisplay=true
+        autoResizeDrawable=false
+        colorPixelFormat = .bgra8Unorm
+        depthStencilPixelFormat = .depth32Float
+        sampleCount=4
+        isUserInteractionEnabled=false
+        // The names over the ships appear together with the picture.
+        presentsWithTransaction=true
+        func depth(_ compare:MTLCompareFunction,_ write:Bool)->MTLDepthStencilState? {
+            let d=MTLDepthStencilDescriptor()
+            d.depthCompareFunction=compare
+            d.isDepthWriteEnabled=write
+            return device?.makeDepthStencilState(descriptor:d)
+        }
+        near=depth(.less,true);far=depth(.less,false);free=depth(.always,false)
+        load()
+    }
+    required init(coder:NSCoder) {fatalError("SeaCanvas is created in code")}
+
+    // Models and pictures -----------------------------------------------------------------
+
+    private func buffer(_ file:String)->MTLBuffer? {
+        guard let data=try? Data(contentsOf:CollectionFiles.url(file)) else {return nil}
+        return data.withUnsafeBytes { raw in raw.baseAddress.flatMap { device?.makeBuffer(bytes:$0,length:raw.count) } }
+    }
+    private func buffer<T>(_ values:[T])->MTLBuffer? {
+        values.isEmpty ? nil:values.withUnsafeBytes { device?.makeBuffer(bytes:$0.baseAddress!,length:$0.count) }
+    }
+    private func mesh(_ points:String,_ index:String)->Mesh? {
+        guard let p=buffer(points),let i=buffer(index) else {return nil}
+        return Mesh(points:p,index:i,count:i.length/4)
+    }
+    private func picture(_ file:String,_ w:Int,_ h:Int,_ format:MTLPixelFormat = .rgba8Unorm,flipped:Bool=false)->MTLTexture? {
+        guard var data=try? Data(contentsOf:CollectionFiles.url(file)),data.count==4*w*h else {return nil}
+        if flipped {
+            var turned=Data(capacity:data.count)
+            for y in (0..<h).reversed() {turned.append(data[4*w*y..<4*w*(y+1)])}
+            data=turned
+        }
+        return texture(data,w,h,format)
+    }
+    private func texture(_ data:Data,_ w:Int,_ h:Int,_ format:MTLPixelFormat = .rgba8Unorm)->MTLTexture? {
+        let d=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:format,width:w,height:h,mipmapped:w>1)
+        d.storageMode = .shared
+        d.usage=[.shaderRead,.renderTarget]
+        guard let made=device?.makeTexture(descriptor:d) else {return nil}
+        data.withUnsafeBytes { made.replace(region:MTLRegionMake2D(0,0,w,h),mipmapLevel:0,withBytes:$0.baseAddress!,bytesPerRow:4*w) }
+        if w>1,let command=queue?.makeCommandBuffer(),let blit=command.makeBlitCommandEncoder() {
+            blit.generateMipmaps(for:made)
+            blit.endEncoding()
+            command.commit()
+        }
+        return made
+    }
+    private func target(_ size:Int,_ format:MTLPixelFormat)->MTLTexture? {
+        let d=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:format,width:size,height:size,mipmapped:false)
+        d.storageMode = .private
+        d.usage=[.shaderRead,.renderTarget]
+        return device?.makeTexture(descriptor:d)
+    }
+    private func load() {
+        guard let kits:SeaPlan.Kits=CollectionFiles.read("sea/kits") else {return}
+        for k in kits.kits {
+            let file="sea/"+k.name+String(k.detail),rope=buffer(file+".rope")
+            var facts:[Float]=[]
+            for i in 0..<5 {facts+=k.pivots[3*i..<3*i+3].map(Float.init)+[0]}
+            facts+=k.ports.map(Float.init)+[k.length,k.waist,k.upper].map(Float.init)
+            guard let hull=mesh(file+".hull",file+".index"),let made=buffer(facts) else {continue}
+            stock[SeaScene.Berth(name:k.name,detail:k.detail)]=Kit(hull:hull,rope:rope,ropes:(rope?.length ?? 0)/20,facts:made)
+        }
+        water=mesh("sea/water.mesh","sea/water.index")
+        cloth=mesh("sea/flag.mesh","sea/flag.index")
+        noise=picture("sea/noise.rgba",kits.noise,kits.noise)
+        // The web reads this picture from its lower edge.
+        sheet=picture("sea/flags.rgba",kits.flags[0],kits.flags[1],.rgba8Unorm_srgb,flipped:true)
+        blank=texture(Data(count:4),1,1)
+        marks=target(1024,.rgba8Unorm)
+        shade=target(2048,.depth32Float)
+        rain=buffer((0..<1400).flatMap { _ in
+            let p=(0..<3).map { _ in Float.random(in:0..<1) }
+            return p+[0]+p+[1]
+        })
+    }
+    private func pipeline(_ name:String,_ blend:Blend = .none,_ colour:MTLPixelFormat = .bgra8Unorm,ink:Bool=true,depth:Bool=true,samples:Int=4)->MTLRenderPipelineState? {
+        let key=name+(ink ? "":"-shadow")
+        if let ready=pipelines[key] {return ready}
+        guard let device,let library=device.makeDefaultLibrary() else {return nil}
+        let d=MTLRenderPipelineDescriptor()
+        d.vertexFunction=library.makeFunction(name:"sea::\(name)::\(name)Vertex")
+        if ink {
+            d.fragmentFunction=library.makeFunction(name:"sea::\(name)::\(name)Ink")
+            let c=d.colorAttachments[0]!
+            c.pixelFormat=colour
+            if blend != .none {
+                c.isBlendingEnabled=true
+                let from:MTLBlendFactor=blend == .over || blend == .light ? .sourceAlpha:.one,to:MTLBlendFactor=blend == .light || blend == .most ? .one:.oneMinusSourceAlpha
+                c.sourceRGBBlendFactor=from;c.sourceAlphaBlendFactor=blend == .most ? .one:.zero
+                c.destinationRGBBlendFactor=to;c.destinationAlphaBlendFactor = .one
+                if blend == .most {c.rgbBlendOperation = .max;c.alphaBlendOperation = .max}
+            }
+        }
+        if depth {d.depthAttachmentPixelFormat = .depth32Float}
+        d.rasterSampleCount=samples
+        pipelines[key]=try? device.makeRenderPipelineState(descriptor:d)
+        return pipelines[key]
+    }
+
+    // Drawing ----------------------------------------------------------------------------------
+
+    func show(_ next:SeaScene) {
+        if scene !== next {
+            scene=next
+            let file="battle-"+next.id
+            coast=next.plan.coast ? mesh(file+".coast",file+".coastindex"):nil
+            shoal=next.plan.shoal.count==2 ? picture(file+".shoal",next.plan.shoal[0],next.plan.shoal[1]):nil
+        }
+        let now=CACurrentMediaTime()
+        if last>0 {slow=slow*0.95+min(0.1,now-last)*0.05}
+        last=now
+        if slow>0.034,ratio>0.9 {ratio=max(0.9,ratio*0.8);slow=1.0/60}
+        next.stage=bounds.size
+        let k=min(ratio,Double(contentScaleFactor)),size=CGSize(width:(bounds.width*k).rounded(),height:(bounds.height*k).rounded())
+        if size.width>0,size.height>0,drawableSize != size {drawableSize=size}
+        setNeedsDisplay()
+    }
+
+    private static let corners:[Float]=[-1,-1,0,1,-1,0,1,1,0,-1,-1,0,1,1,0,-1,1,0]
+    private static let box:[Float]=[(0,1),(0,-1),(1,1),(1,-1),(2,1),(2,-1)].flatMap { axis,sign in
+        [(-1,-1),(1,-1),(1,1),(-1,-1),(1,1),(-1,1)].flatMap { a,b in
+            var p=[Float](repeating:0,count:3)
+            p[axis]=Float(sign);p[(axis+1)%3]=Float(a);p[(axis+2)%3]=Float(b)
+            return p
+        }
+    }
+
+    override func draw(_ rect:CGRect) {
+        guard let scene,let water,let cloth,let marks,let shade,bounds.width>0,drawableSize.width>0,
+              let pass=currentRenderPassDescriptor,let drawable=currentDrawable,let command=queue?.makeCommandBuffer() else {return}
+        var light=scene.light
+        let length=MemoryLayout<SeaLight>.stride
+        func set(_ e:MTLRenderCommandEncoder,_ view:simd_float4x4) {
+            var view=view
+            e.setVertexBytes(&light,length:length,index:2);e.setFragmentBytes(&light,length:length,index:2)
+            e.setVertexBytes(&view,length:64,index:4)
+        }
+        // Foam and dark water around the hulls, seen from above
+        let above=MTLRenderPassDescriptor()
+        above.colorAttachments[0].texture=marks
+        above.colorAttachments[0].loadAction = .clear
+        above.colorAttachments[0].storeAction = .store
+        if let e=command.makeRenderCommandEncoder(descriptor:above) {
+            if let each=buffer(scene.wakes),let p=pipeline("wake",.most,.rgba8Unorm,depth:false,samples:1) {
+                e.setRenderPipelineState(p)
+                set(e,light.view)
+                e.setVertexBytes(Self.corners,length:4*Self.corners.count,index:0)
+                e.setVertexBuffer(each,offset:0,index:1)
+                e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:6,instanceCount:scene.wakes.count/8)
+            }
+            e.endEncoding()
+        }
+        let berths=scene.berths.compactMap { berth,rows -> (SeaScene.Berth,Kit,MTLBuffer,Int)? in
+            guard let kit=stock[berth],let each=buffer(rows) else {return nil}
+            return (berth,kit,each,rows.count/24)
+        }
+        func hulls(_ e:MTLRenderCommandEncoder,shadow:Bool) {
+            for (berth,kit,each,n) in berths where !shadow || berth.detail>0 {
+                e.setVertexBuffer(kit.hull.points,offset:0,index:0)
+                e.setVertexBuffer(each,offset:0,index:1)
+                e.setVertexBuffer(kit.facts,offset:0,index:3)
+                if !shadow {e.setFragmentBuffer(kit.facts,offset:0,index:3)}
+                e.drawIndexedPrimitives(type:.triangle,indexCount:kit.hull.count,indexType:.uint32,indexBuffer:kit.hull.index,indexBufferOffset:0,instanceCount:n)
+            }
+        }
+        let below=MTLRenderPassDescriptor()
+        below.depthAttachment.texture=shade
+        below.depthAttachment.loadAction = .clear
+        below.depthAttachment.storeAction = .store
+        if let view=scene.shadowView,let e=command.makeRenderCommandEncoder(descriptor:below) {
+            if let p=pipeline("hull",ink:false,samples:1) {
+                e.setRenderPipelineState(p);e.setDepthStencilState(near)
+                set(e,view)
+                hulls(e,shadow:true)
+            }
+            e.endEncoding()
+        }
+
+        guard let e=command.makeRenderCommandEncoder(descriptor:pass) else {return}
+        e.setFrontFacing(.counterClockwise)
+        e.setDepthStencilState(near)
+        set(e,light.projection*light.view)
+        for (i,t) in [noise,shade,marks,shoal ?? blank,sheet].enumerated() {e.setFragmentTexture(t,index:i)}
+        if let p=pipeline("hull") {
+            e.setRenderPipelineState(p)
+            hulls(e,shadow:false)
+        }
+        if let p=pipeline("rope") {
+            e.setRenderPipelineState(p)
+            for (_,kit,each,n) in berths {
+                guard let rope=kit.rope else {continue}
+                e.setVertexBuffer(rope,offset:0,index:0)
+                e.setVertexBuffer(each,offset:0,index:1)
+                e.setVertexBuffer(kit.facts,offset:0,index:3);e.setFragmentBuffer(kit.facts,offset:0,index:3)
+                e.drawPrimitives(type:.line,vertexStart:0,vertexCount:kit.ropes,instanceCount:n)
+            }
+        }
+        func solid(_ name:String,_ mesh:Mesh,_ each:MTLBuffer?=nil,_ n:Int=1) {
+            guard let p=pipeline(name) else {return}
+            e.setRenderPipelineState(p)
+            e.setVertexBuffer(mesh.points,offset:0,index:0)
+            if let each {e.setVertexBuffer(each,offset:0,index:1)}
+            e.drawIndexedPrimitives(type:.triangle,indexCount:mesh.count,indexType:.uint32,indexBuffer:mesh.index,indexBufferOffset:0,instanceCount:n)
+        }
+        if let coast {solid("coast",coast)}
+        if let each=buffer(scene.flags) {solid("flag",cloth,each,scene.flags.count/6)}
+        solid("water",water)
+        e.setDepthStencilState(far)
+        if let p=pipeline("sky") {
+            e.setRenderPipelineState(p)
+            e.setVertexBytes(Self.box,length:4*Self.box.count,index:0)
+            e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:36)
+        }
+        if let each=buffer(scene.smoke),let p=pipeline("smoke",.ready) {
+            e.setRenderPipelineState(p)
+            e.setVertexBytes(Self.corners,length:4*Self.corners.count,index:0)
+            e.setVertexBuffer(each,offset:0,index:1)
+            e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:6,instanceCount:SeaScene.puffs)
+        }
+        if let dots=buffer(scene.lanterns),let p=pipeline("lantern",.light) {
+            e.setRenderPipelineState(p)
+            e.setVertexBuffer(dots,offset:0,index:0)
+            e.drawPrimitives(type:.point,vertexStart:0,vertexCount:scene.lanterns.count/4)
+        }
+        if light.rain>0.02,let p=pipeline("rain",.over) {
+            e.setRenderPipelineState(p)
+            e.setVertexBuffer(rain,offset:0,index:0)
+            e.drawPrimitives(type:.line,vertexStart:0,vertexCount:2800)
+        }
+        e.endEncoding()
+        command.commit()
+        command.waitUntilScheduled()
+        drawable.present()
+    }
+}

@@ -42,8 +42,8 @@ export function seaLand(scene,light,{land=[],towns=[],ground},ships,units,{metre
     })
     return mid
   }
-  function house(x,z,a,w,d,h,roof,wall,tile){
-    const c=Math.cos(a),s=Math.sin(a),p=(i,j,k)=>[x+c*i*w/2-s*k*d/2,j,z+s*i*w/2+c*k*d/2],g=2
+  function house(x,z,a,w,d,h,roof,wall,tile,base=0){
+    const c=Math.cos(a),s=Math.sin(a),p=(i,j,k)=>[x+c*i*w/2-s*k*d/2,base+j,z+s*i*w/2+c*k*d/2],g=base?-4:2
     for(const [i,k,u,v] of [[1,1,-1,1],[-1,-1,1,-1],[-1,1,-1,-1],[1,-1,1,1]]){
       const n=i===u?[c*i,0,s*i]:[-s*k,0,c*k]
       quad(p(i,g,k),p(u,g,v),p(u,h,v),p(i,h,k),n,wall)
@@ -51,18 +51,21 @@ export function seaLand(scene,light,{land=[],towns=[],ground},ships,units,{metre
     }
     for(const k of [1,-1]){const n=[-s*k*.75,.66,c*k*.75];quad(p(-1,h,k),p(1,h,k),p(1,h+roof,0),p(-1,h+roof,0),n,tile)}
   }
-  function spire(x,z,tall){
-    house(x,z,.3,11,11,tall*.5,1,[.4,.24,.17],[.4,.24,.17])
+  function spire(x,z,tall,base=0){
+    house(x,z,.3,11,11,tall*.5,1,[.4,.24,.17],[.4,.24,.17],base)
     const first=pos.length/3
-    for(let i=0;i<8;i++){const a=i/8*Math.PI*2;vertex([x+Math.cos(a)*6.5,tall*.5,z+Math.sin(a)*6.5],[Math.cos(a),.25,Math.sin(a)],[.2,.33,.27])}
-    const tip=vertex([x,tall,z],[0,1,0],[.2,.33,.27])
+    for(let i=0;i<8;i++){const a=i/8*Math.PI*2;vertex([x+Math.cos(a)*6.5,base+tall*.5,z+Math.sin(a)*6.5],[Math.cos(a),.25,Math.sin(a)],[.2,.33,.27])}
+    const tip=vertex([x,base+tall,z],[0,1,0],[.2,.33,.27])
     for(let i=0;i<8;i++)index.push(first+i,first+(i+1)%8,tip)
   }
   for(const {at,...form} of land)mound(at,{top:[.125,.14,.07],side:[.42,.35,.22],...form})
   // Hills of a drawn chart, one letter a height, see scripts/sea-chart.py.
+  let hill=()=>0
   if(ground){
     const {nx,ny,box:[x0,y0,x1,y1],top,data}=ground,first=pos.length/3
     const at=(i,j)=>{const v=data.charCodeAt(Math.max(0,Math.min(ny-1,j))*nx+Math.max(0,Math.min(nx-1,i)))-48,n=v<44?v:v-1;return n?(n/60)**2*top+.8:-9}
+    // Ground under a house: the lowest of the four corners around it.
+    hill=(x,y)=>{const i=Math.floor((x-x0)/(x1-x0)*(nx-1)),j=Math.floor((y-y0)/(y1-y0)*(ny-1));return Math.max(0,Math.min(at(i,j),at(i+1,j),at(i,j+1),at(i+1,j+1)))}
     const dx=(x1-x0)/(nx-1)*metres,dz=(y1-y0)/(ny-1)*metres
     for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
       const h=at(i,j),n=new T.Vector3((at(i-1,j)-at(i+1,j))/(2*dx),1,(at(i,j-1)-at(i,j+1))/(2*dz)).normalize(),steep=Math.min(1,(1-n.y)*7)
@@ -82,9 +85,9 @@ export function seaLand(scene,light,{land=[],towns=[],ground},ships,units,{metre
       const px=x+(random()-.5)*gap*.3,py=y+(random()-.5)*gap*.3
       if(random()<.2||!inside(px,py,at))continue
       const [u,v]=world([px,py]),shade2=.8+random()*.35,wall=[[.5,.4,.26],[.52,.47,.38],[.43,.25,.16]][Math.floor(random()*3)].map(q=>q*shade2)
-      house(u,v,.5+Math.floor(random()*2)*Math.PI/2,step*.62+random()*7,step*.42+random()*3,9+random()*7,4+random()*3,wall,[.33*shade2,.12*shade2,.07*shade2])
+      house(u,v,.5+Math.floor(random()*2)*Math.PI/2,step*.62+random()*7,step*.42+random()*3,9+random()*7,4+random()*3,wall,[.33*shade2,.12*shade2,.07*shade2],hill(px,py))
     }
-    for(const [x,y,tall] of spires)spire(...world([x,y]),tall)
+    for(const [x,y,tall] of spires)spire(...world([x,y]),tall,hill(x,y))
   }
   ships.forEach((ship,i)=>{
     if(ship.kind!=='fort')return
