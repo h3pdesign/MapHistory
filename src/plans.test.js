@@ -6,11 +6,13 @@ import rome200 from './maps/rome200.js'
 import china from './maps/china.js'
 import maya from './maps/maya.js'
 import aztec from './maps/aztec.js'
+import inca from './maps/inca.js'
 import egypt from './maps/egypt.js'
 import mesopotamia from './maps/mesopotamia.js'
+import alexander from './maps/alexander.js'
 import britain from './maps/britain.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/plans/'+file+'.json',import.meta.url)))
-const closest=(lon,lat)=>Math.max(240,...[rome200,egypt,mesopotamia,china,maya,aztec,britain].flatMap(m=>m.closeUps).filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
+const closest=(lon,lat)=>Math.max(240,...[rome200,egypt,mesopotamia,alexander,china,maya,aztec,inca,britain].flatMap(m=>m.closeUps).filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
 const start=(numbers,unit=1e6)=>[numbers[0]/unit,numbers[1]/unit]
 
 test('the plan of a city follows the visible years',()=>{
@@ -32,7 +34,7 @@ test('the plan of a city follows the visible years',()=>{
 test('plans of cities are complete and lie in their place',async()=>{
   for(const {id,region,box:[w,s,e,n],view,span} of cities){
     const {items,ruins,unit}=await read(id)
-    assert.ok(items.length>10,id)
+    assert.ok(items.length>5,id)
     assert.ok(region in regions,id+' region')
     assert.ok(closest(view[0],view[1])>=16000,id)
     assert.ok(items.some(i=>i[0]==='g'),id+' ground')

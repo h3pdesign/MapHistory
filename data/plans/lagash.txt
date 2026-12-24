@@ -1,0 +1,15 @@
+# Lagash. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# No plan is surveyed in OpenStreetMap. Everything is placed by hand after the distances in the reports of the excavators.
+g|9|-3000|-1700|?|-||round:46.4010,31.4030 46.3995,31.4100 46.4020,31.4180 46.4050,31.4260 46.4110,31.4320 46.4190,31.4330 46.4200,31.4270 46.4165,31.4200 46.4150,31.4130 46.4120,31.4050 46.4070,31.3995
+w|0|-2700|-2000|?|City wall|Stadtmauer|line:46.4010,31.4030 46.4070,31.3995 46.4120,31.4050 46.4150,31.4130
+x|2|-2700|-2000|?|Gate with towers|Tor mit Türmen|rect:46.40700,31.39970,20,14,70
+r|1|-2700|-2000|?|Main street|Hauptstraße|line:46.4070,31.3995 46.4050,31.4040 46.4025,31.4085
+t|0|-2900|-1800|?|Ibgal, oval temple of Inanna|Ibgal, ovaler Tempel der Inanna|oval:46.40120,31.40900,130,95,45
+t|2|-2420|-2300|?|Temple built by Enannatum I|Tempel, erbaut von Enannatum I.|rect:46.40150,31.40930,25,24,45
+t|0|-2600|-1800|?|Bagara, temple of Ningirsu|Bagara, Tempel des Ningirsu|rect:46.40680,31.42160,60,45,30
+x|1|-2500|-2300|?|Temple kitchen and brewery|Tempelküche und Brauerei|rect:46.40735,31.42200,30,20,30
+x|1|-2500|-2300|?|Administrative building|Verwaltungsgebäude|rect:46.40950,31.41930,40,30,30
+x|1|-2900|-2600|?|Offices and round wall|Amtsräume und runde Mauer|rect:46.40260,31.41520,45,30,30
+j|1|-2700|-2000|?|Potters’ quarter|Töpferviertel|l:46.40850,31.40150
+j|1|-2700|-2000|?|Densely built northern quarters|Dicht bebaute Nordviertel|l:46.41400,31.42700

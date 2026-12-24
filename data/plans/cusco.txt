@@ -1,0 +1,27 @@
+# Cusco, capital of the Inca, with Sacsayhuamán. scripts/plans.py describes the columns.
+g|9|||~|-||round:-71.98118,-13.51479 -71.97985,-13.51299 -71.97633,-13.51324 -71.97456,-13.51564 -71.97359,-13.51864 -71.97157,-13.52602 -71.97218,-13.52619 -71.97500,-13.52250 -71.97827,-13.51899 -71.97985,-13.51710
+h|1|||~|Saphi, canalised|Saphi, kanalisiert|line:-71.9864,-13.5096 -71.9840,-13.5122 -71.9809,-13.5153 -71.9797,-13.5169 -71.9789,-13.5178 -71.9765,-13.5203 -71.9745,-13.5228 -71.9722,-13.5254 -71.9715,-13.5262
+h|1|||~|Tullumayo, canalised|Tullumayo, kanalisiert|line:-71.9790,-13.5085 -71.9772,-13.5120 -71.9762,-13.5143 -71.9753,-13.5163 -71.9742,-13.5185 -71.9734,-13.5210 -71.9722,-13.5245 -71.9715,-13.5262
+r|3|||~|-||net:-71.97994,-13.51504 -71.97897,-13.51401 -71.97721,-13.51444 -71.97633,-13.51479 -71.97545,-13.51607 -71.97403,-13.51830 -71.97377,-13.51950 -71.97518,-13.52062 -71.97686,-13.52002 -71.97880,-13.51762
+j|1|||?|Hanan Cusco (upper town)|Hanan Cusco (Oberstadt)|l:-71.97836,-13.51479
+j|1|||?|Hurin Cusco (lower town)|Hurin Cusco (Unterstadt)|l:-71.97492,-13.51899
+j|2|||~|Pumachupan, the puma's tail|Pumachupan, Schwanz des Pumas|l:-71.9717,-13.5258
+a|0|||~|Haukaypata, main square|Haukaypata, Hauptplatz|poly:-71.97902,-13.51594 -71.97827,-13.51642 -71.97805,-13.51667 -71.97765,-13.51674 -71.97769,-13.51691 -71.97866,-13.51746 -71.97955,-13.51650
+a|1|||~|Kusipata|Kusipata|poly:-71.98054,-13.51684 -71.98007,-13.51672 -71.97959,-13.51663 -71.97880,-13.51762 -71.97919,-13.51796 -71.97985,-13.51762 -71.98025,-13.51744
+t|0|1438||~|Qorikancha, temple of the Sun|Qorikancha, Sonnentempel|at:-71.97544,-13.52029+at:-71.97567,-13.52016+wall:-71.97602,-13.52049
+b|1|1400||?|Kiswarkancha, palace of Viracocha|Kiswarkancha, Palast des Viracocha|at:-71.97787,-13.51628
+b|1|1350||?|Qoraqora, palace of Inca Roca|Qoraqora, Palast des Inka Roca|poly:-71.97908,-13.51593 -71.97884,-13.51587 -71.97955,-13.51509 -71.97984,-13.51513
+b|1|1350||?|Hatunrumiyoc, palace of Inca Roca|Hatunrumiyoc, Palast des Inka Roca|poly:-71.97648,-13.51616 -71.97584,-13.51586 -71.97552,-13.51623 -71.97620,-13.51663
+b|0|1438||?|Qasana, palace of Pachacuti|Qasana, Palast des Pachacútec|poly:-71.97918,-13.51600 -71.97954,-13.51643 -71.98045,-13.51564 -71.97993,-13.51513
+b|1|1438||?|Hatunkancha|Hatunkancha|poly:-71.97760,-13.51681 -71.97666,-13.51640 -71.97631,-13.51690 -71.97712,-13.51738
+b|1|1438||?|Acllawasi, house of the chosen women|Acllawasi, Haus der erwählten Frauen|poly:-71.97788,-13.51712 -71.97763,-13.51696 -71.97652,-13.51868 -71.97686,-13.51890
+b|1|1471||?|Pucamarca, palace of Topa Inca|Pucamarca, Palast des Topa Inca|poly:-71.97640,-13.51863 -71.97582,-13.51839 -71.97631,-13.51767 -71.97686,-13.51787
+b|1|1493||?|Amarucancha, palace of Huayna Capac|Amarucancha, Palast des Huayna Cápac|poly:-71.97806,-13.51726 -71.97698,-13.51899 -71.97756,-13.51933 -71.97871,-13.51772
+b|2|||?|Colcampata|Colcampata|l:-71.97967,-13.51289
+x|2|1438|||Kusikancha|Kusikancha|wall:-71.97581,-13.51881
+w|0|1438|||Sacsayhuamán, zigzag walls|Sacsayhuamán, Zickzackmauern|walls:Murallas de Sacsayhuamán+wall:-71.98299,-13.50843
+f|1|1438|||Muyuqmarka, round tower|Muyuqmarka, Rundturm|at:-71.98280,-13.50900
+a|2|1438||~|Esplanade|Vorplatz|poly:-71.98300,-13.50749 -71.98180,-13.50757 -71.98076,-13.50819 -71.98140,-13.50835 -71.98356,-13.50808 -71.98316,-13.50765
+x|2|1438|||Suchuna, slides in the rock|Suchuna, Felsrutschen|l:-71.98222,-13.50694
+x|2|1438||~|Round reservoir|Rundes Becken|oval:-71.98128,-13.50605,95,95,0
+z|9|1438|||terraces||poly:-71.98328,-13.50683 -71.98324,-13.50547 -71.98252,-13.50543 -71.98028,-13.50531 -71.97980,-13.50547 -71.98004,-13.50687 -71.98028,-13.50843 -71.98124,-13.50936 -71.98140,-13.50998 -71.97980,-13.51076 -71.97980,-13.51123 -71.98116,-13.51092 -71.98324,-13.50944 -71.98404,-13.50905 -71.98396,-13.50827

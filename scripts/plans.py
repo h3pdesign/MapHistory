@@ -13,7 +13,7 @@ Open Government Licence) in the box -1.90,51.155,-1.755,51.215.
 With names of cities after SOURCES only these and the sites are built. Without the extracts of the sites those files stay as they are. Needs pyarrow, numpy and Shapely.
 
 A line in a city file holds
-  kind | rank | first year | last year | certainty | English | German | shape
+  kind | rank | first year | last year | certainty | English | German | shape, and if needed | English note | German note for the card
 kind      g ground of the city, v quarter that was destroyed, e railway, h water, i land that is now under water or built over, w wall, q aqueduct or canal, r street,
           j district or hill, a square, t temple or church, x other building, s theatre, circus or stadium, m baths, b palace,
           f fortress, n tomb, p pyramid, o garden, k bank of earth, d ditch, c pit or post hole, u sarsen stone, l bluestone, z area whose surveyed remains are drawn without names,
@@ -28,7 +28,7 @@ shape     parts joined by +. Points are lon,lat, or along;across in metres from 
   at:lon,lat[,metres]  the smallest outline in OpenStreetMap around a point, of at least so many square metres
   with:lon,lat[,metres]  the same for a building, with the walls and steps surveyed on it
   square:lon,lat[,metres]  the rectangle around the outline at a point, for pyramids        lake:lon,lat   the water around a point, for waters without a name
-  wall:lon,lat    the surveyed walls that touch each other, from the one nearest to a point        sea:  the sea        paths:class,class   footways inside the ground of the city
+  wall:lon,lat    the surveyed walls that touch each other, from the one nearest to a point        sea:  the sea, joined with the parts after it        paths:class,class   footways inside the ground of the city
   osm:Name[@lon,lat]  road:Name  walls:Name      outlines and lines in OpenStreetMap; water:Name takes the area of the river, water:Name!Word leaves out ponds and what has this word in its name
   rect:POINT,length,width,azimuth        temple: the same with an inner cella        court: the same and the depth of its wings
   theatre:POINT,diameter,azimuth of the stage        circle:POINT,diameter[,inner diameter]
@@ -92,6 +92,18 @@ CITIES = {
     'philae': [32.872, 24.012, 32.897, 24.039],
     'abusimbel': [31.62, 22.332, 31.632, 22.343],
     'tanis': [31.873, 30.967, 31.893, 30.985],
+    'persepolis': [52.86, 29.92, 52.92, 29.995],
+    'ur': [46.08, 30.94, 46.125, 30.98],
+    'uruk': [45.61, 31.30, 45.67, 31.35],
+    'eridu': [45.98, 30.805, 46.015, 30.835],
+    'nippur': [45.21, 32.11, 45.25, 32.14],
+    'girsu': [46.155, 31.54, 46.20, 31.585],
+    'lagash': [46.38, 31.39, 46.435, 31.445],
+    'mari': [40.87, 34.53, 40.915, 34.57],
+    'assur': [43.235, 35.44, 43.28, 35.475],
+    'nineveh': [43.12, 36.32, 43.20, 36.395],
+    'nimrud': [43.31, 36.08, 43.365, 36.12],
+    'khorsabad': [43.21, 36.48, 43.26, 36.525],
     'ostia': [12.225, 41.735, 12.32, 41.8],
     'leptis': [14.255, 32.615, 14.325, 32.66],
     'ephesus': [27.31, 37.92, 27.375, 37.965],
@@ -114,6 +126,13 @@ CITIES = {
     'teotihuacan': [-98.878, 19.662, -98.812, 19.712],
     'tula': [-99.362, 20.042, -99.322, 20.082],
     'cempoala': [-96.415, 19.438, -96.395, 19.455],
+    'cusco': [-72.0, -13.54, -71.95, -13.49],
+    'machupicchu': [-72.557, -13.178, -72.533, -13.148],
+    'ollantaytambo': [-72.282, -13.27, -72.25, -13.245],
+    'pisac': [-71.862, -13.43, -71.832, -13.392],
+    'choquequirao': [-72.885, -13.405, -72.86, -13.38],
+    'vilcashuaman': [-73.965, -13.665, -73.94, -13.642],
+    'huanuco': [-76.832, -9.892, -76.798, -9.858],
     'trier': [6.61, 49.73, 6.675, 49.78],
     'cologne': [6.92, 50.915, 6.99, 50.965],
     'lyon': [4.78, 45.73, 4.86, 45.79],
@@ -127,6 +146,9 @@ CITIES = {
     'split': [16.42, 43.495, 16.51, 43.55],
     'carnuntum': [16.82, 48.09, 16.93, 48.135],
     'aquincum': [19.02, 47.5, 19.08, 47.59],
+    'marseille': [5.335, 43.275, 5.415, 43.32],
+    'cartagena': [-1.015, 37.58, -0.955, 37.63],
+    'troy': [26.15, 39.935, 26.29, 40.02],
 }
 # Classes of buildings that are never ancient.
 MODERN = set('''residential house apartments detached terrace roof greenhouse hotel retail industrial commercial office school shed garage
@@ -417,10 +439,13 @@ class City:
                 self.origin = tuple(map(float, line[7:].split(',')))
                 continue
             fields = line.split('|')
-            if len(fields) != 8:
+            if len(fields) not in (8, 10):
                 raise SystemExit(f'{self.name} {number}: {len(fields)} fields')
-            kind, rank, first, last, sure, english, german, text = fields
+            kind, rank, first, last, sure, english, german, text, *note = fields
             shapes = [self.part(p) for p in text.split('+')]
+            # The sea and what was still water beside it are one area without a shore between them.
+            if text.startswith('sea:+'):
+                shapes = [unary_union(shapes)]
             if all(s.is_empty for s in shapes):
                 raise SystemExit(f'{self.name} {number}: nothing inside the box for {text}')
             if kind == 'g':
@@ -434,7 +459,7 @@ class City:
             if kind == 'y':
                 named_zones.append((shapes[0], years, english.replace(';', '|')))
                 continue
-            items.append(entry(kind, int(rank or 3), years, {'': 0, '~': 1, '?': 2}[sure], english, german, shapes, self.unit))
+            items.append(entry(kind, int(rank or 3), years, {'': 0, '~': 1, '?': 2}[sure], english, german, shapes, self.unit) + ([note] if note else []))
         for zone, years, leave in named_zones:
             for kind, english, german, shape in self.names(zone, leave):
                 if any(shape.intersection(d).area > shape.area / 2 for d in drawn if d.intersects(shape)):

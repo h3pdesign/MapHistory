@@ -11,12 +11,24 @@ import {ink as aqueduct} from './aqueducts.js'
 //   region its place in the list of plans, one of `regions`
 //   note   what else the caption says
 //   also   more buttons within the plan, each a name and a view
-export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],africa:['North Africa','Nordafrika'],west:['France, Spain and Britain','Frankreich, Spanien und Britannien'],north:['Rhine, Danube and Elbe','Rhein, Donau und Elbe'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko']}
+export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['France, Spain and Britain','Frankreich, Spanien und Britannien'],north:['Rhine, Danube and Elbe','Rhein, Donau und Elbe'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka']}
 export const cities=[
   {id:'rome',region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,640],usual:320},
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
   {id:'constantinople',region:'east',name:['Constantinople','Konstantinopel'],old:[[330,'Byzantium','Byzantion']],view:[28.953,41.013,1900],box:[28.9,40.98,29.01,41.05],span:[-657,1699],usual:565},
   {id:'babylon',region:'mesopotamia',name:['Babylon','Babylon'],view:[44.426,32.541,1700],box:[44.4,32.51,44.46,32.58],span:[-1894,100],usual:-540},
+  {id:'persepolis',region:'persia',name:['Persepolis','Persepolis'],view:[52.8904,29.9350,11000],box:[52.86,29.92,52.92,29.995],span:[-518,640],usual:-331,also:[['Naqsh-e Rostam','Naqsch-e Rostam',52.8746,29.9889,26000]]},
+  {id:'ur',region:'mesopotamia',name:['Ur','Ur'],view:[46.1052,30.9612,7500],box:[46.08,30.94,46.125,30.98],span:[-3800,-400],usual:-1850,also:[['Precinct of Ur','Heiliger Bezirk von Ur',46.1042,30.9622,18000]]},
+  {id:'uruk',region:'mesopotamia',name:['Uruk','Uruk'],view:[45.6395,31.324,3300],box:[45.61,31.3,45.67,31.35],span:[-4000,630],usual:-3050,also:[['Eanna and the White Temple','Eanna und Weißer Tempel',45.6378,31.3238,14000]]},
+  {id:'eridu',region:'mesopotamia',name:['Eridu','Eridu'],note:['positions of most buildings uncertain','Lage der meisten Bauten unsicher'],view:[45.9962,30.818,9000],box:[45.98,30.805,46.015,30.835],span:[-5400,-1740],usual:-2050},
+  {id:'nippur',region:'mesopotamia',name:['Nippur','Nippur'],view:[45.23,32.1255,4300],box:[45.21,32.11,45.25,32.14],span:[-5000,800],usual:-1250},
+  {id:'girsu',region:'mesopotamia',name:['Girsu','Girsu'],note:['positions of most buildings uncertain','Lage der meisten Bauten unsicher'],view:[46.1785,31.5605,6000],box:[46.155,31.54,46.2,31.585],span:[-4500,-120],usual:-2090},
+  {id:'lagash',region:'mesopotamia',name:['Lagash','Lagasch'],note:['positions of most buildings uncertain','Lage der meisten Bauten unsicher'],view:[46.408,31.415,2800],box:[46.38,31.39,46.435,31.445],span:[-3000,-1700],usual:-2400},
+  {id:'mari',region:'mesopotamia',name:['Mari','Mari'],view:[40.8915,34.551,4500],box:[40.87,34.53,40.915,34.57],span:[-2900,-100],usual:-1775,also:[['Palace of Mari','Palast von Mari',40.8888,34.5508,14000]]},
+  {id:'assur',region:'mesopotamia',name:['Assur','Assur'],view:[43.2595,35.4565,5000],box:[43.235,35.44,43.28,35.475],span:[-2600,250],usual:-650},
+  {id:'nineveh',region:'mesopotamia',name:['Nineveh','Ninive'],view:[43.159,36.357,1900],box:[43.12,36.32,43.2,36.395],span:[-6000,640],usual:-640,also:[['Kuyunjik','Kujundschik',43.1521,36.3592,10000]]},
+  {id:'nimrud',region:'mesopotamia',name:['Nimrud (Kalhu)','Nimrud (Kalchu)'],view:[43.3365,36.102,3300],box:[43.31,36.08,43.365,36.12],span:[-1800,-150],usual:-670,also:[['Citadel of Nimrud','Zitadelle von Nimrud',43.3288,36.0985,11000]]},
+  {id:'khorsabad',region:'mesopotamia',name:['Khorsabad (Dur-Sharrukin)','Khorsabad (Dur-Scharrukin)'],view:[43.2345,36.5035,3500],box:[43.21,36.48,43.26,36.525],span:[-717,-612],usual:-706,also:[['Citadel of Khorsabad','Zitadelle von Khorsabad',43.2289,36.5088,13000]]},
   {id:'olympia',region:'greece',name:['Olympia','Olympia'],view:[21.6312,37.6384,13000],box:[21.61,37.63,21.645,37.65],span:[-800,600],usual:-150},
   {id:'delphi',region:'greece',name:['Delphi','Delphi'],view:[22.5025,38.4815,9000],box:[22.49,38.475,22.515,38.49],span:[-650,600],usual:-150},
   {id:'carthage',region:'africa',name:['Carthage','Karthago'],view:[10.3255,36.8495,3000],box:[10.29,36.83,10.36,36.88],span:[-760,698],usual:-150},
@@ -24,6 +36,9 @@ export const cities=[
   {id:'timgad',region:'africa',name:['Timgad','Timgad'],view:[6.4676,35.4845,8500],box:[6.445,35.468,6.495,35.502],span:[100,700],usual:200},
   {id:'pompeii',region:'italy',name:['Pompeii','Pompeji'],view:[14.4875,40.7508,7000],box:[14.46,40.735,14.515,40.768],span:[-600,79],usual:79},
   {id:'herculaneum',region:'italy',name:['Herculaneum','Herculaneum'],view:[14.347,40.8066,15000],box:[14.335,40.795,14.362,40.816],span:[-400,79],usual:79},
+  {id:'marseille',region:'west',name:['Marseille','Marseille'],old:[[-49,'Massalia','Massalia'],[600,'Massilia','Massilia']],view:[5.3700,43.2975,4600],box:[5.335,43.275,5.415,43.32],span:[-600,2026],usual:-150},
+  {id:'cartagena',region:'west',name:['Cartagena','Cartagena'],old:[[-209,'Qart Hadasht (New Carthage)','Qart Hadascht (Neukarthago)'],[625,'Carthago Nova','Carthago Nova']],view:[-0.9835,37.6035,4300],box:[-1.015,37.58,-0.955,37.63],span:[-228,2026],usual:100},
+  {id:'troy',region:'greece',name:['Troy','Troja'],old:[[-2350,'Troy I','Troja I'],[-2250,'Troy II','Troja II'],[-1700,'Troy III–V','Troja III–V'],[-1300,'Troy VI','Troja VI'],[-1180,'Troy VIIa','Troja VIIa'],[-950,'Troy VIIb','Troja VIIb'],[-700,'Troy, deserted','Troja, verlassen'],[-330,'Ilion (early Troy VIII)','Ilion (frühes Troja VIII)'],[-85,'Ilion (Troy VIII)','Ilion (Troja VIII)'],[501,'Ilium (Troy IX)','Ilium (Troja IX)']],note:['Trojan War: link to Homer debated','Trojanischer Krieg: Bezug zu Homer umstritten'],view:[26.2402,39.9550,9500],box:[26.15,39.935,26.29,40.02],span:[-2950,500],usual:-1250,also:[['Troy: citadel','Troja: Burg',26.2385,39.9574,16000],['Troy: old bay','Troja: alte Bucht',26.2150,39.9730,2100]]},
   {id:'tarragona',region:'west',name:['Tarragona (Tarraco)','Tarragona (Tarraco)'],view:[1.2530,41.1160,4300],box:[1.225,41.095,1.285,41.135],span:[-500,713],usual:150},
   {id:'merida',region:'west',name:['Mérida (Emerita Augusta)','Mérida (Emerita Augusta)'],view:[-6.3420,38.9160,4300],box:[-6.38,38.89,-6.305,38.945],span:[-25,713],usual:120},
   {id:'arles',region:'west',name:['Arles (Arelate)','Arles (Arelate)'],view:[4.6270,43.6765,4600],box:[4.605,43.66,4.655,43.7],span:[-550,600],usual:320},
@@ -80,7 +95,14 @@ export const cities=[
   {id:'tenochtitlan',region:'mexico',name:['Tenochtitlan and Tlatelolco','Tenochtitlan und Tlatelolco'],view:[-99.1335,19.4375,2600],box:[-99.2,19.365,-99.085,19.495],span:[1325,1521],usual:1519,also:[['Sacred precinct','Heiliger Bezirk',-99.1323,19.4343,15000],['Tlatelolco','Tlatelolco',-99.1374,19.4512,16000]]},
   {id:'cempoala',region:'mexico',name:['Cempoala','Cempoala'],view:[-96.4037,19.4472,16000],box:[-96.415,19.438,-96.395,19.455],span:[1200,1521],usual:1519},
   {id:'tula',region:'mexico',name:['Tula','Tula'],view:[-99.3408,20.0637,16000],box:[-99.362,20.042,-99.322,20.082],span:[650,1175],usual:1100},
-  {id:'teotihuacan',region:'mexico',name:['Teotihuacan','Teotihuacán'],view:[-98.847,19.6905,5500],box:[-98.878,19.662,-98.812,19.712],span:[-100,650],usual:500}
+  {id:'teotihuacan',region:'mexico',name:['Teotihuacan','Teotihuacán'],view:[-98.847,19.6905,5500],box:[-98.878,19.662,-98.812,19.712],span:[-100,650],usual:500},
+  {id:'cusco',region:'inca',name:['Cusco','Cusco'],view:[-71.978,-13.5155,8500],box:[-72.0,-13.54,-71.95,-13.49],span:[1200,1536],usual:1530,also:[['Sacsayhuamán','Sacsayhuamán',-71.9824,-13.5082,16000]]},
+  {id:'machupicchu',region:'inca',name:['Machu Picchu','Machu Picchu'],view:[-72.5449,-13.1635,32000],box:[-72.557,-13.178,-72.533,-13.148],span:[1420,1532],usual:1500},
+  {id:'ollantaytambo',region:'inca',name:['Ollantaytambo','Ollantaytambo'],view:[-72.2642,-13.2569,20000],box:[-72.282,-13.27,-72.25,-13.245],span:[1440,1540],usual:1530},
+  {id:'pisac',region:'inca',name:['Pisac','Pisac'],view:[-71.8436,-13.4112,11000],box:[-71.862,-13.43,-71.832,-13.392],span:[1440,1533],usual:1500},
+  {id:'choquequirao',region:'inca',name:['Choquequirao','Choquequirao'],view:[-72.8738,-13.3936,20000],box:[-72.885,-13.405,-72.86,-13.38],span:[1471,1572],usual:1530},
+  {id:'vilcashuaman',region:'inca',name:['Vilcashuamán','Vilcashuamán'],view:[-73.9545,-13.6532,24000],box:[-73.965,-13.665,-73.94,-13.642],span:[1440,1533],usual:1500},
+  {id:'huanuco',region:'inca',name:['Huánuco Pampa','Huánuco Pampa'],view:[-76.8145,-9.8752,16000],box:[-76.832,-9.892,-76.798,-9.858],span:[1470,1539],usual:1530}
 ]
 const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
 const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7186',shore:'#174a5a',stone:'#5d4034',rail:'#4b4f58'}
@@ -112,10 +134,10 @@ const spell=(from,to)=>[0,1].map(german=>from!=null&&to!=null?dated(from,german)
 
 function unpack(items,unit=1e6){
   return items.map(row=>{
-    const [kind,rank,from,to,certainty,en,de,lon,lat,half,areas,lines]=row
+    const [kind,rank,from,to,certainty,en,de,lon,lat,half,areas,lines,note]=row
     return {row,kind,rank,certainty,name:[en,de],points:[lon,lat],half,
       areas:areas.map(r=>shape(r,unit)),lines:lines.map(r=>shape(r,unit)),
-      about:{names:[en,de],dates:spell(from,to),text:[0,1].map(i=>[what[kind][i],sure[certainty]?.[i]].filter(Boolean).join(' · ')),colour:fills[kind]||ink.wall}}
+      about:{names:[en,de],dates:spell(from,to),text:[0,1].map(i=>[what[kind][i],sure[certainty]?.[i],note?.[i]].filter(Boolean).join(' · ')),colour:fills[kind]||ink.wall}}
   }).sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind))
 }
 // Where the remains of sites.txt lie.

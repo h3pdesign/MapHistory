@@ -1,0 +1,7 @@
+# Vilcashuamán, provincial capital. scripts/plans.py describes the columns.
+g|9|1440||?|-||oval:-73.9543,-13.6532,1100,1000,0
+a|0|1440||?|Inca plaza|Inkaplatz|poly:-73.95502,-13.65262 -73.95355,-13.65269 -73.95335,-13.65386 -73.95400,-13.65430 -73.95460,-13.65386 -73.95498,-13.65337
+x|0|1440|||Ushnu, stepped pyramid|Ushnu, Stufenpyramide|with:-73.95517,-13.65275
+b|1|1471|||Palace of Topa Inca|Palast des Topa Inca|wall:-73.95537,-13.65258
+t|0|1440||~|Temple of the Sun|Sonnentempel|at:-73.95341,-13.65412
+x|2|1440||?|House of the chosen women (Acllawasi)|Haus der erwählten Frauen (Acllawasi)|l:-73.95325,-13.65439

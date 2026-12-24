@@ -55,7 +55,7 @@ GalMontlhery 2.2722 48.6397 Montlhéry
 GalPeronne 2.9328 49.9294 Péronne
 GalPicquigny 2.1436 49.9444 Picquigny
 GalArras 2.7772 50.2911 Arras
-GalMarseille 5.3656 43.2951 Marseille
+GalMarseille 5.3692 43.2978 Marseille
 GalStAubin -1.3981 48.2508 Saint-Aubin-du-Cormier
 GalLangeais 0.4064 47.3247 Langeais
 GalGuines 1.8867 50.8661 Guînes · Ardres

@@ -1,0 +1,25 @@
+# Uruk. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# City wall and ziggurat from OpenStreetMap. The other buildings are placed by hand after the reports of the German Archaeological Institute.
+g|9|-4000|-2900|?|-||oval:45.6385,31.3235,2100,1700,20
+g|9|-2900|300||-||poly:45.62474,31.32135 45.62325,31.32402 45.62799,31.33113 45.63691,31.33784 45.63645,31.33993 45.63735,31.34038 45.63937,31.33802 45.64247,31.33789 45.65124,31.33248 45.65397,31.33396 45.65591,31.33193 45.65163,31.32960 45.65350,31.32378 45.65606,31.32005 45.65580,31.31726 45.64624,31.31120 45.64335,31.30865 45.62920,31.31122 45.62711,31.31146 45.62687,31.31281 45.62790,31.31384 45.62528,31.32011
+g|9|300|630|?|-||oval:45.6400,31.3215,1300,900,60
+w|0|-2900|300|~|City wall, the wall of Gilgamesh|Stadtmauer, die Mauer des Gilgamesch|line:45.62474,31.32135 45.62325,31.32402 45.62799,31.33113 45.63691,31.33784 45.63645,31.33993 45.63735,31.34038 45.63937,31.33802 45.64247,31.33789 45.65124,31.33248 45.65397,31.33396 45.65591,31.33193 45.65163,31.32960 45.65350,31.32378 45.65606,31.32005 45.65580,31.31726 45.64624,31.31120 45.64335,31.30865 45.62920,31.31122 45.62711,31.31146 45.62687,31.31281 45.62790,31.31384 45.62528,31.32011 45.62474,31.32135
+j|0|-3800|630||Eanna, precinct of Inanna|Eanna, Bezirk der Inanna|l:45.63950,31.32600
+j|0|-4000|630||Kullaba, precinct of Anu|Kullaba, Bezirk des Anu|l:45.63480,31.32440
+t|0|-2100|250||Ziggurat of Eanna|Zikkurat von Eanna|at:45.64021,31.32449
+a|2|-2100|250|~|Court of the ziggurat|Hof der Zikkurat|court:45.64021,31.32449,150,130,45,10
+t|1|-3400|-3100|?|Limestone Temple|Kalksteintempel|rect:45.63850,31.32420,76,30,125
+t|2|-3300|-3000|?|Temple C|Tempel C|rect:45.63900,31.32530,54,22,35
+t|2|-3300|-3000|?|Temple D|Tempel D|rect:45.63950,31.32490,80,50,35
+a|2|-3300|-3000|?|Great Court|Großer Hof|rect:45.63870,31.32345,50,50,45
+t|1|-4000|-2900|~|Terrace of Anu|Terrasse des Anu|rect:45.63510,31.32330,70,66,150
+t|0|-3450|-3000|~|White Temple|Weißer Tempel|rect:45.63510,31.32330,22,17.5,60
+x|2|-3500|-3000|?|Stone Building|Steingebäude|rect:45.63430,31.32355,32,27,60
+t|2|-3500|-3100|?|Stone Cone Temple|Steinstifttempel|rect:45.63775,31.32520,28,20,45
+b|1|-1860|-1740|?|Palace of King Sinkashid|Palast des Königs Sinkaschid|rect:45.62850,31.32520,140,110,45
+t|0|-244|250|?|Bit Resh, temple of Anu|Bit Resch, Tempel des Anu|rect:45.63680,31.32390,213,167,45
+t|1|-200|100|?|Irigal, temple of Ishtar and Nanaya|Irigal, Tempel der Ischtar und Nanaja|rect:45.63720,31.32060,205,198,45
+t|1|-600|-100|?|Bit Akitu, house of the New Year feast|Bit Akitu, Neujahrsfesthaus|rect:45.65000,31.33850,140,140,45
+t|2|110|630|?|Temple of Gareus|Gareus-Tempel|rect:45.64430,31.31830,14,11,45
+z|9|-2100|||||poly:45.6397,31.3240 45.6407,31.3240 45.6407,31.3250 45.6397,31.3250
