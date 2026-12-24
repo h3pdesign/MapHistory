@@ -27,6 +27,19 @@ source split | Diocletian’s Palace, UNESCO | https://whc.unesco.org/en/tentati
 source tarragona | Museum of History, Tarragona | https://www.tarragona.cat/patrimoni/museu-historia/monuments/laqueducte-del-francoli
 source cologne | The Eifel aqueduct, LVR | https://bodendenkmalpflege.lvr.de/de/aktuelles/presse/2018_1/2018_11_20_2.html
 source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.science/hal-03089168v1/document
+source reims | Water in Reims through the ages, Museums of Reims | https://musees-reims.fr/IMG/pdf/le_petit_journal_-_comme_un_remois_dans_l_eau__une_histoire_de_l_eau_a_r.pdf
+source rodez | Excavation at Luc-la-Primaube, Inrap | https://www.inrap.fr/sites/inrap.fr/files/atoms/files/cp_luc-la-primaube.pdf
+source besancon | The aqueduct of Arcier, French Ministry of Culture | https://www.culture.gouv.fr/Media/Medias-creation-rapide/Brochure-archeologie-DRAC-BFC_Aqueduc-d-arcier-n-2.pdf
+source gisacum | Gisacum, teachers’ file | https://www.arretetonchar.fr/wp-content/uploads/2024/10/Gisacum-27-Dossier-pedagogique.pdf
+source tongeren | The Roman aqueduct of Tongeren, Flanders Heritage | https://oar.onroerenderfgoed.be/publicaties/RELT/4/RELT004-003.pdf
+source aachen | Roman water pipe in Lothringerstraße, Aachen | https://wir-frankenberger.de/lothringer-strasse-archaeologen-machen-seltenen-fund/
+source aquincum | The Roman Aqueduct of Aquincum, Hungarian Cultural Studies 2021 | https://epa.oszk.hu/04900/04976/00014/pdf/EPA04976_hungarian_cultural_studies_2021_001-019.pdf
+source vindonissa | Water main, Museum Aargau | https://www.museumaargau.ch/en/legionary-trail/roman-sites/water-main-aquaeductus
+source volubilis | Volubilis, Ancient History Sites | https://www.ancient-history-sites.com/sites/volubilis
+source tyre | Tyre, Al-Bass aqueduct, Livius | https://livius.org/articles/place/tyre/tyre-photos/tyre-al-bass-aqueduct
+source selge | The aqueducts of Selge, W. D. Schram | http://www.romanaqueducts.info/aquasite/selge/index.html
+source phaselis | The Phaselis Aqueduct, Phaselis 2024 | http://journal.phaselis.org/wp-content/uploads/2024/12/Pha_24007.pdf
+source nicaea | Benjelloun and others on the aqueduct of Nicaea, 2018 | https://uludag.edu.tr/dosyalar/arkeoloji/mustafa/benjelloun_et_al_2018_hal2.pdf
 
 # Rome
 0 Roma = Rome = Rom ; a:62 p:423557
@@ -711,9 +724,17 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
 2 Carnuntum = Petronell-Carnuntum ; v:42773@16.83665,48.11340
 3 ? = Fontaine-Valmont ; v:56701@4.20454,50.30533
 2 Atuatuca Tungrorum = Tongeren ; v:8029@5.41623,50.76698
+  date 75 ~
+  km 4.12
+  fact Built after the fire of 69 and 70 CE, probably under Vespasian. The length is that of the known part. | Nach dem Brand von 69 und 70 n. Chr. gebaut, wahrscheinlich unter Vespasian. Die Länge gilt für den bekannten Teil.
+  src tongeren
 3 ? = Causses-et-Veyran ; v:63370@3.09839,43.46569
 3 ? = L’Union ; v:30234@1.48212,43.65628
 2 Segodunum = Rodez ; v:62497@2.55830,44.31343
+  date 150 ~
+  km 29
+  fact Built in the 2nd century CE. It brought water from Vors. | Im 2. Jahrhundert n. Chr. gebaut. Er brachte Wasser aus Vors.
+  src rodez
 3 ? = Fouqueure ; v:19864@0.09613,45.89739
 3 ? = Vornay ; v:19533@2.57716,46.95408 v:19534@2.78011,46.94869
   name Aqueduct of Le Traslay | Aquädukt von Le Traslay
@@ -721,13 +742,25 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
   name Aqueduct of Montjeu | Aquädukt von Montjeu
 3 ? = Contray ; v:18695@1.01532,47.15012
 2 Vesontio = Besançon ; v:56678@6.03000,47.23446
+  date 70 ~
+  km 10.25
+  fact It came from the springs of Arcier. Probably built after the death of Nero in 68 or early under the Flavians. | Er kam von den Quellen von Arcier. Wahrscheinlich nach Neros Tod 68 oder früh unter den Flaviern gebaut.
+  src besancon
 2 Agedincum = Sens ; v:19871@3.28517,48.19593
   name Aqueduct of Saint-Philbert | Aquädukt von Saint-Philbert
 2 Autricum = Chartres ; v:13522@1.48707,48.37967 v:13520@1.36929,48.46826
   name Aqueducts of Chartres | Aquädukte von Chartres
 3 Nasium = Naix-aux-Forges ; v:19333@5.35204,48.64448
 2 Gisacum = Le Vieil-Évreux ; v:19863@1.24259,49.00474
+  date 100 ~
+  km 27
+  fact Near the baths a wooden channel of about 100 CE came first, the stone one followed about 180 to 200. | Bei den Thermen gab es zuerst um 100 n. Chr. eine Leitung aus Holz, um 180 bis 200 folgte die aus Stein.
+  src gisacum
 2 Durocortorum = Reims ; v:13489@4.46211,49.15691
+  date 38 ~
+  km 40
+  fact Built in the second quarter of the 1st century CE. | Im zweiten Viertel des 1. Jahrhunderts n. Chr. gebaut.
+  src reims
 3 Iuliobona = Lillebonne ; v:13493@0.55144,49.53425
 2 Bagacum = Bavay ; v:13490@3.96838,50.18208 v:83123@3.89034,50.22807 v:83120@3.93851,50.18047 v:83117@3.86118,50.25688
 3 Fanum Martis = Famars ; v:13491@3.61964,50.25544
@@ -739,9 +772,17 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
 3 ? = Bassenheim ; v:15550@7.47920,50.35819
 3 ? = Dernau ; v:15540@7.07106,50.51386
 2 Aquae Granni = Aachen ; v:19873@6.08610,50.77488
+  date 100 ~
+  km 1.77
+  fact Built about 100 CE, when Aachen grew under Trajan. | Um 100 n. Chr. gebaut, als Aachen unter Trajan wuchs.
+  src aachen
 2 Colonia Ulpia Traiana = Xanten ; v:16355@6.43799,51.66561
 3 ? = Feres ; v:32606@26.16690,40.89702
 2 Aquincum = Budapest ; v:17847@19.04880,47.56482
+  date 124 ~
+  km 5
+  fact It ran south from its springs and was finished about the time when the town became a municipium under Hadrian. | Er führte von den Quellen nach Süden und wurde etwa fertig, als die Stadt unter Hadrian Municipium wurde.
+  src aquincum
 3 Aletrium = Alatri ; v:19908@13.34463,41.72680
 3 ? = Villa Romana del Casale ; v:43064@14.33420,37.36633
 3 ? = Sanluri ; v:11962@8.90213,39.56114
@@ -753,8 +794,14 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
 3 ? = Santa Maria in Stelle, Verona ; v:19253@11.03794,45.49708
 2 Machaerus = Mukawir ; v:55197@35.62574,31.56648
 2 Tyrus = Tyre = Tyros ; v:23879@35.20949,33.27051 v:23885@35.21643,33.22836
+  km 7
+  fact Just over seven kilometres, with water from Ras el-Ain and two other springs. | Etwas über sieben Kilometer, mit Wasser aus Ras el-Ain und zwei weiteren Quellen.
+  src tyre
 2 Volubilis = Walili ; v:19906@-5.55486,34.07391
-3 ? = Salvador ; v:57264@-7.39030,39.36752
+  date 70 ~
+  fact Built about 60 to 80 CE, with water from the Zerhoun hills. Changed in the 2nd and 3rd centuries. | Um 60 bis 80 n. Chr. gebaut, mit Wasser aus den Zerhoun-Bergen. Im 2. und 3. Jahrhundert verändert.
+  src volubilis
+3 Ammaia = São Salvador da Aramenha ; v:57264@-7.39030,39.36752
 2 Tropaeum Traiani = Adamclisi ; v:13580@27.95228,44.09632 v:13583@27.92672,44.08634
 3 ? = Negureni ; v:13585@27.74218,44.09517
 3 ? = Veteranu ; v:13581@28.12921,44.16285
@@ -794,9 +841,15 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
 3 ? = Salientes ; v:84041@-6.27963,42.85782
   name Channel of Riera Honda | Kanal von Riera Honda
 2 Vindonissa = Windisch ; v:41798@8.21780,47.47831
+  km 2.4
+  fact Built by the legionaries. It still supplied Windisch with drinking water until 1897. | Von den Legionären gebaut. Er versorgte Windisch noch bis 1897 mit Trinkwasser.
+  src vindonissa
 2 Mactaris = Maktar ; v:11579@9.19750,35.85297
 2 Utica = Utica ; v:80861@9.96023,37.06603
 2 Phaselis = Tekirova ; v:18648@30.55176,36.52559
+  date 150 ~
+  fact Built in the 2nd century CE. | Im 2. Jahrhundert n. Chr. gebaut.
+  src phaselis
 3 Cyrrhus = Nebi Huri ; v:68612@37.03005,36.85185
   fact A bridge in the Afrin valley, probably of the aqueduct of this fortress town. | Eine Brücke im Afrintal, wahrscheinlich vom Aquädukt dieser Festungsstadt.
 3 ? = Arslanköy ; v:57278@34.23517,36.99189
@@ -805,6 +858,8 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
   fact Dedicated to the emperors Vespasian and Titus. | Den Kaisern Vespasian und Titus geweiht.
 2 Selge = Altınkaya ; v:29348@31.11923,37.22581 v:29347@31.12025,37.23137
   name Aqueducts of Selge | Aquädukte von Selge
+  fact The northern one is 4.3 km long, the southern one 6.25 km. Their date is unknown. | Der nördliche ist 4,3 km lang, der südliche 6,25 km. Ihre Bauzeit ist unbekannt.
+  src selge
 2 Hierapolis Castabala = Kırmıtlı ; v:29421@36.24292,37.20676
 2 Edessa = Şanlıurfa ; v:30537@38.78814,37.15656
 3 Panemoteichus = Boğazköy ; v:77355@30.50444,37.26791
@@ -817,3 +872,5 @@ source galermi | HYDROSYRA project, Aix-Marseille University | https://amu.hal.s
 2 Satala = Sadak ; v:18413@39.60627,40.02253
 2 Parium = Kemer ; v:44491@27.07061,40.41107
 2 Nicaea = İznik = Iznik ; v:24698@29.72972,40.42868
+  fact About 1.5 km are still visible. The first phase may date to Hadrian or to Justinian. | Etwa 1,5 km sind noch sichtbar. Die erste Phase stammt vielleicht aus der Zeit Hadrians oder Justinians.
+  src nicaea

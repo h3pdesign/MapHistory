@@ -105,7 +105,6 @@ Chuquisaca (Sucre)|-65.26|-19.05|f|1538|9|https://www.treccani.it/enciclopedia/s
 Cihuatán|-89.17|13.98|t|900 to 1250|9|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/cihuatan
 Cishan|114.12|36.58|k|-8200 to -5600|9c|c
 Cobá|-87.73|20.49|t|600 to 800|9|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/coba
-Cochabamba|-77.86|-6.88|f|1574|9|https://www.treccani.it/enciclopedia/cochabamba/
 Comalcalco|-93.20|18.28|t|-200 to 950|9|https://www.inah.gob.mx/zonas/zona-arqueologica-de-comalcalco
 Concepción|-72.98|-36.73|f|1550|9|https://www.treccani.it/enciclopedia/concepcion_(Enciclopedia-Italiana)/
 Corbie|2.51|49.91|f|700|7|https://www.treccani.it/enciclopedia/corbie/
@@ -478,6 +477,13 @@ Yuhuazhai|108.85|34.24|k|-4500 to -3500|9c|c
 Yushuiping|99.51|26.72|k|-43500 to -27000|9c|c
 Zaachila|-96.75|16.95|t|900 to 1521|9c|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/zaachila
 Zacatecas|-102.57|22.78|f|1546|9|https://www.encyclopedia.com/places/latin-america-and-caribbean/mexican-political-geography/zacatecas
+’s-Hertogenbosch|5.30|51.69|r|1184|9|https://www.encyclopedia.com/places/britain-ireland-france-and-low-countries/benelux-political-geography/s-hertogenbosch
+Krak des Chevaliers|36.29|34.76|f|1030|9c|https://www.treccani.it/enciclopedia/crac-des-chevaliers_(Enciclopedia-dell'-Arte-Medievale)/
+Montreal|35.56|30.53|f|1115|9|https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/crusaders-states
+Safed|35.49|32.97|f|1140|9|https://www.treccani.it/enciclopedia/safed_(Enciclopedia-Italiana)/
+Chastellet (Jacob's Ford)|35.63|33.00|f|1178|9|https://dannythedigger.com/chastellet/
+Château Pèlerin|34.93|32.71|f|1217|9|https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/athlit
+Montfort|35.23|33.04|f|1226|9|https://arch.haifa.ac.il/archives/200
 Zaoshi|111.24|29.66|k|-5650 to -5650|9c|c
 Zengpiyan|110.28|25.22|k|-11000 to -7500|9c|c
 Zhaobaogou|120.15|42.35|k|-4900 to -4900|9c|c

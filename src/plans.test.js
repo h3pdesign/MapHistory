@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {cities,nameIn,regions,stands,yearShown} from './plans.js'
+import {cities,nameIn,planOf,regions,stands,yearShown} from './plans.js'
 import rome200 from './maps/rome200.js'
 import china from './maps/china.js'
 import maya from './maps/maya.js'
@@ -9,9 +9,10 @@ import aztec from './maps/aztec.js'
 import inca from './maps/inca.js'
 import egypt from './maps/egypt.js'
 import mesopotamia from './maps/mesopotamia.js'
+import britain from './maps/britain.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/plans/'+file+'.json',import.meta.url)))
-const closest=(lon,lat)=>Math.max(240,...[rome200,egypt,mesopotamia,china,maya,aztec,inca].flatMap(m=>m.closeUps).filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
-const start=numbers=>[numbers[0]/1e6,numbers[1]/1e6]
+const closest=(lon,lat)=>Math.max(240,...[rome200,egypt,mesopotamia,china,maya,aztec,inca,britain].flatMap(m=>m.closeUps).filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
+const start=(numbers,unit=1e6)=>[numbers[0]/unit,numbers[1]/unit]
 
 test('the plan of a city follows the visible years',()=>{
   const rome=cities.find(c=>c.id==='rome')
@@ -25,18 +26,20 @@ test('the plan of a city follows the visible years',()=>{
   const beijing=cities.find(c=>c.id==='beijing')
   assert.deepEqual([1000,1153,1300,1403].map(y=>nameIn(beijing,y,1)),['Nanjing der Liao','Zhongdu','Dadu','Peking'])
   assert.equal(nameIn(rome,1,0),'Rome')
+  assert.equal(planOf({points:[-1.8262,51.1789]},['Stonehenge'])?.id,'stonehenge')
+  assert.equal(planOf({points:[-1.7801,51.1915]},['Durrington']),undefined)
   assert.ok(stands([,,null,80],80)&&!stands([,,null,80],81)&&stands([,,81,null],81)&&!stands([,,81,null],-81))
 })
 test('plans of cities are complete and lie in their place',async()=>{
   for(const {id,region,box:[w,s,e,n],view,span} of cities){
-    const {items,ruins}=await read(id)
+    const {items,ruins,unit}=await read(id)
     assert.ok(items.length>5,id)
     assert.ok(region in regions,id+' region')
     assert.ok(closest(view[0],view[1])>=16000,id)
     assert.ok(items.some(i=>i[0]==='g'),id+' ground')
     for(const [kind,rank,from,to,certainty,en,de,lon,lat,,areas,lines] of items){
       const about=id+' '+(en||kind)
-      assert.ok('ghiwqrjatxsmbfnpove'.includes(kind)&&rank>=0&&[0,1,2].includes(certainty),about)
+      assert.ok('ghiwqrjatxsmbfnpovekdcul'.includes(kind)&&rank>=0&&[0,1,2].includes(certainty),about)
       assert.ok(from===null||to===null||from<=to,about)
       assert.ok((from??-9999)<=span[1]&&(to??9999)>=span[0],about+' never shows')
       assert.equal(Boolean(en),Boolean(de),about)
@@ -44,7 +47,7 @@ test('plans of cities are complete and lie in their place',async()=>{
       const by=kind==='h'?.1:.03
       assert.ok(lon>w-by&&lon<e+by&&lat>s-by&&lat<n+by,about)
       for(const part of [...areas,...lines]){
-        const [x,y]=start(part)
+        const [x,y]=start(part,unit)
         assert.ok(part.length>=4&&part.length%2===0&&x>w-.05&&x<e+.05&&y>s-.05&&y<n+.05,about)
       }
     }

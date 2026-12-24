@@ -26,7 +26,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
-<p><strong>City plans.</strong> Ancient Rome, Athens, Sparta, Carthage, Neapolis, Alexandria, Babylon, Constantinople, Teotihuacan, Tenochtitlan, Cusco, Machu Picchu and the cities of the Maya, and London, Paris, Berlin, Hamburg and Beijing from their beginnings to today. Walls, streets and temples appear and vanish with the timeline.</p>
+<p><strong>City plans.</strong> Ancient Rome, Athens, Sparta, Carthage, Neapolis, Olympia, Delphi, Alexandria, Babylon, Constantinople, Teotihuacan, Tenochtitlan, Cusco, Machu Picchu and the cities of the Maya, and London, Paris, Berlin, Hamburg and Beijing from their beginnings to today, and Stonehenge stone by stone. Walls, streets and temples appear and vanish with the timeline.</p>
 </td>
 </tr>
 <tr>
@@ -134,7 +134,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Pleiades](https://doi.org/10.5281/zenodo.15540082) | Ancient places | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Atlas Ancien Régime](https://github.com/t-fressin/atlas-ancien-regime) | French borders and provinces of 1789, also in `public/gallia/map.json` and `public/france` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Dataset after the Atlas of Hillforts](https://doi.org/10.5281/zenodo.23649936) | Hillforts in Britain | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Historic England, with Ordnance Survey data © Crown copyright and database right 2026 | Battlefields, sites in Wessex | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) |
+| Historic England, with Ordnance Survey data © Crown copyright and database right 2026 | Battlefields, sites in Wessex, earthworks around Stonehenge | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) |
 | [David Rumsey Map Collection](https://www.davidrumsey.com/) | Battle plans, maps of Europe | Maps in the public domain, scans © Cartography Associates |
 | [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/) and [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) | Terrain and relief | See the credit below |
 | [Natural Earth](https://www.naturalearthdata.com/) | Coasts, rivers, land cover | Public domain |

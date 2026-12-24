@@ -1,0 +1,157 @@
+# The crusades and the crusader states, 1096 to 1523. scripts/campaigns.py describes the format.
+# Routes join places named in the accounts listed in docs/historical-maps.md. The course between them is approximate.
+side C | #a3261e | Crusaders | Kreuzfahrer
+side M | #1f6b3a | Muslim powers | Muslimische Mächte
+side B | #7a2350 | Byzantines | Byzantiner
+side V | #1f4e8f | Italian and northern fleets | Flotten aus Italien und dem Norden
+side O | #4b5160 | Military orders | Ritterorden
+
+= first1096 | 1096-1099 | 25,41,8 | 1096–99 First Crusade | 1096–99 Erster Kreuzzug
+C a 1096 | People's Crusade of Peter the Hermit | Volkskreuzzug Peters des Einsiedlers | April – October 1096 | April – Oktober 1096 | Cologne 6.96,50.938; Regensburg 12.098,49.02; Vienna 16.37,48.21; Sopron 16.59,47.685; Székesfehérvár 18.41,47.19; Belgrade 20.45,44.825; Niš 21.9,43.32; Sofia 23.32,42.7; Philippopolis 24.75,42.15; Adrianople 26.56,41.68; Constantinople 28.97,41.01; Civetot 29.51,40.69
+C a 1096 | Godfrey of Bouillon | Gottfried von Bouillon | August – December 1096 | August – Dezember 1096 | Bouillon 5.066,49.793; Metz 6.176,49.12; Regensburg 12.098,49.02; Vienna 16.37,48.21; Sopron 16.59,47.685; Székesfehérvár 18.41,47.19; Belgrade 20.45,44.825; Niš 21.9,43.32; Sofia 23.32,42.7; Philippopolis 24.75,42.15; Adrianople 26.56,41.68; Constantinople 28.97,41.01
+C a 1096-1097 | Raymond of Toulouse | Raimund von Toulouse | October 1096 – April 1097 | Oktober 1096 – April 1097 | Toulouse 1.444,43.604; Saint-Gilles 4.432,43.677; Grenoble 5.724,45.188; Turin 7.68,45.07; Verona 10.99,45.44; Aquileia 13.37,45.77; Knin 16.2,44.04; Shkodër 19.51,42.07; Durazzo 19.45,41.31; Ohrid 20.8,41.11; Thessalonica 22.95,40.64; Rodosto 27.51,40.98; Constantinople 28.97,41.01
+C a 1096-1097 | Bohemond and Tancred | Bohemund und Tankred | October 1096 – April 1097 | Oktober 1096 – April 1097 | Bari 16.87,41.13; Brindisi 17.946,40.638; Vlorë 19.49,40.47; Kastoria 21.27,40.52; Thessalonica 22.95,40.64; Serres 23.55,41.09; Rodosto 27.51,40.98; Constantinople 28.97,41.01
+C a 1096-1097 | Robert of Normandy and Stephen of Blois | Robert von der Normandie und Stephan von Blois | September 1096 – May 1097 | September 1096 – Mai 1097 | Rouen 1.095,49.443; Chartres 1.488,48.448; Pontarlier 6.355,46.906; Lucca 10.5,43.84; Rome 12.48,41.9; Bari 16.87,41.13; Brindisi 17.946,40.638; Durazzo 19.45,41.31; Ohrid 20.8,41.11; Thessalonica 22.95,40.64; Rodosto 27.51,40.98; Constantinople 28.97,41.01
+C a 1097 | The joint army to Antioch | Das vereinte Heer nach Antiochia | May – October 1097 | Mai – Oktober 1097 | Constantinople 28.97,41.01; Nicomedia 29.92,40.77; Nicaea 29.72,40.43; Dorylaeum 30.52,39.78; Philomelium 31.416,38.357; Iconium 32.49,37.87; Heraclea 34.05,37.515; Caesarea 35.49,38.73; Coxon 36.497,38.021; Marash 36.925,37.588; Antioch 36.165,36.204
+C a 1097 | Tancred and Baldwin in Cilicia | Tankred und Balduin in Kilikien | September – October 1097 | September – Oktober 1097 | Heraclea 34.05,37.515; Tarsus 34.895,36.917; Adana 35.331,36.986; Mamistra 35.626,36.957; Alexandretta 36.17,36.59; Antioch 36.165,36.204
+C a 1097-1098 | Baldwin of Boulogne to Edessa | Balduin von Boulogne nach Edessa | October 1097 – March 1098 | Oktober 1097 – März 1098 | Marash 36.925,37.588; Ravendel 36.949,36.793; Turbessel 37.557,36.873; Birejik 37.977,37.029; Edessa 38.79,37.15
+V s 1097 | Genoese fleet | Genuesische Flotte | July – November 1097 | Juli – November 1097 | Genoa 8.93,44.35; Messina 15.6,38.2; Rhodes 28.27,36.44; Cyprus 32.35,34.72; Saint Symeon 35.9,36.1
+M a 1098 | Kerbogha of Mosul to Antioch | Kerbogha von Mosul nach Antiochia | May – June 1098 | Mai – Juni 1098 | Mosul 43.13,36.34; Nisibis 41.22,37.07; Edessa 38.79,37.15; Artah 36.51,36.3; Antioch 36.165,36.204
+C a 1098-1099 | From Antioch to Jerusalem | Von Antiochia nach Jerusalem | November 1098 – July 1099 | November 1098 – Juli 1099 | Antioch 36.165,36.204; Ma'arrat al-Numan 36.671,35.644; Shaizar 36.567,35.268; Rafaniyya 36.386,34.916; Arqa 36.045,34.531; Tripoli 35.844,34.434; Beirut 35.504,33.899; Tyre 35.196,33.271; Acre 35.069,32.923; Caesarea 34.892,32.501; Ramla 34.87,31.926; Jerusalem 35.23,31.778
+M a 1099 | Al-Afdal's Egyptian army | Al-Afdals ägyptisches Heer | July – August 1099 | Juli – August 1099 | Cairo 31.26,30.046; Bilbeis 31.562,30.419; El Arish 33.8,31.13; Gaza 34.465,31.504; Ascalon 34.547,31.664
+C a 1099 | Battle of Ascalon | Schlacht bei Askalon | August 1099 | August 1099 | Jerusalem 35.23,31.778; Ramla 34.87,31.926; Ascalon 34.547,31.664
+V s 1099 | Pisan fleet | Pisanische Flotte | 1099 | 1099 | Pisa 10.27,43.68; Messina 15.6,38.2; Corfu 19.85,39.6; Rhodes 28.27,36.44; Latakia 35.74,35.52
+
+= crusade1101 | 1101 | 33,39.8,12 | 1101 The defeated crusade | 1101 Der gescheiterte Kreuzzug
+C a | Lombards and Raymond of Toulouse | Lombarden und Raimund von Toulouse | June – August 1101 | Juni – August 1101 | Constantinople 28.97,41.01; Nicomedia 29.92,40.77; Ankara 32.86,39.94; Çankırı 33.61,40.6; Merzifon 35.46,40.87
+C a | William of Nevers | Wilhelm von Nevers | Summer 1101 | Sommer 1101 | Constantinople 28.97,41.01; Nicomedia 29.92,40.77; Ankara 32.86,39.94; Iconium 32.49,37.87; Heraclea 34.05,37.515
+C a | William of Aquitaine and Welf of Bavaria | Wilhelm von Aquitanien und Welf von Bayern | March – September 1101 | März – September 1101 | Poitiers 0.34,46.58; Regensburg 12.098,49.02; Vienna 16.37,48.21; Belgrade 20.45,44.825; Niš 21.9,43.32; Adrianople 26.56,41.68; Constantinople 28.97,41.01; Nicaea 29.72,40.43; Philomelium 31.416,38.357; Iconium 32.49,37.87; Heraclea 34.05,37.515
+
+= ports1100 | 1100-1124 | 34.8,33.4,24 | 1100–24 Conquest of the coast | 1100–24 Eroberung der Küste
+C a 1100 | Baldwin I from Edessa to Jerusalem | Balduin I. von Edessa nach Jerusalem | October – December 1100 | Oktober – Dezember 1100 | Edessa 38.79,37.15; Turbessel 37.557,36.873; Antioch 36.165,36.204; Latakia 35.778,35.518; Tripoli 35.844,34.434; Nahr al-Kalb 35.6,33.955; Beirut 35.504,33.899; Tyre 35.196,33.271; Acre 35.069,32.923; Caesarea 34.892,32.501; Jaffa 34.752,32.055; Jerusalem 35.23,31.778
+C a 1101-1104 | Arsuf, Caesarea and Acre | Arsuf, Cäsarea und Akkon | April 1101 – May 1104 | April 1101 – Mai 1104 | Jerusalem 35.23,31.778; Jaffa 34.752,32.055; Arsuf 34.807,32.196; Caesarea 34.892,32.501; Acre 35.069,32.923
+V s 1107-1110 | Sigurd of Norway | Sigurd von Norwegen | 1107 – 1110 | 1107 – 1110 | Bergen 5.2,60.35; England -1.2,50.55; Galicia -9.4,42.9; Lisbon -9.4,38.65; Balearics 1.4,38.55; Sicily 13.36,38.2; Acre 35.04,32.92; Jaffa 34.73,32.06; Sidon 35.35,33.57
+C a 1109 | Siege of Tripoli | Belagerung von Tripolis | 1109 | 1109 | Tortosa 35.875,34.89; Arqa 36.045,34.531; Tripoli 35.844,34.434
+C a 1110 | Beirut and Sidon | Beirut und Sidon | February – December 1110 | Februar – Dezember 1110 | Jerusalem 35.23,31.778; Acre 35.069,32.923; Sidon 35.371,33.563; Beirut 35.504,33.899
+C a 1115-1116 | Baldwin I to the Red Sea | Balduin I. ans Rote Meer | 1115 – 1116 | 1115 – 1116 | Jerusalem 35.23,31.778; Hebron 35.111,31.525; Montreal 35.561,30.531; Petra 35.464,30.328; Ayla 35.001,29.521
+C a 1118 | Baldwin I towards Egypt | Balduin I. Richtung Ägypten | March – April 1118 | März – April 1118 | Jerusalem 35.23,31.778; Hebron 35.111,31.525; El Arish 33.8,31.13; Farama 32.55,31.04
+V s 1122-1124 | Venetian crusade to Tyre | Venezianischer Kreuzzug nach Tyrus | August 1122 – July 1124 | August 1122 – Juli 1124 | Venice 12.45,45.4; Corfu 19.85,39.6; Rhodes 28.27,36.44; Ascalon 34.5,31.68; Acre 35.04,32.92; Tyre 35.18,33.27
+
+= zengids1144 | 1144-1164 | 37.4,35.3,16 | 1144–64 Zengi and Nur al-Din | 1144–64 Zengi und Nur ad-Din
+M a 1144 | Zengi takes Edessa | Zengi erobert Edessa | November – December 1144 | November – Dezember 1144 | Mosul 43.13,36.34; Nisibis 41.22,37.07; Amida 40.24,37.91; Edessa 38.79,37.15
+M a 1149 | Nur al-Din at Inab | Nur ad-Din bei Inab | June 1149 | Juni 1149 | Aleppo 37.163,36.199; Inab 36.42,35.78; Apamea 36.398,35.42; Harim 36.519,36.208
+C a 1153 | Baldwin III takes Ascalon | Balduin III. erobert Askalon | January – August 1153 | Januar – August 1153 | Jerusalem 35.23,31.778; Bethgibelin 34.898,31.614; Ascalon 34.547,31.664
+M a 1154 | Nur al-Din enters Damascus | Nur ad-Din zieht in Damaskus ein | April 1154 | April 1154 | Aleppo 37.163,36.199; Hama 36.75,35.135; Homs 36.715,34.723; Damascus 36.307,33.512
+B a 1158-1159 | Manuel I to Antioch | Manuel I. nach Antiochia | Autumn 1158 – April 1159 | Herbst 1158 – April 1159 | Attalia 30.704,36.885; Seleucia 33.925,36.378; Tarsus 34.895,36.917; Mamistra 35.626,36.957; Antioch 36.165,36.204
+M a 1164 | Harim and Banias | Harim und Banias | August – October 1164 | August – Oktober 1164 | Aleppo 37.163,36.199; Harim 36.519,36.208; Hama 36.75,35.135; Homs 36.715,34.723; Damascus 36.307,33.512; Banias 35.695,33.249
+
+= second1147 | 1147-1149 | 22,43,6 | 1147–49 Second Crusade | 1147–49 Zweiter Kreuzzug
+C a 1147 | Conrad III | Konrad III. | May – October 1147 | Mai – Oktober 1147 | Bamberg 10.89,49.89; Regensburg 12.098,49.02; Vienna 16.37,48.21; Székesfehérvár 18.41,47.19; Belgrade 20.45,44.825; Niš 21.9,43.32; Sofia 23.32,42.7; Philippopolis 24.75,42.15; Adrianople 26.56,41.68; Constantinople 28.97,41.01; Nicaea 29.72,40.43; Dorylaeum 30.52,39.78
+C r 1147 | The beaten Germans return | Rückzug der geschlagenen Deutschen | October – November 1147 | Oktober – November 1147 | Dorylaeum 30.52,39.78; Nicaea 29.72,40.43
+C a 1147-1148 | Louis VII | Ludwig VII. | June 1147 – January 1148 | Juni 1147 – Januar 1148 | Paris 2.349,48.854; Metz 6.176,49.12; Worms 8.36,49.63; Regensburg 12.098,49.02; Vienna 16.37,48.21; Székesfehérvár 18.41,47.19; Belgrade 20.45,44.825; Niš 21.9,43.32; Sofia 23.32,42.7; Philippopolis 24.75,42.15; Adrianople 26.56,41.68; Constantinople 28.97,41.01; Nicaea 29.72,40.43; Pergamon 27.18,39.12; Smyrna 27.14,38.42; Ephesus 27.37,37.95; Laodicea 29.11,37.84; Attalia 30.704,36.885
+C s 1148 | Louis VII sails to Antioch | Ludwig VII. segelt nach Antiochia | February – March 1148 | Februar – März 1148 | Attalia 30.72,36.86; Saint Symeon 35.9,36.1
+C s 1148 | Conrad III sails to Acre | Konrad III. segelt nach Akkon | March – April 1148 | März – April 1148 | Constantinople 28.99,40.99; Rhodes 28.27,36.44; Acre 35.04,32.92
+C a 1148 | Siege of Damascus | Belagerung von Damaskus | July 1148 | Juli 1148 | Acre 35.069,32.923; Tiberias 35.541,32.787; Banias 35.695,33.249; Damascus 36.307,33.512
+V s 1147 | Northern fleet takes Lisbon | Flotte aus dem Norden erobert Lissabon | May – October 1147 | Mai – Oktober 1147 | Dartmouth -3.56,50.33; Galicia -9.4,42.9; Porto -8.75,41.15; Lisbon -9.25,38.67
+
+= egypt1163 | 1163-1169 | 32.6,30.8,22 | 1163–69 Contest for Egypt | 1163–69 Ringen um Ägypten
+M a 1164-1169 | Shirkuh and Saladin to Egypt | Schirkuh und Saladin nach Ägypten | 1164 – 1169 | 1164 – 1169 | Damascus 36.307,33.512; Bosra 36.48,32.52; Ayla 35.001,29.521; Suez 32.55,29.97; Atfih 31.25,29.41; Al-Babein 30.8,28; Alexandria 29.91,31.2
+C a 1167 | Amalric as far as Alexandria | Amalrich bis Alexandria | January – August 1167 | Januar – August 1167 | Ascalon 34.547,31.664; El Arish 33.8,31.13; Bilbeis 31.562,30.419; Cairo 31.26,30.046; Al-Babein 30.8,28; Cairo 31.26,30.046; Alexandria 29.91,31.2
+C a 1168 | Amalric attacks Bilbeis and Cairo | Amalrich greift Bilbeis und Kairo an | October 1168 – January 1169 | Oktober 1168 – Januar 1169 | Ascalon 34.547,31.664; El Arish 33.8,31.13; Bilbeis 31.562,30.419; Cairo 31.26,30.046
+B s 1169 | Byzantine fleet to Damietta | Byzantinische Flotte nach Damiette | July – October 1169 | Juli – Oktober 1169 | Dardanelles 26.2,40.05; Rhodes 28.27,36.44; Cyprus 33.05,34.62; Acre 35.04,32.92; Damietta 31.86,31.53
+C a 1169 | March to Damietta | Marsch nach Damiette | October – December 1169 | Oktober – Dezember 1169 | Ascalon 34.547,31.664; El Arish 33.8,31.13; Farama 32.55,31.04; Damietta 31.815,31.417
+
++ caliphates/saladin | C=M O=C
+= tyre1187 | 1187-1188 | 35.8,34.8,24 | 1187–88 Tyre and the north | 1187–88 Tyrus und der Norden
+C s 1187 | Conrad of Montferrat saves Tyre | Konrad von Montferrat rettet Tyrus | July 1187 | Juli 1187 | Constantinople 28.99,40.99; Rhodes 28.27,36.44; Tyre 35.18,33.27
+V s 1188 | Sicilian fleet | Sizilianische Flotte | Spring – Summer 1188 | Frühjahr – Sommer 1188 | Messina 15.6,38.2; South of Crete 25,34.4; Tyre 35.18,33.27; Tripoli 35.8,34.45
+M a 1188 | Saladin in the north | Saladin im Norden | July – September 1188 | Juli – September 1188 | Damascus 36.307,33.512; Homs 36.715,34.723; Tortosa 35.875,34.89; Jabala 35.928,35.361; Latakia 35.778,35.518; Saône 36.057,35.596; Bourzey 36.262,35.659; Trapessac 36.366,36.532; Baghras 36.224,36.427; Aleppo 37.163,36.199
+
++ germany/barbarossa1189 | K=C
+= third1189 | 1189-1192 | 22,40,6.5 | 1189–92 Third Crusade | 1189–92 Dritter Kreuzzug
+C a 1189 | Guy of Lusignan besieges Acre | Guido von Lusignan belagert Akkon | August 1189 | August 1189 | Tyre 35.196,33.271; Acre 35.069,32.923
+C a 1190 | The kings from Vézelay | Die Könige ab Vézelay | July 1190 | Juli 1190 | Vézelay 3.748,47.466; Lyon 4.832,45.758; Marseille 5.37,43.296
+C s 1190-1191 | Richard I by way of Cyprus | Richard I. über Zypern | August 1190 – June 1191 | August 1190 – Juni 1191 | Marseille 5.33,43.27; Genoa 8.93,44.35; Naples 14.22,40.8; Messina 15.6,38.2; Crete 25,35.55; Rhodes 28.27,36.44; Limassol 33.05,34.62; Famagusta 33.98,35.1; Acre 35.04,32.92
+C s 1190-1191 | Philip II | Philipp II. | August 1190 – April 1191 | August 1190 – April 1191 | Genoa 8.93,44.35; Messina 15.6,38.2; South of Crete 25,34.4; Acre 35.04,32.92
+V s 1190 | English fleet round Spain | Englische Flotte um Spanien | April – September 1190 | April – September 1190 | Dartmouth -3.56,50.33; Galicia -9.4,42.9; Lisbon -9.4,38.65; Marseille 5.33,43.27; Messina 15.6,38.2
+C a 1190 | Frederick of Swabia to Acre | Friedrich von Schwaben nach Akkon | June – October 1190 | Juni – Oktober 1190 | River Saleph 33.93,36.378; Tarsus 34.895,36.917; Antioch 36.165,36.204; Tripoli 35.844,34.434; Tyre 35.196,33.271; Acre 35.069,32.923
+C a 1191-1192 | Towards Jerusalem | Richtung Jerusalem | October 1191 – January 1192 | Oktober 1191 – Januar 1192 | Jaffa 34.752,32.055; Ramla 34.87,31.926; Latrun 34.981,31.837; Beit Nuba 35.035,31.86
+C r 1192 | Back to rebuild Ascalon | Zurück zum Wiederaufbau Askalons | January 1192 | Januar 1192 | Beit Nuba 35.035,31.86; Ramla 34.87,31.926; Ascalon 34.547,31.664
+C r 1192 | Richard's voyage home | Richards Heimreise | October – December 1192 | Oktober – Dezember 1192 | Acre 35.04,32.92; Rhodes 28.27,36.44; Corfu 19.85,39.6; Ragusa 18.05,42.62; Aquileia 13.37,45.77; Vienna 16.37,48.21
+
+= german1197 | 1197-1198 | 26,37,8 | 1197 German crusade | 1197 Deutscher Kreuzzug
+C s 1197 | Henry VI's crusaders | Kreuzfahrer Heinrichs VI. | Summer – September 1197 | Sommer – September 1197 | Messina 15.6,38.2; South of Crete 25,34.4; Limassol 33.05,34.62; Acre 35.04,32.92
+C a 1197-1198 | Beirut and Toron | Beirut und Toron | October 1197 – February 1198 | Oktober 1197 – Februar 1198 | Acre 35.069,32.923; Tyre 35.196,33.271; Sidon 35.371,33.563; Beirut 35.504,33.899; Toron 35.412,33.195
+
++ byzantium/crusade1202 | L=C
++ gallia/albigensian | F=C C=C
++ denmark/baltic
+= children1212 | 1212 | 6,47,14 | 1212 Children's Crusade | 1212 Kinderkreuzzug
+C j | Nicholas of Cologne | Nikolaus von Köln | July – August 1212 | Juli – August 1212 | Cologne 6.96,50.938; Mainz 8.271,50; Speyer 8.442,49.317; Alsace 7.45,48.2; Piacenza 9.7,45.05; Genoa 8.93,44.408
+C j | Stephen of Vendôme | Stephan von Vendôme | June 1212 | Juni 1212 | Vendôme 1.066,47.793; Chartres 1.488,48.448; Saint-Denis 2.357,48.936
+
+= fifth1217 | 1217-1221 | 22,40,6 | 1217–21 Fifth Crusade | 1217–21 Fünfter Kreuzzug
+C s 1217 | Andrew II of Hungary and Leopold of Austria | Andreas II. von Ungarn und Leopold von Österreich | August – October 1217 | August – Oktober 1217 | Split 16.42,43.49; Corfu 19.85,39.6; South of Crete 25,34.4; Cyprus 33.05,34.62; Acre 35.04,32.92
+C a 1217 | Attack on Mount Tabor | Angriff auf den Berg Tabor | November – December 1217 | November – Dezember 1217 | Acre 35.069,32.923; Baisan 35.5,32.5; Tiberias 35.541,32.787; Acre 35.069,32.923; Mount Tabor 35.391,32.687
+V s 1217-1218 | Rhinelanders and Frisians | Rheinländer und Friesen | May 1217 – April 1218 | Mai 1217 – April 1218 | Vlaardingen 4.1,51.98; Dartmouth -3.56,50.33; Galicia -9.4,42.9; Lisbon -9.4,38.65; Alcácer do Sal -8.85,38.45; Barcelona 2.25,41.35; Civitavecchia 11.75,42.08; Messina 15.6,38.2; Acre 35.04,32.92
+C s 1218 | From Acre to Damietta | Von Akkon nach Damiette | May 1218 | Mai 1218 | Acre 35.04,32.92; Château Pèlerin 34.92,32.71; Damietta 31.86,31.53
+M a 1218-1221 | Al-Kamil defends the delta | Al-Kamil verteidigt das Delta | 1218 – 1221 | 1218 – 1221 | Cairo 31.26,30.046; Mansura 31.381,31.041; Damietta 31.815,31.417
+C a 1221 | Along the Nile to Mansura | Am Nil entlang nach Mansura | July – August 1221 | Juli – August 1221 | Damietta 31.815,31.417; Fariskur 31.715,31.33; Mansura 31.381,31.041
+
+= sixth1228 | 1228-1229 | 26,36,8 | 1228–29 Crusade of Frederick II | 1228–29 Kreuzzug Friedrichs II.
+C s 1228 | Frederick II | Friedrich II. | June – September 1228 | Juni – September 1228 | Brindisi 17.97,40.66; Corfu 19.85,39.6; Crete 25,35.55; Rhodes 28.27,36.44; Limassol 33.05,34.62; Acre 35.04,32.92
+C a 1228-1229 | To Jaffa and Jerusalem | Nach Jaffa und Jerusalem | November 1228 – March 1229 | November 1228 – März 1229 | Acre 35.069,32.923; Caesarea 34.892,32.501; Jaffa 34.752,32.055; Jerusalem 35.23,31.778
+C r 1229 | Return to Apulia | Rückkehr nach Apulien | May – June 1229 | Mai – Juni 1229 | Acre 35.04,32.92; - 34.5,33.9; - 32,34.1; - 28,35.4; - 25,34.4; - 21,36.2; Brindisi 17.97,40.66
+
+= barons1239 | 1239-1241 | 26,36,7 | 1239–41 Barons' Crusade | 1239–41 Kreuzzug der Barone
+C s 1239 | Theobald of Champagne | Theobald von Champagne | August – September 1239 | August – September 1239 | Marseille 5.33,43.27; South of Sicily 14.5,36.3; South of Crete 25,34.4; Acre 35.04,32.92
+C a 1239 | Defeat near Gaza | Niederlage bei Gaza | November 1239 | November 1239 | Acre 35.069,32.923; Jaffa 34.752,32.055; Ascalon 34.547,31.664; Gaza 34.465,31.504
+C s 1240 | Richard of Cornwall | Richard von Cornwall | September – October 1240 | September – Oktober 1240 | Marseille 5.33,43.27; Messina 15.6,38.2; Crete 25,35.55; Acre 35.04,32.92
+C a 1240-1241 | Ascalon is fortified again | Askalon wird wieder befestigt | October 1240 – April 1241 | Oktober 1240 – April 1241 | Acre 35.069,32.923; Jaffa 34.752,32.055; Ascalon 34.547,31.664
+
+= forbie1244 | 1244 | 35.6,33.4,22 | 1244 Jerusalem and La Forbie | 1244 Jerusalem und La Forbie
+M a | Khwarazmian horsemen | Choresmische Reiter | July – October 1244 | Juli – Oktober 1244 | Harran 39.031,36.863; Baalbek 36.204,34.006; Tiberias 35.541,32.787; Nablus 35.262,32.221; Jerusalem 35.23,31.778; Gaza 34.465,31.504
+C a | Army of the kingdom | Heer des Königreichs | October 1244 | Oktober 1244 | Acre 35.069,32.923; Caesarea 34.892,32.501; Jaffa 34.752,32.055; Ascalon 34.547,31.664; La Forbie 34.545,31.585
+
++ gallia/louis9 | F=C
+= baybars1265 | 1265-1271 | 35.4,33,18 | 1265–71 Campaigns of Baybars | 1265–71 Feldzüge des Baibars
+M a 1265 | Caesarea and Arsuf | Cäsarea und Arsuf | February – April 1265 | Februar – April 1265 | Cairo 31.26,30.046; Bilbeis 31.562,30.419; El Arish 33.8,31.13; Gaza 34.465,31.504; Caesarea 34.892,32.501; Haifa 34.985,32.823; Arsuf 34.807,32.196
+M a 1266 | Siege of Safed | Belagerung von Safed | June – July 1266 | Juni – Juli 1266 | Cairo 31.26,30.046; Bilbeis 31.562,30.419; El Arish 33.8,31.13; Gaza 34.465,31.504; Acre 35.12,32.92; Safed 35.494,32.969
+M a 1266 | Raid on Armenian Cilicia | Zug ins armenische Kilikien | August 1266 | August 1266 | Homs 36.715,34.723; Hama 36.75,35.135; Aleppo 37.163,36.199; Mamistra 35.626,36.957; Sis 35.807,37.448
+M a 1268 | Jaffa, Beaufort and Antioch | Jaffa, Beaufort und Antiochia | March – May 1268 | März – Mai 1268 | Cairo 31.26,30.046; Bilbeis 31.562,30.419; El Arish 33.8,31.13; Gaza 34.465,31.504; Jaffa 34.752,32.055; Beaufort 35.532,33.324; Tripoli 35.844,34.434; Homs 36.715,34.723; Apamea 36.398,35.42; Antioch 36.165,36.204
+M a 1271 | Krak des Chevaliers and Montfort | Krak des Chevaliers und Montfort | February – June 1271 | Februar – Juni 1271 | Damascus 36.307,33.512; Homs 36.715,34.723; Chastel Blanc 36.117,34.821; Krak des Chevaliers 36.295,34.757; Gibelacar 36.25,34.528; Tripoli 35.844,34.434; Montfort 35.226,33.045
+
++ gallia/tunis1270 | F=C
+= edward1271 | 1270-1272 | 20,38,6 | 1270–72 Edward of England | 1270–72 Eduard von England
+C s 1270-1271 | Lord Edward to Acre | Prinz Eduard nach Akkon | Autumn 1270 – May 1271 | Herbst 1270 – Mai 1271 | Aigues-Mortes 4.15,43.5; Tunis 10.4,36.87; Trapani 12.47,38.03; South of Crete 25,34.4; Cyprus 33.05,34.62; Acre 35.04,32.92
+C a 1271 | Raid on Caco | Zug nach Caco | November 1271 | November 1271 | Acre 35.069,32.923; Caesarea 34.892,32.501; Caco 34.996,32.36
+
+= acre1291 | 1285-1302 | 35,33.6,20 | 1285–1302 End of the mainland states | 1285–1302 Ende der Festlandstaaten
+M a 1285 | Qalawun takes Margat | Qalawun erobert Margat | April – May 1285 | April – Mai 1285 | Damascus 36.307,33.512; Homs 36.715,34.723; Krak des Chevaliers 36.295,34.757; Margat 35.949,35.151
+M a 1289 | Qalawun takes Tripoli | Qalawun erobert Tripolis | February – April 1289 | Februar – April 1289 | Cairo 31.26,30.046; El Arish 33.8,31.13; Gaza 34.465,31.504; Damascus 36.307,33.512; Homs 36.715,34.723; Tripoli 35.844,34.434
+M a 1291 | Al-Ashraf Khalil besieges Acre | Al-Aschraf Chalil belagert Akkon | March – May 1291 | März – Mai 1291 | Cairo 31.26,30.046; Bilbeis 31.562,30.419; El Arish 33.8,31.13; Gaza 34.465,31.504; Caesarea 34.892,32.501; Acre 35.069,32.923
+M a 1291 | Syrian troops with siege engines | Syrische Truppen mit Belagerungsgerät | March – April 1291 | März – April 1291 | Hama 36.75,35.135; Homs 36.715,34.723; Krak des Chevaliers 36.295,34.757; Damascus 36.307,33.512; Tiberias 35.541,32.787; Acre 35.069,32.923
+C r 1291 | Flight to Cyprus | Flucht nach Zypern | May 1291 | Mai 1291 | Acre 35.04,32.92; - 34.5,33.9; Famagusta 33.98,35.1
+O r 1291 | The Templars leave the coast | Die Templer verlassen die Küste | July – August 1291 | Juli – August 1291 | Sidon 35.35,33.57; Tortosa 35.86,34.89; Famagusta 33.98,35.1
+O s 1300-1302 | Templars on Ruad | Templer auf Ruad | 1300 – 1302 | 1300 – 1302 | Famagusta 33.98,35.1; Ruad 35.85,34.856
+
++ prussia/crusade
+= later1306 | 1306-1390 | 25,37,8 | 1306–90 Rhodes, Smyrna, Alexandria | 1306–90 Rhodos, Smyrna, Alexandria
+O s 1306-1309 | Hospitallers to Rhodes | Johanniter nach Rhodos | 1306 – 1309 | 1306 – 1309 | Limassol 33.05,34.62; Kastellorizo 29.6,36.12; Rhodes 28.27,36.44
+V s 1343-1344 | League against Smyrna | Liga gegen Smyrna | 1343 – October 1344 | 1343 – Oktober 1344 | Venice 12.45,45.4; Corfu 19.85,39.6; Cape Malea 23.2,36.4; Euboea 24.7,37.9; Smyrna 27.12,38.43
+C s 1361 | Peter I of Cyprus takes Attalia | Peter I. von Zypern erobert Attalia | August 1361 | August 1361 | Famagusta 33.98,35.1; Kyrenia 33.32,35.37; Attalia 30.72,36.86
+C s 1365 | Peter I to Alexandria | Peter I. nach Alexandria | June – October 1365 | Juni – Oktober 1365 | Venice 12.45,45.4; Corfu 19.85,39.6; Cape Malea 23.2,36.4; Rhodes 28.27,36.44; Alexandria 29.88,31.25
+C s 1366 | Amadeus VI of Savoy | Amadeus VI. von Savoyen | June – October 1366 | Juni – Oktober 1366 | Venice 12.45,45.4; Corfu 19.85,39.6; Cape Malea 23.2,36.4; Euboea 24.7,37.9; Gallipoli 26.69,40.4; Constantinople 28.99,40.99; Varna 27.95,43.18
+C s 1367 | Raid on Tripoli and Tortosa | Überfall auf Tripolis und Tortosa | September – October 1367 | September – Oktober 1367 | Famagusta 33.98,35.1; Tripoli 35.8,34.45; Tortosa 35.86,34.89; Latakia 35.74,35.52
+V s 1390 | Genoese and French to Mahdia | Genuesen und Franzosen nach Mahdia | July 1390 | Juli 1390 | Genoa 8.93,44.35; Cagliari 9.12,39.18; Mahdia 11.09,35.5
+
++ ottoman/nicopolis1396 | H=C O=M
++ ottoman/varna1444 | H=C O=M
+= belgrade1456 | 1456 | 20.2,45.8,26 | 1456 Relief of Belgrade | 1456 Entsatz von Belgrad
+C a | Hunyadi and John of Capistrano | Hunyadi und Johannes von Capestrano | June – July 1456 | Juni – Juli 1456 | Buda 19.04,47.5; Szeged 20.15,46.25; Belgrade 20.45,44.825
+M a | Mehmed II | Mehmed II. | June – July 1456 | Juni – Juli 1456 | Adrianople 26.56,41.68; Philippopolis 24.75,42.15; Sofia 23.32,42.7; Niš 21.9,43.32; Belgrade 20.45,44.825
+
+= rhodes1480 | 1480-1530 | 21,37.4,8 | 1480–1530 From Rhodes to Malta | 1480–1530 Von Rhodos nach Malta
+M s 1480 | First Ottoman siege | Erste osmanische Belagerung | May – August 1480 | Mai – August 1480 | Constantinople 28.99,40.99; Gallipoli 26.69,40.4; Rhodes 28.27,36.44
+M s 1522 | Suleiman's fleet | Süleymans Flotte | June 1522 | Juni 1522 | Constantinople 28.99,40.99; Gallipoli 26.69,40.4; Rhodes 28.27,36.44
+O s 1523-1530 | The Hospitallers to Malta | Die Johanniter nach Malta | January 1523 – October 1530 | Januar 1523 – Oktober 1530 | Rhodes 28.27,36.44; Candia 25.13,35.36; Messina 15.6,38.2; Civitavecchia 11.75,42.08; Syracuse 15.33,37.05; Malta 14.52,35.92
