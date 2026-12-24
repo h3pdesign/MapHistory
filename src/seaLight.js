@@ -77,7 +77,9 @@ export function seaLight({wind,swell,sky,moon}){
     const dull=(colour,to)=>colour.map((c,i)=>lerp(c,to[i]*light,grey*.85))
     const night=moon&&height<-9&&keyed(moon,t),up=night?Math.max(night[0],4)*rad:Math.max(height,4)*rad,a=(night?night[1]:bearing)*rad
     u.uSun.value.set(Math.sin(a)*Math.cos(up),Math.sin(up),-Math.cos(a)*Math.cos(up))
-    u.uSunColour.value.fromArray(sun).multiplyScalar(1-.8*grey)
+    // moon:false is a night without a moon: neither disc nor glitter.
+    const unlit=moon===false?Math.max(0,Math.min(1,(height+9)/5)):1
+    u.uSunColour.value.fromArray(sun).multiplyScalar((1-.8*grey)*unlit)
     u.uZenith.value.fromArray(dull(zenith,[.25,.29,.33]))
     u.uHorizon.value.fromArray(dull(horizon,[.46,.51,.53]))
     u.uCloud.value=cloud
