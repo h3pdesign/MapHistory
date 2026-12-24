@@ -112,3 +112,41 @@ export function softEdge(screen,view,folder){
     screen.restore()
   }}
 }
+
+// The same for a plan in a frame of west, south, east and north. sides tells for the south, east, north and west
+// whether the plan is cut off there, so that its outer part fades out.
+export function softFrame(screen,view,[west,south,east,north],sides,part=.1){
+  const plain={ctx:screen,finish(){}},{place}=begin(screen,view),{w,h}=view
+  const corners=[[west,south],[east,south],[east,north],[west,north]].map(points=>{place(vectors({points},view.globe),0,at);return [at[0],at[1]]})
+  const [sw,se,,nw]=corners,far=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),wide=Math.min(far(sw,se),far(sw,nw))*part
+  const near=corners.map((a,i)=>{
+    // Going round from the south-west, the inside lies to the left of each side.
+    const b=corners[(i+1)%4],long=far(a,b),x=(b[0]-a[0])/long,y=(b[1]-a[1])/long
+    return {a,x,y,long,in:[y,-x]}
+  }).filter(({a,in:[x,y]},i)=>sides[i]&&Math.min(...[[0,0],[w,0],[w,h],[0,h]].map(c=>(c[0]-a[0])*x+(c[1]-a[1])*y))<wide)
+  if(!near.length)return plain
+  layer??=document.createElement('canvas').getContext('2d')
+  const {canvas}=layer,{width,height}=screen.canvas
+  clean(layer,width,height)
+  layer.setTransform(screen.getTransform())
+  return {ctx:layer,finish(){
+    layer.save()
+    layer.globalAlpha=1
+    layer.globalCompositeOperation='destination-out'
+    for(const {a,x,y,long,in:[u,v]} of near){
+      const fade=layer.createLinearGradient(a[0],a[1],a[0]+u*wide,a[1]+v*wide)
+      for(let i=0;i<=8;i++)fade.addColorStop(i/8,`rgba(0,0,0,${1-smooth(i/8)})`)
+      layer.fillStyle=fade
+      layer.beginPath()
+      const more=long+w+h
+      for(const [t,d] of [[-more,-more],[long+more,-more],[long+more,wide],[-more,wide]])layer.lineTo(a[0]+x*t+u*d,a[1]+y*t+v*d)
+      layer.fill()
+    }
+    layer.restore()
+    screen.save()
+    screen.setTransform(1,0,0,1,0,0)
+    screen.globalAlpha=1
+    screen.drawImage(canvas,0,0)
+    screen.restore()
+  }}
+}

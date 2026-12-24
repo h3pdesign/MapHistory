@@ -42,6 +42,8 @@ shape     parts joined by +. Points are lon,lat, or along;across in metres from 
   A - B  the part A without the part B, for example a suburb without the town that it surrounds
   mapped:LAYER;WORDS  earthworks of the aerial mapping by layer, and by the number or, as a pattern, the type of the monument
   stone:lon,lat  the surveyed stone at a point
+  river:POINTS,width,start,end  water along a line, in a curve. It narrows to a point over so many metres at its start and end, where its further
+                  course is not drawn; 0 where it meets other water
   poly:POINTS  round:POINTS (corners rounded off)  line:POINTS  way:POINTS,width  grid:along,across (streets inside the ground of the city)  l:POINT (name only)
 """
 import collections
@@ -379,6 +381,9 @@ class City:
             found = [shapes[i] for i in sorted(tree.query(self.ground, 'intersects')) if rows[i]['class'] in rest.split(',')]
             merged = unary_union(found).intersection(self.ground)
             return linemerge(merged) if merged.geom_type == 'MultiLineString' else merged
+        if how == 'river':
+            rest, *numbers = rest.rsplit(',', 3)
+            return self.river([self.point(p) for p in rest.split()], *map(float, numbers))
         if how in ('poly', 'round', 'line', 'way'):
             width = None
             if how == 'way':
@@ -509,6 +514,24 @@ class City:
         else:
             raise SystemExit(f'{self.name}: unknown shape {text}')
         return self.lay(shape, where, azimuth)
+
+    def river(self, points, width, start, end):
+        k = math.cos(math.radians(points[0][1]))
+        flat = np.array(points) * [k * METRES, METRES]
+        # A curve through all points.
+        ends = np.vstack([2 * flat[0] - flat[1], flat, 2 * flat[-1] - flat[-2]])
+        t = np.linspace(0, 1, 8, endpoint=False)[:, None]
+        course = [((2 * b) + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t ** 2 + (3 * b - a - 3 * c + d) * t ** 3) / 2 for a, b, c, d in zip(ends, ends[1:], ends[2:], ends[3:])]
+        course = np.vstack([*course, flat[-1:]])
+        gone = np.r_[0, np.cumsum(np.hypot(*np.diff(course, axis=0).T))]
+        ahead = np.gradient(course, axis=0)
+        aside = np.stack([-ahead[:, 1], ahead[:, 0]], axis=1) / np.hypot(*ahead.T)[:, None]
+        half = np.full(len(gone), width / 2)
+        for far, over in ((gone, start), (gone[-1] - gone, end)):
+            if over:
+                half *= np.clip(far / over, 0, 1) ** .7
+        ring = np.vstack([course + aside * half[:, None], (course - aside * half[:, None])[::-1]]) / [k * METRES, METRES]
+        return shapely.make_valid(Polygon(ring))
 
     def build(self):
         items, zones, named_zones, drawn = [], [], [], []

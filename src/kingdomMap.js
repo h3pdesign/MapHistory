@@ -1,4 +1,4 @@
-import {begin,free,read,shape,spots,strength,tappable,town,vector,vectors,write} from './vectorMap.js'
+import {begin,free,read,shape,spots,strength,tappable,town,vector,vectors,write,veil} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 
@@ -80,7 +80,7 @@ export function kingdomMap(draw,folder){
   const visible=(p,years)=>!years||overlaps(p.years,years)&&!(early(p)&&years[0]>1100)
   function base(ctx,view){
     if(!map)return
-    const {size,seen,line,ring}=begin(ctx,view),{alpha,years}=view,solid=strength(alpha),{owner,lost}=pick(years),near=Math.max(0,Math.log2(size/8))
+    const {size,seen,line,ring}=begin(ctx,view),{years}=view,fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),{owner,lost}=pick(years),near=Math.max(0,Math.log2(size/8))
     if(size>70)refine('detail',data=>{detail=outline(data,10000)})
     if(size>450)refine('monuments',data=>{
       monuments={kinds:data.kinds,cells:data.cells.map(c=>shape(c,10000,1)),names:data.names.map(([kind,lon,lat,name])=>point(lon,lat,{kind,name,record:record(data.kinds[kind],lon,lat,name)}))}
@@ -104,14 +104,15 @@ export function kingdomMap(draw,folder){
     }
     if(lost.size&&trace(lost.keys())){
       ctx.globalAlpha=alpha*.3;ctx.fillStyle=ink.edge;ctx.fill('evenodd')
-      ctx.globalAlpha=solid*.8;ctx.strokeStyle=ink.edge;ctx.lineWidth=1.1;ctx.setLineDash([4,4]);ctx.stroke();ctx.setLineDash([])
+      ctx.globalAlpha=solid*.8*fade;ctx.strokeStyle=ink.edge;ctx.lineWidth=1.1;ctx.setLineDash([4,4]);ctx.stroke();ctx.setLineDash([])
     }
     function stroke(items,colour,width,opacity,dash=[]){
       ctx.beginPath()
       for(const l of items)if(seen(l))line(l,!dash.length)
       ctx.globalAlpha=solid*opacity;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])
     }
-    if(size>70){
+    // The plan of a city has its own water.
+    if(size>70&&!view.city){
       ctx.beginPath()
       for(const l of fine.lakes)if(seen(l))ring(l)
       ctx.globalAlpha=solid*.75;ctx.fillStyle='#a9cbd6';ctx.fill()
@@ -119,9 +120,9 @@ export function kingdomMap(draw,folder){
     }
     const thick=Math.min(2.4,.9+near*.25),kind=[[],[],[]]
     for(const b of fine.borders)kind[division(owner,b.a,b.b)].push(b)
-    stroke(kind[1],ink.border,thick*.8,.75,[6,3])
-    stroke(kind[2],ink.edge,thick+4,.2)
-    stroke(kind[2],ink.edge,thick,.9)
+    stroke(kind[1],ink.border,thick*.8,.75*fade,[6,3])
+    stroke(kind[2],ink.edge,thick+4,.2*fade)
+    stroke(kind[2],ink.edge,thick,.9*fade)
     if(size>130){
       const wide=Math.min(4.5,near*.9),walls=map.walls.filter(w=>!years||w.first<=years[1])
       stroke(walls,ink.halo,wide+2,.8)

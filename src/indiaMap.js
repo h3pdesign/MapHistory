@@ -1,4 +1,4 @@
-import {begin,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
+import {begin,free,read,shape,strength,vectors,town,write,veil} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 
@@ -58,20 +58,20 @@ export function indiaMap(draw){
   }
   function base(ctx,view){
     if(!map)return
-    const {size,seen,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),[period,now]=current(view)
+    const {size,seen,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),[period,now]=current(view)
     if(period!==shown){shown=period;caption()}
     if(period<0)return campaigns.base(ctx,now)
     if(size>40)refine()
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    map.periods[period].realms.forEach((realm,i)=>{
+    if(fade)map.periods[period].realms.forEach((realm,i)=>{
       const rings=(size>40&&detail?detail[period][i]:realm.rings).filter(seen)
       if(!rings.length)return
       ctx.beginPath()
       rings.forEach(ring)
       ctx.globalAlpha=alpha*.3;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.5;ctx.fillStyle=tints[realm.tint];ctx.fill('evenodd')
-      ctx.globalAlpha=solid*.6;ctx.strokeStyle=ink.border;ctx.lineWidth=.9;ctx.stroke()
+      ctx.globalAlpha=solid*.6*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.9;ctx.stroke()
     })
     ctx.restore()
     campaigns.base(ctx,now)
