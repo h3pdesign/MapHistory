@@ -7,7 +7,6 @@ side B | #b3261e | British and Canadians | Briten und Kanadier
 side A | #4a7a94 | Americans | Amerikaner
 side T | #7a5a1e | Fur trade | Pelzhandel
 side S | #2e7d4f | Settlers and seekers of gold | Siedler und Goldsucher
-side C | #6b4fa3 | Canadian Pacific Railway | Canadian Pacific Railway
 
 = champlain | 1609-1616 | -76,45,12 | 1609–16 Champlain inland | 1609–16 Champlain im Landesinneren
 F a 1609 | Champlain with his allies to the lake | Champlain mit Verbündeten zum See | June–July 1609 | Juni–Juli 1609 | Quebec -71.206,46.813; Sorel -73.113,46.042; Chambly -73.29,45.45; Lake Champlain -73.35,44.6; Ticonderoga -73.39,43.85
@@ -82,8 +81,6 @@ B a 1885 | Frederick Middleton | Frederick Middleton | April–July 1885 | April
 B a 1885 | William Otter | William Otter | April–May 1885 | April–Mai 1885 | Swift Current -107.8,50.29; Battleford -108.29,52.72; Cut Knife Hill -108.95,52.75
 B a 1885 | Thomas Strange | Thomas Strange | April–May 1885 | April–Mai 1885 | Calgary -114.066,51.046; Fort Edmonton -113.49,53.544; Frog Lake -110.35,53.83; Frenchman’s Butte -109.6,53.62
 
-= pacificrailway | 1881-1886 | -98,49.5,6 | 1881–86 Canadian Pacific Railway | 1881–86 Canadian Pacific Railway
-C j 1881-1886 | Canadian Pacific Railway | Canadian Pacific Railway | finished 7 November 1885 | fertig am 7. November 1885 | Montreal -73.554,45.505; Ottawa -75.7,45.424; North Bay -79.46,46.31; Sudbury -80.991,46.492; White River -85.28,48.59; Port Arthur -89.22,48.44; Rat Portage -94.49,49.77; Winnipeg -97.131,49.888; Brandon -99.952,49.848; Regina -104.61,50.451; Medicine Hat -110.68,50.04; Calgary -114.066,51.046; Kicking Horse Pass -116.28,51.45; Rogers Pass -117.52,51.301; Craigellachie -118.725,50.975; Kamloops -120.327,50.676; Yale -121.434,49.562; Port Moody -122.86,49.28; Vancouver -123.112,49.285
 
 = klondike | 1896-1899 | -136,61,12 | 1896–99 Klondike Gold Rush | 1896–99 Goldrausch am Klondike
 S j 1897-1898 | Over the Chilkoot Pass | Über den Chilkoot-Pass | 1897–1898 | 1897–1898 | Dyea -135.36,59.505; Sheep Camp -135.27,59.62; Chilkoot Pass -135.238,59.697; Bennett Lake -134.99,59.84; Tagish -134.27,60.31; Whitehorse -135.055,60.721; Fort Selkirk -137.39,62.78; Dawson -139.432,64.06

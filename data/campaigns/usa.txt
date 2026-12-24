@@ -7,7 +7,6 @@ side B | #b5261e | British | Briten
 side M | #2f7a4d | Mexicans | Mexikaner
 side S | #b8790a | Spanish | Spanier
 side T | #7a5a1e | Settlers and traders | Siedler und Händler
-side R | #474044 | Railways | Eisenbahnen
 side F | #7a3f8f | African Americans | Afroamerikaner
 
 + empire/virginia
@@ -115,13 +114,6 @@ T j 1858-1861 | Butterfield Overland Mail | Butterfield-Postlinie | Sep 1858–M
 T j 1867-1885 | Chisholm Trail | Chisholm Trail | 1867–1884 | 1867–1884 | San Antonio -98.49,29.42; Austin -97.74,30.27; Waco -97.14,31.55; Fort Worth -97.33,32.76; Red River Station -97.8,33.85; Kingfisher -97.93,35.86; Wichita -97.34,37.69; Abilene -97.21,38.92
 T j 1874-1885 | Great Western Trail | Great Western Trail | 1874–1885 | 1874–1885 | Bandera -99.07,29.73; Fort Griffin -99.23,32.92; Doan’s Crossing -99.26,34.35; Dodge City -100.02,37.75; Ogallala -101.72,41.13
 T j 1866-1885 | Goodnight-Loving Trail | Goodnight-Loving Trail | from 1866 | ab 1866 | Fort Belknap -98.74,33.15; Horsehead Crossing -102.48,31.24; Fort Sumner -104.25,34.42; Pueblo -104.61,38.25; Denver -104.99,39.74; Cheyenne -104.82,41.14
-= rails | 1863-1893 | -104,41,4.4 | 1863–93 Railways to the Pacific | 1863–93 Bahnen zum Pazifik
-R j 1865-1893 | Union Pacific to Promontory | Union Pacific nach Promontory | July 1865–May 1869 | Juli 1865–Mai 1869 | Omaha -95.94,41.26; North Platte -100.77,41.13; Cheyenne -104.82,41.14; Laramie -105.59,41.31; Green River -109.47,41.53; Ogden -111.97,41.22; Promontory -112.55,41.62
-R j 1863-1893 | Central Pacific to Promontory | Central Pacific nach Promontory | Jan 1863–May 1869 | Jan. 1863–Mai 1869 | Sacramento -121.49,38.58; Donner Pass -120.32,39.32; Reno -119.81,39.53; Winnemucca -117.74,40.97; Elko -115.76,40.83; Promontory -112.55,41.62
-R j 1870-1893 | Northern Pacific Railway | Northern Pacific | 1870–1883 | 1870–1883 | Duluth -92.1,46.78; Fargo -96.79,46.88; Bismarck -100.78,46.81; Billings -108.5,45.78; Gold Creek -112.93,46.58; Spokane -117.43,47.66; Pasco -119.1,46.24; Portland -122.68,45.52
-R j 1873-1893 | Southern Pacific to New Orleans | Southern Pacific nach New Orleans | 1873–1883 | 1873–1883 | San Francisco -122.42,37.77; Los Angeles -118.24,34.05; Yuma -114.62,32.72; Tucson -110.97,32.22; El Paso -106.49,31.76; Langtry -101.56,29.81; San Antonio -98.49,29.42; Houston -95.36,29.76; New Orleans -90.07,29.95
-R j 1869-1893 | Atchison, Topeka and Santa Fe | Santa-Fe-Bahn | 1869–1887 | 1869–1887 | Topeka -95.68,39.05; Dodge City -100.02,37.75; Pueblo -104.61,38.25; Raton Pass -104.49,36.99; Albuquerque -106.65,35.08; Flagstaff -111.65,35.2; Needles -114.61,34.85; Barstow -117.02,34.9; Los Angeles -118.24,34.05
-R j 1889-1893 | Great Northern Railway | Great Northern | 1889–Jan 1893 | 1889–Jan. 1893 | St Paul -93.09,44.95; Minot -101.29,48.23; Havre -109.68,48.55; Marias Pass -113.35,48.32; Spokane -117.43,47.66; Everett -122.2,47.98; Seattle -122.33,47.6
 = spain1898 | 1898 | -50,10,1.2 | 1898 War with Spain | 1898 Krieg mit Spanien
 A s | Dewey to Manila Bay | Dewey in die Bucht von Manila | Apr–May 1898 | April–Mai 1898 | Hong Kong 114.15,22.25; Mirs Bay 114.45,22.5; Subic Bay 120.2,14.75; Manila Bay 120.85,14.5
 A s | USS Oregon round South America | USS Oregon um Südamerika | March–May 1898 | März–Mai 1898 | San Francisco -122.55,37.78; Callao -77.2,-12.05; Punta Arenas -70.85,-53.2; Rio de Janeiro -43.1,-23.0; Barbados -59.65,13.1; Jupiter Inlet -80.0,26.95

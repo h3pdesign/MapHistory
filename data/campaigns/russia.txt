@@ -5,7 +5,7 @@
 title | Campaigns and the way east | Feldzüge und der Weg nach Osten
 side R | #2c6e3c | Russia | Russland
 side C | #b8560f | Cossacks and rebels | Kosaken und Aufständische
-side X | #1f5f86 | Expeditions and railways | Expeditionen und Bahnen
+side X | #1f5f86 | Expeditions | Expeditionen
 side O | #7b3f8c | Ottomans, Tatars and Persians | Osmanen, Tataren und Perser
 side P | #96610a | Poland–Lithuania and Saxony | Polen-Litauen und Sachsen
 side S | #1d4f9e | Sweden | Schweden
@@ -194,11 +194,6 @@ R a 1877-1878 | Iosif Gurko | Iossif Gurko | December 1877–January 1878 | Deze
 R a 1878 | Skobelev to San Stefano | Skobelew nach San Stefano | January–March 1878 | Januar–März 1878 | Shipka 25.32,42.75; Adrianople 26.56,41.68; Çorlu 27.8,41.16; San Stefano 28.85,40.97
 R a 1877-1878 | In the Caucasus | Im Kaukasus | April 1877–February 1878 | April 1877–Februar 1878 | Gyumri 43.84,40.79; Kars 43.1,40.6; Erzurum 41.28,39.9
 
-= railway | 1891-1916 | 97,54,4 | 1891–1916 Trans-Siberian Railway | 1891–1916 Transsibirische Eisenbahn
-X j 1891-1904 | Trans-Siberian Railway | Transsibirische Eisenbahn | 1891–1904 | 1891–1904 | Chelyabinsk 61.4,55.16; Omsk 73.37,54.99; Novonikolayevsk 82.92,55.03; Krasnoyarsk 92.87,56.01; Irkutsk 104.28,52.29; Verkhneudinsk 107.6,51.83; Chita 113.5,52.03
-X j 1897-1903 | Chinese Eastern Railway | Chinesische Osteisenbahn | 1897–1903 | 1897–1903 | Chita 113.5,52.03; Manzhouli 117.45,49.6; Harbin 126.63,45.75; Vladivostok 131.89,43.12
-X j 1898-1903 | Line to Port Arthur | Strecke nach Port Arthur | 1898–1903 | 1898–1903 | Harbin 126.63,45.75; Mukden 123.43,41.8; Port Arthur 121.26,38.81
-X j 1908-1916 | Amur line | Amurbahn | 1908–16 | 1908–16 | Chita 113.5,52.03; Skovorodino 123.94,53.98; Khabarovsk 135.07,48.48; Vladivostok 131.89,43.12
 
 = japan1904 | 1904-1905 | 125.5,38.5,13 | 1904–05 War with Japan | 1904–05 Krieg mit Japan
 J s 1904 | Tōgō Heihachirō | Tōgō Heihachirō | February 1904 | Februar 1904 | Sasebo 129.6,33.1; west of Korea 125,34.3; Port Arthur 121.26,38.7

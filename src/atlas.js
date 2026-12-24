@@ -19,6 +19,7 @@ import {aqueducts} from './aqueducts.js'
 import {hadriansWall} from './hadriansWall.js'
 import {greatWall} from './greatWall.js'
 import {roads} from './roads.js'
+import {railways} from './railways.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
 import {trail,writeAlong} from './routeLabels.js'
 import {begin,centreFor,course,graticule,pointAt,screenPoint,slim,tappable,upright} from './vectorMap.js'
@@ -242,6 +243,7 @@ export function createAtlas(){
     const api={setYears:chronicle.setYears,years:chronicle.years,camera:historyCamera,home:chronicle.home,showRoutes:chronicle.showRoutes,showRoads:chronicle.showRoads,playDays:chronicle.playDays,playable:chronicle.offerDays,openRelief}
     // The plans keep their place while a map renews its own controls.
     const own=Object.assign(document.createElement('div'),{className:'mapControls'})
+    tracks.controls(box,api,charts[selectedChart])
     ground.controls(box,api,charts[selectedChart])
     if(charts[selectedChart].aqueducts!==false)waters.controls(box,api,charts[selectedChart])
     wall.controls(box,api,charts[selectedChart])
@@ -328,11 +330,11 @@ export function createAtlas(){
   }
   const chartChoice=get('chartChoice')
   // Code and data of a drawn map arrive with its first use.
-  const drawn={},arriving={},ground=plans(()=>draw()),waters=aqueducts(()=>draw()),wall=hadriansWall(()=>draw()),greatwall=greatWall(()=>draw()),ways=roads(()=>draw())
+  const drawn={},arriving={},ground=plans(()=>draw()),waters=aqueducts(()=>draw()),wall=hadriansWall(()=>draw()),greatwall=greatWall(()=>draw()),ways=roads(()=>draw()),tracks=railways(()=>draw())
   // One road network for every map. A map with armies draws it below them, for the rest it comes after their base.
   function withRoads(view){
     let done=false
-    view.roads=(ctx,armies)=>{if(!done){done=true;ways.base(ctx,view,armies)}}
+    view.roads=(ctx,armies)=>{if(!done){done=true;ways.base(ctx,view,armies);tracks.base(ctx,view)}}
   }
   function prepareMap(id){
     return arriving[id]??=charts[id].load().then(async create=>{
@@ -591,7 +593,7 @@ export function createAtlas(){
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
     if(turned)projection.angle(-turned)
-    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),noRoads:historical&&chronicle.noRoads(),theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
+    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),noRoads:historical&&chronicle.noRoads(),rails:historical&&chronicle.rails(),theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
     // Close to a city its own plan stands for rivers and roads of the wider maps.
     if(historical&&layer){view.city=ground.here(view);view.covers=ground.covers(view)}
     offerRelief(view.city?.relief?view.city:null)
@@ -694,18 +696,18 @@ export function createAtlas(){
       if(marked)highlight(ctx,view,view.marks,marked)
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
       if(turning){
-        const key=[selectedChart,view.years,view.noRoutes,view.noRoads,w,h,dpr,language].join()
+        const key=[selectedChart,view.years,view.noRoutes,view.noRoads,view.rails,w,h,dpr,language].join()
         turner.update(view,dpr,key,boxes,(ctx,view,boxes)=>{
           withRoads(view)
           const {base,places}=layer.parts?.(ctx,view,boxes)||{base:[()=>layer.base(ctx,view)],places:[()=>layer.places(ctx,view,boxes)]}
-          return [()=>below(ctx,view),...base,()=>view.roads(ctx),()=>{waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},...places,()=>{ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}]
+          return [()=>below(ctx,view),...base,()=>view.roads(ctx),()=>{waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},...places,()=>{tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}]
         })
         relief(turner.shown())
         return
       }
       spent+=performance.now()
       if(layer&&(!ground.places(ctx,view,boxes)||layer.ownNames))layer.places(ctx,view,boxes)
-      if(layer){ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}
+      if(layer){tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}
       slow=performance.now()-spent>4
       chronicle.aboutTown()
       if(comparison&&!view.noRoutes)named(boxes)

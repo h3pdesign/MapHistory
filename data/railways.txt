@@ -1,0 +1,93 @@
+# Great railways with a name, a button and a card. scripts/railways.py leads each along the tracks of the network.
+#
+#   = id | first and last year of building | longitude, latitude and zoom of its view | English name | German name
+#   fact    English | German
+#   source  page | who
+#   via     Stop lon,lat; Stop lon,lat ... A second via starts another branch.
+
+= stockton | 1825-1825 | -1.5,54.6,190 | Stockton and Darlington Railway | Stockton and Darlington Railway
+fact The first public railway to use steam trains opens on 27 September 1825 | Die erste öffentliche Bahn mit Dampfzügen fährt ab 27. September 1825
+source https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/stockton-and-darlington-railway | Institution of Civil Engineers
+via Shildon -1.637,54.626; Darlington -1.54,54.535; Stockton -1.31,54.56
+
+= liverpool | 1826-1830 | -2.6,53.45,190 | Liverpool and Manchester Railway | Liverpool and Manchester Railway
+fact The first railway between two cities, with steam trains that run to a timetable | Die erste Bahn zwischen zwei Städten, mit Dampfzügen nach Fahrplan
+source https://www.britannica.com/topic/Liverpool-and-Manchester-Railway | Encyclopaedia Britannica
+via Liverpool -2.96,53.405; Newton-le-Willows -2.61,53.45; Manchester -2.25,53.477
+
+= ludwig | 1835-1835 | 11.03,49.46,600 | Nuremberg–Fürth | Nürnberg–Fürth
+fact The Ludwig Railway, the first in Germany for steam trains, opens on 7 December 1835 | Die Ludwigseisenbahn, die erste in Deutschland mit Dampfzügen, fährt ab 7. Dezember 1835
+source https://germanhistorydocs.org/en/from-vormaerz-to-prussian-dominance-1815-1866/the-ludwig-railroad-c-1835 | German History in Documents and Images
+via Nuremberg 11.064,49.448; Fürth 10.99,49.473
+
+= semmering | 1848-1854 | 15.8,47.65,190 | Semmering Railway | Semmeringbahn
+fact 41 km over high mountains with tunnels and viaducts, in use ever since | 41 km über das Hochgebirge mit Tunneln und Viadukten, bis heute in Betrieb
+source https://whc.unesco.org/en/list/785 | UNESCO
+via Gloggnitz 15.94,47.675; Semmering 15.83,47.637; Mürzzuschlag 15.68,47.608
+
+= pacific | 1863-1869 | -109,41,7 | First transcontinental railroad | Erste transkontinentale Eisenbahn
+fact Union Pacific and Central Pacific meet at Promontory on 10 May 1869. Thousands of Chinese and Irish workers built the line | Union Pacific und Central Pacific treffen sich am 10. Mai 1869 in Promontory. Tausende chinesische und irische Arbeiter bauten die Strecke
+source https://www.archives.gov/milestone-documents/pacific-railway-act | US National Archives
+via Omaha -95.94,41.26; North Platte -100.77,41.13; Cheyenne -104.82,41.14; Laramie -105.59,41.31; Green River -109.47,41.53; Ogden -111.97,41.22; Promontory -112.55,41.62; Elko -115.76,40.83; Winnemucca -117.74,40.97; Reno -119.81,39.53; Donner Pass -120.32,39.32; Sacramento -121.49,38.58
+
+= northernpacific | 1870-1883 | -108,47,7 | Northern Pacific Railway | Northern Pacific
+source https://www.let.rug.nl/usa/essays/1801-1900/the-iron-horse/other-transcontinentals.php | American History, University of Groningen
+via Duluth -92.1,46.78; Fargo -96.79,46.88; Bismarck -100.78,46.81; Billings -108.5,45.78; Gold Creek -112.93,46.58; Spokane -117.43,47.66; Pasco -119.1,46.24; Portland -122.68,45.52
+
+= southernpacific | 1873-1883 | -106,33,6 | Southern Pacific to New Orleans | Southern Pacific nach New Orleans
+source https://www.let.rug.nl/usa/essays/1801-1900/the-iron-horse/other-transcontinentals.php | American History, University of Groningen
+via San Francisco -122.42,37.77; Los Angeles -118.24,34.05; Yuma -114.62,32.72; Tucson -110.97,32.22; El Paso -106.49,31.76; Langtry -101.56,29.81; San Antonio -98.49,29.42; Houston -95.36,29.76; New Orleans -90.07,29.95
+
+= santafe | 1869-1887 | -107,36.5,7 | Atchison, Topeka and Santa Fe | Santa-Fe-Bahn
+source https://www.let.rug.nl/usa/essays/1801-1900/the-iron-horse/other-transcontinentals.php | American History, University of Groningen
+via Topeka -95.68,39.05; Dodge City -100.02,37.75; La Junta -103.54,37.99; Raton Pass -104.49,36.99; Albuquerque -106.65,35.08; Flagstaff -111.65,35.2; Needles -114.61,34.85; Barstow -117.02,34.9; Los Angeles -118.24,34.05
+
+= greatnorthern | 1889-1893 | -108,48,7 | Great Northern Railway | Great Northern
+source https://www.let.rug.nl/usa/essays/1801-1900/the-iron-horse/other-transcontinentals.php | American History, University of Groningen
+via St Paul -93.09,44.95; Minot -101.29,48.23; Havre -109.68,48.55; Marias Pass -113.35,48.32; Spokane -117.43,47.66; Everett -122.2,47.98; Seattle -122.33,47.6
+
+= canadianpacific | 1881-1885 | -98,49.5,6 | Canadian Pacific Railway | Canadian Pacific Railway
+fact The last spike goes in at Craigellachie on 7 November 1885. About 15,000 of the workers were Chinese | Der letzte Nagel wird am 7. November 1885 in Craigellachie eingeschlagen. Rund 15.000 der Arbeiter kamen aus China
+source https://www.thecanadianencyclopedia.ca/en/article/canadian-pacific-railway | The Canadian Encyclopedia
+via Montreal -73.554,45.505; Ottawa -75.7,45.424; North Bay -79.46,46.31; Sudbury -80.991,46.492; White River -85.28,48.59; Port Arthur -89.22,48.44; Rat Portage -94.49,49.77; Winnipeg -97.131,49.888; Brandon -99.952,49.848; Regina -104.61,50.451; Medicine Hat -110.68,50.04; Calgary -114.066,51.046; Kicking Horse Pass -116.28,51.45; Rogers Pass -117.52,51.301; Craigellachie -118.725,50.975; Kamloops -120.327,50.676; Yale -121.434,49.562; Port Moody -122.86,49.28; Vancouver -123.112,49.285
+
+= gotthard | 1872-1882 | 8.7,46.6,45 | Gotthard Railway | Gotthardbahn
+fact The first line across the Swiss Alps. 177 workers died in the building of its 15 km summit tunnel | Die erste Bahn über die Schweizer Alpen. Beim Bau ihres 15 km langen Scheiteltunnels starben 177 Arbeiter
+source https://hls-dhs-dss.ch/de/articles/042006/ | Historisches Lexikon der Schweiz
+via Immensee 8.46,47.095; Erstfeld 8.65,46.82; Göschenen 8.59,46.667; Airolo 8.61,46.53; Bellinzona 9.03,46.195; Lugano 8.947,46.005; Chiasso 9.03,45.833
+
+= transsiberian | 1891-1916 | 97,54,4 | Trans-Siberian Railway | Transsibirische Eisenbahn
+fact Trains first reach Vladivostok through Manchuria. The last bridge on Russian soil, across the Amur, is finished in 1916 | Nach Wladiwostok fahren die Züge zuerst durch die Mandschurei. Die letzte Brücke auf russischem Boden, über den Amur, wird 1916 fertig
+source https://www.encyclopedia.com/places/commonwealth-independent-states-and-baltic-nations/cis-and-baltic-physical-geography/trans-siberian-railroad | Encyclopedia of Russian History
+via Chelyabinsk 61.4,55.16; Omsk 73.37,54.99; Novonikolayevsk 82.92,55.03; Krasnoyarsk 92.87,56.01; Irkutsk 104.28,52.29; Verkhneudinsk 107.6,51.83; Chita 113.5,52.03; Skovorodino 123.94,53.99; Khabarovsk 135.07,48.48; Vladivostok 131.89,43.12
+
+= chineseeastern | 1897-1903 | 124,46,11 | Chinese Eastern Railway | Chinesische Osteisenbahn
+fact Russia builds it through Manchuria, with Harbin at its centre and a branch to Port Arthur | Russland baut sie durch die Mandschurei, mit Harbin als Mittelpunkt und einem Zweig nach Port Arthur
+source https://www.encyclopedia.com/places/asia/chinese-political-geography/harbin | World Encyclopedia
+via Manzhouli 117.45,49.6; Hailar 119.74,49.21; Harbin 126.63,45.75; Mudanjiang 129.6,44.58; Suifenhe 131.15,44.4; Vladivostok 131.89,43.12
+via Harbin 126.63,45.75; Changchun 125.32,43.9; Mukden 123.43,41.8; Port Arthur 121.26,38.81
+
+= uganda | 1896-1901 | 37.2,-2,30 | Uganda Railway | Uganda-Bahn
+fact From Mombasa to Lake Victoria, built by more than 30,000 workers from India | Von Mombasa zum Victoriasee, gebaut von mehr als 30.000 Arbeitern aus Indien
+source https://www.ebsco.com/research-starters/history/completion-mombasa-lake-victoria-railway | EBSCO Research Starters
+via Mombasa 39.66,-4.05; Voi 38.57,-3.39; Nairobi 36.83,-1.29; Nakuru 36.07,-0.28; Kisumu 34.75,-0.1
+
+= hejaz | 1900-1908 | 37.5,29.2,15 | Hejaz Railway | Hedschasbahn
+fact The first train from Damascus reaches Medina on 28 August 1908 | Der erste Zug aus Damaskus erreicht Medina am 28. August 1908
+source https://whc.unesco.org/fr/listesindicatives/6026 | UNESCO
+via Damascus 36.29,33.5; Daraa 36.1,32.62; Amman 35.95,31.95; Maan 35.73,30.2; Tabuk 36.57,28.38; Madain Saleh 37.95,26.8; Al-Ula 37.92,26.62; Medina 39.6,24.46
+
+= baghdad | 1903-1940 | 38.5,36.2,15 | Baghdad Railway | Bagdadbahn
+fact Built with German money from Konya eastwards. The last gap closes in 1940 and trains run from Istanbul to Baghdad | Mit deutschem Geld von Konya aus nach Osten gebaut. Die letzte Lücke schließt sich 1940, dann fahren Züge von Istanbul nach Bagdad
+source https://www.encyclopedia.com/history/asia-and-africa/middle-eastern-history/baghdad-railway | Encyclopedia of the Modern Middle East
+via Konya 32.48,37.87; Adana 35.32,37; Aleppo 37.16,36.2; Nusaybin 41.22,37.07; Mosul 43.13,36.34; Samarra 43.87,34.2; Baghdad 44.36,33.33
+
+= burma | 1942-1943 | 98.7,14.9,45 | Burma Railway | Birma-Eisenbahn
+fact Prisoners of war and Asian labourers build 415 km for Japan. One in five of the 60,000 prisoners and almost half of the 200,000 labourers die | Kriegsgefangene und asiatische Zwangsarbeiter bauen für Japan 415 km. Jeder fünfte der 60.000 Gefangenen und fast die Hälfte der 200.000 Arbeiter sterben
+source https://anzacportal.dva.gov.au/wars-and-missions/ww2/pows/burma-thailand-railway | Anzac Portal
+via Ban Pong 99.88,13.82; Kanchanaburi 99.503,14.041; Hintok 98.953,14.355; Konkoita 98.543,14.945; Three Pagodas Pass 98.38,15.3; Thanbyuzayat 97.73,15.97
+
+= tokaido | 1959-1964 | 137.6,35.2,30 | Tōkaidō Shinkansen | Tōkaidō-Shinkansen
+fact The first high-speed railway links Tokyo and Osaka from 1 October 1964, at up to 210 km an hour | Die erste Hochgeschwindigkeitsbahn verbindet ab 1. Oktober 1964 Tokio und Osaka mit bis zu 210 km/h
+source https://www.encyclopedia.com/places/asia/japanese-political-geography/japan | Encyclopedia.com
+via Tokyo 139.767,35.681; Shin-Yokohama 139.617,35.507; Shizuoka 138.389,34.972; Hamamatsu 137.735,34.704; Nagoya 136.882,35.17; Kyoto 135.759,34.985; Shin-Osaka 135.5,34.733

@@ -79,7 +79,6 @@ F a | French advance on the Mekong | Französischer Vormarsch am Mekong | April�
 J s 1941-1941 | Japanese landings | Japanische Landungen | 8 Dec 1941 | 8. Dez. 1941 | Cape Ca Mau 104.5,8.3; Gulf of Thailand 102.3,9; Songkhla 100.75,7.25
 J s 1941-1941 | Landing at Prachuap | Landung in Prachuap | 8 Dec 1941 | 8. Dez. 1941 | Gulf of Thailand 102.3,9; Prachuap Khiri Khan 99.9,11.8
 J a 1941-1942 | From Bangkok to Burma | Von Bangkok nach Birma | Dec 1941 – Jan 1942 | Dez. 1941 – Jan. 1942 | Battambang 103.198,13.102; Bangkok 100.492,13.751; Nakhon Sawan 100.13,15.7; Tak 99.12,16.88; Mae Sot 98.57,16.71; Moulmein 97.63,16.49
-J j 1942-1945 | Burma Railway | Birma-Eisenbahn | 415 km, June 1942 – Oct 1943 | 415 km, Juni 1942 – Okt. 1943 | Ban Pong 99.88,13.82; Kanchanaburi 99.503,14.041; Hintok 98.953,14.355; Konkoita 98.543,14.945; Three Pagodas Pass 98.38,15.3; Thanbyuzayat 97.73,15.97
 = siamCambodia1978 | 1978-1979 | 105,12.3,7 | Fall of the Khmer Rouge 1978–79 | Sturz der Roten Khmer 1978–79
 V a | Vietnamese army takes Phnom Penh | Vietnamesisches Heer nimmt Phnom Penh ein | 25 Dec 1978 – 7 Jan 1979 | 25. Dez. 1978 – 7. Jan. 1979 | Tay Ninh 106.1,11.31; Kampong Cham 105.46,11.99; Phnom Penh 104.917,11.565
 V a | Vietnamese advance from the north-east | Vietnamesischer Vormarsch aus dem Nordosten | Dec 1978 – Jan 1979 | Dez. 1978 – Jan. 1979 | Pleiku 108,13.98; Stung Treng 105.97,13.52; Siem Reap 103.86,13.362

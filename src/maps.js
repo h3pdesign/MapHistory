@@ -33,6 +33,7 @@ import {relatedTo} from './related.js'
 //             setYears(first,last), setYears() for all, camera(lon,lat,zoom), home() and showRoutes().
 //             With view.noRoutes a map leaves out journeys, campaigns and trade, with view.noRoads its roads. A
 //             button that chooses routes or roads calls showRoutes() or showRoads() to bring them back.
+//             view.rails is set while railways.js shows its lines, so maps do not draw railways of their own.
 //             campaignMap.js draws army routes this way. view.together is set where several maps share the view
 // Where the data of a map end in a straight line, src/softEdge.js fades its colours out.
 // places must add the space that it uses to boxes itself, because further maps can follow.
