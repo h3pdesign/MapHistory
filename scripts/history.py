@@ -20,10 +20,10 @@ INDEX,NOTES = 2048,64
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
 # k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire, y Khmer Empire and Thailand,
 # o Korea, j Japan, t shoguns, w Great Wall of China, ñ crash of 1929 and Great Depression,
-# ä history of the USA, ö Canada, l Native peoples of North America.
+# ä history of the USA, ö Canada, l Native peoples of North America, ç Cold War.
 # ü Peloponnesian War.
 # é Knights Templar, å modern Middle East.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélå'
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåç'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -338,6 +338,14 @@ native=re.compile(r"\bNative (?:American|people|nation|all|village|land)|\bIndia
 for i,r in enumerate(events):
     if 'l' not in r[2] and '9' not in r[2] and -170<=r[5]<=-50 and (r[6]>=29.5 or r[6]>=25 and r[5]>-84) and native.search(r[9]+' '+r[11]):
         events[i]=(*r[:2],r[2]+'l',*r[3:])
+# The Cold War in all themes: events anywhere of 1945 to 1991 that name the blocs, their leaders, weapons or wars.
+cold=re.compile(r"\bSoviet|\bNATO\b|\bWarsaw Pact|[Cc]ommunis|\bCIA\b|\bCold War|\bBerlin Wall|\bWest Berlin|\bVietnam|\bViet Minh|\bNorth Korea|\bKhrushchev|\bGorbachev|\bKhmer Rouge|\bEast German|\b[Nn]uclear (?:war|weapon|bomb|missile|test)|[Aa]tomic bomb|[Hh]ydrogen bomb|\bMarshall Plan|\bUN troops|\bInchon|\bSolidarity\b")
+colder={'Coup against Mosaddegh in Iran','American troops land in Lebanon','Revolution ends the monarchy in Iraq','Six-Day War','Egypt crosses the Suez Canal in the October War','Nasser nationalises the Suez Canal','Islamic Revolution in Iran','The DEW Line across the Arctic','Canadians hold Kapyong in Korea','Canada wins the Summit Series','The Yalta Conference','Liberation and the 38th parallel','Jeju uprising','Republic of Korea','The Pusan Perimeter','Landing at Incheon','Chosin Reservoir','Evacuation of Hungnam','Armistice at Panmunjom','Mao proclaims the People’s Republic of China','Two German states founded','The inner German border is sealed','Nationalisation of the Suez Canal Company','British and French land in the Suez crisis','Kennedy in Berlin','Willy Brandt in Erfurt','Brandt kneels in Warsaw','The Carnation Revolution','Helsinki Final Act','Protest against new missiles','The Chernobyl disaster','The Baltic Way','Seventy thousand march in Leipzig','The army crushes the protests on Tiananmen Square','First free elections in the GDR','German reunification','Truman Doctrine','Cuban Missile Crisis','Bay of Pigs invasion','Senator McCarthy is censured','Explorer 1, the first US satellite','First American in space','Apollo 11 lands on the Moon','US combat troops land in Vietnam','Shots at Kent State University','Fall of Saigon','INF Treaty','Trinity, the first atomic bomb'}
+passing={'The Soviet station Mirny','Vostok station','Egyptian missiles sink the Eilat','First surface ship at the North Pole','French agents sink the Rainbow Warrior','Battle of the Paracel Islands','Battle of Johnson South Reef','The prison S-21','Summer Olympics in Seoul'} # name the blocs only in passing
+for i,r in enumerate(events):
+    if r[9] in passing or not 1945<=r[0]<=1991:continue
+    if 'ç' not in r[2] and (r[9] in colder or r[3]!='x' and '9' not in r[2] and '2' not in r[2] and cold.search(r[9]+' '+r[11])):
+        events[i]=(*r[:2],r[2]+'ç',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
