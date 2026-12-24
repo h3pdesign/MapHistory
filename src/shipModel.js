@@ -124,11 +124,13 @@ function build(c,detail){
       return {p:[p[0],p[1],p[2]+side*(out+.03)],uv:[100+(q+.5)*L,y],n:unit([u<.1?-.7:.15,.05,side])}
     })
   })
+  // Counter and sternpost: the stern is closed down to the keel, with the rudder behind it.
+  using({surface:0,colour:[.05,.042,.036]},()=>sheet(2,detail?6:3,(u,v)=>{const p=point(-.5,-3.6+4.85*v,1);return {p:[p[0],p[1],p[2]*(1-u*2)],n:[-1,-.15,0]}}))
+  if(detail)using({surface:0,colour:[.1,.07,.045]},()=>{const y=point(-.5,-3.4,1)[1];box([-.5*L-.85,y,0],[1.5,5.6,.4],.8)})
   // Decks and the bulkheads between them
   using({surface:3},()=>{
     for(let i=0;i<stations.length-1;i++){
       const a=stations[i],b=stations[i+1]
-      if(a<-.498&&detail>1||b>.49)continue
       const ya=deck(a),yb=deck(b),p=point(a,ya,1),q=point(b,yb,1)
       if(b-a<.002&&Math.abs(ya-yb)>.2){
         using({surface:0,colour:[.42,.29,.13]},()=>quad([p[0],p[1],-p[2]],[p[0],p[1],p[2]],[p[0],q[1],p[2]],[p[0],q[1],-p[2]]))
@@ -136,6 +138,11 @@ function build(c,detail){
       }
       quad([p[0],p[1],p[2]],[q[0],q[1],q[2]],[q[0],q[1],-q[2]],[p[0],p[1],-p[2]],[[a*L,p[2]],[b*L,q[2]],[b*L,-q[2]],[a*L,-p[2]]])
     }
+  })
+  // The deck reaches out into the curve of the stern.
+  using({surface:3},()=>{
+    const y=deck(-.5),p=point(-.5,y,1),out=1.1*smooth(0,.5,(y-1.2)/(high-1.2))
+    sheet(detail>1?10:4,1,(u,v)=>{const k=u*2-1,x=p[0]-out*(1-k*k)*v;return {p:[x,p[1],-k*p[2]],uv:[x,-k*p[2]],n:[0,1,0]}})
   })
   const deckAt=s=>deck(s)+sheer(s)
   // Head, figurehead and stern lanterns
@@ -259,6 +266,15 @@ function build(c,detail){
       using({surface:4,mast,role:1,slot:6},()=>sheet(nu,nv,(u,v)=>{const wide=reach*(.82+.38*v),high0=throat+(peak-throat)*u,low0=y0+.5+u,y=high0+(low0-high0)*v,p=[x-.4-u*wide,y,0];return {p,uv:[u*wide,v*14],home:[x-.4-p[0],0,0],billow:-1.5*Math.sin(Math.PI*u)*Math.sin(Math.PI*(.15+.7*v)),n:[0,0,1]}}))
     }
   })
+  // What stands where masts are missing: a staff for the ensign, and on a hulk a pole for signals with its stays.
+  using({mast:c.masts.length+1,role:11,colour:wood},()=>{const p=point(-.5,high,1);spar([p[0]-.3,p[1]-.5,0],[p[0]-.6,p[1]+6.8,0],.13,.08,5)})
+  if(c.L>25)using({mast:3,role:10},()=>{
+    const s=c.masts.length===2?.03:place[1],x=s*L,foot=deckAt(s),top0=foot+c.masts[1]*.3,side=point(s,c.upper,1)
+    using({colour:wood},()=>{spar([x+1.3,foot-.3,0],[x+1.3,top0,0],.26,.13,5);spar([x+1.3,top0-2.2,-2.6],[x+1.3,top0-2.2,2.6],.08,.08,4)})
+    if(detail)using({colour:dark},()=>{for(const z of [1,-1])for(const dx of [-5,5])line([x+1.3+dx,side[1]-.3,z*side[2]],[x+1.3,top0-1.2,0])})
+    // Nets with rolled hammocks along the rail
+    if(detail)using({colour:[.5,.46,.36]},()=>{for(const z of [1,-1])for(let i=0;i<(detail>1?12:6);i++){const n=detail>1?12:6,q=-.3+.5*(i+.5)/n,e=point(q,top(q),z);box([e[0],e[1]+.05,e[2]-z*.25],[.5*L/n*.94,.62,.55])}})
+  })
   // Bowsprit, jib-boom and head sails
   const [bx,by]=pivots[1],angle=.46,reach=L*(c.foreAft?.3:.52),out=k=>[bx+Math.cos(angle)*reach*k,by-.6+Math.sin(angle)*reach*k,0]
   using({mast:1,role:1,colour:wood},()=>{spar(out(-.05),out(.58),B*.027,B*.02);spar(out(.5),out(1),B*.013,B*.007);if(detail&&!c.foreAft)using({colour:dark},()=>spar([...out(.42).slice(0,2),-B*.55],[...out(.42).slice(0,2),B*.55],.13,.13,5))})
@@ -329,8 +345,10 @@ void main(){
   #endif
   bool spanish=role==9;
   if(spanish)role=1;
-  if(role>4){float c=cos(iTrim.x),s=sin(iTrim.x);p.x-=uPivot[mast].x;p=vec3(c*p.x-s*p.z,p.y,s*p.x+c*p.z)+vec3(uPivot[mast].x,0.,0.);n=vec3(c*n.x-s*n.z,n.y,s*n.x+c*n.z);role-=4;}
   float gone=0.;
+  // Gear of ships without masts: 10 on hulks, 11 where the last mast is gone.
+  if(role>9){gone=role==10?(iFall.x>2.5?0.:1.):(iFall[mast-1]>0.?0.:1.);role=0;mast=0;}
+  if(role>4){float c=cos(iTrim.x),s=sin(iTrim.x);p.x-=uPivot[mast].x;p=vec3(c*p.x-s*p.z,p.y,s*p.x+c*p.z)+vec3(uPivot[mast].x,0.,0.);n=vec3(c*n.x-s*n.z,n.y,s*n.x+c*n.z);role-=4;}
   if(slot==5&&max(iFall.y,iTop.x)>.02)gone=1.;
   if(mast>0){
     float f=iFall[mast-1],g=mast>1?iTop[mast-2]:0.;
@@ -544,6 +562,6 @@ export function pointsOf(kind){
   const [name,scale]=modelOf[kind],c=classes[name],n=c.masts.length,M=c.masts
   const mast=i=>(n===2?[.2,-.14]:place)[Math.min(i,n-1)]*c.L*scale
   return {length:c.L*scale,beam:c.B*scale,height:M[1]*scale,deck:c.upper*scale,ports:c.ports.map(y=>y*scale),masts:M.map((h,i)=>[mast(i),h*scale]),
-    ensign:n===3?[(place[2]-.21)*c.L*scale,(.43*M[2]+1.5)*scale]:[-.45*c.L*scale,c.masts[1]*.45*scale],staff:[-.53*c.L*scale,((c.poop||c.upper)+5)*scale],
+    ensign:n===3?[(place[2]-.21)*c.L*scale,(.43*M[2]+1.5)*scale]:[(c.foreAft?-.41:-.344)*c.L*scale,(.43*M[1]+1.5)*scale],staff:[-.53*c.L*scale,((c.poop||c.upper)+5)*scale],
     jack:[[(.36+.14)*c.L*scale,.62*M[0]*scale],[.12*c.L*scale,.55*M[1]*scale]]}
 }

@@ -1,0 +1,97 @@
+StPierre -61.177 14.742 Saint-Pierre, Martinique
+FortChristina -75.538 39.737 Fort Christina (Wilmington)
+SaintLouis -16.505 16.025 Saint-Louis, Senegal
+Cayenne -52.326 4.937 Cayenne
+PortLouis 57.503 -20.162 Port Louis, Mauritius
+CoralBay -64.71 18.345 Coral Bay, St John~Coral Bay, St. John
+Kourou -52.65 5.16 Kourou
+Malabo 8.783 3.755 Malabo, Bioko
+Gustavia -62.852 17.897 Gustavia, Saint-Barthélemy
+Matouba -61.697 16.043 Matouba, Guadeloupe
+Yogyakarta 110.365 -7.801 Yogyakarta
+Batavia 106.814 -6.135 Batavia (Jakarta)
+Tafna -1.47 35.3 Mouth of the Tafna~Mündung der Tafna
+Papeete -149.57 -17.537 Papeete, Tahiti
+SidiBrahim -1.74 35.03 Sidi Brahim, Algeria~Sidi Brahim, Algerien
+Libreville 9.454 0.39 Libreville
+Noumea 166.44 -22.272 Nouméa
+Dakar -17.447 14.693 Dakar
+Saigon 106.7 10.777 Saigon (Ho Chi Minh City)~Saigon (Ho-Chi-Minh-Stadt)
+Paramaribo -55.152 5.826 Paramaribo
+Demajagua -77.17 20.28 La Demajagua, near Manzanillo~La Demajagua bei Manzanillo
+Lares -66.878 18.295 Lares, Puerto Rico
+BandaAceh 95.32 5.554 Banda Aceh
+BrusselsPalace 4.362 50.842 Royal Palace, Brussels~Königlicher Palast, Brüssel
+LaFoa 165.827 -21.711 La Foa, New Caledonia~La Foa, Neukaledonien
+Brazzaville 15.283 -4.263 Brazzaville
+Bardo 10.134 36.809 Bardo, Tunis
+Luderitz 15.158 -26.648 Lüderitz
+Togoville 1.467 6.233 Togoville
+WilhelmstrasseBerlin 13.383 52.512 Berlin
+Usagara 37.0 -6.7 Usagara, Tanzania~Usagara, Tansania
+Finschhafen 147.853 -6.605 Finschhafen
+Massawa 39.45 15.61 Massawa~Massaua
+Boma 13.05 -5.854 Boma
+HavanaCap -82.352 23.14 Havana~Havanna
+Dogali 39.283 15.567 Dogali
+Hanoi 105.852 21.029 Hanoi
+Pangani 38.973 -5.427 Pangani
+Wuchale 39.6 11.5 Wuchale
+Bunkeya 26.97 -10.39 Bunkeya
+Antananarivo 47.525 -18.915 Antananarivo
+DosRios -76.13 20.33 Dos Ríos, Cuba~Dos Ríos, Kuba
+RizalPark 120.98 14.582 Rizal Park, Manila
+Ouagadougou -1.525 12.371 Ouagadougou
+Guelemou -7.6 7.55 Guélémou, near Man~Guélémou bei Man
+Pohnpei 158.209 6.963 Kolonia, Pohnpei
+Ndjamena 15.044 12.107 N’Djamena
+Matumbi 38.8 -8.6 Matumbi Hills~Matumbi-Berge
+SharkIsland 15.153 -26.643 Shark Island, Lüderitz~Haifischinsel, Lüderitz
+Denpasar 115.217 -8.657 Denpasar
+PortVila 168.32 -17.735 Port Vila
+BrusselsParliament 4.365 50.8465 Parliament, Brussels~Parlament, Brüssel
+Ebolowa 11.15 2.9 Ebolowa, Cameroon~Ebolowa, Kamerun
+TripoliItalo 13.181 32.896 Tripoli~Tripolis
+Fez -4.98 34.06 Fez~Fès
+DakarHall -17.43 14.672 Town Hall, Dakar~Rathaus, Dakar
+GenevaLeague 6.151 46.215 Geneva~Genf
+Nkamba 14.59 -5.03 Nkamba
+Butare 29.75 -2.5 Rwanda and Burundi~Ruanda und Burundi
+Targuist -4.31 34.94 Targuist
+YenBai 104.88 21.72 Yên Bái
+Soluch 20.25 31.67 Soluch
+PointeNoire 11.848 -4.794 Pointe-Noire
+Mareb 38.75 14.45 Mareb River~Fluss Mareb
+AddisGraziani 38.762 9.04 Addis Ababa~Addis Abeba
+Thiaroye -17.38 14.755 Thiaroye
+FortDeFrance -61.068 14.604 Fort-de-France
+Haiphong 106.683 20.862 Haiphong
+Moramanga 48.23 -18.947 Moramanga
+Rawagede 107.34 -6.25 Rawagede (Balongsari)
+AmsterdamDam 4.891 52.373 Royal Palace, Amsterdam~Königlicher Palast, Amsterdam
+Batepa 6.65 0.29 Batepá, São Tomé
+TheHagueBinnenhof 4.313 52.08 The Hague~Den Haag
+Rabat -6.84 34.02 Rabat
+TunisKasbah 10.166 36.798 Tunis
+Conakry -13.712 9.509 Conakry
+Pidjiguiti -15.58 11.859 Pidjiguiti, Bissau
+Leopoldville 15.307 -4.317 Léopoldville (Kinshasa)
+YaoundeCap 11.518 3.867 Yaoundé
+DakarIndependence -17.45 14.67 Dakar
+AbidjanCap -4.017 5.322 Abidjan
+UNHeadquarters -73.968 40.749 United Nations, New York~Vereinte Nationen, New York
+LuandaPrison 13.26 -8.82 Luanda
+BujumburaCap 29.36 -3.382 Bujumbura
+Jayapura 140.703 -2.533 Jayapura
+Chai 39.4 -11.75 Chai, Cabo Delgado
+MalaboCathedral 8.782 3.756 Malabo
+Yaren 166.92 -0.547 Yaren, Nauru
+Wiriyamu 33.6 -16.4 Wiriyamu, near Tete~Wiriyamu bei Tete
+ConakryCabral -13.68 9.54 Conakry
+Praia -23.509 14.918 Praia
+ParamariboPlein -55.15 5.825 Paramaribo
+Tarfaya -12.93 27.94 Tarfaya
+DiliHarbour 125.578 -8.55 Dili
+Moroni 43.255 -11.702 Moroni
+DjiboutiPort 43.148 11.589 Djibouti~Dschibuti
+NoumeaPort 166.435 -22.277 Nouméa

@@ -1,0 +1,243 @@
+# rank 0-2 | English | German if different | longitude,latitude | kind: c seat of government, f fort, p port or trading post, m mission, s mine | owners with first and last year on the map
+# F France, G Germany, I Italy, K Belgium, D Denmark, W Sweden, R Russia, S Spain, P Portugal, N Netherlands, B Britain, L other rulers and independent states
+0|Paris||2.35,48.857|c|F 1415 2026
+1|Nantes||-1.554,47.218|p|F 1532 2026
+1|Bordeaux||-.58,44.838|p|F 1453 2026
+2|La Rochelle||-1.151,46.16|p|F 1415 2026
+2|Lorient||-3.37,47.748|p|F 1666 2026
+1|Marseille||5.37,43.296|p|F 1481 2026
+0|Brussels|Brüssel|4.352,50.847|c|K 1830 2026
+1|Antwerp|Antwerpen|4.4,51.221|p|K 1830 2026
+0|Berlin||13.4,52.519|c|G 1871 2026
+1|Hamburg||9.99,53.545|p|G 1871 2026
+1|Bremerhaven||8.576,53.54|p|G 1871 2026
+0|Rome|Rom|12.483,41.893|c|I 1871 2026
+1|Naples|Neapel|14.26,40.84|p|I 1861 2026
+0|Copenhagen|Kopenhagen|12.57,55.676|c|D 1415 2026
+0|Stockholm||18.07,59.325|c|W 1523 2026
+1|Gothenburg|Göteborg|11.966,57.707|p|W 1621 2026
+0|Quebec||-71.205,46.813|c|F 1608 1628,F 1632 1759
+1|Montreal||-73.554,45.505|p|F 1642 1759
+1|Louisbourg||-59.97,45.892|f|F 1713 1744,F 1749 1757
+2|Port-Royal, Acadia|Port-Royal, Akadien|-65.61,44.712|p|F 1605 1612,F 1636 1653,F 1670 1709
+2|Tadoussac||-69.716,48.142|p|F 1600 1759
+2|Detroit||-83.046,42.328|f|F 1701 1759
+2|Michilimackinac||-84.735,45.787|f|F 1715 1760
+2|Kaskaskia||-89.913,37.922|m|F 1703 1762
+2|Mobile||-88.043,30.692|f|F 1711 1762
+1|New Orleans||-90.063,29.958|p|S 1801 1802,L 1803 2026
+2|Saint-Pierre, North Atlantic|Saint-Pierre, Nordatlantik|-56.173,46.779|p|F 1816 2026
+0|Cap-Français (Cap-Haïtien)||-72.2,19.76|p|F 1670 1803,L 1804 2026
+1|Port-au-Prince||-72.338,18.545|c|F 1749 1803,L 1804 2026
+1|Saint-Pierre, Martinique||-61.177,14.742|p|F 1635 1902
+1|Fort-de-France||-61.068,14.604|c|F 1638 2026
+1|Pointe-à-Pitre||-61.533,16.241|p|F 1764 2026
+2|Basse-Terre||-61.728,15.996|c|F 1643 2026
+0|Cayenne||-52.326,4.937|c|F 1664 2026
+2|Saint-Laurent-du-Maroni||-54.032,5.497|f|F 1858 2026
+2|Kourou||-52.65,5.16|p|F 1763 2026
+0|Saint-Louis||-16.505,16.025|c|F 1659 1959,L 1960 2026
+1|Gorée||-17.398,14.667|f|F 1817 1959
+0|Dakar||-17.447,14.693|c|F 1857 1959,L 1960 2026
+1|Conakry||-13.712,9.509|c|F 1887 1957,L 1958 2026
+1|Grand-Bassam||-3.738,5.196|c|F 1843 1959
+1|Abidjan||-4.017,5.322|c|F 1933 1959,L 1960 2026
+2|Bouaké||-5.03,7.69|p|F 1899 1959
+1|Porto-Novo||2.617,6.497|c|F 1883 1959,L 1960 2026
+2|Ouidah||2.085,6.363|f|F 1671 1797
+2|Abomey||1.991,7.185|c|L 1645 1891,F 1892 1959
+1|Bamako||-8.003,12.65|f|F 1883 1959,L 1960 2026
+2|Timbuktu||-3.007,16.773|p|L 1415 1893,F 1894 1959,L 1960 2026
+2|Ouagadougou||-1.525,12.371|c|L 1441 1895,F 1896 1959,L 1960 2026
+2|Niamey||2.11,13.512|c|F 1905 1959,L 1960 2026
+2|Zinder||8.988,13.805|f|F 1899 1959
+1|Fort-Lamy (N’Djamena)||15.044,12.107|f|F 1900 1959,L 1960 2026
+1|Libreville||9.454,.39|c|F 1849 1959,L 1960 2026
+0|Brazzaville||15.283,-4.263|c|F 1880 1959,L 1960 2026
+1|Pointe-Noire||11.848,-4.794|p|F 1921 1959
+2|Bangui||18.555,4.361|c|F 1889 1959,L 1960 2026
+0|Algiers|Algier|3.06,36.776|c|L 1516 1829,F 1830 1961,L 1962 2026
+1|Oran||-.642,35.698|p|L 1801 1830,F 1831 1961,L 1962 2026
+2|Constantine||6.614,36.365|f|L 1516 1836,F 1837 1961,L 1962 2026
+2|Sidi Bel Abbès||-.641,35.19|f|F 1843 1961
+1|Tunis||10.17,36.8|c|L 1574 1880,F 1881 1955,L 1956 2026
+2|Bizerte||9.874,37.274|f|F 1881 1962
+1|Rabat||-6.84,34.02|c|F 1912 1955,L 1956 2026
+1|Casablanca||-7.61,33.6|p|F 1907 1955,L 1956 2026
+2|Marrakesh|Marrakesch|-7.989,31.63|c|L 1415 1911,F 1912 1955,L 1956 2026
+1|Djibouti|Dschibuti|43.148,11.589|p|F 1888 1976,L 1977 2026
+2|Obock||43.29,11.963|p|F 1862 1976
+0|Antananarivo||47.525,-18.915|c|L 1610 1894,F 1895 1959,L 1960 2026
+2|Fort-Dauphin||47,-25.03|f|F 1643 1674
+2|Diego-Suarez||49.29,-12.276|p|F 1885 1959
+2|Toamasina (Tamatave)||49.41,-18.15|p|L 1801 1894,F 1895 1959
+1|Saint-Denis, Réunion||55.448,-20.879|c|F 1669 2026
+1|Port Louis||57.503,-20.162|p|F 1735 1809
+2|Mamoudzou||45.228,-12.78|c|F 1843 2026
+2|Moroni||43.255,-11.702|p|F 1886 1974,L 1975 2026
+1|Pondicherry (Puducherry)||79.833,11.933|c|F 1674 1692,N 1693 1698,F 1699 1760,F 1816 1953,L 1954 2026
+2|Chandernagore||88.363,22.863|p|F 1688 1756,F 1816 1949
+2|Mahé||75.535,11.701|p|F 1721 1760,F 1816 1953
+2|Karaikal||79.838,10.922|p|F 1739 1760,F 1816 1953
+0|Saigon||106.7,10.777|c|F 1859 1953,L 1954 2026
+0|Hanoi||105.852,21.029|c|L 1415 1882,F 1883 1953,L 1954 2026
+1|Huế||107.578,16.469|c|L 1802 1882,F 1883 1953
+1|Da Nang (Tourane)||108.22,16.068|p|F 1888 1953
+1|Haiphong||106.683,20.862|p|F 1874 1953
+1|Phnom Penh||104.921,11.57|c|F 1866 1952,L 1953 2026
+2|Vientiane||102.607,17.964|c|F 1893 1952,L 1953 2026
+2|Dien Bien Phu||103.016,21.386|f|F 1953 1953
+2|Guangzhouwan (Zhanjiang)||110.4,21.2|p|F 1898 1945
+1|Beirut||35.505,33.898|c|F 1920 1942,L 1943 2026
+1|Damascus|Damaskus|36.306,33.511|c|F 1920 1945,L 1946 2026
+0|Nouméa||166.44,-22.272|c|F 1854 2026
+0|Papeete||-149.57,-17.537|c|F 1842 2026
+2|Taiohae, Marquesas|Taiohae, Marquesas|-140.098,-8.911|f|F 1842 2026
+2|Mata-Utu||-176.174,-13.282|c|F 1887 2026
+1|Port Vila||168.32,-17.735|c|F 1906 1979,L 1980 2026
+0|Windhoek||17.083,-22.57|f|G 1890 1914,L 1990 2026
+1|Lüderitz||15.158,-26.648|p|G 1883 1914
+1|Swakopmund||14.527,-22.679|p|G 1892 1914
+2|Okahandja||16.917,-21.983|c|L 1842 1893,G 1894 1914
+2|Tsumeb||17.716,-19.243|s|G 1905 1914
+1|Lomé||1.223,6.127|c|G 1897 1913,F 1920 1959,L 1960 2026
+2|Bismarckburg (Adado)||.69,8.18|f|G 1888 1894
+1|Douala||9.704,4.05|p|G 1884 1913,F 1916 1959,L 1960 2026
+2|Buea||9.241,4.155|c|G 1901 1913,B 1916 1960
+1|Yaoundé||11.518,3.867|f|G 1889 1915,F 1916 1959,L 1960 2026
+0|Dar es Salaam||39.289,-6.817|c|G 1887 1915
+2|Bagamoyo||38.904,-6.442|p|G 1888 1915
+1|Tanga||39.1,-5.069|p|G 1889 1915
+2|Tabora||32.8,-5.017|f|G 1890 1915
+2|Kilwa Kivinje||39.41,-8.746|p|G 1888 1915
+2|Amani||38.63,-5.1|m|G 1902 1915
+1|Kigali||30.061,-1.95|p|G 1907 1915,K 1916 1961,L 1962 2026
+1|Bujumbura (Usumbura)||29.36,-3.382|f|G 1897 1915,K 1916 1961,L 1962 2026
+1|Rabaul||152.18,-4.2|c|G 1910 1913
+2|Finschhafen||147.853,-6.605|p|G 1885 1891
+2|Madang (Friedrich-Wilhelmshafen)||145.799,-5.217|p|G 1892 1913
+1|Apia||-171.767,-13.833|c|G 1900 1913
+2|Jaluit||169.6,5.92|p|G 1885 1913
+2|Kolonia, Pohnpei||158.209,6.963|c|S 1887 1898,G 1899 1913
+2|Yap||138.126,9.514|p|S 1886 1898,G 1899 1913
+2|Nauru||166.92,-.53|s|G 1888 1913
+1|Qingdao (Tsingtau)||120.319,36.066|c|G 1897 1913
+1|Boma||13.05,-5.854|c|K 1885 1959
+1|Matadi||13.45,-5.823|p|K 1885 1959
+0|Léopoldville (Kinshasa)||15.307,-4.317|c|K 1881 1959,L 1960 2026
+1|Élisabethville (Lubumbashi)||27.479,-11.664|s|K 1910 1959,L 1960 2026
+1|Stanleyville (Kisangani)||25.193,.516|p|K 1883 1959,L 1960 2026
+2|Coquilhatville (Mbandaka)||18.26,.049|p|K 1883 1959
+2|Bunkeya||26.97,-10.39|c|L 1860 1890,K 1891 1959
+2|Bukavu (Costermansville)||28.86,-2.49|p|K 1901 1959
+2|Luluabourg (Kananga)||22.417,-5.896|f|K 1884 1959
+0|Asmara||38.931,15.335|c|I 1889 1940
+1|Massawa|Massaua|39.45,15.61|p|I 1885 1940
+2|Assab||42.74,13.005|p|I 1882 1940
+1|Mogadishu|Mogadischu|45.342,2.037|c|I 1905 1940,I 1950 1959,L 1960 2026
+2|Kismayo|Kismaayo|42.545,-.358|p|I 1925 1940
+0|Tripoli|Tripolis|13.181,32.896|c|L 1551 1910,I 1911 1942,L 1951 2026
+1|Benghazi|Bengasi|20.067,32.117|p|L 1638 1910,I 1911 1941,L 1951 2026
+2|Kufra||23.3,24.18|f|I 1931 1940
+1|Addis Ababa|Addis Abeba|38.747,9.03|c|L 1887 1935,I 1936 1940,L 1941 2026
+2|Rhodes|Rhodos|28.225,36.443|c|I 1912 1946
+1|Tranquebar (Tharangambadi)||79.856,11.026|f|D 1620 1844
+2|Serampore (Frederiksnagore)||88.347,22.754|p|D 1755 1844
+1|Christiansborg, Accra||-.183,5.547|f|D 1661 1849
+2|Fort Prinsensten, Keta||.99,5.918|f|D 1784 1849
+1|Charlotte Amalie||-64.931,18.342|p|D 1672 1916
+2|Christiansted||-64.703,17.747|p|F 1650 1695,D 1734 1916
+2|Coral Bay, St John|Coral Bay, St. John|-64.71,18.345|f|D 1718 1916
+1|Godthåb (Nuuk)||-51.735,64.176|c|D 1728 2026
+2|Jakobshavn (Ilulissat)||-51.1,69.219|p|D 1741 2026
+2|Julianehåb (Qaqortoq)||-46.035,60.718|p|D 1775 2026
+2|Tórshavn||-6.772,62.009|p|D 1415 2026
+2|Reykjavík||-21.94,64.147|p|D 1786 1943
+1|Fort Christina (Wilmington)||-75.538,39.737|f|W 1638 1654
+1|Gustavia||-62.852,17.897|p|W 1785 1877,F 1878 2026
+1|Sitka (Novo-Arkhangelsk)||-135.335,57.052|c|R 1799 1801,R 1804 1866
+2|Kodiak (Pavlovskaya Gavan)||-152.402,57.788|p|R 1792 1866
+2|Unalaska||-166.533,53.874|p|R 1774 1866
+2|Fort Ross||-123.244,38.514|f|R 1812 1840
+1|Ceuta||-5.313,35.889|p|S 1801 2026
+1|Melilla||-2.947,35.294|f|S 1801 2026
+0|Havana|Havanna|-82.352,23.14|c|S 1801 1898,L 1899 2026
+1|Santiago de Cuba||-75.821,20.021|p|S 1801 1897,L 1898 2026
+1|San Juan||-66.117,18.466|c|S 1801 1897
+0|Manila||120.974,14.591|c|S 1801 1897
+1|Tétouan|Tetuan|-5.368,35.572|c|L 1484 1911,S 1912 1955
+1|Santa Isabel (Malabo)||8.783,3.755|c|S 1843 1967,L 1968 2026
+2|Bata||9.77,1.863|p|S 1900 1967
+1|Villa Cisneros (Dakhla)||-15.935,23.69|f|S 1884 1975
+2|El Aaiún (Laayoune)||-13.2,27.154|c|S 1938 1975
+2|Sidi Ifni||-10.172,29.38|f|S 1934 1968
+0|Madrid||-3.707,40.415|c|S 1561 2026
+# Lines with = continue a post of the map of the Spanish, Portuguese and Dutch expansion after 1800.
+=Seville|S 1801 2026
+=Lisbon|P 1801 2026
+=Amsterdam|N 1801 2026
+=Cádiz|S 1801 2026
+=Santa Cruz de Tenerife|S 1801 2026
+=Funchal|P 1801 2026
+=Angra|P 1801 2026
+=Ribeira Grande (Cidade Velha)|P 1801 1974
+=Luanda|P 1801 1974,L 1975 2026
+=Benguela|P 1801 1974
+=Island of Mozambique|P 1801 1974
+=Sofala|P 1801 1974
+=Tete|P 1801 1974
+=Goa|P 1801 1960
+=Diu|P 1801 1960
+=Daman|P 1801 1960
+=Macau|P 1801 1998
+=Dili|P 1801 1974
+=São Tomé|P 1801 1974,L 1975 2026
+=Cacheu|P 1801 1973
+=Rio de Janeiro|P 1801 1821,L 1822 2026
+=Salvador|P 1801 1822
+=Recife|P 1801 1821
+=Belém|P 1801 1822
+=Elmina|N 1801 1871
+=Batavia|N 1801 1810,B 1811 1815,N 1816 1949
+=Semarang|N 1816 1949
+=Surabaya|N 1816 1949
+=Padang|N 1819 1949
+=Palembang|N 1821 1949
+=Makassar|N 1816 1949
+=Ternate|N 1817 1949
+=Ambon|N 1817 1949
+=Kupang|N 1816 1949
+=Dejima|N 1801 1859
+=Paramaribo|N 1816 1974,L 1975 2026
+=Willemstad (Curaçao)|N 1816 2026
+=Sint Eustatius|N 1816 2026
+=Cape Town|N 1803 1805
+=Mexico City|S 1801 1820
+=Veracruz|S 1801 1820
+=Acapulco|S 1801 1820
+=Santafé de Bogotá|S 1801 1818
+=Cartagena|S 1801 1810,S 1815 1820
+=Caracas|S 1801 1820
+=Lima|S 1801 1820
+=Callao|S 1801 1825
+=Potosí|S 1801 1824
+=Buenos Aires|S 1801 1809
+=Santiago de Chile|S 1801 1816
+=Cebu|S 1801 1897
+=Guam (Agaña)|S 1801 1897
+1|Lourenço Marques (Maputo)||32.573,-25.967|c|P 1782 1974,L 1975 2026
+1|Beira||34.84,-19.833|p|P 1890 1974
+2|Praia||-23.509,14.918|c|P 1801 1974,L 1975 2026
+2|Mindelo||-24.988,16.89|p|P 1838 1974
+1|Bissau||-15.583,11.863|p|P 1801 1973,L 1974 2026
+2|Lobito||13.55,-12.36|p|P 1905 1974
+2|Nova Lisboa (Huambo)||15.739,-12.776|p|P 1912 1974
+2|Medan||98.672,3.589|p|N 1886 1945
+2|Banda Aceh (Kutaraja)||95.32,5.554|f|L 1500 1873,N 1874 1945
+2|Bandung||107.609,-6.921|c|N 1810 1949
+2|Buitenzorg (Bogor)||106.798,-6.598|c|N 1816 1949
+2|Manokwari||134.083,-.861|p|N 1898 1961
+2|Hollandia (Jayapura)||140.703,-2.533|c|N 1910 1961
+2|Banjarmasin||114.591,-3.32|p|N 1817 1949
+2|Denpasar||115.217,-8.657|c|L 1788 1905,N 1906 1949
+2|Oranjestad, Aruba||-70.034,12.519|p|N 1816 2026

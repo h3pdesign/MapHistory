@@ -51,6 +51,7 @@ void main(){
   vec4 marks=vec4(0.);
   vec2 q=(p-uMarksAt.xy)*uMarksAt.z+.5;
   if(all(lessThan(abs(q-.5),vec2(.495))))marks=texture2D(uMarks,vec2(q.x,q.y));
+  if(marks.b>.5&&uMarksAt.z>.0008)discard;
   float lit=sunlit(vWorld+vec3(0.,.3,0.));
   float day=dot(uSunColour,vec3(.33))*.36+.12;
   vec3 deep=mix(vec3(.007,.045,.062),vec3(.03,.05,.055),smoothstep(.5,1.,uCloud))*day*(.55+.45*lit);
@@ -181,7 +182,9 @@ void main(){
 varying vec2 vUv2;varying vec3 vWorld,vN;varying float vCell;uniform sampler2D uSheet;
 ${common}
 void main(){
-  vec2 cell=vec2(mod(vCell,3.),floor(vCell/3.));
+  // The number arrives a little off on some devices.
+  float which=floor(vCell+.5);
+  vec2 cell=vec2(mod(which,3.),floor(which/3.));
   vec3 c=texture2D(uSheet,vec2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))/6.)).rgb;
   float d=dot(normalize(vN),uSun);
   c*=uSunColour*(.16+.3*abs(d))+uHorizon*.45+uZenith*.2;
@@ -215,12 +218,15 @@ void main(){
   float L=vForm.x*.5,B=vForm.y*.5;
   vec2 e=vec2(vAt.x/L,vAt.y/B);
   float hull=length(vec2(pow(abs(e.x),1.6),e.y));
-  float ring=smoothstep(1.55,1.02,hull)*smoothstep(.6,1.,hull)*(.35+.5*vForm.w);
+  float ring=smoothstep(1.55,1.02,hull)*smoothstep(.6,1.,hull)*(.35+.5*mod(vForm.w,2.));
   float back=-(vAt.x+L);
   float tail=back>-4.?exp(-back/(L*2.4))*smoothstep(B*(.75+back/L*.35),0.,abs(vAt.y))*smoothstep(-4.,3.,back)*vForm.z:0.;
   float bow=smoothstep(3.2,0.,abs(abs(vAt.y)-max(0.,(L-vAt.x)*.24+1.)))*smoothstep(L*1.15,L*.8,vAt.x)*smoothstep(-L*1.4,L*.6,vAt.x)*vForm.z;
   float dark=smoothstep(2.3,.7,hull)*.85;
-  gl_FragColor=vec4(max(ring,max(tail,bow*.8)),dark,0.,1.);
+  // Room inside the hull that the sea leaves out, on ships that float.
+  float s=e.x*.5,wide=B*(s>.24?sqrt(max(0.,1.-pow((s-.24)/.26,2.1))):1.-.6*pow(max(0.,(-.2-s)/.3),1.6));
+  float dry=step(1.5,vForm.w)*step(abs(e.x),.98)*step(abs(vAt.y),wide*.94-.2);
+  gl_FragColor=vec4(max(ring,max(tail,bow*.8)),dark,dry,1.);
 }`}))
   mesh.frustumCulled=false
   scene.add(mesh)
@@ -309,6 +315,14 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
   const q=new T.Quaternion(),yaw=new T.Quaternion(),tilt=new T.Quaternion(),euler=new T.Euler(),v=new T.Vector3(),frustum=new T.Frustum(),both=new T.Matrix4(),sphere=new T.Sphere()
   let w=0,h=0,clock=100,last=0,frame=0,lastT=-1,seen,state=[],mode={follow:true},goal,placed=false,slow=0,ratio=Math.min(2,devicePixelRatio),moved=true,view=''
 
+  // `winds` holds [phase, bearing] where the wind goes round. Sails follow it, waves and smoke keep the bearing of `wind`.
+  const windAt=t=>{
+    const all=sea.winds
+    if(!all)return sea.wind
+    const next=all.find(([at])=>at>t),was=all.findLast(([at])=>at<=t)??all[0]
+    return next?was[1]+((next[1]-was[1])%360+540)%360*((t-was[0])/(next[0]-was[0]))-180*((t-was[0])/(next[0]-was[0])):was[1]
+  }
+
   const world=(x,y)=>[(x-600)*metres,(y-height/2)*metres]
   function shipState(i,t,size){
     const at=seen[i]
@@ -318,7 +332,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     const bow=wave(L,0),aft=wave(-L,0),right=wave(0,B),left=wave(0,-B)
     const sink=ship.sinking?ease((t-ship.sinking[0])/(ship.sinking[1]-ship.sinking[0])):0
     // Wind on the sails: how far the yards are braced round and how well the sails fill.
-    const from=((sea.wind-at.h)%360+540)%360-180,side=clamp(from/14,-1,1)*clamp((180-Math.abs(from))/14),brace=clamp((180-Math.abs(from))*.5,0,40)*clamp(from/14,-1,1)
+    const from=((windAt(t)-at.h)%360+540)%360-180,side=clamp(from/14,-1,1)*clamp((180-Math.abs(from))/14),brace=clamp((180-Math.abs(from))*.5,0,40)*clamp(from/14,-1,1)
     const full=clamp(Math.cos((from+180+brace)*rad)*1.25,-.25,1)
     // A turning ship leans outwards.
     const before=fleet.at(Math.max(0,t-.01))[i],lean=ship.kind==='fort'?0:clamp((((at.h-(before??at).h)%360+540)%360-180)*.012,-.05,.05)
@@ -328,13 +342,14 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     // Model: bow +x, starboard +z.
     yaw.setFromAxisAngle(v.set(0,1,0),(90-at.h)*rad)
     tilt.setFromEuler(euler.set(roll,0,pitch,'YZX'))
-    return {i,x,z,y,h:at.h,q:yaw.clone().multiply(tilt),brace,full,lee}
+    return {i,x,z,y,h:at.h,afloat:!sink,q:yaw.clone().multiply(tilt),brace,full,lee}
   }
   // Sails and wake follow the way a ship makes, where a battle has ships at anchor.
   const way=(i,t)=>sea.anchored?ease(fleet.speed(i,t)/90):1
   const local=(s,[x,y,z=0])=>{v.set(x,y,z).applyQuaternion(s.q);return [v.x+s.x,v.y+s.y,v.z+s.z]}
   const fall=(ship,m,t)=>{
-    if(ship.hulk)return 2
+    if(ship.hulk)return ship.wreck?2:3
+    if(ship.bare&&m[1]==='t')return 2
     const at=ship.masts[m]
     if(at===undefined||t<at)return 0
     // Falls, trails alongside for a while and is then cut away.
@@ -488,7 +503,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
       const ship=ships[s.i],p=parts[s.i]
       if(ship.kind!=='fort'){
       const going=way(s.i,t),pace=playing()?1:.75,slow=1-.65*ease((t-battleFrom[s.i]+.1)/.4)*ease((storming-.6-t)/.4)
-      marks.add(s.x,s.z,s.h,p.length,p.beam,mix(.6*pace*slow*going,.3,ease((t-storming-.2)/.4)),clamp(size*.5))
+      marks.add(s.x,s.z,s.h,p.length,p.beam,mix(.6*pace*slow*going,.3,ease((t-storming-.2)/.4)),clamp(size*.5)+(s.afloat?2:0))
       }
       sphere.center.set(s.x,s.y+p.height*.4,s.z);sphere.radius=p.height*1.1
       const visible=frustum.intersectsSphere(sphere),near=Math.hypot(s.x-target.x,s.z-target.z)<230

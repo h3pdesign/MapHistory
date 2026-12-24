@@ -47,11 +47,14 @@ export function battle({id,title,grid:{gain,...grid},plan,phases,armies,units,pl
   }
 }
 
-const officers=[[/\bRear-Admiral\b/g,'Konteradmiral'],[/\bVice-Admiral\b/g,'Vizeadmiral'],[/\bCapt\b/g,'Kapitän'],[/\bLieut\b/g,'Leutnant'],[/\bCommander\b/g,'Fregattenkapitän'],[/\bCommodore\b/g,'Kommodore'],[/Senyavin/g,'Senjawin'],[/Khanykov/g,'Khanykow'],[/Rudnev/g,'Rudnew']]
-const looks={frigate:'Frigate or brig',brig:'Frigate or brig',schooner:'Frigate or brig',raft:'Hulk or battery',fort:'Fort'}
+const officers=[[/\bRear-Admiral\b/g,'Konteradmiral'],[/\bVice-Admiral\b/g,'Vizeadmiral'],[/\bCapt\b/g,'Kapitän'],[/\bLieut\b/g,'Leutnant'],[/\bCommander\b/g,'Fregattenkapitän'],[/\bCommodore\b/g,'Kommodore'],[/Senyavin/g,'Senjawin'],[/Khanykov/g,'Khanykow'],[/Rudnev/g,'Rudnew'],[/\bOttoman\b/g,'Osmanischer']]
+const looks={frigate:'Frigate or brig',brig:'Frigate or brig',schooner:'Frigate or brig',raft:'Frigate or brig',fort:'Fort'}
+// Looks that also say what stands on the deck: hulk has no masts but a signal pole, wreck has nothing, bare only its lower masts.
+const paint={hulk:'yellow1',wreck:'black',bare:'yellow1'}
 // A battle at sea: the units are ships with headings, masts and flags. src/fleet.js moves them.
+// rigs adds a sentence on masts and rigging to the card of a ship.
 // up is the compass bearing that points to the top of the plan. course completes the path of a ship where the plan gives none.
-export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,grapples,guns,fire={},blast={},sinking={},fights,places,sea,totals,notes,...rest}){
+export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,rigs={},grapples,guns,fire={},blast={},sinking={},fights,places,sea,totals,notes,...rest}){
   const de={},records={},sectors={},codes={},end=phases.length-1
   const text=pair=>{
     if(!Array.isArray(pair))return pair
@@ -65,16 +68,16 @@ export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,g
     const [code,army,kind,names,leader,count,killed,wounded,other,masts,struck,look,fate]=head.split('|')
     const [name,german]=names.split('~')
     if(german)de[name]=german
-    const type=look==='hulk'?'Hulk or battery':looks[kind]||(+kind<85?'Two-decker':'Three-decker')
+    const type=look==='hulk'||look==='wreck'?'Hulk or battery':looks[kind]||(+kind<85?'Two-decker':'Three-decker')
     let heading=0
     const path=lines.join(';').split(';').map(p=>p.trim().split(' ').map(Number)).map(([t,x,y,h=heading])=>[t,x,y,heading=h])
     const until=course?.(path,{army:+army,fate,i,end})
     const loss=killed!==''?+killed+ +(wounded||0):other?(other.includes('~')?text(other.split('~')):+other||other):undefined
     if(leader)de[leader]=inGerman(leader)
-    records[name]=[code,leader,+count,loss,killed!==''?[+killed,+(wounded||0)]:undefined,fate&&text(fates[fate])]
+    records[name]=[code,leader,+count,loss,killed!==''?[+killed,+(wounded||0)]:undefined,fate&&text(rigs[code]?fates[fate].map((s,k)=>s+'. '+rigs[code][k]):fates[fate])]
     const mast={}
     for(const m of masts?masts.split(' '):[]){const [,part,at]=m.match(/^([bfmz]t?)([\d.]+)$/);mast[part]=+at}
-    list.push({code,kind,look:look==='hulk'?'black':look,army:+army,name,label:name.replace('HMS ',''),hulk:look==='hulk'||kind==='raft',flag:leader.match(/(?:Vice-|Rear-)?Admiral/g)?.at(-1),masts:mast,struck:struck?+struck:undefined,
+    list.push({code,kind,look:paint[look]||look,army:+army,name,label:name.replace('HMS ',''),hulk:look==='hulk'||look==='wreck',wreck:look==='wreck',bare:look==='bare',flag:leader.match(/(?:Vice-|Rear-)?Admiral/g)?.at(-1),masts:mast,struck:struck?+struck:undefined,
       fire:fire[code],blast:blast[code],sinking:sinking[code]})
     return codes[code]=[+army,type,name,path,undefined,blast[code]??until??end]
   })
@@ -95,6 +98,6 @@ export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,g
     armies:armies.map(text),units,records,clashes,sectors,barrages,
     totals:totals.map(row=>row.map(text)),places:(places||[]).map(([x,y,name])=>[x,y,text(name)]),
     strengthNote:text(['Guns by rate. The number on board was often higher.','Geschütze nach Rang. An Bord waren oft mehr.']),
-    notes:notes.map(text),sea:{...sea,wind:sea.wind-up,swell:sea.swell-up,sky:sea.sky.map(([t,height,bearing,...more])=>[t,height,bearing-up,...more]),moon:sea.moon&&sea.moon.map(([t,height,bearing])=>[t,height,bearing-up]),ships:list,grapples,views:sea.views.map(v=>[typeof v[0]==='string'?v[0]:text(v[0]),...v.slice(1)])}
+    notes:notes.map(text),sea:{...sea,wind:sea.wind-up,winds:sea.winds?.map(([t,bearing])=>[t,bearing-up]),swell:sea.swell-up,sky:sea.sky.map(([t,height,bearing,...more])=>[t,height,bearing-up,...more]),moon:sea.moon&&sea.moon.map(([t,height,bearing])=>[t,height,bearing-up]),ships:list,grapples,views:sea.views.map(v=>[typeof v[0]==='string'?v[0]:text(v[0]),...v.slice(1)])}
   }
 }

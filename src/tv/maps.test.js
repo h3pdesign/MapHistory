@@ -48,5 +48,16 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
   }
   assert.match(JSON.stringify(posts.at(-1).panel),/Hadrian's Wall/)
   assert.ok(asked.has('hadrian/map.json')&&asked.has('hadrian/detail.json'))
+  // The railways come with their switch, close up with the finer files.
+  const later={...frame,chart:'coldwar',lon:10,lat:51,zoom:14,scale:3000,years:[1945,1991],heard:1}
+  for(const rails of [false,true]){
+    for(let i=0;i<20;i++){
+      atlas.picture({...later,rails})
+      await new Promise(done=>setImmediate(done))
+      while(jobs.length)atlas.ring(jobs.shift())
+    }
+    assert.equal(/OpenHistoricalMap/.test(JSON.stringify(posts.at(-1).panel)),rails)
+    assert.equal([...asked].some(file=>file.startsWith('railways/mid/')),rails)
+  }
   assert.deepEqual(errors,[])
 })

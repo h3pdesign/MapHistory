@@ -1,0 +1,168 @@
+# Colonial wars and expeditions of all European powers. Format in scripts/campaigns.py.
+# The Spanish, Portuguese and Dutch wars until 1800 and most British ones are on the maps of these empires.
+# Routes join documented stops. Their course in between is approximate.
+title | Expeditions and wars | Expeditionen und Kriege
+side S | #c9962a | Spanish | Spanier
+side P | #2b8a78 | Portuguese | Portugiesen
+side N | #e07b28 | Dutch | Niederländer
+side B | #c4504a | British | Briten
+side F | #4470b5 | French | Franzosen
+side G | #5c6068 | Germans | Deutsche
+side I | #7d9f3a | Italians | Italiener
+side K | #8a5a9e | Belgians and the Congo Free State | Belgier und der Kongo-Freistaat
+side D | #b0607f | Danes | Dänen
+side W | #4c9fc0 | Swedes | Schweden
+side R | #5f7f62 | Russians | Russen
+side L | #6b3f2a | African, Asian and American peoples | Völker Afrikas, Asiens und Amerikas
+
++ expansion/morocco | P=P
++ expansion/estado
++ expansion/newspain
++ expansion/andes
++ expansion/brazil
++ expansion/philippines
+= newsweden | 1637-1655 | -40,45,2.6 | 1637–55 New Sweden | 1637–55 Neuschweden
+W s 1637-1638 | Kalmar Nyckel and Fogel Grip | Kalmar Nyckel und Fogel Grip | November 1637 – March 1638 | November 1637 – März 1638 | Gothenburg 11.75,57.68; Texel 4.75,53.05; off Ushant -6.5,48.6; mid-Atlantic -35,25; off the Bahamas -72,27; Fort Christina -75.54,39.74
+N s 1655 | Peter Stuyvesant | Peter Stuyvesant | September 1655 | September 1655 | New Amsterdam -74.02,40.7; off Cape May -74.8,38.85; Fort Casimir -75.56,39.66; Fort Christina -75.54,39.74
+
++ russia/america
+= stjohn1733 | 1733-1734 | -63,16.6,30 | 1733–34 Rising on St John | 1733–34 Aufstand auf St. John
+F s 1734 | Soldiers from Martinique | Soldaten aus Martinique | April 1734 | April 1734 | Fort-Royal -61.07,14.6; off Guadeloupe -62.3,16.3; Coral Bay -64.7,18.33
+
++ gallia/algeria | A=L
+= algeria1844 | 1844-1857 | 1.5,35.8,18 | 1844–57 Isly and Kabylia | 1844–57 Isly und Kabylei
+F a 1844 | Bugeaud to Isly | Bugeaud zum Isly | August 1844 | August 1844 | Oran -.642,35.698; Tlemcen -1.317,34.878; Lalla Maghnia -1.73,34.85; Isly -1.95,34.75
+F a 1857 | Randon in Kabylia | Randon in der Kabylei | May–July 1857 | Mai–Juli 1857 | Algiers 3.059,36.773; Tizi Ouzou 4.05,36.717; Fort Napoléon 4.2,36.635; Icherriden 4.25,36.61
+
+= java1825 | 1825-1830 | 110.3,-7.6,60 | 1825–30 Java War | 1825–30 Javakrieg
+L a 1825-1826 | Diponegoro towards Surakarta | Diponegoro auf Surakarta | July 1825 – October 1826 | Juli 1825 – Oktober 1826 | Tegalrejo 110.35,-7.77; Selarong 110.31,-7.87; Prambanan 110.49,-7.75; Gawok 110.72,-7.6
+N a 1825 | De Kock to Yogyakarta | De Kock nach Yogyakarta | September 1825 | September 1825 | Semarang 110.42,-6.97; Salatiga 110.5,-7.33; Surakarta 110.83,-7.57; Yogyakarta 110.365,-7.8
+L r 1829-1830 | Diponegoro’s last months | Diponegoros letzte Monate | September 1829 – March 1830 | September 1829 – März 1830 | Yogyakarta 110.3,-7.8; Kulon Progo 110.15,-7.8; Bagelen 110,-7.8; Magelang 110.22,-7.48
+N s 1830 | Diponegoro sent to exile | Diponegoro in die Verbannung | May–June 1830 | Mai–Juni 1830 | Batavia 106.81,-6.1; Makassar Strait 118,-3.5; Manado 124.83,1.49
+
+= cochinchina | 1858-1867 | 107,13.5,9 | 1858–62 Tourane and Saigon | 1858–62 Tourane und Saigon
+F s 1858-1859 | Rigault de Genouilly | Rigault de Genouilly | September 1858 – February 1859 | September 1858 – Februar 1859 | Tourane (Da Nang) 108.23,16.12; off Cape Varella 109.6,12.9; Vũng Tàu 107.08,10.33; Saigon 106.705,10.78
+F a 1861 | Admiral Charner | Admiral Charner | February–April 1861 | Februar–April 1861 | Saigon 106.7,10.777; Kỳ Hòa 106.65,10.79; Mỹ Tho 106.36,10.36
+
++ gallia/mexico | A=L
+= garnier | 1866-1868 | 103.5,17.5,8 | 1866–68 Up the Mekong | 1866–68 Den Mekong aufwärts
+F j 1866-1868 | Lagrée and Garnier | Lagrée und Garnier | June 1866 – June 1868 | Juni 1866 – Juni 1868 | Saigon 106.7,10.777; Phnom Penh 104.92,11.57; Stung Treng 105.97,13.52; Bassac (Champasak) 105.87,14.9; Vientiane 102.6,17.96; Luang Prabang 102.14,19.89; Jinghong 100.8,22; Kunming 102.71,25.04; Dongchuan 103.19,26.09; Yibin 104.63,28.76; Shanghai 121.47,31.23
+
+= aceh | 1873-1904 | 96.5,4.6,26 | 1873–1904 War for Aceh | 1873–1904 Krieg um Aceh
+N s 1873 | Köhler’s first landing | Köhlers erste Landung | March–April 1873 | März–April 1873 | Penang 100.3,5.45; off Lhokseumawe 97.2,5.5; Ulèë Lheuë 95.28,5.56
+N a 1874 | Van Swieten takes the palace | Van Swieten nimmt den Palast ein | December 1873 – January 1874 | Dezember 1873 – Januar 1874 | Ulèë Lheuë 95.28,5.56; Kutaraja 95.32,5.55
+N a 1904 | Van Daalen in the Gayo highlands | Van Daalen im Gayo-Hochland | February–July 1904 | Februar–Juli 1904 | Lhokseumawe 97.14,5.18; Takengon 96.84,4.62; Blangkejeren 97.33,3.99; Kutacane 97.8,3.49; Medan 98.67,3.59
+
+= stanley | 1874-1889 | 25,-2,5 | 1874–89 Stanley on the Congo | 1874–89 Stanley am Kongo
+K j 1874-1877 | Across Africa | Quer durch Afrika | November 1874 – August 1877 | November 1874 – August 1877 | Bagamoyo 38.9,-6.44; Mwanza 32.9,-2.52; Mengo 32.57,.32; Ujiji 29.67,-4.91; Nyangwe 26.18,-4.22; Stanley Falls 25.2,.5; Mbandaka 18.26,.05; Malebo Pool 15.35,-4.3; Boma 13.05,-5.85
+K j 1879-1884 | Posts for Leopold II | Stationen für Leopold II. | August 1879 – June 1884 | August 1879 – Juni 1884 | Banana 12.38,-6; Vivi 13.49,-5.8; Isangila 13.6,-5.3; Manyanga 14.4,-4.9; Léopoldville 15.31,-4.32; Équateurville 18.26,.05; Stanley Falls 25.2,.5
+K j 1887-1889 | Relief of Emin Pasha | Zug zu Emin Pascha | March 1887 – December 1889 | März 1887 – Dezember 1889 | Banana 12.38,-6; Léopoldville 15.31,-4.32; Yambuya 24.55,1.27; Lake Albert 30.5,1.4; Lake Edward 29.6,-.4; Mpwapwa 36.48,-6.35; Bagamoyo 38.9,-6.44
+
+= brazza | 1875-1882 | 12.5,-1.8,14 | 1875–82 Brazza on Ogooué and Congo | 1875–82 Brazza an Ogowe und Kongo
+F j 1875-1878 | First journey | Erste Reise | November 1875 – November 1878 | November 1875 – November 1878 | Libreville 9.45,.39; Lambaréné 10.23,-.7; Lopé 11.6,-.1; Booué 11.94,-.09; Franceville 13.58,-1.63; Alima 15.2,-1.4
+F j 1880-1882 | To the Makoko | Zum Makoko | 1880–82 | 1880–82 | Libreville 9.45,.39; Lambaréné 10.23,-.7; Franceville 13.58,-1.63; Mbé 15.9,-3.33; Brazzaville 15.28,-4.27; Vivi 13.49,-5.8
+
+= tunisia1881 | 1881 | 9.3,36.4,40 | 1881 Tunisia | 1881 Tunesien
+F s 1881 | Landing at Bizerte | Landung in Bizerte | May 1881 | Mai 1881 | Toulon 5.93,43.1; off Sardinia 7.9,39.5; Bizerte 9.874,37.274; Bardo 10.13,36.81
+F a 1881 | From Algeria to El Kef | Von Algerien nach El Kef | April 1881 | April 1881 | Souk Ahras 7.95,36.286; Ghardimaou 8.44,36.45; El Kef 8.714,36.174
+F a 1881 | To Kairouan | Nach Kairouan | October 1881 | Oktober 1881 | Sousse 10.64,35.825; Kairouan 10.1,35.678
+
+= tonkin | 1883-1885 | 106.5,21.4,14 | 1883–85 Tonkin and China | 1883–85 Tonkin und China
+F s 1883 | Courbet at Thuận An | Courbet bei Thuận An | August 1883 | August 1883 | Hạ Long Bay 107.1,20.8; Gulf of Tonkin 107.6,18.8; Thuận An 107.65,16.57
+F a 1883-1884 | Sơn Tây and Bắc Ninh | Sơn Tây und Bắc Ninh | December 1883 – March 1884 | Dezember 1883 – März 1884 | Sơn Tây 105.505,21.14; Hanoi 105.85,21.03; Bắc Ninh 106.06,21.18
+F a 1885 | Lạng Sơn and Zhennan Pass | Lạng Sơn und Zhennan-Pass | February–March 1885 | Februar–März 1885 | Chũ 106.56,21.37; Lạng Sơn 106.757,21.853; Zhennan Pass 106.71,21.975
+F s 1884-1885 | Courbet against China | Courbet gegen China | August 1884 – March 1885 | August 1884 – März 1885 | Fuzhou 119.6,26.05; Keelung 121.75,25.17; Shipu 121.95,29.2; Magong 119.55,23.55
+
+= msiri | 1890-1892 | 27,-8.5,10 | 1890–92 Race for Katanga | 1890–92 Wettlauf um Katanga
+K a 1891 | Stairs from the east coast | Stairs von der Ostküste | July–December 1891 | Juli–Dezember 1891 | Bagamoyo 38.9,-6.44; Tabora 32.8,-5.02; Karema 30.44,-6.82; Mpala 29.53,-6.75; Bunkeya 26.97,-10.39
+K j 1890-1891 | Le Marinel from Lusambo | Le Marinel von Lusambo | December 1890 – April 1891 | Dezember 1890 – April 1891 | Lusambo 23.45,-4.97; Bunkeya 26.97,-10.39; Lofoi 27.41,-10.22
+
+= samory | 1882-1898 | -7.6,9.7,18 | 1882–98 Samory Touré | 1882–98 Samory Touré
+L r 1892-1898 | Samory moves east | Samory weicht nach Osten aus | 1892–98 | 1892–98 | Bissandougou -9.16,9.93; Odienné -7.565,9.51; Séguéla -6.67,7.96; Dabakala -4.43,8.37; Guélémou -7.6,7.55
+F a 1891-1892 | Archinard and Humbert | Archinard und Humbert | April 1891 – 1892 | April 1891 – 1892 | Siguiri -9.17,11.42; Kankan -9.306,10.385; Bissandougou -9.16,9.93; Kérouané -9.01,9.27
+
++ siam/siamPaknam | S=L
+= dahomey | 1892-1894 | 2.2,6.9,120 | 1892–94 War against Dahomey | 1892–94 Krieg gegen Dahomey
+F a 1892 | Dodds to Abomey | Dodds nach Abomey | August–November 1892 | August–November 1892 | Cotonou 2.43,6.36; Porto-Novo 2.617,6.497; Dogba 2.55,6.75; Akpa 2.2,7.05; Cana 2.07,7.12; Abomey 1.991,7.185
+
+= lombok | 1894 | 116.1,-8.5,60 | 1894 Lombok | 1894 Lombok
+N s 1894 | Expedition from Java | Expedition aus Java | July–November 1894 | Juli–November 1894 | Surabaya 112.75,-7.18; north of Bali 115.2,-7.95; Ampenan 116.07,-8.57; Cakranegara 116.13,-8.59
+
+= madagascar1895 | 1895-1897 | 47,-17.5,12 | 1895 Madagascar | 1895 Madagaskar
+F a 1895 | Duchesne to Antananarivo | Duchesne nach Antananarivo | March–September 1895 | März–September 1895 | Majunga (Mahajanga) 46.31,-15.72; Marovoay 46.64,-16.11; Maevatanana 46.83,-16.95; Andriba 46.92,-17.6; Antananarivo 47.525,-18.915
+F s 1897 | Queen Ranavalona III into exile | Königin Ranavalona III. ins Exil | February–March 1897 | Februar–März 1897 | Toamasina 49.42,-18.15; Saint-Denis 55.45,-20.87
+
+= adwa | 1885-1896 | 39.2,14.5,30 | 1885–96 Italy against Ethiopia | 1885–96 Italien gegen Äthiopien
+I a 1885-1890 | From Massawa to the highlands | Von Massaua ins Hochland | February 1885 – January 1890 | Februar 1885 – Januar 1890 | Massawa 39.45,15.61; Dogali 39.28,15.57; Asmara 38.93,15.33; Adwa 38.9,14.165
+I a 1896 | Baratieri to Adwa | Baratieri nach Adwa | February–March 1896 | Februar–März 1896 | Adigrat 39.46,14.28; Sauria 39.13,14.21; Adwa 38.95,14.16
+L a 1895-1896 | Menelik II | Menelik II. | October 1895 – March 1896 | Oktober 1895 – März 1896 | Addis Ababa 38.75,9.03; Were Ilu 39.44,10.6; Amba Alagi 39.55,12.98; Mekelle 39.47,13.49; Adwa 38.9,14.165
+
++ gallia/fashoda | E=B
+= chad | 1898-1900 | 12,13.5,8 | 1898–1900 Three columns to Lake Chad | 1898–1900 Drei Kolonnen zum Tschadsee
+F a 1898-1900 | Foureau and Lamy across the Sahara | Foureau und Lamy durch die Sahara | October 1898 – April 1900 | Oktober 1898 – April 1900 | Ouargla 5.325,31.95; In Azaoua 7.48,20.8; Agadez 7.99,16.97; Zinder 8.99,13.8; Kousséri 15.03,12.08
+F a 1899-1900 | Voulet and Chanoine, then Joalland | Voulet und Chanoine, dann Joalland | January 1899 – 1900 | Januar 1899 – 1900 | Say 2.37,13.1; Birni-N’Konni 5.25,13.8; Tessaoua 7.99,13.75; Zinder 8.99,13.8; Kousséri 15.03,12.08
+F a 1899-1900 | Gentil from the Congo | Gentil vom Kongo | 1899–1900 | 1899–1900 | Bangui 18.56,4.36; Fort-Archambault (Sarh) 18.39,9.14; Kouno 17.66,9.85; Kousséri 15.03,12.08
+
++ usa/spain1898 | S=S A=L
+= herero | 1904-1908 | 17.8,-22.5,14 | 1904–08 War against Herero and Nama | 1904–08 Krieg gegen Herero und Nama
+G a 1904 | Trotha to the Waterberg | Trotha zum Waterberg | June–August 1904 | Juni–August 1904 | Swakopmund 14.53,-22.68; Okahandja 16.92,-21.98; Waterberg 17.25,-20.5
+L r 1904 | Herero driven into the desert | Herero in die Wüste getrieben | August 1904 | August 1904 | Waterberg 17.25,-20.5; Hamakari 17.4,-20.65; Epukiro 19.1,-21.6; Omaheke 20.6,-21.7; Ngamiland 22.4,-20.4
+G a 1904-1905 | Against the Nama | Gegen die Nama | October 1904 – October 1905 | Oktober 1904 – Oktober 1905 | Windhoek 17.08,-22.57; Rehoboth 17.09,-23.31; Hornkranz 16.5,-23.6; Gibeon 17.77,-25.13; Vaalgras 18.5,-26
+G d 1905-1907 | Prisoners to Shark Island | Gefangene zur Haifischinsel | 1905–07 | 1905–07 | Windhoek 17.08,-22.57; Swakopmund 14.52,-22.68; Lüderitz 15.15,-26.64
+
+= majimaji | 1905-1907 | 37.4,-9.4,20 | 1905–07 Maji Maji war | 1905–07 Maji-Maji-Krieg
+L a 1905 | Spread of the rising | Ausbreitung des Aufstands | July–September 1905 | Juli–September 1905 | Nandete 38.8,-8.6; Liwale 37.93,-9.77; Mahenge 36.71,-8.68; Songea 35.65,-10.68
+G a 1905-1906 | Troops from Kilwa | Truppen von Kilwa | October 1905 – 1906 | Oktober 1905 – 1906 | Kilwa Kivinje 39.41,-8.75; Liwale 37.93,-9.77; Songea 35.65,-10.68
+
+= bali | 1906-1908 | 115.3,-8.4,70 | 1906–08 Bali | 1906–08 Bali
+N s 1906 | Landing at Sanur | Landung in Sanur | September 1906 | September 1906 | Surabaya 112.75,-7.18; east of Bali 115.75,-8.3; Sanur 115.265,-8.69; Denpasar 115.217,-8.657
+
+= morocco1907 | 1907-1914 | -5.5,33.3,22 | 1907–14 France in Morocco | 1907–14 Frankreich in Marokko
+F a 1911 | Moinier to Fez | Moinier nach Fès | April–May 1911 | April–Mai 1911 | Casablanca -7.61,33.6; Kenitra -6.58,34.26; Sidi Kacem -5.71,34.22; Fez -4.98,34.06
+F a 1912 | Mangin to Marrakesh | Mangin nach Marrakesch | September 1912 | September 1912 | Casablanca -7.61,33.6; Settat -7.62,33; Sidi Bou Othman -7.94,31.9; Marrakesh -7.99,31.63
+F a 1914 | Taza, link with Algeria | Taza, Verbindung mit Algerien | May 1914 | Mai 1914 | Oujda -1.91,34.68; Guercif -3.35,34.23; Taza -4.01,34.21
+
+= libya1911 | 1911-1931 | 17,30.5,8 | 1911–31 Conquest of Libya | 1911–31 Eroberung Libyens
+I s 1911 | Landing at Tripoli | Landung in Tripolis | October 1911 | Oktober 1911 | Naples 14.25,40.8; Augusta 15.25,37.2; Tripoli 13.18,32.9
+I s 1911 | To Benghazi and Tobruk | Nach Bengasi und Tobruk | October 1911 | Oktober 1911 | Augusta 15.25,37.2; Benghazi 20.05,32.12; off Derna 22.65,32.9; Tobruk 23.98,32.08
+I a 1913-1914 | Miani to the Fezzan | Miani in den Fessan | August 1913 – 1914 | August 1913 – 1914 | Sirte 16.59,31.2; Socna 15.78,29.07; Brak 14.27,27.55; Murzuk 13.92,25.92; Ghat 10.17,24.96
+I a 1931 | Graziani to Kufra | Graziani nach Kufra | December 1930 – January 1931 | Dezember 1930 – Januar 1931 | Ajdabiya 20.22,30.76; Jalu 21.55,29.03; Kufra 23.3,24.18
+I d 1930-1931 | People of the Jebel into camps | Bewohner des Dschabal in Lager | 1930–31 | 1930–31 | Marj 20.83,32.49; Benghazi 20.07,32.12; Soluch 20.25,31.67; Ajdabiya 20.22,30.76; El Agheila 19.2,30.26
+
++ ww1/africa | E=B C=G
++ mideast/maysalun | W=F
+= rif | 1921-1926 | -4.2,35,50 | 1921–26 Rif War | 1921–26 Rifkrieg
+L a 1921 | Abd el-Krim towards Melilla | Abd el-Krim auf Melilla | July–August 1921 | Juli–August 1921 | Ajdir -3.9,35.19; Annual -3.58,35.12; Monte Arruit -3.02,35.02; Melilla -2.96,35.27
+L a 1925 | To the edge of Fez | Bis vor Fès | April–July 1925 | April–Juli 1925 | Ajdir -3.9,35.19; Targuist -4.31,34.94; Taounate -4.65,34.54; Fez -4.95,34.1
+S s 1925 | Landing at Alhucemas | Landung bei Alhucemas | September 1925 | September 1925 | Ceuta -5.3,35.92; Melilla -2.92,35.32; Alhucemas -3.93,35.24; Ajdir -3.9,35.19
+F a 1926 | French and Spanish to Targuist | Franzosen und Spanier nach Targuist | May 1926 | Mai 1926 | Taza -4.01,34.21; Targuist -4.31,34.94
+
+= ethiopia1935 | 1935-1936 | 40,9.8,9 | 1935–36 Italy invades Ethiopia | 1935–36 Italien überfällt Äthiopien
+I a 1935-1936 | De Bono and Badoglio from Eritrea | De Bono und Badoglio aus Eritrea | October 1935 – May 1936 | Oktober 1935 – Mai 1936 | Asmara 38.93,15.33; Adwa 38.9,14.165; Mekelle 39.47,13.49; Maychew 39.54,12.78; Dessie 39.64,11.13; Debre Berhan 39.53,9.68; Addis Ababa 38.75,9.03
+I a 1935-1936 | Graziani from Somalia | Graziani aus Somalia | October 1935 – May 1936 | Oktober 1935 – Mai 1936 | Mogadishu 45.34,2.04; Dolo 42.08,4.17; Negele 39.58,5.33
+I a 1936 | Graziani to Harar | Graziani nach Harar | April–May 1936 | April–Mai 1936 | Gorrahei 44.09,6.65; Degehabur 43.55,8.22; Jijiga 42.8,9.35; Harar 42.12,9.31; Dire Dawa 41.86,9.6
+L r 1936 | Haile Selassie into exile | Haile Selassie ins Exil | May 1936 | Mai 1936 | Addis Ababa 38.75,9.03; Dire Dawa 41.86,9.6; Djibouti 43.15,11.59
+
++ gallia/leclerc | H=G
+= indonesia1947 | 1945-1949 | 110,-5,8 | 1947–49 War for Indonesia | 1947–49 Krieg um Indonesien
+N a 1947 | Across western Java | Durch Westjava | July–August 1947 | Juli–August 1947 | Jakarta 106.83,-6.18; Bandung 107.61,-6.92; Cirebon 108.55,-6.72; Tegal 109.13,-6.87; Purwokerto 109.24,-7.42
+N a 1947 | Across eastern Java | Durch Ostjava | July–August 1947 | Juli–August 1947 | Surabaya 112.75,-7.25; Malang 112.63,-7.98; Jember 113.7,-8.17; Banyuwangi 114.37,-8.22
+N l 1948 | Paratroopers to Yogyakarta | Fallschirmjäger nach Yogyakarta | 19 December 1948 | 19. Dezember 1948 | Bandung 107.58,-6.9; Yogyakarta 110.43,-7.79
+L j 1948-1949 | Sudirman’s guerrilla march | Sudirmans Guerillamarsch | December 1948 – July 1949 | Dezember 1948 – Juli 1949 | Yogyakarta 110.365,-7.8; Kediri 112.02,-7.82; Pacitan 111.1,-8.2; Yogyakarta 110.365,-7.8
+
+= indochina | 1946-1954 | 105.8,18.5,9 | 1946–54 War for Indochina | 1946–54 Indochinakrieg
+F s 1946 | Leclerc returns to Tonkin | Leclerc kehrt nach Tonkin zurück | February–March 1946 | Februar–März 1946 | Saigon 106.7,10.777; off Cape Varella 109.6,12.9; Gulf of Tonkin 107.6,18.8; Haiphong 106.75,20.8; Hanoi 105.85,21.03
+L a 1950 | Việt Minh on Route 4 | Việt Minh an der Route 4 | September–October 1950 | September–Oktober 1950 | Cao Bằng 106.26,22.67; Đông Khê 106.43,22.43; Thất Khê 106.47,22.25; Lạng Sơn 106.76,21.85
+F l 1953-1954 | Airlift to Dien Bien Phu | Luftbrücke nach Dien Bien Phu | November 1953 – May 1954 | November 1953 – Mai 1954 | Hanoi 105.85,21.03; Dien Bien Phu 103.016,21.386
+L a 1953-1954 | Giáp to Dien Bien Phu | Giáp nach Dien Bien Phu | December 1953 – May 1954 | Dezember 1953 – Mai 1954 | Thái Nguyên 105.84,21.59; Yên Bái 104.88,21.72; Sơn La 103.91,21.33; Tuần Giáo 103.42,21.58; Dien Bien Phu 103.016,21.386
+
++ coldwar/congo | K=L U=K
+= portugal1961 | 1961-1974 | 20,-10,4 | 1961–74 Portugal’s wars in Africa | 1961–74 Portugals Kriege in Afrika
+P s 1961-1974 | Troops from Lisbon to Angola | Truppen von Lissabon nach Angola | 1961–74 | 1961–74 | Lisbon -9.15,38.68; Funchal -16.9,32.62; off Cape Verde -20,14; Gulf of Guinea 2,.5; Luanda 13.22,-8.8
+L a 1961 | Rising in northern Angola | Aufstand im Norden Angolas | March 1961 | März 1961 | Mbanza Kongo 14.25,-6.27; Damba 15.13,-6.68; Uíge 15.06,-7.61; Nambuangongo 14.18,-8.02
+L a 1964-1972 | FRELIMO to the Zambezi | FRELIMO zum Sambesi | 1964–72 | 1964–72 | Nachingwea 38.77,-10.38; Mueda 39.55,-11.67; Lichinga 35.24,-13.31; Tete 33.59,-16.16
+L a 1963-1973 | PAIGC in Guinea | PAIGC in Guinea | 1963–73 | 1963–73 | Conakry -13.71,9.51; Boké -14.29,10.94; Guileje -14.87,11.33; Tite -15.4,11.78
+
+= greenmarch | 1975-1976 | -12.6,27.2,40 | 1975 Green March | 1975 Grüner Marsch
+L j 1975 | The Green March | Der Grüne Marsch | 6–9 November 1975 | 6.–9. November 1975 | Tarfaya -12.93,27.94; Tah -12.95,27.67; towards El Aaiún -13,27.5
+S s 1976 | Last Spanish soldiers leave | Letzte spanische Soldaten gehen | January 1976 | Januar 1976 | Villa Cisneros -15.93,23.7; Las Palmas -15.41,28.14
