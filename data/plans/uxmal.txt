@@ -1,6 +1,7 @@
 # Uxmal. scripts/plans.py describes the columns.
 g|9|600|||-||oval:-89.77130,20.36045,1000,640,8
-w|1|850||?|City wall|Stadtmauer|oval:-89.77130,20.36045,1000,640,8
+w|2|850||?|-||oval:-89.77130,20.36045,1000,640,8
+w|1|850||?|City wall|Stadtmauer|l:-89.7736,20.3633
 f|2|700|||North Group|Nordgruppe|at:-89.77141,20.36404
 t|0|600|899|~|Pyramid of the Magician, early temples|Pyramide des Zauberers, frühe Tempel|with:-89.76967,20.36085
 t|0|900|||Pyramid of the Magician|Pyramide des Zauberers|with:-89.76967,20.36085
