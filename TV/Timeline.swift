@@ -6,6 +6,7 @@ struct EventKind: Identifiable {
     let color: Color
     static let all=[
         EventKind(id:"b",icon:"flag.fill",name:["Battles","Schlachten"],color:Color(hex:"#bb3826")),
+        EventKind(id:"w",icon:"sailboat.fill",name:["Naval battles","Seeschlachten"],color:Color(hex:"#1f3a73")),
         EventKind(id:"p",icon:"building.columns.fill",name:["Politics","Politik"],color:Color(hex:"#6f4aaa")),
         EventKind(id:"n",icon:"leaf.fill",name:["Nature","Natur"],color:Color(hex:"#18795c")),
         EventKind(id:"i",icon:"lightbulb.fill",name:["Inventions & science","Erfindungen & Wissen"],color:Color(hex:"#1166af")),

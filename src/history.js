@@ -5,7 +5,7 @@ import {withParts,yearShown} from './plans.js'
 import {cityStages} from './cityStages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
-import {createElement,Swords,Anchor,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,X} from 'lucide'
+import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
 import {download} from './export.js'
@@ -16,7 +16,8 @@ import './history.css'
 
 const t=(a,b)=>language==='en'?a:b
 const categories={
-  b:['Battles','Schlachten','#bb3826',Swords],w:['Naval battles','Seeschlachten','#1f3a73',Anchor],p:['Politics','Politik','#6f4aaa',Landmark],
+  b:['Battles','Schlachten','#bb3826',Swords],w:['Naval battles','Seeschlachten','#1f3a73',Anchor],s:['Shipwrecks','Schiffswracks','#0a7886',Amphora],
+  p:['Politics','Politik','#6f4aaa',Landmark],
   n:['Nature','Natur','#18795c',Leaf],i:['Inventions & science','Erfindungen & Wissen','#1166af',Lightbulb],
   d:['Births','Geburten','#ba5074',Star],l:['Lives','Lebenswege','#994c17',UserRound],c:['Culture','Kultur','#997216',Palette],
   x:['Expeditions','Expeditionen','#3b5d78',Compass]
@@ -45,6 +46,8 @@ function records(){
       row.text=normalize(row.slice(7).join(' '))
       // Naval battles carry the mark n beside their regions and get a sign of their own.
       if(row[2].includes('n'))row[3]='w'
+      // So do ancient shipwrecks and their finds, with the mark z.
+      if(row[2].includes('z'))row[3]='s'
     }
     return rows
   }).catch(error=>{archive=null;throw error})
@@ -896,5 +899,5 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     return span()
   }
   return {render,offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
-    setYears,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;stages.close();version++;closeCard()}}
+    setYears,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;stages.close();offerStages(null);version++;closeCard()}}
 }

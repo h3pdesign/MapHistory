@@ -49,6 +49,12 @@ test('naval battles of all ages lie apart from the land battles',async()=>{
   assert.ok(all.every(r=>r[3]==='b'))
   for(const [from,to] of [[-600,0],[1,1000],[1001,1500],[1501,1700],[1701,1850],[1851,1913],[1914,1945],[1946,2030]])assert.ok(all.some(r=>r[0]>=from&&r[0]<=to),from+' '+to)
 })
+test('ancient shipwrecks have a mark of their own and lie before the Middle Ages',async()=>{
+  const all=(await records()).filter(r=>r[2].includes('z'))
+  assert.ok(all.length>=340,String(all.length))
+  assert.ok(all.every(r=>r[0]>=-2700&&r[0]<=700))
+  for(const region of 'GRMUHPBJg')assert.ok(all.some(r=>r[2].includes(region)),region)
+})
 test('clusters keep every event, spread apart and open up when zooming in',async()=>{
   const ranked=(await records()).sort(byRank)
   let last=0
