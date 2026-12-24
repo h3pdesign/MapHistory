@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {cities,nameIn,stands,yearShown} from './plans.js'
+import {cities,nameIn,regions,stands,yearShown} from './plans.js'
 import rome200 from './maps/rome200.js'
 import china from './maps/china.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/plans/'+file+'.json',import.meta.url)))
@@ -23,9 +23,10 @@ test('the plan of a city follows the visible years',()=>{
   assert.ok(stands([,,null,80],80)&&!stands([,,null,80],81)&&stands([,,81,null],81)&&!stands([,,81,null],-81))
 })
 test('plans of cities are complete and lie in their place',async()=>{
-  for(const {id,box:[w,s,e,n],view,span} of cities){
+  for(const {id,region,box:[w,s,e,n],view,span} of cities){
     const {items,ruins}=await read(id)
     assert.ok(items.length>10,id)
+    assert.ok(region in regions,id+' region')
     assert.ok(closest(view[0],view[1])>=16000,id)
     assert.ok(items.some(i=>i[0]==='g'),id+' ground')
     for(const [kind,rank,from,to,certainty,en,de,lon,lat,,areas,lines] of items){

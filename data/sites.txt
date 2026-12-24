@@ -1,0 +1,221 @@
+# What well-known sites are, for the cards on the maps. scripts/places.py adds the texts to public/places.
+# map|name|=title of an event in data/chronology*.txt or data/history.txt, whose text and source describe the site as well
+# map|name|date|page|English|German with a date as in data/places.txt: kind year precision, then c for about. - for none
+britain|Stonehenge|d -3000 9c|https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/|A ditch and bank were dug on Salisbury Plain about 3000 BCE. The great sarsen stones were raised about 2500 BCE.|Um 3000 v. Chr. wurden auf der Ebene von Salisbury Graben und Wall angelegt. Die großen Sarsensteine wurden um 2500 v. Chr. aufgerichtet.
+britain|Avebury|=Avebury henge and stone circles built
+britain|Calanais|=Standing stones raised at Calanais
+britain|Skara Brae|=Skara Brae village founded on Orkney
+britain|Ring of Brodgar|=Ring of Brodgar raised on Orkney
+britain|Newgrange|=Newgrange passage tomb
+britain|Maeshowe|=Maeshowe chambered tomb built on Orkney
+britain|Silbury Hill|=Silbury Hill raised near Avebury
+britain|West Kennet|=West Kennet long barrow built in Wiltshire
+britain|Grimes Graves|=Flint mining at Grimes Graves in Norfolk
+britain|Star Carr|=House beside a lake at Star Carr
+britain|Must Farm|=Stilt village burns at Must Farm
+britain|Céide Fields|=Céide Fields laid out in County Mayo
+britain|Kilmartin Glen|d -3000 9c|https://www.historicenvironment.scot/visit/all/kilmartin-glen-nether-largie-north-cairn/history-and-stories/|Five large burial cairns stand in a line two kilometres long. They were built from about 5,000 to 3,500 years ago.|Fünf große Grabhügel aus Stein stehen in einer zwei Kilometer langen Reihe. Sie entstanden vor etwa 5000 bis 3500 Jahren.
+britain|Clava Cairns|d -2000 9c|https://www.historicenvironment.scot/visit-a-place/places/clava-cairns/history/|Three large burial cairns of the Bronze Age. Their passages point to the midwinter sunset. About a thousand years later the place was used again.|Drei große Steingräber der Bronzezeit. Ihre Gänge weisen auf den Sonnenuntergang zur Wintersonnenwende. Etwa tausend Jahre später wurde der Platz erneut genutzt.
+britain|Jarlshof|h -2700 9c|https://historicenvironment.scot/visit-a-place/places/jarlshof-prehistoric-and-norse-settlement/history|Houses from the Stone Age to the Vikings lie here one above the other, protected by blown sand. Walter Scott invented the name.|Häuser von der Steinzeit bis zu den Wikingern liegen hier übereinander, von Flugsand geschützt. Den Namen erfand Walter Scott.
+britain|Cairnpapple Hill|d -3500 9c|https://www.historicenvironment.scot/visit-a-place/places/cairnpapple-hill/history/|A place of ceremonies and burials from about 5,500 to 4,000 years ago and later. A henge enclosed 24 upright timber posts.|Ein Platz für Feiern und Gräber von vor etwa 5500 bis 4000 Jahren und später. Ein Ringgraben umschloss 24 aufrechte Holzpfosten.
+britain|Machrie Moor|d -3500 9c|https://historicenvironment.scot/visit-a-place/places/machrie-moor-standing-stones/history|People used this moor on Arran from about 3500 BCE. Six stone circles were erected about 2000 BCE.|Menschen nutzten dieses Moor auf Arran seit etwa 3500 v. Chr. Sechs Steinkreise wurden um 2000 v. Chr. errichtet.
+britain|Castlerigg|d -2500 9c|https://www.english-heritage.org.uk/visit/places/castlerigg-stone-circle/history/|A ring of 38 standing stones among the hills of Cumbria, probably built about 4,500 years ago. The largest stone may weigh 16 tons.|Ein Ring aus 38 Steinen zwischen den Bergen von Cumbria, wohl vor etwa 4500 Jahren gebaut. Der größte Stein wiegt vielleicht 16 Tonnen.
+britain|Arbor Low|d -2500 9c|https://www.english-heritage.org.uk/visit/places/arbor-low-stone-circle-and-gib-hill-barrow/history/|A henge with a circle of about 41 to 43 stones in the Peak District, used until about 1500 BCE. It is called the Stonehenge of the North.|Eine Ringanlage mit etwa 41 bis 43 Steinen im Peak District, genutzt bis etwa 1500 v. Chr. Sie heißt auch das Stonehenge des Nordens.
+britain|Rollright Stones|d -3800 9c|https://historicengland.org.uk/listing/the-list/list-entry/1018400|Three monuments from three ages: the grave of the Whispering Knights is the oldest, the circle of the King’s Men dates to about 2500 to 2000 BCE, and the King Stone is the youngest.|Drei Denkmäler aus drei Zeiten: Das Grab der Whispering Knights ist das älteste, der Kreis der King’s Men stammt von etwa 2500 bis 2000 v. Chr., der King Stone ist am jüngsten.
+britain|The Hurlers|-|https://www.english-heritage.org.uk/visit/places/hurlers-stone-circles/history/|Three stone circles stand close together on Bodmin Moor. Legend says they are men turned to stone for playing hurling on a Sunday.|Drei Steinkreise stehen dicht beieinander auf dem Bodmin Moor. Der Sage nach sind es Männer, die versteinert wurden, weil sie am Sonntag Hurling spielten.
+britain|Uffington White Horse|-|https://www.english-heritage.org.uk/visit/places/uffington-castle-white-horse-and-dragon-hill/history/|A horse 111 metres long, cut into the chalk between 1740 and 210 BCE. For centuries people met here to clean its outline.|Ein 111 Meter langes Pferd, zwischen 1740 und 210 v. Chr. in die Kreide geschnitten. Jahrhundertelang kamen Menschen hier zusammen, um den Umriss zu säubern.
+britain|Great Orme mines|-|https://www.cambridge.org/core/journals/antiquity/article/boom-and-bust-in-bronze-age-britain-major-copper-production-from-the-great-orme-mine-and-european-trade-c-16001400-bc/356E30145B1F6597D8AAA0DDBE69BD51|A copper mine of the Bronze Age at its height about 1600 to 1400 BCE. Its metal reached Brittany, Holland and Sweden.|Ein Kupferbergwerk der Bronzezeit mit seiner Blüte um 1600 bis 1400 v. Chr. Sein Metall gelangte in die Bretagne, nach Holland und Schweden.
+britain|Bryn Celli Ddu|d -3000 9c|https://cadw.gov.wales/more-about-bryn-celli-ddu|A henge begun about 5,000 years ago became a passage tomb on Anglesey. At midsummer the rising sun lights its inner chamber.|Aus einer vor etwa 5000 Jahren begonnenen Ringanlage wurde ein Ganggrab auf Anglesey. Zur Sommersonnenwende erhellt die aufgehende Sonne die innere Kammer.
+britain|Pentre Ifan|-|https://cadw.gov.wales/learn/sites-through-centuries/prehistoric-wales|A chambered tomb of the New Stone Age in Pembrokeshire, built from the same kind of bluestone as part of Stonehenge.|Ein Kammergrab der Jungsteinzeit in Pembrokeshire, gebaut aus dem gleichen Blaustein wie ein Teil von Stonehenge.
+britain|Tara|-|https://heritageireland.ie/places-to-visit/hill-of-tara/|The seat of the high kings of Ireland. A passage tomb of the Stone Age is the oldest monument. The hill mattered most from the Iron Age to early Christian times.|Der Sitz der Hochkönige Irlands. Ein Ganggrab der Steinzeit ist das älteste Denkmal. Am wichtigsten war der Hügel von der Eisenzeit bis in frühchristliche Zeit.
+britain|Carrowmore|d -4000 9c|https://heritageireland.ie/places-to-visit/carrowmore-megalithic-cemetery/|Ireland’s largest group of tombs from the New Stone Age. More than 30 survive, the oldest almost 6,000 years old.|Irlands größte Gruppe von Gräbern der Jungsteinzeit. Mehr als 30 sind erhalten, die ältesten fast 6000 Jahre alt.
+britain|Emain Macha|h -3500 9c|https://www.encyclopedia.com/international/encyclopedias-almanacs-transcripts-and-maps/emain-macha-navan-fort|Navan Fort, a round enclosure 236 metres wide near Armagh. In the old Irish tales it is the seat of the kings of Ulster.|Navan Fort, eine runde Anlage von 236 Metern Breite bei Armagh. In den alten irischen Sagen ist sie der Sitz der Könige von Ulster.
+britain|Broch of Mousa|d -300 9c|https://historicenvironment.scot/visit-a-place/places/mousa-broch|The tallest and best preserved of all brochs, 13 metres high. Norse sagas tell of a couple who sheltered here about 900.|Der höchste und am besten erhaltene Broch, 13 Meter hoch. Nordische Sagas erzählen von einem Paar, das hier um 900 Schutz suchte.
+britain|Broch of Gurness|-|https://www.historicenvironment.scot/visit-a-place/places/broch-of-gurness/history/|The best preserved village around a broch, begun between 500 and 200 BCE. A Viking woman was buried here in the 9th century.|Das am besten erhaltene Dorf um einen Broch, begonnen zwischen 500 und 200 v. Chr. Im 9. Jahrhundert wurde hier eine Wikingerin bestattet.
+britain|Midhowe Broch|-|https://www.historicenvironment.scot/visit-a-place/places/midhowe-broch/history/|A tower more than 2,000 years old on Rousay, still 4.3 metres high. A piece of a Roman bronze vessel was found inside.|Ein über 2000 Jahre alter Turm auf Rousay, noch 4,3 Meter hoch. Darin lag ein Stück eines römischen Bronzegefäßes.
+britain|Clickimin Broch|h -1000 9c|https://historicenvironment.scot/visit-a-place/places/clickimin-broch/history|People lived at this place in a loch near Lerwick from about 1000 BCE to about 500 CE.|An diesem Platz in einem See bei Lerwick lebten Menschen von etwa 1000 v. Chr. bis etwa 500 n. Chr.
+britain|Dun Carloway|d -200 9c|https://www.historicenvironment.scot/visit-a-place/places/dun-carloway/history/|A broch on Lewis that still stands 9 metres high. A family lived in it as late as the 1870s.|Ein Broch auf Lewis, der noch 9 Meter hoch steht. Noch in den 1870er Jahren wohnte darin eine Familie.
+britain|Burghead|f 500 9c|https://www.historicenvironment.scot/visit-a-place/places/burghead-well/history/|A great fort of the Picts on a headland, perhaps a base for their ships. Fire destroyed it in the 9th century.|Eine große Festung der Pikten auf einer Landspitze, vielleicht ein Hafen ihrer Schiffe. Im 9. Jahrhundert zerstörte sie ein Brand.
+britain|Sueno's Stone|-|https://historicenvironment.scot/visit-a-place/places/suenos-stone/history|A carved stone of the Picts at Forres. One side shows a battle with many beheaded men.|Ein verzierter Stein der Pikten bei Forres. Eine Seite zeigt eine Schlacht mit vielen Enthaupteten.
+britain|Birsay|-|https://historicenvironment.scot/visit-a-place/places/brough-of-birsay/history|A small island that can be reached only at low tide. Picts lived here in the 7th and 8th centuries, then Norse settlers until the 11th.|Eine kleine Insel, die man nur bei Ebbe erreicht. Hier lebten im 7. und 8. Jahrhundert Pikten, danach bis ins 11. Jahrhundert nordische Siedler.
+britain|Sutton Hoo|=Ship burial at Sutton Hoo
+britain|Hadrian's Wall|=Hadrian’s Wall
+britain|Vindolanda|-|https://www.vindolanda.com/roman-vindolanda-fort-museum|A fort older than Hadrian’s Wall and rebuilt again and again. Its thin wooden writing tablets are among the oldest handwritten documents in Britain.|Ein Lager, das älter ist als der Hadrianswall und immer wieder neu gebaut wurde. Seine dünnen Schreibtafeln aus Holz gehören zu den ältesten Handschriften Britanniens.
+britain|Fishbourne|f 75 9c|https://sussexpast.co.uk/our-historic-sites/fishbourne-roman-palace-gardens/|The largest known Roman house in Britain. Many mosaic floors still lie where they were made.|Das größte bekannte römische Wohnhaus in Britannien. Viele Mosaikböden liegen noch an ihrem alten Platz.
+britain|Isca · Caerleon|f 75 9c|https://cadw.gov.wales/learn/sites-through-centuries/roman-wales|A fortress of a Roman legion with baths, a hospital and an amphitheatre for 6,000 people.|Das Lager einer römischen Legion mit Thermen, Lazarett und einem Amphitheater für 6000 Menschen.
+britain|Segontium · Caernarfon|-|https://cadw.gov.wales/learn/sites-through-centuries/roman-wales|The Roman fort in Wales that was held longest, for almost the whole time of Roman rule.|Das am längsten besetzte römische Lager in Wales, gehalten fast während der ganzen römischen Herrschaft.
+britain|Venta Silurum · Caerwent|-|https://cadw.gov.wales/learn/sites-through-centuries/roman-wales|The Roman town of the Silures, a Celtic people of south Wales.|Die römische Stadt der Silurer, eines keltischen Volkes in Südwales.
+britain|Inchtuthil|=Rome abandons Inchtuthil
+britain|Iona Abbey|=Columba founds the monastery of Iona
+britain|Lindisfarne|=Aidan founds Lindisfarne
+britain|Durham Cathedral|=Durham Cathedral rises
+britain|Melrose Abbey|=David I founds Melrose Abbey
+britain|Dunfermline Abbey|=Queen Margaret founds a church at Dunfermline
+britain|Conwy Castle|=Edward I builds castles in north Wales
+britain|Harlech Castle|=Edward I builds castles in north Wales
+britain|Beaumaris Castle|=Edward I builds castles in north Wales
+britain|Coalbrookdale|=Darby smelts iron with coke
+britain|Cromford|=Arkwright's cotton mill at Cromford
+britain|New Lanark|=New Lanark founded
+britain|Blaenavon|=Blaenavon Ironworks
+britain|Pontcysyllte Aqueduct|=Pontcysyllte Aqueduct opens
+britain|Forth Bridge|=Forth Bridge opens
+britain|Tay Bridge|=Tay Bridge disaster
+britain|Menai Bridge|=Telford's bridge over the Menai Strait
+denmark|Bromme|=Bromme hunters on Zealand
+denmark|Vedbæk|=Graves of the hunters at Vedbæk
+denmark|Ertebølle|=The shell middens of Ertebølle
+denmark|Tybrind Vig|=Decorated paddles at Tybrind Vig
+denmark|Barkær|=Long barrows at Barkær
+denmark|Sarup|=Gathering place at Sarup
+denmark|Hov flint mines|=Flint mines at Hov
+denmark|Trundholm, Sun Chariot|=The Sun Chariot of Trundholm
+denmark|Egtved|=Burial of the Egtved Girl
+denmark|Borum Eshøj|=The family of Borum Eshøj
+denmark|Skrydstrup|=The woman from Skrydstrup
+denmark|Muldbjerg|=The man from Muldbjerg
+denmark|Veksø|=The horned helmets of Veksø
+denmark|Lusehøj|-|https://trap.lex.dk/Luseh%C3%B8j|A barrow on Funen, once about 6 metres high and 36 metres wide, built in two stages of the late Bronze Age. A bronze bucket served as an urn.|Ein Grabhügel auf Fünen, einst etwa 6 Meter hoch und 36 Meter breit, in zwei Stufen der späten Bronzezeit gebaut. Ein Bronzeeimer diente als Urne.
+denmark|Hjortspring|-|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/hjortspring|A boat more than 19 metres long was sunk in a bog on Als with the weapons of an army about 350 to 300 BCE. About twenty people paddled it.|Um 350 bis 300 v. Chr. wurde ein über 19 Meter langes Boot mit den Waffen eines Heeres in einem Moor auf Alsen versenkt. Etwa zwanzig Menschen paddelten es.
+denmark|Tollund|=Tollund Man
+denmark|Grauballe|=Grauballe Man
+denmark|Gundestrup|=The Gundestrup cauldron
+denmark|Dejbjerg|=The Dejbjerg wagons
+denmark|Hoby|=Roman silver in a grave at Hoby
+denmark|Himlingøje|=A princely family at Himlingøje
+denmark|Vimose|=Weapons of an army sunk at Vimose
+denmark|Illerup Ådal|-|https://lex.dk/krigsbytteoffer|The equipment of an army of several hundred men was offered in a lake here. Such offerings of captured weapons date to about 200 to 500.|Die Ausrüstung eines Heeres von mehreren hundert Mann wurde hier in einem See geopfert. Solche Opfer erbeuteter Waffen stammen aus der Zeit von etwa 200 bis 500.
+denmark|Nydam|-|https://lex.dk/krigsbytteoffer|A bog in which captured weapons were offered between about 200 and 500, as at Illerup and Vimose.|Ein Moor, in dem etwa zwischen 200 und 500 erbeutete Waffen geopfert wurden, wie in Illerup und Vimose.
+denmark|Gallehus, Golden Horns|=The Golden Horns of Gallehus
+denmark|Gudme|=The great hall of Gudme
+denmark|Sorte Muld|=Gold figures at Sorte Muld
+denmark|Lejre|-|https://lex.dk/Lejre,_ca._500-1050|The seat of powerful chieftains from about 500 to 1050. Its halls were up to 61 metres long. A ship setting of some 90 metres stands nearby.|Der Sitz mächtiger Fürsten von etwa 500 bis 1050. Die Hallen waren bis zu 61 Meter lang. In der Nähe liegt eine Schiffssetzung von rund 90 Metern.
+denmark|Tissø|=A magnate’s hall at Tissø
+denmark|Hedeby|=Godfred moves merchants to Hedeby
+denmark|Jelling|-|https://whc.unesco.org/en/list/697/|Two great mounds, two runestones and a church show how Denmark turned from the old gods to Christianity in the 10th century.|Zwei große Hügel, zwei Runensteine und eine Kirche zeigen, wie Dänemark im 10. Jahrhundert von den alten Göttern zum Christentum überging.
+denmark|Kanhave Canal|=A canal across Samsø
+denmark|Ladby|=The Ladby ship burial
+denmark|Mammen|=The magnate’s grave at Mammen
+denmark|Trelleborg|f 980 9c|https://lex.dk/trelleborge|The best preserved ring fortress from the time of Harald Bluetooth, about 136 metres wide inside. The five fortresses were probably used for only 5 to 10 years.|Die am besten erhaltene Ringburg aus der Zeit von Harald Blauzahn, innen etwa 136 Meter breit. Die fünf Burgen wurden wohl nur 5 bis 10 Jahre genutzt.
+denmark|Fyrkat|f 980 9c|https://lex.dk/trelleborge|A ring fortress from the time of Harald Bluetooth, about 120 metres wide inside. Men, women and children were buried just outside the rampart.|Eine Ringburg aus der Zeit von Harald Blauzahn, innen etwa 120 Meter breit. Direkt vor dem Wall wurden Männer, Frauen und Kinder bestattet.
+denmark|Nonnebakken|f 980 9c|https://lex.dk/trelleborge|A ring fortress from the time of Harald Bluetooth, about 120 metres wide, now under the town of Odense.|Eine Ringburg aus der Zeit von Harald Blauzahn, etwa 120 Meter breit, heute unter der Stadt Odense.
+denmark|Borgring|f 980 9c|https://lex.dk/trelleborge|A ring fortress near Køge from the time of Harald Bluetooth, examined again since 2014. The five fortresses became World Heritage in 2023.|Eine Ringburg bei Køge aus der Zeit von Harald Blauzahn, seit 2014 neu untersucht. Die fünf Burgen wurden 2023 Welterbe.
+denmark|Aggersborg|=Aggersborg, the largest ring fortress
+denmark|Koldinghus|=Koldinghus guards the border
+denmark|Copenhagen Castle|=Absalon’s castle at Copenhagen
+denmark|Hammershus|=Hammershus on Bornholm
+denmark|Kronborg|=Kronborg is completed
+denmark|Frederiksborg|=Frederiksborg Castle is completed
+denmark|Dybbøl redoubts|=Prussians storm Dybbøl
+denmark|Esrum|=Cistercians at Esrum
+denmark|Sorø|=Absalon’s abbey at Sorø
+denmark|Maribo|=A Bridgettine abbey at Maribo
+germany|Nebra Sky Disc|=The Nebra sky disc
+germany|Heuneburg|-|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/heuneburg|A fortified town of the early Celts above the Danube, with a much larger settlement outside its walls. Rich burial mounds stand nearby.|Eine befestigte Stadt der frühen Kelten über der Donau, mit einer viel größeren Siedlung vor den Mauern. In der Nähe liegen reiche Grabhügel.
+germany|Celtic prince of Hochdorf|-|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/hochdorf|A man of about forty lay on a bronze couch under a mound 60 metres wide. The grave was found in 1977 and had never been robbed.|Ein Mann von etwa vierzig Jahren lag auf einer Liege aus Bronze unter einem 60 Meter breiten Hügel. Das 1977 entdeckte Grab war nie beraubt worden.
+germany|Oppidum of Manching|-|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/manching|A fortified Celtic town of 380 hectares on the Danube, lived in from about 250 to 80 BCE. Only about 3 percent has been excavated.|Eine befestigte keltische Stadt von 380 Hektar an der Donau, bewohnt etwa von 250 bis 80 v. Chr. Nur rund 3 Prozent sind ausgegraben.
+germany|Kalkriese, battle of Varus|=Varus loses three legions
+germany|Würzburg Residence|=Work begins on the Würzburg Residence
+germany|Fulda Abbey|=Boniface’s abbey at Fulda
+germany|Lorsch Abbey|=Founding of Lorsch Abbey
+germany|Reichenau Abbey|=Pirmin founds Reichenau Abbey
+germany|Corvey|=Monks found Corvey on the Weser
+germany|Gandersheim Abbey|=Founding of Gandersheim Abbey
+germany|Quedlinburg Abbey|=Queen Matilda’s abbey at Quedlinburg
+germany|Maria Laach|=Founding of Maria Laach
+germany|Cologne Cathedral|=Cologne Cathedral begun
+germany|Ulm Minster|=Ulrich of Ensingen builds Ulm Minster
+germany|Dachau concentration camp|=A concentration camp at Dachau
+germany|Buchenwald concentration camp|=Liberation of Buchenwald
+germany|Bergen-Belsen concentration camp|=Liberation of Bergen-Belsen
+germany|Sachsenhausen concentration camp|-|https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/voelkermord/kz-sachsenhausen|The SS had the camp near Berlin built in August 1936. More than 200,000 people from over 40 nations were held here until 1945. Tens of thousands did not survive.|Die SS ließ das Lager bei Berlin im August 1936 errichten. Bis 1945 waren hier mehr als 200.000 Menschen aus über 40 Nationen gefangen. Zehntausende überlebten nicht.
+germany|Neuengamme concentration camp|-|https://www.kz-gedenkstaette-neuengamme.de/geschichte/konzentrationslager/|The SS opened a camp in an old brickworks at the end of 1938. It became the main camp for north-west Germany with more than 85 subcamps. At least 42,900 people died.|Ende 1938 richtete die SS in einer alten Ziegelei ein Lager ein. Es wurde zum zentralen Lager für Nordwestdeutschland mit mehr als 85 Außenlagern. Mindestens 42.900 Menschen starben.
+germany|Flossenbürg concentration camp|-|https://www.gedenkstaette-flossenbuerg.de/en/research/book-of-the-dead|About 30,000 people died in this camp and its subcamps in Bavaria, Bohemia and Saxony. The names of more than 21,000 are known.|In diesem Lager und seinen Außenlagern in Bayern, Böhmen und Sachsen starben etwa 30.000 Menschen. Die Namen von mehr als 21.000 sind bekannt.
+germany|Mittelbau-Dora concentration camp|-|https://www.dora.de/geschichte/chronologie/konzentrationslager/bilanz|About 60,000 people were deported to the Mittelbau camps between August 1943 and March 1945. At least 20,000 did not survive.|Etwa 60.000 Menschen wurden zwischen August 1943 und März 1945 in die Lager von Mittelbau verschleppt. Mindestens 20.000 überlebten nicht.
+egypt|Saqqara|=Djoser’s Step Pyramid
+egypt|Pyramid of Djoser|=Djoser’s Step Pyramid
+egypt|Giza|=Khufu’s Great Pyramid
+egypt|Great Pyramid of Giza|=Khufu’s Great Pyramid
+egypt|The Great Sphinx|=The Great Sphinx
+egypt|Pyramid of Khafre|=Khafre’s pyramid at Giza
+egypt|Pyramid of Menkaure|=Menkaure’s pyramid at Giza
+egypt|Pyramid of Unas|=Pyramid Texts of Unas
+egypt|Pyramid of Sahure|=Sahure builds at Abusir
+egypt|Abusir|=Sahure builds at Abusir
+egypt|Meidum|=Snefru builds three pyramids
+egypt|Dahshur|=Snefru builds three pyramids
+egypt|Meidum Pyramid|=Snefru builds three pyramids
+egypt|Red Pyramid|=Snefru builds three pyramids
+egypt|Bent Pyramid|=Snefru builds three pyramids
+egypt|Hawara|=Amenemhat III and the Faiyum
+egypt|Pyramid of Hawara|=Amenemhat III and the Faiyum
+egypt|Abydos|=Sety I builds at Abydos
+egypt|Hibis|=Darius I rules Egypt
+egypt|Abu Simbel|f -1264 9c|https://egymonuments.gov.eg/archaeological-sites/abu-simbel/|Ramesses II had two temples cut into the rock. In 1968 they were moved to save them from the water of the Aswan High Dam.|Ramses II. ließ zwei Tempel in den Fels schlagen. 1968 wurden sie versetzt, um sie vor dem Wasser des Assuan-Staudamms zu retten.
+egypt|Edfu|-|https://egymonuments.gov.eg/monuments/temple-of-edfu/|The temple of the god Horus was begun in 237 BCE under Ptolemy III and completed in 57 BCE. Rubble covered it for a long time and protected its reliefs.|Der Tempel des Gottes Horus wurde 237 v. Chr. unter Ptolemaios III. begonnen und 57 v. Chr. vollendet. Lange lag er unter Schutt, der seine Reliefs schützte.
+egypt|Kom Ombo|-|https://egymonuments.gov.eg/monuments/kom-ombo-temple/|A double temple for the crocodile god Sobek and the falcon god Horus the Elder, built under the Ptolemies and Romans in place of an older one.|Ein Doppeltempel für den Krokodilgott Sobek und den Falkengott Horus den Älteren, unter Ptolemäern und Römern anstelle eines älteren gebaut.
+egypt|Dendera|-|https://egymonuments.gov.eg/monuments/temple-of-dendera/|The chief temple of the goddess Hathor. The present building dates from the time of the Ptolemies and is known for the stars and planets on its ceilings.|Der wichtigste Tempel der Göttin Hathor. Der heutige Bau stammt aus der Zeit der Ptolemäer und ist für die Sterne und Planeten an seinen Decken bekannt.
+mesopotamia|Eridu|=Mud-brick temples at Eridu
+mesopotamia|Dur-Sharrukin|=The court moves to Dur-Sharrukin
+mesopotamia|Dur-Untash|=Ziggurat of Chogha Zanbil
+mesopotamia|Dura-Europos|=Dura-Europos is founded
+mesopotamia|Göbekli Tepe|=Monumental enclosures at Göbekli Tepe
+mesopotamia|Dur-Kurigalzu|=A new royal city, Dur-Kurigalzu
+mesopotamia|Kar-Tukulti-Ninurta|=A new capital across from Assur
+mesopotamia|Jerwan|=Aqueduct of Sennacherib at Jerwan
+mesopotamia|Jerwan Aqueduct|=Aqueduct of Sennacherib at Jerwan
+mesopotamia|Behistun|=Inscription of Bisitun
+mesopotamia|Processional Way|=Ishtar Gate and Processional Way
+china|Dujiangyan|=The Dujiangyan irrigation system divides the Min River
+china|Mausoleum of the First Emperor|=Work begins on the tomb of the First Emperor
+china|Tomb of the First Emperor|=Work begins on the tomb of the First Emperor
+china|Terracotta Army|=The First Emperor is buried near his Terracotta Army
+china|Mount Tai|=The First Emperor makes offerings on Mount Tai
+china|Mawangdui|=Lady Dai is buried at Mawangdui
+china|Tomb of Marquis Yi of Zeng|=Marquis Yi of Zeng is buried with his bronze bells
+china|Mogao|=The first caves are cut at Mogao
+china|Forbidden City|=The Forbidden City is completed in Beijing
+china|Longmen Grottoes|=The great Buddha of Longmen is completed
+china|Yungang Grottoes|=Colossal Buddhas are carved at Yungang
+china|Zhoukoudian Peking Man|=Research begins at Zhoukoudian, home of Peking Man
+china|Liangzhu|=A walled city rises at Liangzhu
+china|Yinxu|=Yinxu becomes the last Shang capital
+china|Sanxingdui|=Giant bronze figures are made at Sanxingdui
+inca|Pachacamac|=A sun temple at the oracle of Pachacamac
+inca|Chavín de Huántar|=The Lanzón of Chavín
+inca|Nazca Lines|=The great drawings of Nazca
+inca|Llullaillaco|=Children are sacrificed on Llullaillaco
+inca|Huacas de Moche|=The Moche build the Huaca del Sol
+inca|Huaca del Sol|=The Moche build the Huaca del Sol
+inca|Sipán|=The Lord of Sipán is buried
+inca|Machu Picchu|=A royal estate at Machu Picchu
+inca|Caral|=Caral, an early city of the Americas
+inca|Chan Chan|=Chan Chan, capital of the Chimú
+inca|Tiwanaku|=Tiwanaku raises the Akapana
+maya|Tulum|=Painted temples at Tulum
+maya|Aguada Fénix|=The great platform of Aguada Fénix
+maya|Joya de Cerén|=An eruption buries Joya de Cerén
+maya|Bonampak|=The murals of Bonampak
+maya|Jaina|=Clay figures for the dead of Jaina
+maya|Uxmal|=Uxmal at its height
+maya|Chichén Itzá|=Chichén Itzá dominates Yucatán
+aztec|Templo Mayor|=The Templo Mayor is greatly enlarged
+aztec|Pyramid of the Sun|=Teotihuacan receives its street grid
+aztec|Teotihuacan|=Teotihuacan receives its street grid
+aztec|El Tajín|=El Tajín, a city of ballcourts
+india|Lumbini|=Ashoka’s pillar at Lumbini
+india|Bodh Gaya|=Enlightenment of the Buddha
+india|Sarnath|=First sermon at Sarnath
+india|Kushinagar|=Death of the Buddha
+india|Sanchi|=Great Stupa of Sanchi
+india|Anuradhapura|=Buddhism reaches Sri Lanka
+india|Ajanta|=Painted caves of Ajanta
+india|Nalanda|=Monastery of Nalanda
+india|Ellora|=Kailasa temple at Ellora
+india|Khajuraho|=Temples of Khajuraho
+india|Konark|=Sun temple of Konark
+india|Girnar|=Rock edicts of Ashoka
+india|Udayagiri|=Cave shrines of Udayagiri
+india|Somapura|=Great monastery of Somapura
+india|Belur|=Hoysala temple of Belur
+india|Amritsar|=Foundation of Amritsar

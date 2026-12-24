@@ -1,6 +1,6 @@
 import {placeCard} from './placeCard.js'
 import {highlight,nearby,routeCard} from './routeCard.js'
-import {townAt,townCard} from './townCard.js'
+import {spotAt,townAt,townCard} from './townCard.js'
 import {catalogue,dates,findExpedition,journey,loadExpedition,localRoute} from './catalogue.js'
 import {language,onLanguage,translateTemplate,languageButton} from './i18n.js'
 import english from './atlas.en.json'
@@ -14,6 +14,7 @@ import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
 import {plans} from './plans.js'
+import {aqueducts} from './aqueducts.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
 import {trail,writeAlong} from './routeLabels.js'
 import {begin,centreFor,course,graticule,pointAt,screenPoint,tappable,upright} from './vectorMap.js'
@@ -235,13 +236,14 @@ export function createAtlas(){
     // The plans keep their place while a map renews its own controls.
     const own=Object.assign(document.createElement('div'),{className:'mapControls'})
     ground.controls(box,api,charts[selectedChart])
+    waters.controls(box,api,charts[selectedChart])
     layer.controls?.(own,api)
     if(layer.controls)box.append(own)
     box.hidden=!box.childElementCount
   }
   const chartChoice=get('chartChoice')
   // Code and data of a drawn map arrive with its first use.
-  const drawn={},arriving={},ground=plans(()=>draw())
+  const drawn={},arriving={},ground=plans(()=>draw()),waters=aqueducts(()=>draw())
   function prepareMap(id){
     return arriving[id]??=charts[id].load().then(async create=>{
       const map=create(()=>draw(),{maps,prepare:prepareMap,release})
@@ -320,7 +322,7 @@ export function createAtlas(){
   const sphere={type:'Sphere'},grid=graticule()
   const enabled=new Set(Object.keys(journeys))
   // The view of the last frame. Its marks tell which routes are where on the screen.
-  let scene={marks:[],towns:[]}
+  let scene={marks:[],towns:[],spots:[]}
   let earth,data,original,stops=[],lines=[],hits=[],active,globe=false,lon,lat,zoom,scale,frame,middle,turned=0
   let comparison,chronicle,historical=false,chartBefore
   const expand=get('expandAtlas')
@@ -488,7 +490,7 @@ export function createAtlas(){
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
     if(turned)projection.angle(-turned)
-    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,theme:layer?charts[selectedChart]:null,marks:[],towns:[]}
+    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
     // Close to a city its own plan stands for rivers and roads of the wider maps.
     if(historical&&layer)view.city=ground.here(view)
     scene=view
@@ -520,7 +522,7 @@ export function createAtlas(){
     }
     ctx.lineJoin=ctx.lineCap='round'
     if(layer)layer.base(ctx,view)
-    if(historical&&layer)ground.base(ctx,view)
+    if(historical&&layer){waters.base(ctx,view);ground.base(ctx,view)}
     if(layer?.credit&&get('credit').textContent!==layer.credit())get('credit').textContent=layer.credit()
     const key=get('routeKey')
     key.hidden=historical?!comparison:!lines.length
@@ -569,6 +571,7 @@ export function createAtlas(){
       if(chronicle.route()&&!chronicle.route().place)highlight(ctx,view,view.marks,chronicle.route())
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
       if(layer&&(!ground.places(ctx,view,boxes)||layer.ownNames))layer.places(ctx,view,boxes)
+      if(layer)waters.places(ctx,view,boxes)
       chronicle.aboutTown()
       if(comparison)named(boxes)
       return
@@ -1337,7 +1340,7 @@ export function createAtlas(){
     }
   })
   canvas.onpointerleave=()=>{chronicle?.peek();if(!pinned)hideEntry()}
-  const townOf=({offsetX:x,offsetY:y},reach)=>townAt(scene.towns,x,y,reach)||(historical?chronicle.townAt(x,y):null)
+  const townOf=({offsetX:x,offsetY:y},reach)=>townAt(scene.towns,x,y,reach)||spotAt(scene.spots,x,y,reach)||(historical?chronicle.townAt(x,y):null)
   function lift(e){
     const pinched=pinch&&fingers.has(e.pointerId)
     fingers.delete(e.pointerId)

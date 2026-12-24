@@ -103,14 +103,14 @@ r|1|1680|||Boulevard Saint-Martin||road:Boulevard Saint-Martin
 r|1|1680|||Boulevard du Temple||road:Boulevard du Temple
 r|1|1680|||Boulevard Beaumarchais||road:Boulevard Beaumarchais
 r|1|1680|||Boulevard des Filles du Calvaire||road:Boulevard des Filles du Calvaire
-r|1|1680|||Boulevard du Montparnasse||road:Boulevard du Montparnasse
-r|1|1680|||Boulevard des Invalides||road:Boulevard des Invalides
+r|1|1760|||Boulevard du Montparnasse||road:Boulevard du Montparnasse
+r|1|1760|||Boulevard des Invalides||road:Boulevard des Invalides
 r|0|1724|||Avenue des Champs-Élysées||road:Avenue des Champs-Élysées
 r|2|1810|||Rue de la Paix||road:Rue de la Paix
 r|2|1810|||Rue de Castiglione||road:Rue de Castiglione
-r|2|1810|||Rue La Fayette||road:Rue La Fayette
+r|2|1822|||Rue La Fayette||road:Rue La Fayette
 r|2|1810|||Rue Soufflot||road:Rue Soufflot
-r|2|1810|||Rue Rambuteau||road:Rue Rambuteau
+r|2|1838|||Rue Rambuteau||road:Rue Rambuteau
 r|0|1855|||Rue de Rivoli||road:Rue de Rivoli
 r|0|1855|||Boulevard de Sébastopol||road:Boulevard de Sébastopol
 r|1|1859|||Boulevard Saint-Michel||road:Boulevard Saint-Michel
@@ -136,8 +136,8 @@ r|1|1859|||Avenue Bosquet||road:Avenue Bosquet
 r|1|1859|||Boulevard Barbès||road:Boulevard Barbès
 r|1|1878|||Boulevard Saint-Germain||road:Boulevard Saint-Germain
 r|1|1878|||Avenue de l'Opéra||road:Avenue de l'Opéra
-r|1|1878|||Avenue de la République||road:Avenue de la République
-r|1|1878|||Rue Réaumur||road:Rue Réaumur
+r|1|1892|||Avenue de la République||road:Avenue de la République
+r|1|1897|||Rue Réaumur||road:Rue Réaumur
 r|1|1878|||Rue du Louvre||road:Rue du Louvre
 r|1|1878|||Rue Étienne Marcel||road:Rue Étienne Marcel
 r|1|1913|||Boulevard Raspail||road:Boulevard Raspail
@@ -198,7 +198,7 @@ t|1|1641|||Saint-Paul-Saint-Louis||osm:Église Saint-Paul-Saint-Louis
 t|1|1626|||Carmes||osm:Église Saint-Joseph des Carmes
 t|1|1646|||Saint-Sulpice||osm:Église Saint-Sulpice
 t|1|1653|||Saint-Roch||osm:Église Saint-Roch
-t|1|1642|||Saint-Thomas-d’Aquin||osm:Église Saint-Thomas d'Aquin
+t|1|1682|||Saint-Thomas-d’Aquin||osm:Église Saint-Thomas d'Aquin
 t|1|1667|||Val-de-Grâce||osm:Église du Val-de-Grâce
 t|1|1656|||Salpêtrière||osm:Chapelle Saint-Louis de la Salpêtrière
 x|1|1688|||Collège des Quatre-Nations (Institut)||osm:Institut de France
@@ -265,7 +265,7 @@ t|1|1130|1797|~|Abbey of Saint-Victor|Abtei Saint-Victor|rect:2.35620,48.84650,9
 t|2|1218|1792|~|Jacobins (Saint-Jacques)|Jakobiner (Saint-Jacques)|rect:2.34294,48.84716,60,25,115
 x|1|1789|1794|~|Jacobin Club|Jakobinerklub|rect:2.33125,48.86685,45,22,115
 x|1|1789|1803|~|Salle du Manège (National Assembly)|Salle du Manège (Nationalversammlung)|rect:2.32745,48.86500,62,17,115
-f|2|1522|1854|~|Abbaye prison|Gefängnis Abbaye|rect:2.33498,48.85325,25,22,115
+f|2|1631|1854|~|Abbaye prison|Gefängnis Abbaye|rect:2.33498,48.85325,25,22,115
 f|2|1780|1845|~|La Force prison|Gefängnis La Force|rect:2.36193,48.85607,70,40,115
 x|0|1853|1971|~|Les Halles (Baltard)|Markthallen (Baltard)|rect:2.34500,48.86180,280,130,112
 x|0|1878|1935|~|Trocadéro Palace|Palais du Trocadéro|rect:2.28850,48.86240,60,400,315

@@ -238,4 +238,6 @@
 .townFacts{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:8px 0 10px;font-size:13px;line-height:1.4}
 .townFacts dt{color:var(--muted)}
 .townFacts dd{margin:0}
+.siteText{margin:8px 0;font-size:13px;line-height:1.45}
+.siteText p{margin:3px 0 0}
 .townSources{font-size:11px;color:var(--muted)}
