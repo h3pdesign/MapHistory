@@ -1,6 +1,11 @@
 import {battles} from './battles/index.js'
 
-export const links={start:'#start',history:'#history',expeditions:'#forster',battles:'#battles',maps:'#maps',research:'#research',questions:'#questions'}
+export const links={start:'#start',history:'#history',expeditions:'#forster',battles:'#battles',maps:'#maps',research:'#research',questions:'#questions',genealogy:'#genealogy'}
+/** Opens a link of the app, also one that is in the address already. */
+export function openLink(hash){
+  if(location.hash===hash)dispatchEvent(new HashChangeEvent('hashchange'))
+  else location.hash=hash
+}
 // Cities of src/plans.js that a link such as #rome-3d opens in 3D.
 const reliefs=['rome','athens']
 export const cityOf=hash=>reliefs.find(id=>hash.slice(1)===id+'-3d')

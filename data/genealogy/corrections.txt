@@ -1,0 +1,23 @@
+# Corrections to the family links and dates of the Wikidata items, with the reason.
+# father or mother, item, item of the parent or - for not known
+# born or died, item, year with ~ for about or - for not known
+# skip, item, year: an event that names somebody else
+father Q102371 - # Alaric I: no source names a father
+father Q159716 - # Athaulf: no source names a father
+father Q1463732 - # Wallia: no source names a father
+father Q312600 - # Wamba: not a son of his predecessor Tulga
+father Q315276 - # Agilulf: duke of Turin, not a son of Authari, whose widow he married
+mother Q315276 - # Agilulf: Theodelinda was his wife
+father Q312406 - # Cleph: of the Beleos family, not a son of Audoin
+father Q31491 - # Tiberius II: adopted by Justin II
+mother Q41838 - # Michael V Kalaphates: adopted by Zoe
+father Q139139 - # Giric: called son of Dúngal
+father Q348137 - # Leopold I: descent from the dukes of Bavaria is only a theory
+father Q342520 Q333627 # Bermudo II: son of Ordoño III, not Ordoño IV
+father Q1752172 Q343088 # Haakon Magnusson: son of Magnus II, raised by Tore
+father Q41628 Q41600 # John II Komnenos: son of Alexios I
+born Q312398 ~1477 # Thomas Boleyn: a mistake for his grandfather's time
+skip Q295824 1365 # Peter I of Cyprus
+mother Q452284 - # Lucia Migliaccio: Doreta Borgia was only four years older
+father Q41657 - # Romanos III: Marianos Argyros died before his birth, he was an earlier relative
+died Q2156420 - # Bohemond of Apulia: the given year lies before his birth

@@ -17,6 +17,7 @@ const sections=()=>[
     text:t('Battles, politics, nature, inventions, people and culture on a globe with a timeline.','Schlachten, Politik, Natur, Erfindungen, Menschen und Kultur auf einem Globus mit Zeitleiste.'),
     groups:[
       ...areaGroups.map(({name,areas})=>[t(...name),areas.map(({id,name})=>[t(...name),'?area='+id])]),
+      [t('Kings and queens','Könige und Königinnen'),[[t('Rulers and family trees','Herrscher und Stammbäume'),links.genealogy],...[['england','England'],['france','France','Frankreich'],['empire','Holy Roman Empire and Germany','Reich und Deutschland'],['denmark','Denmark','Dänemark'],['spain','Spain','Spanien']].map(([id,en,de=en])=>[t(en,de),links.genealogy+'?throne='+id])]],
       [t('Old maps of Europe','Alte Europakarten'),[['spruner500','c. 500','ca. 500'],['janvier1762','1762'],['europe1812','1812'],['sduk1844','1844'],['rand1912','1912']].map(([chart,en,de=en])=>[t(en,de),'?area=U&chart='+chart])]
     ]},
   {id:'expeditions',name:'Discovering the World',

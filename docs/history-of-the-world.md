@@ -272,3 +272,19 @@ Sites such as Stonehenge or Ertebølle also say what they are. About 215 well-kn
 - [Radiocarbon databank for Chinese archaeology 2023.4](https://doi.org/10.5281/zenodo.17107786), CC BY 4.0, for sites in China, matched by name and place
 - [Instituto Nacional de Antropología e Historia](https://www.inah.gob.mx/zonas-arqueologicas), for about 35 sites in Mexico, linked on their cards
 - encyclopedia.com and the Enciclopedia Italiana, for about 200 towns and sites, linked on their cards
+
+## Rulers and family trees
+
+The family trees show who ruled in Europe from the 4th century to today: 51 thrones, 1,375 reigns and 1,175 rulers, with their parents, husbands, wives and children, about 8,800 people in all. The list names every ruler of a chosen year. A tree joins the rulers of one throne by descent, solid through the father and dashed through the mother, with the people between them. For each person a second tree shows three generations of ancestors, all couples and their children. Every person there leads on to the next family.
+
+The button “Rulers and family trees” in the history panel opens the year and country in view. About 950 events that name a ruler or relative link to that person, and each person lists these events, the places of birth and death, and the maps of the reign.
+
+- The reigns are written by hand in `data/genealogy/thrones.txt`. They count from accession, not coronation. Several realms have a list of their own even when one person ruled them, such as Austria, Bohemia and Hungary. Stadtholders of the House of Orange and the dukes and electors of the larger states are included, bishops, popes and most smaller principalities are not.
+- Names, dates, places, parents, marriages and children come from [Wikidata](https://www.wikidata.org) (CC0). The matched entry, dates and parents of all rulers were read line by line, those of the other people only checked by rules for impossible ages. Corrections stand with their reasons in `data/genealogy/corrections.txt`.
+- Dates before about 1000 are often estimates and appear as “c.”. Where two people cannot be parent and child by their years, the link is left out.
+- Some families stand apart in a tree because no descent is known or it lies too far back. Descent in the earliest times is partly legend or disputed.
+- “Couple, no known marriage” means that Wikidata names only their children. Some of these couples are disputed, such as several children ascribed to Henry VIII.
+- Events are matched by name and year, by a script. A random sample of 70 showed one wrong link, which was corrected.
+- There are no portraits.
+
+`scripts/genealogy.py` writes `public/genealogy` and explains the format in its first lines. `src/familyTree.js` works out the positions of the boxes without any page, `src/genealogy.js` draws them.

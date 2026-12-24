@@ -1599,7 +1599,7 @@ export function createAtlas(){
   return {
     get visible(){return el.open},
     close:()=>el.close(),
-    openExpedition,openRelief,
+    openExpedition,openRelief,openYears:(...args)=>chronicle.openYears(...args),openEvent:key=>chronicle.openEvent(key),
     async open(historyMode=false){
       el.showModal()
       if(!data){

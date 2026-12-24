@@ -8,11 +8,12 @@ import {dayPlayer} from './dayPlayer.js'
 import {voyageOf} from './voyages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
-import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,LayoutGrid,Star,UserRound,Palette,Compass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,X} from 'lucide'
+import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,LayoutGrid,Star,UserRound,Palette,Compass,Crown,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
 import {download} from './export.js'
 import {battleOf} from './battles/index.js'
+import {openLink} from './links.js'
 import {byRank,cluster,mix,spread,firstFrom,pickLabels,ticks,timeScale,zoomStep} from './historyIndex.js'
 import {setScene} from './music.js'
 import './history.css'
@@ -65,6 +66,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     <div class="regionRow"><div class="atlasHeading"></div><div class="lineSwitches"><label><input id="allRoutes" type="checkbox" checked><span></span></label><label><input id="allRoads" type="checkbox" checked><span></span></label><label><input id="allRails" type="checkbox"><span></span></label></div></div>
     <select id="historyArea"></select>
     <div class="relatedThemes" hidden></div>
+    <button id="familyTrees" hidden></button>
     <div class="mapControls" hidden></div>
     <input type="search" id="historySearch">
     <div class="topics" role="group"></div>
@@ -237,6 +239,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     q('allInventions').replaceChildren(createElement(LayoutGrid),t('Browse all inventions','Alle Erfindungen durchblättern'))
     panel.querySelector(':scope>small').textContent=t('Selected events · approximate locations. Drag the timeline to move through the years. The lower strip chooses how many are visible.','Auswahl · ungefähre Orte. Ziehen Sie die Zeitleiste, um durch die Jahre zu gehen. Der untere Streifen bestimmt, wie viele sichtbar sind.')
     q('historyDB').textContent=t('Download SQLite','SQLite laden')
+    q('familyTrees').replaceChildren(createElement(Crown),t('Rulers and family trees','Herrscher und Stammbäume'))
     routeLabel(routeCount)
     for(const [id,label] of Object.entries({historyArea:panel.querySelector('.atlasHeading').textContent,historySearch:search.placeholder,eraPrev:t('Previous event','Vorheriges Ereignis'),eraNext:t('Next event','Nächstes Ereignis'),eventScrub:t('Timeline','Zeitleiste'),eraOverview:t('Visible years: arrow keys move, plus and minus zoom','Sichtbare Jahre: Pfeiltasten verschieben, Plus und Minus zoomen'),hideEvent:t('Close','Schließen'),clearRoutes:t('Remove routes','Routen entfernen')})){
       q(id).setAttribute('aria-label',label)
@@ -461,6 +464,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       a.textContent=(source?source+' · ':'')+new URL(url).hostname.replace(/^www\./,'')+' ↗'
       if(picture)p.before(drawing(picture,row))
       if(picture||ties)connections(section,row,ties)
+      families(section,row)
       if(!route)return
       const links=section.querySelector('.tripLinks'),page=links.querySelector('.openRoute')
       const follow=section.querySelector('.followRoute')
@@ -572,7 +576,31 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     ctx.fillStyle='#116654'
     for(const edge of [Math.max(2,a),Math.min(w-2,b)])ctx.fillRect(edge-2,h/2-7,4,14)
   }
+  // The family trees cover Europe since 350.
+  function rulingYear(){
+    const [lo,hi]=span(),[lon,lat]=region().view
+    return hi<350||lon<-25||lon>45||lat<34?null:Math.round((Math.max(350,lo)+Math.min(hi,new Date().getFullYear()))/2)
+  }
+  // Leads from an event to the family trees of the rulers that it names.
+  let rulers
+  async function families(section,row){
+    rulers??=fetch('./genealogy/links.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('genealogy');return r.json()}).catch(()=>{rulers=null;return {}})
+    const found=(await rulers)[row[0]+' '+row[9]]
+    if(!found||!section.isConnected)return
+    const box=make('div'),list=make('div')
+    box.className='connected'
+    list.className='campaigns'
+    list.append(...found.map(([id,en,de])=>{
+      const b=make('button',t(en,de))
+      b.prepend(createElement(Crown))
+      b.onclick=()=>{stop();openLink('#genealogy?person='+id)}
+      return b
+    }))
+    box.append(make('strong',t('Family trees','Stammbäume')),list)
+    section.querySelector('a[target]').before(box)
+  }
   function heading(){
+    q('familyTrees').hidden=!rulingYear()
     q('eraReset').disabled=!range
     dock.querySelector('strong').textContent=scope.length?[...new Set(span())].map(fmt).join(' – '):'—'
     count.textContent=rows.length+t(' events · ',' Ereignisse · ')+placeCount+t(' places',' Orte')
@@ -969,6 +997,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     play.replaceChildren(createElement(Pause),'Pause')
     step()
   }
+  q('familyTrees').onclick=()=>{stop();openLink('#genealogy?year='+rulingYear()+'&area='+encodeURIComponent(area.value))}
   let gallery
   q('allInventions').onclick=async()=>{
     stop()
@@ -998,7 +1027,24 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     slice()
     return span()
   }
-  return {render,offerDays,playDays:days.open,
+  // The years of a region on the map. `at` is a longitude and latitude or another region to look at.
+  async function openYears(id,lo,hi,at){
+    if(!areas.some(a=>a.id===id))return
+    search.value=topic=''
+    for(const b of topics.children)b.setAttribute('aria-pressed',!b.dataset.topic)
+    major.checked=false
+    area.value=id
+    await enter()
+    setRange(lo,Math.max(lo+1,hi))
+    const other=areas.find(a=>a.id===at),place=at?.split(',').map(Number)
+    if(other)camera(...other.view)
+    else if(place?.length===2&&place.every(Number.isFinite))camera(...place,40)
+  }
+  async function openEvent(key){
+    const row=(await records()).find(r=>r[0]+' '+r[9]===key)
+    if(row)await visit(row,'A')
+  }
+  return {render,openYears,openEvent,offerDays,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,rails:()=>allRails.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     setYears,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}

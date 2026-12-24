@@ -135,6 +135,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Pleiades](https://doi.org/10.5281/zenodo.15540082) | Ancient places | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Atlas Ancien Régime](https://github.com/t-fressin/atlas-ancien-regime) | French borders and provinces of 1789, also in `public/gallia/map.json` and `public/france` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Wikidata](https://www.wikidata.org) | Houses of the [Christian monastic orders](docs/historical-maps.md#christian-monastic-orders) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Wikidata](https://www.wikidata.org) | People and dates of the [rulers and family trees](docs/history-of-the-world.md#rulers-and-family-trees) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Megaliths of OpenStreetMap](https://doi.org/10.5281/zenodo.23685254) | Megalithic sites in Europe | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the file derived from it |
 | [Megalithic tombs of Ireland](https://doi.org/10.5281/zenodo.25284765), National Monuments Service | Megalithic sites in Ireland | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Dataset after the Atlas of Hillforts](https://doi.org/10.5281/zenodo.23649936) | Hillforts in Britain | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
