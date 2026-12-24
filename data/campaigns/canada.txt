@@ -7,6 +7,8 @@ side B | #b3261e | British and Canadians | Briten und Kanadier
 side A | #4a7a94 | Americans | Amerikaner
 side T | #7a5a1e | Fur trade | Pelzhandel
 side S | #2e7d4f | Settlers and seekers of gold | Siedler und Goldsucher
+side N | #8a2f1c | Native nations | Indigene Nationen
+side V | #5b3a7a | Forced removal | Vertreibung
 side C | #6b4fa3 | Canadian Pacific Railway | Canadian Pacific Railway
 
 = champlain | 1609-1616 | -76,45,12 | 1609–16 Champlain inland | 1609–16 Champlain im Landesinneren
@@ -14,6 +16,7 @@ F a 1609 | Champlain with his allies to the lake | Champlain mit Verbündeten zu
 F j 1615-1616 | Champlain to the Wendat | Champlain zu den Wendat | from July 1615 | ab Juli 1615 | Montreal -73.554,45.505; Ottawa River -75.7,45.43; Allumette Island -77.08,45.87; Mattawa -78.7,46.32; Lake Nipissing -79.8,46.25; French River -80.9,45.95; Georgian Bay -80.6,45.3; Wendat country -79.95,44.73
 F a 1615 | Attack on the Haudenosaunee | Angriff auf die Haudenosaunee | September–October 1615 | September–Oktober 1615 | Wendat country -79.95,44.73; Lake Simcoe -79.4,44.55; Trent River -77.8,44.3; Bay of Quinte -77.2,44.1; Lake Ontario -76.4,43.85; Onondaga town -75.8,43.0
 
++ natives/wendat | R=V
 = jolliet | 1673-1674 | -88,42,9 | 1673 Jolliet and Marquette | 1673 Jolliet und Marquette
 F j 1673 | Jolliet and Marquette to the Mississippi | Jolliet und Marquette zum Mississippi | May–July 1673 | Mai–Juli 1673 | St Ignace -84.72,45.868; Green Bay -88.0,44.53; Fox River -88.9,43.9; Portage -89.45,43.54; Prairie du Chien -91.15,43.0; Mouth of the Missouri -90.15,38.8; Mouth of the Ohio -89.15,37.0; Mouth of the Arkansas -91.1,33.85
 F r 1673 | Return by the Illinois River | Rückweg über den Illinois River | July–September 1673 | Juli–September 1673 | Mouth of the Arkansas -91.1,33.85; Mouth of the Illinois -90.45,38.95; Peoria -89.6,40.7; Chicago -87.65,41.88; Green Bay -87.5,44.9
