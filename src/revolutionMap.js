@@ -1,4 +1,5 @@
 import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
+import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 
 // The thirteen colonies and their neighbours around 1775, below the routes of the armies.
@@ -8,11 +9,11 @@ const ink={border:'#5d4034',line:'#6d3b8c',text:'#33211a',colony:'#6b2f20',peopl
 // Screen pixels per degree from which each class of town appears.
 const steps=[9,24,48,95]
 export function revolutionMap(draw){
-  const at=[0,0,0]
+  const at=[0,0,0],campaigns=campaignMap(draw,'revolution')
   let map,detail,loading,wanted=false
   const shapes=(data,unit)=>data.shapes.map(([colony,west,rings])=>({colony,west,rings:rings.map(r=>shape(r,unit))}))
   function load(){
-    return loading??=read('revolution/map').then(data=>{
+    return loading??=Promise.all([read('revolution/map'),campaigns.load()]).then(([data])=>{
       map={
         shapes:shapes(data,1000),line:shape(data.line,1000),
         colonies:data.colonies.map(([en,de,lon,lat,tint])=>({name:[en,de],tint,points:[lon,lat],reach:0})),
@@ -52,10 +53,12 @@ export function revolutionMap(draw){
       ctx.globalAlpha=solid*.9;ctx.strokeStyle=ink.line;ctx.lineWidth=1.6;ctx.setLineDash([8,4]);ctx.stroke()
     }
     ctx.restore()
+    campaigns.base(ctx,view)
   }
   function places(ctx,view,boxes=[]){
     if(!map)return
-    const {size,place}=begin(ctx,view),{globe,w,h}=view,taken=[...boxes],german=Number(language==='de')
+    const {size,place}=begin(ctx,view),{globe,w,h}=view,taken=boxes,german=Number(language==='de')
+    campaigns.places(ctx,view,taken)
     const spot=(p,edge)=>{
       place(vectors(p,globe),0,at)
       return at[2]>.05&&at[0]>edge&&at[0]<w-edge&&at[1]>edge&&at[1]<h-edge
@@ -112,5 +115,5 @@ export function revolutionMap(draw){
     towns(1,3)
     ctx.restore()
   }
-  return {load,base,places}
+  return {load,base,places,controls:campaigns.controls}
 }
