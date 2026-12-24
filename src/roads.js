@@ -2,9 +2,9 @@ import {begin,course,free,read,shape,strength,tappable,vectors,write} from './ve
 import {trail,writeAlong} from './routeLabels.js'
 import {language} from './i18n.js'
 
-// The roads of Europe and the Roman world, one network for all historical maps. Each map shows the roads of its
+// The roads of Europe and the Roman world, and those of East Asia in a file of their own, one network for all historical maps. Each map shows the roads of its
 // last 200 visible years, unless view.noRoads is set. The colour tells the period, the style of the line how well the course is known.
-// scripts/roads.py builds the files in public/roads and describes them.
+// scripts/roads.py builds the files in public/roads and describes them, scripts/roads_east.py builds east.json.
 const REACH=200,LONG=1500
 // Screen pixels per degree from which roads of each rank, the exact courses, and the registered remains show.
 const steps=[0,14,45,130],close=55,closest=400
@@ -82,6 +82,7 @@ export function remain({kinds},[kind,state,first,last,words,id]){
 
 export function roads(draw){
   let map,key='',chosen=[]
+  const maps={}
   const remains=[],asked=new Set(),cells=new Map(),at=[0,0,0]
   function fetch(file,use){
     if(asked.has(file))return
@@ -93,7 +94,7 @@ export function roads(draw){
       names:[en,de],dates:first===last?since(first):[0,1].map(i=>first<0?since(first)[i]:`${first}–${last}`),colour:ink[period],theme:{credit:who,source:link},
       text:[0,1].map(i=>[...words.map(w=>w[i]),stops?.join(' – '),extra?.[i]].filter(Boolean).join(' · '))
     })
-    map={
+    const map={
       sources:data.sources,lines:unpack(data,1000),
       cells:data.cells.map(([x,y])=>({file:x+'_'+y,box:course([[x,y],[x+10,y+10]])})),
       named:data.named.map(row=>{
@@ -112,17 +113,20 @@ export function roads(draw){
       road.own.push(item);road.first=Math.min(road.first,item.first)
     }
     map.roman=[...known.values()]
+    return map
   }
   const pick=item=>item.about??=Object.assign(describe(item,map.sources),{item})
   // The roads for the view, once they have arrived.
   function gather(view){
     const years=!view.noRoads&&window(view.years,view.theme),size=view.projection.scale()*Math.PI/180
-    if(!years||years[0]>1950||view.lon<-60||view.lon>95||view.lat<-10)return null
-    fetch('map',start)
+    if(!years||years[0]>1950||view.lon<-60||view.lon>95&&view.lon<115||view.lon>155||view.lat<-10)return null
+    const file=view.lon>95?'east':'map'
+    fetch(file,data=>{maps[file]=start(data)})
+    map=maps[file]
     if(!map)return null
     const {seen}=begin(null,view),near=size>=close?map.cells.filter(c=>seen(c.box)):[]
-    for(const {file} of near)fetch(file,data=>cells.set(file,unpack(data,10000)))
-    const fine=near.length>0&&near.every(c=>cells.has(c.file)),next=years+'|'+(fine?near.map(c=>c.file):'')
+    for(const cell of near)fetch(cell.file,data=>cells.set(cell.file,unpack(data,10000)))
+    const fine=near.length>0&&near.every(c=>cells.has(c.file)),next=file+years+'|'+(fine?near.map(c=>c.file):'')
     if(next!==key){
       key=next
       chosen=(fine?near.flatMap(c=>cells.get(c.file)):map.lines).filter(r=>overlap(r.first,r.last,years))

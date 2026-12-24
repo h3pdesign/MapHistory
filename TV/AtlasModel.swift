@@ -18,8 +18,8 @@ final class AtlasModel {
     @ObservationIgnored private var automatic=false
     func choose(chart id:String) {automatic=false;chart = .named(id)}
     private func regionChart() {
-        // Inventions and naval battles stand on the plain relief, where the routes of centuries would hide them.
-        if area=="9" || area=="n" {
+        // Inventions, naval battles and shipwrecks stand on the plain relief, where the routes of centuries would hide them.
+        if ["9","n","z"].contains(area) {
             if automatic {automatic=false;chart = .relief}
         }else if chart.id.isEmpty || automatic {chart = .named(AtlasData.area(area)?.map ?? "period");automatic=true}
     }
@@ -368,8 +368,7 @@ final class AtlasModel {
                     elapsed=0
                     if follow {
                         let p=t.track.sample(t.time).location
-                        // Let the opening flight finish before locking on to the traveller.
-                        if t.time>0.15 {camera.jump(lon:p.x,lat:p.y)}
+                        camera.follow(lon:p.x,lat:p.y)
                     }
                 }else {
                     elapsed+=dt
