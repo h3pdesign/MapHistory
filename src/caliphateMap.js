@@ -1,4 +1,4 @@
-import {begin,free,tappable,read,shape,strength,vector,vectors,write} from './vectorMap.js'
+import {begin,free,tappable,read,shape,strength,vector,vectors,write,veil} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {SEA,rounded} from './curve.js'
 import {language} from './i18n.js'
@@ -61,7 +61,7 @@ export function caliphateMap(draw){
   }
   function base(ctx,view){
     if(!map)return
-    const {size,seen,line,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),{now,index,routes}=state(view.years)
+    const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),{now,index,routes}=state(view.years)
     if(size>40)refine()
     const fine=size>40&&detail,near=Math.max(0,Math.log2(size/8))
     ctx.save()
@@ -73,7 +73,7 @@ export function caliphateMap(draw){
       shown.forEach(ring)
       ctx.globalAlpha=alpha*.3;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*opacity;ctx.fillStyle=colour;ctx.fill('evenodd')
-      ctx.globalAlpha=solid*edge;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
+      ctx.globalAlpha=solid*edge*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
     }
     // Around the conquests stand the neighbours of 740.
     const shown=now||map.periods[2],i=now?index:2

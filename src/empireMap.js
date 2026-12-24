@@ -1,17 +1,16 @@
 import {begin,course,free,read,shape,strength,vectors,write} from './vectorMap.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
-import {siteMap} from './siteMap.js'
 import {language} from './i18n.js'
 
-// Byzantium and the Ottoman Empire: borders that follow the visible years, towns, a plan of
-// Constantinople and the campaigns. scripts/empires.py builds the data. Another empire gives its own
+// Byzantium and the Ottoman Empire: borders that follow the visible years, towns and the campaigns.
+// scripts/empires.py builds the data. Another empire gives its own
 // look: tints, names (colours of the names) and keys for its classes of realms, and main for the class
 // whose colour the provinces take. most is that of campaignMap. under(ctx,view) can draw roads below the
 // campaigns. With fine, each period has a file of its own with exact borders. See src/maps/russia.js.
 const plain=['#d9c79c','#cdbd9d','#c9c3a2']
 // 1 Byzantium, 2 its successors, 3 crusader states, 4 Ottomans, 5 lands that paid them tribute.
-const byzantine={city:'constantinople',tints:{1:'#a3527a',2:'#c08bab',3:'#6f8fb5',4:'#4f8a5b',5:'#9dbd8c'},
+const byzantine={city:true,tints:{1:'#a3527a',2:'#c08bab',3:'#6f8fb5',4:'#4f8a5b',5:'#9dbd8c'},
   names:{1:'#6e2349',2:'#7d3f62',3:'#2f4f78',4:'#1f5230',5:'#3d6433'},
   keys:{1:['Byzantium','Byzanz'],2:['Successor states','Nachfolgestaaten'],3:['Crusader states','Kreuzfahrerstaaten'],4:['Ottomans','Osmanen'],5:['Tributaries','Tributpflichtige']}}
 const ink={border:'#5d4034',text:'#33211a',other:'#7a5c46',halo:'#fbf5e4',capital:'#8c2f1c'}
@@ -28,10 +27,10 @@ export function periodAt(periods,usual,years){
 const dated=(year,german)=>year<0?-year+(german?' v. Chr.':' BCE'):String(year)
 export function empireMap(draw,folder,usual,look=byzantine){
   const {tints,names,keys,main=folder==='ottoman'?4:1}=look
-  const at=[0,0,0],campaigns=campaignMap(draw,folder,look.most),city=look.city&&siteMap(draw,look.city)
+  const at=[0,0,0],campaigns=campaignMap(draw,folder,look.most),{city}=look
   let map,detail,loading,wanted=false
   function load(){
-    return loading??=Promise.all([read(folder+'/map'),campaigns.load(),city?.load()]).then(([data])=>{
+    return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
       map={
         land:data.land.map(r=>shape(r,1000)),
         periods:data.periods.map(p=>({...p,
@@ -68,7 +67,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
   // Among other maps a country shows its own lands only, when look.own is set.
   const hidden=(kind,view)=>look.own&&view.together&&!kind
   const closeUp=(view,size)=>city&&size>900&&view.lon>28.5&&view.lon<29.5&&view.lat>40.7&&view.lat<41.4
-  // Over the plan the routes of a thousand years would cover the city, so they wait for a shorter time.
+  // Close to Constantinople src/plans.js draws the city. Over the plan the routes of a thousand years would cover the city, so they wait for a shorter time.
   const routes=(view,size)=>!closeUp(view,size)||view.years&&view.years[1]-view.years[0]<=60
   function base(screen,view){
     if(!map)return
@@ -98,14 +97,13 @@ export function empireMap(draw,folder,usual,look=byzantine){
     ctx.restore()
     look.under?.(ctx,view)
     finish()
-    if(closeUp(view,size))city.base(screen,view)
     if(routes(view,size))campaigns.base(screen,view)
   }
   function places(ctx,view,boxes=[]){
     if(!map)return
     const {size,place}=begin(ctx,view),{globe,w,h}=view,german=Number(language==='de'),period=periodAt(map.periods,usual,view.years)
     if(routes(view,size))campaigns.places(ctx,view,boxes)
-    if(closeUp(view,size)){city.places(ctx,view,boxes);return}
+    if(closeUp(view,size))return
     const spot=(p,edge)=>{
       place(vectors(p,globe),0,at)
       return at[2]>.05&&at[0]>edge&&at[0]<w-edge&&at[1]>edge&&at[1]<h-edge
@@ -191,7 +189,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
   // One button for each date of the borders, then the campaigns.
   function controls(host,api){
     const german=Number(language==='de'),make=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text})
-    const heading=make('div',german?'Grenzen um':'Borders around'),list=make('div'),key=make('div'),plan=make('button',german?'Plan von Konstantinopel':'Plan of Constantinople')
+    const heading=make('div',german?'Grenzen um':'Borders around'),list=make('div'),key=make('div')
     heading.className='atlasHeading';list.className='campaigns';key.className='campaignKey'
     list.append(...map.periods.map(p=>{
       const b=make('button',dated(p.year,german))
@@ -199,12 +197,11 @@ export function empireMap(draw,folder,usual,look=byzantine){
       b.onclick=()=>{api.setYears(p.first,p.last);api.home();draw()}
       return b
     }))
-    plan.onclick=()=>api.camera(28.955,41.013,2600)
-    if(city)list.append(plan)
     const kinds=new Set(map.periods.flatMap(p=>p.realms.map(r=>r.kind)))
     key.append(...Object.entries(keys).filter(([k])=>kinds.has(Number(k))).map(([k,label])=>{const s=make('span',label[german]);s.style.setProperty('--tone',tints[k]);return s}))
     host.append(heading,list,key)
     campaigns.controls(host,api)
   }
-  return {load,base,places,controls}
+  // ownNames: over the plan of a city, places leaves out the names itself and keeps those of a campaign.
+  return {load,base,places,controls,ownNames:Boolean(city)}
 }
