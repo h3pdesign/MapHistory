@@ -1,6 +1,5 @@
 Pasargadae 53.179 30.194 Pasargadae~Pasargadai
 Bisitun 47.435 34.39 Bisitun~Bisutun
-Naqsh 52.874 29.988 Naqsh-e Rustam~Naqsch-e Rostam
 Massagetae 63.2 40.5 East of the Caspian (approximate)~Östlich des Kaspischen Meeres (ungefähr)
 SuezCanal 32.55 30.1 Canal of Darius · Suez~Kanal des Dareios · Sues
 IndusSatrapy 68.6 27.3 Lower Indus~Unterer Indus
@@ -8,26 +7,18 @@ PushkalavatiP 71.735 34.168 Pushkalavati · Charsadda
 GordionP 31.995 39.655 Gordion
 DamascusP 36.306 33.511 Damascus~Damaskus
 OpisP 44.5 33.2 Opis
-Sangala 74.4 31.6 Sangala (approximate)~Sangala (ungefähr)
 Hyphasis 75.6 31.6 Hyphasis · Beas (approximate)~Hyphasis · Beas (ungefähr)
 Multan 71.47 30.2 Multan
 Gedrosia 62.6 26.4 Gedrosia · Makran~Gedrosien · Makran
-Harmozia 56.95 27.1 Harmozia · Hormuz~Harmozeia · Hormus
 TaxilaP 72.82 33.745 Taxila
 BactraP 66.897 36.759 Bactra · Balkh~Baktra · Balch
 Eschate 69.62 40.28 Alexandria Eschate · Khujand~Alexandria Eschate · Chudschand
 HeratP 62.19 34.35 Alexandria in Aria · Herat~Alexandria in Areia · Herat
 KandaharP 65.66 31.6 Alexandria in Arachosia · Kandahar~Alexandria in Arachosien · Kandahar
 HinduKush 69.8 35.65 Khawak Pass · Hindu Kush~Khawak-Pass · Hindukusch
-SogdianRock 67.2 38.6 Sogdian Rock (approximate)~Sogdischer Fels (ungefähr)
-AiKhanoum 69.408 37.165 Ai Khanoum
-NisaP 58.198 37.965 Nisa
 AsaakP 58.4 37.1 Northern Parthia (approximate)~Nordparthien (ungefähr)
 ApameaOrontes 36.4 35.42 Apamea on the Orontes~Apameia am Orontes
-Pataliputra 85.14 25.61 Pataliputra · Patna
 SagalaP 74.53 32.49 Sagala · Sialkot
-SidonP 35.371 33.563 Sidon
 CtesiphonP 44.581 33.094 Ctesiphon~Ktesiphon
 Drangiana 62.11 32.37 Phrada · Drangiana~Phrada · Drangiane
-CiliciaGates 34.78 37.28 Cilician Gates~Kilikische Pforte
 Zeugma2 36.87 36.6 Gindarus · Syria (approximate)~Gindaros · Syrien (ungefähr)
