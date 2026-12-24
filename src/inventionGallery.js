@@ -14,6 +14,7 @@ function withPictures(rows,inventions,normalize){
 export function inventionGallery(host,{records,t,make,title,date,place,normalize,note,show}){
   const el=make('dialog')
   el.className='inventionGallery'
+  el.tabIndex=-1
   el.innerHTML=`<header><button data-all></button><h2></h2><span role="status"></span><button data-close></button></header>
     <div class="galleryTools"><input type="search"><select></select><div class="campaigns" role="group"></div></div>
     <div class="galleryWall"></div>
@@ -29,8 +30,8 @@ export function inventionGallery(host,{records,t,make,title,date,place,normalize
   }
   function labels(){
     q('h2').textContent=t('All inventions','Alle Erfindungen')
-    search.placeholder=t('Invention, person or place','Erfindung, Person oder Ort')
-    search.setAttribute('aria-label',search.placeholder)
+    search.placeholder=t('Search','Suchen')
+    search.setAttribute('aria-label',t('Invention, person or place','Erfindung, Person oder Ort'))
     const chosen=subject.value
     subject.setAttribute('aria-label',t('Subject','Gebiet'))
     subject.replaceChildren(new Option(t('All subjects','Alle Gebiete'),''),...subjects.map(([id,...names])=>new Option(t(...names)+' · '+items.filter(i=>i.subject===id).length,id)))
@@ -95,11 +96,18 @@ export function inventionGallery(host,{records,t,make,title,date,place,normalize
   const step=by=>open(found[found.indexOf(current)+by])
   for(const b of el.querySelectorAll('[data-by]'))b.onclick=()=>step(+b.dataset.by)
   el.onkeydown=e=>{
+    // Escape leads back to the wall first. Left to the browser, it can close the map behind as well.
+    if(e.key==='Escape'){
+      e.preventDefault()
+      if(current)overview()
+      else el.close()
+      return
+    }
     if(!current||!['ArrowLeft','ArrowRight'].includes(e.key))return
     e.preventDefault()
     step(e.key==='ArrowLeft'?-1:1)
   }
-  // Escape leads back to the wall first.
+  // So does the back button of a phone.
   el.addEventListener('cancel',e=>{
     if(!current)return
     e.preventDefault()
@@ -115,6 +123,8 @@ export function inventionGallery(host,{records,t,make,title,date,place,normalize
       }
       if(language!==now){language=now;labels()}
       if(!el.open)el.showModal()
+      // The keys belong to the gallery now. A focus on the search would open the keyboard of a phone.
+      el.focus()
       // Coming back from the map, the wall stands where it was.
       overview()
     }

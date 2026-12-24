@@ -4,7 +4,7 @@
 .inventionGallery header h2{margin:0;font:normal 24px/1.18 var(--serif);letter-spacing:-.4px}
 .inventionGallery header span{flex:1;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 #atlas .inventionGallery [data-all]{padding:0 11px;background:var(--tint);color:var(--accent)}
-.galleryTools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:0 18px 12px;border-bottom:1px solid var(--line)}
+.galleryTools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:4px 18px 12px;border-bottom:1px solid var(--line)}
 .galleryTools select{flex:0 1 230px;min-width:0;height:36px;padding:0 8px;border:1px solid var(--edge);border-radius:8px;background:#fff}
 .galleryTools input{flex:1 1 220px;max-width:320px;height:36px;padding:0 10px;border:1px solid var(--edge);border-radius:8px;background:#fff}
 .galleryWall{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));grid-auto-rows:max-content;align-content:start;gap:12px;padding:16px 18px}
@@ -14,7 +14,7 @@
 .galleryWall img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;background:#fff;border-radius:6px;margin-bottom:4px}
 .galleryWall strong{font-weight:620;overflow-wrap:anywhere}
 .galleryWall small{font-size:11px;font-weight:450;color:var(--muted)}
-#atlas .galleryOne:focus{outline:none}
+#atlas :is(.inventionGallery,.galleryOne):focus{outline:none}
 #atlas .galleryOne{flex:1;margin:0;padding:8px 18px 20px}
 #atlas .galleryOne section{max-width:640px;margin:0 auto}
 #atlas .galleryOne .inventionDrawing img{height:min(340px,38dvh)}
@@ -24,7 +24,7 @@
 @media(max-width:650px){
   #atlas .inventionGallery[open]{width:100vw;height:100dvh;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
   .galleryWall{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px}
-  .galleryTools{padding:0 12px 10px}
+  .galleryTools{padding:4px 12px 10px}
   .galleryTools :is(input,select){flex:1 1 0;min-width:0;font-size:16px}
   .galleryTools .campaigns{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}
   #atlas .galleryTools .campaigns button{flex:none;min-height:34px}
