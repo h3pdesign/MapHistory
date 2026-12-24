@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {Mesh,areas,frame,house,houses,inside,models} from './cityModel.js'
 import {rome3d} from './rome3d.js'
+import {athens3d} from './athens3d.js'
 const open=file=>readFile(new URL('../public/'+file,import.meta.url))
 const plan=JSON.parse(await open('plans/rome.json'))
 const metre=111195,wide=metre*Math.cos(41.892*Math.PI/180)
@@ -48,4 +49,33 @@ test('houses keep to free ground and stand the same each time',()=>{
   assert.deepEqual(list,build())
   assert.ok(list.every(h=>h.x<100||h.x>150))
   const mesh=new Mesh();house(mesh,list[0],()=>10);assert.ok(mesh.size>=10)
+})
+test('every model of Athens names a monument of the plan and becomes a sound body',async()=>{
+  const items=new Map(JSON.parse(await open('plans/athens.json')).items.map(i=>[i[5],i])),{south,north,west,east}=athens3d.ground,wide=metre*Math.cos((south+north)/360*Math.PI)
+  const place=(lon,lat)=>[(lon-(west+east)/2)*wide,((south+north)/2-lat)*metre]
+  const rings=numbers=>{let x=0,y=0;const out=[];for(let i=0;i<numbers.length;i+=2){x+=numbers[i];y+=numbers[i+1];out.push(place(x/1e6,y/1e6))}return out.slice(0,-1)}
+  for(const [name,[kind,height,,more={}]] of Object.entries(athens3d.models)){
+    const item=items.get(name),draw={...models,...athens3d.shapes}[kind]
+    assert.ok(item,name+' is not in the plan');assert.ok(draw,name+' '+kind)
+    if(kind==='none')continue
+    for(const year of [-600,600]){
+      const parts=areas(item[10].map(rings)),mesh=new Mesh()
+      mesh.posts=new Mesh()
+      draw(mesh,parts,height,20,{ground:()=>20,year,spot:place(item[7],item[8]),...more,centre:more.at&&place(...more.at)})
+      assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<16000,name+' '+(mesh.size+mesh.posts.size))
+      let top=-Infinity
+      for(const {at,count} of [mesh,mesh.posts])for(let i=0;i<count*3;i+=3){assert.ok(Number.isFinite(at[i]+at[i+1]+at[i+2]),name);top=Math.max(top,at[i+1])}
+      if(kind!=='rampart'&&!(more.until>year))assert.ok(Math.abs(top-20-height)<Math.max(3,height*.2),`${name} is ${top-20} m high`)
+    }
+  }
+  for(const [name,lon,lat] of athens3d.sights)assert.ok(lon>west&&lon<east&&lat>south&&lat<north,name[0])
+})
+test('the ground of Athens has its hills, its rock and the sea',async()=>{
+  const {file,nx,ny,west,south,east,north,far:{cells,reach}}=athens3d.ground,data=await open(file),n=cells+2*reach+1
+  assert.equal(data.length,2*(nx*ny+n*n))
+  const at=(lon,lat)=>data.readInt16LE(2*(Math.round((north-lat)/(north-south)*(ny-1))*nx+Math.round((lon-west)/(east-west)*(nx-1))))/10
+  const far=(lon,lat)=>data.readInt16LE(2*(nx*ny+Math.round(reach+(north-lat)/(north-south)*cells)*n+Math.round(reach+(lon-west)/(east-west)*cells)))/10
+  assert.ok(Math.abs(at(23.7266,37.9715)-155)<2,'Acropolis')
+  assert.ok(at(23.7266,37.9715)-at(23.7230,37.9752)>90,'Acropolis above the Agora')
+  assert.ok(far(23.60,37.88)<=0,'the sea');assert.ok(far(23.815,37.945)>800,'Hymettos')
 })

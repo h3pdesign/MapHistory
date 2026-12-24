@@ -1,15 +1,19 @@
-"""Build the ground of the 3D view of ancient Rome: python3 scripts/city3d.py
+"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens
 
-Writes public/plans/rome.dem: heights in decimetres as little-endian 16-bit numbers, row by row from the north-west,
-on the grid of `ground` in src/rome3d.js. Needs numpy, scipy, rasterio and Shapely.
+Writes public/plans/<city>.dem: heights in decimetres as little-endian 16-bit numbers, row by row from the north-west,
+on the grid of `ground` in src/rome3d.js and src/athens3d.js. Needs numpy, scipy, rasterio and Shapely.
 
 Copernicus GLO-30 (read from https://copernicus-dem-30m.s3.amazonaws.com) measures the surface of today with its houses.
 The lowest heights nearby, spread out again, give the ground between the houses. It still lies too high where modern Rome is
 dense, and today's streets run metres above the ancient ones. KNOWN pulls the ground to the height given for each place. Only
 the Forum Boarium has a published ancient height; the others are estimates, so the view calls its ground a reconstruction.
+
+In the file of Athens the hills and the sea around it follow, on a coarse grid that continues the fine one.
+Its hills have the heights given in Pauly-Wissowa. The top of the Acropolis is set from the outline of its walls.
 """
 import json
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -43,7 +47,7 @@ KNOWN = [
 ]
 
 
-def main():
+def rome():
     with rasterio.open(SOURCE) as data:
         window = from_bounds(WEST - .01, SOUTH - .01, EAST + .01, NORTH + .01, data.transform)
         surface, place = data.read(1, window=window), data.window_transform(window)
@@ -84,4 +88,89 @@ def main():
     print(out.stat().st_size, 'bytes', heights.min(), heights.max())
 
 
-main()
+# Athens. The far grid has the same cells over the fine one, which it leaves out, and REACH more on each side.
+A_WEST, A_SOUTH, A_EAST, A_NORTH = 23.698, 37.955, 23.752, 37.997
+A_NX, A_NY = 394, 390
+CELLS, REACH = 24, 100
+TILE = 'https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N{0}_00_E{1:03}_00_DEM/Copernicus_DSM_COG_10_N{0}_00_E{1:03}_00_DEM.tif'
+A_KNOWN = [
+    # Summits, Pauly-Wissowa, Athenai 1a: https://de.wikisource.org/wiki/RE:Athenai_1a
+    (23.7234, 37.9723, 115, 45), (23.7192, 37.9717, 107, 60), (23.7213, 37.9674, 147, 60), (23.7184, 37.9731, 104, 60),
+    (23.7432, 37.9819, 278, 70), (23.7214, 37.9756, 68, 60),
+    # Estimates: Agora, Kerameikos, Roman Agora, Olympieion
+    (23.7230, 37.9752, 56, 110), (23.7189, 37.9785, 47, 120), (23.7264, 37.9745, 68, 90), (23.7331, 37.9694, 77, 120),
+]
+# Longitude, latitude and height of places on the Acropolis. Only the highest, 156 m, is published there; the rest are estimates.
+PLATEAU = [(23.7267, 37.9715, 155), (23.7280, 37.9717, 154), (23.7265, 37.9721, 152), (23.7257, 37.9718, 149), (23.7251, 37.9717, 145), (23.7249, 37.9715, 146), (23.7246, 37.9717, 134), (23.7254, 37.9713, 151)]
+
+
+def athens():
+    dx, dy = (A_EAST - A_WEST) / CELLS, (A_NORTH - A_SOUTH) / CELLS
+    west, east, south, north = A_WEST - REACH * dx, A_EAST + REACH * dx, A_SOUTH - REACH * dy, A_NORTH + REACH * dy
+    per = 3600
+    lon0, lat1 = math.floor(west), math.floor(north) + 1
+    rows = []
+    for lat in range(lat1 - 1, math.floor(south) - 1, -1):
+        row = []
+        for lon in range(lon0, math.floor(east) + 1):
+            with rasterio.open('/vsicurl/' + TILE.format(lat, lon)) as data:
+                row.append(data.read(1))
+        rows.append(np.hstack(row))
+    surface = np.vstack(rows)
+    left, top = lon0 - .5 / per, lat1 + .5 / per
+    i0, j0 = int((west - left) * per) - 6, int((top - north) * per) - 6
+    i1, j1 = int((east - left) * per) + 6, int((top - south) * per) + 6
+    surface = surface[j0:j1, i0:i1]
+    left, top = left + i0 / per, top - j0 / per
+    disc = np.hypot(*np.mgrid[-2:3, -2:3]) <= 2.5
+    low = ndimage.percentile_filter(surface, 12, footprint=disc)
+    ground = ndimage.gaussian_filter((low + np.minimum(ndimage.grey_dilation(low, footprint=disc), surface)) / 2, 1)
+
+    def sample(grid, nx, ny, box):
+        lon, lat = np.meshgrid(np.linspace(box[0], box[2], nx), np.linspace(box[3], box[1], ny))
+        return lon, lat, ndimage.map_coordinates(grid, [(top - lat) * per - .5, (lon - left) * per - .5], order=1)
+
+    n = CELLS + 2 * REACH + 1
+    far = sample(ndimage.gaussian_filter(ground, 1.5), n, n, (west, south, east, north))[2]
+    far = np.where(far < .8, -1, far)
+
+    lon, lat, heights = sample(ground, A_NX, A_NY, (A_WEST, A_SOUTH, A_EAST, A_NORTH))
+    metre = 111195
+    wide = metre * math.cos(math.radians((A_SOUTH + A_NORTH) / 2))
+    total, weight, start = np.zeros_like(heights), np.full_like(heights, .15), heights.copy()
+    for x, y, height, reach in A_KNOWN:
+        away = np.hypot((lon - x) * wide, (lat - y) * metre)
+        now = start[np.unravel_index(away.argmin(), away.shape)]
+        near = np.exp(-(away / reach) ** 2)
+        total += near * (height - now)
+        weight += near
+    heights = start + total / weight
+
+    # The rock falls steeply from its walls. Today's surface blurs that edge.
+    items = json.loads((root / 'public/plans/athens.json').read_text())['items']
+    rings = [np.cumsum(np.reshape(r, (-1, 2)), axis=0) / 1e6 * [wide, metre] for r in next(i for i in items if i[5] == 'Acropolis')[10]]
+    walls = shapely.union_all([shapely.make_valid(shapely.Polygon(r)) for r in rings])
+    rock = shapely.Polygon(shapely.union_all(walls.buffer(16)).exterior).buffer(-16)
+    points = shapely.points(lon * wide, lat * metre)
+    # The ground ends some metres before the walls, or its slope would cover them. The view fills the gap.
+    top = shapely.contains(rock.buffer(-9), points)
+    away = shapely.distance(rock, points)
+    sums, parts = np.zeros_like(heights), np.zeros_like(heights)
+    for x, y, height in PLATEAU:
+        w = 1 / (((lon - x) * wide) ** 2 + ((lat - y) * metre) ** 2 + 150) ** 1.5
+        sums += w * height
+        parts += w
+    plateau = sums / parts
+    foot = np.minimum(heights, plateau - 14 - np.minimum(away, 45) * .55)
+    # In the west the way up leads to the gate.
+    gentle = np.clip((23.72475 - lon) * wide / 25, 0, 1)
+    foot = np.where(away < 90, foot * (1 - gentle) + np.minimum(heights, 132 - away * .3) * gentle, heights)
+    heights = np.where(top, plateau, np.minimum(heights, np.where(away < 90, foot, heights)))
+    (root / 'public/plans/athens.dem').write_bytes(b''.join(np.round(h * 10).astype('<i2').tobytes() for h in (heights, far)))
+    print('rock', round(rock.area), 'm2, heights', heights.min(), heights.max(), 'far', far.max())
+    for name, x, y in [('Parthenon', 23.7266, 37.9715), ('Propylaia', 23.72515, 37.97175), ('Theatre', 23.7277, 37.9703), ('Asklepieion', 23.7268, 37.9708), ('Areopagus', 23.7234, 37.9723), ('Muses', 23.7213, 37.9674), ('Lykabettos', 23.7432, 37.9819), ('Agora', 23.7230, 37.9752), ('Hephaisteion', 23.7214, 37.9756), ('Dipylon', 23.7189, 37.9785), ('Olympieion', 23.7331, 37.9694), ('Stadium', 23.7408, 37.9683), ('Ilissos', 23.7365, 37.9681)]:
+        print(name, round(float(heights[round((A_NORTH - y) / (A_NORTH - A_SOUTH) * (A_NY - 1)), round((x - A_WEST) / (A_EAST - A_WEST) * (A_NX - 1))]), 1))
+
+
+for city in sys.argv[1:]:
+    {'rome': rome, 'athens': athens}[city]()
