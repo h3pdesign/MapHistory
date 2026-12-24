@@ -996,7 +996,7 @@ viking-seville|844|844|sea|Viking fleet · Abd al-Rahman II|From the Garonne to 
 viking-seine|845|845|river|Reginherus, called Ragnar|Up the Seine to Paris|Die Seine hinauf nach Paris|https://www.worldhistory.org/Viking_Raids_on_Paris/
 0.05 49.44 Seine estuary~Seinemündung|845|About 120 ships enter the river. Their leader Reginherus was later linked with the legend of Ragnar Lodbrok.|Rund 120 Schiffe laufen in den Fluss ein. Ihr Anführer Reginherus wurde später mit der Sage von Ragnar Lodbrok verbunden.
 1.088 49.443 Rouen||The town had been burned by another fleet four years earlier.|Vier Jahre zuvor hatte eine andere Flotte die Stadt niedergebrannt.
-2.35 48.853 Paris|845|The Vikings plunder the city and the abbey of Saint-Germain-des-Prés. Charles the Bald pays 7,000 pounds of silver.|Die Wikinger plündern die Stadt und die Abtei Saint-Germain-des-Prés. Karl der Kahle zahlt 7000 Pfund Silber.
+2.35 48.853 Paris|845|The Vikings plunder the city and the abbey of Saint-Germain-des-Prés. Charles the Bald pays 7,000 pounds of gold and silver.|Die Wikinger plündern die Stadt und die Abtei Saint-Germain-des-Prés. Karl der Kahle zahlt 7000 Pfund Gold und Silber.
 
 viking-med|859|859–861|sea|Björn Ironside · Hastein|Into the Mediterranean|Ins Mittelmeer|https://www.nationalgeographic.com/history/history-magazine/article/after-pillaging-france-and-spain-viking-raiders-set-their-sights-on-rome
 -2.1 47.27 Loire estuary?~Loiremündung?|859|The fleet leaves western France. Its starting point and command are uncertain.|Die Flotte verlässt Westfrankreich. Ausgangsort und Führung sind unsicher.
@@ -1126,7 +1126,7 @@ viking-ingvar|1036|c. 1036–1042|river|Ingvar the Far-Travelled|Towards Serklan
 32.3 60.0 Staraya Ladoga?~Alt-Ladoga?||The usual gateway to the rivers of Rus’.|Hier beginnt der übliche Weg über die Flüsse der Rus.
 30.52 50.45 Kyiv?~Kyjiw?||The saga lets Ingvar stay with Yaroslav for several years.|Der Saga nach bleibt Ingvar mehrere Jahre bei Jaroslaw.
 41.62 42.18 Mouth of the Rioni~Mündung des Rioni||A Georgian chronicle reports the landing of Varangians. Many scholars link them with Ingvar.|Eine georgische Chronik meldet die Landung von Warägern. Viele Fachleute verbinden sie mit Ingvar.
-43.4 42.05 Sasireti?||About 700 Varangians fight for King Bagrat IV of Georgia in the 1040s.|In den 1040er Jahren kämpfen etwa 700 Waräger für König Bagrat IV. von Georgien.
+44.4 41.95 Sasireti? · near Kaspi~Sasireti? · bei Kaspi||About 700 Varangians fight for King Bagrat IV of Georgia in the 1040s.|In den 1040er Jahren kämpfen etwa 700 Waräger für König Bagrat IV. von Georgien.
 49.4 40.4 Serkland? · Caspian Sea~Serkland? · Kaspisches Meer|c. 1041|Rune stones say that men died with Ingvar in the lands of the Muslims. Where they fell is unknown.|Runensteine berichten, dass Männer mit Ingvar im Land der Muslime starben. Wo sie fielen, ist unbekannt.
 
 viking-hardrada|1066|1066|sea|Harald Hardrada · Tostig Godwinson|The last great invasion|Die letzte große Invasion|https://www.english-heritage.org.uk/learn/histories/1066-and-the-norman-conquest/northern-battles-1066/
