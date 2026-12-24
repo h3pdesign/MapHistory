@@ -23,8 +23,8 @@ INDEX,NOTES = 2048,64
 # ä history of the USA, ö Canada, l Native peoples of North America, ç Cold War.
 # ü Peloponnesian War.
 # é Knights Templar, å modern Middle East,
-# ø modern China.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçø'
+# ø modern China. ô European colonies worldwide.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøô'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -353,6 +353,24 @@ for i,r in enumerate(events):
     if r[9] in passing or not 1945<=r[0]<=1991:continue
     if 'ç' not in r[2] and (r[9] in colder or r[3]!='x' and '9' not in r[2] and '2' not in r[2] and cold.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'ç',*r[3:])
+# European colonies in all themes: the expansion of Spain, Portugal, the Netherlands and Britain overseas, without the campaigns of the American War
+# of Independence, and events anywhere from 1415 that name colonies, their conquest or their end.
+settled=re.compile(r"\b[Cc]olon(?:y|ies|ial\w*|is\w+)\b|\b[Pp]rotectorate\b|\bNew France\b|\bNew Sweden\b|\bRussian America\b|\bSaint-Domingue\b|\bDanish West Indies\b|\bTranquebar\b|\bGerman (?:East|South West) Africa\b|\bIndochina\b")
+overseas_too={'French gunboats force the Chao Phraya','Fall of Tsingtao','A Danish fort on the Gold Coast','La Salle claims Louisiana','Groß Friedrichsburg, a Brandenburg fort in Africa','The Code noir','Louisiana Purchase','Brazil declares independence','Battle of Ayacucho','Bolivia is founded',
+    'French invasion of Algeria','Parliament ends slavery in the empire','France takes Puebla in Mexico','Alaska sold to the United States','Suez Canal opens','Germany seizes Jiaozhou Bay','Battle of Manila Bay','Peace of Paris ends Spain’s empire',
+    'Philippine-American War','The Boxer Protocol','War against the Herero and Nama','Allies complete the conquest of Cameroon','Sykes-Picot Agreement carves up Ottoman lands','Lettow-Vorbeck surrenders','Mandates for the Arab lands at San Remo','Great revolt against French rule in Syria',
+    'British landing on Madagascar','Bloodshed at Sétif and Guelma','Indonesia proclaims independence','Cambodia becomes independent','The Algerian War begins','Vietnam is divided at Geneva','Nasser nationalises the Suez Canal','The Congo becomes independent','Police kill Algerian demonstrators',
+    'Patrice Lumumba is murdered','The Évian Accords','The Carnation Revolution','Angola: independence and civil war','Mozambique becomes independent','Home rule in Greenland','Namibia becomes independent','Self-government in Greenland'}
+# Name colonies only in passing, or happen in one of them for other reasons.
+passing={'The Ottomans take Caffa','English Restoration','The Great Awakening','Hessian soldiers sold for America','Loyalists land at Saint John','Russians take Samarkand','Korea becomes a Japanese protectorate','Siam becomes Thailand','Germany occupies Prague','Mongkut becomes King Rama IV','Siege of Petropavlovsk','Persians take Herat',
+    'Britain and Persia make peace','Suzhou surrenders and its leaders are killed','The British shell Kagoshima','Four powers against Chōshū','Fenian raid and the Battle of Ridgeway','First railway in Japan','Battle of Pacocha','Iran stops smoking','King Gojong hides in the Russian legation','Hedin comes back with a map of the Transhimalaya',
+    'Halifax buries the dead of the Titanic','Sinking of the Titanic','The Carpathia brings the survivors to New York','Wreck of the Titanic found','Miners shot at Estevan','Australia cuts wages by a tenth','South Africa leaves gold','Premier Jack Lang dismissed','Queen Street riot','Drought and relief on the Prairies',
+    'The “aerodrome of democracy”','The Farhud, attack on the Jews of Baghdad','HMS Conqueror sinks the General Belgrano','An Exocet missile hits HMS Sheffield','War reaches South Georgia'}
+assert overseas_too|passing<={r[9] for r in events}
+for i,r in enumerate(events):
+    if r[9] in passing:continue
+    if 'ô' not in r[2] and r[3]!='x' and '9' not in r[2] and 1415<=r[0]<=2026 and (r[9] in overseas_too or 'i' in r[2] or 'e' in r[2] and 'W' not in r[2] and not(-25<=r[5]<=45 and r[6]>=35.5) or settled.search(r[9]+' '+r[11])):
+        events[i]=(*r[:2],r[2]+'ô',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
