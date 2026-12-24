@@ -4,7 +4,7 @@ import {readdirSync,readFileSync} from 'node:fs'
 
 globalThis.document??={documentElement:{},querySelector:()=>null,querySelectorAll:()=>[]}
 globalThis.localStorage??={getItem:()=>'en',setItem(){}}
-const {match,townAt,townLine,townUnder}=await import('./townCard.js')
+const {match,spotAt,townAt,townLine,townUnder}=await import('./townCard.js')
 const {course}=await import('./vectorMap.js')
 const place=(names,lon,lat)=>({names,points:course([[lon,lat]]).points})
 
@@ -31,6 +31,16 @@ test('says which kind of date is known',()=>{
   assert.equal(townLine([0,0,'',[['s',-30,300,0,'p1']]]),'Known from the period 30 BCE to 300 CE')
   assert.equal(townLine([0,0,'',[['s',-550,-330,0,'p1']]]),'Known from the period 550–330 BCE')
   assert.equal(townLine([0,0,'',[]]),'Founding date not known')
+})
+test('finds the nearest of thousands of small marks',()=>{
+  const hit=spotAt([{list:[10,10,3,4,20,10,3,5],r:2,theme:null,pick:(cell,i)=>({names:[cell+'-'+i,''],points:[0,0]})}],18,10,5)
+  assert.deepEqual(hit.about.names,['3-5','3-5'])
+  assert.equal(spotAt([{list:[10,10,0,0],r:2,pick:()=>null}],30,10,5),undefined)
+})
+test('a site says what it is',()=>{
+  assert.equal(townLine([0,0,'',[['d',-5400,9,1,'d']],['',0,0,''],'d']),'Archaeological site · Dates from about 5400 BCE')
+  assert.equal(townLine([0,0,'',[],['',0,0,''],'y']),'Pyramid')
+  assert.equal(townLine([0,0,'',[['u',-2800,1000,0,'Q']],['',0,0,''],['Barrow','Grabhügel']]),'Barrow · 2800 BCE to 1000 CE')
 })
 test('records are complete and small',()=>{
   const folder=new URL('../public/places/',import.meta.url),files=readdirSync(folder)

@@ -32,7 +32,7 @@ h|2|1888|||Kehrwiederfleet||basin:Kehrwiederfleet
 h|1|1866|||Sandtorhafen||basin:Sandtorhafen / Traditionsschiffhafen
 h|1|1872|||Grasbrookhafen||basin:Grasbrookhafen
 h|2|1888|||Segelschiffhafen||basin:Segelschiffhafen
-h|2|1888|||Hansahafen||basin:Hansahafen
+h|2|1893|||Hansahafen||basin:Hansahafen
 h|2|1887|||Baakenhafen||basin:Baakenhafen
 h|2|1888|||Moldauhafen||basin:Moldauhafen
 h|2|1902|||Kuhwerder Hafen||basin:Kuhwerder Hafen
@@ -43,10 +43,10 @@ h|3|1866|||Osterbekkanal||basin:Osterbekkanal
 h|3|1850|||Mittelkanal||basin:Mittelkanal
 h|3|1850|||Südkanal||basin:Südkanal
 # Castles, walls and gates
-f|0|832|845|~|Hammaburg|Hammaburg|circle:9.99800,53.54925,110,88
+f|0|817|845|~|Hammaburg|Hammaburg|circle:9.99800,53.54925,110,88
 f|1|900|1020|~|Hammaburg (rebuilt)|Hammaburg (Neubau)|oval:9.99770,53.54920,150,125,80,128,103
-f|1|1061|1188|~|Neue Burg|Neue Burg|circle:9.99060,53.54755,140,100
-x|2|1060|1230|?|Tower at Speersort (“Bishop’s Tower”)|Turm am Speersort („Bischofsburg“)|circle:9.99772,53.54973,19,11
+f|1|1021|1188|~|Neue Burg|Neue Burg|circle:9.99060,53.54755,180,130
+x|2|1100|1230|?|Gate tower at Speersort (“Bishop’s Tower”)|Torturm am Speersort („Bischofsburg“)|circle:9.99772,53.54973,19,11
 w|1|1021|1250|~|Heidenwall|Heidenwall|line:9.99750,53.55250 9.99672,53.55089 9.99917,53.54991 9.99958,53.54879
 w|0|1250|1620|~|Town wall|Stadtmauer|line:9.98900,53.54470 9.98588,53.54697 9.98751,53.54867 9.98612,53.54979 9.99136,53.55199 9.99319,53.55277 9.99395,53.55230 9.99733,53.55245 9.99970,53.55302 10.00450,53.55350 10.00574,53.55177 10.00610,53.55008 10.00450,53.54780 10.00100,53.54570 9.99703,53.54638 9.98961,53.54485 9.98900,53.54470
 w|0|1625|1820|~|Ramparts of Valckenburgh|Wallanlagen von Valckenburgh|line:9.97787,53.54491 9.97714,53.54477 9.97628,53.54479 9.97591,53.54523 9.97607,53.54558 9.97363,53.54642 9.97267,53.54640 9.97143,53.54655 9.97161,53.54722 9.97209,53.54762 9.97121,53.54938 9.97043,53.54962 9.96965,53.55017 9.97048,53.55068 9.97128,53.55092 9.97232,53.55248 9.97184,53.55280 9.97169,53.55337 9.97273,53.55379 9.97362,53.55392 9.97538,53.55548 9.97511,53.55593 9.97525,53.55660 9.97645,53.55680 9.97735,53.55675 9.97985,53.55795 9.97986,53.55845 9.98037,53.55909 9.98150,53.55901 9.98225,53.55876 9.98495,53.55934 9.98521,53.55981 9.98595,53.56028 9.98693,53.55989 9.98747,53.55946 9.99023,53.55914 9.99073,53.55949 9.99167,53.55969 9.99242,53.55914 9.99270,53.55864 9.99530,53.55786 9.99603,53.55808 9.99711,53.55809 9.99775,53.55752 9.99782,53.55704 10.00068,53.55606 10.00164,53.55613 10.00297,53.55598 10.00320,53.55552 10.00296,53.55517 10.00504,53.55423 10.00596,53.55421 10.00710,53.55401 10.00698,53.55346 10.00653,53.55313 10.00767,53.55167 10.00849,53.55147 10.00935,53.55102 10.00878,53.55052 10.00810,53.55028 10.00790,53.54872 10.00850,53.54840 10.00892,53.54784 10.00781,53.54750 10.00689,53.54740 10.00491,53.54610 10.00518,53.54571 10.00499,53.54515 10.00366,53.54492 10.00268,53.54495 9.99982,53.54375 9.99979,53.54326 9.99918,53.54264 9.99790,53.54273 9.99706,53.54298 9.99394,53.54252 9.99363,53.54206 9.99275,53.54162 9.99154,53.54198 9.99089,53.54240 9.98741,53.54260 9.98673,53.54225 9.98549,53.54203 9.98467,53.54253 9.98441,53.54301 9.98139,53.54369 9.98053,53.54349 9.97925,53.54347 9.97912,53.54390 9.97933,53.54429 9.97787,53.54491
@@ -58,7 +58,7 @@ x|2|1829|1860|~|Ferdinandstor||l:10.00200,53.55560
 x|2|1853|1860|~|Hafentor||l:9.97150,53.54600
 x|2|1620|1860|~|Brooktor||l:9.99980,53.54400
 x|2|1662|1860|~|Baumwall (harbour boom)|Baumwall (Hafensperre)|l:9.98050,53.54430
-f|1|1616|1804|~|Sternschanze|Sternschanze|poly:9.96950,53.56520 9.97050,53.56410 9.97233,53.56350 9.97050,53.56290 9.96950,53.56180 9.96850,53.56290 9.96667,53.56350 9.96850,53.56410
+f|1|1682|1804|~|Sternschanze|Sternschanze|poly:9.96950,53.56520 9.97050,53.56410 9.97233,53.56350 9.97050,53.56290 9.96950,53.56180 9.96850,53.56290 9.96667,53.56350 9.96850,53.56410
 # Streets
 r|1|1050|||Steinstraße||road:Steinstraße
 r|1|1050|||Speersort||road:Speersort
@@ -89,7 +89,7 @@ r|2|1625|||Valentinskamp||road:Valentinskamp
 r|2|1625|||Hohe Bleichen||road:Hohe Bleichen
 r|2|1625|||ABC-Straße||road:ABC-Straße
 r|2|1625|||Neustädter Straße||road:Neustädter Straße
-r|2|1625|||Wexstraße||road:Wexstraße
+r|2|1866|||Wexstraße||road:Wexstraße
 r|2|1625|||Großneumarkt||road:Großneumarkt
 r|2|1625|||Michaelisstraße||road:Michaelisstraße
 r|2|1625|||Venusberg||road:Venusberg
@@ -130,7 +130,7 @@ r|1|1860|||Mundsburger Damm||road:Mundsburger Damm
 r|1|1860|||Schulterblatt||road:Schulterblatt
 r|1|1860|||Stresemannstraße||road:Stresemannstraße
 r|1|1860|||Süderstraße||road:Süderstraße
-r|1|1860|||Colonnaden||road:Colonnaden
+r|1|1877|||Colonnaden||road:Colonnaden
 r|1|1893|||Kaiser-Wilhelm-Straße||road:Kaiser-Wilhelm-Straße
 r|0|1909|||Mönckebergstraße||road:Mönckebergstraße
 r|1|1953|||Ost-West-Straße (Willy-Brandt-Straße)||road:Willy-Brandt-Straße
@@ -160,7 +160,7 @@ x|0|1906|||Hauptbahnhof||osm:Hamburg Hauptbahnhof
 x|1|1903|||Dammtor Station|Bahnhof Dammtor|osm:Hamburg Dammtor Bahnhof
 s|1|1827|||Opera (Stadttheater)|Staatsoper (Stadttheater)|osm:Hamburgische Staatsoper
 s|1|1908|||Laeiszhalle||osm:Laeiszhalle Musikhalle Hamburg
-s|1|1843|||Thalia Theater||osm:Thalia Theater
+s|1|1912|||Thalia Theater||osm:Thalia Theater
 x|1|1877|||Museum of Arts and Crafts|Museum für Kunst und Gewerbe|osm:Museum für Kunst und Gewerbe Hamburg
 x|1|1922|||Museum of Hamburg History|Museum für Hamburgische Geschichte|osm:Museum für Hamburgische Geschichte
 x|1|1912|||Museum of Ethnology|Museum für Völkerkunde|osm:Museum am Rothenbaum – Kulturen und Künste der Welt
@@ -180,7 +180,7 @@ t|0|1943||~|St. Nikolai (ruin and memorial)|St. Nikolai (Ruine und Mahnmal)|rect
 t|1|1236|1829|~|St. Johannis monastery|Johanniskloster|rect:9.99292,53.54988,60,30,120
 t|2|1227|1807|~|Maria Magdalena monastery|Maria-Magdalenen-Kloster|rect:9.99250,53.54970,50,20,120
 x|0|1290|1842|~|Old Town Hall|Altes Rathaus|rect:9.99200,53.54820,55,28,30
-x|1|1583|1842|~|Old Exchange|Alte Börse|rect:9.99250,53.54780,35,22,30
+x|1|1558|1842|~|Old Exchange|Alte Börse|rect:9.99250,53.54780,35,22,30
 s|1|1678|1765|~|Opera on the Gänsemarkt|Oper am Gänsemarkt|rect:9.98960,53.55620,50,24,120
 t|1|1906|1939|~|Bornplatz Synagogue|Bornplatzsynagoge|rect:9.98450,53.56790,42,30,150
 x|1|1846|1903|~|Berliner Bahnhof||rect:10.00680,53.54750,120,50,110

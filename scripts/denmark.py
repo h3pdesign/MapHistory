@@ -318,11 +318,12 @@ def ponds(tolerance, unit, least): return [pack(p.simplify(tolerance).exterior.c
 
 # Monuments: rows of kind and first year with places as steps in 1/10000 degree, sorted into cells so that far ones are skipped.
 print('monuments')
+# Names, usual start, Wikidata classes, names of a single one and usual end, 0 if none
 KINDS = [
-    ('Barrows', 'Grabhügel', -2800, 'Q34023 Q15120977 Q1399576'), ('Dolmens and passage graves', 'Dolmen und Ganggräber', -3500, 'Q101659 Q1426772 Q26221546 Q1652352'),
-    ('Standing stones and ship settings', 'Bautasteine und Schiffssetzungen', -500, 'Q19820204 Q1433492 Q2341654'), ('Runestones', 'Runensteine', 700, 'Q24566025 Q815241'),
-    ('Castle mounds and moats', 'Burghügel und Gräben', 1100, 'Q23413 Q17715832 Q88480'), ('Ancient strongholds', 'Alte Wallburgen', -200, 'Q744099'), ('Earthworks', 'Schanzen', 1600, 'Q91203'),
-    ('Church ruins and holy wells', 'Kirchenruinen und heilige Quellen', 1050, 'Q17485079 Q1371047'), ('Monasteries', 'Klöster', 1050, 'Q44613 Q160742'), ('Manors and palaces', 'Herrenhöfe und Schlösser', 1550, 'Q879050 Q751876 Q16560')]
+    ('Barrows', 'Grabhügel', -2800, 'Q34023 Q15120977 Q1399576', 'Barrow', 'Grabhügel', 1000), ('Dolmens and passage graves', 'Dolmen und Ganggräber', -3500, 'Q101659 Q1426772 Q26221546 Q1652352', 'Dolmen or passage grave', 'Dolmen oder Ganggrab', -3000),
+    ('Standing stones and ship settings', 'Bautasteine und Schiffssetzungen', -500, 'Q19820204 Q1433492 Q2341654', 'Standing stone or ship setting', 'Bautastein oder Schiffssetzung', 1050), ('Runestones', 'Runensteine', 700, 'Q24566025 Q815241', 'Runestone', 'Runenstein', 1100),
+    ('Castle mounds and moats', 'Burghügel und Gräben', 1100, 'Q23413 Q17715832 Q88480', 'Castle mound or moat', 'Burghügel oder Burggraben', 0), ('Ancient strongholds', 'Alte Wallburgen', -200, 'Q744099', 'Ancient stronghold', 'Alte Wallburg', 0), ('Earthworks', 'Schanzen', 1600, 'Q91203', 'Earthwork', 'Schanze', 0),
+    ('Church ruins and holy wells', 'Kirchenruinen und heilige Quellen', 1050, 'Q17485079 Q1371047', 'Church ruin or holy well', 'Kirchenruine oder heilige Quelle', 0), ('Monasteries', 'Klöster', 1050, 'Q44613 Q160742', 'Monastery', 'Kloster', 0), ('Manors and palaces', 'Herrenhöfe und Schlösser', 1550, 'Q879050 Q751876 Q16560', 'Manor or palace', 'Herrenhof oder Schloss', 0)]
 kinds = {q: i for i, k in enumerate(KINDS) for q in k[3].split()}
 best = {}
 for r in json.load(open(source / 'monuments.json')) + json.load(open(source / 'monasteries.json')):
@@ -338,7 +339,7 @@ grid, named = defaultdict(list), []
 for kind, x, y, name in sorted(best.values()):
     grid[kind, int(x * 4), int(y * 4)].append((x, y))
     if kind > 2 and kind != 6 and name and not re.match(r'Q\d+$|[\d-]+$', name): named.append([kind, round(x, 4), round(y, 4), name])
-monuments = dict(kinds=[k[:3] for k in KINDS], cells=[[k[0], *pack(sorted(p), 10000)] for k, p in sorted(grid.items())], names=named)
+monuments = dict(kinds=[[*k[:3], *k[4:6], k[2], k[6]] for k in KINDS], cells=[[k[0], *pack(sorted(p), 10000)] for k, p in sorted(grid.items())], names=named)
 
 rows = [[a, b, s, [index[u] for u in us.split()], en, de, x, y] for a, b, s, us, en, de, x, y in TERRITORY]
 def save(name, data):

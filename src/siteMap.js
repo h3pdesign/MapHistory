@@ -40,6 +40,15 @@ export function siteMap(draw,folder){
       }
     }).catch(error=>{loading=null;throw error})
   }
+  // The site that a single building belongs to.
+  function whole(lon,lat,name){
+    let best,least=.03
+    for(const p of map.places){
+      const far=Math.hypot(p.points[0]-lon,p.points[1]-lat)
+      if(far<least){least=far;best=p.name}
+    }
+    return best===name?undefined:best
+  }
   function refine(){
     if(wanted)return
     wanted=true
@@ -47,7 +56,7 @@ export function siteMap(draw,folder){
       detail={
         ...layers(data,10),
         marks:data.marks.map(([kind,rings])=>({kind,rings:rings.map(r=>shape(r,1e6))})),walls:data.walls.map(w=>shape(w,1e6)),
-        labels:data.labels.map(([rank,lon,lat,name,kind,half])=>({rank,name,half,points:[lon,lat]}))
+        labels:data.labels.map(([rank,lon,lat,name,kind,half])=>({rank,name,kind,half,points:[lon,lat],part:whole(lon,lat,name)}))
       }
       draw()
     }).catch(()=>{})
@@ -184,7 +193,9 @@ export function siteMap(draw,folder){
     }
     if(detail&&size>monuments[0])for(const p of detail.labels){
       if(size<monuments[p.rank]||named>=160||!spot(p,4))continue
-      tag(p,at[0],at[1],Math.min(70,p.half*size),p.rank?11.5:12.5,p.rank?500:700)
+      const [x,y]=at,r=Math.min(70,p.half*size),mark=town(view,p,x,y,r)
+      tag(p,x,y,r,p.rank?11.5:12.5,p.rank?500:700,mark)
+      mark.drawn=Boolean(mark.box)
     }
     ctx.restore()
   }

@@ -649,7 +649,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     tip.hidden=true
     if(town)townRecord(town.about.place).then(record=>{
       if(peeked!==town)return
-      tip.replaceChildren(make('strong',t(...town.about.names)),make('small',townLine(record)))
+      tip.replaceChildren(make('strong',t(...town.about.names)),make('small',townLine(record,t(...town.about.names))))
       tip.style.setProperty('--tone',town.about.colour)
       showTip(town.mark)
     })

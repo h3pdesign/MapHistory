@@ -11,10 +11,11 @@ FOLDER holds these downloads, and the answers of Wikidata are kept there in cach
   domesday.csv       Open Domesday places, doi.org/10.5281/zenodo.23674172
   countries.geojson  Natural Earth 1:10m admin 0 countries
 data/places.txt has dates that were read in an encyclopedia. They win over the databases.
+data/sites.txt has short texts on well-known sites. Some are those of an event, so run scripts/history.py first.
 Needs shapely.
 
 public/places/<x>_<y>.json, one file for each field of ten degrees, holds records of
-  [longitude, latitude, name, dates, today]
+  [longitude, latitude, name, dates, today, sort, text], the last two for sites only
   dates  [kind, year, precision, 1 if about, source] with a negative year for BCE.
          kind       f founded, h inhabited since, m first recorded, e founded or first recorded, d dates from, r a town since,
                     b known by this year while the first mention is not known here,
@@ -23,6 +24,8 @@ public/places/<x>_<y>.json, one file for each field of ten degrees, holds record
          source     Q Wikidata, p Pleiades, v Viabundus, e Open Domesday, https a page, and one letter for
                     g our Phoenicia map, o our polar maps, d our lists in data/, i Villuga's road book of 1546,
                     h the Gough Map, t the medieval population list
+  sort   what the site is, a letter from the list in src/townCard.js
+  text   [English, German, page] and for the text of an event also its year and titles
   today  [state, English name, German name or 0 if the same, country] with the states l lives on, r ruins at or
          near, a the site has this name today, n near, and none if only the country is known
 """
@@ -76,7 +79,7 @@ def inventory():
         if names: out.append(dict(map=m,lon=lon,lat=lat,names=names,since=since,kind=kind,**more))
     data=lambda m:json.loads((ROOT/'public'/m/'map.json').read_text())
     year=dict(aztec=1519,inca=1530,maya=750,civilwar=1861,revolution=1775,louis=1643,northern=1700,sevenyears=1753,thirty=1618,medieval=1300,renaissance=1494)
-    for m in 'aztec inca maya mesopotamia egypt china paris'.split():
+    for m in 'aztec inca maya mesopotamia egypt china'.split():
         for r in data(m)['places']: add(m,r[1],r[2],[r[3]],year.get(m),r[5],other=r[4])
     for r in data('rome')['places']: add('rome',r[1],r[2],[r[3]],200,'fort' if r[4]=='fort' else 'c',pid=r[5])
     for r in data('africa')['places']: add('africa',r[1],r[2],[r[3],r[4]],r[6],r[5])
@@ -108,8 +111,17 @@ def inventory():
     for r in data('phoenicia')['places']: add('phoenicia',r[2],r[3],r[7:9],r[4] or None,r[0],year=r[4],about=r[5])
     for line in re.search(r'const towns=`(.*?)`',(ROOT/'src/migrationsMap.js').read_text(),re.S)[1].strip().split('\n'):
         w=line.split(' '); add('migrations',float(w[1]),float(w[2]),[x.replace('_',' ') for x in w[3:5]],400)
+    # Single buildings on the ground plans, which show up close.
+    for m in 'aztec inca maya mesopotamia egypt china'.split():
+        for r in json.loads((ROOT/'public'/m/'detail.json').read_text())['labels']: add(m,r[1],r[2],[r[3]],year.get(m),r[4],part=True)
     return out
 PLACES=inventory()
+# What a site is, by the kind on its map. Towns, also those with walls, have no sort.
+GROUND=dict(t='t',n='n',p='y',z='z',b='p',f='F',q='q',h='h',o='o',x='x')
+SORTS=dict(britain=dict(m='s',b='b',c='c',a='a',f='f',i='i',p='k'),denmark=dict(Sf='d',Sg='g',Sc='c',Sm='a',Sb='B',ring='r',post='P'),germany=dict(Sf='d',Sg='f',Sc='c',Sm='a',Sb='B'),
+    india=dict(h='w',f='F',e='e'),africa=dict(r='t',n='n',x='x',s='S',g='G'),arctic=dict(Pr='R',Pw='W',Pd='D'),antarctica=dict(Pr='R',Pw='W',Pd='D'),**{m:GROUND for m in 'aztec inca maya mesopotamia egypt china'.split()})
+NAMED={'Heuneburg':'H','Oppidum of Manching':'d','Walhalla':'M','Hermann Monument':'M','Helmstedt–Marienborn crossing':'C','Point Alpha':'C','Glienicke Bridge':'C','Stasi prison Hohenschönhausen':'C','Kanhave Canal':'d','Dolaucothi':'q','Uppåkra':'g'}
+for p in PLACES: p['sort']='K' if 'concentration camp' in p['names'][0] else NAMED.get(p['names'][0]) or SORTS.get(p['map'],{}).get(p['kind'])
 ANCIENT={'rome','egypt','mesopotamia','persia','phoenicia','migrations'}
 SITES=ANCIENT|{'aztec','inca','maya','china','india','gallia','byzantium','africa'}
 # A later refounding does not date a town that the map shows earlier.
@@ -148,7 +160,7 @@ def match_pleiades():
             for b in(-1,0,1):
                 for k in grid[int(p['lon']//.1)+a,int(p['lat']//.1)+b]:
                     d=ANTIQUE[k]; far=km(p['lon'],p['lat'],*d['at']); same=bool(words&d['words'])
-                    if same and far<9 or far<.35 and p['map'] in('egypt','mesopotamia'):
+                    if same and far<9 or far<.35 and p['map'] in('egypt','mesopotamia') and 'part' not in p:
                         score=far+(0 if same else 20)-(2 if d['types']&{'urban','settlement'} else 0)
                         if best is None or score<best[0]: best=(score,k)
         if best: p['pid']=best[1]
@@ -203,7 +215,7 @@ def facts(ids):
 facts(i for p in PLACES for i in p['items'])
 # Villages around the places without a name of today
 def around():
-    points=sorted({(round(p['lon'],3),round(p['lat'],3)) for p in PLACES if p['map'] in SITES and not p['atlas']})
+    points=sorted({(round(p['lon'],3),round(p['lat'],3)) for p in PLACES if p['map'] in SITES and not p['atlas'] and 'part' not in p})
     rows=ask_all(['SELECT ?p ?i ?d WHERE { VALUES ?p { '+' '.join(f'"Point({x} {y})"^^geo:wktLiteral' for x,y in points[i:i+25])+' } SERVICE wikibase:around { ?i wdt:P625 ?c. bd:serviceParam wikibase:center ?p; wikibase:radius "6"; wikibase:distance ?d. } ?i wdt:P1082 ?pop. FILTER(?pop>0) }' for i in range(0,len(points),25)])
     out=collections.defaultdict(list)
     for r in rows: out[tuple(round(c,3) for c in point(r['p']))].append((float(r['d']),ident(r['i'])))
@@ -270,6 +282,7 @@ for p in PLACES:
         if not score and far<4: score=22-far*3
         if score: score+=min(8,math.log10(f['pop']+1)*1.6)+(3 if {'Q515','Q1549591'}&set(f['P31']) else 0)
         if score and (best is None or score>best[0]): best=(score,i,f,far)
+    if 'part' in p: best=None
     p['best']=best and best[1:]
     p['sure']=False
     if best:
@@ -279,6 +292,7 @@ for p in PLACES:
         else: p['sure']=(i in p['link'] or bool(l&p['own'])) and far<6 or f['pop']>=5000 and far<2.5 or f['pop']>=100000 and far<5
 RUIN=re.compile(r'^(Hen?chir|Hr|H\b|Tell?\b|Tall\b|Kh\b|Khirbe|Kom\b|Kôm|Ksar|Kasr|Qasr|Tepe\b|Ruin)|(kale|kalesi|kaleköy|höyük|hüyük|tepe|tepesi|ören|örenyeri|viran|harabe\w*|asar)$',re.I)
 def today(p):
+    if 'part' in p: return ['',0,0]
     f=p['best'] and p['best'][1]; names=lambda f:[f['en'],f['de'] if f['de']!=f['en'] else 0]
     if f:
         i,_,far=p['best']; l=labels(f)
@@ -287,7 +301,7 @@ def today(p):
         if l&({norm(n) for n,_ in p['atlas']}|{norm(n) for n in p['modern']}) and far<4: return ['a',*names(f)]
         if p['map'] not in SITES and far<2: return ['l',*names(f)]
     for name,far in sorted(p['atlas'],key=lambda a:a[1]): return ['r' if p['lost'] or not far and RUIN.search(name) else 'n' if far else 'a',name,0]
-    if p['map'] not in SITES: return ['',0,0]
+    if p['map'] not in SITES or 'part' in p: return ['',0,0]
     close=[(far-min(2,math.log10(FACTS[i]['pop']+1)*.4),i) for far,i in AROUND.get((round(p['lon'],3),round(p['lat'],3)),()) if FACTS[i]['kind']=='l' and FACTS[i]['en'] and not re.match(r'Q\d',FACTS[i]['en'])]
     if close: return ['r' if p['lost'] else 'n',*names(FACTS[min(close)[1]])]
     return ['r' if p['lost'] else '',0,0]
@@ -348,6 +362,25 @@ for line in (ROOT/'data/places.txt').read_text().splitlines():
     if line and line[0]!='#':
         name,lon,lat,kind,year,precision,page=line.split('|')
         READ[norm(name)].append((float(lon),float(lat),[kind,int(year),int(precision[0]),int(precision.endswith('c')),page]))
+# Texts on well-known sites
+TEXTS={}
+def texts():
+    folder=ROOT/'public/history'; many=json.loads((folder/'manifest.json').read_text()); rows=[r for i in range(len(many['pages'])) for r in json.loads((folder/f'index-{i}.json').read_text())]
+    notes=[n for i in range(math.ceil(len(rows)/many['notes'])) for n in json.loads((folder/f'notes-{i}.json').read_text())]
+    events=collections.defaultdict(list)
+    for r,n in zip(rows,notes): events[r[9]].append((r,n))
+    for line in (ROOT/'data/sites.txt').read_text().splitlines():
+        if not line or line[0]=='#': continue
+        m,name,first,*rest=line.split('|')
+        if first[0]=='=':
+            if len(events[first[1:]])!=1: sys.exit('No single event '+first)
+            r,n=events[first[1:]][0]; TEXTS[m,name]=([n[0],n[1],n[2],r[0],r[9],r[10]],None)
+        else:
+            kind,year,precision=first.split() if first!='-' else 3*[None]
+            TEXTS[m,name]=([rest[1],rest[2],rest[0]],kind and [kind,int(year),int(precision[0]),int(precision.endswith('c')),rest[0]])
+    missing=set(TEXTS)-{(p['map'],p['names'][0]) for p in PLACES}
+    if missing: sys.exit(f'No such sites: {missing}')
+texts()
 def statements(items):
     out=[]
     for i,f in items:
@@ -365,8 +398,10 @@ def statements(items):
             out.append([kind,y,precision,int(about or precision==9 and y<=-800),i])
     return out
 def dates(p):
+    text,read=TEXTS.get((p['map'],p['names'][0]),(None,None))
+    if read: return [read]
     # A town of the same name is not a prehistoric site.
-    if p['kind']=='Sf' or p['map']=='britain' and p['kind'] in('m','b'): return [['d',p['since'],9,1,'d']] if p['since']>-9000 or p['kind']=='Sf' else []
+    if p['kind']=='Sf' or p['map']=='britain' and p['kind'] in('m','b'): return [['d',p['since'],9,1,'d']] if p['since']>-9000 or p['kind']=='Sf' else [['d',text[3],9,1,text[2]]] if text and len(text)>3 else []
     group=[p]+[q for q in GROUPS[root(p['k'])] if q is not p]; old=p['map'] in ANCIENT
     limit=min([q['since'] or BOUND.get(q['map'],2030) for q in group if (q['map'] in ANCIENT)==old]+([600] if old else []))
     items={}
@@ -419,6 +454,7 @@ cells=collections.defaultdict(dict); count=collections.Counter(); total=collecti
 for p in PLACES:
     lon=round((p['lon']+180)%360-180,3); lat=round(p['lat'],3)
     record=[lon,lat,p['names'][0],dates(p),today(p)+[country(lon,lat)]]
+    if p['sort']: record+=[p['sort']]+[t for t,_ in [TEXTS.get((p['map'],p['names'][0]),(0,0))] if t]
     cells[f'{math.floor(lon/10)}_{math.floor(lat/10)}'].setdefault(json.dumps([round(lon,2),round(lat,2),*record[2:]]),record)
     total[p['map']]+=1; count[p['map']]+=bool(record[3])
 out=ROOT/'public/places'; out.mkdir(exist_ok=True)

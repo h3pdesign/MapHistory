@@ -436,7 +436,7 @@ towns.sort(key=lambda t: t[0])
 
 print('monuments')
 # Name, first year from which they show, and their Wikidata classes. The first kind waits for the closest views.
-MONUMENTS = [('Castle mounds', 'Burgställe', 1000, 'Q1021645'), ('Castles', 'Burgen', 1000, 'Q23413 Q17715832'), ('Hillforts', 'Wallanlagen', -800, 'Q744099'), ('Monasteries', 'Klöster', 750, 'Q44613 Q160742'), ('Palaces', 'Schlösser', 1500, 'Q751876 Q16560')]
+MONUMENTS = [('Castle mounds', 'Burgställe', 1000, 'Q1021645', 'Castle mound', 'Burgstall'), ('Castles', 'Burgen', 1000, 'Q23413 Q17715832', 'Castle', 'Burg'), ('Hillforts', 'Wallanlagen', -800, 'Q744099', 'Hillfort', 'Wallanlage'), ('Monasteries', 'Klöster', 750, 'Q44613 Q160742', 'Monastery', 'Kloster'), ('Palaces', 'Schlösser', 1500, 'Q751876 Q16560', 'Palace', 'Schloss')]
 kinds, best = {q: i for i, k in enumerate(MONUMENTS) for q in k[3].split()}, {}
 for q, rows in json.load(open(source / 'monuments.json')).items():
     for ident, at, name, links in rows:
@@ -448,7 +448,7 @@ for kind, x, y, name, links in sorted(best.values(), key=lambda b: -b[4]):
     if not (5.8 < x < 15.1 and 47.2 < y < 55.1): continue
     grid[kind, int(x * 2), int(y * 2)].append((x, y))
     if name and not re.match(r'Q\d+$', name): named.append([kind, round(x, 4), round(y, 4), name])
-monuments = dict(kinds=[k[:3] for k in MONUMENTS], cells=[[k[0], *pack(sorted(p), 10000)] for k, p in sorted(grid.items())], names=named)
+monuments = dict(kinds=[[*k[:3], *k[4:6], k[2], 0] for k in MONUMENTS], cells=[[k[0], *pack(sorted(p), 10000)] for k, p in sorted(grid.items())], names=named)
 
 def save(name, data):
     text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
