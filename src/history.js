@@ -1,4 +1,4 @@
-import {areaGroups,areas,closest,related} from './maps.js'
+import {areaGroups,areas,closest,covering,related} from './maps.js'
 import {placeCard} from './placeCard.js'
 import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,ArrowRight,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
@@ -52,6 +52,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     <input type="search" id="historySearch">
     <div class="topics" role="group"></div>
     <label><input id="majorEvents" type="checkbox"><span></span></label>
+    <label><input id="inventions" type="checkbox" checked><span></span></label>
     <div class="linkTrips"><button id="historyRoutes"></button><button id="clearRoutes" hidden></button></div>
     <div id="historyCount" role="status"></div><div id="historyResults"></div>
     <button id="historyDB"></button><small></small>`
@@ -72,7 +73,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   card.innerHTML='<button id="hideEvent"></button><div class="placePicker"></div><div class="placeBody"></div>'
   map.append(markers,tip,card)
   const q=id=>el.querySelector('#'+id)
-  const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents')
+  const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents'),inventions=q('inventions')
   const scrub=q('eventScrub'),play=q('eraPlay'),results=q('historyResults'),count=q('historyCount')
   for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
   const lanes=q('eraLanes'),overview=q('eraOverview')
@@ -134,6 +135,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     panel.firstElementChild.textContent=t('Civilisation & region','Kulturraum & Region')
     search.placeholder=t('Event, person or place','Ereignis, Person oder Ort')
     panel.querySelector('label span').textContent=t('Highlights only','Nur Höhepunkte')
+    inventions.nextElementSibling.textContent=t('Inventions','Erfindungen')
     panel.querySelector(':scope>small').textContent=t('Selected events · approximate locations. Drag the timeline to move through the years. The lower strip chooses how many are visible.','Auswahl · ungefähre Orte. Ziehen Sie die Zeitleiste, um durch die Jahre zu gehen. Der untere Streifen bestimmt, wie viele sichtbar sind.')
     q('historyDB').textContent=t('Download SQLite','SQLite laden')
     routeLabel(routeCount)
@@ -392,7 +394,9 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     try{
       const all=await records()
       if(token!==version)return
-      scope=all.filter(r=>(area.value==='A'||r[2].includes(area.value))&&(!topic||topic===r[3])&&(!major.checked||r[4]===2)&&terms.every(w=>r.text.includes(w)))
+      const covered=covering(area.value),shown=inventions.checked||area.value==='9'
+      inventions.disabled=area.value==='9'
+      scope=all.filter(r=>(area.value==='A'||r[2].includes(area.value)||r[2].includes('9')&&covered(r))&&(shown||!r[2].includes('9'))&&(!topic||topic===r[3])&&(!major.checked||r[4]===2)&&terms.every(w=>r.text.includes(w)))
       if(range&&(!scope.length||range[1]<extent()[0]||range[0]>extent()[1]))range=null
       slice()
       results.scrollTop=0
@@ -645,6 +649,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     return names(ctx,shown,w,h)
   }
   // Name the places of the most important markers wherever the text fits.
+  // Close up the site counts, further out the town: “Paris · Temple”.
   // Returns the areas in use so that a map below can keep its names clear of them.
   function names(ctx,shown,w,h){
     const boxes=shown.map(({x,y,half})=>[x-half-2,y-half-2,x+half+2,y+half+2])
@@ -654,7 +659,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     for(const {x,y,r,chosen,half} of shown.sort((a,b)=>b.weight-a.weight)){
       if(!r[4]&&zoom<9&&!chosen)continue
       ctx.font=(chosen||r[4]===2?'650':'550')+' 11.5px "Inter Variable",sans-serif'
-      const label=clip(ctx,place(r).split(' · ')[0],130),wide=ctx.measureText(label).width
+      const label=clip(ctx,place(r).split(' · ').at(zoom>400?-1:0),130),wide=ctx.measureText(label).width
       for(const [left,mid] of [[x+half+5,y],[x-half-5-wide,y],[x-wide/2,y+half+10],[x-wide/2,y-half-10]]){
         const box=[left-3,mid-8,left+wide+3,mid+8]
         if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2)continue
@@ -685,7 +690,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     for(const b of topics.children)b.setAttribute('aria-pressed',b.dataset.topic===topic)
     filter()
   }
-  major.onchange=filter
+  major.onchange=inventions.onchange=filter
   // A search looks through all years unless the person chose some.
   search.oninput=()=>{
     if(preset){range=null;preset=false}

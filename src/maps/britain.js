@@ -1,0 +1,9 @@
+export default {
+  id:'britain',year:1296,group:'medieval',label:['British and Scottish history · Britain through the ages','Britische und schottische Geschichte · Britannien im Wandel der Zeit'],
+  author:'GSHHG · Itiner-e · Gough Map study · Atlas of Hillforts · Historic England',credit:'GSHHG / Itiner-e / Gough Map study / Atlas of Hillforts / © Historic England / MapHistory',source:'https://github.com/h3pdesign/MapHistory#britain-and-scotland',
+  area:{id:'g',name:['Britain and Scotland','Großbritannien und Schottland'],view:[-4,54.6,12.5]},
+  // Close zoom on both islands.
+  closeUps:[[-11,49.7,2.1,61.1,4000]],
+  span:[-9000,2026],box:[-11,49.7,2.1,61.1],routes:'britain',related:['rome200','migrations','vikings','medieval','renaissance','sevenyears','revolution','napoleon','ww1','ww2','denmark','louis','france','hundred'],
+  load:()=>import('../britainMap.js').then(m=>draw=>m.britainMap(draw))
+}

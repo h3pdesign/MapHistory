@@ -9,7 +9,8 @@ import {relatedTo} from './related.js'
 //   area      region of the history globe that opens with the map: id as in scripts/history.py,
 //             name, and view as longitude, latitude and zoom. Optional years are the first and last
 //             year shown at the start, when some events of the region are much later
-//   rivers    box west, south, east, north in which the map draws its own rivers
+//   rivers    box west, south, east, north in which the map draws its own rivers, and optionally the
+//             size in pixels per degree from which it does so
 //   closeUps  boxes west, south, east, north with their closest zoom. Keep in step with
 //             AtlasModel.closest on Apple TV.
 //   span      first and last year that the map describes, for the view of all maps of a period in
@@ -34,6 +35,11 @@ export const groups={ancient:['Antiquity','Antike'],medieval:['Middle Ages','Mit
 // Regions in groups: wide ones first, then by period.
 const era=({group,year})=>group||(year<500?'ancient':year<1500?'medieval':'modern')
 export const related=id=>relatedTo(entries,id)
+// Whether a drawn region covers an event by place and year, for the inventions that lie over every map.
+export const covering=id=>{
+  const {box,span}=entries.find(m=>m.area?.id===id)||{}
+  return ([year,,,,,lon,lat])=>!!box&&!!span&&year>=span[0]&&year<=span[1]&&lon>=box[0]&&lat>=box[1]&&lon<=box[2]&&lat<=box[3]
+}
 const dated=entries.filter(m=>m.area)
 export const areaGroups=[
   {name:['Overview','Überblick'],areas:[
