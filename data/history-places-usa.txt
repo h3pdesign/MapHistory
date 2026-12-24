@@ -1,0 +1,161 @@
+UsRoanoke -75.71 35.94 Roanoke Island
+UsPointComfort -76.31 37.00 Point Comfort
+UsJamestownAssembly -76.779 37.209 Jamestown
+UsHarvard -71.117 42.374 Cambridge, Massachusetts
+UsProvidence -71.41 41.83 Providence
+UsNewtown -71.12 42.372 Cambridge, Massachusetts
+UsBacon -76.777 37.21 Jamestown
+UsSalem -70.895 42.522 Salem
+UsNewOrleans -90.063 29.957 New Orleans
+UsSavannah -81.092 32.081 Savannah
+UsZenger -74.0105 40.707 New York
+UsStono -80.13 32.79 Stono River
+UsNorthampton -72.633 42.319 Northampton
+UsStampAct -74.0103 40.7071 New York
+UsYork -76.728 39.962 York, Pennsylvania
+UsSpringfieldArmory -72.581 42.108 Springfield
+UsIndependenceHall -75.15 39.949 Philadelphia
+UsFederalHall -74.0102 40.7073 Federal Hall, New York
+UsPhiladelphia -75.149 39.9487 Philadelphia
+UsBowerHill -80.09 40.37 Bower Hill
+UsCapitol -77.009 38.89 Washington
+UsRichmond -77.45 37.6 Richmond
+UsCabildo -90.0635 29.9575 New Orleans
+UsDerna 22.64 32.765 Derna
+UsGermanCoast -90.5 30.06 German Coast, Louisiana
+UsNewMadrid -89.53 36.586 New Madrid
+UsCraney -76.36 36.89 Craney Island
+UsBladensburg -76.938 38.938 Bladensburg
+UsMcHenry -76.58 39.263 Fort McHenry
+UsHartford -72.673 41.766 Hartford
+UsGhent 3.72 51.055 Ghent~Gent
+UsRushBagot -77.0365 38.8977 Washington
+UsPensacola -87.21 30.408 Pensacola
+UsSantaFe -105.938 35.687 Santa Fe
+UsWhiteHouse -77.0365 38.8976 Washington
+UsErieCanal -78.88 42.878 Buffalo
+UsBaltimore -76.633 39.285 Baltimore
+UsBoston -71.057 42.359 Boston
+UsNatTurner -77.06 36.72 Southampton County
+UsColumbiaSC -81.033 34 Columbia, South Carolina
+UsAlamo -98.486 29.426 San Antonio
+UsSanJacinto -95.08 29.75 San Jacinto
+UsWallStreet -74.011 40.707 Wall Street, New York
+UsAmistad -71.95 41.08 Montauk
+UsAroostook -68.33 47.25 Aroostook, Maine
+UsIndependenceMO -94.416 39.091 Independence, Missouri
+UsCarthage -91.136 40.415 Carthage, Illinois
+UsAustin -97.74 30.27 Austin
+UsFortVancouver -122.655 45.626 Fort Vancouver
+UsPaloAlto -97.48 26.02 Palo Alto, Texas
+UsSonoma -122.457 38.294 Sonoma
+UsDonner -120.232 39.324 Donner Lake
+UsBuenaVista -101 25.34 Buena Vista
+UsChapultepec -99.182 19.42 Chapultepec
+UsSaltLake -111.89 40.77 Salt Lake City
+UsGuadalupe -99.117 19.485 Guadalupe Hidalgo
+UsSenecaFalls -76.8 42.911 Seneca Falls
+UsSutter -120.892 38.803 Sutter’s Mill
+UsTubman -76.1 38.46 Dorchester County, Maryland
+UsBrunswick -69.96 43.912 Brunswick, Maine
+UsMesilla -106.796 32.274 Mesilla
+UsKanagawa 139.65 35.446 Yokohama
+UsLawrence -95.236 38.968 Lawrence, Kansas
+UsOttawaIL -88.843 41.347 Ottawa, Illinois
+UsStJoseph -94.848 39.763 St. Joseph, Missouri
+UsFreedmen -77.02 38.899 Washington
+UsPulaski -87.03 35.2 Pulaski, Tennessee
+UsAbilene -97.214 38.917 Abilene, Kansas
+UsPromontory -112.548 41.618 Promontory Summit
+UsPerthAmboy -74.265 40.507 Perth Amboy
+UsChicago -87.642 41.869 Chicago
+UsYellowstone -110.828 44.46 Yellowstone
+UsColfax -92.707 31.519 Colfax, Louisiana
+UsPittsburgh -79.992 40.445 Pittsburgh
+UsSFChinatown -122.406 37.794 San Francisco
+UsStandardOil -81.69 41.483 Cleveland
+UsBrooklyn -73.997 40.706 New York
+UsHaymarket -87.644 41.885 Chicago
+UsLiberty -74.0445 40.6892 New York
+UsJohnstown -78.92 40.327 Johnstown
+UsGuthrie -97.425 35.879 Guthrie, Oklahoma
+UsEllis -74.0395 40.6995 Ellis Island, New York
+UsHomestead -79.9 40.412 Homestead, Pennsylvania
+UsFair -87.58 41.79 Chicago
+UsIolani -157.859 21.307 Honolulu
+UsPullman -87.609 41.695 Pullman, Chicago
+UsPlessy -90.052 29.964 New Orleans
+UsMaine -82.35 23.137 Havana~Havanna
+UsSanJuanHill -75.798 20.02 Santiago de Cuba
+UsParis 2.318 48.861 Paris
+UsManila 121.0 14.6 Manila
+UsGalveston -94.79 29.3 Galveston
+UsBuffalo -78.873 42.938 Buffalo
+UsPanama -79.6 9.12 Panama Canal~Panamakanal
+UsSanFrancisco -122.42 37.775 San Francisco
+UsStockyards -87.656 41.819 Chicago
+UsNAACP -73.991 40.739 New York
+UsTriangle -73.9955 40.73 New York
+UsLudlow -104.583 37.339 Ludlow, Colorado
+UsGreatMigration -87.617 41.833 Chicago
+UsFunston -96.78 39.09 Fort Riley, Kansas
+UsChicagoBeach -87.606 41.843 Chicago
+UsProhibition -87.628 41.853 Chicago
+UsNashville -86.784 36.166 Nashville
+UsTulsa -95.986 36.162 Tulsa
+UsDayton -85.013 35.495 Dayton, Tennessee
+UsHarlem -73.945 40.814 Harlem, New York
+UsRoosevelt -73.61 40.745 Roosevelt Field, Long Island
+UsGreenville -91.06 33.41 Greenville, Mississippi
+UsEmpireState -73.9857 40.7484 New York
+UsLincolnMemorial -77.0502 38.8893 Washington
+UsManzanar -118.154 36.728 Manzanar
+UsTrinity -106.475 33.677 Trinity Site, New Mexico
+UsWarMemorial -122.421 37.779 San Francisco
+UsEbbets -73.958 40.665 Brooklyn, New York
+UsEdwards -117.88 34.905 Edwards Air Force Base
+UsSenate -77.0075 38.8925 Washington
+UsTopeka -95.676 39.038 Topeka
+UsMoney -90.21 33.65 Money, Mississippi
+UsMontgomery -86.31 32.377 Montgomery
+UsInterstate -92.2 37.83 Missouri
+UsLittleRock -92.298 34.737 Little Rock
+UsCanaveral -80.57 28.445 Cape Canaveral
+UsJuneau -134.41 58.302 Juneau
+UsGreensboro -79.79 36.072 Greensboro
+UsAnniston -85.9 33.64 Anniston, Alabama
+UsBayPigs -81.14 22.07 Bay of Pigs~Schweinebucht
+UsSanCristobal -83.05 22.72 San Cristóbal, Cuba~San Cristóbal, Kuba
+UsOxford -89.535 34.366 Oxford, Mississippi
+UsBirmingham -86.815 33.517 Birmingham, Alabama
+UsDallas -96.8085 32.7788 Dallas
+UsSelma -87.018 32.405 Selma
+UsDaNang 108.17 16.09 Da Nang
+UsDelano -119.247 35.77 Delano, California
+UsMemphis -90.0576 35.1345 Memphis
+UsLC39 -80.604 28.608 Kennedy Space Center, Florida
+UsStonewall -74.002 40.734 New York
+UsWoodstock -74.88 41.701 Bethel, New York
+UsKentState -81.343 41.15 Kent, Ohio
+UsSupreme -77.0044 38.8906 Washington
+UsWatergate -77.055 38.9 Washington
+UsSaigon 106.7 10.783 Saigon
+UsThreeMile -76.725 40.153 Three Mile Island
+UsTehran 51.424 35.708 Tehran~Teheran
+UsStHelens -122.19 46.2 Mount St. Helens
+UsBligh -146.88 60.84 Prince William Sound
+UsHubble -80.62 28.6 Kennedy Space Center, Florida
+UsLosAngeles -118.292 33.975 Los Angeles
+UsOklahomaCity -97.517 35.473 Oklahoma City
+UsTallahassee -84.281 30.438 Tallahassee
+UsWTC -74.013 40.712 New York
+UsBaghdad 44.39 33.32 Baghdad~Bagdad
+UsKatrina -90.02 29.97 New Orleans
+UsLehman -73.983 40.761 New York
+UsGrantPark -87.619 41.873 Chicago
+UsJPL -118.171 34.2 Pasadena
+UsBoonesborough -84.268 37.898 Boonesborough
+UsCumberland -78.763 39.65 Cumberland, Maryland
+UsVirginiaCity -119.65 39.31 Virginia City
+UsSultana -90.1 35.27 Mississippi, Memphis
+UsHamptonRoads -76.33 36.98 Hampton Roads
