@@ -28,7 +28,7 @@ C a 1209 | To Béziers and Carcassonne | Nach Béziers und Carcassonne | June–
 C a 1210-1211 | Simon de Montfort | Simon von Montfort | June 1210–June 1211 | Juni 1210–Juni 1211 | Carcassonne 2.364,43.206; Minerve 2.746,43.354; Termes 2.559,43.002; Lavaur 1.82,43.7; Toulouse 1.444,43.605
 C a 1213 | To Muret | Nach Muret | September 1213 | September 1213 | Fanjeaux 2.033,43.187; Saverdun 1.575,43.235; Muret 1.326,43.461
 T a 1213 | Peter II of Aragon | Peter II. von Aragón | August–September 1213 | August–September 1213 | Lleida 0.627,41.617; Benasque 0.523,42.605; Saint-Gaudens 0.724,43.108; Muret 1.326,43.461
-F a 1226 | Louis VIII | Ludwig VIII. | June–November 1226 | Juni–November 1226 | Lyon 4.835,45.758; Avignon 4.806,43.949; Béziers 3.211,43.341; Carcassonne 2.364,43.206; Pamiers 1.611,43.116; Toulouse 1.444,43.605; Albi 2.148,43.929; Montpensier 3.219,46.04
+F a 1226 | Louis VIII | Ludwig VIII. | June–November 1226 | Juni–November 1226 | Lyon 4.835,45.758; Avignon 4.806,43.949; Béziers 3.211,43.341; Carcassonne 2.364,43.206; Pamiers 1.611,43.116; Albi 2.148,43.929; Montpensier 3.219,46.04
 F a 1243-1244 | Montségur | Montségur | May 1243–March 1244 | Mai 1243–März 1244 | Carcassonne 2.364,43.206; Montségur 1.833,42.876
 
 = bouvines | 1214 | 1.9,48.8,20 | 1214 Bouvines | 1214 Bouvines
