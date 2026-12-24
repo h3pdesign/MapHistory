@@ -1,6 +1,7 @@
 import {campaignMap} from './campaignMap.js'
 import {romanPhases} from './romanPhases.js'
 import {phoeniciaMap} from './phoeniciaMap.js'
+import {covers,latin} from './hadriansWall.js'
 import {begin,free as clear,read,shape,strength,vector,vectors,town,veil} from './vectorMap.js'
 
 // The Roman Empire around 200 CE as lines and labels, so it stays sharp at every zoom. When the visible
@@ -65,7 +66,7 @@ export function romanMap(draw){
       ctx.stroke()
     }
     const near=Math.max(0,Math.log2(size/8))
-    const borders=map.borders.filter(b=>(!phase||b.kind===1&&year>=-7||b.kind===3&&year>=160)&&seen(b)),edge=k=>borders.filter(b=>b.kind===k)
+    const borders=map.borders.filter(b=>(!phase||b.kind===1&&year>=-7||b.kind===3&&year>=160)&&!(b.kind===3&&covers(b,view.years))&&seen(b)),edge=k=>borders.filter(b=>b.kind===k)
     const thick=Math.min(2.2,1+near*.25)
     stroke(edge(0),ink.halo,thick+1.8,.55)
     stroke(edge(0),ink.border,thick,.9,[7,3,1.5,3])
@@ -119,6 +120,8 @@ export function romanMap(draw){
       if(size<steps[p.rank]&&!(legion&&size>22))continue
       // Small places are recorded for the second century. Before it only the major towns appear.
       if(phase&&(year<98&&p.rank>1||year<phase.founded[p.name]))continue
+      // hadriansWall.js draws the ground plans of these forts.
+      if(size>14000&&latin.has(p.name)&&covers({centre:p.points},view.years))continue
       const v=vectors(p,globe)
       place(v,0,at)
       const [x,y,z]=at
