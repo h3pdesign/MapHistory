@@ -30,6 +30,17 @@ export function lanes(routes){
   })
 }
 
+// Marks routes that an earlier campaign of the same file has too, such as a voyage in a war and in the life of
+// its captain. They show only when their own campaign is chosen. Shared campaigns can be hidden, so they do not count.
+export function twins(campaigns){
+  const known=new Set()
+  for(const {routes} of campaigns.filter(c=>!c.shared))for(const r of routes){
+    const key=[r.side,r.kind,r.years,r.names,r.dates,r.points].join('|')
+    r.twin=known.has(key)
+    known.add(key)
+  }
+}
+
 // From how many pixels per degree each route shows while many campaigns share the map. The longest advance
 // of each campaign comes first, then the others, retreats last. A route waits until there is room between
 // those before it: each cell of two degrees holds one line for every 22 pixels of its width.
@@ -69,6 +80,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
           return Object.assign(item,{places:courses[n].points,about,side,kind,years,lane:lane[n],colour:sides[side][0],names:[en,de],dates:[when,wann]})
         })}
       })}
+      twins(data.campaigns)
     }).catch(error=>{loading=null;throw error})
   }
   // A chosen campaign stays alone on the map until the visible years change.
@@ -87,7 +99,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
     clock=null
     mark()
   }
-  const routes=(campaigns,{years,noRoutes})=>campaigns.flatMap(c=>c.routes).filter(r=>(!noRoutes||r.kind==='f')&&!hidden.has(r.side)&&(focus||!years||overlaps(r.years,years)))
+  const routes=(campaigns,{years,noRoutes})=>campaigns.flatMap(c=>c.routes).filter(r=>(!noRoutes||r.kind==='f')&&!hidden.has(r.side)&&(focus||!r.twin&&(!years||overlaps(r.years,years))))
   // Loads the times of a campaign once and gives each of its ships a track.
   async function voyage(campaign){
     if(!campaign.days)return null
