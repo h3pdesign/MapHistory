@@ -14,7 +14,8 @@ import {language} from './i18n.js'
 //   arcs      optional lines that several shapes share. Rings then are lists of their numbers, ~n for
 //             line n backwards
 //   periods   optional [first year, English name, German name] for a button for each set of borders
-//   lands     [English name, German name, longitude, latitude] of regions, written small. A second line follows ' · '
+//   lands     [English name, German name, longitude, latitude] of regions, written small. A second line follows ' · '.
+//             First and last year can follow, if the borders change
 //   places    [rank 0-3, longitude, latitude, English name, German name, c town, f fort, p pirate haven or w wreck].
 //             First and last year can follow
 //   key       optional [tint, English name, German name] for a key to the colours
@@ -67,7 +68,7 @@ export function realmsMap(draw,folder,most){
     const own={
       shapes:shapes(data,1000),
       states:data.states.map(([en,de,lon,lat,tint])=>({name:[en,de],tint,points:[lon,lat],reach:0})),
-      lands:data.lands.map(([en,de,lon,lat])=>({name:[en,de],points:[lon,lat]}))
+      lands:data.lands.map(([en,de,lon,lat,first=-Infinity,last=Infinity])=>({name:[en,de],first,last,points:[lon,lat]}))
     }
     for(const s of own.shapes)own.states[s.state].reach=Math.max(own.states[s.state].reach,...s.rings.map(r=>r.reach))
     return own
@@ -210,7 +211,7 @@ export function realmsMap(draw,folder,most){
     const drawn=new Set(current(sheet.shapes,view.years).map(s=>s.state)),states=sheet.states.filter((s,i)=>drawn.has(i)&&shown(s,view))
     towns(0,0)
     if(size>5&&size<500)names(states,600,letters,ink.state,true)
-    if(size>20&&size<400)names(sheet.lands,'italic 500',letters*.85,ink.land,false)
+    if(size>20&&size<400)names(current(sheet.lands,view.years),'italic 500',letters*.85,ink.land,false)
     towns(1,3)
     ctx.restore()
   }
