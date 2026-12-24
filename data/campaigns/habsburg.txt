@@ -151,6 +151,9 @@ H a | Jovanović to Mostar | Jovanović nach Mostar | 31 July–5 August 1878 | 
 H a | Szápáry to Tuzla | Szápáry nach Tuzla | August–September 1878 | August–September 1878 | Šamac 18.467,45.06; Doboj 18.087,44.732; Gračanica 18.309,44.703; Tuzla 18.676,44.538
 
 + ww1/east1914 | C=H R=O E=I
++ ww1/east1915 | C=H R=O E=I
++ ww1/east1916 | C=H R=O E=I
++ ww1/balkans1916 | C=H R=O E=I
 + ww1/balkans1914 | C=H R=O E=I
 + ww1/italy | C=H E=I
 

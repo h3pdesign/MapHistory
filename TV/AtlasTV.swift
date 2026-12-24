@@ -33,9 +33,9 @@ struct AtlasTV: View {
         } stage: {
             AtlasMap(model:model,crosshair:full)
                 .onGeometryChange(for:CGSize.self) { $0.size } action: { stage=$0 }
+                .overlay(alignment:.bottomTrailing) {if !full {credit}}
                 .overlay(alignment:.topTrailing) {card.padding(28).padding(.top,full ? 30:8)}
                 .overlay(alignment:.bottom) {if full {Hint(text:hint)}}
-                .overlay(alignment:.bottomTrailing) {if !full {credit}}
                 .mapRemote(full) { model.camera.nudge($0,$1) } select: {
                     let projection=WorldProjection(size:stage,view:model.camera.view,gain:model.gain)
                     if model.pick(projection) {return}
@@ -88,7 +88,7 @@ struct AtlasTV: View {
     }
     @ViewBuilder private var card:some View {
         if !model.discovery,let event=model.selected {
-            EventCard(event:event,group:model.group,tr:tr,interactive:!full) { model.choose($0,near:model.group,centre:false) } follow: {
+            EventCard(model:model,event:event,group:model.group,tr:tr,interactive:!full,room:stage.height-(full ? 170:60)) { model.choose($0,near:model.group,centre:false) } follow: {
                 if let e=model.expeditions.first(where:{ $0.id==event.route }) {model.play([e])}
             } hunt: {model.play($0)} close: {model.closeEvent()}
         }else if full,let sail=model.sail {
@@ -256,8 +256,8 @@ private struct EventLayout {
     init(_ model:AtlasModel,_ projection:WorldProjection,german:Bool,crosshair:Bool) {
         guard !model.ranked.isEmpty else {return}
         let selected=model.selected,size=projection.size
-        // The map of the Second World War writes its date at the top.
-        let k=DrawnPicture.points,date=model.chart.id=="ww2" ? CGRect(x:size.width/2-135*k,y:0,width:270*k,height:58*k):CGRect.null
+        // The maps of the World Wars write their date at the top.
+        let k=DrawnPicture.points,date=["ww1","ww2"].contains(model.chart.id) ? CGRect(x:size.width/2-135*k,y:0,width:270*k,height:58*k):CGRect.null
         for group in model.groups(projection).reversed() {
             let active=selected.flatMap { s in group.items.first { $0.id==s.id } },event=active ?? group.items[0],count=group.items.count
             guard let p=projection.point(active?.position ?? group.point),projection.visible(p,margin:30) else {continue}
@@ -502,23 +502,37 @@ private struct TourChapters: View {
 // Cards -------------------------------------------------------------------------
 
 private struct EventCard: View {
+    let model:AtlasModel
     let event:Event
     let group:[Event]
     let tr:Lang
     let interactive:Bool
+    /// The height that the card may take.
+    let room:Double
     let pick:(Event)->Void
     let follow:()->Void
     let hunt:(AtlasData.Hunt)->Void
     let close:()->Void
     var body: some View {
-        let kind=EventKind.named(event.category),i=group.firstIndex { $0.id==event.id } ?? 0
+        let kind=EventKind.named(event.category)
         Card(tone:kind.color) {
+            ViewThatFits(in:.vertical) {
+                VStack(alignment:.leading,spacing:12) {parts()}
+                // A smaller drawing often saves the scrolling, for which the remote needs a button further down.
+                VStack(alignment:.leading,spacing:12) {parts(0.6)}
+                ScrollView {VStack(alignment:.leading,spacing:12) {parts(0.6)}.padding(8)}.clipped().padding(-8)
+            }
+        }.frame(width:560).frame(maxHeight:max(300,room),alignment:.top).focusSection()
+    }
+    @ViewBuilder private func parts(_ share:Double=1)->some View {
+        let kind=EventKind.named(event.category),i=group.firstIndex { $0.id==event.id } ?? 0,more=Connections.of(event)
             HStack(spacing:12) {
                 Text([event.date(tr),tr(event.place),tr(kind.name)].filter { !$0.isEmpty }.joined(separator:" · ")).font(.caption24).foregroundStyle(kind.color)
                 Spacer(minLength:0)
                 if interactive {IconButton(title:tr("Close","Schließen"),icon:"xmark",action:close)}
             }
             Text(tr(event.title)).font(.story(36)).fixedSize(horizontal:false,vertical:true)
+            if let more,more.picture != nil {Drawing(more:more,title:tr(event.title),tr:tr,share:share)}
             Text(tr(event.note)).font(.copy).lineSpacing(4).fixedSize(horizontal:false,vertical:true)
             Text([event.source,URL(string:event.url)?.host()?.replacing(/^www\./,with:"") ?? ""].filter { !$0.isEmpty }.joined(separator:" · ")).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(1)
             if interactive,!event.route.isEmpty {
@@ -530,6 +544,7 @@ private struct EventCard: View {
             if interactive,let battle=BattleInfo.of(event) {
                 NavigationLink(value:Destination.battle(battle.id)) {Label(tr("Open the animated battle","Animierte Schlacht öffnen"),systemImage:"flag.2.crossed.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
             }
+            if interactive {connected}
             if group.count>1 {
                 Divider().padding(.vertical,4)
                 HStack {
@@ -559,7 +574,29 @@ private struct EventCard: View {
                     }
                 }
             }
-        }.frame(width:560).focusSection()
+    }
+    /// Events before and after this one, and the other regions of an invention.
+    @ViewBuilder private var connected:some View {
+        let ties=model.ties(of:event),themes=model.themes(of:event)
+        if !ties.isEmpty {
+            Text(tr("Connected with","Verbunden mit")).font(.caption24).padding(.top,6)
+            ForEach(ties,id:\.event.id) { other,reason in
+                Button {model.visit(other)} label: {
+                    VStack(alignment:.leading,spacing:3) {
+                        row(other)
+                        Text(tr(reason)).font(.system(size:20)).opacity(0.75).lineLimit(3).fixedSize(horizontal:false,vertical:true)
+                    }
+                }.buttonStyle(.tv(.row)).accessibilityIdentifier("tie \(other.id)")
+            }
+        }
+        if !themes.isEmpty {
+            Text(tr("Part of these themes","Teil dieser Themen")).font(.caption24).padding(.top,6)
+            Flow(spacing:10) {
+                ForEach(themes) { theme in
+                    Button(tr(theme.name)) {model.visit(event,in:theme.id)}.buttonStyle(.tv(on:false,wraps:true))
+                }
+            }
+        }
     }
     private func row(_ other:Event)->some View {
         HStack(spacing:12) {
@@ -568,6 +605,32 @@ private struct EventCard: View {
             Spacer(minLength:8)
             Text(other.date(tr)).monospacedDigit().opacity(0.7).lineLimit(1).fixedSize()
         }.font(.system(size:21)).frame(maxWidth:.infinity,alignment:.leading)
+    }
+}
+
+/// The drawing of an invention, with where it comes from.
+private struct Drawing: View {
+    let more:Connections
+    let title:String
+    let tr:Lang
+    let share:Double
+    /// The card is laid out often while the map moves, so the file is read once.
+    @MainActor private static var last:(file:String,image:UIImage)?
+    @MainActor private static func image(_ file:String)->UIImage? {
+        if let last,last.file==file {return last.image}
+        guard let image=CollectionFiles.image("inventions/"+file,limit:1000) else {return nil}
+        last=(file,image)
+        return image
+    }
+    var body: some View {
+        VStack(alignment:.leading,spacing:4) {
+            if let file=more.picture,let image=Self.image(file) {
+                Image(uiImage:image).resizable().scaledToFit().frame(maxWidth:.infinity).frame(height:(more.patent==nil ? 190:260)*share)
+                    .accessibilityLabel(tr("Drawing: ","Zeichnung: ")+title)
+            }
+            Text(more.patent.map { tr("Patent drawing, US \($0[0].formatted(.number.locale(Locale(identifier:"en")))) (\($0[1]))","Patentzeichnung, US \($0[0].formatted(.number.locale(Locale(identifier:"de")))) (\($0[1]))") } ?? tr("Simplified drawing","Vereinfachte Zeichnung"))
+                .font(.system(size:19)).foregroundStyle(Color.quiet)
+        }
     }
 }
 

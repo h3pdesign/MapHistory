@@ -280,6 +280,32 @@ final class RemoteTests: XCTestCase {
         snapshot("Railways play")
     }
 
+    /// The card of an invention has its drawing, and leads to a linked event and to another region.
+    func testInvention() {
+        let app=launch("history",["-find","Morse telegraph line"])
+        let hit=app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Morse telegraph line'")).firstMatch
+        XCTAssertTrue(hit.waitForExistence(timeout:20))
+        focus(hit,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.images["Drawing: Morse telegraph line"].waitForExistence(timeout:10))
+        snapshot("Invention")
+        let tie=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'tie '")).firstMatch
+        let close=app.buttons["Close"]
+        remote.press(.right)
+        sleep(1)
+        focus(close,.up,in:app)
+        remote.press(.down)
+        sleep(1)
+        XCTAssertTrue(tie.hasFocus,"No focus on the first linked event")
+        snapshot("Linked events")
+        let name=tie.staticTexts.firstMatch.exists ? tie.staticTexts.firstMatch.label:tie.label
+        remote.press(.select)
+        sleep(3)
+        XCTAssertFalse(app.images["Drawing: Morse telegraph line"].exists,name)
+        XCTAssertTrue(close.exists)
+        snapshot("Linked event open")
+    }
+
     /// The siege of Syracuse goes from step to step.
     func testSyracuse() {
         let app=launch("history",["-region","ü"])

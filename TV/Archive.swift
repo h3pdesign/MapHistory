@@ -31,6 +31,17 @@ struct Event: Identifiable, Sendable {
     func date(_ tr:Lang)->String {(approximate ? tr("c. ","ca. "):"")+tr.year(year)}
 }
 
+/// The drawing of an invention and the events that belong together with an event, packed by scripts/tv-collections.mjs.
+struct Connections: Decodable, Sendable {
+    struct Tie:Decodable,Sendable {let id:Int;let reason:[String]}
+    let picture:String?
+    /// Number and year of the US patent from which the drawing comes.
+    let patent:[Int]?
+    let ties:[Tie]
+    private static let all:[String:Connections]=CollectionFiles.read("connections") ?? [:]
+    static func of(_ event:Event)->Connections? {all[String(event.id)]}
+}
+
 struct Stop: Identifiable, Sendable {
     let id: String
     let position: Position
