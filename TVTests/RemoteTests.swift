@@ -26,6 +26,8 @@ final class RemoteTests: XCTestCase {
             guard element.exists else {remote.press(direction);continue}
             if element.hasFocus {return}
             let from=current.frame,to=element.frame
+            // The focus of a menu lies on a part of its button.
+            if to.contains(CGPoint(x:from.midX,y:from.midY)) {return}
             if to.minY>=from.maxY-4 {remote.press(.down)}
             else if to.maxY<=from.minY+4 {remote.press(.up)}
             else {remote.press(to.midX>from.midX ? .right:.left)}
@@ -67,7 +69,7 @@ final class RemoteTests: XCTestCase {
 
     /// The website's own maps, drawn by its code. The Roman world opens with its map and the buttons that belong to it.
     func testRomanMap() {
-        let app=launch("history/4")
+        let app=launch("history/6")
         let credit=app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Itiner-e'")).firstMatch
         XCTAssertTrue(credit.waitForExistence(timeout:30))
         sleep(2)
@@ -86,7 +88,7 @@ final class RemoteTests: XCTestCase {
 
     /// Close up, a city shows its plan. In full screen the crosshair opens the card of a town.
     func testEgyptMap() {
-        let app=launch("history/3",["-at","31.13,29.976,7000"])
+        let app=launch("history/5",["-at","31.13,29.976,7000"])
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'OpenStreetMap'")).firstMatch.waitForExistence(timeout:30))
         sleep(2)
         snapshot("Giza")
@@ -158,7 +160,7 @@ final class RemoteTests: XCTestCase {
     }
 
     func testBattles() {
-        let app=launch("battles/9")
+        let app=launch("battles/waterloo")
         focus(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Hougoumont'")).firstMatch,.down,in:app)
         remote.press(.select)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Hougoumont'")).firstMatch.waitForExistence(timeout:10))
@@ -172,7 +174,7 @@ final class RemoteTests: XCTestCase {
     }
 
     func testTrafalgar() {
-        let app=launch("battles/1")
+        let app=launch("battles/trafalgar")
         remote.press(.playPause)
         sleep(38)
         remote.press(.playPause)
@@ -182,6 +184,62 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Capt Harvey'")).firstMatch.waitForExistence(timeout:10))
         snapshot("Trafalgar")
+    }
+
+    /// The sea in 3D: full screen with the remote, then the flat map and back.
+    func testSeaIn3D() {
+        let app=launch("battles/nile",["-phase","6.8"])
+        focus(app.buttons["Map"],.right,in:app)
+        remote.press(.select)
+        let view=app.buttons.matching(NSPredicate(format:"label CONTAINS 'View' OR label CONTAINS 'Ansicht'")).firstMatch
+        XCTAssertTrue(view.waitForExistence(timeout:10))
+        focus(app.buttons["Full screen"],.down,in:app)
+        remote.press(.select)
+        for press in [XCUIRemote.Button.left,.left,.up,.select,.right] {remote.press(press);usleep(500_000)}
+        remote.press(.playPause)
+        sleep(4)
+        snapshot("The Nile in 3D")
+        // Select may have opened the card of a ship. Back closes it first.
+        remote.press(.menu)
+        if !view.waitForExistence(timeout:3) {remote.press(.menu)}
+        XCTAssertTrue(view.waitForExistence(timeout:10))
+        focus(view,.down,in:app)
+        remote.press(.select)
+        // The open menu starts at the current choice, the flat map is next to it.
+        XCTAssertTrue(app.descendants(matching:.any).matching(NSPredicate(format:"label == '2D map'")).firstMatch.waitForExistence(timeout:10))
+        remote.press(.down)
+        usleep(600_000)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Map colours'")).firstMatch.waitForExistence(timeout:10))
+        snapshot("The Nile on the map")
+    }
+
+    /// Rome in 3D: another period, a place, the play button, and a building chosen in full screen.
+    func testCityIn3D() {
+        let app=launch("history/rome")
+        focus(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Augustus'")).firstMatch,.down,in:app)
+        remote.press(.select)
+        focus(app.buttons["Places"],.up,in:app)
+        remote.press(.select)
+        focus(app.buttons["Colosseum"],.down,in:app)
+        remote.press(.select)
+        // The Colosseum came later than Augustus, so the period changes too.
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Constantine'")).firstMatch.waitForExistence(timeout:10))
+        focus(app.buttons["View"],.up,in:app)
+        remote.press(.select)
+        focus(app.buttons["Full screen"],.down,in:app)
+        remote.press(.select)
+        sleep(4)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Colosseum"].waitForExistence(timeout:10))
+        snapshot("Colosseum")
+        remote.press(.menu)
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:10))
+        remote.press(.playPause)
+        // One period is left after Constantine.
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'After the Empire'")).firstMatch.waitForExistence(timeout:10))
+        snapshot("Rome plays")
     }
 
     func testPrivacy() {

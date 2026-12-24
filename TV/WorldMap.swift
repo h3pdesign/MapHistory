@@ -122,6 +122,13 @@ final class WorldCamera {
         view.lon=lon;view.lat=lat
         if let zoom {view.zoom=zoom}
     }
+    /// Keeps a moving traveller in the middle. A flight under way bends towards the new place and ends there.
+    func follow(lon:Double,lat:Double) {
+        guard var f=flight else {return jump(lon:lon,lat:lat)}
+        f.to.lon=f.from.lon+remainder(lon-f.from.lon,360)
+        f.to.lat=lat
+        flight=f
+    }
     func fly(lon:Double,lat:Double,zoom:Double,duration:Double?=nil) {
         var to=view
         to.lon=view.lon+remainder(lon-view.lon,360)
@@ -217,7 +224,7 @@ private struct WorldMesh: UIViewRepresentable {
         let near=p.patch
         let detail=SIMD4(Float(p.radius*scale)*rad,Float(1.5*scale),near==nil ? 0:1,Float(p.gain))
         // Seen from close up, tiles count from the middle of the view, which keeps their places exact.
-        let spots=near==nil ? relief.spots:relief.places.map { $0.z<0 ? SIMD4(0,0,-1,0):SIMD4(Float(remainder($0.x-p.view.lon,360)),Float($0.y-p.view.lat),Float($0.z),0) }
+        let spots=near==nil ? relief.spots:relief.places.map { $0.z<0 ? SIMD4(0,0,-1,0):SIMD4(Float(remainder($0.x-p.view.lon,360)),Float($0.y-p.view.lat),Float($0.z),Float($0.w)) }
         let focus=SIMD4(Float(p.view.lon)*rad,Float(p.view.lat)*rad,p.view.flat ? 1:0,Float(dem.relief*p.gain))
         let ground=tone?.globe ?? [],colours=(0..<4).map { ground.isEmpty ? SIMD3<Float>.zero:ground[$0] }
         let extra:[Float]=[ground.isEmpty ? 0:1,tone?.id==BattleTone.original.id ? 0.88:1,0,0]
