@@ -1,0 +1,219 @@
+# Buda, Pest and Budapest from the 13th century to today. Roman Aquincum has a plan of its own.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|1244|1950||-||poly:19.0267,47.5046 19.0287,47.5055 19.0335,47.5050 19.0347,47.5029 19.0351,47.5008 19.0382,47.4993 19.0386,47.4975 19.0419,47.4954 19.0413,47.4938 19.0393,47.4945 19.0353,47.4982 19.0289,47.5023
+g|9|1230|1400|~|-||poly:19.0490,47.4950 19.0535,47.4965 19.0560,47.4935 19.0550,47.4895 19.0510,47.4905
+g|9|1400|1720|~|-||poly:19.0480,47.4975 19.0539,47.4978 19.0590,47.4957 19.0614,47.4918 19.0619,47.4897 19.0560,47.4862 19.0500,47.4912
+g|9|1250|1870|~|-||poly:19.0347,47.5030 19.0320,47.5065 19.0330,47.5125 19.0400,47.5135 19.0415,47.5050 19.0450,47.4940 19.0480,47.4895 19.0440,47.4885 19.0390,47.4925 19.0419,47.4938 19.0419,47.4954 19.0386,47.4978 19.0382,47.4995 19.0351,47.5010
+g|9|1300|1870|~|-||poly:19.0400,47.5380 19.0400,47.5450 19.0480,47.5450 19.0480,47.5380
+g|9|1720|1870|~|-||poly:19.0480,47.4975 19.0450,47.5060 19.0455,47.5115 19.0554,47.5106 19.0635,47.5053 19.0703,47.4968 19.0705,47.4918 19.0700,47.4862 19.0650,47.4805 19.0560,47.4862 19.0500,47.4912
+g|9|1870|1950|~|-||poly:19.0460,47.5115 19.0480,47.5250 19.0650,47.5350 19.0850,47.5270 19.0980,47.5100 19.1000,47.4950 19.0950,47.4770 19.0800,47.4650 19.0650,47.4780 19.0560,47.4862 19.0500,47.4912 19.0450,47.5060
+g|9|1870|1950|~|-||poly:19.0200,47.5180 19.0330,47.5300 19.0400,47.5450 19.0490,47.5450 19.0440,47.5250 19.0400,47.5135 19.0415,47.5050 19.0450,47.4940 19.0560,47.4800 19.0600,47.4720 19.0450,47.4650 19.0250,47.4750 19.0150,47.4950 19.0180,47.5100
+g|9|1950|||-||built:budapest_today,30
+h|0|||~|-||waters:45000
+r|3|1300||~|-||net:19.0267,47.5046 19.0287,47.5055 19.0335,47.5050 19.0347,47.5029 19.0351,47.5008 19.0382,47.4993 19.0386,47.4975 19.0419,47.4954 19.0413,47.4938 19.0393,47.4945 19.0353,47.4982 19.0289,47.5023
+r|3|1250||~|-||net:19.0490,47.4950 19.0535,47.4965 19.0560,47.4935 19.0550,47.4895 19.0510,47.4905 - poly:19.0267,47.5046 19.0287,47.5055 19.0335,47.5050 19.0347,47.5029 19.0351,47.5008 19.0382,47.4993 19.0386,47.4975 19.0419,47.4954 19.0413,47.4938 19.0393,47.4945 19.0353,47.4982 19.0289,47.5023
+r|3|1400||~|-||net:19.0480,47.4975 19.0539,47.4978 19.0590,47.4957 19.0614,47.4918 19.0619,47.4897 19.0560,47.4862 19.0500,47.4912 - poly:19.0267,47.5046 19.0287,47.5055 19.0335,47.5050 19.0347,47.5029 19.0351,47.5008 19.0382,47.4993 19.0386,47.4975 19.0419,47.4954 19.0413,47.4938 19.0393,47.4945 19.0353,47.4982 19.0289,47.5023 - poly:19.0490,47.4950 19.0535,47.4965 19.0560,47.4935 19.0550,47.4895 19.0510,47.4905
+r|3|1720||~|-||net:19.0347,47.5030 19.0320,47.5065 19.0330,47.5125 19.0400,47.5135 19.0415,47.5050 19.0450,47.4940 19.0480,47.4895 19.0440,47.4885 19.0390,47.4925 19.0419,47.4938 19.0419,47.4954 19.0386,47.4978 19.0382,47.4995 19.0351,47.5010 - poly:19.0267,47.5046 19.0287,47.5055 19.0335,47.5050 19.0347,47.5029 19.0351,47.5008 19.0382,47.4993 19.0386,47.4975 19.0419,47.4954 19.0413,47.4938 19.0393,47.4945 19.0353,47.4982 19.0289,47.5023 - poly:19.0490,47.4950 19.0535,47.4965 19.0560,47.4935 19.0550,47.4895 19.0510,47.4905 - poly:19.0480,47.4975 19.0539,47.4978 19.0590,47.4957 19.0614,47.4918 19.0619,47.4897 19.0560,47.4862 19.0500,47.4912
+r|3|1750||~|-||net:19.0400,47.5380 19.0400,47.5450 19.0480,47.5450 19.0480,47.5380 - poly:19.0267,47.5046 19.0287,47.5055 19.0335,47.5050 19.0347,47.5029 19.0351,47.5008 19.0382,47.4993 19.0386,47.4975 19.0419,47.4954 19.0413,47.4938 19.0393,47.4945 19.0353,47.4982 19.0289,47.5023 - poly:19.0490,47.4950 19.0535,47.4965 19.0560,47.4935 19.0550,47.4895 19.0510,47.4905 - poly:19.0480,47.4975 19.0539,47.4978 19.0590,47.4957 19.0614,47.4918 19.0619,47.4897 19.0560,47.4862 19.0500,47.4912 - poly:19.0347,47.5030 19.0320,47.5065 19.0330,47.5125 19.0400,47.5135 19.0415,47.5050 19.0450,47.4940 19.0480,47.4895 19.0440,47.4885 19.0390,47.4925 19.0419,47.4938 19.0419,47.4954 19.0386,47.4978 19.0382,47.4995 19.0351,47.5010
+r|3|1810||~|-||net:19.0480,47.4975 19.0450,47.5060 19.0455,47.5115 19.0554,47.5106 19.0635,47.5053 19.0703,47.4968 19.0705,47.4918 19.0700,47.4862 19.0650,47.4805 19.0560,47.4862 19.0500,47.4912 - poly:19.0267,47.5046 19.0287,47.5055 19.0335,47.5050 19.0347,47.5029 19.0351,47.5008 19.0382,47.4993 19.0386,47.4975 19.0419,47.4954 19.0413,47.4938 19.0393,47.4945 19.0353,47.4982 19.0289,47.5023 - poly:19.0490,47.4950 19.0535,47.4965 19.0560,47.4935 19.0550,47.4895 19.0510,47.4905 - poly:19.0480,47.4975 19.0539,47.4978 19.0590,47.4957 19.0614,47.4918 19.0619,47.4897 19.0560,47.4862 19.0500,47.4912 - poly:19.0347,47.5030 19.0320,47.5065 19.0330,47.5125 19.0400,47.5135 19.0415,47.5050 19.0450,47.4940 19.0480,47.4895 19.0440,47.4885 19.0390,47.4925 19.0419,47.4938 19.0419,47.4954 19.0386,47.4978 19.0382,47.4995 19.0351,47.5010 - poly:19.0400,47.5380 19.0400,47.5450 19.0480,47.5450 19.0480,47.5380
+r|3|1880||~|-||net:19.0460,47.5115 19.0480,47.5250 19.0650,47.5350 19.0850,47.5270 19.0980,47.5100 19.1000,47.4950 19.0950,47.4770 19.0800,47.4650 19.0650,47.4780 19.0560,47.4862 19.0500,47.4912 19.0450,47.5060 - poly:19.0267,47.5046 19.0287,47.5055 19.0335,47.5050 19.0347,47.5029 19.0351,47.5008 19.0382,47.4993 19.0386,47.4975 19.0419,47.4954 19.0413,47.4938 19.0393,47.4945 19.0353,47.4982 19.0289,47.5023 - poly:19.0490,47.4950 19.0535,47.4965 19.0560,47.4935 19.0550,47.4895 19.0510,47.4905 - poly:19.0480,47.4975 19.0539,47.4978 19.0590,47.4957 19.0614,47.4918 19.0619,47.4897 19.0560,47.4862 19.0500,47.4912 - poly:19.0347,47.5030 19.0320,47.5065 19.0330,47.5125 19.0400,47.5135 19.0415,47.5050 19.0450,47.4940 19.0480,47.4895 19.0440,47.4885 19.0390,47.4925 19.0419,47.4938 19.0419,47.4954 19.0386,47.4978 19.0382,47.4995 19.0351,47.5010 - poly:19.0400,47.5380 19.0400,47.5450 19.0480,47.5450 19.0480,47.5380 - poly:19.0480,47.4975 19.0450,47.5060 19.0455,47.5115 19.0554,47.5106 19.0635,47.5053 19.0703,47.4968 19.0705,47.4918 19.0700,47.4862 19.0650,47.4805 19.0560,47.4862 19.0500,47.4912
+r|3|1885||~|-||net:19.0200,47.5180 19.0330,47.5300 19.0400,47.5450 19.0490,47.5450 19.0440,47.5250 19.0400,47.5135 19.0415,47.5050 19.0450,47.4940 19.0560,47.4800 19.0600,47.4720 19.0450,47.4650 19.0250,47.4750 19.0150,47.4950 19.0180,47.5100 - poly:19.0267,47.5046 19.0287,47.5055 19.0335,47.5050 19.0347,47.5029 19.0351,47.5008 19.0382,47.4993 19.0386,47.4975 19.0419,47.4954 19.0413,47.4938 19.0393,47.4945 19.0353,47.4982 19.0289,47.5023 - poly:19.0490,47.4950 19.0535,47.4965 19.0560,47.4935 19.0550,47.4895 19.0510,47.4905 - poly:19.0480,47.4975 19.0539,47.4978 19.0590,47.4957 19.0614,47.4918 19.0619,47.4897 19.0560,47.4862 19.0500,47.4912 - poly:19.0347,47.5030 19.0320,47.5065 19.0330,47.5125 19.0400,47.5135 19.0415,47.5050 19.0450,47.4940 19.0480,47.4895 19.0440,47.4885 19.0390,47.4925 19.0419,47.4938 19.0419,47.4954 19.0386,47.4978 19.0382,47.4995 19.0351,47.5010 - poly:19.0400,47.5380 19.0400,47.5450 19.0480,47.5450 19.0480,47.5380 - poly:19.0480,47.4975 19.0450,47.5060 19.0455,47.5115 19.0554,47.5106 19.0635,47.5053 19.0703,47.4968 19.0705,47.4918 19.0700,47.4862 19.0650,47.4805 19.0560,47.4862 19.0500,47.4912 - poly:19.0460,47.5115 19.0480,47.5250 19.0650,47.5350 19.0850,47.5270 19.0980,47.5100 19.1000,47.4950 19.0950,47.4770 19.0800,47.4650 19.0650,47.4780 19.0560,47.4862 19.0500,47.4912 19.0450,47.5060
+r|2|1870|||-||net:main
+e|3|1846|||-||net:rail
+h|0||||Danube|Donau|l:19.0445,47.5010
+w|0|1250|||Walls of Buda|Mauern von Buda|line:19.0267,47.5046 19.0287,47.5055 19.0335,47.5050 19.0347,47.5029 19.0351,47.5008 19.0382,47.4993 19.0386,47.4975 19.0419,47.4954 19.0413,47.4938 19.0393,47.4945 19.0353,47.4982 19.0289,47.5023 19.0267,47.5046
+w|0|1470|1800|~|Wall of Pest|Mauer von Pest|line:19.0485,47.4975 19.0539,47.4978 19.0590,47.4957 19.0614,47.4918 19.0619,47.4897 19.0560,47.4862
+j|0|1244|||Buda|Buda (Ofen)|l:19.0318,47.5035
+j|0|1230|||Pest||l:19.0555,47.4920
+j|1|1250|||Víziváros (Water Town)|Víziváros (Wasserstadt)|l:19.0375,47.5075
+j|1|1300|||Óbuda (Old Buda)|Óbuda (Altofen)|l:19.0440,47.5415
+j|1|1690|1933||Tabán||l:19.0420,47.4915
+j|1|1790|||Lipótváros (Leopoldstadt)||l:19.0510,47.5040
+j|1|1777|||Terézváros (Theresienstadt)||l:19.0600,47.5060
+j|1|1777|||Józsefváros (Josefstadt)||l:19.0690,47.4930
+j|1|1792|||Ferencváros (Franzstadt)||l:19.0650,47.4850
+j|1|1882|||Erzsébetváros (Elisabethstadt)||l:19.0680,47.5000
+j|2|1838|||Margaret Island|Margareteninsel|l:19.0470,47.5270
+v|0|1686|1700|~|Destroyed in the siege of 1686|Bei der Belagerung 1686 zerstört|poly:19.0267,47.5046 19.0287,47.5055 19.0335,47.5050 19.0347,47.5029 19.0351,47.5008 19.0382,47.4993 19.0386,47.4975 19.0419,47.4954 19.0413,47.4938 19.0393,47.4945 19.0353,47.4982 19.0289,47.5023
+v|0|1838|1841|~|Flood of 1838|Hochwasser von 1838|poly:19.0480,47.4975 19.0455,47.5060 19.0530,47.5080 19.0635,47.5040 19.0700,47.4960 19.0700,47.4870 19.0650,47.4805 19.0560,47.4862 19.0500,47.4912
+v|0|1945|1955|~|Castle hill, destroyed in the siege of 1945|Burgberg, bei der Belagerung 1945 zerstört|poly:19.0267,47.5046 19.0287,47.5055 19.0335,47.5050 19.0347,47.5029 19.0351,47.5008 19.0382,47.4993 19.0386,47.4975 19.0419,47.4954 19.0413,47.4938 19.0393,47.4945 19.0353,47.4982 19.0289,47.5023
+r|0|1876|||Andrássy Avenue|Andrássy út|road:Andrássy út
+r|0|1720|||Váci utca||road:Váci utca
+r|1|1896|||Grand Boulevard|Großer Ring|road:Teréz körút+road:Erzsébet körút+road:József körút+road:Ferenc körút+road:Szent István körút
+r|1|1800|||Little Boulevard|Kleiner Ring|road:Károly körút+road:Múzeum körút+road:Vámház körút
+r|1|1720|||Király utca||road:Király utca
+r|1|1720|||Rákóczi út||road:Rákóczi út
+r|1|1720|||Üllői út||road:Üllői út
+r|1|1250|||Fő utca||road:Fő utca
+r|1|1250|||Úri utca||road:Úri utca
+f|1|1851|||Citadella||at:19.0469,47.4872,1000
+x|0|1767|1849|~|Pontoon bridge|Schiffbrücke|way:19.0428,47.4972 19.0478,47.4958,8
+x|1|1902|||Fisherman's Bastion|Fischerbastei|l:19.0349,47.5022
+f|0|1265|||Buda Castle|Burg von Buda|at:19.0396,47.4962,3000
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+x|0|1902|||Parliament|Parlament|at:19.045919,47.50705,13795
+x|0|1849|||Chain Bridge|Kettenbrücke|l:19.04353,47.49891
+a|0|1896|||Heroes' Square|Heldenplatz|at:19.077766,47.514886,15675
+t|0|1905|||St. Stephen's Basilica|St.-Stephans-Basilika|at:19.054016,47.500794,4262
+s|0|1884|||Hungarian State Opera House|Ungarische Staatsoper|at:19.058158,47.50287,4979
+t|0|1269|||Matthias Church|Matthiaskirche|at:19.034211,47.502012,1827
+s|0|2017|||Puskás Aréna||at:19.097162,47.503058,6123
+x|0|1906|||Museum of Fine Arts|Szépművészeti Múzeum|at:19.076365,47.516218,11392
+t|0|1859|||Dohány Street Synagogue|Große Synagoge|at:19.060868,47.496102,1997
+s|0|2013|||Groupama Arena|Groupama Aréna|at:19.094308,47.475405,18016
+x|0|1847|||Hungarian National Museum|Ungarisches Nationalmuseum|at:19.062884,47.491184,6431
+x|0|1884|||Budapest Keleti railway station|Budapest Keleti pályaudvar|at:19.08394,47.50048,15592
+x|1|1907|||Franz Liszt Academy of Music|Franz-Liszt-Musikakademie|at:19.064549,47.503338,2484
+x|1|1880|||Andrássy út 60 (House of Terror)|Andrássy út 60 (Haus des Terrors)|at:19.065019,47.506897,608
+b|1|1806|||Sándor Palace|Sándor-Palast|at:19.03782,47.49802,2266
+x|1|1903|||Elisabeth Bridge|Elisabethbrücke|l:19.04917,47.49083
+s|1|1953|2017||Ferenc Puskás Stadium|Puskás Ferenc Stadion|l:19.09820,47.50309
+o|1|1811|||City Park|Stadtwäldchen|at:19.087602,47.514576,1021052
+x|1|1877|||Budapest-Nyugati railway station|Budapest Nyugati pályaudvar|at:19.057218,47.510514,12816
+m|1|1913|||Széchenyi thermal bath|Széchenyi-Heilbad|at:19.082522,47.518435,12538
+x|1|1897|||Great Market Hall|Große Markthalle|at:19.058994,47.486575,9527
+s|1|2002|||National Theatre|Nationaltheater|at:19.070877,47.470831,3524
+x|1|1896|||Hall of Arts|Kunsthalle Budapest|at:19.078903,47.513914,4107
+x|1|1937|||Petőfi Bridge|Petőfibrücke|l:19.06333,47.47889
+x|1|1861|||Budapest-Déli railway station|Budapest Déli pályaudvar|l:19.02500,47.49944
+x|1|1995|||Rákóczi Bridge|Rákóczi-Brücke|l:19.06750,47.46861
+s|1|2003|||László Papp Budapest Sports Arena|Papp László Budapest Sportaréna|at:19.105373,47.502029,17738
+o|1|1866|||Budapest Zoo & Botanical Garden|Zoo Budapest|at:19.087602,47.514576,1021052
+x|1|1944|1945||Ghetto of 1944|Ghetto von 1944|l:19.06444,47.49889
+n|1|1847|||Fiume Road Graveyard|Fiumei Úti Sírkert|at:19.092721,47.49404,565254
+s|1|2002|||Müpa Budapest||at:19.071632,47.469644,9545
+s|1|2016|||Hidegkuti Nándor Stadion|Hidegkuti-Nándor-Stadion|at:19.107918,47.490928,9916
+x|1|1918|||Hotel Gellért||at:19.052183,47.483846,8002
+a|1|1900|||Szabadság tér|Szabadság-Platz|at:19.050544,47.503749,16463
+x|1|2022|||Museum of Ethnography|Ethnografisches Museum Budapest|at:19.080657,47.512167,10145
+s|1|1911|2013||Stadion Albert Flórián|Albert Flórián Stadion|l:19.09611,47.47528
+m|1|1572|||Rudas Baths|Rudas-Bad|at:19.047812,47.489088,160
+s|1|2017|||Danube Arena|Dagály-Schwimmarena|at:19.06211,47.541163,3011
+s|1|2023|||National Athletics Centre|Nemzeti Atlétikai Központ|at:19.068613,47.463072,23189
+m|1|1572|||Rác Baths|Rác-Bad|at:19.043327,47.490561,2938
+x|1|2004|||Holocaust Memorial Center|Holokauszt Emlékközpont|at:19.07384,47.483663,918
+s|1|1911|||Erkel Theatre|Erkel-Theater|at:19.076946,47.496781,4471
+t|2|1761|||Church of Saint Anne|St. Annenkirche|at:19.038371,47.505587,1028
+x|2|1861|||Budapest-Kelenföld railway station|Budapest-Kelenföld Bahnhof|at:19.021618,47.464923,1185
+m|2|1565|||Király Thermal Bath|Király-Bad|at:19.038178,47.510569,458
+s|2|1896|||Comedy Theatre of Budapest|Vígszínház|at:19.051429,47.512605,2265
+t|2|1896|||Szilágyi Dezső tér Reformed Church|Reformierte Kirche am Szilágyi-Dezső-Platz|at:19.038979,47.503815,584
+x|2|2014|||Memorial for the victims of the German occupation|Gedenkstätte für die Opfer der deutschen Besatzung|l:19.05028,47.50472
+x|2|1899|||Geological Museum of Budapest|Königlich ungarische Geologische Anstalt|at:19.097587,47.50548,2036
+t|2|1873|||Rumbach Street synagogue|Synagoge (Rumbach utca)|at:19.058889,47.497871,639
+t|2|1821|||Óbuda Synagogue|Synagoge Obuda|at:19.045931,47.537029,820
+n|2|1894|||Farkasréti Cemetery|Friedhof Farkasrét|at:19.001917,47.484343,380810
+t|2|1888|||Újlaki Synagogue|Synagoge Leó-Frankel-Straße|at:19.037234,47.521526,723
+x|2|1897|||Danube Palace||l:19.04917,47.50028
+x|2|1877|||Connective Railway Bridge|Verbindungsbahnbrücke|l:19.06733,47.46843
+x|2|1965|||Semmelweis Museum of Medical History|Semmelweis-Museum für Medizingeschichte|l:19.04321,47.49335
+x|2|1946|||Kossuth Bridge|Kossuthbrücke|l:19.04500,47.50639
+s|2|1896|||Millenáris Sporttelep||at:19.094101,47.505767,1315
+t|2|1725|||Nativity of Virgin Mary church|Universitätskirche|at:19.058098,47.490727,899
+t|2|1791|||Cathedral of the Assumption|Metropolitankirche der Entschlafung der Gottesmutter|at:19.050905,47.493362,755
+b|2|1894|||Anantara New York Palace Budapest Hotel||at:19.070698,47.498607,2622
+t|2|1741|||Church of Stigmatisation of Saint Francis of Assisi|Kirche zu den Wundmalen des hl. Franziskus|at:19.038524,47.507368,754
+t|2|1808|||Lutheran church, Deák tér|Evangelische Kirche (Deák tér)|at:19.054683,47.497196,767
+x|2|1910|||Anker Palace||at:19.055661,47.49791,1807
+t|2|1907|1909||Dózsa György Street Synagogue|Synagoge György-Dózsa-Straße|l:19.06720,47.52230
+t|2|1756|||Church of the Visitation in Újlak||at:19.037092,47.527436,626
+x|2|2018|||MOL Campus||at:19.060139,47.467699,5466
+s|2|2019|||Illovszky Rudolf Stadion||at:19.079677,47.536469,7405
+t|2|1732|||Saint Anne Servite Church||at:19.053638,47.495239,712
+x|2|1875|||Castle Bazaar|Burggarten-Basar|at:19.042676,47.49472,1292
+x|2|1910|||Kelenföld power station|Kraftwerk Kelenföld|at:19.055498,47.463229,203
+x|2|1953|||Koller Gallery and Auction House|Koller Galerie und Auktionshaus|at:19.032888,47.503636,229
+t|2|1785|||Saint Elizabeth of Hungary Church, Alsó-Víziváros||at:19.038539,47.502161,722
+t|2|1830|||Kálvin Square Reformed Church|Reformierte Kirche am Calvinplatz|at:19.061215,47.488529,839
+x|2|1867|2005||Józsefváros railway station|Bahnhof Budapest-Józsefváros|l:19.09110,47.49080
+t|2|1757|||St Elisabeth Church|Sankt-Elisabeth-Kirche|at:19.076325,47.501141,1425
+n|2|1874|||Salgotarjani Street Jewish Cemetery|Jüdischer Friedhof Salgótarjáni utca|at:19.099063,47.491537,48180
+o|2|1950|2013||Vidám Park||l:19.08284,47.51979
+t|2|1933|||Városmajor Church||at:19.021133,47.506048,806
+t|2|1765|||Saint Michael Church, Budapest District V|St. Michael|at:19.054435,47.490399,640
+t|2|1742|1949||St. Demetrius Serbian Orthodox Cathedral||l:19.04370,47.49188
+t|2|1938|||Saint Emeric Cistercian Church in Budapest 11||at:19.042265,47.478843,1377
+t|2|1809|||Saint Teresa of Ávila Church||at:19.062941,47.502923,1101
+s|2|1903|1940||Király Színház|Königstheater|l:19.06715,47.50403
+s|2|1837|||Magyar Theatre|Magyar Theater|at:19.072791,47.503304,1400
+t|2|1913|||Reformed church, Budapest District VII||at:19.073702,47.50756,793
+t|2|1754|||Saint Florian Greek Catholic chapel||at:19.03798,47.511257,243
+x|2|1902|||Former building of Postal Savings Bank Budapest|Postsparkasse|at:19.052301,47.504343,1948
+s|2|1916|||Uránia National Movie Theater||at:19.065076,47.49528,514
+t|2|1891|||Sacred Heart Church|Herz-Jesu-Kirche|at:19.068519,47.490518,558
+t|2|1814|||Saint Joseph Church, Budapest District VIII||at:19.075604,47.489818,1157
+t|2|1905|||Evangelical-Lutheran Church of Budapest-Fasor|Evangelische Kirche (Erzsébetváros)|at:19.075888,47.508556,448
+t|2|1915|||Queen of the Rosary Church|Rózsafüzér Királynéja-templom|at:19.090893,47.506,1517
+t|2|1934|||Pasarét Franciscan Church||at:18.992982,47.523878,444
+x|2|1926|||Postal Palace||at:19.024069,47.5063,2324
+t|2|1940|||Pozsonyi Road Reformed Church||at:19.053206,47.521983,498
+t|2|1933|||Parish Church of St. Margaret||at:19.060579,47.516818,1121
+t|2|1749|||Saints Peter and Paul church||at:19.044542,47.538652,773
+t|2|1938|||Lutheran Church, Angyalföld||at:19.064692,47.521719,415
+t|2|1982|||Saint Martin (and Nicholas of Flüe) Church, Vizafogó||at:19.069409,47.537657,253
+t|3|1936|||Saint Vincent de Paul church in Középsőferencváros||at:19.078506,47.475692,1210
+t|3|1931|||Our Lady of Hungary church in Tisztviselőtelep||at:19.096034,47.479094,1465
+t|3|1935|||Remembrance Church, Józsefváros||at:19.093549,47.477886,527
+t|3|1908|||Perpetual Adoration Church||at:19.076265,47.483142,865
+x|3|1911|||Népszínház utca 37.||l:19.07814,47.49422
+t|3|1880|||Greek Catholic Church in Budapest District VII||at:19.076915,47.501269,1621
+x|3|1885|||House of the Hungarian Millennium|Millenniumshaus|at:19.088057,47.512187,1201
+s|3|1982|1999||Budapest Sportcsarnok||l:19.10539,47.50194
+s|3|1997|||Elek Gyula Aréna||at:19.117808,47.482522,2061
+t|3|1928|||Saint Thérèse of Lisieux Church||at:19.105324,47.49951,436
+t|3|1929|||St. Leslie church of Angyalföld||at:19.08203,47.530874,1085
+o|3|1975|||Jókai Garden||at:18.993256,47.497836,26040
+x|3|1890|||Thonet House|Thonet-Haus|at:19.051771,47.49477,617
+x|3|1906|||Török Bank||at:19.052488,47.495376,357
+s|3|1988|||Karinthy Theatre||at:19.029017,47.470605,692
+t|3|1984|||Budapest Congress Centre|Kongresszentrum Budapest|at:19.022326,47.488495,5001
+s|3|2014|||Tüskecsarnok||at:19.057786,47.471565,5078
+t|3|1929|||Reformed church in Kelenföld||at:19.047048,47.47365,448
+s|3|2005|||Gólem Színház||at:19.063446,47.501022,862
+s|3|1976|||Radnóti Theatre||at:19.061316,47.503103,409
+t|3|1886|||Vasvári Pál Street Synagogue||at:19.060707,47.501379,232
+s|3|1875|1965||Budapest Folk Theatre|Volkstheater Budapest|l:19.07007,47.49664
+s|3|1991|||Merlin Theatre||at:19.056309,47.496139,856
+x|3|1946|1948||Manci Bridge|Manci híd|l:19.04367,47.51681
+x|3|1895|||Margit híd HÉV station||l:19.03928,47.51483
+x|3|1975|||Szépvölgyi út HÉV station||l:19.04013,47.52727
+x|3|1972|||Batthyány tér HÉV station||l:19.03930,47.50680
+t|3|1935|||Lutheran church of Óbuda||at:19.039387,47.536949,418
+x|3|1970|||Faluház||at:19.037242,47.541562,6179
+b|3|1902|||Stock Exchange Palace|Ehemaliger Börsenpalast|at:19.049179,47.503742,8430
+t|3|1927|||Hegedűs Gyula utcai zsinagóga||at:19.053011,47.512261,794
+t|3|1870|||Dessewffy Street synagogue||at:19.056943,47.504951,262
+s|3|1978|||Játékszín||at:19.058374,47.508072,883
+x|3|1912|||Pest Central District Court||at:19.051185,47.508747,5321
+s|3|2013|||Budapest Music Center||at:19.061114,47.485687,1098
+x|3|1895|||National Casino|Nemzeti Kaszinó|at:19.058756,47.494439,1447
+a|3|1933|||Harminckettesek tere||l:19.07140,47.48930
+x|3|1883|||Soroksári út railway station||l:19.08360,47.45750
+t|3|1903|||Petrus Canisius church||at:19.075989,47.478799,337
+t|3|1930|||Holy Cross Church, Külsőferencváros||at:19.108797,47.471316,729
+o|3|1874|||Botanical Garden||l:19.08560,47.48390
+x|3|1894|||Rákóczi Rd., 57 (Luther courtyard)||l:19.07489,47.49807
+x|3|1938|||A Farkasréti temető ravatalozója és új árkádsora||at:19.005225,47.48443,1434
+x|3|1874|||Városmajor tram depot||l:19.01361,47.50889
+x|3|1870|||Main post office of Pest||l:19.05193,47.49447
+s|3|1911|||Pesti Theatre of Budapest|Pesti Theater|at:19.052386,47.494742,383
+s|3|1970|||Szkéné Színház||at:19.055552,47.481435,13694
+x|3|1979|||Kelenföldi Városközpont||at:19.032762,47.464246,7012
+m|3|1854|1954||Elizabeth Salt Bath||l:19.03459,47.46934
+x|3|1936|||Lágymányosi zsinagóga||at:19.037929,47.476504,897
+x|3|1894|||Dezső Kosztolányi High School||at:19.024777,47.504811,792
+t|3|1925|||Városmajor Chapel||at:19.021705,47.506098,302
+n|3|1885|1963||Németvölgy cemetery||l:19.02143,47.48922
+x|3|1901|||Nova Irodalmi Intézet||at:19.060518,47.503699,890
+s|3|1909|||Paulay Ede utca 35.||at:19.059532,47.501377,664
+t|3|1926|||Church of Christ the King in Rózsadomb||at:19.024767,47.512945,495
+n|3|1796|1930||Tabán cemetery||l:19.02710,47.48900
+b|3|1883|||Bobula Palace||at:19.065438,47.507056,682
+a|3|2000|||Kéthly Anna Square||at:19.065607,47.498352,974
+t|3|1931|||Church of Heroes||at:19.060755,47.496434,373
+s|3|2001|||National Dance Theater|Nationales Tanztheater|at:19.03782,47.49802,2266
+s|3|1842|1937||Budai Színkör||l:19.03307,47.49679
+f|3|1601|||Karakas pasha tower||at:19.037053,47.496426,161
+x|3|1881|||Andrássy út 88–90.||l:19.06889,47.50979
+x|3|1884|||Andrássy út MÁV Railway House||at:19.070101,47.508841,3247

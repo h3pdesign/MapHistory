@@ -1,0 +1,222 @@
+# Warsaw from the dukes of Masovia to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|1300|1621|~|-||poly:21.0103,52.2512 21.0087,52.2497 21.0100,52.2483 21.0135,52.2474 21.0152,52.2485 21.0137,52.2507 21.0115,52.2518
+g|9|1408|1621|~|-||poly:21.0103,52.2512 21.0118,52.2518 21.0110,52.2550 21.0060,52.2560 21.0040,52.2532 21.0075,52.2515
+g|9|1621|1770|~|-||poly:21.0150,52.2555 21.0040,52.2562 20.9985,52.2525 20.9980,52.2460 21.0030,52.2400 21.0115,52.2365 21.0190,52.2320 21.0235,52.2350 21.0205,52.2430 21.0165,52.2480
+g|9|1650|1860|~|-||poly:21.0290,52.2560 21.0380,52.2580 21.0450,52.2545 21.0400,52.2490 21.0290,52.2515
+g|9|1770|1870|~|-||poly:21.0120,52.2600 20.9850,52.2580 20.9750,52.2450 20.9850,52.2330 21.0000,52.2250 21.0150,52.2150 21.0280,52.2110 21.0330,52.2200 21.0300,52.2330 21.0235,52.2400 21.0165,52.2480
+g|9|1870|1950|~|-||poly:21.0100,52.2650 20.9750,52.2620 20.9600,52.2500 20.9600,52.2300 20.9800,52.2150 21.0000,52.2050 21.0200,52.2000 21.0400,52.2050 21.0420,52.2200 21.0320,52.2330 21.0235,52.2400 21.0165,52.2480
+g|9|1870|1950|~|-||poly:21.0180,52.2600 21.0300,52.2700 21.0500,52.2650 21.0650,52.2500 21.0600,52.2400 21.0450,52.2380 21.0350,52.2430
+g|9|1950|||-||built:warsaw_today,30
+h|0|||~|-||waters:45000
+r|3|1300||~|-||net:21.0103,52.2512 21.0087,52.2497 21.0100,52.2483 21.0135,52.2474 21.0152,52.2485 21.0137,52.2507 21.0115,52.2518
+r|3|1408||~|-||net:21.0103,52.2512 21.0118,52.2518 21.0110,52.2550 21.0060,52.2560 21.0040,52.2532 21.0075,52.2515 - poly:21.0103,52.2512 21.0087,52.2497 21.0100,52.2483 21.0135,52.2474 21.0152,52.2485 21.0137,52.2507 21.0115,52.2518
+r|3|1700||~|-||net:21.0150,52.2555 21.0040,52.2562 20.9985,52.2525 20.9980,52.2460 21.0030,52.2400 21.0115,52.2365 21.0190,52.2320 21.0235,52.2350 21.0205,52.2430 21.0165,52.2480 - poly:21.0103,52.2512 21.0087,52.2497 21.0100,52.2483 21.0135,52.2474 21.0152,52.2485 21.0137,52.2507 21.0115,52.2518 - poly:21.0103,52.2512 21.0118,52.2518 21.0110,52.2550 21.0060,52.2560 21.0040,52.2532 21.0075,52.2515
+r|3|1780||~|-||net:21.0290,52.2560 21.0380,52.2580 21.0450,52.2545 21.0400,52.2490 21.0290,52.2515 - poly:21.0103,52.2512 21.0087,52.2497 21.0100,52.2483 21.0135,52.2474 21.0152,52.2485 21.0137,52.2507 21.0115,52.2518 - poly:21.0103,52.2512 21.0118,52.2518 21.0110,52.2550 21.0060,52.2560 21.0040,52.2532 21.0075,52.2515 - poly:21.0150,52.2555 21.0040,52.2562 20.9985,52.2525 20.9980,52.2460 21.0030,52.2400 21.0115,52.2365 21.0190,52.2320 21.0235,52.2350 21.0205,52.2430 21.0165,52.2480
+r|3|1790||~|-||net:21.0120,52.2600 20.9850,52.2580 20.9750,52.2450 20.9850,52.2330 21.0000,52.2250 21.0150,52.2150 21.0280,52.2110 21.0330,52.2200 21.0300,52.2330 21.0235,52.2400 21.0165,52.2480 - poly:21.0103,52.2512 21.0087,52.2497 21.0100,52.2483 21.0135,52.2474 21.0152,52.2485 21.0137,52.2507 21.0115,52.2518 - poly:21.0103,52.2512 21.0118,52.2518 21.0110,52.2550 21.0060,52.2560 21.0040,52.2532 21.0075,52.2515 - poly:21.0150,52.2555 21.0040,52.2562 20.9985,52.2525 20.9980,52.2460 21.0030,52.2400 21.0115,52.2365 21.0190,52.2320 21.0235,52.2350 21.0205,52.2430 21.0165,52.2480 - poly:21.0290,52.2560 21.0380,52.2580 21.0450,52.2545 21.0400,52.2490 21.0290,52.2515
+r|3|1880||~|-||net:21.0100,52.2650 20.9750,52.2620 20.9600,52.2500 20.9600,52.2300 20.9800,52.2150 21.0000,52.2050 21.0200,52.2000 21.0400,52.2050 21.0420,52.2200 21.0320,52.2330 21.0235,52.2400 21.0165,52.2480 - poly:21.0103,52.2512 21.0087,52.2497 21.0100,52.2483 21.0135,52.2474 21.0152,52.2485 21.0137,52.2507 21.0115,52.2518 - poly:21.0103,52.2512 21.0118,52.2518 21.0110,52.2550 21.0060,52.2560 21.0040,52.2532 21.0075,52.2515 - poly:21.0150,52.2555 21.0040,52.2562 20.9985,52.2525 20.9980,52.2460 21.0030,52.2400 21.0115,52.2365 21.0190,52.2320 21.0235,52.2350 21.0205,52.2430 21.0165,52.2480 - poly:21.0290,52.2560 21.0380,52.2580 21.0450,52.2545 21.0400,52.2490 21.0290,52.2515 - poly:21.0120,52.2600 20.9850,52.2580 20.9750,52.2450 20.9850,52.2330 21.0000,52.2250 21.0150,52.2150 21.0280,52.2110 21.0330,52.2200 21.0300,52.2330 21.0235,52.2400 21.0165,52.2480
+r|3|1890||~|-||net:21.0180,52.2600 21.0300,52.2700 21.0500,52.2650 21.0650,52.2500 21.0600,52.2400 21.0450,52.2380 21.0350,52.2430 - poly:21.0103,52.2512 21.0087,52.2497 21.0100,52.2483 21.0135,52.2474 21.0152,52.2485 21.0137,52.2507 21.0115,52.2518 - poly:21.0103,52.2512 21.0118,52.2518 21.0110,52.2550 21.0060,52.2560 21.0040,52.2532 21.0075,52.2515 - poly:21.0150,52.2555 21.0040,52.2562 20.9985,52.2525 20.9980,52.2460 21.0030,52.2400 21.0115,52.2365 21.0190,52.2320 21.0235,52.2350 21.0205,52.2430 21.0165,52.2480 - poly:21.0290,52.2560 21.0380,52.2580 21.0450,52.2545 21.0400,52.2490 21.0290,52.2515 - poly:21.0120,52.2600 20.9850,52.2580 20.9750,52.2450 20.9850,52.2330 21.0000,52.2250 21.0150,52.2150 21.0280,52.2110 21.0330,52.2200 21.0300,52.2330 21.0235,52.2400 21.0165,52.2480 - poly:21.0100,52.2650 20.9750,52.2620 20.9600,52.2500 20.9600,52.2300 20.9800,52.2150 21.0000,52.2050 21.0200,52.2000 21.0400,52.2050 21.0420,52.2200 21.0320,52.2330 21.0235,52.2400 21.0165,52.2480
+r|2|1870|||-||net:main
+e|3|1845|||-||net:rail
+h|0||||Vistula|Weichsel|l:21.0250,52.2465
+w|0|1339|1700|~|Walls of the Old Town|Mauern der Altstadt|line:21.0103,52.2512 21.0087,52.2497 21.0100,52.2483 21.0135,52.2474
+w|0|1621|1770|~|Sigismund's rampart|Sigismundwall|line:21.0140,52.2560 21.0040,52.2562 20.9985,52.2525 20.9980,52.2460 21.0030,52.2400 21.0115,52.2365 21.0190,52.2320 21.0235,52.2350
+w|0|1770|1875|~|Lubomirski rampart|Lubomirski-Wall|line:21.0120,52.2600 20.9850,52.2580 20.9750,52.2450 20.9850,52.2330 21.0000,52.2250 21.0150,52.2150 21.0280,52.2110 21.0330,52.2200
+w|0|1940|1943|~|Wall of the Warsaw Ghetto|Mauer des Warschauer Ghettos|line:20.9750,52.2520 20.9900,52.2545 20.9985,52.2540 21.0035,52.2495 21.0010,52.2445 21.0030,52.2400 21.0050,52.2370 21.0000,52.2335 20.9880,52.2325 20.9830,52.2370 20.9750,52.2430 20.9750,52.2520
+j|0|1940|1943||Warsaw Ghetto|Warschauer Ghetto|l:20.9900,52.2470
+v|0|1943|1950|~|Ghetto, levelled in 1943|Ghetto, 1943 eingeebnet|poly:20.9750,52.2520 20.9900,52.2545 20.9985,52.2540 21.0035,52.2495 21.0010,52.2445 20.9750,52.2430
+v|0|1944|1950|~|Destroyed after the uprising of 1944|Nach dem Aufstand von 1944 zerstört|poly:21.0150,52.2555 21.0040,52.2562 21.0035,52.2495 21.0010,52.2445 20.9750,52.2430 20.9850,52.2330 21.0000,52.2250 21.0150,52.2150 21.0280,52.2180 21.0310,52.2330 21.0235,52.2400 21.0165,52.2480
+v|1|1794|1800|~|Praga, stormed in 1794|Praga, 1794 gestürmt|poly:21.0290,52.2560 21.0380,52.2580 21.0450,52.2545 21.0400,52.2490 21.0290,52.2515
+j|0|1300|||Old Town|Altstadt|l:21.0118,52.2497
+j|0|1408|||New Town|Neustadt|l:21.0080,52.2537
+j|0|1648|||Praga||l:21.0380,52.2530
+j|1|1770|||Wola||l:20.9720,52.2370
+j|1|1770|||Śródmieście||l:21.0110,52.2300
+j|1|1770|||Powiśle||l:21.0260,52.2380
+j|2|1916|||Mokotów||l:21.0220,52.2040
+j|2|1916|||Ochota||l:20.9830,52.2140
+j|2|1916|||Żoliborz||l:20.9830,52.2670
+r|0|1400|||Krakowskie Przedmieście||road:Krakowskie Przedmieście
+r|0|1640|||Nowy Świat||road:Nowy Świat
+r|1|1823|||Jerozolimskie Avenue|Aleje Jerozolimskie|road:Aleje Jerozolimskie
+r|1|1766|||Ujazdowskie Avenue|Aleje Ujazdowskie|road:Aleje Ujazdowskie
+r|1|1757|||Marszałkowska||road:Marszałkowska
+r|1|1408|||Freta||road:Freta
+r|1|1500|||Długa||road:Długa
+r|1|1500|||Senatorska||road:Senatorska
+r|2|1700|||Świętokrzyska||road:Świętokrzyska
+r|2|1700|||Miodowa||road:Miodowa
+a|0|1300|||Old Town Market|Altmarkt|l:21.0122,52.2498
+a|1|1791|||Theatre Square|Theaterplatz|l:21.0118,52.2441
+b|0|1666|1944|~|Saxon Palace|Sächsisches Palais|rect:21.0112,52.2411,60,220,160
+s|0|1833|||Grand Theatre|Großes Theater|at:21.0105,52.2432,3000
+x|1|1845|1944|~|Vienna Station|Wiener Bahnhof|l:21.0095,52.2303
+x|1|1975|||Central Station|Zentralbahnhof|l:21.0030,52.2288
+b|0|1984|||Royal Castle (rebuilt)|Königsschloss (wieder aufgebaut)|at:21.0143,52.2479,3000
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+x|0|1816|||University of Warsaw|Universität Warschau|l:21.01917,52.24028
+s|0|2011|||Kazimierz Górski National Stadium|Nationalstadion|at:21.045677,52.239397,99588
+b|0|1955|||Palace of Culture and Science|Kulturpalast|at:21.005798,52.231766,28229
+f|0|1619|1944||Royal Castle|Königliches Schloss Warschau|l:21.01417,52.24778
+x|0|1938|||National Museum|Nationalmuseum Warschau|at:21.026032,52.231854,8967
+t|0|1390|||St. John's Archcathedral|Johanneskathedrale|at:21.013671,52.248882,1966
+x|0|1747|||Załuski Library|Załuski-Bibliothek|l:21.00750,52.24539
+x|0|2013|||POLIN Museum of the History of Polish Jews|POLIN Museum der Geschichte der polnischen Juden|at:20.993161,52.249372,4228
+x|0|1901|||Warsaw University of Technology|Technische Universität Warschau|at:21.009545,52.220769,6686
+x|0|1644|||Sigismund's Column|Sigismundssäule|l:21.01339,52.24725
+b|0|1766|||Łazienki Park|Łazienki-Park|l:21.03278,52.21278
+b|0|1689|||Łazienki Palace|Łazienki-Palast|at:21.035806,52.215056,1388
+s|1|1930|||Polish Army Stadium|Stadion Miejski Legii Warszawa im. Marszałka Józefa Piłsudskiego|at:21.041678,52.220468,26612
+b|1|1643|||Presidential Palace|Präsidentenpalast|at:21.015166,52.243019,4526
+x|1|2022|||Varso|Varso Tower|at:20.998995,52.228497,3345
+b|1|1730|||Belweder|Belvedere|at:21.027632,52.213131,1864
+n|1|1792|||Powązki Cemetery|Powązki-Friedhof|at:20.968683,52.250444,415266
+x|1|1999|||Warsaw Trade Tower||at:20.982455,52.2354,2805
+x|1|1908|||Tram power station (Uprising Museum)|Straßenbahnkraftwerk (Museum des Aufstands)|at:20.9811,52.232245,2949
+x|1|1948|||Monument to the Ghetto Heroes|Warschauer Ghetto-Ehrenmal|l:20.99389,52.24972
+t|1|1696|||Holy Cross Church|Heilig-Kreuz Kirche|at:21.01676,52.238736,1998
+x|1|1835|1944||Pawiak||l:20.99056,52.24639
+x|1|2016|||Warsaw Spire||l:20.98472,52.23306
+t|0|1878|1943||Great Synagogue|Große Synagoge Warschau|l:21.00240,52.24459
+b|1|1823|||Staszic Palace|Staszic-Palast|at:21.018024,52.237599,3067
+x|1|1919|||Warszawa Zachodnia train station|Warszawa Zachodnia|at:20.964689,52.220162,34442
+f|1|1624|||Ujazdów Castle|Schloss Ujazdowski|at:21.030768,52.219513,2805
+x|1|1859|||Ostrogski Palace (Chopin Museum)|Palais Ostrogski (Chopin-Museum)|l:21.02296,52.23665
+x|1|1925|||Tomb of the Unknown Soldier|Grabmal des unbekannten Soldaten|l:21.01139,52.24111
+t|1|1912|1926||Alexander Nevsky Cathedral|Alexander-Newski-Kathedrale|l:21.01276,52.24123
+b|1|1641|||Kazimierz Palace|Kazimierz-Palast|at:21.020285,52.240663,1519
+o|1|1727|||Saxon Garden|Sächsischer Garten|at:21.0085,52.24071,150388
+x|1|2016|||Złota 44||at:21.002445,52.231214,2089
+x|1|2007|||Złote Tarasy||at:21.002445,52.230071,25374
+a|1|1942|1943||Umschlagplatz in Warsaw ghetto|Umschlagplatz am Warschauer Ghetto|l:20.98908,52.25231
+t|1|1901|||St. Florian's Cathedral|Kathedrale St. Michael und St. Florian|l:21.03080,52.25170
+n|1|1912|||Powązki Military Cemetery|Soldatenfriedhof Powązki|at:20.953386,52.258576,230492
+b|1|1683|||Krasiński Palace|Krasiński-Palast|at:21.003842,52.249256,1982
+o|1|1928|||Warsaw Zoo|Zoologischer Garten Warschau|at:21.021972,52.258547,381591
+x|1|2003|||InterContinental Warsaw|InterContinental Warschau|at:21.002454,52.232382,1719
+f|1|1548|1944||Warsaw Barbican|Barbakan|l:21.01013,52.25057
+x|1|2006|||Rondo 1|Rondo 1-B|at:20.999512,52.232855,4611
+t|2|1825|||St. Alexander's Church|Alexanderkirche|at:21.022375,52.229109,562
+x|2|1866|||Warszawa Wschodnia Osobowa railway station|Warszawa Wschodnia Osobowa|at:21.052844,52.250899,633
+x|2|1931|||Medical University of Warsaw|Medizinische Universität Warschau|at:20.98549,52.205945,1255
+x|2|1999|||Warsaw University Library|Universitätsbibliothek Warschau|at:21.025068,52.242643,10566
+x|2|1785|||Jabłonowski Palace, town hall|Palais Jabłonowski, Rathaus|at:21.009603,52.244716,2610
+f|0|1834|||Warsaw Citadel|Zitadelle Warschau|l:21.00000,52.26500
+t|2|1454|||St. Anne's Church|Annakirche|at:21.014359,52.246212,1693
+n|2|1806|||Okopowa Street Jewish Cemetery|Jüdischer Friedhof an der Okopowa-Straße|at:20.974403,52.247824,323903
+b|2|1686|||Czapski Palace|Czapski-Palast|at:21.015066,52.23941,1192
+t|2|1867|||Cathedral of St. Mary Magdalene|Maria-Magdalena-Kathedrale|at:21.033257,52.254809,648
+x|2|1914|||Poniatowski Bridge|Poniatowski-Brücke|l:21.04141,52.23601
+t|2|1898|||Nożyk Synagogue|Nożyk-Synagoge|at:21.001075,52.236076,576
+t|2|1681|||Carmelite Church|Karmeliterkirche|at:21.015635,52.243443,1266
+t|2|1609|||Jesuit Church|Jesuitenkirche|at:21.013168,52.249001,798
+x|2|2010|||Copernicus Science Centre|Wissenschaftszentrum Kopernikus|at:21.0286,52.241776,9150
+b|2|1746|||Sapieha Palace|Sapieha-Palast|at:21.006584,52.254496,2028
+t|2|1411|||Church of the Visitation of the Blessed Virgin Mary|Mariä-Empfängnis-Kirche|at:21.009017,52.254306,968
+x|2|1830|||Nicolaus Copernicus Monument|Nikolaus-Kopernikus-Denkmal|l:21.01799,52.23817
+x|2|2012|||Keret House|Keret-Haus|at:20.989157,52.237748,8
+t|2|1701|||Field Cathedral of the Polish Army|Feldkathedrale der Polnischen Armee|l:21.00667,52.24889
+t|2|1761|||Visitationist Church|Visitantinnen-Kirche|at:21.017317,52.241184,1153
+a|2|1724|||Three Crosses Square|Plac Trzech Krzyży|at:21.022549,52.228698,27603
+x|2|1880|||Warszawa Gdańska station|Bahnhof Warszawa Gdańska|at:20.994571,52.258485,1444
+a|2|1955|||Parades Square|Defiladenplatz|at:21.00862,52.232203,1615
+b|2|1698|||Copper-Roof Palace|Palast unter dem Blechdach|at:21.01627,52.247238,1190
+t|2|1692|||St. Kazimierz Church|St. Kasimir|at:21.008827,52.253207,359
+s|2|1953|||Torwar Hall|Torwar-Halle|at:21.042167,52.222447,10846
+x|2|1934|||Prudential skyscraper|Prudential-Hochhaus|at:21.012308,52.235658,1818
+n|2|1950|||Soviet Military Cemetery|Sowjetischer Militärfriedhof|at:20.987645,52.201904,179979
+o|2|1896|||Ujazdów Park|Ujazdowski-Park|at:21.025793,52.222039,49585
+s|2|1928|||Stadion Polonii Warszawa|Polonia-Warschau-Stadion|at:21.000528,52.255216,3946
+b|2|1740|||Branicki Palace|Branicki-Palast (Miodowa)|at:21.011873,52.246927,1872
+t|2|1603|||St. Hyacinth's Church|Hyazinthkirche|at:21.009413,52.251395,1819
+t|2|1353|||St. Martin's Church|Martinskirche|at:21.012222,52.248244,1080
+t|2|1782|||Holy Trinity Church|Dreifaltigkeitskirche|at:21.011444,52.238581,1157
+b|2|1642|1944||Brühl Palace|Brühlsches Palais|l:21.01083,52.24194
+x|2|1863|||Warszawa Wileńska station|Warszawa Wileńska|at:21.03799,52.255276,28316
+x|2|1971|||Łazienkowski Bridge|Łazienkowski-Brücke|l:21.04920,52.22530
+x|2|1902|||Mokotów Prison|Gefängnis Mokotów|at:21.011217,52.207534,1858
+b|2|1766|||Potocki Palace|Potocki-Palast|at:21.013729,52.242543,2524
+x|2|1931|2016||Warsaw Railway Museum|Eisenbahnmuseum Warschau|l:20.98726,52.22625
+x|2|1900|||Zachęta|Galeria Zachęta|at:21.011491,52.239241,2205
+a|2|1765|||Krasiński Square|Krasiński-Platz|at:21.005199,52.24931,18173
+t|2|1927|||Church of the Holiest Saviour|Erlöserkirche|at:21.017864,52.219191,1585
+x|2|2000|||Świętokrzyski Bridge|Świętokrzyski-Brücke|l:21.03317,52.24140
+s|2|1928|||Ateneum Theatre||at:21.03286,52.237214,1314
+n|2|1884|||Cmentarz Bródnowski||at:21.035517,52.280046,1045673
+x|2|1993|||Katyń Museum|Katyn-Museum|l:21.00469,52.26101
+b|2|1775|||Myślewicki Palace|Myślewicki-Palast|at:21.038216,52.215513,356
+t|2|1894|1923||Church of the Archangel Michael||l:21.02560,52.22030
+b|2|1762|||Mostowski Palace|Mostowski-Palast|at:20.998372,52.246366,4507
+x|2|1949|||Śląsko-Dąbrowski Bridge|Śląsko-Dąbrowski-Brücke|l:21.02200,52.24926
+x|2|1878|||Hotel Europejski||at:21.01506,52.241927,3742
+x|2|1643|||Warsaw Arsenal|Arsenal|at:21.002048,52.246116,1701
+t|2|1717|||Church of the Holy Spirit|Heilig-Geist-Kirche|l:21.00901,52.25048
+n|2|1834|||Orthodox Cemetery|Orthodoxer Friedhof|at:20.937922,52.226703,90770
+t|2|1883|||All Saints Church|Allerheiligenkirche|at:21.003488,52.235187,2584
+b|2|1680|||Palace of the Four Winds|Palast zu den vier Winden|at:21.003887,52.24705,1485
+b|3|1622|||Pałac Biskupów Krakowskich w Warszawie|Palast der Bischöfe von Krakau|at:21.011147,52.245919,2005
+b|3|1593|||Primate's Palace|Primas-Palast|at:21.012561,52.245459,2907
+x|3|1959|||Gdański Bridge|Gdański-Brücke|l:21.01061,52.26107
+x|3|1955|||Warszawa Stadion railway station|Warszawa Stadion|l:21.04389,52.24444
+x|3|1928|||Sejm (parliament)|Sejm (Parlament)|l:21.02861,52.22567
+x|3|1754|||Collegium Nobilium||l:21.00719,52.24842
+s|3|1901|||Warsaw Philharmonic Concert Hall|Nationalphilharmonie|l:21.01120,52.23448
+t|3|1680|||Church of St. Anthony of Padua|Antoniuskirche|l:21.00650,52.24278
+t|3|1611|||St. Lawrence's Church||at:20.944195,52.227031,438
+n|3|1792|||Evangelical Cemetery of the Augsburg Confession|Evangelisch-Augsburgischer Friedhof|at:20.971877,52.24275,72348
+t|3|1732|||Church of the Nativity of the Blessed Virgin Mary|Mariä-Geburt-Kirche|at:20.995146,52.242827,799
+x|3|1785|||Tyszkiewicz Palace|Tyszkiewicz-Palast|l:21.01722,52.24056
+x|3|1954|||Warszawa Powiśle railway station|Warszawa Powiśle|l:21.02778,52.23361
+x|3|1975|||Intraco I||at:20.996671,52.254539,2924
+x|3|1999|||Atlas Tower||at:20.991367,52.22477,2126
+x|3|2021|||Warsaw Unit||at:20.986049,52.230209,2476
+t|3|1728|||Church of John the Baptist|Johannes-von-Gott-Kirche|at:21.000699,52.253517,636
+t|3|1681|||Church of the transfiguration of Jesus Christ|Verklärung-Christi-Kirche|at:21.009642,52.246866,756
+n|3|1780|||Bródno Jewish Cemetery|Jüdischer Friedhof in Bródno|at:21.036868,52.271701,130013
+t|3|1903|||Polish Catholic Cathedral of the Holy Spirit|Kathedrale des Heiligen Geistes|at:21.04503,52.216353,381
+x|3|1913|||Hotel Polonia Palace|Hotel Polonia|at:21.010359,52.229098,2530
+t|3|1905|||St. John Climacus's Orthodox Church||at:20.946481,52.22794,386
+n|3|1792|||Protestant Reformed Cemetery|Evangelisch-Reformierter Friedhof|at:20.972678,52.240224,17715
+t|3|1896|||St. Augustine's Church||at:20.988592,52.244593,1893
+b|3|1728|||Przebendowski Palace|Przebendowski-Palast|at:21.004264,52.245389,978
+a|3|1952|||Constitution Square|Plac Konstytucji|at:21.016183,52.222381,25949
+s|3|1792|||Theatre in Royal Łazienki|Freilichttheater im Lazienki-Garten|at:21.036698,52.21375,489
+x|3|1931|||Średnicowy Bridge|Średnicowy-Brücke|l:21.03750,52.23880
+x|3|2024|||Vistula pedestrian and bicycle bridge||l:21.02561,52.24631
+t|3|1642|||Church of Our Lady of Loreto||at:21.027687,52.256679,872
+o|3|1905|||Skaryszewski Park|Skaryszew-Park|at:21.055568,52.242266,402536
+x|3|2001|||Praga Koneser Center|Praga-Zentrum Koneser|l:21.04389,52.25444
+n|3|1945|||Warsaw Insurgents Cemetery|Friedhof der Warschauer Aufständischen|at:20.93401,52.226647,15967
+x|3|2008|||Warszawa Aleje Jerozolimskie railway station||l:20.94083,52.20611
+n|3|1867|||Powązki Tatar Cemetery|Tatarisch-Islamischer Friedhof|at:20.964995,52.25302,5500
+x|3|1974|||Warszawa Reduta Ordona railway station||l:20.94806,52.21444
+n|3|1890|||Cmentarz Karaimski|Karaitenfriedhof|at:20.941777,52.232718,1097
+x|3|2020|||The Warsaw Hub||at:20.984487,52.229099,305
+o|3|1958|||Park Morskie Oko||at:21.030302,52.203889,59775
+b|3|1712|||Lubomirski Palace|Lubomirski-Palast|at:21.001418,52.239435,1168
+b|3|1701|||Wesslow Palace|Wessel-Palast|at:21.013769,52.243711,582
+b|3|1875|||Konstanty Zamoyski Palace|Zamoyski-Palast|at:21.024052,52.234443,490
+f|3|1827|||Xth Pavilion of the Citadel Warsaw|X. Pavillon der Zitadelle Warschau|at:21.001305,52.266538,2046
+s|3|1748|||Operalnia||l:21.00861,52.24056
+b|3|1770|||Symonowicz Palace|Symonowicz-Palast|at:21.041412,52.227747,258
+x|3|1927|||Warszawa Raków||l:20.93583,52.19444
+x|3|1985|||Warszawa Wola||at:20.961428,52.221878,764
+x|3|2025|||The Bridge||at:20.98357,52.233117,1552
+t|3|1880|||Calvinist Church|Reformierte Kirche|at:20.996695,52.243265,1586
+o|3|1676|||Krasiński Garden|Krasiński-Garten|at:21.002294,52.24815,76092
+x|3|1845|||Vienna Station|Dworzec Wiedeński|l:21.00944,52.22972
+t|3|1883|||Church of Saints Peter and Paul|St. Peter und Paul|at:21.007452,52.226503,1412
+t|3|1783|||Graveyard chapel of St. Barbara church|Barbarakirche|at:21.00784,52.226089,132
+b|3|1776|||White House in Łazienki|Weißes Haus|at:21.03156,52.215295,223
+o|3|1819|||Warsaw University Botanical Garden|Botanischer Garten Warschau|at:21.028291,52.217481,32101
+s|3|1953|||RKS Skra Stadium||at:20.992172,52.214811,17344
+b|3|1880|||Sikorski Palace|Palais Sikorski|at:20.9897,52.227959,485
+s|3|1949|||TR Warszawa||at:21.021139,52.214985,999
+b|3|1643|||Kazanowski Palace|Kazanowski-Palast|at:21.015365,52.24508,2104
+b|3|1731|||Małachowski Palace|Małachowski-Palais|at:21.012598,52.24639,440
+t|3|1818|1944||Holy Trinity Church||l:21.01146,52.24761
+w|3|1201|||City walls of Warsaw|Stadtmauer|l:21.00953,52.24978
+b|3|1875|||Janasz Palace|Janasz-Palast|at:21.005667,52.237299,272
+t|3|1936|||Divine Mercy and Saint Faustina church||at:20.983492,52.239928,368
+x|3|2000|||City Gate||at:20.982219,52.237334,2207
