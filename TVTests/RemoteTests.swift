@@ -174,15 +174,26 @@ final class RemoteTests: XCTestCase {
     }
 
     /// Every battle of the website opens. In a debug build, data that the app cannot read stop it.
-    func testEveryBattle() {
-        for id in ["june","stvincent","camperdown","nile","copenhagen","algeciras","gibraltar","finisterre","trafalgar","ortegal","sandomingo","grandport","lissa",
-                   "marengo","austerlitz","jena","eylau","wagram","salamanca","borodino","leipzig"] {
+    private func open(_ battles:[String]) {
+        for id in battles {
             let app=launch("battles/"+id)
             XCTAssertTrue(app.buttons["Phases"].waitForExistence(timeout:15),id)
             sleep(1)
             XCTAssertEqual(app.state,.runningForeground,id)
             app.terminate()
         }
+    }
+    func testLandBattles() {
+        open(["marengo","austerlitz","jena","eylau","wagram","salamanca","borodino","leipzig","waterloo",
+                   "gravelotte","sedan"])
+    }
+    func testSeaBattles() {
+        open(["june","genoa","cornwallis","groix","hyeres","audierne","stvincent","camperdown","nile",
+                   "toryisland","maltaconvoy","guillaumetell","copenhagen","algeciras","gibraltar"])
+    }
+    func testLaterSeaBattles() {
+        open(["puloaura","finisterre","trafalgar","ortegal","sandomingo","dardanelles","athos","zealandpoint","vsevolod",
+                   "basqueroads","grandport","lissa","tamatave","pirano","lyngor"])
     }
 
     /// The card of the Bismarck plays the hunt by day and hour, on the map of its region.
