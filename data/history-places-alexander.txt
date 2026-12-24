@@ -22,3 +22,6 @@ SagalaP 74.53 32.49 Sagala · Sialkot
 CtesiphonP 44.581 33.094 Ctesiphon~Ktesiphon
 Drangiana 62.11 32.37 Phrada · Drangiana~Phrada · Drangiane
 Zeugma2 36.87 36.6 Gindarus · Syria (approximate)~Gindaros · Syrien (ungefähr)
+Naqsh 52.874 29.988 Naqsh-e Rustam~Naqsch-e Rostam
+AiKhanoum 69.408 37.165 Ai Khanoum
+NisaP 58.198 37.965 Nisa

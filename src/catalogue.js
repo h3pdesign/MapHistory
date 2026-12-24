@@ -167,6 +167,10 @@ export function catalogue(openRoute,showRoutes){
   }
 }
 
+export async function expeditions(){
+  const {pages}=await (await load('manifest.json')).json()
+  return (await Promise.all(Array.from({length:pages},async(_,i)=>(await load('index-'+i+'.json')).json()))).flat()
+}
 export async function findExpedition(id){
   const {pages}=await (await load('manifest.json')).json()
   for(let i=0;i<pages;i++){

@@ -139,7 +139,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
   }
   function places(ctx,view,boxes=[]){
     if(!map)return
-    const {size,place}=begin(ctx,view),{globe,w,h}=view,solid=strength(view.alpha),taken=[...boxes]
+    const {size,place}=begin(ctx,view),{globe,w,h}=view,solid=strength(view.alpha),taken=boxes
     ctx.save()
     ctx.textBaseline='middle';ctx.lineJoin='round';ctx.textAlign='center'
     const near=Math.max(0,Math.log2(size/8)),letters=Math.min(20,8+near*2.4)

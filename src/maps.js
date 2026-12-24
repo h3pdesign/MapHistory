@@ -10,12 +10,17 @@
 //   rivers    box west, south, east, north in which the map draws its own rivers
 //   closeUps  boxes west, south, east, north with their closest zoom. Keep in step with
 //             AtlasModel.closest on Apple TV.
+//   span      first and last year that the map describes, for the view of all maps of a period in
+//             periodMap.js. Without it the map counts for a century from its year
+//   box       west, south, east, north of what it draws. Maps outside the view do not load there
+//   routes    its file in public/campaigns, if any. Its routes stay when a later map replaces the borders
 //   load      gives a function (draw)=>({load,base,places}), see siteMap.js and romanMap.js.
 //             base(ctx,view) and places(ctx,view,boxes) run on every frame. view.years holds the first
 //             and last visible year in History of the World. An optional controls(host,api) fills a
 //             box in the history panel when the map appears or the language changes. api has
 //             setYears(first,last), setYears() for all, camera(lon,lat,zoom) and home().
-//             campaignMap.js draws army routes this way
+//             campaignMap.js draws army routes this way. view.together is set where several maps share the view
+// places must add the space that it uses to boxes itself, because further maps can follow.
 // A region without a map of its own needs only id, year, group and area.
 const entries=Object.values(import.meta.glob('./maps/*.js',{eager:true,import:'default'})).sort((a,b)=>a.year-b.year)
 export const maps=entries.filter(m=>m.load)
@@ -26,7 +31,7 @@ const greek={year:-800,area:{id:'G',name:['Greek world','Griechische Welt'],view
 const dated=[greek,...entries.filter(m=>m.area)].sort((a,b)=>a.year-b.year)
 export const areaGroups=[
   {name:['Overview','Überblick'],areas:[
-    {id:'A',name:['All regions','Alle Regionen'],view:[20,36,2]},
+    {id:'A',name:['All regions','Alle Regionen'],view:[20,36,2],years:[100,200]},
     {id:'U',name:['Europe','Europa'],view:[14,47,3]},
     {id:'M',name:['Mediterranean','Mittelmeer'],view:[19,37,3.8]}
   ]},
