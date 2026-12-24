@@ -400,16 +400,18 @@ export function createBattle(data,battles,choose){
   // Names of ships, the most important first, where they do not cover one another.
   const rank=units.map((u,i)=>i).sort((a,b)=>weight(b)-weight(a))
   function weight(i){const s=sea?.ships[i];return s?(s.flag?3:0)+({'Three-decker':2,'Two-decker':1}[units[i][1]]||0)+(sea.views.some(([code])=>code===s.code)?4:0):0}
+  const beside=[]
   function names(){
     const flat=relief.hidden,boxes=[],u=flat?1200/Math.max(1,scene.clientWidth):1,size=(flat?11.5:13)*u
-    const box=(x,y,w,h)=>[x-w,y-h,x+w,y+h],hit=b=>flat&&(b[0]<0||b[2]>1200)||boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])
+    const box=(x,y,w,h)=>[x-w,y-h,x+w,y+h],hit=(b,own)=>flat&&(b[0]<0||b[2]>1200)||boxes.some(o=>o!==own&&b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])
     // On the map a name stands beside its ship and keeps clear of the others.
     const here=flat?units.map(unit=>{
       const at=place(unit,t)
       if(!at)return null
       const r=bows[unit[1]][0]*ink,half=[Math.abs(Math.sin(at[2]*Math.PI/180))*r+2.5*ink,Math.abs(Math.cos(at[2]*Math.PI/180))*r+2.5*ink]
-      boxes.push(box(at[0],at[1],half[0],half[1]))
-      return [...at,...half]
+      const own=box(at[0],at[1],...half)
+      boxes.push(own)
+      return [...at,...half,own]
     }):[]
     if(!flat)layer.setAttribute('viewBox','0 0 '+relief.clientWidth+' '+relief.clientHeight)
     const all=flat||get('#seaNames').checked
@@ -417,11 +419,16 @@ export function createBattle(data,battles,choose){
       const node=nodes[i],name=node.querySelector('.shipName')
       let at=flat?here[i]:terrain?.label(i)
       if(!flat)node.setAttribute('transform',at?'translate('+at[0]+' '+at[1]+')':'translate(-999 0)')
-      const wide=name.textContent.length*size*.29+2*u
+      const wide=name.textContent.length*size*.29+2*u,was=beside[i]
       if(at&&!flat&&(at[2]>2600||at[1]<6||at[0]<0||at[0]>relief.clientWidth))at=null
       const spots=flat&&at?[[at[3]+wide,0],[-at[3]-wide,0],[0,-at[4]-size*.55],[0,at[4]+size*.55]]:[[0,-9],[0,-24]]
-      const spot=at&&(all||i===selected)&&(spots.find(([x,y])=>!hit(box(at[0]+x,at[1]+y,wide,size*.5)))||(i===selected?spots[0]:null))
-      name.style.display=spot?'':'none'
+      const spot=at&&(all||i===selected)&&(spots.map((s,k)=>k).sort((a,b)=>(b===was)-(a===was)).map(k=>[...spots[k],k]).find(([x,y,k])=>{
+        // A name stays where it is as long as it can, and needs some room to appear, so that it does not flicker.
+        const more=k===was?0:size*.35
+        return !hit(box(at[0]+x,at[1]+y,wide+more,size*.5+more),flat&&at[5])
+      })||(i===selected?[...spots[0],0]:null))
+      beside[i]=spot?.[2]
+      name.classList.toggle('away',!spot)
       if(!spot)continue
       name.setAttribute('x',spot[0]);name.setAttribute('y',spot[1]+size*.35);name.style.fontSize=size+'px';name.style.strokeWidth=3*u+'px'
       boxes.push(box(at[0]+spot[0],at[1]+spot[1],wide,size*.5))
