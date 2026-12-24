@@ -69,6 +69,7 @@ w|0|1220|||Hahnentorburg||l:6.9401,50.9363
 w|0|1220|||Eigelsteintorburg||l:6.9568,50.9493
 w|0|1220|||Severinstorburg||l:6.9590,50.9215
 w|1|1220|||Bayenturm||l:6.9665,50.9236
+x|0|1859|||Cologne Central Station|Köln Hauptbahnhof|l:6.9586,50.9430
 # Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
 t|0|1248|||Cologne Cathedral|Kölner Dom|at:6.958138,50.941304,7702
 s|0|1998|||Lanxess Arena||at:6.982884,50.938497,14045
