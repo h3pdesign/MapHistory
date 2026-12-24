@@ -9,7 +9,7 @@ side J | #7a4b2a | Journeys | Reisen
 side W | #2a6fb0 | Western Allies | Westalliierte
 
 = otto961 | 961-962 | 11,47,9 | 961 Otto the Great to Rome | 961 Otto der Große nach Rom
-K a | Otto I | Otto I. | August 961 – February 962 | August 961 – Februar 962 | Magdeburg 11.63,52.12; Augsburg 10.9,48.37; Brenner 11.505,47.003; Trento 11.12,46.07; Pavia 9.15,45.19; Ravenna 12.2,44.42; Rome 12.48,41.9
+K a | Otto I | Otto I. | August 961 – February 962 | August 961 – Februar 962 | Magdeburg 11.63,52.12; Augsburg 10.9,48.37; Brenner 11.505,47.003; Trento 11.12,46.07; Pavia 9.15,45.19; Rome 12.48,41.9
 
 = canossa | 1076-1077 | 8.8,47.2,11 | 1077 Canossa | 1077 Canossa
 K j | Henry IV crosses the Alps | Heinrich IV. überquert die Alpen | December 1076 – January 1077 | Dezember 1076 – Januar 1077 | Speyer 8.44,49.32; Besançon 6.02,47.24; Geneva 6.15,46.2; Mont Cenis 6.9,45.26; Turin 7.69,45.07; Pavia 9.15,45.19; Reggio 10.63,44.7; Canossa 10.456,44.576
@@ -24,7 +24,7 @@ K a | Frederick Barbarossa | Friedrich Barbarossa | May 1189 – June 1190 | Mai
 = conradin | 1267-1268 | 11.5,45,9 | 1267 Conradin, the last Hohenstaufen | 1267 Konradin, der letzte Staufer
 K a | Conradin | Konradin | September 1267 – August 1268 | September 1267 – August 1268 | Augsburg 10.9,48.37; Bolzano 11.35,46.5; Verona 10.99,45.44; Pavia 9.15,45.19; Pisa 10.4,43.72; Siena 11.33,43.32; Rome 12.48,41.9; Tagliacozzo 13.25,42.07
 
-= luther | 1510-1521 | 10.6,50.2,17 | 1521 Luther before the emperor | 1521 Luther vor dem Kaiser
+= luther | 1518-1521 | 10.6,50.2,17 | 1521 Luther before the emperor | 1521 Luther vor dem Kaiser
 J j 1518 | To the hearing at Augsburg | Zum Verhör in Augsburg | September–October 1518 | September–Oktober 1518 | Wittenberg 12.64,51.87; Weimar 11.33,50.98; Nuremberg 11.08,49.45; Augsburg 10.9,48.37
 J j 1521 | To the diet at Worms | Zum Reichstag nach Worms | April 1521 | April 1521 | Wittenberg 12.64,51.87; Leipzig 12.37,51.34; Weimar 11.33,50.98; Erfurt 11.03,50.98; Eisenach 10.32,50.976; Frankfurt 8.68,50.11; Oppenheim 8.36,49.86; Worms 8.36,49.63
 J r 1521 | To the Wartburg | Auf die Wartburg | April–May 1521 | April–Mai 1521 | Worms 8.36,49.63; Friedberg 8.755,50.337; Hersfeld 9.7,50.87; Eisenach 10.32,50.976; Möhra 10.23,50.83; Wartburg 10.306,50.966
@@ -36,7 +36,7 @@ P a | Thomas Müntzer | Thomas Müntzer | May 1525 | Mai 1525 | Mühlhausen 10.4
 L a | Philip of Hesse | Philipp von Hessen | April–May 1525 | April–Mai 1525 | Marburg 8.77,50.81; Hersfeld 9.7,50.87; Fulda 9.67,50.55; Eisenach 10.32,50.976; Frankenhausen 11.1,51.36
 
 = schmalkalden | 1546-1547 | 11.6,50,15 | 1546–47 Schmalkaldic War | 1546–47 Schmalkaldischer Krieg
-K a | Charles V | Karl V. | August 1546 – April 1547 | August 1546 – April 1547 | Regensburg 12.09,49.02; Landshut 12.15,48.54; Ingolstadt 11.42,48.76; Nördlingen 10.49,48.85; Ulm 9.99,48.4; Nuremberg 11.08,49.45; Eger 12.37,50.08; Mühlberg 13.217,51.433; Wittenberg 12.64,51.87
+K a | Charles V | Karl V. | August 1546 – April 1547 | August 1546 – April 1547 | Regensburg 12.09,49.02; Landshut 12.15,48.54; Ingolstadt 11.42,48.76; Nördlingen 10.49,48.85; Heilbronn 9.22,49.14; Ulm 9.99,48.4; Nuremberg 11.08,49.45; Eger 12.37,50.08; Mühlberg 13.217,51.433; Wittenberg 12.64,51.87
 P a | League of Schmalkalden | Schmalkaldischer Bund | July–November 1546 | Juli–November 1546 | Donauwörth 10.78,48.72; Ingolstadt 11.42,48.76; Nördlingen 10.49,48.85; Giengen 10.24,48.62
 P r | John Frederick returns to Saxony | Johann Friedrich kehrt nach Sachsen zurück | November 1546 – April 1547 | November 1546 – April 1547 | Giengen 10.24,48.62; Heidelberg 8.7,49.41; Frankfurt 8.68,50.11; Gotha 10.71,50.95; Meissen 13.47,51.16; Mühlberg 13.217,51.433
 
