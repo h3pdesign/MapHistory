@@ -78,17 +78,17 @@ PRO|1|74|Prøvestenen|Capt Lassen|56|||||6.4|hulk|left
 0 228 757 237; 9 228 757 237
 WAG|1|64|Wagrien|Capt Risbrich|48|||||6.3|hulk|left
 0 250 735 237; 9 250 735 237
-REN|1|raft|Rendsborg|Lieut Egede|20|||||5.9|hulk|shore
+REN|1|raft|Rendsborg|Lieut Egede|20|||||5.9|yellow1|shore
 0 272 713 237; 4.6 272 713 237; 5.4 258 700 237; 9 258 700 237
-NYB|1|raft|Nyborg|Lieut Rothe|20||||||hulk|sunk
+NYB|1|raft|Nyborg|Lieut Rothe|20||||||yellow1|sunk
 0 291 694 237; 5 291 694 237; 6.2 405 566 57; 7.4 520 480 57; 9 526 476 57
 JYL|1|64|Jylland|Capt Branth|48|||||6.1|hulk|burnt
 0 312 676 237; 9 312 676 237
-SVA|1|raft|Sværdfisken|Lieut Sommerfeldt|20|||||5.7|hulk|burnt
+SVA|1|raft|Sværdfisken|Lieut Sommerfeldt|20|||||5.7|black|burnt
 0 334 656 237; 9 334 656 237
 KRO|1|frigate|Kronborg|Lieut Hauch|22|||||5.75|hulk|burnt
 0 352 643 237; 9 352 643 237
-HAJ|1|raft|Hajen|Lieut Müller|20|||||5.8|hulk|burnt
+HAJ|1|raft|Hajen|Lieut Müller|20|||||5.8|black|burnt
 0 372 628 237; 9 372 628 237
 DAN|1|64|Dannebrog|Capt Bruun · Commodore Fischer|62|||||6.2|hulk|blown
 0 415 604 237; 6.3 415 604 237; 7 480 545 200; 7.6 540 508 150; 8 566 494 120
@@ -98,11 +98,11 @@ GER|1|raft|Floating battery no. 1|Lieut Willemoes|24||||||hulk|away
 0 438 592 237; 5.4 438 592 237; 6.6 500 510 57; 7.4 540 466 57; 9 540 466 57
 AGG|1|raft|Aggershus|Lieut Fasting|20||||||hulk|sunk
 0 452 569 237; 5.2 452 569 237; 6.2 436 552 57; 9 436 552 57
-SJA|1|74|Sjælland|Capt Harboe|74|||||6.4|hulk|shore
+SJA|1|74|Sjælland|Capt Harboe|74|||||6.4|bare|shore
 0 469 579 237; 9 469 579 237
-CHA|1|50|Charlotte Amalie|Capt Kofoed|26|||||6.35|hulk|burnt
+CHA|1|50|Charlotte Amalie|Capt Kofoed|26|||||6.35|bare|burnt
 0 494 567 237; 9 494 567 237
-SOH|1|raft|Søhesten|Lieut Middelboe|18|||||6.3|hulk|burnt
+SOH|1|raft|Søhesten|Lieut Middelboe|18|||||6.3|black|burnt
 0 518 556 237; 9 518 556 237
 HOL|1|60|Holsten|Capt Arenfelt|60|||||6.6|yellow1|navy
 0 545 546 237; 9 545 546 237
@@ -118,6 +118,12 @@ DMK|1|74|Danmark||74||||||yellow1|harbour
 0 645 428 237; 9 645 428 237
 TRE|1|74|Trekroner||74||||||yellow1|harbour
 0 685 433 237; 9 685 433 237
+IRI|1|frigate|Iris||40||||||yellow1|harbour
+0 722 440 237; 9 722 440 237
+SAR|1|brig|Sarpen||18||||||black|harbour
+0 748 452 237; 9 748 452 237
+NID|1|brig|Nidelven||18||||||black|harbour
+0 612 424 237; 9 612 424 237
 FTK|1|fort|Trekroner battery~Batterie Trekroner||68||||||black|fort
 0 637 490 65; 9 637 490 65
 FLY|1|fort|Lynetten battery~Batterie Lynetten||||||||black|fort
@@ -137,6 +143,20 @@ const fates={
   navy:['Taken into the Royal Navy, the only prize kept','In die Royal Navy übernommen, als einzige Prise'],
   harbour:['Guards the harbour mouth, not taken','Schützt die Hafeneinfahrt, nicht erobert'],
   fort:['Never silenced','Wird nie zum Schweigen gebracht']
+}
+
+// How each Danish vessel was rigged, after Clowes, vol. 4, p. 431.
+const none=['An old hull without masts. The pole for signals is assumed','Ein alter Rumpf ohne Masten. Der Signalmast ist angenommen'],rigs={
+  PRO:['Once a three-decker, cut down and without masts. The pole for signals is assumed','Einst ein Dreidecker, abgeschnitten und ohne Masten. Der Signalmast ist angenommen'],
+  WAG:none,JYL:none,KRO:none,IND:none,ELF:none,MAR:none,
+  DAN:['An old two-decker, dismantled. The pole for signals is assumed','Ein alter, abgetakelter Zweidecker. Der Signalmast ist angenommen'],
+  GER:['A raft-like battery without masts, shown as a flat hull','Eine floßartige Batterie ohne Masten, als flacher Rumpf dargestellt'],
+  AGG:['A cavalry transport without masts','Ein Pferdetransporter ohne Masten'],
+  REN:['A cavalry transport with masts','Ein Pferdetransporter mit Masten'],NYB:['A cavalry transport with masts','Ein Pferdetransporter mit Masten'],
+  SVA:['A floating battery with masts','Eine schwimmende Batterie mit Masten'],HAJ:['A floating battery with masts','Eine schwimmende Batterie mit Masten'],SOH:['A floating battery with masts','Eine schwimmende Batterie mit Masten'],
+  SJA:['Not rigged for sea, so only her lower masts are shown','Nicht aufgetakelt, daher nur mit Untermasten dargestellt'],
+  CHA:['An old East Indiaman. Nothing is said about her masts, the lower ones are assumed','Ein alter Ostindienfahrer. Über die Masten ist nichts überliefert, die Untermasten sind angenommen'],
+  HOL:['Fully rigged','Voll getakelt'],HJA:['Fully rigged','Voll getakelt'],ELV:['Fully rigged','Voll getakelt'],DMK:['Fully rigged','Voll getakelt'],TRE:['Fully rigged','Voll getakelt'],IRI:['Fully rigged','Voll getakelt'],SAR:['Fully rigged','Voll getakelt'],NID:['Fully rigged','Voll getakelt']
 }
 
 // The squadron anchors south-east of the Middle Ground, rounds its end and passes up the King’s Deep.
@@ -174,7 +194,7 @@ export default seaBattle({
   armies:[['British','Briten'],['Danes and Norwegians','Dänen und Norweger']],
   phases:[
     ['08:00',['Behind the Middle Ground','Hinter dem Middelgrund'],['Nelson has brought twelve ships of the line round the shoal that lies off Copenhagen. In the night Captain Hardy has measured the water close to the Danish ships with a pole. Now the wind has gone to the south-east, just as Nelson needs it. North is to the right on this plan.','Nelson hat zwölf Linienschiffe um die Untiefe vor Kopenhagen herumgeführt. In der Nacht hat Kapitän Hardy das Wasser dicht vor den dänischen Schiffen mit einer Stange vermessen. Nun kommt der Wind aus Südost, wie Nelson ihn braucht. Norden ist auf diesem Plan rechts.']],
-    ['09:30',['The squadron weighs','Das Geschwader geht ankerauf'],['Edgar leads. Fischer’s line of old ships without masts, floating batteries and transports lies moored along the bank in front of the city. Many of the men on board are volunteers who have never served at sea.','Die Edgar führt. Fischers Linie aus alten Schiffen ohne Masten, schwimmenden Batterien und Transportern liegt vor der Stadt am Rand der Sandbank vertäut. Viele Männer an Bord sind Freiwillige, die nie zur See gefahren sind.']],
+    ['09:30',['The squadron weighs','Das Geschwader geht ankerauf'],['Edgar leads. Fischer’s line of old ships, most of them without masts, floating batteries and transports lies moored along the bank in front of the city. Many of the men on board are volunteers who have never served at sea.','Die Edgar führt. Fischers Linie aus alten Schiffen, die meisten ohne Masten, schwimmenden Batterien und Transportern liegt vor der Stadt am Rand der Sandbank vertäut. Viele Männer an Bord sind Freiwillige, die nie zur See gefahren sind.']],
     ['10:05',['Three ships aground','Drei Schiffe sitzen fest'],['Prøvestenen opens fire. Agamemnon cannot get round the end of the shoal, and Bellona and Russell keep too far from the Danes and run aground. Nelson has lost a quarter of his line and steers Elephant past them on the other side.','Die Prøvestenen eröffnet das Feuer. Die Agamemnon kommt nicht um das Ende der Untiefe herum, Bellona und Russell halten zu viel Abstand von den Dänen und laufen auf. Nelson fehlt ein Viertel seiner Linie, und er steuert die Elephant auf der anderen Seite vorbei.']],
     ['10:45',['A cable apart','Eine Kabellänge entfernt'],['One ship after another anchors by the stern opposite the Danish line, about 200 metres off. Captain Riou takes the frigates against the Trekroner battery at the harbour mouth, a task that was meant for ships of the line.','Ein Schiff nach dem anderen ankert mit dem Heckanker gegenüber der dänischen Linie, etwa 200 Meter entfernt. Kapitän Riou führt die Fregatten gegen die Batterie Trekroner an der Hafeneinfahrt, eine Aufgabe, die Linienschiffen zugedacht war.']],
     ['11:30',['Everyone is firing','Alle feuern'],['The battle has become general. Dannebrog catches fire and Fischer moves his pennant to Holsten. The 17-year-old Willemoes fights Nelson’s flagship from a raft with 24 guns.','Die Schlacht ist allgemein geworden. Die Dannebrog gerät in Brand, und Fischer setzt seinen Stander auf der Holsten. Der 17-jährige Willemoes kämpft von einem Floß mit 24 Geschützen gegen Nelsons Flaggschiff.']],
@@ -184,7 +204,7 @@ export default seaBattle({
     ['15:30',['Dannebrog explodes','Die Dannebrog explodiert'],['The burning flagship has drifted north and blows up with more than 200 men. Danish accounts put this an hour later.','Das brennende Flaggschiff ist nach Norden getrieben und fliegt mit über 200 Männern in die Luft. Dänische Berichte nennen eine Stunde später.']],
     [['Evening','Abends'],['A truce of 24 hours','Waffenruhe für 24 Stunden'],['Nelson negotiates ashore on the following days. On 9 April Denmark agrees to an armistice and leaves the League of Armed Neutrality in practice. All prizes but Holsten are burnt.','In den folgenden Tagen verhandelt Nelson an Land. Am 9. April willigt Dänemark in einen Waffenstillstand ein und verlässt den Bund der bewaffneten Neutralität praktisch. Alle Prisen außer der Holsten werden verbrannt.']]
   ],
-  ships,fates,grapples:[],
+  ships,fates,rigs,grapples:[],
   guns:`1.95 6.4 PRO POL;1.9 2.35 PRO EDG;2.35 6.4 POL PRO;2.6 6.3 ISI WAG;2.55 6.3 WAG ISI;2.55 6.4 DES PRO;2.6 4.5 PRO DES;2.35 6.1 EDG JYL;2.3 6.1 JYL EDG;2.35 4.6 REN EDG;2.4 5 NYB EDG;2.9 5.7 SVA EDG
 3.2 5.75 ARD KRO;3.2 5.7 KRO ARD;3.25 5.75 HAJ ARD;4.4 5.6 ARD SVA;3.3 6.2 GLA DAN;3.25 5.9 DAN GLA;3.1 6 ELE DAN;3.1 5.4 GER ELE;3.6 5.3 ELE GER;3.1 5.2 AGG ELE;3.2 5.2 ELV GLA;3.1 5.8 DAN ELE
 3.5 6.3 GAN SJA;3.45 6.35 SJA GAN;3.6 6.3 CHA GAN;3.6 6.3 MON HOL;3.6 6.55 HOL MON;3.65 6.2 SOH MON;5 6.3 GAN SOH;3.7 6.45 DFI IND;3.7 6.45 IND DFI;3.8 6 HJA DFI;3.75 6.9 FTK DFI;4.6 6.9 DFI FTK;4 6.8 FTK MON
@@ -208,12 +228,13 @@ export default seaBattle({
     views:[[['Whole battle','Ganze Schlacht'],[450,610],3200,275,26],['ELE'],['EDG'],['MON'],['AMA'],['DAN'],['GER'],['PRO'],['FTK']]
   },
   totals:[[['British','Briten'],['Nelson: 12 ships of the line, 7 frigates and sloops, 7 bomb vessels, 2 fireships. Parker: 8 ships of the line in reserve','Nelson: 12 Linienschiffe, 7 Fregatten und Korvetten, 7 Bombenschiffe, 2 Brander. Parker: 8 Linienschiffe als Reserve'],['255 killed and 688 wounded in the returns, slight wounds not counted','255 Tote und 688 Verwundete nach den Listen, ohne Leichtverletzte']],
-    [['Danes and Norwegians','Dänen und Norweger'],['18 ships and batteries in the line, 4 ships at the harbour mouth, the Trekroner battery','18 Schiffe und Batterien in der Linie, 4 Schiffe an der Hafeneinfahrt, die Batterie Trekroner'],['12 ships taken, 2 sunk, 1 blown up. Fischer estimated 1,600 to 1,800 killed and wounded','12 Schiffe erobert, 2 gesunken, 1 explodiert. Fischer schätzte 1.600 bis 1.800 Tote und Verwundete']]],
+    [['Danes and Norwegians','Dänen und Norweger'],['18 ships and batteries in the line, 7 ships at the harbour mouth, the Trekroner battery','18 Schiffe und Batterien in der Linie, 7 Schiffe an der Hafeneinfahrt, die Batterie Trekroner'],['12 ships taken, 2 sunk, 1 blown up. Fischer estimated 1,600 to 1,800 killed and wounded','12 Schiffe erobert, 2 gesunken, 1 explodiert. Fischer schätzte 1.600 bis 1.800 Tote und Verwundete']]],
   notes:[
     ['North is to the right on the plan of 1852. It sets the fleets far apart so that all ships can be read; the moving ships lie about a cable from each other, as the accounts say.','Auf dem Plan von 1852 liegt Norden rechts. Er rückt die Flotten weit auseinander, damit alle Schiffe lesbar sind; die beweglichen Schiffe liegen etwa eine Kabellänge voneinander, wie die Berichte es sagen.'],
     ['The order of the Danish line and the fate of its ships follow Clowes, the commanders later Danish lists. When each ship fell silent is known only roughly. Courses are reconstructed. The six gun-brigs with Jamaica are not shown one by one.','Die Reihenfolge der dänischen Linie und das Schicksal ihrer Schiffe folgen Clowes, die Kommandanten späteren dänischen Listen. Wann jedes Schiff verstummte, ist nur grob bekannt. Die Kurse sind rekonstruiert. Die sechs Kanonenbriggs bei der Jamaica sind nicht einzeln gezeigt.'],
+    ['Which Danish ships had masts follows the list in Clowes. Eight old hulls, one battery and one transport had none, others were fully rigged. The card of each ship says what is known. Twelve small gunboats at the harbour mouth are left out, and Iris, Sarpen and Nidelven have assumed places there.','Welche dänischen Schiffe Masten hatten, folgt der Liste bei Clowes. Acht alte Rümpfe, eine Batterie und ein Transporter hatten keine, andere waren voll getakelt. Die Karte jedes Schiffs nennt, was bekannt ist. Zwölf kleine Kanonenboote an der Hafeneinfahrt fehlen, und Iris, Sarpen und Nidelven haben dort angenommene Plätze.'],
     ['Danish losses per ship were never fully counted. The British figures come from the official returns.','Die dänischen Verluste je Schiff wurden nie vollständig gezählt. Die britischen Zahlen stammen aus den amtlichen Listen.'],
-    ['The outline of the city, its citadel and the church towers stand where the plan has them. The houses are invented and only fill the walled town. Danish batteries and transports are drawn with one simple hull.','Umriss der Stadt, Zitadelle und Kirchtürme stehen, wo der Plan sie hat. Die Häuser sind erfunden und füllen nur die ummauerte Stadt. Dänische Batterien und Transporter sind mit einem einfachen Rumpf dargestellt.']
+    ['The outline of the city, its citadel and the church towers stand where the plan has them. The houses are invented and only fill the walled town. Danish batteries and transports share one simple hull.','Umriss der Stadt, Zitadelle und Kirchtürme stehen, wo der Plan sie hat. Die Häuser sind erfunden und füllen nur die ummauerte Stadt. Dänische Batterien und Transporter haben denselben einfachen Rumpf.']
   ],
   links:[['Clowes, The Royal Navy, vol. 4','https://archive.org/details/royalnavyhistory04clowuoft'],['History of War: Danish ships','https://www.historyofwar.org/articles/lists_copenhagen_danes.html'],['Lex.dk: Slaget på Reden','https://lex.dk/Slaget_på_Reden']]
 })
