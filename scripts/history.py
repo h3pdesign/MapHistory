@@ -19,8 +19,8 @@ INDEX,NOTES = 2048,64
 # a Arctic, s Antarctica, i Spanish, Portuguese and Dutch expansion, e British expansion overseas,
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
 # k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire, y Khmer Empire and Thailand,
-# o Korea, j Japan, t shoguns, w Great Wall of China.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtw'
+# o Korea, j Japan, t shoguns, w Great Wall of China, ø modern China.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwø'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -271,6 +271,12 @@ held=realm('siam')
 for i,r in enumerate(events):
     if 'y' not in r[2] and r[3]!='x' and '9' not in r[2] and (siamese.search(r[9]+' '+r[11]) or r[0]>=50 and held(r[0],r[5],r[6])):
         events[i]=(*r[:2],r[2]+'y',*r[3:])
+# China from the Opium War on, with Taiwan, Tibet and Xinjiang, and later events elsewhere that name it.
+chinese=re.compile(r"\bChin(?:a|ese)\b|\bTaiwan|\bTibet|\bHong Kong|\bMacau|\bManchu(?:ria|kuo)|\bBeijing|\bPeking\b|\bShanghai")
+passing={(1846,'Andrew Kim Taegon, the first Korean priest'),(1869,'Great Northern Telegraph Company'),(1890,'Kitasato finds the cure for tetanus'),(1952,'Sven Hedin dies'),(1988,'Summer Olympics in Seoul')}
+for i,r in enumerate(events):
+    if (r[0],r[9]) not in passing and 'ø' not in r[2] and r[0]>=1839 and r[3]!='x' and '9' not in r[2] and ('C' in r[2] or 119<=r[5]<=122.2 and 21.8<=r[6]<=26.5 or chinese.search(r[9]+' '+r[11])):
+        events[i]=(*r[:2],r[2]+'ø',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)

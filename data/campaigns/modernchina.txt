@@ -1,0 +1,72 @@
+title | Modern China | Das moderne China
+# Sources: Hail, Tsêng Kuo-fan and the Taiping Rebellion (1927), for the Taiping; Chronicles of Modern China (cmcarchive.org) for the Northern Expedition,
+# the Nanchang rising, the Long March, the civil war and the flight of the Dalai Lama; EBSCO Research Starters for the north-west; and the sources of
+# data/chronology-modernchina.txt. The lines join the towns that they name. The ways between them are the likely ones.
+side T | #5e3d92 | Taiping | Taiping
+side Q | #8a5a12 | Qing Empire | Qing-Reich
+side A | #7c3a52 | Britain, France and allies | Großbritannien, Frankreich und Verbündete
+side N | #1d4f86 | Nationalists | Nationalisten
+side R | #a8201a | Communists | Kommunisten
+side P | #c25a1c | People’s Republic of China | Volksrepublik China
+side W | #4f6b25 | Rebels against Yuan Shikai | Aufständische gegen Yuan Shikai
+side B | #8a4a86 | Tibetans | Tibeter
+side J | #b8620c | Japan | Japan
++ empire/opium | H=A
+= taiping1851 | 1851-1855 | 114.5,31,6 | 1851–55 Rise of the Taiping | 1851–55 Aufstieg der Taiping
+T a 1851-1853 | March to Nanjing | Marsch nach Nanjing | January 1851 – March 1853 | Januar 1851 – März 1853 | Jintian 110.117,23.507; Yong’an 110.52,24.2; Guilin 110.29,25.27; Quanzhou 111.07,25.93; Daozhou 111.6,25.53; Chenzhou 113.02,25.77; Changsha 112.97,28.19; Yiyang 112.33,28.57; Yuezhou 113.12,29.37; Wuchang 114.31,30.55; Jiujiang 115.99,29.71; Anqing 117.05,30.51; Nanjing 118.79,32.05
+T a 1853 | Northern expedition | Nordexpedition | May – October 1853 | Mai – Oktober 1853 | Yangzhou 119.42,32.39; Fengyang 117.56,32.87; Sishui 113.3,34.85; Huaiqing 112.94,35.09; Yuanqu 111.67,35.3; Pingyang 111.52,36.09; Linming Pass 114.45,36.78; Zhaozhou 114.78,37.75; Shenzhou 115.56,38; Jinghai 116.92,38.94
+T r 1854-1855 | End of the northern army | Ende des Nordheers | February 1854 – May 1855 | Februar 1854 – Mai 1855 | Jinghai 116.92,38.94; Fucheng 116.15,37.87; Gaotang 116.23,36.87; Chiping 116.25,36.58
+T a 1853-1854 | Up the Yangtze again | Wieder den Jangtse hinauf | 1853 – April 1854 | 1853 – April 1854 | Nanjing 118.79,32.05; Anqing 117.05,30.51; Jiujiang 115.99,29.71; Wuchang 114.31,30.55; Yuezhou 113.12,29.37; Xiangtan 112.94,27.83
+= taiping1860 | 1854-1864 | 117.5,30.8,11 | 1854–64 Fall of the Taiping | 1854–64 Untergang der Taiping
+Q a 1854-1864 | Zeng Guofan’s Hunan army | Zeng Guofans Hunan-Armee | 1854 – July 1864 | 1854 – Juli 1864 | Changsha 112.97,28.19; Yuezhou 113.12,29.37; Wuchang 114.31,30.55; Jiujiang 115.99,29.71; Anqing 117.05,30.51; Wuhu 118.37,31.35; Nanjing 118.79,32.05
+T a 1860 | Li Xiucheng’s march east | Li Xiuchengs Marsch nach Osten | May – August 1860 | Mai – August 1860 | Nanjing 118.79,32.05; Danyang 119.58,32; Changzhou 119.95,31.78; Wuxi 120.3,31.57; Suzhou 120.62,31.31; Shanghai 121.4,31.22
+Q a 1862-1864 | Li Hongzhang and Gordon | Li Hongzhang und Gordon | 1862–1864 | 1862–1864 | Shanghai 121.47,31.23; Kunshan 120.95,31.39; Suzhou 120.62,31.31; Wuxi 120.3,31.57; Changzhou 119.95,31.78
+= opium1856 | 1856-1860 | 117.5,30,5 | 1856–60 Second Opium War | 1856–60 Zweiter Opiumkrieg
+A s 1858-1860 | Fleet to the Dagu forts | Flotte zu den Dagu-Forts | 1858 and 1860 | 1858 und 1860 | Hong Kong 114.2,22.25; Taiwan Strait 119.3,24; off Zhoushan 122.7,30; off Shandong 123.2,36.8; Bohai Strait 121,38.4; Dagu forts 117.8,38.95
+A a 1860 | March to Beijing | Marsch nach Peking | August – October 1860 | August – Oktober 1860 | Beitang 117.72,39.1; Dagu forts 117.7,38.98; Tianjin 117.19,39.13; Tongzhou 116.66,39.9; Beijing 116.39,39.91; Summer Palace 116.3,40.01
+= zuo | 1868-1878 | 96,39,5 | 1868–78 War in the north-west | 1868–78 Krieg im Nordwesten
+Q a 1868-1873 | Zuo Zongtang in Gansu | Zuo Zongtang in Gansu | 1868 – November 1873 | 1868 – November 1873 | Xi’an 108.94,34.26; Pingliang 106.67,35.54; Jinjibao 106.25,37.95; Lanzhou 103.82,36.06; Zhangye 100.45,38.93; Suzhou in Gansu 98.51,39.74
+Q a 1875-1878 | Reconquest of Xinjiang | Rückeroberung von Xinjiang | 1875 – January 1878 | 1875 – Januar 1878 | Suzhou in Gansu 98.51,39.74; Hami 93.51,42.83; Gucheng 89.59,44.02; Ürümqi 87.62,43.8; Turfan 89.17,42.95; Korla 86.15,41.76; Kucha 82.96,41.72; Aksu 80.26,41.17; Kashgar 75.99,39.47
++ japan/taiwan1874 | M=J
++ japan/manchuria1894 | M=J
+= boxer | 1900 | 114.5,38,12 | 1900 Boxer Uprising | 1900 Boxeraufstand
+A a 1900 | Relief of the legations | Entsatz der Gesandtschaften | July – August 1900 | Juli – August 1900 | Dagu forts 117.7,38.98; Tianjin 117.19,39.13; Yangcun 117.06,39.37; Tongzhou 116.66,39.9; Beijing 116.39,39.91
+Q r 1900 | Flight of the court | Flucht des Hofes | August – October 1900 | August – Oktober 1900 | Beijing 116.39,39.91; Huailai 115.52,40.41; Datong 113.3,40.08; Taiyuan 112.55,37.87; Pingyang 111.52,36.09; Tongguan 110.25,34.54; Xi’an 108.94,34.26
++ russia/japan1904 | J=J
+= lhasa1904 | 1904 | 89.8,28.5,28 | 1904 British march to Lhasa | 1904 Britischer Marsch nach Lhasa
+A a 1904 | Francis Younghusband | Francis Younghusband | December 1903 – August 1904 | Dezember 1903 – August 1904 | Siliguri 88.43,26.72; Jelep La 88.87,27.37; Phari 89.15,27.72; Guru 89.45,28.2; Gyantse 89.6,28.91; Chushul 90.73,29.35; Lhasa 91.12,29.65
+= protection1915 | 1915-1916 | 104.5,27,18 | 1915–16 War against Yuan Shikai | 1915–16 Krieg gegen Yuan Shikai
+W a 1915-1916 | Cai E’s First Army | Cai Es Erste Armee | December 1915 – March 1916 | Dezember 1915 – März 1916 | Kunming 102.71,25.04; Qujing 103.8,25.49; Bijie 105.29,27.3; Luzhou 105.44,28.87
+= northern1926 | 1926-1928 | 114.5,31,5 | 1926–28 Northern Expedition | 1926–28 Nordfeldzug
+N a 1926 | Guangzhou to Wuhan | Von Kanton nach Wuhan | July – October 1926 | Juli – Oktober 1926 | Guangzhou 113.26,23.13; Shaoguan 113.6,24.81; Chenzhou 113.02,25.77; Hengyang 112.6,26.89; Changsha 112.97,28.19; Yuezhou 113.12,29.37; Wuchang 114.31,30.55
+N a 1926-1927 | Through Jiangxi to Nanjing | Durch Jiangxi nach Nanjing | September 1926 – March 1927 | September 1926 – März 1927 | Changsha 112.97,28.19; Pingxiang 113.85,27.62; Nanchang 115.89,28.68; Jiujiang 115.99,29.71; Anqing 117.05,30.51; Nanjing 118.79,32.05
+N a 1926-1927 | Along the coast to Shanghai | An der Küste nach Shanghai | October 1926 – March 1927 | Oktober 1926 – März 1927 | Shantou 116.68,23.36; Zhangzhou 117.65,24.51; Fuzhou 119.3,26.08; Wenzhou 120.65,28; Hangzhou 120.16,30.25; Shanghai 121.47,31.23
+N a 1928 | Nanjing to Beijing | Von Nanjing nach Peking | April – June 1928 | April – Juni 1928 | Nanjing 118.79,32.05; Xuzhou 117.19,34.26; Jinan 117,36.67; Dezhou 116.3,37.45; Beijing 116.39,39.91
+= risings1927 | 1927-1929 | 115.2,26.3,16 | 1927–29 Communist risings | 1927–29 Aufstände der Kommunisten
+R r 1927 | Nanchang army to the coast | Nanchang-Armee zur Küste | August – September 1927 | August – September 1927 | Nanchang 115.89,28.68; Fuzhou in Jiangxi 116.35,27.98; Ruijin 116.03,25.89; Huichang 115.79,25.6; Changting 116.36,25.83; Shanghang 116.42,25.05; Chaozhou 116.63,23.66; Shantou 116.68,23.36
+R a 1927 | Mao to Jinggangshan | Mao nach Jinggangshan | September – October 1927 | September – Oktober 1927 | Wenjiashi 113.93,28; Pingxiang 113.85,27.62; Lianhua 113.95,27.13; Jinggangshan 114.17,26.57
+R a 1929 | Mao and Zhu De to Ruijin | Mao und Zhu De nach Ruijin | January – March 1929 | Januar – März 1929 | Jinggangshan 114.17,26.57; Dayu 114.36,25.4; Xunwu 115.65,24.96; Ruijin 116.03,25.89; Changting 116.36,25.83
++ japan/manchuria1931 | M=J
+= longmarch | 1934-1936 | 106.5,30.5,7 | 1934–36 Long March | 1934–36 Langer Marsch
+R a 1934-1935 | Long March of Mao’s army | Langer Marsch von Maos Armee | October 1934 – October 1935 | Oktober 1934 – Oktober 1935 | Yudu 115.41,25.95; Xinfeng 114.93,25.39; Rucheng 113.68,25.55; Daozhou 111.6,25.53; Xiang River 110.8,25.79; Tongdao 109.78,26.16; Liping 109.13,26.23; Zunyi 106.92,27.69; Tucheng 106,28.28; Maotai 106.38,27.86; Longli 106.97,26.45; Xundian 103.25,25.56; Jiaopingdu 102.36,26.3; Huili 102.25,26.66; Mianning 102.17,28.55; Anshunchang 102.29,29.27; Luding 102.23,29.91; Jiajin Pass 102.7,30.86; Maogong 102.36,31; Mao’ergai 103.2,32.05; Zoige grasslands 102.9,33.35; Lazikou 103.89,34.12; Hadapu 104.24,34.23; Wuqi 108.18,36.93
+R a 1935-1936 | Fourth Front Army | Vierte Frontarmee | March 1935 – October 1936 | März 1935 – Oktober 1936 | Tongjiang 107.25,31.91; Cangxi 105.93,31.73; Maoxian 103.85,31.68; Maogong 102.36,31; Garzê 99.99,31.62; Aba 101.7,32.9; Zoige grasslands 102.9,33.35; Hadapu 104.24,34.23; Huining 105.05,35.69
+R a 1935-1936 | Second Front Army | Zweite Frontarmee | November 1935 – October 1936 | November 1935 – Oktober 1936 | Sangzhi 110.16,29.4; Shiqian 108.22,27.52; Bijie 105.29,27.3; Xundian 103.25,25.56; Shigu 99.96,26.87; Batang 99.11,30; Garzê 99.99,31.62; Aba 101.7,32.9; Hadapu 104.24,34.23; Jiangtaibao 105.78,35.73
++ ww2/china
++ ww2/manchuria
+= civil1948 | 1947-1950 | 112,33,5 | 1947–50 Civil war | 1947–50 Bürgerkrieg
+R a 1948-1949 | Lin Biao from Manchuria | Lin Biao aus der Mandschurei | September 1948 – January 1949 | September 1948 – Januar 1949 | Harbin 126.63,45.76; Changchun 125.32,43.89; Jinzhou 121.13,41.1; Shanhaiguan 119.75,40; Tianjin 117.19,39.13; Beijing 116.39,39.91
+R a 1949-1950 | Lin Biao to Hainan | Lin Biao nach Hainan | April 1949 – April 1950 | April 1949 – April 1950 | Beijing 116.39,39.91; Zhengzhou 113.63,34.75; Wuhan 114.29,30.58; Changsha 112.97,28.19; Hengyang 112.6,26.89; Guangzhou 113.26,23.13; Zhanjiang 110.36,21.27; Haikou 110.35,20.03
+R a 1948-1949 | Third Field Army to the coast | Dritte Feldarmee zur Küste | September 1948 – October 1949 | September 1948 – Oktober 1949 | Jinan 117,36.67; Xuzhou 117.19,34.26; Nanjing 118.79,32.05; Shanghai 121.47,31.23; Hangzhou 120.16,30.25; Fuzhou 119.3,26.08; Xiamen 118.09,24.48
+R a 1947-1949 | Second Field Army to Sichuan | Zweite Feldarmee nach Sichuan | June 1947 – December 1949 | Juni 1947 – Dezember 1949 | Heze 115.44,35.24; Dabie Mountains 115.4,31.5; Anqing 117.05,30.51; Nanchang 115.89,28.68; Changde 111.69,29.03; Guiyang 106.71,26.57; Chongqing 106.57,29.56; Chengdu 104.07,30.66
+R a 1949 | Peng Dehuai to Xinjiang | Peng Dehuai nach Xinjiang | May – October 1949 | Mai – Oktober 1949 | Yan’an 109.49,36.6; Xi’an 108.94,34.26; Lanzhou 103.82,36.06; Jiuquan 98.51,39.74; Hami 93.51,42.83; Ürümqi 87.62,43.8
+N l 1949 | Government to Taiwan | Regierung nach Taiwan | December 1949 | Dezember 1949 | Chengdu 104.07,30.66; Taipei 121.51,25.04
++ korea/war1950
+= tibet1950 | 1950-1959 | 93.5,30,9 | 1950–59 Tibet | 1950–59 Tibet
+P a 1950-1951 | March to Lhasa | Marsch nach Lhasa | October 1950 – October 1951 | Oktober 1950 – Oktober 1951 | Chengdu 104.07,30.66; Kangding 101.96,30.05; Garzê 99.99,31.62; Chamdo 97.17,31.14; Lhasa 91.12,29.65
+B j 1959 | Flight of the Dalai Lama | Flucht des Dalai Lama | 17–31 March 1959 | 17.–31. März 1959 | Lhasa 91.09,29.65; Tsetang 91.77,29.24; Lhuntse 92.46,28.42; Khenzimane 91.77,27.78; Tawang 91.86,27.59; Tezpur 92.8,26.63
+= india1962 | 1962 | 92.1,27.7,60 | 1962 War with India | 1962 Krieg mit Indien
+P a 1962 | Advance in the east | Vorstoß im Osten | October – November 1962 | Oktober – November 1962 | Cona 91.96,27.99; Tawang 91.86,27.59; Se La 92.1,27.5; Bomdila 92.42,27.26
+= vietnam1979 | 1979 | 105.8,22.3,30 | 1979 War with Vietnam | 1979 Krieg mit Vietnam
+P a 1979 | To Lạng Sơn | Nach Lạng Sơn | 17 February – 5 March 1979 | 17. Februar – 5. März 1979 | Nanning 108.32,22.82; Pingxiang 106.75,22.1; Lạng Sơn 106.76,21.85
+P a 1979 | To Cao Bằng | Nach Cao Bằng | February 1979 | Februar 1979 | Jingxi 106.42,23.13; Cao Bằng 106.26,22.66
+P a 1979 | To Lào Cai | Nach Lào Cai | February 1979 | Februar 1979 | Mengzi 103.39,23.37; Hekou 103.96,22.53; Lào Cai 103.97,22.48
