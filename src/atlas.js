@@ -209,7 +209,19 @@ export function createAtlas(){
     get('baseName').textContent=blend?chart.label?.[language==='de'?1:0]||chart.credit:'Relief'
     get('chartSource').href=chart.source||commons+chart.file
     alpha.style.setProperty('--pct',alpha.value+'%')
+    mapControls()
     draw()
+  }
+  // The map in use can add its own controls to the history panel, see src/maps.js.
+  let controlled=''
+  function mapControls(){
+    const layer=historical&&blend&&drawn[selectedChart],key=layer?.controls?selectedChart+language:''
+    if(key===controlled)return
+    controlled=key
+    const box=el.querySelector('.mapControls')
+    box.replaceChildren()
+    box.hidden=!key
+    if(key)layer.controls(box,{setYears:chronicle.setYears,camera:historyCamera,home:chronicle.home})
   }
   const chartChoice=get('chartChoice')
   // Code and data of a drawn map arrive with its first use.
@@ -1152,6 +1164,7 @@ export function createAtlas(){
     el.lang=language
     translateStatic()
     chartOptions()
+    mapControls()
     modeLabels()
     journeyRows()
     journeyChoices()
