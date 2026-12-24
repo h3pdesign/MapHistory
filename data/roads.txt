@@ -14,10 +14,10 @@
 
 = Ox Road, Hærvejen | Ochsenweg, Hærvejen
 period p -1700 1850
-surface Mostly unpaved, only difficult places were paved | Meist unbefestigt, nur schwierige Stellen gepflastert
-state Hollow ways and wheel ruts survive in places, and stretches with earth banks near Kropperbusch | Hohlwege und Radspuren sind stellenweise erhalten, bei Kropperbusch auch Abschnitte mit Knicks
+surface Almost everywhere unpaved, sandy in summer and muddy in winter | Fast überall unbefestigt, im Sommer sandig, im Winter verschlammt
+state Few old stretches survive, at Lürschau and the Kropper Busch. Rows of burial mounds still mark the course | Wenige alte Abschnitte sind erhalten, bei Lürschau und am Kropper Busch. Reihen von Grabhügeln zeigen den Verlauf noch an
 fact In use since the Bronze Age, later by pilgrims, armies and cattle drovers | Seit der Bronzezeit genutzt, später von Pilgern, Heeren und Viehtreibern
-source https://haithabu-danewerk.de/en/being-world-heritage/sections-and-places/ox-road/ | World Heritage Haithabu and Danevirke
+source https://geschichte-s-h.de/sh-von-a-bis-z/o/ochsenweg/ | Gesellschaft für Schleswig-Holsteinische Geschichte
 along m
 via Viborg 9.40,56.45; Nørre Snede 9.40,55.96; Jelling 9.42,55.76; Bække 9.14,55.57; Vejen 9.14,55.48; Rødekro 9.34,55.07; Bov 9.38,54.83; Danevirke 9.49,54.48; Kropp 9.51,54.41; Rendsburg 9.66,54.30; Itzehoe 9.52,53.92; Wedel 9.70,53.58
 
@@ -54,15 +54,15 @@ via Carnuntum 16.86,48.11; Moravian Gate 17.72,49.55; Wrocław 17.03,51.11; Kali
 period m 903 1850
 surface Chalk track without paving | Unbefestigter Kreideweg
 state Still walked as a National Trail | Heute noch als National Trail begangen
-fact Often called Britain's oldest road, but no written record is older than charters from 903 | Oft Britanniens älteste Straße genannt, doch erst Urkunden ab 903 nennen sie
+fact Often called Britain's oldest road, but its age is debated. Charters from 903 name the Icknield Way beside it | Oft Britanniens älteste Straße genannt, doch ihr Alter ist umstritten. Urkunden ab 903 nennen den Icknield Way daneben
 source https://nationaltrail.co.uk/en_GB/?p=207068 | National Trails
 via Overton Hill 1.83W,51.41; Barbury Castle 1.79W,51.48; Uffington 1.57W,51.575; Goring 1.13W,51.52; Watlington 1.00W,51.64; Ivinghoe Beacon 0.605W,51.84
 
 = Via Egnatia, later Sol Kol | Via Egnatia, später Sol Kol
 period m 500 1850
 surface Roman stone paving, later repaired | Römisches Steinpflaster, später ausgebessert
-state Roman paving is visible near Philippi, Kavala, Mesti and Traianoupoli. The way from Tirana to Elbasan was steep and narrow in 1591 | Römisches Pflaster ist bei Philippi, Kavala, Mesti und Traianopolis zu sehen. Der Weg von Tirana nach Elbasan war 1591 steil und eng
-fact The western part was given up from the 7th century. The Ottomans revived the road as the left arm of their roads in Europe | Der Westteil wurde ab dem 7. Jahrhundert aufgegeben. Die Osmanen belebten die Straße als linken Arm ihrer Wege in Europa
+state The best stretches survive near Philippi, Kavala, Mesti and Traianoupoli | Die besten Abschnitte sind bei Philippi, Kavala, Mesti und Traianopolis erhalten
+fact Traffic in the west fell in the 7th century, and from the 8th that part was given up. The Ottomans revived the road as the left arm of their roads in Europe | Im Westen ging der Verkehr im 7. Jahrhundert zurück, ab dem 8. wurde dieser Teil aufgegeben. Die Osmanen belebten die Straße als linken Arm ihrer Wege in Europa
 source https://culturalegnatia.culture.gov.gr/en/the-via-egnatia-through-the-ages/ | Greek Ministry of Culture
 along r
 via Durrës 19.45,41.32; Elbasan 20.08,41.11; Ohrid 20.80,41.12; Bitola 21.33,41.03; Florina 21.41,40.78; Edessa 22.05,40.80; Giannitsa 22.41,40.79; Thessaloniki 22.94,40.64; Rentina 23.62,40.66; Kavala 24.41,40.94; Komotini 25.40,41.12; Makri 25.74,40.85; Ipsala 26.38,40.92; Tekirdağ 27.51,40.98; Istanbul 28.96,41.01
@@ -77,7 +77,7 @@ via Belgrade 20.46,44.82; Smederevo 20.93,44.66; Ćuprija 21.37,43.93; Niš 21.9
 = Dubrovnik caravan road | Karawanenstraße von Dubrovnik
 period m 1150 1800
 surface Rocky bridle paths, cobbled near fortresses and markets | Felsige Saumpfade, bei Burgen und Märkten gepflastert
-state About 6 km of cobbles were reported at Kaćevo and 50 m near Gradina | Rund 6 km Pflaster sind bei Kaćevo belegt, 50 m bei Gradina
+state About 6 km of the old road survive past Kaćevo, and 50 m of cobbles near Gradina | Rund 6 km der alten Straße sind bei Kaćevo erhalten, 50 m Pflaster bei Gradina
 fact Caravans took it from the Adriatic to the heart of Serbia | Karawanen zogen auf ihr von der Adria ins Herz Serbiens
 source https://istrazivanja.ff.uns.ac.rs/index.php/istr/article/download/2207/2229 | Istraživanja, University of Novi Sad
 via Dubrovnik 18.09,42.65; Trebinje 18.34,42.71; Bileća 18.43,42.87; Gacko 18.54,43.17; Tjentište 18.69,43.35; Foča 18.78,43.51; Pljevlja 19.36,43.36; Prijepolje 19.65,43.39; Sjenica 20.00,43.27; Novi Pazar 20.51,43.14
