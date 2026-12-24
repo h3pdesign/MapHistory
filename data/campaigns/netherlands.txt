@@ -1,0 +1,102 @@
+# Campaigns, fleets and marches in the Low Countries. The format is described in scripts/campaigns.py.
+# Places are towns, sieges and battlefields named in the accounts listed in docs/historical-maps.md. The lines
+# between them are schematic. Dates follow the calendar of the source, from 1583 on the Gregorian one.
+title | Campaigns, fleets and marches | Feldzüge, Flotten und Märsche
+side O | #c4571b | Dutch rebels and the Republic | Niederländische Rebellen und Republik
+side S | #b3261e | Spain | Spanien
+side G | #2c7a47 | Batavians and allies | Bataver und Verbündete
+side C | #7a5a2a | Count of Holland | Graf von Holland
+side B | #a3415e | Burgundy | Burgund
+side Q | #353b45 | Prussia and Russia | Preußen und Russland
+side K | #c4571b | Kingdom of the Netherlands | Königreich der Niederlande
+side F | #1d4f9e | France | Frankreich
+side L | #7a3f8c | Church and scholars | Kirche und Gelehrte
+
++ rome/flavians:3 | E=G | 69-70 | 6.2,51.4,45 | 69 Batavian revolt | 69 Bataveraufstand
+
+= boniface | 690-754 | 4.6,52.6,20 | 690 Willibrord and Boniface | 690 Willibrord und Bonifatius
+L j 690-698 | Willibrord’s mission | Willibrords Mission | 690–698 | 690–698 | Katwijk 4.394,52.205; Utrecht 5.121,52.091; Susteren 5.862,51.064; Echternach 6.4225,49.814
+L j 754 | Last journey of Boniface | Letzte Reise des Bonifatius | 753–754 | 753–754 | Mainz 8.274,49.999; Cologne 6.957,50.941; Utrecht 5.121,52.091; Stavoren 5.36,52.884; Dokkum 5.999,53.325
+
+= warns1345 | 1345 | 5.0,52.6,75 | 1345 Holland against the Frisians | 1345 Holland gegen die Friesen
+C a | William IV of Holland | Wilhelm IV. von Holland | September 1345 | September 1345 | Enkhuizen 5.292,52.704; Zuiderzee 5.31,52.8; Warns 5.404,52.872
+
+= guelders1473 | 1473 | 5.95,51.6,55 | 1473 Charles the Bold in Guelders | 1473 Karl der Kühne in Geldern
+B a | Charles the Bold | Karl der Kühne | June–August 1473 | Juni–August 1473 | Maastricht 5.691,50.851; Roermond 5.988,51.194; Venlo 6.172,51.37; Nijmegen 5.863,51.848; Zutphen 6.196,52.139
+
+= alba1567 | 1567 | 6.2,47.8,12 | 1567 Alba’s march | 1567 Albas Marsch
+S a | Alba on the Spanish Road | Alba auf der Spanischen Straße | June–August 1567 | Juni–August 1567 | Asti 8.206,44.9; Susa 7.05,45.137; Mont Cenis 6.9,45.26; Chambéry 5.92,45.565; Besançon 6.024,47.238; Thionville 6.168,49.358; Luxembourg 6.132,49.61; Brussels 4.352,50.847
+
+= orange1568 | 1568 | 6.0,51.9,30 | 1568 First invasions | 1568 Erste Einfälle
+O a | Louis of Nassau in Groningen | Ludwig von Nassau in Groningen | April–July 1568 | April–Juli 1568 | Emden 7.206,53.367; Wedde 7.078,53.071; Heiligerlee 7.003,53.157; Groningen 6.567,53.219; Jemgum 7.385,53.265
+S a | Alba to the Ems | Alba an die Ems | June–July 1568 | Juni–Juli 1568 | Brussels 4.352,50.847; 's-Hertogenbosch 5.304,51.689; Deventer 6.155,52.251; Groningen 6.567,53.219; Jemgum 7.385,53.265
+O a | William of Orange over the Meuse | Wilhelm von Oranien über die Maas | September–November 1568 | September–November 1568 | Dillenburg 8.287,50.74; Bonn 7.1,50.735; Stokkem 5.747,51.023; Tongeren 5.465,50.781; Sint-Truiden 5.187,50.816; Jodoigne 4.868,50.723; Le Quesnoy 3.638,50.248
+
+= beggars1572 | 1572 | 4.6,51.6,26 | 1572 Sea Beggars and Orange | 1572 Wassergeusen und Oranien
+O s | Sea Beggars take Brielle | Wassergeusen nehmen Brielle | March–April 1572 | März–April 1572 | Dover 1.33,51.12; Brielle 4.07,51.93
+O a | Louis of Nassau to Mons | Ludwig von Nassau nach Mons | May 1572 | Mai 1572 | Valenciennes 3.524,50.358; Mons 3.952,50.455
+O a | William of Orange | Wilhelm von Oranien | July–September 1572 | Juli–September 1572 | Dillenburg 8.287,50.74; Duisburg 6.762,51.435; Roermond 5.988,51.194; Mechelen 4.48,51.028; Mons 3.952,50.455
+O r | Orange withdraws to Holland | Oranien weicht nach Holland aus | September–October 1572 | September–Oktober 1572 | Mons 3.952,50.455; Mechelen 4.48,51.028; Roermond 5.988,51.194; Zutphen 6.196,52.139; Kampen 5.911,52.555; Enkhuizen 5.292,52.704; Delft 4.358,52.012
+
+= fadrique1572 | 1572-1573 | 5.0,51.8,40 | 1572 Alba strikes back | 1572 Albas Gegenschlag
+S a | Don Fadrique | Don Fadrique | October 1572–October 1573 | Oktober 1572–Oktober 1573 | Mons 3.952,50.455; Mechelen 4.48,51.028; Maastricht 5.691,50.851; Nijmegen 5.863,51.848; Zutphen 6.196,52.139; Amersfoort 5.387,52.155; Naarden 5.163,52.295; Amsterdam 4.9,52.374; Haarlem 4.637,52.381; Alkmaar 4.749,52.632
+
+= leiden1574 | 1574 | 5.2,51.8,40 | 1574 Relief of Leiden | 1574 Entsatz von Leiden
+O a | Louis of Nassau to Mook | Ludwig von Nassau nach Mook | February–April 1574 | Februar–April 1574 | Dillenburg 8.287,50.74; Aachen 6.084,50.775; Gulpen 5.89,50.815; Roermond 5.988,51.194; Mookerheyde 5.899,51.749
+O a | Boisot’s fleet over the flooded land | Boisots Flotte über das geflutete Land | September–October 1574 | September–Oktober 1574 | Rotterdam 4.48,51.92; Zoetermeer 4.493,52.06; Zoeterwoude 4.495,52.12; Leiden 4.493,52.16
+
+= parma1578 | 1578-1587 | 4.7,51.2,38 | 1578–87 Parma’s reconquest | 1578–87 Parmas Rückeroberung
+S a 1578-1581 | Parma to Maastricht and Tournai | Parma nach Maastricht und Tournai | 1578–1581 | 1578–1581 | Namur 4.867,50.464; Gembloux 4.698,50.561; Leuven 4.701,50.88; Antwerp 4.402,51.221; Maastricht 5.691,50.851; Mons 3.952,50.455; Tournai 3.388,50.607
+S a 1582-1585 | Parma to Antwerp | Parma nach Antwerpen | 1582–1585 | 1582–1585 | Tournai 3.388,50.607; Oudenaarde 3.605,50.844; Dunkirk 2.377,51.034; Ypres 2.886,50.851; Bruges 3.224,51.209; Ghent 3.717,51.054; Kallo 4.275,51.253; Antwerp 4.402,51.221
+S a 1586-1587 | Parma to Grave and Sluis | Parma nach Grave und Sluis | 1586–1587 | 1586–1587 | Brussels 4.352,50.847; Grave 5.738,51.759; Venlo 6.172,51.37; Neuss 6.69,51.2
+S a 1587 | Parma to Sluis | Parma nach Sluis | June–August 1587 | Juni–August 1587 | Brussels 4.352,50.847; Ghent 3.717,51.054; Bruges 3.224,51.209; Sluis 3.386,51.309
+S a 1580-1581 | Rennenberg | Rennenberg | March 1580–February 1581 | März 1580–Februar 1581 | Groningen 6.567,53.219; Coevorden 6.741,52.661; Steenwijk 6.12,52.788
+
+= maurice1590 | 1590-1597 | 5.6,52.1,40 | 1590–97 Maurice’s ten years | 1590–97 Die zehn Jahre des Moritz
+O a 1590 | The peat barge of Breda | Das Torfschiff von Breda | March 1590 | März 1590 | Zevenbergen 4.604,51.645; Breda 4.776,51.589
+O a 1591 | Maurice on the rivers | Moritz auf den Flüssen | May–October 1591 | Mai–Oktober 1591 | The Hague 4.311,52.08; Zutphen 6.196,52.139; Deventer 6.155,52.251; Delfzijl 6.92,53.33; Arnhem 5.911,51.985; Hulst 4.053,51.28; Nijmegen 5.863,51.848
+O a 1592-1594 | Maurice in the north-east | Moritz im Nordosten | 1592–1594 | 1592–1594 | Zwolle 6.091,52.513; Steenwijk 6.12,52.788; Coevorden 6.741,52.661; Groningen 6.567,53.219
+O a 1597 | Maurice’s campaign of 1597 | Moritz’ Feldzug von 1597 | January–November 1597 | Januar–November 1597 | Geertruidenberg 4.86,51.701; Turnhout 4.943,51.323; Rheinberg 6.595,51.546; Meurs 6.627,51.452; Groenlo 6.619,52.042; Bredevoort 6.62,51.944; Enschede 6.896,52.221; Ootmarsum 6.901,52.408; Oldenzaal 6.929,52.313; Lingen 7.318,52.523
+
+= nieuwpoort1600 | 1600-1604 | 3.3,51.25,110 | 1600 Nieuwpoort and Ostend | 1600 Nieuwpoort und Ostende
+O a 1600 | Maurice to Nieuwpoort | Moritz nach Nieuwpoort | June–July 1600 | Juni–Juli 1600 | Philippine 3.758,51.282; Assenede 3.751,51.227; Eeklo 3.566,51.187; Bruges 3.224,51.209; Oudenburg 3.004,51.184; Nieuwpoort 2.751,51.13
+S a 1600 | Archduke Albert | Erzherzog Albrecht | June–July 1600 | Juni–Juli 1600 | Ghent 3.717,51.054; Bruges 3.224,51.209; Leffinge 2.878,51.176; Nieuwpoort 2.751,51.13
+O a 1604 | Maurice to Sluis | Moritz nach Sluis | April–August 1604 | April–August 1604 | Cadzand 3.408,51.367; Aardenburg 3.447,51.273; Sluis 3.386,51.309
+
+= spinola1605 | 1604-1606 | 5.6,51.7,32 | 1604–06 Spinola | 1604–06 Spinola
+S a 1605 | Spinola to Twente | Spinola in die Twente | July–August 1605 | Juli–August 1605 | Ghent 3.717,51.054; Maastricht 5.691,50.851; Kaiserswerth 6.735,51.3; Oldenzaal 6.929,52.313; Lingen 7.318,52.523
+S a 1606 | Spinola in the Achterhoek | Spinola im Achterhoek | July–October 1606 | Juli–Oktober 1606 | Rheinberg 6.595,51.546; Lochem 6.415,52.16; Groenlo 6.619,52.042; Rheinberg 6.595,51.546
+
+= henry1624 | 1624-1645 | 5.3,51.6,40 | 1624–45 Breda to Hulst | 1624–45 Breda bis Hulst
+S a 1624-1625 | Spinola before Breda | Spinola vor Breda | July 1624–June 1625 | Juli 1624–Juni 1625 | Brussels 4.352,50.847; Turnhout 4.943,51.323; Breda 4.776,51.589
+O a 1629 | Frederick Henry to ’s-Hertogenbosch | Friedrich Heinrich nach Herzogenbusch | April–September 1629 | April–September 1629 | Nijmegen 5.863,51.848; Grave 5.738,51.759; 's-Hertogenbosch 5.304,51.689
+S a 1629 | Van den Berg on the Veluwe | Van den Bergh auf der Veluwe | July–August 1629 | Juli–August 1629 | Wesel 6.62,51.659; Rheden 6.03,52.008; Amersfoort 5.387,52.155
+O a 1632 | Frederick Henry on the Meuse | Friedrich Heinrich an der Maas | May–August 1632 | Mai–August 1632 | Nijmegen 5.863,51.848; Venlo 6.172,51.37; Roermond 5.988,51.194; Maastricht 5.691,50.851
+O a 1637 | Frederick Henry to Breda | Friedrich Heinrich nach Breda | July–October 1637 | Juli–Oktober 1637 | Rammekens 3.656,51.452; Bergen op Zoom 4.288,51.494; Breda 4.776,51.589
+O a 1644-1645 | Sas van Gent and Hulst | Sas van Gent und Hulst | 1644–1645 | 1644–1645 | Philippine 3.758,51.282; Sas van Gent 3.799,51.227; Hulst 4.053,51.28
+
++ thirty/france
++ louis/dutch1672
++ louis/dutchsea
++ louis/ireland1689
++ louis/flanders1706
++ gallia/fontenoy
+
+= prussia1787 | 1787 | 5.3,52.1,70 | 1787 The Prussians come | 1787 Die Preußen kommen
+Q a | Duke of Brunswick | Herzog von Braunschweig | September–October 1787 | September–Oktober 1787 | Wesel 6.62,51.659; Nijmegen 5.863,51.848; Gorinchem 4.975,51.83; Schoonhoven 4.849,51.947; Gouda 4.711,52.011; Leimuiden 4.669,52.224; Amstelveen 4.863,52.301; Amsterdam 4.9,52.374
+
++ france/belgium1792
++ france/low1794
++ napoleon/austria1809:8 | F=F | 1809 | 3.2,51.4,45 | 1809 Walcheren | 1809 Walcheren
+
+= liberation1813 | 1813 | 5.2,52.1,45 | 1813 The French leave | 1813 Die Franzosen ziehen ab
+Q a | Cossacks to Amsterdam | Kosaken nach Amsterdam | November 1813 | November 1813 | Zwolle 6.091,52.513; Amersfoort 5.387,52.155; Amsterdam 4.9,52.374
+Q a | Bülow | Bülow | November–December 1813 | November–Dezember 1813 | Münster 7.626,51.96; Doesburg 6.136,52.013; Arnhem 5.911,51.985; Utrecht 5.121,52.091; Breda 4.776,51.589
+K s | The Prince of Orange returns | Der Prinz von Oranien kehrt zurück | November 1813 | November 1813 | Yarmouth 1.75,52.6; Scheveningen 4.26,52.11
+
+= tendays1831 | 1831-1832 | 4.9,51.1,65 | 1831 Ten Days’ Campaign | 1831 Zehn-Tage-Feldzug
+K a 1831 | Prince William | Prinz Wilhelm | 2–12 August 1831 | 2.–12. August 1831 | Baarle-Nassau 4.929,51.446; Turnhout 4.943,51.323; Geel 4.99,51.162; Diest 5.05,50.989; Hasselt 5.338,50.931; Tienen 4.938,50.807; Leuven 4.701,50.88
+F a 1832 | Gérard to the citadel of Antwerp | Gérard vor der Zitadelle von Antwerpen | November–December 1832 | November–Dezember 1832 | Valenciennes 3.524,50.358; Brussels 4.352,50.847; Antwerp 4.402,51.212
+
++ ww2/west1940:2,3 | F=F | 1940 | 5,51.6,50 | 1940 German invasion | 1940 Deutscher Einmarsch
++ ww2/west1944:5,10,19 | F=F | 1944-1945 | 5.5,52,45 | 1944–45 Liberation | 1944–45 Befreiung

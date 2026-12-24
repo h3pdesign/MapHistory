@@ -7,8 +7,9 @@ import {language} from './i18n.js'
 //   kingdomMap(draw,'denmark')
 // reads map.json, detail.json (close views) and monuments.json (closer still) from public/denmark and the
 // campaigns of the same name. scripts/denmark.py builds the files and describes them.
+// Optional: coasts, canals and coastlines (scripts/netherlands.py), for a country whose coast moved.
 // A second map of one country names the folder with the files of its close views, kingdomMap(draw,'shogun','japan').
-const ink={border:'#5d4034',edge:'#a02a1f',text:'#33211a',state:'#6b2f20',halo:'#fbf5e4',water:'#5b93ad',wall:'#5a2d1c',site:'#7a3f8c'}
+const ink={border:'#5d4034',edge:'#a02a1f',text:'#33211a',state:'#6b2f20',halo:'#fbf5e4',water:'#5b93ad',wall:'#5a2d1c',site:'#7a3f8c',sea:'#2b7076',land:'#7f9c67'}
 const marks=['#7a5a33','#3f3a36','#6d6152','#a02a1f','#8f2a1e','#4a5a2c','#4a4a55','#2f5f7a','#2f5f7a','#7a3f8c']
 // Screen pixels per degree from which each class of town and site appears.
 const towns=[22,55,110],sites=[45,150]
@@ -48,14 +49,17 @@ export function kingdomMap(draw,folder,close=folder,most=1){
     return {
       areas:data.areas.map(rings=>rings.map(r=>shape(r,unit))),
       borders:data.borders.map(([a,b,...line])=>({a,b,...shape(line,unit)})),
-      lakes:data.lakes.map(l=>shape(l,unit)),rivers:(data.rivers||[]).map(l=>shape(l,unit))
+      lakes:data.lakes.map(l=>shape(l,unit)),rivers:(data.rivers||[]).map(l=>shape(l,unit)),
+      // Old water (0) and old land (1) with their years, and canals with the year they opened.
+      coasts:(data.coasts||[]).map(([first,last,kind,rings])=>({first,last,kind,rings:rings.map(r=>shape(r,unit))})),
+      canals:(data.canals||[]).map(([first,...line])=>({first,...shape(line,unit)}))
     }
   }
   const point=(lon,lat,rest)=>({points:[lon,lat],...rest})
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
       map={
-        ...outline(data,1000),rows:data.rows,stages:data.stages,hint:data.hint,quiet:data.quiet||[],statuses:data.statuses,periods:data.periods,
+        ...outline(data,1000),rows:data.rows,stages:data.stages,hint:data.hint,coastlines:data.coastlines||[],quiet:data.quiet||[],statuses:data.statuses,periods:data.periods,
         towns:data.towns.map(([rank,first,last,lon,lat,en,de])=>point(lon,lat,{rank,years:[first,last],names:[en,de||en]})),
         sites:[
           ...data.sites.map(([kind,rank,first,last,lon,lat,en,de])=>point(lon,lat,{kind,rank,years:[first,last],names:[en,de||en]})),
@@ -110,6 +114,16 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       ctx.globalAlpha=alpha*.3;ctx.fillStyle=ink.edge;ctx.fill('evenodd')
       ctx.globalAlpha=solid*.8*fade;ctx.strokeStyle=ink.edge;ctx.lineWidth=1.1;ctx.setLineDash([4,4]);ctx.stroke();ctx.setLineDash([])
     }
+    // The coast of the last visible year where the map knows older ones.
+    for(const c of fine.coasts){
+      if(state.year<c.first||state.year>c.last)continue
+      let some=false
+      ctx.beginPath()
+      for(const r of c.rings)if(seen(r)){ring(r);some=true}
+      if(!some)continue
+      ctx.globalAlpha=solid*fade;ctx.fillStyle=c.kind?ink.land:ink.sea;ctx.fill('evenodd')
+      if(!c.kind){ctx.globalAlpha=alpha*.45;ctx.strokeStyle=ink.water;ctx.lineWidth=.8;ctx.stroke()}
+    }
     function stroke(items,colour,width,opacity,dash=[]){
       ctx.beginPath()
       for(const l of items)if(seen(l))line(l,!dash.length)
@@ -121,6 +135,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       for(const l of fine.lakes)if(seen(l))ring(l)
       ctx.globalAlpha=solid*.75;ctx.fillStyle='#a9cbd6';ctx.fill()
       if(size>130)stroke(fine.rivers,ink.water,Math.min(2.6,.5+near*.22),.8)
+      if(size>130)stroke(fine.canals.filter(c=>c.first<=state.year),ink.water,Math.min(2.2,.6+near*.18),.95)
     }
     const thick=Math.min(2.4,.9+near*.25),kind=[[],[],[]]
     if(!quiet)for(const b of fine.borders)kind[division(owner,b.a,b.b)].push(b)
@@ -273,6 +288,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       for(const [key,[colour,...name]] of Object.entries(map.statuses))if(current.some(r=>r[2]===key))tone(colour,name[german])
       if(lost.size)parts.push(small(german?'Gestrichelt: in diesen Jahren verloren.':'Dashed: lost in these years.'))
     }else if(year<from)parts.push(small(german?`Grenzen ab ${from}.`:`Borders from ${from} on.`))
+    for(const [first,last,...text] of map.coastlines)if(first<=year&&year<=last)parts.push(small(text[german]))
     if(monuments)monuments.kinds.forEach((kind,i)=>{if(kind[2]<=year)tone(marks[i],kind[german])})
     else parts.push(small((map.hint||['Zoom in for roads, rivers, monasteries, castles and monuments.','Näher heran: Straßen, Flüsse, Klöster, Burgen und Denkmäler.'])[german]))
     note.replaceChildren(...parts)
