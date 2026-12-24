@@ -11,7 +11,6 @@ PiSilver -79.42 9.5 Mule road near Nombre de Dios~Maultierweg bei Nombre de Dios
 PiDomingo -69.884 18.473 Santo Domingo
 PiHaina -70.02 18.42 Haina, west of Santo Domingo~Haina, westlich von Santo Domingo
 PiCartagena -75.551 10.424 Cartagena de Indias
-PiBocachica -75.58 10.32 Cartagena · Bocachica
 PiAugustine -81.313 29.895 St Augustine~St. Augustine
 PiCastillo -81.3115 29.8978 St Augustine · Castillo de San Marcos~St. Augustine · Castillo de San Marcos
 PiSanJuan -66.1236 18.4708 San Juan · El Morro
@@ -20,12 +19,10 @@ PiPortobelo -79.655 9.554 Portobelo
 PiPortobeloBay -79.72 9.6 Off Portobelo~Vor Portobelo
 PiKitts -62.79 17.32 St Kitts~St. Kitts
 PiKittsTown -62.7225 17.296 Basseterre, St Kitts~Basseterre, St. Kitts
-PiMatanzas -81.55 23.07 Bay of Matanzas~Bucht von Matanzas
 PiProvidence -81.373 13.38 Old Providence~Providencia
 PiTortuga -72.725 20.012 Tortuga · Fort de Rocher
 PiTortugaIsle -72.8 20.045 Tortuga
 PiHispaniola -72.75 19.6 North-western Hispaniola~Nordwesten von Hispaniola
-PiPassage -76.86 17.965 Passage Fort, Jamaica~Passage Fort, Jamaika
 PiPortRoyal -76.8415 17.9375 Port Royal
 PiGallows -76.838 17.951 Gallows Point, Port Royal
 PiSpanishTown -76.955 17.996 Spanish Town, Jamaica~Spanish Town, Jamaika
@@ -38,7 +35,6 @@ PiGibraltar -71.133 9.267 Gibraltar, Lake Maracaibo~Gibraltar am Maracaibosee
 PiBar -71.6 10.98 San Carlos, entrance to Lake Maracaibo~San Carlos, Einfahrt zum Maracaibosee
 PiDarien -77.4 8.7 Coast of Darién~Küste von Darién
 PiPrincipe -77.9169 21.3808 Puerto Príncipe, today Camagüey~Puerto Príncipe, heute Camagüey
-PiPanama -79.485 9.006 Old Panama~Alt-Panama
 PiMadrid -3.7038 40.4168 Madrid
 PiAves -67.45 11.97 Las Aves
 PiGolden -77.72 8.917 Golden Island and the coast of Darién~Goldene Insel und Küste von Darién

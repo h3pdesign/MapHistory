@@ -16,8 +16,8 @@ INDEX,NOTES = 2048,64
 # Alexander, Caliphates, Mongols, Byzantium, Phoenicians, India, Africa, migration period,
 # Thirty Years' War, Great Northern War, Ottomans, Persia, American Civil War, Renaissance,
 # Seven Years' War, French Revolution (0), Denmark (6), Louis XIV (8). 9 marks inventions. Small letters: r Russian Empire, g Britain and Scotland, p Prussia,
-# a Arctic, s Antarctica, c Pirates of the Caribbean.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasc'
+# a Arctic, s Antarctica, i Spanish, Portuguese and Dutch expansion, c Pirates of the Caribbean.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasic'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -177,6 +177,15 @@ for i,r in enumerate(events):
         or 1783<=year and 31<=x<=40 and 44.3<=y<=49 or 1721<=year and 22<=x<=31 and 56.5<=y<=60)
     if 'r' not in r[2] and (inside or 800<=year<=1991 and russian.search(r[9]+' '+r[11])
         or 1813<=year<=1814 and allied.search(r[9])):events[i]=(*r[:2],r[2]+'r',*r[3:])
+# Spanish, Portuguese and Dutch expansion: the journeys of its map, and events overseas that name these powers.
+overseas=re.compile(r"Portug|Spani|Spain|Dutch|Castil|Conquistador|\bNew Spain|East India Company founded|Iberian Union|Valladolid debate")
+sailed={key for key,_ in json.loads((root/'public/expansion/map.json').read_text())['journeys']}
+for i,r in enumerate(events):
+    year,x,y=r[0],r[5],r[6]
+    if 'i' in r[2] or not 1415<=year<=1800:continue
+    away=(x<-12 or x>45 or y<36 and (x<-4.8 or y<30)) and (year>=1492 or x>-30)
+    if r[15] in sailed or away and overseas.search(r[9]+' '+r[11]) or r[9] in ('Dutch East India Company founded','Iberian Union','Valladolid debate','Peace of Utrecht','Portugal restores its independence','Peace of Paris'):
+        events[i]=(*r[:2],r[2]+'i',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
