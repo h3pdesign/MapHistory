@@ -121,6 +121,13 @@ for i,r in enumerate(events):
 for i,r in enumerate(events):
     if 1350<=r[0]<=1600 and 'U' in r[2] and '5' not in r[2]:
         events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+'5'),*r[3:])
+# Byzantium and the Ottoman Empire: their lands, and events elsewhere that name them.
+def concerns(r,*words):return any(w in t for t in r[9:13] for w in words)
+for i,r in enumerate(events):
+    add=''
+    if 330<=r[0]<=1453 and (19<=r[5]<=45 and 34.5<=r[6]<=45.5 or concerns(r,'Byzant','Constantinople')):add+='B'
+    if 1299<=r[0]<=1700 and (19<=r[5]<=48 and (34.5 if r[0]<1516 else 29)<=r[6]<=45.5 or concerns(r,'Ottoman','Turkish','Suleiman')):add+='3'
+    if set(add)-set(r[2]):events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+add),*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)

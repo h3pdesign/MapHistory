@@ -1,0 +1,118 @@
+# Advances and retreats of the Thirty Years' War, 1618 to 1648. The format is described in scripts/campaigns.py.
+# Places are towns and battlefields named in the accounts listed in the README. The lines between
+# them are schematic. Dates follow the Gregorian calendar.
+side I | #a06a00 | Emperor, Catholic League and Bavaria | Kaiser, Katholische Liga und Bayern
+side E | #b3261e | Spain | Spanien
+side P | #353b45 | Bohemians and German Protestants | Böhmen und deutsche Protestanten
+side T | #2c7a47 | Transylvania | Siebenbürgen
+side D | #b0417a | Denmark | Dänemark
+side S | #1d4f9e | Sweden and allies | Schweden und Verbündete
+side F | #6a3d9a | France and the Weimar army | Frankreich und Weimarer Armee
+
+= bohemia | 1618-1621 | 14.6,49.6,20 | 1618 Bohemian Revolt | 1618 Böhmischer Aufstand
+I a 1618 | Bucquoy | Bucquoy | August–November 1618 | August–November 1618 | Vienna 16.373,48.208; Znaim 16.049,48.856; Deutschbrod 15.581,49.607; Časlau 15.39,49.911; Pilgram 15.223,49.431; Lomnitz 14.685,49.045; Budweis 14.475,48.975
+P a 1619 | Thurn to Vienna | Thurn vor Wien | April–June 1619 | April–Juni 1619 | Iglau 15.591,49.396; Znaim 16.049,48.856; Fischamend 16.612,48.116; Vienna 16.373,48.208
+P a 1619 | Mansfeld | Mansfeld | June 1619 | Juni 1619 | Pilsen 13.378,49.747; Protivín 14.217,49.199; Záblatí 14.283,49.134
+T a 1619 | Bethlen Gabor | Gabriel Bethlen | August–November 1619 | August–November 1619 | Cluj 23.594,46.77; Debrecen 21.625,47.531; Kassa 21.258,48.72; Tyrnau 17.588,48.371; Pressburg 17.107,48.144; Vienna 16.373,48.208
+I a 1620 | Maximilian and Tilly | Maximilian und Tilly | July–November 1620 | Juli–November 1620 | Schärding 13.432,48.457; Linz 14.286,48.306; Horn 15.661,48.663; Budweis 14.475,48.975; Pisek 14.147,49.309; Pilsen 13.378,49.747; Rakonitz 13.733,50.103; White Mountain 14.32,50.079
+I a 1620 | Saxony for the Emperor | Sachsen für den Kaiser | September–October 1620 | September–Oktober 1620 | Dresden 13.738,51.051; Bautzen 14.424,51.181
+E a 1620 | Spinola | Spinola | August–September 1620 | August–September 1620 | Brussels 4.352,50.847; Koblenz 7.594,50.36; Mainz 8.274,49.999; Kreuznach 7.867,49.843; Oppenheim 8.36,49.855
+P r 1620-1621 | Flight of the Winter King | Flucht des Winterkönigs | November 1620–April 1621 | November 1620–April 1621 | Prague 14.421,50.087; Breslau 17.032,51.11; Küstrin 14.65,52.583; Berlin 13.405,52.517; Wolfenbüttel 10.532,52.162; Segeberg 10.309,53.936; The Hague 4.307,52.079
+
+= palatinate | 1621-1623 | 8.2,50.4,17 | 1622 War for the Palatinate | 1622 Krieg um die Pfalz
+P a 1621 | Mansfeld to the Rhine | Mansfeld an den Rhein | October–December 1621 | Oktober–Dezember 1621 | Waidhaus 12.496,49.643; Neumarkt 11.463,49.28; Mannheim 8.467,49.488; Frankenthal 8.354,49.535; Hagenau 7.79,48.816
+I a 1622 | Tilly | Tilly | April–November 1622 | April–November 1622 | Mingolsheim 8.664,49.222; Wimpfen 9.163,49.215; Höchst 8.547,50.1; Heidelberg 8.71,49.412; Mannheim 8.467,49.488
+P a 1622 | Christian of Brunswick | Christian von Braunschweig | May–June 1622 | Mai–Juni 1622 | Paderborn 8.755,51.719; Höxter 9.381,51.775; Vacha 10.022,50.829; Fulda 9.676,50.554; Höchst 8.547,50.1; Mannheim 8.467,49.488
+P a 1622 | Mansfeld and Christian to the Netherlands | Mansfeld und Christian in die Niederlande | July–October 1622 | Juli–Oktober 1622 | Hagenau 7.79,48.816; Zabern 7.362,48.742; Sedan 4.944,49.702; Fleurus 4.548,50.483; Breda 4.776,51.589; Bergen op Zoom 4.288,51.494
+E a 1622 | Córdoba | Córdoba | August 1622 | August 1622 | Kreuznach 7.867,49.843; Luxembourg 6.133,49.611; Ivoy 5.168,49.633; Fleurus 4.548,50.483
+P a 1623 | Christian to Stadtlohn | Christian nach Stadtlohn | July–August 1623 | Juli–August 1623 | Göttingen 9.935,51.533; Bodenwerder 9.515,51.973; Greven 7.608,52.092; Stadtlohn 6.94,51.978; Bredevoort 6.62,51.944
+I a 1623 | Tilly after Christian | Tilly hinter Christian her | July–August 1623 | Juli–August 1623 | Eschwege 10.054,51.187; Höxter 9.381,51.775; Warendorf 7.989,51.952; Greven 7.608,52.092; Stadtlohn 6.94,51.978
+
+= denmark | 1625-1629 | 12.4,52.4,12 | 1625 Danish War | 1625 Dänischer Krieg
+D a 1625 | Christian IV | Christian IV. | June–July 1625 | Juni–Juli 1625 | Haseldorf 9.6,53.633; Stade 9.476,53.601; Nienburg 9.208,52.641; Hameln 9.357,52.104
+I a 1625 | Tilly across the Weser | Tilly über die Weser | July–November 1625 | Juli–November 1625 | Höxter 9.381,51.775; Holzminden 9.448,51.829; Hameln 9.357,52.104; Pattensen 9.764,52.263
+I a 1625 | Wallenstein’s new army | Wallensteins neues Heer | September–December 1625 | September–Dezember 1625 | Eger 12.374,50.08; Schweinfurt 10.222,50.045; Göttingen 9.935,51.533; Goslar 10.429,51.906; Halberstadt 11.047,51.896; Dessau 12.237,51.86
+P a 1626 | Mansfeld to Hungary | Mansfeld nach Ungarn | April–November 1626 | April–November 1626 | Lauenburg 10.556,53.372; Zerbst 12.084,51.968; Dessau 12.237,51.86; Frankfurt (Oder) 14.55,52.347; Crossen 15.09,52.052; Breslau 17.032,51.11; Jablunka Pass 18.77,49.49; Trentschin 18.044,48.894; Buda 19.04,47.497; Rakovica 18.206,43.878
+I a 1626 | Wallenstein in pursuit | Wallenstein verfolgt Mansfeld | August–September 1626 | August–September 1626 | Zerbst 12.084,51.968; Jüterbog 13.073,51.993; Sagan 15.315,51.617; Neisse 17.334,50.474; Olmütz 17.251,49.594; Neuhäusl 18.162,47.986; Drégely 19.03,48.02
+D a 1626 | Christian IV to Lutter | Christian IV. nach Lutter | August 1626 | August 1626 | Wolfenbüttel 10.532,52.162; Seesen 10.178,51.892; Duderstadt 10.26,51.512; Seesen 10.178,51.892; Lutter 10.24,51.975
+I a 1626 | Tilly to Lutter | Tilly nach Lutter | June–August 1626 | Juni–August 1626 | Münden 9.65,51.418; Göttingen 9.935,51.533; Northeim 10,51.706; Lutter 10.24,51.975
+D r 1626 | Danish retreat | Dänischer Rückzug | August–September 1626 | August–September 1626 | Lutter 10.24,51.975; Wolfenbüttel 10.532,52.162; Stade 9.476,53.601
+I a 1627 | Wallenstein to Jutland | Wallenstein nach Jütland | July–October 1627 | Juli–Oktober 1627 | Cosel 18.145,50.336; Crossen 15.09,52.052; Dömitz 11.25,53.141; Lauenburg 10.556,53.372; Itzehoe 9.515,53.925; Rendsburg 9.664,54.304; Flensburg 9.436,54.783; Kolding 9.472,55.491; Aarhus 10.21,56.157; Aalborg 9.922,57.048
+D s 1628 | Christian IV at Wolgast | Christian IV. bei Wolgast | August–September 1628 | August–September 1628 | Copenhagen 12.578,55.678; 12.9,55.3; 13.6,54.8; 14.0,54.3; Wolgast 13.767,54.05
+
+= sweden | 1630-1631 | 13.2,53.2,18 | 1630 Swedish landing | 1630 Landung der Schweden
+S s 1630 | Gustavus Adolphus lands | Gustav Adolf landet | June–July 1630 | Juni–Juli 1630 | Älvsnabben 18.175,58.987; 18.2,58.3; 17.4,57.0; 16.7,55.9; 14.6,54.9; Peenemünde 13.774,54.143
+S a 1630-1631 | Through Pomerania | Durch Pommern | July 1630–April 1631 | Juli 1630–April 1631 | Peenemünde 13.774,54.143; Stettin 14.561,53.427; Greifenhagen 14.488,53.253; Neubrandenburg 13.261,53.557; Demmin 13.044,53.905; Schwedt 14.283,53.06; Frankfurt (Oder) 14.55,52.347
+S a 1631 | To Breitenfeld | Nach Breitenfeld | May–September 1631 | Mai–September 1631 | Frankfurt (Oder) 14.55,52.347; Berlin 13.405,52.517; Spandau 13.206,52.541; Werben 11.982,52.861; Wittenberg 12.647,51.866; Düben 12.585,51.592; Breitenfeld 12.34,51.41
+I a 1631 | Tilly | Tilly | March–September 1631 | März–September 1631 | Neubrandenburg 13.261,53.557; Magdeburg 11.635,52.125; Tangermünde 11.969,52.541; Werben 11.982,52.861; Eisleben 11.547,51.528; Halle 11.97,51.483; Leipzig 12.375,51.34; Breitenfeld 12.34,51.41
+
+= bavaria | 1631-1632 | 11,50,17 | 1632 To the Rhine and Bavaria | 1632 An den Rhein und nach Bayern
+S a 1631 | Gustavus Adolphus to the Rhine | Gustav Adolf an den Rhein | September–December 1631 | September–Dezember 1631 | Breitenfeld 12.34,51.41; Halle 11.97,51.483; Erfurt 11.029,50.978; Königshofen 10.471,50.3; Schweinfurt 10.222,50.045; Würzburg 9.929,49.793; Aschaffenburg 9.148,49.975; Frankfurt 8.682,50.111; Oppenheim 8.36,49.855; Mainz 8.274,49.999
+I r 1631 | Tilly’s retreat | Tillys Rückzug | September–November 1631 | September–November 1631 | Breitenfeld 12.34,51.41; Halberstadt 11.047,51.896; Höxter 9.381,51.775; Fritzlar 9.275,51.132; Fulda 9.676,50.554; Miltenberg 9.264,49.703; Rothenburg 10.179,49.377; Nuremberg 11.077,49.453; Nördlingen 10.489,48.851
+P a 1631 | Saxons to Prague | Sachsen nach Prag | November 1631 | November 1631 | Dresden 13.738,51.051; Leitmeritz 14.132,50.534; Prague 14.421,50.087
+S a 1632 | Into Bavaria | Nach Bayern | March–May 1632 | März–Mai 1632 | Mainz 8.274,49.999; Frankfurt 8.682,50.111; Aschaffenburg 9.148,49.975; Kitzingen 10.16,49.739; Nuremberg 11.077,49.453; Donauwörth 10.779,48.718; Rain 10.913,48.685; Augsburg 10.898,48.369; Ingolstadt 11.425,48.765; Landshut 12.152,48.537; Munich 11.575,48.137
+I r 1632 | Tilly from Bamberg | Tilly von Bamberg | March–April 1632 | März–April 1632 | Bamberg 10.887,49.892; Forchheim 11.059,49.719; Neumarkt 11.463,49.28; Ingolstadt 11.425,48.765; Rain 10.913,48.685; Ingolstadt 11.425,48.765
+
+= luetzen | 1632 | 11.4,50.4,20 | 1632 Lützen | 1632 Lützen
+I a | Wallenstein to Nuremberg | Wallenstein nach Nürnberg | April–July 1632 | April–Juli 1632 | Znaim 16.049,48.856; Prague 14.421,50.087; Eger 12.374,50.08; Neumarkt 11.463,49.28; Alte Veste 10.953,49.453
+S a | Gustavus Adolphus to Nuremberg | Gustav Adolf nach Nürnberg | June–September 1632 | Juni–September 1632 | Munich 11.575,48.137; Augsburg 10.898,48.369; Donauwörth 10.779,48.718; Nuremberg 11.077,49.453; Alte Veste 10.953,49.453
+I a | Wallenstein into Saxony | Wallenstein nach Sachsen | September–November 1632 | September–November 1632 | Alte Veste 10.953,49.453; Forchheim 11.059,49.719; Bamberg 10.887,49.892; Coburg 10.964,50.259; Leipzig 12.375,51.34; Lützen 12.139,51.257
+S a | Gustavus Adolphus to Lützen | Gustav Adolf nach Lützen | October–November 1632 | Oktober–November 1632 | Windsheim 10.416,49.503; Donauwörth 10.779,48.718; Rain 10.913,48.685; Nördlingen 10.489,48.851; Nuremberg 11.077,49.453; Arnstadt 10.946,50.834; Erfurt 11.029,50.978; Naumburg 11.809,51.152; Weissenfels 11.968,51.2; Lützen 12.139,51.257
+I a | Pappenheim | Pappenheim | August–November 1632 | August–November 1632 | Maastricht 5.69,50.849; Höxter 9.381,51.775; Hildesheim 9.951,52.153; Mühlhausen 10.453,51.208; Merseburg 11.996,51.356; Halle 11.97,51.483; Lützen 12.139,51.257
+I r | Wallenstein’s retreat | Wallensteins Rückzug | November 1632 | November 1632 | Lützen 12.139,51.257; Leipzig 12.375,51.34; Chemnitz 12.921,50.833; Prague 14.421,50.087
+
+= noerdlingen | 1633-1634 | 11.4,49,14 | 1634 Nördlingen | 1634 Nördlingen
+I a 1633 | Wallenstein in Silesia | Wallenstein in Schlesien | May–November 1633 | Mai–November 1633 | Prague 14.421,50.087; Schweidnitz 16.488,50.843; Steinau 16.425,51.415; Glogau 16.09,51.659; Frankfurt (Oder) 14.55,52.347; Landsberg (Warthe) 15.239,52.731
+E a 1633 | Feria | Feria | August–October 1633 | August–Oktober 1633 | Milan 9.19,45.464; Bormio 10.37,46.468; Innsbruck 11.393,47.268; Ravensburg 9.612,47.782; Constance 9.176,47.66; Rheinfelden 7.794,47.554; Breisach 7.58,48.033
+S a 1633 | Bernard to Regensburg | Bernhard nach Regensburg | October–December 1633 | Oktober–Dezember 1633 | Donauwörth 10.779,48.718; Neuburg 11.187,48.737; Regensburg 12.097,49.02; Straubing 12.574,48.882
+I a 1634 | Ferdinand of Hungary | Ferdinand von Ungarn | May–September 1634 | Mai–September 1634 | Pilsen 13.378,49.747; Regensburg 12.097,49.02; Ingolstadt 11.425,48.765; Donauwörth 10.779,48.718; Nördlingen battlefield 10.505,48.808
+S a 1634 | Bernard and Horn | Bernhard und Horn | July–September 1634 | Juli–September 1634 | Augsburg 10.898,48.369; Freising 11.749,48.403; Landshut 12.152,48.537; Augsburg 10.898,48.369; Günzburg 10.277,48.454; Bopfingen 10.353,48.857; Nördlingen battlefield 10.505,48.808
+E a 1634 | The Cardinal-Infante | Der Kardinalinfant | June–November 1634 | Juni–November 1634 | Milan 9.19,45.464; Bormio 10.37,46.468; Innsbruck 11.393,47.268; Munich 11.575,48.137; Donauwörth 10.779,48.718; Nördlingen battlefield 10.505,48.808; Miltenberg 9.264,49.703; Cologne 6.958,50.941; Brussels 4.352,50.847
+S r 1634 | Swedish retreat | Schwedischer Rückzug | September 1634 | September 1634 | Nördlingen battlefield 10.505,48.808; Stuttgart 9.178,48.777; Heilbronn 9.219,49.142; Frankfurt 8.682,50.111
+
+= france | 1635-1638 | 5.9,49.4,16 | 1635 France enters the war | 1635 Frankreich greift ein
+F a 1635 | Châtillon and Brézé | Châtillon und Brézé | May–June 1635 | Mai–Juni 1635 | Mézières 4.716,49.762; Les Avins 5.283,50.4; Maastricht 5.69,50.849; Leuven 4.702,50.88
+F r 1635 | Bernard to Metz | Bernhard nach Metz | September 1635 | September 1635 | Mainz 8.274,49.999; Kreuznach 7.867,49.843; Saarlouis 6.7,49.33; Metz 6.176,49.12
+E a 1636 | Into Picardy | In die Picardie | July–August 1636 | Juli–August 1636 | Mons 3.952,50.454; La Capelle 3.917,49.975; Le Catelet 3.243,50.001; Corbie 2.508,49.909
+I a 1636 | Gallas in Burgundy | Gallas in Burgund | September–November 1636 | September–November 1636 | Breisach 7.58,48.033; Champlitte 5.516,47.616; Saint-Jean-de-Losne 5.264,47.103
+F a 1637 | Bernard across the Rhine | Bernhard über den Rhein | June–August 1637 | Juni–August 1637 | Besançon 6.024,47.238; Rheinau 7.7,48.32
+F a 1638 | Bernard to Breisach | Bernhard nach Breisach | February–December 1638 | Februar–Dezember 1638 | Laufenburg 8.06,47.56; Rheinfelden 7.794,47.554; Freiburg 7.852,47.995; Wittenweier 7.76,48.336; Breisach 7.58,48.033
+
+= baner | 1635-1641 | 12.6,51.6,14 | 1636 Banér | 1636 Banér
+S a 1635-1636 | Banér to Wittstock | Banér nach Wittstock | November 1635–October 1636 | November 1635–Oktober 1636 | Dömitz 11.25,53.141; Havelberg 12.074,52.825; Magdeburg 11.635,52.125; Naumburg 11.809,51.152; Werben 11.982,52.861; Wittstock 12.46,53.13
+S a 1636-1637 | After Wittstock | Nach Wittstock | October 1636–January 1637 | Oktober 1636–Januar 1637 | Wittstock 12.46,53.13; Werben 11.982,52.861; Erfurt 11.029,50.978; Naumburg 11.809,51.152; Torgau 13.005,51.56
+S r 1637 | Escape to Pomerania | Flucht nach Pommern | June–July 1637 | Juni–Juli 1637 | Torgau 13.005,51.56; Jüterbog 13.073,51.993; Fürstenberg (Oder) 14.66,52.143; Landsberg (Warthe) 15.239,52.731; Stettin 14.561,53.427
+S a 1639 | Banér to Prague | Banér nach Prag | January–May 1639 | Januar–Mai 1639 | Stettin 14.561,53.427; Lauenburg 10.556,53.372; Halberstadt 11.047,51.896; Zwickau 12.496,50.718; Freiberg 13.343,50.918; Chemnitz 12.921,50.833; Pirna 13.941,50.962; Leitmeritz 14.132,50.534; Prague 14.421,50.087
+S a 1641 | Raid on Regensburg | Vorstoß auf Regensburg | December 1640–January 1641 | Dezember 1640–Januar 1641 | Erfurt 11.029,50.978; Hof 11.917,50.313; Auerbach 11.632,49.692; Regensburg 12.097,49.02
+S r 1641 | Banér’s last retreat | Banérs letzter Rückzug | March–May 1641 | März–Mai 1641 | Regensburg 12.097,49.02; Cham 12.66,49.222; Pressnitz 13.131,50.468; Zwickau 12.496,50.718; Merseburg 11.996,51.356; Halberstadt 11.047,51.896
+
+= torstensson | 1642-1645 | 13.6,52.2,11 | 1642 Torstensson | 1642 Torstensson
+S a 1642 | To Olomouc | Nach Olmütz | April–June 1642 | April–Juni 1642 | Werben 11.982,52.861; Glogau 16.09,51.659; Schweidnitz 16.488,50.843; Neisse 17.334,50.474; Olmütz 17.251,49.594
+S a 1642 | Back to Breitenfeld | Zurück nach Breitenfeld | July–November 1642 | Juli–November 1642 | Olmütz 17.251,49.594; Neisse 17.334,50.474; Glogau 16.09,51.659; Torgau 13.005,51.56; Leipzig 12.375,51.34; Breitenfeld 12.34,51.41
+S a 1643-1644 | Against Denmark | Gegen Dänemark | September 1643–January 1644 | September 1643–Januar 1644 | Olmütz 17.251,49.594; Glogau 16.09,51.659; Havelberg 12.074,52.825; Dömitz 11.25,53.141; Segeberg 10.309,53.936; Kiel 10.139,54.323; Flensburg 9.436,54.783; Kolding 9.472,55.491; Aarhus 10.21,56.157; Aalborg 9.922,57.048
+S a 1644 | Horn in Scania | Horn in Schonen | February–April 1644 | Februar–April 1644 | Markaryd 13.596,56.461; Helsingborg 12.694,56.046; Lund 13.191,55.704; Malmö 13,55.605
+I a 1644 | Gallas to Holstein | Gallas nach Holstein | July–August 1644 | Juli–August 1644 | Leitmeritz 14.132,50.534; Torgau 13.005,51.56; Magdeburg 11.635,52.125; Dömitz 11.25,53.141; Segeberg 10.309,53.936; Kiel 10.139,54.323
+I r 1644 | Gallas’s retreat | Gallas’ Rückzug | September–December 1644 | September–Dezember 1644 | Kiel 10.139,54.323; Segeberg 10.309,53.936; Lauenburg 10.556,53.372; Bernburg 11.74,51.796; Magdeburg 11.635,52.125; Jüterbog 13.073,51.993; Wittenberg 12.647,51.866
+S a 1645 | To the Danube | An die Donau | January–April 1645 | Januar–April 1645 | Chemnitz 12.921,50.833; Kaaden 13.271,50.376; Pilsen 13.378,49.747; Jankau 14.729,49.65; Iglau 15.591,49.396; Znaim 16.049,48.856; Krems 15.614,48.41; Korneuburg 16.333,48.345
+S a 1645 | To Brno | Nach Brünn | May–August 1645 | Mai–August 1645 | Korneuburg 16.333,48.345; Znaim 16.049,48.856; Brünn 16.608,49.195
+T a 1644-1645 | George Rákóczi | Georg Rákóczi | February 1644–July 1645 | Februar 1644–Juli 1645 | Sárospatak 21.569,48.319; Kassa 21.258,48.72; Tyrnau 17.588,48.371; Brünn 16.608,49.195
+
+= rhine | 1643-1645 | 7.6,49.2,17 | 1643 Rocroi and the Rhine | 1643 Rocroi und der Rhein
+E a 1643 | Melo | Melo | May 1643 | Mai 1643 | Mons 3.952,50.454; Avesnes 3.93,50.123; Rocroi 4.52,49.915
+F a 1643 | Enghien | Enghien | May–August 1643 | Mai–August 1643 | Guise 3.628,49.901; Rumigny 4.281,49.806; Rocroi 4.52,49.915; Thionville 6.168,49.358
+F a 1643 | Guébriant and Rantzau | Guébriant und Rantzau | October–November 1643 | Oktober–November 1643 | Breisach 7.58,48.033; Rottweil 8.625,48.168; Tuttlingen 8.817,47.985
+I a 1644 | Mercy to Freiburg | Mercy nach Freiburg | May–August 1644 | Mai–August 1644 | Überlingen 9.171,47.769; Villingen 8.458,48.06; Freiburg 7.852,47.995
+F a 1644 | Enghien and Turenne | Enghien und Turenne | July–September 1644 | Juli–September 1644 | Metz 6.176,49.12; Breisach 7.58,48.033; Freiburg 7.852,47.995; Philippsburg 8.455,49.237; Speyer 8.43,49.319; Mainz 8.274,49.999
+F a 1645 | Turenne into Franconia | Turenne nach Franken | March–May 1645 | März–Mai 1645 | Speyer 8.43,49.319; Heilbronn 9.219,49.142; Schwäbisch Hall 9.737,49.112; Herbsthausen 9.829,49.402
+F r 1645 | Turenne’s retreat | Turennes Rückzug | May 1645 | Mai 1645 | Herbsthausen 9.829,49.402; Miltenberg 9.264,49.703; Kassel 9.497,51.313
+F a 1645 | Enghien to Alerheim | Enghien nach Alerheim | July–August 1645 | Juli–August 1645 | Speyer 8.43,49.319; Heilbronn 9.219,49.142; Rothenburg 10.179,49.377; Dinkelsbühl 10.32,49.069; Alerheim 10.617,48.85
+
+= last | 1646-1648 | 11.2,49.2,15 | 1648 Last campaigns | 1648 Letzte Feldzüge
+S a 1646-1647 | Wrangel to Lake Constance | Wrangel an den Bodensee | August 1646–January 1647 | August 1646–Januar 1647 | Giessen 8.674,50.584; Aschaffenburg 9.148,49.975; Donauwörth 10.779,48.718; Augsburg 10.898,48.369; Landsberg (Lech) 10.876,48.049; Bregenz 9.748,47.503
+F a 1646 | Turenne into Bavaria | Turenne nach Bayern | August–November 1646 | August–November 1646 | Giessen 8.674,50.584; Aschaffenburg 9.148,49.975; Schwäbisch Hall 9.737,49.112; Lauingen 10.428,48.57; Augsburg 10.898,48.369; Landsberg (Lech) 10.876,48.049
+S a 1647 | Wrangel to Eger | Wrangel nach Eger | June–August 1647 | Juni–August 1647 | Schweinfurt 10.222,50.045; Eger 12.374,50.08; Triebl 12.842,49.821
+S a 1648 | Wrangel and Turenne to the Inn | Wrangel und Turenne an den Inn | April–June 1648 | April–Juni 1648 | Ansbach 10.572,49.301; Lauingen 10.428,48.57; Zusmarshausen 10.597,48.4; Rain 10.913,48.685; Freising 11.749,48.403; Wasserburg 12.23,48.062; Mühldorf 12.522,48.242
+I r 1648 | Retreat after Zusmarshausen | Rückzug nach Zusmarshausen | May–June 1648 | Mai–Juni 1648 | Zusmarshausen 10.597,48.4; Augsburg 10.898,48.369; Dachau 11.434,48.26; Mühldorf 12.522,48.242
+S a 1648 | Königsmarck to Prague | Königsmarck nach Prag | July 1648 | Juli 1648 | Weiden 12.163,49.677; Eger 12.374,50.08; Rakonitz 13.733,50.103; Prague 14.421,50.087
+F a 1648 | Condé to Lens | Condé nach Lens | August 1648 | August 1648 | Arras 2.777,50.291; Lens 2.833,50.432
+E a 1648 | Archduke Leopold Wilhelm | Erzherzog Leopold Wilhelm | August 1648 | August 1648 | Lille 3.063,50.637; Lens 2.833,50.432

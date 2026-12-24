@@ -1,0 +1,101 @@
+IndMehrgarh 67.6167 29.3833 Mehrgarh
+IndHarappa 72.864 30.629 Harappa
+IndMohenjoDaro 68.1389 27.3292 Mohenjo-daro
+IndDholavira 70.2133 23.8884 Dholavira
+IndLothal 72.249 22.522 Lothal
+IndKalibangan 74.13 29.474 Kalibangan
+IndRakhigarhi 76.114 29.292 Rakhigarhi
+IndShortugai 69.515 37.329 Shortugai
+IndLumbini 83.2761 27.4689 Lumbini
+IndBodhGaya 84.9939 24.6953 Bodh Gaya
+IndSarnath 83.0251 25.378 Sarnath
+IndKushinagar 83.89 26.74 Kushinagar
+IndRajagriha 85.42 25.028 Rajagriha · Rajgir
+IndVaishali 85.13 25.99 Vaishali
+IndPataliputra 85.1376 25.61 Pataliputra · Patna
+IndTaxila 72.828 33.746 Taxila
+IndDhauli 85.8426 20.1892 Dhauli
+IndGirnar 70.4795 21.5251 Girnar · Junagadh
+IndKandahar 65.7 31.603 Kandahar
+IndIndusCrossing 72.2 33.9 Indus near Attock~Indus bei Attock
+IndAnuradhapura 80.403 8.35 Anuradhapura
+IndSanchi 77.7397 23.4794 Sanchi
+IndSagala 74.523 32.493 Sagala · Sialkot
+IndVidisha 77.806 23.525 Vidisha
+IndPratishthana 75.383 19.476 Pratishthana · Paithan
+IndMuziris 76.2 10.152 Muziris · Pattanam
+IndPurushapura 71.57 34.01 Purushapura · Peshawar
+IndPrayaga 81.85 25.43 Prayaga · Allahabad
+IndUjjain 75.768 23.183 Ujjain
+IndUdayagiri 77.772 23.536 Udayagiri
+IndMehrauli 77.1853 28.5244 Mehrauli · Delhi
+IndNalanda 85.4439 25.1367 Nalanda
+IndEran 78.17 24.09 Eran
+IndAjanta 75.7003 20.5532 Ajanta
+IndBadami 75.677 15.918 Badami
+IndKannauj 79.92 27.055 Kannauj
+IndNarmada 76 22.2 Narmada
+IndBhinmal 72.27 25 Bhinmal
+IndMamallapuram 80.192 12.617 Mamallapuram · Mahabalipuram
+IndDebal 67.52 24.75 Debal
+IndEllora 75.1792 20.0264 Ellora
+IndSomapura 88.977 25.031 Somapura · Paharpur
+IndKhajuraho 79.933 24.853 Khajuraho
+IndThanjavur 79.132 10.783 Thanjavur
+IndTakkolam 79.73 13.02 Takkolam
+IndGangaikonda 79.45 11.206 Gangaikonda Cholapuram
+IndKedah 100.35 5.7 Kadaram · Kedah
+IndPolonnaruwa 81 7.94 Polonnaruwa
+IndMathura 77.674 27.504 Mathura
+IndSomnath 70.401 20.888 Somnath
+IndLahore 74.32 31.57 Lahore
+IndPatan 72.1017 23.8589 Patan
+IndBelur 75.865 13.165 Belur
+IndTarain 76.94 29.8 Tarain · Taraori
+IndPalampet 79.9432 18.2591 Palampet
+IndDelhi 77.21 28.64 Delhi
+IndKonark 86.0947 19.8875 Konark
+IndDevagiri 75.213 19.943 Devagiri · Daulatabad
+IndChittor 74.646 24.887 Chittor
+IndWarangal 79.61 17.955 Warangal
+IndMadurai 78.12 9.919 Madurai
+IndVijayanagara 76.462 15.335 Vijayanagara · Hampi
+IndGulbarga 76.838 17.343 Gulbarga
+IndCalicut 75.78 11.25 Calicut · Kozhikode
+IndBidar 77.53 17.92 Bidar
+IndAgra 78.0218 27.1795 Agra
+IndGoa 73.912 15.504 Goa
+IndDiu 70.987 20.714 Diu
+IndPanipat 76.97 29.39 Panipat
+IndKhanwa 77.54 27.03 Khanwa
+IndChausa 83.9 25.5 Chausa
+IndSasaram 84.01 24.95 Sasaram
+IndTalikota 76.31 16.47 Talikota
+IndFatehpurSikri 77.6665 27.0975 Fatehpur Sikri
+IndAhmedabad 72.58 23.026 Ahmedabad
+IndAhmadnagar 74.736 19.096 Ahmadnagar
+IndAsirgarh 76.29 21.47 Asirgarh
+IndAmritsar 74.8765 31.62 Amritsar
+IndSurat 72.831 21.195 Surat
+IndSwally 72.63 21.17 Swally
+IndAjmer 74.638 26.45 Ajmer
+IndTajMahal 78.0424 27.1742 Taj Mahal, Agra
+IndHooghly 88.4 22.9 Hooghly
+IndRedFort 77.2408 28.6556 Red Fort, Delhi~Rotes Fort, Delhi
+IndMadras 80.287 13.08 Madras · Chennai
+IndPratapgad 73.577 17.936 Pratapgad
+IndPurandar 73.974 18.281 Purandar
+IndSaraighat 91.68 26.176 Saraighat · Guwahati
+IndRaigad 73.44 18.234 Raigad
+IndPondicherry 79.833 11.934 Pondicherry
+IndBijapur 75.721 16.826 Bijapur
+IndGolconda 78.401 17.383 Golconda~Golkonda
+IndGingee 79.418 12.252 Gingee
+IndCalcutta 88.342 22.57 Calcutta · Kolkata
+IndAnandpur 76.52 31.235 Anandpur
+IndBurhanpur 76.23 21.31 Burhanpur
+IndKashmir 74.8 34.09 Srinagar
+IndKoppam 74.68 16.6 Krishna near Koppam~Krishna bei Koppam
+IndGaur 88.129 24.868 Gaur
+IndTulapur 73.99 18.67 Tulapur
+IndRaichur 77.36 16.2 Raichur

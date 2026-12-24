@@ -1,0 +1,67 @@
+# Campaigns of and against the Ottomans, 1326 to 1683. scripts/campaigns.py describes the format.
+# Routes join places named in the accounts listed in the README. The course between them is approximate.
+side O | #1f6b3a | Ottomans | Osmanen
+side B | #7a2350 | Byzantines | Byzantiner
+side H | #1f4e8f | Hungarians, Habsburgs and allies | Ungarn, Habsburger und Verbündete
+side V | #6b4fa3 | Holy League and Venice | Heilige Liga und Venedig
+side K | #a3261e | Poles and Lithuanians | Polen und Litauer
+side T | #a06a00 | Timur | Timur
+
+= rise1326 | 1326-1371 | 27.6,41,34 | 1326–1371 Rise in Bithynia and Thrace | 1326–1371 Aufstieg in Bithynien und Thrakien
+O a 1326-1337 | Orhan | Orhan | 1326 – 1337 | 1326 – 1337 | Söğüt 30.18,40.02; Bursa 29.06,40.18; Nicaea 29.72,40.43; Nicomedia 29.92,40.77
+O a 1354-1361 | Crossing to Europe | Übergang nach Europa | 1354 – 1361 | 1354 – 1361 | Bursa 29.06,40.18; Lampsakos 26.69,40.35; Gallipoli 26.67,40.41; Didymoteicho 26.5,41.35; Adrianople 26.56,41.68
+O a 1371 | Battle on the Maritsa | Schlacht an der Maritza | 26 September 1371 | 26. September 1371 | Adrianople 26.56,41.68; Chernomen 26.2,41.72
+
+= nicopolis1396 | 1396 | 23.6,45,22 | 1396 Crusade of Nicopolis | 1396 Kreuzzug von Nikopolis
+H a | Sigismund and John of Nevers | Sigismund und Johann von Nevers | Summer 1396 | Sommer 1396 | Buda 19.04,47.5; Szeged 20.15,46.25; Orșova 22.4,44.72; Vidin 22.87,43.99; Rahova 23.97,43.74; Nicopolis 24.89,43.7
+O a | Bayezid I | Bayezid I. | September 1396 | September 1396 | Constantinople 28.92,41.02; Adrianople 26.56,41.68; Tarnovo 25.65,43.08; Nicopolis 24.89,43.7
+
+= ankara1402 | 1402 | 32,39.4,18 | 1402 Timur | 1402 Timur
+T a | Timur | Timur | Summer – December 1402 | Sommer – Dezember 1402 | Erzurum 41.28,39.91; Sivas 37.02,39.75; Kayseri 35.49,38.73; Kırşehir 34.16,39.15; Ankara 32.86,39.94; Kütahya 29.98,39.42; Smyrna 27.14,38.42
+O a | Bayezid I | Bayezid I. | July 1402 | Juli 1402 | Bursa 29.06,40.18; Eskişehir 30.52,39.78; Ankara 32.86,39.94
+
+= varna1444 | 1443-1444 | 24.4,44,20 | 1444 Crusade of Varna | 1444 Kreuzzug von Warna
+H a 1444 | Władysław and Hunyadi | Władysław und Hunyadi | September – November 1444 | September – November 1444 | Szeged 20.15,46.25; Orșova 22.4,44.72; Vidin 22.87,43.99; Nicopolis 24.89,43.7; Shumen 26.93,43.27; Varna 27.91,43.2
+O a 1444 | Murad II | Murad II. | October – November 1444 | Oktober – November 1444 | Bursa 29.06,40.18; Bosporus 29.06,41.08; Adrianople 26.56,41.68; Nicopolis 24.89,43.7; Varna 27.91,43.2
+
+= mehmed1453 | 1453-1461 | 30,41.8,13 | 1453–1461 Mehmed the Conqueror | 1453–1461 Mehmed der Eroberer
+O a 1453 | To Constantinople | Nach Konstantinopel | March – May 1453 | März – Mai 1453 | Edirne 26.56,41.68; Lüleburgaz 27.36,41.4; Silivri 28.25,41.08; Constantinople 28.92,41.02
+O a 1456 | To Belgrade | Nach Belgrad | June – July 1456 | Juni – Juli 1456 | Edirne 26.56,41.68; Filibe 24.75,42.15; Sofia 23.32,42.7; Niš 21.9,43.32; Belgrade 20.45,44.82
+O a 1460 | Into the Morea | In die Morea | 1460 | 1460 | Edirne 26.56,41.68; Serres 23.55,41.09; Larissa 22.42,39.64; Corinth 22.88,37.91; Mystras 22.37,37.07
+O a 1461 | To Trebizond | Nach Trapezunt | 1461 | 1461 | Bursa 29.06,40.18; Ankara 32.86,39.94; Sinop 35.15,42.03; Sivas 37.02,39.75; Trebizond 39.72,41
+
+= selim1514 | 1514-1517 | 36.6,35.6,8 | 1514–1517 Selim I | 1514–1517 Selim I.
+O a 1514 | To Chaldiran and Tabriz | Nach Tschaldiran und Täbris | March – September 1514 | März – September 1514 | Edirne 26.56,41.68; Istanbul 28.97,41.01; Konya 32.49,37.87; Kayseri 35.49,38.73; Sivas 37.02,39.75; Erzincan 39.49,39.75; Erzurum 41.28,39.91; Chaldiran 44.33,39.09; Tabriz 46.29,38.08
+O a 1516-1517 | To Syria and Egypt | Nach Syrien und Ägypten | June 1516 – January 1517 | Juni 1516 – Januar 1517 | Istanbul 28.97,41.01; Konya 32.49,37.87; Kayseri 35.49,38.73; Malatya 38.36,38.42; Marj Dabiq 37.27,36.54; Aleppo 37.16,36.2; Damascus 36.31,33.51; Gaza 34.47,31.5; Ridaniya 31.3,30.13; Cairo 31.25,30.05
+
+= suleiman1521 | 1521-1532 | 21.6,44,13 | 1521–1532 Suleiman to Vienna | 1521–1532 Süleyman nach Wien
+O a 1521 | To Belgrade | Nach Belgrad | May – August 1521 | Mai – August 1521 | Istanbul 28.97,41.01; Edirne 26.56,41.68; Filibe 24.75,42.15; Sofia 23.32,42.7; Niš 21.9,43.32; Belgrade 20.45,44.82
+O s 1522 | Fleet to Rhodes | Flotte nach Rhodos | June 1522 | Juni 1522 | Istanbul 28.97,41.0; - 27.6,40.75; Gallipoli 26.69,40.4; - 25.8,39.5; - 26.4,37.8; - 27.3,36.7; Rhodes 28.23,36.44
+O a 1526 | To Mohács and Buda | Nach Mohács und Ofen | April – September 1526 | April – September 1526 | Istanbul 28.97,41.01; Edirne 26.56,41.68; Filibe 24.75,42.15; Sofia 23.32,42.7; Niš 21.9,43.32; Belgrade 20.45,44.82; Petrovaradin 19.86,45.25; Osijek 18.69,45.55; Mohács 18.68,45.99; Buda 19.04,47.5
+O a 1529 | To Vienna | Nach Wien | 10 May – 27 September 1529 | 10. Mai – 27. September 1529 | Istanbul 28.97,41.01; Edirne 26.56,41.68; Filibe 24.75,42.15; Sofia 23.32,42.7; Niš 21.9,43.32; Belgrade 20.45,44.82; Osijek 18.69,45.55; Mohács 18.68,45.99; Buda 19.04,47.5; Győr 17.63,47.69; Vienna 16.37,48.21
+O r 1529 | Withdrawal | Rückzug | from 14 October 1529 | ab 14. Oktober 1529 | Vienna 16.37,48.21; Buda 19.04,47.5; Belgrade 20.45,44.82
+
+= iraq1534 | 1534-1535 | 38.6,37.4,8.5 | 1534 Baghdad | 1534 Bagdad
+O a | The Two Iraqs campaign | Feldzug der beiden Irak | June – December 1534 | Juni – Dezember 1534 | Istanbul 28.97,41.01; Konya 32.49,37.87; Kayseri 35.49,38.73; Sivas 37.02,39.75; Erzurum 41.28,39.91; Tabriz 46.29,38.08; Hamadan 48.52,34.8; Baghdad 44.4,33.33
+
+= sea1538 | 1538-1571 | 22,37,6.6 | 1538–1571 War at sea | 1538–1571 Krieg zur See
+O s 1538 | Barbarossa to Preveza | Barbarossa nach Preveza | Summer – 28 September 1538 | Sommer – 28. September 1538 | Istanbul 28.97,41.0; Gallipoli 26.69,40.4; - 25.6,39; - 24.5,37.4; Cape Malea 23.2,36.4; - 21.2,36.7; - 20.4,38.3; Preveza 20.72,38.95
+O s 1565 | Armada to Malta | Armada nach Malta | March – May 1565 | März – Mai 1565 | Istanbul 28.97,41.0; Gallipoli 26.69,40.4; - 25.6,39; - 24.5,37.4; Cape Malea 23.2,36.4; Navarino 21.65,36.9; - 18.4,36.2; Malta 14.55,35.85
+O s 1570-1571 | To Cyprus | Nach Zypern | June 1570 – August 1571 | Juni 1570 – August 1571 | Istanbul 28.97,41.0; Gallipoli 26.69,40.4; - 25.8,39.4; - 26.4,37.6; Rhodes 28.35,36.3; Finike 30.15,36.2; Larnaca 33.65,34.88; Famagusta 33.96,35.12
+V s 1571 | Don John of Austria | Don Juan de Austria | 16 September – 7 October 1571 | 16. September – 7. Oktober 1571 | Messina 15.57,38.18; - 17.2,38.8; Corfu 19.85,39.6; - 20.3,38.6; Kefalonia 20.65,38.25; Lepanto 21.2,38.25
+O s 1571 | Ali Pasha | Ali Pascha | October 1571 | Oktober 1571 | Lepanto 21.83,38.38; Battle 21.2,38.25
+
+= szigetvar1566 | 1566 | 22.6,44.1,17 | 1566 Szigetvár | 1566 Szigetvár
+O a | Suleiman’s last campaign | Süleymans letzter Feldzug | 1 May – September 1566 | 1. Mai – September 1566 | Istanbul 28.97,41.01; Edirne 26.56,41.68; Filibe 24.75,42.15; Sofia 23.32,42.7; Niš 21.9,43.32; Belgrade 20.45,44.82; Osijek 18.69,45.55; Szigetvár 17.8,46.05
+
+= khotyn1621 | 1621-1673 | 27,45.8,13 | 1621–1673 Podolia | 1621–1673 Podolien
+O a 1621 | Osman II to Khotyn | Osman II. nach Chotyn | May – October 1621 | Mai – Oktober 1621 | Istanbul 28.97,41.01; Edirne 26.56,41.68; Isaccea 28.46,45.27; Iași 27.59,47.16; Khotyn 26.5,48.52
+O a 1672 | Mehmed IV to Kamianets | Mehmed IV. nach Kamianets | June – August 1672 | Juni – August 1672 | Edirne 26.56,41.68; Isaccea 28.46,45.27; Iași 27.59,47.16; Khotyn 26.5,48.52; Kamianets 26.58,48.67
+K a 1673 | Sobieski to Khotyn | Sobieski nach Chotyn | October – November 1673 | Oktober – November 1673 | Lviv 24.03,49.84; Khotyn 26.5,48.52
+
+= vienna1683 | 1683 | 19.6,46.6,20 | 1683 Vienna | 1683 Wien
+O a | Kara Mustafa | Kara Mustafa | March – 14 July 1683 | März – 14. Juli 1683 | Edirne 26.56,41.68; Filibe 24.75,42.15; Sofia 23.32,42.7; Niš 21.9,43.32; Belgrade 20.45,44.82; Osijek 18.69,45.55; Székesfehérvár 18.41,47.19; Győr 17.63,47.69; Schwechat 16.47,48.14; Vienna 16.37,48.21
+K a | John III Sobieski | Johann III. Sobieski | August – 12 September 1683 | August – 12. September 1683 | Kraków 19.94,50.06; Olomouc 17.25,49.59; Brno 16.61,49.19; Hollabrunn 16.08,48.56; Tulln 16.05,48.33; Kahlenberg 16.33,48.28; Vienna 16.35,48.22
+H r | Charles of Lorraine withdraws | Karl von Lothringen weicht zurück | June – July 1683 | Juni – Juli 1683 | Nové Zámky 18.16,47.98; Győr 17.63,47.69; Petronell 16.87,48.11; Vienna 16.37,48.21
+H a | Bavarians and Saxons | Bayern und Sachsen | August – September 1683 | August – September 1683 | Passau 13.46,48.57; Krems 15.6,48.41; Tulln 16.05,48.33; Kahlenberg 16.33,48.28
+O r | Ottoman retreat | Osmanischer Rückzug | September – December 1683 | September – Dezember 1683 | Vienna 16.37,48.21; Győr 17.63,47.69; Buda 19.04,47.5; Belgrade 20.45,44.82
