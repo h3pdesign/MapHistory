@@ -1,5 +1,6 @@
 import {begin,free,read,shape,strength,tappable,vectors,write} from './vectorMap.js'
 import {language} from './i18n.js'
+import {ink as aqueduct} from './aqueducts.js'
 
 // Ground plans of ancient cities and sites, drawn over whichever historical map is in use. scripts/plans.py
 // builds them from data/plans. A city shows the state of the last visible year. The remains of the other sites
@@ -10,7 +11,7 @@ import {language} from './i18n.js'
 //   region its place in the list of plans, one of `regions`
 //   note   what else the caption says
 //   also   more buttons within the plan, each a name and a view
-export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],africa:['North Africa','Nordafrika'],west:['France, Spain and Britain','Frankreich, Spanien und Britannien'],north:['Rhine, Danube and Elbe','Rhein, Donau und Elbe'],maya:['The Maya','Die Maya']}
+export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],africa:['North Africa','Nordafrika'],west:['France, Spain and Britain','Frankreich, Spanien und Britannien'],north:['Rhine, Danube and Elbe','Rhein, Donau und Elbe'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko']}
 export const cities=[
   {id:'rome',region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,640],usual:320},
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
@@ -72,7 +73,11 @@ export const cities=[
   {id:'copan',region:'maya',name:['Copán','Copán'],view:[-89.1415,14.838,15500],box:[-89.162,14.825,-89.118,14.853],span:[426,822],usual:810},
   {id:'calakmul',region:'maya',name:['Calakmul','Calakmul'],view:[-89.81,18.1062,10000],box:[-89.83,18.088,-89.793,18.122],span:[-400,909],usual:700},
   {id:'yaxchilan',region:'maya',name:['Yaxchilán','Yaxchilán'],view:[-90.9654,16.8987,15000],box:[-90.982,16.886,-90.948,16.912],span:[359,808],usual:770},
-  {id:'tulum',region:'maya',name:['Tulum','Tulum'],view:[-87.4293,20.2148,16000],box:[-87.44,20.206,-87.418,20.224],span:[1200,1550],usual:1450}
+  {id:'tulum',region:'maya',name:['Tulum','Tulum'],view:[-87.4293,20.2148,16000],box:[-87.44,20.206,-87.418,20.224],span:[1200,1550],usual:1450},
+  {id:'tenochtitlan',region:'mexico',name:['Tenochtitlan and Tlatelolco','Tenochtitlan und Tlatelolco'],view:[-99.1335,19.4375,2600],box:[-99.2,19.365,-99.085,19.495],span:[1325,1521],usual:1519,also:[['Sacred precinct','Heiliger Bezirk',-99.1323,19.4343,15000],['Tlatelolco','Tlatelolco',-99.1374,19.4512,16000]]},
+  {id:'cempoala',region:'mexico',name:['Cempoala','Cempoala'],view:[-96.4037,19.4472,16000],box:[-96.415,19.438,-96.395,19.455],span:[1200,1521],usual:1519},
+  {id:'tula',region:'mexico',name:['Tula','Tula'],view:[-99.3408,20.0637,16000],box:[-99.362,20.042,-99.322,20.082],span:[650,1175],usual:1100},
+  {id:'teotihuacan',region:'mexico',name:['Teotihuacan','Teotihuacán'],view:[-98.847,19.6905,5500],box:[-98.878,19.662,-98.812,19.712],span:[-100,650],usual:500}
 ]
 const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
 const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7186',shore:'#174a5a',stone:'#5d4034',rail:'#4b4f58'}
@@ -81,6 +86,8 @@ const fills={h:ink.water,i:ink.ground,o:'#8fae66',v:'#c4452e',a:'#e6cd8c',x:'#ad
 const order='gvhioareqxbtmsnpfw'
 // Screen pixels per degree from which names of each rank show, and from which plans show at all.
 const steps=[3500,9000,17000,34000],near=1400,few=8
+// Here the lines of water are aqueducts, drawn like those outside the city. Elsewhere they are rivers and canals.
+const aqueducts=new Set(['rome','constantinople','caesarea','split','aquincum','merida'])
 const serif='Georgia,"Times New Roman",serif',long=400
 const dated=(year,german)=>year<0?-year+(german?' v. Chr.':' BCE'):String(year)
 
@@ -164,7 +171,7 @@ export function plans(draw){
     const fill=(colour,opacity)=>{ctx.globalAlpha=solid*fade*opacity;ctx.fillStyle=colour;ctx.fill('evenodd')}
     // Metres on the screen, for streets and walls.
     const metre=size/111195,edge=Math.min(1,size/16000)
-    for(const {items,ruins,plain=[],year} of list){
+    for(const {items,ruins,plain=[],year,city} of list){
       let bare=true
       const remains=()=>{
         bare=false
@@ -204,6 +211,9 @@ export function plans(draw){
             const wide=Math.max(1,Math.min(14,[16,9,6,5][item.rank]*metre))
             if(certainty<2)stroke(ink.kerb,wide+1.4)
             stroke(certainty<2?ink.street:ink.kerb,wide)
+          }else if(kind==='q'&&aqueducts.has(city?.id)){
+            const wide=Math.max(1.4,Math.min(4,3*metre))
+            stroke(aqueduct.wall,wide+1.8);stroke(aqueduct.water,wide)
           }else if(kind==='q'||kind==='h')stroke(ink.water,Math.max(1.3,Math.min(5,4*metre)))
           else if(kind==='w'){stroke(ink.halo,Math.max(3,Math.min(9,6*metre)),.8);stroke(ink.wall,Math.max(1.6,Math.min(6,4*metre)))}
           else if(kind==='e')stroke(ink.rail,Math.max(.8,Math.min(2.6,2*metre)),.75)

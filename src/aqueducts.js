@@ -7,7 +7,8 @@ import {language} from './i18n.js'
 // Screen pixels per degree from which aqueducts of each rank show, and from which their names do.
 const steps=[14,60,110,220],named=[34,150,300,600]
 const last=640,serif='Georgia,"Times New Roman",serif'
-const ink={line:'#1d7f8c',text:'#0f5560',halo:'#fbf5e4'}
+// A bright channel between dark walls, unlike the rivers and roads.
+export const ink={line:'#0073c4',water:'#4fd0ff',wall:'#063e6b',text:'#04467c',halo:'#fbf5e4',paper:'#fff'}
 const project='https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#aqueducts'
 const periods={
   c:['Archaic or Classical Greek','Archaisch oder klassisch griechisch'],h:['Hellenistic','Hellenistisch'],
@@ -53,9 +54,30 @@ export function unpack({sources,items}){
   })
 }
 
+// Two arches of a bridge on a badge: white on blue where the place is known, blue on white where only the town is.
+const arches=typeof Path2D==='function'&&new Path2D('M-5-3.4H5V-1.6H-5ZM-4.4-1.6H4.4V3.6H3.4V1.7A1.45 1.45 0 0 0 .5 1.7V3.6H-.5V1.7A1.45 1.45 0 0 0-3.4 1.7V3.6H-4.4Z')
+function badge(ctx,x,y,s,open){
+  ctx.beginPath();ctx.roundRect(x-7.5*s,y-6.5*s,15*s,13*s,3.6*s)
+  ctx.fillStyle=open?ink.paper:ink.line;ctx.fill()
+  ctx.strokeStyle=open?ink.line:ink.paper;ctx.lineWidth=1.4;ctx.stroke()
+  ctx.save()
+  ctx.translate(x,y);ctx.scale(s,s)
+  ctx.fillStyle=open?ink.line:ink.paper;ctx.fill(arches)
+  ctx.restore()
+}
+function dot(ctx,x,y,open){
+  ctx.beginPath();ctx.arc(x,y,3,0,2*Math.PI)
+  ctx.fillStyle=open?ink.paper:ink.line;ctx.fill()
+  ctx.strokeStyle=open?ink.line:ink.paper;ctx.lineWidth=1.3;ctx.stroke()
+}
+function channel(ctx,wide){
+  ctx.strokeStyle=ink.wall;ctx.lineWidth=wide+1.8;ctx.stroke()
+  ctx.strokeStyle=ink.water;ctx.lineWidth=wide;ctx.stroke()
+}
+
 export function aqueducts(draw){
   const at=[0,0,0]
-  let items,asked=false,shown=true
+  let items,asked=false,shown=true,taken=[]
   function load(){
     if(asked)return
     asked=true
@@ -69,17 +91,6 @@ export function aqueducts(draw){
     load()
     return (items||[]).filter(a=>size>=steps[a.rank]&&standing(a,view.years))
   }
-  // Two arches with their deck. Hollow where only the town is known.
-  function arch(ctx,x,y,s,hollow){
-    ctx.beginPath()
-    ctx.moveTo(x-5*s,y+4*s);ctx.lineTo(x-5*s,y-4*s);ctx.lineTo(x+5*s,y-4*s);ctx.lineTo(x+5*s,y+4*s)
-    ctx.lineTo(x+4*s,y+4*s);ctx.arc(x+2.25*s,y+.5*s,1.75*s,0,Math.PI,true)
-    ctx.lineTo(x+.5*s,y+4*s);ctx.lineTo(x-.5*s,y+4*s);ctx.arc(x-2.25*s,y+.5*s,1.75*s,0,Math.PI,true)
-    ctx.lineTo(x-4*s,y+4*s);ctx.closePath()
-    ctx.strokeStyle=ink.halo;ctx.lineWidth=2.6;ctx.stroke()
-    ctx.fillStyle=hollow?ink.halo:ink.line;ctx.fill()
-    if(hollow){ctx.strokeStyle=ink.line;ctx.lineWidth=.9;ctx.stroke()}
-  }
   const small=(a,size)=>a.reach*size<14
   function spots(view,place,a,use){
     const v=vectors(a.spots,view.globe)
@@ -91,6 +102,7 @@ export function aqueducts(draw){
   }
   function base(ctx,view){
     const list=scene(view)
+    taken=[]
     if(!list.length)return
     const {place,size,seen,line}=begin(ctx,view),shapes=[]
     ctx.save()
@@ -100,23 +112,32 @@ export function aqueducts(draw){
     for(const a of list)if(!small(a,size)){
       const own=a.shapes.filter(seen)
       if(!own.length)continue
-      shapes.push(...own)
+      shapes.push(own)
       tappable({marks:view.marks,theme:a.about.theme},a.about,{lines:own})
     }
     if(shapes.length){
-      const wide=Math.min(2.6,1.3+size/2500)
+      const wide=Math.min(2.4,.9+size/2500)
       ctx.beginPath()
-      for(const item of shapes)line(item,true)
-      ctx.strokeStyle=ink.halo;ctx.lineWidth=wide+1.8;ctx.stroke()
-      ctx.strokeStyle=ink.line;ctx.lineWidth=wide;ctx.stroke()
+      for(const own of shapes)for(const item of own)line(item,true)
+      ctx.strokeStyle=ink.halo;ctx.lineWidth=wide+3.4;ctx.stroke()
+      // One after the other, so that aqueducts side by side stay apart. The most important comes last.
+      for(const own of shapes.reverse()){
+        ctx.beginPath()
+        for(const item of own)line(item,true)
+        channel(ctx,wide)
+      }
     }
-    // The less important ones come first, so that they lie below.
-    for(let i=list.length;i--;){
-      const a=list[i],s=a.rank?.85:1
-      if(!small(a,size))continue
+    // Badges, the most important first. A line gets one if none is near. The less important begin as dots.
+    for(const a of list){
+      const line=!small(a,size),full=!a.rank||size>=steps[a.rank]*1.7,s=a.rank?.9:1.15
+      if(line&&(!full||a.reach*size<45))continue
       spots(view,place,a,(x,y)=>{
-        arch(ctx,x,y,s,a.kind===2)
-        tappable({marks:view.marks,theme:a.about.theme},a.about,{box:[x-8,y-7,x+8,y+7]})
+        const w=full?8.5*s:4.5,box=[x-w,y-w,x+w,y+w]
+        if(!free(taken,line?[x-26,y-20,x+26,y+20]:full?[x-w/2,y-w/2,x+w/2,y+w/2]:[x,y,x,y]))return
+        if(full)badge(ctx,x,y,s,a.kind===2)
+        else dot(ctx,x,y,a.kind===2)
+        taken.push(box)
+        tappable({marks:view.marks,theme:a.about.theme},a.about,{box:[x-9,y-9,x+9,y+9]})
       })
     }
     ctx.restore()
@@ -127,6 +148,7 @@ export function aqueducts(draw){
     if(!list.length)return
     const {place,size,seen}=begin(ctx,view),german=Number(language==='de')
     let count=0
+    boxes.push(...taken)
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
     for(const a of list){
@@ -144,7 +166,7 @@ export function aqueducts(draw){
       let done=false
       spots(view,place,a,(x,y)=>{
         if(done)return
-        for(const [left,mid] of [[x+9,y],[x-9-wide,y],[x-wide/2,y-13],[x-wide/2,y+13]]){
+        for(const [left,mid] of [[x+13,y],[x-13-wide,y],[x-wide/2,y-17],[x-wide/2,y+17]]){
           const box=[left-2,mid-7,left+wide+2,mid+7]
           if(box[0]<2||box[2]>view.w-2||box[1]<2||box[3]>view.h-2||!free(boxes,box))continue
           boxes.push(box)
@@ -156,6 +178,23 @@ export function aqueducts(draw){
       })
     }
     ctx.restore()
+  }
+  // What the signs mean, drawn as on the map.
+  function key(german){
+    const box=Object.assign(document.createElement('div'),{className:'waterKey'})
+    const signs=[
+      [['Course','Verlauf'],ctx=>{ctx.beginPath();ctx.moveTo(3,11);ctx.quadraticCurveTo(11,2,21,8);channel(ctx,2.2)}],
+      [['Known place','Bekannte Stelle'],ctx=>badge(ctx,12,8,1)],
+      [['At the town, course unknown','Bei der Stadt, Verlauf unbekannt'],ctx=>badge(ctx,12,8,1,true)]
+    ]
+    for(const [names,paint] of signs){
+      const item=document.createElement('span'),sign=Object.assign(document.createElement('canvas'),{width:72,height:48}),ctx=sign.getContext('2d')
+      ctx.scale(3,3);ctx.lineCap='round'
+      paint(ctx)
+      item.append(sign,names[german])
+      box.append(item)
+    }
+    return box
   }
   // A switch, and a button for some of the best known within the map in use.
   function controls(host,api,{box=[-180,-90,180,90],span=[-Infinity,Infinity]}){
@@ -175,7 +214,7 @@ export function aqueducts(draw){
       if(years&&(years[1]<first||years[0]>last))api.setYears(Math.max(first,span[0]),Math.min(last,span[1]))
       api.camera(lon,lat,zoom)
     })
-    host.append(Object.assign(document.createElement('div'),{className:'atlasHeading',textContent:german?'Aquädukte':'Aqueducts'}),list)
+    host.append(Object.assign(document.createElement('div'),{className:'atlasHeading',textContent:german?'Aquädukte':'Aqueducts'}),list,key(german))
   }
   return {base,places,controls}
 }
