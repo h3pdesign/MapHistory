@@ -1,0 +1,98 @@
+# Campaigns in Britain and Ireland. Format in scripts/campaigns.py.
+# Viking voyages, the American wars, Napoleon and the World Wars have maps of their own.
+# English and Scottish dates before 1752 follow the Julian calendar with the year beginning on 1 January.
+# Routes join documented stops. Their course in between, above all at sea, is approximate.
+title | Wars | Kriege
+side R | #a33b22 | Romans | Römer
+side E | #b3262d | England, Parliament and government | England, Parlament und Regierung
+side S | #1d4f9e | Scots | Schotten
+side N | #7a5a1e | Normans, Vikings and Bretons | Normannen, Wikinger und Bretonen
+side W | #2e7d4f | Welsh and Irish | Waliser und Iren
+side J | #6b3f8c | Royalists, Lancastrians and Jacobites | Royalisten, Lancaster und Jakobiten
+side P | #96610a | Spanish Armada | Spanische Armada
+
+= roman43 | 43-84 | -2.5,54,9 | Roman conquest 43–84 | Römische Eroberung 43–84
+R a 43 | Aulus Plautius and Claudius | Aulus Plautius und Claudius | 43 CE | 43 n. Chr. | Richborough 1.332,51.294; Canterbury 1.08,51.28; Rochester .505,51.39; London -.09,51.51; Colchester .902,51.891
+R a 43-47 | Legion II under Vespasian | Legio II unter Vespasian | 43–47 CE | 43–47 n. Chr. | London -.09,51.51; Silchester -1.082,51.357; Winchester -1.313,51.06; Maiden Castle -2.468,50.694; Hod Hill -2.206,50.892; Exeter -3.53,50.722
+R a 60-61 | Suetonius Paulinus | Suetonius Paulinus | 60–61 CE | 60–61 n. Chr. | Wroxeter -2.644,52.674; Chester -2.892,53.19; Anglesey -4.2,53.2
+W a 60-61 | Boudica | Boudicca | 60–61 CE | 60–61 n. Chr. | Thetford .74,52.42; Colchester .902,51.891; London -.09,51.51; St Albans -.355,51.75
+R a 77-84 | Agricola | Agricola | 77–84 CE | 77–84 n. Chr. | Chester -2.892,53.19; York -1.082,53.962; Corbridge -2.03,54.978; Newstead -2.692,55.6; Camelon -3.82,56.005; Inchtuthil -3.422,56.541; Stracathro -2.62,56.76
+
+= conquest1066 | 1066-1070 | -1,52.6,14 | Norman Conquest 1066–70 | Normannische Eroberung 1066–70
+N s 1066 | Harald Hardrada | Harald Hardråde | September 1066 | September 1066 | off Tynemouth -1.3,55.02; Scarborough -.38,54.28; Humber .1,53.58; Riccall -1.06,53.83
+E a 1066 | Harold II | Harald II. | September–October 1066 | September–Oktober 1066 | London -.12,51.507; Tadcaster -1.262,53.884; Stamford Bridge -.913,53.99; York -1.082,53.962; London -.12,51.507; Battle .487,50.912
+N s 1066 | William of Normandy | Wilhelm von der Normandie | 27–28 September 1066 | 27.–28. September 1066 | Saint-Valery .63,50.19; Pevensey .335,50.81
+N a 1066 | William of Normandy | Wilhelm von der Normandie | October–December 1066 | Oktober–Dezember 1066 | Pevensey .335,50.81; Hastings .585,50.856; Battle .487,50.912; Dover 1.322,51.128; Canterbury 1.08,51.28; Southwark -.09,51.503; Wallingford -1.125,51.6; Berkhamsted -.56,51.763; London -.12,51.507
+N a 1069-1070 | Harrying of the North | Verwüstung des Nordens | Winter 1069–70 | Winter 1069/70 | York -1.082,53.962; Durham -1.575,54.775; York -1.082,53.962; Chester -2.892,53.19
+
+= wales1277 | 1277-1283 | -3.7,52.7,38 | Conquest of Wales 1277–83 | Eroberung von Wales 1277–83
+E a 1277 | Edward I | Eduard I. | July–November 1277 | Juli–November 1277 | Chester -2.892,53.19; Flint -3.13,53.252; Rhuddlan -3.464,53.289; Deganwy -3.83,53.297
+E a 1282-1283 | Edward I | Eduard I. | 1282–83 | 1282–83 | Chester -2.892,53.19; Rhuddlan -3.464,53.289; Conwy -3.826,53.28; Dolwyddelan -3.908,53.053; Castell y Bere -3.971,52.658
+W a 1282 | Llywelyn ap Gruffudd | Llywelyn ap Gruffudd | December 1282 | Dezember 1282 | Garth Celyn -4.01,53.235; Cefn-y-bedd (Cilmeri) -3.456,52.15
+
+= independence1296 | 1296-1314 | -3.2,56.1,22 | Wars of Scottish Independence 1296–1314 | Schottische Unabhängigkeitskriege 1296–1314
+E a 1296 | Edward I | Eduard I. | March–August 1296 | März–August 1296 | Newcastle -1.61,54.969; Berwick -2.005,55.771; Dunbar -2.516,56; Edinburgh -3.2,55.949; Stirling -3.947,56.124; Perth -3.43,56.395; Montrose -2.467,56.71; Aberdeen -2.095,57.149; Elgin -3.315,57.649
+S a 1297 | William Wallace and Andrew Murray | William Wallace und Andrew Murray | 1297 | 1297 | Dundee -2.97,56.46; Stirling Bridge -3.936,56.13; Haddington -2.777,55.956; Hexham -2.102,54.971; Newcastle -1.61,54.969
+E a 1298 | Edward I | Eduard I. | July 1298 | Juli 1298 | Roxburgh -2.477,55.569; Kirkliston -3.403,55.955; Falkirk -3.75,55.99; Stirling -3.947,56.124
+S a 1306-1308 | Robert Bruce | Robert Bruce | 1306–08 | 1306–08 | Scone -3.438,56.423; Methven -3.578,56.417; Dalrigh -4.69,56.42; Dunaverty -5.645,55.308; Turnberry -4.844,55.325; Loudoun Hill -4.21,55.613; Inverurie -2.375,57.284; Pass of Brander -5.12,56.4
+E a 1314 | Edward II | Eduard II. | June 1314 | Juni 1314 | Berwick -2.005,55.771; Edinburgh -3.2,55.949; Falkirk -3.783,56.001; Bannockburn -3.915,56.093
+E r 1314 | Edward II | Eduard II. | 24–25 June 1314 | 24.–25. Juni 1314 | Bannockburn -3.915,56.093; Stirling -3.947,56.124; Linlithgow -3.601,55.978; Dunbar -2.516,56
+
+= bruce1315 | 1315-1318 | -6.6,54,28 | Edward Bruce in Ireland 1315–18 | Eduard Bruce in Irland 1315–18
+S s 1315 | Edward Bruce | Eduard Bruce | May 1315 | Mai 1315 | Ayr -4.63,55.463; North Channel -5.3,54.85; Larne -5.82,54.853
+S a 1315-1318 | Edward Bruce | Eduard Bruce | 1315–18 | 1315–18 | Larne -5.82,54.853; Carrickfergus -5.806,54.713; Dundalk -6.405,54.004; Kells -6.879,53.727; Ardscull -6.93,53.03; Dundalk -6.405,54.004; Faughart -6.384,54.05
+
+= glyndwr | 1400-1409 | -3.6,52.4,38 | Owain Glyndŵr 1400–09 | Owain Glyndŵr 1400–09
+W a 1400-1404 | Owain Glyndŵr | Owain Glyndŵr | 1400–04 | 1400–04 | Glyndyfrdwy -3.272,52.978; Ruthin -3.31,53.115; Hyddgen -3.8,52.54; Pilleth -3.09,52.306; Carmarthen -4.31,51.856; Aberystwyth -4.09,52.413; Harlech -4.109,52.86
+E a 1403 | Henry IV | Heinrich IV. | July 1403 | Juli 1403 | Burton upon Trent -1.63,52.803; Stafford -2.117,52.806; Shrewsbury -2.722,52.756
+
+= roses | 1455-1487 | -1.6,53,20 | Wars of the Roses 1455–87 | Rosenkriege 1455–87
+J a 1460-1461 | Queen Margaret | Königin Margarete | December 1460–February 1461 | Dezember 1460–Februar 1461 | Wakefield -1.497,53.683; Grantham -.64,52.912; Stamford -.48,52.652; Royston -.024,52.048; St Albans -.336,51.752
+E a 1461 | Edward IV (York) | Eduard IV. (York) | February–March 1461 | Februar–März 1461 | Mortimer's Cross -2.869,52.321; Hereford -2.716,52.056; London -.12,51.507; Pontefract -1.304,53.695; Towton -1.273,53.836; York -1.082,53.962
+E a 1471 | Edward IV (York) | Eduard IV. (York) | March–May 1471 | März–Mai 1471 | Ravenspur .1,53.6; York -1.082,53.962; Leicester -1.13,52.635; Coventry -1.51,52.408; London -.12,51.507; Barnet -.2,51.665; Cirencester -1.97,51.718; Tewkesbury -2.16,51.987
+J a 1485 | Henry Tudor | Heinrich Tudor | August 1485 | August 1485 | Milford Haven -5.17,51.69; Cardigan -4.66,52.082; Machynlleth -3.853,52.59; Shrewsbury -2.754,52.708; Stafford -2.117,52.806; Atherstone -1.547,52.576; Bosworth -1.44,52.585
+
+= flodden | 1513 | -2.1,55.5,80 | Flodden 1513 | Flodden 1513
+S a | James IV | Jakob IV. | August–September 1513 | August–September 1513 | Edinburgh -3.2,55.949; Coldstream -2.255,55.652; Norham -2.15,55.722; Etal -2.119,55.648; Ford -2.09,55.63; Flodden -2.175,55.627
+E a | Earl of Surrey | Graf von Surrey | August–September 1513 | August–September 1513 | York -1.082,53.962; Newcastle -1.61,54.969; Alnwick -1.706,55.415; Wooler -2.012,55.547; Twizel Bridge -2.187,55.683; Flodden -2.175,55.627
+
+= armada | 1588 | -4,54.5,8 | Spanish Armada 1588 | Spanische Armada 1588
+P s | Armada | Armada | July–August 1588 | Juli–August 1588 | A Coruña -8.4,43.4; off Lizard -5.2,49.85; Eddystone -4.26,50.1; Portland -2.45,50.4; Isle of Wight -1.3,50.5; Calais 1.8,51; Gravelines 2.1,51.05
+P s | Way home round Scotland | Heimweg um Schottland | August–September 1588 | August–September 1588 | Gravelines 2.1,51.05; North Sea 2.3,53.5; Firth of Forth .5,56.2; Fair Isle Channel -1.5,59.9; west of Rockall -14.5,57; off Mayo -11,53.9; off Kerry -11.3,51.7; Santander -3.8,43.6
+E s | Howard and Drake | Howard und Drake | July–August 1588 | Juli–August 1588 | Plymouth -4.14,50.33; Portland -2.4,50.3; Isle of Wight -1.2,50.4; Calais 1.7,51.02; Gravelines 2,51.1; Firth of Forth -.8,56.1
+
+= civilwar1642 | 1642-1649 | -2.5,54,11 | Civil Wars 1642–49 | Bürgerkriege 1642–49
+J a 1642 | Charles I | Karl I. | August–November 1642 | August–November 1642 | Nottingham -1.15,52.95; Shrewsbury -2.754,52.708; Edgehill -1.49,52.142; Oxford -1.257,51.754; Turnham Green -.257,51.493; Oxford -1.257,51.754
+J a 1644 | Prince Rupert | Prinz Ruprecht | May–July 1644 | Mai–Juli 1644 | Shrewsbury -2.754,52.708; Bolton -2.43,53.578; Liverpool -2.99,53.405; Preston -2.7,53.76; Skipton -2.016,53.963; Knaresborough -1.468,54.008; York -1.082,53.962; Marston Moor -1.26,53.962
+S a 1644 | Earl of Leven | Graf von Leven | January–July 1644 | Januar–Juli 1644 | Berwick -2.005,55.771; Newcastle -1.61,54.969; Sunderland -1.38,54.905; Durham -1.575,54.775; York -1.082,53.962; Marston Moor -1.26,53.962
+J a 1644-1645 | Marquis of Montrose | Marquis von Montrose | September 1644–September 1645 | September 1644–September 1645 | Blair Castle -3.846,56.767; Tippermuir -3.52,56.387; Aberdeen -2.095,57.149; Inveraray -5.073,56.231; Inverlochy -5.082,56.832; Auldearn -3.81,57.574; Alford -2.72,57.24; Kilsyth -4.05,55.985; Philiphaugh -2.873,55.54
+E a 1645 | New Model Army | New Model Army | May–September 1645 | Mai–September 1645 | Oxford -1.257,51.754; Naseby -.99,52.415; Leicester -1.13,52.635; Langport -2.82,51.035; Bridgwater -3.003,51.128; Bristol -2.59,51.455
+S a 1648 | Duke of Hamilton | Herzog von Hamilton | July–August 1648 | Juli–August 1648 | Carlisle -2.938,54.895; Kendal -2.745,54.328; Preston -2.7,53.76; Winwick -2.6,53.43; Uttoxeter -1.865,52.898
+
+= cromwell | 1649-1652 | -4.7,54,12 | Cromwell in Ireland and Scotland 1649–52 | Cromwell in Irland und Schottland 1649–52
+E s 1649 | Oliver Cromwell | Oliver Cromwell | August 1649 | August 1649 | Milford Haven -5.15,51.67; St George's Channel -5.7,52.5; Dublin -6.2,53.34
+E a 1649-1650 | Oliver Cromwell | Oliver Cromwell | 1649–50 | 1649–50 | Dublin -6.27,53.344; Drogheda -6.35,53.715; Dublin -6.27,53.344; Wexford -6.46,52.337; New Ross -6.94,52.396; Kilkenny -7.254,52.654; Clonmel -7.704,52.355; Youghal -7.85,51.954
+E a 1650-1651 | Oliver Cromwell | Oliver Cromwell | July 1650–September 1651 | Juli 1650–September 1651 | Berwick -2.005,55.771; Dunbar -2.516,56; Edinburgh -3.2,55.949; Queensferry -3.4,55.99; Perth -3.43,56.395; Newcastle -1.61,54.969; Doncaster -1.13,53.523; Coventry -1.51,52.408; Worcester -2.22,52.193
+S a 1651 | Charles II | Karl II. | July–September 1651 | Juli–September 1651 | Stirling -3.947,56.124; Carlisle -2.938,54.895; Warrington -2.595,53.385; Worcester -2.22,52.193
+
+= williamite | 1688-1691 | -4.6,53.8,11 | William III and James II 1688–91 | Wilhelm III. und Jakob II. 1688–91
+E s 1688 | William of Orange | Wilhelm von Oranien | November 1688 | November 1688 | Hellevoetsluis 4.13,51.82; Strait of Dover 1.4,51; off the Isle of Wight -1.3,50.4; Brixham -3.515,50.396
+E a 1688 | William of Orange | Wilhelm von Oranien | November–December 1688 | November–Dezember 1688 | Brixham -3.515,50.396; Exeter -3.53,50.722; Salisbury -1.797,51.07; Hungerford -1.517,51.415; London -.12,51.507
+J a 1689 | Viscount Dundee | Viscount Dundee | April–July 1689 | April–Juli 1689 | Dundee -2.97,56.46; Inverness -4.225,57.478; Dalcomera -4.94,56.91; Blair Castle -3.846,56.767; Killiecrankie -3.78,56.75
+J a 1689-1690 | James II | Jakob II. | March 1689–July 1690 | März 1689–Juli 1690 | Kinsale -8.523,51.706; Cork -8.47,51.897; Dublin -6.27,53.344; Derry -7.323,54.995; Dublin -6.27,53.344; Boyne -6.42,53.724; Dublin -6.27,53.344
+E a 1690 | William III | Wilhelm III. | June–August 1690 | Juni–August 1690 | Carrickfergus -5.806,54.713; Belfast -5.93,54.597; Newry -6.34,54.176; Boyne -6.42,53.724; Dublin -6.27,53.344; Waterford -7.11,52.26; Limerick -8.625,52.668
+E a 1691 | Godert de Ginkel | Godert de Ginkel | June–October 1691 | Juni–Oktober 1691 | Mullingar -7.34,53.526; Athlone -7.94,53.423; Aughrim -8.305,53.305; Galway -9.05,53.272; Limerick -8.625,52.668
+
+= rising1715 | 1715-1716 | -3.2,55.9,20 | Jacobite rising 1715–16 | Jakobitenaufstand 1715–16
+J a | Earl of Mar | Graf von Mar | September–November 1715 | September–November 1715 | Braemar -3.4,57.006; Dunkeld -3.587,56.565; Perth -3.43,56.395; Auchterarder -3.7,56.297; Sheriffmuir -3.903,56.198
+J a | Mackintosh and Forster | Mackintosh und Forster | October–November 1715 | Oktober–November 1715 | Pittenweem -2.73,56.213; North Berwick -2.72,56.058; Kelso -2.433,55.598; Langholm -3,55.151; Penrith -2.753,54.665; Lancaster -2.8,54.048; Preston -2.7,53.76
+
+= rising1745 | 1745-1746 | -3.7,55.6,16 | Jacobite rising 1745–46 | Jakobitenaufstand 1745–46
+J a 1745 | Charles Edward Stuart | Karl Eduard Stuart | August–December 1745 | August–Dezember 1745 | Glenfinnan -5.437,56.87; Corrieyairack -4.6,57.045; Blair Castle -3.846,56.767; Perth -3.43,56.395; Edinburgh -3.2,55.949; Prestonpans -2.962,55.957; Edinburgh -3.2,55.949; Carlisle -2.938,54.895; Preston -2.7,53.76; Manchester -2.244,53.483; Derby -1.478,52.923
+J r 1745-1746 | Charles Edward Stuart | Karl Eduard Stuart | December 1745–April 1746 | Dezember 1745–April 1746 | Derby -1.478,52.923; Manchester -2.244,53.483; Clifton -2.72,54.625; Carlisle -2.938,54.895; Glasgow -4.255,55.86; Stirling -3.947,56.124; Falkirk -3.8,55.988; Crieff -3.838,56.373; Dalwhinnie -4.24,56.94; Inverness -4.225,57.478; Culloden -4.095,57.477
+E a 1746 | Duke of Cumberland | Herzog von Cumberland | January–April 1746 | Januar–April 1746 | Edinburgh -3.2,55.949; Stirling -3.947,56.124; Perth -3.43,56.395; Aberdeen -2.095,57.149; Cullen -2.82,57.69; Nairn -3.87,57.584; Culloden -4.095,57.477
+J j 1746 | Flight of Charles Edward Stuart | Flucht Karl Eduard Stuarts | April–September 1746 | April–September 1746 | Culloden -4.095,57.477; Loch nan Uamh -5.75,56.89; Benbecula -7.35,57.45; Kilbride, Skye -6.38,57.63; Portree -6.19,57.413; Mallaig -5.83,57; Cluny's Cage -4.45,56.86; Loch nan Uamh -5.75,56.89
+
+= ireland1798 | 1798 | -7.7,53.4,28 | Ireland 1798 | Irland 1798
+W a | French landing under Humbert | Französische Landung unter Humbert | August–September 1798 | August–September 1798 | Killala -9.22,54.213; Ballina -9.155,54.116; Castlebar -9.298,53.855; Collooney -8.49,54.185; Ballinamuck -7.72,53.87
+W a | United Irishmen of Wexford | Vereinigte Iren aus Wexford | May–June 1798 | Mai–Juni 1798 | Boolavogue -6.42,52.555; Oulart -6.38,52.5; Enniscorthy -6.558,52.502; Wexford -6.46,52.337; New Ross -6.94,52.396; Arklow -6.15,52.795; Vinegar Hill -6.553,52.503
