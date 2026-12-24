@@ -93,6 +93,7 @@ def inventory():
         for r in data(m)['places']: add(m,r[1],r[2],r[3:5],None if m!='hundred' else 1337,r[7],other=r[5])
     for r in data('crusades')['places']: add('crusades',r[1],r[2],r[3:5],r[8] if len(r)>8 else 1095,r[7],other=r[5])
     for r in data('hittites')['places']: add('hittites',r[1],r[2],r[3:5],None,'M' if r[3] in('Karabel','Sirkeli','Fraktin','İvriz','Kızıldağ','Gavurkale') else 't' if r[3] in('Yazılıkaya','Eflatun Pınar','Yalburt') else '')
+    for r in data('peloponnesian')['places']: add('peloponnesian',r[1],r[2],r[3:5],-404)
     for r in data('caliphates')['places']: add('caliphates',r[1],r[2],r[3:5],r[5] or 700)
     for m in('civilwar','revolution'):
         for r in data(m)['places']: add(m,r[1],r[2],[r[3]],year[m],r[4])
@@ -129,7 +130,7 @@ SORTS=dict(hittites=dict(M='M',t='t'),britain=dict(m='s',b='b',c='c',a='a',f='f'
     crusades=dict(f='c'),india=dict(h='w',f='F',e='e'),africa=dict(r='t',n='n',x='x',s='S',g='G'),arctic=dict(Pr='R',Pw='W',Pd='D'),antarctica=dict(Pr='R',Pw='W',Pd='D'),**{m:GROUND for m in 'aztec inca maya mesopotamia egypt china'.split()})
 NAMED={'Heuneburg':'H','Oppidum of Manching':'d','Walhalla':'M','Hermann Monument':'M','Helmstedt–Marienborn crossing':'C','Point Alpha':'C','Glienicke Bridge':'C','Stasi prison Hohenschönhausen':'C','Kanhave Canal':'d','Dolaucothi':'q','Uppåkra':'g','Onyeo Mountain (Jolbon)':'g','Sanggyeong, capital of Balhae':'g','Junggyeong of Balhae':'g','Dolmens of Gochang':'n','Dolmens of Hwasun':'n','Dolmens of Ganghwa':'n'}
 for p in PLACES: p['sort']='K' if 'concentration camp' in p['names'][0] else NAMED.get(p['names'][0]) or SORTS.get(p['map'],{}).get(p['kind'])
-ANCIENT={'hittites','rome','egypt','mesopotamia','persia','seleucids','phoenicia','migrations'}
+ANCIENT={'hittites','rome','egypt','mesopotamia','persia','seleucids','phoenicia','migrations','peloponnesian'}
 SITES=ANCIENT|{'aztec','inca','maya','china','india','gallia','byzantium','africa','iran'}
 # A later refounding does not date a town that the map shows earlier.
 BOUND=dict(rome=200,hittites=-700,egypt=600,mesopotamia=600,maya=1500,china=1500,india=1700,ottoman=1650,persia=-30,seleucids=-64,iran=1920,phoenicia=-146,byzantium=1450,migrations=500,gallia=1800,paris=1700,caliphates=1250,crusades=1500,africa=1880)

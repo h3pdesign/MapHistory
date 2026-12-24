@@ -18,6 +18,7 @@ Part of a campaign is shared with the numbers of its routes, its years, view and
 A line "title | English | German" replaces the heading Campaigns above the buttons.
 Routes by sea need only their stops. sealanes.py leads them around land. It needs NumPy and Shapely.
 Labels along the lines have at most three words, see scripts/shorten.py and data/short-names.txt.
+A line "unit | 100000" keeps points to 1/100000 of a degree, for the ground plan of a siege. Otherwise it is 1/1000.
 Longitudes beyond 180 continue a route across the date line. Lines with # are comments.
 """
 import json
@@ -50,12 +51,15 @@ def years(text):
 
 files,stops = {},defaultdict(list)
 for file in sorted((root/'data/campaigns').glob('*.txt')):
-    sides,campaigns,title = {},[],[]
+    sides,campaigns,title,unit = {},[],[],1000
     for number,line in enumerate(file.read_text().splitlines(),1):
         if not line.strip() or line.startswith('#'):continue
         try:
             head,*rest = [part.strip() for part in line.split('|')]
             assert all([head,*rest])
+            if head=='unit':
+                unit = int(rest[0])
+                continue
             if head=='title':
                 title = rest
                 assert len(title)==2
@@ -94,7 +98,7 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                     course.append((x,y))
                 points,last = [],(0,0)
                 for x,y in course:
-                    point = (round(x*1000),round(y*1000))
+                    point = (round(x*unit),round(y*unit))
                     points += [point[0]-last[0],point[1]-last[1]]
                     last = point
                 assert len(points)>=4
@@ -102,7 +106,7 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 stops[(file.stem,campaign['id'])].append(names)
         except (AssertionError,ValueError,AttributeError,IndexError) as error:
             raise SystemExit(f'{file.name}:{number}: {error or "wrong format"}\n{line}')
-    files[file.stem] = dict(sides=sides,campaigns=campaigns,**(dict(title=title) if title else {}))
+    files[file.stem] = dict(sides=sides,campaigns=campaigns,**(dict(title=title) if title else {}),**(dict(unit=unit) if unit!=1000 else {}))
 
 # Which routes of the other campaign a shared one has, by its list of routes.
 parts = {}
