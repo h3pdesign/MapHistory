@@ -96,17 +96,23 @@ final class BattleModel {
     private(set) var info:BattleInfo
     private(set) var battle:Battle?
     private(set) var dem:Elevation?
+    /// The ships and the water of a sea battle in 3D.
+    private(set) var scene:SeaScene?
+    /// Sea battles open in 3D. The choice stays from battle to battle.
+    var deep=true {didSet {if deep {original=false};SeaSound.shared.show(sailing)}}
+    var names=true
     private(set) var progress=0.0
     var playing=false
     var speed=1.0
     var selected:Int?
     var markers=Markers.activity
     var actions=true
-    var original=false {didSet {if original {playing=false;selected=nil}}}
+    var original=false {didSet {if original {playing=false;selected=nil;if sailing {deep=false}}}}
     var contours=false
     var gain=4.0 {didSet {camera.set(gain:gain)}}
 
     init(_ info:BattleInfo) {self.info=info}
+    var sailing:Bool {deep && scene != nil}
     var time:Double {progress+(battle?.start ?? 0)}
     var phase:Int {Int(progress)}
     var end:Double {Double((battle?.phases.count ?? 1)-1)}
@@ -119,9 +125,18 @@ final class BattleModel {
         battle=CollectionFiles.read("battle-"+info.id)
         guard let battle else {return}
         dem=Elevation("battle-"+info.id,battle.grid)
+        scene=battle.sea==nil ? nil:SeaScene(info.id)
+        scene?.boom={SeaSound.shared.boom($0,$1)}
+        SeaSound.shared.show(sailing)
         camera.open(aspect:1200/battle.height,gain:battle.gain,raised:raised && battle.sea==nil)
         gain=battle.gain
         Music.shared.set(Music.Scene(area:battle.sea==nil ? "w":"n",from:info.year,to:info.year,first:battle.music ? "grenadiers":nil))
+    }
+    func close() {playing=false;SeaSound.shared.show(false)}
+    /// Select a formation or ship. In 3D the camera goes to the ship.
+    func select(_ i:Int?) {
+        selected=i
+        if sailing,let i {scene?.look(ship:i)}
     }
     func seek(_ value:Double) {playing=false;original=false;progress=min(end,max(0,value))}
     func step(_ by:Int) {seek(by>0 ? floor(progress)+1:ceil(progress)-1)}
@@ -133,10 +148,19 @@ final class BattleModel {
     func tick(_ dt:Double,_ input:PadInput) {
         if input.step != 0 {step(input.step)}
         if playing {
-            progress=min(end,progress+dt*speed/5.5)
+            progress=min(end,progress+dt*speed/(battle?.sea==nil ? 5.5:sailing ? 24:9))
             if progress>=end {playing=false}
         }
-        camera.advance(dt,input)
+        if sailing,let scene {scene.tick(dt,input,time:time,playing:playing)} else {camera.advance(dt,input)}
+    }
+    func nudge(_ dx:Double,_ dy:Double) {
+        if sailing {scene?.turn(dx*15,-dy*7)} else {camera.nudge(dx,dy)}
+    }
+    func zoom(by k:Double) {
+        if sailing {scene?.zoom(by:k)} else {camera.zoom(by:k)}
+    }
+    func reset() {
+        if sailing {scene?.follow()} else {camera.reset()}
     }
     func project(_ p:CGPoint,in size:CGSize)->CGPoint? {
         guard let battle,let dem else {return nil}
@@ -145,6 +169,11 @@ final class BattleModel {
     /// Select the formation under the crosshair, or clear the selection.
     func pick(in size:CGSize)->Bool {
         guard let battle,!original else {return false}
+        if sailing {
+            guard let i=scene?.pick(in:size),i != selected else {return false}
+            select(i)
+            return true
+        }
         let gaps=battle.troops.enumerated().compactMap { i,unit -> (Int,Double)? in
             guard let raw=unit.position(time),let p=project(raw,in:size) else {return nil}
             return (i,hypot(p.x-size.width/2,p.y-size.height/2))
@@ -219,7 +248,7 @@ struct BattleTV: View {
                 }else {Text(tr("Battle unavailable","Schlacht nicht verfügbar"))}
             }
         } stage: {
-            Battlefield(model:model,image:image,crosshair:full && !model.playing,tr:tr)
+            Battlefield(model:model,image:image,crosshair:full && (!model.playing || model.sailing && model.scene?.follows==false),tr:tr)
                 .onGeometryChange(for:CGSize.self) { $0.size } action: { stage=$0 }
                 .overlay(alignment:.topTrailing) {
                     if let battle=model.battle,let i=model.selected {
@@ -233,22 +262,33 @@ struct BattleTV: View {
                         }else {Hint(text:hint)}
                     }
                 }
-                .mapRemote(full) { model.camera.nudge($0,$1) } select: {
+                .mapRemote(full) { model.nudge($0,$1) } select: {
                     if !model.pick(in:stage) {
-                        if model.camera.target.zoom>=SheetCamera.zooms.upperBound*0.99 {model.camera.reset()} else {model.camera.zoom(by:1.7)}
+                        if model.sailing {
+                            if model.scene?.closest==true {model.reset()} else {model.zoom(by:1.7)}
+                        }else if model.camera.target.zoom>=SheetCamera.zooms.upperBound*0.99 {model.camera.reset()} else {model.camera.zoom(by:1.7)}
                     }
-                } hold: {model.camera.zoom(by:1/1.7)} exit: {
+                } hold: {model.zoom(by:1/1.7)} exit: {
                     if model.selected != nil {model.selected=nil} else {full=false}
                 }
         } dock: {
             if let battle=model.battle {BattleDock(model:model,battle:battle,tr:tr)}
         }
-        .onFrame(full:full,turns:model.camera.raised) { dt,input in
+        .onFrame(full:full,turns:model.sailing || model.camera.raised) { dt,input in
             if input.toggleFull {full.toggle()}
             model.tick(dt,input)
         }
-        .onAppear {model.open()}
-        .onDisappear {model.playing=false}
+        .onAppear {
+            model.open()
+            #if DEBUG
+            // Checks can open a moment directly, for example with -phase 7.5 -play YES -full YES.
+            let check=UserDefaults.standard
+            if check.object(forKey:"phase") != nil {model.seek(check.double(forKey:"phase"))}
+            if check.bool(forKey:"play") {model.playing=true}
+            if check.bool(forKey:"full") {full=true}
+            #endif
+        }
+        .onDisappear {model.close()}
         .onPlayPauseCommand {model.toggle()}
         .task(id:model.battle?.image) {
             image=nil
@@ -258,7 +298,12 @@ struct BattleTV: View {
         }
     }
     private var hint:String {
-        GamePads.shared.connected ?
+        if model.sailing {
+            return GamePads.shared.connected ?
+                tr("Right stick moves · Left stick turns · Triggers zoom · A selects a ship · Y closes","Rechter Stick bewegt · Linker Stick dreht · Trigger zoomen · A wählt ein Schiff · Y schließt"):
+                tr("Arrows turn · Select a ship or go closer · Hold to go back · Play to start","Pfeile drehen · Schiff wählen oder näher heran · Halten geht zurück · Play startet")
+        }
+        return GamePads.shared.connected ?
             tr("Right stick moves · Left stick turns · Triggers zoom · A selects · Y closes","Rechter Stick bewegt · Linker Stick dreht · Trigger zoomen · A wählt aus · Y schließt"):
             tr("Arrows move · Select a unit or zoom in · Hold to zoom out · Play to start","Pfeile bewegen · Einheit wählen oder vergrößern · Halten verkleinert · Play startet")
     }
@@ -275,7 +320,14 @@ private struct Battlefield: View {
         let colours=model.original ? BattleTone.untouched:BattleTone.named(tone)
         ZStack {
             EllipticalGradient(colors:colours.desk)
-            if let battle=model.battle,let dem=model.dem {
+            if let battle=model.battle,model.sailing,let scene=model.scene {
+                let frame=scene.frame
+                SeaPicture(scene:scene,frame:frame)
+                Canvas { ctx,size in
+                    if frame>0 {names(&ctx,size,battle,scene)}
+                    if crosshair {drawCrosshair(&ctx,size)}
+                }.accessibilityHidden(true)
+            }else if let battle=model.battle,let dem=model.dem {
                 let view=model.camera.view
                 TerrainModel(image:image,dem:dem,camera:view,layers:TerrainLayers(
                     shade:view.pitch>0,contours:model.contours ? max(1,niceStep(dem.grid.max-dem.grid.min,12)):0,coastal:false,paper:model.original ? .plain:battle.campaign ? .battle:.plate,tone:colours))
@@ -285,7 +337,7 @@ private struct Battlefield: View {
                     if crosshair {drawCrosshair(&ctx,size)}
                 }.accessibilityHidden(true)
             }
-            if image==nil {ProgressView()}
+            if image==nil,!model.sailing {ProgressView()}
         }
     }
     private func draw(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ point:(Double,Double)->CGPoint) {
@@ -341,6 +393,22 @@ private struct Battlefield: View {
     }
     private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Hulk or battery":(7.6,2.7),"Fort":(7,5)]
     /// Ships from above with their heading, and as many names as fit, the most important first.
+    /// The names of the nearest ships in 3D, the most important first.
+    private func names(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ scene:SeaScene) {
+        func weight(_ i:Int)->Double {i==model.selected ? 99:battle.troops[i].weight ?? 0}
+        var boxes:[CGRect]=[]
+        for i in battle.troops.indices.sorted(by:{ weight($0)==weight($1) ? $0<$1:weight($0)>weight($1) }) where model.names || i==model.selected {
+            guard let place=scene.label(i,in:size),place.far<2600 || i==model.selected,size.width>0,
+                  place.at.x>0,place.at.x<size.width,place.at.y>12 else {continue}
+            let ship=battle.troops[i],name=Text(ship.label.map { tr($0) } ?? caption(ship)).font(.system(size:24,weight:.semibold)),s=ctx.resolve(name).measure(in:CGSize(width:400,height:50))
+            let spots=[14.0,40].map { CGPoint(x:place.at.x,y:max(s.height/2,place.at.y-$0)) }
+            func box(_ p:CGPoint)->CGRect {CGRect(x:p.x-s.width/2-3,y:p.y-s.height/2+3,width:s.width+6,height:s.height-6)}
+            guard let spot=spots.first(where:{ p in !boxes.contains { $0.intersects(box(p)) } }) ?? (i==model.selected ? spots[0]:nil) else {continue}
+            boxes.append(box(spot))
+            for (dx,dy) in [(-1.5,0.0),(1.5,0),(0,-1.5),(0,1.5)] {ctx.draw(name.foregroundStyle(.black.opacity(0.5)),at:CGPoint(x:spot.x+dx,y:spot.y+dy))}
+            ctx.draw(name.foregroundStyle(i==model.selected ? Color.gold:.white),at:spot)
+        }
+    }
     private func ships(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ t:Double,_ colors:[Color],_ point:(Double,Double)->CGPoint) {
         let o=point(0,0),unit=point(1200,0),k=hypot(unit.x-o.x,unit.y-o.y)/1200,yaw=model.camera.view.yaw
         // About the same size on every scale, but never longer than the room between two ships allows.
@@ -514,7 +582,7 @@ private struct UnitList: View {
                     Heading(text:tr(battle.armies[a].name))
                     ForEach(battle.troops.indices.filter { battle.troops[$0].army==a },id:\.self) { i in
                         let unit=battle.troops[i]
-                        Button {model.selected=model.selected==i ? nil:i} label: {
+                        Button {model.select(model.selected==i ? nil:i)} label: {
                             HStack(spacing:14) {
                                 Text(unit.code).font(.system(size:19,weight:.bold)).foregroundStyle(.white).frame(width:66,height:32)
                                     .background(Color(hex:battle.armies[a].color),in:RoundedRectangle(cornerRadius:4))
@@ -530,6 +598,25 @@ private struct UnitList: View {
     }
 }
 
+/// What the camera shows in a 3D sea battle, with names and sounds.
+private struct SeaSettings: View {
+    @Bindable var model:BattleModel
+    let scene:SeaScene
+    let tr:Lang
+    @State private var view = -2
+    var body: some View {
+        Choice(title:tr("Camera","Kamera"),value:Binding(get:{scene.follows ? -1:view},set:{ i in
+            view=i
+            guard i>=0 else {return scene.follow()}
+            scene.look(scene.plan.views[i])
+            model.selected=scene.plan.views[i].ship
+        }),options:[(-1,tr("Follow the battle","Der Schlacht folgen"))]+scene.plan.views.enumerated().map { i,v in
+            (i,v.name.map { tr($0) } ?? v.ship.flatMap { model.battle?.troops[$0].name }.map { tr($0) } ?? "")
+        }+(scene.follows || view>=0 ? []:[(-2,tr("Free view","Freie Ansicht"))]))
+        Switch(title:tr("Ship names","Schiffsnamen"),on:$model.names)
+        Switch(title:tr("Sea and guns","See und Geschütze"),on:Binding(get:{SeaSound.shared.on},set:{ _ in SeaSound.shared.toggle() }))
+    }
+}
 private struct BattleSettings: View {
     @Bindable var model:BattleModel
     let tr:Lang
@@ -542,20 +629,26 @@ private struct BattleSettings: View {
                 Choice(title:tr("Battle","Schlacht"),value:Binding(get:{model.info.id},set:{ id in model.open(BattleInfo.all.first { $0.id==id }) }),
                        options:BattleInfo.all.map { ($0.id,"\($0.year) · "+tr($0.name)) })
                 if model.battle?.sea==nil {Choice(title:tr("View","Ansicht"),value:Binding(get:{model.camera.raised},set:{model.camera.set(raised:$0)}),options:[(true,tr("3D terrain","3D-Gelände")),(false,tr("2D map","2D-Karte"))])}
+                if let scene=model.scene {
+                    Choice(title:tr("View","Ansicht"),value:$model.deep,options:[(true,tr("3D sea","3D-See")),(false,tr("2D map","2D-Karte"))])
+                    if model.deep {SeaSettings(model:model,scene:scene,tr:tr)}
+                }
+                if !model.sailing {
                 TonePicker(tr:tr)
                 Choice(title:tr("Markers","Symbole"),value:$model.markers,options:[
                     (.activity,tr("Activity","Aktivität")),(.commanders,tr("Commanders","Befehlshaber")),(.troops,model.battle?.sea==nil ? tr("Troops","Truppenstärke"):tr("Guns","Geschütze")),(.losses,tr("Casualties","Verluste"))])
                 if let note {Text(note).font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)}
-                Choice(title:tr("Relief","Überhöhung"),value:$model.gain,options:[1,4,8,12,16].map { (Double($0),"\($0)×") }).disabled(!model.camera.raised)
+                if model.battle?.sea==nil {Choice(title:tr("Relief","Überhöhung"),value:$model.gain,options:[1,4,8,12,16].map { (Double($0),"\($0)×") }).disabled(!model.camera.raised)}
                 if model.battle?.sea==nil {Switch(title:tr("Contours","Höhenlinien"),on:$model.contours)}
                 Switch(title:tr("Battle actions","Kampfhandlungen"),on:$model.actions)
                 Switch(title:tr("Original map","Originalkarte"),on:$model.original)
+                }
                 HStack(spacing:12) {
-                    IconButton(title:tr("Zoom in","Vergrößern"),icon:"plus") {model.camera.zoom(by:1.5)}
-                    IconButton(title:tr("Zoom out","Verkleinern"),icon:"minus") {model.camera.zoom(by:1/1.5)}
-                    IconButton(title:tr("Turn left","Nach links drehen"),icon:"rotate.left") {model.camera.turn(by:-Double.pi/8)}.disabled(!model.camera.raised)
-                    IconButton(title:tr("Turn right","Nach rechts drehen"),icon:"rotate.right") {model.camera.turn(by:Double.pi/8)}.disabled(!model.camera.raised)
-                    IconButton(title:tr("Reset view","Ansicht zurücksetzen"),icon:"arrow.counterclockwise") {model.camera.reset()}
+                    IconButton(title:tr("Zoom in","Vergrößern"),icon:"plus") {model.zoom(by:1.5)}
+                    IconButton(title:tr("Zoom out","Verkleinern"),icon:"minus") {model.zoom(by:1/1.5)}
+                    IconButton(title:tr("Turn left","Nach links drehen"),icon:"rotate.left") {if model.sailing {model.nudge(-1.5,0)} else {model.camera.turn(by:-Double.pi/8)}}.disabled(!model.sailing && !model.camera.raised)
+                    IconButton(title:tr("Turn right","Nach rechts drehen"),icon:"rotate.right") {if model.sailing {model.nudge(1.5,0)} else {model.camera.turn(by:Double.pi/8)}}.disabled(!model.sailing && !model.camera.raised)
+                    IconButton(title:tr("Reset view","Ansicht zurücksetzen"),icon:"arrow.counterclockwise") {model.reset()}
                 }.padding(.top,6)
                 Heading(text:tr("Language","Sprache"))
                 Button(de ? "English":"Deutsch") {de.toggle()}.buttonStyle(.tv)

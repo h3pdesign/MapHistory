@@ -158,7 +158,7 @@ final class RemoteTests: XCTestCase {
     }
 
     func testBattles() {
-        let app=launch("battles/9")
+        let app=launch("battles/13")
         focus(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Hougoumont'")).firstMatch,.down,in:app)
         remote.press(.select)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Hougoumont'")).firstMatch.waitForExistence(timeout:10))
@@ -172,7 +172,7 @@ final class RemoteTests: XCTestCase {
     }
 
     func testTrafalgar() {
-        let app=launch("battles/1")
+        let app=launch("battles/5")
         remote.press(.playPause)
         sleep(38)
         remote.press(.playPause)
@@ -182,6 +182,31 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Capt Harvey'")).firstMatch.waitForExistence(timeout:10))
         snapshot("Trafalgar")
+    }
+
+    /// The sea in 3D: full screen with the remote, then the flat map and back.
+    func testSeaIn3D() {
+        let app=launch("battles/2",["-phase","6.8"])
+        focus(app.buttons["Map"],.right,in:app)
+        remote.press(.select)
+        let view=app.buttons.matching(NSPredicate(format:"label CONTAINS '3D sea'")).firstMatch
+        XCTAssertTrue(view.waitForExistence(timeout:10))
+        focus(app.buttons["Full screen"],.down,in:app)
+        remote.press(.select)
+        for press in [XCUIRemote.Button.left,.left,.up,.select,.right] {remote.press(press);usleep(500_000)}
+        remote.press(.playPause)
+        sleep(4)
+        snapshot("The Nile in 3D")
+        remote.press(.menu)
+        XCTAssertTrue(view.waitForExistence(timeout:10))
+        focus(view,.down,in:app)
+        remote.press(.select)
+        let flat=app.buttons.matching(NSPredicate(format:"label CONTAINS '2D map'")).firstMatch
+        XCTAssertTrue(flat.waitForExistence(timeout:10))
+        focus(flat,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Map colours'")).firstMatch.waitForExistence(timeout:10))
+        snapshot("The Nile on the map")
     }
 
     func testPrivacy() {

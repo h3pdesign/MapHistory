@@ -52,6 +52,15 @@ targets:
         buildPhase: resources
       - path: public/sharpe1847.webp
         buildPhase: resources
+    preBuildScripts:
+      - name: Convert sea shaders
+        basedOnDependencyAnalysis: false
+        outputFiles: [$(SRCROOT)/TV/Sea.metal]
+        script: |
+          set -eu
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+          cd "$SRCROOT"
+          node scripts/tv-sea.mjs TV/Sea.metal
     postBuildScripts:
       - name: Bundle TV collections
         basedOnDependencyAnalysis: false

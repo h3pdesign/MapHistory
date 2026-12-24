@@ -11,6 +11,7 @@ import {demCredit} from '../src/export.js'
 import {bases,coarse,fromCatalogue,fromRegister,groups} from '../src/researchData.js'
 import {chart,fill,pValue} from '../src/questionCharts.js'
 import {packMaps} from './tv-maps.mjs'
+import {packSea} from './tv-sea.mjs'
 
 const out=process.argv[2]
 if(!out)throw Error('Missing TV resources directory')
@@ -209,10 +210,12 @@ function course({units,sea,phases},fleet){
     return {track:tracks[i],struck,label:pair(label),weight:(flag?3:0)+({'Three-decker':2,'Two-decker':1}[units[i][1]]||0)+(known.has(code)?4:0)}
   }
 }
+const atSea=[]
 for(const {id} of battles){
   const data=await loadBattle(id),{phases,units,records,clashes,sectors,joins,barrages,plan,sea}=data
-  const ship=sea&&course(data,fleetOf(data))
+  const fleet=sea&&fleetOf(data),ship=sea&&course(data,fleet)
   const say=text=>[text,data.de?.[text]||de[text]||text]
+  if(sea)atSea.push({...data,id,fleet,say})
   const image=id==='waterloo'?'battle-waterloo.jpg':id+'.webp'
   if(id!=='waterloo')await copy('battles/'+image,image)
   await copy('battles/'+id+'-thumb.webp',id+'-thumb.webp')
@@ -254,6 +257,8 @@ for(const {id} of battles){
       loss:say(data.campaign?'Final losses · campaign totals except Prussia (18 June) · — unavailable':'Losses where a source gives them · — unavailable')}
   })
 }
+
+await packSea(out,atSea)
 
 // Research questions. The web figures are plain SVG, reduced here to shapes the TV can draw.
 function shapes(svg){
