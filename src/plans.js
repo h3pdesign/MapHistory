@@ -18,7 +18,7 @@ import {softFrame} from './softEdge.js'
 //   also   more buttons within the plan, each a name and a view
 export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka']}
 export const cities=[
-  {id:'rome',relief:true,region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,640],usual:320},
+  {id:'rome',relief:true,region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,2026],usual:320},
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
   {id:'constantinople',region:'east',name:['Istanbul','Istanbul'],old:[[330,'Byzantium','Byzantion'],[1930,'Constantinople','Konstantinopel']],view:[28.953,41.013,1900],box:[28.9,40.98,29.01,41.05],span:[-657,2026],usual:565},
   {id:'babylon',region:'mesopotamia',name:['Babylon','Babylon'],view:[44.426,32.541,1700],box:[44.4,32.51,44.46,32.58],span:[-1894,100],usual:-540},
