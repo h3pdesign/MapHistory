@@ -1,5 +1,5 @@
 # Journeys and campaigns of French history that have no other map, 752 to 1944. The format is described in scripts/campaigns.py.
-# Places are towns and battlefields named in the accounts listed in the README. The lines between them are
+# Places are towns and battlefields named in the accounts listed in docs/historical-maps.md. The lines between them are
 # schematic. The wars of Clovis, Louis XIV, the Revolution, Napoleon and the world wars are in files of their own.
 title | Journeys and campaigns | Reisen und Feldzüge
 side F | #1d4f9e | French crown and Republic | Französische Krone und Republik

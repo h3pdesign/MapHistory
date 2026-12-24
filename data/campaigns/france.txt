@@ -1,5 +1,5 @@
 # Journeys, risings and armies of the French Revolution, 1789 to 1799. The format is described in
-# scripts/campaigns.py. Places are towns and battlefields named in the accounts listed in the README.
+# scripts/campaigns.py. Places are towns and battlefields named in the accounts listed in docs/historical-maps.md.
 # The lines between them are schematic. Those from 1796 on also show on the Napoleonic map.
 side F | #1d4f9e | French Republic | Französische Republik
 side V | #7a3d8f | King, royalists and Vendéans | König, Royalisten und Vendée
