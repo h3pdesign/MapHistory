@@ -345,7 +345,7 @@ private struct MapSettings: View {
                 if !model.discovery {
                     Heading(text:tr("Expedition routes","Expeditionsrouten"))
                     HStack(spacing:12) {
-                        Button(tr("Show all 90","Alle 90 zeigen")) {model.show(model.expeditions)}.buttonStyle(.tv(on:model.shown.count>1))
+                        Button(tr("Show all \(model.expeditions.count)","Alle \(model.expeditions.count) zeigen")) {model.show(model.expeditions)}.buttonStyle(.tv(on:model.shown.count>1))
                         Button(tr("Remove","Entfernen")) {model.clearRoutes()}.buttonStyle(.tv).disabled(model.shown.isEmpty)
                     }
                 }
@@ -409,7 +409,7 @@ private struct ShownJourneys: View {
             LazyVStack(alignment:.leading,spacing:10) {
                 HStack(spacing:12) {
                     Button("Cook & Forster") {model.showCook()}
-                    Button(tr("All 90","Alle 90")) {model.show(model.expeditions)}
+                    Button(tr("All \(model.expeditions.count)","Alle \(model.expeditions.count)")) {model.show(model.expeditions)}
                 }.buttonStyle(.tv)
                 if model.life {
                     Button(tr("Cook’s three voyages only","Nur Cooks drei Reisen")) {model.excluded=["rhein","russland","life"]}.buttonStyle(.tv)

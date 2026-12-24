@@ -70,7 +70,7 @@ for line in (root/'data/history.txt').read_text().splitlines():
     head,en,de,note,detail,ref=line.split('|')
     when,groups,kind,key=head.split()
     year=int(when.strip('~'))
-    assert year and kind.lower() in 'bpnicdl' and set(groups)<=set('EGRMU')
+    assert year and kind.lower() in 'bpnicdl' and set(groups)<=set('EGRMUV')
     assert all([en,de,note,detail,ref])
     if key not in 'Mainz Runnymede Vienna Berlin Paris Waterloo Wall Kalkriese Lisbon Alesia Gaugamela Babylon Toledo Turin Guernica Sarajevo Srebrenica Kosovo Sevastopol Yalta LisbonCarmo'.split() and places[key][1]<45.5 and 'M' not in groups:
         groups+='M'
@@ -83,17 +83,23 @@ for line in lines('chronology*.txt'):
     head,*text,credit,url=line.split('|')
     when,kind,key,*extra=head.split()
     year=int(when.strip('~'))
+    trip=next((e[1:] for e in extra if e[0]=='>'),None)
+    extra=[e for e in extra if e[0]!='>']
     groups=set(regions(*places[key][:2],year,key)).union(*extra)
     assert groups<=set(AREAS) and year and kind[0].lower() in 'bpnicdl' and len(text)==4 and all([*text,credit]) and url.startswith('https://')
     level=2 if kind.endswith('!') else int(kind.isupper())
-    events.append((year,int(when.startswith('~')),''.join(k for k in AREAS if k in groups),kind[0].lower(),level,*places[key],*text,url,credit,None,None))
+    events.append((year,int(when.startswith('~')),''.join(k for k in AREAS if k in groups),kind[0].lower(),level,*places[key],*text,url,credit,trip,None))
 # Each expedition starts at its first stop and keeps its route ID for the globe.
+trips=set()
 with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?mode=ro',uri=True) as archive:
     for key,year,dates,people,en,de,url,x,y,place,ort,note,detail in archive.execute("""
         SELECT id,start_year,dates,people,title_en,title_de,expeditions.source,longitude,latitude,name_en,name_de,description_en,description_de
         FROM expeditions JOIN stops ON expedition_id=id AND sequence=1"""):
-        events.append((year,int(dates.startswith('c.')),regions(x,y,year,''),'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
+        trips.add(key)
+        groups=regions(x,y,year,'')+'V'*(key.startswith('viking-') or key in ('vinland','fadlan'))
+        events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
 events.sort(key=lambda r:r[0])
+assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
 if vision:
     write(snapshot,links)

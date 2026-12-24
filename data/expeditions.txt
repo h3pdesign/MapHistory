@@ -970,3 +970,169 @@ frobisher|1576|1576|sea|Martin Frobisher|Gabriel · Northwest Passage|Gabriel ·
 -6 49
 1.6 51.5
 0 51.5 London|1576-10|A black stone brought home raises mistaken hopes of gold and prompts further voyages.|Ein mitgebrachter schwarzer Stein weckt falsche Hoffnungen auf Gold und löst weitere Fahrten aus.
+
+viking-isles|795|793–806|sea|Norse raiders|First raids on Britain and Ireland|Erste Überfälle auf Britannien und Irland|https://www.worldhistory.org/article/1162/the-vikings-in-ireland/
+5.0 60.4 Western Norway?~Westnorwegen?|793|The raiders’ home is not recorded. Early finds point to western Norway. The line joins several separate raids.|Die Heimat der Angreifer ist nicht überliefert. Frühe Funde sprechen für Westnorwegen. Die Linie verbindet mehrere einzelne Überfälle.
+-1.8 55.669 Lindisfarne|793|The attack on the island monastery shocks Christian Europe.|Der Angriff auf das Inselkloster erschüttert das christliche Europa.
+-6.39 56.335 Iona|795|Raiders reach the Hebrides by the northern sea route.|Über den nördlichen Seeweg erreichen Angreifer die Hebriden.
+-6.2 55.29 Rathlin|795|Irish annals record the burning of Rechru, often identified with this island.|Irische Annalen melden den Brand von Rechru, das oft mit dieser Insel gleichgesetzt wird.
+-6.07 53.585 St Patrick’s Island~St. Patrick’s Island|798|An island north of Dublin is burned.|Eine Insel nördlich von Dublin wird niedergebrannt.
+-6.39 56.335 Iona|806|Sixty-eight members of the community are killed in a later raid.|Bei einem späteren Überfall sterben 68 Angehörige der Gemeinschaft.
+
+viking-iceland|830|c. 830–874|sea|Naddodd · Gardar Svavarsson · Flóki Vilgerðarson · Ingólfr Arnarson|Four voyages to Iceland|Vier Fahrten nach Island|https://www.worldhistory.org/article/1317/the-legendary-settlement-of-iceland/
+5.0 60.4 Norway~Norwegen|c. 830|Naddodd sails for the Faroe Islands. The four voyages were written down much later and are partly legend.|Naddodd bricht zu den Färöern auf. Die vier Fahrten wurden erst viel später aufgezeichnet und sind teils Legende.
+-6.77 62.01 Faroe Islands~Färöer||A storm drives his ship past the islands.|Ein Sturm treibt sein Schiff an den Inseln vorbei.
+-14.2 65.03 Reyðarfjörður|c. 830|Naddodd stays briefly in the east and calls the country Snowland.|Naddodd bleibt kurz im Osten und nennt das Land Schneeland.
+-17.34 66.05 Skjálfandi · Húsavík|c. 860s|Gardar the Swede sails around the island and spends a winter here.|Der Schwede Gardar umsegelt die Insel und überwintert hier.
+-21.9 64.54 Borgarfjörður|c. 868|Flóki finds the fjords full of ice and gives Iceland its name.|Flóki findet die Fjorde voller Eis und gibt Island seinen Namen.
+-21.94 64.147 Reykjavík|c. 874|Ingólfr Arnarson founds a lasting settlement.|Ingólfr Arnarson gründet eine dauerhafte Siedlung.
+
+viking-seville|844|844|sea|Viking fleet · Abd al-Rahman II|From the Garonne to Seville|Von der Garonne nach Sevilla|https://theconversation.com/spains-little-known-viking-history-is-being-uncovered-165828
+-0.55 44.84 Bordeaux|844|A fleet raids along the Garonne and then turns south.|Eine Flotte plündert an der Garonne und wendet sich dann nach Süden.
+-8.4 43.37 A Coruña||King Ramiro I of Asturias stops the raiders in Galicia.|König Ramiro I. von Asturien hält die Angreifer in Galicien auf.
+-9.139 38.71 Lisbon~Lissabon||The fleet attacks the city in al-Andalus and sails on.|Die Flotte greift die Stadt in al-Andalus an und segelt weiter.
+-5.99 37.389 Seville~Sevilla|844|Vikings hold the lower town in early October. The emir’s troops destroy thirty ships and drive them out.|Anfang Oktober halten Wikinger die Unterstadt. Truppen des Emirs zerstören dreißig Schiffe und vertreiben sie.
+
+viking-seine|845|845|river|Reginherus, called Ragnar|Up the Seine to Paris|Die Seine hinauf nach Paris|https://www.worldhistory.org/Viking_Raids_on_Paris/
+0.05 49.44 Seine estuary~Seinemündung|845|About 120 ships enter the river. Their leader Reginherus was later linked with the legend of Ragnar Lodbrok.|Rund 120 Schiffe laufen in den Fluss ein. Ihr Anführer Reginherus wurde später mit der Sage von Ragnar Lodbrok verbunden.
+1.088 49.443 Rouen||The town had been burned by another fleet four years earlier.|Vier Jahre zuvor hatte eine andere Flotte die Stadt niedergebrannt.
+2.35 48.853 Paris|845|The Vikings plunder the city and the abbey of Saint-Germain-des-Prés. Charles the Bald pays 7,000 pounds of silver.|Die Wikinger plündern die Stadt und die Abtei Saint-Germain-des-Prés. Karl der Kahle zahlt 7000 Pfund Silber.
+
+viking-med|859|859–861|sea|Björn Ironside · Hastein|Into the Mediterranean|Ins Mittelmeer|https://www.nationalgeographic.com/history/history-magazine/article/after-pillaging-france-and-spain-viking-raiders-set-their-sights-on-rome
+-2.1 47.27 Loire estuary?~Loiremündung?|859|The fleet leaves western France. Its starting point and command are uncertain.|Die Flotte verlässt Westfrankreich. Ausgangsort und Führung sind unsicher.
+-5.45 36.13 Algeciras|859|The raiders burn the mosque after passing the Strait of Gibraltar.|Nach der Fahrt durch die Straße von Gibraltar brennen die Angreifer die Moschee nieder.
+-3.83 35.2 Nekor||Arab authors describe an attack on the emirate in northern Morocco.|Arabische Autoren schildern einen Angriff auf das Emirat im Norden Marokkos.
+2.65 39.55 Balearic Islands~Balearen||The islands are plundered on the way north.|Auf dem Weg nach Norden werden die Inseln geplündert.
+4.6 43.45 Camargue|859–860|The fleet winters in the Rhône delta and raids inland as far as Valence.|Die Flotte überwintert im Rhonedelta und plündert landeinwärts bis Valence.
+10.0 44.05 Luni|c. 860|A later legend claims that Hastein mistook the town for Rome.|Eine spätere Legende behauptet, Hastein habe die Stadt für Rom gehalten.
+10.28 43.68 Pisa|860|Frankish annals report that the city is sacked.|Fränkische Annalen melden die Plünderung der Stadt.
+-5.6 35.95 Strait of Gibraltar~Straße von Gibraltar|c. 861|Björn returns to the Atlantic. The route back is only partly known.|Björn kehrt in den Atlantik zurück. Der Rückweg ist nur teilweise bekannt.
+
+viking-army|865|865–878|land|Great Army · Ivar · Halfdan · Guthrum|The Great Army in England|Das Große Heer in England|https://avalon.law.yale.edu/medieval/ang09.asp
+1.3 52.1 East Anglia~Ostanglien|865|The army lands and is given horses. The Chronicle counts some winters under the following year.|Das Heer landet und erhält Pferde. Die Chronik zählt manche Winter zum folgenden Jahr.
+-1.08 53.958 York|866–867|It takes the city and defeats two Northumbrian kings.|Es nimmt die Stadt ein und besiegt zwei Könige Northumbriens.
+-1.15 52.95 Nottingham|867–868|Mercia and Wessex besiege the winter camp, then make peace.|Mercia und Wessex belagern das Winterlager und schließen dann Frieden.
+0.75 52.41 Thetford|869|King Edmund of East Anglia is killed.|König Edmund von Ostanglien wird getötet.
+-0.97 51.455 Reading|870–871|From here the army fights a series of battles against Wessex.|Von hier aus führt das Heer eine Reihe von Schlachten gegen Wessex.
+-0.09 51.51 London|871–872|The Mercians pay for peace.|Mercia erkauft sich Frieden.
+-0.75 53.3 Torksey|872–873|The camp on the Trent was large and busy with trade and crafts.|Das große Lager am Trent war ein Ort von Handel und Handwerk.
+-1.55 52.84 Repton|873–874|King Burgred of Mercia flees. The army then divides.|König Burgred von Mercia flieht. Danach teilt sich das Heer.
+0.12 52.21 Cambridge|874–875|Guthrum’s part of the army winters here. Halfdan goes north to the Tyne.|Guthrums Teil des Heeres überwintert hier. Halfdan zieht nach Norden an den Tyne.
+-2.11 50.686 Wareham|875–876|Alfred surrounds the army, but it slips away by night.|Alfred schließt das Heer ein, doch es entkommt bei Nacht.
+-3.53 50.725 Exeter|876–877|A storm destroys 120 ships of the supporting fleet off Swanage.|Ein Sturm vernichtet vor Swanage 120 Schiffe der begleitenden Flotte.
+-2.116 51.459 Chippenham|878|A surprise attack in winter forces Alfred into the marshes of Somerset.|Ein Überraschungsangriff im Winter zwingt Alfred in die Sümpfe von Somerset.
+-2.1 51.28 Edington|878|Alfred wins. Guthrum is baptised and settles in East Anglia.|Alfred siegt. Guthrum lässt sich taufen und zieht nach Ostanglien.
+
+viking-ottar|890|c. 890|sea|Ottar of Hålogaland (Ohthere)|Around the North Cape and to Hedeby|Um das Nordkap und nach Haithabu|https://www.norgeshistorie.no/kilder/vikingtid/K0803-Ottars-beretning.html
+18.6 69.75 Hålogaland|c. 890|Ottar tells King Alfred that he lives farthest north of all Norwegians. His home near Tromsø is a guess.|Ottar erzählt König Alfred, er wohne von allen Norwegern am weitesten im Norden. Seine Heimat bei Tromsø ist eine Vermutung.
+25.78 71.2 North Cape~Nordkap||He sails north for six days until the coast bends east.|Er segelt sechs Tage nach Norden, bis die Küste nach Osten abbiegt.
+41.2 67.2 Kola Peninsula~Halbinsel Kola||Four days east, then the land turns south.|Vier Tage nach Osten, dann biegt das Land nach Süden ab.
+40.2 64.75 White Sea · great river~Weißes Meer · großer Fluss||After five more days he reaches a large river and the Bjarmians. It may be the Northern Dvina or a river on Kola.|Nach fünf weiteren Tagen erreicht er einen großen Fluss und die Bjarmier. Gemeint sein kann die Nördliche Dwina oder ein Fluss auf Kola.
+18.6 69.75 Hålogaland||Ottar trades in walrus ivory, furs and ropes, partly paid as tribute by the Sámi.|Ottar handelt mit Walrosselfenbein, Fellen und Tauen, die teils Abgaben der Samen sind.
+10.12 59.0 Skiringssal · Kaupang||A second voyage leads south to the market. He says it takes more than a month with overnight stops.|Eine zweite Fahrt führt nach Süden zum Handelsplatz. Mit Halt in jeder Nacht dauert sie über einen Monat.
+9.7 54.52 Hedeby~Haithabu||Five more days bring him to the port of the Danes.|Nach fünf weiteren Tagen erreicht er den Hafen der Dänen.
+
+viking-wulfstan|891|c. 890|sea|Wulfstan|From Hedeby to Truso|Von Haithabu nach Truso|https://polishhistory.pl/truso-the-only-scandinavian-settlement-from-the-territory-of-todays-poland/
+9.7 54.52 Hedeby~Haithabu|c. 890|Wulfstan sails for seven days and nights without a stop. His origin is unknown.|Wulfstan segelt sieben Tage und Nächte ohne Halt. Seine Herkunft ist unbekannt.
+14.9 54.9 Bornholm||He notes that the island has its own king.|Er berichtet, dass die Insel einen eigenen König hat.
+19.0 54.45 Vistula mouth~Weichselmündung||The river divides the lands of the Wends and the Prussians.|Der Fluss trennt das Land der Wenden von dem der Prußen.
+19.45 54.07 Truso||He describes the customs of the Prussians. Archaeologists found the port near Elbląg in 1981.|Er beschreibt die Bräuche der Prußen. Archäologen fanden den Hafen 1981 bei Elbing.
+
+viking-volga|900|c. 800–950|river|Swedish and Rus’ traders|The Volga route to the silver of the Caliphate|Über die Wolga zum Silber des Kalifats|https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/expeditions-and-raids/dangerous-journeys-to-eastern-europe-and-russia/
+17.544 59.335 Birka|c. 800–950|Traders carry furs, amber and captives east. This is a trade route used by many crews, not one voyage.|Händler bringen Pelze, Bernstein und Gefangene nach Osten. Es ist ein Handelsweg vieler Mannschaften, keine einzelne Fahrt.
+32.3 60.0 Staraya Ladoga~Alt-Ladoga||Goods move to river boats. In winter, sledges are often faster.|Die Waren kommen auf Flussboote. Im Winter sind Schlitten oft schneller.
+38.86 58.05 Upper Volga~Obere Wolga||Boats reach the Volga over lakes and portages. The exact line varies.|Über Seen und Schleppstellen gelangen die Boote zur Wolga. Der genaue Weg wechselt.
+49.05 54.97 Bolghar~Bolgar||At this market northern furs meet silk and Arab silver.|Auf diesem Markt treffen Pelze aus dem Norden auf Seide und arabisches Silber.
+47.9 46.1 Itil||The Khazar capital near the Caspian takes tolls. Its location is still debated.|Die Hauptstadt der Chasaren nahe dem Kaspischen Meer erhebt Zölle. Ihre Lage ist umstritten.
+
+viking-caspian|913|c. 913|river|Rus’ fleet|Raid on the Caspian Sea|Raubzug am Kaspischen Meer|https://mail1.tsu.ge/data/file_db/scandinavian-studies/Vikings-in-the-East.pdf
+36.5 45.25 Kerch Strait~Straße von Kertsch|c. 913|Al-Masudi writes of 500 ships with 100 men each. The Khazars allow passage for half the spoils.|Al-Masudi schreibt von 500 Schiffen mit je 100 Mann. Die Chasaren gestatten die Durchfahrt für die halbe Beute.
+43.75 48.7 Don–Volga portage~Schleppstelle Don–Wolga||The boats are hauled from one river to the other.|Die Boote werden von einem Fluss zum anderen gezogen.
+47.9 46.1 Itil||The fleet passes the Khazar capital and enters the Caspian.|Die Flotte passiert die Hauptstadt der Chasaren und erreicht das Kaspische Meer.
+53.6 37.1 Abaskun||Raids begin on the southeastern shore. The port has vanished.|Die Überfälle beginnen an der Südostküste. Der Hafen ist verschwunden.
+49.7 37.6 Gilan||The coast of Daylam and Gilan is plundered.|Die Küste von Dailam und Gilan wird geplündert.
+50.1 40.2 Islands off Baku~Inseln vor Baku||The raiders defeat ships sent from Shirvan.|Die Plünderer besiegen Schiffe aus Schirwan.
+47.9 46.1 Itil||Muslim guards of the Khazar ruler avenge the raid. After three days of fighting few of the Rus’ escape.|Muslimische Truppen des Chasarenherrschers rächen den Überfall. Nach drei Tagen Kampf entkommen nur wenige Rus.
+
+viking-greeks|950|c. 950|river|Varangian and Rus’ traders|From the Varangians to the Greeks|Von den Warägern zu den Griechen|https://faculty.washington.edu/dwaugh/rus/texts/constp.html
+17.544 59.335 Birka|c. 950|The line combines a much used trade route with the emperor Constantine VII’s account of its southern part.|Die Linie verbindet einen viel genutzten Handelsweg mit dem Bericht Kaiser Konstantins VII. über den südlichen Teil.
+32.3 60.0 Staraya Ladoga~Alt-Ladoga||Rapids on the Volkhov make smaller boats necessary.|Stromschnellen des Wolchow machen kleinere Boote nötig.
+31.28 58.52 Novgorod~Nowgorod||The trading town at Lake Ilmen controls the way south.|Die Handelsstadt am Ilmensee beherrscht den Weg nach Süden.
+31.9 54.78 Gnezdovo||After several portages the boats reach the Dnieper. Thousands of burial mounds mark the station.|Nach mehreren Schleppstellen erreichen die Boote den Dnepr. Tausende Grabhügel zeugen von dem Handelsplatz.
+30.52 50.45 Kyiv~Kyjiw||The fleet gathers here and departs in June.|Hier sammelt sich die Flotte und bricht im Juni auf.
+35.1 48.2 Dnieper rapids~Dnepr-Stromschnellen||At the largest barrage, crews and enslaved people walk for miles while the boats are carried or dragged.|An der größten Schwelle gehen Besatzung und Versklavte kilometerweit zu Fuß. Die Boote werden getragen oder gezogen.
+35.08 47.83 Khortytsia~Chortyzja||At a giant oak the travellers sacrifice birds.|An einer riesigen Eiche opfern die Reisenden Vögel.
+31.42 46.6 Berezan||On an island at the river mouth the boats receive masts, sails and rudders.|Auf einer Insel vor der Flussmündung erhalten die Boote Mast, Segel und Ruder.
+27.75 42.66 Mesembria||The dangerous part of the journey ends on the Bulgarian coast.|An der bulgarischen Küste endet der gefährliche Teil der Reise.
+28.99 41.02 Constantinople~Konstantinopel||Traders sell furs, wax, honey and slaves and return with silk.|Händler verkaufen Pelze, Wachs, Honig und Sklaven und kehren mit Seide zurück.
+
+viking-erik|982|982–986|sea|Erik the Red|To Greenland|Nach Grönland|https://www.biographi.ca/en/bio/207
+-21.8 65.05 Breiðafjörður|982|Outlawed for three years for manslaughter, Erik sails west from Iceland.|Wegen Totschlags für drei Jahre geächtet, segelt Erik von Island nach Westen.
+-38.5 65.4 East Greenland~Ostgrönland||He looks for land that Gunnbjörn Ulfsson had sighted years before.|Er sucht das Land, das Gunnbjörn Ulfsson Jahre zuvor gesichtet hatte.
+-45.516 61.153 Eriksfjord|982–985|Erik explores the southwest during his exile.|Während der Verbannung erkundet Erik den Südwesten.
+-21.8 65.05 Breiðafjörður|985|He praises the green land and recruits settlers.|Er wirbt mit dem grünen Land um Siedler.
+-45.516 61.153 Brattahlíð|985–986|Of 25 ships, 14 arrive. The Eastern Settlement grows around his farm.|Von 25 Schiffen kommen 14 an. Um seinen Hof entsteht die Ostsiedlung.
+-51.0 64.2 Western Settlement~Westsiedlung||Some colonists continue to the fjords near present-day Nuuk.|Ein Teil der Siedler zieht weiter zu den Fjorden beim heutigen Nuuk.
+
+viking-bjarni|986|c. 986|sea|Bjarni Herjólfsson|A lost ship sights America|Ein verirrtes Schiff sichtet Amerika|https://thecanadianencyclopedia.ca/en/article/norse-voyages
+-21.2 63.83 Southern Iceland~Südisland|c. 986|Bjarni follows his father to Greenland and loses his way in fog and wind.|Bjarni folgt seinem Vater nach Grönland und verirrt sich bei Nebel und Wind.
+-52.7 48.8 Newfoundland?~Neufundland?||The crew sees a wooded coast but does not land. The place is an interpretation of the saga.|Die Mannschaft sieht eine bewaldete Küste, landet aber nicht. Der Ort ist eine Deutung der Saga.
+-56.6 54.4 Labrador?||The ship follows the coast north.|Das Schiff folgt der Küste nach Norden.
+-63.4 60.0 Northern Labrador?~Nördliches Labrador?||A land of rock and ice appears. Bjarni turns east.|Ein Land aus Fels und Eis erscheint. Bjarni wendet sich nach Osten.
+-44.7 59.95 Herjolfsnes||He finds his father’s farm in Greenland. Leif later sails the route in reverse.|Er findet den Hof seines Vaters auf Grönland. Leif segelt die Strecke später in Gegenrichtung.
+
+viking-karlsefni|1010|c. 1010|sea|Thorfinn Karlsefni · Gudrid Thorbjarnardóttir · Snorri|An attempt to settle Vinland|Ein Siedlungsversuch in Vinland|https://www.thecanadianencyclopedia.ca/en/article/karlsefni
+-45.516 61.153 Brattahlíð|c. 1010|One saga gives three ships and 140 people. The date is uncertain.|Eine Saga nennt drei Schiffe und 140 Menschen. Das Datum ist unsicher.
+-64.0 62.6 Helluland?||The land of flat stones is usually sought on Baffin Island.|Das Land der flachen Steine wird meist auf der Baffininsel gesucht.
+-57.4 54.6 Markland?||Forests line the coast, probably in Labrador.|Wälder säumen die Küste, vermutlich in Labrador.
+-55.55 51.62 Straumfjord? · L’Anse aux Meadows||Some scholars see the excavated site as the expedition’s base. Snorri is born in Vinland.|Manche Fachleute halten den Fundort für die Basis der Expedition. In Vinland wird Snorri geboren.
+-64.9 47.2 Hóp?||The summer camp has not been found. Trade with Indigenous people turns into fighting.|Das Sommerlager wurde nicht gefunden. Aus dem Handel mit Indigenen werden Kämpfe.
+-45.516 61.153 Brattahlíð||After about three years the settlers give up. Gudrid later returns to Iceland.|Nach etwa drei Jahren geben die Siedler auf. Gudrid kehrt später nach Island zurück.
+
+viking-svein|1013|1013–1014|sea|Svein Forkbeard · Cnut|Svein conquers England|Sven erobert England|https://avalon.law.yale.edu/medieval/ang11.asp
+12.05 55.68 Denmark~Dänemark|1013|Svein sails with his son Cnut. The harbour of departure is not recorded.|Sven bricht mit seinem Sohn Knut auf. Der Abfahrtshafen ist nicht überliefert.
+1.38 51.28 Sandwich|1013|The fleet arrives before August and soon turns north.|Die Flotte trifft vor August ein und wendet sich bald nach Norden.
+-0.77 53.4 Gainsborough||Ships go up the Humber and Trent. The north submits.|Die Schiffe fahren Humber und Trent hinauf. Der Norden unterwirft sich.
+-1.257 51.752 Oxford||The army rides south, and Oxford gives hostages.|Das Heer zieht nach Süden, Oxford stellt Geiseln.
+-1.31 51.063 Winchester||The old capital of Wessex follows.|Die alte Hauptstadt von Wessex folgt.
+-0.09 51.51 London||Londoners hold out with King Æthelred and Thorkell.|London leistet mit König Æthelred und Thorkell Widerstand.
+-2.36 51.38 Bath||The nobles of the west submit. London then gives up and Æthelred flees to Normandy.|Der Adel des Westens unterwirft sich. Danach gibt London auf und Æthelred flieht in die Normandie.
+-0.77 53.4 Gainsborough|1014|Svein dies in February. The fleet chooses Cnut as king.|Sven stirbt im Februar. Die Flotte wählt Knut zum König.
+
+viking-cnut|1015|1015–1016|sea|Cnut · Eric of Lade · Thorkell|Cnut wins the English crown|Knut erringt die englische Krone|https://avalon.law.yale.edu/medieval/ang11.asp
+12.05 55.68 Denmark~Dänemark|1015|Cnut gathers a new fleet after his retreat from England.|Nach dem Rückzug aus England sammelt Knut eine neue Flotte.
+1.38 51.28 Sandwich|1015|He lands in Kent and sails around the south coast.|Er landet in Kent und segelt um die Südküste.
+-2.02 50.69 Mouth of the Frome~Mündung des Frome||The army raids Dorset, Wiltshire and Somerset.|Das Heer plündert Dorset, Wiltshire und Somerset.
+-1.86 51.64 Cricklade|1016|Cnut crosses the Thames into Mercia with 160 ships’ crews.|Knut überquert mit 160 Schiffsbesatzungen die Themse nach Mercia.
+-1.08 53.958 York||Northumbria submits. Eric becomes its earl.|Northumbrien unterwirft sich. Erik wird dort Earl.
+-0.09 51.51 London|1016|The Danes besiege the city but cannot take it.|Die Dänen belagern die Stadt, können sie aber nicht einnehmen.
+0.68 51.61 Assandun? · Ashingdon|1016|Cnut defeats Edmund Ironside. The site in Essex is disputed.|Knut besiegt Edmund Ironside. Der Ort in Essex ist umstritten.
+-2.19 51.97 Deerhurst|1016|The two kings divide England. Edmund dies weeks later.|Die beiden Könige teilen England. Wochen später stirbt Edmund.
+
+viking-harald|1030|1030–1046|land|Harald Hardrada · Varangian Guard|From Norway to the emperor’s guard and back|Von Norwegen zur Garde des Kaisers und zurück|https://pressto.amu.edu.pl/index.php/bp/article/view/53087
+11.56 63.8 Stiklestad|1030|Aged about fifteen, Harald is wounded in the battle where his half-brother Olaf dies.|Mit etwa fünfzehn Jahren wird Harald in der Schlacht verwundet, in der sein Halbbruder Olav fällt.
+17.72 59.6 Sigtuna|1031|He escapes across Sweden. The stops on this section are assumed.|Er flieht durch Schweden. Die Stationen dieses Abschnitts sind angenommen.
+31.28 58.52 Novgorod~Nowgorod|1031|Harald enters the service of Yaroslav the Wise.|Harald tritt in den Dienst Jaroslaws des Weisen.
+30.52 50.45 Kyiv~Kyjiw|1031–1034|He serves for about three years and leaves with some 500 men.|Er dient etwa drei Jahre und zieht mit rund 500 Männern weiter.
+28.99 41.02 Constantinople~Konstantinopel|1034|Emperor Michael IV takes him into his service.|Kaiser Michael IV. nimmt ihn in seinen Dienst.
+15.3 37.05 Sicily~Sizilien|c. 1038–1040|He fights under George Maniakes. Sagas add a pilgrimage to Jerusalem, whose date is unknown.|Er kämpft unter Georgios Maniakes. Sagas nennen auch eine Pilgerfahrt nach Jerusalem, deren Datum unbekannt ist.
+28.99 41.02 Constantinople~Konstantinopel|1040–1042|Harald helps suppress the Bulgarian revolt, is imprisoned and escapes.|Harald hilft, den bulgarischen Aufstand niederzuschlagen, gerät in Haft und entkommt.
+30.52 50.45 Kyiv~Kyjiw|c. 1043|He collects his treasure and marries Elisiv, the daughter of Yaroslav.|Er holt seinen Schatz ab und heiratet Jaroslaws Tochter Elisabeth.
+32.3 60.0 Staraya Ladoga~Alt-Ladoga|c. 1045|The way home leads through Rus’ to the Baltic.|Der Heimweg führt durch die Rus zur Ostsee.
+10.4 63.45 Norway~Norwegen|1046|Harald shares the Norwegian throne with his nephew Magnus and soon rules alone.|Harald teilt den norwegischen Thron mit seinem Neffen Magnus und herrscht bald allein.
+
+viking-ingvar|1036|c. 1036–1042|river|Ingvar the Far-Travelled|Towards Serkland|Nach Serkland|https://mail1.tsu.ge/data/file_db/scandinavian-studies/Vikings-in-the-East.pdf
+17.4 59.3 Lake Mälaren~Mälarsee|c. 1036|Ingvar’s fleet leaves Sweden. Its route is reconstructed from rune stones, a late saga and Georgian texts.|Ingvars Flotte verlässt Schweden. Die Route ist aus Runensteinen, einer späten Saga und georgischen Texten erschlossen.
+32.3 60.0 Staraya Ladoga?~Alt-Ladoga?||The usual gateway to the rivers of Rus’.|Hier beginnt der übliche Weg über die Flüsse der Rus.
+30.52 50.45 Kyiv?~Kyjiw?||The saga lets Ingvar stay with Yaroslav for several years.|Der Saga nach bleibt Ingvar mehrere Jahre bei Jaroslaw.
+41.62 42.18 Mouth of the Rioni~Mündung des Rioni||A Georgian chronicle reports the landing of Varangians. Many scholars link them with Ingvar.|Eine georgische Chronik meldet die Landung von Warägern. Viele Fachleute verbinden sie mit Ingvar.
+43.4 42.05 Sasireti?||About 700 Varangians fight for King Bagrat IV of Georgia in the 1040s.|In den 1040er Jahren kämpfen etwa 700 Waräger für König Bagrat IV. von Georgien.
+49.4 40.4 Serkland? · Caspian Sea~Serkland? · Kaspisches Meer|c. 1041|Rune stones say that men died with Ingvar in the lands of the Muslims. Where they fell is unknown.|Runensteine berichten, dass Männer mit Ingvar im Land der Muslime starben. Wo sie fielen, ist unbekannt.
+
+viking-hardrada|1066|1066|sea|Harald Hardrada · Tostig Godwinson|The last great invasion|Die letzte große Invasion|https://www.english-heritage.org.uk/learn/histories/1066-and-the-norman-conquest/northern-battles-1066/
+4.8 61.05 Norway~Norwegen|1066|Harald claims the English throne. The Chronicle gives his fleet 300 ships.|Harald beansprucht den englischen Thron. Die Chronik gibt seiner Flotte 300 Schiffe.
+-2.95 58.93 Orkney||The earls of Orkney join him, according to the sagas.|Den Sagas zufolge schließen sich ihm die Jarle von Orkney an.
+-0.39 54.285 Scarborough||The town resists and is plundered.|Die Stadt leistet Widerstand und wird geplündert.
+-1.06 53.83 Riccall|1066-09|With Tostig’s ships the fleet goes up the Humber and Ouse.|Mit Tostigs Schiffen fährt die Flotte Humber und Ouse hinauf.
+-1.07 53.93 Fulford|1066-09-20|Harald defeats the northern earls. York surrenders.|Harald besiegt die Earls des Nordens. York ergibt sich.
+-0.914 53.99 Stamford Bridge|1066-09-25|King Harold surprises the Norwegians. Harald and Tostig are killed. Few ships return.|König Harold überrascht die Norweger. Harald und Tostig fallen. Nur wenige Schiffe kehren zurück.
