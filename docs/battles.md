@@ -1,8 +1,8 @@
 # Napoleonic Battles
 
-[Open the nine battles](https://h3pdesign.github.io/MapHistory/#battles) or choose the **Battles** tab. The overview leads to Marengo (1800), Austerlitz (1805), Jena (1806), Eylau (1807), Wagram (1809), Salamanca (1812), Borodino (1812), Leipzig (1813) and Waterloo (1815). The list in the top bar switches between them. Each battle has its own link, such as [#austerlitz](https://h3pdesign.github.io/MapHistory/#austerlitz), and opens in 3D with [#austerlitz-3d](https://h3pdesign.github.io/MapHistory/#austerlitz-3d). **Map colours** sets the plans to their original colours, slightly darkened (the default), green, parchment, blue or grey in 2D, in 3D and on the overview. **Original map** still shows the untouched scan.
+[Open the ten battles](https://h3pdesign.github.io/MapHistory/#battles) or choose the **Battles** tab. The overview leads to Marengo (1800), Trafalgar (1805), Austerlitz (1805), Jena (1806), Eylau (1807), Wagram (1809), Salamanca (1812), Borodino (1812), Leipzig (1813) and Waterloo (1815). The list in the top bar switches between them. Each battle has its own link, such as [#austerlitz](https://h3pdesign.github.io/MapHistory/#austerlitz), and opens in 3D with [#austerlitz-3d](https://h3pdesign.github.io/MapHistory/#austerlitz-3d). **Map colours** sets the plans to their original colours, slightly darkened (the default), green, parchment, blue or grey in 2D, in 3D and on the overview. **Original map** still shows the untouched scan.
 
-The eight plans added to Waterloo come from A. K. Johnston, *Atlas to Alison’s History of Europe* (Edinburgh 1852), in the [David Rumsey Map Collection](https://www.davidrumsey.com/). The maps are in the public domain. The scans are © Cartography Associates, so check the collection’s terms before reusing the files in `public/battles`. Each plate was straightened on its printed border and fitted to WGS 84 with villages and bridges:
+The nine plans added to Waterloo come from A. K. Johnston, *Atlas to Alison’s History of Europe* (Edinburgh 1852), in the [David Rumsey Map Collection](https://www.davidrumsey.com/). The maps are in the public domain. The scans are © Cartography Associates, so check the collection’s terms before reusing the files in `public/battles`. Each plate was straightened on its printed border and, except for Trafalgar at sea, fitted to WGS 84 with villages and bridges:
 
 | Battle | Landmarks | Average error (RMS) |
 | --- | --- | --- |
@@ -18,6 +18,23 @@ The eight plans added to Waterloo come from A. K. Johnston, *Atlas to Alison’s
 The `.dem` files hold modern [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/) heights on the grid of the plan, as little-endian 16-bit decimetres from the top left. Formation paths are schematic. They follow the accounts linked under **Sources and interpretation** and the printed positions, and are not measured. A dash marks a strength or loss that the sources do not give. Times are approximate.
 
 To add a battle, create `src/battles/<id>.js` in the compact form of the existing files, list it in `src/battles/index.js` and `src/main.js`, and add `<id>.webp` (3,600 px wide), `<id>-thumb.webp` and `<id>.dem` to `public/battles`. `npm test` checks the data.
+
+## Trafalgar and other sea battles
+
+![Victory and Temeraire on either side of Redoutable in the 3D sea view](images/trafalgar.webp)
+
+[Open Trafalgar](https://h3pdesign.github.io/MapHistory/#trafalgar) or go straight to the [3D sea view](https://h3pdesign.github.io/MapHistory/#trafalgar-3d). The map plays 14 phases from daybreak on 21 October 1805 to the storm of the following days, with all 60 ships of the line and 13 smaller ships. A pale symbol has struck its flag. **Markers** switches between ship names, commanders, guns and losses.
+
+In 3D the camera follows the battle. **View** goes to the whole battle or to one of six ships, and dragging takes over the camera. Tap a ship for its report, double-click it to go there. The sound of wind, water and guns is made in the browser and is off until you press the button. With reduced motion turned on in the system settings, the sea stands still.
+
+What is documented and what is not:
+
+- The positions at noon come from the [plan of 1852](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~317653~90086503), plate 1. It is not to scale. One unit of the plan counts as 8 m, which puts neighbours in the line about a cable (185 m) apart. The British approach is shortened, because at daybreak the fleets lay about 11 miles apart.
+- Who fought whom, which masts fell and when flags came down follow [Clowes](https://archive.org/details/royalnavyhistory05clowuoft), [Desbrière](https://archive.org/details/la-campagne-maritime-de-1805) with the reports of the French captains, [Fraser](https://archive.org/details/india.history.resource.106392) and [Newbolt](https://archive.org/details/india.history.resource.106141). Their times differ by up to an hour. Courses between these meetings are reconstructed, and the scattering in the storm is only suggested.
+- British losses add up to the official 449 killed and 1,214 wounded, plus 27 wounded reported later on Victory. French losses per ship are rough and partly missing.
+- The ships are typical of their rate, not surveyed models. British sides, the red and white bands of Santísima Trinidad and the mixture of colours in the combined fleet were described by eyewitnesses. Which other French or Spanish ship had which colours is assumed.
+
+To add a sea battle, write `src/battles/<id>.js` with `seaBattle()` from `build.js` and give its entry in `index.js` `sea:true`. The table of ships holds one line per ship with kind, commander, guns, losses, fallen masts, the phase in which the flag came down and the paint, followed by its course as `phase x y heading`. `grapples` lists ships lying alongside one another and `guns` who fires at whom. `sea` holds the scale, the wind and the swell, light and weather by phase (`sky`) and the camera (`shots`, `views`). Plan and thumbnail are needed, a `.dem` is not. Ships before noon and in the last phase are laid out for Trafalgar by `seaBattle()`, so another battle needs its own courses there. `src/fleet.js` moves the ships for map and 3D alike, `src/shipModel.js` builds them, `src/seaView.js` draws the scene. The tests check that ships do not run through one another.
 
 ## Waterloo
 
