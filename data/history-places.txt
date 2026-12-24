@@ -19,7 +19,7 @@ Brindisi 17.94 40.64 Brindisi
 Cairo 31.26 30.05 Cairo~Kairo
 Cannae 16.13 41.31 Cannae
 Capua 14.25 41.09 Capua
-Carthage 10.32 36.85 Carthage~Karthago
+Carthage 10.3235 36.8526 Carthage~Karthago
 Chaeronea 22.85 38.49 Chaeronea~Chaironeia
 Circus 12.4855 41.8862 Circus Maximus
 Colosseum 12.4923 41.8903 Rome · Colosseum~Rom · Kolosseum
@@ -357,7 +357,7 @@ Medina2 39.61 24.47 Medina
 Baghdad 44.36 33.34 Baghdad~Bagdad
 Pisa 10.4 43.716 Pisa
 Assisi 12.61 43.07 Assisi
-Naples 14.25 40.85 Naples~Neapel
+Naples 14.2573 40.8511 Naples~Neapel
 Sogut 30.18 40.02 Söğüt
 Padua 11.88 45.412 Padua
 Florence2 11.256 43.77 Florence~Florenz
