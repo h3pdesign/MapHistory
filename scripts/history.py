@@ -20,11 +20,11 @@ INDEX,NOTES = 2048,64
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
 # k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire, y Khmer Empire and Thailand,
 # o Korea, j Japan, t shoguns, w Great Wall of China, ñ crash of 1929 and Great Depression,
-# ä history of the USA, ö Canada.
+# ä history of the USA, ö Canada, l Native peoples of North America.
 # ü Peloponnesian War.
 # é Knights Templar,
 # ø modern China.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüéø'
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélø'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -334,6 +334,11 @@ slump=re.compile(r"\b(?:economic|world|great) (?:crisis|depression)|\bthe depres
 for i,r in enumerate(events):
     if 'ñ' not in r[2] and r[3]!='b' and 1929<=r[0]<=1939 and slump.search(r[9]+' '+r[11]):
         events[i]=(*r[:2],r[2]+'ñ',*r[3:])
+# The Native peoples of North America: events between Mexico and Greenland that name them. Its file adds their own history.
+native=re.compile(r"\bNative (?:American|people|nation|all|village|land)|\bIndians?\b(?! (?:motorcycle|Ocean|Removal))|\bInuit|Iroquois|Haudenosaunee|Mohawk|Cherokee|Pueblo|Lakota|\bSioux(?! City)|Shawnee|Lenape|Powhatan|Tlingit|Cree\b|\bPontiac|Wampanoag|Dorset people|Thule people|Skræling|Pocahontas|Abenaki|First Nation|Mi’kmaq|Beothuk|Saqqaq people|Alaska sold|Native fighters|Norse woodcutters|Hernando de Soto|O’odham|coastal peoples")
+for i,r in enumerate(events):
+    if 'l' not in r[2] and '9' not in r[2] and -170<=r[5]<=-50 and (r[6]>=29.5 or r[6]>=25 and r[5]>-84) and native.search(r[9]+' '+r[11]):
+        events[i]=(*r[:2],r[2]+'l',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
