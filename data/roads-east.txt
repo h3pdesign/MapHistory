@@ -1,0 +1,35 @@
+# Roads of East Asia, listed by hand. scripts/roads_east.py writes them to public/roads/east.json.
+# The form is that of data/roads.txt, with two additions to "via":
+#   (Name) shapes the line but is not listed on the card, ~Name is reached by ferry.
+# The line joins the post stations, which lie 5 to 15 km apart, so the course counts as roughly known.
+# Places of the stations: Wikidata (CC0).
+
+= Tōkaidō | Tōkaidō
+period m 1601 1871
+fact The coast road of the shoguns from Edo to Kyoto, 492 km with 53 stations. Guards at Hakone and Arai checked every traveller, and most rivers had no bridge | Die Küstenstraße der Shōgune von Edo nach Kyōto, 492 km mit 53 Stationen. Wachen in Hakone und Arai prüften alle Reisenden, die meisten Flüsse hatten keine Brücke
+source https://www.nippon.com/en/japan-topics/c08604/ | Nippon.com
+via Edo 139.775,35.684; (Shinagawa) 139.742,35.62; (Kawasaki) 139.703,35.533; (Kanagawa) 139.633,35.475; (Hodogaya) 139.596,35.444; (Totsuka) 139.53,35.395; (Fujisawa) 139.483,35.348; (Hiratsuka) 139.338,35.327; (Ōiso) 139.315,35.309; Odawara 139.161,35.249; Hakone 139.025,35.189; (Mishima) 138.914,35.119; (Numazu) 138.857,35.096; (Hara) 138.798,35.125; (Yoshiwara) 138.688,35.163; (Kanbara) 138.606,35.12; (Yui) 138.549,35.091; (Okitsu) 138.519,35.05; (Ejiri) 138.487,35.023; Sunpu 138.388,34.975; (Mariko) 138.345,34.953; (Okabe) 138.282,34.919; (Fujieda) 138.253,34.87; (Shimada) 138.166,34.835; (Kanaya) 138.129,34.823; (Nissaka) 138.076,34.803; (Kakegawa) 138.016,34.773; (Fukuroi) 137.923,34.748; (Mitsuke) 137.857,34.727; Hamamatsu 137.728,34.706; (Maisaka) 137.609,34.685; ~Arai 137.561,34.695; (Shirasuka) 137.501,34.689; (Futagawa) 137.45,34.723; Yoshida 137.39,34.767; (Goyu) 137.316,34.813; (Akasaka) 137.308,34.857; (Fujikawa) 137.223,34.911; Okazaki 137.169,34.958; (Chiryū) 137.041,35.008; (Narumi) 136.95,35.08; Miya 136.914,35.129; ~Kuwana 136.696,35.068; (Yokkaichi) 136.625,34.971; (Ishiyakushi) 136.551,34.897; (Shōno) 136.526,34.892; (Kameyama) 136.454,34.855; (Seki) 136.4,34.852; (Sakashita) 136.354,34.889; (Tsuchiyama) 136.282,34.935; (Minakuchi) 136.182,34.966; (Ishibe) 136.055,35.01; Kusatsu 135.96,35.018; (Ōtsu) 135.861,35.006; Kyoto 135.772,35.009
+
+= Nakasendō | Nakasendō
+period m 1602 1871
+fact The mountain road from Edo to Kyoto, 526 km with 69 stations | Die Bergstraße von Edo nach Kyōto, 526 km mit 69 Stationen
+source https://www.nippon.com/en/japan-topics/c08604/ | Nippon.com
+via Edo 139.775,35.684; (Itabashi) 139.709,35.755; (Warabi) 139.679,35.825; (Urawa) 139.653,35.861; (Ōmiya) 139.626,35.909; (Ageo) 139.59,35.973; (Okegawa) 139.565,36.002; (Kōnosu) 139.514,36.059; Kumagaya 139.383,36.145; (Fukaya) 139.286,36.199; (Honjō) 139.191,36.24; (Shinmachi) 139.109,36.277; (Kuragano) 139.048,36.297; Takasaki 139.008,36.322; (Itahana) 138.931,36.337; (Annaka) 138.889,36.324; (Matsuida) 138.796,36.315; (Sakamoto) 138.718,36.35; Karuizawa 138.636,36.359; (Kutsukake) 138.592,36.349; (Oiwake) 138.541,36.338; (Otai) 138.497,36.306; (Iwamurada) 138.478,36.273; (Shionada) 138.422,36.271; (Yawata) 138.395,36.273; (Mochizuki) 138.362,36.266; (Motai) 138.338,36.273; (Ashida) 138.315,36.273; (Nagakubo) 138.268,36.254; (Wada) 138.212,36.208; Shimosuwa 138.09,36.076; (Shiojiri) 137.975,36.104; (Seba) 137.916,36.087; (Motoyama) 137.901,36.061; (Niekawa) 137.859,36.01; (Narai) 137.811,35.965; (Yabuhara) 137.785,35.938; (Miyanokoshi) 137.76,35.887; Kiso-Fukushima 137.699,35.85; (Agematsu) 137.696,35.785; (Suhara) 137.692,35.696; (Nojiri) 137.638,35.674; (Midono) 137.612,35.609; Tsumago 137.595,35.575; (Magome) 137.558,35.525; (Ochiai) 137.531,35.512; (Nakatsugawa) 137.503,35.496; (Ōi) 137.415,35.456; (Ōkute) 137.295,35.434; (Hosokute) 137.234,35.431; (Mitake) 137.13,35.43; (Fushimi) 137.087,35.439; (Ōta) 137.013,35.438; (Unuma) 136.937,35.405; Kanō 136.759,35.405; (Gōdo) 136.7,35.408; (Mieji) 136.656,35.41; (Akasaka) 136.583,35.39; (Tarui) 136.526,35.372; Sekigahara 136.469,35.362; (Imasu) 136.435,35.349; (Kashiwabara) 136.4,35.343; (Samegai) 136.351,35.329; (Banba) 136.314,35.315; (Toriimoto) 136.284,35.284; (Takamiya) 136.255,35.234; (Echigawa) 136.208,35.172; (Musa) 136.135,35.117; (Moriyama) 135.993,35.056; Kusatsu 135.96,35.018; (Ōtsu) 135.861,35.006; Kyoto 135.772,35.009
+
+= Kōshū Kaidō | Kōshū Kaidō
+period m 1602 1871
+fact From Edo by Kōfu to the Nakasendō at Shimosuwa, 209 km | Von Edo über Kōfu zum Nakasendō bei Shimosuwa, 209 km
+source https://www.nippon.com/en/japan-topics/c08604/ | Nippon.com
+via Edo 139.775,35.684; (Naitō-Shinjuku) 139.709,35.689; (Takaido) 139.61,35.672; Fuchū 139.475,35.67; (Hino) 139.4,35.678; Hachiōji 139.331,35.66; (Komagino) 139.266,35.641; (Obara) 139.2,35.622; (Notajiri) 139.065,35.634; (Inume) 139.034,35.627; (Saruhashi) 138.98,35.615; (Ōtsuki) 138.943,35.611; (Sasago Pass) 138.8,35.619; (Katsunuma) 138.732,35.66; (Kurihara) 138.697,35.665; Kōfu 138.572,35.661; (Nirasaki) 138.446,35.709; (Daigahara) 138.344,35.808; (Tsutaki) 138.27,35.87; Kamisuwa 138.119,36.044; Shimosuwa 138.09,36.076
+
+= Nikkō Kaidō | Nikkō Kaidō
+period m 1617 1871
+fact From Edo to the shrine of Ieyasu, 147 km with 21 stations | Von Edo zum Schrein Ieyasus, 147 km mit 21 Stationen
+source https://www.nippon.com/en/japan-topics/c08604/ | Nippon.com
+via Edo 139.775,35.684; (Senju) 139.802,35.751; (Sōka) 139.806,35.835; (Koshigaya) 139.783,35.897; (Kasukabe) 139.753,35.983; (Sugito) 139.733,36.027; (Satte) 139.726,36.078; (Kurihashi) 139.702,36.142; Koga 139.706,36.197; (Nogi) 139.741,36.233; (Mamada) 139.768,36.268; Oyama 139.8,36.315; (Koganei) 139.842,36.387; (Ishibashi) 139.864,36.437; (Suzumenomiya) 139.873,36.494; Utsunomiya 139.877,36.562; (Tokujirō) 139.844,36.651; (Ōsawa) 139.764,36.69; (Imaichi) 139.684,36.72; (Hatsuishi) 139.608,36.751; Nikkō 139.6,36.755
+
+= Ōshū Kaidō | Ōshū Kaidō
+period m 1602 1871
+fact The road to the north. It left the Nikkō Kaidō at Utsunomiya and ended at Shirakawa, where the roads of the northern lords began | Die Straße in den Norden. Sie zweigte in Utsunomiya vom Nikkō Kaidō ab und endete in Shirakawa, wo die Straßen der nördlichen Fürsten begannen
+source https://www.nippon.com/en/japan-topics/c08604/ | Nippon.com
+via Utsunomiya 139.877,36.562; (Shirasawa) 139.944,36.633; (Ujiie) 139.968,36.68; (Kitsuregawa) 140.026,36.719; (Sakuyama) 140.01,36.808; Ōtawara 140.015,36.866; (Nabekake) 140.07,36.93; (Ashino) 140.16,37.01; Shirakawa 140.213,37.126
