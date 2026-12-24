@@ -21,7 +21,7 @@ export const cities=[
   {id:'ur',region:'mesopotamia',name:['Ur','Ur'],view:[46.1052,30.9612,7500],box:[46.08,30.94,46.125,30.98],span:[-3800,-400],usual:-1850,also:[['Precinct of Ur','Heiliger Bezirk von Ur',46.1042,30.9622,18000]]},
   {id:'uruk',region:'mesopotamia',name:['Uruk','Uruk'],view:[45.6395,31.324,3300],box:[45.61,31.3,45.67,31.35],span:[-4000,630],usual:-3050,also:[['Eanna and the White Temple','Eanna und Weißer Tempel',45.6378,31.3238,14000]]},
   {id:'eridu',region:'mesopotamia',name:['Eridu','Eridu'],note:['positions of most buildings uncertain','Lage der meisten Bauten unsicher'],view:[45.9962,30.818,9000],box:[45.98,30.805,46.015,30.835],span:[-5400,-1740],usual:-2050},
-  {id:'nippur',region:'mesopotamia',name:['Nippur','Nippur'],note:['positions of most buildings uncertain','Lage der meisten Bauten unsicher'],view:[45.23,32.1255,5500],box:[45.21,32.11,45.25,32.14],span:[-5000,800],usual:-1800},
+  {id:'nippur',region:'mesopotamia',name:['Nippur','Nippur'],view:[45.23,32.1255,4300],box:[45.21,32.11,45.25,32.14],span:[-5000,800],usual:-1250},
   {id:'girsu',region:'mesopotamia',name:['Girsu','Girsu'],note:['positions of most buildings uncertain','Lage der meisten Bauten unsicher'],view:[46.1785,31.5605,6000],box:[46.155,31.54,46.2,31.585],span:[-4500,-120],usual:-2090},
   {id:'lagash',region:'mesopotamia',name:['Lagash','Lagasch'],note:['positions of most buildings uncertain','Lage der meisten Bauten unsicher'],view:[46.408,31.415,2800],box:[46.38,31.39,46.435,31.445],span:[-3000,-1700],usual:-2400},
   {id:'mari',region:'mesopotamia',name:['Mari','Mari'],view:[40.8915,34.551,4500],box:[40.87,34.53,40.915,34.57],span:[-2900,-100],usual:-1775,also:[['Palace of Mari','Palast von Mari',40.8888,34.5508,14000]]},
