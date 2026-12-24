@@ -1,0 +1,84 @@
+# Danish campaigns from 1168 to 1864. Format in scripts/campaigns.py.
+# The Danish phase of the Thirty Years' War, the Great Northern War and the World Wars have maps of their own.
+# Dates follow the calendar in use in Denmark at the time, the Julian one until 1700.
+# Routes join documented stops. Their course in between, above all at sea, is approximate.
+title | Wars | Kriege
+side D | #b3262d | Denmark | Dänemark
+side S | #1d4f9e | Sweden | Schweden
+side G | #3f4a55 | Prussia, Austria and German allies | Preußen, Österreich und deutsche Verbündete
+side L | #96610a | Lübeck and Count Christopher | Lübeck und Graf Christoph
+side N | #1f7a6d | Dutch, Brandenburgers and other allies of Denmark | Niederländer, Brandenburger und andere Verbündete Dänemarks
+side B | #7b3f8c | Britain | Großbritannien
+
+= baltic | 1168-1219 | 17.5,57,16 | Crusades in the Baltic 1168–1219 | Kreuzzüge an der Ostsee 1168–1219
+D s 1168 | Valdemar I and Absalon | Waldemar I. und Absalon | May–June 1168 | Mai–Juni 1168 | Vordingborg 11.90,54.99; off Møn 12.65,54.90; Hiddensee 13.05,54.62; Arkona 13.433,54.677
+D a 1168 | Valdemar I and Absalon | Waldemar I. und Absalon | June 1168 | Juni 1168 | Arkona 13.433,54.677; Bergen 13.433,54.418; Garz 13.348,54.317
+D s 1219 | Valdemar II | Waldemar II. | June 1219 | Juni 1219 | Zealand 12.75,55.25; south of Bornholm 15.0,54.85; east of Gotland 19.6,57.6; off Dagö 22.0,59.2; Reval 24.74,59.45
+
+= dithmarschen1500 | 1500 | 9.35,54.2,150 | Dithmarschen 1500 | Dithmarschen 1500
+D a | King Hans and the Black Guard | König Johann und die Schwarze Garde | 11–17 February 1500 | 11.–17. Februar 1500 | Rendsburg 9.664,54.304; Albersdorf 9.287,54.148; Windbergen 9.107,54.048; Meldorf 9.07,54.092; Hemmingstedt 9.075,54.145
+
+= countsfeud | 1534-1536 | 10.9,55.8,75 | Count's Feud 1534–36 | Grafenfehde 1534–36
+L s 1534 | Count Christopher | Graf Christoph | June 1534 | Juni 1534 | Lübeck 10.87,53.96; Fehmarn Belt 11.35,54.5; off Gedser 12.0,54.5; off Møn 12.7,54.95; Skovshoved 12.61,55.76
+L a 1534 | Count Christopher | Graf Christoph | June–July 1534 | Juni–Juli 1534 | Skovshoved 12.61,55.76; Roskilde 12.08,55.642; Køge 12.182,55.457; Copenhagen 12.57,55.677
+D a 1534 | Johann Rantzau | Johann Rantzau | November–December 1534 | November–Dezember 1534 | Kolding 9.474,55.492; Vejle 9.535,55.709; Randers 10.037,56.461; Aalborg 9.92,57.048
+D a 1535 | Johann Rantzau | Johann Rantzau | March–June 1535 | März–Juni 1535 | Kolding 9.474,55.492; Assens 9.9,55.27; Øksnebjerg 10.002,55.269; Odense 10.388,55.396; Nyborg 10.79,55.312
+D a 1535-1536 | Christian III | Christian III. | July 1535–July 1536 | Juli 1535–Juli 1536 | Korsør 11.14,55.33; Ringsted 11.79,55.443; Roskilde 12.08,55.642; Copenhagen 12.57,55.677
+
+= sevenyears1563 | 1563-1570 | 13.8,57.4,55 | Northern Seven Years' War 1563–70 | Dreikronenkrieg 1563–70
+D a 1563 | Frederik II | Friedrich II. | August–September 1563 | August–September 1563 | Helsingborg 12.694,56.046; Halmstad 12.858,56.674; Varberg 12.242,57.106; Älvsborg 11.9,57.685
+D a 1567 | Daniel Rantzau | Daniel Rantzau | October–December 1567 | Oktober–Dezember 1567 | Halmstad 12.858,56.674; Jönköping 14.162,57.782; Vadstena 14.89,58.448; Skänninge 15.086,58.394; Norrköping 16.18,58.59
+D r 1568 | Daniel Rantzau | Daniel Rantzau | January–February 1568 | Januar–Februar 1568 | Skänninge 15.086,58.394; Lake Sommen 15.2,58.0; Eksjö 14.97,57.667; Halmstad 12.858,56.674
+
+= kalmar1611 | 1611-1613 | 14.2,56.9,55 | Kalmar War 1611–13 | Kalmarkrieg 1611–13
+D a 1611 | Christian IV | Christian IV. | April–August 1611 | April–August 1611 | Kristianopel 16.043,56.256; Brömsebro 15.999,56.3; Kalmar 16.356,56.66
+D a 1612 | Christian IV | Christian IV. | May 1612 | Mai 1612 | Varberg 12.242,57.106; Kungsbacka 12.075,57.488; Älvsborg 11.9,57.685
+
+= torstensson | 1643-1645 | 11.6,55.5,60 | Torstensson War 1643–45 | Torstenssonkrieg 1643–45
+S a 1643-1644 | Lennart Torstensson | Lennart Torstensson | December 1643–January 1644 | Dezember 1643–Januar 1644 | Trittau 10.4,53.615; Oldesloe 10.375,53.81; Kiel 10.135,54.323; Rendsburg 9.664,54.304; Flensburg 9.436,54.785; Haderslev 9.488,55.254; Kolding 9.474,55.492; Snoghøj 9.72,55.523
+S a 1644 | Gustav Horn | Gustaf Horn | February–April 1644 | Februar–April 1644 | Markaryd 13.59,56.46; Helsingborg 12.694,56.046; Landskrona 12.83,55.87; Lund 13.193,55.704; Malmö 13.0,55.605
+D s 1644 | Christian IV | Christian IV. | June–July 1644 | Juni–Juli 1644 | Copenhagen 12.62,55.7; off Møn 12.7,54.95; off Gedser 12.0,54.5; Kolberger Heide 10.42,54.47
+
+= ice1658 | 1657-1658 | 10.8,55.4,75 | March across the Belts 1657–58 | Zug über die Belte 1657–58
+S a 1657 | Charles X Gustav | Karl X. Gustav | July–October 1657 | Juli–Oktober 1657 | Trittau 10.4,53.615; Itzehoe 9.516,53.925; Rendsburg 9.664,54.304; Flensburg 9.436,54.785; Haderslev 9.488,55.254; Kolding 9.474,55.492; Frederiksodde 9.752,55.566
+S a 1658 | Charles X Gustav | Karl X. Gustav | 30 January–11 February 1658 | 30. Januar–11. Februar 1658 | Hejls 9.6,55.375; Brandsø 9.71,55.355; Tybrind 9.834,55.384; Odense 10.388,55.396; Svendborg 10.61,55.06; Rudkøbing 10.71,54.937; Nakskov 11.136,54.83; Sakskøbing 11.626,54.8; Nykøbing 11.873,54.769; Vordingborg 11.91,55.007
+S a 1658 | Charles X Gustav | Karl X. Gustav | February 1658 | Februar 1658 | Vordingborg 11.91,55.007; Præstø 12.05,55.123; Køge 12.182,55.457; Høje Taastrup 12.27,55.645
+
+= copenhagen1658 | 1658-1660 | 11.2,55.5,70 | Siege of Copenhagen 1658–60 | Belagerung Kopenhagens 1658–60
+S s 1658 | Charles X Gustav | Karl X. Gustav | August 1658 | August 1658 | Kiel 10.18,54.38; off Langeland 10.95,54.75; Korsør 11.13,55.33
+S a 1658 | Charles X Gustav | Karl X. Gustav | August 1658 | August 1658 | Korsør 11.14,55.33; Ringsted 11.79,55.443; Copenhagen 12.545,55.672
+S a 1658 | Carl Gustaf Wrangel | Carl Gustaf Wrangel | August–September 1658 | August–September 1658 | Copenhagen 12.545,55.672; Hørsholm 12.5,55.88; Kronborg 12.61,56.036
+N s 1658 | Dutch fleet | Niederländische Flotte | October 1658 | Oktober 1658 | Vlie 5.0,53.35; off Jutland 7.5,56.2; off Skagen 10.7,57.85; Kattegat 11.6,56.8; the Sound 12.66,56.03; Copenhagen 12.62,55.7
+N a 1658 | Brandenburgers, Imperial troops and Poles | Brandenburger, Kaiserliche und Polen | September–December 1658 | September–Dezember 1658 | Trittau 10.4,53.615; Rendsburg 9.664,54.304; Flensburg 9.436,54.785; Kolding 9.474,55.492
+N a 1659 | Allies from Jutland | Verbündete aus Jütland | November 1659 | November 1659 | Fredericia 9.752,55.566; Middelfart 9.73,55.506; Odense 10.388,55.396; Nyborg 10.79,55.312
+D a 1659 | Hans Schack | Hans Schack | November 1659 | November 1659 | Kerteminde 10.658,55.45; Odense 10.388,55.396; Nyborg 10.79,55.312
+
+= scanian | 1675-1679 | 13.6,55.9,75 | Scanian War 1675–79 | Schonischer Krieg 1675–79
+D s 1676 | Christian V | Christian V. | June 1676 | Juni 1676 | Copenhagen 12.62,55.7; the Sound 12.66,55.85; Råå 12.742,55.995
+D a 1676 | Christian V | Christian V. | July–August 1676 | Juli–August 1676 | Råå 12.742,55.995; Helsingborg 12.694,56.046; Landskrona 12.83,55.87; Kristianstad 14.157,56.029
+S a 1676 | Charles XI | Karl XI. | October–December 1676 | Oktober–Dezember 1676 | Markaryd 13.59,56.46; Ängelholm 12.86,56.243; Lund 13.193,55.704
+D s 1676 | Niels Juel | Niels Juel | April–June 1676 | April–Juni 1676 | Copenhagen 12.62,55.7; off Falsterbo 12.7,55.3; south of Bornholm 15.0,54.85; Visby 18.27,57.64; off Öland 16.75,56.2
+D s 1677 | Niels Juel | Niels Juel | June–July 1677 | Juni–Juli 1677 | off Gedser 12.0,54.5; off Møn 12.7,54.95; Køge Bay 12.45,55.4
+D a 1677 | Christian V | Christian V. | June–July 1677 | Juni–Juli 1677 | Landskrona 12.83,55.87; Malmö 13.0,55.605; Landskrona 12.83,55.87
+
+= copenhagen1807 | 1801-1807 | 12.35,55.75,130 | Copenhagen 1801 and 1807 | Kopenhagen 1801 und 1807
+B s 1801 | Parker and Nelson | Parker und Nelson | March–April 1801 | März–April 1801 | off Skagen 10.8,57.9; Kattegat 11.7,56.8; the Sound 12.65,56.04; off Hven 12.65,55.92; Copenhagen 12.63,55.69
+B s 1807 | Gambier and Cathcart | Gambier und Cathcart | August 1807 | August 1807 | off Skagen 10.8,57.9; Kattegat 11.7,56.8; the Sound 12.65,56.04; Vedbæk 12.58,55.851
+B a 1807 | Cathcart | Cathcart | August–September 1807 | August–September 1807 | Vedbæk 12.569,55.851; Lyngby 12.505,55.771; Copenhagen 12.545,55.688
+B a 1807 | Arthur Wellesley | Arthur Wellesley | 26–29 August 1807 | 26.–29. August 1807 | Copenhagen 12.545,55.688; Roskilde 12.08,55.642; Køge 12.182,55.457
+
+= war1848 | 1848-1851 | 9.75,55.3,75 | First Schleswig War 1848–51 | Erster Schleswigscher Krieg 1848–51
+D a 1848 | Danish army | Dänisches Heer | April 1848 | April 1848 | Haderslev 9.488,55.254; Aabenraa 9.418,55.044; Bov 9.367,54.842; Flensburg 9.436,54.785; Schleswig 9.555,54.515
+G a 1848 | Prussians under Wrangel | Preußen unter Wrangel | April–May 1848 | April–Mai 1848 | Rendsburg 9.664,54.304; Schleswig 9.555,54.515; Flensburg 9.436,54.785; Haderslev 9.488,55.254; Kolding 9.474,55.492; Fredericia 9.752,55.566
+G a 1849 | Schleswig-Holsteiners under Bonin | Schleswig-Holsteiner unter Bonin | April–July 1849 | April–Juli 1849 | Haderslev 9.488,55.254; Kolding 9.474,55.492; Gudsø 9.6,55.535; Fredericia 9.752,55.566
+D r 1849 | Olaf Rye | Olaf Rye | May–June 1849 | Mai–Juni 1849 | Vejle 9.535,55.709; Horsens 9.85,55.861; Skanderborg 9.93,56.034; Aarhus 10.204,56.157; Kalø 10.467,56.275; Helgenæs 10.53,56.12
+D a 1850 | Danish army under Krogh | Dänisches Heer unter Krogh | July 1850 | Juli 1850 | Flensburg 9.436,54.785; Oeversee 9.433,54.703; Isted 9.511,54.586; Schleswig 9.555,54.515
+G a 1850 | Willisen | Willisen | July 1850 | Juli 1850 | Rendsburg 9.664,54.304; Schleswig 9.555,54.515; Isted 9.511,54.586
+
+= war1864 | 1864 | 9.8,55.4,70 | War of 1864 | Krieg von 1864
+G a | Austrians under Gablenz | Österreicher unter Gablenz | February–July 1864 | Februar–Juli 1864 | Rendsburg 9.664,54.304; Selk 9.555,54.462; Schleswig 9.555,54.515; Oeversee 9.433,54.703; Flensburg 9.436,54.785; Haderslev 9.488,55.254; Kolding 9.474,55.492; Vejle 9.535,55.709; Horsens 9.85,55.861; Viborg 9.402,56.453; Skive 9.03,56.567
+G a | Prussians | Preußen | February–April 1864 | Februar–April 1864 | Kiel 10.135,54.323; Missunde 9.715,54.525; Arnis 9.93,54.63; Flensburg 9.436,54.785; Dybbøl 9.752,54.907
+G a | Herwarth von Bittenfeld | Herwarth von Bittenfeld | 29 June 1864 | 29. Juni 1864 | Sandbjerg 9.76,54.945; Als 9.81,54.95; Ulkebøl 9.83,54.92
+D r | Danish army | Dänisches Heer | 5–7 February 1864 | 5.–7. Februar 1864 | Danevirke 9.50,54.486; Sankelmark 9.42,54.72; Flensburg 9.436,54.785; Dybbøl 9.752,54.907; Sønderborg 9.79,54.91
+D r | Hegermann-Lindencrone | Hegermann-Lindencrone | February–April 1864 | Februar–April 1864 | Kolding 9.474,55.492; Vejle 9.535,55.709; Skanderborg 9.93,56.034; Viborg 9.402,56.453; Mors 8.8,56.8
+G a | Falckenstein | Falckenstein | July 1864 | Juli 1864 | Aalborg 9.92,57.048; Frederikshavn 10.537,57.441; Skagen 10.585,57.722

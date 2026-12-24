@@ -1,0 +1,276 @@
+import {begin,free,read,shape,strength,vector,vectors,write} from './vectorMap.js'
+import {campaignMap,overlaps} from './campaignMap.js'
+import {language} from './i18n.js'
+
+// One country through all its history: its territory in the last visible year, towns since their
+// founding, sites, old roads and walls, and thousands of monuments in close views.
+//   kingdomMap(draw,'denmark')
+// reads map.json, detail.json (close views) and monuments.json (closer still) from public/denmark and the
+// campaigns of the same name. scripts/denmark.py builds the files and describes them.
+const ink={border:'#5d4034',edge:'#a02a1f',text:'#33211a',state:'#6b2f20',halo:'#fbf5e4',road:'#8a5a2e',ferry:'#3b6b85',water:'#5b93ad',wall:'#5a2d1c',site:'#7a3f8c'}
+const marks=['#7a5a33','#3f3a36','#6d6152','#a02a1f','#8f2a1e','#4a5a2c','#4a4a55','#2f5f7a','#2f5f7a','#7a3f8c']
+// Screen pixels per degree from which each class of town, site and road appears.
+const towns=[22,55,110],sites=[45,150],roads=[0,24,60,130,240]
+const serif='Georgia,"Times New Roman",serif'
+
+// The territory at the end of the visible years, and what was given up within them.
+export function territory(rows,[from,to]){
+  const owner=new Map(),lost=new Map(),current=rows.filter(r=>r[0]<=to&&to<=r[1])
+  for(const row of current)for(const unit of row[3])owner.set(unit,row)
+  if(to-from<=160)for(const row of rows)if(row[1]>=from&&row[1]<to)for(const unit of row[3])if(!owner.has(unit))lost.set(unit,row)
+  return {year:to,owner,lost,current}
+}
+// Whether the line between two parts of the realm is a border: 0 none, 1 within the realm, 2 its outer border.
+export function division(owner,a,b){
+  const x=owner.get(a),y=owner.get(b)
+  if(!x&&!y||x===y)return 0
+  if(!x||!y)return 2
+  return x[2]===y[2]&&(x[2]==='k'||!x[4]||!y[4])?0:1
+}
+
+export function kingdomMap(draw,folder){
+  const at=[0,0,0],spot=new Float32Array(3),campaigns=campaignMap(draw,folder,1)
+  let map,detail,monuments,loading,chosen,state,note
+  const wanted=new Set()
+  function outline(data,unit){
+    return {
+      areas:data.areas.map(rings=>rings.map(r=>shape(r,unit))),
+      borders:data.borders.map(([a,b,...line])=>({a,b,...shape(line,unit)})),
+      roads:data.roads.map(([kind,rank,first,last,...line])=>({way:kind,rank,years:[first,last],...shape(line,unit)})),
+      lakes:data.lakes.map(l=>shape(l,unit)),rivers:(data.rivers||[]).map(l=>shape(l,unit))
+    }
+  }
+  const point=(lon,lat,rest)=>({points:[lon,lat],...rest})
+  function load(){
+    return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
+      map={
+        ...outline(data,1000),rows:data.rows,statuses:data.statuses,periods:data.periods,
+        towns:data.towns.map(([rank,first,last,lon,lat,en,de])=>point(lon,lat,{rank,years:[first,last],names:[en,de||en]})),
+        sites:[
+          ...data.sites.map(([kind,rank,first,last,lon,lat,en,de])=>point(lon,lat,{kind,rank,years:[first,last],names:[en,de||en]})),
+          ...data.posts.map(([first,last,lon,lat,en,de])=>point(lon,lat,{kind:'c',rank:0,years:[first,last],names:[en,de]}))
+        ],
+        rings:data.rings.map(([lon,lat,name,wide])=>point(lon,lat,{kind:'r',rank:0,years:[975,9999],names:[name,name],wide})),
+        walls:data.walls.map(([first,...line])=>({first,...shape(line,10000)}))
+      }
+      map.reach=map.areas.map(rings=>Math.max(0,...rings.map(r=>r.reach)))
+    }).catch(error=>{loading=null;throw error})
+  }
+  // Fine lines follow once the overview would look angular, monuments in close views.
+  function refine(file,use){
+    if(wanted.has(file))return
+    wanted.add(file)
+    read(folder+'/'+file).then(data=>{use(data);draw()}).catch(()=>wanted.delete(file))
+  }
+  function pick(years=[-1e5,1e4]){
+    if(years.join()!==chosen){chosen=years.join();state=territory(map.rows,years);explain()}
+    return state
+  }
+  // Finds and markets of early times leave the map of later centuries.
+  const early=p=>'fgr'.includes(p.kind)
+  const visible=(p,years)=>!years||overlaps(p.years,years)&&!(early(p)&&years[0]>1100)
+  function base(ctx,view){
+    if(!map)return
+    const {size,seen,line,ring}=begin(ctx,view),{alpha,years}=view,solid=strength(alpha),{owner,lost}=pick(years),near=Math.max(0,Math.log2(size/8))
+    if(size>70)refine('detail',data=>{detail=outline(data,10000)})
+    if(size>450)refine('monuments',data=>{
+      monuments={kinds:data.kinds,cells:data.cells.map(c=>shape(c,10000,1)),names:data.names.map(([kind,lon,lat,name])=>point(lon,lat,{kind,name}))}
+    })
+    const fine=size>70&&detail||map
+    ctx.save()
+    ctx.lineJoin=ctx.lineCap='round'
+    const trace=units=>{
+      let some=false
+      ctx.beginPath()
+      for(const unit of units)for(const r of fine.areas[unit])if(seen(r)){ring(r);some=true}
+      return some
+    }
+    for(const [key,[colour]] of Object.entries(map.statuses)){
+      if(!trace([...owner].filter(([,row])=>row[2]===key).map(([unit])=>unit)))continue
+      // Close views keep the relief clear.
+      const calm=size>400?.7:1
+      ctx.globalAlpha=alpha*.3*calm;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
+      ctx.globalAlpha=alpha*.6*calm;ctx.fillStyle=colour;ctx.fill('evenodd')
+    }
+    if(lost.size&&trace(lost.keys())){
+      ctx.globalAlpha=alpha*.3;ctx.fillStyle=ink.edge;ctx.fill('evenodd')
+      ctx.globalAlpha=solid*.8;ctx.strokeStyle=ink.edge;ctx.lineWidth=1.1;ctx.setLineDash([4,4]);ctx.stroke();ctx.setLineDash([])
+    }
+    function stroke(items,colour,width,opacity,dash=[]){
+      ctx.beginPath()
+      for(const l of items)if(seen(l))line(l,!dash.length)
+      ctx.globalAlpha=solid*opacity;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])
+    }
+    if(size>70){
+      ctx.beginPath()
+      for(const l of fine.lakes)if(seen(l))ring(l)
+      ctx.globalAlpha=solid*.75;ctx.fillStyle='#a9cbd6';ctx.fill()
+      if(size>130)stroke(fine.rivers,ink.water,Math.min(2.6,.5+near*.22),.8)
+    }
+    // The old roads were in use from the Middle Ages until the paved highways of the 19th century.
+    if(!years||years[1]>=1000&&years[0]<=1850){
+      const shown=fine.roads.filter(r=>size>roads[r.rank]&&(!years||overlaps(r.years,years))),main=r=>r.rank===1
+      const land=shown.filter(r=>!r.way),width=Math.min(3.4,.5+near*.38)
+      stroke(land.filter(main),ink.halo,width+1.6,.6)
+      stroke(land.filter(r=>!main(r)),ink.road,width*.55,.7)
+      stroke(land.filter(main),ink.road,width,.85)
+      stroke(shown.filter(r=>r.way),ink.ferry,width*.8,.85,[1,5])
+    }
+    const thick=Math.min(2.4,.9+near*.25),kind=[[],[],[]]
+    for(const b of fine.borders)kind[division(owner,b.a,b.b)].push(b)
+    stroke(kind[1],ink.border,thick*.8,.75,[6,3])
+    stroke(kind[2],ink.edge,thick+4,.2)
+    stroke(kind[2],ink.edge,thick,.9)
+    if(size>130){
+      const walls=map.walls.filter(w=>!years||w.first<=years[1])
+      stroke(walls,ink.halo,near*.9+2,.8)
+      stroke(walls,ink.wall,near*.9,.9)
+    }
+    ctx.restore()
+    campaigns.base(ctx,view)
+  }
+  // Monuments as small marks, more kinds the closer the view.
+  function scatter(ctx,view,taken){
+    if(!monuments||view.size<450)return
+    const {size,seen,place,w,h,globe,years,german}=view,near=Math.min(5,1.3+Math.log2(size/450)*.55),solid=ctx.globalAlpha
+    ctx.globalAlpha=solid*.8
+    for(const cell of monuments.cells){
+      // Barrows are by far the most and wait for the closest views.
+      if(cell.kind===0&&size<900||years&&monuments.kinds[cell.kind][2]>years[1]||!seen(cell))continue
+      const v=vectors(cell,globe),turn=place.turn?.(cell)
+      ctx.beginPath()
+      for(let i=0;i<v.length;i+=3){
+        place(v,i,at,turn)
+        const [x,y,z]=at
+        if(z<.05||x<0||y<0||x>w||y>h)continue
+        const r=cell.kind?near:near*.75
+        if(cell.kind===0){ctx.moveTo(x-r,y+r*.6);ctx.lineTo(x,y-r*.7);ctx.lineTo(x+r,y+r*.6)}
+        else ctx.rect(x-r,y-r,2*r,2*r)
+      }
+      ctx.fillStyle=marks[cell.kind]
+      ctx.fill()
+    }
+    ctx.globalAlpha=solid
+    if(size<2200)return
+    ctx.font=`500 11px ${serif}`;ctx.textAlign='left'
+    let count=0
+    for(const m of monuments.names){
+      if(count>=60)break
+      if(years&&monuments.kinds[m.kind][2]>years[1])continue
+      place(vectors(m,globe),0,at)
+      const [x,y,z]=at
+      if(z<.05||x<4||y<8||x>w-4||y>h-8)continue
+      const wide=m.wide??=ctx.measureText(m.name).width,box=[x+near+2,y-7,x+near+7+wide,y+7]
+      if(box[2]>w-2||!free(taken,box))continue
+      taken.push(box);count++
+      write(ctx,m.name,x+near+4,y,marks[m.kind],ink.halo)
+    }
+  }
+  function places(ctx,view,boxes=[]){
+    if(!map)return
+    const {size,place,seen}=begin(ctx,view),{globe,w,h,years}=view,taken=boxes,german=Number(language==='de'),{current}=pick(years)
+    campaigns.places(ctx,view,taken)
+    ctx.save()
+    ctx.globalAlpha=strength(view.alpha)
+    ctx.textBaseline='middle';ctx.lineJoin='round'
+    if(size<420){
+      const letters=Math.min(19,9+Math.max(0,Math.log2(size/8))*2)
+      ctx.textAlign='center';ctx.font=`600 ${letters}px ${serif}`
+      if('letterSpacing' in ctx)ctx.letterSpacing=letters*.12+'px'
+      for(const [,,,units,en,de,lon,lat] of current){
+        if(!en)continue
+        vector(lon,lat,globe,spot,0);place(spot,0,at)
+        const [x,y,z]=at,reach=Math.max(...units.map(u=>map.reach[u])),name=[en,de][german].toUpperCase(),wide=ctx.measureText(name).width
+        if(z<.1||x<0||x>w||y<0||y>h||wide>Math.max(reach*size*1.7,size>45&&reach>.25?wide:0))continue
+        for(const shift of [0,-1.4,1.4]){
+          const mid=y+shift*letters,box=[x-wide/2,mid-letters*.6,x+wide/2,mid+letters*.6]
+          if(!free(taken,box))continue
+          taken.push(box)
+          write(ctx,name,x,mid,ink.state,ink.halo,2.6)
+          break
+        }
+      }
+      if('letterSpacing' in ctx)ctx.letterSpacing='0px'
+    }
+    let count=0
+    ctx.textAlign='left'
+    function label(p,x,y,r,type,colour){
+      const name=p.names[german],wide=ctx.measureText(name).width
+      for(const [left,mid] of [[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-type*.8],[x-wide/2,y+r+type*.8]]){
+        const box=[left-2,mid-type/2-2,left+wide+2,mid+type/2+2]
+        if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(taken,box))continue
+        taken.push(box);count++
+        write(ctx,name,left,mid,colour,ink.halo)
+        return
+      }
+    }
+    // Names on top come first where space is short.
+    function row(items,steps,site){
+      for(const p of items){
+        if(count>=140||size<steps[p.rank]||!visible(p,years))continue
+        place(vectors(p,globe),0,at)
+        const [x,y,z]=at
+        if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
+        // Ring fortresses in their true size.
+        const true_=p.wide?p.wide/2/111195*size:0,r=true_>7?true_:site?3.4:[3.6,3,2.4][p.rank],type=site?11.5:[13,12,11.5][p.rank]
+        if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+        taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
+        ctx.beginPath()
+        if(p.kind==='c')ctx.rect(x-r*.85,y-r*.85,r*1.7,r*1.7)
+        else if(p.kind==='f'){ctx.moveTo(x,y-r*1.2);ctx.lineTo(x+r*1.2,y);ctx.lineTo(x,y+r*1.2);ctx.lineTo(x-r*1.2,y);ctx.lineTo(x,y-r*1.2)}
+        else if(p.kind==='m'||p.kind==='b'){ctx.rect(x-1.2,y-r*1.4,2.4,r*2.8);ctx.rect(x-r,y-r*.9,2*r,2.4)}
+        else ctx.arc(x,y,r,0,7)
+        if(p.kind==='r'){ctx.strokeStyle=ink.halo;ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle=ink.wall;ctx.lineWidth=2.6;ctx.stroke()}
+        else{
+          ctx.strokeStyle=ink.halo;ctx.lineWidth=2.6;ctx.stroke()
+          ctx.fillStyle=site?p.kind==='f'?ink.site:ink.wall:p.rank?ink.halo:ink.state;ctx.fill()
+          if(!site){ctx.strokeStyle=ink.text;ctx.lineWidth=1.3;ctx.stroke()}
+        }
+        ctx.font=`${site?'italic 500':p.rank?500:700} ${type}px ${serif}`
+        label(p,x,y,r,type,site?p.kind==='f'?ink.site:ink.wall:ink.text)
+      }
+    }
+    row(map.towns.filter(t=>!t.rank),towns)
+    row(map.rings,sites,true)
+    row(map.sites.filter(early),sites,true)
+    row(map.towns.filter(t=>t.rank===1),towns)
+    row(map.sites.filter(s=>!early(s)),sites,true)
+    row(map.towns.filter(t=>t.rank>1),towns)
+    scatter(ctx,{...view,size,seen,place,german},taken)
+    ctx.restore()
+  }
+  // The colours of the territory in the last visible year.
+  function explain(){
+    if(!note||!state)return
+    const german=Number(language==='de'),small=text=>Object.assign(document.createElement('small'),{textContent:text}),{year,current,lost}=state
+    const from=Math.min(...map.rows.map(r=>r[0]))
+    const parts=[]
+    if(current.length){
+      const last=Math.min(year,new Date().getFullYear())
+      parts.push(small((german?'Gebiet im Jahr ':'Territory in ')+last))
+      for(const [key,[colour,...name]] of Object.entries(map.statuses))if(current.some(r=>r[2]===key)){
+        const span=Object.assign(document.createElement('span'),{textContent:name[german]})
+        span.style.setProperty('--tone',colour)
+        parts.push(span)
+      }
+      if(lost.size)parts.push(small(german?'Gestrichelt: in diesen Jahren verloren.':'Dashed: lost in these years.'))
+    }else if(year<from)parts.push(small(german?`Grenzen ab ${from}.`:`Borders from ${from} on.`))
+    parts.push(small(german?'Näher heran: Straßen, Flüsse, Klöster, Burgen und Denkmäler.':'Zoom in for roads, rivers, monasteries, castles and monuments.'))
+    note.replaceChildren(...parts)
+  }
+  function controls(host,api){
+    const german=Number(language==='de'),make=(tag,name,text='')=>Object.assign(document.createElement(tag),{className:name,textContent:text})
+    const list=make('div','campaigns'),army=make('div','historyPanel')
+    note=make('div','campaignKey')
+    for(const [first,last,en,de,...view] of map.periods){
+      const b=make('button','',[en,de][german])
+      b.onclick=()=>{api.setYears(first,last);api.camera(...view);draw()}
+      list.append(b)
+    }
+    host.append(make('div','atlasHeading',german?'Zeitalter':'Periods'),list,note,army)
+    campaigns.controls(army,api)
+    if(!state)pick()
+    explain()
+  }
+  return {load,base,places,controls}
+}

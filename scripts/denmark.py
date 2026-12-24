@@ -73,6 +73,17 @@ TERRITORY = [
     (1721, 9999, 'u', 'GL', 'Greenland', 'Grönland', -41, 72), (1380, 1468, 'u', 'SH', 'Orkney and Shetland', 'Orkney und Shetland', -2.2, 59.7),
     (1672, 1916, 's', 'ST', 'Danish West Indies', 'Dänisch-Westindien', -64.93, 18.34), (1718, 1916, 's', 'SJ', '', '', 0, 0), (1733, 1916, 's', 'SC', '', '', 0, 0),
 ]
+# Colour and name of each status, in the order of the key.
+STATUSES = dict(k=('#d4493d', 'Kingdom of Denmark', 'Königreich Dänemark'), f=('#e8a33d', 'Duchies and fiefs of the king', 'Herzogtümer und Lehen des Königs'),
+                u=('#7fa58f', 'Other lands under the same king', 'Andere Länder desselben Königs'), o=('#c9a3a0', 'Under Danish overlordship', 'Unter dänischer Oberhoheit'),
+                s=('#a58bc9', 'Overseas', 'Übersee'))
+# Buttons for the periods: first and last year, name, longitude, latitude and zoom.
+PERIODS = [
+    (-11000, -1701, 'Stone Age', 'Steinzeit', 11, 56, 60), (-1700, -501, 'Bronze Age', 'Bronzezeit', 10.8, 56, 60), (-500, 749, 'Iron Age', 'Eisenzeit', 11, 55.9, 60),
+    (750, 1042, 'Vikings and Cnut', 'Wikinger und Knut', 7, 56.5, 20), (1043, 1241, 'Age of the Valdemars', 'Waldemarzeit', 13, 56, 30), (1242, 1396, 'Decline and Atterdag', 'Verfall und Atterdag', 13, 56.3, 36),
+    (1397, 1522, 'Kalmar Union', 'Kalmarer Union', 13, 60, 10), (1523, 1644, 'Reformation to Christian IV', 'Reformation bis Christian IV.', 13, 60, 13),
+    (1645, 1660, 'Loss of the east', 'Verlust des Ostens', 12, 56.2, 45), (1661, 1814, 'Absolutism', 'Absolutismus', 11, 58.5, 17), (1815, 1864, 'Golden Age and Schleswig', 'Goldenes Zeitalter und Schleswig', 10.6, 55.7, 55),
+    (1865, 1920, 'Democracy and reunion', 'Demokratie und Wiedervereinigung', 10.8, 56, 60), (1921, 2026, 'Modern Denmark', 'Modernes Dänemark', 10.8, 56, 60)]
 # Forts and trading posts overseas: from, to, longitude, latitude, name.
 POSTS = [(1620, 1844, 79.855, 11.027, 'Tranquebar', 'Tranquebar'), (1755, 1844, 88.34, 22.75, 'Serampore', 'Serampur'), (1659, 1849, -.183, 5.547, 'Christiansborg', 'Christiansborg')]
 # Ring fortresses of about 975: longitude, latitude, inner diameter in metres.
@@ -93,12 +104,13 @@ def natural(name, keep):
     return [(x.record, shape(x.shape.__geo_interface__).buffer(0)) for x in r.iterShapeRecords() if keep(x.record)]
 
 
-def shorelines():
+def shorelines(level='1', least=.03):
+    """Land for level 1, lakes for level 2, larger than some square kilometres."""
     folder = source / 'g/mpl_toolkits/basemap_data'
     raw = np.memmap(folder / 'gshhs_f.dat', '<f4', 'r').reshape(-1, 2)
     for text in open(folder / 'gshhsmeta_f.dat'):
         kind, area, count, south, north, start = text.split()[:6]
-        if kind != '1' or float(area) < .03 or float(north) < 17 or float(south) > 84: continue
+        if kind != level or float(area) < least or float(north) < 17 or float(south) > 84: continue
         at = int(start) // 8
         p = np.array(raw[at:at + int(count)], float)
         p[:, 0] = np.where(p[:, 0].mean() > 200, p[:, 0] - 360, p[:, 0])
@@ -221,6 +233,9 @@ print('land')
 shores = list(shorelines())
 frame = box(-6.5, 49.5, 32, 71.5)
 land = unary_union([shapely.make_valid(p) for p in shores if p.intersects(frame)]) & frame
+# The Limfjord and the lagoons of the west coast count as lakes in GSHHG.
+fjords = unary_union([shapely.make_valid(p) for p in shorelines('2', 8) if box(7.9, 55.5, 10.5, 57.3).contains(p)])
+land -= fjords
 print('units')
 units = cells(collect(), land)
 index = {u: i for i, u in enumerate([u for u in units if u != '0'] + ['IS', 'FO', 'GL', 'SH', 'ST', 'SJ', 'SC'])}
@@ -290,7 +305,7 @@ for data, names, kind in zip(*(table.column(c).to_pylist() for c in ('geometry',
         if 'Line' in g.geom_type and names and names.get('primary'): rivers[names['primary']].append(g)
     elif kind in ('lake', 'water'):
         g = shapely.from_wkb(data)
-        if g.geom_type == 'Polygon' and g.area > .0001 and units['0'].disjoint(g.centroid): lakes.append(g)
+        if g.geom_type == 'Polygon' and g.area > .0001 and not fjords.intersects(g.centroid) and units['0'].disjoint(g.centroid): lakes.append(g)
 def streams(tolerance, unit, least):
     rows = []
     for parts in rivers.values():
@@ -329,7 +344,7 @@ def save(name, data):
     (out / f'{name}.json').write_text(text, encoding='utf-8')
     import gzip
     print(name, len(text) // 1000, 'kB', len(gzip.compress(text.encode())) // 1000, 'kB compressed')
-save('map', dict(units=list(index), rows=rows, areas=coarse[0], borders=coarse[1], roads=ways(.002, 1000), towns=towns, sites=sites, posts=POSTS, rings=RINGS,
+save('map', dict(units=list(index), statuses=STATUSES, periods=PERIODS, rows=rows, areas=coarse[0], borders=coarse[1], roads=ways(.002, 1000), towns=towns, sites=sites, posts=POSTS, rings=RINGS,
                  walls=[[first, *pack(p, 10000)] for first, p in WALLS], lakes=ponds(.002, 1000, .002)))
 save('detail', dict(areas=fine[0], borders=fine[1], roads=ways(.0003, 10000), rivers=streams(.0005, 10000, .03), lakes=ponds(.0003, 10000, .0001)))
 save('monuments', monuments)
