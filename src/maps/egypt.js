@@ -1,0 +1,9 @@
+export default {
+  id:'egypt',year:-3000,group:'ancient',label:['Ancient Egypt','Altes Ägypten'],
+  author:'OpenStreetMap · Pleiades',credit:'© OpenStreetMap · Pleiades',source:'https://github.com/h3pdesign/MapHistory#ancient-egypt',
+  area:{id:'E',name:['Egypt','Ägypten'],view:[31,27,6]},
+  rivers:[29.4,23.96,33.4,31.7],
+  // Pyramids and temples need a closer zoom than towns do.
+  closeUps:[[24.6,21.8,36.2,31.75,16000]],
+  load:()=>import('../siteMap.js').then(m=>draw=>m.siteMap(draw,'egypt'))
+}

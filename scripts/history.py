@@ -9,8 +9,9 @@ root = Path(__file__).resolve().parents[1]
 out = root / 'public/history'
 out.mkdir(exist_ok=True)
 INDEX,NOTES = 2048,64
-# Egypt, Greece, Rome, Mediterranean, Europe, Mesopotamia, China, Maya, Aztecs, Inca, medieval Europe, Vikings.
-AREAS = 'EGRMUSCYZIDV'
+# Egypt, Greece, Rome, Mediterranean, Europe, Mesopotamia, China, Maya, Aztecs, Inca, medieval Europe, Vikings,
+# Napoleonic wars, American War of Independence, First and Second World War.
+AREAS = 'EGRMUSCYZIDVNW12'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)

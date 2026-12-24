@@ -1,4 +1,4 @@
-import {closest} from './closeUps.js'
+import {areas,closest} from './maps.js'
 import {placeCard} from './placeCard.js'
 import {geoDistance} from 'd3-geo'
 import {createElement,Swords,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Compass,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
@@ -13,11 +13,6 @@ const categories={
   n:['Nature','Natur','#18795c',Leaf],i:['Inventions & science','Erfindungen & Wissen','#1166af',Lightbulb],
   d:['Births','Geburten','#ba5074',Star],l:['Lives','Lebenswege','#994c17',UserRound],c:['Culture','Kultur','#997216',Palette],
   x:['Expeditions','Expeditionen','#3b5d78',Compass]
-}
-const areas={
-  E:['Egypt','Ägypten',31,27,6],G:['Greek world','Griechische Welt',26,37,5],
-  R:['Roman world','Römische Welt',15,41,4],M:['Mediterranean','Mittelmeer',19,37,3.8],
-  U:['Europe','Europa',14,47,3],A:['All regions','Alle Regionen',20,36,2]
 }
 const fmt=y=>Math.abs(y)+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))
 const date=r=>(r[1]?t('c. ','ca. '):'')+fmt(r[0])
@@ -79,8 +74,9 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
   const lanes=q('eraLanes'),overview=q('eraOverview')
   let range=null,scope=[],rows=[],ranked=[],labelled=[],placeCount=0,selected=null,listed=null,version=0,playing,visible=false,routeCount=0,group=[],page=0,trail=null,topic=''
+  const region=()=>areas.find(a=>a.id===area.value)
   function home(){
-    camera(...areas[area.value].slice(2))
+    camera(...region().view)
   }
   function stop(){
     clearInterval(playing)
@@ -98,7 +94,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   function labels(){
     const a=area.value||'E'
-    area.replaceChildren(...Object.entries(areas).map(([v,n])=>new Option(t(...n),v)))
+    area.replaceChildren(...areas.map(({id,name})=>new Option(t(...name),id)))
     area.value=a
     topics.setAttribute('aria-label',t('Topics','Themen'))
     topics.replaceChildren(...[['',['All','Alle']],...Object.entries(categories)].map(([id,[en,de,tone,icon]])=>{
@@ -177,7 +173,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     q('eraNext').disabled=row.index===rows.length-1
     const journey=row[3]==='x'
     if(!journey)dropTrail()
-    if(centre)camera(row[5],row[6],journey?1.7:Math.max(4,areas[area.value][4]))
+    if(centre)camera(row[5],row[6],journey?1.7:Math.max(4,region().view[2]))
     draw()
     const c=categories[row[3]]
     card.style.setProperty('--tone',c[2])
@@ -558,5 +554,5 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     labels()
     if(visible){list();heading();paintLanes();if(selected)choose(selected,group,false);else{if(listed)showCard(listed);draw()}}
   })
-  return {render,home,open(){visible=true;home();filter()},close(){stop();visible=false;version++;closeCard()}}
+  return {render,home,years:span,open(){visible=true;home();filter()},close(){stop();visible=false;version++;closeCard()}}
 }
