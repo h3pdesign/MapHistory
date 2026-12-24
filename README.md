@@ -203,6 +203,17 @@ Arrows show the advances, retreats and voyages of 17 campaigns from Italy in 179
 
 The borders are those of 1812 only and stay the same for every campaign. Hand-drawn stretches, mostly inside Germany, can be 10 to 20 km off. The smallest German states are merged or go without a name. Catalonia, annexed by France in 1812, is shown with Spain, which was at war throughout. Drained land such as Flevoland appears as land. `scripts/napoleon.py` rebuilds the map and `data/napoleon-towns.txt` lists the towns.
 
+### India
+
+**2600 BCE–1707 · India** appears by itself when you choose that region. It follows the visible years through eleven periods: the Indus cities, the time of the Buddha, the Mauryas, the Kushans and Satavahanas, the Guptas, Harsha and his southern rivals, the Cholas, the Sultanate of Delhi, Vijayanagara, and the Mughals before and after 1605. Choose a period to see its realms, places and routes alone. With all years visible the map shows the empire of Ashoka. Red dots are seats of rule, violet triangles holy sites and temples, teal squares places with an edict of Ashoka, blue dots ports. Its events run from the first farmers of Mehrgarh to the death of Aurangzeb, each with its source.
+
+- Realms: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), for one year in each period. The panel names that year. Borders were rounded and coasts fitted to [Natural Earth](https://www.naturalearthdata.com). Some states are missing in the source, such as Gujarat, Malwa and Mewar around 1500.
+- Places: listed by hand and compared with Wikidata. Edict sites follow the [UNESCO tentative list](https://whc.unesco.org/en/tentativelists/6803/).
+- Events: mainly the open textbook on Indian history of the [INFLIBNET Centre](https://ebooks.inflibnet.ac.in/icp01/), UNESCO, the Metropolitan Museum of Art and digitised books of the Library of Congress.
+- Routes: `data/campaigns/india.txt`. They join documented stops. The course between two stops is approximate, and the journeys of the Buddha follow tradition.
+
+Dates before about 320 BCE are debated, above all those of the Buddha. Coasts and rivers are modern, so the Ghaggar and the old mouths of the Indus are not shown as they were. `scripts/india.py` rebuilds the map and `scripts/earth.py` the relief.
+
 ### World Wars
 
 **1914 · First World War** and **1939 · Second World War** show the states of July 1914 and August 1939, drawn at screen resolution. They open when you choose the war as a region. A state takes the colour of its side from the year in which it entered the war, so the map changes as you move the timeline. Colonies follow their mother country. The first war also lists Shackleton’s Endurance expedition, which sailed as it began, with its route in [Discovering the World](#discovering-the-world). The buttons under **Campaigns** show 12 campaigns of the first war and 16 of the second with about 300 advances, retreats, landings, air raids and front lines. The [event list](data/chronology-worldwars.txt) adds 202 battles and turning points in English and German. **All years** also shows what the bombing left behind, from the bomb that killed three experts in Göttingen in 2010 to finds in 2026.
