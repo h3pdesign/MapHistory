@@ -86,7 +86,33 @@
 #atlas .routeEvents .historyRow{display:flex;width:100%;justify-content:start;align-items:start;gap:10px;padding:7px 0;line-height:1.35;text-align:left}
 #atlas .routeEvents .historyRow>span:last-child{display:grid;gap:2px;min-width:0}
 #atlas .routeEvents .historyRow small{margin:0;font-weight:450}
+#atlas .developCity{position:absolute;z-index:1;top:44px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;max-width:calc(100% - 130px);height:36px;padding:0 14px;border-radius:18px;background:#fff;color:var(--accent);font-size:13px;font-weight:600;white-space:nowrap;box-shadow:var(--floating)}
+#atlas .developCity[hidden],.immersive .developCity{display:none}
+.developCity svg{width:14px;height:14px;fill:currentColor;flex:none}
+#atlas .historyDock.developing>:not(.cityStages){display:none}
+.cityStages:not([hidden]){display:flex;flex-direction:column;height:100%;min-height:0}
+.cityStages .eraRow strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#atlas .cityStages [data-play]{background:var(--accent);color:#fff;padding:0 13px}
+.stageStrip{position:relative;display:flex;flex:none;margin:8px 0 6px;overflow-x:auto;scrollbar-width:none}
+#atlas .stageStrip button{position:relative;flex:1 0 auto;min-width:64px;min-height:34px;padding:16px 8px 0;border-radius:0;font-size:11px;font-weight:450;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.stageStrip button:before{content:'';position:absolute;top:7px;left:0;right:0;height:2px;background:var(--edge)}
+.stageStrip button:first-child:before{left:50%}
+.stageStrip button:last-child:before{right:50%}
+.stageStrip button:after{content:'';position:absolute;top:3px;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;border:2px solid var(--accent);background:#fff}
+#atlas .stageStrip [aria-current]{color:var(--accent);font-weight:650}
+.stageStrip [aria-current]:after{background:var(--accent)}
+.stageText{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;font-size:13px;line-height:1.5}
+.stageText p{margin:0 0 4px}
+.stageText b{margin-right:8px;font-weight:650}
+.stageText .fresh b:before{content:'';display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;border:2px solid #ffb000;vertical-align:-1px}
+#atlas .stageText button{display:inline;min-height:0;margin-right:14px;padding:2px 0;font-size:13px;font-weight:450;text-align:left;color:var(--accent)}
+.stageText small{margin-left:4px;color:var(--muted);font-size:11px}
 @media(max-width:760px){
+ #atlas .developCity{top:52px;height:32px;padding:0 11px;font-size:12px}
+ #atlas .cityStages .eraRow button{min-width:32px}
+ #atlas .stageStrip button{min-width:58px;min-height:30px;padding-top:14px}
+ .stageStrip{margin:3px 0}
+ .stageText,#atlas .stageText button{font-size:12px}
  #atlas[open].historical:not(.immersive){grid-template-rows:56px minmax(150px,42%) 146px minmax(0,1fr)}
  .historical .atlasPanel{grid-row:4}
  .historyDock{grid-column:1;grid-row:3;padding:6px 10px}

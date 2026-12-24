@@ -429,6 +429,7 @@ export function createAtlas(){
         async title(id){return (await findExpedition(id))?.[language]||''},
         details:expeditionStops,
         towns:()=>scene.towns,
+        stage:ground.setStage,
         async play(id){const row=await findExpedition(id);if(row)playArchive([row])},
         open:openExpedition
       })
@@ -511,6 +512,7 @@ export function createAtlas(){
     // Close to a city its own plan stands for rivers and roads of the wider maps.
     if(historical&&layer){view.city=ground.here(view);view.covers=ground.covers(view)}
     offerRelief(view.city?.relief?view.city:null)
+    if(historical)chronicle.offerStages(layer?ground.nearest(view):null)
     // Maps may draw more simply while the globe moves. Once it rests, a last picture shows everything.
     const camera=[lon,lat,scale,turned,tilt,globe,w,h].join()
     view.moving=camera!==stood
