@@ -104,9 +104,9 @@ export function periodMap(draw,{maps,prepare,release}){
     if(!boxes.has(map.id))boxes.set(map.id,course(!cap?[[w,s],[e,n]]:s>0?[[0,s],[0,180-s]]:[[0,n],[0,-180-n]]))
     return seen(boxes.get(map.id))
   }
-  // Calls run(layer,view) for every map in view that has arrived.
-  function each(ctx,view,run){
-    const {seen}=begin(ctx,view)
+  // Every map in view that has arrived, with its own view.
+  function found(ctx,view){
+    const {seen}=begin(ctx,view),list=[]
     for(const {map,whole,years} of shown){
       if(!inView(map,seen,view.globe))continue
       let layer
@@ -121,13 +121,17 @@ export function periodMap(draw,{maps,prepare,release}){
           layer.load().then(draw).catch(()=>armies.delete(map.id))
         }
       }
-      if(layer)run(layer,{...view,years,together:true,theme:map})
+      if(layer)list.push([layer,{...view,years,together:true,theme:map}])
     }
+    return list
   }
   function base(ctx,view){
     if(!view.years)return
     update(view)
-    each(ctx,view,(layer,own)=>layer.base(ctx,own))
+    for(const [layer,own] of found(ctx,view))layer.base(ctx,own)
+    voyages(ctx,view)
+  }
+  function voyages(ctx,view){
     const {seen,line}=begin(ctx,view),modes=new Map()
     for(const row of trips){
       const near=(journeys.get(row.id)||[]).filter(seen)
@@ -150,7 +154,20 @@ export function periodMap(draw,{maps,prepare,release}){
   }
   function places(ctx,view,taken=[]){
     if(!view.years)return
-    each(ctx,view,(layer,own)=>layer.places(ctx,own,taken))
+    for(const [layer,own] of found(ctx,view))layer.places(ctx,own,taken)
+    voyageNames(ctx,view,taken)
+  }
+  // base and places in parts, so that src/turning.js can spread them over several frames.
+  function parts(ctx,view,taken){
+    if(!view.years)return {base:[],places:[]}
+    update(view)
+    const list=found(ctx,view)
+    return {
+      base:[...list.map(([layer,own])=>()=>layer.base(ctx,own)),()=>voyages(ctx,view)],
+      places:[...list.map(([layer,own])=>()=>layer.places(ctx,own,taken)),()=>voyageNames(ctx,view,taken)]
+    }
+  }
+  function voyageNames(ctx,view,taken){
     const {place,seen,size}=begin(ctx,view),beside=trips.length<7||size>=5,{w,h}=view,at=[0,0,0]
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
@@ -198,5 +215,5 @@ export function periodMap(draw,{maps,prepare,release}){
     draw()
   }
   const credit=()=>[...new Set(shown.flatMap(({map})=>map.credit.split(/ [·/] /)))].filter(name=>name!=='Natural Earth').join(' · ')||'MapHistory'
-  return {load,base,places,controls,credit}
+  return {load,base,places,parts,controls,credit}
 }
