@@ -9,7 +9,7 @@ Each file covers one war or period:
 
 A campaign starts with its id, first and last year and the longitude, latitude and zoom of its view.
 Each route below it gives side, kind, name and dates in English and German, and its places.
-Kinds: a advance, r retreat, s by sea, l by air, j journey or trade, f front line. Years after the kind limit a route
+Kinds: a advance, r retreat, s by sea, l by air, j journey or trade, d deportation, f front line. Years after the kind limit a route
 to a part of the campaign, as in "F a 1810-1811". Years before the common era are negative.
 A line "+ sevenyears/russia" shares a campaign of another file, with its sides. The view of all maps draws it once.
 Sides of the same English name become one. Others can be matched: "+ sevenyears/russia | P=G" turns its P into G here.
@@ -103,7 +103,7 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 *text,places = rest
                 campaign = campaigns[-1]
                 span = years(limit[0]) if limit else campaign['years']
-                assert side in sides and kind in 'arsljf' and len(text)==4 and campaign['years'][0]<=span[0]<=span[1]<=campaign['years'][1]
+                assert side in sides and kind in 'arsljdf' and len(text)==4 and campaign['years'][0]<=span[0]<=span[1]<=campaign['years'][1]
                 course,names,times,lost = [],[],[],False
                 for place in places.split(';'):
                     place,_,when = place.partition('@')
