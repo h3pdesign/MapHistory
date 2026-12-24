@@ -8,7 +8,7 @@ import {language} from './i18n.js'
 //   usual  the year shown while a long period is visible
 //   old    name until a year
 //   region its place in the list of plans, one of `regions`
-export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],africa:['Egypt and Africa','Ägypten und Afrika'],west:['France, Spain and Britain','Frankreich, Spanien und Britannien'],north:['Rhine, Danube and Elbe','Rhein, Donau und Elbe']}
+export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],africa:['Egypt and Africa','Ägypten und Afrika'],west:['France, Spain and Britain','Frankreich, Spanien und Britannien'],north:['Rhine, Danube and Elbe','Rhein, Donau und Elbe'],maya:['The Maya','Die Maya']}
 export const cities=[
   {id:'rome',region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,640],usual:320},
   {id:'alexandria',region:'africa',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
@@ -22,7 +22,15 @@ export const cities=[
   {id:'berlin',region:'north',name:['Berlin','Berlin'],old:[1709,'Berlin and Cölln','Berlin und Cölln'],view:[13.398,52.516,2300],box:[13.27,52.465,13.48,52.565],span:[1237,2026],usual:1800},
   {id:'hamburg',region:'north',name:['Hamburg','Hamburg'],view:[9.991,53.55,2600],box:[9.91,53.515,10.07,53.6],span:[820,2026],usual:1750},
   {id:'athens',region:'greece',name:['Athens','Athen'],view:[23.725,37.9735,2300],box:[23.615,37.92,23.75,37.995],span:[-800,600],usual:-410},
-  {id:'sparta',region:'greece',name:['Sparta','Sparta'],view:[22.4285,37.079,2600],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:250}
+  {id:'sparta',region:'greece',name:['Sparta','Sparta'],view:[22.4285,37.079,2600],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:250},
+  {id:'tikal',region:'maya',name:['Tikal','Tikal'],view:[-89.6225,17.2222,8500],box:[-89.645,17.205,-89.6,17.24],span:[-350,900],usual:800},
+  {id:'palenque',region:'maya',name:['Palenque','Palenque'],view:[-92.0456,17.4838,15000],box:[-92.062,17.474,-92.03,17.495],span:[431,820],usual:750},
+  {id:'chichen',region:'maya',name:['Chichén Itzá','Chichén Itzá'],view:[-88.569,20.6815,11000],box:[-88.585,20.66,-88.553,20.698],span:[750,1250],usual:1100},
+  {id:'uxmal',region:'maya',name:['Uxmal','Uxmal'],view:[-89.7713,20.3603,14000],box:[-89.787,20.346,-89.756,20.374],span:[600,1000],usual:910},
+  {id:'copan',region:'maya',name:['Copán','Copán'],view:[-89.1415,14.838,15500],box:[-89.162,14.825,-89.118,14.853],span:[426,822],usual:810},
+  {id:'calakmul',region:'maya',name:['Calakmul','Calakmul'],view:[-89.81,18.1062,10000],box:[-89.83,18.088,-89.793,18.122],span:[-400,909],usual:700},
+  {id:'yaxchilan',region:'maya',name:['Yaxchilán','Yaxchilán'],view:[-90.9654,16.8987,15000],box:[-90.982,16.886,-90.948,16.912],span:[359,808],usual:770},
+  {id:'tulum',region:'maya',name:['Tulum','Tulum'],view:[-87.4293,20.2148,16000],box:[-87.44,20.206,-87.418,20.224],span:[1200,1550],usual:1450}
 ]
 const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
 const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7186',shore:'#174a5a',stone:'#5d4034',rail:'#4b4f58'}
@@ -44,7 +52,7 @@ export function yearShown({span:[first,last],usual},years){
 export const stands=([,,from,to],year)=>(from??-Infinity)<=year&&(to??Infinity)>=year
 const within=([w,s,e,n],lon,lat,by=0)=>lon>w-by&&lon<e+by&&lat>s-by&&lat<n+by
 const sure=[null,['Position known, shape simplified','Lage bekannt, Form vereinfacht'],['Position or shape uncertain','Lage oder Form unsicher']]
-const what={v:['Destroyed quarter','Zerstörtes Viertel'],e:['Railway','Eisenbahn'],g:['City','Stadt'],h:['Water','Gewässer'],i:['Land in antiquity','Antikes Land'],w:['Wall','Mauer'],q:['Aqueduct or canal','Aquädukt oder Kanal'],r:['Street','Straße'],j:['District','Stadtteil'],a:['Square','Platz'],t:['Temple or church','Tempel oder Kirche'],x:['Building','Bauwerk'],s:['Theatre or arena','Theater oder Arena'],m:['Baths','Thermen'],b:['Palace or house','Palast oder Haus'],f:['Fortress','Festung'],n:['Tomb','Grab'],o:['Garden','Garten']}
+const what={v:['Destroyed quarter','Zerstörtes Viertel'],e:['Railway','Eisenbahn'],g:['City','Stadt'],h:['Water','Gewässer'],i:['Land in antiquity','Antikes Land'],w:['Wall','Mauer'],q:['Aqueduct or canal','Aquädukt oder Kanal'],r:['Street','Straße'],j:['District','Stadtteil'],a:['Square','Platz'],t:['Temple or church','Tempel oder Kirche'],x:['Building','Bauwerk'],s:['Theatre, arena or ball court','Theater, Arena oder Ballspielplatz'],m:['Baths','Thermen'],b:['Palace or house','Palast oder Haus'],f:['Fortress','Festung'],n:['Tomb','Grab'],o:['Garden','Garten']}
 const spell=(from,to)=>[0,1].map(german=>from!=null&&to!=null?dated(from,german)+(german?' bis ':' to ')+dated(to,german):from!=null?(german?'ab ':'from ')+dated(from,german):to!=null?(german?'bis ':'until ')+dated(to,german):'')
 
 function unpack(items){
@@ -55,6 +63,8 @@ function unpack(items){
       about:{names:[en,de],dates:spell(from,to),text:[0,1].map(i=>[what[kind][i],sure[certainty]?.[i]].filter(Boolean).join(' · ')),colour:fills[kind]||ink.wall}}
   }).sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind))
 }
+// Where plans lie: the old world and the Maya.
+const worlds=[[-12,20,50,58],[-93,13,-86,22]]
 const old=(years)=>!years||years[0]<=640&&years[1]>=-2500
 
 export function plans(draw){
@@ -79,10 +89,10 @@ export function plans(draw){
   }
   function scene(view){
     const size=sizeOf(view),list=[]
-    if(size<near/3||!within([-12,20,50,58],view.lon,view.lat))return list
+    if(size<near/3||!worlds.some(w=>within(w,view.lon,view.lat)))return list
     const main=here(view)
     if(main){const data=file(main.id,city);if(data)list.push({...data,year:main.year,city:main})}
-    if(!old(view.years)||size<near)return list
+    if(!old(view.years)||size<near||!within(worlds[0],view.lon,view.lat))return list
     sites=file('map',data=>data.sites.map(([name,other,lon,lat,radius,cell,index])=>({name,other,points:[lon,lat],reach:radius/111195,cell,index})))
     const wide=Math.hypot(view.w,view.h)/2/size
     for(const site of sites||[]){
@@ -115,6 +125,7 @@ export function plans(draw){
       let bare=true
       const remains=()=>{
         bare=false
+        ctx.setLineDash([])
         for(const part of ruins){
           if(year!==undefined&&!stands(part.years,year))continue
           if(size>4000&&trace(part.rings,ring)){fill(fills.x,.55);stroke(ink.stone,edge*.7,.8)}
@@ -199,7 +210,8 @@ export function plans(draw){
     return german?`${then} um ${dated(year,1)} · blass: Lage oder Form unsicher`:`${then} around ${dated(year,0)}${year>0?' CE':''} · pale: position or shape uncertain`
   }
   // A button for each plan within the map in use.
-  function controls(host,api,{box=[-180,-90,180,90],span=[-Infinity,Infinity]}){
+  function controls(host,api,{box=[-180,-90,180,90],span=[-Infinity,Infinity],plans=span}){
+    span=plans
     const german=Number(language==='de'),found=cities.filter(c=>within(box,c.view[0],c.view[1])&&c.span[0]<=span[1]&&c.span[1]>=span[0])
     if(!found.length)return
     const make=(tag,text,className='')=>Object.assign(document.createElement(tag),{textContent:text,className})

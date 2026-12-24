@@ -3,8 +3,9 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {cities,regions,stands,yearShown} from './plans.js'
 import rome200 from './maps/rome200.js'
+import maya from './maps/maya.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/plans/'+file+'.json',import.meta.url)))
-const [w0,s0,e0,n0,limit]=rome200.closeUps[0],closest=(lon,lat)=>lon>w0&&lon<e0&&lat>s0&&lat<n0?limit:240
+const close=[rome200,maya].map(m=>m.closeUps[0]),closest=(lon,lat)=>close.find(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n)?.[4]||240
 const start=numbers=>[numbers[0]/1e6,numbers[1]/1e6]
 
 test('the plan of a city follows the visible years',()=>{

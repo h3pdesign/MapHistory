@@ -16,14 +16,16 @@ kind      g ground of the city, v quarter that was destroyed, e railway, h water
           j district or hill, a square, t temple or church, x other building, s theatre, circus or stadium, m baths, b palace,
           f fortress, n tomb, o garden, z area whose surveyed remains are drawn without names,
           y area whose surveyed remains are drawn with the names they have in OpenStreetMap; in place of the English name stand
-          patterns of names to leave out, divided by semicolons
+          patterns of names to leave out, divided by semicolons. A z area with the name terraces shows its retaining walls too
 rank      from 0 (its name shows first) to 3
 years     empty means open; below zero BCE
 certainty empty: known outline; ~: simplified; ?: position or shape uncertain
 German    empty means the same as in English; the name - means none
 shape     parts joined by +. Points are lon,lat, or along;across in metres from the origin line of the file.
           Azimuths count clockwise from north. Lengths are in metres.
-  at:lon,lat      the smallest outline in OpenStreetMap around a point        paths:class,class   footways inside the ground of the city
+  at:lon,lat[,metres]  the smallest outline in OpenStreetMap around a point, of at least so many square metres
+  with:lon,lat[,metres]  the same for a building, with the walls and steps surveyed on it
+  wall:lon,lat    the surveyed walls that touch each other, from the one nearest to a point        sea:  the sea        paths:class,class   footways inside the ground of the city
   osm:Name[@lon,lat]  road:Name  walls:Name      outlines and lines in OpenStreetMap; water:Name takes the area of the river, water:Name!Word leaves out ponds and what has this word in its name
   rect:POINT,length,width,azimuth        temple: the same with an inner cella        court: the same and the depth of its wings
   theatre:POINT,diameter,azimuth of the stage        circle:POINT,diameter[,inner diameter]
@@ -31,7 +33,7 @@ shape     parts joined by +. Points are lon,lat, or along;across in metres from 
   road:Name@lon,lat,radius  only the part of a road within a circle        basin:Name  a lake, canal or dock by name, as an area or else as a line
   net:main  main roads of today        net:rail  railways of today above ground        net:POINTS!Name;Name  streets of today inside an area, without those named
   built:EXTRACT,metres[,near lon,lat]  ground covered by the buildings of an extract, with gaps up to twice the metres closed
-  poly:POINTS  line:POINTS  way:POINTS,width  grid:along,across (streets inside the ground of the city)  l:POINT (name only)
+  poly:POINTS  round:POINTS (corners rounded off)  line:POINTS  way:POINTS,width  grid:along,across (streets inside the ground of the city)  l:POINT (name only)
 """
 import collections
 import json
@@ -65,6 +67,14 @@ CITIES = {
     'timgad': [6.445, 35.468, 6.495, 35.502],
     'pompeii': [14.46, 40.735, 14.515, 40.768],
     'herculaneum': [14.335, 40.795, 14.362, 40.816],
+    'tikal': [-89.645, 17.205, -89.600, 17.240],
+    'palenque': [-92.062, 17.474, -92.030, 17.495],
+    'chichen': [-88.585, 20.660, -88.553, 20.698],
+    'uxmal': [-89.787, 20.346, -89.756, 20.374],
+    'copan': [-89.162, 14.825, -89.118, 14.853],
+    'calakmul': [-89.830, 18.088, -89.793, 18.122],
+    'yaxchilan': [-90.982, 16.886, -90.948, 16.912],
+    'tulum': [-87.440, 20.206, -87.418, 20.224],
 }
 # Classes of buildings that are never ancient.
 MODERN = set('''residential house apartments detached terrace roof greenhouse hotel retail industrial commercial office school shed garage
@@ -167,24 +177,49 @@ class City:
         how, rest = text.split(':', 1)
         if how == 'l':
             return Point(self.point(rest))
-        if how == 'at':
-            spot, found = Point(self.point(rest)), []
-            for layer in ('building', 'land_use', 'infrastructure'):
-                _, shapes, tree = self.layers[layer]
-                found += [shapes[i] for i in sorted(tree.query(spot, 'within')) if 'Polygon' in shapes[i].geom_type]
+        if how in ('at', 'with'):
+            where, least = rest, 0
+            if rest.count(',') == 2:
+                where, least = rest.rsplit(',', 1)
+            spot, found = Point(self.point(where)), []
+            square = math.cos(math.radians(spot.y)) * METRES ** 2
+            for layer in ('building', 'land_use', 'infrastructure') if how == 'at' else ('building',):
+                rows, shapes, tree = self.layers[layer]
+                # A protected area is no building.
+                found += [shapes[i] for i in sorted(tree.query(spot, 'within')) if 'Polygon' in shapes[i].geom_type and shapes[i].area * square >= float(least) and rows[i]['class'] not in ('nature_reserve', 'national_park')]
             if not found:
                 raise SystemExit(f'{self.name}: nothing {text}')
-            return shapely.make_valid(min(found, key=lambda s: s.area))
+            whole = shapely.make_valid(min(found, key=lambda s: s.area))
+            if how == 'at':
+                return whole
+            rows, shapes, tree = self.layers['infrastructure']
+            walls = [shapes[i] for i in sorted(tree.query(whole.buffer(1e-5), 'contains')) if rows[i]['class'] in ('wall', 'retaining_wall')]
+            lines = [LineString(part.exterior if part.geom_type == 'Polygon' else part) for w in walls for part in shapely.get_parts(w) if part.geom_type in ('Polygon', 'LineString')]
+            return shapely.GeometryCollection([whole, *lines])
+        if how == 'wall':
+            rows, shapes, _ = self.layers['infrastructure']
+            walls = unary_union([s for r, s in zip(rows, shapes) if r['class'] in ('wall', 'city_wall', 'retaining_wall') and s.geom_type == 'LineString'])
+            parts, spot = list(shapely.get_parts(walls)), Point(self.point(rest))
+            whole = min(parts, key=lambda s: s.distance(spot))
+            while (more := unary_union([whole, *(s for s in parts if s.distance(whole) < 1e-5)])).length > whole.length + 1e-9:
+                whole = more
+            return linemerge(whole) if whole.geom_type == 'MultiLineString' else whole
+        if how == 'sea':
+            return unary_union([s for r, s in zip(*self.layers['water'][:2]) if r['subtype'] == 'ocean' and 'Polygon' in s.geom_type]).intersection(box(*self.box))
         if how == 'paths':
             rows, shapes, tree = self.layers['segment']
             found = [shapes[i] for i in sorted(tree.query(self.ground, 'intersects')) if rows[i]['class'] in rest.split(',')]
             merged = unary_union(found).intersection(self.ground)
             return linemerge(merged) if merged.geom_type == 'MultiLineString' else merged
-        if how in ('poly', 'line', 'way'):
+        if how in ('poly', 'round', 'line', 'way'):
             width = None
             if how == 'way':
                 rest, width = rest.rsplit(',', 1)
             points = [self.point(p) for p in rest.split()]
+            if how == 'round':
+                for _ in range(3):
+                    points = [(a[0] * k + b[0] * (1 - k), a[1] * k + b[1] * (1 - k)) for a, b in zip(points, points[1:] + points[:1]) for k in (.75, .25)]
+                return shapely.make_valid(Polygon(points))
             if how == 'poly':
                 return shapely.make_valid(Polygon(points))
             if how == 'line':
@@ -318,7 +353,7 @@ class City:
                 drawn += shapes
             years = [int(first) if first else None, int(last) if last else None]
             if kind == 'z':
-                zones.append((shapes[0], years))
+                zones.append((shapes[0], years, english == 'terraces'))
                 continue
             if kind == 'y':
                 named_zones.append((shapes[0], years, english.replace(';', '|')))
@@ -332,8 +367,8 @@ class City:
                 size = shape.area * math.cos(math.radians(self.box[1])) * METRES ** 2
                 items.append(entry(kind, 1 if size > 2500 else 2 if size > 600 else 3, years, 0, english, german, [shape]))
         ruins = []
-        for zone, years in zones:
-            outlines, walls = remains([zone], self.layers['building'], self.layers['infrastructure'], 'a')
+        for zone, years, terraces in zones:
+            outlines, walls = remains([zone], self.layers['building'], self.layers['infrastructure'], 'a', terraces=terraces)
             outlines = [o for o in outlines if not any(o[2].intersection(d).area > max(o[2].area, d.area) * .9 for d in drawn if d.intersects(o[2]))]
             ruins.append([years, [[pack(r.coords) for r in p] for _, _, s in outlines for p in rings(s)], [pack(w.coords) for w in walls]])
         return {'items': items, 'ruins': ruins}
@@ -389,7 +424,7 @@ def entry(kind, rank, years, sure, english, german, shapes):
             [pack(r.coords) for a in areas for p in rings(simple(a)) for r in p], [pack(s.simplify(4e-6).coords) for s in lines]]
 
 
-def remains(zones, buildings, structures, ancient, more=()):
+def remains(zones, buildings, structures, ancient, more=(), terraces=False):
     """Outlines (kind, name, shape) and walls inside the zones. Outside purely ancient ground only names tell what is old.
     ancient: 'a' for all buildings, 'n' for all with a name, '' for those named after ancient things."""
     outlines, walls = {}, {}
@@ -420,7 +455,7 @@ def remains(zones, buildings, structures, ancient, more=()):
         rows, shapes, tree = structures
         if ancient:
             for i in sorted(tree.query(zone, 'intersects')):
-                if rows[i]['class'] in ('wall', 'city_wall', 'defensive', 'aqueduct'):
+                if rows[i]['class'] in ('wall', 'city_wall', 'defensive', 'aqueduct', *(['retaining_wall'] if terraces else [])):
                     for part in shapely.get_parts(shapes[i]):
                         if part.geom_type == 'Polygon':
                             part = part.exterior
