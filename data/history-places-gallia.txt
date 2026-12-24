@@ -119,7 +119,6 @@ GalMontpellier 3.8769 43.6108 Montpellier
 GalCroissant 2.3425 48.8693 Paris · Café du Croissant
 GalCraonne 3.7867 49.4403 Craonne
 GalTheatreTours 0.689 47.391 Tours · Salle du Manège
-GalEssen 7.0131 51.4508 Essen · Ruhr
 GalChamonix 6.8694 45.9237 Chamonix
 GalVincennes 2.4139 48.8308 Paris · Bois de Vincennes
 GalConcorde 2.3212 48.8656 Paris · Place de la Concorde
@@ -138,7 +137,6 @@ GalAlgiers 3.0588 36.7731 Algiers~Algier
 GalQuaiOrsay 2.3193 48.8614 Paris · Quai d’Orsay
 GalDienBien 103.0169 21.3892 Dien Bien Phu
 GalAures 6.55 35.3 Aurès Mountains~Aurès-Gebirge
-GalRoma 12.4828 41.8931 Rome · Capitol~Rom · Kapitol
 GalReggane -0.0567 26.3117 Reggane · Algeria~Reggane · Algerien
 GalStMichel 2.3447 48.8538 Paris · Pont Saint-Michel
 GalEvian 6.5878 46.4011 Évian

@@ -11,6 +11,7 @@ import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sail
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
+import {hasEmpire,withEmpire} from './empireBorder.js'
 import {begin,centreFor,course,graticule,pointAt} from './vectorMap.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
@@ -234,7 +235,7 @@ export function createAtlas(){
     return arriving[id]??=charts[id].load().then(async create=>{
       const map=create(()=>draw(),{maps,prepare:prepareMap,release})
       await map.load()
-      return drawn[id]=map
+      return drawn[id]=hasEmpire(charts[id])?withEmpire(map,()=>draw(),charts[id]):map
     }).catch(error=>{delete arriving[id];throw error})
   }
   function release(id){

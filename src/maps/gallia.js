@@ -5,5 +5,5 @@ export default {
   closeUps:[[-6,41,10.5,52.6,480]],
   span:[-600,2026],box:[-6,41,10.5,52.6],routes:'gallia',
   related:['phoenicia','rome200','migrations','caliphates','vikings','medieval','hundred','renaissance','expansion','thirty','louis','sevenyears','pirates','revolution','france','napoleon','britain','germany','prussia','russia','denmark','africa','india','empire','ww1','ww2'],
-  load:()=>import('../galliaMap.js').then(m=>draw=>m.galliaMap(draw))
+  empire:'line',load:()=>import('../galliaMap.js').then(m=>draw=>m.galliaMap(draw))
 }

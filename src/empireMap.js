@@ -111,7 +111,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     function realms(own){
       ctx.textAlign='center'
       for(const r of period.realms){
-        if(!r.name[german]||Boolean(r.kind)!==own||!spot(r,0))continue
+        if(!r.name[german]||Boolean(r.kind)!==own||view.together&&boxes.named?.has(r.name[german])||!spot(r,0))continue
         // Realms get their name once it fits into them.
         const large=Math.min(own?22:15,(own?10.5:9)+Math.max(0,Math.log2(r.reach*size/60))*(own?2.4:1.3)),text=own?r.name[german].toUpperCase():r.name[german]
         ctx.font=`${own?'700':'italic 500'} ${large}px ${serif}`
@@ -123,6 +123,8 @@ export function empireMap(draw,folder,usual,look=byzantine){
           const mid=y+shift*large,box=[x-wide/2-2,mid-large*.65,x+wide/2+2,mid+large*.65]
           if(!free(boxes,box))continue
           boxes.push(box)
+          // Two maps of the same years can name the same realm.
+          if(view.together)(boxes.named??=new Set()).add(r.name[german])
           write(ctx,text,x,mid,names[r.kind]||ink.other,ink.halo,2.6)
           break
         }
