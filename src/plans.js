@@ -11,7 +11,7 @@ import {ink as aqueduct} from './aqueducts.js'
 //   region its place in the list of plans, one of `regions`
 //   note   what else the caption says
 //   also   more buttons within the plan, each a name and a view
-export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['France, Spain and Britain','Frankreich, Spanien und Britannien'],north:['Rhine, Danube and Elbe','Rhein, Donau und Elbe'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko']}
+export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['France, Spain and Britain','Frankreich, Spanien und Britannien'],north:['Rhine, Danube and Elbe','Rhein, Donau und Elbe'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka']}
 export const cities=[
   {id:'rome',region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,640],usual:320},
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
@@ -58,6 +58,7 @@ export const cities=[
   {id:'leptis',region:'africa',name:['Leptis Magna','Leptis Magna'],view:[14.2935,32.6375,5500],box:[14.255,32.615,14.325,32.66],span:[-600,650],usual:216},
   {id:'ostia',region:'italy',name:['Ostia and Portus','Ostia und Portus'],view:[12.2880,41.7535,5000],box:[12.225,41.735,12.32,41.8],span:[-620,850],usual:200},
   {id:'london',region:'west',name:['London','London'],old:[[886,'Londinium and Lundenwic','Londinium und Lundenwic']],view:[-.095,51.5125,2300],box:[-.22,51.465,.02,51.555],span:[50,2026],usual:1750},
+  {id:'stonehenge',region:'west',name:['Stonehenge','Stonehenge'],view:[-1.8262,51.1789,75000],also:[['The whole landscape','Die ganze Landschaft',-1.818,51.183,4000],['Woodhenge','Woodhenge',-1.7858,51.1897,30000]],box:[-1.875,51.155,-1.755,51.215],span:[-8500,2026],usual:-2200},
   {id:'paris',region:'west',name:['Paris','Paris'],old:[[360,'Lutetia','Lutetia']],view:[2.342,48.857,2300],box:[2.245,48.81,2.42,48.905],span:[-40,2026],usual:1789},
   {id:'berlin',region:'north',name:['Berlin','Berlin'],old:[[1709,'Berlin and Cölln','Berlin und Cölln']],view:[13.398,52.516,2300],box:[13.27,52.465,13.48,52.565],span:[1237,2026],usual:1800},
   {id:'hamburg',region:'north',name:['Hamburg','Hamburg'],view:[9.991,53.55,2600],box:[9.91,53.515,10.07,53.6],span:[820,2026],usual:1750},
@@ -89,15 +90,22 @@ export const cities=[
   {id:'tenochtitlan',region:'mexico',name:['Tenochtitlan and Tlatelolco','Tenochtitlan und Tlatelolco'],view:[-99.1335,19.4375,2600],box:[-99.2,19.365,-99.085,19.495],span:[1325,1521],usual:1519,also:[['Sacred precinct','Heiliger Bezirk',-99.1323,19.4343,15000],['Tlatelolco','Tlatelolco',-99.1374,19.4512,16000]]},
   {id:'cempoala',region:'mexico',name:['Cempoala','Cempoala'],view:[-96.4037,19.4472,16000],box:[-96.415,19.438,-96.395,19.455],span:[1200,1521],usual:1519},
   {id:'tula',region:'mexico',name:['Tula','Tula'],view:[-99.3408,20.0637,16000],box:[-99.362,20.042,-99.322,20.082],span:[650,1175],usual:1100},
-  {id:'teotihuacan',region:'mexico',name:['Teotihuacan','Teotihuacán'],view:[-98.847,19.6905,5500],box:[-98.878,19.662,-98.812,19.712],span:[-100,650],usual:500}
+  {id:'teotihuacan',region:'mexico',name:['Teotihuacan','Teotihuacán'],view:[-98.847,19.6905,5500],box:[-98.878,19.662,-98.812,19.712],span:[-100,650],usual:500},
+  {id:'cusco',region:'inca',name:['Cusco','Cusco'],view:[-71.978,-13.5155,8500],box:[-72.0,-13.54,-71.95,-13.49],span:[1200,1536],usual:1530,also:[['Sacsayhuamán','Sacsayhuamán',-71.9824,-13.5082,16000]]},
+  {id:'machupicchu',region:'inca',name:['Machu Picchu','Machu Picchu'],view:[-72.5449,-13.1635,32000],box:[-72.557,-13.178,-72.533,-13.148],span:[1420,1532],usual:1500},
+  {id:'ollantaytambo',region:'inca',name:['Ollantaytambo','Ollantaytambo'],view:[-72.2642,-13.2569,20000],box:[-72.282,-13.27,-72.25,-13.245],span:[1440,1540],usual:1530},
+  {id:'pisac',region:'inca',name:['Pisac','Pisac'],view:[-71.8436,-13.4112,11000],box:[-71.862,-13.43,-71.832,-13.392],span:[1440,1533],usual:1500},
+  {id:'choquequirao',region:'inca',name:['Choquequirao','Choquequirao'],view:[-72.8738,-13.3936,20000],box:[-72.885,-13.405,-72.86,-13.38],span:[1471,1572],usual:1530},
+  {id:'vilcashuaman',region:'inca',name:['Vilcashuamán','Vilcashuamán'],view:[-73.9545,-13.6532,24000],box:[-73.965,-13.665,-73.94,-13.642],span:[1440,1533],usual:1500},
+  {id:'huanuco',region:'inca',name:['Huánuco Pampa','Huánuco Pampa'],view:[-76.8145,-9.8752,16000],box:[-76.832,-9.892,-76.798,-9.858],span:[1470,1539],usual:1530}
 ]
 const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
 const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7186',shore:'#174a5a',stone:'#5d4034',rail:'#4b4f58'}
-const fills={h:ink.water,i:ink.ground,o:'#8fae66',v:'#c4452e',a:'#e6cd8c',x:'#ad9268',b:'#a3668c',t:'#b9543a',m:'#4f9aa0',s:'#7d5a9c',n:'#8a6b4a',p:'#e0b04c',f:'#6b5a50'}
+const fills={h:ink.water,i:ink.ground,o:'#8fae66',v:'#c4452e',a:'#e6cd8c',x:'#ad9268',b:'#a3668c',t:'#b9543a',m:'#4f9aa0',s:'#7d5a9c',n:'#8a6b4a',p:'#e0b04c',f:'#6b5a50',k:'#efe8d2',d:'#5f6b48',c:'#4a3527',u:'#8b8f92',l:'#3f6a94'}
 // What lies below comes first. Lines have a place in this order too.
-const order='gvhioareqxbtmsnpfw'
+const order='gvhioarekdqxbtmsnpfcluw'
 // Screen pixels per degree from which names of each rank show, and from which plans show at all.
-const steps=[3500,9000,17000,34000],near=1400,few=8
+const steps=[3500,9000,17000,34000,150000,400000],near=1400,few=8
 // Here the lines of water are aqueducts, drawn like those outside the city. Elsewhere they are rivers and canals.
 const aqueducts=new Set(['rome','constantinople','caesarea','split','aquincum','merida'])
 const serif='Georgia,"Times New Roman",serif',long=400
@@ -113,15 +121,17 @@ export function yearShown({span:[first,last],usual},years){
 export const nameIn=({name,old=[]},year,german)=>(old.find(([until])=>year<until)?.slice(1)||name)[german]
 export const stands=([,,from,to],year)=>(from??-Infinity)<=year&&(to??Infinity)>=year
 const within=([w,s,e,n],lon,lat,by=0)=>lon>w-by&&lon<e+by&&lat>s-by&&lat<n+by
+// The plan of a town or site on a map, by its place and one of its names.
+export const planOf=({points:[lon,lat]},names)=>cities.find(c=>within(c.box,lon,lat,.02)&&[c.name,...(c.old||[]).map(o=>o.slice(1))].some(pair=>pair.some(name=>names.includes(name))))
 const sure=[null,['Position known, shape simplified','Lage bekannt, Form vereinfacht'],['Position or shape uncertain','Lage oder Form unsicher']]
-const what={v:['Destroyed quarter','Zerstörtes Viertel'],e:['Railway','Eisenbahn'],g:['City','Stadt'],h:['Water','Gewässer'],i:['Land in antiquity','Antikes Land'],w:['Wall','Mauer'],q:['Aqueduct or canal','Aquädukt oder Kanal'],r:['Street','Straße'],j:['District','Stadtteil'],a:['Square','Platz'],t:['Temple or church','Tempel oder Kirche'],x:['Building','Bauwerk'],s:['Theatre, arena or ball court','Theater, Arena oder Ballspielplatz'],m:['Baths','Thermen'],b:['Palace or house','Palast oder Haus'],f:['Fortress','Festung'],n:['Tomb','Grab'],p:['Pyramid','Pyramide'],o:['Garden','Garten']}
+const what={v:['Destroyed quarter','Zerstörtes Viertel'],e:['Railway','Eisenbahn'],g:['City','Stadt'],h:['Water','Gewässer'],i:['Land in antiquity','Antikes Land'],w:['Wall','Mauer'],q:['Aqueduct or canal','Aquädukt oder Kanal'],r:['Street','Straße'],j:['District','Stadtteil'],a:['Square','Platz'],t:['Temple or church','Tempel oder Kirche'],x:['Building','Bauwerk'],s:['Theatre, arena or ball court','Theater, Arena oder Ballspielplatz'],m:['Baths','Thermen'],b:['Palace or house','Palast oder Haus'],f:['Fortress','Festung'],n:['Tomb','Grab'],p:['Pyramid','Pyramide'],o:['Garden','Garten'],k:['Bank of earth','Erdwall'],d:['Ditch','Graben'],c:['Pits or post holes','Gruben oder Pfostenlöcher'],u:['Sarsen stones','Sarsensteine'],l:['Bluestones','Blausteine']}
 const spell=(from,to)=>[0,1].map(german=>from!=null&&to!=null?dated(from,german)+(german?' bis ':' to ')+dated(to,german):from!=null?(german?'ab ':'from ')+dated(from,german):to!=null?(german?'bis ':'until ')+dated(to,german):'')
 
-function unpack(items){
+function unpack(items,unit=1e6){
   return items.map(row=>{
     const [kind,rank,from,to,certainty,en,de,lon,lat,half,areas,lines]=row
     return {row,kind,rank,certainty,name:[en,de],points:[lon,lat],half,
-      areas:areas.map(r=>shape(r,1e6)),lines:lines.map(r=>shape(r,1e6)),
+      areas:areas.map(r=>shape(r,unit)),lines:lines.map(r=>shape(r,unit)),
       about:{names:[en,de],dates:spell(from,to),text:[0,1].map(i=>[what[kind][i],sure[certainty]?.[i]].filter(Boolean).join(' · ')),colour:fills[kind]||ink.wall}}
   }).sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind))
 }
@@ -140,7 +150,7 @@ export function plans(draw){
     }
     return files[name]
   }
-  const city=data=>({items:unpack(data.items),ruins:data.ruins.map(([years,rings,walls])=>({years:[0,0,...years],rings:rings.flat().map(r=>shape(r,1e6)),walls:walls.map(w=>shape(w,1e6))}))})
+  const city=data=>({items:unpack(data.items,data.unit),ruins:data.ruins.map(([years,rings,walls])=>({years:[0,0,...years],rings:rings.flat().map(r=>shape(r,1e6)),walls:walls.map(w=>shape(w,1e6))}))})
   const cell=data=>data.map(site=>({items:unpack(site.items),ruins:[{years:[],rings:[],walls:site.walls.map(w=>shape(w,1e6))}],plain:site.plain.map(([kind,rings])=>({kind,rings:rings.map(r=>shape(r,1e6))}))}))
   const sizeOf=view=>view.projection.scale()*Math.PI/180
   // The city whose plan fills the view.
@@ -207,7 +217,7 @@ export function plans(draw){
           else if(kind==='i'){fill(ink.ground,.95);stroke(ink.edge,1)}
           else if(kind==='v'){fill(fills.v,.34);stroke(fills.v,1.2,.8)}
           else if(kind==='w')stroke(ink.wall,Math.max(1.2,Math.min(5,3*metre)))
-          else{fill(fills[kind],['a','o'].includes(kind)?.6:[.9,.72,.45][certainty]);stroke(ink.text,edge,certainty===2?.7:1)}
+          else{fill(fills[kind],['a','o'].includes(kind)?.6:[.9,.72,.45][certainty]);if(!'kdc'.includes(kind))stroke(ink.text,edge,certainty===2?.7:1)}
           // The edges that rise to the top of a pyramid.
           if(kind==='p'&&size>5000){
             ctx.beginPath()
@@ -263,7 +273,7 @@ export function plans(draw){
       place(vectors(item,globe),0,at)
       const [x,y]=at,district=item.kind==='j'
       if(at[2]<.05||x<4||x>w-4||y<4||y>h-4)continue
-      const type=district?13:[13.5,12.5,12,11.5][item.rank],half=Math.min(70,item.half*size*Math.cos(item.points[1]*Math.PI/180))
+      const type=district?13:[13.5,12.5,12][item.rank]||11.5,half=Math.min(70,item.half*size*Math.cos(item.points[1]*Math.PI/180))
       ctx.font=`${district?'italic 600':item.rank<2?700:500} ${type}px ${serif}`
       const text=item.name[german],wide=ctx.measureText(text).width,high=type*.62
       const middle=[x-wide/2,y],beside=[[x+half+4,y],[x-half-4-wide,y],[x-wide/2,y-half-type],[x-wide/2,y+half+type]]

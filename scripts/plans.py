@@ -8,16 +8,18 @@ building, infrastructure, land_use, segment and water for the boxes in CITIES, e
 in front (rome_building.parquet), and sites_ building, infrastructure and land_use for the circles in sites.txt. The segments of
 london_, paris_, berlin_, hamburg_ and beijing_ also have the column tunnel, true where rail_flags has is_tunnel. london_today and so on hold
 the bounds of all buildings of today, and london_1893 those of about 1893 from https://zenodo.org/records/25199855 (CC BY 4.0).
+stonehenge_land has the stones, stonehenge_aerial.geojson the earthworks of Historic England's aerial mapping (layer HE_AIM_data,
+Open Government Licence) in the box -1.90,51.155,-1.755,51.215.
 With names of cities after SOURCES only these and the sites are built. Without the extracts of the sites those files stay as they are. Needs pyarrow, numpy and Shapely.
 
 A line in a city file holds
   kind | rank | first year | last year | certainty | English | German | shape
 kind      g ground of the city, v quarter that was destroyed, e railway, h water, i land that is now under water or built over, w wall, q aqueduct or canal, r street,
           j district or hill, a square, t temple or church, x other building, s theatre, circus or stadium, m baths, b palace,
-          f fortress, n tomb, p pyramid, o garden, z area whose surveyed remains are drawn without names,
+          f fortress, n tomb, p pyramid, o garden, k bank of earth, d ditch, c pit or post hole, u sarsen stone, l bluestone, z area whose surveyed remains are drawn without names,
           y area whose surveyed remains are drawn with the names they have in OpenStreetMap; in place of the English name stand
           patterns of names to leave out, divided by semicolons. A z area with the name terraces shows its retaining walls too
-rank      from 0 (its name shows first) to 3
+rank      from 0 (its name shows first) to 3, and 4 and 5 for names within a monument
 years     empty means open; below zero BCE
 certainty empty: known outline; ~: simplified; ?: position or shape uncertain
 German    empty means the same as in English; the name - means none
@@ -34,6 +36,8 @@ shape     parts joined by +. Points are lon,lat, or along;across in metres from 
   road:Name@lon,lat,radius  only the part of a road within a circle        basin:Name  a lake, canal or dock by name, as an area or else as a line
   net:main  main roads of today        net:rail  railways of today above ground        net:POINTS!Name;Name  streets of today inside an area, without those named
   built:EXTRACT,metres[,near lon,lat]  ground covered by the buildings of an extract, with gaps up to twice the metres closed
+  mapped:LAYER;WORDS  earthworks of the aerial mapping by layer, and by the number or, as a pattern, the type of the monument
+  stone:lon,lat  the surveyed stone at a point
   poly:POINTS  round:POINTS (corners rounded off)  line:POINTS  way:POINTS,width  grid:along,across (streets inside the ground of the city)  l:POINT (name only)
 """
 import collections
@@ -61,6 +65,7 @@ CITIES = {
     'paris': ('paris', [2.245, 48.81, 2.42, 48.905]),
     'berlin': ('berlin', [13.27, 52.465, 13.48, 52.565]),
     'hamburg': ('hamburg', [9.91, 53.515, 10.07, 53.60]),
+    'stonehenge': ('stonehenge', [-1.875, 51.155, -1.755, 51.215]),
     'beijing': ('beijing', [116.29, 39.84, 116.47, 40.00]),
     'constantinople': ('ist', [28.90, 40.98, 29.01, 41.05]),
     'athens': ('ath', [23.615, 37.92, 23.75, 37.995]),
@@ -119,6 +124,13 @@ CITIES = {
     'teotihuacan': [-98.878, 19.662, -98.812, 19.712],
     'tula': [-99.362, 20.042, -99.322, 20.082],
     'cempoala': [-96.415, 19.438, -96.395, 19.455],
+    'cusco': [-72.0, -13.54, -71.95, -13.49],
+    'machupicchu': [-72.557, -13.178, -72.533, -13.148],
+    'ollantaytambo': [-72.282, -13.27, -72.25, -13.245],
+    'pisac': [-71.862, -13.43, -71.832, -13.392],
+    'choquequirao': [-72.885, -13.405, -72.86, -13.38],
+    'vilcashuaman': [-73.965, -13.665, -73.94, -13.642],
+    'huanuco': [-76.832, -9.892, -76.798, -9.858],
     'trier': [6.61, 49.73, 6.675, 49.78],
     'cologne': [6.92, 50.915, 6.99, 50.965],
     'lyon': [4.78, 45.73, 4.86, 45.79],
@@ -184,9 +196,9 @@ def rings(shape):
     return out
 
 
-def pack(coords):
-    """Points in millionths of a degree, each counted from the one before."""
-    now = np.round(np.asarray(coords)[:, :2] * 1e6).astype(int)
+def pack(coords, unit=1e6):
+    """Points in millionths of a degree or smaller units, each counted from the one before."""
+    now = np.round(np.asarray(coords)[:, :2] * unit).astype(int)
     keep = np.r_[True, np.any(np.diff(now, axis=0) != 0, axis=1)]
     now = now[keep]
     return np.vstack([now[:1], np.diff(now, axis=0)]).ravel().tolist()
@@ -215,6 +227,9 @@ class City:
                     self.by[t, named(row)].append(shape)
         self.origin = None
         self.ground = None
+        self.aerial = None
+        # Single stones need more than the usual ten centimetres.
+        self.unit = 1e7 if name == 'stonehenge' else 1e6
 
     def point(self, text):
         if ';' in text:
@@ -236,6 +251,16 @@ class City:
         how, rest = text.split(':', 1)
         if how == 'l':
             return Point(self.point(rest))
+        if how == 'stone':
+            rows, shapes, tree = self.layers['land']
+            return next(shapes[i] for i in tree.query(Point(self.point(rest)), 'intersects') if rows[i]['class'] == 'stone')
+        if how == 'mapped':
+            if self.aerial is None:
+                features = json.loads((source / f'{extract_of(self.name)[0]}_aerial.geojson').read_text())['features']
+                self.aerial = [(f['properties'], shapely.make_valid(shapely.geometry.shape(f['geometry']))) for f in features]
+            layer, words = rest.split(';')
+            field = 'HE_UID' if words.isdigit() else 'MONUMENT_TYPE'
+            return unary_union([s for p, s in self.aerial if p['LAYER'] == layer and re.search(words, p[field] or '')]).intersection(box(*self.box))
         if how in ('at', 'with', 'square'):
             where, least = rest, 0
             if rest.count(',') == 2:
@@ -417,7 +442,7 @@ class City:
                 raise SystemExit(f'{self.name} {number}: nothing inside the box for {text}')
             if kind == 'g':
                 self.ground = shapes[0]
-            elif kind not in 'zyhijrwq':
+            elif kind not in 'zyhijrwqkd':
                 drawn += shapes
             years = [int(first) if first else None, int(last) if last else None]
             if kind == 'z':
@@ -426,7 +451,7 @@ class City:
             if kind == 'y':
                 named_zones.append((shapes[0], years, english.replace(';', '|')))
                 continue
-            items.append(entry(kind, int(rank or 3), years, {'': 0, '~': 1, '?': 2}[sure], english, german, shapes))
+            items.append(entry(kind, int(rank or 3), years, {'': 0, '~': 1, '?': 2}[sure], english, german, shapes, self.unit))
         for zone, years, leave in named_zones:
             for kind, english, german, shape in self.names(zone, leave):
                 if any(shape.intersection(d).area > shape.area / 2 for d in drawn if d.intersects(shape)):
@@ -439,7 +464,7 @@ class City:
             outlines, walls = remains([zone], self.layers['building'], self.layers['infrastructure'], 'a', terraces=terraces)
             outlines = [o for o in outlines if not any(o[2].intersection(d).area > max(o[2].area, d.area) * .9 for d in drawn if d.intersects(o[2]))]
             ruins.append([years, [[pack(r.coords) for r in p] for _, _, s in outlines for p in rings(s)], [pack(w.coords) for w in walls]])
-        return {'items': items, 'ruins': ruins}
+        return {'items': items, 'ruins': ruins, **({} if self.unit == 1e6 else {'unit': int(self.unit)})}
 
 
     def names(self, zone, leave):
@@ -469,7 +494,7 @@ class City:
         return out
 
 
-def entry(kind, rank, years, sure, english, german, shapes):
+def entry(kind, rank, years, sure, english, german, shapes, unit=1e6):
     areas, lines, dots = [], [], []
     for shape in shapes:
         for part in shapely.get_parts(shape):
@@ -487,9 +512,11 @@ def entry(kind, rank, years, sure, english, german, shapes):
     else:
         spot, half = dots[0], 0
     name = '' if english == '-' else english
+    # Stones and pits are small.
+    by = 2e-7 if kind in 'cul' else 2.5e-6
     # A ring that a line closes stays a line; the rings of an area follow each other in one list.
     return [kind, rank, *years, sure, name, german if german and german != '-' else name, round(spot.x, 6), round(spot.y, 6), round(half, 6),
-            [pack(r.coords) for a in areas for p in rings(simple(a)) for r in p], [pack(s.simplify(4e-6).coords) for s in lines]]
+            [pack(r.coords, unit) for a in areas for p in rings(simple(a, by)) for r in p], [pack(s.simplify(4e-6).coords, unit) for s in lines]]
 
 
 def remains(zones, buildings, structures, ancient, more=(), terraces=False):

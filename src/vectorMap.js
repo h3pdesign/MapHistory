@@ -9,7 +9,8 @@ export const strength=alpha=>Math.min(1,alpha*1.8)
 export const veil=size=>Math.max(0,Math.min(1,1.6-size/2500))
 
 export function shape(numbers,unit,skip=0){
-  const n=(numbers.length-skip)/2,points=new Float32Array(n*2)
+  // Units below a millionth of a degree need more digits.
+  const n=(numbers.length-skip)/2,points=new (unit>1e6?Float64Array:Float32Array)(n*2)
   let x=0,y=0
   for(let i=0;i<n;i++){
     x+=numbers[skip+i*2];y+=numbers[skip+i*2+1]
@@ -93,7 +94,7 @@ export function vector(lon,lat,globe,out,i){
 export function vectors(item,globe){
   const key=globe?'round':'flat'
   if(item[key])return item[key]
-  const {points}=item,out=new Float32Array(points.length*1.5)
+  const {points}=item,out=new points.constructor(points.length*1.5)
   for(let i=0,j=0;i<points.length;i+=2,j+=3)vector(points[i],points[i+1],globe,out,j)
   return item[key]=out
 }

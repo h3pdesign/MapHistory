@@ -1,5 +1,6 @@
 import {language} from './i18n.js'
 import {read} from './vectorMap.js'
+import {planOf} from './plans.js'
 
 // What a click or tap on a town or site of a drawn map opens. While a map draws, it adds a mark for each
 // place to view.towns through town() in vectorMap.js. The dates and the names of today come from
@@ -128,11 +129,19 @@ function source(code){
   if(book)return [t(...book),book[2]&&(book[2].startsWith('https')?'':'https://github.com/h3pdesign/MapHistory/blob/main/docs/')+book[2]]
   return {Q:['Wikidata','https://www.wikidata.org/wiki/'+code],p:['Pleiades','https://pleiades.stoa.org/places/'+id],v:['Viabundus','https://doi.org/10.5281/zenodo.25012263'],e:['Open Domesday','https://opendomesday.org/place/'+id+'/']}[code[0]]
 }
-export async function townCard(section,{about}){
+// open(plan) shows the ground plan of the place, where there is one.
+export async function townCard(section,{about},open){
   const make=(tag,text='',name='')=>Object.assign(document.createElement(tag),{textContent:text,className:name})
   const facts=make('dl','','townFacts'),foot=make('div','','townSources')
   section.style.setProperty('--tone',about.colour)
   section.append(make('h2',t(...about.names)),facts,foot)
+  const plan=open&&planOf(about.place,about.names)
+  if(plan){
+    const links=make('div','','tripLinks'),show=make('button',t('Show the ground plan','Grundriss zeigen'),'followRoute')
+    show.onclick=()=>open(plan)
+    links.append(show)
+    foot.before(links)
+  }
   facts.textContent='…'
   const record=await townRecord(about.place)
   if(!section.isConnected)return
