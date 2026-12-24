@@ -49,7 +49,8 @@ export function lanes(routes){
 }
 
 // Set most to leave the map clear while more campaigns than that are visible and none is chosen.
-export function campaignMap(draw,file,most=Infinity){
+// Sides in the set hidden are left out.
+export function campaignMap(draw,file,most=Infinity,hidden=new Set()){
   let data,loading,focus=null,buttons=[]
   const at=[0,0,0]
   function load(){
@@ -77,7 +78,7 @@ export function campaignMap(draw,file,most=Infinity){
     focus=next
     for(const b of buttons)b.setAttribute('aria-pressed',String(b.campaign===(focus?.campaign||null)))
   }
-  const routes=(campaigns,years)=>campaigns.flatMap(c=>c.routes).filter(r=>focus||!years||overlaps(r.years,years))
+  const routes=(campaigns,years)=>campaigns.flatMap(c=>c.routes).filter(r=>!hidden.has(r.side)&&(focus||!years||overlaps(r.years,years)))
   function base(ctx,view){
     if(!data)return
     const {size,seen,place}=begin(ctx,view),campaigns=visible(view.years),solid=strength(view.alpha)

@@ -1,0 +1,195 @@
+import {begin,course,free,read,shape,strength,vectors,write} from './vectorMap.js'
+import {campaignMap,overlaps,smooth} from './campaignMap.js'
+import {language} from './i18n.js'
+
+// Overseas empires: possessions, posts and trade lanes that change with the timeline, below dated voyages
+// and conquests. Each empire has a button to show or hide it.
+//   colonialMap(draw,'expansion')
+// reads public/expansion/map.json and, for the voyages, public/campaigns/expansion.json. scripts/expansion.py
+// builds the first and offers fitted() and pack() to other scripts.
+//   span     first and last year of the data. The map shows the last visible year, no later than this span
+//   powers   {letter:[colour,English name,German name]}. The campaign file should use the same letters as sides
+//   empires  letters that get a button. The others appear only as later owners of a post
+//   shapes   [power,first year,last year,rings], points in 1/1000 of a degree, each from the one before
+//   names    [English,German,longitude,latitude,power,first year,last year,width in degrees].
+//            Power "" marks peoples and states that kept their own land, written in italics
+//   posts    [rank 0-2,longitude,latitude,English,German,kind,[[power,first year,last year],...]].
+//            Kinds: c seat of government, f fort, p port or trading post, m mission, s mine
+//   lanes    [English,German,power,kind,first year,last year,line]. Kind t trade, e transport of enslaved people.
+//            Longitudes beyond 180 continue across the date line
+const ink={border:'#4a342c',text:'#33211a',people:'#4d4a6b',slave:'#3b2430',halo:'#fbf5e4'}
+// Screen pixels per degree from which each class of post appears.
+const steps=[3.5,9,22],serif='Georgia,"Times New Roman",serif'
+// With more groups of voyages than this in view, only a chosen one is drawn.
+const MOST=4
+const t=(en,de)=>language==='de'&&de||en
+// The year whose state the map shows.
+export const stateYear=(years,[first,last])=>Math.max(first,Math.min(last,years?years[1]:last))
+export const during=(year,[first,last])=>first<=year&&year<=last
+export const holder=(owners,year)=>owners.find(([,first,last])=>during(year,[first,last]))?.[0]
+
+export function colonialMap(draw,folder){
+  const at=[0,0,0],hidden=new Set(),campaigns=campaignMap(draw,folder,MOST,hidden)
+  let map,loading,note,noted
+  function load(){
+    return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
+      map={
+        span:data.span,powers:data.powers,empires:data.empires,
+        shapes:data.shapes.map(([power,first,last,rings])=>({power,years:[first,last],rings:rings.map(r=>shape(r,1000))})),
+        names:data.names.map(([en,de,lon,lat,power,first,last,wide])=>({en,de,power,years:[first,last],wide,points:[lon,lat]})),
+        posts:data.posts.map(([rank,lon,lat,en,de,kind,owners])=>({rank,en,de,kind,owners,points:[lon,lat]})),
+        lanes:data.lanes.map(([en,de,power,kind,first,last,line])=>{
+          const points=smooth(shape(line,1000).points),pairs=[]
+          for(let i=0;i<points.length;i+=2)pairs.push([points[i],points[i+1]])
+          return Object.assign(course(pairs),{en,de,power,slaves:kind==='e',years:[first,last]})
+        })
+      }
+    }).catch(error=>{loading=null;throw error})
+  }
+  // Trade lanes of the visible years, but of a long view only those still in use at its end.
+  const lanes=(years,year)=>map.lanes.filter(l=>!hidden.has(l.power)&&(!years||years[1]-years[0]>60?during(year,l.years):overlaps(l.years,years)))
+  function explain(year){
+    if(!note||noted===year+language)return
+    noted=year+language
+    note.textContent=t(`Possessions and posts as they stood in ${year}. Move the timeline to follow them.`,`Besitzungen und Stützpunkte im Stand von ${year}. Die Zeitleiste zeigt andere Jahre.`)
+  }
+  function base(ctx,view){
+    if(!map)return
+    const {size,seen,line,ring}=begin(ctx,view),{alpha,years}=view,solid=strength(alpha),year=stateYear(years,map.span)
+    if(!view.together)explain(year)
+    ctx.save()
+    ctx.lineJoin=ctx.lineCap='round'
+    for(const {power,years,rings} of map.shapes){
+      if(hidden.has(power)||!during(year,years))continue
+      const near=rings.filter(seen)
+      if(!near.length)continue
+      ctx.beginPath()
+      near.forEach(ring)
+      ctx.globalAlpha=alpha*.26;ctx.fillStyle=ink.halo;ctx.fill('evenodd')
+      ctx.globalAlpha=alpha*.56;ctx.fillStyle=map.powers[power][0];ctx.fill('evenodd')
+      // Inland limits are only known roughly, so they are soft.
+      ctx.globalAlpha=solid*.55;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
+    }
+    const width=Math.max(1,Math.min(2.6,.8+Math.log2(size/3)*.4))
+    for(const l of lanes(years,year)){
+      if(!seen(l))continue
+      ctx.beginPath()
+      line(l)
+      ctx.setLineDash([])
+      ctx.globalAlpha=solid*.55;ctx.strokeStyle=ink.halo;ctx.lineWidth=width+1.8;ctx.stroke()
+      ctx.globalAlpha=solid*.9;ctx.strokeStyle=map.powers[l.power][0];ctx.lineWidth=width
+      ctx.setLineDash(l.slaves?[1,width*2.8]:[width*5,width*2.6]);ctx.stroke()
+    }
+    ctx.restore()
+    campaigns.base(ctx,view)
+  }
+  function symbol(ctx,kind,x,y,r,colour){
+    ctx.beginPath()
+    if(kind==='f')ctx.rect(x-r,y-r,2*r,2*r)
+    else if(kind==='s'){ctx.moveTo(x,y-r*1.35);ctx.lineTo(x+r*1.35,y);ctx.lineTo(x,y+r*1.35);ctx.lineTo(x-r*1.35,y);ctx.closePath()}
+    else if(kind==='m'){ctx.moveTo(x,y-r*1.3);ctx.lineTo(x+r*1.3,y+r);ctx.lineTo(x-r*1.3,y+r);ctx.closePath()}
+    else ctx.arc(x,y,kind==='c'?r*1.25:r,0,7)
+    ctx.fillStyle=colour;ctx.fill()
+    ctx.strokeStyle=kind==='c'?ink.text:ink.halo;ctx.lineWidth=kind==='c'?1.6:1.2;ctx.stroke()
+  }
+  function places(ctx,view,boxes=[]){
+    if(!map)return
+    const {size,place,seen}=begin(ctx,view),{globe,w,h,years}=view,taken=boxes,year=stateYear(years,map.span)
+    campaigns.places(ctx,view,taken)
+    const spot=(p,edge)=>{
+      place(vectors(p,globe),0,at)
+      return at[2]>.05&&at[0]>edge&&at[0]<w-edge&&at[1]>edge&&at[1]<h-edge
+    }
+    ctx.save()
+    ctx.globalAlpha=strength(view.alpha)
+    ctx.textBaseline='middle';ctx.lineJoin='round'
+    let named=0
+    function posts(low,high){
+      ctx.textAlign='left'
+      for(const p of map.posts){
+        if(p.rank<low||p.rank>high||size<steps[p.rank])continue
+        const power=holder(p.owners,year)
+        // A post that passed to another power stays visible with either of its empires.
+        if(!power||p.owners.every(([o])=>hidden.has(o)||!map.empires.includes(o))||hidden.has(power)||!spot(p,4))continue
+        const [x,y]=at,r=[3.7,3.1,2.6][p.rank],type=[12.5,11.5,11][p.rank]
+        if(!free(taken,[x-r,y-r,x+r,y+r]))continue
+        taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
+        symbol(ctx,p.kind,x,y,r,map.powers[power][0])
+        if(named>=140)continue
+        const name=t(p.en,p.de)
+        ctx.font=`${p.rank?500:700} ${type}px ${serif}`
+        const wide=ctx.measureText(name).width
+        for(const [left,mid] of [[x+r+4,y],[x-r-4-wide,y],[x-wide/2,y-r-type*.8],[x-wide/2,y+r+type*.8]]){
+          const area=[left-2,mid-type/2-2,left+wide+2,mid+type/2+2]
+          if(area[0]<2||area[2]>w-2||area[1]<2||area[3]>h-2||!free(taken,area))continue
+          taken.push(area);named++
+          write(ctx,name,left,mid,ink.text,ink.halo)
+          break
+        }
+      }
+    }
+    function names(items,letters){
+      ctx.textAlign='center'
+      for(const p of items){
+        if(!during(year,p.years)||hidden.has(p.power)||!spot(p,0))continue
+        const [x,y]=at,own=Boolean(p.power),name=own?t(p.en,p.de).toUpperCase():t(p.en,p.de),tall=own?letters:letters*.95
+        ctx.font=`${own?600:'italic 500'} ${tall}px ${serif}`
+        if('letterSpacing' in ctx)ctx.letterSpacing=tall*(own?.1:.03)+'px'
+        const wide=ctx.measureText(name).width
+        if(wide<=Math.max(own?40:0,p.wide*size*1.25))for(const shift of [0,-1.4,1.4,-2.8,2.8]){
+          const mid=y+shift*tall,area=[x-wide/2-2,mid-tall*.6,x+wide/2+2,mid+tall*.6]
+          if(!free(taken,area))continue
+          taken.push(area)
+          write(ctx,name,x,mid,own?ink.text:ink.people,ink.halo,2.6)
+          break
+        }
+        if('letterSpacing' in ctx)ctx.letterSpacing='0px'
+      }
+    }
+    const letters=Math.min(19,9+Math.max(0,Math.log2(size/4))*2)
+    posts(0,0)
+    if(size<400)names(map.names,letters)
+    posts(1,1)
+    if(size>4&&!view.together){
+      ctx.textAlign='left'
+      ctx.font=`italic 600 11.5px ${serif}`
+      for(const l of lanes(years,year)){
+        if(!seen(l))continue
+        const v=vectors(l,globe),turn=place.turn?.(l),name=t(l.en,l.de),wide=ctx.measureText(name).width
+        for(const part of [.5,.4,.6,.3,.7,.2,.8]){
+          place(v,Math.round(part*(v.length/3-1))*3,at,turn)
+          const x=at[0]+7,y=at[1]-9,area=[x-2,y-8,x+wide+2,y+8]
+          if(at[2]<.05||area[0]<2||area[2]>w-2||area[1]<2||area[3]>h-2||!free(taken,area))continue
+          taken.push(area)
+          write(ctx,name,x,y,l.slaves?ink.slave:map.powers[l.power][0],ink.halo,3.2)
+          break
+        }
+      }
+    }
+    posts(2,2)
+    ctx.restore()
+  }
+  // A button for each empire, the year of the map, a key, and the groups of voyages.
+  function controls(host,api){
+    const make=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text})
+    const heading=make('div',t('Empires','Reiche')),list=make('div'),key=make('div'),box=make('div')
+    heading.className='atlasHeading';list.className='campaigns';key.className='campaignKey'
+    note=make('small');noted=''
+    list.append(...map.empires.map(power=>{
+      const [colour,...name]=map.powers[power],b=make('button',t(...name))
+      b.style.borderLeft='5px solid '+colour
+      b.setAttribute('aria-pressed',String(!hidden.has(power)))
+      b.onclick=()=>{
+        if(!hidden.delete(power))hidden.add(power)
+        b.setAttribute('aria-pressed',String(!hidden.has(power)))
+        draw()
+      }
+      return b
+    }))
+    key.append(make('small',t('● Port   ■ Fort   ◆ Mine   ▲ Mission   ╌╌ Trade   ····· Enslaved people','● Hafen   ■ Fort   ◆ Bergwerk   ▲ Mission   ╌╌ Handel   ····· Versklavte Menschen')))
+    campaigns.controls(box,api)
+    host.append(heading,list,note,key,...box.childNodes)
+    draw()
+  }
+  return {load,base,places,controls}
+}
