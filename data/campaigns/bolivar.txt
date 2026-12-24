@@ -1,0 +1,197 @@
+# Campaigns of the wars of independence in South America, 1780 to 1830. Format in scripts/campaigns.py.
+# Towns, passes and battlefields follow the accounts listed in the README. The lines between them are schematic,
+# and so are all courses at sea.
+title | Campaigns and journeys | Feldzüge und Reisen
+side V | #1f4e9c | Venezuela, New Granada and Colombia | Venezuela, Neugranada und Kolumbien
+side A | #1f7f86 | Río de la Plata and Chile | Río de la Plata und Chile
+side S | #b3401f | Spain and royalists | Spanien und Königstreue
+side I | #6d4a8c | Indigenous risings | Indigene Aufstände
+side B | #3f7d3a | Portugal and Brazil | Portugal und Brasilien
+side O | #a0760c | Banda Oriental | Banda Oriental
+side P | #96356b | Peru | Peru
+side E | #7b2233 | British | Briten
+
+= amaru1780 | 1780-1781 | -70.3,-14.9,40 | 1780–81 Túpac Amaru and Túpac Katari | 1780–81 Túpac Amaru und Túpac Katari
+I a | Túpac Amaru to Lake Titicaca | Túpac Amaru zum Titicacasee | November–December 1780 | November–Dezember 1780 | Tungasuca -71.47,-14.16; Sangarará -71.60,-13.95; Tinta -71.41,-14.14; Lampa -70.37,-15.36; Azángaro -70.20,-14.91
+I a | March on Cuzco | Marsch auf Cuzco | December 1780–January 1781 | Dezember 1780–Januar 1781 | Azángaro -70.20,-14.91; Tinta -71.41,-14.14; Cuzco -71.98,-13.52
+S a 1781 | Army from Lima | Heer aus Lima | early 1781 | Anfang 1781 | Lima -77.04,-12.05; Jauja -75.50,-11.78; Huamanga -74.22,-13.16; Andahuaylas -73.39,-13.66; Abancay -72.88,-13.64; Cuzco -71.98,-13.52; Tinta -71.41,-14.14
+I a 1781 | Siege of La Paz | Belagerung von La Paz | 1781 | 1781 | Azángaro -70.20,-14.91; Sorata -68.65,-15.77; LaPaz -68.13,-16.50
+
+= comuneros1781 | 1781 | -73.6,5.8,60 | 1781 March of the Comuneros | 1781 Marsch der Comuneros
+V a | Comuneros march on the capital | Comuneros ziehen zur Hauptstadt | spring 1781 | Frühjahr 1781 | Socorro -73.26,6.47; Vélez -73.67,6.01; Zipaquirá -74.00,5.02
+
+= bolivar1799 | 1799-1807 | -40,30,3.2 | 1799–1807 Bolívar’s journeys as a young man | 1799–1807 Bolívars Reisen als junger Mann
+V j | First journey to Spain | Erste Reise nach Spanien | 1799 | 1799 | LaGuaira -66.93,10.62; -70,14; -76,17.2; -84.5,20.8; -90,22; Veracruz -96.1,19.2; -92,22.8; Havana -82.36,23.2; -79.6,27; -72,34; -40,42; -10,44.5; Santoña -3.45,43.45; Madrid -3.70,40.42
+V j 1803-1805 | Madrid, Paris and Rome | Madrid, Paris und Rom | 1803–1805 | 1803–1805 | LaGuaira -66.93,10.62; -66,14; -55,25; -35,35; -10,36.4; Cádiz -6.3,36.53; Madrid -3.70,40.42; Bayonne -1.47,43.49; Paris 2.35,48.86; Lyon 4.83,45.76; Milan 9.19,45.46; Rome 12.5,41.9
+V j 1806-1807 | Home by way of the United States | Heimkehr über die Vereinigten Staaten | 1806–1807 | 1806–1807 | Paris 2.35,48.86; Hamburg 9.99,53.55; 7.5,54.2; 2,51.6; -6,49; -35,43; -60,42; Boston -70.9,42.36; New York -74.0,40.71; Philadelphia -75.16,39.95; Charleston -79.93,32.78; -75,28; -68.5,20; -67.8,14; LaGuaira -66.93,10.62
+
+= miranda1806 | 1806 | -70,16,8 | 1806 Miranda’s expedition | 1806 Mirandas Expedition
+V s | From New York to Venezuela | Von New York nach Venezuela | February–April 1806 | Februar–April 1806 | New York -73.9,40.5; -70,33; -72.8,22; -74.3,19.5; -74.7,18.2; Jacmel -72.54,18.20; -72,15; Aruba -70.05,12.65; -69,12.8; -68.2,10.8
+V s | Landing near Coro | Landung bei Coro | July–August 1806 | Juli–August 1806 | Barbados -59.65,13.10; -61,12.4; Port of Spain -61.55,10.68; -62.5,11.2; -66,12.4; La Vela -69.57,11.50
+
+= plate1806 | 1806-1807 | -57.4,-34.8,60 | 1806–07 British invasions of the Río de la Plata | 1806–07 Britische Angriffe am Río de la Plata
+E s | Popham and Beresford | Popham und Beresford | April–June 1806 | April–Juni 1806 | Cape Town 18.3,-33.9; 5,-26; St Helena -5.7,-15.95; -25,-26; -45,-34.5; -55,-35.6; Quilmes -58.22,-34.72; Buenos Aires -58.37,-34.61
+S a | Liniers retakes Buenos Aires | Liniers erobert Buenos Aires zurück | August 1806 | August 1806 | Montevideo -56.20,-34.92; San José -56.71,-34.34; Colonia -57.85,-34.47; Buenos Aires -58.37,-34.61
+E a 1807 | Whitelocke | Whitelocke | June–July 1807 | Juni–Juli 1807 | Montevideo -56.20,-34.92; -57.2,-34.75; Ensenada -57.90,-34.84; Quilmes -58.22,-34.72; Buenos Aires -58.37,-34.61
+
+= uppperu1810 | 1810-1811 | -65,-24,13 | 1810–11 Buenos Aires in Upper Peru | 1810–11 Buenos Aires in Oberperu
+A a | Balcarce and Castelli | Balcarce und Castelli | July 1810–June 1811 | Juli 1810–Juni 1811 | Buenos Aires -58.37,-34.61; Rosario -60.65,-32.95; Córdoba -64.18,-31.42; Santiago del Estero -64.26,-27.78; Tucumán -65.21,-26.84; Salta -65.41,-24.78; Jujuy -65.30,-24.19; Humahuaca -65.35,-23.21; Tupiza -65.72,-21.44; Suipacha -65.61,-21.55; Cotagaita -65.66,-20.82; Potosí -65.75,-19.59; Oruro -67.11,-17.97; LaPaz -68.13,-16.50; Huaqui -68.919,-16.629
+S a 1811 | Goyeneche | Goyeneche | June–August 1811 | Juni–August 1811 | Puno -70.02,-15.84; Huaqui -68.919,-16.629; Oruro -67.11,-17.97; Sipe-Sipe -66.35,-17.45; Cochabamba -66.16,-17.39
+A r 1811 | Retreat to Tucumán | Rückzug nach Tucumán | after June 1811 | nach Juni 1811 | Huaqui -68.919,-16.629; Oruro -67.11,-17.97; Potosí -65.75,-19.59; Tupiza -65.72,-21.44; Humahuaca -65.35,-23.21; Jujuy -65.30,-24.19; Salta -65.41,-24.78; Tucumán -65.21,-26.84
+
+= paraguay1811 | 1810-1811 | -58,-29.5,22 | 1810–11 Belgrano in Paraguay | 1810–11 Belgrano in Paraguay
+A a | Belgrano | Belgrano | autumn 1810–January 1811 | Herbst 1810–Januar 1811 | Buenos Aires -58.37,-34.61; Rosario -60.65,-32.95; Paraná -60.52,-31.73; Curuzú Cuatiá -58.05,-29.79; Candelaria -55.75,-27.46; Paraguarí -57.15,-25.62
+A r 1811 | Retreat over the Paraná | Rückzug über den Paraná | January–March 1811 | Januar–März 1811 | Paraguarí -57.15,-25.62; Tacuarí -56.27,-27.2; Candelaria -55.75,-27.46
+
+= oriental1811 | 1811-1812 | -57,-33,30 | 1811–12 Artigas and the exodus | 1811–12 Artigas und der Auszug
+O a | Artigas besieges Montevideo | Artigas belagert Montevideo | April–May 1811 | April–Mai 1811 | Colonia -57.85,-34.47; San José -56.71,-34.34; LasPiedras -56.22,-34.73; Montevideo -56.20,-34.92
+O r | Exodus of the people | Auszug des Volkes | from October 1811 | ab Oktober 1811 | Montevideo -56.20,-34.92; San José -56.71,-34.34; Paysandú -58.08,-32.32; Salto -57.97,-31.38; Ayuí -58.02,-31.15
+B a 1811 | Portuguese intervention | Portugiesisches Eingreifen | 1811 | 1811 | RioGrande -52.10,-32.04; SantaTeresa -53.55,-33.97; Maldonado -54.95,-34.90
+
+= monteverde1812 | 1812 | -68.2,10.3,50 | 1812 Fall of the First Republic | 1812 Ende der Ersten Republik
+S a | Monteverde | Monteverde | March–July 1812 | März–Juli 1812 | Coro -69.67,11.41; Carora -70.08,10.17; Barquisimeto -69.32,10.07; SanCarlos -68.59,9.66; Valencia -68.01,10.18; LaVictoria -67.33,10.23; Caracas -66.91,10.50
+V a | Miranda | Miranda | May–June 1812 | Mai–Juni 1812 | Caracas -66.91,10.50; LaVictoria -67.33,10.23; Valencia -68.01,10.18
+
+= belgrano1812 | 1812-1814 | -65.5,-22.5,22 | 1812–14 Belgrano in the north | 1812–14 Belgrano im Norden
+S a 1812 | Tristán | Tristán | August–September 1812 | August–September 1812 | Tupiza -65.72,-21.44; Humahuaca -65.35,-23.21; Jujuy -65.30,-24.19; Salta -65.41,-24.78; Tucumán -65.21,-26.84
+A a 1813 | Belgrano | Belgrano | February–October 1813 | Februar–Oktober 1813 | Tucumán -65.21,-26.84; Salta -65.41,-24.78; Jujuy -65.30,-24.19; Humahuaca -65.35,-23.21; Tupiza -65.72,-21.44; Potosí -65.75,-19.59; Vilcapugio -66.559,-19.039
+S a 1813-1814 | Pezuela | Pezuela | October 1813–1814 | Oktober 1813–1814 | Oruro -67.11,-17.97; Vilcapugio -66.559,-19.039; Ayohuma -66.127,-18.855; Potosí -65.75,-19.59; Tupiza -65.72,-21.44; Humahuaca -65.35,-23.21; Jujuy -65.30,-24.19; Salta -65.41,-24.78
+A r 1813-1814 | Belgrano’s retreat | Belgranos Rückzug | November 1813–January 1814 | November 1813–Januar 1814 | Vilcapugio -66.559,-19.039; Ayohuma -66.127,-18.855; Potosí -65.75,-19.59; Tupiza -65.72,-21.44; Humahuaca -65.35,-23.21; Jujuy -65.30,-24.19; Salta -65.41,-24.78; Tucumán -65.21,-26.84
+A a 1814 | Arenales | Arenales | 1814 | 1814 | Cochabamba -66.16,-17.39; LaFlorida -63.381,-18.564; SantaCruz -63.18,-17.79
+
+= admirable1813 | 1812-1813 | -71.5,9.3,24 | 1813 Bolívar’s Admirable Campaign | 1813 Bolívars Bewundernswerter Feldzug
+V a | Bolívar up the Magdalena | Bolívar den Magdalena hinauf | December 1812–February 1813 | Dezember 1812–Februar 1813 | Cartagena -75.55,10.42; Barrancas -74.94,10.25; Tenerife -74.86,9.90; Mompox -74.43,9.24; Ocaña -73.36,8.23; Cúcuta -72.51,7.89
+V a 1813 | Bolívar to Caracas | Bolívar nach Caracas | May–August 1813 | Mai–August 1813 | Cúcuta -72.51,7.89; San Cristóbal -72.23,7.77; Mérida -71.14,8.59; Trujillo -70.43,9.37; Guanare -69.74,9.04; Barinas -70.21,8.62; Araure -69.22,9.57; SanCarlos -68.59,9.66; Valencia -68.01,10.18; LaVictoria -67.33,10.23; Caracas -66.91,10.50
+V a 1813 | Mariño in the east | Mariño im Osten | January–August 1813 | Januar–August 1813 | Güiria -62.30,10.57; Maturín -63.18,9.75; Cumaná -64.18,10.46; Barcelona -64.69,10.13
+
+= boves1814 | 1814 | -65.9,9.8,40 | 1814 Boves and the end of the Second Republic | 1814 Boves und das Ende der Zweiten Republik
+S a | Boves | Boves | February–December 1814 | Februar–Dezember 1814 | Calabozo -67.43,8.92; LaPuerta -67.38,9.95; Villa de Cura -67.49,10.04; LaVictoria -67.33,10.23; Caracas -66.91,10.50; Barcelona -64.69,10.13; Cumaná -64.18,10.46; Urica -64.00,9.72; Maturín -63.18,9.75
+V r | Bolívar and the flight from Caracas | Bolívar und die Flucht aus Caracas | July–September 1814 | Juli–September 1814 | Caracas -66.91,10.50; -65.9,10.25; Barcelona -64.69,10.13; Aragua de Barcelona -64.83,9.46; Barcelona -64.69,10.13; Cumaná -64.18,10.46; Carúpano -63.25,10.67
+S a | Morales | Morales | August 1814 | August 1814 | Calabozo -67.43,8.92; Aragua de Barcelona -64.83,9.46; Barcelona -64.69,10.13
+
+= narino1813 | 1813-1814 | -75.8,3,40 | 1813–14 Nariño marches on Pasto | 1813–14 Nariño zieht gegen Pasto
+V a | Nariño | Nariño | September 1813–May 1814 | September 1813–Mai 1814 | Bogotá -74.07,4.60; LaPlata -75.89,2.39; Popayán -76.61,2.44; Patía -77.05,2.10; Pasto -77.28,1.21
+
+= chile1813 | 1813-1814 | -72,-35.5,28 | 1813–14 Spain retakes Chile | 1813–14 Spanien erobert Chile zurück
+S a | Pareja and Gaínza | Pareja und Gaínza | March 1813–May 1814 | März 1813–Mai 1814 | Chiloé -73.83,-41.87; -74.2,-40.8; Valdivia -73.42,-39.86; -73.9,-38.6; Talcahuano -73.11,-36.72; Concepción -73.05,-36.83; Chillán -72.10,-36.61; Talca -71.66,-35.43
+A a | Carrera and O’Higgins | Carrera und O’Higgins | April 1813–March 1814 | April 1813–März 1814 | Santiago -70.65,-33.45; Rancagua -70.74,-34.17; Talca -71.66,-35.43; San Carlos -71.96,-36.42; Membrillar -72.25,-36.55; Concepción -73.05,-36.83
+S a 1814 | Osorio | Osorio | August–October 1814 | August–Oktober 1814 | Callao -77.15,-12.06; -78.5,-16; -76.5,-28; -74.2,-35.5; Talcahuano -73.11,-36.72; Chillán -72.10,-36.61; Talca -71.66,-35.43; Rancagua -70.74,-34.17; Santiago -70.65,-33.45
+A r 1814 | Flight over the Andes | Flucht über die Anden | October 1814 | Oktober 1814 | Santiago -70.65,-33.45; Chacabuco -70.69,-33.00; LosAndes -70.60,-32.83; La Cumbre -70.08,-32.82; Uspallata -69.35,-32.59; Mendoza -68.84,-32.89
+
+= pumacahua1814 | 1814-1815 | -71.5,-14.8,28 | 1814–15 Rebellion of Cuzco | 1814–15 Aufstand von Cuzco
+I a | To Huamanga | Nach Huamanga | August–September 1814 | August–September 1814 | Cuzco -71.98,-13.52; Abancay -72.88,-13.64; Andahuaylas -73.39,-13.66; Huamanga -74.22,-13.16
+I a | To La Paz | Nach La Paz | August–September 1814 | August–September 1814 | Cuzco -71.98,-13.52; Tinta -71.41,-14.14; Puno -70.02,-15.84; LaPaz -68.13,-16.50
+I a | Pumacahua to Arequipa | Pumacahua nach Arequipa | November 1814 | November 1814 | Cuzco -71.98,-13.52; Tinta -71.41,-14.14; Arequipa -71.54,-16.40
+S a | Ramírez | Ramírez | late 1814–March 1815 | Ende 1814–März 1815 | Oruro -67.11,-17.97; LaPaz -68.13,-16.50; Puno -70.02,-15.84; Arequipa -71.54,-16.40; Lampa -70.37,-15.36; Cuzco -71.98,-13.52
+
+= morillo1815 | 1815-1816 | -72,8.5,18 | 1815–16 Morillo’s reconquest | 1815–16 Morillos Rückeroberung
+S s 1815 | Morillo’s fleet from Cádiz | Morillos Flotte aus Cádiz | February–April 1815 | Februar–April 1815 | Cádiz -6.4,36.5; Canaries -17.5,28.6; -35,18; -56,11.8; Carúpano -63.25,10.67; Margarita -63.79,11.00
+S s 1815 | To Santa Marta and Cartagena | Nach Santa Marta und Cartagena | May–August 1815 | Mai–August 1815 | Margarita -63.79,11.00; -65,10.9; LaGuaira -66.93,10.62; PuertoCabello -68.01,10.48; -69.4,12.4; -72,12.7; SantaMarta -74.21,11.24; -75.2,11.1; Cartagena -75.55,10.42
+S a 1816 | Morillo to Bogotá | Morillo nach Bogotá | February–May 1816 | Februar–Mai 1816 | Cartagena -75.55,10.42; Barrancas -74.94,10.25; Mompox -74.43,9.24; Ocaña -73.36,8.23; Cachirí -73.00,7.50; Girón -73.17,7.07; Socorro -73.26,6.47; Zipaquirá -74.00,5.02; Bogotá -74.07,4.60
+
+= rondeau1815 | 1815 | -65.8,-21.5,24 | 1815 Rondeau in Upper Peru | 1815 Rondeau in Oberperu
+A a | Rondeau | Rondeau | 1815 | 1815 | Jujuy -65.30,-24.19; Humahuaca -65.35,-23.21; Tupiza -65.72,-21.44; Potosí -65.75,-19.59; Cochabamba -66.16,-17.39; Sipe-Sipe -66.35,-17.45
+S a | Pezuela | Pezuela | November 1815 | November 1815 | Oruro -67.11,-17.97; Sipe-Sipe -66.35,-17.45
+
+= cayes1816 | 1815-1817 | -69,13.5,15 | 1815–17 Bolívar in exile and return | 1815–17 Bolívar im Exil und Rückkehr
+V s 1815 | Into exile | Ins Exil | May–December 1815 | Mai–Dezember 1815 | Cartagena -75.55,10.42; -76.2,12; Kingston -76.79,17.95; -75.6,17.6; LesCayes -73.75,18.18
+V s 1816 | Expedition from Haiti | Expedition aus Haiti | March–July 1816 | März–Juli 1816 | LesCayes -73.75,18.18; -71,16.6; -63.6,17.2; -62.8,14; JuanGriego -63.97,11.09; -63.4,11.3; Carúpano -63.25,10.67; -65,11.4; Ocumare -67.77,10.49
+V s 1816 | Second expedition from Haiti | Zweite Expedition aus Haiti | December 1816 | Dezember 1816 | Jacmel -72.54,18.20; -70,15; -65,12.2; JuanGriego -63.97,11.09; -64.4,10.8; Barcelona -64.69,10.13
+V a 1817 | To the Orinoco | Zum Orinoco | spring 1817 | Frühjahr 1817 | Barcelona -64.69,10.13; Aragua de Barcelona -64.83,9.46; Angostura -63.55,8.14; San Félix -62.622,8.318
+
+= banda1816 | 1816-1820 | -55.5,-32.5,30 | 1816–20 Portuguese conquest of the Banda Oriental | 1816–20 Portugal erobert die Banda Oriental
+B a 1816-1817 | Lecor | Lecor | August 1816–January 1817 | August 1816–Januar 1817 | RioGrande -52.10,-32.04; SantaTeresa -53.55,-33.97; IndiaMuerta -54.295,-34.094; Maldonado -54.95,-34.90; Montevideo -56.20,-34.92
+O r 1820 | Artigas goes into exile | Artigas geht ins Exil | 1820 | 1820 | Tacuarembó -55.692,-31.093; Salto -57.97,-31.38; Curuzú Cuatiá -58.05,-29.79; Candelaria -55.75,-27.46; Asunción -57.64,-25.28
+
+= andes1817 | 1817 | -70,-32.3,32 | 1817 San Martín crosses the Andes | 1817 San Martín überquert die Anden
+A a | San Martín and O’Higgins over Los Patos | San Martín und O’Higgins über Los Patos | January–February 1817 | Januar–Februar 1817 | Mendoza -68.84,-32.89; Yalguaraz -69.35,-32.13; Los Patos Pass -70.17,-32.33; Putaendo -70.72,-32.63; Chacabuco -70.69,-33.00; Santiago -70.65,-33.45
+A a | Las Heras over Uspallata | Las Heras über Uspallata | January–February 1817 | Januar–Februar 1817 | Mendoza -68.84,-32.89; Uspallata -69.35,-32.59; La Cumbre -70.08,-32.82; LosAndes -70.60,-32.83; Chacabuco -70.69,-33.00
+A a | Cabot | Cabot | January–February 1817 | Januar–Februar 1817 | SanJuan -68.52,-31.54; Guana Pass -70.05,-30.02; LaSerena -71.25,-29.90
+A a | Zelada and Dávila | Zelada und Dávila | January–February 1817 | Januar–Februar 1817 | LaRioja -66.86,-29.41; Comecaballos Pass -69.28,-28.15; Copiapó -70.33,-27.37
+A a | Lemos | Lemos | January–February 1817 | Januar–Februar 1817 | Mendoza -68.84,-32.89; Portillo Pass -69.88,-33.62; Santiago -70.65,-33.45
+A a | Freire | Freire | January–February 1817 | Januar–Februar 1817 | Mendoza -68.84,-32.89; SanRafael -68.33,-34.62; Planchón Pass -70.52,-35.21; Talca -71.66,-35.43
+
+= chile1818 | 1817-1818 | -72,-35,34 | 1817–18 Cancha Rayada and Maipú | 1817–18 Cancha Rayada und Maipú
+A a 1817 | O’Higgins in the south | O’Higgins im Süden | 1817 | 1817 | Santiago -70.65,-33.45; Rancagua -70.74,-34.17; Talca -71.66,-35.43; Chillán -72.10,-36.61; Concepción -73.05,-36.83; Talcahuano -73.11,-36.72
+S a 1818 | Osorio | Osorio | January–April 1818 | Januar–April 1818 | Talcahuano -73.11,-36.72; Concepción -73.05,-36.83; Chillán -72.10,-36.61; Talca -71.66,-35.43; CanchaRayada -71.62,-35.39; Rancagua -70.74,-34.17; Maipú -70.772,-33.501
+S r 1818 | Osorio’s flight | Osorios Flucht | April 1818 | April 1818 | Maipú -70.772,-33.501; -71.7,-33.9; -72.6,-35.4; Concepción -73.05,-36.83; Talcahuano -73.11,-36.72
+
+= llanos1818 | 1818 | -66.6,9,40 | 1818 Bolívar and Páez in the plains | 1818 Bolívar und Páez in den Ebenen
+V a | Bolívar | Bolívar | January–March 1818 | Januar–März 1818 | Angostura -63.55,8.14; -65.6,7.7; San Fernando de Apure -67.47,7.89; Calabozo -67.43,8.92; Villa de Cura -67.49,10.04; LaVictoria -67.33,10.23
+V r | Retreat after La Puerta | Rückzug nach La Puerta | March 1818 | März 1818 | LaVictoria -67.33,10.23; LaPuerta -67.38,9.95; Calabozo -67.43,8.92; San Fernando de Apure -67.47,7.89
+S a | Morillo | Morillo | March 1818 | März 1818 | Valencia -68.01,10.18; Villa de Cura -67.49,10.04; LaPuerta -67.38,9.95
+
+= boyaca1819 | 1819 | -70.5,6.6,30 | 1819 Bolívar crosses the Andes to Boyacá | 1819 Bolívar über die Anden nach Boyacá
+V a | Bolívar | Bolívar | May–August 1819 | Mai–August 1819 | Mantecal -69.13,7.56; Guasdualito -70.73,7.24; Tame -71.73,6.46; Pore -71.99,5.73; Paya -72.42,5.63; Páramo de Pisba -72.55,5.95; Socha -72.69,6.00; Gámeza -72.81,5.80; Pantano de Vargas -73.08,5.74; Tunja -73.36,5.54; Boyacá -73.43,5.45; Bogotá -74.07,4.60
+S r | Viceroy Sámano flees | Vizekönig Sámano flieht | August 1819 | August 1819 | Bogotá -74.07,4.60; Guaduas -74.60,5.07; Honda -74.74,5.21; Mompox -74.43,9.24; Cartagena -75.55,10.42
+V a | Bolívar returns to Angostura | Bolívar kehrt nach Angostura zurück | autumn 1819 | Herbst 1819 | Bogotá -74.07,4.60; Tunja -73.36,5.54; Socorro -73.26,6.47; Cúcuta -72.51,7.89; Guasdualito -70.73,7.24; San Fernando de Apure -67.47,7.89; Angostura -63.55,8.14
+
+= cochrane1819 | 1818-1822 | -84,-20,5 | 1818–22 Cochrane in the Pacific | 1818–22 Cochrane im Pazifik
+A s 1818 | Blanco Encalada takes the María Isabel | Blanco Encalada erobert die María Isabel | October 1818 | Oktober 1818 | Valparaíso -71.63,-33.04; -73.2,-34.8; Talcahuano -73.11,-36.72
+A s 1819 | Cochrane before Callao | Cochrane vor Callao | January–March 1819 | Januar–März 1819 | Valparaíso -71.63,-33.04; -74.5,-28; -78,-17; Callao -77.15,-12.06; Huacho -77.63,-11.13
+A s 1820 | Capture of Valdivia | Eroberung von Valdivia | January–February 1820 | Januar–Februar 1820 | Talcahuano -73.11,-36.72; -74.2,-38.2; Valdivia -73.42,-39.86; -74.3,-40.8; Chiloé -73.83,-41.87
+A s 1821-1822 | Hunt for the last Spanish frigates | Jagd auf die letzten spanischen Fregatten | October 1821–1822 | Oktober 1821–1822 | Callao -77.15,-12.06; -81.8,-5.5; Guayaquil -79.88,-2.19; -81.8,-1; -86,7; Fonseca -87.9,12.9; -95,14.6; Acapulco -99.9,16.75; -96,8; -83,0; Guayaquil -79.88,-2.19
+
+= peru1820 | 1820-1821 | -76.5,-12.6,34 | 1820–21 San Martín in Peru | 1820–21 San Martín in Peru
+A s 1820 | San Martín’s fleet | San Martíns Flotte | August–November 1820 | August–November 1820 | Valparaíso -71.63,-33.04; -73.5,-29; -77,-18; Pisco -76.22,-13.71; -77.2,-12.9; Callao -77.15,-12.06; Ancón -77.20,-11.77; Huacho -77.63,-11.13
+A a 1820 | Arenales in the highlands | Arenales im Hochland | October 1820–January 1821 | Oktober 1820–Januar 1821 | Pisco -76.22,-13.71; Ica -75.73,-14.07; Huamanga -74.22,-13.16; Huancayo -75.21,-12.07; Jauja -75.50,-11.78; Tarma -75.69,-11.42; Cerro de Pasco -76.26,-10.68; Huaura -77.60,-11.07
+A a 1821 | San Martín enters Lima | San Martín zieht in Lima ein | July 1821 | Juli 1821 | Huaura -77.60,-11.07; Ancón -77.20,-11.77; Lima -77.04,-12.05
+S r 1821 | La Serna leaves Lima | La Serna verlässt Lima | July 1821 | Juli 1821 | Lima -77.04,-12.05; -76.4,-13.08; -75.9,-12.5; Huancayo -75.21,-12.07; Huamanga -74.22,-13.16; Cuzco -71.98,-13.52
+S a 1821 | Canterac before Callao | Canterac vor Callao | August–September 1821 | August–September 1821 | Jauja -75.50,-11.78; -76.3,-11.8; Lima -77.04,-12.05; Callao -77.15,-12.06
+
+= carabobo1821 | 1820-1821 | -70,9.4,30 | 1820–21 Carabobo | 1820–21 Carabobo
+V a | Bolívar | Bolívar | October 1820–June 1821 | Oktober 1820–Juni 1821 | Cúcuta -72.51,7.89; LaGrita -71.99,8.14; Mérida -71.14,8.59; Trujillo -70.43,9.37; Guanare -69.74,9.04; SanCarlos -68.59,9.66; Carabobo -68.17,10.01; Valencia -68.01,10.18; Caracas -66.91,10.50
+V a 1821 | Páez | Páez | May–June 1821 | Mai–Juni 1821 | San Fernando de Apure -67.47,7.89; Barinas -70.21,8.62; Guanare -69.74,9.04; SanCarlos -68.59,9.66; Carabobo -68.17,10.01
+V a 1821 | Urdaneta | Urdaneta | April–June 1821 | April–Juni 1821 | Maracaibo -71.60,10.66; Coro -69.67,11.41; Carora -70.08,10.17; Barquisimeto -69.32,10.07; SanCarlos -68.59,9.66
+S r 1821 | La Torre’s retreat | La Torres Rückzug | June 1821 | Juni 1821 | Carabobo -68.17,10.01; Valencia -68.01,10.18; PuertoCabello -68.01,10.48
+
+= quito1822 | 1821-1822 | -78.3,0.3,30 | 1821–22 Sucre and Bolívar free Quito | 1821–22 Sucre und Bolívar befreien Quito
+V s 1821 | Sucre by sea to Guayaquil | Sucre auf See nach Guayaquil | April–May 1821 | April–Mai 1821 | Popayán -76.61,2.44; Cali -76.53,3.44; Buenaventura -77.08,3.88; -78.6,3.2; -80.8,0.8; -81.4,-1.6; -80.6,-2.9; Guayaquil -79.88,-2.19
+V a 1821 | Sucre’s first advance | Sucres erster Vorstoß | August–September 1821 | August–September 1821 | Guayaquil -79.88,-2.19; Yaguachi -79.69,-2.10; Ambato -78.62,-1.25
+V a 1822 | Sucre to Pichincha | Sucre zum Pichincha | January–May 1822 | Januar–Mai 1822 | Guayaquil -79.88,-2.19; Machala -79.96,-3.26; Saraguro -79.24,-3.62; Cuenca -79.00,-2.90; Riobamba -78.65,-1.67; Ambato -78.62,-1.25; Latacunga -78.62,-0.93; Pichincha -78.53,-0.22; Quito -78.51,-0.22
+P a 1822 | Peruvian and Argentine division | Peruanische und argentinische Division | January–May 1822 | Januar–Mai 1822 | Trujillo -79.03,-8.11; Piura -80.63,-5.19; Loja -79.20,-3.99; Saraguro -79.24,-3.62; Cuenca -79.00,-2.90; Riobamba -78.65,-1.67
+V a 1822 | Bolívar over Bomboná | Bolívar über Bomboná | January–June 1822 | Januar–Juni 1822 | Bogotá -74.07,4.60; Cali -76.53,3.44; Popayán -76.61,2.44; Patía -77.05,2.10; Bomboná -77.47,1.18; Pasto -77.28,1.21; Ibarra -78.12,0.35; Quito -78.51,-0.22
+V a 1822 | Bolívar to Guayaquil | Bolívar nach Guayaquil | July 1822 | Juli 1822 | Quito -78.51,-0.22; Latacunga -78.62,-0.93; Ambato -78.62,-1.25; Riobamba -78.65,-1.67; Yaguachi -79.69,-2.10; Guayaquil -79.88,-2.19
+A s 1822 | San Martín to the meeting | San Martín zum Treffen | July 1822 | Juli 1822 | Callao -77.15,-12.06; -79.8,-8.6; -81.8,-5; -80.8,-3; Guayaquil -79.88,-2.19
+
+= intermedios1823 | 1822-1823 | -72.5,-16.5,24 | 1822–23 Defeats in southern Peru | 1822–23 Niederlagen in Südperu
+A s | Alvarado’s landing | Alvarados Landung | October–December 1822 | Oktober–Dezember 1822 | Callao -77.15,-12.06; -77.8,-14.5; -74,-18.6; Arica -70.33,-18.48
+A a 1823 | Alvarado inland | Alvarado im Landesinneren | January 1823 | Januar 1823 | Arica -70.33,-18.48; Tacna -70.25,-18.01; Moquegua -70.94,-17.19; Torata -70.85,-17.08
+P s 1823 | Santa Cruz | Santa Cruz | May–June 1823 | Mai–Juni 1823 | Callao -77.15,-12.06; -77.8,-14.5; -74,-18.6; Arica -70.33,-18.48
+P a 1823 | Santa Cruz to Oruro | Santa Cruz nach Oruro | July–September 1823 | Juli–September 1823 | Arica -70.33,-18.48; Tacna -70.25,-18.01; Zepita -69.10,-16.48; LaPaz -68.13,-16.50; Oruro -67.11,-17.97
+S a 1823 | Valdés | Valdés | August–September 1823 | August–September 1823 | Puno -70.02,-15.84; Zepita -69.10,-16.48; Oruro -67.11,-17.97
+
+= maracaibo1823 | 1822-1823 | -70.5,10.8,40 | 1822–23 War on Lake Maracaibo | 1822–23 Krieg auf dem Maracaibo-See
+S a 1822 | Morales | Morales | August–December 1822 | August–Dezember 1822 | PuertoCabello -68.01,10.48; -68.4,11.4; -69.8,12.4; -71.2,12.3; Maracaibo -71.60,10.66; Coro -69.67,11.41
+V s 1823 | Padilla | Padilla | April–July 1823 | April–Juli 1823 | Cartagena -75.55,10.42; -75.2,11.1; SantaMarta -74.21,11.24; -73,12; -71.4,12.7; -71.5,11.2; Maracaibo -71.60,10.66
+
+= bahia1823 | 1823 | -42,-14,9 | 1823 Cochrane drives out the Portuguese | 1823 Cochrane vertreibt die Portugiesen
+B s | Cochrane | Cochrane | April–July 1823 | April–Juli 1823 | Rio de Janeiro -43.17,-22.95; -41,-23.5; -38.3,-18; Salvador -38.52,-13.00; -35.5,-13; -33.5,-7.5; -36,-3.8; -42,-1.6; São Luís -44.30,-2.50
+B s | Grenfell to Pará | Grenfell nach Pará | August 1823 | August 1823 | São Luís -44.30,-2.50; -46,-0.4; -48,0; Belém -48.50,-1.43
+S r | Portuguese garrison sails home | Portugiesische Garnison segelt heim | July 1823 | Juli 1823 | Salvador -38.52,-13.00; -35.5,-13; -30,0; -28,20; -22,34; Lisbon -9.4,38.65
+
+= ayacucho1824 | 1823-1824 | -76,-11.8,22 | 1824 Junín and Ayacucho | 1824 Junín und Ayacucho
+V s 1823 | Bolívar to Peru | Bolívar nach Peru | August–September 1823 | August–September 1823 | Guayaquil -79.88,-2.19; -80.8,-3; -81.8,-5; -79.8,-8.6; Callao -77.15,-12.06
+V a 1824 | Bolívar | Bolívar | January–August 1824 | Januar–August 1824 | Pativilca -77.78,-10.70; Trujillo -79.03,-8.11; Huamachuco -78.05,-7.81; Huaraz -77.53,-9.53; Cerro de Pasco -76.26,-10.68; Junín -75.974,-11.215
+S r 1824 | Canterac’s retreat | Canteracs Rückzug | August 1824 | August 1824 | Junín -75.974,-11.215; Tarma -75.69,-11.42; Jauja -75.50,-11.78; Huancayo -75.21,-12.07; Huamanga -74.22,-13.16; Andahuaylas -73.39,-13.66; Cuzco -71.98,-13.52
+V a 1824 | Sucre | Sucre | August–December 1824 | August–Dezember 1824 | Junín -75.974,-11.215; Tarma -75.69,-11.42; Jauja -75.50,-11.78; Huancayo -75.21,-12.07; Huamanga -74.22,-13.16; Challhuanca -73.24,-14.29; Mamara -72.59,-14.23; Andahuaylas -73.39,-13.66; Matara -73.90,-13.20; Ayacucho -74.13,-13.04
+S a 1824 | La Serna | La Serna | October–December 1824 | Oktober–Dezember 1824 | Cuzco -71.98,-13.52; Mamara -72.59,-14.23; Challhuanca -73.24,-14.29; Huamanga -74.22,-13.16; Matara -73.90,-13.20; Ayacucho -74.13,-13.04
+V a 1824 | Bolívar returns to Lima | Bolívar kehrt nach Lima zurück | autumn 1824 | Herbst 1824 | Huamanga -74.22,-13.16; Huancayo -75.21,-12.07; Jauja -75.50,-11.78; Lima -77.04,-12.05
+
+= bolivia1825 | 1825 | -69.8,-16,19 | 1825 To Potosí | 1825 Nach Potosí
+V a | Sucre | Sucre | January–April 1825 | Januar–April 1825 | Cuzco -71.98,-13.52; Puno -70.02,-15.84; LaPaz -68.13,-16.50; Oruro -67.11,-17.97; Potosí -65.75,-19.59
+V j | Bolívar’s journey | Bolívars Reise | April–November 1825 | April–November 1825 | Lima -77.04,-12.05; Ica -75.73,-14.07; Arequipa -71.54,-16.40; Cuzco -71.98,-13.52; Puno -70.02,-15.84; LaPaz -68.13,-16.50; Oruro -67.11,-17.97; Potosí -65.75,-19.59; Chuquisaca -65.26,-19.05
+S r | Olañeta | Olañeta | early 1825 | Anfang 1825 | LaPaz -68.13,-16.50; Oruro -67.11,-17.97; Potosí -65.75,-19.59; Tumusla -65.62,-20.491
+
+= brazil1827 | 1825-1828 | -56,-32,26 | 1825–28 War over the Banda Oriental | 1825–28 Krieg um die Banda Oriental
+O a 1825 | The Thirty-Three | Die Dreiunddreißig | April–October 1825 | April–Oktober 1825 | Buenos Aires -58.37,-34.61; Agraciada -58.427,-33.808; Durazno -56.52,-33.38; Sarandí -56.243,-33.501
+A a 1826-1827 | Alvear | Alvear | December 1826–February 1827 | Dezember 1826–Februar 1827 | Durazno -56.52,-33.38; Tacuarembó -55.692,-31.093; Bagé -54.10,-31.33; Ituzaingó -54.90,-30.22
+B a 1827 | Barbacena | Barbacena | January–February 1827 | Januar–Februar 1827 | Santana do Livramento -55.53,-30.89; Bagé -54.10,-31.33; Ituzaingó -54.90,-30.22
+O a 1828 | Rivera to the Misiones | Rivera in die Misiones | 1828 | 1828 | Durazno -56.52,-33.38; Salto -57.97,-31.38; Misiones -55.02,-28.41
+
+= tarqui1829 | 1828-1829 | -79.5,-3.6,45 | 1828–29 War between Colombia and Peru | 1828–29 Krieg zwischen Kolumbien und Peru
+P a | La Mar | La Mar | late 1828–February 1829 | Ende 1828–Februar 1829 | Piura -80.63,-5.19; Loja -79.20,-3.99; Saraguro -79.24,-3.62; Tarqui -79.07,-3.07
+V a 1829 | Sucre | Sucre | January–February 1829 | Januar–Februar 1829 | Quito -78.51,-0.22; Riobamba -78.65,-1.67; Cuenca -79.00,-2.90; Tarqui -79.07,-3.07
+
+= bolivar1830 | 1830 | -74.5,8,32 | 1830 Bolívar’s last journey | 1830 Bolívars letzte Reise
+V j | From Bogotá to Santa Marta | Von Bogotá nach Santa Marta | May–December 1830 | Mai–Dezember 1830 | Bogotá -74.07,4.60; Guaduas -74.60,5.07; Honda -74.74,5.21; Mompox -74.43,9.24; Barrancas -74.94,10.25; Cartagena -75.55,10.42; Barranquilla -74.79,10.97; SantaMarta -74.21,11.24
