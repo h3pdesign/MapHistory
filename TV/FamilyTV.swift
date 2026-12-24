@@ -17,7 +17,7 @@ struct FamilyTV: View {
     fileprivate enum Spot:Hashable {case box(Int),card}
     /// Where the tree stands under the stick of a controller. It changes with every frame, so it is not watched.
     private final class Place {var offset=CGPoint.zero}
-    private static let box=CGSize(width:164,height:60),margin=60.0
+    private static let box=CGSize(width:196,height:60),margin=60.0
 
     var body: some View {
         HStack(spacing:0) {
@@ -214,7 +214,7 @@ private struct PersonBox: View {
                     Text("\(Image(systemName:"crown.fill")) ")+Text(model.view.family ? tr(here[0].throne.name)+" "+years:years)
                 }
             }.font(.system(size:12.4*scale)).lineLimit(1).minimumScaleFactor(0.75).monospacedDigit().opacity(0.8)
-        }.padding(.leading,13*scale).padding(.trailing,6*scale).frame(width:164*scale,height:60*scale,alignment:.leading)
+        }.padding(.leading,13*scale).padding(.trailing,6*scale).frame(width:196*scale,height:60*scale,alignment:.leading)
     }
 }
 private struct PersonStyle: ButtonStyle {
