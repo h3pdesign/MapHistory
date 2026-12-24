@@ -19,7 +19,13 @@ const PA='Platner & Ashby 1929',known={
 export const rome3d={
   id:'rome',name:['Rome','Rom'],span:[-753,640],usual:320,
   ground:{file:'plans/rome.dem',west:12.44,south:41.862,east:12.535,north:41.922,nx:394,ny:334},
-  river:5,
+  river:5,heart:[12.487,41.8935],
+  // Low houses at first; blocks of flats near the centre later. share is the part of the free ground that is built up.
+  houses:year=>{
+    const huts=year<-600,middle=huts?3.4:year<-300?5.5:year<-60?9.5:year<64?13:15.5
+    return {kind:huts?'huts':'town',share:huts?.3:year<-378?.6:year<=410?.97:Math.max(.25,.97-(year-410)/230*.75),tall:far=>huts?middle:Math.max(5.5,middle*(1.12-far/4200))}
+  },
+  gates:/^Porta/,
   // What the info panel says, before the sources.
   about:[`<h2>What is known, what is rebuilt</h2>
     <p><b>Monuments</b> stand on the outlines and years of the city plan. Columns, windows, mouldings, roofs and statues follow what was usual for such a building, not a survey of each one, and one that was rebuilt often has its later form from its first year on. A card names the source of a height; heights without one are estimates from similar buildings.</p>
@@ -29,7 +35,7 @@ export const rome3d={
     <p><b>Bauwerke</b> stehen auf den Umrissen und Jahren des Stadtplans. Säulen, Fenster, Gesimse, Dächer und Statuen folgen dem, was bei solchen Bauten üblich war, nicht einer Aufnahme jedes einzelnen. Umgebaute Bauwerke haben oft schon ab dem ersten Jahr ihre spätere Form. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind nach ähnlichen Bauten geschätzt.</p>
     <p><b>Häuser, Bäume und Felder sind erfunden.</b> Sie zeigen nur, wie dicht die Stadt bebaut war. Antike Texte nennen Höchstmaße von 70, später 60 römischen Fuß für Mietshäuser, etwa 21 und 18 Meter. Dass nach 410 weniger Häuser stehen, steht für die schrumpfende Stadt.</p>
     <p><b>Gelände:</b> die heutige Oberfläche ohne ihre Gebäude, in den Tälern auf die antike Höhe zu abgesenkt. Nur das Forum Boarium hat hier eine veröffentlichte Höhe, etwa 9 Meter über dem Meer. Anderswo kann der Boden um mehrere Meter abweichen.</p>`],
-  // Name, longitude, latitude, distance and direction of the look in degrees, first year.
+  // Name, longitude, latitude, distance and direction of the look in degrees, first year, and how low the look is.
   sights:[
     [['Whole city','Ganze Stadt'],12.4875,41.8925,4300,20],
     [['Forum','Forum'],12.4858,41.8922,430,100],
@@ -49,7 +55,7 @@ export const rome3d={
   ],
   periods:[[-500,['Early Republic','Frühe Republik']],[-150,['Republic','Republik']],[-44,['Caesar','Caesar']],[14,['Augustus','Augustus']],[117,['Trajan','Trajan']],[211,['Severans','Severer']],[320,['Constantine','Konstantin']],[500,['After the Empire','Nach dem Reich']]],
   // The Aurelian Wall was doubled in height under Maxentius.
-  walls:{'Servian Wall':[10,known.walls],default:[8,known.walls],raised:[306,16]},
+  walls:{'Servian Wall':[10,known.walls,'stone',0],default:[8,known.walls,'brick',29.6],raised:[306,16]},
   // Ground without ordinary houses: from, to, colour, corners.
   clear:[
     // The northern Campus Martius stayed open until the city grew over it. The plan has no line for that.

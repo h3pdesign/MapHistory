@@ -5,7 +5,7 @@ import {ShapeUtils,Vector2} from 'three'
 // a wall or roof comes from the shader in cityView.js, by the third number of `pattern`: the kind, and behind the point a
 // tenth of how much taller than wide one bay is, so that arches stay round.
 export const PLAIN=0,WINDOWS=1,ARCADE=2,TILES=3,OPEN=4,SEATS=5,COLUMNS=6,ORDER=7,ATTIC=8,FLUTES=9,FRIEZE=10,SLABS=11,MERLONS=12,ASHLAR=13,LATTICE=14,SPIRAL=15,HOUSE=16
-export const colours={marble:'#e6dcc6',seat:'#d2c7b0',stone:'#d8c9a9',brick:'#c08a63',plaster:'#e0c79f',tile:'#b0694a',bronze:'#a08a55',lead:'#a9aca5',sand:'#dcc896',paving:'#d9cfb8',dark:'#6b5844',green:'#6d8750',water:'#4b8794',wood:'#8b6b48',gold:'#d9ad45',red:'#a9573c',shade:'#4d3d30',terrace:'#cdb78f',relief:'#cdb896'}
+export const colours={marble:'#e6dcc6',seat:'#d2c7b0',stone:'#d8c9a9',brick:'#c08a63',plaster:'#e0c79f',tile:'#b0694a',bronze:'#a08a55',lead:'#a9aca5',sand:'#dcc896',paving:'#d9cfb8',dark:'#6b5844',green:'#6d8750',water:'#4b8794',wood:'#8b6b48',gold:'#d9ad45',red:'#a9573c',shade:'#4d3d30',terrace:'#cdb78f',relief:'#cdb896',blue:'#5f7d9c',rock:'#b9ad90'}
 // Colours of the screen as the amounts of light that the graphics card reckons with, from 0 to 255.
 const light=v=>Math.round(255*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4))
 const rgb=Object.fromEntries(Object.entries(colours).map(([k,v])=>[k,hex(v).map(light)]))
@@ -91,7 +91,7 @@ export const inside=(ring,x,z)=>{
   return odd
 }
 export const area=ring=>ring.reduce((sum,[x,z],i)=>{const [u,v]=ring[(i+1)%ring.length];return sum+x*v-u*z},0)/2
-const middle=ring=>{const n=ring.length;return ring.reduce(([a,b],[x,z])=>[a+x/n,b+z/n],[0,0])}
+export const middle=ring=>{const n=ring.length;return ring.reduce(([a,b],[x,z])=>[a+x/n,b+z/n],[0,0])}
 // The rings of the plan follow each other: a hole comes after the area it lies in.
 export function areas(rings){
   const out=[]
@@ -114,7 +114,7 @@ export function box(m,f,a0,a1,b0,b1,y0,y1,wall,roof=wall,kind=PLAIN,bay=3,storey
   if(roof)m.quad(p(a0,b1,y1),p(a1,b1,y1),p(a1,b0,y1),p(a0,b0,y1),roof,PLAIN)
 }
 // A moulding around a box: a low slab that stands out a little.
-const cornice=(m,f,a0,a1,b0,b1,y,out=.6,high=.6,ink='marble')=>box(m,f,a0-out,a1+out,b0-out,b1+out,y,y+high,ink)
+export const cornice=(m,f,a0,a1,b0,b1,y,out=.6,high=.6,ink='marble')=>box(m,f,a0-out,a1+out,b0-out,b1+out,y,y+high,ink)
 // A roof with its ridge along the first direction of the frame.
 export function gable(m,f,a0,a1,b0,b1,y,rise,roof='tile',end='marble'){
   const p=(a,b,h)=>put(f,a,b,h),mid=(b0+b1)/2,slope=Math.hypot((b1-b0)/2,rise),long=a1-a0
@@ -176,7 +176,7 @@ export function column(m,x,z,r,y0,y1,ink='marble',n=8,fine=true){
   drum(m,x,z,r*.86,r*1.5,y1-cap,y1,ink,n)
 }
 // Columns between two points, with the beam that they carry.
-function colonnade(m,[ax,az],[bx,bz],y0,y1,gap=4.2,ink='marble',r=.42){
+export function colonnade(m,[ax,az],[bx,bz],y0,y1,gap=4.2,ink='marble',r=.42){
   const l=Math.hypot(bx-ax,bz-az)
   if(l<2)return
   const n=Math.max(1,Math.round(l/gap)),beam=Math.min(1.1,(y1-y0)*.16),f={x:(ax+bx)/2,z:(az+bz)/2,ux:(bx-ax)/l,uz:(bz-az)/l}
@@ -218,7 +218,7 @@ export function pierced(m,f,a0,a1,b0,b1,y0,y1,holes,ink){
   strip(outline,true);cut.forEach(r=>strip(r,false))
 }
 // Bodies whose outline changes from step to step: way(inset) gives as many points for every inset.
-function loft(m,way,steps,closed=true){
+export function loft(m,way,steps,closed=true){
   for(let s=1;s<steps.length;s++){
     const [d0,y0]=steps[s-1],[d1,y1,ink,kind=PLAIN,bay=1,storeys=1]=steps[s],a=way(d0),b=way(d1),n=a.length
     const high=kind===SEATS?Math.hypot(d1-d0,y1-y0):storeys
@@ -230,7 +230,7 @@ function loft(m,way,steps,closed=true){
 }
 
 /* Models. Each gets the mesh, the areas of the item, its height, and the ground below it. */
-const skirt=9
+export const skirt=9
 function podiumTemple(m,f,h,y,{roof='tile',wall='marble'}={}){
   const {l,w}=f,foot=Math.min(5,h*.16),eave=h*.72,gap=Math.max(2.6,w/9),r=gap*.2,floor=y+foot,beam=h*.09
   box(m,f,-l/2,l/2,-w/2,w/2,y-skirt,floor,wall,'paving',ASHLAR,2.4,.9,y)
@@ -264,7 +264,7 @@ function facing(part,rest){
   const [x,z]=middle(inner.slice(0,4))
   return (x-f.x)*f.ux+(z-f.z)*f.uz>0?back(f):f
 }
-function portico(m,part,y,h,{wall='plaster',roof='tile',paved}={}){
+export function portico(m,part,y,h,{wall='plaster',roof='tile',paved}={}){
   const {ring,holes}=part,inner=holes[0]
   if(!inner||ring.length!==4||inner.length!==4){extrude(m,part,y-skirt,y+h,wall,roof,WINDOWS,3,3.4,y);return}
   const f=frame(ring),near=ring.map(p=>inner.reduce((a,b)=>Math.hypot(a[0]-p[0],a[1]-p[1])<Math.hypot(b[0]-p[0],b[1]-p[1])?a:b))
@@ -285,7 +285,7 @@ function portico(m,part,y,h,{wall='plaster',roof='tile',paved}={}){
   if(paved)lid(m,{ring:inner},y+.35,'paving',3.4)
   return f
 }
-const corners=(f,a0,a1,b0,b1)=>[[a0,b0],[a1,b0],[a1,b1],[a0,b1]].map(([a,b])=>{const [x,,z]=put(f,a,b,0);return [x,z]})
+export const corners=(f,a0,a1,b0,b1)=>[[a0,b0],[a1,b0],[a1,b1],[a0,b1]].map(([a,b])=>{const [x,,z]=put(f,a,b,0);return [x,z]})
 function bathBlock(m,f,h,y,south,domed){
   const {l,w}=f,low=h*.5,storeys=h>24?2:1,g=south>0?f:back(f)
   // From here on the hot room lies on the side of growing b. Two yards for exercise and the pool are open to the sky.
@@ -309,10 +309,10 @@ function bathBlock(m,f,h,y,south,domed){
     for(let i=0;i<12;i++){const t=(i+.5)/12*tau;box(m,{x:x+r*Math.cos(t),z:z+r*Math.sin(t),ux:Math.cos(t),uz:Math.sin(t)},-.5,1.6,-.8,.8,y-skirt,y+h*.66,'plaster')}
   }else{drum(m,x,z,r,r,y-skirt,y+h*.62,'plaster',24,LATTICE,10,2,-skirt/h*3.2);drum(m,x,z,r+.5,r+.5,y+h*.6,y+h*.62,'marble',24);drum(m,x,z,r+.5,0,y+h*.62,y+h*.76,'tile',24)}
 }
-const at2=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return {x,z}}
-const each=draw=>(m,parts,h,y,o)=>parts.forEach((part,i)=>draw(m,part,h,o.under?o.under(part.ring):y,o,i,parts))
+export const at2=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return {x,z}}
+export const each=draw=>(m,parts,h,y,o)=>parts.forEach((part,i)=>draw(m,part,h,o.under?o.under(part.ring):y,o,i,parts))
 // A bronze four-horse chariot, as small shapes.
-function chariot(m,f,y,h){
+export function chariot(m,f,y,h){
   for(let i=0;i<4;i++){const s={...f,...at2(f,(i-1.5)*h*.42,0)};box(m,s,-h*.09,h*.09,-h*.1,h*.62,y+h*.3,y+h*.62,'bronze');box(m,s,-h*.08,h*.08,h*.52,h*.78,y+h*.55,y+h*.95,'bronze');for(const b of [-.04,.52])box(m,s,-h*.05,h*.05,b*h,(b+.09)*h,y,y+h*.32,'bronze')}
   box(m,f,-h*.35,h*.35,-h*.7,-h*.3,y+h*.1,y+h*.5,'bronze');const [x,,z]=put(f,0,-h*.5,0);statue(m,x,z,y+h*.3,h)
 }
@@ -327,10 +327,10 @@ function honour(m,f,h,y,holes,posts,group){
   }
   if(group)chariot(m,f,y+h,h*.15)
 }
-function statue(m,x,z,y,h,ink='bronze'){
+export function statue(m,x,z,y,h,ink='bronze'){
   drum(m,x,z,h*.11,h*.15,y,y+h*.55,ink,8);drum(m,x,z,h*.15,h*.09,y+h*.55,y+h*.84,ink,8);dome(m,x,z,h*.075,y+h*.9,h*.1,ink,8);drum(m,x,z,h*.05,h*.075,y+h*.84,y+h*.9,ink,8)
 }
-const ringLid=(m,x,z,r0,r1,y,ink,n=64)=>{for(let i=0;i<n;i++){const p=(t,r)=>[x+r*Math.cos(t/n*tau),y,z-r*Math.sin(t/n*tau)];m.quad(p(i,r0),p(i+1,r0),p(i+1,r1),p(i,r1),ink)}}
+export const ringLid=(m,x,z,r0,r1,y,ink,n=64)=>{for(let i=0;i<n;i++){const p=(t,r)=>[x+r*Math.cos(t/n*tau),y,z-r*Math.sin(t/n*tau)];m.quad(p(i,r0),p(i+1,r0),p(i+1,r1),p(i,r1),ink)}}
 // Storeys of arches with half columns, a moulding above each. The last one may be a closed wall with small windows.
 function orders(y,h,n,bay,attic){
   const out=[],each=h/(n+(attic?.95:0))
@@ -505,8 +505,14 @@ export const models={
   }),
   arch:each((m,part,h,y)=>{const f=frame(part.ring);honour(m,f,h,y,[[0,f.l*.2,y+h*.58]],h>8?[-.42,-.28,.28,.42]:[],h>14)}),
   arch3:each((m,part,h,y)=>{const f=frame(part.ring);honour(m,f,h,y,[[0,f.l*.13,y+h*.56],[-f.l*.31,f.l*.065,y+h*.36],[f.l*.31,f.l*.065,y+h*.36]],[-.43,-.19,.19,.43],h>18)}),
-  gate:(m,parts,h,y,{direction:[ux,uz]=[1,0],at}={})=>{
+  gate:(m,parts,h,y,{direction:[ux,uz]=[1,0],at,square}={})=>{
     const [x,z]=at||middle(parts[0].ring),f={x,z,ux,uz,l:22,w:8}
+    if(square){
+      // A Greek gate: a passage between two square towers.
+      pierced(m,f,-4.5,4.5,-2.6,2.6,y-3,y+h*.66,[[0,1.9,y+4.6]],'stone');battlement(m,f,-4.5,4.5,2.4,y+h*.66,'plaster')
+      for(const s of [-1,1]){const t={...f,...at2(f,s*7.8,0)};box(m,t,-3.6,3.6,-4.2,4.2,y-skirt,y+2,'stone',null,ASHLAR,1.6,.6,y);box(m,t,-3.5,3.5,-4.1,4.1,y+2,y+h,'plaster','stone',ATTIC,3.5,(h-2)/2,y+2);battlement(m,t,-3.5,3.5,4.1,y+h,'plaster');battlement(m,side(t),-4.1,4.1,3.5,y+h,'plaster')}
+      return
+    }
     pierced(m,f,-6,6,-3,3,y-3,y+h*.5,[[0,2.4,y+6.4]],'stone');box(m,f,-6,6,-2.6,2.6,y+h*.5,y+h*.74,'brick','paving',ARCADE,2.4,h*.24);cornice(m,f,-6,6,-3,3,y+h*.5,.3,.4);battlement(m,f,-6,6,2.6,y+h*.74)
     for(const s of [-1,1]){const [px,,pz]=put(f,s*8.4,0,0);drum(m,px,pz,4.4,4.2,y-skirt,y+h,'brick',20,ARCADE,8,3,-skirt/h*3);drum(m,px,pz,4.6,4.6,y+h*.64,y+h*.67,'stone',20);disc(m,px,pz,4.2,y+h-.4,'paving',20);drum(m,px,pz,4.3,4.3,y+h,y+h+1.4,'brick',20,MERLONS,14,1)}
   },
@@ -562,8 +568,8 @@ export const models={
     statue(m,f.x,f.z,y+h*.84,h*.16)
   }
 }
-const area2=ring=>Math.abs(area(ring))
-const turnTo=(f,[x,z])=>x*f.ux+z*f.uz<0?back(f):f
+export const area2=ring=>Math.abs(area(ring))
+export const turnTo=(f,[x,z])=>x*f.ux+z*f.uz<0?back(f):f
 const cypress=[.24,.34,.2],crown=[[.3,.41,.22],[.33,.45,.24]],bush=[[.37,.48,.28],[.42,.53,.31]]
 function trees(m,x,z,r,y,n,h){for(let i=0;i<n;i++)drum(m,x+r*Math.cos(i/n*tau),z+r*Math.sin(i/n*tau),1.5,0,y,y+h,cypress,6)}
 
@@ -592,7 +598,7 @@ export function wall(m,line,h,ground,ink='brick',towers=29.6,heart=[0,0]){
     const f={x:(ax+bx)/2,z:(az+bz)/2,ux:(bx-ax)/l,uz:(bz-az)/l},a=ground(ax,az),b=ground(bx,bz),low=Math.min(a,b)-3,t=1.8,n=h>12?2:1,in_=inner(f)
     const p=(e,s,y)=>put(f,e*(l/2+.6),s*t,y)
     for(const s of [1,-1]){
-      const e=-s,kind=ink==='stone'?ASHLAR:s===in_?ARCADE:ATTIC
+      const e=-s,kind=ink!=='brick'?ASHLAR:s===in_?ARCADE:ATTIC
       m.quad(p(e,s,low),p(-e,s,low),p(-e,s,(s>0?b:a)+h),p(e,s,(s>0?a:b)+h),ink,kind,Math.max(1,Math.round(l/(kind===ASHLAR?1.8:5))),kind===ASHLAR?h/.6:n,-3/h*(kind===ASHLAR?h/.6:n))
       m.quad(p(e,s,(s>0?a:b)+h),p(-e,s,(s>0?b:a)+h),p(-e,s,(s>0?b:a)+h+1.5),p(e,s,(s>0?a:b)+h+1.5),ink,MERLONS,Math.max(1,Math.round(l/2)),1)
     }
@@ -601,8 +607,8 @@ export function wall(m,line,h,ground,ink='brick',towers=29.6,heart=[0,0]){
   if(towers)for(const [x,z,ux,uz] of along(line,towers)){
     // Towers stand out before the wall.
     const y=ground(x,z),f={x,z,ux,uz},s=inner(f),b=s>0?[-5.2,2.4]:[-2.4,5.2],top=y+h+4.5
-    box(m,f,-3.8,3.8,...b,y-5,top,ink,'stone',ATTIC,3.8,(h+4.5)/3,y);cornice(m,f,-3.8,3.8,...b,y+h,.25,.4,'stone')
-    const c={...f,...at2(f,0,(b[0]+b[1])/2)};battlement(m,c,-3.8,3.8,3.8,top);battlement(m,side(c),-3.8,3.8,3.8,top)
+    box(m,f,-3.8,3.8,...b,y-5,top,ink,'stone',ink==='brick'?ATTIC:ASHLAR,3.8,(h+4.5)/3,y);cornice(m,f,-3.8,3.8,...b,y+h,.25,.4,'stone')
+    const c={...f,...at2(f,0,(b[0]+b[1])/2)};battlement(m,c,-3.8,3.8,3.8,top,ink);battlement(m,side(c),-3.8,3.8,3.8,top,ink)
   }
 }
 // The faces show arches by leaving out pixels; this closes the vault between them. The numbers match OPEN in cityView.js.
@@ -673,7 +679,7 @@ export function houses({box:[x0,z0,x1,z1],free,take,streets,tall,kind,share=1}){
     take({...f,l:l+2.6,w:w+2.6})
     if(next()<share)out.push({...f,h:tall(x,z)*(.72+next()*.5),tint:next(),shape:next()})
   }
-  const sizes=kind==='huts'?[[8,6]]:[[38,26],[27,18],[17,12],[12,9],[9,8]]
+  const sizes=kind==='huts'?[[8,6]]:kind==='greek'?[[17,14],[14,12],[11,9],[8,7]]:[[38,26],[27,18],[17,12],[12,9],[9,8]]
   for(const [l0,w0] of sizes){
     // First along the streets, then in rows behind them.
     for(const line of streets)for(const [x,z,ux,uz] of along(line,l0+4))for(const s of [-1,1]){
@@ -690,18 +696,21 @@ export function houses({box:[x0,z0,x1,z1],free,take,streets,tall,kind,share=1}){
   }
   return out
 }
+const limed=['#e9dfc8','#e3d3b3','#dcc8a2','#eee4d0','#d8bd95'].map(hex)
 const walls=['#e3cfa8','#dcc096','#d3ab7c','#e8dabd','#cf9f78','#d9b58c','#c98f68'].map(hex),roofs=['#b26a4a','#a86143','#ba7752','#9d5b41','#b87350','#a96d50'].map(hex),thatch=[hex('#9a8253'),hex('#8a7449')]
 // near: 0 the plain body for the distance, 1 fewer parts for phones, 2 everything.
-export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,huts,near=2){
+// style: 'huts', 'greek' for low houses around a yard with few windows to the street, or 'town' for those of Rome.
+export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,style,near=2){
+  const huts=style==='huts',greek=style==='greek',bay=greek?5:3.2,skin=greek?WINDOWS:HOUSE
   const simple=near<2
   const f={x,z,ux,uz,l,w},at=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([a,b])=>{const [px,,pz]=put(f,a*l,b*w,0);return ground(px,pz)})
-  const y=(Math.max(...at)+Math.min(...at))/2,low=Math.min(...at)-1,ink=walls[Math.floor(tint*97)%walls.length],roof=huts?thatch[Math.floor(tint*31)%2]:roofs[Math.floor(tint*61)%roofs.length]
+  const y=(Math.max(...at)+Math.min(...at))/2,low=Math.min(...at)-1,ink=greek?limed[Math.floor(tint*97)%limed.length]:walls[Math.floor(tint*97)%walls.length],roof=huts?thatch[Math.floor(tint*31)%2]:roofs[Math.floor(tint*61)%roofs.length]
   const rise=huts?h*.5:Math.min(l,w)*.2,floor=h/Math.max(1,Math.round(h/3.4)),over=.6
-  const front=(p0,p1,h1,long)=>{const up=v=>[v[0],y+h1,v[2]];m.quad(p0,p1,up(p1),up(p0),ink,HOUSE,Math.max(1,Math.round(long/3.2)),h1/floor,(low-y)/floor,Math.floor(tint*50)*7)}
+  const front=(p0,p1,h1,long)=>{const up=v=>[v[0],y+h1,v[2]];m.quad(p0,p1,up(p1),up(p0),ink,skin,Math.max(1,Math.round(long/bay)),h1/floor,(low-y)/floor,Math.floor(tint*50)*7)}
   const block=(a0,a1,b0,b1,h1)=>{const p=(a,b)=>put(f,a,b,low);front(p(a0,b1),p(a1,b1),h1,a1-a0);front(p(a1,b0),p(a0,b0),h1,a1-a0);front(p(a1,b1),p(a1,b0),h1,b1-b0);front(p(a0,b0),p(a0,b1),h1,b1-b0)}
   // Balconies of wood along the first floor of the taller houses.
   const balcony=()=>{if(huts||simple||h<9||tint*13%1>.42)return;const s=tint<.5?1:-1,b=s*w/2,q=y+floor;box(m,f,-l*.42,l*.42,Math.min(b,b+s),Math.max(b,b+s),q,q+1.1,'wood')}
-  if(!huts&&w>17&&shape<.62){
+  if(!huts&&(greek?w>9.5&&shape<.8:w>17&&shape<.62)){
     // A block around a yard, its roofs sloping to both sides.
     const d=w*.27
     if(!near){
@@ -714,7 +723,7 @@ export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,huts,near=2){
       const j=(i+1)%4,long=i%2?w:l
       front(o[j],o[i],h,long)
       m.quad(eave[j],eave[i],top[i],top[j],roof,TILES,long,d*.6);m.quad(in_[i],in_[j],top[j],top[i],roof,TILES,long,d*.6)
-      m.quad(n[i],n[j],in_[j],in_[i],ink,HOUSE,Math.max(1,Math.round((long-2*d)/3.2)),h/floor,0,3)
+      m.quad(n[i],n[j],in_[j],in_[i],ink,skin,Math.max(1,Math.round((long-2*d)/3.2)),h/floor,0,3)
     }
     balcony()
     return

@@ -43,6 +43,17 @@ Zoomed in on Rome, **2D | 3D** above the zoom buttons switches the map between t
 
 `src/rome3d.js` holds models and heights, `src/cityModel.js` draws the bodies, `src/cityView.js` is the view, `openRelief` in `src/atlas.js` lays it over the map, and `scripts/city3d.py` makes the ground. Another city needs a file like `rome3d.js`, a ground, `relief:true` in `src/plans.js`, and its id in `src/links.js` and `cityFile`.
 
+### Athens in 3D
+
+Athens opens in the same way as Rome, also with the link `#athens-3d`. It shows the city from 600 BCE to 600 CE: the Acropolis on its rock, the Agora, theatres, city walls, the Long Walls down to Piraeus, and the hills and the sea around. When time moves forward, new buildings rise out of the ground and their names turn red, in Rome too.
+
+- **From the plan:** outlines, names and years. The Temple of Olympian Zeus stays unfinished until 131, the stadium has banks of earth until about 140, and the Theatre of Dionysus wooden benches until about 330 BCE.
+- **Estimated:** all heights without a source on the card, the colours, the roof of the Odeion of Perikles, and the inside of courts and sanctuaries. The buttresses on the south wall of the Acropolis are later than the ancient wall.
+- **Invented:** houses and trees. How many houses stand after the raid of 267 is a guess.
+- **Ground:** Copernicus GLO-30 without the buildings of today. Acropolis, Areopagus, Pnyx, the hills of the Muses and the Nymphs, the hill of the Hephaisteion and Lykabettos have the heights given in [Pauly-Wissowa](https://de.wikisource.org/wiki/RE:Athenai_1a). The rest can be several metres off. The distant coast is that of today, and Piraeus shows only its walls.
+
+`src/athens3d.js` describes the city and `src/greekModels.js` holds the Greek buildings, which other Greek cities can use.
+
 More cities of Europe, from their beginnings to today:
 
 - **Vienna** (from 97, usual year 1750): the Roman camp of Vindobona, the medieval town, the bastions of 1561 to 1858 with the open Glacis, the suburbs within the Linienwall, and the Ringstraße from 1865. The Danube before 1875 is only roughly drawn.
