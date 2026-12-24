@@ -369,9 +369,53 @@ def in_italy(x,y):return 6.6<=x<=13.9 and 36.5<=y<=46.6 or 13.9<x<=18.6 and 36.5
 for i,r in enumerate(events):
     if 'ó' not in r[2] and 1452<=r[0]<=1519 and ('Leonardo da Vinci' in r[9]+' '+r[11] or r[3]!='x' and '9' not in r[2] and in_italy(r[5],r[6])):
         events[i]=(*r[:2],r[2]+'ó',*r[3:])
+# The theme or themes to which each invention from 1700 on belongs by its place and year, for the buttons on its card.
+def kingdom(folder):
+    data=json.loads((root/f'public/{folder}/map.json').read_text())
+    lands=[[[(x/1000,y/1000) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))] for r in area] for area in data['areas']]
+    return lambda year,x,y:any(r[0]<=year<=r[1] and any(sum(inside(x,y,ring) for ring in lands[unit])%2 for unit in r[3]) for r in data['rows'])
+germans,danes,koreans=map(kingdom,('germany','denmark','korea'))
+for i,r in enumerate(events):
+    year,_,marks,kind,_,x,y=r[:7]
+    if '9' not in marks or kind=='x' or year<1700:continue
+    states,chinese=in_states(x,y),100<=x<=122 and 20<=y<=41
+    themes=dict(ä=states,ö=in_canada(x,y),X=states and 1861<=year<=1865,d=germans(year,x,y),j=in_japan(x,y),o=koreans(year,x,y),
+        r=year<=1917 and 27<=x<=60 and 46<=y<=61,g=-5.6<=x<=1.8 and 50<=y<=60.9 or year<=1921 and -10.6<=x<=1.8 and 51.3<=y<=60.9,
+        N=1800<=year<=1815 and -10<=x<=27 and 36<=y<=60,ø=chinese and year>=1839)|{'6':danes(year,x,y),'0':1789<=year<=1799 and 'f' in marks,'1':1914<=year<=1918,'2':1939<=year<=1945}
+    events[i]=(*r[:2],marks+''.join(k for k,here in themes.items() if here and k not in marks),*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
+# Every invention has a drawing: a page of its patent, data/invention-patents.txt, or one of data/drawings, chosen in
+# data/invention-drawings*.txt. The first line of a title wins. Related events come from data/invention-links*.txt.
+number={(r[0],r[9]):i for i,r in enumerate(events)}
+def lines_of(pattern):
+    for file in sorted((root/'data').glob(pattern)):
+        for line in file.read_text().splitlines():
+            if line and line[0]!='#':
+                year,name,*rest=line.split('|')
+                yield number[int(year),name],rest
+extra={i:[0,[]] for i,r in enumerate(events) if '9' in r[2]}
+for i,(patent,year) in lines_of('invention-patents.txt'):extra[i][0]=[int(patent),int(year)]
+for i,(name,) in lines_of('invention-drawings*.txt'):extra[i][0]=extra[i][0] or name
+assert all(drawing for drawing,_ in extra.values()),[events[i][:1]+events[i][9:10] for i,(drawing,_) in extra.items() if not drawing]
+for i,(year,name,en,de) in lines_of('invention-links*.txt'):
+    other=number[int(year),name]
+    for a,b in ((i,other),(other,i)):
+        ties=extra.setdefault(a,[0,[]])[1]
+        assert all(b!=tie[0] for tie in ties),(name,events[i][9])
+        ties.append([b,en,de])
+pictures=root/'public/inventions'
+pictures.mkdir(exist_ok=True)
+for stale in pictures.glob('*.svg'):stale.unlink()
+style='<style>*{fill:none;stroke:#24413a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.f{fill:#e4ece8}.s{fill:#24413a}.t,.d{stroke-width:1}.d{stroke-dasharray:4 4}</style>'
+for file in sorted((root/'data/drawings').glob('*.svg')):
+    (pictures/file.name).write_text(file.read_text().replace('viewBox="0 0 240 150">','viewBox="0 0 240 150">'+style,1))
+# The same pictures for the Apple TV app, which cannot show SVG. scripts/drawings.mjs makes the WebP files.
+def picture(drawing):
+    if type(drawing) is str:return drawing+'.webp','MapHistory'
+    return f'us{drawing[0]}.webp',f'US patent {drawing[0]:,} ({drawing[1]})'
+write(pictures/'list.json',[[events[i][0],events[i][9],*picture(drawing)] for i,(drawing,_) in extra.items() if drawing])
 if vision:
     write(snapshot,links)
     vision.close()
@@ -397,12 +441,14 @@ with tempfile.TemporaryDirectory() as tmp:
     (out/file.name).write_bytes(file.read_bytes())
 # The viewer keeps the whole index in memory and loads descriptions in small pages.
 for stale in [*out.glob('index-*.json'),*out.glob('notes-*.json')]:stale.unlink()
+def trimmed(more):
+    return () if not more else more if more[1] else more[:1]
 pages=[]
 for i in range(0,len(events),INDEX):
     batch=events[i:i+INDEX]
     write(out/f'index-{i//INDEX}.json',[r[:11] for r in batch])
     pages.append([batch[0][0],batch[-1][0]])
 for i in range(0,len(events),NOTES):
-    write(out/f'notes-{i//NOTES}.json',[r[11:16] for r in events[i:i+NOTES]])
+    write(out/f'notes-{i//NOTES}.json',[[*r[11:16],*trimmed(extra.get(n))] for n,r in enumerate(events[i:i+NOTES],i)])
 write(out/'manifest.json',dict(count=len(events),size=INDEX,notes=NOTES,pages=pages))
 print(len(events),'events,',len(links),'History Vision records,',len(places),'places')

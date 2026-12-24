@@ -43,6 +43,18 @@ test('the inventions layer covers the world, most of all Europe from 1700 to 195
   const all=(await records()).filter(r=>r[2].includes('9')),europe=all.filter(r=>r[0]>=1700&&r[0]<=1950&&r[2].includes('U'))
   assert.ok(all.length>=1000&&europe.length>all.length/2,all.length+' '+europe.length)
 })
+test('every invention has a drawing, and links lead to other events',async()=>{
+  const {count,notes:batch}=await read('manifest'),rows=await records(),files=new Set(await readdir(new URL('../public/inventions',import.meta.url)))
+  const list=JSON.parse(await readFile(new URL('../public/inventions/list.json',import.meta.url)))
+  assert.equal(list.length,rows.filter(r=>r[2].includes('9')).length)
+  assert.ok(list.every(([,,file,credit])=>files.has(file)&&credit!==undefined))
+  for(let i=0;i<count;i+=batch)for(const [j,[,,,,,picture,ties]] of (await read('notes-'+i/batch)).entries()){
+    const invention=rows[i+j][2].includes('9')
+    assert.equal(!!picture,invention,rows[i+j][7])
+    if(picture)assert.ok(files.has(Array.isArray(picture)?`us${picture[0]}.webp`:picture+'.svg'),String(picture))
+    for(const [other,en,de] of ties||[])assert.ok(rows[other]&&other!==i+j&&en&&de)
+  }
+})
 test('naval battles of all ages lie apart from the land battles',async()=>{
   const all=(await records()).filter(r=>r[2].includes('n'))
   assert.ok(all.length>=500,String(all.length))
