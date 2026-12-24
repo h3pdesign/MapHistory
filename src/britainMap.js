@@ -1,3 +1,4 @@
+import {covers} from './hadriansWall.js'
 import {begin,free,read,shape,spots,strength,tappable,town,vector,vectors,write,veil} from './vectorMap.js'
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
@@ -101,7 +102,7 @@ export function britainMap(draw){
     const width=Math.min(2.8,.4+near*.3)
     if(size>18)for(const [kind,colour,wide,dash] of [['m',ink.military,width,[6,3]],['d',ink.wall,width*1.2,[2,4]],['w',ink.wall,width*1.5]]){
       if(kind==='m'&&view.noRoads)continue
-      const lines=map.works.filter(w=>w.kind===kind&&within(w.years)&&seen(w))
+      const lines=map.works.filter(w=>w.kind===kind&&within(w.years)&&!(kind==='w'&&covers(w,view.years))&&seen(w))
       for(const w of lines)tappable(view,w.about,{lines:[w]})
       stroke(lines,colour,wide,dash)
     }
@@ -174,6 +175,8 @@ export function britainMap(draw){
     const shown=p=>{place(vectors(p,globe),0,at);return at[2]>.05&&at[0]>4&&at[0]<w-4&&at[1]>4&&at[1]<h-4}
     function row(list){
       for(const p of list){
+        // hadriansWall.js marks these forts itself.
+        if(p.kind==='f'&&size>260&&covers({centre:p.points},years))continue
         if(size<steps[p.rank]||count>=140||years&&!overlaps(p.years,years)||!shown(p))continue
         const [x,y]=at,r=[3.8,3.2,2.7][p.rank],letters=[13,12,11.5][p.rank],colour=kinds[p.kind][0]
         const mark=town(view,p,x,y,r)
