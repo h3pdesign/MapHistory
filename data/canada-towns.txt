@@ -1,0 +1,100 @@
+# Towns, posts and forts of the map of Canada, built by scripts/canada.py.
+# rank 0-3 | longitude,latitude | English name | German name | c town, f fort or trading post | first year | last year
+2|-55.534,51.596|L’Anse aux Meadows|L’Anse aux Meadows|c|1000|1100
+0|-71.206,46.813|Quebec|Québec|c|1608|
+0|-73.554,45.505|Montreal|Montreal|c|1642|
+1|-72.540,46.343|Trois-Rivières|Trois-Rivières|c|1634|
+1|-65.518,44.742|Port-Royal|Port-Royal|c|1605|1709
+1|-65.518,44.742|Annapolis Royal|Annapolis Royal|c|1710|
+2|-69.714,48.142|Tadoussac|Tadoussac|c|1600|
+0|-52.711,47.565|St John’s|St. John’s|c|1583|
+2|-53.968,47.255|Plaisance|Plaisance|f|1662|1712
+2|-53.968,47.255|Placentia|Placentia|c|1713|
+1|-59.985,45.892|Louisbourg|Louisbourg|f|1713|1768
+1|-60.194,46.137|Sydney|Sydney|c|1785|
+0|-63.574,44.648|Halifax|Halifax|c|1749|
+2|-64.309,44.376|Lunenburg|Lunenburg|c|1753|
+2|-65.322,43.763|Shelburne|Shelburne|c|1783|
+1|-66.063,45.273|Saint John|Saint John|c|1783|
+1|-66.643,45.961|Fredericton|Fredericton|c|1784|
+1|-64.778,46.088|Moncton|Moncton|c|1855|
+1|-63.126,46.235|Charlottetown|Charlottetown|c|1764|
+1|-76.478,44.233|Fort Frontenac|Fort Frontenac|f|1673|1782
+1|-76.478,44.233|Kingston|Kingston|c|1783|
+2|-79.061,43.251|Newark|Newark|c|1791|1812
+2|-79.061,43.251|Niagara-on-the-Lake|Niagara-on-the-Lake|c|1813|
+0|-79.383,43.647|York|York|c|1793|1833
+0|-79.383,43.647|Toronto|Toronto|c|1834|
+1|-79.866,43.256|Hamilton|Hamilton|c|1816|
+1|-81.249,42.984|London|London|c|1826|
+2|-83.036,42.317|Windsor|Windsor|c|1836|
+1|-83.049,42.328|Detroit|Detroit|c|1701|
+2|-80.271,43.139|Brantford|Brantford|c|1847|
+2|-80.493,43.451|Berlin|Berlin|c|1833|1915
+2|-80.493,43.451|Kitchener|Kitchener|c|1916|
+0|-75.700,45.424|Bytown|Bytown|c|1826|1854
+0|-75.700,45.424|Ottawa|Ottawa|c|1855|
+1|-71.889,45.404|Sherbrooke|Sherbrooke|c|1823|
+2|-71.066,48.428|Chicoutimi|Chicoutimi|c|1842|
+2|-68.524,48.449|Rimouski|Rimouski|c|1829|
+2|-66.379,50.201|Sept-Îles|Sept-Îles|c|1951|
+2|-84.333,46.510|Sault Ste Marie|Sault Ste. Marie|c|1668|
+1|-84.617,45.852|Michilimackinac|Michilimackinac|f|1715|1814
+1|-80.991,46.492|Sudbury|Sudbury|c|1883|
+2|-81.330,48.477|Timmins|Timmins|c|1912|
+1|-89.270,48.345|Fort William|Fort William|f|1803|1969
+1|-89.247,48.382|Thunder Bay|Thunder Bay|c|1970|
+2|-89.684,47.964|Grand Portage|Grand Portage|f|1779|1802
+1|-80.594,51.256|Moose Factory|Moose Factory|f|1673|
+2|-81.660,52.210|Fort Albany|Fort Albany|f|1679|
+2|-78.750,51.490|Rupert House|Rupert House|f|1668|1977
+2|-87.640,56.000|Fort Severn|Fort Severn|f|1685|
+1|-92.305,57.003|York Factory|York Factory|f|1684|1957
+1|-94.165,58.768|Churchill|Churchill|f|1717|
+2|-97.840,53.990|Norway House|Norway House|f|1814|
+1|-102.270,53.957|Cumberland House|Cumberland House|f|1774|
+0|-97.138,49.895|Fort Garry|Fort Garry|f|1822|1872
+0|-97.138,49.895|Winnipeg|Winnipeg|c|1873|
+2|-99.952,49.848|Brandon|Brandon|c|1882|
+0|-104.610,50.451|Regina|Regina|c|1882|
+1|-106.670,52.130|Saskatoon|Saskatoon|c|1883|
+2|-105.753,53.203|Prince Albert|Prince Albert|c|1866|
+2|-107.880,55.450|Île-à-la-Crosse|Île-à-la-Crosse|f|1776|
+2|-108.290,52.720|Battleford|Battleford|c|1876|
+0|-113.490,53.544|Fort Edmonton|Fort Edmonton|f|1795|1891
+0|-113.490,53.544|Edmonton|Edmonton|c|1892|
+0|-114.066,51.046|Calgary|Calgary|c|1875|
+2|-113.396,49.727|Fort Macleod|Fort Macleod|f|1874|
+2|-112.840,49.694|Lethbridge|Lethbridge|c|1885|
+2|-115.571,51.178|Banff|Banff|c|1885|
+1|-111.150,58.716|Fort Chipewyan|Fort Chipewyan|f|1788|
+2|-111.380,56.727|Fort McMurray|Fort McMurray|c|1870|
+2|-122.738,53.913|Fort George|Fort George|f|1807|1914
+1|-122.738,53.913|Prince George|Prince George|c|1915|
+2|-120.327,50.676|Kamloops|Kamloops|c|1812|
+2|-121.434,49.562|Yale|Yale|c|1848|
+2|-121.514,53.069|Barkerville|Barkerville|c|1862|1930
+1|-122.565,49.170|Fort Langley|Fort Langley|f|1827|1885
+0|-123.112,49.285|Vancouver|Vancouver|c|1886|
+0|-123.369,48.425|Fort Victoria|Fort Victoria|f|1843|1861
+0|-123.369,48.425|Victoria|Victoria|c|1862|
+2|-130.327,54.315|Prince Rupert|Prince Rupert|c|1910|
+2|-122.900,49.206|New Westminster|New Westminster|c|1859|
+0|-139.432,64.060|Dawson|Dawson|c|1896|1952
+1|-139.432,64.060|Dawson|Dawson|c|1953|
+0|-135.055,60.721|Whitehorse|Whitehorse|c|1900|
+2|-128.700,60.063|Watson Lake|Watson Lake|c|1942|
+2|-133.720,68.360|Inuvik|Inuvik|c|1958|
+1|-114.372,62.454|Yellowknife|Yellowknife|c|1934|
+2|-113.690,61.166|Fort Resolution|Fort Resolution|f|1819|
+2|-125.330,64.900|Fort Norman|Fort Norman|f|1810|
+2|-134.880,67.430|Fort McPherson|Fort McPherson|f|1848|
+1|-68.517,63.748|Frobisher Bay|Frobisher Bay|c|1942|1986
+0|-68.517,63.748|Iqaluit|Iqaluit|c|1987|
+2|-105.060,69.117|Cambridge Bay|Cambridge Bay|c|1921|
+2|-94.830,74.697|Resolute|Resolute|c|1953|
+2|-92.090,62.810|Rankin Inlet|Rankin Inlet|c|1957|
+1|-57.952,48.950|Corner Brook|Corner Brook|c|1925|
+2|-54.609,48.957|Gander|Gander|c|1938|
+2|-60.326,53.301|Happy Valley-Goose Bay|Happy Valley-Goose Bay|c|1941|
+2|-66.910,52.940|Labrador City|Labrador City|c|1961|
