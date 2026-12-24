@@ -132,8 +132,7 @@ def at(text):return tuple(map(float,text.split(','))) if text else (0,0)
 save('map.json',{
     'realms':[[r[1],r[2],*at(r[3]),tint[i],rings(a,.02,1000,.003)] for i,(r,a) in enumerate(areas)],
     'borders':[[k]+pack(l.simplify(.004).coords,1000) for k,l in borders+limit],
-    'roads':[],
     'routes':[[en,de,pack(line,1000)] for en,de,line in routes],
     'places':towns})
-save('detail.json',{'realms':[rings(a,.003,10000,.0002) for _,a in areas],'roads':[]})
+save('detail.json',{'realms':[rings(a,.003,10000,.0002) for _,a in areas]})
 print(len(towns),'towns')
