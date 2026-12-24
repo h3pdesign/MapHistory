@@ -1,0 +1,157 @@
+# Advances and retreats of the American Civil War. scripts/campaigns.py describes the format.
+# Routes join documented stops. The course between them is approximate. Points at sea have no name.
+side U | #1f4e8c | Union | Union
+side C | #a8322a | Confederates | Konföderierte
+
+= manassas | 1861 | -78.6,38.9,38 | First Bull Run 1861 | Erster Bull Run 1861
+U a | McDowell | McDowell | 16–21 July 1861 | 16.–21. Juli 1861 | Alexandria -77.0469,38.8048; Fairfax -77.3064,38.8462; Centreville -77.4291,38.8404; Sudley Ford -77.5385,38.8462; Henry House Hill -77.5225,38.815
+C a | Johnston joins Beauregard | Johnston stößt zu Beauregard | 18–21 July 1861 | 18.–21. Juli 1861 | Winchester -78.1633,39.1857; Ashby’s Gap -77.9853,39.0162; Piedmont Station -77.9169,38.8937; Manassas Junction -77.4753,38.7509; Henry House Hill -77.5225,38.815
+U r | Union retreat | Rückzug der Union | 21–22 July 1861 | 21.–22. Juli 1861 | Henry House Hill -77.5225,38.815; Centreville -77.4291,38.8404; Fairfax -77.3064,38.8462; Washington -77.0365,38.8977
+U a | McClellan in western Virginia | McClellan in Westvirginia | June–July 1861 | Juni–Juli 1861 | Parkersburg -81.5615,39.2667; Clarksburg -80.3445,39.2806; Buckhannon -80.232,38.994; Rich Mountain -79.9339,38.8661; Beverly -79.8756,38.8412
+C r | Garnett | Garnett | 11–13 July 1861 | 11.–13. Juli 1861 | Laurel Hill -79.93,39.02; Corrick’s Ford -79.685,39.0878
+
+= coast | 1861-1862 | -82,33.2,6.2 | Blockade and coast 1861–62 | Blockade und Küste 1861–62
+U s | Butler to Hatteras | Butler nach Hatteras | August 1861 | August 1861 | Fort Monroe -76.2983,37.0036; - -75.7,36.9; - -75.35,36; - -75.3,35.2; Hatteras Inlet -75.7645,35.1864
+U s | Du Pont to Port Royal | Du Pont nach Port Royal | 29 October – 7 November 1861 | 29. Oktober – 7. November 1861 | Fort Monroe -76.2983,37.0036; - -75.4,36.8; - -74.9,35.2; - -77,33; - -80,32; Port Royal -80.66,32.25
+U s | Burnside | Burnside | January – March 1862 | Januar – März 1862 | Annapolis -76.4922,38.9784; Fort Monroe -76.2983,37.0036; - -75.5,36.7; - -75.1,35.3; Hatteras Inlet -75.7645,35.1864; Roanoke Island -75.6678,35.8783; - -76.4,35.05; New Bern -77.0441,35.1085
+U s | Farragut | Farragut | April – June 1862 | April – Juni 1862 | Ship Island -88.97,30.21; - -88.8,29.4; Head of the Passes -89.254,29.157; Fort Jackson -89.46,29.3575; New Orleans -90.0633,29.9584; Baton Rouge -91.1871,30.4515; Natchez -91.4032,31.5604; Vicksburg -90.8779,32.3526
+
+= rivers | 1862 | -87.8,36,17 | Shiloh 1862 | Shiloh 1862
+U s | Grant | Grant | 2 February – April 1862 | 2. Februar – April 1862 | Cairo -89.1762,37.0053; Paducah -88.6,37.0834; Fort Henry -88.0391,36.5186; Savannah -88.2492,35.2248; Shiloh -88.3218,35.1507
+U a | Grant to Fort Donelson | Grant nach Fort Donelson | 12–16 February 1862 | 12.–16. Februar 1862 | Fort Henry -88.0391,36.5186; Fort Donelson -87.8561,36.4931
+U a | Buell | Buell | February – April 1862 | Februar – April 1862 | Munfordville -85.8911,37.2723; Bowling Green -86.4436,36.9903; Nashville -86.7816,36.1627; Columbia -87.0353,35.6151; Savannah -88.2492,35.2248; Shiloh -88.3218,35.1507
+C r | A. S. Johnston | A. S. Johnston | February – March 1862 | Februar – März 1862 | Bowling Green -86.4436,36.9903; Nashville -86.7816,36.1627; Murfreesboro -86.3903,35.8456; Decatur -86.9833,34.6059; Corinth -88.5223,34.9343
+C a | Attack at Shiloh | Angriff bei Shiloh | 3–6 April 1862 | 3.–6. April 1862 | Corinth -88.5223,34.9343; Shiloh -88.3218,35.1507
+U a | Halleck to Corinth | Halleck nach Corinth | April – May 1862 | April – Mai 1862 | Shiloh -88.3218,35.1507; Corinth -88.5223,34.9343
+C r | Beauregard | Beauregard | from 29 May 1862 | ab 29. Mai 1862 | Corinth -88.5223,34.9343; Tupelo -88.7034,34.2576
+U s | River fleet | Flussflotte | March – June 1862 | März – Juni 1862 | Cairo -89.1762,37.0053; Island No. 10 -89.4708,36.4588; Fort Pillow -89.8487,35.6324; Memphis -90.049,35.1495
+
+= west | 1861-1862 | -98.5,35.4,7.4 | The West 1861–62 | Der Westen 1861–62
+U a 1861 | Lyon | Lyon | June – August 1861 | Juni – August 1861 | St. Louis -90.1848,38.6247; Jefferson City -92.1735,38.5767; Boonville -92.6598,38.9591; Springfield -93.2923,37.209; Wilson’s Creek -93.4075,37.1
+C a 1862 | Sibley | Sibley | February – March 1862 | Februar – März 1862 | El Paso -106.485,31.7619; Mesilla -106.797,32.274; Valverde -107.011,33.6333; Albuquerque -106.65,35.0844; Santa Fe -105.938,35.687; Glorieta Pass -105.755,35.5717
+C r 1862 | Sibley’s retreat | Sibleys Rückzug | April – July 1862 | April – Juli 1862 | Santa Fe -105.938,35.687; Albuquerque -106.65,35.0844; Mesilla -106.797,32.274; El Paso -106.485,31.7619; San Antonio -98.4936,29.4241
+U a 1862 | Curtis | Curtis | February – July 1862 | Februar – Juli 1862 | Rolla -91.7715,37.9514; Springfield -93.2923,37.209; Pea Ridge -94.0347,36.4544; Batesville -91.641,35.7698; Helena -90.5859,34.5295
+C a 1862 | Van Dorn | Van Dorn | 4–7 March 1862 | 4.–7. März 1862 | Boston Mountains -94.22,35.75; Pea Ridge -94.0347,36.4544
+
+= valley1862 | 1862 | -78.7,38.75,68 | Shenandoah 1862 | Shenandoah 1862
+C a | Jackson in March | Jackson im März | 22–23 March 1862 | 22.–23. März 1862 | Mount Jackson -78.6428,38.746; Strasburg -78.3586,38.989; Kernstown -78.2,39.145
+C a | Jackson | Jackson | 8–25 May 1862 | 8.–25. Mai 1862 | Staunton -79.0717,38.1496; McDowell -79.4754,38.3247; Harrisonburg -78.8689,38.4496; New Market -78.6714,38.6482; Luray -78.4597,38.6651; Front Royal -78.1944,38.9182; Winchester -78.1633,39.1857
+U r | Banks | Banks | 24–26 May 1862 | 24.–26. Mai 1862 | Strasburg -78.3586,38.989; Winchester -78.1633,39.1857; Martinsburg -77.9639,39.4562; Williamsport -77.7205,39.6006
+C r | Jackson’s withdrawal | Jacksons Rückzug | 31 May – 9 June 1862 | 31. Mai – 9. Juni 1862 | Winchester -78.1633,39.1857; Strasburg -78.3586,38.989; New Market -78.6714,38.6482; Harrisonburg -78.8689,38.4496; Port Republic -78.7933,38.3002
+U a | Frémont | Frémont | 25 May – 8 June 1862 | 25. Mai – 8. Juni 1862 | Franklin -79.3312,38.6429; Moorefield -78.9695,39.0623; Strasburg -78.3586,38.989; New Market -78.6714,38.6482; Harrisonburg -78.8689,38.4496; Cross Keys -78.8438,38.3579
+U a | Shields | Shields | 30 May – 9 June 1862 | 30. Mai – 9. Juni 1862 | Front Royal -78.1944,38.9182; Luray -78.4597,38.6651; Conrad’s Store -78.6383,38.3843; Port Republic -78.7933,38.3002
+
+= peninsula | 1862 | -77,37.75,60 | Seven Days 1862 | Sieben Tage 1862
+U s | McClellan’s army | McClellans Armee | March – April 1862 | März – April 1862 | Alexandria -77.0469,38.8048; - -77.25,38.45; - -76.9,38.25; - -76.2,37.9; - -76.2,37.2; Fort Monroe -76.2983,37.0036
+U a | McClellan | McClellan | 4 April – 31 May 1862 | 4. April – 31. Mai 1862 | Fort Monroe -76.2983,37.0036; Yorktown -76.5089,37.2388; Williamsburg -76.7075,37.2707; White House Landing -77.0403,37.5742; Seven Pines -77.3019,37.5206
+C r | J. E. Johnston | J. E. Johnston | May 1862 | Mai 1862 | Yorktown -76.5089,37.2388; Williamsburg -76.7075,37.2707; Richmond -77.4344,37.5341
+C a | Jackson joins Lee | Jackson stößt zu Lee | 17–27 June 1862 | 17.–27. Juni 1862 | Charlottesville -78.4767,38.0293; Gordonsville -78.188,38.1379; Ashland -77.48,37.759; Gaines’s Mill -77.2872,37.579
+C a | Lee | Lee | 26 June – 1 July 1862 | 26. Juni – 1. Juli 1862 | Richmond -77.4344,37.5341; Mechanicsville -77.3599,37.5985; Gaines’s Mill -77.2872,37.579; Savage’s Station -77.271,37.5222; Glendale -77.2381,37.4379; Malvern Hill -77.25,37.4125
+U r | McClellan to the James | McClellan zum James River | 27 June – 2 July 1862 | 27. Juni – 2. Juli 1862 | Gaines’s Mill -77.2872,37.579; Savage’s Station -77.271,37.5222; Glendale -77.2381,37.4379; Malvern Hill -77.25,37.4125; Harrison’s Landing -77.1819,37.319
+C a | Stuart rides round McClellan | Stuart umreitet McClellan | 12–15 June 1862 | 12.–15. Juni 1862 | Richmond -77.4344,37.5341; Hanover Court House -77.3763,37.7222; Old Church -77.2209,37.6444; Tunstall’s Station -77.1,37.578; Forge Bridge -77.015,37.439; Richmond -77.4344,37.5341
+
+= antietam | 1862 | -77.6,39.05,62 | Antietam 1862 | Antietam 1862
+C a | Jackson’s flank march | Jacksons Flankenmarsch | 25–28 August 1862 | 25.–28. August 1862 | Jeffersonton -77.913,38.636; Salem -77.9736,38.8646; Thoroughfare Gap -77.7148,38.8243; Bristoe Station -77.5418,38.7234; Manassas Junction -77.4753,38.7509; Groveton -77.5213,38.8125
+C a | Longstreet | Longstreet | 26–29 August 1862 | 26.–29. August 1862 | Jeffersonton -77.913,38.636; Salem -77.9736,38.8646; Thoroughfare Gap -77.7148,38.8243; Groveton -77.5213,38.8125
+U r | Pope | Pope | 30 August – 2 September 1862 | 30. August – 2. September 1862 | Groveton -77.5213,38.8125; Centreville -77.4291,38.8404; Chantilly -77.37,38.865; Washington -77.0365,38.8977
+C a | Lee into Maryland | Lee nach Maryland | 4–15 September 1862 | 4.–15. September 1862 | Leesburg -77.5636,39.1157; White’s Ford -77.47,39.189; Frederick -77.4105,39.4143; Boonsboro -77.6524,39.5062; Sharpsburg -77.7486,39.4576
+C a | Jackson to Harpers Ferry | Jackson nach Harpers Ferry | 10–17 September 1862 | 10.–17. September 1862 | Frederick -77.4105,39.4143; Boonsboro -77.6524,39.5062; Williamsport -77.7205,39.6006; Martinsburg -77.9639,39.4562; Harpers Ferry -77.73,39.3254; Shepherdstown -77.8042,39.4301; Sharpsburg -77.7486,39.4576
+U a | McClellan | McClellan | 7–17 September 1862 | 7.–17. September 1862 | Washington -77.0365,38.8977; Rockville -77.1528,39.084; Frederick -77.4105,39.4143; Turner’s Gap -77.6216,39.485; Antietam -77.7447,39.4733
+C r | Lee withdraws | Lee zieht ab | 18–19 September 1862 | 18.–19. September 1862 | Sharpsburg -77.7486,39.4576; Shepherdstown -77.8042,39.4301; Martinsburg -77.9639,39.4562
+
+= kentucky | 1862-1863 | -85.4,36.7,24 | Kentucky 1862–63 | Kentucky 1862–63
+C a 1862 | Kirby Smith | Kirby Smith | August – September 1862 | August – September 1862 | Knoxville -83.9207,35.9606; Barbourville -83.8888,36.8665; Richmond, Kentucky -84.2594,37.6848; Lexington -84.5037,38.0406; Frankfort -84.8733,38.2009
+C a 1862 | Bragg | Bragg | 28 August – 8 October 1862 | 28. August – 8. Oktober 1862 | Chattanooga -85.3097,35.0456; Sparta -85.4641,35.9259; Glasgow -85.9119,36.9959; Munfordville -85.8911,37.2723; Bardstown -85.4669,37.8092; Perryville -84.6496,37.7565
+U a 1862 | Buell | Buell | September – October 1862 | September – Oktober 1862 | Nashville -86.7816,36.1627; Bowling Green -86.4436,36.9903; Louisville -85.7585,38.2527; Perryville -84.6496,37.7565
+C r 1862 | Retreat from Kentucky | Rückzug aus Kentucky | October 1862 | Oktober 1862 | Perryville -84.6496,37.7565; Harrodsburg -84.8433,37.7623; London -84.0833,37.129; Cumberland Gap -83.6724,36.6048; Knoxville -83.9207,35.9606
+U a | Rosecrans | Rosecrans | 26 December 1862 – 2 January 1863 | 26. Dezember 1862 – 2. Januar 1863 | Nashville -86.7816,36.1627; Stones River -86.4306,35.8685
+C r 1863 | Bragg to Tullahoma | Bragg nach Tullahoma | from 3 January 1863 | ab 3. Januar 1863 | Stones River -86.4306,35.8685; Tullahoma -86.2092,35.362
+
+= fredericksburg | 1862-1863 | -77.68,38.45,150 | Chancellorsville 1862–63 | Chancellorsville 1862–63
+U a 1862 | Burnside | Burnside | 15 November – 13 December 1862 | 15. November – 13. Dezember 1862 | Warrenton -77.7953,38.7135; Falmouth -77.4683,38.324; Fredericksburg -77.4605,38.3032
+C a 1862 | Longstreet | Longstreet | November 1862 | November 1862 | Culpeper -77.9964,38.4732; Fredericksburg -77.4605,38.3032
+U a 1863 | Hooker | Hooker | 27–30 April 1863 | 27.–30. April 1863 | Falmouth -77.4683,38.324; Kelly’s Ford -77.7799,38.4769; Germanna Ford -77.783,38.378; Chancellorsville -77.6484,38.3105
+C a 1863 | Lee | Lee | 1 May 1863 | 1. Mai 1863 | Fredericksburg -77.4605,38.3032; Salem Church -77.5309,38.2889; Chancellorsville -77.6484,38.3105
+C a 1863 | Jackson’s flank march | Jacksons Flankenmarsch | 2 May 1863 | 2. Mai 1863 | Chancellorsville -77.6484,38.3105; Catharine Furnace -77.658,38.283; Brock Road -77.706,38.283; Wilderness Church -77.688,38.316
+U a 1863 | Sedgwick | Sedgwick | 3–4 May 1863 | 3.–4. Mai 1863 | Falmouth -77.4683,38.324; Fredericksburg -77.4605,38.3032; Salem Church -77.5309,38.2889
+U r 1863 | Hooker’s retreat | Hookers Rückzug | 5–6 May 1863 | 5.–6. Mai 1863 | Chancellorsville -77.6484,38.3105; U.S. Ford -77.585,38.365; Falmouth -77.4683,38.324
+
+= vicksburg | 1862-1863 | -90.6,32.9,17 | Vicksburg 1862–63 | Vicksburg 1862–63
+U a 1862 | Grant’s first advance | Grants erster Vorstoß | November – December 1862 | November – Dezember 1862 | Grand Junction -89.1901,35.0479; Holly Springs -89.4487,34.7676; Oxford -89.5192,34.3665
+U s 1862 | Sherman | Sherman | 20–29 December 1862 | 20.–29. Dezember 1862 | Memphis -90.049,35.1495; Helena -90.5859,34.5295; - -91.1,33.6; Milliken’s Bend -91.1,32.44; Chickasaw Bayou -90.8478,32.4056
+U a 1863 | Grant | Grant | 29 March – 18 May 1863 | 29. März – 18. Mai 1863 | Milliken’s Bend -91.1,32.44; New Carthage -91.15,32.18; Hard Times -91.1,31.99; Bruinsburg -91.12,31.94; Port Gibson -91.0228,31.9557; Raymond -90.4226,32.2593; Jackson -90.1848,32.2988; Champion Hill -90.5303,32.3297; Big Black River -90.7042,32.3469; Vicksburg -90.8779,32.3526
+U s 1863 | Porter passes the batteries | Porter passiert die Batterien | 16 April 1863 | 16. April 1863 | Milliken’s Bend -91.1,32.44; Vicksburg -90.8779,32.3526; New Carthage -91.15,32.18
+C r 1863 | Pemberton | Pemberton | 16–17 May 1863 | 16.–17. Mai 1863 | Champion Hill -90.5303,32.3297; Big Black River -90.7042,32.3469; Vicksburg -90.8779,32.3526
+U a 1863 | Grierson’s raid | Griersons Streifzug | 17 April – 2 May 1863 | 17. April – 2. Mai 1863 | La Grange -89.2395,35.0454; Pontotoc -88.9987,34.2479; Newton Station -89.1634,32.3213; Hazlehurst -90.3959,31.8604; Brookhaven -90.4407,31.5791; Baton Rouge -91.1871,30.4515
+U a 1863 | Banks to Port Hudson | Banks nach Port Hudson | April – May 1863 | April – Mai 1863 | Brashear City -91.2068,29.6994; Opelousas -92.0815,30.5335; Alexandria -92.4451,31.3113; Port Hudson -91.2762,30.646
+
+= gettysburg | 1863 | -77.6,39.2,42 | Gettysburg 1863 | Gettysburg 1863
+C a | Lee | Lee | 3 June – 1 July 1863 | 3. Juni – 1. Juli 1863 | Fredericksburg -77.4605,38.3032; Culpeper -77.9964,38.4732; Front Royal -78.1944,38.9182; Winchester -78.1633,39.1857; Williamsport -77.7205,39.6006; Hagerstown -77.72,39.6418; Chambersburg -77.6611,39.9376; Cashtown -77.36,39.885; Gettysburg -77.2311,39.8309
+C a | Ewell | Ewell | 22 June – 1 July 1863 | 22. Juni – 1. Juli 1863 | Chambersburg -77.6611,39.9376; Carlisle -77.189,40.2015; Heidlersburg -77.15,39.949; Gettysburg -77.2311,39.8309
+C a | Early | Early | 26 June – 1 July 1863 | 26. Juni – 1. Juli 1863 | Gettysburg -77.2311,39.8309; York -76.7277,39.9626; Wrightsville -76.53,40.0257; York -76.7277,39.9626; Heidlersburg -77.15,39.949; Gettysburg -77.2311,39.8309
+C a | Stuart | Stuart | 25 June – 2 July 1863 | 25. Juni – 2. Juli 1863 | Salem -77.9736,38.8646; Fairfax -77.3064,38.8462; Rockville -77.1528,39.084; Westminster -76.9958,39.5754; Hanover -76.983,39.8007; Carlisle -77.189,40.2015; Gettysburg -77.2311,39.8309
+U a | Hooker, then Meade | Hooker, dann Meade | 12 June – 2 July 1863 | 12. Juni – 2. Juli 1863 | Falmouth -77.4683,38.324; Manassas Junction -77.4753,38.7509; Leesburg -77.5636,39.1157; Edwards Ferry -77.472,39.103; Frederick -77.4105,39.4143; Taneytown -77.1744,39.6579; Gettysburg -77.2311,39.8309
+C r | Lee’s retreat | Lees Rückzug | 4–14 July 1863 | 4.–14. Juli 1863 | Gettysburg -77.2311,39.8309; Monterey Pass -77.47,39.7383; Hagerstown -77.72,39.6418; Williamsport -77.7205,39.6006; Martinsburg -77.9639,39.4562; Winchester -78.1633,39.1857
+U a | Meade follows | Meade folgt | 5–14 July 1863 | 5.–14. Juli 1863 | Gettysburg -77.2311,39.8309; Emmitsburg -77.3269,39.7043; Frederick -77.4105,39.4143; Middletown -77.5447,39.4437; Boonsboro -77.6524,39.5062; Williamsport -77.7205,39.6006
+
+= chattanooga | 1863 | -84.8,35.7,13 | Chattanooga 1863 | Chattanooga 1863
+U a | Rosecrans | Rosecrans | 24 June – 19 September 1863 | 24. Juni – 19. September 1863 | Murfreesboro -86.3903,35.8456; Hoover’s Gap -86.2454,35.6305; Manchester -86.0886,35.4817; Tullahoma -86.2092,35.362; Bridgeport -85.7144,34.9476; Trenton, Georgia -85.5091,34.872; Stevens Gap -85.42,34.68; Chickamauga -85.2606,34.9178
+C r | Bragg | Bragg | July – September 1863 | Juli – September 1863 | Tullahoma -86.2092,35.362; Chattanooga -85.3097,35.0456; LaFayette -85.2819,34.7048
+C a | Bragg at Chickamauga | Bragg am Chickamauga | 18–23 September 1863 | 18.–23. September 1863 | LaFayette -85.2819,34.7048; Chickamauga -85.2606,34.9178; Missionary Ridge -85.257,35.03
+C a | Longstreet by rail | Longstreet per Bahn | 9–20 September 1863 | 9.–20. September 1863 | Richmond -77.4344,37.5341; Petersburg -77.4019,37.2279; Wilmington -77.9447,34.2257; Florence, South Carolina -79.7626,34.1954; Augusta -81.9661,33.4709; Atlanta -84.388,33.749; Dalton -84.9702,34.7698; Ringgold -85.1092,34.9159; Chickamauga -85.2606,34.9178
+U a | Sherman | Sherman | October – November 1863 | Oktober – November 1863 | Memphis -90.049,35.1495; Corinth -88.5223,34.9343; Florence -87.6773,34.7998; Bridgeport -85.7144,34.9476; Chattanooga -85.3097,35.0456
+C r | Bragg’s defeat | Braggs Niederlage | 25–27 November 1863 | 25.–27. November 1863 | Missionary Ridge -85.257,35.03; Ringgold -85.1092,34.9159; Dalton -84.9702,34.7698
+U a | Burnside | Burnside | August – September 1863 | August – September 1863 | Camp Nelson -84.598,37.788; Kingston, Tennessee -84.5086,35.8809; Knoxville -83.9207,35.9606
+C a | Longstreet to Knoxville | Longstreet nach Knoxville | November 1863 | November 1863 | Chattanooga -85.3097,35.0456; Knoxville -83.9207,35.9606
+C a | Morgan’s raid | Morgans Streifzug | 2–26 July 1863 | 2.–26. Juli 1863 | Burkesville -85.3705,36.7903; Lebanon, Kentucky -85.2527,37.5698; Brandenburg -86.1694,37.999; Corydon -86.1219,38.212; Vernon -85.6094,38.9848; Pomeroy -82.0338,39.0276; Buffington Island -81.775,39.0025; Salineville -80.838,40.6226
+
+= transmississippi | 1863-1864 | -93.6,35,10 | Red River 1863–64 | Red River 1863–64
+U a 1863 | Blunt | Blunt | July – September 1863 | Juli – September 1863 | Fort Scott -94.704,37.8398; Honey Springs -95.4858,35.5313; Fort Smith -94.3985,35.3859
+U a 1863 | Steele to Little Rock | Steele nach Little Rock | August – September 1863 | August – September 1863 | Helena -90.5859,34.5295; Little Rock -92.2896,34.7465
+U a 1864 | Banks up the Red River | Banks am Red River | March – April 1864 | März – April 1864 | Brashear City -91.2068,29.6994; Opelousas -92.0815,30.5335; Alexandria -92.4451,31.3113; Natchitoches -93.0863,31.7607; Mansfield -93.6652,32.0121
+U r 1864 | Banks’s retreat | Banks’ Rückzug | April – May 1864 | April – Mai 1864 | Mansfield -93.6652,32.0121; Pleasant Hill -93.5139,31.8533; Natchitoches -93.0863,31.7607; Alexandria -92.4451,31.3113
+U a 1864 | Steele to Camden | Steele nach Camden | 23 March – 15 April 1864 | 23. März – 15. April 1864 | Little Rock -92.2896,34.7465; Prairie D’Ane -93.3008,33.6611; Camden -92.8313,33.5846
+U r 1864 | Steele’s retreat | Steeles Rückzug | 26 April – 3 May 1864 | 26. April – 3. Mai 1864 | Camden -92.8313,33.5846; Jenkins’ Ferry -92.5475,34.2125; Little Rock -92.2896,34.7465
+C a 1864 | Price’s raid | Prices Streifzug | September – October 1864 | September – Oktober 1864 | Pocahontas -90.9712,36.2615; Pilot Knob -90.6415,37.6194; Jefferson City -92.1735,38.5767; Boonville -92.6598,38.9591; Lexington, Missouri -93.875,39.1831; Westport -94.5944,39.03
+C r 1864 | Price’s retreat | Prices Rückzug | 23–28 October 1864 | 23.–28. Oktober 1864 | Westport -94.5944,39.03; Mine Creek -94.7233,38.145; Newtonia -94.1903,36.8739
+
+= overland | 1864 | -77.55,37.85,62 | Overland 1864 | Overland 1864
+U a | Grant | Grant | 4 May – 15 June 1864 | 4. Mai – 15. Juni 1864 | Culpeper -77.9964,38.4732; Germanna Ford -77.783,38.378; Wilderness -77.7564,38.3175; Spotsylvania -77.5981,38.2242; North Anna -77.4943,37.8862; Cold Harbor -77.285,37.59; Wilcox’s Landing -77.09,37.323; Petersburg -77.4019,37.2279
+C a | Lee | Lee | 4 May – 18 June 1864 | 4. Mai – 18. Juni 1864 | Orange -78.1109,38.2454; Wilderness -77.7564,38.3175; Spotsylvania -77.5981,38.2242; North Anna -77.4943,37.8862; Cold Harbor -77.285,37.59; Drewry’s Bluff -77.4229,37.4211; Petersburg -77.4019,37.2279
+U a | Sheridan’s raid | Sheridans Streifzug | 9–14 May 1864 | 9.–14. Mai 1864 | Spotsylvania -77.5981,38.2242; Beaver Dam Station -77.65,37.945; Yellow Tavern -77.4552,37.6599; Haxall’s Landing -77.23,37.37
+U s | Butler | Butler | 5 May 1864 | 5. Mai 1864 | Fort Monroe -76.2983,37.0036; - -76.55,37.1; - -76.85,37.22; Bermuda Hundred -77.27,37.35
+U a | Butler to Drewry’s Bluff | Butler nach Drewry’s Bluff | 12–16 May 1864 | 12.–16. Mai 1864 | Bermuda Hundred -77.27,37.35; Drewry’s Bluff -77.4229,37.4211
+
+= valley1864 | 1864 | -78.3,38.6,36 | Shenandoah 1864 | Shenandoah 1864
+U a | Sigel | Sigel | May 1864 | Mai 1864 | Winchester -78.1633,39.1857; Strasburg -78.3586,38.989; New Market -78.6706,38.6619
+U a | Hunter | Hunter | 26 May – 18 June 1864 | 26. Mai – 18. Juni 1864 | Strasburg -78.3586,38.989; New Market -78.6706,38.6619; Harrisonburg -78.8689,38.4496; Piedmont -78.8994,38.2142; Staunton -79.0717,38.1496; Lexington -79.4428,37.784; Lynchburg -79.1422,37.4138
+C a | Early to Washington | Early nach Washington | June – 12 July 1864 | Juni – 12. Juli 1864 | Lynchburg -79.1422,37.4138; Staunton -79.0717,38.1496; Winchester -78.1633,39.1857; Martinsburg -77.9639,39.4562; Shepherdstown -77.8042,39.4301; Frederick -77.4105,39.4143; Monocacy -77.392,39.3711; Rockville -77.1528,39.084; Fort Stevens -77.0288,38.9641
+C r | Early’s withdrawal | Earlys Rückzug | 12–16 July 1864 | 12.–16. Juli 1864 | Fort Stevens -77.0288,38.9641; Rockville -77.1528,39.084; Leesburg -77.5636,39.1157; Winchester -78.1633,39.1857
+U a | Sheridan | Sheridan | 19 September – October 1864 | 19. September – Oktober 1864 | Harpers Ferry -77.73,39.3254; Winchester -78.1633,39.1857; Fisher’s Hill -78.3959,38.9819; New Market -78.6706,38.6619; Harrisonburg -78.8689,38.4496
+C a | Early at Cedar Creek | Early am Cedar Creek | 19 October 1864 | 19. Oktober 1864 | New Market -78.6706,38.6619; Fisher’s Hill -78.3959,38.9819; Cedar Creek -78.3043,39.0193
+
+= atlanta | 1864 | -84.75,34.25,70 | Atlanta 1864 | Atlanta 1864
+U a | Sherman | Sherman | 7 May – 2 September 1864 | 7. Mai – 2. September 1864 | Chattanooga -85.3097,35.0456; Ringgold -85.1092,34.9159; Rocky Face Ridge -85.0157,34.7411; Resaca -84.9385,34.5815; Cassville -84.8528,34.2272; New Hope Church -84.7875,33.961; Kennesaw Mountain -84.5813,33.969; Peachtree Creek -84.4038,33.8109; Jonesborough -84.3621,33.5307
+C r | J. E. Johnston | J. E. Johnston | 13 May – 17 July 1864 | 13. Mai – 17. Juli 1864 | Dalton -84.9702,34.7698; Resaca -84.9385,34.5815; Cassville -84.8528,34.2272; Allatoona -84.716,34.116; New Hope Church -84.7875,33.961; Kennesaw Mountain -84.5813,33.969; Atlanta -84.388,33.749
+C r | Hood | Hood | 1–2 September 1864 | 1.–2. September 1864 | Atlanta -84.388,33.749; Lovejoy’s Station -84.3084,33.4441
+
+= tennessee | 1864 | -86,34.8,20 | Nashville 1864 | Nashville 1864
+C a | Hood | Hood | 29 September – 2 December 1864 | 29. September – 2. Dezember 1864 | Palmetto -84.6696,33.5179; Allatoona -84.716,34.116; Dalton -84.9702,34.7698; Gadsden -86.0066,34.0143; Decatur -86.9833,34.6059; Tuscumbia -87.7025,34.7312; Columbia -87.0353,35.6151; Spring Hill -86.9323,35.7374; Franklin, Tennessee -86.8733,35.9174; Nashville -86.7816,36.1627
+U r | Schofield | Schofield | 22 November – 1 December 1864 | 22. November – 1. Dezember 1864 | Pulaski -87.0308,35.1998; Columbia -87.0353,35.6151; Spring Hill -86.9323,35.7374; Franklin, Tennessee -86.8733,35.9174; Nashville -86.7816,36.1627
+C r | Hood’s retreat | Hoods Rückzug | 16 December 1864 – January 1865 | 16. Dezember 1864 – Januar 1865 | Nashville -86.7816,36.1627; Columbia -87.0353,35.6151; Pulaski -87.0308,35.1998; Florence -87.6773,34.7998; Tupelo -88.7034,34.2576
+
+= sherman | 1864-1865 | -81.3,34.1,16 | Sherman 1864–65 | Sherman 1864–65
+U a 1864 | March to the Sea | Marsch zum Meer | 15 November – 21 December 1864 | 15. November – 21. Dezember 1864 | Atlanta -84.388,33.749; Milledgeville -83.2321,33.0801; Sandersville -82.8101,32.9815; Millen -81.9493,32.8043; Savannah -81.0912,32.0809
+U a 1864 | Right wing | Rechter Flügel | 15 November – 13 December 1864 | 15. November – 13. Dezember 1864 | Atlanta -84.388,33.749; - -83.98,33.3; - -83.46,32.87; - -82.3,32.45; Fort McAllister -81.1941,31.8888
+U a 1865 | Through the Carolinas | Durch die Carolinas | February – April 1865 | Februar – April 1865 | Savannah -81.0912,32.0809; Pocotaligo -80.8633,32.6369; Columbia -81.0348,34.0007; Cheraw -79.8834,34.6977; Fayetteville -78.8784,35.0527; Averasborough -78.6721,35.2661; Bentonville -78.3231,35.3059; Goldsboro -78.0128,35.3849; Raleigh -78.6382,35.7796; Bennett Place -78.975,36.0291
+U s | To Fort Fisher | Nach Fort Fisher | December 1864 – January 1865 | Dezember 1864 – Januar 1865 | Fort Monroe -76.2983,37.0036; - -75.4,36.7; - -75,35.2; - -76.4,34.2; - -77.6,33.8; Fort Fisher -77.918,33.9715
+U a 1865 | Terry | Terry | February – March 1865 | Februar – März 1865 | Fort Fisher -77.918,33.9715; Wilmington -77.9447,34.2257; Goldsboro -78.0128,35.3849
+U a 1865 | Schofield | Schofield | March 1865 | März 1865 | New Bern -77.0441,35.1085; Goldsboro -78.0128,35.3849
+U a 1865 | Wilson’s raid | Wilsons Streifzug | 22 March – 20 April 1865 | 22. März – 20. April 1865 | Gravelly Springs -87.91,34.89; Selma -87.0211,32.4074; Montgomery -86.3077,32.3777; Columbus, Georgia -84.9877,32.461; Macon -83.6324,32.8407
+
+= appomattox | 1865 | -78.2,37.3,80 | Appomattox 1865 | Appomattox 1865
+U a | Sheridan | Sheridan | 29 March – 8 April 1865 | 29. März – 8. April 1865 | Petersburg -77.4019,37.2279; Dinwiddie -77.5871,37.0773; Five Forks -77.6228,37.1394; Jetersville -78.097,37.296; Sailor’s Creek -78.228,37.3055; Appomattox Station -78.8273,37.3535
+U a | Grant | Grant | 2–9 April 1865 | 2.–9. April 1865 | Petersburg -77.4019,37.2279; Jetersville -78.097,37.296; Farmville -78.3908,37.3021; Appomattox Court House -78.7961,37.3775
+C r | Lee | Lee | 2–9 April 1865 | 2.–9. April 1865 | Petersburg -77.4019,37.2279; Amelia Court House -77.9808,37.3421; Sailor’s Creek -78.228,37.3055; High Bridge -78.3177,37.3122; Farmville -78.3908,37.3021; Appomattox Court House -78.7961,37.3775
+C r | Richmond garrison | Besatzung von Richmond | 2–6 April 1865 | 2.–6. April 1865 | Richmond -77.4344,37.5341; Amelia Court House -77.9808,37.3421; Sailor’s Creek -78.228,37.3055
+C r | Jefferson Davis | Jefferson Davis | 2 April – 10 May 1865 | 2. April – 10. Mai 1865 | Richmond -77.4344,37.5341; Danville -79.395,36.586; Greensboro -79.792,36.0726; Charlotte -80.8431,35.2271; Abbeville -82.379,34.1782; Washington, Georgia -82.7393,33.7368; Irwinville -83.385,31.651
