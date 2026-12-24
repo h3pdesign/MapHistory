@@ -178,8 +178,10 @@
 .atSea .formations :is(.tracked,[role=button]:is(:focus,:hover)) .hull{stroke:#ffcf3f;stroke-width:1.6}
 .atSea .formations .badgeBody>rect{width:26px;height:16px;x:-13px;y:-8px}
 .atSea .formations .flags,.overSea .unitBadge{display:none}
-.atSea .formations .shipName{font:650 12px var(--sans,system-ui);font-style:normal;fill:#1d2b2f;stroke:#ffffffd9;pointer-events:none}
+.atSea .formations .shipName{font:650 12px var(--sans,system-ui);font-style:normal;fill:#1d2b2f;stroke:#ffffffd9;pointer-events:none;transition:opacity .25s}
+
 .atSea .overSea .shipName{fill:#fff;stroke:#10212bb8;pointer-events:all}
+.atSea .formations .shipName.away{opacity:0;pointer-events:none}
 .atSea .fire path{stroke-width:1.6;opacity:.7}
 .atSea .fire path:nth-of-type(2){stroke-width:1;stroke-dasharray:3 3}
 .atSea .fire circle{r:2.2px;stroke-width:.8}

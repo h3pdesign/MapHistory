@@ -18,13 +18,13 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
   assert.ok(groups.length>=4&&maps.length===3&&closeUps.every(box=>box.length===5))
   for(const area of groups.flatMap(g=>g.areas))assert.ok(area.name.length===2&&area.view.length===3,area.id)
 
-  const jobs=[],posts=[],errors=[]
+  const jobs=[],posts=[],errors=[],asked=new Set()
   let data,count=0
   const world=vm.createContext({native:{
     font(){},word(){},shape:()=>({}),measure:(font,spacing,text)=>text.length*6,redraw(){},
     buffer:list=>{data=list},
     run:n=>{count+=n;assert.ok(!data.subarray(0,n).some(Number.isNaN),'a number is missing in the drawing')},
-    read:file=>readFileSync(new URL('../../public/'+file,import.meta.url),'utf8'),
+    read:file=>asked.add(file)&&readFileSync(new URL('../../public/'+file,import.meta.url),'utf8'),
     after:id=>jobs.push(id),post:text=>posts.push(JSON.parse(text)),log:text=>errors.push(text)
   }})
   vm.runInContext(await readFile(out+'/maps.js','utf8'),world)
@@ -38,5 +38,15 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
   while(jobs.length)atlas.ring(jobs.shift())
   assert.ok(count>1000)
   assert.match(JSON.stringify(posts.at(-1).panel),/Trajan/)
+  // Close up at Housesteads the Wall arrives with its two files.
+  const near={...frame,lon:-2.3302,lat:55.0133,zoom:34000,scale:12e6,heard:1}
+  atlas.picture(near)
+  for(let i=0;i<20;i++){
+    await new Promise(done=>setImmediate(done))
+    while(jobs.length)atlas.ring(jobs.shift())
+    atlas.picture(near)
+  }
+  assert.match(JSON.stringify(posts.at(-1).panel),/Hadrian's Wall/)
+  assert.ok(asked.has('hadrian/map.json')&&asked.has('hadrian/detail.json'))
   assert.deepEqual(errors,[])
 })
