@@ -195,6 +195,9 @@ final class RemoteTests: XCTestCase {
         open(["puloaura","finisterre","trafalgar","ortegal","sandomingo","dardanelles","athos","zealandpoint","vsevolod",
                    "basqueroads","grandport","lissa","tamatave","pirano","lyngor"])
     }
+    func testOtherSeaBattles() {
+        open(["constellation","philadelphia","guerriere","macedonian","java","chesapeake","erie","essex","buceo","plattsburgh","borgne","penguin"])
+    }
 
     /// The card of the Bismarck plays the hunt by day and hour, on the map of its region.
     func testHunt() {
