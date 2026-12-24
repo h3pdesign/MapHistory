@@ -1,0 +1,39 @@
+IrEcbatana 48.516 34.798 Ecbatana · Hamadan~Ekbatana · Hamadan
+IrHamath 36.75 35.135 Hamath · Hama~Hamath · Hama
+IrNisa 58.198 37.965 Nisa
+IrZeugma 37.87 37.06 Euphrates near Zeugma~Euphrat bei Zeugma
+IrFiruzabad 52.532 28.853 Ardashir Khurreh · Firuzabad~Ardaschir Churreh · Firuzabad
+IrGundeshapur 48.515 32.285 Gundeshapur~Gundischapur
+IrBishapur 51.571 29.778 Bishapur~Bischapur
+IrShushtar 48.858 32.045 Shushtar~Schuschtar
+IrBalkh 66.897 36.759 Bactra · Balkh~Baktra · Balch
+IrSanaa 44.207 15.353 Sanaa~Sanaa
+IrTakht 47.235 36.604 Takht-e Soleyman~Tacht-e Soleiman
+IrMashhad 59.616 36.288 Mashhad~Maschhad
+IrZaranj 61.86 30.96 Zaranj~Zarandsch
+IrNishapur 58.8 36.21 Nishapur~Nischapur
+IrDayrAqul 45 33 Dayr al-Aqul (approximate)~Dair al-Aqul (ungefähr)
+IrBandAmir 52.872 29.778 Band-e Amir on the Kur~Band-e Amir am Kur
+IrSoltaniyeh 48.796 36.434 Soltaniyeh
+IrTabriz 46.29 38.08 Tabriz~Täbris
+IrHafez 52.5585 29.6255 Tomb of Hafez · Shiraz~Grab des Hafis · Schiras
+IrArdabil 48.2914 38.2486 Ardabil
+IrQazvin 50.004 36.268 Qazvin~Qazwin
+IrNewJulfa 51.656 32.6345 New Julfa · Isfahan~Neu-Dschulfa · Isfahan
+IrQasrShirin 45.58 34.515 Zuhab · Qasr-e Shirin~Zuhab · Qasr-e Schirin
+IrGolnabad 51.95 32.7 Golnabad (approximate)~Golnabad (ungefähr)
+IrMughan 47.9 39.5 Mughan plain~Mughan-Ebene
+IrKarnal 76.98 29.69 Karnal
+IrQuchan 58.51 37.106 Quchan~Qutschan
+IrVakil 52.545 29.615 Vakil quarter · Shiraz~Vakil-Viertel · Schiras
+IrBasra 47.81 30.5 Basra
+IrTehran 51.42 35.68 Tehran~Teheran
+IrKerman 57.08 30.29 Kerman
+IrTiflis 44.807 41.69 Tbilisi~Tiflis
+IrShusha 46.748 39.76 Shusha~Schuscha
+IrGulistan 46.6 40.27 Gulistan · Karabakh~Gulistan · Karabach
+IrErzurum 41.276 39.905 Erzurum
+IrDarFonun 51.4215 35.6845 Dar al-Fonun · Tehran~Dar al-Fonun · Teheran
+IrBushehr 50.838 28.97 Bushehr~Buschehr
+IrShahAbdolAzim 51.435 35.5855 Shah Abdol-Azim shrine · Ray~Schrein Schah Abdol-Azim · Ray
+IrMasjedSoleyman 49.303 31.936 Masjed Soleyman~Masdsched Soleiman
