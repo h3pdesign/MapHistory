@@ -18,8 +18,9 @@ INDEX,NOTES = 2048,64
 # Seven Years' War, French Revolution (0), Denmark (6), Louis XIV (8). 9 marks inventions. Small letters: r Russian Empire, g Britain and Scotland, p Prussia,
 # a Arctic, s Antarctica, i Spanish, Portuguese and Dutch expansion, e British expansion overseas,
 # c Pirates of the Caribbean, d Germany and the Holy Roman Empire, h Hundred Years' War, f French history, b South American independence,
-# k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvq'
+# k crusades and crusader states, m megalithic sites, n naval battles, z ancient shipwrecks, u Hittite Empire, v Minoan world, q Seleucid Empire,
+# j Japan, t Japan under the shoguns, o Korea.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqjto'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -252,6 +253,14 @@ hittite=re.compile(r"Hittit|\bHatt[iu]|Mitanni|Kadesh|Anatolia|Sea Peoples")
 for i,r in enumerate(events):
     if 'u' not in r[2] and r[3]!='x' and '9' not in r[2] and -2600<=r[0]<=-680 and (26<=r[5]<=39.5 and 34.4<=r[6]<=42.3 or hittite.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'u',*r[3:])
+# Japan in every age with Okinawa and Hokkaido, and events elsewhere that name it. The shoguns share those of 1185 to 1869.
+japan=re.compile(r"\bJapan|\bshogun|\bTokugawa|\bHideyoshi")
+passing={(845,'The Tang court closes Buddhist monasteries'),(1557,'Portuguese settle at Macau'),(1869,'Great Northern Telegraph Company'),(1948,'Burma becomes independent')} # name Japan only in passing
+def in_japan(x,y):return 122.5<=x<=131.5 and 24<=y<30.5 or 128.4<=x<=142 and 30.5<=y<34.75 or 131<=x<=142.5 and 34.75<=y<41.6 or 139.3<=x<=146.2 and 41.6<=y<=45.6
+for i,r in enumerate(events):
+    if r[3]!='x' and '9' not in r[2] and (r[0],r[9]) not in passing and (in_japan(r[5],r[6]) or japan.search(r[9]+' '+r[11])):
+        add=set('jt' if 1180<=r[0]<=1869 else 'j')-set(r[2])
+        if add:events[i]=(*r[:2],r[2]+''.join(sorted(add)),*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
