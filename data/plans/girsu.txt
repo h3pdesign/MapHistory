@@ -1,0 +1,17 @@
+# Girsu. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Edge of the site from Pleiades, bridge from OpenStreetMap. The mounds are placed by hand.
+g|9|-4500|-1700|~|-||poly:46.175712,31.576909 46.168395,31.575246 46.168502,31.571205 46.168137,31.566397 46.167859,31.565282 46.168009,31.561845 46.168352,31.560492 46.167558,31.558389 46.168116,31.556798 46.170240,31.553982 46.172429,31.551258 46.172601,31.550362 46.175218,31.549338 46.178201,31.547930 46.179510,31.547802 46.180497,31.549319 46.183716,31.551496 46.185668,31.551843 46.189531,31.551240 46.190239,31.557237 46.188587,31.560949 46.181956,31.568518 46.180669,31.572156
+g|9|-350|-120|?|-||oval:46.1776,31.5620,300,220,140
+j|0|-3000|-1700||Sacred city, Urukug|Heilige Stadt, Urukug|l:46.17850,31.56400
+j|1|-2350|-1700||Tablet Hill|Tafelhügel|l:46.18000,31.55760
+t|0|-2130|-1700|~|Eninnu, temple of Ningirsu built by Gudea|Eninnu, Tempel des Ningirsu, erbaut von Gudea|rect:46.17758,31.56203,55,35,45
+w|2|-2130|-1700|?|Wall of the sacred precinct|Mauer des heiligen Bezirks|line:46.17758,31.56330 46.17910,31.56203 46.17758,31.56075 46.17608,31.56203 46.17758,31.56330
+t|0|-3000|-2300|?|Oldest temple of Ningirsu, Tell K|Ältester Tempel des Ningirsu, Tell K|oval:46.17900,31.56060,60,45,135
+t|1|-3000|-2250|?|Shrines of Bau|Heiligtümer der Bau|rect:46.17758,31.56203,35,25,45
+b|1|-2350|-2000|?|Palace on Tablet Hill|Palast auf dem Tafelhügel|rect:46.17990,31.55830,60,45,45
+t|1|-2130|-2000|?|Temple of Ningishzida|Tempel des Ningischzida|rect:46.18090,31.55760,30,20,45
+x|0|-2100|-1750||Bridge, the oldest known|Brücke, die älteste bekannte|at:46.18137,31.56208
+q|1|-2500|-1750|?|Canal towards Lagash|Kanal nach Lagasch|line:46.17500,31.56700 46.17880,31.56440 46.18137,31.56208 46.18450,31.55800 46.18900,31.55300
+b|0|-320|-120|?|Palace of Adad-nadin-ahhe|Palast des Adad-nadin-ahhe|rect:46.17758,31.56203,53,31,45
+z|9|-2100|-1750||||poly:46.1808,31.5614 46.1820,31.5614 46.1820,31.5626 46.1808,31.5626

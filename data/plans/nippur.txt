@@ -1,0 +1,20 @@
+# Nippur. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Only the ziggurat is surveyed (Pleiades). The rest is placed by hand after the reports of the Institute for the Study of Ancient Cultures in Chicago.
+g|9|-5000|-2900|?|-||oval:45.2320,32.1280,700,500,130
+g|9|-2900|-1720|?|-||poly:45.2275,32.1318 45.2320,32.1322 45.2362,32.1290 45.2352,32.1250 45.2310,32.1205 45.2262,32.1180 45.2235,32.1225 45.2245,32.1280
+g|9|-1400|800|?|-||poly:45.2275,32.1318 45.2320,32.1322 45.2362,32.1290 45.2352,32.1250 45.2310,32.1205 45.2262,32.1180 45.2235,32.1225 45.2245,32.1280
+w|0|-2050|-1720|?|City wall|Stadtmauer|line:45.2275,32.1318 45.2320,32.1322 45.2362,32.1290 45.2352,32.1250 45.2310,32.1205 45.2262,32.1180 45.2235,32.1225 45.2245,32.1280 45.2275,32.1318
+w|0|-1300|-500|?|City wall|Stadtmauer|line:45.2275,32.1318 45.2320,32.1322 45.2362,32.1290 45.2352,32.1250 45.2310,32.1205 45.2262,32.1180 45.2235,32.1225 45.2245,32.1280 45.2275,32.1318
+h|0|-3000|800|?|Canal through the city, Shatt en-Nil|Kanal durch die Stadt, Schatt en-Nil|way:45.2268,32.1322 45.2290,32.1286 45.2308,32.1258 45.2328,32.1225 45.2345,32.1200,45
+j|1|-2300|800||Tablet Hill, quarter of the scribes|Tafelhügel, Viertel der Schreiber|l:45.23400,32.12620
+j|1|-2900|800||West mound|Westhügel|l:45.22700,32.12500
+t|0|-2100|100||Ziggurat of Enlil|Zikkurat des Enlil|poly:45.233142,32.129599 45.233518,32.129029 45.233112,32.128822 45.232568,32.128584 45.232206,32.129189
+t|0|-2100|-500|?|Ekur, temple of Enlil|Ekur, Tempel des Enlil|rect:45.23335,32.12960,45,21,153
+a|2|-2100|-500|?|Court of the ziggurat|Hof der Zikkurat|court:45.23300,32.12925,150,110,63,8
+f|0|80|250|?|Parthian fortress|Parthische Festung|rect:45.23290,32.12910,170,170,63
+t|1|-3200|100|?|Temple of Inanna|Tempel der Inanna|rect:45.23180,32.12770,85,30,45
+t|1|-1300|-300|?|Temple of Gula|Tempel der Gula|rect:45.22780,32.12430,100,40,45
+b|1|-1250|-1150|?|Palace of the Kassite governor|Palast des kassitischen Statthalters|rect:45.22700,32.12180,60,50,45
+b|2|-300|100|?|Columned Hall|Säulenhalle|rect:45.22820,32.12480,50,45,45
+x|2|-2050|-1720|?|Houses of scribes|Häuser der Schreiber|rect:45.23420,32.12650,45,35,45
