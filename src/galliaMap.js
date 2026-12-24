@@ -14,6 +14,7 @@ const look={
 export function galliaMap(draw){
   let roads,loading
   function under(ctx,view){
+    if(view.noRoads)return
     const last=view.years?.[1]??1789,listed=roads.years.findLastIndex(y=>y<=last)
     const roman=last>=-50&&last<=476,post=listed>=0&&last<1860
     if(!roman&&!post)return

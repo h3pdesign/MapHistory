@@ -104,13 +104,14 @@ export function britainMap(draw){
       ctx.globalAlpha=solid*.85;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])
     }
     const width=Math.min(2.8,.4+near*.3)
-    if(size>24&&!view.city)for(const [name,first,last,colour] of roads)if(within([first,last]))
+    if(size>24&&!view.city&&!view.noRoads)for(const [name,first,last,colour] of roads)if(within([first,last]))
       for(const rank of [1,0]){
         const lines=fine.roads[name].filter(r=>r.rank===rank&&(!rank||size>130)&&seen(r))
         tappable(view,known[name],{lines,quiet:true})
         stroke(lines,colour,rank?width*.55:width)
       }
     if(size>18)for(const [kind,colour,wide,dash] of [['m',ink.military,width,[6,3]],['d',ink.wall,width*1.2,[2,4]],['w',ink.wall,width*1.5]]){
+      if(kind==='m'&&view.noRoads)continue
       const lines=map.works.filter(w=>w.kind===kind&&within(w.years)&&seen(w))
       for(const w of lines)tappable(view,w.about,{lines:[w]})
       stroke(lines,colour,wide,dash)

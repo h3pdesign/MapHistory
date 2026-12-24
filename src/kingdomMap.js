@@ -120,7 +120,7 @@ export function kingdomMap(draw,folder){
       if(size>130)stroke(fine.rivers,ink.water,Math.min(2.6,.5+near*.22),.8)
     }
     // The old roads were in use from the Middle Ages until the paved highways of the 19th century.
-    if(!years||years[1]>=1000&&years[0]<=1850){
+    if(!view.noRoads&&(!years||years[1]>=1000&&years[0]<=1850)){
       const shown=fine.roads.filter(r=>size>roads[r.rank]&&(!years||overlaps(r.years,years))),main=r=>r.rank===1
       const land=shown.filter(r=>!r.way),width=Math.min(3.4,.5+near*.38)
       ;[land.filter(main),land.filter(r=>!main(r)),shown.filter(r=>r.way)].forEach((lines,i)=>tappable(view,known[i],{lines,quiet:true}))

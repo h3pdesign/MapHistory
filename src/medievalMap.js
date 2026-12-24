@@ -61,6 +61,8 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
       draw()
     }).catch(()=>{wanted=false})
   }
+  // The named ways of the medieval map run on its roads, so either switch hides them.
+  const bare=view=>view.noRoutes||view.noRoads&&style.folder==='medieval'
   // Realms, borders and roads. These lie below routes and events.
   function base(screen,view){
     if(!map)return
@@ -93,7 +95,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
       }
     }
     const kinds=[[],[],[],[]]
-    for(const r of fine?detail.roads:map.roads)if((size>16||r.kind===0||r.kind===3)&&seen(r))kinds[r.kind].push(r)
+    if(!view.noRoads)for(const r of fine?detail.roads:map.roads)if((size>16||r.kind===0||r.kind===3)&&seen(r))kinds[r.kind].push(r)
     const width=Math.min(2.8,.6+near*.4)
     stroke(kinds[3],ink.roman,width*.7,Math.min(.8,.4+near*.12))
     stroke(kinds[1],ink.minor,width*.5,Math.min(.85,.2+near*.14))
@@ -101,7 +103,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
     if(size>30)stroke(kinds[0],ink.halo,width+1.8,.7)
     stroke(kinds[0],ink.road,width,.9)
     kinds.forEach((lines,i)=>{if(i!==2||size>30)tappable(view,known[i],{lines,quiet:true})})
-    const ways=view.noRoutes?[]:map.routes.filter(r=>seen(r.line)),routes=ways.map(r=>r.line),less=slim(size,width+1)
+    const ways=bare(view)?[]:map.routes.filter(r=>seen(r.line)),routes=ways.map(r=>r.line),less=slim(size,width+1)
     for(const r of ways)tappable(view,r.about,{lines:[r.line]})
     stroke(routes,ink.halo,(width+3)*less,.7)
     stroke(routes,ink.route,(width+1)*less,.95)
@@ -206,7 +208,7 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
       ctx.fill();ctx.strokeStyle=p.rank===0||colour?ink.halo:ink.text;ctx.lineWidth=1.3;ctx.stroke()
       marks.push([p,x,y,r,mark])
     }
-    if(size>13&&!view.noRoutes)routeNames(ctx,place,view,taken,size)
+    if(size>13&&!bare(view))routeNames(ctx,place,view,taken,size)
     ctx.textAlign='left'
     let named=0
     for(const [p,x,y,r,mark] of marks){
