@@ -70,9 +70,17 @@ PrsReichstag67 13.389 52.509 Berlin · Leipziger Straße
 PrsKollwitz 20.505 54.708 Königsberg · Kaliningrad~Königsberg · Kaliningrad
 PrsWilhelmshaven 8.129 53.519 Wilhelmshaven
 PrsEms 7.726 50.333 Bad Ems
+PrsWeissenburg 7.954 49.020 Wissembourg · Geisberg~Weißenburg · Geisberg
+PrsSpicheren 6.973 49.200 Spicheren~Spichern
 PrsWorth 7.745 48.940 Wörth
 PrsMarsLaTour 5.890 49.100 Mars-la-Tour
 PrsGravelotte 6.018 49.127 Gravelotte · Saint-Privat
+PrsSedan 4.945 49.712 Sedan
+PrsStrassburg 7.745 48.588 Strasbourg~Straßburg
+PrsMetz 6.176 49.120 Metz
+PrsOrleans 1.905 47.920 Orléans
+PrsLeMans 0.245 47.985 Le Mans
+PrsStQuentin 3.280 49.835 Saint-Quentin
 PrsParis70 2.352 48.857 Paris
 PrsLisaine 6.761 47.577 Héricourt
 PrsFrankfurt71 8.682 50.112 Frankfurt

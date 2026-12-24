@@ -1,4 +1,4 @@
-// The Napoleonic Battles theme. Each entry loads its own module on demand.
+// The battles with a page of their own. Each entry loads its own module on demand.
 // `sea` marks battles between ships, which have no terrain.
 // `at` is the battlefield, which ties events of History of the World to the battle.
 export const battles=[
@@ -45,7 +45,11 @@ export const battles=[
   {id:'leipzig',year:1813,at:[12.41,51.31],name:['Leipzig','Leipzig'],date:['16–19 October 1813','16.–19. Oktober 1813'],place:['Saxony, Germany','Sachsen, Deutschland'],
     sides:['France and its allies against the Sixth Coalition','Frankreich und Verbündete gegen die sechste Koalition'],outcome:['The Battle of the Nations ends French rule east of the Rhine.','Die Völkerschlacht beendet die französische Herrschaft östlich des Rheins.']},
   {id:'waterloo',year:1815,at:[4.41,50.68],name:['Waterloo','Waterloo'],date:['18 June 1815','18. Juni 1815'],place:['South of Brussels, Belgium','Südlich von Brüssel, Belgien'],
-    sides:['France against the Anglo-Allied and Prussian armies','Frankreich gegen Briten, Verbündete und Preußen'],outcome:['Wellington holds the ridge until Blücher arrives. Napoleon’s rule ends.','Wellington hält den Höhenzug, bis Blücher eintrifft. Napoleons Herrschaft endet.']}
+    sides:['France against the Anglo-Allied and Prussian armies','Frankreich gegen Briten, Verbündete und Preußen'],outcome:['Wellington holds the ridge until Blücher arrives. Napoleon’s rule ends.','Wellington hält den Höhenzug, bis Blücher eintrifft. Napoleons Herrschaft endet.']},
+  {id:'gravelotte',year:1870,at:[6.018,49.127],name:['Gravelotte','Gravelotte'],date:['18 August 1870','18. August 1870'],place:['West of Metz, France','Westlich von Metz, Frankreich'],
+    sides:['Prussia, Saxony and Hesse against France','Preußen, Sachsen und Hessen gegen Frankreich'],outcome:['The largest battle of the war. The Guard bleeds on the slope of Saint-Privat, but the French are shut up in Metz.','Die größte Schlacht des Krieges. Die Garde verblutet am Hang von Saint-Privat, doch die Franzosen werden in Metz eingeschlossen.']},
+  {id:'sedan',year:1870,at:[4.94,49.702],name:['Sedan','Sedan'],date:['1 September 1870','1. September 1870'],place:['Ardennes, France','Ardennen, Frankreich'],
+    sides:['Prussia, Bavaria and Saxony against France','Preußen, Bayern und Sachsen gegen Frankreich'],outcome:['Two armies close a ring around Sedan. Napoleon III surrenders, and his empire falls three days later.','Zwei Armeen schließen den Ring um Sedan. Napoleon III. ergibt sich, drei Tage später fällt sein Kaiserreich.']}
 ]
 
 // Naval battles have the kind w. The battle that an event of History of the World describes, if it has its own page.

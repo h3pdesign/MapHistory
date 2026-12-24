@@ -155,7 +155,7 @@ await save('symbols',{
   periods:Object.entries(periods).map(([id,[,,color]])=>({id,title:pair(id),color}))
 })
 
-// Napoleonic battles
+// Battles
 // Waterloo samples the same five-landmark registration as the web battle. The
 // printed margins outside the survey fade to the reference plane.
 async function waterlooGrid(){
@@ -231,12 +231,15 @@ for(const {id} of battles){
     return key?part.replace(part.trim(),()=>say(key)[i]):part
   }).join('').replace(/ (Drag to orbit|Zum Drehen ziehen|Ziehen).*$/,'').trim()))
   const sources=data.sources?plain(data.sources):[
-    say('Selected formations, schematic movements and compressed time. Positions are interpreted from the accounts below and the printed plan. They are not measured. Symbols do not show troop strength.'),
+    say('Selected formations, schematic movements and compressed time. Positions are interpreted from the accounts below'+(plan.survey?'':' and the printed plan')+'. They are not measured. Symbols do not show troop strength.'),
     ...data.notes.map(say),
     say('Accounts ·').map(s=>s+' '+data.links.map(l=>l[0]).join(' · ')),
+    ...plan.survey?[say('Map ·').map((s,i)=>s+' '+say('Carte de l’état-major 1:40,000')[i]+say(', surveyed between 1820 and 1866. IGN, Licence Ouverte. It shows the ground, not the troops.')[i]),
+      say('3D uses modern').map((s,i)=>s+' Copernicus GLO-30 '+say('elevations. Modern buildings, quarries and embankments are included.')[i]),
+      say('DEM '+demCredit)]:[
     say('Plan · A. K. Johnston,').map((s,i)=>s+' Atlas to Alison’s History of Europe'+say(', Edinburgh 1852. Scan © Cartography Associates, David Rumsey Map Collection.')[i]),
     ...sea?[]:[say('3D uses modern').map((s,i)=>s+' Copernicus GLO-30 '+say('elevations. Modern lakes, quarries and embankments are included. Landmarks used for the fit:')[i]+' '+plan.landmarks+say('. Average error:')[i]+' '+plan.rms+' m.'),
-    say('DEM '+demCredit)]
+    say('DEM '+demCredit)]]
   ]
   const names=units.map(u=>u[2])
   await save('battle-'+id,{

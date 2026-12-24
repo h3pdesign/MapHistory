@@ -17,8 +17,9 @@ export function battle({id,title,grid:{gain,...grid},plan,phases,armies,units,pl
   const sectors={},records={},codes={}
   const troops=units.map(({army,type,code,name,leader,strength,loss,scope,path,square,until})=>{
     const title=text(name)
-    de[leader]=german(leader)
-    records[title]=[code,leader,strength,text(loss),scope&&text(scope)]
+    const officer=text(leader)
+    if(officer===leader)de[leader]=german(leader)
+    records[title]=[code,officer,strength,text(loss),scope&&text(scope)]
     const unit=[army,type,title,path,square,until??phases.length-1]
     codes[code]=unit
     return unit
@@ -35,7 +36,7 @@ export function battle({id,title,grid:{gain,...grid},plan,phases,armies,units,pl
   return {
     start:0,joins:{},...rest,id,de,gain,samples,title:text(title),
     grid:{...grid,file:`./battles/${id}.dem`},
-    plan:{...plan,image:`./battles/${id}.webp`,alt:text(['Plan of the battle, 1852','Schlachtplan, 1852']),ratio:1200/plan.height,scan:3600},
+    plan:{...plan,image:`./battles/${id}.webp`,alt:text(plan.survey?['Survey map of the battlefield, 19th century','Topografische Karte des Schlachtfelds, 19. Jahrhundert']:['Plan of the battle, 1852','Schlachtplan, 1852']),ratio:1200/plan.height,scan:3600},
     phases:phases.map(([time,name,note])=>[text(time),text(name),text(note)]),
     armies:armies.map(text),units:troops,records,clashes,sectors,
     places:places.map(([x,y,name])=>[x,y,text(name)]),

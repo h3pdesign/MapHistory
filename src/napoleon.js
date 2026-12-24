@@ -7,11 +7,11 @@ import {tonePicker} from './battles/tones.js'
 import {sectionOf} from './links.js'
 import './napoleon.css'
 
-// One overview for all battles. Only the battle on screen keeps its plan and terrain in memory.
+// One overview for all battles, by war and by sea and land. Only the battle on screen keeps its plan and terrain in memory.
 export function createNapoleon(notice,adopt){
   const el=document.createElement('dialog')
   el.id='battles'
-  el.innerHTML=`<div class="battleTop"><button data-back>${createElement(ArrowLeft).outerHTML}</button><h1></h1><span>1800–1815</span><div class="spacer"></div></div><div class="page"><div class="intro"><p></p></div><div class="groups"></div></div>`
+  el.innerHTML=`<div class="battleTop"><button data-back>${createElement(ArrowLeft).outerHTML}</button><h1></h1><span>${battles[0].year}–${battles.at(-1).year}</span><div class="spacer"></div></div><div class="page"><div class="intro"><p></p></div><div class="groups"></div></div>`
   document.body.append(el)
   const back=el.querySelector('[data-back]'),groups=el.querySelector('.groups')
   let current,request=0
@@ -22,13 +22,13 @@ export function createNapoleon(notice,adopt){
   languageButton(el.querySelector('.battleTop'))
   onLanguage(()=>{
     const i=language==='de'?1:0
-    el.setAttribute('aria-label',t('Napoleonic Battles'))
-    el.querySelector('h1').textContent=t('Napoleonic Battles')
+    el.setAttribute('aria-label',t('Battles'))
+    el.querySelector('h1').textContent=t('Battles')
     el.querySelector('p').textContent=t('Battles on printed plans, real terrain and the sea. Choose one to follow it phase by phase.')
     back.title=t('Back to terrain')
     back.setAttribute('aria-label',back.title)
     const card=b=>`<article><button data-battle="${b.id}"><img src="./battles/${b.id}-thumb.webp" alt="" loading="lazy"><span class="when">${b.date[i]}</span><strong>${b.name[i]}</strong><span>${b.place[i]}</span><span>${b.sides[i]}</span><span class="outcome">${b.outcome[i]}</span></button><button data-battle="${b.id}" data-relief aria-label="${b.name[i]}: ${t('3D view')}">${createElement(Rotate3d).outerHTML}${t('3D view')}</button></article>`
-    groups.innerHTML=[['Battles at sea',b=>b.sea],['Battles on land',b=>!b.sea]].map(([name,fits])=>`<h2>${t(name)}</h2><div class="cards${fits({sea:true})?' sea':''}">${battles.filter(fits).map(card).join('')}</div>`).join('')
+    groups.innerHTML=[['Napoleonic battles at sea',b=>b.sea],['Napoleonic battles on land',b=>!b.sea&&b.year<1816],['Franco-Prussian War',b=>b.year===1870]].map(([name,fits])=>`<h2>${t(name)}</h2><div class="cards${fits({sea:true})?' sea':''}">${battles.filter(fits).map(card).join('')}</div>`).join('')
   })
 
   function overview(){

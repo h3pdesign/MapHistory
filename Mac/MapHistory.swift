@@ -39,7 +39,7 @@ struct MapWindow: View {
                     Button("Discovering the World", systemImage: "globe.europe.africa") { session.send("forster") }
                 }
                 ToolbarItem {
-                    Button(session.language == "de" ? "Napoleonische Schlachten" : "Napoleonic Battles", systemImage: "flag") { session.send("waterloo") }
+                    Button(session.language == "de" ? "Schlachten" : "Battles", systemImage: "flag") { session.send("waterloo") }
                 }
                 ToolbarItem {
                     Button(session.language == "de" ? "Forschungsansicht" : "Research view", systemImage: "chart.dots.scatter") { session.send("researchView") }
