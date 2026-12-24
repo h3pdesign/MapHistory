@@ -13,12 +13,13 @@ Open Government Licence) in the box -1.90,51.155,-1.755,51.215.
 With names of cities after SOURCES only these and the sites are built. Without the extracts of the sites those files stay as they are. Needs pyarrow, numpy and Shapely.
 
 A line in a city file holds
-  kind | rank | first year | last year | certainty | English | German | shape
+  kind | rank | first year | last year | certainty | English | German | shape, and if needed | English note | German note for the card
 kind      g ground of the city, v quarter that was destroyed, e railway, h water, i land that is now under water or built over, w wall, q aqueduct or canal, r street,
-          j district or hill, a square, t temple or church, x other building, s theatre, circus or stadium, m baths, b palace,
+          j district or hill (an area is tinted), a square, t temple or church, x other building, s theatre, circus or stadium, m baths, b palace,
           f fortress, n tomb, p pyramid, o garden, k bank of earth, d ditch, c pit or post hole, u sarsen stone, l bluestone, z area whose surveyed remains are drawn without names,
           y area whose surveyed remains are drawn with the names they have in OpenStreetMap; in place of the English name stand
           patterns of names to leave out, divided by semicolons. A z area with the name terraces shows its retaining walls too
+          An h line with areas and lines continues the sea of the map: the lines are its shores
 rank      from 0 (its name shows first) to 3, and 4 and 5 for names within a monument
 years     empty means open; below zero BCE
 certainty empty: known outline; ~: simplified; ?: position or shape uncertain
@@ -28,7 +29,7 @@ shape     parts joined by +. Points are lon,lat, or along;across in metres from 
   at:lon,lat[,metres]  the smallest outline in OpenStreetMap around a point, of at least so many square metres
   with:lon,lat[,metres]  the same for a building, with the walls and steps surveyed on it
   square:lon,lat[,metres]  the rectangle around the outline at a point, for pyramids        lake:lon,lat   the water around a point, for waters without a name
-  wall:lon,lat    the surveyed walls that touch each other, from the one nearest to a point        sea:  the sea        paths:class,class   footways inside the ground of the city
+  wall:lon,lat    the surveyed walls that touch each other, from the one nearest to a point        sea:  the sea, joined with the parts after it        paths:class,class   footways inside the ground of the city
   osm:Name[@lon,lat]  road:Name  walls:Name      outlines and lines in OpenStreetMap; water:Name takes the area of the river, water:Name!Word leaves out ponds and what has this word in its name
   rect:POINT,length,width,azimuth        temple: the same with an inner cella        court: the same and the depth of its wings
   theatre:POINT,diameter,azimuth of the stage        circle:POINT,diameter[,inner diameter]
@@ -71,6 +72,10 @@ CITIES = {
     'athens': ('ath', [23.615, 37.92, 23.75, 37.995]),
     'sparta': ('spa', [22.405, 37.03, 22.46, 37.095]),
     'neapolis': ('nea', [14.235, 40.825, 14.275, 40.862]),
+    'syracuse': ('syr', [15.20, 37.03, 15.32, 37.12]),
+    'akragas': ('akr', [13.56, 37.275, 13.62, 37.33]),
+    'selinous': ('sel', [12.80, 37.57, 12.85, 37.605]),
+    'poseidonia': ('poe', [14.98, 40.41, 15.02, 40.435]),
     'olympia': ('oly', [21.61, 37.63, 21.645, 37.65]),
     'delphi': ('del', [22.49, 38.475, 22.515, 38.49]),
     'carthage': ('car', [10.29, 36.83, 10.36, 36.88]),
@@ -111,6 +116,14 @@ CITIES = {
     'gerasa': [35.87, 32.26, 35.915, 32.3],
     'volubilis': [-5.575, 34.06, -5.535, 34.09],
     'caesarea': [34.875, 32.47, 34.925, 32.53],
+    'jerusalem': [35.21, 31.76, 35.25, 31.79],
+    'acre': [35.055, 32.91, 35.095, 32.935],
+    'tyre': [35.18, 33.26, 35.22, 33.285],
+    'tripoli': [35.80, 34.42, 35.86, 34.465],
+    'jaffa': [34.74, 32.04, 34.765, 32.065],
+    'ascalon': [34.535, 31.65, 34.57, 31.68],
+    'krak': [36.28, 34.745, 36.305, 34.768],
+    'edessa': [38.765, 37.135, 38.815, 37.17],
     'antioch': [36.12, 36.16, 36.2, 36.25],
     'tikal': [-89.645, 17.205, -89.600, 17.240],
     'palenque': [-92.062, 17.474, -92.030, 17.495],
@@ -144,6 +157,9 @@ CITIES = {
     'split': [16.42, 43.495, 16.51, 43.55],
     'carnuntum': [16.82, 48.09, 16.93, 48.135],
     'aquincum': [19.02, 47.5, 19.08, 47.59],
+    'marseille': [5.335, 43.275, 5.415, 43.32],
+    'cartagena': [-1.015, 37.58, -0.955, 37.63],
+    'troy': [26.15, 39.935, 26.29, 40.02],
 }
 # Classes of buildings that are never ancient.
 MODERN = set('''residential house apartments detached terrace roof greenhouse hotel retail industrial commercial office school shed garage
@@ -434,10 +450,13 @@ class City:
                 self.origin = tuple(map(float, line[7:].split(',')))
                 continue
             fields = line.split('|')
-            if len(fields) != 8:
+            if len(fields) not in (8, 10):
                 raise SystemExit(f'{self.name} {number}: {len(fields)} fields')
-            kind, rank, first, last, sure, english, german, text = fields
+            kind, rank, first, last, sure, english, german, text, *note = fields
             shapes = [self.part(p) for p in text.split('+')]
+            # The sea and what was still water beside it are one area without a shore between them.
+            if text.startswith('sea:+'):
+                shapes = [unary_union(shapes)]
             if all(s.is_empty for s in shapes):
                 raise SystemExit(f'{self.name} {number}: nothing inside the box for {text}')
             if kind == 'g':
@@ -451,7 +470,7 @@ class City:
             if kind == 'y':
                 named_zones.append((shapes[0], years, english.replace(';', '|')))
                 continue
-            items.append(entry(kind, int(rank or 3), years, {'': 0, '~': 1, '?': 2}[sure], english, german, shapes, self.unit))
+            items.append(entry(kind, int(rank or 3), years, {'': 0, '~': 1, '?': 2}[sure], english, german, shapes, self.unit) + ([note] if note else []))
         for zone, years, leave in named_zones:
             for kind, english, german, shape in self.names(zone, leave):
                 if any(shape.intersection(d).area > shape.area / 2 for d in drawn if d.intersects(shape)):

@@ -1,0 +1,21 @@
+# Krak des Chevaliers. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape | English note | German note
+g|9|1250||~|-||poly:36.29403,34.75618 36.29444,34.75613 36.29458,34.75598 36.29496,34.75604 36.29528,34.75608 36.29542,34.75627 36.29554,34.75691 36.29545,34.75730 36.29539,34.75769 36.29520,34.75786 36.29495,34.75799 36.29458,34.75799 36.29420,34.75770 36.29409,34.75727 36.29399,34.75683 36.29398,34.75647
+f|0|1031|1169|?|Castle of the Kurds|Burg der Kurden|poly:36.29435,34.75655 36.29480,34.75645 36.29522,34.75665 36.29500,34.75740 36.29470,34.75755 36.29450,34.75750|An emir of Homs settled Kurds here in 1031. Tancred took the castle in 1110, and the Hospitallers received it in 1142.|Ein Emir von Homs siedelte hier 1031 Kurden an. Tankred nahm die Burg 1110, die Johanniter erhielten sie 1142.
+f|0|1170||~|Upper castle|Oberburg|at:36.29470,34.75700|Built by the Hospitallers in the last third of the 12th century, with a vaulted gallery around the courtyard.|Von den Johannitern im letzten Drittel des 12. Jahrhunderts gebaut, mit einem gewölbten Gang um den Hof.
+w|1|1203||~|Great sloping wall|Große Böschungsmauer|wall:36.29433,34.75700
+w|0|1250|||Outer wall|Äußere Mauer|osm:قلعة الحصن|Added around the middle of the 13th century, with round towers and arrow slits.|Um die Mitte des 13. Jahrhunderts angefügt, mit Rundtürmen und Schießscharten.
+f|1|1203||~|Three towers of the keep|Drei Türme des Donjons|circle:36.29440,34.75660,16+circle:36.29482,34.75650,18+circle:36.29518,34.75668,16
+t|0|1170|1270|~|Chapel|Kapelle|rect:36.29502,34.75728,24,9,80
+t|0|1271||~|Mosque (former chapel)|Moschee (frühere Kapelle)|rect:36.29502,34.75728,24,9,80
+x|0|1250||~|Great hall|Großer Saal|rect:36.29458,34.75700,27,8,5|27 metres long, with a Gothic portico on the courtyard.|27 Meter lang, mit einer gotischen Vorhalle zum Hof.
+x|2|1170||~|Courtyard|Hof|l:36.29478,34.75700
+x|2|1170||~|Latrine tower|Latrinenturm|l:36.29448,34.75745
+x|1|1170||~|East gate|Osttor|l:36.29510,34.75712
+x|1|1203||~|Ramp and gate tower|Rampe und Torturm|l:36.29535,34.75680
+h|1|1250||~|Open cistern in the south ditch|Offene Zisterne im Südgraben|poly:36.29428,34.75636 36.29490,34.75624 36.29500,34.75616 36.29425,34.75624
+x|1|1250||~|Stables|Stallungen|rect:36.29482,34.75611,60,8,95
+f|1|1271||~|Tower of Baybars|Turm des Baibars|circle:36.29396,34.75645,15|Round tower at the south-west corner, rebuilt after the siege. Its inscriptions date from 1271.|Runder Turm an der Südwestecke, nach der Belagerung erneuert. Die Inschriften stammen von 1271.
+f|1|1285||~|Tower of Qalawun|Turm des Qalawun|rect:36.29450,34.75604,20,17,8|Square tower on the south front, dated 1285 by its inscription.|Viereckiger Turm an der Südfront, durch seine Inschrift auf 1285 datiert.
+x|2|1250||~|Northern barbican|Nördliche Barbakane|l:36.29478,34.75798
+q|1|1250||~|Aqueduct|Aquädukt|line:36.29421,34.75617 36.29423,34.75585

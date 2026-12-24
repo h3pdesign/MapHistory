@@ -9,12 +9,12 @@ ChoraB 28.9393 41.0312 Constantinople · Chora Church~Konstantinopel · Chora-Ki
 Blachernae 28.9402 41.0347 Constantinople · Blachernae~Konstantinopel · Blachernen
 SanVitale 12.1963 44.4205 Ravenna · San Vitale
 Sinai 33.9759 28.5559 Saint Catherine’s Monastery · Sinai~Katharinenkloster · Sinai
-CartagenaB -0.99 37.6 Cartagena
+CartagenaB -0.984 37.6022 Cartagena
 DvinB 44.579 40.005 Dvin
 JerusalemB 35.2298 31.7784 Jerusalem · Holy Sepulchre~Jerusalem · Grabeskirche
 Phoenix655 30.4 36.2 Phoenix · Finike~Phoinix · Finike
 RomeB 12.49 41.89 Rome~Rom
-SyracuseB 15.293 37.06 Syracuse~Syrakus
+SyracuseB 15.2868 37.0712 Syracuse~Syrakus
 ChersonB 33.4935 44.6117 Cherson · Crimea~Cherson · Krim
 Akroinon 30.54 38.757 Akroinon · Afyonkarahisar
 Hieria 29.037 40.967 Hieria · Fenerbahçe

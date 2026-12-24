@@ -1,0 +1,84 @@
+# Marseille from Massalia to today. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape | notes
+# Built-up ground
+g|9|-600|-576|?|-||poly:5.3622,43.2961 5.3630,43.2978 5.3650,43.2989 5.3680,43.2997 5.3700,43.2990 5.3706,43.2977 5.3690,43.2971 5.3665,43.2966 5.3645,43.2960 5.3632,43.2956
+g|9|-575|-501|?|-||poly:5.3622,43.2961 5.3630,43.2978 5.3640,43.2992 5.3655,43.3004 5.3685,43.3008 5.3704,43.2996 5.3709,43.2976 5.3690,43.2971 5.3665,43.2966 5.3645,43.2960 5.3632,43.2956
+g|9|-500|-351|~|-||poly:5.3622,43.2961 5.3630,43.2978 5.3640,43.2992 5.3655,43.3004 5.3690,43.3010 5.3718,43.3012 5.3735,43.3009 5.3744,43.2995 5.3745,43.2977 5.3725,43.2973 5.3690,43.2970 5.3665,43.2966 5.3645,43.2960 5.3632,43.2956
+g|9|-350|1189|~|-||poly:5.3622,43.2961 5.3630,43.2978 5.3640,43.2992 5.3650,43.3007 5.3658,43.3022 5.3682,43.3026 5.3718,43.3019 5.3738,43.3012 5.3744,43.2995 5.3745,43.2977 5.3725,43.2969 5.3690,43.2965 5.3665,43.2961 5.3645,43.2957 5.3632,43.2954
+g|9|1190|1665|~|-||poly:5.3622,43.2961 5.3630,43.2978 5.3640,43.2992 5.3650,43.3007 5.3658,43.3024 5.3682,43.3026 5.3718,43.3019 5.3745,43.3016 5.3759,43.2998 5.3769,43.2975 5.3776,43.2958 5.3772,43.2938 5.3752,43.2927 5.3742,43.2946 5.3740,43.2963 5.3690,43.2959 5.3650,43.2954 5.3632,43.2954
+g|9|1666|1799|~|-||poly:5.3622,43.2961 5.3630,43.2978 5.3640,43.2992 5.3650,43.3007 5.3662,43.3033 5.3715,43.3021 5.3750,43.3018 5.3775,43.3016 5.3800,43.3008 5.3812,43.2985 5.3824,43.2955 5.3826,43.2932 5.3808,43.2912 5.3790,43.2907 5.3760,43.2905 5.3705,43.2898 5.3681,43.2895 5.3668,43.2894 5.3645,43.2905 5.3650,43.2920 5.3700,43.2928 5.3742,43.2942 5.3740,43.2963 5.3690,43.2959 5.3650,43.2954 5.3632,43.2954
+g|9|1800|1899|?|-||poly:5.3622,43.2961 5.3630,43.2978 5.3640,43.2992 5.3650,43.3007 5.3665,43.3045 5.3680,43.3085 5.3740,43.3080 5.3800,43.3060 5.3870,43.3050 5.3940,43.3035 5.3950,43.2985 5.3900,43.2930 5.3880,43.2880 5.3840,43.2850 5.3780,43.2850 5.3740,43.2870 5.3660,43.2875 5.3600,43.2895 5.3590,43.2915 5.3650,43.2920 5.3700,43.2928 5.3742,43.2942 5.3740,43.2963 5.3690,43.2959 5.3650,43.2954 5.3632,43.2954
+g|9|1900|||-||built:marseille_building,30
+# Sea and harbour
+h|0||-51|~|Mediterranean Sea|Mittelmeer|sea:+poly:5.3350,43.3200 5.3660,43.3200 5.3668,43.3130 5.3664,43.3090 5.3672,43.3062 5.3668,43.3040 5.3655,43.3024 5.3646,43.3006 5.3637,43.2992 5.3626,43.2978 5.3614,43.2968 5.3606,43.2962 5.3560,43.2962 5.3500,43.2980 5.3350,43.2980+poly:5.3440,43.2885 5.3440,43.2915 5.3512,43.2915 5.3512,43.2885+poly:5.3640,43.2949 5.3648,43.2959 5.3668,43.2965 5.3690,43.2969 5.3712,43.2972 5.3732,43.2974 5.3745,43.2977 5.3750,43.2980 5.3756,43.2977 5.3754,43.2968 5.3757,43.2958 5.3760,43.2945 5.3754,43.2932 5.3738,43.2925 5.3700,43.2922 5.3664,43.2919 5.3650,43.2922
+h|0|-50|400|~|Mediterranean Sea|Mittelmeer|sea:+poly:5.3350,43.3200 5.3660,43.3200 5.3668,43.3130 5.3664,43.3090 5.3672,43.3062 5.3668,43.3040 5.3655,43.3024 5.3646,43.3006 5.3637,43.2992 5.3626,43.2978 5.3614,43.2968 5.3606,43.2962 5.3560,43.2962 5.3500,43.2980 5.3350,43.2980+poly:5.3440,43.2885 5.3440,43.2915 5.3512,43.2915 5.3512,43.2885+poly:5.3640,43.2949 5.3650,43.2956 5.3690,43.2964 5.3712,43.2967 5.3734,43.2970 5.3745,43.2974 5.3750,43.2977 5.3754,43.2973 5.3750,43.2964 5.3752,43.2950 5.3748,43.2935 5.3735,43.2927 5.3700,43.2923 5.3664,43.2919 5.3650,43.2922
+h|0|401|1843|~|Mediterranean Sea|Mittelmeer|sea:+poly:5.3350,43.3200 5.3660,43.3200 5.3668,43.3130 5.3664,43.3090 5.3672,43.3062 5.3668,43.3040 5.3655,43.3024 5.3646,43.3006 5.3637,43.2992 5.3626,43.2978 5.3614,43.2968 5.3606,43.2962 5.3560,43.2962 5.3500,43.2980 5.3350,43.2980+poly:5.3440,43.2885 5.3440,43.2915 5.3512,43.2915 5.3512,43.2885
+h|0|1844|||Mediterranean Sea|Mittelmeer|sea:
+h|0||400|~|Lacydon, the ancient harbour|Lakydon, der antike Hafen|l:5.36950,43.29440|In antiquity the water of the Lacydon reached the slope of the old town, about 120 metres beyond the quay of today.|In der Antike reichte das Wasser des Lakydon bis an den Hang der Altstadt, rund 120 Meter weiter als der heutige Kai.
+h|0|401|||Old harbour|Alter Hafen|l:5.36950,43.29440
+h|1|1844|||Joliette harbour|Hafen La Joliette|l:5.36350,43.30350
+# Walls
+w|1|-600|-576|?|First wall|Erste Mauer|line:5.3630,43.2978 5.3650,43.2989 5.3680,43.2997 5.3700,43.2990 5.3706,43.2977 5.3690,43.2971
+w|1|-575|-501|?|Second wall|Zweite Mauer|line:5.3640,43.2992 5.3655,43.3004 5.3685,43.3008 5.3704,43.2996 5.3709,43.2976
+w|0|-500|-351|~|City wall|Stadtmauer|line:5.3640,43.2992 5.3655,43.3004 5.3690,43.3010 5.3718,43.3012 5.3735,43.3009 5.3744,43.2995 5.37445,43.2977
+w|0|-350|1189|~|City wall|Stadtmauer|line:5.3640,43.2992 5.3650,43.3007 5.3658,43.3022 5.3682,43.3026 5.3718,43.3019 5.3738,43.3012 5.3744,43.2995 5.37445,43.2977|It held out against Caesar's army in 49 BCE. Only the piece at the Bourse is excavated; the rest of the line follows finds and the medieval wall.|Sie hielt 49 v. Chr. dem Heer Caesars stand. Ausgegraben ist nur das Stück an der Bourse, der übrige Verlauf folgt Funden und der mittelalterlichen Mauer.
+w|1|-150|||Greek wall and gate|Griechische Mauer mit Tor|wall:5.37439,43.29755
+w|2|300|||-||wall:5.37437,43.29793
+w|0|1190|1665|~|Medieval city wall|Mittelalterliche Stadtmauer|line:5.3650,43.3007 5.3658,43.3024 5.3682,43.3026 5.3718,43.3019 5.3745,43.3016 5.3759,43.2998 5.3769,43.2975 5.3776,43.2958 5.3772,43.2938 5.3752,43.2927
+w|0|1666|1799|~|Wall of Louis XIV|Mauer Ludwigs XIV.|line:5.3650,43.3007 5.3662,43.3033 5.3715,43.3021 5.3750,43.3018 5.3775,43.3016 5.3800,43.3008 5.3812,43.2985 5.3824,43.2955 5.3826,43.2932 5.3808,43.2912 5.3790,43.2907 5.3760,43.2905 5.3705,43.2898 5.3681,43.2895 5.3668,43.2894 5.3645,43.2905
+w|2|1666|||-||walls:Fragment du rempart de l'Agrandissement de Louis XIV
+x|2|-150|1100|~|Gate to Italy|Tor nach Italien|l:5.37455,43.29765
+x|2|1190|1824|~|Aix Gate|Tor nach Aix|l:5.37470,43.30170
+# Greek and Roman city
+z||-600|600|||-|osm:Jardin des Vestiges
+j|1|-600|600||Hill of Saint-Laurent|Hügel Saint-Laurent|l:5.36330,43.29690
+j|1|-600|600||Hill of the Mills|Mühlenhügel|l:5.36850,43.29900
+j|1|-500|600||Hill of the Carmelites|Karmeliterhügel|l:5.37260,43.30060
+r|0|-575|||Main street (Grand-Rue)|Hauptstraße (Grand-Rue)|line:5.3658,43.2969 5.3672,43.2970 5.3690,43.29745 5.3709,43.29775 5.3727,43.2977 5.3745,43.29765
+r|2|-575||~|Street to the north gate|Straße zum Nordtor|line:5.36590,43.29720 5.36588,43.29800 5.36600,43.29900 5.36630,43.30050 5.36660,43.30230
+t|0|-600|390|?|Temple of Artemis of Ephesus|Tempel der Artemis von Ephesos|l:5.36300,43.29640|Strabo names it and the temple of Apollo on the headland. No foundation of either has been found.|Strabon nennt ihn und den Apollontempel auf der Landspitze. Von keinem der beiden sind Fundamente gefunden.
+t|1|-600|390|?|Temple of Apollo Delphinios|Tempel des Apollon Delphinios|l:5.36420,43.29730
+t|1|-600|390|?|Sanctuary of Athena|Heiligtum der Athena|l:5.36800,43.29860
+a|0|-575|400|?|Agora, later upper forum|Agora, später oberes Forum|rect:5.36570,43.29755,80,50,170
+x|2|-150||~|Vaults of Saint-Sauveur|Gewölbe Saint-Sauveur|way:5.3655,43.2969 5.3664,43.2971,12
+a|1|-20|400|?|Lower forum|Unteres Forum|rect:5.36620,43.29670,70,40,75
+s|0|-20|400|~|Theatre|Theater|theatre:5.36500,43.29640,80,120
+x|1|-250|-20|~|Ship sheds|Schiffshäuser|rect:5.37020,43.29680,45,60,165
+m|1|1|400|~|Harbour baths|Hafenthermen|rect:5.37030,43.29700,45,35,75
+x|1|1|300|~|Warehouses with storage jars|Speicher mit Vorratsgefäßen|rect:5.36850,43.29665,70,30,75
+x|2|-500|300||Quays and shipwrecks (place Jules-Verne)|Kais und Schiffswracks (Place Jules-Verne)|l:5.36940,43.29655
+x|1|50|400||Harbour basin at the Bourse|Hafenbecken an der Bourse|osm:Port antique
+m|2|-350|-100|~|Hellenistic baths|Hellenistische Bäder|l:5.36800,43.30170
+n|2|-400|200|~|Cemetery of Sainte-Barbe|Gräberfeld Sainte-Barbe|rect:5.37570,43.30010,110,60,20
+n|2|-400|600|~|Quarries and cemetery of Saint-Victor|Steinbrüche und Gräberfeld Saint-Victor|l:5.36640,43.29000
+# Churches
+t|0|430||~|Abbey of Saint-Victor|Abtei Saint-Victor|osm:Basilique Saint-Victor
+t|0|400|1149|~|Cathedral|Kathedrale|l:5.36530,43.29945
+t|0|1150|||Old cathedral (Vieille Major)|Alte Kathedrale (Vieille Major)|osm:Église de la Vieille Major
+t|1|1150|||Saint-Laurent|Saint-Laurent|osm:Église Saint-Laurent@5.36341,43.29595
+t|1|1030|||Accoules church and tower|Kirche und Turm Les Accoules|osm:Notre-Dame-des-Accoules+osm:Clocher des Accoules
+t|0|1893|||Cathedral (La Major)|Kathedrale (La Major)|osm:Cathédrale de la Major
+t|0|1864|||Notre-Dame de la Garde||osm:Basilique Notre-Dame de la Garde
+# Middle Ages to the 18th century
+f|1|1453|||Tower of King René|Turm König Renés|osm:Tour du Roi René
+f|1|1668||~|Fort Saint-Jean||poly:5.36135,43.29720 5.36240,43.29690 5.36320,43.29560 5.36310,43.29465 5.36230,43.29475 5.36110,43.29560
+f|0|1664||~|Fort Saint-Nicolas||poly:5.36070,43.29170 5.36180,43.29210 5.36290,43.29215 5.36350,43.29130 5.36300,43.29030 5.36180,43.29010 5.36080,43.29040
+x|0|1669|1784|?|Arsenal of the galleys|Arsenal der Galeeren|poly:5.3712,43.2931 5.3743,43.2943 5.3752,43.2928 5.3745,43.2914 5.3722,43.2910 5.3706,43.2918
+x|1|1535|||Hôtel de Cabre||osm:Hôtel de Cabre
+x|1|1600||~|Maison Diamantée||osm:Maison Diamantée
+x|0|1673|||Town hall|Rathaus|osm:Hôtel de ville de Marseille
+x|0|1749|||Vieille Charité||osm:Centre de la Vieille Charité
+r|0|1670|||Canebière||road:La Canebière
+r|1|1670|||Cours Belsunce||road:Cours Belsunce
+r|1|1670|||Rue de Rome||road:Rue de Rome@5.3795,43.2935,420
+r|1|1670|||Rue d'Aix||road:Rue d'Aix
+# Since the 19th century
+r|1|1864|||Rue de la République||road:Rue de la République
+x|0|1839|||Aix Gate (triumphal arch)|Porte d’Aix (Triumphbogen)|osm:Porte d'Aix
+x|0|1848|||Saint-Charles station|Bahnhof Saint-Charles|osm:Gare de Marseille-Saint-Charles
+x|1|1860|||Stock exchange|Börse|osm:Palais de la Bourse
+b|1|1870||~|Palais du Pharo||osm:Palais du Pharo
+b|0|1869|||Palais Longchamp||osm:Palais Longchamp
+v|0|1943|1950|~|Harbour quarter blown up in 1943|1943 gesprengtes Hafenviertel|poly:5.3653,43.2961 5.3672,43.2968 5.3690,43.2973 5.3709,43.2976 5.3717,43.2966 5.3690,43.2960 5.3655,43.2955
+z||1967||||-|osm:Jardin des Vestiges
+o|0|1967|||Garden of the Ruins|Garten der Ruinen (Jardin des Vestiges)|osm:Jardin des Vestiges|Found in 1967 when the ground was dug up for the shopping centre: the Greek wall with its gate, the road to Italy and the corner of the Roman harbour.|1967 beim Bau des Einkaufszentrums entdeckt: die griechische Mauer mit Tor, die Straße nach Italien und die Ecke des römischen Hafens.
