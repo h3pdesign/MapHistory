@@ -16,10 +16,10 @@ r|0|100|||Cardo maximus|Cardo maximus|road:Cardo
 # Forum
 a|0|100|||Forum|Forum|osm:Forum
 x|1|100||~|Basilica|Basilika|rect:43;-42,38,15,355.6
-x|2|100||~|Curia|Curia|rect:-31;-36,16,12,85.6
+x|2|116||~|Curia|Curia|rect:-31;-36,16,12,85.6
 t|2|116||~|Temple of Victory|Tempel der Victoria|rect:-28;-55,12,8,85.6
 s|0|167|||Theatre|Theater|at:6.46922,35.48425
-x|1|250|||Library|Bibliothek|osm:Biblioteca
+x|1|290||~|Library|Bibliothek|osm:Biblioteca
 m|2|146||?|East Baths|Ostthermen|rect:52;22,34,26,355.6
 x|2|150||?|East market|Ostmarkt|rect:70;-14,26,24,355.6
 # The growing town
@@ -28,7 +28,7 @@ a|3|160||~|-||court:6.46570,35.48450,90,66,346,6
 t|1|169|||Temple of the Genius of the colony|Tempel des Genius der Kolonie|rect:6.46649,35.48493,26,11,355
 x|0|200||~|Market of Sertius|Markt des Sertius|rect:6.46679,35.48465,38,25,355
 b|2|200||?|House of Sertius|Haus des Sertius|rect:-124;-105,60,36,355.6
-m|0|198|||Great North Baths|Große Nordthermen|osm:Great North Baths
+m|0|220||~|Great North Baths|Große Nordthermen|osm:Great North Baths
 m|1|150||~|Great South Baths|Große Südthermen|poly:6.46802,35.48280 6.46800,35.48290 6.46810,35.48304 6.46820,35.48320 6.46845,35.48322 6.46860,35.48327 6.46874,35.48318 6.46868,35.48304 6.46862,35.48291 6.46840,35.48289 6.46828,35.48281
 j|1|150|||Craftsmen's quarter|Handwerkerviertel|l:6.46640,35.48345
 t|2|350||~|Church|Kirche|poly:6.46576,35.48650 6.46618,35.48646 6.46615,35.48631 6.46574,35.48635
