@@ -86,3 +86,38 @@ mgAstrakhan 47.9 46.55 Astrakhan~Astrachan
 mgDelhi 77.18 28.52 Delhi
 mgNanjing 118.78 32.06 Nanjing
 mgPoyang 116.2 29.2 Lake Poyang~Poyang-See
+mgBurkhan 109.0 48.76 Burkhan Khaldun~Burchan Chaldun
+mgMerkit 106.3 50.2 Lower Orkhon and Selenga~Unterer Orchon und Selenga
+mgKherlenUp 109.0 48.1 Upper Kherlen~Oberer Kerulen
+mgBuir 117.7 47.8 Lake Buir~Buir-See
+mgBaljuna 115.0 50.3 Baljuna (uncertain)~Baldschuna (ungewiss)
+mgTula 106.9 47.75 Tula River~Fluss Tula
+mgNaiman 91.5 47.6 Altai Mountains~Altai-Gebirge
+mgKesh 66.83 39.06 Kesh (Shahrisabz)~Kesch (Schahrisabs)
+mgYingchang 116.6 43.25 Yingchang
+mgMoscow 37.617 55.751 Moscow~Moskau
+mgKondurcha 50.6 53.9 Kondurcha River~Fluss Kondurtscha
+mgYasi 68.27 43.297 Yasi (Turkestan)
+mgYelets 38.5 52.62 Yelets~Jelez
+mgNewSarai 45.36 48.7 New Sarai~Neu-Sarai
+mgSivas 37.02 39.75 Sivas
+mgObservatory 67.0057 39.6747 Samarkand · observatory~Samarkand · Sternwarte
+mgRayy 51.45 35.59 Rayy
+mgTumu 115.6 40.38 Tumu, near Huailai~Tumu bei Huailai
+mgMughan 48.0 39.5 Mughan steppe~Steppe Mugan
+mgAndijan 72.34 40.78 Andijan~Andidschan
+mgOrdos 108.5 39.3 Ordos
+mgBeijing2 116.39 39.915 Beijing~Peking
+mgHohhot 111.65 40.81 Hohhot (Köke Khota)~Hohhot (Köke Chota)
+mgQinghai 100.6 36.6 Qinghai Lake~Qinghai-See
+mgErdeneZuu 102.843 47.201 Erdene Zuu
+mgVolga 47.5 47.5 Lower Volga~Untere Wolga
+mgLigdan 101.5 38.2 Northern Qinghai~Nördliches Qinghai
+mgEmil 83.6 46.5 Emil River~Fluss Emil
+mgLhasa 91.12 29.65 Lhasa
+mgKashgar 75.99 39.47 Kashgar~Kaschgar
+mgUlanButung 117.25 42.6 Ulan Butung
+mgDolonNor 116.47 42.19 Dolon Nor
+mgJaoModo 107.5 47.7 Jao Modo~Dschao Modo
+mgIli 81.32 43.92 Ghulja on the Ili~Gulja am Ili
+mgTobolsk 68.25 58.2 Tobolsk

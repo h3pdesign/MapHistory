@@ -1,4 +1,5 @@
-"""Build the map of the Mongol Empire and the Silk Road in public/mongols. Needs shapely 2.1.
+"""Build the map of the Mongol Empire, its heirs and the Silk Road in public/mongols, public/timurids
+and public/steppe. Needs shapely 2.1.
 
 Usage: python3 scripts/mongols.py SOURCES
 SOURCES holds
@@ -7,9 +8,10 @@ SOURCES holds
   ne_10m_land.geojson  Natural Earth (public domain)
   towns.csv            https://doi.org/10.5281/zenodo.24136717 (CC BY 4.0), plague outbreaks after Biraben
 
-Borders exist for each of the years in STAGES and count until the next one. map.json has the
-overview, detail.json the same shapes with finer lines. Points count from the one before, in
-1/1000 of a degree (detail: 1/10000).
+Borders exist for each of the years in STAGES and count until the next one. public/mongols holds those until
+1368 with towns and routes, public/timurids those after the fall of the Yuan and public/steppe those from
+Altan Khan to the Dzungars. In each, map.json has the overview, detail.json the same shapes with finer
+lines. Points count from the one before, in 1/1000 of a degree (detail: 1/10000).
 """
 import csv,json,sys
 from multiprocessing import Pool
@@ -18,13 +20,16 @@ import shapely
 from shapely.geometry import Polygon,box,shape
 from shapely.ops import linemerge,polylabel,unary_union
 
-source,out=Path(sys.argv[1]),Path(__file__).resolve().parents[1]/'public/mongols'
-out.mkdir(exist_ok=True)
-STAGES=(1206,1210,1216,1220,1227,1236,1241,1250,1260,1279,1294,1314,1333,1344,1352,1363)
+source,out=Path(sys.argv[1]),Path(__file__).resolve().parents[1]/'public'
+STAGES={
+    'mongols':(1190,1204,1206,1210,1216,1220,1227,1236,1241,1250,1260,1279,1294,1314,1333,1344,1352,1363),
+    'timurids':(1375,1390,1398,1404,1412,1430,1445,1451,1461,1470,1490,1500,1508),
+    'steppe':(1530,1560,1580,1620,1640,1660,1689,1697,1720,1740,1757)
+}
 window=box(14,-9.5,150,66)
 
-# Names in Cliopatria, English and German label, tint. Tints 0 to 4 are Mongol states, the others
-# neighbours. A label position follows where the middle of the largest part does not suit.
+# Names in Cliopatria, English and German label, tint. Tints 0 to 4 and 10 are the Mongol states and those that
+# followed them, the others neighbours. A label position follows where the middle of the largest part does not suit.
 realms='''
 Mongol Empire|Mongol Empire|Mongolisches Reich|0|98,47.5
 Yuan Dynasty|Yuan|Yuan|1|108,37
@@ -32,9 +37,29 @@ Golden Horde|Golden Horde|Goldene Horde|2|55,50
 Ilkhanate|Ilkhanate|Ilchanat|3|53,33.5
 Chagatai Khanate|Chagatai Khanate|Tschagatai-Khanat|4|76,43.5
 White Horde|White Horde|Weiße Horde|2|
+Timurid Empire|Timurid Empire|Timuridenreich|0|
+Northern Yuan|Northern Yuan|Nördliche Yuan|1|
+Khalkha Mongols|Khalkha|Chalcha|1|
+Tümed|Tümed|Tümed|3|
+Four Oirats/Oirat Confederation|Oirats|Oiraten|10|
+Dzungar Khanate|Dzungars|Dsungaren|10|
+Khoshut Khanate|Khoshuts|Choschuten|10|
+Kalmyk Khanate|Kalmyks|Kalmücken|10|
+Moghulistan/Eastern Moghulistan|Moghulistan|Mogulistan|4|
+Western Moghulistan|Moghulistan (west)|Mogulistan (Westen)|4|
+Khanate of Sibir|Sibir|Sibir|2|
+Khanate of Kazan|Kazan|Kasan|2|
+Astrakhan Khanate|Astrakhan|Astrachan|2|
+Crimean Khanate|Crimean Khanate|Krimkhanat|2|
+Nogai Horde|Nogai Horde|Nogaier-Horde|2|
+Kazakh Khanate|Kazakhs|Kasachen|3|
+Shaybanids/Khanate of Bukhara|Uzbeks (Bukhara)|Usbeken (Buchara)|2|
+Khanate of Khiva|Khiva|Chiwa|2|
+Khanate of Kokand|Kokand|Kokand|2|
 Blue Horde|Blue Horde|Blaue Horde|2|
 Kimek-Kipchak confederation|Kipchaks (Cumans)|Kiptschaken (Kumanen)|7|
-Khwarezmid Empire|Khwarazm|Choresmien|8|
+Great Seljuk Empire|Seljuks|Seldschuken|6|
+Khwarezmid Dynasty/Khwarezmid Empire|Khwarazm|Choresmien|8|
 Kara-Khitans|Qara Khitai|Kara Kitai|6|
 Great Jin|Jin|Jin|8|
 Southern Song|Song|Song|6|
@@ -43,7 +68,42 @@ Kingdom of Dali|Dali|Dali|9|
 Tibetans/Tibet|Tibet|Tibet|5|
 Yenisei Kyrgyz|Kyrgyz|Kirgisen|9|
 Goryeo|Goryeo|Goryeo|7|
+Joseon|Joseon|Joseon|5|
+Ming Dynasty|Ming|Ming|7|
+Southern Ming|Southern Ming|Südliche Ming|7|
+Shun Dynasty|Shun|Shun|6|
+Later Jin Dynasty|Manchus (Later Jin)|Mandschu (Spätere Jin)|8|
+Qing Dynasty|Qing|Qing|8|
+Safavid Dynasty|Safavids|Safawiden|7|
+Hotaki Dynasty|Hotaki Afghans|Hotaki-Afghanen|9|
+Afsharid Iran|Nader Shah’s Iran|Iran Nader Schahs|7|
+Zand Dynasty|Zand|Zand|7|
+Durrani Empire|Afghans (Durrani)|Afghanen (Durrani)|9|
+Qara Qoyunlu|Qara Qoyunlu|Kara Koyunlu|7|
+Aq Qoyunlu|Aq Qoyunlu|Ak Koyunlu|9|
+Beylik of Karaman|Karaman|Karaman|5|
+Mughal Empire|Mughal Empire|Mogulreich|6|
+Sur Empire|Sur Empire|Suriden|6|
+Maratha Empire|Marathas|Marathen|7|
+Nawabs of Bengal|Bengal|Bengalen|8|
+Hyderabad State|Hyderabad|Hyderabad|9|
+Bijapur Sultanate|Bijapur|Bijapur|9|
+Golconda Sultanate|Golconda|Golkonda|8|
+Ahmadnagar Sultanate|Ahmadnagar|Ahmadnagar|5|
+Jaunpur Sultanate|Jaunpur|Jaunpur|8|
+Kashmiri Sultanate|Kashmir|Kaschmir|8|
+Sind-Samma Dynasty|Sindh|Sindh|9|
+Shan States|Shan|Schan|7|
+Ava Kingdom|Ava|Ava|6|
+Toungoo Dynasty/Konbaung Dynasty|Burma|Birma|6|
+Ayutthaya Kingdom|Ayutthaya|Ayutthaya|8|
+Lan Xang|Lan Xang|Lan Xang|9|
+Cambodia|Cambodia|Kambodscha|6|
+Lê Dynasty/Mạc Dynasty/Trịnh lords|Đại Việt|Đại Việt|5|
+Nguyễn lords|Nguyễn|Nguyễn|7|
+Makuria/Makuria Kingdom|Makuria|Makuria|8|
 Kamakura Shogunate/Kenmu Restoration/Ashikaga Shogunate|Japan|Japan|5|138,36
+Warring States Japan/Tokugawa Shogunate|Japan|Japan|5|138,36
 Đại Việt|Đại Việt|Đại Việt|7|
 Chámpa|Champa|Champa|8|
 Khmer Empire|Khmer|Khmer|6|
@@ -71,6 +131,11 @@ Second Bulgarian Empire|Bulgaria|Bulgarien|6|
 Ottoman Empire|Ottomans|Osmanen|8|
 Kingdom of Hungary|Hungary|Ungarn|9|
 Grand Duchy of Lithuania|Lithuania|Litauen|8|
+House of Jagiellon/Polish-Lithuanian Commonwealth|Poland-Lithuania|Polen-Litauen|8|
+Principality of Moldavia|Moldavia|Moldau|7|
+Don Cossacks|Don Cossacks|Donkosaken|9|
+Zaporozhian Cossacks/Sloboda Ukraine|Cossacks|Kosaken|9|
+Tsardom of Russia/Russian Empire|Russia|Russland|5|
 Novgorod Republic|Novgorod|Nowgorod|6|33,58.6
 Volga Bulgaria|Volga Bulgars|Wolgabulgaren|8|
 Principality of Rostov-Suzdal/Principality of Vladimir-Suzdal|Vladimir-Suzdal|Wladimir-Susdal|5|
@@ -80,7 +145,7 @@ Principality of Chernigov|Chernigov|Tschernigow|7|
 Principality of Ryazan|Ryazan|Rjasan|8|
 Principality of Smolensk|Smolensk|Smolensk|5|
 Principality of Galicia-Volhynia/Kingdom of Galicia-Volhynia|Galicia-Volhynia|Galizien-Wolhynien|7|
-Duchies of Poland/(Duchies of Poland)/(Kingdom of Poland)|Poland|Polen|5|
+Duchies of Poland/(Duchies of Poland)/(Kingdom of Poland)/Kingdom of Poland|Poland|Polen|5|
 Jalayirid Sultanate|Jalayirids|Dschalairiden|3|
 Muzaffarids|Muzaffarids|Muzaffariden|7|
 Kartids|Kartids|Kartiden|8|
@@ -92,16 +157,18 @@ Chobanids|Chobanids|Tschobaniden|9|'''
 towns='''
 0|Karakorum||102.84,47.2|c|Capital of the empire from 1235|Hauptstadt des Reiches ab 1235|1235|
 0|Zhongdu||116.35,39.88|c|Capital of the Jin until 1215|Hauptstadt der Jin bis 1215||1266
-0|Dadu (Khanbaliq)|Dadu (Khanbalik)|116.38,39.94|c|Yuan capital, today Beijing|Hauptstadt der Yuan, heute Peking|1267|
-0|Samarkand||66.98,39.67|t||||
+0|Dadu (Khanbaliq)|Dadu (Khanbalik)|116.38,39.94|c|Yuan capital, today Beijing|Hauptstadt der Yuan, heute Peking|1267|1368
+0|Beijing|Peking|116.38,39.91|c|Capital of the Ming from 1421|Hauptstadt der Ming ab 1421|1369|
+0|Samarkand||66.98,39.67|t||||1369
+0|Samarkand||66.98,39.67|c|Capital of Timur and Ulugh Beg|Hauptstadt Timurs und Ulugh Begs|1370|
 0|Tabriz|Täbris|46.29,38.08|c|Main city of the Ilkhans|Hauptort der Ilchane||
 0|Baghdad|Bagdad|44.4,33.34|c|Seat of the caliphs until 1258|Sitz der Kalifen bis 1258||
 0|Sarai||47.43,47.17|c|Residence of the Golden Horde|Residenz der Goldenen Horde|1250|
-0|Hangzhou (Lin’an)||120.17,30.25|c|Capital of the Song until 1276|Hauptstadt der Song bis 1276||
+0|Hangzhou (Lin’an)||120.17,30.25|c|Capital of the Song until 1276|Hauptstadt der Song bis 1276||1368
 0|Constantinople|Konstantinopel|28.98,41.01|c||||
 0|Cairo|Kairo|31.26,30.05|c||||
 0|Delhi||77.19,28.52|c||||
-1|Shangdu (Xanadu)||116.18,42.36|c|Summer capital of the Yuan|Sommerhauptstadt der Yuan|1256|
+1|Shangdu (Xanadu)||116.18,42.36|c|Summer capital of the Yuan|Sommerhauptstadt der Yuan|1256|1368
 1|Bukhara|Buchara|64.42,39.775|t||||
 1|Kashgar|Kaschgar|75.99,39.47|t||||
 1|Dunhuang||94.66,40.14|t||||
@@ -114,18 +181,19 @@ towns='''
 1|Kiev|Kiew|30.52,50.45|c||||
 1|Moscow|Moskau|37.62,55.75|o||||
 1|Novgorod|Nowgorod|31.28,58.52|t||||
-1|Kaifeng||114.35,34.79|c|Last great capital of the Jin|Letzte große Hauptstadt der Jin||
-1|Zhongxing (Yinchuan)||106.27,38.47|c|Capital of Western Xia|Hauptstadt der Westlichen Xia||
-1|Kaesong||126.55,37.97|c|Capital of Goryeo|Hauptstadt von Goryeo||
+1|Kaifeng||114.35,34.79|c|Last great capital of the Jin|Letzte große Hauptstadt der Jin||1368
+1|Zhongxing (Yinchuan)||106.27,38.47|c|Capital of Western Xia|Hauptstadt der Westlichen Xia||1368
+1|Kaesong||126.55,37.97|c|Capital of Goryeo|Hauptstadt von Goryeo||1392
 1|Thăng Long (Hanoi)||105.84,21.04|c||||
 1|Pagan||94.86,21.17|c||||
 1|Damascus|Damaskus|36.31,33.51|t||||
 1|Alexandria||29.9,31.2|t||||
 1|Venice|Venedig|12.34,45.44|t||||
 1|Genoa|Genua|8.93,44.41|t||||
-1|Soltaniyeh|Soltanije|48.8,36.43|c|Capital of Öljeitü|Hauptstadt Öldscheitüs|1306|
+1|Soltaniyeh|Soltanije|48.8,36.43|c|Capital of Öljeitü|Hauptstadt Öldscheitüs|1306|1400
 1|Buda||19.04,47.5|c||||
-1|Herat||62.19,34.34|t||||
+1|Herat||62.19,34.34|t||||1404
+1|Herat||62.19,34.34|c|Capital of Shah Rukh and Husayn Bayqara|Hauptstadt Schah Ruchs und Husain Baiqaras|1405|
 1|Merv|Merw|62.19,37.66|t|Destroyed in 1221|1221 zerstört||
 1|Quilon||76.59,8.89|t||||
 1|Kamakura||139.55,35.32|c||||
@@ -180,7 +248,38 @@ towns='''
 2|Cambay||72.62,22.31|t||||
 2|Majapahit||112.38,-7.56|c|||1293|
 2|Aden||45.03,12.78|t||||
+1|Shahrisabz (Kesh)|Schahrisabs (Kesch)|66.83,39.06|o|Timur’s birthplace and his White Palace|Timurs Geburtsort und sein Weißer Palast|1336|
+1|Hohhot (Köke Khota)|Hohhot (Köke Chota)|111.65,40.81|c|Town of Altan Khan of the Tümed|Stadt Altan Khans, des Herrschers der Tümed|1575|
+1|Lhasa||91.12,29.65|o||||
+1|Ghulja (Ili)|Gulja (Ili)|81.32,43.92|c|Centre of the Dzungars|Hauptort der Dsungaren|1690|1757
+1|Mukden (Shenyang)||123.45,41.8|c|Capital of the Manchus from 1625|Hauptstadt der Mandschu ab 1625|1625|
+2|Yasi (Turkestan)||68.27,43.3|t|Shrine of Ahmad Yasawi|Mausoleum Ahmad Yasawis||
+2|Tashkent|Taschkent|69.24,41.32|t||||
+2|Andijan|Andidschan|72.34,40.78|o|Birthplace of Babur|Geburtsort Baburs||
+2|Qarshi|Karschi|65.8,38.86|o||||
+2|Kabul||69.18,34.53|o||||
+2|Mashhad|Maschhad|59.6,36.29|o|Shrine of Imam Reza|Schrein des Imams Reza||
+2|Khiva|Chiwa|60.36,41.38|c||||
+2|Yelets|Jelez|38.5,52.62|o||||
+2|Bakhchysarai|Bachtschyssaraj|33.86,44.75|c|Seat of the Crimean khans|Sitz der Krimkhane|1532|
+2|Kazan|Kasan|49.11,55.8|c||||
+2|Erdene Zuu||102.84,47.2|o|Monastery beside the ruins of Karakorum|Kloster neben den Ruinen von Karakorum|1586|
+2|Urga (Ulaanbaatar)|Urga (Ulaanbaatar)|106.92,47.92|o||||
+2|Datong||113.3,40.09|o|Garrison of the Ming on the wall|Garnison der Ming an der Mauer|1368|
+2|Dolon Nor||116.47,42.19|t|The Khalkha princes submitted to the Qing here in 1691|Hier unterwarfen sich 1691 die Fürsten der Chalcha den Qing|1691|
 2|Mecca|Mekka|39.83,21.42|o||||'''
+
+# Names in English and German and the middle of their pastures, after Pelliot (Enciclopedia Italiana, Mongoli).
+tribes='''
+Mongols|Mongolen|110.8,48.6
+Taichiuds|Taitschiut|112.2,50.6
+Tatars|Tataren|117.8,47.6
+Merkits|Merkiten|106,50.3
+Kereits|Kereit|104.5,47.2
+Naimans|Naimanen|91.5,47.6
+Oirats|Oiraten|99.5,51.3
+Onggirats|Onggirat|119.5,49.6
+Önggüts|Önggüt|110.8,41.7'''
 
 land=unary_union([shape(f['geometry']).buffer(0).intersection(window) for f in json.load(open(source/'ne_10m_land.geojson'))['features']])
 land=unary_union([p.simplify(.004) for p in land.geoms if p.area>.02]).buffer(0)
@@ -191,7 +290,7 @@ for row in realms.strip().splitlines():
     keys,en,de,tint,at=row.split('|')
     for key in keys.split('/'):where[key]=len(names)
     names.append([en,de,int(tint),[float(v) for v in at.split(',')] if at else None])
-source_rows=[f for f in json.load(open(source/'cliopatria.geojson'))['features'] if f['properties']['Name'] in where and f['properties']['ToYear']>=STAGES[0] and f['properties']['FromYear']<=STAGES[-1]]
+source_rows=[f for f in json.load(open(source/'cliopatria.geojson'))['features'] if f['properties']['Name'] in where and f['properties']['ToYear']>=STAGES['mongols'][0] and f['properties']['FromYear']<=STAGES['steppe'][-1]]
 known={f['properties']['Name'] for f in source_rows}
 assert set(where)==known,set(where)-known
 geometry=[flat(shape(f['geometry']).buffer(0).intersection(window)) for f in source_rows]
@@ -242,25 +341,33 @@ def realms_of(year):
     for n,(i,area) in enumerate(zip(order,fitted)):
         largest=max(getattr(area,'geoms',[area]),key=lambda p:p.area)
         middle=polylabel(largest,.3)
-        x,y=names[i][3] or (middle.x,middle.y)
+        # The khanates lie elsewhere after 1368.
+        x,y=names[i][3] if names[i][3] and (year<1369 or names[i][2]>4) else (middle.x,middle.y)
         rows={name:rings(views[name][n],unit,least) for name,(unit,_,least) in files.items()}
         found.append((i,round(x,2),round(y,2),rows))
     return found
 
-shapes={name:[] for name in files}
-index,stages={},[]
-with Pool(4) as pool:done=pool.map(realms_of,STAGES,1)
-for year,found in zip(STAGES,done):
-    stage=[]
-    for i,x,y,rows in found:
-        # Areas that stay the same are stored once.
-        key=json.dumps(rows['map'])
-        if key not in index:
-            index[key]=len(index)
-            for name in files:shapes[name].append(rows[name])
-        stage.append([i,x,y,index[key]])
-    stages.append([year,stage])
-    print(year,len(stage),'realms')
+def borders(folder,done):
+    shapes={name:[] for name in files}
+    index,stages={},[]
+    for year,found in zip(STAGES[folder],done):
+        stage=[]
+        for i,x,y,rows in found:
+            # Areas that stay the same are stored once.
+            key=json.dumps(rows['map'])
+            if key not in index:
+                index[key]=len(index)
+                for name in files:shapes[name].append(rows[name])
+            stage.append([i,x,y,index[key]])
+        stages.append([year,stage])
+        print(year,len(stage),'realms')
+    return shapes,stages
+def save(folder,name,data):
+    (out/folder).mkdir(exist_ok=True)
+    text=json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
+    (out/folder/f'{name}.json').write_text(text)
+    print(folder,name,len(data['shapes']),'shapes,',len(text)//1024,'KB')
+with Pool(4) as pool:built={folder:borders(folder,pool.map(realms_of,years,1)) for folder,years in STAGES.items()}
 
 # Kinds: 0 main land route, 1 other land route, 2 main sea route, 3 other sea route.
 routes={kind:[] for kind in range(4)}
@@ -295,9 +402,17 @@ with open(source/'towns.csv',encoding='utf-8') as file:
             name={'Dublin Industrial Estate':'Dublin'}.get(row['town'],row['town_english'] or row['town'])
             plague.append([year,round(float(row['lon']),2),round(float(row['lat']),2),name.replace('Danzig (Gdańsk)','Gdańsk')])
 plague.sort()
+# Peoples of the steppe before 1206. Their lands had no borders that a map could show.
+peoples=[]
+for row in tribes.strip().splitlines():
+    en,de,at=row.split('|')
+    peoples.append([en,de,*map(float,at.split(','))])
+rows=[row[:3] for row in names]
 for name,(unit,tolerance,_) in files.items():
-    data=dict(shapes=shapes[name],routes=lines(unit,tolerance/2))
-    if name=='map':data|=dict(realms=[row[:3] for row in names],stages=stages,places=places,plague=plague)
-    text=json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
-    (out/f'{name}.json').write_text(text)
-    print(name,len(shapes[name]),'shapes,',len(data['routes']),'routes,',len(text)//1024,'KB')
+    whole=name=='map'
+    for folder,(shapes,stages) in built.items():
+        data=dict(shapes=shapes[name])
+        if folder=='mongols':data|=dict(routes=lines(unit,tolerance/2))
+        if whole:data|=dict(realms=rows,stages=stages)
+        if whole and folder=='mongols':data|=dict(places=places,plague=plague,peoples=peoples)
+        save(folder,name,data)

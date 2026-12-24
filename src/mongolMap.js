@@ -4,20 +4,38 @@ import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 import {SEA,rounded} from './curve.js'
 
-// The Mongol Empire and its neighbours from 1206 to 1368, the Silk Road and its towns. The borders
-// follow the last visible year. scripts/mongols.py builds the data.
-const tints=['#b5543c','#c9803a','#8f9f45','#b0607c','#4f8f88','#c9bfa8','#bfae8c','#a9b39a','#c4a99a','#a8abb8']
+// The Mongols from Temüjin's rise to the fall of the Dzungars, Timur and his heirs, their neighbours, the Silk
+// Road and its towns. The borders follow the last visible year. scripts/mongols.py builds the data.
+const tints=['#b5543c','#c9803a','#8f9f45','#b0607c','#4f8f88','#c9bfa8','#bfae8c','#a9b39a','#c4a99a','#a8abb8','#7f6aa6']
+const steppe=({tint})=>tint<5||tint===10
 const ink={border:'#5d4034',edge:'#7a2417',road:'#7a4a12',minor:'#94703f',sea:'#1f5f7a',text:'#33211a',realm:'#6b2f20',halo:'#fbf5e4',capital:'#8c2f1c',trade:'#c28a1e',plague:'#26222b'}
 // Screen pixels per degree from which each class of town appears.
 const steps=[4,12,26]
 const serif='Georgia,"Times New Roman",serif'
-// The four khanates, shown while the visible years cover the whole period.
+// The four khanates, shown while the visible years cover the whole empire.
 const usual=1294
-export function stageOf(stages,years){
-  const last=years?.[1]
-  if(last===undefined||last<stages[0][0]||last>1400||years[0]<=stages[0][0]&&last>=stages.at(-1)[0])return stages.find(s=>s[0]===usual)
-  return stages.findLast(s=>s[0]<=last)
+// Ages with a button: years, names, the year of the borders where the last one shows a decline, and the view.
+const ages=[
+  [1162,1205,'Temüjin’s rise','Temüdschins Aufstieg',1204,[109,47.5,5]],
+  [1206,1259,'Mongol Empire','Mongolenreich',1250],
+  [1260,1368,'Four khanates','Vier Khanate',usual],
+  [1370,1405,'Timur','Timur',1404,[62,40,3]],
+  [1405,1507,'Timurids','Timuriden',1430,[64,38,4]],
+  [1368,1635,'Mongols of the steppe','Mongolen der Steppe',1580,[104,44,3]],
+  [1636,1758,'Dzungars and Qing','Dsungaren und Qing',1689,[92,42,3]]
+]
+const covers=years=>!years||years[1]<ages[0][0]||years[0]<=1206&&years[1]>=1363
+export function borderYear(years){
+  if(covers(years))return usual
+  return ages.find(a=>a[0]===years[0]&&a[1]===years[1])?.[4]??years[1]
 }
+// The files with the borders of a year. Those after 1368 load when they are needed.
+export const folderOf=year=>year<1369?'mongols':year<1530?'timurids':'steppe'
+export const stageOf=(stages,year)=>stages.findLast(s=>s[0]<=year)||stages[0]
+// In the view of all maps, others draw the neighbours after 1368, except for these.
+const alone=new Set(['Qara Qoyunlu','Aq Qoyunlu','Muzaffarids','Sarbadars','Kartids','Ming','Southern Ming','Shun','Manchus (Later Jin)','Qing','Tibet'])
+// The Silk Road is not drawn for later years, when the sea carried most of the trade.
+const SILK=1500
 // Land routes have the kinds 0 and 1, sea routes 2 and 3.
 const span=['Joins the routes of many centuries, not only of Mongol times','Fasst die Wege vieler Jahrhunderte zusammen, nicht nur der Mongolenzeit']
 const known=[['Silk Road, main route','Seidenstraße, Hauptweg',ink.road],['Silk Road, side route','Seidenstraße, Nebenweg',ink.minor],['Sea trade, main route','Seehandel, Hauptweg',ink.sea],['Sea trade, side route','Seehandel, Nebenweg',ink.sea]]
@@ -26,41 +44,59 @@ const way=(line,unit)=>rounded(shape(line,unit,1),line[0]>1?SEA:undefined)
 
 export function mongolMap(draw){
   const at=[0,0,0],spot=new Float32Array(3),campaigns=campaignMap(draw,'mongols')
-  let map,detail,loading,wanted=false,note
+  const borders={},asked=new Set()
+  let map,loading,note
   const areas=(data,unit)=>data.shapes.map(rings=>rings.map(r=>shape(r,unit)))
+  const stages=data=>{
+    const shapes=areas(data,1000)
+    return {shapes,stages:data.stages.map(([year,rows])=>[year,rows.map(([realm,lon,lat,id])=>{
+      const [en,de,tint]=data.realms[realm]
+      return {name:[en,de],tint,at:[lon,lat],id,reach:Math.max(...shapes[id].map(r=>r.reach))}
+    })])}
+  }
+  // Reads a file once and draws again. After a failure the next picture asks again.
+  function fetchOnce(file,use){
+    if(asked.has(file))return
+    asked.add(file)
+    read(file).then(data=>{use(data);draw()}).catch(()=>asked.delete(file))
+  }
+  // The borders for these years, or nothing while they are on their way.
+  function current(view){
+    const year=borderYear(view.years),folder=folderOf(year),found=borders[folder]
+    if(!found){fetchOnce(folder+'/map',data=>{borders[folder]=stages(data)});return {folder,realms:[]}}
+    const [from,all]=stageOf(found.stages,year)
+    return {folder,found,year:from,realms:view.together&&year>1368?all.filter(r=>steppe(r)||alone.has(r.name[0])):all}
+  }
   function load(){
     return loading??=Promise.all([read('mongols/map'),campaigns.load()]).then(([data])=>{
-      const shapes=areas(data,1000)
+      borders.mongols=stages(data)
       map={
-        shapes,routes:data.routes.map(r=>way(r,1000)),
-        stages:data.stages.map(([year,rows])=>[year,rows.map(([realm,lon,lat,id])=>{
-          const [en,de,tint]=data.realms[realm]
-          return {name:[en,de],tint,at:[lon,lat],id,reach:Math.max(...shapes[id].map(r=>r.reach))}
-        })]),
+        routes:data.routes.map(r=>way(r,1000)),
+        peoples:data.peoples.map(([en,de,lon,lat])=>({name:[en,de],points:[lon,lat]})),
         places:data.places.map(([rank,lon,lat,en,de,kind,note,notiz,from,to])=>({rank,name:[en,de],kind,note:[note,notiz],from,to,points:[lon,lat]})),
         plague:data.plague.map(([year,lon,lat,name])=>({year,name,points:[lon,lat]}))
       }
     }).catch(error=>{loading=null;throw error})
   }
   // Fine coasts follow once the overview would look angular.
-  function refine(){
-    if(wanted)return
-    wanted=true
-    read('mongols/detail').then(data=>{detail={shapes:areas(data,10000),routes:data.routes.map(r=>way(r,10000))};draw()}).catch(()=>{wanted=false})
+  function refine(folder){
+    fetchOnce(folder+'/detail',data=>{
+      borders[folder].fine=areas(data,10000)
+      if(data.routes)map.fine=data.routes.map(r=>way(r,10000))
+    })
   }
   function base(screen,view){
     if(!map)return
     const {ctx,finish}=softEdge(screen,view,'mongols')
-    const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),[year,realms]=stageOf(map.stages,view.years)
-    if(size>40)refine()
-    const from=size>40&&detail||map
-    if(note)caption(year)
+    const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),{folder,found,year,realms}=current(view),close=size>40
+    if(close){if(found)refine(folder);refine('mongols')}
+    if(note&&year)caption(year)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     if(fade)for(const {tint,id} of realms){
-      const rings=from.shapes[id].filter(seen)
+      const rings=(close&&found.fine||found.shapes)[id].filter(seen)
       if(!rings.length)continue
-      const mongol=tint<5
+      const mongol=steppe({tint})
       ctx.beginPath()
       rings.forEach(ring)
       ctx.globalAlpha=alpha*(mongol?.3:.2);ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
@@ -68,7 +104,7 @@ export function mongolMap(draw){
       ctx.globalAlpha=solid*(mongol?.85:.5)*fade;ctx.strokeStyle=mongol?ink.edge:ink.border;ctx.lineWidth=mongol?1.3:.7;ctx.stroke()
     }
     const near=Math.max(0,Math.log2(size/6)),width=Math.min(3,1+near*.4),kinds=[[],[],[],[]]
-    if(!view.noRoutes)for(const r of from.routes)if((r.kind===0||r.kind===2||size>7)&&seen(r))kinds[r.kind].push(r)
+    if(!view.noRoutes&&!(view.years?.[0]>SILK))for(const r of close&&map.fine||map.routes)if((r.kind===0||r.kind===2||size>7)&&seen(r))kinds[r.kind].push(r)
     kinds.forEach((lines,i)=>tappable(view,known[i],{lines,quiet:true}))
     function stroke(items,colour,width,opacity,dash=[],less=slim(size,width)){
       if(!items.length)return
@@ -87,17 +123,22 @@ export function mongolMap(draw){
   }
   function places(ctx,view,boxes=[]){
     if(!map)return
-    const {size,place}=begin(ctx,view),{globe,w,h}=view,taken=boxes,german=Number(language==='de'),[year,realms]=stageOf(map.stages,view.years)
-    campaigns.places(ctx,view,taken)
-    const solid=strength(view.alpha),near=Math.max(0,Math.log2(size/6))
+    const {size,place}=begin(ctx,view),{globe,w,h}=view,taken=boxes,german=Number(language==='de'),{realms}=current(view)
+    // Towns founded or abandoned by the last visible year. A view of the whole time shows those of the empire.
+    const until=covers(view.years)?1368:view.years[1]
+    const solid=strength(view.alpha),near=Math.max(0,Math.log2(size/6)),later=until>1368
     ctx.save()
     ctx.globalAlpha=solid
     ctx.textBaseline='middle';ctx.lineJoin='round'
     let named=0
+    // Many campaigns cross the empire of Timur, so its name comes before those of the routes.
+    if(later)names(true)
+    ctx.textAlign='left'
+    campaigns.places(ctx,view,taken)
     function towns(low,high){
       ctx.textAlign='left'
       for(const p of map.places){
-        if(p.rank<low||p.rank>high||size<steps[p.rank]||named>=120||p.from>Math.max(year,view.years?.[1]<=1400?view.years[1]:0)||p.to<year)continue
+        if(p.rank<low||p.rank>high||size<steps[p.rank]||named>=120||p.from>until||p.to<until)continue
         place(vectors(p,globe),0,at)
         const [x,y,z]=at,r=[3.8,3.1,2.5][p.rank]
         if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
@@ -129,7 +170,7 @@ export function mongolMap(draw){
     function names(mongol){
       ctx.textAlign='center'
       for(const r of realms){
-        if(r.tint<5!==mongol)continue
+        if(steppe(r)!==mongol||view.together&&boxes.named?.has(r.name[german]))continue
         const letters=Math.min(22,(mongol?11:8.5)+near*(mongol?2.4:1.9)),room=r.reach*size
         vector(...r.at,globe,spot,0);place(spot,0,at)
         const [x,y,z]=at
@@ -142,10 +183,24 @@ export function mongolMap(draw){
           const top=y-tall/2+shift*letters,box=[x-wide/2-2,top,x+wide/2+2,top+tall]
           if(!free(taken,box))continue
           taken.push(box)
+          if(view.together)(boxes.named??=new Set()).add(r.name[german])
           words.forEach((word,i)=>write(ctx,word,x,top+(i+.5)*letters*1.15,mongol?ink.edge:ink.realm,ink.halo,2.6))
           break
         }
         if('letterSpacing' in ctx)ctx.letterSpacing='0px'
+      }
+    }
+    // Before 1206 the peoples of the steppe have names but no borders.
+    function peoples(){
+      if(!(until<1206)||size<6)return
+      ctx.textAlign='center'
+      ctx.font=`italic 600 ${Math.min(19,11+near*2)}px ${serif}`
+      for(const p of map.peoples){
+        place(vectors(p,globe),0,at)
+        const [x,y,z]=at,name=p.name[german],wide=ctx.measureText(name).width,box=[x-wide/2-2,y-10,x+wide/2+2,y+10]
+        if(z<.1||x<0||x>w||y<0||y>h||!free(taken,box))continue
+        taken.push(box)
+        write(ctx,name,x,y,ink.edge,ink.halo,2.6)
       }
     }
     // Towns reached by the Black Death up to the last visible year. The newest are red.
@@ -170,7 +225,8 @@ export function mongolMap(draw){
       }
     }
     plague()
-    names(true)
+    peoples()
+    if(!later)names(true)
     towns(0,0)
     names(false)
     towns(1,2)
@@ -181,8 +237,17 @@ export function mongolMap(draw){
     if(note.textContent!==text)note.textContent=text
   }
   function controls(host,api){
+    const german=language==='de',key=document.createElement('div'),heading=document.createElement('div'),list=document.createElement('div')
+    heading.className='atlasHeading';list.className='campaigns'
+    heading.textContent=german?'Zeitalter':'Ages'
+    list.append(...ages.map(([first,last,en,de,,camera])=>{
+      const b=document.createElement('button')
+      b.textContent=german?de:en;b.title=first+'–'+last
+      b.onclick=()=>{api.setYears(first,last);if(camera)api.camera(...camera);else api.home();draw()}
+      return b
+    }))
+    host.append(heading,list)
     campaigns.controls(host,api)
-    const german=language==='de',key=document.createElement('div')
     key.className='campaignKey'
     for(const [colour,text] of [[ink.road,german?'Seidenstraße':'Silk Road'],[ink.sea,german?'Seewege des Handels':'Sea trade'],[ink.plague,german?'Städte mit Pest 1347–1353':'Plague towns 1347–1353']]){
       const s=document.createElement('span')
