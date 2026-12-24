@@ -6,15 +6,16 @@ import {language} from './i18n.js'
 // have no dates. Everything loads once it comes into view.
 //   span   first and last year of the plan
 //   usual  the year shown while a long period is visible
-//   old    name until a year
+//   old    earlier names, each until a year
 export const cities=[
   {id:'rome',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,640],usual:320},
   {id:'alexandria',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
-  {id:'constantinople',name:['Constantinople','Konstantinopel'],old:[330,'Byzantium','Byzantion'],view:[28.953,41.013,1900],box:[28.9,40.98,29.01,41.05],span:[-657,1699],usual:565},
-  {id:'london',name:['London','London'],old:[886,'Londinium and Lundenwic','Londinium und Lundenwic'],view:[-.095,51.5125,2300],box:[-.22,51.465,.02,51.555],span:[50,2026],usual:1750},
-  {id:'paris',name:['Paris','Paris'],old:[360,'Lutetia','Lutetia'],view:[2.342,48.857,2300],box:[2.245,48.81,2.42,48.905],span:[-40,2026],usual:1789},
-  {id:'berlin',name:['Berlin','Berlin'],old:[1709,'Berlin and Cölln','Berlin und Cölln'],view:[13.398,52.516,2300],box:[13.27,52.465,13.48,52.565],span:[1237,2026],usual:1800},
+  {id:'constantinople',name:['Constantinople','Konstantinopel'],old:[[330,'Byzantium','Byzantion']],view:[28.953,41.013,1900],box:[28.9,40.98,29.01,41.05],span:[-657,1699],usual:565},
+  {id:'london',name:['London','London'],old:[[886,'Londinium and Lundenwic','Londinium und Lundenwic']],view:[-.095,51.5125,2300],box:[-.22,51.465,.02,51.555],span:[50,2026],usual:1750},
+  {id:'paris',name:['Paris','Paris'],old:[[360,'Lutetia','Lutetia']],view:[2.342,48.857,2300],box:[2.245,48.81,2.42,48.905],span:[-40,2026],usual:1789},
+  {id:'berlin',name:['Berlin','Berlin'],old:[[1709,'Berlin and Cölln','Berlin und Cölln']],view:[13.398,52.516,2300],box:[13.27,52.465,13.48,52.565],span:[1237,2026],usual:1800},
   {id:'hamburg',name:['Hamburg','Hamburg'],view:[9.991,53.55,2600],box:[9.91,53.515,10.07,53.6],span:[820,2026],usual:1750},
+  {id:'beijing',name:['Beijing','Peking'],old:[[1153,'Nanjing of the Liao','Nanjing der Liao'],[1215,'Zhongdu','Zhongdu'],[1267,'Yanjing','Yanjing'],[1369,'Dadu','Dadu'],[1403,'Beiping','Beiping']],view:[116.388,39.916,2300],box:[116.29,39.84,116.47,40],span:[938,2026],usual:1750},
   {id:'athens',name:['Athens','Athen'],view:[23.725,37.9735,2300],box:[23.615,37.92,23.75,37.995],span:[-800,600],usual:-410},
   {id:'sparta',name:['Sparta','Sparta'],view:[22.4305,37.079,1900],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:-200},
   {id:'babylon',name:['Babylon','Babylon'],view:[44.426,32.541,1700],box:[44.4,32.51,44.46,32.58],span:[-1894,100],usual:-540}
@@ -36,6 +37,7 @@ export function yearShown({span:[first,last],usual},years){
   if(to<first||from>last)return null
   return to-from>long&&from<=usual&&to>=usual?usual:Math.min(to,last)
 }
+export const nameIn=({name,old=[]},year,german)=>(old.find(([until])=>year<until)?.slice(1)||name)[german]
 export const stands=([,,from,to],year)=>(from??-Infinity)<=year&&(to??Infinity)>=year
 const within=([w,s,e,n],lon,lat,by=0)=>lon>w-by&&lon<e+by&&lat>s-by&&lat<n+by
 const sure=[null,['Position known, shape simplified','Lage bekannt, Form vereinfacht'],['Position or shape uncertain','Lage oder Form unsicher']]
@@ -74,8 +76,8 @@ export function plans(draw){
   }
   function scene(view){
     const size=sizeOf(view),list=[]
-    if(size<near/3||!within([-12,20,50,58],view.lon,view.lat))return list
     const main=here(view)
+    if(size<near/3||!main&&!within([-12,20,50,58],view.lon,view.lat))return list
     if(main){const data=file(main.id,city);if(data)list.push({...data,year:main.year,city:main})}
     if(!old(view.years)||size<near)return list
     sites=file('map',data=>data.sites.map(([name,other,lon,lat,radius,cell,index])=>({name,other,points:[lon,lat],reach:radius/111195,cell,index})))
@@ -189,8 +191,8 @@ export function plans(draw){
     ctx.restore()
     return Boolean(main)
   }
-  function caption({name,old,year},german){
-    const then=old&&year<old[0]?old[1+german]:name[german]
+  function caption(found,german){
+    const {year}=found,then=nameIn(found,year,german)
     return german?`${then} um ${dated(year,1)} · blass: Lage oder Form unsicher`:`${then} around ${dated(year,0)}${year>0?' CE':''} · pale: position or shape uncertain`
   }
   // A button for each plan within the map in use.
@@ -200,10 +202,10 @@ export function plans(draw){
     const make=(tag,text,className='')=>Object.assign(document.createElement(tag),{textContent:text,className})
     const list=make('div','','campaigns')
     list.append(...found.map(c=>{
-      const [year,...names]=c.old||[-Infinity],b=make('button',span[1]<year?names[german]:c.name[german])
+      const b=make('button',nameIn(c,span[1],german))
       b.onclick=()=>{
         // A map that ends before the city got its later name shows the older one.
-        if(yearShown(c,api.years())===null||span[1]<year)api.setYears(Math.max(c.span[0],span[0]),Math.min(c.span[1],span[1]))
+        if(yearShown(c,api.years())===null||nameIn(c,span[1],0)!==c.name[0])api.setYears(Math.max(c.span[0],span[0]),Math.min(c.span[1],span[1]))
         api.camera(...c.view)
       }
       return b

@@ -4,8 +4,8 @@ Reads data/plans and writes public/plans: map.json (what lies where), one file f
 five degrees with the remains of the sites in sites.txt.
 
 SOURCES holds extracts of Overture Maps release 2026-12-16.0, which come from OpenStreetMap (ODbL), as parquet files:
-rome_, alex_, ist_, ath_, spa_, bab_, london_, paris_, berlin_ and hamburg_ building, infrastructure, land_use, segment and water, for
-the boxes in CITIES, and sites_ building, infrastructure and land_use for the circles in sites.txt. The segments of the last four
+rome_, alex_, ist_, ath_, spa_, bab_, london_, paris_, berlin_, hamburg_ and beijing_ building, infrastructure, land_use, segment and water, for
+the boxes in CITIES, and sites_ building, infrastructure and land_use for the circles in sites.txt. The segments of the last five
 also have the column tunnel, true where rail_flags has is_tunnel. london_today and so on hold the bounds of all buildings of
 today, and london_1893 those of about 1893 from https://zenodo.org/records/25199855 (CC BY 4.0). Needs pyarrow, numpy and Shapely.
 
@@ -54,6 +54,7 @@ CITIES = {
     'paris': ('paris', [2.245, 48.81, 2.42, 48.905]),
     'berlin': ('berlin', [13.27, 52.465, 13.48, 52.565]),
     'hamburg': ('hamburg', [9.91, 53.515, 10.07, 53.60]),
+    'beijing': ('beijing', [116.29, 39.84, 116.47, 40.00]),
     'constantinople': ('ist', [28.90, 40.98, 29.01, 41.05]),
     'athens': ('ath', [23.615, 37.92, 23.75, 37.995]),
     'sparta': ('spa', [22.405, 37.03, 22.46, 37.095]),

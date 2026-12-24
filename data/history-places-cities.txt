@@ -26,3 +26,11 @@ CityAltona 9.9355 53.5470 Hamburg · Altona
 CityIndra 9.9577 53.5517 Hamburg · Große Freiheit
 CityWilhelmsburg 10.0050 53.5180 Hamburg · Wilhelmsburg
 CityElbphilharmonie 9.9842 53.5413 Hamburg · Elbphilharmonie
+CityNanjing 116.353 39.889 Nanjing of the Liao (Beijing)~Nanjing der Liao (Peking)
+CityZhongdu 116.3431 39.8796 Zhongdu (Beijing)~Zhongdu (Peking)
+CityYongdingmen 116.3931 39.8711 Beijing · Yongdingmen~Peking · Yongdingmen
+CityJingshan 116.3905 39.9244 Beijing · Jingshan~Peking · Jingshan
+CityLegations 116.3999 39.9043 Beijing · Legation Quarter~Peking · Gesandtschaftsviertel
+CityTiananmen 116.3914 39.9055 Beijing · Tian’anmen Square~Peking · Tian’anmen-Platz
+CityPalaceMuseum 116.3907 39.9188 Beijing · Forbidden City~Peking · Verbotene Stadt
+CityWall 116.4291 39.9000 Beijing · south-east corner tower~Peking · Südostturm
