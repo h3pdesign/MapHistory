@@ -1,0 +1,136 @@
+# Places on the map of Korea, read by scripts/korea.py.
+# kind rank first or first-last | longitude,latitude | English | German (left out if the same)
+# Kinds: t town, f prehistoric find or settlement, g early capital or royal tombs, c castle, fortress or palace,
+# p Buddhist temple (pagoda), a Confucian academy or shrine. Rank 0 shows first. Places that remain have no last year.
+# A year is that of the foundation where it is known, otherwise the first record or the time when the place mattered.
+t 0 -18 | 126.978,37.566 | Seoul
+t 0 -108 | 125.754,39.03 | Pyongyang | Pjöngjang
+t 0 -57 | 129.2115,35.842 | Gyeongju
+t 0 919 | 126.555,37.971 | Kaesong
+t 0 1407 | 129.04,35.115 | Busan
+t 1 42 | 128.881,35.234 | Gimhae
+t 1 475 | 127.119,36.4556 | Gongju
+t 1 538 | 126.91,36.275 | Buyeo
+t 0 757 | 127.147,35.822 | Jeonju
+t 1 903 | 126.711,35.0326 | Naju
+t 1 940 | 126.915,35.149 | Gwangju
+t 0 1105 | 126.522,33.5113 | Jeju
+t 1 757 | 128.601,35.871 | Daegu
+t 1 940 | 128.729,36.568 | Andong
+t 1 757 | 127.49,36.637 | Cheongju
+t 1 940 | 127.926,36.971 | Chungju
+t 1 940 | 127.945,37.342 | Wonju
+t 1 757 | 128.8961,37.7519 | Gangneung
+t 1 940 | 127.73,37.881 | Chuncheon
+t 1 757 | 128.085,35.193 | Jinju
+t 1 757 | 128.159,36.411 | Sangju
+t 1 1884 | 126.632,37.474 | Incheon
+t 0 1107 | 127.536,39.92 | Hamhung
+t 1 1880 | 127.443,39.153 | Wonsan
+t 0 994 | 124.531,40.2 | Uiju
+t 1 1904 | 124.398,40.1 | Sinuiju
+t 1 1908 | 129.79,41.79 | Chongjin | Chŏngjin
+t 1 1107 | 129.33,40.96 | Kilju
+t 1 1398 | 129.665,41.588 | Kyongsong
+t 1 1434 | 129.748,42.442 | Hoeryong
+t 1 1435 | 129.98,42.96 | Onsong
+t 1 1361 | 126.59,40.97 | Kanggye
+t 1 929 | 125.6,39.619 | Anju
+t 1 983 | 125.755,38.505 | Hwangju
+t 1 983 | 125.715,38.04 | Haeju
+t 2 994 | 125.21,40.0 | Kusong
+t 2 994 | 125.21,39.69 | Chongju
+t 1 757 | 126.483,37.747 | Ganghwa
+t 1 1899 | 126.711,35.987 | Gunsan
+t 1 1897 | 126.388,34.79 | Mokpo
+t 2 1479 | 127.735,34.741 | Yeosu
+t 2 1310 | 127.487,34.957 | Suncheon
+t 2 1310 | 127.38,35.41 | Namwon
+t 1 1604 | 128.424,34.846 | Tongyeong
+t 2 1914 | 127.385,36.35 | Daejeon
+t 1 1796 | 127.017,37.281 | Suwon
+t 2 1413 | 129.32,35.55 | Ulsan
+t 2 930 | 129.36,36.033 | Pohang
+t 2 1012 | 129.168,37.45 | Samcheok
+t 2 757 | 128.59,38.207 | Sokcho
+t 2 757 | 127.21,38.2 | Cheorwon
+t 1 1899 | 128.58,35.19 | Masan
+t 2 1408 | 128.75,35.49 | Miryang
+t 2 1406 | 128.113,36.123 | Gimcheon
+t 1 3 | 126.194,41.126 | Ji’an (Gungnae) | Ji’an (Gungnae)
+t 1 -100 | 123.17,41.27 | Liaoyang (Yodong) | Liaoyang (Yodong)
+f 0 -5000 | 127.1301,37.5605 | Amsa-dong
+f 1 -4000 | 129.0797,35.0712 | Dongsam-dong shell midden | Muschelhaufen Dongsam-dong
+f 0 -8000 | 126.1668,33.3056 | Gosan-ri
+f 0 -300000--30000 | 127.0605,38.0165 | Jeongok-ri, hand axes | Jeongok-ri, Faustkeile
+f 0 -700 | 127.0305,36.2678 | Songguk-ri
+f 1 -5000 | 129.174,35.6085 | Bangudae rock carvings | Felsbilder von Bangudae
+f 0 -900 | 126.6416,35.4486 | Dolmens of Gochang | Dolmen von Gochang
+f 0 -700 | 126.9292,34.9667 | Dolmens of Hwasun | Dolmen von Hwasun
+f 0 -900 | 126.4362,37.7732 | Dolmens of Ganghwa | Dolmen von Ganghwa
+f 1 -100 | 128.6533,35.3323 | Daho-ri
+g 0 -37-3 | 125.4097,41.3249 | Onyeo Mountain (Jolbon) | Berg Onyeo (Jolbon)
+g 0 300 | 126.2136,41.1567 | Tomb of the General | Grab des Generals
+g 0 400 | 125.415,38.8631 | Goguryeo tombs of Kangso | Goguryeo-Gräber von Kangso
+g 1 357 | 125.523,38.414 | Anak Tomb No. 3 | Grab Nr. 3 von Anak
+g 1 250 | 127.1088,37.5059 | Seokchon-dong tombs | Gräber von Seokchon-dong
+g 0 523 | 127.1127,36.4609 | Tomb of King Muryeong | Grab König Muryeongs
+g 1 550 | 126.9425,36.2761 | Neungsan-ri royal tombs | Königsgräber von Neungsan-ri
+g 1 100 | 128.8737,35.2373 | Daeseong-dong tombs | Gräber von Daeseong-dong
+g 0 450 | 128.2519,35.7275 | Jisan-dong tombs, Daegaya | Gräber von Jisan-dong, Daegaya
+g 1 450 | 128.4047,35.2736 | Marisan tombs, Aragaya | Gräber von Marisan, Aragaya
+g 0 350 | 129.2121,35.838 | Royal tombs of Silla | Königsgräber von Silla
+g 1 700-926 | 129.1507,44.1086 | Sanggyeong, capital of Balhae | Sanggyeong, Hauptstadt von Balhae
+g 1 737-793 | 129.232,42.704 | Junggyeong of Balhae | Junggyeong von Balhae
+g 1 943 | 126.506,37.9847 | Tomb of King Wang Geon | Grab König Wang Geons
+g 1 1408 | 127.1868,37.6195 | Royal tombs of Donggureung | Königsgräber Donggureung
+c 0 -18-475 | 127.1162,37.5303 | Pungnap, capital of Baekje | Pungnap, Hauptstadt von Baekje
+c 0 101-935 | 129.2233,35.8313 | Wolseong Palace | Palast Wolseong
+c 1 427-586 | 125.834,39.0618 | Anhak Palace | Palast Anhak
+c 1 475 | 127.1272,36.4619 | Gongsanseong
+c 1 538 | 126.9132,36.2913 | Busosanseong
+c 0 919-1361 | 126.5433,37.985 | Manwoldae Palace | Palast Manwoldae
+c 0 1395 | 126.9768,37.5799 | Gyeongbokgung
+c 1 1405 | 126.9917,37.5794 | Changdeokgung
+c 0 1624 | 127.1816,37.4788 | Namhansanseong
+c 0 1796 | 127.0102,37.2807 | Hwaseong
+c 1 1711 | 126.982,37.6446 | Bukhansanseong
+c 1 1593 | 129.351,35.549 | Ulsan Japanese castle | Japanische Burg Ulsan
+c 1 1598 | 127.583,34.9068 | Suncheon Japanese castle | Japanische Burg Suncheon
+c 1 1379 | 128.0793,35.1892 | Jinju Castle | Burg Jinju
+c 1 1392 | 126.8128,37.6009 | Haengju
+c 0 1232-1270 | 126.4837,37.7525 | Goryeo Palace, Ganghwa | Goryeo-Palast, Ganghwa
+c 1 1656 | 126.5306,37.6317 | Chojijin
+c 0 828-851 | 126.7356,34.3603 | Cheonghaejin
+c 1 1270 | 126.446,33.452 | Hangpaduri
+c 1 700-1258 | 125.836,39.08 | Taesong Fortress | Festung Taesong
+p 0 528 | 129.3322,35.79 | Bulguksa
+p 1 774 | 129.3492,35.795 | Seokguram
+p 0 802 | 128.0987,35.8016 | Haeinsa
+p 0 646 | 129.0644,35.4881 | Tongdosa
+p 0 639 | 127.0306,36.0122 | Mireuksa
+p 1 676 | 128.6875,36.9989 | Buseoksa
+p 1 672 | 128.6632,36.6536 | Bongjeongsa
+p 1 553 | 127.8333,36.5421 | Beopjusa
+p 1 640 | 127.013,36.5591 | Magoksa
+p 1 685 | 127.2763,35.0021 | Songgwangsa
+p 1 529 | 127.331,34.9962 | Seonamsa
+p 1 544 | 127.4969,35.2572 | Hwaeomsa
+p 1 643 | 128.5927,37.7313 | Woljeongsa
+p 1 514 | 126.617,34.48 | Daeheungsa
+p 1 553-1238 | 129.2182,35.8367 | Hwangnyongsa
+p 1 678 | 129.069,35.284 | Beomeosa
+p 1 1042 | 126.235,40.0082 | Pohyonsa
+p 1 600 | 128.166,38.5847 | Yujomsa
+p 1 1377 | 127.4719,36.6439 | Heungdeoksa, oldest printed book | Heungdeoksa, ältestes gedrucktes Buch
+a 0 1543 | 128.58,36.925 | Sosu Seowon
+a 0 1574 | 128.8433,36.7272 | Dosan Seowon
+a 1 1572 | 128.5526,36.5412 | Byeongsan Seowon
+a 1 1572 | 129.1636,36.0119 | Oksan Seowon
+a 1 1605 | 128.4311,35.664 | Dodong Seowon
+a 1 1552 | 127.7841,35.5493 | Namgye Seowon
+a 1 1590 | 126.7488,35.3256 | Pilam Seowon
+a 1 1615 | 126.9834,35.605 | Museong Seowon
+a 1 1634 | 127.1803,36.2089 | Donam Seowon
+a 1 1398 | 126.9967,37.5853 | Seonggyungwan
+a 1 1394 | 126.994,37.574 | Jongmyo
