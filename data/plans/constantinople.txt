@@ -223,10 +223,10 @@ x|2|1472|||Tiled Kiosk|Çinili Köşk|at:28.981238,41.012025,1099
 t|2|2021|||Taksim Mosque|Taksim-Moschee|at:28.984025,41.036998,2945
 a|2|1506|||Beyazıt Square|Beyazıt|l:28.96770,41.01052
 t|2|1584|||Molla Çelebi Mosque||at:28.990538,41.032162,537
+t|2|1900|||Ashkenazi Synagogue of Istanbul|Aschkenasische Synagoge|at:28.975167,41.025064,858
 t|2|1572|||Kara Ahmed Pasha Mosque|Kara-Ahmed-Pascha-Moschee|at:28.928792,41.02124,1850
 t|2|1542|||Defterdar Mosque|Defterdar-Moschee|at:28.937637,41.041971,144
 x|2|1895|||Dolmabahçe Clock Tower|Uhrturm von Dolmabahçe|at:28.996363,41.037658,119
-t|2|1831|||Ashkenazi Synagogue of Istanbul|Aschkenasische Synagoge|at:28.975167,41.025064,858
 t|3|1430|||Ahrida Synagogue of Istanbul|Ahrida-Synagoge|at:28.945519,41.032912,481
 b|2|1613|||Aynalıkavak Palace|Aynalıkavak-Palast|at:28.955391,41.037956,736
 x|3|1577|1580||Constantinople Observatory of Taqi ad-Din||l:28.98281,41.03006
@@ -235,7 +235,6 @@ x|3|1100|1453||Prison of Anemas|Gefängnis des Anemas|l:28.94083,41.03848
 x|2|1806|1940||Taksim Military Barracks|Topçu-Kaserne|l:28.97028,41.03833
 x|2|1868|||Galatasaray||at:28.97746,41.033716,86
 t|2|1828|||Holy Mother of God cathedral|Kathedrale der Heiligen Mutter Gottes|at:28.96149,41.004438,851
-t|2|1846|||Istanbul Military Museum||at:28.987779,41.047899,12493
 t|2|1880|||Hagia Triada Greek Orthodox Church||at:28.984236,41.035588,778
 s|2|1921|1940||Taksim Stadium|Taksim-Stadion|l:28.98682,41.03846
 b|1|1455|1826|~|Old Palace||l:28.96424,41.01113
@@ -263,7 +262,7 @@ t|2|1735|||Hekimoğlu Ali Pasha Mosque||at:28.935016,41.006193,828
 t|3|1757|||Yeraltı Camii||at:28.976449,41.022533,439
 t|2|1591|||Kırmızı Beyoğlu Mosque||at:28.950804,41.041959,243
 s|2|1947|||Cemil Topuzlu Open-Air Theatre||at:28.990295,41.046003,741
-t|3|1895|||Taksim Surp Harutyun Church||at:28.984023,41.035031,444
+t|2|1895|||Taksim Surp Harutyun Church||at:28.984023,41.035031,444
 s|3|1945|||Vefa Stadium||l:28.93900,41.02780
 x|3|1872|||Yedikule railway station||at:28.92695,40.993551,1373
 t|3|1985|||Surp Sarkis||at:28.915344,41.00711,117
@@ -279,13 +278,12 @@ t|3|1745|||Hacı Beşir Ağa Mosque||at:28.97737,41.010646,495
 t|3|1923|||Bet Avraam Synagogue||at:28.977318,41.01458,208
 t|3|1863|||Surp Hovhan Vosgeperan Church||at:28.9794,41.035212,219
 t|3|1834|||Surp Pirgiç Catholic Church||at:28.976025,41.024503,849
+x|3|1854|1933||Old Darülfünun building||l:28.98006,41.00728
 x|3|1872|||Kocamustafapaşa railway station||l:28.93313,40.99991
 t|3|1834|||Church of Saint Demetrius Sarmaşık|St. Dimitrios|at:28.935611,41.028106,270
 x|3|2024|||Cerrahpaşa railway station||l:28.93997,41.00277
 x|3|1464|||Mahmut Pasha Hamam||l:28.97022,41.01211
 t|3|1730|||Church of Saint George by the Metochion||at:28.949419,41.030679,450
-x|3|1854|||Old Darülfünun building||l:28.98006,41.00728
-s|3|1914|||Istanbul City Theatres||at:28.985713,41.045875,356
 x|3|1925|||Atatürk Monument||l:28.98611,41.01625
 x|3|1882|||Palazzo Corpi||at:28.973397,41.029986,461
 x|3|1920|||Karaköy Palas||at:28.975496,41.02317,490
@@ -293,3 +291,5 @@ t|3|1893|||Panayia Evangelistria Greek Orthodox Church||at:28.980246,41.042281,5
 t|3|1832|||Hristos Analipsis Rum Ortodoks Kilisesi||at:28.932081,40.9993,299
 t|3|1805|||Agios Konstantinos–Agia Eleni Church||at:28.928551,40.996758,869
 x|3|1872|||Yenikapı railway station||l:28.95249,41.00478
+t|3|1539|||Haseki Mosque (İstanbul)||at:28.941859,41.008588,635
+t|3|1830|||Yenikapı Ayios Teodoros Greek Orthodox Church||at:28.954543,41.006854,560

@@ -101,10 +101,10 @@ o|1|1872|||Stazione Zoologica Anton Dohrn|Zoologische Station Neapel|at:14.23679
 t|1|1602|||Santa Maria della Sanità||at:14.24903,40.859727,2849
 b|1|1808|||San Pietro a Majella Conservatory of Music|Conservatorio San Pietro a Majella|at:14.25263,40.849241,3212
 t|1|1640|||San Giorgio Maggiore||at:14.260791,40.849677,2135
+t|1|1411|||Sant'Anna dei Lombardi|Sant’Anna dei Lombardi|at:14.250741,40.844681,1865
 w|1|1484|||Porta Capuana||at:14.265388,40.854445,558
 b|1|1751|||Ospedale L'Albergo Reale dei Poveri|Real Albergo dei Poveri|at:14.265449,40.863454,36601
 t|1|1540|||San Giacomo degli Spagnoli||at:14.250146,40.840622,1390
-t|1|1401|||Sant'Anna dei Lombardi|Sant’Anna dei Lombardi|at:14.250741,40.844681,1865|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
 b|1|1738|||Palazzo dello Spagnolo||at:14.254152,40.856723,1334
 t|1|1592|||Girolamini||at:14.258368,40.85205,2623
 t|1|1318|||Santissima Annunziata Maggiore||at:14.265317,40.851006,2231
