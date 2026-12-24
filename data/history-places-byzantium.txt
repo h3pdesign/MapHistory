@@ -14,7 +14,7 @@ DvinB 44.579 40.005 Dvin
 JerusalemB 35.2298 31.7784 Jerusalem · Holy Sepulchre~Jerusalem · Grabeskirche
 Phoenix655 30.4 36.2 Phoenix · Finike~Phoinix · Finike
 RomeB 12.49 41.89 Rome~Rom
-SyracuseB 15.293 37.06 Syracuse~Syrakus
+SyracuseB 15.2868 37.0712 Syracuse~Syrakus
 ChersonB 33.4935 44.6117 Cherson · Crimea~Cherson · Krim
 Akroinon 30.54 38.757 Akroinon · Afyonkarahisar
 Hieria 29.037 40.967 Hieria · Fenerbahçe
