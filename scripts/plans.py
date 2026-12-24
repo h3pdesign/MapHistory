@@ -6,7 +6,7 @@ five degrees with the remains of the sites in sites.txt.
 SOURCES holds extracts of Overture Maps release 2026-12-16.0, which come from OpenStreetMap (ODbL), as parquet files:
 building, infrastructure, land_use, segment and water for the boxes in CITIES, each with the name of its extract and an underscore
 in front (rome_building.parquet), and sites_ building, infrastructure and land_use for the circles in sites.txt. The segments of
-london_, paris_, berlin_, hamburg_ and beijing_ also have the column tunnel, true where rail_flags has is_tunnel. london_today and so on hold
+london_, paris_, berlin_, hamburg_, beijing_ and the European cities beside them also have the column tunnel, true where rail_flags has is_tunnel. london_today and so on hold
 the bounds of all buildings of today, and london_1893 those of about 1893 from https://zenodo.org/records/25199855 (CC BY 4.0).
 stonehenge_land has the stones, stonehenge_aerial.geojson the earthworks of Historic England's aerial mapping (layer HE_AIM_data,
 Open Government Licence) in the box -1.90,51.155,-1.755,51.215.
@@ -36,6 +36,8 @@ shape     parts joined by +. Points are lon,lat, or along;across in metres from 
   road:Name@lon,lat,radius  only the part of a road within a circle        basin:Name  a lake, canal or dock by name, as an area or else as a line
   net:main  main roads of today        net:rail  railways of today above ground        net:POINTS!Name;Name  streets of today inside an area, without those named
   built:EXTRACT,metres[,near lon,lat]  ground covered by the buildings of an extract, with gaps up to twice the metres closed
+  waters:metres[;POINTS]  all rivers, canals, lakes and docks of at least so many square metres, in an area if there are points
+  A - B  the part A without the part B, for example a suburb without the town that it surrounds
   mapped:LAYER;WORDS  earthworks of the aerial mapping by layer, and by the number or, as a pattern, the type of the monument
   stone:lon,lat  the surveyed stone at a point
   poly:POINTS  round:POINTS (corners rounded off)  line:POINTS  way:POINTS,width  grid:along,across (streets inside the ground of the city)  l:POINT (name only)
@@ -67,6 +69,10 @@ CITIES = {
     'hamburg': ('hamburg', [9.91, 53.515, 10.07, 53.60]),
     'stonehenge': ('stonehenge', [-1.875, 51.155, -1.755, 51.215]),
     'beijing': ('beijing', [116.29, 39.84, 116.47, 40.00]),
+    'vienna': [16.292, 48.164, 16.453, 48.253],
+    'prague': [14.338, 50.045, 14.492, 50.125],
+    'copenhagen': [12.498, 55.64, 12.658, 55.72],
+    'amsterdam': [4.821, 52.335, 4.969, 52.407],
     'constantinople': ('ist', [28.90, 40.98, 29.01, 41.05]),
     'athens': ('ath', [23.615, 37.92, 23.75, 37.995]),
     'sparta': ('spa', [22.405, 37.03, 22.46, 37.095]),
@@ -253,6 +259,9 @@ class City:
         return affinity.affine_transform(shape, [1 / METRES / math.cos(math.radians(lat)), 0, 0, 1 / METRES, lon, lat])
 
     def part(self, text):
+        if ' - ' in text:
+            whole, *without = map(self.part, text.split(' - '))
+            return whole.difference(unary_union(without))
         how, rest = text.split(':', 1)
         if how == 'l':
             return Point(self.point(rest))
@@ -290,6 +299,14 @@ class City:
             walls = [shapes[i] for i in sorted(tree.query(whole.buffer(1e-5), 'contains')) if rows[i]['class'] in ('wall', 'retaining_wall')]
             lines = [LineString(part.exterior if part.geom_type == 'Polygon' else part) for w in walls for part in shapely.get_parts(w) if part.geom_type in ('Polygon', 'LineString')]
             return shapely.GeometryCollection([whole, *lines])
+        if how == 'waters':
+            least, _, corners = rest.partition(';')
+            area = box(*self.box)
+            if corners:
+                area = area.intersection(shapely.make_valid(Polygon([self.point(p) for p in corners.split()])))
+            wet = [shapely.make_valid(s) for r, s in zip(*self.layers['water'][:2]) if 'Polygon' in s.geom_type and r['subtype'] != 'human_made' and r['class'] not in ('wastewater', 'basin', 'swimming_pool', 'fountain')]
+            square = math.cos(math.radians(self.box[1])) * METRES ** 2
+            return shapely.MultiPolygon([p for p in shapely.get_parts(unary_union(wet).intersection(area)) if p.geom_type == 'Polygon' and p.area * square >= float(least)])
         if how == 'lake':
             _, shapes, tree = self.layers['water']
             found = [shapes[i] for i in sorted(tree.query(Point(self.point(rest)), 'within')) if 'Polygon' in shapes[i].geom_type]

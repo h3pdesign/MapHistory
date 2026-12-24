@@ -11,7 +11,7 @@ import {ink as aqueduct} from './aqueducts.js'
 //   region its place in the list of plans, one of `regions`
 //   note   what else the caption says
 //   also   more buttons within the plan, each a name and a view
-export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['France, Spain and Britain','Frankreich, Spanien und Britannien'],north:['Rhine, Danube and Elbe','Rhein, Donau und Elbe'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka']}
+export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka']}
 export const cities=[
   {id:'rome',region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,640],usual:320},
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
@@ -67,6 +67,10 @@ export const cities=[
   {id:'paris',region:'west',name:['Paris','Paris'],old:[[360,'Lutetia','Lutetia']],view:[2.342,48.857,2300],box:[2.245,48.81,2.42,48.905],span:[-40,2026],usual:1789},
   {id:'berlin',region:'north',name:['Berlin','Berlin'],old:[[1709,'Berlin and Cölln','Berlin und Cölln']],view:[13.398,52.516,2300],box:[13.27,52.465,13.48,52.565],span:[1237,2026],usual:1800},
   {id:'hamburg',region:'north',name:['Hamburg','Hamburg'],view:[9.991,53.55,2600],box:[9.91,53.515,10.07,53.6],span:[820,2026],usual:1750},
+  {id:'vienna',region:'north',name:['Vienna','Wien'],old:[[881,'Vindobona','Vindobona']],view:[16.3725,48.2085,2300],box:[16.292,48.164,16.453,48.253],span:[97,2026],usual:1750},
+  {id:'prague',region:'north',name:['Prague','Prag'],view:[14.415,50.085,2300],box:[14.338,50.045,14.492,50.125],span:[885,2026],usual:1650},
+  {id:'copenhagen',region:'nordic',name:['Copenhagen','Kopenhagen'],old:[[1254,'Havn','Havn']],view:[12.578,55.68,2300],box:[12.498,55.64,12.658,55.72],span:[1050,2026],usual:1750},
+  {id:'amsterdam',region:'west',name:['Amsterdam','Amsterdam'],view:[4.895,52.371,2300],box:[4.821,52.335,4.969,52.407],span:[1270,2026],usual:1680},
   {id:'beijing',region:'east',name:['Beijing','Peking'],old:[[1153,'Nanjing of the Liao','Nanjing der Liao'],[1215,'Zhongdu','Zhongdu'],[1267,'Yanjing','Yanjing'],[1369,'Dadu','Dadu'],[1403,'Beiping','Beiping']],view:[116.388,39.916,2300],box:[116.29,39.84,116.47,40],span:[938,2026],usual:1750},
   {id:'athens',region:'greece',name:['Athens','Athen'],view:[23.725,37.9735,2300],box:[23.615,37.92,23.75,37.995],span:[-800,600],usual:-410},
   {id:'sparta',region:'greece',name:['Sparta','Sparta'],view:[22.4285,37.079,2600],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:250},

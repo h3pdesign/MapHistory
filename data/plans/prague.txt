@@ -1,0 +1,230 @@
+# Prague from the castle of the Přemyslids to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|885|1085|~|-||poly:14.3975,50.0898 14.3982,50.0914 14.4040,50.0926 14.4066,50.0920 14.4025,50.0905
+g|9|950|1230|?|-||poly:14.4125,50.0850 14.4125,50.0885 14.4165,50.0905 14.4230,50.0905 14.4255,50.0880 14.4225,50.0855 14.4180,50.0845
+g|9|1070|1348|~|-||poly:14.4160,50.0630 14.4160,50.0665 14.4205,50.0665 14.4220,50.0640 14.4195,50.0625
+g|9|1230|1348||-||poly:14.4115,50.0813 14.4185,50.0825 14.4237,50.0840 14.4279,50.0872 14.4272,50.0925 14.4258,50.0935 14.4200,50.0940 14.4155,50.0925 14.4130,50.0900 14.4120,50.0865 14.4115,50.0840
+g|9|1257|1860||-||poly:14.4105,50.0925 14.4030,50.0903 14.3960,50.0888 14.3890,50.0865 14.3950,50.0838 14.4000,50.0812 14.4085,50.0810 14.4110,50.0850 14.4115,50.0875 14.4115,50.0900
+g|9|1320|1860||-||poly:14.3960,50.0888 14.3890,50.0865 14.3880,50.0875 14.3885,50.0915 14.3945,50.0922 14.4045,50.0930 14.4080,50.0925 14.4030,50.0903
+g|9|1348|1860||-||poly:14.4115,50.0813 14.4115,50.0740 14.4130,50.0670 14.4275,50.0682 14.4300,50.0740 14.4298,50.0778 14.4312,50.0797 14.4345,50.0840 14.4370,50.0880 14.4366,50.0910 14.4358,50.0950 14.4258,50.0950 14.4200,50.0940 14.4155,50.0925 14.4130,50.0900 14.4120,50.0865 14.4115,50.0840
+g|9|1860|1890|~|-||poly:14.4430,50.0960 14.4650,50.0935 14.4600,50.0860 14.4480,50.0840 14.4450,50.0740 14.4330,50.0640 14.4160,50.0620 14.4090,50.0650 14.3980,50.0700 14.4000,50.0800 14.3880,50.0870 14.3880,50.0930 14.4080,50.0935 14.4250,50.1010 14.4350,50.1010
+g|9|1890|1945|~|-||poly:14.3900,50.1080 14.4300,50.1090 14.4500,50.1060 14.4800,50.1000 14.4850,50.0880 14.4700,50.0700 14.4500,50.0550 14.4250,50.0560 14.4050,50.0550 14.3850,50.0680 14.3700,50.0750 14.3650,50.0870 14.3750,50.0990
+g|9|1945|||-||built:prague_today,30
+h|0|||~|-||waters:20000
+r|3|1100||~|-||net:14.4125,50.0850 14.4125,50.0885 14.4165,50.0905 14.4230,50.0905 14.4255,50.0880 14.4225,50.0855 14.4180,50.0845
+r|3|1230||~|-||net:14.4115,50.0813 14.4185,50.0825 14.4237,50.0840 14.4279,50.0872 14.4272,50.0925 14.4258,50.0935 14.4200,50.0940 14.4155,50.0925 14.4130,50.0900 14.4120,50.0865 14.4115,50.0840 - poly:14.4125,50.0850 14.4125,50.0885 14.4165,50.0905 14.4230,50.0905 14.4255,50.0880 14.4225,50.0855 14.4180,50.0845
+r|3|1257||~|-||net:14.4105,50.0925 14.4030,50.0903 14.3960,50.0888 14.3890,50.0865 14.3950,50.0838 14.4000,50.0812 14.4085,50.0810 14.4110,50.0850 14.4115,50.0875 14.4115,50.0900 - poly:14.4125,50.0850 14.4125,50.0885 14.4165,50.0905 14.4230,50.0905 14.4255,50.0880 14.4225,50.0855 14.4180,50.0845 - poly:14.4115,50.0813 14.4185,50.0825 14.4237,50.0840 14.4279,50.0872 14.4272,50.0925 14.4258,50.0935 14.4200,50.0940 14.4155,50.0925 14.4130,50.0900 14.4120,50.0865 14.4115,50.0840
+r|3|1320||~|-||net:14.3960,50.0888 14.3890,50.0865 14.3880,50.0875 14.3885,50.0915 14.3945,50.0922 14.4045,50.0930 14.4080,50.0925 14.4030,50.0903 - poly:14.4125,50.0850 14.4125,50.0885 14.4165,50.0905 14.4230,50.0905 14.4255,50.0880 14.4225,50.0855 14.4180,50.0845 - poly:14.4115,50.0813 14.4185,50.0825 14.4237,50.0840 14.4279,50.0872 14.4272,50.0925 14.4258,50.0935 14.4200,50.0940 14.4155,50.0925 14.4130,50.0900 14.4120,50.0865 14.4115,50.0840 - poly:14.4105,50.0925 14.4030,50.0903 14.3960,50.0888 14.3890,50.0865 14.3950,50.0838 14.4000,50.0812 14.4085,50.0810 14.4110,50.0850 14.4115,50.0875 14.4115,50.0900
+r|3|1348||~|-||net:14.4115,50.0813 14.4115,50.0740 14.4130,50.0670 14.4275,50.0682 14.4300,50.0740 14.4298,50.0778 14.4312,50.0797 14.4345,50.0840 14.4370,50.0880 14.4366,50.0910 14.4358,50.0950 14.4258,50.0950 14.4200,50.0940 14.4155,50.0925 14.4130,50.0900 14.4120,50.0865 14.4115,50.0840 - poly:14.4125,50.0850 14.4125,50.0885 14.4165,50.0905 14.4230,50.0905 14.4255,50.0880 14.4225,50.0855 14.4180,50.0845 - poly:14.4115,50.0813 14.4185,50.0825 14.4237,50.0840 14.4279,50.0872 14.4272,50.0925 14.4258,50.0935 14.4200,50.0940 14.4155,50.0925 14.4130,50.0900 14.4120,50.0865 14.4115,50.0840 - poly:14.4105,50.0925 14.4030,50.0903 14.3960,50.0888 14.3890,50.0865 14.3950,50.0838 14.4000,50.0812 14.4085,50.0810 14.4110,50.0850 14.4115,50.0875 14.4115,50.0900 - poly:14.3960,50.0888 14.3890,50.0865 14.3880,50.0875 14.3885,50.0915 14.3945,50.0922 14.4045,50.0930 14.4080,50.0925 14.4030,50.0903
+r|3|1860||~|-||net:14.4430,50.0960 14.4650,50.0935 14.4600,50.0860 14.4480,50.0840 14.4450,50.0740 14.4330,50.0640 14.4160,50.0620 14.4090,50.0650 14.3980,50.0700 14.4000,50.0800 14.3880,50.0870 14.3880,50.0930 14.4080,50.0935 14.4250,50.1010 14.4350,50.1010 - poly:14.4125,50.0850 14.4125,50.0885 14.4165,50.0905 14.4230,50.0905 14.4255,50.0880 14.4225,50.0855 14.4180,50.0845 - poly:14.4115,50.0813 14.4185,50.0825 14.4237,50.0840 14.4279,50.0872 14.4272,50.0925 14.4258,50.0935 14.4200,50.0940 14.4155,50.0925 14.4130,50.0900 14.4120,50.0865 14.4115,50.0840 - poly:14.4105,50.0925 14.4030,50.0903 14.3960,50.0888 14.3890,50.0865 14.3950,50.0838 14.4000,50.0812 14.4085,50.0810 14.4110,50.0850 14.4115,50.0875 14.4115,50.0900 - poly:14.3960,50.0888 14.3890,50.0865 14.3880,50.0875 14.3885,50.0915 14.3945,50.0922 14.4045,50.0930 14.4080,50.0925 14.4030,50.0903 - poly:14.4115,50.0813 14.4115,50.0740 14.4130,50.0670 14.4275,50.0682 14.4300,50.0740 14.4298,50.0778 14.4312,50.0797 14.4345,50.0840 14.4370,50.0880 14.4366,50.0910 14.4358,50.0950 14.4258,50.0950 14.4200,50.0940 14.4155,50.0925 14.4130,50.0900 14.4120,50.0865 14.4115,50.0840
+r|3|1895||~|-||net:14.3900,50.1080 14.4300,50.1090 14.4500,50.1060 14.4800,50.1000 14.4850,50.0880 14.4700,50.0700 14.4500,50.0550 14.4250,50.0560 14.4050,50.0550 14.3850,50.0680 14.3700,50.0750 14.3650,50.0870 14.3750,50.0990 - poly:14.4125,50.0850 14.4125,50.0885 14.4165,50.0905 14.4230,50.0905 14.4255,50.0880 14.4225,50.0855 14.4180,50.0845 - poly:14.4115,50.0813 14.4185,50.0825 14.4237,50.0840 14.4279,50.0872 14.4272,50.0925 14.4258,50.0935 14.4200,50.0940 14.4155,50.0925 14.4130,50.0900 14.4120,50.0865 14.4115,50.0840 - poly:14.4105,50.0925 14.4030,50.0903 14.3960,50.0888 14.3890,50.0865 14.3950,50.0838 14.4000,50.0812 14.4085,50.0810 14.4110,50.0850 14.4115,50.0875 14.4115,50.0900 - poly:14.3960,50.0888 14.3890,50.0865 14.3880,50.0875 14.3885,50.0915 14.3945,50.0922 14.4045,50.0930 14.4080,50.0925 14.4030,50.0903 - poly:14.4115,50.0813 14.4115,50.0740 14.4130,50.0670 14.4275,50.0682 14.4300,50.0740 14.4298,50.0778 14.4312,50.0797 14.4345,50.0840 14.4370,50.0880 14.4366,50.0910 14.4358,50.0950 14.4258,50.0950 14.4200,50.0940 14.4155,50.0925 14.4130,50.0900 14.4120,50.0865 14.4115,50.0840 - poly:14.4430,50.0960 14.4650,50.0935 14.4600,50.0860 14.4480,50.0840 14.4450,50.0740 14.4330,50.0640 14.4160,50.0620 14.4090,50.0650 14.3980,50.0700 14.4000,50.0800 14.3880,50.0870 14.3880,50.0930 14.4080,50.0935 14.4250,50.1010 14.4350,50.1010
+r|2|1870|||-||net:main
+e|3|1845|||-||net:rail
+h|0||||Vltava|Moldau|l:14.4120,50.0820
+h|0||||Vltava|Moldau|l:14.4350,50.0958
+f|1|1070|||Vyšehrad fortress|Festung Vyšehrad|l:14.4185,50.0645
+w|1|1140|1420|~|Wall of the castle of Vyšehrad|Mauer der Burg Vyšehrad|line:14.4160,50.0630 14.4160,50.0665 14.4205,50.0665 14.4220,50.0640 14.4195,50.0625 14.4160,50.0630
+w|0|1240|1760|~|Wall of the Old Town|Mauer der Altstadt|line:14.4139,50.0813 14.4185,50.0825 14.4237,50.0840 14.4279,50.0872 14.4272,50.0925 14.4258,50.0935
+w|0|1350|1874|~|Wall of the New Town|Mauer der Neustadt|line:14.4160,50.0670 14.4275,50.0682 14.4300,50.0740 14.4298,50.0778 14.4312,50.0797 14.4345,50.0840 14.4370,50.0880 14.4366,50.0910 14.4358,50.0935
+w|1|1360|||Hunger Wall|Hungermauer|walls:Hladová zeď
+w|0|1654|1866|~|Baroque bastions (Marian Walls)|Barocke Bastionen (Marienmauern)|line:14.40950,50.09350 14.40654,50.09578 14.40734,50.09602 14.40678,50.09744 14.40484,50.09667 14.40516,50.09614 14.40084,50.09586 14.40099,50.09641 14.39950,50.09710 14.39868,50.09604 14.39921,50.09560 14.39579,50.09470 14.39568,50.09526 14.39430,50.09576 14.39372,50.09481 14.39419,50.09434 14.39081,50.09366 14.39078,50.09423 14.38874,50.09456 14.38870,50.09321 14.38954,50.09304 14.38746,50.09096 14.38687,50.09138 14.38503,50.09093 14.38606,50.08986 14.38693,50.08996 14.38657,50.08734 14.38575,50.08754 14.38452,50.08639 14.38656,50.08592 14.38705,50.08639 14.38995,50.08421 14.38915,50.08397 14.38908,50.08282 14.39087,50.08295 14.39118,50.08348 14.39532,50.08152 14.39463,50.08117 14.39509,50.08000 14.39682,50.08049 14.39682,50.08106 14.40400,50.07980
+j|0|1230|||Old Town|Altstadt|l:14.4210,50.0868
+j|0|1257|||Lesser Town|Kleinseite|l:14.4040,50.0875
+j|0|1320|||Hradčany|Hradschin|l:14.3925,50.0897
+j|0|1348|||New Town|Neustadt|l:14.4240,50.0790
+j|1|1100|1893||Jewish Town (Josefov)|Judenstadt (Josefstadt)|l:14.4185,50.0900
+v|1|1893|1913|~|Clearance of the Jewish Town|Assanierung der Judenstadt|poly:14.4160,50.0890 14.4165,50.0915 14.4200,50.0922 14.4225,50.0912 14.4215,50.0892 14.4190,50.0885
+j|1|1817|||Karlín||l:14.4490,50.0925
+j|1|1850|||Smíchov||l:14.4040,50.0720
+j|1|1850|||Holešovice||l:14.4420,50.1020
+j|1|1849|||Vinohrady||l:14.4430,50.0755
+j|1|1865|||Žižkov||l:14.4530,50.0860
+j|2|1890|||Dejvice||l:14.3930,50.1010
+j|2|1890|||Nusle||l:14.4370,50.0620
+x|0|1357|||Charles Bridge|Karlsbrücke|osm:Karlův most@14.4114,50.0865
+x|1|1172|1342|~|Judith Bridge|Judithbrücke|way:14.4099,50.0868 14.4136,50.0863,7
+r|1|1348|||Na Příkopě (Graben)|Am Graben (Na Příkopě)|road:Na Příkopě
+r|1|1871|||Národní||road:Národní
+r|1|1100|||Celetná||road:Celetná
+r|1|1100|||Karlova||road:Karlova
+r|1|1257|||Nerudova||road:Nerudova
+r|1|1902|||Pařížská||road:Pařížská
+r|2|1348|||Vodičkova||road:Vodičkova
+r|2|1348|||Spálená||road:Spálená
+r|2|1348|||Ječná||road:Ječná
+r|2|1348|||Žitná||road:Žitná
+r|2|1348|||Hybernská||road:Hybernská
+r|2|1100|||Dlouhá||road:Dlouhá
+r|2|1257|||Mostecká||road:Mostecká
+r|2|1257|||Újezd||road:Újezd
+r|2|1960|||Magistrála (city motorway)|Magistrála (Stadtautobahn)|road:Wilsonova+road:Mezibranská+road:Legerova
+x|1|1955|1962||Stalin monument|Stalindenkmal|l:14.4160,50.0945
+s|0|1881|||National Theatre|Nationaltheater|at:14.4134,50.0811,1500
+a|0|1100|||Old Town Square|Altstädter Ring|at:14.4212,50.0875
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+f|0|880||~|Prague Castle|Prager Burg|at:14.3996,50.09021,14462
+t|0|1344|||St. Vitus Cathedral|Veitsdom|at:14.400571,50.090864,5322
+x|0|1653|||Clementinum||at:14.416119,50.086655,9980
+x|0|1996|||Dancing House|Tanzendes Haus|at:14.414172,50.075426,641
+x|0|1410|||Prague Astronomical Clock|Prager Rathausuhr|at:14.420722,50.086996,27
+x|0|1891|||National Museum|Tschechisches Nationalmuseum|at:14.430968,50.078919,7266
+a|0|1348|||Wenceslas Square|Wenzelsplatz|at:14.426092,50.08238,1308
+t|0|1365|||Church of Our Lady before Týn|Kirche der Jungfrau Maria vor dem Teyn|at:14.422695,50.087721,1663
+t|0|1143|||Strahov Monastery|Kloster Strahov|at:14.389069,50.086258,5726
+t|0|1270|||Old New Synagogue|Altneu-Synagoge|at:14.41859,50.090039,408
+s|0|2008|||Fortuna Arena|Eden Aréna|at:14.470696,50.067494,13235
+x|0|1871|||Praha hlavní nádraží|Bahnhof Praha hlavní nádraží|at:14.435845,50.08307,8018
+n|1|1439|||Old Jewish Cemetery|Alter Jüdischer Friedhof|at:14.416915,50.089975,9477
+x|1|1992|||Žižkov Television Tower|Prager Fernsehturm|at:14.451058,50.081022,9
+o|1|1931|||Prague Zoo|Zoo Prag|at:14.405812,50.117421,388513
+w|1|1475|||Powder Tower|Prager Pulverturm|at:14.427756,50.087243,205
+s|1|1917|||Letná Stadium|Stadion Letná|at:14.415109,50.099713,13774
+x|1|1721|||Hartig Palace|Palais Hartig|at:14.401783,50.087517,1343
+t|1|1868|||Spanish Synagogue|Spanische Synagoge|at:14.420847,50.090359,482
+t|1|1735|||St. Nicholas (Old Town)|St. Niklas (Altstadt)|at:14.403222,50.087976,2043
+s|1|1926|||Great Strahov Stadium|Strahov-Stadion|at:14.386052,50.080372,37505
+t|1|1736|||Ss. Cyril and Methodius Cathedral|Kirche St. Cyrill und Method|at:14.417038,50.075954,538
+b|1|1630|||Wallenstein Palace|Palais Waldstein|at:14.407089,50.090452,2446
+t|1|1394|1786||Bethlehem Chapel|Bethlehemskapelle|l:14.41750,50.08431
+s|1|1783|||Estates Theatre|Ständetheater|at:14.423638,50.085961,1696
+t|1|1755|||Church of Saint Nicholas|St. Nikolaus in der Altstadt|at:14.419901,50.0879,927
+t|1|993||~|Břevnov Monastery|Stift Břevnov|at:14.356814,50.084372,565
+n|1|1869|||Vyšehrad cemetery|Vyšehrader Friedhof|l:14.417836,50.065036
+b|1|1755|||Kinsky Palace|Palais Goltz-Kinsky|at:14.421677,50.088093,2210
+t|1|1590|||Maisel Synagogue|Maisel-Synagoge|at:14.418867,50.088822,589
+x|1|1891|||Petřín Lookout Tower|Aussichtsturm Petřín|at:14.395086,50.083517,525
+s|1|1912|||Municipal House|Gemeindehaus|at:14.427764,50.087756,4080
+x|1|1560|||Royal Summer Palace|Lustschloss der Königin Anna|at:14.405312,50.093808,1185
+t|1|1888|||Basilica of St. Ludmila|St. Ludmilla|at:14.437161,50.075488,1565
+s|1|1888|||State Opera Prague|Staatsoper Prag|at:14.432955,50.080486,2436
+t|1|1631|||Loreta|Prager Loreto|at:14.391545,50.089282,1217
+t|1|1611|||Church of Our Lady of Victories|Kirche Maria vom Siege|at:14.403479,50.085689,1216
+t|1|1347|||Emmaus Monastery|Emmauskloster|at:14.417726,50.071987,3076
+b|1|1679|||Troja Palace|Schloss Troja|at:14.413023,50.116402,1226
+t|1|1900|||Jubilee Synagogue|Jerusalemsynagoge|at:14.431667,50.084561,528
+b|1|1692|||Černín Palace|Palais Czernin|at:14.390114,50.088757,7422
+t|1|1347|||Church of Our Lady of the Snow|Kirche St. Maria Schnee|at:14.423626,50.082994,600
+s|2|1960|||Stadion Juliska||l:14.38750,50.11139
+s|2|1935|||Stadion Evžena Rošického||at:14.384655,50.080183,10498
+x|2|1912|||House of the Black Madonna|Haus zur Schwarzen Muttergottes|at:14.425469,50.086999,263
+t|2|1928|||Church of the Most Sacred Heart of Our Lord|Kirche des heiligsten Herzens des Herrn|at:14.450713,50.078011,1493
+a|2|1348|||Charles Square|Karlsplatz|at:14.41991,50.075744,69963
+x|2|1499|||U Fleků||at:14.417018,50.078744,332
+x|2|2005|||Franz Kafka Museum|Franz-Kafka-Museum|at:14.410631,50.088079,901
+x|2|1577|||Jewish Town Hall|Jüdisches Rathaus|at:14.418533,50.089769,566
+x|2|1941|||National Technical Museum|Technisches Nationalmuseum|at:14.424794,50.097608,5613
+s|2|1962|||Sportovní hala Fortuna||at:14.432977,50.106946,13475
+n|2|1680|||Olšany Cemetery|Friedhof Olšany|at:14.467145,50.080199,427260
+t|2|1694|||Klausen Synagogue|Klausen-Synagoge|l:14.41725,50.08990
+x|2|1928|||Štefánik's Observatory|Štefánik-Observatorium|at:14.392792,50.083311,2072
+t|2|1535|||Pinkas Synagogue|Pinkas-Synagoge|at:14.416999,50.089277,348
+t|2|1232|||Church of St. James the Greater|Basilika St. Jakob|at:14.425072,50.088322,1637
+n|2|1929|||National Monument in Vitkov|Nationaldenkmal am Veitsberg|l:14.448612,50.088363
+x|2|1907|||Palác Lucerna|Lucerna-Palast|l:14.42582,50.08113
+x|2|1367|||New Town Hall|Neustädter Rathaus|at:14.421343,50.078356,1402
+b|2|1930|||Villa Müller||at:14.378449,50.092567,238
+t|2|1568|||High Synagogue|Hohe Synagoge|at:14.418624,50.089889,190
+t|2|1180|||Church of St. Martin in the Wall|St. Martin in der Mauer|at:14.419879,50.083036,410
+t|2|1231|||Convent of St Agnes of Bohemia|Agneskloster|at:14.424697,50.092446,325
+s|2|1905|||Vinohrady Theatre|Vinohrady Theater|at:14.437117,50.076338,2158
+n|2|1891|||New Jewish Cemetery|Neuer jüdischer Friedhof|l:14.47330,50.07931
+b|2|1567|||Schwarzenberg Palace|Palais Schwarzenberg|at:14.397021,50.089029,1616
+x|1|1383|||Charles University (Karolinum)|Karls-Universität (Karolinum)|at:14.422942,50.086149,1681
+x|2|1956|||Hotel International Prague||at:14.393265,50.109346,3305
+b|2|1726|||Thun Palace|Palais Thun (Landtagsgasse)|at:14.404037,50.089535,3440
+x|2|1973|||Nusle Bridge|Nuselský most|at:14.430442,50.065851,176
+b|2|1719|||Clam-Gallas Palace|Palais Clam-Gallas|at:14.417805,50.086507,2012
+x|2|1904|||Hotel Paříž||at:14.427489,50.088201,1014
+x|2|1900|||Museum of Decorative Arts|Kunstgewerbemuseum|at:14.416447,50.089908,1608
+t|2|1689|||Church of Saint Francis of Assisi|Kreuzherrenkirche|at:14.414314,50.086466,704
+x|2|2009|||National Library of Technology|Technische Nationalbibliothek|at:14.390643,50.10392,4802
+o|2|1268|||Royal game park (Stromovka)|Königlicher Tiergarten (Stromovka)|at:14.412697,50.106478,830849
+t|2|1626|||Church of the Nativity of the Virgin Mary||at:14.487479,50.052815,161
+x|2|1862|||Praha-Smíchov railway station|Bahnhof Praha-Smíchov|at:14.408876,50.061496,987
+b|2|1698|||Sternberg Palace|Palais Sternberg|at:14.396657,50.090498,2180
+x|2|1985|||Praha-Holešovice railway station|Bahnhof Praha-Holešovice|at:14.44,50.110015,5559
+s|2|1932|||Ďolíček|Stadion Ďolíček|l:14.45417,50.06667
+x|2|1889|||Pankrác Prison|Pankrác|at:14.439061,50.058732,695
+x|2|1911|||New City Hall|Neues Rathaus|at:14.418445,50.087214,3312
+x|2|1896|||Straka Academy|Straka-Akademie|at:14.411954,50.092022,5036
+t|2|1150|||St. Longin's Rotunda|Longinus-Rotunde|l:14.42563,50.07657
+x|2|1737|||Invalidovna||at:14.461104,50.094933,7479
+t|2|1169|||Church of Our Lady beneath the Chain|Kirche St. Maria unter der Kette|at:14.406844,50.086614,256
+b|2|1914|||Villa Kramář|Villa Kramar|at:14.410474,50.093366,754
+t|2|1655|||Church of Saint Ignatius of Loyola|St.-Ignaz-Kirche|at:14.421141,50.075395,1774
+t|2|1280|||Church of St. Gall|Galluskirche Prag|at:14.422365,50.085643,924
+t|2|1578|||St. Salvator Church|Salvatorkirche|at:14.415034,50.086138,1403
+t|2|1735|||Cathedral of Saint Lawrence|St. Laurentius|at:14.396104,50.083079,323
+t|2|1929|||Church of Saint Wenceslaus (Vršovice)||at:14.459293,50.0692,1559
+b|2|1764|||Archbishop Palace|Erzbischöfliches Palais|at:14.397435,50.090285,3166
+x|2|1975|||Kotva Department Store|Kotva|at:14.427094,50.088955,5486
+x|2|1973|||Federal Assembly|Parlament|l:14.43211,50.07989
+t|2|1863|||Smíchov Synagogue||at:14.403114,50.071751,544
+t|2|1301|||Church of St. Apollinaire|Kollegiatstift St. Apollinaris|at:14.423756,50.070843,543
+t|2|1101|||Rotunda of the Finding of the Holy Cross|Rotunde Heilig Kreuz|at:14.414738,50.082823,67
+t|3|1727|||Church of St John Nepomucene of the Rock|Kirche St. Johannes von Nepomuk am Felsen|at:14.418583,50.072279,582
+x|3|1201|||Stone Bell House|Haus zur steinernen Glocke|at:14.42224,50.087867,616
+b|3|1715|||Schönborn Palace|Palais Schönborn|at:14.400951,50.087108,2339
+x|3|1970|2019||Transgas||l:14.43353,50.07867
+x|3|1925|||Trade Fair Palace|Messepalast|at:14.432336,50.101199,8519
+t|3|1863|||Church of Saints Cyril and Methodius|St. Cyrill und Method (Karlín)|at:14.44802,50.091407,2036
+n|3|1885|||Vinohrady Cemetery|Friedhof Vinohrady|at:14.481556,50.076309,119785
+x|3|1898|||The City of Prague Museum|Museum der Hauptstadt Prag|at:14.438497,50.089971,1104
+x|3|1401|||At the Minute|Haus zur Minute|at:14.419986,50.086726,129
+b|3|1541|||Martinický palác||at:14.395254,50.090173,1495
+x|3|1890|||Storch House|Haus zum Storch|at:14.422116,50.087087,238
+s|3|1958|||Theatre on the Balustrade|Divadlo Na zábradlí|at:14.414402,50.084983,545
+t|3|1301|||St. Stephen's Church|Kirche St. Stephan|at:14.424842,50.07636,940
+t|3|1301|||Church of Saint Castulus||at:14.424396,50.091306,763
+x|3|1840|||Praha Masarykovo nádraží|Bahnhof Praha Masarykovo nádraží|at:14.435115,50.087508,1049
+o|3|1969|||Prague Botanical Garden||at:14.416225,50.120618,237115
+x|3|1880|||Praha-Vršovice railway station|Bahnhof Prag-Werschowitz|at:14.448005,50.06477,728
+t|3|1100|||Rotunda of Saint Martin|Martinsrotunde|at:14.421571,50.063658,72
+x|3|1901|||Vyšehrad Railway Bridge|Eisenbahnbrücke am Vyšehrad|l:14.41339,50.06689
+t|3|1720|||Church of Saint John of Nepomuk||at:14.393247,50.090238,833
+b|3|1726|||Faust House|Faust-Haus|at:14.418847,50.07309,1118
+b|3|1800|||Salmovský palác|Palais Salm|at:14.397699,50.089204,1235
+t|3|1731|||Church of Saint Bartholomew||at:14.417203,50.082921,314
+s|3|1957|||Reduta Jazz Club|Reduta|at:14.418601,50.081829,759
+b|3|1713|||Morzin Palace|Palais Morzin|at:14.400981,50.088147,1731
+t|3|1150|||Church of St. Peter at Poříčí|St. Peter am Poříčí|at:14.434257,50.091216,702
+b|3|1929|||Petschek Villa|Villa Otto Petschek|at:14.404869,50.100239,1425
+x|3|1920|||Petschek Palace|Palais Petschek|at:14.431113,50.08136,1774
+x|3|1850|||Negrelli Viaduct|Negrelliviadukt|l:14.44111,50.09583
+s|3|1952|||FK Viktoria Stadion|Stadion Viktoria|l:14.44444,50.08361
+s|3|1881|||Musical Theatre Karlín|Hudební divadlo Karlín|at:14.441329,50.090003,3365
+s|3|1953|2003||Stadion Eden||l:14.47167,50.06750
+n|3|1876|||Malvazinky Cemetery|Malvazinky-Friedhof|at:14.387087,50.061619,71526
+n|3|1739|||Břevnov cemetery||at:14.35166,50.08566,16569
+t|3|1849|||Košíře Synagogue|Košíře-Synagoge|l:14.38410,50.06808
+t|3|1601|||Saint Michael church|Erzengel-Michael-Kirche|at:14.397923,50.07865,537
+t|3|1201|||Church of Saint John the Baptist Na Prádle|St. Johannes der Täufer an der Bleiche|at:14.4065,50.082007,209
+t|3|1301|||St. Wenceslas Church in Zderaz|St. Wenzel am Zderaz|at:14.416428,50.075331,814
+b|3|1717|||Michnův letohrádek|Sommerpalais Michna|at:14.426955,50.073714,116
+b|3|1697|||Liechtenstein Palace|Palais Liechtenstein (Kampa)|at:14.40908,50.085475,1256
+s|3|1739|||Kotzen Theatre|Theater an der Kotzen|at:14.422082,50.085198,1555
+x|3|1891|||Hanau pavilion|Hanavský-Pavillon|at:14.41261,50.093658,120
+b|3|1702|||Lobkowitz Palace|Palais Lobkowicz|at:14.397972,50.087139,1141
+x|3|1868|1947||Franz Joseph Bridge|Franz-Joseph-Brücke|l:14.42700,50.09420
+x|3|2007|||Palladium||at:14.429765,50.089478,9783
+t|3|1908|||Church of Saint Anthony of Padua||at:14.435083,50.098726,1111
+t|3|1893|1945||Synagogue in Vinohrady|Synagoge|l:14.44050,50.07440
+t|3|1301|||Church of Saint Henry and Saint Cunigunde|Kirche St. Heinrich und Kunigunde|at:14.430486,50.084884,1074
+t|3|1860|||Synagogue in Karlín||at:14.44465,50.091644,356
+x|3|2022|||Štvanice Footbridge|Štvanice-Brücke|l:14.44588,50.09670
+x|3|1882|||Vinohrady Water Tower|Wasserturm Vinohrady|at:14.449193,50.075146,896
+a|3|1896|||Jiřího z Poděbrad Square|Náměstí Jiřího z Poděbrad|at:14.451031,50.07778,2116
+t|3|1981|||Prague Congress Centre|Kongresszentrum Prag|at:14.428585,50.062183,16311
+x|3|1938|||Praha-Stodůlky||l:14.34600,50.06220
+x|3|1863|||Praha-Veleslavín railway station||at:14.346332,50.094834,275
+x|3|1989|||Praha-Žvahov||l:14.40240,50.04565
+x|3|1501|||Malostranská vodárenská věž|Kleinseitner Wasserturm|at:14.40929,50.076117,79
+t|3|1880|||Church of Saint Wenceslaus||at:14.404729,50.073387,1324
+x|3|2000|||Golden Angel||at:14.403705,50.071406,2651
+x|3|1872|||Praha-Vyšehrad railway station|Bahnhof Praha-Vyšehrad|l:14.42000,50.06780
+b|3|1501|||Tyršův dům||at:14.405286,50.083506,3697
+b|3|1726|||Vrtbovský palác|Palais Vrtba|at:14.403364,50.086635,1734
+b|3|1660|||Nostitz Palace|Palais Nostitz|at:14.405616,50.085229,2747
+s|3|1401|||Malostranská beseda||at:14.404863,50.088309,567
+t|3|1611|||Church of the Holy Saviour|Evangelische Salvatorkirche|at:14.420767,50.089135,1136
