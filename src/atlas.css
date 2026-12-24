@@ -213,7 +213,7 @@
 #atlas.historical :is(.atlasLayers,.atlasBar small,#saveRoute,#archiveOpen,#tripStart,.atlasPanel>details){display:none}
 #atlas[open].immersive{grid-template-columns:100%;grid-template-rows:100%}
 #atlas.immersive .atlasMap{grid-column:1;grid-row:1}
-#atlas.immersive :is(.atlasBar,.atlasPanel,.voyagePlayer,#tripStart,#archiveOpen,.historyDock){display:none}
+#atlas.immersive :is(.atlasBar,.atlasPanel,.voyagePlayer,#tripStart,#archiveOpen){display:none}
 
 /* Shared reading layout for event clusters and repeated visits. */
 #atlas :is(.eventCard,#entry){

@@ -509,7 +509,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   function paintLanes(){
     const view=surface(lanes)
     if(!view)return
-    const {ctx,w,h}=view,wide=w>560,left=wide?112:0,top=wide?18:0,foot=14
+    const {ctx,w,h}=view,wide=w>560&&h>100,left=wide?112:0,top=wide?18:0,foot=14
     const kinds=Object.entries(categories),lane=(h-top-foot)/kinds.length
     const [lo,hi]=span(),x=timeScale(lo,hi,w-left-8),at=y=>left+4+x(y)
     laneView={x,left:left+4,top,lane,kinds}
