@@ -286,6 +286,7 @@ const old=(years)=>!years||years[0]<=640&&years[1]>=-2500
 
 export function plans(draw){
   const files={},at=[0,0,0],fight=siege(draw)
+  let siegePanel=null
   // The city or site whose development is open: {plan, year, since}, see src/cityStages.js.
   let sites,stage=null
   // Each file is asked for once and drawn when it is there.
@@ -301,6 +302,11 @@ export function plans(draw){
   const sizeOf=view=>view.projection.scale()*Math.PI/180
   // The city whose plan fills the view.
   function here(view){
+    // The buttons of the siege are there only while its year is among the visible ones.
+    if(siegePanel){
+      const {part,year}=siegePanel,away=Boolean(view.years)&&stage?.year!==year&&(view.years[0]>year||view.years[1]<year)
+      if(part.hidden!==away)part.hidden=away
+    }
     if(sizeOf(view)<near)return null
     if(stage&&!stage.plan.site&&within(stage.plan.box,view.lon,view.lat,.02))return {...cities.find(c=>c.id===stage.plan.id),year:stage.year,since:stage.since}
     // Two plans of one place, such as Aquincum and Budapest, follow each other.
@@ -507,6 +513,7 @@ export function plans(draw){
   // A button for each plan within the map in use.
   function controls(host,api,{box=[-180,-90,180,90],span=[-Infinity,Infinity],plans=span}){
     span=plans
+    siegePanel=null
     const german=Number(language==='de'),found=cities.filter(c=>within(box,c.view[0],c.view[1])&&c.span[0]<=span[1]&&c.span[1]>=span[0])
     if(!found.length)return
     const make=(tag,text,className='')=>Object.assign(document.createElement(tag),{textContent:text,className})
@@ -528,6 +535,7 @@ export function plans(draw){
         if(stage||!now||yearShown(battle,now)!==year)api.setYears(year,year)
         api.camera(...view||battle.view)
       })
+      siegePanel={part,year}
       host.append(part)
     }
     host.append(make('div',['City plans','Stadtpläne'][german]+(found.some(c=>c.region==='egypt')?[' and temples',' und Tempel'][german]:''),'atlasHeading'))

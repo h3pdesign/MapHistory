@@ -59,5 +59,14 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
     assert.equal(/OpenHistoricalMap/.test(JSON.stringify(posts.at(-1).panel)),rails)
     assert.equal([...asked].some(file=>file.startsWith('railways/mid/')),rails)
   }
+  // The siege of Dybbøl has its buttons only while 1864 is among the visible years.
+  for(const [years,shown] of [[[100,200],false],[[1800,1900],true],[[1900,2000],false]]){
+    for(let i=0;i<20;i++){
+      atlas.picture({...later,chart:'denmark',years})
+      await new Promise(done=>setImmediate(done))
+      while(jobs.length)atlas.ring(jobs.shift())
+    }
+    assert.equal(/Siege of Dybbøl/.test(JSON.stringify(posts.at(-1).panel)),shown,years.join())
+  }
   assert.deepEqual(errors,[])
 })
