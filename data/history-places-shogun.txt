@@ -1,0 +1,75 @@
+JpAizu 139.930 37.488 Aizu-Wakamatsu, Tsuruga Castle~Aizu-Wakamatsu, Burg Tsuruga
+JpAkasaka 135.616 34.459 Akasaka
+JpAnegawa 136.327 35.419 Anegawa
+JpArita 129.905 33.187 Arita
+JpAsama 138.523 36.406 Mount Asama~Asama
+JpAzuchi 136.139 35.156 Azuchi
+JpDejima 129.873 32.744 Dejima
+JpDeren 140.300 51.550 Deren on the Amur~Deren am Amur
+JpDotonbori 135.502 34.669 Osaka, Dōtonbori
+JpEdoCastle 139.753 35.686 Edo Castle~Burg Edo
+JpEiheiji 136.356 36.053 Eiheiji
+JpEngakuji 139.548 35.338 Kamakura, Engakuji
+JpFuji 138.728 35.361 Mount Fuji~Fuji
+JpFushimi 135.780 34.937 Fushimi Castle~Burg Fushimi
+JpGinkakuji 135.798 35.027 Kyoto, Ginkakuji~Kyōto, Ginkakuji
+JpGoryokaku 140.757 41.797 Hakodate, Goryōkaku
+JpGreatBuddha 139.536 35.317 Kamakura, Great Buddha~Kamakura, Großer Buddha
+JpHakata 130.410 33.595 Hakata
+JpHakataWall 130.250 33.606 Hakata Bay, stone wall~Bucht von Hakata, Steinmauer
+JpHakozaki 130.423 33.614 Hakozaki
+JpHamaguriGate 135.759 35.023 Kyoto, Hamaguri Gate~Kyōto, Hamaguri-Tor
+JpHaraCastle 130.256 32.630 Hara Castle~Burg Hara
+JpHimeji 134.694 34.839 Himeji
+JpHokojiKyoto 135.772 34.991 Kyoto, Hōkōji~Kyōto, Hōkōji
+JpHonganji 135.526 34.684 Osaka, Ishiyama Honganji
+JpHonnoji 135.753 35.006 Kyoto, Honnōji~Kyōto, Honnōji
+JpInada 140.228 36.379 Inada
+JpInamuragasaki 139.525 35.302 Inamuragasaki
+JpIwamiMine 132.436 35.108 Iwami Ginzan
+JpKagoshima 130.560 31.596 Kagoshima
+JpKanazawaCastle 136.660 36.565 Kanazawa
+JpKawanakajima 138.186 36.591 Kawanakajima
+JpKinkakuji 135.729 35.039 Kyoto, Kinkakuji~Kyōto, Kinkakuji
+JpKitano 135.735 35.031 Kyoto, Kitano~Kyōto, Kitano
+JpMatsusaka 136.526 34.575 Matsusaka
+JpMatsushima 141.061 38.369 Matsushima
+JpMikatagahara 137.710 34.775 Mikatagahara
+JpMinatogawa 135.171 34.679 Minatogawa
+JpMiyajima 132.317 34.299 Itsukushima, Miyao~Itsukushima, Miyao
+JpMuromachiPalace 135.757 35.032 Kyoto, Muromachi~Kyōto, Muromachi
+JpNagakute 137.052 35.172 Nagakute
+JpNagasaki 129.873 32.750 Nagasaki
+JpNagashino 137.560 34.923 Nagashino
+JpNemuro 145.583 43.330 Nemuro
+JpNikko 139.599 36.758 Nikkō
+JpNishibetsu 145.300 43.390 Eastern Ezo~Ost-Ezo
+JpNishizakaHill 129.872 32.756 Nagasaki, Nishizaka
+JpOdawara 139.154 35.251 Odawara
+JpOkehazama 136.972 35.055 Okehazama
+JpOsakaCastle 135.526 34.687 Osaka Castle~Burg Osaka
+JpOshimaPeninsula 140.350 41.710 Hanazawa, southern Ezo~Hanazawa, Süd-Ezo
+JpReigando 130.632 32.810 Reigandō
+JpSakuradamon 139.753 35.678 Edo, Sakurada Gate~Edo, Sakurada-Tor
+JpSekigahara 136.462 35.371 Sekigahara
+JpSengakuji 139.736 35.638 Edo, Sengakuji
+JpShibechari 142.370 42.340 Shibechari
+JpShijonawate 135.640 34.740 Shijōnawate
+JpShimoda 138.946 34.678 Shimoda
+JpShimonoseki 130.945 33.965 Shimonoseki
+JpShizugatake 136.189 35.501 Shizugatake
+JpShofukuji 130.414 33.597 Hakata, Shōfukuji
+JpSuriagehara 140.090 37.560 Suriagehara
+JpTaiheiji 130.300 31.820 Sendai in Satsuma, Taiheiji
+JpTanegashima 130.880 30.370 Tanegashima
+JpTobaFushimi 135.752 34.940 Toba and Fushimi~Toba und Fushimi
+JpTokaido 139.774 35.684 Edo, Nihonbashi
+JpTsukinoura 141.427 38.375 Tsukinoura
+JpTsushimaAso 129.290 34.330 Tsushima
+JpUraga 139.725 35.240 Uraga
+JpUsukiBay 131.830 33.120 Usuki Bay~Bucht von Usuki
+JpYamaguchi 131.474 34.179 Yamaguchi
+JpYamashiro 135.813 34.769 Southern Yamashiro~Süd-Yamashiro
+JpYamazaki 135.690 34.900 Yamazaki
+JpYoshino 135.858 34.366 Yoshino
+JpYoshizaki 136.182 36.283 Yoshizaki

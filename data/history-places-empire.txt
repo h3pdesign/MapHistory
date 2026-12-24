@@ -100,3 +100,6 @@ EmLusaka 28.283 -15.417 Lusaka
 EmValletta 14.513 35.899 Valletta
 EmSuva 178.424 -18.141 Suva
 EmHongKong 114.174 22.283 Hong Kong~Hongkong
+EmSouthampton -1.395 50.899 Southampton
+EmTitanic -49.947 41.725 North Atlantic · Wreck of the Titanic~Nordatlantik · Wrack der Titanic
+EmPier54 -74.011 40.7425 New York · Pier 54
