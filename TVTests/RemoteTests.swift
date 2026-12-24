@@ -205,9 +205,10 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(view.waitForExistence(timeout:10))
         focus(view,.down,in:app)
         remote.press(.select)
-        let flat=app.buttons.matching(NSPredicate(format:"label CONTAINS '2D map'")).firstMatch
-        XCTAssertTrue(flat.waitForExistence(timeout:10))
-        focus(flat,.down,in:app)
+        // The open menu starts at the current choice, the flat map is next to it.
+        XCTAssertTrue(app.descendants(matching:.any).matching(NSPredicate(format:"label == '2D map'")).firstMatch.waitForExistence(timeout:10))
+        remote.press(.down)
+        usleep(600_000)
         remote.press(.select)
         XCTAssertTrue(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Map colours'")).firstMatch.waitForExistence(timeout:10))
         snapshot("The Nile on the map")
