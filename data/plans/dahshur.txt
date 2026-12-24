@@ -1,0 +1,24 @@
+# Dahshur. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+g|9|-2600||?|-||poly:31.2050,29.7870 31.2050,29.8105 31.2030,29.8170 31.2040,29.8205 31.2085,29.8205 31.2210,29.8215 31.2280,29.8215 31.2275,29.8080 31.2260,29.7920 31.2190,29.7900
+# Sneferu
+p|0|-2600|||Bent Pyramid of Sneferu|Knickpyramide des Snofru|square:31.20947,29.79024
+p|2|-2600|||Satellite pyramid|Nebenpyramide|square:31.20947,29.78866
+w|3|-2600||~|-||line:31.20795,29.78890 31.21100,29.78890 31.21100,29.79158 31.20795,29.79158 31.20795,29.78890
+t|2|-2600|||Eastern temple|Osttempel|at:31.21049,29.79019
+r|1|-2600||~|Causeway|Aufweg|line:31.21010,29.79155 31.21230,29.79310 31.21660,29.79475
+t|1|-2600|||Valley temple of Sneferu|Taltempel des Snofru|at:31.21679,29.79488
+p|0|-2590|||Red Pyramid of Sneferu|Rote Pyramide des Snofru|square:31.20624,29.80855
+t|2|-2590||~|Mortuary temple|Totentempel|rect:31.20755,29.80855,45,25,0
+# Old Kingdom officials
+n|2|-2500|||Tombs of the officials|Gräber der Beamten|at:31.20637,29.81903+at:31.20678,29.81636+at:31.20633,29.81783
+z|9|-2500|||||poly:31.2035,29.8205 31.2085,29.8200 31.2085,29.8155 31.2035,29.8155
+# Twelfth Dynasty
+p|1|-1919|||White Pyramid of Amenemhat II|Weiße Pyramide Amenemhets II.|square:31.22328,29.80572
+w|2|-1919||~|-||rect:31.22328,29.80572,225,93,90
+r|2|-1919||~|Causeway of Amenemhat II|Aufweg Amenemhets II.|line:31.22450,29.80575 31.23200,29.80620
+p|1|-1870|||Pyramid of Senusret III|Pyramide Sesostris’ III.|square:31.22573,29.81885
+w|2|-1870||~|-||rect:31.22573,29.81850,299,192,0
+p|1|-1850||~|Black Pyramid of Amenemhat III|Schwarze Pyramide Amenemhets III.|rect:31.22380,29.79175,105,105,0
+w|2|-1850||~|-||rect:31.22400,29.79175,190,160,90
+r|2|-1850||~|Causeway of Amenemhat III|Aufweg Amenemhets III.|line:31.22480,29.79175 31.23050,29.79175

@@ -1,0 +1,21 @@
+# Tanis. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Only the royal tombs have a surveyed outline here. The rest is placed by hand from the descriptions of the site.
+g|9|-1070||?|-||poly:31.8775,30.9750 31.8790,30.9738 31.8840,30.9715 31.8890,30.9740 31.8890,30.9800 31.8850,30.9820 31.8790,30.9815 31.8765,30.9785
+w|1|-1030||?|Enclosure of Psusennes I|Umfassungsmauer Psusennes’ I.|rect:31.88130,30.97780,300,160,92
+w|0|-370||?|Enclosure of Nectanebo I|Umfassungsmauer Nektanebos’ I.|rect:31.88130,30.97780,430,370,92
+t|0|-1030||?|Temple of Amun|Amun-Tempel|rect:31.88170,30.97780,235,72,92
+x|1|-815||?|Gate of Shoshenq III|Tor Scheschonqs III.|rect:31.87910,30.97785,20,16,2
+n|0|-1030|||Royal tombs|Königsgräber|l:31.88045,30.97690
+n|1|-1000|||Psusennes I (tomb III)|Psusennes I. (Grab III)|at:31.88055,30.97711
+n|1|-850|||Osorkon II (tomb I)|Osorkon II. (Grab I)|at:31.88056,30.97704
+n|1|-780|||Shoshenq III (tomb V)|Scheschonq III. (Grab V)|at:31.88030,30.97720
+n|2|-984|||Amenemope (tomb IV)|Amenemope (Grab IV)|at:31.88040,30.97714
+n|3|-900||~|Tomb VI|Grab VI|l:31.88039,30.97701
+n|3|-900||~|Tomb II|Grab II|l:31.88063,30.97701
+t|1|-970||?|Temple of Mut|Tempel der Mut|rect:31.87960,30.97540,70,40,2
+t|1|-370||?|Temple of Khonsu|Chons-Tempel|rect:31.88120,30.97900,60,35,2
+h|1|-370||?|Sacred lake|Heiliger See|rect:31.88230,30.97910,60,50,92
+t|2|-300||?|Temple of Horus of Mesen|Tempel des Horus von Mesen|rect:31.88270,30.97660,60,35,92
+t|2|-370||?|East temple|Osttempel|rect:31.88420,30.97780,50,25,92
+t|2|-1000||?|Temple of Amun of Opet|Tempel des Amun von Opet|rect:31.88200,30.97320,80,40,2
