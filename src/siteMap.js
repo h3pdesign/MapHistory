@@ -1,19 +1,26 @@
 import {begin,free,read,shape,strength,vectors,write} from './vectorMap.js'
 
-// Ancient Egypt as shapes and labels: the flood plain, the Nile, sites and the ground plans
-// of monuments. scripts/egypt.py builds the data.
-const ink={plain:'#6f9440',edge:'#4d6b2c',water:'#2c7186',shore:'#174a5a',text:'#33211a',region:'#6b3f20',halo:'#fbf5e4',wall:'#5d4034'}
-const fills={p:'#e0b04c',t:'#b9543a',n:'#8a6b4a',x:'#ad9268',c:'#fbf5e4',f:'#5d4034',q:'#7d7a74',h:'#2c7186',o:'#6f9440'}
-// Screen pixels per degree from which sites, areas and monuments get their name.
+// Ancient regions as shapes and labels: the flood plain, rivers, sites and the ground plans of
+// monuments. Each region has a folder in public with map.json for the overview and detail.json for
+// close views. Points count from the one before, in fractions of a degree. Every layer is optional:
+// flood, lakes (1/1000°, close 1/10000°), river, canals, roads (1/2000°, close 1/20000°), ramparts
+// (long walls, same units), and close up walls and marks (1/1000000°).
+const ink={plain:'#6f9440',edge:'#4d6b2c',water:'#2c7186',shore:'#174a5a',text:'#33211a',region:'#6b3f20',halo:'#fbf5e4',wall:'#5d4034',canal:'#2f7f95',road:'#7a3b22'}
+const fills={p:'#e0b04c',t:'#b9543a',n:'#8a6b4a',x:'#ad9268',c:'#fbf5e4',f:'#5d4034',q:'#7d7a74',h:'#2c7186',o:'#6f9440',z:'#e0b04c',b:'#8d5c7c'}
+// Kinds: c city, t temple, n cemetery, p pyramid, z ziggurat, b palace, f fortress, q quarry,
+// h harbour, o oasis, x other ruins. Screen pixels per degree from which sites, areas and monuments get their name.
 const steps=[6,26,60,120,230],regions=[[9,260],[40,900],[90,1500],[1500,1e9],[4500,1e9],[9000,1e9]],monuments=[3000,7000,14000,26000]
 
-export function egyptMap(draw){
+export function siteMap(draw,folder){
   const at=[0,0,0]
   let map,detail,loading,wanted=false
+  // The units are ten times finer in the close view.
+  const layers=(data,k)=>Object.fromEntries([['flood',1000],['lakes',1000],['river',2000],['canals',2000],['roads',2000],['ramparts',2000]]
+    .map(([name,unit])=>[name,(data[name]||[]).map(r=>shape(r,unit*k))]))
   function load(){
-    return loading??=read('egypt/map').then(data=>{
+    return loading??=read(folder+'/map').then(data=>{
       map={
-        flood:data.flood.map(r=>shape(r,1000)),nile:data.nile.map(r=>shape(r,2000)),lakes:data.lakes.map(r=>shape(r,1000)),
+        ...layers(data,1),
         places:data.places.map(([rank,lon,lat,name,other,kind])=>({rank,name,other,kind,points:[lon,lat]})),
         regions:data.regions.map(([rank,lon,lat,name,other])=>({rank,name:name.toUpperCase(),other,points:[lon,lat]}))
       }
@@ -22,9 +29,9 @@ export function egyptMap(draw){
   function refine(){
     if(wanted)return
     wanted=true
-    read('egypt/detail').then(data=>{
+    read(folder+'/detail').then(data=>{
       detail={
-        flood:data.flood.map(r=>shape(r,10000)),nile:data.nile.map(r=>shape(r,20000)),lakes:data.lakes.map(r=>shape(r,10000)),
+        ...layers(data,10),
         marks:data.marks.map(([kind,rings])=>({kind,rings:rings.map(r=>shape(r,1e6))})),walls:data.walls.map(w=>shape(w,1e6)),
         labels:data.labels.map(([rank,lon,lat,name,kind,half])=>({rank,name,half,points:[lon,lat]}))
       }
@@ -46,7 +53,16 @@ export function egyptMap(draw){
     }
     area(from.flood,ink.plain,ink.edge,.9,view.alpha*.85)
     area(from.lakes,ink.water,ink.shore,.7,solid)
-    area(from.nile,ink.water,size>300?ink.shore:ink.water,size>300?1:1.5,solid)
+    const lines=(shapes,colour,width,dash=[])=>{
+      if(!shapes.length)return
+      ctx.beginPath()
+      shapes.filter(seen).forEach(line)
+      ctx.globalAlpha=solid;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])
+    }
+    if(size>25)lines(from.canals,ink.canal,Math.min(2.2,.5+size/300))
+    area(from.river,ink.water,size>300?ink.shore:ink.water,size>300?1:1.5,solid)
+    if(size>10)lines(from.roads,ink.road,Math.min(2,.7+size/200),[6,4])
+    if(from.ramparts.length){lines(from.ramparts,ink.halo,Math.min(5,2.4+size/60));lines(from.ramparts,ink.wall,Math.min(3,1.2+size/100))}
     if(detail&&size>1200){
       ctx.beginPath()
       detail.walls.filter(seen).forEach(line)
@@ -70,7 +86,8 @@ export function egyptMap(draw){
   function symbol(ctx,kind,x,y,r){
     ctx.beginPath()
     if(kind==='p'){ctx.moveTo(x,y-r*1.25);ctx.lineTo(x+r*1.35,y+r);ctx.lineTo(x-r*1.35,y+r);ctx.closePath()}
-    else if(kind==='t'||kind==='n')ctx.rect(x-r,y-r,2*r,2*r)
+    else if(kind==='z')for(const [k,top] of [[1.35,.35],[.9,-.4],[.45,-1.15]])ctx.rect(x-r*k,y+r*top,2*r*k,r*.75)
+    else if('tnbx'.includes(kind))ctx.rect(x-r,y-r,2*r,2*r)
     else if(kind==='f'||kind==='q'){ctx.moveTo(x,y-r*1.3);ctx.lineTo(x+r*1.3,y);ctx.lineTo(x,y+r*1.3);ctx.lineTo(x-r*1.3,y);ctx.closePath()}
     else ctx.arc(x,y,r,0,7)
     ctx.fillStyle=fills[kind];ctx.fill()
@@ -128,7 +145,7 @@ export function egyptMap(draw){
     for(const p of map.places){
       if(size<steps[p.rank]||!spot(p,4))continue
       // Ground plans replace the symbols of single monuments.
-      if(size>9000&&'ptn'.includes(p.kind))continue
+      if(size>9000&&'ptnzb'.includes(p.kind))continue
       const [x,y]=at,r=[4,3.4,3,2.6,2.2][p.rank]
       if(!free(taken,[x-r,y-r,x+r,y+r]))continue
       taken.push([x-r-1,y-r-1,x+r+1,y+r+1])

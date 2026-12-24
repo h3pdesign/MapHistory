@@ -371,6 +371,6 @@ out=root/'public/egypt';out.mkdir(exist_ok=True)
 def save(name,data):
     text=json.dumps(data,ensure_ascii=False,separators=(',',':'))
     (out/f'{name}.json').write_text(text);print(name,len(text)//1024,'KB')
-save('map',{'flood':rings(flood,.0035,1000,3e-4),'nile':rings(nile,.0012,2000,1.2e-5),'lakes':rings(lakes,.002,1000,1e-4),'places':places,'regions':sorted(areas)})
-save('detail',{'flood':rings(flood,.0002,10000,1e-4),'nile':rings(nile,.00006,20000,1e-6),'lakes':rings(lakes,.0003,10000,2e-5),
+save('map',{'flood':rings(flood,.0035,1000,3e-4),'river':rings(nile,.0012,2000,1.2e-5),'lakes':rings(lakes,.002,1000,1e-4),'places':places,'regions':sorted(areas)})
+save('detail',{'flood':rings(flood,.0002,10000,1e-4),'river':rings(nile,.00006,20000,1e-6),'lakes':rings(lakes,.0003,10000,2e-5),
     'marks':[[k,rings(s,1e-6,1e6)] for k,s in marks],'walls':[pack(l.coords,1e6) for l in walls],'labels':sorted(labels)})
