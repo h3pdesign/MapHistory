@@ -48,7 +48,8 @@ export function lanes(routes){
   })
 }
 
-export function campaignMap(draw,file){
+// Set most to leave the map clear while more campaigns than that are visible and none is chosen.
+export function campaignMap(draw,file,most=Infinity){
   let data,loading,focus=null,buttons=[]
   const at=[0,0,0]
   function load(){
@@ -68,7 +69,9 @@ export function campaignMap(draw,file){
   // A chosen campaign stays alone on the map until the visible years change.
   function visible(years){
     if(focus&&years&&focus.span&&(years[0]!==focus.span[0]||years[1]!==focus.span[1]))pick(null)
-    return focus?[focus.campaign]:data.campaigns.filter(c=>!years||overlaps(c.years,years))
+    if(focus)return [focus.campaign]
+    const all=data.campaigns.filter(c=>!years||overlaps(c.years,years))
+    return all.length>most?[]:all
   }
   function pick(next){
     focus=next

@@ -1,0 +1,6 @@
+export default {
+  id:'migrations',year:376,group:'ancient',label:['375–568 · Migrations','375–568 · Völkerwanderung'],
+  author:'Cliopatria · MapHistory',credit:'Cliopatria · MapHistory',source:'https://github.com/h3pdesign/MapHistory#migration-period',
+  area:{id:'O',name:['Migration period','Völkerwanderung'],view:[13,46,3.6]},
+  load:()=>import('../migrationsMap.js').then(m=>m.migrationsMap)
+}
