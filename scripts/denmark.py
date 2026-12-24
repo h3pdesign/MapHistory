@@ -156,7 +156,9 @@ def cells(units, land):
         if taken is not None: wide = wide - taken
         found[u] = wide
         taken = wide if taken is None else taken | wide
-    return {u: shapely.set_precision(s & land, 1e-5) for u, s in found.items()}
+    # Touching borders leave points and lines behind.
+    areas = lambda s: unary_union([p for p in getattr(s, 'geoms', [s]) if p.geom_type in ('Polygon', 'MultiPolygon')])
+    return {u: areas(shapely.set_precision(s & land, 1e-5)) for u, s in found.items()}
 
 
 def faces(arcs, units, least):

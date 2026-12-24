@@ -226,7 +226,7 @@ towns='''
 2|Borsippa|Borsippa|44.342,32.392
 2|Nippur|Nippur|45.23,32.127
 2|Sippar|Sippar|44.25,33.06
-2|Opis|Opis|44.5,33.2|-560|-306
+2|Opis|Opis|44.701,33.184|-560|-306
 2|Charax|Charax|47.58,30.89|-324|-30
 2|Bisitun|Bisutun|47.435,34.39
 2|Gabae|Gabai|51.67,32.65

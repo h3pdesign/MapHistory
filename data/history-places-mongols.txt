@@ -1,0 +1,88 @@
+mgOnon 110.6 49.0 Onon River~Onon
+mgKarakorum 102.84 47.2 Karakorum
+mgSyraOrda 102.4 47.35 Syra Orda near Karakorum~Syra Orda bei Karakorum
+mgZhongxing 106.27 38.47 Zhongxing (Yinchuan)
+mgYehuling 114.7 41.1 Yehuling, north of Zhangjiakou~Yehuling nördlich von Zhangjiakou
+mgLiupan 106.25 35.6 Liupan Mountains~Liupan-Gebirge
+mgKaifeng 114.35 34.79 Kaifeng
+mgCaizhou 114.36 33.0 Caizhou (Runan)
+mgOtrar 68.3 42.85 Otrar
+mgBalasagun 75.25 42.75 Balasagun
+mgBukhara 64.41 39.777 Bukhara~Buchara
+mgSamarkand 66.988 39.67 Samarkand
+mgGurganj 59.15 42.33 Gurganj (Urgench)~Gurgandsch (Urgentsch)
+mgAshuradeh 53.95 36.9 Ashuradeh, Caspian Sea~Aschurade im Kaspischen Meer
+mgMerv 62.17 37.665 Merv~Merw
+mgNishapur 58.83 36.18 Nishapur~Nischapur
+mgHerat 62.19 34.34 Herat
+mgBalkh 66.9 36.76 Balkh~Balch
+mgIndus 71.55 33.0 Indus near Kalabagh~Indus bei Kalabagh
+mgKalka 37.9 47.3 Kalka River~Fluss Kalka
+mgHinduKush 68.8 35.6 Hindu Kush~Hindukusch
+mgIsfahan 51.68 32.66 Isfahan
+mgMayyafariqin 41.01 38.14 Mayyafariqin (Silvan)
+mgTiflis 44.81 41.69 Tiflis
+mgKorea 126.49 37.75 Ganghwa Island~Insel Ganghwa
+mgBolghar 49.05 54.98 Bolghar~Bolgar
+mgRyazan 40.35 54.4 Old Ryazan~Alt-Rjasan
+mgVladimir 40.41 56.13 Vladimir~Wladimir
+mgSit 38.0 58.0 Sit River~Fluss Sit
+mgTorzhok 34.96 57.04 Torzhok~Torschok
+mgKiev 30.52 50.45 Kiev~Kiew
+mgHalych 24.7 49.09 Halych~Halytsch
+mgChmielnik 20.75 50.61 Chmielnik
+mgKrakow 19.94 50.06 Kraków~Krakau
+mgMohi 20.93 47.98 Mohi, Sajó River~Muhi am Sajó
+mgPest 19.06 47.5 Pest
+mgEsztergom 18.74 47.8 Esztergom (Gran)~Esztergom (Gran)
+mgZagreb 15.98 45.81 Zagreb
+mgErzurum 41.28 39.91 Erzurum
+mgKoseDag 37.9 40.2 Köse Dağ
+mgSarai 47.43 47.17 Sarai on the Volga~Sarai an der Wolga
+mgAlamut 50.586 36.445 Alamut
+mgAleppo 37.162 36.199 Aleppo
+mgDamascus 36.306 33.511 Damascus~Damaskus
+mgHoms 36.72 34.73 Homs
+mgTerek 45.5 43.6 Terek River~Fluss Terek
+mgMaragha 46.21 37.396 Maragha~Maragheh
+mgDali 100.16 25.69 Dali
+mgThangLong 105.84 21.04 Thăng Long (Hanoi)
+mgShangdu 116.185 42.358 Shangdu (Xanadu)
+mgDadu 116.38 39.94 Dadu (Beijing)~Dadu (Peking)
+mgXiangyang 112.14 32.03 Xiangyang
+mgHangzhou 120.17 30.25 Lin’an (Hangzhou)
+mgYamen 113.08 22.22 Yamen
+mgHakata 130.38 33.62 Hakata Bay~Bucht von Hakata
+mgTakashima 129.75 33.42 Takashima
+mgPagan 94.86 21.17 Pagan
+mgBachDang 106.75 20.9 Bạch Đằng River~Fluss Bạch Đằng
+mgJava 112.02 -7.82 Kediri, Java
+mgTabriz 46.29 38.08 Tabriz~Täbris
+mgSoltaniyeh 48.796 36.434 Soltaniyeh~Soltanije
+mgMarj 36.27 33.25 Marj al-Suffar, south of Damascus~Mardsch as-Suffar südlich von Damaskus
+mgQarshi 65.8 38.86 Qarshi~Karschi
+mgAlmaliq 80.55 44.2 Almaliq~Almalik
+mgKhujand 69.62 40.29 Khujand~Chudschand
+mgGenoa 8.93 44.41 Genoa~Genua
+mgVenice 12.34 45.44 Venice~Venedig
+mgHormuz 56.46 27.1 Hormuz~Hormus
+mgQuanzhou 118.59 24.91 Zaiton (Quanzhou)
+mgKhotan 79.92 37.11 Khotan~Hotan
+mgCaffa 35.39 45.03 Caffa (Feodosia)~Kaffa (Feodossija)
+mgTana 39.42 47.11 Tana (Azov)~Tana (Asow)
+mgKaraDjigach 74.7 42.85 Kara-Djigach~Kara-Dschigatsch
+mgConstantinople 28.98 41.01 Constantinople~Konstantinopel
+mgAlexandria 29.9 31.2 Alexandria
+mgGaza 34.46 31.5 Gaza
+mgCairo 31.26 30.05 Cairo~Kairo
+mgMecca 39.826 21.4225 Mecca~Mekka
+mgMarseille 5.37 43.3 Marseille
+mgMelcombe -2.45 50.61 Melcombe Regis
+mgBergen 5.32 60.39 Bergen
+mgNovgorod 31.28 58.52 Novgorod~Nowgorod
+mgTver 35.92 56.86 Tver~Twer
+mgBlueWaters 30.9 48.3 Blue Waters (Syni Vody)~Blaue Wasser (Syni Wody)
+mgAstrakhan 47.9 46.55 Astrakhan~Astrachan
+mgDelhi 77.18 28.52 Delhi
+mgNanjing 118.78 32.06 Nanjing
+mgPoyang 116.2 29.2 Lake Poyang~Poyang-See

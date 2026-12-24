@@ -1,0 +1,114 @@
+CwCapitol -77.0090 38.8899 Washington · Capitol
+CwJohnBrown -77.7298 39.3231 Harpers Ferry
+CwSpringfieldIL -89.6484 39.7971 Springfield, Illinois
+CwInstituteHall -79.9312 32.7800 Charleston
+CwMontgomery -86.3009 32.3776 Montgomery
+CwFortSumter -79.8749 32.7524 Fort Sumter
+CwRichmondCapitol -77.4336 37.5388 Richmond · Capitol
+CwPhilippi -80.0397 39.1518 Philippi, West Virginia
+CwRichMountain -79.9339 38.8661 Rich Mountain
+CwBullRun -77.5225 38.8150 Manassas · Henry House Hill
+CwWilsonsCreek -93.4075 37.1000 Wilson’s Creek
+CwLexingtonMO -93.8786 39.1915 Lexington, Missouri
+CwBallsBluff -77.5274 39.1315 Ball’s Bluff
+CwPortRoyal -80.6600 32.2500 Port Royal Sound
+CwMillSprings -84.7383 37.0562 Mill Springs · Nancy
+CwFortHenry -88.0391 36.5186 Fort Henry
+CwRoanokeIsland -75.6678 35.8783 Roanoke Island
+CwFortDonelson -87.8561 36.4931 Fort Donelson
+CwValverde -107.0114 33.6333 Valverde
+CwPeaRidge -94.0347 36.4544 Pea Ridge
+CwHamptonRoads -76.3197 36.9833 Hampton Roads
+CwNewBern -77.0148 35.0428 New Bern
+CwKernstown -78.2000 39.1450 Kernstown
+CwGlorieta -105.7550 35.5717 Glorieta Pass
+CwShiloh -88.3218 35.1507 Shiloh
+CwIslandTen -89.4708 36.4588 Island No. 10
+CwFortPulaski -80.8910 32.0273 Fort Pulaski
+CwNewOrleans -90.0631 29.9575 New Orleans
+CwWilliamsburgVA -76.6659 37.2642 Williamsburg, Virginia
+CwMcDowell -79.4754 38.3247 McDowell
+CwWinchesterFirst -78.1744 39.1773 Winchester, Virginia
+CwCorinthSiege -88.5299 34.9376 Corinth, Mississippi
+CwSevenPines -77.3019 37.5206 Seven Pines
+CwMemphis -90.0700 35.1450 Memphis, Tennessee
+CwPortRepublic -78.7933 38.3002 Port Republic
+CwGainesMill -77.2872 37.5790 Gaines’s Mill
+CwMalvernHill -77.2500 37.4125 Malvern Hill
+CwCedarMountain -78.0658 38.4014 Cedar Mountain
+CwBullRunSecond -77.5213 38.8125 Manassas · Groveton
+CwRichmondKY -84.2594 37.6848 Richmond, Kentucky
+CwHarpersFerry -77.7550 39.3230 Harpers Ferry · Bolivar Heights
+CwAntietam -77.7447 39.4733 Antietam · Sharpsburg
+CwCorinth -88.5217 34.9710 Corinth, Mississippi
+CwPerryville -84.9711 37.6752 Perryville
+CwPrairieGrove -94.3106 35.9831 Prairie Grove
+CwFredericksburg -77.4700 38.2950 Fredericksburg
+CwChickasawBayou -90.8478 32.4056 Chickasaw Bayou
+CwStonesRiver -86.4306 35.8685 Stones River · Murfreesboro
+CwWhiteHouse -77.0365 38.8977 Washington · White House
+CwGalveston -94.7936 29.3100 Galveston
+CwChancellorsville -77.6484 38.3105 Chancellorsville
+CwPortGibson -91.0228 31.9557 Port Gibson
+CwChampionHill -90.5303 32.3297 Champion Hill
+CwMillikensBend -91.1000 32.4400 Milliken’s Bend
+CwBrandyStation -77.8800 38.5075 Brandy Station
+CwWinchesterSecond -78.1671 39.1847 Winchester, Virginia
+CwWheeling -80.7209 40.0640 Wheeling
+CwGettysburg -77.2258 39.8114 Gettysburg
+CwVicksburg -90.8511 32.3436 Vicksburg
+CwHelena -90.5969 34.5261 Helena, Arkansas
+CwPortHudson -91.2764 30.6939 Port Hudson
+CwNewYorkDraft -73.9867 40.7550 New York
+CwHoneySprings -95.4858 35.5313 Honey Springs
+CwFortWagner -79.8710 32.7300 Morris Island · Fort Wagner
+CwLawrence -95.2359 38.9643 Lawrence, Kansas
+CwSabinePass -93.8707 29.7330 Sabine Pass
+CwChickamauga -85.2606 34.9178 Chickamauga
+CwBristoeStation -77.5418 38.7234 Bristoe Station
+CwGettysburgCemetery -77.2310 39.8197 Gettysburg · National Cemetery
+CwMissionaryRidge -85.2570 35.0300 Chattanooga · Missionary Ridge
+CwFortSanders -83.9338 35.9589 Knoxville · Fort Sanders
+CwOlustee -82.3886 30.2142 Olustee
+CwAndersonville -84.1299 32.1946 Andersonville
+CwMansfield -93.6652 32.0121 Mansfield, Louisiana
+CwFortPillow -89.8487 35.6324 Fort Pillow
+CwJenkinsFerry -92.5475 34.2125 Jenkins’ Ferry
+CwWilderness -77.7564 38.3175 Wilderness
+CwSpotsylvania -77.5981 38.2242 Spotsylvania Court House
+CwYellowTavern -77.4552 37.6599 Yellow Tavern
+CwResaca -84.9385 34.5815 Resaca
+CwNewMarket -78.6706 38.6619 New Market
+CwColdHarbor -77.2850 37.5900 Cold Harbor
+CwBricesCrossRoads -88.7289 34.5061 Brice’s Cross Roads
+CwPetersburg -77.3782 37.2211 Petersburg, Virginia
+CwKennesaw -84.5813 33.9690 Kennesaw Mountain
+CwMonocacy -77.3920 39.3711 Monocacy
+CwFortStevens -77.0288 38.9641 Washington · Fort Stevens
+CwAtlanta -84.3488 33.7459 Atlanta
+CwCrater -77.3777 37.2183 Petersburg · The Crater
+CwMobileBay -88.0231 30.2408 Mobile Bay
+CwJonesborough -84.3621 33.5307 Jonesborough
+CwOpequon -78.1325 39.1956 Winchester · Opequon Creek
+CwPilotKnob -90.6415 37.6194 Pilot Knob
+CwCedarCreek -78.3043 39.0193 Cedar Creek
+CwWestport -94.5944 39.0300 Westport · Kansas City
+CwMarchAtlanta -84.3880 33.7490 Atlanta
+CwFranklinTN -86.8733 35.9174 Franklin, Tennessee
+CwNashville -86.8098 36.0881 Nashville
+CwSavannah -81.0912 32.0809 Savannah
+CwFortFisher -77.9180 33.9715 Fort Fisher
+CwColumbiaSC -81.0331 34.0004 Columbia, South Carolina
+CwBentonville -78.3231 35.3059 Bentonville
+CwFortStedman -77.3710 37.2260 Petersburg · Fort Stedman
+CwFiveForks -77.6228 37.1394 Five Forks
+CwRichmond -77.4344 37.5341 Richmond
+CwSelma -87.0142 32.4268 Selma
+CwSailorsCreek -78.2280 37.3055 Sailor’s Creek
+CwAppomattox -78.7961 37.3775 Appomattox Court House
+CwBlakeley -87.9270 30.7424 Fort Blakeley
+CwFordsTheatre -77.0258 38.8967 Washington · Ford’s Theatre
+CwBennettPlace -78.9750 36.0291 Bennett Place
+CwIrwinville -83.3850 31.6660 Irwinville
+CwPalmitoRanch -97.2853 25.9467 Palmito Ranch
+CwJuneteenth -94.7930 29.3060 Galveston

@@ -6,6 +6,7 @@ SOURCES holds
   t/ZOOM/X-Y.png  Terrain Tiles in Terrarium encoding. Missing ones are downloaded from
                   https://elevation-tiles-prod.s3.amazonaws.com/terrarium/ZOOM/X/Y.png
   g/              basemap_data_hires from PyPI, unpacked (GSHHG shorelines, LGPL)
+  ov/water.parquet water around Constantinople from Overture Maps (OpenStreetMap, ODbL), see empires.py
   rivers_lake_centerlines.json, rivers_europe.json
                   Natural Earth 1:10m, from https://github.com/nvkelso/natural-earth-vector
   lc/             NE2_HR_LC.zip from https://naturalearth.s3.amazonaws.com/10m_raster/, unpacked
@@ -39,7 +40,9 @@ PARTS = {6: [(29.9, 30.1, 32.5, 31.4), (30.4, 28.9, 31.4, 30.1), (30.6, 27.5, 31
 # File names count from the west and north of LEVELS, which must stay as they are. Columns run
 # around the Earth and rows north of the origin are negative.
 MORE = {
-    'china': {1: [(90, 18, 144, 54)], 2: [(72, 18, 135, 45)], 3: [(103.5, 27, 121.5, 40.5)], 4: [(106, 33.8, 113.4, 35.5)], 5: [(108, 34, 109.7, 34.7)],
+    'china': {1: [(90, 18, 144, 54)], 2: [(72, 18, 135, 45)], 3: [(103.5, 27, 121.5, 40.5), (90, 36, 103.5, 45), (99, 22.5, 121.5, 27)],
+              4: [(101.4, 27.1, 121.4, 40.4), (92.4, 38.4, 101.2, 40.4)],
+              5: [(108, 34, 109.7, 34.7), (111.4, 34, 114.7, 35.1), (113.7, 36, 114.7, 36.5), (103.6, 30.4, 104.6, 31.4), (115.4, 39.4, 117, 40.4), (119.3, 30, 120.3, 30.8), (94.6, 39.5, 95.4, 40.4), (116.6, 35.5, 118.5, 36.9)],
               6: [(108.5, 34.15, 109.4, 34.5)], 7: [(108.5, 34.3, 108.95, 34.45), (109.2, 34.35, 109.3, 34.4), (109, 34.15, 109.05, 34.2)]},
     'mesoamerica': {1: [(-106, 13, -86, 23)], 2: [(-106, 13, -86, 23)], 3: [(-104.4, 13.6, -86.6, 21.9)],
                     4: [(-100.1, 18.1, -96, 20.6), (-92.3, 14.1, -88.9, 17.6)], 5: [(-99.7, 18.7, -98.2, 20.1)], 6: [(-99.4, 18.9, -98.6, 19.8)],
@@ -49,12 +52,20 @@ MORE = {
               7: [(-72.58, -13.27, -72.4, -13.13), (-72.02, -13.55, -71.94, -13.47)]},
     'persia': {2: [(63, 18, 72, 45)], 3: [(63, 22.5, 76.5, 40.5)], 4: [(45, 29.25, 54, 36)]},
     'medieval': {4: [(-6.7, 47.3, 24.7, 56.2), (-6.7, 56.3, -2.3, 58.4), (4.6, 58.6, 11.2, 62.9)]},
+    'india': {1: [(63, 5, 99, 38)], 2: [(63, 5, 99, 38)], 3: [(66, 22.6, 90, 36), (67.6, 9.1, 85.4, 27), (85.6, 18.1, 94.4, 27), (76.6, 5.1, 81.9, 9)]},
+    'mongols': {2: [(63, 27, 72, 54), (72, 45, 126, 54)]},
+    'africa': {1: [(-18, -36, 53, 0)], 2: [(-18, -35.9, 52, 9)],
+               3: [(-13.5, 4.5, 13.5, 13.5), (36, 4.5, 45, 13.5), (36, -13.5, 45, 4.5), (27, -22.5, 36, -13.5), (11, -9, 16, -4.6)]},
     'revolution': {1: [(-90, 28, -62, 49)], 2: [(-90, 28, -63, 49)], 3: [(-90, 28, -63, 49)],
                    4: [(-76.5, 40.5, -69.75, 45), (-78.75, 36, -74.25, 40.5), (-83.25, 31.5, -76.5, 36)]},
     'denmark': {4: [(8, 54.3, 15.2, 57.8)], 5: [(8, 54.4, 13, 57.8), (14.65, 54.95, 15.2, 55.35), (13, 55.3, 14.4, 56.2)],
                 6: [(8.05, 54.4, 11, 57.65), (11, 54.55, 12.7, 56.2), (12.1, 54.9, 12.6, 55.1), (14.68, 54.98, 15.17, 55.32)],
                 7: [(9.35, 54.44, 9.75, 54.53), (9.38, 55.73, 9.46, 55.78), (11.2, 55.37, 11.3, 55.42), (11.9, 55.58, 12.1, 55.66), (12.5, 55.65, 12.65, 55.71),
                     (12.58, 56.02, 12.63, 56.06), (12.5, 54.94, 12.57, 54.99), (9.74, 54.88, 9.8, 54.92), (10.4, 56.1, 10.6, 56.25)]},
+    # Constantinople with the Bosporus and the Golden Horn.
+    'constantinople': {5: [(27.95, 40.55, 29.9, 41.4)], 6: [(28.65, 40.85, 29.3, 41.3)], 7: [(28.88, 40.96, 29.08, 41.1)]},
+    'civilwar': {1: [(-108, 24, -80, 49)], 2: [(-108, 24, -80, 45)], 3: [(-99, 28, -76.5, 40.5), (-108, 31, -103.6, 36)],
+                 4: [(-81, 36.1, -78.8, 40.4), (-87.7, 32, -83.3, 36.6), (-91.2, 31.6, -89.6, 33.6), (-90, 34, -87.8, 36.6)]},
     'mesopotamia': {4: [(45, 29.25, 49.5, 38.25)],
         5: [(38.3, 35.7, 44.9, 37.1), (40.5, 33.8, 45.9, 35.9), (43.8, 30.5, 48.7, 34)],
         6: [(44.1, 32.1, 44.95, 33.55), (45.1, 30.75, 46.6, 32.3), (43, 35.35, 43.55, 36.7)],
@@ -132,6 +143,22 @@ def shorelines():
     return found
 
 
+# Overture Maps water around Constantinople, and the new land at Yenikapı, which was sea.
+ISTANBUL = 28.88, 29.08, 40.96, 41.1
+LANDFILL = [(28.938, 41.0008), (28.9473, 41.0022), (28.9516, 41.0038), (28.9558, 41.0032), (28.962, 41.0022), (28.962, 40.9944), (28.9377, 40.9944)]
+
+
+@lru_cache
+def istanbul():
+    import pyarrow.parquet as pq
+    import shapely
+    w, e, s, n = ISTANBUL
+    rows = pq.read_table(source / 'ov/water.parquet', columns=['subtype', 'geometry']).to_pylist()
+    clip = shapely.box(w - .01, s - .01, e + .01, n + .01)
+    seas = [clip.intersection(shapely.from_wkb(r['geometry'])) for r in rows if r['subtype'] in ('ocean', 'physical')]
+    return [np.array(p.exterior.coords) for g in seas for p in getattr(g, 'geoms', [g]) if p.geom_type == 'Polygon' and not p.is_empty]
+
+
 shores = None
 
 
@@ -159,6 +186,18 @@ def coast(west, north, step, nx, ny):
                     foot = (90 + north) / step * k + 60
                     p = np.r_[p, [[p[-1, 0], foot], [p[0, 0], foot]]]
                 if len(p) > 2: cv2.fillPoly(canvas, [p.astype(np.int32)], fill)
+    w, e, s, n = ISTANBUL
+    if step < .001 and west < e and east > w and south < n and north > s:
+        # The shorelines above are some 200 m off at the Golden Horn.
+        def fill(points, value):
+            p = (np.array(points) - (west, north)) / (step, -step) * k
+            cv2.fillPoly(canvas, [np.clip(p, -40000, 40000).round().astype(np.int32)], value)
+        kept = canvas.copy()
+        canvas[:] = 1
+        for ring in istanbul(): fill(ring, 0)
+        fill(LANDFILL, 0)
+        x, y = west + (np.arange(nx * k) + .5) * step / k, north - (np.arange(ny * k) + .5) * step / k
+        canvas = np.where(((y > s) & (y < n))[:, None] & ((x > w) & (x < e)), canvas, kept)
     land = canvas > 0
     limit = 2 * REACH
     inside = cv2.distanceTransform(canvas, cv2.DIST_L2, 5)
