@@ -4,6 +4,6 @@ export default {
   area:{id:'6',name:['Denmark','Dänemark'],view:[11.2,56,20]},
   // Close zoom in Denmark, Schleswig and Scania, where the relief is fine.
   closeUps:[[7.9,54.35,15.3,57.85,16000]],
-  span:[-11000,2026],box:[7.9,54.3,15.3,57.9],routes:'denmark',
+  span:[-11000,2026],box:[7.9,54.3,15.3,57.9],routes:'denmark',related:['vikings','medieval','renaissance','thirty','northern','napoleon','ww1','ww2'],
   load:()=>import('../kingdomMap.js').then(m=>draw=>m.kingdomMap(draw,'denmark'))
 }

@@ -130,7 +130,7 @@ for i,r in enumerate(events):
     if 330<=r[0]<=1453 and (19<=r[5]<=45 and 34.5<=r[6]<=45.5 or concerns(r,'Byzant','Constantinople')):add+='B'
     if 1299<=r[0]<=1700 and (19<=r[5]<=48 and (34.5 if r[0]<1516 else 29)<=r[6]<=45.5 or concerns(r,'Ottoman','Turkish','Suleiman')):add+='3'
     # Danish history elsewhere, such as in Norway, Estonia or England.
-    if r[0]>=500 and concerns(r,'Danish','Denmark','Danes ','Danes.','Cnut'):add+='6'
+    if r[0]>=500 and concerns(r,'Danish','Denmark','Danes','Cnut','Christian IV','Jutland','Greenland'):add+='6'
     if set(add)-set(r[2]):events[i]=(*r[:2],''.join(k for k in AREAS if k in r[2]+add),*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips

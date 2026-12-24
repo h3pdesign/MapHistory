@@ -3,5 +3,6 @@ export default {
   author:'Cliopatria',credit:'Cliopatria',source:'https://github.com/h3pdesign/MapHistory#renaissance-europe',
   area:{id:'5',name:['Renaissance','Renaissance'],view:[11,46,5]},
   span:[1470,1577],box:[-24.5,34.6,60,71.2],routes:'renaissance',
+  related:['ottoman','thirty','aztec'],
   load:()=>import('../renaissanceMap.js').then(m=>m.renaissanceMap)
 }

@@ -237,6 +237,7 @@ land = unary_union([shapely.make_valid(p) for p in shores if p.intersects(frame)
 fjords = unary_union([shapely.make_valid(p) for p in shorelines('2', 8) if box(7.9, 54.4, 10.5, 57.3).contains(p)])
 fjords -= unary_union([shapely.make_valid(p) for p in shorelines('3', .1) if fjords.contains(p.representative_point())])
 land -= fjords
+shapely.prepare(land)
 print('units')
 units = cells(collect(), land)
 index = {u: i for i, u in enumerate([u for u in units if u != '0'] + ['IS', 'FO', 'GL', 'SH', 'ST', 'SJ', 'SC'])}
@@ -306,7 +307,7 @@ for data, names, kind in zip(*(table.column(c).to_pylist() for c in ('geometry',
         if 'Line' in g.geom_type and names and names.get('primary'): rivers[names['primary']].append(g)
     elif kind in ('lake', 'water'):
         g = shapely.from_wkb(data)
-        if g.geom_type == 'Polygon' and g.area > .0001 and not fjords.intersects(g.centroid) and units['0'].disjoint(g.centroid): lakes.append(g)
+        if g.geom_type == 'Polygon' and g.area > .0001 and land.intersects(g.centroid) and units['0'].disjoint(g.centroid): lakes.append(g)
 def streams(tolerance, unit, least):
     rows = []
     for parts in rivers.values():

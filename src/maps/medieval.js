@@ -3,5 +3,6 @@ export default {
   author:'Viabundus · Cliopatria · Villuga',credit:'Viabundus · Cliopatria · Oksanen/Brookes · Ferreira-Lopes · Itiner-e',source:'https://github.com/h3pdesign/MapHistory#medieval-europe',
   area:{id:'D',name:['Medieval Europe','Europa im Mittelalter'],view:[10,48.5,4]},
   span:[1300,1469],box:[-24.5,34.6,60,71.2],
+  related:['renaissance','mongols','britain','denmark'],
   load:()=>import('../medievalMap.js').then(m=>m.medievalMap)
 }

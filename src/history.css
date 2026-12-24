@@ -6,6 +6,9 @@
 #atlas .historyPanel :is(input[type=search],select){width:100%;height:38px;font-size:13px}
 #atlas .historyPanel input[type=search]{border:1px solid var(--edge);border-radius:8px;padding:0 10px;background:#fff}
 .mapControls:not([hidden]){display:grid;gap:8px}
+.relatedThemes:not([hidden]){display:grid;gap:8px}
+.relatedThemes button{display:inline-flex;align-items:center;gap:3px}
+.relatedThemes svg{width:13px;height:13px;flex:none;color:var(--accent)}
 .campaigns{display:flex;flex-wrap:wrap;gap:5px}
 #atlas .campaigns button{min-height:28px;padding:0 9px;border:1px solid var(--edge);font-size:12px}
 #atlas .campaigns [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
