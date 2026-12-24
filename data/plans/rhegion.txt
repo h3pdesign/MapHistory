@@ -1,0 +1,14 @@
+# Rhegion, later Regium. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# The modern city covers ancient Rhegion. Parts of the wall by the sea are preserved. The rest of the outline is rough: the river
+# in the south and the cemeteries in the north show where the city ended. No ancient street plan is known.
+g|9|-730||?|-||poly:15.63756,38.10526 15.63912,38.10648 15.64158,38.10850 15.64336,38.10973 15.64537,38.11087 15.64760,38.11228 15.64938,38.11351 15.65072,38.11394 15.65206,38.11315 15.65262,38.11175 15.65228,38.11017 15.65385,38.10877 15.65362,38.10736 15.65162,38.10596 15.65028,38.10455 15.64961,38.10315 15.64782,38.10201 15.64537,38.10183 15.64247,38.10175 15.63979,38.10136 15.63734,38.10315 15.63689,38.10438
+q|0||||Apsias (Calopinace)|Apsias (Calopinace)|line:15.67405,38.09942 15.66960,38.10041 15.66447,38.10058 15.65781,38.10001 15.64917,38.10154 15.64752,38.10163 15.64503,38.10171 15.63846,38.10110 15.63608,38.10124 15.63313,38.10197 15.63141,38.10257
+w|0|-400||~|Wall by the sea|Mauer am Meer|line:15.63756,38.10526 15.63912,38.10648 15.64158,38.10850 15.64336,38.10973 15.64537,38.11087 15.64760,38.11228 15.64938,38.11351
+w|1|-400||?|City wall|Stadtmauer|line:15.64938,38.11351 15.65072,38.11394 15.65206,38.11315 15.65262,38.11175 15.65228,38.11017 15.65385,38.10877 15.65362,38.10736 15.65162,38.10596 15.65028,38.10455 15.64961,38.10315 15.64782,38.10201
+a|0|-600||?|Agora, later forum|Agora, später Forum|poly:15.64481,38.10973 15.64604,38.10894 15.64492,38.10798 15.64370,38.10877
+t|1|-500||~|Temple under the Prefecture|Tempel unter der Präfektur|rect:15.64353,38.10925,40,18,133
+t|1|-600|-250|~|Sanctuary at Griso-Laboccetta|Heiligtum von Griso-Laboccetta|l:15.64903,38.11095
+s|0|-350||~|Odeion|Odeion|theatre:15.65012,38.11214,30,315
+m|0|50||~|Baths|Thermen|osm:Terme Romane
+n|1|-500||~|Northern cemetery|Nördliche Nekropole|l:15.6535,38.1175
