@@ -3,18 +3,12 @@ import {softEdge} from './softEdge.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
 
-// Europe around 1400: realms, roads, named routes and towns. scripts/medieval.py builds the data.
+// Europe around 1400: realms, named routes and towns. The roads are those of roads.js. scripts/medieval.py builds the data.
 // renaissanceMap.js draws Europe in 1494 with it and gives its own notes and marks for towns.
 const tints=['#c98a63','#8faa6c','#d6b85f','#7fa48f','#b78fa6','#8fa3bf']
-const ink={road:'#8c2f1c',minor:'#9a5a38',roman:'#7d6a5c',route:'#1f4e5f',border:'#5d4034',empire:'#7a3b78',text:'#33211a',realm:'#6b2f20',halo:'#fbf5e4',see:'#5b3a7a',hanse:'#1f6f78',pass:'#6b5a43'}
+const ink={road:'#8c2f1c',route:'#1f4e5f',border:'#5d4034',empire:'#7a3b78',text:'#33211a',realm:'#6b2f20',halo:'#fbf5e4',see:'#5b3a7a',hanse:'#1f6f78',pass:'#6b5a43'}
 // Screen pixels per degree from which each class of place appears.
 const steps=[5,17,42,85,150]
-const known=[
-  {names:['Main road','Hauptstraße'],text:['Recorded in medieval sources, in use around 1400','In mittelalterlichen Quellen belegt, um 1400 in Gebrauch'],colour:ink.road},
-  {names:['Road','Straße'],text:['Recorded in medieval sources, in use around 1400','In mittelalterlichen Quellen belegt, um 1400 in Gebrauch'],colour:ink.minor},
-  {names:['Road of uncertain course','Straße mit unsicherem Verlauf'],colour:ink.minor},
-  {names:['Roman road','Römerstraße'],text:['Shown where no medieval source is available','Gezeigt, wo keine mittelalterliche Quelle vorliegt'],colour:ink.roman}
-]
 const serif='Georgia,"Times New Roman",serif'
 const t=(en,de)=>language==='en'?en:de||en
 function about(notes){
@@ -43,7 +37,6 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
       map={
         realms:data.realms.map(([en,de,lon,lat,tint,rings])=>({en,de,at:[lon,lat],tint,rings:rings.map(r=>shape(r,1000))})),
         borders:data.borders.map(b=>shape(b,1000,1)),
-        roads:data.roads.map(r=>shape(r,1000,1)),
         routes:data.routes.map(([en,de,line])=>{
           const way=rounded(shape(line,1000))
           return {en,de,line:way,about:{names:[en,de],kind:'j',colour:ink.route,points:way.points}}
@@ -57,13 +50,13 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
     if(wanted)return
     wanted=true
     read(style.folder+'/detail').then(data=>{
-      detail={realms:data.realms.map(rings=>rings.map(r=>shape(r,10000))),roads:data.roads.map(r=>shape(r,10000,1))}
+      detail={realms:data.realms.map(rings=>rings.map(r=>shape(r,10000)))}
       draw()
     }).catch(()=>{wanted=false})
   }
   // The named ways of the medieval map run on its roads, so either switch hides them.
   const bare=view=>view.noRoutes||view.noRoads&&style.folder==='medieval'
-  // Realms, borders and roads. These lie below routes and events.
+  // Realms, borders and named routes. These lie below events.
   function base(screen,view){
     if(!map)return
     const {ctx,finish}=softEdge(screen,view,style.folder)
@@ -94,28 +87,25 @@ export function medievalMap(draw,style={folder:'medieval',about,mark}){
         ctx.stroke()
       }
     }
-    const kinds=[[],[],[],[]]
-    if(!view.noRoads)for(const r of fine?detail.roads:map.roads)if((size>16||r.kind===0||r.kind===3)&&seen(r))kinds[r.kind].push(r)
-    const width=Math.min(2.8,.6+near*.4)
-    stroke(kinds[3],ink.roman,width*.7,Math.min(.8,.4+near*.12))
-    stroke(kinds[1],ink.minor,width*.5,Math.min(.85,.2+near*.14))
-    if(size>30)stroke(kinds[2],ink.minor,width*.5,.8,[5,4])
-    if(size>30)stroke(kinds[0],ink.halo,width+1.8,.7)
-    stroke(kinds[0],ink.road,width,.9)
-    kinds.forEach((lines,i)=>{if(i!==2||size>30)tappable(view,known[i],{lines,quiet:true})})
-    const ways=bare(view)?[]:map.routes.filter(r=>seen(r.line)),routes=ways.map(r=>r.line),less=slim(size,width+1)
-    for(const r of ways)tappable(view,r.about,{lines:[r.line]})
-    stroke(routes,ink.halo,(width+3)*less,.7)
-    stroke(routes,ink.route,(width+1)*less,.95)
     const borders=map.borders.filter(seen),thick=Math.min(2,.9+near*.22)
     // The course is only known roughly, so a wide soft band replaces the line close up.
     stroke(borders.filter(b=>b.kind===0),ink.border,thick+Math.max(0,near-3)*3,near>3?.16:.12)
     stroke(borders.filter(b=>b.kind===0),ink.border,thick,near>4?.5:.8,[7,3,1.5,3])
     stroke(borders.filter(b=>b.kind===1),ink.empire,thick+4,.22)
     stroke(borders.filter(b=>b.kind===1),ink.empire,thick*.8,.8)
-    ctx.setLineDash([])
     ctx.restore()
     finish()
+    // Roads and named routes lie above the land and need no fading.
+    view.roads?.(screen)
+    const ways=bare(view)?[]:map.routes.filter(r=>seen(r.line)),width=Math.min(2.8,.6+near*.4),less=slim(size,width+1),above=begin(screen,view)
+    if(!ways.length)return
+    screen.save()
+    screen.lineJoin=screen.lineCap='round'
+    screen.beginPath()
+    for(const r of ways){tappable(view,r.about,{lines:[r.line]});above.line(r.line,true)}
+    screen.globalAlpha=solid*.7;screen.strokeStyle=ink.halo;screen.lineWidth=(width+3)*less;screen.stroke()
+    screen.globalAlpha=solid*.95;screen.strokeStyle=ink.route;screen.lineWidth=(width+1)*less;screen.stroke()
+    screen.restore()
   }
   function spacing(ctx,px){if('letterSpacing' in ctx)ctx.letterSpacing=px+'px'}
   // The name of a route runs along its line, near the middle of the part on the screen.

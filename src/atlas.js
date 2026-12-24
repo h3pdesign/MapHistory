@@ -15,6 +15,7 @@ import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
 import {openRelief,plans} from './plans.js'
 import {aqueducts} from './aqueducts.js'
+import {roads} from './roads.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
 import {trail,writeAlong} from './routeLabels.js'
 import {begin,centreFor,course,graticule,pointAt,screenPoint,slim,tappable,upright} from './vectorMap.js'
@@ -238,6 +239,7 @@ export function createAtlas(){
     const own=Object.assign(document.createElement('div'),{className:'mapControls'})
     ground.controls(box,api,charts[selectedChart])
     if(charts[selectedChart].aqueducts!==false)waters.controls(box,api,charts[selectedChart])
+    ways.controls(box,api,charts[selectedChart])
     layer.controls?.(own,api)
     if(layer.controls)box.append(own)
     box.hidden=!box.childElementCount
@@ -253,7 +255,12 @@ export function createAtlas(){
   }
   const chartChoice=get('chartChoice')
   // Code and data of a drawn map arrive with its first use.
-  const drawn={},arriving={},ground=plans(()=>draw()),waters=aqueducts(()=>draw())
+  const drawn={},arriving={},ground=plans(()=>draw()),waters=aqueducts(()=>draw()),ways=roads(()=>draw())
+  // One road network for every map. A map with armies draws it below them, for the rest it comes after their base.
+  function withRoads(view){
+    let done=false
+    view.roads=(ctx,armies)=>{if(!done){done=true;ways.base(ctx,view,armies)}}
+  }
   function prepareMap(id){
     return arriving[id]??=charts[id].load().then(async create=>{
       const map=create(()=>draw(),{maps,prepare:prepareMap,release})
@@ -548,7 +555,7 @@ export function createAtlas(){
     let spent=performance.now()
     if(!turning){
       below(ctx,view)
-      if(layer)layer.base(ctx,view)
+      if(layer){withRoads(view);layer.base(ctx,view);view.roads(ctx)}
       if(historical&&layer){waters.base(ctx,view);ground.base(ctx,view)}
     }
     spent-=performance.now()
@@ -604,15 +611,16 @@ export function createAtlas(){
       if(turning){
         const key=[selectedChart,view.years,view.noRoutes,view.noRoads,w,h,dpr,language].join()
         turner.update(view,dpr,key,boxes,(ctx,view,boxes)=>{
+          withRoads(view)
           const {base,places}=layer.parts?.(ctx,view,boxes)||{base:[()=>layer.base(ctx,view)],places:[()=>layer.places(ctx,view,boxes)]}
-          return [()=>below(ctx,view),...base,()=>{waters.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},...places,()=>waters.places(ctx,view,boxes)]
+          return [()=>below(ctx,view),...base,()=>view.roads(ctx),()=>{waters.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},...places,()=>{ways.places(ctx,view,boxes);waters.places(ctx,view,boxes)}]
         })
         relief(turner.shown())
         return
       }
       spent+=performance.now()
       if(layer&&(!ground.places(ctx,view,boxes)||layer.ownNames))layer.places(ctx,view,boxes)
-      if(layer)waters.places(ctx,view,boxes)
+      if(layer){ways.places(ctx,view,boxes);waters.places(ctx,view,boxes)}
       slow=performance.now()-spent>4
       chronicle.aboutTown()
       if(comparison&&!view.noRoutes)named(boxes)

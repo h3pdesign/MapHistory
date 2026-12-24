@@ -1,18 +1,16 @@
 import {campaignMap} from './campaignMap.js'
 import {romanPhases} from './romanPhases.js'
 import {phoeniciaMap} from './phoeniciaMap.js'
-import {begin,free as clear,tappable,read,shape,strength,vector,vectors,town,veil} from './vectorMap.js'
+import {begin,free as clear,read,shape,strength,vector,vectors,town,veil} from './vectorMap.js'
 
 // The Roman Empire around 200 CE as lines and labels, so it stays sharp at every zoom. When the visible
 // years end between 91 BCE and 284 CE, the map shows the territory of that time instead.
 // For earlier years it shows the map of the Phoenicians, Greeks and Carthage with the Punic Wars.
-// scripts/rome.py builds the data.
+// scripts/rome.py builds the data. The roads are those of roads.js.
 const tints=['#c98a63','#8faa6c','#d6b85f','#7fa48f','#b78fa6']
-const ink={main:'#8c2f1c',minor:'#9a5a38',edge:'#a02a1f',border:'#5d4034',wall:'#33241d',text:'#33211a',province:'#6b2f20',halo:'#fbf5e4'}
+const ink={edge:'#a02a1f',border:'#5d4034',wall:'#33241d',text:'#33211a',province:'#6b2f20',halo:'#fbf5e4'}
 // Screen pixels per degree from which each class of place appears.
 const steps=[5,15,34,75,150]
-const known=[['Main Roman road','Römische Hauptstraße',ink.main],['Roman road','Römerstraße',ink.minor],['Roman road of uncertain course','Römerstraße mit unsicherem Verlauf',ink.minor]]
-  .map(([en,de,colour])=>({names:[en,de],text:['Roads as in the second century','Straßennetz des 2. Jahrhunderts'],colour}))
 const punic=['punic1','barcids','hannibal','punic2','punic3']
 // That map ends in 146 BCE.
 export const before=years=>years&&years[1]<-91?years.map(y=>Math.min(y,-146)):null
@@ -21,26 +19,25 @@ export function romanMap(draw){
   const phases=romanPhases(draw),routes=campaignMap(draw,'rome'),early=phoeniciaMap(draw)
   const at=[0,0,0],spot=new Float32Array(3)
   function load(){
-    return loading??=Promise.all([read('rome/map'),routes.load(),early.load()]).then(([data])=>{
+    return loading??=Promise.all([read('rome/land'),routes.load(),early.load()]).then(([data])=>{
       map={
         provinces:data.provinces.map(([name,lon,lat,tint,rings])=>({name:name.toUpperCase(),at:[lon,lat],tint,rings:rings.map(r=>shape(r,1000))})),
         borders:data.borders.map(b=>shape(b,1000,1)),
-        roads:data.roads.map(r=>shape(r,1000,1)),
         places:data.places.map(([rank,lon,lat,name,note])=>({rank,name,fort:note==='fort',legion:note&&note!=='fort'?'Leg. '+note:'',points:[lon,lat]}))
       }
       for(const p of map.provinces)p.reach=Math.max(...p.rings.map(r=>r.reach))
     }).catch(error=>{loading=null;throw error})
   }
-  // Fine coasts and road courses follow once the overview would look angular.
+  // Fine coasts follow once the overview would look angular.
   function refine(){
     if(wanted)return
     wanted=true
-    read('rome/detail').then(data=>{
-      detail={provinces:data.provinces.map(rings=>rings.map(r=>shape(r,10000))),roads:data.roads.map(r=>shape(r,10000,1))}
+    read('rome/land-detail').then(data=>{
+      detail={provinces:data.provinces.map(rings=>rings.map(r=>shape(r,10000)))}
       draw()
     }).catch(()=>{})
   }
-  // Land, borders and roads. These lie below routes and events.
+  // Land and borders. These lie below routes and events.
   function base(ctx,view){
     if(!map)return
     routes.settle(view.years);early.campaigns.settle(view.years)
@@ -68,18 +65,6 @@ export function romanMap(draw){
       ctx.stroke()
     }
     const near=Math.max(0,Math.log2(size/8))
-    // The road data describe the second century.
-    const roads=year<98||view.noRoads?[]:(fine?detail.roads:map.roads).filter(seen),kind=k=>roads.filter(r=>r.kind===k)
-    const main=kind(0),minor=kind(1),width=Math.min(3.2,.8+near*.42)
-    tappable(view,known[0],{lines:main,quiet:true})
-    if(size>11)tappable(view,known[1],{lines:minor,quiet:true})
-    if(fine)tappable(view,known[2],{lines:kind(2),quiet:true})
-    // Behind the routes of armies and over the ground plans of cities the roads step back.
-    const calm=phase?.close&&size<60?.45:.4+.6*fade
-    if(size>11)stroke(minor,ink.minor,width*.5,Math.min(.85,.35+near*.12)*calm)
-    if(fine)stroke(kind(2),ink.minor,width*.55,.8,[5,4])
-    if(size>30)stroke(main,ink.halo,width+2,.75*calm)
-    stroke(main,ink.main,width*Math.sqrt(calm),.92*calm)
     const borders=map.borders.filter(b=>(!phase||b.kind===1&&year>=-7||b.kind===3&&year>=160)&&seen(b)),edge=k=>borders.filter(b=>b.kind===k)
     const thick=Math.min(2.2,1+near*.25)
     stroke(edge(0),ink.halo,thick+1.8,.55)
@@ -132,7 +117,7 @@ export function romanMap(draw){
     for(const p of map.places){
       const legion=year>=193&&year<=235?p.legion:''
       if(size<steps[p.rank]&&!(legion&&size>22))continue
-      // Small places are recorded for the time of the road network. Before it only the major towns appear.
+      // Small places are recorded for the second century. Before it only the major towns appear.
       if(phase&&(year<98&&p.rank>1||year<phase.founded[p.name]))continue
       const v=vectors(p,globe)
       place(v,0,at)

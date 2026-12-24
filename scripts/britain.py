@@ -5,11 +5,10 @@ Usage: python3 scripts/britain.py SOURCES
 SOURCES holds
   g/                basemap_data_hires from PyPI, unpacked (GSHHG shorelines, LGPL), as for scripts/earth.py
   ne_10m_admin_0_map_units.zip  https://naturalearth.s3.amazonaws.com/10m_cultural/ (public domain)
-  roman.geojson     Roman roads of Itiner-e in Britain, https://doi.org/10.5281/zenodo.23673516 (CC BY 4.0)
-  gough.geojson     data/roads.geojson of the Gough Map study, https://doi.org/10.5281/zenodo.24043678 (CC BY 4.0)
   forts.csv         hillforts after the Atlas of Hillforts, https://doi.org/10.5281/zenodo.23649936 (CC BY-SA 4.0)
   battlefields.json Registered Battlefields of Historic England as GeoJSON (Open Government Licence)
 Places are in data/britain-places.txt. Borders, names of regions, walls and military roads are listed below by hand.
+The other roads come from scripts/roads.py.
 
 Borders cut the whole window including the sea, so that islands need no lists: each realm fills the cells
 around its points, and the map draws these cells through the shape of the land.
@@ -364,15 +363,6 @@ for name,shapes in sorted(fields.items(),key=lambda f:f[0][-4:]):
     middle=max(parts(area,'Polygon'),key=lambda p:p.area).representative_point()
     battles.append([int(year),title,round(middle.x,4),round(middle.y,4),[pack(p.exterior.coords,10000) for p in parts(area,'Polygon')]])
 
-def roads(file,keep):
-    found=[]
-    for f in json.load(open(source/file))['features']:
-        g=shape(f['geometry'])
-        found+=[(keep(f['properties']),l) for l in parts(g,'LineString')]
-    return found
-roman,gough=roads('roman.geojson',lambda p:int(p['type']!='Main Road')),roads('gough.geojson',lambda p:0)
-def drawn(list_,tolerance,unit):return [[rank,pack(l.simplify(tolerance).coords,unit)] for rank,l in list_]
-
 out=root/'public/britain'
 out.mkdir(exist_ok=True)
 def save(name,data):
@@ -381,7 +371,5 @@ def save(name,data):
     print(name,len(text)//1024,'KB,',len(gzip.compress(text.encode()))//1024,'KB compressed')
 save('map.json',{'land':outline(.006,1000,.0004),'periods':eras,'places':places,
     'regions':[[*map(int,span.split()),en,de or en,*at(where),float(room)] for span,en,de,where,room in rows(regions)],
-    'works':[[head[0],*map(int,head.split()[1:]),en,de,pack(line(course),1000)] for head,en,de,course in rows(works)],
-    'roads':{'roman':drawn([r for r in roman if not r[0]],.004,1000),'gough':drawn(gough,.004,1000)}})
-save('detail.json',{'land':outline(.0002,10000,0),'forts':named,'battles':battles,
-    'roads':{'roman':drawn(roman,.0004,10000),'gough':drawn(gough,.0004,10000)}})
+    'works':[[head[0],*map(int,head.split()[1:]),en,de,pack(line(course),1000)] for head,en,de,course in rows(works)]})
+save('detail.json',{'land':outline(.0002,10000,0),'forts':named,'battles':battles})

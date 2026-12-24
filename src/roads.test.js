@@ -1,0 +1,52 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readdir,readFile} from 'node:fs/promises'
+import {describe,remain,unpack,window} from './roads.js'
+import {nearby} from './routeCard.js'
+const read=async file=>JSON.parse(await readFile(new URL('../public/roads/'+file+'.json',import.meta.url)))
+const map=await read('map'),remains=await read('remains')
+
+test('every road has a period, a place, a known degree of certainty and a source',async()=>{
+  const files=(await readdir(new URL('../public/roads',import.meta.url))).filter(f=>!/map|remains/.test(f))
+  assert.deepEqual(files.map(f=>f.replace('.json','')).sort(),map.cells.map(c=>c.join('_')).sort())
+  for(const [data,unit] of [[map,1000],[await read('0_40'),10000],[await read('20_40'),10000]]){
+    const items=unpack(data,unit)
+    assert.ok(items.length>500)
+    for(const r of items){
+      assert.ok('prmc'.includes(r.period)&&r.rank>=0&&r.rank<4&&[1,2,3,4].includes(r.course)&&r.first<=r.last&&r.card&&map.sources[r.card[2]])
+      for(let i=0;i<r.points.length;i+=2)assert.ok(r.points[i]>-25&&r.points[i]<66&&r.points[i+1]>20&&r.points[i+1]<72)
+    }
+  }
+})
+test('roads written up by hand name their stops and their page',()=>{
+  assert.ok(map.named.length>=40)
+  for(const [period,first,last,en,de,words,who,link,stops,lines] of map.named){
+    assert.ok('prmc'.includes(period)&&first<last&&en&&de&&who&&stops.length>1&&lines.length,en)
+    assert.ok(words.length&&words.every(w=>w.length===2&&w[0]&&w[1]),en)
+    assert.equal(new URL(link).protocol,'https:')
+  }
+})
+test('a card says how well the course is known, and does not guess the state of today',()=>{
+  const card=describe({period:'r',course:1,first:-312,last:1500,card:['Via Appia','',0,-312]},map.sources)
+  assert.deepEqual([card.names[0],card.dates[1]],['Via Appia','ab 312 v. Chr.'])
+  assert.equal(card.text[0],'Course certain · Later use not proven · State today not recorded in the source')
+  assert.match(describe({period:'c',course:3,first:1708,last:1757,card:[['Post road','Poststraße'],'',4,'']},map.sources).dates[0],/1708–1757/)
+  const levelled=remains.rows.find(r=>r[1]===1)
+  assert.match(remain(remains,levelled).text[0],/^Levelled/)
+  for(const row of remains.rows.slice(0,3000)){
+    const about=remain(remains,row)
+    assert.ok(about.names.every(Boolean)&&about.dates.every(d=>d&&!/undefined/.test(d))&&/^https:/.test(about.theme.source))
+  }
+})
+test('a map shows the roads of its last two hundred years, a view of all history none',()=>{
+  assert.deepEqual(window([-753,476],{id:'rome200',span:[-91,374]}),[174,374])
+  assert.deepEqual(window([1700,1750],{}),[1700,1750])
+  assert.equal(window([-3000,2026],{}),null)
+  assert.deepEqual(window(null,{year:1400}),[1400,1400])
+})
+test('a tap on a network finds the one road below it',()=>{
+  const line=y=>({...unpack({about:[['','',0,'']],roads:[['r',0,2,98,500,0,0,y,1000,0]]},1000)[0]})
+  const scale=5000,view={globe:false,lon:.5,lat:0,w:400,h:400,projection:{scale:()=>scale,translate:()=>[200,200]}}
+  const [a,b]=[line(0),line(1000)],pick=item=>item===a?{names:['A','A'],dates:['1','1']}:{names:['B','B'],dates:['1','1']}
+  assert.deepEqual(nearby([{lines:[a,b],quiet:true,pick}],view,200,202,9).map(f=>f.about.names[0]),['A'])
+})

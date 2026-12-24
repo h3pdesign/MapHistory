@@ -3,15 +3,14 @@ import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 
 // One country through all its history: its territory in the last visible year, towns since their
-// founding, sites, old roads and walls, and thousands of monuments in close views.
+// founding, sites and walls, and thousands of monuments in close views.
 //   kingdomMap(draw,'denmark')
 // reads map.json, detail.json (close views) and monuments.json (closer still) from public/denmark and the
 // campaigns of the same name. scripts/denmark.py builds the files and describes them.
-const ink={border:'#5d4034',edge:'#a02a1f',text:'#33211a',state:'#6b2f20',halo:'#fbf5e4',road:'#8a5a2e',ferry:'#3b6b85',water:'#5b93ad',wall:'#5a2d1c',site:'#7a3f8c'}
+const ink={border:'#5d4034',edge:'#a02a1f',text:'#33211a',state:'#6b2f20',halo:'#fbf5e4',water:'#5b93ad',wall:'#5a2d1c',site:'#7a3f8c'}
 const marks=['#7a5a33','#3f3a36','#6d6152','#a02a1f','#8f2a1e','#4a5a2c','#4a4a55','#2f5f7a','#2f5f7a','#7a3f8c']
-// Screen pixels per degree from which each class of town, site and road appears.
-const towns=[22,55,110],sites=[45,150],roads=[0,24,60,130,240]
-const known=[['Main road','Hauptstraße',ink.road],['Road','Straße',ink.road],['Ferry','Fähre',ink.ferry]].map(([en,de,colour])=>({names:[en,de],text:['Old road network, from the Middle Ages to about 1850','Altes Wegenetz, vom Mittelalter bis etwa 1850'],colour}))
+// Screen pixels per degree from which each class of town and site appears.
+const towns=[22,55,110],sites=[45,150]
 const serif='Georgia,"Times New Roman",serif'
 
 // The territory at the end of the visible years, and what was given up within them. Maps made of stages draw each
@@ -47,7 +46,6 @@ export function kingdomMap(draw,folder){
     return {
       areas:data.areas.map(rings=>rings.map(r=>shape(r,unit))),
       borders:data.borders.map(([a,b,...line])=>({a,b,...shape(line,unit)})),
-      roads:data.roads.map(([kind,rank,first,last,...line])=>({way:kind,rank,years:[first,last],...shape(line,unit)})),
       lakes:data.lakes.map(l=>shape(l,unit)),rivers:(data.rivers||[]).map(l=>shape(l,unit))
     }
   }
@@ -118,16 +116,6 @@ export function kingdomMap(draw,folder){
       for(const l of fine.lakes)if(seen(l))ring(l)
       ctx.globalAlpha=solid*.75;ctx.fillStyle='#a9cbd6';ctx.fill()
       if(size>130)stroke(fine.rivers,ink.water,Math.min(2.6,.5+near*.22),.8)
-    }
-    // The old roads were in use from the Middle Ages until the paved highways of the 19th century.
-    if(!view.noRoads&&(!years||years[1]>=1000&&years[0]<=1850)){
-      const shown=fine.roads.filter(r=>size>roads[r.rank]&&(!years||overlaps(r.years,years))),main=r=>r.rank===1
-      const land=shown.filter(r=>!r.way),width=Math.min(3.4,.5+near*.38)
-      ;[land.filter(main),land.filter(r=>!main(r)),shown.filter(r=>r.way)].forEach((lines,i)=>tappable(view,known[i],{lines,quiet:true}))
-      stroke(land.filter(main),ink.halo,width+1.6,.6)
-      stroke(land.filter(r=>!main(r)),ink.road,width*.55,.7)
-      stroke(land.filter(main),ink.road,width,.85)
-      stroke(shown.filter(r=>r.way),ink.ferry,width*.8,.85,[1,5])
     }
     const thick=Math.min(2.4,.9+near*.25),kind=[[],[],[]]
     for(const b of fine.borders)kind[division(owner,b.a,b.b)].push(b)

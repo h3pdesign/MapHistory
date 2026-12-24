@@ -3,10 +3,10 @@ import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 
 // Britain and Ireland from the last Ice Age to the present: the realms of 13 periods, tribes, regions and clans,
-// towns, castles, abbeys, old roads and walls. scripts/britain.py builds the files in public/britain.
+// towns, castles, abbeys, military roads and walls. scripts/britain.py builds the files in public/britain.
 // Each realm is a set of cells that also cover the sea and are drawn through the shape of the land.
 const tints=['#d9a08c','#8fa9c9','#7fae9a','#d9bb6a','#b99ab8','#a9b377']
-const ink={border:'#a02a1f',text:'#33211a',state:'#5b2b1c',halo:'#fbf5e4',region:'#6d5a3f',roman:'#a33b22',gough:'#8a5a2e',military:'#4a4a55',wall:'#5a2d1c',fort:'#6b4a1f',battle:'#a02a1f'}
+const ink={border:'#a02a1f',text:'#33211a',state:'#5b2b1c',halo:'#fbf5e4',region:'#6d5a3f',military:'#4a4a55',wall:'#5a2d1c',fort:'#6b4a1f',battle:'#a02a1f'}
 // Kinds of places: colour and names. t town, c castle, a abbey, m prehistoric, b broch, f Roman fort, i industry, p royal or Pictish.
 const kinds={
   t:['#5b2b1c','Towns','Städte'],c:['#5a2d1c','Castles','Burgen'],a:['#2f5f7a','Churches and abbeys','Kirchen und Klöster'],
@@ -16,9 +16,6 @@ const kinds={
 // Screen pixels per degree from which each rank of place appears.
 const steps=[14,45,110]
 const serif='Georgia,"Times New Roman",serif'
-const roads=[['roman',43,500,ink.roman],['gough',1300,1550,ink.gough]]
-
-const known={roman:{names:['Roman road','Römerstraße'],colour:ink.roman},gough:{names:['Road of the Gough Map','Straße der Gough-Karte'],text:['Late medieval road','Straße des späten Mittelalters'],colour:ink.gough}}
 const works={m:['Military road','Militärstraße'],d:['Earthwork','Erdwall'],w:['Roman wall','Römischer Wall']}
 // The period with most of the visible years. Over several periods the countries of today appear, or beside other
 // maps those of the last visible year.
@@ -35,12 +32,10 @@ export function period(periods,years,together){
 export function britainMap(draw){
   const at=[0,0,0],spot=new Float32Array(3),campaigns=campaignMap(draw,'britain',4)
   let map,detail,loading,wanted=false,marked,buttons=[],note
-  const course=unit=>([rank,line])=>({rank,...shape(line,unit)})
-  const network=(data,unit)=>Object.fromEntries(roads.map(([name])=>[name,data[name].map(course(unit))]))
   function load(){
     return loading??=Promise.all([read('britain/map'),campaigns.load()]).then(([data])=>{
       map={
-        land:data.land.map(r=>shape(r,1000)),roads:network(data.roads,1000),
+        land:data.land.map(r=>shape(r,1000)),
         periods:data.periods.map(p=>({...p,
           realms:p.realms.map(([en,de,lon,lat,tint,room,cells])=>({names:[en,de],at:[lon,lat],tint,room,cells:cells.map(r=>shape(r,1000))})),
           borders:p.borders.map(l=>shape(l,1000))
@@ -51,20 +46,20 @@ export function britainMap(draw){
       }
     }).catch(error=>{loading=null;throw error})
   }
-  // Fine coasts, all Roman roads, hillforts and battlefields follow in close views.
+  // Fine coasts, hillforts and battlefields follow in close views.
   function refine(){
     if(wanted)return
     wanted=true
     read('britain/detail').then(data=>{
       detail={
-        land:data.land.map(r=>shape(r,10000)),roads:network(data.roads,10000),
+        land:data.land.map(r=>shape(r,10000)),
         forts:data.forts.map(([lon,lat,name])=>({names:name?[name,name]:['Hillfort','Wallburg'],name,points:[lon,lat],record:[lon,lat,name,[['u',-800,43,0,'a']],['',0,0,''],'H']})),
         battles:data.battles.map(([year,name,lon,lat,rings])=>({year,name,points:[lon,lat],rings:rings.map(r=>shape(r,10000))}))
       }
       draw()
     }).catch(()=>{wanted=false})
   }
-  // The period, and whether the view is short enough for the regions and roads of that time.
+  // The period, and whether the view is short enough for the regions and walls of that time.
   function state({years,together}){
     const now=period(map.periods,years,together),exact=Boolean(years)&&overlaps(now.years,years)&&(together||map.periods.filter(p=>p.years[0]>=years[0]&&p.years[1]<=years[1]).length<3)
     if(marked!==now&&!together)mark(now)
@@ -104,12 +99,6 @@ export function britainMap(draw){
       ctx.globalAlpha=solid*.85;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])
     }
     const width=Math.min(2.8,.4+near*.3)
-    if(size>24&&!view.city&&!view.noRoads)for(const [name,first,last,colour] of roads)if(within([first,last]))
-      for(const rank of [1,0]){
-        const lines=fine.roads[name].filter(r=>r.rank===rank&&(!rank||size>130)&&seen(r))
-        tappable(view,known[name],{lines,quiet:true})
-        stroke(lines,colour,rank?width*.55:width)
-      }
     if(size>18)for(const [kind,colour,wide,dash] of [['m',ink.military,width,[6,3]],['d',ink.wall,width*1.2,[2,4]],['w',ink.wall,width*1.5]]){
       if(kind==='m'&&view.noRoads)continue
       const lines=map.works.filter(w=>w.kind===kind&&within(w.years)&&seen(w))
@@ -241,8 +230,7 @@ export function britainMap(draw){
       return span
     }
     const extra=[
-      [first<43,ink.fort,'Hillforts','Wallburgen'],[first<=500&&last>=43,ink.roman,'Roman roads','Römerstraßen'],
-      [first<=1550&&last>=1300,ink.gough,'Roads of the Gough Map','Straßen der Gough-Karte'],[first<=1850&&last>=1726,ink.military,'Military roads','Militärstraßen']
+      [first<43,ink.fort,'Hillforts','Wallburgen'],[first<=1850&&last>=1726,ink.military,'Military roads','Militärstraßen']
     ].filter(e=>e[0])
     note.replaceChildren(
       ...Object.values(kinds).filter((_,i)=>map.places.some(p=>p.kind===Object.keys(kinds)[i]&&overlaps(p.years,marked.years))).map(([colour,...name])=>tone(colour,name[german])),
