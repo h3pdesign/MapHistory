@@ -1,0 +1,14 @@
+MtLatnija 14.329 35.977 Latnija Cave, Malta~Latnija-Höhle, Malta
+MtBorg 14.529 35.832 Borġ in-Nadur, Malta
+MtQajjet 14.386 35.886 Għajn Qajjet, Malta
+MtSilg 14.552 35.846 Tas-Silġ, Malta
+MtDomus 14.4 35.885 Melite (Rabat), Malta
+MtMdina 14.403 35.886 Mdina, Malta
+MtCitadel 14.239 36.046 Citadel of Gozo~Zitadelle von Gozo
+MtElmo 14.519 35.902 Fort St Elmo, Malta~Fort St. Elmo, Malta
+MtValletta 14.513 35.898 Valletta
+MtAqueduct 14.456 35.894 Wignacourt Aqueduct, Malta~Wignacourt-Aquädukt, Malta
+MtBighi 14.524 35.893 Grand Harbour, Malta~Großer Hafen, Malta
+MtMosta 14.426 35.91 Mosta, Malta
+MtRinella 14.533 35.894 Fort Rinella, Malta
+MtBirkirkara 14.462 35.896 Birkirkara, Malta

@@ -1,0 +1,71 @@
+NoFontenelle 0.766 49.530 Saint-Wandrille
+NoSeineMouth 0.200 49.430 Mouth of the Seine~Seinemündung
+NoJeufosse 1.550 49.033 Jeufosse
+NoOissel 1.092 49.342 Oissel
+NoOrleans 1.909 47.902 Orléans
+NoPoitiers 0.340 46.580 Poitiers
+NoCoutances -1.444 49.048 Coutances
+NoBayeux -0.703 49.276 Bayeux
+NoSaintLo -1.093 49.116 Saint-Lô
+NoChartres 1.488 48.447 Chartres
+NoRouen 1.099 49.443 Rouen
+NoNantes -1.550 47.216 Nantes
+NoLandevennec -4.267 48.293 Landévennec
+NoTrans -1.587 48.488 Trans-la-Forêt
+NoPeran -2.770 48.449 Camp de Péran
+NoGroix -3.460 47.638 Groix
+NoAvranches -1.357 48.686 Avranches
+NoPicquigny 2.142 49.945 Picquigny
+NoMont -1.511 48.636 Mont-Saint-Michel
+NoJumieges 0.819 49.432 Jumièges
+NoIvry 1.460 48.885 Ivry-la-Bataille
+NoFecamp 0.382 49.757 Fécamp
+NoBernay 0.598 49.090 Bernay
+NoFalaise -0.204 48.893 Falaise
+NoValognes -1.470 49.509 Valognes
+NoValEsDunes -0.170 49.100 Val-ès-Dunes
+NoCaen -0.370 49.183 Caen
+NoCaenAbbey -0.373 49.182 Caen · Saint-Étienne
+NoEu 1.420 50.048 Eu
+NoArques 1.128 49.881 Arques-la-Bataille
+NoDomfront -0.654 48.593 Domfront
+NoMortemer 1.549 49.765 Mortemer
+NoVaraville -0.159 49.254 Varaville
+NoLessay -1.529 49.219 Lessay
+NoLeMans 0.199 48.009 Le Mans
+NoDol -1.750 48.549 Dol
+NoBec 0.722 49.229 Le Bec
+NoPevensey 0.333 50.819 Pevensey
+NoWestminster -0.128 51.499 Westminster
+NoBattle 0.487 50.913 Battle Abbey
+NoExeter -3.530 50.726 Exeter
+NoYork -1.082 53.959 York
+NoLincoln -0.541 53.235 Lincoln
+NoCanterbury 1.083 51.280 Canterbury
+NoAbernethy -3.312 56.333 Abernethy
+NoNorwich 1.296 52.629 Norwich
+NoGerberoy 1.850 49.534 Gerberoy
+NoMantes 1.717 48.991 Mantes
+NoRochester 0.502 51.390 Rochester
+NoCarlisle -2.942 54.897 Carlisle
+NoGisors 1.773 49.280 Gisors
+NoNewForest -1.600 50.870 New Forest
+NoPortsmouth -1.091 50.800 Portsmouth
+NoTinchebray -0.734 48.763 Tinchebray
+NoBremule 1.375 49.323 Brémule
+NoBarfleur -1.264 49.690 Off Barfleur~Vor Barfleur
+NoBourgtheroulde 0.874 49.299 Bourgthéroulde
+NoSavigny -1.028 48.502 Savigny
+NoSaintEvroult 0.464 48.791 Saint-Évroult
+NoArundel -0.555 50.856 Arundel
+NoWallingford -1.123 51.603 Wallingford
+NoMontmirail 0.793 48.102 Montmirail
+NoDublin -6.267 53.344 Dublin
+NoWaterford -7.110 52.260 Waterford
+NoDover 1.321 51.129 Dover
+NoLouviers 1.166 49.214 Louviers
+NoGaillard 1.403 49.238 Château Gaillard
+NoCourcelles 1.742 49.260 Courcelles-lès-Gisors
+NoChalus 0.980 45.655 Châlus
+NoGoulet 1.405 49.165 Le Goulet
+NoTrim -6.790 53.554 Trim
