@@ -10,6 +10,7 @@ test('the borders follow the period that fills most of the visible years',()=>{
   for(const p of periods)assert.equal(period(periods,p.years),p)
   assert.equal(from(711,759),662)
   assert.equal(from(744,756),662)
+  assert.equal(from(1030,1050),1031)
   assert.equal(from(1174,1192),1151)
   assert.equal(from(1258,1258),1231)
 })

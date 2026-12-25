@@ -30,7 +30,8 @@ periods='''
 662 750 740|Umayyad caliphate|Kalifat der Umayyaden
 751 850 800|Early Abbasids|Frühe Abbasiden
 851 930 900|Regional dynasties|Regionale Dynastien
-931 1055 970|Three caliphates|Drei Kalifate
+931 1030 970|Three caliphates|Drei Kalifate
+1031 1055 1040|Taifas and early Seljuks|Taifas und frühe Seldschuken
 1056 1150 1090|Seljuks and Almoravids|Seldschuken und Almoraviden
 1151 1230 1180|Ayyubids and Almohads|Ayyubiden und Almohaden
 1231 1258 1250|The Mongol advance|Vormarsch der Mongolen'''
@@ -60,6 +61,7 @@ Qarmatians|Qarmatians|Qarmaten|2
 Sajid Dynasty|Sajids|Sadschiden|5
 Shirvan|Shirvan|Schirwan|1
 Buyid Dynasty|Buyids|Buyiden|5
+Uqaylid Dynasty|Uqaylids|Uqailiden|3
 Hamdanid Emirates|Hamdanids|Hamdaniden|4
 Ziyarid Dynasty|Ziyarids|Ziyariden|3
 Ghaznavid Empire|Ghaznavids|Ghaznawiden|1
@@ -78,6 +80,16 @@ Taifa of Tortosa|||2
 Taifa of Albarracín|||3
 Taifa of Dénia|||3
 Taifa of Alpuente|||4
+Taifa of Córdoba|Córdoba|Córdoba|1
+Taifa of Algeciras|||4
+Taifa of Arcos|||5
+Taifa of Carmona|||4
+Taifa of Morón|||2
+Taifa of Niebla|||4
+Taifa of Ronda|||3
+Taifa of Saltés and Huelva|||5
+Taifa of Santa Maria do Algarve|||4
+Taifa of Silves|||2
 Hammadid Dynasty|Hammadids|Hammadiden|3
 Zirid Dynasty|Zirids|Ziriden|5
 Najahid Dynasty|Najahids|Nadschahiden|5
@@ -450,4 +462,4 @@ def save(name,data):
     print(name,len(text)//1024,'KB,',len(gzip.compress(text.encode()))//1024,'KB compressed')
 save('map.json',{'periods':overview,'conquests':conquests,'routes':routes,'places':places,
     'regions':[[en,de,*at(where),float(room)] for en,de,where,room in rows(regions)]})
-save('detail.json',{'periods':coarse(detail,3),'conquests':finer})
+save('detail.json',{'periods':coarse(detail,4),'conquests':finer})
