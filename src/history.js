@@ -18,6 +18,7 @@ import {battleOf} from './battles/index.js'
 import {openLink} from './links.js'
 import {byRank,cluster,mix,spread,firstFrom,pickLabels,ticks,timeScale,zoomStep,chapterAt} from './historyIndex.js'
 import {setScene} from './music.js'
+import {readingTime} from './readingTime.js'
 import './history.css'
 import {withPro} from './pro.js'
 import {introduction} from './introduction.js'
@@ -224,8 +225,9 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     camera(...region().view)
   }
   function stop(){
-    clearInterval(playing)
+    clearTimeout(playing?.timer)
     playing=null
+    card.classList.remove('playing')
     stages.pause()
     days.pause()
     play.replaceChildren(createElement(Play),t('Play','Start'))
@@ -1186,11 +1188,16 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   scrub.oninput=()=>{stop();choose(rows[+scrub.value])}
   play.onclick=()=>{
     if(playing)return stop()
-    const step=()=>{
-      choose(rows[((selected?.index??-1)+1)%rows.length])
-      if(selected===rows.at(-1))stop()
+    const turn=playing={}
+    card.classList.add('playing')
+    const step=async()=>{
+      const row=rows[((selected?.index??-1)+1)%rows.length]
+      choose(row)
+      if(!row||row===rows.at(-1))return stop()
+      // The time to read begins once the text is there.
+      const text=await read('notes-'+row.note[0]).then(notes=>t(...notes[row.note[1]]),()=>'')
+      if(playing===turn)turn.timer=setTimeout(step,readingTime(title(row)+text,4500))
     }
-    playing=setInterval(step,4500)
     play.replaceChildren(createElement(Pause),'Pause')
     step()
   }

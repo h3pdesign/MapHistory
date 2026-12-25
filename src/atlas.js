@@ -18,6 +18,7 @@ import {islands} from './islands.js'
 import {closest,groups,maps} from './maps.js'
 import {cities,plans} from './plans.js'
 import {flow,still} from './flow.js'
+import {readingTime} from './readingTime.js'
 import {passage} from './stages.js'
 import {aqueducts,visible as aqueductsIn} from './aqueducts.js'
 import {hadriansWall,yearOf as wallIn} from './hadriansWall.js'
@@ -1292,13 +1293,14 @@ export function createAtlas(){
     }
     centreTrip()
   }
+  const tripReading=least=>readingTime(get('tripTitle').textContent+get('tripText').textContent,least)
   function tick(now){
     const dt=clamp(now-lastTick,0,80)
     lastTick=now
-    setTime(tour.time+dt*Number(get('tripSpeed').value)/6500)
+    setTime(tour.time+dt*Number(get('tripSpeed').value)/tripReading(6500))
     if(tour.time===stops.length-1){
       pauseTrip()
-      if(queueIndex+1<queue.length)advanceTimer=setTimeout(()=>playArchive(queue,queueIndex+1),3500/Number(get('tripSpeed').value))
+      if(queueIndex+1<queue.length)advanceTimer=setTimeout(()=>playArchive(queue,queueIndex+1),tripReading(3500)/Number(get('tripSpeed').value))
     }
     else animation=requestAnimationFrame(tick)
   }
