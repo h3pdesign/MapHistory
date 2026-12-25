@@ -1,0 +1,11 @@
+1690|Papin's steam piston|1712|Newcomen's atmospheric engine|Newcomen makes a working pump engine of the condensing steam under a piston.|Newcomen macht aus dem kondensierenden Dampf unter einem Kolben eine brauchbare Pumpmaschine.
+1712|Newcomen's atmospheric engine|1769|Watt's separate condenser|Watt repairs a model of Newcomen's engine and sees how much heat it wastes.|Watt repariert ein Modell von Newcomens Maschine und sieht, wie viel Wärme sie verschwendet.
+1769|Watt's separate condenser|1775|Cylinder boring machine|Only Wilkinson's machine bores cylinders round enough for Watt.|Erst Wilkinsons Maschine bohrt Zylinder rund genug für Watt.
+1849|Corliss steam engine|1854|Elder's compound marine engine|Two ways to use the expansion of steam: quick valves and a second cylinder.|Zwei Wege, die Dehnung des Dampfs zu nutzen: schnelle Ventile und ein zweiter Zylinder.
+1883|De Laval's steam turbine|1884|Steam turbine|One wheel at enormous speed, or many wheels in a row.|Ein Rad mit ungeheurem Tempo oder viele Räder hintereinander.
+1883|De Laval's steam turbine|1926|Liquid-fuel rocket|Goddard's rocket motor uses de Laval's nozzle.|Goddards Raketenmotor nutzt de Lavals Düse.
+1893|Diesel engine|1927|Bosch diesel injection pump|The small pump takes the diesel engine into lorries.|Die kleine Pumpe bringt den Dieselmotor in den Lastwagen.
+1927|Bosch diesel injection pump|1997|Common-rail diesel injection|From one pump piston for each cylinder to one pipe for all.|Von einem Pumpenkolben je Zylinder zu einem Rohr für alle.
+1044|A Song handbook records recipes for gunpowder|1232|Arrows of flying fire at Kaifeng|Gunpowder drives the arrows.|Schießpulver treibt die Pfeile.
+1232|Arrows of flying fire at Kaifeng|1805|Congreve rocket|The Chinese rocket travels west. Congreve copies Indian ones with iron tubes.|Die chinesische Rakete wandert nach Westen. Congreve ahmt indische mit Eisenrohren nach.
+1650|A book draws rockets in stages|1903|Theory of space flight|Tsiolkovsky later shows that only stages reach the speed for space.|Ziolkowski zeigt später, dass nur Stufen das Tempo für den Weltraum erreichen.

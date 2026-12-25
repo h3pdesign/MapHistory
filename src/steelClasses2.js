@@ -65,9 +65,28 @@ const palestro=at(mariapia,{L:64.8,B:12.9,deck:[[0,6]],funnels:[[.45,2.2,2.2,13]
 const affondatore={old:1,L:93.9,B:12.2,ram:4,paint:italian,deck:[[0,4.2]],guns:[[.22,0,4.5,0,'u10'],[.78,0,4.5,180,'u10']],funnels:[[.44,2.4,2.4,13],[.53,2.4,2.4,13]],masts:[[.34,24,'p',12],[.66,24,'p',12]],houses:[[.38,.6,5,4.2,2.4]],bridge:[.37,6.6,1],boats:[.56,.66,6.8]}
 const terribile=at(mariapia,{L:65.8,B:14.4,deck:[[0,6]],funnels:[[.45,2.4,2.4,14]],masts:rig(66,36,[.2,.95],[.55,1],[.82,.8]),battery:[[.26,.76,8,2.4,'cm']]})
 
-export const steel2={frigate,jylland,juel,radetzky,corvette,aviso,cannonboat,twodecker,ferdinand,habsburg:at(ferdinand,{paint:austrian([.35,.05,.035])}),kaisermax:at(kaisermax,{paint:austrian([.5,.32,.05])}),juan:at(kaisermax,{paint:austrian([.05,.12,.32])}),
+// 1914, off South America
+const goodhope={L:162.6,B:21.7,deck:[[0,9.6],[.74,7]],ram:1,guns:[[.175,0,10.6,0,'n1'],[.83,0,8.2,180,'n1']],funnels:[.335,.42,.505,.59].map(f=>[f,4.4,3.6,27]),masts:[[.265,48,'p',26],[.71,46,'p',24]],
+  houses:[[.25,.69,8,9.6,2.6],[.25,.29,7.6,12.2,3]],bridge:[.258,13,2],battery:[[.255,.33,2,3.9,'c6'],[.255,.33,2,7,'c6'],[.62,.69,2,3.9,'c6'],[.62,.69,2,7,'c6'],[.38,.57,4,9.8,'q3']],boats:[.36,.6,13.2],nets:1}
+const monmouth=at(goodhope,{L:141.3,B:20.1,guns:[[.18,0,10.2,0,'s62'],[.82,0,7.8,180,'s62']],deck:[[0,9.2],[.74,6.6]],funnels:[.35,.455,.56].map(f=>[f,4.8,3.6,25.5]),masts:[[.275,46,'p',25],[.7,44,'p',23]],
+  houses:[[.26,.67,8,9.2,2.6],[.26,.3,7.4,11.8,3]],bridge:[.268,12.6,2],battery:[[.27,.34,2,3.7,'c6'],[.27,.28,1,6.6,'c6'],[.62,.69,2,3.7,'c6'],[.68,.69,1,6.6,'c6'],[.4,.56,3,9.4,'q3']],boats:[.37,.58,12.8]})
+const scharnhorst={L:144.6,B:21.6,german:1,ram:1,deck:[[0,9],[.74,6.6]],guns:[[.195,0,10,0,'g21'],[.8,0,8,180,'g21']],funnels:[.335,.42,.505,.59].map(f=>[f,3.8,3.6,24]),masts:[[.275,42,'h',24],[.71,42,'p',23]],
+  houses:[[.25,.68,11,9,2.6],[.25,.3,8.4,11.6,2.8]],bridge:[.262,14,1],battery:[[.36,.62,2,7,'k21'],[.34,.64,3,3.8,'c6'],[.38,.6,4,9.2,'q3']],boats:[.38,.6,12],cranes:[[.46,1],[.46,-1]],nets:1}
+const glasgow={L:138.1,B:14.3,deck:[[0,7],[.2,4.6]],guns:[],funnels:[[.33,3.2,2.6,20],[.42,4,2.6,20],[.515,4,2.6,20],[.6,3.2,2.6,20]],masts:[[.265,42,'p',22],[.72,38,'p',0]],houses:[[.17,.29,6,7,2.6],[.69,.74,4.6,4.6,2.6]],bridge:[.245,9.6,2],
+  battery:[[.3,.68,5,4.8,'q4']],single:[[.13,7.2,0,'s6'],[.87,4.8,180,'s6']],boats:[.36,.58,7.4]}
+const otranto={L:163,B:19.5,deck:[[0,11.4],[.14,8.8],[.84,11]],guns:[],funnels:[[.42,5,4,27],[.57,5,4,27]],masts:[[.17,44,'p',26],[.8,42,'p',0]],houses:[[.24,.77,16,8.8,2.7],[.25,.75,15,11.5,2.7],[.27,.72,13,14.2,2.6]],bridge:[.275,16.8,1],
+  single:[[.1,11.5,0,'q4'],[.91,11.1,180,'q4']],battery:[[.17,.21,1,8.9,'q4'],[.8,.81,1,8.9,'q4']],boats:[.34,.68,17]}
+// 1939, River Plate
+const spee={L:186,B:21.7,german:1,deck:[[0,8.2],[.8,5.8]],guns:[[.225,0,9.8,0,'t28'],[.755,0,9.4,180,'t28']],funnels:[[.545,6.4,5.4,22]],masts:[[.395,38,'p',0],[.575,34,'p',0]],
+  houses:[[.29,.68,12.6,8.2,2.8],[.3,.44,9.6,11,2.8],[.36,.42,7.4,13.8,5.4],[.372,.408,5.8,19.2,6.4],[.366,.412,8.4,25.6,2.4],[.6,.66,8,11,3.2],[.61,.645,4.4,14.2,4]],battery:[[.33,.66,4,8.4,'k15']],boats:[.47,.58,11.6],cranes:[[.5,1],[.5,-1]],tubes:[.88]}
+const exeter={L:175.3,B:17.7,deck:[[0,9.4],[.62,6.8]],guns:[[.17,0,10.2,0,'e8'],[.245,0,12.8,0,'e8'],[.79,0,8.2,180,'e8']],funnels:[[.41,5.4,3.8,22],[.515,4.2,3.4,22]],masts:[[.36,40,'t',0],[.635,36,'t',0]],
+  houses:[[.29,.6,8.4,9.4,2.8],[.29,.345,8.6,12.2,3],[.295,.34,8,15.2,3],[.3,.33,6.6,18.2,2.8],[.64,.73,6,6.8,3.4]],battery:[[.44,.5,2,9.6,'q4']],boats:[.54,.6,10.4],cranes:[[.56,1]],tubes:[.63]}
+const ajax={L:169,B:17,deck:[[0,8.8],[.64,6.2]],guns:[[.16,0,9.6,0,'l6'],[.225,0,12.2,0,'l6'],[.745,0,9.8,180,'l6'],[.82,0,7.4,180,'l6']],funnels:[[.445,8.4,4.4,22]],masts:[[.35,40,'t',0],[.61,38,'t',0]],
+  houses:[[.27,.58,8,8.8,2.8],[.275,.33,8.4,11.6,3],[.28,.325,7.8,14.6,3],[.285,.315,6.4,17.6,2.8],[.65,.72,6,6.2,3.6]],battery:[[.49,.55,2,9,'q4']],boats:[.38,.42,10.4],cranes:[[.57,1]],tubes:[.6]}
+
+export const steel2={goodhope,monmouth,scharnhorst,glasgow,otranto,spee,exeter,ajax,frigate,jylland,juel,radetzky,corvette,aviso,cannonboat,twodecker,ferdinand,habsburg:at(ferdinand,{paint:austrian([.35,.05,.035])}),kaisermax:at(kaisermax,{paint:austrian([.5,.32,.05])}),juan:at(kaisermax,{paint:austrian([.05,.12,.32])}),
   eugen:at(kaisermax,{paint:austrian([.06,.22,.08])}),drache:at(drache,{paint:austrian([.34,.31,.27])}),salamander:at(drache,{paint:austrian([.3,.14,.04])}),reditalia,mariapia,carignano:at(mariapia,{L:75.8,B:15.1}),palestro,affondatore,terribile,
   mikasa,shikishima,fuji,nisshin,kasuga,asama,izumo,yakumo,azuma,chitose,naniwa,niitaka,destroyer,borodino,oslyabya,sissoi,navarin,nakhimov,nikolai,ushakov,apraxin,oleg,aurora,donskoi,monomakh,izumrud,svetlana,steamer,
   kamchatka:at(steamer,{L:85,B:15.2,deck:[[0,8],[.2,6],[.84,7.6]],funnels:[[.48,4,3.2,20]],masts:[[.22,34,'p',0],[.72,34,'p',0]],houses:[[.34,.62,10,6,5]],bridge:[.37,11,1],boats:[.42,.58,11.4]}),
   ruDestroyer:at(destroyer,{L:64,B:6.4,paint:russia})}
-export const gunTypes2={u10:[7,7,2.6,2,2.6,.34,140],n6:[5.4,4.8,2.3,2,5.2,.17,120],cm:[1.4,1.4,1.2,1,1.8,.3,40]}
+export const gunTypes2={s62:[5.4,5,2.4,2,4.8,.18,130],g21:[7.4,6.4,2.6,2,6.6,.28,130],k21:[3.4,3.4,2.4,1,6,.28,70],t28:[10.8,10.4,3,3,11,.4,140],k15:[3.2,3.2,2.4,1,5.6,.2,120],e8:[7,6.4,2.6,2,7.4,.28,140],l6:[5.4,5.4,2.4,2,5.4,.2,140],u10:[7,7,2.6,2,2.6,.34,140],n6:[5.4,4.8,2.3,2,5.2,.17,120],cm:[1.4,1.4,1.2,1,1.8,.3,40]}

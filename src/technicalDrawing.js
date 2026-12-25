@@ -33,7 +33,7 @@ function enlarge(src,name){
 }
 /**
  * A technical drawing on white paper with its origin, and a large view on tap. Texts are pairs of English and German.
- * kind is 'original' or 'redrawn'. parts explains the letters or numbers in the drawing: [mark, English, German].
+ * kind is 'original', 'print' for a later engraving in an old book, or 'redrawn'. parts explains the letters or numbers in the drawing: [mark, English, German].
  */
 export function technicalDrawing({picture,title,kind,credit,licence,source,parts=[]}){
   const el=document.createElement('figure'),open=document.createElement('button'),words=document.createElement('figcaption'),label=document.createElement('strong'),name=t(...title)
@@ -42,7 +42,7 @@ export function technicalDrawing({picture,title,kind,credit,licence,source,parts
   open.setAttribute('aria-label',t('Enlarge the drawing: ','Zeichnung vergrößern: ')+name)
   open.append(Object.assign(new Image(),{src:picture,alt:name,decoding:'async'}),createElement(ZoomIn))
   open.onclick=()=>enlarge(picture,name)
-  label.textContent=kind==='original'?t('Original drawing','Originalzeichnung'):t('Redrawn after the original','Nach dem Original neu gezeichnet')
+  label.textContent=kind==='original'?t('Original drawing','Originalzeichnung'):kind==='print'?t('Later engraving','Späterer Stich'):t('Redrawn','Neu gezeichnet')
   label.className=kind
   words.append(label,' ',name+'. ',credit?t(...[credit].flat().length>1?credit:[credit,credit])+' · ':'',licence==='Public domain'?t(licence,'gemeinfrei'):licence||'',source?' · ':'',source?link(t('Source','Quelle')+' ↗︎',source):'')
   el.append(open,words)
