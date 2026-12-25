@@ -1,7 +1,7 @@
 import {cathedrals} from '../cathedralPlans.js'
 
 export default {
-  id:'gothic',year:1250,group:'medieval',label:['1135–1550 · Gothic cathedrals','1135–1550 · Gotische Kathedralen'],
+  id:'gothic',year:1250,theme:'culture',group:'medieval',label:['1135–1550 · Gothic cathedrals','1135–1550 · Gotische Kathedralen'],
   author:'MapHistory',credit:'MapHistory / Natural Earth',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#gothic-cathedrals',
   area:{id:'ï',name:['Gothic cathedrals','Gotische Kathedralen'],view:[5,48.5,9],years:[1135,1550]},
   // The churches lie over the maps of their time and never replace them.

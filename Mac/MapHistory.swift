@@ -60,6 +60,9 @@ struct MapWindow: View {
                     Button(session.language == "de" ? "Genealogie" : "Genealogy", systemImage: "crown") { session.send("genealogyView") }
                 }
                 ToolbarItem {
+                    Button(session.language == "de" ? "Kunst und Musik" : "Art and music", systemImage: "paintpalette") { session.send("artView") }
+                }
+                ToolbarItem {
                     Button(session.language == "de" ? "Archäologie" : "Archaeology", systemImage: "building.columns") { session.send("browse") }
                         .keyboardShortcut("f")
                 }

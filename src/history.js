@@ -23,8 +23,11 @@ import {withPro} from './pro.js'
 import {introduction} from './introduction.js'
 import {fold,layerRow,shorten,tabs} from './historyPanel.js'
 import {fetch} from './files.js'
+import {creditOf,loadArt} from './artData.js'
 
 const t=(a,b)=>language==='en'?a:b
+// The mark of works of art and music. An event with this mark alone shows in other themes only when the switch is on.
+const ART='œ'
 const categories={
   b:['Battles','Schlachten','#bb3826',Swords],w:['Naval battles','Seeschlachten','#1f3a73',Anchor],s:['Shipwrecks','Schiffswracks','#0a7886',Amphora],
   p:['Politics','Politik','#6f4aaa',Landmark],
@@ -98,6 +101,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       <label><input id="majorEvents" type="checkbox"><span></span></label>
       <label><input id="inventions" type="checkbox" checked><span></span></label>
       <button id="allInventions"></button>
+      <label><input id="artEvents" type="checkbox"><span></span></label>
       <div id="historyCount" role="status"></div><div id="historyResults"></div>
       <button id="historyDB"></button><small></small>
     </div>`
@@ -118,7 +122,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   card.innerHTML='<button id="hideEvent"></button><div class="placePicker"></div><div class="placeBody"></div><button class="aboutTown" hidden></button>'
   map.append(markers,tip,card)
   const q=id=>el.querySelector('#'+id)
-  const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents'),inventions=q('inventions'),allRoutes=q('allRoutes'),europeRoads=q('europeRoads'),allRoads=q('allRoads'),allRails=q('allRails'),smallTowns=q('smallTowns'),protestants=q('protestantAreas'),catholics=q('catholicAreas')
+  const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents'),inventions=q('inventions'),arts=q('artEvents'),allRoutes=q('allRoutes'),europeRoads=q('europeRoads'),allRoads=q('allRoads'),allRails=q('allRails'),smallTowns=q('smallTowns'),protestants=q('protestantAreas'),catholics=q('catholicAreas')
   const scrub=q('eventScrub'),play=q('eraPlay'),results=q('historyResults'),count=q('historyCount')
   for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
   const lanes=q('eraLanes'),overview=q('eraOverview')
@@ -244,6 +248,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
         for(const b of topics.children)b.setAttribute('aria-pressed',!b.dataset.topic)
         major.checked=false
         if(row[2].includes('9'))inventions.checked=true
+        if(row[2]===ART)arts.checked=true
         await filter()
       }
       visit(row)
@@ -260,6 +265,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   // Buttons to the themes before, beside and after this one.
   function relatives(){
+    // The colour of the group to which the theme belongs, as on the start page.
+    area.style.setProperty('--tone',areaGroups.find(g=>g.areas.some(({id})=>id===area.value))?.tone||'transparent')
     const box=panel.querySelector('.relatedThemes'),found=related(area.value),list=make('div')
     box.hidden=!found.length
     list.className='campaigns'
@@ -310,6 +317,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     catholics.nextElementSibling.textContent=t('Catholic','Katholisch')
     offerFaiths();offerIce()
     inventions.nextElementSibling.textContent=t('Inventions','Erfindungen')
+    arts.nextElementSibling.textContent=t('Art and music','Kunst und Musik')
     q('allInventions').replaceChildren(createElement(LayoutGrid),t('Browse all inventions','Alle Erfindungen durchblättern'))
     panel.querySelector('[data-pane=events]>small').textContent=t('Selected events · approximate locations. Drag the timeline to move through the years. The lower strip chooses how many are visible.','Auswahl · ungefähre Orte. Ziehen Sie die Zeitleiste, um durch die Jahre zu gehen. Der untere Streifen bestimmt, wie viele sichtbar sind.')
     q('historyDB').textContent=t('Download SQLite','SQLite laden')
@@ -467,6 +475,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       for(const b of topics.children)b.setAttribute('aria-pressed',false)
       major.checked=false
       if(row[2].includes('9'))inventions.checked=true
+      if(row[2]===ART)arts.checked=true
       area.value='A'
       await enter()
     }
@@ -479,6 +488,36 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     figure.className='inventionDrawing'
     figure.append(img,make('figcaption',patent?t('Patent drawing, US ','Patentzeichnung, US ')+name[0].toLocaleString(language)+' ('+name[1]+')':t('Simplified drawing','Vereinfachte Zeichnung')))
     return figure
+  }
+  // The pictures of a work or a musician, each leading to its page in the section Art and music.
+  async function artworks(section,row){
+    const data=await loadArt().catch(()=>null),items=data?.events.get(row[0]+' '+row[9])
+    if(!items||!section.isConnected)return
+    const [first]=items,p=section.querySelector('p'),shown=first.id?first:first.person.p?first.person:null
+    if(shown){
+      const figure=make('figure'),b=make('button'),img=Object.assign(new Image(),{alt:t(...shown.n),src:'./art/'+(first.id?'works/'+first.id:'artists/'+first.by)+'.webp'})
+      figure.className='inventionDrawing artwork'
+      b.append(img)
+      b.onclick=()=>openArt(first)
+      figure.append(b,creditOf(shown.p,data.licences))
+      p.before(figure)
+    }
+    const box=make('div'),list=make('div')
+    box.className='connected'
+    list.className='campaigns'
+    list.append(...[...new Set(items.map(i=>i.id&&(items.length>1||!i.known)?i:i.known?i.person:null))].filter(Boolean).map(x=>{
+      const b=make('button',t(...x.n))
+      b.prepend(createElement(Palette))
+      b.onclick=()=>openArt(x)
+      return b
+    }))
+    box.append(make('strong',t('In Art and music','In Kunst und Musik')),list)
+    section.querySelector(':scope>a[target]').before(box)
+    function openArt(x){
+      stop()
+      openLink(x.id?'#art?work='+x.id:(x.kind||x.person.kind)==='musician'?'#music?person='+keyOf(x):'#art?person='+keyOf(x))
+    }
+    function keyOf(x){return x.by||Object.keys(data.people).find(key=>data.people[key]===x)}
   }
   // Events before and after an invention, and the themes to which it belongs.
   async function connections(section,row,ties){
@@ -495,7 +534,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
         box.append(b)
       }
     }
-    const themes=row[2].includes('9')?areas.filter(({id})=>row[2].includes(id)&&!'AUMn9'.includes(id)&&id!==area.value):[]
+    const themes=/[9œ]/.test(row[2])?areas.filter(({id})=>row[2].includes(id)&&!'AUMn9'.includes(id)&&id!==area.value):[]
     if(themes.length){
       const list=make('div')
       list.className='campaigns'
@@ -506,7 +545,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       }))
       box.append(make('strong',t('Part of these themes','Teil dieser Themen')),list)
     }
-    if(box.childElementCount)section.querySelector('a[target]').before(box)
+    if(box.childElementCount)section.querySelector(':scope>a[target]').before(box)
   }
   async function note(section,row){
     section.innerHTML='<small></small><h2></h2><p></p><div class="tripLinks" hidden><button class="followRoute" hidden></button><a class="openRoute" hidden></a></div><a target="_blank" rel="noopener" hidden></a>'
@@ -546,7 +585,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       a.href=url
       a.textContent=(source?source+' · ':'')+new URL(url).hostname.replace(/^www\./,'')+' ↗︎'
       if(picture)p.before(drawing(picture,row))
-      if(picture||ties)connections(section,row,ties)
+      if(row[2].includes(ART))artworks(section,row)
+      if(picture||ties||row[2].includes(ART))connections(section,row,ties)
       families(section,row)
       if(!route)return
       const links=section.querySelector('.tripLinks'),page=links.querySelector('.openRoute')
@@ -680,7 +720,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       return b
     }))
     box.append(make('strong',t('Family trees','Stammbäume')),list)
-    section.querySelector('a[target]').before(box)
+    section.querySelector(':scope>a[target]').before(box)
   }
   function heading(){
     q('familyTrees').hidden=!rulingYear()
@@ -730,7 +770,11 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       if(token!==version)return
       const covered=covering(area.value),shown=inventions.checked||area.value==='9'
       inventions.disabled=area.value==='9'
-      scope=all.filter(r=>(area.value==='A'||r[2].includes(area.value)||r[2].includes('9')&&covered(r))&&(shown||!r[2].includes('9'))&&(!topic||topic===r[3]||topic==='b'&&r[3]==='w')&&(!major.checked||r[4]===2)&&terms.every(w=>r.text.includes(w)))
+      arts.disabled=area.value===ART
+      const matching=art=>all.filter(r=>(area.value==='A'||r[2].includes(area.value)||(r[2].includes('9')||r[2]===ART)&&covered(r))&&(shown||!r[2].includes('9'))&&(art||r[2]!==ART)&&(!topic||topic===r[3]||topic==='b'&&r[3]==='w')&&(!major.checked||r[4]===2)&&terms.every(w=>r.text.includes(w)))
+      scope=matching(arts.checked||arts.disabled)
+      // A search for a painter or composer finds the works even while the switch is off.
+      if(!scope.length&&terms[0])scope=matching(true)
       if(range&&!stages.plan&&(!scope.length||range[1]<extent()[0]||range[0]>extent()[1]))range=null
       slice()
     }catch(e){count.textContent=t('Could not load timeline','Zeitleiste nicht verfügbar');console.error(e)}
@@ -1027,6 +1071,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     ctx.textBaseline='alphabetic'
     return boxes
   }
+  let quiet=false,routesBefore=true
   function enter(){
     if(search.value.trim())pages.open('events')
     stages.close()
@@ -1036,6 +1081,12 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     const kept=area.value==='A'&&!preset&&range
     preset=!kept&&!search.value.trim()&&!!region().years
     range=search.value.trim()?null:kept||region().years||null
+    // The routes of every army and ship would lie over the works, so this theme begins without them.
+    if((area.value===ART)!==quiet){
+      quiet=!quiet
+      if(quiet)routesBefore=allRoutes.checked
+      allRoutes.checked=!quiet&&(routesBefore||allRoutes.checked)
+    }
     home()
     return filter()
   }
@@ -1047,7 +1098,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     for(const b of topics.children)b.setAttribute('aria-pressed',b.dataset.topic===topic)
     filter()
   }
-  major.onchange=inventions.onchange=filter
+  major.onchange=inventions.onchange=arts.onchange=filter
   // A second switch beside the years, only there once they reach the first railways.
   function offerRails(){
     const button=q('eraRails')
@@ -1184,7 +1235,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   async function openEvent(key){
     const row=(await records()).find(r=>r[0]+' '+r[9]===key)
-    if(row)await visit(row,'A')
+    if(row)await visit(row,row[2]===ART?ART:'A')
   }
   return {render,openYears,openEvent,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.

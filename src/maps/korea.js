@@ -1,5 +1,5 @@
 export default {
-  id:'korea',year:1443,group:'medieval',label:['Korean history · Korea through the ages','Koreanische Geschichte · Korea im Wandel der Zeit'],
+  id:'korea',year:1443,theme:'countries',group:'medieval',label:['Korean history · Korea through the ages','Koreanische Geschichte · Korea im Wandel der Zeit'],
   author:'OpenStreetMap · Overture Maps · Wikidata',credit:'© OpenStreetMap / Overture Maps / Wikidata / MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#korean-history',
   area:{id:'o',name:['Korea','Korea'],view:[127.6,38.2,14.5]},
   rivers:[124,33,131,43.1,130],

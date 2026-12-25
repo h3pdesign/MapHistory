@@ -4,7 +4,8 @@ import {regions,studyRegions} from '../src/regions.js'
 import {category,colors,period,periods,shapes as pictograms,sitePeriod} from '../src/symbols.js'
 import {readDEM,readDetail} from '../src/geo.js'
 import {fromGrid} from '../src/relief.js'
-import {deflateRawSync} from 'node:zlib'
+import {promisify} from 'node:util'
+import {deflateRaw,deflateRawSync} from 'node:zlib'
 import {battles,loadBattle} from '../src/battles/index.js'
 import {fleetOf} from '../src/fleet.js'
 import {demCredit} from '../src/export.js'
@@ -375,3 +376,10 @@ await save('questions',{
     charts:['en','de'].map(lang=>shapes(chart(q.id,results,lang)))})),
   gaps:content.luecken.map(l=>[l.en,l.de]),sources:content.quellen.map(q=>q[0])
 })
+
+// Pack what is not compressed yet. CollectionFiles in TV/Collections.swift unpacks it and lists the same kinds of files.
+const packed=/\.(json|levels|course|coast|coastindex|shoal|hull|rope|mesh|index|rgba)$/
+const files=(await readdir(out,{recursive:true})).filter(file=>packed.test(file)),pack=promisify(deflateRaw)
+await Promise.all(Array.from({length:8},async()=>{
+  for(let file;file=files.pop();)await writeFile(out+'/'+file,await pack(await readFile(out+'/'+file)))
+}))

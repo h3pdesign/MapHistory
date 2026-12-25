@@ -17,7 +17,7 @@ const look={
   ]
 }
 export default {
-  id:'iran',year:-500,group:'ancient',label:['700 BCE–1925 · Persian empires','700 v. Chr.–1925 · Persische Reiche'],
+  id:'iran',year:-500,theme:'countries',group:'ancient',label:['700 BCE–1925 · Persian empires','700 v. Chr.–1925 · Persische Reiche'],
   author:'Cliopatria · Natural Earth · MapHistory',credit:'Cliopatria · MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#persian-empires',
   area:{id:'4',name:['Persian empires','Persische Reiche'],view:[53,33,4],years:[-700,1925]},
   // land is Iran itself, so that maps of its neighbours stay.

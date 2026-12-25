@@ -90,3 +90,5 @@
 }
 .tabbed .brand:focus-visible,.sectioned .brand:focus-visible{outline:2px solid #116654;outline-offset:4px;border-radius:4px}
 .tabbed .brand:not(#_){color:#18231f;text-decoration:none}
+/* Eight tabs leave no room for the words beside the two globe buttons. */
+@media(min-width:901px) and (max-width:1300px){#atlas.tabbed .projections span{display:none}}

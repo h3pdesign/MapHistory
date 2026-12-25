@@ -156,6 +156,19 @@ export const battles=[
     sides:['Americans against Germany','Amerikaner gegen Deutschland'],outcome:['The first wave is shot down at low tide. Small groups climb the bluffs between the strongpoints and save the landing.','Die erste Welle wird bei Niedrigwasser zusammengeschossen. Kleine Gruppen ersteigen die Hänge zwischen den Stützpunkten und retten die Landung.']}
 ]
 
+// The groups of the battles in their order, each with its colour and,
+// where the name is long, a short one for the start page. A war without a battle is left out.
+export const wars=[
+  {name:'Thirty Years’ War',tone:'#8f5b10',fits:b=>b.year<1649},
+  {name:'Napoleonic battles at sea',short:['Napoleon at sea','Napoleon zur See'],tone:'#1a6c80',fits:b=>b.sea&&!b.apart&&b.year<1816,sea:true},
+  {name:'Other naval battles, 1799–1815',short:['Naval 1799–1815','Seekrieg 1799–1815'],tone:'#116654',fits:b=>b.apart&&b.year<1816,sea:true},
+  {name:'Napoleonic battles on land',short:['Napoleon on land','Napoleon an Land'],tone:'#2a6099',fits:b=>!b.sea&&b.year>1790&&b.year<1816},
+  {name:'American Civil War',tone:'#a03a3f',fits:b=>b.year>1860&&b.year<1866},
+  {name:'Franco-Prussian War',tone:'#64509c',fits:b=>b.year===1870},
+  {name:'First World War',tone:'#9a3f78',fits:b=>b.year>1913&&b.year<1919},
+  {name:'Second World War',tone:'#5d6470',fits:b=>b.year>1938&&b.year<1946}
+]
+
 // near lists more places of the same battle whose events open it.
 // Naval battles have the kind w. The battle that an event of History of the World describes, if it has its own page.
 export const battleOf=([year,,,kind,,lon,lat])=>kind==='b'||kind==='w'?battles.find(b=>b.year===year&&[b.at,...b.near||[]].some(([x,y])=>Math.hypot((x-lon)*.65,y-lat)<.06)):undefined

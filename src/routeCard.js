@@ -98,7 +98,7 @@ export function eventsAlong(rows,points,[from,to]){
   if(to-from>LONG)return []
   const wide=Math.max(.12,Math.min(.8,kilometres(points)/111*.04)),found=[]
   for(const row of rows){
-    if(row[0]<from||row[0]>to||row[3]==='d'||row[2].includes('9'))continue
+    if(row[0]<from||row[0]>to||row[3]==='d'||row[2].includes('9')||row[2]==='œ')continue
     const [lon,lat]=[row[5],row[6]],flat=Math.cos(lat*Math.PI/180)
     // Longitudes of a route can continue beyond the date line.
     const near=[-360,0,360].some(turn=>{

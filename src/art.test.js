@@ -1,0 +1,31 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFile,readdir} from 'node:fs/promises'
+
+const read=async path=>JSON.parse(await readFile(new URL('../public/'+path,import.meta.url)))
+const {licences,museums,people,works,pieces}=await read('art/art.json')
+const {pages}=await read('history/manifest.json')
+const events=new Map((await Promise.all(Array.from({length:pages.length},(_,i)=>read(`history/index-${i}.json`)))).flat().map(r=>[r[0]+' '+r[9],r]))
+
+test('every work and musician has texts, a museum and a picture that may be shown',async()=>{
+  const files=new Set([...(await readdir(new URL('../public/art/works',import.meta.url))).map(f=>'works/'+f),...(await readdir(new URL('../public/art/artists',import.meta.url))).map(f=>'artists/'+f)])
+  const shown=[...works.map(w=>['works/'+w.id,w]),...Object.entries(people).filter(([,p])=>p.p).map(([key,p])=>['artists/'+key,p])]
+  for(const [name,{p:[file,,licence]}] of shown){
+    assert.ok(files.has(name+'.webp')&&files.has(name+'-s.webp')&&file,name)
+    assert.match(licences[licence][0],/^(Public domain|No restrictions|CC0|CC BY(-SA)? \d)/,name)
+  }
+  assert.equal(files.size,2*shown.length)
+  for(const x of [...works,...pieces,...Object.values(people)])assert.ok(x.n.every(Boolean)&&x.t.length===2&&x.t.every(Boolean),x.n[0])
+  for(const w of works)assert.ok(people[w.by]&&(w.m==='street'||museums[w.m]),w.id)
+  assert.equal(new Set(works.map(w=>w.id)).size,works.length)
+})
+test('every work and piece leads to its event on the globe',()=>{
+  for(const x of [...works,...pieces]){
+    const key=x.e||x.y+' '+(x.by.startsWith('anon-')?'':people[x.by].n[0]+': ')+x.n[0]
+    assert.ok(events.get(key)?.[2].includes('œ'),key)
+  }
+})
+test('recordings on the pages of musicians exist',async()=>{
+  const known=new Set(JSON.parse(await readFile(new URL('./pieces.json',import.meta.url))).map(p=>p.id))
+  for(const p of Object.values(people))for(const id of p.listen||[])assert.ok(known.has(id),id)
+})

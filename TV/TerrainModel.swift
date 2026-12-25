@@ -8,7 +8,7 @@ final class Elevation: Sendable {
     let levels:[UInt16]
 
     init?(_ name:String,_ grid:Grid) {
-        guard let data=try? Data(contentsOf:CollectionFiles.url(name+".levels")),data.count==2*grid.nx*grid.ny else {return nil}
+        guard let data=CollectionFiles.data(name+".levels"),data.count==2*grid.nx*grid.ny else {return nil}
         self.grid=grid
         levels=data.withUnsafeBytes { raw in (0..<grid.nx*grid.ny).map { UInt16(littleEndian:raw.loadUnaligned(fromByteOffset:2*$0,as:UInt16.self)) } }
     }

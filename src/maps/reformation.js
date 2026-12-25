@@ -10,7 +10,7 @@ const look={
   fine:true,faith:true,own:()=>false,towns:true
 }
 export default {
-  id:'reformation',year:1560,group:'modern',label:['1517–1618 · Reformation','1517–1618 · Reformation'],
+  id:'reformation',year:1560,theme:'culture',group:'modern',label:['1517–1618 · Reformation','1517–1618 · Reformation'],
   author:'OpenHistoricalMap · Cliopatria · MapHistory',credit:'OpenHistoricalMap / Cliopatria / Cantoni et al. / Natural Earth / MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#reformation',
   area:{id:'í',name:['Reformation','Reformation'],view:[10,50.5,6]},
   span:[1517,1618],box:[-25,35,46,71],over:true,routes:'reformation',

@@ -1,5 +1,5 @@
 export default {
-  id:'russia',year:1547,group:'modern',label:['1462–1917 · Russian Empire','1462–1917 · Russisches Reich'],
+  id:'russia',year:1547,theme:'countries',group:'modern',label:['1462–1917 · Russian Empire','1462–1917 · Russisches Reich'],
   author:'OpenHistoricalMap · Cliopatria · Natural Earth · MapHistory',credit:'OpenHistoricalMap · Cliopatria · MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#russian-empire',
   area:{id:'r',name:['Russian Empire','Russisches Reich'],view:[88,58,1.9],years:[1462,1917]},
   // Events of other themes reach from Kievan Rus to the Soviet Union, the map from 1462 to 1917.

@@ -1,47 +1,77 @@
 import {createElement,ArrowRight,Coffee,HandHeart,Heart,Search,Wallet} from 'lucide'
 import {language,onLanguage,languageButton,t as label} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
-import {battles} from './battles/index.js'
+import {battles,wars} from './battles/index.js'
 import './battles/tones.js'
 import {regions,studyRegions} from './regions.js'
 import german from './research.de.json'
 import {areaGroups} from './maps.js'
 import {app,macApp,touchApp} from './app.js'
 import {links,sectionOf} from './links.js'
+import {journeyGroups} from './startJourneys.js'
 import './start.css'
 import {fetch} from './files.js'
 
 const t=(en,de)=>language==='de'?de:en
 const number=n=>n.toLocaleString(language==='de'?'de':'en')
-// Everything the app offers. Each entry opens its view directly.
+const bce=y=>(y<=-10000?number(-y):-y)+t(' BCE',' v. Chr.')
+/** Years of a theme, such as "221 BCE – 220" or "1839 to today". */
+export const spanText=([from,to])=>{
+  const first=from<0?bce(from):String(from)
+  if(to>=2020)return first+t(' to today',' bis heute')
+  return from<0&&to<0?-from+'–'+bce(to):from<0?first+' – '+to:from===to?first:from+'–'+to
+}
+const inGerman=years=>language==='de'?years.replace('BCE','v. Chr.').replace('c. ','ca. '):years
+const atlasSheets=[['spruner500','c. 500','Spruner'],['janvier1762','1762','Janvier'],['europe1812','1812','Andriveau-Goujon'],['sduk1844','1844','SDUK'],['rand1912','1912','Rand McNally']]
+// Wars with few battles share a tab.
+const warTabs=()=>{
+  const groups=wars.map(({name,short,tone,fits})=>({name:short?t(...short):label(name),tone,rows:battles.filter(fits)})).filter(g=>g.rows.length)
+  const late=groups.filter(({rows})=>rows[0].year>1865),years=late.flatMap(g=>g.rows.map(b=>b.year))
+  return [...groups.filter(g=>!late.includes(g)),...late.length?[{name:Math.min(...years)+'–'+Math.max(...years),tone:late[0].tone,rows:late.flatMap(g=>g.rows)}]:[]]
+    .map(g=>({...g,rows:g.rows.map(b=>[b.name[language==='de'?1:0],b.year,'#'+b.id])}))
+}
+// Everything the app offers. Each entry opens its view directly. A section with tabs has a row of its own. Each tab is
+// {name,tone,rows} with rows of [name, years, address], where tone colours it. first is the tab open at the start and
+// more holds links beside the title. The others are small cards of equal height with at most four links, [name, address],
+// and one short sentence. Cards of the same row stand side by side: 'archive' or 'culture' (art, music, people, inventions), at most four.
+// Their covers in public/start measure 1000 x 500 pixels.
 const sections=()=>[
   {id:'history',name:t('History of the World','Weltgeschichte'),
     text:t('Battles, politics, nature, inventions, people and culture on a globe with a timeline.','Schlachten, Politik, Natur, Erfindungen, Menschen und Kultur auf einem Globus mit Zeitleiste.'),
-    groups:[
-      ...areaGroups.map(({name,areas})=>[t(...name),areas.map(({id,name})=>[t(...name),'?area='+id])]),
-      [t('Old maps of Europe','Alte Europakarten'),[['spruner500','c. 500','ca. 500'],['janvier1762','1762'],['europe1812','1812'],['sduk1844','1844'],['rand1912','1912']].map(([chart,en,de=en])=>[t(en,de),'?area=U&chart='+chart])]
+    more:areaGroups[0].areas.map(({id,name})=>[t(...name),'?area='+id]),
+    tabs:[
+      ...areaGroups.slice(1).map(({name,tone,areas,spans})=>({name:t(...name),tone,rows:areas.map(({id,name},i)=>[t(...name),spans[i]?spanText(spans[i]):'','?area='+id])})),
+      {name:t('Old maps','Alte Karten'),tone:'#5d6470',rows:atlasSheets.map(([chart,year,author])=>[t('Europe ','Europa ')+inGerman(year),author,'?area=U&chart='+chart])}
     ]},
   {id:'expeditions',name:'Discovering the World',
-    text:t('Voyages by sea, river, land and ice. Follow a journey stop by stop or compare several.','Reisen über See, Flüsse, Land und Eis. Folgen Sie einer Reise von Station zu Station oder vergleichen Sie mehrere.'),
-    groups:[[t('Journeys','Reisen'),[[t('Cook and Forster','Cook und Forster'),''],[t('Viking voyages','Fahrten der Wikinger'),'?list&q=viking'],[t('Search all expeditions','Alle Expeditionen durchsuchen'),'?list']]],
-      [t('By type','Nach Art'),[['sea','Sea','Seefahrt'],['river','River','Fluss'],['land','Land','Landweg'],['polar','Polar','Polarreise'],['air','Air','Luftfahrt']].map(([mode,en,de])=>[t(en,de),'?list='+mode])]]},
+    text:t('Voyages by sea, river, land, ice and air. Follow a journey stop by stop or compare several.','Reisen über See, Flüsse, Land, Eis und durch die Luft. Folgen Sie einer Reise von Station zu Station oder vergleichen Sie mehrere.'),
+    more:[[t('All expeditions','Alle Expeditionen'),'?list']],first:2,
+    tabs:journeyGroups.map(({name,tone,rows})=>({name:t(...name),tone,rows:rows.map(([id,years,en,de=en])=>[t(en,de),inGerman(years),'?route='+id])}))},
   {id:'battles',name:t('Battles','Schlachten'),
-    text:t('The Thirty Years’ War, the Napoleonic Wars, the American Civil War, 1870 and Jutland on old plans and real terrain, animated phase by phase.','Dreißigjähriger Krieg, Napoleonische Kriege, Amerikanischer Bürgerkrieg, 1870 und Skagerrak auf alten Plänen und echtem Gelände, Phase für Phase animiert.'),
-    groups:[['',battles.map(b=>[`<b>${b.year}</b> `+b.name[language==='de'?1:0],'#'+b.id])]]},
-  {id:'maps',name:t('Regional maps in 3D','Regionale Karten in 3D'),
+    text:t('Old plans, real terrain and the open sea, animated phase by phase.','Alte Pläne, echtes Gelände und offene See, Phase für Phase animiert.'),
+    more:[[t('All battles','Alle Schlachten'),'']],first:3,tabs:warTabs()},
+  {id:'maps',row:'archive',name:t('Regional maps in 3D','Regionale Karten in 3D'),
     text:t('Old map sheets on terrain, archaeological sites, measuring, import and export.','Alte Kartenblätter auf Gelände, archäologische Fundorte, Messen, Import und Export.'),
-    groups:[['',regions.map(r=>[label(r.name),'?region='+r.id])]]},
-  {id:'research',name:t('Social Spaces and Structures','Soziale Räume und Strukturen'),kicker:t('Research · PhD project','Forschung · Promotionsprojekt'),
+    rows:regions.map(r=>[label(r.name),'?region='+r.id])},
+  {id:'genealogy',row:'archive',name:t('Rulers and family trees','Herrscher und Stammbäume'),
+    text:t('Who ruled Europe from 324 to today, with parents, marriages and children.','Wer Europa von 324 bis heute regierte, mit Eltern, Ehen und Kindern.'),
+    rows:[['england','England'],['france','France','Frankreich'],['empire','Empire and Germany','Reich und Deutschland'],['russia','Russia','Russland']].map(([id,en,de=en])=>[t(en,de),'?throne='+id])},
+  {id:'art',row:'culture',name:t('Art','Kunst'),
+    text:t('Paintings, sculptures and their artists, from ancient Greece to 1860.','Gemälde, Skulpturen und ihre Künstler, vom antiken Griechenland bis 1860.'),
+    rows:[[t('Artworks','Kunstwerke'),''],[t('All artists','Alle Künstler'),'?show=artists'],['Leonardo da Vinci','?person=leonardo'],[t('Works on the map','Werke auf der Karte'),links.history+'?area=œ']]},
+  {id:'music',row:'culture',name:t('Music','Musik'),
+    text:t('Composers and musicians with portraits, main works and music to hear.','Komponisten und Musiker mit Bildnissen, Hauptwerken und Hörproben.'),
+    rows:[[t('All musicians','Alle Musiker'),''],['Johann Sebastian Bach','?person=bach'],['Wolfgang Amadeus Mozart','?person=mozart'],['Ludwig van Beethoven','?person=beethoven']]},
+  {id:'weimar',row:'culture',name:t('Goethe, Schiller and their circle','Goethe, Schiller und ihr Kreis'),
+    text:t('Who met whom, where and when: poets, thinkers and scholars, with their stories.','Wer wen wo und wann traf: Dichter, Denker und Gelehrte, mit ihren Geschichten.'),
+    rows:[['1775-1788','The court of the Muses','Der Musenhof'],['1789-1795','Goethe finds Schiller','Goethe findet Schiller'],['1796-1805','Romantics in Jena','Romantiker in Jena'],['1816-1832','Visitors for old Goethe','Besuch beim alten Goethe']].map(([years,en,de])=>[t(en,de),links.weimar+'&years='+years])},
+  {id:'research',row:'research',name:t('Social Spaces and Structures','Soziale Räume und Strukturen'),kicker:t('Research · PhD project','Forschung · Promotionsprojekt'),
     lead:t('How did social hierarchy become established in the Neolithic?','Wie etablierte sich soziale Hierarchie in der Jungsteinzeit?'),
     text:t('The dissertation follows social differences between 4000 and 1701 BCE. Dated sites and test questions examine it with open data.','Die Dissertation verfolgt soziale Unterschiede zwischen 4000 und 1701 v. Chr. Datierte Fundorte und Prüffragen untersuchen sie mit offenen Daten.'),
-    groups:[
-      [t('Results','Ergebnisse'),[[t('Questions and findings','Fragen und Befunde'),links.questions],[t('Map of dated sites','Karte datierter Fundorte'),'']]],
-      [t('Study regions','Untersuchungsgebiete'),Object.entries(studyRegions).map(([id,name])=>[t(name,german[name]||name),'?region='+id])]
-    ]},
-  {id:'genealogy',name:t('Rulers and family trees','Herrscher und Stammbäume'),
-    text:t('Who ruled Europe from 324 to today, with parents, marriages and children. Every ruler leads to events and maps of the time.','Wer Europa von 324 bis heute regierte, mit Eltern, Ehen und Kindern. Jeder Herrscher führt zu Ereignissen und Karten seiner Zeit.'),
-    groups:[[t('Thrones','Throne'),[['england','England'],['scotland','Scotland','Schottland'],['france','France','Frankreich'],['empire','Holy Roman Empire and Germany','Reich und Deutschland'],['austria','Austria','Österreich'],['denmark','Denmark','Dänemark'],['sweden','Sweden','Schweden'],['spain','Spain','Spanien'],['russia','Russia','Russland'],['poland','Poland','Polen'],['hungary','Hungary','Ungarn'],['byzantium','Byzantium','Byzanz']].map(([id,en,de=en])=>[t(en,de),'?throne='+id])]]}
+    rows:[[t('Questions and findings','Fragen und Befunde'),links.questions],[t('Map of dated sites','Karte datierter Fundorte'),''],
+      ...['SJA','WES'].filter(id=>studyRegions[id]).map(id=>[t(studyRegions[id],german[studyRegions[id]]||studyRegions[id]),'?region='+id])]}
 ]
+const cardRows=['archive','culture','research']
 
 // Pictures of the history card, which change slowly. Each has a cut for phones and a -wide one for large screens.
 const covers=['history','history-persia','history-caliphates','history-renaissance','history-roman','history-napoleon']
@@ -72,7 +102,14 @@ export function createStart(go){
   languageButton(el.querySelector('header'))
   const q=s=>el.querySelector(s),input=q('input')
   const year=y=>number(Math.abs(y)).replace(/[.,]/g,'')+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))
-  let archive,cover=0
+  let archive,shown=0
+  // The open tab of each section, which stays when the language changes.
+  const opened={}
+  // On phones the bars of tabs scroll sideways. The open tab stays in view.
+  const reveal=tab=>{
+    const bar=tab.parentElement
+    bar.scrollLeft=tab.offsetLeft-bar.offsetLeft-(bar.clientWidth-tab.offsetWidth)/2
+  }
   function render(){
     el.setAttribute('aria-label',t('Start page','Startseite'))
     q('h1').textContent=t('The history of the world, on maps','Die Geschichte der Welt auf Karten')
@@ -85,10 +122,25 @@ export function createStart(go){
       ...archive?[[number(archive.count),t('events and journeys','Ereignisse und Reisen')],[archive.pages.map(p=>p.map(year)).reduce((a,b)=>[a[0],b[1]]).join(' – '),t('on one timeline','auf einer Zeitleiste')]]:[],
       [battles.length,t('animated battles','animierte Schlachten')],[sheets,t('regional map sheets','regionale Kartenblätter')]
     ].map(([value,name])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')
-    q('.sectionCards').innerHTML=sections().map(({id,name,kicker,lead,text,groups})=>`<section class="${id}">
-      <a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true">${id==='history'?picture(covers[cover],true):picture(id)}</a>
-      <div class="about">${kicker?`<div class="kicker">${kicker}</div>`:''}<h2><a href="${links[id]}">${name}${createElement(ArrowRight).outerHTML}</a></h2>${lead?`<p class="question">${lead}</p>`:''}<p>${text}</p>
-      ${groups.map(([title,rows])=>`${title?`<h3>${title}</h3>`:''}<ul>${rows.map(([text,to])=>`<li><a href="${to.startsWith('#')?to:links[id]+to}">${text}</a></li>`).join('')}</ul>`).join('')}</div></section>`).join('')
+    const all=sections(),address=(id,to)=>to.startsWith('#')?to:links[id]+to
+    const title=({id,name})=>`<h2><a href="${links[id]}">${name}${createElement(ArrowRight).outerHTML}</a></h2>`
+    const cover=id=>`<a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true">${id==='history'?picture(covers[shown],true):picture(id)}</a>`
+    const wide=section=>{
+      const {id,name,text,more,tabs}=section,open=Math.min(opened[id]??=section.first||0,tabs.length-1)
+      return `<section class="wide ${id}">${cover(id)}
+        <div class="head"><div>${title(section)}<p>${text}</p></div><nav aria-label="${name}">${more.map(([text,to])=>`<a href="${address(id,to)}">${text}</a>`).join('')}</nav></div>
+        <div class="groupTabs" role="tablist" aria-label="${name}" data-section="${id}">${tabs.map(({name,tone,rows},i)=>`<button type="button" role="tab" id="${id}Tab${i}" aria-controls="${id}Group${i}" aria-selected="${i===open}" tabindex="${i===open?0:-1}" style="--tone:${tone}">${name}<span>${rows.length}</span></button>`).join('')}</div>
+        ${tabs.map(({tone,rows},i)=>`<ul role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}" style="--tone:${tone}"${i===open?'':' hidden'}>${rows.map(([text,years,to])=>`<li><a href="${address(id,to)}">${text}<small>${years}</small></a></li>`).join('')}</ul>`).join('')}</section>`
+    }
+    const card=section=>{
+      const {id,kicker,lead,text,rows}=section
+      return `<section class="${id}">${cover(id)}
+        <div class="about">${kicker?`<div class="kicker">${kicker}</div>`:''}${title(section)}${lead?`<p class="question">${lead}</p>`:''}<p>${text}</p>
+        <ul>${rows.map(([text,to])=>`<li><a href="${address(id,to)}">${text}</a></li>`).join('')}</ul></div></section>`
+    }
+    q('.sectionCards').innerHTML=all.filter(s=>s.tabs).map(wide).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
+      .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
+    el.querySelectorAll('.groupTabs [aria-selected=true]').forEach(reveal)
     if(donations.length)q('.support').innerHTML=`<div><h2>${t('Support MapHistory','MapHistory unterstützen')}</h2>
       <p>${t('The website is free and has no ads. If you enjoy it, you can help pay for further work on it.','Die Website ist kostenlos und werbefrei. Wenn sie Ihnen gefällt, können Sie die weitere Arbeit daran unterstützen.')}</p></div>
       <ul>${donations.map(([name,icon,href])=>`<li><a href="${href}" target="_blank" rel="noopener">${createElement(icon).outerHTML}${name}</a></li>`).join('')}</ul>`
@@ -101,7 +153,7 @@ export function createStart(go){
     }
     // The apps leave out the beta link, because Apple allows no betas in the App Store.
     q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/MapHistory#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.</p>
-      <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain, Wikimedia Commons','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse, Wikimedia Commons')}</span>
+      <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain. Art: Raphael, The School of Athens. Music: Adolph Menzel, Frederick the Great playing the flute. All Wikimedia Commons','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse. Kunst: Raffael, Die Schule von Athen. Musik: Adolph Menzel, Das Flötenkonzert Friedrichs des Großen. Alle Wikimedia Commons')}</span>
       ${app?'':`<a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">${t('Mac and Apple TV beta','Beta für Mac und Apple TV')}</a>`}
       <a href="https://h3pdesign.github.io/MapHistory/privacy.html" target="_blank" rel="noopener">${t('Privacy','Datenschutz')}</a>`
   }
@@ -111,17 +163,41 @@ export function createStart(go){
   // The next picture loads only when its turn comes, and fades in once it is ready.
   setInterval(async()=>{
     if(!el.open||document.hidden||still.matches)return
-    const next=(cover+1)%covers.length,box=q('.history .cover'),old=box.lastElementChild
+    const next=(shown+1)%covers.length,box=q('.history .cover'),old=box.lastElementChild
     if(box.childElementCount>1)return
     box.insertAdjacentHTML('beforeend',picture(covers[next],true))
     const added=box.lastElementChild
     try{await added.lastElementChild.decode()}catch{return added.remove()}
     // A change of language draws the cards again.
     if(!added.isConnected)return
-    cover=next
+    shown=next
     await added.animate({opacity:[0,1]},{duration:2500,easing:'ease-in-out'}).finished.catch(()=>{})
     old.remove()
   },9000)
+  function choose(tab){
+    const bar=tab.parentElement
+    opened[bar.dataset.section]=[...bar.children].indexOf(tab)
+    for(const button of bar.children){
+      button.setAttribute('aria-selected',String(button===tab))
+      button.tabIndex=button===tab?0:-1
+      document.getElementById(button.getAttribute('aria-controls')).hidden=button!==tab
+    }
+    reveal(tab)
+  }
+  el.addEventListener('click',e=>{
+    const tab=e.target.closest('[role=tab]')
+    if(tab)choose(tab)
+  })
+  el.addEventListener('keydown',e=>{
+    const tab=e.target.closest('[role=tab]')
+    if(!tab)return
+    const all=[...tab.parentElement.children],at=all.indexOf(tab),to={ArrowLeft:at-1,ArrowRight:at+1,Home:0,End:all.length-1}[e.key]
+    if(to===undefined)return
+    e.preventDefault()
+    const next=all.at(to%all.length)
+    choose(next)
+    next.focus()
+  })
   q('form').onsubmit=e=>{
     e.preventDefault()
     go('history','#history?area=A&q='+encodeURIComponent(input.value.trim()))
