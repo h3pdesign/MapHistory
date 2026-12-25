@@ -24,6 +24,7 @@ import {greatWall} from './greatWall.js'
 import {confessions} from './confessions.js'
 import {roads} from './roads.js'
 import {railways} from './railways.js'
+import {ice,iceSwitch} from './ice.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
 import {trail,writeAlong} from './routeLabels.js'
 import {begin,centreFor,course,graticule,pointAt,screenPoint,slim,tappable,upright} from './vectorMap.js'
@@ -338,7 +339,18 @@ export function createAtlas(){
   }
   const chartChoice=get('chartChoice')
   // Code and data of a drawn map arrive with its first use.
-  const drawn={},arriving={},ground=plans(()=>draw()),waters=aqueducts(()=>draw()),wall=hadriansWall(()=>draw()),greatwall=greatWall(()=>draw()),ways=roads(()=>draw()),tracks=railways(()=>draw()),faiths=confessions(()=>draw())
+  const drawn={},arriving={},ground=plans(()=>draw()),waters=aqueducts(()=>draw()),wall=hadriansWall(()=>draw()),greatwall=greatWall(()=>draw()),ways=roads(()=>draw()),tracks=railways(()=>draw()),frost=ice(()=>draw()),faiths=confessions(()=>draw())
+  // The ice of the last year among the journeys shown. The history panel has the same switch for its own years.
+  const tripIce=iceSwitch(()=>draw())
+  tripIce.label.className='iceSwitch'
+  el.querySelector('.voyageActions').after(tripIce.label,tripIce.key)
+  let frosted
+  function followIce(){
+    if(frosted===lines)return
+    frosted=lines
+    const years=lines.flatMap(f=>currentJourney(f.properties.journey_id)[1].match(/\d+/g).map(Number))
+    tripIce.show(years.length?[Math.min(...years),Math.max(...years)]:[2026,2026])
+  }
   // One road network for every map. A map with armies draws it below them, for the rest it comes after their base.
   function withRoads(view){
     let done=false
@@ -618,7 +630,8 @@ export function createAtlas(){
     if(globe)projection.rotate([-lon,-lat])
     else projection.rotate([-lon,0]).center([0,lat])
     if(turned)projection.angle(-turned)
-    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),noRoads:historical&&chronicle.noRoads(),europeRoads:Boolean(chronicle?.europeRoads()),rails:historical&&chronicle.rails(),faiths:historical&&chronicle.faiths(),noSmall:historical&&chronicle.noSmall(),opened:historical&&chronicle.route()?.place,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
+    if(!historical)followIce()
+    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),noRoads:historical&&chronicle.noRoads(),europeRoads:Boolean(chronicle?.europeRoads()),rails:historical&&chronicle.rails(),ice:historical?chronicle.ice():tripIce.years(),faiths:historical&&chronicle.faiths(),noSmall:historical&&chronicle.noSmall(),opened:historical&&chronicle.route()?.place,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
     if(layer&&lat>50)view.islands=islands(view,draw)
     // Close to a city its own plan stands for rivers and roads of the wider maps.
     if(historical&&layer){view.city=ground.here(view);view.covers=ground.covers(view)}
@@ -671,6 +684,9 @@ export function createAtlas(){
     let spent=performance.now()
     if(!turning){
       below(ctx,view)
+      // The expeditions show the ice on the bare globe too.
+      if(layer)frost.base(ctx,view)
+      else if(!historical)frost.base(ctx,{...view,alpha:1})
       if(layer){withRoads(view);layer.base(ctx,view);view.roads(ctx)}
       if(historical&&layer){waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);ground.base(ctx,view)}
     }
@@ -724,11 +740,11 @@ export function createAtlas(){
       const marked=chronicle.route()&&!chronicle.route().place&&chronicle.route()
       if(marked)highlight(ctx,view,view.marks,marked)
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
-      const shows=[selectedChart,view.years,view.noRoutes,view.noRoads,view.europeRoads,view.rails,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],layer?.shows?.(),w,h,dpr,language].join(),free=[...boxes]
+      const shows=[selectedChart,view.years,view.noRoutes,view.noRoads,view.europeRoads,view.rails,view.ice,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],w,h,dpr,language].join(),free=[...boxes]
       const parts=(ctx,view,boxes)=>{
         withRoads(view)
         const {base,places}=layer.parts?.(ctx,view,boxes)||{base:[()=>layer.base(ctx,view)],places:[()=>layer.places(ctx,view,boxes)]}
-        return [()=>below(ctx,view),...base,()=>view.roads(ctx),()=>{waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},...places,()=>{tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}]
+        return [()=>below(ctx,view),()=>frost.base(ctx,view),...base,()=>view.roads(ctx),()=>{waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},()=>frost.places(ctx,view,boxes),...places,()=>{tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}]
       }
       if(turning){
         turner.update(view,dpr,shows,boxes,parts)
@@ -736,6 +752,7 @@ export function createAtlas(){
         return
       }
       spent+=performance.now()
+      if(layer&&!view.city)frost.places(ctx,view,boxes)
       if(layer&&(!ground.places(ctx,view,boxes)||layer.ownNames))layer.places(ctx,view,boxes)
       if(layer){tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}
       slow=performance.now()-spent>4
@@ -744,6 +761,7 @@ export function createAtlas(){
       if(comparison&&!view.noRoutes)named(boxes)
       return
     }
+    frost.places(ctx,{...view,alpha:1})
     if(layer)layer.places(ctx,view)
     if(tour){
       ctx.setLineDash([4,6])
