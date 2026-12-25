@@ -418,6 +418,17 @@ void paint(){
       c=mix(black,paint,stripe);
       if(look==6)for(int i=0;i<4;i++){float y=kit_.uPorts[i];c=mix(c,white,band(y+.74,y+1.3,q.y,w.y));}
       if(look==1||look==4)c=mix(c,float3(.33,.2,.06),band(kit_.uWaist-.42,kit_.uWaist-.24,q.y,w.y)*.8);
+      if(look>7){
+        // Bare oak below, painted and gilded upper works above, black wales between the rows of guns.
+        float3 oak=float3(.235,.125,.042),work=look==8?float3(.026,.022,.02):look==9?float3(.02,.07,.04):float3(.014,.035,.12);
+        float over=band(kit_.uWaist-.1,99.,q.y,w.y);
+        c=mix(oak,work,over);
+        for(int i=0;i<4;i++){float y=kit_.uPorts[i];if(y>0.)c=mix(c,black,band(y-1.14,y-.74,q.y,w.y)*.9);}
+        float scroll=ramp(.5,.62,uNoise.sample(tiled,q*float2(.05,.085)).x)*(1.-ramp(.15,.6,w.x));
+        float rails=0.;
+        for(int i=0;i<5;i++){float y=kit_.uWaist-.05+float(i)*1.05;rails=max(rails,band(y,y+.16,q.y,w.y));}
+        c=mix(c,float3(.5,.33,.09),over*max(rails*.85,scroll*.45));
+      }
       float port=0.;
       for(int i=0;i<4;i++)port=max(port,portsAt(q,kit_.uPorts[i],glmod(float(i),2.)*.5,-.44,.37,w));
       port=max(port,max(portsAt(q,kit_.uPorts[4],0.,-.44,-.05,w),portsAt(q,kit_.uPorts[4],0.,.25,.36,w)));
@@ -452,7 +463,7 @@ void paint(){
       float post=(1.-ramp(.07,.1+w.x,abs(x-.725)))*band(y-.74,y+.8,q.y,w.y);
       rail=max(rail,post*.8);
     }
-    float3 trim=int(look)==4||int(look)==6?mix(gold,float3(.4,.06,.03),.45):gold;
+    float3 trim=look==4||look==6?mix(gold,float3(.4,.06,.03),.45):gold;
     c=mix(c,trim,rail);
     float3 r=reflect(-view,n);
     c=mix(c,float3(.02,.03,.035)+.14*skyColour(float3(r.x,abs(r.y),r.z)),glass);
@@ -696,6 +707,17 @@ void paint(){
       c=mix(black,paint,stripe);
       if(look==6)for(int i=0;i<4;i++){float y=kit_.uPorts[i];c=mix(c,white,band(y+.74,y+1.3,q.y,w.y));}
       if(look==1||look==4)c=mix(c,float3(.33,.2,.06),band(kit_.uWaist-.42,kit_.uWaist-.24,q.y,w.y)*.8);
+      if(look>7){
+        // Bare oak below, painted and gilded upper works above, black wales between the rows of guns.
+        float3 oak=float3(.235,.125,.042),work=look==8?float3(.026,.022,.02):look==9?float3(.02,.07,.04):float3(.014,.035,.12);
+        float over=band(kit_.uWaist-.1,99.,q.y,w.y);
+        c=mix(oak,work,over);
+        for(int i=0;i<4;i++){float y=kit_.uPorts[i];if(y>0.)c=mix(c,black,band(y-1.14,y-.74,q.y,w.y)*.9);}
+        float scroll=ramp(.5,.62,uNoise.sample(tiled,q*float2(.05,.085)).x)*(1.-ramp(.15,.6,w.x));
+        float rails=0.;
+        for(int i=0;i<5;i++){float y=kit_.uWaist-.05+float(i)*1.05;rails=max(rails,band(y,y+.16,q.y,w.y));}
+        c=mix(c,float3(.5,.33,.09),over*max(rails*.85,scroll*.45));
+      }
       float port=0.;
       for(int i=0;i<4;i++)port=max(port,portsAt(q,kit_.uPorts[i],glmod(float(i),2.)*.5,-.44,.37,w));
       port=max(port,max(portsAt(q,kit_.uPorts[4],0.,-.44,-.05,w),portsAt(q,kit_.uPorts[4],0.,.25,.36,w)));
@@ -730,7 +752,7 @@ void paint(){
       float post=(1.-ramp(.07,.1+w.x,abs(x-.725)))*band(y-.74,y+.8,q.y,w.y);
       rail=max(rail,post*.8);
     }
-    float3 trim=int(look)==4||int(look)==6?mix(gold,float3(.4,.06,.03),.45):gold;
+    float3 trim=look==4||look==6?mix(gold,float3(.4,.06,.03),.45):gold;
     c=mix(c,trim,rail);
     float3 r=reflect(-view,n);
     c=mix(c,float3(.02,.03,.035)+.14*skyColour(float3(r.x,abs(r.y),r.z)),glass);

@@ -7,7 +7,7 @@ One unit of a chart is `metres`; x runs from `west`, y from `north`. Coast and h
 `sea` clears later harbours and `isles` (x, y, half width, half height, metres high) puts back what they swallowed. `shoals`
 are drawn on the chart and handed to the 3D view, `level` is the height of a lake, `marsh` joins scattered reeds to land, `lines` (a boom) on the chart only.
 Jutland and the later steam battles cover a whole sea: `outline` takes their coast from ne_10m_land.geojson (Natural Earth, public domain) in the same
-folder, `degree` gives the metres of a degree of longitude and latitude, and a net of degrees is drawn. `miles` is the length of the scale.
+folder, `degree` gives the metres of a degree of longitude and latitude, and a net of degrees is drawn. `miles` is the length of the scale, `up` the bearing at the top of a chart that is not laid to the north.
 """
 import json
 import sys
@@ -110,6 +110,18 @@ CHARTS = {
                    isles=[(520, 690, 130, 34, 1.5), (330, 760, 90, 40, 1.5), (700, 790, 120, 26, 1.5)], names=[(830, 110, 'St Joseph Island'), (520, 740, 'Malheureux Islands')]),
     'penguin': dict(metres=10, height=860, west=-12.385, north=-37.02, ground=(-12.44, -37.14, -12.20, -36.98), title=['TRISTAN DA CUNHA', '23 March 1815'], at=(960, 80), rose=(170, 170), wind=202,
                     names=[(890, 700, 'Tristan da Cunha')]),
+    'fourdays': dict(metres=6, height=950, title=['THE FOUR DAYS’ BATTLE', '11 to 14 June 1666'], at=(1010, 60), rose=(120, 110), wind=225,
+                     note='North Sea, between Dunkirk and the Thames', shoals=[
+                         [(398, 372), (418, 366), (428, 392), (430, 440), (426, 490), (414, 520), (400, 512), (396, 470), (394, 420)]], names=[(352, 402, 'Galloper')]),
+    'beachyhead': dict(metres=8, height=900, up=67, title=['BEACHY HEAD', '10 July 1690'], at=(170, 800), rose=(1090, 110), wind=45,
+                       note='English Channel, south of Beachy Head'),
+    'quiberon': dict(metres=32, height=900, west=-3.02, north=47.48, ground=(-3.04, 47.20, -2.44, 47.53), title=['QUIBERON BAY', '20 November 1759'], at=(180, 780), rose=(600, 110), wind=295,
+                     shoals=[[(842, 604), (872, 596), (908, 598), (930, 622), (934, 660), (918, 692), (890, 690), (862, 664), (836, 632)]],
+                     names=[(255, 500, 'Hoëdic'), (120, 270, 'Houat'), (440, 520, 'Cardinals'), (985, 218, 'Dumet'), (905, 715, 'Four Bank'), (1130, 700, 'Le Croisic')]),
+    'capes': dict(metres=24, height=900, west=-76.045, north=37.04, ground=(-76.14, 36.76, -75.74, 37.10), title=['BATTLE OF THE CHESAPEAKE', '5 September 1781'], at=(960, 80), rose=(1090, 330), wind=22,
+                  shoals=[[(196, 250), (250, 232), (318, 262), (352, 318), (330, 352), (268, 340), (210, 306)]], names=[(66, 720, 'Virginia'), (262, 580, 'Cape Henry'), (272, 372, 'Middle Ground'), (90, 350, 'Lynnhaven Roads')]),
+    'navarino': dict(metres=6, height=1000, west=21.6517, north=36.9577, ground=(21.60, 36.87, 21.78, 37.00), title=['NAVARINO', '20 October 1827'], at=(1000, 700), rose=(1080, 860), wind=225,
+                     sea=[[(590, 790), (600, 745), (700, 745), (700, 790), (660, 800)]], names=[(130, 420, 'Sphacteria'), (640, 850, 'Navarino')]),
     'hamptonroads': dict(metres=13.5, height=985, west=-76.465, north=37.02, ground=(-76.52, 36.86, -76.22, 37.06), title=['HAMPTON ROADS', '8 and 9 March 1862'], at=(170, 850), rose=(1110, 860), wind=225,
                          sea=[[(40, 60), (60, 60), (92, 110), (88, 165), (100, 205), (126, 245), (150, 275), (176, 310), (196, 350), (212, 385), (240, 420), (270, 446), (300, 464), (345, 482), (352, 474), (372, 500), (300, 540), (40, 400)],
                               [(385, 580), (420, 580), (420, 640), (385, 640)], [(940, 130), (984, 130), (984, 176), (940, 176)], [(1045, 280), (1066, 262), (1092, 262), (1092, 320), (1045, 320)],
@@ -252,20 +264,21 @@ def draw(name, c, folder):
                         d.text((at, 22 * K) if axis == 0 else (16 * K, at - 9 * K), f'{abs(east):g}° {"W" if east < 0 else "E"}' if axis == 0 else f'{abs(north):g}° {"S" if north < 0 else "N"}', font=font('Italic', 13), fill=INK, anchor='mm' if axis == 0 else 'lm')
     # A net of lines at the eight winds from the compass rose
     rose = c.get('rose', (1090, 110))
+    up = c.get('up', 0)
     for k in range(16):
-        a = radians(k * 22.5)
+        a = radians(k * 22.5 - up)
         d.line([rose[0] * K, rose[1] * K, (rose[0] + sin(a) * 1700) * K, (rose[1] - cos(a) * 1700) * K], fill=(*INK, 26 if k % 2 == 0 else 13), width=K)
     if land is not None:
         image.paste(Image.fromarray(np.clip(paper, 0, 255).astype('u1')), (0, 0), Image.fromarray((land * 255).astype('u1')))
         d = ImageDraw.Draw(image, 'RGBA')
     for k in range(16):
-        a, r = radians(k * 22.5), (44 if k % 4 == 0 else 32 if k % 2 == 0 else 20)
+        a, r = radians(k * 22.5 - up), (44 if k % 4 == 0 else 32 if k % 2 == 0 else 20)
         p = lambda a, r: ((rose[0] + sin(a) * r) * K, (rose[1] - cos(a) * r) * K)
         for side in (-1, 1):
             d.polygon([p(0, 0), p(a + side * radians(11.25), r * .24), p(a, r)], fill=(*INK, 235) if side > 0 else (240, 236, 220, 255), outline=(*INK, 255))
-    d.text((rose[0] * K, (rose[1] - 58) * K), 'N', font=font('Bold', 17), fill=INK, anchor='mm')
+    d.text(((rose[0] - sin(radians(up)) * 58) * K, (rose[1] - cos(radians(up)) * 58) * K), 'N', font=font('Bold', 17), fill=INK, anchor='mm')
     # The wind blows along the arrow.
-    a = radians(c['wind'] + 180)
+    a = radians(c['wind'] + 180 - up)
     u, v, x, y = sin(a), -cos(a), rose[0] - 108, rose[1]
     d.line([(x - u * 32) * K, (y - v * 32) * K, (x + u * 26) * K, (y + v * 26) * K], fill=(*INK, 255), width=2 * K)
     d.polygon([((x + u * 36) * K, (y + v * 36) * K)] + [((x + u * 20 + s * v * 7) * K, (y + v * 20 - s * u * 7) * K) for s in (-1, 1)], fill=INK)

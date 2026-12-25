@@ -3,7 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {t as tr} from './i18n.js'
 import {dragMoves,trackpad} from './trackpad.js'
 import {seaLight,swellAt,common,shade,finish} from './seaLight.js'
-import {shipYard,pointsOf,lookOf} from './shipModel.js'
+import {shipYard,pointsOf,lookOf,formOf} from './shipModel.js'
 import {isSteel,steelYard,steelPoints} from './steelShip.js'
 import {seaSmoke,puff} from './seaSmoke.js'
 import {seaLand,shoalsOf} from './seaLand.js'
@@ -123,7 +123,7 @@ function seaMesh(rings,spokes){
 }
 
 // Flags on one sheet. Before 1801 the Union Jack had no red saltire.
-export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13,russian:14,ottoman:15,usa:16,argentina:17,germanWar:18,union:19,confederate:20,japan:25,austria:26,prussia:27,italy1861:28,german1938:29,usa48:30}
+export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13,russian:14,ottoman:15,usa:16,argentina:17,germanWar:18,union:19,confederate:20,bourbon:21,redEnsign1660:22,redEnsign1707:23,blueEnsign1660:24,japan:25,austria:26,prussia:27,italy1861:28,german1938:29,usa48:30}
 function flagSheet(){
   const canvas=document.createElement('canvas');canvas.width=768;canvas.height=13*171
   const c=canvas.getContext('2d'),W=256,H=170
@@ -164,6 +164,10 @@ function flagSheet(){
     c.fillStyle=black;c.beginPath();for(const [u,v] of [[0,-22],[5,-15],[4,-9],[9,-14],[21,-15],[18,-7],[20,1],[13,6],[7,5],[12,17],[4,13],[0,23],[-4,13],[-12,17],[-7,5],[-13,6],[-20,1],[-18,-7],[-21,-15],[-9,-14],[-4,-9],[-5,-15]])c.lineTo(x+u,y+v);c.fill()
     const w=x-9,h=y-9;fill(black,0,0,w,h/3);fill(white,0,h/3,w,h/3);fill(red,0,h*2/3,w,h/3)
     for(const [grow,colour] of [[3,white],[0,black]]){c.fillStyle=colour;for(const [a,b] of [[0,1],[1,0],[0,-1],[-1,0]]){c.beginPath();for(const [u,v] of [[-4-grow,0],[-10-grow,-24-grow],[10+grow,-24-grow],[4+grow,0]])c.lineTo(w/2+u*b-v*a,h/2+u*a+v*b);c.fill()}}})
+  // The white flag of the Bourbons, and English ensigns: with the cross of Saint George until 1707, then with the first Union Jack
+  cell(21,()=>fill(white,0,0,W,H))
+  for(const [i,colour] of [[22,red],[24,blue]])cell(i,()=>{fill(colour,0,0,W,H);fill(white,0,0,W*.4,H/2);fill(red,W*.2-9,0,18,H/2);fill(red,0,H/4-9,W*.4,18)})
+  cell(23,()=>{fill(red,0,0,W,H);jack(W/2,H/2,true)})
   // United States with 34 stars, 1861 to 1863, and the first flag of the Confederate States
   const star=(x,y,size)=>{c.beginPath();for(let q=0;q<10;q++){const a=q*Math.PI/5-Math.PI/2,r=q%2?size*.4:size;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}c.fill()}
   cell(19,()=>{fill(white,0,0,W,H);for(let k=0;k<13;k+=2)fill(red,0,k*H/13,W,H/13);fill(blue,0,0,W*.42,H*7/13);c.fillStyle=white
@@ -333,7 +337,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
   scene.add(water,dome)
   const yard=shipYard(scene,light,ships.length),flags=flagLocker(scene,light,ships.length*4),smoke=seaSmoke(scene,light,(phone?900:2400)*(sea.scenes?2.5:1)),rain=rainfall(scene,light)
   const metal=ships.map(s=>isSteel(s.kind)),steel=metal.some(Boolean)&&steelYard(scene,light,ships.length,yard.view,yard.shadowView),beams=steel&&searchlights(scene,light)
-  const parts=ships.map((s,i)=>metal[i]?steelPoints(s.kind):pointsOf(s.kind))
+  const parts=ships.map((s,i)=>metal[i]?steelPoints(s.kind):pointsOf(formOf(s)))
   // What the fleets fly, and what happens when: phases, or never.
   const {approach=[0,0],flight=[99,99],gale:storming=99,ensigns=['white','french','spanish'],jack='jack',nations=[0,1,2],flags:own={}}=sea
   const lights=lanterns(scene,light,ships.length)
@@ -641,7 +645,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
       const damage=harm(s.i,t)
       const course=british?(1-fought)*(1-gale):running?.8:.06,top=mix(1,.42,gale)*(ship.struck&&t>ship.struck+.3?.75:1),gallant=(british?1-fought*.9:.8*(1-fought))*(1-gale)
       const extra=british&&ship.kind!=='schooner'&&ship.kind!=='gunboat'?ease((t-approach[0])/.4)*(1-ease((t-Math.min(began,approach[1])+.45)/.3)):0
-      if(ship.kind!=='fort')yard.add(ship.kind,detail,{x:s.x,y:s.y,z:s.z,q:s.q,nation:nations[ship.army],trim:[s.brace*rad,s.full,lookOf[ship.look],damage],
+      if(ship.kind!=='fort')yard.add(formOf(ship),detail,{x:s.x,y:s.y,z:s.z,q:s.q,nation:nations[ship.army],trim:[s.brace*rad,s.full,lookOf[ship.look],damage],
         fall:['b','f','m','z'].map(m=>fall(ship,m,t)),top:[...['ft','mt','zt'].map(m=>fall(ship,m,t)),mix(british?.9:.8,.25,Math.max(gale,fought*.5))*going],
         set:[course*going,top*going,gallant*going,extra*going]})
       if(dark>.1&&british&&sea.lanterns&&ship.kind>=50)for(let k=0;k<4;k++)lights.add(local(s,[p.ensign[0]-1+k*1.3,p.ensign[1]+2.4,0]),dark)
