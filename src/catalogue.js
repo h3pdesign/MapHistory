@@ -2,6 +2,7 @@ import {createElement,Play,X,Search,Download} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {download} from './export.js'
 import {explorers,face,summary} from './explorers.js'
+import {fetch} from './files.js'
 
 const text=(en,de)=>language==='de'?de:en
 export const dates=years=>language==='de'?years.replace('BCE','v. Chr.').replace('c. ','ca. '):years

@@ -1,4 +1,5 @@
 import {language} from './i18n.js'
+import {fetch} from './files.js'
 
 // Picture, summary and main points of each journey in Discovering the World, from scripts/explorers.py.
 const t=(en,de)=>language==='de'?de:en

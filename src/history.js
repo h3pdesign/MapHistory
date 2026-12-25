@@ -22,6 +22,7 @@ import './history.css'
 import {withPro} from './pro.js'
 import {introduction} from './introduction.js'
 import {fold,layerRow,shorten,tabs} from './historyPanel.js'
+import {fetch} from './files.js'
 
 const t=(a,b)=>language==='en'?a:b
 const categories={

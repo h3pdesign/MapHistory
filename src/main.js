@@ -13,6 +13,7 @@ import {markSection,sectionTabs,studyTabs} from './sections.js'
 import {cityOf,links,sectionOf} from './links.js'
 import {app,macApp as native,touchApp} from './app.js'
 import {withPro} from './pro.js'
+import {fetch} from './files.js'
 
 const icons={FlaskConical,Landmark,ChevronRight,Globe,Layers, Map, MapPin, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X}
 const $=id=>document.getElementById(id)

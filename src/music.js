@@ -6,6 +6,7 @@
 //   general  true for a piece that also suits Europe and the whole world in its years
 //   gain     below 1 for a file that is louder than the others
 import pieces from './pieces.json' with {type:'json'}
+import {fetch} from './files.js'
 
 /** Pieces for a region and its visible years, the best first. A battle can name its own piece. */
 export function choosePieces({area='A',years:[lo,hi],first}){

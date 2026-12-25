@@ -9,6 +9,7 @@ import {demCredit} from './export.js'
 import {still} from './flow.js'
 import {Mesh,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,models,random,tree,wall} from './cityModel.js'
 import './cityView.css'
+import {fetch} from './files.js'
 
 // An ancient city in 3D: its plan raised to buildings on the ground of its time. The city itself is described in a file
 // such as rome3d.js. Everything loads when the view opens and is freed when it closes.

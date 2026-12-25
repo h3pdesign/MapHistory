@@ -1,5 +1,6 @@
 import {createElement,ChevronLeft,ChevronRight,LayoutGrid,MapPin,X} from 'lucide'
 import './inventionGallery.css'
+import {fetch} from './files.js'
 
 // Joins the events with public/inventions/browse.json by year and English title.
 // The page shows the sharp drawing, not its WebP copy.

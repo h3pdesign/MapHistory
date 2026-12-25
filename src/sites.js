@@ -4,6 +4,7 @@ import { download } from './export.js'
 
 const $=id=>document.getElementById(id)
 import {colors,periods,period,sitePeriod,shapes,category,badge,icon} from './symbols.js'
+import {fetch} from './files.js'
 const fmt=y=>y==null?'?':y<0?-y+' '+t('BCE'):y===0?'0':y+' '+t('CE')
 const range=item=>item[2]==null && item[3]==null?t(period(item)):t(period(item))+' · '+fmt(item[2])+' – '+fmt(item[3])
 const title=r=>r.name||r.items[0]?.[1]||r.status
