@@ -1,5 +1,5 @@
 const look={
-  main:1,most:9,
+  main:1,most:9,fine:true,
   tints:{1:'#8f5aa0',2:'#c08bab',3:'#b9a06a',4:'#b7a5cf'},
   names:{1:'#4f2162',2:'#7d3f62',3:'#6b5320',4:'#5a4580'},
   keys:{1:['Persian empire','Persisches Reich'],2:['Iranian dynasty','Iranische Dynastie'],3:['Other rulers of Iran','Andere Herrscher Irans'],4:['Dependent kingdom','Abhängiges Königreich']},

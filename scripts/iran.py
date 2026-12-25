@@ -6,7 +6,9 @@ SOURCES holds
   cliopatria.geojson   https://doi.org/10.5281/zenodo.24518977 (CC BY 4.0)
   ne_10m_land.geojson  Natural Earth (public domain)
 
-It writes public/iran and public/seleucids in the format of scripts/empires.py, with the outlines in a list of their own. From 550 to 300 BCE the realms are
+Run scripts/asia.py first and use SOURCES/fine, or the borders are coarse.
+
+It writes public/iran and public/seleucids in the format of scripts/empires.py, with the outlines in a list of their own and YEAR.json for close views. From 550 to 300 BCE the realms are
 those that scripts/persia.py corrects for the map of Persia and Alexander, so that both maps agree.
 """
 import collections,gzip,json,multiprocessing,re,sys
@@ -17,7 +19,9 @@ import shapely
 from shapely.geometry import LineString,Point,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
 import empires,persia,russia
+from borders import common,cut
 from empires import at,pack,parts
+from realms import fine
 
 root=Path(__file__).resolve().parents[1]
 source=Path(sys.argv[1])
@@ -331,6 +335,7 @@ def ancient(year):
     return [(en,en,de,persia.src(year,name)) for (en,de,_),name in [*[((en,de,t),n) for en,de,t,n in persia.SMALL],*persia.names]
         if any(a<=year<=b for a,b,_ in persia.records.get(name,[]))]
 def smooth(line):
+    if fine(line):return line
     points=np.array(line.simplify(.09).coords)
     for _ in range(2):
         if len(points)<3:break
@@ -387,9 +392,9 @@ def period(job):
         owner=next((i for i,a in enumerate(owners) if a.contains(inside)),None)
         if owner is not None and cell.area>.004:cells[owner].append(cell)
     done,rows=[],[]
-    for (name,_),c in zip(areas,cells):
-        if not c:continue
-        area=unary_union(c)
+    kept=[(name,unary_union(c)) for (name,_),c in zip(areas,cells) if c]
+    exact=shapely.coverage_simplify([a for _,a in kept],.008)
+    for (name,area),sharp in zip(kept,exact):
         near=area.buffer(.08)
         taken=collections.Counter(t for t,a in done if a.intersects(near))
         shade=min(range(3),key=lambda t:taken[t]);done.append((shade,area))
@@ -400,9 +405,12 @@ def period(job):
         # Whole hundredths of a degree keep the file small.
         # The middle of the widest place keeps the name on land.
         spot=shapely.maximum_inscribed_circle(shown.simplify(.05),tolerance=.1).coords[0]
-        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(area,.055,100,.02)])
+        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(area,.075,100,.02),rings(sharp,0,1000,.0005)])
     rows.sort(key=lambda r:r[4])
     names=[[en,de,*at(where)] for start,end,en,de,where in (l.split('|') for l in PROVINCES.splitlines()) if int(start)<=year<=int(end)]
+    arcs,refs=cut([r for row in rows for r in row[7]])
+    refs=iter(refs)
+    save(folder,str(year),dict(lines=arcs,realms=[[next(refs) for _ in row.pop()] for row in rows]))
     print(folder,year,', '.join(f'{r[0]}:{r[4]}' for r in rows if r[4]),'| near:',', '.join(r[0] for r in rows if not r[4] and r[0]),'| no name:',', '.join(sorted(l[0] for l,_ in areas if l[2]==9)),flush=True)
     return dict(year=year,first=first,last=last,realms=rows,provinces=names)
 
@@ -435,3 +443,4 @@ if __name__=='__main__':
         first,last=PERIODS[folder][0][1],PERIODS[folder][-1][2]
         save(folder,'map',dict(**land,**share([d for (f,_),d in zip(jobs,done) if f==folder]),places=[list(t) for t in towns if t[8]<=last and t[9]>=first]))
         save(folder,'detail',fine)
+        common(root/'public'/folder,.01)

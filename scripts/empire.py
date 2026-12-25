@@ -3,22 +3,25 @@
 
 Usage: python3 scripts/empire.py SOURCES CELLS
 SOURCES holds
-  cliopatria.geojson    https://doi.org/10.5281/zenodo.24518977 (CC BY 4.0)
+  cliopatria.geojson    https://doi.org/10.5281/zenodo.24518977 (CC BY 4.0), with the finer borders of scripts/asia.py (SOURCES/fine)
+  ohm-india.geojson     states and provinces of India from https://www.openhistoricalmap.org (CC0), made by "python3 scripts/asia.py SOURCES sources"
   ne_10m_land.geojson   Natural Earth (public domain)
   ne_10m_admin_0_map_units.zip  https://naturalearth.s3.amazonaws.com/10m_cultural/ (public domain)
 
 North America follows the maps of the USA and Canada, see scripts/americas.py, which also describes CELLS. India, Burma,
 and Australia grew step by step and follow Cliopatria for one year in each period of GROWTH. Elsewhere the borders of today stand for the colonies that became these countries,
-with the years in LANDS. Africa since 1800 comes from public/africastates, so run africastates.py first. Princely states count as part of British India.
+with the years in LANDS. Africa since 1800 comes from public/africastates, so run africastates.py first. India follows Cliopatria until 1857
+and OpenHistoricalMap from 1858 on, with the larger princely states of PRINCELY as lands under British protection.
 """
-import sys
+import json,sys
 from pathlib import Path
 import shapefile
 import shapely
 from shapely.geometry import Polygon,box,shape
 from shapely.ops import unary_union
 from americas import Americas
-from colonial import africa,build,polities
+from colonial import africa,build,india,polities
+from shore import offshore
 
 source=Path(sys.argv[1])
 americas=Americas(source,sys.argv[2])
@@ -73,10 +76,9 @@ B|Akrotiri Sovereign Base Area+Dhekelia Sovereign Base Area|1960|2026
 M|Israel+Gaza+West Bank|1920|1947
 M|Jordan|1921|1945
 M|Iraq+Iraqi Kurdistan|1920|1931
-M|Kuwait|1899|1960
+M|Kuwait|1922|1960
 M|Bahrain|1861|1970
 M|Qatar|1916|1970
-M|United Arab Emirates|1892|1970
 M|Maldives|1887|1964
 B|Sri Lanka|1815|1947
 B|Myanmar|1886|1947
@@ -101,7 +103,7 @@ for row in LANDS.strip().splitlines():
     states.append((power,int(first),int(last),lands(names),True))
 def part(name,area):return units[name].intersection(area)
 sarawak,peninsula=part('Malaysia',box(109,.5,120,8)),part('Malaysia',box(99,1,104.7,7))
-aden=polity('(British Empire)',1957).intersection(box(42.5,12,53.3,19.5))
+aden=polity('British Empire',1950).intersection(box(42.5,12,53.3,19.5))
 islands=polity('(British Empire)',1840).intersection(box(19.3,36,21,39.95))
 java=part('Indonesia',box(105,-8.9,114.7,-5.7))
 states+=[('M',1888,1962,sarawak,True),('M',1909,1956,peninsula,True),('M',1873,1966,aden),
@@ -109,23 +111,76 @@ states+=[('M',1888,1962,sarawak,True),('M',1909,1956,peninsula,True),('M',1873,1
 
 # Area, countries that it is cut to (empty for all), last year, and the years taken from the source.
 # Each holds until the next one.
+# In Asia the realms of Cliopatria have finer borders than its empires, whose names stand in brackets.
+def company(year):return unary_union([polity(n,year) for n in ('English Colonial Empire','British Colonial Empire','British East India Company','British Ceylon','British Empire')])
+# The Gulf before today's borders were drawn.
+states+=[('M',1892,1904,polity('Trucial States',1900)),('M',1905,1925,polity('Trucial States',1908)),('M',1926,1970,polity('Trucial States',1926)),
+    ('M',1899,1912,polity('Emirate of Kuwait',1900)),('M',1913,1921,polity('Emirate of Kuwait',1913))]
 GROWTH=[
-    (box(60,8,102,37.6),'India+Pakistan+Bangladesh+Myanmar',1885,[1757,1763,1775,1783,1792,1799,1805,1820,1828,1842,1846,1849,1853,1857,1864]),
-    (box(60,8,97.5,37.6),'India+Pakistan+Bangladesh',1946,[1886,1900]),
-    (box(79.4,5.5,82.2,10),'Sri Lanka',1814,[1796]),
+    (box(60,6,102,37.6),'India+Pakistan+Bangladesh+Myanmar',1857,[1757,1763,1775,1783,1792,1799,1805,1820,1828,1842,1846,1849,1853,1857],company),
+    (box(79.4,5.5,82.2,10),'Sri Lanka',1814,[1796],company),
     (box(16,-35,33.2,-22),'South Africa',1799,[1796]),
     (box(112,-44,154,-10),'Australia',1889,[1788,1803,1815,1825,1834,1840,1848,1853,1860,1864,1880]),
     (box(166,-48,179,-34),'New Zealand',1859,[1840,1848,1856]),
-    (box(99,1,104.7,7),'Malaysia',1908,[1788,1800,1825,1880,1890,1900]),
+    (box(99,1,104.7,7),'Malaysia',1908,[1788,1800,1825,1880,1890,1900],company),
     (box(-89.5,15.8,-87.5,18.6),'Belize',1861,[1670,1763,1788,1800,1840]),
     (box(140.5,-12,156,-1),'Papua New Guinea',1905,[1885,1890]),
 ]
-for area,names,end,years in GROWTH:
+for area,names,end,years,*own in GROWTH:
     cut=lands(names).intersection(area)
     for i,year in enumerate(years):
         last=years[i+1]-1 if i+1<len(years) else end
-        area=empire(year).intersection(cut)
+        area=(own[0] if own else empire)(year).intersection(cut)
         states.append(('B',year,last,americas.follow(area,cut) if names=='Belize' else area))
+
+# British India from 1858 to 1947 with the larger princely states: the first year on the map and the names in OpenHistoricalMap.
+# States that it only has as the unions of 1948 to 1950 take the outline of these. A minus leaves a British province out.
+PRINCELY='''
+1858|Princely State of Hyderabad
+1858|Mysore
+1858|Princely State of Jammu and Kashmir
+1891|Princely State of Hunza+Princely State of Nagar
+1858|Rajputana Agency - Ajmer-Merwara Province
+1858|Princely State of Gwalior+Madhya Bharat
+1858|Bhopal+Princely State of Kurwai
+1858|Union of Baghelkhand and Bundelkhand States+Princely State of Rewa
+1858|Baroda
+1858|United State of Kathiawar
+1858|Kutch
+1858|Travancore–Cochin
+1858|Princely State of Kolhapur
+1858|Princely State of Bahawalpur
+1858|Princely State of Khairpur
+1876|Khanate of Kalat+Princely State of Kharan+Princely State of Las Bela+Princely State of Makran
+1858|Patiala and East Punjab States Union
+1858|Punjab Hill States Union+Princely State of Bilaspur
+1890|Kingdom of Sikkim
+1891|Princely State of Manipur
+1858|Princely State of Hill Tipperah
+1858|Princely State of Khasi & Jaintia Hills
+1858|Princely State of Gangpur+Princely State of Bonai
+'''
+held=india(source)
+taken,princes=Polygon(),[]
+for row in PRINCELY.strip().splitlines():
+    first,text=row.split('|')
+    add,*less=(unary_union([held(n,1905) for n in t.split('+')]) for t in text.split(' - '))
+    area=shapely.difference(add,unary_union([taken,*less]),grid_size=1e-5)
+    taken=unary_union([taken,area])
+    princes.append((int(first),area))
+# Its general coast is carried to that of Natural Earth.
+ground=lands('India+Pakistan+Bangladesh+Myanmar')
+foreign=[held('Portuguese India',1905),held('French Settlements in India',1905)]
+beach=shapely.simplify(unary_union([shapely.make_valid(shape(f['geometry'])).intersection(box(59,5,102,38)) for f in json.load(open(source/'ne_10m_land.geojson'))['features']]),.005).boundary.buffer(.14)
+def polygons(area):return [p for p in shapely.get_parts(area) if p.geom_type=='Polygon']
+for first,last in ((1858,1875),(1876,1885),(1886,1890),(1891,1946)):
+    whole=held('British Raj',first+1)
+    if first>1885:whole=whole.difference(units['Myanmar'])
+    mine=[a for since,a in princes if since<=first]
+    british=shapely.difference(whole,unary_union([*mine,*foreign]),grid_size=1e-5)
+    inland=ground.difference(beach).difference(unary_union([british,*mine]).buffer(1e-3))
+    cells=[a.intersection(ground) for a in offshore([british,*mine],[*foreign,*polygons(inland)])]
+    states+=[('BM'[i>0],first,last,a,True) for i,a in enumerate(cells)]
 
 # Africa since 1800, by africastates.py.
 PROTECTED='Egypt|Sultanate of Egypt|Anglo-Egyptian|Tripolitania|British Togoland|British Cameroons|Eritrea|British Somaliland|Somalia|Uganda|German East Africa|Tanganyika|Zanzibar|British Central Africa|Nyasaland|Bechuanaland|Swaziland'.split('|')

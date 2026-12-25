@@ -18,6 +18,7 @@ import shapely
 from shapely.geometry import Polygon, box, shape
 from shapely.ops import linemerge, polygonize, unary_union
 from realms import pack, smooth
+from shore import offshore
 
 source, root = Path(sys.argv[1]), Path(__file__).resolve().parents[1]
 out = root / 'public/siam'
@@ -268,11 +269,15 @@ for year, first, last, *_ in stages:
     heads = [[rows[n][1], rows[n][2], *(rows[n][3] or middle(a)), tint[n]] for n, a in areas]
     for suffix, unit, tolerance, least in (('', 1000, .012, 3e-3), ('-detail', 10000, .003, 3e-4)):
         simple = shapely.coverage_simplify([solid(a) for _, a in areas], tolerance)
+        if suffix:
+            # Close up the areas reach out to sea, where the fine coast of src/shore.js cuts them.
+            others = land - unary_union([a.buffer(1e-4) for a in simple])
+            simple = shapely.coverage_simplify([solid(a & window) for a in offshore(list(simple), parts(others))], .003 if year > 1900 else .006)
         data = dict(shapes=[[i, 0, rings(a, unit, least)] for i, a in enumerate(simple)])
         if not suffix:
             data.update(states=heads, lands=[[en, de, *map(float, at.split(','))] for span, en, de, at in lands if int(span.split()[0]) <= year <= int(span.split()[1])])
         write(f'{year}{suffix}', data)
     print(year, ', '.join(f'{rows[n][1] or n} {a.area:.0f}' for n, a in areas))
-write('map', dict(tints=tints, key=key, usual=1210, own=5, stages=[list(s) for s in stages],
+write('map', dict(shore=1, tints=tints, key=key, usual=1210, own=5, stages=[list(s) for s in stages],
     places=[[int(rank), *map(float, at.split(',')), en, de, kind, int(since or -5000), *([int(until)] if until else [])] for rank, at, en, de, kind, since, until in towns]))
 print(sum(f.stat().st_size for f in out.glob('*.json')) // 1024, 'KB')

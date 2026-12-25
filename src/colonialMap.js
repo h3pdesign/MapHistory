@@ -4,6 +4,7 @@ import {campaignMap,overlaps} from './campaignMap.js'
 import {SEA,rounded} from './curve.js'
 import {expeditions,journey,loadExpedition} from './catalogue.js'
 import {pieces,yearsOf} from './periodMap.js'
+import {outline} from './cover.js'
 import {language} from './i18n.js'
 import {CLOSE,shore} from './shore.js'
 import {trail,writeAlong} from './routeLabels.js'
@@ -43,9 +44,10 @@ export const stateYear=(years,[first,last])=>Math.max(first,Math.min(last,years?
 export const during=(year,[first,last])=>first<=year&&year<=last
 export const holder=(owners,year)=>owners.find(([,first,last])=>during(year,[first,last]))?.[0]
 
-export function colonialMap(draw,folder){
+// leads is a box [west,south,east,north] in which the possessions lead over the neighbours of other maps, see cover.js.
+export function colonialMap(draw,folder,{leads}={}){
   const at=[0,0,0],hidden=new Set(),campaigns=campaignMap(draw,folder,MOST,hidden)
-  const batches=new Map()
+  const batches=new Map(),led={}
   let map,loading,note,noted,rows,fine
   // Shapes, names, posts and lanes of a file. Letters stands for the powers of another map, see parts above.
   const outlines=({arcs,shapes},unit,as,extra)=>shapes.filter(s=>as(s[0])).map(([power,first,last,rings])=>({extra,power:as(power),years:[first,last],rings:rings.map(r=>shape(joinArcs(arcs,r),unit))}))
@@ -295,5 +297,13 @@ export function colonialMap(draw,folder){
     host.append(heading,list,note,key,...box.childNodes)
     draw()
   }
-  return {load,base,places,controls}
+  function cover(years,size){
+    if(!map||!leads)return
+    const close=size>=CLOSE&&fine?.length,year=stateYear(years,map.span),shapes=(close?fine:map.shapes).filter(s=>!s.extra&&map.empires.includes(s.power)&&during(year,s.years))
+    const inside=({points:[x,y]})=>x>leads[0]&&x<leads[2]&&y>leads[1]&&y<leads[3]
+    // One list of rings for each state of the map, so that its outline is made once.
+    const key=(close?'fine':'rough')+shapes.map(s=>s.power+s.years).join()
+    return outline(led[key]??=shapes.flatMap(s=>s.rings.filter(inside)))
+  }
+  return {load,base,places,controls,cover}
 }

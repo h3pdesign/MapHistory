@@ -2,6 +2,7 @@ import {begin,beyond,free,tappable,read,shape,strength,vectors,town,write,veil} 
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
+import {outline} from './cover.js'
 
 // The Persian Empire, Alexander and his successors, 560 to 30 BCE. The borders follow the last
 // visible year. scripts/persia.py builds the data.
@@ -12,6 +13,8 @@ const serif='Georgia,"Times New Roman",serif'
 const steps=[7,20,42]
 // Without a chosen period the map shows Alexander's march and the empire he left.
 const first=-560,last=-30,march=[-334,-323]
+// Realms at the rim that other maps describe. All others lead over the maps of these years, see cover.js.
+const rim=new Set(['Greek states','Macedon','Rome','Kush','Yuezhi','Nanda Empire','Maurya Empire','Shunga'])
 const wide=([from,to])=>to-from>200||to<first||from>last
 export function persiaMap(draw){
   const at=[0,0,0],campaigns=campaignMap(draw,'alexander'),fine=new Map()
@@ -128,7 +131,7 @@ export function persiaMap(draw){
       if('letterSpacing' in ctx)ctx.letterSpacing='0px'
     }
     const near=Math.max(0,Math.log2(size/8)),letters=Math.min(20,9.5+near*2.4)
-    names(realms,600,letters,ink.realm,true)
+    names(realms.filter(r=>!view.cover?.has(r)),600,letters,ink.realm,true)
     campaigns.places(ctx,{...view,years:span},boxes)
     towns(0)
     if(size>13)names(map.lands.filter(p=>during(p,year)),'italic 500',Math.min(15,10+near),ink.land,false)
@@ -148,5 +151,10 @@ export function persiaMap(draw){
     host.querySelector('.campaignKey').append(note)
     explain()
   }
-  return {load,base,places,controls,campaigns}
+  function cover(years,size){
+    if(!map||!years||wide(years))return
+    const {realms,year}=state({years}),kept=size>26&&refine(year)
+    return outline((shown.led??={})[kept?'fine':'rough']??=realms.flatMap((r,i)=>rim.has(r.names[0])?[]:kept?kept[i]:r.rings))
+  }
+  return {load,base,places,controls,cover,campaigns}
 }

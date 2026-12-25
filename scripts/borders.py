@@ -13,7 +13,7 @@ A second step, scripts/iberia.py, does the same for Spain and Portugal. It reads
 "python3 scripts/borders.py SOURCES sevenyears louis gallia denmark" changes these four maps in public/ instead. Run it once after
 the scripts that build them.
 """
-import json, sys
+import collections, json, sys
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
@@ -314,6 +314,33 @@ def cut(rings):
         line, cuts = line[cuts[0]:] + line[:cuts[0] + 1], [c - cuts[0] for c in cuts]
         out.append([add(line[a:b + 1]) for a, b in zip(cuts, [*cuts[1:], len(line) - 1])])
     return lines, out
+
+def common(folder, tolerance):
+    """Simplifies the lines in the YEAR.json files of a map and moves those of three or more years to shared.json, whose lines come first in the numbers of each ring."""
+    files, lines, used = {}, {}, collections.Counter()
+    for file in sorted(folder.glob('*.json')):
+        if not file.stem.lstrip('-').isdigit(): continue
+        data, slim = json.loads(file.read_text()), []
+        for line in data['lines']:
+            key = json.dumps(line)
+            if key not in lines:
+                points = np.cumsum(np.array(line).reshape(-1, 2), axis=0)
+                thin = shapely.get_coordinates(shapely.simplify(shapely.LineString(points), tolerance * 1000, preserve_topology=False)) if len(points) > 4 else points
+                if len(thin) < 4 and tuple(points[0]) == tuple(points[-1]): thin = points
+                lines[key] = np.diff(thin, axis=0, prepend=[[0, 0]]).astype(int).ravel().tolist()
+            slim.append(lines[key])
+        used.update({json.dumps(line) for line in slim})
+        files[file] = data, slim
+    shared = {line: i for i, line in enumerate(sorted(line for line, years in used.items() if years > 2))}
+    def save(file, data): file.write_text(json.dumps(data, separators=(',', ':')))
+    for file, (data, slim) in files.items():
+        own, at = [], []
+        for line in slim:
+            key = json.dumps(line)
+            if key in shared: at.append(shared[key])
+            else: at.append(len(shared) + len(own)); own.append(line)
+        save(file, dict(shared=1, lines=own, realms=[[[at[n] if n >= 0 else ~at[~n] for n in ring] for ring in rings] for rings in data['realms']]))
+    save(folder / 'shared.json', [json.loads(line) for line in shared])
 
 if __name__ == '__main__':
     source = SOURCE = Path(sys.argv[1])
