@@ -79,30 +79,41 @@ export function shore(ctx,view,draw){
 //   and lines along the rough coast are left out.
 // paint(true) asks a map to fill lands that it leaves to other maps too, with globalAlpha 0, so that no colour spreads there.
 // Without the fine coast, from afar or until it has arrived, paint(false) draws directly.
+// Land that a map leaves blank stays blank when it is wider than a gap could be.
 // Land that a map leaves blank and that is wider than FOREIGN times twice this gets no colour.
-const REACH=.05,FOREIGN=.2,scratch=[]
-function sheet(n,ctx){
-  const layer=scratch[n]??=document.createElement('canvas').getContext('2d'),{width,height}=ctx.canvas
+const REACH=.05,FOREIGN=.2,ROUGH=1/3,scratch=[]
+function sheet(n,ctx,share=1){
+  const layer=scratch[n]??=document.createElement('canvas').getContext('2d'),width=Math.ceil(ctx.canvas.width*share),height=Math.ceil(ctx.canvas.height*share)
   if(layer.canvas.width!==width||layer.canvas.height!==height)Object.assign(layer.canvas,{width,height})
   layer.setTransform(1,0,0,1,0,0)
   layer.globalAlpha=1;layer.globalCompositeOperation='source-over'
   layer.clearRect(0,0,width,height)
-  layer.setTransform(ctx.getTransform())
+  layer.scale(share,share)
+  const {a,b,c,d,e,f}=ctx.getTransform()
+  layer.transform(a,b,c,d,e,f)
   layer.lineJoin=layer.lineCap='round'
   layer.setLineDash([])
   return layer
 }
-// Lays one canvas on another, moved by some of its dots.
+// Lays one canvas on another of the same shape, moved by some of its dots.
 function lay(ctx,{canvas},mode='source-over',x=0,y=0){
   ctx.save()
   ctx.setTransform(1,0,0,1,0,0)
   ctx.globalAlpha=1;ctx.globalCompositeOperation=mode
-  ctx.drawImage(canvas,x,y)
+  ctx.drawImage(canvas,x,y,ctx.canvas.width,ctx.canvas.height)
   ctx.restore()
 }
-// Does it sixteen times on a circle of so many dots, which widens or narrows what is on the canvas.
-function around(ctx,layer,mode,far){
-  for(let i=0;i<16;i++)lay(ctx,layer,mode,far*Math.cos(i*Math.PI/8),far*Math.sin(i*Math.PI/8))
+// Widens what is on a canvas by so many dots, or narrows it with the mode destination-in. It lays the canvas on itself
+// back and forth in four directions, each time about three times as far, which ends in an octagon.
+function widen(ctx,far,mode='source-over'){
+  for(let i=0;i<4;i++){
+    const x=Math.cos(i*Math.PI/4),y=Math.sin(i*Math.PI/4),half=far*.414
+    for(let done=0;done<half;){
+      const step=Math.min(2*done+2,half-done)
+      for(const way of [step,-step])lay(ctx,ctx,mode,x*way,y*way)
+      done+=step
+    }
+  }
 }
 function noted(ctx,paint){
   const steps=[],stack=[],own=Object.getPrototypeOf(ctx)
@@ -123,7 +134,8 @@ function noted(ctx,paint){
   return steps
 }
 export function fit(ctx,view,draw,paint){
-  const coast=shore(ctx,view,draw)
+  // The canvas of the Apple TV app, src/tv/canvas.js, cannot do this and keeps the rougher coast.
+  const coast=ctx.getLineDash&&shore(ctx,view,draw)
   if(!coast)return paint(false)
   const steps=noted(ctx,paint),fills=steps.filter(s=>s.fill),lines=steps.filter(s=>s.stroke&&s.alpha)
   if(!steps.length)return
@@ -145,23 +157,25 @@ export function fit(ctx,view,draw,paint){
   for(const s of fills)if(s.alpha)within(gap,s,()=>gap.stroke(s.path))
   gap.globalCompositeOperation='destination-out'
   for(const s of fills)if(!s.spread)within(gap,s,()=>gap.fill(s.path,s.rule))
+  // The two canvases of the open land take part in no visible edge, so a coarser grid does and saves time.
   // Away from the coast only narrow gaps between lands count, such as the inner end of an inlet that the fine coast does not
   // know: all that lies further than REACH from the open land.
-  const open=sheet(1,ctx),inner=sheet(2,ctx),dots=ctx.getTransform().a,r=wide/2*dots
+  const open=sheet(4,ctx,ROUGH),inner=sheet(2,ctx),dots=ctx.getTransform().a,r=wide/2*dots*ROUGH
   open.fillRect(0,0,view.w,view.h)
   open.globalCompositeOperation='destination-out'
   open.lineWidth=wide
   for(const s of fills)within(open,s,()=>{if(s.alpha)open.stroke(s.path);if(!s.spread)open.fill(s.path,s.rule)})
-  lay(inner,gap)
-  around(inner,open,'destination-out',r)
   // Wide open land is foreign land that this map leaves blank, and not a gap, up to the land beside it.
-  const blank=sheet(3,ctx),core=sheet(4,ctx)
+  const blank=sheet(5,ctx,ROUGH)
   lay(blank,open)
   blank.globalCompositeOperation='destination-in'
   blank.fill(land,'evenodd')
-  lay(core,blank)
-  around(core,blank,'destination-in',r*FOREIGN)
-  for(const part of [1.4,1,.6,.2])around(gap,core,'destination-out',r*part)
+  widen(blank,r*FOREIGN,'destination-in')
+  widen(blank,r*(1.2+FOREIGN))
+  lay(gap,blank,'destination-out')
+  widen(open,r)
+  lay(inner,gap)
+  lay(inner,open,'destination-out')
   gap.globalCompositeOperation='destination-in'
   gap.lineWidth=2*wide
   gap.stroke(bank)
