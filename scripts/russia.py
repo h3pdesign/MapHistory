@@ -259,7 +259,7 @@ def rings(g,tolerance,unit,least):
     return [pack(r.segmentize(2).coords,unit) for p in parts(g.simplify(tolerance)) if p.area>least for r in [p.exterior,*(i for i in p.interiors if shapely.Polygon(i).area>least)]]
 def at(text):return tuple(map(float,text.split(',')))
 def smooth(line):
-    if line.length < .05 * len(line.coords): return line  # already fine, see borders.py
+    if line.length < .015 * len(line.coords): return line  # already fine, see borders.py
     points=np.array(line.simplify(.14).coords)
     for _ in range(2):
         if len(points)<3:break
@@ -318,7 +318,7 @@ def period(job):
         entry[1]=entry[1].union(gain).buffer(.003,quad_segs=1).buffer(-.003,quad_segs=1)
     # Round the borders, which the source draws as steps of its grid.
     net=unary_union([a.boundary for _,a in areas])
-    arcs=[smooth(l) for l in parts(linemerge(net),'LineString')]
+    arcs=[smooth(l).simplify(.012) for l in parts(linemerge(net),'LineString')]
     owners=[a for _,a in areas];shapely.prepare(owners)
     cells=[[] for _ in areas]
     for cell in polygonize(unary_union(arcs)):
