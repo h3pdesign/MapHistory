@@ -20,7 +20,7 @@ function along(path,t){
 }
 
 /** Room in metres that ships keep, unless they lie alongside each other. Rowing boats need less. */
-const berth={boat:24,gunboat:50}
+const berth={boat:24,gunboat:50,gunboat1861:46,tugboat:46}
 
 export function fleetOf({units,sea}){
   const {ships,grapples,metres,gale=99}=sea,index=Object.fromEntries(ships.map((s,i)=>[s.code,i])),n=ships.length,berths=ships.map(s=>(berth[s.kind]||76)/2/metres)
@@ -50,7 +50,7 @@ export function fleetOf({units,sea}){
       for(let round=0;round<3;round++)for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
         const dx=here[j][0]+aside[j*2]-here[i][0]-aside[i*2],dy=here[j][1]+aside[j*2+1]-here[i][1]-aside[i*2+1],square=dx*dx+dy*dy,room=berths[i]+berths[j]
         if(square>=room*room)continue
-        if(t>(units[i][5]??Infinity)||t>(units[j][5]??Infinity))continue
+        if(t>(units[i][5]??Infinity)||t>(units[j][5]??Infinity)||t<(ships[i].since??-1)||t<(ships[j].since??-1))continue
         const d=Math.sqrt(square)||.01
         // A little to the side, so that ships that meet head on pass each other.
         const push=(room-d)*(1-near[i*n+j])/d,x=(dx-dy*.25)*push,y=(dy+dx*.25)*push,k=free[i]/(free[i]+free[j])
@@ -92,7 +92,7 @@ export function fleetOf({units,sea}){
     const s=Math.max(0,Math.min(steps-1.001,(t-first)/step)),f=Math.floor(s),k=s-f,k2=k*k,k3=k2*k
     const rows=[Math.max(0,f-1),f,f+1,Math.min(steps-1,f+2)],share=[(-k3+2*k2-k)/2,(3*k3-5*k2+2)/2,(-3*k3+4*k2+k)/2,(k3-k2)/2]
     const out=units.map((u,i)=>{
-      if(t>(u[5]??Infinity))return null
+      if(t>(u[5]??Infinity)||t<(ships[i].since??-1))return null
       const c=[0,0,0]
       for(let r=0;r<4;r++)for(let j=0;j<3;j++)c[j]+=way[(rows[r]*n+i)*3+j]*share[r]
       return {x:c[0],y:c[1],h:c[2]}
