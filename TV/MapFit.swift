@@ -78,10 +78,11 @@ struct MapFit {
     }
 
     /// lands gets the missing colours and ends at the fine coast, gap becomes opaque where colours were missing.
+    /// Small islands that the map leaves out take the colours of the nearest land from further away.
     /// reach is the width of the strip in dots that the colours may cross, area the part of the picture with lands.
-    mutating func close(lands:MapDots,cover:MapDots,colours:MapDots,land:MapDots,gap:MapDots,reach:Double,foreign:Double,area:CGRect) {
+    mutating func close(lands:MapDots,cover:MapDots,colours:MapDots,land:MapDots,gap:MapDots,isles:MapDots?,reach:Double,foreign:Double,area:CGRect) {
         step=max(1,Int((Double(lands.width)/Double(colours.width)).rounded()));self.land=land
-        let box=area.insetBy(dx:-2*reach-4,dy:-2*reach-4).intersection(CGRect(x:0,y:0,width:lands.width,height:lands.height))
+        let box=area.insetBy(dx:-3*reach-4,dy:-3*reach-4).intersection(CGRect(x:0,y:0,width:lands.width,height:lands.height))
         wide=0;high=0
         guard !box.isEmpty else {return}
         let k=step
@@ -124,19 +125,37 @@ struct MapFit {
             for i in 0..<w*h {c[i] = !covered[i] && !open[i] && blank[i]>outside && (bank[i]<=2*thirds || clear[i]>thirds)}
         }
         gone=distances(w,h) { missing[$0] }
+        // Whole islands look up to three strips far, but not across blank land. A land without a colour of its own counts too.
+        var beside:[Int32]=[]
+        if let isles {
+            beside=nearest(w,h) { covered[$0] || near[$0]==Int32($0) }
+            let rim=distances(w,h) { !(open[$0] && ashore[$0] && opacity(isles,$0)<128) }
+            let abroad=distances(w,h) { rim[$0]>inside },limit=Int32(3*half*(2+foreign)),furthest=Int(9*reach*reach)/(k*k)
+            for i in 0..<w*h {
+                let j=Int(beside[i])
+                guard j>=0 else {continue}
+                let dx=j%w-i%w,dy=j/w-i/w,d=dx*dx+dy*dy
+                if d>furthest || d>square && abroad[i]<=limit || tint[j/w*line+4*(j%w)+3]==0 {beside[i] = -1}
+            }
+        }
         for cy in 0..<h {
             for y in (cy+top)*k..<min((cy+top+1)*k,lands.height) {
+                let small=isles.map { $0.start+y*$0.row }
                 let to=lands.start+y*lands.row,over=cover.start+y*cover.row,on=land.start+y*land.row,hole=gap.start+y*gap.row
                 for cx in 0..<w {
                     let i=cy*w+cx,from=(cx+left)*k,end=min(from+k,lands.width)
                     // A cell at the edge of a land counts as covered, though some of its dots are not.
                     let part=gone[i]<=4 && near[i]>=0,j=part ? Int(near[i]):0,colour=tint+j/w*line+4*(j%w)
+                    let lone=small != nil && beside[i]>=0,l=lone ? Int(beside[i]):0,far=tint+l/w*line+4*(l%w)
                     for x in from..<max(from,end) {
                         let p=4*x,shore=UInt32(on[p+3])
                         if part,over[p+3]<255 {
                             let rest=UInt32(255-over[p+3])
                             for c in 0..<4 {to[p+c]=UInt8(min(255,UInt32(to[p+c])+(UInt32(colour[c])*rest+127)/255))}
                             if shore>0 {hole[p]=0;hole[p+1]=0;hole[p+2]=0;hole[p+3]=UInt8(shore)}
+                        }else if lone,let small,small[p+3]>0,over[p+3]<255 {
+                            let rest=UInt32(255-over[p+3])
+                            for c in 0..<4 {to[p+c]=UInt8(min(255,UInt32(to[p+c])+(UInt32(far[c])*rest+127)/255))}
                         }
                         if shore<255 {for c in 0..<4 {to[p+c]=UInt8((UInt32(to[p+c])*shore+127)/255)}}
                     }

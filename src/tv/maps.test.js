@@ -24,7 +24,7 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
     font(){},word(){},shape:()=>({}),measure:(font,spacing,text)=>text.length*6,redraw(){},
     buffer:list=>{data=list},
     run:n=>{count+=n;assert.ok(!data.subarray(0,n).some(Number.isNaN),'a number is missing in the drawing')},
-    close:(...numbers)=>{closed++;assert.ok(numbers.length===7&&numbers.every(n=>n>0),'the fine coast needs five canvases and two lengths')},
+    close:(...numbers)=>{closed++;assert.ok(numbers.length===8&&numbers.every((n,i)=>i===5?n>=0:n>0),'the fine coast needs its canvases and two lengths')},
     trim:(id,far)=>{trimmed++;assert.ok(id>0&&far>0)},
     read:file=>asked.add(file)&&readFileSync(new URL('../../public/'+file,import.meta.url),'utf8'),
     after:id=>jobs.push(id),post:text=>posts.push(JSON.parse(text)),log:text=>errors.push(text)

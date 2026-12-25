@@ -165,7 +165,7 @@ final class MapEngine: @unchecked Sendable {
         let font:@convention(block) (Int,Double,Double,Bool,Bool)->Void={canvas.font($0,size:$1,weight:$2,italic:$3,serif:$4)}
         let word:@convention(block) (Int,String)->Void={canvas.name($0,$1)}
         let measure:@convention(block) (Int,Double,String)->Double={canvas.measure($0,$1,$2)}
-        let close:@convention(block) (Int,Int,Int,Int,Int,Double,Double)->Void={canvas.close([$0,$1,$2,$3,$4],$5,$6)}
+        let close:@convention(block) (Int,Int,Int,Int,Int,Int,Double,Double)->Void={canvas.close([$0,$1,$2,$3,$4],$5,$6,$7)}
         let trim:@convention(block) (Int,Double)->Void={canvas.trim($0,$1)}
         let read:@convention(block) (String)->Any?={try? String(contentsOf:folder.appendingPathComponent($0),encoding:.utf8)}
         let after:@convention(block) (Int,Double)->Void={ [weak self] id,wait in
