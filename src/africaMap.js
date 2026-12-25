@@ -2,9 +2,14 @@ import {begin,free,tappable,read,shape,slim,strength,vectors,town,write,veil} fr
 import {campaignMap,overlaps} from './campaignMap.js'
 import {language} from './i18n.js'
 import {rounded} from './curve.js'
+import {realmsMap} from './realmsMap.js'
+import {CLOSE,shore} from './shore.js'
 
 // Kingdoms, towns and trade roads of Africa in the visible years, below the routes of the chapters.
-// scripts/africa.py builds the data.
+// scripts/africa.py builds the data. From STATES on scripts/africastates.py gives the lands and borders of every year.
+const STATES=1800
+// In these years a map of the whole world shows Africa with the sides of its war.
+const WARS=[[1914,1918],[1937,1945]]
 const tints=['#c98a63','#c9606c','#e0b84a','#4f97a6','#b78fa6','#8fa3bf']
 const ink={border:'#5d4034',road:'#8c4a1c',text:'#33211a',realm:'#6b2f20',land:'#6b5a43',halo:'#fbf5e4'}
 const fills={c:'#a8321f',t:'#fbf5e4',h:'#2c7178',r:'#5b3a7a',n:'#8a6b4a',x:'#ad9268',s:'#ffffff',g:'#e0b04c'}
@@ -20,10 +25,10 @@ export function dates(first,last){
 export const shown=(items,years,long=years?years[1]-years[0]>LONG:true)=>items.filter(i=>!(i.phase&&long)&&(!years||overlaps(i.years,years)))
 
 export function africaMap(draw){
-  const at=[0,0,0],campaigns=campaignMap(draw,'africa')
-  let map,loading
+  const at=[0,0,0],campaigns=campaignMap(draw,'africa'),states=realmsMap(draw,'africastates',1,false)
+  let map,loading,wanted
   function load(){
-    return loading??=Promise.all([read('africa/map'),campaigns.load()]).then(([data])=>{
+    return loading??=Promise.all([read('africa/map'),campaigns.load(),states.load()]).then(([data])=>{
       map={
         realms:data.realms.map(([en,de,first,last,lon,lat,tint,phase,rings])=>({en,de,years:[first,last],points:[lon,lat],tint,phase,rings:rings.map(r=>shape(r,1000))})),
         trade:data.trade.map(([en,de,first,last,line])=>{
@@ -37,14 +42,27 @@ export function africaMap(draw){
       for(const r of map.realms)r.reach=Math.max(...r.rings.map(x=>x.reach))
     }).catch(error=>{loading=null;throw error})
   }
+  // Close up the coasts are those of the relief, see shore.js.
+  function refine(){
+    if(wanted)return
+    wanted=true
+    read('africa/detail').then(({realms})=>{realms.forEach((rings,i)=>{map.realms[i].fine=rings.map(r=>shape(r,1000))});draw()}).catch(()=>{wanted=false})
+  }
+  const modern=({years})=>Boolean(years)&&years[1]>=STATES&&years[1]-years[0]<=LONG
+  const war=years=>WARS.some(([first,last])=>first<=years[1]&&years[1]<=last)
+  const cover=years=>modern({years})&&!war(years)?states.cover():null
   function base(ctx,view){
     if(!map)return
+    if(modern(view)&&!(view.together&&war(view.years)))states.base(ctx,view)
     const {size,seen,line,ring}=begin(ctx,view),{years}=view,fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha)
     const long=!years||years[1]-years[0]>LONG
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    if(fade)for(const {rings,tint} of shown(map.realms,years)){
-      const near=rings.filter(seen)
+    const realms=fade&&!modern(view)?shown(map.realms,years):[]
+    if(size>=CLOSE*.8)refine()
+    const coast=realms.length&&map.realms[0].fine?shore(ctx,view,draw):null
+    const paint=mine=>{for(const {rings,fine,tint} of realms){
+      const near=mine(coast?fine:rings).filter(seen)
       if(!near.length)continue
       ctx.beginPath()
       near.forEach(ring)
@@ -53,7 +71,9 @@ export function africaMap(draw){
       // Borders are only known roughly, so they are soft.
       ctx.globalAlpha=solid*.16*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=5;ctx.stroke()
       ctx.globalAlpha=solid*.6*fade;ctx.lineWidth=.9;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([])
-    }
+    }}
+    if(coast)coast.on(paint)
+    else paint(rings=>rings)
     const ways=size>7&&!view.noRoutes?shown(map.trade,years).filter(r=>seen(r.line)):[],roads=ways.map(r=>r.line)
     for(const r of ways)tappable(view,r.about,{lines:[r.line]})
     if(roads.length){
@@ -79,6 +99,7 @@ export function africaMap(draw){
     if(!map)return
     const {size,place}=begin(ctx,view),{globe,w,h,years}=view,taken=boxes
     campaigns.places(ctx,view,taken)
+    if(modern(view)&&!(view.together&&war(years)))states.places(ctx,view,taken)
     const spot=(p,edge)=>{
       place(vectors(p,globe),0,at)
       return at[2]>.05&&at[0]>edge&&at[0]<w-edge&&at[1]>edge&&at[1]<h-edge
@@ -134,7 +155,7 @@ export function africaMap(draw){
     }
     const letters=Math.min(18,8.5+Math.max(0,Math.log2(size/5))*2)
     towns(0,0)
-    if(size>4&&size<500)names(shown(map.realms,years),letters,ink.realm,true)
+    if(size>4&&size<500&&!modern(view))names(shown(map.realms,years),letters,ink.realm,true)
     towns(1,1)
     if(size>7&&size<200){
       names(shown(map.regions,years),letters*.95,ink.land,false)
@@ -143,5 +164,9 @@ export function africaMap(draw){
     towns(2,2)
     ctx.restore()
   }
-  return {load,base,places,controls:campaigns.controls}
+  function controls(host,api){
+    states.controls(host,api)
+    campaigns.controls(host,api)
+  }
+  return {load,base,places,controls,cover}
 }

@@ -212,7 +212,7 @@ export function colonialMap(draw,folder){
       ctx.textAlign='center'
       for(const p of items){
         if(!during(year,p.years)||hidden.has(p.power)||!spot(p,0))continue
-        if(p.extra&&view.together||said.has(p.en)||!p.power&&view.cover?.hides(p)||view.together&&taken.named?.has(t(p.en,p.de)))continue
+        if(p.extra&&view.together||said.has(p.en)||(p.power?view.cover?.parts.some(c=>c.names&&c.has(p)):view.cover?.hides(p))||view.together&&taken.named?.has(t(p.en,p.de)))continue
         const [x,y]=at,own=Boolean(p.power),name=own?t(p.en,p.de).toUpperCase():t(p.en,p.de),tall=own?letters:letters*.95
         ctx.font=`${own?600:'italic 500'} ${tall}px ${serif}`
         if('letterSpacing' in ctx)ctx.letterSpacing=tall*(own?.1:.03)+'px'

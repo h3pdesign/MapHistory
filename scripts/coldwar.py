@@ -155,7 +155,8 @@ LBY | 18,27 | 1946 K; 1951 X; 1954 A; 1970 X
 TUN | | 1946 K; 1956 X
 DZA | 2.6,28.2 | 1946 K; 1962 X
 MAR | -6.3,31.8 | 1946 K; 1956 X
-SAH | | 1946 K Spanish Sahara~Spanisch-Sahara; 1976 K Western Sahara~Westsahara
+SAH MAR/S | -13.5,24.6 | 1946 K Spanish Sahara~Spanisch-Sahara; 1976 -
+SAH | | 1976 K Western Sahara~Westsahara
 MRT | | 1946 K; 1960 X
 SEN | | 1946 K; 1960 X
 GMB | | 1946 K; 1965 X
@@ -321,6 +322,8 @@ land['DEU/W'] = land.pop('DEU')
 land['VNM/N'], land['VNM/S'] = solid(land['VNM'] & box(100, 17.01, 112, 24)), solid(land['VNM'] & box(100, 5, 112, 17.01))
 land['MYS/P'], land['MYS/B'] = solid(land['MYS'] & box(98, 0, 107, 8)), solid(land['MYS'] & box(107, 0, 121, 8))
 del land['VNM'], land['MYS']
+# Natural Earth counts the west of the Spanish Sahara, which Morocco has held since 1976, as Morocco.
+land['MAR/S'], land['MAR'] = solid(land['MAR'] & box(-18, 20, -8, 27.6667)), solid(land['MAR'] - box(-18, 20, -8, 27.6667))
 
 # One mesh for all, so that neighbours share their borders.
 codes = list(land)
@@ -359,7 +362,7 @@ for n, (state, members, start, until) in enumerate(spells):
     for m in members:
         for year in range(max(start, FIRST), until + 1): held.setdefault((m, year), []).append(n)
 # Later rows and those that begin later win; what belongs to nobody joins its country.
-home = {'CAN/N': 'CAN', 'IDN/P': 'IDN', 'JPN/O': 'JPN', 'DEU/S': 'DEU/W', 'HLB': 'EGY', 'CHN/T': 'CHN'}
+home = {'MAR/S': 'MAR', 'CAN/N': 'CAN', 'IDN/P': 'IDN', 'JPN/O': 'JPN', 'DEU/S': 'DEU/W', 'HLB': 'EGY', 'CHN/T': 'CHN'}
 missing = sorted({c for c in codes if not any((c, y) in held for y in range(FIRST, LAST + 1)) and land[c].area > .2})
 if missing: print('Without a state:', missing)
 def holder(code, year):

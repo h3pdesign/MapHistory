@@ -2,7 +2,8 @@
 
 expansion.py is an example. build() takes
   states  (power, first year, last year, area). Areas come from polities() or are drawn by hand.
-          A fifth value True keeps the area as it is, without fitting it to the coast: for the exact lands of today
+          A fifth value True keeps the area as it is, without fitting it to the coast: for the exact lands of today.
+          In its place can stand the area for close views, already carried out to sea
   names   lines  English|German|longitude,latitude|power or empty|first|last|width in degrees
   posts   lines  rank|English|German if different|longitude,latitude|kind|power first last, power first last
   lanes   lines  English|German|power|kind|first|last|longitude,latitude longitude,latitude ...
@@ -21,6 +22,8 @@ from shapely.ops import unary_union
 
 root = Path(__file__).resolve().parents[1]
 FINE = 10000
+# The powers behind the tints of public/africastates, see TINTS in africastates.py.
+AFRICA='BFPSGIKNO1234D'
 
 def parts(g,least=0):
     return [p for p in shapely.get_parts(g) if p.geom_type=='Polygon' and p.area>least]
@@ -103,6 +106,28 @@ def seaward(source):
         done[key]=[shapely.Polygon(p.exterior,[i for i in p.interiors if shapely.Polygon(i).area>.002]) for p in parts(whole,1e-4)]
         return done[key]
     return carried
+def africa():
+    """The lands of Africa since 1800 from public/africastates as (tint, English name, first year, last year, area, area for close views)."""
+    folder,made=root/'public/africastates',{}
+    overview=json.loads((folder/'map.json').read_text())
+    for data,unit in (overview,1000),(json.loads((folder/'detail.json').read_text()),10000):
+        lines=[]
+        for steps in data['arcs']:
+            x=y=0;line=[]
+            for i in range(0,len(steps),2):
+                x+=steps[i];y+=steps[i+1];line.append((x/unit,y/unit))
+            lines.append(line)
+        for state,_,rings,first,last in data['shapes']:
+            rings=[[p for n in ring for p in (lines[n] if n>=0 else lines[~n][::-1])] for ring in rings]
+            area=shapely.make_valid(shapely.build_area(shapely.MultiLineString(rings)))
+            for year in range(first,last+1):made.setdefault((state,year),[None,None])[unit>1000]=area
+    found=[]
+    for (state,year),(area,close) in sorted(made.items(),key=lambda m:m[0]):
+        if area is None or close is None:continue
+        if found and found[-1][0]==state and found[-1][2]==year-1 and found[-1][3] is area and found[-1][4] is close:found[-1][2]=year
+        else:found.append([state,year,year,area,close])
+    letters=dict(zip(overview['tints'],AFRICA))
+    return [(letters[overview['tints'][overview['states'][s][4]]],overview['states'][s][0],*rest) for s,*rest in found]
 def fields(text,count):
     for row in text.strip().splitlines():
         if not row or row.startswith('#'):continue
@@ -171,6 +196,8 @@ def build(source,folder,span,powers,empires,states,names,posts,lanes,journeys=''
         beside=[] if exact or not detail else [i for i in tree.query(area.buffer(REACH),predicate='intersects') if states[i][0]!=power
             and 2*(min(last,states[i][2])-max(first,states[i][1])+1)>=last-first+1]
         pieces=parts(area,1e-5)
+        drawn=exact and exact[0] is not True
+        if drawn and detail:store(fine,exact[0],1e-5,power,first,last)
         for piece in pieces:store(runs,piece if exact else fitted(piece),least,power,first,last)
         if not detail:continue
         # Parts of a general outline so close together that their strips would lie over each other are carried as one.
@@ -179,7 +206,7 @@ def build(source,folder,span,powers,empires,states,names,posts,lanes,journeys=''
         for piece in pieces:
             around=piece.envelope.buffer(2*REACH)
             others=[o for i in beside if not (o:=areas[i].intersection(around)).is_empty]
-            for part in carried(piece,bool(exact),others):store(fine,part,1e-4,power,first,last)
+            for part in [] if drawn else carried(piece,bool(exact),others):store(fine,part,1e-4,power,first,last)
     data=dict(span=span,powers=powers,empires=empires,
         **lines(runs,1000,tolerance,least),
         names=[],posts=[],lanes=[])
