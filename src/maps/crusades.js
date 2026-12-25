@@ -9,7 +9,7 @@ const look={
 }
 export default {
   id:'crusades',year:1185,group:'medieval',label:['1095–1522 · Crusades','1095–1522 · Kreuzzüge'],
-  author:'Cliopatria · MapHistory',credit:'Cliopatria / Natural Earth / MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#crusades-and-crusader-states',
+  author:'OpenHistoricalMap · Cliopatria · MapHistory',credit:'OpenHistoricalMap / Cliopatria / Natural Earth / MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#crusades-and-crusader-states',
   area:{id:'k',name:['Crusades','Kreuzzüge'],view:[34.6,34.2,15]},
   span:[1095,1522],box:[10,25.5,47.5,48],routes:'crusades',
   related:['medieval','byzantium','caliphates','ottoman','gallia','germany','britain','mongols','prussia','denmark'],

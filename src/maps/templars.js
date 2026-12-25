@@ -11,7 +11,7 @@ const look={
 }
 export default {
   id:'templars',year:1185,group:'medieval',label:['1119–1319 · Knights Templar','1119–1319 · Tempelritter'],
-  author:'Cliopatria · MapHistory',credit:'Cliopatria / Natural Earth / MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#knights-templar',
+  author:'OpenHistoricalMap · Cliopatria · MapHistory',credit:'OpenHistoricalMap / Cliopatria / Natural Earth / MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#knights-templar',
   area:{id:'é',name:['Knights Templar','Tempelritter'],view:[14,42.5,6]},
   span:[1119,1325],box:[-11,29,45.5,60],routes:'templars',
   related:['crusades','caliphates','gallia','britain','germany','medieval','mongols','expansion'],

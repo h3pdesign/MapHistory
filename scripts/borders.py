@@ -7,6 +7,9 @@ scripts of the other maps run with that folder, for example "python3 scripts/pru
 
 Within the Empire each territory goes to the state of Cliopatria that holds most of it. Territories that several states
 share are cut along their borders, and Brandenburg always gets its own. Beyond the Empire its neighbours reach up to its border.
+
+"python3 scripts/borders.py SOURCES sevenyears louis gallia" changes these three maps in public/ instead. Run it once after
+the scripts that build them.
 """
 import json, sys
 from collections import defaultdict
@@ -22,7 +25,7 @@ from shapely.ops import unary_union
 
 root = Path(__file__).resolve().parents[1]
 # The years whose borders the scripts of other maps read.
-YEARS = [int(y) for y in '''1160 1170 1185 1188 1190 1195 1204 1206 1210 1214 1216 1220 1227 1230 1236 1241 1250 1254 1260 1265 1266 1275 1279 1280 1290 1294 1307 1310 1314 1319 1330 1333 1337 1344 1347 1350 1352 1355 1360 1363
+YEARS = [int(y) for y in '''987 1025 1095 1096 1100 1105 1118 1130 1140 1146 1160 1170 1185 1188 1190 1195 1204 1206 1210 1214 1216 1220 1227 1230 1236 1241 1250 1254 1260 1265 1266 1275 1279 1280 1290 1294 1307 1310 1314 1319 1330 1333 1337 1344 1347 1350 1352 1355 1360 1363
 1375 1380 1389 1390 1398 1400 1404 1405 1412 1419 1422 1429 1430 1440 1444 1445 1450 1451 1452 1453 1461 1465 1470 1481 1485 1490 1494 1495 1500 1502 1505 1508 1510 1513 1517 1520 1524 1530 1550 1560
 1566 1580 1590 1598 1600 1618 1620 1622 1625 1639 1640 1645 1660 1665 1670 1680 1683 1688 1689 1690 1697 1699 1700 1710 1715 1720 1721 1725 1730 1738 1740 1757 1760 1766 1776 1785 1786 1789 1796 1797
 1799'''.split()]
@@ -47,7 +50,7 @@ def territories():
     whole = json.load(open(root / 'public/germany/detail.json'))['areas']
     stages = defaultdict(list)
     for first, last, status, units, en, *_ in rows:
-        if not 1157 <= first <= 1805: continue
+        if not 962 <= first <= 1805: continue
         area, own = Polygon(), folded(first)
         for unit in units:
             for line in own[unit] if own else [steps(r) for r in whole[unit]]:
@@ -55,12 +58,17 @@ def territories():
         # Lands of Prussia outside the Empire carry a capital letter.
         stages[first, last].append((en if en or status != 'P' else 'Prussia', status, solid(area)))
     return stages
+def rows_of(year): return next(r for (first, last), r in STAGES.items() if first <= year <= last)
 def improve(year):
     """The states of Cliopatria in a year, as {name: area}, for those that change."""
-    rows = next(r for (first, last), r in STAGES.items() if first <= year <= last)
+    rows = rows_of(year)
     old = {f['properties']['Name']: solid(shape(f['geometry'])) for f in FEATURES if f['properties']['FromYear'] <= year <= f['properties']['ToYear']}
     old = {n: a for n, a in old.items() if a.intersects(REGION) and n != EMPIRE}
-    march = next((n for n in old if n in OWN), None)
+    # The border of the Empire itself, which some maps draw.
+    empire = unary_union([a for _, status, a in rows if status > 'Z'])
+    return year, moved(old, rows, next((n for n in old if n in OWN), None)) | {EMPIRE: solid(empire.buffer(.01).buffer(-.01))}
+def moved(old, rows, march):
+    """States as {name: area} on the territories of a stage. march is the name of Brandenburg among them."""
     # The margin takes in the coarse coast of Cliopatria, which lies up to 25 km beside the real one.
     whole = solid(unary_union([a for _, status, a in rows]).buffer(.01).buffer(-.01))
     new = {n: [a - whole] for n, a in old.items()}
@@ -87,9 +95,147 @@ def improve(year):
             if near and (n == march or bit.area < 1.5 and bit.intersects(LAND)): new[max(near, key=lambda m: (old[m] & bit.buffer(.05)).area)].append(bit)
             elif n != march: kept.append(bit)
         new[n][0] = unary_union(kept) if kept else Polygon()
-    # The border of the Empire itself, which some maps draw.
-    empire = unary_union([a for _, status, a in rows if status > 'Z'])
-    return year, {n: solid(unary_union(a)) for n, a in new.items()} | {EMPIRE: solid(empire.buffer(.01).buffer(-.01))}
+    return {n: solid(unary_union(a)) for n, a in new.items()}
+
+# Maps that are not made from Cliopatria alone, or whose sources are hard to get, are changed as they are built.
+def joined(rings, unit):
+    """The area of rings that count from point to point. A ring within another is a hole."""
+    area = Polygon()
+    for ring in rings:
+        line = np.cumsum(np.array(ring).reshape(-1, 2), axis=0) / unit
+        if len(line) > 3: area = area.symmetric_difference(shapely.make_valid(Polygon(line)))
+    return solid(area)
+def packed(area, unit, least):
+    out = []
+    for p in parts(shapely.set_precision(area, 1 / unit)):
+        if p.area < least: continue
+        for ring in (p.exterior, *(h for h in p.interiors if Polygon(h).area >= least)):
+            points = np.rint(np.array(ring.coords) * unit).astype(int)
+            out.append([int(v) for v in np.diff(points, axis=0, prepend=0 * points[:1]).ravel()])
+    return out
+def seamless(areas, window):
+    """The same areas as one net without gaps and overlaps, so that neighbours share their lines."""
+    keys, owners = list(areas), list(areas.values())
+    tree = shapely.STRtree(owners)
+    cells, loose = [[] for _ in keys], []
+    whole = unary_union(owners)
+    for cell in shapely.get_parts(shapely.polygonize([shapely.union_all([a.boundary for a in owners], grid_size=1e-5)])):
+        inside = cell.representative_point()
+        hit = tree.query(inside, predicate='within')
+        if len(hit): (cells[min(hit)] if cell.area > 2e-4 else loose).append(cell)
+        elif cell.area < .02 and window.contains(inside): loose.append(cell)
+    solids = [unary_union(c) for c in cells]
+    tree = shapely.STRtree(solids)
+    more = defaultdict(list)
+    for cell in loose:
+        near = tree.query(cell, predicate='dwithin', distance=1e-6)
+        if len(near): more[max(near, key=lambda n: (solids[n].boundary & cell.boundary).length)].append(cell)
+    return {k: solid(unary_union([a, *more[n]])) for n, (k, a) in enumerate(zip(keys, solids))}
+def renewed(old, year, march=None, keep=Polygon()):
+    """The areas of a built map on the finer borders. What lies in keep stays."""
+    near = {k: a for k, a in old.items() if a.intersects(REGION)}
+    rows = [[n, status, solid(a - keep)] for n, status, a in rows_of(year)]
+    new = moved({k: solid(a - keep) for k, a in near.items()}, [r for r in rows if not r[2].is_empty], march)
+    return old | seamless({k: solid(new[k] | (near[k] & keep)) for k in near}, REGION)
+def thinner(areas, tolerance):
+    keys = [k for k in areas if not areas[k].is_empty]
+    return dict(zip(keys, shapely.coverage_simplify([areas[k] for k in keys], tolerance)))
+def load(name): return json.loads((root / f'public/{name}.json').read_text())
+def save(name, data):
+    text = json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n'
+    (root / f'public/{name}.json').write_text(text)
+    print(name, len(text) // 1024, 'KB')
+
+def sevenyears():
+    """The states of 1756 with their borders from scripts/sevenyears.py."""
+    data, fine = load('sevenyears/map'), load('sevenyears/detail')
+    names = [s[0] for s in data['states']]
+    old = {n: joined(s[2], 10000) for n, s in enumerate(fine['shapes']) if not s[1]}
+    new = renewed(old, 1756, names.index('Prussia'))
+    changed = {n: a for n, a in new.items() if a is not old[n]}
+    for target, unit, tolerance, least in ((data, 1000, .012, 1.5e-3), (fine, 10000, .003, 2e-4)):
+        for n, area in thinner(changed, tolerance).items(): target['shapes'][n][2] = packed(area, unit, least)
+    save('sevenyears/map', data); save('sevenyears/detail', fine)
+
+def louis():
+    """The states of each period from scripts/louis.py. France, its gains and Lorraine have better borders there."""
+    data, fine = load('louis/map'), load('louis/detail')
+    starts = [p[0] for p in data['periods']] + [1716]
+    lines = [steps(a) for a in fine['arcs']]
+    def area(refs):
+        whole = Polygon()
+        for ring in refs:
+            points = np.vstack([lines[n] if n >= 0 else lines[~n][::-1] for n in ring])
+            if len(points) > 3: whole = whole.symmetric_difference(shapely.make_valid(Polygon(points)))
+        return solid(whole)
+    march = next(n for n, s in enumerate(data['states']) if s[0] == 'Brandenburg-Prussia')
+    shapes = [(s[0], s[1], area(s[2]), *s[3:]) for s in fine['shapes']]
+    sets = []
+    for first, after in zip(starts, starts[1:]):
+        old = {s[0]: s[2] for s in shapes if not s[1] and s[3] <= first <= s[4]}
+        keep = unary_union([a for n, a in old.items() if n in (0, 1, 2)])
+        sets.append(renewed(old, (first + after) // 2, march, keep))
+        print('louis', first, flush=True)
+    for name, target, unit, tolerance, least in (('map', data, 1000, .012, 1.5e-3), ('detail', fine, 10000, .004, 2e-4)):
+        rows = []
+        for first, after, areas in zip(starts, starts[1:], sets):
+            for n, a in sorted(thinner(areas, tolerance).items()):
+                rings = packed(a, unit, least)
+                same = next((r for r in rows if r[0] == n and r[2] == rings and r[4] == first - 1), None)
+                if same: same[4] = after - 1
+                elif rings: rows.append([n, 0, rings, first, after - 1])
+        rows += [[s[0], 1, packed(s[2].simplify(tolerance), unit, least), *s[3:]] for s in shapes if s[1]]
+        arcs, refs = cut([r for row in rows for r in row[2]])
+        refs = iter(refs)
+        target['arcs'], target['shapes'] = arcs, [[*r[:2], [next(refs) for _ in r[2]], *r[3:]] for r in rows]
+        save(f'louis/{name}', target)
+
+def gallia():
+    """The periods of scripts/gallia.py. Within France its old districts are better."""
+    data = load('gallia/map')
+    france = unary_union([shape(f['geometry']).buffer(.01) for f in json.load(open(Path(sys.argv[1]) / 'ne_10m_admin_1_states_provinces.geojson'))['features'] if f['properties']['adm0_a3'] == 'FRA' and shape(f['geometry']).intersects(REGION)])
+    for period in data['periods']:
+        year = period['year']
+        if not 962 <= year <= 1805: continue
+        fine = load(f'gallia/{year}')
+        lines = [steps(a) * 10 for a in fine['lines']]
+        old = {}
+        for n, rings in enumerate(fine['realms']):
+            whole = Polygon()
+            for ring in rings:
+                points = np.vstack([lines[k] if k >= 0 else lines[~k][::-1] for k in ring])
+                if len(points) > 3: whole = whole.symmetric_difference(shapely.make_valid(Polygon(points)))
+            old[n] = solid(whole)
+        new = renewed(old, year, next((n for n, r in enumerate(period['realms']) if r[0] == 'Brandenburg'), None), france)
+        exact, wide = thinner(new, .008), thinner(new, .07)
+        rings = [packed(exact[n], 1000, .002) if n in exact else [] for n in old]
+        arcs, refs = cut([r for realm in rings for r in realm])
+        refs = iter(refs)
+        save(f'gallia/{year}', dict(lines=arcs, realms=[[next(refs) for _ in realm] for realm in rings]))
+        for n, realm in enumerate(period['realms']): realm[6] = packed(wide[n], 1000, .01) if n in wide else []
+    save('gallia/map', data)
+
+def cut(rings):
+    """Lines between the points where three areas meet, and each ring as the numbers of its lines, ~n backwards."""
+    loops, beside = [], {}
+    for ring in rings: loops.append([tuple(p) for p in np.cumsum(np.array(ring).reshape(-1, 2), axis=0).tolist()][:-1])
+    for line in loops:
+        for i, q in enumerate(line):
+            pair = {line[i - 1], line[(i + 1) % len(line)]}
+            beside[q] = pair if beside.get(q, pair) == pair else None
+    known, lines, out = {}, [], []
+    def add(line):
+        forward = line <= line[::-1]
+        key = tuple(line if forward else line[::-1])
+        if key not in known:
+            known[key] = len(lines)
+            lines.append([v for (x, y), (a, b) in zip(key, ((0, 0), *key)) for v in (x - a, y - b)])
+        return known[key] if forward else ~known[key]
+    for line in loops:
+        cuts = [i for i, q in enumerate(line) if beside[q] is None] or [line.index(min(line))]
+        line, cuts = line[cuts[0]:] + line[:cuts[0] + 1], [c - cuts[0] for c in cuts]
+        out.append([add(line[a:b + 1]) for a, b in zip(cuts, [*cuts[1:], len(line) - 1])])
+    return lines, out
 
 if __name__ == '__main__':
     source = Path(sys.argv[1])
@@ -97,6 +243,9 @@ if __name__ == '__main__':
     REGION, STAGES = box(2, 41, 24, 56), territories()
     LAND = unary_union([shape(f['geometry']).buffer(0) & REGION for f in json.load(open(source / 'ne_10m_land.geojson'))['features']])
     shapely.prepare(LAND)
+    built = [f for f in (sevenyears, louis, gallia) if f.__name__ in sys.argv]
+    for change in built: change()
+    if built: sys.exit()
     inside = lambda p: p['Type'] == 'POLITY' and (p['Name'][0] != '(' or p['Name'] == EMPIRE) and p['ToYear'] >= YEARS[0] and p['FromYear'] <= YEARS[-1]
     FEATURES = [f for f in data['features'] if inside(f['properties'])]
     with ProcessPoolExecutor(4, mp_context=get_context('fork')) as pool: fine = dict(pool.map(improve, YEARS))

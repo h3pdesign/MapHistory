@@ -459,7 +459,7 @@ def period(job):
         if kind==9 or shown.area<(.02 if kind else .9):en=de=''
         # The middle of the widest place keeps the name on land.
         spot=shapely.maximum_inscribed_circle(shown.simplify(.05),tolerance=.1).coords[0]
-        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(area,.018,1000,.004)])
+        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(area,.024,1000,.012)])
     rows.sort(key=lambda r:r[4])
     names=[[en,de,*at(where)] for y,en,de,where in (l.split('|') for l in PROVINCES[folder].splitlines()) if int(y)==year]
     print(folder,year,len(rows),'realms',flush=True)
