@@ -52,3 +52,20 @@ CityZittauPhaenomen 14.80382 50.90332 Zittau · Phänomen works~Zittau · Phäno
 CityZittauSynagoge 14.8082 50.9012 Zittau · Synagogue~Zittau · Synagoge
 CityZittwerke 14.8398 50.8915 Kleinschönau, today Sieniawka~Kleinschönau, heute Sieniawka
 CityOlbersdorf 14.7801 50.8898 Lake Olbersdorf~Olbersdorfer See
+CityErfurtPetersberg 11.01900 50.97950 Erfurt · Petersberg~Erfurt · Petersberg
+CityErfurtDom 11.02340 50.97590 Erfurt · Cathedral hill~Erfurt · Domberg
+CityErfurtBruecke 11.03100 50.97875 Erfurt · Merchants’ Bridge~Erfurt · Krämerbrücke
+CityErfurtSynagoge 11.02929 50.97862 Erfurt · Old Synagogue~Erfurt · Alte Synagoge
+CityErfurtUni 11.02860 50.98000 Erfurt · Old University~Erfurt · Alte Universität
+CityErfurtKaisersaal 11.03360 50.97937 Erfurt · Kaisersaal
+CityErfurtAugustiner 11.02943 50.98130 Erfurt · Augustinian friary~Erfurt · Augustinerkloster
+CityErfurtAndreas 11.02324 50.97847 Erfurt · Andreasstraße
+CityWeimarSchloss 11.33230 50.98060 Weimar · Palace~Weimar · Schloss
+CityWeimarTheater 11.32530 50.97975 Weimar · Theatre~Weimar · Theater
+CityWeimarGauforum 11.32700 50.98540 Weimar · Jakob suburb~Weimar · Jakobsvorstadt
+CityWeimarHerder 11.32940 50.98110 Weimar · Herder Church~Weimar · Herderkirche
+CityWeimarLibrary 11.33219 50.97854 Weimar · Duchess Anna Amalia Library~Weimar · Herzogin Anna Amalia Bibliothek
+CityJenaUni 11.58440 50.92835 Jena · Collegium Jenense
+CityJenaTanne 11.59700 50.92840 Jena · Grüne Tanne inn~Jena · Gasthaus Grüne Tanne
+CityJenaMitte 11.58750 50.92850 Jena · Old town~Jena · Altstadt
+CityJenaHolzmarkt 11.58570 50.92660 Jena · Holzmarkt
