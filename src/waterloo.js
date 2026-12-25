@@ -367,7 +367,7 @@ export function createBattle(data,battles,choose){
   markers()
   const closeReport=info.querySelector('button'),reportBody=info.querySelector('.unitReport')
   let pinned=false
-  closeReport.onclick=()=>select(-1)
+  closeReport.onclick=()=>pin(-1)
   function select(i){
     if(selected>=0)nodes[selected].classList.remove('tracked')
     selected=i
@@ -389,7 +389,8 @@ export function createBattle(data,battles,choose){
       info.style.borderLeftColor=colours[army]
     }
   }
-  function pin(i){pinned=true;select(i)}
+  // In 3D the sign of the chosen unit grows to its full size at once.
+  function pin(i){pinned=true;select(i);if(!sea&&!relief.hidden)draw(t-start)}
   nodes.forEach((node,i)=>{
     node.onclick=()=>pin(i)
     node.onpointerenter=e=>{if(e.pointerType==='mouse'&&!pinned)select(i)}
@@ -407,7 +408,7 @@ export function createBattle(data,battles,choose){
     press=null
     if(distance>5)return
     tapped=true
-    select(-1)
+    pin(-1)
   })
   function transport(){
     play.innerHTML=icon(frame?Pause:t===end+start?RotateCcw:Play)
