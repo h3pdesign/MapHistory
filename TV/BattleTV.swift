@@ -38,10 +38,10 @@ struct Battle: Decodable {
         let areas:[[String]]
         /// A ship at every step of time: x, y and heading.
         let track:[Double]?
-        let struck,weight:Double?
+        let struck,since,weight:Double?
         let label,fate:[String]?
         func course(_ t:Double)->(at:CGPoint,heading:Double)? {
-            guard let track,t>=0,t<=until else {return nil}
+            guard let track,t>=(since ?? 0),t<=until else {return nil}
             let n=track.count/3,k=t*Double(Sea.steps),i=min(n-1,Int(k)),j=min(n-1,i+1),u=min(1,k-Double(i))
             guard i>=0 else {return nil}
             func mix(_ c:Int)->Double {track[3*i+c]+(track[3*j+c]-track[3*i+c])*u}
@@ -487,9 +487,9 @@ private struct Battlefield: View {
         if battle.campaign {directions(&ctx,t,colors,point)}
         if battle.sea != nil {ships(&ctx,size,battle,t,colors,point)} else {units(&ctx,battle,t,colors,signs,point)}
     }
-    private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Gunboat or boat":(4.6,1.5),"Hulk or battery":(7.6,2.7),"Fort":(7,5),"Battleship":(12,2.7),"Battlecruiser":(13,2.4),"Cruiser":(9,1.5),"Destroyer or torpedo boat":(6,0.95)]
+    private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Gunboat or boat":(4.6,1.5),"Hulk or battery":(7.6,2.7),"Fort":(7,5),"Battleship":(12,2.7),"Battlecruiser":(13,2.4),"Cruiser":(9,1.5),"Destroyer or torpedo boat":(6,0.95),"Ironclad":(9,2.6),"Steamer":(7,1.8)]
     /// Steel ships have turrets instead of masts.
-    private static let turrets:[String:[Double]]=["Battleship":[0.66,0.44,-0.44,-0.66],"Battlecruiser":[0.62,0.4,-0.6],"Cruiser":[0.6,-0.62],"Destroyer or torpedo boat":[]]
+    private static let turrets:[String:[Double]]=["Battleship":[0.66,0.44,-0.44,-0.66],"Battlecruiser":[0.62,0.4,-0.6],"Cruiser":[0.6,-0.62],"Destroyer or torpedo boat":[],"Ironclad":[0.3],"Steamer":[]]
     /// Ships from above with their heading, and as many names as fit, the most important first.
     /// The names of the nearest ships in 3D, the most important first.
     private func names(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ scene:SeaScene) {
