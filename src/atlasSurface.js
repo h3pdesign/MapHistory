@@ -16,7 +16,9 @@ function flatMap(){
 
 // Relief tiles for the globe, from scripts/earth.py. Every tile stacks two grey pictures:
 // shaded relief above and the distance to the shore below, 16 cells from black to white.
-const TILE=1080,EDGE=2,FULL=TILE+2*EDGE,SLOTS=20
+// South of 60° south the tiles come from scripts/south.py and lie on a plane around the pole, where
+// the distance from the middle is the angle from the pole in degrees and 0° of longitude points up.
+const TILE=1080,EDGE=2,FULL=TILE+2*EDGE,SLOTS=20,ICE=-60
 
 // Older versions of Safari decode pictures without turning them over as asked.
 const upright={imageOrientation:'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none'}
@@ -56,11 +58,11 @@ export async function createSurface(host,redraw=()=>{}){
     return texture
   }
   const grey=file=>load('earth/'+file,T.RedFormat)
-  const [cover,shade,shore,sea,heights,levels]=await Promise.all([
+  const [cover,shade,shore,sea,heights,levels,south]=await Promise.all([
     load('earth/cover.webp'),grey('shade.webp'),grey('shore.webp'),grey('sea.webp'),load('earth-height.png'),
-    fetch('./earth/index.json').then(r=>{if(!r.ok)throw Error('earth');return r.json()})
+    ...['earth','south'].map(name=>fetch(`./${name}/index.json`).then(r=>{if(!r.ok)throw Error(name);return r.json()}))
   ])
-  for(const level of levels)level.tiles=new Set(level.tiles)
+  for(const level of [...levels,...south])level.tiles=new Set(level.tiles)
   heights.colorSpace=T.NoColorSpace
   const surface=renderer.domElement
   surface.className='atlasSurface'
@@ -75,12 +77,13 @@ export async function createSurface(host,redraw=()=>{}){
   let chart,arriving
   const first=()=>arriving??=load('roberts1784.webp').then(texture=>chart=texture).catch(error=>{arriving=null;throw error})
   const uniforms={meridian:{value:150},bounds:{value:new T.Vector4()},heights:{value:heights},gain:{value:0},scale:{value:1},cover:{value:cover},shadeMap:{value:shade},shoreMap:{value:shore},seaMap:{value:sea},pixels:{value:1},density:{value:1},chart:{value:none},blend:{value:0},offset:{value:0},toned:{value:false},dim:{value:1},tones:{value:[0,1,2,3].map(()=>new T.Vector3())},roundEarth:{value:false}}
-  // Relief tiles share one array texture. `spots` holds west, north and size in degrees.
+  // Relief tiles share one array texture. `spots` holds west, north and size in degrees,
+  // and 1 for a tile on the plane around the South Pole.
   const atlas=new T.DataArrayTexture(null,FULL,FULL*2,SLOTS)
   Object.assign(atlas,{format:T.RedFormat,minFilter:T.LinearFilter,magFilter:T.LinearFilter,unpackAlignment:1,needsUpdate:true})
   renderer.initTexture(atlas)
   uniforms.atlas={value:atlas}
-  uniforms.spots={value:Array.from({length:SLOTS},()=>new T.Vector3(0,0,-1))}
+  uniforms.spots={value:Array.from({length:SLOTS},()=>new T.Vector4(0,0,-1,0))}
   const held=Array(SLOTS).fill(''),asked=new Set(),missing=new Set()
   let needed=[]
   // Phones may take the graphics card's copies away. Load them again.
@@ -103,7 +106,7 @@ export async function createSurface(host,redraw=()=>{}){
       const {name}=tile
       if(held.includes(name)||asked.has(name)||missing.has(name))continue
       asked.add(name)
-      fetch('./earth/'+name+'.webp').then(r=>{if(!r.ok)throw Error(name);return r.blob()})
+      fetch('./'+name+'.webp').then(r=>{if(!r.ok)throw Error(name);return r.blob()})
         .then(blob=>createImageBitmap(blob,{premultiplyAlpha:'none',colorSpaceConversion:'none'})).then(image=>{
           const names=needed.map(t=>t.name)
           if(names.includes(name)){
@@ -113,12 +116,34 @@ export async function createSurface(host,redraw=()=>{}){
             Object.assign(picture,{format:T.RedFormat,flipY:false,generateMipmaps:false,unpackAlignment:1})
             renderer.copyTextureToTexture(picture,atlas,null,new T.Vector3(0,0,slot))
             held[slot]=name
-            uniforms.spots.value[slot].set(tile.west,tile.north,tile.size)
+            uniforms.spots.value[slot].set(tile.west,tile.north,tile.size,tile.polar?1:0)
             redraw()
           }
           image.close()
         }).catch(()=>missing.add(name)).finally(()=>{asked.delete(name);fetchTiles()})
     }
+  }
+  function polarTiles(lon,lat,density,wide,tall,globe){
+    if(density<8||lat-tall>ICE)return []
+    let level=south.findIndex(l=>TILE/l.size>=density*.8)
+    if(level<0)level=south.length-1
+    const rad=Math.PI/180,sin=Math.sin(lat*rad),cos=Math.cos(lat*rad),found=[]
+    for(let k=level,used=0;k>=0&&used<3;k--){
+      const {size,tiles}=south[k],near=[]
+      for(const id of tiles){
+        const [col,row]=id.split('-').map(Number),west=-36+col*size,north=36-row*size,x=west+size/2,y=north-size/2
+        const at=Math.hypot(x,y)-90,turn=Math.atan2(x,y)-lon*rad
+        const far=Math.acos(Math.max(-1,Math.min(1,sin*Math.sin(at*rad)+cos*Math.cos(at*rad)*Math.cos(turn))))/rad
+        const off=Math.abs(Math.atan2(Math.sin(turn),Math.cos(turn)))/rad,room=size*.75
+        // The flat map stretches the far south to more than half the width of the equator.
+        if(globe?far<Math.hypot(wide,tall)+room:Math.abs(at-lat)<tall+room&&(at<room-90||off*.55<wide+room/Math.cos(at*rad)))
+          near.push({name:`south/${k}-${id}`,west,north,size,polar:true,far})
+      }
+      if(!near.length)continue
+      near.sort((a,b)=>a.far-b.far)
+      found.push(...near.slice(0,used++?4:12))
+    }
+    return found
   }
   // Tiles of the level that matches the screen, nearest first, then the next coarser one.
   function terrain(lon,lat,scale,ratio,w,h,globe){
@@ -127,23 +152,25 @@ export async function createSurface(host,redraw=()=>{}){
     if(level<0&&density>=19)level=levels.length-1
     const deg=180/Math.PI,half=x=>globe?Math.asin(Math.min(1,x/2/scale))*deg:x/2/scale*deg
     const tall=half(h),polar=Math.min(89,Math.abs(lat)+tall),wide=Math.min(180,half(w)*1.05/Math.max(.05,Math.cos(polar/deg)))
-    const found=[]
+    const found=[],southern=()=>polarTiles(lon,lat,density,half(w),tall,globe)
     // Finer levels cover only some regions, so go on until three have tiles here.
     for(let k=level,used=0;k>=0&&used<3;k--){
       const {size,west,north,tiles}=levels[k],row=v=>Math.floor((north-v)/size),near=[]
+      // The plane around the pole serves the far south.
+      const ice=lat<ICE?-54:ICE
       const start=Math.floor((lon-wide-west)/size),end=Math.min(start+Math.round(360/size)-1,Math.floor((lon+wide-west)/size))
       for(let y=row(Math.min(90,lat+tall));y<=row(Math.max(-89.99,lat-tall));y++)for(let col=start;col<=end;col++){
         const x=T.MathUtils.euclideanModulo(col,Math.round(360/size)),id=x+'-'+y
-        if(!tiles.has(id))continue
+        if(!tiles.has(id)||north-y*size<=ice)continue
         const dx=(west+(col+.5)*size-lon)*Math.cos(lat/deg),dy=north-(y+.5)*size-lat
         const left=west+x*size
-        near.push({name:k+'-'+id,west:left<180?left:left-360,north:north-y*size,size,far:Math.hypot(dx,dy)})
+        near.push({name:'earth/'+k+'-'+id,west:left<180?left:left-360,north:north-y*size,size,far:Math.hypot(dx,dy)})
       }
       if(!near.length)continue
       near.sort((a,b)=>a.far-b.far)
       found.push(...near.slice(0,used++?4:12))
     }
-    needed=found.slice(0,SLOTS)
+    needed=(lat<ICE?[...southern(),...found]:[...found,...southern()]).slice(0,SLOTS)
     fetchTiles()
   }
   // Two by two tiles per visible layer, with a shared two-request limit.
@@ -228,9 +255,10 @@ export async function createSurface(host,redraw=()=>{}){
       uniform float gain,offset,scale;
       uniform bool roundEarth;
       varying vec2 coord;
-      varying vec3 normalView;
+      varying vec3 normalView,spot;
       void main(){
         coord=uv;
+        spot=position;
         normalView=normalMatrix*normal;
         // Each stored level is 32 metres. Both meshes use Earth radii as units.
         float rise=texture2D(heights,uv+vec2(offset,0.)).r*8160.*gain/6371000.;
@@ -244,14 +272,14 @@ export async function createSurface(host,redraw=()=>{}){
       ${shader}
       uniform sampler2D cover,shadeMap,shoreMap,seaMap,chart;
       uniform sampler2DArray atlas;
-      uniform vec3 spots[${SLOTS}];
+      uniform vec4 spots[${SLOTS}];
       uniform float gain,dim,pixels,density;
       uniform float blend,offset,meridian;
       uniform vec4 bounds;
       uniform bool roundEarth,toned;
       uniform vec3 tones[4];
       varying vec2 coord;
-      varying vec3 normalView;
+      varying vec3 normalView,spot;
       // Cubic B-spline from four linear samples. Smooth where a cell covers several pixels.
       vec4 taps(vec2 f,out vec2 a,out vec2 b){
         vec2 g=1.-f,w0=g*g*g/6.,w1=2./3.-.5*f*f*(2.-f),w2=2./3.-.5*g*g*(2.-g),w3=f*f*f/6.;
@@ -275,11 +303,19 @@ export async function createSurface(host,redraw=()=>{}){
       // Shaded relief, distance to the shore in cells and cells per pixel.
       vec3 terrain(vec2 uv){
         vec2 p=vec2(fract(uv.x)*360.-180.,uv.y*180.-90.);
-        vec3 best=vec3(0.,0.,1e3);
+        // The same place on the plane around the South Pole. The sphere gives it without the seams of its net.
+        float turn=radians(p.x);
+        vec2 q=(90.+p.y)*vec2(sin(turn),cos(turn));
+        if(roundEarth){
+          float away=max(length(spot.xz),1e-7);
+          q=degrees(atan(away,-spot.y))*vec2(-spot.z,spot.x)/away;
+        }
+        vec4 best=vec4(0.,0.,1e3,0.);
         float slot=-1.;
         for(int i=0;i<${SLOTS};i++){
-          vec3 s=spots[i];
-          if(s.z>0.&&s.z<best.z&&p.x>=s.x&&p.x<s.x+s.z&&p.y<=s.y&&p.y>s.y-s.z){best=s;slot=float(i);}
+          vec4 s=spots[i];
+          vec2 at=s.w>0.?q:p;
+          if(s.z>0.&&(s.w>0.?p.y<${ICE}.&&(best.w<.5||s.z<best.z):best.w<.5&&s.z<best.z)&&at.x>=s.x&&at.x<s.x+s.z&&at.y<=s.y&&at.y>s.y-s.z){best=s;slot=float(i);}
         }
         if(slot<0.){
           float rate=15./pixels;
@@ -288,6 +324,7 @@ export async function createSurface(host,redraw=()=>{}){
           return vec3(light,texture2D(shoreMap,uv).r,rate);
         }
         float rate=${TILE}./best.z/pixels;
+        if(best.w>0.)p=q;
         vec2 at=vec2(p.x-best.x,best.y-p.y)*${TILE}./best.z+${EDGE}.;
         float light=texture(atlas,vec3(at/vec2(${FULL}.,${FULL*2}.),slot)).r;
         if(rate<.8)light=mix(smoothTile(at,slot,0.),light,smoothstep(.4,.8,rate));
@@ -307,6 +344,8 @@ export async function createSurface(host,redraw=()=>{}){
         vec3 land=texture2D(cover,uv).rgb;
         // Land cover is close to white. Deepen it where no chart covers it.
         land=mix(pow(land,vec3(1.65))*vec3(.91,.90,.87),land,covered);
+        // The picture of the land cover smears towards the pole. Its ice has one colour, so give it here.
+        land=mix(land,vec3(.83,.865,.885),(1.-covered)*smoothstep(-60.,-61.,uv.y*180.-90.));
         vec3 deep=vec3(.045,.20,.25);
         vec3 shallow=mix(vec3(.22,.55,.57),vec3(.26,.64,.65),covered);
         if(toned){
