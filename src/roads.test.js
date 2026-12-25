@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readdir,readFile} from 'node:fs/promises'
-import {describe,remain,unpack,window} from './roads.js'
+import {describe,remain,roads,unpack,window} from './roads.js'
 import {nearby} from './routeCard.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/roads/'+file+'.json',import.meta.url)))
 const map=await read('map'),remains=await read('remains'),sweden=await read('sweden'),east=await read('east')
@@ -52,4 +52,15 @@ test('a tap on a network finds the one road below it',()=>{
   const scale=5000,view={globe:false,lon:.5,lat:0,w:400,h:400,projection:{scale:()=>scale,translate:()=>[200,200]}}
   const [a,b]=[line(0),line(1000)],pick=item=>item===a?{names:['A','A'],dates:['1','1']}:{names:['B','B'],dates:['1','1']}
   assert.deepEqual(nearby([{lines:[a,b],quiet:true,pick}],view,200,202,9).map(f=>f.about.names[0]),['A'])
+})
+
+test('the roads of Europe load only when they are switched on, those of East Asia unless they are switched off',t=>{
+  const asked=[],before=globalThis.fetch
+  globalThis.fetch=async url=>{asked.push(String(url));return new Promise(()=>{})}
+  t.after(()=>{globalThis.fetch=before})
+  const show=view=>{asked.length=0;roads(()=>{}).base(null,{years:[100,200],projection:{scale:()=>500},lat:40,...view});return asked.length}
+  assert.equal(show({lon:10}),0)
+  assert.equal(show({lon:10,europeRoads:true}),1)
+  assert.equal(show({lon:138}),1)
+  assert.equal(show({lon:138,noRoads:true,europeRoads:true}),0)
 })

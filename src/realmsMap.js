@@ -3,6 +3,7 @@ import {joinArcs} from './arcs.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
+import {outline} from './cover.js'
 import {shore} from './shore.js'
 
 // The states of one year with their lands and towns, below the routes of the armies of a war.
@@ -235,5 +236,11 @@ export function realmsMap(draw,folder,most){
     }
     campaigns.controls(host,api)
   }
-  return {load,base,places,controls}
+  // The country's own lands lead over other maps of these years, see cover.js.
+  function cover(years,size){
+    if(!map?.own)return
+    const kept=size>45&&sheet.detail?'detail':'shapes',now=current(sheet[kept],years).filter(s=>sheet.states[s.state].tint<map.own),key=kept+now[0]?.first
+    return outline((sheet.led??={})[key]??=now.flatMap(s=>s.rings))
+  }
+  return {load,base,places,controls,cover}
 }

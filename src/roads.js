@@ -3,7 +3,7 @@ import {trail,writeAlong} from './routeLabels.js'
 import {language} from './i18n.js'
 
 // The roads of Europe and the Roman world, and those of East Asia in a file of their own, one network for all historical maps. Each map shows the roads of its
-// last 200 visible years, unless view.noRoads is set. The colour tells the period, the style of the line how well the course is known.
+// last 200 visible years, those of map.json only with view.europeRoads, those of east.json unless view.noRoads is set. The colour tells the period, the style of the line how well the course is known.
 // scripts/roads.py builds the files in public/roads and describes them, scripts/roads_east.py builds east.json.
 const REACH=200,LONG=1500
 // Screen pixels per degree from which roads of each rank, the exact courses, and the registered remains show.
@@ -120,9 +120,9 @@ export function roads(draw){
   const pick=item=>item.about??=Object.assign(describe(item,map.sources),{item})
   // The roads for the view, once they have arrived.
   function gather(view){
-    const years=!view.noRoads&&window(view.years,view.theme),size=view.projection.scale()*Math.PI/180
+    const east=view.lon>95,years=(east?!view.noRoads:view.europeRoads)&&window(view.years,view.theme),size=view.projection.scale()*Math.PI/180
     if(!years||years[0]>1950||view.lon<-60||view.lon>95&&view.lon<115||view.lon>155||view.lat<-10)return null
-    const file=view.lon>95?'east':'map'
+    const file=east?'east':'map'
     fetch(file,data=>{maps[file]=start(data)})
     map=maps[file]
     if(!map)return null
