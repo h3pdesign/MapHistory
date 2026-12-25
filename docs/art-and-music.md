@@ -12,7 +12,8 @@ The same works are events of History of the World. The theme **Culture and art**
   - The sixteen works in the [National Gallery](https://www.nationalgallery.org.uk) with its own pages, and doubtful works with the pages of the Louvre, the Kunsthistorisches Museum, the Bavarian State Painting Collections, the British Museum, the National Gallery of Art, the Cranach Digital Archive, Thorvaldsens Museum and others.
   - Many ancient and medieval works without a named artist with [Smarthistory](https://smarthistory.org) and Encyclopedia.com.
 - Where people were born and died and who taught whom comes from Wikidata, corrected by hand. Places and teachers that are only guessed are left out.
-- Museums, their places and websites, pages about single works and the addresses at [Google Arts & Culture](https://artsandculture.google.com) come from [Wikidata](https://www.wikidata.org) (CC0). Where Wikidata knows no address there, the link opens a search and says so.
+- Museums, their places and websites, pages about single works and the addresses at [Google Arts & Culture](https://artsandculture.google.com) come from [Wikidata](https://www.wikidata.org) (CC0). Where Wikidata knows none, `g:` in the data line names the page by the path after the domain (`g:asset/NAME/CODE`, `g:entity/m0…`), found by hand. Some of these pages show an old photograph of the work. Without either the link opens a search and says so.
+- Pictures of works are at most 1280 pixels, their previews 800 by 480, portraits 720 and their faces 288. The previews of dark paintings are lifted (`lighter` in `scripts/art.py`), the large pictures stay as they are.
 - Pictures come from [Wikimedia Commons](https://commons.wikimedia.org), only those in the public domain or under CC0, CC BY or CC BY-SA. The author, the licence and a link to the file stand below each picture.
 - The recordings on the pages of musicians are those of the background music, see [Music](music.md).
 

@@ -5,13 +5,13 @@ import {seaBattle} from './build.js'
 const ships=`
 WUT|2|64|Wapen van Utrecht|Capt Decker|64||||mt4.4||oakGreen|sank
 WAL|2|50|Wapen van Alkmaar|Capt Calf|50||||||oakGreen|escaped
-THO|2|60|Tholen|Capt Calis|60||||m4.6 z4.7||oakGreen|burnt
+THO|2|60|Tholen|Capt Calis|60||||m4.6 z4.7||oakGreen|hastings
 WVR|2|80|West-Vriesland|Vice-Admiral van Callenburgh|82||||||oakGreen|escaped
 PRM|2|90|Prinses Maria|Rear-Admiral Schey|92||||||oakGreen|escaped
 CAS|2|50|Castricum|Capt Kuijper|50||||||oakGreen|escaped
 AGA|2|50|Agatha|Capt van der Zaan|50||||||oakGreen|escaped
 STA|2|62|Stad en Landen|Capt Taelman|62||||ft4.5||oakGreen|escaped
-MEN|2|72|Maagd van Enkhuizen|Capt van der Poel|72||||f4.3 mt4.5||oakGreen|burnt
+MEN|2|72|Maagd van Enkhuizen|Capt van der Poel|72||||f4.3 mt4.5||oakGreen|hastings
 NHO|2|50|Noord-Holland (46)|Capt Swaen|46||||||oakGreen|escaped
 MDO|2|68|Maagd van Dordrecht|Capt Pieterson|68||||||oakGreen|escaped
 HOL|2|74|Hollandia|Lieutenant-Admiral Evertsen|74||||mt4.8||oakGreen|escaped
@@ -19,9 +19,9 @@ VEL|2|68|Veluwe|Rear-Admiral van Brakel|68||||||oakGreen|brakel
 PUT|2|50|Provincie van Utrecht|Capt van Convent|50||||||oakGreen|escaped
 MAA|2|64|Maas|Capt Snellen|64||||zt4.2||oakGreen|escaped
 VRI|2|68|Vriesland|Capt van der Goes|68||||b4.75 f4.5 m4.4 z4.6|6.4|oakGreen|taken
-ELS|2|50|Elswout|Capt Noortheij|50||||m4.5||oakGreen|burnt
+ELS|2|50|Elswout|Capt Noortheij|50||||m4.5||oakGreen|hastings
 REI|2|74|Reigersberg|Capt van Zijll|74||||||oakGreen|escaped
-GEK|2|62|Gekroonde Burg|Vice-Admiral van de Putte|62||||f4.6 mt4.4||oakGreen|burnt
+GEK|2|62|Gekroonde Burg|Vice-Admiral van de Putte|62||||f4.6 mt4.4||oakGreen|crowned
 NKW|2|72|Noord-Holland (72)|Rear-Admiral Dick|72||||m4.55 z4.7||oakGreen|dick
 VEE|2|60|Veere|Capt Mosselman|60||||||oakGreen|escaped
 COT|2|50|Cortgene|Capt den Boer|50||||||oakGreen|escaped
@@ -132,9 +132,10 @@ const fates={
   won:['Stays afloat. The French lose no ship','Bleibt flott. Die Franzosen verlieren kein Schiff'],
   escaped:['Reaches the Thames','Erreicht die Themse'],
   brakel:['Reaches the Thames. Rear-Admiral van Brakel is killed','Erreicht die Themse. Konteradmiral van Brakel fällt'],
-  dick:['Rear-Admiral Dick is killed. Burnt by her own side on the retreat','Konteradmiral Dick fällt. Auf dem Rückzug von den eigenen Leuten verbrannt'],
-  burnt:['Too badly damaged to be saved. Burnt by her own side on the retreat','Zu schwer beschädigt. Auf dem Rückzug von den eigenen Leuten verbrannt'],
-  sank:['Sinks after the battle','Sinkt nach der Schlacht'],
+  dick:['Rear-Admiral Dick is killed. Dismasted and towed by the Stirling Castle, sunk on Torrington’s order the next evening because she cannot keep up','Konteradmiral Dick fällt. Entmastet und von der Stirling Castle geschleppt, am nächsten Abend auf Torringtons Befehl versenkt, weil sie nicht mithalten kann'],
+  crowned:['Towed by the Lenox, then set on fire by her own side. Blows up in the early morning of 12 July','Von der Lenox geschleppt, dann von den eigenen Leuten angezündet. Fliegt am frühen Morgen des 12. Juli in die Luft'],
+  hastings:['Too badly damaged to be saved. Burnt at Hastings by her own side on 13 or 14 July','Zu schwer beschädigt. Am 13. oder 14. Juli bei Hastings von den eigenen Leuten verbrannt'],
+  sank:['Sinks off the English coast in the night of 12 July','Sinkt in der Nacht vom 12. auf den 13. Juli vor der englischen Küste'],
   anne:['Loses all her masts, is run ashore near Winchelsea and burnt by her captain','Verliert alle Masten, wird bei Winchelsea auf den Strand gesetzt und von ihrem Kapitän verbrannt'],
   taken:['Drifts without a mast among the French, is taken and burnt','Treibt ohne Masten unter die Franzosen, wird erobert und verbrannt']
 }
@@ -142,7 +143,7 @@ const fates={
 const list=ships.trim().split('\n').map(line=>line.slice(0,3)),part=(from,to)=>list.slice(list.indexOf(from),list.indexOf(to)+1)
 const dutch=part('WUT','COT'),red=part('PLY','RES'),blue=part('ANN','CAP'),french=part('FIE','TER')
 // Eight ships of the French van go round the head of the Dutch line. The ships behind them close up.
-const round=8,burning={ELS:9.05,THO:9.15,MEN:9.25,GEK:9.35,NKW:9.45,ANN:9.55},sag=k=>38*Math.exp(-(((k-33)/14)**2))
+const round=8,burning={ELS:9.05,THO:9.15,MEN:9.25,GEK:9.35,WUT:9.45,ANN:9.55},sag=k=>38*Math.exp(-(((k-33)/14)**2))
 // Mean of a few steps, so that long moves begin and end gently.
 function course(path,{army,i}){
   const code=list[i],go=(...points)=>path.push(...points)
@@ -164,10 +165,10 @@ function course(path,{army,i}){
   if(code==='VRI')return go([4.6,x-4,y,262],[5.4,x-2,y+4,240],[6.2,x+20,y+76,220],[7,x+46,y+118,215],[9,x+58,y+112,215]),9
   if(r>=7&&r<14)go([5,x-6,y,265],[6.1,410+(r-7)*15,622,262])
   else go([5.2,x-5,y,270])
-  const hurt=burning[code]||code==='WUT',[ex,ey]=path.at(-1).slice(1)
+  const hurt=burning[code]||code==='NKW',[ex,ey]=path.at(-1).slice(1)
   // Slack water: the anchored fleet weighs and stands away to the east, the damaged ships last.
   go([7,ex,ey,268],[7.35,ex+4,ey-8,330],[8.1,ex+34+(hurt?0:8),ey-(hurt?80:140),12],[9.9,ex+80,ey-(hurt?220:r>=0&&r<14&&r>6?430:400),14])
-  if(code==='WUT')return 9.1
+  if(code==='NKW')return 9.1
   if(burning[code])return 9.99
 }
 
@@ -196,12 +197,12 @@ export default seaBattle({
     ['15:00',['The wind drops','Der Wind schläft ein'],['A calm saves the Dutch. The French lower boats to tow more ships into the fight. The Vriesland has lost all her masts. Torrington brings his own division between the Dutch and the enemy.','Eine Flaute rettet die Niederländer. Die Franzosen setzen Boote aus, um weitere Schiffe heranzuschleppen. Die Vriesland hat alle Masten verloren. Torrington schiebt seine eigene Division zwischen die Niederländer und den Gegner.']],
     ['17:00',['Anchored under full sail','Mit gesetzten Segeln vor Anker'],['The allies drop their anchors with all sails still set, and the French notice it too late. The strong ebb carries them away to the south-west, out of range. The Vriesland, which has no anchor left, drifts along with them and is taken.','Die Verbündeten werfen Anker, ohne die Segel zu bergen, und die Franzosen merken es zu spät. Der starke Ebbstrom trägt sie nach Südwesten außer Schussweite. Die Vriesland, die keinen Anker mehr hat, treibt mit und wird erobert.']],
     ['21:00',['Away with the flood','Mit der Flut davon'],['The tide turns. The allies weigh anchor and stand off to the east, their wrecks in tow. The French lie three miles away.','Die Tide kippt. Die Verbündeten lichten die Anker und laufen nach Osten ab, ihre Wracks im Schlepp. Die Franzosen liegen drei Meilen entfernt.']],
-    [['11 July','11. Juli'],['Pursuit in good order','Verfolgung in Reih und Glied'],['Tourville follows, but keeps his line of battle instead of letting the fastest ships chase. That saves the beaten fleet. A council of war decides to burn damaged ships rather than fight for them. The Wapen van Utrecht sinks.','Tourville folgt, behält aber die Schlachtlinie bei, statt die schnellsten Schiffe jagen zu lassen. Das rettet die geschlagene Flotte. Ein Kriegsrat beschließt, beschädigte Schiffe lieber zu verbrennen, als um sie zu kämpfen. Die Wapen van Utrecht sinkt.']],
-    [['The following days','Die folgenden Tage'],['Burnt by their own crews','Von den eigenen Leuten verbrannt'],['Several Dutch ships and the English Anne are set on fire along the coast. France commands the Channel for some weeks, but does not land an army. Torrington says that nobody would dare to while a “fleet in being” remained. A court martial acquits him, the king never gives him a command again.','Mehrere niederländische Schiffe und die englische Anne gehen entlang der Küste in Flammen auf. Frankreich beherrscht einige Wochen den Kanal, landet aber kein Heer. Torrington sagt, das wage niemand, solange es eine „fleet in being“ gebe, eine vorhandene Flotte. Ein Kriegsgericht spricht ihn frei, ein Kommando gibt ihm der König nie wieder.']]
+    [['11 July','11. Juli'],['Pursuit in good order','Verfolgung in Reih und Glied'],['Tourville follows, but keeps his line of battle instead of letting the fastest ships chase. That saves the beaten fleet. A council of war decides to burn damaged ships rather than fight for them. Dick’s Noord-Holland is sunk first.','Tourville folgt, behält aber die Schlachtlinie bei, statt die schnellsten Schiffe jagen zu lassen. Das rettet die geschlagene Flotte. Ein Kriegsrat beschließt, beschädigte Schiffe lieber zu verbrennen, als um sie zu kämpfen. Als Erste wird Dicks Noord-Holland versenkt.']],
+    [['The following days','Die folgenden Tage'],['Burnt by their own crews','Von den eigenen Leuten verbrannt'],['The Wapen van Utrecht sinks. The other wrecked Dutch ships and the English Anne are set on fire along the coast. France commands the Channel for some weeks, but does not land an army. Torrington says that nobody would dare to while a “fleet in being” remained. A court martial acquits him, the king never gives him a command again.','Die Wapen van Utrecht sinkt. Die anderen zerschossenen niederländischen Schiffe und die englische Anne gehen entlang der Küste in Flammen auf. Frankreich beherrscht einige Wochen den Kanal, landet aber kein Heer. Torrington sagt, das wage niemand, solange es eine „fleet in being“ gebe, eine vorhandene Flotte. Ein Kriegsgericht spricht ihn frei, ein Kommando gibt ihm der König nie wieder.']]
   ],
   ships,fates,grapples:[],
   guns:pairs.join(';'),
-  fire:{ANN:[8.6,9.99],ELS:[8.2,9.99],THO:[8.3,9.99],MEN:[8.4,9.99],GEK:[8.35,9.99],NKW:[8.5,9.99]},sinking:{WUT:[8.4,9.1]},
+  fire:{ANN:[8.6,9.99],ELS:[8.2,9.99],THO:[8.3,9.99],MEN:[8.4,9.99],GEK:[8.35,9.99]},sinking:{NKW:[8.4,9.1],WUT:[9.2,9.95]},
   fights:[[1,3.3,360,600,['Evertsen against the French van','Evertsen gegen die französische Vorhut'],'HOL VEL WVR PRM DAU CNQ'],[2,5.6,960,606,['Delavall against d’Estrées','Delavall gegen d’Estrées'],'COR ANN GRD ITP'],[3,5,680,570,['Long range in the centre','Weiter Abstand in der Mitte'],'SOV SAN DUC SOL MGN'],[3.9,5.5,330,556,['The Dutch between two fires','Die Niederländer zwischen zwei Feuern'],'HOL VRI NKW GEK DAU CNQ SVR'],[6,6.9,450,690,['The Vriesland is taken','Die Vriesland wird erobert'],'VRI SOV']],
   sea:{
     printed:0,keep:[[0,0,1200,900]],
@@ -217,8 +218,8 @@ export default seaBattle({
   notes:[
     ['The order of both lines, the guns, the commanders and the times follow the table and the account of Clowes, in the present calendar (England then counted 30 June). His French table lacks one ship between Trident and Saint-Louis; Hardi is put in here. The frigate Constant Warwick and all fireships are left out.','Die Reihenfolge beider Linien, Geschütze, Kommandanten und Zeiten folgen der Tafel und dem Bericht von Clowes, im heutigen Kalender (in England zählte man den 30. Juni). In seiner französischen Tafel fehlt ein Schiff zwischen Trident und Saint-Louis; hier steht dort die Hardi. Die Fregatte Constant Warwick und alle Brander fehlen.'],
     ['The courses are reconstructed from the text. Which French ships doubled the Dutch line differs between accounts; here it is the first eight. The slow drift of both fleets to the north-west during the fight is left out. The fleets lie closer together than they did, and masts are shown falling at assumed times.','Die Kurse sind nach dem Text rekonstruiert. Welche französischen Schiffe die niederländische Linie umfassten, geben die Berichte verschieden an; hier sind es die ersten acht. Die langsame Fahrt beider Flotten nach Nordwesten während des Kampfes ist weggelassen. Die Flotten liegen enger beieinander als damals, und wann Masten fallen, ist angenommen.'],
-    ['Sources disagree on the Dutch ships burnt on the retreat. Clowes is sure only of Maagd van Enkhuizen, Tholen and Elswout. De Jonge adds the Gekroonde Burg, the Dutch heritage agency also Dick’s Noord-Holland. Two ships of that name stand in Clowes’ line, told apart here by their guns; some call Dick’s ship Noorderkwartier. The burning ships lay further east than this map reaches.','Welche niederländischen Schiffe auf dem Rückzug verbrannt wurden, ist umstritten. Clowes nennt sicher nur Maagd van Enkhuizen, Tholen und Elswout. De Jonge nennt auch die Gekroonde Burg, das niederländische Amt für Kulturerbe dazu Dicks Noord-Holland. Zwei Schiffe dieses Namens stehen in Clowes’ Linie, hier nach ihren Geschützen unterschieden; Dicks Schiff heißt bei manchen Noorderkwartier. Die brennenden Schiffe lagen weiter östlich, als diese Karte reicht.'],
+    ['The end of the Dutch ships follows a study of 2014 on the site of the naval historian J. D. Davies, which uses the logs of the towing ships and Dutch newspapers of 1690. Two ships named Noord-Holland stand in Clowes’ line, told apart here by their guns; the study also calls Dick’s ship Noorderkwartier. The ships were lost further east than this map reaches.','Das Ende der niederländischen Schiffe folgt einer Studie von 2014 auf der Seite des Marinehistorikers J. D. Davies, die Logbücher der schleppenden Schiffe und niederländische Zeitungen von 1690 auswertet. In Clowes’ Linie stehen zwei Schiffe namens Noord-Holland, hier nach ihren Geschützen unterschieden; die Studie nennt Dicks Schiff auch Noorderkwartier. Verloren gingen die Schiffe weiter östlich, als diese Karte reicht.'],
     ['3D ships are typical of the late 17th century, not portraits. All English ships fly the red ensign here; the Blue squadron would have flown blue ones.','Die 3D-Schiffe sind typisch für das späte 17. Jahrhundert, keine Porträts. Alle englischen Schiffe führen hier die rote Flagge; beim Blauen Geschwader wäre sie blau gewesen.']
   ],
-  links:[['Clowes, The Royal Navy, vol. 2','https://archive.org/details/royalnavyhistory02clowuoft'],['De Jonge, Geschiedenis van het Nederlandsche zeewezen','https://archive.org/details/geschiedenisvan03jonggoog'],['Maritime Stepping Stones: Beachy Head','https://mass.cultureelerfgoed.nl/slag-bij-beachy-head']]
+  links:[['Clowes, The Royal Navy, vol. 2','https://archive.org/details/royalnavyhistory02clowuoft'],['De Jonge, Geschiedenis van het Nederlandsche zeewezen','https://archive.org/details/geschiedenisvan03jonggoog'],['Dutch Ships at the Battle of Beachy Head (J. D. Davies)','https://jddavies.com/2014/05/19/dutch-ships-at-the-battle-of-beachy-head-as-related-to-the-normans-bay-wreck/']]
 })

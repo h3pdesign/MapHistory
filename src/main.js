@@ -123,7 +123,7 @@ const openers={
     if(city)return atlas.openRelief({id:city})
     const area=query(link).get('area'),chart=query(link).get('chart'),words=query(link).get('q')
     if(query(link).has('event'))return atlas.openEvent(query(link).get('event'))
-    const wall=['inventions','inventors','fairs'].find(id=>query(link).has(id))
+    const wall=['inventions','inventors','fairs','specials'].find(id=>query(link).has(id))
     if(wall)return atlas.openGallery(wall,query(link).get(wall))
     if(query(link).has('years'))return atlas.openYears(area,...query(link).get('years').split('-').map(Number),query(link).get('at'))
     if(area){

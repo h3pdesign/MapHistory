@@ -9,7 +9,7 @@ import {dayPlayer} from './dayPlayer.js'
 import {voyageOf} from './voyages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
-import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,LayoutGrid,Star,UserRound,Palette,Compass,Crown,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,X} from 'lucide'
+import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,LayoutGrid,Star,UserRound,Palette,Compass,Crown,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
 import {tints as faithTones,keys as faithNames,yearOf as faithYear} from './confessions.js'
@@ -322,7 +322,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     offerFaiths();offerIce()
     inventions.nextElementSibling.textContent=t('Inventions','Erfindungen')
     arts.nextElementSibling.textContent=t('Art and music','Kunst und Musik')
-    q('allInventions').replaceChildren(createElement(LayoutGrid),t('Inventions, inventors, fairs','Erfindungen, Erfinder, Ausstellungen'))
+    q('allInventions').replaceChildren(createElement(LayoutGrid),t('Inventions, inventors, specials','Erfindungen, Erfinder, Specials'))
     panel.querySelector('[data-pane=events]>small').textContent=t('Selected events · approximate locations. Drag the timeline to move through the years. The lower strip chooses how many are visible.','Auswahl · ungefähre Orte. Ziehen Sie die Zeitleiste, um durch die Jahre zu gehen. Der untere Streifen bestimmt, wie viele sichtbar sind.')
     q('historyDB').textContent=t('Download SQLite','SQLite laden')
     q('familyTrees').replaceChildren(createElement(Crown),t('Rulers and family trees','Herrscher und Stammbäume'))
@@ -551,6 +551,16 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     }
     if(box.childElementCount)section.querySelector(':scope>a[target]').before(box)
   }
+  // The page with the technical drawing, for the machines among the events on steam engine, diesel engine and rockets.
+  async function original(section,p,row){
+    const machines=(await (await fetch('./specials/specials.json',{cache:'no-cache'})).json()).flatMap(s=>s.at(-1))
+    if(!section.isConnected||!machines.some(m=>m[0]===row[0]&&m[1]===row[9]))return
+    const links=Object.assign(make('div'),{className:'battleLinks'}),open=make('button',t('Technical drawing','Technische Zeichnung'))
+    open.prepend(createElement(DraftingCompass))
+    open.onclick=()=>openGallery('specials',row)
+    links.append(open)
+    p.before(links)
+  }
   // follow opens an event that belongs to this one.
   async function note(section,row,follow=visit){
     section.innerHTML='<small></small><h2></h2><p></p><div class="tripLinks" hidden><button class="followRoute" hidden></button><a class="openRoute" hidden></a></div><a target="_blank" rel="noopener" hidden></a>'
@@ -595,6 +605,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       if(plates.length)p.after(...plates)
       else if(picture)p.before(drawing(picture,row))
       if(row[2].includes(ART))artworks(section,row)
+      if(/[ŧđř]/.test(row[2])&&!section.closest('.specialPage'))original(section,p,row)
       if(picture||ties||row[2].includes(ART))connections(section,row,ties,follow)
       families(section,row)
       if(!route)return
@@ -1208,7 +1219,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   q('familyTrees').onclick=()=>{stop();openLink('#genealogy?year='+rulingYear()+'&area='+encodeURIComponent(area.value))}
   let gallery
-  // Wall of inventions, inventors or fairs. key opens the page of one inventor.
+  // Wall of inventions, inventors, fairs or specials. key opens the page of one inventor or machine, or names a special.
   async function openGallery(id,key){
     stop()
     gallery??=inventionGallery(el,{records,t,make,title,date,place,line,normalize,note,show:row=>visit(row),
