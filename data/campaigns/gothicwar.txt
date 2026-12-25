@@ -1,0 +1,63 @@
+# Campaigns of the Gothic War in Italy, 535 to 555. Format in scripts/campaigns.py.
+# Stops and dates after Procopius, Gothic War, books V to VIII, with Hodgkin, Italy and her Invaders, volume 4, and Bury, Later Roman Empire,
+# chapters 18 and 19. Routes join documented stops, their course in between is approximate.
+title | Campaigns | Feldzüge
+side R | #a8352b | Army of Justinian | Heer Justinians
+side G | #1f6f6b | Ostrogoths | Ostgoten
+side F | #55752c | Franks and Alamanni | Franken und Alamannen
+
+= belisarius535 | 535-536 | 14.2,40,17 | From Sicily to Rome 535–536 | Von Sizilien nach Rom 535–536
+R s 535 | Belisarius lands in Sicily | Belisar landet auf Sizilien | 535 | 535 | Constantinople 28.98,41; - 26.2,40; - 24.2,37.4; - 22.6,36.2; - 18.5,36.8; Catania 15.1,37.5; Syracuse 15.29,37.06; - 14.6,36.5; - 12.3,37.3; Palermo 13.36,38.12
+R a 536 | Belisarius to Rome | Belisar nach Rom | June–December 536 | Juni–Dezember 536 | Messina 15.55,38.19; Rhegium 15.65,38.11; - 16.1,39.4; - 15.3,40.2; Naples 14.25,40.85; Cumae 14.05,40.85; Rome 12.49,41.89
+R a 535-536 | Mundus takes Salona | Mundus nimmt Salona | 535–March 536 | 535–März 536 | - 21.4,42; - 19.8,42.4; - 18.3,43.1; Salona 16.48,43.54
+R s 536 | Constantian recovers Salona | Constantianus holt Salona zurück | May–June 536 | Mai–Juni 536 | Durazzo 19.45,41.31; - 18.6,42; - 17.2,42.8; Salona 16.48,43.54
+G r 536 | Witigis goes to Ravenna | Witigis zieht nach Ravenna | Late 536 | Ende 536 | Regeta 13.1,41.4; Rome 12.49,41.89; Narni 12.52,42.52; - 12.6,43.3; Rimini 12.57,44.06; Ravenna 12.2,44.42
+
+= rome537 | 537-538 | 12.8,43,28 | Siege of Rome 537–538 | Belagerung Roms 537–538
+G a 537 | Witigis marches on Rome | Witigis zieht gegen Rom | February–March 537 | Februar–März 537 | Ravenna 12.2,44.42; Rimini 12.57,44.06; - 12.7,43.4; - 12.4,42.4; Rome 12.49,41.89
+G r 538 | Witigis retreats | Rückzug des Witigis | March 538 | März 538 | Rome 12.49,41.89; Orvieto 12.11,42.72; - 12.2,43.5; Rimini 12.57,44.06; Ravenna 12.2,44.42
+R a 538 | John rides to Rimini | Johannes reitet nach Rimini | January–March 538 | Januar–März 538 | Rome 12.49,41.89; - 13.4,42.1; Ascoli 13.58,42.85; Fermo 13.72,43.16; - 13.4,43.5; Rimini 12.57,44.06
+R s 537 | Reinforcements by sea | Verstärkung über das Meer | November 537 | November 537 | Otranto 18.49,40.15; - 18.2,39.7; - 17.2,38.6; - 15.9,37.8; - 15.6,38.2; - 15.2,39.4; Naples 14.25,40.85; Porto 12.24,41.77; Rome 12.49,41.89
+
+= ravenna540 | 538-540 | 11.6,44,24 | To Milan and Ravenna 538–540 | Nach Mailand und Ravenna 538–540
+R a 538-540 | Belisarius to Ravenna | Belisar nach Ravenna | June 538–May 540 | Juni 538–Mai 540 | Rome 12.49,41.89; Fermo 13.72,43.16; - 13,43.75; Rimini 12.57,44.06; Urbino 12.64,43.73; Orvieto 12.11,42.72; Osimo 13.48,43.49; Rimini 12.57,44.06; Ravenna 12.2,44.42
+R s 538 | Mundilas to Milan | Mundilas nach Mailand | April 538 | April 538 | Rome 12.49,41.89; Porto 12.24,41.77; - 11,42; - 10.1,43.2; Genoa 8.93,44.4; Pavia 9.16,45.19; Milan 9.19,45.46
+G a 538-539 | Uraias besieges Milan | Uraias belagert Mailand | 538–March 539 | 538–März 539 | Ravenna 12.2,44.42; Bologna 11.34,44.49; Piacenza 9.69,45.03; Pavia 9.16,45.19; Milan 9.19,45.46
+F a 539 | Theudebert crosses the Po | Theudebert überquert den Po | 539 | 539 | Vienne 4.87,45.52; - 6.72,44.93; Turin 7.69,45.07; Tortona 8.86,44.9; Pavia 9.16,45.19
+R a 539 | Siege of Fiesole | Belagerung von Fiesole | 539 | 539 | Rimini 12.57,44.06; Faenza 11.88,44.29; Mugello 11.4,43.97; Fiesole 11.29,43.81
+
+= totila541 | 541-543 | 12.6,43,20 | Totila’s victories 541–543 | Totilas Siege 541–543
+G a 542-543 | Totila wins back the south | Totila gewinnt den Süden zurück | 542–543 | 542–543 | Pavia 9.16,45.19; Piacenza 9.69,45.03; Faenza 11.88,44.29; Mugello 11.4,43.97; - 11.8,43.2; - 12.9,42.4; Benevento 14.78,41.13; Naples 14.25,40.85
+R a 542 | Failed attack on Verona | Gescheiterter Angriff auf Verona | Spring 542 | Frühjahr 542 | Ravenna 12.2,44.42; - 11.6,45; Verona 10.99,45.44
+R r 542 | Retreat to Faenza | Rückzug nach Faenza | Spring 542 | Frühjahr 542 | Verona 10.99,45.44; - 11.3,44.8; Faenza 11.88,44.29; Ravenna 12.2,44.42
+
+= rome546 | 544-547 | 14.5,42.4,14 | Fight for Rome 544–547 | Kampf um Rom 544–547
+R s 544 | Belisarius returns to Italy | Belisar kehrt nach Italien zurück | 544 | 544 | Salona 16.48,43.54; - 15,44; Pola 13.85,44.87; - 13,44.6; Ravenna 12.2,44.42
+R s 546 | Belisarius to Porto | Belisar nach Porto | 546 | 546 | Durazzo 19.45,41.31; Otranto 18.49,40.15; - 18.2,39.7; - 17.2,38.6; - 15.9,37.8; - 15.6,38.2; - 14.2,40; Porto 12.24,41.77
+R a 546 | John clears the south | Johannes räumt den Süden | 546 | 546 | Otranto 18.49,40.15; - 17.95,40.63; Canosa 16.07,41.22; - 16.2,40.3; - 16.2,39.3; Rhegium 15.65,38.11
+G a 544-546 | Totila closes in on Rome | Totila schließt Rom ein | 544–December 546 | 544–Dezember 546 | Naples 14.25,40.85; Tivoli 12.8,41.96; Ascoli 13.58,42.85; Fermo 13.72,43.16; Spoleto 12.74,42.74; Rome 12.49,41.89
+G a 547 | Totila drives John back | Totila drängt Johannes zurück | Early 547 | Anfang 547 | Rome 12.49,41.89; - 14.6,41.1; - 15.9,40.6; - 16.8,40.6; Otranto 18.49,40.15
+R a 547 | Belisarius enters Rome again | Belisar zieht wieder in Rom ein | Spring 547 | Frühjahr 547 | Porto 12.24,41.77; Rome 12.49,41.89
+
+= rome549 | 548-551 | 13.5,40.7,14 | Totila takes Rome and the islands 549–551 | Totila nimmt Rom und die Inseln 549–551
+G a 549-550 | Totila crosses to Sicily | Totila setzt nach Sizilien über | January–December 550 | Januar–Dezember 550 | Rome 12.49,41.89; Centumcellae 11.79,42.09; Rome 12.49,41.89; - 14.6,41.1; - 16.2,39.8; Rhegium 15.65,38.11; Messina 15.55,38.19; Catania 15.1,37.5; - 14.3,37.6; Palermo 13.36,38.12
+G s 551 | Gothic fleet raids Corfu | Gotenflotte plündert Korfu | 551 | 551 | Taranto 17.23,40.47; - 17.6,39.8; - 18.6,39.6; Corfu 19.92,39.62; - 20.4,39.2; - 20.7,39
+G s 551 | Goths land on Corsica and Sardinia | Goten landen auf Korsika und Sardinien | 551 | 551 | Porto 12.24,41.77; - 10.8,42; Aleria 9.51,42.1; - 9.9,41; - 9.9,39.3; Cagliari 9.11,39.21
+G s 551 | Siege of Ancona | Belagerung von Ancona | 551 | 551 | - 12.4,44.4; Senigallia 13.22,43.72; Ancona 13.52,43.62
+R s 551 | John sails from Salona | Johannes segelt von Salona | Autumn 551 | Herbst 551 | Salona 16.48,43.54; - 15,43.8; Senigallia 13.22,43.72
+R a 550 | Germanus gathers an army | Germanus sammelt ein Heer | 550 | 550 | Constantinople 28.98,41; - 26.55,41.67; - 24.75,42.15; Serdica 23.32,42.7
+R s 548 | Belisarius tries to save Rossano | Belisar will Rossano retten | 548 | 548 | Otranto 18.49,40.15; - 17.8,39.9; Rossano 16.64,39.58; - 17.3,39.3; Crotone 17.13,39.08
+
+= narses552 | 552-553 | 13,43,20 | Narses defeats the Goths 552 | Narses besiegt die Goten 552
+R a 552 | Narses to Taginae and Vesuvius | Narses nach Taginae und zum Vesuv | April–October 552 | April–Oktober 552 | Salona 16.48,43.54; Zara 15.23,44.12; Senia 14.9,44.99; Aquileia 13.37,45.77; - 12.4,45.4; Ravenna 12.2,44.42; Rimini 12.57,44.06; Cagli 12.65,43.55; Taginae 12.78,43.24; Rome 12.49,41.89; Capua 14.22,41.11; Nocera 14.63,40.75; Mons Lactarius 14.53,40.7
+G a 552 | Totila to Taginae | Totila nach Taginae | June 552 | Juni 552 | Rome 12.49,41.89; Narni 12.52,42.52; - 12.72,42.95; Taginae 12.78,43.24
+G a 552 | Teia’s last march | Tejas letzter Zug | July–October 552 | Juli–Oktober 552 | Pavia 9.16,45.19; - 11.2,44.5; - 13.6,43; - 14.7,42; Nocera 14.63,40.75; Mons Lactarius 14.53,40.7
+R a 553 | Narses in Tuscany | Narses in der Toskana | 553 | 553 | Cumae 14.05,40.85; Rome 12.49,41.89; Volterra 10.86,43.4; Pisa 10.4,43.72; Lucca 10.5,43.84
+
+= franks553 | 553-555 | 13.2,42.4,15 | Franks and Alamanni 553–555 | Franken und Alamannen 553–555
+F a 553-554 | Butilin and Leuthari | Butilin und Leuthari | 553–554 | 553–554 | - 10.5,46.4; Verona 10.99,45.44; Parma 10.33,44.8; - 12.6,43.4; - 14.4,41.7
+F a 554 | Butilin to the Strait | Butilin zur Meerenge | 554 | 554 | - 14.4,41.7; Capua 14.22,41.11; - 15.3,40.4; - 16.1,39.3; Rhegium 15.65,38.11; - 16.1,39.3; - 15.3,40.4; Capua 14.22,41.11
+F a 554 | Leuthari to Otranto | Leuthari nach Otranto | 554 | 554 | - 14.4,41.7; Canosa 16.07,41.22; - 17.95,40.63; Otranto 18.49,40.15
+F r 554 | Leuthari’s retreat | Leutharis Rückzug | Summer 554 | Sommer 554 | Otranto 18.49,40.15; Canosa 16.07,41.22; - 14.2,42.4; Ancona 13.52,43.62; Fano 13.02,43.84; Bologna 11.34,44.49; Ceneda 12.3,45.98
+R a 554 | Narses to the Volturno | Narses zum Volturno | 554 | 554 | Rome 12.49,41.89; Capua 14.22,41.11
+R a 554-555 | Siege of Compsa | Belagerung von Compsa | 554–spring 555 | 554–Frühjahr 555 | Capua 14.22,41.11; Benevento 14.78,41.13; Compsa 15.33,40.87
