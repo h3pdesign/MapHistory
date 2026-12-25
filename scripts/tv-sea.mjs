@@ -9,7 +9,7 @@ import {sceneFleet} from '../src/seaScenes.js'
 const src=fileURLToPath(new URL('../src/',import.meta.url))
 // What the website keeps to itself in these files.
 const inner={'shipModel.js':'export {classes}','seaLight.js':'export {hours}','seaView.js':`export {T,seaMaterial,skyMaterial,seaMesh,flagLocker,wakes,rainfall,lanterns,seaLight,shipYard,pointsOf,seaSmoke,seaLand,shoalsOf}
-export {classes,modelOf,lookOf} from './shipModel.js'
+export {classes,modelOf,lookOf,formOf} from './shipModel.js'
 export {hours,waves} from './seaLight.js'
 export {isSteel,steelYard,steelPoints} from './steelShip.js'`}
 
@@ -302,7 +302,7 @@ export async function packSea(out,battles,shaders){
               struck:null,blast:s.blast??null,sinking:s.sinking??null,fire:s.fire??null,lead:s.flag?+(s.flag==='Admiral'):null,colours:s.flag?flagName(flags[s.code]||'george'):0,label:[s.label,data.de?.[s.label]||s.label],
               length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:[],tops:p.masts,ensign:p.ensign,staff:p.staff,jacks:p.jack,funnels:p.funnels,barrels:p.guns.map(g=>[g.x,g.y,g.z,g.dir,g.reach,g.out,g.size])}
           }
-          const p=M.pointsOf(s.kind),[model,scale]=M.modelOf[s.kind],m=s.masts
+          const p=M.pointsOf(M.formOf(s)),[model,scale]=M.modelOf[M.formOf(s)],m=s.masts
           return {model:s.kind==='fort'?null:model,scale,army:s.army,look:M.lookOf[s.look]??0,big:s.kind>=50,schooner:s.kind==='schooner'||s.kind==='gunboat',hulk:!!s.hulk,wreck:!!s.wreck,bare:!!s.bare,until:units[i][5]??null,
             masts:['b','f','m','z','ft','mt','zt'].map(k=>m[k]??null),struck:s.struck??null,blast:s.blast??null,sinking:s.sinking??null,fire:s.fire??null,
             lead:s.flag?{Admiral:1,'Vice-Admiral':0,'Rear-Admiral':2}[s.flag]:null,colours:s.flag?flagName(flags[s.code]||'george'):0,label:[s.label,data.de?.[s.label]||s.label],
