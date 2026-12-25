@@ -1,0 +1,99 @@
+import {language} from './i18n.js'
+
+// The people of a theme beside its map: portrait, life, homes, meetings, and the others they met. A script such as
+// scripts/weimar.py builds the data: groups [colour,en,de], people [key,group,short en,short de,name en,name de,born,
+// died,text en,text de,homes], places [lon,lat,en,de], meetings [year,people,lon,lat,en,de,text en,text de,credit,url]
+// and pictures {key:[file on Commons,author,licence,its address]}. Homes are [place,first year,last year].
+const t=(en,de)=>language==='de'?de:en
+const make=(tag,name='',text='')=>Object.assign(document.createElement(tag),{className:name,textContent:text})
+const link=(text,href)=>Object.assign(make('a','',text),{href,target:'_blank',rel:'noopener'})
+const years=(a,b)=>a===b?String(a):a+'–'+b
+
+// Everybody a person met, with the number of meetings, the most frequent first.
+export function company(meetings,i){
+  const found=new Map()
+  for(const [,who] of meetings)if(who.includes(i))for(const other of who)if(other!==i)found.set(other,(found.get(other)||0)+1)
+  return [...found].sort((a,b)=>b[1]-a[1]||a[0]-b[0])
+}
+function face(data,i,{act,large=false}={}){
+  const [key,group,en,de]=data.people[i],host=make(large?'span':'button',large?'lifeFace':'lifeFace small')
+  host.style.setProperty('--tone',data.groups[group][0])
+  const letters=()=>host.classList.add('plain')
+  if(data.pictures[key]){
+    const image=Object.assign(new Image(),{alt:'',decoding:'async',loading:'lazy',draggable:false,src:'./art/people/'+key+'.webp'})
+    image.onerror=()=>{image.remove();letters()}
+    host.append(image)
+  }else letters()
+  if(!large){
+    host.type='button'
+    host.append(make('span','',t(en,de)))
+    host.onclick=act
+  }
+  return host
+}
+// chosen is the position of a person or null. choose(i) tells the map, visit(meeting) shows one on it.
+export function peoplePanel(host,data,{title,first,chosen,choose,visit,home}){
+  const heading=make('div','atlasHeading',t(...title)),select=make('select'),body=make('div','lifeBody')
+  select.setAttribute('aria-label',t(...title))
+  select.append(new Option(t('Choose a person','Person wählen'),''))
+  data.groups.forEach(([,en,de],group)=>{
+    const part=Object.assign(document.createElement('optgroup'),{label:t(en,de)})
+    part.append(...data.people.map((p,i)=>[p,i]).filter(([p])=>p[1]===group).map(([p,i])=>new Option(t(p[4],p[5]),i)))
+    select.append(part)
+  })
+  const faces=list=>{
+    const row=make('div','lifeFaces')
+    row.append(...list.map(([i,text])=>{
+      const button=face(data,i,{act:()=>open(i)})
+      button.title=t(data.people[i][4],data.people[i][5])+(text?' · '+text:'')
+      return button
+    }))
+    return row
+  }
+  function open(i,tell=true){
+    chosen=i
+    select.value=i??''
+    body.replaceChildren()
+    if(tell)choose(i)
+    if(i===null){body.append(faces(first.map(key=>[data.people.findIndex(p=>p[0]===key)])));return}
+    const [key,group,,,en,de,born,died,english,german,homes]=data.people[i],top=make('div','lifeTop'),words=make('div')
+    const all=make('button','lifeAll',t('All people','Alle Personen'))
+    all.type='button'
+    all.onclick=()=>open(null)
+    words.append(make('strong','',t(en,de)),make('span','',born+'–'+died+' · '+t(...data.groups[group].slice(1))),make('p','',t(english,german)),all)
+    top.append(face(data,i,{large:true}),words)
+    body.append(top)
+    const met=company(data.meetings,i)
+    if(met.length)body.append(make('h4','',t('Met','Begegnungen')),faces(met.map(([j,n])=>[j,n>1?n+'×':''])))
+    const list=make('div','lifeList')
+    for(const meeting of data.meetings.filter(m=>m[1].includes(i))){
+      const [year,,,,name,wann,text,wort,credit,url]=meeting,entry=make('details'),head=make('summary'),about=make('p','',t(text,wort)+' ')
+      head.append(make('b','',year),make('span','',t(name,wann)))
+      about.append(link(credit+' ↗︎',url))
+      entry.append(head,about)
+      entry.ontoggle=()=>{
+        if(!entry.open)return
+        for(const other of list.children)if(other!==entry)other.open=false
+        visit(meeting)
+      }
+      list.append(entry)
+    }
+    if(list.children.length)body.append(make('h4','',t('Meetings and events','Begegnungen und Ereignisse')),list)
+    const stations=make('div','campaigns')
+    stations.append(...homes.map(([place,a,b])=>{
+      const [lon,lat,name,ort]=data.places[place],button=make('button','',years(a,b)+' '+t(name,ort))
+      button.type='button'
+      button.onclick=()=>home(lon,lat,a,b)
+      return button
+    }))
+    body.append(make('h4','',t('Homes','Wohnorte')),stations)
+    if(data.pictures[key]){
+      const [file,author,licence,address]=data.pictures[key],credit=make('small'),page='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)
+      credit.append(t('Portrait: ','Bildnis: ')+(author?author+' · ':''),link(licence==='Public domain'?t(licence,'Gemeinfrei'):licence,address||page),' · ',link('Wikimedia Commons ↗︎',page))
+      body.append(credit)
+    }
+  }
+  select.onchange=()=>open(select.value===''?null:+select.value)
+  host.append(heading,select,body)
+  open(chosen,false)
+}

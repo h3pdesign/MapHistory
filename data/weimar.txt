@@ -1,0 +1,203 @@
+# Goethe, Schiller and their circle, read by scripts/weimar.py. The people are in data/art/writers.txt, the places in
+# history-places-weimar.txt, the meetings are events of chronology-weimar.txt or of the other chronologies.
+#   group KEY | colour | English | German
+#   @...            guests who belong to another list of people, in the format of data/art/writers.txt
+#   live KEY GROUP name on the map~in German | Place years; Place years    homes of a year or longer, short ones if they matter
+#   meet YEAR title of the event | KEYS of the people
+# Homes follow the articles of Deutsche Biographie, their years are rounded to the calendar year.
+group e | #8a6114 | Enlightenment | Aufklärung
+group w | #b0391c | Weimar and Storm and Stress | Weimar und Sturm und Drang
+group p | #2c4f9e | Philosophers | Philosophen
+group r | #7b3b96 | Romantics | Romantik
+group s | #1f6f6a | Scholars, salons and guests | Gelehrte, Salons und Gäste
+@zelter|Q58857|Carl Friedrich Zelter||1758|1832|Master mason, composer and head of the Singakademie in Berlin. He was the only friend of his later years whom Goethe called du.|Maurermeister, Komponist und Leiter der Berliner Singakademie. Er war der einzige Freund seiner späten Jahre, den Goethe duzte.
+@beethoven|Q255|Ludwig van Beethoven||1770|1827|Composer in Vienna. He set Goethe’s Egmont and Schiller’s Ode to Joy, and met Goethe in Teplitz in 1812.|Komponist in Wien. Er vertonte Goethes Egmont und Schillers Ode an die Freude und traf Goethe 1812 in Teplitz.
+live lessing e Lessing | Leipzig 1746-1748; Berlin 1748-1760; Breslau 1760-1765; Berlin 1765-1767; Hamburg 1767-1770; Wolfenbuettel 1770-1781
+live mendelssohn e Mendelssohn | Dessau 1729-1743; Berlin 1743-1786
+live kant e Kant | Konigsberg 1724-1804
+live lichtenberg e Lichtenberg | Goettingen 1763-1799
+live klopstock e Klopstock | Quedlinburg 1724-1739; Leipzig 1746-1748; Copenhagen 1751-1770; Hamburg 1770-1803
+live wieland e Wieland | Biberach 1736-1747; Zurich 1752-1759; Biberach 1760-1769; Erfurt 1769-1772; Weimar 1772-1797; Ossmannstedt 1797-1803; Weimar 1803-1813
+live voss e Voss~Voß | Goettingen 1772-1775; Wandsbek 1775-1778; Otterndorf 1778-1782; Eutin 1782-1802; Jena 1802-1805; Heidelberg 1805-1826
+live laroche e Sophie La Roche | Biberach 1761-1768; Ehrenbreitstein 1771-1780; Speyer 1780-1786; Offenbach 1786-1807
+live lavater e Lavater | Zurich 1741-1801
+live moritz e Moritz | Berlin 1778-1786; Rome 1786-1788; Weimar 1788-1789; Berlin 1789-1793
+live burger e Bürger | Goettingen 1784-1794
+live goethe w Goethe | Frankfurt 1749-1765; Leipzig 1765-1768; Frankfurt 1768-1770; Strasbourg 1770-1771; Frankfurt 1771-1772; Wetzlar 1772; Frankfurt 1772-1775; Weimar 1775-1786; Rome 1786-1788; Weimar 1788-1832
+live schiller w Schiller | Marbach 1759-1764; Lorch 1764-1766; Ludwigsburg 1766-1773; Stuttgart 1773-1782; Bauerbach 1782-1783; Mannheim 1783-1785; Leipzig 1785; Dresden 1785-1787; Weimar 1787-1789; Jena 1789-1799; Weimar 1799-1805
+live herder w Herder | Mohrungen 1744-1762; Konigsberg 1762-1764; Riga 1764-1769; Strasbourg 1770-1771; Bueckeburg 1771-1776; Weimar 1776-1803
+live annaamalia w Anna Amalia | Wolfenbuettel 1739-1756; Weimar 1756-1807
+live carlaugust w Carl August | Weimar 1757-1828
+live stein w Ch. v. Stein | Weimar 1758-1827
+live knebel w Knebel | Potsdam 1765-1773; Weimar 1774-1798; Ilmenau 1798-1805; Jena 1805-1834
+live kalb w Ch. v. Kalb | Mannheim 1784-1786; Weimar 1787-1793; Waltershausen 1793-1795; Weimar 1796-1799; Berlin 1804-1843
+live lotte w Ch. v. Schiller | Rudolstadt 1766-1790; Jena 1790-1799; Weimar 1799-1826
+live wolzogen w C. v. Wolzogen | Rudolstadt 1763-1794; Weimar 1797-1825; Jena 1825-1847
+live vulpius w Christiane | Weimar 1765-1816
+live koerner w Körner | Leipzig 1756-1783; Dresden 1783-1815; Berlin 1815-1831
+live lenz w Lenz | Konigsberg 1768-1771; Strasbourg 1771-1776; Weimar 1776; Moscow 1781-1792
+live klinger w Klinger | Frankfurt 1752-1774; Giessen 1774-1776; Weimar 1776; Petersburg 1780-1831
+live jacobi w Jacobi | Duesseldorf 1743-1794; Eutin 1794-1805; Munich 1805-1819
+live eckermann w Eckermann | Weimar 1823-1854
+live johanna w Johanna Schopenhauer | Danzig 1766-1793; Hamburg 1793-1806; Weimar 1806-1829; Bonn 1829-1837
+live fichte p Fichte | Zurich 1788-1790; Konigsberg 1791; Jena 1794-1799; Berlin 1799-1814
+live schelling p Schelling | Tuebingen 1790-1795; Leipzig 1796-1798; Jena 1798-1803; Wuerzburg 1803-1806; Munich 1806-1841; Berlin 1841-1854
+live hegel p Hegel | Stuttgart 1770-1788; Tuebingen 1788-1793; Bern 1793-1796; Frankfurt 1797-1800; Jena 1801-1807; Bamberg 1807-1808; Nuremberg 1808-1816; Heidelberg 1816-1818; Berlin 1818-1831
+live reinhold p Reinhold | Vienna 1757-1783; Weimar 1784-1787; Jena 1787-1794; Kiel 1794-1823
+live schleiermacher p Schleiermacher | Halle 1787-1789; Berlin 1796-1802; Stolp 1802-1804; Halle 1804-1807; Berlin 1807-1834
+live niethammer p Niethammer | Tuebingen 1784-1789; Jena 1790-1804; Wuerzburg 1804-1806; Bamberg 1806-1807; Munich 1807-1848
+live schopenhauer p A. Schopenhauer | Danzig 1788-1793; Hamburg 1793-1807; Weimar 1807-1809; Goettingen 1809-1811; Berlin 1811-1813; Weimar 1813-1814; Dresden 1814-1818; Berlin 1820-1831; Frankfurt 1833-1860
+live novalis r Novalis | Weissenfels 1785-1790; Jena 1790-1791; Leipzig 1791-1793; Wittenberg 1793-1794; Tennstedt 1794-1796; Weissenfels 1796-1797; Freiberg 1797-1799; Weissenfels 1799-1801
+live tieck r Tieck | Berlin 1773-1792; Goettingen 1792-1794; Berlin 1794-1799; Jena 1799-1800; Dresden 1801-1802; Ziebingen 1802-1819; Dresden 1819-1841; Berlin 1841-1853
+live wackenroder r Wackenroder | Berlin 1773-1793; Erlangen 1793; Goettingen 1793-1794; Berlin 1794-1798
+live awschlegel r A. W. Schlegel | Hanover 1767-1786; Goettingen 1786-1791; Amsterdam 1791-1795; Jena 1796-1801; Berlin 1801-1804; Coppet 1804-1817; Bonn 1818-1845
+live fschlegel r F. Schlegel | Goettingen 1790-1791; Leipzig 1791-1794; Dresden 1794-1796; Jena 1796-1797; Berlin 1797-1799; Jena 1799-1801; Paris 1802-1804; Cologne 1804-1808; Vienna 1808-1829
+live caroline r Caroline | Goettingen 1763-1784; Clausthal 1784-1788; Marburg 1789-1791; Mainz 1792-1793; Brunswick 1795-1796; Jena 1796-1803; Wuerzburg 1803-1806; Munich 1806-1809
+live dorothea r Dorothea Schlegel | Berlin 1764-1799; Jena 1799-1802; Paris 1802-1804; Cologne 1804-1808; Vienna 1808-1830; Frankfurt 1830-1839
+live brentano r Brentano | Jena 1798-1800; Goettingen 1801; Heidelberg 1804-1808; Landshut 1808-1809; Berlin 1809-1811; Berlin 1814-1818; Duelmen 1819-1824; Munich 1833-1842
+live arnim r Arnim | Berlin 1781-1798; Halle 1798-1800; Goettingen 1800-1801; Heidelberg 1808; Berlin 1809-1814; Wiepersdorf 1814-1831
+live bettina r Bettina | Frankfurt 1785-1797; Offenbach 1797-1802; Frankfurt 1802-1808; Landshut 1808-1810; Berlin 1810-1859
+live guenderrode r Günderrode | Frankfurt 1797-1806
+live mereau r Sophie Mereau | Jena 1793-1801; Marburg 1803-1804; Heidelberg 1804-1806
+live jacobgrimm r J. Grimm | Hanau 1785-1791; Steinau 1791-1798; Kassel 1798-1802; Marburg 1802-1805; Kassel 1805-1829; Goettingen 1830-1837
+live wilhelmgrimm r W. Grimm | Hanau 1786-1791; Steinau 1791-1798; Kassel 1798-1803; Marburg 1803-1806; Kassel 1806-1829; Goettingen 1830-1837
+live eichendorff r Eichendorff | Halle 1805-1806; Heidelberg 1807-1808; Berlin 1809-1810; Vienna 1810-1813; Konigsberg 1824-1831; Berlin 1831-1844
+live kleist r Kleist | FrankfurtOder 1777-1792; FrankfurtOder 1799-1800; Ossmannstedt 1803; Konigsberg 1805-1807; Dresden 1807-1809; Berlin 1810-1811
+live hoffmann r E. T. A. Hoffmann | Konigsberg 1776-1796; Berlin 1798-1800; Warsaw 1804-1807; Bamberg 1808-1813; Dresden 1813-1814; Berlin 1814-1822
+live fouque r Fouqué | Nennhausen 1803-1831
+live jeanpaul r Jean Paul | Leipzig 1781-1784; Hof 1784-1797; Leipzig 1797-1798; Weimar 1798-1800; Berlin 1800-1801; Meiningen 1801-1803; Coburg 1803-1804; Bayreuth 1804-1825
+live hoelderlin r Hölderlin | Nuertingen 1774-1784; Tuebingen 1788-1793; Waltershausen 1793-1794; Jena 1794-1795; Frankfurt 1796-1798; Homburg 1798-1800; Bordeaux 1802; Homburg 1804-1806; Tuebingen 1807-1843
+live heine r Heine | Duesseldorf 1797-1815; Hamburg 1816-1819; Bonn 1819-1820; Goettingen 1820-1821; Berlin 1821-1823; Goettingen 1824-1825; Paris 1831-1856
+live wilhelm s W. v. Humboldt | Berlin 1767-1787; Goettingen 1788-1789; Berlin 1790-1791; Jena 1794-1797; Paris 1797-1801; Rome 1802-1808; Berlin 1809-1810; Vienna 1810-1814; Berlin 1819-1835
+live alexander s A. v. Humboldt | Berlin 1769-1787; Goettingen 1789-1790; Freiberg 1791-1792; Bayreuth 1792-1797; Berlin 1805-1807; Paris 1807-1827; Berlin 1827-1859
+live carolinehumboldt s Caroline v. Humboldt | Erfurt 1770-1791; Jena 1794-1797; Paris 1797-1801; Rome 1802-1810; Vienna 1810-1814; Berlin 1819-1829
+live forster s Forster | London 1766-1778; Kassel 1779-1784; Vilnius 1784-1787; Mainz 1788-1793; Paris 1793-1794
+live hufeland s Hufeland | Weimar 1783-1793; Jena 1793-1801; Berlin 1801-1836
+live ritter s Ritter | Jena 1796-1804; Munich 1805-1810
+live steffens s Steffens | Jena 1798-1799; Freiberg 1799-1801; Halle 1804-1811; Breslau 1811-1832; Berlin 1832-1845
+live wolf s F. A. Wolf | Goettingen 1777-1779; Halle 1783-1807; Berlin 1807-1824
+live savigny s Savigny | Marburg 1795-1804; Landshut 1808-1810; Berlin 1810-1861
+live gauss s Gauss~Gauß | Brunswick 1777-1795; Goettingen 1795-1798; Brunswick 1798-1807; Goettingen 1807-1855
+live rahel s Rahel Varnhagen | Berlin 1771-1813; Prague 1813-1814; Karlsruhe 1816-1819; Berlin 1819-1833
+live varnhagen s Varnhagen | Karlsruhe 1816-1819; Berlin 1819-1858
+live herz s Henriette Herz | Berlin 1764-1847
+live zelter s Zelter | Berlin 1758-1832
+live stael s Mme de Staël | Paris 1766-1792; Weimar 1803-1804; Coppet 1804-1812
+live beethoven s Beethoven | Bonn 1770-1792; Vienna 1792-1827
+meet 1749 Birth of Goethe | goethe
+meet 1754 Lessing meets Moses Mendelssohn | lessing mendelssohn
+meet 1759 Birth of Schiller | schiller
+meet 1762 Herder studies with Kant | herder kant
+meet 1769 Birth of Alexander von Humboldt | alexander
+meet 1770 Herder visits Lessing | herder lessing
+meet 1770 Goethe meets Herder | goethe herder
+meet 1771 Sophie von La Roche opens her house | laroche wieland jacobi goethe
+meet 1772 The Göttingen Grove | voss
+meet 1772 Wieland comes to Weimar | wieland annaamalia carlaugust
+meet 1774 Klopstock visits young Goethe | klopstock goethe
+meet 1774 Down the Rhine to the Jacobis | goethe jacobi lavater
+meet 1774 Knebel brings Goethe and Carl August together | goethe knebel carlaugust
+meet 1774 Goethe's The Sorrows of Young Werther | goethe
+meet 1775 Goethe arrives in Weimar | goethe carlaugust wieland annaamalia
+meet 1775 Goethe and Charlotte von Stein | goethe stein
+meet 1776 Lenz and Klinger in Weimar | lenz klinger goethe wieland
+meet 1776 Herder becomes head of the church in Weimar | herder goethe carlaugust
+meet 1779 Schiller sees Goethe for the first time | schiller goethe carlaugust
+meet 1779 Lessing’s Nathan the Wise | lessing
+meet 1780 Jacobi questions Lessing | jacobi lessing
+meet 1781 Kant’s Critique of Pure Reason | kant
+meet 1782 Schiller flees to Mannheim | schiller
+meet 1782 Schiller’s Robbers on the stage | schiller
+meet 1783 Goethe in Lichtenberg’s lecture room | goethe lichtenberg
+meet 1784 The salon of Henriette Herz | herz wilhelm alexander dorothea moritz
+meet 1784 Schiller reads Don Carlos to Carl August | schiller carlaugust
+meet 1785 Schiller meets Körner | schiller koerner
+meet 1786 Goethe and Moritz in Rome | goethe moritz
+meet 1786 Goethe's Italian journey | goethe
+meet 1787 Schiller comes to Weimar | schiller herder wieland kalb
+meet 1787 Schiller meets the Lengefeld sisters | schiller lotte wolzogen
+meet 1788 Christiane Vulpius hands Goethe a petition | goethe vulpius
+meet 1788 Goethe and Schiller fail to warm to each other | goethe schiller lotte wolzogen stein
+meet 1788 Wilhelm von Humboldt travels to Forster and Jacobi | wilhelm jacobi forster
+meet 1789 Schiller’s first lecture in Jena | schiller
+meet 1789 Two couples at Christmas in Weimar | wilhelm carolinehumboldt schiller lotte wolzogen
+meet 1790 Forster and Humboldt set out down the Rhine | forster alexander
+meet 1790 Hegel, Hölderlin and Schelling share a room | hegel hoelderlin schelling
+meet 1791 Novalis at Schiller’s sickbed | novalis schiller reinhold
+meet 1791 Fichte walks to Kant | fichte kant
+meet 1792 Friedrich Schlegel discovers Novalis | fschlegel novalis
+meet 1792 Goethe’s evenings at Forster’s house | goethe forster caroline
+meet 1793 Caroline Böhmer is arrested | caroline forster awschlegel
+meet 1793 Tieck and Wackenroder discover old Nuremberg | tieck wackenroder
+meet 1793 Hölderlin meets Schiller | hoelderlin schiller
+meet 1794 Fichte begins to teach in Jena | fichte reinhold schiller
+meet 1794 Goethe and Schiller become allies | goethe schiller
+meet 1794 Two days later at Humboldt’s table | goethe schiller wilhelm carolinehumboldt
+meet 1794 Schiller stays with Goethe for two weeks | goethe schiller herder wilhelm
+meet 1794 Hölderlin does not recognise Goethe | hoelderlin goethe schiller
+meet 1794 Alexander von Humboldt joins the circle | goethe alexander wilhelm schiller
+meet 1795 One evening at Niethammer’s | fichte hoelderlin novalis niethammer
+meet 1796 Goethe and Schiller write the Xenia | goethe schiller
+meet 1796 Jean Paul conquers Weimar | jeanpaul kalb herder goethe
+meet 1796 The Schlegels settle in Jena | awschlegel caroline schiller goethe
+meet 1797 Hölderlin brings Hegel to Frankfurt | hegel hoelderlin
+meet 1797 Humboldt’s experiments in Jena | alexander wilhelm goethe schiller
+meet 1797 Friedrich Schlegel in the salons of Berlin | fschlegel schleiermacher dorothea herz rahel
+meet 1797 Goethe advises Hölderlin to write short poems | goethe hoelderlin
+meet 1798 Goethe wins Schelling for Jena | schelling goethe schiller
+meet 1798 The Romantics in the Dresden gallery | awschlegel fschlegel caroline novalis schelling fichte
+meet 1798 Steffens comes to hear Schelling | steffens schelling awschlegel goethe fichte ritter novalis
+meet 1799 Fichte loses his chair | fichte goethe carlaugust
+meet 1799 Novalis and Tieck become friends | novalis tieck awschlegel goethe
+meet 1799 The meeting of the Romantics | awschlegel caroline fschlegel dorothea tieck novalis schelling ritter
+meet 1799 Goethe and Schiller in Weimar | goethe schiller
+meet 1801 Hegel joins Schelling in Jena | hegel schelling
+meet 1801 Death of Novalis | novalis fschlegel
+meet 1801 A cheer for Goethe, and Arnim meets Brentano | goethe arnim brentano
+meet 1802 The Grimms study with Savigny | jacobgrimm wilhelmgrimm savigny brentano
+meet 1802 Zelter visits Goethe | zelter goethe
+meet 1803 Kleist lives with Wieland | kleist wieland
+meet 1803 Madame de Staël explores Weimar | stael goethe schiller wieland carlaugust
+meet 1803 Death of Herder | herder
+meet 1804 Madame de Staël takes Schlegel with her | stael awschlegel fichte rahel
+meet 1804 William Tell on the stage in Weimar | schiller goethe
+meet 1804 Schiller visits Berlin | schiller zelter hufeland herz
+meet 1804 Schleiermacher and Steffens in Halle | schleiermacher steffens wolf
+meet 1805 Death of Schiller | schiller goethe lotte wolzogen
+meet 1805 The Boy’s Magic Horn | arnim brentano voss mereau
+meet 1806 Death of Karoline von Günderrode | guenderrode bettina savigny
+meet 1806 Hegel sees Napoleon, the world soul | hegel niethammer
+meet 1806 Goethe marries Christiane | goethe vulpius
+meet 1806 Johanna Schopenhauer’s tea table | johanna goethe vulpius wieland
+meet 1807 Bettina Brentano visits Goethe | bettina goethe
+meet 1807 Kleist in Dresden | kleist koerner
+meet 1807 Fichte’s Addresses to the German Nation | fichte
+meet 1808 Goethe before Napoleon | goethe wieland carlaugust
+meet 1808 Bettina in Munich and Landshut | bettina jacobi tieck savigny schelling
+meet 1808 Goethe's Faust, Part One | goethe
+meet 1809 Wilhelm Grimm calls on Goethe | wilhelmgrimm goethe
+meet 1810 Bettina finds Beethoven | bettina beethoven
+meet 1810 The first professors of Berlin | wilhelm fichte schleiermacher savigny wolf hufeland
+meet 1810 Henriette Herz meets Goethe in the gallery | herz goethe
+meet 1811 A table society that shuts people out | arnim brentano fichte savigny
+meet 1811 Bettina and Christiane quarrel | bettina arnim vulpius goethe
+meet 1811 Death of Kleist | kleist
+meet 1812 Goethe meets Beethoven | goethe beethoven
+meet 1812 Grimms' Children's and Household Tales | jacobgrimm wilhelmgrimm
+meet 1813 Death of Wieland | wieland goethe
+meet 1813 Schopenhauer studies colours with Goethe | schopenhauer goethe johanna
+meet 1814 Hoffmann’s circle of friends | hoffmann fouque
+meet 1815 Goethe sees Cologne with Freiherr vom Stein | goethe
+meet 1817 Students cheer Jean Paul | jeanpaul hegel voss
+meet 1818 Hegel is called to Berlin | hegel schleiermacher schopenhauer
+meet 1819 Heine studies with August Wilhelm Schlegel | heine awschlegel
+meet 1821 Heine in Rahel Varnhagen’s salon | heine rahel varnhagen hegel
+meet 1821 Zelter brings young Mendelssohn | zelter goethe
+meet 1823 Eckermann comes to Goethe | eckermann goethe
+meet 1824 Heine visits Goethe | heine goethe
+meet 1826 Humboldt, a fountain with many spouts | alexander goethe eckermann
+meet 1827 Humboldt’s Kosmos lectures | alexander hegel zelter
+meet 1827 Hegel at Goethe’s tea table | hegel goethe eckermann zelter
+meet 1828 Gauss stays with Humboldt | alexander gauss
+meet 1829 Tieck’s evening readings | tieck
+meet 1832 Death of Goethe | goethe eckermann wilhelm
