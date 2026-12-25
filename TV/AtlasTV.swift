@@ -389,7 +389,14 @@ private struct MapSettings: View {
                 if model.chart.vector {
                     Switch(title:tr("Routes","Routen"),on:$model.routes)
                     Switch(title:tr("Roads","Straßen"),on:$model.roads)
-                    if !model.discovery {Switch(title:tr("Railways","Eisenbahnen"),on:$model.rails)}
+                    if !model.discovery {
+                        Switch(title:tr("Railways","Eisenbahnen"),on:$model.rails)
+                        Switch(title:tr("Small towns","Kleine Orte"),on:$model.smallTowns)
+                        if model.offersFaiths {
+                            Switch(title:tr("Protestant","Protestantisch"),on:$model.protestant)
+                            Switch(title:tr("Catholic","Katholisch"),on:$model.catholic)
+                        }
+                    }
                     if !model.discovery,let panel=DrawnMap.shared.panel {MapPartView(part:panel)}
                 }
                 if !model.discovery {

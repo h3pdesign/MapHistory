@@ -1,0 +1,18 @@
+# Hosios Loukas below Mount Helicon.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|946||~|-||round:22.746083,38.395666 22.746879,38.395736 22.747058,38.395596 22.747456,38.395705 22.747496,38.395659 22.747366,38.395284 22.747118,38.395191 22.746919,38.395097 22.746561,38.394614 22.746282,38.394614 22.746163,38.394754 22.746203,38.395129
+r|2|1900||~|-||line:22.747426,38.396469 22.747390,38.396372 22.747317,38.396316 22.746978,38.396123 22.746511,38.395900 22.746302,38.395783 22.746044,38.395620 22.745741,38.395389 22.745688,38.395333 22.745668,38.395253 22.745711,38.395124 22.745777,38.395046
+r|3|1000||~|-||line:22.748192,38.396123 22.748092,38.396033 22.747953,38.395938 22.747352,38.395707 22.747297,38.395666 22.747287,38.395557 22.747048,38.395339 22.746875,38.395245 22.746515,38.395228 22.746461,38.395206 22.746465,38.395090 22.746565,38.394672 22.746541,38.394617 22.746064,38.394380 22.745725,38.394348
+x|0|1000||~|Cells|Mönchszellen|at:22.746710,38.395432,1927|Ranges of two and three storeys around the court.|Zwei- und dreigeschossige Flügel um den Hof.
+t|0|955||~|Church of the Virgin|Kirche der Gottesmutter|poly:22.746780,38.395554 22.747024,38.395568 22.747034,38.395464 22.746790,38.395448|The oldest building, begun in 946 during the life of the hermit Luke of Steiris, who died in 953.|Der älteste Bau, 946 noch zu Lebzeiten des Einsiedlers Lukas von Steiris begonnen, der 953 starb.
+t|0|1011||~|Katholikon (main church)|Katholikon (Hauptkirche)|poly:22.746511,38.395442 22.746905,38.395478 22.746935,38.395409 22.746939,38.395383 22.746919,38.395369 22.746925,38.395326 22.746541,38.395286|Built for the grave of Luke, with a dome over eight points and some of the finest mosaics of Byzantium. His relics were moved here in 1011; the date of the building is disputed.|Für das Grab des Lukas gebaut, mit einer Kuppel über acht Stützen und einigen der schönsten Mosaiken von Byzanz. 1011 wurden seine Reliquien hierher gebracht; die Bauzeit ist umstritten.
+t|2|1011||~|Crypt of Saint Barbara|Krypta der heiligen Barbara|l:22.746799,38.395308
+x|0|1050||~|Refectory, now museum|Refektorium, heute Museum|at:22.746694,38.395184,347|Bombed in 1943 and restored.|1943 durch Bomben zerstört und wieder aufgebaut.
+f|1|1850||~|Bell tower|Glockenturm|at:22.746381,38.395165,61
+x|2|1100||~|House of the fire (fotanamma)|Wärmehaus (Fotanamma)|at:22.747170,38.395607,60
+x|1|1700||~|Stables, now exhibition|Ställe, heute Ausstellung|at:22.747383,38.395588,149
+x|3|1800||~|-||at:22.747241,38.395603,34+at:22.747299,38.395640,34+at:22.747363,38.395505,69+at:22.747317,38.395358,185+at:22.747063,38.395280,119
+t|2|1800||~|Chapel of Saint Charalambos|Kapelle des heiligen Charalambos|at:22.747679,38.396054,58
+t|2|1800||~|Chapel of the Transfiguration|Kapelle der Verklärung|at:22.745289,38.394531,42
+x|3|1900||~|-||at:22.746390,38.394733,106+at:22.746451,38.394695,135+at:22.746376,38.394856,150+at:22.746199,38.394714,46+at:22.746323,38.394973,134
+x|3|1900||~|-||at:22.747865,38.396040,26+at:22.747761,38.395951,132
