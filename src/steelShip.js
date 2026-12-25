@@ -32,7 +32,7 @@ function hull(c){
     return Math.max(.12,B/2*bow*aft*under)
   }
   // The stem of the time ran forward under water.
-  const stem=y=>c.small?-.02*L*smooth(5,0,y)*.4:y<3?(c.ram?1.9:.9)*smooth(3,-3,y):0
+  const stem=y=>c.small?-.02*L*smooth(5,0,y)*.4:y<3?(c.ram>1?c.ram*2:c.ram?1.9:.9)*smooth(3,-3,y):0
   const point=(f,y,side)=>[(.5-f)*L+(f<.06?stem(y)*(1-f/.06):0)+(f>.94&&y<1?(f-.94)/.06*Math.min(1,(1-y)/7)*L*.045:0),y+(y>1?sheer(f)*Math.min(1,(y-1)/5):0),side*half(f,y)]
   return {top,sheer,half,point}
 }
@@ -461,7 +461,7 @@ export function steelYard(scene,light,most,view,shadowView){
     const key=name+detail
     if(kits.has(key))return kits.get(key)
     const c=steel[name],{mesh,lines}=build(c,detail)
-    const uniforms={...light.uniforms,uLength:{value:c.L},uTop:{value:c.deck[0][1]}}
+    const uniforms={...light.uniforms,uLength:{value:c.L},uTop:{value:c.old?40:c.deck[0][1]}}
     const store=Object.fromEntries(slots.map(s=>[s,new T.InstancedBufferAttribute(new Float32Array(most*8),4).setUsage(T.DynamicDrawUsage)]))
     const part=(geometry,Kind,line)=>{
       const g=new T.InstancedBufferGeometry()
