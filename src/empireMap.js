@@ -36,6 +36,15 @@ function cross(ctx,x,y,r){
   for(const [a,b] of [[arm,-wide],[arm,-arm],[wide,-arm],[wide,arm],[arm,arm],[arm,wide],[-arm,wide],[-arm,arm],[-wide,arm],[-wide,-arm],[-arm,-arm]])ctx.lineTo(x+a,y+b)
   ctx.closePath()
 }
+// Signs of the Viking Age: R ring fort, S ship grave, U rune stone, A assembly mound, h farm, o hoard.
+const signs={
+  R(ctx,x,y,r){ctx.arc(x,y,r*1.5,0,7);ctx.moveTo(x+r*.7,y);ctx.arc(x,y,r*.7,0,7,true)},
+  S(ctx,x,y,r){ctx.moveTo(x-r*2,y-r*.8);ctx.quadraticCurveTo(x,y+r*.6,x+r*2,y-r*.8);ctx.quadraticCurveTo(x+r*1.1,y+r*1.2,x,y+r*1.2);ctx.quadraticCurveTo(x-r*1.1,y+r*1.2,x-r*2,y-r*.8)},
+  U(ctx,x,y,r){ctx.moveTo(x-r*.9,y+r*1.5);ctx.lineTo(x-r*.8,y-r*.6);ctx.quadraticCurveTo(x,y-r*2.4,x+r*.8,y-r*.6);ctx.lineTo(x+r*.9,y+r*1.5)},
+  A(ctx,x,y,r){ctx.moveTo(x-r*1.8,y+r);ctx.quadraticCurveTo(x,y-r*2.6,x+r*1.8,y+r)},
+  h(ctx,x,y,r){ctx.moveTo(x-r*1.4,y+r*1.1);ctx.lineTo(x-r*1.4,y-r*.2);ctx.lineTo(x,y-r*1.4);ctx.lineTo(x+r*1.4,y-r*.2);ctx.lineTo(x+r*1.4,y+r*1.1)},
+  o(ctx,x,y,r){ctx.moveTo(x,y-r*1.5);ctx.lineTo(x+r*1.5,y);ctx.lineTo(x,y+r*1.5);ctx.lineTo(x-r*1.5,y)}
+}
 const dated=(year,german)=>year<0?-year+(german?' v. Chr.':' BCE'):String(year)
 export function empireMap(draw,folder,usual,look=byzantine){
   const {tints,shades,names,keys,main=folder==='ottoman'?4:1}=look
@@ -169,11 +178,13 @@ export function empireMap(draw,folder,usual,look=byzantine){
         mark.drawn=true
         boxes.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath()
-        if(p.kind==='f')ctx.rect(x-r,y-r,2*r,2*r)
+        const sign=signs[p.kind]
+        if(sign){sign(ctx,x,y,r);ctx.closePath()}
+        else if(p.kind==='f')ctx.rect(x-r,y-r,2*r,2*r)
         else if(p.kind==='t')cross(ctx,x,y,r)
         else ctx.arc(x,y,r,0,7)
-        ctx.fillStyle=p.kind==='c'||p.kind==='t'?ink.capital:p.kind==='p'?names[1]:ink.halo;ctx.fill()
-        ctx.strokeStyle='cpt'.includes(p.kind||' ')?ink.halo:ink.text;ctx.lineWidth=p.kind==='t'?.8:1.3;ctx.stroke()
+        ctx.fillStyle=sign?ink.other:p.kind==='c'||p.kind==='t'?ink.capital:p.kind==='p'?names[1]:ink.halo;ctx.fill()
+        ctx.strokeStyle=sign||'cpt'.includes(p.kind||' ')?ink.halo:ink.text;ctx.lineWidth=sign||p.kind==='t'?.8:1.3;ctx.stroke()
         if(size<steps[p.rank])continue
         const other=size>45&&p.other[german]
         ctx.font=`italic ${type-1.5}px ${serif}`

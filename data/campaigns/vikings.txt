@@ -1,0 +1,57 @@
+# Viking Age, 750-1103. Format: see scripts/campaigns.py. Voyages told as expeditions are not repeated here.
+# Sources: docs/historical-maps.md, "Viking Age". Towns and dates are named there, the course between them is approximate.
+title | Trade routes and campaigns | Handelswege und Feldzüge
+
+side D | #9c3b2e | Danes | Dänen
+side N | #2f6b8f | Norwegians | Norweger
+side R | #a8641a | Rus’ | Rus
+side T | #7a6a2c | Trade | Handel
+
+= baltic800 | 750-1050 | 22,57.5,20 | 750–1050 Trade across the Baltic | 750–1050 Handel über die Ostsee
+T s 780-1050 | From Birka to Ladoga | Von Birka nach Ladoga | from about 780 | ab etwa 780 | Birka 17.9,58.8; Åland 20.3,59.8; Gulf of Finland 25,59.8; Neva mouth 29.9,59.95; Old Ladoga 32.3,60
+T s 800-970 | From Hedeby to Birka | Von Haithabu nach Birka | about 800 – 970 | etwa 800 – 970 | Hedeby 9.95,54.55; Bornholm 14.9,54.9; Öland 17.2,56.6; Birka 17.9,58.8
+T s 890-1050 | From Hedeby to Truso | Von Haithabu nach Truso | about 890 | um 890 | Hedeby 9.95,54.55; Wolin 14.4,54.1; Truso 19.4,54.4
+T s 750-850 | From Gotland to Grobiņa | Von Gotland nach Grobiņa | 8th – 9th century | 8. – 9. Jahrhundert | Paviken 18.2,57.4; Grobiņa 20.95,56.5
+T j 900-1050 | Up the Daugava to the Dnieper | Die Düna hinauf zum Dnepr | 10th – 11th century | 10. – 11. Jahrhundert | Daugava mouth 24.03,57.05; Daugmale 24.4,56.82; Polotsk 28.768,55.486; Gnezdovo 31.87,54.786
+
+= northsea800 | 750-1050 | 3.5,54.5,14 | 750–1050 Trade on the North Sea | 750–1050 Handel auf der Nordsee
+T s 750-850 | From Ribe to Dorestad | Von Ribe nach Dorestad | 8th – 9th century | 8. – 9. Jahrhundert | Ribe 8.4,55.3; Frisian coast 5.5,53.6; Rhine mouth 4.3,52.2; Dorestad 5.34,51.97
+T s 750-850 | From Dorestad to London | Von Dorestad nach London | 8th – 9th century | 8. – 9. Jahrhundert | Dorestad 5.34,51.97; Rhine mouth 4.3,52.2; Thames 1,51.5; London -.09,51.51
+T j 800-1050 | Hollingstedt to Hedeby | Hollingstedt nach Haithabu | 9th – 11th century | 9. – 11. Jahrhundert | Eider mouth 8.75,54.28; Hollingstedt 9.34,54.47; Hedeby 9.566,54.491
+T s 870-1050 | From the Eider to York | Von der Eider nach York | about 870 – 1050 | etwa 870 – 1050 | Eider mouth 8.6,54.28; Humber .1,53.58; York -1.08,53.958
+
+= rus860 | 860-944 | 30,50,24 | 860–944 The Rus’ and Constantinople | 860–944 Die Rus und Konstantinopel
+R s 860 | Attack on Constantinople | Angriff auf Konstantinopel | June 860 | Juni 860 | Dnieper mouth 31.3,46.5; Danube mouth 29.8,45.1; Constantinople 29,41.05
+R a 882 | Oleg takes Kyiv | Oleg nimmt Kyjiw ein | 882 by tradition | nach der Überlieferung 882 | Novgorod 31.28,58.52; Gnezdovo 31.87,54.786; Lyubech 30.66,51.7; Kyiv 30.517,50.452
+R s 941 | Igor against Constantinople | Igor gegen Konstantinopel | June – September 941 | Juni – September 941 | Dnieper mouth 31.3,46.5; Danube mouth 29.8,45.1; Hieron 29.15,41.25
+
+= rhine881 | 881-892 | 6,50.7,7 | 881–892 Rhineland and Meuse | 881–892 Rheinland und Maas
+D a 881 | Cologne and Bonn | Köln und Bonn | Winter 881 – 882 | Winter 881 – 882 | Asselt 6.02,51.24; Cologne 6.958,50.941; Bonn 7.1,50.735
+D a 881 | Liège | Lüttich | Winter 881 – 882 | Winter 881 – 882 | Asselt 6.02,51.24; Maastricht 5.69,50.85; Liège 5.573,50.645
+D a 882 | To Trier | Nach Trier | April 882 | April 882 | Bonn 7.1,50.735; Koblenz 7.6,50.36; Trier 6.64,49.757
+
+= hastein892 | 892-896 | -.8,52,14 | 892–896 The last army against Alfred | 892–896 Das letzte Heer gegen Alfred
+D s 892 | To Appledore | Nach Appledore | Autumn 892 | Herbst 892 | Boulogne 1.6,50.73; Appledore .79,51.03
+D s 892 | Hastein to Milton | Hastein nach Milton | Autumn 892 | Herbst 892 | off Thanet 1.55,51.38; Milton .74,51.35; Benfleet .56,51.54
+D a 893 | To Buttington | Nach Buttington | 893 | 893 | Shoebury .8,51.53; Thames -1.13,51.6; Severn -2.25,51.87; Buttington -3.11,52.67
+D a 893-894 | To Chester | Nach Chester | 893 – 894 | 893 – 894 | Shoebury .8,51.53; Leicester -1.133,52.635; Chester -2.892,53.19
+D r 894 | Back to Mersea | Zurück nach Mersea | 894 | 894 | Chester -2.892,53.19; York -1.08,53.958; East Anglia .9,52.5; Mersea .93,51.79
+D a 894-895 | From the Lea to Bridgnorth | Vom Lea nach Bridgnorth | 894 – 895 | 894 – 895 | Mersea .93,51.79; River Lea -.02,51.8; Bridgnorth -2.42,52.535
+
+= sviatoslav965 | 965-972 | 36,46.5,20 | 965–972 Sviatoslav | 965–972 Swjatoslaw
+R a 965-968 | Against the Khazars | Gegen die Chasaren | about 965 | um 965 | Kyiv 30.517,50.452; Sarkel 42.27,47.7; Itil 47.9,46.1
+R a 968-971 | To the Danube | An die Donau | 968 – 971 | 968 – 971 | Kyiv 30.517,50.452; Dniester 30.2,46.5; Pereyaslavets 28.9,45.1; Dorostolon 27.26,44.12; Preslav 26.81,43.16
+R r 971-972 | Return and death | Rückweg und Tod | 971 – 972 | 971 – 972 | Dorostolon 27.26,44.12; Danube mouth 29.8,45.1; Dnieper mouth 31.3,46.5; Khortytsia 35.08,47.83
+
+= olav1028 | 1028-1030 | 20,60.5,16 | 1028–1030 Olaf Haraldsson | 1028–1030 Olav Haraldsson
+N r 1028-1029 | Flight to Novgorod | Flucht nach Nowgorod | 1028 – 1029 | 1028 – 1029 | Norway 10.5,59.9; Sigtuna 17.723,59.617; Old Ladoga 32.3,60; Novgorod 31.28,58.52
+N a 1030 | Return to Stiklestad | Rückkehr nach Stiklestad | Spring – 29 July 1030 | Frühjahr – 29. Juli 1030 | Novgorod 31.28,58.52; Old Ladoga 32.3,60; Gotland 18.8,57.7; Sigtuna 17.723,59.617; Jämtland 14.5,63.2; Stiklestad 11.56,63.8
+
+= magnus1098 | 1098-1103 | -4,57.5,13 | 1098–1103 Magnus Barelegs in the west | 1098–1103 Magnus Barfuß im Westen
+N s 1098 | To the Isles | Zu den Inseln | 1098 | 1098 | Norway 5,60.4; Orkney -2.9,59.1; Lewis -6.1,58.3; Iona -6.45,56.3; Isle of Man -4.75,54.2; Anglesey -4.05,53.33
+N s 1102-1103 | To Dublin and Ulster | Nach Dublin und Ulster | 1102 – August 1103 | 1102 – August 1103 | Norway 5,60.4; Orkney -2.9,59.1; Isle of Man -4.75,54.2; Dublin -6.1,53.34; Ulster -5.55,54.35
+
++ christianity/ansgar826
++ christianity/rus955
++ byzantium/bulgaria971:1 | B=B | 971 | 27,42.7,8 | 971 John Tzimiskes against Sviatoslav | 971 Johannes Tzimiskes gegen Swjatoslaw
++ britain/conquest1066
