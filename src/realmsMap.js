@@ -44,8 +44,8 @@ export function stageAt(stages,usual,years){
 // Whether the last visible year lies after all stages. The view of all maps then leaves the land to the maps of that year.
 export const over=(stages,years)=>!!years&&years[0]>stages[0][1]&&years[1]>stages.at(-1)[2]
 // Set most to hide the routes while more campaigns than that are visible, see campaignMap. Without routes another
-// map draws the campaigns.
-export function realmsMap(draw,folder,most,routes=true){
+// map draws the campaigns. A theme that ends before the last stages sets first, the stage that opens in place of usual.
+export function realmsMap(draw,folder,most,routes=true,first){
   const nothing=()=>{},at=[0,0,0],campaigns=routes?campaignMap(draw,folder,most):{load:nothing,base:nothing,places:nothing,controls:nothing}
   const sheets=new Map()
   let map,sheet,loading,buttons=[]
@@ -84,11 +84,11 @@ export function realmsMap(draw,folder,most,routes=true){
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(async([data])=>{
       const own={
-        shore:data.shore,tone:data.tone??1,cover:data.cover&&Object.assign(area(data.cover.map(r=>shape(r,1000))),{names:true}),tints:data.tints,key:data.key,stages:data.stages,usual:data.usual,own:data.own,
+        shore:data.shore,tone:data.tone??1,cover:data.cover&&Object.assign(area(data.cover.map(r=>shape(r,1000))),{names:true}),tints:data.tints,key:data.key,stages:data.stages,usual:first??data.usual,own:data.own,
         places:data.places.map(([rank,lon,lat,en,de,kind,since=-Infinity,until=Infinity])=>({rank,name:[en,de],kind,since,until,points:[lon,lat]}))
       }
-      sheet=data.stages?await open(data.usual):Object.assign(unfold(data),{file:'detail'})
-      sheet.year=data.usual
+      sheet=data.stages?await open(own.usual):Object.assign(unfold(data),{file:'detail'})
+      sheet.year=own.usual
       if(data.stages)own.buttons=data.stages.map(([year,first,last,...name])=>({year,first,last,name}))
       if(data.periods)own.buttons=own.periods=data.periods.map(([first,en,de],i)=>({first,last:data.periods[i+1]?.[0]-1||Math.max(...sheet.shapes.map(s=>s.last)),name:[en,de]}))
       map=own
@@ -146,7 +146,7 @@ export function realmsMap(draw,folder,most,routes=true){
   function places(ctx,view,boxes=[]){
     if(!map)return
     const {size,place}=begin(ctx,view),{globe,w,h}=view,taken=boxes,german=Number(language==='de')
-    const last=map.stages&&sheet.year===map.usual?Infinity:view.years?.[1]??Infinity
+    const last=map.stages&&!first&&sheet.year===map.usual?Infinity:view.years?.[1]??Infinity
     // The last borders stand for all years.
     const from=view.years?.[0]??map.periods?.at(-1).last??-Infinity
     campaigns.places(ctx,view,taken)
