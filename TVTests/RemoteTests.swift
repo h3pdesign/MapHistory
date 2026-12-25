@@ -8,7 +8,7 @@ final class RemoteTests: XCTestCase {
     private func launch(_ entry:String="",_ more:[String]=[]) -> XCUIApplication {
         continueAfterFailure=false
         let app=XCUIApplication()
-        app.launchArguments=["-languageDE","NO","-battleTone","original","-pro","YES","-open",entry]+more
+        app.launchArguments=["-languageDE","NO","-battleTone","original","-pro","YES","-open",entry]+(more.contains("-introduction") ? []:["-introduction","NO"])+more
         app.launch()
         return app
     }
