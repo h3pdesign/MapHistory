@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {alive,groups,reach,site,steps} from './maltaMap.js'
+import {alive,reach,site,steps} from './islandMap.js'
+import {groups} from './maltaMap.js'
 const map=JSON.parse(await readFile(new URL('../public/malta/map.json',import.meta.url)))
 test('every site of Malta has a kind, a level, a source and a place on the islands',()=>{
   assert.ok(map.sites.length>1200)
