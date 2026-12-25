@@ -11,6 +11,7 @@ import { save, demCredit } from './export.js'
 import { BookOpenText } from 'lucide'
 import {markSection,sectionTabs,studyTabs} from './sections.js'
 import {cityOf,links,sectionOf} from './links.js'
+import {backButton,goBack,leaving,startTrail} from './trail.js'
 import {app,macApp as native,touchApp} from './app.js'
 import {withPro} from './pro.js'
 import {fetch} from './files.js'
@@ -99,7 +100,7 @@ function editPin(p) {
     view.pins.splice(view.pins.indexOf(p),1)
   })
 }
-let start,atlas,battle,research,questions,genealogy,art
+let start,atlas,battle,research,questions,genealogy,art,ships
 const query=link=>new URLSearchParams(link.split('?')[1])
 const openers={
   async start(){
@@ -146,7 +147,7 @@ const openers={
   },
   async research(link){
     // The research view reads its region from the address, which the Mac app otherwise leaves alone.
-    if(native)history.replaceState(null,'',link)
+    if(native)history.replaceState(history.state,'',link)
     research??=adopt((await import('./research.js')).createResearch(),'header')
     await research.start()
   },
@@ -157,6 +158,14 @@ const openers={
   async genealogy(link){
     genealogy??=adopt((await import('./genealogy.js')).createGenealogy(()=>go('history')),'header')
     await genealogy.start(link)
+  },
+  async ships(link){
+    if(!ships){
+      ships=adopt((await import('./shipRegister.js')).createShips(()=>go('start')),'header')
+      // A ship keeps its own address, so that it can be shared.
+      ships.addEventListener('shipchange',({detail})=>{if(ships.open&&section==='ships')setLink(links.ships+(detail?'?ship='+detail:''))})
+    }
+    await ships.start(link)
   },
   art:openArt,
   music:openArt
@@ -186,11 +195,11 @@ const pick=(id,value)=>{
   $(id).dispatchEvent(new Event('change',{bubbles:true}))
 }
 const setLink=hash=>{
-  if(!native)history.replaceState(null,'',hash===links.start?location.pathname+location.search:hash)
+  if(!native)history.replaceState(history.state,'',hash===links.start?location.pathname+location.search:hash)
 }
 let section
 // History, expeditions and each battle choose their music themselves.
-const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800]}
+const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800],ships:['P',1700,1800]}
 resumeMusic()
 function enter(id){
   if(scenes[id]){
@@ -199,13 +208,20 @@ function enter(id){
   }
   section=id
   markSection(id)
+  showBack()
 }
-// Adds the shared tabs to a view. One that closes on its own leads back to the start page.
+// Adds the back button and the shared tabs to a view. One that closes on its own leads back too.
 function adopt(el,bar){
   el.classList.add('view')
   el.addEventListener('close',()=>{
     if(opening||section==='maps'||views().some(v=>v.open))return
-    go('start')
+    goBack()
+  })
+  // Escape and the back button of a phone, unless they close something inside the view.
+  el.addEventListener('cancel',e=>{
+    if(e.target!==el||e.defaultPrevented)return
+    e.preventDefault()
+    goBack()
   })
   el.addEventListener('modechange',()=>{
     const id=el.classList.contains('historical')?'history':'expeditions'
@@ -223,7 +239,7 @@ function adopt(el,bar){
     open.call(el)
     el.focus()
   }
-  el.querySelector(bar).prepend(document.querySelector('header .brand').cloneNode(true),sectionTabs(go))
+  el.querySelector(bar).prepend(backButton(),document.querySelector('header .brand').cloneNode(true),sectionTabs(go))
   if(el.id==='atlas'){
     const title=el.querySelector('#atlasTitle')
     title.className='panelTitle'
@@ -234,13 +250,20 @@ function adopt(el,bar){
   return el
 }
 let request=0,opening=0
-const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],art:['art'],music:['art'],maps:[]}
-async function go(id,link=links[id]){
+const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],art:['art'],music:['art'],ships:['ships'],maps:[]}
+// Views where the tab that is open already changes nothing.
+const steady=['start','history','expeditions','maps','research','questions','genealogy']
+// then() completes a view on the way back, which is no new step.
+async function go(id,link=links[id],then){
+  if(!then&&!(id===section&&link===links[id]&&steady.includes(id)))trail.leaving(true)
   const turn=++request,previous=section
   enter(id)
   setLink(link)
   opening++
-  try{ await openers[id]?.(link) }
+  try{
+    await openers[id]?.(link)
+    if(turn===request)await then?.()
+  }
   catch(e){
     notice(e.message,7000)
     if(turn===request&&previous&&views().some(v=>v.open)){enter(previous);setLink(links[previous])}
@@ -251,12 +274,43 @@ async function go(id,link=links[id]){
   if(/^#(history|forster|maps|art|music)\?/.test(link))setLink(links[id])
   for(const v of views())if(v.open&&!dialogs[id].includes(v.id))v.close()
 }
-addEventListener('hashchange',()=>{
-  const id=sectionOf(location.hash)
-  if(id)go(id,location.hash)
+// What brings the present view back as it is: its own state and how far each part is scrolled.
+function capture(){
+  if(!section)return
+  const id=section,region=d?.id
+  const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),genealogy:()=>genealogy?.place(),research:()=>research?.place(),
+    battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>()=>region&&startMaps(region)}[id]?.()
+  const scrolled=views().filter(v=>v.open).flatMap(v=>[v,...v.querySelectorAll('*')]).filter(e=>e.scrollTop||e.scrollLeft).map(e=>[e,e.scrollLeft,e.scrollTop])
+  return {id,async restore(){
+    await back?.()
+    for(const [e,left,top] of scrolled)e.scrollTo({left,top,behavior:'instant'})
+  }}
+}
+async function restore(place,address){
+  const id=place?.id||sectionOf(address)||'start'
+  if(!place)return go(id,address||links.start,()=>{})
+  const turn=request+1
+  await go(id,links[id],place.restore)
+  if(turn===request)setLink(address||links.start)
+}
+const showBack=()=>document.documentElement.classList.toggle('atStart',!trail.at&&section==='start')
+const trail=startTrail({history,location,capture,restore,busy:()=>opening>0,first:()=>go('start',links.start,()=>{}),changed:()=>showBack()})
+addEventListener('popstate',e=>trail.follow(e.state))
+const openLink=hash=>{
+  const id=sectionOf(hash)
+  if(id)go(id,hash)
+  return id
+}
+addEventListener('openlink',e=>openLink(e.detail))
+// An address typed by the person. Back and forward arrive as popstate.
+addEventListener('hashchange',()=>{if(history.state?.step===undefined)openLink(location.hash)})
+document.addEventListener('click',e=>{
+  const link=e.target.closest?.('a[href^="#"]')
+  if(link&&!e.defaultPrevented&&!e.button&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&openLink(link.getAttribute('href')))e.preventDefault()
 })
 if(!native){
   document.body.classList.add('sectioned')
+  document.querySelector('header').prepend(backButton())
   document.querySelector('header .brand').after(sectionTabs(go))
 }
 let mapsReady=false,mapsStarted=false,wanted
@@ -272,7 +326,7 @@ function startMaps(id){
 }
 // The Mac app loads the regional maps behind the start page, because its toolbar names the region.
 const first=sectionOf(location.hash)||'start'
-go(first,location.hash||links[first]).finally(()=>{
+go(first,location.hash||links[first],()=>{}).finally(()=>{
   document.documentElement.classList.add('ready')
   // The app uncovers the page once the view is drawn, two frames later.
   if(touchApp)requestAnimationFrame(()=>requestAnimationFrame(()=>touchApp.postMessage({ready:'yes'})))
@@ -285,10 +339,12 @@ const {settings}=view
 if(native){
   document.body.classList.add('native')
   window.mapAction=id=>{
+    if(id==='back')return goBack()
     const target={start:'start',historyWorld:'history',forster:'expeditions',waterloo:'battles',researchView:'research',questionsView:'questions',genealogyView:'genealogy',artView:'art'}[id]
     document.querySelector('.scanDialog[open]')?.close()
     const again=target&&target!=='start'&&dialogs[target][0]!=='atlas'&&views().some(v=>v.open&&dialogs[target].includes(v.id))
     const covered=views().some(v=>v.open)
+    if(target||covered)leaving()
     if(!target||again)enter('maps')
     if(!['history','expeditions'].includes(target)||!atlas?.visible)for(const v of views())if(v.open)v.close()
     if(dialog.open)dialog.close()

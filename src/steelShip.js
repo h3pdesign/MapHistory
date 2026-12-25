@@ -3,10 +3,11 @@ import {common,shade,finish} from './seaLight.js'
 import {steel as modern,gunTypes as modernGuns} from './steelClasses.js'
 import {ironclads,ironGuns} from './ironclads.js'
 import {pacific,pacificGuns} from './pacificClasses.js'
+import {atlantic,atlanticGuns} from './atlanticClasses.js'
 import {isPlane,buildPlane,planeLength} from './aircraft.js'
 
 // Steel warships, built from the lists in steelClasses.js. The bow points to +x, starboard is +z, the water lies at y 0.
-const rad=Math.PI/180,steel={...modern,...ironclads,...pacific},gunTypes={...modernGuns,...ironGuns,...pacificGuns}
+const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns}
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 const mix=(a,b,k)=>a+(b-a)*k
 export const isSteel=kind=>kind in steel
@@ -284,7 +285,7 @@ function build(c,detail){
         using({colour:dark},()=>tube(x,z,.5,.5,y,y+1,{n:8}))
       }
       const from=l*.42,gy=y+h*.52,rise=reach*.07
-      for(const s of [[0],[-1,1],[-1,0,1]][barrels-1]){
+      for(const s of [[0],[-1,1],[-1,0,1],[-1.15,-.38,.38,1.15]][barrels-1]){
         const gz=z+s*w*(barrels>2?.29:.2)
         using({colour:big?[.05,.05,.052]:paint.grey},()=>spar([x+from-.6,gy,gz],[x+from+.9,gy+.06,gz],r*1.7,r*1.5))
         spar([x+from,gy,gz],[x+from+reach*.5,gy+rise*.5,gz],r*1.15,r*.9);spar([x+from+reach*.5,gy+rise*.5,gz],[x+from+reach,gy+rise,gz],r*.85,r*.62)
@@ -515,3 +516,5 @@ export function steelPoints(name){
     funnels:c.funnels.map(([f,l,w,h,over=0])=>[X(f),h,Math.max(l,w),side+over]),...c.flight&&{flight:[X(c.flight.from),X(c.flight.to),c.flight.high,c.flight.wide]},
     guns:barrels(heavy.length?heavy:main)}
 }
+/** Length and beam in metres of a class, null for ships of wood. */
+export const steelSize=name=>steel[name]?[steel[name].L,steel[name].B]:null

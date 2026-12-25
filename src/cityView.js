@@ -340,6 +340,8 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
     has:(lon,lat)=>{const {west,south,east,north}=city.ground;return lon>west&&lon<east&&lat>south&&lat<north},
     look:(lon,lat)=>world?.look(lon,lat,650),
     home:()=>world?.home(),zoom:k=>world?.zoom(k),north:()=>world?.north(),
+    // Centre, scale and direction of the map that shows the same.
+    eye:()=>world?.eye(),
     // Turns back to a map seen from above. then() gets its centre, pixels per metre and direction.
     flatten(then){el.classList.add('leaving');world.flatten(then)},
     remove(fade){
@@ -928,9 +930,13 @@ function scene({city,items,buffer,host,names,year,show,from,turned}){
   if(from)look(from.lon,from.lat,away*nearer,-from.turned)
   return {build,look,zoom,redraw,home:()=>look(...start()),
     north(){const away=camera.position.clone().sub(controls.target),flat=Math.hypot(away.x,away.z);fly([controls.target.clone(),controls.target.clone().add(new T.Vector3(0,away.y,flat))])},
+    eye(){
+      const {x,z}=controls.target,away=camera.position.distanceTo(controls.target)/nearer/Math.max(1,Math.min(1.7,1.15/camera.aspect))
+      return {lon:lon0+x/k,lat:lat0-z/METRES,scale:h/reach/away,turned:-heading()*180/Math.PI}
+    },
     flatten(then){
-      const {x,z}=controls.target,away=camera.position.distanceTo(controls.target)/nearer/Math.max(1,Math.min(1.7,1.15/camera.aspect)),a=heading()
-      fly(above(x,z,Math.min(controls.maxDistance,away),a),()=>then({lon:lon0+x/k,lat:lat0-z/METRES,scale:h/reach/away,turned:-a*180/Math.PI}))
+      const {x,z}=controls.target,eye=this.eye()
+      fly(above(x,z,Math.min(controls.maxDistance,h/reach/eye.scale),heading()),()=>then(eye))
     },
     dispose(){
       observer.disconnect();cancelAnimationFrame(pending);cancelAnimationFrame(flight);cancelAnimationFrame(climb);clearTimeout(settle);lost=true

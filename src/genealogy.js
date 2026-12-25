@@ -4,6 +4,7 @@ import {musicButton} from './musicSwitch.js'
 import {areaGroups} from './maps.js'
 import {macApp} from './app.js'
 import {openLink} from './links.js'
+import {goBack,leaving} from './trail.js'
 import {box,couples,familyOf,rulersIn,throneTree,yearOf} from './familyTree.js'
 import './genealogy.css'
 import {fetch} from './files.js'
@@ -164,7 +165,10 @@ export function createGenealogy(leave){
   }
   function show(next,back=false){
     const same=next.mode===state.mode&&next.throne===state.throne&&(next.mode==='throne'||next.person===state.person)&&tree
-    if(!back&&state.throne&&(next.person!==state.person||!same))trail.push(state)
+    if(!back&&state.throne&&(next.person!==state.person||!same)){
+      leaving()
+      trail.push(state)
+    }
     state=next
     const reign=reigns.get(next.person)?.find(r=>r.throne===next.throne)
     if(reign&&(year<reign.from||year>(reign.to??now)))setYear(reign.from)
@@ -175,13 +179,10 @@ export function createGenealogy(leave){
     describe()
     centre(!same)
     // An address that others can open.
-    if(el.open&&!macApp)history.replaceState(null,'',`#genealogy?${state.mode==='throne'?'throne='+state.throne.id+'&':''}person=${state.person}`)
+    if(el.open&&!macApp)history.replaceState(history.state,'',`#genealogy?${state.mode==='throne'?'throne='+state.throne.id+'&':''}person=${state.person}`)
     q('[data-trail]').disabled=!trail.length
   }
-  q('[data-trail]').onclick=()=>{
-    const last=trail.pop()
-    if(last)show(last,true)
-  }
+  q('[data-trail]').onclick=goBack
   q('[data-list]').onclick=()=>el.classList.toggle('listing')
   choice.onchange=()=>{
     const throne=data.thrones.find(({id})=>id===choice.value),[ruler]=rulersIn(throne,year)
@@ -389,6 +390,21 @@ export function createGenealogy(leave){
     list()
   }
   onLanguage(labels)
+  el.place=()=>{
+    if(!state.throne)return
+    const was=state,before=[...trail],then=year,words=search.value,size_=scale,listing=el.classList.contains('listing'),closed=card.hidden
+    return ()=>{
+      search.value=words
+      show(was,true)
+      setYear(then)
+      number.value=year
+      size(size_)
+      trail=before
+      q('[data-trail]').disabled=!trail.length
+      el.classList.toggle('listing',listing)
+      card.hidden=closed
+    }
+  }
   el.start=async link=>{
     const query=new URLSearchParams(link.split('?')[1]),fresh=!data
     if(!el.open)el.showModal()

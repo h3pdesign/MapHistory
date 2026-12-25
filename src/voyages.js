@@ -3,7 +3,8 @@
 // Events of History of the World whose cards offer to play such a campaign, in the region that shows it.
 export const voyages=[
   {file:'ww2',id:'bismarck',area:'2',year:1941,words:/Bismarck\b(?! Sea)|Battle of the Denmark Strait/,label:['Follow the hunt','Die Jagd verfolgen']},
-  {file:'empire',id:'titanic',area:'e',year:1912,words:/Titanic|Carpathia\b/,label:['Follow the voyage','Die Fahrt verfolgen']}
+  {file:'empire',id:'titanic',area:'e',year:1912,words:/Titanic|Carpathia\b/,label:['Follow the voyage','Die Fahrt verfolgen']},
+  {file:'swedishwars',id:'ice1658',area:'ĝ',year:1658,words:/March across the frozen belts|Over the ice of the Great Belt/,label:['Follow the march','Den Zug verfolgen']}
 ]
 export const voyageOf=row=>voyages.find(v=>v.year===row[0]&&v.words.test(row[9]))
 
