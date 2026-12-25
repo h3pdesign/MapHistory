@@ -2848,3 +2848,2393 @@ hedin-1933|1933|1933–1935|land|Sven Hedin · Folke Bergman · David Hummel · 
 103.83 36.06 Lanzhou|1935-01|In winter the road over ice and through gorges is hard for the heavy lorries.|Im Winter ist die Straße über Eis und durch Schluchten für die schweren Lastwagen mühsam.
 106.67 35.54
 108.94 34.26 Xi’an|1935-02-08|The journey on the Silk Road ends after 53 days from Anxi. On 15 April Hedin is back in Sweden.|Nach 53 Tagen ab Anxi endet die Fahrt auf der Seidenstraße. Am 15. April ist Hedin wieder in Schweden.
+
+tudela|1165|c. 1165–1173|land|Benjamin of Tudela|From Navarre to Constantinople and Baghdad|Von Navarra nach Konstantinopel und Bagdad|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/benjamin-tudela
+-1.6 42.06 Tudela||Rabbi Benjamin sets out to visit the Jewish communities of the Mediterranean and the East. The years of the journey are disputed.|Rabbi Benjamin bricht auf, um die jüdischen Gemeinden am Mittelmeer und im Orient zu besuchen. Die Jahre der Reise sind umstritten.
+2.17 41.38 Barcelona||He follows the Ebro to the coast and goes on through southern France.|Er folgt dem Ebro zur Küste und zieht weiter durch Südfrankreich.
+5.37 43.3 Marseille||At the port he boards a ship for Genoa.|Im Hafen besteigt er ein Schiff nach Genua.
+8.93 44.41
+12.48 41.89 Rome~Rom||His notes list the ruins of the city and the scholars of its Jewish community.|Seine Aufzeichnungen nennen die Ruinen der Stadt und die Gelehrten ihrer jüdischen Gemeinde.
+17.95 40.63
+19.92 39.62
+21.1 38.35
+23.32 38.32 Thebes~Theben||He praises the silk weavers and counts about 2,000 Jews in the town.|Er lobt die Seidenweber und zählt etwa 2.000 Juden in der Stadt.
+22.94 40.64
+28.97 41.01 Constantinople~Konstantinopel||Benjamin describes merchants from many countries, the palace and Hagia Sophia.|Benjamin beschreibt Händler aus vielen Ländern, den Palast und die Hagia Sophia.
+28.2 36.4
+33.6 34.9
+35.9 36.1
+35.23 31.78 Jerusalem||The city is under crusader rule. He notes the holy places of three religions.|Die Stadt steht unter der Herrschaft der Kreuzfahrer. Er notiert die heiligen Stätten dreier Religionen.
+36.3 33.51 Damascus~Damaskus||The Great Mosque and the gardens impress him.|Die Große Moschee und die Gärten beeindrucken ihn.
+37.16 36.2
+43.13 36.34
+44.4 33.34 Baghdad~Bagdad||He gives a long account of the caliph and the Jewish academies. Places farther east he knows mostly by hearsay.|Ausführlich berichtet er vom Kalifen und den jüdischen Akademien. Orte weiter östlich kennt er wohl nur vom Hörensagen.
+
+odoric|1318|c. 1318–1330|sea|Odoric of Pordenone · James of Ireland|A Franciscan friar in India and China|Ein Franziskaner in Indien und China|https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/odoric-pordenone-bl
+12.34 45.43 Venice~Venedig||Odoric leaves for the missions in the East. Sources disagree on the year.|Odorich bricht zu den Missionen im Osten auf. Über das Jahr sind sich die Quellen uneinig.
+16 42.5
+22.5 36.2
+26 39.7
+28.95 41
+39.73 41.01 Trebizond~Trapezunt||From the Black Sea he travels overland to Persia.|Vom Schwarzen Meer zieht er über Land nach Persien.
+46.29 38.08 Tabriz~Täbris||The friar praises the trade of the city.|Der Mönch rühmt den Handel der Stadt.
+48.8 36.43 Soltaniyeh~Soltanije|1322|From the Ilkhan’s capital he starts for China. The Irish friar James goes with him.|Von der Hauptstadt der Ilchane bricht er nach China auf. Der irische Mönch Jakob begleitet ihn.
+52.5 29.6
+56.28 27.18
+56.46 27.06 Hormuz~Hormus||At the hot port he boards a ship held together by cords, without iron.|In der heißen Hafenstadt besteigt er ein Schiff, das ohne Eisen nur mit Stricken gebunden ist.
+72.9 19 Thane||Near today’s Mumbai he collects the bones of four murdered friars and carries them on.|Nahe dem heutigen Mumbai birgt er die Gebeine von vier getöteten Mönchen und nimmt sie mit.
+76.2 9.6
+80.35 13.05 Mylapore||He sees the church at the grave attributed to the apostle Thomas.|Er sieht die Kirche an dem Grab, das dem Apostel Thomas zugeschrieben wird.
+95 6.3
+104.6 1.2
+110.4 -6.8 Java||Odoric describes the palace of the king and the spices of the island.|Odorich beschreibt den Königspalast und die Gewürze der Insel.
+109.5 11
+118.7 24.75 Quanzhou|1324|He hands the relics to the Franciscans, who have two houses in the port.|Er übergibt die Reliquien den Franziskanern, die in der Hafenstadt zwei Häuser haben.
+120.16 30.25 Hangzhou||He calls it the greatest city in the world.|Er nennt sie die größte Stadt der Welt.
+119.4 32.4
+116.4 39.92 Khanbaliq~Khanbalik||He stays for about three years in the capital of the Mongol emperor, today’s Beijing.|Etwa drei Jahre bleibt er in der Hauptstadt des Mongolenkaisers, dem heutigen Peking.
+108.9 34.3
+95 38
+66.9 36.8
+46.29 38.08
+39.73 41.01
+28.95 41
+26 39.7
+22.5 36.2
+16 42.5
+12.34 45.43
+11.88 45.41 Padua|1330|Back home he dictates his report. The way through Central Asia is only roughly known.|Wieder zu Hause diktiert er seinen Bericht. Der Rückweg durch Zentralasien ist nur grob bekannt.
+
+schiltberger|1394|1394–1427|land|Johannes Schiltberger|A Bavarian squire in Ottoman and Timurid captivity|Ein bayerischer Knappe als Gefangener der Osmanen und Timuriden|https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/johann-schiltberger
+11.58 48.14 Bavaria~Bayern|1394|At about 14 Schiltberger leaves home as the squire of a knight. The point stands for the region.|Mit etwa 14 Jahren verlässt Schiltberger als Knappe eines Ritters die Heimat. Der Punkt steht für die Gegend.
+19.05 47.5
+24.89 43.7 Nicopolis~Nikopolis|1396|The crusaders lose the battle against Sultan Bayezid. His youth saves the prisoner from execution.|Die Kreuzfahrer verlieren die Schlacht gegen Sultan Bayezid. Seine Jugend rettet den Gefangenen vor der Hinrichtung.
+29.06 40.19 Bursa||He serves the sultan as a runner and later as a horseman.|Er dient dem Sultan als Läufer und später als Reiter.
+32.86 39.93 Ankara|1402|Timur defeats the sultan. Schiltberger passes to a new master.|Timur besiegt den Sultan. Schiltberger bekommt einen neuen Herrn.
+44.5 39.2
+66.97 39.65 Samarkand||He is taken into the realm of Timur, whose death he reports. His exact ways in these years are unknown.|Er kommt in das Reich Timurs, von dessen Tod er berichtet. Seine genauen Wege in diesen Jahren sind unbekannt.
+62.2 34.35 Herat||He serves Timur’s son Shah Rukh and then other princes.|Er dient Timurs Sohn Schah Ruch und danach weiteren Fürsten.
+46.29 38.08
+48.3 42.06
+60 55
+47.5 46.9 Golden Horde~Goldene Horde||With a Tatar prince he crosses the steppe and sees Siberia. His book holds the first use of that name in German.|Mit einem tatarischen Prinzen zieht er durch die Steppe und sieht Sibirien. Sein Buch nennt den Namen erstmals auf Deutsch.
+41.65 41.65 Batumi|1427|Near the Black Sea coast he escapes with other Christians and finds a ship.|Nahe der Schwarzmeerküste entkommt er mit anderen Christen und findet ein Schiff.
+28.97 41.01 Constantinople~Konstantinopel|1427|The emperor shelters the fugitives before they travel up the Danube.|Der Kaiser nimmt die Flüchtlinge auf, bevor sie die Donau hinauf heimreisen.
+29.7 45.2
+24 49.84
+11.75 48.4 Freising|1427|After more than 30 years he is back in Bavaria and writes his travel book.|Nach mehr als 30 Jahren ist er zurück in Bayern und schreibt sein Reisebuch.
+
+clavijo|1403|1403–1406|land|Ruy González de Clavijo · Alfonso Páez|Castile’s embassy to Timur in Samarkand|Kastiliens Gesandtschaft zu Timur in Samarkand|https://www.iranicaonline.org/articles/clavijo-ruy-gonzlez-de-d/
+-6.23 36.6 Cádiz|1403-05-22|King Henry III of Castile sends the embassy from the port of Santa María near Cádiz.|König Heinrich III. von Kastilien entsendet die Gesandtschaft vom Hafen Santa María bei Cádiz.
+-5.6 35.95
+8.5 41.35
+15.6 38.2
+28.23 36.45 Rhodes~Rhodos|1403-08|The envoys ask the Knights of Saint John for news of Timur.|Die Gesandten fragen die Johanniter nach Neuigkeiten von Timur.
+25.9 39.9
+28.97 41.01 Constantinople~Konstantinopel|1403-10-24|Storms in the Black Sea force them to spend the winter in the city.|Stürme auf dem Schwarzen Meer zwingen sie, den Winter in der Stadt zu bleiben.
+39.73 41.01 Trebizond~Trapezunt|1404-04-11|From here the embassy rides overland.|Von hier an reitet die Gesandtschaft über Land.
+41.27 39.9
+46.29 38.08 Tabriz~Täbris|1404-06|Relays of Timur’s post horses speed the journey.|Timurs Postpferde beschleunigen die Reise.
+51.4 35.6
+58.8 36.21 Nishapur~Nischapur|1404-07|The envoy Gómez de Salazar dies in the great heat.|Der Gesandte Gómez de Salazar stirbt in der großen Hitze.
+66.9 36.76
+67.28 37.25
+66.83 39.05 Kesh~Kesch|1404-08|Clavijo describes Timur’s unfinished palace in the town, today’s Shahrisabz.|Clavijo beschreibt Timurs unvollendeten Palast in der Stadt, dem heutigen Schahrisabz.
+66.97 39.65 Samarkand|1404-09-08|Timur receives the envoys in a garden and gives feasts for weeks. In November they must leave without an answer.|Timur empfängt die Gesandten in einem Garten und lädt wochenlang zu Festen. Im November müssen sie ohne Antwort abreisen.
+64.42 39.77
+46.29 38.08
+39.73 41.01
+28.97 41.01
+25.9 39.9
+23 36
+15.6 38.2
+8.93 44.41 Genoa~Genua|1406-01|The way home leads through Constantinople and Genoa.|Der Heimweg führt über Konstantinopel und Genua.
+3.5 41.5
+-5.6 35.95
+-6.23 36.6
+-3.36 40.48 Alcalá de Henares|1406-03-24|The king receives the report of his envoy.|Der König empfängt den Bericht seines Gesandten.
+
+conti|1414|1414–1439|sea|Niccolò de’ Conti|A Venetian merchant between Damascus and Java|Ein venezianischer Kaufmann zwischen Damaskus und Java|https://www.treccani.it/enciclopedia/niccolo-de-conti_(Dizionario-Biografico)/
+36.3 33.51 Damascus~Damaskus|1414|The merchant from Chioggia learns Arabic and joins a caravan.|Der Kaufmann aus Chioggia lernt Arabisch und schließt sich einer Karawane an.
+44.4 33.34 Baghdad~Bagdad||He goes down the Tigris to Basra and the sea.|Er fährt den Tigris hinab nach Basra und zum Meer.
+47.8 30.5
+48.6 29.9
+56.46 27.06
+72.55 22.2 Cambay||After a month at sea he reaches the great port of Gujarat.|Nach einem Monat auf See erreicht er die große Hafenstadt in Gujarat.
+74.2 14.3
+76.46 15.33 Vijayanagara||Conti describes the size of the city and the festivals of its king.|Conti beschreibt die Größe der Stadt und die Feste ihres Königs.
+80.2 13.1
+80.6 13
+95.3 5.7 Sumatra||He stays for a year on the island. The port was probably on the north coast.|Ein Jahr bleibt er auf der Insel. Der Hafen lag vermutlich an der Nordküste.
+98.4 12.3 Tenasserim||A storm drives the ship to the coast of Burma.|Ein Sturm treibt das Schiff an die Küste Birmas.
+91 21.6
+88.4 24.2
+93.6 20.6
+95.97 21.86 Ava||For a month he travels up the Irrawaddy to the royal city.|Einen Monat lang fährt er den Irrawaddy hinauf zur Königsstadt.
+96.7 16.9
+97.2 16.4
+104.6 1.2
+110.4 -6.8 Java||He spends nine months on Java and Borneo with his wife and children.|Neun Monate verbringt er mit Frau und Kindern auf Java und Borneo.
+104.6 1.2
+95 6.3
+76.24 9.97
+53.8 12.7 Socotra~Sokotra||The way home leads along Arabia and into the Red Sea.|Der Heimweg führt an Arabien entlang ins Rote Meer.
+45 12.7
+39.1 21.5
+33.6 28.2
+31.25 30.05 Cairo~Kairo|1437|Conti had to become a Muslim to protect his family. His wife and two children die of the plague.|Conti musste Muslim werden, um seine Familie zu schützen. Seine Frau und zwei Kinder sterben an der Pest.
+31.2 31.6
+23 35.5
+18.5 40.2
+12.34 45.3
+11.26 43.77 Florence~Florenz|1439|The pope pardons his change of faith. His secretary Poggio Bracciolini writes down the story.|Der Papst vergibt ihm den Glaubenswechsel. Der päpstliche Sekretär Poggio Bracciolini schreibt die Geschichte auf.
+
+varthema|1502|1502–1508|sea|Ludovico de Varthema|To Mecca in disguise and on to the Spice Islands|Verkleidet nach Mekka und weiter zu den Gewürzinseln|https://www.treccani.it/enciclopedia/ludovico-de-varthema_(Dizionario-Biografico)/
+12.34 45.43 Venice~Venedig||The traveller from Bologna sails to Egypt. The year is uncertain.|Der Reisende aus Bologna segelt nach Ägypten. Das Jahr ist unsicher.
+18.5 40
+29.88 31.2 Alexandria||He visits Cairo and Beirut and goes on to Damascus.|Er besucht Kairo und Beirut und zieht weiter nach Damaskus.
+35.5 33.9
+36.3 33.51 Damascus~Damaskus|1503-04-08|Under the name Yunus he joins the Mamluk guards of the pilgrim caravan.|Unter dem Namen Yunus schließt er sich den Mamluken an, die die Pilgerkarawane bewachen.
+39.61 24.47 Medina|1503-05|He sees the grave of the Prophet and corrects the European legend of a floating coffin.|Er sieht das Grab des Propheten und berichtigt die europäische Legende vom schwebenden Sarg.
+39.83 21.42 Mecca~Mekka|1503-05|His account of the pilgrimage is the first by a European in print.|Sein Bericht über die Pilgerfahrt ist der erste gedruckte eines Europäers.
+39.17 21.49
+43.3 12.55
+45.03 12.78 Aden||The ruler has him jailed as a Christian spy.|Der Herrscher lässt ihn als christlichen Spion einsperren.
+44.2 15.35
+45.03 12.78
+56.46 27.06
+52.53 29.6 Shiraz~Schiras||A Persian merchant takes him along as his companion.|Ein persischer Kaufmann nimmt ihn als Gefährten mit.
+56.28 27.18
+72.55 22.2
+75.77 11.25 Calicut~Kalikut|1505|He describes the trade, customs and king of the port.|Er beschreibt Handel, Sitten und König der Hafenstadt.
+76.9 7.6
+80.4 5.6
+82.3 7.5
+80.35 13.05
+95.5 16.3
+96.48 17.34 Pegu||The ruler buys corals from the two merchants.|Der Herrscher kauft den beiden Händlern Korallen ab.
+96.3 16.3
+102.24 2.18 Malacca~Malakka||Varthema calls it the busiest port in the world.|Varthema nennt sie den meistbesuchten Hafen der Welt.
+110 -5.5
+127.38 0.79 Moluccas~Molukken||He claims to have seen the islands of cloves and nutmeg. Many scholars doubt that he went east of Malacca.|Er will die Inseln der Nelken und Muskatnüsse gesehen haben. Viele Forscher bezweifeln, dass er weiter als Malakka kam.
+110 -5.5
+102.24 2.18
+95 6.3
+76 9.5
+75.37 11.85 Cannanore|1505-12|He flees to the Portuguese fleet and fights on its side.|Er flieht zur portugiesischen Flotte und kämpft auf ihrer Seite.
+76.24 9.97 Cochin|1507-12-06|A Portuguese ship takes him home around Africa.|Ein portugiesisches Schiff nimmt ihn um Afrika herum mit nach Hause.
+55 -5
+40.75 -15.03
+34 -30
+18 -35.3
+-5 -12
+-26 20
+-28 38
+-9.15 38.7 Lisbon~Lissabon|1508-07|His travel book of 1510 is translated all over Europe.|Sein Reisebuch von 1510 wird in ganz Europa übersetzt.
+
+staden|1549|1549–1555|sea|Hans Staden|A Hessian gunner among the Tupinambá|Ein hessischer Büchsenschütze bei den Tupinambá|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/staden-hans-1525-1579
+-5.99 37.39 Seville~Sevilla|1549|On his second journey to Brazil Staden sails with a Spanish fleet for the Río de la Plata.|Auf seiner zweiten Brasilienreise fährt Staden mit einer spanischen Flotte zum Río de la Plata.
+-6.4 36.75
+-16.3 28
+-24 14
+-30 -8
+-42 -26
+-48.4 -27.6 Santa Catarina|1549-11|The ships reach the coast separately. Two are lost and the men live here for two years.|Die Schiffe erreichen die Küste getrennt. Zwei gehen verloren, und die Männer leben hier zwei Jahre.
+-46.8 -24.35
+-46.39 -23.97 São Vicente|1553|After another shipwreck he becomes a gunner in the Portuguese fort of Bertioga nearby.|Nach einem weiteren Schiffbruch wird er Büchsenschütze in der nahen portugiesischen Festung Bertioga.
+-45.2 -23.95
+-44.9 -23.42 Ubatuba|1554|The Tupinambá capture him as a friend of their enemies. He expects to be killed and eaten, but lives with them for nine months.|Die Tupinambá nehmen ihn als Freund ihrer Feinde gefangen. Er rechnet damit, getötet und gegessen zu werden, lebt aber neun Monate bei ihnen.
+-43.17 -22.91 Guanabara Bay~Guanabara-Bucht|1554-10|French traders buy him free. The place is approximate.|Französische Händler kaufen ihn frei. Der Ort ist ungefähr.
+-30 -8
+-26 20
+-24 40
+-7 49.3
+-1.62 49.65
+0.1 49.5
+0.23 49.42 Honfleur|1555-02-20|He lands in Normandy and goes home by way of London and Antwerp. His illustrated book appears in 1557.|Er landet in der Normandie und reist über London und Antwerpen heim. Sein bebildertes Buch erscheint 1557.
+
+aguirre|1560|1560–1561|river|Pedro de Ursúa · Lope de Aguirre · Inés de Atienza|Mutiny on the Amazon|Meuterei auf dem Amazonas|https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/aguirre-lope-de-1518-1561
+-76.65 -6.45 Huallaga River~Río Huallaga|1560-09-26|Ursúa leaves with about 300 Spaniards and many more Indigenous people to look for El Dorado. The place is approximate.|Ursúa bricht mit etwa 300 Spaniern und weit mehr Indigenen auf, um El Dorado zu suchen. Der Ort ist ungefähr.
+-75.6 -5
+-73.2 -3.6
+-69.95 -4.2
+-66.5 -3.2 Upper Amazon~Oberer Amazonas|1561-01-01|Mutineers murder Ursúa. Inés de Atienza, his companion, is killed later. The place is uncertain.|Meuterer ermorden Ursúa. Seine Gefährtin Inés de Atienza wird später getötet. Der Ort ist unsicher.
+-64.7 -3.4 Machiparo||The men break with the king of Spain. In May Aguirre has their chosen prince killed too and takes command. The place is uncertain.|Die Männer sagen sich vom König von Spanien los. Im Mai lässt Aguirre auch ihren gewählten Fürsten töten und übernimmt das Kommando. Der Ort ist unsicher.
+-60 -3.1
+-55 -2.3
+-51.5 -0.8
+-50 0.5 Mouth of the Amazon~Amazonasmündung|1561-07|Two ships built on the river reach the sea. It is debated whether they came out here or by the Orinoco.|Zwei auf dem Fluss gebaute Schiffe erreichen das Meer. Umstritten ist, ob sie hier oder über den Orinoco hinauskamen.
+-52 5.5
+-60.3 9.8
+-63.85 11 Margarita|1561-07-21|Aguirre seizes the island and rules it by terror for weeks.|Aguirre besetzt die Insel und herrscht dort wochenlang mit Terror.
+-68 10.7
+-68.01 10.48 Borburata|1561-09|He declares war on Philip II and marches inland with his men, the Marañones.|Er erklärt Philipp II. den Krieg und zieht mit seinen Leuten, den Marañones, ins Landesinnere.
+-68 10.18
+-69.32 10.07 Barquisimeto|1561-10-27|His men desert him. Aguirre kills his daughter Elvira before he is shot.|Seine Leute laufen über. Aguirre tötet seine Tochter Elvira, bevor er erschossen wird.
+
+jenkinson|1558|1558–1559|river|Anthony Jenkinson · Richard and Robert Johnson|An English merchant at Bukhara|Ein englischer Kaufmann in Buchara|https://depts.washington.edu/silkroad/texts/jenkinson/bukhara.html
+37.62 55.75 Moscow~Moskau|1558-04-23|With letters from Ivan IV the agent of the Muscovy Company travels down the rivers towards the Caspian Sea.|Mit Briefen Iwans IV. fährt der Vertreter der Moskauer Kompanie die Flüsse hinab zum Kaspischen Meer.
+38.77 55.1
+44 56.33 Nizhny Novgorod~Nischni Nowgorod|1558-05-11|He waits for a Russian governor whose fleet goes to Astrakhan.|Er wartet auf einen russischen Statthalter, dessen Flotte nach Astrachan fährt.
+49.1 55.8
+48.4 52
+44.6 48.7
+48.03 46.35 Astrakhan~Astrachan|1558-07-14|The town suffers from famine and plague.|In der Stadt herrschen Hunger und Pest.
+49 45.5
+51.5 46.2
+51 44.8 Mangyshlak~Mangyschlak|1558-09|Jenkinson flies an English flag on the Caspian Sea. On land he hires camels for a caravan of 1,000 animals.|Auf dem Kaspischen Meer zeigt Jenkinson die englische Flagge. An Land mietet er Kamele für eine Karawane von 1.000 Tieren.
+55 42.7
+59.15 42.33 Urgench~Urgentsch|1558-10-16|Wars between the princes have ruined the trade of the town.|Kriege zwischen den Fürsten haben den Handel der Stadt zerstört.
+61 41.5
+64.42 39.77 Bukhara~Buchara|1558-12-23|He stays until March. The road to China is closed by war, so he turns back.|Er bleibt bis März. Der Weg nach China ist durch Krieg versperrt, deshalb kehrt er um.
+59.15 42.33
+55 42.7
+51 44.8
+51.5 46.2
+49 45.5
+48.03 46.35
+44.6 48.7
+48.4 52
+49.1 55.8
+44 56.33
+38.77 55.1
+37.62 55.75 Moscow~Moskau|1559-09-02|He brings envoys and 25 freed Russian slaves with him. His map of the region is printed in 1562.|Er bringt Gesandte und 25 befreite russische Sklaven mit. Seine Karte der Region erscheint 1562.
+
+rauwolf|1573|1573–1576|land|Leonhard Rauwolf|An Augsburg doctor looks for the plants of the Orient|Ein Augsburger Arzt sucht die Pflanzen des Orients|https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/rauwolf-leonhard
+10.9 48.37 Augsburg|1573-05-18|The town doctor wants to see the medicinal plants that ancient authors describe.|Der Stadtarzt will die Heilpflanzen sehen, die antike Autoren beschreiben.
+9.19 45.46
+5.37 43.3 Marseille||A ship of the trading house Manlich takes him to Syria.|Ein Schiff des Handelshauses Manlich bringt ihn nach Syrien.
+11 37.5
+23 35.5
+35.82 34.45 Tripoli~Tripolis|1573-09-30|After 29 days at sea he lands in today’s Lebanon and starts to collect plants.|Nach 29 Tagen auf See landet er im heutigen Libanon und beginnt, Pflanzen zu sammeln.
+37.16 36.2 Aleppo|1573-11|Rauwolf writes the first European report on how coffee is made and drunk.|Rauwolf schreibt den ersten europäischen Bericht über die Zubereitung und das Trinken von Kaffee.
+37.98 37.03 Birecik|1574-08|He boards a flat boat for the long way down the Euphrates.|Er besteigt ein flaches Boot für die lange Fahrt den Euphrat hinab.
+40.15 35.34
+43.78 33.35
+44.4 33.34 Baghdad~Bagdad|1574-10|He plans to go on to India, but his trading house has gone bankrupt.|Er will weiter nach Indien, doch sein Handelshaus ist bankrott.
+43.13 36.34 Mosul~Mossul||The way back leads through northern Mesopotamia.|Der Rückweg führt durch das nördliche Mesopotamien.
+38.8 37.16
+37.16 36.2
+35.82 34.45
+34.7 32.05
+35.23 31.78 Jerusalem|1575-09|The Protestant visits the holy places and describes them soberly.|Der Protestant besucht die heiligen Stätten und beschreibt sie nüchtern.
+34.75 32.05
+35.82 34.45
+23 35.5
+18.5 40
+12.34 45.43 Venice~Venedig||He brings hundreds of dried plants. They are kept in Leiden today.|Er bringt Hunderte getrockneter Pflanzen mit. Sie liegen heute in Leiden.
+10.9 48.37 Augsburg|1576-02-12|After 33 months he is home again.|Nach 33 Monaten ist er wieder zu Hause.
+
+fitch|1583|1583–1591|sea|Ralph Fitch · John Newbery · William Leeds · James Story|A London merchant in Mughal India and Burma|Ein Londoner Kaufmann im Indien der Moguln und in Birma|https://whowaswho-indology.info/1985/fitch-ralph/
+0.1 51.48 London|1583-02|The merchants sail on the Tiger with a letter from Queen Elizabeth to Emperor Akbar.|Die Kaufleute fahren auf der Tiger, mit einem Brief von Königin Elisabeth an Kaiser Akbar.
+1.3 51.2
+-6 49
+-10 40
+-5.6 35.95
+11 37.5
+23 35.5
+35.82 34.45
+37.16 36.2 Aleppo|1583-05|They join the caravans to the Euphrates.|Sie schließen sich den Karawanen zum Euphrat an.
+44.4 33.34
+47.8 30.5
+48.6 29.9
+56.46 27.06 Hormuz~Hormus|1583-09|The Portuguese arrest the Englishmen as spies and ship them to India.|Die Portugiesen verhaften die Engländer als Spione und bringen sie nach Indien.
+73.9 15.45
+73.83 15.5 Goa|1584-04|Released on bail, Fitch, Newbery and Leeds escape inland.|Auf Kaution freigelassen, fliehen Fitch, Newbery und Leeds ins Landesinnere.
+75.7 16.83
+78.4 17.38
+77.67 27.09 Fatehpur Sikri|1584-09|They see Akbar’s court. Newbery leaves by land and is never heard of again.|Sie sehen Akbars Hof. Newbery reist über Land ab und bleibt verschollen.
+83.01 25.31 Benares|1585|Fitch sails down the Jumna and Ganges with 180 boats of salt, opium and carpets.|Mit 180 Booten voller Salz, Opium und Teppiche fährt Fitch Yamuna und Ganges hinab.
+88.4 24.2
+91.8 22.3
+91.5 21.8
+95.5 16.3
+96.48 17.34 Pegu|1586-11|He describes the golden pagodas and the elephants of the king.|Er beschreibt die goldenen Pagoden und die Elefanten des Königs.
+96.3 16.3
+102.24 2.18 Malacca~Malakka|1588|At the Portuguese port he hears about the trade with China and Japan.|Im portugiesischen Hafen erfährt er vom Handel mit China und Japan.
+95.5 16.3
+91.5 21.8
+82 6
+76.24 9.97 Cochin|1589-02|He waits eight months for a ship.|Acht Monate wartet er auf ein Schiff.
+56.46 27.06
+48.6 29.9
+47.8 30.5
+44.4 33.34
+43.13 36.34
+37.16 36.2
+35.82 34.45
+23 35.5
+11 37.5
+-5.6 35.95
+-10 40
+-6 49
+1.3 51.2
+0.1 51.48 London|1591-04-29|His family had given him up for dead. His knowledge helps the founders of the East India Company.|Seine Familie hatte ihn für tot gehalten. Sein Wissen hilft den Gründern der Ostindien-Kompanie.
+
+gois|1602|1602–1607|land|Bento de Góis · Isaac the Armenian|By caravan from India to find Cathay|Mit der Karawane von Indien auf der Suche nach Cathay|https://czasopisma.ignatianum.edu.pl/rfi/article/download/2026.3201.8/3369
+78.02 27.18 Agra|1602-10-29|The lay brother from the Azores is to find out whether Cathay and China are the same country. He travels as an Armenian merchant.|Der Laienbruder von den Azoren soll klären, ob Cathay und China dasselbe Land sind. Er reist als armenischer Kaufmann.
+74.34 31.55 Lahore|1602-12-08|In spring he leaves with a large caravan.|Im Frühjahr bricht er mit einer großen Karawane auf.
+71.58 34.01
+69.18 34.53 Kabul|1603|Two companions give up. The Armenian Isaac stays with him to the end.|Zwei Begleiter geben auf. Der Armenier Isaak bleibt bis zum Ende bei ihm.
+69 36
+73.5 37.2
+75.23 37.77
+77.24 38.42 Yarkand~Jarkand|1603-11|He crosses the Pamirs in snow and waits a year for the next caravan.|Er überquert den Pamir im Schnee und wartet ein Jahr auf die nächste Karawane.
+80.26 41.17
+86.57 42.06 Karashahr~Karaschahr|1605|Merchants back from Beijing tell him of the Jesuits there. Cathay is China.|Händler, die aus Peking kommen, erzählen ihm von den Jesuiten dort. Cathay ist China.
+93.51 42.83 Hami|1605-10-17|The caravan crosses the desert to the Great Wall.|Die Karawane zieht durch die Wüste zur Großen Mauer.
+98.29 39.8
+98.51 39.74 Suzhou|1607-04-11|He is held here, today’s Jiuquan, for more than a year. Góis dies days after a messenger from Matteo Ricci finds him.|Mehr als ein Jahr sitzt er hier im heutigen Jiuquan fest. Góis stirbt wenige Tage, nachdem ein Bote Matteo Riccis ihn gefunden hat.
+
+erauso|1603|c. 1603–1624|land|Catalina de Erauso (Antonio de Erauso)|From a Basque convent to the wars of Chile|Aus einem baskischen Kloster in die Kriege Chiles|https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/erauso-catalina-de-1592-1635
+-1.98 43.32 San Sebastián||Erauso flees the convent, cuts off the long hair and from then on lives as a man. The dates in the memoir contradict other records.|Erauso flieht aus dem Kloster, schneidet sich die Haare und lebt von da an als Mann. Die Daten der Memoiren widersprechen anderen Quellen.
+-2.67 42.85
+-4.72 41.65 Valladolid||As a page at the king’s court Erauso meets the father, who does not recognise his own child.|Als Page am Königshof begegnet Erauso dem Vater, der das eigene Kind nicht erkennt.
+-6.35 36.78 Sanlúcar||Hired as a cabin boy, Erauso sails to America.|Als Schiffsjunge angeheuert, fährt Erauso nach Amerika.
+-16.3 28
+-60.5 14.7
+-75.6 10.4
+-79.6 9.6
+-79.53 8.95
+-79.5 7
+-81.2 -4
+-79.1 -8.2
+-79.03 -8.11 Trujillo||A sword fight ends the job as a merchant’s clerk.|Ein Degenkampf beendet die Arbeit als Kaufmannsgehilfe.
+-77.03 -12.05 Lima||Erauso enlists for the war in Chile.|Erauso meldet sich für den Krieg in Chile.
+-77.3 -12.1
+-74 -30
+-73.1 -36.7
+-73.05 -36.83 Concepción||For bravery against the Mapuche the soldier is made an ensign.|Für Tapferkeit gegen die Mapuche wird der Soldat zum Fähnrich ernannt.
+-70.6 -33.4
+-65.2 -26.8 Tucumán||The crossing of the Andes costs two companions their lives.|Die Überquerung der Anden kostet zwei Begleiter das Leben.
+-65.75 -19.58 Potosí||Fights, gambling and arrests follow in the mining towns.|In den Bergbaustädten folgen Kämpfe, Glücksspiel und Verhaftungen.
+-71.97 -13.52
+-74.22 -13.16 Huamanga|1623|Threatened with arrest, Erauso confesses her story to the bishop, in today’s Ayacucho.|Von Verhaftung bedroht, gesteht Erauso dem Bischof im heutigen Ayacucho die eigene Geschichte.
+-77.03 -12.05
+-77.3 -12.1
+-81.2 -4
+-79.5 7
+-79.53 8.95
+-79.6 9.5
+-75.6 10.5
+-74.5 20
+-60 32
+-28 38
+-6.32 36.5 Cádiz|1624-11|Back in Spain the ensign becomes famous. The king grants a pension, the pope permits men’s clothing.|Zurück in Spanien wird der Fähnrich berühmt. Der König gewährt eine Pension, der Papst erlaubt Männerkleidung.
+
+coryat|1612|1612–1617|land|Thomas Coryat|An English wit walks to India|Ein englischer Spaßmacher geht zu Fuß nach Indien|https://whowaswho-indology.info/1365/coryat-thomas-coriate-tom/
+0.1 51.48 London|1612|Coryat is known for his walk to Venice in 1608. Now he sails to the Levant.|Coryat ist durch seine Fußreise nach Venedig von 1608 bekannt. Nun segelt er in die Levante.
+1.3 51.2
+-6 49
+-10 40
+-5.6 35.95
+11 37.5
+22.5 36.2
+25.9 39.9
+28.97 41.01 Constantinople~Konstantinopel|1613|He sees the ruins that were then taken for Troy and stays for months in the capital.|Er sieht die Ruinen, die man damals für Troja hielt, und bleibt monatelang in der Hauptstadt.
+25.9 39.9
+28.2 36.2
+36.1 36.5
+37.16 36.2 Aleppo|1614|After a visit to Jerusalem he joins a great caravan to the east.|Nach einem Besuch in Jerusalem schließt er sich einer großen Karawane nach Osten an.
+38.8 37.16
+46.29 38.08
+51.67 32.65 Isfahan|1614|He spends two pence a day on food.|Für sein Essen gibt er zwei Pence am Tag aus.
+65.7 31.61 Kandahar||Another caravan takes four months to Lahore.|Eine weitere Karawane braucht vier Monate bis Lahore.
+74.34 31.55 Lahore|1615|He praises the shady road to Agra.|Er lobt die schattige Straße nach Agra.
+78.02 27.18
+74.64 26.45 Ajmer~Adschmer|1615-07|Coryat gives a speech in Persian to Emperor Jahangir, who throws him 100 rupees.|Coryat hält eine Rede auf Persisch vor Kaiser Dschahangir, der ihm 100 Rupien zuwirft.
+78.02 27.18
+78.16 29.95 Haridwar||He watches the pilgrims bathe in the Ganges.|Er beobachtet das Bad der Pilger im Ganges.
+78.02 27.18
+72.83 21.17 Surat|1617-12|He dies of dysentery. His notes from Persia and India are mostly lost.|Er stirbt an der Ruhr. Seine Aufzeichnungen aus Persien und Indien sind größtenteils verloren.
+
+dellavalle|1614|1614–1626|land|Pietro Della Valle · Sitti Maani|A Roman pilgrim in Persia and India|Ein römischer Pilger in Persien und Indien|https://www.treccani.it/enciclopedia/pietro-della-valle_%28Dizionario-Biografico%29/
+12.34 45.43 Venice~Venedig|1614-06-08|The Roman nobleman sails in the dress of a pilgrim.|Der römische Adlige reist im Pilgergewand ab.
+18.5 40
+22.5 36.2
+25.9 39.9
+28.97 41.01 Constantinople~Konstantinopel|1614-08-15|He stays for a year and learns Turkish.|Ein Jahr bleibt er und lernt Türkisch.
+25.9 39.9
+28.2 36.2
+29.88 31.25
+31.25 30.05 Cairo~Kairo|1615|Della Valle buys two mummies with painted portraits. They are in Dresden today.|Della Valle kauft zwei Mumien mit gemalten Bildnissen. Sie sind heute in Dresden.
+34.4 31.5
+35.23 31.78
+36.3 33.51
+37.16 36.2
+44.4 33.34 Baghdad~Bagdad|1616|He marries the Syrian Christian Maani Gioerida and visits the ruins of Babylon.|Er heiratet die syrische Christin Maani Gioerida und besucht die Ruinen von Babylon.
+51.67 32.65 Isfahan|1617-02|The couple settle in the Persian capital.|Das Paar lässt sich in der persischen Hauptstadt nieder.
+52.95 36.8 Farahabad|1618|On the Caspian coast Shah Abbas receives him.|An der Küste des Kaspischen Meeres empfängt ihn Schah Abbas.
+51.67 32.65
+52.89 29.94 Persepolis|1621-10|He copies signs of the cuneiform script and is among the first to see that it is writing.|Er zeichnet Keilschriftzeichen ab und erkennt als einer der Ersten, dass es Schrift ist.
+57 27.1 Minab|1621-12-30|Maani dies of fever. He carries her coffin with him for more than four years.|Maani stirbt am Fieber. Mehr als vier Jahre führt er ihren Sarg mit sich.
+56.46 26.5
+72.6 21.1
+73.8 15.5 Goa|1623|On the coast of India he describes temples, religions and customs.|An der Küste Indiens beschreibt er Tempel, Religionen und Sitten.
+75.77 11.25
+73.6 15.5
+58.6 23.65 Muscat~Maskat|1624|In November 1624 he starts for home.|Im November 1624 beginnt die Heimreise.
+56.6 26.6
+48.6 29.9
+47.8 30.5
+37.16 36.2
+36.17 36.6
+28.2 36.2
+16 36.5
+14.25 40.83 Naples~Neapel|1626-02-06|With him come Persian cats and hundreds of manuscripts.|Mit ihm kommen Perserkatzen und Hunderte Handschriften.
+12.48 41.89 Rome~Rom|1626-03-28|Maani is buried in the family chapel in Santa Maria in Aracoeli.|Maani wird in der Familienkapelle in Santa Maria in Aracoeli beigesetzt.
+
+champlain|1615|1615–1616|river|Samuel de Champlain · Étienne Brûlé · Wendat allies|To Lake Huron and a winter with the Wendat|Zum Huronsee und ein Winter bei den Wendat|https://www.encyclopedia.com/people/history/canadian-history-biographies/samuel-de-champlain
+-73.55 45.5 Montréal|1615-07-09|Champlain promises the Wendat help against the Haudenosaunee and leaves with ten Indigenous paddlers.|Champlain verspricht den Wendat Hilfe gegen die Haudenosaunee und bricht mit zehn indigenen Paddlern auf.
+-75.7 45.43
+-77.1 45.9
+-78.7 46.31
+-79.8 46.25 Lake Nipissing~Nipissingsee|1615-07-26|The Nipissing host the party for two days.|Die Nipissing nehmen die Gruppe zwei Tage lang auf.
+-80.9 45.95 Lake Huron~Huronsee|1615-07-31|He calls it the freshwater sea. Brûlé had been there before him.|Er nennt ihn das Süßwassermeer. Brûlé war schon vor ihm dort.
+-80.1 44.85
+-79.75 44.68 Huronia~Huronien|1615-08|The villages of the Wendat hold tens of thousands of people.|In den Dörfern der Wendat leben Zehntausende Menschen.
+-78.3 44.3
+-76.4 44.1
+-75.95 43
+-75.85 42.97 Haudenosaunee fort~Festung der Haudenosaunee|1615-10|The attack fails. Champlain is hit by two arrows. The site is disputed.|Der Angriff scheitert. Champlain wird von zwei Pfeilen getroffen. Der Ort ist umstritten.
+-76.4 44.1
+-79.75 44.68 Cahiagué|1615-12-23|He must spend the winter with the Wendat and describes their life in detail.|Er muss bei den Wendat überwintern und beschreibt ihr Leben genau.
+-80.1 44.85
+-80.9 45.95
+-79.8 46.25
+-78.7 46.31
+-75.7 45.43
+-73.55 45.5
+-71.21 46.81 Quebec~Québec|1616-07-11|In the town he had been thought dead.|In der Stadt hatte man ihn für tot gehalten.
+
+andrade|1624|1624|land|António de Andrade · Manuel Marques|Over the Himalaya into Tibet|Über den Himalaja nach Tibet|https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/andrade-antonio-de
+78.02 27.18 Agra|1624-03-30|The Portuguese Jesuit has heard of Christians beyond the mountains. He joins Hindu pilgrims.|Der portugiesische Jesuit hat von Christen jenseits der Berge gehört. Er schließt sich hinduistischen Pilgern an.
+77.21 28.61
+78.16 29.95 Haridwar||In the dress of a merchant he follows the Ganges into the mountains.|Als Händler gekleidet folgt er dem Ganges in die Berge.
+78.8 30.22 Srinagar (Garhwal)||The local ruler questions the strangers but lets them go.|Der örtliche Herrscher verhört die Fremden, lässt sie aber ziehen.
+79.49 30.74 Badrinath||The temple is the goal of the pilgrims.|Der Tempel ist das Ziel der Pilger.
+79.42 31.07 Mana Pass~Mana-Pass|1624-07|In deep snow the first attempt fails. He is almost blind when he tries again and succeeds.|In tiefem Schnee scheitert der erste Versuch. Fast blind schafft er es beim zweiten.
+79.67 31.48 Tsaparang|1624-08|The king of Guge welcomes him. In 1625 he returns and founds a mission, destroyed in the unrest after 1630.|Der König von Guge heißt ihn willkommen. 1625 kommt er wieder und gründet eine Mission, die in den Unruhen nach 1630 zerstört wird.
+
+olearius|1635|1635–1639|land|Adam Olearius · Philipp Crusius · Otto Brüggemann · Paul Fleming|Holstein’s embassy to the shah of Persia|Holsteins Gesandtschaft zum Schah von Persien|https://www.iranicaonline.org/articles/olearius-adam/
+9.54 54.51 Gottorp~Gottorf|1635-10|The duke wants to draw the Persian silk trade through his land. Olearius is secretary of the embassy.|Der Herzog will den persischen Seidenhandel durch sein Land leiten. Olearius ist Sekretär der Gesandtschaft.
+10.7 53.87
+11 54.1
+19 56.5
+26.98 60.05 Hogland|1635-11|The ship is wrecked on the island in the Gulf of Finland. All survive.|Das Schiff strandet an der Insel im Finnischen Meerbusen. Alle überleben.
+24.75 59.47
+24.75 59.44 Reval||They spend the winter in today’s Tallinn.|Den Winter verbringen sie im heutigen Tallinn.
+31.28 58.52
+37.62 55.75 Moscow~Moskau|1636-03|Olearius describes the city and the customs of the tsar’s realm.|Olearius beschreibt die Stadt und die Sitten im Zarenreich.
+44 56.33
+49.1 55.8
+44.6 48.7
+48.03 46.35 Astrakhan~Astrachan|1636-09|The ship Friedrich has come down the Volga and now sails into the Caspian Sea.|Das Schiff Friedrich ist die Wolga herabgekommen und segelt nun ins Kaspische Meer.
+48.5 45
+48.7 41.6
+48.64 40.63 Shamakhi~Schemacha|1636-12|After a second shipwreck they wait here for months.|Nach einem zweiten Schiffbruch warten sie hier monatelang.
+48.29 38.25
+51.67 32.65 Isfahan|1637-08-03|The shah receives them, but the trade agreement fails.|Der Schah empfängt sie, doch das Handelsabkommen kommt nicht zustande.
+49.58 37.28
+48.3 42.06
+48.03 46.35
+49.1 55.8
+37.62 55.75
+24.75 59.44
+19 56.5
+10.9 54.1
+9.54 54.51 Gottorp~Gottorf|1639-08-01|The travel book of Olearius becomes a classic. The envoy Brüggemann is executed in 1640.|Das Reisebuch des Olearius wird ein Klassiker. Der Gesandte Brüggemann wird 1640 hingerichtet.
+
+grueber|1661|1661–1664|land|Johannes Grueber · Albert d’Orville · Heinrich Roth|Overland from Beijing by Lhasa to Rome|Über Land von Peking über Lhasa nach Rom|https://www.deutsche-biographie.de/sfz24170.html
+116.4 39.92 Beijing~Peking|1661-04-13|Dutch ships block the sea route. The Austrian Grueber and the Belgian d’Orville leave by land.|Niederländische Schiffe sperren den Seeweg. Der Österreicher Grueber und der Belgier d’Orville reisen über Land.
+108.94 34.27 Xi’an||The Jesuits measure latitudes along the way.|Unterwegs messen die Jesuiten geografische Breiten.
+101.77 36.62 Xining|1661-07|Here they pass the Great Wall and enter the highlands.|Hier passieren sie die Große Mauer und betreten das Hochland.
+99.5 36.5
+92.5 33
+91.12 29.65 Lhasa|1661-10-08|They are the first Europeans who are certain to have reached the city. Grueber’s drawing of the Potala is printed in 1667.|Sie sind die ersten Europäer, die die Stadt sicher erreicht haben. Gruebers Zeichnung des Potala wird 1667 gedruckt.
+88.88 29.27
+85.98 28.15
+85.32 27.71 Kathmandu|1662-01|Grueber lets the king look through his telescope.|Grueber lässt den König durch sein Fernrohr blicken.
+85.13 25.61
+78.02 27.18 Agra|1662-03|D’Orville dies days after the arrival. The German Heinrich Roth takes his place.|D’Orville stirbt wenige Tage nach der Ankunft. Der Deutsche Heinrich Roth tritt an seine Stelle.
+74.34 31.55
+65.7 31.61
+51.67 32.65
+43.13 36.34
+27.14 38.42 Smyrna|1663|After the road through Persia and Turkey they take a ship to Italy.|Nach dem Weg durch Persien und die Türkei nehmen sie ein Schiff nach Italien.
+23 36
+15.6 38.1
+12.1 41.7
+12.48 41.89 Rome~Rom|1664-02-20|The land route to China is proved, but his attempts to go back fail.|Der Landweg nach China ist bewiesen, doch seine Versuche zurückzukehren scheitern.
+
+poyarkov|1643|1643–1646|river|Vasily Poyarkov|The first Russians on the Amur|Die ersten Russen am Amur|https://russkymir.org/en/v-d-poyarkov-s-expedition-to-the-amur-river/
+129.73 62.03 Yakutsk~Jakutsk|1643-06|Poyarkov leaves with about 130 men to look for grain and silver in the south.|Pojarkow bricht mit etwa 130 Mann auf, um im Süden Getreide und Silber zu suchen.
+129.6 63.45
+134.5 60.9
+130.9 58.6
+126.9 57.3 Gonam River~Fluss Gonam|1643-10|The boats freeze in. Part of the crew winters here while the others cross the mountains. The place is approximate.|Die Boote frieren ein. Ein Teil der Mannschaft überwintert hier, die anderen überqueren das Gebirge. Der Ort ist ungefähr.
+127.2 54.2 Upper Zeya~Obere Seja|1644|Poyarkov treats the Daur with violence and takes hostages. They besiege his camp, and many of his men starve. The place is approximate.|Pojarkow geht gewaltsam gegen die Dauren vor und nimmt Geiseln. Sie belagern sein Lager, viele seiner Männer verhungern. Der Ort ist ungefähr.
+127.5 50.25 Mouth of the Zeya~Mündung der Seja|1644|With the rest of the men he sails down the great river.|Mit den übrigen Männern fährt er den großen Strom hinab.
+131 47.75
+135.05 48.45
+140.6 52.9 Mouth of the Amur~Amurmündung|1644–1645|They spend the winter among the Nivkh.|Den Winter verbringen sie bei den Niwchen.
+141.2 53.3
+141 54.4
+137.5 54.5
+142.5 58.8 Mouth of the Ulya~Mündung der Ulja|1645|After three months on the Sea of Okhotsk in river boats a third winter follows.|Nach drei Monaten mit Flussbooten auf dem Ochotskischen Meer folgt ein dritter Winter.
+135.2 59.7
+134.5 60.9
+129.6 63.45
+129.73 62.03 Yakutsk~Jakutsk|1646|About 50 men are left. The report shows Russia the way to the Amur.|Etwa 50 Männer sind übrig. Der Bericht zeigt Russland den Weg zum Amur.
+
+marquette|1673|1673|river|Jacques Marquette · Louis Jolliet|By canoe down the Mississippi|Mit dem Kanu den Mississippi hinab|https://www.encyclopedia.com/people/history/explorers-travelers-and-conquerors-biographies/louis-jolliet
+-84.72 45.87 Saint-Ignace|1673-05-17|The Jesuit Marquette and the trader Jolliet leave with five men in two canoes.|Der Jesuit Marquette und der Händler Jolliet brechen mit fünf Männern in zwei Kanus auf.
+-86.7 45.5
+-88 44.54 Green Bay|1673-05|The Menominee warn them of the dangers ahead.|Die Menominee warnen sie vor den Gefahren.
+-89.47 43.54 Portage|1673-06|Two Miami guides show them the short way over land to the Wisconsin River.|Zwei Führer der Miami zeigen ihnen den kurzen Landweg zum Wisconsin River.
+-91.15 42.99 Upper Mississippi~Oberer Mississippi|1673-06-17|They reach the great river near today’s Prairie du Chien.|Nahe dem heutigen Prairie du Chien erreichen sie den großen Strom.
+-91.1 40.6
+-90.15 38.8
+-89.15 37
+-91.1 33.8 Mouth of the Arkansas~Mündung des Arkansas|1673-07|The Quapaw tell them of armed strangers in the south. Sure that the river flows to the Gulf of Mexico, they turn back.|Die Quapaw berichten von bewaffneten Fremden im Süden. Sicher, dass der Strom in den Golf von Mexiko fließt, kehren sie um.
+-89.15 37
+-90.45 38.95
+-88.8 41.33 Kaskaskia village~Dorf der Kaskaskia|1673-08|On the Illinois River the Kaskaskia show them the shorter way back to Lake Michigan.|Am Illinois River zeigen ihnen die Kaskaskia den kürzeren Rückweg zum Michigansee.
+-87.62 41.89
+-87.5 43.8
+-88 44.54 Green Bay|1673-09|Marquette stays here ill. Jolliet loses his maps when his canoe overturns near Montréal in 1674.|Marquette bleibt krank hier. Jolliet verliert 1674 seine Karten, als sein Kanu bei Montréal kentert.
+
+milescu|1675|1675–1678|land|Nicolae Milescu Spătarul|A Moldavian scholar as the tsar’s envoy to China|Ein moldauischer Gelehrter als Gesandter des Zaren in China|https://www.ihr-acad.ro/wp-content/uploads/2023/08/Dr.-Daniela-Dumbrav%C4%83.-A-Brief-Historiographical-Note-Related-to-North-Asia.-Nicolae-Milescu.pdf
+37.62 55.75 Moscow~Moskau|1675|Milescu, a translator at the tsar’s foreign office, is sent to the Kangxi Emperor.|Milescu, Übersetzer im Außenamt des Zaren, wird zum Kaiser Kangxi gesandt.
+56.8 60.1
+68.25 58.2 Tobolsk|1675|He starts his description of Siberia and its peoples.|Er beginnt seine Beschreibung Sibiriens und seiner Völker.
+82 58.5
+92.15 58.45 Yeniseysk~Jenisseisk|1675|Milescu travels on by the rivers to Lake Baikal.|Milescu reist auf den Flüssen weiter zum Baikalsee.
+103.5 57.9
+104.9 51.9
+116.58 51.98 Nerchinsk~Nertschinsk||The last Russian fort before the Chinese border.|Die letzte russische Festung vor der chinesischen Grenze.
+123.9 47.35
+116.4 39.92 Beijing~Peking|1676|The talks fail over ceremony and over the refugee prince Gantimur.|Die Verhandlungen scheitern am Zeremoniell und am geflüchteten Fürsten Gantimur.
+123.9 47.35
+116.58 51.98
+104.9 51.9
+92.15 58.45
+68.25 58.2
+37.62 55.75 Moscow~Moskau|1678|His books on Siberia and China are copied by hand for a long time.|Seine Bücher über Sibirien und China werden lange von Hand abgeschrieben.
+
+dampier|1679|1679–1691|sea|William Dampier|A buccaneer sails around the world|Ein Freibeuter umsegelt die Welt|https://www.encyclopedia.com/people/history/explorers-travelers-and-conquerors-biographies/william-dampier
+0.1 51.48 London|1679|Dampier leaves for Jamaica and soon joins the buccaneers. The world tour takes twelve years in several ships.|Dampier fährt nach Jamaika und schließt sich bald den Freibeutern an. Die Weltreise dauert zwölf Jahre auf mehreren Schiffen.
+1.3 51.2
+-6 49
+-28 30
+-60.8 15
+-76.79 17.93 Port Royal|1679|The town is the meeting place of English pirates and privateers.|Die Stadt ist Treffpunkt englischer Piraten und Kaperfahrer.
+-77.9 9
+-77.7 8.55
+-77.75 8.4
+-79.5 7 Isthmus of Darien~Landenge von Darién|1680|The buccaneers cross to the Pacific and attack Spanish ports. In 1681 Dampier walks back over the isthmus.|Die Freibeuter gehen zum Pazifik hinüber und überfallen spanische Häfen. 1681 kehrt Dampier zu Fuß über die Landenge zurück.
+-77.75 8.4
+-77.7 8.55
+-77.9 9
+-74.5 20
+-76 37 Virginia|1683|He sails out again under Captain Cook, a namesake of the later explorer.|Unter Kapitän Cook, einem Namensvetter des späteren Entdeckers, fährt er wieder aus.
+-20 13
+-20 2
+-31 -8
+-36 -20
+-56 -54
+-66 -57.5 Cape Horn~Kap Hoorn|1684|The ship reaches the Pacific around South America.|Das Schiff erreicht den Pazifik um Südamerika herum.
+-78.85 -33.63 Juan Fernández|1684-03|They pick up Will, a Miskito man left alone on the island three years before.|Sie holen Will ab, einen Miskito, der drei Jahre allein auf der Insel gelebt hat.
+-89.5 -0.7 Galápagos|1684|Dampier describes the giant tortoises and iguanas.|Dampier beschreibt die Riesenschildkröten und Leguane.
+-105.8 20.3 Cape Corrientes~Kap Corrientes|1686-03-31|On the Cygnet under Captain Swan he starts across the Pacific.|Auf der Cygnet unter Kapitän Swan beginnt die Fahrt über den Pazifik.
+144.75 13.45 Guam|1686-05|The food would have lasted for three more days.|Der Proviant hätte noch drei Tage gereicht.
+126.5 5.6
+124.1 6.9 Mindanao|1686|The crew leaves its captain behind after six months.|Nach sechs Monaten lässt die Mannschaft ihren Kapitän zurück.
+119 5
+118.7 10.5
+109.5 10.5
+118 19.5
+121.98 20.4 Batan Islands~Batan-Inseln|1687|On the islands north of Luzon they rest for weeks.|Auf den Inseln nördlich von Luzon rasten sie wochenlang.
+127.6 5
+125.8 0.5
+124.3 -9.5
+122.95 -16.4 King Sound|1688-01-05|The first Englishmen known to explore the Australian mainland. Dampier writes with contempt about the people he meets.|Die ersten Engländer, die nachweislich das australische Festland erkunden. Dampier schreibt verächtlich über die Menschen, die er trifft.
+105 -11
+95 3
+93.8 7.1 Nicobar Islands~Nikobaren|1688-05|Dampier leaves the pirates and reaches Sumatra in an open canoe through a storm.|Dampier verlässt die Piraten und erreicht in einem offenen Kanu durch einen Sturm Sumatra.
+95.32 5.57
+97 1
+102.25 -3.8 Bencoolen~Bengkulu|1690|He serves as gunner in the English fort and escapes to a ship in 1691.|Er dient als Kanonier im englischen Fort und flieht 1691 auf ein Schiff.
+60 -28
+20 -35.8
+-5.72 -15.93
+-28 5
+-30 38
+-6 49
+1.3 51.2
+0.1 51.48 London|1691-09-16|His notes, kept dry in a bamboo tube, become a famous book in 1697.|Seine Notizen, trocken in einem Bambusrohr bewahrt, werden 1697 ein berühmtes Buch.
+
+lasalle|1682|1682|river|René-Robert Cavelier de La Salle · Henri de Tonti|Down the Mississippi to the Gulf of Mexico|Den Mississippi hinab zum Golf von Mexiko|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/la-salle-rene-robert-cavelier-de
+-87.62 41.89 Chicago portage~Portage von Chicago|1682-01|La Salle’s party pulls its canoes over ice and snow on sledges.|La Salles Gruppe zieht ihre Kanus auf Schlitten über Eis und Schnee.
+-89.55 40.66 Fort Crèvecœur|1682-01|The fort of 1680 lies in ruins. Tonti goes with him.|Das Fort von 1680 liegt in Trümmern. Tonti begleitet ihn.
+-90.45 38.95 Mississippi|1682-02|Drifting ice delays the French and their Indigenous companions.|Treibeis hält die Franzosen und ihre indigenen Begleiter auf.
+-89.15 37
+-91.1 33.8
+-91.2 31.9 Tensas villages~Dörfer der Tensas|1682-03|Tonti describes the temple and the chief of the Tensas. The place is approximate.|Tonti beschreibt den Tempel und den Häuptling der Tensas. Der Ort ist ungefähr.
+-91.4 31.55 Natchez|1682-03|La Salle is received in the village of the Natchez.|La Salle wird im Dorf der Natchez empfangen.
+-91.2 30.4
+-90.05 29.95
+-89.35 29.2 Mississippi delta~Mississippidelta|1682-04-09|He claims the whole river basin for Louis XIV and calls it Louisiana, without asking those who live there.|Er beansprucht das ganze Flussgebiet für Ludwig XIV. und nennt es Louisiana, ohne die Bewohner zu fragen.
+
+kaempfer|1683|1683–1693|sea|Engelbert Kaempfer|A Westphalian doctor on the way to Japan|Ein westfälischer Arzt auf dem Weg nach Japan|https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/kaempfer-engelbert
+18.07 59.32 Stockholm|1683-03|The doctor from Lemgo joins a Swedish embassy to Persia.|Der Arzt aus Lemgo schließt sich einer schwedischen Gesandtschaft nach Persien an.
+19.8 59.6
+24.75 59.47
+31.28 58.52
+37.62 55.75 Moscow~Moskau|1683-07|The embassy is received by the young tsars Ivan and Peter.|Die jungen Zaren Iwan und Peter empfangen die Gesandtschaft.
+44 56.33
+49.1 55.8
+44.6 48.7
+48.03 46.35
+48.5 45
+49.9 40.36 Baku|1684-01|Kaempfer studies the burning gas and the oil wells near the town.|Kaempfer untersucht das brennende Gas und die Ölquellen bei der Stadt.
+49.58 37.28
+51.67 32.65 Isfahan|1684-03|He stays for 20 months and draws the palaces of the shah.|Er bleibt 20 Monate und zeichnet die Paläste des Schahs.
+52.89 29.94 Persepolis|1685-12|He makes drawings of the ruins and their inscriptions.|Er zeichnet die Ruinen und ihre Inschriften.
+56.28 27.18 Bandar Abbas|1688|Kaempfer now serves the Dutch East India Company. The climate makes him seriously ill.|Kaempfer dient nun der Niederländischen Ostindien-Kompanie. Das Klima macht ihn schwer krank.
+60 24.5
+76.24 9.97
+80.3 5.7
+94.8 5.8
+101 -5
+105.7 -5.9
+106.82 -6.13 Batavia|1689-10|He waits here for a post in Japan.|Hier wartet er auf eine Stelle in Japan.
+107 -3.5
+100.55 13.4 Ayutthaya|1690-06|On the way to Japan the ship visits Siam.|Auf dem Weg nach Japan besucht das Schiff Siam.
+104.4 8
+109.5 10.5
+119.5 23.6
+129.86 32.74 Nagasaki|1690-09-24|For two years he is doctor on the island of Deshima. The interpreter Imamura Gen’emon secretly helps him with his research.|Zwei Jahre lang ist er Arzt auf der Insel Deshima. Der Dolmetscher Imamura Gen’emon hilft ihm heimlich bei seinen Forschungen.
+135.5 34.69
+139.76 35.69 Edo|1691-03|Twice he travels to today’s Tokyo, where he must dance and sing for shogun Tsunayoshi.|Zweimal reist er ins heutige Tokio, wo er vor dem Shogun Tsunayoshi tanzen und singen muss.
+135.5 34.69
+129.86 32.74
+119.5 23.6
+109.5 10.5
+107.1 4.5
+107 -3.5
+106.82 -6.13
+105.3 -6.6
+60 -28
+18 -35
+-5.72 -15.93
+-28 5
+-30 38
+-6 49
+1.6 51.1
+4.3 52.46
+4.89 52.38 Amsterdam|1693-10|His description of Japan appears in 1727, after his death, and shapes Europe’s view of the country.|Seine Beschreibung Japans erscheint 1727 nach seinem Tod und prägt Europas Bild des Landes.
+
+desideri|1712|1712–1721|land|Ippolito Desideri · Manoel Freyre|An Italian Jesuit in Lhasa|Ein italienischer Jesuit in Lhasa|https://www.treccani.it/enciclopedia/ippolito-desideri_(Dizionario-Biografico)/
+12.48 41.89 Rome~Rom|1712-09-27|The Jesuit from Pistoia is to open a mission in Tibet.|Der Jesuit aus Pistoia soll eine Mission in Tibet eröffnen.
+8.93 44.41
+3.5 41.5
+-5.6 35.95
+-9.15 38.7 Lisbon~Lissabon|1713-04-07|He sails around Africa to India.|Er segelt um Afrika herum nach Indien.
+-19.5 30
+-24 14
+-28 -15
+18 -36
+45 -27
+51 -23
+53.3 -8
+58 5
+73.8 15.5 Goa|1713-09-27|Six months after Lisbon he reaches the capital of Portuguese India.|Sechs Monate nach Lissabon erreicht er die Hauptstadt Portugiesisch-Indiens.
+72.6 21.1
+77.21 28.61 Delhi|1714|Here the Portuguese Manoel Freyre becomes his travelling companion.|Hier wird der Portugiese Manoel Freyre sein Reisegefährte.
+78.02 27.18
+74.34 31.55
+74.8 34.09 Srinagar|1714-11|They wait for spring in Kashmir.|In Kaschmir warten sie auf den Frühling.
+77.58 34.16 Leh|1715-06-26|Desideri wants to stay in Ladakh, but Freyre insists on going on.|Desideri möchte in Ladakh bleiben, doch Freyre besteht auf der Weiterreise.
+80.1 31.5
+84 30
+91.12 29.65 Lhasa|1716-03-18|They travelled in the caravan of a Mongol princess. Freyre returns to India and Desideri stays alone.|Sie reisten in der Karawane einer mongolischen Fürstin. Freyre kehrt nach Indien zurück, Desideri bleibt allein.
+91.13 29.7 Sera|1717-08|In the monastery he studies Buddhist texts and debates with the monks.|Im Kloster studiert er buddhistische Schriften und disputiert mit den Mönchen.
+92.6 29.1 Dakpo|1717-12|War drives him to the province southeast of Lhasa. He writes his works in Tibetan. The place is approximate.|Der Krieg vertreibt ihn in die Provinz südöstlich von Lhasa. Er schreibt seine Werke auf Tibetisch. Der Ort ist ungefähr.
+91.12 29.65
+85.98 28.15 Kuti|1721|Rome gives the mission to the Capuchins, so he must leave Tibet. His report is printed only in the 19th century.|Rom gibt die Mission den Kapuzinern, daher muss er Tibet verlassen. Sein Bericht wird erst im 19. Jahrhundert gedruckt.
+
+linnaeus|1732|1732|land|Carl Linnaeus|A Swedish student discovers Lapland’s nature|Ein schwedischer Student entdeckt die Natur Lapplands|https://api.repository.cam.ac.uk/server/api/core/bitstreams/51b4e015-8656-4ac2-a625-c2209b18e158/content
+17.64 59.86 Uppsala|1732-05-12|Linnaeus, almost 25, rides out alone with a microscope, a journal and paper for drying plants.|Linné, fast 25 Jahre alt, reitet allein los, mit Mikroskop, Tagebuch und Papier zum Trocknen von Pflanzen.
+17.05 60.93 Hamrånge|1732-05-14|He notes plants, birds and stones along the coast road.|Entlang der Küstenstraße notiert er Pflanzen, Vögel und Steine.
+17.94 62.63
+20.26 63.83 Umeå|1732-05-24|From here he leaves the road for the forests of the interior.|Von hier verlässt er die Straße und geht in die Wälder des Binnenlands.
+18.68 64.6 Lycksele|1732-05-30|Floods and bogs force him to turn back after days without proper food.|Hochwasser und Moore zwingen ihn nach Tagen ohne richtiges Essen zur Umkehr.
+20.26 63.83
+22.15 65.58 Luleå|1732-06|He follows the river into the mountains.|Er folgt dem Fluss ins Gebirge.
+19.83 66.61 Jokkmokk|1732-06-30|He admires the way of life and the health of the Sámi, who guide and feed him.|Er bewundert Lebensweise und Gesundheit der Samen, die ihn führen und versorgen.
+17.72 66.95
+16.9 67.35 Virihaure|1732-07|On the high fells he finds dozens of plants he has never seen, then walks on to the Norwegian coast.|Auf dem Hochfjäll findet er Dutzende nie gesehener Pflanzen und wandert weiter bis zur norwegischen Küste.
+15.6 67.1
+17.72 66.95 Kvikkjokk|1732-07-20|Back from the coast he starts the way down to the Baltic Sea.|Zurück von der Küste beginnt er den Abstieg zur Ostsee.
+22.15 65.58
+24.14 65.85 Tornio|1732-08-04|He explains a cattle disease of the region by poisonous water hemlock.|Eine Viehseuche der Gegend erklärt er mit giftigem Wasserschierling.
+25.4 65.01
+22.27 60.45 Åbo|1732-09|The way home leads through Finland to today’s Turku.|Der Heimweg führt durch Finnland ins heutige Turku.
+19.9 60.1
+18.8 60.1
+17.64 59.86 Uppsala|1732-10|His “Flora Lapponica” of 1737 tests the ideas with which he later orders all plants and animals.|Seine „Flora Lapponica“ von 1737 erprobt die Ideen, mit denen er später alle Pflanzen und Tiere ordnet.
+
+condamine|1735|1735–1745|land|Charles-Marie de La Condamine · Louis Godin · Pierre Bouguer · Jorge Juan · Antonio de Ulloa|Measuring the Earth at the equator|Die Vermessung der Erde am Äquator|https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/la-condamine-charles-marie-de
+-1.15 46.16 La Rochelle|1735-05-16|The French Academy wants to know whether the Earth is flattened at the poles.|Die französische Akademie will wissen, ob die Erde an den Polen abgeplattet ist.
+-16 34
+-60.8 14.9
+-61.07 14.6 Martinique|1735-06-22|First stop in the Caribbean.|Erste Station in der Karibik.
+-72.5 17
+-75.55 10.4 Cartagena|1735-11|Two Spanish naval officers, Jorge Juan and Antonio de Ulloa, join the scientists.|Zwei spanische Marineoffiziere, Jorge Juan und Antonio de Ulloa, stoßen zu den Forschern.
+-79.6 9.6
+-79.53 8.95
+-79.5 7
+-80.8 -0.95 Manta|1736-03-10|La Condamine and Bouguer land here, while the others sail on.|La Condamine und Bouguer gehen hier an Land, die anderen segeln weiter.
+-78.51 -0.22 Quito|1736-06|With Pedro Vicente Maldonado La Condamine has come through the rainforest. Now they measure a line across the highlands.|Mit Pedro Vicente Maldonado kam La Condamine durch den Regenwald. Nun vermessen sie eine Linie durch das Hochland.
+-79.01 -3.01 Tarqui|1743-05-11|After seven years the southern end is fixed. The Earth is flattened, as Newton had said.|Nach sieben Jahren ist das Südende bestimmt. Die Erde ist abgeplattet, wie Newton gesagt hatte.
+-78.8 -5.71 Jaén|1743-07-04|He chooses the way home down the Amazon, together with Maldonado.|Er wählt den Heimweg den Amazonas hinab, zusammen mit Maldonado.
+-77.55 -4.45
+-73.2 -3.6
+-69.95 -4.2
+-60 -3.1
+-54.7 -2.4
+-51.6 -1.5
+-48.5 -1.45 Belém|1743-09-19|His map of the river is the first based on astronomical positions.|Seine Karte des Stroms ist die erste, die auf astronomischen Ortsbestimmungen beruht.
+-48 0.2
+-49.5 2
+-52.33 4.95 Cayenne|1744-02-25|He tests curare and describes rubber.|Er prüft Curare und beschreibt Kautschuk.
+-30 25
+-15 46
+1.6 51.1
+4.3 52.46
+4.89 52.38 Amsterdam|1744-11-30|After nearly ten years he returns to Paris in February 1745.|Nach fast zehn Jahren kehrt er im Februar 1745 nach Paris zurück.
+
+anson|1740|1740–1744|sea|George Anson|A war fleet lost, a treasure ship won|Eine Kriegsflotte verloren, ein Schatzschiff gewonnen|https://www.ebsco.com/research-starters/history/george-anson-first-baron-anson/
+-1.1 50.75 Portsmouth|1740-09-18|Six warships are to attack the Spanish in the Pacific. Among the crews are sick old soldiers from a hospital.|Sechs Kriegsschiffe sollen die Spanier im Pazifik angreifen. Zu den Mannschaften gehören kranke alte Soldaten aus einem Hospital.
+-6 48.8
+-10.5 43.5
+-16.9 32.4
+-28 5
+-30 -10
+-48.4 -27.5 Santa Catarina|1740-12|Repairs and disease hold the fleet for weeks.|Reparaturen und Krankheiten halten die Flotte wochenlang auf.
+-60 -48
+-66 -57.5 Cape Horn~Kap Hoorn|1741-03|Storms scatter the ships. The Wager is wrecked, two others turn back.|Stürme zerstreuen die Schiffe. Die Wager strandet, zwei andere kehren um.
+-85 -55
+-78.85 -33.63 Juan Fernández|1741-06|Hundreds have died of scurvy. The survivors recover on fresh food.|Hunderte sind an Skorbut gestorben. Die Überlebenden erholen sich mit frischer Nahrung.
+-82 -5.8
+-81.15 -5.08 Paita|1741-11|The English plunder the Peruvian port and burn it.|Die Engländer plündern die peruanische Hafenstadt und brennen sie nieder.
+-100.5 15
+-101.6 17.55 Zihuatanejo|1742-05-06|They take water and leave the coast of Mexico with two ships.|Sie nehmen Wasser auf und verlassen mit zwei Schiffen die Küste Mexikos.
+145.62 15 Tinian|1742-08|Only the Centurion is left. The island saves the rest of the crew.|Nur die Centurion ist übrig. Die Insel rettet den Rest der Mannschaft.
+121 20.8
+113.55 22.15 Macau|1742-11|Anson is the first commander of a British warship in China.|Anson ist der erste Kommandant eines britischen Kriegsschiffs in China.
+121 20.6
+126.2 12.8 Cape Espiritu Santo~Kap Espiritu Santo|1743-06-20|The Centurion captures the galleon Covadonga with more than a million silver coins.|Die Centurion erobert die Galeone Covadonga mit mehr als einer Million Silbermünzen.
+121 20.6
+113.55 22.15
+109.5 10.5
+107.1 4.5
+107 -3.5
+105.3 -6.6
+60 -28
+18.4 -34.2 Cape Town~Kapstadt|1744-03|The ship takes on new sailors for the last leg.|Das Schiff nimmt neue Seeleute für die letzte Strecke auf.
+-5.72 -15.93
+-28 5
+-30 38
+-6 48.8
+-1.1 50.75 Portsmouth|1744-06-15|Fewer than 200 of about 1,900 men come home with Anson.|Von etwa 1.900 Mann kommen weniger als 200 mit Anson nach Hause.
+
+niebuhr|1761|1761–1767|land|Carsten Niebuhr · Peter Forsskål · Frederik Christian von Haven · Georg Wilhelm Baurenfeind · Christian Carl Kramer · Lars Berggren|Denmark’s expedition to Arabia|Dänemarks Expedition nach Arabien|https://www.aramcoworld.com/articles/2018/carsten-niebuhr-and-the-danish-expedition-to-arabia
+12.6 55.68 Copenhagen~Kopenhagen|1761-01-04|King Frederick V sends six men to study Arabia, its nature and its languages.|König Friedrich V. sendet sechs Männer aus, um Arabien, seine Natur und seine Sprachen zu erforschen.
+11 57.8
+3 56
+-11 57
+-11 42
+-5.6 35.95
+5.3 43.1
+11 37.5
+22.5 36.2
+25.9 39.9
+28.97 41.01 Constantinople~Konstantinopel|1761-07-30|From here they travel in Turkish dress.|Von hier an reisen sie in türkischer Kleidung.
+25.9 39.9
+28.2 36.2
+29.88 31.25
+31.25 30.05 Cairo~Kairo|1761-11|For almost a year they collect plants, copy inscriptions and draw the first good map of the city.|Fast ein Jahr lang sammeln sie Pflanzen, kopieren Inschriften und zeichnen den ersten guten Stadtplan.
+32.55 29.97 Suez|1762-08-31|Niebuhr and von Haven visit Sinai, but the monastery does not let them in.|Niebuhr und von Haven besuchen den Sinai, doch das Kloster lässt sie nicht ein.
+33.6 28.2
+39.1 21.5
+42.69 15.7 Luhayyah~Luhaija|1762-12-29|The people of Yemen receive them kindly.|Die Menschen im Jemen nehmen sie freundlich auf.
+43.32 14.52 Bayt al-Faqih~Bait al-Faqih|1763-02-25|They explore the coffee hills on donkeys.|Auf Eseln erkunden sie die Kaffeeberge.
+43.25 13.32 Mocha~Mokka|1763-05-25|The philologist von Haven dies, probably of malaria.|Der Philologe von Haven stirbt, vermutlich an Malaria.
+44.38 14.3 Yarim~Jarim|1763-07-11|The Swedish naturalist Forsskål dies. Hundreds of plants bear names he gave them.|Der schwedische Naturforscher Forsskål stirbt. Hunderte Pflanzen tragen Namen, die er ihnen gab.
+44.2 15.35 Sana’a|1763-07-16|The imam receives the four who are left.|Der Imam empfängt die vier Übrigen.
+43.25 13.32
+43.3 12.55
+55 14
+72.83 18.93 Bombay|1763-09-11|The painter Baurenfeind and the servant Berggren died at sea. The doctor Kramer dies here in 1764.|Der Maler Baurenfeind und der Diener Berggren starben auf See. Der Arzt Kramer stirbt hier 1764.
+58.6 23.65
+56.6 26.6
+50.8 28.95 Bushehr~Buschehr|1765-02-04|Niebuhr goes on alone.|Niebuhr reist allein weiter.
+52.89 29.94 Persepolis|1765-03|In more than three weeks he copies the cuneiform inscriptions so exactly that they can later be read.|In mehr als drei Wochen kopiert er die Keilschriften so genau, dass sie später entziffert werden können.
+50.8 28.95
+48.6 29.9
+47.8 30.5
+44.4 33.34 Baghdad~Bagdad|1766|He travels as Abdallah, an ordinary Christian from the East.|Er reist als Abdallah, als gewöhnlicher Christ aus dem Orient.
+43.13 36.34
+37.16 36.2 Aleppo|1766-06-06|From here he visits Cyprus and Jerusalem.|Von hier besucht er Zypern und Jerusalem.
+32.86 38
+28.97 41.01
+24.1 47
+21 52.23
+13.4 52.52
+10 53.55
+12.6 55.68 Copenhagen~Kopenhagen|1767-11-20|He is the only survivor. His maps and books are used for a century.|Er ist der einzige Überlebende. Seine Karten und Bücher werden ein Jahrhundert lang benutzt.
+
+benyovszky|1771|1771|sea|Maurice Benyovszky|Escape from Kamchatka|Flucht aus Kamtschatka|https://www.andydrummond.net/benyovszky/benyovszkybiography.html
+156.24 52.82 Bolsheretsk~Bolscherezk|1771-05|The exiled Hungarian officer leads a revolt, in which the governor is killed, and seizes a ship.|Der verbannte ungarische Offizier führt einen Aufstand an, bei dem der Kommandant getötet wird, und nimmt ein Schiff.
+155.8 52.5
+155 49
+152 46.6
+152.3 46.85 Simushir~Simuschir|1771-05-29|About 70 people are on board, among them several women. Three are left behind on the island.|Etwa 70 Menschen sind an Bord, darunter mehrere Frauen. Drei werden auf der Insel zurückgelassen.
+150 42
+137 32.8
+134.6 33.6 Awa|1771-07|The Japanese give them water but do not let them land freely, on the coast of Shikoku.|Die Japaner geben ihnen Wasser, lassen sie an der Küste von Shikoku aber nicht frei an Land.
+129.7 28.4 Amami Ōshima|1771-07|In a letter to the Dutch he warns of a Russian attack that nobody planned.|In einem Brief an die Niederländer warnt er vor einem russischen Angriff, den niemand geplant hatte.
+122.2 24.8 Formosa|1771-08|Three men die in a fight with the islanders. The Russians burn villages in revenge.|Drei Männer sterben im Kampf mit Inselbewohnern. Aus Rache brennen die Russen Dörfer nieder.
+121.9 25.6
+119 23.9
+113.55 22.15 Macau|1771-09-22|He sells the ship and later writes memoirs that are largely invented. Our route follows the reports of his companions.|Er verkauft das Schiff und schreibt später Memoiren, die weitgehend erfunden sind. Unsere Route folgt den Berichten seiner Begleiter.
+
+thunberg|1771|1771–1779|sea|Carl Peter Thunberg|A pupil of Linnaeus at the Cape and in Japan|Ein Schüler Linnés am Kap und in Japan|https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/thunberg-carl-peter
+4.89 52.38 Amsterdam|1771-12|The Swedish doctor sails as a ship’s surgeon of the Dutch East India Company.|Der schwedische Arzt fährt als Schiffsarzt der Niederländischen Ostindien-Kompanie.
+4.3 52.46
+1.6 51.1
+-6 48.8
+-20 28
+-28 5
+-30 -20
+18.4 -33.9 Cape Town~Kapstadt|1772-04|In three years he collects some 3,000 plants and learns Dutch.|In drei Jahren sammelt er rund 3.000 Pflanzen und lernt Niederländisch.
+60 -36
+100 -15
+105.3 -6.6
+106.82 -6.13 Batavia|1775-05|From here he is sent to Japan.|Von hier wird er nach Japan geschickt.
+107 -3.5
+107.1 4.5
+109.5 10.5
+119.5 23.6
+129.86 32.74 Deshima|1775-08|He trades medical knowledge for plants. He even looks for new species in the hay for the animals.|Er tauscht medizinisches Wissen gegen Pflanzen. Selbst im Heu für die Tiere sucht er nach neuen Arten.
+135.5 34.69
+139.76 35.69 Edo|1776-05|On the journey to the shogun he is allowed to collect plants in the mountains of Hakone.|Auf der Reise zum Shogun darf er in den Bergen von Hakone Pflanzen sammeln.
+135.5 34.69
+129.86 32.74
+119.5 23.6
+109.5 10.5
+107.1 4.5
+107 -3.5
+106.82 -6.13
+105.3 -6.6
+92 -3
+79.85 6.93 Colombo|1777-07|Half a year on Ceylon brings more plants.|Ein halbes Jahr auf Ceylon bringt weitere Pflanzen.
+60 -28
+18.4 -35
+-5.72 -15.93
+-28 5
+-30 38
+-6 48.8
+1.6 51.1
+4 53.5
+7.5 57.8
+11.3 57.8
+12.7 56
+17.64 59.86 Uppsala|1779|He later holds the chair of Linnaeus. His “Flora Japonica” appears in 1784.|Später übernimmt er den Lehrstuhl Linnés. Seine „Flora Japonica“ erscheint 1784.
+
+entrecasteaux|1791|1791–1793|sea|Antoine Bruni d’Entrecasteaux · Jean-Michel Huon de Kermadec · Marie-Louise Victoire Girardin|The search for La Pérouse|Die Suche nach La Pérouse|https://adb.anu.edu.au/biography/girardin-marielouise-victoire-12938
+-4.5 48.37 Brest|1791-09-29|Two ships, Recherche and Espérance, look for the lost La Pérouse. The steward Girardin is a woman in disguise.|Zwei Schiffe, Recherche und Espérance, suchen den verschollenen La Pérouse. Steward Girardin ist eine verkleidete Frau.
+-10.5 43.5
+-14 33
+-16.2 28.4
+-28 5
+-30 -20
+18.4 -33.95 Cape Town~Kapstadt|1792-01|A false report sends them towards the Admiralty Islands.|Eine falsche Nachricht lenkt sie zu den Admiralitätsinseln.
+77.55 -38
+146.3 -44.1
+146.9 -43.58 Recherche Bay|1792-04-23|In Tasmania they make excellent charts and plant a garden.|In Tasmanien zeichnen sie hervorragende Karten und legen einen Garten an.
+154 -38
+167 -23.5
+162 -18.5
+154.3 -7
+152.85 -4.8 New Ireland~Neuirland|1792-07|They take on water and wood in the harbour of Port Carteret.|Im Hafen Port Carteret nehmen sie Wasser und Holz auf.
+149.5 -2.2
+147.2 -1.7 Admiralty Islands~Admiralitätsinseln|1792-07|No trace of La Pérouse is found.|Von La Pérouse findet sich keine Spur.
+132 -0.1
+128.1 -3.8 Ambon|1792-09|The Dutch let the ships refit.|Die Niederländer lassen die Schiffe überholen.
+122.5 -11
+112 -22
+114 -35
+121.9 -33.95 Esperance|1792-12-09|A storm drives them into the bay in Western Australia, named after the ship.|Ein Sturm treibt sie in die nach dem Schiff benannte Bucht in Westaustralien.
+131 -33
+146.9 -43.8
+147.05 -43.55 Recherche Bay|1793-01-21|This time they meet the Aboriginal people of the area on friendly terms.|Diesmal begegnen sie den Ureinwohnern der Gegend freundschaftlich.
+172 -33.5
+-175.2 -21.1 Tongatapu|1793-03|The Tongans remember Cook but know nothing of La Pérouse.|Die Tonganer erinnern sich an Cook, wissen aber nichts von La Pérouse.
+169 -22.8
+166 -19.6
+164.4 -20.25 Balade|1793-04|Huon de Kermadec dies in New Caledonia. In May the ships pass Vanikoro, where La Pérouse was wrecked, without stopping.|Huon de Kermadec stirbt in Neukaledonien. Im Mai fahren die Schiffe an Vanikoro vorbei, wo La Pérouse gestrandet war, ohne anzuhalten.
+166.6 -12
+161 -11.3
+154.5 -8.5
+151.3 -8.3
+147.7 -5.8
+148 -3
+142 -1 At sea~Auf See|1793-07-21|D’Entrecasteaux dies of scurvy and dysentery. The place is approximate.|D’Entrecasteaux stirbt an Skorbut und Ruhr. Der Ort ist ungefähr.
+131 -0.1
+125.8 -3
+123.8 -5.6
+114 -6.3
+112.75 -7.2 Surabaya|1793-10|Split between royalists and republicans, the expedition breaks up on Java.|Zerstritten zwischen Königstreuen und Republikanern löst sich die Expedition auf Java auf.
+
+vancouver|1791|1791–1795|sea|George Vancouver · Peter Puget · Joseph Whidbey|Charting North America’s Pacific coast|Die Vermessung der Pazifikküste Nordamerikas|https://www.biographi.ca/en/bio/vancouver_george_4E.html
+-5.05 50.13 Falmouth|1791-04-01|Discovery and Chatham sail for the Pacific by way of the Cape.|Discovery und Chatham segeln über das Kap in den Pazifik.
+-10.5 43.5
+-14 33
+-19 27
+-28 5
+-30 -20
+18.4 -34.2
+80 -38
+118 -35.05 King George Sound|1791-09|Vancouver names the bay in southwestern Australia.|Vancouver benennt die Bucht im Südwesten Australiens.
+146 -44.8
+166.5 -45.8 Dusky Sound|1791-11|He completes the chart that he had helped Cook to draw.|Er vollendet die Karte, an der er unter Cook mitgearbeitet hatte.
+180 -46
+-149.5 -17.48 Tahiti|1791-12|The ships rest before turning north.|Die Schiffe rasten vor der Fahrt nach Norden.
+-156.2 18.8
+-157.8 21.1
+-124.2 39.3 California~Kalifornien|1792-04-17|North of today’s San Francisco the great survey begins.|Nördlich des heutigen San Francisco beginnt die große Vermessung.
+-125 48.45
+-123.4 48.2
+-122.76 48.03
+-123.25 49.27 Point Grey|1792-06-22|Off today’s Vancouver he meets the Spanish ships Sutil and Mexicana. They share their charts.|Vor dem heutigen Vancouver trifft er die spanischen Schiffe Sutil und Mexicana. Man teilt die Karten.
+-124.8 49.9
+-126.5 50.6
+-128.5 51
+-126.62 49.59 Nootka Sound|1792-08|With Juan Francisco de la Bodega y Quadra he negotiates about the port of the Mowachaht, without success.|Mit Juan Francisco de la Bodega y Quadra verhandelt er ergebnislos über den Hafen der Mowachaht.
+-124.5 37.6
+-121.9 36.62
+-153.8 19.3
+-156.2 18.8
+-153.8 19.3
+-128.2 51.7
+-127.4 52.4 Dean Channel|1793-06|His boats pass here seven weeks before Alexander Mackenzie arrives by land.|Seine Boote kommen hier sieben Wochen vor Alexander Mackenzie vorbei, der über Land eintrifft.
+-128.2 51.7
+-124.5 37.6
+-153.8 19.3
+-155.8 18.7
+-156.05 19.45 Kealakekua Bay|1794-02-25|Kamehameha gives Hawaii into British protection. London never confirms it.|Kamehameha stellt Hawaii unter britischen Schutz. London bestätigt das nie.
+-154 56
+-151.5 59.2 Cook Inlet|1794-04|The inlet is not a passage. The survey now goes from north to south.|Der Meeresarm ist keine Durchfahrt. Die Vermessung geht nun von Nord nach Süd.
+-145 59.3
+-134.67 56.25 Port Conclusion|1794-08-19|The chart is complete. There is no Northwest Passage in these latitudes.|Die Karte ist fertig. In diesen Breiten gibt es keine Nordwestpassage.
+-124.5 37.6
+-110.5 21.5
+-87.5 -1.5
+-71.7 -33
+-76 -55
+-66 -57.5
+-5.72 -15.93
+-28 5
+-30 38
+-9.9 52.6 Shannon|1795-09-13|The ships reach Ireland after more than four years. Only six of about 180 men on the two crews were lost.|Nach mehr als vier Jahren erreichen die Schiffe Irland. Nur sechs von etwa 180 Mann gingen verloren.
+-6 49
+1.3 51.2
+0.1 51.48 London|1795-10-20|Vancouver dies in 1798, shortly before his book appears.|Vancouver stirbt 1798, kurz bevor sein Buch erscheint.
+
+baudin|1800|1800–1803|sea|Nicolas Baudin · François Péron · Charles-Alexandre Lesueur · Louis de Freycinet|France explores the coasts of Australia|Frankreich erforscht die Küsten Australiens|https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/nicolas-baudin
+0.05 49.48 Le Havre|1800-10-19|Géographe and Naturaliste leave with more than 20 scientists and artists.|Géographe und Naturaliste brechen mit mehr als 20 Wissenschaftlern und Künstlern auf.
+-6 48.8
+-10.5 43.5
+-14 33
+-16.2 28.4
+-28 5
+-30 -20
+18 -36
+45 -30
+57.45 -20.15 Mauritius|1801-03|Many scholars and sailors desert here, annoyed by the slow voyage.|Viele Gelehrte und Matrosen bleiben hier, verärgert über die langsame Fahrt.
+105 -35
+115.05 -33.55 Geographe Bay~Géographe-Bucht|1801-05-30|The first survey begins in southwestern Australia.|Die erste Vermessung beginnt im Südwesten Australiens.
+113.3 -25.6 Shark Bay|1801-06|The scientists collect animals and shells.|Die Forscher sammeln Tiere und Muscheln.
+113 -21.5
+122 -14
+123.58 -10.17 Kupang|1801-08|On Timor many fall ill with dysentery.|Auf Timor erkranken viele an der Ruhr.
+122 -11.5
+112 -22
+114 -36
+140 -44.5
+147.35 -43.3 D’Entrecasteaux Channel~D’Entrecasteaux-Kanal|1802-01|Péron describes the Aboriginal people of Tasmania and Lesueur and Petit draw them.|Péron beschreibt die Ureinwohner Tasmaniens, Lesueur und Petit zeichnen sie.
+148.6 -43.2
+148.7 -40.5
+143.5 -39.3
+138.6 -35.7 Encounter Bay|1802-04-08|Baudin meets the Englishman Matthew Flinders. Despite the war the two captains talk in peace.|Baudin trifft den Engländer Matthew Flinders. Trotz des Krieges sprechen die Kapitäne friedlich miteinander.
+143.5 -39.3
+148.5 -40.3
+151.25 -33.83 Sydney|1802-06|With nearly all men sick, he finds help in the British colony.|Fast alle sind krank. Hilfe findet er in der britischen Kolonie.
+150.5 -38
+148 -39.6
+143.95 -39.75
+137.6 -36.1
+137.7 -35.75 Kangaroo Island|1803-01|He is the first to sail around the whole island.|Als Erster umsegelt er die ganze Insel.
+135 -36
+114 -35.6
+112.5 -22
+122.3 -10.7
+123.58 -10.17
+122.3 -10.7
+100 -15
+57.45 -20.15 Mauritius|1803-09-16|Baudin dies of tuberculosis. More than 100,000 specimens reach Paris in 1804, many of species unknown to science.|Baudin stirbt an Tuberkulose. 1804 gelangen über 100.000 Objekte nach Paris, viele von bis dahin unbekannten Arten.
+
+balmis|1803|1803–1806|sea|Francisco Javier de Balmis · Isabel Zendal · José Salvany|Children carry the smallpox vaccine around the world|Kinder tragen den Pockenimpfstoff um die Welt|https://media.unesco.org/sites/default/files/webform/mow001/royal-philanthropic-expedition-of-the-smallpox-vaccine_nom_en.pdf
+-8.39 43.37 A Coruña|1803-11-30|22 orphan boys keep the vaccine alive from arm to arm. Isabel Zendal, head of the orphanage, cares for them.|22 Waisenjungen halten den Impfstoff von Arm zu Arm am Leben. Isabel Zendal, die Leiterin des Waisenhauses, betreut sie.
+-10.5 42
+-16.2 28.47 Santa Cruz de Tenerife|1803-12|The first public vaccinations take place in the Canary Islands.|Auf den Kanaren finden die ersten öffentlichen Impfungen statt.
+-16.6 27.6
+-60 20
+-66.12 18.48 San Juan|1804-02|In Puerto Rico a doctor has already started to vaccinate.|Auf Puerto Rico impft bereits ein Arzt.
+-67.8 17.8
+-66.93 10.65
+-66.9 10.5 Caracas|1804-03|Balmis founds the first vaccination board in America. Salvany goes on to the Andes, where he dies in 1810.|Balmis gründet den ersten Impfausschuss Amerikas. Salvany zieht weiter in die Anden, wo er 1810 stirbt.
+-66.93 10.65
+-78 19
+-85.3 21.7
+-82.36 23.16 Havana~Havanna|1804-05|A local doctor, Tomás Romay, is already at work.|Der einheimische Arzt Tomás Romay ist bereits am Werk.
+-89.7 21.4
+-93 20.5
+-96.12 19.2 Veracruz|1804-07|In Mexico the governor has his own small son vaccinated in public, in Puebla.|In Mexiko lässt der Gouverneur von Puebla öffentlich seinen kleinen Sohn impfen.
+-99.13 19.43 Mexico City~Mexiko-Stadt|1804-08|Zendal’s children stay here. New ones are found for the Pacific.|Zendals Kinder bleiben hier. Für den Pazifik werden neue gesucht.
+-99.9 16.85 Acapulco|1805-02|With 26 Mexican boys Balmis crosses the ocean on the galleon route.|Mit 26 mexikanischen Jungen überquert Balmis den Ozean auf der Galeonenroute.
+144.6 13.3
+124.3 12.8
+122.3 13.3
+120.97 14.59 Manila|1805-04-15|Within months some 20,000 people are vaccinated.|In wenigen Monaten werden etwa 20.000 Menschen geimpft.
+119.7 15.5
+113.55 22.15 Macau|1805-09|Balmis brings the vaccine to China and to Canton.|Balmis bringt den Impfstoff nach China und nach Kanton.
+109.5 10.5
+107.1 4.5
+107 -3.5
+105.3 -6.6
+60 -28
+18.4 -35
+-5.72 -15.93 Saint Helena~St. Helena|1806-06|Even the British island receives the vaccine, although the countries are at war.|Selbst die britische Insel erhält den Impfstoff, obwohl die Länder im Krieg sind.
+-28 5
+-28 38
+-9.15 38.7 Lisbon~Lissabon|1806-08-14|In September he reports to the king. It is the first international health campaign.|Im September berichtet er dem König. Es ist die erste internationale Gesundheitskampagne.
+
+krusenstern|1803|1803–1806|sea|Adam Johann von Krusenstern · Yuri Lisyansky · Georg Heinrich von Langsdorff · Nikolai Rezanov|The first Russian voyage around the world|Die erste russische Weltumsegelung|https://raremaps.com/essay/79/the-first-russian-circumnavigation-of-the-world:-krusenstern%E2%80%99s-voyage-(1803-1806)
+29.77 59.99 Kronstadt|1803-08-07|The Baltic German captain leads the Nadezhda, Lisyansky the Neva.|Der deutschbaltische Kapitän führt die Nadeschda, Lissjanski die Newa.
+19 56.5
+12.6 55.75 Copenhagen~Kopenhagen|1803-08|Scientists come on board, among them the naturalist Tilesius.|Wissenschaftler kommen an Bord, darunter der Naturforscher Tilesius.
+11 57.8
+1.6 51.1
+-5.05 50.1
+-10.5 43.5
+-14 33
+-16.2 28.4
+-28 0
+-48.4 -27.5 Santa Catarina|1803-12|The Neva gets new masts in Brazil.|Die Newa erhält in Brasilien neue Masten.
+-60 -50
+-66 -57.5 Cape Horn~Kap Hoorn|1804-03|Fog and storms separate the two ships.|Nebel und Stürme trennen die beiden Schiffe.
+-90 -50
+-140.1 -8.92 Nuku Hiva|1804-05|The ships meet again. A Frenchman and an Englishman, both living on the island, serve as interpreters.|Die Schiffe treffen sich wieder. Ein Franzose und ein Engländer, die auf der Insel leben, dolmetschen.
+-155.6 18.7 Hawaii|1804-06|The Neva goes on to Alaska, the Nadezhda to Kamchatka.|Die Newa fährt weiter nach Alaska, die Nadeschda nach Kamtschatka.
+180 38
+160 52
+158.65 53.02 Petropavlovsk~Petropawlowsk|1804-07|Rezanov, the envoy to Japan, quarrels with Krusenstern over the command.|Resanow, der Gesandte für Japan, streitet mit Krusenstern um den Befehl.
+150 38
+137 31.5
+130.4 30.6
+129.7 32.7 Nagasaki|1804-10|After six months the shogun refuses all trade.|Nach sechs Monaten lehnt der Shogun jeden Handel ab.
+129 33.7
+131.5 36
+138.5 41
+140.8 45.8
+142.5 45.7
+144.6 49 Sakhalin~Sachalin|1805-05|He surveys the east coast and takes Sakhalin wrongly for a peninsula.|Er vermisst die Ostküste und hält Sachalin irrtümlich für eine Halbinsel.
+149.5 48.3
+158.65 53.02
+150 38
+137 25
+121 20.8
+113.55 22.15 Macau|1805-11|Both ships sell their furs in Canton.|Beide Schiffe verkaufen ihre Pelze in Kanton.
+109.5 10.5
+107.1 4.5
+107 -3.5
+105.3 -6.6
+60 -28
+18 -35.5
+-5.72 -15.93
+-28 5
+-30 45
+-14 59.5
+-2.1 59.75
+0 59.5
+6 57.8
+11 57.8
+12.7 56
+19 56.5
+29.77 59.99 Kronstadt|1806-08-19|After three years the captain brings his ship home with hardly any losses, rare for the time.|Nach drei Jahren bringt der Kapitän sein Schiff fast ohne Verluste heim, eine Seltenheit in dieser Zeit.
+
+burckhardt|1809|1809–1817|land|Johann Ludwig Burckhardt (Sheikh Ibrahim)|The Swiss who found Petra|Der Schweizer, der Petra fand|https://blog.nationalmuseum.ch/en/2024/08/johan-ludwig-burckhardt-an-intrepid-swiss-explorer/
+14.51 35.9 Malta|1809|The young man from Basel travels for the African Association in London. He now calls himself Sheikh Ibrahim.|Der junge Basler reist für die African Association in London. Er nennt sich nun Scheich Ibrahim.
+23 34
+35.9 36.1
+37.16 36.2 Aleppo|1809|For more than two years he learns Arabic and studies the Quran.|Mehr als zwei Jahre lernt er Arabisch und studiert den Koran.
+38.27 34.55 Palmyra||He is robbed on the way to the ruins.|Auf dem Weg zu den Ruinen wird er ausgeraubt.
+36.3 33.51 Damascus~Damaskus|1812-06|He starts south through today’s Jordan.|Er bricht durch das heutige Jordanien nach Süden auf.
+35.7 31.18
+35.44 30.33 Petra|1812-08-22|He says he wants to sacrifice a goat at Aaron’s tomb. So he is the first European in centuries to see the rock city.|Er gibt vor, am Grab Aarons eine Ziege opfern zu wollen. So sieht er als erster Europäer seit Jahrhunderten die Felsenstadt.
+33.8 29.9
+31.25 30.05 Cairo~Kairo|1812-09|The caravan to the Niger, his real goal, does not come.|Die Karawane zum Niger, seinem eigentlichen Ziel, kommt nicht.
+32.9 24.09
+31.63 22.34 Abu Simbel|1813-03-22|He sees four giant statues almost buried in sand.|Er sieht vier fast im Sand versunkene Riesenstatuen.
+32.9 24.09
+33.98 17.7
+33.43 16.69 Shendi~Schendi|1814|In the Sudan he sees the slave market and describes it as a witness.|Im Sudan sieht er den Sklavenmarkt und beschreibt ihn als Augenzeuge.
+37.33 19.1
+38.4 20.8
+39.17 21.49
+39.83 21.42 Mecca~Mekka|1814-09|After an examination in the Quran he takes part in the pilgrimage.|Nach einer Prüfung im Koran nimmt er an der Pilgerfahrt teil.
+39.61 24.47 Medina|1815-01|He lies ill for months.|Monatelang liegt er krank.
+38.06 24.09
+34.3 27.7
+31.25 30.05 Cairo~Kairo|1817-10-15|He dies of dysentery at 32, before the caravan to the Niger leaves. His books appear after his death.|Er stirbt mit 32 Jahren an der Ruhr, bevor die Karawane zum Niger aufbricht. Seine Bücher erscheinen nach seinem Tod.
+
+stanhope|1810|1810–1813|land|Lady Hester Stanhope · Michael Bruce · Charles Meryon|An English lady rides into Palmyra|Eine englische Lady reitet in Palmyra ein|https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/stanhope-hester-1776-1839
+-1.1 50.75 Portsmouth|1810-02|The niece of Prime Minister Pitt leaves England with her doctor Meryon. She never returns.|Die Nichte des Premierministers Pitt verlässt England mit ihrem Arzt Meryon. Sie kehrt nie zurück.
+-6 48.8
+-10 40
+-5.35 36.13 Gibraltar|1810|She meets the rich young Michael Bruce, who becomes her companion.|Sie trifft den reichen jungen Michael Bruce, der ihr Gefährte wird.
+11 37.5
+14.51 35.9
+21.5 36.2
+23.6 37.93
+23.73 37.98 Athens~Athen|1810|Lord Byron greets her with a jump into the sea, as the story goes.|Lord Byron begrüßt sie der Erzählung nach mit einem Sprung ins Meer.
+23.6 37.9
+25.9 39.9
+28.97 41.01 Constantinople~Konstantinopel|1810–1811|She stays for about a year and dresses as she likes.|Etwa ein Jahr bleibt sie und kleidet sich, wie es ihr gefällt.
+25.9 39.9
+27.8 35.9 Rhodes~Rhodos|1811-11|The ship sinks off the island and she loses everything. From now on she wears Turkish men’s clothes.|Das Schiff sinkt vor der Insel, sie verliert alles. Von nun an trägt sie türkische Männerkleidung.
+29.88 31.25
+31.25 30.05 Cairo~Kairo|1812|Muhammad Ali receives her with honours.|Muhammad Ali empfängt sie mit Ehren.
+31.8 31.4
+34.75 32.05
+35.23 31.78 Jerusalem|1812|Bedouin escorts lead her party through the Holy Land.|Beduinen geleiten ihre Gruppe durch das Heilige Land.
+36.3 33.51 Damascus~Damaskus|1812-09|She rides into the city unveiled, against all advice.|Gegen alle Warnungen reitet sie unverschleiert in die Stadt.
+38.27 34.55 Palmyra|1813-03|She is the first European woman known to have reached the ruins. The Bedouin welcome her like a queen.|Als erste bekannte Europäerin erreicht sie die Ruinen. Die Beduinen empfangen sie wie eine Königin.
+35.78 34.02
+35.37 33.56
+35.57 33.58 Djoun~Dschun|1821|She settles in the hills above Sidon, takes in refugees and dies here in poverty in 1839.|Sie lässt sich in den Bergen über Sidon nieder, nimmt Flüchtlinge auf und stirbt hier 1839 verarmt.
+
+kotzebue|1815|1815–1818|sea|Otto von Kotzebue · Adelbert von Chamisso · Louis Choris · Johann Friedrich Eschscholtz|With a poet to the Pacific and the Bering Strait|Mit einem Dichter in den Pazifik und zur Beringstraße|https://www.encyclopedia.com/people/history/explorers-travelers-and-conquerors-biographies/otto-von-kotzebue
+29.77 59.99 Kronstadt|1815-07-30|The small brig Rurik looks for a passage north of America. The poet Chamisso joins as naturalist in Copenhagen.|Die kleine Brigg Rurik sucht eine Durchfahrt nördlich von Amerika. In Kopenhagen kommt der Dichter Chamisso als Naturforscher an Bord.
+19 56.5
+12.6 55.75
+11 57.8
+1.6 51.1
+-4.15 50.33
+-10.5 43.5
+-14 33
+-16.2 28.4
+-28 0
+-48.4 -27.5
+-60 -50
+-66 -57.5 Cape Horn~Kap Hoorn|1816-01-22|The Rurik comes round the cape in heavy seas.|In schwerer See umrundet die Rurik das Kap.
+-82 -50
+-73.05 -36.7 Concepción|1816-02|Chamisso collects plants in Chile.|Chamisso sammelt Pflanzen in Chile.
+-109.4 -27.1 Easter Island~Osterinsel|1816-03|The islanders do not let the men land. An American ship had kidnapped people here.|Die Bewohner lassen die Männer nicht an Land. Ein amerikanisches Schiff hatte hier Menschen entführt.
+-145 -15.5 Tuamotu|1816-04|Kotzebue charts several atolls.|Kotzebue kartiert mehrere Atolle.
+180 5
+169 11
+163 40
+158.65 53.02 Petropavlovsk~Petropawlowsk|1816-06|The ship is made ready for the ice.|Das Schiff wird für das Eis vorbereitet.
+165 56
+180 61
+-168.7 65.6
+-163.2 66.4 Kotzebue Sound|1816-08|He hopes for the passage, but finds a closed bay. Chamisso sees ground ice with mammoth bones.|Er hofft auf die Durchfahrt, findet aber eine geschlossene Bucht. Chamisso sieht Bodeneis mit Mammutknochen.
+-168.7 65.6
+-169 62
+-168.5 54.2
+-166.6 53.95 Unalaska|1816-09|Chamisso learns about whales from the Aleuts, who carve models for him.|Chamisso lernt von den Aleuten, die ihm Wale als Modelle schnitzen.
+-122.8 37.75
+-122.45 37.8 San Francisco|1816-10|He names the California poppy Eschscholzia after his friend, the ship’s doctor.|Den Kalifornischen Mohn nennt er nach seinem Freund, dem Schiffsarzt, Eschscholzia.
+-157.9 21.27 Honolulu|1816-11|King Kamehameha welcomes the guests.|König Kamehameha empfängt die Gäste.
+180 14
+170.1 9.45 Wotje|1817-01|On the Marshall Islands Chamisso’s friend Kadu teaches him the language and customs.|Auf den Marshallinseln lehrt Chamissos Freund Kadu ihn Sprache und Sitten.
+180 45
+-168.5 54.2
+-170.3 63 Bering Sea~Beringmeer|1817-07|Ice and an injury in a storm make Kotzebue give up the second attempt.|Eis und eine Verletzung im Sturm lassen Kotzebue den zweiten Versuch aufgeben.
+-166 54.7
+-165 54.15
+-163.5 53
+-157.4 21.5
+-157.9 21.27
+180 14
+144.6 13.4
+122 19.6
+120.5 14.3 Manila|1817-12|The ship is repaired in the Philippines.|Auf den Philippinen wird das Schiff überholt.
+109 8
+107 -3.5
+105.3 -6.6
+60 -28
+18.4 -34.2
+-5.72 -15.93
+-28 5
+-28 40
+-6 48.8
+1.6 51.1
+6 57.8
+11 57.8
+12.7 56
+19 56.5
+29.77 59.99 Saint Petersburg~Sankt Petersburg|1818-08-03|Chamisso’s diary of the voyage is still read today.|Chamissos Tagebuch der Reise wird bis heute gelesen.
+
+martius|1817|1817–1820|land|Carl Friedrich Philipp von Martius · Johann Baptist von Spix|Two Bavarians in the forests of Brazil|Zwei Bayern in den Wäldern Brasiliens|https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/martius-karl-friedrich-philipp-von
+13.77 45.65 Trieste~Triest|1817-04-10|They sail with the fleet that takes Archduchess Leopoldine to her marriage in Brazil.|Sie segeln mit der Flotte, die Erzherzogin Leopoldine zur Hochzeit nach Brasilien bringt.
+13.3 44.9
+18.5 40
+18 36
+11 37.6
+-5.6 35.95
+-28 5
+-43.17 -22.95 Rio de Janeiro|1817-07|The botanist Martius and the zoologist Spix explore the forests near the capital.|Der Botaniker Martius und der Zoologe Spix erkunden die Wälder bei der Hauptstadt.
+-46.63 -23.55 São Paulo|1817-12-31|With mules they turn north into the interior.|Mit Maultieren ziehen sie nach Norden ins Landesinnere.
+-43.51 -20.39 Ouro Preto|1818|They see the gold mines of Minas Gerais.|Sie sehen die Goldminen von Minas Gerais.
+-43.6 -18.24 Diamantina|1818|The diamond district is closed to strangers, but they have permits.|Der Diamantenbezirk ist für Fremde gesperrt, doch sie haben Erlaubnis.
+-44.4 -15
+-38.51 -12.97 Salvador|1818-11-10|They rest from the hard way through the dry inland.|Sie erholen sich vom harten Weg durch das trockene Hinterland.
+-40.5 -9.4
+-42.1 -7
+-44.3 -2.53 São Luís|1819-06|In the drought of the northeast they nearly died of thirst.|In der Dürre des Nordostens waren sie fast verdurstet.
+-47 -0.3
+-48.5 -1.45 Belém|1819-07-25|The mouth of the Amazon is the start of the last great part.|Die Mündung des Amazonas ist der Anfang des letzten großen Abschnitts.
+-51.6 -1.5
+-54.71 -2.43 Santarém|1819-09-19|Rowers from Indigenous villages take the boat upriver.|Ruderer aus indigenen Dörfern bringen das Boot flussaufwärts.
+-60.02 -3.13
+-64.71 -3.35 Tefé|1819-11-26|They separate. Spix goes to the border of Peru, Martius up the Japurá.|Sie trennen sich. Spix reist zur Grenze Perus, Martius den Japurá hinauf.
+-67.5 -1.85
+-72.2 -0.6 Araracuara|1820-01|High falls on the Japurá stop Martius.|Hohe Wasserfälle am Japurá halten Martius auf.
+-67.5 -1.85
+-64.71 -3.35
+-60.02 -3.13 Manaus|1820-03-11|The friends meet again.|Die Freunde treffen sich wieder.
+-54.71 -2.43
+-51.6 -1.5
+-48.5 -1.45
+-48 0.2
+-30 25
+-9.15 38.6
+-3.7 40.42
+2.17 41.38
+7.75 48.58
+11.58 48.14 Munich~München|1820-12|They bring 6,500 plants and thousands of animals. They also took Indigenous children, two of whom died in Munich.|Sie bringen 6.500 Pflanzen und Tausende Tiere mit. Auch indigene Kinder nahmen sie mit, zwei davon starben in München.
+
+csoma|1819|1819–1831|land|Sándor Kőrösi Csoma|A Hungarian walks to the Himalaya for words|Ein Ungar wandert für Wörter in den Himalaja|https://whowaswho-indology.info/1415/csoma-de-koros-alexander/
+23.72 46.31 Nagyenyed|1819-11|From today’s Aiud in Transylvania he sets out on foot to find the origin of the Hungarians.|Vom heutigen Aiud in Siebenbürgen geht er zu Fuß los, um die Herkunft der Ungarn zu finden.
+26.1 44.43 Bucharest~Bukarest|1820-01-01|He tries in vain to learn Turkish.|Vergeblich versucht er, Türkisch zu lernen.
+23.32 42.7
+26.03 40.72
+25.7 39
+28 36
+29.88 31.25 Alexandria|1820-02|Plague drives him on to Syria.|Die Pest treibt ihn weiter nach Syrien.
+34.3 34.3
+35.75 35.5
+37.16 36.2
+43.13 36.34
+44.4 33.34 Baghdad~Bagdad|1820-07-22|He goes on in Asian dress under the name Skander Beg.|In asiatischer Kleidung und unter dem Namen Skander Beg zieht er weiter.
+51.42 35.69 Tehran~Teheran|1820-10-14|British diplomats help him for months.|Britische Diplomaten helfen ihm monatelang.
+59.6 36.3 Mashhad~Maschhad|1821-03-01|War keeps him here until autumn.|Der Krieg hält ihn hier bis zum Herbst fest.
+64.42 39.77 Bukhara~Buchara|1821-11-18|Rumours of a Russian army make him turn south.|Gerüchte über ein russisches Heer lassen ihn nach Süden abbiegen.
+66.9 36.76
+69.18 34.53 Kabul|1822-01-06|He travels on with French officers in the service of the Sikhs.|Er reist mit französischen Offizieren im Dienst der Sikhs weiter.
+74.34 31.55 Lahore|1822-03-11|His goal is Yarkand, by way of Kashmir and Ladakh.|Sein Ziel ist Jarkand, über Kaschmir und Ladakh.
+74.8 34.09
+77.58 34.16 Leh|1822-06-09|The road north is too dangerous. William Moorcroft persuades him to study Tibetan.|Der Weg nach Norden ist zu gefährlich. William Moorcroft überzeugt ihn, Tibetisch zu lernen.
+76.99 33.66 Zangla|1823-06|With the lama Sangye Phuntsog he works through the winter in an unheated cell.|Mit dem Lama Sangye Phuntsog arbeitet er den Winter hindurch in einer ungeheizten Zelle.
+76.97 32
+76.99 30.97 Subathu|1824-11-26|The British first take him for a spy, then they support him.|Die Briten halten ihn erst für einen Spion, dann unterstützen sie ihn.
+77.18 33.27 Phuktal|1825|A second stay in the monastery follows.|Ein zweiter Aufenthalt im Kloster folgt.
+78.45 31.68 Kanam|1827|For three years he finishes his dictionary and grammar.|In drei Jahren vollendet er Wörterbuch und Grammatik.
+77.2 28.6
+83.01 25.31
+88.36 22.57 Calcutta~Kalkutta|1831-04|His Tibetan dictionary of 1834 founds a new field of study. He dies in Darjeeling in 1842 on the way to Lhasa.|Sein tibetisches Wörterbuch von 1834 begründet ein neues Fach. 1842 stirbt er in Darjeeling auf dem Weg nach Lhasa.
+
+caillie|1827|1827–1828|land|René Caillié|A baker’s son reaches Timbuktu and returns|Ein Bäckersohn erreicht Timbuktu und kehrt zurück|https://numerabilis.u-paris.fr/ressources/pdf/sfhm/hsm/HSMx1982x016x004/HSMx1982x016x004x0273.pdf
+-14.29 10.94 Kakondy|1827-04-19|Caillié, with no support from Paris, joins a caravan near today’s Boké. He says he is an Egyptian on the way home.|Ohne Unterstützung aus Paris schließt sich Caillié nahe dem heutigen Boké einer Karawane an. Er gibt sich als heimkehrender Ägypter aus.
+-11.5 10.7
+-9.31 10.38 Kankan|1827-06|He crosses the upper Niger.|Er überquert den oberen Niger.
+-7.05 9.55 Tiémé|1827-08-03|Scurvy and a wounded foot keep him for five months. An old woman nurses him.|Skorbut und ein wunder Fuß halten ihn fünf Monate fest. Eine alte Frau pflegt ihn.
+-4.55 13.91 Djenné|1828-03|He enjoys the hospitality of the rich trading town.|Er genießt die Gastfreundschaft der reichen Handelsstadt.
+-4.2 14.5
+-4.1 15.9
+-3 16.77 Timbuktu|1828-04-20|He finds a plain town of clay houses, not a city of gold, and secretly makes notes and drawings.|Er findet eine schlichte Stadt aus Lehmhäusern statt einer Goldstadt und macht heimlich Notizen und Zeichnungen.
+-3.9 18.9 Araouane|1828-05|With hundreds of camels the caravan crosses the Sahara.|Mit Hunderten Kamelen zieht die Karawane durch die Sahara.
+-4.98 25
+-4.28 31.28 Tafilalt|1828-07-23|Thirst was the worst part of the crossing.|Der Durst war das Schlimmste an der Durchquerung.
+-5 34.06 Fès|1828-08-12|He goes on begging along the road.|Bettelnd zieht er weiter.
+-5.81 35.79 Tangier~Tanger|1828-09-07|The French consul hides him. He wins the prize for the first European to return from Timbuktu.|Der französische Konsul versteckt ihn. Er erhält den Preis für den ersten Europäer, der aus Timbuktu zurückkehrt.
+
+lander|1830|1830|river|Richard Lander · John Lander|Two brothers find the mouth of the Niger|Zwei Brüder finden die Mündung des Niger|https://theodora.com/encyclopedia/l/richard_lemon_lander.html
+2.88 6.42 Badagry|1830-03-22|The brothers from Cornwall start inland. Richard had been here before as the servant of Hugh Clapperton.|Die Brüder aus Cornwall ziehen ins Landesinnere. Richard war schon als Diener Hugh Clappertons hier.
+3.45 8.95
+4.52 10.2 Bussa|1830-06-17|Here Mungo Park had died in 1806. They look for his papers in vain.|Hier war 1806 Mungo Park gestorben. Vergeblich suchen sie seine Papiere.
+4.75 10.85 Yauri|1830-06|The northern point of the journey.|Der nördlichste Punkt der Reise.
+4.52 10.2 Bussa|1830-09-20|In two canoes they let the river carry them south.|In zwei Kanus lassen sie sich vom Fluss nach Süden tragen.
+5.6 9
+6.76 7.8 Confluence with the Benue~Mündung des Benue|1830-10|They see the great tributary from the east.|Sie sehen den großen Nebenfluss aus dem Osten.
+6.72 6.1 Asaba|1830-11|Near here armed traders capture them. A local king takes them to the coast for a ransom. The place is approximate.|Hier in der Nähe werden sie von bewaffneten Händlern gefangen. Ein König bringt sie gegen Lösegeld zur Küste. Der Ort ist ungefähr.
+6.4 5.3
+6.07 4.3 Mouth of the Nun~Mündung des Nun|1830-11|The Niger flows into the Atlantic. The old question is answered.|Der Niger mündet in den Atlantik. Die alte Frage ist beantwortet.
+8.78 3.76 Fernando Po|1830-12-01|From the island they return to England in 1831.|Von der Insel kehren sie 1831 nach England zurück.
+
+leichhardt|1844|1844–1845|land|Ludwig Leichhardt · John Gilbert · Harry Brown · Charley Fisher|From Queensland to the north coast of Australia|Von Queensland an die Nordküste Australiens|https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/friedrich-wilhelm-ludwig-leichhardt
+150.7 -26.66 Jimbour|1844-10-01|The Prussian naturalist leaves the last farm. Two Aboriginal guides, Harry Brown and Charley Fisher, are in the party.|Der preußische Naturforscher verlässt die letzte Farm. Zwei Aborigines, Harry Brown und Charley Fisher, führen die Gruppe.
+149.6 -25.2
+148.3 -23
+147 -20.7 Burdekin|1845-04|They follow the river, which Leichhardt names after a sponsor.|Sie folgen dem Fluss, den Leichhardt nach einer Förderin benennt.
+144.4 -18.4
+142 -15.9 Mitchell River|1845-06-28|John Gilbert, a collector of birds, is killed in a night attack.|Der Vogelsammler John Gilbert wird bei einem nächtlichen Überfall getötet.
+140.8 -17.8
+137.5 -16.5
+135.7 -15.5
+134.73 -14.73 Roper River|1845-10|Three horses drown. Leichhardt has to leave most of his plants behind.|Drei Pferde ertrinken. Leichhardt muss die meisten Pflanzen zurücklassen.
+132.9 -12.7
+132.17 -11.37 Port Essington|1845-12-17|After more than 4,800 km they reach the British post. In 1848 he disappears on a new journey across the continent.|Nach mehr als 4.800 km erreichen sie den britischen Posten. 1848 verschwindet er auf einer neuen Reise durch den Kontinent.
+
+wallin|1845|1845|land|Georg August Wallin|A Finn among the Bedouin of Arabia|Ein Finne bei den Beduinen Arabiens|https://archive.org/stream/jstor-3698106/3698106_djvu.txt
+31.25 30.05 Cairo~Kairo|1845-04-12|The scholar from the Åland Islands travels as the doctor Abd al-Wali.|Der Gelehrte von den Åland-Inseln reist als Arzt Abd al-Wali.
+32.55 30.05
+33.75 29.9 Nakhl~Nachl|1845-04-17|He crosses Sinai on the pilgrim road.|Er durchquert den Sinai auf der Pilgerstraße.
+35.73 30.2 Ma’an|1845-04-30|He describes the town and the tribes around it.|Er beschreibt die Stadt und die Stämme der Umgebung.
+35.56 30.53
+37.6 31 Wadi Sirhan|1845-05-22|Here he rides with the Bedouin from well to well. The place is approximate.|Hier reitet er mit Beduinen von Brunnen zu Brunnen. Der Ort ist ungefähr.
+39.87 29.81 Al-Jawf~Dschauf|1845-05-25|He stays for three months and collects poems.|Drei Monate bleibt er und sammelt Gedichte.
+40.93 28 Jubbah~Dschubba|1845-09-04|Behind him lies the sand desert of the Nefud.|Hinter ihm liegt die Sandwüste Nefud.
+41.7 27.52 Ha’il|1845-09-20|He is the first European to describe the seat of the Rashidi princes.|Als Erster aus Europa beschreibt er den Sitz der Raschidi-Fürsten.
+39.61 24.47 Medina|1845|With Persian pilgrims he joins the pilgrimage.|Mit persischen Pilgern schließt er sich der Wallfahrt an.
+39.83 21.42 Mecca~Mekka|1845-12|He sees the holy city, but later writes little about it.|Er sieht die heilige Stadt, schreibt später aber wenig darüber.
+
+barth|1850|1850–1855|land|Heinrich Barth · James Richardson · Adolf Overweg|Five years between Tripoli and Timbuktu|Fünf Jahre zwischen Tripolis und Timbuktu|https://www.deutsche-biographie.de/sfz69405.html
+13.19 32.89 Tripoli~Tripolis|1850-03-24|The Hamburg scholar joins a British expedition led by James Richardson.|Der Hamburger Gelehrte schließt sich einer britischen Expedition unter James Richardson an.
+13.92 25.92 Murzuk|1850-05|They prepare to cross the Sahara.|Sie bereiten die Durchquerung der Sahara vor.
+10.18 24.96 Ghat|1850-07|Alone on a mountain, Barth loses his way and almost dies of thirst.|Allein auf einem Berg verirrt sich Barth und verdurstet fast.
+8.5 19.5
+7.99 16.97 Agadez|1850-10|He writes down the history of the town.|Er schreibt die Geschichte der Stadt auf.
+8.52 12 Kano|1851-02|He draws the great market town. Richardson dies in March on another road.|Er zeichnet die große Marktstadt. Richardson stirbt im März auf einem anderen Weg.
+13.57 12.92 Kukawa|1851-04|Barth takes over the lead, near Lake Chad.|Nahe dem Tschadsee übernimmt Barth die Leitung.
+12.47 9.2 Yola|1851-06|On the way he sees the upper Benue.|Unterwegs sieht er den oberen Benue.
+13.57 12.92 Kukawa|1852-09|Overweg, the first European to sail Lake Chad, dies in his arms.|Overweg, der als erster Europäer den Tschadsee befuhr, stirbt in seinen Armen.
+8.99 12.99
+5.24 13.06 Sokoto|1853|He reads the chronicles of the Fulani rulers.|Er liest die Chroniken der Fulbe-Herrscher.
+2.1 13.51
+-0.03 14.03
+-3 16.77 Timbuktu|1853-09-07|Sheikh al-Bakkai protects him for more than half a year against those who want him dead.|Scheich al-Bakkai schützt ihn mehr als ein halbes Jahr vor denen, die seinen Tod wollen.
+-0.04 16.27
+2.1 13.51
+8.52 12
+13.57 12.92
+13 19
+13.92 25.92
+13.19 32.89 Tripoli~Tripolis|1855-08|After more than 15,000 km he is home again. His five volumes treat Africa’s history with respect.|Nach mehr als 15.000 km ist er zurück. Seine fünf Bände behandeln Afrikas Geschichte mit Achtung.
+
+pfeiffer-2|1851|1851–1855|sea|Ida Pfeiffer|A Viennese woman’s second journey around the world|Die zweite Weltreise einer Wienerin|https://www.deutsche-biographie.de/pnd118740792.html
+0.1 51.48 London|1851-05|At 53 Ida Pfeiffer leaves alone, with little money.|Mit 53 Jahren bricht Ida Pfeiffer allein und mit wenig Geld auf.
+1.3 51.2
+-6 48.8
+-14 42
+-20 28
+-28 5
+-30 -20
+18.4 -33.9 Cape Town~Kapstadt|1851-08|Inland Africa is too expensive, so she chooses Asia.|Das Innere Afrikas ist zu teuer, deshalb wählt sie Asien.
+60 -30
+105.3 -6.6
+107.5 -3
+103.85 1.27 Singapore~Singapur|1851-11|She collects insects in the forests of the island.|In den Wäldern der Insel sammelt sie Insekten.
+110.35 1.75
+110.35 1.56 Sarawak|1851-12|On Borneo she lives with the Dayak and finds them honest and kind.|Auf Borneo lebt sie bei den Dayak und findet sie ehrlich und gut.
+111.5 0.6
+109.33 -0.03 Pontianak|1852-02|She has crossed the west of the island by river.|Sie hat den Westen der Insel auf Flüssen durchquert.
+107.5 -3
+106.82 -6.13
+105.3 -6.6
+100.35 -0.95 Padang|1852-07|On Sumatra she enters the land of the Batak, where no European woman had been.|Auf Sumatra geht sie ins Land der Batak, in dem noch keine Europäerin war.
+99 1.9 Batak country~Land der Batak|1852-08|Threatened with being eaten, she jokes that her flesh is too old and tough.|Als man droht, sie zu essen, scherzt sie, ihr Fleisch sei zu alt und zäh.
+100.35 -0.95
+105.3 -6.6
+112.8 -6.3
+119.4 -5.14 Makassar|1853|She travels on Celebes and in the Moluccas.|Sie bereist Celebes und die Molukken.
+125 -5.8
+128.1 -3.8 Ambon|1853|She sends plants and animals to museums in Vienna and Berlin.|Sie schickt Pflanzen und Tiere an Museen in Wien und Berlin.
+125 -5.8
+112.8 -6.3
+106.82 -6.13
+107 -3.5
+107.1 4.5
+109.5 10.5
+121 20.6
+180 40
+-122.45 37.8 San Francisco|1853-09|She has crossed the Pacific for free. The gold town does not please her.|Den Pazifik hat sie kostenlos überquert. Die Goldstadt gefällt ihr nicht.
+-110.5 21.5
+-79.5 7
+-81.2 -4
+-77.3 -12.1 Lima|1854|In Ecuador she then climbs into the Andes near Chimborazo.|In Ecuador steigt sie danach nahe dem Chimborazo in die Anden.
+-81.2 -4
+-79.9 -2.2
+-78.51 -0.22 Quito|1854-04|A plan to go down the Amazon fails.|Der Plan, den Amazonas hinabzufahren, scheitert.
+-79.9 -2.2
+-79.5 7
+-79.6 9.5
+-85.5 21.5
+-89.6 28.8
+-90.07 29.95 New Orleans|1854|She condemns the slavery she sees.|Sie verurteilt die Sklaverei, die sie sieht.
+-89.15 37
+-90.2 38.63
+-87.62 41.89
+-74 40.71 New York|1854|After Niagara and the great lakes she sails for home.|Nach den Niagarafällen und den Großen Seen fährt sie heim.
+-30 46
+-6 49
+1.3 51.2
+0.1 51.48 London|1855|Later she travels to Madagascar, falls ill and dies in Vienna in 1858.|Später reist sie nach Madagaskar, erkrankt und stirbt 1858 in Wien.
+
+burton-mecca|1853|1853|land|Richard Francis Burton|In disguise to Medina and Mecca|Verkleidet nach Medina und Mekka|https://www.ebsco.com/research-starters/history/richard-francis-burtons-journey-mecca/
+-1.4 50.9 Southampton|1853-04-03|Burton leaves as a Persian and later becomes an Afghan doctor.|Burton reist als Perser ab und wird später zum afghanischen Arzt.
+-1.3 50.3
+-6 48.8
+-10 40
+-5.6 35.95
+11 37.5
+29.88 31.25 Alexandria|1853-04|He practises prayers and manners.|Er übt Gebete und Umgangsformen.
+31.25 30.05 Cairo~Kairo|1853|In an inn he prepares for weeks.|In einer Herberge bereitet er sich wochenlang vor.
+32.55 29.95 Suez|1853-07|He boards an overcrowded pilgrim ship.|Er besteigt ein überfülltes Pilgerschiff.
+33.6 28.2
+38.06 24.09 Yanbu|1853-07|With a wounded foot he goes on by camel.|Mit verletztem Fuß zieht er auf dem Kamel weiter.
+39.61 24.47 Medina|1853-07-25|He stays for a month and makes secret sketches.|Einen Monat bleibt er und zeichnet heimlich.
+40.4 21.9
+39.83 21.42 Mecca~Mekka|1853-09-12|He sees the Kaaba. Discovery could have cost him his life. Others such as Varthema and Burckhardt had been here before.|Er sieht die Kaaba. Eine Entdeckung hätte ihn das Leben kosten können. Andere wie Varthema und Burckhardt waren vor ihm hier.
+39.17 21.49 Jeddah~Dschidda|1853-09|A ship takes him back to Egypt.|Ein Schiff bringt ihn nach Ägypten zurück.
+
+burton-speke|1857|1857–1859|land|Richard Francis Burton · John Hanning Speke · Sidi Mubarak Bombay|To the great lakes of East Africa|Zu den großen Seen Ostafrikas|https://www.encyclopedia.com/people/history/explorers-travelers-and-conquerors-biographies/sir-richard-francis-burton
+39.19 -6.16 Zanzibar~Sansibar|1857-06|The British officers look for the source of the Nile. Bombay, a freed slave, becomes their most important guide.|Die britischen Offiziere suchen die Quelle des Nils. Bombay, ein befreiter Sklave, wird ihr wichtigster Führer.
+38.9 -6.43
+37.67 -6.82
+36 -6.3
+32.83 -5.03 Kazeh~Kaseh|1857-11-07|Arab traders in today’s Tabora tell them of three lakes.|Arabische Händler im heutigen Tabora berichten ihnen von drei Seen.
+29.68 -4.91 Ujiji~Udschidschi|1858-02|They see Lake Tanganyika. Burton can hardly walk, Speke is almost blind.|Sie sehen den Tanganjikasee. Burton kann kaum gehen, Speke ist fast blind.
+32.83 -5.03 Kazeh~Kaseh|1858-06|Burton stays to rest and Speke goes north without him.|Burton ruht sich aus, Speke geht ohne ihn nach Norden.
+32.9 -2.55 Lake Victoria~Victoriasee|1858-08-03|Speke is sure that this is the source of the Nile. Burton does not believe him, and the friends become enemies.|Speke ist sicher, dass hier der Nil entspringt. Burton glaubt ihm nicht, und aus Freunden werden Feinde.
+32.83 -5.03
+36 -6.3
+37.67 -6.82
+38.9 -6.43
+39.19 -6.16 Zanzibar~Sansibar|1859-03|Speke reaches London first and reports alone.|Speke erreicht London zuerst und berichtet allein.
+
+novara|1857|1857–1859|sea|Bernhard von Wüllerstorf-Urbair · Karl von Scherzer · Ferdinand von Hochstetter · Georg von Frauenfeld|Austria sails around the world|Österreich segelt um die Welt|https://istrianet.org/istria/navigation/sea/ships/navy/novara/1857_0330global-trip.htm
+13.77 45.65 Trieste~Triest|1857-04-30|The frigate Novara leaves with seven scientists. Alexander von Humboldt had written advice for them.|Die Fregatte Novara bricht mit sieben Wissenschaftlern auf. Alexander von Humboldt hatte Ratschläge für sie verfasst.
+13.3 44.9
+18.5 40
+18 36
+11 37.6
+-5.35 36.1 Gibraltar|1857-05-20|The first stop.|Die erste Station.
+-16.9 32.6 Madeira|1857-06|The scientists collect plants on the island.|Die Forscher sammeln Pflanzen auf der Insel.
+-28 5
+-43.17 -22.95 Rio de Janeiro|1857-08-05|Emperor Pedro II, a cousin of the Austrian emperor, takes an interest in the voyage.|Kaiser Pedro II., ein Cousin des österreichischen Kaisers, interessiert sich für die Reise.
+18.4 -33.9 Cape Town~Kapstadt|1857-10-02|Hochstetter studies the rocks.|Hochstetter untersucht die Gesteine.
+77.53 -38.72 Saint Paul Island~Sankt-Paul-Insel|1857-11-19|They survey the lonely volcanic island for over two weeks.|Mehr als zwei Wochen vermessen sie die einsame Vulkaninsel.
+80 -10
+80.1 5.95 Ceylon|1858-01-08|The ship enters the harbour of Galle.|Das Schiff läuft in den Hafen von Galle ein.
+82.3 6.5
+80.35 13.1 Madras|1858-01-30|India is still at war after the great uprising.|In Indien herrscht nach dem großen Aufstand noch Krieg.
+93.55 7.9 Nicobar Islands~Nikobaren|1858-02-23|For a month they study the islands, on which Austria once had a trading post.|Einen Monat erforschen sie die Inseln, auf denen Österreich einst einen Handelsposten hatte.
+95 6.4
+103.85 1.2 Singapore~Singapur|1858-04-15|The port is growing fast.|Der Hafen wächst schnell.
+107.2 -3
+106.82 -6.1 Batavia|1858-05-05|Hochstetter and others climb volcanoes on Java.|Hochstetter und andere besteigen Vulkane auf Java.
+107 -3.5
+109.5 7
+119.5 13.8
+120.6 14.4 Manila|1858-06|The frigate visits the Spanish Philippines.|Die Fregatte besucht die spanischen Philippinen.
+119.5 16
+114.17 22.25 Hong Kong~Hongkong|1858-07-05|China has just signed the Treaty of Tianjin.|China hat gerade den Vertrag von Tianjin unterschrieben.
+119.5 24
+122.4 30.8
+121.8 31.35 Shanghai|1858-07-25|The heat makes many men ill.|Die Hitze macht viele Männer krank.
+125.5 28
+158.1 6.8 Pohnpei|1858-09-18|A short landing in the Caroline Islands.|Eine kurze Landung auf den Karolinen.
+162.9 -8.4 Sikaiana|1858-10|The people of the atoll trade with the crew.|Die Bewohner des Atolls handeln mit der Mannschaft.
+164.5 -12.5
+157 -26
+151.25 -33.83 Sydney|1858-11-05|The ship is repaired in dry dock.|Das Schiff wird im Trockendock überholt.
+165 -34
+173.5 -34.1
+175.3 -35.9
+174.8 -36.83 Auckland|1858-12-22|Hochstetter stays and makes the first geological map of New Zealand. Two Māori travel to Vienna with the ship.|Hochstetter bleibt und zeichnet die erste geologische Karte Neuseelands. Zwei Māori reisen mit nach Wien.
+180 -33
+-149.57 -17.52 Tahiti|1859-02|The stay in the French protectorate lasts two weeks.|Der Aufenthalt im französischen Protektorat dauert zwei Wochen.
+-148.6 -18.4
+-120 -40
+-71.65 -33.02 Valparaíso|1859-04-17|News of a coming war in Italy calls the ship home.|Die Nachricht vom drohenden Krieg in Italien ruft das Schiff heim.
+-78 -52
+-66 -57.5
+-55 -54
+-30 -20
+-28 5
+-32 35
+-10 36.4
+-5.35 36.1
+11 37.6
+18 36
+18.5 40
+13.3 44.9
+13.77 45.65 Trieste~Triest|1859-08-26|The collections fill Vienna’s museums. From coca leaves brought by Scherzer, Albert Niemann isolates cocaine.|Die Sammlungen füllen Wiens Museen. Aus Kokablättern, die Scherzer mitbrachte, isoliert Albert Niemann Kokain.
+
+speke|1860|1860–1863|land|John Hanning Speke · James Augustus Grant · Sidi Mubarak Bombay|To the outflow of the Nile|Zum Ausfluss des Nils|https://www.encyclopedia.com/people/history/explorers-travelers-and-conquerors-biographies/john-hanning-speke
+39.19 -6.16 Zanzibar~Sansibar|1860-09|Speke wants to prove that the Nile flows from Lake Victoria.|Speke will beweisen, dass der Nil aus dem Victoriasee fließt.
+38.9 -6.43
+37.67 -6.82
+32.83 -5.03 Kazeh~Kaseh|1861-01|War on the caravan roads holds them up for months.|Krieg an den Karawanenwegen hält sie monatelang auf.
+31.3 -1.75 Karagwe|1861-11|King Rumanika is a generous host. Grant stays with a bad leg.|König Rumanika ist ein großzügiger Gastgeber. Grant bleibt mit krankem Bein zurück.
+31.6 -0.6
+32.55 0.28 Buganda|1862-02|King Mutesa keeps Speke at his court, near today’s Kampala, for almost five months.|König Mutesa hält Speke fast fünf Monate an seinem Hof nahe dem heutigen Kampala fest.
+33.19 0.43 Ripon Falls~Ripon-Fälle|1862-07-28|He stands where the Nile leaves the lake. The falls lie under a reservoir today.|Er steht dort, wo der Nil den See verlässt. Die Fälle liegen heute in einem Stausee.
+31.75 1.7
+32.3 2.25
+31.66 4.9 Gondokoro|1863-02-15|They meet Samuel and Florence Baker, who have come up the river to look for them.|Sie treffen Samuel und Florence Baker, die ihnen flussaufwärts entgegengekommen sind.
+30.45 9.5
+32.5 15.6 Khartoum~Khartum|1863-03|“The Nile is settled”, he reports to London.|„Der Nil ist geklärt“, meldet er nach London.
+32.9 24.09
+31.25 30.05 Cairo~Kairo|1863-06|Doubts remain until Stanley sails around the lake in 1875. Speke dies in a shooting accident in 1864.|Zweifel bleiben, bis Stanley 1875 den See umfährt. Speke stirbt 1864 bei einem Jagdunfall.
+
+stuart|1861|1861–1862|land|John McDouall Stuart · William Kekwick · Frederick Waterhouse|Across Australia from south to north|Durch Australien von Süd nach Nord|https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/stuart-john-mcdouall
+138.6 -34.93 Adelaide|1861-10|The Scot starts for the sixth time into the interior.|Der Schotte bricht zum sechsten Mal ins Landesinnere auf.
+138.4 -31.6
+136.1 -28.7
+134.2 -25.2
+133.8 -23.7 Centre~Mitte|1862-03|He passes the mountains he had discovered in 1860 near today’s Alice Springs.|Er zieht durch das Gebirge nahe dem heutigen Alice Springs, das er 1860 entdeckt hatte.
+134 -21.5
+134.2 -19.65
+133.55 -17.65 Newcastle Waters|1862-04|Dense scrub had stopped him here a year before. Now he finds a way around it.|Dichter Busch hatte ihn hier ein Jahr zuvor aufgehalten. Nun findet er einen Weg herum.
+133.4 -15.8
+132.9 -14.7
+131.6 -12.25 Chambers Bay|1862-07-24|He washes his face and hands in the Indian Ocean.|Er wäscht sich Gesicht und Hände im Indischen Ozean.
+132.9 -14.7
+133.55 -17.65
+134 -21.5
+133.8 -23.7
+136.1 -28.7
+138.4 -31.6
+138.6 -34.93 Adelaide|1862-12-17|Nearly blind and carried part of the way, he brings all his men home. The telegraph line of 1872 follows his route.|Fast blind und streckenweise getragen, bringt er alle Männer heim. Die Telegrafenlinie von 1872 folgt seinem Weg.
+
+baker|1861|1861–1865|river|Samuel White Baker · Florence Baker|A couple finds Lake Albert|Ein Paar findet den Albertsee|https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/florence-baker
+31.25 30.05 Cairo~Kairo|1861-04-15|Florence, born in Transylvania, had escaped an Ottoman slave market with Baker’s help. She goes with him everywhere.|Florence aus Siebenbürgen war mit Bakers Hilfe einem osmanischen Sklavenmarkt entkommen. Sie begleitet ihn überallhin.
+32.9 24.09
+33.98 18.02 Berber|1861-06|They spend a year on the rivers from Ethiopia and learn Arabic.|Ein Jahr verbringen sie an den Flüssen aus Äthiopien und lernen Arabisch.
+36.4 15.45
+35.4 14.1
+32.5 15.6 Khartoum~Khartum|1862-06-11|Six months of preparation follow in the centre of the slave trade.|Im Zentrum des Sklavenhandels folgen sechs Monate Vorbereitung.
+30.45 9.5
+31.66 4.9 Gondokoro|1863-02|Speke and Grant tell them of another lake in the west.|Speke und Grant berichten ihnen von einem weiteren See im Westen.
+32.7 3.9
+32.1 2.25 Bunyoro|1864-01|King Kamrasi delays them and even asks for Florence. She survives a sunstroke.|König Kamrasi hält sie hin und verlangt sogar Florence. Sie überlebt einen Sonnenstich.
+30.95 1.25 Lake Albert~Albertsee|1864-03-14|They are the first Europeans at the lake, which Baker names after the dead husband of Queen Victoria.|Als erste Europäer erreichen sie den See, den Baker nach dem verstorbenen Mann von Königin Victoria benennt.
+31.68 2.28 Murchison Falls~Murchison-Fälle|1864-04|The Nile falls through a gap only a few metres wide.|Der Nil stürzt durch einen nur wenige Meter breiten Spalt.
+32.1 2.25
+32.7 3.9
+31.66 4.9
+30.45 9.5
+32.5 15.6 Khartoum~Khartum|1865-05-05|They had been given up for dead.|Man hatte sie für tot gehalten.
+33.98 18.02
+37.33 19.1
+33.6 28.2
+32.55 29.9 Suez|1865-10|They return to England and marry. In 1869 they go back to the Nile.|Sie kehren nach England zurück und heiraten. 1869 gehen sie wieder an den Nil.
+
+tinne|1862|1862–1864|river|Alexandrine Tinne · Henriette van Capellen · Theodor von Heuglin · Hermann Steudner|A rich Dutch traveller on the White Nile|Eine reiche Niederländerin auf dem Weißen Nil|https://depthoffield.universiteitleiden.nl/0101f06en/
+31.25 30.05 Cairo~Kairo|1862-01|The heiress from The Hague travels with her mother and aunt and photographs on the way.|Die Erbin aus Den Haag reist mit Mutter und Tante und fotografiert unterwegs.
+32.9 24.09
+33.98 18.02
+32.5 15.6 Khartoum~Khartum|1862|She rents the only steamer in the town.|Sie mietet den einzigen Dampfer der Stadt.
+30.45 9.5
+31.66 4.9 Gondokoro|1862-09|Fever makes the women turn back.|Fieber zwingt die Frauen zur Umkehr.
+30.45 9.5
+32.5 15.6 Khartoum~Khartum|1863-02|With the German naturalists Heuglin and Steudner she starts for the Bahr el Ghazal.|Mit den deutschen Naturforschern Heuglin und Steudner bricht sie zum Bahr al-Ghazal auf.
+30.45 9.5
+29.1 8.45
+27.5 7.5 Bahr el Ghazal~Bahr al-Ghazal|1863-07|Steudner, her mother and two maids die of fever. The place is approximate.|Steudner, ihre Mutter und zwei Dienerinnen sterben am Fieber. Der Ort ist ungefähr.
+29.1 8.45
+30.45 9.5
+32.5 15.6 Khartoum~Khartum|1864-03|Her aunt dies here. A book on the new plants appears in Vienna.|Hier stirbt ihre Tante. Ein Buch über die neuen Pflanzen erscheint in Wien.
+37.33 19.1
+33.6 28.2
+32.55 29.9
+31.25 30.05 Cairo~Kairo|1864-12|In 1869 she is murdered on the way through the Sahara, near Murzuk.|1869 wird sie auf dem Weg durch die Sahara nahe Murzuk ermordet.
+
+vambery|1863|1863–1864|land|Ármin Vámbéry|A Hungarian linguist dressed as a dervish|Ein ungarischer Sprachforscher als Derwisch|https://www.gutenberg.org/files/41751/41751-h/41751-h.htm
+51.42 35.69 Tehran~Teheran|1863-03-28|As Reshid Efendi he joins 23 poor pilgrims on their way home to Central Asia.|Als Reschid Efendi schließt er sich 23 armen Pilgern auf dem Heimweg nach Zentralasien an.
+53.06 36.56 Sari|1863-04|They cross the Elburz mountains.|Sie überqueren das Elburs-Gebirge.
+53.9 37 Gömüshtepe~Gömüschtepe|1863-04|The Turkmen on the Caspian coast hold Persian slaves in chains.|Die Turkmenen an der Küste des Kaspischen Meeres halten persische Sklaven in Ketten.
+57 39.5
+60.36 41.38 Khiva~Chiwa|1863-06|The khan asks for his blessing. He sees the prisoners of the khan executed.|Der Khan bittet um seinen Segen. Er sieht, wie Gefangene des Khans hingerichtet werden.
+64.42 39.77 Bukhara~Buchara|1863-07|Thirst in the desert has killed one of the pilgrims.|In der Wüste ist einer der Pilger verdurstet.
+66.97 39.65 Samarkand|1863-08|The emir questions him, for a European is suspected behind the dervish.|Der Emir verhört ihn, denn man vermutet in dem Derwisch einen Europäer.
+65.8 38.86
+65.12 36.95
+62.2 34.35 Herat|1863-10|The son of the Afghan ruler cries out that he is an Englishman. Vámbéry stays calm.|Der Sohn des afghanischen Herrschers ruft, er sei ein Engländer. Vámbéry bleibt ruhig.
+59.6 36.3 Mashhad~Maschhad|1863-11|Here he can drop the disguise.|Hier kann er die Verkleidung ablegen.
+51.42 35.69 Tehran~Teheran|1864-01|London celebrates him. In Budapest he becomes a professor of Oriental languages.|London feiert ihn. In Budapest wird er Professor für orientalische Sprachen.
+
+rohlfs|1865|1865–1867|land|Gerhard Rohlfs|From the Mediterranean to the Gulf of Guinea|Vom Mittelmeer zum Golf von Guinea|https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/friedrich-gerhard-rohlfs
+13.19 32.89 Tripoli~Tripolis|1865|The man from Bremen, once a doctor in the French Foreign Legion, starts south.|Der Bremer, einst Arzt in der französischen Fremdenlegion, bricht nach Süden auf.
+9.5 30.13 Ghadames||War in the Tuareg country closes the way to the Hoggar mountains.|Krieg im Land der Tuareg versperrt den Weg ins Hoggar-Gebirge.
+13.92 25.92 Murzuk||He waits here for months.|Hier wartet er monatelang.
+12.9 18.7
+13.57 12.92 Kukawa|1866|The sultan of Bornu receives him well.|Der Sultan von Bornu nimmt ihn freundlich auf.
+9.85 10.3
+8.3 8.2 Benue||In a canoe he goes down the river. The place is approximate.|In einem Kanu fährt er den Fluss hinab. Der Ort ist ungefähr.
+6.76 7.8 Lokoja|1867|He reaches the English trading post on the Niger.|Er erreicht den englischen Handelsposten am Niger.
+4.8 9.1
+4.55 8.5
+3.95 7.38
+3.4 6.45 Lagos|1867|He is the first European known to cross Africa from the Mediterranean to the Gulf of Guinea.|Er ist der erste bekannte Europäer, der Afrika vom Mittelmeer bis zum Golf von Guinea durchquert.
+
+garnier|1866|1866–1868|river|Ernest Doudart de Lagrée · Francis Garnier · Louis Delaporte|France’s expedition up the Mekong|Frankreichs Expedition den Mekong hinauf|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/mekong-river-exploration
+106.7 10.77 Saigon|1866-06-05|France hopes for a trade road to China. Doudart de Lagrée leads six officers and scientists.|Frankreich hofft auf einen Handelsweg nach China. Doudart de Lagrée führt sechs Offiziere und Forscher.
+106.35 10.35
+104.92 11.57 Phnom Penh|1866-07|Cambodia has been a French protectorate since 1863. They also visit Angkor.|Kambodscha ist seit 1863 französisches Protektorat. Auch Angkor besuchen sie.
+106.02 13.5 Sambor rapids~Stromschnellen von Sambor|1866-07|The rapids end the dream of steamers to China. The place is approximate.|Die Stromschnellen beenden den Traum von Dampfern bis China. Der Ort ist ungefähr.
+105.85 14.9 Bassac|1866-09-11|They wait for the end of the rains and for their passports in today’s Champasak.|Im heutigen Champasak warten sie auf das Ende des Regens und auf ihre Pässe.
+104.75 16.55
+102.6 17.96 Vientiane|1867-04|The old capital lies in ruins since the war of 1828.|Die alte Hauptstadt liegt seit dem Krieg von 1828 in Trümmern.
+102.13 19.89 Luang Prabang|1867-04-29|They visit the grave of Henri Mouhot, who had made Angkor known in Europe.|Sie besuchen das Grab von Henri Mouhot, der Angkor in Europa bekannt gemacht hatte.
+100.1 20.3
+100.98 22.78 Simao|1867-10|They are in China, at last with shoes again.|Sie sind in China und haben endlich wieder Schuhe.
+102.71 25.04 Kunming|1867-12|Civil war makes the way to the upper Mekong impossible.|Der Bürgerkrieg macht den Weg zum oberen Mekong unmöglich.
+103.18 26.41 Dongchuan|1868-03-12|Doudart de Lagrée dies here while Garnier visits Dali.|Doudart de Lagrée stirbt hier, während Garnier Dali besucht.
+104.6 28.77
+106.55 29.56
+111.3 30.7
+114.3 30.55 Hankou|1868-06|On the Yangtze they reach the first steamers.|Auf dem Jangtse erreichen sie die ersten Dampfer.
+118.8 32.1
+121.5 31.4 Shanghai|1868-06-12|They bring the coffin of their leader with them.|Den Sarg ihres Leiters bringen sie mit.
+122.4 30.8
+119.5 24
+109.5 11.2
+107.05 10.3
+106.7 10.77 Saigon|1868-06-29|The journey maps thousands of kilometres and prepares French rule in Indochina.|Die Reise kartiert Tausende Kilometer und bereitet die französische Herrschaft in Indochina vor.
+
+nachtigal|1869|1869–1874|land|Gustav Nachtigal|A German doctor in the heart of the Sahara|Ein deutscher Arzt im Herzen der Sahara|https://www.deutsche-biographie.de/sfz67736.html
+13.19 32.89 Tripoli~Tripolis|1869-02-18|He carries gifts from the king of Prussia for the sultan of Bornu.|Er bringt Geschenke des Königs von Preußen für den Sultan von Bornu.
+13.92 25.92 Murzuk|1869-03-27|He meets Alexandrine Tinne, who is murdered soon after.|Er trifft Alexandrine Tinne, die bald darauf ermordet wird.
+17 21.35 Bardaï|1869-08|As the first European he enters the Tibesti mountains. Threatened and robbed, he flees back by night.|Als erster Europäer betritt er das Tibesti-Gebirge. Bedroht und beraubt flieht er bei Nacht zurück.
+13.92 25.92
+12.9 18.7
+13.57 12.92 Kukawa|1870-07-06|The sultan is pleased with the Prussian throne chair.|Der Sultan freut sich über den preußischen Thronsessel.
+18 17.3 Borku|1871|With Arab nomads he explores the dry land northeast of Lake Chad. The place is approximate.|Mit arabischen Nomaden erkundet er das trockene Land nordöstlich des Tschadsees. Der Ort ist ungefähr.
+13.57 12.92
+16.3 11 Bagirmi|1872|He sees a brutal slave raid and describes it with horror.|Er erlebt eine brutale Sklavenjagd und beschreibt sie mit Entsetzen.
+13.57 12.92
+20.83 13.83 Wadai|1873|The first two Germans who came here were killed. King Ali protects Nachtigal in Abéché.|Zwei Deutsche, die zuvor hierher kamen, wurden getötet. König Ali schützt Nachtigal in Abéché.
+25.35 13.63 Darfur|1874|He sees the sultanate months before Egypt conquers it.|Er sieht das Sultanat wenige Monate, bevor Ägypten es erobert.
+30.22 13.18
+32.5 15.6 Khartoum~Khartum|1874-08|After more than five years he is back among Europeans.|Nach mehr als fünf Jahren ist er wieder unter Europäern.
+32.9 24.09
+31.25 30.05 Cairo~Kairo|1874-11|In 1884 he raises the German flag in Togo and Cameroon, the start of colonial rule there.|1884 hisst er in Togo und Kamerun die deutsche Flagge, der Beginn der dortigen Kolonialherrschaft.
+
+przhevalsky|1870|1870–1873|land|Nikolai Przhevalsky · Mikhail Pyltsov|A Russian officer in Mongolia and northern Tibet|Ein russischer Offizier in der Mongolei und Nordtibet|https://www.encyclopedia.com/people/science-and-technology/geography-biographies/nikolai-mikhailovich-przhevalskii
+106.45 50.35 Kyakhta~Kjachta|1870-11|With three companions and little money he enters Mongolia.|Mit drei Begleitern und wenig Geld betritt er die Mongolei.
+106.92 47.92 Urga|1870-12|He sees the holy city of the Mongols, today’s Ulaanbaatar.|Er sieht die heilige Stadt der Mongolen, das heutige Ulaanbaatar.
+114.88 40.82
+116.4 39.92 Beijing~Peking|1871-01|He gets his Chinese passports.|Er erhält seine chinesischen Pässe.
+114.88 40.82
+109.8 40.6
+105.7 38.85 Alashan|1871–1872|He hunts and collects at the edge of the Gobi.|Am Rand der Gobi jagt und sammelt er.
+101.9 37.2
+100 37.15 Kokonor|1872-10|He measures the great salt lake.|Er vermisst den großen Salzsee.
+97.4 36.3 Tsaidam~Zaidam|1872-11|He hears of wild camels and wild horses.|Er hört von wilden Kamelen und wilden Pferden.
+93 34.2 Upper Yangtze~Oberer Jangtse|1873-01|With no money and worn-out animals he turns back before Lhasa. The place is approximate.|Ohne Geld und mit erschöpften Tieren kehrt er vor Lhasa um. Der Ort ist ungefähr.
+97.4 36.3
+100 37.15
+105.7 38.85
+105.5 43.5 Gobi|1873-08|They cross the desert in the greatest heat, where no European had gone before.|In größter Hitze durchqueren sie die Wüste, wo zuvor kein Europäer gewesen war.
+106.92 47.92
+106.45 50.35 Kyakhta~Kjachta|1873-09|After 11,000 km he brings thousands of plants and animals. The wild horse named after him is found in 1878.|Nach 11.000 km bringt er Tausende Pflanzen und Tiere mit. Das nach ihm benannte Wildpferd folgt 1878.
+
+challenger|1872|1872–1876|sea|George Nares · Charles Wyville Thomson · John Murray · Rudolf von Willemoes-Suhm|The birth of deep-sea research|Die Geburt der Tiefseeforschung|https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/deep-sea-exploration-hms-challenger-expedition
+-1.1 50.75 Portsmouth|1872-12-21|The guns of HMS Challenger have made room for laboratories. Six scientists and artists are on board.|Auf der HMS Challenger sind Kanonen Laboren gewichen. Sechs Wissenschaftler und Künstler sind an Bord.
+-6 48.8
+-9.3 38.6
+-5.35 36.1 Gibraltar|1873-01|The first soundings are taken on the way.|Unterwegs werden die ersten Lotungen gemacht.
+-16.2 28.4
+-16.6 27.6
+-64.95 18.32 Saint Thomas|1873-03|From the deep Atlantic the net brings up red clay and living animals.|Aus der Tiefe des Atlantiks holt das Netz roten Ton und lebende Tiere.
+-64.8 32.3 Bermuda|1873-04|They measure the coral island from the sea floor to its top.|Sie vermessen die Koralleninsel vom Meeresboden bis zur Spitze.
+-30 38
+-24 16
+-29 -1
+-34.5 -8
+-38.5 -13.05 Salvador|1873-09|A case of yellow fever makes them leave quickly.|Ein Fall von Gelbfieber zwingt zur schnellen Abreise.
+-12.35 -37.05 Tristan da Cunha|1873-10|They rescue the German brothers Stoltenhoff, who lived for two years on Inaccessible Island.|Sie retten die deutschen Brüder Stoltenhoff, die zwei Jahre auf Inaccessible Island lebten.
+18.4 -34.2 Cape Town~Kapstadt|1873-10|The ship prepares for the ice.|Das Schiff bereitet sich auf das Eis vor.
+37.9 -46.6
+70.2 -49.4 Kerguelen|1874-01|They study seals, penguins and a cabbage that cures scurvy.|Sie erforschen Robben, Pinguine und einen Kohl gegen Skorbut.
+78 -66.6 Antarctic Circle~Polarkreis|1874-02-16|Challenger is the first steamship to cross it. Stones in the net prove that there is a continent.|Die Challenger überquert ihn als erstes Dampfschiff. Steine im Netz beweisen, dass es einen Kontinent gibt.
+95 -63.5
+143.5 -39.3
+144.9 -38.2 Melbourne|1874-03-17|Many sailors run away to the goldfields.|Viele Matrosen laufen zu den Goldfeldern davon.
+144.5 -38.8
+146.4 -39.4
+151 -37
+151.25 -33.83 Sydney|1874-04|Soundings for a telegraph cable to New Zealand follow.|Lotungen für ein Telegrafenkabel nach Neuseeland folgen.
+171 -39.5
+174.8 -41.4 Wellington|1874-06-28|A sailor is lost in a storm at the entrance.|Vor der Einfahrt geht in einem Sturm ein Matrose verloren.
+179.5 -37
+180 -30
+-175.3 -21
+180 -20.5
+178.4 -18.2 Fiji~Fidschi|1874-07|The scientists examine the reefs.|Die Forscher untersuchen die Riffe.
+168 -18
+155 -14
+143.7 -11.5
+142.4 -10.4
+138 -9.5
+132.7 -5.7
+128.1 -3.8
+125.5 0.5
+122.2 5
+121.8 8.5
+121.6 13.4
+119.5 16
+114.17 22.25 Hong Kong~Hongkong|1874-11|Nares leaves for the Arctic and Frank Thomson takes command.|Nares geht in die Arktis, Frank Thomson übernimmt das Kommando.
+119.5 16
+121.6 13.4
+121.9 9
+122.05 6.8
+126 4.8
+141 -2.2
+147.2 -1.7 Admiralty Islands~Admiralitätsinseln|1875-03|People here have hardly ever seen a European ship.|Hier hat man kaum je ein europäisches Schiff gesehen.
+143.27 11.4 Mariana Trench~Marianengraben|1875-03-23|The line runs out to 8,184 metres. The deepest place on Earth is called Challenger Deep today.|Die Leine läuft bis 8.184 Meter aus. Die tiefste Stelle der Erde heißt heute Challengertief.
+139.75 34.8
+139.65 35.4 Yokohama|1875-04|The emperor of Japan receives the officers.|Der Kaiser von Japan empfängt die Offiziere.
+139.8 34.8
+180 36
+-157.9 21.27 Honolulu|1875-07-27|They also see the lava lake of Kilauea.|Sie sehen auch den Lavasee des Kilauea.
+-155 18.5
+-149.57 -17.48 Tahiti|1875-09|On the way there Rudolf von Willemoes-Suhm from Holstein dies at 28.|Auf der Fahrt dorthin stirbt Rudolf von Willemoes-Suhm aus Holstein mit 28 Jahren.
+-110 -39
+-71.65 -33.02 Valparaíso|1875-11-19|The boilers are repaired.|Die Kessel werden repariert.
+-77 -47
+-75.8 -52.4
+-70.9 -53.4
+-68 -52.4
+-59 -51.5
+-56.2 -34.95 Montevideo|1876-02-15|The last long leg through the Atlantic begins.|Der letzte lange Abschnitt durch den Atlantik beginnt.
+-14.4 -7.95
+-24.5 15.5
+-30 38
+-6 48.8
+-1.1 50.75 Portsmouth|1876-05-24|After 127,000 km the results fill 50 volumes with thousands of new species.|Nach 127.000 km füllen die Ergebnisse 50 Bände mit Tausenden neuer Arten.
+
+stanley|1874|1874–1877|land|Henry Morton Stanley · Frank and Edward Pocock · Kalulu|Down the Congo at a terrible price|Den Kongo hinab um einen furchtbaren Preis|https://www.encyclopedia.com/people/history/explorers-travelers-and-conquerors-biographies/sir-henry-morton-stanley
+39.19 -6.16 Zanzibar~Sansibar|1874-11|The Welsh-born reporter leads more than 200 African porters and soldiers and three Englishmen.|Der in Wales geborene Reporter führt über 200 afrikanische Träger und Soldaten und drei Engländer.
+38.9 -6.43 Bagamoyo|1874-11-17|In sections they carry the boat Lady Alice.|In Teilen tragen sie das Boot Lady Alice.
+36.5 -6.2
+34.5 -4.5
+32.9 -2.55 Lake Victoria~Victoriasee|1875-03|He sails around the lake. Later he kills many inhabitants of Bumbire Island and is attacked in Britain for it.|Er umfährt den See. Später tötet er viele Bewohner der Insel Bumbire und wird dafür in Großbritannien angegriffen.
+33.6 -0.6
+32.6 0.05
+32.55 0.28 Buganda|1875-04|King Mutesa asks for Christian teachers.|König Mutesa bittet um christliche Lehrer.
+30.4 0
+31.3 -1.75
+30.2 -4
+29.68 -4.91 Ujiji~Udschidschi|1876-05|He sails around Lake Tanganyika and finds no outflow to the Nile.|Er umfährt den Tanganjikasee und findet keinen Abfluss zum Nil.
+29.3 -5.8
+26.26 -4.21 Nyangwe|1876-10|The slave trader Tippu Tip gives him an escort through the forest.|Der Sklavenhändler Tippu Tip gibt ihm Geleit durch den Wald.
+25.5 -0.8
+25.2 0.5 Stanley Falls~Stanleyfälle|1877-01|The river turns west. It is the Congo, not the Nile.|Der Strom biegt nach Westen. Es ist der Kongo, nicht der Nil.
+22.5 2.1
+18.3 0.05
+15.3 -4.27 Stanley Pool|1877-03|In the rapids below Frank Pocock and Kalulu drown.|In den Stromschnellen darunter ertrinken Frank Pocock und Kalulu.
+13.05 -5.85 Boma|1877-08-09|After 999 days fewer than half have survived. Later he opens the country for King Leopold II, whose rule costs millions of lives.|Nach 999 Tagen hat weniger als die Hälfte überlebt. Später erschließt er das Land für König Leopold II., dessen Herrschaft Millionen Leben kostet.
+
+brazza|1875|1875–1878|river|Pierre Savorgnan de Brazza · Noël Ballay · Alfred Marche|Up the Ogooué without conquest|Den Ogooué hinauf ohne Eroberung|https://www.encyclopedia.com/people/history/african-history-biographies/pierre-paul-francois-camille-savorgnan-de-brazza
+9.45 0.39 Libreville|1875-10|The French officer born in Rome leaves with 12 Senegalese sailors.|Der in Rom geborene französische Offizier bricht mit 12 senegalesischen Matrosen auf.
+9.2 0.3
+8.65 -0.7
+10.23 -0.7 Lambaréné|1876|Canoes of the Galwa and Okande take them up the rapids.|Kanus der Galwa und Okande bringen sie die Stromschnellen hinauf.
+11.95 -0.1
+12.72 -0.82
+13.55 -1.6 Poubara Falls~Poubara-Fälle|1877|The river ends in falls. It does not lead into the heart of Africa.|Der Fluss endet in Wasserfällen. Ins Herz Afrikas führt er nicht.
+14.9 -1.6
+15.6 -1.5 Alima|1878-07|On the Alima they are shot at and turn back, not knowing that the Congo is near.|Auf dem Alima werden sie beschossen und kehren um, ohne zu wissen, dass der Kongo nahe ist.
+13.55 -1.6
+11.95 -0.1
+10.23 -0.7
+8.65 -0.7
+9.2 0.3
+9.45 0.39 Libreville|1878-11|In 1880 the Makoko signs a treaty with him that founds French Congo. In 1905 he reports on the crimes of colonial rule there.|1880 schließt der Makoko mit ihm den Vertrag, der Französisch-Kongo begründet. 1905 berichtet er über die Verbrechen der Kolonialherrschaft dort.
+
+serpapinto|1877|1877–1879|land|Alexandre de Serpa Pinto · Hermenegildo Capelo · Roberto Ivens|From Angola to Durban|Von Angola nach Durban|https://s2a3.org.za/bio/Biograph_final.php?serial=2548
+13.23 -8.81 Luanda|1877-08|Portugal sends three officers to explore the land between its colonies.|Portugal schickt drei Offiziere, um das Land zwischen seinen Kolonien zu erkunden.
+12.9 -8.9
+13.4 -12.57
+13.41 -12.58 Benguela|1877-11|In the highlands Capelo and Ivens go their own way.|Im Hochland gehen Capelo und Ivens eigene Wege.
+16.95 -12.4 Bié|1878-03|Serpa Pinto goes on ill and alone with his porters.|Krank und allein mit seinen Trägern zieht Serpa Pinto weiter.
+23.02 -15.25 Lealui|1878-08|His camp in the Lozi kingdom is attacked and most porters run away.|Sein Lager im Reich der Lozi wird überfallen, die meisten Träger fliehen.
+24.3 -17.5
+25.26 -17.79 Impalila|1878-10|The family of the French missionary Coillard saves him.|Die Familie des französischen Missionars Coillard rettet ihn.
+25.86 -17.92 Victoria Falls~Victoriafälle|1878-11|He measures the falls while two men hold him by a rope.|Er vermisst die Fälle, während zwei Männer ihn an einem Seil halten.
+26.55 -23.03 Shoshong|1878-12-31|King Khama helps him.|König Khama hilft ihm.
+28.19 -25.75 Pretoria|1879-02|British troops are gathering for the war against the Zulu.|Britische Truppen sammeln sich für den Krieg gegen die Zulu.
+31.03 -29.86 Durban|1879-04-19|He has crossed the south of Africa from the Atlantic to the Indian Ocean.|Er hat den Süden Afrikas vom Atlantik zum Indischen Ozean durchquert.
+
+blunt|1878|1878–1879|land|Lady Anne Blunt · Wilfrid Scawen Blunt|Lord Byron’s granddaughter rides to Ha’il|Lord Byrons Enkelin reitet nach Ha’il|https://www.gutenberg.org/files/42215/42215-h/42215-h.htm
+36.3 33.51 Damascus~Damaskus|1878-12-13|The couple travel openly as Europeans, as guests of the Bedouin.|Das Paar reist offen als Europäer und als Gäste der Beduinen.
+36.71 32.49 Salkhad~Salchad|1878-12|They pass through the land of the Druze.|Sie ziehen durch das Land der Drusen.
+37.48 31.4 Kaf|1879-01|In the Wadi Sirhan robbers attack them, then beg their pardon.|Im Wadi Sirhan greifen Räuber sie an und bitten dann um Verzeihung.
+39.87 29.81 Al-Jawf~Dschauf|1879-01|They rest in the oasis before the desert.|In der Oase vor der Wüste rasten sie.
+40.93 28 Jubbah~Dschubba|1879-01|Lady Anne finds the red Nefud beautiful and rides through it on horseback.|Lady Anne findet die rote Nefud schön und durchquert sie zu Pferd.
+41.7 27.52 Ha’il|1879-01-24|Emir Ibn Rashid shows them his famous horses.|Emir Ibn Raschid zeigt ihnen seine berühmten Pferde.
+44.33 32
+44.4 33.34 Baghdad~Bagdad|1879-03-06|They come with Persian pilgrims. Lady Anne is the first European woman to describe central Arabia. Her stud saves old Arabian bloodlines.|Sie kommen mit persischen Pilgern. Lady Anne beschreibt als erste Europäerin Zentralarabien. Ihr Gestüt bewahrt alte Araberlinien.
+
+stevens|1884|1884–1886|land|Thomas Stevens|Around the world on a high-wheel bicycle|Auf dem Hochrad um die Welt|https://www.wheelsofthepast.org/1884-thomas-stevens-ride
+-122.42 37.77 San Francisco|1884-04-22|The Englishman from Berkhamsted takes socks, a spare shirt, a raincoat and a revolver.|Der Engländer aus Berkhamsted nimmt Socken, ein Ersatzhemd, einen Regenmantel und einen Revolver mit.
+-119.8 39.5
+-111.9 40.76
+-104.8 41.14 Cheyenne|1884-06|He must carry the wheel over long stretches of the Rocky Mountains.|Über weite Strecken der Rocky Mountains muss er das Rad tragen.
+-95.94 41.26
+-87.62 41.8
+-78.88 42.89
+-71.06 42.36 Boston|1884-08-04|He is the first to cross North America on a bicycle.|Als Erster hat er Nordamerika mit dem Fahrrad durchquert.
+-69 41.8
+-30 48
+-9.5 51.1
+-6 52
+-3 53.42 Liverpool|1885-05-04|After the winter he starts through Europe.|Nach dem Winter beginnt die Fahrt durch Europa.
+-0.6 51.76
+0.4 50.75
+1.08 49.93
+2.35 48.86
+7.75 48.58
+11.58 48.14
+16.37 48.21 Vienna~Wien|1885-05|Cyclists’ clubs greet him on the way.|Unterwegs begrüßen ihn Radfahrervereine.
+20.46 44.82
+23.32 42.7
+28.97 41.01 Constantinople~Konstantinopel|1885-07|He rests before Asia.|Vor Asien ruht er sich aus.
+32.86 39.93
+41.27 39.9
+46.29 38.08
+51.42 35.69 Tehran~Teheran|1885-09-30|He spends the winter as a guest of the shah.|Als Gast des Schahs verbringt er den Winter.
+59.6 36.3
+61.5 33.2 Afghan border~Afghanische Grenze|1886|The Afghans arrest him and send him back to Persia. The place is approximate.|Die Afghanen nehmen ihn fest und schicken ihn nach Persien zurück. Der Ort ist ungefähr.
+59.6 36.3
+51.42 35.69
+49.9 37.3
+49.9 40.36
+41.65 41.65
+28.97 41.01
+25.9 39.9
+28.3 34.5
+32.3 31.35
+32.55 29.9
+33.6 28.2
+43.3 12.55
+66.9 24.75
+67.01 24.86 Karachi|1886-07|By ship he has gone around Afghanistan.|Mit dem Schiff hat er Afghanistan umgangen.
+74.34 31.55
+77.21 28.61
+83.01 25.31
+88.36 22.57 Calcutta~Kalkutta|1886-09|On the Grand Trunk Road he rides well in the great heat.|Auf der Grand Trunk Road kommt er trotz großer Hitze gut voran.
+88.2 21.5
+95 6.3
+104 1.25
+114.17 22.25 Hong Kong~Hongkong|1886-10|In southern China an angry crowd throws stones at him.|In Südchina wirft eine wütende Menge Steine nach ihm.
+113.26 23.13
+115.9 28.7
+121.5 31.4
+129.86 32.74
+135.5 34.69
+139.65 35.45 Yokohama|1886-12-17|After about 21,700 km on the wheel he takes a steamer home.|Nach etwa 21.700 km auf dem Rad fährt er mit dem Dampfer heim.
+
+teleki|1887|1887–1888|land|Sámuel Teleki · Ludwig von Höhnel|A Hungarian count and an Austrian officer at Lake Turkana|Ein ungarischer Graf und ein österreichischer Offizier am Turkanasee|https://www.europeansineastafrica.co.uk/_site/custom/database/default.asp?a=viewIndividual&pid=2&person=1897
+38.98 -5.43 Pangani|1887-02|Hundreds of porters go with Count Teleki. Crown Prince Rudolf supports the journey.|Hunderte Träger begleiten Graf Teleki. Kronprinz Rudolf unterstützt die Reise.
+37.7 -3.4 Kilimanjaro~Kilimandscharo|1887-06|Teleki climbs to about 5,300 metres.|Teleki steigt bis auf etwa 5.300 Meter.
+36.8 -1.3
+37.3 -0.3 Mount Kenya~Mount Kenia|1887-10|As the first European he climbs high on its slopes, to about 4,300 metres. There are fights with the Kikuyu.|Als erster Europäer steigt er hoch hinauf, bis etwa 4.300 Meter. Mit den Kikuyu kommt es zu Kämpfen.
+36 0.5
+36.6 2.4 Lake Turkana~Turkanasee|1888-03-05|They name the huge lake after Crown Prince Rudolf. Local people had shown them the way.|Den riesigen See nennen sie nach Kronprinz Rudolf. Einheimische hatten ihnen den Weg gewiesen.
+36.6 3.9
+36.9 4.6 Lake Chew Bahir~Chew-Bahir-See|1888-04|They call it Lake Stefanie after the crown princess. It is mostly dry today.|Sie nennen ihn Stefaniesee nach der Kronprinzessin. Heute ist er meist trocken.
+36.6 2.4
+36 0.5
+36.8 -1.3
+39.67 -4.06 Mombasa|1888-10|Many porters have died of hunger and disease. Höhnel’s maps are the first of the region.|Viele Träger sind an Hunger und Krankheit gestorben. Höhnels Karten sind die ersten der Gegend.
+
+marsden|1891|1891|land|Kate Marsden|An English nurse rides to the lepers of Yakutia|Eine englische Krankenschwester reitet zu den Leprakranken Jakutiens|https://rn-journal.com/journal-of-nursing/an-outstanding-journey-of-a-british-nurse-to-the-yakut-lepers-in-siberia
+37.62 55.75 Moscow~Moskau|1891-02-01|With the support of Empress Maria Fyodorovna she starts by sledge. She wants to find a herb said to cure leprosy.|Mit Unterstützung der Zarin Maria Fjodorowna startet sie im Schlitten. Sie sucht ein Kraut, das Lepra heilen soll.
+55.97 54.74
+63.05 57.67 Irbit|1891-02|She wears so many clothes that three men must lift her into the sledge.|Sie trägt so viele Kleider, dass drei Männer sie in den Schlitten heben müssen.
+73.37 54.99
+84.97 56.49
+92.87 56.01
+104.28 52.29 Irkutsk|1891-04|A committee for the sick is founded.|Ein Komitee für die Kranken wird gegründet.
+105.75 54
+119.8 60
+129.73 62.03 Yakutsk~Jakutsk|1891-06|On a cargo boat she comes down the Lena.|Auf einem Lastkahn kommt sie die Lena herab.
+121.63 63.75 Vilyuysk~Wiljuisk|1891-07|On horseback through bogs and burning forests she finds sick people living as outcasts in huts.|Zu Pferd durch Sümpfe und brennende Wälder findet sie Kranke, die als Ausgestoßene in Hütten leben.
+129.73 62.03
+119.8 60
+105.75 54
+104.28 52.29
+84.97 56.49
+37.62 55.75 Moscow~Moskau|1891-12|She collects money for a hospital, which opens in 1897. Critics doubted her story and hurt her reputation.|Sie sammelt Geld für ein Krankenhaus, das 1897 öffnet. Kritiker zweifelten an ihrem Bericht und schadeten ihrem Ruf.
+
+eberhardt|1897|1897–1904|land|Isabelle Eberhardt|A young woman from Geneva becomes a Sahara nomad|Eine junge Genferin wird Nomadin in der Sahara|https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/eberhardt-isabelle-1877-1904
+6.14 46.2 Geneva~Genf|1897-05|At 20 she leaves with her mother for Algeria. Both become Muslims.|Mit 20 Jahren geht sie mit ihrer Mutter nach Algerien. Beide werden Muslimas.
+5.37 43.3
+7.77 36.9 Bône|1897-11|Her mother dies in the port, today’s Annaba.|In der Hafenstadt, dem heutigen Annaba, stirbt ihre Mutter.
+10.18 36.8 Tunis|1899|In men’s clothes and as Si Mahmoud she rides into the desert.|In Männerkleidung und als Si Mahmoud reitet sie in die Wüste.
+5.73 34.85
+6.87 33.37 El Oued|1900-08|She lives with the soldier Slimène Ehnni and joins a Sufi brotherhood.|Sie lebt mit dem Soldaten Slimène Ehnni und tritt einem Sufi-Orden bei.
+7.05 33.5 Béhima|1901-01-29|A man attacks her with a sabre. In court she asks for mercy for him. The French expel her.|Ein Mann greift sie mit dem Säbel an. Vor Gericht bittet sie um Gnade für ihn. Die Franzosen weisen sie aus.
+5.73 34.85
+6.61 36.37
+7.75 36.9
+5.37 43.3 Marseille|1901-10-17|She marries Ehnni and may return as a French citizen.|Sie heiratet Ehnni und darf als Französin zurückkehren.
+3.06 36.77 Algiers~Algier|1902|She writes stories and newspaper reports about the life of the poor.|Sie schreibt Erzählungen und Zeitungsberichte über das Leben der Armen.
+-0.6 35.6
+-0.58 32.75 Aïn Sefra|1904-10-21|A flash flood in the desert kills her at 27. Her writings are saved from the mud.|Eine Sturzflut in der Wüste tötet sie mit 27 Jahren. Ihre Texte werden aus dem Schlamm gerettet.
+
+mannerheim|1906|1906–1908|land|Carl Gustaf Emil Mannerheim · Paul Pelliot|A Finnish spy rides across Asia|Ein finnischer Spion reitet durch Asien|https://idp.bl.uk/newsletters/spring-2000/
+72.34 40.78 Andijan~Andischan|1906-07-29|The colonel in Russian service travels as a scholar and starts together with the Frenchman Paul Pelliot.|Der Oberst in russischen Diensten reist als Gelehrter und startet zusammen mit dem Franzosen Paul Pelliot.
+75.99 39.47 Kashgar~Kaschgar|1906-08|The two do not get on and separate.|Die beiden verstehen sich nicht und trennen sich.
+77.24 38.42
+79.93 37.12 Khotan~Hotan|1906-12|He buys old manuscripts and measures distances.|Er kauft alte Handschriften und misst Entfernungen.
+77.24 38.42
+75.99 39.47
+80.26 41.17 Aksu|1907-03|He leads his horse over the icy Muzart Pass.|Er führt sein Pferd über den vereisten Muzart-Pass.
+81.32 43.92 Kulja~Kuldscha|1907-04|Among the Kalmyks he photographs people and festivals.|Bei den Kalmücken fotografiert er Menschen und Feste.
+86.57 42.06
+87.62 43.83 Ürümqi|1907-07|He counts soldiers and studies the Chinese reforms.|Er zählt Soldaten und untersucht die chinesischen Reformen.
+89.19 42.95
+93.51 42.83 Hami|1907-10|The road through the Gobi begins.|Der Weg durch die Gobi beginnt.
+94.66 40.14 Dunhuang|1907-11-14|He hunts instead of visiting the caves with their famous library.|Statt die Höhlen mit der berühmten Bibliothek zu besuchen, geht er auf die Jagd.
+98.29 39.8
+103.83 36.06 Lanzhou|1908-02|After the ride through Gansu he rests for a month.|Nach dem Ritt durch Gansu ruht er einen Monat.
+108.94 34.27
+112.55 37.87
+113.59 39.01 Wutai Shan|1908-06|He meets the 13th Dalai Lama and gives him his pistol.|Er trifft den 13. Dalai Lama und schenkt ihm seine Pistole.
+111.67 40.82
+114.88 40.82
+116.4 39.92 Beijing~Peking|1908-07|After 14,000 km he writes his military report. Later he leads Finland as marshal and president.|Nach 14.000 km schreibt er seinen Militärbericht. Später führt er Finnland als Marschall und Präsident.
+
+bell|1913|1913–1914|land|Gertrude Bell · Fattuh of Aleppo|Alone to the emirs of Ha’il|Allein zu den Emiren von Ha’il|https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/bell-gertrude-1868-1926
+36.3 33.51 Damascus~Damaskus|1913-12-16|The archaeologist leaves without a permit, with 17 camels and her servant Fattuh.|Die Archäologin bricht ohne Genehmigung auf, mit 17 Kamelen und ihrem Diener Fattuh.
+36.6 32
+36.01 31.3
+37.2 29.2
+38.5 27.9
+41.7 27.52 Ha’il|1914-02-25|She is held as a guest and prisoner for almost two weeks, then may photograph the town.|Fast zwei Wochen wird sie als Gast und Gefangene festgehalten, dann darf sie die Stadt fotografieren.
+44.33 32
+44.4 33.34 Baghdad~Bagdad|1914-03|She knows the tribes of the desert better than any other European.|Sie kennt die Stämme der Wüste besser als alle anderen Europäer.
+40.5 33.6
+38.27 34.55
+36.3 33.51 Damascus~Damaskus|1914-05|After the war she helps to draw the borders of Iraq and founds its museum.|Nach dem Krieg wirkt sie an den Grenzen des Irak mit und gründet dessen Museum.
+
+alcock|1919|1919|air|John Alcock · Arthur Whitten Brown|The first non-stop flight across the Atlantic|Der erste Nonstopflug über den Atlantik|https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/alcock-sir-john-william
+-52.71 47.56 St. John’s|1919-06-14|The heavy Vickers Vimy barely clears the trees in Newfoundland.|Die schwere Vickers Vimy kommt in Neufundland nur knapp über die Bäume.
+-32 51 Mid-Atlantic~Mitte des Atlantiks|1919-06-15|Fog, ice and a spin close to the waves almost end the flight. The place is approximate.|Nebel, Eis und ein Trudeln bis dicht über die Wellen beenden fast den Flug. Der Ort ist ungefähr.
+-10.02 53.44 Clifden|1919-06-15|After about 16 hours they land in an Irish bog that looked like a meadow.|Nach etwa 16 Stunden landen sie in einem irischen Moor, das wie eine Wiese aussah.
+
+karlin|1919|1919–1927|sea|Alma M. Karlin|Eight years around the world with a typewriter|Acht Jahre um die Welt mit einer Schreibmaschine|https://lasko.info/en/alma-follow-the-globetrotter-around-celje-and-lasko/who-is-alma/
+15.26 46.23 Celje|1919-11-24|The writer from today’s Slovenia speaks about ten languages and earns her way by teaching and writing.|Die Schriftstellerin aus dem heutigen Slowenien spricht etwa zehn Sprachen und verdient sich die Reise mit Unterricht und Schreiben.
+8.93 44.41
+3.5 41.5
+-5.6 35.95
+-60.5 13
+-79.6 9.6
+-79.53 8.95
+-79.5 7
+-81.2 -4
+-77.3 -12.1 Peru|1920|She is disappointed by the land of the Inca and is attacked several times.|Das Land der Inka enttäuscht sie, mehrmals wird sie überfallen.
+-81.2 -4
+-79.5 7
+-79.53 8.95 Panama|1920|She works as a court interpreter.|Sie arbeitet als Gerichtsdolmetscherin.
+-79.5 7
+-105.8 20
+-110.5 22
+-122.45 37.8 San Francisco|1921-08|The next steamer goes to Hawaii.|Der nächste Dampfer fährt nach Hawaii.
+-157.9 21.27 Honolulu|1921|She teaches languages and saves for Japan.|Sie gibt Sprachunterricht und spart für Japan.
+-158.6 21.1
+180 34
+139.8 34.8
+139.75 35.6 Tokyo~Tokio|1922|She works at the German embassy and loves the country.|Sie arbeitet an der deutschen Botschaft und liebt das Land.
+139.8 34.8
+130.4 30.8
+129.2 34.8
+126.6 37.4
+121.6 38.5
+117.9 38.9
+116.4 39.92 Beijing~Peking|1923|After Korea she sees China in the time of the warlords.|Nach Korea sieht sie China in der Zeit der Warlords.
+121.5 31.4
+121.5 25.2 Taiwan|1923|She travels to the Indigenous people of the mountains.|Sie reist zu den Ureinwohnern in den Bergen.
+119.5 23.6
+121 20.6
+126.8 12.5
+129 0
+131 -9.5
+142.4 -10.5
+145.8 -15
+154 -25
+151.25 -33.83 Australia~Australien|1924|She collects plants and objects on every stop.|Bei jedem Halt sammelt sie Pflanzen und Gegenstände.
+174 -34
+174.8 -36.83
+178.4 -18.2 Fiji~Fidschi|1924|A long journey through the islands of the South Seas begins.|Eine lange Reise durch die Inseln der Südsee beginnt.
+169.5 -20.5
+167 -22.8
+166.45 -22.3 Nouméa|1925|She studies customs and beliefs on New Caledonia.|Auf Neukaledonien erforscht sie Bräuche und Glauben.
+163.5 -20.5
+160 -9.35 Solomon Islands~Salomonen|1925|She buys carvings and fights malaria.|Sie kauft Schnitzereien und kämpft mit Malaria.
+156 -8.8
+151 -11.8
+147.1 -9.5 New Guinea~Neuguinea|1926|Weak from fever and hunger, she turns west.|Geschwächt von Fieber und Hunger wendet sie sich nach Westen.
+142.4 -10.4
+125 -9.8
+114.5 -9.2
+105 -6.7
+106.82 -6.13 Java|1926|After Sumatra she goes on to Siam and Burma.|Nach Sumatra reist sie weiter nach Siam und Birma.
+107 -3.5
+104.4 1.4
+100.55 13.4
+100.5 13.75
+96.16 16.8
+88.2 21.5
+88.36 22.4 Calcutta~Kalkutta|1927|News of her mother’s illness calls her home from India.|Die Nachricht von der Krankheit der Mutter ruft sie aus Indien heim.
+77.21 28.61
+67.01 24.86
+59 21.5
+45 12.2
+38 20
+33.6 28.2
+32.55 29.9
+32.3 31.35
+18.5 40
+13.3 44.9
+13.77 45.65
+15.26 46.23 Celje|1927-12|Her travel books in German sell very well. Under German occupation she is arrested and later joins the partisans.|Ihre deutschen Reisebücher verkaufen sich sehr gut. Unter deutscher Besatzung wird sie verhaftet und geht später zu den Partisanen.
+
+fawcett|1925|1925|land|Percy Fawcett · Jack Fawcett · Raleigh Rimell|Lost on the way to the city of Z|Verschollen auf dem Weg zur Stadt Z|https://www.spikeislandcork.ie/percy-fawcett/
+-56.1 -15.6 Cuiabá|1925-04-20|The British officer believes in a lost city in the forest. His son Jack and Jack’s friend go with him.|Der britische Offizier glaubt an eine verlorene Stadt im Wald. Sein Sohn Jack und dessen Freund begleiten ihn.
+-54.5 -14.3 Bakairi post~Bakairi-Posten|1925-05|The helpers go with them for the first weeks. The place is approximate.|Helfer begleiten sie in den ersten Wochen. Der Ort ist ungefähr.
+-54.6 -11.72 Dead Horse Camp|1925-05-29|From here he writes his last letter: “You need have no fear of any failure.” Nobody knows what happened then. The place is uncertain.|Von hier schreibt er den letzten Brief: „Du musst keine Angst vor einem Scheitern haben.“ Niemand weiß, was dann geschah. Der Ort ist unsicher.
+
+stinnes|1927|1927–1929|land|Clärenore Stinnes · Carl-Axel Söderström|Around the world by car|Mit dem Auto um die Welt|https://www.museumoftravel.org/index.php/en/globetrotters/repertory-1850-1945/3163-stinnes-claerenore
+8.68 50.11 Frankfurt|1927-05-25|The racing driver takes a standard Adler car, a lorry, two mechanics and the Swedish cameraman Söderström.|Die Rennfahrerin nimmt einen serienmäßigen Adler, einen Lastwagen, zwei Mechaniker und den schwedischen Kameramann Söderström mit.
+16.37 48.21
+20.46 44.82
+23.32 42.7
+28.97 41.01
+32.86 39.93
+36.3 33.51 Damascus~Damaskus|1927-07|From here the cars cross the desert to Baghdad.|Von hier fahren die Wagen durch die Wüste nach Bagdad.
+44.4 33.34
+51.42 35.69
+46.29 38.08
+44.8 41.7
+44.68 43.03
+39.7 47.23
+37.62 55.75 Moscow~Moskau|1927-09|One mechanic gives up. The roads end in mud.|Ein Mechaniker gibt auf. Die Straßen enden im Schlamm.
+49.1 55.8
+60.6 56.84
+82.93 55.03
+104.28 52.29 Irkutsk|1928-01|They wait ten weeks in the Siberian winter until Lake Baikal is frozen.|Zehn Wochen warten sie im sibirischen Winter, bis der Baikalsee zugefroren ist.
+105.9 51.75 Lake Baikal~Baikalsee|1928-01|They drive over the cracking ice.|Sie fahren über das krachende Eis.
+107.6 51.83
+106.92 47.92
+114.88 40.82
+116.4 39.92 Beijing~Peking|1928-03|They have crossed the Gobi among bandits.|Sie haben die Gobi zwischen Räuberbanden durchquert.
+117.7 38.98
+121.6 38.4
+126 33.5
+130.9 33.95
+135.5 34.69
+139.65 35.45 Tokyo~Tokio|1928|A ship takes them by Hawaii to South America.|Ein Schiff bringt sie über Hawaii nach Südamerika.
+139.8 34.8
+180 30
+-157.9 21.2
+-118.3 33.7
+-110.5 21.5
+-81.8 5
+-81.6 -4.5
+-77.15 -12.05 Lima|1928-08|In the Andes they blast rocks with dynamite and pull the car up by hand.|In den Anden sprengen sie Felsen mit Dynamit und ziehen den Wagen von Hand hinauf.
+-72 -15.5
+-68.15 -16.5
+-65.75 -19.58
+-65.4 -24.8
+-58.4 -34.6 Buenos Aires|1928-11|They almost died of thirst on the way.|Unterwegs wären sie fast verdurstet.
+-68.85 -32.89
+-71.6 -33.05
+-77.3 -12.2
+-81.8 -4.5
+-81.8 5
+-110.5 21.5
+-118.25 33.8 Los Angeles|1929|In North America the roads are good.|In Nordamerika sind die Straßen gut.
+-112 40.76
+-87.62 41.8
+-83.05 42.33
+-77.04 38.9 Washington|1929-05|President Hoover receives them.|Präsident Hoover empfängt sie.
+-74 40.71
+-69 41
+-6 49.4
+0.1 49.49
+2.35 48.86
+6.96 50.94
+13.4 52.52 Berlin|1929-06-24|After almost 47,000 km she counts as the first person to have driven around the world. She marries Söderström.|Nach fast 47.000 km gilt sie als erster Mensch, der die Welt im Auto umrundet hat. Sie heiratet Söderström.
+
+zeppelin|1929|1929|air|Hugo Eckener · Grace Drummond-Hay · Hubert Wilkins · Karl von Wiegand|The Graf Zeppelin flies around the world|Der Graf Zeppelin fliegt um die Welt|https://www.airships.net/blog/graf-zeppelin-round-the-world-flight-august-1929/
+-74.32 40.03 Lakehurst|1929-08-07|The American publisher Hearst pays much of the flight, so it starts in New Jersey.|Der amerikanische Verleger Hearst bezahlt einen großen Teil, deshalb beginnt der Flug in New Jersey.
+-40 45
+-5 48.5
+9.48 47.66 Friedrichshafen|1929-08-10|At home on Lake Constance the airship takes fuel. The journalist Grace Drummond-Hay is the only woman on board.|Zu Hause am Bodensee tankt das Luftschiff. Die Journalistin Grace Drummond-Hay ist die einzige Frau an Bord.
+13.4 52.52
+30 58.5
+60 60.5
+90 62.5
+129.73 62.03 Yakutsk~Jakutsk|1929-08-17|Over the empty taiga they drop a wreath for German prisoners of war buried here.|Über der leeren Taiga werfen sie einen Kranz für hier begrabene deutsche Kriegsgefangene ab.
+140 55.5
+142 47
+140.2 36.05 Kasumigaura|1929-08-19|Near Tokyo a quarter of a million people wait for them.|Bei Tokio warten eine Viertelmillion Menschen auf sie.
+160 42
+180 45
+-150 44
+-122.45 37.8 San Francisco|1929-08-25|It is the first non-stop flight over the Pacific.|Es ist der erste Nonstopflug über den Pazifik.
+-118.33 33.92 Los Angeles|1929-08-26|At the start the ship just clears a power line.|Beim Start kommt das Schiff nur knapp über eine Stromleitung.
+-106.5 31.8
+-94.6 39.1
+-87.62 41.89
+-81.7 41.5
+-74.32 40.03 Lakehurst|1929-08-29|21 days after leaving, the first and only airship tour of the world is complete.|21 Tage nach dem Start ist die erste und einzige Weltumrundung eines Luftschiffs vollendet.
+-40 43
+-2 46
+9.48 47.66 Friedrichshafen|1929-09-04|The Germans count the tour from here and back.|Die Deutschen zählen die Weltfahrt von hier bis hierher.
+
+johnson|1930|1930|air|Amy Johnson|Alone from London to Australia|Allein von London nach Australien|https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/johnson-amy-1903-1941
+-0.12 51.35 Croydon|1930-05-05|The secretary and trained mechanic from Hull has about 85 hours of flying behind her. Her plane is called Jason.|Die Sekretärin und geprüfte Mechanikerin aus Hull hat rund 85 Flugstunden hinter sich. Ihr Flugzeug heißt Jason.
+16.37 48.21 Vienna~Wien|1930-05-05|The first of many short nights.|Die erste von vielen kurzen Nächten.
+28.82 40.98
+37.16 36.2 Aleppo|1930-05-07|She has come through the clouds of the Taurus mountains.|Sie ist durch die Wolken des Taurusgebirges gekommen.
+44.4 33.34 Baghdad~Bagdad|1930-05-08|A sandstorm forced her down in the desert.|Ein Sandsturm zwang sie in der Wüste zu Boden.
+56.28 27.18
+67.01 24.86 Karachi|1930-05-10|In six days she is two days faster than the record to India.|Mit sechs Tagen ist sie zwei Tage schneller als der Rekord nach Indien.
+78.57 25.45 Jhansi|1930-05-11|Out of fuel, she lands on a parade ground.|Ohne Treibstoff landet sie auf einem Exerzierplatz.
+88.36 22.57
+96.16 16.8 Rangoon~Rangun|1930-05-13|She lands in a ditch near the city. Students help to mend the wing with shirts.|Sie landet nahe der Stadt in einem Graben. Studenten helfen, den Flügel mit Hemden zu flicken.
+100.5 13.75
+100.6 7.2 Songkhla|1930-05-17|She starts from the road through a crowd of people.|Sie startet auf der Straße zwischen Menschenmengen.
+103.85 1.4 Singapore~Singapur|1930-05-18|The record is lost, but she flies on.|Der Rekord ist verloren, doch sie fliegt weiter.
+110.4 -7
+124.9 -9.1
+130.84 -12.46 Darwin|1930-05-24|She is the first woman to fly alone from Britain to Australia. She dies in 1941 as a wartime pilot.|Als erste Frau ist sie allein von Großbritannien nach Australien geflogen. 1941 stirbt sie als Pilotin im Kriegseinsatz.
+
+stark|1930|1930–1931|land|Freya Stark|To the castles of the Assassins|Zu den Burgen der Assassinen|https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/stark-freya-1893-1993
+44.4 33.34 Baghdad~Bagdad|1930|She learned Arabic from a monk in Italy and now studies Persian.|Arabisch lernte sie bei einem Mönch in Italien, nun lernt sie Persisch.
+47.07 34.31
+48.52 34.8 Hamadan|1930|She travels cheaply, with one guide and a mule.|Sie reist billig, mit einem Führer und einem Maultier.
+50 36.27 Qazvin~Qaswin|1930-05|From here she rides into the mountains.|Von hier reitet sie ins Gebirge.
+50.59 36.44 Alamut|1930-05|She studies the ruined castle and corrects the maps.|Sie untersucht die Burgruine und berichtigt die Karten.
+50.8 36.6
+51.2 36.65 Mazandaran|1931|On the second journey she finds another castle, Lambesar, and crosses the high passes to the Caspian forests. She survives malaria.|Auf der zweiten Reise findet sie mit Lambesar eine weitere Burg und überquert die Pässe zu den Wäldern am Kaspischen Meer. Sie überlebt eine Malaria.
+50 36.27
+48.3 33.5 Luristan|1931|In forbidden country she looks for bronze finds until the police take her to the border.|Im verbotenen Gebiet sucht sie Bronzefunde, bis die Polizei sie zur Grenze bringt.
+44.4 33.34 Baghdad~Bagdad|1931|“The Valleys of the Assassins” of 1934 makes her famous. She travels until old age and dies at 100.|„Die Täler der Assassinen“ von 1934 macht sie berühmt. Sie reist bis ins hohe Alter und wird 100 Jahre alt.
+
+beinhorn|1931|1931–1932|air|Elly Beinhorn|A young German flies around the world|Eine junge Deutsche fliegt um die Welt|https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/beinhorn-elly-1907
+13.4 52.48 Berlin|1931-12-04|At 24 she takes off alone in a small Klemm plane.|Mit 24 Jahren startet sie allein in einer kleinen Klemm.
+19.05 47.5
+28.82 40.98
+37.16 36.2
+44.4 33.34
+50.8 28.95 Bushehr~Buschehr|1931-12|Here she meets the pilot Moye Stephens and the writer Halliburton, who help her with the engine.|Hier trifft sie den Piloten Moye Stephens und den Schriftsteller Halliburton, die ihr mit dem Motor helfen.
+67.01 24.86
+77.21 28.61
+88.36 22.57 Calcutta~Kalkutta|1932|From India she flies to look at Mount Everest from the air.|Von Indien fliegt sie los, um den Mount Everest aus der Luft zu sehen.
+96.16 16.8
+100.5 13.75
+103.85 1.4
+106.82 -6.13
+115.2 -8.7
+124.9 -9.1
+130.84 -12.46 Darwin|1932-03|She is the second woman, after Amy Johnson, to fly alone to Australia.|Als zweite Frau nach Amy Johnson ist sie allein nach Australien geflogen.
+139.5 -20.7
+151.2 -33.87 Sydney|1932|The plane goes by ship over the Pacific.|Über den Pazifik reist das Flugzeug mit dem Schiff.
+174 -34
+180 -32
+-79.5 7
+-79.53 8.95 Panama|1932|She puts the plane together again.|Sie baut das Flugzeug wieder zusammen.
+-79.9 -2.2
+-77.03 -12.05 Lima|1932-06|She flies along the coast of South America.|Sie fliegt an der Küste Südamerikas entlang.
+-70.3 -23.6
+-70.65 -33.45 Santiago|1932|The Andes here are higher than her plane had ever flown.|Die Anden sind hier höher, als ihr Flugzeug je geflogen war.
+-68.85 -32.89
+-58.4 -34.6 Buenos Aires|1932-07|After about 31,000 km in the air she goes home by ship and in debt. Prize money helps her.|Nach rund 31.000 km in der Luft fährt sie verschuldet mit dem Schiff heim. Ein Preisgeld hilft ihr.
+
+maillart|1935|1935|land|Ella Maillart · Peter Fleming|Seven months from Beijing to Kashmir|In sieben Monaten von Peking nach Kaschmir|https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/maillart-ella-1903-1997
+116.4 39.92 Beijing~Peking|1935-02|The Swiss sailor and skier and the English reporter Fleming want to see Xinjiang, which is closed by civil war.|Die Schweizer Seglerin und Skifahrerin und der englische Reporter Fleming wollen das vom Bürgerkrieg gesperrte Xinjiang sehen.
+108.94 34.27
+103.83 36.06
+101.77 36.62 Xining|1935-03|Their papers do not allow the journey. They join a prince’s caravan.|Ihre Papiere erlauben die Reise nicht. Sie schließen sich der Karawane eines Fürsten an.
+100 36.5
+97.4 36.3 Tsaidam~Zaidam|1935-04|Through salt desert and mountains they go on with their own camels.|Mit eigenen Kamelen ziehen sie durch Salzwüste und Berge weiter.
+91 37.8
+85.53 38.14 Cherchen~Tschertschen|1935-06|They have come round the guarded roads in the south.|Sie haben die bewachten Straßen im Süden umgangen.
+79.93 37.12
+75.99 39.47 Kashgar~Kaschgar|1935-08|The British consulate offers baths and news.|Das britische Konsulat bietet Bäder und Nachrichten.
+75.4 37
+74.31 35.92
+74.8 34.09 Srinagar|1935-09|Each writes a book about it: “Forbidden Journey” and “News from Tartary”.|Beide schreiben ein Buch darüber: „Verbotene Reise“ und „Tataren-Nachrichten“.
+
+harrer|1944|1944–1946|land|Peter Aufschnaiter · Heinrich Harrer|Escape to Lhasa|Flucht nach Lhasa|https://explorersweb.com/remembering-peter-aufschnaiter/
+78.03 30.32 Dehra Dun|1944-04-29|The two Austrian climbers escape from a British internment camp. Both had joined the Nazi Party, Harrer also the SS.|Die beiden österreichischen Bergsteiger fliehen aus einem britischen Internierungslager. Beide waren in der NSDAP, Harrer auch in der SS.
+79 31.1
+79.67 31.48 Tsaparang|1944|They see the ruins of the kingdom of Guge.|Sie sehen die Ruinen des Königreichs Guge.
+80.36 31.7 Gartok|1944|An official gives them a permit for western Tibet only.|Ein Beamter gibt ihnen nur für Westtibet eine Erlaubnis.
+82.5 30.4
+85.3 28.39 Kyirong|1945|They live for months in the beautiful valley and learn Tibetan.|Monatelang leben sie in dem schönen Tal und lernen Tibetisch.
+87 30.3 Changthang~Changtang|1945-12|To avoid officials they cross the icy highland in winter. The place is approximate.|Um Beamten auszuweichen, durchqueren sie im Winter das eisige Hochland. Der Ort ist ungefähr.
+90 30.6
+91.12 29.65 Lhasa|1946-01-15|In rags they arrive and are allowed to stay. Aufschnaiter plans canals and draws the city map, Harrer teaches the young Dalai Lama.|In Lumpen kommen sie an und dürfen bleiben. Aufschnaiter plant Kanäle und zeichnet den Stadtplan, Harrer unterrichtet den jungen Dalai Lama.
+
+thesiger|1946|1946–1947|land|Wilfred Thesiger · Salim bin Kabina · Muhammad al Auf · Mabkhaut bin Arbain · Musallim bin Tafl|Across the Empty Quarter|Durch das Leere Viertel|https://web.prm.ox.ac.uk/thesiger/index.php/thesigers-journeys/11-thesigers-journeys-in-arabia-first-empty-quarter-crossing-1946-7.html
+54.09 17.02 Salalah|1946-10-25|Officially the Englishman looks for breeding places of locusts. The Bedouin make the journey possible.|Offiziell sucht der Engländer Brutplätze von Heuschrecken. Erst die Beduinen machen die Reise möglich.
+53.65 18.26 Shisr|1946-11|At the well they load water for the sands.|Am Brunnen laden sie Wasser für die Sandwüste.
+54.9 19.6 Mughshin~Mugschin|1946-11|Some companions turn back here.|Einige Begleiter kehren hier um.
+54.6 21.3 Uruq al-Shaiba~Uruq asch-Schaiba|1946-12|Muhammad al Auf leads the camels over dunes hundreds of metres high. They live on a little flour and water. The place is approximate.|Muhammad al Auf führt die Kamele über Hunderte Meter hohe Dünen. Sie leben von etwas Mehl und Wasser. Der Ort ist ungefähr.
+53.8 23 Liwa Oasis~Liwa-Oase|1946-12-14|They reach the wells at the edge of the oasis, but as an unbeliever he stays outside.|Sie erreichen die Brunnen am Rand der Oase, doch als Ungläubiger bleibt er draußen.
+55.9 22
+56.5 20
+55 17.5
+54.09 17.02 Salalah|1947-02-23|His book “Arabian Sands” is a farewell to a life that oil soon changes.|Sein Buch „Die Brunnen der Wüste“ ist ein Abschied von einem Leben, das das Öl bald verändert.
+
+bombard|1952|1952|sea|Alain Bombard · Jack Palmer|Alone across the Atlantic without provisions|Allein und ohne Vorräte über den Atlantik|https://figaronautisme.meteoconsult.fr/
+7.43 43.73 Monaco|1952-05-25|The French doctor wants to prove that castaways can live on fish, plankton and a little seawater.|Der französische Arzt will beweisen, dass Schiffbrüchige von Fisch, Plankton und etwas Meerwasser leben können.
+4.27 39.95 Menorca|1952-06|The rubber boat L’Hérétique drifts for 18 days to the Balearic Islands.|Das Schlauchboot L’Hérétique treibt 18 Tage bis zu den Balearen.
+1.5 38
+-5.81 35.85 Tangier~Tanger|1952-08|The Englishman Jack Palmer leaves the experiment.|Der Engländer Jack Palmer steigt aus dem Versuch aus.
+-7.62 33.65 Casablanca|1952-08|Bombard sails on alone.|Bombard segelt allein weiter.
+-15.4 28.15 Las Palmas|1952-10-19|He leaves although his daughter has just been born.|Er bricht auf, obwohl seine Tochter gerade geboren ist.
+-20 19
+-59.66 13.25 Barbados|1952-12-23|After 65 days he lands, 25 kilos lighter. Doctors still warn against drinking seawater.|Nach 65 Tagen landet er, 25 Kilo leichter. Ärzte warnen bis heute vor dem Trinken von Meerwasser.
+
+murphy|1963|1963|land|Dervla Murphy|From Ireland to India on a bicycle called Roz|Mit dem Fahrrad Roz von Irland nach Indien|https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/dervla-murphy
+-7.93 52.14 Lismore|1963-01|She has dreamed of this journey since her tenth birthday, when she got a bicycle and an atlas.|Von dieser Reise träumt sie seit dem zehnten Geburtstag, als sie ein Fahrrad und einen Atlas bekam.
+-6.26 53.35
+-4.6 53.33
+-0.1 51.5
+1.32 51.12
+2.37 51.03 Dunkirk~Dünkirchen|1963-01-14|Europe has one of the hardest winters of the century.|Europa erlebt einen der härtesten Winter des Jahrhunderts.
+2.35 48.86
+7.69 45.07
+13.77 45.65
+20.46 44.82 Belgrade~Belgrad|1963-02|In the mountains she drives off wolves with her pistol.|In den Bergen vertreibt sie Wölfe mit der Pistole.
+23.32 42.7
+28.97 41.01
+39.7 39.75
+46.29 38.08
+51.42 35.69 Tehran~Teheran|1963-03|From now on she can ride almost all the way.|Ab jetzt kann sie fast die ganze Strecke fahren.
+59.6 36.3
+62.2 34.35 Herat|1963-04|She falls in love with Afghanistan and its people.|Sie verliebt sich in Afghanistan und seine Menschen.
+65.7 31.61
+69.18 34.53 Kabul|1963-04|A blow from a rifle on a bus breaks three ribs.|Ein Schlag mit einem Gewehr im Bus bricht ihr drei Rippen.
+67.83 34.82 Bamiyan|1963-05|She sees the great Buddhas, which the Taliban destroy in 2001.|Sie sieht die großen Buddhas, die die Taliban 2001 zerstören.
+69.18 34.53
+71.58 34.01 Peshawar|1963-05|Over the Khyber Pass she comes to Pakistan.|Über den Chaiber-Pass kommt sie nach Pakistan.
+73.05 33.6
+74.31 35.92 Gilgit|1963-06|She pushes and carries Roz over a pass of more than 4,000 metres.|Über einen mehr als 4.000 Meter hohen Pass schiebt und trägt sie Roz.
+73.05 33.6
+74.34 31.55
+77.21 28.61 Delhi|1963-07-18|Her book “Full Tilt” is the first of more than 20.|Ihr Buch „Full Tilt“ ist das erste von mehr als 20.
+
+knoxjohnston|1968|1968–1969|sea|Robin Knox-Johnston|The first non-stop solo voyage around the world|Die erste Nonstop-Weltumsegelung eines Einzelnen|https://www.robinknox-johnston.co.uk/the-golden-globe-196869
+-5.05 50.13 Falmouth|1968-06-14|Nine men take part in the Golden Globe Race. His wooden ketch Suhaili is only 9.8 metres long.|Neun Männer nehmen am Golden Globe Race teil. Seine Holzketsch Suhaili ist nur 9,8 Meter lang.
+-14 42
+-24 25
+-25 5
+-30 -20
+18 -40 Cape of Good Hope~Kap der Guten Hoffnung|1968-09|A knockdown damages the cabin and spoils the drinking water.|Eine Kenterung beschädigt die Kajüte und verdirbt das Trinkwasser.
+80 -40
+130 -41
+143.3 -39.4
+144.6 -38.5 Port Phillip|1968-11|Off Melbourne he hands over mail. The self-steering gear is broken for good.|Vor Melbourne übergibt er Post. Die Selbststeueranlage ist endgültig zerstört.
+146.4 -39.6
+150 -40
+160 -46
+168.4 -46.7
+170.75 -45.85 Otago|1968-11-20|He runs aground near Dunedin and frees himself without help, as the rules demand.|Nahe Dunedin läuft er auf Grund und kommt ohne Hilfe frei, wie es die Regeln verlangen.
+180 -47
+-120 -50
+-67.3 -56.3 Cape Horn~Kap Hoorn|1969-01-17|He is ahead, but nobody knows it, because his radio is broken.|Er liegt vorn, doch niemand weiß es, denn sein Funkgerät ist kaputt.
+-50 -45
+-28 -20
+-27 5
+-32 35
+-5.05 50.13 Falmouth|1969-04-22|After 312 days he is the only one to finish. He gives the prize money to the widow of Donald Crowhurst.|Nach 312 Tagen kommt er als Einziger ins Ziel. Das Preisgeld gibt er der Witwe von Donald Crowhurst.
+
+chojnowska|1976|1976–1978|sea|Krystyna Chojnowska-Liskiewicz|The first woman to sail around the world alone|Die erste Frau, die allein die Welt umsegelte|https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/chojnowska-liskiewicz-krystyna-1937
+-15.4 28.15 Las Palmas|1976-03-28|The Polish shipbuilding engineer sails in Mazurek, a yacht built under her husband’s direction.|Die polnische Schiffbauingenieurin segelt auf der Mazurek, einer unter Leitung ihres Mannes gebauten Yacht.
+-15.2 27.5
+-59.66 13.25
+-79.6 9.6
+-79.53 8.95 Panama|1976-07|The canal leads her into the Pacific.|Der Kanal bringt sie in den Pazifik.
+-79.5 7
+-90 -1.7
+-140.3 -9.5 Marquesas|1976|Behind her is the longest leg of the voyage.|Hinter ihr liegt der längste Abschnitt der Reise.
+-149.5 -17.4
+180 -19.3
+177.3 -18
+168 -20.8
+166.5 -23.3
+151.3 -33.83 Sydney|1976-12|She waits here for the end of the storm season.|Hier wartet sie das Ende der Sturmzeit ab.
+154 -26
+146.5 -17.8
+143.5 -12
+142.4 -10.4 Torres Strait~Torresstraße|1977|After an illness in hospital in northern Australia she goes on.|Nach einem Krankenhausaufenthalt in Nordaustralien fährt sie weiter.
+105 -12
+57.45 -20.1 Mauritius|1977-08|The Indian Ocean is stormy.|Der Indische Ozean ist stürmisch.
+55.3 -22.3
+40 -30
+31.2 -29.95
+20 -35.6
+18.4 -33.95 Cape Town~Kapstadt|1978-02-05|She now hurries, because the New Zealander Naomi James is also on her way.|Nun beeilt sie sich, denn auch die Neuseeländerin Naomi James ist unterwegs.
+-5.7 -15.9
+-20 5
+-24 16
+-15.4 28.15 Las Palmas|1978-04-21|On 20 March 1978 she had already crossed her outward course. She is the first woman to do it.|Schon am 20. März 1978 hatte sie ihren Ausreisekurs gekreuzt. Als erster Frau gelingt ihr das.
+
+breitling|1999|1999|air|Bertrand Piccard · Brian Jones|Around the world by balloon without a stop|Im Ballon ohne Halt um die Welt|https://bertrandpiccard.com/exploration/breitling-orbiter
+7.12 46.47 Château-d’Oex|1999-03-01|Breitling Orbiter 3 rises from the Swiss Alps. Piccard’s grandfather had flown into the stratosphere in 1931.|Der Breitling Orbiter 3 steigt in den Schweizer Alpen auf. Piccards Großvater war 1931 in die Stratosphäre geflogen.
+0 40
+-8 28 Sahara|1999-03-03|First they fly southwest to find the right wind.|Zuerst fliegen sie nach Südwesten, um den richtigen Wind zu finden.
+10 25
+30 23
+50 17
+75 22
+105 25 China|1999-03-10|China allows only a narrow corridor in the south. They keep to it exactly.|China erlaubt nur einen schmalen Korridor im Süden. Sie halten ihn genau ein.
+130 25
+160 18
+180 11
+-150 9 Pacific~Pazifik|1999-03-14|Six days over the ocean without good radio contact follow. The places on the way are approximate.|Sechs Tage über dem Ozean ohne gute Funkverbindung folgen. Die Orte unterwegs sind ungefähr.
+-105 17
+-90 17 Central America~Mittelamerika|1999-03-17|The wind almost drives them south, and little gas is left.|Der Wind treibt sie fast nach Süden, und das Gas wird knapp.
+-65 19
+-35 23
+-9.45 22 Mauritania~Mauretanien|1999-03-20|They cross the finishing line at 9 degrees west. It is the first balloon flight around the world without landing.|Sie überqueren die Ziellinie bei 9 Grad West. Es ist die erste Ballonfahrt um die Welt ohne Landung.
+10 24
+28.7 25.9 Dakhla~Dachla|1999-03-21|After 19 days, 21 hours and 47 minutes they land in the Egyptian desert.|Nach 19 Tagen, 21 Stunden und 47 Minuten landen sie in der ägyptischen Wüste.
