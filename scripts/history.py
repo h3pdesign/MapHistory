@@ -26,8 +26,8 @@ INDEX,NOTES = 2048,64
 # ø modern China, ê establishing of Christianity, ó Leonardo da Vinci and his time, ô European colonies worldwide,
 # ú Christian orders, î Habsburg Empire, ë history of the Netherlands,
 # û Hanseatic League, ß Peasants' War, á British civil wars, õ Wars of the Roses,
-# ò Normans in southern Italy and Sicily, í Reformation.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòí'
+# ò Normans in southern Italy and Sicily, í Reformation, à Malta.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíà'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -325,6 +325,10 @@ minoan=re.compile(r"\bMinoan|\bMycenaean|\bAhhiyawa|\bAegean|\bCret(?:e|an)|\bKe
 for i,r in enumerate(events):
     if 'v' not in r[2] and r[3]!='x' and -3500<=r[0]<=-1050 and (19<=r[5]<=30.5 and 34.7<=r[6]<=41.8 or minoan.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'v',*r[3:])
+# Malta: every event on or beside the islands, and those elsewhere whose title names them.
+for i,r in enumerate(events):
+    if 'à' not in r[2] and r[3]!='x' and '9' not in r[2] and (14.1<=r[5]<=14.65 and 35.7<=r[6]<=36.12 or re.search(r"\bMalta\b|Operation Pedestal",r[9])):
+        events[i]=(*r[:2],r[2]+'à',*r[3:])
 # The Hittites: Anatolia and northern Syria until the end of the Neo-Hittite kingdoms, and events of that time anywhere that name them.
 hittite=re.compile(r"Hittit|\bHatt[iu]|Mitanni|Kadesh|Anatolia|Sea Peoples")
 for i,r in enumerate(events):
