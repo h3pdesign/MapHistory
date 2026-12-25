@@ -2,7 +2,6 @@ import {begin,course,free,read,shape,strength,vectors,town,write,veil} from './v
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
-import {outline} from './cover.js'
 
 // Europe from 375 to 568: the kingdoms of the time below the movements of peoples.
 // scripts/migrations.py builds the kingdoms, data/campaigns/migrations.txt holds the routes.
