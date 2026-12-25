@@ -90,7 +90,7 @@ function when([kind,year,precision,about],lon){
   const y=Math.abs(year)
   // The usual time of a kind of monument, with an open end where there is none.
   if(kind==='u')return precision?y+(year<0&&precision>0?era(year):'')+t(' to ',' bis ')+Math.abs(precision)+(precision<0?era(precision):year<0?t(' CE',' n. Chr.'):''):t('from about ','ab etwa ')+y+era(year)
-  if('itk'.includes(kind)&&year!==precision)return (about?t('about ','etwa '):'')+(year<0&&precision>0?y+era(year)+t(' to ',' bis ')+precision+t(' CE',' n. Chr.'):y+'–'+Math.abs(precision)+era(precision))
+  if(kind&&'itk'.includes(kind)&&year!==precision)return (about?t('about ','etwa '):'')+(year<0&&precision>0?y+era(year)+t(' to ',' bis ')+precision+t(' CE',' n. Chr.'):y+'–'+Math.abs(precision)+era(precision))
   const text=precision===year?String(y):precision===6?order(Math.ceil(y/1000))+t(' millennium',' Jahrtausend'):precision===7?order(Math.ceil(y/100))+t(' century',' Jahrhundert'):precision===8?Math.floor(y/10)*10+t('s','er Jahre'):String(y)
   return (about?t('about ','etwa '):'')+text+era(year)
 }
