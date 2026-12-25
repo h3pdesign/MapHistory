@@ -21,7 +21,7 @@ from shapely.ops import linemerge,polygonize,unary_union
 import empires,persia,russia
 from borders import common,cut
 from empires import at,pack,parts
-from realms import fine
+from realms import coarse,fine
 
 root=Path(__file__).resolve().parents[1]
 source=Path(sys.argv[1])
@@ -441,6 +441,8 @@ if __name__=='__main__':
     fine=dict(land=rings(LAND,.002,10000,.0001))
     for folder in PERIODS:
         first,last=PERIODS[folder][0][1],PERIODS[folder][-1][2]
-        save(folder,'map',dict(**land,**share([d for (f,_),d in zip(jobs,done) if f==folder]),places=[list(t) for t in towns if t[8]<=last and t[9]>=first]))
+        shared=share([d for (f,_),d in zip(jobs,done) if f==folder])
+        shared['shapes']=coarse(shared['shapes'],2)
+        save(folder,'map',dict(**land,**shared,places=[list(t) for t in towns if t[8]<=last and t[9]>=first]))
         save(folder,'detail',fine)
         common(root/'public'/folder,.01)

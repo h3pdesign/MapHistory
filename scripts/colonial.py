@@ -19,6 +19,7 @@ import numpy as np
 import shapely
 from shapely.geometry import box,shape
 from shapely.ops import unary_union
+from realms import coarse
 
 root = Path(__file__).resolve().parents[1]
 FINE = 10000
@@ -217,6 +218,7 @@ def build(source,folder,span,powers,empires,states,names,posts,lanes,journeys=''
     data=dict(span=span,powers=powers,empires=empires,
         **lines(runs,1000,tolerance,least),
         names=[],posts=[],lanes=[])
+    data['arcs']=coarse(data['arcs'],5)
     for en,de,at,power,first,last,wide in fields(names,7):
         assert not power or power in powers,en
         data['names'].append([en,de,*spot(at),power,int(first),int(last),float(wide)])
