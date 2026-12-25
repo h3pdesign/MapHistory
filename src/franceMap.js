@@ -109,7 +109,7 @@ export function franceMap(draw){
         if(p.rank<low||p.rank>high||size<steps[p.rank]||named>=150||!spot(p,4))continue
         const [x,y]=at,r=[4.2,3.3,2.7,2.2][p.rank],type=[14,12.5,12,11.5][p.rank]
         const mark=town(view,p,x,y,r)
-        if(!free(boxes,[x-r,y-r,x+r,y+r]))continue
+        if(mark.hidden||!free(boxes,[x-r,y-r,x+r,y+r]))continue
         mark.drawn=true
         boxes.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath();ctx.arc(x,y,r,0,7)

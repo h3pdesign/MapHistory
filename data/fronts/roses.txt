@@ -1,0 +1,200 @@
+# Which party controlled the counties in the Wars of the Roses on certain days. scripts/fronts.py describes the format.
+# There were no front lines. Armies held castles and towns for weeks, and most counties waited. A county has the colour of
+# the party whose king, lords or garrisons had the upper hand there, and no colour where sources name none or both. This
+# is a judgement by county, mainly after J. H. Ramsay, Lancaster and York, volume 2 (1892), and the articles of the
+# Oxford Companion to British History. Page numbers below are those of Ramsay.
+side L | #d1343f | Lancaster, from 1485 Henry Tudor | Lancaster, ab 1485 Heinrich Tudor
+side Y | #3f73c8 | York | York
+side R | #e0a020 | Rebels against a king of York: Warwick 1469–70, Buckingham 1483 | Aufständische gegen einen König von York: Warwick 1469–70, Buckingham 1483
+side S | #6f9a63 | Scotland | Schottland
+side - | #efe6c6 | Divided, waiting or outside the war | Geteilt, abwartend oder außerhalb des Kriegs
+
+own Scotland | S 1455-01-01
+
+# Richmondshire around Middleham and the lands of York around Wakefield and Conisbrough.
+zone Middleham | all state in -2.4,54.55 -1.45,54.55 -1.5,54.1 -2.3,54.1
+zone Sandal | all state in -1.75,53.78 -1.1,53.72 -1.05,53.42 -1.75,53.45
+zone Berwick | all state in -2.13,55.84 -1.9,55.84 -1.93,55.73 -2.07,55.74
+# From the Tweed to the Coquet, with Bamburgh, Dunstanburgh, Alnwick and Warkworth.
+zone Northern castles | all state in -2.2,55.62 -2.0,55.76 -1.4,55.72 -1.4,55.32 -1.95,55.33
+zone Tynedale | all state in -2.6,55.1 -1.85,55.02 -1.87,54.8 -2.6,54.75
+zone Skipton | all state in -2.4,54.12 -1.85,54.12 -1.85,53.88 -2.4,53.88
+zone Guînes | all state in 1.6,50.93 1.95,50.93 1.95,50.75 1.6,50.75
+zone Mount's Bay | all state in -5.75,50.22 -5.4,50.22 -5.3,50.0 -5.75,50.0
+zone Weobley | all state in -3.2,52.4 -2.75,52.35 -2.75,52.02 -3.2,51.95
+zone Furness | all state in -3.4,54.45 -2.7,54.45 -2.7,54.0 -3.4,54.0
+zone Trent | all state in -1.1,53.2 -.7,53.2 -.7,52.98 -1.1,52.98
+zone Waterford | all state in -7.4,52.4 -6.95,52.4 -6.95,52.05 -7.4,52.05
+
+usual 1461-03-01
+show stalbans1455 | 1455-05-22
+show ludford1459 | 1459-10-13
+show northampton1460 | 1460-07-10
+show towton1461 | 1461-03-01
+show castles1462 | 1464-04-25
+show edgecote1469 | 1469-07-26
+show readeption1470 | 1470-10-06
+show barnet1471 | 1471-04-14
+show berwick1482 | 1482-08-24
+show buckingham1483 | 1483-10-18
+show bosworth1485 | 1485-08-21
+show stoke1487 | 1487-06-16
+
+note Approximate: the party with the upper hand in each county. There were no front lines. | Ungefähr: die Partei, die in einer Grafschaft die Oberhand hatte. Frontlinien gab es nicht.
+
+# Pages 178-183 and 219: the strongholds of both parties. The rest of the country obeyed Henry VI.
+= 1455-05-22 | Strongholds of both parties at the first battle of St Albans | Hochburgen beider Parteien bei der ersten Schlacht von St Albans
+L Northumberland; Durham; Cumberland; Westmorland; Lancashire; Cheshire; Staffordshire; Derbyshire; Leicestershire
+L Lincolnshire; Pembrokeshire; Carmarthenshire; Cardiganshire; Merioneth; Caernarfonshire; Anglesey; Flintshire
+L Yorkshire
+Y Yorkshire | Middleham
+Y Yorkshire | Sandal
+Y Shropshire; Herefordshire; Radnorshire; Montgomeryshire; Denbighshire; Glamorgan; Warwickshire; Ireland
+
+# Pages 213-222: York flees to Ireland, Warwick and March to Calais. Somerset takes Guînes.
+= 1459-10-13 | The Yorkist leaders flee after Ludford Bridge | Nach Ludford Bridge fliehen die Führer Yorks
+L Northumberland; Durham; Cumberland; Westmorland; Lancashire; Yorkshire; Cheshire; Derbyshire; Nottinghamshire; Lincolnshire
+L Shropshire; Staffordshire; Leicestershire; Rutland; Northamptonshire; Herefordshire; Worcestershire; Warwickshire
+L Huntingdonshire; Cambridgeshire; Norfolk; Suffolk; Essex; Hertfordshire; Middlesex; Bedfordshire; Buckinghamshire
+L Oxfordshire; Berkshire; Gloucestershire; Wiltshire; Somerset; Dorset; Devon; Cornwall; Hampshire; Surrey; Sussex
+L Anglesey; Caernarfonshire; Merioneth; Flintshire; Montgomeryshire; Radnorshire; Brecknockshire; Cardiganshire
+L Carmarthenshire; Pembrokeshire; Glamorgan; Monmouthshire
+- Kent; Denbighshire
+Y Ireland; Calais Pale
+L Calais Pale | Guînes
+
+# Pages 223-233.
+= 1460-07-10 | The Yorkists capture Henry VI at Northampton | York nimmt Heinrich VI. bei Northampton gefangen
+Y Kent; Surrey; Sussex; Middlesex; Essex; Hertfordshire; Bedfordshire; Buckinghamshire; Northamptonshire; Huntingdonshire
+Y Cambridgeshire; Norfolk; Suffolk; Oxfordshire; Berkshire; Warwickshire; Shropshire; Herefordshire; Radnorshire
+Y Montgomeryshire; Denbighshire; Glamorgan
+Y Calais Pale | Guînes
+- Leicestershire; Rutland; Nottinghamshire; Lincolnshire; Worcestershire; Gloucestershire; Wiltshire; Hampshire; Cornwall
+- Brecknockshire; Monmouthshire
+
+# Pages 236-249: Wakefield, Mortimer's Cross, second St Albans. Margaret's army holds the road from York to Dunstable.
+= 1461-03-01 | Two kings: Edward IV in London, Henry VI in the north | Zwei Könige: Eduard IV. in London, Heinrich VI. im Norden
+L Nottinghamshire; Lincolnshire; Rutland; Leicestershire
+Y Gloucestershire; Worcestershire
+- Northamptonshire; Huntingdonshire; Bedfordshire; Wiltshire; Hampshire; Cornwall; Dorset; Somerset; Devon
+
+# Pages 256-272: Edward holds York and Newcastle, the Scots get Berwick on 25 April.
+= 1461-05-01 | After Towton Edward IV reaches Newcastle | Nach Towton erreicht Eduard IV. Newcastle
+Y Yorkshire; Durham; Northumberland; Lancashire; Cheshire; Derbyshire; Staffordshire; Nottinghamshire; Lincolnshire
+Y Leicestershire; Rutland; Northamptonshire; Huntingdonshire; Bedfordshire; Wiltshire; Hampshire; Cornwall; Dorset
+Y Somerset; Devon; Brecknockshire; Monmouthshire
+L Northumberland | Northern castles
+S Northumberland | Berwick
+- Cumberland; Westmorland
+
+# Pages 275-290: Pembroke Castle has fallen on 30 September 1461, only Harlech resists in Wales. Margaret lands on 25 October.
+= 1462-11-15 | Queen Margaret garrisons the castles in the north | Königin Margarete besetzt die Burgen im Norden
+Y Cumberland; Westmorland; Pembrokeshire; Carmarthenshire; Cardiganshire; Caernarfonshire; Anglesey; Flintshire
+Y Calais Pale; Channel Islands
+
+# Pages 291-296: retaken at the turn of the year, lost again by treason in spring.
+= 1463-01-06 | Edward IV has retaken the northern castles | Eduard IV. hat die Burgen im Norden zurückerobert
+Y Northumberland
+S Northumberland | Berwick
+
+# Pages 301-303: Henry VI is at Bamburgh, Norham and Skipton rise, Somerset holds Hexham and Bywell.
+= 1464-04-25 | The last Lancastrian campaign in the north | Der letzte Feldzug Lancasters im Norden
+Y Northumberland
+L Northumberland | Northern castles
+L Northumberland | Tynedale
+S Northumberland | Berwick
+Y Yorkshire
+L Yorkshire | Skipton
+
+# Page 304: Alnwick and Dunstanburgh yield on 23 and 24 June, Bamburgh is stormed.
+= 1464-07-13 | After Hexham only Harlech holds out | Nach Hexham widersteht nur noch Harlech
+Y Northumberland
+S Northumberland | Berwick
+Y Yorkshire
+
+# Page 333.
+= 1468-08-14 | Harlech surrenders after seven years | Harlech ergibt sich nach sieben Jahren
+Y Merioneth
+
+# Pages 336-343: the Nevilles raise Yorkshire, Kent and Calais.
+= 1469-07-26 | Warwick turns against Edward IV | Warwick wendet sich gegen Eduard IV.
+R Yorkshire; Warwickshire; Northamptonshire; Kent; Calais Pale
+
+# Pages 347-351.
+= 1470-03-12 | Rising in Lincolnshire, Losecoat Field | Aufstand in Lincolnshire, Losecoat Field
+R Lincolnshire; Warwickshire
+Y Northamptonshire; Kent; Calais Pale
+Y Yorkshire
+R Yorkshire | Middleham
+
+# Pages 355-361.
+= 1470-10-06 | Henry VI is king again, Edward IV in exile | Heinrich VI. ist wieder König, Eduard IV. im Exil
+L Northumberland; Durham; Cumberland; Westmorland; Lancashire; Yorkshire; Cheshire; Derbyshire; Nottinghamshire; Lincolnshire
+L Shropshire; Staffordshire; Leicestershire; Rutland; Northamptonshire; Herefordshire; Worcestershire; Warwickshire
+L Huntingdonshire; Cambridgeshire; Norfolk; Suffolk; Essex; Hertfordshire; Middlesex; Bedfordshire; Buckinghamshire
+L Oxfordshire; Berkshire; Gloucestershire; Wiltshire; Somerset; Dorset; Devon; Cornwall; Hampshire; Surrey; Sussex; Kent
+L Anglesey; Caernarfonshire; Merioneth; Denbighshire; Flintshire; Montgomeryshire; Radnorshire; Brecknockshire
+L Cardiganshire; Carmarthenshire; Pembrokeshire; Glamorgan; Monmouthshire; Calais Pale
+S Northumberland | Berwick
+- Ireland; Channel Islands
+
+# Pages 365-376: Edward has marched from the Humber to London, Margaret lands at Weymouth on the day of Barnet.
+= 1471-04-14 | Edward IV returns and wins at Barnet | Eduard IV. kehrt zurück und siegt bei Barnet
+Y Nottinghamshire; Leicestershire; Northamptonshire; Bedfordshire; Hertfordshire; Middlesex; Essex; Buckinghamshire
+Y Berkshire; Surrey; Oxfordshire
+- Yorkshire; Lancashire; Cheshire; Derbyshire; Staffordshire; Shropshire; Lincolnshire; Rutland; Huntingdonshire
+- Cambridgeshire; Norfolk; Suffolk; Sussex; Hampshire; Herefordshire; Worcestershire; Gloucestershire; Durham; Northumberland
+- Cumberland; Westmorland; Radnorshire; Montgomeryshire; Denbighshire
+S Northumberland | Berwick
+
+# Pages 383-386: Fauconberg's attack on London has failed, Jasper Tudor still holds Pembroke.
+= 1471-05-21 | After Tewkesbury Edward IV rules again | Nach Tewkesbury herrscht Eduard IV. wieder
+Y Northumberland; Durham; Cumberland; Westmorland; Lancashire; Yorkshire; Cheshire; Derbyshire; Lincolnshire
+Y Shropshire; Staffordshire; Rutland; Herefordshire; Worcestershire; Warwickshire
+Y Huntingdonshire; Cambridgeshire; Norfolk; Suffolk
+Y Gloucestershire; Wiltshire; Somerset; Dorset; Devon; Cornwall; Hampshire; Sussex; Kent
+Y Anglesey; Caernarfonshire; Merioneth; Denbighshire; Flintshire; Montgomeryshire; Radnorshire; Brecknockshire
+Y Cardiganshire; Carmarthenshire; Glamorgan; Monmouthshire; Calais Pale; Channel Islands; Ireland
+S Northumberland | Berwick
+
+# Page 398: from 30 September 1473 to February 1474.
+= 1473-12-09 | The earl of Oxford holds St Michael’s Mount | Der Graf von Oxford hält St Michael’s Mount
+Y Cornwall
+L Cornwall | Mount's Bay
+Y Pembrokeshire
+
+# Pages 445-447.
+= 1482-08-24 | Berwick is English again | Berwick ist wieder englisch
+Y Cornwall; Northumberland
+
+# Pages 503-507: risings at Newbury, Guildford, Maidstone, Salisbury and Exeter, Buckingham at Brecon and Weobley.
+= 1483-10-18 | Buckingham’s rebellion against Richard III | Buckinghams Aufstand gegen Richard III.
+R Kent; Surrey; Berkshire; Wiltshire; Devon; Brecknockshire
+Y Herefordshire
+R Herefordshire | Weobley
+
+# Pages 538-545: Henry's march from Milford Haven, the Stanleys wait.
+= 1485-08-21 | Henry Tudor stands before Bosworth | Heinrich Tudor steht vor Bosworth
+Y Kent; Surrey; Berkshire; Wiltshire; Devon
+Y Herefordshire
+L Pembrokeshire; Cardiganshire; Carmarthenshire; Montgomeryshire; Brecknockshire; Shropshire; Staffordshire
+- Lancashire; Cheshire; Flintshire; Denbighshire; Merioneth; Radnorshire
+
+= 1485-10-30 | Henry VII is crowned | Heinrich VII. wird gekrönt
+L Northumberland; Durham; Cumberland; Westmorland; Lancashire; Yorkshire; Cheshire; Derbyshire; Nottinghamshire; Lincolnshire
+L Leicestershire; Rutland; Northamptonshire; Herefordshire; Worcestershire; Warwickshire
+L Huntingdonshire; Cambridgeshire; Norfolk; Suffolk; Essex; Hertfordshire; Middlesex; Bedfordshire; Buckinghamshire
+L Oxfordshire; Berkshire; Gloucestershire; Wiltshire; Somerset; Dorset; Devon; Cornwall; Hampshire; Surrey; Sussex; Kent
+L Anglesey; Caernarfonshire; Merioneth; Denbighshire; Flintshire; Radnorshire
+L Glamorgan; Monmouthshire; Calais Pale; Channel Islands
+- Ireland
+
+# J. Gairdner, Henry the Seventh (1889), pages 52-55: Simnel is crowned in Dublin, only Waterford stays with Henry.
+= 1487-06-16 | Lambert Simnel’s army is beaten at Stoke | Lambert Simnels Heer wird bei Stoke geschlagen
+Y Ireland
+L Ireland | Waterford
+L Lancashire
+Y Lancashire | Furness
+L Nottinghamshire
+Y Nottinghamshire | Trent
+- Yorkshire

@@ -90,7 +90,7 @@ export function persiaMap(draw){
         if(p.rank!==rank||named>=120||!during(p,year)||!spot(p,4))continue
         const [x,y]=at,r=[3.8,3,2.4][rank],type=[13,12,11.5][rank],name=p.names[german]
         const mark=town(view,p,x,y,r)
-        if(!free(boxes,[x-r,y-r,x+r,y+r]))continue
+        if(mark.hidden||!free(boxes,[x-r,y-r,x+r,y+r]))continue
         mark.drawn=true
         boxes.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath();ctx.arc(x,y,r,0,7)

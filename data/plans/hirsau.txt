@@ -1,0 +1,18 @@
+# Hirsau, centre of monastic reform in the Black Forest, a ruin since 1692.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1082||~|-||round:8.730875,48.738434 8.731544,48.738544 8.732735,48.738682 8.733049,48.738213 8.733446,48.737524 8.733446,48.737138 8.733091,48.736972 8.731962,48.737055 8.731544,48.737041 8.730791,48.737469 8.730331,48.737993
+r|2|1082||~|-||road:Wildbader Straße+road:Liebenzeller Straße
+r|3|1300||~|-||road:Brudersteige+road:Calwer Straße+road:Altburger Weg+road:Klosterhof
+h|0||||Nagold||water:Nagold+basin:Nagold
+h|1||||Schweinbach||line:8.727864,48.737943 8.728407,48.737971 8.729076,48.737965 8.729453,48.737792 8.730164,48.737477 8.730812,48.737221 8.731125,48.736986 8.731544,48.736757 8.732401,48.736200 8.732756,48.736117 8.733718,48.735525
+w|1|1100||~|Abbey wall|Klostermauer|line:8.730205,48.738098 8.730331,48.738098+line:8.730862,48.738357 8.730883,48.738437 8.731188,48.738442 8.732129,48.738619 8.732727,48.738680 8.732924,48.738420 8.733062,48.738186+line:8.733333,48.737938 8.733446,48.737510 8.733446,48.737331+line:8.730615,48.737667 8.731125,48.737290 8.731355,48.737157
+t|0|1091|1692||Church of Saints Peter and Paul|Kirche St. Peter und Paul|church:8.732556,48.738233,65,20,23,82,37,11|Abbot William began it in 1082; it was one of the largest churches of its time in Germany. From here the customs of Cluny spread to more than a hundred houses. Burnt by French troops in 1692.|Abt Wilhelm begann sie 1082; sie war eine der größten Kirchen ihrer Zeit in Deutschland. Von hier kamen die Bräuche von Cluny in mehr als hundert Klöster. 1692 von französischen Truppen verbrannt.
+f|0|1120||~|Owl Tower|Eulenturm|at:8.731556,48.738224,37
+f|1|1120|1692|~|South-west tower|Südwestturm|rect:8.731598,48.738012,7,7,82
+x|0|1100|1692|~|Monastery|Kloster|court:8.732422,48.737855,47,45,80,8|A Protestant monastery school from 1556.|Seit 1556 evangelische Klosterschule.
+a|0|1494||~|Cloister|Kreuzgang|poly:8.732108,48.738054 8.732623,48.738037 8.732706,48.737701 8.732200,48.737645|Renewed in late Gothic style at the end of the 15th century.|Ende des 15. Jahrhunderts spätgotisch erneuert.
+t|0|1516||~|Lady Chapel|Marienkapelle|at:8.732982,48.738073,322|The only part of the monastery that kept its roof in 1692; the library is above.|Der einzige Teil des Klosters, der 1692 sein Dach behielt; darüber liegt die Bibliothek.
+b|0|1592|1692|~|Hunting lodge of the dukes|Jagdschloss der Herzöge|court:8.732631,48.737331,42,38,80,9|Built for the dukes of Württemberg on the place of the old abbot’s house. An elm that grew in its ruin became a poem of Uhland.|Für die Herzöge von Württemberg an der Stelle des alten Abtshauses gebaut. Über eine Ulme in seiner Ruine schrieb Uhland ein Gedicht.
+f|2|1400||~|Upper Gate|Oberes Tor|at:8.730371,48.738071,62
+x|2|1600||~|Old parsonage|Altes Pfarrhaus|at:8.730870,48.738127,205
+x|3|1750||~|-||at:8.730929,48.738317,91+at:8.730405,48.737967,30+at:8.731542,48.737083,53+at:8.731387,48.737961,133+at:8.732273,48.736985,57+at:8.731477,48.737192,177+at:8.731610,48.737584,29+at:8.731316,48.737374,546+at:8.731545,48.737649,47+at:8.731501,48.738370,115+at:8.733303,48.737054,287+at:8.732113,48.737099,88+at:8.730709,48.738090,32+at:8.731119,48.738334,180+at:8.730612,48.737892,320+at:8.731332,48.738354,125+at:8.732756,48.736992,141+at:8.731142,48.738093,188+at:8.731235,48.737602,121+at:8.730781,48.738420,71+at:8.731718,48.737169,313+at:8.732797,48.737135,384+at:8.730517,48.738096,55

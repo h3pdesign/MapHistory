@@ -1,0 +1,23 @@
+# Eberbach, Cistercian abbey in the Rheingau.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1136||~|-||round:8.044025,50.044680 8.044704,50.044848 8.045698,50.045117 8.046325,50.044747 8.046900,50.044596 8.048808,50.043723 8.048887,50.042632 8.048102,50.042296 8.047214,50.041927 8.046639,50.041977 8.045671,50.042112 8.045070,50.042464 8.044495,50.042867 8.044181,50.043136 8.043868,50.044109
+r|3|1700|||-||paths:unclassified,residential,service
+r|2|1136||~|-||line:8.044417,50.044915 8.044966,50.044277 8.045332,50.043304 8.045488,50.043001 8.046586,50.042162 8.046848,50.041961 8.047527,50.041558 8.049514,50.040685
+h|1||||Kisselbach||line:8.045462,50.045318 8.045698,50.045117 8.046194,50.044697 8.046822,50.043740 8.047266,50.043119 8.047736,50.042800 8.048285,50.042548 8.048468,50.042380 8.048939,50.041625 8.049932,50.041037 8.050821,50.040718
+h|2|1800||~|Pond|Teich|waters:200
+w|0|1230||~|Abbey wall|Klostermauer|line:8.044025,50.044680 8.044704,50.044848 8.045698,50.045117 8.046299,50.044741 8.046874,50.044596 8.048808,50.043730 8.048892,50.042622 8.047998,50.042246 8.047229,50.041927 8.047109,50.041961 8.046952,50.042129+line:8.046639,50.041984 8.045671,50.042118 8.045070,50.042464 8.044495,50.042874 8.044192,50.043136 8.043868,50.044109 8.044025,50.044680|Built in the 12th and 13th centuries, about 1.1 kilometres long.|Im 12. und 13. Jahrhundert gebaut, etwa 1,1 Kilometer lang.
+t|0|1160|||Church|Kirche|at:8.046343,50.043112,2222|Begun around 1145 and finished by 1186.|Um 1145 begonnen und 1186 vollendet.
+x|0|1186|||Cloister and enclosure|Kreuzgang und Klausur|at:8.045926,50.043463,1167|Monks from Clairvaux founded the abbey in 1136. It lived from its wine and was closed in 1803.|Mönche aus Clairvaux gründeten die Abtei 1136. Sie lebte vom Wein und wurde 1803 aufgehoben.
+a|1|1186|||Cloister garth|Kreuzgarten|at:8.046296,50.043386,1355
+x|0|1270|||Monks’ dormitory, chapter house below|Mönchsdormitorium, darunter Kapitelsaal|at:8.046568,50.043656,1283|About 70 metres long, one of the great secular-looking Gothic halls of Europe.|Etwa 70 Meter lang, einer der großen gotischen Säle Europas.
+x|0|1220||~|House of the lay brothers|Konversenbau|at:8.045564,50.043567,1825
+x|0|1220|||Hospital, now wine cellar|Hospital, heute Weinkeller|at:8.047371,50.043726,1651|Built from 1215 to 1220 for the sick from outside.|Von 1215 bis 1220 für Kranke von außerhalb gebaut.
+x|1|1753|||New infirmary|Neues Krankenhaus|at:8.046948,50.043542,411
+f|1|1200||~|Gatehouse|Pfortenhaus|at:8.046852,50.042146,265
+x|1|1694|||Locksmith’s building|Schlosserbau|at:8.045960,50.044501,489
+x|1|1737|||Brewery|Brauhaus|at:8.045419,50.044148,518
+x|1|1755|||Stables, now inn|Marstall, heute Klosterschänke|at:8.045479,50.042510,639
+x|2|1755|||Orangery|Orangerie|at:8.047348,50.042597,135
+a|2|1200||~|Great court|Großer Klosterhof|at:8.046017,50.043825,1528
+o|2|1719|||Prelates’ garden|Prälatengarten|at:8.045071,50.043140,947
+x|3|1750||~|-||at:8.046264,50.042694,65+at:8.044870,50.044749,39+at:8.044955,50.042646,126+at:8.044701,50.044411,45+at:8.044965,50.043606,885+at:8.045803,50.044695,392+at:8.044902,50.043102,30+at:8.045589,50.044357,94+at:8.044585,50.044603,156+at:8.045605,50.044783,403+at:8.045707,50.043595,40+at:8.045016,50.044540,39+at:8.044944,50.044644,39

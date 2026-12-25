@@ -77,8 +77,8 @@ export function peasantsMap(draw){
     ctx.textBaseline='middle';ctx.lineJoin='round';ctx.textAlign='left'
     for(const p of map.places){
       if(size*near<steps[p.rank]||years&&!overlaps(p.years,years)||!spot(p,4))continue
-      const [x,y]=at,r=[4.4,3.8,3.3][p.rank],type=[13,12,11.5][p.rank],mark=town(view,p,x,y,r)
-      if(!free(boxes,[x-r,y-r,x+r,y+r]))continue
+      const [x,y]=at,r=[4.4,3.8,3.3][p.rank],type=[13,12,11.5][p.rank],mark=town(view,p,x,y,r,p.kind!=='j')
+      if(mark.hidden||!free(boxes,[x-r,y-r,x+r,y+r]))continue
       mark.drawn=true
       boxes.push([x-r-1,y-r-1,x+r+1,y+r+1])
       sign(ctx,p.kind,x,y,r)
