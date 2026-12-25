@@ -3,6 +3,7 @@ import {highlight,nearby,routeCard} from './routeCard.js'
 import {spotAt,townAt,townCard} from './townCard.js'
 import {catalogue,dates,findExpedition,journey,loadExpedition,localRoute} from './catalogue.js'
 import {language,onLanguage,translateTemplate,languageButton} from './i18n.js'
+import {explorer} from './explorers.js'
 import english from './atlas.en.json'
 import labels from './atlas-ui.en.json'
 const tr=text=>language==='en'&&Object.hasOwn(labels,text)?labels[text]:text
@@ -122,7 +123,7 @@ export function createAtlas(){
       <details class="mapFoot" open><summary>Quellen</summary><p><span id="credit"></span> · Natural Earth · Routen schematisch</p></details>
     </div>
     <div class="atlasPanel"><button id="switchAtlas"></button>
-      <div class="tripList">
+      <div class="tripList"><div id="tripExplorer"></div>
         <div class="atlasHeading">Reiseverlauf</div>
         <div class="tripKey"><span>Zurückgelegt</span><span>Weitere Route</span></div>
         <div id="tripChapters"></div>
@@ -1172,7 +1173,7 @@ export function createAtlas(){
     list.className='compareList'
     list.scrollTop=0
     const previous=box.querySelector('.compareList')?.scrollTop||0
-    box.replaceChildren(reset,heading,list)
+    box.replaceChildren(reset,heading,list,...rows.length===1?[explorer(rows[0].id)]:[])
     for(const [i,row] of rows.entries()){
       const {id}=row,record=records.get(id)
       const title=dates(row.years)+' · '+row[language]
@@ -1348,6 +1349,7 @@ export function createAtlas(){
     else resumeTrip()
   }
   function buildChapters(){
+    get('tripExplorer').replaceChildren(explorer(tour.id))
     chapters.replaceChildren(...stops.map((f,i)=>{
       const row=document.createElement('button'),date=document.createElement('time')
       date.textContent=formatDate(f.properties.date)
