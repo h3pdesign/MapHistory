@@ -121,8 +121,8 @@ Samanid Empire/Samanids/Samaniden/6
 Ghaznavid Empire/Ghaznavids/Ghasnawiden/6
 Great Seljuk Empire|Seljuk Dynasty/Seljuks/Seldschuken/6
 Buyid Dynasty/Buyids/Buyiden/6
-Emirate of (Sicily|Crete|Nekor)|Aghlabid Dynasty|Idrisids|Rustamid Dynasty|Kharijites|Hammadid Dynasty|Hamdanid Emirates|Uqaylid Dynasty|Saffarid Dynasty|Ziyadid Dynasty|Ziyarid Dynasty|Shirvan|Sajid Dynasty|Zaydi Alid dynasties|Qarmatians///6
-Barghawata Conference|Ghana Empire|Takrur|Türgesh|Kara-Khanids|Western Karakhanid Khanate|Turk Shahis|Karkota Dynasty|Dabuyid Dynasty|Kimek-Kipchak confederation|Oghuz Turks|(Western )?Göktürks?( Khaganate)?|Hephthalites|Kidarites|Xionites|Kushan Empire|Indo-Scythians|Indo-Sasanian Empire|Sabaeans|Hadhramaut///0'''
+Emirate of (Sicily|Crete|Nekor)|Aghlabid Dynasty|Idrisids|Rustamid Dynasty|Kharijites|Hammadid Dynasty|Hamdanid Emirates|Uqaylid Dynasty|Sind-Habbari Dynasty|Saffarid Dynasty|Ziyadid Dynasty|Ziyarid Dynasty|Shirvan|Sajid Dynasty|Zaydi Alid dynasties|Qarmatians///6
+Barghawata Conference|Ghana Empire|Takrur|Türgesh|Kara-Khanids|Western Karakhanid Khanate|Turk Shahis|Karkota Dynasty|Dabuyid Dynasty|Kimek-Kipchak confederation|Oghuz Turks|(Western )?Göktürks?( Khaganate)?|Hephthalites|Kidarites|Xionites|Kushan Empire|Indo-Scythians|Indo-Sasanian Empire|Sabaeans|Hadhramaut|Indo-Parthians|Western Satraps|Gupta Empire///0'''
 RULES=[(re.compile(p),en,de,kinds) for p,en,de,kinds in (l.split('/') for l in RULES.splitlines())]
 SHORT={'Pontus':'Pontos','Commagene':'Kommagene','East Anglia':'Ostanglien','Northumbria':'Northumbrien'}
 # Peoples and lands without borders in the source, drawn roughly: name, outline, standing, first and last year of the borders.

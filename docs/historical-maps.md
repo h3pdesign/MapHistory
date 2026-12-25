@@ -362,7 +362,7 @@ To rebuild, run `python3 scripts/switzerland.py FOLDER`, whose header lists the 
 
 ## German history
 
-**843 to today · Germany and the Holy Roman Empire** appears by itself when you choose **Germany and the Holy Roman Empire**. Its borders change with the last visible year in 33 stages: East Francia, the duchies of the Ottonians and Hohenstaufen, the electors, the Imperial Circles, the Confederation of the Rhine, the German Confederation, the Empire of 1871, the Weimar Republic, the occupation zones, the two states and the states of today. Buttons in the panel lead through the periods. Paler areas belonged to Prussia outside the Empire or the Confederation. Lands occupied from 1939 to 1945 are on the map of the World Wars. Close views show old roads, towns by the year of their foundation, and castles, palaces and monasteries.
+**843 to today · Germany and the Holy Roman Empire** appears by itself when you choose **Germany and the Holy Roman Empire**. Its borders change with the last visible year in 35 stages: East Francia, the duchies of the Ottonians and Hohenstaufen, the electors, the Imperial Circles, the Confederation of the Rhine, the German Confederation, the Empire of 1871, the Weimar Republic, the occupation zones, the two states and the states of today. Buttons in the panel lead through the periods. Paler areas belonged to Prussia outside the Empire or the Confederation. Lands occupied from 1939 to 1945 are on the map of the World Wars. Close views show old roads, towns by the year of their foundation, and castles, palaces and monasteries.
 
 The region adds 175 events, each with its source, and ten campaigns and journeys from Otto the Great’s march to Rome to the Berlin Airlift. Five wars of 1849 to 1871 come from the map of Prussia. Events of the other themes that took place in Germany or in the Empire north of the Alps appear here as well.
 
@@ -372,7 +372,8 @@ From 962 to 1805 the maps of the other themes that show Central Europe draw the 
 
 - The Empire and its territories from 962 to 1805: © [OpenHistoricalMap](https://www.openhistoricalmap.org) contributors, state of 24 December 2026. Its data are CC0; lines marked CC BY 4.0 are used too, others are left out. Volunteers draw it and many sources are maps of the 19th century. Each stage shows one year. Several territories, such as Lorraine, Cleves, Mainz and Mecklenburg, are recorded only for later years and are shown with those borders from 1260 on. Many small lordships are missing there, so they stay unnamed, from 1512 within their circle. Italian lands of the Empire are left out after 1648 except Savoy.
 - Württemberg, Baden, Further Austria, Holstein, Nassau, Jülich and 17 other lands from 1273 to 1802: the rulers of 2,390 towns in each year from 1300 to 1789, from the [replication package](https://doi.org/10.5281/zenodo.13141937) of Cantoni, Mohr and Weigand, “The Rise of Fiscal Capacity”, CC BY 4.0. Each town stands for the land nearest to it, and the shapes were rounded, so these borders are approximate. The list `RULED` in `scripts/germany.py` names them.
-- Borders until 961 and of 1919 to 1938: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0. They follow a coarse grid and were rounded, so they can be off by 10 to 20 km.
+- Borders of 1919 to 1944: [OpenHistoricalMap](https://www.openhistoricalmap.org) (CC0), state of 24 December 2026, in four stages: before and after Upper Silesia was divided in 1922, with the Saar from 1935, and with Austria and the Sudetenland from 1938.
+- Borders until 961: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0. They follow a coarse grid and were rounded, so they can be off by 10 to 20 km.
 - Imperial Circles from 1512 to 1792 and the states from 1815 to 1918: [HistoGIS](https://github.com/acdh-oeaw/histogis-data), Austrian Academy of Sciences, CC BY 4.0. The circles appear from 1512, the year of their final order.
 - The duchies from 925 to 1180, the kingdoms of Burgundy and Italy, the zones within Baden-Württemberg and the border through Berlin are drawn by hand and approximate.
 - Borders of 1812: the map of [Napoleonic Europe](#napoleonic-europe).
@@ -866,7 +867,7 @@ Dates follow the Gregorian calendar, which Protestant states did not yet use. `s
 
 ## Prussia
 
-**1226–1947 · Prussia** appears by itself when you choose **Prussia**. It follows the Teutonic Order, Brandenburg and the kingdom to the end of the state in 1947. The borders change with the last visible year in 16 stages, from the conquest of the Order to the Free State. Buttons in the panel lead through them. Land gained since the stage before is yellow. The region adds 118 events, each with its source.
+**1226–1947 · Prussia** appears by itself when you choose **Prussia**. It follows the Teutonic Order, Brandenburg and the kingdom to the end of the state in 1947. The borders change with the last visible year in 17 stages, from the conquest of the Order to the Free State. Buttons in the panel lead through them. Land gained since the stage before is yellow. The region adds 118 events, each with its source.
 
 Arrows show 12 wars and journeys of its own, from the crusade of 1231 to Paris in 1871, with the Huguenots, the exiles from Salzburg and the voyage to Groß Friedrichsburg. Another 14 come from the maps of the Great Northern War, the Seven Years’ War, Napoleonic Europe, Denmark and the World Wars.
 
@@ -875,12 +876,12 @@ Events of the other themes that took place on Prussian soil or name Prussia appe
 - Borders before 1807: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0. Outside the Empire they follow a coarse grid and were rounded, so they can be off by 10 to 20 km, and small exclaves are missing. Within the Holy Roman Empire the borders were moved onto those of [German history](#german-history) from OpenHistoricalMap with `scripts/borders.py`.
 - The Teutonic Order from 1241, Livonia, the Duchy of Prussia and Courland: © [OpenHistoricalMap](https://www.openhistoricalmap.org) contributors, state of 24 December 2026, CC0, also through `scripts/borders.py`. How far the Order had come before 1290 follows Cliopatria.
 - Borders of 1812: the map of [Napoleonic Europe](#napoleonic-europe).
-- Borders from 1815: [HistoGIS](https://github.com/acdh-oeaw/histogis-data), Austrian Academy of Sciences, CC BY 4.0. The Free State of 1930 is the Prussia of 1914 without the land lost from 1919 to 1922.
+- Borders from 1815: [HistoGIS](https://github.com/acdh-oeaw/histogis-data), Austrian Academy of Sciences, CC BY 4.0. The Free State is the Prussia of 1914 within the borders that [OpenHistoricalMap](https://www.openhistoricalmap.org) (CC0) gives for 1920 and for 1922 to 1935.
 - Coasts and lakes: [Natural Earth](https://www.naturalearthdata.com), public domain.
 - Events: `data/chronology-prussia.txt`, with links to the Deutsche Biographie, the [German Historical Museum](https://www.dhm.de/lemo), the [Prussian Palaces and Gardens Foundation](https://www.spsg.de/en), [German History in Documents and Images](https://germanhistorydocs.org) and others.
 - Routes: `data/campaigns/prussia.txt`, after Reddaway’s [Frederick the Great](https://www.gutenberg.org/ebooks/56387), Moltke’s [Franco-German War](https://www.gutenberg.org/ebooks/36209) and others. The course between two places is approximate.
 
-Each stage shows one year, given in `scripts/prussia.py`, and stands for the years around it. The stage from 1919 also covers the Nazi period and leaves out its conquests, which the [World Wars](#world-wars) show. `scripts/prussia.py` rebuilds the borders and describes its inputs.
+Each stage shows one year, given in `scripts/prussia.py`, and stands for the years around it. The stage from 1922 also covers the Nazi period and leaves out its conquests, which the [World Wars](#world-wars) show. In the view of all maps Prussia's land shows until 1944, because the borders moved in 1945. `scripts/prussia.py` rebuilds the borders and describes its inputs.
 
 ## Habsburg Empire
 
@@ -959,6 +960,7 @@ Build: `python3 scripts/natives.py SOURCES CELLS`, or with `--texts` after a cha
 
 The region adds 208 events, each with its source, and brings together almost 1,000 more from the other themes that took place in today’s France or name it. Seventeen journeys and campaigns run from Pepin the Short to the Free French of 1940 to 1944. Buttons under the region lead to every theme in which France plays a part. [Louis XIV](#louis-xiv), the [French Revolution](#french-revolution) and [Napoleonic Europe](#napoleonic-europe) tell their years in more detail.
 
+- Borders of France since 1815: [OpenHistoricalMap](https://www.openhistoricalmap.org) (CC0), laid in by `scripts/latefrance.py` after `scripts/gallia.py`.
 - French lands: bailiwicks, dioceses and provinces of 1789 from the [Atlas Ancien Régime](https://github.com/t-fressin/atlas-ancien-regime), CC BY 4.0 and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). `public/gallia/map.json` is therefore under CC BY-SA 4.0 as well.
 - States outside them: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0. Coasts and today’s departments: [Natural Earth](https://www.naturalearthdata.com), public domain. Within the Holy Roman Empire the borders were moved onto those of [German history](#german-history) from OpenHistoricalMap with `scripts/borders.py`.
 - Post roads: Verdier and others, [post relays and roads from 1632 to 1833](https://doi.org/10.5281/zenodo.11196161), [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). They join neighbouring relays by straight lines. See [Roads of Europe](#roads-of-europe).

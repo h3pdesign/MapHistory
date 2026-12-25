@@ -41,6 +41,8 @@ export function stageAt(stages,usual,years){
   if(!years||years[0]<=stages[0][1]&&years[1]>=stages.at(-1)[1])return stages.find(s=>s[0]===usual)
   return stages.findLast(s=>s[1]<=years[1])||stages[0]
 }
+// Whether the last visible year lies after all stages. The view of all maps then leaves the land to the maps of that year.
+export const over=(stages,years)=>!!years&&years[0]>stages[0][1]&&years[1]>stages.at(-1)[2]
 // Set most to hide the routes while more campaigns than that are visible, see campaignMap. Without routes another
 // map draws the campaigns.
 export function realmsMap(draw,folder,most,routes=true){
@@ -112,7 +114,7 @@ export function realmsMap(draw,folder,most,routes=true){
       draw()
     }).catch(()=>{if(next===year)next=undefined})
   }
-  const shown=(state,view)=>!view.together||!map.own||state.tint<map.own
+  const shown=(state,view)=>!view.together||!map.own||state.tint<map.own&&!(map.stages&&over(map.stages,view.years))
   function base(screen,view){
     if(!map)return
     choose(view.years)
@@ -242,7 +244,7 @@ export function realmsMap(draw,folder,most,routes=true){
   // The country's own lands lead over other maps of these years, see cover.js.
   function cover(years,size){
     if(map?.cover)return map.cover
-    if(!map?.own)return
+    if(!map?.own||map.stages&&over(map.stages,years))return
     const kept=size>45&&sheet.detail?'detail':'shapes',now=current(sheet[kept],years).filter(s=>sheet.states[s.state].tint<map.own),key=kept+now[0]?.first
     return outline((sheet.led??={})[key]??=now.flatMap(s=>s.rings))
   }

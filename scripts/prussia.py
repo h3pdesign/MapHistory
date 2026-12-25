@@ -1,4 +1,4 @@
-"""Build the borders of Prussia in sixteen stages from 1290 to 1930, and the towns of its map.
+"""Build the borders of Prussia in seventeen stages from 1290 to 1930, and the towns of its map.
 
 Usage: python3 scripts/prussia.py SOURCES   (needs NumPy and Shapely 2.1, takes about ten minutes; years of stages after SOURCES build only these)
 
@@ -8,8 +8,8 @@ SOURCES holds
   ne_10m_land.geojson, ne_10m_lakes.geojson, ne_10m_admin_0_countries.geojson, ne_10m_admin_1_states_provinces.geojson
                             https://github.com/nvkelso/natural-earth-vector (Natural Earth, public domain)
 
-The stage of 1812 comes from public/napoleon. The Free State of 1930 is the Prussia of 1914 without the land lost
-in 1919 to 1922. Its new border with Poland comes from public/ww2, the others from Natural Earth.
+The stage of 1812 comes from public/napoleon. The Free State is the Prussia of 1914 without the land lost
+in 1919 to 1922, with the new borders of OpenHistoricalMap (CC0) from ohm-europe.geojson.
 Cliopatria follows a coarse grid, so its borders are rounded. Writes public/prussia, described in src/realmsMap.js.
 """
 import json, sys
@@ -49,7 +49,8 @@ stages = [
     (1850, 1815, 1865, 'After the Congress of Vienna', 'Nach dem Wiener Kongress', None),
     (1867, 1866, 1870, 'North German Confederation', 'Norddeutscher Bund', None),
     (1900, 1871, 1918, 'Prussia in the Empire', 'Preußen im Kaiserreich', None),
-    (1930, 1919, 1947, 'Free State of Prussia', 'Freistaat Preußen', None)]
+    (1920, 1919, 1921, 'Free State before the division of Upper Silesia', 'Freistaat vor der Teilung Oberschlesiens', None),
+    (1930, 1922, 1944, 'Free State of Prussia', 'Freistaat Preußen', None)]
 
 # Neighbours: name in the sources, English and German label. Others stay without a name.
 names = {a: (b, c) for a, b, c in (row.split('|') for row in '''Batavian Republic|Batavian Republic|Batavische Republik
@@ -180,10 +181,10 @@ lands = [row.split('|') for row in '''1226 1410|Pomerelia|Pommerellen|18.1,54.1
 1866 1947|Schleswig-Holstein|Schleswig-Holstein|9.6,54.3
 1866 1947|Hanover|Hannover|9.3,52.75
 1866 1947|Hesse-Nassau|Hessen-Nassau|9.2,50.7
-1919 1947|Brandenburg|Brandenburg|13.3,52.25
-1919 1947|Lower Silesia|Niederschlesien|16.5,51.2
-1919 1947|Upper Silesia|Oberschlesien|18,50.55
-1919 1947|East Prussia|Ostpreußen|21.2,54.2
+1919 1944|Brandenburg|Brandenburg|13.3,52.25
+1919 1944|Lower Silesia|Niederschlesien|16.5,51.2
+1919 1944|Upper Silesia|Oberschlesien|18,50.55
+1919 1944|East Prussia|Ostpreußen|21.2,54.2
 1922 1938|Posen-West Prussia|Grenzmark|16.7,53.35'''.split('\n')]
 # Rank, position, English and German name, kind, first year on the map if it was founded later.
 towns = [row.split('|') for row in '''0|13.405,52.517|Berlin|Berlin|c|1237
@@ -348,23 +349,23 @@ def modern(stage):
         germans.pop('Lauenburg', None)
     small = [n for n in germans if n not in names]
     federal = (set(germans) - {'Bayern', 'Württemberg', 'Baden'}) if year == 1867 else set(germans) if year > 1867 else set()
-    middle = {1850: (13.6, 52.75), 1867: (13.6, 52.8), 1900: (13.6, 52.8), 1930: (13.5, 52.75)}[year]
-    label = ('Free State of Prussia', 'Freistaat Preußen') if year == 1930 else ('Kingdom of Prussia', 'Königreich Preußen')
+    middle = {1850: (13.6, 52.75), 1867: (13.6, 52.8), 1900: (13.6, 52.8), 1920: (13.5, 52.75), 1930: (13.5, 52.75)}[year]
+    label = ('Free State of Prussia', 'Freistaat Preußen') if year > 1900 else ('Kingdom of Prussia', 'Königreich Preußen')
     lines = [[g, *label, middle, 0] for g in provinces.values()]
     def other(name, area, tint=None):
         lines.append([area, *names.get(name, ('', '')), None, 6 + sum(map(ord, name)) % 6 if tint is None else tint])
-    if year < 1930:
+    if year <= 1900:
         for name, area in germans.items(): other(name, area, 5 if name in federal else None)
         day = {1850: '1850-11-01', 1867: '1867-11-01', 1900: '1900-11-01'}[year]
         if year == 1900: other('Elsass-Lothringen', pick(day, 'German Empire Stateborders')['Deutsches Reich'] & box(5.5, 47.3, 8.4, 49.6), 5)
         for name, area in pick(day, 'Europe Stateborders', 'Bodensee').items(): other(name, area)
         return lines
-    lake = lambda name, level='ne_10m_admin_0_countries', key='ADMIN': solid(unary_union([shape(f['geometry']).buffer(0) for f in feature_list(level) if f['properties'][key] == name]) & window)
-    today = {name: lake(name) for name in 'Lithuania Latvia Estonia Czechia Slovakia Austria Hungary Romania Denmark Sweden Norway Netherlands Belgium Luxembourg France Switzerland'.split()}
-    today['Saarland'] = lake('Saarland', 'ne_10m_admin_1_states_provinces', 'name')
-    today['Czechoslovakia'] = solid(today.pop('Czechia') | today.pop('Slovakia') | lake('Transcarpathia', 'ne_10m_admin_1_states_provinces', 'name'))
-    later = drawn('ww2', lambda n, head: head[0] if head[0] in ('German Reich', 'Poland', 'Danzig', 'Soviet Union') else '')
-    lost = solid(unary_union([*today.values(), later['Poland'][0], later['Danzig'][0]]))
+    known = {f['properties']['id']: f['geometry'] for f in feature_list('ohm-europe') if f['properties']['id'] in {*AROUND.values(), *REICH.values()}}
+    state = lambda id: solid(solid(shapely.make_valid(shape(known[id]))) & window)
+    today = {name: state(id) for name, id in AROUND.items()}
+    today['Saarland'] = solid(today['Saarland'] - state(REICH[1930])) & box(6, 49, 8, 50)
+    today = {name: area if name == 'Saarland' else solid(area - state(REICH[year])) for name, area in today.items()}
+    lost = solid(unary_union([*today.values()]))
     germans.pop('Waldeck')
     provinces['Waldeck'] = pick('1867-06-15', 'German States')['Waldeck']
     lines = [[solid(g - lost), *label, middle, 0] for g in provinces.values()]
@@ -373,9 +374,13 @@ def modern(stage):
         name = 'Thüringen' if name.startswith(('Sachsen-', 'Reuß', 'Schwarzburg')) else name
         other(name, area, 5)
     for name, area in today.items(): other(name, area)
-    for name, (area, _) in later.items():
-        if name != 'German Reich': other(name, area)
     return lines
+
+# The states around Germany about 1930 and Germany itself, relations of OpenHistoricalMap. The Saar comes from Germany of 1936.
+REICH = {1920: 2696516, 1930: 2696515}
+AROUND = dict(Lithuania=2692218, Latvia=2704702, Estonia=2801387, Czechoslovakia=2692233, Austria=2858751, Hungary=2695633, Romania=2693259, Denmark=2850547, Sweden=2692524, Norway=2851798,
+              Netherlands=2883430, Belgium=2800293, Luxembourg=2748545, France=2696299, Switzerland=2798802, Poland=2692205, Danzig=2691478, Saarland=2693085)
+AROUND['Soviet Union'] = 2851157
 
 def rounded(line):
     if line.length < .05 * len(line.coords) or ZONE.contains(line): return line  # already fine, see borders.py
