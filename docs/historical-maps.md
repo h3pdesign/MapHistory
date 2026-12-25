@@ -897,6 +897,8 @@ Build: `python3 scripts/weimar.py` (with a folder for downloads also the portrai
 
 Under **People** choose a person, or tap a portrait: the panel shows life, family, partners, teachers and rivals, inventions, stations and works, and the map draws the way from town to town. **Periods**, **Fields** and **Areas** jump to a time, hide a field or go to a region.
 
+The points of the inventions made in the German lands from 1800 to 1945 stand on the same map, also those of people who are not among the 85. A single one carries its own name, several at one place a number. With a person chosen only their own inventions and events stay, and the card of an invention leads to its inventor.
+
 - Lives, stations and works: the articles of the [Neue Deutsche Biographie](https://www.deutsche-biographie.de) for 80 of the people. The others and some events rest on the Historical Lexicon of Switzerland, the German patent office, the Deutsches Historisches Museum, company archives and foundations. Each person's page and each event names its own source. The years and numbers in the texts were compared with these articles, for the other five people with the patent office, the Gesellschaft Deutscher Chemiker, Voith and Siemens.
 - The Siemens brothers: also *Werner von Siemens* (Siemens Historical Institute, 2016), Wolfgang König, *Sir William Siemens* (2020), and Martin Lutz, *Carl von Siemens* (2013). Facts only, no text or pictures.
 - Portraits: [Wikimedia Commons](https://commons.wikimedia.org), in the public domain or under CC0, CC BY and CC BY-SA, with author and licence below each. Five people have none, because no picture with a clear licence was found.
