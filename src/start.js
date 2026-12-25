@@ -126,7 +126,7 @@ export function createStart(go){
       [battles.length,t('animated battles','animierte Schlachten')],[sheets,t('regional map sheets','regionale Kartenblätter')]
     ].map(([value,name])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')
     const all=sections(),address=(id,to)=>to.startsWith('#')?to:links[id]+to
-    const title=({id,name})=>`<h2><a href="${links[id]}">${name}${createElement(ArrowRight).outerHTML}</a></h2>`
+    const title=({id,name})=>`<h2><a href="${links[id]}">${name.replace(/\S+$/,word=>`<span>${word}${createElement(ArrowRight).outerHTML}</span>`)}</a></h2>`
     const cover=id=>`<a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true">${id==='history'?picture(covers[shown],true):picture(id)}</a>`
     const wide=section=>{
       const {id,name,text,more,tabs}=section,open=Math.min(opened[id]??=section.first||0,tabs.length-1)
