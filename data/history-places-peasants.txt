@@ -1,0 +1,47 @@
+PwNiklashausen 9.616 49.703 Niklashausen
+PwUntergrombach 8.548 49.088 Untergrombach
+PwLehen 7.802 48.017 Lehen near Freiburg~Lehen bei Freiburg
+PwAllstedt 11.383 51.4 Allstedt
+PwStuehlingen 8.446 47.745 Stühlingen
+PwHilzingen 8.784 47.765 Hilzingen
+PwLeubas 10.337 47.765 Leubas near Kempten~Leubas bei Kempten
+PwBaltringen 9.865 48.168 Baltringen
+PwStuttgart 9.18 48.778 Stuttgart
+PwMemmingen 10.181 47.986 Memmingen
+PwMuehlhausen 10.46 51.209 Mühlhausen in Thuringia~Mühlhausen in Thüringen
+PwOhrenbach 10.21 49.47 Ohrenbach
+PwLeipheim 10.221 48.449 Leipheim
+PwWeinsberg 9.286 49.148 Weinsberg
+PwWeingarten 9.642 47.808 Weingarten
+PwHeilbronn 9.218 49.14 Heilbronn
+PwEisleben 11.55 51.517 Eisleben
+PwAmorbach 9.223 49.644 Amorbach
+PwVacha 10.021 50.829 Vacha
+PwFulda 9.678 50.553 Fulda
+PwWittenberg 12.648 51.866 Wittenberg
+PwBrixen 11.658 46.717 Brixen
+PwBoeblingen 9.0 48.683 Böblingen
+PwSaverne 7.362 48.741 Saverne~Zabern
+PwScherwiller 7.418 48.288 Scherwiller~Scherweiler
+PwNeckargartach 9.2 49.167 Neckargartach
+PwFreiburg 7.85 47.995 Freiburg
+PwGastein 13.105 47.171 Gastein
+PwSchweinfurt 10.233 50.05 Schweinfurt
+PwKoenigshofen 9.731 49.547 Königshofen on the Tauber~Königshofen an der Tauber
+PwIngolstadt 9.937 49.628 Ingolstadt near Giebelstadt~Ingolstadt bei Giebelstadt
+PwSalzburg 13.047 47.795 Hohensalzburg
+PwWuerzburg 9.933 49.792 Würzburg
+PwRimpar 9.95 49.85 Rimpar
+PwInnsbruck 11.393 47.268 Innsbruck
+PwPfeddersheim 8.279 49.641 Pfeddersheim
+PwRothenburg 10.179 49.377 Rothenburg on the Tauber~Rothenburg ob der Tauber
+PwSchladming 13.689 47.394 Schladming
+PwLaufenburg 8.059 47.561 Laufenburg
+PwOffenburg 7.941 48.471 Offenburg
+PwNuremberg 11.078 49.454 Nuremberg~Nürnberg
+PwErfurtLand 11.029 50.978 Erfurt
+PwPforzheim 8.704 48.891 Pforzheim
+PwKlosters 9.883 46.883 Klosters in Prättigau~Klosters im Prättigau
+PwRadstadt 13.467 47.383 Radstadt
+PwSpeyer 8.431 49.321 Speyer
+PwPadua 11.873 45.408 Padua~Padua
