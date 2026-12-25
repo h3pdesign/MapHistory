@@ -25,4 +25,6 @@ test('a new picture is due before the view leaves the old one',()=>{
   assert.equal(leaves(picture,look(13,45,3000)),true)
   assert.equal(leaves(picture,look(10,45,3900)),true)
   assert.equal(leaves(picture,look(10,45,2300)),true)
+  // A quick zoom lets the picture grow further.
+  assert.equal(leaves(picture,look(10,45,3900),3),false)
 })

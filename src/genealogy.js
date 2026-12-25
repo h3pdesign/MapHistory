@@ -2,6 +2,7 @@ import {createElement,ArrowLeft,ChevronLeft,Crown,Globe,List,MapPin,Maximize,Min
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {areaGroups} from './maps.js'
+import {macApp} from './app.js'
 import {openLink} from './links.js'
 import {box,couples,familyOf,rulersIn,throneTree,yearOf} from './familyTree.js'
 import './genealogy.css'
@@ -173,7 +174,7 @@ export function createGenealogy(leave){
     describe()
     centre(!same)
     // An address that others can open.
-    if(el.open&&!window.webkit?.messageHandlers?.mapHistory)history.replaceState(null,'',`#genealogy?${state.mode==='throne'?'throne='+state.throne.id+'&':''}person=${state.person}`)
+    if(el.open&&!macApp)history.replaceState(null,'',`#genealogy?${state.mode==='throne'?'throne='+state.throne.id+'&':''}person=${state.person}`)
     q('[data-trail]').disabled=!trail.length
   }
   q('[data-trail]').onclick=()=>{

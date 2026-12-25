@@ -40,7 +40,8 @@
 .baseMap>summary{display:flex;align-items:center;gap:9px;height:48px;list-style:none;color:var(--text);font-size:13px;font-weight:650}
 .baseMap>summary::-webkit-details-marker{display:none}
 .baseMap>summary small{margin-left:auto;font-weight:450;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.baseMap>summary svg{width:16px;height:16px;color:var(--muted);transition:transform .15s}
+.baseMap>summary span{white-space:nowrap}
+.baseMap>summary svg{flex:none;width:16px;height:16px;color:var(--muted);transition:transform .15s}
 .baseMap>summary svg:first-child{color:var(--accent)}
 .baseMap[open]>summary svg:last-child{transform:rotate(180deg)}
 .baseMap .sheetControl{margin:0;padding-bottom:20px}
@@ -56,7 +57,6 @@
 @media(min-width:901px) and (max-width:1400px){
   :is(#battle,#research) .sections button:not([aria-current]) span{display:none}
   :is(#battle,#research) .sections svg{display:block!important}
-  #battle.tabbed .battleTop h1,#battle.tabbed #battleChoice{min-width:0;flex-shrink:1}
 }
 @media(max-width:1400px){.sectioned #beta{display:none}.sectioned #import span,.sectioned #export span{display:none}}
 @media(max-width:1540px){.sections svg{display:none}}
@@ -76,7 +76,10 @@
   .tabbed .brand img{width:29px;height:29px}
 }
 #battle.tabbed .battleTop>:is(span,button){white-space:nowrap;flex:none}
-@media(max-width:1180px){#battle.tabbed .battleTop>span{display:none}}
+/* The list of battles gives way to the buttons beside it. */
+#battle.tabbed .battleTop h1{flex:0 1 auto;min-width:0}
+#battle.tabbed #battleChoice{max-width:100%}
+@media(max-width:1560px){#battle.tabbed .battleTop>span{display:none}}
 @media(max-width:560px){
   #battle.tabbed :is(.brand,.spacer,.languageChoice){display:none}
   #battle.tabbed .battleTop{padding:0 6px!important;gap:5px}

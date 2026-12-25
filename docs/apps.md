@@ -1,12 +1,20 @@
-# Mac and Apple TV apps
+# Apps for Apple devices
 
-Both apps use the data of the website and work offline.
+All apps use the data of the website and work offline.
 
 ## Mac app
 
 The Mac app opens on the same start page as the website and has a house button for it in its toolbar.
 
 Run `npm ci`, then open `MapHistory.xcodeproj` and run the MapHistory scheme on macOS 26 or newer. Xcode builds the same Vite viewer and bundles its data for offline use. The build script looks for npm on PATH and in the two standard Homebrew locations. Mac Debug builds use local ad hoc signing. Release builds use the App Sandbox and automatic signing. Both TestFlight targets share the bundle identifier `de.h3pdesign.MapHistory`. Regenerate the project with XcodeGen only after changing `project.yml`.
+
+## iPhone, iPad and Apple Vision Pro
+
+The schemes MapHistoryMobile (iOS 18 or later) and MapHistoryVision (visionOS 2 or later) share the sources in `iOS`. They show the bundled viewer like the Mac app, but keep the tabs and layouts of the website for phones and tablets. `src/app.js` tells the pages which app they run in: `app` is any app, `macApp` the Mac with its toolbar, `touchApp` these two. The start page leads to the Pro screen, exports go to Files, and the sign for full screen hides the status bar. In debug builds `-link "#history?area=c"` opens a view directly.
+
+## Apple Watch
+
+MapHistoryWatch (watchOS 11 or later) is part of the iPhone app and also runs without it. It has an event of the day, a timeline of the highlights that turns with the Digital Crown, and a card with a small map for each event. It reads `public/history/events.sqlite`, so new highlights appear by themselves. Give it the same version and build number as the iPhone app, because the App Store asks for that.
 
 ## Apple TV
 
@@ -34,6 +42,6 @@ Opening your own files, least-cost paths, water levels and all exports remain in
 
 ## MapHistory Pro
 
-One purchase unlocks battles in 3D, Rome and Athens in 3D and the development of cities in both apps, and import and export on the Mac. A free trial of 7 days and a tip stand beside it. Everything else is free, and the website locks nothing.
+One purchase unlocks battles in 3D, Rome and Athens in 3D and the development of cities in the apps, and import and export on Mac, iPhone, iPad and Vision Pro. A free trial of 7 days and a tip stand beside it. Everything else is free, and the website locks nothing.
 
-`Pro/ProStore.swift` holds the store for both apps, and `Pro/MapHistory.storekit` the test products. The Mac app tells its pages through `window.mapHistoryPro`, see `src/pro.js`. In debug builds `-pro YES` unlocks everything. `TVTests/ProTests.swift` and `MacTests/ProMacTests.swift` try the purchases without charge. To try the Mac screen by hand with prices, run `testByHand` with `TEST_RUNNER_HOLD=300`.
+`Pro/ProStore.swift` holds the store for all apps, and `Pro/MapHistory.storekit` the test products. The Mac, iPhone, iPad and Vision Pro apps tell their pages through `window.mapHistoryPro`, see `src/pro.js`. In debug builds `-pro YES` unlocks everything. `TVTests/ProTests.swift` and `MacTests/ProMacTests.swift` try the purchases without charge. To try the Mac screen by hand with prices, run `testByHand` with `TEST_RUNNER_HOLD=300`.

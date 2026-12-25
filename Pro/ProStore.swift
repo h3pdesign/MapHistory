@@ -1,7 +1,7 @@
 import SwiftUI
 import StoreKit
 
-/// The purchases of the Mac and Apple TV apps: Pro, bought once, a free trial of 7 days and an optional tip.
+/// The purchases of all apps: Pro, bought once, a free trial of 7 days and an optional tip.
 /// The trial is a free purchase, so the App Store remembers it across devices and new installations.
 @Observable @MainActor
 final class ProStore {
@@ -154,7 +154,7 @@ final class ProStore {
     }
 }
 
-/// What the purchase screens of both apps say, in English and German.
+/// What the purchase screens of the apps say, in English and German.
 @MainActor
 enum ProText {
     struct Feature:Identifiable {
@@ -162,14 +162,23 @@ enum ProText {
         let name,detail:[String]
         var id:String {icon}
     }
+    // The Mac and Apple TV apps name only each other, and the app for iPhone, iPad and Apple Vision Pro names all.
+    #if os(iOS) || os(visionOS)
+    private static let tools=["Import and export","Import und Export"]
+    private static let family=["One purchase for iPhone, iPad, Vision Pro, Mac and Apple TV, for the whole family","Ein Kauf für iPhone, iPad, Vision Pro, Mac und Apple TV, für die ganze Familie"]
+    static let lead=["Battles and cities in 3D. One purchase for all your devices. No subscription.","Schlachten und Städte in 3D. Ein Kauf für alle deine Geräte. Kein Abo."]
+    #else
+    private static let tools=["Import and export on the Mac","Import und Export auf dem Mac"]
+    private static let family=["One purchase for Mac and Apple TV, for the whole family","Ein Kauf für Mac und Apple TV, für die ganze Familie"]
+    static let lead=["Battles and cities in 3D. One purchase for Mac and Apple TV. No subscription.","Schlachten und Städte in 3D. Ein Kauf für Mac und Apple TV. Kein Abo."]
+    #endif
     static let features=[
         Feature(icon:"flag.2.crossed",name:["Battles in 3D","Schlachten in 3D"],detail:["From Trafalgar to Sedan, on real terrain and at sea","Von Trafalgar bis Sedan, auf echtem Gelände und auf See"]),
         Feature(icon:"building.columns",name:["Cities in 3D","Städte in 3D"],detail:["Walk around ancient Rome and Athens","Das antike Rom und Athen aus der Nähe"]),
         Feature(icon:"play.circle",name:["Development of cities","Entwicklung der Städte"],detail:["See cities grow through the centuries","Städte durch die Jahrhunderte wachsen sehen"]),
-        Feature(icon:"square.and.arrow.up.on.square",name:["Import and export on the Mac","Import und Export auf dem Mac"],detail:["Your own maps, terrain and models, and files for GIS","Eigene Karten, Gelände und Modelle sowie Dateien für GIS"]),
-        Feature(icon:"person.2",name:["Family Sharing","Familienfreigabe"],detail:["One purchase for Mac and Apple TV, for the whole family","Ein Kauf für Mac und Apple TV, für die ganze Familie"])
+        Feature(icon:"square.and.arrow.up.on.square",name:tools,detail:["Your own maps, terrain and models, and files for GIS","Eigene Karten, Gelände und Modelle sowie Dateien für GIS"]),
+        Feature(icon:"person.2",name:["Family Sharing","Familienfreigabe"],detail:family)
     ]
-    static let lead=["Battles and cities in 3D. One purchase for Mac and Apple TV. No subscription.","Schlachten und Städte in 3D. Ein Kauf für Mac und Apple TV. Kein Abo."]
     static let free=["The whole history archive, all maps, journeys, regional maps, research and all battles on the 2D map stay free.",
                      "Das ganze Geschichtsarchiv, alle Karten, Reisen, regionalen Karten, die Forschung und alle Schlachten auf der 2D-Karte bleiben kostenlos."]
     static let trial=["Try free for \(ProStore.trialDays) days","\(ProStore.trialDays) Tage kostenlos testen"]

@@ -8,14 +8,20 @@
 
 /* Begin PBXBuildFile section */
 		098A059E68F91211B3BC046E /* Music.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF4293923B3B8C5567EBF1B9 /* Music.swift */; };
+		0D76D39EC1FE779AC780987C /* events.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = E4E4237C366EB860B6C6EB72 /* events.sqlite */; };
 		0FE2E2B604741C6FAC211759 /* CityScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01821A87ADE1FBBC685C3BBD /* CityScene.swift */; };
+		10E754FB7F29FE575F6FEDEF /* MapHistoryWatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EDC55C7213DA4BECC3D8B05 /* MapHistoryWatch.swift */; };
+		14004980671780D63E8E03EA /* MapHistoryMobile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01A8FE8B4BB14298B8D0D94D /* MapHistoryMobile.swift */; };
 		1C0F39A5E661211A3706F583 /* QuestionsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8DC45E3F340AE13EB12451 /* QuestionsTV.swift */; };
 		1D2C374F8D234D7A08C2B2FA /* CityGround.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00EA2F31D0EA27EFDE6FFB72 /* CityGround.swift */; };
+		25788068445134C5888FE6CE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 44A5AA7827FF572F9AA83618 /* Assets.xcassets */; };
 		33F352C77E98B2AE3EEF9AD8 /* CityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F1C5BAF5CC8F32D3B382C9F /* CityView.swift */; };
 		353D57EC6BC64180B7CBFD32 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 80631FB29E16128A028F46ED /* Assets.xcassets */; };
 		3B2B8D8493F08CD5F0D38E41 /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38F81FB07B51435F97CDCA17 /* ProStore.swift */; };
 		3ED965F7CDE9607C7377F603 /* CityTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9063E70AD7DE1BAB46C5ADC /* CityTV.swift */; };
+		4204CAD19039166A4A634466 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2EB47FA2C4FEA055FA6991FF /* Assets.xcassets */; };
 		42C0E121A6EC2E1CCA9C3A44 /* Earth.metal in Sources */ = {isa = PBXBuildFile; fileRef = 6EDF663117A8544AC9B674AD /* Earth.metal */; };
+		466ED83E8BEA50AD9A81EA9A /* ProScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EBF3FB607A04F1F6C630C23 /* ProScreen.swift */; };
 		4EDFECD9D0B906992414EBC6 /* WorldMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BFD3CDFFA30716ECDC55B80 /* WorldMap.swift */; };
 		519F73F5545F6C80740D627D /* ResearchTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2A88E821F60CD82F113701 /* ResearchTV.swift */; };
 		57F0138D8AAD7B5706FA2E45 /* Input.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C9805C8FDAF304C33D5386B /* Input.swift */; };
@@ -31,9 +37,11 @@
 		7CF0A1F94FE739792EEB3E1C /* Timeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7684E21EEE28CDDEB8FE5D50 /* Timeline.swift */; };
 		8C8FA9DDBD532D0BA0A11910 /* Archive.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFAE0307A9FE6E11BA7AB95E /* Archive.swift */; };
 		8D98EA8B867D253451223566 /* Collections.swift in Sources */ = {isa = PBXBuildFile; fileRef = E110BFF204C35B8073C07433 /* Collections.swift */; };
+		93208397AC2B5F26B2660EEC /* Vision.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 269E86BE21297116C4284AB1 /* Vision.xcassets */; };
 		9574F71211FBAAAAA31AB529 /* AtlasModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 032374E566C6058ADDAEBDC9 /* AtlasModel.swift */; };
 		97A645F6EF34D4AB78C7590B /* ProTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81AFD4FFA30E7ED92AAA858A /* ProTests.swift */; };
 		9D8D497FF1FE0D53BD20887B /* MapEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9DD4AAEABB58EE3E0F694D /* MapEngine.swift */; };
+		9F8AD9244DD161A9ACA3EAFA /* MapHistoryMobile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01A8FE8B4BB14298B8D0D94D /* MapHistoryMobile.swift */; };
 		A11B66009BFC4B941EBFB03B /* City.metal in Sources */ = {isa = PBXBuildFile; fileRef = E33B79809BD099D50C614B18 /* City.metal */; };
 		A7AE41A129368C805C1E363A /* DrawnMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC7037CE0F3E3D38B28C3B9D /* DrawnMap.swift */; };
 		AC1469655AB4CF7494957894 /* RegionalTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66909B0A23B7027246626B5B /* RegionalTV.swift */; };
@@ -44,12 +52,17 @@
 		C205F15E753C21A3AE935E8E /* ProTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DEFF8EEDBD84D6BEBC217A7 /* ProTV.swift */; };
 		C7311D2F79FC47ED76DAE259 /* sharpe1847.webp in Resources */ = {isa = PBXBuildFile; fileRef = 1FE52F5F06E1A92C361226F9 /* sharpe1847.webp */; };
 		CBA1A6BDC04DE9EEF33E67A8 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A50D46587A230C19B58B10A /* Theme.swift */; };
+		CDEC66132FC630BC513077BC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2EB47FA2C4FEA055FA6991FF /* Assets.xcassets */; };
 		D31681194B7521FFF60F3543 /* CityPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 663AF9AD212B663F3E561E45 /* CityPlan.swift */; };
 		D6EBC2607E936D024654D8E5 /* expeditions.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = A70C49BED8CD27D970DF718C /* expeditions.sqlite */; };
 		DC6AD54FDCB3708C110B5A00 /* FamilyTrees.swift in Sources */ = {isa = PBXBuildFile; fileRef = B32B30C42DC5C2768BD861C3 /* FamilyTrees.swift */; };
 		DF8E1630ED8608FD5538D467 /* SeaSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48301034A85AFA91C62702C9 /* SeaSound.swift */; };
 		E591A464D3B5225B9FAC79B4 /* MapHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A272BEC276DCA570433A3A23 /* MapHistory.swift */; };
 		ED5859D4246190E6F4410BBE /* TerrainModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1E1E0718D7ED072DD24A09 /* TerrainModel.swift */; };
+		F0BEAF2A0F17A27003C8BC1B /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38F81FB07B51435F97CDCA17 /* ProStore.swift */; };
+		F1E529CACA9118B25D4251D4 /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38F81FB07B51435F97CDCA17 /* ProStore.swift */; };
+		F282A419643CDF9F28FB041F /* MapHistoryWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = B6AB79D0B9AE5ABFD22490E5 /* MapHistoryWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F4EEA59CBD8B381F6B8DC1F2 /* ProScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EBF3FB607A04F1F6C630C23 /* ProScreen.swift */; };
 		F58F66F695205C4A9E5EC31A /* InventionsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20E4735952E32E2DCB7F7CB /* InventionsTV.swift */; };
 		F9DE1573907AB5C8CB559C95 /* Sea.metal in Sources */ = {isa = PBXBuildFile; fileRef = 02375844435AA22A63775432 /* Sea.metal */; };
 		FA1D7874157153C143BD4D1B /* BattleTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8DD84B3CF5DBB7C4ABAFE18 /* BattleTV.swift */; };
@@ -66,6 +79,13 @@
 			remoteGlobalIDString = 39838714E3E72FD667815C39;
 			remoteInfo = MapHistory;
 		};
+		A10FF9C366FF52A98DF34E61 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8199881AB67768903BA6E85B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 77A33AD1155CA81D8D81A48A;
+			remoteInfo = MapHistoryWatch;
+		};
 		DD5521145B9F8A24EB474AA1 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 8199881AB67768903BA6E85B /* Project object */;
@@ -75,20 +95,40 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		7A387F84CB02EDD6A458B494 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				F282A419643CDF9F28FB041F /* MapHistoryWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		00534831406F151A910A7188 /* Introduction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Introduction.swift; sourceTree = "<group>"; };
 		00EA2F31D0EA27EFDE6FFB72 /* CityGround.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityGround.swift; sourceTree = "<group>"; };
 		01821A87ADE1FBBC685C3BBD /* CityScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityScene.swift; sourceTree = "<group>"; };
+		01A8FE8B4BB14298B8D0D94D /* MapHistoryMobile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistoryMobile.swift; sourceTree = "<group>"; };
 		02375844435AA22A63775432 /* Sea.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Sea.metal; sourceTree = "<group>"; };
 		032374E566C6058ADDAEBDC9 /* AtlasModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtlasModel.swift; sourceTree = "<group>"; };
 		09DA511DC6816B59FC31B82A /* ProMacTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProMacTests.swift; sourceTree = "<group>"; };
 		0DEFF8EEDBD84D6BEBC217A7 /* ProTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProTV.swift; sourceTree = "<group>"; };
+		0EBF3FB607A04F1F6C630C23 /* ProScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProScreen.swift; sourceTree = "<group>"; };
 		1A2A88E821F60CD82F113701 /* ResearchTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResearchTV.swift; sourceTree = "<group>"; };
 		1FE52F5F06E1A92C361226F9 /* sharpe1847.webp */ = {isa = PBXFileReference; path = sharpe1847.webp; sourceTree = "<group>"; };
+		2120D28AD8EF3F78F07785C1 /* MapHistoryMobile.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MapHistoryMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		269E86BE21297116C4284AB1 /* Vision.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Vision.xcassets; sourceTree = "<group>"; };
 		2BFD3CDFFA30716ECDC55B80 /* WorldMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorldMap.swift; sourceTree = "<group>"; };
+		2EB47FA2C4FEA055FA6991FF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		38F81FB07B51435F97CDCA17 /* ProStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStore.swift; sourceTree = "<group>"; };
 		3A50D46587A230C19B58B10A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		3C9805C8FDAF304C33D5386B /* Input.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Input.swift; sourceTree = "<group>"; };
+		44A5AA7827FF572F9AA83618 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		48301034A85AFA91C62702C9 /* SeaSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeaSound.swift; sourceTree = "<group>"; };
 		663AF9AD212B663F3E561E45 /* CityPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityPlan.swift; sourceTree = "<group>"; };
 		66909B0A23B7027246626B5B /* RegionalTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegionalTV.swift; sourceTree = "<group>"; };
@@ -102,6 +142,7 @@
 		81AFD4FFA30E7ED92AAA858A /* ProTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProTests.swift; sourceTree = "<group>"; };
 		8BCC5B97623DD7AF61A3DC02 /* ProSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProSheet.swift; sourceTree = "<group>"; };
 		8CB2B8F1F95BD1C831868D93 /* AtlasTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtlasTV.swift; sourceTree = "<group>"; };
+		8EDC55C7213DA4BECC3D8B05 /* MapHistoryWatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistoryWatch.swift; sourceTree = "<group>"; };
 		9405AE3105C31D203C87F938 /* MapHistoryTV.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MapHistoryTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9F1C5BAF5CC8F32D3B382C9F /* CityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityView.swift; sourceTree = "<group>"; };
 		A272BEC276DCA570433A3A23 /* MapHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistory.swift; sourceTree = "<group>"; };
@@ -110,6 +151,8 @@
 		B12BA68E5779EE526D8134E9 /* MapHistoryTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MapHistoryTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B20E4735952E32E2DCB7F7CB /* InventionsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventionsTV.swift; sourceTree = "<group>"; };
 		B32B30C42DC5C2768BD861C3 /* FamilyTrees.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyTrees.swift; sourceTree = "<group>"; };
+		B6AB79D0B9AE5ABFD22490E5 /* MapHistoryWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MapHistoryWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B6F6229589B3B66A10D92024 /* MapHistoryVision.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MapHistoryVision.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B9755489B6D482D71ECDE962 /* FamilyTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyTV.swift; sourceTree = "<group>"; };
 		BC1E1E0718D7ED072DD24A09 /* TerrainModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerrainModel.swift; sourceTree = "<group>"; };
 		BF00EED5434A8AAF8A0815C6 /* MapCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapCanvas.swift; sourceTree = "<group>"; };
@@ -135,12 +178,14 @@
 			children = (
 				A773BECBDC490819BE8BA0E2 /* expeditions */,
 				ACCC5FEFEE0EEF559F1AB2AA /* history */,
+				2761CE17A98C0024A8333C2D /* iOS */,
 				25A041997D11C47CE01C1F0C /* Mac */,
 				906ED3A38C7E31A77CE951A9 /* MacTests */,
 				B3EE694A7ECBA5400FE1B538 /* Pro */,
 				AABB93A3AEC884B2A6F8640C /* public */,
 				AB905EC5B1075F002A824D4C /* TV */,
 				7B312F6A56E2B4E7C6332250 /* TVTests */,
+				88E3D6C14C4EA996A16C786B /* Watch */,
 				67EBB217B81A918C357EF410 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -155,13 +200,27 @@
 			path = Mac;
 			sourceTree = "<group>";
 		};
+		2761CE17A98C0024A8333C2D /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				2EB47FA2C4FEA055FA6991FF /* Assets.xcassets */,
+				01A8FE8B4BB14298B8D0D94D /* MapHistoryMobile.swift */,
+				0EBF3FB607A04F1F6C630C23 /* ProScreen.swift */,
+				269E86BE21297116C4284AB1 /* Vision.xcassets */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
 		67EBB217B81A918C357EF410 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				CB858E4143C26F96BEFC0B94 /* MapHistory.app */,
+				2120D28AD8EF3F78F07785C1 /* MapHistoryMobile.app */,
 				B12BA68E5779EE526D8134E9 /* MapHistoryTests.xctest */,
 				9405AE3105C31D203C87F938 /* MapHistoryTV.app */,
 				6C916DB4CD968B287A70A408 /* MapHistoryTVTests.xctest */,
+				B6F6229589B3B66A10D92024 /* MapHistoryVision.app */,
+				B6AB79D0B9AE5ABFD22490E5 /* MapHistoryWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -173,6 +232,15 @@
 				D6497B378C4F94B49CE37917 /* RemoteTests.swift */,
 			);
 			path = TVTests;
+			sourceTree = "<group>";
+		};
+		88E3D6C14C4EA996A16C786B /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				44A5AA7827FF572F9AA83618 /* Assets.xcassets */,
+				8EDC55C7213DA4BECC3D8B05 /* MapHistoryWatch.swift */,
+			);
+			path = Watch;
 			sourceTree = "<group>";
 		};
 		906ED3A38C7E31A77CE951A9 /* MacTests */ = {
@@ -302,6 +370,24 @@
 			productReference = B12BA68E5779EE526D8134E9 /* MapHistoryTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		77A33AD1155CA81D8D81A48A /* MapHistoryWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DE91A4FF66EA7D069FDAB865 /* Build configuration list for PBXNativeTarget "MapHistoryWatch" */;
+			buildPhases = (
+				6B9289986B23B8484492F721 /* Sources */,
+				A43570A9A14EC261ABEFB666 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MapHistoryWatch;
+			packageProductDependencies = (
+			);
+			productName = MapHistoryWatch;
+			productReference = B6AB79D0B9AE5ABFD22490E5 /* MapHistoryWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 		96F8C83313E1BF97734459E7 /* MapHistoryTVTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = F2D3CEE0CE39B164E4C4A205 /* Build configuration list for PBXNativeTarget "MapHistoryTVTests" */;
@@ -341,6 +427,46 @@
 			productReference = 9405AE3105C31D203C87F938 /* MapHistoryTV.app */;
 			productType = "com.apple.product-type.application";
 		};
+		D324D0D46AB9BA61F8C1663E /* MapHistoryMobile */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 588F4A95F689078A97F7D726 /* Build configuration list for PBXNativeTarget "MapHistoryMobile" */;
+			buildPhases = (
+				23BD22AA03DA1BB99140DEA7 /* Sources */,
+				024E5B9B88D156742E5FABE3 /* Resources */,
+				7A387F84CB02EDD6A458B494 /* Embed Watch Content */,
+				228B7843CCB4C643EE7468B5 /* Bundle MapHistory viewer */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B3CA9C1CB5D592C10BE5B195 /* PBXTargetDependency */,
+			);
+			name = MapHistoryMobile;
+			packageProductDependencies = (
+			);
+			productName = MapHistoryMobile;
+			productReference = 2120D28AD8EF3F78F07785C1 /* MapHistoryMobile.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F5D3864B1582B9040E8DB19C /* MapHistoryVision */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8E5D4A60685B102C2712986D /* Build configuration list for PBXNativeTarget "MapHistoryVision" */;
+			buildPhases = (
+				34A633943A42B95389FAAB45 /* Sources */,
+				4283079780DF04EBF97701F9 /* Resources */,
+				7D34D8691FC1B7CA25BF518F /* Bundle MapHistory viewer */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MapHistoryVision;
+			packageProductDependencies = (
+			);
+			productName = MapHistoryVision;
+			productReference = B6F6229589B3B66A10D92024 /* MapHistoryVision.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -356,10 +482,22 @@
 					65D4BF2B2B2BB888CA9E80C3 = {
 						ProvisioningStyle = Manual;
 					};
+					77A33AD1155CA81D8D81A48A = {
+						DevelopmentTeam = CS727NF72U;
+						ProvisioningStyle = Automatic;
+					};
 					96F8C83313E1BF97734459E7 = {
 						TestTargetID = AED0D2B568EFB99E414EB6F2;
 					};
 					AED0D2B568EFB99E414EB6F2 = {
+						DevelopmentTeam = CS727NF72U;
+						ProvisioningStyle = Automatic;
+					};
+					D324D0D46AB9BA61F8C1663E = {
+						DevelopmentTeam = CS727NF72U;
+						ProvisioningStyle = Automatic;
+					};
+					F5D3864B1582B9040E8DB19C = {
 						DevelopmentTeam = CS727NF72U;
 						ProvisioningStyle = Automatic;
 					};
@@ -383,11 +521,22 @@
 				AED0D2B568EFB99E414EB6F2 /* MapHistoryTV */,
 				96F8C83313E1BF97734459E7 /* MapHistoryTVTests */,
 				65D4BF2B2B2BB888CA9E80C3 /* MapHistoryTests */,
+				D324D0D46AB9BA61F8C1663E /* MapHistoryMobile */,
+				F5D3864B1582B9040E8DB19C /* MapHistoryVision */,
+				77A33AD1155CA81D8D81A48A /* MapHistoryWatch */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		024E5B9B88D156742E5FABE3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CDEC66132FC630BC513077BC /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		2783AA50EFF934BA2DA3CBBA /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -407,11 +556,29 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4283079780DF04EBF97701F9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4204CAD19039166A4A634466 /* Assets.xcassets in Resources */,
+				93208397AC2B5F26B2660EEC /* Vision.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		59BE4D6C5CFACE8BE946467F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				712EAEED0D56E1ACE380B522 /* MapHistory.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A43570A9A14EC261ABEFB666 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				25788068445134C5888FE6CE /* Assets.xcassets in Resources */,
+				0D76D39EC1FE779AC780987C /* events.sqlite in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -426,6 +593,25 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		228B7843CCB4C643EE7468B5 /* Bundle MapHistory viewer */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle MapHistory viewer";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nexport PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ncd \"$SRCROOT\"\nnpm run build\nditto dist \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/dist\"\n";
+		};
 		46E60BAEDBD577872E91A80A /* Bundle TV collections */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -485,9 +671,38 @@
 			shellPath = /bin/sh;
 			shellScript = "set -eu\nexport PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ncd \"$SRCROOT\"\nnode scripts/tv-sea.mjs TV/Sea.metal\nnode scripts/tv-cities.mjs - TV/City.metal\n";
 		};
+		7D34D8691FC1B7CA25BF518F /* Bundle MapHistory viewer */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle MapHistory viewer";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nexport PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"\ncd \"$SRCROOT\"\nnpm run build\nditto dist \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/dist\"\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		23BD22AA03DA1BB99140DEA7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9F8AD9244DD161A9ACA3EAFA /* MapHistoryMobile.swift in Sources */,
+				F4EEA59CBD8B381F6B8DC1F2 /* ProScreen.swift in Sources */,
+				F0BEAF2A0F17A27003C8BC1B /* ProStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		31A81ACD39E72A8BA8A35E28 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -495,6 +710,16 @@
 				E591A464D3B5225B9FAC79B4 /* MapHistory.swift in Sources */,
 				74BC335A73A8826DCEA0B2AA /* ProSheet.swift in Sources */,
 				B7C9ED527AC454F92C171124 /* ProStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		34A633943A42B95389FAAB45 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				14004980671780D63E8E03EA /* MapHistoryMobile.swift in Sources */,
+				466ED83E8BEA50AD9A81EA9A /* ProScreen.swift in Sources */,
+				F1E529CACA9118B25D4251D4 /* ProStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -550,6 +775,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		6B9289986B23B8484492F721 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				10E754FB7F29FE575F6FEDEF /* MapHistoryWatch.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F0617293073F73028325918E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -571,9 +804,76 @@
 			target = AED0D2B568EFB99E414EB6F2 /* MapHistoryTV */;
 			targetProxy = DD5521145B9F8A24EB474AA1 /* PBXContainerItemProxy */;
 		};
+		B3CA9C1CB5D592C10BE5B195 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 77A33AD1155CA81D8D81A48A /* MapHistoryWatch */;
+			targetProxy = A10FF9C366FF52A98DF34E61 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		121A0B478378CC9128A1B130 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 9;
+				DEVELOPMENT_TEAM = CS727NF72U;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.h3pdesign.MapHistory;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		16C747009253DD87DB2F4E91 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 9;
+				DEVELOPMENT_TEAM = CS727NF72U;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.h3pdesign.MapHistory;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		22B16E5A06770FEC60A7B837 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -616,6 +916,30 @@
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 3;
 				TVOS_DEPLOYMENT_TARGET = 18.0;
+			};
+			name = Release;
+		};
+		416BAD780353F2325AAF4F78 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 9;
+				DEVELOPMENT_TEAM = CS727NF72U;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = de.h3pdesign.MapHistory;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.h3pdesign.MapHistory.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
 			};
 			name = Release;
 		};
@@ -737,6 +1061,60 @@
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MapHistory.app/Contents/MacOS/MapHistory";
+			};
+			name = Debug;
+		};
+		BA4B88F0B02E8969717F6067 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconVision;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 9;
+				DEVELOPMENT_TEAM = CS727NF72U;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.h3pdesign.MapHistory;
+				SDKROOT = xros;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 7;
+				XROS_DEPLOYMENT_TARGET = 2.0;
+			};
+			name = Release;
+		};
+		C4EA63BE42E242605ADB1793 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconVision;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 9;
+				DEVELOPMENT_TEAM = CS727NF72U;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.h3pdesign.MapHistory;
+				SDKROOT = xros;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 7;
+				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Debug;
 		};
@@ -876,6 +1254,30 @@
 			};
 			name = Release;
 		};
+		FF8EEE161F889E64244EABCB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 9;
+				DEVELOPMENT_TEAM = CS727NF72U;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = de.h3pdesign.MapHistory;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.h3pdesign.MapHistory.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -884,6 +1286,24 @@
 			buildConfigurations = (
 				82EE2F107EE43490CBBDC1A2 /* Debug */,
 				615D3E135A69FD0E839899DA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		588F4A95F689078A97F7D726 /* Build configuration list for PBXNativeTarget "MapHistoryMobile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				16C747009253DD87DB2F4E91 /* Debug */,
+				121A0B478378CC9128A1B130 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8E5D4A60685B102C2712986D /* Build configuration list for PBXNativeTarget "MapHistoryVision" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C4EA63BE42E242605ADB1793 /* Debug */,
+				BA4B88F0B02E8969717F6067 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
@@ -902,6 +1322,15 @@
 			buildConfigurations = (
 				4C203664FD8F9921C1886111 /* Debug */,
 				D5F5A38D4701D9A21FC00671 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DE91A4FF66EA7D069FDAB865 /* Build configuration list for PBXNativeTarget "MapHistoryWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FF8EEE161F889E64244EABCB /* Debug */,
+				416BAD780353F2325AAF4F78 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
