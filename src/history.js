@@ -1,6 +1,7 @@
 import {areaGroups,areas,closest,covering,maps,related} from './maps.js'
 import {placeCard} from './placeCard.js'
 import {inventionGallery} from './inventionGallery.js'
+import {platesOf} from './plates.js'
 import {routeCard,spanText} from './routeCard.js'
 import {withParts,yearShown} from './plans.js'
 import {cityStages} from './cityStages.js'
@@ -8,7 +9,7 @@ import {dayPlayer} from './dayPlayer.js'
 import {voyageOf} from './voyages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
-import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,LayoutGrid,Star,UserRound,Palette,Compass,Crown,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,X} from 'lucide'
+import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,LayoutGrid,Star,UserRound,Palette,Compass,Crown,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
 import {tints as faithTones,keys as faithNames,yearOf as faithYear} from './confessions.js'
@@ -18,6 +19,7 @@ import {battleOf} from './battles/index.js'
 import {openLink} from './links.js'
 import {byRank,cluster,mix,spread,firstFrom,pickLabels,ticks,timeScale,zoomStep,chapterAt} from './historyIndex.js'
 import {setScene} from './music.js'
+import {readingTime} from './readingTime.js'
 import './history.css'
 import {withPro} from './pro.js'
 import {introduction} from './introduction.js'
@@ -224,8 +226,9 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     camera(...region().view)
   }
   function stop(){
-    clearInterval(playing)
+    clearTimeout(playing?.timer)
     playing=null
+    card.classList.remove('playing')
     stages.pause()
     days.pause()
     play.replaceChildren(createElement(Play),t('Play','Start'))
@@ -319,7 +322,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     offerFaiths();offerIce()
     inventions.nextElementSibling.textContent=t('Inventions','Erfindungen')
     arts.nextElementSibling.textContent=t('Art and music','Kunst und Musik')
-    q('allInventions').replaceChildren(createElement(LayoutGrid),t('Inventions, inventors, fairs','Erfindungen, Erfinder, Ausstellungen'))
+    q('allInventions').replaceChildren(createElement(LayoutGrid),t('Inventions, inventors, specials','Erfindungen, Erfinder, Specials'))
     panel.querySelector('[data-pane=events]>small').textContent=t('Selected events · approximate locations. Drag the timeline to move through the years. The lower strip chooses how many are visible.','Auswahl · ungefähre Orte. Ziehen Sie die Zeitleiste, um durch die Jahre zu gehen. Der untere Streifen bestimmt, wie viele sichtbar sind.')
     q('historyDB').textContent=t('Download SQLite','SQLite laden')
     q('familyTrees').replaceChildren(createElement(Crown),t('Rulers and family trees','Herrscher und Stammbäume'))
@@ -548,6 +551,16 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     }
     if(box.childElementCount)section.querySelector(':scope>a[target]').before(box)
   }
+  // The page with the technical drawing, for the machines among the events on steam engine, diesel engine and rockets.
+  async function original(section,p,row){
+    const machines=(await (await fetch('./specials/specials.json',{cache:'no-cache'})).json()).flatMap(s=>s.at(-1))
+    if(!section.isConnected||!machines.some(m=>m[0]===row[0]&&m[1]===row[9]))return
+    const links=Object.assign(make('div'),{className:'battleLinks'}),open=make('button',t('Technical drawing','Technische Zeichnung'))
+    open.prepend(createElement(DraftingCompass))
+    open.onclick=()=>openGallery('specials',row)
+    links.append(open)
+    p.before(links)
+  }
   // follow opens an event that belongs to this one.
   async function note(section,row,follow=visit){
     section.innerHTML='<small></small><h2></h2><p></p><div class="tripLinks" hidden><button class="followRoute" hidden></button><a class="openRoute" hidden></a></div><a target="_blank" rel="noopener" hidden></a>'
@@ -586,8 +599,13 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       a.hidden=false
       a.href=url
       a.textContent=(source?source+' · ':'')+new URL(url).hostname.replace(/^www\./,'')+' ↗︎'
-      if(picture)p.before(drawing(picture,row))
+      const plates=picture?await platesOf(row[0],row[9]):[]
+      if(!section.isConnected)return
+      // The original says more than the simplified drawing. It stands below the text, as it needs an explanation.
+      if(plates.length)p.after(...plates)
+      else if(picture)p.before(drawing(picture,row))
       if(row[2].includes(ART))artworks(section,row)
+      if(/[ŧđř]/.test(row[2])&&!section.closest('.specialPage'))original(section,p,row)
       if(picture||ties||row[2].includes(ART))connections(section,row,ties,follow)
       families(section,row)
       if(!route)return
@@ -1186,17 +1204,22 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   scrub.oninput=()=>{stop();choose(rows[+scrub.value])}
   play.onclick=()=>{
     if(playing)return stop()
-    const step=()=>{
-      choose(rows[((selected?.index??-1)+1)%rows.length])
-      if(selected===rows.at(-1))stop()
+    const turn=playing={}
+    card.classList.add('playing')
+    const step=async()=>{
+      const row=rows[((selected?.index??-1)+1)%rows.length]
+      choose(row)
+      if(!row||row===rows.at(-1))return stop()
+      // The time to read begins once the text is there.
+      const text=await read('notes-'+row.note[0]).then(notes=>t(...notes[row.note[1]]),()=>'')
+      if(playing===turn)turn.timer=setTimeout(step,readingTime(title(row)+text,4500))
     }
-    playing=setInterval(step,4500)
     play.replaceChildren(createElement(Pause),'Pause')
     step()
   }
   q('familyTrees').onclick=()=>{stop();openLink('#genealogy?year='+rulingYear()+'&area='+encodeURIComponent(area.value))}
   let gallery
-  // Wall of inventions, inventors or fairs. key opens the page of one inventor.
+  // Wall of inventions, inventors, fairs or specials. key opens the page of one inventor or machine, or names a special.
   async function openGallery(id,key){
     stop()
     gallery??=inventionGallery(el,{records,t,make,title,date,place,line,normalize,note,show:row=>visit(row),

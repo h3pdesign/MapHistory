@@ -3,6 +3,7 @@ import {language,onLanguage} from './i18n.js'
 import {nameIn,openPart,stands} from './plans.js'
 import {stagesOf} from './stages.js'
 import {still} from './flow.js'
+import {readingTime} from './readingTime.js'
 
 // The development of one city or site, stage by stage. It takes the place of the timeline while it is open.
 const t=(en,de)=>language==='de'?de:en
@@ -24,16 +25,20 @@ export function cityStages(dock,{show,open,event,leave}){
   let plan=null,stages=[],at=0,playing,events=[],bounds=null
   for(const [name,icon] of [['prev',ChevronLeft],['next',ChevronRight],['close',X]])q(`[data-${name}]`).append(createElement(icon))
   function pause(){
-    clearInterval(playing)
+    clearTimeout(playing)
     playing=null
     play.replaceChildren(createElement(Play),t('Play','Start'))
   }
   function start(){
     if(at===stages.length-1)go(0)
-    playing=setInterval(()=>{
-      go(at+1)
-      if(at===stages.length-1)pause()
-    },5400)
+    const wait=()=>{
+      playing=setTimeout(()=>{
+        go(at+1)
+        if(at===stages.length-1)pause()
+        else wait()
+      },readingTime(story.textContent,5400))
+    }
+    wait()
     play.replaceChildren(createElement(Pause),'Pause')
   }
   function go(index){

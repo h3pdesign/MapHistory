@@ -1,5 +1,6 @@
 import {createElement,Play,Pause,ChevronLeft,ChevronRight,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
+import {readingTime} from './readingTime.js'
 
 // Plays a voyage or a hunt at sea by day and hour. Like the stages of a city, it takes the place of the timeline.
 const t=(en,de)=>language==='de'?de:en
@@ -45,7 +46,7 @@ export function dayPlayer(dock,{camera}){
     if(at===last())go(0)
     play.replaceChildren(createElement(Pause),'Pause')
     // From where the clock stands. A moment just reached stays for as long as it takes to read.
-    let from=now,since=performance.now()+(now===voyage.moments[at][0]?READ:0),drawn=0
+    let from=now,since=performance.now()+(now===voyage.moments[at][0]?readingTime(story.textContent,READ):0),drawn=0
     const step=time=>{
       playing=requestAnimationFrame(step)
       const target=voyage.moments[at+1]?.[0]
@@ -55,7 +56,7 @@ export function dayPlayer(dock,{camera}){
       show(from+(target-from)*part)
       if(part<1)return
       from=target
-      since=time+READ
+      since=time+readingTime(story.textContent,READ)
       if(at===last())pause()
     }
     playing=requestAnimationFrame(step)

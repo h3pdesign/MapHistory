@@ -302,8 +302,20 @@ void paint(){
   #endif
   bool spanish=role==9;
   if(spanish)role=1;
+  // An oar turns about its thole: aft through the water, forward above it. iSet.z is the beat of the ship, iSet.w how hard she rows, below 0 astern.
+  #ifndef LINES
+  if(role==12){
+    float beat=light_.uTime*2.3+iSet.z+aHome.x*.012,swing=.42*iSet.w*sin(beat),lift=.15*abs(iSet.w)*ramp(-.35,.5,cos(beat)*sign(iSet.w+.0001)),side=sign(aHome.z);
+    float3 q=p-aHome;
+    float c1=cos(lift),s1=sin(lift)*side;q=float3(q.x,c1*q.y+s1*q.z,c1*q.z-s1*q.y);
+    float c2=cos(swing),s2=sin(swing)*side;p=float3(c2*q.x+s2*q.z,q.y,c2*q.z-s2*q.x)+aHome;
+    n=float3(c2*n.x+s2*n.z,n.y,c2*n.z-s2*n.x);
+    if(fract(sin(aHome.x*12.99+aHome.z*4.1+iPlace.w)*43.7)<iTrim.w*.55)role=13;
+  }
+  #endif
   float gone=0.;
   // Gear of ships without masts: 10 on hulks, 11 where the last mast is gone.
+  if(role>11){gone=role==13?1.:0.;role=0;mast=0;}
   if(role>9){gone=role==10?(iFall.x>2.5?0.:1.):(iFall[mast-1]>0.?0.:1.);role=0;mast=0;}
   if(role>4){float c=cos(iTrim.x),s=sin(iTrim.x);p.x-=kit_.uPivot[mast].x;p=float3(c*p.x-s*p.z,p.y,s*p.x+c*p.z)+float3(kit_.uPivot[mast].x,0.,0.);n=float3(c*n.x-s*n.z,n.y,s*n.x+c*n.z);role-=4;}
   if(slot==5&&max(iFall.y,iTop.x)>.02)gone=1.;
@@ -387,6 +399,27 @@ float sunlit(float3 world){
 }
 
 float band(float a,float b,float y,float w){return clamp((y-a)/w+.5,0.,1.)*clamp((b-y)/w+.5,0.,1.);}
+// Colours of the fleets of oars and of 1588: hull, first and second colour. The numbers are oaredLooks in oaredShip.js.
+float3 coat(int look,int part){
+  if(look==7)return part==0?float3(.04,.034,.03):part==1?float3(.4,.085,.035):float3(.6,.54,.4);
+  if(look==8)return part==0?float3(.2,.12,.06):part==1?float3(.2,.045,.16):float3(.5,.33,.09);
+  if(look==9)return part==0?float3(.07,.055,.045):part==1?float3(.05,.15,.28):float3(.5,.31,.09);
+  if(look==10)return part==0?float3(.11,.07,.042):part==1?float3(.42,.045,.03):float3(.52,.36,.11);
+  if(look==11)return part==0?float3(.19,.115,.06):part==1?float3(.055,.2,.2):float3(.58,.52,.38);
+  if(look==12)return part==0?float3(.075,.05,.045):part==1?float3(.27,.05,.13):float3(.52,.35,.1);
+  if(look==13)return part==0?float3(.2,.04,.15):part==1?float3(.3,.045,.24):float3(.64,.44,.12);
+  if(look==14)return part==0?float3(.3,.055,.035):part==1?float3(.56,.38,.1):float3(.4,.05,.035);
+  if(look==15)return part==0?float3(.2,.075,.04):part==1?float3(.5,.05,.035):float3(.6,.42,.1);
+  if(look==16)return part==0?float3(.18,.11,.055):part==1?float3(.55,.42,.12):float3(.6,.56,.46);
+  if(look==17)return part==0?float3(.17,.1,.05):part==1?float3(.045,.23,.12):float3(.44,.06,.04);
+  if(look==18)return part==0?float3(.03,.027,.026):part==1?float3(.46,.045,.035):float3(.62,.58,.48);
+  if(look==19)return part==0?float3(.2,.125,.06):part==1?float3(.055,.24,.12):float3(.6,.56,.45);
+  if(look==20)return part==0?float3(.17,.1,.05):part==1?float3(.42,.05,.035):float3(.58,.5,.32);
+  if(look==21)return part==0?float3(.12,.075,.045):part==1?float3(.36,.05,.03):float3(.52,.34,.09);
+  if(look==23)return part==0?float3(.25,.15,.08):part==1?float3(.05,.22,.19):float3(.4,.07,.045);
+  if(look==24)return part==0?float3(.05,.038,.034):part==1?float3(.4,.05,.032):float3(.55,.5,.4);
+  return part==0?float3(.2,.13,.07):part==1?float3(.3,.19,.09):float3(.42,.29,.13);
+}
 float portsAt(float2 q,float y,float shift,float from,float to,float2 w){
   if(y<=0.)return 0.;
   float x=abs(fract(q.x/3.5-shift)-.5)*3.5;
@@ -410,7 +443,7 @@ void paint(){
       bool each=look==0||look==3||look==5||look==6;
       if(look==4||look==5||look==6)paint=red;
       if(look==5)paint=mix(red,ochre,.35);
-      if(look==7)paint=white;
+      if(look==25)paint=white;
       if(look!=1){
         for(int i=0;i<4;i++){float y=kit_.uPorts[i];if(y>0.&&each)stripe=max(stripe,band(y-.72,y+.68,q.y,w.y));}
         if(!each)stripe=band(kit_.uPorts[0]-.9,(kit_.uPorts[1]>0.?kit_.uPorts[1]:kit_.uPorts[0])+.85,q.y,w.y);
@@ -418,6 +451,17 @@ void paint(){
       c=mix(black,paint,stripe);
       if(look==6)for(int i=0;i<4;i++){float y=kit_.uPorts[i];c=mix(c,white,band(y+.74,y+1.3,q.y,w.y));}
       if(look==1||look==4)c=mix(c,float3(.33,.2,.06),band(kit_.uWaist-.42,kit_.uWaist-.24,q.y,w.y)*.8);
+      if(look>25){
+        // Bare oak below, painted and gilded upper works above, black wales between the rows of guns.
+        float3 oak=float3(.235,.125,.042),work=look==26?float3(.026,.022,.02):look==27?float3(.02,.07,.04):float3(.014,.035,.12);
+        float over=band(kit_.uWaist-.1,99.,q.y,w.y);
+        c=mix(oak,work,over);
+        for(int i=0;i<4;i++){float y=kit_.uPorts[i];if(y>0.)c=mix(c,black,band(y-1.14,y-.74,q.y,w.y)*.9);}
+        float scroll=ramp(.5,.62,uNoise.sample(tiled,q*float2(.05,.085)).x)*(1.-ramp(.15,.6,w.x));
+        float rails=0.;
+        for(int i=0;i<5;i++){float y=kit_.uWaist-.05+float(i)*1.05;rails=max(rails,band(y,y+.16,q.y,w.y));}
+        c=mix(c,float3(.5,.33,.09),over*max(rails*.85,scroll*.45));
+      }
       float port=0.;
       for(int i=0;i<4;i++)port=max(port,portsAt(q,kit_.uPorts[i],glmod(float(i),2.)*.5,-.44,.37,w));
       port=max(port,max(portsAt(q,kit_.uPorts[4],0.,-.44,-.05,w),portsAt(q,kit_.uPorts[4],0.,.25,.36,w)));
@@ -452,7 +496,7 @@ void paint(){
       float post=(1.-ramp(.07,.1+w.x,abs(x-.725)))*band(y-.74,y+.8,q.y,w.y);
       rail=max(rail,post*.8);
     }
-    float3 trim=int(look)==4||int(look)==6?mix(gold,float3(.4,.06,.03),.45):gold;
+    float3 trim=look==4||look==6?mix(gold,float3(.4,.06,.03),.45):gold;
     c=mix(c,trim,rail);
     float3 r=reflect(-view,n);
     c=mix(c,float3(.02,.03,.035)+.14*skyColour(float3(r.x,abs(r.y),r.z)),glass);
@@ -474,6 +518,11 @@ void paint(){
     c*=1.-.16*(1.-ramp(.0,.025+w.x,seam))*(1.-ramp(.2,.6,w.x));
     if(vCloth>.5)c*=1.-.14*band(1.7,1.95,vUv2.y,max(w.y,.02))-.14*band(3.4,3.65,vUv2.y,max(w.y,.02));
     c*=1.-.35*damage*stain.w;
+    if(look==13)c*=float3(.32,.07,.22);
+    if(look==17)c*=float3(1.,.93,.8);
+    if(look==23)c*=float3(.74,.6,.42);
+    // The red cross on the courses of the Armada
+    if(vColour.g<.5&&look==21){float2 d=abs(vUv2-float2(0.,4.3));float ragged=.45+.12*sin(d.x*9.+d.y*9.);c=mix(c,float3(.36,.03,.02),(1.-ramp(ragged,ragged+.12+w.x,min(d.x,d.y)))*step(max(d.x,d.y),3.4));}
     if(vCloth>.4){
       float hole=uNoise.sample(tiled,vUv2*.06+.21*nation+kit_.uLength*.013).w;
       if(hole>1.-.17*damage){discard_fragment();gone_=true;return;}
@@ -488,6 +537,29 @@ gl_FragColor.rgb=filmic(gl_FragColor.rgb);
 gl_FragColor.rgb=display(gl_FragColor.rgb);
 
     return;
+  }
+  if(kind>5){
+    // Planked wood in its own colour or in those of the fleet
+    float2 q=vUv2,w=max(fwidth(q),float2(.004));
+    float4 grain=uNoise.sample(tiled,q*float2(.03,.23));
+    if(kind==7){
+      if(vColour.r<.2)c=coat(look,0);
+      else if(vColour.r<.55)c=coat(look,1);
+      else if(vColour.r<.85)c=coat(look,2);
+      else{
+        // Painted lozenges of the castles and stripes of the canopies
+        float2 d=abs(fract(float2(q.x*.5+q.y*.62,q.x*.5-q.y*.62))-.5);
+        c=mix(coat(look,1),coat(look,2),mix(ramp(.24-w.x,.26+w.x,max(d.x,d.y)),.5,ramp(.5,1.6,w.x)));
+      }
+    }
+    float plank=abs(fract(q.y/.29)-.5)*.29;
+    c*=1.-.32*(1.-ramp(.0,.018+w.y,plank))*(1.-ramp(.07,.22,w.y));
+    c*=.72+.5*grain.z;
+    c*=mix(.42,1.,ramp(.0,.55,vWorld.y));
+    float4 hit=uNoise.sample(tiled,q*float2(.11,.15)+kit_.uLength*.017);
+    c=mix(c,float3(.36,.24,.13)*(.5+grain.w),ramp(.93-.11*damage,.97-.11*damage,hit.w)*step(.02,damage));
+    c=mix(c,float3(.004),ramp(.96-.11*damage,.99-.11*damage,hit.w)*step(.02,damage));
+    gloss=.22;
   }
   float lit=sunlit(vWorld+n*.18);
   float d=max(dot(n,light_.uSun),0.);
@@ -580,8 +652,20 @@ void paint(){
   #endif
   bool spanish=role==9;
   if(spanish)role=1;
+  // An oar turns about its thole: aft through the water, forward above it. iSet.z is the beat of the ship, iSet.w how hard she rows, below 0 astern.
+  #ifndef LINES
+  if(role==12){
+    float beat=light_.uTime*2.3+iSet.z+aHome.x*.012,swing=.42*iSet.w*sin(beat),lift=.15*abs(iSet.w)*ramp(-.35,.5,cos(beat)*sign(iSet.w+.0001)),side=sign(aHome.z);
+    float3 q=p-aHome;
+    float c1=cos(lift),s1=sin(lift)*side;q=float3(q.x,c1*q.y+s1*q.z,c1*q.z-s1*q.y);
+    float c2=cos(swing),s2=sin(swing)*side;p=float3(c2*q.x+s2*q.z,q.y,c2*q.z-s2*q.x)+aHome;
+    n=float3(c2*n.x+s2*n.z,n.y,c2*n.z-s2*n.x);
+    if(fract(sin(aHome.x*12.99+aHome.z*4.1+iPlace.w)*43.7)<iTrim.w*.55)role=13;
+  }
+  #endif
   float gone=0.;
   // Gear of ships without masts: 10 on hulks, 11 where the last mast is gone.
+  if(role>11){gone=role==13?1.:0.;role=0;mast=0;}
   if(role>9){gone=role==10?(iFall.x>2.5?0.:1.):(iFall[mast-1]>0.?0.:1.);role=0;mast=0;}
   if(role>4){float c=cos(iTrim.x),s=sin(iTrim.x);p.x-=kit_.uPivot[mast].x;p=float3(c*p.x-s*p.z,p.y,s*p.x+c*p.z)+float3(kit_.uPivot[mast].x,0.,0.);n=float3(c*n.x-s*n.z,n.y,s*n.x+c*n.z);role-=4;}
   if(slot==5&&max(iFall.y,iTop.x)>.02)gone=1.;
@@ -665,6 +749,27 @@ float sunlit(float3 world){
 }
 
 float band(float a,float b,float y,float w){return clamp((y-a)/w+.5,0.,1.)*clamp((b-y)/w+.5,0.,1.);}
+// Colours of the fleets of oars and of 1588: hull, first and second colour. The numbers are oaredLooks in oaredShip.js.
+float3 coat(int look,int part){
+  if(look==7)return part==0?float3(.04,.034,.03):part==1?float3(.4,.085,.035):float3(.6,.54,.4);
+  if(look==8)return part==0?float3(.2,.12,.06):part==1?float3(.2,.045,.16):float3(.5,.33,.09);
+  if(look==9)return part==0?float3(.07,.055,.045):part==1?float3(.05,.15,.28):float3(.5,.31,.09);
+  if(look==10)return part==0?float3(.11,.07,.042):part==1?float3(.42,.045,.03):float3(.52,.36,.11);
+  if(look==11)return part==0?float3(.19,.115,.06):part==1?float3(.055,.2,.2):float3(.58,.52,.38);
+  if(look==12)return part==0?float3(.075,.05,.045):part==1?float3(.27,.05,.13):float3(.52,.35,.1);
+  if(look==13)return part==0?float3(.2,.04,.15):part==1?float3(.3,.045,.24):float3(.64,.44,.12);
+  if(look==14)return part==0?float3(.3,.055,.035):part==1?float3(.56,.38,.1):float3(.4,.05,.035);
+  if(look==15)return part==0?float3(.2,.075,.04):part==1?float3(.5,.05,.035):float3(.6,.42,.1);
+  if(look==16)return part==0?float3(.18,.11,.055):part==1?float3(.55,.42,.12):float3(.6,.56,.46);
+  if(look==17)return part==0?float3(.17,.1,.05):part==1?float3(.045,.23,.12):float3(.44,.06,.04);
+  if(look==18)return part==0?float3(.03,.027,.026):part==1?float3(.46,.045,.035):float3(.62,.58,.48);
+  if(look==19)return part==0?float3(.2,.125,.06):part==1?float3(.055,.24,.12):float3(.6,.56,.45);
+  if(look==20)return part==0?float3(.17,.1,.05):part==1?float3(.42,.05,.035):float3(.58,.5,.32);
+  if(look==21)return part==0?float3(.12,.075,.045):part==1?float3(.36,.05,.03):float3(.52,.34,.09);
+  if(look==23)return part==0?float3(.25,.15,.08):part==1?float3(.05,.22,.19):float3(.4,.07,.045);
+  if(look==24)return part==0?float3(.05,.038,.034):part==1?float3(.4,.05,.032):float3(.55,.5,.4);
+  return part==0?float3(.2,.13,.07):part==1?float3(.3,.19,.09):float3(.42,.29,.13);
+}
 float portsAt(float2 q,float y,float shift,float from,float to,float2 w){
   if(y<=0.)return 0.;
   float x=abs(fract(q.x/3.5-shift)-.5)*3.5;
@@ -688,7 +793,7 @@ void paint(){
       bool each=look==0||look==3||look==5||look==6;
       if(look==4||look==5||look==6)paint=red;
       if(look==5)paint=mix(red,ochre,.35);
-      if(look==7)paint=white;
+      if(look==25)paint=white;
       if(look!=1){
         for(int i=0;i<4;i++){float y=kit_.uPorts[i];if(y>0.&&each)stripe=max(stripe,band(y-.72,y+.68,q.y,w.y));}
         if(!each)stripe=band(kit_.uPorts[0]-.9,(kit_.uPorts[1]>0.?kit_.uPorts[1]:kit_.uPorts[0])+.85,q.y,w.y);
@@ -696,6 +801,17 @@ void paint(){
       c=mix(black,paint,stripe);
       if(look==6)for(int i=0;i<4;i++){float y=kit_.uPorts[i];c=mix(c,white,band(y+.74,y+1.3,q.y,w.y));}
       if(look==1||look==4)c=mix(c,float3(.33,.2,.06),band(kit_.uWaist-.42,kit_.uWaist-.24,q.y,w.y)*.8);
+      if(look>25){
+        // Bare oak below, painted and gilded upper works above, black wales between the rows of guns.
+        float3 oak=float3(.235,.125,.042),work=look==26?float3(.026,.022,.02):look==27?float3(.02,.07,.04):float3(.014,.035,.12);
+        float over=band(kit_.uWaist-.1,99.,q.y,w.y);
+        c=mix(oak,work,over);
+        for(int i=0;i<4;i++){float y=kit_.uPorts[i];if(y>0.)c=mix(c,black,band(y-1.14,y-.74,q.y,w.y)*.9);}
+        float scroll=ramp(.5,.62,uNoise.sample(tiled,q*float2(.05,.085)).x)*(1.-ramp(.15,.6,w.x));
+        float rails=0.;
+        for(int i=0;i<5;i++){float y=kit_.uWaist-.05+float(i)*1.05;rails=max(rails,band(y,y+.16,q.y,w.y));}
+        c=mix(c,float3(.5,.33,.09),over*max(rails*.85,scroll*.45));
+      }
       float port=0.;
       for(int i=0;i<4;i++)port=max(port,portsAt(q,kit_.uPorts[i],glmod(float(i),2.)*.5,-.44,.37,w));
       port=max(port,max(portsAt(q,kit_.uPorts[4],0.,-.44,-.05,w),portsAt(q,kit_.uPorts[4],0.,.25,.36,w)));
@@ -730,7 +846,7 @@ void paint(){
       float post=(1.-ramp(.07,.1+w.x,abs(x-.725)))*band(y-.74,y+.8,q.y,w.y);
       rail=max(rail,post*.8);
     }
-    float3 trim=int(look)==4||int(look)==6?mix(gold,float3(.4,.06,.03),.45):gold;
+    float3 trim=look==4||look==6?mix(gold,float3(.4,.06,.03),.45):gold;
     c=mix(c,trim,rail);
     float3 r=reflect(-view,n);
     c=mix(c,float3(.02,.03,.035)+.14*skyColour(float3(r.x,abs(r.y),r.z)),glass);
@@ -752,6 +868,11 @@ void paint(){
     c*=1.-.16*(1.-ramp(.0,.025+w.x,seam))*(1.-ramp(.2,.6,w.x));
     if(vCloth>.5)c*=1.-.14*band(1.7,1.95,vUv2.y,max(w.y,.02))-.14*band(3.4,3.65,vUv2.y,max(w.y,.02));
     c*=1.-.35*damage*stain.w;
+    if(look==13)c*=float3(.32,.07,.22);
+    if(look==17)c*=float3(1.,.93,.8);
+    if(look==23)c*=float3(.74,.6,.42);
+    // The red cross on the courses of the Armada
+    if(vColour.g<.5&&look==21){float2 d=abs(vUv2-float2(0.,4.3));float ragged=.45+.12*sin(d.x*9.+d.y*9.);c=mix(c,float3(.36,.03,.02),(1.-ramp(ragged,ragged+.12+w.x,min(d.x,d.y)))*step(max(d.x,d.y),3.4));}
     if(vCloth>.4){
       float hole=uNoise.sample(tiled,vUv2*.06+.21*nation+kit_.uLength*.013).w;
       if(hole>1.-.17*damage){discard_fragment();gone_=true;return;}
@@ -766,6 +887,29 @@ gl_FragColor.rgb=filmic(gl_FragColor.rgb);
 gl_FragColor.rgb=display(gl_FragColor.rgb);
 
     return;
+  }
+  if(kind>5){
+    // Planked wood in its own colour or in those of the fleet
+    float2 q=vUv2,w=max(fwidth(q),float2(.004));
+    float4 grain=uNoise.sample(tiled,q*float2(.03,.23));
+    if(kind==7){
+      if(vColour.r<.2)c=coat(look,0);
+      else if(vColour.r<.55)c=coat(look,1);
+      else if(vColour.r<.85)c=coat(look,2);
+      else{
+        // Painted lozenges of the castles and stripes of the canopies
+        float2 d=abs(fract(float2(q.x*.5+q.y*.62,q.x*.5-q.y*.62))-.5);
+        c=mix(coat(look,1),coat(look,2),mix(ramp(.24-w.x,.26+w.x,max(d.x,d.y)),.5,ramp(.5,1.6,w.x)));
+      }
+    }
+    float plank=abs(fract(q.y/.29)-.5)*.29;
+    c*=1.-.32*(1.-ramp(.0,.018+w.y,plank))*(1.-ramp(.07,.22,w.y));
+    c*=.72+.5*grain.z;
+    c*=mix(.42,1.,ramp(.0,.55,vWorld.y));
+    float4 hit=uNoise.sample(tiled,q*float2(.11,.15)+kit_.uLength*.017);
+    c=mix(c,float3(.36,.24,.13)*(.5+grain.w),ramp(.93-.11*damage,.97-.11*damage,hit.w)*step(.02,damage));
+    c=mix(c,float3(.004),ramp(.96-.11*damage,.99-.11*damage,hit.w)*step(.02,damage));
+    gloss=.22;
   }
   float lit=sunlit(vWorld+n*.18);
   float d=max(dot(n,light_.uSun),0.);

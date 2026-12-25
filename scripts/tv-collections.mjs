@@ -309,7 +309,7 @@ for(const {id} of battles){
   ]
   const names=units.map(u=>u[2])
   await save('battle-'+id,{
-    start:data.start,campaign:!!data.campaign,music:!!data.music,gain:data.gain??1,sea:sea&&{printed:sea.printed,keep:sea.keep,steps:STEPS,frames:sea.frames,ink:sea.ink},height:plan.height,image,grid,sources,
+    start:data.start,campaign:!!data.campaign,music:!!data.music,gain:data.gain??1,sea:sea&&{printed:sea.printed,keep:sea.keep,steps:STEPS,frames:sea.frames,ink:sea.ink,men:sea.men},height:plan.height,image,grid,sources,
     armies:data.armies.map((name,i)=>({name:say(name),color:data.colours[i],command:data.commands[i]?say(data.commands[i]):null})),
     phases:phases.map(([time,name,note])=>({time:say(time),name:say(name),note:say(note)})),
     troops:units.map(([army,type,name,path,square,until],i)=>{
