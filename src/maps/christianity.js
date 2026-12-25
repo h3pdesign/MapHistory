@@ -10,7 +10,7 @@ const look={
   own:()=>false,towns:true
 }
 export default {
-  id:'christianity',year:600,group:'ancient',label:['30–1054 · Establishing of Christianity','30–1054 · Ausbreitung des Christentums'],
+  id:'christianity',year:600,theme:'culture',group:'ancient',label:['30–1054 · Establishing of Christianity','30–1054 · Ausbreitung des Christentums'],
   author:'Cliopatria · MapHistory',credit:'Cliopatria / Natural Earth / Fousek et al. 2018 / MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#establishing-of-christianity',
   area:{id:'ê',name:['Establishing of Christianity','Ausbreitung des Christentums'],view:[20,42.5,5]},
   span:[-6,1054],box:[-25,8,110,71],over:true,routes:'christianity',

@@ -23,6 +23,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/roman.webp" alt="The Roman Empire with its provinces, roads and events"></a>
 <p><strong>History of the World.</strong> More than 9,000 events and journeys from the Ice Age to today, each with its source, on one timeline and more than 40 drawn maps. <a href="https://h3pdesign.github.io/MapHistory/#genealogy">Family trees</a> join the kings and queens of Europe and lead to their events.</p>
+<p><strong>Art and music.</strong> 227 <a href="https://h3pdesign.github.io/MapHistory/#art">paintings, sculptures and buildings</a> with their artists, from ancient Greece to 1860, and 72 <a href="https://h3pdesign.github.io/MapHistory/#music">musicians</a> to 1870, each with a picture, a short text and the place on the map. <a href="docs/art-and-music.md">Sources and format</a>.</p>
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
@@ -113,6 +114,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | --- | --- |
 | [History of the World](docs/history-of-the-world.md) | The globe, the timeline, printed map sheets, city plans and the dates of towns |
 | [Historical maps](docs/historical-maps.md) | Every drawn map: contents, sources, licences, limits and how to rebuild it |
+| [Art and music](docs/art-and-music.md) | Works, artists and musicians: choice, sources, limits and format |
 | [Event database and maps](docs/event-database.md) | File formats, and how to add events, regions, maps and campaigns |
 | [Discovering the World](docs/expeditions.md) | The expedition archive, its charts, and the voyages of Cook and Forster |
 | [Battles](docs/battles.md) | Plans, terrain, sources, and how to add a battle |
@@ -136,8 +138,8 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Pleiades](https://doi.org/10.5281/zenodo.15540082) | Ancient places | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Atlas Ancien Régime](https://github.com/t-fressin/atlas-ancien-regime) | French borders and provinces of 1789, also in `public/gallia/map.json`, `public/normandy/map.json` and `public/france` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Wikidata](https://www.wikidata.org) | Houses of the [Christian monastic orders](docs/historical-maps.md#christian-monastic-orders), towns of the [Hanseatic League](docs/historical-maps.md#hanseatic-league), sites of [Malta](docs/historical-maps.md#malta) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| [Wikidata](https://www.wikidata.org) | People and dates of the [rulers and family trees](docs/history-of-the-world.md#rulers-and-family-trees) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| [Wikimedia Commons](https://commons.wikimedia.org) | Portraits in the [family trees](docs/history-of-the-world.md#rulers-and-family-trees), author and licence shown with each | Public domain, CC0, CC BY and CC BY-SA |
+| [Wikidata](https://www.wikidata.org) | People and dates of the [rulers and family trees](docs/history-of-the-world.md#rulers-and-family-trees), museums of [art and music](docs/art-and-music.md) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Wikimedia Commons](https://commons.wikimedia.org) | Portraits in the [family trees](docs/history-of-the-world.md#rulers-and-family-trees), pictures of [art and music](docs/art-and-music.md), author and licence shown with each | Public domain, CC0, CC BY and CC BY-SA |
 | [Megaliths of OpenStreetMap](https://doi.org/10.5281/zenodo.23685254) | Megalithic sites in Europe | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the file derived from it |
 | [Megalithic tombs of Ireland](https://doi.org/10.5281/zenodo.25284765), National Monuments Service | Megalithic sites in Ireland | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Dataset after the Atlas of Hillforts](https://doi.org/10.5281/zenodo.23649936) | Hillforts in Britain | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |

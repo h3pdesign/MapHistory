@@ -1,5 +1,5 @@
 export default {
-  id:'denmark',year:965,group:'medieval',label:['Danish history · Denmark through the ages','Dänische Geschichte · Dänemark im Wandel der Zeit'],
+  id:'denmark',year:965,theme:'countries',group:'medieval',label:['Danish history · Denmark through the ages','Dänische Geschichte · Dänemark im Wandel der Zeit'],
   author:'geoBoundaries · Viabundus · OpenStreetMap · Wikidata',credit:'geoBoundaries / Viabundus / © OpenStreetMap / MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#denmark',
   area:{id:'6',name:['Denmark','Dänemark'],view:[11.2,56,20]},
   // Close zoom in Denmark, Schleswig and Scania, where the relief is fine.

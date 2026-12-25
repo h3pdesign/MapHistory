@@ -1,1 +1,1 @@
-export default {id:'wrecks',year:-300,group:'ancient',span:[-2700,700],area:{id:'z',name:['Ancient shipwrecks','Antike Schiffswracks'],view:[17,39,3.4],years:[-2700,700]},related:['phoenicia','greece','rome200','egypt','byzantium','britain','gallia','denmark','india','naval']}
+export default {id:'wrecks',year:-300,theme:'culture',group:'ancient',span:[-2700,700],area:{id:'z',name:['Ancient shipwrecks','Antike Schiffswracks'],view:[17,39,3.4],years:[-2700,700]},related:['phoenicia','greece','rome200','egypt','byzantium','britain','gallia','denmark','india','naval']}

@@ -265,6 +265,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   // Buttons to the themes before, beside and after this one.
   function relatives(){
+    // The colour of the group to which the theme belongs, as on the start page.
+    area.style.setProperty('--tone',areaGroups.find(g=>g.areas.some(({id})=>id===area.value))?.tone||'transparent')
     const box=panel.querySelector('.relatedThemes'),found=related(area.value),list=make('div')
     box.hidden=!found.length
     list.className='campaigns'
@@ -493,7 +495,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(!items||!section.isConnected)return
     const [first]=items,p=section.querySelector('p'),shown=first.id?first:first.person.p?first.person:null
     if(shown){
-      const figure=make('figure'),b=make('button'),img=Object.assign(new Image(),{alt:t(...shown.n),src:'./art/'+(first.id?'works/'+first.id:'people/'+first.by)+'.webp'})
+      const figure=make('figure'),b=make('button'),img=Object.assign(new Image(),{alt:t(...shown.n),src:'./art/'+(first.id?'works/'+first.id:'artists/'+first.by)+'.webp'})
       figure.className='artwork'
       b.append(img)
       b.onclick=()=>openArt(first)

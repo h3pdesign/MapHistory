@@ -6,7 +6,7 @@ python3 scripts/art.py FOLDER          needs Pillow and OpenCV before version 5
 Reads the text files of data/art, see docs/art-and-music.md. Asks Wikidata for pictures, museums and the pages at
 Google Arts & Culture, and Wikimedia Commons for author and licence. Keeps only pictures in the public domain or
 under CC0, CC BY and CC BY-SA. Answers and downloads stay in FOLDER, so a second run needs no network. Writes
-public/art/works/ID.webp, up to 1000 pixels, ID-s.webp, up to 320, public/art/people/KEY.webp, up to 480, KEY-s.webp,
+public/art/works/ID.webp, up to 1000 pixels, ID-s.webp, up to 320, public/art/artists/KEY.webp, up to 480, KEY-s.webp,
 a square around the face, and public/art/art.json. Run scripts/history.py afterwards.
 """
 import concurrent.futures,json,os,re,sys,unicodedata,urllib.parse
@@ -16,7 +16,7 @@ from portraits import FREE,commons,fetch,plain,square
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA,OUT=ROOT/'data/art',ROOT/'public/art'
-KINDS='artist','musician','writer'
+KINDS='artist','musician'
 PERIODS='antiquity','medieval','renaissance','baroque','enlightenment','romanticism','realism'
 
 def lines(path):
@@ -96,8 +96,8 @@ def main(folder):
         for r in ask_all(folder,items,'SELECT ?p ?i WHERE{VALUES ?p{IDS} ?p wdt:'+prop+' ?i}'):known.setdefault((r['p'],prop),[]).append(r['i'])
     def first(item,prop):return sorted(known.get((item,prop),[]))[:1]
     licences,jobs={},[]
-    for name,group,width,size in ('works',works,960,'large'),('people',people.values(),500,'small'):
-        keys=dict(zip(map(id,group),people if name=='people' else [w['id'] for w in works]))
+    for name,group,width,size in ('works',works,960,'large'),('artists',people.values(),500,'small'):
+        keys=dict(zip(map(id,group),people if name=='artists' else [w['id'] for w in works]))
         def files(x):return [x['file']] if 'file' in x else sorted(urllib.parse.unquote(i.split('FilePath/')[1]) for i in known.get((x['q'],'P18'),[]))
         for x in group:x['files']=files(x)
         found=commons(os.path.join(folder,size),sorted({f for x in group for f in x['files']}),width)
@@ -107,7 +107,7 @@ def main(folder):
                 if x['q'] and x.get('file')!='none':print('no picture',name,keys[id(x)],x['n'][0])
                 continue
             info=min(free,key=lambda i:i['extmetadata']['LicenseShortName']['value'] not in('Public domain','CC0','No restrictions'))
-            jobs.append((x,info,os.path.join(folder,size),str(OUT/name/keys[id(x)]),name=='people' and ([float(v) for v in x['face'].split()] if 'face' in x else True)))
+            jobs.append((x,info,os.path.join(folder,size),str(OUT/name/keys[id(x)]),name=='artists' and ([float(v) for v in x['face'].split()] if 'face' in x else True)))
         (OUT/name).mkdir(parents=True,exist_ok=True)
     with concurrent.futures.ThreadPoolExecutor(4) as pool:paths=list(pool.map(lambda j:fetch(j[2],j[1],True),jobs))
     ready=[(j,p) for j,p in zip(jobs,paths) if p or print('no download',j[1]['title'])]
@@ -118,7 +118,7 @@ def main(folder):
         x['p']=[info['title'],plain(meta.get('Artist','')),licences.setdefault(licence,len(licences))]
         if size:x['s']=size
     kept={j[3] for j,_ in ready}
-    for old in [*(OUT/'works').iterdir(),*(OUT/'people').iterdir()]:
+    for old in [*(OUT/'works').iterdir(),*(OUT/'artists').iterdir()]:
         if str(old.with_suffix('')).removesuffix('-s') not in kept:old.unlink()
     def google(x,prop,kind):
         if found:=first(x['q'],prop):x['g']=f'https://artsandculture.google.com/{kind}/'+found[0]

@@ -29,7 +29,7 @@ const periods=[
   ['enlightenment',['18th century','18. Jahrhundert']],['romanticism',['Romanticism','Romantik']],['realism',['Realism','Realismus']]
 ]
 const modes=[
-  ['works',['Artworks','Kunstwerke']],['artist',['Artists','Künstler']],['musician',['Musicians','Musiker']],['writer',['Writers','Dichter und Denker']]
+  ['works',['Artworks','Kunstwerke']],['artist',['Artists','Künstler']],['musician',['Musicians','Musiker']]
 ]
 const bornIn=p=>{
   const year=+(/\d+/.exec(p.b[0])||[-600])[0]
@@ -54,7 +54,7 @@ export function createArt(leave){
 
   const nameOf=x=>t(...x.n)
   const dates=p=>p.b[0]?t(...p.b)+' – '+t(...p.d):''
-  const facePath=p=>p.p?'people/'+p.key:null
+  const facePath=p=>p.p?'artists/'+p.key:null
   // Someone without a known likeness shows the first work instead.
   const picture=x=>x.kind?facePath(x)||(x.works[0]&&'works/'+x.works[0].id):'works/'+x.id
   const initials=x=>make('div','noFace',x.n[0].split(' ').filter(w=>/^\p{Lu}/u.test(w)).map(w=>w[0]).filter((_,i,all)=>!i||i===all.length-1).join(''))
