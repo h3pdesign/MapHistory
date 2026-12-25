@@ -58,6 +58,8 @@ private final class Surface {
     var path=CGMutablePath()
     var matrix=CGAffineTransform.identity
     var look=MapLook()
+    /// Whether edges are hard, and the part of the canvas that has been drawn on.
+    var hard=false,used=CGRect.null
     private var kept:[CGAffineTransform]=[]
 
     init?(_ width:Int,_ height:Int) {
@@ -72,8 +74,11 @@ private final class Surface {
         while !kept.isEmpty {restore()}
         matrix = .identity
         path=CGMutablePath()
+        if hard {hard=false;ctx.setShouldAntialias(true)}
         ctx.clear(CGRect(x:0,y:0,width:width,height:height))
+        used = .null
     }
+    var dots:MapDots? {ctx.data.map { MapDots(start:$0.assumingMemoryBound(to:UInt8.self),row:ctx.bytesPerRow,width:width,height:height) }}
     func save() {ctx.saveGState();kept.append(matrix)}
     func restore() {if let last=kept.popLast() {ctx.restoreGState();matrix=last}}
     var size:Double {sqrt(abs(matrix.a*matrix.d-matrix.b*matrix.c))}
@@ -93,6 +98,14 @@ final class MapCanvas {
     private struct Drawn {let path:CGPath;let width:Double}
     private var drawn:[WordKey:Drawn]=[:]
 
+    private var fit=MapFit()
+    /// See src/tv/fit.js.
+    func close(_ ids:[Int],_ reach:Double,_ foreign:Double) {
+        let all=ids.compactMap { surfaces[$0]?.dots }
+        guard all.count==5,let area=surfaces[ids[1]]?.used else {return}
+        fit.close(lands:all[0],cover:all[1],colours:all[2],land:all[3],gap:all[4],reach:reach,foreign:foreign,area:area)
+    }
+    func trim(_ id:Int,_ far:Double) {if let lines=surfaces[id]?.dots {fit.trim(lines,far:far)}}
     func image(_ id:Int)->CGImage? {surfaces[id]?.ctx.makeImage()}
     func add(_ outline:MapOutline,id:Int) {outlines[id]=outline}
     /// The map code no longer needs a shape. This can come from another thread.
@@ -154,6 +167,42 @@ final class MapCanvas {
         return CGColor(colorSpace:space,components:[parts[0],parts[1],parts[2],parts[3]*alpha])!
     }
 
+    /// Paths of the present picture that come up again.
+    private struct Laid {let path:CGPath;let matrix:CGAffineTransform}
+    private var laid:[Int:Laid]=[:]
+    /// On a web page, keeping only what lies within a form clears all around it. Core Graphics leaves that alone, except for a layer.
+    private func blended(_ ctx:CGContext,_ blend:CGBlendMode,_ work:()->Void) {
+        ctx.setBlendMode(blend)
+        guard blend == .destinationIn else {return work()}
+        ctx.saveGState()
+        ctx.beginTransparencyLayer(auxiliaryInfo:nil)
+        ctx.setBlendMode(.normal)
+        work()
+        ctx.endTransparencyLayer()
+        ctx.restoreGState()
+    }
+
+    /// The path without points that lie so close together that a broad line does not show them. They cost most of its time.
+    private static func eased(_ path:CGPath,_ least:CGFloat)->CGPath {
+        let made=CGMutablePath()
+        var last=CGPoint.zero,held:CGPoint?
+        func end() {if let point=held {made.addLine(to:point);held=nil}}
+        path.applyWithBlock { step in
+            let at=step.pointee.points
+            switch step.pointee.type {
+            case .moveToPoint: end();last=at[0];made.move(to:last)
+            case .addLineToPoint:
+                if abs(at[0].x-last.x)+abs(at[0].y-last.y)<least {held=at[0]} else {held=nil;last=at[0];made.addLine(to:last)}
+            case .addQuadCurveToPoint: end();last=at[1];made.addQuadCurve(to:last,control:at[0])
+            case .addCurveToPoint: end();last=at[2];made.addCurve(to:last,control1:at[0],control2:at[1])
+            case .closeSubpath: end();made.closeSubpath()
+            @unknown default: break
+            }
+        }
+        end()
+        return made
+    }
+
     /// Draws a list of commands.
     func run(_ data:UnsafePointer<Double>,_ count:Int) {
         for id in guarded.withLock({defer {gone=[]};return gone}) {outlines[id]=nil}
@@ -171,7 +220,7 @@ final class MapCanvas {
                 i+=2
                 continue
             }
-            let length=[2:4,3:0,4:2,5:2,6:0,7:6,8:4,9:5,10:6,11:0,12:0,13:1,14:4,16:11,17:11,18:10,19:2,21:7,22:6,23:4][op] ?? (op==15 ? 7+whole(6):8+2*whole(4))
+            let length=[2:4,3:0,4:2,5:2,6:0,7:6,8:4,9:5,10:6,11:0,12:0,13:1,14:4,16:11,17:11,18:10,19:2,21:7,22:6,23:4,24:1,25:1,26:0][op] ?? (op==15 ? 7+whole(6):8+2*whole(4))
             i+=length
             guard let s=current else {continue}
             let ctx=s.ctx,m=s.matrix
@@ -202,23 +251,28 @@ final class MapCanvas {
                 // Smooth edges on the many areas that one map leaves to another took longer than the maps themselves.
                 ctx.setShouldAntialias(false)
                 if s.path.isEmpty {ctx.clip(to:CGRect.zero)} else {ctx.clip(using:flag(0) ? .evenOdd:.winding)}
-                ctx.setShouldAntialias(true)
+                ctx.setShouldAntialias(!s.hard)
             case 14:
-                guard !s.path.isEmpty,p[1]>0 else {break}
-                ctx.setBlendMode(Self.blends[whole(3)])
-                ctx.setFillColor(colour(p[0],p[1]))
-                ctx.addPath(s.path)
-                ctx.fillPath(using:flag(2) ? .evenOdd:.winding)
+                let within=Self.blends[whole(3)] == .destinationIn
+                guard within || !s.path.isEmpty && p[1]>0 else {break}
+                s.used=s.used.union(s.path.boundingBoxOfPath)
+                blended(ctx,Self.blends[whole(3)]) {
+                    ctx.setFillColor(colour(p[0],p[1]))
+                    ctx.addPath(s.path)
+                    ctx.fillPath(using:flag(2) ? .evenOdd:.winding)
+                }
             case 15:
-                guard !s.path.isEmpty,p[1]>0 else {break}
+                let within=Self.blends[whole(5)] == .destinationIn
+                guard within || !s.path.isEmpty && p[1]>0 else {break}
                 let k=s.size
-                ctx.setBlendMode(Self.blends[whole(5)])
-                ctx.setStrokeColor(colour(p[0],p[1]))
-                ctx.setLineWidth(p[2]*k)
-                ctx.setLineJoin(Self.joins[whole(3)]);ctx.setLineCap(Self.caps[whole(4)])
-                ctx.setLineDash(phase:0,lengths:(0..<whole(6)).map { max(0.01,p[7+$0]*k) })
-                ctx.addPath(s.path)
-                ctx.strokePath()
+                blended(ctx,Self.blends[whole(5)]) {
+                    ctx.setStrokeColor(colour(p[0],p[1]))
+                    ctx.setLineWidth(p[2]*k)
+                    ctx.setLineJoin(Self.joins[whole(3)]);ctx.setLineCap(Self.caps[whole(4)])
+                    ctx.setLineDash(phase:0,lengths:(0..<whole(6)).map { max(0.01,p[7+$0]*k) })
+                    ctx.addPath(p[2]*k>12 && whole(6)==0 ? Self.eased(s.path,p[2]*k/14):s.path)
+                    ctx.strokePath()
+                }
             case 16:
                 guard p[8]>0,let face=faces[whole(1)],let word=outline(WordKey(word:whole(0),face:whole(1),spacing:p[6])) else {break}
                 ctx.saveGState()
@@ -262,6 +316,11 @@ final class MapCanvas {
                 ctx.fill(box(0).applying(m))
             case 22: s.path.addCurve(to:point(4),control1:point(0),control2:point(2))
             case 23: s.path.addQuadCurve(to:point(2),control:point(0))
+            case 24: if whole(0)==0 {laid=[:]} else {laid[whole(0)]=Laid(path:s.path.copy() ?? s.path,matrix:m)}
+            case 25:
+                guard let kept=laid[whole(0)] else {break}
+                if kept.matrix==m {s.path.addPath(kept.path)} else {s.path.addPath(kept.path,transform:kept.matrix.inverted().concatenating(m))}
+            case 26: ctx.setShouldAntialias(false);s.hard=true
             default: assertionFailure("Unknown map command \(op)")
             }
         }

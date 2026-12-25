@@ -1,7 +1,8 @@
 // Draws the maps of History of the World for the Apple TV app, with the same code as the website. The app gives a
 // view and gets a picture, see TV/MapEngine.swift. What render() of src/atlas.js draws below the events comes from here.
 import {describe,onChange,press,pressable,ring} from './browser.js'
-import {flush} from './canvas.js'
+import {flush,renew} from './canvas.js'
+import './fit.js'
 import {geoDistance,geoNaturalEarth1Raw,geoOrthographic,geoProjection} from 'd3-geo'
 import {areaGroups,areas,groups,maps,related} from '../maps.js'
 import {language,setLanguage} from '../i18n.js'
@@ -121,6 +122,7 @@ export function picture(next){
     quiet=false
   }
   frame=next
+  renew()
   const {w,h,dpr,globe,lon,lat,tilt,scale,alpha,noRoutes,noRoads,europeRoads,noSmall,rails,faiths,zoom,river,history,foot}=frame,cold=frame.ice?.length?frame.ice:null,years=history?frame.years:null,layer=layerOf(frame.chart)
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
   ctx.setTransform(dpr,0,0,dpr,0,0)
@@ -131,7 +133,7 @@ export function picture(next){
   const projection=globe?geoOrthographic().rotate([-lon,-lat]):geoProjection((a,b)=>{const [x,y]=geoNaturalEarth1Raw(a,b);return [x,y*Math.cos(tilt)]}).rotate([-lon,0]).center([0,lat])
   projection.scale(scale).translate([w/2,h/2]).clipExtent([[0,0],[w,h]])
   const theme=charts[frame.chart]?.id?charts[frame.chart]:null
-  const view=scene={projection,globe,lon,lat,tilt,turned:0,w,h,alpha,years,noRoutes,noRoads,europeRoads,ice:cold,rails:history&&rails,faiths:history&&faiths,noSmall:history&&noSmall,opened:chosen?.place,foot,theme,marks:[],towns:[],spots:[],moving:false}
+  const view=scene={projection,globe,lon,lat,tilt,turned:0,w,h,surface:true,alpha,years,noRoutes,noRoads,europeRoads,ice:cold,rails:history&&rails,faiths:history&&faiths,noSmall:history&&noSmall,opened:chosen?.place,foot,theme,marks:[],towns:[],spots:[],moving:false}
   if(bare){
     const whole={...view,alpha:1}
     frost.base(ctx,whole);frost.places(ctx,whole)
