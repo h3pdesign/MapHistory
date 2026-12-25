@@ -114,6 +114,10 @@ CHARTS = {
                     note='North Sea, west of Denmark', names=[(1146, 760, 'Denmark'), (1035, 1150, 'Horns Reef'), (900, 380, 'Jutland Bank'), (1140, 1300, 'Sylt'), (150, 700, 'North Sea')]),
     'tsushima': dict(metres=290, height=1420, west=128.9, north=37.7, degree=(90300, 111000), outline=True, miles=20, title=['TSUSHIMA', '27 and 28 May 1905'], at=(960, 600), rose=(1060, 400), wind=225,
                      note='Strait of Korea and Sea of Japan', names=[(215, 1290, 'Tsushima'), (90, 700, 'Korea'), (690, 80, 'Ulleungdo'), (900, 1290, 'Japan'), (1010, 165, 'Takeshima · Liancourt Rocks'), (620, 760, 'Sea of Japan')]),
+    'heligoland1864': dict(metres=30, height=1060, west=7.786, north=54.245, degree=(65400, 111200), outline=True, miles=5, title=['HELIGOLAND', '9 May 1864'], at=(560, 950), rose=(1060, 860), wind=135,
+                           note='North Sea', names=[(225, 175, 'Heligoland'), (300, 780, 'North Sea')]),
+    'lissa1866': dict(metres=26, height=940, west=15.865, north=43.275, degree=(81200, 111100), outline=True, miles=3, title=['LISSA', '20 July 1866'], at=(1030, 110), rose=(130, 800), wind=315,
+                      note='Adriatic Sea', names=[(840, 905, 'Lissa · Vis'), (300, 640, 'Adriatic Sea')]),
 }
 K, SEA, INK = 3, (226, 226, 211), (62, 56, 46)
 FONT = '/usr/share/fonts/truetype/liberation/LiberationSerif-%s.ttf'

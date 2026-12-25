@@ -204,6 +204,13 @@ Small vessels have kinds of their own: `corvette` (a small full-rigged ship), `g
 - **Sources.** Times, turns and places of the sinkings follow the [reports of Admiral Tōgō](https://archive.org/details/navalbattlesofru00togorich), the view from the Russian flagship [Semenov](https://archive.org/details/battleoftsushima027406mbp). The two clocks differ by about eighteen minutes, and the times of the sinkings by up to twenty.
 - **Weak points.** The ways in the afternoon mist and at night are reconstructed. Losses are given only where a source names them for the ship. Similar cruisers and destroyers share a model; the smaller Russian cruisers and the transports follow general descriptions.
 
+### Heligoland 1864 and Lissa 1866
+
+[Heligoland](https://h3pdesign.github.io/MapHistory/#heligoland1864) shows all eight ships of 9 May 1864 in 7 phases, [Lissa](https://h3pdesign.github.io/MapHistory/#lissa1866) 38 ships of 20 July 1866 in 9 phases. Distances in 3D are true.
+
+- **Sources.** H. W. Wilson, [Ironclads in Action](https://archive.org/details/ironcladsinactio0001wils), for both. For Heligoland also [Danish Naval History](http://www.navalhistory.dk/English/History/1848_1864/Heligoland1864.htm) and a [study of Roskilde University](https://ojs.ruc.dk/index.php/cnk/article/view/50/49) with the losses of each ship.
+- **Weak points.** Courses between the known moments are reconstructed, at Lissa above all the melee from 11:00 to 11:30. Assumed are the order inside the second and third Austrian wedge and which ironclad had which funnel colour. Guns of most ships at Lissa are left out for want of a source.
+
 ### Other battles of steamships
 
 `src/battles/sailing.js` sets up a battle by the clock. `sailing(lat, lon, last)` keeps the ways of all ships: `line` for a column in the wake of its leader, `form` for a new column from a time on, `all` for ships that turn together, `near` and `beside` for ships that keep their place by another one. A ship's log reads `13:00 23 11; 14:08 @34.6,130.2`: time, then course and knots, or the place she reaches by the next entry. `steamBattle()` takes these ways, the plan of the scenes and gunfire by the clock, and hands them to `seaBattle()`. `sinking` as `[from, to, list, trim]` lets a ship capsize or go down by the bow.

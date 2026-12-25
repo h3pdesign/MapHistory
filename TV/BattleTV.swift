@@ -487,7 +487,7 @@ private struct Battlefield: View {
         if battle.campaign {directions(&ctx,t,colors,point)}
         if battle.sea != nil {ships(&ctx,size,battle,t,colors,point)} else {units(&ctx,battle,t,colors,signs,point)}
     }
-    private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Gunboat or boat":(4.6,1.5),"Hulk or battery":(7.6,2.7),"Fort":(7,5),"Battleship":(12,2.7),"Battlecruiser":(13,2.4),"Cruiser":(9,1.5),"Destroyer or torpedo boat":(6,0.95)]
+    private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Gunboat or boat":(4.6,1.5),"Hulk or battery":(7.6,2.7),"Fort":(7,5),"Battleship":(12,2.7),"Battlecruiser":(13,2.4),"Cruiser":(9,1.5),"Ironclad":(9.2,2.5),"Destroyer or torpedo boat":(6,0.95)]
     /// Steel ships have turrets instead of masts.
     private static let turrets:[String:[Double]]=["Battleship":[0.66,0.44,-0.44,-0.66],"Battlecruiser":[0.62,0.4,-0.6],"Cruiser":[0.6,-0.62],"Destroyer or torpedo boat":[]]
     /// Ships from above with their heading, and as many names as fit, the most important first.
