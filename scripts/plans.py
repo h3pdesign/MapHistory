@@ -329,6 +329,9 @@ CITIES = {
     'osterode': [10.229, 51.716, 10.273, 51.74],
     'uelzen': [10.539, 52.953, 10.583, 52.977],
     'uslar': [9.613, 51.647, 9.657, 51.671],
+    'newyork': [-74.05, 40.66, -73.9, 40.88],
+    'boston': [-71.148, 42.312, -71.002, 42.394],
+    'washington': [-77.1, 38.842, -76.95, 38.972],
     'sydney': [151.172, -33.895, 151.246, -33.837],
     'constantinople': ('ist', [28.90, 40.98, 29.01, 41.05]),
     'athens': ('ath', [23.615, 37.92, 23.75, 37.995]),
@@ -700,7 +703,7 @@ class City:
                 corners, _, names = rest.partition('!')
                 area, omit = shapely.make_valid(Polygon([self.point(p) for p in corners.split()])), set(names.split(';'))
                 fits = lambda r: named(r) and named(r) not in omit and r['class'] in ('primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street', 'pedestrian')
-            merged = linemerge(unary_union([s for r, s in zip(rows, shapes) if fits(r) and s.geom_type == 'LineString' and s.intersects(area)]).intersection(area))
+            merged = shapely.line_merge(unary_union([s for r, s in zip(rows, shapes) if fits(r) and s.geom_type == 'LineString' and s.intersects(area)]).intersection(area))
             # Pieces of a few metres, such as crossings and sidings, add nothing.
             return MultiLineString([s.simplify(2e-5) for s in shapely.get_parts(merged) if s.length > 3e-4])
         if how == 'built':

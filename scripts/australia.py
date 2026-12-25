@@ -31,6 +31,7 @@ from shapely.ops import linemerge, polygonize, unary_union
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / 'scripts'))
 from realms import pack, parts
+from shore import offshore
 
 source = Path(sys.argv[1])
 out = root / 'public/australia'
@@ -76,7 +77,7 @@ LIMITS = [
             [(149, -40.0), (144, -40.0), (145.0, -42.2), (146.2, -43.0), (146.5, -44), (149, -44)],
             [(118.6, -30.2), (116.0, -28.6), (113.6, -27.6), (113.6, -35.5), (119.8, -35.5), (119.6, -33.6)], [(118.6, -20.0), (116.2, -20.4), (116.4, -21.6), (118.6, -21.2)]]),
     (1885, [[(154, -10), (145.6, -14.2), (143.4, -15.2), (141.4, -16.2), (138.6, -17.4), (136.0, -17.0), (134.4, -14.6), (133.4, -11.8), (130.0, -11.8), (130.0, -14.6), (131.6, -15.8), (132.6, -19.0), (133.0, -24.0), (133.0, -27.8), (131.6, -30.8), (131.6, -36), (139, -40), (150, -40), (154, -30)],
-            [(149, -39.5), (143.5, -39.5), (143.5, -44), (149, -44)],
+            [(153, -39.2), (140, -39.2), (140, -47), (153, -47)],
             [(119.6, -29.0), (117.6, -27.0), (117.6, -24.4), (119.6, -22.6), (121.6, -20.8), (122.6, -18.6), (125.0, -18.6), (128.0, -18.4), (128.9, -16.4), (127.8, -14.8), (125.6, -16.4), (123.0, -16.6), (121.0, -18.4), (113, -20), (112, -36), (121.6, -36), (121.0, -33.0)]])]
 def rounded(points):
     """Corners cut four times, so that the rough guide does not look like a surveyed border."""
@@ -186,7 +187,7 @@ for a, u in enumerate(units):
         for j in u:
             if i < j and AREAS[i][0] <= AREAS[j][1] and AREAS[j][0] <= AREAS[i][1]: print('two owners', AREAS[i][:3], AREAS[i][4], '/', AREAS[j][:3], AREAS[j][4], round(land[a].area, 3), land[a].representative_point().wkt)
 
-def layer(tolerance, unit, least):
+def layer(tolerance, unit, least, land, others):
     """Areas and the borders between them from the same simplified lines, so that neighbours fit."""
     arcs = parts(linemerge(unary_union([g.boundary for g in land])), 'LineString')
     drawn = [a.simplify(tolerance, preserve_topology=False) for a in arcs]
@@ -212,7 +213,13 @@ def layer(tolerance, unit, least):
     return shapes, borders
 others = countries['IDN']
 shapely.prepare(others)
-coarse, fine = layer(.012, 1000, .0008), layer(.0015, 10000, .00004)
+coarse = layer(.012, 1000, .0008, land, others)
+# In close views the coast of src/shore.js cuts the areas, which reach out to sea.
+print('offshore')
+*grown, indonesia = shapely.set_precision(offshore([*land, others]), 1e-5)
+grown, indonesia = [solid(g) for g in grown], solid(indonesia)
+shapely.prepare(indonesia)
+fine = layer(.0015, 10000, .00004, grown, indonesia)
 
 print('places')
 towns, sites = [], []
@@ -242,7 +249,7 @@ def rivers(tolerance, unit, least):
 
 print('coasts')
 # First and last year with the sea level in metres, rounded. The sea was lowest about 21,000 years ago.
-LEVELS = [(-63000, -28001, -75), (-28000, -17001, -120), (-17000, -13001, -105), (-13000, -11001, -75), (-11000, -9501, -55), (-9500, -8001, -40), (-8000, -7001, -22), (-7000, -6001, -10)]
+LEVELS = [(-63000, -28001, -75), (-28000, -17001, -120), (-17000, -13001, -105), (-13000, -11001, -75), (-11000, -10001, -58), (-10000, -8001, -42), (-8000, -7001, -22), (-7000, -6001, -10)]
 tiles = [tuple(map(int, p.stem.split('-'))) for p in (source / 'sea').glob('*.png')]
 x0, y0 = min(t[0] for t in tiles), min(t[1] for t in tiles)
 height = np.zeros(((max(t[1] for t in tiles) - y0 + 1) * 256, (max(t[0] for t in tiles) - x0 + 1) * 256), np.float32)
@@ -256,7 +263,9 @@ def place(p):
     return np.stack([x * 360 - 180, np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * y))))], 1)
 old = []
 near_land = WHOLE_LAND | countries['PNG']
-now = solid(unary_union([WHOLE_LAND, countries['PNG'], countries['IDN']]).buffer(.03))
+now = solid(unary_union([WHOLE_LAND, countries['PNG'], countries['IDN']]).buffer(-.01))
+# The way to Tasmania was cut about 12,000 years ago. These data of the sea floor are too coarse for the last strip of land there.
+BASS = LineString([(146.7, -39.75), (147.3, -39.5), (147.7, -39.2), (148.5, -38.9)]).buffer(.24) | LineString([(146.9, -40.45), (147.7, -40.55), (148.25, -40.68), (149.2, -40.6)]).buffer(.13)
 for first, last, level in LEVELS:
     # Twice as fine a grid, so that the steps of the pixels vanish.
     wide = cv2.resize(height, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
@@ -264,7 +273,7 @@ for first, last, level in LEVELS:
     lands = [Polygon(place(c[:, 0, :] / 2 - .25)).buffer(0) for c in found if len(c) > 60]
     # Only the land joined to Australia and New Guinea, not the islands of Asia.
     shelf = unary_union([g for g in lands if g.area > .02 and shapely.dwithin(g, near_land, .1) and g.centroid.x > 111]) - now
-    old.append((first, last, solid(shelf.buffer(.02).buffer(-.02))))
+    old.append((first, last, solid((shelf - BASS).buffer(-.06).buffer(.12).buffer(-.06) if first >= -10000 else shelf.buffer(.02).buffer(-.02))))
 def coasts(tolerance, unit, least):
     return [[a, b, 1, [pack(r.coords, unit) for p in parts(g.simplify(tolerance), 'Polygon') if p.area > least for r in (p.exterior, *p.interiors)]] for a, b, g in old]
 
@@ -308,8 +317,8 @@ def save(name, data):
     text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
     (out / f'{name}.json').write_text(text, encoding='utf-8')
     print(name, len(text) // 1000, 'kB', len(gzip.compress(text.encode())) // 1000, 'kB compressed')
-save('map', dict(units=[f'k{i}' for i in range(len(units))], statuses=STATUSES, periods=PERIODS, rows=peoples + [r for r in rows if r[3]], areas=coarse[0], borders=coarse[1], towns=towns, sites=sites, posts=[], rings=[], walls=[], lakes=[], coasts=coasts(.03, 1000, .01),
+save('map', dict(shore=1, units=[f'k{i}' for i in range(len(units))], statuses=STATUSES, periods=PERIODS, rows=peoples + [r for r in rows if r[3]], areas=coarse[0], borders=coarse[1], towns=towns, sites=sites, posts=[], rings=[], walls=[], lakes=[], coasts=coasts(.03, 1000, .01),
                  coastlines=[[-63000, -6001, 'Green: land above the sea of the Ice Age, joined to Tasmania and New Guinea.', 'Grün: Land über dem Meer der Eiszeit, verbunden mit Tasmanien und Neuguinea.']],
                  hint=['Zoom in for rivers and more than ten thousand heritage places.', 'Näher heran: Flüsse und mehr als zehntausend Denkmäler.']))
-save('detail', dict(areas=fine[0], borders=fine[1], rivers=rivers(.002, 10000, .3), lakes=[], coasts=coasts(.012, 10000, .003)))
+save('detail', dict(shore=1, areas=fine[0], borders=fine[1], rivers=rivers(.002, 10000, .3), lakes=[], coasts=coasts(.012, 10000, .003)))
 save('monuments', monuments)

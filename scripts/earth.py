@@ -7,7 +7,7 @@ SOURCES holds
                   https://elevation-tiles-prod.s3.amazonaws.com/terrarium/ZOOM/X/Y.png
   g/              basemap_data_hires from PyPI, unpacked (GSHHG shorelines, LGPL)
   ov/NAME.parquet  water around the places in FINE from Overture Maps (OpenStreetMap, ODbL), see plans.py.
-                  water is the one of Constantinople
+                  water is the one of Constantinople, and levant also holds the rivers there
   rivers_lake_centerlines.json, rivers_europe.json
                   Natural Earth 1:10m, from https://github.com/nvkelso/natural-earth-vector
   lc/             NE2_HR_LC.zip from https://naturalearth.s3.amazonaws.com/10m_raster/, unpacked
@@ -75,10 +75,10 @@ MORE = {
     'japan': {1: [(126, 24, 150, 46)], 2: [(126, 30.1, 146, 45.6), (122.9, 24, 131.4, 29)],
               3: [(129.7, 31, 132.1, 34.4), (131, 32.7, 137, 36), (135.5, 34.5, 142.1, 41.6), (139.8, 41.4, 145.8, 45.6), (127.6, 26, 128.4, 26.9), (129, 28, 130, 29)],
               4: [(129.6, 31.2, 132, 34), (131, 32.8, 141, 37), (138.4, 37, 141.6, 41.5)]},
-    # The Khmer Empire and Siam, finest around Angkor, Ayutthaya and Sukhothai.
     # All of Australia, finer in the south-east, finest round Sydney.
     'australia': {1: [(112.5, -44, 154, -9.5)], 2: [(112.6, -43.9, 153.9, -9.5)], 3: [(140.6, -39.1, 153.9, -27.1), (144.1, -43.8, 148.9, -40.6), (135.1, -36.1, 140.4, -31.6), (114.8, -35.2, 118.2, -31.6)],
                   5: [(150.2, -34.4, 151.8, -33.3)], 6: [(150.75, -34.1, 151.45, -33.6)], 7: [(150.95, -33.95, 151.4, -33.75)]},
+    # The Khmer Empire and Siam, finest around Angkor, Ayutthaya and Sukhothai.
     'siam': {1: [(92, -4, 112, 24)], 2: [(92, -4, 112, 24)], 3: [(95, 5.5, 109.5, 21)], 4: [(98, 12, 106.5, 17.9)],
              5: [(103.5, 13.1, 104.6, 14), (100.2, 14.1, 100.9, 14.8), (99.4, 16.7, 100, 17.3)],
              6: [(103.7, 13.25, 104.05, 13.55), (100.5, 14.3, 100.63, 14.4), (99.65, 16.98, 99.75, 17.05)],
@@ -101,11 +101,11 @@ MORE = {
                       (10.2, 36.75, 10.42, 36.95), (15.15, 37, 15.35, 37.15), (17.12, 40.4, 17.35, 40.55), (17.05, 39, 17.25, 39.15), (16.15, 38.15, 16.33, 38.3), (14, 40.76, 14.3, 40.9), (16.72, 40.3, 16.95, 40.45), (15.58, 38.05, 15.72, 38.18), (15.05, 40.05, 15.25, 40.2), (14.12, 37, 14.34, 37.12), (14.9, 40.38, 15.08, 40.46), (12.72, 37.54, 12.95, 37.63), (13.5, 37.24, 13.66, 37.34), (16.4, 39.66, 16.58, 39.78), (21.55, 37.58, 21.7, 37.7), (22.4, 38.43, 22.6, 38.53)],
                   7: [(12.23, 41.7, 12.6, 41.98), (14.3, 40.7, 14.55, 40.85), (23.55, 37.9, 23.8, 38.05), (29.82, 31.14, 29.99, 31.25),
                       (10.2, 36.75, 10.42, 36.95), (15.15, 37, 15.35, 37.15), (17.12, 40.4, 17.35, 40.55), (17.05, 39, 17.25, 39.15), (16.15, 38.15, 16.33, 38.3), (14, 40.76, 14.3, 40.9), (16.72, 40.3, 16.95, 40.45), (15.58, 38.05, 15.72, 38.18), (15.05, 40.05, 15.25, 40.2), (14.12, 37, 14.34, 37.12), (14.9, 40.38, 15.08, 40.46), (12.72, 37.54, 12.95, 37.63), (13.5, 37.24, 13.66, 37.34), (16.4, 39.66, 16.58, 39.78), (21.55, 37.58, 21.7, 37.7), (22.4, 38.43, 22.6, 38.53)]},
-    # The coast of the crusader states with their cities, Antioch, Krak des Chevaliers and Edessa.
-    'levant': {5: [(34.2, 31.5, 35.9, 33.7), (35.5, 33.8, 36.4, 36.4), (38.7, 37.1, 38.9, 37.2)],
-               6: [(34.9, 32.8, 35.3, 33.35), (34.5, 31.6, 35.3, 32.1), (34.85, 32.45, 34.95, 32.55), (35.75, 34.4, 36.35, 34.8), (36.05, 36.1, 36.25, 36.3), (38.7, 37.1, 38.85, 37.2)],
-               7: [(35.03, 32.89, 35.12, 32.95), (35.17, 33.25, 35.23, 33.3), (35.79, 34.41, 35.87, 34.47), (34.73, 32.03, 34.77, 32.07), (34.53, 31.64, 34.57, 31.69), (35.2, 31.75, 35.26, 31.8),
-                   (34.87, 32.47, 34.93, 32.53), (36.12, 36.16, 36.2, 36.25), (38.77, 37.13, 38.81, 37.17), (36.27, 34.74, 36.31, 34.77)]},
+    # Israel, Palestine and the Jordan valley throughout, the coast of the crusader states with their cities, Antioch,
+    # Krak des Chevaliers and Edessa.
+    'levant': {5: [(34.2, 29.3, 35.9, 33.7), (35.5, 33.8, 36.4, 36.4), (38.7, 37.1, 38.9, 37.2)],
+               6: [(34.35, 29.3, 35.9, 33.7), (35.75, 34.4, 36.35, 34.8), (36.05, 36.1, 36.25, 36.3), (38.7, 37.1, 38.85, 37.2)],
+               7: [(34.4, 31, 35.7, 33.3), (35.79, 34.41, 35.87, 34.47), (36.12, 36.16, 36.2, 36.25), (38.77, 37.13, 38.81, 37.17), (36.27, 34.74, 36.31, 34.77)]},
     # Hattusa, capital of the Hittites.
     'hittites': {5: [(34.5, 39.9, 34.7, 40.1)], 6: [(34.5, 39.9, 34.7, 40.1)], 7: [(34.57, 39.97, 34.66, 40.06)]},
     'civilwar': {1: [(-108, 24, -80, 49)], 2: [(-108, 24, -80, 45)], 3: [(-99, 28, -76.5, 40.5), (-108, 31, -103.6, 36)],
@@ -219,6 +219,42 @@ def seas(name):
     return [np.array(p.exterior.coords) for g in found for p in getattr(g, 'geoms', [g]) if p.geom_type == 'Polygon' and not p.is_empty]
 
 
+# The Dead Sea has fallen by more than 40 m since about 1900, and salt works cover its southern part. The map shows
+# the high water of about 1900, 392 m below the sea, close to the high levels of Roman times and of the 11th and 12th
+# centuries. The land south of the Lisan is levelled for the works, so there the line is a little higher and ends at SOUTH_END.
+DEAD_SEA, DEAD_LEVEL, SOUTH_LEVEL, SOUTH_END = (35.3, 30.95, 35.65, 31.84), -392, -384, 31.05
+# Lake Hula before it was drained in 1951 to 1958, drawn by hand in the hollow of its bed, about 13 square kilometres.
+HULA = [(35.6302, 33.0387), (35.6345, 33.0451), (35.6392, 33.0537), (35.6405, 33.0623), (35.6409, 33.0718), (35.6388, 33.0795), (35.6332, 33.0842), (35.6246, 33.086), (35.6151, 33.0847),
+        (35.6074, 33.0812), (35.6026, 33.0752), (35.6022, 33.0679), (35.6056, 33.061), (35.6117, 33.0546), (35.6181, 33.0486), (35.6241, 33.0421), (35.628, 33.0387)]
+# Boxes of the lakes that come from here and not from the shorelines.
+LAKES = [DEAD_SEA, (35.5, 32.69, 35.66, 32.91), (35.58, 33.02, 35.66, 33.1)]
+
+
+@lru_cache
+def lakes():
+    """The Dead Sea, the Sea of Galilee and Lake Hula as rings of longitude and latitude."""
+    import pyarrow.parquet as pq
+    import shapely
+    west, south, east, north = DEAD_SEA
+    step = .0003
+    z = nd.gaussian_filter(elevation(west, north, step, round((east - west) / step), round((north - south) / step), 12), 1.2)
+    lat = north - (np.arange(z.shape[0]) + .5) * step
+    wet = (z < np.where(lat < 31.25, SOUTH_LEVEL, DEAD_LEVEL)[:, None]) & (lat[:, None] > SOUTH_END + .02 * ((west + np.arange(z.shape[1]) * step - 35.41) / .05) ** 2)
+    # Close the dams, then cut off the mouth of the Jordan.
+    disk = np.hypot(*np.mgrid[-14:15, -14:15]) <= 14
+    wet = nd.binary_fill_holes(nd.binary_closing(np.pad(wet, 20), disk))
+    wet = nd.binary_opening(wet, disk)[20:-20, 20:-20]
+    names, count = nd.label(wet)
+    wet = names == 1 + np.argmax(nd.sum(wet, names, range(1, count + 1)))
+    line = max(cv2.findContours((nd.gaussian_filter(wet.astype(np.float32), 3) > .5).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=len)[:, 0]
+    line = nd.gaussian_filter1d(line.astype(float), 2, axis=0, mode='wrap')
+    dead = np.stack([west + (line[:, 0] + .5) * step, north - (line[:, 1] + .5) * step], 1)
+    rows = pq.read_table(source / 'ov/levant.parquet', columns=['class', 'names', 'geometry']).to_pylist()
+    galilee = [np.array(p.exterior.coords) for r in rows if r['class'] == 'lake' and dict((r['names'] or {}).get('common') or []).get('en') == 'Sea of Galilee'
+               for p in shapely.get_parts(shapely.from_wkb(r['geometry']))]
+    return [dead, *galilee, np.array(HULA)]
+
+
 shores = None
 
 
@@ -236,6 +272,7 @@ def coast(west, north, step, nx, ny):
             # Lake Nasser did not exist before 1964.
             if kind == 2 and area > 100 and 30 < points[0, 0] < 33.6 and 20 < low < 24.2: continue
             if kind == 2 and any(math.hypot(points[:, 0].mean() - x, points[:, 1].mean() - y) < .05 for x, y in RESERVOIRS): continue
+            if kind == 2 and any(w < first and last < e and s < low and high < n for w, s, e, n in LAKES): continue
             for shift in (-360, 0, 360):
                 if last + shift < west or first + shift > east: continue
                 x = points[:, 0] + shift
@@ -257,6 +294,8 @@ def coast(west, north, step, nx, ny):
         for ring in seas(name) + filled: fill(ring, 0)
         x, y = west + (np.arange(nx * k) + .5) * step / k, north - (np.arange(ny * k) + .5) * step / k
         canvas = np.where(((y > s) & (y < n))[:, None] & ((x > w) & (x < e)), canvas, kept)
+    if any(w < east and e > west and s < north and n > south for w, s, e, n in LAKES):
+        for ring in lakes(): cv2.fillPoly(canvas, [np.clip((ring - (west, north)) / (step, -step) * k, -40000, 40000).round().astype(np.int32)], 0)
     land = canvas > 0
     limit = 2 * REACH
     inside = cv2.distanceTransform(canvas, cv2.DIST_L2, 5)
@@ -338,8 +377,43 @@ def simplify(points, tolerance=.004):
     return points[sorted(keep)]
 
 
+# Rivers of the Levant come from OpenStreetMap: ranks of the great ones, the others by length.
+LEVANT = (34, 29.2, 36.6, 34.1)
+GREAT = {'River Jordan': 6, 'Litani River': 8, 'Yarmuk River': 8, 'Nahal Yarmukh': 8, 'Zarqa River': 8, 'Hasbani River': 10, 'Wadi Mujib': 10, 'Nahal Kishon': 11,
+         'Nahal Yarkon': 11, 'Wadi al Hasa': 11, 'Nahal Arava': 11}
+# Upper courses without a name in OpenStreetMap stay those of Natural Earth, found by their first point.
+UPSTREAM = {(38.789, 31.713): 'Yarmuk River', (36.775, 32.54): 'Zarqa River', (36.488, 30.697): 'Wadi Mujib'}
+
+
+def levant():
+    """Rank and lines of the rivers, and the points of each in UPSTREAM."""
+    import pyarrow.parquet as pq
+    import shapely
+    named = {}
+    for row in pq.read_table(source / 'ov/levant.parquet', columns=['subtype', 'names', 'geometry'], filters=[('subtype', 'in', ['river', 'stream'])]).to_pylist():
+        names = row['names'] or {}
+        name = dict(names.get('common') or []).get('en') or names.get('primary')
+        shape = shapely.from_wkb(row['geometry'])
+        if name and 'Line' in shape.geom_type: named.setdefault(name, []).append(shape)
+    water = shapely.union_all([shapely.Polygon(ring).buffer(0) for ring in lakes()] + [shapely.make_valid(shapely.Polygon(ring)) for ring in seas('levant')])
+    found, courses = [], {}
+    for name, lines in sorted(named.items()):
+        course = shapely.intersection(shapely.union_all(lines), shapely.box(*LEVANT)).difference(water)
+        course = shapely.line_merge(course) if course.geom_type == 'MultiLineString' else course
+        lines = [p for p in shapely.get_parts(course) if p.geom_type == 'LineString']
+        length = sum(p.length for p in lines) * 102
+        rank = GREAT.get(name) or (13 if length > 70 else 15 if length > 45 else 17 if length > 28 else 0)
+        # Leave out the short side arms.
+        lines = [np.array(p.coords)[:, :2] for p in lines if p.length > .01]
+        if not rank or not lines: continue
+        if name in UPSTREAM.values(): courses[name] = np.concatenate(lines)
+        found.append((rank, [simplify(line, .0002).round(4).tolist() for line in lines]))
+    return found, courses
+
+
 def rivers():
-    found = []
+    found, courses = levant()
+    west, south, east, north = LEVANT
     for name in ('rivers_lake_centerlines', 'rivers_europe'):
         for feature in json.load(open(source / f'{name}.json'))['features']:
             shape, about = feature['geometry'], feature['properties']
@@ -349,6 +423,14 @@ def rivers():
             # Lakes are drawn from the shorelines. Only the Nile runs through what is now Lake Nasser.
             nile = 30 < x < 33.6 and 20 < y < 24.3
             if 'Canal' in about['featurecla'] or 'Lake' in about['featurecla'] and not nile: continue
+            points = np.array([p[:2] for line in lines for p in line])
+            within = (points[:, 0] > west) & (points[:, 0] < east) & (points[:, 1] > south) & (points[:, 1] < north)
+            start = tuple(np.round(points[0], 3).tolist())
+            if within.all() and start not in UPSTREAM: continue
+            if start in UPSTREAM:
+                away = np.hypot(*(points[:, None] - courses[UPSTREAM[start]]).transpose(2, 0, 1))
+                meet = int(np.argmax(away.min(1) < .015))
+                lines = [[*points[:meet].tolist(), courses[UPSTREAM[start]][away[meet].argmin()].tolist()]]
             rank = about['scalerank'] if name != 'rivers_europe' else max(8, about['scalerank'])
             found.append((rank, [simplify(np.array(line)[:, :2]).round(3).tolist() for line in lines]))
     found.sort(key=lambda river: river[0])
