@@ -26,6 +26,8 @@ class Element{
   get hidden(){return !!this.veiled}
   set hidden(value){this.veiled=!!value;changed()}
   get children(){return this.childNodes.filter(n=>n instanceof Element)}
+  // Of a list to choose from.
+  get options(){return this.children.flatMap(n=>n.tagName==='optgroup'?n.children:[n])}
   get childElementCount(){return this.children.length}
   get firstElementChild(){return this.children[0]||null}
   get parentElement(){return this.parent}

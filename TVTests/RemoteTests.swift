@@ -853,6 +853,20 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(map.buttons["Phases"].waitForExistence(timeout:10))
     }
 
+    /// Carriers and planes: the battle opens, plays and tells the fate of a ship.
+    func testMidway() {
+        let app=launch("battles/midway",["-phase","4.3","-play","YES"])
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Kaga'")).firstMatch.waitForExistence(timeout:25))
+        sleep(4)
+        remote.press(.playPause)
+        snapshot("Midway in 3D")
+        focus(app.buttons["Ships"],.right,in:app)
+        remote.press(.select)
+        focus(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Kaga'")).firstMatch,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'four bombs'")).firstMatch.waitForExistence(timeout:10))
+    }
+
     /// The sea in 3D: full screen with the remote, then the flat map and back.
     func testSeaIn3D() {
         let app=launch("battles/nile",["-phase","6.8"])
