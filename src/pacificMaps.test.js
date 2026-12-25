@@ -50,26 +50,29 @@ test('sea routes and voyages stay off the islands of Hawaii and Tahiti',async()=
     }
     return within
   })
-  // Kilometres on land. The places of the voyages lie a little inland, where the line arrives and leaves.
-  const check=(name,line,most)=>{
+  // Kilometres on land, away from the places where a voyage lands.
+  const check=(name,line,stops=[])=>{
     let dry=0
     for(let i=2;i<line.length;i+=2){
       const wide=((line[i]-line[i-2]+540)%360+360)%360-180,high=line[i+1]-line[i-1],x=((line[i-2]+540)%360+360)%360-180,y=line[i-1]
       if(Math.max(x,x+wide)<-161||Math.min(x,x+wide)>-148.5||Math.max(y,y+high)<-18.2||Math.min(y,y+high)>22.5)continue
       const steps=Math.ceil(Math.hypot(wide,high)/.004)
-      for(let k=0;k<steps;k++)if(ashore(x+wide*k/steps,y+high*k/steps))dry+=Math.hypot(wide*Math.cos(y*Math.PI/180),high)/steps*111
+      for(let k=0;k<steps;k++){
+        const lon=x+wide*k/steps,lat=y+high*k/steps
+        if(ashore(lon,lat)&&!stops.some(([a,b])=>Math.hypot(a-lon,b-lat)<.05))dry+=Math.hypot(wide*Math.cos(y*Math.PI/180),high)/steps*111
+      }
     }
-    assert.ok(dry<most,`${name}: ${dry.toFixed(1)} km on land`)
+    assert.ok(dry<1,`${name}: ${dry.toFixed(1)} km on land`)
   }
   for(const file of await readdir(new URL('../public/campaigns/',import.meta.url))){
     const {unit=1000,campaigns=[]}=await read('campaigns/'+file)
     for(const campaign of campaigns)for(const route of campaign.routes||[])if(route[1]==='s'){
       let x=0,y=0
       const line=route.at(-1).map((v,i)=>i%2?(y+=v)/(campaign.unit||unit):(x+=v)/(campaign.unit||unit))
-      check(`${file} ${route[3]}`,smooth(line,SEA),1)
+      check(`${file} ${route[3]}`,smooth(line,SEA))
     }
   }
   for(const file of (await readdir(new URL('../public/expeditions/',import.meta.url))).filter(f=>/^routes-\d/.test(f)))
-    for(const [id,{path,modes}] of Object.entries(await read('expeditions/'+file)))
-      if(modes.every(m=>m.mode!=='air'&&m.mode!=='land'))for(const part of path)check(id,part.flat(),4.5)
+    for(const [id,{path,modes,stops}] of Object.entries(await read('expeditions/'+file)))
+      if(modes.every(m=>m.mode!=='air'&&m.mode!=='land'))for(const part of path)check(id,part.flat(),stops)
 })

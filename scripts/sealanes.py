@@ -130,7 +130,7 @@ def clear(a,b):
 
 def detour(a,b):
     """The same for a leg of a voyage, which follows the great circle. Only the part beside the islands changes."""
-    line = arcs([vector(a),vector(b)],64)
+    line = arcs([vector(a),vector(b)],max(1,min(64,int(math.hypot((b[0]-a[0]+180)%360-180,b[1]-a[1])/.2))))
     line[:,0] = np.unwrap(line[:,0],period=360)
     line[:,0] += a[0]-line[0,0]
     # The end may lie beyond the date line.
