@@ -1,5 +1,6 @@
 import {language} from './i18n.js'
 import {begin,read,shape,strength,veil} from './vectorMap.js'
+import {outline} from './cover.js'
 import {landYear} from './phoeniciaMap.js'
 
 // The Roman state for any year from 91 BCE to 395 CE: provinces, client states, land held for a few
@@ -128,6 +129,13 @@ export function romanPhases(draw){
     stroke(lines.power,ink.border,thick+.8,1)
     ctx.setLineDash([])
   }
+  // The land that the map draws, in which it leads over other maps of these years, see cover.js.
+  function cover(years,size){
+    const now=pick(years)
+    if(!now)return
+    const fine=size>26&&detail?'fine':'rough'
+    return outline((now.led??={})[fine]??=[...now.units.flatMap(u=>u.areas),...now.lost].flatMap(a=>(fine==='fine'?detail:data.areas)[a]))
+  }
   // Year and colours of the territory, below the buttons for the phases.
   function key(host){
     host.querySelector('.atlasHeading').textContent=language==='de'?'Phasen':'Phases'
@@ -157,5 +165,5 @@ export function romanPhases(draw){
     ].filter(Boolean)
     if(parts.length)note.append(small(parts.join(' ')))
   }
-  return {pick,base,key}
+  return {pick,base,key,cover}
 }
