@@ -1093,6 +1093,17 @@ The borders are those of 1812 only and stay the same for every campaign. Hand-dr
 
 Dates before about 320 BCE are debated, above all those of the Buddha. Coasts and rivers are modern, so the Ghaggar and the old mouths of the Indus are not shown as they were. `scripts/india.py` rebuilds the map and `scripts/earth.py` the relief.
 
+## States of South Asia
+
+**1764–today · States of South Asia** continues the map of India after the Mughals, in "All regions" and as a base map. It follows the last visible year through 21 sets of borders: the Marathas, Durranis, Mysore, Hyderabad, Awadh, the Rajputs, Sikhs and Sindh beside the East India Company until 1857, then the neighbours of British India, and from 1947 India, Pakistan, Bangladesh, Sri Lanka, Nepal, Bhutan, Sikkim and Afghanistan. British India itself stays with the map of the [British expansion](#british-expansion-overseas).
+
+- Before 1858: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with the lines of [Borders in Asia](#borders-in-asia), so they are approximate. Princely states under the Company, such as Hyderabad after 1805, count as its land there. Changes by hand: the lands that the source leaves to the Mughals after 1770 are named after the Rajputs, Sindh is British from 1843, and the harbours of the French have their real size.
+- From 1858: [Natural Earth](https://www.naturalearthdata.com/), public domain. Hyderabad and Kalat in 1947 and 1948: [OpenHistoricalMap](https://www.openhistoricalmap.org), CC0.
+
+**Disputed land.** The map shows who holds it and takes no side. Land that one state holds and another claims is pale in the colour of the holder, with a name that says so: Jammu and Kashmir (India), Azad Kashmir and Gilgit-Baltistan (Pakistan) and Arunachal Pradesh (India, claimed by China). Land that neither India nor Pakistan holds has a colour of its own: Aksai Chin, the Shaksam valley from 1962, which Pakistan ceded to China in 1963, and the Siachen glacier until 1984. In 1947 and 1948 all of Jammu and Kashmir has that colour. The line of today stands for the ceasefire line of 1949 too. Smaller claims, such as Junagadh, Kalapani and the enclaves exchanged with Bangladesh in 2015, are not drawn.
+
+`scripts/southasia.py` rebuilds the map.
+
 ## Korean history
 
 **Korean history · Korea through the ages** appears by itself when you choose **Korea**. It runs from the hand axes of Jeongok-ri to the two states of today. The map shows who held which part in the last visible year, in about 50 stages: Old Joseon and the Chinese commanderies, Goguryeo, Baekje, Silla and Gaya, Balhae, the Later Three Kingdoms, Goryeo and its parts under the Mongols, Joseon, Japanese rule and the division. Seventeen buttons lead through the periods.
