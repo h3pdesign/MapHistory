@@ -217,7 +217,7 @@ final class RemoteTests: XCTestCase {
     }
     func testLandBattles() {
         open(["lutzen","nordlingen","marengo","austerlitz","jena","eylau","wagram","salamanca","borodino","leipzig","waterloo",
-                   "gravelotte","sedan"])
+                   "gravelotte","sedan","dday","omaha"])
         open(["bullrun","shiloh","antietam","fredericksburg","chancellorsville","vicksburg","gettysburg","chickamauga",
                    "chattanooga","wilderness","petersburg"])
     }

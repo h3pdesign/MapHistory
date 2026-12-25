@@ -29,6 +29,10 @@ for(const entry of battles){
         assert.ok(until<b.phases.length)
       }
     }
+    for(const [army,stages] of b.held||[]){
+      assert.ok(b.armies[army])
+      stages.forEach(([t,points],i)=>assert.ok(t<b.phases.length&&(!i||t>stages[i-1][0])&&points.length===stages[0][1].length&&points.every(p=>inside(...p)),'ground held at '+t))
+    }
     for(const [from,to,x,y,sector] of b.clashes){
       assert.ok(from<to&&inside(x,y),sector)
       assert.ok(b.sectors[sector].every(name=>names.includes(name)),sector)
