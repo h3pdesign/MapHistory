@@ -153,7 +153,7 @@ export function createAtlas(){
       <button id="saveRoute">GeoJSON exportieren</button>
       <details class="baseMap"><summary><span>Kartengrundlage</span><small id="baseName"></small></summary>
       <div class="sheetControl">
-        <label><img src="./roberts1784.webp" alt=""><span>Historische Karte<small id="chartCredit">Henry Roberts</small></span><input type="checkbox" role="switch" id="oldSheet" checked aria-label="Historische Karte"></label>
+        <label><img loading="lazy" src="./roberts1784.webp" alt=""><span>Historische Karte<small id="chartCredit">Henry Roberts</small></span><input type="checkbox" role="switch" id="oldSheet" checked aria-label="Historische Karte"></label>
         <select id="chartChoice" aria-label="Historische Karte">
           <optgroup label="Welt">
             <option value="roberts1784">1784 · Roberts</option>
@@ -626,12 +626,15 @@ export function createAtlas(){
     view.moving=camera!==stood
     stood=camera
     clearTimeout(rest)
-    if(view.moving)rest=setTimeout(draw,120)
-    // Close views show few maps at once, so only slow views from afar turn as a picture.
-    const turning=view.moving&&globe&&paint&&historical&&layer&&!comparison&&slow&&scale*Math.PI/180<200
+    const period=String(view.years),passing=period!==passed
+    passed=period
+    // Close views show few maps at once, so only slow views from afar turn as a picture, also while the years pass.
+    const afar=globe&&paint&&historical&&layer&&!comparison&&scale*Math.PI/180<200,turning=afar&&slow&&(view.moving||passing)
+    if(view.moving||turning)rest=setTimeout(draw,120)
     if(!turning)turner.drop()
     scene=view
-    const relief=picture=>paint?.({w,h,dpr,globe,lon,lat,turned,projection,blend:layer?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1,picture})
+    // On the way to the other section its sheet is not known yet.
+    const relief=picture=>paint?.({w,h,dpr,globe,lon,lat,turned,projection,blend:layer||requested!==historical?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1,picture})
     if(!turning)relief()
     const path=geoPath(projection,ctx)
     function stroke(shape,ink,width,fill){
@@ -718,13 +721,14 @@ export function createAtlas(){
       const marked=chronicle.route()&&!chronicle.route().place&&chronicle.route()
       if(marked)highlight(ctx,view,view.marks,marked)
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
+      const shows=[selectedChart,view.years,view.noRoutes,view.noRoads,view.rails,w,h,dpr,language].join(),free=[...boxes]
+      const parts=(ctx,view,boxes)=>{
+        withRoads(view)
+        const {base,places}=layer.parts?.(ctx,view,boxes)||{base:[()=>layer.base(ctx,view)],places:[()=>layer.places(ctx,view,boxes)]}
+        return [()=>below(ctx,view),...base,()=>view.roads(ctx),()=>{waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},...places,()=>{tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}]
+      }
       if(turning){
-        const key=[selectedChart,view.years,view.noRoutes,view.noRoads,view.rails,w,h,dpr,language].join()
-        turner.update(view,dpr,key,boxes,(ctx,view,boxes)=>{
-          withRoads(view)
-          const {base,places}=layer.parts?.(ctx,view,boxes)||{base:[()=>layer.base(ctx,view)],places:[()=>layer.places(ctx,view,boxes)]}
-          return [()=>below(ctx,view),...base,()=>view.roads(ctx),()=>{waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},...places,()=>{tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}]
-        })
+        turner.update(view,dpr,shows,boxes,parts)
         relief(turner.shown())
         return
       }
@@ -732,6 +736,7 @@ export function createAtlas(){
       if(layer&&(!ground.places(ctx,view,boxes)||layer.ownNames))layer.places(ctx,view,boxes)
       if(layer){tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}
       slow=performance.now()-spent>4
+      if(afar&&slow&&!view.moving)turner.prepare(view,dpr,shows,free,parts)
       chronicle.aboutTown()
       if(comparison&&!view.noRoutes)named(boxes)
       return
@@ -841,7 +846,7 @@ export function createAtlas(){
     ctx.globalAlpha=1
   }
   // slow tells whether drawing the maps last took more than 4 ms.
-  let stood='',rest,slow=false
+  let stood='',passed='',rest,slow=false
   const turner=turningPicture()
   function again(){if(!frame)frame=requestAnimationFrame(render)}
   function draw(){changing.touch();again()}
@@ -1640,6 +1645,7 @@ export function createAtlas(){
     close:()=>el.close(),
     openExpedition,openRelief,openYears:(...args)=>chronicle.openYears(...args),openEvent:key=>chronicle.openEvent(key),
     async open(historyMode=false){
+      requested=historyMode
       el.showModal()
       if(!data){
         el.setAttribute('aria-busy','true')
