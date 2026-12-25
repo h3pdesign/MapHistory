@@ -636,13 +636,12 @@ export function createAtlas(){
     const camera=[lon,lat,scale,turned,tilt,globe,w,h].join()
     view.moving=camera!==stood
     stood=camera
-    clearTimeout(rest)
+    clearTimeout(rest);rest=0
     const period=String(view.years),passing=period!==passed
     passed=period
     // Slow views turn as a picture, also while the years pass, until the plans of cities begin (see scene() in plans.js).
     const afar=globe&&paint&&historical&&layer&&!comparison&&scale*Math.PI/180<460,turning=afar&&slow&&(view.moving||passing)
-    // The time counts from the end of this picture. A slow one would else be followed by the full picture in the middle of a drag.
-    if(view.moving||turning)rest=setTimeout(()=>{rest=setTimeout(draw,120)})
+    if(view.moving||turning)pause()
     if(!turning)turner.drop()
     scene=view
     // On the way to the other section its sheet is not known yet.
@@ -867,6 +866,12 @@ export function createAtlas(){
   const turner=turningPicture()
   function again(){if(!frame)frame=requestAnimationFrame(render)}
   function draw(){changing.touch();again()}
+  // The full picture follows when the map rests. The time counts from the end of the last picture. A finger or mouse button that
+  // holds the map often stops for a moment, and the graphics card may be behind, so the full picture then waits longer.
+  function pause(){
+    clearTimeout(rest)
+    rest=setTimeout(()=>{rest=setTimeout(draw,pinch||drag?1000:120)})
+  }
   // The date of a city whose development is open. It fills up on the way to a later one. True: the map flows into it.
   let developed=null
   const changing=flow(canvas,()=>[lon,lat,zoom,turned,globe,angle.value,canvas.clientWidth,canvas.clientHeight,historical,Boolean(solid)].join(),again)
@@ -1573,6 +1578,7 @@ export function createAtlas(){
       if(fingers.size>1)startPinch()
       // The finger that stays goes on moving the map and never counts as a tap.
       else for(const [id,{x,y}] of fingers)drag={id,x,y,distance:Infinity}
+      if(rest)pause()
       return
     }
     if(drag?.id!==e.pointerId)return
@@ -1588,6 +1594,7 @@ export function createAtlas(){
       else{hideEntry();draw()}
     }
     drag=null
+    if(rest)pause()
   }
   host.addEventListener('pointerup',lift)
   host.addEventListener('pointercancel',lift)
