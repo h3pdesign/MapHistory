@@ -257,7 +257,8 @@ function startMaps(id){
 const first=sectionOf(location.hash)||'start'
 go(first,location.hash||links[first]).finally(()=>{
   document.documentElement.classList.add('ready')
-  touchApp?.postMessage({ready:'yes'})
+  // The app uncovers the page once the view is drawn, two frames later.
+  if(touchApp)requestAnimationFrame(()=>requestAnimationFrame(()=>touchApp.postMessage({ready:'yes'})))
 })
 let view
 try { view=viewer(editPin,cluster=>sites.browse(cluster)) }
