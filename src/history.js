@@ -312,7 +312,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     catholics.nextElementSibling.textContent=t('Catholic','Katholisch')
     offerFaiths();offerIce()
     inventions.nextElementSibling.textContent=t('Inventions','Erfindungen')
-    q('allInventions').replaceChildren(createElement(LayoutGrid),t('Browse all inventions','Alle Erfindungen durchblättern'))
+    q('allInventions').replaceChildren(createElement(LayoutGrid),t('Inventions, inventors, fairs','Erfindungen, Erfinder, Ausstellungen'))
     panel.querySelector('[data-pane=events]>small').textContent=t('Selected events · approximate locations. Drag the timeline to move through the years. The lower strip chooses how many are visible.','Auswahl · ungefähre Orte. Ziehen Sie die Zeitleiste, um durch die Jahre zu gehen. Der untere Streifen bestimmt, wie viele sichtbar sind.')
     q('historyDB').textContent=t('Download SQLite','SQLite laden')
     q('familyTrees').replaceChildren(createElement(Crown),t('Rulers and family trees','Herrscher und Stammbäume'))
@@ -483,7 +483,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     return figure
   }
   // Events before and after an invention, and the themes to which it belongs.
-  async function connections(section,row,ties){
+  async function connections(section,row,ties,follow){
     const all=await records(),box=make('div')
     if(!section.isConnected)return
     box.className='connected'
@@ -493,7 +493,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
         const b=make('button'),other=all[i]
         line(b,other)
         b.lastChild.lastChild.textContent=date(other)+' · '+t(en,de)
-        b.onclick=()=>visit(other)
+        b.onclick=()=>follow(other)
         box.append(b)
       }
     }
@@ -510,7 +510,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     }
     if(box.childElementCount)section.querySelector('a[target]').before(box)
   }
-  async function note(section,row){
+  // follow opens an event that belongs to this one.
+  async function note(section,row,follow=visit){
     section.innerHTML='<small></small><h2></h2><p></p><div class="tripLinks" hidden><button class="followRoute" hidden></button><a class="openRoute" hidden></a></div><a target="_blank" rel="noopener" hidden></a>'
     const c=categories[row[3]]
     section.style.setProperty('--tone',c[2])
@@ -548,14 +549,14 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       a.href=url
       a.textContent=(source?source+' · ':'')+new URL(url).hostname.replace(/^www\./,'')+' ↗︎'
       if(picture)p.before(drawing(picture,row))
-      if(picture||ties)connections(section,row,ties)
+      if(picture||ties)connections(section,row,ties,follow)
       families(section,row)
       if(!route)return
       const links=section.querySelector('.tripLinks'),page=links.querySelector('.openRoute')
-      const follow=section.querySelector('.followRoute')
-      follow.hidden=false
-      follow.replaceChildren(createElement(Play),t('Follow the journey','Reise verfolgen'))
-      follow.onclick=()=>{stop();routes.play(route)}
+      const journey=section.querySelector('.followRoute')
+      journey.hidden=false
+      journey.replaceChildren(createElement(Play),t('Follow the journey','Reise verfolgen'))
+      journey.onclick=()=>{stop();routes.play(route)}
       // The same expedition with all its stops in Discovering the World.
       page.append(row[3]==='x'?t('All stops','Alle Stationen'):'')
       const where=make('small','Discovering the World')
@@ -1143,11 +1144,18 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   q('familyTrees').onclick=()=>{stop();openLink('#genealogy?year='+rulingYear()+'&area='+encodeURIComponent(area.value))}
   let gallery
-  q('allInventions').onclick=async()=>{
+  // Wall of inventions, inventors or fairs.
+  async function openGallery(id){
     stop()
-    gallery??=inventionGallery(el,{records,t,make,title,date,place,normalize,note,show:row=>visit(row)})
-    try{await gallery.open(language)}catch(e){count.textContent=t('Could not load inventions','Erfindungen nicht verfügbar');console.error(e)}
+    gallery??=inventionGallery(el,{records,t,make,title,date,place,line,normalize,note,show:row=>visit(row),
+      async person(key,work){
+        gallery.close()
+        await openYears('ŝ',1800,1945)
+        ;(await import('./inventorsMap.js')).showInventor(key,work)
+      }})
+    try{await gallery.open(language,id)}catch(e){count.textContent=t('Could not load inventions','Erfindungen nicht verfügbar');console.error(e)}
   }
+  q('allInventions').onclick=()=>openGallery()
   q('historyRoutes').onclick=()=>{stop();journeys()}
   q('clearRoutes').onclick=clear
   q('historyDB').onclick=async()=>{
@@ -1188,7 +1196,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     const row=(await records()).find(r=>r[0]+' '+r[9]===key)
     if(row)await visit(row,'A')
   }
-  return {render,openYears,openEvent,offerDays,setMap,playDays:days.open,
+  return {render,openYears,openEvent,openGallery,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     setYears,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
