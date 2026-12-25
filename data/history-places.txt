@@ -342,7 +342,7 @@ Dhaskalio 25.64 36.885 Dhaskalio
 AntequeraElRomeral -4.535 37.034 Antequera · El Romeral
 Perdigoes -7.55 38.44 Perdigões
 BalearicIslands 3.0 39.6 Balearic Islands~Balearen
-Akkad 44.1 33.1 Akkad
+Akkad 44.7 33.17 Akkad
 Iberia -4.5 38.5 Iberia~Iberische Halbinsel
 Ur 46.103 30.963 Ur
 Ugarit 35.785 35.602 Ugarit

@@ -17,7 +17,7 @@ The plans of all Napoleonic battles but Waterloo and the sea battles with a draw
 
 The `.dem` files hold modern [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/) heights on the grid of the plan, as little-endian 16-bit decimetres from the top left. Formation paths are schematic. They follow the accounts linked under **Sources and interpretation** and the printed positions, and are not measured. A dash marks a strength or loss that the sources do not give. Times are approximate.
 
-To add a battle, create `src/battles/<id>.js` in the compact form of the existing files, list it in `src/battles/index.js` and `src/main.js`, and add `<id>.webp` (3,600 px wide), `<id>-thumb.webp` and `<id>.dem` to `public/battles`. `npm test` checks the data.
+To add a battle, create `src/battles/<id>.js` in the compact form of the existing files, list it in `src/battles/index.js` and `src/main.js`, and add `<id>.webp` (3,600 px wide), `<id>-thumb.webp` and `<id>.dem` to `public/battles`. `npm test` checks the data. A map other than the atlas of 1852 names itself with `plan:{height,source:[[English,German],address],alt:[English,German]}`; add `troops:true` when it prints the troops. The overview groups the battles by war (`wars` in `src/napoleon.js` and `TV/BattleTV.swift`) and leaves out a war without a battle.
 
 ## Gravelotte and Sedan
 
