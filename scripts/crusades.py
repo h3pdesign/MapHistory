@@ -405,7 +405,7 @@ def period(job):
             entry[1]=entry[1].union(gain).buffer(0)
     near=own.boundary.buffer(.01) if drawn else Polygon();shapely.prepare(near)
     net=shapely.union_all([exact(a.boundary) for _,a in areas],grid_size=1e-4)
-    arcs=[l.simplify(.004) if near.contains(l.interpolate(.5,normalized=True)) else smooth(l) for l in parts(linemerge(net),'LineString')]
+    arcs=[l.simplify(.004) if near.contains(l.interpolate(.5,normalized=True)) else smooth(l).simplify(.006) for l in parts(linemerge(net),'LineString')]
     owners=[a for _,a in areas];shapely.prepare(owners)
     cells=[[] for _ in areas]
     for cell in polygonize(shapely.union_all(arcs,grid_size=1e-4)):

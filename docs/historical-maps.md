@@ -216,7 +216,7 @@ The borders are approximate. Provinces of today only roughly follow those of 150
 
 Zoom in for more detail: 211 towns from the time of their first record, old roads and ferries, rivers and lakes, finds, castles and monasteries, the walls of the Danevirke, the Viking ring fortresses in their true size, and some 25,000 barrows, dolmens, runestones, ship settings, castle mounds and manors. The relief has cells of about 60 m, and 30 m at the main sites. The region adds 201 events, each with its source.
 
-- Borders: put together from the districts of today in [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0) and [Natural Earth](https://www.naturalearthdata.com/) (public domain), with the shore of GSHHG. The years are in the table `TERRITORY` in `scripts/denmark.py`.
+- Borders: put together from the districts of today in [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0) and [Natural Earth](https://www.naturalearthdata.com/) (public domain), with the shore of GSHHG. The border between Schleswig and Holstein along the Eider is that of [German history](#german-history), from OpenHistoricalMap. The years are in the table `TERRITORY` in `scripts/denmark.py`.
 - Towns, roads and ferries: [Viabundus](https://doi.org/10.5281/zenodo.25012263) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Rivers and lakes: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), through [Overture Maps](https://docs.overturemaps.org/attribution/) 2026-12-16.0, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). `public/denmark` is available under the ODbL too.
 - Monuments: [Wikidata](https://www.wikidata.org/) (CC0), which took protected sites from the Danish register of ancient monuments.
 - Events: [Aarhus University](https://cas.au.dk/en/danish-history), the [National Museum of Denmark](https://en.natmus.dk/), the encyclopedia [Lex.dk](https://lex.dk/) and others, in `data/chronology-denmark.txt`. Finds, castles and monasteries were listed by hand in `data/denmark-places.txt` and most positions compared with Wikidata.
@@ -253,7 +253,7 @@ To rebuild, run `python3 scripts/netherlands.py FOLDER`, whose header lists the 
 
 The region adds 175 events, each with its source, and ten campaigns and journeys from Otto the Great’s march to Rome to the Berlin Airlift. Five wars of 1849 to 1871 come from the map of Prussia. Events of the other themes that took place in Germany or in the Empire north of the Alps appear here as well.
 
-With **All regions**, this map leads within the Empire from 962 to 1805: the lands, borders and state names of the other maps end at its border, and their routes, towns and events stay.
+With **All regions**, this map leads within the Empire from 962 to 1805: the lands, borders and state names of the other maps end at its border, and their routes, towns and events stay. From afar this map shows only the great lands, with few names and towns. Smaller lands, their borders and the towns of the other maps follow step by step on zooming in. Up close its border is ten times finer.
 
 From 962 to 1805 the maps of the other themes that show Central Europe draw the border of the Empire in gold, for the last visible year. `src/empireBorder.js` adds it by `span` and `box`, so a new map needs nothing.
 
@@ -267,6 +267,7 @@ From 962 to 1805 the maps of the other themes that show Central Europe draw the 
 - Roads and northern towns: [Viabundus 2.1](https://zenodo.org/records/25012263), CC BY 4.0. South of about 50° north it has few entries, so towns there come from `data/germany-places.txt`.
 - Castles, palaces and monasteries: [Wikidata](https://www.wikidata.org), CC0. Most have no year of foundation, so they appear together from a typical year of their kind.
 - Events: `data/chronology-germany.txt`, with links to [German History in Documents and Images](https://germanhistorydocs.org), the [Deutsche Biographie](https://www.deutsche-biographie.de), the [German Historical Museum](https://www.dhm.de/lemo) and encyclopedias.
+- Eastern Holstein, Lübeck and Lauenburg are missing from the border of the Empire in the source before 1458. They were added from 1157 on, with the border of 1650. Fehmarn belongs to Schleswig.
 - Rebuild the borders with `python3 scripts/germany.py FOLDER`. The script lists its inputs. `scripts/ohm.py` reads the territories from OpenHistoricalMap, and `scripts/borders.py` moves the coarser borders of other maps onto them.
 
 ## Britain and Scotland
@@ -623,6 +624,7 @@ Arrows show 12 wars and journeys of its own, from the crusade of 1231 to Paris i
 Events of the other themes that took place on Prussian soil or name Prussia appear here as well. Buttons under the region lead to those themes and back.
 
 - Borders before 1807: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0. Outside the Empire they follow a coarse grid and were rounded, so they can be off by 10 to 20 km, and small exclaves are missing. Within the Holy Roman Empire the borders were moved onto those of [German history](#german-history) from OpenHistoricalMap with `scripts/borders.py`.
+- The Teutonic Order from 1241, Livonia, the Duchy of Prussia and Courland: © [OpenHistoricalMap](https://www.openhistoricalmap.org) contributors, state of 24 December 2026, CC0, also through `scripts/borders.py`. How far the Order had come before 1290 follows Cliopatria.
 - Borders of 1812: the map of [Napoleonic Europe](#napoleonic-europe).
 - Borders from 1815: [HistoGIS](https://github.com/acdh-oeaw/histogis-data), Austrian Academy of Sciences, CC BY 4.0. The Free State of 1930 is the Prussia of 1914 without the land lost from 1919 to 1922.
 - Coasts and lakes: [Natural Earth](https://www.naturalearthdata.com), public domain.
@@ -832,7 +834,7 @@ Hand-drawn borders can be 10 to 20 km off. The Holy Roman Empire is shown withou
 
 Arrows show the advances, retreats and voyages of 17 campaigns from Italy in 1796 to Waterloo in 1815. Choose one to see its routes and dates alone, with the events of those years. The region adds 162 battles, sieges and treaties. The nine battles of the [Napoleonic Battles](battles.md) link from their event to their own page with plan and terrain.
 
-- Borders: put together from modern provinces of [Natural Earth](https://www.naturalearthdata.com), public domain. Where a border of 1812 crossed a province, it was drawn by hand, along the Rhine, Elbe, Vistula and Sava where these divided states.
+- Borders: put together from modern provinces of [Natural Earth](https://www.naturalearthdata.com), public domain. Where a border of 1812 crossed a province, it was drawn by hand, along the Rhine, Elbe, Vistula and Sava where these divided states. Prussia, Saxony, Danzig and the Duchy of Warsaw: © [OpenHistoricalMap](https://www.openhistoricalmap.org) contributors, state of 24 December 2026, CC0.
 - Events: mainly J. Rickard's [HistoryOfWar.org](https://www.historyofwar.org), with the [National Army Museum](https://www.nam.ac.uk/explore/peninsular-war), [McGill University Library](https://digital.library.mcgill.ca/napoleon/english/timeline-full.htm), napoleon-empire.org, the World History Encyclopedia and the Historical Dictionary of Switzerland. Losses are estimates and sources differ.
 - Routes: `data/campaigns/napoleon.txt`. They join towns and battlefields named in the same sources. The course between two stops, above all at sea, is approximate.
 
