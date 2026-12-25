@@ -12,6 +12,7 @@ const inner={'shipModel.js':'export {classes}','seaLight.js':'export {hours}','s
 export {classes,modelOf,lookOf,formOf} from './shipModel.js'
 export {hours,waves} from './seaLight.js'
 export {isSteel,steelYard,steelPoints} from './steelShip.js'
+export {planeLength} from './aircraft.js'
 export {isOared,armsOf} from './oaredShip.js'
 export {seaArrows} from './seaArrows.js'`}
 
@@ -217,7 +218,10 @@ export async function packSea(out,battles,shaders){
     // Steel ships: one model for each class that sails in a battle.
     const steelHull=[[f3,'position'],[f3,'normal'],['float2','uv'],['colour','aColour'],['float','aKind'],['float4','aMount']],steelRope=[[f3,'position'],['colour','aColour']]
     const own={value:null},steel=M.steelYard(scene,light,1,own,own),classes=new Set(battles.flatMap(b=>b.sea.ships.map(s=>s.kind)).filter(M.isSteel)),plates={}
-    for(const name of out?classes:['lion'])for(const detail of [0,1,2]){
+    // The planes over a battle come from the same yard, with their bombs and torpedoes.
+    const planes=new Set(battles.flatMap(b=>b.sea.planes||[]).map(p=>p[2].split('*')[0]))
+    if(planes.size)for(const arm of ['bomb','torpedo'])planes.add(arm)
+    for(const name of out?[...classes,...planes]:['lion'])for(const detail of [0,1,2]){
       added.length=0
       steel.add(name,detail,{x:0,y:0,z:0,q:{x:0,y:0,z:0,w:1}})
       const [body,lines]=added,file=name+detail
@@ -300,14 +304,15 @@ export async function packSea(out,battles,shaders){
       await writeFile(file+'.sea.json',JSON.stringify({
         step,start,gale,approach,flight,wind:sea.wind,winds:sea.winds,anchored:!!sea.anchored,...sea.fireArrows&&{fireArrows:true},
         rams:sea.grapples.filter(g=>oars(g[2])&&oars(g[3])).map(([from,to,a,b])=>[from,to,code[a],code[b]]),lanterns:!!sea.lanterns,coast:!!coast,shoal:shoal?[shoal.width,shoal.height]:null,size:[1200*metres,height*metres],
-        pace:sea.pace??null,scenes:scenes?.map(s=>({away:(s[6]||'').split(' ').filter(Boolean).map(c=>code[c])})),beams:sea.beams?.map(([from,to,a,b])=>[from,to,code[a],code[b]]),
+        pace:sea.pace??null,scenes:scenes?.map(s=>({long:s[2]*60,away:(s[6]||'').split(' ').filter(Boolean).map(c=>code[c])})),beams:sea.beams?.map(([from,to,a,b])=>[from,to,code[a],code[b]]),...sea.oil&&{oil:true},
+        planes:sea.planes?.map(([from,to,what,act,home,target,{from:bearing,...more}={}])=>{const [kind,count='1']=what.split('*');return {from,to,kind,act,count:+count,size:M.planeLength(kind),home:code[home]??null,target:code[target]??null,bearing,...more,fore:!!more.fore}}),
         nations,ensigns:ensigns.map(ensign),jack:flagName(jack),waves:M.waves(sea.swell).map(w=>w.slice(0,4)),sky:sea.sky,moon:sea.moon??null,
         ships:ships.map((s,i)=>{
           if(M.isSteel(s.kind)){
             const p=M.steelPoints(s.kind)
             return {model:s.kind,steel:true,small:p.small,german:ensigns[s.army]!=='white',low:p.low,stands:!!s.stands,scale:1,army:s.army,look:0,big:false,schooner:false,hulk:false,wreck:false,bare:false,until:units[i][5]??null,since:s.since??null,masts:Array(7).fill(null),
               struck:null,blast:s.blast??null,sinking:s.sinking??null,fire:s.fire??null,lead:s.flag?+(s.flag==='Admiral'):null,colours:s.flag?flagName(flags[s.code]||'george'):0,label:[s.label,data.de?.[s.label]||s.label],
-              length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:[],tops:p.masts,ensign:p.ensign,staff:p.staff,jacks:p.jack,funnels:p.funnels,barrels:p.guns.map(g=>[g.x,g.y,g.z,g.dir,g.reach,g.out,g.size])}
+              length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:[],tops:p.masts,ensign:p.ensign,staff:p.staff,jacks:p.jack,funnels:p.funnels,flight:p.flight,barrels:p.guns.map(g=>[g.x,g.y,g.z,g.dir,g.reach,g.out,g.size])}
           }
           // A ship of oars or a galleon: when her sails are set, when she is held alongside another ship, and the flag that she shows.
           const oared=M.isOared(s.kind)?{oared:true,arms:M.armsOf(s.kind)==='side'?null:M.armsOf(s.kind),sailing:sailing[s.code]??sailing[s.army]??null,

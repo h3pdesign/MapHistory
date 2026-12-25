@@ -2,7 +2,7 @@ import {onLanguage,t} from './i18n.js'
 
 // How large ships and stops are drawn, in percent. One choice for the expeditions, History of the World and the voyages
 // by day. They start small, so that the map stays in front.
-const key='maphistory.shipSize',usual=60,least=40,most=200,listeners=new Set()
+const key='maphistory.shipsPercent',usual=40,least=20,most=200,listeners=new Set()
 const within=value=>Math.min(most,Math.max(least,Number(value)||usual))
 let percent=usual
 try{percent=within(localStorage.getItem(key))}catch{}
@@ -11,11 +11,11 @@ try{percent=within(localStorage.getItem(key))}catch{}
 const near=scale=>Math.min(1.5,Math.max(.75,.8*(scale/350)**.3))
 export const shipSize=scale=>percent/100*near(scale)
 // Stops grow less than ships, so that they stay small beads.
-export const stopSize=scale=>Math.sqrt(percent/usual*near(scale))
-// Ships are drawn from the side, or with depth from ahead.
-const styleKey='maphistory.shipStyle'
-let style='drawn'
-try{if(localStorage.getItem(styleKey)==='solid')style='solid'}catch{}
+export const stopSize=scale=>Math.sqrt(percent/60*near(scale))
+// Ships are drawn with depth from ahead, or from the side.
+const styleKey='maphistory.shipLook'
+let style='solid'
+try{if(localStorage.getItem(styleKey)==='drawn')style='drawn'}catch{}
 export const shipStyle=()=>style
 export const onShipSize=fn=>{listeners.add(fn)}
 
@@ -24,7 +24,7 @@ export function shipControls(){
   const box=document.createElement('div'),look=document.createElement('label'),looks=document.createElement('span'),pick=document.createElement('select')
   const label=document.createElement('label'),name=document.createElement('span'),value=document.createElement('output'),slider=document.createElement('input')
   box.className='shipControls'
-  pick.append(new Option('','drawn'),new Option('','solid'))
+  pick.append(new Option('3D','solid'),new Option('','drawn'))
   look.append(looks,pick)
   box.append(label,look)
   Object.assign(slider,{type:'range',min:least,max:most,step:10})
@@ -49,8 +49,7 @@ export function shipControls(){
   onLanguage(()=>{
     name.textContent=t('Size of ships and stops')
     looks.textContent=t('Look of the ships')
-    pick.options[0].text=t('From the side')
-    pick.options[1].text='3D'
+    pick.options[1].text=t('From the side')
   })
   sync()
   return box
