@@ -1,10 +1,12 @@
 """Build the fine coast of the world in public/shore, which src/shore.js lays over the maps in close views.
 
-Usage: python3 scripts/shore.py SHORELINES   (needs NumPy and Shapely 2.1, takes about a minute)
+Usage: python3 scripts/shore.py SHORELINES SOURCES   (needs NumPy, Shapely 2.1 and what earth.py needs, takes about three minutes)
 
 SHORELINES is mpl_toolkits/basemap_data from basemap_data_hires on PyPI (GSHHG, LGPL), the coast of the relief of the globe.
 index.json lists the tiles as [column, row]. Each is SIZE degrees wide, counted from 180 degrees west and 90 degrees south, and holds the
 rings of its land, points in 1/10000 of a degree, each from the one before. Lakes are holes, drawn with the rule "evenodd".
+Svalbard, Greenland and Iceland come from OpenStreetMap instead, as in the relief, from the same SOURCES as in earth.py. Their
+coast is also in one file each in public/islands, whole islands without lakes, the largest first, for src/islands.js.
 """
 import json, sys
 from pathlib import Path
@@ -78,15 +80,47 @@ def pack(points, unit):
     steps = np.diff(whole, axis=0, prepend=[[0, 0]])
     return steps[np.r_[True, np.any(steps[1:], axis=1)]].ravel().tolist()
 
+def text(rings):
+    return json.dumps([r for r in rings if len(r) > 7], separators=(',', ':'))
+
+def northern():
+    """Land of the far north, and the rings on the sea around it."""
+    import earth
+    out = Path(__file__).resolve().parents[1] / 'public/islands'
+    out.mkdir(exist_ok=True)
+    found = []
+    # Tolerance in degrees of latitude, and the smallest island in square kilometres.
+    for name, (slim, least) in dict(svalbard=(.0008, .02), iceland=(.0008, .02), greenland=(.002, .05)).items():
+        areas, lakes = (group for group, _ in earth.northern(name))
+        # The source cuts the land along whole degrees.
+        areas = shapely.get_parts(shapely.union_all(areas, grid_size=1e-7))
+        flat = np.cos(np.radians(shapely.get_y(shapely.centroid(shapely.multipoints(earth.NORTH[name])))))
+        km = shapely.area(areas) * np.cos(np.radians(shapely.get_y(shapely.centroid(areas)))) * 12364
+        areas = areas[km > least][np.argsort(-km[km > least])]
+        # The same tolerance to the east as to the north.
+        narrow = shapely.transform(areas, lambda p: p * (flat, 1))
+        areas = shapely.transform(shapely.simplify(narrow, slim), lambda p: p / (flat, 1))
+        (out / f'{name}.json').write_text(text([pack(p.exterior.coords, UNIT) for p in areas]) + '\n')
+        lakes = shapely.simplify(lakes[shapely.area(lakes) * flat * 12364 > 60], slim)
+        tree = shapely.STRtree(lakes)
+        for i, area in enumerate(areas):
+            near = tree.query(area, predicate='intersects')
+            if len(near): areas[i] = shapely.difference(area, shapely.union_all(lakes[near]))
+        found.append(areas)
+    return np.concatenate(found), shapely.union_all([shapely.Polygon(ring) for ring in earth.NORTH.values()])
+
 def main():
     out = Path(__file__).resolve().parents[1] / 'public/shore'
     out.mkdir(exist_ok=True)
     for old in out.glob('*.json'): old.unlink()
-    ground = land(sys.argv[1])
+    ground = land(sys.argv.pop(1))
+    north, sea = northern()
+    ground = ground[~shapely.intersects(shapely.point_on_surface(ground), sea)]
     # Fine to the south of 62 degrees, coarser in the Arctic, where a degree of longitude is short and the coast endless.
     rough = shapely.get_coordinates(shapely.centroid(ground))[:, 1] > 62
     ground = np.where(rough, shapely.simplify(ground, .006), shapely.simplify(ground, .0016))
     ground = ground[shapely.area(ground) > np.where(rough, .0012, .000004)]
+    ground = np.concatenate([ground, north])
     ground = shapely.get_parts(shapely.make_valid(shapely.set_precision(ground, 1 / UNIT)))
     ground = ground[shapely.get_type_id(ground) == 3]
     tree, tiles, total = shapely.STRtree(ground), [], 0
@@ -98,9 +132,8 @@ def main():
             pieces = [p for p in pieces if p.geom_type == 'Polygon']
             if not pieces: continue
             rings = [pack(r.coords, UNIT) for p in pieces for r in (p.exterior, *p.interiors)]
-            text = json.dumps([r for r in rings if len(r) > 7], separators=(',', ':'))
-            (out / f'{column}-{row}.json').write_text(text)
-            tiles.append([column, row]); total += len(text)
+            (out / f'{column}-{row}.json').write_text(text(rings))
+            tiles.append([column, row]); total += len(text(rings))
     (out / 'index.json').write_text(json.dumps(tiles, separators=(',', ':')) + '\n')
     print(len(tiles), 'tiles,', total // 1024, 'KB')
 if __name__ == '__main__': main()

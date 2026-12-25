@@ -52,9 +52,9 @@ export function persiaMap(draw){
     if(!map)return
     const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),{realms,year}=state(view)
     const detail=size>26&&refine(year)
-    const open=beyond(ctx,view)
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
+    const open=beyond(ctx,view)
     realms.forEach((r,i)=>{
       const near=(detail?.[i]||r.rings).filter(seen)
       if(!near.length)return
@@ -64,10 +64,7 @@ export function persiaMap(draw){
       ctx.globalAlpha=alpha*.62;ctx.fillStyle=tints[r.tint];ctx.fill('evenodd')
       ctx.globalAlpha=solid*.7*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=1;ctx.stroke()
     })
-    ctx.restore()
     open()
-    ctx.save()
-    ctx.lineJoin=ctx.lineCap='round'
     if(!view.noRoads&&during(map.road,[shown.from,shown.to])&&size>9&&seen(map.road)){
       tappable(view,map.road.about,{lines:[map.road]})
       ctx.beginPath()
@@ -120,7 +117,7 @@ export function persiaMap(draw){
       ctx.font=`${style} ${letters}px ${serif}`
       if('letterSpacing' in ctx)ctx.letterSpacing=letters*.1+'px'
       for(const p of items){
-        if(!spot(p,0))continue
+        if(view.cover?.has(p)||!spot(p,0))continue
         const [x,y]=at,text=large?p.names[german].toUpperCase():p.names[german],long=ctx.measureText(text).width
         if(large&&long>p.reach*size*1.4)continue
         for(const shift of [0,-1.3,1.3,-2.6,2.6]){

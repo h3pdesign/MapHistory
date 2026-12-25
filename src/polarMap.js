@@ -1,19 +1,23 @@
 import {begin,course,free,tappable,read,shape,slim,strength,vectors,town,write} from './vectorMap.js'
+import {shore} from './shore.js'
 import {expeditions,journey,loadExpedition} from './catalogue.js'
 import {pieces,yearsOf} from './periodMap.js'
 import {trail,writeAlong} from './routeLabels.js'
 import {language} from './i18n.js'
+import {iceShelves,tones} from './iceShelves.js'
 
 // The Arctic and Antarctica: sea ice, peoples, stations, territorial claims, the drift of the magnetic
 // pole and the routes of the expeditions. scripts/polar.py builds the data. The routes are those of
 // Discovering the World, so a journey added there needs only its id in the groups below.
 const serif='Georgia,"Times New Roman",serif'
-const ink={sea:'#2c5f7c',land:'#4d4a6b',people:'#8a3b22',shelf:'#3c6d88',text:'#33211a',halo:'#fbf8ef',claim:'#6b4a7d',pole:'#7a3f8f'}
-const marks={r:'#1f6f8b',w:'#8c5a2b',t:'#33211a',d:'#1f6f8b'}
+const ink={sea:'#2c5f7c',land:'#4d4a6b',people:'#8a3b22',shelf:'#3c6d88',ice:'#3a6f92',text:'#33211a',halo:'#fbf8ef',claim:'#6b4a7d',pole:'#7a3f8f'}
+const marks={r:'#1f6f8b',w:'#8c5a2b',t:'#33211a',d:'#1f6f8b',m:'#5b3f7a'}
 const hues=['#b0391e','#1e6a9c','#2f7d4f','#8a3f94','#b0750f','#0f7f86','#a02c5a','#4a55a8','#6d6a1f','#7c4a2d']
 const dashes={land:[9,5],polar:[9,5],port:[1,4],river:[6,3,1,3],air:[2,5]}
 // Screen pixels per degree from which names and places of each rank appear.
-const steps=[3.4,9,24]
+const steps=[3.4,9,24,60,150]
+// The glaciers of Svalbard, about as they are today, and the screen pixels per degree from which they show.
+const ICE=40
 export const groups={
   arctic:[
     ['Northwest Passage','Nordwestpassage',1576,1944,'frobisher hudson baffin parry ross-boothia franklin rae mcclure gjoa st-roch'],
@@ -30,18 +34,19 @@ export const groups={
   ]
 }
 const short={'viking-erik':['Erik the Red','Erik der Rote'],vinland:['Vinland','Vinland'],'ross-antarctic':['J. C. Ross','J. C. Ross'],'ross-boothia':['John Ross','John Ross'],belgica:['Gerlache','Gerlache'],greenland:['Nansen','Nansen'],jeannette:['De Long','De Long'],nautilus:['Nautilus','Nautilus'],mosaic:['MOSAiC','MOSAiC']}
+const svalbard=course([[10,76.4],[29,80.9]])
 const during=([first,last],[from,to])=>(!first||first<=to)&&(!last||last>=from)
 
 export function polarMap(which){
   return draw=>{
-    const at=[0,0,0],pole=which==='arctic'?90:-90,circle=[]
-    let map,loading,rows=null,routes=new Map(),pick=null,buttons=[],list=null,box,api
+    const at=[0,0,0],pole=which==='arctic'?90:-90,circle=[],shelves=which==='antarctica'?iceShelves(draw):null
+    let glaciers,map,loading,rows=null,routes=new Map(),pick=null,buttons=[],list=null,box,api
     for(let w=-180;w<180;w+=15)circle.push(course(Array.from({length:6},(_,i)=>[w+i*3,pole*.739])))
     function load(){
       return loading??=read(which+'/map').then(data=>{
-        const lines=list=>list.map(r=>shape(r,100))
+        const lines=list=>list.map(r=>shape(r,data.unit||100))
         map={
-          ice:Object.fromEntries(Object.entries(data.ice).map(([month,[fill,edge]])=>[month,{fill:lines(fill),edge:lines(edge)}])),
+          ice:Object.fromEntries(Object.entries(data.ice).map(([month,[fill,edge,whole=[]]])=>[month,{fill:lines(fill),edge:lines(edge),whole:lines(whole)}])),
           track:pieces({type:'MultiLineString',coordinates:[data.track.map(([,lon,lat])=>[lon,lat])],modes:[{start:0,mode:'sea'}]}),
           years:data.track.filter(([year])=>[1900,1950,2000,2025].includes(year)).map(([year,...points])=>({year,points})),
           labels:data.labels.map(([kind,rank,lon,lat,first,last,...names])=>({kind,rank,span:[first,last],names,points:[lon,lat]})).sort((a,b)=>a.rank-b.rank),
@@ -82,19 +87,32 @@ export function polarMap(which){
       const {size,seen,line,ring}=begin(ctx,view),solid=strength(view.alpha),years=era(view)
       ctx.save()
       ctx.lineJoin=ctx.lineCap='round'
+      if(which==='arctic'&&size>ICE&&seen(svalbard)){
+        glaciers??=(read('arctic/svalbard').then(rings=>{glaciers=rings.map(r=>shape(r,10000));draw()}).catch(()=>{glaciers=null}),[])
+        ctx.beginPath()
+        for(const item of glaciers)if(seen(item))ring(item)
+        ctx.globalAlpha=view.alpha*.5*Math.min(1,(size-ICE)/30);ctx.fillStyle='#e3f1f8';ctx.fill('evenodd')
+        ctx.globalAlpha*=1.4;ctx.strokeStyle='#7fa9bf';ctx.lineWidth=.8;ctx.stroke()
+      }
       if(!view.together){
+        const coast=which==='arctic'&&shore(ctx,view,draw)
         // Median edge of the ice from 1981 to 2010: the larger area at the end of winter, the smaller of summer.
         const [winter,summer]=which==='arctic'?[3,9]:[9,3]
         for(const [month,tone] of [[winter,.34],[summer,.42]]){
-          ctx.beginPath()
-          for(const item of map.ice[month].fill)if(seen(item))ring(item)
-          ctx.globalAlpha=view.alpha*tone;ctx.fillStyle='#eef7fb';ctx.fill('evenodd')
+          const {fill,whole}=map.ice[month],paint=()=>{
+            ctx.beginPath()
+            for(const item of coast?whole:fill)if(seen(item))ring(item)
+            ctx.globalAlpha=view.alpha*tone;ctx.fillStyle='#eef7fb';ctx.fill('evenodd')
+          }
+          if(coast)coast.off(paint)
+          else paint()
           ctx.beginPath()
           for(const item of map.ice[month].edge)if(seen(item))line(item)
           ctx.globalAlpha=solid*.8;ctx.strokeStyle=month===winter?'#4f8fb0':'#2c6a8c';ctx.lineWidth=1.1
           ctx.setLineDash(month===winter?[5,4]:[]);ctx.stroke()
         }
       }
+      if(!view.together)shelves?.base(ctx,view,years)
       ctx.globalAlpha=solid*.6;ctx.strokeStyle='#7b6a4b';ctx.lineWidth=1;ctx.setLineDash([2,5])
       ctx.beginPath()
       for(const item of circle)if(seen(item))line(item)
@@ -203,6 +221,7 @@ export function polarMap(which){
           ctx.beginPath()
           if(p.kind==='t')ctx.arc(x,y,r,0,7)
           else if(p.kind==='w')ctx.rect(x-r,y-r,2*r,2*r)
+          else if(p.kind==='m'){ctx.moveTo(x,y-r-1);ctx.lineTo(x+r+1,y);ctx.lineTo(x,y+r+1);ctx.lineTo(x-r-1,y);ctx.closePath()}
           else{ctx.moveTo(x,y-r-1);ctx.lineTo(x+r+1,y+r);ctx.lineTo(x-r-1,y+r);ctx.closePath()}
           ctx.fillStyle=marks[p.kind];ctx.fill();ctx.strokeStyle=ink.halo;ctx.lineWidth=1.2;ctx.stroke()
           const type=rank?11.5:12.5
@@ -217,14 +236,16 @@ export function polarMap(which){
           }
         }
       }
+      if(!view.together)shelves?.places(ctx,view,years,taken)
       const letters=Math.min(19,10+Math.max(0,Math.log2(size/6))*1.9)
-      for(const rank of [0,1,2]){
-        const type=letters*(1-.1*rank)
+      for(let rank=0;rank<steps.length&&size>=steps[rank];rank++){
+        const type=Math.max(10.5,letters*(1-.1*rank))
         names(['people'],rank,'italic 600',type,ink.people)
         towns(rank)
         names(['land'],rank,'600',type*.95,ink.land,!rank)
         names(['sea'],rank,'italic 500',type,ink.sea)
-        names(['shelf'],rank,'italic 500',type*.9,ink.shelf)
+        if(view.together||!shelves?.on())names(['shelf'],rank,'italic 500',type*.9,ink.shelf)
+        names(['ice'],rank,'italic 500',type*.9,ink.ice)
       }
       ctx.restore()
     }
@@ -262,16 +283,29 @@ export function polarMap(which){
         return b
       })
       bar.append(...buttons)
-      for(const [text,tone] of [[t('People','Volk'),ink.people],[t('Research station','Forschungsstation'),marks.r],[t('Whaling, hut','Walfang, Hütte'),marks.w],
+      for(const [text,tone] of [[t('People','Volk'),ink.people],[t('Research station','Forschungsstation'),marks.r],[t('Whaling, hut','Walfang, Hütte'),marks.w],...(which==='arctic'?[[t('Mine','Bergwerk'),marks.m]]:[]),
         [t('Magnetic pole','Magnetpol'),ink.pole],...(which==='arctic'?[]:[[t('Territorial claim','Gebietsanspruch'),ink.claim]])]){
         const span=make('span',text);span.style.setProperty('--tone',tone);key.append(span)
       }
       note.textContent=which==='arctic'?t('Sea ice: median edge 1981–2010, dashed in March, solid in September. Earlier ice reached farther.','Meereis: mittlerer Rand 1981–2010, gestrichelt im März, durchgezogen im September. Früher reichte das Eis weiter.')
         :t('Sea ice: median edge 1981–2010, dashed in September, solid in March. The claims are frozen by the Antarctic Treaty.','Meereis: mittlerer Rand 1981–2010, gestrichelt im September, durchgezogen im März. Die Ansprüche ruhen durch den Antarktisvertrag.')
       key.append(note)
-      host.replaceChildren(heading,bar,list,key)
+      host.replaceChildren(...shelves?ice():[],heading,bar,list,key)
       entries()
     }
-    return {load,base,places,controls}
+    // The switch of the ice shelves with its own key.
+    function ice(){
+      const label=make('label'),input=make('input'),key=make('div'),note=make('small',t('Outlines from satellite pictures of the last decades. Red: broke off since 1997 and had not grown back by March 2021. Tap a name for its size.','Umrisse nach Satellitenbildern der letzten Jahrzehnte. Rot: seit 1997 abgebrochen und bis März 2021 nicht nachgewachsen. Ein Tipp auf einen Namen zeigt die Größe.'))
+      input.type='checkbox';input.id='iceShelves';input.checked=shelves.on()
+      label.append(input,make('span',t('Ice shelves','Schelfeis')))
+      key.className='campaignKey';key.hidden=!input.checked
+      for(const [text,tone] of [[t('Floating ice','Schwimmendes Eis'),tones.shelf],[t('Front to the sea','Front zum Meer'),tones.front],[t('Lifts off the ground','Löst sich vom Grund'),tones.ground],[t('Broken off','Abgebrochen'),tones.lost]]){
+        const span=make('span',text);span.style.setProperty('--tone',tone);key.append(span)
+      }
+      key.append(note)
+      input.onchange=()=>{key.hidden=!input.checked;shelves.toggle(input.checked)}
+      return [label,key]
+    }
+    return {load,base,places,controls,shows:()=>shelves?.on()}
   }
 }

@@ -14,12 +14,13 @@ import functools
 import json
 import sqlite3
 from pathlib import Path
+import numpy as np
 import shapely
 from shapely.geometry import box,shape
 from shapely.ops import unary_union
 
 root = Path(__file__).resolve().parents[1]
-GRID = 1e-3
+FINE = 10000
 
 def parts(g,least=0):
     return [p for p in shapely.get_parts(g) if p.geom_type=='Polygon' and p.area>least]
@@ -94,7 +95,7 @@ def seaward(source):
     def carried(piece,exact,others=()):
         key=piece.wkb,exact,*(o.wkb for o in others)
         if key in done:return done[key]
-        near=piece.simplify(.004).buffer(REACH,quad_segs=2)
+        near=piece.simplify(.02).buffer(REACH,quad_segs=1 if exact else 2).simplify(.03 if exact else 0)
         if exact:strip=near.difference(under(near,land))
         else:
             strip=near.difference(under(near,inland))
@@ -119,18 +120,52 @@ def spot(text):
     x,y=map(float,text.split(','))
     assert -180<=x<=360 and -90<=y<=90,text
     return x,y
-def spans(runs):
-    """Shapes as [power, first year, last year, rings]. runs has the spans of years of each part by power and rings."""
+def lines(runs,unit,tolerance,least):
+    """The parts as shapes [power, first year, last year, rings] and their lines, for joinArcs() in src/arcs.js.
+
+    runs has the spans of years of each part by power and rings. Rings are split where their neighbours change. Each line is
+    simplified and stored once, so that all shapes with this border agree, in all years. ~n is line n backwards.
+    Rings come in 1/10000 of a degree, where lines that are the same still are the same. Lines leave in 1/unit."""
+    rings={r:np.frombuffer(r,int).reshape(-1,2)[:-1] for _,part in runs for r in part}
+    ids={r:p[:,0]*2**24+p[:,1] for r,p in rings.items()}
+    spots,where=np.unique(np.concatenate(list(ids.values())),return_inverse=True)
+    ways,at=[],0
+    for r,p in ids.items():
+        ids[r]=where[at:at+len(p)];at+=len(p)
+        ways.append(np.stack([ids[r],np.roll(ids[r],-1)],1))
+    ways=np.unique(np.sort(np.concatenate(ways),axis=1),axis=0)
+    node=np.bincount(ways.ravel(),minlength=len(spots))>2
+    table,known,made=[],{},{}
+    for r,points in rings.items():
+        cuts=np.flatnonzero(node[ids[r]])
+        start=cuts[0] if len(cuts) else int(ids[r].argmin())
+        points=np.concatenate([np.roll(points,-start,axis=0),points[start:start+1]])
+        cuts=[*(cuts-start),len(points)-1] if len(cuts) else [0,len(points)-1]
+        refs,whole=[],[]
+        for a,b in zip(cuts,cuts[1:]):
+            line=points[a:b+1]
+            key,back=line.tobytes(),line[::-1].tobytes()
+            if key not in known:
+                if back in known:known[key]=(~known[back][0],known[back][1][::-1])
+                else:
+                    # An island that would shrink to a line is simplified less.
+                    for part in (1,3,10):
+                        slim=shapely.get_coordinates(shapely.simplify(shapely.LineString(line),tolerance*FINE/part))
+                        if len(cuts)>2 or len(slim)>4:break
+                    known[key]=len(table),slim
+                    table.append(pack(slim,unit/FINE))
+            refs.append(known[key][0]);whole.extend(known[key][1])
+        made[r]=refs if len(whole)>3 and shapely.Polygon(whole).area>least*FINE**2/4 else None
     grouped={}
-    for (power,rings),years in runs.items():
-        for first,last in years:grouped.setdefault((power,first,last),[]).extend(rings)
-    return [[power,first,last,sorted(rings,key=len,reverse=True)] for (power,first,last),rings in sorted(grouped.items(),key=lambda s:s[0][1])]
+    for (power,part),years in runs.items():
+        for first,last in years:grouped.setdefault((power,first,last),[]).extend(made[r] for r in sorted(part,key=len,reverse=True) if made[r])
+    return dict(arcs=table,shapes=[[power,first,last,rings] for (power,first,last),rings in sorted(grouped.items(),key=lambda s:s[0][1]) if rings])
 def build(source,folder,span,powers,empires,states,names,posts,lanes,journeys='',tolerance=.012,least=.0006,detail=True):
     fitted,carried=coast(source),seaward(source) if detail else None
-    def store(runs,areas,unit,tolerance,least,power,first,last):
+    def store(runs,areas,least,power,first,last):
         # A part that stays the same from one state to the next is stored once with all its years.
-        g=shapely.set_precision(shapely.simplify(areas,tolerance),1/unit)
-        rings=tuple(tuple(pack(r.coords,unit)) for p in parts(g,least) for r in [p.exterior,*p.interiors] if r.is_closed and shapely.Polygon(r).area>least)
+        g=shapely.set_precision(areas,1/FINE)
+        rings=tuple(np.round(np.array(r.coords)*FINE).astype(int).tobytes() for p in parts(g,least) for r in [p.exterior,*p.interiors] if shapely.Polygon(r).area>least)
         if not rings:return
         years=runs.setdefault((power,rings),[])
         if years and first<=years[-1][1]+1:years[-1][1]=max(last,years[-1][1])
@@ -143,16 +178,17 @@ def build(source,folder,span,powers,empires,states,names,posts,lanes,journeys=''
         beside=[] if exact or not detail else [i for i in tree.query(area.buffer(REACH),predicate='intersects') if states[i][0]!=power
             and 2*(min(last,states[i][2])-max(first,states[i][1])+1)>=last-first+1]
         pieces=parts(area,1e-5)
-        for piece in pieces:store(runs,piece if exact else fitted(piece),1000,tolerance,least,power,first,last)
+        for piece in pieces:store(runs,piece if exact else fitted(piece),least,power,first,last)
         if not detail:continue
         # Parts of a general outline so close together that their strips would lie over each other are carried as one.
         if not exact:pieces=[shapely.multipolygons(near) for ground in parts(unary_union([p.buffer(REACH+.01,quad_segs=2) for p in pieces])) if (near:=[p for p in pieces if p.intersects(ground)])]
+        else:pieces=[shapely.multipolygons(pieces)] if pieces else []
         for piece in pieces:
             around=piece.envelope.buffer(2*REACH)
             others=[o for i in beside if not (o:=areas[i].intersection(around)).is_empty]
-            for part in carried(piece,bool(exact),others):store(fine,part,10000,.0025,1e-4,power,first,last)
+            for part in carried(piece,bool(exact),others):store(fine,part,1e-4,power,first,last)
     data=dict(span=span,powers=powers,empires=empires,
-        shapes=spans(runs),
+        **lines(runs,1000,tolerance,least),
         names=[],posts=[],lanes=[])
     for en,de,at,power,first,last,wide in fields(names,7):
         assert not power or power in powers,en
@@ -179,6 +215,6 @@ def build(source,folder,span,powers,empires,states,names,posts,lanes,journeys=''
     out.mkdir(exist_ok=True)
     (out/'map.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
     if detail:
-        (out/'detail.json').write_text(json.dumps(dict(shapes=spans(fine)),separators=(',',':'))+'\n')
+        (out/'detail.json').write_text(json.dumps(lines(fine,10000,.0025,1e-4),separators=(',',':'))+'\n')
         print('detail',(out/'detail.json').stat().st_size//1024,'KB')
     print(len(data['shapes']),'shapes,',len(data['names']),'names,',len(data['posts']),'posts,',len(data['lanes']),'lanes,',(out/'map.json').stat().st_size//1024,'KB')

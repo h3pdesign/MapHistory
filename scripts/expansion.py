@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Build the map of the Spanish, Portuguese and Dutch expansion in public/expansion. Needs Shapely 2.1.
 
-Usage: python3 scripts/expansion.py SOURCES
+Usage: python3 scripts/expansion.py SOURCES CELLS
 SOURCES holds
   cliopatria.geojson    https://doi.org/10.5281/zenodo.24518977 (CC BY 4.0), with the finer borders of scripts/asia.py (SOURCES/fine)
   ohm-india.geojson     from scripts/asia.py, OpenHistoricalMap (CC0)
   ne_10m_land.geojson   Natural Earth (public domain)
 
-The empires follow Cliopatria for one year in each period below. Possessions in Europe other than the
+The empires follow Cliopatria for one year in each period below, in the Americas along the catchments in CELLS and with
+the lands of the USA and, from 1778, of South America as on their own maps, see scripts/americas.py. Possessions in Europe other than the
 home countries are left out. Where the source counts a whole country for a few forts, the area is cut and
 the forts stand alone. Portugal keeps its own colour while the kings of Spain ruled it, 1580 to 1640.
 """
@@ -16,10 +17,12 @@ from pathlib import Path
 import shapely
 from shapely.geometry import Polygon,box
 from shapely.ops import unary_union
+from americas import Americas
 from colonial import build,india,polities
 
 source=Path(sys.argv[1])
 at,held=polities(source),india(source)
+americas=Americas(source,sys.argv[2])
 # First and last year of a period and the year taken from the source.
 PERIODS=[(1415,1439,1425),(1440,1461,1450),(1462,1486,1480),(1487,1499,1497),(1500,1510,1505),(1511,1520,1517),(1521,1533,1530),(1534,1545,1539),
     (1546,1564,1555),(1565,1579,1575),(1580,1599,1595),(1600,1623,1615),(1624,1640,1636),(1641,1644,1643),(1645,1654,1650),(1655,1661,1659),(1662,1667,1665),(1668,1684,1675),
@@ -77,9 +80,19 @@ def netherlands(year):
     keep.append(at('Dutch East India Company',year).intersection(unary_union([box(105,-8.9,114.7,-5.7),box(126.5,-4.7,131,-2.5)])))
     return keep
 states=[]
+americas_box=box(-130,-57,-34,45)
+mexico=americas.countries['MEX']
+new_sweden=[area for first,last,status,area in americas.usa if (first,last,status)==(1638,1654,'D')]
 for first,last,year in PERIODS:
     for power,areas in (('S',spain(year)),('P',portugal(year)),('N',netherlands(year))):
-        for area in areas:states.append((power,first,last,area))
+        for area in areas:
+            if not area.intersects(americas_box):states.append((power,first,last,area));continue
+            area=area.difference(americas.north)
+            # The map of the wars of independence knows the south and the islands from 1776 on.
+            if first>=1778:area=area.intersection(mexico)
+            states.append((power,first,last,americas.follow(area)))
+states+=americas.states('S','P',last=1800)+americas.states('N','D',last=1663,without=new_sweden)
+states+=americas.bolivars('S','S',1778,1800)+americas.bolivars('P','L',1778,1800)
 
 # Peoples and states that kept their own land have no power. Years are those shown on the map.
 names='''
