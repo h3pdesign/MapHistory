@@ -62,7 +62,7 @@ export function weimarMap(draw){
         p.rank=people>7?0:people>2?1:2
         const text=n=>p.stays.toSorted((a,b)=>a.years[0]-b.years[0]).map(s=>s.full[n]+' '+(s.years[0]===s.years[1]?s.years[0]:s.years.join('–'))).join(', ')+'.'
         p.record=[...p.points,p.names[0],[],['',0,0,''],['Home of poets and thinkers','Wohnort von Dichtern und Denkern'],
-          ['Lived here: '+text(0),'Hier lebten: '+text(1),['Deutsche Biographie','https://www.deutsche-biographie.de/']],[]]
+          ['Lived here: '+text(0),'Hier lebten: '+text(1),'https://www.deutsche-biographie.de/'],[]]
       }
       const paths=data.people.map(person=>{
         const stops=person[10].map(([place])=>data.places[place].slice(0,2)).filter((p,n,all)=>!n||p[0]!==all[n-1][0]||p[1]!==all[n-1][1])
