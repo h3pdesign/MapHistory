@@ -1,6 +1,7 @@
 import {areaGroups,areas,closest,covering,maps,related} from './maps.js'
 import {placeCard} from './placeCard.js'
 import {inventionGallery} from './inventionGallery.js'
+import {platesOf} from './plates.js'
 import {routeCard,spanText} from './routeCard.js'
 import {withParts,yearShown} from './plans.js'
 import {cityStages} from './cityStages.js'
@@ -588,7 +589,11 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       a.hidden=false
       a.href=url
       a.textContent=(source?source+' · ':'')+new URL(url).hostname.replace(/^www\./,'')+' ↗︎'
-      if(picture)p.before(drawing(picture,row))
+      const plates=picture?await platesOf(row[0],row[9]):[]
+      if(!section.isConnected)return
+      // The original says more than the simplified drawing. It stands below the text, as it needs an explanation.
+      if(plates.length)p.after(...plates)
+      else if(picture)p.before(drawing(picture,row))
       if(row[2].includes(ART))artworks(section,row)
       if(picture||ties||row[2].includes(ART))connections(section,row,ties,follow)
       families(section,row)
