@@ -100,10 +100,10 @@ final class MapCanvas {
 
     private var fit=MapFit()
     /// See src/tv/fit.js.
-    func close(_ ids:[Int],_ reach:Double,_ foreign:Double) {
+    func close(_ ids:[Int],_ isles:Int,_ reach:Double,_ foreign:Double) {
         let all=ids.compactMap { surfaces[$0]?.dots }
         guard all.count==5,let area=surfaces[ids[1]]?.used else {return}
-        fit.close(lands:all[0],cover:all[1],colours:all[2],land:all[3],gap:all[4],reach:reach,foreign:foreign,area:area)
+        fit.close(lands:all[0],cover:all[1],colours:all[2],land:all[3],gap:all[4],isles:surfaces[isles]?.dots,reach:reach,foreign:foreign,area:area)
     }
     func trim(_ id:Int,_ far:Double) {if let lines=surfaces[id]?.dots {fit.trim(lines,far:far)}}
     func image(_ id:Int)->CGImage? {surfaces[id]?.ctx.makeImage()}

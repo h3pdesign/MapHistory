@@ -4,7 +4,7 @@ import {fitWith} from '../shore.js'
 // Ends the lands of a map at the fine coast, as fit() in src/shore.js does for the website. That way takes many broad lines
 // and whole canvases, which took seconds here. TV/MapFit.swift finds the gaps and their colours dot by dot instead.
 const sheets=[]
-let shore,known
+let shore,known,some=false
 function sheet(n,ctx,share=1){
   const layer=sheets[n]??=document.createElement('canvas').getContext('2d'),{width,height}=ctx.canvas
   const w=Math.ceil(width*share),h=Math.ceil(height*share)
@@ -30,7 +30,7 @@ const within=(on,{clips},work)=>{
   work()
   on.restore()
 }
-fitWith((ctx,view,coast,steps,reach,foreign)=>{
+fitWith((ctx,view,coast,steps,reach,foreign,isle)=>{
   const {size,seen}=begin(ctx,view),dots=ctx.getTransform().a,{width}=ctx.canvas
   const fills=steps.filter(s=>s.fill),lines=steps.filter(s=>s.stroke&&s.alpha)
   // The fine coast is the same for all maps of one picture.
@@ -38,9 +38,14 @@ fitWith((ctx,view,coast,steps,reach,foreign)=>{
   if(shore!==view||known!==coast.near.length+'/'+width){
     shore=view;known=coast.near.length+'/'+width
     land=sheet(0,ctx)
-    const path=new Path2D(),{ring}=begin(path,view)
-    for(const rings of coast.near)for(const r of rings)if(seen(r))ring(r)
+    const path=new Path2D(),small=new Path2D(),{ring}=begin(path,view),{ring:island}=begin(small,view)
+    some=false
+    for(const rings of coast.near)for(const r of rings)if(seen(r)){
+      ring(r)
+      if(isle(r)){island(r);some=true}
+    }
     land.fill(path,'evenodd')
+    if(some)sheet(6,ctx).fill(small,'evenodd')
   }
   const lands=sheet(1,ctx),cover=sheet(2,ctx),colours=sheet(3,ctx,1/Math.max(2,Math.round(width/850))),gap=sheet(4,ctx)
   colours.hard()
@@ -48,7 +53,7 @@ fitWith((ctx,view,coast,steps,reach,foreign)=>{
     if(!s.spread)within(cover,s,()=>cover.fill(s.path,s.rule))
     for(const on of s.alpha?s.spread?[colours]:[lands,colours]:[])within(on,s,()=>{on.globalAlpha=s.alpha;on.fillStyle=s.fill;on.fill(s.path,s.rule)})
   }
-  lands.close({cover,colours,land,gap},reach*size*dots,foreign)
+  lands.close({cover,colours,land,gap,isles:some&&sheets[6]},reach*size*dots,foreign)
   // Maps that lie beneath covered these gaps up to a coast of their own.
   if(view.together&&view.surface){
     const below=ctx.under||ctx
