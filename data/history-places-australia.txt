@@ -1,0 +1,124 @@
+AuMadjedbebe 132.89 -12.50 Madjedbebe
+AuMungo 143.05 -33.73 Lake Mungo
+AuArnhemRock 134.0 -12.9 Arnhem Land
+AuBoomerang 140.35 -37.70 Wyrie Swamp~Sumpf Wyrie
+AuBassStrait 145.9 -39.7 Bass Strait~Bass-Straße
+AuBudjBim 141.88 -38.08 Budj Bim
+AuDingo 128.9 -31.7 Nullarbor
+AuPennefather 141.72 -12.22 Pennefather River
+AuBatavia 113.79 -28.49 Houtman Abrolhos
+AuMakasar 136.75 -12.2 Arnhem Land
+AuPossession 142.40 -10.73 Possession Island
+AuSmallpox 151.27 -33.82 Sydney Harbour~Hafen von Sydney
+AuWhaling 151.24 -33.852 Sydney
+AuPemulwuy 150.985 -33.89 Prospect and Toongabbie
+AuMerino 151.0 -33.815 Parramatta
+AuCastleHill 150.955 -33.68 Castle Hill and Rouse Hill
+AuRumRebellion 151.2115 -33.8637 Government House, Sydney
+AuPostOffice 151.2095 -33.861 George Street, Sydney
+AuBlueMountains 150.31 -33.71 Blue Mountains
+AuHoleyDollar 151.214 -33.8645 Sydney
+AuRumHospital 151.2128 -33.8682 Macquarie Street, Sydney
+AuFirstBank 151.213 -33.8635 Macquarie Place, Sydney
+AuBigge 151.2145 -33.8655 Sydney
+AuFreePress 147.329 -42.8805 Hobart
+AuVanDiemen 147.335 -42.885 Hobart
+AuBrisbane 153.026 -27.471 Brisbane
+AuPerth 115.861 -31.955 Perth
+AuBlackLine 147.55 -42.35 Van Diemen’s Land~Van-Diemens-Land
+AuConvictPeak 147.85 -43.147 Port Arthur
+AuAdelaide 138.515 -34.98 Glenelg, Adelaide
+AuBourkeChurch 151.2125 -33.8705 Sydney
+AuMyallCreek 150.713 -29.778 Myall Creek
+AuCataraqui 143.85 -40.0 King Island
+AuSydneyUni 151.189 -33.886 Sydney
+AuBlackThursday 144.6 -37.35 Victoria
+AuVictoria 144.978 -37.815 Melbourne
+AuGundagai 148.105 -35.063 Gundagai
+AuSteamRailway 144.967 -37.8185 Flinders Street, Melbourne
+AuEureka 143.885 -37.565 Ballarat
+AuEightHours 144.961 -37.798 Melbourne
+AuSecretBallot 144.9735 -37.8113 Melbourne
+AuFootball 144.983 -37.8205 Richmond Paddock, Melbourne
+AuQueensland 153.031 -27.4735 Brisbane
+AuRabbits 144.05 -38.27 Barwon Park, Winchelsea
+AuMelbourneCup 144.912 -37.7905 Flemington, Melbourne
+AuIslanders 153.24 -27.77 Moreton Bay
+AuNTtoSA 138.599 -34.921 Adelaide
+AuRoyalVisit 138.51 -34.98 Glenelg, Adelaide
+AuTelegraph 133.888 -23.672 Alice Springs
+AuNationalPark 151.055 -34.075 Royal National Park
+AuBulletin 151.2085 -33.8635 Sydney
+AuBHP 141.465 -31.96 Broken Hill
+AuIrrigation 142.16 -34.19 Mildura
+AuBroome 122.235 -17.955 Broome
+AuTenterfield 152.02 -29.05 Tenterfield
+AuBarcaldine 145.29 -23.553 Barcaldine
+AuSuffrage 138.5985 -34.9205 Adelaide
+AuFedDrought 143.0 -29.8 Darling River
+AuMahina 144.0 -14.1 Bathurst Bay
+AuPlagueSydney 151.205 -33.859 The Rocks, Sydney
+AuWhiteAustralia 144.9731 -37.811 Melbourne
+AuFranchise 144.9738 -37.8108 Melbourne
+AuPapua 147.18 -9.478 Port Moresby
+AuKellyFilm 144.9665 -37.814 Collins Street, Melbourne
+AuBondi 151.2765 -33.8915 Bondi Beach
+AuHarvester 144.79 -37.785 Sunshine, Melbourne
+AuCanberra 149.124 -35.308 Canberra
+AuRAN 151.226 -33.857 Sydney Harbour~Hafen von Sydney
+AuProtectionAct 151.2126 -33.8675 Parliament House, Sydney
+AuConscription 144.9666 -37.8155 Melbourne
+AuTransAustralian 131.80 -30.46 Ooldea
+AuInfluenza 151.283 -33.805 Quarantine Station, Sydney
+AuQantas 143.04 -22.385 Winton
+AuCowan 115.847 -31.951 Parliament House, Perth
+AuAAPA 151.219 -33.877 Sydney
+AuPricklyPear 150.6 -26.75 Chinchilla
+AuKingsfordSmith 153.01 -27.44 Eagle Farm, Brisbane
+AuPharLap 144.9125 -37.79 Flemington, Melbourne
+AuHarbourBridge 151.2108 -33.8523 Sydney Harbour Bridge
+AuBodyline 151.2247 -33.8917 Sydney Cricket Ground
+AuCaneToad 145.79 -17.09 Gordonvale
+AuThylacine 147.31 -42.865 Hobart Zoo~Zoo von Hobart
+AuDayOfMourning 151.2085 -33.8772 Australian Hall, Sydney
+AuDunera 144.88 -34.51 Hay
+AuFederalWomen 149.1300 -35.3022 Old Parliament House, Canberra
+AuImmigration 144.93 -37.845 Station Pier, Melbourne
+AuHolden 144.92 -37.83 Fishermans Bend, Melbourne
+AuSnowy 148.6 -36.12 Snowy Mountains
+AuQueenTour 151.2225 -33.8585 Farm Cove, Sydney
+AuPetrov 130.84 -12.415 Darwin Airport~Flughafen Darwin
+AuMaralinga 131.6 -29.9 Maralinga
+AuOlympics 144.9834 -37.82 Melbourne Cricket Ground
+AuIronOre 117.8 -22.7 Pilbara
+AuIndigenousVote 149.1305 -35.3018 Canberra
+AuYirrkala 136.886 -12.252 Yirrkala
+AuVietnamTroops 149.1295 -35.3025 Canberra
+AuDecimal 149.095 -35.315 Royal Australian Mint, Canberra
+AuWaveHill 130.95 -17.39 Wave Hill
+AuEndWhite 149.1292 -35.3015 Canberra
+AuReferendum1967 149.1285 -35.302 Canberra
+AuHoneysuckle 148.977 -35.583 Honeysuckle Creek
+AuMoratorium 144.964 -37.8125 Bourke Street, Melbourne
+AuTentEmbassy 149.1298 -35.3010 Canberra
+AuPapunya 131.91 -23.205 Papunya
+AuWhitlam 150.93 -33.87 Blacktown and western Sydney~Blacktown und Westen Sydneys
+AuOperaHouse 151.2153 -33.8568 Sydney Opera House~Opernhaus Sydney
+AuCycloneTracy 130.842 -12.46 Darwin
+AuBarrierReef 146.8 -18.3 Great Barrier Reef
+AuDismissal 149.1301 -35.3024 Old Parliament House, Canberra
+AuBoatPeople 130.85 -12.475 Darwin
+AuLandRights 133.88 -23.7 Northern Territory~Nordterritorium
+AuFranklin 145.75 -42.55 Franklin River
+AuAmericasCup 115.745 -32.06 Fremantle
+AuUluruHandback 131.036 -25.345 Uluru
+AuMabo 144.05 -9.915 Mer (Murray Island)
+AuPortArthur 147.8515 -43.145 Port Arthur
+AuReconciliation 151.2105 -33.851 Sydney Harbour Bridge
+AuFreeman 151.0635 -33.847 Sydney Olympic Park
+AuTampa 105.67 -10.40 off Christmas Island~vor der Weihnachtsinsel
+AuCanberraFires 149.03 -35.345 Canberra
+AuCronulla 151.153 -34.053 Cronulla
+AuApology 149.1252 -35.3082 Parliament House, Canberra
+AuBlackSaturday 145.35 -37.45 Kinglake and Marysville~Kinglake und Marysville
+AuGillard 149.1249 -35.308 Parliament House, Canberra

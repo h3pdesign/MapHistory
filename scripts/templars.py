@@ -260,7 +260,7 @@ def prepare():
     crusades.WINDOW=WINDOW
     # Fine borders only for the Levant, to keep the file small.
     crusades.LINE=.045
-    crusades.rings=lambda area,within,unit,least:rings(area,within,unit,least) if area.centroid.x>30 else rings(area,.055,unit,max(least,.02))
+    crusades.rings=lambda area,within,unit,least:rings(area,max(within,.0035),unit,least) if area.centroid.x>30 else rings(area,.055,unit,max(least,.02))
     crusades.LATIN={k:(en,de,1 if k in 'JTAE' else 0) for k,(en,de,_) in crusades.LATIN.items()}
     crusades.OWN=REALMS;crusades.PROVINCES='1115|1188|Oultrejordain|Oultrejordain|35.75,30.8'
     KNOWN.update(NEIGHBOURS)

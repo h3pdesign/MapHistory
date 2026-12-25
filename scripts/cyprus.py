@@ -259,12 +259,17 @@ def periods(land):
     # The crusades map has Famagusta already, as a rough box.
     path = root / 'public/crusades/map.json'
     data = json.loads(path.read_text())
+    shapes = data['shapes']
+    def number(points):
+        numbers = pack(points, data['unit'])
+        if numbers not in shapes: shapes.append(numbers)
+        return shapes.index(numbers)
     for period in data['periods']:
         for town in [r for r in period['realms'] if r[0] == GENOESE[0]]:
-            town[6] = [pack(GENOA.exterior.coords, 1000)]
+            town[6] = [number(GENOA.exterior.coords)]
             king = next(r for r in period['realms'] if r[0] == 'Kingdom of Cyprus')
-            king[6] = [pack(around.exterior.coords, 1000) if Polygon(ring(x, 1000)).buffer(0).contains(HEART) else x for x in king[6]
-                       if (own := Polygon(ring(x, 1000)).buffer(0)).contains(HEART) or not own.intersects(land)] + town[6]
+            own = [(x, Polygon(ring(shapes[x], data['unit'])).buffer(0)) for x in king[6]]
+            king[6] = [number(around.exterior.coords) if area.contains(HEART) else x for x, area in own if area.contains(HEART) or not area.intersects(land)] + town[6]
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
 
 
