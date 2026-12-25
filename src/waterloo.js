@@ -195,6 +195,7 @@ export function createBattle(data,battles,choose){
   const relief=get('.reliefField'),mode=get('#battleMode')
   const labels=layer.querySelectorAll(':scope > text')
   const fights=layer.querySelectorAll('.clash'),fire=layer.querySelectorAll('.fire')
+  const narrow=matchMedia('(max-width:850px)')
   let terrain
   const screen=p=>relief.hidden?p.slice(0,2):terrain.project(p)
   const mode3D=sea?'3D sea view':'3D terrain'
@@ -279,24 +280,30 @@ export function createBattle(data,battles,choose){
     })
   }
   picker.onchange=()=>{if(layer.style.display)original(false);markers();draw(t-start)}
+  // Places for a sign on a phone, the nearest to its unit first.
+  const nearby=[-3,-2,-1,0,1,2,3].flatMap(i=>Array.from({length:41},(_,j)=>[i*45,(j-20)*21])).sort((a,b)=>Math.hypot(...a)-Math.hypot(...b))
   // Keep the unit anchored. Offset only overlapping tags and draw a leader back to the position.
   function placeTag(node,[x,y],boxes){
     const activity=picker.value==='Activity'
     const tag=node.querySelector(activity?'.unitBadge':'.tag')
     const [line,rect,label]=tag.children
-    const radius=activity?21:Number(rect.getAttribute('width'))/2
+    // Phones draw the signs smaller in 3D (see waterloo.css), so their distances shrink as well.
+    const k=relief.hidden||!narrow.matches?1:activity?.85:.9
+    const radius=k*(activity?21:Number(rect.getAttribute('width'))/2)
     let dx=0,dy=0
+    const free=(offset,down)=>!boxes.some(b=>Math.abs(x+k*offset-b.x)<radius+b.radius+2&&Math.abs(y+k*down-b.y)<20*k)
     const columns=activity?[0,-45,45]:[0]
-    search: for(let n=0;n<units.length*2;n++){
+    if(k<1&&activity)[dx,dy]=nearby.find(at=>free(...at))||[0,0]
+    else search: for(let n=0;n<units.length*2;n++){
       dy=(n%2?1:-1)*Math.ceil(n/2)*21
       for(const offset of columns){
-        if(!boxes.some(b=>Math.abs(x+offset-b.x)<radius+b.radius+2&&Math.abs(y+dy-b.y)<20)){
+        if(free(offset,dy)){
           dx=offset
           break search
         }
       }
     }
-    boxes.push({x:x+dx,y:y+dy,radius})
+    boxes.push({x:x+k*dx,y:y+k*dy,radius,high:10*k})
     line.setAttribute('x2',dx)
     line.setAttribute('y2',dy)
     if(activity){
@@ -305,6 +312,25 @@ export function createBattle(data,battles,choose){
     }
     rect.setAttribute('y',dy-9)
     label.setAttribute('y',dy+4)
+  }
+  // In 3D a place name keeps clear of the units and of other names. Where there is no room it waits until the map is zoomed.
+  const moved=[]
+  function placeNames(boxes){
+    const size=narrow.matches?11:14
+    labels.forEach((label,i)=>{
+      const [x,y]=screen(places[i]),at=y+(data.labelOffsets?.[i]??0),wide=label.textContent.length*size*.27+2,was=moved[i]
+      const spot=[0,-size*1.1,size*1.1].sort((a,b)=>(b===was)-(a===was)).find(dy=>{
+        // A name needs some room to appear, so that it does not flicker.
+        const more=dy===was?0:size*.2,middle=at+dy-size*.3
+        return !boxes.some(b=>Math.abs(x-b.x)<wide+b.radius+more&&Math.abs(middle-b.y)<size*.55+b.high+more)
+      })
+      moved[i]=spot
+      label.classList.toggle('away',spot===undefined)
+      if(spot===undefined)return
+      label.setAttribute('x',x)
+      label.setAttribute('y',at+spot)
+      boxes.push({x,y:at+spot-size*.3,radius:wide,high:size*.55})
+    })
   }
   markers()
   const closeReport=info.querySelector('button'),reportBody=info.querySelector('.unitReport')
@@ -433,6 +459,7 @@ export function createBattle(data,battles,choose){
         if(i===selected)select(i)
       }
     })
+    if(!sea&&!relief.hidden)placeNames(boxes)
   }
   // Names of ships, the most important first, where they do not cover one another.
   const rank=units.map((u,i)=>i).sort((a,b)=>weight(b)-weight(a))
@@ -481,8 +508,9 @@ export function createBattle(data,battles,choose){
     }
     if(!relief.hidden)layer.setAttribute('viewBox','0 0 '+relief.clientWidth+' '+relief.clientHeight)
     if(relief.hidden)layer.setAttribute('viewBox','0 0 1200 '+height)
-    labels.forEach((label,i)=>{
+    if(sea||relief.hidden)labels.forEach((label,i)=>{
       const [x,y]=screen(places[i])
+      label.classList.remove('away')
       label.setAttribute('x',x)
       label.setAttribute('y',y+(relief.hidden?0:data.labelOffsets?.[i]??0))
     })
