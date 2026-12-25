@@ -156,7 +156,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
     if(!quiet)for(const [key,[colour]] of Object.entries(map.statuses)){
       if(!trace([...owner].filter(([,row])=>row[2]===key).map(([unit])=>unit)))continue
       // Close views keep the relief clear.
-      const calm=size>400?.7:1
+      const calm=1-.3*Math.max(0,Math.min(1,size/400-.75))
       ctx.globalAlpha=alpha*.3*calm;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*.6*calm;ctx.fillStyle=colour;ctx.fill('evenodd')
     }
