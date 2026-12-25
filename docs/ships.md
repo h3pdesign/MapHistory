@@ -22,3 +22,12 @@ The [ships register](https://h3pdesign.github.io/MapHistory/#ships) shows every 
 4. Run `node scripts/ships.mjs`, then `node scripts/ship-pictures.mjs`, which draws the pictures that are missing.
 
 A special with drawings of its own for one ship is added in [shipSpecials.js](../src/shipSpecials.js).
+
+## Cook's Resolution
+
+[The special](https://h3pdesign.github.io/MapHistory/#ships?special=resolution) shows side view, lengthwise section, a cross-section that moves along the ship, five decks, stern, lines and bow, in two states: spring 1772 with the works built for Joseph Banks, and July 1772 as she sailed.
+
+- The numbers in [plan.js](../src/resolution/plan.js) were measured on pictures of four Admiralty plans in Royal Museums Greenwich: [ZAZ6559](https://www.rmg.co.uk/collections/objects/rmgc-object-86350), [ZAZ6560](https://www.rmg.co.uk/collections/objects/rmgc-object-86351), [ZAZ6561](https://www.rmg.co.uk/collections/objects/rmgc-object-86352) and [ZAZ6562](https://www.rmg.co.uk/collections/objects/rmgc-object-86353). The pictures are under copyright and are not in the repository.
+- [draw.js](../src/resolution/draw.js) makes every sheet from these numbers. [A test](../src/resolution/resolution.test.js) compares them with the dimensions written on the plans.
+- [texts.js](../src/resolution/texts.js) explains each part, says whether it is on the plan, named in the records, worked out or only usual for the time, and gives the source.
+- Not certain: some digits in the table of masts and yards, the exact look after the alterations at Sheerness, the gun deck (no plan known), which ports had no gun, and all colours and contents.
