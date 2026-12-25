@@ -126,9 +126,9 @@ function seaMesh(rings,spokes){
 }
 
 // Flags on one sheet. Before 1801 the Union Jack had no red saltire.
-export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13,russian:14,ottoman:15,usa:16,argentina:17,germanWar:18,union:19,confederate:20,bourbon:21,redEnsign1660:22,redEnsign1707:23,blueEnsign1660:24,japan:25,austria:26,prussia:27,italy1861:28,german1938:29,usa48:30,venice:32,burgundy:33,papal:34,turkish:35,malta:36,korea:37,japan1597:38}
+export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13,russian:14,ottoman:15,usa:16,argentina:17,germanWar:18,union:19,confederate:20,bourbon:21,redEnsign1660:22,redEnsign1707:23,blueEnsign1660:24,japan:25,austria:26,prussia:27,italy1861:28,german1938:29,usa48:30,sweden:31,venice:32,burgundy:33,papal:34,turkish:35,malta:36,korea:37,japan1597:38,holstein:39}
 function flagSheet(){
-  const canvas=document.createElement('canvas');canvas.width=768;canvas.height=13*171
+  const canvas=document.createElement('canvas');canvas.width=768;canvas.height=14*171
   const c=canvas.getContext('2d'),W=256,H=170
   const cell=(i,draw)=>{c.save();c.beginPath();c.rect(i%3*W,Math.floor(i/3)*(H+1),W,H);c.clip();c.translate(i%3*W,Math.floor(i/3)*(H+1));draw();c.restore()}
   const fill=(colour,...r)=>{c.fillStyle=colour;c.fillRect(...r)}
@@ -191,6 +191,9 @@ function flagSheet(){
   // 48 stars, 1912 to 1959
   cell(30,()=>{fill(white,0,0,W,H);for(let k=0;k<13;k+=2)fill(red,0,k*H/13,W,H/13+.5);const w=W*.42,h=H*7/13;fill(blue,0,0,w,h);c.fillStyle=white
     for(let k=0;k<48;k++){const x=w*(k%8+.5)/8,y=h*(Math.floor(k/8)+.5)/6;c.beginPath();for(let q=0;q<10;q++){const a=q*Math.PI/5-Math.PI/2,r=q%2?2:5;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}c.fill()}})
+  // Sweden, and the tricolour of Schleswig-Holstein of 1848
+  cell(31,()=>{fill('#1d4f91',0,0,W,H);fill('#e3b21f',W*.3,0,30,H);fill('#e3b21f',0,H/2-15,W,30)})
+  cell(39,()=>{fill('#1c3f8f',0,0,W,H/3);fill(white,0,H/3,W,H/3);fill(red,0,H*2/3,W,H/3+1)})
   // Flags of the galley battles and of 1588, simplified. The lion of Venice, 1571
   const shape=(colour,points)=>{c.fillStyle=colour;c.beginPath();for(const [x,y] of points)c.lineTo(x,y);c.fill()}
   cell(32,()=>{fill('#8f1420',0,0,W,H);const g='#d9a521';for(const y of [0,H-14])fill(g,0,y,W,14)
@@ -241,7 +244,7 @@ void main(){
   // The number arrives a little off on some devices.
   float which=floor(vCell+.5);
   vec2 cell=vec2(mod(which,3.),floor(which/3.));
-  vec3 c=texture2D(uSheet,vec2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))/13.)).rgb;
+  vec3 c=texture2D(uSheet,vec2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))/14.)).rgb;
   float d=dot(normalize(vN),uSun);
   c*=uSunColour*(.16+.3*abs(d))+uHorizon*.45+uZenith*.2;
   gl_FragColor=vec4(inHaze(c,vWorld),1.);

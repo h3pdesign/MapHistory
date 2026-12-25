@@ -15,7 +15,7 @@ let depth=null,girth=0
 // How far a place moves on the sheet for each unit towards the viewer.
 const ASIDE=-.62,DOWN=.34
 // reach(z) gives the part of a slice between stern and stem, z from 0 in the middle to 1 at the side.
-const reach=(z,full)=>[full?(1-Math.max(0,(z-full)/(1-full))**2.6)**.5:(1-z**2.2)**.6,(1-z**2.4)**.62]
+const reach=(z,full)=>[full?(1-Math.max(0,(z-full)/(1-full||1))**2.6)**.5:(1-z**2.2)**.6,(1-z**2.4)**.62]
 // path sets the outline and draw paints it, both on the canvas they are given. half is half the width of the body, full the
 // width of the stern as a part of it, and round makes a body turned on its long axis.
 function slab(c,path,draw,{half,from=0,to=200,full=.62,top='#c39a64',round,taper=.45}={}){

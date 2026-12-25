@@ -1,0 +1,18 @@
+NoStod -13.92 64.833 Stöðvarfjörður
+NoHofstadir -17.1638 65.6081 Hofstaðir, Mývatn
+NoSurtshellir -20.7238 64.7815 Surtshellir
+NoHekla -19.67 63.99 Hekla
+NoHolar -19.112 65.733 Hólar
+NoThingeyrar -20.4043 65.5545 Þingeyrar
+NoGasir -18.1702 65.7782 Gásir
+NoKirkjubaer -18.058 63.788 Kirkjubær
+NoOrlygsstadir -19.2913 65.5017 Örlygsstaðir
+NoReykholt -21.2914 64.6642 Reykholt
+NoBay -21.2 65.85 Húnaflói
+NoHaugsnes -19.37 65.56 Haugsnes
+NoFlugumyri -19.3167 65.5667 Flugumýri
+NoStraumfjordur -22.42 64.53 Straumfjörður
+NoOraefi -16.65 64.0 Öræfajökull
+NoHvalfjordur -21.6 64.37 Hvalfjörður
+NoRif -23.82 64.92 Rif, Snæfellsnes
+NoGus -50.0814 64.0952 Farm Beneath the Sand~Hof unter dem Sand

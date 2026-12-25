@@ -1,0 +1,11 @@
+# Mouse Tower
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1298||~|-||poly:7.880445,49.971558 7.877523,49.972099 7.876926,49.972324 7.876776,49.972537 7.876795,49.972669 7.876926,49.972783 7.877142,49.972844 7.878004,49.972854 7.880715,49.972521 7.881264,49.972309 7.881377,49.972105 7.880916,49.971682 7.880699,49.971595
+g|9|1850||~|-||built:maeuseturm_today,14
+h|1||||-||waters:60
+r|2|1850||~|-||every:segment;residential,living_street,unclassified,tertiary,secondary,primary,trunk;40;7.86966,49.96515 7.89114,49.96515 7.89114,49.97897 7.86966,49.97897
+r|3|1855||~|-||every:segment;footway,path,pedestrian,steps,service,track;15;7.877220,49.972651 7.878555,49.972611 7.879021,49.972953 7.879483,49.973172 7.880201,49.973312 7.880789,49.973294 7.881493,49.973104 7.882031,49.972756 7.882321,49.972301 7.882318,49.971810 7.882024,49.971357 7.881482,49.971011 7.880775,49.970824 7.880011,49.970826 7.879318,49.971011 7.878891,49.971258 7.878589,49.971582 7.878361,49.972104 7.877175,49.972443 7.877074,49.972586
+w|2|1298||~|-||every:infrastructure;wall,city_wall,defensive,castle_wall,retaining_wall;6;7.880403,49.971754 7.878026,49.972186 7.877660,49.972276 7.877169,49.972445 7.877074,49.972586 7.877116,49.972628 7.877214,49.972651 7.877988,49.972656 7.880579,49.972343 7.881051,49.972167 7.881073,49.972133 7.880704,49.971825 7.880579,49.971777
+f|1|1298|1854|?|Older castle|Ältere Burg|l:7.880400,49.972060|Its plan is not drawn, only its place is known here.|Ihr Grundriss ist nicht gezeichnet, nur der Ort ist hier angegeben.
+f|0|1855||~|Mouse Tower|Mäuseturm|every:building;*;20;7.880403,49.971754 7.878026,49.972186 7.877660,49.972276 7.877169,49.972445 7.877074,49.972586 7.877116,49.972628 7.877214,49.972651 7.877988,49.972656 7.880579,49.972343 7.881051,49.972167 7.881073,49.972133 7.880704,49.971825 7.880579,49.971777|A toll and watch tower on an island at Bingen. Legend says that mice ate the cruel Archbishop Hatto here. Prussia rebuilt it in 1855 as a signal tower for ships.|Ein Zoll- und Wachturm auf einer Insel bei Bingen. Nach der Sage fraßen hier Mäuse den grausamen Erzbischof Hatto. Preußen baute ihn 1855 als Signalturm für Schiffe neu.
+f|2|1855||~|Mouse Tower|Mäuseturm|at:7.880397,49.972055,54
