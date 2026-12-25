@@ -235,9 +235,13 @@ def periods(land):
                         before, after = (next(i for i, r in enumerate(realms) if r is x) for x in (old, new))
                         def closed(numbers): return Polygon(np.concatenate([ring(lines[x], 1000) if x >= 0 else ring(lines[~x], 1000)[::-1] for x in numbers])).buffer(0)
                         alone = [r for r in exact['realms'][before] if (area := closed(r)).contains(HEART) and AREA.buffer(1).contains(area)]
-                        assert len(alone) == 1, (name, year)
-                        exact['realms'][before].remove(alone[0])
-                        exact['realms'][after].append(alone[0])
+                        if alone:
+                            exact['realms'][before].remove(alone[0])
+                            exact['realms'][after].append(alone[0])
+                        # Where its sea joins the land of the old owner, the island is a hole in that.
+                        else:
+                            exact['lines'].append(pack(around.exterior.coords, 1000))
+                            for n in (before, after): exact['realms'][n].append([len(shared) + len(exact['lines']) - 1])
                         sheet.write_text(json.dumps(exact, ensure_ascii=False, separators=(',', ':')))
             if name in GENOESE_YEARS and 1374 <= year <= 1464 and not any(r[0] == GENOESE[0] for r in realms):
                 held = [(n, r) for n, r in enumerate(realms) if holds(r) is not None]

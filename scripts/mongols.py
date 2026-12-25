@@ -309,7 +309,8 @@ def rings(area,unit,least):
             if Polygon(ring).area<least:continue
             numbers,x,y=[],0,0
             for a,b in ring.coords:
-                p,q=round(a*unit),round(b*unit)
+                # Steps of 1/1000 degree are finer than the tolerance and keep the file for close views small.
+                p,q=(round(v*1000)*(unit//1000) for v in (a,b))
                 if numbers and p==x and q==y:continue
                 numbers+=[p-x,q-y]
                 x,y=p,q
