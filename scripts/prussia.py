@@ -377,6 +377,7 @@ def modern(stage):
     return lines
 
 def rounded(line):
+    if line.length < .05 * len(line.coords): return line  # already fine, see borders.py
     points = np.array(line.simplify(.05).coords)
     for _ in range(3):
         if len(points) < 3: break

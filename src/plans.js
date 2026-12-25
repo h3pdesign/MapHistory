@@ -167,6 +167,7 @@ export const cities=[
   {id:'london',region:'west',name:['London','London'],old:[[886,'Londinium and Lundenwic','Londinium und Lundenwic']],view:[-.095,51.5125,2300],box:[-.22,51.465,.02,51.555],span:[50,2026],usual:1750},
   {id:'stonehenge',region:'west',name:['Stonehenge','Stonehenge'],view:[-1.8262,51.1789,75000],also:[['The whole landscape','Die ganze Landschaft',-1.818,51.183,4000],['Woodhenge','Woodhenge',-1.7858,51.1897,30000]],box:[-1.875,51.155,-1.755,51.215],span:[-8500,2026],usual:-2200},
   {id:'paris',region:'west',name:['Paris','Paris'],old:[[360,'Lutetia','Lutetia']],view:[2.342,48.857,2300],box:[2.245,48.81,2.42,48.905],span:[-40,2026],usual:1789},
+  {id:'versailles',region:'west',name:['Versailles','Versailles'],view:[2.1155,48.8065,8500],also:[['Palace','Schloss',2.1212,48.8045,40000],['Gardens and groves','Gärten und Boskette',2.1155,48.8062,19000],['The Trianons','Die Trianons',2.1075,48.8160,26000],['Queen’s Hamlet','Weiler der Königin',2.1128,48.8188,60000],['Town','Stadt',2.1290,48.8045,13000]],box:[2.072,48.789,2.15,48.824],span:[1624,2026],usual:1715},
   {id:'berlin',region:'north',name:['Berlin','Berlin'],old:[[1709,'Berlin and Cölln','Berlin und Cölln']],view:[13.398,52.516,2300],box:[13.27,52.465,13.48,52.565],span:[1237,2026],usual:1800},
   {id:'hamburg',region:'north',name:['Hamburg','Hamburg'],view:[9.991,53.55,2600],box:[9.91,53.515,10.07,53.6],span:[820,2026],usual:1750},
   {id:'vienna',region:'north',name:['Vienna','Wien'],old:[[881,'Vindobona','Vindobona']],view:[16.3725,48.2085,2300],box:[16.292,48.164,16.453,48.253],span:[97,2026],usual:1750},
@@ -180,7 +181,7 @@ export const cities=[
   {id:'stockholm',region:'nordic',name:['Stockholm','Stockholm'],view:[18.07,59.326,2300],box:[17.982,59.29,18.158,59.362],span:[1252,2026],usual:1750},
   {id:'warsaw',region:'eastern',name:['Warsaw','Warschau'],view:[21.012,52.238,2300],box:[20.931,52.189,21.093,52.287],span:[1300,2026],usual:1770},
   {id:'budapest',region:'north',name:['Budapest','Budapest'],old:[[1873,'Buda and Pest','Buda und Pest']],view:[19.048,47.499,2300],box:[18.968,47.446,19.128,47.554],span:[1230,2026],usual:1900},
-  {id:'venice',region:'italy',name:['Venice','Venedig'],view:[12.337,45.436,3600],box:[12.286,45.413,12.388,45.459],span:[810,2026],usual:1500},
+  {id:'venice',region:'italy',name:['Venice','Venedig'],view:[12.337,45.436,3600],box:[12.288,45.394,12.436,45.508],span:[810,2026],usual:1500},
   {id:'edinburgh',region:'west',name:['Edinburgh','Edinburgh'],view:[-3.193,55.95,2300],box:[-3.273,55.919,-3.113,55.981],span:[1130,2026],usual:1830},
   {id:'dublin',region:'west',name:['Dublin','Dublin'],view:[-6.265,53.346,2300],box:[-6.34,53.315,-6.19,53.377],span:[841,2026],usual:1800},
   {id:'brussels',region:'west',name:['Brussels','Brüssel'],view:[4.353,50.847,2300],box:[4.289,50.811,4.417,50.883],span:[1000,2026],usual:1700},
@@ -555,12 +556,14 @@ export const openPart=(row,unit)=>({...unpack([row],unit)[0],theme})
 export function unpack(items,unit=1e6,straight=false){
   let quarter=0
   const outline=points=>measured(points,unit)
+  // Water lies on the tint of a quarter, but where a plan has ancient land in the water, the tint covers both.
+  const land=items.some(([kind])=>kind==='i'),depth=({kind,areas})=>kind==='j'&&areas.length&&!land?order.indexOf('v')+.5:order.indexOf(kind)
   return soften(items.map(row=>{
     const [kind,rank,from,to,certainty,en,de,lon,lat,half,areas,lines,note]=row
     return {row,kind,rank,certainty,tint:kind==='j'&&areas.length?quarters[quarter++%quarters.length]:null,name:[en,de],points:[lon,lat],half,
       areas:areas.map(r=>flat(r,unit)),lines:lines.map(r=>flat(r,unit)),
       about:{names:[en,de],dates:spell(from,to),text:[0,1].map(i=>[what[kind][i],sure[certainty]?.[i],note?.[i]].filter(Boolean).join(' · ')),colour:fills[kind]||ink.wall}}
-  }),straight).map(item=>({...item,areas:item.areas.map(outline),lines:item.lines.map(outline)})).sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind))
+  }),straight).map(item=>({...item,areas:item.areas.map(outline),lines:item.lines.map(outline)})).sort((a,b)=>depth(a)-depth(b))
 }
 // Where the remains of sites.txt lie.
 const ancient=[-12,20,50,58]
@@ -696,7 +699,7 @@ export function plans(draw){
           else if(kind==='i'){fill(ink.ground,item.name[0]?.95:1);if(item.name[0])stroke(ink.edge,1)}
           else if(kind==='v'){fill(fills.v,.34);stroke(fills.v,1.2,.8)}
           else if(kind==='w')stroke(ink.wall,Math.max(1.2,Math.min(5,3*metre)))
-          else{fill(fills[kind],['a','o'].includes(kind)?.6:[.9,.72,.45][certainty]);if(!'kdc'.includes(kind))stroke(ink.text,edge,certainty===2?.7:1)}
+          else{fill(fills[kind],['a','o'].includes(kind)?.6:[.9,.72,.45][certainty]);if(!'kdc'.includes(kind))stroke(ink.text,edge,certainty===2?.7:areas.length>30&&!item.name[0]?.4:1)}
           if(late&&!(kind==='g'&&part.growth))stroke(ink.fresh,'gj'.includes(kind)?1.6:2.6)
           // The edges that rise to the top of a pyramid.
           if(kind==='p'&&size>5000){

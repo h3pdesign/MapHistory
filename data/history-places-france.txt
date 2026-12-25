@@ -1,6 +1,6 @@
 FrrReveillon 2.3850 48.8515 Paris · Faubourg Saint-Antoine
-FrrMenusPlaisirs 2.1375 48.7995 Versailles · Menus-Plaisirs
-FrrTennisCourt 2.1238 48.8007 Versailles · Tennis Court~Versailles · Ballhaus
+FrrMenusPlaisirs 2.1337 48.8003 Versailles · Menus-Plaisirs
+FrrTennisCourt 2.1239 48.8010 Versailles · Tennis Court~Versailles · Ballhaus
 FrrPalaisRoyal 2.3376 48.8649 Paris · Palais-Royal
 FrrHotelDeVille 2.3524 48.8564 Paris · Town Hall~Paris · Rathaus
 FrrMacon 4.832 46.306 Mâcon

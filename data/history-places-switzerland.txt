@@ -77,6 +77,7 @@ ChUster 8.719 47.349 Uster
 ChMaienfeld 9.531 47.008 Maienfeld
 ChVillmergen 8.248 47.340 Villmergen
 ChWil 9.048 47.463 Wil
+ChWindisch 8.220 47.479 Vindonissa, Windisch
 ChWohlenschwil 8.259 47.412 Wohlenschwil
 ChYverdon 6.641 46.779 Yverdon
 ChZug 8.516 47.167 Zug

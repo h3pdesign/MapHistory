@@ -13,3 +13,13 @@ test('an age shows the borders of its own year, other years those of the last on
   assert.equal(year([651,700]),645)
   assert.equal(year([100,700]),200)
 })
+
+test('Byzantium and the Ottomans have exact borders for every date, and one of them leads',async()=>{
+  const {readFileSync}=await import('node:fs'),json=file=>JSON.parse(readFileSync(new URL('../public/'+file,import.meta.url)))
+  for(const folder of ['byzantium','ottoman'])for(const {year,realms,cover} of json(folder+'/map.json').periods){
+    const {lines,realms:rings}=json(`${folder}/${year}.json`)
+    assert.equal(rings.length,realms.length,`${folder} ${year}`)
+    assert.ok(rings.flat(2).every(n=>lines[n<0?~n:n]),`${folder} ${year}`)
+    assert.equal(cover.length>0,folder==='ottoman'===year>1453,`${folder} ${year}`)
+  }
+})

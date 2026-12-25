@@ -211,18 +211,25 @@ export function begin(ctx,view){
   return {place,size,seen,line,ring}
 }
 
-// In the view of all maps one map leads in its area, as view.cover: {rings, has}. Until the function that this
+// In the view of all maps some maps lead in their area, as view.cover: {parts:[{rings}], has}. Until the function that this
 // returns is called, a map beneath it draws its lands and borders only outside that area.
 export function beyond(ctx,view){
   const {cover,w,h}=view
   if(!cover)return ()=>{}
   const {seen,ring}=begin(ctx,view)
   ctx.save()
-  ctx.beginPath();ctx.rect(-9,-9,w+18,h+18)
-  for(const r of cover.rings)if(seen(r))ring(r)
-  ctx.clip('evenodd')
+  for(const {rings} of cover.parts){
+    const near=rings.filter(seen)
+    if(!near.length)continue
+    ctx.beginPath();ctx.rect(-9,-9,w+18,h+18)
+    near.forEach(ring)
+    ctx.clip('evenodd')
+  }
   return ()=>ctx.restore()
 }
+// From afar the leading map alone shows towns within its area, up close the others add theirs, great ones first.
+const CROWD=[45,75,120]
+export const crowded=(view,p,size)=>Boolean(view.cover)&&size<CROWD[Math.min(2,p.rank||0)]&&view.cover.has(p)
 export async function read(file){
   const response=await fetch('./'+file+'.json')
   if(!response.ok)throw Error(file)

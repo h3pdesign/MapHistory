@@ -1,4 +1,5 @@
-import {begin,course,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
+import {begin,crowded,course,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
+import {area} from './kingdomMap.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {byFaith} from './confessions.js'
@@ -14,9 +15,11 @@ import {language} from './i18n.js'
 // With faith the class of a realm changes within a period, see src/confessions.js.
 // marks explains the signs of its places, and dots are the steps from which they appear, before their names. See src/maps/russia.js and iran.js.
 const plain=['#d9c79c','#cdbd9d','#c9c3a2']
+// Neighbours within the area in which the map leads.
+const close=['#cf9a58','#a3a566','#bd8272']
 // 1 Byzantium, 2 its successors, 3 crusader states, 4 Ottomans, 5 lands that paid them tribute.
 const byzantine={city:true,tints:{1:'#a3527a',2:'#c08bab',3:'#6f8fb5',4:'#4f8a5b',5:'#9dbd8c'},
-  names:{1:'#6e2349',2:'#7d3f62',3:'#2f4f78',4:'#1f5230',5:'#3d6433'},
+  fine:true,names:{1:'#6e2349',2:'#7d3f62',3:'#2f4f78',4:'#1f5230',5:'#3d6433'},
   keys:{1:['Byzantium','Byzanz'],2:['Successor states','Nachfolgestaaten'],3:['Crusader states','Kreuzfahrerstaaten'],4:['Ottomans','Osmanen'],5:['Tributaries','Tributpflichtige']}}
 const ink={border:'#5d4034',text:'#33211a',other:'#7a5c46',halo:'#fbf5e4',capital:'#8c2f1c'}
 // Screen pixels per degree from which each class of town appears.
@@ -60,6 +63,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
       map={
         land:data.land.map(r=>shape(r,1000)),
         periods:data.periods.flatMap(p=>look.faith?byFaith(p,r=>r[4],(r,kind)=>Object.assign([...r],{4:kind})):[p]).map(p=>({...p,
+          cover:p.cover?.length?area(p.cover.map(r=>shape(r,100))):null,
           realms:p.realms.map(([en,de,lon,lat,kind,tint,rings])=>{
             const shapes=rings.map(r=>shared?shared[r]:shape(r,1000))
             return {name:[en,de],kind,tint,rings:shapes,points:[lon,lat],reach:Math.max(0,...shapes.map(r=>r.reach))}
@@ -105,7 +109,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
   function base(screen,view){
     if(!map)return
     const {ctx,finish}=softEdge(screen,view,folder)
-    const {size,seen,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),near=Math.max(0,Math.log2(size/8))
+    const {size,seen,ring}=begin(ctx,view),{alpha}=view,solid=strength(alpha),steps=Math.max(0,Math.log2(size/8)),wide=Math.min(2.2,1+steps*.2)
     if(size>45)refine()
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
@@ -114,18 +118,19 @@ export function empireMap(draw,folder,usual,look=byzantine){
     for(const r of size>45&&detail||map.land)if(seen(r))ring(r)
     ctx.clip('evenodd')
     // Close to the city the colour gives way to the plan.
-    const fade=Math.max(0,Math.min(1,(look.fade||1.7)-near*.21))
-    const period=periodAt(map.periods,usual,view.years,look.eras),close=look.fine&&size>45
-    if(close)sharpen(period)
-    if(fade)for(const {kind,tint,rings,fine} of period.realms){
+    const fade=Math.max(0,Math.min(1,(look.fade||1.7)-steps*.21))
+    const period=periodAt(map.periods,usual,view.years,look.eras),sharp=look.fine&&size>45
+    if(sharp)sharpen(period)
+    if(fade)for(const realm of period.realms){
+      const {kind,tint,rings,fine}=realm,near=!kind&&period.cover?.has(realm)
       if(hidden(kind,view,period))continue
-      const inside=(close&&fine||rings).filter(seen)
+      const inside=(sharp&&fine||rings).filter(seen)
       if(!inside.length)continue
       ctx.beginPath()
       inside.forEach(ring)
       ctx.globalAlpha=alpha*(kind?.28:.22)*fade;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
-      ctx.globalAlpha=alpha*(kind?.58:.38)*fade;ctx.fillStyle=shades?.[kind]?.[tint]||tints[kind]||plain[tint%3];ctx.fill('evenodd')
-      ctx.globalAlpha=solid*(kind?.75:.4)*fade;ctx.strokeStyle=names[kind]||ink.border;ctx.lineWidth=kind?Math.min(2.2,1+near*.2):.8;ctx.stroke()
+      ctx.globalAlpha=alpha*(kind?.58:near?.5:.38)*fade;ctx.fillStyle=shades?.[kind]?.[tint]||tints[kind]||(near?close:plain)[tint%3];ctx.fill('evenodd')
+      ctx.globalAlpha=solid*(kind?.75:near?.65:.4)*fade;ctx.strokeStyle=names[kind]||ink.border;ctx.lineWidth=kind||near?wide:.8;ctx.stroke()
     }
     ctx.restore()
     finish()
@@ -158,11 +163,11 @@ export function empireMap(draw,folder,usual,look=byzantine){
       for(const r of period.realms){
         if(!r.name[german]||Boolean(r.kind)!==ours||!chosen(r)||hidden(r.kind,view,period)||view.cover?.has(r)||view.together&&boxes.named?.has(r.name[german])||!spot(r,0))continue
         // Realms get their name once it fits into them.
-        const large=Math.min(ours?22:15,(ours?10.5:9)+Math.max(0,Math.log2(r.reach*size/60))*(ours?2.4:1.3)),text=ours?r.name[german].toUpperCase():r.name[german]
-        ctx.font=`${ours?'700':'italic 500'} ${large}px ${serif}`
-        if('letterSpacing' in ctx)ctx.letterSpacing=ours?large*.1+'px':'0px'
+        const great=ours||period.cover?.has(r),large=Math.min(ours?22:great?17:15,(great?10.5:9)+Math.max(0,Math.log2(r.reach*size/60))*(great?2.4:1.3)),text=great?r.name[german].toUpperCase():r.name[german]
+        ctx.font=`${great?'700':'italic 500'} ${large}px ${serif}`
+        if('letterSpacing' in ctx)ctx.letterSpacing=great?large*.1+'px':'0px'
         const wide=ctx.measureText(text).width
-        if(wide>r.reach*size*(ours?1.9:1.1))continue
+        if(wide>r.reach*size*(great?1.9:1.1))continue
         const [x,y]=at
         for(const shift of [0,-1.4,1.4,-2.8,2.8]){
           const mid=y+shift*large,box=[x-wide/2-2,mid-large*.65,x+wide/2+2,mid+large*.65]
@@ -179,7 +184,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     function towns(low,high){
       ctx.textAlign='left'
       for(const p of map.places){
-        if(p.rank<low||p.rank>high||p.from>period.last||p.to<period.first||size<(look.dots||steps)[p.rank]||named>=150||!spot(p,4))continue
+        if(p.rank<low||p.rank>high||p.from>period.last||p.to<period.first||size<(look.dots||steps)[p.rank]||named>=150||crowded(view,p,size)||!spot(p,4))continue
         const [x,y]=at,r=[4.4,3.4,2.7,2.3][p.rank],type=[14,12.5,12,11.5][p.rank]
         const mark=town(view,p,x,y,r)
         if(mark.hidden||!free(boxes,[x-r,y-r,x+r,y+r]))continue
@@ -220,13 +225,15 @@ export function empireMap(draw,folder,usual,look=byzantine){
         write(ctx,p.name[german],x,y,names[main],ink.halo,2.6)
       }
     }
+    // Exact borders keep their names in close views.
+    const reach=look.fine?600:220
     // Where another map of these years draws the main realm, it names the towns and provinces too.
     const towned=look.towns||!hidden(main,view,period)
     if(towned)towns(0,0)
-    if(size<220)realms(true,first?r=>r.kind!==main:undefined)
+    if(size<reach)realms(true,first?r=>r.kind!==main:undefined)
     if(towned&&size>9)towns(1,1)
     if(towned&&size>18&&size<220)provinces()
-    if(size>7&&size<160)realms(false)
+    if(size>7&&size<(look.fine?reach:160))realms(false)
     if(towned)towns(2,3)
     // The year of the borders, because they stand for a longer time.
     const faith=look.faith?(german?'Kirchen ':'Churches in ')+Math.min(period.last,Math.max(period.first,view.years?.[1]??usual))+' · ':''
@@ -255,5 +262,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     campaigns.controls(host,api)
   }
   // ownNames: over the plan of a city, places leaves out the names itself and keeps those of a campaign.
-  return {load,base,places,controls,ownNames:Boolean(city)}
+  // The area in which this map leads over the others of the same years, see periodMap.js.
+  const cover=years=>map&&periodAt(map.periods,usual,years,look.eras)?.cover
+  return {load,base,places,controls,cover,ownNames:Boolean(city)}
 }

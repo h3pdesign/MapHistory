@@ -2,8 +2,13 @@
 import collections,json
 import numpy as np
 import shapely
-from shapely.geometry import LineString,shape
+from shapely.geometry import LineString,Polygon,shape
 from shapely.ops import linemerge,polygonize,unary_union
+
+# The Balkans and Anatolia,whose borders scripts/balkans.py draws finer. Beyond it the borders stay,and towards its edge the new course nears the old one.
+ZONE=Polygon([(13.4,44.4),(14.5,45.15),(15.6,45.7),(17,45.55),(18.6,45.45),(20,45.4),(21.3,45.1),(21.9,45.25),(22.6,45.75),(24.5,46),(25.3,46.5),
+    (24.9,47.6),(24.6,48.4),(26.5,48.9),(29.5,48.4),(31,47.2),(31.8,46.2),(34,43.9),(40,43.4),(42.5,42.7),(45,42),(45.5,38),(44,36.5),(41,35.5),
+    (36.5,34.7),(32,34.2),(24,34.3),(20.5,35.6),(18.7,39.5),(17.5,42.2),(15,43)])
 
 def parts(g,kind):
     return [p for p in getattr(g,'geoms',[g]) if p.geom_type==kind and not p.is_empty]
@@ -17,6 +22,7 @@ def pack(points,unit):
         x,y=a,b
     return out
 def smooth(line):
+    if line.length < .05 * len(line.coords): return line  # already fine, see borders.py
     points=np.array(line.simplify(.07).coords)
     for _ in range(3):
         if len(points)<3:break

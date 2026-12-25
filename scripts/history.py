@@ -26,8 +26,8 @@ INDEX,NOTES = 2048,64
 # ø modern China, ê establishing of Christianity, ó Leonardo da Vinci and his time, ô European colonies worldwide,
 # ú Christian orders, î Habsburg Empire, ë history of the Netherlands,
 # û Hanseatic League, ß Peasants' War, á British civil wars, õ Wars of the Roses,
-# ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy, è Republic of Venice, ì history of Switzerland.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèì'
+# ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy, è Republic of Venice, ï Gothic cathedrals, ì history of Switzerland.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïì'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -305,6 +305,14 @@ beside={(1038,'Harald and the Varangians in Sicily'),(1071,'Bari falls to the No
 for i,r in enumerate(events):
     if (r[0],r[9]) in beside:
         beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'ò',*r[3:])
+assert not beside,beside
+# Gothic cathedrals: their events in the files of other themes. Its own file adds the rest.
+beside={(1140,'Gothic choir of Saint-Denis'),(1145,'Chartres Cathedral begun'),(1163,'Notre-Dame begins to rise'),(1170,'Roskilde Cathedral begun'),(1170,'Murder of Thomas Becket'),(1248,'Cologne Cathedral begun'),
+        (1308,'A Gothic cathedral in Famagusta'),(1392,'Ulrich of Ensingen builds Ulm Minster'),(1420,'Work begins on the dome of Florence'),(1436,'Brunelleschi’s dome consecrated'),(1666,'Great Fire of London'),
+        (1674,'A storm destroys the nave of Utrecht Cathedral'),(1793,'Festival of Reason in Notre-Dame'),(1880,'Cologne Cathedral is finished'),(2024,'Notre-Dame de Paris reopens after the 2019 fire')}
+for i,r in enumerate(events):
+    if (r[0],r[9]) in beside:
+        beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'ï',*r[3:])
 assert not beside,beside
 # The establishing of Christianity: events up to the schism of 1054 that name the faith, its people, places and councils, but not Buddhist ones, and a few that do not name it.
 christian=re.compile(r"\bChrist|[Cc]hurch|\b[Bb]ishop|Archbishop|\b[Pp]opes?\b|\b[Pp]apal|[Mm]issionar|\bmonks?\b|[Mm]onast|\b[Aa]bb(?:ey|ot|ess)|[Bb]apti|\b[Cc]athedral|\b[Gg]ospel|\bBible|Jesus|\b[Pp]atriarch|\bicons?\b|\b[Ss]aints?\b|\bSt\.? [A-Z]")

@@ -72,6 +72,8 @@ Astrakhan Khanate|Astrakhan|Astrachan|46.3,46.3
 Khanate of Kazan|Kazan|Kasan|50,55.4
 Qasim Khanate|Qasim|Kassimow|41.4,54.9
 Nogai Horde|Nogai Horde|Nogaier-Horde|52.2,48.6
+Knights Hospitaller|Knights Hospitaller|Johanniterorden|28,36.25
+Duchy of the Archipelago|Naxos|Naxos|25.5,37
 Beylik of Dulkadir|Dulkadir|Dulkadir|37.4,38.1
 Ramadanid Emirate|Ramadan|Ramadan|35.1,37
 Mamluk Sultanate|Mamluks|Mamluken|37.4,35.6
