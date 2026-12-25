@@ -34,6 +34,10 @@ test('a polar map lies over the others and replaces none',()=>{
   assert.ok(found.arctic.whole&&found.antarctica.whole)
   assert.ok(at(1900,1945).ww2.whole&&at(1900,1945).arctic.whole)
 })
+test('the great cathedrals stay on the map to the present and replace nothing',()=>{
+  assert.deepEqual(at(1900,1945).gothic.years,[1900,1945])
+  assert.ok(at(1900,1945).ww2.whole&&at(1950,2026).gothic.whole&&!at(1000,1100).gothic)
+})
 test('a map without a span or box still appears',()=>{
   const map={id:'new',year:1600}
   assert.deepEqual(spanOf(map),[1600,1699])

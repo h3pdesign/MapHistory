@@ -1,0 +1,16 @@
+# Louvre
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+o|3|1853||~|-||every:land_use;garden,flowerbed,orchard,vineyard,grass;25;2.332056,48.863662 2.337995,48.861839 2.340114,48.860946 2.339333,48.859273 2.336654,48.859355 2.329747,48.860666 2.329729,48.861152
+o|3|1853||~|-||every:infrastructure;hedge;12;2.332056,48.863662 2.337995,48.861839 2.340114,48.860946 2.339333,48.859273 2.336654,48.859355 2.329747,48.860666 2.329729,48.861152
+r|3|1853||~|-||every:segment;footway,path,pedestrian,steps,service,track;15;2.332056,48.863662 2.337995,48.861839 2.340114,48.860946 2.339333,48.859273 2.336654,48.859355 2.329747,48.860666 2.329729,48.861152
+b|0|1853||~|Louvre|Louvre|every:building;*;20;2.331984,48.863648 2.332056,48.863662 2.338003,48.861837 2.340096,48.860984 2.340114,48.860946 2.339384,48.859285 2.339339,48.859273 2.336653,48.859355 2.329741,48.860667 2.329728,48.861152 - with:2.334039,48.861999|Philip II built the castle around 1190 beside his new city wall. Francis I replaced it with a palace from 1546. A museum since 10 August 1793.|Philipp II. baute die Burg um 1190 an seiner neuen Stadtmauer. Franz I. ersetzte sie ab 1546 durch ein Schloss. Seit dem 10. August 1793 Museum.
+b|5|1853||~|-||every:part;*;6;2.331984,48.863648 2.332056,48.863662 2.338003,48.861837 2.340096,48.860984 2.340114,48.860946 2.339384,48.859285 2.339339,48.859273 2.336653,48.859355 2.329741,48.860667 2.329728,48.861152
+o|1|1853||~|Garden of the Infanta|Garten der Infantin|at:2.337233,48.859673,2094
+x|1|1853||~|Flore wing|Flore-Flügel|l:2.331378,48.860832
+o|1|1853||~|Carousel Garden|Jardin du Carrousel|at:2.333209,48.861877,25323
+a|1|1853||~|Cour Carrée|Cour Carrée|at:2.339054,48.860367,14238
+a|1|1853||~|Lefuel Court|Cour Lefuel|at:2.334619,48.860243,2037
+x|2|1853||~|Louvre Pyramid|Pyramide im Louvre|at:2.335843,48.860994,1305
+x|2|1853||~|Pavillon de Flore|Pavillon de Flore|l:2.330571,48.861023
+x|2|1853||~|Pavillon de Marsan|Pavillon de Marsan|l:2.332293,48.863438
+x|2|1853||~|Pavillon de La Trémoille|Pavillon de La Trémoille|l:2.333147,48.860384

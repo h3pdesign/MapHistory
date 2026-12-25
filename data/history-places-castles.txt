@@ -1,0 +1,27 @@
+CaWartburg 10.3063 50.9662 Wartburg
+CaKerak 35.7015 31.1805 Kerak Castle~Burg Kerak
+CaBelvoir 35.5211 32.5955 Belvoir Castle~Burg Belvoir
+CaMargat 35.9493 35.1523 Margat~Burg Margat
+CaSafed 35.4955 32.9685 Safed Castle~Burg Safed
+CaRheinfels 7.705 50.1541 Rheinfels Castle~Burg Rheinfels
+CaMalbork 19.0278 54.0398 Malbork Castle~Marienburg
+CaKarlstejn 14.1882 49.9392 Karlštejn~Burg Karlstein
+CaBran 25.3671 45.51508 Bran Castle~Schloss Bran
+CaBodiam 0.54353 51.00227 Bodiam Castle
+CaChaumont 1.18185 47.47913 Château de Chaumont~Schloss Chaumont
+CaChenonceau 1.0704 47.32472 Château de Chenonceau~Schloss Chenonceau
+CaChambord 1.51718 47.6161 Château de Chambord~Schloss Chambord
+CaEgeskov 10.49021 55.1762 Egeskov Castle~Schloss Egeskov
+CaKronborg 12.62166 56.03899 Kronborg~Schloss Kronborg
+CaRosenborg 12.57744 55.68569 Rosenborg Castle~Schloss Rosenborg
+CaUrquhart -4.442 57.324 Urquhart Castle
+CaHeidelberg 8.7153 49.4106 Heidelberg Castle~Schloss Heidelberg
+CaMoritzburg 13.67947 51.16756 Moritzburg Castle~Schloss Moritzburg
+CaKrumlov 14.315 48.8128 Český Krumlov Castle~Schloss Český Krumlov
+CaSpis 20.768 49.0 Spiš Castle~Zipser Burg
+CaStolzenfels 7.59206 50.30308 Stolzenfels Castle~Schloss Stolzenfels
+CaHohenzollern 8.9675 48.3234 Hohenzollern Castle~Burg Hohenzollern
+CaFrederiksborg 12.30123 55.93505 Frederiksborg Castle~Schloss Frederiksborg
+CaNeuschwanstein 10.74969 47.55754 Neuschwanstein Castle~Schloss Neuschwanstein
+CaMarksburg 7.6495 50.272 Marksburg
+CaEileandonan -5.51622 57.27388 Eilean Donan

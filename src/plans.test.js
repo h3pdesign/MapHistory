@@ -15,8 +15,9 @@ import britain from './maps/britain.js'
 import siam from './maps/siam.js'
 import orders from './maps/orders.js'
 import gothic from './maps/gothic.js'
+import castles from './maps/castles.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/plans/'+file+'.json',import.meta.url)))
-const closest=(lon,lat)=>Math.max(240,...[rome200,egypt,mesopotamia,alexander,china,maya,aztec,inca,britain,siam,orders,gothic].flatMap(m=>m.closeUps).filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
+const closest=(lon,lat)=>Math.max(240,...[rome200,egypt,mesopotamia,alexander,china,maya,aztec,inca,britain,siam,orders,gothic,castles].flatMap(m=>m.closeUps).filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
 const start=(numbers,unit=1e6)=>[numbers[0]/unit,numbers[1]/unit]
 
 test('the plan of a city follows the visible years',()=>{
@@ -40,7 +41,8 @@ test('the plan of a city follows the visible years',()=>{
 test('plans of cities are complete and lie in their place',async()=>{
   for(const {id,region,box:[w,s,e,n],view,span,inside} of cities){
     const {items,ruins,unit}=await read(id)
-    assert.ok(items.length>5,id)
+    // The plan of the city around a castle or church shows the rest.
+    assert.ok(items.length>(inside?2:5),id)
     assert.ok(region in regions,id+' region')
     assert.ok(closest(view[0],view[1])>=16000,id)
     if(inside)assert.ok(cities.findIndex(c=>c.id===inside)<cities.findIndex(c=>c.id===id),id+' lies on a plan before it')

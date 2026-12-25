@@ -5,6 +5,7 @@ import {trail,writeAlong} from './routeLabels.js'
 import {soften} from './planEdges.js'
 import {cathedrals} from './cathedralPlans.js'
 import {softFrame} from './softEdge.js'
+import {castlePlans} from './castlePlans.js'
 import {moments,siege,year as siegeYear} from './dybbol.js'
 
 // Ground plans of ancient cities and sites, drawn over whichever historical map is in use. scripts/plans.py
@@ -14,6 +15,7 @@ import {moments,siege,year as siegeYear} from './dybbol.js'
 //   usual  the year shown while a long period is visible
 //   days   the year that is shown day by day, with its moments, see dybbol.js
 //   inside the city on whose plan this one lies, drawn there from close up
+//   from   the zoom from which it is drawn there, if not that of the churches
 //   hides  names of parts of that city which this plan shows in more detail
 //   old    earlier names, each until a year
 //   region its place in the list of plans, one of `regions`
@@ -22,7 +24,7 @@ import {moments,siege,year as siegeYear} from './dybbol.js'
 //   relief true if it opens in 3D, see src/cityView.js. Such a city also stands in `reliefs` of src/links.js
 //   also   more buttons within the plan, each a name and a view
 // A map that draws some parts of a city itself lists their English names in view.without.
-export const regions={italy:['Italy','Italien'],malta:['Malta','Malta'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka'],siam:['Khmer Empire and Thailand','Khmer-Reich und Thailand'],hansecoast:['Hanseatic towns: the coast','Hansestädte: Küste'],hansesaxony:['Hanseatic towns: Saxony to Silesia','Hansestädte: Sachsen bis Schlesien'],hansewest:['Hanseatic towns: Westphalia and Rhine','Hansestädte: Westfalen und Rhein'],hansenl:['Hanseatic towns: Netherlands and Meuse','Hansestädte: Niederlande und Maas'],monasteries:['Monasteries','Klöster'],cathedrals:['Gothic churches','Gotische Kirchen']}
+export const regions={italy:['Italy','Italien'],malta:['Malta','Malta'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka'],siam:['Khmer Empire and Thailand','Khmer-Reich und Thailand'],hansecoast:['Hanseatic towns: the coast','Hansestädte: Küste'],hansesaxony:['Hanseatic towns: Saxony to Silesia','Hansestädte: Sachsen bis Schlesien'],hansewest:['Hanseatic towns: Westphalia and Rhine','Hansestädte: Westfalen und Rhein'],hansenl:['Hanseatic towns: Netherlands and Meuse','Hansestädte: Niederlande und Maas'],monasteries:['Monasteries','Klöster'],loire:['Castles of the Loire','Schlösser der Loire'],castlesDenmark:['Castles of Denmark','Burgen und Schlösser in Dänemark'],castlesGermany:['Castles of Germany','Burgen und Schlösser in Deutschland'],castlesFrance:['Castles of France','Burgen und Schlösser in Frankreich'],castlesBritain:['Castles of Britain and Ireland','Burgen und Schlösser der Britischen Inseln'],castlesLow:['Castles of the Low Countries','Burgen und Schlösser der Niederlande und Belgiens'],castlesIberia:['Castles of Spain and Portugal','Burgen und Schlösser in Spanien und Portugal'],castlesItaly:['Castles of Italy','Burgen und Schlösser in Italien'],castlesAlps:['Castles of the Alps','Burgen und Schlösser der Alpenländer'],castlesCentral:['Castles of Central Europe','Burgen und Schlösser in Ostmitteleuropa'],castlesBalkans:['Castles of the Balkans','Burgen auf dem Balkan'],castlesNorth:['Castles of Scandinavia and Finland','Burgen und Schlösser in Schweden, Norwegen und Finnland'],castlesEast:['Castles of the Baltic and Eastern Europe','Burgen und Schlösser im Baltikum und in Osteuropa'],castlesCrusaders:['Castles of the crusades','Burgen der Kreuzzugszeit'],cathedrals:['Gothic churches','Gotische Kirchen']}
 export const cities=[
   {id:'rome',relief:true,region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,2026],usual:320},
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
@@ -461,6 +463,7 @@ export const cities=[
   {id:'choquequirao',region:'inca',name:['Choquequirao','Choquequirao'],view:[-72.8738,-13.3936,20000],box:[-72.885,-13.405,-72.86,-13.38],span:[1471,1572],usual:1530},
   {id:'vilcashuaman',region:'inca',name:['Vilcashuamán','Vilcashuamán'],view:[-73.9545,-13.6532,24000],box:[-73.965,-13.665,-73.94,-13.642],span:[1440,1533],usual:1500},
   {id:'huanuco',region:'inca',name:['Huánuco Pampa','Huánuco Pampa'],view:[-76.8145,-9.8752,16000],box:[-76.832,-9.892,-76.798,-9.858],span:[1470,1539],usual:1530},
+  ...castlePlans,
   // The Gothic churches. Those within the plan of a city are drawn on it from close up, so they come after it.
   ...cathedrals,
 ]
@@ -518,7 +521,11 @@ export const nameIn=({name,old=[]},year,german)=>(old.find(([until])=>year<until
 export const stands=([,,from,to],year,until=year)=>(from??-Infinity)<=until&&(to??Infinity)>=year
 const within=([w,s,e,n],lon,lat,by=0)=>lon>w-by&&lon<e+by&&lat>s-by&&lat<n+by
 // The plan of a town or site on a map, by its place and one of its names.
-export const planOf=({points:[lon,lat]},names)=>cities.find(c=>within(c.box,lon,lat,.02)&&[c.name,...(c.old||[]).map(o=>o.slice(1))].some(pair=>pair.some(name=>names.includes(name))))
+export const planOf=({points:[lon,lat],plan},names)=>{
+  const at=plan&&cities.find(c=>c.id===plan)
+  // A castle on the plan of its town opens it where the castle stands.
+  return at?{...at,view:at.name.some(name=>names.includes(name))?at.view:[lon,lat,Math.max(at.view[2],24000)]}:cities.find(c=>within(c.box,lon,lat,.02)&&[c.name,...(c.old||[]).map(o=>o.slice(1))].some(pair=>pair.some(name=>names.includes(name))))
+}
 let egypt
 const sitesOfEgypt=()=>egypt??=read('plans/egypt').catch(error=>{egypt=null;throw error})
 const planOfSite=({name,at,zoom,items})=>({id:'egypt/'+name[0],site:name[0],name,items,view:[...at,zoom],span:[Math.min(...items.map(i=>i[2]??-3000)),640]})
@@ -602,15 +609,18 @@ export function plans(draw){
     if(sizeOf(view)<near)return null
     if(stage&&!stage.plan.site&&within(stage.plan.box,view.lon,view.lat,.02))return {...cities.find(c=>c.id===stage.plan.id),year:stage.year,since:stage.since,rows:stage.rows,growth:stage.growth}
     // Two plans of one place, such as Aquincum and Budapest, follow each other.
-    const beside=by=>cities.find(c=>within(c.box,view.lon,view.lat,by)&&yearShown(c,view.years)!==null),found=beside(0)||beside(.02)
+    const beside=by=>{
+      const found=cities.filter(c=>within(c.box,view.lon,view.lat,by)&&yearShown(c,view.years)!==null),far=({view:[lon,lat]})=>Math.hypot(lon-view.lon,lat-view.lat)
+      // Castles can lie so close together that their plans overlap.
+      return found.some(c=>!c.inside&&(c.region.startsWith('castles')||c.region==='loire'))?found.sort((a,b)=>far(a)-far(b))[0]:found[0]
+    },found=beside(0)||beside(.02)
     return found?{...found,year:yearShown(found,view.years)}:null
   }
   // The churches in view that lie on the plan of a city, once there is room for their piers.
   const churchesOn=(host,view)=>{
     const size=sizeOf(view)
-    if(size<church)return []
     const wide=Math.hypot(view.w,view.h)/2/size,k=Math.cos(view.lat*Math.PI/180)
-    return cities.filter(c=>c.inside===host&&Math.hypot((c.view[0]-view.lon)*k,c.view[1]-view.lat)<wide+.001)
+    return cities.filter(c=>c.inside===host&&size>=(c.from||church)&&Math.hypot((c.view[0]-view.lon)*k,c.view[1]-view.lat)<wide+.001)
   }
   // The smaller sites of Egypt in view, with what stood there at any time of the visible years.
   function temples(view){
@@ -643,8 +653,10 @@ export function plans(draw){
     if(size<near/3||!main&&!within(ancient,view.lon,view.lat))return list
     if(main){
       const host=main.inside&&cities.find(c=>c.id===main.inside),inner=churchesOn(host?host.id:main.id,view).filter(c=>c.id!==main.id&&main.year>=c.span[0]&&main.year<=c.span[1])
-        .map(c=>({hides:c.hides,data:file(c.id,data=>city(data,c))})).filter(c=>c.data)
-      const hides=new Set([...inner,main].flatMap(c=>c.hides||[]))
+        .map(c=>({hides:c.hides,box:c.from&&c.box,data:file(c.id,data=>city(data,c))})).filter(c=>c.data)
+      const named=new Set([...inner,main].flatMap(c=>c.hides||[])),boxes=[...inner,main.from&&main].map(c=>c?.box).filter(Boolean)
+      // Shapes without a name that lie wholly on the ground of a castle are the simpler ones of the city too.
+      const hides=({kind,name,points:[x,y],half})=>name[0]?named.has(name[0]):'fbxw'.includes(kind)&&boxes.some(([w,s,e,n])=>x>w&&x<e&&y-half>s&&y+half<n)
       if(host){const data=file(host.id,data=>city(data,host));if(data)list.push({...data,year:main.year,city:host,hides})}
       const data=file(main.id,data=>city(data,main))
       if(data)list.push({...data,year:main.year,since:main.since,rows:main.rows,growth:main.growth,city:main,without:view.without,hides:host?null:hides})
@@ -707,7 +719,7 @@ export function plans(draw){
       }
       for(const item of items){
         const {kind,certainty,areas,lines}=item
-        if(!shown(item,part)||part.hides?.has(item.name[0]))continue
+        if(!shown(item,part)||part.hides?.(item))continue
         // Remains without a name lie on the ground and below the monuments.
         if(bare&&order.indexOf(kind)>order.indexOf('r'))remains()
         ctx.setLineDash(certainty===2?[5,4]:[])
@@ -791,7 +803,7 @@ export function plans(draw){
     // What is new in a stage of the development is named first, and from further away.
     const fresh=new Set()
     for(const part of list)for(const item of part.items){
-      if(!item.name[german]||!shown(item,part))continue
+      if(!item.name[german]||!shown(item,part)||part.hides?.(item))continue
       const late=part.since!=null&&added(item,part)
       if(size<steps[item.rank]*(late?.4:1))continue
       if(late)fresh.add(item)

@@ -88,3 +88,11 @@ test('each land of the Empire has one name, and the Imperial Circles wait until 
     if(year>=1157&&year<1701)assert.ok(names.includes('Brandenburg'),String(year))
   }
 })
+test('the border of the Swiss Confederation leaves out the lands around it',()=>{
+  const {units,rows,thin}=JSON.parse(readFileSync(new URL('../public/switzerland/map.json',import.meta.url)))
+  const {owner}=territory(rows,[1400,1400]),around=[...owner.keys()].filter(i=>thin.includes(owner.get(i)[2])),inside=[...owner.keys()].filter(i=>!around.includes(i))
+  assert.ok(around.length&&inside.length&&units.length)
+  assert.equal(division(owner,inside[0],around[0],thin),2)
+  assert.equal(division(owner,-1,around[0],thin),1)
+  assert.equal(division(owner,-1,inside[0],thin),2)
+})

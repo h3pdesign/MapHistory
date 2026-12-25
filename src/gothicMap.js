@@ -69,26 +69,33 @@ export function gothicMap(draw){
   function base(ctx,view){
     if(!view.together)routes.base(ctx,view)
   }
+  // Among the maps of later times only the greatest churches stay.
   function places(ctx,view,boxes=[]){
     if(!churches)return
-    const {place,size}=begin(ctx,view),{globe,w,h,years,together}=view,german=Number(language==='de'),from=steps[Number(!!together)],year=years?.[1],large=together||size<9?5.5:size<30?7:9
+    const {place,size}=begin(ctx,view),{globe,w,h,years,together}=view,german=Number(language==='de'),from=steps[Number(!!together)],year=years?.[1],large=together||size<9?5.5:size<30?7:9,after=together&&years?.[0]>1550
     if(!together)routes.places(ctx,view,boxes)
     const shown=[],named=new Set()
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
     for(const item of churches){
-      if(size<from[item.rank]||hidden.has(item.style)||year<item.begun)continue
+      if(size<from[item.rank]||after&&item.rank||hidden.has(item.style)||year<item.begun)continue
       place(vectors(item.spot,globe),0,at)
-      const [x,y,front]=at,r=large-item.rank*.9
+      let [x,y,front]=at
+      const r=large-item.rank*.9
       if(front<.05||x<-9||y<-9||x>w+9||y>h+9)continue
-      const mark=town(view,item.place,x,y,r+1),box=[x-r,y-r,x+r,y+r]
-      if(mark.hidden||!free(boxes,box))continue
+      const mark=town(view,item.place,x,y,r+1),fits=([a,b])=>free(boxes,[x+a-r,y+b-r,x+a+r,y+b+r])
+      if(mark.hidden)continue
+      // Where the town of another map has the spot, a great church stands beside it. The town gives the name.
+      const aside=!together||item.rank||size<30?[[0,0]]:[[0,0],[-r-5,0],[0,-r-8],[0,r+8],[-r-12,0]],spot=aside.find(fits)
+      if(!spot)continue
+      x=mark.x=x+spot[0];y=mark.y=y+spot[1]
+      const box=[x-r,y-r,x+r,y+r]
       mark.drawn=true
       boxes.push(box)
       const lost=item.lost&&years&&years[0]>=item.lost
       const {sheet,wide}=picture(item.style,r,lost?0:Math.floor(share(item,year)*8),!lost&&(!item.late||year===undefined||year>=item.late)&&share(item,year)===1)
       ctx.drawImage(sheet,x-wide/2,y-wide/2,wide,wide)
-      shown.push([item,x,y,r,mark])
+      if(spot===aside[0])shown.push([item,x,y,r,mark])
     }
     ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round'
     if(size>=(together?60:9))for(const [item,x,y,r,mark] of shown){
