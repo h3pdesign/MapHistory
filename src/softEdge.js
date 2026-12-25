@@ -6,7 +6,7 @@ import {begin,beyond,course,vectors} from './vectorMap.js'
 export const edges={
   gallia:[['e',17,5],['n',57.9,2,4,18]],
   hundred:[['e',20,6]],
-  byzantium:[['n',50.16,4],['e',50.16,4],['s',25.8,3]],
+  byzantium:[['n',50.16,4],['e',50.16,4],['s',25.8,3],['w',-7.16,4]],
   ottoman:[['n',53.16,4],['e',56.16,5],['w',-2.16,3],['s',11.84,4]],
   medieval:[['e',60,9],['s',34.6,1.5,20,62]],
   renaissance:[['e',60,9],['s',33.8,2,20,62]],

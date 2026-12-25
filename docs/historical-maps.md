@@ -29,6 +29,18 @@ The switch **Railways** in History of the World shows the railways of the world 
 
 **Limits.** The network has about 37,000 km in 1850, 176,000 in 1870 and 807,000 in 1913. OpenHistoricalMap is made by volunteers, is not finished, and its years were not checked one by one here. South America, China, India, northern Ontario and Iran have gaps, and lines that closed long ago are often missing. Closing years of straight lines are mostly unknown, so some stay too long. From afar the lines are generalised to steps of about 14 km and small works railways are left out. Trams, undergrounds, sidings and yards are not shown. `scripts/railways.py` rebuilds the files and describes its inputs.
 
+## Borders in Spain and Portugal
+
+`scripts/iberia.py` gives the maps finer borders in Spain, Portugal, Andorra, Lower Navarre and Roussillon, from 395 to today. `scripts/borders.py` applies it to the states of Cliopatria before the script of a map reads them. Each municipality of today goes to the state that held most of it.
+
+- States from 911 on: © [OpenHistoricalMap](https://www.openhistoricalmap.org) contributors, state of 24 December 2026, CC0. Boundaries under CC BY-SA or a non-commercial licence are left out.
+- States before 911, the taifas, Almoravids and Almohads, and Portugal in the 13th century: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0. **These borders are approximate.** Their course is off by up to 25 km. They run along municipal boundaries, which mostly follow rivers and ridges.
+- Municipalities of Spain: © Instituto Geográfico Nacional, CC BY 4.0, through [es-atlas](https://github.com/martgnz/es-atlas).
+- Municipalities of Portugal: Source: Direção-Geral do Território (DGT), CAOP 2020, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), simplified here.
+- Communes of France: IGN, Licence Ouverte, through [france-geojson](https://github.com/gregoiredavid/france-geojson).
+
+Until 1297 Portugal has its later border without the land beyond the Côa. The kingdom of Granada changes in seven steps between 1232 and 1492, so single towns can change hands some years early or late.
+
 ## Ancient Egypt
 
 **Ancient Egypt** is drawn from open data like the Roman map and appears by itself when you choose **Egypt**. It shows the flood plain, the Nile, about 140 main sites with their ancient names and 400 smaller ones. Zoom in until each pixel covers about a metre to see the ground plans of some 1,460 pyramids, temples, tombs and other structures, among them Giza, Saqqara, Dahshur, Karnak, Luxor and the Theban west bank. The relief along the Nile has cells of about 60 m, and 30 m at the main sites. The menu **City plans and temples** leads to 15 [city plans](history-of-the-world.md#city-plans) and to 101 smaller sites with their main temple or what is known to have stood there. The card of a place on the map leads there too.
