@@ -24,7 +24,12 @@ struct SeaPlan: Decodable {
         let label:[String]
         let ports,ensign,staff:[Double]
         let tops,jacks:[[Double]]
+        /// A steel ship has funnels (place, height, width) and trains her main guns: place, bearing, reach, length in front of the centre and size.
+        let steel,small,german,stands:Bool?
+        let funnels,barrels:[[Double]]?
     }
+    /// A phase of a battle over a wide sea, a few minutes in waters of its own. Some ships are left out there.
+    struct Scene:Decodable {let away:[Int]}
     /// A ship or a place, and the view of it: distance, bearing and height in degrees.
     struct Shot:Decodable {
         let t:Double?
@@ -48,6 +53,8 @@ struct SeaPlan: Decodable {
         let detail:Int
         let pivots,ports:[Double]
         let length,waist,upper:Double
+        let steel:Bool?
+        let top:Double?
     }
     struct Kits:Decodable {
         let kits:[Kit]
@@ -68,7 +75,12 @@ struct SeaPlan: Decodable {
     let moonless:Bool
     let ships:[Ship]
     let shots,views:[Shot]
-    private enum CodingKeys:CodingKey {case step,start,gale,wind,winds,approach,flight,size,anchored,lanterns,coast,shoal,nations,ensigns,jack,waves,sky,guns,moon,ships,shots,views}
+    let scenes:[Scene]
+    /// Thousandths of a second for each phase at normal speed.
+    let pace:Double
+    /// Searchlights: from, to, the ship that has the lamp and the one it has found.
+    let beams:[[Double]]
+    private enum CodingKeys:CodingKey {case scenes,pace,beams,step,start,gale,wind,winds,approach,flight,size,anchored,lanterns,coast,shoal,nations,ensigns,jack,waves,sky,guns,moon,ships,shots,views}
     init(from decoder:Decoder) throws {
         let c=try decoder.container(keyedBy:CodingKeys.self)
         step=try c.decode(Double.self,forKey:.step);start=try c.decode(Double.self,forKey:.start)
@@ -79,6 +91,8 @@ struct SeaPlan: Decodable {
         shoal=try c.decodeIfPresent([Int].self,forKey:.shoal) ?? [];nations=try c.decode([Int].self,forKey:.nations);ensigns=try c.decode([Int].self,forKey:.ensigns)
         jack=try c.decode(Int.self,forKey:.jack)
         waves=try c.decode([[Double]].self,forKey:.waves);sky=try c.decode([[Double]].self,forKey:.sky);guns=try c.decode([[Double]].self,forKey:.guns)
+        scenes=try c.decodeIfPresent([Scene].self,forKey:.scenes) ?? [];pace=try c.decodeIfPresent(Double.self,forKey:.pace) ?? 24000
+        beams=try c.decodeIfPresent([[Double]].self,forKey:.beams) ?? []
         moonless=(try? c.decode(Bool.self,forKey:.moon))==false
         moon=moonless ? nil:try c.decodeIfPresent([[Double]].self,forKey:.moon)
         ships=try c.decode([Ship].self,forKey:.ships);shots=try c.decode([Shot].self,forKey:.shots);views=try c.decode([Shot].self,forKey:.views)
@@ -120,9 +134,14 @@ final class SeaScene {
         }
     }
     enum Puff:Float {case smoke,flash,splash,fire,dark,ember}
-    /// One kind of ship at one level of detail, with 24 numbers for each ship.
-    struct Berth:Hashable {let name:String;let detail:Int}
-    static let puffs=2400
+    /// One kind of ship at one level of detail, with 24 numbers for each ship, or 12 for one of steel. Half ships cast no shadow.
+    struct Berth:Hashable {
+        let name:String
+        let detail:Int
+        var steel=false,half=false
+        var numbers:Int {steel ? 12:24}
+    }
+    let puffs:Int
 
     let plan:SeaPlan
     let id:String
@@ -142,7 +161,14 @@ final class SeaScene {
     @ObservationIgnored private(set) var flags:[Float]=[]
     @ObservationIgnored private(set) var lanterns:[Float]=[]
     @ObservationIgnored private(set) var wakes:[Float]=[]
-    @ObservationIgnored private(set) var smoke=[Float](repeating:0,count:SeaScene.puffs*12)
+    /// Searchlights: the lamp with its strength, and the ship in the light.
+    @ObservationIgnored private(set) var beams:[Float]=[]
+    /// How far the picture is dark, between two scenes.
+    @ObservationIgnored private(set) var veil=0.0
+    /// Where the turrets of a ship point, and how far they have come round.
+    @ObservationIgnored private var trained:[(aim:Double,k:Double)]
+    @ObservationIgnored private var cutAt = -9.0
+    @ObservationIgnored private(set) var smoke=[Float](repeating:0,count:0)
     @ObservationIgnored private(set) var shadowView:simd_float4x4?
     @ObservationIgnored var stage=CGSize(width:1300,height:700)
     @ObservationIgnored var boom:((Double,Bool)->Void)?
@@ -164,6 +190,9 @@ final class SeaScene {
         self.id=id;self.plan=plan;self.kits=kits
         course=data.withUnsafeBytes { Array($0.bindMemory(to:Float.self)) }
         steps=course.count/3/max(1,plan.ships.count)
+        puffs=plan.scenes.isEmpty ? 2400:6000
+        smoke=[Float](repeating:0,count:puffs*12)
+        trained=plan.ships.map { _ in (0,0) }
         guard steps>1 else {return nil}
         let guns=plan.guns
         hits=plan.ships.indices.map { i in guns.filter { Int($0[3])==i }.map { ($0[0],$0[1]) } }
@@ -180,17 +209,31 @@ final class SeaScene {
     /// A smooth curve through the stored places of a ship: x, z and heading.
     private func place(_ i:Int,_ t:Double)->SIMD3<Double>? {
         guard t<=plan.ships[i].until ?? .infinity else {return nil}
-        let n=plan.ships.count,s=clamp((t-plan.start)/plan.step,0,Double(steps)-1.001),f=Int(s),k=s-Double(f),k2=k*k,k3=k2*k
+        let n=plan.ships.count
+        var first=0,s=0.0,last=steps-1
+        if plan.scenes.isEmpty {s=clamp((t-plan.start)/plan.step,0,Double(steps)-1.001)}
+        else {
+            // Each scene has its own rows, with one before and one after it.
+            let scene=scene(t),rows=steps/plan.scenes.count
+            if plan.scenes[scene].away.contains(i) {return nil}
+            first=scene*rows;last=first+rows-1
+            s=Double(first+1)+clamp((t-Double(scene))/plan.step,0,Double(rows)-3.001)
+        }
+        let f=Int(s),k=s-Double(f),k2=k*k,k3=k2*k
         let share=[(-k3+2*k2-k)/2,(3*k3-5*k2+2)/2,(-3*k3+4*k2+k)/2,(k3-k2)/2]
         var out=SIMD3<Double>.zero
         for r in 0..<4 {
-            let o=(min(steps-1,max(0,f-1+r))*n+i)*3
+            let o=(min(last,max(first,f-1+r))*n+i)*3
             out+=SIMD3(Double(course[o]),Double(course[o+1]),Double(course[o+2]))*share[r]
         }
         return out
     }
+    private func scene(_ t:Double)->Int {max(0,min(plan.scenes.count-1,Int(floor(t))))}
+    /// A little earlier, but in the same scene.
+    private func before(_ t:Double,_ by:Double)->Double {max(plan.scenes.isEmpty ? 0:Double(scene(t)),t-by)}
     private func speed(_ i:Int,_ t:Double)->Double {
-        guard let a=place(i,max(0,t-0.02)),let b=place(i,t) else {return 0}
+        let from=before(t,0.02)
+        guard let a=place(i,from),let b=place(i,max(from+0.02,t)) else {return 0}
         return hypot(a.x-b.x,a.y-b.y)/0.02
     }
     /// Height of the water that a ship feels. Short waves do not move it.
@@ -222,7 +265,7 @@ final class SeaScene {
         let from=swing(h,wind(t)),side=clamp(from/14,-1,1)*clamp((180-abs(from))/14),brace=clamp((180-abs(from))*0.5,0,40)*clamp(from/14,-1,1)
         let full=clamp(cos((from+180+brace)*rad)*1.25,-0.25,1)
         // A turning ship leans outwards.
-        let lean=fort ? 0:clamp(swing(place(i,max(0,t-0.01))?.z ?? h,h)*0.012,-0.05,0.05)
+        let lean=fort ? 0:clamp(swing(place(i,before(t,0.01))?.z ?? h,h)*0.012,-0.05,0.05)
         let roll=atan2(right-left,2*wide)*0.75-side*0.02*(1+size*0.4)-lean+sink*0.2
         let pitch=atan2(bow-aft,2*long)*0.85+sink*0.05
         let turn=simd_quatd(angle:(90-h)*rad,axis:SIMD3(0,1,0))*simd_quatd(angle:pitch,axis:SIMD3(0,0,1))*simd_quatd(angle:roll,axis:SIMD3(1,0,0))
@@ -258,7 +301,7 @@ final class SeaScene {
         let o=next*12
         let row=[at.x,at.y,at.z,birth,go.x,go.y,go.z,life,Double(kind.rawValue),small,big,.random(in:0..<1)]
         for k in 0..<12 {smoke[o+k]=Float(row[k])}
-        next=(next+1)%Self.puffs
+        next=(next+1)%puffs
     }
     private func some()->Double {.random(in:0..<1)}
     private func broadside(_ g:Int,_ when:Double,_ t:Double,_ eye:SIMD3<Double>,_ sound:Bool) {
@@ -282,6 +325,57 @@ final class SeaScene {
             }
         }
         if sound {boom?(far,false)}
+    }
+    /// One gun of every turret that bears, then the shells raise columns of water round the target.
+    private func salvo(_ g:Int,_ when:Double,_ eye:SIMD3<Double>,_ sound:Bool) {
+        let gun=guns[g]
+        guard clock-when<=16,let a=ships[gun.a],let b=ships[gun.b] else {return}
+        let p=plan.ships[gun.a],q=plan.ships[gun.b],dx=b.at.x-a.at.x,dz=b.at.z-a.at.z,gap=max(1,hypot(dx,dz)),aim=atan2(dx,-dz)-a.heading*rad
+        let far=hypot(a.at.x-eye.x,a.at.z-eye.z),near=hypot(b.at.x-eye.x,b.at.z-eye.z),go=SIMD3(dx/gap,0.12,dz/gap)
+        let bearing=(p.barrels ?? []).filter { abs(remainder(aim-$0[3],2*Double.pi))<$0[4] },big=bearing.first?[6] ?? 1
+        for (k,m) in bearing.prefix(6).enumerated() {
+            let at=a.point([m[0]+cos(aim)*m[5],m[1]+m[5]*0.07,m[2]+sin(aim)*m[5]]),late=when+Double(k)*0.09
+            if far<7000 {puff(.flash,at,go*14,late,0.34,4*big,20*big)}
+            for n in 0..<(far<1600 ? 3:1) {
+                let n=Double(n)
+                puff(.smoke,at+go*(n*7*big),go*((46-9*n)*big),late+0.03,9+some()*7,5*big,(26+some()*16)*big)
+            }
+        }
+        if near<6500,clock-when<7 {
+            let size=max(0.45,big),h=b.heading*rad
+            for k in 0..<(big>0.7 ? 4:2) {
+                let over=(some()-0.45)*(130+q.length*0.5),off=(some()-0.5)*q.length*0.9,x=b.at.x+dx/gap*over+sin(h)*off,z=b.at.z+dz/gap*over-cos(h)*off,late=when+2.2+Double(k)*0.12+some()*0.2
+                for j in 0..<9 {
+                    let j=Double(j)
+                    puff(.splash,SIMD3(x+(some()-0.5)*3,1,z+(some()-0.5)*3),SIMD3((some()-0.5)*2,(9+j*2.6)*sqrt(size),(some()-0.5)*2),late,4.2,3.4*size,(9.5-j*0.6)*size)
+                }
+            }
+            if some()<0.16 {
+                let at=b.point([(some()-0.5)*q.length*0.6,q.deck+2,(some()-0.5)*q.beam*0.5])
+                puff(.flash,at,SIMD3(0,6,0),when+2.3,0.5,4,18*size)
+                for j in 0..<3 {puff(.dark,at,SIMD3(go.x*4,9+Double(j)*4,go.z*4),when+2.35,7+some()*4,4,20*size)}
+            }
+        }
+        if sound {boom?(far*0.6,false)}
+    }
+    /// Coal smoke from the funnels.
+    private func steam(_ t:Double,_ from:Double,_ to:Double,_ eye:SIMD3<Double>) {
+        for (i,ship) in plan.ships.enumerated() {
+            guard let funnels=ship.funnels,!funnels.isEmpty,let s=ships[i] else {continue}
+            let d=hypot(s.at.x-eye.x,s.at.z-eye.z)
+            guard d<=4600 else {continue}
+            let speed=speed(i,t)
+            guard ease(speed/90)>=0.2 else {continue}
+            let often=d<1300 ? 6.5:d<2600 ? 2.6:1,wide=d<1300 ? 1:d<2600 ? 1.5:2.2,shift=(Double(i)*0.37).truncatingRemainder(dividingBy:1),fast=speed/plan.pace*1000
+            let aft=SIMD3(-sin(s.heading*rad)*fast,0,cos(s.heading*rad)*fast),small=ship.small==true ? 0.6:1
+            let a=Int(floor(from*often+shift))+1,b=Int(floor(to*often+shift))
+            guard a<=b else {continue}
+            for k in a...b {
+                // Smoke of the last moments starts where the ship was then, so that it trails evenly at any frame rate.
+                let f=funnels[k%funnels.count],born=mix(from,to,some())
+                puff(.dark,s.point([f[0],f[1]+1,0])+aft*(to-born),SIMD3(0,5+some()*2,0),born,8+some()*5,f[2]*0.75*wide,(18+some()*9)*small*wide)
+            }
+        }
     }
     private func burn(_ s:Ship,_ when:Double,_ strength:Double) {
         let p=plan.ships[s.i]
@@ -310,8 +404,13 @@ final class SeaScene {
         let eye=pose.eye
         for (i,g) in guns.enumerated() where t>=g.from && t<g.to {
             let a=Int(floor((from+g.shift)/g.period))+1,b=Int(floor((to+g.shift)/g.period))
-            if a<=b {for k in a...b {broadside(i,Double(k)*g.period-g.shift,t,eye,sound)}}
+            guard a<=b else {continue}
+            for k in a...b {
+                let when=Double(k)*g.period-g.shift
+                if plan.ships[g.a].steel==true {salvo(i,when,eye,sound)} else {broadside(i,when,t,eye,sound)}
+            }
         }
+        steam(t,max(from,to-14),to,eye)
         for (i,ship) in plan.ships.enumerated() {
             guard let fire=ship.fire,let s=ships[i],t>=fire[0],t<=fire[1]+0.05 else {continue}
             let a=Int(floor(from*5))+1,b=Int(floor(to*5))
@@ -331,6 +430,13 @@ final class SeaScene {
         return Pose(at:at,distance:v[0],bearing:v[1],pitch:v[2])
     }
     private func shot(_ t:Double)->Pose {
+        if !plan.scenes.isEmpty {
+            // The camera glides from one view of a phase to the next and cuts between the phases.
+            let k=scene(t),own=plan.shots.filter { Int(floor($0.t ?? 0))==k }
+            guard let n=own.firstIndex(where:{ ($0.t ?? 0)>t }),n>0 else {return own.isEmpty ? pose:seen(own.first { ($0.t ?? 0)>t } == nil ? own.last!:own[0],t)}
+            let a=own[n-1],b=own[n]
+            return seen(a,t).towards(seen(b,t),ease((t-(a.t ?? 0))/((b.t ?? 1)-(a.t ?? 0))))
+        }
         let i=plan.shots.firstIndex { ($0.t ?? 0)>t } ?? plan.shots.count,a=seen(plan.shots[max(0,i-1)],t)
         guard i<plan.shots.count else {return a}
         return a.towards(seen(plan.shots[i],t),ease((t-(plan.shots[i].t ?? 0)+0.32)/0.32))
@@ -352,15 +458,17 @@ final class SeaScene {
         free()
         let sun=atan2(Double(-light.sun.x),Double(light.sun.z)),ship=plan.ships[i]
         let side=[p.z-128,p.z+128,p.z-52,p.z+52].max { cos($0*rad-sun)<cos($1*rad-sun) } ?? 0
-        want=Pose(at:SIMD3(p.x,ship.height*0.3,p.y),distance:ship.length*3.3,bearing:side,pitch:7)
+        want=Pose(at:SIMD3(p.x,ship.height*0.3,p.y),distance:ship.length*(ship.steel==true ? 1.7:3.3),bearing:side,pitch:ship.steel==true ? 9:7)
         tracked=(i,SIMD3(p.x,0,p.y))
     }
-    func zoom(by k:Double) {free();want.distance=clamp(want.distance/k,28,8500)}
+    func zoom(by k:Double) {free();want.distance=clamp(want.distance/k,28,most)}
     func turn(_ bearing:Double,_ pitch:Double) {
         free()
         want.bearing+=bearing;want.pitch=clamp(want.pitch+pitch,1.5,87)
     }
-    var widest:Bool {want.distance>=8400}
+    /// The camera keeps within this distance.
+    private var most:Double {plan.scenes.isEmpty ? 8500:12000}
+    var widest:Bool {want.distance>=most*0.988}
     var closest:Bool {!follows && want.distance<60}
 
     private func steer(_ t:Double,_ dt:Double,_ playing:Bool,_ input:PadInput) {
@@ -372,14 +480,14 @@ final class SeaScene {
             func apply(_ p:inout Pose) {
                 p.at+=step;p.bearing+=input.turn.dx*dt*70
                 p.pitch=clamp(p.pitch-input.turn.dy*dt*45,1.5,87)
-                p.distance=clamp(p.distance*exp(-input.zoom*dt*1.6),28,8500)
+                p.distance=clamp(p.distance*exp(-input.zoom*dt*1.6),28,most)
             }
             apply(&pose);apply(&want)
             if input.move != .zero {tracked=nil}
         }
         if follows {
             want=shot(t)
-            if !still {want.bearing+=5*sin(clock*0.07)}
+            if !still {want.bearing+=(plan.scenes.isEmpty ? 5:2)*sin(clock*0.07)}
         }else if let ship=tracked,let p=place(ship.ship,t) {
             let now=SIMD3(p.x,0,p.y),by=now-ship.at
             pose.at+=by;want.at+=by
@@ -397,6 +505,18 @@ final class SeaScene {
         time=t
         let (size,storm,dark)=weather(t)
         ships=plan.ships.indices.map { state($0,t,size) }
+        let cut = !plan.scenes.isEmpty && scene(t) != scene(lastT)
+        if cut {
+            cutAt=clock
+            if follows {placed=false}
+            else if lastT>=0,tracked.flatMap({ ships[$0.ship] })==nil,let first=plan.shots.first(where:{ Int(floor($0.t ?? 0))==scene(t) }) {
+                // A free view stays with the battle when the scene changes.
+                tracked=nil
+                pose.at=seen(first,t).at;want.at=pose.at
+            }
+        }
+        let left=floor(t)+1-t
+        veil=plan.scenes.isEmpty || !playing || still ? 0:1-min(1,0.05+(clock-cutAt)/0.7,t<Double(plan.scenes.count-1) ? 0.05+left/0.02:1)
         steer(t,dt,playing,input)
         var eye=pose.eye
         eye.y=max(eye.y,swell(eye.x,eye.z,size)+3.2)
@@ -408,7 +528,7 @@ final class SeaScene {
         light.eye=SIMD3(Float(eye.x),Float(eye.y),Float(eye.z));light.time=Float(clock)
         light.rain=Float(ease((t-plan.gale-0.15)/0.4))
         // A jump in time clears the air and lets the smoke of the last half minute rise at once.
-        let jumped=lastT<0 || t<lastT-0.001 || t>lastT+0.25
+        let jumped=lastT<0 || cut || t<lastT-0.001 || t>lastT+0.25
         if jumped {
             for i in stride(from:0,to:smoke.count,by:12) {smoke[i+3] = -1e6;smoke[i+7]=0}
             fight(t,clock-45,clock,false)
@@ -425,12 +545,14 @@ final class SeaScene {
         if dark>0 {
             for (i,ship) in plan.ships.enumerated() {
                 guard let fire=ship.fire,let s=ships[i],t>fire[0],t<min(ship.blast ?? 99,fire[1]+0.05),light.flash<0.05 else {continue}
-                light.flash=Float(dark*0.9*ease((t-fire[0])/(fire[1]-fire[0])*1.6)*(0.85+0.15*sin(clock*9)*sin(clock*5.3)))
+                light.flash=Float(dark*(plan.scenes.isEmpty ? 0.9:0.45)*ease((t-fire[0])/(fire[1]-fire[0])*1.6)*(0.85+0.15*sin(clock*9)*sin(clock*5.3)))
                 light.flashAt=SIMD3(Float(s.at.x),Float(s.at.z),85)
             }
         }
         lastT=t
+        for i in plan.ships.indices where plan.ships[i].steel==true {train(i,t,dt,jumped)}
         fleet(t,eye,target,far,size,dark,playing)
+        wrecks(t);search(t,dark)
         // One shadow map around the ship or place in view
         shadowView=nil;light.shadowOn=0
         if far<900,storm<0.7 {
@@ -445,9 +567,24 @@ final class SeaScene {
         frame+=1
     }
 
+    /// Turrets follow the ship they fire at, or are about to, slowly.
+    private func train(_ i:Int,_ t:Double,_ dt:Double,_ jumped:Bool) {
+        guard let s=ships[i] else {return}
+        var foe:Ship?
+        for g in guns where g.a==i && t>g.from-0.12 && t<g.to+0.03 {if let b=ships[g.b],foe==nil || t<g.to {foe=b}}
+        var now=trained[i]
+        if let foe {
+            let a=atan2(foe.at.x-s.at.x,s.at.z-foe.at.z)-s.heading*rad
+            now.aim=jumped || now.k<0.02 ? a:now.aim+remainder(a-now.aim,2*Double.pi)*(1-exp(-dt*1.6))
+        }
+        let on=foe==nil ? 0.0:1
+        now.k=jumped ? on:mix(now.k,on,1-exp(-dt*1.2))
+        trained[i]=now
+    }
+
     private func fleet(_ t:Double,_ eye:SIMD3<Double>,_ target:SIMD3<Double>,_ far:Double,_ size:Double,_ dark:Double,_ playing:Bool) {
         for k in berths.keys {berths[k]?.removeAll(keepingCapacity:true)}
-        flags.removeAll(keepingCapacity:true);lanterns.removeAll(keepingCapacity:true);wakes.removeAll(keepingCapacity:true)
+        flags.removeAll(keepingCapacity:true);lanterns.removeAll(keepingCapacity:true);beams.removeAll(keepingCapacity:true);wakes.removeAll(keepingCapacity:true)
         light.marksAt=SIMD4(Float(target.x),Float(target.z),Float(1/clamp(far*2.6,420,5200)),0)
         let planes=Self.planes(through),gale=plan.gale
         func flag(_ s:Ship,_ p:[Double],_ size:Double,_ cell:Int,_ seed:Double) {
@@ -464,10 +601,22 @@ final class SeaScene {
                 let pace=playing ? 1:0.75,slow=1-0.65*ease((t-began[i]+0.1)/0.4)*ease((gale-0.6-t)/0.4),h=s.heading*rad
                 wakes+=[Float(s.at.x),Float(s.at.z),Float(sin(h)),Float(-cos(h)),Float(ship.length),Float(ship.beam),Float(mix(0.6*pace*slow*going,0.3,ease((t-gale-0.2)/0.4))),Float(clamp(size*0.5)+(s.afloat ? 2:0))]
             }
-            let middle=SIMD4(s.at.x,s.at.y+ship.height*0.4,s.at.z,1),visible=planes.allSatisfy { simd_dot($0,middle) > -ship.height*1.1 }
-            guard visible || hypot(s.at.x-target.x,s.at.z-target.z)<230 else {continue}
+            let steel=ship.steel==true,round=steel ? ship.length*0.6:ship.height*1.1
+            let middle=SIMD4(s.at.x,s.at.y+ship.height*0.4,s.at.z,1),visible=planes.allSatisfy { simd_dot($0,middle) > -round }
+            guard visible || hypot(s.at.x-target.x,s.at.z-target.z)<(steel ? 330:230) else {continue}
             var detail=d<1500 ? 1:0
-            if d<520,visible,fine>0 {detail=2;fine-=1}
+            if d<(steel ? 750:520),visible,fine>0 {detail=2;fine-=1}
+            if steel,let model=ship.model {
+                let q=s.turn.vector,(aim,k)=trained[i]
+                if detail==0,d<2600 {detail=1}
+                berths[Berth(name:model,detail:detail,steel:true),default:[]]+=[s.at.x,s.at.y,s.at.z,0,q.x,q.y,q.z,q.w,aim,k,min(1,harm(i,t)*1.6),0].map(Float.init)
+                guard d<4200 else {continue}
+                let colours=plan.ensigns[ship.army],seed=Double(i)*1.7,small=ship.small==true,german=ship.german==true,size=small ? 2.4:4.6
+                flag(s,ship.ensign,size,colours,seed)
+                if d<1500,!small,!german {flag(s,ship.jacks[0],size*0.6,plan.jack,seed+1)}
+                if let m=ship.lead {flag(s,[ship.tops[m][0],ship.tops[m][1]+0.6],size*0.7,german ? colours:ship.colours,seed+3)}
+                continue
+            }
             let fought=ease((t-began[i]+0.25)/0.4),storm=ease((t-gale)/0.6),running=t>plan.flight[0] && !british && ship.struck==nil && t<plan.flight[1]
             let course=british ? (1-fought)*(1-storm):running ? 0.8:0.06
             let top=mix(1,0.42,storm)*(ship.struck.map { t>$0+0.3 } ?? false ? 0.75:1),gallant=(british ? 1-fought*0.9:0.8*(1-fought))*(1-storm)
@@ -497,6 +646,30 @@ final class SeaScene {
             if let m=ship.lead,m<ship.tops.count,down[m+1]==0,down[m+4]==0 {
                 flag(s,[ship.tops[m][0],ship.tops[m][1]+0.3],ship.length*0.055,british ? ship.colours:colours,seed+3)
             }
+        }
+    }
+
+    /// Steel ships that blew up break in two and go down. Some stand on the bottom with bow and stern out of the water.
+    private func wrecks(_ t:Double) {
+        for (i,ship) in plan.ships.enumerated() {
+            guard ship.steel==true,let model=ship.model,let blast=ship.blast,t>=blast,t<=(ship.stands==true ? floor(blast)+1:blast+0.32),let p=place(i,blast-0.002),
+                  plan.scenes.isEmpty || scene(t)==scene(blast) else {continue}
+            let stands=ship.stands==true,k=ease((t-blast)/(stands ? 0.2:0.3)),s=sin(p.z*rad),c=cos(p.z*rad)
+            for half in [1.0,-1] {
+                let up=half*k*(stands ? 66:48)*rad,arm=ship.length*0.25*half
+                let turn=simd_quatd(angle:(90-p.z)*rad,axis:SIMD3(0,1,0))*simd_quatd(angle:up,axis:SIMD3(0,0,1))*simd_quatd(angle:k*0.3*half,axis:SIMD3(1,0,0))
+                let deep=stands ? ship.length*0.02*k:-ship.length*0.62*k*k,side=arm*(1-0.25*k),v=turn.act(SIMD3(arm,0,0)),q=turn.vector
+                berths[Berth(name:model,detail:1,steel:true,half:true),default:[]]+=[p.x+s*side-v.x,deep-v.y,p.y-c*side-v.z,half,q.x,q.y,q.z,q.w,0,0,1,0].map(Float.init)
+            }
+        }
+    }
+    private func search(_ t:Double,_ dark:Double) {
+        guard dark>0 else {return}
+        for b in plan.beams where t>=b[0] && t<b[1] {
+            guard let p=ships[Int(b[2])],let q=ships[Int(b[3])],let lamp=plan.ships[p.i].funnels?.first else {continue}
+            let from=p.point([lamp[0],plan.ships[p.i].deck+9,0])
+            beams+=[from.x,from.y,from.z,dark,q.at.x,6,q.at.z,0].map(Float.init)
+            if light.flash<0.05 {light.flash=Float(0.5*dark);light.flashAt=SIMD3(Float(q.at.x),Float(q.at.z),60)}
         }
     }
 

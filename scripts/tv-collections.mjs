@@ -258,13 +258,14 @@ await save('privacy',policy.map(html=>{
 await save('battles',battles)
 // Where a ship is at every twentieth of a phase: x, y and heading. Ships alongside each other stand a little apart, as on the web map.
 const STEPS=20,APART=2
-function course({units,sea,phases},fleet){
+// A name is translated only where the battle says so: HMS Defence is not Verteidigung.
+function course({units,sea,phases,de={}},fleet){
   const tracks=units.map(()=>[])
   for(let i=0;i<=(phases.length-1)*STEPS;i++)fleet.at(i/STEPS,APART).forEach((at,k)=>{if(at)tracks[k].push(...[at.x,at.y,at.h].map(v=>Math.round(v*10)/10))})
   const known=new Set(sea.views.map(v=>v[0]))
   return i=>{
     const {label,struck,flag,code}=sea.ships[i]
-    return {track:tracks[i],struck,label:pair(label),weight:(flag?3:0)+({'Three-decker':2,'Two-decker':1}[units[i][1]]||0)+(known.has(code)?4:0)}
+    return {track:tracks[i],struck,label:[label,de[label]||label],weight:(flag?3:0)+({'Three-decker':2,'Two-decker':1,Battleship:1.5,Battlecruiser:2,Cruiser:.5}[units[i][1]]||0)+(known.has(code)?4:0)}
   }
 }
 const atSea=[]
@@ -301,7 +302,7 @@ for(const {id} of battles){
   ]
   const names=units.map(u=>u[2])
   await save('battle-'+id,{
-    start:data.start,campaign:!!data.campaign,music:!!data.music,gain:data.gain??1,sea:sea&&{printed:sea.printed,keep:sea.keep,steps:STEPS},height:plan.height,image,grid,sources,
+    start:data.start,campaign:!!data.campaign,music:!!data.music,gain:data.gain??1,sea:sea&&{printed:sea.printed,keep:sea.keep,steps:STEPS,frames:sea.frames,ink:sea.ink},height:plan.height,image,grid,sources,
     armies:data.armies.map((name,i)=>({name:say(name),color:data.colours[i],command:data.commands[i]?say(data.commands[i]):null})),
     phases:phases.map(([time,name,note])=>({time:say(time),name:say(name),note:say(note)})),
     troops:units.map(([army,type,name,path,square,until],i)=>{

@@ -4,12 +4,14 @@ import {mkdir,readFile,writeFile as write} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import {build} from 'vite'
 import {loadBattle} from '../src/battles/index.js'
+import {sceneFleet} from '../src/seaScenes.js'
 
 const src=fileURLToPath(new URL('../src/',import.meta.url))
 // What the website keeps to itself in these files.
 const inner={'shipModel.js':'export {classes}','seaLight.js':'export {hours}','seaView.js':`export {T,seaMaterial,skyMaterial,seaMesh,flagLocker,wakes,rainfall,lanterns,seaLight,shipYard,pointsOf,seaSmoke,seaLand,shoalsOf}
 export {classes,modelOf,lookOf} from './shipModel.js'
-export {hours,waves} from './seaLight.js'`}
+export {hours,waves} from './seaLight.js'
+export {isSteel,steelYard,steelPoints} from './steelShip.js'`}
 
 /** A small picture with the few drawing commands that the flags and shoals use. */
 class Paint {
@@ -71,7 +73,7 @@ async function sources(){
 // Metal ---------------------------------------------------------------------------
 const lightFields=[['float4x4','projectionMatrix'],['float4x4','viewMatrix'],['float4x4','uShadowFrom'],...['uSun','uSunColour','uZenith','uHorizon','uEye','uFlashAt'].map(n=>['float3',n]),
   ['float4','uWave',6],['float4','uMarksAt'],['float4','uShoalAt'],['float2','uWind'],...['uTime','uCloud','uHaze','uSwell','uFlash','uShadowOn','uRain'].map(n=>['float',n])]
-const kitFields=[['float3','uPivot',5],['float','uPorts',5],['float','uLength'],['float','uWaist'],['float','uUpper']]
+const kitFields=[['float3','uPivot',5],['float','uPorts',5],['float','uLength'],['float','uWaist'],['float','uUpper'],['float','uTop']]
 const textures={uNoise:['texture2d<float>',0,'tiled'],uShadow:['depth2d<float>',1,'nearby'],uMarks:['texture2d<float>',2,'edged'],uShoal:['texture2d<float>',3,'edged'],uSheet:['texture2d<float>',4,'edged']}
 const types={float:'float',vec2:'float2',vec3:'float3',vec4:'float4',int:'int',mat4:'float4x4'}
 const list=(source,word)=>[...source.matchAll(new RegExp('(flat )?'+word+' (\\w+) ([^;]+);','g'))].flatMap(([,flat,type,names])=>names.split(',').map(n=>({flat:!!flat,type:types[type],name:n.trim()})))
@@ -131,6 +133,17 @@ fragment float4 ${name}Ink(Out in [[stage_in]],bool front [[front_facing]],${poi
 }
 }
 `
+}
+// A beam goes from the lamp to the ship it has found. The website turns one cone for each, which takes matrices the app does not have.
+const beam={
+  vertexShader:`attribute vec3 position;attribute vec4 iFrom,iTo;varying float vK,vPower;varying vec3 vN,vV;
+void main(){
+  vec3 a=iTo.xyz-iFrom.xyz;float far=length(a);a/=far;
+  vec3 s=normalize(cross(a,vec3(0.,1.,0.))),t=cross(s,a),p=iFrom.xyz+(s*position.x+t*position.y)*far*.045+a*position.z*far;
+  vK=position.z;vPower=iFrom.w;vN=normalize(s*position.x+t*position.y);vV=normalize(uEye-p);
+  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+}`,
+  fragmentShader:'varying float vK,vPower;varying vec3 vN,vV;void main(){gl_FragColor=vec4(vec3(.8,.88,1.)*pow(abs(dot(normalize(vN),normalize(vV))),2.)*mix(.5,.13,vK)*vPower,1.);}'
 }
 // The light functions that a vertex shader never calls would need textures there.
 const vertexOnly=s=>s
@@ -199,6 +212,19 @@ export async function packSea(out,battles,shaders){
       if(lines)await writeFile(out+'/sea/'+file+'.rope',weave(lines.geometry,rope))
       kits.push({name,detail,pivots:u.uPivot.value.flatMap(p=>[p.x,p.y,p.z]),ports:u.uPorts.value,length:u.uLength.value,waist:u.uWaist.value,upper:u.uUpper.value})
     }
+    // Steel ships: one model for each class that sails in a battle.
+    const steelHull=[[f3,'position'],[f3,'normal'],['float2','uv'],['colour','aColour'],['float','aKind'],['float4','aMount']],steelRope=[[f3,'position'],['colour','aColour']]
+    const own={value:null},steel=M.steelYard(scene,light,1,own,own),classes=new Set(battles.flatMap(b=>b.sea.ships.map(s=>s.kind)).filter(M.isSteel)),plates={}
+    for(const name of out?classes:['lion'])for(const detail of [0,1,2]){
+      added.length=0
+      steel.add(name,detail,{x:0,y:0,z:0,q:{x:0,y:0,z:0,w:1}})
+      const [body,lines]=added,file=name+detail
+      plates.hull??=body.material;if(lines)plates.rope??={vertexShader:'#define LINES\n'+lines.material.vertexShader,fragmentShader:lines.material.fragmentShader}
+      await writeFile(out+'/sea/'+file+'.hull',weave(body.geometry,steelHull))
+      await writeFile(out+'/sea/'+file+'.index',words(body.geometry.index.array))
+      if(lines)await writeFile(out+'/sea/'+file+'.rope',weave(lines.geometry,steelRope))
+      kits.push({name,detail,steel:true,pivots:[],ports:[],length:body.material.uniforms.uLength.value,waist:0,upper:0,top:body.material.uniforms.uTop.value})
+    }
     const grid=M.seaMesh(150,170)
     await writeFile(out+'/sea/water.mesh',floats(grid.attributes.position.array));await writeFile(out+'/sea/water.index',words(grid.index.array))
     const noise=light.uniforms.uNoise.value.image
@@ -214,6 +240,9 @@ export async function packSea(out,battles,shaders){
       code+=metal('water',M.seaMaterial(light,marks,{uShoal:{},uShoalAt:{}}),corner)+metal('sky',M.skyMaterial(light),corner)
       code+=metal('hull',model.hull,hull,berth,{ship:true})+metal('rope',model.rope,rope,berth,{ship:true})
       code+=metal('flag',flag.material,[[f3,'position'],['float2','uv']],[['float4','iAt'],['float2','iWhat']])
+      const berthed=['iPlace','iTurn','iState'].map(n=>['float4',n])
+      code+=metal('steel',plates.hull,steelHull,berthed,{ship:true})+metal('stay',plates.rope,steelRope,berthed,{ship:true})
+      code+=metal('beam',beam,corner,[['float4','iFrom'],['float4','iTo']])
       M.wakes(light,1,8);code+=metal('wake',last().material,corner,[['float4','iAt'],['float4','iForm']],{flip:true})
       M.rainfall(scene,light);code+=metal('rain',last().material,[[f3,'position'],['float','aEnd']])
       M.lanterns(scene,light,1);code+=metal('lantern',last().material,[['float4','position']],[],{points:true})
@@ -225,17 +254,35 @@ export async function packSea(out,battles,shaders){
       if(old!==code)await writeFile(shaders,code)
     }
     const flagName=n=>{if(!(n in M.flagOf))throw Error('Unknown flag '+n);return M.flagOf[n]}
-    // A battle in scenes with steel ships stays on its map there.
-    for(const data of out?battles.filter(b=>!b.sea.scenes):[]){
-      const {sea,units,barrages}=data,{metres,ships}=sea,height=data.plan.height,file=out+'/battle-'+data.id,step=.02
+    for(const data of out?battles:[]){
+      const {sea,units,barrages}=data,{ships,scenes}=sea,metres=scenes?1:sea.metres,height=scenes?1200:data.plan.height,file=out+'/battle-'+data.id,step=.02
       const {approach=[0,0],flight=[99,99],gale=99,ensigns=['white','french','spanish'],jack='jack',nations=[0,1,2],flags={}}=sea
-      const fleet=data.fleet,start=data.start,steps=Math.round((data.phases.length-1)/step)+1,course=new Float32Array(steps*ships.length*3),held=ships.map(()=>null)
+      const start=data.start,held=ships.map(()=>null)
+      let course,fleet=data.fleet
+      if(scenes){
+        // Every phase is a scene in its own waters, so each has rows of its own, with one more before and after for the curves.
+        const rows=Math.round(1/step)+3,n=ships.length*3
+        fleet=sceneFleet(data)
+        course=new Float32Array(scenes.length*rows*n)
+        scenes.forEach((_,k)=>{
+          const row=j=>(k*rows+j)*n
+          held.fill(null)
+          for(let j=1;j<rows-1;j++)fleet.at(k+Math.min(1-1e-7,(j-1)*step+1e-7)).forEach((at,i)=>{
+            if(at)held[i]=[at.x-600,at.y-600,held[i]?held[i][2]+((at.h-held[i][2])%360+540)%360-180:at.h]
+            if(held[i])course.set(held[i],row(j)+i*3)
+          })
+          for(let c=0;c<n;c++){course[row(0)+c]=2*course[row(1)+c]-course[row(2)+c];course[row(rows-1)+c]=2*course[row(rows-2)+c]-course[row(rows-3)+c]}
+        })
+      }else{
+      const steps=Math.round((data.phases.length-1)/step)+1
+      course=new Float32Array(steps*ships.length*3)
       for(let s=0;s<steps;s++)fleet.at(start+s*step).forEach((at,i)=>{
         const was=held[i]
         // A ship that is gone keeps her last place. Headings run on without a jump at north.
         if(at)held[i]=[(at.x-600)*metres,(at.y-height/2)*metres,was?was[2]+((at.h-was[2])%360+540)%360-180:at.h]
         course.set(held[i],(s*ships.length+i)*3)
       })
+      }
       await writeFile(file+'.course',Buffer.from(course.buffer))
       added.length=0
       M.seaLand(scene,light,sea,ships,units,{metres,height})
@@ -246,8 +293,15 @@ export async function packSea(out,battles,shaders){
       const number=Object.fromEntries(units.map((u,i)=>[u,i])),code=Object.fromEntries(ships.map((s,i)=>[s.code,i])),at=p=>typeof p==='string'?{ship:code[p]}:{x:(p[0]-600)*metres,z:(p[1]-height/2)*metres}
       await writeFile(file+'.sea.json',JSON.stringify({
         step,start,gale,approach,flight,wind:sea.wind,winds:sea.winds,anchored:!!sea.anchored,lanterns:!!sea.lanterns,coast:!!coast,shoal:shoal?[shoal.width,shoal.height]:null,size:[1200*metres,height*metres],
+        pace:sea.pace??null,scenes:scenes?.map(s=>({away:(s[6]||'').split(' ').filter(Boolean).map(c=>code[c])})),beams:sea.beams?.map(([from,to,a,b])=>[from,to,code[a],code[b]]),
         nations,ensigns:ensigns.map(flagName),jack:flagName(jack),waves:M.waves(sea.swell).map(w=>w.slice(0,4)),sky:sea.sky,moon:sea.moon??null,
         ships:ships.map((s,i)=>{
+          if(M.isSteel(s.kind)){
+            const p=M.steelPoints(s.kind)
+            return {model:s.kind,steel:true,small:p.small,german:p.german,stands:!!s.stands,scale:1,army:s.army,look:0,big:false,schooner:false,hulk:false,wreck:false,bare:false,until:units[i][5]??null,masts:Array(7).fill(null),
+              struck:null,blast:s.blast??null,sinking:s.sinking??null,fire:s.fire??null,lead:s.flag?+(s.flag==='Admiral'):null,colours:s.flag?flagName(flags[s.code]||'george'):0,label:[s.label,data.de?.[s.label]||s.label],
+              length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:[],tops:p.masts,ensign:p.ensign,staff:p.staff,jacks:p.jack,funnels:p.funnels,barrels:p.guns.map(g=>[g.x,g.y,g.z,g.dir,g.reach,g.out,g.size])}
+          }
           const p=M.pointsOf(s.kind),[model,scale]=M.modelOf[s.kind],m=s.masts
           return {model:s.kind==='fort'?null:model,scale,army:s.army,look:M.lookOf[s.look]??0,big:s.kind>=50,schooner:s.kind==='schooner'||s.kind==='gunboat',hulk:!!s.hulk,wreck:!!s.wreck,bare:!!s.bare,until:units[i][5]??null,
             masts:['b','f','m','z','ft','mt','zt'].map(k=>m[k]??null),struck:s.struck??null,blast:s.blast??null,sinking:s.sinking??null,fire:s.fire??null,
