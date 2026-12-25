@@ -171,7 +171,7 @@ def coasts(land):
                             shape = around if path.parent.name == 'reformation' and key != 'land' else main.simplify(step)
                             item[i] = item[i][:len(item[i]) % 2] + pack(shape.exterior.coords, unit)
                         # Holes left by the bases and the buffer zone of today.
-                        elif path.parent.name in ('france', 'napoleon', 'sevenyears') and width < .3: gone.append(i)
+                        elif path.parent.name in ('france', 'sevenyears') and width < .3: gone.append(i)
                     for i in reversed(gone): del item[i]
                 for value in item: walk(value, key)
         walk(data)

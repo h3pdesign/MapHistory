@@ -55,6 +55,22 @@ def smooth(line):
     return LineString(points)
 def rings(area,tolerance,unit,least):
     return [pack(r.coords,unit) for p in parts(area.simplify(tolerance),'Polygon') if p.area>least for r in [p.exterior,*p.interiors]]
+def join(arcs,ring):
+    """The numbered lines of a ring, ~n backwards, as one line in steps, like joinArcs in src/arcs.js."""
+    points=[]
+    for n in ring:
+        line=np.cumsum(np.array(arcs[n if n>=0 else ~n]).reshape(-1,2),axis=0)
+        if n<0:line=line[::-1]
+        points+=line[1 if points else 0:].tolist()
+    return pack(points,1)
+def napoleon(root,year,name='map'):
+    """The states of one year from public/napoleon as [group,English,German,longitude,latitude,rings]. The rings are lines in
+    steps of 1/1000 degree, with the name detail in 1/10000. A ring within another is a hole."""
+    read=lambda n:json.load(open(root/f'public/napoleon/{n}.json'))
+    data,drawn=read('map'),read(name)
+    at=next(i for i,(_,first,last,*_) in enumerate(data['stages']) if first<=year<=last)
+    areas=[r[5] for r in data['sheets'][at]['states']] if name=='map' else drawn['sheets'][at]['states']
+    return [[*r[:5],[join(drawn['arcs'],ring) for ring in rings]] for r,rings in zip(data['sheets'][at]['states'],areas)]
 def share(periods):
     """Outlines that stay the same from one date to another stand in the file once, in 1/1000 degree. The realms hold their numbers."""
     known={}

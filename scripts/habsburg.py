@@ -3,8 +3,8 @@
 Usage: python3 scripts/habsburg.py SOURCES   (needs NumPy and Shapely 2.1, takes about ten minutes; years of stages after SOURCES build only these)
 
 SOURCES holds the same files as for scripts/prussia.py, whose functions fit, round and write the borders:
-Cliopatria with the finer borders of scripts/europe.py (stages before 1805), HistoGIS (from 1815) and Natural Earth. The stage
-of 1812 comes from public/napoleon. Where Cliopatria differs from the dates in the literature, correct() mends it.
+Cliopatria with the finer borders of scripts/europe.py (stages before 1805), HistoGIS (from 1815) and Natural Earth. The stages
+of 1807 and 1812 come from public/napoleon. Where Cliopatria differs from the dates in the literature, correct() mends it.
 Cliopatria draws the Habsburg lands as one or two areas. The lands of the Bohemian and the Hungarian crown are cut out
 of them along the borders that both kingdoms had before 1526. From 1815 every crown land has its own border.
 Writes public/habsburg, described in src/realmsMap.js.
@@ -397,25 +397,15 @@ def late(year):
     label = {0: ('Austrian Empire', 'Kaisertum Österreich') if year < 1867 else ('Austria-Hungary', 'Österreich-Ungarn')}
     return [[area, *label.get(tint, ('', '')), (15.3, 47.75), tint] for area, tint in own] + others
 
-def before1809(around):
-    """Austria between the treaties of Pressburg and Schönbrunn: without Tyrol, Further Austria and Venetia, but with Salzburg and
-    the lands on the Adriatic it had before 1797. The neighbours are those of 1812, where they had not yet joined France."""
-    old = states[1796]['Habsburg Monarchy'] - box(5, 42, 12.45, 45.5) - box(5, 45, 10.4, 49) - (crownland('Gefürstete Grafschaft Tirol mit dem Lande Vorarlberg').buffer(.03) - salzburg)
-    whole = solid(unary_union([p for p in parts(solid(old | salzburg)) if p.area > .02]))
-    early = [[states[1799]['Batavian Republic'], 'Holland', 'Holland', None, 8], [states[1799]['Revolutionary Roman Republic'], 'Papal States', 'Kirchenstaat', None, 7]]
-    # The later Illyrian Provinces on the coast belonged to the Kingdom of Italy.
-    return whole, early + [[r[0], 'Kingdom of Italy', 'Königreich Italien', None, r[4]] if r[1] in ('Illyrian Provinces', 'Kingdom of Italy') else r for r in around]
-
 def around1812(year):
     rows = []
-    for area, (kind, en, de, x, y, *_) in base.drawn('napoleon', lambda n, head: str(n)).values():
+    for area, (kind, en, de, x, y, *_) in base.european(1808 if year == 1807 else year):
         if area.intersects(core): rows.append([area, en, de, (x, y), 0 if en in ('Austria', 'Austrian Empire') else 6 + sum(map(ord, en)) % 6])
     assert any(r[4] == 0 for r in rows), [r[1] for r in rows]
     # The same crowns as in 1850. Galicia and what remains is left over.
     first = [r for r in rows if r[4] == 0]
     whole = solid(unary_union([r[0] for r in first]))
     around = [r for r in rows if r[4] != 0]
-    if year == 1807: whole, around = before1809(around)
     split = []
     for en, de, tint, where, area in (('Bohemia', 'Böhmen', 2, (14.6, 49.75), kingdoms['Kingdom of Bohemia'].buffer(.12) - austria - kingdoms['Kingdom of Hungary']), ('Hungary', 'Ungarn', 3, (19.6, 47.2), kingdoms['Kingdom of Hungary'].buffer(.12) - austria), ('Galicia', 'Galizien', 4, (23, 49.6), box(18.9, 47.2, 27.5, 54))):
         part = solid(whole & area); whole = solid(whole - part)

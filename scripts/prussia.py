@@ -18,7 +18,7 @@ from multiprocessing import get_context
 from pathlib import Path
 import numpy as np
 import shapely
-from realms import ZONE
+from realms import ZONE, napoleon
 from shapely.geometry import LineString, Polygon, box, shape
 from shapely.ops import linemerge, polygonize, unary_union
 
@@ -299,17 +299,13 @@ def write(name, data):
 def unpack(flat, unit):
     points = np.cumsum(np.array(flat).reshape(-1, 2), 0) / unit
     return Polygon(points) if len(points) > 3 else Polygon()
-def drawn(folder, wanted):
-    """States of another drawn map. Rings inside rings are holes."""
-    heads = json.load(open(root / f'public/{folder}/map.json'))['states']
-    fine = json.load(open(root / f'public/{folder}/detail.json'))
-    fine = fine['states'] if isinstance(fine, dict) else fine
-    found = {}
-    for n, (head, flat) in enumerate(zip(heads, fine)):
+def european(year):
+    """The states of a year from 1800 to 1815 from public/napoleon, each with its row. Rings inside rings are holes."""
+    found = []
+    for row in napoleon(root, year, 'detail'):
         area = Polygon()
-        for ring in flat: area = area.symmetric_difference(shapely.make_valid(unpack(ring, 10000)))
-        name = wanted(n, head)
-        if name and not area.is_empty: found[name] = (solid(area) & window, head)
+        for ring in row[5]: area = area.symmetric_difference(shapely.make_valid(unpack(ring, 10000)))
+        if not area.is_empty: found.append((solid(area) & window, row))
     return found
 
 # The lands of one stage as [area, English name, German name, place of the name, tint]. An entry takes what those above leave.
@@ -325,8 +321,8 @@ def histogis(rows, day, first, last='~'):
 def modern(stage):
     year = stage[0]
     if year == 1812:
-        found, lines = drawn('napoleon', lambda n, head: f'{n}'), []
-        for area, (kind, en, de, x, y, *_) in found.values():
+        lines = []
+        for area, (kind, en, de, x, y, *_) in european(1812):
             if area.intersects(core): lines.append([area, en, de, (x, y), 0 if en == 'Prussia' else 6 + sum(map(ord, en)) % 6])
         return sorted(lines, key=lambda r: r[4] != 0)
     rows = []
