@@ -88,6 +88,21 @@ final class DrawnMap {
     func press(_ part:MapPart) {if let key=part.press {engine.press(key)}}
     func play(_ hunt:AtlasData.Hunt) {engine.play(hunt.file,hunt.id)}
     func person(_ key:String,_ work:String?) {engine.person(key,work)}
+    /// Pictures of the vessels of the expeditions, by their names, sizes and the way they face.
+    private(set) var ships:[String:CGImage]=[:]
+    @ObservationIgnored private var ordered=Set<String>()
+    /// A picture at least as wide as wanted, in pixels, or another one until that arrives.
+    func ship(_ name:String,left:Bool,wide:Double)->CGImage? {
+        let sizes=[512,256,128],size=sizes.last { Double($0)>=wide } ?? 512,look=ShipSize.look
+        func key(_ size:Int)->String {name+(left ? "<":">")+look+String(size)}
+        let made=key(size)
+        if let ready=ships[made] {return ready}
+        // Nothing may change while a view is drawn.
+        if ordered.insert(made).inserted {
+            engine.ship(name,wide:size,left:left,style:look) { image in Task { @MainActor in DrawnMap.shared.ships[made]=image } }
+        }
+        return sizes.lazy.compactMap { self.ships[key($0)] }.first
+    }
     func closeCard() {if card != nil {card=nil;engine.closeCard()}}
     func pick(_ found:@escaping @MainActor @Sendable (Bool)->Void) {
         engine.pick { hit in Task { @MainActor in found(hit) } }

@@ -21,6 +21,8 @@ import {hasEmpire,withEmpire} from '../empireBorder.js'
 import {highlight,nearby,routeCard} from '../routeCard.js'
 import {spotAt,townAt,townCard} from '../townCard.js'
 import {voyages} from '../voyages.js'
+import {shipPicture} from '../ships.js'
+import {shipControls} from '../shipSize.js'
 import {begin,course,graticule,read} from '../vectorMap.js'
 
 const native=globalThis.native,make=(tag,text='',name='')=>Object.assign(document.createElement(tag),{textContent:text,className:name})
@@ -104,6 +106,10 @@ function outside([west,south,east,north,from=0],{projection,globe,lon,lat,w,h}){
   ctx.clip('evenodd')
 }
 
+// The app has the choices for the size and the look of the ships.
+const [{children:[,,size]},{children:[,look]}]=shipControls().children
+let sized,styled
+
 // Draws one view. Lengths are in points of the web page, dpr is their size in pixels.
 export function picture(next){
   if(next.lang!==language)setLanguage(next.lang)
@@ -125,6 +131,9 @@ export function picture(next){
   frame=next
   renew()
   const {w,h,dpr,globe,lon,lat,tilt,scale,alpha,noRoutes,noRoads,europeRoads,noSmall,rails,faiths,zoom,river,history,foot}=frame,cold=frame.ice?.length?frame.ice:null,years=history?frame.years:null,layer=layerOf(frame.chart)
+  globalThis.devicePixelRatio=dpr
+  if(next.shipSize!==sized){sized=size.value=next.shipSize;size.oninput()}
+  if(next.shipStyle!==styled){styled=look.value=next.shipStyle;look.onchange()}
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
   ctx.setTransform(dpr,0,0,dpr,0,0)
   showIce(cold)
@@ -134,7 +143,7 @@ export function picture(next){
   const projection=globe?geoOrthographic().rotate([-lon,-lat]):geoProjection((a,b)=>{const [x,y]=geoNaturalEarth1Raw(a,b);return [x,y*Math.cos(tilt)]}).rotate([-lon,0]).center([0,lat])
   projection.scale(scale).translate([w/2,h/2]).clipExtent([[0,0],[w,h]])
   const theme=charts[frame.chart]?.id?charts[frame.chart]:null
-  const view=scene={projection,globe,lon,lat,tilt,turned:0,w,h,surface:true,alpha,years,noRoutes,noRoads,europeRoads,ice:cold,rails:history&&rails,faiths:history&&faiths,noSmall:history&&noSmall,opened:chosen?.place,foot,theme,marks:[],towns:[],spots:[],moving:false}
+  const view=scene={projection,scale,globe,lon,lat,tilt,turned:0,w,h,surface:true,alpha,years,noRoutes,noRoads,europeRoads,ice:cold,rails:history&&rails,faiths:history&&faiths,noSmall:history&&noSmall,opened:chosen?.place,foot,theme,marks:[],towns:[],spots:[],moving:false}
   if(bare){
     const whole={...view,alpha:1}
     frost.base(ctx,whole);frost.places(ctx,whole)
@@ -171,6 +180,20 @@ export function picture(next){
   flush()
   controls(layer)
   return {credit:layer.credit?.()||theme?.credit||'',ready:true,canvas:canvas.canvas.id}
+}
+
+// The picture of a vessel of the expeditions, drawn once. The app keeps it, so its canvases go at once.
+export function ship(name,wide,left,style){
+  const make=document.createElement,made=[]
+  document.createElement=tag=>{const e=make(tag);if(tag==='canvas')made.push(e);return e}
+  try{
+    // A width of its own, so that the maps never get a canvas that is gone.
+    const picture=shipPicture(name,wide-.001,left,style)
+    flush()
+    native.keep(picture.canvas.id)
+  }finally{document.createElement=make}
+  for(const e of made)e.width=0
+  flush()
 }
 
 // The buttons and keys of the maps -----------------------------------------------------------------
