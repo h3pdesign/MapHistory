@@ -127,8 +127,9 @@ for line in lines('fairs.txt'):
     assert db.execute('SELECT count(*) FROM events WHERE year=? AND title_en=?',(year,title)).fetchone()==(1,),line
     fairs.append([int(year),title,en,de,first,last,float(visits or 0),file])
 
-def files(folder,wanted,size,target,quality):
-    """The free pictures among wanted, {key:file on Commons}, saved as target(key), with their credits."""
+def files(folder,wanted,size,target,quality,halves=()):
+    """The free pictures among wanted, {key:file on Commons}, saved as target(key), with their credits.
+    Of the stereo cards in halves only the left picture stays."""
     from PIL import Image
     from portraits import FREE,commons,fetch,plain
     answers = commons(folder,sorted(set(wanted.values())))
@@ -142,6 +143,9 @@ def files(folder,wanted,size,target,quality):
             print('no picture',key,name,licence)
             continue
         picture = Image.open(path).convert('RGB')
+        if key in halves:
+            wide,high = picture.size
+            picture = picture.crop((wide*.07,high*.06,wide*.49,high*.94))
         picture.thumbnail(size,1)
         picture.save(target(key),quality=quality,method=6)
         author = plain(meta.get('Artist',''))
@@ -167,7 +171,7 @@ def portraits(folder):
 slug = lambda f:f'{f[0]}-'+re.sub(r'\W+','-',f[2].split(',')[0].rsplit(' ',1)[0].lower())
 if len(sys.argv)>1:
     pictures = portraits(sys.argv[1])
-    got = files(sys.argv[1],{slug(f):f[7] for f in fairs if f[7]},(480,360),lambda key:out/(key+'.webp'),62)
+    got = files(sys.argv[1],{slug(f):f[7].lstrip('<') for f in fairs if f[7]},(480,360),lambda key:out/(key+'.webp'),62,{slug(f) for f in fairs if f[7][:1]=='<'})
     views = {f'{f[0]} {f[1]}':[slug(f),*got[slug(f)]] for f in fairs if slug(f) in got}
 def save(name,data):
     text = json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
