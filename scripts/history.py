@@ -24,8 +24,9 @@ INDEX,NOTES = 2048,64
 # ü Peloponnesian War.
 # é Knights Templar, å modern Middle East,
 # ø modern China, ê establishing of Christianity, ó Leonardo da Vinci and his time, ô European colonies worldwide,
-# ú Christian orders, î Habsburg Empire, ë history of the Netherlands.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîë'
+# ú Christian orders, î Habsburg Empire, ë history of the Netherlands,
+# û Hanseatic League.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëû'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -259,6 +260,14 @@ beside={(1187,'Battle of Hattin'),(1187,'Saladin takes Jerusalem'),(1177,'Saladi
 for i,r in enumerate(events):
     if 'é' not in r[2] and r[3]!='x' and '9' not in r[2] and ((r[0],r[9]) in beside or 1110<=r[0]<=1330 and templar.search(r[9]+' '+r[11])):
         beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'é',*r[3:])
+assert not beside,beside
+# The Hanseatic League: events that name it, its offices, leading towns, pirates and rivals.
+hanseatic=re.compile(r"\bHanse(?:atic)?\b|\bHansa\b|Steelyard|Peterhof in Novgorod|Störtebeker|Victual Brothers|Lübeck|\bVisby\b|Merchant Adventurers|[Hh]erring fair")
+beside={(1161,'Artlenburg Privilege'),(1227,'Battle of Bornhöved'),(1360,'Valdemar IV regains Scania'),(1397,'The Kalmar Union'),(1478,'Moscow conquers Novgorod')}
+passing={'A field hospital starts the Teutonic Order'}
+for i,r in enumerate(events):
+    if 'û' not in r[2] and r[3]!='x' and not set('9z')&set(r[2]) and r[9] not in passing and ((r[0],r[9]) in beside or 1143<=r[0]<=1669 and hanseatic.search(r[9]+' '+r[11])):
+        beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'û',*r[3:])
 assert not beside,beside
 # The establishing of Christianity: events up to the schism of 1054 that name the faith, its people, places and councils, but not Buddhist ones, and a few that do not name it.
 christian=re.compile(r"\bChrist|[Cc]hurch|\b[Bb]ishop|Archbishop|\b[Pp]opes?\b|\b[Pp]apal|[Mm]issionar|\bmonks?\b|[Mm]onast|\b[Aa]bb(?:ey|ot|ess)|[Bb]apti|\b[Cc]athedral|\b[Gg]ospel|\bBible|Jesus|\b[Pp]atriarch|\bicons?\b|\b[Ss]aints?\b|\bSt\.? [A-Z]")
