@@ -35,6 +35,7 @@ import {relatedTo} from './related.js'
 //             With view.noRoutes a map leaves out journeys, campaigns and trade, with view.noRoads its roads. A
 //             button that chooses routes or roads calls showRoutes() or showRoads() to bring them back.
 //             view.rails is set while railways.js shows its lines, so maps do not draw railways of their own.
+//             view.foot is the height at the lower edge that something else covers, such as the credits on Apple TV.
 //             With view.noSmall a map leaves out the towns that town() in vectorMap.js marks as hidden. view.opened
 //             is the place whose card is open.
 //             campaignMap.js draws army routes this way. view.together is set where several maps share the view

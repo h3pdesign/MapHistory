@@ -138,6 +138,26 @@ export const cities=[
   {id:'patmos',region:'monasteries',name:['Patmos','Patmos'],view:[26.5478,37.309,113000],box:[26.538,37.301,26.558,37.317],span:[1088,2026],usual:1700},
   {id:'sergius',region:'monasteries',name:['Trinity Lavra of Saint Sergius','Dreifaltigkeitskloster von Sergijew Possad'],view:[38.1306,56.311,29000],box:[38.115,56.301,38.147,56.319],span:[1337,2026],usual:1800},
   {id:'solovki',region:'monasteries',name:['Solovetsky Islands','Solowezki-Inseln'],view:[35.7102,65.0249,33000],box:[35.679,65.011,35.741,65.037],span:[1436,2026],usual:1700},
+  {id:'fossanova',region:'monasteries',name:['Fossanova','Fossanova'],view:[13.1959,41.4383,80000],box:[13.187,41.431,13.205,41.445],span:[1135,2026],usual:1274},
+  {id:'camaldoli',region:'monasteries',name:['Camaldoli','Camaldoli'],view:[11.8167,43.8108,68000],box:[11.796,43.785,11.844,43.819],span:[1027,2026],usual:1750},
+  {id:'farfa',region:'monasteries',name:['Farfa','Farfa'],view:[12.7184,42.2217,80000],box:[12.707,42.214,12.725,42.228],span:[700,2026],usual:1500},
+  {id:'pannonhalma',region:'monasteries',name:['Pannonhalma','Pannonhalma'],view:[17.7609,47.5529,60000],box:[17.749,47.545,17.773,47.561],span:[996,2026],usual:1850},
+  {id:'premontre',region:'monasteries',name:['Prémontré','Prémontré'],view:[3.4103,49.5467,55000],box:[3.394,49.536,3.418,49.552],span:[1121,2026],usual:1740},
+  {id:'bobbio',region:'monasteries',name:['Bobbio','Bobbio'],view:[9.3855,44.7679,77000],box:[9.375,44.759,9.395,44.773],span:[614,2026],usual:1530},
+  {id:'jasnagora',region:'monasteries',name:['Jasna Góra','Jasna Góra'],view:[19.097,50.8126,60000],box:[19.085,50.805,19.109,50.82],span:[1382,2026],usual:1655},
+  {id:'vadstena',region:'monasteries',name:['Vadstena','Vadstena'],view:[14.8909,58.4509,51000],box:[14.876,58.443,14.906,58.459],span:[1250,2026],usual:1500},
+  {id:'esrum',region:'monasteries',name:['Esrum','Esrum'],view:[12.3774,56.0476,77000],box:[12.364,56.04,12.392,56.056],span:[1151,2026],usual:1400},
+  {id:'glendalough',region:'monasteries',name:['Glendalough','Glendalough'],view:[-6.3275,53.0106,50000],box:[-6.349,52.998,-6.305,53.023],span:[560,2026],usual:1150},
+  {id:'iviron',region:'monasteries',name:['Iviron','Iviron'],view:[24.2849,40.2455,70000],box:[24.273,40.236,24.295,40.254],span:[980,2026],usual:1850},
+  {id:'hilandar',region:'monasteries',name:['Hilandar','Hilandar'],view:[24.1207,40.34,77000],box:[24.108,40.33,24.13,40.348],span:[1198,2026],usual:1700},
+  {id:'simonopetra',region:'monasteries',name:['Simonopetra','Simonos Petras'],view:[24.2468,40.1902,89000],box:[24.237,40.182,24.257,40.198],span:[1257,2026],usual:1900},
+  {id:'decani',region:'monasteries',name:['Visoki Dečani','Visoki Dečani'],view:[20.266,42.547,89000],box:[20.257,42.54,20.275,42.554],span:[1327,2026],usual:1850},
+  {id:'kirillov',region:'monasteries',name:['Kirillo-Belozersky Monastery','Kirillo-Beloserski-Kloster'],view:[38.3685,59.8574,30000],box:[38.348,59.847,38.39,59.867],span:[1397,2026],usual:1700},
+  {id:'macarius',region:'monasteries',name:['Saint Macarius Monastery','Makarioskloster'],view:[30.4761,30.2918,50000],box:[30.463,30.28,30.487,30.3],span:[360,2026],usual:1980},
+  {id:'anthony',region:'monasteries',name:['Saint Anthony’s Monastery','Antoniuskloster'],view:[32.3496,28.924,34000],box:[32.337,28.914,32.361,28.934],span:[360,2026],usual:1500},
+  {id:'marsaba',region:'monasteries',name:['Mar Saba','Mar Saba'],view:[35.3313,31.7049,89000],box:[35.322,31.697,35.34,31.713],span:[483,2026],usual:1850},
+  {id:'simeon',region:'monasteries',name:['Saint Simeon Stylites','Simeonskloster'],view:[36.8437,36.3334,34000],box:[36.833,36.325,36.855,36.343],span:[475,2026],usual:520},
+  {id:'gelati',region:'monasteries',name:['Gelati','Gelati'],view:[42.768,42.2946,89000],box:[42.759,42.288,42.778,42.302],span:[1106,2026],usual:1300},
   {id:'edessa',region:'east',name:['Edessa','Edessa'],view:[38.7885,37.1505,4600],box:[38.765,37.135,38.815,37.17],span:[500,1300],usual:1120},
   {id:'antioch',region:'east',name:['Antioch','Antiochia'],view:[36.1680,36.2060,2400],box:[36.12,36.16,36.2,36.25],span:[-300,1291],usual:350},
   {id:'ephesus',region:'east',name:['Ephesus','Ephesos'],view:[27.3425,37.9410,5000],box:[27.31,37.92,27.375,37.965],span:[-650,650],usual:150},
@@ -160,7 +180,7 @@ export const cities=[
   {id:'stockholm',region:'nordic',name:['Stockholm','Stockholm'],view:[18.07,59.326,2300],box:[17.982,59.29,18.158,59.362],span:[1252,2026],usual:1750},
   {id:'warsaw',region:'eastern',name:['Warsaw','Warschau'],view:[21.012,52.238,2300],box:[20.931,52.189,21.093,52.287],span:[1300,2026],usual:1770},
   {id:'budapest',region:'north',name:['Budapest','Budapest'],old:[[1873,'Buda and Pest','Buda und Pest']],view:[19.048,47.499,2300],box:[18.968,47.446,19.128,47.554],span:[1230,2026],usual:1900},
-  {id:'venice',region:'italy',name:['Venice','Venedig'],view:[12.337,45.436,3600],box:[12.286,45.413,12.388,45.459],span:[810,2026],usual:1500},
+  {id:'venice',region:'italy',name:['Venice','Venedig'],view:[12.337,45.436,3600],box:[12.288,45.394,12.436,45.508],span:[810,2026],usual:1500},
   {id:'edinburgh',region:'west',name:['Edinburgh','Edinburgh'],view:[-3.193,55.95,2300],box:[-3.273,55.919,-3.113,55.981],span:[1130,2026],usual:1830},
   {id:'dublin',region:'west',name:['Dublin','Dublin'],view:[-6.265,53.346,2300],box:[-6.34,53.315,-6.19,53.377],span:[841,2026],usual:1800},
   {id:'brussels',region:'west',name:['Brussels','Brüssel'],view:[4.353,50.847,2300],box:[4.289,50.811,4.417,50.883],span:[1000,2026],usual:1700},
@@ -535,12 +555,14 @@ export const openPart=(row,unit)=>({...unpack([row],unit)[0],theme})
 export function unpack(items,unit=1e6,straight=false){
   let quarter=0
   const outline=points=>measured(points,unit)
+  // Water lies on the tint of a quarter, but where a plan has ancient land in the water, the tint covers both.
+  const land=items.some(([kind])=>kind==='i'),depth=({kind,areas})=>kind==='j'&&areas.length&&!land?order.indexOf('v')+.5:order.indexOf(kind)
   return soften(items.map(row=>{
     const [kind,rank,from,to,certainty,en,de,lon,lat,half,areas,lines,note]=row
     return {row,kind,rank,certainty,tint:kind==='j'&&areas.length?quarters[quarter++%quarters.length]:null,name:[en,de],points:[lon,lat],half,
       areas:areas.map(r=>flat(r,unit)),lines:lines.map(r=>flat(r,unit)),
       about:{names:[en,de],dates:spell(from,to),text:[0,1].map(i=>[what[kind][i],sure[certainty]?.[i],note?.[i]].filter(Boolean).join(' · ')),colour:fills[kind]||ink.wall}}
-  }),straight).map(item=>({...item,areas:item.areas.map(outline),lines:item.lines.map(outline)})).sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind))
+  }),straight).map(item=>({...item,areas:item.areas.map(outline),lines:item.lines.map(outline)})).sort((a,b)=>depth(a)-depth(b))
 }
 // Where the remains of sites.txt lie.
 const ancient=[-12,20,50,58]
@@ -676,7 +698,7 @@ export function plans(draw){
           else if(kind==='i'){fill(ink.ground,item.name[0]?.95:1);if(item.name[0])stroke(ink.edge,1)}
           else if(kind==='v'){fill(fills.v,.34);stroke(fills.v,1.2,.8)}
           else if(kind==='w')stroke(ink.wall,Math.max(1.2,Math.min(5,3*metre)))
-          else{fill(fills[kind],['a','o'].includes(kind)?.6:[.9,.72,.45][certainty]);if(!'kdc'.includes(kind))stroke(ink.text,edge,certainty===2?.7:1)}
+          else{fill(fills[kind],['a','o'].includes(kind)?.6:[.9,.72,.45][certainty]);if(!'kdc'.includes(kind))stroke(ink.text,edge,certainty===2?.7:areas.length>30&&!item.name[0]?.4:1)}
           if(late&&!(kind==='g'&&part.growth))stroke(ink.fresh,'gj'.includes(kind)?1.6:2.6)
           // The edges that rise to the top of a pyramid.
           if(kind==='p'&&size>5000){

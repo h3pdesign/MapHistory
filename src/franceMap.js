@@ -163,8 +163,8 @@ export function franceMap(draw){
     towns(1,3)
     const [,en,de]=map.dates[n],text=(german?'Grenzen ':'Borders in ')+(german?de:en)
     ctx.font=`italic 13px ${serif}`;ctx.textAlign='left'
-    const wide=ctx.measureText(text).width,box=[w/2-wide/2-4,h-30,w/2+wide/2+4,h-10]
-    if(!view.together&&free(boxes,box)){boxes.push(box);write(ctx,text,w/2-wide/2,h-20,ink.text,ink.halo)}
+    const wide=ctx.measureText(text).width,low=h-(view.foot||0),box=[w/2-wide/2-4,low-30,w/2+wide/2+4,low-10]
+    if(!view.together&&free(boxes,box)){boxes.push(box);write(ctx,text,w/2-wide/2,low-20,ink.text,ink.halo)}
     ctx.restore()
   }
   // One button for each date of the borders, then the Great Fear and the campaigns.

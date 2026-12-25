@@ -211,7 +211,7 @@ def rings(g,tolerance,unit,least):
     return [pack(r.coords,unit) for p in parts(g.simplify(tolerance)) if p.area>least for r in [p.exterior,*(i for i in p.interiors if shapely.Polygon(i).area>least)]]
 def smooth(line):
     """Round the borders that the source draws as steps of its grid."""
-    if line.length < .05 * len(line.coords): return line  # already fine, see borders.py
+    if line.length < .03 * len(line.coords): return line  # already fine, see borders.py
     points=np.array(line.simplify(.07).coords)
     for _ in range(2):
         if len(points)<3:break
@@ -272,7 +272,7 @@ def period(year,first,last,land,coast,near,kingdom,units,features):
     islands=unary_union([box(-2.27,49.14,-1.99,49.28),box(-2.7,49.38,-2.32,49.53),box(-2.27,49.65,-2.13,49.75)]) # Channel Islands
     for entry in areas:entry[1]=exact(entry[1].union(islands) if entry[0][0]=='England' else entry[1].difference(islands))
     # Lines that follow French districts are fine already.
-    arcs=[l.simplify(.008) if near.contains(l.interpolate(.5,normalized=True)) else smooth(l) for l in parts(linemerge(shapely.union_all([a.boundary for _,a in areas],grid_size=1e-4)),'LineString')]
+    arcs=[l.simplify(.008) if near.contains(l.interpolate(.5,normalized=True)) else smooth(l).simplify(.012) for l in parts(linemerge(shapely.union_all([a.boundary for _,a in areas],grid_size=1e-4)),'LineString')]
     owners=[a for _,a in areas];shapely.prepare(owners)
     cells=[[] for _ in areas]
     for cell in polygonize(shapely.union_all(arcs,grid_size=1e-4)):
@@ -294,7 +294,7 @@ def period(year,first,last,land,coast,near,kingdom,units,features):
         shown=max(parts(area.intersection(land)),key=lambda p:p.area,default=None)
         if shown is None:continue
         spot=shapely.maximum_inscribed_circle(shown.simplify(.05),tolerance=.1).coords[0]
-        rows.append([en,de,round(spot[0],2),round(spot[1],2),kind,shade,rings(area,.006,1000,.0015)])
+        rows.append([en,de,round(spot[0],2),round(spot[1],2),kind,shade,rings(area,.009,1000,.0015)])
     rows.sort(key=lambda r:r[4])
     names=[[en,de,*map(float,where.split(','))] for a,b,en,de,where in (l.split('|') for l in PROVINCES.splitlines()) if int(a)<=year<=int(b)]
     print(year,[r[0] for r in rows],flush=True)

@@ -239,8 +239,8 @@ export function empireMap(draw,folder,usual,look=byzantine){
     const faith=look.faith?(german?'Kirchen ':'Churches in ')+Math.min(period.last,Math.max(period.first,view.years?.[1]??usual))+' · ':''
     const text=faith+(german?'Grenzen um ':'Borders around ')+dated(period.year,german)
     ctx.font=`italic 13px ${serif}`;ctx.textAlign='left'
-    const wide=ctx.measureText(text).width,box=[w/2-wide/2-4,h-30,w/2+wide/2+4,h-10]
-    if(!view.together&&free(boxes,box)){boxes.push(box);write(ctx,text,w/2-wide/2,h-20,ink.text,ink.halo)}
+    const wide=ctx.measureText(text).width,low=h-(view.foot||0),box=[w/2-wide/2-4,low-30,w/2+wide/2+4,low-10]
+    if(!view.together&&free(boxes,box)){boxes.push(box);write(ctx,text,w/2-wide/2,low-20,ink.text,ink.halo)}
     ctx.restore()
   }
   // One button for each date of the borders, or for each age in look.eras, then the campaigns.

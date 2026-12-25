@@ -74,23 +74,29 @@ export function maltaMap(draw){
     if(!map)return
     const {place,seen,size,line,ring}=begin(ctx,view),{years,together,w,h}=view,near=reach(size,together)
     for(const item of map.list)item.at=null
-    if(!seen(map.spots)||near<steps[0])return
+    if(!seen(map.spots)||size<steps[0])return
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
     // The outlines of the other maps are coarse at this scale.
     ctx.lineJoin='round'
+    // The coast of the globe is some hundred metres off and has no creeks. Along the true shore the sea is painted
+    // outside it and the land inside, both softly towards what the globe shows.
+    const mend=(colour,bands,sea)=>{
+      ctx.save()
+      ctx.beginPath();if(sea)ctx.rect(-9,-9,w+18,h+18)
+      for(const land of map.coast)if(seen(land))ring(land)
+      ctx.clip('evenodd')
+      ctx.beginPath();for(const land of map.coast)if(seen(land))ring(land)
+      ctx.strokeStyle=colour
+      const full=ctx.globalAlpha
+      for(const [wide,part] of bands){ctx.globalAlpha=full*part;ctx.lineWidth=wide*size;ctx.stroke()}
+      ctx.restore()
+    }
+    mend('#2a6e74',[[.024,.35],[.018,.55],[.012,1]],true)
+    // Among other maps the coast is put right before the sites appear.
+    if(near<steps[0]){ctx.restore();return}
     if(!together){
-      // The globe knows no creeks: close up they are painted as sea, softly towards the open water.
-      if(size>4000){
-        ctx.save()
-        ctx.beginPath();ctx.rect(-9,-9,w+18,h+18);for(const land of map.coast)if(seen(land))ring(land)
-        ctx.clip('evenodd')
-        ctx.beginPath();for(const land of map.coast)if(seen(land))ring(land)
-        ctx.strokeStyle='#2a6e74'
-        const full=ctx.globalAlpha
-        for(const [wide,part] of [[.013,.3],[.01,.45],[.007,.95]]){ctx.globalAlpha=full*part;ctx.lineWidth=wide*size;ctx.stroke()}
-        ctx.restore()
-      }
+      mend('#d8c493',[[.012,.3],[.008,.5],[.005,1]])
       ctx.beginPath();for(const land of map.coast)if(seen(land))ring(land)
       ctx.fillStyle='rgba(246,236,208,.62)';ctx.fill()
       // For the same reason land closes over it as the view comes near.
