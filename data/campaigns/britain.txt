@@ -60,19 +60,14 @@ P s | Armada | Armada | July–August 1588 | Juli–August 1588 | A Coruña -8.4
 P s | Way home round Scotland | Heimweg um Schottland | August–September 1588 | August–September 1588 | Gravelines 2.1,51.05; North Sea 2.3,53.5; Firth of Forth .5,56.2; Fair Isle Channel -1.5,59.9; west of Rockall -14.5,57; off Mayo -11,53.9; off Kerry -11.3,51.7; Santander -3.8,43.6
 E s | Howard and Drake | Howard und Drake | July–August 1588 | Juli–August 1588 | Plymouth -4.14,50.33; Portland -2.4,50.3; Isle of Wight -1.2,50.4; Calais 1.7,51.02; Gravelines 2,51.1; Firth of Forth -.8,56.1
 
-= civilwar1642 | 1642-1649 | -2.5,54,11 | Civil Wars 1642–49 | Bürgerkriege 1642–49
-J a 1642 | Charles I | Karl I. | August–November 1642 | August–November 1642 | Nottingham -1.15,52.95; Shrewsbury -2.754,52.708; Edgehill -1.49,52.142; Oxford -1.257,51.754; Turnham Green -.257,51.493; Oxford -1.257,51.754
-J a 1644 | Prince Rupert | Prinz Ruprecht | May–July 1644 | Mai–Juli 1644 | Shrewsbury -2.754,52.708; Bolton -2.43,53.578; Liverpool -2.99,53.405; Preston -2.7,53.76; Skipton -2.016,53.963; Knaresborough -1.468,54.008; York -1.082,53.962; Marston Moor -1.26,53.962
-S a 1644 | Earl of Leven | Graf von Leven | January–July 1644 | Januar–Juli 1644 | Berwick -2.005,55.771; Newcastle -1.61,54.969; Sunderland -1.38,54.905; Durham -1.575,54.775; York -1.082,53.962; Marston Moor -1.26,53.962
-J a 1644-1645 | Marquis of Montrose | Marquis von Montrose | September 1644–September 1645 | September 1644–September 1645 | Blair Castle -3.846,56.767; Tippermuir -3.52,56.387; Aberdeen -2.095,57.149; Inveraray -5.073,56.231; Inverlochy -5.082,56.832; Auldearn -3.81,57.574; Alford -2.72,57.24; Kilsyth -4.05,55.985; Philiphaugh -2.873,55.54
-E a 1645 | New Model Army | New Model Army | May–September 1645 | Mai–September 1645 | Oxford -1.257,51.754; Naseby -.99,52.415; Leicester -1.13,52.635; Langport -2.82,51.035; Bridgwater -3.003,51.128; Bristol -2.59,51.455
-S a 1648 | Duke of Hamilton | Herzog von Hamilton | July–August 1648 | Juli–August 1648 | Carlisle -2.938,54.895; Kendal -2.745,54.328; Preston -2.7,53.76; Winwick -2.6,53.43; Uttoxeter -1.865,52.898
-
-= cromwell | 1649-1652 | -4.7,54,12 | Cromwell in Ireland and Scotland 1649–52 | Cromwell in Irland und Schottland 1649–52
-E s 1649 | Oliver Cromwell | Oliver Cromwell | August 1649 | August 1649 | Milford Haven -5.15,51.67; St George's Channel -5.7,52.5; Dublin -6.2,53.34
-E a 1649-1650 | Oliver Cromwell | Oliver Cromwell | 1649–50 | 1649–50 | Dublin -6.27,53.344; Drogheda -6.35,53.715; Dublin -6.27,53.344; Wexford -6.46,52.337; New Ross -6.94,52.396; Kilkenny -7.254,52.654; Clonmel -7.704,52.355; Youghal -7.85,51.954
-E a 1650-1651 | Oliver Cromwell | Oliver Cromwell | July 1650–September 1651 | Juli 1650–September 1651 | Berwick -2.005,55.771; Dunbar -2.516,56; Edinburgh -3.2,55.949; Queensferry -3.4,55.99; Perth -3.43,56.395; Newcastle -1.61,54.969; Doncaster -1.13,53.523; Coventry -1.51,52.408; Worcester -2.22,52.193
-S a 1651 | Charles II | Karl II. | July–September 1651 | Juli–September 1651 | Stirling -3.947,56.124; Carlisle -2.938,54.895; Warrington -2.595,53.385; Worcester -2.22,52.193
+# The civil wars of 1639 to 1651 have a theme of their own.
++ stuart/edgehill | K=J P=E C=S I=W
++ stuart/marston | K=J P=E C=S I=W
++ stuart/montrose | K=J P=E C=S I=W
++ stuart/naseby | K=J P=E C=S I=W
++ stuart/second | K=J P=E C=S I=W
++ stuart/ireland1649 | K=J P=E C=S I=W
++ stuart/dunbar | K=J P=E C=S I=W
 
 = williamite | 1688-1691 | -4.6,53.8,11 | William III and James II 1688–91 | Wilhelm III. und Jakob II. 1688–91
 E s 1688 | William of Orange | Wilhelm von Oranien | November 1688 | November 1688 | Hellevoetsluis 4.13,51.82; Strait of Dover 1.4,51; off the Isle of Wight -1.3,50.4; Brixham -3.515,50.396

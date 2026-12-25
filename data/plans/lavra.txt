@@ -1,0 +1,16 @@
+# Great Lavra on Mount Athos. Only the great church has a sure date; the ranges are of many times.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|963||~|-||poly:24.382068,40.171423 24.383272,40.171212 24.384011,40.170882 24.384098,40.170758 24.383892,40.170174 24.383286,40.170245 24.382165,40.170711 24.381871,40.170832 24.381976,40.171191
+r|3|1000|||Path to the harbour|Weg zum Hafen|line:24.381704,40.171000 24.381814,40.171319 24.381945,40.171487 24.381550,40.172041 24.381396,40.172578 24.381155,40.173216 24.381155,40.173518
+h|0||||Aegean Sea|Ägäis|sea:
+x|3|1800||~|-||at:24.380847,40.171142,34+at:24.381529,40.170691,92+at:24.380043,40.169867,269+at:24.380917,40.171066,190+at:24.380832,40.171257,114+at:24.381408,40.170565,214+at:24.380526,40.171368,213+at:24.381761,40.170855,223+at:24.380529,40.171178,98+at:24.379004,40.171254,66+at:24.381291,40.170068,131+at:24.380967,40.170661,543+at:24.380622,40.171886,192+at:24.381335,40.170387,87+at:24.380426,40.169936,96+at:24.380223,40.171637,74+at:24.380862,40.169733,64+at:24.379036,40.172387,233
+x|3|1800||~|-||at:24.382084,40.169749,52+at:24.382485,40.170125,304+at:24.381524,40.169247,313+at:24.381396,40.169302,313+at:24.383255,40.169436,46+at:24.381293,40.169172,52+at:24.382322,40.170042,56+at:24.382304,40.170157,362+at:24.383053,40.169319,647+at:24.382397,40.169080,26
+f|0|963||~|Walls and cells|Mauern und Zellen|at:24.382135,40.170815,7167|Athanasius the Athonite began to build in 963, with the wall first. The ranges have been rebuilt many times.|Athanasios der Athonit begann 963 zu bauen, zuerst die Mauer. Die Flügel wurden oft erneuert.
+t|0|1000||~|Katholikon (main church)|Katholikon (Hauptkirche)|at:24.383176,40.170785,624|Begun in 963, the model for the churches of Mount Athos. Theophanes of Crete painted it in 1535. The porch is of 1814.|963 begonnen, Vorbild für die Kirchen des Athos. Theophanes von Kreta malte sie 1535 aus. Die Vorhalle ist von 1814.
+x|0|1000||~|Refectory (trapeza)|Refektorium (Trapeza)|at:24.382645,40.170765,1021|A cross-shaped hall opposite the church, painted in the 16th century.|Ein kreuzförmiger Saal gegenüber der Kirche, im 16. Jahrhundert ausgemalt.
+x|1|||~|Fountain (phiale)|Brunnen (Phiale)|circle:24.382921,40.170832,8
+x|1|||~|Library and treasury|Bibliothek und Schatzkammer|at:24.383783,40.170585,274
+t|2|||~|Chapel|Kapelle|at:24.382179,40.171079,181
+t|2|||~|Chapel|Kapelle|at:24.383380,40.170549,84
+x|2|||~|Mill|Mühle|at:24.381460,40.170959,145
+x|2|||~|Charnel house|Beinhaus|at:24.381188,40.170713,86

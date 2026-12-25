@@ -16,6 +16,7 @@ data/fronts/<id>.txt describes the days for the states in public/<id>/map.json. 
   show east1941 | 1941-12-05                        the stage that belongs to a campaign of data/campaigns
   usual 1942-11-01                                  the stage for a view of the whole war
   note | Text | Text                                the line below the key, in place of that on fronts
+  plain                                             every side in full colour, for a war without occupied states
 
   = 1941-12-05 | Caption | Bildunterschrift         a stage. What it does not mention stays as in the one before
   ~ East | Eastern Front | Ostfront | 30.2,59.9 …   a front of this day, longitude and latitude of its points
@@ -103,7 +104,7 @@ def build(file):
     folder = file.stem
     names,shapes = states_of(folder)
     index = {n:i for i,n in enumerate(names) if n}
-    sides,own,zones,shows,usual,note,stages = {},{},{},{},None,None,[]
+    sides,own,zones,shows,usual,note,plain,stages = {},{},{},{},None,None,False,[]
     lands,known = [],{}
     held,labels,fronts,lines,fresh = {},{},{},{},set()
     def number(state):
@@ -174,6 +175,7 @@ def build(file):
             elif word=='show':shows[after] = rest[0]
             elif word=='usual':usual = after
             elif word=='note':note = rest
+            elif word=='plain':plain = True
             elif word=='=':
                 finish()
                 assert not stages or after>stages[-1][0]
@@ -199,7 +201,7 @@ def build(file):
             raise SystemExit(f'{file.name}:{count}: {error!r}\n{line[:120]}')
     finish()
     order = [s[0] for s in stages]
-    data = dict(sides=sides,usual=order.index(usual),shows={k:order.index(v) for k,v in shows.items()},zones=lands,stages=stages,**(dict(note=note) if note else {}))
+    data = dict(sides=sides,usual=order.index(usual),shows={k:order.index(v) for k,v in shows.items()},zones=lands,stages=stages,**(dict(note=note) if note else {}),**(dict(plain=True) if plain else {}))
     text = json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
     (root/'public'/folder/'stages.json').write_text(text)
     print(folder,len(stages),'stages,',len(lands),'zones,',len(text)//1024,'KB,',len(gzip.compress(text.encode()))//1024,'KB compressed')

@@ -366,6 +366,8 @@ for r in csv.DictReader(open(WORK/'domesday.csv')):
 def known(p):
     """A year by which the place existed"""
     if p['map'] in ANCIENT or re.match('S|ring|post|P',p['kind']): return None
+    # The villages of Domesday are older than the castles and battles beside them.
+    if p['map']=='roses' and p['kind']!='t': return None
     for n in p['names']+([p['best'][1]['en']] if p['best'] else []):
         for x,y,path in DOMESDAY.get(norm(n),[]):
             if km(p['lon'],p['lat'],x,y)<3: return ['b',1086,9,0,'e'+path]

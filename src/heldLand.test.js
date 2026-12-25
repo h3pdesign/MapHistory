@@ -53,3 +53,10 @@ test('stages of the Wars of the Roses are complete',async()=>{
   assert.equal(side('1470-10-06','Middlesex'),'L')
   assert.equal(side('1485-10-30','Kent'),'L')
 })
+test('stages of the British civil wars are complete',async()=>{
+  const side=await complete('stuart')
+  assert.equal(side('1637-07-23','Scotland'),'K')
+  assert.equal(side('1643-12-09','Ireland'),'I')
+  assert.equal(side('1646-06-25','England and Wales'),'P')
+  assert.equal(side('1660-05-29','England and Wales'),'K')
+})

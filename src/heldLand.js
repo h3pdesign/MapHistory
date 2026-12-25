@@ -7,6 +7,7 @@ import {begin,read,shape,slim,strength,tappable} from './vectorMap.js'
 //   usual   number of the stage for a view of all years
 //   shows   {campaign: number of its stage}
 //   note    optional line below the key in English and German, in place of that on fronts
+//   plain   true if land that a side holds is not marked as occupied
 //   zones   list of zones, each a list of rings in 1/1000 of a degree. A zone reaches beyond its state, whose
 //           outline cuts it off
 //   stages  [date, English name, German name, states, fronts, names]
@@ -57,7 +58,7 @@ export function heldLand(draw,id,campaigns){
     if(!state)return false
     const {own,holder,parts}=state
     const paint=side=>{
-      const occupied=side!==own&&side!=='-'
+      const occupied=!data.plain&&side!==own&&side!=='-'
       ctx.globalAlpha=alpha*.42;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*(side==='-'?.4:occupied?.5:.72);ctx.fillStyle=data.sides[side][0];ctx.fill('evenodd')
     }

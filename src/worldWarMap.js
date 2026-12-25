@@ -14,7 +14,7 @@ import {begin,free,read,shape,strength,vector,write,veil} from './vectorMap.js'
 const tints={C:'#a5714a',E:'#5b8bd0',R:'#58a874',X:'#8f7466',J:'#dc9438',W:'#5b8bd0',S:'#d5605c',N:'#6fae58'}
 const neutral='#efe6c6',ink={border:'#5d4034',text:'#4a2c20',halo:'#fbf5e4'}
 export function worldWarMap(draw,id,start,dated,home){
-  const campaigns=campaignMap(draw,id,undefined,undefined,home),land=dated&&heldLand(draw,id,campaigns),at=[0,0,0],spot=new Float32Array(3)
+  const campaigns=campaignMap(draw,id,undefined,undefined,undefined,home),land=dated&&heldLand(draw,id,campaigns),at=[0,0,0],spot=new Float32Array(3)
   let states,marks,detail,loading,wanted=false
   function load(){
     return loading??=Promise.all([read(id+'/map'),campaigns.load(),land?.load()]).then(([data])=>{

@@ -1,0 +1,66 @@
+# The Peasants' War, 1524 to 1526: the bands of the peasants and the armies sent against them. The format is described
+# in scripts/campaigns.py. Stations are places named in the accounts listed in docs/historical-maps.md. The lines
+# between them are schematic. Dates follow the Julian calendar, as in the sources.
+side P | #b0391c | Peasants, miners and towns | Bauern, Bergleute und Städte
+side L | #1d4f9e | Swabian League | Schwäbischer Bund
+side F | #1f6f6a | Princes and Austria | Fürsten und Österreich
+side D | #6a3d9a | Duchy of Lorraine | Herzogtum Lothringen
+side U | #8a6a00 | Duke Ulrich of Württemberg | Herzog Ulrich von Württemberg
+
+= forest | 1524-1525 | 8.6,48,90 | 1524 Black Forest and Hegau | 1524 Schwarzwald und Hegau
+P a 1524 | Hans Müller to Waldshut | Hans Müller nach Waldshut | August 1524 | August 1524 | Stühlingen 8.446,47.745; Waldshut 8.212,47.623
+P a 1525 | Black Forest band | Schwarzwälder Haufen | April–May 1525 | April–Mai 1525 | Bonndorf 8.343,47.819; Löffingen 8.344,47.884; Radolfzell 8.97,47.737; Villingen 8.46,48.06; Kirchzarten 7.95,47.967; Freiburg 7.85,47.995
+P r 1525 | Back to Radolfzell | Zurück vor Radolfzell | May–July 1525 | Mai–Juli 1525 | Freiburg 7.85,47.995; Löffingen 8.344,47.884; Radolfzell 8.97,47.737; Hilzingen 8.784,47.765
+U a 1525 | Duke Ulrich to Stuttgart | Herzog Ulrich vor Stuttgart | February–March 1525 | Februar–März 1525 | Hohentwiel 8.819,47.765; Sindelfingen 9.003,48.713; Stuttgart 9.18,48.778
+U r 1525 | Ulrich’s retreat | Ulrichs Rückzug | March 1525 | März 1525 | Stuttgart 9.18,48.778; Sindelfingen 9.003,48.713; Hohentwiel 8.819,47.765
+
+= swabia | 1525 | 10,48,80 | 1525 Upper Swabia | 1525 Oberschwaben
+L a | Truchsess against the bands | Truchsess gegen die Haufen | April 1525 | April 1525 | Ulm 9.991,48.399; Leipheim 10.221,48.449; Baltringen 9.865,48.168; Bad Wurzach 9.899,47.909; Gaisbeuren 9.721,47.896; Weingarten 9.642,47.808
+P a | Lake band | Seehaufen | April 1525 | April 1525 | Bermatingen 9.35,47.729; Weingarten 9.642,47.808
+
+= wuerttemberg | 1525 | 9.2,48.8,90 | 1525 Württemberg | 1525 Württemberg
+L a | Truchsess to Württemberg | Truchsess nach Württemberg | April–May 1525 | April–Mai 1525 | Weingarten 9.642,47.808; Stockach 9.011,47.851; Hohentwiel 8.819,47.765; Böblingen 9,48.683; Neckargartach 9.2,49.167; Weinsberg 9.286,49.148
+P a | Württemberg band | Württemberger Haufen | April–May 1525 | April–Mai 1525 | Großbottwar 9.293,49.001; Stuttgart 9.18,48.778; Schorndorf 9.533,48.8; Böblingen 9,48.683
+
+= neckar | 1525 | 9.6,49.4,90 | 1525 Odenwald and Neckar | 1525 Odenwald und Neckar
+P a | Odenwald and Neckar band | Neckartal-Odenwälder Haufen | March–May 1525 | März–Mai 1525 | Bad Mergentheim 9.773,49.491; Öhringen 9.5,49.2; Schöntal 9.5,49.333; Neuenstein 9.583,49.2; Neckarsulm 9.224,49.192; Weinsberg 9.286,49.148; Heilbronn 9.218,49.14; Gundelsheim 9.16,49.283; Amorbach 9.223,49.644; Miltenberg 9.256,49.702; Külsheim 9.521,49.669; Höchberg 9.882,49.783
+P a | Jäcklein Rohrbach | Jäcklein Rohrbach | April 1525 | April 1525 | Flein 9.217,49.1; Schöntal 9.5,49.333
+P r | From Würzburg to Königshofen | Von Würzburg nach Königshofen | May–June 1525 | Mai–Juni 1525 | Höchberg 9.882,49.783; Öhringen 9.5,49.2; Krautheim 9.633,49.383; Ballenberg 9.551,49.4; Königshofen 9.731,49.547
+
+= franconia | 1525 | 10,49.6,100 | 1525 Franconia | 1525 Franken
+L a | Truchsess to Würzburg | Truchsess nach Würzburg | May–June 1525 | Mai–Juni 1525 | Weinsberg 9.286,49.148; Neckarsulm 9.224,49.192; Möckmühl 9.35,49.317; Ballenberg 9.551,49.4; Königshofen 9.731,49.547; Ingolstadt 9.937,49.628; Heidingsfeld 9.94,49.763; Würzburg 9.93,49.794; Bamberg 10.892,49.892
+P a | Tauber valley band | Taubertaler Haufen | March–May 1525 | März–Mai 1525 | Rothenburg 10.179,49.377; Reichardsroth 10.186,49.486; Schäftersheim 9.897,49.498; Lauda 9.707,49.566; Röttingen 9.971,49.51; Aub 10.065,49.553; Ochsenfurt 10.072,49.663; Heidingsfeld 9.94,49.763; Würzburg 9.93,49.794
+P a | Franconians to Ingolstadt | Franken nach Ingolstadt | June 1525 | Juni 1525 | Würzburg 9.93,49.794; Heidingsfeld 9.94,49.763; Ingolstadt 9.937,49.628
+F a | Margrave Kasimir | Markgraf Kasimir | May–June 1525 | Mai–Juni 1525 | Ansbach 10.572,49.303; Ostheim 10.691,49.023; Ansbach 10.572,49.303; Kitzingen 10.161,49.734; Rothenburg 10.179,49.377
+
+= palatinate | 1525 | 8.5,49.4,80 | 1525 Palatinate | 1525 Pfalz
+F a | Elector Ludwig of the Palatinate | Kurfürst Ludwig von der Pfalz | May–July 1525 | Mai–Juli 1525 | Heidelberg 8.71,49.412; Malsch 8.683,49.246; Bruchsal 8.59,49.124; Neckarsulm 9.224,49.192; Königshofen 9.731,49.547; Ingolstadt 9.937,49.628; Heidingsfeld 9.94,49.763; Würzburg 9.93,49.794; Miltenberg 9.256,49.702; Aschaffenburg 9.149,49.974; Oppenheim 8.36,49.856; Pfeddersheim 8.279,49.641; Wissembourg 7.946,49.038
+P a | Bruhrain band | Bruhrainer Haufen | April 1525 | April 1525 | Malsch 8.683,49.246; Bruchsal 8.59,49.124
+P a | Palatine peasants | Pfälzer Bauern | April–June 1525 | April–Juni 1525 | Nußdorf 8.109,49.224; Neustadt 8.136,49.353; Pfeddersheim 8.279,49.641
+
+= alsace | 1525 | 7.2,48.6,90 | 1525 Alsace | 1525 Elsass
+D a | Duke Antoine of Lorraine | Herzog Anton von Lothringen | May 1525 | Mai 1525 | Nancy 6.184,48.693; Vic-sur-Seille 6.531,48.782; Dieuze 6.72,48.812; Sarrebourg 7.054,48.735; Lupstein 7.487,48.737; Saverne 7.362,48.741; Marmoutier 7.381,48.69; Molsheim 7.492,48.543; Dachstein 7.532,48.561; Stotzheim 7.491,48.38; Scherwiller 7.418,48.288
+D r | Antoine’s return | Antons Rückkehr | May 1525 | Mai 1525 | Scherwiller 7.418,48.288; Villé 7.304,48.344; Saales 7.106,48.348; Saint-Nicolas-de-Port 6.302,48.631; Nancy 6.184,48.693
+P a | Erasmus Gerber | Erasmus Gerber | April–May 1525 | April–Mai 1525 | Dorlisheim 7.486,48.525; Altorf 7.528,48.522; Marmoutier 7.381,48.69; Saverne 7.362,48.741
+
+= thuringia | 1525 | 10.4,51,70 | 1525 Hesse and Thuringia | 1525 Hessen und Thüringen
+F a | Landgrave Philip of Hesse | Landgraf Philipp von Hessen | April–May 1525 | April–Mai 1525 | Alsfeld 9.271,50.751; Hersfeld 9.708,50.868; Fulda 9.678,50.553; Eisenach 10.324,50.975; Langensalza 10.647,51.108; Frankenhausen 11.1,51.356; Mühlhausen 10.46,51.209
+F a | Duke George of Saxony | Herzog Georg von Sachsen | May 1525 | Mai 1525 | Leipzig 12.375,51.341; Heldrungen 11.217,51.301; Frankenhausen 11.1,51.356; Mühlhausen 10.46,51.209
+P a | Müntzer to Frankenhausen | Müntzer nach Frankenhausen | May 1525 | Mai 1525 | Mühlhausen 10.46,51.209; Frankenhausen 11.1,51.356
+P a | Mühlhausen band | Mühlhäuser Haufen | April–May 1525 | April–Mai 1525 | Mühlhausen 10.46,51.209; Dingelstädt 10.319,51.316; Heiligenstadt 10.138,51.377; Mühlhausen 10.46,51.209
+P a | Werra band | Werrahaufen | April–May 1525 | April–Mai 1525 | Vacha 10.021,50.829; Salzungen 10.233,50.812; Wasungen 10.369,50.662; Meiningen 10.417,50.568; Schmalkalden 10.45,50.717
+P a | Fulda band | Fuldaer Haufen | April 1525 | April 1525 | Fulda 9.678,50.553; Hersfeld 9.708,50.868
+
+= allgaeu | 1525 | 10.3,47.9,110 | 1525 The end in the Allgäu | 1525 Das Ende im Allgäu
+L a | Truchsess to the Leubas | Truchsess an die Leubas | June–July 1525 | Juni–Juli 1525 | Bamberg 10.892,49.892; Wolfertschwenden 10.267,47.894; Leubas 10.337,47.765; Durach 10.345,47.696
+
+= salzburg | 1525 | 13.4,47.5,80 | 1525 Salzburg and Styria | 1525 Salzburg und Steiermark
+P a | Miners and peasants to Salzburg | Knappen und Bauern nach Salzburg | May–June 1525 | Mai–Juni 1525 | Gastein 13.105,47.171; Werfen 13.189,47.475; Hallein 13.1,47.682; Salzburg 13.045,47.8
+P a | Michael Gruber to Schladming | Michael Gruber nach Schladming | July 1525 | Juli 1525 | Radstadt 13.467,47.383; Schladming 13.689,47.394
+F a | Dietrichstein to Schladming | Dietrichstein nach Schladming | June–July 1525 | Juni–Juli 1525 | Rottenmann 14.361,47.529; Schladming 13.689,47.394
+F a | Salm to Schladming | Salm nach Schladming | October 1525 | Oktober 1525 | Leoben 15.097,47.382; Rottenmann 14.361,47.529; Schladming 13.689,47.394
+
+= gaismair | 1526 | 12.4,47,60 | 1526 Gaismair and Radstadt | 1526 Gaismair und Radstadt
+P a | Michael Gaismair to Radstadt | Michael Gaismair nach Radstadt | May 1526 | Mai 1526 | Klosters 9.883,46.883; Sterzing 11.432,46.896; Krimml 12.173,47.218; Mittersill 12.467,47.267; Zell am See 12.798,47.323; Radstadt 13.467,47.383
+P a | Pinzgau peasants | Pinzgauer Bauern | March–April 1526 | März–April 1526 | Saalfelden 12.848,47.427; Zell am See 12.798,47.323; Altenmarkt 13.417,47.367; Radstadt 13.467,47.383
+P r | Gaismair to Venice | Gaismair nach Venetien | July 1526 | Juli 1526 | Radstadt 13.467,47.383; Wagrain 13.297,47.333; St. Johann 13.2,47.35; Embach 13.001,47.29; Rauris 12.994,47.229; Hochtor 12.843,47.082; Winklern 12.876,46.871; Lienz 12.77,46.83; 12.6,46.5; Venzone 13.138,46.33

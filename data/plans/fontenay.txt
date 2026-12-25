@@ -1,0 +1,20 @@
+# Fontenay Abbey, the best kept of the early Cistercian houses.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1130||~|-||round:4.388010,47.640143 4.388686,47.640407 4.389434,47.640647 4.390466,47.640575 4.390715,47.640048 4.390573,47.639712 4.390288,47.639376 4.389292,47.638848 4.388829,47.638657 4.388437,47.638800 4.388081,47.639280
+r|3|1130|||-||paths:unclassified,service,track,tertiary
+r|3|1130|||Path|Weg|line:4.388110,47.639261 4.388508,47.639376 4.388651,47.639148 4.388936,47.638729 4.389007,47.638690
+h|1||||Ruisseau de Fontenay||basin:Ruisseau de Fontenay
+h|2|||~|Ponds|Teiche|waters:150
+o|1|1906||~|Gardens|Gärten|poly:4.389647,47.640371 4.390388,47.640551 4.390669,47.640045 4.389932,47.639860
+t|0|1147|||Church|Kirche|at:4.389174,47.640358,1551|Begun in 1139 and consecrated by Pope Eugene III in 1147, plain as Bernard of Clairvaux wished.|1139 begonnen und 1147 von Papst Eugen III. geweiht, schlicht, wie Bernhard von Clairvaux es wollte.
+x|0|1160||~|Cloister and monks’ buildings|Kreuzgang und Klausur|at:4.389513,47.640004,2181|Founded in 1118 and closed in the Revolution. A paper mill used the buildings in the 19th century; from 1906 on they were restored.|1118 gegründet und in der Revolution aufgehoben. Im 19. Jahrhundert diente das Kloster als Papierfabrik, ab 1906 wurde es restauriert.
+a|1|1160|||Cloister garth|Kreuzgarten|l:4.389203,47.640083
+x|2|1160||~|Chapter house, dormitory above|Kapitelsaal, darüber Schlafsaal|l:4.389487,47.640143
+x|2|1160||~|Monks’ hall|Mönchssaal|l:4.389683,47.639868
+x|2|1160||~|Warming room|Wärmestube|l:4.389220,47.639844
+x|0|1220||~|Forge|Schmiede|at:4.389839,47.639425,751|The monks worked iron of the hills here, with a hammer driven by water.|Die Mönche verarbeiteten hier Eisen aus den Hügeln, mit einem vom Wasser getriebenen Hammer.
+x|1|||~|Infirmary|Krankenhaus|at:4.390208,47.639760,271
+x|1|||~|Bakery|Bäckerei|at:4.388392,47.639636,381
+x|2|||~|Dovecote and kennel|Taubenhaus und Hundezwinger|at:4.388534,47.640034,144
+f|1|1450||~|Gatehouse|Torhaus|l:4.389078,47.638884
+x|3|1750||~|-||at:4.390024,47.640498,65+at:4.388658,47.638899,356+at:4.390559,47.639840,48+at:4.388229,47.638682,101+at:4.388824,47.639040,151+at:4.388162,47.639719,28+at:4.388566,47.639447,77+at:4.389045,47.638925,355+at:4.389142,47.639221,689+at:4.388779,47.638709,32+at:4.388861,47.640591,353
