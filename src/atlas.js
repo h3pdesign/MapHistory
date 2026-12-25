@@ -724,7 +724,7 @@ export function createAtlas(){
       const marked=chronicle.route()&&!chronicle.route().place&&chronicle.route()
       if(marked)highlight(ctx,view,view.marks,marked)
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
-      const shows=[selectedChart,view.years,view.noRoutes,view.noRoads,view.europeRoads,view.rails,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],w,h,dpr,language].join(),free=[...boxes]
+      const shows=[selectedChart,view.years,view.noRoutes,view.noRoads,view.europeRoads,view.rails,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],layer?.shows?.(),w,h,dpr,language].join(),free=[...boxes]
       const parts=(ctx,view,boxes)=>{
         withRoads(view)
         const {base,places}=layer.parts?.(ctx,view,boxes)||{base:[()=>layer.base(ctx,view)],places:[()=>layer.places(ctx,view,boxes)]}

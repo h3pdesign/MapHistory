@@ -1,0 +1,58 @@
+# Ice shelves of Antarctica and what broke off them, built by scripts/shelves.py for src/iceShelves.js.
+# shelf  rank | longitude | latitude | English~Deutsch | short text English~Deutsch
+#   Rank 0 shows first, 2 only close up. Positions were compared with Wikidata.
+# loss   longitude | latitude | year | English~Deutsch | short text English~Deutsch | source name | source
+#   A break that ice masks of 1997 to 2021 show takes its outline from them. The year picks the piece at this point.
+#   shelf in place of an outline: the whole shelf at this point is gone since that year.
+shelf|0|-176|-81.4|Ross Ice Shelf~Ross-Schelfeis|The largest ice shelf on Earth. Amundsen wintered on it at Framheim in 1911.~Das größte Schelfeis der Erde. Amundsen überwinterte 1911 darauf in Framheim.
+shelf|0|-62|-78.6|Ronne Ice Shelf~Ronne-Schelfeis|
+shelf|1|-39|-79.5|Filchner Ice Shelf~Filchner-Schelfeis|Named after Wilhelm Filchner, whose expedition reached it in 1912.~Benannt nach Wilhelm Filchner, dessen Expedition es 1912 erreichte.
+shelf|0|71|-70.3|Amery Ice Shelf~Amery-Schelfeis|
+shelf|0|-62.7|-67.6|Larsen C Ice Shelf~Larsen-C-Schelfeis|Named after Carl Anton Larsen, who sailed along it in 1893.~Benannt nach Carl Anton Larsen, der 1893 daran entlangfuhr.
+shelf|1|-61.9|-65.9|Larsen B Ice Shelf~Larsen-B-Schelfeis|What is left of it after the collapse of 2002.~Was nach dem Zerfall von 2002 davon übrig ist.
+shelf|1|-17|-73|Riiser-Larsen Ice Shelf~Riiser-Larsen-Schelfeis|
+shelf|1|-25|-75.6|Brunt Ice Shelf~Brunt-Schelfeis|Halley station has stood on it since 1956.~Seit 1956 steht hier die Station Halley.
+shelf|1|-0.5|-70.6|Fimbul Ice Shelf~Fimbul-Schelfeis|
+shelf|2|-4.5|-70.7|Jelbart Ice Shelf~Jelbart-Schelfeis|
+shelf|2|-8.3|-71|Ekström Ice Shelf~Ekström-Schelfeis|The German station Neumayer stands on it.~Auf ihm steht die deutsche Neumayer-Station.
+shelf|2|-11|-71.25|Quar Ice Shelf~Quar-Schelfeis|
+shelf|2|11.3|-70.3|Nivl Ice Shelf~Nivl-Schelfeis|
+shelf|2|8.4|-70.25|Vigrid Ice Shelf~Vigrid-Schelfeis|
+shelf|1|27|-70.3|Roi Baudouin Ice Shelf~Roi-Baudouin-Schelfeis|
+shelf|2|35.5|-69.3|Prince Harald Ice Shelf~Prinz-Harald-Schelfeis|
+shelf|2|56.5|-66.95|Edward VIII Ice Shelf~Edward-VIII-Schelfeis|
+shelf|2|75.2|-69.6|Publications Ice Shelf~Publications-Schelfeis|
+shelf|1|85.2|-66.8|West Ice Shelf~West-Schelfeis|Discovered and named by Drygalski in 1902.~1902 von Drygalski entdeckt und benannt.
+shelf|1|98.7|-66.1|Shackleton Ice Shelf~Shackleton-Schelfeis|
+shelf|2|103.4|-65.75|Conger–Glenzer Ice Shelf~Conger-Glenzer-Schelfeis|
+shelf|1|117|-66.9|Totten Ice Shelf~Totten-Schelfeis|
+shelf|2|121|-67|Moscow University Ice Shelf~Moskauer-Universitäts-Schelfeis|
+shelf|2|124.5|-66.6|Voyeykov Ice Shelf~Woejkow-Schelfeis|
+shelf|2|144.8|-67.4|Mertz Glacier Tongue~Mertz-Gletscherzunge|Mapped by Mawson’s expedition of 1911 to 1914 and named after Xavier Mertz, who died on it.~Von Mawsons Expedition 1911 bis 1914 kartiert und nach Xavier Mertz benannt, der dabei starb.
+shelf|2|147.5|-68.2|Ninnis Glacier Tongue~Ninnis-Gletscherzunge|Named after Belgrave Ninnis, who fell into a crevasse on this glacier in 1912.~Benannt nach Belgrave Ninnis, der 1912 auf diesem Gletscher in eine Spalte stürzte.
+shelf|2|152.6|-68.6|Cook Ice Shelf~Cook-Schelfeis|
+shelf|2|161.6|-70.5|Rennick Glacier Tongue~Rennick-Gletscherzunge|
+shelf|2|163.4|-75.4|Drygalski Ice Tongue~Drygalski-Eiszunge|Found by Scott in 1902 and named after Erich von Drygalski.~1902 von Scott entdeckt und nach Erich von Drygalski benannt.
+shelf|2|163.2|-74.85|Nansen Ice Shelf~Nansen-Schelfeis|
+shelf|2|167.2|-78.05|McMurdo Ice Shelf~McMurdo-Schelfeis|
+shelf|1|-148.5|-77.1|Sulzberger Ice Shelf~Sulzberger-Schelfeis|
+shelf|2|-145|-75.8|Nickerson Ice Shelf~Nickerson-Schelfeis|
+shelf|0|-124.5|-74.3|Getz Ice Shelf~Getz-Schelfeis|
+shelf|2|-112.7|-74.6|Dotson Ice Shelf~Dotson-Schelfeis|
+shelf|2|-110|-74.95|Crosson Ice Shelf~Crosson-Schelfeis|
+shelf|1|-106|-75.1|Thwaites Ice Shelf~Thwaites-Schelfeis|
+shelf|2|-100.8|-74.85|Pine Island Ice Shelf~Pine-Island-Schelfeis|
+shelf|2|-100.4|-73.55|Cosgrove Ice Shelf~Cosgrove-Schelfeis|
+shelf|1|-96|-72.8|Abbot Ice Shelf~Abbot-Schelfeis|
+shelf|2|-87.1|-73.1|Venable Ice Shelf~Venable-Schelfeis|
+shelf|2|-76.5|-73.2|Stange Ice Shelf~Stange-Schelfeis|
+shelf|2|-72.1|-71.95|Bach Ice Shelf~Bach-Schelfeis|
+shelf|1|-68.3|-71.8|George VI Ice Shelf~Georg-VI-Schelfeis|
+shelf|1|-72.5|-70.5|Wilkins Ice Shelf~Wilkins-Schelfeis|
+loss|-170.5|-78.4|2000|Iceberg B-15~Eisberg B-15|Broke off the Ross Ice Shelf in March 2000 with about 11,000 km².~Brach im März 2000 mit etwa 11.000 km² vom Ross-Schelfeis ab.|NASA|https://science.nasa.gov/earth/earth-observatory/iceberg-b-15-ross-ice-shelf-antarctica-552/
+loss|-50.1|-77|1998|Iceberg A-38~Eisberg A-38|Broke off the Ronne Ice Shelf in October 1998 with about 5,600 km².~Brach im Oktober 1998 mit etwa 5.600 km² vom Ronne-Schelfeis ab.|The Weather Network|https://www.theweathernetwork.com/en/news/climate/impacts/newly-calved-a76-is-the-largest-iceberg-in-the-world
+loss|-60.9|-65.5|2002|Collapse of Larsen B~Zerfall des Larsen-B-Schelfeises|From 31 January to 7 March 2002 about 2,700 km² broke up within 35 days.~Vom 31. Januar bis 7. März 2002 zerfielen in 35 Tagen etwa 2.700 km².|NSIDC|https://nsidc.org/learn/ask-scientist/what-happened-larsen-ice-shelf
+loss|-74|-70.9|2008|Break-up of the Wilkins Ice Shelf~Zerfall am Wilkins-Schelfeis|It began on 28 February 2008. More than 400 km² broke up within days, and more followed that year.~Er begann am 28. Februar 2008. Mehr als 400 km² zerfielen in wenigen Tagen, weitere folgten im selben Jahr.|Australian Antarctic Program|https://www.antarctica.gov.au/magazine/issue-14-2008/science/rapid-disintegration-of-another-ice-shelf-on-the-antarctic-peninsula/
+loss|-61.5|-68.3|2017|Iceberg A-68~Eisberg A-68|Broke off the Larsen C Ice Shelf between 10 and 12 July 2017 with about 5,800 km².~Brach zwischen dem 10. und 12. Juli 2017 mit etwa 5.800 km² vom Larsen-C-Schelfeis ab.|NASA|https://sealevel.nasa.gov/news/88/massive-iceberg-breaks-off-from-antarctica
+loss|72.5|-68.6|2019|Iceberg D28~Eisberg D28|Broke off the Amery Ice Shelf in late September 2019 with about 1,600 km².~Brach Ende September 2019 mit etwa 1.600 km² vom Amery-Schelfeis ab.|ESA|https://www.esa.int/ESA_Multimedia/Images/2019/10/Amery_Iceberg
+loss|103.4|-65.75|2022|Collapse of the Conger–Glenzer Ice Shelf~Zerfall des Conger-Glenzer-Schelfeises|The last 1,200 km² broke up within a few days in mid-March 2022.~Die letzten 1.200 km² zerfielen Mitte März 2022 in wenigen Tagen.|University of Edinburgh|https://www.research.ed.ac.uk/en/publications/multi-decadal-collapse-of-east-antarcticas-congerglenzer-ice-shel/|shelf

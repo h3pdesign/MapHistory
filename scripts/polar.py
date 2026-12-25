@@ -5,7 +5,9 @@
 DOWNLOADS holds
   psn25.nc, pss25.nc        NOAA/NSIDC Climate Data Record of sea ice concentration, monthly, public domain
                             https://noaa-cdr-sea-ice-concentration-pds.s3.amazonaws.com
-  ne/ne_10m_land.json, ne/ne_10m_antarctic_ice_shelves_polys.json   Natural Earth, public domain
+  ne/ne_10m_land.json       Natural Earth, public domain, for the Arctic
+  land.parquet              land south of 60° south from Overture Maps (OpenStreetMap, ODbL), see scripts/south.py.
+                            The sea ice of Antarctica ends at the same coast as the ground there
 Names, stations and claims come from data/polar.txt. The magnetic dip poles are calculated from the
 International Geomagnetic Reference Field. Needs numpy, scipy, netCDF4, shapely, pyproj, scikit-image, ppigrf.
 """
@@ -17,6 +19,7 @@ from pathlib import Path
 import netCDF4
 import numpy as np
 import ppigrf
+import pyarrow.parquet as pq
 import shapely
 from pyproj import Transformer
 from scipy import ndimage
@@ -27,7 +30,7 @@ from skimage import measure
 ROOT=Path(__file__).resolve().parents[1]
 DATA=Path(sys.argv[1])
 STEP=.25
-UNIT=100
+UNIT,FINE=100,1000
 
 def median_ice(file,lat0,lon0,month,north):
     """Mask of cells with at least 15 % ice in half of the years 1981 to 2010, on a grid of longitude and latitude."""
@@ -56,16 +59,18 @@ def outline(lon,lat,part):
         if len(ring)>3:whole=whole.symmetric_difference(shapely.make_valid(Polygon([at(p) for p in ring])))
     return whole
 
-def packed(points):
+def packed(points,unit=UNIT):
     out,x,y=[],0,0
     for a,b in points:
-        i,j=round(a*UNIT),round(b*UNIT)
+        i,j=round(a*unit),round(b*unit)
         if out and i==x and j==y:continue
         out+=[i-x,j-y]
         x,y=i,j
     return out
 
 def ice(file,lat0,lon0,month,land,north):
+    # The coast of Antarctica is finer.
+    unit,small=(UNIT,.15) if north else (FINE,.004)
     region=outline(*median_ice(file,lat0,lon0,month,north))
     region=shapely.unary_union([p for p in shapely.get_parts(region.simplify(.06)) if p.geom_type=='Polygon' and p.area>1.5])
     sea=region.difference(land)
@@ -74,8 +79,8 @@ def ice(file,lat0,lon0,month,land,north):
         part=sea.intersection(box(w,-90,w+30,90))
         # Meridians need points between their ends, or they would bend on the flat map.
         for p in shapely.get_parts(part):
-            if p.geom_type=='Polygon' and p.area>.15:
-                fill+=[packed(shapely.segmentize(r,5).coords[:-1]) for r in [p.exterior,*[h for h in p.interiors if Polygon(h).area>.15]]]
+            if p.geom_type=='Polygon' and p.area>small:
+                fill+=[packed(shapely.segmentize(r,5).coords[:-1],unit) for r in [p.exterior,*[h for h in p.interiors if Polygon(h).area>small]]]
         # Close up the fine coast of public/shore cuts the ice, so there it goes on beneath the land.
         for p in shapely.get_parts(region.intersection(box(w,-90,w+30,90))) if north else []:
             if p.geom_type=='Polygon':whole+=[packed(shapely.segmentize(r,5).coords[:-1]) for r in [p.exterior,*p.interiors]]
@@ -83,7 +88,7 @@ def ice(file,lat0,lon0,month,land,north):
         for piece in shapely.get_parts(shapely.line_merge(line)):
             if piece.length>1:
                 c=piece.coords
-                edge+=[packed(c[i:i+25]) for i in range(0,len(c)-1,24)]
+                edge+=[packed(c[i:i+25],unit) for i in range(0,len(c)-1,24)]
     print(file,month,len(fill),'areas',len(edge),'edges')
     return [fill,edge,whole]
 
@@ -102,16 +107,24 @@ def names(name):
     en,*de=name.split('~')
     return [en,de[0] if de else en]
 
-land=shapely.unary_union(geometry('ne_10m_land.json'))
-shelves=shapely.unary_union(geometry('ne_10m_antarctic_ice_shelves_polys.json'))
+def southern():
+    rows=pq.read_table(DATA/'land.parquet',columns=['subtype','class','geometry']).to_pylist()
+    found=[shapely.from_wkb(r['geometry']) for r in rows if r['subtype']=='land' and r['class'] in ('land','island','islet')]
+    # The pieces touch, so grow them a little to join them.
+    whole=shapely.union_all([p.buffer(.0005) for g in found for p in shapely.get_parts(g) if p.geom_type=='Polygon' and p.area>.002])
+    return shapely.union_all([whole.simplify(.008),box(-180,-90,180,-84)]).buffer(0)
+
+wanted=sys.argv[2:] or ['arctic','antarctica']
 rows=[line.split('|') for line in (ROOT/'data/polar.txt').read_text().splitlines() if line and line[0]!='#']
 number=lambda t:int(t) if t else 0
 for key,file,lat0,lon0,start in [('arctic','psn25.nc',90,-45,(-96.2,70.5)),('antarctica','pss25.nc',-90,0,(148.3,-71.7))]:
-    if sys.argv[2:] and key not in sys.argv[2:]:continue
+    if key not in wanted:continue
     north=lat0>0
-    near=land.intersection(box(-180,40,180,90)) if north else shapely.union_all([land.intersection(box(-180,-90,180,-50)),shelves,box(-180,-90,180,-84)])
-    near=shapely.unary_union([p.simplify(.05) for p in shapely.get_parts(near) if p.area>.25]).buffer(0)
-    data=dict(ice={m:ice(file,lat0,lon0,m,near,north) for m in (3,9)},track=dip_pole(start),labels=[],places=[],claims=[])
+    if north:
+        near=shapely.unary_union(geometry('ne_10m_land.json')).intersection(box(-180,40,180,90))
+        near=shapely.unary_union([p.simplify(.05) for p in shapely.get_parts(near) if p.area>.25]).buffer(0)
+    else:near=southern()
+    data=dict(unit=UNIT if north else FINE,ice={m:ice(file,lat0,lon0,m,near,north) for m in (3,9)},track=dip_pole(start),labels=[],places=[],claims=[])
     for which,kind,*rest in rows:
         if which!=key:continue
         if kind=='claim':
