@@ -1,0 +1,44 @@
+# Journeys of builders, relics and stone in the time of the cathedrals. Format: see scripts/campaigns.py.
+# The way between the named places is not recorded and drawn as the usual one.
+title | Builders on the road | Baumeister unterwegs
+side M | #7a4a12 | Master builders | Baumeister
+side R | #8f1d5a | Relics | Reliquien
+side C | #3f6a72 | Stone | Stein
+
+= guillaume | 1174-1184 | 1.8,50,40 | 1174 William of Sens to Canterbury | 1174 Wilhelm von Sens nach Canterbury
+M j | William of Sens brings the Gothic to England | Wilhelm von Sens bringt die Gotik nach England | 1174 | 1174 | Sens 3.284,48.198; Paris 2.35,48.853; Amiens 2.302,49.895; Wissant 1.663,50.886; Dover 1.313,51.127; Canterbury 1.083,51.28
+C j | From the quarries of Caen to the coast | Von den Brüchen bei Caen zur Küste | from 1175 | ab 1175 | Caen -0.36,49.18; Ouistreham -0.24,49.31
+C s | Caen stone for Canterbury | Caen-Stein für Canterbury | from 1175 | ab 1175 | Ouistreham -0.24,49.31; Sandwich 1.34,51.275
+C j | By river to Canterbury | Auf dem Fluss nach Canterbury | from 1175 | ab 1175 | Sandwich 1.34,51.275; Fordwich 1.127,51.296; Canterbury 1.083,51.28
+
+= villard | 1220-1240 | 9,48.5,14 | c. 1220–1240 Villard de Honnecourt | um 1220–1240 Villard de Honnecourt
+M j | Villard draws the cathedrals of France | Villard zeichnet die Kathedralen Frankreichs | c. 1220–1235 | um 1220–1235 | Honnecourt 3.196,50.038; Vaucelles 3.227,50.073; Laon 3.625,49.564; Reims 4.034,49.254; Meaux 2.878,48.96; Chartres 1.488,48.448
+M j | By Lausanne to Hungary | Über Lausanne nach Ungarn | c. 1220–1235 | um 1220–1235 | Chartres 1.488,48.448; Lausanne 6.635,46.523; Constance 9.176,47.663; Vienna 16.373,48.208; Pilis 18.88,47.69
+
+= crown | 1238-1248 | 13,45,7 | 1239 The Crown of Thorns comes to Paris | 1239 Die Dornenkrone kommt nach Paris
+R s | The crown is pawned to Venice | Die Krone als Pfand nach Venedig | 1238 | 1238 | Constantinople 28.98,41.01; Venice 12.34,45.43
+R j | Louis IX fetches the Crown of Thorns | Ludwig IX. holt die Dornenkrone | 1239 | 1239 | Venice 12.34,45.43; Milan 9.19,45.46; Lyon 4.83,45.76; Troyes 4.08,48.3; Villeneuve 3.294,48.083; Sens 3.284,48.198; Paris 2.35,48.853
+
+= bonneuil | 1287 | 10,54,8 | 1287 Étienne de Bonneuil to Uppsala | 1287 Étienne de Bonneuil nach Uppsala
+M j | Bonneuil leaves Paris with his companions | Bonneuil verlässt Paris mit seinen Gesellen | 1287 | 1287 | Paris 2.35,48.853; Rouen 1.095,49.44; Bruges 3.224,51.205
+M s | By sea to Sweden | Über See nach Schweden | 1287 | 1287 | Bruges 3.224,51.205; Stockholm 18.07,59.325
+M j | Up Lake Mälaren to Uppsala | Über den Mälarsee nach Uppsala | 1287 | 1287 | Stockholm 18.07,59.325; Uppsala 17.633,59.858
+
+= arras | 1344 | 9.5,47,14 | 1344 Matthias of Arras to Prague | 1344 Matthias von Arras nach Prag
+M j | Matthias of Arras goes to Prague | Matthias von Arras geht nach Prag | 1344 | 1344 | Avignon 4.808,43.95; Lyon 4.83,45.76; Basel 7.59,47.557; Nuremberg 11.078,49.451; Prague 14.4,50.09
+
+= parler | 1356-1399 | 11,49.8,28 | 1356 The Parlers spread out | 1356 Die Parler ziehen aus
+M j 1356 | Peter Parler goes to Prague | Peter Parler geht nach Prag | 1356 | 1356 | Gmünd 9.798,48.799; Nuremberg 11.078,49.451; Prague 14.4,50.09
+M j 1356-1359 | Johann Parler to Basel and Freiburg | Johann Parler nach Basel und Freiburg | 1356–1359 | 1356–1359 | Gmünd 9.798,48.799; Basel 7.592,47.556; Freiburg 7.852,47.995
+M j 1388 | The Prague lodge builds at Kutná Hora | Die Prager Hütte baut in Kuttenberg | 1388 | 1388 | Prague 14.4,50.09; Kutná Hora 15.264,49.945
+
+= ensingen | 1392-1420 | 9,47.8,30 | 1392–1420 Ulrich of Ensingen and his sons | 1392–1420 Ulrich von Ensingen und seine Söhne
+M j 1394-1395 | Ulrich crosses the Alps to Milan | Ulrich zieht über die Alpen nach Mailand | 1394–1395 | 1394–1395 | Ulm 9.992,48.398; Lindau 9.684,47.546; Chur 9.53,46.85; Milan 9.19,45.464
+M j 1399 | Ulrich builds the tower of Strasbourg | Ulrich baut den Turm von Straßburg | 1399 | 1399 | Ulm 9.992,48.398; Esslingen 9.305,48.742; Strasbourg 7.751,48.582
+M j 1420 | Matthäus Ensinger to Bern | Matthäus Ensinger nach Bern | 1420 | 1420 | Strasbourg 7.751,48.582; Basel 7.592,47.556; Bern 7.451,46.947
+
+= colonia | 1440-1442 | 1.5,47,12 | c. 1440 Juan de Colonia to Burgos | um 1440 Juan de Colonia nach Burgos
+M j | From the Rhine to Castile | Vom Rhein nach Kastilien | c. 1440 | um 1440 | Cologne 6.958,50.941; Paris 2.35,48.853; Tours 0.69,47.395; Bordeaux -0.577,44.838; Burgos -3.704,42.341
+
+= candoglia | 1387-1500 | 8.8,45.7,120 | from 1387 Marble for Milan | ab 1387 Marmor für Mailand
+C j | Marble from Candoglia by lake and canal | Marmor aus Candoglia über See und Kanal | from 1387 | ab 1387 | Candoglia 8.42,45.975; Feriolo 8.48,45.93; Arona 8.557,45.76; Sesto Calende 8.63,45.73; Turbigo 8.735,45.53; Abbiategrasso 8.918,45.4; Milan 9.19,45.464
