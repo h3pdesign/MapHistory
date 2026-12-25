@@ -25,8 +25,8 @@ INDEX,NOTES = 2048,64
 # é Knights Templar, å modern Middle East,
 # ø modern China, ê establishing of Christianity, ó Leonardo da Vinci and his time, ô European colonies worldwide,
 # ú Christian orders, î Habsburg Empire, ë history of the Netherlands,
-# û Hanseatic League, ß Peasants' War.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûß'
+# û Hanseatic League, ß Peasants' War, ù Normandy.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßù'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -268,6 +268,16 @@ passing={'A field hospital starts the Teutonic Order'}
 for i,r in enumerate(events):
     if 'û' not in r[2] and r[3]!='x' and not set('9z')&set(r[2]) and r[9] not in passing and ((r[0],r[9]) in beside or 1143<=r[0]<=1669 and hanseatic.search(r[9]+' '+r[11])):
         beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'û',*r[3:])
+assert not beside,beside
+# Normandy and the Norman conquest: events of other themes about its raids, dukes and wars. Its file holds the rest.
+beside={(841,'Asgeir burns Rouen'),(843,'Nantes is sacked'),(845,'Ragnar’s fleet takes Paris'),(853,'Tours is burned'),(885,'The great siege of Paris'),(888,'Odo of Paris is chosen king'),(911,'Rollo receives Normandy'),
+        (987,'Hugh Capet is elected king'),(1002,'St Brice’s Day massacre'),(1013,'Svein Forkbeard takes England'),(1016,'Cnut wins the English crown'),(1066,'Battle of Fulford'),(1066,'Battle of Stamford Bridge'),
+        (1066,'Battle of Hastings'),(1071,'William I ends resistance at Ely'),(1077,'Bayeux Cathedral is consecrated'),(1086,'Domesday Book survey'),(1093,'Malcolm III of Scotland is killed at Alnwick'),(1095,'Durham Cathedral rises'),
+        (1095,'The First Crusade is proclaimed'),(1138,'Battle of the Standard'),(1152,'Eleanor marries Henry Plantagenet'),(1170,'Murder of Thomas Becket'),(1174,'William the Lion is captured at Alnwick'),
+        (1194,'Philip II loses his archives at Fréteval'),(1204,'Château Gaillard falls and Normandy becomes French')}
+for i,r in enumerate(events):
+    if (r[0],r[9]) in beside:
+        beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'ù',*r[3:])
 assert not beside,beside
 # The establishing of Christianity: events up to the schism of 1054 that name the faith, its people, places and councils, but not Buddhist ones, and a few that do not name it.
 christian=re.compile(r"\bChrist|[Cc]hurch|\b[Bb]ishop|Archbishop|\b[Pp]opes?\b|\b[Pp]apal|[Mm]issionar|\bmonks?\b|[Mm]onast|\b[Aa]bb(?:ey|ot|ess)|[Bb]apti|\b[Cc]athedral|\b[Gg]ospel|\bBible|Jesus|\b[Pp]atriarch|\bicons?\b|\b[Ss]aints?\b|\bSt\.? [A-Z]")
