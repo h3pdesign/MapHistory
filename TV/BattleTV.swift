@@ -386,9 +386,10 @@ private struct Battlefield: View {
     let crosshair:Bool
     let tr:Lang
     @AppStorage(BattleTone.key) private var tone=""
-    private static let badge=CGSize(width:62,height:28)
+    private static let badge=CGSize(width:62,height:28),mark=CGSize(width:32,height:15)
     /// Where the names of places stood in the last picture: at their place, above or below. No entry means no room.
-    private final class Spots {var at:[Int:CGFloat]=[:]}
+    /// And how far from its unit each full sign stood, and when a sign shrank last.
+    private final class Spots {var at:[Int:CGFloat]=[:],grown:[Int:CGVector]=[:],shrunk:[Int:Double]=[:]}
     @State private var spots=Spots()
     var body: some View {
         let colours=model.original ? BattleTone.untouched:BattleTone.named(tone)
@@ -462,7 +463,7 @@ private struct Battlefield: View {
             }
         }
         let signs=battle.sea==nil ? badges(ctx,battle,t,point):[:]
-        var taken=signs.values.map { $0.insetBy(dx:-4,dy:-3) }
+        var taken=signs.values.map { $0.box.insetBy(dx:-4,dy:-3) }
         for (i,place) in battle.places.enumerated() {
             let p=point(place.x,place.y)
             let label=ctx.resolve(Text(tr(place.name)).font(.system(size:19,weight:.semibold)).foregroundStyle(Color.ink)),s=label.measure(in:size)
@@ -593,15 +594,52 @@ private struct Battlefield: View {
             ctx.draw(label,at:CGPoint(x:box.midX,y:box.midY))
         }
     }
+    /// A unit on the map. A small sign is a plain mark without the code of the unit.
+    private struct Sign {var box:CGRect,small=false}
+    private static func around(_ columns:Int,_ rows:Int,_ w:Double,_ h:Double)->[CGVector] {
+        (-rows...rows).flatMap { y in (-columns...columns).map { CGVector(dx:Double($0)*w,dy:Double(y)*h) } }.sorted { hypot($0.dx,$0.dy)<hypot($1.dx,$1.dy) }
+    }
+    private static let nudges=around(3,6,18,9),near=around(2,4,32,16).filter { hypot($0.dx,$0.dy)<68 }
+    /// In 3D every unit has a small mark at its place. It grows to the full sign where that covers no other unit, the
+    /// strongest units first, so zooming in names more and more of them. As placeSigns() in src/waterloo.js.
+    private func crowd(_ battle:Battle,_ t:Double,_ at:[Int:CGPoint],_ wide:[Int:Double])->[Int:Sign] {
+        var signs:[Int:Sign]=[:]
+        func box(_ i:Int,_ by:CGVector,_ size:CGSize)->CGRect {CGRect(x:at[i]!.x+by.dx-size.width/2,y:at[i]!.y+by.dy-size.height/2,width:size.width,height:size.height)}
+        func hit(_ box:CGRect,_ gap:Double,_ own:Int)->Bool {
+            let more=box.insetBy(dx:-gap,dy:-gap)
+            return signs.contains { $0.key != own && $0.value.box.intersects(more) }
+        }
+        let order=at.keys.sorted()
+        for i in order {
+            let spot=Self.nudges.first { !hit(box(i,$0,Self.mark),1.5,i) } ?? .zero
+            signs[i]=Sign(box:box(i,spot,Self.mark),small:true)
+        }
+        func rank(_ i:Int)->(Int,Int,Int) {(i==model.selected ? 1:0,spots.grown[i]==nil ? 0:1,battle.troops[i].strength ?? 0)}
+        for i in order.sorted(by:{ rank($0) != rank($1) ? rank($0)>rank($1):$0<$1 }) {
+            let was=spots.grown[i],size=CGSize(width:wide[i]!,height:Self.badge.height)
+            func free(_ by:CGVector)->Bool {
+                // Long labels, such as the names of the commanders, only move up and down.
+                (model.markers == .activity || by.dx==0) && !hit(box(i,by,size),by==was ? 0:model.playing && was==nil ? 10:6,i)
+            }
+            // While the battle plays, a sign that has shrunk rests for a while and then needs more room to grow, so that it does not flicker.
+            let rests=model.playing && was==nil && abs(t-(spots.shrunk[i] ?? -9))<0.4
+            let spot=was.flatMap { free($0) ? $0:nil } ?? (rests ? nil:Self.near.first(where:free)) ?? (i==model.selected ? .zero:nil)
+            if was != nil,spot==nil {spots.shrunk[i]=t}
+            spots.grown[i]=spot
+            if let spot {signs[i]=Sign(box:box(i,spot,size))}
+        }
+        return signs
+    }
     /// Where the signs of the units stand.
-    private func badges(_ ctx:GraphicsContext,_ battle:Battle,_ t:Double,_ point:(Double,Double)->CGPoint)->[Int:CGRect] {
-        var boxes:[CGRect]=[],placed:[Int:CGRect]=[:]
+    private func badges(_ ctx:GraphicsContext,_ battle:Battle,_ t:Double,_ point:(Double,Double)->CGPoint)->[Int:Sign] {
+        var boxes:[CGRect]=[],placed:[Int:Sign]=[:],spread:[Int:CGPoint]=[:],wide:[Int:Double]=[:]
         let flags=model.markers == .activity
         for (i,unit) in battle.troops.enumerated() {
             guard let raw=unit.position(t) else {continue}
             let at=point(raw.x,raw.y),label=ctx.resolve(Text(caption(unit)).font(.system(size:18,weight:.bold)))
             let glyph=flags && (unit.type != "Infantry" || unit.inSquare(t))
             let w=max(Self.badge.width,label.measure(in:CGSize(width:400,height:50)).width+(glyph ? 42:20)),h=Self.badge.height
+            if model.camera.raised {spread[i]=at;wide[i]=w;continue}
             // Keep the unit anchored. Move only overlapping badges and draw a leader back to the position.
             var box=CGRect(x:at.x-w/2,y:at.y-h/2,width:w,height:h)
             search: for n in 0..<battle.troops.count*2 {
@@ -611,14 +649,15 @@ private struct Battlefield: View {
                     if !boxes.contains(where:{ $0.intersects(next.insetBy(dx:-1,dy:-1)) }) {box=next;break search}
                 }
             }
-            boxes.append(box);placed[i]=box
+            boxes.append(box);placed[i]=Sign(box:box)
         }
-        return placed
+        return model.camera.raised ? crowd(battle,t,spread,wide):placed
     }
-    private func units(_ ctx:inout GraphicsContext,_ battle:Battle,_ t:Double,_ colors:[Color],_ signs:[Int:CGRect],_ point:(Double,Double)->CGPoint) {
+    private func units(_ ctx:inout GraphicsContext,_ battle:Battle,_ t:Double,_ colors:[Color],_ signs:[Int:Sign],_ point:(Double,Double)->CGPoint) {
         let flags=model.markers == .activity
         // The lines back to the positions go below all signs.
-        for (i,box) in signs.sorted(by:{ $0.key<$1.key }) {
+        for (i,sign) in signs.sorted(by:{ $0.key<$1.key }) {
+            let box=sign.box
             guard let raw=battle.troops[i].position(t) else {continue}
             let at=point(raw.x,raw.y),color=colors[battle.troops[i].army]
             if box.midX != at.x || box.midY != at.y {
@@ -629,27 +668,35 @@ private struct Battlefield: View {
             }
         }
         for (i,unit) in battle.troops.enumerated() {
-            guard let raw=unit.position(t),let box=signs[i] else {continue}
+            guard let raw=unit.position(t),let sign=signs[i] else {continue}
+            let box=sign.box
             let at=point(raw.x,raw.y),color=colors[unit.army],active=i==model.selected
             let label=ctx.resolve(Text(caption(unit)).font(.system(size:18,weight:.bold)).foregroundStyle(.white))
-            let glyph=flags && (unit.type != "Infantry" || unit.inSquare(t))
+            let glyph=(flags || sign.small) && (unit.type != "Infantry" || unit.inSquare(t))
             let shape=Path(roundedRect:box,cornerRadius:4)
             if active {ctx.fill(Path(roundedRect:box.insetBy(dx:-6,dy:-6),cornerRadius:9),with:.color(.gold))}
             ctx.fill(shape,with:.color(color))
-            ctx.stroke(shape,with:.color(.white),lineWidth:2)
-            if glyph {insignia(&ctx,unit.inSquare(t) ? "Square":unit.type,CGPoint(x:box.minX+17,y:box.midY))}
-            ctx.draw(label,at:CGPoint(x:box.midX+(glyph ? 12:0),y:box.midY))
+            ctx.stroke(shape,with:.color(.white),lineWidth:sign.small ? 1.5:2)
+            if sign.small {
+                if glyph {
+                    ctx.drawLayer { layer in
+                        layer.translateBy(x:box.midX,y:box.midY);layer.scaleBy(x:0.6,y:0.6)
+                        insigniaMark(&layer,unit.inSquare(t) ? "Square":unit.type,.zero)
+                    }
+                }
+            }else if glyph {insignia(&ctx,unit.inSquare(t) ? "Square":unit.type,CGPoint(x:box.minX+17,y:box.midY))}
+            if !sign.small {ctx.draw(label,at:CGPoint(x:box.midX+(glyph ? 12:0),y:box.midY))}
             guard flags else {continue}
             let state=battle.activity(i,t)
-            if let next=state.moving {
+            if !sign.small,let next=state.moving {
                 let to=point(next.x,next.y)
                 let arrow=Path { $0.addLines([CGPoint(x:14,y:0),CGPoint(x:-9,y:-9),CGPoint(x:-5,y:0),CGPoint(x:-9,y:9)]);$0.closeSubpath() }
                     .applying(CGAffineTransform(rotationAngle:atan2(to.y-at.y,to.x-at.x)).concatenating(CGAffineTransform(translationX:box.maxX,y:box.minY-3)))
                 ctx.fill(arrow,with:.color(Color(hex:"#163d39")));ctx.stroke(arrow,with:.color(.white),lineWidth:1.5)
             }
             if state.fight != nil || state.firing {
-                let dot=Path(ellipseIn:CGRect(x:box.minX-7,y:box.minY-8,width:15,height:15))
-                ctx.fill(dot,with:.color(state.fight != nil ? Color(hex:"#c63709"):.gold));ctx.stroke(dot,with:.color(.white),lineWidth:2)
+                let wide=sign.small ? 10.0:15,dot=Path(ellipseIn:CGRect(x:box.minX-wide/2,y:box.minY-wide/2,width:wide,height:wide))
+                ctx.fill(dot,with:.color(state.fight != nil ? Color(hex:"#c63709"):.gold));ctx.stroke(dot,with:.color(.white),lineWidth:sign.small ? 1.5:2)
             }
         }
     }
