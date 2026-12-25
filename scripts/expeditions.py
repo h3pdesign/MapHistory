@@ -5,7 +5,7 @@ import sqlite3
 import tempfile
 import unicodedata
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 from curves import rounded
 
@@ -126,9 +126,13 @@ def compile_archive(db):
     CREATE TABLE stops(expedition_id TEXT REFERENCES expeditions(id), sequence INTEGER,
       longitude REAL, latitude REAL, date_label TEXT, name_en TEXT, name_de TEXT,
       description_en TEXT, description_de TEXT, source TEXT, PRIMARY KEY(expedition_id,sequence));
+    CREATE TABLE explorers(expedition_id TEXT PRIMARY KEY REFERENCES expeditions(id), summary_en TEXT, summary_de TEXT,
+      points_en TEXT, points_de TEXT, picture TEXT, picture_en TEXT, picture_de TEXT, author TEXT, licence TEXT, picture_source TEXT);
     CREATE INDEX chronology ON expeditions(start_year,mode);
     CREATE VIRTUAL TABLE search USING fts5(expedition_id UNINDEXED, people, title, places, notes);
     """)
+    # Written by scripts/explorers.py. Points stand on lines of their own.
+    about=json.loads((OUT/'explorers.json').read_text())
     index,chunk,files=[],{},[]
     for meta,stops,path in sorted(records(),key=lambda r:r[0][1]):
         key,year,years,kind,people,en,de,source=meta
@@ -137,6 +141,13 @@ def compile_archive(db):
             core[key]=geometry
         db.execute('INSERT INTO expeditions VALUES(?,?,?,?,?,?,?,?,?)',[*meta,json.dumps(geometry)])
         db.executemany('INSERT INTO stops VALUES(?,?,?,?,?,?,?,?,?,?)',([key,i,*p] for i,p in enumerate(stops,1)))
+        if key in about['journeys']:
+            picture,summary_en,summary_de,points_en,points_de=about['journeys'][key]
+            shown=[None]*6
+            if picture:
+                file,author,licence,shows_en,shows_de=about['pictures'][picture]
+                shown=[picture,shows_en,shows_de,author,about['licences'][licence][0],'https://commons.wikimedia.org/wiki/File:'+quote(file)]
+            db.execute('INSERT INTO explorers VALUES(?,?,?,?,?,?,?,?,?,?,?)',(key,summary_en,summary_de,'\n'.join(points_en),'\n'.join(points_de),*shown))
         places=' '.join(' '.join(p[3:5]) for p in stops)
         notes=' '.join(' '.join(p[5:7]) for p in stops)
         db.execute('INSERT INTO search VALUES(?,?,?,?,?)',(key,people,en+' '+de,places,notes))
