@@ -385,7 +385,7 @@ for(const {id} of battles){
     troops:units.map(([army,type,name,path,square,until],i)=>{
       // The record of a ship ends with its fate.
       const [code,leader,strength,losses,scope,fate]=records[name],loss=sea&&scope?scope:losses
-      return {...ship?.(i),fate:fate&&say(fate),army,type,kind:say(type),name:say(name),path:sea?.ways?[]:path,until:until??13,code,leader:say(leader||'—'),strength,
+      return {...ship?.(i),fate:fate?say(fate):undefined,army,type,kind:say(type),name:say(name),path:sea?.ways?[]:path,until:until??13,code,leader:say(leader||'—'),strength,
         square:square?[square[0]??7,square[1]??11]:null,scope:!sea&&scope?say(scope):null,
         loss:sea?(typeof losses==="number"?losses:null):Array.isArray(loss)?loss.reduce((a,b)=>a+b):typeof loss==='number'?loss:null,
         lossText:typeof (sea?losses:loss)==="string"?say(sea?losses:loss):null,losses:Array.isArray(loss)?loss:null,
