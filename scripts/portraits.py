@@ -70,14 +70,18 @@ def fetch(folder,info,whole=False):
     if not os.path.exists(path):
         # Commons asks scripts to load scaled pictures. Small ones have none at 330 pixels, but at 250.
         address=info['thumburl'].split('?')[0]
-        # whole takes the file itself instead, which is then a small one.
-        if '/thumb/' not in address and not whole:
-            address=address.replace('//upload.','//thumb.').replace('/commons/','/commons/thumb/')+'/250px-'+address.rsplit('/',1)[1]
-        for turn in range(3):
-            done=subprocess.run(['curl','-s','-m','60','-A','data-build/1.0','-o',path+'.part','-w','%{http_code}',address],capture_output=True,text=True).stdout
-            if done=='200':os.replace(path+'.part',path);break
-            time.sleep(4*turn+2)
-        else:return None
+        addresses=[address]
+        if '/thumb/' not in address:
+            def scaled(width):return address.replace('//upload.','//thumb.').replace('/commons/','/commons/thumb/')+'/%dpx-'%width+address.rsplit('/',1)[1]
+            # whole takes the file itself instead, which is then a small one. Where Commons refuses it, one of its usual sizes.
+            addresses=[address,scaled(500),scaled(330),scaled(250)] if whole else [scaled(250)]
+        for address in addresses:
+            for turn in range(3):
+                done=subprocess.run(['curl','-s','-m','60','-A','data-build/1.0','-o',path+'.part','-w','%{http_code}',address],capture_output=True,text=True).stdout
+                if done=='200':os.replace(path+'.part',path);return path
+                if done in('400','404'):break
+                time.sleep(4*turn+2)
+        return None
     return path
 
 def square(picture,cascades,given,side=80):
