@@ -1,0 +1,28 @@
+# Cluny Abbey and its town, from the first church to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|910|1100|~|-||round:4.657939,46.435571 4.659255,46.435420 4.660570,46.434815 4.660351,46.433456 4.658926,46.433456 4.657720,46.433833 4.657446,46.434891
+g|9|1100|1850|~|-||poly:4.657830,46.437233 4.658816,46.436591 4.659200,46.436515 4.659255,46.436024 4.660789,46.436100 4.662872,46.435533 4.662872,46.434967 4.662379,46.433607 4.662214,46.433305 4.662488,46.432323 4.660570,46.431567 4.656734,46.431567 4.655090,46.433229 4.655090,46.436289
+g|9|1850||~|-||built:cluny_today,14
+r|3|1100||~|-||net:4.657830,46.437233 4.658816,46.436591 4.659200,46.436515 4.659036,46.435420 4.658488,46.434967 4.658378,46.433985 4.659638,46.433342 4.660022,46.433040 4.662214,46.432776 4.662488,46.432323 4.660570,46.431567 4.656734,46.431567 4.655090,46.433229 4.655090,46.436289
+r|2|1850|||-||net:main
+h|1||||Médasson||basin:Le Médasson
+w|0|1180|||Abbey wall|Klostermauer|wall:4.659227,46.435986+wall:4.660570,46.435420+wall:4.662680,46.434211+wall:4.661228,46.433097+wall:4.659858,46.433154|The wall in its present state is of the 12th and 13th centuries.|Die Mauer stammt in ihrer heutigen Form aus dem 12. und 13. Jahrhundert.
+t|0|927|981|?|First church (Cluny I)|Erste Kirche (Cluny I)|rect:4.659156,46.434627,32,10,107|Its place is not certain. It probably lay below the second church.|Ihr Platz ist nicht sicher. Sie lag wohl unter der zweiten Kirche.
+t|0|981|1120|?|Second church (Cluny II)|Zweite Kirche (Cluny II)|church:4.659288,46.434612,38,15,15,107,26,7
+t|0|1130|1810|~|Abbey church (Cluny III)|Klosterkirche (Cluny III)|church:4.659540,46.434899,94,58,38,107,73,16,31,59,12|Begun in 1088 and consecrated in 1130, about 187 metres long with its porch: the largest church of Christendom until Saint Peter’s in Rome was rebuilt. Sold in 1798 and pulled down by 1823.|1088 begonnen und 1130 geweiht, mit Vorkirche etwa 187 Meter lang: die größte Kirche der Christenheit bis zum Neubau des Petersdoms. 1798 verkauft und bis 1823 abgerissen.
+t|2|1200|1810|~|Porch|Vorkirche|rect:4.658153,46.435189,36,27,107
+f|1|1200||~|Towers of the Barabans|Barabans-Türme|l:4.657857,46.435231
+t|0|1130|||South arm of the great transept|Südarm des großen Querhauses|at:4.659451,46.434682,490|With the tower of the Holy Water it is the main part of the great church that still stands.|Mit dem Weihwasserturm der größte Teil der großen Kirche, der noch steht.
+x|1|981|1750|~|Medieval cloister|Mittelalterlicher Kreuzgang|court:4.658871,46.434324,46,44,107,6
+x|0|1750|||Buildings of the 18th century|Klosterbau des 18. Jahrhunderts|at:4.658525,46.434319,1402+at:4.658527,46.434669,1087|Now a school of engineers.|Heute eine Ingenieurschule.
+x|0|1257|||Flour store|Mehlspeicher (Farinier)|at:4.660102,46.433159,577|Of the middle or later 13th century, above a cellar. The capitals of the choir are shown here.|Aus der Mitte oder zweiten Hälfte des 13. Jahrhunderts, über einem Keller. Hier stehen die Kapitelle des Chors.
+f|1|1240|||Mill tower|Mühlenturm|at:4.660073,46.432917,132
+f|1|1150|||Tower of the Cheeses|Käseturm|at:4.657865,46.433962,50
+f|1|1220|||Round tower|Runder Turm|at:4.662721,46.435552,84
+f|1|1220|||Tour Fabry||at:4.659070,46.436572,33
+x|1|1107||~|Stables of Saint Hugh|Ställe des heiligen Hugo|at:4.657691,46.434704,463|Guest house and stables of Abbot Hugh, built from 1095 to 1107.|Gästehaus und Ställe des Abtes Hugo, 1095 bis 1107 gebaut.
+b|1|1460|||Palace of Jean de Bourbon|Palast Jean de Bourbon|at:4.657731,46.435710,785
+b|1|1500|||Palace of Jacques d’Amboise|Palast Jacques d’Amboise|at:4.658120,46.435771,422
+x|2|1806|||National stud|Nationalgestüt|at:4.660000,46.435263,606+at:4.660460,46.435685,1258|Built with stones of the abbey church, on its ground.|Mit Steinen der Klosterkirche auf ihrem Platz gebaut.
+t|1|1230|||Notre-Dame||at:4.657554,46.433769,815
+o|1|1750|||Abbey garden|Klostergarten|l:4.661118,46.433985

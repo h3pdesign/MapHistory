@@ -7,6 +7,7 @@ scripts of the other maps run with that folder, for example "python3 scripts/pru
 
 Within the Empire each territory goes to the state of Cliopatria that holds most of it. Territories that several states
 share are cut along their borders, and Brandenburg always gets its own. Beyond the Empire its neighbours reach up to its border.
+A second step, scripts/iberia.py, does the same for Spain and Portugal. It reads SOURCES/iberia.npz.
 
 "python3 scripts/borders.py SOURCES sevenyears louis gallia" changes these three maps in public/ instead. Run it once after
 the scripts that build them.
@@ -23,12 +24,18 @@ import shapely
 from shapely.geometry import Polygon, box, mapping, shape
 from shapely.ops import unary_union
 
+import iberia
+
 root = Path(__file__).resolve().parents[1]
 # The years whose borders the scripts of other maps read.
 YEARS = [int(y) for y in '''987 1025 1095 1096 1100 1105 1118 1130 1140 1146 1160 1170 1185 1188 1190 1195 1204 1206 1210 1214 1216 1220 1227 1230 1236 1241 1250 1254 1260 1265 1266 1275 1279 1280 1290 1294 1307 1310 1314 1319 1330 1333 1337 1344 1347 1350 1352 1355 1360 1363
 1375 1380 1389 1390 1398 1400 1404 1405 1412 1419 1422 1429 1430 1440 1444 1445 1450 1451 1452 1453 1461 1465 1470 1481 1485 1490 1494 1495 1500 1502 1505 1508 1510 1513 1517 1520 1524 1530 1550 1560
 1566 1580 1590 1598 1600 1618 1620 1622 1625 1639 1640 1645 1660 1665 1670 1680 1683 1688 1689 1690 1697 1699 1700 1710 1715 1720 1721 1725 1730 1738 1740 1757 1760 1766 1776 1785 1786 1789 1796 1797
 1799'''.split()]
+# Further years that only the maps of Spain and Portugal need.
+IBERIA = [int(y) for y in '''395 420 450 460 480 500 510 511 526 555 565 568 590 600 620 633 655 660 687 700 720 740 760 780 800 814 843 870 900 920 970 1000 1030 1054
+1090 1180 1328 1415 1462 1484 1487 1511 1521 1534 1546 1559 1565 1579 1580 1601 1624 1641 1643 1644 1648 1655 1659 1661 1662 1668 1678 1681 1684 1713 1756 1800
+1801 1812 1815 1850 1860 1871 1900 1907 1919 1930 1980'''.split()]
 OWN = {'Margraviate of Brandenburg', 'Electorate of Brandenburg', 'Brandenburg-Prussia', 'Kingdom of Prussia'}
 EMPIRE = '(Holy Roman Empire)'
 MARCH = {'Brandenburg', 'Prussia', 'Duchy of Prussia'}
@@ -61,12 +68,16 @@ def territories():
 def rows_of(year): return next(r for (first, last), r in STAGES.items() if first <= year <= last)
 def improve(year):
     """The states of Cliopatria in a year, as {name: area}, for those that change."""
+    states = {f['properties']['Name']: solid(shape(f['geometry'])) for f in FEATURES if f['properties']['FromYear'] <= year <= f['properties']['ToYear']}
+    new = within(year, states) if year in YEARS else {}
+    return year, new | iberia.refine(SOURCE, year, {n: a for n, a in (states | new).items() if n != EMPIRE and not a.is_empty})
+def within(year, states):
+    """The first step, for the Empire."""
     rows = rows_of(year)
-    old = {f['properties']['Name']: solid(shape(f['geometry'])) for f in FEATURES if f['properties']['FromYear'] <= year <= f['properties']['ToYear']}
-    old = {n: a for n, a in old.items() if a.intersects(REGION) and n != EMPIRE}
+    old = {n: a for n, a in states.items() if a.intersects(REGION) and n != EMPIRE}
     # The border of the Empire itself, which some maps draw.
     empire = unary_union([a for _, status, a in rows if status > 'Z'])
-    return year, moved(old, rows, next((n for n in old if n in OWN), None)) | {EMPIRE: solid(empire.buffer(.01).buffer(-.01))}
+    return moved(old, rows, next((n for n in old if n in OWN), None)) | {EMPIRE: solid(empire.buffer(.01).buffer(-.01))}
 def moved(old, rows, march):
     """States as {name: area} on the territories of a stage. march is the name of Brandenburg among them."""
     # The margin takes in the coarse coast of Cliopatria, which lies up to 25 km beside the real one.
@@ -238,7 +249,7 @@ def cut(rings):
     return lines, out
 
 if __name__ == '__main__':
-    source = Path(sys.argv[1])
+    source = SOURCE = Path(sys.argv[1])
     data = json.load(open(source / 'cliopatria.geojson'))
     REGION, STAGES = box(2, 41, 24, 56), territories()
     LAND = unary_union([shape(f['geometry']).buffer(0) & REGION for f in json.load(open(source / 'ne_10m_land.geojson'))['features']])
@@ -246,14 +257,15 @@ if __name__ == '__main__':
     built = [f for f in (sevenyears, louis, gallia) if f.__name__ in sys.argv]
     for change in built: change()
     if built: sys.exit()
-    inside = lambda p: p['Type'] == 'POLITY' and (p['Name'][0] != '(' or p['Name'] == EMPIRE) and p['ToYear'] >= YEARS[0] and p['FromYear'] <= YEARS[-1]
+    ALL = sorted({*YEARS, *IBERIA})
+    inside = lambda p: p['Type'] == 'POLITY' and (p['Name'][0] != '(' or p['Name'] == EMPIRE) and p['ToYear'] >= ALL[0] and p['FromYear'] <= ALL[-1]
     FEATURES = [f for f in data['features'] if inside(f['properties'])]
-    with ProcessPoolExecutor(4, mp_context=get_context('fork')) as pool: fine = dict(pool.map(improve, YEARS))
+    with ProcessPoolExecutor(4, mp_context=get_context('fork')) as pool: fine = dict(pool.map(improve, ALL))
     out = [f for f in data['features'] if not inside(f['properties'])]
     for f in FEATURES:
         about = f['properties']
         first = about['FromYear']
-        for year in [y for y in YEARS if about['FromYear'] <= y <= about['ToYear'] and about['Name'] in fine[y]]:
+        for year in [y for y in ALL if about['FromYear'] <= y <= about['ToYear'] and about['Name'] in fine[y]]:
             if first < year: out.append(dict(f, properties=dict(about, FromYear=first, ToYear=year - 1)))
             area = fine[year][about['Name']]
             if not area.is_empty: out.append(dict(f, properties=dict(about, FromYear=year, ToYear=year), geometry=mapping(area)))

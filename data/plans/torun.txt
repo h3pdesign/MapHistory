@@ -1,0 +1,87 @@
+# Toruń (Thorn) from the foundation of 1236 to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|1236|1950|~|-||poly:18.601712,53.008381 18.601413,53.010540 18.602011,53.011799 18.604253,53.012518 18.606196,53.012968 18.607242,53.012248 18.607989,53.011079 18.608886,53.010180 18.609634,53.008831 18.606196,53.008291
+g|9|1264|1950|~|-||poly:18.606345,53.013058 18.607989,53.013507 18.610680,53.012968 18.614267,53.011979 18.615762,53.010450 18.615313,53.009910 18.612473,53.009460 18.610231,53.010180 18.609036,53.010360 18.607392,53.012338
+g|9|1900|1950|~|-||poly:18.601263,53.010540 18.602011,53.011979 18.606196,53.013148 18.607989,53.013597 18.614566,53.012068 18.618452,53.014497 18.615463,53.018993 18.606495,53.020792 18.594537,53.018993 18.585569,53.014497 18.587064,53.010000 18.597527,53.008651 18.601413,53.008471
+g|9|1950|||-||built:torun_today,30
+h|0|||~|-||waters:45000
+r|3|1236||~|-||net:18.601712,53.008381 18.601413,53.010540 18.602011,53.011799 18.604253,53.012518 18.606196,53.012968 18.607242,53.012248 18.607989,53.011079 18.608886,53.010180 18.609634,53.008831 18.606196,53.008291
+r|3|1264||~|-||net:18.606345,53.013058 18.607989,53.013507 18.610680,53.012968 18.614267,53.011979 18.615762,53.010450 18.615313,53.009910 18.612473,53.009460 18.610231,53.010180 18.609036,53.010360 18.607392,53.012338 - poly:18.601712,53.008381 18.601413,53.010540 18.602011,53.011799 18.604253,53.012518 18.606196,53.012968 18.607242,53.012248 18.607989,53.011079 18.608886,53.010180 18.609634,53.008831 18.606196,53.008291
+r|3|1910||~|-||net:18.601263,53.010540 18.602011,53.011979 18.606196,53.013148 18.607989,53.013597 18.614566,53.012068 18.618452,53.014497 18.615463,53.018993 18.606495,53.020792 18.594537,53.018993 18.585569,53.014497 18.587064,53.010000 18.597527,53.008651 18.601413,53.008471 - poly:18.601712,53.008381 18.601413,53.010540 18.602011,53.011799 18.604253,53.012518 18.606196,53.012968 18.607242,53.012248 18.607989,53.011079 18.608886,53.010180 18.609634,53.008831 18.606196,53.008291 - poly:18.606345,53.013058 18.607989,53.013507 18.610680,53.012968 18.614267,53.011979 18.615762,53.010450 18.615313,53.009910 18.612473,53.009460 18.610231,53.010180 18.609036,53.010360 18.607392,53.012338
+r|2|1930|||-||net:main
+e|3|1861|||-||net:rail
+w|0|1250|1818|~|Walls of the Old Town|Mauer der Altstadt|line:18.601413,53.010540 18.602011,53.011799 18.604253,53.012518 18.606196,53.012968 18.607242,53.012248 18.607989,53.011079 18.608886,53.010180 18.609634,53.008831
+w|0|1250||~|Walls along the Vistula|Mauer an der Weichsel|line:18.601413,53.010540 18.601712,53.008381 18.606196,53.008291 18.609634,53.008741 18.612473,53.009191 18.615313,53.009910 18.615762,53.010450
+w|0|1264|1818|~|Walls of the New Town|Mauer der Neustadt|line:18.606196,53.012968 18.607989,53.013507 18.610680,53.012968 18.614267,53.011979 18.615762,53.010450
+w|0|1818|1920|~|Prussian fortress|Preußische Festung|line:18.59872,53.00820 18.59872,53.01090 18.59798,53.01078 18.59698,53.01165 18.59860,53.01207 18.59912,53.01173 18.60087,53.01340 18.60014,53.01353 18.60014,53.01464 18.60192,53.01438 18.60196,53.01392 18.60505,53.01454 18.60462,53.01492 18.60546,53.01575 18.60669,53.01512 18.60649,53.01468 18.60949,53.01468 18.60929,53.01512 18.61057,53.01575 18.61138,53.01488 18.61092,53.01451 18.61478,53.01358 18.61486,53.01404 18.61651,53.01431 18.61664,53.01328 18.61595,53.01308 18.61845,53.01135
+f|0|1236|1454|~|Castle of the Teutonic Order|Ordensburg|l:18.610979,53.009460|Destroyed by the citizens in 1454; ruins remain.|1454 von den Bürgern zerstört; Ruinen stehen noch.
+j|0|1236|||Old Town|Altstadt|l:18.604103,53.010540
+j|0|1264|||New Town|Neustadt|l:18.611427,53.011619
+h|0||||Vistula|Weichsel|l:18.606495,53.005953
+r|0|1236|||Szeroka|Breite Straße|road:Szeroka
+r|1|1236|||Żeglarska|Seglerstraße|road:Żeglarska
+r|1|1236|||Mostowa|Brückenstraße|road:Mostowa
+r|1|1236|||Kopernika|Kopernikusstraße|road:Mikołaja Kopernika
+r|1|1264|||Królowej Jadwigi|Elisabethstraße|road:Królowej Jadwigi
+a|0|1236|||Old Town Market|Altstädtischer Markt|l:18.604552,53.010180
+a|0|1264|||New Town Market|Neustädtischer Markt|l:18.610381,53.011529
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+t|0|1260|||St. John's Cathedral|Dom St. Johannes|at:18.606235,53.009371,2047
+x|1|1300|||Leaning Tower|Schiefer Turm|l:18.60220,53.00834
+x|0|1274|||Old Town Hall|Altstädtisches Rathaus|l:18.60440,53.01050
+x|0|1370|||Copernicus House|Kopernikushaus|at:18.603881,53.009263,144
+x|1|1330|||Monastery Gate|Nonnentor|at:18.603609,53.008273,96
+t|0|1350|||St. Mary|Marienkirche|at:18.602411,53.011045,1606
+w|0|1300|||Crane Tower|Kranturm|l:18.60850,53.00850
+x|1|1861|||Toruń Główny railway station|Toruń-Głowny|at:18.614545,53.000094,1480
+s|0|1945|||Baj Pomorski Theater||at:18.612621,53.010304,743
+t|0|1824|||Church of the Holy Trinity|Dreifaltigkeitskirche|at:18.611088,53.011703,630
+t|0|1309|||St. James|Jakobskirche|at:18.612606,53.011895,1392
+o|0|1965|||Toruń Zoobotanical Garden|Zoologisch-Botanischer Garten Toruń|at:18.590752,53.008928,35367
+w|1|1432|||Bridge Gate|Brückentor|l:18.60905,53.00858
+x|1|1934|1945||Józef Piłsudski Bridge|Józef-Piłsudski-Brücke|l:18.60220,53.00480
+x|1|1871|||Toruń Wschodni|Bahnhof Toruń Wschodni|l:18.63470,53.02720
+t|1|1340|1811||Kościół św. Jerzego w Toruniu|Georgenkirche|l:18.60222,53.01500
+t|1|1263|1834||St. Nicholas (Dominicans)|Nikolaikirche (Dominikaner)|l:18.60670,53.01220
+x|1|1938|||Toruń Kluczyki||l:18.57750,52.98970
+t|1|1756|||Church of the Holy Spirit||at:18.603124,53.010162,1518
+s|1|2015|||Conference and Cultural Centre Jordanki|Conference and Cultural Centre "Jordanki"|at:18.6014,53.013961,4168
+w|1|1300|||Monstrance Tower||at:18.608779,53.010404,718
+x|1|1910|||Toruń Zachodni||at:18.579949,53.017927,598
+x|1|1887|||36 Sienkiewicza Street||at:18.580638,53.016234,250
+o|1|1817|||City Park in Torun|Stadtpark im Thorn|at:18.57579,53.008247,247595
+n|1|1651|||Saints Peter and Paul cemetery in Toruń Podgórz||at:18.586943,52.992663,6078
+x|1|1895|||34/36 Bydgoska Street||at:18.586707,53.010275,711
+x|1|1887|||33 Sienkiewicza Street||at:18.579407,53.014747,382
+n|1|1854|||Former Lutheran cemetery||at:18.595717,53.016988,75457
+b|1|1908|||20 Chopina Street||at:18.593183,53.009531,214
+t|1|1701|||Nativity of the Blessed Virgin Mary Chapel||at:18.594065,53.01579,136|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
+x|1|1821|||20 Rabiańska Street||at:18.603734,53.008804,611
+x|1|1501|||9 Panny Marii Street||at:18.602488,53.010725,86|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+x|1|1301|||49 Piekary Street||at:18.601866,53.010352,232|14th century, source gives no year|14. Jahrhundert, Quelle nennt kein Jahr
+x|1|1401|||17 Old Town Market Square||at:18.603154,53.010807,177|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+x|1|1370|||2 Panny Marii Street||at:18.603158,53.010995,102
+x|1|1699|||29 Old Town Market Square||at:18.604919,53.011008,164
+x|1|1201|||60 Podmurna Street||at:18.605061,53.012023,59|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
+x|1|1824|||Artillery Arsenal||at:18.604144,53.013981,888
+x|1|1401|||16 Żeglarska Street||at:18.606153,53.008969,232|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+x|1|1825|||3 Dominikańska Street||at:18.606038,53.012409,382
+s|1|1904|||Teatr im. Wilama Horzycy||at:18.603818,53.012357,400
+b|1|1742|||Fenger Palace||at:18.608689,53.009452,402
+x|2|1201|||30 Podmurna Street||at:18.607168,53.011227,80|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
+t|2|1904|||St. Stephan church||at:18.606065,53.013068,332
+x|2|1401|||House at 7 Małe Garbary Str.||at:18.60883,53.011386,167|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+x|2|1825|||Provisioning warehouse||at:18.606505,53.012775,1025
+x|2|1903|||32 Prosta Street||at:18.607514,53.013301,796
+x|2|1701|||3 Przedzamcze Street||at:18.610335,53.009652,158|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
+n|2|1811|||Cemetery of St. George||at:18.595717,53.016988,75457
+x|2|1896|||4 Jarosława Dąbrowskiego Street||at:18.612317,53.014303,452
+x|2|1401|||Nowomiejski Szpital Mieszczański w Toruniu||at:18.611635,53.012888,240|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+n|2|1839|||Military cemetery||at:18.607696,53.017654,19179
+n|2|1919|||Cemetery at Wybickiego Str.||at:18.596013,53.027021,42873
+x|2|1904|||76 Podgórna Street||at:18.609989,53.022327,239
+f|2|1866|||Torun Railway Fort||l:18.63417,53.00472
+n|2|1817|||Cemetery of St. James||at:18.625701,53.016531,28005
+b|2|1903|||5 Batorego Street||at:18.622642,53.020627,236
+x|2|1902|||44 Winnica Street|Gebäude in der Winnica-Straße 44|at:18.637403,53.015098,303

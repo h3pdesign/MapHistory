@@ -33,6 +33,8 @@ shape     parts joined by +. Points are lon,lat, or along;across in metres from 
   osm:Name[@lon,lat]  road:Name  walls:Name      outlines and lines in OpenStreetMap; water:Name takes the area of the river, water:Name!Word leaves out ponds and what has this word in its name
   rect:POINT,length,width,azimuth        temple: the same with an inner cella        court: the same and the depth of its wings
   egyptian:POINT,length,width,azimuth of the entrance  the scheme of an Egyptian temple: pylon, court, columned hall and sanctuary
+  church:POINT,west,east,width,azimuth of the east end[,transept,its width[,metres east of the crossing,length,width of a further one ...]]  a church
+                  from metres west of its crossing to metres east of it, with a round apse; without a transept of its own if that is 0
   theatre:POINT,diameter,azimuth of the stage        circle:POINT,diameter[,inner diameter]
   oval:POINT,length,width,azimuth[,arena length,width]        circus:POINT,length,width,azimuth of the round end
   road:Name@lon,lat,radius  only the part of a road within a circle        basin:Name  a lake, canal or dock by name, as an area or else as a line
@@ -111,6 +113,32 @@ CITIES = {
     'riga': [24.044, 56.921, 24.176, 56.979],
     'tallinn': [24.677, 59.413, 24.819, 59.463],
     'belgrade': [20.407, 44.788, 20.509, 44.846],
+    'flensburg': [9.395, 54.765, 9.477, 54.809],
+    'gdansk': [18.601, 54.324, 18.699, 54.374],
+    'bremen': [8.759, 53.051, 8.855, 53.101],
+    'visby': [18.242, 57.617, 18.35, 57.667],
+    'dortmund': [7.429, 51.492, 7.505, 51.536],
+    'muenster': [7.59, 51.941, 7.666, 51.985],
+    'osnabrueck': [8.003, 52.255, 8.079, 52.299],
+    'soest': [8.068, 51.551, 8.144, 51.595],
+    'dorpat': [26.678, 58.358, 26.768, 58.402],
+    'greifswald': [13.341, 54.074, 13.421, 54.118],
+    'stettin': [14.521, 53.402, 14.599, 53.446],
+    'stralsund': [13.05, 54.294, 13.13, 54.338],
+    'deventer': [6.122, 52.23, 6.198, 52.274],
+    'kampen': [5.879, 52.537, 5.955, 52.581],
+    'zwolle': [6.055, 52.49, 6.131, 52.534],
+    'elblag': [19.356, 54.136, 19.436, 54.18],
+    'torun': [18.566, 52.988, 18.644, 53.032],
+    'breslau': [16.996, 51.087, 17.07, 51.131],
+    'kalmar': [16.323, 56.642, 16.409, 56.686],
+    'rostock': [12.1, 54.067, 12.18, 54.111],
+    'wismar': [11.426, 53.869, 11.506, 53.913],
+    'brunswick': [10.479, 52.241, 10.555, 52.285],
+    'goslar': [10.391, 51.884, 10.467, 51.928],
+    'lueneburg': [10.37, 53.228, 10.448, 53.272],
+    'magdeburg': [11.601, 52.11, 11.677, 52.154],
+    'bergen': [5.278, 60.373, 5.372, 60.417],
     'constantinople': ('ist', [28.90, 40.98, 29.01, 41.05]),
     'athens': ('ath', [23.615, 37.92, 23.75, 37.995]),
     'sparta': ('spa', [22.405, 37.03, 22.46, 37.095]),
@@ -175,52 +203,34 @@ CITIES = {
     'jaffa': [34.74, 32.04, 34.765, 32.065],
     'ascalon': [34.535, 31.65, 34.57, 31.68],
     'krak': [36.28, 34.745, 36.305, 34.768],
-    'edessa': [38.765, 37.135, 38.815, 37.17],
-    'antioch': [36.12, 36.16, 36.2, 36.25],
-    'tikal': [-89.645, 17.205, -89.600, 17.240],
-    'palenque': [-92.062, 17.474, -92.030, 17.495],
-    'chichen': [-88.585, 20.660, -88.553, 20.698],
-    'uxmal': [-89.787, 20.346, -89.756, 20.374],
-    'copan': [-89.162, 14.825, -89.118, 14.853],
-    'calakmul': [-89.830, 18.088, -89.793, 18.122],
-    'yaxchilan': [-90.982, 16.886, -90.948, 16.912],
-    'tulum': [-87.440, 20.206, -87.418, 20.224],
-    'tenochtitlan': [-99.200, 19.365, -99.085, 19.495],
-    'teotihuacan': [-98.878, 19.662, -98.812, 19.712],
-    'tula': [-99.362, 20.042, -99.322, 20.082],
-    'cempoala': [-96.415, 19.438, -96.395, 19.455],
-    'cusco': [-72.0, -13.54, -71.95, -13.49],
-    'machupicchu': [-72.557, -13.178, -72.533, -13.148],
-    'ollantaytambo': [-72.282, -13.27, -72.25, -13.245],
-    'pisac': [-71.862, -13.43, -71.832, -13.392],
-    'choquequirao': [-72.885, -13.405, -72.86, -13.38],
-    'vilcashuaman': [-73.965, -13.665, -73.94, -13.642],
-    'huanuco': [-76.832, -9.892, -76.798, -9.858],
-    'angkor': [103.74, 13.32, 104.00, 13.48],
-    'ayutthaya': [100.53, 14.32, 100.61, 14.39],
-    'sukhothai': [99.685, 16.99, 99.727, 17.035],
-    'trier': [6.61, 49.73, 6.675, 49.78],
-    'cologne': [6.897, 50.907, 7.017, 50.969],
-    'lyon': [4.78, 45.73, 4.86, 45.79],
-    'nimes': [4.33, 43.815, 4.385, 43.86],
-    'arles': [4.605, 43.66, 4.655, 43.7],
-    'merida': [-6.38, 38.89, -6.305, 38.945],
-    'tarragona': [1.225, 41.095, 1.285, 41.135],
-    'milan': [9.134, 45.431, 9.242, 45.499],
-    'aquileia': [13.34, 45.745, 13.4, 45.795],
-    'ravenna': [12.16, 44.365, 12.26, 44.445],
-    'split': [16.42, 43.495, 16.51, 43.55],
-    'carnuntum': [16.82, 48.09, 16.93, 48.135],
-    'aquincum': [19.02, 47.5, 19.08, 47.59],
-    'marseille': [5.335, 43.275, 5.415, 43.32],
-    'cartagena': [-1.015, 37.58, -0.955, 37.63],
-    'troy': [26.15, 39.935, 26.29, 40.02],
-    'knossos': [25.145, 35.285, 25.18, 35.312],
-    'phaistos': [24.78, 35.04, 24.83, 35.07],
-    'malia': [25.47, 35.28, 25.51, 35.305],
-    'zakros': [26.245, 35.088, 26.275, 35.108],
-    'akrotiri': [25.39, 36.342, 25.418, 36.362],
-    'hattusa': [34.595, 39.995, 34.645, 40.035],
+    # Monasteries
+    'cluny': [4.648, 46.427, 4.67, 46.442],
+    'clairvaux': [4.777, 48.139, 4.8, 48.155],
+    'fontenay': [4.38, 47.633, 4.398, 47.645],
+    'montsaintmichel': [-1.522, 48.629, -1.501, 48.643],
+    'saintgall': [9.366, 47.416, 9.389, 47.431],
+    'maulbronn': [8.803, 48.994, 8.824, 49.008],
+    'lorsch': [8.555, 49.645, 8.582, 49.662],
+    'corvey': [9.396, 51.77, 9.424, 51.787],
+    'melk': [15.322, 48.22, 15.346, 48.236],
+    'montecassino': [13.804, 41.482, 13.824, 41.498],
+    'escorial': [-4.159, 40.581, -4.136, 40.598],
+    'fountains': [-1.596, 54.101, -1.566, 54.119],
+    'sinai': [33.967, 28.548, 33.985, 28.564],
+    'lavra': [24.374, 40.164, 24.392, 40.178],
+    'meteora': [21.61, 39.706, 21.65, 39.737],
+    'rila': [23.331, 42.126, 23.35, 42.14],
+    'citeaux': [5.077, 47.12, 5.1, 47.135],
+    'chartreuse': [5.783, 45.356, 5.805, 45.371],
+    'fontevraud': [0.043, 47.175, 0.061, 47.187],
+    'subiaco': [13.104, 41.908, 13.128, 41.926],
+    'assisi': [12.595, 43.067, 12.616, 43.083],
+    'reichenau': [9.029, 47.676, 9.096, 47.721],
+    'fulda': [9.658, 50.545, 9.685, 50.563],
+    'marialaach': [7.24, 50.394, 7.264, 50.41],
+    'eberbach': [8.036, 50.036, 8.058, 50.05],
+    'einsiedeln': [8.74, 47.119, 8.763, 47.134],
+    'heiligenkreuz': [16.12, 48.048, 16.141, 48.062],
 }
 # Around the sites of egypt.txt.
 EGYPT = ('egypt', [24.6, 21.8, 36.2, 31.75])
@@ -497,6 +507,13 @@ class City:
             half = Point(0, 0).buffer(r, 24).intersection(box(-r, -r, r, r * .12))
             stage = Point(0, 0).buffer(r * .36, 16).intersection(box(-r, -r, r, r * .12))
             return self.lay(half.difference(stage).union(box(-r * .85, r * .2, r * .85, r * .42)), where, azimuth)
+        if how == 'church':
+            west, east, wide, azimuth, *arms = n
+            body = [box(-wide / 2, -west, wide / 2, east - wide * .4), Point(0, east - wide * .4).buffer(wide * .4, 16)]
+            if arms:
+                arms = [0, *arms]
+                body += [box(-long / 2, at - deep / 2, long / 2, at + deep / 2) for at, long, deep in zip(arms[::3], arms[1::3], arms[2::3]) if long]
+            return self.lay(unary_union(body), where, azimuth)
         long, wide, azimuth = n[:3]
         frame = box(-wide / 2, -long / 2, wide / 2, long / 2)
         if how == 'court':
