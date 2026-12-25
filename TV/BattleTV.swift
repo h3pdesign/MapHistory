@@ -12,6 +12,7 @@ struct BattleInfo: Decodable,Identifiable {
     /// More places of the same battle whose events open it.
     let near:[[Double]]?
     let name,date,place,sides,outcome:[String]
+    func yearText(_ tr:Lang)->String {year<0 ? tr("\(-year) BC","\(-year) v. Chr."):String(year)}
     static let all:[BattleInfo]=CollectionFiles.read("battles") ?? []
     /// The animated battle that an event of History of the World describes. Port of battleOf in src/battles/index.js.
     static func of(_ event:Event)->BattleInfo? {
@@ -74,6 +75,8 @@ struct Battle: Decodable {
         let frames:[[Double]]?
         /// Size of the ships against that on other plans.
         let ink:Double?
+        /// The strength of a ship is the men on board, not her guns.
+        let men:Bool?
         func frame(_ t:Double)->(x:Double,y:Double,wide:Double)? {
             guard let frames,let last=frames.last else {return nil}
             guard let j=frames.firstIndex(where:{ $0[0]>t }) else {return (last[1],last[2],last[3])}
@@ -260,7 +263,7 @@ struct BattlesTV: View {
             VStack(alignment:.leading,spacing:14) {
                 HStack(alignment:.firstTextBaseline,spacing:24) {
                     Text(tr("Battles","Schlachten")).font(.system(size:44,weight:.bold))
-                    Text(verbatim:"\(BattleInfo.all.first?.year ?? 1794)–\(BattleInfo.all.last?.year ?? 1870)").font(.label).foregroundStyle(Color.quiet)
+                    Text(verbatim:"\(BattleInfo.all.first?.yearText(tr) ?? "1794")–\(BattleInfo.all.last?.year ?? 1870)").font(.label).foregroundStyle(Color.quiet)
                     Spacer()
                     MusicButton(tr:tr,wide:true)
                 }
@@ -487,7 +490,8 @@ private struct Battlefield: View {
         if battle.campaign {directions(&ctx,t,colors,point)}
         if battle.sea != nil {ships(&ctx,size,battle,t,colors,point)} else {units(&ctx,battle,t,colors,signs,point)}
     }
-    private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Gunboat or boat":(4.6,1.5),"Hulk or battery":(7.6,2.7),"Fort":(7,5),"Battleship":(12,2.7),"Battlecruiser":(13,2.4),"Cruiser":(9,1.5),"Destroyer or torpedo boat":(6,0.95),"Ironclad":(9,2.6),"Steamer":(7,1.8)]
+    private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Gunboat or boat":(4.6,1.5),"Hulk or battery":(7.6,2.7),"Fort":(7,5),"Battleship":(12,2.7),"Battlecruiser":(13,2.4),"Cruiser":(9,1.5),"Destroyer or torpedo boat":(6,0.95),"Ironclad":(9,2.6),"Steamer":(7,1.8),
+        "Trireme":(6.6,1.1),"Great galley":(8,1.7),"Light galley":(5.4,1),"Galley":(7.4,1.1),"Flagship galley":(8.8,1.5),"Galleass":(9.2,2.2),"Galleon":(9,2.7),"Merchant ship":(7,2.4),"Light vessel":(5,1.6),"Panokseon":(6.8,2.4),"Atakebune":(7,2.2),"Sekibune":(5.6,1.4)]
     /// Steel ships have turrets instead of masts.
     private static let turrets:[String:[Double]]=["Battleship":[0.66,0.44,-0.44,-0.66],"Battlecruiser":[0.62,0.4,-0.6],"Cruiser":[0.6,-0.62],"Destroyer or torpedo boat":[],"Ironclad":[0.3],"Steamer":[]]
     /// Ships from above with their heading, and as many names as fit, the most important first.
@@ -824,7 +828,7 @@ private struct BattleSettings: View {
             VStack(alignment:.leading,spacing:12) {
                 Button(action:start) {Label(tr("Full screen","Vollbild"),systemImage:"arrow.up.left.and.arrow.down.right")}.buttonStyle(.tv)
                 Choice(title:tr("Battle","Schlacht"),value:Binding(get:{model.info.id},set:{ id in model.open(BattleInfo.all.first { $0.id==id }) }),
-                       options:BattleInfo.all.map { ($0.id,"\($0.year) · "+tr($0.name)) })
+                       options:BattleInfo.all.map { ($0.id,$0.yearText(tr)+" · "+tr($0.name)) })
                 if !ProStore.shared.hasPro {
                     Button {pro=true} label: {Label {HStack(spacing:12) {Text(tr("Show in 3D","In 3D zeigen"));ProMark()}} icon: {Image(systemName:"rotate.3d")}}.buttonStyle(.tv)
                 }else if model.battle?.sea==nil {Choice(title:tr("View","Ansicht"),value:Binding(get:{model.camera.raised},set:{model.camera.set(raised:$0)}),options:[(true,tr("3D terrain","3D-Gelände")),(false,tr("2D map","2D-Karte"))])}
@@ -835,7 +839,7 @@ private struct BattleSettings: View {
                 if !model.sailing {
                 TonePicker(tr:tr)
                 Choice(title:tr("Markers","Symbole"),value:$model.markers,options:[
-                    (.activity,tr("Activity","Aktivität")),(.commanders,tr("Commanders","Befehlshaber")),(.troops,model.battle?.sea==nil ? tr("Troops","Truppenstärke"):tr("Guns","Geschütze")),(.losses,tr("Casualties","Verluste"))])
+                    (.activity,tr("Activity","Aktivität")),(.commanders,tr("Commanders","Befehlshaber")),(.troops,model.battle?.sea==nil ? tr("Troops","Truppenstärke"):model.battle?.sea?.men==true ? tr("Men","Männer"):tr("Guns","Geschütze")),(.losses,tr("Casualties","Verluste"))])
                 if let note {Text(note).font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)}
                 if model.battle?.sea==nil {Choice(title:tr("Relief","Überhöhung"),value:$model.gain,options:[1,4,8,12,16].map { (Double($0),"\($0)×") }).disabled(!model.camera.raised)}
                 if model.battle?.sea==nil {Switch(title:tr("Contours","Höhenlinien"),on:$model.contours)}
@@ -925,7 +929,7 @@ private struct UnitCard: View {
             Text(unit.position(t)==nil ? tr("Not on the map in this phase","In dieser Phase nicht auf der Karte"):doing.isEmpty ? tr("Holding","Hält Position"):doing.joined(separator:" · ")).font(.label).foregroundStyle(Color.accent)
             VStack(alignment:.leading,spacing:4) {
                 if let scope=unit.scope {Text(tr(scope))}
-                Text((battle.campaign ? tr("Campaign strength","Feldzugsstärke"):battle.sea==nil ? tr("Strength","Stärke"):tr("Guns","Geschütze"))+" "+(unit.strength.map(tr.number) ?? "—"))
+                Text((battle.campaign ? tr("Campaign strength","Feldzugsstärke"):battle.sea==nil ? tr("Strength","Stärke"):battle.sea?.men==true ? tr("Men on board","Männer an Bord"):tr("Guns","Geschütze"))+" "+(unit.strength.map(tr.number) ?? "—"))
                 Text((battle.campaign ? (unit.army==2 ? tr("Losses on 18 June","Verluste am 18. Juni"):tr("Campaign losses","Feldzugsverluste")):tr("Losses","Verluste"))+" "+(unit.loss.map(tr.number) ?? unit.lossText.map { tr($0) } ?? "—"))
                 if let losses=unit.losses,losses.count==3 {
                     Text("\(tr.number(losses[0])) \(tr("killed","gefallen")) · \(tr.number(losses[1])) \(tr("wounded","verwundet")) · \(tr.number(losses[2])) \(tr("missing","vermisst"))")

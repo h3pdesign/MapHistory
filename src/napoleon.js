@@ -1,7 +1,7 @@
 import {createElement,ArrowLeft,Rotate3d} from 'lucide'
 import {t,language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
-import {battles,loadBattle,wars} from './battles/index.js'
+import {battles,loadBattle,wars,yearText} from './battles/index.js'
 import {createBattle} from './waterloo.js'
 import {tonePicker} from './battles/tones.js'
 import {sectionOf} from './links.js'
@@ -11,7 +11,7 @@ import './napoleon.css'
 export function createNapoleon(notice,adopt){
   const el=document.createElement('dialog')
   el.id='battles'
-  el.innerHTML=`<div class="battleTop"><button data-back>${createElement(ArrowLeft).outerHTML}</button><h1></h1><span>${battles[0].year}–${battles.at(-1).year}</span><div class="spacer"></div></div><div class="page"><div class="intro"><p></p></div><div class="groups"></div></div>`
+  el.innerHTML=`<div class="battleTop"><button data-back>${createElement(ArrowLeft).outerHTML}</button><h1></h1><span class="span"></span><div class="spacer"></div></div><div class="page"><div class="intro"><p></p></div><div class="groups"></div></div>`
   document.body.append(el)
   const back=el.querySelector('[data-back]'),groups=el.querySelector('.groups')
   let current,request=0
@@ -24,6 +24,7 @@ export function createNapoleon(notice,adopt){
     const i=language==='de'?1:0
     el.setAttribute('aria-label',t('Battles'))
     el.querySelector('h1').textContent=t('Battles')
+    el.querySelector('.battleTop .span').textContent=yearText(battles[0].year,i)+' – '+battles.at(-1).year
     el.querySelector('p').textContent=t('Battles on printed plans, real terrain and the sea. Choose one to follow it phase by phase.')
     back.title=t('Back to terrain')
     back.setAttribute('aria-label',back.title)
