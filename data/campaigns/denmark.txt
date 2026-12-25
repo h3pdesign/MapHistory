@@ -1,5 +1,6 @@
 # Danish campaigns from 1168 to 1864. Format in scripts/campaigns.py.
 # The Danish phase of the Thirty Years' War, the Great Northern War and the World Wars have maps of their own.
+# The wars with Sweden from 1563 to 1679 are in data/campaigns/swedishwars.txt, which this file shares.
 # Dates follow the calendar in use in Denmark at the time, the Julian one until 1700.
 # Routes join documented stops. Their course in between, above all at sea, is approximate.
 title | Wars | Kriege
@@ -25,41 +26,14 @@ D a 1534 | Johann Rantzau | Johann Rantzau | November–December 1534 | November
 D a 1535 | Johann Rantzau | Johann Rantzau | March–June 1535 | März–Juni 1535 | Kolding 9.474,55.492; Assens 9.9,55.27; Øksnebjerg 10.002,55.269; Odense 10.388,55.396; Nyborg 10.79,55.312
 D a 1535-1536 | Christian III | Christian III. | July 1535–July 1536 | Juli 1535–Juli 1536 | Korsør 11.14,55.33; Ringsted 11.79,55.443; Roskilde 12.08,55.642; Copenhagen 12.57,55.677
 
-= sevenyears1563 | 1563-1570 | 13.8,57.4,55 | Northern Seven Years' War 1563–70 | Dreikronenkrieg 1563–70
-D a 1563 | Frederik II | Friedrich II. | August–September 1563 | August–September 1563 | Helsingborg 12.694,56.046; Halmstad 12.858,56.674; Varberg 12.242,57.106; Älvsborg 11.9,57.685
-D a 1567 | Daniel Rantzau | Daniel Rantzau | October–December 1567 | Oktober–Dezember 1567 | Halmstad 12.858,56.674; Jönköping 14.162,57.782; Vadstena 14.89,58.448; Skänninge 15.086,58.394; Norrköping 16.18,58.59
-D r 1568 | Daniel Rantzau | Daniel Rantzau | January–February 1568 | Januar–Februar 1568 | Skänninge 15.086,58.394; Lake Sommen 15.2,58.0; Eksjö 14.97,57.667; Halmstad 12.858,56.674
-
-= kalmar1611 | 1611-1613 | 14.2,56.9,55 | Kalmar War 1611–13 | Kalmarkrieg 1611–13
-D a 1611 | Christian IV | Christian IV. | April–August 1611 | April–August 1611 | Kristianopel 16.043,56.256; Brömsebro 15.999,56.3; Kalmar 16.356,56.66
-D a 1612 | Christian IV | Christian IV. | May 1612 | Mai 1612 | Varberg 12.242,57.106; Kungsbacka 12.075,57.488; Älvsborg 11.9,57.685
-
-= torstensson | 1643-1645 | 11.6,55.5,60 | Torstensson War 1643–45 | Torstenssonkrieg 1643–45
-S a 1643-1644 | Lennart Torstensson | Lennart Torstensson | December 1643–January 1644 | Dezember 1643–Januar 1644 | Trittau 10.4,53.615; Oldesloe 10.375,53.81; Kiel 10.135,54.323; Rendsburg 9.664,54.304; Flensburg 9.436,54.785; Haderslev 9.488,55.254; Kolding 9.474,55.492; Snoghøj 9.72,55.523
-S a 1644 | Gustav Horn | Gustaf Horn | February–April 1644 | Februar–April 1644 | Markaryd 13.59,56.46; Helsingborg 12.694,56.046; Landskrona 12.83,55.87; Lund 13.193,55.704; Malmö 13.0,55.605
-D s 1644 | Christian IV | Christian IV. | June–July 1644 | Juni–Juli 1644 | Copenhagen 12.62,55.7; off Møn 12.7,54.95; off Gedser 12.0,54.5; Kolberger Heide 10.42,54.47
-
-= ice1658 | 1657-1658 | 10.8,55.4,75 | March across the Belts 1657–58 | Zug über die Belte 1657–58
-S a 1657 | Charles X Gustav and Wrangel | Karl X. Gustav und Wrangel | July–October 1657 | Juli–Oktober 1657 | Trittau 10.4,53.615; Itzehoe 9.516,53.925; Rendsburg 9.664,54.304; Flensburg 9.436,54.785; Haderslev 9.488,55.254; Kolding 9.474,55.492; Frederiksodde 9.752,55.566
-S a 1658 | Charles X Gustav | Karl X. Gustav | 30 January–11 February 1658 | 30. Januar–11. Februar 1658 | Hejls 9.6,55.375; Brandsø 9.71,55.355; Tybrind 9.834,55.384; Odense 10.388,55.396; Svendborg 10.61,55.06; Rudkøbing 10.71,54.937; Nakskov 11.136,54.83; Sakskøbing 11.626,54.8; Nykøbing 11.873,54.769; Vordingborg 11.91,55.007
-S a 1658 | Charles X Gustav | Karl X. Gustav | February 1658 | Februar 1658 | Vordingborg 11.91,55.007; Præstø 12.05,55.123; Køge 12.182,55.457; Høje Taastrup 12.27,55.645
-
-= copenhagen1658 | 1658-1660 | 11.2,55.5,70 | Siege of Copenhagen 1658–60 | Belagerung Kopenhagens 1658–60
-S s 1658 | Charles X Gustav | Karl X. Gustav | August 1658 | August 1658 | Kiel 10.18,54.38; off Langeland 10.95,54.75; Korsør 11.13,55.33
-S a 1658 | Charles X Gustav | Karl X. Gustav | August 1658 | August 1658 | Korsør 11.14,55.33; Ringsted 11.79,55.443; Copenhagen 12.545,55.672
-S a 1658 | Carl Gustaf Wrangel | Carl Gustaf Wrangel | August–September 1658 | August–September 1658 | Copenhagen 12.545,55.672; Hørsholm 12.5,55.88; Kronborg 12.61,56.036
-N s 1658 | Dutch fleet | Niederländische Flotte | October 1658 | Oktober 1658 | Vlie 5.0,53.35; off Jutland 7.5,56.2; off Skagen 10.7,57.85; Kattegat 11.6,56.8; the Sound 12.66,56.03; Copenhagen 12.62,55.7
-N a 1658 | Brandenburgers, Imperial troops and Poles | Brandenburger, Kaiserliche und Polen | September–December 1658 | September–Dezember 1658 | Trittau 10.4,53.615; Rendsburg 9.664,54.304; Flensburg 9.436,54.785; Kolding 9.474,55.492
-N a 1659 | Allies from Jutland | Verbündete aus Jütland | November 1659 | November 1659 | Fredericia 9.752,55.566; Middelfart 9.73,55.506; Odense 10.388,55.396; Nyborg 10.79,55.312
-D a 1659 | Hans Schack | Hans Schack | November 1659 | November 1659 | Kerteminde 10.658,55.45; Odense 10.388,55.396; Nyborg 10.79,55.312
-
-= scanian | 1675-1679 | 13.6,55.9,75 | Scanian War 1675–79 | Schonischer Krieg 1675–79
-D s 1676 | Christian V | Christian V. | June 1676 | Juni 1676 | Copenhagen 12.62,55.7; the Sound 12.66,55.85; Råå 12.742,55.995
-D a 1676 | Christian V | Christian V. | July–August 1676 | Juli–August 1676 | Råå 12.742,55.995; Helsingborg 12.694,56.046; Landskrona 12.83,55.87; Kristianstad 14.157,56.029
-S a 1676 | Charles XI | Karl XI. | October–December 1676 | Oktober–Dezember 1676 | Markaryd 13.59,56.46; Ängelholm 12.86,56.243; Lund 13.193,55.704
-D s 1676 | Niels Juel, later Cornelis Tromp | Niels Juel, später Cornelis Tromp | April–June 1676 | April–Juni 1676 | Copenhagen 12.62,55.7; off Falsterbo 12.7,55.3; south of Bornholm 15.0,54.85; Visby 18.27,57.64; off Öland 16.75,56.2
-D s 1677 | Niels Juel | Niels Juel | June–July 1677 | Juni–Juli 1677 | off Gedser 12.0,54.5; off Møn 12.7,54.95; Køge Bay 12.45,55.4
-D a 1677 | Christian V | Christian V. | June–July 1677 | Juni–Juli 1677 | Landskrona 12.83,55.87; Malmö 13.0,55.605; Landskrona 12.83,55.87
++ swedishwars/sevenyears1563
++ swedishwars/kalmar1611
++ swedishwars/torstensson
++ swedishwars/war1657
++ swedishwars/ice1658
++ swedishwars/copenhagen1658
++ swedishwars/funen1659
++ swedishwars/scanian
 
 = copenhagen1807 | 1801-1807 | 12.35,55.75,130 | Copenhagen 1801 and 1807 | Kopenhagen 1801 und 1807
 B s 1801 | Parker and Nelson | Parker und Nelson | March–April 1801 | März–April 1801 | off Skagen 10.8,57.9; Kattegat 11.7,56.8; the Sound 12.65,56.04; off Hven 12.65,55.92; Copenhagen 12.63,55.69

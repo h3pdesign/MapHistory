@@ -1,0 +1,37 @@
+SwwAlvsborg 11.90 57.685 Älvsborg
+SwwVarberg 12.24 57.106 Varberg
+SwwSteinvik 10.814 63.548 Steinvikholm
+SwwHamar 11.05 60.79 Hamar
+SwwSommen 15.2 58.0 Lake Sommen~Sommensee
+SwwStettin 14.56 53.425 Stettin
+SwwKristianopel 16.043 56.256 Kristianopel
+SwwScania 12.95 55.95 Scania~Schonen
+SwwHalmstadField 12.93 56.62 Kattarp, Halland
+SwwHallandsas 12.97 56.40 Hallandsås
+SwwNyborgFjord 10.83 55.29 Nyborg Fjord~Nyborger Förde
+SwwNakskov 11.136 54.83 Nakskov
+SwwGrimsted 11.09 54.875 Grimstedgaard, Frederiksdal
+SwwVordingborg 11.91 55.007 Vordingborg
+SwwKorsor 11.14 55.33 Korsør
+SwwNaestved 11.76 55.23 Næstved
+SwwSnesere 11.90 55.17 Snesere
+SwwLundby 11.905 55.066 Lundby
+SwwLundbygaard 11.96 55.12 Lundbygård
+SwwBronshoj 12.49 55.705 Carlstad, Brønshøj
+SwwAmager 12.60 55.63 Amager
+SwwStege 12.29 54.983 Stege, Møn
+SwwTrondheim 10.395 63.43 Trondheim
+SwwHalden 11.387 59.122 Halden
+SwwFroso 14.62 63.18 Frösön
+SwwKerteminde 10.658 55.45 Kerteminde
+SwwMalmo 13.0 55.605 Malmö
+SwwFano 9.71 55.485 Fænø
+SwwGothenburg 11.965 57.707 Gothenburg~Göteborg
+SwwRaa 12.742 55.995 Råå
+SwwLoshult 14.10 56.49 Loshult
+SwwLandskrona 12.83 55.87 Landskrona
+SwwMarstrand 11.583 57.886 Marstrand
+SwwUddevalla 11.94 58.349 Uddevalla
+SwwOrkened 14.30 56.42 Örkened
+SwwTheatre 12.42 55.68 Danish television~Dänisches Fernsehen
+SwwCopenhagen 12.575 55.685 Copenhagen~Kopenhagen
