@@ -357,12 +357,17 @@ def neighbour(name,area,year):
         return [('Mamluk Sultanate',area.intersection(syria)),(name,area.difference(syria))]
     return [(name,area)]
 
-def period(job):
-    year,first,last=job
-    land=empires.LAND.intersection(WINDOW)
+def states(year):
+    """The lands drawn by hand, by name. scripts/venice.py puts its own in their place."""
     drawn=collections.defaultdict(list)
     for letter,since,until,text in (l.split('|') for l in STATES.splitlines()):
         if int(since)<=year<=int(until):drawn[LATIN[letter]].append(Polygon(rounded(np.array([at(p) for p in text.split()]))))
+    return drawn
+
+def period(job):
+    year,first,last=job
+    land=empires.LAND.intersection(WINDOW)
+    drawn=states(year)
     found,lost=collections.defaultdict(list),[]
     for p,g in empires.FEATURES:
         if not p['FromYear']<=year<=p['ToYear']:continue
@@ -377,7 +382,7 @@ def period(job):
     for y,name,where in (l.split('|') for l in FILL.splitlines()):
         if int(y)!=year:continue
         piece=hole.intersection(box(*at(where)));hole=hole.difference(piece)
-        label=KNOWN[name];found[(*label[:2],0)].append(piece)
+        label=OWN.get(name) or (*KNOWN[name][:2],0);found[label].append(piece)
     areas,used=[],None
     for label in [*drawn,*sorted((l for l in found if l not in drawn),key=lambda l:sum(a.area for a in found[l]))]:
         shapes=drawn.get(label,[])+found.get(label,[])

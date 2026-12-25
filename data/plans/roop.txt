@@ -1,0 +1,12 @@
+# Roop (Straupe): the castle still stands, the little town beside it is gone.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|1356|1700|?|-||poly:24.945667,57.347640 24.946667,57.348180 24.948334,57.348270 24.949000,57.347550 24.948000,57.346831 24.946333,57.347011
+g|9|1950|||-||built:roop_today,30
+h|0|||~|-||waters:8000
+r|2|1930|||-||net:main
+j|0|1356|1700|?|Town|Stadt|l:24.948334,57.348090|Its extent and its end are not known exactly.|Ausdehnung und Ende sind nicht genau bekannt.
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+f|0|1263||~|Castle|Burg|at:24.947833,57.347375,814
+f|0|1401||~|Mazstraupe Castle|Schloss Klein-Roop|at:24.951498,57.354368,924|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+t|0|1201|||Lutheran church|Lutherische Kirche Straupe|at:24.94821,57.347162,463|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
