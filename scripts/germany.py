@@ -2,8 +2,9 @@
 
 FOLDER holds these files, all open data:
   ohm.geojson              borders of the Empire and its territories from OpenHistoricalMap (CC0), made by scripts/ohm.py
-  cliopatria.geojson       https://doi.org/10.5281/zenodo.24518977 (Seshat, CC BY 4.0), borders until 961 and 1919, and
+  cliopatria.geojson       https://doi.org/10.5281/zenodo.24518977 (Seshat, CC BY 4.0), borders until 961, and
                            where OpenHistoricalMap has none
+  ohm-europe.geojson       states of Europe from OpenHistoricalMap (CC0), the borders of 1919 to 1944, see europe.py
   towns/                   cities_borders.shp and cities_polities.csv from https://doi.org/10.5281/zenodo.13141937 (Cantoni, Mohr
                            and Weigand, CC BY 4.0): the rulers of 2390 towns from 1300 to 1789
   histogis/                single_files of https://github.com/acdh-oeaw/histogis-data (CC BY 4.0): Imperial Circles from
@@ -12,7 +13,7 @@ FOLDER holds these files, all open data:
   viabundus/               nodes.csv and edges.csv of Viabundus 2.1, zenodo.org/records/25012263 (CC BY 4.0)
   monuments.json           castles, palaces and monasteries in Germany from Wikidata (CC0), see MONUMENTS
 Needs shapely 2.1 and NumPy. "python3 scripts/germany.py FOLDER borders" builds only the borders and keeps the towns and
-monuments, so it needs neither viabundus nor monuments.json.
+monuments, so it needs neither viabundus nor monuments.json. First years after it, all after 1805, build only those stages.
 
 Each stage shows the borders of one year for a span of years. From 962 the outer border and the territories come from
 OpenHistoricalMap, see limits() and territories(). Where it knows a territory only for a later time, SINCE carries it back.
@@ -462,17 +463,25 @@ def north():
 def empire():
     alsace = gis('deutsches-reich__1871-02-27_1919-12-31') - gis('deutsches-reich__1871-01-01_1871-02-26').buffer(.002)
     return [*north(), ('m', 'Alsace-Lorraine', 'Elsass-Lothringen', unary_union([p for p in parts(alsace, 'Polygon') if p.area > .1]))]
-def republic():
-    known = realms(1924)
-    lost = unary_union([countries[c] for c in ('FRA', 'BEL', 'DNK', 'CZE')] + [known[n] for n in known if n in ('Second Polish Republic', 'Free City of Danzig', 'Lithuania', 'Republic of Lithuania')] + [box(21, 55.27, 23, 56)])
-    area = gis('deutsches-reich__1871-02-27_1919-12-31') - lost
-    return solid(unary_union([p for p in parts(area.buffer(-.03).buffer(.03), 'Polygon') if p.area > .02]))
-def weimar(): return [('d', 'Germany', 'Deutsches Reich', republic())]
+# Germany between the wars and the states around it, relations of OpenHistoricalMap at the highest level.
+REICH = {1919: 2696516, 1922: 2696515, 1935: 2693085, 1938: 2704711}
+BESIDE = [2691478, 2692205, 2692218, 2692233, 2850547, 2883430, 2800293, 2748545, 2696299, 2798802, 2858751]
+@lru_cache(None)
+def between():
+    wanted = {*REICH.values(), *BESIDE}
+    return {f['properties']['id']: solid(shapely.make_valid(shape(f['geometry'])) & window) for f in natural('ohm-europe') if f['properties']['id'] in wanted}
+def beyond(year):
+    """The land of the neighbours of 1919 to 1944, into which fit() must not carry Germany."""
+    if year not in REICH: return None
+    around = [between()[i] for i in BESIDE if not (year == 1938 and i in (2858751, 2692233))]
+    return solid(unary_union(around) - between()[REICH[year]])
+def republic(year):
+    rows, saar = [('d', 'Germany', 'Deutsches Reich', between()[REICH[year]])], between()[REICH[1935]] - between()[REICH[1922]]
+    return rows if year == 1935 else rows + [('T', 'Saar Basin', 'Saargebiet', solid(saar & box(6, 49, 8, 50)))]
 def dictatorship():
-    base, wide = republic(), realms(1938).get('Nazi Germany')
-    austria = countries['AUT']
-    sudeten = (wide & countries['CZE']) - base
-    return [('d', 'Germany', 'Deutsches Reich', base), ('x', 'Austria', 'Österreich', austria), ('x', 'Sudetenland', 'Sudetenland', sudeten - austria)]
+    base, austria = between()[REICH[1935]], between()[2858751]
+    sudeten = between()[REICH[1938]] - base - austria
+    return [('d', 'Germany', 'Deutsches Reich', base), ('x', 'Austria', 'Österreich', austria), ('x', 'Sudetenland', 'Sudetenland', unary_union([p for p in parts(solid(sudeten), 'Polygon') if p.area > .002]))]
 ZONES = dict(A='Bayern Hessen Bremen', B='Schleswig-Holstein Hamburg Niedersachsen Nordrhein-Westfalen', Z='Rheinland-Pfalz', S='Brandenburg Mecklenburg-Vorpommern Sachsen Sachsen-Anhalt Thüringen')
 def berlin(): return sorted(cut(laender['Berlin'], 'berlin'), key=lambda p: p.centroid.x)
 def divided(year):
@@ -493,14 +502,14 @@ STAGES = [
     (962, 982, lambda: early(965, 'duchies'), 1), (983, 1002, lambda: early(990, 'duchies'), 1), (1003, 1032, lambda: early(1020, 'duchies'), 1), (1033, 1156, lambda: early(1080, 'duchies'), 1),
     (1157, 1180, lambda: early(1170, 'duchies'), 1), (1181, 1259, lambda: early(1230, 'kingdoms'), 1),
     *((first, last, lambda y=y: territories(y), 1) for first, last, y in TERRITORIAL),
-    (1806, 1814, rhine, 0), (1815, 1866, bund, 0), (1867, 1870, north, 0), (1871, 1918, empire, 0), (1919, 1937, weimar, 0), (1938, 1944, dictatorship, 0), (1945, 1948, lambda: divided(1947), 0), (1949, 1956, lambda: divided(1950), 0),
+    (1806, 1814, rhine, 0), (1815, 1866, bund, 0), (1867, 1870, north, 0), (1871, 1918, empire, 0), *((first, last, lambda y=first: republic(y), 0) for first, last in ((1919, 1921), (1922, 1934), (1935, 1937))), (1938, 1944, dictatorship, 0), (1945, 1948, lambda: divided(1947), 0), (1949, 1956, lambda: divided(1950), 0),
     (1957, 1989, lambda: divided(1960), 0), (1990, 9999, unity, 0)]
 
 def merged(lines):
     """Lines joined end to end."""
     net = unary_union(lines)
     return parts(linemerge(net) if net.geom_type == 'MultiLineString' else net, 'LineString')
-def fit(rows, limit=None):
+def fit(rows, limit=None, others=None):
     """Areas without overlaps, the first row winning, carried to the coast of Natural Earth, but not beyond the limit of the Empire."""
     found = []
     for status, en, de, area in rows:
@@ -516,6 +525,7 @@ def fit(rows, limit=None):
     if limit: gap = gap & unary_union([limit.buffer(.01), *[r[3].buffer(.1) for r in found if r[0] < 'a']])
     # The Eider and the Levensau were the border with Schleswig.
     if limit and limit.contains(Point(9.6, 54.1)): foreign = without(land & box(8.2, 54.15, 10.3, 55.2), old('Holy Roman Empire', 1650)) | (land & FEHMARN)
+    if others: foreign = foreign | others
     gap = solid(gap - taken - foreign)
     shards = parts(gap, 'Polygon')
     tree = shapely.STRtree([r[3] for r in found])
@@ -619,7 +629,7 @@ def stage(index):
     """One stage: its rows with names, and its areas and borders twice."""
     first, last, make, rounded = STAGES[index]
     year = {962: 965, 983: 990, 1003: 1020, 1033: 1080, 1157: 1170, 1181: 1230, **{f: y for f, _, y in TERRITORIAL}}.get(first)
-    rows = fit(make(), limits(year) if year else None)
+    rows = fit(make(), limits(year) if year else None, beyond(first))
     drawn = pieces(rows, rounded)
     # A name stands where its largest area is widest, and only once.
     best = {}
@@ -642,6 +652,29 @@ with multiprocessing.get_context('fork').Pool() as pool:
             target[1].extend([a if a < 0 else a + start, b + start, *line] for a, b, *line in borders)
         map_rows += [[*r[:3], [start + r[3]], *r[4:]] for r in named]
         print(named[0][0], len(named), ', '.join(r[4] for r in named if r[4])[:150], flush=True)
+
+if only:
+    # Put the stages after 1805 into the files that are there.
+    names, old, places = {s[0] for s in STAGES}, json.load(open(out / 'map.json')), {}
+    assert min(only) > 1805, 'the stages before 1806 need a full run'
+    rows = [r for r in old['rows'] if r[0] in names and r[0] not in only]
+    for r in rows:
+        for i in r[3]: places.setdefault(i, len(places))
+    count = len(places)
+    rows = sorted([[*r[:3], [places[i] for i in r[3]], *r[4:]] for r in rows] + [[*r[:3], [i + count for i in r[3]], *r[4:]] for r in map_rows], key=lambda r: r[0])
+    for name, (areas, borders), unit in (('map', coarse, 1000), ('detail', fine, 10000)):
+        data = json.load(open(out / f'{name}.json'))
+        near = {}
+        for year in only:
+            own = [i for r in map_rows if r[0] == year for i in r[3]]
+            near |= dict.fromkeys(own, shapely.prepared.prep(unary_union([p.boundary for p in parts(lands(own, areas, unit), 'Polygon')]).buffer(.05)))
+        data['areas'] = [data['areas'][i] for i in places] + areas
+        data['borders'] = [[places.get(a, -1), places[b], *line] for a, b, *line in data['borders'] if b in places and (a < 0 or a in places)] + [[a if a < 0 else a + count, b + count, *line] for a, b, *line in outside(borders, unit, near)]
+        if name == 'map': data['rows'] = rows
+        text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
+        (out / f'{name}.json').write_text(text + '\n', encoding='utf-8')
+        print(name, len(gzip.compress(text.encode())) // 1000, 'kB compressed')
+    sys.exit()
 
 print('border of the Empire')
 together = defaultdict(list)

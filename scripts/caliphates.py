@@ -13,6 +13,7 @@ from multiprocessing import get_context
 from pathlib import Path
 import numpy as np
 import shapefile
+from realms import coarse
 import shapely
 from realms import fine
 from shapely.geometry import LineString,Point,Polygon,box,shape
@@ -449,4 +450,4 @@ def save(name,data):
     print(name,len(text)//1024,'KB,',len(gzip.compress(text.encode()))//1024,'KB compressed')
 save('map.json',{'periods':overview,'conquests':conquests,'routes':routes,'places':places,
     'regions':[[en,de,*at(where),float(room)] for en,de,where,room in rows(regions)]})
-save('detail.json',{'periods':detail,'conquests':finer})
+save('detail.json',{'periods':coarse(detail,3),'conquests':finer})

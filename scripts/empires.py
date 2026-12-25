@@ -452,10 +452,10 @@ def period(job):
         used=unary_union(parts(shapely.union(used,area,grid_size=1e-5))) if used else area
         areas.append([label,area])
     # Carry each area out to sea and over the strip of land the general coast of the source leaves free.
-    open_=unary_union([window.difference(land),land.boundary.simplify(.03).buffer(.16,quad_segs=1)]).difference(used,grid_size=1e-5)
+    open_=unary_union(parts(unary_union([window.difference(land),land.boundary.simplify(.03).buffer(.16,quad_segs=1)]).difference(used,grid_size=1e-5)))
     for entry in areas:
         gain=unary_union(parts(entry[1].simplify(.03).buffer(.4,quad_segs=2).intersection(open_,grid_size=1e-5)))
-        open_=open_.difference(gain,grid_size=1e-5)
+        open_=unary_union(parts(open_.difference(gain,grid_size=1e-5)))
         entry[1]=entry[1].union(gain,grid_size=1e-5).buffer(.003,join_style='mitre').buffer(-.003,join_style='mitre')
     # Round the borders, which the source draws as steps of its grid.
     net=shapely.union_all([a.boundary for _,a in areas],grid_size=1e-4)
