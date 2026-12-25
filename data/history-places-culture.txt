@@ -7,6 +7,7 @@ Cerveteri 12.1 41.998 Cerveteri
 Dijon 5.0174 47.3217 Dijon · Champmol
 Fayum 30.9 29.24 Hawara · Fayum~Hawara · Fayum
 Flatford 1.0206 51.9588 Flatford
+Gera 12.0807 50.8776 Gera
 Gesualdo 15.07 41.006 Gesualdo
 Hertogenbosch 5.303 51.69 ’s-Hertogenbosch
 Innsbruck 11.393 47.268 Innsbruck

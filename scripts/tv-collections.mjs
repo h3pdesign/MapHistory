@@ -308,11 +308,14 @@ const STEPS=20,APART=2
 // A name is translated only where the battle says so: HMS Defence is not Verteidigung.
 function course({units,sea,phases,de={}},fleet){
   const tracks=units.map(()=>[])
-  for(let i=0;i<=(phases.length-1)*STEPS;i++)fleet.at(i/STEPS,APART).forEach((at,k)=>{if(at)tracks[k].push(...[at.x,at.y,at.h].map(v=>Math.round(v*10)/10))})
+  for(let i=0;i<=(phases.length-1)*STEPS;i++)fleet.at(i/STEPS,APART).forEach((at,k)=>{
+    // A ship that arrives later waits where she will appear.
+    if(at||sea.ships[k].since>i/STEPS){const p=at||fleet.at(sea.ships[k].since,APART)[k];tracks[k].push(...[p.x,p.y,p.h].map(v=>Math.round(v*10)/10))}
+  })
   const known=new Set(sea.views.map(v=>v[0]))
   return i=>{
-    const {label,struck,flag,code}=sea.ships[i]
-    return {track:tracks[i],struck,label:[label,de[label]||label],weight:(flag?3:0)+({'Three-decker':2,'Two-decker':1,Battleship:1.5,Battlecruiser:2,Cruiser:.5}[units[i][1]]||0)+(known.has(code)?4:0)}
+    const {label,struck,flag,code,since}=sea.ships[i]
+    return {track:tracks[i],struck,since,label:[label,de[label]||label],weight:(flag?3:0)+({'Three-decker':2,'Two-decker':1,Battleship:1.5,Battlecruiser:2,Cruiser:.5}[units[i][1]]||0)+(known.has(code)?4:0)}
   }
 }
 const atSea=[]
@@ -338,7 +341,7 @@ for(const {id} of battles){
     say('Selected formations, schematic movements and compressed time. Positions are interpreted from the accounts below'+(plan.chart||plan.survey||plan.source&&!plan.troops?'':' and the printed plan')+'. They are not measured. Symbols do not show troop strength.'),
     ...data.notes.map(say),
     say('Accounts ·').map(s=>s+' '+data.links.map(l=>l[0]).join(' · ')),
-    ...plan.chart?[say('Chart · Drawn for this map. The coast is that of today, from').map((s,i)=>s+' Natural Earth'+say(', public domain.')[i])]:plan.source?[say('Map ·').map((s,i)=>s+' '+say(plan.source[0])[i]),
+    ...plan.chart?[say('Chart · Drawn for this map. The coast is that of today, from').map((s,i)=>s+' Natural Earth'+say(', public domain.')[i])]:plan.later?[say('Chart · Drawn for this map.'),say('Coast and hills are those of today, from').map(s=>s+' Copernicus GLO-30.'),say('DEM '+demCredit)]:plan.source?[say('Map ·').map((s,i)=>s+' '+say(plan.source[0])[i]),
       say('3D uses modern').map((s,i)=>s+' Copernicus GLO-30 '+say('elevations. Modern buildings, quarries and embankments are included.')[i]),
       say('DEM '+demCredit)]:plan.survey?[say('Map ·').map((s,i)=>s+' '+say('Carte de l’état-major 1:40,000')[i]+say(', surveyed between 1820 and 1866. IGN, Licence Ouverte. It shows the ground, not the troops.')[i]),
       say('3D uses modern').map((s,i)=>s+' Copernicus GLO-30 '+say('elevations. Modern buildings, quarries and embankments are included.')[i]),

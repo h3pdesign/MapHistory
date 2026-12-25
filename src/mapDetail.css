@@ -1,7 +1,7 @@
 .mapDetail{position:relative;overflow:hidden;touch-action:none;user-select:none;min-height:0;min-width:0;background:#d6cdaf;cursor:grab}
 .mapDetail:active{cursor:grabbing}
 .detailScene{position:absolute}
-.detailControls{position:absolute;right:13px;bottom:15px;display:grid;border-radius:10px;overflow:hidden;background:#fff;box-shadow:var(--floating)}
+.detailControls{position:absolute;right:13px;bottom:15px;display:grid;border-radius:10px;overflow:hidden;background:var(--surface);box-shadow:var(--floating)}
 .detailControls button,.scanDialog button{width:38px;height:38px}
 .scanDialog{width:96vw;height:94dvh;max-height:94dvh}
 .scanDialog[open]{display:grid;grid-template-rows:auto 1fr}

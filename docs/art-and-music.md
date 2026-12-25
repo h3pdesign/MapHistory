@@ -1,18 +1,25 @@
 # Art and music
 
-The tab Art holds 227 works by 136 artists and unknown masters, from the sixth century BCE to 1860, and 72 musicians with 87 works, from the Middle Ages to 1870. Every work and person has a picture or, where no free one was found, initials. The slide show leads through whatever the filters leave on the wall.
+The tab Art holds 227 works by 136 artists and unknown masters, from the sixth century BCE to 1860, and 72 musicians with 87 works, from the Middle Ages to 1870. Every work and person has a picture or, where no free one was found, initials. The page of a person shows life, teachers and pupils, main works, recordings and people of the same time. `src/personPage.js` builds it for artists, musicians and inventors alike. The slide show leads through whatever the filters leave on the wall.
 
 The same works are events of History of the World. The theme **Culture and art** shows them all. The other themes show them once "Art and music" is ticked on the page Events, which is off at first. A search that finds nothing else also finds them while the switch is off.
 
 ## Sources
 
-- Which works and people appear, and every text, was chosen and written for this atlas. The texts come from general knowledge and were not checked line by line against outside sources.
+- Which works and people appear was chosen for this atlas, and every text was written for it. On 25 December 2026 the dates, places, museums and statements were compared with the sources below, not with Wikipedia:
+  - The lives and works of 190 of the 208 named people with their articles at [Encyclopedia.com](https://www.encyclopedia.com), which holds several printed encyclopedias. The others with pages of museums, archives and journals. Each person's page links its source, and `data/art/lives.txt` lists them all.
+  - Years, makers, museums, birth and death of all works and people with the records of Wikidata.
+  - The sixteen works in the [National Gallery](https://www.nationalgallery.org.uk) with its own pages, and doubtful works with the pages of the Louvre, the Kunsthistorisches Museum, the Bavarian State Painting Collections, the British Museum, the National Gallery of Art, the Cranach Digital Archive, Thorvaldsens Museum and others.
+  - Many ancient and medieval works without a named artist with [Smarthistory](https://smarthistory.org) and Encyclopedia.com.
+- Where people were born and died and who taught whom comes from Wikidata, corrected by hand. Places and teachers that are only guessed are left out.
 - Museums, their places and websites, pages about single works and the addresses at [Google Arts & Culture](https://artsandculture.google.com) come from [Wikidata](https://www.wikidata.org) (CC0). Where Wikidata knows no address there, the link opens a search and says so.
 - Pictures come from [Wikimedia Commons](https://commons.wikimedia.org), only those in the public domain or under CC0, CC BY or CC BY-SA. The author, the licence and a link to the file stand below each picture.
 - The recordings on the pages of musicians are those of the background music, see [Music](music.md).
 
 ## Limits
 
+- Not every sentence has a source. What a picture shows was described from the picture, and details that an encyclopedia does not mention, such as anecdotes about a single work, may still come from general knowledge.
+- Encyclopedias differ on many early dates. The atlas then keeps the date of the museum.
 - A work is placed where it was made or first stood, not where it is today. For many ancient works only the place where they were found is known.
 - Years with "c." are estimates, and scholars often differ by decades.
 - Many ancient portraits, and some later ones, were made long after the person's life.
@@ -29,6 +36,8 @@ The text files are in `data/art`. Lines beginning with `# ` are remarks.
 | `@key\|Wikidata id\|name\|German name\|born\|died\|text\|German text` | A person. The works that follow are theirs. `c. 1240~um 1240` gives both languages. |
 | `id\|year\|place\|museum\|name\|German name\|text\|German text` | A work of art. `~` before the year means about, `!` after it marks the works to see first. The place is a key of `data/history-places*.txt`, the museum one of `museums.txt` or `street`. |
 | `*year\|place\|name\|German name\|text\|German text` | A piece of music |
+
+`lives.txt` adds `key|born in|died in|teachers|source` for each person.
 
 Further fields can follow: `file:Name.jpg` for another picture on Commons or `file:none`, `face:x y size` for the round portrait, `listen:id` for recordings in `src/pieces.json`, and `=year event title` when History of the World has the event already. `events.txt` lists more events that belong to the theme.
 

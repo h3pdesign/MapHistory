@@ -410,6 +410,7 @@ void paint(){
       bool each=look==0||look==3||look==5||look==6;
       if(look==4||look==5||look==6)paint=red;
       if(look==5)paint=mix(red,ochre,.35);
+      if(look==7)paint=white;
       if(look!=1){
         for(int i=0;i<4;i++){float y=kit_.uPorts[i];if(y>0.&&each)stripe=max(stripe,band(y-.72,y+.68,q.y,w.y));}
         if(!each)stripe=band(kit_.uPorts[0]-.9,(kit_.uPorts[1]>0.?kit_.uPorts[1]:kit_.uPorts[0])+.85,q.y,w.y);
@@ -687,6 +688,7 @@ void paint(){
       bool each=look==0||look==3||look==5||look==6;
       if(look==4||look==5||look==6)paint=red;
       if(look==5)paint=mix(red,ochre,.35);
+      if(look==7)paint=white;
       if(look!=1){
         for(int i=0;i<4;i++){float y=kit_.uPorts[i];if(y>0.&&each)stripe=max(stripe,band(y-.72,y+.68,q.y,w.y));}
         if(!each)stripe=band(kit_.uPorts[0]-.9,(kit_.uPorts[1]>0.?kit_.uPorts[1]:kit_.uPorts[0])+.85,q.y,w.y);
@@ -1018,6 +1020,17 @@ void paint(){
     float3 r=reflect(-view,n);
     c=mix(c*(.9+.2*grain.z),float3(.015)+.18*skyColour(float3(r.x,abs(r.y),r.z)),pane*step(abs(n.y),.5));
   }else if(kind==0)c*=.88+.24*grain.z;
+  else if(kind==6){
+    // Rolled iron: one plate is one step of the pattern, with bolts along its edges. Shot leaves dents and bright scars.
+    float2 g=abs(fract(q)-.5),b=float2(abs(fract(q.x)-.5),abs(fract(q.y*6.)-.5));
+    float seam=max(ramp(.5-.03-w.x,.5-.01,g.x)*(1.-ramp(.2,.6,w.x)),ramp(.5-.03-w.y,.5-.01,g.y)*(1.-ramp(.2,.6,w.y)));
+    float bolt=(1.-ramp(.04,.07+w.x,abs(b.x-.36)))*(1.-ramp(.1,.16+w.y*6.,b.y))*(1.-ramp(.08,.25,max(w.x,w.y*4.)));
+    float4 hit=uNoise.sample(tiled,vBody.xy*.031+vBody.z*.037);
+    c*=(.8+.35*grain.z)*(1.-.5*seam)*(1.+.5*bolt);
+    c=mix(c,float3(.17,.075,.03),ramp(.6,.95,uNoise.sample(tiled,vBody.xz*.05+vBody.y*.21).w)*.35);
+    c=mix(c,float3(.3,.29,.28)*(.6+.6*hit.x),ramp(.965-.1*damage,.99-.1*damage,hit.w)*step(.02,damage)*.7);
+    gloss=.55;
+  }
   // Shell holes and scorched paint
   if(kind<4){
     float4 hit=uNoise.sample(tiled,vBody.xy*.028+vBody.z*.031+kit_.uLength*.017);
@@ -1184,6 +1197,17 @@ void paint(){
     float3 r=reflect(-view,n);
     c=mix(c*(.9+.2*grain.z),float3(.015)+.18*skyColour(float3(r.x,abs(r.y),r.z)),pane*step(abs(n.y),.5));
   }else if(kind==0)c*=.88+.24*grain.z;
+  else if(kind==6){
+    // Rolled iron: one plate is one step of the pattern, with bolts along its edges. Shot leaves dents and bright scars.
+    float2 g=abs(fract(q)-.5),b=float2(abs(fract(q.x)-.5),abs(fract(q.y*6.)-.5));
+    float seam=max(ramp(.5-.03-w.x,.5-.01,g.x)*(1.-ramp(.2,.6,w.x)),ramp(.5-.03-w.y,.5-.01,g.y)*(1.-ramp(.2,.6,w.y)));
+    float bolt=(1.-ramp(.04,.07+w.x,abs(b.x-.36)))*(1.-ramp(.1,.16+w.y*6.,b.y))*(1.-ramp(.08,.25,max(w.x,w.y*4.)));
+    float4 hit=uNoise.sample(tiled,vBody.xy*.031+vBody.z*.037);
+    c*=(.8+.35*grain.z)*(1.-.5*seam)*(1.+.5*bolt);
+    c=mix(c,float3(.17,.075,.03),ramp(.6,.95,uNoise.sample(tiled,vBody.xz*.05+vBody.y*.21).w)*.35);
+    c=mix(c,float3(.3,.29,.28)*(.6+.6*hit.x),ramp(.965-.1*damage,.99-.1*damage,hit.w)*step(.02,damage)*.7);
+    gloss=.55;
+  }
   // Shell holes and scorched paint
   if(kind<4){
     float4 hit=uNoise.sample(tiled,vBody.xy*.028+vBody.z*.031+kit_.uLength*.017);
