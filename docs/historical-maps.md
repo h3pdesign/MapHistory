@@ -168,7 +168,7 @@ Early Arabic accounts were written down generations later and often disagree by 
 - England and Wales: roads of the Gough Map, [Oksanen and Brookes 2024](https://doi.org/10.5284/1124312), through [Hotham 2026](https://doi.org/10.5281/zenodo.24043678), CC BY 4.0.
 - Spain and Portugal: the road book of Juan Villuga from the 1540s, [Ferreira-Lopes](https://doi.org/10.5281/zenodo.8239461), CC BY 4.0.
 - Roman roads: [Itiner-e](https://doi.org/10.5281/zenodo.17122148), CC BY 4.0.
-- Realms: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0. Borders were rounded, small enclaves merged and coasts fitted to [Natural Earth](https://www.naturalearthdata.com).
+- Realms: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0. Borders were rounded, small enclaves merged and coasts fitted to [Natural Earth](https://www.naturalearthdata.com). Within the Holy Roman Empire the borders were moved onto those of [German history](#german-history) from OpenHistoricalMap with `scripts/borders.py`.
 - Further towns in the south and west: names and positions from [Stadestér 1.0](https://doi.org/10.5281/zenodo.17180328), MIT. They carry their modern names.
 
 Borders are general and small lordships are missing. The named routes follow the shortest way along these roads between stops set by hand, with straight lines across gaps such as the Gotthard. Main towns, their notes and the passes were listed by hand. `scripts/medieval.py` rebuilds the files and describes its inputs.
@@ -177,7 +177,7 @@ Borders are general and small lordships are missing. The named routes follow the
 
 **1494 · Renaissance Europe** appears by itself when you choose **Renaissance**. It shows the realms at the start of the Italian Wars and 181 towns. Dots mark centres of art (red), universities (violet) and trading and banking towns (brown), squares mark towns with a press by 1500. Four named lines show the Taxis post of 1490 and the voyages of the Venetian galleys. Fifteen buttons follow the Greek scholars who came to Italy, the first printers, Leonardo, Dürer, Raphael, Erasmus, Copernicus and El Greco, and the Italian Wars from 1494 to 1527. About 160 events cover art, building, learning and politics.
 
-- Realms: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0, smoothed and fitted to [Natural Earth](https://www.naturalearthdata.com). The source leaves out Siena, Lucca, Ferrara, Mantua and Urbino. They were added with the provinces of today, so their borders are approximate.
+- Realms: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0, smoothed and fitted to [Natural Earth](https://www.naturalearthdata.com). The source leaves out Siena, Lucca, Ferrara, Mantua and Urbino. They were added with the provinces of today, so their borders are approximate. Within the Holy Roman Empire the borders were moved onto those of [German history](#german-history) from OpenHistoricalMap with `scripts/borders.py`.
 - First presses and universities: checked against the [Atlas of Early Printing](https://github.com/jebowe3/atlas-of-early-printing), University of Iowa, and Wikidata. A press may be older than its first dated book.
 - Journeys, wars and trade routes were set by hand. The wars follow [History of War](https://www.historyofwar.org/articles/wars_italian_wars.html). Lines between stops are schematic.
 - Every event links to its source, mostly encyclopedias, museums and university pages.
@@ -191,7 +191,7 @@ Borders are general and small lordships are missing. The named routes follow the
 Ten chapters follow his journeys, from Vinci to Amboise, and Cesare Borgia, Machiavelli and Ludovico Sforza. The Italian Wars and the journeys of Raphael and Dürer are shared with [Renaissance Europe](#renaissance-europe). The region has 84 events of its own and gathers all others in Italy between 1452 and 1519. Thirteen are machines, which also belong to the inventions. `data/drawings` holds a drawing of each, and of the parachute.
 
 - Italian borders: provinces of today from [Natural Earth](https://www.naturalearthdata.com) (public domain), joined and in ten cases divided by hand in `scripts/leonardo.py`, because Cliopatria counts most of northern Italy as Holy Roman Empire. Who held what follows the lives of the rulers in the [Dizionario Biografico degli Italiani](https://www.treccani.it/biografico/).
-- Other countries: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Other countries: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Within the Holy Roman Empire the borders were moved onto those of [German history](#german-history) from OpenHistoricalMap with `scripts/borders.py`.
 - Leonardo's life, dates and stops: P. C. Marani, [Leonardo da Vinci](https://www.treccani.it/enciclopedia/leonardo-da-vinci_(Dizionario-Biografico)/), Dizionario Biografico degli Italiani, 2005.
 - Routes: `data/campaigns/leonardo.txt`. Events: `data/chronology-leonardo.txt`, each with its own source, among them the Royal Collection Trust, the Louvre, the Ambrosiana, the Museo Galileo and MIT.
 - Drawings: made for this project after Leonardo's sketches. They simplify them and are not copies.
@@ -565,7 +565,7 @@ Dates follow the Julian calendar. `scripts/hundred.py` rebuilds the map and desc
 Arrows show the advances and retreats of the Emperor and the Catholic League, Spain, the Bohemians and German Protestants, Transylvania, Denmark, Sweden and France in 12 campaigns. With all campaigns visible, fine lines show the main route of each and any others with room beside them. More routes appear as you zoom in. Choose one to see its 4 to 10 routes alone, with their dates and the events of those years.
 
 - Imperial Circles: [HistoGIS](https://github.com/acdh-oeaw/histogis-data), Austrian Academy of Sciences, CC BY 4.0, for 1555 to 1648. Bohemia, Moravia, Silesia and Lusatia belonged to no circle. The map shows circles because the several hundred territories inside them have no open borders for this time.
-- States outside them: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0, around 1618. Its borders are estimates. Coasts and lakes come from [Natural Earth](https://www.naturalearthdata.com), public domain.
+- States outside them: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0, around 1618. Its borders are estimates. Coasts and lakes come from [Natural Earth](https://www.naturalearthdata.com), public domain. Within the Holy Roman Empire the borders were moved onto those of [German history](#german-history) from OpenHistoricalMap with `scripts/borders.py`.
 - Events and routes: S. R. Gardiner’s [The Thirty Years’ War](https://www.gutenberg.org/files/40082/40082-h/40082-h.htm), Schiller’s [history of the war](https://www.gutenberg.org/ebooks/6775), the [Cambridge Modern History IV](https://mateo.uni-mannheim.de/camenaref/cmh/cmh401.html) and the U.S. Army’s [CDB90 Database of Battles](https://zenodo.org/records/23931975), CC0. The first three are old works, and army sizes and losses are estimates.
 - Routes: `data/campaigns/thirty.txt`. They join places named in these accounts. The course between two places is approximate.
 
@@ -579,7 +579,7 @@ Arrows show 12 wars and journeys of its own, from the crusade of 1231 to Paris i
 
 Events of the other themes that took place on Prussian soil or name Prussia appear here as well. Buttons under the region lead to those themes and back.
 
-- Borders before 1807: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0. They follow a coarse grid and were rounded, so they can be off by 10 to 20 km, and small exclaves are missing.
+- Borders before 1807: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0. Outside the Empire they follow a coarse grid and were rounded, so they can be off by 10 to 20 km, and small exclaves are missing. Within the Holy Roman Empire the borders were moved onto those of [German history](#german-history) from OpenHistoricalMap with `scripts/borders.py`.
 - Borders of 1812: the map of [Napoleonic Europe](#napoleonic-europe).
 - Borders from 1815: [HistoGIS](https://github.com/acdh-oeaw/histogis-data), Austrian Academy of Sciences, CC BY 4.0. The Free State of 1930 is the Prussia of 1914 without the land lost from 1919 to 1922.
 - Coasts and lakes: [Natural Earth](https://www.naturalearthdata.com), public domain.
@@ -596,7 +596,7 @@ Arrows show wars and journeys of its own, from the Marchfeld in 1278 to Madeira 
 
 Events of the other themes that took place in Habsburg lands or name the family appear here as well. Buttons under the region lead to those themes and back.
 
-- Borders before 1807: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0. They follow a coarse grid and were rounded, so they can be off by 10 to 20 km, and small lands are missing. Changed by hand: the family lands in the Aargau before 1415, Naples and Sardinia in the stage from 1701, and northern Serbia with Lesser Wallachia from 1718 to 1739.
+- Borders before 1807: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0. Outside the Empire they follow a coarse grid and were rounded, so they can be off by 10 to 20 km, and small lands are missing. Changed by hand: the family lands in the Aargau before 1415, Naples and Sardinia in the stage from 1701, and northern Serbia with Lesser Wallachia from 1718 to 1739. Within the Holy Roman Empire the borders were moved onto those of [German history](#german-history) from OpenHistoricalMap with `scripts/borders.py`.
 - Borders of 1812: the map of [Napoleonic Europe](#napoleonic-europe).
 - Borders and crown lands from 1815: [HistoGIS](https://github.com/acdh-oeaw/histogis-data), Austrian Academy of Sciences, CC BY 4.0.
 - Coasts and lakes: [Natural Earth](https://www.naturalearthdata.com), public domain.
@@ -680,7 +680,7 @@ Gallic peoples and medieval fiefs are put together from the districts of 1789, w
 Arrows show the routes of France, its rebels and its opponents in 22 campaigns, from the Fronde to the fall of Barcelona in 1714. The region has 169 events: wars and treaties, the court and Versailles, theatre, music, science, religion and the colonies. The panel links to the Thirty Years’ War, the Great Northern War and the Seven Years’ War.
 
 - France and its gains: bailiwicks of 1789 from the [Atlas Ancien Régime](https://github.com/t-fressin/atlas-ancien-regime) (CC BY 4.0), after Armand Brette and after Gay, Gobbi and Goñi. Former French lands in Belgium and Luxembourg follow modern districts from [geoBoundaries](https://www.geoboundaries.org) (CC0) and [Natural Earth](https://www.naturalearthdata.com), so their borders are approximate.
-- Other states: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its borders follow a coarse grid and were rounded.
+- Other states: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its borders follow a coarse grid and were rounded. Within the Holy Roman Empire the borders were moved onto those of [German history](#german-history) from OpenHistoricalMap with `scripts/borders.py`.
 - Events: mainly the Larousse encyclopedia, Encyclopedia.com and [CDB90](https://zenodo.org/records/23931975). Strengths and losses are estimates.
 - Routes: `data/campaigns/louis.txt`. They join documented stops. The course between two stops, above all at sea, is approximate.
 
@@ -690,7 +690,7 @@ Arrows show the routes of France, its rebels and its opponents in 22 campaigns, 
 
 **1700–1721 · Great Northern War** appears by itself when you choose that region. It shows the states around 1700, the lands that Sweden lost in 1719 to 1721 in a paler blue, the main towns and forts, and 95 routes of the armies and fleets in 17 campaigns, from the Swedish landing on Zealand to the Russian raids on the Swedish coast. Choose a campaign to see its routes and dates alone. **Tordenskiold 1710–20** follows the voyages of the naval hero, whose life from his birth in Trondheim in 1690 to his duel in 1720 is told in events. The region has 111 events, each with its source.
 
-- States: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Borders were rounded and coasts fitted to [Natural Earth](https://www.naturalearthdata.com). Saxony shares the colour of Poland, because one ruler held both.
+- States: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Borders were rounded and coasts fitted to [Natural Earth](https://www.naturalearthdata.com). Saxony shares the colour of Poland, because one ruler held both. Within the Holy Roman Empire the borders were moved onto those of [German history](#german-history) from OpenHistoricalMap with `scripts/borders.py`.
 - Events: mainly Tacitus.nu, History of War, Store norske leksikon, Lex.dk with the Dansk Biografisk Leksikon, Populär Historia, town museums and archives. Strengths and losses are estimates and sources differ.
 - Routes: `data/campaigns/northern.txt`. They join documented stops. The course between two stops, above all at sea, is approximate.
 

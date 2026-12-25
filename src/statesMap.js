@@ -100,7 +100,7 @@ export function statesMap(draw,folder,{tints,pale,key}){
       ctx.font=`${style} ${letters}px Georgia,"Times New Roman",serif`
       if('letterSpacing' in ctx)ctx.letterSpacing=letters*.1+'px'
       for(const p of items){
-        if(!spot(p,0))continue
+        if(view.cover?.has(p)||!spot(p,0))continue
         const [x,y]=at,text=room?p.name[german].toUpperCase():p.name[german],wide=ctx.measureText(text).width
         if(room&&wide>p.reach*size*1.5)continue
         for(const shift of [0,-1.3,1.3,-2.6,2.6]){

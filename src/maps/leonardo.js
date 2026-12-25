@@ -12,7 +12,7 @@ const look={
 }
 export default {
   id:'leonardo',year:1500,group:'modern',label:['1452–1519 · Leonardo da Vinci','1452–1519 · Leonardo da Vinci'],
-  author:'Natural Earth · Cliopatria · MapHistory',credit:'Natural Earth / Cliopatria / MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#leonardo-da-vinci-and-his-time',
+  author:'OpenHistoricalMap · Natural Earth · Cliopatria · MapHistory',credit:'OpenHistoricalMap / Natural Earth / Cliopatria / MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#leonardo-da-vinci-and-his-time',
   area:{id:'ó',name:['Leonardo da Vinci and his time','Leonardo da Vinci und seine Zeit'],view:[11.2,44,17]},
   span:[1452,1519],box:[-6,35.5,33,54],routes:'leonardo',
   related:['renaissance','medieval','gallia','germany','ottoman','expansion'],

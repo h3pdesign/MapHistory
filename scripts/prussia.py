@@ -406,9 +406,9 @@ def build(job):
         area = solid(r[0] - taken)
         taken = solid(taken | r[0])
         slim = .012 if not coarse else .03
-        body = solid(area.buffer(-slim).buffer(slim * 1.15, quad_segs=2) & area)
+        body = solid(shapely.intersection(area.buffer(-slim).buffer(slim * 1.15, quad_segs=2), area, grid_size=1e-6))
         body = unary_union([p for p in parts(body) if p.area > .004])
-        loose += parts(solid(area - body))
+        loose += parts(solid(shapely.difference(area, body, grid_size=1e-6)))
         wide.append([n, body])
     bodies = [body for _, body in wide]
     shapely.prepare(bodies)

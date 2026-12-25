@@ -27,6 +27,7 @@ YEARS = [int(y) for y in '''1160 1170 1185 1188 1190 1195 1204 1206 1210 1214 12
 1566 1580 1590 1598 1600 1618 1620 1622 1625 1639 1640 1645 1660 1665 1670 1680 1683 1688 1689 1690 1697 1699 1700 1710 1715 1720 1721 1725 1730 1738 1740 1757 1760 1766 1776 1785 1786 1789 1796 1797
 1799'''.split()]
 OWN = {'Margraviate of Brandenburg', 'Electorate of Brandenburg', 'Brandenburg-Prussia', 'Kingdom of Prussia'}
+EMPIRE = '(Holy Roman Empire)'
 MARCH = {'Brandenburg', 'Prussia', 'Duchy of Prussia'}
 
 def parts(area): return [p for p in shapely.get_parts(shapely.get_parts(area)) if p.geom_type == 'Polygon' and not p.is_empty]
@@ -58,7 +59,7 @@ def improve(year):
     """The states of Cliopatria in a year, as {name: area}, for those that change."""
     rows = next(r for (first, last), r in STAGES.items() if first <= year <= last)
     old = {f['properties']['Name']: solid(shape(f['geometry'])) for f in FEATURES if f['properties']['FromYear'] <= year <= f['properties']['ToYear']}
-    old = {n: a for n, a in old.items() if a.intersects(REGION)}
+    old = {n: a for n, a in old.items() if a.intersects(REGION) and n != EMPIRE}
     march = next((n for n in old if n in OWN), None)
     # The margin takes in the coarse coast of Cliopatria, which lies up to 25 km beside the real one.
     whole = solid(unary_union([a for _, status, a in rows]).buffer(.01).buffer(-.01))
@@ -86,7 +87,9 @@ def improve(year):
             if near and (n == march or bit.area < 1.5 and bit.intersects(LAND)): new[max(near, key=lambda m: (old[m] & bit.buffer(.05)).area)].append(bit)
             elif n != march: kept.append(bit)
         new[n][0] = unary_union(kept) if kept else Polygon()
-    return year, {n: solid(unary_union(a)) for n, a in new.items()}
+    # The border of the Empire itself, which some maps draw.
+    empire = unary_union([a for _, status, a in rows if status > 'Z'])
+    return year, {n: solid(unary_union(a)) for n, a in new.items()} | {EMPIRE: solid(empire.buffer(.01).buffer(-.01))}
 
 if __name__ == '__main__':
     source = Path(sys.argv[1])
@@ -94,7 +97,7 @@ if __name__ == '__main__':
     REGION, STAGES = box(2, 41, 24, 56), territories()
     LAND = unary_union([shape(f['geometry']).buffer(0) & REGION for f in json.load(open(source / 'ne_10m_land.geojson'))['features']])
     shapely.prepare(LAND)
-    inside = lambda p: p['Type'] == 'POLITY' and p['Name'][0] != '(' and p['ToYear'] >= YEARS[0] and p['FromYear'] <= YEARS[-1]
+    inside = lambda p: p['Type'] == 'POLITY' and (p['Name'][0] != '(' or p['Name'] == EMPIRE) and p['ToYear'] >= YEARS[0] and p['FromYear'] <= YEARS[-1]
     FEATURES = [f for f in data['features'] if inside(f['properties'])]
     with ProcessPoolExecutor(4, mp_context=get_context('fork')) as pool: fine = dict(pool.map(improve, YEARS))
     out = [f for f in data['features'] if not inside(f['properties'])]

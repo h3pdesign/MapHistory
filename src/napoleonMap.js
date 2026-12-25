@@ -78,7 +78,7 @@ export function napoleonMap(draw){
     const states=size<30?[...map.states.filter(s=>s.group!=='C'),league]:map.states
     for(const s of states){
       const name=s.names[german]
-      if(!name)continue
+      if(!name||view.cover?.has(s))continue
       vector(...s.at,globe,spot,0);place(spot,0,at)
       const [x,y,z]=at,room=s.reach*size
       if(z<.1||x<0||x>w||y<0||y>h)continue

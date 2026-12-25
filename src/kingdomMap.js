@@ -251,10 +251,12 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       const letters=Math.min(19,9+Math.max(0,Math.log2(size/8))*2)
       ctx.textAlign='center';ctx.font=`600 ${letters}px ${serif}`
       if('letterSpacing' in ctx)ctx.letterSpacing=letters*.12+'px'
-      for(const [,,,units,en,de,lon,lat] of current){
+      // Among many small lands the larger ones get their names first.
+      const reachOf=units=>Math.max(...units.map(u=>coarse.reach[u])),lands=map.sheets.length?[...current].sort((a,b)=>reachOf(b[3])-reachOf(a[3])):current
+      for(const [,,,units,en,de,lon,lat] of lands){
         if(!en||view.cover?.has({points:[lon,lat]}))continue
         vector(lon,lat,globe,spot,0);place(spot,0,at)
-        const [x,y,z]=at,reach=Math.max(...units.map(u=>coarse.reach[u])),name=[en,de][german].toUpperCase(),wide=ctx.measureText(name).width
+        const [x,y,z]=at,reach=reachOf(units),name=[en,de][german].toUpperCase(),wide=ctx.measureText(name).width
         if(z<.1||x<0||x>w||y<0||y>h||wide>Math.max(reach*size*1.7,size>45&&reach>.25?wide:0))continue
         for(const shift of [0,-1.4,1.4]){
           const mid=y+shift*letters,box=[x-wide/2,mid-letters*.6,x+wide/2,mid+letters*.6]
