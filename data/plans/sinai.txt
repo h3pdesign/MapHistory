@@ -1,0 +1,20 @@
+# Saint Catherine's Monastery below Mount Sinai.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|330|548|?|-||round:33.975957,28.556076 33.976387,28.556113 33.976430,28.555849 33.976000,28.555811
+g|9|548|||-||poly:33.975832,28.556370 33.976624,28.556030 33.976206,28.555501 33.975467,28.555788
+r|3|1950|||-||line:33.972775,28.557662 33.973248,28.557435 33.973635,28.557265 33.973785,28.557058 33.974065,28.556604 33.974387,28.556355 33.974710,28.556208 33.975097,28.556140 33.975527,28.556076
+r|3|548|||Path to the summit|Weg zum Gipfel|line:33.972775,28.558380 33.973183,28.558096 33.973979,28.557756 33.974839,28.557303 33.975183,28.557020 33.975742,28.556680 33.976473,28.556227 33.976946,28.555936 33.977226,28.555724 33.977634,28.555781 33.977978,28.555452 33.978623,28.555301 33.978967,28.555150 33.979182,28.554973
+h|1||||Wadi ed-Deir||basin:وادى الدير
+o|0|565||~|Monks’ garden|Klostergarten|at:33.974251,28.557198,9307+at:33.974682,28.555997,2906
+w|0|565|||Walls of Justinian|Mauern Justinians|wall:33.975570,28.555962|Emperor Justinian had the monastery walled between 548 and 565.|Kaiser Justinian ließ das Kloster zwischen 548 und 565 ummauern.
+t|0|330|548|?|Church at the Burning Bush|Kirche am Dornbusch|rect:33.976335,28.555974,10,8,90|Egeria saw a church and hermits here in the 380s.|Egeria sah hier in den 380er Jahren eine Kirche und Einsiedler.
+x|1|565|||Ranges along the walls|Bauten an den Mauern|at:33.975645,28.555979,1994
+t|0|565|||Basilica of the Transfiguration|Basilika der Verklärung|at:33.976170,28.556003,494|Built under Justinian, with its first doors, roof beams and the mosaic of the apse.|Unter Justinian gebaut, mit den ersten Türen, Dachbalken und dem Mosaik der Apsis.
+t|1|565|||Chapel of the Burning Bush|Dornbuschkapelle|l:33.976327,28.555917
+x|2|1871|||Bell tower|Glockenturm|circle:33.976034,28.556079,5
+t|1|1106||~|Mosque|Moschee|at:33.975875,28.556020,89|A hall of the 6th century that became a mosque in the time of the Fatimids.|Ein Saal des 6. Jahrhunderts, der unter den Fatimiden zur Moschee wurde.
+f|1|1801|||Tower of Kléber|Turm Klébers|at:33.976257,28.556203,60|French troops repaired the walls in 1801.|Französische Truppen besserten 1801 die Mauern aus.
+x|2|||~|Old refectory|Altes Refektorium|at:33.976401,28.555885,130
+x|3|||~|-||at:33.976322,28.555724,125+at:33.975852,28.555905,208+at:33.976515,28.556013,260+at:33.976136,28.555811,753
+x|1|1950||~|Library|Bibliothek|l:33.975871,28.555690|About 3,300 manuscripts. The Codex Sinaiticus was found here in the 19th century.|Etwa 3300 Handschriften. Der Codex Sinaiticus wurde hier im 19. Jahrhundert gefunden.
+x|3|1950||~|-||at:33.975380,28.555796,98+at:33.974815,28.555920,47+at:33.974798,28.556348,143+at:33.974101,28.556983,79+at:33.974495,28.555969,34+at:33.974857,28.556637,50+at:33.973988,28.557068,73+at:33.974696,28.555862,80+at:33.975223,28.556010,161+at:33.974299,28.556987,30+at:33.974303,28.556020,45+at:33.973746,28.556973,48+at:33.974188,28.557051,80+at:33.975304,28.555903,620+at:33.975264,28.556259,63+at:33.974280,28.556578,117+at:33.974604,28.556638,1050+at:33.974481,28.556235,72+at:33.974247,28.556879,95+at:33.975465,28.556659,219

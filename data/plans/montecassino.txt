@@ -1,0 +1,24 @@
+# Monte Cassino. The abbey was destroyed four times and rebuilt on the same hilltop.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|529||~|-||round:13.812589,41.491322 13.813698,41.491605 13.815060,41.491700 13.815211,41.491624 13.815161,41.490831 13.813648,41.490378 13.813547,41.490151 13.812992,41.490113 13.812639,41.490718
+r|3|1885|||-||paths:unclassified,residential,service,track
+r|2|1885|||Road to the abbey|Straße zur Abtei|way:13.812942,41.487167 13.811631,41.487318 13.810118,41.487167,6
+o|1|1950|||Gardens|Gärten|at:13.814496,41.490169,34544 - circle:13.811631,41.488754,1
+w|2|1950|||-||wall:13.814455,41.489509+wall:13.814152,41.489433+wall:13.814656,41.489698
+x|3|1950||~|-||at:13.810987,41.489761,226+at:13.812783,41.488941,149+at:13.810800,41.488881,162+at:13.811061,41.489948,214+at:13.811699,41.490180,209+at:13.812448,41.489312,105+at:13.812282,41.489641,437+at:13.810670,41.489122,194+at:13.812009,41.489653,248+at:13.810959,41.489142,86+at:13.810842,41.489129,179+at:13.812900,41.489682,94+at:13.811091,41.489158,147+at:13.810709,41.488874,231+at:13.810620,41.488866,151+at:13.811075,41.489572,240
+t|0|529|1066|?|Chapel of Saint John|Kapelle des heiligen Johannes|rect:13.814404,41.491246,16,8,69|Benedict was buried here in the middle of the 6th century.|Hier wurde Benedikt in der Mitte des 6. Jahrhunderts begraben.
+t|0|529|883|?|Chapel of Saint Martin, once a temple|Kapelle des heiligen Martin, einst Tempel|rect:13.813219,41.490650,14,9,69|Benedict came in 529 and turned a temple of Apollo into a chapel.|Benedikt kam 529 und machte aus einem Tempel des Apollo eine Kapelle.
+v|0|580|717|~|Destroyed by the Lombards, left empty|Von den Langobarden zerstört, verlassen|round:13.812841,41.491246 13.814656,41.491549 13.814908,41.491058 13.813244,41.490491
+v|0|883|949|~|Burnt by the Saracens|Von den Sarazenen niedergebrannt|round:13.812841,41.491246 13.814656,41.491549 13.814908,41.491058 13.813244,41.490491
+t|0|1071|1349|~|Basilica of Desiderius|Basilika des Desiderius|church:13.814556,41.491303,34,10,20,69,24,7|Abbot Desiderius, later Pope Victor III, had it consecrated in 1071. An earthquake destroyed it in 1349.|Abt Desiderius, der spätere Papst Viktor III., ließ sie 1071 weihen. Ein Erdbeben zerstörte sie 1349.
+x|0|1071|1349|~|Abbey of Desiderius|Abtei des Desiderius|court:13.813648,41.490944,112,62,69,10
+x|0|1366|1943|~|Abbey until 1944|Abtei bis 1944|at:13.813756,41.490881,13220|Rebuilt after 1349 and changed until the 18th century.|Nach 1349 neu gebaut und bis ins 18. Jahrhundert verändert.
+t|0|1366|1943||Church until 1944|Kirche bis 1944|at:13.814369,41.491248,2195
+v|0|1944|1949||Destroyed by bombs on 15 February 1944|Am 15. Februar 1944 durch Bomben zerstört|at:13.813756,41.490881,13220
+x|0|1950|||Abbey, rebuilt|Abtei, wiederaufgebaut|at:13.813756,41.490881,13220|Rebuilt where it was and as it was.|Wiederaufgebaut, wo sie war und wie sie war.
+t|0|1950|||Basilica|Basilika|at:13.814369,41.491248,2195|Pope Paul VI consecrated the rebuilt church in 1964.|Papst Paul VI. weihte die neue Kirche 1964.
+a|1|1595|1943||Bramante cloister|Bramante-Kreuzgang|at:13.813191,41.490907,858
+a|1|1950|||Bramante cloister|Bramante-Kreuzgang|at:13.813191,41.490907,858
+a|2|1513|1943||Cloister of the Benefactors|Kreuzgang der Wohltäter|at:13.813756,41.491068,581
+a|2|1950|||Cloister of the Benefactors|Kreuzgang der Wohltäter|at:13.813756,41.491068,581
+a|2|1950|||Entrance cloister|Eingangskreuzgang|at:13.813231,41.490654,558|Where Saint Benedict is said to have died.|Hier soll der heilige Benedikt gestorben sein.

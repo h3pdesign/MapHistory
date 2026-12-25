@@ -1,0 +1,22 @@
+# The monasteries of Meteora on their rocks. Six are still lived in.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+j|9||||-||at:21.624925,39.718798,83952+at:21.628790,39.717452,26356+at:21.626746,39.715086,25687+at:21.630468,39.715582,113029+at:21.619595,39.714197,28796+at:21.622748,39.712853,39063+at:21.630459,39.717533,25175+at:21.635038,39.716868,10388+at:21.628632,39.724383,6125+at:21.627678,39.718878,16765
+g|9|1050|1900|~|-||round:21.618167,39.719721 21.621597,39.719985 21.623655,39.716292 21.623998,39.714973 21.621426,39.714577 21.618167,39.714841 21.617310,39.717083
+g|9|1900||~|-||built:meteora_today,14
+r|3|1050||~|-||net:21.613709,39.721040 21.624341,39.721040 21.624341,39.713654 21.613709,39.713654
+r|2|1950|||Road to the monasteries|Straße zu den Klöstern|road:Μετέωρα - Καστράκι+road:Καλαμπάκας - Μετεώρων
+j|1|1050|||Kastraki||l:21.619368,39.716688
+t|1|1100|||Panagia Doupiani||at:21.619586,39.721070,60
+g|9|1340||~|-||at:21.626668,39.726340,1856
+f|0|1340|||Great Meteoron|Großes Meteoron|at:21.626668,39.726340,1856|Athanasios of Meteora founded it around 1340 on the broadest rock, more than 600 metres above the sea.|Athanasios vom Meteoron gründete es um 1340 auf dem breitesten Felsen, mehr als 600 Meter über dem Meer.
+t|1|1388|||Church of the Transfiguration|Verklärungskirche|at:21.626176,39.726426,212|The church of 1388 is now the choir of the larger one of the 16th century.|Die Kirche von 1388 ist heute der Altarraum der größeren des 16. Jahrhunderts.
+x|3|1557||~|-||at:21.626085,39.726628,275+at:21.626420,39.726128,196+at:21.626257,39.726227,59+at:21.625914,39.726836,91
+f|0|1517||~|Varlaam|Varlaam|at:21.629468,39.725147,832+at:21.629980,39.725270,344+at:21.629901,39.725153,127|Named after a hermit of the 14th century. The present monastery is of the 16th century.|Nach einem Einsiedler des 14. Jahrhunderts benannt. Das heutige Kloster stammt aus dem 16. Jahrhundert.
+t|1|1541||~|All Saints|Allerheiligen|at:21.630076,39.725162,107
+x|3|1550||~|-||at:21.630182,39.725043,157
+f|0|1529|||Roussanou||at:21.632022,39.721572,595
+t|2|1545||~|Church of the Transfiguration|Verklärungskirche|at:21.631841,39.721680,234
+f|0|1476|||Holy Trinity|Dreifaltigkeit|at:21.635796,39.713301,1041|Until steps were cut in the 1920s, people came up by ladders and in nets.|Bis in den 1920er Jahren Stufen geschlagen wurden, kam man über Leitern und in Netzen hinauf.
+f|0|1400||~|Saint Stephen|St. Stephan|at:21.638915,39.709306,1621|Founded in the late 14th century, now a convent of nuns.|Im späten 14. Jahrhundert gegründet, heute ein Nonnenkloster.
+f|1|1400||~|Holy Spirit|Heiliger Geist|at:21.628835,39.717830,780
+f|0|1390|||Saint Nicholas Anapausas|St. Nikolaus Anapafsas|at:21.624686,39.723866,297|Its church of 1527 has the earliest signed paintings of Theophanes of Crete.|Die Kirche von 1527 trägt die frühesten signierten Malereien des Theophanes von Kreta.
