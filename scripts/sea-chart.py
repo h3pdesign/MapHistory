@@ -159,6 +159,8 @@ CHARTS = {
                       note='South Atlantic', names=[(120, 250, 'East Falkland'), (150, 128, 'Port Stanley'), (330, 760, 'South Atlantic')]),
     'riverplate': dict(metres=640, height=760, west=-57.05, north=-33.75, degree=(91800, 111200), outline=True, miles=40, title=['RIVER PLATE', '13 to 17 December 1939'], at=(880, 560), rose=(560, 600), wind=135,
                        note='South Atlantic, off Uruguay', names=[(250, 90, 'Uruguay'), (95, 185, 'Montevideo'), (330, 245, 'Punta del Este'), (110, 330, 'Río de la Plata'), (760, 330, 'South Atlantic')]),
+    'midway': dict(metres=420, height=1060, west=-180.95, north=31.95, degree=(95800, 111200), outline=True, miles=50, title=['MIDWAY', '4 to 7 June 1942'], at=(180, 700), rose=(160, 890), wind=135,
+                   note='Pacific Ocean, north of Midway', names=[(800, 960, 'Midway'), (520, 760, 'Pacific Ocean')]),
 }
 K, SEA, INK = 3, (226, 226, 211), (62, 56, 46)
 FONT = '/usr/share/fonts/truetype/liberation/LiberationSerif-%s.ttf'
