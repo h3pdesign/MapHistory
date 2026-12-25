@@ -19,7 +19,7 @@ import {moments,siege,year as siegeYear} from './dybbol.js'
 //   relief true if it opens in 3D, see src/cityView.js. Such a city also stands in `reliefs` of src/links.js
 //   also   more buttons within the plan, each a name and a view
 // A map that draws some parts of a city itself lists their English names in view.without.
-export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka'],siam:['Khmer Empire and Thailand','Khmer-Reich und Thailand'],hansecoast:['Hanseatic towns: the coast','Hansestädte: Küste'],hansesaxony:['Hanseatic towns: Saxony to Silesia','Hansestädte: Sachsen bis Schlesien'],hansewest:['Hanseatic towns: Westphalia and Rhine','Hansestädte: Westfalen und Rhein'],hansenl:['Hanseatic towns: Netherlands and Meuse','Hansestädte: Niederlande und Maas'],monasteries:['Monasteries','Klöster']}
+export const regions={italy:['Italy','Italien'],malta:['Malta','Malta'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka'],siam:['Khmer Empire and Thailand','Khmer-Reich und Thailand'],hansecoast:['Hanseatic towns: the coast','Hansestädte: Küste'],hansesaxony:['Hanseatic towns: Saxony to Silesia','Hansestädte: Sachsen bis Schlesien'],hansewest:['Hanseatic towns: Westphalia and Rhine','Hansestädte: Westfalen und Rhein'],hansenl:['Hanseatic towns: Netherlands and Meuse','Hansestädte: Niederlande und Maas'],monasteries:['Monasteries','Klöster']}
 export const cities=[
   {id:'rome',relief:true,region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,2026],usual:320},
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
@@ -126,6 +126,18 @@ export const cities=[
   {id:'ottobeuren',region:'monasteries',name:['Ottobeuren','Ottobeuren'],view:[10.2985,47.9408,47000],box:[10.289,47.934,10.309,47.948],span:[764,2026],usual:1770},
   {id:'weingarten',region:'monasteries',name:['Weingarten','Weingarten'],view:[9.6442,47.8091,60000],box:[9.634,47.802,9.654,47.816],span:[1056,2026],usual:1750},
   {id:'hirsau',region:'monasteries',name:['Hirsau','Hirsau'],view:[8.7317,48.7379,70000],box:[8.721,48.73,8.741,48.744],span:[1082,2026],usual:1600},
+  {id:'rievaulx',region:'monasteries',name:['Rievaulx Abbey','Rievaulx'],view:[-1.1167,54.2576,73000],box:[-1.128,54.251,-1.104,54.265],span:[1132,2026],usual:1300},
+  {id:'tintern',region:'monasteries',name:['Tintern Abbey','Tintern Abbey'],view:[-2.6769,51.6971,80000],box:[-2.687,51.691,-2.667,51.703],span:[1131,2026],usual:1400},
+  {id:'glastonbury',region:'monasteries',name:['Glastonbury','Glastonbury'],view:[-2.7154,51.1464,73000],box:[-2.727,51.138,-2.703,51.154],span:[700,2026],usual:1500},
+  {id:'iona',region:'monasteries',name:['Iona','Iona'],view:[-6.392,56.3349,70000],box:[-6.407,56.326,-6.376,56.344],span:[563,2026],usual:1500},
+  {id:'lindisfarne',region:'monasteries',name:['Lindisfarne','Lindisfarne'],view:[-1.8009,55.6691,70000],box:[-1.815,55.661,-1.787,55.677],span:[635,2026],usual:1350},
+  {id:'clonmacnoise',region:'monasteries',name:['Clonmacnoise','Clonmacnoise'],view:[-7.9861,53.3266,80000],box:[-7.998,53.319,-7.974,53.333],span:[544,2026],usual:1200},
+  {id:'vatopedi',region:'monasteries',name:['Vatopedi','Vatopedi'],view:[24.2115,40.3143,77000],box:[24.202,40.307,24.22,40.321],span:[985,2026],usual:1800},
+  {id:'studenica',region:'monasteries',name:['Studenica','Studenica'],view:[20.5317,43.4866,89000],box:[20.522,43.479,20.541,43.493],span:[1186,2026],usual:1350},
+  {id:'hosiosloukas',region:'monasteries',name:['Hosios Loukas','Hosios Loukas'],view:[22.7467,38.3952,120000],box:[22.739,38.389,22.754,38.401],span:[946,2026],usual:1100},
+  {id:'patmos',region:'monasteries',name:['Patmos','Patmos'],view:[26.5478,37.309,113000],box:[26.538,37.301,26.558,37.317],span:[1088,2026],usual:1700},
+  {id:'sergius',region:'monasteries',name:['Trinity Lavra of Saint Sergius','Dreifaltigkeitskloster von Sergijew Possad'],view:[38.1306,56.311,29000],box:[38.115,56.301,38.147,56.319],span:[1337,2026],usual:1800},
+  {id:'solovki',region:'monasteries',name:['Solovetsky Islands','Solowezki-Inseln'],view:[35.7102,65.0249,33000],box:[35.679,65.011,35.741,65.037],span:[1436,2026],usual:1700},
   {id:'edessa',region:'east',name:['Edessa','Edessa'],view:[38.7885,37.1505,4600],box:[38.765,37.135,38.815,37.17],span:[500,1300],usual:1120},
   {id:'antioch',region:'east',name:['Antioch','Antiochia'],view:[36.1680,36.2060,2400],box:[36.12,36.16,36.2,36.25],span:[-300,1291],usual:350},
   {id:'ephesus',region:'east',name:['Ephesus','Ephesos'],view:[27.3425,37.9410,5000],box:[27.31,37.92,27.375,37.965],span:[-650,650],usual:150},
@@ -175,6 +187,8 @@ export const cities=[
   {id:'riga',region:'eastern',name:['Riga','Riga'],view:[24.108,56.949,3000],box:[24.044,56.921,24.176,56.979],span:[1201,2026],usual:1650},
   {id:'tallinn',region:'eastern',name:['Tallinn','Tallinn'],old:[[1918,'Reval','Reval']],view:[24.745,59.438,3600],box:[24.677,59.413,24.819,59.463],span:[1050,2026],usual:1500},
   {id:'belgrade',region:'eastern',name:['Belgrade','Belgrad'],old:[[600,'Singidunum','Singidunum']],view:[20.456,44.821,2800],box:[20.407,44.788,20.509,44.846],span:[-279,2026],usual:1730},
+  {id:'valletta',region:'malta',name:['Valletta','Valletta'],view:[14.5135,35.8955,2300],box:[14.487,35.874,14.54,35.911],span:[1274,2026],usual:1750},
+  {id:'mdina',region:'malta',name:['Mdina','Mdina'],old:[[870,'Melite','Melite']],view:[14.4015,35.8845,4000],box:[14.387,35.874,14.414,35.892],span:[-700,2026],usual:1750},
   {id:'flensburg',region:'nordic',name:['Flensburg','Flensburg'],view:[9.4365,54.7886,5700],box:[9.395,54.765,9.477,54.809],span:[1170,2026],usual:1600},
   {id:'gdansk',region:'hansecoast',name:['Gdańsk','Gdańsk'],old:[[1945,'Danzig','Danzig']],view:[18.6531,54.3497,5000],box:[18.601,54.324,18.699,54.374],span:[980,2026],usual:1400},
   {id:'bremen',region:'hansecoast',name:['Bremen','Bremen'],view:[8.8028,53.0773,7500],box:[8.759,53.051,8.855,53.101],span:[787,2026],usual:1400},

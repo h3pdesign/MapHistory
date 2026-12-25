@@ -25,8 +25,9 @@ INDEX,NOTES = 2048,64
 # é Knights Templar, å modern Middle East,
 # ø modern China, ê establishing of Christianity, ó Leonardo da Vinci and his time, ô European colonies worldwide,
 # ú Christian orders, î Habsburg Empire, ë history of the Netherlands,
-# û Hanseatic League, ß Peasants' War, á British civil wars, õ Wars of the Roses.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõ'
+# û Hanseatic League, ß Peasants' War, á British civil wars, õ Wars of the Roses,
+# ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàù'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -277,6 +278,23 @@ for i,r in enumerate(events):
     if 'û' not in r[2] and r[3]!='x' and not set('9z')&set(r[2]) and r[9] not in passing and ((r[0],r[9]) in beside or 1143<=r[0]<=1669 and hanseatic.search(r[9]+' '+r[11])):
         beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'û',*r[3:])
 assert not beside,beside
+# Normandy and the Norman conquest: events of other themes about its raids, dukes and wars. Its file holds the rest.
+beside={(841,'Asgeir burns Rouen'),(843,'Nantes is sacked'),(845,'Ragnar’s fleet takes Paris'),(853,'Tours is burned'),(885,'The great siege of Paris'),(888,'Odo of Paris is chosen king'),(911,'Rollo receives Normandy'),
+        (987,'Hugh Capet is elected king'),(1002,'St Brice’s Day massacre'),(1013,'Svein Forkbeard takes England'),(1016,'Cnut wins the English crown'),(1066,'Battle of Fulford'),(1066,'Battle of Stamford Bridge'),
+        (1066,'Battle of Hastings'),(1071,'William I ends resistance at Ely'),(1077,'Bayeux Cathedral is consecrated'),(1086,'Domesday Book survey'),(1093,'Malcolm III of Scotland is killed at Alnwick'),(1095,'Durham Cathedral rises'),
+        (1095,'The First Crusade is proclaimed'),(1138,'Battle of the Standard'),(1152,'Eleanor marries Henry Plantagenet'),(1170,'Murder of Thomas Becket'),(1174,'William the Lion is captured at Alnwick'),
+        (1194,'Philip II loses his archives at Fréteval'),(1204,'Château Gaillard falls and Normandy becomes French')}
+for i,r in enumerate(events):
+    if (r[0],r[9]) in beside:
+        beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'ù',*r[3:])
+assert not beside,beside
+# The Normans in southern Italy and Sicily: their events in the files of other themes. Its own file adds the rest.
+beside={(1038,'Harald and the Varangians in Sicily'),(1071,'Bari falls to the Normans'),(1081,'Normans defeat Alexios at Dyrrhachion'),(1081,'Battle of Durazzo at sea'),(1082,'Venice wins trading privileges'),(1108,'Treaty of Devol'),
+        (1154,"Al-Idrisi's world map"),(1190,'Two kings winter at Messina'),(1225,'Frederick II marries the heiress of Jerusalem'),(1229,'Frederick II drives the Templars from Sicily')}
+for i,r in enumerate(events):
+    if (r[0],r[9]) in beside:
+        beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'ò',*r[3:])
+assert not beside,beside
 # The establishing of Christianity: events up to the schism of 1054 that name the faith, its people, places and councils, but not Buddhist ones, and a few that do not name it.
 christian=re.compile(r"\bChrist|[Cc]hurch|\b[Bb]ishop|Archbishop|\b[Pp]opes?\b|\b[Pp]apal|[Mm]issionar|\bmonks?\b|[Mm]onast|\b[Aa]bb(?:ey|ot|ess)|[Bb]apti|\b[Cc]athedral|\b[Gg]ospel|\bBible|Jesus|\b[Pp]atriarch|\bicons?\b|\b[Ss]aints?\b|\bSt\.? [A-Z]")
 beside={(203,'Perpetua and Felicity are executed'),(312,'Battle of the Milvian Bridge'),(313,'Agreement at Milan'),(363,'Work begins to rebuild the Jewish Temple'),(391,'Serapeum of Alexandria is destroyed'),
@@ -299,11 +317,28 @@ for i,r in enumerate(events):
             or r[0]>=250 and cloister.search(r[9]+' '+r[11]) and (r[5]<70 or named.search(r[9]+' '+r[11]))):
         beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'ú',*r[3:])
 assert not beside,beside
+# The Reformation: events that name its people, churches, texts and wars, and a few that do not name them. Its file adds the rest.
+reforming=re.compile(r"Reformation|\bLuther|Zwingli|Calvin|Protestant|Huguenot|Anabaptist|\bReformed\b|Presbyterian|Puritan|Melanchthon|Hussite|\bHus\b|Jesuits?\b|Council of Trent|Schmalkald|Inquisition|heretic|heresy|Prayer Book|Act of Supremacy|monasteries|iconocla|Counter-Reformation|\bBible|indulgence")
+beside={(1498,'Savonarola executed in Florence'),(1511,"Erasmus' Praise of Folly printed"),(1516,'Erasmus publishes the Greek New Testament'),(1522,'Adrian of Utrecht becomes pope'),(1525,'The Twelve Articles of the peasants'),
+        (1528,'The Capuchins go their own way'),(1535,'Angela Merici founds the Ursulines'),(1545,'Massacre of the Waldensians'),(1547,'Battle of Mühlberg'),(1549,"Kett's Rebellion in Norwich"),
+        (1555,'Charles V abdicates in Brussels'),(1556,'Archbishop Cranmer is burned at Oxford'),(1562,'Teresa of Ávila founds her first convent'),(1567,'Alba’s Council of Blood'),(1568,'Dutch Revolt against Spain'),(1569,'Rising of the northern earls'),
+        (1573,'Warsaw Confederation'),(1578,'The Alteration of Amsterdam'),(1579,'Union of Utrecht'),(1579,'Union of Arras'),(1587,'Execution of Mary, Queen of Scots'),(1588,'The duke of Guise is murdered at Blois'),(1605,'Gunpowder Plot')}
+passing={'The Imitation of Christ','The Urbino Bible is completed','Spanish Inquisition established','University of Copenhagen','Joseph founds a monastery at Volokolamsk','Grunewald hunting lodge','Heilbronn opens its gates','The Werra band',
+         'Jürgen Wullenwever becomes mayor','Tintoretto begins the Scuola di San Rocco','First dated book printed in Moscow','Battle on the Zuiderzee','Veronese before the Inquisition','Veronica Franco publishes her poems','Statute against witchcraft'}
+for i,r in enumerate(events):
+    if 'í' not in r[2] and r[3]!='x' and not set('9z')&set(r[2]) and (r[0],r[9]) not in passing and r[9] not in passing and ((r[0],r[9]) in beside
+            or 1378<=r[0]<=1618 and -25<=r[5]<=46 and 35<=r[6]<=71 and reforming.search(r[9]+' '+r[11])):
+        beside.discard((r[0],r[9]));events[i]=(*r[:2],r[2]+'í',*r[3:])
+assert not beside,beside
 # The Minoan world: the Aegean of the Bronze Age, and events elsewhere that name its peoples. Its file adds the rediscovery.
 minoan=re.compile(r"\bMinoan|\bMycenaean|\bAhhiyawa|\bAegean|\bCret(?:e|an)|\bKeftiu")
 for i,r in enumerate(events):
     if 'v' not in r[2] and r[3]!='x' and -3500<=r[0]<=-1050 and (19<=r[5]<=30.5 and 34.7<=r[6]<=41.8 or minoan.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'v',*r[3:])
+# Malta: every event on or beside the islands, and those elsewhere whose title names them.
+for i,r in enumerate(events):
+    if 'à' not in r[2] and r[3]!='x' and '9' not in r[2] and (14.1<=r[5]<=14.65 and 35.7<=r[6]<=36.12 or re.search(r"\bMalta\b|Operation Pedestal",r[9])):
+        events[i]=(*r[:2],r[2]+'à',*r[3:])
 # The Hittites: Anatolia and northern Syria until the end of the Neo-Hittite kingdoms, and events of that time anywhere that name them.
 hittite=re.compile(r"Hittit|\bHatt[iu]|Mitanni|Kadesh|Anatolia|Sea Peoples")
 for i,r in enumerate(events):

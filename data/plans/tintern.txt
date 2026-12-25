@@ -1,0 +1,20 @@
+# Tintern Abbey on the Wye.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1131||~|-||round:-2.678809,51.697387 -2.678020,51.697673 -2.677428,51.697713 -2.676836,51.697877 -2.676244,51.697734 -2.675750,51.697571 -2.675520,51.697224 -2.675816,51.696653 -2.676441,51.696592 -2.676868,51.696429 -2.678020,51.696633 -2.678612,51.696633 -2.678875,51.696980
+h|0||||River Wye|Wye|water:River Wye
+r|2|1131||~|-||line:-2.677822,51.698019 -2.677937,51.697968 -2.678079,51.697805 -2.678079,51.697754 -2.677997,51.697638 -2.677839,51.697485 -2.677730,51.697357 -2.677740,51.697234 -2.677806,51.697092 -2.678151,51.696592 -2.678243,51.696521
+r|2|1828|||-||line:-2.679467,51.697340 -2.678990,51.697069 -2.678677,51.696831 -2.678237,51.696521 -2.677658,51.696083 -2.677214,51.695730 -2.676770,51.695471
+t|0|1150|1301|~|First church|Erste Kirche|church:-2.677049,51.696898,36,14,10,104,30,9|Walter fitz Richard of Clare founded the abbey on 9 May 1131, the first Cistercian house of Wales.|Walter fitz Richard von Clare gründete die Abtei am 9. Mai 1131, das erste Zisterzienserkloster in Wales.
+x|0|1240||~|Abbey buildings|Klostergebäude|at:-2.676664,51.697110,2014
+t|0|1301|||Church of Saint Mary|Kirche St. Maria|church:-2.677007,51.696804,43,29,23,104,46,22|Begun in 1269 beside the old church, first used in 1288 and complete soon after 1300. The walls still stand almost to their full height.|1269 neben der alten Kirche begonnen, 1288 zuerst benutzt und bald nach 1300 vollendet. Die Mauern stehen noch fast in voller Höhe.
+a|1|1240||~|Cloister|Kreuzgang|poly:-2.677405,51.697271 -2.676984,51.697204 -2.677092,51.696974 -2.677500,51.697047
+x|2|1200||~|Chapter house|Kapitelsaal|l:-2.676852,51.697112
+x|1|1240||~|Refectory|Refektorium|l:-2.677115,51.697371
+x|1|1240||~|House of the lay brothers|Haus der Laienbrüder|l:-2.677493,51.697418
+x|2|1240||~|Day room of the monks|Tagesraum der Mönche|l:-2.676786,51.697418
+x|1|1280||~|Infirmary|Krankenhaus|at:-2.676165,51.696993,142+at:-2.676199,51.697121,14+at:-2.675930,51.697120,40|A hall with a row of beds on each side.|Ein Saal mit einer Bettenreihe auf jeder Seite.
+x|2|1240||~|-||at:-2.676203,51.697202,149
+x|1|1330||~|Abbot’s house|Haus des Abtes|at:-2.676220,51.697399,185
+x|1|1240||~|Guest houses|Gästehäuser|at:-2.678518,51.696892,301+at:-2.678497,51.697146,70+at:-2.678757,51.697174,89
+x|3|1300||~|Watergate and inn|Wassertor und Gasthaus|at:-2.678357,51.698056,869
+x|3|1830||~|-||at:-2.676614,51.696042,174+at:-2.676319,51.696029,54+at:-2.678942,51.696498,184+at:-2.678663,51.696344,226+at:-2.675925,51.696551,181+at:-2.677761,51.695604,48+at:-2.678288,51.696043,1042+at:-2.676244,51.696320,46+at:-2.676391,51.696214,96
