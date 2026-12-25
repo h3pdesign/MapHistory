@@ -1,0 +1,38 @@
+# Voyages and rides of the Norse in Iceland and Greenland. Format in scripts/campaigns.py. The voyages of discovery are
+# expeditions in data/expeditions.txt. Courses are schematic: only their ends and landmarks are named in the sources
+# listed in docs/historical-maps.md.
+title | Voyages and rides | Fahrten und Ritte
+side S | #a33d1f | Settlers of Iceland | Siedler Islands
+side G | #14707a | Greenlanders | Grönländer
+side N | #2c4c96 | Merchants and envoys from Norway | Kaufleute und Gesandte aus Norwegen
+side T | #6d4a93 | Rides to the Althing | Ritte zum Althing
+
+= landnam | 870-930 | -14,62.5,14 | 870–930 The settlers come to Iceland | 870–930 Die Siedler kommen nach Island
+S s | Skalla-Grímur to Borg | Skalla-Grímur nach Borg | c. 880 | um 880 | Fjordane 4.6,61.6; Horn -14.3,64.1; -16.5,63.5; -18.8,63.15; -20.4,63.1; Reykjanes -23.3,63.6; Borg -22.1,64.45
+S s | Auður by way of the isles | Auður über die Inseln | c. 890 | um 890 | Dublin -6.0,53.35; Caithness -3.2,58.75; Orkney -3.6,59.3; Faroe Islands -7.2,61.2; -18.8,63.1; -20.4,63.1; Vikarsskeið -21.4,63.7; Reykjanes -23.3,63.6; Breiðafjörður -23.1,65.13
+S s | Helgi the Lean to Eyjafjörður | Helgi der Magere in den Eyjafjörður | c. 890 | um 890 | Hebrides -7.6,57.9; Horn -13.9,64.2; -12.9,65.1; Langanes -14.2,66.7; Kristnes -18.15,65.85
+S s | Ingimundur to the north | Ingimundur in den Norden | c. 890 | um 890 | Møre 5.6,62.6; Langanes -14.2,66.7; -19,66.4; -20.8,66.3; Vatnsdalur -20.75,65.8
+S s | Þórólfur to Þórsnes | Þórólfur nach Þórsnes | c. 884 | um 884 | Mostur 4.9,59.6; -1,61.3; -7,60.8; Horn -14.3,64.1; -16.5,63.5; -18.8,63.15; -20.4,63.1; Reykjanes -23.3,63.6; Snæfellsnes -24.3,64.8; Þórsnes -22.75,65.12
+S s | Örlygur from the Hebrides | Örlygur von den Hebriden | c. 890 | um 890 | Iona -6.6,56.35; -20.4,63.05; Reykjanes -23.3,63.6; -24.6,64.8; Patreksfjörður -24.8,65.6; Snæfellsnes -24.3,64.8; Esjuberg -22.05,64.2
+
+= althing930 | 930-1262 | -19.2,64.7,70 | 930–1262 Rides to the Althing | 930–1262 Ritte zum Althing
+T j | From the north over Kjölur | Aus dem Norden über den Kjölur | every June | jeden Juni | Hólar -19.112,65.733; Flugumýri -19.317,65.567; Mælifell -19.35,65.4; Kjölur -19.5,64.85; Hvítárvatn -19.7,64.62; Haukadalur -20.28,64.327; Laugarvatn -20.73,64.215; Þingvellir -21.118,64.256
+T j | From the west | Aus dem Westen | every June | jeden Juni | Helgafell -22.731,65.041; Hítardalur -22.048,64.833; Borg -21.915,64.5615; Reykholt -21.29,64.664; Kaldidalur -20.9,64.45; Þingvellir -21.118,64.256
+T j | From the south | Aus dem Süden | every June | jeden Juni | Kirkjubær -18.058,63.788; Þykkvibær -18.364,63.504; Skógar -19.5,63.53; Hlíðarendi -19.946,63.726; Oddi -20.386,63.777; Skálholt -20.525,64.126; Þingvellir -21.118,64.256
+T j | From the east | Aus dem Osten | every June | jeden Juni | Aðalból -15.567,65.021; Hofstaðir -17.164,65.608; Þingey -17.53,65.755; Kristnes -18.09,65.594; Mælifell -19.35,65.4
+
+= greenland986 | 985-1350 | -40,63.5,14 | 985–1350 Life between the settlements | 985–1350 Leben zwischen den Siedlungen
+G s 985-1000 | The settlers’ fleet | Die Flotte der Siedler | c. 985 | um 985 | Snæfellsnes -24.3,64.8; -38.5,64.8; Hvarf -43.7,59.55; -45.6,59.7; -46.9,60.2; Eiríksfjörður -46.4,60.55
+G s | Between the settlements | Zwischen den Siedlungen | 985–1350 | 985–1350 | Eiríksfjörður -46.4,60.55; -47.3,60.4; Middle Settlement -49.1,61.0; -51.3,62.4; -52.6,63.7; Western Settlement -52.3,63.95
+G s | Hunting in Norðursetur | Jagd in Norðursetur | every summer | jeden Sommer | Western Settlement -52.3,63.95; -53.7,65.2; Sisimiut -54.6,66.9; -54.6,68.4; Disko Bay -53.4,69.05; -54.8,69; -55.9,69.8; -55.6,70.5; Bear Trap -55,70.77; -56.4,71.3; -57.4,72.3; Kingittorsuaq -57.1,72.95
+G s 1000-1350 | Timber from Markland | Holz aus Markland | c. 1000–1347 | um 1000–1347 | Western Settlement -52.3,63.95; Baffin Island -61.8,63.5; Markland -57.0,54.8; Eiríksfjörður -46.4,60.55
+
+= trade1100 | 1000-1410 | -20,62,11 | 1000–1410 Trade with Norway | 1000–1410 Handel mit Norwegen
+N s | Nidaros to Gásir | Nidaros nach Gásir | 1000–1400 | 1000–1400 | Nidaros 9.5,63.68; 9.1,63.95; 8,64.2; Langanes -14.2,66.7; Gásir -18.2,65.95
+N s | Bergen to southern Iceland | Bergen nach Südisland | 1000–1410 | 1000–1410 | Bergen 4.9,60.4; Horn -14.3,64.1; -16.5,63.5; -18.8,63.15; -20.4,63.1; Eyrar -21.2,63.75
+N s | Bergen straight to Greenland | Bergen direkt nach Grönland | 1000–1410 | 1000–1410 | Bergen 4.9,60.4; north of Shetland -1,61.3; south of the Faroes -7,60.8; south of Iceland -19.5,62.6; Hvarf -43.7,59.55; Herjólfsnes -45.05,59.78; -46.9,60.2; Garðar -46.4,60.55
+G s 1100-1400 | Walrus ivory to Bergen | Walrosselfenbein nach Bergen | 1100–1400 | 1100–1400 | Garðar -46.4,60.55; -46.9,60.2; -45.6,59.7; Hvarf -43.7,59.55; south of Iceland -19.5,62.6; south of the Faroes -7,60.8; -1,61.3; Bergen 4.9,60.4
+
+= end1347 | 1347-1410 | -30,61.5,12 | 1347–1410 The last voyages | 1347–1410 Die letzten Fahrten
+G s 1347 | Driven off from Markland | Von Markland verschlagen | 1347 | 1347 | Markland -57.0,54.8; Hvarf -43.7,59.0; Straumfjörður -22.5,64.45
+N s 1408-1410 | The wedding guests go home | Die Hochzeitsgäste reisen heim | 1410 | 1410 | Hvalsey -46.4,60.55; -46.9,60.2; -45.6,59.7; Hvarf -43.7,59.55; south of Iceland -19.5,62.6; south of the Faroes -7,60.8; -1,61.3; Bergen 4.9,60.4
