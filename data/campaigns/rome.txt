@@ -1,5 +1,6 @@
-# Phases of the Roman map, from the Social War to the crisis of the third century.
+# Phases of the Roman map, from the Social War to Constantine.
 # Courses run between places named by the ancient authors and are generalised in between.
+# 285-337: Origo Constantini 5.23-28 and Zosimus 2.22-26 for 324. Where Asclepiodotus landed in 296 is unknown.
 side R | #a02a1f | Roman army | Römisches Heer
 side P | #23577a | Opponents in civil wars and revolts | Gegner in Bürgerkriegen und Aufständen
 side E | #4d5a2c | Foreign armies | Fremde Heere
@@ -127,3 +128,12 @@ E s | Heruli raid the Aegean | Heruler überfallen die Ägäis | 267–268 CE | 
 P a | Zenobia's army takes Egypt | Zenobias Heer nimmt Ägypten | 270 CE | 270 n. Chr. | Palmyra 38.27,34.55; Damascus 36.31,33.51; Bostra 36.48,32.52; Pelusium 32.55,31.04; Alexandria 29.9,31.2
 R a | Aurelian defeats Zenobia | Aurelian besiegt Zenobia | 272 CE | 272 n. Chr. | Byzantium 28.98,41; Ancyra 32.86,39.94; Tyana 34.61,37.85; Antioch 36.16,36.2; Emesa 36.72,34.73; Palmyra 38.27,34.55
 R a | Aurelian ends the Gallic Empire | Aurelian beendet das Gallische Sonderreich | 274 CE | 274 n. Chr. | Rome 12.49,41.89; Mediolanum 9.19,45.46; Lugdunum 4.82,45.76; Durocatalaunum 4.36,48.96
+
+= tetrarchy | 285-337 | 22,41,2.8 | Diocletian and Constantine | Diokletian und Konstantin
+R s | Constantius sails to Britain | Constantius segelt nach Britannien | 296 CE | 296 n. Chr. | Gesoriacum 1.61,50.73; - 1.55,51.35; - .8,51.49; Londinium -.09,51.51
+R s | Asclepiodotus evades the fleet of Allectus | Asclepiodotus umgeht die Flotte des Allectus | 296 CE | 296 n. Chr. | Mouth of the Seine .1,49.45; - -.9,50.4; South coast -1.1,50.8
+R a | Asclepiodotus defeats Allectus | Asclepiodotus besiegt Allectus | 296 CE | 296 n. Chr. | South coast -1.1,50.8; Londinium -.09,51.51
+R a | Galerius defeats Narseh of Persia | Galerius besiegt Narseh von Persien | 298 CE | 298 n. Chr. | Satala 39.6,40.03; Armenia 42,39.9; - 42.3,38.5; Nisibis 41.22,37.07
+R a | Constantine marches on Rome | Konstantins Marsch auf Rom | 312 CE | 312 n. Chr. | Augusta Treverorum 6.64,49.75; Vesontio 6.03,47.24; - 6.6,45.4; Segusio 7.05,45.14; Augusta Taurinorum 7.68,45.07; Mediolanum 9.19,45.46; Verona 10.99,45.44; Ariminum 12.57,44.06; Rome 12.49,41.89
+R a | Constantine defeats Licinius | Konstantin besiegt Licinius | 324 CE | 324 n. Chr. | Thessalonica 22.95,40.64; Philippi 24.28,41.01; Hadrianopolis 26.56,41.68; Byzantium 28.98,41; Chrysopolis 29.02,41.03
+R s | Crispus wins at the Hellespont | Crispus siegt am Hellespont | 324 CE | 324 n. Chr. | Piraeus 23.64,37.94; Thessalonica 22.95,40.64; Callipolis 26.67,40.4
