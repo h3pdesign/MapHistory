@@ -105,7 +105,7 @@ npm run dev
 | `npm run preview` | Serves that build |
 | `node scripts/screenshots.mjs` | Takes the pictures on this page again, see the notes in the file |
 
-The app has no API keys. Imports and annotations live in the current tab until a reload or region change. The Pages workflow tests, builds and deploys `main`. To build the Mac and Apple TV apps, see [Mac and Apple TV apps](docs/apps.md).
+The app has no API keys. Imports and annotations live in the current tab until a reload or region change. The Pages workflow tests, builds and deploys `main`. To build the apps, see [Apps for Apple devices](docs/apps.md).
 
 ## Documentation
 
@@ -118,7 +118,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Battles](docs/battles.md) | Plans, terrain, sources, and how to add a battle |
 | [Regional maps](docs/regional-maps.md) | Using the terrain viewer, archaeological records, import, export, and sheet sources |
 | [Research](docs/research.md) | Study regions, data, methods and research questions |
-| [Mac and Apple TV apps](docs/apps.md) | Building, features and controls |
+| [Apps for Apple devices](docs/apps.md) | Building, features and controls |
 
 ## Sources and licences
 

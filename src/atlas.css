@@ -9,7 +9,7 @@
 #leave{border:1px solid var(--edge);width:36px;height:36px}
 .projections,.stepper,.stopHeading,.voyageList>div{display:flex;align-items:center;gap:5px}
 .projections{background:#edf0ee;padding:3px;border-radius:10px;gap:2px}
-.projections button{padding:0 13px;color:var(--muted)}
+.projections button{white-space:nowrap;padding:0 13px;color:var(--muted)}
 .projections button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #14282026;color:var(--accent)}
 .atlasMap{grid-column:2;grid-row:2;min-height:0;min-width:0;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 42% 44%,#245359,#112f39 68%,#0a222c)}
 #atlasLoading{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px}
@@ -213,7 +213,7 @@
 #atlas.historical :is(.atlasLayers,.atlasBar small,#saveRoute,#archiveOpen,#tripStart,.atlasPanel>details){display:none}
 #atlas[open].immersive{grid-template-columns:100%;grid-template-rows:100%}
 #atlas.immersive .atlasMap{grid-column:1;grid-row:1}
-#atlas.immersive :is(.atlasBar,.atlasPanel,.voyagePlayer,#tripStart,#archiveOpen,.historyDock){display:none}
+#atlas.immersive :is(.atlasBar,.atlasPanel,.voyagePlayer,#tripStart,#archiveOpen){display:none}
 
 /* Shared reading layout for event clusters and repeated visits. */
 #atlas :is(.eventCard,#entry){

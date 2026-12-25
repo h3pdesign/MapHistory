@@ -11,6 +11,8 @@ struct CityPlan:Decodable,Sendable {
         let rank:Int?
         let bridge:Bool?
         let spot:[Double]
+        /// The year it was built.
+        let from:Int?
         /// Each part is its outline, followed by its yards.
         let parts:[[[Double]]]
         let ways:[[Double]]
@@ -43,6 +45,8 @@ struct CityPlan:Decodable,Sendable {
     let sources:[[String]]
     let streams:[String:Double]
     let green:String
+    /// The middle, from which the city grows.
+    let middle:[Double]
     let fog:[Double]
     let river:Double
     let ground:Ground
@@ -351,11 +355,13 @@ struct CityBlock:Sendable {
     let x,z:Double
     var homes:[CityWalls.Home]=[]
     var plants:[CityWalls.Plant]=[]
-    func walls(_ land:CityLand,_ style:Int,near:Bool)->[CityWalls.Corner] {
-        var out=CityWalls()
-        for h in homes {out.add(h,land,style,near:near)}
+    /// The bodies of the houses, then the trees. ends: where the corners of each house stop.
+    struct Walls:Sendable {let corners:[CityWalls.Corner];let ends:[Int]}
+    func walls(_ land:CityLand,_ style:Int,near:Bool)->Walls {
+        var out=CityWalls(),ends:[Int]=[]
+        for h in homes {out.add(h,land,style,near:near);ends.append(out.corners.count)}
         for p in plants {out.add(p,land,near:near)}
-        return out.corners
+        return Walls(corners:out.corners,ends:ends)
     }
     static func all(_ file:String)->[CityBlock] {
         struct Key:Hashable {let i,j:Int}

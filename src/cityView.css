@@ -34,7 +34,7 @@
 .cityAbout{position:absolute;left:96px;top:56px;width:min(400px,calc(100% - 168px));max-height:calc(100% - 68px);overflow:auto;z-index:1;font-size:13px}
 .cityAbout p{margin:8px 0 0}
 .cityScene a{color:var(--accent)}
-/* Full screen hides the timeline, so the city has a bar of its own there. */
+/* In full screen the city has a bar of its own in place of the timeline. */
 .cityTime{display:none;grid-template-columns:auto auto minmax(120px,1fr) auto;align-items:center;gap:14px;background:#fff;color:var(--text);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 .immersive .cityTime{display:grid}
 .immersive .atlasMap.solid .cityYear{display:none}

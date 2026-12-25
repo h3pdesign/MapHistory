@@ -14,11 +14,13 @@ final class CityCanvas: MTKView {
     private final class Block {
         let block:CityBlock
         let far:MTLBuffer?
-        let count:Int
         let height:Double
         var near:MTLBuffer?
         var building=false
-        init(_ block:CityBlock,_ far:MTLBuffer?,_ count:Int,_ height:Double) {self.block=block;self.far=far;self.count=count;self.height=height}
+        /// When the houses start to rise, and the same for each of their corners.
+        var starts:[Float]=[]
+        var farBirths,nearBirths:MTLBuffer?
+        init(_ block:CityBlock,_ far:MTLBuffer?,_ height:Double) {self.block=block;self.far=far;self.height=height}
     }
     private struct Solid {let first,walls,thin:Int;let middle:SIMD3<Double>;let radius:Double}
     private static let corner=28
@@ -34,6 +36,10 @@ final class CityCanvas: MTKView {
     /// Middle and half width of the sharp sheet, and what the shadow covers.
     private var patch=SIMD4<Float>(0,0,1,0),painting=false
     private var shaded:(at:SIMD3<Double>,reach:Double)?,stale=true
+    /// The period in the buffers, how far it has filled up, and how deep its new monuments start.
+    private var made:CityStage?,growth=CityGrowth(),depths:[Int:Float]=[:],shadowed=0.0
+    /// The picture of the period before.
+    private var old:MTLTexture?
     private var ratio=1.5,slow=1.0/60,last=0.0
 
     init() {
@@ -82,6 +88,19 @@ final class CityCanvas: MTKView {
         }
         return made
     }
+    private func births(_ block:Block,_ ends:[Int],_ count:Int)->MTLBuffer? {
+        guard block.starts.contains(where:{ $0>=0 }),block.starts.count==ends.count else {return nil}
+        var list=[UInt8](repeating:0,count:count*2),from=0
+        for (n,end) in ends.enumerated() {
+            let start=block.starts[n]
+            if start>=0 {
+                let a=UInt8(max(0,min(255,start*255)).rounded()),b=UInt8(min(255,(block.block.homes[n].h*1.4+5).rounded(.up)))
+                for i in from..<end {list[i*2]=a;list[i*2+1]=b}
+            }
+            from=end
+        }
+        return buffer(list)
+    }
     private func pipeline(_ name:String,shadow:Bool=false)->MTLRenderPipelineState? {
         let key=name+(shadow ? "Shadow":"")
         if let ready=pipelines[key] {return ready}
@@ -89,8 +108,14 @@ final class CityCanvas: MTKView {
         let d=MTLRenderPipelineDescriptor()
         d.vertexFunction=library.makeFunction(name:"city::"+key)
         if !shadow {
-            d.fragmentFunction=library.makeFunction(name:"city::"+name+"Ink")
-            d.colorAttachments[0].pixelFormat=colorPixelFormat
+            d.fragmentFunction=library.makeFunction(name:"city::"+(name=="cityHome" ? "cityWall":name)+"Ink")
+            let c=d.colorAttachments[0]!
+            c.pixelFormat=colorPixelFormat
+            if name=="cityVeil" {
+                c.isBlendingEnabled=true
+                c.sourceRGBBlendFactor = .sourceAlpha;c.destinationRGBBlendFactor = .oneMinusSourceAlpha
+                c.sourceAlphaBlendFactor = .zero;c.destinationAlphaBlendFactor = .one
+            }
             d.rasterSampleCount=4
         }
         d.depthAttachmentPixelFormat = .depth32Float
@@ -101,7 +126,7 @@ final class CityCanvas: MTKView {
     // What there is to draw ---------------------------------------------------------------------
 
     private func open(_ scene:CityScene) {
-        city=scene.id;stage = -1
+        city=scene.id;stage = -1;made=nil;old=nil
         solids=buffer(scene.id+".solid")
         country=scene.plan.ground.far ? buffer(scene.id+".country"):nil
         parts=scene.plan.solids.map { row in
@@ -126,11 +151,30 @@ final class CityCanvas: MTKView {
         }
         beyond=buffer(disc)
     }
-    private func build(_ next:CityStage,_ g:CityPlan.Ground) {
-        stage=next.index
+    private func build(_ next:CityStage,_ scene:CityScene) {
+        let g=scene.plan.ground
+        stage=next.index;made=next;growth=scene.growth
         ground=buffer(next.ground)
         if index==nil || index!.length != (g.nx-1)*(g.ny-1)*24 {index=buffer(next.land.index)}
-        blocks=zip(next.blocks,next.far).map { block,far in Block(block,buffer(far),far.count,next.land.at(block.x,block.z)) }
+        blocks=zip(next.blocks,next.far).map { block,far in Block(block,buffer(far.corners),next.land.at(block.x,block.z)) }
+        depths=[:];shadowed=0
+        if growth.running {
+            for (i,b) in blocks.enumerated() where i<growth.homes.count {
+                b.starts=growth.homes[i]
+                b.farBirths=births(b,next.far[i].ends,next.far[i].corners.count)
+            }
+            // A new monument starts as deep as it stands above the ground.
+            for r in scene.plan.periods[next.index].rows where r.solid>=0 && growth.starts[r.item] != nil {
+                guard let raw=solids?.contents() else {break}
+                let s=parts[r.solid]
+                var most=0.0
+                for i in s.first..<s.first+s.walls+s.thin {
+                    let p=(raw+i*Self.corner).assumingMemoryBound(to:Float.self)
+                    most=max(most,Double(p[1])-next.land.at(Double(p[0]),Double(p[2])))
+                }
+                depths[r.item]=Float(most+2)
+            }
+        }
         if let data=next.sheet {sheet=texture(data,CityStage.width,CityStage.height(g))}
         patch.w=0;stale=true
     }
@@ -156,13 +200,14 @@ final class CityCanvas: MTKView {
         var busy=blocks.contains { $0.building }
         for b in blocks {
             let away=simd_length(SIMD3(b.block.x-eye.x,eye.y-30,b.block.z-eye.z))-350
-            if b.near != nil,away>1500 {b.near=nil;stale=true}
+            if b.near != nil,away>1500 {b.near=nil;b.nearBirths=nil;stale=true}
             else if b.near==nil,!busy,away<1200,scene.sees(SIMD3(b.block.x,b.height,b.block.z),560) {
                 busy=true;b.building=true
                 let block=b.block,land=next.land
                 Task {
                     let made=await Task.detached(priority:.userInitiated) {block.walls(land,style,near:true)}.value
-                    b.near=buffer(made);b.building=false;stale=true
+                    b.near=buffer(made.corners);b.building=false;stale=true
+                    b.nearBirths=growth.running ? births(b,made.ends,made.corners.count):nil
                 }
             }
         }
@@ -172,7 +217,17 @@ final class CityCanvas: MTKView {
         if city != next.id {open(next)}
         scene=next
         if let made=next.stage {
-            if stage != made.index {build(made,next.plan.ground)}
+            if stage != made.index {
+                if next.veil>0 {keep(next)}
+                build(made,next)
+            }
+            let grew=growth.running
+            growth=next.growth
+            if grew,!growth.running {
+                stale=true
+                for b in blocks {b.starts=[];b.farBirths=nil;b.nearBirths=nil}
+            }else if grew,growth.clock-shadowed>0.1 {shadowed=growth.clock;stale=true}
+            if next.veil<=0 {old=nil}
             sharpen(next,made)
             refine(next,made)
         }
@@ -187,11 +242,42 @@ final class CityCanvas: MTKView {
     }
 
     override func draw(_ rect:CGRect) {
-        guard let scene,let made=scene.stage,let shade,let ground,let index,bounds.width>0,drawableSize.width>0,
+        guard let scene,made != nil,bounds.width>0,drawableSize.width>0,
               let pass=currentRenderPassDescriptor,let drawable=currentDrawable,let command=queue?.makeCommandBuffer() else {return}
+        paint(scene,pass,command)
+        command.commit()
+        command.waitUntilScheduled()
+        drawable.present()
+    }
+    /// Draws the period in the buffers once more, to lie over the next one while it fades.
+    private func keep(_ scene:CityScene) {
+        guard made != nil,drawableSize.width>0,let command=queue?.makeCommandBuffer() else {return}
+        func target(_ format:MTLPixelFormat,samples:Int)->MTLTexture? {
+            let d=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:format,width:Int(drawableSize.width),height:Int(drawableSize.height),mipmapped:false)
+            d.storageMode = .private
+            d.usage=samples>1 ? .renderTarget:[.shaderRead,.renderTarget]
+            if samples>1 {d.textureType = .type2DMultisample;d.sampleCount=samples}
+            return device?.makeTexture(descriptor:d)
+        }
+        guard let many=target(colorPixelFormat,samples:4),let depth=target(.depth32Float,samples:4),let one=target(colorPixelFormat,samples:1) else {return}
+        let pass=MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture=many
+        pass.colorAttachments[0].resolveTexture=one
+        pass.colorAttachments[0].loadAction = .clear
+        pass.colorAttachments[0].storeAction = .multisampleResolve
+        pass.colorAttachments[0].clearColor=clearColor
+        pass.depthAttachment.texture=depth
+        pass.depthAttachment.loadAction = .clear
+        pass.depthAttachment.storeAction = .dontCare
+        paint(scene,pass,command,veil:false)
+        command.commit()
+        old=one
+    }
+    private func paint(_ scene:CityScene,_ pass:MTLRenderPassDescriptor,_ command:MTLCommandBuffer,veil:Bool=true) {
+        guard let made,let shade,let ground,let index else {return}
         let rows=scene.plan.periods[made.index].rows.filter { $0.solid>=0 }
         // Columns are too thin to be seen from far away.
-        let thin=scene.distance<3000,rising=scene.rise>0
+        let thin=scene.distance<3000,rising=growth.running
         let reach=min(4800,max(260,scene.distance*0.95)),at=scene.target
         if let s=shaded,!stale,hypot(at.x-s.at.x,at.z-s.at.z)<s.reach*0.25,reach<s.reach*1.35,reach>s.reach*0.6 {}else {shaded=(at,reach);stale=true}
         var light=scene.light
@@ -201,28 +287,37 @@ final class CityCanvas: MTKView {
         let size=MemoryLayout<CityLight>.stride
 
         func walls(_ e:MTLRenderCommandEncoder,shadow:Bool) {
-            guard let p=pipeline("cityWall",shadow:shadow) else {return}
+            guard let p=pipeline("cityWall",shadow:shadow),let home=pipeline("cityHome",shadow:shadow) else {return}
             e.setRenderPipelineState(p)
-            var rise:Float=0
-            e.setVertexBytes(&rise,length:4,index:2)
+            let level=CityRise(clock:Float(growth.clock),spread:Float(growth.spread),middle:SIMD2(Float(scene.plan.middle[0]),Float(scene.plan.middle[1])))
+            func set(_ rise:CityRise) {var rise=rise;e.setVertexBytes(&rise,length:MemoryLayout<CityRise>.stride,index:2)}
+            set(level)
             if let solids {
                 e.setCullMode(.none)
                 e.setVertexBuffer(solids,offset:0,index:0)
                 for r in rows {
-                    let s=parts[r.solid],new=rising && scene.fresh.contains(r.item)
-                    if shadow ? new || hypot(s.middle.x-shaded!.at.x,s.middle.z-shaded!.at.z)>shaded!.reach*1.5+s.radius:!scene.sees(s.middle,s.radius) {continue}
-                    if new {rise=Float(scene.rise*((r.top ?? s.middle.y+s.radius)-s.middle.y+s.radius));e.setVertexBytes(&rise,length:4,index:2)}
+                    let s=parts[r.solid],start=rising ? growth.starts[r.item]:nil
+                    if shadow ? hypot(s.middle.x-shaded!.at.x,s.middle.z-shaded!.at.z)>shaded!.reach*1.5+s.radius:!scene.sees(s.middle,s.radius) {continue}
+                    if let start {
+                        var rise=level
+                        rise.start=Float(start);rise.depth=depths[r.item] ?? 0;rise.course="wq".contains(scene.plan.items[r.item].kind) ? 1:0
+                        set(rise)
+                    }
                     e.drawPrimitives(type:.triangle,vertexStart:s.first,vertexCount:s.walls+(thin ? s.thin:0))
-                    if new {rise=0;e.setVertexBytes(&rise,length:4,index:2)}
+                    if start != nil {set(level)}
                 }
             }
             e.setCullMode(shadow ? .none:.back)
             for b in blocks {
                 guard let list=b.near ?? b.far else {continue}
                 if shadow ? hypot(b.block.x-shaded!.at.x,b.block.z-shaded!.at.z)>shaded!.reach*1.5+500:!scene.sees(SIMD3(b.block.x,b.height,b.block.z),560) {continue}
+                let births=rising ? (b.near==nil ? b.farBirths:b.nearBirths):nil
+                e.setRenderPipelineState(births==nil ? p:home)
+                if let births {e.setVertexBuffer(births,offset:0,index:3)}
                 e.setVertexBuffer(list,offset:0,index:0)
                 e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:list.length/Self.corner)
             }
+            e.setRenderPipelineState(p)
         }
         func floor(_ e:MTLRenderCommandEncoder,shadow:Bool) {
             guard let p=pipeline("cityGround",shadow:shadow) else {return}
@@ -233,7 +328,7 @@ final class CityCanvas: MTKView {
         }
         // Shadows are drawn again only when the view has moved to another part or scale.
         if stale {
-            stale=rising
+            stale=false
             let below=MTLRenderPassDescriptor()
             below.depthAttachment.texture=shade
             below.depthAttachment.loadAction = .clear
@@ -260,9 +355,13 @@ final class CityCanvas: MTKView {
             e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:plain.length/Self.corner)
         }
         floor(e,shadow:false)
+        if veil,let old,scene.veil>0,let p=pipeline("cityVeil") {
+            var left=Float(scene.veil)
+            e.setRenderPipelineState(p)
+            e.setFragmentBytes(&left,length:4,index:0)
+            e.setFragmentTexture(old,index:0)
+            e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:3)
+        }
         e.endEncoding()
-        command.commit()
-        command.waitUntilScheduled()
-        drawable.present()
     }
 }

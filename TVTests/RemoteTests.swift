@@ -60,6 +60,10 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         let map=app.descendants(matching:.any)["fullMap"].firstMatch
         XCTAssertTrue(map.waitForExistence(timeout:10))
+        // The timeline stays below the map, without its buttons.
+        let years=app.staticTexts.matching(NSPredicate(format:"label CONTAINS ' – '")).firstMatch
+        XCTAssertTrue(years.exists)
+        XCTAssertFalse(app.buttons["Fewer years"].exists)
         remote.press(.right)
         remote.press(.select)
         snapshot("History full screen")
@@ -94,10 +98,12 @@ final class RemoteTests: XCTestCase {
         snapshot("Giza")
     }
     func testTownCard() {
-        let app=launch("history",["-at","29.9,31.2,30","-find","zzz"])
+        let app=launch("history",["-at","29.9,31.2,30","-find","zzz","-fullTime","NO"])
         focus(app.buttons["Full screen"],.up,in:app)
         remote.press(.select)
         XCTAssertTrue(app.descendants(matching:.any)["fullMap"].firstMatch.waitForExistence(timeout:10))
+        // The timeline is switched off for full screen here.
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format:"label MATCHES '.*[0-9].* – .*[0-9].*'")).firstMatch.exists)
         sleep(4)
         remote.press(.select)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Alexandria'")).firstMatch.waitForExistence(timeout:10))

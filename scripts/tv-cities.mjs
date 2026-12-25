@@ -15,7 +15,7 @@ const turns=[
   ['dragMoves(controls)\n',''],
   ['trackpad(canvas,','void ('],
   ['new OrbitControls(','new T.NoControls('],
-  ['    const swap=(object,made)=>{',`    return city.pack({mesh,list,squares,land,now,town_,style,lift,streams,green,place,wide:wide_,item:i=>items.indexOf(i),clear:clear()})\n    const swap=(object,made)=>{`],
+  ['    const swap=(object,made)=>{',`    return city.pack({mesh,list,squares,land,now,town_,style,lift,streams,green,place,wide:wide_,item:i=>items.indexOf(i),clear:clear(),heart})\n    const swap=(object,made)=>{`],
   ["import * as T from 'three'","import * as Three from 'three'\nconst T={...Three,NoRenderer:globalThis.CityRenderer,NoControls:globalThis.CityControls}"]
 ]
 async function bundle(){
@@ -103,9 +103,9 @@ function weave(m,from,to){
 
 export async function packCities(out,shaders){
   if(out)await mkdir(out+'/cities',{recursive:true})
-  const kept=Object.fromEntries(['document','innerWidth','innerHeight','CityRenderer','CityControls','ResizeObserver','devicePixelRatio','localStorage'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]))
+  const kept=Object.fromEntries(['document','innerWidth','innerHeight','CityRenderer','CityControls','ResizeObserver','devicePixelRatio','localStorage','matchMedia'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]))
   const set=(k,v)=>Object.defineProperty(globalThis,k,{value:v,configurable:true,writable:true})
-  set('document',{createElement:()=>new Plot(),documentElement:{},addEventListener(){}});set('innerWidth',2000);set('innerHeight',1200);set('devicePixelRatio',1);set('localStorage',{getItem:()=>null,setItem(){}})
+  set('document',{createElement:()=>new Plot(),documentElement:{},addEventListener(){}});set('innerWidth',2000);set('innerHeight',1200);set('devicePixelRatio',1);set('localStorage',{getItem:()=>null,setItem(){}});set('matchMedia',()=>({matches:true}))
   set('CityRenderer',class{domElement=new Plot();shadowMap={};capabilities={getMaxAnisotropy:()=>1};setClearColor(){}setPixelRatio(){}setSize(){}})
   set('CityControls',class{target={x:0,y:0,z:0,copy(v){Object.assign(this,{x:v.x,y:v.y,z:v.z});return this},clone(){return {...this}}};update(){}addEventListener(){}})
   set('ResizeObserver',class{observe(){}})
@@ -134,7 +134,7 @@ export async function packCities(out,shaders){
         const {mesh,now,land,list,squares,town_,style,clear,streams,lift}=got,solids=new Map(mesh.parts.map(p=>[p[4],p]))
         const rows=now.map(item=>{
           const i=got.item(item),part=solids.get(item),{kind,height,source}=item.model
-          if(!used.has(i))used.set(i,{name:item.name,kind:item.kind,rank:item.rank,...(item.bridge?{bridge:true}:{}),spot:item.spot.map(near),parts:item.parts.map(p=>[p.ring,...p.holes].map(flat)),ways:item.ways.map(flat),...(item.about?{dates:item.about.dates,text:item.about.text}:{})})
+          if(!used.has(i))used.set(i,{name:item.name,kind:item.kind,rank:item.rank,...(item.bridge?{bridge:true}:{}),spot:item.spot.map(near),...(Number.isFinite(item.row[2])?{from:item.row[2]}:{}),parts:item.parts.map(p=>[p.ring,...p.holes].map(flat)),ways:item.ways.map(flat),...(item.about?{dates:item.about.dates,text:item.about.text}:{})})
           let block=-1
           if(part){
             const [a,b,c,d]=part,data=Buffer.concat([points(mesh,a,b),points(mesh.posts,c,d)]),key=createHash('md5').update(data).digest('hex')
@@ -165,7 +165,7 @@ export async function packCities(out,shaders){
       const text=html=>[...html.matchAll(/<(h2|p)>(.*?)<\/\1>/gs)].map(m=>m[2].replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim())
       const say=pair=>pair.map(text)
       await writeFile(out+'/cities/'+id+'.json',JSON.stringify({
-        id,name:city.name,usual:city.usual,about:say(city.about),credit:city.sources.map(s=>s[0]),sources,streams:city.streams||{},green:got.green,fog:city.fog||[5500,19000],river:lift,
+        id,name:city.name,usual:city.usual,about:say(city.about),credit:city.sources.map(s=>s[0]),sources,streams:city.streams||{},green:got.green,middle:got.heart.map(near),fog:city.fog||[5500,19000],river:lift,
         ground:{nx:ground.nx,ny:ground.ny,x:land.x1,z:land.z1,far:!!land.far},
         sights:city.sights.map(([name,lon,lat,far,turn,first,tilt])=>({name,at:got.place(lon,lat).map(near),far,turn,...(Number.isFinite(first)?{first}:{}),...(tilt===undefined?{}:{tilt})})),
         solids:solid.map(s=>s.row),items:order.map(i=>used.get(i)),periods

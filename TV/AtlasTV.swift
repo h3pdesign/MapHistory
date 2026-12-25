@@ -8,6 +8,7 @@ struct AtlasTV: View {
     @State private var browsing=false
     @State private var stage=CGSize(width:1300,height:700)
     @AppStorage("languageDE") private var de=Lang.preferred
+    @AppStorage("fullTime") private var timeline=true
     private var tr:Lang {Lang(de:de)}
 
     init(area:String,chart:String,query:String,event:Int?=nil,look:AtlasModel.Look?=nil) {_model=State(initialValue:AtlasModel(area:area,chart:chart,query:query,event:event,look:look))}
@@ -15,7 +16,7 @@ struct AtlasTV: View {
     init(journeys:String?) {_model=State(initialValue:AtlasModel(journeys:journeys))}
 
     var body: some View {
-        Workspace(full:full) {
+        Workspace(full:full,docked:timeline && !model.discovery && model.tour==nil && model.sail==nil) {
             VStack(alignment:.leading,spacing:14) {
                 header
                 if model.failed {
@@ -50,14 +51,19 @@ struct AtlasTV: View {
             if model.tour != nil {TourPlayer(model:model,tr:tr)}
             else if model.sail != nil {SailPlayer(model:model,tr:tr)}
             else if model.discovery {StationDock(model:model,tr:tr)}
-            else {EraDock(model:model,tr:tr)}
+            else {EraDock(model:model,quiet:full,tr:tr)}
         }
         .onFrame(full:full) { dt,input in
             if browsing {return}
             if input.toggleFull {full.toggle()}
             model.tick(dt,input)
         }
-        .onAppear {model.start()}
+        .onAppear {
+            model.start()
+            #if DEBUG
+            if UserDefaults.standard.bool(forKey:"full") {full=true}
+            #endif
+        }
         .onDisappear {model.playing=false;DrawnMap.shared.closeCard()}
         .onPlayPauseCommand {model.toggle()}
         .onExitCommand(perform:full ? nil:model.tour != nil ? { model.endTour() }:model.sail != nil ? { model.endSail() }:nil)
@@ -374,6 +380,7 @@ private struct MapSettings: View {
     @Bindable var model:AtlasModel
     let tr:Lang
     @AppStorage("languageDE") private var de=Lang.preferred
+    @AppStorage("fullTime") private var timeline=true
     var body: some View {
         ScrollView {
             VStack(alignment:.leading,spacing:12) {
@@ -393,7 +400,10 @@ private struct MapSettings: View {
                     if !model.discovery {Switch(title:tr("Railways","Eisenbahnen"),on:$model.rails)}
                     if !model.discovery,let panel=DrawnMap.shared.panel {MapPartView(part:panel)}
                 }
-                if !model.discovery {TonePicker(tr:tr)}
+                if !model.discovery {
+                    TonePicker(tr:tr)
+                    Switch(title:tr("Timeline in full screen","Zeitleiste im Vollbild"),on:$timeline)
+                }
                 Choice(title:tr("Opacity","Deckkraft"),value:$model.opacity,options:[0.25,0.5,0.6,0.75,1].map { ($0,"\(Int($0*100)) %") }).disabled(model.chart.id.isEmpty)
                 Choice(title:tr("Relief","Überhöhung"),value:$model.gain,options:[0,1,2,3,4,6,8].map { (Double($0),"\($0)×") })
                 if model.camera.view.flat {
@@ -709,22 +719,26 @@ private struct Transport: View {
 
 private struct EraDock: View {
     let model:AtlasModel
+    /// Without buttons, below the map in full screen.
+    let quiet:Bool
     let tr:Lang
     var body: some View {
         VStack(alignment:.leading,spacing:12) {
             HStack(spacing:12) {
                 Text(tr.year(model.span.0)+" – "+tr.year(model.span.1)).font(.system(size:28,weight:.semibold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
                 Spacer(minLength:8)
-                if model.range != nil {
-                    Button(tr("All years","Alle Jahre")) {model.allYears()}.buttonStyle(.tv)
-                    IconButton(title:tr("Earlier years","Frühere Jahre"),icon:"chevron.left") {model.shift(-0.4)}
-                    IconButton(title:tr("Later years","Spätere Jahre"),icon:"chevron.right") {model.shift(0.4)}
+                if !quiet {
+                    if model.range != nil {
+                        Button(tr("All years","Alle Jahre")) {model.allYears()}.buttonStyle(.tv)
+                        IconButton(title:tr("Earlier years","Frühere Jahre"),icon:"chevron.left") {model.shift(-0.4)}
+                        IconButton(title:tr("Later years","Spätere Jahre"),icon:"chevron.right") {model.shift(0.4)}
+                    }
+                    IconButton(title:tr("Fewer years","Weniger Jahre"),icon:"plus.magnifyingglass") {model.shift(zoom:0.5)}
+                    IconButton(title:tr("More years","Mehr Jahre"),icon:"minus.magnifyingglass") {model.shift(zoom:2)}.disabled(model.range==nil)
+                    Transport(model:model,tr:tr).padding(.leading,14)
                 }
-                IconButton(title:tr("Fewer years","Weniger Jahre"),icon:"plus.magnifyingglass") {model.shift(zoom:0.5)}
-                IconButton(title:tr("More years","Mehr Jahre"),icon:"minus.magnifyingglass") {model.shift(zoom:2)}.disabled(model.range==nil)
-                Transport(model:model,tr:tr).padding(.leading,14)
             }
-            EraLanes(ranked:model.ranked,span:model.span,selected:model.selected?.year,tr:tr).frame(height:190)
+            EraLanes(ranked:model.ranked,span:model.span,selected:model.selected?.year,named:!quiet,tr:tr).frame(height:quiet ? 120:220)
             EraOverview(scope:model.scope,extent:model.extent,span:model.span).frame(height:36)
         }
     }

@@ -10,11 +10,13 @@ import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPa
 import {courseSections,pieces,voyageTrack,expeditionLeader} from './voyage.js'
 import {music,onMusic,setMusic,setScene} from './music.js'
 import {musicButton} from './musicSwitch.js'
-import {createElement,Maximize,Minimize,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Plane,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
+import {createElement,Maximize,Minimize,PanelBottomClose,PanelBottomOpen,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Footprints,Plane,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {closest,groups,maps} from './maps.js'
 import {cities,plans} from './plans.js'
+import {flow,still} from './flow.js'
+import {passage} from './stages.js'
 import {aqueducts} from './aqueducts.js'
 import {hadriansWall} from './hadriansWall.js'
 import {greatWall} from './greatWall.js'
@@ -27,6 +29,7 @@ import {turningPicture} from './turning.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import './atlas.css'
+import {app,macApp} from './app.js'
 import {withPro} from './pro.js'
 
 const journeys={
@@ -108,6 +111,7 @@ export function createAtlas(){
         <div class="placePicker"></div><div class="placeBody"></div>
       </article>
       <div class="atlasZoom card"><div id="cityRelief" role="group" hidden><button data-flat>2D</button><button data-solid class="proSign">3D</button></div><button id="expandAtlas"></button>
+        <button id="timeSwitch"></button>
         <button id="near" aria-label="Vergrößern"></button>
         <button id="far" aria-label="Verkleinern"></button>
         <button id="home" aria-label="Gesamtansicht"></button>
@@ -150,7 +154,7 @@ export function createAtlas(){
       <button id="saveRoute">GeoJSON exportieren</button>
       <details class="baseMap"><summary><span>Kartengrundlage</span><small id="baseName"></small></summary>
       <div class="sheetControl">
-        <label><img src="./roberts1784.webp" alt=""><span>Historische Karte<small id="chartCredit">Henry Roberts</small></span><input type="checkbox" role="switch" id="oldSheet" checked aria-label="Historische Karte"></label>
+        <label><img loading="lazy" src="./roberts1784.webp" alt=""><span>Historische Karte<small id="chartCredit">Henry Roberts</small></span><input type="checkbox" role="switch" id="oldSheet" checked aria-label="Historische Karte"></label>
         <select id="chartChoice" aria-label="Historische Karte">
           <optgroup label="Welt">
             <option value="roberts1784">1784 · Roberts</option>
@@ -269,7 +273,7 @@ export function createAtlas(){
     if(city)solidCity.onclick=()=>openRelief(city,true)
   }
   // The address leads back to the city in 3D; the Mac app keeps its own.
-  const link=hash=>{if(!window.webkit?.messageHandlers?.mapHistory)history.replaceState(null,'',hash)}
+  const link=hash=>{if(!macApp)history.replaceState(null,'',hash)}
   // Pixels per metre at the centre of the map.
   function mapScale(){
     render()
@@ -419,19 +423,27 @@ export function createAtlas(){
   let scene={marks:[],towns:[],spots:[]}
   let earth,data,original,stops=[],lines=[],hits=[],active,globe=false,lon,lat,zoom,scale,frame,middle,turned=0
   let comparison,chronicle,historical=false,chartBefore
-  const expand=get('expandAtlas')
-  const native=window.webkit?.messageHandlers?.mapHistory
+  const expand=get('expandAtlas'),timeSwitch=get('timeSwitch')
   function screenLabel(){
     const full=el.classList.contains('immersive')
     expand.replaceChildren(createElement(full?Minimize:Maximize))
     expand.title=language==='de'?(full?'Vollbild beenden':'Vollbild'):(full?'Exit full screen':'Full screen')
     expand.setAttribute('aria-label',expand.title)
     expand.setAttribute('aria-pressed',String(full))
+    timeLabel()
   }
+  // In full screen the timeline of the history view can be put away.
+  function timeLabel(){
+    const off=el.classList.contains('timeHidden')
+    timeSwitch.replaceChildren(createElement(off?PanelBottomOpen:PanelBottomClose))
+    timeSwitch.title=language==='de'?(off?'Zeitleiste einblenden':'Zeitleiste ausblenden'):(off?'Show timeline':'Hide timeline')
+    timeSwitch.setAttribute('aria-label',timeSwitch.title)
+  }
+  timeSwitch.onclick=()=>{el.classList.toggle('timeHidden');timeLabel()}
   function fullscreen(full){
     el.classList.toggle('immersive',full)
     screenLabel()
-    if(native)native.postMessage({fullscreen:full?'on':'off'})
+    if(app)app.postMessage({fullscreen:full?'on':'off'})
     else if(full)document.documentElement.requestFullscreen?.().catch(()=>{})
     else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
   }
@@ -519,7 +531,7 @@ export function createAtlas(){
         async title(id){return (await findExpedition(id))?.[language]||''},
         details:expeditionStops,
         towns:()=>scene.towns,
-        stage:ground.setStage,
+        stage:develop,
         async play(id){const row=await findExpedition(id);if(row)playArchive([row])},
         open:openExpedition,
         relief:openRelief
@@ -578,6 +590,9 @@ export function createAtlas(){
   }
   function render(){
     frame=0
+    if(!changing.step(picture))picture()
+  }
+  function picture(){
     const w=canvas.clientWidth,h=canvas.clientHeight
     if(!w||!h||!data)return
     if(solid?.ready)return followRelief()
@@ -611,12 +626,15 @@ export function createAtlas(){
     view.moving=camera!==stood
     stood=camera
     clearTimeout(rest)
-    if(view.moving)rest=setTimeout(draw,120)
-    // Close views show few maps at once, so only slow views from afar turn as a picture.
-    const turning=view.moving&&globe&&paint&&historical&&layer&&!comparison&&slow&&scale*Math.PI/180<200
+    const period=String(view.years),passing=period!==passed
+    passed=period
+    // Close views show few maps at once, so only slow views from afar turn as a picture, also while the years pass.
+    const afar=globe&&paint&&historical&&layer&&!comparison&&scale*Math.PI/180<200,turning=afar&&slow&&(view.moving||passing)
+    if(view.moving||turning)rest=setTimeout(draw,120)
     if(!turning)turner.drop()
     scene=view
-    const relief=picture=>paint?.({w,h,dpr,globe,lon,lat,turned,projection,blend:layer?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1,picture})
+    // On the way to the other section its sheet is not known yet.
+    const relief=picture=>paint?.({w,h,dpr,globe,lon,lat,turned,projection,blend:layer||requested!==historical?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1,picture})
     if(!turning)relief()
     const path=geoPath(projection,ctx)
     function stroke(shape,ink,width,fill){
@@ -703,13 +721,14 @@ export function createAtlas(){
       const marked=chronicle.route()&&!chronicle.route().place&&chronicle.route()
       if(marked)highlight(ctx,view,view.marks,marked)
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
+      const shows=[selectedChart,view.years,view.noRoutes,view.noRoads,view.rails,w,h,dpr,language].join(),free=[...boxes]
+      const parts=(ctx,view,boxes)=>{
+        withRoads(view)
+        const {base,places}=layer.parts?.(ctx,view,boxes)||{base:[()=>layer.base(ctx,view)],places:[()=>layer.places(ctx,view,boxes)]}
+        return [()=>below(ctx,view),...base,()=>view.roads(ctx),()=>{waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},...places,()=>{tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}]
+      }
       if(turning){
-        const key=[selectedChart,view.years,view.noRoutes,view.noRoads,view.rails,w,h,dpr,language].join()
-        turner.update(view,dpr,key,boxes,(ctx,view,boxes)=>{
-          withRoads(view)
-          const {base,places}=layer.parts?.(ctx,view,boxes)||{base:[()=>layer.base(ctx,view)],places:[()=>layer.places(ctx,view,boxes)]}
-          return [()=>below(ctx,view),...base,()=>view.roads(ctx),()=>{waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);if(marked)highlight(ctx,view,view.marks,marked)},...places,()=>{tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}]
-        })
+        turner.update(view,dpr,shows,boxes,parts)
         relief(turner.shown())
         return
       }
@@ -717,6 +736,7 @@ export function createAtlas(){
       if(layer&&(!ground.places(ctx,view,boxes)||layer.ownNames))layer.places(ctx,view,boxes)
       if(layer){tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}
       slow=performance.now()-spent>4
+      if(afar&&slow&&!view.moving)turner.prepare(view,dpr,shows,free,parts)
       chronicle.aboutTown()
       if(comparison&&!view.noRoutes)named(boxes)
       return
@@ -826,9 +846,25 @@ export function createAtlas(){
     ctx.globalAlpha=1
   }
   // slow tells whether drawing the maps last took more than 4 ms.
-  let stood='',rest,slow=false
+  let stood='',passed='',rest,slow=false
   const turner=turningPicture()
-  function draw(){if(!frame)frame=requestAnimationFrame(render)}
+  function again(){if(!frame)frame=requestAnimationFrame(render)}
+  function draw(){changing.touch();again()}
+  // The date of a city whose development is open. It fills up on the way to a later one. True: the map flows into it.
+  let developed=null
+  const changing=flow(canvas,()=>[lon,lat,zoom,turned,globe,angle.value,canvas.clientWidth,canvas.clientHeight,historical,Boolean(solid)].join(),again)
+  function develop(stage){
+    const before=developed
+    developed=stage
+    if(!stage||!before||solid||!historical||document.hidden||still()||before.plan.id!==stage.plan.id||before.year===stage.year){
+      changing.stop()
+      ground.setStage(stage)
+      return false
+    }
+    const steps=stage.year>before.year?passage(stage.plan.items,before.year,stage.year,stage.plan.view):[{}]
+    changing.begin(steps.map((step,i)=>()=>ground.setStage({...stage,...step,moment:i===steps.length-1?stage.moment:undefined})))
+    return true
+  }
   new ResizeObserver(draw).observe(canvas)
   function hideEntry(){
     popup.hidden=true
@@ -1546,7 +1582,7 @@ export function createAtlas(){
     if(el.classList.contains('immersive'))fullscreen(false)
     if(historical)setMode(false)
     if(location.hash==='#history')history.replaceState(null,'',location.pathname+location.search)
-    document.querySelector('#expeditions[open]')?.close();endTrip();hideEntry();if(location.hash.startsWith('#forster')&&!window.webkit?.messageHandlers?.mapHistory)history.replaceState(null,'',location.pathname+location.search)}
+    document.querySelector('#expeditions[open]')?.close();endTrip();hideEntry();if(location.hash.startsWith('#forster')&&!macApp)history.replaceState(null,'',location.pathname+location.search)}
   async function load(url){
     const res=await fetch(url)
     if(!res.ok)throw Error(tr('Reisekarte konnte nicht geladen werden.'))
@@ -1609,6 +1645,7 @@ export function createAtlas(){
     close:()=>el.close(),
     openExpedition,openRelief,openYears:(...args)=>chronicle.openYears(...args),openEvent:key=>chronicle.openEvent(key),
     async open(historyMode=false){
+      requested=historyMode
       el.showModal()
       if(!data){
         el.setAttribute('aria-busy','true')
