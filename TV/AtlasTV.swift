@@ -724,7 +724,7 @@ private struct EraDock: View {
                 Spacer(minLength:8)
                 if !quiet {
                     if model.range != nil {
-                        Button(tr("All years","Alle Jahre")) {model.allYears()}.buttonStyle(.tv)
+                        Button(tr("All years","Alle Jahre")) {model.allYears()}.buttonStyle(.tv).fixedSize()
                         IconButton(title:tr("Earlier years","Frühere Jahre"),icon:"chevron.left") {model.shift(-0.4)}
                         IconButton(title:tr("Later years","Spätere Jahre"),icon:"chevron.right") {model.shift(0.4)}
                     }
