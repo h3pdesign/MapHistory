@@ -14,13 +14,15 @@ struct MapFrame: Equatable, Sendable {
     var history=true,routes=true,roads=true,smallTowns=true,rails=false,protestant=false,catholic=false
     /// True for a rough picture with room at its edges, while the map moves under a stick.
     var moving=false
+    /// Height at the lower edge that the credits or the hint cover. The maps write their date above it.
+    var foot=0.0
     var boxes:[Box]=[]
     struct Box:Equatable,Sendable {let left,top,right,bottom:Double;var text=""}
 
     fileprivate var values:[String:Any] {
         ["chart":chart,"area":area,"lang":german ? "de":"en","globe":globe,"lon":lon,"lat":lat,"tilt":tilt,"zoom":zoom,"w":width,"h":height,"scale":scale,"dpr":density,
          "alpha":alpha,"river":river,"years":years,"extent":extent,"heard":heard,"voyage":voyage,"clock":clock,"history":history,"noRoutes":!routes,"noRoads":!roads,"noSmall":!smallTowns,"rails":rails,"faiths":["protestant":protestant,"catholic":catholic],
-         "boxes":boxes.map { [$0.left,$0.top,$0.right,$0.bottom,$0.text] as [Any] }]
+         "foot":foot,"boxes":boxes.map { [$0.left,$0.top,$0.right,$0.bottom,$0.text] as [Any] }]
     }
 }
 struct MapPicture: @unchecked Sendable {

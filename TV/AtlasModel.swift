@@ -243,6 +243,7 @@ final class AtlasModel {
         f.routes=routes;f.roads=roads;f.smallTowns=smallTowns;f.protestant=protestant;f.catholic=catholic;f.rails=rails;f.moving=moving
         if !discovery {
             let dx=(f.width-size.width/k)/2,dy=(f.height-size.height/k)/2
+            f.foot=50+dy
             f.boxes=events(p).map { MapFrame.Box(left:$0.left/k+dx,top:$0.top/k+dy,right:$0.right/k+dx,bottom:$0.bottom/k+dy,text:$0.text) }
         }
         return f
