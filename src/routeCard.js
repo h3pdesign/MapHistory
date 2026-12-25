@@ -1,6 +1,7 @@
 import {geoDistance} from 'd3-geo'
 import {createElement,ArrowRight,Play} from 'lucide'
 import {language} from './i18n.js'
+import {explorer} from './explorers.js'
 import {begin,read,vectors} from './vectorMap.js'
 
 // What a click or tap on a route opens. While a map draws, it adds a mark for each route to view.marks
@@ -128,7 +129,7 @@ export async function routeCard(section,{about,theme},{events,choose,row,details
   }
   if(facts.length)section.append(make('p',facts.join(' · ')))
   const halts=make('div','','routeStops'),beside=make('div','','routeEvents'),links=make('div','','tripLinks')
-  section.append(...expedition?[links,halts,beside]:[halts,beside,links])
+  section.append(...expedition?[links,explorer(expedition),halts,beside]:[halts,beside,links])
   const heading=text=>make('div',text,'atlasHeading')
   const link=(words,where,href,run)=>{
     const a=make('a',words,'openRoute'),place=make('small',where)

@@ -7,6 +7,7 @@ import {mapDetail} from './mapDetail.js'
 import {tonePicker,onTone} from './battles/tones.js'
 import {demCredit} from './export.js'
 import {fleetOf} from './fleet.js'
+import {sceneFleet} from './seaScenes.js'
 import './waterloo.css'
 
 // Play one battle. Data modules live in src/battles.
@@ -45,12 +46,14 @@ function unitGlyph(type,code){
     <text x="${insignia?7:0}" y="4">${code}</text>`
 }
 // A ship from above, bow to the right. Its deck is pale once the flag is down.
-const bows={'Three-decker':[11,3.2],'Two-decker':[9.6,2.8],'Frigate or brig':[7.4,2.1],'Gunboat or boat':[4.6,1.5],'Hulk or battery':[7.6,2.7],Fort:[7,5]}
+const bows={'Three-decker':[11,3.2],'Two-decker':[9.6,2.8],'Frigate or brig':[7.4,2.1],'Gunboat or boat':[4.6,1.5],'Hulk or battery':[7.6,2.7],Fort:[7,5],Battleship:[12,2.7],Battlecruiser:[13,2.4],Cruiser:[9,1.5],'Destroyer or torpedo boat':[6,.95]}
 function shipGlyph(type){
   const [a,b]=bows[type]
   if(type==='Fort')return `<path class="hull" d="M-7 -2.5L-4 -5H4L7 -2.5V2.5L4 5H-4L-7 2.5Z"/>`
+  // Steel ships have turrets and funnels instead of masts.
+  const steel={Battleship:[.66,.44,-.44,-.66],Battlecruiser:[.62,.4,-.6],Cruiser:[.6,-.62]}[type],masted=!steel&&type!=='Hulk or battery'&&type!=='Destroyer or torpedo boat'
   return `<path class="hull" d="M${-a} ${-b*.72}Q${-a*.3} ${-b*1.1} ${a*.35} ${-b}Q${a*.8} ${-b*.7} ${a} 0Q${a*.8} ${b*.7} ${a*.35} ${b}Q${-a*.3} ${b*1.1} ${-a} ${b*.72}Z"/>
-    ${type==='Hulk or battery'?'':`<path class="masts" d="${[.42,-.05,-.55].map(x=>`M${a*x} ${-b*1.5}V${b*1.5}`).join('')}"/>`}`
+    ${!masted?steel?`<path class="masts" d="${steel.map(x=>`M${a*x-1} 0H${a*x+1}`).join('')}M${a*.1} 0h.1M${-a*.14} 0h.1"/>`:'':`<path class="masts" d="${[.42,-.05,-.55].map(x=>`M${a*x} ${-b*1.5}V${b*1.5}`).join('')}"/>`}`
 }
 // Waterloo ends at phase 13 for most routes. Later phases show direction arrows only.
 const lastKey=unit=>unit[5]??13
@@ -65,6 +68,14 @@ function position(unit,t){
   return [x+(u-x)*k,y+(v-y)*k]
 }
 
+// The part of a wide plan where the battle is: centre and width.
+function frameAt(frames,t){
+  const next=frames.findIndex(f=>f[0]>t)
+  if(next<1)return frames.at(next).slice(1)
+  const a=frames[next-1],b=frames[next],k=(t-a[0])/(b[0]-a[0]),s=k*k*(3-2*k)
+  return [a[1]+(b[1]-a[1])*s,a[2]+(b[2]-a[2])*s,a[3]*(b[3]/a[3])**s]
+}
+
 // The new battles share one kind of plan and one way of registering it.
 const planSources=({plan,links,notes})=>`
       <p>Selected formations, schematic movements and compressed time. Positions are interpreted from the accounts below${plan.drawn||plan.survey||plan.source&&!plan.troops?'':' and the printed plan'}. They are not measured. Symbols do not show troop strength.</p>
@@ -72,7 +83,7 @@ const planSources=({plan,links,notes})=>`
       <p>Accounts ·${links.map(([name,url])=>` <a target="_blank" rel="noopener" href="${url}">${name}</a>`).join(' ·')}</p>
       ${plan.source?`<p>Map · <a target="_blank" rel="noopener" href="${plan.source[1]}">${plan.source[0]}</a></p>
       <p>3D uses modern <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a> elevations. Modern buildings, quarries and embankments are included.</p>
-      <p>DEM ${demCredit}</p>`:plan.drawn?`<p>Chart · Drawn for this map, because the atlas of 1852 has no plan of this battle.</p>${plan.coast?`<p>Coast and hills are those of today, from <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a>.</p><p>DEM ${demCredit}</p>`:''}`:plan.survey?`<p>Map · <a target="_blank" rel="noopener" href="https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_SCAN-EM-40K">Carte de l’état-major 1:40,000</a>, surveyed between 1820 and 1866. IGN, Licence Ouverte. It shows the ground, not the troops.</p>
+      <p>DEM ${demCredit}</p>`:plan.drawn?plan.chart?'<p>Chart · Drawn for this map. The coast is that of today, from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, public domain.</p>':`<p>Chart · Drawn for this map, because the atlas of 1852 has no plan of this battle.</p>${plan.coast?`<p>Coast and hills are those of today, from <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a>.</p><p>DEM ${demCredit}</p>`:''}`:plan.survey?`<p>Map · <a target="_blank" rel="noopener" href="https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_SCAN-EM-40K">Carte de l’état-major 1:40,000</a>, surveyed between 1820 and 1866. IGN, Licence Ouverte. It shows the ground, not the troops.</p>
       <p>3D uses modern <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a> elevations. Modern buildings, quarries and embankments are included.</p>
       <p>DEM ${demCredit}</p>`:`<p>Plan · A. K. Johnston, <a target="_blank" rel="noopener" href="https://www.davidrumsey.com/luna/servlet/detail/${plan.sheet}">Atlas to Alison’s History of Europe</a>, Edinburgh 1852. Scan © Cartography Associates, David Rumsey Map Collection.</p>`}
       ${plan.landmarks?`<p>3D uses modern <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a> elevations. Modern lakes, quarries and embankments are included. Landmarks used for the fit: <b>${plan.landmarks}</b>. Average error: <b>${plan.rms}</b> m.</p>
@@ -97,6 +108,7 @@ export function createBattle(data,battles,choose){
   el.id='battle'
   el.classList.toggle('engraved',!data.campaign)
   el.classList.toggle('atSea',!!sea)
+  el.classList.toggle('wideSea',!!sea?.ways)
   el.setAttribute('aria-label',data.title)
   const icon=i=>createElement(i).outerHTML
   el.innerHTML=`
@@ -133,7 +145,7 @@ export function createBattle(data,battles,choose){
       <summary>Map legend <span class="keySwatches" aria-hidden="true">${colours.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${icon(ChevronDown)}</summary>
       <div class="keyContent">
         <div class="armyKey">${armies.map((name,i)=>`<span><i style="background:${colours[i]}"></i>${name}</span>`).join('')}</div>
-        <div class="battleKey">${data.samples.map(([type,code])=>`<span><svg class="glyph" viewBox="${sea?'-12 -6 24 12':'-22 -10 44 20'}" aria-hidden="true">${sea?shipGlyph(type):unitGlyph(type,code)}</svg>${type}</span>`).join('')}${sea?`<span><svg class="glyph struck" viewBox="-12 -6 24 12" aria-hidden="true">${shipGlyph('Two-decker')}</svg>Flag struck</span>`:''}</div>
+        <div class="battleKey">${data.samples.map(([type,code])=>`<span><svg class="glyph" viewBox="${sea?'-12 -6 24 12':'-22 -10 44 20'}" aria-hidden="true">${sea?shipGlyph(type):unitGlyph(type,code)}</svg>${type}</span>`).join('')}${sea?.ships.some(s=>s.struck!==undefined)?`<span><svg class="glyph struck" viewBox="-12 -6 24 12" aria-hidden="true">${shipGlyph('Two-decker')}</svg>Flag struck</span>`:''}</div>
         <div class="actionKey">
           <label><input type="checkbox" id="showActions" checked>Show battle actions</label>
           <div class="battleKey">
@@ -174,7 +186,7 @@ export function createBattle(data,battles,choose){
       ${places.map(([x,y,name])=>`<text x="${x}" y="${y}">${name}</text>`).join('')}
       ${units.map(([army,,name])=>`<g role="button" tabindex="0" aria-label="${name}" color="${colours[army]}"><g class="unitBadge"><line stroke="currentColor" stroke-width="2"/><g class="badgeBody"><rect x="-22" y="-10" width="44" height="20" fill="transparent" stroke="none"/><g class="glyph" aria-hidden="true"></g><g class="flags" aria-hidden="true"><path class="moving" fill="#163d39" d="M11 0L-7 -7 -4 0 -7 7Z"/><circle class="engaged" cx="-19" cy="-12" r="5" fill="#c63709"/></g></g></g>${sea?'<text class="shipName" aria-hidden="true"></text>':''}<g class="tag" aria-hidden="true"><line stroke="currentColor" stroke-width="2"/><rect height="18" y="-9" rx="5"/><text y="4"></text></g></g>`).join('')}
     </svg>`
-  const stopDetail=mapDetail(field,scene,data.plan.ratio,data.plan.scan)
+  const stopDetail=mapDetail(field,scene,data.plan.ratio,data.plan.scan,sea?.frames&&(()=>frameAt(sea.frames,t)))
   const layer=get('.formations'),info=get('.battleInfo')
   const relief=get('.reliefField'),mode=get('#battleMode')
   const labels=layer.querySelectorAll(':scope > text')
@@ -349,6 +361,7 @@ export function createBattle(data,battles,choose){
       get('#nextPhase').disabled=t===end+start
       transport()
     }
+    if(relief.hidden)stopDetail.show?.()
     action()
     // Clean paper covers the printed ships except at the moment they show.
     if(sea)get('.paper').style.opacity=Math.min(1,Math.abs(t-sea.printed)*3)
@@ -360,8 +373,10 @@ export function createBattle(data,battles,choose){
       const pos=place(route,t)
       const prev=place(route,t-.35)
       const trail=trails[i]
-      if(prev&&pos&&!(sea&&!relief.hidden)&&Math.hypot(pos[0]-prev[0],pos[1]-prev[1])>(sea?6:20)){
-        trail.setAttribute('d','M'+screen(prev).join(' ')+'L'+screen(pos).join(' '))
+      if(prev&&pos&&!(sea&&!relief.hidden)&&Math.hypot(pos[0]-prev[0],pos[1]-prev[1])>(sea?sea.ways?1:6:20)){
+        // Over a wide sea the way of the last minutes bends.
+        const between=sea?.ways?[.28,.21,.14,.07].map(d=>place(route,t-d)).filter(Boolean):[]
+        trail.setAttribute('d','M'+[prev,...between,pos].map(p=>screen(p).join(' ')).join('L'))
       }else trail.removeAttribute('d')
       node.style.display=pos?'':'none'
       if(!pos){if(i===selected)select(-1);return}
@@ -404,7 +419,7 @@ export function createBattle(data,battles,choose){
   }
   // Names of ships, the most important first, where they do not cover one another.
   const rank=units.map((u,i)=>i).sort((a,b)=>weight(b)-weight(a))
-  function weight(i){const s=sea?.ships[i];return s?(s.flag?3:0)+({'Three-decker':2,'Two-decker':1}[units[i][1]]||0)+(sea.views.some(([code])=>code===s.code)?4:0):0}
+  function weight(i){const s=sea?.ships[i];return s?(s.flag?3:0)+({'Three-decker':2,'Two-decker':1,Battleship:1.5,Battlecruiser:2,Cruiser:.5}[units[i][1]]||0)+(sea.views.some(([code])=>code===s.code)?4:0):0}
   const beside=[]
   function names(){
     const flat=relief.hidden,boxes=[],u=flat?1200/Math.max(1,scene.clientWidth):1,size=(flat?11.5:13)*u
@@ -444,7 +459,7 @@ export function createBattle(data,battles,choose){
       // Symbols stay readable from afar and shrink to the true size of the ships on zooming in.
       const u=1200/Math.max(1,scene.clientWidth)
       const real=2.9/sea.metres
-      ink=Math.max(real,Math.min(1.3,1.1*u))
+      ink=Math.max(real,Math.min(1.3,1.1*u)*(sea.ink??1))
       spread=ink/real
     }
     if(!relief.hidden)layer.setAttribute('viewBox','0 0 '+relief.clientWidth+' '+relief.clientHeight)
@@ -498,7 +513,7 @@ export function createBattle(data,battles,choose){
     const [{seaView},{seaSound}]=await Promise.all([import('./seaView.js'),import('./seaSound.js')])
     const view=get('#seaLook')
     sound=seaSound()
-    const made=seaView(relief,{data,fleet,time:()=>t,playing:()=>!!frame,free:()=>{view.value='free'},boom:sound.boom,changed:names})
+    const made=seaView(relief,{data,fleet:sea.scenes?sceneFleet(data):fleet,time:()=>t,playing:()=>!!frame,free:()=>{view.value='free'},boom:sound.boom,changed:names})
     view.onchange=()=>{
       if(view.value==='follow')return made.look('follow')
       const [at,...rest]=sea.views[+view.value]
@@ -560,7 +575,7 @@ export function createBattle(data,battles,choose){
   function tick(now){
     const elapsed=Math.min(100,now-last)
     last=now
-    draw(t-start+elapsed*Number(speed.value)/(sea?relief.hidden?9000:24000:5500))
+    draw(t-start+elapsed*Number(speed.value)/(sea?relief.hidden?9000:sea.pace??24000:5500))
     if(t===end+start)pause()
     else frame=requestAnimationFrame(tick)
   }
@@ -570,7 +585,7 @@ export function createBattle(data,battles,choose){
     if(sea)get('.paper').style.display=on?'none':''
     if(on){select(-1);pause()}
   }
-  function seek(value){pause();original(false);draw(value)}
+  function seek(value,whole){pause();original(false);if(whole)stopDetail.follow?.();draw(value)}
   play.onclick=()=>{
     if(frame)return pause()
     original(false)
@@ -583,7 +598,7 @@ export function createBattle(data,battles,choose){
   get('#prevPhase').onclick=()=>seek(Math.ceil(t-start)-1)
   get('#nextPhase').onclick=()=>seek(Math.floor(t-start)+1)
   range.oninput=()=>seek(+range.value)
-  list.forEach((b,i)=>b.onclick=()=>seek(i))
+  list.forEach((b,i)=>b.onclick=()=>seek(i,true))
   get('#backBattle').onclick=()=>el.close()
   el.onclose=()=>{
     select(-1)

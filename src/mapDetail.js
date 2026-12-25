@@ -3,7 +3,8 @@ import {createElement,Minus,Plus,Scan,X} from 'lucide'
 import './mapDetail.css'
 
 // A single transform keeps the scan, labels and moving formations registered.
-export function mapDetail(host,scene,ratio,scanWidth){
+// frame gives centre and width of the part to show, in 1200ths of the width, until the reader moves the map.
+export function mapDetail(host,scene,ratio,scanWidth,frame){
   host.classList.add('mapDetail')
   host.tabIndex=0
   host.setAttribute('aria-label','Map detail. Scroll or pinch to zoom, drag to move. Use plus, minus, arrows or Home.')
@@ -12,7 +13,7 @@ export function mapDetail(host,scene,ratio,scanWidth){
   controls.className='detailControls'
   host.append(scene,controls)
   const pointers=new Map()
-  let x=0,y=0,z=1,w,h,tap,start,moved=0,gesture,lastTouch=-Infinity
+  let x=0,y=0,z=1,w,h,tap,start,moved=0,gesture,lastTouch=-Infinity,following=!!frame
   function redraw(){
     w=Math.min(host.clientWidth,host.clientHeight*ratio,scanWidth?scanWidth/window.devicePixelRatio:Infinity)
     h=w/ratio
@@ -27,7 +28,16 @@ export function mapDetail(host,scene,ratio,scanWidth){
       left:px((host.clientWidth-w*z)/2+x),top:px((host.clientHeight-h*z)/2+y)})
     if(scanWidth)scene.classList.toggle('overviewScan',w*z*dpr<scanWidth*.75)
   }
+  function show(){
+    if(!following||!host.clientWidth)return
+    if(!w)redraw()
+    const [cx,cy,wide]=frame()
+    z=Math.min(Math.max(12,nativeZoom()),Math.max(1,Math.min(host.clientWidth,host.clientHeight*1.35)*1200/wide/w))
+    x=(600-cx)/1200*w*z;y=(600/ratio-cy)/1200*w*z
+    redraw()
+  }
   function zoom(factor,ax=0,ay=0){
+    following=false
     const next=Math.min(Math.max(12,nativeZoom()),Math.max(1,z*factor))
     x=ax+(x-ax)*next/z
     y=ay+(y-ay)*next/z
@@ -53,7 +63,7 @@ export function mapDetail(host,scene,ratio,scanWidth){
     button.onclick=()=>zoom(nativeZoom()/z)
     controls.insertBefore(button,controls.lastElementChild)
   }
-  const resize=new ResizeObserver(redraw)
+  const resize=new ResizeObserver(()=>{redraw();show()})
   resize.observe(host)
   host.addEventListener('wheel',e=>{
     e.preventDefault()
@@ -92,6 +102,7 @@ export function mapDetail(host,scene,ratio,scanWidth){
       const other=[...pointers.values()].find(p=>p!==to)
       zoom(distance(other,to)/Math.max(1,distance(other,from)),...other)
     }else if(pointers.size===1){
+      if(moved>6)following=false
       x+=to[0]-from[0];y+=to[1]-from[1];redraw()
     }
   }
@@ -110,13 +121,15 @@ export function mapDetail(host,scene,ratio,scanWidth){
   host.onlostpointercapture=host.onpointercancel=e=>{pointers.delete(e.pointerId)}
   host.onkeydown=e=>{
     const shift={ArrowLeft:[50,0],ArrowRight:[-50,0],ArrowUp:[0,50],ArrowDown:[0,-50]}[e.key]
-    if(shift){x+=shift[0];y+=shift[1];redraw()}
+    if(shift){following=false;x+=shift[0];y+=shift[1];redraw()}
     else if(e.key==='Home'||e.key==='0')reset()
     else if(['+','=','-'].includes(e.key))zoom(e.key==='-'?1/1.4:1.4)
     else return
     e.preventDefault()
   }
-  return ()=>resize.disconnect()
+  const stop=()=>resize.disconnect()
+  if(frame)Object.assign(stop,{show,follow(){following=true}})
+  return stop
 }
 
 export function inspectMap(map){

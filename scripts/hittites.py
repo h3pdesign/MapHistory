@@ -5,8 +5,8 @@ Usage: python3 scripts/hittites.py SOURCES
 SOURCES holds ne_10m_land.geojson and ne_10m_rivers_lake_centerlines.geojson, Natural Earth (public domain).
 
 It writes public/hittites. No open data hold these borders and no ancient text draws them. The regions below
-are placed by hand after the towns, rivers and mountains that the texts and digs connect with each land, so
-every line is approximate. Neighbouring regions share their corner points.
+are placed by hand after the towns, rivers and mountains that the texts and digs connect with each land, and
+moved onto the rivers and ridges beside them. Every line is approximate. Neighbouring regions share their corner points.
 """
 import collections,gzip,json,random,sys
 from pathlib import Path
@@ -14,6 +14,7 @@ import numpy as np
 import shapely
 from shapely.geometry import LineString,Point,Polygon,box,shape
 from shapely.ops import polygonize,substring,unary_union
+from course import course
 
 root=Path(__file__).resolve().parents[1]
 WINDOW=box(19,28,50,43)
@@ -281,7 +282,8 @@ if __name__=='__main__':
     land=land.difference(Polygon([(25.9,40.02),(26.17,40.03),(26.36,40.12),(26.42,40.21),(26.75,40.41),(27.3,40.72),(28.9,40.95),(29.03,41.05),(29.15,41.3),(29.0,42),(25.5,42)]))
     streams=[shape(f['geometry']) for f in load('ne_10m_rivers_lake_centerlines.geojson') if f['properties'].get('name') in ('Euphrates','Firat')]
     river=max(parts(shapely.line_merge(unary_union(streams).intersection(box(38,36,39.5,40))),'LineString'),key=lambda l:l.length)
-    units=regions(river)
+    spots=[Point(*map(float,l.split('|')[3].split(','))) for l in TOWNS.splitlines()]
+    units=course(sys.argv[1],regions(river),WINDOW.bounds,.9,24,spots)
     names=list(STATES);states=[];places={};found=[]
     for i,(first,_,_,text) in enumerate(PERIODS):
         last=PERIODS[i+1][0]-1 if i+1<len(PERIODS) else LAST

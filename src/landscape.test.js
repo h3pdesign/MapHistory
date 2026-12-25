@@ -34,6 +34,8 @@ test('ground thins out in the open, and ends firmly at walls and other ground',(
   const ground=area('g',square(0,0)),wall={kind:'w',areas:[],lines:[measured(at([0,0,200,0,200,200]),1e7)]}
   assert.ok(Math.abs(long(openEdges([ground],[ground]))-800)<5)
   assert.ok(Math.abs(long(openEdges([ground],[ground,wall]))-400)<5)
+  const thick={...area('f',square(196,-10,220)),certainty:0}
+  assert.ok(Math.abs(long(openEdges([ground],[ground,thick]))-600)<20)
   const next=area('g',square(200,0)),inner=area('g',square(50,50,50))
   assert.ok(Math.abs(long(openEdges([ground,next,inner],[ground,next,inner]))-1200)<30)
 })

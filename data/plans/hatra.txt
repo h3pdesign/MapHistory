@@ -1,0 +1,36 @@
+# Hatra, al-Hadr. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# City wall and sanctuary wall along the outlines in OpenStreetMap. Great Iwans and temples room by room after W. Andrae, Hatra I (1908), Tafel II
+# and Abb. 37, 39 and 40, in drawn/hatra.json, placed by the footprints in OpenStreetMap to about 5 m. Streets after his sketch of the city, Tafel I,
+# to about 50 m. The towers stand at even distances, their real places are not drawn. Of the houses only the ground is shown.
+g|9|-50||~|-||poly:42.718910,35.578559 42.714893,35.579014 42.710216,35.581247 42.709215,35.581911 42.707650,35.583239 42.707266,35.584485 42.706838,35.586296 42.707244,35.588621 42.707740,35.590268 42.708559,35.592011 42.708005,35.592335 42.708581,35.593118 42.709225,35.592876 42.710442,35.594440 42.711684,35.595502 42.712448,35.596426 42.715951,35.596282 42.718051,35.596180 42.722733,35.594768 42.724088,35.594168 42.726474,35.591883 42.727311,35.591025 42.727786,35.589612 42.728189,35.587050 42.728169,35.585056 42.727616,35.583529 42.727476,35.582375 42.726344,35.579677 42.725979,35.579095 42.724728,35.578788 42.722590,35.578808 42.722146,35.578611 42.719970,35.578508
+f|0|120|||City wall|Stadtmauer|drawn:wall,42.7175,35.5882,0+l:42.707215,35.588380|About 6 km long and 3 to 3.5 m thick, of stone below and mud brick above. It held against Trajan and twice against Septimius Severus. The towers are placed at even distances|Etwa 6 km lang und 3 bis 3,5 m dick, unten aus Stein, oben aus Lehmziegeln. Sie hielt gegen Trajan und zweimal gegen Septimius Severus. Die Türme stehen hier in gleichen Abständen
+d|2|120||~|Ditch|Graben|way:42.718906,35.578523 42.714879,35.578979 42.710191,35.581217 42.709185,35.581884 42.707610,35.583221 42.707222,35.584477 42.706793,35.586295 42.707201,35.588627 42.707697,35.590279 42.708506,35.591998 42.707946,35.592326 42.708563,35.593164 42.709208,35.592922 42.710407,35.594462 42.711650,35.595524 42.712425,35.596463 42.715953,35.596318 42.718061,35.596216 42.722751,35.594801 42.724116,35.594196 42.726508,35.591906 42.727352,35.591041 42.727829,35.589619 42.728233,35.587052 42.728213,35.585051 42.727660,35.583522 42.727519,35.582368 42.726385,35.579663 42.726010,35.579065 42.724735,35.578752 42.722601,35.578772 42.722159,35.578575 42.719970,35.578472 42.718906,35.578523,14+l:42.724135,35.582444
+r|1|50||~|Street to the North Gate|Straße zum Nordtor|line:42.722063,35.594208 42.721542,35.592043 42.721089,35.589373
+r|1|50||~|Street to the East Gate|Straße zum Osttor|line:42.727990,35.587040 42.721089,35.589373 42.720290,35.588010
+r|1|50||~|Street to the South Gate|Straße zum Südtor|line:42.721089,35.589373 42.720345,35.586281 42.718945,35.583559 42.717155,35.581019 42.716765,35.578965
+r|1|50||~|Street to the West Gate|Straße zum Westtor|line:42.709050,35.592370 42.712469,35.590730 42.715027,35.590057 42.715683,35.590297 42.720961,35.589407
+f|1|120|||West Gate|Westtor|l:42.709050,35.592370|Protected by a large bastion around which the ditch ran|Geschützt durch eine große Bastion, um die der Graben lief
+f|1|120||?|North Gate|Nordtor|l:42.722299,35.594726
+f|1|120|||East Gate|Osttor|l:42.727990,35.587040
+f|1|120||?|South Gate|Südtor|l:42.716765,35.578965
+a|0|50|||Sanctuary of the Sun God|Heiligtum des Sonnengottes|poly:42.715080,35.587280 42.719860,35.586420 42.720670,35.589260 42.715860,35.590020|The inscriptions call it Beit Alaha, the house of god. It fills a tenth of the city|Die Inschriften nennen es Beit Alaha, Haus Gottes. Es nimmt ein Zehntel der Stadt ein
+w|3|50|||Walls of the sanctuary|Mauern des Heiligtums|drawn:courts,42.7175,35.5882,0
+a|2|50|||Great forecourt|Großer Vorhof|l:42.718716,35.588065
+a|4|50|||South court|Südhof|l:42.715615,35.588037
+a|4|50|||North court|Nordhof|l:42.715893,35.589073
+x|2|50|||Main gate|Haupttor|l:42.720290,35.588010
+a|4|110|||-||floor:palace,42.7175,35.5882,0
+t|0|110|||Great Iwans|Große Iwane|drawn:palace,42.7175,35.5882,0|Halls with vaults up to 15 m wide, open to the east, built under the lords and kings Nasru, Worod and Sanatruq I|Hallen mit bis zu 15 m weiten Tonnengewölben, nach Osten offen, erbaut unter den Herren und Königen Nasru, Worod und Sanatruq I.
+t|4|110|||South Iwan|Süd-Iwan|l:42.716073,35.588402
+t|4|110|||North Iwan|Nord-Iwan|l:42.716165,35.588748
+t|4|150|||Square temple of Shamash|Quadratischer Tempel des Schamasch|l:42.715729,35.588453|A square hall with a vaulted passage all around, added behind the South Iwan|Ein quadratischer Saal mit gewölbtem Umgang, hinter dem Süd-Iwan angebaut
+a|4|100|||-||floor:south,42.7175,35.5882,0+floor:middle,42.7175,35.5882,0
+t|2|100||~|Southern iwan temple|Südlicher Iwan-Tempel|drawn:south,42.7175,35.5882,0|Building A of the excavators, once called the summer palace because it opens to the north|Bau A der Ausgräber, früher Sommerpalast genannt, weil er sich nach Norden öffnet
+t|2|100||~|Temple of Samya|Tempel der Samya|drawn:middle,42.7175,35.5882,0|Building C of the excavators, an iwan between narrow side rooms|Bau C der Ausgräber, ein Iwan zwischen schmalen Nebenräumen
+t|2|100|||Temple of Shahiru and middle gate|Tempel des Schahiru und Mitteltor|drawn:gate,42.7175,35.5882,0|Building D of the excavators, with a porch of columns, beside the gate between the courts|Bau D der Ausgräber mit Säulenvorhalle, neben dem Tor zwischen den Höfen
+t|2|50|||Temple of Maran|Tempel des Maran|rect:42.71724,35.58864,20,17,100|In Greek style with columns all around, older than the Great Iwans|In griechischer Art mit Säulen ringsum, älter als die Großen Iwane
+t|2|160|||Temple of Allat|Tempel der Allat|at:42.71737,35.58936
+t|3|100|||Ablution temple|Tempel der Waschungen|at:42.71708,35.58723
+x|2|100||?|Stone buildings|Steinbauten|l:42.725609,35.589174
+x|3|100||?|Stone buildings|Steinbauten|l:42.711216,35.583235

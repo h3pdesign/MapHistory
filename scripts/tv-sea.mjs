@@ -225,7 +225,8 @@ export async function packSea(out,battles,shaders){
       if(old!==code)await writeFile(shaders,code)
     }
     const flagName=n=>{if(!(n in M.flagOf))throw Error('Unknown flag '+n);return M.flagOf[n]}
-    for(const data of out?battles:[]){
+    // A battle in scenes with steel ships stays on its map there.
+    for(const data of out?battles.filter(b=>!b.sea.scenes):[]){
       const {sea,units,barrages}=data,{metres,ships}=sea,height=data.plan.height,file=out+'/battle-'+data.id,step=.02
       const {approach=[0,0],flight=[99,99],gale=99,ensigns=['white','french','spanish'],jack='jack',nations=[0,1,2],flags={}}=sea
       const fleet=data.fleet,start=data.start,steps=Math.round((data.phases.length-1)/step)+1,course=new Float32Array(steps*ships.length*3),held=ships.map(()=>null)

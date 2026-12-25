@@ -1,6 +1,6 @@
 """Build the fine coast of the world in public/shore, which src/shore.js lays over the maps in close views.
 
-Usage: python3 scripts/shore.py SHORELINES SOURCES   (needs NumPy, Shapely 2.1 and what earth.py needs, takes about three minutes)
+Usage: python3 scripts/shore.py SHORELINES SOURCES   (or SHORELINES islands to add only the islands in lakes. Needs NumPy, Shapely 2.1 and what earth.py needs, takes about three minutes)
 
 SHORELINES is mpl_toolkits/basemap_data from basemap_data_hires on PyPI (GSHHG, LGPL), the coast of the relief of the globe.
 index.json lists the tiles as [column, row]. Each is SIZE degrees wide, counted from 180 degrees west and 90 degrees south, and holds the
@@ -122,11 +122,39 @@ def northern():
         found.append(areas[shapely.intersects(shapely.point_on_surface(areas), shapely.Polygon(earth.NORTH[name]))])
     return np.concatenate(found), shapely.union_all([shapely.Polygon(ring) for ring in earth.NORTH.values()])
 
+def islands(folder):
+    """Adds the islands in lakes, such as Mors in the Limfjord and Manitoulin, to the tiles."""
+    raw = np.memmap(Path(folder) / 'gshhs_f.dat', '<f4', 'r').reshape(-1, 2)
+    out, added = Path(__file__).resolve().parents[1] / 'public/shore', 0
+    found = []
+    for line in open(Path(folder) / 'gshhsmeta_f.dat'):
+        kind, area, count, _, _, start = line.split()[:6]
+        if kind != '3' or float(area) < .5: continue
+        points = np.array(raw[int(start) // 8:int(start) // 8 + int(count)], float)
+        points[:, 0] -= 360 * (points[:, 0].mean() > 180)
+        found.append(shapely.make_valid(shapely.simplify(shapely.Polygon(points), .0016)))
+    tree = shapely.STRtree(found)
+    for file in out.glob('*-*.json'):
+        column, row = map(int, file.stem.split('-'))
+        near = tree.query(box(column * SIZE - 180, row * SIZE - 90, (column + 1) * SIZE - 180, (row + 1) * SIZE - 90), predicate='contains')
+        if not len(near): continue
+        rings = json.loads(file.read_text())
+        outlines = [shapely.Polygon(np.cumsum(np.reshape(r, (-1, 2)), axis=0) / UNIT) for r in rings]
+        for i in near:
+            # Lakes too small to be cut out of the land have no gap for their islands.
+            spot = shapely.point_on_surface(found[i])
+            if sum(shapely.contains(outlines, spot)) % 2: continue
+            for part in shapely.get_parts(shapely.set_precision(found[i], 1 / UNIT)):
+                if part.geom_type == 'Polygon': rings.append(pack(part.exterior.coords, UNIT)); added += 1
+        file.write_text(text(rings))
+    print(added, 'islands in lakes')
+
 def main():
     out = Path(__file__).resolve().parents[1] / 'public/shore'
     out.mkdir(exist_ok=True)
     for old in out.glob('*.json'): old.unlink()
-    ground = land(sys.argv.pop(1))
+    folder = sys.argv.pop(1)
+    ground = land(folder)
     north, sea = northern()
     ground = ground[~shapely.intersects(shapely.point_on_surface(ground), sea)]
     # Fine to the south of 62 degrees, coarser in the Arctic, where a degree of longitude is short and the coast endless.
@@ -149,4 +177,5 @@ def main():
             tiles.append([column, row]); total += len(text(rings))
     (out / 'index.json').write_text(json.dumps(tiles, separators=(',', ':')) + '\n')
     print(len(tiles), 'tiles,', total // 1024, 'KB')
-if __name__ == '__main__': main()
+    islands(folder)
+if __name__ == '__main__': islands(sys.argv[1]) if sys.argv[2:] == ['islands'] else main()

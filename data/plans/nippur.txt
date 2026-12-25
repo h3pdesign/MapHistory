@@ -2,6 +2,7 @@
 # kind | rank | first year | last year | certainty | English | German | shape
 # Ziggurat from Pleiades. The rest is measured on plates 2 and 7 of OIP 111 (Chicago 1993), a survey of the mounds and the city map
 # on a clay tablet of about 1300 BCE laid over it. The plates were fitted at the ziggurat and the expedition house.
+# Temple of Enlil with its walls, North Temple and houses: measured on plates 5, 17, 61 and 72 of OIP 78 and plate 30 of OIP 97, in drawn/nippur.json.
 g|9|-5000|-2900|~|-||oval:45.23280,32.12870,700,520,140
 g|9|-2900|-1720|~|-||poly:45.22332,32.12889 45.22530,32.12904 45.22738,32.12926 45.22833,32.13081 45.22878,32.13198 45.23003,32.13251 45.23139,32.13309 45.23339,32.13209 45.23502,32.13114 45.23679,32.12947 45.23743,32.12848 45.23697,32.12779 45.23590,32.12728 45.23514,32.12572 45.23398,32.12371 45.23147,32.12263 45.22907,32.12338 45.22770,32.12240 45.22730,32.12067 45.22610,32.11802 45.22524,32.11726 45.22440,32.11794 45.22298,32.12071 45.22396,32.12273 45.22426,32.12447 45.22364,32.12514 45.22309,32.12819
 g|9|-1400|800|~|-||poly:45.22332,32.12889 45.22530,32.12904 45.22738,32.12926 45.22833,32.13081 45.22878,32.13198 45.23003,32.13251 45.23139,32.13309 45.23339,32.13209 45.23502,32.13114 45.23679,32.12947 45.23743,32.12848 45.23697,32.12779 45.23590,32.12728 45.23514,32.12572 45.23398,32.12371 45.23147,32.12263 45.22907,32.12338 45.22770,32.12240 45.22730,32.12067 45.22610,32.11802 45.22524,32.11726 45.22440,32.11794 45.22298,32.12071 45.22396,32.12273 45.22426,32.12447 45.22364,32.12514 45.22309,32.12819
@@ -13,17 +14,24 @@ q|2|-1400|-500|~|Birdu canal|Birdu-Kanal|line:45.21891,32.12757 45.22303,32.1311
 j|1|-2300|800||Tablet Hill, quarter of the scribes|Tafelhügel, Viertel der Schreiber|l:45.23401,32.12570
 j|1|-2900|800||West mound|Westhügel|l:45.22564,32.12552
 j|1|-1300|-500|~|Gardens in the city|Gärten in der Stadt|l:45.22573,32.12060
-t|0|-2100|100||Ziggurat of Enlil|Zikkurat des Enlil|poly:45.233142,32.129599 45.233518,32.129029 45.233112,32.128822 45.232568,32.128584 45.232206,32.129189
-t|0|-2100|-500|~|Ekur, precinct of Enlil|Ekur, Bezirk des Enlil|court:45.23287,32.12922,170,140,45,8
+a|2|-2100|-500|~|Ekur, precinct of Enlil|Ekur, Bezirk des Enlil|poly:45.232535,32.129133 45.232894,32.129335 45.232990,32.129386 45.233286,32.129542 45.233473,32.129337 45.233634,32.129133 45.233781,32.128955 45.233059,32.128495 45.233012,32.128540 45.233139,32.128661 45.232946,32.128898 45.232772,32.128808
+t|0|-2100|100||Ziggurat of Enlil|Zikkurat des Enlil|drawn:ziggurat,45.23292,32.12912,0|About 58 by 39 m, built by Ur-Nammu. The stair rises from the south-east|Etwa 58 mal 39 m, von Ur-Nammu errichtet. Die Treppe steigt von Südosten auf
+f|2|-2100|-500||Walls and gate of the Ekur|Mauern und Tor des Ekur|drawn:walls,45.23292,32.12912,0
+a|4|-2100|-500|~|-||floor:enlil,45.23292,32.12912,0
+t|0|-2100|-500||Temple of Enlil|Tempel des Enlil|drawn:enlil,45.23292,32.12912,0|Two shrines, about 45 by 22 m, beside the ziggurat. Enlil gave the kings of Sumer their rule|Zwei Heiligtümer, etwa 45 mal 22 m, neben der Zikkurat. Enlil verlieh den Königen von Sumer die Herrschaft
 t|2|-1300|-500|~|Ekiur, precinct of Ninlil|Ekiur, Bezirk der Ninlil|rect:45.23412,32.12998,140,110,45
 f|0|80|250|?|Parthian fortress|Parthische Festung|rect:45.23286,32.12909,170,170,63
 t|0|-3200|100||Temple of Inanna|Tempel der Inanna|poly:45.23115,32.12818 45.23173,32.12854 45.23241,32.12766 45.23181,32.12731
-t|1|-2900|-2000||North Temple|Nordtempel|poly:45.22939,32.13159 45.22968,32.13169 45.22971,32.13148 45.23000,32.13140 45.23023,32.13117 45.22982,32.13095 45.22947,32.13131
+a|4|-2900|-2000|~|-||poly:45.22939,32.13159 45.22968,32.13169 45.22971,32.13148 45.23000,32.13140 45.23023,32.13117 45.22982,32.13095 45.22947,32.13131
+t|1|-2750|-2400||North Temple|Nordtempel|drawn:north,45.23292,32.12912,0|Level IV, Early Dynastic. Its god is not known|Schicht IV, frühdynastisch. Die Gottheit ist nicht bekannt
+t|2|-2400|-2000|~|North Temple|Nordtempel|poly:45.22939,32.13159 45.22968,32.13169 45.22971,32.13148 45.23000,32.13140 45.23023,32.13117 45.22982,32.13095 45.22947,32.13131
 t|1|-1300|-300||Temple of Gula, area WA|Tempel der Gula, Grabung WA|poly:45.22833,32.12736 45.22870,32.12748 45.22893,32.12696 45.22870,32.12689
 b|2|-300|100|?|Columned Hall|Säulenhalle|rect:45.22800,32.12713,50,45,70
 b|1|-1800|-1150||Houses, later palace of the governor, area WB|Häuser, später Statthalterpalast, Grabung WB|poly:45.22985,32.12499 45.23030,32.12497 45.23028,32.12467 45.22984,32.12469
-x|1|-2300|-500||Houses of scribes, area TA|Häuser der Schreiber, Grabung TA|poly:45.23346,32.12666 45.23372,32.12665 45.23369,32.12619 45.23343,32.12620
-x|1|-2300|-500||Houses, area TB|Häuser, Grabung TB|poly:45.23391,32.12665 45.23424,32.12686 45.23453,32.12663 45.23419,32.12642
+a|4|-2300|-500|~|-||rect:45.233653,32.126431,42,21,3.5
+x|1|-1900|-1720||Houses of scribes, area TA|Häuser der Schreiber, Grabung TA|drawn:ta,45.23292,32.12912,0|Hundreds of school tablets lay here|Hier lagen Hunderte von Schultafeln
+a|4|-2300|-500|~|-||poly:45.23391,32.12665 45.23424,32.12686 45.23453,32.12663 45.23419,32.12642
+x|1|-1900|-1720||Houses, area TB|Häuser, Grabung TB|drawn:tb,45.23292,32.12912,0|Level II, about 1850 BCE|Schicht II, um 1850 v. Chr.
 x|2|-1300|-600||Kassite houses, area WC|Kassitische Häuser, Grabung WC|poly:45.22415,32.11918 45.22446,32.11934 45.22463,32.11917 45.22432,32.11899+poly:45.22524,32.11806 45.22571,32.11833 45.22584,32.11813 45.22542,32.11789
 x|2|-1300|-500|~|Nergal Gate|Nergal-Tor|rect:45.22611,32.13003,30,20,130
 x|2|-1300|-500|~|Exalted Gate|Erhabenes Tor|rect:45.22276,32.12495,30,20,155

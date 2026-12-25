@@ -17,8 +17,8 @@ test('the Danish realm changes with the last visible year',()=>{
   assert.doesNotMatch(held(1658).now,/SK|BL|BO|TR/)
   assert.match(held(1660).now,/TR/)
   assert.equal(held(1645,1660).lost,'BL BO SK')
-  assert.equal(held(1900).now,'AE BH DK FO GL IS SC SJ ST')
-  assert.equal(held(1950).now,'AE BH DK FO GL NS')
+  assert.equal(held(1900).now,'AE BH DK FO GL IS KO SC SJ ST')
+  assert.equal(held(1950).now,'AE BH DK FO GL KO NS RE')
 })
 test('no part of the realm belongs to two lands in one year',()=>{
   for(let year=965;year<2026;year++){

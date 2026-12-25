@@ -10,6 +10,16 @@ Edit [the bilingual records](../data/expeditions.txt) and run `python3 scripts/e
 
 Use **EN / DE** to switch languages in the viewer or Mac app. Original records retain source names. Imported images preserve proportions by default. Supply geographic bounds and adjust rotation for scans without georeferencing.
 
+## Pictures and summaries of the explorers
+
+Every journey has a short summary and three to five main points in English and German, and all but 16 have a picture. They stand in the list of expeditions, beside a journey that is played or shown alone, and in the card of its route, also in History of the World. The texts are in [explorers.txt](../data/explorers.txt), the pictures in [explorer-portraits.txt](../data/explorer-portraits.txt). The journeys added later have files of their own, [explorers-europe.txt](../data/explorers-europe.txt) and [explorer-portraits-europe.txt](../data/explorer-portraits-europe.txt). Run `python3 scripts/explorers.py FOLDER` after editing either file, then `scripts/expeditions.py`, which copies the texts to the table `explorers` of the SQLite archive. [explorers.py](../scripts/explorers.py) explains the formats in its first lines.
+
+The pictures come from Wikimedia Commons and are in the public domain or under CC0, CC BY or CC BY-SA. Author, licence and file are named below each one. For many early travellers no likeness from life exists. The caption then says that the picture is a later one, or shows something else that fits, such as a ship, a letter or a map. The texts were compared with the recorded stops and otherwise written from general knowledge. They were not checked line by line against outside sources.
+
+## More European explorers
+
+87 journeys from Benjamin of Tudela (12th century) to the balloon Breitling Orbiter 3 (1999) come from many European countries. Among them are Ida Pfeiffer, Alexandrine Tinne, Isabelle Eberhardt, Alma Karlin, Ella Maillart and Krystyna Chojnowska-Liskiewicz. Each names the source it was built from. Dates of single stops, unnamed waypoints and some details were filled in from general knowledge. Sea routes between the stops were led around land by a program. Uncertain places say so, and disputed accounts, such as those of Varthema, Benyovszky and Aguirre’s way to the sea, are marked in the texts.
+
 ## Sven Hedin
 
 Five journeys follow Hedin’s own books: [*My Life as an Explorer*](https://archive.org/details/in.ernet.dli.2015.280918) for 1893–1897, 1899–1902 and 1905–1908, [*Across the Gobi Desert*](https://archive.org/details/dli.pahar.2490) for 1927–1928, and [*The Silk Road*](https://archive.org/details/dli.pahar.2713) for the motor expedition of 1933–1935. The Sino-Swedish Expedition is split in two because Hedin went home in 1928. Its work continued without him between the two journeys. Desert camps, the stops in northern Tibet, the place where he was turned back before Lhasa and the sources of the Brahmaputra and Indus are approximate.

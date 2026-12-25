@@ -1,0 +1,17 @@
+# Borsippa, today Birs Nimrud. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Walls room by room after R. Koldewey, Die Tempel von Babylon und Borsippa (1911), Tafel XII, excavated in 1902. They stand in
+# drawn/borsippa.json, placed by the ruin of the ziggurat in the Copernicus relief, to about 20 m. City wall after O. Pedersén's outline
+# in his ANE Site Placemarks (CC BY 4.0), without its gates.
+g|9|-1800||~|-||poly:44.33348,32.39483 44.33973,32.38333 44.35411,32.39006 44.34817,32.39983
+f|0|-600||~|City wall|Stadtmauer|line:44.33348,32.39483 44.33973,32.38333 44.35411,32.39006 44.34817,32.39983 44.33348,32.39483|Built by Nebuchadnezzar II, with a moat in front. Only the course is known|Von Nebukadnezar II. erbaut, davor ein Graben. Nur der Verlauf ist bekannt
+h|2|-600||~|Moat|Stadtgraben|way:44.33285,32.39505 44.33955,32.38270 44.35475,32.38985 44.34835,32.40048 44.33285,32.39505,30
+a|1|-1750||~|Precinct of Nabu|Bezirk des Nabu|poly:44.340184,32.391795 44.339779,32.391936 44.339783,32.392133 44.342480,32.393582 44.342911,32.393280 44.342886,32.392100 44.342323,32.391616 44.341851,32.391377 44.341326,32.391310 44.340596,32.391247 44.340249,32.391400
+a|4|-1750||~|-||floor:ezida,44.34137,32.39177,0
+t|0|-1750|||Ezida, temple of Nabu|Ezida, Tempel des Nabu|drawn:ezida,44.34137,32.39177,0|Nabu, god of writing, was the son of Marduk. At New Year his statue travelled to Babylon|Nabu, der Gott der Schrift, war der Sohn des Marduk. Zum Neujahrsfest reiste seine Statue nach Babylon
+t|4|-600|||Chapel of Nabu|Kapelle des Nabu|l:44.342046,32.392309
+a|4|-600|||Great court|Großer Hof|l:44.342356,32.392501
+t|0|-1100|||Ziggurat Eurmeiminanki|Zikkurat Eurmeiminanki|poly:44.340934,32.391828 44.341395,32.392117 44.341815,32.391722 44.341363,32.391416+court:44.34137,32.39177,60,60,53.4,6+rect:44.34137,32.39177,38,38,53.4|The core still stands 47 m above the plain. Travellers long took it for the Tower of Babel. The steps are drawn as a scheme|Der Kern ragt noch 47 m über die Ebene. Reisende hielten ihn lange für den Turm zu Babel. Die Stufen sind schematisch gezeichnet
+x|2|-600|||Wall and storerooms of the precinct|Mauer und Magazine des Bezirks|drawn:street,44.34137,32.39177,0
+x|3|-600|||Western buildings|Westliche Bauten|drawn:west,44.34137,32.39177,0
+r|1|-600||~|Processional street|Prozessionsstraße|line:44.339801,32.392268 44.340270,32.392409 44.341626,32.393176 44.342569,32.393655
