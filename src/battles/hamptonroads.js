@@ -89,7 +89,7 @@ export default seaBattle({
   // The ram hits, tugs lie alongside, and the two ironclads pass each other at a few yards.
   grapples:[[4,4.18,'VIR','CUM',49,17,-90],[4.95,5.6,'ZOU','CON',-13.6,4,0],[7.12,7.32,'BEA','CON',15,-21,0],[7.12,7.3,'RAL','CON',15,21,0],
     [14.5,14.6,'MON','VIR',-26,6,10],[15.66,15.74,'VIR','MON',48,-6,-85],[16.16,16.22,'MON','VIR',4,-56,125]],
-  fire:{CON:[8,11.75],MIN:[14.4,14.8]},blast:{CON:11.75},sinking:{CUM:[4.75,5.35,10]},
+  fire:{CON:[8,11.75],MIN:[14.4,14.8]},blast:{CON:11.75},sinking:{CUM:[4.75,5.35,0,0,10]},
   guns:`1.2 2.2 SEW MIN;1.4 2.3 MIN SEW;1.8 2.8 SEW ROA;2.1 2.7 ROA SEW;2.05 2.6 ZOU VIR;2.6 3 BEA CON;2.95 3.4 VIR CON;2.8 3.5 CON VIR;3 4 CUM VIR;3.4 3.9 VIR CUM;4 5.05 CUM VIR;4.25 5 VIR CUM
 3.4 4.6 BEA CON;3.3 3.7 RAL CON;3.6 5.5 NNB VIR;4.6 5.4 VIR NNB;5.4 6.3 SEW STL;5.5 6.2 STL SEW;5.9 6.6 PAT NNB;5.9 7 NNB PAT;6.3 7 NNB JAM;6.6 6.9 TEA CON;6.7 6.94 VIR CON;6.6 6.94 CON VIR;6.7 6.94 PAT CON;7.15 7.42 NNB BEA;7.2 7.45 NNB RAL;7.55 8.1 VIR CON
 7.9 9 JAM MIN;8.2 9 PAT MIN;8 8.9 MIN JAM;8.2 9 MIN PAT;8.2 9.2 VIR MIN;8.1 9.3 MIN VIR;8 8.8 STL VIR;8.9 9.3 VIR STL;8.3 9 TEA MIN

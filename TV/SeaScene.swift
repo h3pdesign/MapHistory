@@ -270,7 +270,7 @@ final class SeaScene {
         let roll=atan2(right-left,2*wide)*0.75-side*0.02*(1+size*0.4)-lean+sink*0.2
         let pitch=atan2(bow-aft,2*long)*0.85+sink*0.05
         let turn=simd_quatd(angle:(90-h)*rad,axis:SIMD3(0,1,0))*simd_quatd(angle:pitch,axis:SIMD3(0,0,1))*simd_quatd(angle:roll,axis:SIMD3(1,0,0))
-        return Ship(i:i,at:SIMD3(x,(bow+aft+right+left)/4*0.85-sink*(ship.sinking.flatMap { $0.count>2 ? $0[2]:nil } ?? 5),z),heading:h,brace:brace,full:full,turn:turn,afloat:sink==0 && ship.low != true)
+        return Ship(i:i,at:SIMD3(x,(bow+aft+right+left)/4*0.85-sink*(ship.sinking.flatMap { $0.count>4 ? $0[4]:nil } ?? 5),z),heading:h,brace:brace,full:full,turn:turn,afloat:sink==0 && ship.low != true)
     }
 
     // Light and weather -------------------------------------------------------------

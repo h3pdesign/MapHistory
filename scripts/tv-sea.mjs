@@ -300,7 +300,7 @@ export async function packSea(out,battles,shaders){
         ships:ships.map((s,i)=>{
           if(M.isSteel(s.kind)){
             const p=M.steelPoints(s.kind)
-            return {model:s.kind,steel:true,small:p.small,german:p.german,low:p.low,stands:!!s.stands,scale:1,army:s.army,look:0,big:false,schooner:false,hulk:false,wreck:false,bare:false,until:units[i][5]??null,since:s.since??null,masts:Array(7).fill(null),
+            return {model:s.kind,steel:true,small:p.small,german:ensigns[s.army]!=='white',low:p.low,stands:!!s.stands,scale:1,army:s.army,look:0,big:false,schooner:false,hulk:false,wreck:false,bare:false,until:units[i][5]??null,since:s.since??null,masts:Array(7).fill(null),
               struck:null,blast:s.blast??null,sinking:s.sinking??null,fire:s.fire??null,lead:s.flag?+(s.flag==='Admiral'):null,colours:s.flag?flagName(flags[s.code]||'george'):0,label:[s.label,data.de?.[s.label]||s.label],
               length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:[],tops:p.masts,ensign:p.ensign,staff:p.staff,jacks:p.jack,funnels:p.funnels,barrels:p.guns.map(g=>[g.x,g.y,g.z,g.dir,g.reach,g.out,g.size])}
           }

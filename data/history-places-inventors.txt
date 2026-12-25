@@ -1,0 +1,48 @@
+GiKrupp 6.9930 51.4590 Essen
+GiAEG 13.3860 52.5410 AEG, Berlin
+GiAltenrhein 9.5500 47.4880 Altenrhein
+GiBenediktbeuern 11.4000 47.7070 Benediktbeuern
+GiBerlin 13.3950 52.5190 Berlin
+GiBielefeld 8.5310 52.0220 Bielefeld
+GiBochum 7.1990 51.4830 Bochum
+GiBorsig 13.3870 52.5270 Borsig works, Berlin~Borsigwerk, Berlin
+GiBreslau 17.0325 51.1100 Breslau · Wrocław
+GiChannel 2.6000 51.7000 North Sea off Harwich~Nordsee vor Harwich
+GiCharite 13.3780 52.5250 Charité, Berlin
+GiChemnitz 12.9060 50.8370 Chemnitz
+GiDarmstadt 8.6550 49.8730 Darmstadt
+GiDessau 12.2050 51.8230 Dessau
+GiDeutz 7.0050 50.9420 Deutz, Cologne~Deutz, Köln
+GiDuesseldorf 6.8380 51.1800 Düsseldorf
+GiEchterdingen 9.1650 48.6880 Echterdingen
+GiElberfeld 7.1330 51.2470 Elberfeld
+GiElbing 19.3960 54.1640 Elbing · Elbląg
+GiEsslingen 9.3040 48.7420 Esslingen
+GiFrankfurt 8.6790 50.1110 Frankfurt
+GiHamborn 6.7330 51.4960 Hamborn, Duisburg
+GiHeidenheim 10.1500 48.6720 Heidenheim
+GiJena 11.5830 50.9280 Jena
+GiKassel 9.4930 51.3230 Kassel
+GiKedabeg 45.8160 40.5650 Kedabeg · Gədəbəy
+GiKoch 13.3810 52.5190 Institute of Physiology, Berlin~Physiologisches Institut, Berlin
+GiLeverkusen 6.9840 51.0170 Leverkusen
+GiLondon -0.1300 51.5010 London
+GiLudwigshafen 8.4290 49.4970 Ludwigshafen
+GiMaffei 11.6060 48.1640 Hirschau, Munich~Hirschau, München
+GiMannheim 8.4740 49.4700 Mannheim
+GiMarburg 8.7667 50.8167 Marburg
+GiMunich 11.5830 48.1300 Munich~München
+GiNuremberg 11.0720 49.4400 Nuremberg~Nürnberg
+GiOberzell 9.8790 49.8210 Oberzell
+GiOranienburg 13.2380 52.7550 Oranienburg
+GiPTR 13.3210 52.5160 Charlottenburg, Berlin
+GiPetersburg 30.3150 59.9390 Saint Petersburg~Sankt Petersburg
+GiRuesselsheim 8.4120 49.9910 Rüsselsheim
+GiSilesia 18.5500 50.1000 Rybnik, Upper Silesia~Rybnik, Oberschlesien
+GiStoelln 12.3870 52.7440 Stölln
+GiStuttgart 9.1650 48.7790 Stuttgart
+GiWalchensee 11.3390 47.6310 Walchensee
+GiWetter 7.3930 51.3880 Wetter (Ruhr)
+GiWiesloch 8.6980 49.2940 Wiesloch
+GiWolfsburg 10.7900 52.4340 Wolfsburg
+GiZwickau 12.4830 50.7350 Zwickau
