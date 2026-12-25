@@ -171,6 +171,7 @@ export function begin(ctx,view){
   function line(item,solid=false){
     const whole=view.islands?.(item)
     if(whole){isles(whole);return}
+    if(ctx.follow)return ctx.follow(item,view,solid?1:0)
     const v=vectors(item,globe),last=v.length-3,turn=place.turn?.(item)
     let x=0,y=0,open=false,side=0,held=false
     for(let i=0;i<=last;i+=3){
@@ -198,6 +199,8 @@ export function begin(ctx,view){
     for(const r of rings)if(r.reach*size>.8&&seen(r))outline(r)
   }
   function outline(item){
+    // The canvas of the Apple TV app follows a shape by itself, see src/tv/canvas.js.
+    if(ctx.follow)return ctx.follow(item,view,2)
     const v=vectors(item,globe),{projection}=view,[cx,cy]=projection.translate(),s=projection.scale(),turn=place.turn?.(item)
     const {parts,step}=item
     let x=1e9,y=1e9,startX=0,startY=0,first=true,side=0,held=false
