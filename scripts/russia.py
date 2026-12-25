@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import shapely
 from shapely.affinity import translate
-from borders import cut
+from borders import common,cut
 from realms import fine,share
 from shapely.geometry import LineString,Point,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
@@ -343,7 +343,7 @@ def period(job):
         # The middle of the widest place keeps the name on land. Russia is named in the west of Siberia.
         spot=shapely.maximum_inscribed_circle(shown.simplify(.05),tolerance=.1).coords[0]
         if kind==1 and year>1630:spot=(75,61.5)
-        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(area,.05,1000,.03),rings(sharp,0,1000,.0005)])
+        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(area,.08,1000,.03),rings(sharp,0,1000,.0005)])
     rows.sort(key=lambda r:r[4])
     names=[[en,de,*at(where)] for y,en,de,where in (l.split('|') for l in PROVINCES.splitlines()) if int(y)==year]
     lines,refs=cut([r for row in rows for r in row[7]])
@@ -368,3 +368,4 @@ if __name__=='__main__':
         towns.append([int(rank),*at(where),en,de,other,anders,kind,*([int(since)] if since else [])])
     save('map',dict(land=rings(LAND,.04,1000,.006),**share(done),places=towns))
     save('detail',dict(land=rings(LAND,.003,10000,.0002)))
+    common(root/'public/russia',.02)

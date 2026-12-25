@@ -19,7 +19,7 @@ import shapely
 from shapely.geometry import LineString,Point,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
 import empires,persia,russia
-from borders import cut
+from borders import common,cut
 from empires import at,pack,parts
 from realms import fine
 
@@ -443,3 +443,4 @@ if __name__=='__main__':
         first,last=PERIODS[folder][0][1],PERIODS[folder][-1][2]
         save(folder,'map',dict(**land,**share([d for (f,_),d in zip(jobs,done) if f==folder]),places=[list(t) for t in towns if t[8]<=last and t[9]>=first]))
         save(folder,'detail',fine)
+        common(root/'public'/folder,.01)
