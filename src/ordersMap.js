@@ -227,5 +227,5 @@ export function ordersMap(draw){
       journeys,make('div','atlasHeading',german?'Gebiete':'Areas'),views)
     routes.controls(journeys,api)
   }
-  return {load,base,places:names,controls,controlsFirst:true,settle:routes.settle,pick:routes.pick,voyage:routes.voyage}
+  return {load,base,places:names,controls,settle:routes.settle,pick:routes.pick,voyage:routes.voyage}
 }

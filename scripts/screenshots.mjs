@@ -8,7 +8,13 @@ import {preview} from 'vite'
 
 const {chromium}=createRequire(import.meta.url)('playwright')
 const desk={width:1440,height:900},phone={width:390,height:844}
-const plan=name=>page=>page.click(`.historyPanel button:text-is("${name}")`)
+const plan=name=>async page=>{
+  await page.click('#placesTab')
+  const button=page.locator(`#cityPlans button:text-is("${name}")`)
+  // The plans of many cities are folded up by region.
+  await button.evaluate(b=>{for(let part=b.closest('details');part;part=part.parentElement.closest('details'))part.open=true})
+  await button.click()
+}
 const phase=name=>page=>page.click(`.phaseList button:has-text("${name}")`)
 // Marks a span on the strip below the timeline, as fractions of its width.
 const years=(from,to)=>async page=>{
