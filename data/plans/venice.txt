@@ -518,7 +518,6 @@ b|3|1906|||Palazzo Rava'|Casa Ravà|at:12.332837,45.43732,3448
 x|3|1409|||Ponte Manin||l:12.33522,45.43712
 t|3|1206|1797||Monastery of San Tommaso dei Borgognoni|Kloster San Tommaso dei Borgognoni|l:12.41667,45.49583
 x|3|1844|||Torre Massimiliana||at:12.393048,45.445067,526
-t|3|1927|||Chiesa della Natività di Maria||at:12.303601,45.526602,438
 x|3|801||~|Sant'Elena di Texaria||l:12.31208,45.50501|9th century, source gives no year|9. Jahrhundert, Quelle nennt kein Jahr
 b|3|1856|||Hotel Gabrielli Sandwirth||at:12.347846,45.433877,1612
 b|3|1907|||Villa dei Padri Armeni||at:12.369668,45.414178,291
@@ -529,8 +528,4 @@ x|3|1936|||Ponte San Biasio delle Catene||l:12.34945,45.43265
 b|3|1902|||Villa Fanna||at:12.368685,45.416706,438
 t|3|1501|1808||Chiesa della Madonna dell'Arsenale||l:12.35036,45.43471|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
 t|3|1926|||Chiesa di Cristo Re|Cristo Re (Sant’Erasmo)|at:12.410372,45.459075,571
-t|3|1912|||San Magno Vescovo||at:12.43438,45.560112,185
-f|3|1842|||Fort Treporti||at:12.438045,45.455525,1166
-x|3|1908|||Lido Molo Nord Lighthouse||l:12.43611,45.42333
 x|3|1908|||Lido Molo Sud lighthouse||l:12.42667,45.41806
-t|3|1913|||Santissima Trinità||at:12.456648,45.465651,544
