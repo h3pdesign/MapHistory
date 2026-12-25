@@ -28,6 +28,7 @@ class Element{
   get children(){return this.childNodes.filter(n=>n instanceof Element)}
   get childElementCount(){return this.children.length}
   get firstElementChild(){return this.children[0]||null}
+  get parentElement(){return this.parent}
   get isConnected(){return this.rooted===true||!!this.parent?.isConnected}
   get textContent(){return this.childNodes.map(n=>typeof n==='string'?n:n.textContent).join('')}
   set textContent(text){this.replaceChildren(...text===''||text==null?[]:[String(text)])}
@@ -38,6 +39,14 @@ class Element{
       node.parent=this
       return node
     })
+  }
+  get classList(){
+    const names=()=>this.className.split(' ').filter(Boolean)
+    return {
+      contains:name=>names().includes(name),
+      add:(...more)=>{this.className=[...new Set([...names(),...more])].join(' ')},
+      remove:(...less)=>{this.className=names().filter(n=>!less.includes(n)).join(' ')}
+    }
   }
   click(){this.onclick?.()}
   append(...nodes){this.childNodes.push(...this.take(nodes));changed()}
@@ -80,11 +89,25 @@ export function describe(node){
   const out={tag,kind:className||undefined,on:attributes['aria-pressed']==='true'||undefined,tone:node.style['--tone']}
   if(run){out.press=node.key;pressable.set(node.key,node)}
   if(node.canvas)return {...out,image:node.canvas.id}
+  if(tag==='img')return {...out,file:String(node.src).replace(/^\.\//,'')}
+  if(tag==='select')return {...out,parts:choices(node)}
   if(tag==='details'&&!node.open){const head=node.querySelector('summary');out.parts=[describe(head)]}
   else out.parts=node.childNodes.map(describe).filter(Boolean)
   if(tag==='details')out.on=!!node.open
   if(out.parts.length===1&&out.parts[0].tag==='text'){out.text=out.parts[0].text;delete out.parts}
   return out
+}
+// A list to choose from, as groups of buttons. The first choice of the list clears it.
+function choices(select){
+  const entry=option=>{
+    option.onclick=()=>{
+      select.value=option.value
+      select.onchange?.()
+    }
+    pressable.set(option.key,option)
+    return {tag:'option',press:option.key,text:option.textContent,on:String(select.value??'')===String(option.value)||undefined}
+  }
+  return select.children.map(e=>e.tagName==='optgroup'?{tag:'optgroup',kind:e.label,parts:e.children.map(entry)}:entry(e))
 }
 export function press(key){
   const node=pressable.get(key)
@@ -110,6 +133,7 @@ const make=tag=>{
 const window=globalThis
 Object.assign(globalThis,{
   window,Path2D:Path,Element,
+  Image:function(){return make('img')},Option:function(text,value){return Object.assign(make('option'),{textContent:text,value})},
   document:{createElement:make,createElementNS:(_,tag)=>make(tag),documentElement:make('html'),body:make('body')},
   navigator:{language:'en'},location:{hash:'',search:''},
   addEventListener(){},removeEventListener(){},

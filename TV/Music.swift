@@ -32,6 +32,9 @@ final class Music:NSObject {
     @ObservationIgnored private var player:AVAudioPlayer?
     @ObservationIgnored private var change:Task<Void,Never>?
 
+    static func named(_ id:String)->Piece? {pieces.first { $0.id==id }}
+    static func file(_ piece:Piece)->URL {CollectionFiles.url(piece.file ?? "music/"+piece.id+".mp3")}
+
     /// Pieces for a region and its visible years, the best first.
     static func choose(_ scene:Scene)->[Piece] {
         // A piece fits well when its years and the visible ones cover much of each other.
@@ -88,7 +91,7 @@ final class Music:NSObject {
     private func start(_ next:Piece) {
         player?.stop()
         piece=next
-        player=try? AVAudioPlayer(contentsOf:CollectionFiles.url(next.file ?? "music/"+next.id+".mp3"))
+        player=try? AVAudioPlayer(contentsOf:Self.file(next))
         player?.delegate=self
         player?.volume=Self.volume(next)
         player?.play()

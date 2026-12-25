@@ -152,3 +152,5 @@ F r | Murat’s retreat to Capua | Murats Rückzug nach Capua | May 1815 | Mai 1
 A a | Bianchi to Naples | Bianchi nach Neapel | May 1815 | Mai 1815 | Tolentino 13.29,43.21; Foligno 12.7,42.95; Spoleto 12.74,42.73; Terni 12.64,42.56; L’Aquila 13.4,42.35; Popoli 13.83,42.17; Sulmona 13.93,42.05; Castel di Sangro 14.11,41.78; Venafro 14.05,41.48; Capua 14.21,41.11; Naples 14.25,40.85
 A a | Nugent | Nugent | April–May 1815 | April–Mai 1815 | Florence 11.26,43.77; Viterbo 12.1,42.42; Rome 12.48,41.9; Ceprano 13.52,41.55; San Germano 13.83,41.49; Mignano 13.98,41.4
 F s | Murat’s last landing | Murats letzte Landung | September–October 1815 | September–Oktober 1815 | Ajaccio 8.73,41.9; Pizzo 16.15,38.74
+
++ sthelena/exile1815:1 | F=F | 1815-1815 | -8,18,3 | 1815 To St Helena | 1815 Nach St. Helena

@@ -10,6 +10,14 @@ Edit [the bilingual records](../data/expeditions.txt) and run `python3 scripts/e
 
 Use **EN / DE** to switch languages in the viewer or Mac app. Original records retain source names. Imported images preserve proportions by default. Supply geographic bounds and adjust rotation for scans without georeferencing.
 
+## Ships
+
+Every journey by water or air shows the vessel that made it, drawn from the side with a pale edge and a shadow so that it stands out from the map. It sails along the route during playback, turns its bow into the direction of travel and changes where the travellers changed ships, as Columbus did after the Santa María was lost, or Shackleton after the Endurance sank. In still views it lies beside its route and keeps clear of the stops and their names. Stops are round beads in the colour of the route, hollow while they still lie ahead. The same ships appear with the voyages in History of the World and in the hunt for the Bismarck and the voyage of the Titanic.
+
+The drawings are made in code, by [shipArt.js](../src/shipArt.js) for hulls, sails and engines and [ships.js](../src/ships.js) for the single ships. Rig, number of masts, funnels and general shape follow what is known of the ship. Colours are partly general knowledge and were not checked against photographs or paintings one by one. No certain picture exists of most ships before about 1600, so these are types of their time and region with invented details. Where a traveller's ship is not recorded, the usual vessel of the period is shown, named as such. Sizes are not to scale with each other.
+
+To give a journey a ship, add it to `vessels` and `lists` in ships.js. A journey without an entry gets the usual vessel of its time.
+
 ## Pictures and summaries of the explorers
 
 Every journey has a short summary and three to five main points in English and German, and all but 23 have a picture. They stand in the list of expeditions, beside a journey that is played or shown alone, and in the card of its route, also in History of the World. The texts are in [explorers.txt](../data/explorers.txt), the pictures in [explorer-portraits.txt](../data/explorer-portraits.txt). The journeys added later have files of their own, [explorers-europe.txt](../data/explorers-europe.txt) and [explorer-portraits-europe.txt](../data/explorer-portraits-europe.txt), then [explorers-world.txt](../data/explorers-world.txt) and [explorer-portraits-world.txt](../data/explorer-portraits-world.txt). Run `python3 scripts/explorers.py FOLDER` after editing either file, then `scripts/expeditions.py`, which copies the texts to the table `explorers` of the SQLite archive. [explorers.py](../scripts/explorers.py) explains the formats in its first lines.

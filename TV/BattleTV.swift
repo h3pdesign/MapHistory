@@ -245,17 +245,6 @@ final class BattleModel {
 
 /// All battles of the theme, as cards.
 struct BattlesTV: View {
-    /// The groups in their order, as in src/napoleon.js. A war without a battle is left out.
-    private static var wars:[(name:[String],fits:(BattleInfo)->Bool)] {[
-        (["Thirty Years’ War","Dreißigjähriger Krieg"],{ $0.year<1649 }),
-        (["Napoleonic battles at sea","Napoleonische Schlachten zur See"],{ ($0.sea ?? false) && !($0.apart ?? false) && $0.year<1816 }),
-        (["Other naval battles, 1799–1815","Weitere Seeschlachten, 1799–1815"],{ ($0.apart ?? false) && $0.year<1816 }),
-        (["Napoleonic battles on land","Napoleonische Schlachten an Land"],{ !($0.sea ?? false) && $0.year>1790 && $0.year<1816 }),
-        (["American Civil War","Amerikanischer Bürgerkrieg"],{ $0.year>1860 && $0.year<1866 }),
-        (["Franco-Prussian War","Deutsch-Französischer Krieg"],{ $0.year==1870 }),
-        (["First World War","Erster Weltkrieg"],{ $0.year>1913 && $0.year<1919 }),
-        (["Second World War","Zweiter Weltkrieg"],{ $0.year>1938 && $0.year<1946 })
-    ]}
     @AppStorage("languageDE") private var de=Lang.preferred
     private var tr:Lang {Lang(de:de)}
     var body: some View {
@@ -269,17 +258,17 @@ struct BattlesTV: View {
                 }
                 Text(tr("Battles on printed plans, real terrain and the sea. Choose one to follow it phase by phase.","Schlachten auf gedruckten Plänen, echtem Gelände und See. Eine auswählen und Phase für Phase verfolgen.")).font(.copy).foregroundStyle(Color.quiet)
                 TonePicker(tr:tr).frame(width:520).padding(.bottom,20)
-                ForEach(Self.wars.filter { BattleInfo.all.contains(where:$0.fits) },id:\.name[0]) { war in
+                ForEach(StartData.shared?.wars ?? [],id:\.tone) { war in
                     Text(tr(war.name)).font(.story(36))
-                    cards(war.fits).padding(.bottom,36)
+                    cards(war.ids).padding(.bottom,36)
                 }
             }.padding(.horizontal,90).padding(.vertical,60)
         }.foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
             .onAppear {Music.shared.set(Music.Scene(area:"w",from:1800,to:1815))}
     }
-    private func cards(_ fits:@escaping (BattleInfo)->Bool)->some View {
+    private func cards(_ ids:[String])->some View {
                 LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:40,alignment:.top),count:3),spacing:44) {
-                    ForEach(BattleInfo.all.filter(fits)) { battle in
+                    ForEach(BattleInfo.all.filter { ids.contains($0.id) }) { battle in
                         NavigationLink(value:Destination.battle(battle.id)) {
                             CoverCard(image:battle.id+"-thumb.webp",kicker:tr(battle.date),title:tr(battle.name),text:[tr(battle.place),tr(battle.outcome)],toned:true)
                         }.buttonStyle(CoverButton()).accessibilityLabel(tr(battle.name))
@@ -492,6 +481,8 @@ private struct Battlefield: View {
     }
     private static let bows:[String:(Double,Double)]=["Three-decker":(11,3.2),"Two-decker":(9.6,2.8),"Frigate or brig":(7.4,2.1),"Gunboat or boat":(4.6,1.5),"Hulk or battery":(7.6,2.7),"Fort":(7,5),"Battleship":(12,2.7),"Battlecruiser":(13,2.4),"Aircraft carrier":(13,2.6),"Cruiser":(9,1.5),"Destroyer or torpedo boat":(6,0.95),"Ironclad":(9,2.6),"Steamer":(7,1.8),
         "Trireme":(6.6,1.1),"Great galley":(8,1.7),"Light galley":(5.4,1),"Galley":(7.4,1.1),"Flagship galley":(8.8,1.5),"Galleass":(9.2,2.2),"Galleon":(9,2.7),"Merchant ship":(7,2.4),"Light vessel":(5,1.6),"Panokseon":(6.8,2.4),"Atakebune":(7,2.2),"Sekibune":(5.6,1.4)]
+    /// Ships that row show their oars.
+    private static let rowers:Set=["Trireme","Great galley","Light galley","Galley","Flagship galley","Galleass","Panokseon","Atakebune","Sekibune"]
     /// Steel ships have turrets instead of masts.
     private static let turrets:[String:[Double]]=["Battleship":[0.66,0.44,-0.44,-0.66],"Battlecruiser":[0.62,0.4,-0.6],"Aircraft carrier":[],"Cruiser":[0.6,-0.62],"Destroyer or torpedo boat":[],"Ironclad":[0.3],"Steamer":[]]
     /// Ships from above with their heading, and as many names as fit, the most important first.
@@ -523,12 +514,17 @@ private struct Battlefield: View {
             here[i]=at
             boxes.append(CGRect(x:at.x-(abs(cos(turn))*a+2.5)*ink,y:at.y-(abs(sin(turn))*a+2.5)*ink,width:2*(abs(cos(turn))*a+2.5)*ink,height:2*(abs(sin(turn))*a+2.5)*ink))
             var hull=Path(),masts=Path()
-            hull.move(to:CGPoint(x:-a,y:-b*0.72))
-            hull.addQuadCurve(to:CGPoint(x:a*0.35,y:-b),control:CGPoint(x:-a*0.3,y:-b*1.1));hull.addQuadCurve(to:CGPoint(x:a,y:0),control:CGPoint(x:a*0.8,y:-b*0.7))
-            hull.addQuadCurve(to:CGPoint(x:a*0.35,y:b),control:CGPoint(x:a*0.8,y:b*0.7));hull.addQuadCurve(to:CGPoint(x:-a,y:b*0.72),control:CGPoint(x:-a*0.3,y:b*1.1))
+            if Self.rowers.contains(ship.type) {
+                hull.addLines([(-1,0),(-0.8,-1),(0.6,-1),(1,0),(0.6,1),(-0.8,1)].map { CGPoint(x:a*$0.0,y:b*$0.1) })
+                for x in [-0.62,-0.36,-0.1,0.16,0.42] {for side in [-1.0,1] {masts.move(to:CGPoint(x:a*x,y:side*b));masts.addLine(to:CGPoint(x:a*x,y:side*(b+1.7)))}}
+            }else {
+                hull.move(to:CGPoint(x:-a,y:-b*0.72))
+                hull.addQuadCurve(to:CGPoint(x:a*0.35,y:-b),control:CGPoint(x:-a*0.3,y:-b*1.1));hull.addQuadCurve(to:CGPoint(x:a,y:0),control:CGPoint(x:a*0.8,y:-b*0.7))
+                hull.addQuadCurve(to:CGPoint(x:a*0.35,y:b),control:CGPoint(x:a*0.8,y:b*0.7));hull.addQuadCurve(to:CGPoint(x:-a,y:b*0.72),control:CGPoint(x:-a*0.3,y:b*1.1))
+            }
             hull.closeSubpath()
             if let turrets=Self.turrets[ship.type] {for x in turrets {masts.move(to:CGPoint(x:a*x-1,y:0));masts.addLine(to:CGPoint(x:a*x+1,y:0))}}
-            else {for x in [0.42,-0.05,-0.55] {masts.move(to:CGPoint(x:a*x,y:-b*1.5));masts.addLine(to:CGPoint(x:a*x,y:b*1.5))}}
+            else if !Self.rowers.contains(ship.type),ship.type != "Hulk or battery",ship.type != "Fort" {for x in [0.42,-0.05,-0.55] {masts.move(to:CGPoint(x:a*x,y:-b*1.5));masts.addLine(to:CGPoint(x:a*x,y:b*1.5))}}
             let place=CGAffineTransform(scaleX:ink,y:ink).concatenating(CGAffineTransform(rotationAngle:turn)).concatenating(CGAffineTransform(translationX:at.x,y:at.y))
             let shape=hull.applying(place)
             if i==model.selected {ctx.stroke(shape,with:.color(.gold),lineWidth:9)}

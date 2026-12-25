@@ -37,7 +37,7 @@ struct MapPicture: @unchecked Sendable {
 /// A button, key or text that a map adds to the panel, or a part of the card of a town or route.
 struct MapPart: Decodable, Equatable, Sendable {
     let tag:String
-    let kind,text,tone:String?
+    let kind,text,tone,file:String?
     let on:Bool?
     let press,image:Int?
     let parts:[MapPart]?
@@ -107,6 +107,8 @@ final class MapEngine: @unchecked Sendable {
     }
     /// Plays a campaign by day and hour, once its map is there.
     func play(_ file:String,_ id:String) {add { _=$0.code?.invokeMethod("play",withArguments:[file,id]) }}
+    /// Chooses an inventor, and one of the works, once the map of the inventors is there.
+    func person(_ key:String,_ work:String?) {add { _=$0.code?.invokeMethod("person",withArguments:[key,work ?? ""]) }}
     func closeCard() {add { _=$0.code?.invokeMethod("show",withArguments:[]) }}
     private func add(_ job:@escaping @Sendable (MapEngine)->Void) {gate.withLock {jobs.append(job);gate.signal()}}
 
