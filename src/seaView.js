@@ -5,7 +5,9 @@ import {dragMoves,trackpad} from './trackpad.js'
 import {seaLight,swellAt,common,shade,finish} from './seaLight.js'
 import {shipYard,pointsOf,lookOf} from './shipModel.js'
 import {isSteel,steelYard,steelPoints} from './steelShip.js'
+import {isOared,armsOf} from './oaredShip.js'
 import {seaSmoke,puff} from './seaSmoke.js'
+import {seaArrows} from './seaArrows.js'
 import {seaLand,shoalsOf} from './seaLand.js'
 
 // The sea battle in 3D. Everything about one battle comes from data.sea, see docs/battles.md.
@@ -123,9 +125,9 @@ function seaMesh(rings,spokes){
 }
 
 // Flags on one sheet. Before 1801 the Union Jack had no red saltire.
-export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13,russian:14,ottoman:15,usa:16,argentina:17,germanWar:18}
+export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13,russian:14,ottoman:15,usa:16,argentina:17,germanWar:18,venice:32,burgundy:33,papal:34,turkish:35,malta:36,korea:37,japan:38}
 function flagSheet(){
-  const canvas=document.createElement('canvas');canvas.width=768;canvas.height=1197
+  const canvas=document.createElement('canvas');canvas.width=768;canvas.height=13*171
   const c=canvas.getContext('2d'),W=256,H=170
   const cell=(i,draw)=>{c.save();c.beginPath();c.rect(i%3*W,Math.floor(i/3)*(H+1),W,H);c.clip();c.translate(i%3*W,Math.floor(i/3)*(H+1));draw();c.restore()}
   const fill=(colour,...r)=>{c.fillStyle=colour;c.fillRect(...r)}
@@ -164,6 +166,23 @@ function flagSheet(){
     c.fillStyle=black;c.beginPath();for(const [u,v] of [[0,-22],[5,-15],[4,-9],[9,-14],[21,-15],[18,-7],[20,1],[13,6],[7,5],[12,17],[4,13],[0,23],[-4,13],[-12,17],[-7,5],[-13,6],[-20,1],[-18,-7],[-21,-15],[-9,-14],[-4,-9],[-5,-15]])c.lineTo(x+u,y+v);c.fill()
     const w=x-9,h=y-9;fill(black,0,0,w,h/3);fill(white,0,h/3,w,h/3);fill(red,0,h*2/3,w,h/3)
     for(const [grow,colour] of [[3,white],[0,black]]){c.fillStyle=colour;for(const [a,b] of [[0,1],[1,0],[0,-1],[-1,0]]){c.beginPath();for(const [u,v] of [[-4-grow,0],[-10-grow,-24-grow],[10+grow,-24-grow],[4+grow,0]])c.lineTo(w/2+u*b-v*a,h/2+u*a+v*b);c.fill()}}})
+  // Flags of the galley battles and of 1588, simplified. The lion of Venice, 1571
+  const shape=(colour,points)=>{c.fillStyle=colour;c.beginPath();for(const [x,y] of points)c.lineTo(x,y);c.fill()}
+  cell(32,()=>{fill('#8f1420',0,0,W,H);const g='#d9a521';for(const y of [0,H-14])fill(g,0,y,W,14)
+    shape(g,[[70,120],[84,82],[72,60],[86,40],[108,42],[116,62],[150,72],[178,70],[190,120],[176,120],[168,96],[122,96],[112,122],[98,122],[100,92],[86,122]])
+    shape('#e9c55a',[[112,64],[126,24],[182,16],[168,30],[176,38],[158,46],[164,54],[140,66]]);c.fillStyle='#8f1420';c.beginPath();c.arc(90,52,3,0,7);c.fill();fill(white,48,96,26,26);fill('#13255c',52,100,18,3);fill('#13255c',52,107,18,3)})
+  // The ragged cross of Burgundy, flown by the ships of Spain
+  cell(33,()=>{fill(white,0,0,W,H);for(const [a,b] of [[1,1],[-1,1]]){const at=k=>[W/2+a*(k-.5)*W*.86,H/2+b*(k-.5)*H*.86];line(red,17,...at(0),...at(1));for(let k=1;k<8;k++){const [x,y]=at(k/8);line(red,9,x-b*13,y-a*13-7,x+b*13,y+a*13+7)}}})
+  // The Pope's galleys: gold and white with the crossed keys
+  cell(34,()=>{fill('#d9a521',0,0,W/2,H);fill(white,W/2,0,W/2,H);for(const [a,colour] of [[1,'#8f1420'],[-1,'#6d5a1c']]){const x=k=>W/2+a*k,y=k=>H/2+k;line(colour,11,x(-42),y(46),x(38),y(-42));c.fillStyle=colour;c.beginPath();c.arc(x(-46),y(50),15,0,7);c.fill();line(colour,10,x(38),y(-42),x(54),y(-24));line(colour,10,x(22),y(-24),x(38),y(-6))}})
+  // Ottoman galleys, after the banners taken at Lepanto: red, green edge, crescents
+  cell(35,()=>{fill('#a3141d',0,0,W,H);fill('#1d6b3f',0,0,W,22);fill('#1d6b3f',0,H-22,W,22);for(const [x,q] of [[62,1],[128,-1],[194,1]]){c.fillStyle='#e2c463';c.beginPath();c.arc(x,H/2,25,0,7);c.fill();c.fillStyle='#a3141d';c.beginPath();c.arc(x+9*q,H/2,20,0,7);c.fill()}})
+  // Order of St John: white cross on red
+  cell(36,()=>{fill('#a9121c',0,0,W,H);fill(white,W/2-17,0,34,H);fill(white,0,H/2-17,W,34)})
+  // Korean commander's flag of 1597: a yellow field with a red border and the character for commander
+  cell(37,()=>{fill('#b3281e',0,0,W,H);fill('#d8b13a',16,16,W-32,H-32);const k='#1a1512',x=W/2,y=H/2;line(k,8,x-30,y-44,x-30,y+44);line(k,8,x-30,y-10,x-46,y+4);line(k,8,x-4,y-36,x+34,y-36);line(k,8,x+30,y-36,x+4,y-8);line(k,8,x-12,y+6,x+42,y+6);line(k,8,x+24,y-8,x+24,y+42);line(k,8,x+24,y+42,x+10,y+36);line(k,8,x+2,y+18,x+10,y+28)})
+  // Japanese ships of 1597: white with a black disc on waves, a general form of a clan's badge
+  cell(38,()=>{fill(white,0,0,W,H);c.fillStyle='#17130f';c.beginPath();c.arc(W/2,H/2-12,42,0,7);c.fill();for(const y of [H-34,H-18])fill('#17130f',0,y,W,8);fill('#17130f',0,0,16,H)})
   const texture=new T.CanvasTexture(canvas)
   texture.colorSpace=T.SRGBColorSpace
   return texture
@@ -197,7 +216,7 @@ void main(){
   // The number arrives a little off on some devices.
   float which=floor(vCell+.5);
   vec2 cell=vec2(mod(which,3.),floor(which/3.));
-  vec3 c=texture2D(uSheet,vec2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))/7.)).rgb;
+  vec3 c=texture2D(uSheet,vec2((cell.x+mix(.01,.99,vUv2.x))/3.,1.-(cell.y+mix(.01,.985,1.-vUv2.y))/13.)).rgb;
   float d=dot(normalize(vN),uSun);
   c*=uSunColour*(.16+.3*abs(d))+uHorizon*.45+uZenith*.2;
   gl_FragColor=vec4(inHaze(c,vWorld),1.);
@@ -312,10 +331,11 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
   dome.renderOrder=3;water.renderOrder=2
   scene.add(water,dome)
   const yard=shipYard(scene,light,ships.length),flags=flagLocker(scene,light,ships.length*4),smoke=seaSmoke(scene,light,(phone?900:2400)*(sea.scenes?2.5:1)),rain=rainfall(scene,light)
+  const oared=ships.map(s=>isOared(s.kind)),arms=ships.map(s=>armsOf(s.kind)),arrows=arms.some(a=>a==='arrows'||a==='shot')&&seaArrows(scene,light,phone?1500:4000)
   const metal=ships.map(s=>isSteel(s.kind)),steel=metal.some(Boolean)&&steelYard(scene,light,ships.length,yard.view,yard.shadowView),beams=steel&&searchlights(scene,light)
   const parts=ships.map((s,i)=>metal[i]?steelPoints(s.kind):pointsOf(s.kind))
   // What the fleets fly, and what happens when: phases, or never.
-  const {approach=[0,0],flight=[99,99],gale:storming=99,ensigns=['white','french','spanish'],jack='jack',nations=[0,1,2],flags:own={}}=sea
+  const {approach=[0,0],flight=[99,99],gale:storming=99,ensigns=['white','french','spanish'],jack='jack',nations=[0,1,2],flags:own={},banners={},sailing={}}=sea
   const lights=lanterns(scene,light,ships.length)
   // Shadows of the ships near the point in view
   const cast=new T.WebGLRenderTarget(phone?1024:2048,phone?1024:2048)
@@ -365,7 +385,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     const before=fleet.at(Math.max(0,t-.01))[i],lean=ship.kind==='fort'?0:clamp((((at.h-(before??at).h)%360+540)%360-180)*.012,-.05,.05)
     const lee=-side,roll=(Math.atan2(right-left,2*B)*.75)+lee*.02*(1+size*.4)-lean+sink*.2
     const pitch=Math.atan2(bow-aft,2*L)*.85+sink*.05
-    const y=(bow+aft+right+left)/4*.85-sink*5
+    const y=(bow+aft+right+left)/4*.85-sink*(p.ancient?2.6:5)
     // Model: bow +x, starboard +z.
     yaw.setFromAxisAngle(v.set(0,1,0),(90-at.h)*rad)
     tilt.setFromEuler(euler.set(roll,0,pitch,'YZX'))
@@ -388,6 +408,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     const a=state[g.a],b=state[g.b]
     if(!a||!b)return
     const p=parts[g.a],dx=b.x-a.x,dz=b.z-a.z,gap=Math.hypot(dx,dz)
+    if(arms[g.a]!=='side'){missiles(g,a,b,gap,when,eye,sound);if(arms[g.a]!=='all')return}
     const s=Math.sin(a.h*rad),c=Math.cos(a.h*rad),side=dx*c+dz*s>0?1:-1,ahead=(dx*s-dz*c)/gap
     const far=Math.hypot(a.x-eye.x,a.z-eye.z),n=far>2600?2:far>1100?4:phone?6:10,grow=far>1100?1.6:1
     const worn=1-.5*harm(g.a,t),count=Math.max(1,Math.round(n*worn))
@@ -404,6 +425,56 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
       for(let j=0;j<3;j++)smoke.puff(puff.splash,q,[Math.random()-.5,9+j*3+Math.random()*2,Math.random()-.5],late,2.2,.5,1.7-j*.3)
     }
     if(sound)boom?.(far)
+  }
+  // Ships of oars: arrows and javelins, fire pots where the battle has them, arquebuses, or the guns over the bow of a galley.
+  function missiles(g,a,b,gap,when,eye,sound){
+    const p=parts[g.a],q=parts[g.b],far=Math.hypot(a.x-eye.x,a.z-eye.z),kind=arms[g.a]
+    if(far>2600)return
+    if(kind==='bow'||kind==='all'){
+      const count=far>1000?2:4,ahead=[Math.sin(a.h*rad),0,-Math.cos(a.h*rad)]
+      if(((b.x-a.x)*ahead[0]+(b.z-a.z)*ahead[2])/gap>.35){
+        for(let k=0;k<count;k++){
+          const out=local(a,[p.bow[0]+1,p.bow[1],(k-(count-1)/2)*.8]),late=when+k*.12
+          smoke.puff(puff.flash,out,ahead.map(v=>v*7),late,.2,.7,3.2);smoke.puff(puff.smoke,out,ahead.map(v=>v*(13+Math.random()*7)),late,16+Math.random()*12,1.4,9+Math.random()*8)
+        }
+        if(gap>60)for(let j=0;j<4;j++)smoke.puff(puff.splash,[b.x+(Math.random()-.5)*30,.3,b.z+(Math.random()-.5)*30],[0,8+j*2.5,0],when+1.1,2.2,.5,1.6-j*.3)
+        if(sound)boom?.(far)
+        if(kind==='bow'&&gap>90)return
+      }else if(kind==='all')return
+    }
+    if(gap>170)return
+    const many=(far>900?5:phone?9:18),fire=sea.fireArrows&&when/7%1<.5
+    for(let k=0;k<many;k++){
+      const from=local(a,[(Math.random()-.5)*p.length*.75,p.deck+1.5,(Math.random()-.5)*p.beam*.6]),to=local(b,[(Math.random()-.5)*q.length*.95,q.deck+.4,(Math.random()-.5)*q.beam*1.6]),late=when+Math.random()*1.6
+      if(kind==='arrows')arrows.shoot(from,to,late,.5+gap*(.012+Math.random()*.008))
+      if(kind==='arrows'&&fire&&k%5===0){const flight=1+gap*.014,go=[(to[0]-from[0])/flight,(to[1]-from[1])/flight+4.9*flight,(to[2]-from[2])/flight];smoke.puff(puff.ember,from,go,late,flight*1.1,.45,.5)}
+      // Muskets: a small flash and a thread of smoke
+      if(kind!=='arrows'&&k%2===0){const go=[(b.x-a.x)/gap*4,.6,(b.z-a.z)/gap*4];if(far<700)smoke.puff(puff.flash,from,go,late,.12,.2,.7);smoke.puff(puff.smoke,from,go,late,7+Math.random()*6,.4,3+Math.random()*2.5)}
+      if(kind==='shot'&&k%3===0&&arrows)arrows.shoot(from,to,late,.5+gap*.014)
+    }
+  }
+  // A ram strikes home: spray and splinters where two ships of oars meet.
+  function impact(t,from,to){
+    for(const [at,until,x,y] of sea.grapples){
+      if(t<at||t>Math.min(until,at+.1))continue
+      const a=state[fleet.index[x]],b=state[fleet.index[y]]
+      if(!a||!b||!parts[a.i].oars)continue
+      const s=Math.sin(a.h*rad),c=Math.cos(a.h*rad),k=parts[a.i].length*.55*((b.x-a.x)*s-(b.z-a.z)*c>0?1:-1)
+      for(let n=Math.floor(from*4)+1;n<=Math.floor(to*4);n++)for(let j=0;j<5;j++)smoke.puff(puff.splash,[a.x+s*k+(Math.random()-.5)*5,.4,a.z-c*k+(Math.random()-.5)*5],[(Math.random()-.5)*5,4+Math.random()*6,(Math.random()-.5)*5],n/4,1.8,.5,1.5)
+    }
+  }
+  // How hard a ship rows, from -1 astern to 1, and how much sail she carries.
+  function effort(i,t){
+    const ship=ships[i],s=state[i]
+    if(ship.sinking&&t>ship.sinking[0]||ship.struck!==undefined&&t>ship.struck)return 0
+    const a=fleet.at(Math.max(0,t-.02))[i],b=seen[i],dx=(b.x-a.x)*metres,dy=(b.y-a.y)*metres,ahead=dx*Math.sin(s.h*rad)-dy*Math.cos(s.h*rad)
+    const held=sea.grapples.some(([from,to,x,y])=>t>from&&t<to&&(fleet.index[x]===i||fleet.index[y]===i))
+    return clamp(ahead/1.6,-1,1)*(held?.25:1)
+  }
+  function canvasUp(i,t){
+    const spans=sailing[ships[i].code]??sailing[ships[i].army]
+    if(!spans)return parts[i].sails?.85:0
+    return Math.max(0,...spans.map(([from,to,most=1])=>most*ease((t-from)/.12)*ease((to-t)/.12)))
   }
   // Turrets follow the target slowly. Which ship each one fires at, or is about to.
   const trained=ships.map(()=>({aim:0,k:0}))
@@ -460,9 +531,11 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
   }
   function burn(s,when,strength){
     const p=parts[s.i]
-    for(let k=0;k<2;k++){
-      const at=local(s,[(.42-Math.random()*.6)*p.length,p.deck+Math.random()*4,(Math.random()-.5)*p.beam*.6])
-      smoke.puff(puff.fire,at,[0,2+Math.random()*3,0],when,1+Math.random(),1.2*strength,4.2*strength)
+    // A fire ship burns to the mastheads.
+    const tall=ships[s.i].kind==='fireship'
+    for(let k=0;k<(tall?6:2);k++){
+      const at=local(s,[(.42-Math.random()*(tall?.8:.6))*p.length,p.deck+Math.random()*(tall?p.height*.6:4),(Math.random()-.5)*p.beam*.6])
+      smoke.puff(puff.fire,at,[0,2+Math.random()*3,0],when,1+Math.random(),1.2*strength,(tall?7:4.2)*strength)
     }
     smoke.puff(puff.dark,local(s,[(.35-Math.random()*.5)*p.length,p.deck+6,0]),[0,4,0],when,16+Math.random()*8,3,17*strength)
   }
@@ -479,6 +552,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
       if(t<g.from||t>=g.to)continue
       for(let k=Math.floor((from+g.shift)/g.period)+1;k<=Math.floor((to+g.shift)/g.period);k++)(metal[g.a]?salvo:broadside)(g,k*g.period-g.shift,t,eye,sound)
     }
+    if(oared.some(Boolean))impact(t,Math.max(from,to-1),to)
     if(steel)steam(t,Math.max(from,to-14),to,eye)
     for(let i=0;i<ships.length;i++){
       const {fire}=ships[i],s=state[i]
@@ -563,7 +637,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     u.uEye.value.copy(camera.position)
     // A jump in time clears the air and lets the smoke of the last half minute rise at once.
     const jumped=lastT<0||cutNow||t<lastT-.001||t>lastT+.25
-    if(jumped){smoke.clear();fight(t,clock-45,clock,false)}
+    if(jumped){smoke.clear();if(arrows)arrows.clear();fight(t,clock-45,clock,false)}
     else fight(t,clock-dt,clock,true)
     u.uFlash.value=0
     ships.forEach((ship,i)=>{
@@ -584,7 +658,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
         u.uFlashAt.value.set(s.x,s.z,85)
       }
     })
-    smoke.flush()
+    smoke.flush();if(arrows)arrows.flush()
     lastT=t
 
     const target=controls.target,far=camera.position.distanceTo(target)
@@ -598,7 +672,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
       const ship=ships[s.i],p=parts[s.i]
       if(ship.kind!=='fort'){
       const going=way(s.i,t),pace=playing()?1:.75,slow=1-.65*ease((t-battleFrom[s.i]+.1)/.4)*ease((storming-.6-t)/.4)
-      marks.add(s.x,s.z,s.h,p.length,p.beam,mix(.6*pace*slow*going,.3,ease((t-storming-.2)/.4)),clamp(size*.5)+(s.afloat?2:0))
+      marks.add(s.x,s.z,s.h,p.length,p.beam,mix(.6*pace*slow*going,.3,ease((t-storming-.2)/.4)),clamp(size*.5)+(s.afloat&&!p.oars?2:0))
       }
       sphere.center.set(s.x,s.y+p.height*.4,s.z);sphere.radius=metal[s.i]?p.length*.6:p.height*1.1
       const visible=frustum.intersectsSphere(sphere),near=Math.hypot(s.x-target.x,s.z-target.z)<(metal[s.i]?330:230)
@@ -613,6 +687,18 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
           if(d<1500&&!p.small&&!p.german)flags.add(local(s,p.jack[0]),size*.6,flagOf[jack],seed+1)
           if(ship.flag)flags.add(local(s,[p.masts[ship.flag==='Admiral'?1:0][0],p.masts[ship.flag==='Admiral'?1:0][1]+.6]),size*.7,p.german?colours:flagOf.george,seed+3)
         }
+        continue
+      }
+      if(oared[s.i]){
+        const damage=harm(s.i,t)*(p.ancient?.7:1),up=canvasUp(s.i,t),going=ship.struck!==undefined&&t>ship.struck+.2?.35:1,lying=sea.anchored?.25+.75*way(s.i,t):1,sails=up*going*lying
+        yard.add(ship.kind,detail,{x:s.x,y:s.y,z:s.z,q:s.q,nation:nations[ship.army]??0,trim:[s.brace*rad,s.full,lookOf[ship.look],damage],
+          fall:['b','f','m','z'].map(m=>fall(ship,m,t)),top:[...['ft','mt','zt'].map(m=>fall(ship,m,t)),sails],set:p.sails?[sails*mix(1,.55,ease((t-battleFrom[s.i])/.3)),sails,0,p.oars?effort(s.i,t):0]:[sails,0,s.i*1.7,p.oars?effort(s.i,t):0]})
+        const cell=flagOf[banners[ship.code]??ensigns[ship.army]]
+        if(cell===undefined||d>4200||ship.struck!==undefined&&t>=ship.struck)continue
+        const seed=s.i*1.7,big=p.sails?p.length*.1:3.2
+        flags.add(local(s,p.tower||p.ensign),big,cell,seed)
+        if(d<1800&&!fall(ship,'m',t)&&!fall(ship,'mt',t))flags.add(local(s,[p.masts[1][0],p.masts[1][1]+.4]),big*(ship.flag?1:.6),cell,seed+1)
+        if(ship.flag&&!fall(ship,'f',t)&&!fall(ship,'ft',t))flags.add(local(s,[p.masts[0][0],p.masts[0][1]+.4]),big*.9,flagOf[own[ship.code]]??cell,seed+2)
         continue
       }
       const began=battleFrom[s.i],fought=ease((t-began+.25)/.4),gale=ease((t-storming)/.6),going=way(s.i,t),british=ship.army===0,running=t>flight[0]&&!british&&!ship.struck&&t<flight[1]
@@ -757,7 +843,7 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
     info:()=>({...renderer.info.render,ratio}),
     dispose(){
       observer.disconnect();cancelAnimationFrame(frame);w=0
-      controls.dispose();yard.dispose();if(steel){steel.dispose();beams.dispose()}flags.dispose();smoke.dispose();marks.dispose();lights.dispose();coast.dispose();shoals.uShoal.value.dispose();rain.dispose();light.dispose();cast.dispose()
+      controls.dispose();yard.dispose();if(steel){steel.dispose();beams.dispose()}flags.dispose();smoke.dispose();if(arrows)arrows.dispose();marks.dispose();lights.dispose();coast.dispose();shoals.uShoal.value.dispose();rain.dispose();light.dispose();cast.dispose()
       for(const m of [water,dome]){m.geometry.dispose();m.material.dispose()}
       renderer.dispose();renderer.forceContextLoss()
     }

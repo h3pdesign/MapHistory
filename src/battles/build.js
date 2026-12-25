@@ -50,8 +50,9 @@ export function battle({id,title,grid:{gain,...grid},plan,phases,armies,units,pl
   }
 }
 
-const officers=[[/\bRear-Admiral\b/g,'Konteradmiral'],[/\bVice-Admiral\b/g,'Vizeadmiral'],[/\bCapt\b/g,'Kapitän'],[/\bLieutenant-Commander\b/g,'Korvettenkapitän'],[/\bLieut\b/g,'Leutnant'],[/\bCommander\b/g,'Fregattenkapitän'],[/\bCommodore\b/g,'Kommodore'],[/Senyavin/g,'Senjawin'],[/Khanykov/g,'Khanykow'],[/Rudnev/g,'Rudnew'],[/\bOttoman\b/g,'Osmanischer']]
-const looks={frigate:'Frigate or brig',brig:'Frigate or brig',schooner:'Frigate or brig',raft:'Frigate or brig',corvette:'Frigate or brig',gunboat:'Gunboat or boat',boat:'Gunboat or boat',fort:'Fort'}
+const officers=[[/\bRear-Admiral\b/g,'Konteradmiral'],[/\bVice-Admiral\b/g,'Vizeadmiral'],[/\bCapt\b/g,'Kapitän'],[/\bLieutenant-Commander\b/g,'Korvettenkapitän'],[/\bLieut\b/g,'Leutnant'],[/\bCommander\b/g,'Fregattenkapitän'],[/\bCommodore\b/g,'Kommodore'],[/Senyavin/g,'Senjawin'],[/Khanykov/g,'Khanykow'],[/Rudnev/g,'Rudnew'],[/\bOttoman\b/g,'Osmanischer'],[/\bLord Admiral\b/g,'Großadmiral']]
+const looks={frigate:'Frigate or brig',brig:'Frigate or brig',schooner:'Frigate or brig',raft:'Frigate or brig',corvette:'Frigate or brig',gunboat:'Gunboat or boat',boat:'Gunboat or boat',fort:'Fort',trireme:'Trireme',phoenician:'Trireme',liburnian:'Light galley',quinquereme:'Great galley',corvus:'Great galley',polyreme:'Great galley',transport:'Merchant ship',
+  galley:'Galley',lantern:'Flagship galley',turk:'Galley',galliot:'Light galley',galleass:'Galleass',galeaza:'Galleass',racebuilt:'Galleon',greatship:'Galleon',galleon:'Galleon',nao:'Galleon',urca:'Merchant ship',merchant:'Merchant ship',fireship:'Merchant ship',pinnace:'Light vessel',panokseon:'Panokseon',sekibune:'Sekibune',atakebune:'Atakebune'}
 // Looks that also say what stands on the deck: hulk has no masts but a signal pole, wreck has nothing, bare only its lower masts.
 const paint={hulk:'yellow1',wreck:'black',bare:'yellow1'}
 // A battle at sea: the units are ships with headings, masts and flags. src/fleet.js moves them.
@@ -97,7 +98,7 @@ export function seaBattle({id,title,plan,phases,armies,ships,course,up=0,fates,r
     const [from,to,a,b]=entry.trim().split(' ')
     return [+from,Math.min(+to,codes[a][5],codes[b][5]),codes[a],codes[b]]
   })
-  const samples=['Three-decker','Two-decker','Frigate or brig','Gunboat or boat','Hulk or battery','Fort','Battleship','Battlecruiser','Cruiser','Destroyer or torpedo boat'].filter(type=>units.some(u=>u[1]===type)).map(type=>[type,''])
+  const samples=['Three-decker','Two-decker','Frigate or brig','Gunboat or boat','Hulk or battery','Fort','Battleship','Battlecruiser','Cruiser','Destroyer or torpedo boat','Flagship galley','Great galley','Trireme','Galleass','Galley','Light galley','Galleon','Merchant ship','Light vessel','Panokseon','Atakebune','Sekibune'].filter(type=>units.some(u=>u[1]===type)).map(type=>[type,''])
   return {
     start:0,joins:{},...rest,id,de,samples,title:text(title),
     plan:{...plan,image:`./battles/${id}.webp`,alt:text(plan.alt||(plan.drawn?['Sea chart of the battle, drawn for this map','Seekarte der Schlacht, für diese Karte gezeichnet']:['Plan of the battle, 1852','Schlachtplan, 1852'])),ratio:1200/plan.height,scan:plan.drawn?3600:4200},

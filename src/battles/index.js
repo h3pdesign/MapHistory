@@ -2,6 +2,18 @@
 // `sea` marks battles between ships, which have no terrain.
 // `at` is the battlefield, which ties events of History of the World to the battle.
 export const battles=[
+  {id:'salamis',sea:true,year:-480,at:[23.557,37.959],name:['Salamis','Salamis'],date:['September 480 BC','September 480 v. Chr.'],place:['Strait of Salamis, Greece','Meerenge von Salamis, Griechenland'],
+    sides:['Greeks against the Persian fleet','Griechen gegen die persische Flotte'],outcome:['Themistocles lures the larger fleet into the strait, where it cannot turn. Xerxes watches from his throne on the shore.','Themistokles lockt die größere Flotte in die Meerenge, wo sie nicht wenden kann. Xerxes sieht von seinem Thron am Ufer zu.']},
+  {id:'ecnomus',sea:true,year:-256,at:[13.95,37.05],name:['Cape Ecnomus','Kap Ecnomus'],date:['256 BC','256 v. Chr.'],place:['Off Licata, Sicily','Vor Licata, Sizilien'],
+    sides:['Rome against Carthage','Rom gegen Karthago'],outcome:['Nearly 700 warships and 290,000 men, if Polybius is right. Three battles at once, and Rome wins the way to Africa.','Fast 700 Kriegsschiffe und 290 000 Mann, wenn Polybios recht hat. Drei Schlachten zugleich, und Rom gewinnt den Weg nach Afrika.']},
+  {id:'actium',sea:true,year:-31,at:[20.714,38.94],name:['Actium','Actium'],date:['2 September 31 BC','2. September 31 v. Chr.'],place:['Entrance of the Ambracian Gulf, Greece','Eingang des Ambrakischen Golfs, Griechenland'],
+    sides:['Octavian against Antony and Cleopatra','Octavian gegen Antonius und Kleopatra'],outcome:['Cleopatra sails through the fighting and away, and Antony follows her. Rome has one master.','Kleopatra segelt mitten durch den Kampf davon, und Antonius folgt ihr. Rom hat nur noch einen Herrn.']},
+  {id:'lepanto',sea:true,year:1571,at:[21.2,38.23],name:['Lepanto','Lepanto'],date:['7 October 1571','7. Oktober 1571'],place:['Gulf of Patras, Greece','Golf von Patras, Griechenland'],
+    sides:['Holy League against the Ottoman Empire','Heilige Liga gegen das Osmanische Reich'],outcome:['The last great battle of galleys. Six Venetian galleasses break the Ottoman line, and two flagships fight it out deck to deck.','Die letzte große Galeerenschlacht. Sechs venezianische Galeassen sprengen die osmanische Linie, und zwei Flaggschiffe kämpfen Deck an Deck.']},
+  {id:'armada',sea:true,year:1588,at:[2.1,51.02],name:['The Spanish Armada','Die Spanische Armada'],date:['7 and 8 August 1588','7. und 8. August 1588'],place:['Calais to Gravelines, France','Calais bis Gravelines, Frankreich'],
+    sides:['England against Spain','England gegen Spanien'],outcome:['Eight burning ships drive the Armada from its anchors. Next day the English fight it at close range until a squall ends the battle.','Acht brennende Schiffe treiben die Armada von ihren Ankern. Am nächsten Tag bekämpfen die Engländer sie aus nächster Nähe, bis eine Bö die Schlacht beendet.']},
+  {id:'myeongnyang',sea:true,year:1597,at:[126.305,34.57],name:['Myeongnyang','Myeongnyang'],date:['26 October 1597','26. Oktober 1597'],place:['Strait between Jindo and Haenam, Korea','Meerenge zwischen Jindo und Haenam, Korea'],
+    sides:['Korea against Japan','Korea gegen Japan'],outcome:['Yi Sun-sin holds a roaring strait with thirteen ships against more than a hundred and thirty.','Yi Sun-sin hält mit dreizehn Schiffen eine reißende Meerenge gegen mehr als hundertdreißig.']},
   {id:'lutzen',year:1632,at:[12.146,51.263],name:['Lützen','Lützen'],date:['16 November 1632','16. November 1632'],place:['Saxony-Anhalt, Germany','Sachsen-Anhalt, Deutschland'],
     sides:['Sweden and its allies against the Emperor','Schweden und Verbündete gegen den Kaiser'],outcome:['Gustavus Adolphus is killed in the smoke. His army fights on until dark and keeps the field.','Gustav Adolf fällt im Pulverdampf. Sein Heer kämpft bis zur Dunkelheit weiter und behauptet das Feld.']},
   {id:'nordlingen',year:1634,at:[10.497,48.808],name:['Nördlingen','Nördlingen'],date:['5 and 6 September 1634','5. und 6. September 1634'],place:['Bavaria, Germany','Bayern, Deutschland'],
@@ -159,7 +171,9 @@ export const battles=[
 // The groups of the battles in their order, each with its colour and,
 // where the name is long, a short one for the start page. A war without a battle is left out.
 export const wars=[
-  {name:'Thirty Years’ War',tone:'#8f5b10',fits:b=>b.year<1649},
+  {name:'Naval battles of antiquity',short:['Antiquity at sea','Antike zur See'],tone:'#7c4b8c',fits:b=>b.year<500,sea:true},
+  {name:'Galleys and galleons, 1500–1600',short:['Naval 1500–1600','Seekrieg 1500–1600'],tone:'#2f6f9f',fits:b=>b.sea&&b.year>1499&&b.year<1601,sea:true},
+  {name:'Thirty Years’ War',tone:'#8f5b10',fits:b=>b.year>1617&&b.year<1649},
   {name:'Napoleonic battles at sea',short:['Napoleon at sea','Napoleon zur See'],tone:'#1a6c80',fits:b=>b.sea&&!b.apart&&b.year<1816,sea:true},
   {name:'Other naval battles, 1799–1815',short:['Naval 1799–1815','Seekrieg 1799–1815'],tone:'#116654',fits:b=>b.apart&&b.year<1816,sea:true},
   {name:'Napoleonic battles on land',short:['Napoleon on land','Napoleon an Land'],tone:'#2a6099',fits:b=>!b.sea&&b.year>1790&&b.year<1816},
@@ -168,6 +182,9 @@ export const wars=[
   {name:'First World War',tone:'#9a3f78',fits:b=>b.year>1913&&b.year<1919},
   {name:'Second World War',tone:'#5d6470',fits:b=>b.year>1938&&b.year<1946}
 ]
+
+/** The year of a battle as text: 1805, 480 BC. */
+export const yearText=(year,german)=>year<0?-year+(german?' v. Chr.':' BC'):String(year)
 
 // near lists more places of the same battle whose events open it.
 // Naval battles have the kind w. The battle that an event of History of the World describes, if it has its own page.

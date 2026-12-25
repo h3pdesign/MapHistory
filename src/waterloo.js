@@ -8,6 +8,7 @@ import {tonePicker,onTone} from './battles/tones.js'
 import {demCredit} from './export.js'
 import {fleetOf} from './fleet.js'
 import {sceneFleet} from './seaScenes.js'
+import {yearText} from './battles/index.js'
 import './waterloo.css'
 
 // Play one battle. Data modules live in src/battles.
@@ -15,7 +16,7 @@ const number=n=>n==null?'—':typeof n==='string'?tr(n):n.toLocaleString(languag
 function report([army,,name],{records,campaign,sea}){
   if(sea){
     const [code,leader,guns,losses,split,fate]=records[name]
-    return {code,leader:leader||'—',strength:number(guns),loss:number(losses),fate,figures:tr('Guns')+' '+number(guns),
+    return {code,leader:leader||'—',strength:number(guns),loss:number(losses),fate,figures:tr(sea.men?'Men on board':'Guns')+' '+number(guns),
       lossText:losses==null?tr('Casualties unavailable'):tr('Losses')+' '+number(losses)+(split?'<br>'+split.map((n,i)=>number(n)+' '+tr(['killed','wounded'][i])).join(' · '):'')}
   }
   const [code,leader,strength,losses,scope]=records[name]
@@ -49,12 +50,16 @@ function unitGlyph(type,code){
     <text x="${insignia?7:0}" y="4">${code}</text>`
 }
 // A ship from above, bow to the right. Its deck is pale once the flag is down.
-const bows={'Three-decker':[11,3.2],'Two-decker':[9.6,2.8],'Frigate or brig':[7.4,2.1],'Gunboat or boat':[4.6,1.5],'Hulk or battery':[7.6,2.7],Fort:[7,5],Battleship:[12,2.7],Battlecruiser:[13,2.4],Cruiser:[9,1.5],'Destroyer or torpedo boat':[6,.95]}
+const bows={'Three-decker':[11,3.2],'Two-decker':[9.6,2.8],'Frigate or brig':[7.4,2.1],'Gunboat or boat':[4.6,1.5],'Hulk or battery':[7.6,2.7],Fort:[7,5],Battleship:[12,2.7],Battlecruiser:[13,2.4],Cruiser:[9,1.5],'Destroyer or torpedo boat':[6,.95],
+  Trireme:[6.6,1.1],'Great galley':[8,1.7],'Light galley':[5.4,1],Galley:[7.4,1.1],'Flagship galley':[8.8,1.5],Galleass:[9.2,2.2],Galleon:[9,2.7],'Merchant ship':[7,2.4],'Light vessel':[5,1.6],Panokseon:[6.8,2.4],Atakebune:[7,2.2],Sekibune:[5.6,1.4]}
+// Ships that row show their oars.
+const rowers=new Set(['Trireme','Great galley','Light galley','Galley','Flagship galley','Galleass','Panokseon','Atakebune','Sekibune'])
 function shipGlyph(type){
   const [a,b]=bows[type]
   if(type==='Fort')return `<path class="hull" d="M-7 -2.5L-4 -5H4L7 -2.5V2.5L4 5H-4L-7 2.5Z"/>`
   // Steel ships have turrets and funnels instead of masts.
   const steel={Battleship:[.66,.44,-.44,-.66],Battlecruiser:[.62,.4,-.6],Cruiser:[.6,-.62]}[type],masted=!steel&&type!=='Hulk or battery'&&type!=='Destroyer or torpedo boat'
+  if(rowers.has(type))return `<path class="hull" d="M${-a} 0L${-a*.8} ${-b}H${a*.6}L${a} 0L${a*.6} ${b}H${-a*.8}Z"/><path class="masts" d="${[-.62,-.36,-.1,.16,.42].map(x=>`M${a*x} ${-b-1.7}V${-b}M${a*x} ${b}V${b+1.7}`).join('')}"/>`
   return `<path class="hull" d="M${-a} ${-b*.72}Q${-a*.3} ${-b*1.1} ${a*.35} ${-b}Q${a*.8} ${-b*.7} ${a} 0Q${a*.8} ${b*.7} ${a*.35} ${b}Q${-a*.3} ${b*1.1} ${-a} ${b*.72}Z"/>
     ${!masted?steel?`<path class="masts" d="${steel.map(x=>`M${a*x-1} 0H${a*x+1}`).join('')}M${a*.1} 0h.1M${-a*.14} 0h.1"/>`:'':`<path class="masts" d="${[.42,-.05,-.55].map(x=>`M${a*x} ${-b*1.5}V${b*1.5}`).join('')}"/>`}`
 }
@@ -106,7 +111,7 @@ export function createBattle(data,battles,choose){
   }
   const height=data.plan.height
   const {date}=battles.find(b=>b.id===data.id)
-  extraTexts({...data.de,[date[0]]:date[1],...Object.fromEntries(battles.map(b=>[`${b.year} · ${b.name[0]}`,`${b.year} · ${b.name[1]}`]))})
+  extraTexts({...data.de,[date[0]]:date[1],...Object.fromEntries(battles.map(b=>[`${yearText(b.year)} · ${b.name[0]}`,`${yearText(b.year,true)} · ${b.name[1]}`]))})
   const el=document.createElement('dialog')
   el.id='battle'
   el.classList.toggle('engraved',!data.campaign)
@@ -126,7 +131,7 @@ export function createBattle(data,battles,choose){
       </filter>
     </svg>
     <div class="battleTop"><button aria-label="All battles" title="All battles" id="backBattle">${icon(ArrowLeft)}</button>
-      <h1><select id="battleChoice" aria-label="Battle">${battles.map(b=>`<option value="${b.id}"${b.id===data.id?' selected':''}>${b.year} · ${b.name[0]}</option>`).join('')}</select></h1><span>${date[0]}</span><div class="spacer"></div>
+      <h1><select id="battleChoice" aria-label="Battle">${battles.map(b=>`<option value="${b.id}"${b.id===data.id?' selected':''}>${yearText(b.year)} · ${b.name[0]}</option>`).join('')}</select></h1><span>${date[0]}</span><div class="spacer"></div>
       <button id="battleMode" class="proSign" aria-pressed="false">${sea?'3D sea view':'3D terrain'}</button>
       <button id="plateOnly" ${data.plan.drawn?'hidden':''} aria-pressed="false">Original map</button></div>
     <div class="field"><div class="battleInfo" hidden><button aria-label="Close troop details" hidden>${icon(X)}</button><div class="unitReport"></div></div></div>
@@ -160,7 +165,7 @@ export function createBattle(data,battles,choose){
       </div>
     </details>
     <div class="battlePanel">
-      <label class="markerPicker">Markers <select id="unitMode"><option>Activity</option><option>Commanders</option><option>${sea?'Guns':'Troops'}</option><option>Casualties</option></select></label>
+      <label class="markerPicker">Markers <select id="unitMode"><option>Activity</option><option>Commanders</option><option>${sea?sea.men?'Men on board':'Guns':'Troops'}</option><option>Casualties</option></select></label>
       <div class="markerNote"></div>
       <p class="troopHint">${sea?'Click a ship to keep its report open.':'Click a unit to keep its report open.'}</p>
       <div class="battleKicker">Battle phases · approximate times</div>
@@ -262,6 +267,7 @@ export function createBattle(data,battles,choose){
       Activity:sea?'Ships by name':'➤ '+tr('Moving')+' · <i></i> '+tr('Engaging')+' · <i></i> '+tr('Firing'),
       Commanders:'Initial command or assault leader',
       Guns:data.strengthNote,
+      'Men on board':data.strengthNote,
       Troops:data.strengthNote||'Campaign strength · parent units overlap · — unavailable',
       Casualties:data.campaign?'Final losses · campaign totals except Prussia (18 June) · — unavailable':'Losses where a source gives them · — unavailable'
     }[mode])
@@ -270,7 +276,7 @@ export function createBattle(data,battles,choose){
 
     nodes.forEach((node,i)=>{
       const {leader,strength,loss}=reports[i]
-      const text=mode==='Commanders'?(data.campaign?leader:tr(leader)).split(' · ')[0].split(' (')[0].replace(/^(Gen |Lt Col |Prince (of )?|Major |Marshal |Archduke |Grand Duke |Crown Prince |General |Marschall |Fürst |Erzherzog |Großfürst |Kronprinz |Erbprinz (von )?|Prinz (von |zu )?)/,''):mode==='Troops'||mode==='Guns'?strength:loss
+      const text=mode==='Commanders'?(data.campaign?leader:tr(leader)).split(' · ')[0].split(' (')[0].replace(/^(Gen |Lt Col |Prince (of )?|Major |Marshal |Archduke |Grand Duke |Crown Prince |General |Marschall |Fürst |Erzherzog |Großfürst |Kronprinz |Erbprinz (von )?|Prinz (von |zu )?)/,''):mode==='Troops'||mode==='Guns'||mode==='Men on board'?strength:loss
       if(sea){node.querySelector('.shipName').textContent=mode==='Activity'?tr(sea.ships[i].label):mode==='Commanders'?tr(leader).split(' · ').at(-1):text;return}
       const tag=node.querySelector('.tag')
       const width=Math.max(26,text.length*7+10)

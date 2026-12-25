@@ -17,6 +17,17 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 CHARTS = {
+    'salamis': dict(metres=6, height=860, west=23.520, north=37.982, ground=(23.48, 37.92, 23.64, 38.00), title=['SALAMIS', 'September 480 BC'], at=(470, 806), rose=(700, 796), wind=270,
+                    sea=[[(600, 395), (650, 393), (650, 460), (600, 460)], [(845, 420), (930, 440), (1010, 420), (1080, 415), (1130, 440), (1160, 520), (1110, 600), (940, 600)]]),
+    'ecnomus': dict(metres=10, height=900, west=13.86, north=37.115, ground=(13.82, 37.00, 14.04, 37.16), title=['ECNOMUS', '256 BC'], at=(180, 780), rose=(1090, 780), wind=290,
+                    sea=[[(618, 200), (650, 196), (700, 200), (765, 190), (778, 190), (800, 360), (600, 360)]]),
+    'actium': dict(metres=10, height=860, west=20.645, north=38.985, ground=(20.60, 38.88, 20.84, 39.02), title=['ACTIUM', '2 September 31 BC'], at=(790, 190), rose=(210, 110), wind=300,
+                   sea=[[(1030, 292), (1066, 292), (1066, 347), (1030, 347)], [(959, 236), (998, 236), (998, 310), (959, 310)]]),
+    'lepanto': dict(metres=10, height=900, west=21.105, north=38.345, ground=(21.06, 38.22, 21.30, 38.38), title=['LEPANTO', '7 October 1571'], at=(170, 800), rose=(1090, 780), wind=270),
+    'armada': dict(metres=20, height=780, west=1.765, north=51.075, ground=(1.66, 50.88, 2.22, 51.14), title=['THE SPANISH ARMADA', '7 and 8 August 1588'], at=(850, 640), rose=(1090, 110), wind=202,
+                   sea=[[(255, 540), (312, 568), (308, 588), (262, 598)], [(1135, 320), (1192, 330), (1192, 374), (1150, 358)]],
+                   isles=[(335, 583, 60, 18, 5), (285, 616, 50, 22, 5), (332, 635, 16, 32, 5), (250, 633, 34, 14, 5), (590, 648, 20, 12, 5)]),
+    'myeongnyang': dict(metres=4, height=860, west=126.281, north=34.586, ground=(126.26, 34.54, 126.36, 34.60), title=['MYEONGNYANG', '26 October 1597'], at=(170, 760), rose=(1090, 110), wind=330),
     'june': dict(metres=6.5, height=780, title=['THE FIRST OF JUNE', '1794'], at=(1035, 684), wind=191,
                  note='Open Atlantic, 47° 48′ N, 18° 30′ W'),
     'gibraltar': dict(metres=12, height=560, title=['STRAIT OF GIBRALTAR', '12 and 13 July 1801'], at=(1000, 60), rose=(1090, 420), wind=90,
