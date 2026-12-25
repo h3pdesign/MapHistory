@@ -31,7 +31,7 @@ D a 881 | Liège | Lüttich | Winter 881 – 882 | Winter 881 – 882 | Asselt 6
 D a 882 | To Trier | Nach Trier | April 882 | April 882 | Bonn 7.1,50.735; Koblenz 7.6,50.36; Trier 6.64,49.757
 
 = hastein892 | 892-896 | -.8,52,14 | 892–896 The last army against Alfred | 892–896 Das letzte Heer gegen Alfred
-D s 892 | To Appledore | Nach Appledore | Autumn 892 | Herbst 892 | Boulogne 1.6,50.73; Appledore .79,51.03
+D s 892 | To Appledore | Nach Appledore | Autumn 892 | Herbst 892 | Boulogne 1.5,50.76; - 1.0,50.88; Appledore .79,51.03
 D s 892 | Hastein to Milton | Hastein nach Milton | Autumn 892 | Herbst 892 | off Thanet 1.55,51.38; Milton .74,51.35; Benfleet .56,51.54
 D a 893 | To Buttington | Nach Buttington | 893 | 893 | Shoebury .8,51.53; Thames -1.13,51.6; Severn -2.25,51.87; Buttington -3.11,52.67
 D a 893-894 | To Chester | Nach Chester | 893 – 894 | 893 – 894 | Shoebury .8,51.53; Leicester -1.133,52.635; Chester -2.892,53.19
@@ -53,5 +53,5 @@ N s 1102-1103 | To Dublin and Ulster | Nach Dublin und Ulster | 1102 – August 
 
 + christianity/ansgar826
 + christianity/rus955
-+ byzantium/bulgaria971:1 | B=B | 971 | 27,42.7,8 | 971 John Tzimiskes against Sviatoslav | 971 Johannes Tzimiskes gegen Swjatoslaw
++ byzantium/bulgaria971:1 | 971 | 27,42.7,8 | 971 John Tzimiskes against Sviatoslav | 971 Johannes Tzimiskes gegen Swjatoslaw
 + britain/conquest1066

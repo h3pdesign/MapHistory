@@ -1,0 +1,18 @@
+# Grande Chartreuse, the mother house of the Carthusians.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1133||~|-||round:5.792471,45.364620 5.793869,45.364676 5.794729,45.364431 5.795643,45.364015 5.795535,45.363789 5.794944,45.363336 5.794406,45.362580 5.794138,45.361976 5.793708,45.361863 5.792847,45.362089 5.792149,45.362316 5.791503,45.362429 5.791584,45.362845 5.791718,45.363411 5.792149,45.364015
+r|3|1688|||-||paths:unclassified,service,track,tertiary
+r|2|1133||~|Path to the monastery|Weg zum Kloster|line:5.790536,45.360767 5.790858,45.361900 5.791127,45.362467 5.791530,45.362637 5.791557,45.363109 5.791665,45.363411 5.792149,45.363978 5.792417,45.364469 5.793062,45.364903 5.793519,45.365640 5.793331,45.366433
+h|1||||Ruisseau de Saint-Bruno||line:5.792794,45.366433 5.792810,45.366176 5.792487,45.365810 5.792256,45.365394 5.792149,45.365092 5.791842,45.364601 5.791767,45.364337 5.791767,45.363770 5.791514,45.363411 5.791261,45.362901 5.791095,45.362675 5.790977,45.362316 5.790977,45.361674 5.790821,45.361364 5.790810,45.361107 5.790885,45.361024 5.790762,45.360850 5.790794,45.360767
+h|2|1688||~|Pond|Teich|waters:300
+w|0|1688||~|Enclosure wall|Klostermauer|line:5.794648,45.364348 5.795105,45.364299 5.795600,45.363997 5.795482,45.363883 5.794944,45.363354 5.794353,45.362580 5.794095,45.361976 5.793788,45.361919 5.793062,45.362134 5.792869,45.362134 5.792858,45.362323 5.792417,45.362361+line:5.792552,45.364507 5.792444,45.364450 5.792256,45.364185 5.792175,45.363997 5.792095,45.363732 5.792009,45.363392
+x|0|1133|1676|?|Medieval monastery|Mittelalterliches Kloster|court:5.793815,45.363185,190,42,22,8|Guigues built here after rock and snow had destroyed Bruno’s first hermitage up the valley in 1132. It burned eight times up to 1676.|Guigo baute hier, nachdem 1132 Fels und Schnee die erste Einsiedelei Brunos weiter oben im Tal zerstört hatten. Bis 1676 brannte es achtmal.
+t|1|1133|1676|?|Church of 1133|Kirche von 1133|rect:5.793557,45.363819,30,9,97
+x|0|1688|||Great Cloister with the cells|Großer Kreuzgang mit den Zellen|at:5.794005,45.363173,5709|Each monk lives alone in a small house with a garden. The cloister is about 215 metres long.|Jeder Mönch lebt allein in einem kleinen Haus mit Garten. Der Kreuzgang ist etwa 215 Meter lang.
+x|0|1688|||Monastery of Le Masson|Kloster von Le Masson|at:5.793279,45.363474,2857|Rebuilt after the fire of 1676 under the prior Innocent Le Masson. The monks were expelled in 1790 and 1903 and returned in 1816 and 1940.|Nach dem Brand von 1676 unter Prior Innocent Le Masson neu gebaut. 1790 und 1903 wurden die Mönche vertrieben, 1816 und 1940 kehrten sie zurück.
+t|0|1688|||Church|Kirche|at:5.793558,45.363814,790
+x|1|1688||~|Pavilion of the visitors|Gästepavillon|at:5.793289,45.364126,1098
+x|1|1688||~|Gatehouse range|Torbau|at:5.793838,45.364485,1496
+x|1|1688||~|Workshops (Obédiences)|Werkstätten (Obediences)|at:5.792115,45.362986,689
+o|2|1133||~|Cemetery|Friedhof|at:5.793797,45.363138,582
+x|3|1750||~|-||at:5.791705,45.362762,1203+at:5.792333,45.363077,67+at:5.795518,45.363946,84+at:5.792167,45.362703,65+at:5.793749,45.361908,43+at:5.792395,45.362544,660+at:5.792445,45.363386,1134+at:5.794332,45.364105,54+at:5.791439,45.363031,193+at:5.791682,45.363141,48+at:5.793441,45.363146,73+at:5.792564,45.362968,63+at:5.792713,45.363784,68

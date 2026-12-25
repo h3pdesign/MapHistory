@@ -1,0 +1,84 @@
+StuStGiles -3.1909 55.9495 Edinburgh · St Giles
+StuGreatKimble -0.808 51.747 Great Kimble
+StuBirks -2.08 55.745 The Birks near Berwick~Birks bei Berwick
+StuStStephens -0.1249 51.4993 Westminster · St Stephen’s
+StuTowerHill -0.0777 51.5098 London · Tower Hill
+StuCommons -0.1251 51.4990 Westminster · House of Commons~Westminster · Unterhaus
+StuCarrickfergus -5.806 54.713 Carrickfergus
+StuNottingham -1.1545 52.9495 Nottingham · Standard Hill
+StuPowick -2.2435 52.1702 Powick Bridge
+StuKilkenny -7.253 52.652 Kilkenny
+StuTurnhamGreen -0.2636 51.4935 Turnham Green
+StuBraddock -4.571 50.439 Braddock Down
+StuHoptonHeath -2.06 52.837 Hopton Heath
+StuReading -0.973 51.456 Reading
+StuStratton -4.515 50.842 Stratton · Stamford Hill
+StuChalgrove -1.065 51.677 Chalgrove Field
+StuAdwalton -1.658 53.755 Adwalton Moor
+StuLansdown -2.402 51.437 Lansdown Hill
+StuRoundway -1.995 51.388 Roundway Down
+StuBristol -2.594 51.4545 Bristol
+StuGainsborough -0.768 53.41 Gainsborough
+StuGloucester -2.2465 51.8645 Gloucester
+StuJigginstown -6.68 53.207 Jigginstown near Naas~Jigginstown bei Naas
+StuNewbury -1.35 51.387 Newbury · Wash Common
+StuStMargaret -0.1272 51.5000 Westminster · St Margaret’s
+StuWinceby -0.0385 53.2065 Winceby
+StuHull -0.3323 53.744 Kingston upon Hull
+StuTweed -2.0045 55.768 Berwick-upon-Tweed
+StuNantwich -2.545 53.072 Nantwich · Acton
+StuNewark -0.8125 53.0785 Newark
+StuCheriton -1.153 51.058 Cheriton
+StuSelby -1.066 53.784 Selby
+StuBolton -2.428 53.579 Bolton
+StuLyme -2.934 50.725 Lyme Regis
+StuCropredy -1.314 52.1155 Cropredy Bridge
+StuYork -1.0815 53.96 York
+StuLostwithiel -4.669 50.4075 Lostwithiel
+StuNewcastle -1.6105 54.969 Newcastle upon Tyne
+StuStationers -0.1015 51.5141 London · Stationers’ Hall
+StuWindsor -0.6045 51.4838 Windsor
+StuAuldearn -3.809 57.575 Auldearn
+StuLeicester -1.139 52.629 Leicester
+StuAlford -2.717 57.241 Alford
+StuLangport -2.815 51.038 Langport
+StuHambledon -2.219 50.9115 Hambledon Hill
+StuBristolFort -2.602 51.46 Bristol · Royal Fort
+StuRowton -2.832 53.17 Rowton Heath
+StuBasing -1.0525 51.27 Basing House
+StuTorrington -4.1445 50.953 Great Torrington
+StuStow -1.7235 51.9455 Stow-on-the-Wold · Donnington
+StuSouthwell -0.9555 53.0765 Southwell
+StuBenburb -6.742 54.413 Benburb
+StuOxford -1.2575 51.752 Oxford
+StuNewcastleTyne -1.609 54.972 Newcastle upon Tyne
+StuHolmby -0.991 52.302 Holmby House (Holdenby)
+StuDungan -6.72 53.45 Dungan’s Hill
+StuPutney -0.2135 51.4668 Putney · St Mary’s
+StuCarisbrooke -1.3135 50.6875 Carisbrooke Castle
+StuKnocknanuss -8.831 52.186 Knocknanuss
+StuStFagans -3.268 51.487 St Fagans
+StuMaidstone 0.522 51.272 Maidstone
+StuColchester 0.901 51.8895 Colchester
+StuPrides -0.1246 51.4997 Westminster Hall
+StuRump -0.1253 51.4997 Westminster · House of Commons~Westminster · Unterhaus
+StuStGeorge -0.445 51.349 St George’s Hill
+StuBurford -1.6365 51.809 Burford
+StuRathmines -6.263 53.324 Rathmines
+StuWexford -6.4615 52.338 Wexford
+StuCarbisdale -4.41 57.925 Carbisdale
+StuClonmel -7.704 52.354 Clonmel
+StuScarrifholis -7.79 54.94 Scarrifholis
+StuScone -3.438 56.4225 Scone
+StuInverkeithing -3.405 56.045 Inverkeithing · Pitreavie
+StuDundee -2.97 56.46 Dundee
+StuBoscobel -2.241 52.6715 Boscobel House
+StuLimerick -8.624 52.6665 Limerick
+StuDunnottar -2.1966 56.9458 Dunnottar Castle
+StuPendle -2.298 53.8665 Pendle Hill
+StuExpel -0.1249 51.4995 Westminster · St Stephen’s
+StuSouthMolton -3.834 51.017 South Molton
+StuBanqueting -0.1259 51.5045 London · Whitehall
+StuWhitehall -0.1255 51.5052 London · Whitehall
+StuWinnington -2.533 53.268 Winnington Bridge
+StuColdstream -2.254 55.651 Coldstream

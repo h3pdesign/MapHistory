@@ -117,10 +117,6 @@ Wismar|S|One of the Wendish towns around Lübeck, the core of the league.|Eine d
 REGIONS={'L':('in Livonia','in Livland'),'O':('in Prussia','in Preußen'),'R':('on the Rhine and in the Duchy of Berg','am Rhein und im Bergischen Land'),'W':('on the Wendish coast and the lower Elbe','an der wendischen Küste und der Niederelbe'),
          'X':('in Lower Saxony and by the Harz','in Niedersachsen und am Harz'),'B':('in Brandenburg and the Altmark','in Brandenburg und der Altmark'),'F':('in Westphalia','in Westfalen'),'M':('in Pomerania','in Pommern'),
          'N':('in the Netherlands','in den Niederlanden'),'P':('in Silesia and Poland','in Schlesien und Polen'),'S':('in Sweden','in Schweden'),'T':('in Thuringia and Saxony','in Thüringen und Sachsen')}
-# Years in the league that Wikidata gives. The nine towns of the last diet stay to the end.
-LEFT={'Berlin':(0,1442),'Cölln':(0,1442),'Breslau':(1387,1474),'Krakau':(1370,1500),'Göttingen':(1426,1572),'Goslar':(1267,1566),'Soest':(0,1609),'Stockholm':(0,1536)}
-LAST={'Lübeck','Hamburg','Bremen','Köln','Danzig','Rostock','Braunschweig','Hildesheim','Osnabrück'}
-FIRST={'Lübeck':1160,'Köln':1157,'Hamburg':1241,'Visby':1161,'Riga':1201,'Dortmund':1200,'Soest':1200,'Münster':1200,'Reval':1248,'Bremen':1260}
 SORTS={'c':['Office of the Hanse (Kontor)','Kontor der Hanse'],'f':['Trading post of the Hanse','Niederlassung der Hanse']}
 UNKNOWN=('Listed among the trading posts of the Hanse. Its years are not known here.','In Listen der Niederlassungen der Hanse genannt. Die Jahre sind hier nicht bekannt.')
 
@@ -154,9 +150,19 @@ def prepare():
         return before(name,area,year)
     crusades.neighbour=neighbour
 
+# Sources of data/hanse-years.txt: L the lexicon of the Hansischer Geschichtsverein under the initial of the town or the letter that follows,
+# S13 to S15 Walther Stein, Die Hansestädte, Hansische Geschichtsblätter 1913 to 1915, H the inscriptions of Hamelin.
+def reference(code,town):
+    if code[0]=='L':return 'https://www.hansischergeschichtsverein.de/lexikon?buchstabe='+(code[1:] or town[0])
+    if code[0]=='S':return f'https://www.hansischergeschichtsverein.de/file/hgbll19{code[1:]}_volltext_low.pdf'
+    return 'https://www.inschriften.net/hameln/einleitung/2-die-hamelner-inschriften-im-zusammenhang-von-stifts-und-stadtgeschichte.html'
+def membership():
+    rows=(line.split('|') for line in (crusades.root/'data/hanse-years.txt').read_text().splitlines() if line[0]!='#')
+    return {de:(kind,int(first or 0),int(last or 0),sources.split(),note) for de,kind,first,last,sources,*note in rows}
+UNPROVEN=('Modern lists count it among the towns of the Hanse. No evidence of it was found here.','Moderne Listen zählen es zu den Städten der Hanse. Ein Beleg dafür wurde hier nicht gefunden.')
 def span(text):return [int(y) for y in text.split('-')]
 def places():
-    out=[]
+    out=[];known=membership()
     for row in PLACES.splitlines():
         rank,en,de,later,anders,where,kind,years,*rest=row.split('|')
         page,*note=rest+['']*(3-len(rest));lon,lat=at(where)
@@ -171,18 +177,19 @@ def places():
         dates=[]
         if first:dates.append(['m',int(first),9,0,'v'+node])
         if town:dates.append(['r',int(town),9,0,'v'+node])
-        start,end=LEFT.get(de,(0,0))
-        # Most first years of membership are unknown. The towns show from 1280, when the towns took over from the merchants.
-        begin=start or FIRST.get(de) or max(1280,int(town or 0));end=end or (1669 if de in LAST else 1629)
-        page,*note=NOTES.get(de,('','',''))
-        spoken=[' '.join(filter(None,[note[g],
-            (f'Bis {end} Hansestadt.' if g else f'In the league until {end}.') if de in LEFT and not start else (f'Von {start} bis {end} Hansestadt.' if g else f'In the league from {start} to {end}.') if start else '',
-            '' if note[0] or de in LEFT else ('Zählt zu den Städten der Hanse. Beginn und Ende sind hier nicht bekannt.' if g else 'Counted among the towns of the Hanse. When it joined and left is not known here.')])) for g in (0,1)]
-        born=int(first or town or 1143)
-        about=['Hanseatic town '+REGIONS[region][0],'Hansestadt '+REGIONS[region][1]]
-        if born<begin-1 and int(rank)<3:out.append([*place,'',max(1143,born),begin-1,[dates,['',0,0,''],['Town','Stadt'],[*spoken,PAGES.get(page) or item]]])
-        out.append([*place,'p',begin,end,[dates,['',0,0,''],about,[*spoken,PAGES.get(page) or item]]])
-        if end<1669 and int(rank)<3:out.append([*place,'',end+1,1669,[dates,['',0,0,''],['Former Hanseatic town','Ehemalige Hansestadt'],[*spoken,PAGES.get(page) or item]]])
+        state,start,last,sources,note=known.pop(de)
+        # Without a first year the towns show from 1280, when the towns took over from the merchants, without a last one to 1629.
+        begin=start or max(1280,int(town or 0));end=last or 1629
+        source,*general=NOTES.get(de,('','',''))
+        spoken=[' '.join(filter(None,[general[g],UNPROVEN[g] if state=='n' else note[g]])) for g in (0,1)]
+        pages=([PAGES[source]] if source else [])+[reference(code,de) for code in sources] or [item]
+        def card(sort):return [dates,['',0,0,''],sort,[*spoken,pages[0]],*([pages[1:]] if pages[1:] else [])]
+        born=int(first or town or 1143);here=REGIONS[region]
+        about={'m':['Hanseatic town '+here[0],'Hansestadt '+here[1]],'b':['Small town attached to a Hanseatic town, '+here[0],'Beistadt einer Hansestadt '+here[1]]}.get(state,['Town '+here[0]+', membership in the Hanse not proven','Stadt '+here[1]+', Zugehörigkeit zur Hanse nicht belegt'])
+        if born<begin-1 and int(rank)<3:out.append([*place,'',max(1143,born),begin-1,card(['Town','Stadt'])])
+        out.append([*place,'p',begin,end,card(about)])
+        if end<1669 and int(rank)<3:out.append([*place,'',end+1,1669,card(['Former Hanseatic town','Ehemalige Hansestadt'] if state=='m' else ['Town','Stadt'])])
+    assert not known,known.keys()
     return sorted(out,key=lambda r:r[0])
 
 def save(name,data):

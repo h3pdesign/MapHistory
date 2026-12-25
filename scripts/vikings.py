@@ -83,17 +83,21 @@ def prepare():
     KNOWN.update(NEIGHBOURS)
     old=lambda name,year:unary_union([shapely.make_valid(shape(g)) for p,g in empires.FEATURES if p['Name']==name and p['FromYear']<=year<=p['ToYear']])
     denmark,norway=old('Kingdom of Denmark',1005).buffer(.05),old('Old Kingdom of Norway',1005).buffer(.05)
+    west=box(-30,33,3,72)
     abroad=[('Vinland',box(-65,40,-50,57)),('Greenland',box(-60,57,-30,75)),('Iceland',box(-26,62.8,-12,68)),('Ladoga',box(27,54,45,63)),
             ('Frisia',box(3,51,8.5,54)),('Normans',box(-.6,48.5,2.5,50.5)),('Brittany',box(-6,46.5,-.6,49.2)),('Ports',box(-11,51,-5.6,53.8))]
     def neighbour(name,area,year):
         if name=='Scandinavian minor kingdoms':
             rest=area.difference(denmark)
-            return [('Danes',area.intersection(denmark)),('Norwegians',rest.intersection(norway)),('Svear',rest.difference(norway))]
+            return [('Danes' if year<936 else 'Kingdom of Denmark',area.intersection(denmark)),('Norwegians',rest.intersection(norway)),('Svear',rest.difference(norway))]
         if name=='Viking settlements':
             # Wolin was a Slavic town with Norse traders, whatever the sagas tell of Jomsborg.
             out=[];area=area.difference(box(13.5,53,16,55))
             for label,where in abroad:out.append((label,area.intersection(where)));area=area.difference(where)
-            return [*out,('Isles',area)]
+            # What is left in the Baltic are single ports, and in the north the Lofoten Islands.
+            return [*out,('Isles',area.intersection(west)),('Norwegians' if year<1000 else 'North Sea Empire' if year==1030 else 'Old Kingdom of Norway',area.intersection(box(3,62,40,72)))]
+        if name=='Old Kingdom of Norway':
+            return [('Isles',area.intersection(west)),(name,area.difference(west))]
         # Outside the north of England the kings of Wessex had won back the Danelaw by 918.
         if name=='Danelaw' and year>=918:name='Jorvik'
         # Lands of the French counts that the source lists on their own.

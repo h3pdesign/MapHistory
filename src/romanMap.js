@@ -128,7 +128,7 @@ export function romanMap(draw){
       if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
       const r=[3.6,3,2.4,2.1,1.7][p.rank]*(size>60?1.2:1),square=p.fort||legion
       const mark=town(view,p,x,y,r)
-      if(!free(x-r,y-r,x+r,y+r))continue
+      if(mark.hidden||!free(x-r,y-r,x+r,y+r))continue
       mark.drawn=true
       taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
       ctx.beginPath()
