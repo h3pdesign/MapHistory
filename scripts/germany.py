@@ -457,8 +457,11 @@ def rhine(year):
         elif group == 'A': rows.append(('h', 'Austria', 'Österreich', area & limit))
     return rows
 def finer(areas, year): return {n: solid(a & window) for n, a in ohm.sharpen(source, areas, year, land).items()}
+def schleswig(): return without(land & box(8.2, 54.15, 10.3, 55.2), old('Holy Roman Empire', 1650)) | (land & FEHMARN)
 def bund():
     lines = finer({n: gis(f) for n, f in states('1840-01-01').items()}, 1840)
+    # Both sources draw the border with Schleswig too far north in the east and too far south in the west. It was the Eider and the Levensau.
+    lines['Holstein'] = solid((lines['Holstein'] | (old('Holy Roman Empire', 1650) & land & box(8.7, 54.05, 10.2, 54.6))) - schleswig())
     rows = [(of(n), *(german(n) if area.area > .25 else ('', '')), area) for n, area in lines.items() if n != 'Preußen']
     whole, east = lines['Preußen'], unary_union([*finer({'Preußen': gis(EAST[0]) | gis(EAST[1]), 'Posen': gis(EAST[2])}, 1840).values()])
     return rows + [('p', 'Prussia', 'Preußen', whole - east), ('P', 'East Prussia, West Prussia, Posen', 'Ostpreußen, Westpreußen, Posen', whole & east), ('h', 'Austria', 'Österreich', unary_union([gis(n) for n in AUSTRIA])), ('m', 'Luxembourg', 'Luxemburg', gis('letzebuerg__1839-04-09_1919-12-31'))]
@@ -477,7 +480,8 @@ def between():
     wanted = {*REICH.values(), *BESIDE}
     return {f['properties']['id']: solid(shapely.make_valid(shape(f['geometry'])) & window) for f in natural('ohm-europe') if f['properties']['id'] in wanted}
 def beyond(year):
-    """The land of the neighbours of 1919 to 1944, into which fit() must not carry Germany."""
+    """The land of the neighbours of 1815 to 1866 and 1919 to 1944, into which fit() must not carry Germany."""
+    if year == 1815: return schleswig()
     if year not in REICH: return None
     around = [between()[i] for i in BESIDE if not (year == 1938 and i in (2858751, 2692233))]
     return solid(unary_union(around) - between()[REICH[year]])
@@ -532,7 +536,7 @@ def fit(rows, limit=None, others=None):
     foreign = unary_union([countries[c] for c in ('DNK', 'SWE')]) if not any(r[2] in ('Holstein',) for r in rows) else shapely.Point()
     if limit: gap = gap & unary_union([limit.buffer(.01), *[r[3].buffer(.1) for r in found if r[0] < 'a']])
     # The Eider and the Levensau were the border with Schleswig.
-    if limit and limit.contains(Point(9.6, 54.1)): foreign = without(land & box(8.2, 54.15, 10.3, 55.2), old('Holy Roman Empire', 1650)) | (land & FEHMARN)
+    if limit and limit.contains(Point(9.6, 54.1)): foreign = schleswig()
     if others: foreign = foreign | others
     gap = solid(gap - taken - foreign)
     shards = parts(gap, 'Polygon')
@@ -568,12 +572,20 @@ def pieces(rows, rounded):
     tree, result = shapely.STRtree([a for *_, a in rows]), []
     for near, unit in ((.02, 1000), (.0032 if not rounded else .0046, 10000)):
         lines = [a.simplify(near) for a in arcs]
-        cells = [c for c in polygonize(unary_union(lines)) if c.area > (.004 if unit == 1000 else .0007)]
+        cells, small = [], []
+        for c in polygonize(unary_union(lines)): (cells if c.area > (.004 if unit == 1000 else .0007) else small).append(c)
         areas, sides = [[] for _ in rows], defaultdict(set)
         for c in cells:
             hit = tree.query(c.representative_point(), predicate='within')
             if not len(hit): continue
             areas[hit[0]].append(c)
+        # Exclaves too small to show go to the land around them, or they would leave holes without colour.
+        around = shapely.STRtree(cells)
+        owner = {id(c): i for i, cs in enumerate(areas) for c in cs}
+        for c in small:
+            if not len(tree.query(c.representative_point(), predicate='within')): continue
+            near = [cells[n] for n in around.query(c, predicate='intersects') if id(cells[n]) in owner]
+            if near: areas[owner[id(max(near, key=lambda n: (n.boundary & c.boundary).length))]].append(c)
         kept = []
         for i, cs in enumerate(areas):
             whole = parts(unary_union(cs), 'Polygon') if cs else []

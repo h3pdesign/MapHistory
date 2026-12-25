@@ -81,7 +81,7 @@ export function shore(ctx,view,draw){
 // Without the fine coast, from afar or until it has arrived, paint(false) draws directly.
 // Land that a map leaves blank stays blank when it is wider than a gap could be.
 // Land that a map leaves blank and that is wider than FOREIGN times twice this gets no colour.
-const REACH=.05,FOREIGN=.2,ROUGH=1/3,scratch=[]
+const REACH=.05,FOREIGN=.2,ROUGH=1/3,ISLE=.15,FAR=[6,2.4],NEAR=[1,.6,.36,.2,.1],scratch=[]
 function sheet(n,ctx,share=1){
   const layer=scratch[n]??=document.createElement('canvas').getContext('2d'),width=Math.ceil(ctx.canvas.width*share),height=Math.ceil(ctx.canvas.height*share)
   if(layer.canvas.width!==width||layer.canvas.height!==height)Object.assign(layer.canvas,{width,height})
@@ -143,11 +143,15 @@ export function fit(ctx,view,draw,paint){
   const steps=noted(ctx,paint),fills=steps.filter(s=>s.fill),lines=steps.filter(s=>s.stroke&&s.alpha)
   if(!steps.length)return
   if(other)return other(ctx,view,coast,steps,2*REACH,FOREIGN)
-  const land=new Path2D(),bank=new Path2D(),{size,seen}=begin(ctx,view),wide=2*REACH*size
-  const {ring}=begin(land,view),{line}=begin(bank,view)
+  const land=new Path2D(),main=new Path2D(),isles=new Path2D(),bank=new Path2D(),{size,seen}=begin(ctx,view),wide=2*REACH*size
+  const {ring}=begin(land,view),{line}=begin(bank,view),{ring:larger}=begin(main,view),{ring:small}=begin(isles,view)
+  let some=false
   for(const rings of coast.near)for(const r of rings)if(seen(r)){
     ring(r)
     for(const b of r.banks??=banks(r.points).map(b=>measured(b)))if(seen(b))line(b,true)
+    // A ring without a cut along its tile is a whole island.
+    if(r.reach<ISLE&&r.banks.length===1&&r.banks[0].points.length===r.points.length){small(r);some=true}
+    else larger(r)
   }
   const within=(on,{clips},work)=>{
     on.save()
@@ -170,12 +174,16 @@ export function fit(ctx,view,draw,paint){
   open.lineWidth=wide
   for(const s of fills)within(open,s,()=>{if(s.alpha)open.stroke(s.path);if(!s.spread)open.fill(s.path,s.rule)})
   // Wide open land is foreign land that this map leaves blank, and not a gap, up to the land beside it.
-  const blank=sheet(5,ctx,ROUGH)
-  lay(blank,open)
-  blank.globalCompositeOperation='destination-in'
-  blank.fill(land,'evenodd')
-  widen(blank,r*FOREIGN,'destination-in')
-  widen(blank,r*(1.2+FOREIGN))
+  const foreign=(n,area,far)=>{
+    const blank=sheet(n,ctx,ROUGH)
+    lay(blank,open)
+    blank.globalCompositeOperation='destination-in'
+    blank.fill(area,'evenodd')
+    widen(blank,r*FOREIGN,'destination-in')
+    widen(blank,far)
+    return blank
+  }
+  const blank=foreign(5,land,r*(1.2+FOREIGN)),abroad=some&&foreign(6,main,r*(2+FOREIGN))
   lay(gap,blank,'destination-out')
   widen(open,r)
   lay(inner,gap)
@@ -200,18 +208,20 @@ export function fit(ctx,view,draw,paint){
   gap.globalCompositeOperation='destination-in'
   gap.fill(land,'evenodd')
   // Each land gives its colours to the gaps beside it, from far to near, so that the nearest land has the last word.
-  const layer=sheet(2,ctx)
-  let last
-  for(const part of [1,.6,.36,.2,.1]){
-    if(wide*part<2)break
-    layer.lineWidth=wide*part
-    for(const s of fills)if(s.alpha)within(layer,s,()=>{
-      if(s.path!==last){layer.globalAlpha=1;layer.globalCompositeOperation='destination-out';layer.stroke(s.path);last=s.path}
-      layer.globalCompositeOperation='source-over'
-      layer.globalAlpha=s.alpha;layer.strokeStyle=s.fill;layer.stroke(s.path)
-    })
-    last=null
+  const layer=sheet(2,ctx),spread=(layer,parts,all)=>{
+    let last
+    for(const part of parts){
+      if(wide*part<2)break
+      layer.lineWidth=wide*part
+      for(const s of fills)if(s.alpha||all)within(layer,s,()=>{
+        if(s.path!==last){layer.globalAlpha=1;layer.globalCompositeOperation='destination-out';layer.stroke(s.path);last=s.path}
+        layer.globalCompositeOperation='source-over'
+        layer.globalAlpha=s.alpha;layer.strokeStyle=s.fill;layer.stroke(s.path)
+      })
+      last=null
+    }
   }
+  spread(layer,NEAR)
   lay(layer,gap,'destination-in')
   // Maps that lie beneath covered these gaps up to a coast of their own.
   if(view.together&&view.surface){
@@ -231,4 +241,21 @@ export function fit(ctx,view,draw,paint){
   for(const s of fills)if(s.alpha&&!s.spread)within(ctx,s,()=>{ctx.globalAlpha=s.alpha;ctx.fillStyle=s.fill;ctx.fill(s.path,s.rule)})
   lay(ctx,drawn)
   ctx.restore()
+  if(!some)return
+  // Small islands that the map leaves out take the colours of the nearest land from further away, but not from across blank
+  // land.
+  const left=sheet(1,ctx)
+  left.fill(isles,'evenodd')
+  left.globalCompositeOperation='destination-out'
+  for(const s of fills)if(!s.spread)within(left,s,()=>left.fill(s.path,s.rule))
+  lay(left,gap,'destination-out')
+  // Colours without a visible edge need no more than the coarser grid.
+  const from=sheet(4,ctx,ROUGH)
+  spread(from,FAR,true)
+  lay(from,abroad,'destination-out')
+  spread(from,[1,.36],true)
+  const isle=sheet(2,ctx)
+  lay(isle,from)
+  lay(isle,left,'destination-in')
+  lay(ctx,isle)
 }
