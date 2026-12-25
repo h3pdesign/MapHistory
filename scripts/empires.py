@@ -6,7 +6,11 @@ SOURCES holds
   cliopatria.geojson   https://doi.org/10.5281/zenodo.24518977 (CC BY 4.0)
   ne_10m_land.geojson  Natural Earth (public domain)
 
-It writes public/byzantium and public/ottoman, which hold the land once and the realms of each period. The viewer cuts the realms at the coast, so they reach a little into the sea.
+Run scripts/balkans.py and scripts/borders.py first and use SOURCES/fine, or the borders are coarse.
+
+It writes public/byzantium and public/ottoman, which hold the land once and the realms of each period. YEAR.json has the exact
+borders of a period for close views: lines that neighbours share, and each ring as the numbers of its lines, ~n backwards. cover is the
+area in which the map leads when all maps show at once, see src/periodMap.js. The viewer cuts the realms at the coast, so they reach a little into the sea.
 """
 import collections,gzip,json,re,sys
 from concurrent.futures import ProcessPoolExecutor
@@ -15,6 +19,8 @@ import numpy as np
 import shapely
 from shapely.geometry import LineString,Point,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
+from borders import cut
+from realms import ZONE
 
 root=Path(__file__).resolve().parents[1]
 source=Path(sys.argv[1])
@@ -23,8 +29,10 @@ source=Path(sys.argv[1])
 WINDOW={'byzantium':box(-7,26,50,50),'ottoman':box(-2,12,56,53)}
 PERIODS={
     'byzantium':[(390,330,394),(450,395,526),(565,527,602),(620,603,629),(700,630,716),(780,717,866),(1025,867,1070),(1095,1071,1117),
-                 (1170,1118,1203),(1214,1204,1260),(1280,1261,1329),(1355,1330,1379),(1400,1380,1429),(1452,1430,1453)],
-    'ottoman':[(1330,1299,1345),(1355,1346,1370),(1389,1371,1395),(1400,1396,1402),(1405,1403,1429),(1451,1430,1452),(1481,1453,1511),(1520,1512,1525),
+                 (1170,1118,1203),(1214,1204,1260),(1280,1261,1304),(1310,1305,1325),(1335,1326,1344),(1355,1345,1362),(1366,1363,1374),(1378,1375,1384),(1389,1385,1394),
+                 (1400,1395,1402),(1405,1403,1414),(1425,1415,1429),(1440,1430,1449),(1452,1450,1453)],
+    'ottoman':[(1310,1299,1325),(1335,1326,1344),(1355,1345,1362),(1366,1363,1374),(1378,1375,1384),(1389,1385,1394),(1400,1395,1402),(1405,1403,1414),
+               (1425,1415,1429),(1440,1430,1449),(1452,1450,1453),(1465,1454,1474),(1481,1475,1511),(1520,1512,1525),
                (1566,1526,1589),(1639,1590,1671),(1683,1672,1698),(1699,1699,1699)]}
 # Realms joined into one area: pattern in the source, English and German name.
 JOIN=[(r'Taifa|Caliphate of Córdoba','Taifas','Taifas'),
@@ -142,6 +150,12 @@ Beylik of Saruhan|Saruhan|Saruhan|0
 Beylik of Teke|Teke|Teke|0
 Beylik of Hamid|Hamid|Hamid|0
 Beylik of Karasi|Karasi|Karasi|0
+Eretnids|Eretnids|Eretniden|0
+Kadi Burhan al-Din|Kadi Burhan al-Din|Kadi Burhaneddin|0
+Artuqids|Artuqids|Artuqiden|0
+Knights Hospitaller|Knights Hospitaller|Johanniterorden|3
+Duchy of the Archipelago|Naxos|Naxos|3
+Republic of Ragusa|Ragusa|Ragusa|0
 Kastamonu|Kastamonu|Kastamonu|0
 Ramadanid Emirate|Ramadan|Ramadan|0
 Qara Qoyunlu|Qara Qoyunlu|Qara Qoyunlu|0
@@ -395,6 +409,8 @@ def rings(g,tolerance,unit,least):
     return [pack(r.coords,unit) for p in parts(g.simplify(tolerance)) if p.area>least for r in [p.exterior,*(i for i in p.interiors if shapely.Polygon(i).area>least)]]
 def at(text):return tuple(map(float,text.split(',')))
 def smooth(line):
+    # Lines with close points are fine already.
+    if len(line.coords)>3 and line.length/len(line.coords)<.03:return line.simplify(.002)
     points=np.array(line.simplify(.07).coords)
     for _ in range(2):
         if len(points)<3:break
@@ -408,6 +424,10 @@ def prepare():
     FEATURES=[(f['properties'],f['geometry']) for f in json.load(open(source/'cliopatria.geojson'))['features'] if f['properties']['Type']=='POLITY' and f['properties']['ToYear']>=330 and f['properties']['FromYear']<1700 and f['properties']['Name'][0]!='(']
     LAND=unary_union([shape(f['geometry']).buffer(0).intersection(box(-10,10,60,56)) for f in json.load(open(source/'ne_10m_land.geojson'))['features']])
 
+def leads(label,area):
+    """Whether a realm belongs to the Balkans or Anatolia, where these maps lead over the others. The Levant is finer on the map of the crusades."""
+    inside=area.intersection(ZONE).area
+    return label[2] in (1,4) or label[2] in (2,5) or inside>.5*area.area and label[0] not in ('Antioch','Tripoli','Jerusalem')
 def period(job):
     folder,(year,first,last)=job
     window=WINDOW[folder]
@@ -419,8 +439,6 @@ def period(job):
         if area.is_empty:continue
         name=p['Name']
         if name=='Kingdom of Vaspurakan' and year==1025:name='Byzantine Empire' # annexed in 1022
-        # The source adds central and eastern Anatolia too early. Ankara was the eastern edge.
-        if name=='Ottoman Empire' and year<1395:area=area.intersection(box(20,34,33.2 if year<1380 else 34.5,46))
         label=KNOWN.get(name) or next(((en,de,0) for pattern,en,de in JOIN if re.search(pattern,name)),('','',0))
         if label[2]==5 and year<TRIBUTE.get(name,0):label=(*label[:2],0)
         if name=='Ghassanids':label=('Ghassanids','Ghassaniden',0)
@@ -446,10 +464,10 @@ def period(job):
         inside=cell.representative_point()
         owner=next((i for i,a in enumerate(owners) if a.contains(inside)),None)
         if owner is not None and cell.area>.004:cells[owner].append(cell)
-    tint,done,rows=[],[],[]
-    for (label,_),c in zip(areas,cells):
-        if not c:continue
-        area=unary_union(c)
+    done,rows,led=[],[],[]
+    kept=[(label,unary_union(c)) for (label,_),c in zip(areas,cells) if c]
+    exact,wide=[dict(zip(kept_keys,shapely.coverage_simplify(list(shapes),t))) for kept_keys,shapes in [zip(*kept)] for t in (.003,.024)]
+    for label,area in kept:
         near=area.buffer(.08)
         taken=collections.Counter(t for t,a in done if a.intersects(near))
         shade=min(range(3),key=lambda t:taken[t]);done.append((shade,area))
@@ -459,11 +477,16 @@ def period(job):
         if kind==9 or shown.area<(.02 if kind else .9):en=de=''
         # The middle of the widest place keeps the name on land.
         spot=shapely.maximum_inscribed_circle(shown.simplify(.05),tolerance=.1).coords[0]
-        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(area,.024,1000,.012)])
+        rows.append([en,de,round(spot[0],2),round(spot[1],2),0 if kind==9 else kind,shade,rings(wide[label],0,1000,.012),rings(exact[label],0,1000,.0003)])
+        if leads(label,area.intersection(land)):led.append(area.intersection(land))
     rows.sort(key=lambda r:r[4])
     names=[[en,de,*at(where)] for y,en,de,where in (l.split('|') for l in PROVINCES[folder].splitlines()) if int(y)==year]
+    arcs,refs=cut([r for row in rows for r in row[7]])
+    refs=iter(refs)
+    save(folder,str(year),dict(lines=arcs,realms=[[next(refs) for _ in row.pop()] for row in rows]))
+    cover=unary_union(led).buffer(.06,quad_segs=2).simplify(.03) if led and (folder=='ottoman')==(year>1453) else shapely.Polygon()
     print(folder,year,len(rows),'realms',flush=True)
-    return dict(year=year,first=first,last=last,realms=rows,provinces=names)
+    return dict(cover=rings(cover,0,1000,.02),year=year,first=first,last=last,realms=rows,provinces=names)
 
 def save(folder,name,data):
     out=root/'public'/folder;out.mkdir(exist_ok=True)
