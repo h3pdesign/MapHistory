@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {readFile} from 'node:fs/promises'
+import {access,readFile} from 'node:fs/promises'
 import {geoDistance} from 'd3-geo'
 import {voyageTrack,expeditionLeader} from './voyage.js'
 
@@ -50,6 +50,19 @@ test('archive routes have a source and bilingual information at each playable st
       assert.ok(geoDistance(f.geometry.coordinates,at(i).location)<1e-8,row.id)
       if(i)assert.ok(at(i-.4).location.every(Number.isFinite))
     })
+  }
+})
+test('every journey has a summary and main points in both languages, and pictures name their source',async()=>{
+  const {journeys,pictures,licences}=await read('explorers')
+  for(const {id} of rows){
+    assert.ok(journeys[id],id)
+    const [key,en,de,...points]=journeys[id]
+    assert.ok(en&&de&&points[0].length>=3&&points[0].length===points[1].length,id)
+    if(key)assert.ok(pictures[key],id)
+  }
+  for(const [key,[file,,licence,en,de]] of Object.entries(pictures)){
+    assert.ok(file&&en&&de&&licences[licence],key)
+    for(const size of ['','-s'])await access(new URL('../public/expeditions/portraits/'+key+size+'.webp',import.meta.url))
   }
 })
 test('expedition searches combine accent-insensitive terms with departure periods',async()=>{

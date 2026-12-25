@@ -1,6 +1,7 @@
 import {createElement,Play,X,Search,Download} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {download} from './export.js'
+import {explorers,face,summary} from './explorers.js'
 
 const text=(en,de)=>language==='de'?de:en
 export const dates=years=>language==='de'?years.replace('BCE','v. Chr.').replace('c. ','ca. '):years
@@ -67,7 +68,7 @@ export function catalogue(openRoute,showRoutes){
     mode.setAttribute('aria-label',text('Journey type','Reiseart'))
     map.textContent=text('Show on map','Auf Karte zeigen')
   }
-  let rows,matches=[],revision=0,offset=0
+  let rows,about,matches=[],revision=0,offset=0
   function page(){
     q('.moreRoutes')?.remove()
     const fragment=document.createDocumentFragment()
@@ -75,6 +76,9 @@ export function catalogue(openRoute,showRoutes){
       const button=document.createElement('button')
       button.className='archiveRow'
       button.innerHTML='<time></time><span><strong></strong><small></small></span>'+icon(Play)
+      const known=about?.journeys[row.id]
+      if(known)button.querySelector('span').append(Object.assign(document.createElement('p'),{textContent:summary(known)}))
+      button.prepend(known&&about.pictures[known[0]]?face(known[0]):document.createElement('i'))
       button.querySelector('time').textContent=dates(row.years)
       button.querySelector('strong').textContent=row.people
       button.querySelector('small').textContent=row[language]+' · '+row.count+text(' stops',' Stationen')
@@ -155,6 +159,8 @@ export function catalogue(openRoute,showRoutes){
         const pages=manifest.pages
         regions=manifest.regions
         filters()
+        // The archive works without the pictures and summaries too.
+        about=await explorers().catch(error=>console.error(error))
         const index=[]
         for(let i=0;i<pages;i++)index.push(...await (await load('index-'+i+'.json')).json())
         rows=index
