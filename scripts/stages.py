@@ -29,7 +29,7 @@ House of Wittelsbach|Wittelsbach|Wittelsbach
 Republic of Pisa|Pisa|Pisa
 Ahi Republic|Ahis of Ankara|Achis von Ankara
 County of Holland|Holland|Holland
-House of Ascania|Ascania|Askanien
+House of Ascania|Wettin lands|Wettinische Länder
 Kartids|Kartids|Kartiden
 Blue Horde|Golden Horde|Goldene Horde
 White Horde|White Horde|Weiße Horde

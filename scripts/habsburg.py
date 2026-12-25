@@ -1,9 +1,10 @@
-"""Build the lands of the Habsburgs in twenty-one stages from 1265 to 1914, and the towns of their map.
+"""Build the lands of the Habsburgs in thirty-nine stages from 1265 to 1914, and the towns of their map.
 
-Usage: python3 scripts/habsburg.py SOURCES   (needs NumPy and Shapely 2.1, takes a few minutes; years of stages after SOURCES build only these)
+Usage: python3 scripts/habsburg.py SOURCES   (needs NumPy and Shapely 2.1, takes about ten minutes; years of stages after SOURCES build only these)
 
 SOURCES holds the same files as for scripts/prussia.py, whose functions fit, round and write the borders:
-Cliopatria (stages before 1805), HistoGIS (from 1815) and Natural Earth. The stage of 1812 comes from public/napoleon.
+Cliopatria with the finer borders of scripts/europe.py (stages before 1805), HistoGIS (from 1815) and Natural Earth. The stage
+of 1812 comes from public/napoleon. Where Cliopatria differs from the dates in the literature, correct() mends it.
 Cliopatria draws the Habsburg lands as one or two areas. The lands of the Bohemian and the Hungarian crown are cut out
 of them along the borders that both kingdoms had before 1526. From 1815 every crown land has its own border.
 Writes public/habsburg, described in src/realmsMap.js.
@@ -31,25 +32,43 @@ key = [[0, 'Austrian lands', 'Österreichische Länder'], [1, 'Spain and the lan
 
 # Year of the borders, first and last year of the stage and its name.
 stages = [(int(a), int(b), int(c), en, de) for a, b, c, en, de in (row.split('|') for row in '''1265|1020|1277|Counts from the Aargau|Grafen aus dem Aargau
-1290|1278|1362|Austria and Styria|Österreich und Steiermark
-1400|1363|1476|Tyrol, Carinthia and Trieste|Tirol, Kärnten und Triest
-1500|1477|1515|Maximilian and Burgundy|Maximilian und Burgund
+1290|1278|1334|Austria and Styria|Österreich und Steiermark
+1352|1335|1362|Carinthia and Carniola|Kärnten und Krain
+1400|1363|1414|Tyrol and Trieste|Tirol und Triest
+1422|1415|1452|The Aargau lost|Verlust des Aargaus
+1453|1453|1457|Ladislaus, king of Bohemia and Hungary|Ladislaus, König von Böhmen und Ungarn
+1470|1458|1476|Bohemia and Hungary lost again|Böhmen und Ungarn wieder verloren
+1484|1477|1484|The Burgundian marriage|Die burgundische Heirat
+1490|1485|1490|Matthias Corvinus in Vienna|Matthias Corvinus in Wien
+1500|1491|1515|Maximilian I|Maximilian I.
 1524|1516|1525|Charles V|Karl V.
-1550|1526|1555|Bohemia and Hungary|Böhmen und Ungarn
-1590|1556|1647|Two lines, Madrid and Vienna|Zwei Linien, Madrid und Wien
-1680|1648|1698|After the Peace of Westphalia|Nach dem Westfälischen Frieden
-1700|1699|1700|Hungary won back|Ungarn zurückerobert
-1710|1701|1713|War of the Spanish Succession|Spanischer Erbfolgekrieg
+1530|1526|1539|Bohemia and Hungary|Böhmen und Ungarn
+1550|1540|1555|Milan won, Buda Ottoman|Mailand gewonnen, Ofen osmanisch
+1575|1556|1579|Two lines, Madrid and Vienna|Zwei Linien, Madrid und Wien
+1590|1580|1593|Portugal under the kings of Spain|Portugal unter den Königen Spaniens
+1610|1594|1639|The north lost to the Dutch|Der Norden an die Niederländer verloren
+1643|1640|1647|Portugal and Lusatia lost|Verlust von Portugal und der Lausitz
+1660|1648|1677|After the Peace of Westphalia|Nach dem Westfälischen Frieden
+1680|1678|1685|The Franche-Comté lost|Verlust der Freigrafschaft
+1688|1686|1698|Buda retaken|Ofen zurückerobert
+1700|1699|1700|Peace of Karlowitz|Frieden von Karlowitz
+1703|1701|1706|The Spanish line extinct|Die spanische Linie erloschen
+1710|1707|1713|War of the Spanish Succession|Spanischer Erbfolgekrieg
 1715|1714|1717|The Spanish inheritance|Das spanische Erbe
 1725|1718|1734|The greatest extent|Größte Ausdehnung
 1738|1735|1739|Naples and Sicily lost|Verlust von Neapel und Sizilien
 1760|1740|1771|Maria Theresa without Silesia|Maria Theresia ohne Schlesien
-1785|1772|1796|Galicia and Bukovina|Galizien und Bukowina
-1799|1797|1804|Venice for the Netherlands|Venedig statt der Niederlande
-1812|1805|1814|Defeated by Napoleon|Von Napoleon besiegt
-1850|1815|1858|Austrian Empire|Kaisertum Österreich
+1785|1772|1794|Galicia and Bukovina|Galizien und Bukowina
+1796|1795|1796|Kraków won, the Netherlands lost|Krakau gewonnen, Niederlande verloren
+1799|1797|1800|Venice for Milan and the Netherlands|Venedig für Mailand und die Niederlande
+1803|1801|1804|Tuscany exchanged for Salzburg|Salzburg statt der Toskana
+1807|1805|1808|Tyrol and Venice lost|Verlust von Tirol und Venedig
+1812|1809|1814|Cut off from the sea|Vom Meer abgeschnitten
+1820|1815|1845|Austrian Empire|Kaisertum Österreich
+1850|1846|1858|Kraków annexed, new crown lands|Krakau annektiert, neue Kronländer
 1865|1859|1866|Lombardy lost|Verlust der Lombardei
-1900|1867|1907|Austria-Hungary|Österreich-Ungarn
+1875|1867|1877|Austria-Hungary|Österreich-Ungarn
+1900|1878|1907|Bosnia occupied|Bosnien besetzt
 1914|1908|1918|Bosnia annexed, the last years|Bosnien annektiert, die letzten Jahre'''.split('\n'))]
 
 base.names.update({a: (b, c) for a, b, c in (row.split('|') for row in '''Crown of Castile|Castile|Kastilien
@@ -74,12 +93,19 @@ County of Savoy|Savoy|Savoyen
 Duchy of Savoy|Savoy|Savoyen
 House of Savoy|Savoy|Savoyen
 Kingdom of Sardinia|Sardinia-Piedmont|Sardinien-Piemont
+Duchy of Carinthia|Carinthia|Kärnten
+Duchy of Modena|Modena|Modena
+Kingdom of Etruria|Etruria|Etrurien
+Italian Republic|Italian Republic|Italienische Republik
+Kraków|Kraków|Krakau
 Principality of Wallachia|Wallachia|Walachei
 Kingdom of Serbia|Serbia|Serbien
 Moravian Serbia|Serbia|Serbien
 Kingdom of Bosnia|Bosnia|Bosnien
 Second Bulgarian Empire|Bulgaria|Bulgarien
 Eastern Hungarian Kingdom|Transylvania|Siebenbürgen
+Duchy of Parma|Parma|Parma
+John Zápolya|Hungary of John Zápolya|Ungarn des Johann Zápolya
 Cisalpine Republic|Cisalpine Republic|Cisalpinische Republik
 Helvetic Republic|Helvetic Republic|Helvetische Republik
 Revolutionary Roman Republic|Roman Republic|Römische Republik
@@ -106,25 +132,27 @@ United Kingdom of Great Britain and Ireland|United Kingdom|Vereinigtes Königrei
 Deutsches Reich|German Empire|Deutsches Reich'''.split('\n'))})
 
 # Crown lands of HistoGIS from 1815: name there, tint.
-crowns = dict(Böhmen=2, Mähren=2, schlesien=2, Ungarn=3, Kroatien=3, Siebenbürgen=3, Militärgrenze=3, Serbien=3, Slawonien=3, Fiume=3,
+crowns = dict(Böhmen=2, Mähren=2, schlesien=2, Illyrien=0, Ungarn=3, Kroatien=3, Siebenbürgen=3, Militärgrenze=3, Serbien=3, Slawonien=3, Fiume=3,
               Galizien=4, Bukowina=4, Lombard=4, Venet=4, Dalmatien=4, Bosni=4)
 # Names of lands with the first and last year in which they are shown.
-base.lands = [row.split('|') for row in '''1020 1362|Aargau|Aargau|8.2,47.4
+base.lands = [row.split('|') for row in '''1020 1414|Aargau|Aargau|8.2,47.4
 1020 1647|Sundgau|Sundgau|7.25,47.6
 1278 1918|Styria|Steiermark|15,47.3
-1335 1918|Carinthia|Kärnten|13.9,46.75
+1335 1808|Carinthia|Kärnten|13.9,46.75
+1809 1814|Carinthia|Kärnten|14.5,46.8
+1815 1918|Carinthia|Kärnten|13.9,46.75
 1335 1804|Carniola|Krain|14.6,45.95
 1363 1804|Tyrol|Tirol|11.4,47.2
 1368 1804|Breisgau|Breisgau|7.95,47.95
 1278 1918|Austria|Österreich|15.6,48.35
 1477 1555|Netherlands|Niederlande|4.9,51.9
-1477 1677|Franche-Comté|Freigrafschaft|6.1,47.1
-1516 1713|Castile|Kastilien|-4,41.4
-1516 1713|Aragon|Aragonien|-0.6,41.6
-1516 1713|Catalonia|Katalonien|1.6,41.8
-1516 1713|Andalusia|Andalusien|-4.8,37.4
+1493 1677|Franche-Comté|Freigrafschaft|6.1,47.1
+1516 1700|Castile|Kastilien|-4,41.4
+1516 1700|Aragon|Aragonien|-0.6,41.6
+1516 1700|Catalonia|Katalonien|1.6,41.8
+1516 1700|Andalusia|Andalusien|-4.8,37.4
 1526 1804|Moravia|Mähren|16.8,49.3
-1526 1740|Silesia|Schlesien|17,51
+1526 1739|Silesia|Schlesien|17,51
 1526 1804|Croatia|Kroatien|16,45.6
 1742 1918|Austrian Silesia|Österreichisch-Schlesien|17.7,49.95
 1699 1804|Slavonia|Slawonien|17.9,45.45
@@ -132,16 +160,14 @@ base.lands = [row.split('|') for row in '''1020 1362|Aargau|Aargau|8.2,47.4
 1718 1804|Banat|Banat|21.3,45.6
 1718 1739|Serbia|Serbien|20.7,44.2
 1718 1739|Lesser Wallachia|Kleine Walachei|23.7,44.6
-1772 1804|Galicia|Galizien|23.6,49.5
 1775 1918|Bukovina|Bukowina|25.7,47.95
-1797 1804|Venetia|Venetien|12,45.75
-1797 1804|Dalmatia|Dalmatien|16.3,43.85
 1815 1918|Bohemia|Böhmen|14.6,49.8
 1815 1918|Moravia|Mähren|16.8,49.3
 1815 1918|Galicia|Galizien|23.6,49.5
 1815 1918|Tyrol|Tirol|11.4,47
 1815 1918|Salzburg|Salzburg|13.2,47.4
 1815 1918|Carniola|Krain|14.6,45.95
+1805 1808|Salzburg|Salzburg|13.2,47.4
 1815 1918|Dalmatia|Dalmatien|16.3,43.85
 1815 1858|Lombardy|Lombardei|9.8,45.6
 1815 1866|Venetia|Venetien|12,45.75
@@ -149,7 +175,7 @@ base.lands = [row.split('|') for row in '''1020 1362|Aargau|Aargau|8.2,47.4
 1815 1918|Croatia-Slavonia|Kroatien-Slawonien|16.6,45.5
 1815 1866|Transylvania|Siebenbürgen|24.4,46.5
 1815 1880|Military Frontier|Militärgrenze|20.9,44.95
-1849 1860|Banat and Vojvodina|Banat und Woiwodschaft|20.6,45.7
+1846 1858|Banat and Vojvodina|Banat und Woiwodschaft|20.6,45.7
 1878 1918|Bosnia and Herzegovina|Bosnien und Herzegowina|17.8,44.2'''.split('\n')]
 # Rank, position, English and German name, kind, first year on the map if it was founded later.
 towns = [row.split('|') for row in '''0|16.373,48.208|Vienna|Wien|c|
@@ -308,12 +334,13 @@ def early(states, year, crown):
         area = cut(whole, *shapes)
         if area.is_empty: return
         whole = solid(whole - area)
+        if en and area.area < .05: return # slivers where two sources differ
         rows.append([area, en, de, where, tint])
     if year <= 1700: # up to then Spain and its lands
         if year >= 1516:
             africa = box(-13, 33, 12, 36.9) - box(-9.6, 35.95, -1.8, 38) - box(-2, 36.5, 0, 38)
             whole = solid(whole - africa)
-            if year == 1590: take('Portugal', 'Portugal', 1, (-8.1, 39.6), box(-10, 36.5, -6, 42.2) - spanish)
+            if year in (1590, 1610): take('Portugal', 'Portugal', 1, (-8.1, 39.6), box(-10, 36.5, -6, 42.2) - spanish)
             take('Spain', 'Spanien', 1, (-3.9, 40.2), spain[0])
             take('Sardinia', 'Sardinien', 1, (9, 40.1), box(7.9, 38.7, 10, 41.35))
             take('Sicily', 'Sizilien', 1, (14.2, 37.5), box(11.8, 36.5, 15.63, 38.4))
@@ -328,12 +355,15 @@ def early(states, year, crown):
         take('Naples', 'Neapel', 4, (15.6, 40.75), box(13, 37.9, 18.7, 42.9) - box(13, 37, 15.63, 38.4) - box(15.5, 42.3, 19, 43))
         take('Sicily', 'Sizilien', 4, (14.2, 37.5), box(11.8, 36.5, 15.63, 38.4))
         take('Sardinia', 'Sardinien', 4, (9, 40.1), box(7.9, 38.7, 10, 41.35))
-        take('Milan', 'Mailand', 4, (9.6, 45.2), milan - austria.buffer(.1))
+        if year < 1796: take('Milan', 'Mailand', 4, (9.6, 45.2), milan - austria.buffer(.1))
         if year > 1737: take('Tuscany', 'Toskana', 4, (11.2, 43.4), box(9.6, 42.2, 12.4, 44.2))
-    if year >= 1526:
+    if year == 1803: take('Salzburg', 'Salzburg', 4, (13.2, 47.4), salzburg.buffer(.001))
+    if year >= 1526 or year == 1453:
         take('Bohemia', 'Böhmen', 2, (14.6, 49.75), crown['Kingdom of Bohemia'].buffer(.12) - austria - crown['Kingdom of Hungary'])
+        if year < 1740: take('', '', 2, (0, 0), box(13.5, 50.4, 19.5, 52.5)) # Lusatia and the rims of Silesia
         if year in (1725, 1738): take('', '', 4, (0, 0), danube)
         take('Hungary', 'Ungarn', 3, (18.4, 48.1) if year < 1687 else (19.6, 47.2), crown['Kingdom of Hungary'].buffer(.12) - austria)
+        if year == 1453: take('Hungary', 'Ungarn', 3, (18.4, 48.1), box(15.9, 42, 18.5, 44.6)) # inland Dalmatia, then Croatian
         if year >= 1772: take('Galicia', 'Galizien', 4, (23, 49.6), box(18.9, 47.2, 27.5, 54))
         if year >= 1797:
             take('Venetia', 'Venetien', 4, (12, 45.75), box(10.6, 44.8, 13.75, 46.7) - austria)
@@ -349,7 +379,7 @@ def early(states, year, crown):
 
 def late(year):
     """Rows of a stage from 1815, with every crown land."""
-    day = {1850: '1850-11-01', 1865: '1865-06-01', 1900: '1900-11-01', 1914: '1914-01-01'}[year]
+    day = {1820: '1840-01-01', 1875: '1875-06-01', 1850: '1850-11-01', 1865: '1865-06-01', 1900: '1900-11-01', 1914: '1914-01-01'}[year]
     own, others = [], []
     for file in (source / 'histogis').glob('*.geojson'):
         data = json.load(open(file)); about = data['properties']; name, where = about['name'], about['source_name']
@@ -367,7 +397,16 @@ def late(year):
     label = {0: ('Austrian Empire', 'Kaisertum Österreich') if year < 1867 else ('Austria-Hungary', 'Österreich-Ungarn')}
     return [[area, *label.get(tint, ('', '')), (15.3, 47.75), tint] for area, tint in own] + others
 
-def around1812():
+def before1809(around):
+    """Austria between the treaties of Pressburg and Schönbrunn: without Tyrol, Further Austria and Venetia, but with Salzburg and
+    the lands on the Adriatic it had before 1797. The neighbours are those of 1812, where they had not yet joined France."""
+    old = states[1796]['Habsburg Monarchy'] - box(5, 42, 12.45, 45.5) - box(5, 45, 10.4, 49) - (crownland('Gefürstete Grafschaft Tirol mit dem Lande Vorarlberg').buffer(.03) - salzburg)
+    whole = solid(unary_union([p for p in parts(solid(old | salzburg)) if p.area > .02]))
+    early = [[states[1799]['Batavian Republic'], 'Holland', 'Holland', None, 8], [states[1799]['Revolutionary Roman Republic'], 'Papal States', 'Kirchenstaat', None, 7]]
+    # The later Illyrian Provinces on the coast belonged to the Kingdom of Italy.
+    return whole, early + [[r[0], 'Kingdom of Italy', 'Königreich Italien', None, r[4]] if r[1] in ('Illyrian Provinces', 'Kingdom of Italy') else r for r in around]
+
+def around1812(year):
     rows = []
     for area, (kind, en, de, x, y, *_) in base.drawn('napoleon', lambda n, head: str(n)).values():
         if area.intersects(core): rows.append([area, en, de, (x, y), 0 if en in ('Austria', 'Austrian Empire') else 6 + sum(map(ord, en)) % 6])
@@ -375,12 +414,82 @@ def around1812():
     # The same crowns as in 1850. Galicia and what remains is left over.
     first = [r for r in rows if r[4] == 0]
     whole = solid(unary_union([r[0] for r in first]))
+    around = [r for r in rows if r[4] != 0]
+    if year == 1807: whole, around = before1809(around)
     split = []
     for en, de, tint, where, area in (('Bohemia', 'Böhmen', 2, (14.6, 49.75), kingdoms['Kingdom of Bohemia'].buffer(.12) - austria - kingdoms['Kingdom of Hungary']), ('Hungary', 'Ungarn', 3, (19.6, 47.2), kingdoms['Kingdom of Hungary'].buffer(.12) - austria), ('Galicia', 'Galizien', 4, (23, 49.6), box(18.9, 47.2, 27.5, 54))):
         part = solid(whole & area); whole = solid(whole - part)
         split.append([part, en, de, where, tint])
     split.append([whole, 'Austrian Empire', 'Kaisertum Österreich', (14.8, 47.9), 0])
-    return split + [r for r in rows if r[4] != 0]
+    return split + around
+
+def crownland(name):
+    for file in (source / 'histogis').glob('*.geojson'):
+        data = json.load(open(file))
+        if data['properties']['name'] == name and 'Crownlands' in data['properties']['source_name']: return solid(shapely.make_valid(shape(data['geometry'])))
+    raise KeyError(name)
+
+def smooth(area, zone, by):
+    """Closes narrow slits and cuts narrow spurs inside a zone."""
+    near = area & zone
+    calm = near.buffer(by, quad_segs=3).buffer(-2 * by, quad_segs=3).buffer(by, quad_segs=3)
+    # The borders of the zone itself stay sharp.
+    return solid((area - zone) | (calm & zone.buffer(-.001)) | (near - zone.buffer(-by * 2)))
+
+def correct():
+    """Mends the borders of Cliopatria where they differ from the dates in the literature."""
+    # Carinthia went to the Counts of Tyrol in 1286, and they held Carniola too. Both became Habsburg in 1335.
+    s = states[1290]
+    s['House of Habsburg'] = solid(s['House of Habsburg'] | states[1265]['House of Habsburg'])
+    south = unary_union([crownland(n) for n in ('Herzogtum Kärnten', 'Herzogtum Krain', 'Küstenland')]).buffer(.03)
+    s['Duchy of Carinthia'] = solid(s['House of Habsburg'] & south)
+    s['House of Habsburg'] = solid(unary_union([p for p in parts(solid(s['House of Habsburg'] - south)) if p.area > .003]))
+    # The Aargau was Habsburg until 1415.
+    aargau = s['House of Habsburg'] & box(7.7, 47.15, 8.6, 47.65)
+    for year in (1352, 1400): states[year]['House of Habsburg'] = solid(states[year]['House of Habsburg'] | aargau)
+    # Before Matthias Corvinus took it, Austria had the borders of 1500.
+    s, later = states[1484], states[1500]['House of Habsburg']
+    lost = s['House of Habsburg'] - box(-12, 34, 9, 58) - later
+    s['House of Habsburg'] = solid((s['House of Habsburg'] & box(-12, 34, 9, 58)) | (later - box(-12, 34, 9, 58)))
+    s['Kingdom of Hungary'] = solid((s['Kingdom of Hungary'] | (lost & box(15.9, 45, 20, 50))) - s['House of Habsburg'])
+    # What the source calls Ascania is the land of the Wettins, electors of Saxony since 1423.
+    for year in (1453, 1470, 1484): states[year]['Electorate of Saxony'] = states[year].pop('House of Ascania')
+    # The border with the Ottomans has narrow spurs where the source divides river basins.
+    front = box(16, 44.2, 24, 49.2)
+    for year in (1550, 1575, 1590, 1610, 1643, 1660, 1680, 1688):
+        s = states[year]; name = 'Kingdom of Spain' if year == 1550 else 'Habsburg Monarchy'
+        before = s[name]; s[name] = smooth(before, front, .07)
+        s['Ottoman Empire'] = solid(s['Ottoman Empire'] | (before - s[name]))
+    # After Mohács King Ferdinand held Croatia with western and Upper Hungary, and John Zápolya the east. The source gives him Croatia only.
+    s, hungary = states[1530], states.pop(1539)['Kingdom of Hungary']
+    royal = solid(hungary & states[1550]['Kingdom of Spain'].buffer(.02))
+    s['Kingdom of Spain'] = solid(s['Kingdom of Spain'] | royal)
+    s['Ottoman Empire'] = solid(s['Ottoman Empire'] - hungary)
+    s['John Zápolya'] = solid((s.pop('Kingdom of Hungary') | hungary) - s['Kingdom of Spain'] - s['Ottoman Empire'])
+    # The Bishopric of Trent followed Tyrol all the time. The source leaves it out in some years.
+    trent = states[1590]['Habsburg Monarchy'] & box(10.3, 45.6, 12.1, 47)
+    for year in (1575, 1610, 1643): states[year]['Habsburg Monarchy'] = solid(states[year]['Habsburg Monarchy'] | trent)
+    # Parts of Naples and Sicily are missing in the source for 1610.
+    states[1610]['Iberian Union'] = solid(states[1610]['Iberian Union'] | states[1590]['Iberian Union'] & (box(13, 37.9, 19, 43) | box(11.8, 36, 15.7, 38.4)))
+    # The Bourbons of Naples and, from 1748, of Parma had states of their own beside Spain.
+    for year in (1738, 1760, 1785):
+        s = states[year]
+        for name, where in (('Kingdom of Naples', box(11.7, 36, 19, 43.2)), ('Duchy of Parma', box(9, 44.2, 10.9, 45.3))):
+            area = solid(s['Kingdom of Spain'] & where)
+            if area.is_empty: continue
+            s[name] = solid(s.get(name, area) | area)
+            s['Kingdom of Spain'] = solid(s['Kingdom of Spain'] - area)
+    # The Este ruled Modena until the French came.
+    este = solid(unary_union([p for p in parts(solid(states[1735]['Holy Roman Empire Minor States'] & box(10, 43.9, 11.5, 45.2))) if p.area > .1]))
+    for year in (1738, 1760, 1785):
+        s = states[year]; s['Duchy of Modena'] = este
+        s['Habsburg Monarchy'] = solid(unary_union([p for p in parts(solid(s['Habsburg Monarchy'] - este)) if p.area > .01]))
+    # Philip V of France received all of Spain in 1700. Vienna kept only its own lands until it won the war in Italy.
+    states[1703] = states[1700]
+    # Peace of Lunéville: Tuscany became Etruria. Its grand duke received Salzburg in 1803.
+    s = states[1803] = dict(states[1799])
+    tuscany = solid(s['Habsburg Monarchy'] & box(9.6, 42.2, 12.45, 44.6))
+    s.update({'Habsburg Monarchy': solid((s['Habsburg Monarchy'] - tuscany) | salzburg), 'Kingdom of Etruria': tuscany, 'Papal States': s.pop('Revolutionary Roman Republic'), 'Italian Republic': s.pop('Cisalpine Republic')})
 
 if __name__ == '__main__':
     years = [s[0] for s in stages]
@@ -388,19 +497,18 @@ if __name__ == '__main__':
     for f in feature_list('cliopatria'):
         about = f['properties']
         if about['Type'] != 'POLITY' or about['Name'][0] == '(': continue
-        for year in [y for y in years if y < 1805]+[1511]:
+        for year in [y for y in years if y < 1805 and y not in (1703, 1803)] + [1511, 1539, 1735]:
             if about['FromYear'] <= year <= about['ToYear']:
                 area = shape(f['geometry'])
                 if area.intersects(core): states.setdefault(year, {})[about['Name']] = solid(area) & window
     # Under its Polish kings Saxony is missing in the source.
-    for year in (1715, 1725, 1738):
+    for year in (1700, 1710, 1715, 1725, 1738):
         states[year]['Electorate of Saxony'] = states[1760].get('Electorate of Saxony', states[1680]['Electorate of Saxony'])
         states[year]['Polish-Lithuanian Commonwealth'] -= states[year]['Electorate of Saxony'].buffer(.1)
     if 'Electorate of Saxony' not in states[1760]:
         states[1760]['Electorate of Saxony'] = states[1725]['Electorate of Saxony']
         states[1760]['Polish-Lithuanian Commonwealth'] -= states[1760]['Electorate of Saxony'].buffer(.1)
-    # The source leaves out the old lands on the Aare in 1290, and keeps a Duchy of Milan in 1799.
-    states[1290]['House of Habsburg'] = solid(states[1290]['House of Habsburg'] | states[1265]['House of Habsburg'])
+    # The source keeps a Duchy of Milan in 1799.
     if 'Duchy of Milan' in states[1799]: states[1799]['Cisalpine Republic'] = solid(states[1799]['Cisalpine Republic'] | states[1799].pop('Duchy of Milan'))
     # The Emperor held Naples from 1707 and Sardinia from 1708. The source gives them to Spain until 1713.
     south = states[1710]['Kingdom of Spain'] & (box(13, 37.9, 18.7, 42.9) - box(13, 37, 15.63, 38.4) | box(7.9, 38.7, 10, 41.35))
@@ -409,13 +517,15 @@ if __name__ == '__main__':
     spanish = states[1550]['Kingdom of Spain'].buffer(.05)
     kingdoms = states.pop(1511)
     austria = solid(states[1500]['House of Habsburg'])
+    salzburg = crownland('Herzogtum Salzburg')
+    correct()
     lakes = unary_union([shape(f['geometry']).buffer(0) for f in feature_list('ne_10m_lakes') if f['properties']['scalerank'] <= 2]) & window
     land = unary_union([shape(f['geometry']).buffer(0) & window for f in feature_list('ne_10m_land')])
     land = unary_union([p for p in parts(land) if p.area > 4e-4]) - lakes
     chosen = [s for s in stages if not sys.argv[2:] or str(s[0]) in sys.argv[2:]]
     with ProcessPoolExecutor(4, mp_context=get_context('fork')) as pool:
         jobs = [(*s, None) for s in chosen]
-        rows = [pool.submit(late, s[0]) if s[0] > 1812 else pool.submit(around1812) if s[0] == 1812 else pool.submit(early, states[s[0]], s[0], kingdoms) for s in chosen]
+        rows = [pool.submit(late, s[0]) if s[0] > 1812 else pool.submit(around1812, s[0]) if s[0] > 1804 else pool.submit(early, states[s[0]], s[0], kingdoms) for s in chosen]
         rows = [r.result() for r in rows]
         for line in pool.map(base.build, [(job, r, None, land) for job, r in zip(jobs, rows)]): print(*line, flush=True)
     base.write('map', dict(tints=tints, key=key, usual=1914, own=OWN, stages=[list(s) for s in stages],
