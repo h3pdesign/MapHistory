@@ -65,12 +65,16 @@ final class AtlasModel {
         self.area=area
         eventQuery=query
         if query.isEmpty,let years=AtlasData.area(area)?.years {range=(years[0],years[1]);preset=true}
+        hush()
         self.look=look
         if let look {range=(look.from,max(look.from+1,look.to));preset=false}
         regionChart()
     }
-    init(journeys:String?) {
+    /// The journey that plays at the start.
+    @ObservationIgnored private var trip:String?
+    init(journeys:String?,trip:String?=nil) {
         discovery=true
+        self.trip=trip
         chart = .named("roberts1784")
         self.journeys=journeys
         tripKind=journeys ?? ""
@@ -92,6 +96,8 @@ final class AtlasModel {
         tune()
         if discovery {if journeys==nil {showCook()} else {show(found)}} else {home(jump:true)}
         if let event=events.first(where:{ $0.id==first }) {visit(event)}
+        if let journey=expeditions.first(where:{ $0.id==trip }) {play([journey])}
+        Task.detached(priority:.utility) {_=ArtData.shared}
         if let at=look?.at {camera.jump(lon:at[0],lat:at[1],zoom:40)}
         else if let v=look?.region.flatMap(AtlasData.area)?.view {camera.jump(lon:v[0],lat:v[1],zoom:v[2])}
         #if DEBUG
@@ -117,7 +123,7 @@ final class AtlasModel {
     /// True while the visible years are those with which the region opened.
     @ObservationIgnored private var preset=false
     private func openArea() {
-        closeEvent();endSail()
+        closeEvent();endSail();hush()
         // Years of the person's own choice stay in the view of all regions.
         if area != "A" || preset || range==nil {
             range=AtlasData.area(area)?.years.map { ($0[0],$0[1]) }
@@ -125,6 +131,17 @@ final class AtlasModel {
         }
         filterEvents();regionChart();home()
     }
+    /// The routes of every army and ship would lie over the works, so the theme of culture and art begins without them.
+    @ObservationIgnored private var quiet=false
+    @ObservationIgnored private var routesBefore=true
+    private func hush() {
+        guard (area==ArtData.mark) != quiet else {return}
+        quiet.toggle()
+        if quiet {routesBefore=routes}
+        routes = !quiet && (routesBefore || routes)
+    }
+    /// Works of art and music in the other themes. Off at first, as on the website.
+    var arts=false {didSet {closeEvent();filterEvents()}}
     var inventions=true {didSet {closeEvent();filterEvents()}}
     var kind="" {didSet {closeEvent();filterEvents()}}
     var highlights=false {didSet {closeEvent();filterEvents()}}
@@ -160,11 +177,14 @@ final class AtlasModel {
     private func filterEvents() {
         playing=false
         let region=AtlasData.area(area),layer=inventions || area=="9"
-        scope=events.filter { event in
-            let invention=event.groups.contains("9")
-            return (area=="A" || event.groups.contains(area) || invention && region?.covers(event)==true) && (layer || !invention) &&
+        func matching(_ arts:Bool)->[Event] {events.filter { event in
+            let invention=event.groups.contains("9"),work=event.groups==ArtData.mark
+            return (area=="A" || event.groups.contains(area) || (invention || work) && region?.covers(event)==true) && (layer || !invention) && (arts || !work) &&
                 (kind.isEmpty || event.category==kind || kind=="b" && event.category=="w") && (!highlights || event.importance==2) && Archive.matches(event.terms,eventQuery)
-        }
+        }}
+        scope=matching(arts || area==ArtData.mark)
+        // A search for a painter or composer finds the works even while the switch is off.
+        if scope.isEmpty,!eventQuery.trimmingCharacters(in:.whitespaces).isEmpty {scope=matching(true)}
         if let r=range,scope.isEmpty || r.1<extent.0 || r.0>extent.1 {range=nil}
         slice()
     }
@@ -283,9 +303,9 @@ final class AtlasModel {
     func ties(of event:Event)->[(event:Event,reason:[String])] {
         (Connections.of(event)?.ties ?? []).compactMap { tie in events.first { $0.id==tie.id }.map { ($0,tie.reason) } }.sorted { $0.0.year<$1.0.year }
     }
-    /// The other regions to which an invention belongs.
+    /// The other regions to which an invention or a work of art belongs.
     static func themes(of event:Event,except area:String="")->[AtlasData.Area] {
-        guard event.groups.contains("9") else {return []}
+        guard event.groups.contains("9") || event.groups.contains(ArtData.mark) else {return []}
         return event.groups.filter { !"AUMn9".contains($0) && String($0) != area }.compactMap { AtlasData.area(String($0)) }
     }
     /// Leads from the card of an event to another one, or to the same one in another region.
@@ -295,6 +315,7 @@ final class AtlasModel {
         if !scope.contains(where:{ $0.id==event.id }) {
             eventQuery="";kind="";highlights=false
             if event.groups.contains("9") {inventions=true}
+            if event.groups==ArtData.mark {arts=true}
             if !scope.contains(where:{ $0.id==event.id }) {area="A"}
         }
         let (low,high)=span

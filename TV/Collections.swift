@@ -27,14 +27,16 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions,rulers(FamilyTrees.Start),expeditions(String?),battles,battle(String),city(String),maps(String?),research(String?),questions
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions,rulers(FamilyTrees.Start),art(ArtStart),expeditions(String?),journey(String),battles,battle(String),city(String),maps(String?),research(String?),questions
 
     @MainActor @ViewBuilder var page:some View {
         switch self {
         case .history(let area,let chart,let query,let event,let look): AtlasTV(area:area,chart:chart,query:query,event:event,look:look)
         case .inventions: InventionsPage()
         case .rulers(let start): FamilyTV(start:start)
+        case .art(let start): ArtTV(start:start)
         case .expeditions(let type): AtlasTV(journeys:type)
+        case .journey(let id): AtlasTV(journeys:"",trip:id)
         case .battles: BattlesTV()
         case .battle(let id): if let battle=BattleInfo.all.first(where:{ $0.id==id }) {BattleTV(battle)}
         case .city(let id): NeedsPro(title:CityPlan.title(id)) {CityTV(id)}
@@ -45,14 +47,30 @@ enum Destination: Hashable {
     }
 }
 
+/// What scripts/tv-collections.mjs takes over from the start page of the website.
+struct StartData: Decodable, Sendable {
+    struct War:Decodable,Sendable {let name,short:[String];let tone:String;let ids:[String]}
+    struct Journeys:Decodable,Sendable {
+        struct Row:Decodable,Sendable {let id,years:String;let name:[String]}
+        let name:[String];let tone:String;let rows:[Row]
+    }
+    let entries:Int
+    let wars:[War]
+    let journeys:[Journeys]
+    static let shared:StartData?=CollectionFiles.read("start")
+}
+
 /// The sections of the start page, in the order and with the entries of the website (src/start.js).
 struct Section: Identifiable {
     struct Entry:Identifiable {
         let title:[String]
+        var years:[String]?=nil
         let route:Destination
         var id:Destination {route}
         var pro:Bool {if case .city=route {true} else {false}}
     }
+    /// A coloured group of entries. One of them is open.
+    struct Tab {let name:[String];let tone:String;let entries:[Entry]}
     let id:String
     var kicker:[String]?=nil
     let title:[String]
@@ -60,31 +78,76 @@ struct Section: Identifiable {
     let text:[String]
     let route:Destination
     let entries:[Entry]
+    var tabs:[Tab]=[]
+    /// The group that is open at the start.
+    var first=0
 
-    @MainActor static let all:[Section]=[history,expeditions,battles,maps,research,genealogy]
+    @MainActor static let all:[Section]=[history,expeditions,battles,maps,genealogy,art,music,weimar,research]
 
     @MainActor private static var history:Section {
-        let sheets:[(String,[String])]=[("spruner500",["Map c. 500","Karte ca. 500"]),("janvier1762",["Map 1762","Karte 1762"]),("europe1812",["Map 1812","Karte 1812"]),
-                                        ("sduk1844",["Map 1844","Karte 1844"]),("rand1912",["Map 1912","Karte 1912"])]
-        // The wide regions first, then a choice from each period. The rest is in the list of regions.
-        let regions=(AtlasData.groups[0].areas+["E","R","G","V"].compactMap(AtlasData.area)).map { Entry(title:$0.name,route:.history(area:$0.id)) }
+        let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
+        let wide=AtlasData.groups[0].areas.map { Entry(title:$0.name,route:.history(area:$0.id)) }
         let cities=CityPlan.all.map { Entry(title:CityPlan.title($0),route:.city($0)) }
-        let maps=sheets.map { Entry(title:$0.1,route:.history(area:"U",chart:$0.0)) }
+        let groups=AtlasData.groups.dropFirst().map { group in
+            Tab(name:group.name,tone:group.tone ?? "#116654",entries:group.areas.map { Entry(title:$0.name,years:$0.time.map(Self.years),route:.history(area:$0.id)) })
+        }
+        let maps=Tab(name:["Old maps","Alte Karten"],tone:"#5d6470",entries:sheets.map { sheet in
+            Entry(title:["Europe "+sheet.1,"Europa "+Lang(de:true).date(sheet.1)],years:[sheet.2,sheet.2],route:.history(area:"U",chart:sheet.0))
+        })
         return Section(id:"history",title:["History of the World","Weltgeschichte"],
                        text:["Battles, politics, nature, inventions, people and culture on a globe with a timeline.","Schlachten, Politik, Natur, Erfindungen, Menschen und Kultur auf einem Globus mit Zeitleiste."],
-                       route:.history(area:"A"),entries:[Entry(title:["All inventions","Alle Erfindungen"],route:.inventions)]+cities+regions+maps)
+                       route:.history(area:"A"),entries:[Entry(title:["All inventions","Alle Erfindungen"],route:.inventions)]+cities+wide,tabs:groups+[maps])
+    }
+    /// Years of a theme, such as "221 BCE – 220" or "1839 to today", as spanText() of src/start.js writes them.
+    private static func years(_ span:[Int])->[String] {
+        let (from,to)=(span[0],span[1])
+        return [Lang(de:false),Lang(de:true)].map { tr in
+            func before(_ y:Int)->String {(y <= -10000 ? tr.number(-y):String(-y))+tr(" BCE"," v. Chr.")}
+            let first=from<0 ? before(from):String(from)
+            if to>=2020 {return first+tr(" to today"," bis heute")}
+            return from<0 && to<0 ? String(-from)+"–"+before(to):from<0 ? first+" – "+String(to):from==to ? first:"\(from)–\(to)"
+        }
     }
     @MainActor private static var expeditions:Section {
         let journeys=[Entry(title:["Cook and Forster","Cook und Forster"],route:.expeditions(nil)),Entry(title:["All expeditions","Alle Expeditionen"],route:.expeditions(""))]
         let types=AtlasModel.kinds.dropFirst().map { Entry(title:$0.name,route:.expeditions($0.id)) }
+        let groups=(StartData.shared?.journeys ?? []).map { group in
+            Tab(name:group.name,tone:group.tone,entries:group.rows.map { Entry(title:$0.name,years:[$0.years,Lang(de:true).date($0.years)],route:.journey($0.id)) })
+        }
         return Section(id:"expeditions",title:["Discovering the World","Discovering the World"],
-                       text:["Voyages by sea, river, land and ice. Follow a journey stop by stop or compare several.","Reisen über See, Flüsse, Land und Eis. Einer Reise von Station zu Station folgen oder mehrere vergleichen."],
-                       route:.expeditions(nil),entries:journeys+types)
+                       text:["Voyages by sea, river, land, ice and air. Follow a journey stop by stop or compare several.","Reisen über See, Flüsse, Land, Eis und durch die Luft. Einer Reise von Station zu Station folgen oder mehrere vergleichen."],
+                       route:.expeditions(nil),entries:journeys+types,tabs:groups,first:2)
     }
     private static var battles:Section {
-        Section(id:"battles",title:["Battles","Schlachten"],
-                text:["Printed plans, real terrain and the sea, animated phase by phase.","Gedruckte Pläne, echtes Gelände und See, Phase für Phase animiert."],
-                route:.battles,entries:BattleInfo.all.map { b in Entry(title:b.name.map { "\(b.year) "+$0 },route:.battle(b.id)) })
+        // Wars with few battles share a group.
+        let wars=StartData.shared?.wars ?? [],battle=Dictionary(uniqueKeysWithValues:BattleInfo.all.map { ($0.id,$0) })
+        func entries(_ ids:[String])->[Entry] {ids.compactMap { battle[$0] }.map { Entry(title:$0.name,years:[String($0.year),String($0.year)],route:.battle($0.id)) }}
+        let late=wars.filter { (battle[$0.ids[0]]?.year ?? 0)>1865 },years=late.flatMap(\.ids).compactMap { battle[$0]?.year }
+        var groups=wars.filter { w in !late.contains { $0.ids==w.ids } }.map { Tab(name:$0.short,tone:$0.tone,entries:entries($0.ids)) }
+        if let from=years.min(),let to=years.max() {groups.append(Tab(name:["\(from)–\(to)","\(from)–\(to)"],tone:late[0].tone,entries:entries(late.flatMap(\.ids))))}
+        return Section(id:"battles",title:["Battles","Schlachten"],
+                text:["Old plans, real terrain and the open sea, animated phase by phase.","Alte Pläne, echtes Gelände und offene See, Phase für Phase animiert."],
+                route:.battles,entries:[Entry(title:["All battles","Alle Schlachten"],route:.battles)],tabs:groups,first:3)
+    }
+    private static var art:Section {
+        Section(id:"art",title:["Art","Kunst"],
+                text:["Paintings, sculptures and their artists, from ancient Greece to 1860.","Gemälde, Skulpturen und ihre Künstler, vom antiken Griechenland bis 1860."],
+                route:.art(.init()),entries:[
+                    Entry(title:["Artworks","Kunstwerke"],route:.art(.init())),Entry(title:["All artists","Alle Künstler"],route:.art(.init(mode:"artist"))),
+                    Entry(title:["Leonardo da Vinci","Leonardo da Vinci"],route:.art(.init(person:"leonardo"))),Entry(title:["Works on the map","Werke auf der Karte"],route:.history(area:ArtData.mark))])
+    }
+    private static var music:Section {
+        Section(id:"music",title:["Music","Musik"],
+                text:["Composers and musicians with portraits, main works and music to hear.","Komponisten und Musiker mit Bildnissen, Hauptwerken und Hörproben."],
+                route:.art(.init(mode:"musician")),entries:[Entry(title:["All musicians","Alle Musiker"],route:.art(.init(mode:"musician")))]+[
+                    ("Johann Sebastian Bach","bach"),("Wolfgang Amadeus Mozart","mozart"),("Ludwig van Beethoven","beethoven")].map { Entry(title:[$0.0,$0.0],route:.art(.init(person:$0.1))) })
+    }
+    private static var weimar:Section {
+        let times:[(Int,Int,[String])]=[(1775,1788,["The court of the Muses","Der Musenhof"]),(1789,1795,["Goethe finds Schiller","Goethe findet Schiller"]),
+                                        (1796,1805,["Romantics in Jena","Romantiker in Jena"]),(1816,1832,["Visitors for old Goethe","Besuch beim alten Goethe"])]
+        return Section(id:"weimar",title:["Goethe, Schiller and their circle","Goethe, Schiller und ihr Kreis"],
+                       text:["Who met whom, where and when: poets, thinkers and scholars, with their stories.","Wer wen wo und wann traf: Dichter, Denker und Gelehrte, mit ihren Geschichten."],
+                       route:.history(area:"ŵ"),entries:times.map { time in Entry(title:time.2,years:["\(time.0)–\(time.1)","\(time.0)–\(time.1)"],route:.history(area:"ŵ",look:.init(from:time.0,to:time.1))) })
     }
     private static var maps:Section {
         Section(id:"maps",title:["Regional maps in 3D","Regionale Karten in 3D"],
@@ -122,6 +185,7 @@ struct CollectionHome: View {
         let parts=(UserDefaults.standard.string(forKey:"open") ?? "").split(separator:"/")
         if parts.first=="inventions" {return [.inventions]}
         if parts.first=="genealogy" {return [.rulers(.init(person:UserDefaults.standard.string(forKey:"person"),throne:parts.count>1 ? String(parts[1]):nil))]}
+        if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person")))]}
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
             guard parts.count>1 else {return [section.route]}
             return [section.id=="battles" ? .battle(String(parts[1])):CityPlan.all.contains(String(parts[1])) ? .city(String(parts[1])):Int(parts[1]).map { section.entries[$0].route } ?? section.route]
@@ -158,6 +222,8 @@ struct CollectionHome: View {
         "Ice of both poles · HadISST © British Crown Copyright, Met Office, Open Government Licence. TermPicks, CC BY 4.0. Greene et al. 2022, MIT. © OpenStreetMap contributors, ODbL.",
         "Portraits of the travellers · Wikimedia Commons, with author and licence beside each picture.",
         "Rulers and family trees · Wikidata, CC0. Portraits: Wikimedia Commons, with author and licence beside each picture. Cover: portraits in the public domain.",
+        "Art and music · Wikidata, CC0. Pictures: Wikimedia Commons, with author and licence below each picture.",
+        "Goethe, Schiller and their circle · Wikidata, CC0. Deutsche Biographie. Portraits: Wikimedia Commons, with author and licence at each person.",
         "Music · The British Grenadiers: US Army Strings. US Marine Band and discs of 1910 to 1923 from the National Jukebox, Library of Congress. Old notes from the music21 corpus, sounds from MuseScore General, MIT licence. New pieces: MapHistory. Their melodies are invented and are no evidence of how a period sounded."
     ]
     var body: some View {
@@ -224,7 +290,7 @@ private struct StartHeader: View {
     @Binding var credits:Bool
     @Binding var pro:Bool
     let search:(String)->Void
-    private static let entries=(CollectionFiles.read("start") as [String:Int]?)?["entries"] ?? 0
+    private static let entries=StartData.shared?.entries ?? 0
     @State private var query=""
     @State private var picture:UIImage?
     @AppStorage("languageDE") private var de=Lang.preferred
@@ -272,6 +338,7 @@ private struct SectionRow: View {
     let section:Section
     let tr:Lang
     @State private var cover:UIImage?
+    @State private var open:Int?
     var body: some View {
         HStack(alignment:.top,spacing:48) {
             NavigationLink(value:section.route) {
@@ -282,16 +349,61 @@ private struct SectionRow: View {
                 Text(tr(section.title)).font(.story(42))
                 if let lead=section.lead {Text(tr(lead)).font(.label)}
                 Text(tr(section.text)).font(.copy).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
-                Flow(spacing:14) {
-                    ForEach(section.entries) { entry in
-                        NavigationLink(value:entry.route) {HStack(spacing:12) {Text(tr(entry.title));if entry.pro {ProMark()}}}.buttonStyle(.tv).accessibilityIdentifier(section.id+"-entry")
-                    }
-                }.padding(.top,10)
+                list(section.entries).padding(.top,10)
+                if !section.tabs.isEmpty {
+                    let i=min(open ?? section.first,section.tabs.count-1),tab=section.tabs[i]
+                    Flow(spacing:12) {
+                        ForEach(section.tabs.indices,id:\.self) { n in
+                            Button {open=n} label: {HStack(spacing:12) {Text(tr(section.tabs[n].name));Text("\(section.tabs[n].entries.count)").font(.small).opacity(0.75)}}
+                                .buttonStyle(TabButton(tone:Color(hex:section.tabs[n].tone),on:n==i)).accessibilityAddTraits(n==i ? .isSelected:[]).accessibilityIdentifier(section.id+"-tab")
+                        }
+                    }.padding(.top,18).focusSection()
+                    list(tab.entries,tone:Color(hex:tab.tone)).padding(.top,4)
+                }
             }.frame(maxWidth:.infinity,alignment:.leading)
         }.focusSection()
         .task {
+            guard cover==nil else {return}
             let file="start-"+section.id+".webp"
             cover=await Task.detached {CollectionFiles.image(file,limit:1100)}.value
+        }
+    }
+    private func list(_ entries:[Section.Entry],tone:Color?=nil)->some View {
+        Flow(spacing:14) {
+            ForEach(entries) { entry in
+                NavigationLink(value:entry.route) {
+                    HStack(spacing:12) {
+                        if let tone {Circle().fill(tone).frame(width:12,height:12)}
+                        Text(tr(entry.title))
+                        if let years=entry.years {Text(tr(years)).font(.small).opacity(0.7)}
+                        if entry.pro {ProMark()}
+                    }
+                }.buttonStyle(.tv).accessibilityIdentifier(section.id+"-entry")
+            }
+        }.focusSection()
+    }
+}
+
+/// The button of a coloured group: filled while the group is open.
+private struct TabButton: ButtonStyle {
+    let tone:Color
+    let on:Bool
+    func makeBody(configuration:Configuration)->some View {Face(tone:tone,on:on,configuration:configuration)}
+    private struct Face: View {
+        let tone:Color
+        let on:Bool
+        let configuration:Configuration
+        @Environment(\.isFocused) private var focused
+        var body: some View {
+            let shape=Capsule()
+            configuration.label.font(.label).lineLimit(1)
+                .foregroundStyle(on || focused ? .white:tone)
+                .padding(.horizontal,24).frame(minHeight:58)
+                .background(on || focused ? tone:tone.opacity(0.1),in:shape)
+                .overlay {shape.strokeBorder(focused ? Color.white:tone.opacity(on ? 1:0.4),lineWidth:focused ? 4:1.5)}
+                .shadow(color:.black.opacity(focused ? 0.35:0),radius:12,y:6)
+                .scaleEffect(configuration.isPressed ? 0.98:focused ? 1.06:1)
+                .animation(.easeOut(duration:0.15),value:focused)
         }
     }
 }

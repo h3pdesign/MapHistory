@@ -242,17 +242,6 @@ final class BattleModel {
 
 /// All battles of the theme, as cards.
 struct BattlesTV: View {
-    /// The groups in their order, as in src/napoleon.js. A war without a battle is left out.
-    private static var wars:[(name:[String],fits:(BattleInfo)->Bool)] {[
-        (["Thirty Years’ War","Dreißigjähriger Krieg"],{ $0.year<1649 }),
-        (["Napoleonic battles at sea","Napoleonische Schlachten zur See"],{ ($0.sea ?? false) && !($0.apart ?? false) && $0.year<1816 }),
-        (["Other naval battles, 1799–1815","Weitere Seeschlachten, 1799–1815"],{ ($0.apart ?? false) && $0.year<1816 }),
-        (["Napoleonic battles on land","Napoleonische Schlachten an Land"],{ !($0.sea ?? false) && $0.year>1790 && $0.year<1816 }),
-        (["American Civil War","Amerikanischer Bürgerkrieg"],{ $0.year>1860 && $0.year<1866 }),
-        (["Franco-Prussian War","Deutsch-Französischer Krieg"],{ $0.year==1870 }),
-        (["First World War","Erster Weltkrieg"],{ $0.year>1913 && $0.year<1919 }),
-        (["Second World War","Zweiter Weltkrieg"],{ $0.year>1938 && $0.year<1946 })
-    ]}
     @AppStorage("languageDE") private var de=Lang.preferred
     private var tr:Lang {Lang(de:de)}
     var body: some View {
@@ -266,17 +255,17 @@ struct BattlesTV: View {
                 }
                 Text(tr("Battles on printed plans, real terrain and the sea. Choose one to follow it phase by phase.","Schlachten auf gedruckten Plänen, echtem Gelände und See. Eine auswählen und Phase für Phase verfolgen.")).font(.copy).foregroundStyle(Color.quiet)
                 TonePicker(tr:tr).frame(width:520).padding(.bottom,20)
-                ForEach(Self.wars.filter { BattleInfo.all.contains(where:$0.fits) },id:\.name[0]) { war in
+                ForEach(StartData.shared?.wars ?? [],id:\.tone) { war in
                     Text(tr(war.name)).font(.story(36))
-                    cards(war.fits).padding(.bottom,36)
+                    cards(war.ids).padding(.bottom,36)
                 }
             }.padding(.horizontal,90).padding(.vertical,60)
         }.foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
             .onAppear {Music.shared.set(Music.Scene(area:"w",from:1800,to:1815))}
     }
-    private func cards(_ fits:@escaping (BattleInfo)->Bool)->some View {
+    private func cards(_ ids:[String])->some View {
                 LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:40,alignment:.top),count:3),spacing:44) {
-                    ForEach(BattleInfo.all.filter(fits)) { battle in
+                    ForEach(BattleInfo.all.filter { ids.contains($0.id) }) { battle in
                         NavigationLink(value:Destination.battle(battle.id)) {
                             CoverCard(image:battle.id+"-thumb.webp",kicker:tr(battle.date),title:tr(battle.name),text:[tr(battle.place),tr(battle.outcome)],toned:true)
                         }.buttonStyle(CoverButton()).accessibilityLabel(tr(battle.name))

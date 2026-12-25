@@ -37,7 +37,7 @@ struct MapPicture: @unchecked Sendable {
 /// A button, key or text that a map adds to the panel, or a part of the card of a town or route.
 struct MapPart: Decodable, Equatable, Sendable {
     let tag:String
-    let kind,text,tone:String?
+    let kind,text,tone,file:String?
     let on:Bool?
     let press,image:Int?
     let parts:[MapPart]?

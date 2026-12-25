@@ -5,7 +5,8 @@ import {category,colors,period,periods,shapes as pictograms,sitePeriod} from '..
 import {readDEM,readDetail} from '../src/geo.js'
 import {fromGrid} from '../src/relief.js'
 import {deflateRawSync} from 'node:zlib'
-import {battles,loadBattle} from '../src/battles/index.js'
+import {battles,loadBattle,wars} from '../src/battles/index.js'
+import {journeyGroups} from '../src/startJourneys.js'
 import {fleetOf} from '../src/fleet.js'
 import {demCredit} from '../src/export.js'
 import {bases,coarse,fromCatalogue,fromRegister,groups} from '../src/researchData.js'
@@ -74,8 +75,8 @@ for(const {name} of (await readdir('public',{withFileTypes:true})).filter(f=>f.i
   await mkdir(out+'/'+name,{recursive:true})
   for(const entry of await readdir('public/'+name,{withFileTypes:true})){
     if(entry.name.endsWith('.json'))await copy(name+'/'+entry.name)
-    // The finer railways lie one folder deeper.
-    if(name==='railways'&&entry.isDirectory()){
+    // The finer railways and the pictures of art and music lie one folder deeper.
+    if(['railways','art'].includes(name)&&entry.isDirectory()){
       await mkdir(out+'/'+name+'/'+entry.name,{recursive:true})
       for(const file of await readdir('public/'+name+'/'+entry.name))await copy(name+'/'+entry.name+'/'+file)
     }
@@ -176,6 +177,21 @@ await save('connections',linked)
 const rows=[]
 for(const file of (await readdir('public/history')).filter(f=>/^index-\d+\.json$/.test(f)).sort((a,b)=>parseInt(a.slice(6))-parseInt(b.slice(6))))rows.push(...await load('public/history/'+file))
 const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/inventions/browse.json')
+// Art and music. Every work and piece knows its event, and whether it only belongs to the theme of culture and art.
+{
+  const {licences,museums,people,works,pieces}=await load('public/art/art.json')
+  const picture=p=>p&&{author:p[1],licence:licences[p[2]][0]}
+  const common=(x,by)=>{
+    const title=x.e||x.y+' '+(by.startsWith('anon-')?'':people[by].n[0]+': ')+x.n[0],cut=title.indexOf(' '),event=known.get(title.slice(0,cut)+title.slice(cut+1))
+    if(!event)throw Error('No event for '+title)
+    return {by,event,only:rows[event-1][2]==='œ'||undefined,year:x.y,about:x.ca?true:undefined,name:x.n,text:x.t}
+  }
+  await save('art/art',{
+    people:Object.entries(people).map(([id,p])=>({id,kind:p.kind,period:p.period,name:p.n,born:p.b,died:p.d,text:p.t,picture:picture(p.p),listen:p.listen})),
+    works:works.map(w=>({id:w.id,...common(w,w.by),picture:picture(w.p),museum:museums[w.m]&&{name:museums[w.m].n,city:museums[w.m].c}})),
+    pieces:pieces.map(p=>common(p,p.by))
+  })
+}
 // The family trees: the data, the layout of the website as a plain script and the colours of the houses.
 const trees=await readFile('src/familyTree.js','utf8'),tones=(await readFile('src/genealogy.js','utf8')).match(/^const tones=(\[.*\])$/m)
 if(!tones||/^import /m.test(trees))throw Error('Family trees not found as expected')
@@ -206,9 +222,14 @@ await save('rulers',Object.fromEntries(Object.entries(await load('public/genealo
 })))
 await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name})),periods:browse.periods.map(([from,to,...name])=>({from,to,name})),
   items:browse.inventions.map(([year,name,,subject,words])=>({id:known.get(year+name),subject,words}))})
-await save('start',{entries:(await load('public/history/manifest.json')).count})
+// The start page with the coloured groups of the website. Wars with few battles share a group there.
+{
+  const all=wars.map(({name,short,tone,fits})=>({name:pair(name),short:short||pair(name),tone,ids:battles.filter(fits).map(b=>b.id)})).filter(w=>w.ids.length)
+  await save('start',{entries:(await load('public/history/manifest.json')).count,wars:all,
+    journeys:journeyGroups.map(({name,tone,rows})=>({name,tone,rows:rows.map(([id,years,en,de=en])=>({id,years,name:[en,de]}))}))})
+}
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
-for(const id of ['header','history','expeditions','battles','maps','research','genealogy'])await copy('start/'+id+'.webp','start-'+id+'.webp')
+for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await save('symbols',{
   categories:Object.entries(colors).map(([id,color])=>({id,title:pair(id),color,shape:pictograms[id]})),
   periods:Object.entries(periods).map(([id,[,,color]])=>({id,title:pair(id),color}))

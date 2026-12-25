@@ -31,9 +31,9 @@ for(const city of cities)delete city.relief
 
 // What the app needs before the first map: regions, maps and how close the view may come. Written by scripts/tv-maps.mjs.
 export const info=()=>({
-  groups:areaGroups.map(({name,areas})=>({name,areas:areas.map(({id,name,view,years})=>{
+  groups:areaGroups.map(({name,tone,areas,spans})=>({name,tone,areas:areas.map(({id,name,view,years},i)=>{
     const entry=entries.find(m=>m.area?.id===id)
-    return {id,name,view,years,map:entry?.load&&entry.id,box:entry?.box,span:entry?.span,ice:id==='A'||polar(entry)||undefined,related:related(id).map(({area,side})=>({id:area.id,side}))}
+    return {id,name,view,years,map:entry?.load&&entry.id,box:entry?.box,span:entry?.span,time:spans?.[i],ice:id==='A'||polar(entry)||undefined,related:related(id).map(({area,side})=>({id:area.id,side}))}
   })})),
   maps:Object.entries(groups).map(([id,name])=>({name,maps:maps.filter(m=>m.group===id).map(({id,label,credit})=>({id,label,credit}))})),
   closeUps:entries.flatMap(m=>m.closeUps||[]),

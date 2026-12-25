@@ -7,6 +7,8 @@ enum AtlasData {
         let id:String
         let name:[String]
         let view:[Double]
+        /// The first and last year on the start page.
+        let time:[Int]?
         let years:[Int]?
         /// The map that opens with the region, its box and its years.
         let map:String?
@@ -23,7 +25,7 @@ enum AtlasData {
             return event.year>=span[0] && event.year<=span[1] && p.x>=box[0] && p.y>=box[1] && p.x<=box[2] && p.y<=box[3]
         }
     }
-    struct Group:Decodable {let name:[String];let areas:[Area]}
+    struct Group:Decodable {let name:[String];let tone:String?;let areas:[Area]}
     private struct Map:Decodable {let id:String;let label:[String];let credit:String}
     private struct MapGroup:Decodable {let name:[String];let maps:[Map]}
     /// A campaign that plays by day and hour, offered on the cards of its events.
@@ -38,7 +40,7 @@ enum AtlasData {
     /// What a colour of the Protestant and Catholic areas means. Several churches side by side have stripes instead.
     struct Faith:Decodable {let kind:Int;let name:[String];let tone:String?}
     private struct File:Decodable {let groups:[Group];let maps:[MapGroup];let closeUps:[[Double]];let voyages:[Hunt];let faiths:[Faith]}
-    private static let file:File=CollectionFiles.read("atlas") ?? File(groups:[Group(name:["",""],areas:[])],maps:[],closeUps:[],voyages:[],faiths:[])
+    private static let file:File=CollectionFiles.read("atlas") ?? File(groups:[Group(name:["",""],tone:nil,areas:[])],maps:[],closeUps:[],voyages:[],faiths:[])
 
     static let groups=file.groups
     static var faiths:[Faith] {file.faiths}
@@ -168,9 +170,13 @@ struct MapPartView: View {
                 if parts.count>1 {VStack(alignment:.leading,spacing:10) {MapPartList(parts:Array(parts.dropFirst()),interactive:interactive)}.padding(.leading,24)}
             }
         case "canvas": picture
+        case "img": if let file=part.file {FaceImage(file:file,size:part.kind=="large" ? 200:48)}
+        case "select": if interactive {chooser}
+        case "h4": Heading(text:plain)
         case "h2","h3": Text(plain).font(.story(34)).fixedSize(horizontal:false,vertical:true)
         case "p": Text(plain).font(.copy).lineSpacing(4).fixedSize(horizontal:false,vertical:true)
         case "small","a": Text(plain).font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
+        case "span" where parts.first?.tag=="img": if let file=parts[0].file {FaceImage(file:file,size:200)}
         case "span","i","b","em","strong","text": HStack(spacing:10) {tone;content}.font(.small)
         default:
             if part.kind?.contains("atlasHeading")==true {Heading(text:plain)}
@@ -178,6 +184,17 @@ struct MapPartView: View {
             else if !parts.isEmpty {
                 if parts.allSatisfy(Self.isSmall) {Flow(spacing:10) {children}}
                 else {VStack(alignment:.leading,spacing:10) {children}}
+            }
+        }
+    }
+    /// A list to choose from, in groups.
+    private var chooser:some View {
+        let chosen=(parts.filter { $0.tag=="option" }+parts.flatMap { $0.parts ?? [] }).first { $0.on==true }
+        return Chooser(chosen:chosen?.plain) {
+            ForEach(Array(parts.enumerated()),id:\.offset) { _,p in
+                if p.tag=="optgroup" {
+                    SwiftUI.Section(p.kind ?? "") {ForEach(Array((p.parts ?? []).enumerated()),id:\.offset) { _,o in Button(o.plain) {DrawnMap.shared.press(o)} }}
+                }else {Button(p.plain) {DrawnMap.shared.press(p)}}
             }
         }
     }
@@ -189,7 +206,7 @@ struct MapPartView: View {
         if let text=part.text {Text(text)}
         else {
             ForEach(Array(parts.enumerated()),id:\.offset) { _,p in
-                if p.tag=="canvas" {MapPartView(part:p)} else {Text(p.plain)}
+                if ["canvas","img"].contains(p.tag) {MapPartView(part:p)} else {Text(p.plain)}
             }
         }
     }
@@ -202,6 +219,27 @@ struct MapPartView: View {
 }
 /// The parts within a part. Long lists of buttons or folded groups begin short, as shorten() of src/historyPanel.js does it
 /// on the website, so that the remote soon reaches what comes after them.
+/// The button of a list. It takes the focus after every choice, because the buttons below it are new then.
+private struct Chooser<Items:View>: View {
+    let chosen:String?
+    @ViewBuilder let items:Items
+    @FocusState private var focused:Bool
+    var body: some View {
+        Menu {items} label: {
+            HStack(spacing:14) {
+                Text(chosen ?? "—")
+                Spacer(minLength:8)
+                Image(systemName:"chevron.up.chevron.down").font(.system(size:18))
+            }
+        }.menuStyle(.button).buttonStyle(.tv).focused($focused)
+        .onChange(of:chosen) {
+            Task {
+                try? await Task.sleep(for:.milliseconds(80))
+                focused=true
+            }
+        }
+    }
+}
 private struct MapPartList: View {
     let parts:[MapPart]
     let interactive:Bool
