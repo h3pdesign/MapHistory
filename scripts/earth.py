@@ -103,6 +103,7 @@ MORE = {
     'levant': {5: [(34.2, 29.3, 35.9, 33.7), (35.5, 33.8, 36.4, 36.4), (38.7, 37.1, 38.9, 37.2)],
                6: [(34.35, 29.3, 35.9, 33.7), (35.75, 34.4, 36.35, 34.8), (36.05, 36.1, 36.25, 36.3), (38.7, 37.1, 38.85, 37.2)],
                7: [(34.4, 31, 35.7, 33.3), (35.79, 34.41, 35.87, 34.47), (36.12, 36.16, 36.2, 36.25), (38.77, 37.13, 38.81, 37.17), (36.27, 34.74, 36.31, 34.77)]},
+    'cyprus': {5: [(32.2, 34.5, 34.65, 35.75)], 6: [(32.2, 34.5, 34.65, 35.75)]},
     # Hattusa, capital of the Hittites.
     'hittites': {5: [(34.5, 39.9, 34.7, 40.1)], 6: [(34.5, 39.9, 34.7, 40.1)], 7: [(34.57, 39.97, 34.66, 40.06)]},
     'civilwar': {1: [(-108, 24, -80, 49)], 2: [(-108, 24, -80, 45)], 3: [(-99, 28, -76.5, 40.5), (-108, 31, -103.6, 36)],
@@ -205,6 +206,14 @@ FINE = {'water': ((28.88, 29.08, 40.96, 41.1), [LANDFILL]), 'alexandria': ((29.8
         'levant': ((34.25, 36.15, 31.25, 36.35), []), 'shanhaiguan': ((119.74, 119.86, 39.94, 40), [])}
 
 
+# Cyprus with its two salt lakes comes from data/cyprus.json, see scripts/cyprus.py, from tiles of 4.5 degrees on. Reservoirs are left out.
+CYPRUS = (32, 34.9, 34.3, 35.9)
+
+
+@lru_cache
+def cyprus(kind): return [np.array(ring) for ring in json.loads((Path(__file__).parent.parent / 'data/cyprus.json').read_text())[kind]]
+
+
 @lru_cache
 def seas(name):
     import pyarrow.parquet as pq
@@ -291,6 +300,12 @@ def coast(west, north, step, nx, ny):
         for ring in seas(name) + filled: fill(ring, 0)
         x, y = west + (np.arange(nx * k) + .5) * step / k, north - (np.arange(ny * k) + .5) * step / k
         canvas = np.where(((y > s) & (y < n))[:, None] & ((x > w) & (x < e)), canvas, kept)
+    w, e, s, n = CYPRUS
+    if step < .005 and west < e and east > w and south < n and north > s:
+        x, y = west + (np.arange(nx * k) + .5) * step / k, north - (np.arange(ny * k) + .5) * step / k
+        canvas[((y > s) & (y < n))[:, None] & ((x > w) & (x < e))] = 0
+        for kind, value in (('coast', 1), ('lakes', 0)):
+            for ring in cyprus(kind): cv2.fillPoly(canvas, [np.clip((ring - (west, north)) / (step, -step) * k, -40000, 40000).round().astype(np.int32)], value)
     if any(w < east and e > west and s < north and n > south for w, s, e, n in LAKES):
         for ring in lakes(): cv2.fillPoly(canvas, [np.clip((ring - (west, north)) / (step, -step) * k, -40000, 40000).round().astype(np.int32)], 0)
     land = canvas > 0

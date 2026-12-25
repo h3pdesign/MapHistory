@@ -89,7 +89,7 @@ B|British Indian Ocean Territory|1814|2026
 B|Malta|1800|1963
 B|Gibraltar|1704|2026
 B|Cyprus+Northern Cyprus+Cyprus No Mans Area|1878|1959
-B|Akrotiri Sovereign Base Area+Dhekelia Sovereign Base Area|1878|2026
+B|Akrotiri Sovereign Base Area+Dhekelia Sovereign Base Area|1960|2026
 M|Israel+Gaza+West Bank|1920|1947
 M|Jordan|1921|1945
 M|Iraq+Iraqi Kurdistan|1920|1931
