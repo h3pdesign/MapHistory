@@ -80,11 +80,12 @@ def islands():
         rings = json.loads((ROOT/f'public/{name}/map.json').read_text())['coast']
         coast = shapely.union_all([shapely.make_valid(shapely.Polygon([(x/1e5,y/1e5) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))])) for r in rings])
         coast = shapely.union_all([p.simplify(.001) for p in shapely.get_parts(coast) if p.area>1e-6])
-        marks = np.array([q for wide,rough in ((.015,.008),(.05,.03)) for p in shapely.get_parts(coast.buffer(wide).simplify(rough)) for q in p.exterior.coords[1:]])
+        # Straits of a few kilometres between reefs, as between Raiatea and Tahaʻa, count as closed.
+        near = coast.buffer(.03).buffer(-.02)
+        marks = np.array([q for wide,rough in ((.008,.005),(.04,.03)) for p in shapely.get_parts(near.buffer(wide).simplify(rough)) for q in p.exterior.coords[1:]])
         shapely.prepare(coast)
-        marks = marks[~shapely.contains_xy(coast,marks)]
+        marks = marks[~shapely.contains_xy(near,marks)]
         i,j = np.triu_indices(len(marks),1)
-        near = coast.buffer(.01)
         shapely.prepare(near)
         free = ~shapely.intersects(near,shapely.linestrings(np.stack([marks[i],marks[j]],1)))
         steps = np.full((len(marks),)*2,np.inf)
@@ -95,6 +96,8 @@ exact = []
 
 def clear(a,b):
     """The shortest way from a to b that keeps off the exact coast of small islands, as points between them."""
+    # Turns in a harbour stay as they are.
+    if math.dist(a,b)<.1:return []
     if not exact:exact.extend(islands())
     turn = 360*round(((a[0]+b[0])/2+155)/360)
     ends = np.array([(p[0]-turn,p[1]) for p in (a,b)])
@@ -120,7 +123,9 @@ def clear(a,b):
         while at>=0:
             found.append((float(marks[at,0]+turn),float(marks[at,1])))
             at = back[at]
-        return found[::-1]
+        found = found[::-1]
+        long = lambda points:sum(math.hypot((q[0]-p[0])*math.cos(math.radians(p[1])),q[1]-p[1]) for p,q in zip(points,points[1:]))
+        return found if long([a,*found,b])<3*long([a,b])+.2 else []
     return []
 
 def detour(a,b):
