@@ -18,6 +18,7 @@ from multiprocessing import get_context
 from pathlib import Path
 import numpy as np
 import shapely
+from realms import ZONE
 from shapely.geometry import LineString, Polygon, box, shape
 from shapely.ops import linemerge, polygonize, unary_union
 
@@ -377,7 +378,7 @@ def modern(stage):
     return lines
 
 def rounded(line):
-    if line.length < .05 * len(line.coords): return line  # already fine, see borders.py
+    if line.length < .05 * len(line.coords) or ZONE.contains(line): return line  # already fine, see borders.py
     points = np.array(line.simplify(.05).coords)
     for _ in range(3):
         if len(points) < 3: break

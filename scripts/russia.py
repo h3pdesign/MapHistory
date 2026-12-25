@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 import shapely
 from shapely.affinity import translate
+from realms import ZONE
 from shapely.geometry import LineString,Point,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
 
@@ -259,7 +260,7 @@ def rings(g,tolerance,unit,least):
     return [pack(r.segmentize(2).coords,unit) for p in parts(g.simplify(tolerance)) if p.area>least for r in [p.exterior,*(i for i in p.interiors if shapely.Polygon(i).area>least)]]
 def at(text):return tuple(map(float,text.split(',')))
 def smooth(line):
-    if line.length < .05 * len(line.coords): return line  # already fine, see borders.py
+    if line.length < .05 * len(line.coords) or ZONE.contains(line): return line  # already fine, see borders.py
     points=np.array(line.simplify(.14).coords)
     for _ in range(2):
         if len(points)<3:break
