@@ -1,0 +1,22 @@
+AarhusTown 10.2106 56.1574 Aarhus
+AarhusRampart 10.2089 56.1567 Rampart of Aros, Aarhus~Wall von Aros, Aarhus
+AarhusBispetorv 10.2105 56.1564 Bispetorvet, Aarhus
+AarhusCathedral 10.2106 56.1569 Aarhus Cathedral~Dom zu Aarhus
+AarhusFriary 10.2052 56.1581 Church of Our Lady, Aarhus~Liebfrauenkirche, Aarhus
+AarhusBay 10.2342 56.1624 Bay of Aarhus~Bucht von Aarhus
+AarhusSkanse 10.2073 56.1454 Wallenstein’s redoubt, Aarhus~Wallensteins Schanze, Aarhus
+AarhusMouth 10.2129 56.1532 Mouth of the river, Aarhus~Flussmündung, Aarhus
+AarhusGates 10.2031 56.1533 Southern town gate, Aarhus~Südtor, Aarhus
+AarhusHarbour 10.2158 56.1540 Aarhus harbour~Hafen von Aarhus
+AarhusStation 10.2038 56.1503 Aarhus station~Bahnhof Aarhus
+AarhusBridge 10.2083 56.1561 Sankt Clemens Bridge, Aarhus~Clemensbrücke, Aarhus
+AarhusRiis 10.2261 56.1754 Riis Skov, Aarhus
+AarhusTheatre 10.2110 56.1558 Aarhus Theatre~Theater Aarhus
+AarhusStrand 10.2076 56.1413 Exhibition ground, Aarhus~Ausstellungsgelände, Aarhus
+AarhusGamleBy 10.1921 56.1589 Den Gamle By, Aarhus
+AarhusUniversity 10.2019 56.1705 Aarhus University~Universität Aarhus
+AarhusCityHall 10.2030 56.1522 Aarhus City Hall~Rathaus Aarhus
+AarhusSilos 10.2168 56.1508 South Harbour, Aarhus~Südhafen, Aarhus
+AarhusRiver 10.2090 56.1557 Aarhus Å
+AarhusTerminal 10.2342 56.1471 East Harbour, Aarhus~Osthafen, Aarhus
+AarhusAros 10.1996 56.1539 ARoS, Aarhus
