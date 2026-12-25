@@ -114,6 +114,7 @@ final class AtlasModel {
         smallTowns=UserDefaults.standard.object(forKey:"smallTowns")==nil || UserDefaults.standard.bool(forKey:"smallTowns")
         if at.count==3 {camera.jump(lon:at[0],lat:at[1],zoom:at[2])}
         if let event=events.first(where:{ $0.id==UserDefaults.standard.integer(forKey:"event") }) {visit(event)}
+        if let id=UserDefaults.standard.string(forKey:"journey"),let e=expeditions.first(where:{ $0.id==id }) {play([e])}
         if let id=UserDefaults.standard.string(forKey:"hunt"),let hunt=AtlasData.hunts.first(where:{ $0.id==id }) {play(hunt)}
         #endif
     }
@@ -273,7 +274,7 @@ final class AtlasModel {
         f.width=(size.width*room/k).rounded();f.height=(size.height*room/k).rounded()
         f.scale=p.radius/k;f.density=k*scale/room
         f.alpha=opacity;f.river=BattleTone.river ?? "#2f7480"
-        f.history = !discovery
+        f.history = !discovery;f.shipSize=ShipSize.percent;f.shipStyle=ShipSize.look
         if let cold {f.ice=[cold.0,cold.1]}
         f.years=[span.0,span.1];f.extent=[extent.0,extent.1];f.heard=heard
         if let sail {f.voyage=sail.voyage.count;f.clock=sail.time}
