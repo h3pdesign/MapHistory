@@ -93,19 +93,19 @@ P|Cabo Verde+São Tomé and Principe|1912|1974
 states=[]
 for row in LANDS.strip().splitlines():
     power,names,first,last=row.split('|')
-    states.append((power,int(first),int(last),lands(names)))
+    states.append((power,int(first),int(last),lands(names),True))
 # Lands within Indonesia of today: Dutch until the end of 1949, the west of New Guinea until 1962.
 west_guinea=units['Indonesia'].intersection(box(130.8,-9.5,141.1,.5))
-states+=[('N',1946,1949,units['Indonesia'].difference(units['East Timor'].buffer(.2))),('N',1950,1962,west_guinea)]
+states+=[('N',1946,1949,units['Indonesia'].difference(units['East Timor']),True),('N',1950,1962,west_guinea,True)]
 # The German north-east of New Guinea with its islands, by the line agreed with Britain in 1885 and 1886.
 guinea=lands('Papua New Guinea+Bougainville').intersection(Polygon([(140.9,-5),(144,-6),(147,-8),(148,-8),(150,-7.6),(156.5,-7.2),(156.5,0),(140.9,0)]))
-states.append(('G',1884,1913,guinea))
+states.append(('G',1884,1913,guinea,True))
 # Timor was divided, so the island must not go to one power as a whole.
 states.append(('P',1801,1974,units['East Timor'],True))
 goa=lands('India').intersection(box(73.6,14.85,74.35,15.82))
-states.append(('P',1912,1960,goa))
+states.append(('P',1912,1960,goa,True))
 dodecanese=units['Greece'].intersection(unary_union([box(26.7,35.95,28.4,37.05),box(26.2,36.45,26.7,37.5),box(26.9,35.3,27.4,36),box(26.7,37,27.1,37.4)]))
-states.append(('I',1912,1946,dodecanese))
+states.append(('I',1912,1946,dodecanese,True))
 
 # Power, name in Cliopatria, area, countries that are cut out, last year, and the years taken from the source.
 # Each holds until the next one.
@@ -157,7 +157,7 @@ W|Sweden|1523|2026
 home=[]
 for row in HOME.strip().splitlines():
     power,names,first,last=row.split('|')
-    home.append((power,int(first),int(last),lands(names)))
+    home.append((power,int(first),int(last),lands(names),True))
 
 data=root/'data'
 earlier={p[3]:p for p in json.loads((root/'public/expansion/map.json').read_text())['posts']}
@@ -180,8 +180,10 @@ buttons=[p for p in powers if p!='L']
 folder='colonies'
 build(source,folder,[1415,2026],powers,buttons,home,'','','','',.03,.003)
 file=root/'public'/folder/'map.json'
-own=json.loads(file.read_text())['shapes']
+close=file.with_name('detail.json')
+own,own_close=(json.loads(f.read_text())['shapes'] for f in (file,close))
 build(source,folder,[1415,2026],powers,buttons,states,(data/'colonies-names.txt').read_text(),'\n'.join(posts),'\n'.join(lanes),journeys,.025,.002)
 result=json.loads(file.read_text())
 result.update(home=own,parts=PARTS)
 file.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n')
+close.write_text(json.dumps(dict(json.loads(close.read_text()),home=own_close),separators=(',',':'))+'\n')

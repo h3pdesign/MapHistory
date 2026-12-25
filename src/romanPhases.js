@@ -2,12 +2,12 @@ import {language} from './i18n.js'
 import {begin,read,shape,strength,veil} from './vectorMap.js'
 import {landYear} from './phoeniciaMap.js'
 
-// The Roman state for any year from 91 BCE to 284 CE: provinces, client states, land held for a few
+// The Roman state for any year from 91 BCE to 395 CE: provinces, client states, land held for a few
 // years, and rival rulers in the civil wars. scripts/romephases.py builds the data.
 const tints=['#c98a63','#8faa6c','#d6b85f','#7fa48f','#b78fa6']
 const powers=['#b5543c','#7d8f3f','#c99a2e','#7a4f93','#2f7a75']
 const ink={border:'#5d4034',edge:'#a02a1f',halo:'#fbf5e4',won:'#cf6a35'}
-const first=-91,last=284
+const first=-91,last=395
 export function romanPhases(draw){
   let data,loading,detail,wanted=false,chosen,state=null,past=null,note
   const load=()=>loading??=read('rome/phases').then(d=>{
@@ -38,15 +38,15 @@ export function romanPhases(draw){
     const year=shown.length?Math.min(to,shown[0][1]):to
     const close=to-from<=160,before=close?new Set(at(data.units,from).filter(u=>u[2]==='r').flatMap(u=>u[7])):null
     const units=[]
-    for(const [,,status,name,lon,lat,tint,areas] of at(data.units,year)){
+    for(const [,,status,name,lon,lat,tint,areas,reach] of at(data.units,year)){
       const label=name.toUpperCase()
       // Several rows can describe parts of one province. The first gives the place of its name.
       let unit=units.find(u=>u.name===label&&u.status===status)
       if(!unit)units.push(unit={name:label,at:[lon,lat],status,tint,areas:[],reach:0})
+      unit.reach=Math.max(unit.reach,reach)
       for(const a of areas){
         unit.areas.push(a)
         owner.set(a,unit)
-        for(const r of data.areas[a])unit.reach=Math.max(unit.reach,r.reach)
       }
     }
     const rest=shown.find(r=>!r[5].length)
@@ -152,6 +152,7 @@ export function romanPhases(draw){
     }))
     const parts=[
       state.units.some(u=>u.status==='c')&&(german?'Blass: verbündete oder abhängige Staaten.':'Pale: allied or client states.'),
+      state.year>=297&&(german?'Farben: Diözesen, die Gruppen der Provinzen.':'Colours: dioceses, the groups of provinces.'),
       state.lost.length&&(german?'Gestrichelt: nur zeitweise gehalten.':'Dashed: held only for a time.')
     ].filter(Boolean)
     if(parts.length)note.append(small(parts.join(' ')))

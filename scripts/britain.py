@@ -4,7 +4,8 @@
 Usage: python3 scripts/britain.py SOURCES
 SOURCES holds
   g/                basemap_data_hires from PyPI, unpacked (GSHHG shorelines, LGPL), as for scripts/earth.py
-  ne_10m_admin_0_map_units.zip  https://naturalearth.s3.amazonaws.com/10m_cultural/ (public domain)
+  ohm-britain.geojson  borders of England, Scotland, Wales and Northern Ireland from OpenHistoricalMap (CC0), made by
+                       "scripts/ohm.py SOURCES britain"
   forts.csv         hillforts after the Atlas of Hillforts, https://doi.org/10.5281/zenodo.23649936 (CC BY-SA 4.0)
   battlefields.json Registered Battlefields of Historic England as GeoJSON (Open Government Licence)
 Places are in data/britain-places.txt. Borders, names of regions, walls and military roads are listed below by hand.
@@ -16,27 +17,28 @@ around its points, and the map draws these cells through the shape of the land.
 import csv,gzip,json,sys
 from pathlib import Path
 import numpy as np
-import shapefile
 import shapely
 from shapely.geometry import LineString,MultiPoint,Point,Polygon,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
 
 root=Path(__file__).resolve().parents[1]
 source=Path(sys.argv[1])
-window=box(-12,49.3,3,61.6)
+window=box(-12,49.05,3,61.6)
 def rows(text):return [r.split('|') for r in text.strip().splitlines() if r and r[0]!='#']
 def at(text):return tuple(map(float,text.split(',')))
 def line(text):return [at(p) for p in text.split()]
 
-# Dividing lines. scotland, wales and ulster continue modern borders out to sea.
+# Dividing lines. scotland, wales and ulster are modern borders. The lines _w, _e, _n and _s carry them on at sea.
+# channel surrounds the Channel Islands. It divides in every period, but they only have a colour where a realm lists them.
 borders='''
 irishsea|-7.8,49 -7,50.6 -5.9,51.7 -5.6,52.4 -5.3,53.3 -5.25,54.2 -5.3,54.7 -5.75,55.12 -6,55.38 -6.7,55.52 -8,55.95 -12.5,56.3
-scotland_w|-3.047,54.984 -3.5,54.89 -4.2,54.62 -4.9,54.57 -5.4,54.55
-scotland_e|-2.021,55.803 -1.5,55.9 3.5,56.2
-wales_n|-3.084,53.26 -3.25,53.45 -4,53.7 -5.5,53.85
-wales_s|-2.663,51.621 -2.75,51.55 -3,51.42 -3.6,51.3 -4.5,51.3 -6.6,51.4
-ulster_e|-6.267,54.101 -6.05,54.02 -5,53.95
-ulster_n|-7.249,55.065 -7.1,55.12 -6.93,55.25 -6.85,55.8
+scotland_w|-4.075,54.5 -4.3,54.55 -4.9,54.57 -5.4,54.55
+scotland_e|-1.727,55.917 3.5,56.2
+wales_n|-3.536,53.529 -4,53.7 -5.5,53.85
+wales_s|-4.628,51.406 -6.6,51.4
+ulster_e|-5.826,53.87 -5,53.95
+ulster_n|-6.744,55.416 -6.85,55.8
+channel|-3,49.15 -3,49.85 -1.9,49.85 -1.86,49.5 -1.9,49.15 -3,49.15
 man|-5,54 -4.6,53.98 -4.2,54.2 -4.2,54.45 -4.6,54.5 -5,54.3 -5,54
 isles|-12.5,60 -9,59.6 -6,58.8 -5.55,58.2 -5.92,57.7 -5.92,57.42 -5.745,57.31 -5.7,57.283 -5.655,57.245 -5.63,57.23 -5.72,57.13 -5.9,57.03 -6.03,56.83 -6.35,56.77 -6.32,56.68 -6.04,56.645 -5.93,56.57 -5.75,56.495 -5.62,56.46 -5.6,56.38 -5.72,56.22 -5.72,56.05 -5.65,55.95 -5.45,55.87
 kintyre|-5.45,55.87 -5.38,55.85 -5.42,55.62 -5.45,55.4 -5.45,55.2 -5.45,54.9 -5.35,54.7
@@ -50,7 +52,7 @@ strath700|-3.95,56.13 -3.6,55.85 -3.55,55.5 -3.9,55.35 -4.6,55.2 -5.5,54.95
 lennox|-3.95,56.13 -4.6,56.23
 strath900|-3.95,56.13 -3.5,55.7 -3.2,55.4 -2.88,55.18 -2.75,55.05
 cumbria|-2.75,55.05 -2.55,54.92 -2.35,54.65 -2.7,54.5 -3.2,54.42 -3.7,54.38 -4.1,54.52 -5.5,54.52
-humber|3.5,53.7 0.15,53.57 -0.3,53.7 -0.75,53.69 -1.2,53.5 -1.6,53.4 -2,53.45 -2.4,53.42 -2.95,53.33 -3.2,53.42 -3.6,53.62
+humber|3.5,53.7 0.15,53.57 -0.3,53.7 -0.75,53.69 -1.2,53.5 -1.6,53.4 -2,53.45 -2.4,53.42 -2.95,53.33 -3.2,53.42 -3.6,53.62 -4.2,53.6
 severn|-2.75,51.7 -2.75,51.55 -2.6,51.52 -2.3,51.55 -1.9,51.66 -1.3,51.66 -1.15,51.55 -0.95,51.5 -0.6,51.49 -0.3,51.46 0,51.49
 thames|0,51.49 0.2,51.475 0.4,51.455 0.7,51.49 1.2,51.55 3.5,51.7
 anglia|3.5,53.3 0.5,53.08 0.25,52.95 0.15,52.65 0.2,52.3 0.4,52.07
@@ -69,6 +71,7 @@ wall|-3.4,54.9 -3.214,54.953 -3.05,54.92 -2.93,54.905 -2.76,54.96 -2.602,54.99 -
 wall_w|-3.4,54.9 -4.2,54.62 -4.9,54.57 -5.4,54.55'''
 # First and last year, name, the lines used, then the realms: name, colour, label position, room in degrees,
 # and further points in cells that belong to it. A realm without points holds the cell of its label.
+# A line with ~ divides nothing: it is a border between countries of one state.
 periods='''
 # -9000 42|Before the Romans|Vor den Römern|
 # 43 409|Roman Britain|Römisches Britannien|irishsea wall wall_w
@@ -107,7 +110,7 @@ Man||2|-4.6,54.25|.5|
 # 927 1065|England and Alba|England und Alba|irishsea isles kintyre caithness lennox alban strath900 cumbria scotland scotland_e dublin wales_n wales_s wales man
 Kingdom of England|Königreich England|0|-1.4,52.6|3.6|
 Alba (Scotland)|Alba (Schottland)|1|-3.6,56.9|2.4|
-Cumbria (Strathclyde)||4|-4,55.4|1.9|
+Cumbria (Strathclyde)||4|-4,55.4|1.9|-2.94,54.77
 Kingdom of the Isles|Königreich der Inseln|2|-6.9,57.3|1.8|-4.55,54.25
 Earldom of Orkney|Jarltum Orkney|3|-3.6,58.75|2|
 Welsh kingdoms|Walisische Reiche|5|-3.7,52.4|1.4|
@@ -130,6 +133,7 @@ Orkney and Shetland (Norway)|Orkney und Shetland (Norwegen)|3|-2.4,59.5|2.4|
 Lordship of Ireland|Lordschaft Irland|0|-6.9,52.8|1.7|
 Irish kings|Irische Könige|5|-8.8,53.5|1.7|
 Man||2|-4.6,54.25|.5|
+Channel Islands|Kanalinseln|2|-2.45,49.58|1.1|
 # 1371 1502|Stewarts and the Roses|Stewarts und Rosenkriege|irishsea isles kintyre orkney scotland_w scotland_e scotland pale wales_n wales_s wales man
 England||0|-1.4,52.6|3.4|
 Wales||4|-3.7,52.4|1.3|
@@ -139,31 +143,37 @@ Orkney and Shetland (Norway to 1468–69)|Orkney und Shetland (norwegisch bis 14
 English Pale|Englischer Pale|0|-6.45,53.5|.9|
 Irish and Anglo-Irish lords|Irische und anglo-irische Herren|5|-8.2,53.1|2.3|
 Man||4|-4.6,54.25|.5|
+Channel Islands|Kanalinseln|4|-2.45,49.58|1.1|
 # 1503 1602|Tudors and Reformation|Tudors und Reformation|irishsea scotland_w scotland_e scotland wales_n wales_s wales man
 Kingdom of England|Königreich England|0|-1.4,52.6|3.4|
 Wales||0|-3.7,52.4|1.3|
 Kingdom of Scotland|Königreich Schottland|1|-4.1,56.8|2.8|
 Kingdom of Ireland (from 1541)|Königreich Irland (ab 1541)|5|-8,53.2|2.6|
 Man||4|-4.6,54.25|.5|
+Channel Islands|Kanalinseln|4|-2.45,49.58|1.1|
 # 1603 1706|Union of the Crowns|Union der Kronen|irishsea scotland_w scotland_e scotland man
 England and Wales|England und Wales|0|-1.8,52.6|3.6|
 Scotland|Schottland|1|-4.1,56.8|2.8|
 Ireland|Irland|5|-8,53.2|2.6|
 Man||4|-4.6,54.25|.5|
-# 1707 1800|Great Britain|Großbritannien|irishsea man
+Channel Islands|Kanalinseln|4|-2.45,49.58|1.1|
+# 1707 1800|Great Britain|Großbritannien|irishsea man ~scotland ~wales
 Great Britain|Großbritannien|0|-2.6,54.3|3|
 Kingdom of Ireland|Königreich Irland|5|-8,53.2|2.6|
 Man||4|-4.6,54.25|.5|
-# 1801 1921|United Kingdom|Vereinigtes Königreich|irishsea man
+Channel Islands|Kanalinseln|4|-2.45,49.58|1.1|
+# 1801 1921|United Kingdom|Vereinigtes Königreich|irishsea man ~scotland ~wales
 United Kingdom|Vereinigtes Königreich|0|-2.6,54.3|3|-8,53.2
 Man||4|-4.6,54.25|.5|
+Channel Islands|Kanalinseln|4|-2.45,49.58|1.1|
 # 1922 2100|Since Irish independence|Seit der Unabhängigkeit Irlands|irishsea scotland_w scotland_e scotland wales_n wales_s wales ulster_n ulster_e ulster man
 England||0|-1.4,52.6|3.4|
 Scotland|Schottland|1|-4.1,56.8|2.8|
 Wales||4|-3.7,52.4|1.3|
 Northern Ireland|Nordirland|3|-6.8,54.65|1.3|
 Ireland|Irland|5|-8,53|2.6|
-Man||2|-4.6,54.25|.5|'''
+Man||2|-4.6,54.25|.5|
+Channel Islands|Kanalinseln|2|-2.45,49.58|1.1|'''
 # First and last year, name, position, room in degrees. Tribes, provinces, regions and clans.
 regions='''
 -9000 1000|Wiltshire chalk|Kreideland von Wiltshire|-1.95,51.3|.9
@@ -256,6 +266,10 @@ regions='''
 1500 1700|Scott||-3,55.35|.5
 1500 1700|Kerr||-2.6,55.5|.4
 1500 1700|Armstrong||-2.9,55.18|.5
+1707 1921|England||-1.4,52.6|2.6
+1707 1921|Scotland|Schottland|-4.1,56.9|2.4
+1707 1921|Wales||-3.7,52.4|1.2
+1801 1921|Ireland|Irland|-7.8,53.3|2.2
 1760 1980|Black Country||-2.1,52.5|.5
 1760 1980|South Wales coalfield|Kohlerevier Südwales|-3.4,51.7|.8
 1760 1980|Potteries||-2.18,53.02|.4
@@ -289,9 +303,11 @@ raw=np.memmap(folder/'gshhs_f.dat','<f4','r').reshape(-1,2)
 land=[]
 for text in open(folder/'gshhsmeta_f.dat'):
     kind,_,count,south,north,start,*_=text.split()
-    if kind!='1' or float(north)<49.8 or float(south)>61.2:continue
+    if kind!='1' or float(north)<49.1 or float(south)>61.2:continue
     points=np.array(raw[int(start)//8:int(start)//8+int(count)])
     if points[:,0].min()>180:points[:,0]-=360
+    # South of Cornwall only the Channel Islands.
+    if float(north)<49.8 and not -2.8<points[:,0].mean()<-1.9:continue
     if points[:,0].min()>-11 and points[:,0].max()<2:land.append(Polygon(points).buffer(0))
 land=sorted((p for g in land for p in parts(g,'Polygon')),key=lambda p:-p.area)
 whole=unary_union(land);shapely.prepare(whole)
@@ -299,40 +315,58 @@ def outline(tolerance,unit,least):
     return [ring for p in land if p.area>least for q in parts(p.simplify(tolerance),'Polygon') if len(ring:=pack(q.exterior.coords,unit))>6]
 
 lines={name:line(course) for name,course in rows(borders)}
-units={r.record['GEOUNIT']:shape(r.shape.__geo_interface__).buffer(0) for r in shapefile.Reader(str(source/'ne_10m_admin_0_map_units.zip')).iterShapeRecords()
-    if r.record['GEOUNIT'] in ('England','Scotland','Wales','Northern Ireland','Ireland')}
-for name,a,b in ('scotland','England','Scotland'),('wales','England','Wales'),('ulster','Northern Ireland','Ireland'):
-    shared=linemerge(parts(units[a].boundary.intersection(units[b].buffer(.003)),'LineString'))
-    lines[name]=list(max(parts(shared,'LineString'),key=lambda l:l.length).simplify(.0008).coords)
-# Join the ends of the modern borders to their courses at sea.
+# The modern borders from one end at sea to the other, with their courses beyond it.
+modern={f['properties']['name']:shape(f['geometry']) for f in json.load(open(source/'ohm-britain.geojson'))['features']}
 for name,ends in dict(scotland=('scotland_w','scotland_e'),wales=('wales_s','wales_n'),ulster=('ulster_e','ulster_n')).items():
     first,last=lines[ends[0]][0],lines[ends[1]][0]
     near=lambda p,q:np.hypot(p[0]-q[0],p[1]-q[1])
-    if near(lines[name][0],first)>near(lines[name][-1],first):lines[name].reverse()
-    lines[name]=[first,*lines[name],last]
+    pieces=[list(l.simplify(.0002).coords) for l in parts(linemerge(modern[name]),'LineString')]
+    course=[first]
+    while pieces:
+        n=min(range(len(pieces)),key=lambda n:min(near(course[-1],pieces[n][0]),near(course[-1],pieces[n][-1])))
+        piece=pieces.pop(n)
+        if near(course[-1],piece[-1])<near(course[-1],piece[0]):piece.reverse()
+        course+=piece
+    lines[name]=[*course,last]
+rough={name:list(LineString(course).simplify(.0015).coords) for name,course in lines.items()}
 
-eras=[]
-for block in periods.strip().removeprefix('# ').split('\n# '):
+plain=whole.simplify(.001);shore=plain.buffer(.01)
+def cut(block,lines,unit,say=False):
+    """The cells and borders of a period."""
     head,*realms=block.splitlines()
-    span,en,de,names=head.split('|')
-    used=[lines[n] for n in names.split() if n in lines]
-    cells=list(polygonize(unary_union([window.boundary,*(LineString(l).intersection(window) for l in used)])))
+    en,names=head.split('|')[1],[n for n in head.split('|')[3].split()]
+    used=[lines[n] for n in ['channel',*names] if n in lines]
+    inner=[lines[n[1:]] for n in names if n[0]=='~']
+    cells=list(polygonize(unary_union([window.boundary,*(LineString(l).intersection(window) for l in used)]))) if realms else []
     owner={}
     for r in rows('\n'.join(realms)):
         for n in [i for i,c in enumerate(cells) for p in [r[3],*r[5].split()] if c.contains(Point(at(p)))]:
-            if n in owner:print(en,r[0],'shares a cell with',owner[n])
+            if say and n in owner:print(en,r[0],'shares a cell with',owner[n])
             owner[n]=r[0]
     for n,c in enumerate(cells):
-        rest=c.intersection(whole)
-        if realms and n not in owner and rest.area>.0005:print(en,'no realm at',[round(v,2) for v in rest.representative_point().coords[0]],round(rest.area,3))
-    kept=[]
-    for name,german,tint,where,room,_ in rows('\n'.join(realms)):
-        rings=[pack(ring.coords,1000) for n in owner if owner[n]==name for ring in (cells[n].exterior,*cells[n].interiors)]
-        kept.append([name,german or name,*at(where),int(tint),float(room),rings])
-    shown=unary_union([LineString(l) for l in used if used]).intersection(whole.buffer(.01)) if used else None
-    eras.append({'years':[int(y) for y in span.split()],'name':[en,de],'realms':kept,
-        'borders':[pack(l.coords,1000) for l in parts(linemerge(shown) if shown.geom_type!='LineString' else shown,'LineString') if l.length>.02] if shown else []})
+        if not say or n in owner:continue
+        rest=c.intersection(plain)
+        # In early periods other maps show the Channel Islands.
+        if rest.area>.0005 and rest.bounds[3]>49.8:print(en,'no realm at',[round(v,2) for v in rest.representative_point().coords[0]],round(rest.area,3))
+    def drawn(courses):
+        shown=unary_union([LineString(l) for l in courses]).intersection(shore)
+        return [pack(l.coords,unit) for l in parts(linemerge(shown) if shown.geom_type=='MultiLineString' else shown,'LineString') if l.length>.02]
+    realm={r[0]:[pack(ring.coords,unit) for n in owner if owner[n]==r[0] for ring in (cells[n].exterior,*cells[n].interiors)] for r in rows('\n'.join(realms))}
+    return realm,drawn([l for l in used if l is not lines['channel']]),drawn(inner)
+eras,close=[],[]
+for block in periods.strip().removeprefix('# ').split('\n# '):
+    head,*realms=block.splitlines()
+    span,en,de,_=head.split('|')
+    cells,border,inner=cut(block,rough,1000,True)
+    eras.append({'years':[int(y) for y in span.split()],'name':[en,de],'borders':border,'inner':inner,
+        'realms':[[name,german or name,*at(where),int(tint),float(room),cells[name]] for name,german,tint,where,room,_ in rows('\n'.join(realms))]})
+    # Close views have the full course of the borders.
+    cells,border,inner=cut(block,lines,10000)
+    close.append({'borders':border,'inner':inner,'realms':list(cells.values())})
 eras[0]['years'][0]=-9000
+
+# What the maps of the continent leave to this map, a little out to sea so that no strip of theirs remains at the coast.
+reach=[pack(p.exterior.coords,1000) for p in parts(plain.simplify(.005).buffer(.1).simplify(.015),'Polygon')]
 
 places=[]
 for head,en,de,where in rows((root/'data/britain-places.txt').read_text()):
@@ -370,6 +404,6 @@ def save(name,data):
     (out/name).write_text(text)
     print(name,len(text)//1024,'KB,',len(gzip.compress(text.encode()))//1024,'KB compressed')
 save('map.json',{'land':outline(.006,1000,.0004),'periods':eras,'places':places,
-    'regions':[[*map(int,span.split()),en,de or en,*at(where),float(room)] for span,en,de,where,room in rows(regions)],
+    'reach':reach,'regions':[[*map(int,span.split()),en,de or en,*at(where),float(room)] for span,en,de,where,room in rows(regions)],
     'works':[[head[0],*map(int,head.split()[1:]),en,de,pack(line(course),1000)] for head,en,de,course in rows(works)]})
-save('detail.json',{'land':outline(.0002,10000,0),'forts':named,'battles':battles})
+save('detail.json',{'land':outline(.0002,10000,0),'periods':close,'forts':named,'battles':battles})

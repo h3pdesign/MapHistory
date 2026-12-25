@@ -38,9 +38,11 @@ export function britainMap(draw){
     return loading??=Promise.all([read('britain/map'),campaigns.load()]).then(([data])=>{
       map={
         land:data.land.map(r=>shape(r,1000)),
+        reach:data.reach.map(r=>shape(r,1000)),
         periods:data.periods.map(p=>({...p,
           realms:p.realms.map(([en,de,lon,lat,tint,room,cells])=>({names:[en,de],at:[lon,lat],tint,room,cells:cells.map(r=>shape(r,1000))})),
-          borders:p.borders.map(l=>shape(l,1000))
+          borders:p.borders.map(l=>shape(l,1000)),
+          inner:p.inner.map(l=>shape(l,1000))
         })),
         places:data.places.map(([kind,rank,lon,lat,en,de,...years])=>({kind,rank,years,names:[en,de],points:[lon,lat]})),
         regions:data.regions.map(([first,last,en,de,lon,lat,room])=>({years:[first,last],names:[en,de],at:[lon,lat],room})),
@@ -55,6 +57,7 @@ export function britainMap(draw){
     read('britain/detail').then(data=>{
       detail={
         land:data.land.map(r=>shape(r,10000)),
+        periods:data.periods.map(p=>({realms:p.realms.map(cells=>cells.map(r=>shape(r,10000))),borders:p.borders.map(l=>shape(l,10000)),inner:p.inner.map(l=>shape(l,10000))})),
         forts:data.forts.map(([lon,lat,name])=>({names:name?[name,name]:['Hillfort','Wallburg'],name,points:[lon,lat],record:[lon,lat,name,[['u',-800,43,0,'a']],['',0,0,''],'H']})),
         battles:data.battles.map(([year,name,lon,lat,rings])=>({year,name,points:[lon,lat],rings:rings.map(r=>shape(r,10000))}))
       }
@@ -71,7 +74,7 @@ export function britainMap(draw){
     if(!map)return
     const {size,seen,line,ring}=begin(ctx,view),fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),{now,within}=state(view),near=Math.max(0,Math.log2(size/8))
     if(size>70)refine()
-    const fine=size>70&&detail||map,least=1.2/size,calm=size>400?.7:1
+    const fine=size>70&&detail||map,course=fine===map?now:detail.periods[map.periods.indexOf(now)],least=1.2/size,calm=size>400?.7:1
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     const land=fine.land.filter(r=>r.reach>least&&seen(r))
@@ -79,18 +82,21 @@ export function britainMap(draw){
       ctx.save()
       const open=beyond(ctx,view)
       ctx.beginPath();land.forEach(ring);ctx.clip()
-      for(const r of now.realms){
-        const cells=r.cells.filter(seen)
+      for(const [i,r] of now.realms.entries()){
+        const cells=(fine===map?r.cells:course.realms[i]).filter(seen)
         if(!cells.length)continue
         ctx.beginPath();cells.forEach(ring)
         ctx.globalAlpha=alpha*.3*calm;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
         ctx.globalAlpha=alpha*.55*calm;ctx.fillStyle=tints[r.tint];ctx.fill('evenodd')
       }
       const thick=Math.min(2.4,.9+near*.25)
-      ctx.beginPath();for(const l of now.borders)if(seen(l))line(l,true)
+      ctx.beginPath();for(const l of course.borders)if(seen(l))line(l,true)
       ctx.strokeStyle=ink.border
       ctx.globalAlpha=solid*.2*fade;ctx.lineWidth=thick+4;ctx.stroke()
       ctx.globalAlpha=solid*.85*fade;ctx.lineWidth=thick;ctx.stroke()
+      // Borders between the countries of one state.
+      ctx.beginPath();for(const l of course.inner)if(seen(l))line(l)
+      ctx.globalAlpha=solid*.6*fade;ctx.lineWidth=Math.max(.8,thick*.6);ctx.setLineDash([7,4]);ctx.stroke();ctx.setLineDash([])
       open()
       ctx.restore()
       ctx.beginPath();land.forEach(ring)
@@ -260,9 +266,12 @@ export function britainMap(draw){
     campaigns.controls(army,api)
     mark(marked??map.periods.at(-1))
   }
-  // Both islands belong to this map while it knows their realms, see cover.js.
-  const cover=(years,size)=>{
-    if(map&&years&&period(map.periods,years,true).realms.length)return outline(size>70&&detail?detail.land:map.land)
+  // Both islands belong to this map while it knows their realms, see cover.js, and from 1286 on the Channel Islands.
+  // The outline runs a little out to sea, so that nothing of a coarser map remains along the coast.
+  let main
+  const cover=years=>{
+    const now=map&&years&&period(map.periods,years,true)
+    if(now?.realms.length)return outline(now.years[0]<1286?main??=map.reach.filter(r=>r.centre[1]>49.8):map.reach)
   }
   return {load,base,places,controls,cover}
 }
