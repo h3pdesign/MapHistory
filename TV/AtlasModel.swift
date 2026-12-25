@@ -171,6 +171,23 @@ final class AtlasModel {
         preset=false
         slice()
     }
+    /// The chapter of the region's introduction that the visible years show.
+    var chapter:Int? {scope.isEmpty ? nil:Introduction.of(area)?.chapter(at:span)}
+    func open(_ chapter:Introduction.Chapter) {
+        guard !scope.isEmpty else {return}
+        endSail();playing=false;preset=false
+        let (low,high)=chapter.span,(first,last)=extent
+        range=(max(low,min(high,first)),min(high,max(low,last)))
+        slice()
+    }
+    /// The events to which the chapter leads.
+    var chapterEvents:[Event] {chapter.flatMap { Introduction.of(area)?.chapters[$0].events.compactMap(event(named:)) } ?? []}
+    /// An event by its year and English title, as the introductions name it.
+    private func event(named key:String)->Event? {
+        guard let cut=key.firstIndex(of:" "),let year=Int(key[..<cut]) else {return nil}
+        let title=key[key.index(after:cut)...]
+        return events.first { $0.year==year && $0.title[0]==title }
+    }
     func allYears() {endSail();range=nil;preset=false;slice()}
     /// Counts the changes of the years that came from the buttons of a map.
     private(set) var heard=0
@@ -250,7 +267,7 @@ final class AtlasModel {
         if !scope.contains(where:{ $0.id==event.id }) {
             eventQuery="";kind="";highlights=false
             if event.groups.contains("9") {inventions=true}
-            area="A"
+            if !scope.contains(where:{ $0.id==event.id }) {area="A"}
         }
         let (low,high)=span
         if event.year<low || event.year>high {

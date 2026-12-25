@@ -8,7 +8,7 @@ final class RemoteTests: XCTestCase {
     private func launch(_ entry:String="",_ more:[String]=[]) -> XCUIApplication {
         continueAfterFailure=false
         let app=XCUIApplication()
-        app.launchArguments=["-languageDE","NO","-battleTone","original","-pro","YES","-open",entry]+more
+        app.launchArguments=["-languageDE","NO","-battleTone","original","-pro","YES","-open",entry]+(more.contains("-introduction") ? []:["-introduction","NO"])+more
         app.launch()
         return app
     }
@@ -69,6 +69,27 @@ final class RemoteTests: XCTestCase {
         snapshot("History full screen")
         remote.press(.menu)
         XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:10))
+    }
+
+    /// The introduction to a region follows the timeline, and its chapters move the timeline.
+    func testIntroduction() {
+        let app=launch("history/7",["-introduction","YES"])
+        let chapter=app.staticTexts["chapter"],next=app.buttons["Next chapter"]
+        focus(next,.down,in:app)
+        snapshot("Introduction")
+        remote.press(.select)
+        XCTAssertTrue(chapter.waitForExistence(timeout:10))
+        let first=chapter.label
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"identifier == 'chapter' AND label != %@",first)).firstMatch.waitForExistence(timeout:10))
+        snapshot("Chapter")
+        // The first event below the chapter opens its card.
+        remote.press(.down)
+        sleep(1)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout:10))
+        XCTAssertTrue(app.buttons["Next chapter"].exists,"The introduction stays in view")
+        snapshot("Chapter event")
     }
 
     /// The website's own maps, drawn by its code. The Roman world opens with its map and the buttons that belong to it.

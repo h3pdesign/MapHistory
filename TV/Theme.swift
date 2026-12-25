@@ -109,7 +109,9 @@ struct Choice<Value:Hashable>: View {
     @Binding var value:Value
     let groups:[(name:String,options:[(value:Value,name:String)])]
     private var options:[(value:Value,name:String)] {groups.flatMap(\.options)}
-    init(title:String,value:Binding<Value>,options:[(value:Value,name:String)]) {self.init(title:title,value:value,groups:[("",options)])}
+    /// What the button says in place of its title and the whole name.
+    var shown:String?
+    init(title:String,value:Binding<Value>,options:[(value:Value,name:String)],shown:String?=nil) {self.init(title:title,value:value,groups:[("",options)]);self.shown=shown}
     init(title:String,value:Binding<Value>,groups:[(name:String,options:[(value:Value,name:String)])]) {self.title=title;_value=value;self.groups=groups}
     var body: some View {
         Menu {
@@ -120,9 +122,9 @@ struct Choice<Value:Hashable>: View {
             }
         } label: {
             HStack(spacing:14) {
-                Text(title).opacity(0.75)
+                if shown==nil {Text(title).opacity(0.75)}
                 Spacer(minLength:8)
-                Text(options.first { $0.value==value }?.name ?? "—")
+                Text(shown ?? options.first { $0.value==value }?.name ?? "—")
                 Image(systemName:"chevron.up.chevron.down").font(.system(size:18))
             }.minimumScaleFactor(0.75)
         }

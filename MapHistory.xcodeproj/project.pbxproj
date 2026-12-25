@@ -25,6 +25,7 @@
 		4EDFECD9D0B906992414EBC6 /* WorldMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BFD3CDFFA30716ECDC55B80 /* WorldMap.swift */; };
 		519F73F5545F6C80740D627D /* ResearchTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2A88E821F60CD82F113701 /* ResearchTV.swift */; };
 		57F0138D8AAD7B5706FA2E45 /* Input.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C9805C8FDAF304C33D5386B /* Input.swift */; };
+		59321B9FB83260E8E17D600D /* Introduction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00534831406F151A910A7188 /* Introduction.swift */; };
 		5F2762AD6A0D57299FA66FAE /* SeaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D678D63D39403BF827AEB551 /* SeaView.swift */; };
 		62727DD43B47D6CADAACD630 /* MapCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF00EED5434A8AAF8A0815C6 /* MapCanvas.swift */; };
 		69B17993CE9AB3228E344D90 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D4843BBF2B00FC667329AAC2 /* Assets.xcassets */; };
@@ -109,6 +110,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		00534831406F151A910A7188 /* Introduction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Introduction.swift; sourceTree = "<group>"; };
 		00EA2F31D0EA27EFDE6FFB72 /* CityGround.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityGround.swift; sourceTree = "<group>"; };
 		01821A87ADE1FBBC685C3BBD /* CityScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityScene.swift; sourceTree = "<group>"; };
 		01A8FE8B4BB14298B8D0D94D /* MapHistoryMobile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistoryMobile.swift; sourceTree = "<group>"; };
@@ -287,6 +289,7 @@
 				B9755489B6D482D71ECDE962 /* FamilyTV.swift */,
 				7DCB18398A2CF48A80ACC010 /* GlobeRelief.swift */,
 				3C9805C8FDAF304C33D5386B /* Input.swift */,
+				00534831406F151A910A7188 /* Introduction.swift */,
 				B20E4735952E32E2DCB7F7CB /* InventionsTV.swift */,
 				BF00EED5434A8AAF8A0815C6 /* MapCanvas.swift */,
 				6B9DD4AAEABB58EE3E0F694D /* MapEngine.swift */,
@@ -750,6 +753,7 @@
 				DC6AD54FDCB3708C110B5A00 /* FamilyTrees.swift in Sources */,
 				FCDA8FBA5937D56628089E3C /* GlobeRelief.swift in Sources */,
 				57F0138D8AAD7B5706FA2E45 /* Input.swift in Sources */,
+				59321B9FB83260E8E17D600D /* Introduction.swift in Sources */,
 				F58F66F695205C4A9E5EC31A /* InventionsTV.swift in Sources */,
 				62727DD43B47D6CADAACD630 /* MapCanvas.swift in Sources */,
 				9D8D497FF1FE0D53BD20887B /* MapEngine.swift in Sources */,
