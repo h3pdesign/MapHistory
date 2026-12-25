@@ -15,3 +15,8 @@ test('the journeys of the start page exist with the same years',async()=>{
 test('every battle belongs to exactly one war',()=>{
   for(const b of battles)assert.equal(wars.filter(({fits})=>fits(b)).length,1,b.id)
 })
+test('the start page opens on one group of battles',()=>{
+  const open=wars.filter(({first})=>first)
+  assert.equal(open.length,1)
+  assert.ok(battles.some(open[0].fits))
+})
