@@ -118,7 +118,8 @@ export async function createSurface(host,redraw=()=>{}){
             renderer.copyTextureToTexture(picture,atlas,null,new T.Vector3(0,0,slot))
             held[slot]=name
             uniforms.spots.value[slot].set(tile.west,tile.north,tile.size,tile.polar?1:0)
-            redraw()
+            // The maps above stay as they are. Drawing them anew for every tile would stop a drag.
+            renderer.render(scene,camera)
           }
           image.close()
         }).catch(()=>missing.add(name)).finally(()=>{asked.delete(name);fetchTiles()})

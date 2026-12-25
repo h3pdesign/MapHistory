@@ -637,12 +637,13 @@ export function createAtlas(){
     const camera=[lon,lat,scale,turned,tilt,globe,w,h].join()
     view.moving=camera!==stood
     stood=camera
-    clearTimeout(rest);rest=0
     const period=String(view.years),passing=period!==passed
     passed=period
     // Slow views turn as a picture, also while the years pass, until the plans of cities begin (see scene() in plans.js).
-    const afar=globe&&paint&&historical&&layer&&!comparison&&scale*Math.PI/180<460,turning=afar&&slow&&(view.moving||passing)
-    if(view.moving||turning)pause()
+    const afar=globe&&paint&&historical&&layer&&!comparison&&scale*Math.PI/180<460,turning=afar&&slow&&(view.moving||passing||!!(rest&&turner.shown()))
+    // Something that arrives during a drag, such as another map, does not count as rest.
+    if(view.moving||turning&&passing)pause()
+    else if(!turning){clearTimeout(rest);rest=0}
     if(!turning)turner.drop()
     scene=view
     // On the way to the other section its sheet is not known yet.
@@ -871,7 +872,7 @@ export function createAtlas(){
   // holds the map often stops for a moment, and the graphics card may be behind, so the full picture then waits longer.
   function pause(){
     clearTimeout(rest)
-    rest=setTimeout(()=>{rest=setTimeout(draw,pinch||drag?1000:120)})
+    rest=setTimeout(()=>{rest=setTimeout(()=>{rest=0;draw()},pinch||drag?1000:120)})
   }
   // The date of a city whose development is open. It fills up on the way to a later one. True: the map flows into it.
   let developed=null
