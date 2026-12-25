@@ -15,6 +15,7 @@ import json, sys
 from pathlib import Path
 import numpy as np
 import shapely
+from realms import ZONE
 from shapely.geometry import LineString, Point, box, shape
 from shapely.ops import linemerge, polygonize, unary_union
 
@@ -131,7 +132,7 @@ land = unary_union([p for p in parts(land) if p.area > 4e-4]) - lakes
 
 # Round the border lines between two states. Each line is shared, so neighbours keep the same border.
 def rounded(line):
-    if line.length < .05 * len(line.coords): return line  # already fine, see borders.py
+    if line.length < .05 * len(line.coords) or ZONE.contains(line): return line  # already fine, see borders.py
     points = np.array(line.simplify(.09).coords)
     for _ in range(3):
         if len(points) < 3: break

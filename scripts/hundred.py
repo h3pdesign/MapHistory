@@ -15,6 +15,7 @@ import collections,gzip,json,re,sys
 from pathlib import Path
 import numpy as np
 import shapely
+from realms import ZONE
 from shapely.geometry import LineString,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
 
@@ -211,7 +212,7 @@ def rings(g,tolerance,unit,least):
     return [pack(r.coords,unit) for p in parts(g.simplify(tolerance)) if p.area>least for r in [p.exterior,*(i for i in p.interiors if shapely.Polygon(i).area>least)]]
 def smooth(line):
     """Round the borders that the source draws as steps of its grid."""
-    if line.length < .03 * len(line.coords): return line  # already fine, see borders.py
+    if line.length < .03 * len(line.coords) or ZONE.contains(line): return line  # already fine, see borders.py
     points=np.array(line.simplify(.07).coords)
     for _ in range(2):
         if len(points)<3:break

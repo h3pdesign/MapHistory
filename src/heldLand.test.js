@@ -60,3 +60,10 @@ test('stages of the British civil wars are complete',async()=>{
   assert.equal(side('1646-06-25','England and Wales'),'P')
   assert.equal(side('1660-05-29','England and Wales'),'K')
 })
+test('stages of the Vietnam War are complete',async()=>{
+  const side=await complete('vietnam')
+  assert.equal(side('1950-11-03','Vietnam'),'F')
+  assert.equal(side('1964-12-31','Cambodia'),'-')
+  assert.equal(side('1970-08-31','Cambodia'),'S')
+  assert.equal(side('1975-04-30','Vietnam'),'V')
+})

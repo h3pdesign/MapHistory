@@ -169,6 +169,8 @@ export function begin(ctx,view){
   const beyond=()=>(at[0]<-20?1:at[0]>w+20?2:0)|(at[1]<-20?4:at[1]>h+20?8:0)
   // Dashes follow the length of a path, so only solid lines may leave out points.
   function line(item,solid=false){
+    const whole=view.islands?.(item)
+    if(whole){isles(whole);return}
     const v=vectors(item,globe),last=v.length-3,turn=place.turn?.(item)
     let x=0,y=0,open=false,side=0,held=false
     for(let i=0;i<=last;i+=3){
@@ -187,9 +189,31 @@ export function begin(ctx,view){
     }
   }
   function ring(item){
+    const whole=view.islands?.(item)
+    if(whole)isles(whole)
+    else outline(item)
+  }
+  // Islets smaller than a pixel are left out.
+  function isles(rings){
+    for(const r of rings)if(r.reach*size>.8&&seen(r))outline(r)
+  }
+  function outline(item){
     const v=vectors(item,globe),{projection}=view,[cx,cy]=projection.translate(),s=projection.scale(),turn=place.turn?.(item)
+    const {parts,step}=item
     let x=1e9,y=1e9,startX=0,startY=0,first=true,side=0,held=false
     for(let i=0;i<v.length;i+=3){
+      // A part of a long outline that lies beyond the same edge as the last point adds nothing either.
+      if(parts&&side&&i%(step*3)===0){
+        const part=parts[i/step/3],r=part.reach*size+30
+        place(middle(part,globe),0,at,turn)
+        const edge=at[2]<.1?0:(at[0]<-r?1:at[0]>w+r?2:0)|(at[1]<-r?4:at[1]>h+r?8:0)
+        if(edge&side){
+          i=Math.min(v.length,i+step*3)-3
+          place(v,i,at,turn)
+          x=at[0];y=at[1];side&=edge;held=true
+          continue
+        }
+      }
       place(v,i,at,turn)
       // Move points behind the globe to its rim.
       if(at[2]<0){const k=s/(Math.hypot(at[0]-cx,at[1]-cy)||1);at[0]=cx+(at[0]-cx)*k;at[1]=cy+(at[1]-cy)*k}
@@ -211,21 +235,41 @@ export function begin(ctx,view){
   return {place,size,seen,line,ring}
 }
 
-// In the view of all maps some maps lead in their area, as view.cover: {parts:[{rings}], has}. Until the function that this
+// In the view of all maps some maps lead in their area, as view.cover, see src/cover.js. Until the function that this
 // returns is called, a map beneath it draws its lands and borders only outside that area.
 export function beyond(ctx,view){
-  const {cover,w,h}=view
-  if(!cover)return ()=>{}
-  const {seen,ring}=begin(ctx,view)
+  if(!view.cover)return ()=>{}
   ctx.save()
-  for(const {rings} of cover.parts){
+  outside(ctx,view,view.cover.parts)
+  return ()=>ctx.restore()
+}
+function outside(ctx,view,parts){
+  const {seen,ring}=begin(ctx,view)
+  for(const {rings} of parts){
     const near=rings.filter(seen)
     if(!near.length)continue
-    ctx.beginPath();ctx.rect(-9,-9,w+18,h+18)
+    ctx.beginPath();ctx.rect(-9,-9,view.w+18,view.h+18)
     near.forEach(ring)
     ctx.clip('evenodd')
   }
-  return ()=>ctx.restore()
+}
+// Draws the neighbours of a map's own countries, which only one map does in each place.
+export function aside(ctx,view,draw){
+  const {cover}=view
+  if(!cover)return draw()
+  ctx.save()
+  outside(ctx,view,cover.others)
+  draw()
+  ctx.restore()
+  if(!cover.own)return
+  const {seen,ring}=begin(ctx,view),near=cover.own.rings.filter(seen)
+  if(!near.length)return
+  ctx.save()
+  ctx.beginPath()
+  near.forEach(ring)
+  ctx.clip('evenodd')
+  draw()
+  ctx.restore()
 }
 // From afar the leading map alone shows towns within its area, up close the others add theirs, great ones first.
 const CROWD=[45,75,120]

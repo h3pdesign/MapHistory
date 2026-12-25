@@ -1,10 +1,11 @@
 const look={
   main:1,most:9,
-  tints:{1:'#c39a3f',2:'#b8606b',3:'#5f7fb8',4:'#8c5f9c',5:'#5c5c66'},
+  tints:{1:'#c39a3f',2:'#b8606b',3:'#5f7fb8',4:'#8c5f9c',5:'#5c5c66',6:'#dcd9cc'},
   shades:{1:['#c39a3f','#8fa45a','#c98456','#6fa39a']},
-  names:{1:'#4f3a12',2:'#6e2730',3:'#24406f',4:'#4e2a5c',5:'#2f2f38'},
+  names:{1:'#4f3a12',2:'#6e2730',3:'#24406f',4:'#4e2a5c',5:'#2f2f38',6:'#4b4a42'},
   keys:{1:['Independent state','Unabhängiger Staat'],2:['Under British rule','Unter britischer Herrschaft'],3:['French mandate','Französisches Mandat'],
-    4:['Occupied, annexed or disputed','Besetzt, annektiert oder umstritten'],5:['Self-governing or held by armed groups','Selbstverwaltet oder unter bewaffneten Gruppen']},
+    4:['Occupied, annexed or disputed','Besetzt, annektiert oder umstritten'],5:['Self-governing or held by armed groups','Selbstverwaltet oder unter bewaffneten Gruppen'],
+    6:['Buffer zone of the United Nations','Pufferzone der Vereinten Nationen']},
   // Among the other maps of these years, neighbours are left to their own themes.
   own:true,
   // The years, the names and the year of the borders.
@@ -21,7 +22,7 @@ export default {
   author:'Natural Earth · OpenStreetMap · MapHistory',credit:'© OpenStreetMap · Natural Earth · MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#modern-middle-east',
   area:{id:'å',name:['Modern Middle East','Moderner Naher Osten'],view:[44,29.5,4.6],years:[1948,1957]},
   span:[1918,2026],box:[19,8,71,47],land:[25,12,63,42],routes:'mideast',
-  closeUps:[[34,29.4,36.8,34.8,4000],[32,27.5,35,31.5,1200],[43,29,49,34,1200]],
+  closeUps:[[34,29.4,36.8,34.8,4000],[32,27.5,35,31.5,1200],[43,29,49,34,1200],[54.2,24.3,55.5,25.4,16000]],
   related:['ww1','ww2','usa','iran','ottoman','empire','russia','gallia','egypt','mesopotamia','caliphates','naval'],
   load:()=>import('../empireMap.js').then(m=>draw=>m.empireMap(draw,'mideast',1950,look))
 }

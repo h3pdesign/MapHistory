@@ -1,7 +1,8 @@
-import {begin,beyond,free,tappable,read,shape,slim,strength,vector,vectors,town,write,veil} from './vectorMap.js'
+import {aside,begin,beyond,free,tappable,read,shape,slim,strength,vector,vectors,town,write,veil} from './vectorMap.js'
 import {campaignMap} from './campaignMap.js'
 import {SEA,rounded} from './curve.js'
 import {language} from './i18n.js'
+import {outline as led} from './cover.js'
 import {trail,writeAlong} from './routeLabels.js'
 
 // The Islamic world from 622 to 1258. Over long spans the map shows the conquests in three steps,
@@ -66,7 +67,6 @@ export function caliphateMap(draw){
     const fine=size>40&&detail,near=Math.max(0,Math.log2(size/8))
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
-    const open=beyond(ctx,view)
     function area(rings,colour,opacity,edge=.5){
       const shown=rings.filter(seen)
       if(!shown.length)return
@@ -77,11 +77,13 @@ export function caliphateMap(draw){
       ctx.globalAlpha=solid*edge*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
     }
     // Around the conquests stand the neighbours of 740.
-    const shown=now||map.periods[2],i=now?index:2
-    shown.realms.forEach((r,n)=>{
-      if(!now&&r.tint!==9)return
+    const shown=now||map.periods[2],i=now?index:2,lands=beside=>shown.realms.forEach((r,n)=>{
+      if((r.tint===9)!==beside)return
       area(fine?detail.periods[i][n]:r.rings,r.tint===9?neighbour:tints[r.tint],r.tint===9?.3:.56,r.tint===9?.3:.6)
     })
+    aside(ctx,view,()=>lands(true))
+    const open=beyond(ctx,view)
+    if(now)lands(false)
     if(!now)map.conquests.forEach((rings,n)=>area(fine?detail.conquests[n]:rings,stages[n],.6))
     open()
     const lines=routes.filter(r=>seen(r.line)),wide=Math.min(3.2,1.5+near*.35),less=slim(size,wide),width=wide*less
@@ -132,7 +134,7 @@ export function caliphateMap(draw){
       ctx.font=`600 ${letters}px ${serif}`;ctx.textAlign='center'
       if('letterSpacing' in ctx)ctx.letterSpacing=letters*.12+'px'
       for(const r of list){
-        if(!r.names[0]||view.cover?.has(r))continue
+        if(!r.names[0]||(r.tint===9?view.cover?.hides(r):view.cover?.has(r)))continue
         vector(...r.at,globe,spot,0);place(spot,0,at)
         const [x,y,z]=at,room=r.reach*size*spread
         if(z<.1||x<0||x>w||y<0||y>h)continue
@@ -232,5 +234,10 @@ export function caliphateMap(draw){
     host.append(make('div',german?'Zeitabschnitte':'Periods','atlasHeading'),list,key,make('div',german?'Handel':'Trade','atlasHeading'),roads,legend,army)
     campaigns.controls(army,api)
   }
-  return {load,base,places,controls}
+  // The caliphs' lands lead over other maps of these years, see cover.js.
+  function cover(years,size){
+    const now=map&&period(map.periods,years),kept=size>40&&detail?'fine':'rough'
+    if(now)return led((now.led??={})[kept]??=now.realms.flatMap((r,n)=>r.tint===9?[]:kept==='fine'?detail.periods[map.periods.indexOf(now)][n]:r.rings))
+  }
+  return {load,base,places,controls,cover,neighbours:true}
 }
