@@ -257,6 +257,8 @@ export const cities=[
   {id:'magdeburg',region:'hansesaxony',name:['Magdeburg','Magdeburg'],view:[11.6405,52.1305,5000],box:[11.601,52.11,11.677,52.154],span:[805,2026],usual:1600},
   {id:'bergen',region:'nordic',name:['Bergen','Bergen'],view:[5.319,60.3965,8000],box:[5.278,60.373,5.372,60.417],span:[1070,2026],usual:1400},
   {id:'trondheim',region:'nordic',name:['Trondheim','Trondheim'],old:[[1537,'Nidaros','Nidaros'],[1931,'Trondhjem','Trondhjem']],view:[10.3965,63.4298,7500],box:[10.343,63.411,10.447,63.47],span:[960,2026],usual:1700,land:'#8ea37d',also:[['Munkholmen','Munkholmen',10.3835,63.4513,40000]]},
+  {id:'bergen',region:'nordic',land:'#7b9766',name:['Bergen','Bergen'],view:[5.319,60.3965,8000],box:[5.278,60.373,5.372,60.417],span:[1070,2026],usual:1400},
+  {id:'aarhus',region:'nordic',name:['Aarhus','Aarhus'],old:[[1200,'Aros','Aros']],view:[10.2085,56.1575,5200],box:[10.168,56.137,10.257,56.18],land:'#7b9766',span:[770,2026],usual:1900,also:[['The harbour','Der Hafen',10.222,56.155,3000]]},
   {id:'frankfurtoder',region:'hansesaxony',name:['Frankfurt (Oder)','Frankfurt (Oder)'],view:[14.5536,52.3458,8500],box:[14.525,52.328,14.583,52.36],span:[1226,2026],usual:1400},
   {id:'salzwedel',region:'hansesaxony',name:['Salzwedel','Salzwedel'],view:[11.153,52.8519,8500],box:[11.122,52.835,11.182,52.867],span:[1233,2026],usual:1400},
   {id:'stendal',region:'hansesaxony',name:['Stendal','Stendal'],view:[11.8589,52.6054,7000],box:[11.831,52.59,11.891,52.622],span:[1160,2026],usual:1400},

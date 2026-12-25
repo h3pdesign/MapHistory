@@ -131,7 +131,7 @@ export const cathedrals=[
   {id:'church-uppsala',region:'cathedrals',name:['Uppsala Cathedral','Dom zu Uppsala'],view:[17.63358,59.85815,103000],box:[17.62842,59.85556,17.63874,59.86074],span:[1270,2026],usual:1500},
   {id:'church-trondheim',region:'cathedrals',name:['Nidaros Cathedral, Trondheim','Nidarosdom, Trondheim'],inside:'trondheim',hides:["Nidaros Cathedral"],view:[10.39687,63.42692,119000],box:[10.39108,63.42433,10.40266,63.42951],span:[1140,2026],usual:1500},
   {id:'church-roskilde',region:'cathedrals',name:['Roskilde Cathedral','Dom zu Roskilde'],view:[12.08037,55.64264,120000],box:[12.07578,55.64005,12.08496,55.64523],span:[1175,2026],usual:1500},
-  {id:'church-aarhus',region:'cathedrals',name:['Aarhus Cathedral','Dom zu Aarhus'],view:[10.21064,56.15689,120000],box:[10.20599,56.1543,10.21529,56.15948],span:[1200,2026],usual:1500},
+  {id:'church-aarhus',region:'cathedrals',name:['Aarhus Cathedral','Dom zu Aarhus'],inside:'aarhus',hides:["Aarhus Cathedral"],view:[10.21064,56.15689,120000],box:[10.20599,56.1543,10.21529,56.15948],span:[1200,2026],usual:1500},
   {id:'church-linkoping',region:'cathedrals',name:['Linköping Cathedral','Dom zu Linköping'],view:[15.61749,58.41125,109000],box:[15.61255,58.40866,15.62244,58.41384],span:[1230,2026],usual:1500},
   {id:'church-turku',region:'cathedrals',name:['Turku Cathedral','Dom zu Turku'],view:[22.27841,60.45242,120000],box:[22.27316,60.44983,22.28366,60.45501],span:[1300,2026],usual:1500},
   {id:'church-riga',region:'cathedrals',name:['Riga Cathedral','Rigaer Dom'],inside:'riga',hides:["Riga Cathedral"],view:[24.10477,56.94910,120000],box:[24.10002,56.94651,24.10952,56.95169],span:[1211,2026],usual:1500},
