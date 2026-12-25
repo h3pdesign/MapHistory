@@ -52,8 +52,10 @@ final class SeaCanvas: MTKView {
 
     // Models and pictures -----------------------------------------------------------------
 
+    /// Files that load() has read ahead.
+    private var ahead:[String:Data]=[:]
     private func buffer(_ file:String)->MTLBuffer? {
-        guard let data=try? Data(contentsOf:CollectionFiles.url(file)) else {return nil}
+        guard let data=ahead[file] ?? CollectionFiles.data(file) else {return nil}
         return data.withUnsafeBytes { raw in raw.baseAddress.flatMap { device?.makeBuffer(bytes:$0,length:raw.count) } }
     }
     private func buffer<T>(_ values:[T])->MTLBuffer? {
@@ -64,7 +66,7 @@ final class SeaCanvas: MTKView {
         return Mesh(points:p,index:i,count:i.length/4)
     }
     private func picture(_ file:String,_ w:Int,_ h:Int,_ format:MTLPixelFormat = .rgba8Unorm,flipped:Bool=false)->MTLTexture? {
-        guard var data=try? Data(contentsOf:CollectionFiles.url(file)),data.count==4*w*h else {return nil}
+        guard var data=ahead[file] ?? CollectionFiles.data(file),data.count==4*w*h else {return nil}
         if flipped {
             var turned=Data(capacity:data.count)
             for y in (0..<h).reversed() {turned.append(data[4*w*y..<4*w*(y+1)])}
@@ -93,6 +95,10 @@ final class SeaCanvas: MTKView {
     }
     private func load() {
         guard let kits:SeaPlan.Kits=CollectionFiles.read("sea/kits") else {return}
+        var files=["water.mesh","water.index","flag.mesh","flag.index","noise.rgba","flags.rgba"]
+        for k in kits.kits where k.steel != true {files+=[".hull",".index",".rope"].map { k.name+String(k.detail)+$0 }}
+        ahead=CollectionFiles.data(files.map { "sea/"+$0 })
+        defer {ahead=[:]}
         for k in kits.kits {
             if k.steel==true {plates[SeaScene.Berth(name:k.name,detail:k.detail,steel:true)]=k;continue}
             let file="sea/"+k.name+String(k.detail),rope=buffer(file+".rope")

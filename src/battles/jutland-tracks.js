@@ -1,25 +1,13 @@
 // The ways of the ships at Jutland. Leading ships follow known positions, the others their wake.
 // Times are minutes after 14:00 GMT on 31 May 1916. Inside this file x is kilometres east of 6° E, y kilometres south of 56.7° N.
+import {through} from './sailing.js'
+
 const rad=Math.PI/180
 export const min=clock=>{const [h,m]=clock.split(':').map(Number);return (h<12?h+24:h)*60+m-840}
 export const place=(lat,lon)=>[(lon-6)*61.2,(56.7-lat)*111.3]
 const plus=([x,y],miles,bearing)=>[x+miles*1.852*Math.sin(bearing*rad),y-miles*1.852*Math.cos(bearing*rad)]
 const smooth=(a,b,t)=>{const k=Math.max(0,Math.min(1,(t-a)/(b-a)));return k*k*k*(k*(6*k-15)+10)}
 
-/** A curve through values at given times that never overshoots. */
-export function through(times,values){
-  const n=times.length,d=[],m=[]
-  for(let i=0;i<n-1;i++)d.push((values[i+1]-values[i])/(times[i+1]-times[i]))
-  m[0]=d[0];m[n-1]=d[n-2]
-  for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i])
-  return t=>{
-    if(t<=times[0])return values[0]+m[0]*(t-times[0])
-    if(t>=times[n-1])return values[n-1]+m[n-1]*(t-times[n-1])
-    let i=1;while(times[i]<t)i++
-    const h=times[i]-times[i-1],k=(t-times[i-1])/h,k2=k*k,k3=k2*k
-    return values[i-1]*(2*k3-3*k2+1)+m[i-1]*h*(k3-2*k2+k)+values[i]*(3*k2-2*k3)+m[i]*h*(k3-k2)
-  }
-}
 // "14:15 56.83 4.86; …" as a way: position at a time.
 const way=text=>{
   const rows=text.trim().split(/;\s*/).map(r=>{const [t,lat,lon]=r.trim().split(/\s+/);return [min(t),...place(+lat,+lon)]})
@@ -194,13 +182,4 @@ export function tracks(){
   out.SDF=boatWay.ship(0);out.GEV=blend(boatWay.ship(.3),homeWay.ship(-1),min('21:00'),min('22:00'))
   out.VIV=blend(beside(konig,1.4,75),beside(homeWay.ship(8.6),.42,46),min('18:20'),min('21:00'))
   return out
-}
-
-/** Heading in degrees from the way a ship makes. A ship that has stopped keeps her last one. */
-export function headingOf(way,t){
-  for(let back=0;back<60;back+=1){
-    const a=way(t-back-.4),b=way(t-back+.4),d=Math.hypot(b[0]-a[0],b[1]-a[1])
-    if(d>.06)return Math.atan2(b[0]-a[0],a[1]-b[1])/rad
-  }
-  return 0
 }

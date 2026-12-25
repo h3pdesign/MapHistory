@@ -49,12 +49,12 @@ function unitGlyph(type,code){
     <text x="${insignia?7:0}" y="4">${code}</text>`
 }
 // A ship from above, bow to the right. Its deck is pale once the flag is down.
-const bows={'Three-decker':[11,3.2],'Two-decker':[9.6,2.8],'Frigate or brig':[7.4,2.1],'Gunboat or boat':[4.6,1.5],'Hulk or battery':[7.6,2.7],Fort:[7,5],Battleship:[12,2.7],Battlecruiser:[13,2.4],Cruiser:[9,1.5],'Destroyer or torpedo boat':[6,.95]}
+const bows={'Three-decker':[11,3.2],'Two-decker':[9.6,2.8],'Frigate or brig':[7.4,2.1],'Gunboat or boat':[4.6,1.5],'Hulk or battery':[7.6,2.7],Fort:[7,5],Battleship:[12,2.7],Battlecruiser:[13,2.4],Cruiser:[9,1.5],'Destroyer or torpedo boat':[6,.95],Ironclad:[9,2.6],Steamer:[7,1.8]}
 function shipGlyph(type){
   const [a,b]=bows[type]
   if(type==='Fort')return `<path class="hull" d="M-7 -2.5L-4 -5H4L7 -2.5V2.5L4 5H-4L-7 2.5Z"/>`
   // Steel ships have turrets and funnels instead of masts.
-  const steel={Battleship:[.66,.44,-.44,-.66],Battlecruiser:[.62,.4,-.6],Cruiser:[.6,-.62]}[type],masted=!steel&&type!=='Hulk or battery'&&type!=='Destroyer or torpedo boat'
+  const steel={Battleship:[.66,.44,-.44,-.66],Battlecruiser:[.62,.4,-.6],Cruiser:[.6,-.62],Ironclad:[.3],Steamer:[]}[type],masted=!steel&&type!=='Hulk or battery'&&type!=='Destroyer or torpedo boat'
   return `<path class="hull" d="M${-a} ${-b*.72}Q${-a*.3} ${-b*1.1} ${a*.35} ${-b}Q${a*.8} ${-b*.7} ${a} 0Q${a*.8} ${b*.7} ${a*.35} ${b}Q${-a*.3} ${b*1.1} ${-a} ${b*.72}Z"/>
     ${!masted?steel?`<path class="masts" d="${steel.map(x=>`M${a*x-1} 0H${a*x+1}`).join('')}M${a*.1} 0h.1M${-a*.14} 0h.1"/>`:'':`<path class="masts" d="${[.42,-.05,-.55].map(x=>`M${a*x} ${-b*1.5}V${b*1.5}`).join('')}"/>`}`
 }
@@ -86,7 +86,7 @@ const planSources=({plan,links,notes})=>`
       <p>Accounts ·${links.map(([name,url])=>` <a target="_blank" rel="noopener" href="${url}">${name}</a>`).join(' ·')}</p>
       ${plan.source?`<p>Map · <a target="_blank" rel="noopener" href="${plan.source[1]}">${plan.source[0]}</a></p>
       <p>3D uses modern <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a> elevations. Modern buildings, quarries and embankments are included.</p>
-      <p>DEM ${demCredit}</p>`:plan.drawn?plan.chart?'<p>Chart · Drawn for this map. The coast is that of today, from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, public domain.</p>':`<p>Chart · Drawn for this map, because the atlas of 1852 has no plan of this battle.</p>${plan.coast?`<p>Coast and hills are those of today, from <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a>.</p><p>DEM ${demCredit}</p>`:''}`:plan.survey?`<p>Map · <a target="_blank" rel="noopener" href="https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_SCAN-EM-40K">Carte de l’état-major 1:40,000</a>, surveyed between 1820 and 1866. IGN, Licence Ouverte. It shows the ground, not the troops.</p>
+      <p>DEM ${demCredit}</p>`:plan.drawn?plan.chart?'<p>Chart · Drawn for this map. The coast is that of today, from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, public domain.</p>':`<p>Chart · Drawn for this map${plan.later?'':', because the atlas of 1852 has no plan of this battle'}.</p>${plan.coast?`<p>Coast and hills are those of today, from <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a>.</p><p>DEM ${demCredit}</p>`:''}`:plan.survey?`<p>Map · <a target="_blank" rel="noopener" href="https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_SCAN-EM-40K">Carte de l’état-major 1:40,000</a>, surveyed between 1820 and 1866. IGN, Licence Ouverte. It shows the ground, not the troops.</p>
       <p>3D uses modern <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a> elevations. Modern buildings, quarries and embankments are included.</p>
       <p>DEM ${demCredit}</p>`:`<p>Plan · A. K. Johnston, <a target="_blank" rel="noopener" href="https://www.davidrumsey.com/luna/servlet/detail/${plan.sheet}">Atlas to Alison’s History of Europe</a>, Edinburgh 1852. Scan © Cartography Associates, David Rumsey Map Collection.</p>`}
       ${plan.landmarks?`<p>3D uses modern <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus GLO-30</a> elevations. Modern lakes, quarries and embankments are included. Landmarks used for the fit: <b>${plan.landmarks}</b>. Average error: <b>${plan.rms}</b> m.</p>

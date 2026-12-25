@@ -39,7 +39,7 @@ def read():
     people,works,pieces={},[],[]
     for path in sorted(DATA.glob('*.txt')):
         rows=lines(path)
-        if path.name=='museums.txt' or rows[0].removeprefix('#kind ') not in KINDS:continue
+        if path.name in('museums.txt','lives.txt') or rows[0].removeprefix('#kind ') not in KINDS:continue
         kind,period,person=rows[0].removeprefix('#kind '),None,None
         for line in rows[1:]:
             try:
@@ -65,6 +65,13 @@ def read():
                     works.append(work)
             except (ValueError,AssertionError) as error:sys.exit(f'{path.name}: {line[:80]}: {error}')
     assert len({w['id'] for w in works})==len(works)
+    for line in lines(DATA/'lives.txt'):
+        key,born,died,teachers,source=line.split('|')
+        for name,value in ('from',pair(born)),('to',pair(died)):
+            if value[0]:people[key][name]=value
+        if source:people[key]['src']=source
+        if teachers:people[key]['by']=teachers.split(',')
+        assert all(teacher in people for teacher in people[key].get('by',[])),line
     return museums,people,works,pieces
 
 def shrink(job):

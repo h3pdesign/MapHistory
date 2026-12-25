@@ -8,6 +8,8 @@ const classes={
   three:{L:57,B:15.8,ports:[2.1,4.3,6.5],upperPort:8.8,waist:7.7,upper:9.9,poop:12.1,masts:[55,61,45]},
   two:{L:53,B:14.7,ports:[2.1,4.5],upperPort:6.9,waist:5.8,upper:8,poop:10,masts:[50,56,41]},
   frigate:{L:44,B:11.8,ports:[2.5],upperPort:4.8,waist:3.7,upper:5.8,masts:[41,46,34]},
+  // Screw frigates of the 1850s kept their full rig; the funnel stands between fore and main mast.
+  steam:{L:80.7,B:15.7,ports:[3.1],upperPort:6,waist:4.9,upper:7,masts:[52,58,42],funnel:[.085,15.5,1.25]},
   brig:{L:29,B:8.6,ports:[1.8],waist:2.9,upper:2.9,masts:[29,32]},
   schooner:{L:22,B:6.4,ports:[1.4],waist:2.3,upper:2.3,masts:[22,24],foreAft:true},
   // Ships of about 1650 to 1700: a high stern, a long beakhead, a lateen sail on the mizen and a small mast on the bowsprit.
@@ -17,14 +19,14 @@ const classes={
   boat:{L:11,B:3.2,ports:[],waist:1.3,upper:1.3,masts:[],oars:7}
 }
 /** Class of model and its scale for the rates used in battle data. */
-export const modelOf={136:['four',1],130:['four',.97],120:['three',1.08],112:['three',1.04],100:['three',1],98:['three',.97],90:['three',.95],84:['two',1.1],80:['two',1.09],74:['two',1],72:['two',.98],70:['two',.97],68:['two',.95],66:['two',.94],64:['two',.93],62:['two',.92],60:['two',.91],56:['two',.89],54:['two',.88],50:['two',.87],frigate:['frigate',1],brig:['brig',1],schooner:['schooner',1],corvette:['frigate',.78],gunboat:['schooner',.8],boat:['boat',1],raft:['brig',1.35],fort:['brig',1]}
+export const modelOf={136:['four',1],130:['four',.97],120:['three',1.08],112:['three',1.04],100:['three',1],98:['three',.97],90:['three',.95],84:['two',1.1],80:['two',1.09],74:['two',1],72:['two',.98],70:['two',.97],68:['two',.95],66:['two',.94],64:['two',.93],62:['two',.92],60:['two',.91],56:['two',.89],54:['two',.88],50:['two',.87],frigate:['frigate',1],greatfrigate:['frigate',1.22],steamfrigate:['steam',1],brig:['brig',1],schooner:['schooner',1],corvette:['frigate',.78],gunboat:['schooner',.8],boat:['boat',1],raft:['brig',1.35],fort:['brig',1]}
 for(const [kind,[name,scale]] of Object.entries(modelOf)){
   const old={three:'oldThree',two:'oldTwo',frigate:'oldSmall',brig:'oldSmall'}[name]
   if(old&&kind!=='raft'&&kind!=='fort')modelOf['old'+kind]=[old,scale]
 }
 /** Kind of model of a ship: battles before 1700 give their ships the word old. */
 export const formOf=ship=>(ship.old&&modelOf['old'+ship.kind]?'old':'')+ship.kind
-export const lookOf={chequer:0,black:1,yellow1:2,yellow2:3,red1:4,spanish3:5,trinidad:6,oak:7,oakGreen:8,oakBlue:9}
+export const lookOf={chequer:0,black:1,yellow1:2,yellow2:3,red1:4,spanish3:5,trinidad:6,white1:7,oak:8,oakGreen:9,oakBlue:10}
 const pitch=3.5
 const place=[.355,-.045,-.325]
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
@@ -301,6 +303,7 @@ function build(c,detail){
     // Nets with rolled hammocks along the rail
     if(detail)using({colour:[.5,.46,.36]},()=>{for(const z of [1,-1])for(let i=0;i<(detail>1?12:6);i++){const n=detail>1?12:6,q=-.3+.5*(i+.5)/n,e=point(q,top(q),z);box([e[0],e[1]+.05,e[2]-z*.25],[.5*L/n*.94,.62,.55])}})
   })
+  if(c.funnel)using({colour:[.045,.042,.04]},()=>{const [s,high,r]=c.funnel,x=s*L;spar([x,deckAt(s),0],[x,high,0],r,r,[6,12,20][detail]);if(detail)using({colour:[.09,.085,.08]},()=>{spar([x,high-.6,0],[x,high,0],r*1.08,r*1.08,20);spar([x-r-.2,deckAt(s),0],[x-r-.2,high-.5,0],.14,.14,5)})})
   // Bowsprit, jib-boom and head sails
   if(c.masts.length){
   const [bx,by]=pivots[1],angle=c.old?.6:.46,reach=L*(c.foreAft?.3:c.old?.44:.52),out=k=>[bx+Math.cos(angle)*reach*k,by-.6+Math.sin(angle)*reach*k,0]
@@ -453,6 +456,7 @@ void main(){
       bool each=look==0||look==3||look==5||look==6;
       if(look==4||look==5||look==6)paint=red;
       if(look==5)paint=mix(red,ochre,.35);
+      if(look==7)paint=white;
       if(look!=1){
         for(int i=0;i<4;i++){float y=uPorts[i];if(y>0.&&each)stripe=max(stripe,band(y-.72,y+.68,q.y,w.y));}
         if(!each)stripe=band(uPorts[0]-.9,(uPorts[1]>0.?uPorts[1]:uPorts[0])+.85,q.y,w.y);
@@ -460,9 +464,9 @@ void main(){
       c=mix(black,paint,stripe);
       if(look==6)for(int i=0;i<4;i++){float y=uPorts[i];c=mix(c,white,band(y+.74,y+1.3,q.y,w.y));}
       if(look==1||look==4)c=mix(c,vec3(.33,.2,.06),band(uWaist-.42,uWaist-.24,q.y,w.y)*.8);
-      if(look>6){
+      if(look>7){
         // Bare oak below, painted and gilded upper works above, black wales between the rows of guns.
-        vec3 oak=vec3(.235,.125,.042),work=look==7?vec3(.026,.022,.02):look==8?vec3(.02,.07,.04):vec3(.014,.035,.12);
+        vec3 oak=vec3(.235,.125,.042),work=look==8?vec3(.026,.022,.02):look==9?vec3(.02,.07,.04):vec3(.014,.035,.12);
         float over=band(uWaist-.1,99.,q.y,w.y);
         c=mix(oak,work,over);
         for(int i=0;i<4;i++){float y=uPorts[i];if(y>0.)c=mix(c,black,band(y-1.14,y-.74,q.y,w.y)*.9);}
@@ -608,7 +612,7 @@ export function pointsOf(kind){
   if(kind==='boat')return {length:11,beam:3.2,height:3.6,deck:1.3,ports:[1.4],masts:[[0,3.4],[0,3.4],[0,3.4]],ensign:[-5.5,3],staff:[-5.5,3],jack:[[0,3],[0,3]]}
   const [name,scale]=modelOf[kind],c=classes[name],n=c.masts.length,M=c.masts
   const mast=i=>(n===2?[.2,-.14]:place)[Math.min(i,n-1)]*c.L*scale
-  return {length:c.L*scale,beam:c.B*scale,height:M[1]*scale,deck:c.upper*scale,ports:c.ports.map(y=>y*scale),masts:M.map((h,i)=>[mast(i),h*scale]),
+  return {length:c.L*scale,beam:c.B*scale,height:M[1]*scale,deck:c.upper*scale,ports:c.ports.map(y=>y*scale),funnels:c.funnel&&[[c.funnel[0]*c.L*scale,c.funnel[1]*scale,c.funnel[2]*2*scale]],masts:M.map((h,i)=>[mast(i),h*scale]),
     ensign:c.old?[-.53*c.L*scale,(c.poop+6.4)*scale]:n===3?[(place[2]-.21)*c.L*scale,(.43*M[2]+1.5)*scale]:[(c.foreAft?-.41:-.344)*c.L*scale,(.43*M[1]+1.5)*scale],staff:[-.53*c.L*scale,((c.poop||c.upper)+(c.old?6.4:5))*scale],
     jack:[c.old?[(.46+.44*.96*Math.cos(.6))*c.L*scale,(c.upper+.44*.96*Math.sin(.6)*c.L+.2*M[0])*scale]:[(.36+.14)*c.L*scale,.62*M[0]*scale],[.12*c.L*scale,.55*M[1]*scale]]}
 }
