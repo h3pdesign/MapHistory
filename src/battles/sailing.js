@@ -22,9 +22,9 @@ export function through(times,values){
 }
 /** Heading in degrees from the way a ship makes. A ship that has stopped keeps her last one. */
 export function headingOf(way,t){
-  for(let back=0;back<60;back+=1){
+  for(const least of [.06,.008])for(let back=0;back<60;back+=1){
     const a=way(t-back-.4),b=way(t-back+.4),d=Math.hypot(b[0]-a[0],b[1]-a[1])
-    if(d>.06)return Math.atan2(b[0]-a[0],a[1]-b[1])/rad
+    if(d>least)return Math.atan2(b[0]-a[0],a[1]-b[1])/rad
   }
   return 0
 }
@@ -35,7 +35,7 @@ export function sailing(lat,lon,last){
   const east=111.32*Math.cos(lat*rad),end=clock(last)+30,step=.1,ways={}
   const place=(la,lo)=>[(lo-lon)*east,(lat-la)*111.2],spot=at=>typeof at==='string'?place(...at.split(' ').map(Number)):at
   /**
-   * A ship's log: "13:00 23 11; 14:08 @34.6,130.2; 15:00 90 0" is the time, then course and knots, or the place she reaches at the time of the next entry.
+   * A ship's log: "13:00 23 11; 14:08 @34.6,130.2; 15:00 90 0" is the time, then course and knots, or the place she reaches at the time of the next entry (@1.2:-3 in kilometres).
    * She is at `at` ("lat lon" or kilometres) when the log begins, or at the time `when`. Turns take about two minutes.
    */
   function log(text,at,when){
@@ -45,7 +45,7 @@ export function sailing(lat,lon,last){
     rows.forEach(([t,course,knots],k)=>{
       const from=Math.round((clock(t)-first)/step),to=k+1<rows.length?Math.round((clock(rows[k+1][0])-first)/step):n
       let h=+course,v=+knots*1.852/60
-      if(course[0]==='@'){const [x,y]=place(...course.slice(1).split(',').map(Number)),dx=x-here[0],dy=y-here[1];h=Math.atan2(dx,-dy)/rad;v=Math.hypot(dx,dy)/((to-from)*step)}
+      if(course[0]==='@'){const [x,y]=course.includes(':')?course.slice(1).split(':').map(Number):place(...course.slice(1).split(',').map(Number)),dx=x-here[0],dy=y-here[1];h=Math.atan2(dx,-dy)/rad;v=Math.hypot(dx,dy)/((to-from)*step)}
       // The shorter way round, unless the log says how: L or R after the course.
       let turn=((h-was)%360+540)%360-180
       if(/L$/.test(course)){h=parseFloat(course);turn=((h-was)%360-360)%360}
@@ -84,8 +84,8 @@ export function sailing(lat,lon,last){
   return {ways,place,log,
     /** A line of ships with so many kilometres between them. */
     line(codes,gap,text,at,when){const w=wake(log(text,at,when),clock(text.trim().split(' ')[0]));list(codes).forEach((c,i)=>{ways[c]=w(i*gap)})},
-    /** From the first time of the log on, the ships form a line behind the first of them. */
-    form(codes,gap,text,mix=6){const [lead]=list(codes),t=text.trim().split(' ')[0],m=clock(t),w=wake(log(text,ways[lead](m)),m);list(codes).forEach((c,i)=>change(c,w(i*gap),m,i?mix:1))},
+    /** From the first time of the log on, the ships form a line behind the first of them. She starts from where she is, or is at `at` at the time `when`. */
+    form(codes,gap,text,mix=6,at,when){const [lead]=list(codes),t=text.trim().split(' ')[0],m=clock(t),w=wake(at?log(text,at,when):log(text,ways[lead](m)),m);list(codes).forEach((c,i)=>change(c,w(i*gap),m,i||at?mix:1))},
     /** All ships do the same at the same time, each from where she is. */
     all(codes,text,mix=1){const t=text.trim().split(' ')[0],m=clock(t),w=log(text,[0,0]);for(const c of list(codes)){const [x,y]=ways[c](m);change(c,q=>{const p=w(q);return [p[0]+x,p[1]+y]},m,mix)}},
     /** Ships that keep their place beside another one: kilometres ahead and to starboard. */
