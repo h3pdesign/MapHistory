@@ -124,34 +124,55 @@ r|3|1938||~|-||net:8.08300,53.57900 8.09800,53.57900 8.10400,53.57100 8.08300,53
 r|3|1938||~|-||net:8.08700,53.54700 8.08700,53.55600 8.10100,53.55600 8.10400,53.54800!Adalbertstraße;Banter Weg;Bismarckstraße;Bremer Straße;Börsenstraße;Ebertstraße;Edo-Wiemken-Straße;Emsstraße;Flutstraße;Freiligrathstraße;Friedenstraße;Friedrich-Paffrath-Straße;Genossenschaftsstraße;Grenzstraße;Gökerstraße;Heppenser Straße;Jadeallee;Kieler Straße;Kirchreihe;Kniphauser Straße;Luisenstraße;Marktstraße;Mozartstraße;Möwenstraße;Mühlenweg;Neuengrodener Weg;Niedersachsendamm;Oldeoogestraße;Parkstraße;Paul-Hug-Straße;Peterstraße;Posener Straße;Preußenstraße;Rathausplatz;Rheinstraße;Schaardeich;Schaarreihe;Schleusenstraße;Störtebekerstraße;Südstrand;Ulmenstraße;Valoisstraße;Viktoriastraße;Virchowstraße;Werftstraße;Weserstraße;Zedeliusstraße;Ölhafendamm
 r|3|1938||~|-||net:8.08000,53.59600 8.09300,53.59600 8.10300,53.58800 8.08200,53.58700!Adalbertstraße;Banter Weg;Bismarckstraße;Bremer Straße;Börsenstraße;Ebertstraße;Edo-Wiemken-Straße;Emsstraße;Flutstraße;Freiligrathstraße;Friedenstraße;Friedrich-Paffrath-Straße;Genossenschaftsstraße;Grenzstraße;Gökerstraße;Heppenser Straße;Jadeallee;Kieler Straße;Kirchreihe;Kniphauser Straße;Luisenstraße;Marktstraße;Mozartstraße;Möwenstraße;Mühlenweg;Neuengrodener Weg;Niedersachsendamm;Oldeoogestraße;Parkstraße;Paul-Hug-Straße;Peterstraße;Posener Straße;Preußenstraße;Rathausplatz;Rheinstraße;Schaardeich;Schaarreihe;Schleusenstraße;Störtebekerstraße;Südstrand;Ulmenstraße;Valoisstraße;Viktoriastraße;Virchowstraße;Werftstraße;Weserstraße;Zedeliusstraße;Ölhafendamm
 r|1|1870|||Gökerstraße||road:Gökerstraße
-r|1|1880|||Marktstraße||road:Marktstraße
+r|1|1880|1945||Wilhelmshavener Straße||road:Marktstraße - poly:8.1130,53.5000 8.2000,53.5000 8.2000,53.5400 8.1130,53.5400
+r|1|1880|1945||Marktstraße||road:Marktstraße - poly:8.0400,53.5000 8.1130,53.5000 8.1130,53.5400 8.0400,53.5400
+r|1|1946|||Marktstraße||road:Marktstraße
 r|1|1880|||Bismarckstraße||road:Bismarckstraße
 r|1|1901|||Peterstraße||road:Peterstraße
-r|2|1870|||Virchowstraße||road:Virchowstraße
-r|2|1870|||Rheinstraße||road:Rheinstraße
-r|2|1880|||Kieler Straße||road:Kieler Straße
+r|2|1870|1913||Wallstraße||road:Virchowstraße
+r|2|1914|1945||-||road:Virchowstraße
+r|2|1946|||Virchowstraße||road:Virchowstraße
+r|2|1870|1945||Roonstraße||road:Rheinstraße
+r|2|1946|||Rheinstraße||road:Rheinstraße
+r|2|1880|1945||-||road:Kieler Straße
+r|2|1946|||Kieler Straße||road:Kieler Straße
 r|2|1870|||Adalbertstraße||road:Adalbertstraße
-r|2|1901|||Weserstraße||road:Weserstraße
+r|2|1901|1945||Kaiserstraße||road:Weserstraße
+r|2|1946|||Weserstraße||road:Weserstraße
 r|2|1880|||Börsenstraße||road:Börsenstraße
 r|2|1880|||Grenzstraße||road:Grenzstraße
-r|2|1880|||Werftstraße||road:Werftstraße
+r|2|1880|1945||Hafenstraße||road:Werftstraße
+r|2|1946|||Werftstraße||road:Werftstraße
 r|1|1500|||Kirchreihe||road:Kirchreihe
 r|1|1500|||Schaarreihe||road:Schaarreihe
 r|2|1901|||Mühlenweg||road:Mühlenweg
-r|1|1901|||Ebertstraße||road:Ebertstraße
-r|2|1901|||Mozartstraße||road:Mozartstraße
-r|2|1901|||Bremer Straße||road:Bremer Straße
-r|2|1901|||Genossenschaftsstraße||road:Genossenschaftsstraße
+r|1|1901|1944||Königstraße||road:Ebertstraße - poly:8.0400,53.5000 8.1130,53.5000 8.1130,53.5400 8.0400,53.5400
+r|1|1901|1944||-||road:Ebertstraße - poly:8.1130,53.5000 8.2000,53.5000 8.2000,53.5400 8.1130,53.5400
+r|1|1945|1945||-||road:Ebertstraße
+r|1|1946|||Ebertstraße||road:Ebertstraße
+r|2|1901|1945||-||road:Mozartstraße
+r|2|1946|||Mozartstraße||road:Mozartstraße
+r|2|1901|1945||-||road:Bremer Straße
+r|2|1946|||Bremer Straße||road:Bremer Straße
+r|2|1901|1910||Oldenburger Straße||road:Genossenschaftsstraße
+r|2|1911|||Genossenschaftsstraße||road:Genossenschaftsstraße
 r|2|1901|||Ulmenstraße||road:Ulmenstraße
-r|2|1901|||Heppenser Straße||road:Heppenser Straße
-r|1|1938|||Freiligrathstraße||road:Freiligrathstraße
-r|1|1938|||Friedrich-Paffrath-Straße||road:Friedrich-Paffrath-Straße
-r|1|1938|||Friedenstraße||road:Friedenstraße
-r|2|1938|||Neuengrodener Weg||road:Neuengrodener Weg
+r|2|1901|1945||-||road:Heppenser Straße
+r|2|1946|||Heppenser Straße||road:Heppenser Straße
+r|1|1938|1945||Fortifikationsstraße||road:Freiligrathstraße
+r|1|1946|||Freiligrathstraße||road:Freiligrathstraße
+r|1|1938|1954||Banter Weg||road:Friedrich-Paffrath-Straße
+r|1|1955|||Friedrich-Paffrath-Straße||road:Friedrich-Paffrath-Straße
+r|1|1938|1945||-||road:Friedenstraße
+r|1|1946|||Friedenstraße||road:Friedenstraße
+r|2|1938|1945||-||road:Neuengrodener Weg
+r|2|1946|||Neuengrodener Weg||road:Neuengrodener Weg
 r|2|1880|||Zedeliusstraße||road:Zedeliusstraße
-r|2|1909|||Emsstraße||road:Emsstraße
+r|2|1909|1945||-||road:Emsstraße
+r|2|1946|||Emsstraße||road:Emsstraße
 r|2|1909|||Jadeallee||road:Jadeallee
-r|2|1909|||Südstrand||road:Südstrand
+r|2|1909|1927||-||road:Südstrand
+r|2|1928|||Südstrand||road:Südstrand
 r|2|1909|||Schleusenstraße||road:Schleusenstraße
 r|1|1914|||Banter Weg||road:Banter Weg
 r|2|1880|||Kniphauser Straße||road:Kniphauser Straße
@@ -161,12 +182,16 @@ r|1|1974|||Niedersachsendamm||road:Niedersachsendamm
 r|1|1938|||Posener Straße||road:Posener Straße
 r|1|1938|||Preußenstraße||road:Preußenstraße
 r|2|1929|||Rathausplatz||road:Rathausplatz
-r|2|1880|||Parkstraße||road:Parkstraße
+r|2|1880|1932||Parkstraße||road:Parkstraße
+r|2|1933|1945||-||road:Parkstraße
+r|2|1946|||Parkstraße||road:Parkstraße
 r|2|1880|||Viktoriastraße||road:Viktoriastraße
-r|2|1870|||Valoisstraße||road:Valoisstraße
+r|2|1870|1945||-||road:Valoisstraße
+r|2|1946|||Valoisstraße||road:Valoisstraße
 r|2|1880|||Luisenstraße||road:Luisenstraße
 r|2|1914|||Edo-Wiemken-Straße||road:Edo-Wiemken-Straße
-r|2|1914|||Paul-Hug-Straße||road:Paul-Hug-Straße
+r|2|1914|1945||-||road:Paul-Hug-Straße
+r|2|1946|||Paul-Hug-Straße||road:Paul-Hug-Straße
 r|2|1880|||Oldeoogestraße||road:Oldeoogestraße
 r|2|1950|||Möwenstraße||road:Möwenstraße
 r|2|1950|||Flutstraße||road:Flutstraße

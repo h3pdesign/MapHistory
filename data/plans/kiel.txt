@@ -47,7 +47,8 @@ g|9|1200|1880|~|-||poly:10.14247,54.31173 10.14247,54.31326 10.14684,54.31377 10
 g|9|1950|||-||built:kiel_today,30
 # Parks and cemeteries
 o|1|1652||~|Castle Garden|Schlossgarten|poly:10.14120,54.32516 10.14360,54.32474 10.14480,54.32642 10.14552,54.32782 10.14468,54.32838 10.14336,54.32796 10.14240,54.32698 10.14156,54.32600 - waters:500|A pleasure garden of the dukes stood here in the 17th century. It became a landscape garden in 1839; university, art gallery and streets have since taken parts of it.|Im 17. Jahrhundert ein Lustgarten der Herzöge. 1839 wurde er zum Landschaftsgarten; Universität, Kunsthalle und Straßen haben seither Teile davon eingenommen.
-o|1|1900||~|Schrevenpark||osm:Schrevenpark - waters:500
+o|1|1901|1946||Hohenzollernpark||osm:Schrevenpark - waters:500
+o|1|1947|||Schrevenpark||osm:Schrevenpark - waters:500
 o|2|1884|||Old Botanical Garden|Alter Botanischer Garten|osm:Alter Botanischer Garten - waters:500
 o|2|1978|||Botanical Garden|Botanischer Garten|osm:Botanischer Garten - waters:500
 o|2|1788|||Forstbaumschule||osm:Forstbaumschule - waters:500
@@ -56,7 +57,8 @@ n|2|1878|||North Cemetery|Nordfriedhof|osm:Nordfriedhof - waters:500
 n|2|1869|||South Cemetery|Südfriedhof|osm:Südfriedhof - waters:500
 n|2|1900||~|Eichhof Cemetery|Parkfriedhof Eichhof|osm:Parkfriedhof Eichhof - waters:500
 o|2|1890||~|Werftpark||osm:Werftpark - waters:500
-o|3|1930|||Hiroshimapark||osm:Hiroshimapark - waters:500
+o|3|1934|1986||Bismarckanlagen||osm:Hiroshimapark - waters:500
+o|3|1987|||Hiroshimapark||osm:Hiroshimapark - waters:500
 o|3|1903|||Schützenpark||osm:Schützenpark - waters:500
 o|3|1905||~|Schwanenseepark||osm:Schwanenseepark - waters:500
 o|3|1950||~|Krusenkoppel||osm:Krusenkoppel - waters:500
@@ -136,7 +138,9 @@ r|3|1900||~|-||net:10.15320,54.31551 10.16200,54.31600 10.16407,54.31833 10.1651
 r|3|1900||~|-||net:10.13100,54.30600 10.12300,54.30600 10.11650,54.31050 10.11350,54.31800 10.11500,54.32600 10.11900,54.33300 10.12400,54.34000 10.12750,54.35000 10.12650,54.35900 10.12900,54.36400 10.13800,54.36400 10.14250,54.35900 10.13950,54.35300 10.13850,54.34800 10.14500,54.34400 10.15300,54.34200 10.15550,54.33900 10.15000,54.33200 10.14600,54.32700 10.14428,54.32442 10.14397,54.32447 10.14550,54.32802 10.14623,54.33121 10.13725,54.33252 10.12825,54.33252 10.12825,54.32908 10.12738,54.32553 10.12565,54.32201 10.12033,54.31942 10.12388,54.31425 10.12388,54.31009 10.12862,54.30954 10.13215,54.31418 10.13448,54.31486 10.13300,54.31100!Andreas-Gayk-Straße;Augustenstraße;Bergstraße;Beselerallee;Brunswiker Straße;Burgstraße;Dänische Straße;Düsternbrooker Weg;Eckernförder Straße;Eggerstedtstraße;Elisabethstraße;Faulstraße;Feldstraße;Fleethörn;Flämische Straße;Forstweg;Franziusallee;Friedrichsorter Straße;Fördestraße;Großer Kuhberg;Gutenbergstraße;Hafenstraße;Hamburger Chaussee;Harmsstraße;Haßstraße;Heikendorfer Weg;Holstenbrücke;Holstenstraße;Holtenauer Straße;Jensendamm;Kaiserstraße;Kaistraße;Kanalstraße;Karlstal;Kehdenstraße;Kiellinie;Klausdorfer Weg;Kleiner Kuhberg;Knooper Weg;Kronshagener Weg;Königsweg;Küterstraße;Langer Rehm;Lorentzendamm;Lübscher Baum;Martensdamm;Niemannsweg;Norddeutsche Straße;Olshausenstraße;Ostring;Preetzer Straße;Prinz-Heinrich-Straße;Projensdorfer Straße;Reventlouallee;Ringstraße;Schloßgarten;Schloßstraße;Schuhmacherstraße;Schönberger Straße;Schülperbaum;Sophienblatt;Theodor-Heuss-Ring;Tiessenkai;Uferstraße;Wall;Werftstraße;Westring;Winterbeker Weg;Ziegelteich
 r|1|1242|||Holstenstraße||road:Holstenstraße
 r|1|1242|||Dänische Straße||road:Dänische Straße
-r|1|1242|||Schloßstraße||road:Schloßstraße
+r|1|1242|1519||-||road:Schloßstraße
+r|1|1520|1792||Schmiedestraße||road:Schloßstraße
+r|1|1793|||Schloßstraße||road:Schloßstraße
 r|2|1242|||Flämische Straße||road:Flämische Straße
 r|2|1242|||Küterstraße||road:Küterstraße
 r|2|1242|||Kehdenstraße||road:Kehdenstraße
@@ -144,17 +148,25 @@ r|2|1242|||Schuhmacherstraße||road:Schuhmacherstraße
 r|2|1242|||Faulstraße||road:Faulstraße
 r|2|1242|||Haßstraße||road:Haßstraße
 r|2|1242|||Burgstraße||road:Burgstraße
-r|2|1242|||Eggerstedtstraße||road:Eggerstedtstraße
-r|2|1800|||Wall||road:Wall
-r|1|1700|||Brunswiker Straße||road:Brunswiker Straße
-r|1|1700|||Holtenauer Straße||road:Holtenauer Straße
+r|2|1242|1964||Pfaffenstraße||road:Eggerstedtstraße
+r|2|1965|||Eggerstedtstraße||road:Eggerstedtstraße
+r|2|1800|1905||Am Wall||road:Wall
+r|2|1906|||Wall||road:Wall
+r|1|1700|1868||-||road:Brunswiker Straße
+r|1|1869|||Brunswiker Straße||road:Brunswiker Straße
+r|1|1700|1868||-||road:Holtenauer Straße
+r|1|1869|||Holtenauer Straße||road:Holtenauer Straße
 r|1|1845|||Düsternbrooker Weg||road:Düsternbrooker Weg
-r|1|1845|||Knooper Weg||road:Knooper Weg
+r|1|1845|1868||-||road:Knooper Weg
+r|1|1869|||Knooper Weg||road:Knooper Weg
 r|1|1845|||Sophienblatt||road:Sophienblatt
 r|2|1880|||Bergstraße||road:Bergstraße
-r|2|1880|||Feldstraße||road:Feldstraße
+r|2|1880|1935||Feldstraße||road:Feldstraße
+r|2|1936|1946||Tirpitzstraße||road:Feldstraße
+r|2|1947|||Feldstraße||road:Feldstraße
 r|2|1880|||Lorentzendamm||road:Lorentzendamm
-r|2|1880|||Jensendamm||road:Jensendamm
+r|2|1880|1969||Martensdamm||road:Jensendamm
+r|2|1970|||Jensendamm||road:Jensendamm
 r|2|1880|||Martensdamm||road:Martensdamm
 r|1|1572|||Holstenbrücke||road:Holstenbrücke
 r|2|1572|||Schülperbaum||road:Schülperbaum
@@ -167,15 +179,21 @@ r|2|1880|||Ringstraße||road:Ringstraße
 r|1|1845|||Hamburger Chaussee||road:Hamburger Chaussee
 r|1|1845|||Eckernförder Straße||road:Eckernförder Straße
 r|2|1880|||Kronshagener Weg||road:Kronshagener Weg
-r|1|1912|||Westring||road:Westring
+r|1|1912|1946||-||road:Westring
+r|1|1947|||Westring||road:Westring
 r|2|1904|||Gutenbergstraße||road:Gutenbergstraße
-r|2|1880|||Projensdorfer Straße||road:Projensdorfer Straße
+r|2|1880|1906||Knooper Landstraße||road:Projensdorfer Straße
+r|2|1907|1922||Irenestraße||road:Projensdorfer Straße
+r|2|1923|||Projensdorfer Straße||road:Projensdorfer Straße
 r|2|1950|||Olshausenstraße||road:Olshausenstraße
-r|1|1960|||Theodor-Heuss-Ring||road:Theodor-Heuss-Ring
+r|1|1960|1963||-||road:Theodor-Heuss-Ring
+r|1|1964|||Theodor-Heuss-Ring||road:Theodor-Heuss-Ring
 r|1|1950|||Ostring||road:Ostring
-r|1|1880|||Werftstraße||road:Werftstraße
+r|1|1880|1909||-||road:Werftstraße
+r|1|1910|||Werftstraße||road:Werftstraße
 r|1|1845|||Schönberger Straße||road:Schönberger Straße
-r|1|1845|||Preetzer Straße||road:Preetzer Straße
+r|1|1845|1944||Preetzer Chaussee||road:Preetzer Straße
+r|1|1945|||Preetzer Straße||road:Preetzer Straße
 r|2|1880|||Norddeutsche Straße||road:Norddeutsche Straße
 r|2|1880|||Augustenstraße||road:Augustenstraße
 r|2|1880|||Kaiserstraße||road:Kaiserstraße
@@ -183,19 +201,32 @@ r|2|1880|||Elisabethstraße||road:Elisabethstraße
 r|2|1880|||Karlstal||road:Karlstal
 r|2|1880|||Klausdorfer Weg||road:Klausdorfer Weg
 r|2|1912|||Franziusallee||road:Franziusallee
-r|2|1904|||Prinz-Heinrich-Straße||road:Prinz-Heinrich-Straße
-r|2|1912|||Uferstraße||road:Uferstraße
+r|2|1904|1918||-||road:Prinz-Heinrich-Straße
+r|2|1919|1924||Friedrichsorter Straße||road:Prinz-Heinrich-Straße
+r|2|1925|1954||Zur Hochbrücke||road:Prinz-Heinrich-Straße
+r|2|1955|||Prinz-Heinrich-Straße||road:Prinz-Heinrich-Straße
+r|2|1912|1924||-||road:Uferstraße
+r|2|1925|||Uferstraße||road:Uferstraße
 r|2|1880|||Niemannsweg||road:Niemannsweg
 r|2|1912|||Reventlouallee||road:Reventlouallee
 r|2|1880|||Kaistraße||road:Kaistraße
-r|1|1967|||Kiellinie||road:Kiellinie
+r|1|1967|1968||Strandweg||road:Kiellinie
+r|1|1969|1971||Hindenburgufer||road:Kiellinie
+r|1|1972|||Kiellinie||road:Kiellinie
 r|2|1880|||Hafenstraße||road:Hafenstraße
-r|1|1948|||Andreas-Gayk-Straße||road:Andreas-Gayk-Straße
-r|2|1880|||Lübscher Baum||road:Lübscher Baum
+r|1|1948|1949||-||road:Andreas-Gayk-Straße
+r|1|1950|1953||Neue Straße||road:Andreas-Gayk-Straße
+r|1|1954|||Andreas-Gayk-Straße||road:Andreas-Gayk-Straße
+r|2|1880|1970||-||road:Lübscher Baum
+r|2|1971|||Lübscher Baum||road:Lübscher Baum
 r|2|1895|||Kanalstraße||road:Kanalstraße
-r|2|1784|||Tiessenkai||road:Tiessenkai
-r|2|1880|||Fördestraße||road:Fördestraße
-r|2|1880|||Friedrichsorter Straße||road:Friedrichsorter Straße
+r|2|1784|1932||-||road:Tiessenkai
+r|2|1933|1976||Am Kai||road:Tiessenkai
+r|2|1977|||Tiessenkai||road:Tiessenkai
+r|2|1880|1967||-||road:Fördestraße
+r|2|1968|||Fördestraße||road:Fördestraße
+r|2|1880|1902||-||road:Friedrichsorter Straße
+r|2|1903|||Friedrichsorter Straße||road:Friedrichsorter Straße
 r|2|1880|||Heikendorfer Weg||road:Heikendorfer Weg
 r|2|1880|||Langer Rehm||road:Langer Rehm
 r|2|1912|||Winterbeker Weg||road:Winterbeker Weg
@@ -208,7 +239,9 @@ r|1|1912||~|Holtenau High Bridges|Holtenauer Hochbrücken|osm:Holtenauer Hochbr�
 x|1|1997|||Hörn Bridge|Hörnbrücke|road:Hörnbrücke|A folding footbridge of 1997 between the station and Gaarden.|Eine Klappbrücke von 1997 für Fußgänger zwischen Bahnhof und Gaarden.
 a|0|1242||~|Old Market|Alter Markt|poly:10.13916,54.32271 10.14012,54.32306 10.14096,54.32250 10.14005,54.32194 10.13928,54.32229|The market place in the middle of the founding town, with four streets laid out from its corners.|Der Marktplatz in der Mitte der Gründungsstadt, von dessen Ecken die Straßen ausgehen.
 a|2|1880||~|Exerzierplatz||osm:Exerzierplatz
-a|2|1911|||Rathausplatz||osm:Rathausplatz
+a|2|1911|1932||Rathausplatz||osm:Rathausplatz
+a|2|1933|1944||Adolf-Hitler-Platz||osm:Rathausplatz
+a|2|1945|||Rathausplatz||osm:Rathausplatz
 a|2|1904||~|Vinetaplatz||osm:Vinetaplatz
 a|3|1904||~|Blücherplatz||osm:Blücherplatz
 # Churches
