@@ -66,7 +66,7 @@ struct AtlasTV: View {
         }
         .onDisappear {model.playing=false;DrawnMap.shared.closeCard()}
         .onPlayPauseCommand {model.toggle()}
-        .onExitCommand(perform:full ? nil:model.tour != nil ? { model.endTour() }:model.sail != nil ? { model.endSail() }:nil)
+        .onExitCommand(perform:full || model.visiting ? nil:model.tour != nil ? { model.endTour() }:model.sail != nil ? { model.endSail() }:nil)
         .onChange(of:model.discovery) {tab=0}
         .fullScreenCover(isPresented:$browsing) {
             InventionsTV(wall:wall) { event,region in

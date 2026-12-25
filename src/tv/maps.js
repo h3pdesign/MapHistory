@@ -196,6 +196,8 @@ export function ship(name,wide,left,style){
   flush()
 }
 
+export {stand} from './stand.js'
+
 // The buttons and keys of the maps -----------------------------------------------------------------
 const panel=make('div'),card=make('div'),frozen=make('div')
 panel.rooted=card.rooted=frozen.rooted=true

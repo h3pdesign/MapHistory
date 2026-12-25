@@ -39,7 +39,7 @@ final class RemoteTests: XCTestCase {
     func testStartPage() {
         let app=launch()
         focus(app.buttons["history"],.down,in:app)
-        for section in ["expeditions","battles","maps","genealogy","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
+        for section in ["expeditions","battles","maps","ships","genealogy","art","weimar","inventions","research"] {focus(app.buttons[section],.down,in:app)}
         focus(app.buttons["genealogy"],.up,in:app)
         snapshot("Start page")
         remote.press(.select)
@@ -674,6 +674,60 @@ final class RemoteTests: XCTestCase {
         snapshot("Only one inventor")
         XCTAssertFalse(person.exists)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH '1858 CE'")).firstMatch.exists)
+    }
+
+    /// The register of ships: the wall, a ship on her stand, turning her, the next ship and the way to a voyage and back.
+    func testShips() {
+        let app=launch("ships")
+        let period=app.buttons["ships discovery"]
+        XCTAssertTrue(period.waitForExistence(timeout:30))
+        focus(period,.down,in:app)
+        remote.press(.select)
+        sleep(1)
+        let ship=app.buttons["santamaria"]
+        XCTAssertTrue(ship.waitForExistence(timeout:10))
+        snapshot("Wall of ships")
+        focus(ship,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Santa María"].firstMatch.waitForExistence(timeout:10))
+        let turn=app.buttons["turnShip"]
+        focus(turn,.right,in:app)
+        sleep(4)
+        snapshot("A ship on her stand")
+        remote.press(.select)
+        for _ in 0..<4 {remote.press(.right)}
+        remote.press(.select)
+        sleep(2)
+        XCTAssertFalse(turn.exists)
+        snapshot("Turned and closer")
+        remote.press(.menu)
+        XCTAssertTrue(turn.waitForExistence(timeout:10))
+        focus(app.buttons["voyage columbus"],.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Atlantic'")).firstMatch.waitForExistence(timeout:20))
+        sleep(3)
+        snapshot("Her voyage")
+        remote.press(.menu)
+        XCTAssertTrue(turn.waitForExistence(timeout:15))
+        focus(app.buttons["allShips"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(period.waitForExistence(timeout:10))
+        sleep(1)
+        XCTAssertTrue(ship.hasFocus,"The wall does not stand where it was")
+    }
+    /// The hunt for the Bismarck and the battles of a ship open from her page.
+    func testShipLinks() {
+        var app=launch("ships/bismarck")
+        focus(app.buttons["shipDays"],.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Full screen"].waitForExistence(timeout:20))
+        sleep(4)
+        snapshot("The hunt from the page of the ship")
+        app=launch("ships/victory-1795")
+        focus(app.buttons["battle trafalgar"],.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Phases"].waitForExistence(timeout:30))
+        snapshot("Her battle")
     }
 
     /// The specials on steam, diesel and rockets: a page with its drawing, the way to the inventor and back, and the map.

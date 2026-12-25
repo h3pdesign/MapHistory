@@ -484,6 +484,8 @@ final class AtlasModel {
     private(set) var tour:Tour?
     var speed=1.0
     var follow=true {didSet {if follow {recentre()}}}
+    /// The journey that another page opened is still on. Back then leads to that page.
+    var visiting:Bool {trip != nil && tour?.route.expedition.id==trip}
     @ObservationIgnored private var fromHistory=false
 
     func play(_ queue:[Expedition],at i:Int=0) {

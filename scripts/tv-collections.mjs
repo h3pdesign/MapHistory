@@ -73,7 +73,7 @@ await copy('atlas-core.json')
 await copy('history/introductions.json','introductions.json')
 await mkdir(out+'/genealogy/portraits',{recursive:true})
 for(const file of await readdir('public/genealogy/portraits'))await copy('genealogy/portraits/'+file)
-const others=['earth','research','battles','history','atlas-detail','start','icons','inventions']
+const others=['earth','research','battles','history','atlas-detail','start','icons','inventions','ships']
 for(const {name} of (await readdir('public',{withFileTypes:true})).filter(f=>f.isDirectory()&&!others.includes(f.name))){
   await mkdir(out+'/'+name,{recursive:true})
   for(const entry of await readdir('public/'+name,{withFileTypes:true})){
@@ -210,6 +210,39 @@ const known=new Map(rows.map((r,i)=>[r[0]+r[9],i+1])),browse=await load('public/
     pieces:pieces.map(p=>common(p,p.by))
   })
 }
+// The register of ships, with the words that src/shipRegister.js puts together for the page of a ship.
+{
+  const source=await readFile('src/shipRegister.js','utf8'),names=source.match(/^const periods=\[[\s\S]*?(?=^export const known)/m)
+  if(!names)throw Error('Names of the ships register not found as expected')
+  const {periods,kinds,countries}=Function(names[0]+'return {periods,kinds,countries}')(),{ships,battles:sources}=await load('public/ships/details.json')
+  const both=run=>[0,1].map(run),{voyages}=await load(out+'/atlas.json'),
+    // The event whose card plays the days of a ship.
+    hourly=year=>{const words=new RegExp(voyages.find(v=>v.year===year)?.words||'^$');return rows.findIndex(r=>r[0]===year&&words.test(r[9]))+1},number=(n,de)=>n.toLocaleString(de?'de':'en'),metres=(n,de)=>number(Math.round(n*10)/10,de),pair=v=>v||undefined
+  await mkdir(out+'/ships',{recursive:true})
+  for(const file of await readdir('public/ships/models'))await copy('ships/models/'+file,'ships/'+file)
+  await save('ships/register',{
+    periods:periods.map(([id,from,to,name])=>({id,from,to,name})),
+    kinds:Object.entries(kinds).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
+    countries:Object.entries(countries).map(([id,name])=>({id,name})),
+    ships:(await load('public/ships/index.json')).map(({id,n,c,k,y,z,p,g,t,m})=>{
+      const d=ships[id],days=d.days&&hourly(parseInt(d.days[0].split('event=')[1]))
+      if(d.days&&!days)throw Error('No event for '+d.days[0])
+      return {id,name:n,country:c,kind:k,from:y,to:z,model:p,guns:g,common:t?true:undefined,men:m,type:d.type,story:d.story,about:d.kind,
+        built:d.built&&both(de=>[/^\d+$/.test(d.built[0])?String(d.built[0]):'',d.built[1+de]].filter(Boolean).join(', ')),
+        size:d.size&&both(de=>`${metres(d.size[0],de)} m ${de?'lang':'long'}, ${metres(d.size[1],de)} m ${de?'breit':'wide'}`+(d.rough?[' (estimated)',' (geschätzt)'][de]:'')),
+        rig:d.rig,crew:d.crew,fate:d.fate,look:d.look,voyager:d.model.model==='voyage'||undefined,steel:d.steel,link:d.link,
+        days:days&&{event:days,name:d.days.slice(1)},
+        voyages:d.voyages?.map(([route,,years,people,en,de])=>({id:route,years:[years,years.replace('BCE','v. Chr.').replace('c. ','ca. ')],people,text:[en,de]})),
+        battles:d.battles?.map(([id,...rest])=>{
+          if(t)return {id,count:rest[0]}
+          const [leader,guns,losses,split,fate]=rest
+          return {id,leader:pair(leader),guns:pair(guns),fate:pair(fate),losses:split?both(de=>[['killed','Tote'],['wounded','Verwundete']].map((w,i)=>split[i]==null?'':number(split[i],de)+' '+w[de]).filter(Boolean).join(', ')):
+            Array.isArray(losses)?losses:losses?both(de=>number(losses,de)+[' casualties',' Verluste'][de]):undefined}
+        }),
+        sources:[...new Set([...(d.see||[]).map(s=>s[0]),...d.data?['Wikidata '+d.data+' (CC0)']:[],...(d.battles||[]).flatMap(([id])=>sources[id]).map(s=>s[0])])]}
+    })
+  })
+}
 // The family trees: the data, the layout of the website as a plain script and the colours of the houses.
 const trees=await readFile('src/familyTree.js','utf8'),tones=(await readFile('src/genealogy.js','utf8')).match(/^const tones=(\[.*\])$/m)
 if(!tones||/^import /m.test(trees))throw Error('Family trees not found as expected')
@@ -295,7 +328,7 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
     journeys:journeyGroups.map(({name,tone,rows})=>({name,tone,rows:rows.map(([id,years,en,de=en])=>({id,years,name:[en,de]}))}))})
 }
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
-for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions'])await copy('start/'+id+'.webp','start-'+id+'.webp')
+for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','ships'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await save('symbols',{
   categories:Object.entries(colors).map(([id,color])=>({id,title:pair(id),color,shape:pictograms[id]})),
   periods:Object.entries(periods).map(([id,[,,color]])=>({id,title:pair(id),color}))
@@ -418,7 +451,7 @@ for(const {id} of battles){
   })
 }
 
-await packSea(out,atSea)
+await packSea(out,atSea,null,await load('public/ships/models.json'))
 await packCities(out)
 
 // Research questions. The web figures are plain SVG, reduced here to shapes the TV can draw.

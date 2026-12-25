@@ -87,6 +87,7 @@ final class MapEngine: @unchecked Sendable {
     private var code:JSValue?
     private var last:MapFrame?
     private var kept:CGImage?
+    private var parts=StandParts()
 
     init(folder:URL,show:@escaping @Sendable (MapPicture)->Void,hear:@escaping @Sendable (MapMessage,[Int:CGImage])->Void) {
         self.folder=folder;self.show=show;self.hear=hear
@@ -121,6 +122,16 @@ final class MapEngine: @unchecked Sendable {
             _=$0.code?.invokeMethod("ship",withArguments:[name,wide,left,style])
             if let image=$0.kept {done(image)}
             $0.kept=nil
+        }
+    }
+    /// The stand of a ship of the register, from src/tv/stand.js.
+    func stand(_ order:String,done:@escaping @Sendable (StandParts?)->Void) {
+        add {
+            $0.parts=StandParts()
+            let facts=$0.code?.invokeMethod("stand",withArguments:[order])?.toString() ?? ""
+            $0.parts.facts=try? JSONDecoder().decode(StandParts.Facts.self,from:Data(facts.utf8))
+            done($0.parts.facts==nil ? nil:$0.parts)
+            $0.parts=StandParts()
         }
     }
     func closeCard() {add { _=$0.code?.invokeMethod("show",withArguments:[]) }}
@@ -200,6 +211,16 @@ final class MapEngine: @unchecked Sendable {
         let log:@convention(block) (String)->Void={NSLog("Maps: %@",$0)}
         let ship:@convention(block) (Int)->Void={ [weak self] in self?.kept=canvas.image($0) }
         set("keep",ship)
+        func bytes(_ value:JSValue)->Data? {
+            let context=js.jsGlobalContextRef,at=value.jsValueRef
+            guard value.isObject,let from=JSObjectGetTypedArrayBytesPtr(context,at,nil) else {return nil}
+            return Data(bytes:from,count:JSObjectGetTypedArrayByteLength(context,at,nil))
+        }
+        let mesh:@convention(block) (String,JSValue,JSValue)->Void={ [weak self] name,points,index in
+            self?.parts.meshes[name]=bytes(points).map { .init(points:$0,index:bytes(index)) }
+        }
+        let paint:@convention(block) (String,Int)->Void={ [weak self] name,id in self?.parts.pictures[name]=canvas.image(id) }
+        set("mesh",mesh);set("paint",paint)
         set("buffer",keep);set("run",run);set("shape",shape);set("font",font);set("word",word);set("measure",measure);set("close",close);set("trim",trim)
         set("read",read);set("after",after);set("redraw",redraw);set("post",post);set("log",log)
         js.setObject(native,forKeyedSubscript:"native" as NSString)
