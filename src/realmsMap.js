@@ -3,8 +3,8 @@ import {joinArcs} from './arcs.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
+import {area,outline} from './cover.js'
 import {shore} from './shore.js'
-import {area} from './kingdomMap.js'
 
 // The states of one year with their lands and towns, below the routes of the armies of a war.
 //   realmsMap(draw,'northern')
@@ -22,7 +22,7 @@ import {area} from './kingdomMap.js'
 //   places    [rank 0-3, longitude, latitude, English name, German name, c town, f fort, p pirate haven or w wreck].
 //             First and last year can follow
 //   shore     optional 1: the shapes of detail.json reach out to sea, and the coast of src/shore.js cuts them
-//   cover     optional rings of the area in which this map leads over the others of the same years, see periodMap.js
+//   cover     optional rings of the area in which this map leads over the others of the same years, see cover.js. It names all lands there
 //   key       optional [tint, English name, German name] for a key to the colours
 // scripts/northern.py is an example that builds these files.
 // Borders that follow the timeline: map.json has, in place of states, shapes and lands,
@@ -81,7 +81,7 @@ export function realmsMap(draw,folder,most,routes=true){
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(async([data])=>{
       const own={
-        shore:data.shore,cover:data.cover&&area(data.cover.map(r=>shape(r,1000))),tints:data.tints,key:data.key,stages:data.stages,usual:data.usual,own:data.own,
+        shore:data.shore,cover:data.cover&&Object.assign(area(data.cover.map(r=>shape(r,1000))),{names:true}),tints:data.tints,key:data.key,stages:data.stages,usual:data.usual,own:data.own,
         places:data.places.map(([rank,lon,lat,en,de,kind,since=-Infinity,until=Infinity])=>({rank,name:[en,de],kind,since,until,points:[lon,lat]}))
       }
       sheet=data.stages?await open(data.usual):Object.assign(unfold(data),{file:'detail'})
@@ -238,5 +238,12 @@ export function realmsMap(draw,folder,most,routes=true){
     }
     campaigns.controls(host,api)
   }
-  return {load,base,places,controls,cover:()=>map?.cover}
+  // The country's own lands lead over other maps of these years, see cover.js.
+  function cover(years,size){
+    if(map?.cover)return map.cover
+    if(!map?.own)return
+    const kept=size>45&&sheet.detail?'detail':'shapes',now=current(sheet[kept],years).filter(s=>sheet.states[s.state].tint<map.own),key=kept+now[0]?.first
+    return outline((sheet.led??={})[key]??=now.flatMap(s=>s.rings))
+  }
+  return {load,base,places,controls,cover}
 }

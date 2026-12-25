@@ -9,6 +9,7 @@ Needs osmium and shapely 2.1, 5 GB of memory and about five minutes.
 "python3 scripts/ohm.py SOURCES baltic" writes SOURCES/ohm-baltic.geojson instead: the lands around the Baltic from the Elbe to
 Livonia until 1815, for the Teutonic Order and Prussia in borders.py.
 "python3 scripts/ohm.py SOURCES east" writes SOURCES/ohm-east.geojson: the Balkans and Anatolia until 1922, for balkans.py.
+"python3 scripts/ohm.py SOURCES africa" writes SOURCES/ohm-africa.geojson: the states and colonies of Africa since 1780, for africastates.py.
 
 germany.py and borders.py read the results with load(SOURCES).
 """
@@ -22,6 +23,7 @@ from shapely.ops import unary_union
 REGION = shapely.box(1.5, 40.8, 24, 57)
 BALTIC = shapely.box(5, 49, 33, 60.5)
 EAST = shapely.box(12, 33.5, 48, 50)
+AFRICA = shapely.box(-19, -36, 52, 38)
 
 def year(text):
     found = re.match(r'\s*-?\d+', text or '')
@@ -37,13 +39,14 @@ def load(source, name='ohm'):
         found.append((p['first'], p['last'], p['level'], p['en'], p['de'], shape(f['geometry']), p['id']))
     return found
 
-def extract(source, region=REGION, name='ohm', end=1806):
+def extract(source, region=REGION, name='ohm', end=1806, start=900, within=0):
+    """Boundaries in use between start and end that have a point in the region, or at least this share of their points within it."""
     import osmium
     west, south, east, north = region.bounds
     file, bounds = str(source / 'planet.osm.pbf'), []
     for r in osmium.FileProcessor(file, osmium.osm.RELATION).with_filter(osmium.filter.KeyFilter('boundary')):
         first, last = year(r.tags.get('start_date')), year(r.tags.get('end_date'))
-        if first is None or first >= end or last is not None and last < 900 or r.tags.get('admin_level', '0') not in '02345': continue
+        if first is None or first >= end or last is not None and last < start or r.tags.get('admin_level', '0') not in '02345': continue
         bounds.append((r.id, first, last or 9999, dict(r.tags), [m.ref for m in r.members if m.type == 'w']))
     need, ways, nodes, at = {w for *_, ws in bounds for w in ws}, {}, set(), {}
     for w in osmium.FileProcessor(file, osmium.osm.WAY).with_filter(osmium.filter.IdFilter(need)):
@@ -54,7 +57,8 @@ def extract(source, region=REGION, name='ohm', end=1806):
     for ident, first, last, tags, members in bounds:
         lines = [[at[n] for n in ways[w][0] if n in at] for w in members if w in ways]
         lines = [l for l in lines if len(l) > 1]
-        if not any(west < x < east and south < y < north for l in lines for x, y in l[::20]): continue
+        spots = [west < x < east and south < y < north for l in lines for x, y in l[::20]]
+        if not any(spots) or sum(spots) < within * len(spots): continue
         if any(re.search(r'\bSA\b|\bNC\b|share|noncommercial', text, re.I) for text in [tags.get('license', ''), *(ways[w][1] for w in members if w in ways)]): continue
         area = shapely.set_precision(shapely.make_valid(faces(lines).simplify(.0008)) & region, 1e-5)
         if area.area < .002: continue
@@ -63,4 +67,4 @@ def extract(source, region=REGION, name='ohm', end=1806):
     (source / f'{name}.geojson').write_text(json.dumps(dict(type='FeatureCollection', features=features), ensure_ascii=False), encoding='utf-8')
     print(len(features), 'boundaries')
 
-if __name__ == '__main__': extract(Path(sys.argv[1]), *((BALTIC, 'ohm-baltic', 1815) if 'baltic' in sys.argv else (EAST, 'ohm-east', 1923) if 'east' in sys.argv else ()))
+if __name__ == '__main__': extract(Path(sys.argv[1]), *((BALTIC, 'ohm-baltic', 1815) if 'baltic' in sys.argv else (EAST, 'ohm-east', 1923) if 'east' in sys.argv else (AFRICA, 'ohm-africa', 2100, 1780, .6) if 'africa' in sys.argv else ()))

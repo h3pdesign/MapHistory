@@ -76,7 +76,7 @@
 1912 1955|French Morocco|Französisch-Marokko|F|-6,31.8|MAR -@sahara -@tarfaya -@rif
 1956 1957|Morocco|Marokko|E|-6,31.8|MAR -@sahara -@tarfaya -@ifni
 1958 2026|Morocco|Marokko|E|-6,31.8|MAR -@sahara
-1912 1955|Spanish Morocco|Spanisch-Marokko|S||@rif
+1912 1955|Spanish Morocco|Spanisch-Marokko|S||@rif&MAR
 1924 1955|Tangier|Tanger|D||@tangier
 1884 1903|Río de Oro|Río de Oro|S||#Colony_of_the_Rio_de_Oro&SAH+MRT+MAR
 1904 1975|Spanish Sahara|Spanisch-Sahara|S|-13,24.6|SAH

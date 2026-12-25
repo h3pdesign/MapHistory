@@ -41,9 +41,19 @@ The switch **Railways** in History of the World shows the railways of the world 
 
 Until 1297 Portugal has its later border without the land beyond the Côa. The kingdom of Granada changes in seven steps between 1232 and 1492, so single towns can change hands some years early or late.
 
+## Borders in the rest of Europe
+
+`scripts/europe.py` gives the maps finer borders in Italy, France, Britain, Ireland, Scandinavia, Poland, Lithuania, Hungary, Russia and north of the Black Sea, in 194 years from 390 to 1914. It runs after `scripts/balkans.py` and `scripts/borders.py`, which take care of the Balkans and Anatolia, the Holy Roman Empire, the Teutonic Order, Spain and Portugal.
+
+- States that [OpenHistoricalMap](https://www.openhistoricalmap.org) shows with nearly the same extent have its borders: © OpenHistoricalMap contributors, state of 24 December 2026, CC0. Among them are Scotland, England, Hungary, Naples, Norway and the Grand Principality of Moscow for much of their time. Boundaries under CC BY-SA, ODbL or a non-commercial licence are left out.
+- **All other borders are approximate.** [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0, says who held which land, but its lines follow a coarse grid. Here they run along rivers and ridges close to those lines, because many old borders did, not because a source confirms each one. They can be off by 25 km and more.
+- Rivers: [Natural Earth](https://www.naturalearthdata.com), public domain. Watersheds are calculated from the heights of [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), with data of the USGS (SRTM, GMTED2010), NOAA (ETOPO1) and [others](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+
+In the view of all maps, several maps describe the same land for different years. There one map draws each place: the map of a country or war shows its own lands, and one map of the continent the rest. `src/cover.js` holds the rules. For that view `scripts/stages.py` gives the maps of medieval and Renaissance Europe borders for 13 years between 1310 and 1575. Alone they still show 1400 and 1494. From 750 to 1100 the Viking map draws the lands that no other map shows.
+
 ## The coast in close views
 
-From 60 pixels per degree the maps of the overseas empires and of the USA share one fine coast, the one of the relief. Their areas reach a little out to sea, and [shore.js](../src/shore.js) cuts them there, so colours and borders end at the same shore however many maps are drawn together.
+From 60 pixels per degree the maps of Africa, of the overseas empires and of the USA share one fine coast, the one of the relief. Their areas reach a little out to sea, and [shore.js](../src/shore.js) cuts them there, so colours and borders end at the same shore however many maps are drawn together.
 
 - Coast: GSHHG at full resolution (LGPL), from `basemap_data_hires` on PyPI, kept to about 170 metres and north of 62° to about 600 metres. `scripts/shore.py` writes it to `public/shore` in tiles of ten degrees.
 - It is the coast of today. Land won or lost since then, as in Hong Kong or the United Arab Emirates, is not shown.
@@ -86,13 +96,22 @@ Rivers, marshes and the coast follow their modern course. The lost courses follo
 
 ## African kingdoms
 
-**800 BCE–1900 · African kingdoms** appears by itself when you choose that region. It follows Kush, Aksum, Christian Nubia, Ghana, Mali, Songhai, Great Zimbabwe, the Swahili Coast, Ethiopia, Kongo, Benin, Asante and others through 30 realms, 98 places and 11 trade roads. It continues [ancient Egypt](#ancient-egypt) up the Nile. Realms, towns and roads appear in the years in which they existed. While more than 450 years are visible, short phases such as Kushite rule over Egypt stay hidden. The buttons under **Chapters** lead through eight periods with 29 routes, from Piye’s march to the Delta to the war between Ethiopia and Adal. The region adds 107 events in English and German. Events that belong to a journey, such as those of Ibn Battuta, James Bruce, Mungo Park and David Livingstone, link to it in [Discovering the World](expeditions.md).
+**800 BCE–today · Africa** appears by itself when you choose that region. It follows Kush, Aksum, Christian Nubia, Ghana, Mali, Songhai, Great Zimbabwe, the Swahili Coast, Ethiopia, Kongo, Benin, Asante and others through 30 realms, 98 places and 11 trade roads. It continues [ancient Egypt](#ancient-egypt) up the Nile. Realms, towns and roads appear in the years in which they existed. While more than 450 years are visible, short phases such as Kushite rule over Egypt stay hidden. The buttons under **Chapters** lead through eight periods with 29 routes, from Piye’s march to the Delta to the war between Ethiopia and Adal. The region adds 107 events in English and German. Events that belong to a journey, such as those of Ibn Battuta, James Bruce, Mungo Park and David Livingstone, link to it in [Discovering the World](expeditions.md).
 
 - Realms: [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0. Its outlines were missing or did not fit the known sites for the Garamantes, Makuria, Alwa, Kanem, Songhai, Zagwe, Ife, Benin, Asante, Mapungubwe, Great Zimbabwe, Mutapa and Torwa. Those are hand-drawn heartlands.
 - Coasts: [Natural Earth](https://www.naturalearthdata.com/), public domain.
 - Places and trade roads were listed by hand in `scripts/africa.py`, routes in `data/campaigns/africa.txt` and events in `data/chronology-africa.txt`. Most positions were compared with Wikidata.
 
 Few of these kingdoms had surveyed borders, so all outlines are approximate and drawn with soft dashes. The site of Njimi is unknown and that of Niani is debated. The positions of Kirina, Tondibi, Wayna Daga, Eltekeh and Kukiya are approximate. Routes join known stops; the course across the Sahara and at sea is schematic. `scripts/africa.py` rebuilds the map.
+
+**States and colonies since 1800.** From 1800 to today the map shows who held the land at the end of the visible years: African states, European colonies, protectorates and mandates, and since the 1950s the independent countries. Nine buttons under **Borders** lead from the kingdoms and trading posts to the partition, the years between the World Wars, independence and Africa today. Uncoloured land had no state in the sources. In **All regions** this map leads in Africa since 1800, except in the World Wars, when their maps show the sides. The British and European themes take their African lands from the same data.
+
+- Colonies and countries: [OpenHistoricalMap](https://www.openhistoricalmap.org/) (CC0), state of 24 December 2026, without lines under other licences. Algeria, Tunisia, Morocco, the provinces of Sudan and Burkina Faso and small islands come from [Natural Earth](https://www.naturalearthdata.com/) (public domain).
+- African states before the partition and early colonies: [Cliopatria](https://doi.org/10.5281/zenodo.24518977) (CC BY 4.0). Its outlines are coarse, so each river basin goes to the state that holds most of it. The basins come from the [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) elevation.
+- `data/africa-states.txt` lists about 300 states and colonies with their years. The years were set from general knowledge and compared with the sources above where they have them, not one by one with a treaty.
+- Set by hand and approximate: Spanish Morocco, Tangier, Tarfaya, the limits of Ceuta and Melilla, the settlements at Saint-Louis, Bathurst, Freetown and Monrovia, and Benin. The division of Upper Volta from 1932 to 1947 follows today’s provinces.
+
+Before about 1885 few borders were surveyed, so all lines of that time are approximate, and many smaller states are missing. Lines across the Sahara and in the Horn of Africa stayed disputed for longer. Western Sahara, Somaliland and other lands under dispute have a grey tint. In 1909 to 1911 Spain held more land around Melilla, Larache and Ksar el-Kebir than the map shows. To rebuild, run `python3 scripts/africastates.py SOURCES`, then `scripts/empire.py` and `scripts/colonies.py`.
 
 ## Ancient China
 
@@ -240,7 +259,7 @@ The borders are approximate. Provinces of today only roughly follow those of 150
 
 Zoom in for more detail: 211 towns from the time of their first record, old roads and ferries, rivers and lakes, finds, castles and monasteries, the walls of the Danevirke, the Viking ring fortresses in their true size, and some 25,000 barrows, dolmens, runestones, ship settings, castle mounds and manors. The relief has cells of about 60 m, and 30 m at the main sites. The region adds 201 events, each with its source.
 
-- Borders: put together from the districts of today in [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0) and [Natural Earth](https://www.naturalearthdata.com/) (public domain), with the shore of GSHHG. The border between Schleswig and Holstein along the Eider is that of [German history](#german-history), from OpenHistoricalMap. The years are in the table `TERRITORY` in `scripts/denmark.py`.
+- Borders: put together from the districts of today in [geoBoundaries](https://www.geoboundaries.org/) (CC BY 4.0) and [Natural Earth](https://www.naturalearthdata.com/) (public domain), with the shore of GSHHG. The border between Schleswig and Holstein along the Eider is that of [German history](#german-history), from OpenHistoricalMap. The east of Finland and the north of Sweden in the Kalmar Union follow the [borders in the rest of Europe](#borders-in-the-rest-of-europe) and are approximate. The years are in the table `TERRITORY` in `scripts/denmark.py`.
 - Towns, roads and ferries: [Viabundus](https://doi.org/10.5281/zenodo.25012263) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Rivers and lakes: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), through [Overture Maps](https://docs.overturemaps.org/attribution/) 2026-12-16.0, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). `public/denmark` is available under the ODbL too.
 - Monuments: [Wikidata](https://www.wikidata.org/) (CC0), which took protected sites from the Danish register of ancient monuments.
 - Events: [Aarhus University](https://cas.au.dk/en/danish-history), the [National Museum of Denmark](https://en.natmus.dk/), the encyclopedia [Lex.dk](https://lex.dk/) and others, in `data/chronology-denmark.txt`. Finds, castles and monasteries were listed by hand in `data/denmark-places.txt` and most positions compared with Wikidata.
@@ -378,7 +397,7 @@ A layer over the Roman and British maps shows the Wall between 122 and 410, in t
 
 Nineteen buttons show 55 routes of voyages and wars, from Roanoke, the Mayflower and the First Fleet to the Opium War, the Indian Rebellion, the Zulu and Boer wars, the Titanic with the Carpathia, the Empire Windrush and the Falklands. The region adds 123 events and shows 366 in all, including British events of the other themes such as the Seven Years’ War and the American War of Independence.
 
-- Possessions: [Cliopatria](https://zenodo.org/records/24518977) (CC BY 4.0) for North America, India, Burma, Australia and southern Africa. Elsewhere the borders of today’s countries from [Natural Earth](https://www.naturalearthdata.com/) (public domain) stand for the colonies that became them, with the years in `scripts/empire.py`.
+- Possessions: [Cliopatria](https://zenodo.org/records/24518977) (CC BY 4.0) for North America, India, Burma and Australia. Africa since 1800 comes from the [map of Africa](#african-kingdoms). Elsewhere the borders of today’s countries from [Natural Earth](https://www.naturalearthdata.com/) (public domain) stand for the colonies that became them, with the years in `scripts/empire.py`.
 - Posts, routes and names: listed by hand in `data/empire-posts.txt`, `data/empire-lanes.txt` and `data/empire-names.txt`, voyages and wars in `data/campaigns/empire.txt`. Positions were compared with Wikidata.
 - Titanic and Carpathia: positions from [Samuel Halpern’s chronology](http://titanicology.com/Titanica/Chronology01-07-2024.pdf), numbers from the [British inquiry of 1912](https://www.titanicinquiry.org/BOTInq/BOTReport/botRep01.php) and [Royal Museums Greenwich](https://www.rmg.co.uk/collections/research-guides/research-guide-d1-rms-titanic-fact-sheet). The courses in the Channel, the Irish Sea and between New York and the ice are assumed. The voyage plays by day and hour in ship’s time.
 - Events: `data/chronology-empire.txt`, from the Oxford Companion to British History and other works at encyclopedia.com and from UNESCO. Each entry links its source.
@@ -395,7 +414,7 @@ The map joins three data sets. The British Empire comes from [British expansion 
 
 Forty-five buttons show 150 routes of expeditions and wars, among them New Sweden, the Java War, Stanley and Brazza, Aceh, Dahomey, Madagascar, the war against the Herero and Nama, Maji Maji, Libya, the Rif, Ethiopia, Indonesia, Indochina and Portugal’s wars in Africa. Many are shared with other themes. The region adds 100 events and shows about 750 in all.
 
-- Possessions: [Cliopatria](https://zenodo.org/records/24518977) (CC BY 4.0) where colonies grew step by step. Elsewhere the borders of today’s countries from [Natural Earth](https://www.naturalearthdata.com/) (public domain) stand for the colonies that became them, with the years in `scripts/colonies.py`.
+- Possessions: [Cliopatria](https://zenodo.org/records/24518977) (CC BY 4.0) where colonies grew step by step. Africa since 1800 comes from the [map of Africa](#african-kingdoms). Elsewhere the borders of today’s countries from [Natural Earth](https://www.naturalearthdata.com/) (public domain) stand for the colonies that became them, with the years in `scripts/colonies.py`.
 - Posts, routes and names: listed by hand in `data/colonies-posts.txt`, `data/colonies-lanes.txt` and `data/colonies-names.txt`, wars in `data/campaigns/colonies.txt`. Positions were compared with Wikidata where it knows the name. Years of posts, and dates and courses of the wars, are from general knowledge and were not compared one by one with a source.
 - Events: `data/chronology-colonies.txt`, mostly from encyclopedia.com, with pages of museums, universities and governments. Each entry links its source.
 

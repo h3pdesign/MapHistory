@@ -118,7 +118,7 @@ def africa():
             lines.append(line)
         for state,_,rings,first,last in data['shapes']:
             rings=[[p for n in ring for p in (lines[n] if n>=0 else lines[~n][::-1])] for ring in rings]
-            area=shapely.make_valid(shapely.build_area(shapely.multilinestrings(rings)))
+            area=shapely.make_valid(shapely.build_area(shapely.MultiLineString(rings)))
             for year in range(first,last+1):made.setdefault((state,year),[None,None])[unit>1000]=area
     found=[]
     for (state,year),(area,close) in sorted(made.items(),key=lambda m:m[0]):

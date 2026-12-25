@@ -5,19 +5,21 @@ Usage: python3 scripts/africastates.py SOURCES
 SOURCES holds
   cliopatria.geojson    https://doi.org/10.5281/zenodo.24518977 (CC BY 4.0)
   ne_10m_admin_0_map_units.zip, ne_10m_admin_1_states_provinces.zip   Natural Earth (public domain)
-  ohm-africa.geojson    colonial lines of OpenHistoricalMap (CC0), made by "python3 scripts/africastates.py SOURCES sources"
-                        from planet.osm.pbf, see ohm.py
-  cells-af.npz          river basins of Africa, made by basins() of europe.py with the window of Africa
+  ohm-africa.geojson    states and colonies in OpenHistoricalMap (CC0), made by "python3 scripts/ohm.py SOURCES africa"
+  cells-af.npz          river basins of Africa, made by "python3 scripts/africastates.py SOURCES basins" with the files that
+                        basins() of europe.py needs
+Then run empire.py and colonies.py, which take their African lands from here.
 
 Most borders of the colonies are those of today, so they are put together from today's countries and provinces. Where
-a border ran elsewhere, OpenHistoricalMap or a line set by hand from the text of the treaty in AREAS gives it. Before the
+a border ran elsewhere, OpenHistoricalMap gives it, or a line in AREAS that was set by hand and is approximate. Before the
 partition the outlines of Cliopatria are rough. There each river basin goes to the state that holds most of it, so
 the limits follow rivers and ridges and are approximate. Every year shows the state of its last day.
 
 data/africa-states.txt lists the states, one per line, a later line lies over the earlier ones:
   first last | English | German | tint | longitude,latitude or empty | area
-An area is a list of pieces: DZA a country of today, ZAF.Free_State a province, @name an area of AREAS or OpenHistoricalMap, ~name a state
-of Cliopatria with its changing outline (from the first to the last year). A&B is the part of A within B, -A takes A away.
+An area is a list of pieces: DZA a country of today, BFA.Yatenga a province, @name an area of AREAS, #name a state in
+OpenHistoricalMap and ~name one of Cliopatria, both with the outline of each year or of the year in #name@1900. A&B+C is the part of A
+within B and C, -A takes A away. Tint E stands for an African state, which gets one of four colours so that neighbours differ.
 """
 import gzip, json, sys
 from collections import defaultdict
@@ -125,7 +127,7 @@ def prepare():
     OHM = defaultdict(list)
     for f in json.load(open(source / 'ohm-africa.geojson'))['features']:
         p = f['properties']
-        if not p['bad']: OHM[p['en']].append((p['first'], p['last'], solid(shape(f['geometry']))))
+        OHM[p['en']].append((p['first'], p['last'], solid(shape(f['geometry']))))
     CLIO = defaultdict(list)
     for f in json.load(open(source / 'cliopatria.geojson'))['features']:
         p = f['properties']
@@ -383,4 +385,9 @@ def main():
         (out / f'{name}.json').write_text(text, encoding='utf-8')
         print(name, len(shapes), 'shapes,', len(table), 'lines,', len(gzip.compress(text.encode())) // 1000, 'KB gzipped')
 
-if __name__ == '__main__': main()
+def rivers():
+    import europe
+    europe.LEFT, europe.RIGHT, europe.TOP, europe.BOTTOM = 57, 82, 49, 77
+    europe.basins(source, 'cells-af', (-19, -36, 53, 38))
+
+if __name__ == '__main__': rivers() if 'basins' in sys.argv else main()

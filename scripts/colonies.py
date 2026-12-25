@@ -117,8 +117,9 @@ for power,name,area,out,end,years in GROWTH:
 states+=[('W',1638,1639,polity('New Sweden',1640)),
     ('F',1682,1762,polity('New France',1752).intersection(box(-100,24,-80,40)).difference(polity('New France',1677)))]
 
-# Africa since 1800, by africastates.py. The British lands there come with public/empire.
-states+=[(power,first,last,area,close) for power,_,first,last,area,close in africa() if power in 'FPSGIKN']
+# Africa since 1800, by africastates.py. The British lands there come with public/empire,
+# and those of Spain, Portugal and the Netherlands until 1800 with public/expansion.
+states+=[(power,max(first,1801) if power in 'SPN' else first,last,area,close) for power,_,first,last,area,close in africa() if power in 'FPSGIKN' and last>1800]
 
 # The powers themselves, in their borders of today. src/colonialMap.js leaves them out of the view of all maps.
 HOME='''

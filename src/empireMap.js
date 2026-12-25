@@ -1,5 +1,5 @@
-import {begin,crowded,course,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
-import {area} from './kingdomMap.js'
+import {aside,begin,crowded,course,free,read,shape,strength,vectors,town,write} from './vectorMap.js'
+import {area,outline} from './cover.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {byFaith} from './confessions.js'
@@ -63,7 +63,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
       map={
         land:data.land.map(r=>shape(r,1000)),
         periods:data.periods.flatMap(p=>look.faith?byFaith(p,r=>r[4],(r,kind)=>Object.assign([...r],{4:kind})):[p]).map(p=>({...p,
-          cover:p.cover?.length?area(p.cover.map(r=>shape(r,100))):null,
+          cover:p.cover?.length?{...area(p.cover.map(r=>shape(r,100))),plain:true}:null,
           realms:p.realms.map(([en,de,lon,lat,kind,tint,rings])=>{
             const shapes=rings.map(r=>shared?shared[r]:shape(r,1000))
             return {name:[en,de],kind,tint,rings:shapes,points:[lon,lat],reach:Math.max(0,...shapes.map(r=>r.reach))}
@@ -121,9 +121,9 @@ export function empireMap(draw,folder,usual,look=byzantine){
     const fade=Math.max(0,Math.min(1,(look.fade||1.7)-steps*.21))
     const period=periodAt(map.periods,usual,view.years,look.eras),sharp=look.fine&&size>45
     if(sharp)sharpen(period)
-    if(fade)for(const realm of period.realms){
+    const paint=ours=>()=>{for(const realm of period.realms){
       const {kind,tint,rings,fine}=realm,near=!kind&&period.cover?.has(realm)
-      if(hidden(kind,view,period))continue
+      if(Boolean(kind)!==ours||hidden(kind,view,period))continue
       const inside=(sharp&&fine||rings).filter(seen)
       if(!inside.length)continue
       ctx.beginPath()
@@ -131,7 +131,8 @@ export function empireMap(draw,folder,usual,look=byzantine){
       ctx.globalAlpha=alpha*(kind?.28:.22)*fade;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
       ctx.globalAlpha=alpha*(kind?.58:near?.5:.38)*fade;ctx.fillStyle=shades?.[kind]?.[tint]||tints[kind]||(near?close:plain)[tint%3];ctx.fill('evenodd')
       ctx.globalAlpha=solid*(kind?.75:near?.65:.4)*fade;ctx.strokeStyle=names[kind]||ink.border;ctx.lineWidth=kind||near?wide:.8;ctx.stroke()
-    }
+    }}
+    if(fade){aside(ctx,view,paint(false));paint(true)()}
     ctx.restore()
     finish()
     if(routes(view,size))campaigns.base(screen,view)
@@ -161,7 +162,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     function realms(ours,chosen=()=>true){
       ctx.textAlign='center'
       for(const r of period.realms){
-        if(!r.name[german]||Boolean(r.kind)!==ours||!chosen(r)||hidden(r.kind,view,period)||view.cover?.has(r)||view.together&&boxes.named?.has(r.name[german])||!spot(r,0))continue
+        if(!r.name[german]||Boolean(r.kind)!==ours||!chosen(r)||hidden(r.kind,view,period)||(r.kind?view.cover?.has(r):view.cover?.hides(r))||view.together&&boxes.named?.has(r.name[german])||!spot(r,0))continue
         // Realms get their name once it fits into them.
         const great=ours||period.cover?.has(r),large=Math.min(ours?22:great?17:15,(great?10.5:9)+Math.max(0,Math.log2(r.reach*size/60))*(great?2.4:1.3)),text=great?r.name[german].toUpperCase():r.name[german]
         ctx.font=`${great?'700':'italic 500'} ${large}px ${serif}`
@@ -262,7 +263,18 @@ export function empireMap(draw,folder,usual,look=byzantine){
     campaigns.controls(host,api)
   }
   // ownNames: over the plan of a city, places leaves out the names itself and keeps those of a campaign.
-  // The area in which this map leads over the others of the same years, see periodMap.js.
-  const cover=years=>map&&periodAt(map.periods,usual,years,look.eras)?.cover
-  return {load,base,places,controls,cover,ownNames:Boolean(city)}
+  // The area in which this map leads over the others of the same years, see cover.js: that of its period or its own countries.
+  function cover(years,size){
+    const period=map&&periodAt(map.periods,usual,years,look.eras)
+    if(!period)return
+    if(period.cover&&!look.own){
+      // Close up the exact borders of its realms take the place of the outline, which reaches a little over them.
+      const led=size>45&&!period.sharp&&period.realms.filter(r=>r.fine&&period.cover.has(r))
+      if(led.length)period.sharp={...area(led.flatMap(r=>r.fine)),has:period.cover.has,plain:true}
+      return size>45&&period.sharp||period.cover
+    }
+    const ours=period.realms.filter(r=>r.kind&&own(r.kind,period)),sharp=look.fine&&size>45&&ours.every(r=>r.fine)?'sharp':'rough'
+    return outline((period.led??={})[sharp]??=ours.flatMap(r=>sharp==='sharp'?r.fine:r.rings))
+  }
+  return {load,base,places,controls,cover,neighbours:!look.own,ownNames:Boolean(city)}
 }
