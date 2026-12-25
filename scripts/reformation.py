@@ -318,7 +318,7 @@ def stage(job):
     areas={n:a for n,a in areas.items() if a.area>.0004}
     # One net without gaps, so that neighbours share their lines. Realms reach a little into the sea, and the viewer cuts them at the coast.
     net=borders.seamless(areas,WINDOW)
-    coarse,exact=borders.thinner(net,.05),borders.thinner(net,.006)
+    coarse,exact=borders.thinner(net,.08),borders.thinner(net,.006)
     realms,fine=[],[]
     for name in sorted(net,key=lambda n:-net[n].area):
         if name not in coarse:continue

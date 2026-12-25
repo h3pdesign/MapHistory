@@ -49,7 +49,7 @@ Until 1297 Portugal has its later border without the land beyond the Côa. The k
 - **All other borders are approximate.** [Cliopatria 0.2.2](https://doi.org/10.5281/zenodo.24518977), Seshat, CC BY 4.0, says who held which land, but its lines follow a coarse grid. Here they run along rivers and ridges close to those lines, because many old borders did, not because a source confirms each one. They can be off by 25 km and more.
 - Rivers: [Natural Earth](https://www.naturalearthdata.com), public domain. Watersheds are calculated from the heights of [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), with data of the USGS (SRTM, GMTED2010), NOAA (ETOPO1) and [others](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 
-In the view of all maps, several maps describe the same land for different years. There one map draws each place: the map of a country or war shows its own lands, and one map of the continent the rest. `src/cover.js` holds the rules. For that view `scripts/stages.py` gives the maps of medieval and Renaissance Europe borders for 13 years between 1310 and 1575. Alone they still show 1400 and 1494.
+In the view of all maps, several maps describe the same land for different years. There one map draws each place: the map of a country or war shows its own lands, and one map of the continent the rest. `src/cover.js` holds the rules. For that view `scripts/stages.py` gives the maps of medieval and Renaissance Europe borders for 13 years between 1310 and 1575. Alone they still show 1400 and 1494. From 750 to 1100 the Viking map draws the lands that no other map shows.
 
 ## Ancient Egypt
 
