@@ -190,7 +190,7 @@ Roman cities:
 
 Gothic churches. All 168 churches of the theme [Gothic cathedrals](historical-maps.md#gothic-cathedrals) have a plan with walls, piers, vaults and towers and their building history. The outlines are surveyed, the inside is schematic.
 
-Castles and palaces. 329 castles of the theme [Castles and palaces](historical-maps.md#castles-and-palaces) have a plan with walls, towers, halls, moats and gardens. The outlines are those of today or, for eleven crusader castles, of Rey’s survey of 1871.
+Castles and palaces. 355 castles of the theme [Castles and palaces](historical-maps.md#castles-and-palaces) have a plan with walls, towers, halls, moats and gardens. The outlines are those of today or, for eleven crusader castles, of Rey’s survey of 1871. 26 of them lie on the plan of a town. Their towers, wings and walls carry the year of the main building, because single dates were not looked up; before that year the plan of the town shows its own outline.
 
 Monasteries. The outlines of churches, cloisters and houses that still stand are surveyed. What has vanished is placed by hand and drawn pale or dashed:
 

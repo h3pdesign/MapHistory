@@ -1,0 +1,36 @@
+# Alhambra
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+h|3|1850||~|-||every:water;basin,reflecting_pool,fountain;9;-3.591508,37.177859 -3.588647,37.177922 -3.587361,37.177793 -3.586390,37.177087 -3.585431,37.175877 -3.585748,37.174711 -3.588192,37.175070 -3.589770,37.175948 -3.591369,37.176336 -3.593272,37.177031 -3.593297,37.177316
+o|3|1850||~|-||every:land_use;garden,flowerbed,orchard,vineyard,grass;25;-3.591508,37.177859 -3.588647,37.177922 -3.587361,37.177793 -3.586390,37.177087 -3.585431,37.175877 -3.585748,37.174711 -3.588192,37.175070 -3.589770,37.175948 -3.591369,37.176336 -3.593272,37.177031 -3.593297,37.177316
+o|3|1850||~|-||every:infrastructure;hedge;12;-3.591508,37.177859 -3.588647,37.177922 -3.587361,37.177793 -3.586390,37.177087 -3.585431,37.175877 -3.585748,37.174711 -3.588192,37.175070 -3.589770,37.175948 -3.591369,37.176336 -3.593272,37.177031 -3.593297,37.177316
+r|3|1850||~|-||every:segment;footway,path,pedestrian,steps,service,track;15;-3.591508,37.177859 -3.588647,37.177922 -3.587361,37.177793 -3.586390,37.177087 -3.585431,37.175877 -3.585748,37.174711 -3.588192,37.175070 -3.589770,37.175948 -3.591369,37.176336 -3.593272,37.177031 -3.593297,37.177316
+w|2|1238||~|-||every:infrastructure;wall,city_wall,defensive,castle_wall,retaining_wall;6;-3.593297,37.177316 -3.593266,37.177351 -3.591508,37.177859 -3.588647,37.177922 -3.587361,37.177793 -3.586390,37.177087 -3.585431,37.175877 -3.585747,37.174710 -3.585800,37.174687 -3.588192,37.175070 -3.589779,37.175955 -3.591362,37.176333 -3.593272,37.177031 -3.593297,37.177061
+f|0|1238||~|Alhambra|Alhambra|every:building;*;20;-3.593297,37.177316 -3.593266,37.177351 -3.591508,37.177859 -3.588647,37.177922 -3.587361,37.177793 -3.586390,37.177087 -3.585431,37.175877 -3.585747,37.174710 -3.585800,37.174687 -3.588192,37.175070 -3.589779,37.175955 -3.591362,37.176333 -3.593272,37.177031 -3.593297,37.177061|Muhammad I of Granada began the fortress in 1238. The palaces of the Nasrids are mostly of the 14th century. It surrendered on 2 January 1492.|Muhammad I. von Granada begann die Festung 1238. Die Paläste der Nasriden stammen meist aus dem 14. Jahrhundert. Sie ergab sich am 2. Januar 1492.
+f|5|1238||~|-||every:part;*;6;-3.593297,37.177316 -3.593266,37.177351 -3.591508,37.177859 -3.588647,37.177922 -3.587361,37.177793 -3.586390,37.177087 -3.585431,37.175877 -3.585747,37.174710 -3.585800,37.174687 -3.588192,37.175070 -3.589779,37.175955 -3.591362,37.176333 -3.593272,37.177031 -3.593297,37.177061
+o|1|1850||~|Partal gardens|Partal-Gärten|at:-3.588576,37.176753,4477
+o|1|1850||~|Ravelin gardens|Ravelin-Gärten|at:-3.592743,37.177015,1935
+x|2|1238||~|Palace of the Abencerrajes (remains)|Palast der Abencerrajen (Reste)|at:-3.588193,37.175519,627
+f|2|1238||~|Tower of the Heads|Turm der Köpfe|at:-3.588268,37.175224,360
+o|2|1850||~|Garden of the Ramparts|Wallgarten|at:-3.591652,37.176868,305
+x|2|1238||~|Partal Palace|Partal-Palast|at:-3.588763,37.177325,259
+f|2|1238||~|Comares Tower|Comares-Turm|at:-3.589681,37.177594,240
+f|2|1238||~|Tower of Arms|Waffenturm|l:-3.592006,37.177236
+f|2|1238||~|Tower of the Peaks|Turm der Spitzen|at:-3.587477,37.177125,61
+x|1|1238||~|Alcazaba|Alcazaba|at:-3.591821,37.177098,3994
+a|2|1238||~|Court of the Myrtles|Patio de los Arrayanes|at:-3.589683,37.177261,706
+a|2|1238||~|Court of the Lions|Löwenhof|at:-3.589261,37.177076,646
+f|2|1238||~|Torre de Siete Suelos|Torre de Siete Suelos|at:-3.586745,37.174648,636
+t|2|1238||~|Church of Santa Maria de la Alhambra|Iglesia de Santa María de la Alhambra|at:-3.589245,37.176404,586
+a|2|1238||~|Patio de Machuca|Patio de Machuca|at:-3.590207,37.177383,475
+x|2|1238||~|Baño de la Mezquita|Baño de la Mezquita|at:-3.588901,37.176207,422
+x|2|1238||~|Mexuar|Mexuar|at:-3.590023,37.177324,335
+a|2|1238||~|Court of the Lindaraja|Patio de Lindaraja|at:-3.589232,37.177375,317
+x|2|1238||~|Palacio de Yusuf III|Palacio de Yusuf III|at:-3.588177,37.176802,250
+x|2|1238||~|Gilded Room|Sala de la Barca|at:-3.589698,37.177465,213
+f|2|1238||~|Torre de la Vela|Torre de la Vela|l:-3.592308,37.177064
+f|2|1238||~|Tower of Justice|Torre de la Justicia|at:-3.590361,37.176118,194
+x|2|1238||~|Hall of the Kings|Sala de los Reyes|at:-3.589027,37.177108,186
+x|2|1238||~|Royal Baths|Baños Reales|at:-3.589438,37.177295,153
+f|2|1238||~|Torre Quebrada|Torre Quebrada|l:-3.591260,37.177151
+f|2|1238||~|Torre del Cubo|Torre del Cubo|at:-3.591145,37.177517,138
+f|2|1238||~|Princesses Tower|Torre de las Infantas|at:-3.585833,37.175695,129
