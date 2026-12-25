@@ -254,6 +254,7 @@ export const cities=[
   {id:'goslar',region:'hansesaxony',name:['Goslar','Goslar'],view:[10.428,51.9062,8500],box:[10.391,51.884,10.467,51.928],span:[922,2026],usual:1400},
   {id:'lueneburg',region:'hansesaxony',name:['Lüneburg','Lüneburg'],view:[10.4052,53.2486,8500],box:[10.37,53.228,10.448,53.272],span:[956,2026],usual:1400},
   {id:'magdeburg',region:'hansesaxony',name:['Magdeburg','Magdeburg'],view:[11.6405,52.1305,5000],box:[11.601,52.11,11.677,52.154],span:[805,2026],usual:1600},
+  {id:'aarhus',region:'nordic',name:['Aarhus','Aarhus'],old:[[1200,'Aros','Aros']],view:[10.2085,56.1575,5200],box:[10.168,56.137,10.257,56.18],land:'#7b9766',span:[770,2026],usual:1900,also:[['The harbour','Der Hafen',10.222,56.155,3000]]},
   {id:'bergen',region:'nordic',name:['Bergen','Bergen'],view:[5.319,60.3965,8000],box:[5.278,60.373,5.372,60.417],span:[1070,2026],usual:1400},
   {id:'frankfurtoder',region:'hansesaxony',name:['Frankfurt (Oder)','Frankfurt (Oder)'],view:[14.5536,52.3458,8500],box:[14.525,52.328,14.583,52.36],span:[1226,2026],usual:1400},
   {id:'salzwedel',region:'hansesaxony',name:['Salzwedel','Salzwedel'],view:[11.153,52.8519,8500],box:[11.122,52.835,11.182,52.867],span:[1233,2026],usual:1400},
