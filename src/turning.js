@@ -63,6 +63,7 @@ export function turningPicture(){
     job=null
   }
   // Draws what is needed for this frame. key names all that the picture shows, steps(ctx,view,boxes) gives the parts.
+  // True: the next picture needs more frames, also if the globe stops now.
   function update(view,dpr,key,boxes,steps){
     clearTimeout(waiting)
     if(!picture){
@@ -79,6 +80,7 @@ export function turningPicture(){
     const begun=performance.now()
     while(job.steps.length&&performance.now()-begun<BUDGET)job.steps.shift()()
     if(!job.steps.length)finish()
+    return !!job
   }
   // Makes the picture for the next movement once nothing has been drawn for a moment, with a pause after each part.
   function prepare(view,dpr,key,boxes,steps){
