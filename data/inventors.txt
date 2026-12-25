@@ -1,0 +1,369 @@
+# Inventors and industrialists: their towns, workplaces and links. Read by scripts/inventors.py, people stand in data/art/inventors.txt.
+# o town|longitude,latitude|German name if other
+# p person field|year town; ...|event of the history globe; ...|sources
+#   Fields: E electricity, M machines and railways, I iron and steel, V engines and cars, F flight, O optics and measuring, C chemistry, H medicine, D daily life.
+#   Sources: ndb=GND for the entry in Neue Deutsche Biographie, or name=address, or a book without an address.
+#   ndb:key stands for the entry of that person.
+# w field rank first-last|longitude,latitude|English~German name|people|text|German text|source
+#   A workplace. Rank 0 shows from afar. Without a last year it goes on after 1945. ! after the last year: destroyed or taken away then.
+# l person person kind year|text|German text
+#   Kinds: b family, p partners, t teacher and pupil or master and assistant, c customer or backer, r rivals.
+o Lenthe|9.6139,52.3561
+o Menzendorf|11.0167,53.85
+o Lübeck|10.6866,53.8655
+o Magdeburg|11.6400,52.1316
+o Wittenberg|12.6484,51.8671
+o Berlin|13.3889,52.5170
+o Kiel|10.1356,54.3233
+o London|-0.1275,51.5072
+o Birmingham|-1.8936,52.4800
+o Landore|-3.9360,51.6440
+o Dresden|13.7381,51.0493
+o Saint Petersburg|30.3167,59.95|Sankt Petersburg
+o Tbilisi|44.7925,41.7225|Tiflis
+o Kedabeg|45.8160,40.5650
+o Menton|7.4997,43.7747
+o Paris|2.3522,48.8567
+o Hamburg|9.9930,53.5500
+o Aschaffenburg|9.1494,49.9741
+o Munich|11.5750,48.1375|München
+o Zurich|8.5417,47.3769|Zürich
+o Hanover|9.7386,52.3744|Hannover
+o Nuremberg|11.0775,49.4539|Nürnberg
+o New York|-74.0060,40.7128
+o Gatchina|30.1229,59.5684|Gattschina
+o Darmstadt|8.6500,49.8667
+o Gelnhausen|9.1906,50.2027
+o Friedrichsdorf|8.6418,50.2569
+o Frankfurt|8.6822,50.1106
+o Bonn|7.1022,50.7353
+o Karlsruhe|8.4000,49.0167
+o Fulda|9.6775,50.5528
+o Marburg|8.7667,50.8167
+o Strasbourg|7.7467,48.5833|Straßburg
+o Washington|-77.0367,38.8951
+o Albeck|10.0578,48.4839
+o Stuttgart|9.1800,48.7775
+o Braunschweig|10.5211,52.2692
+o Göttingen|9.9356,51.5339
+o Leipzig|12.3750,51.3400
+o Potsdam|13.0591,52.4009
+o Königsberg|20.5167,54.7167
+o Heidelberg|8.6947,49.4094
+o Lennep|7.2571,51.1926
+o Würzburg|9.9292,49.7944
+o Giessen|8.6667,50.5833|Gießen
+o Lębork|17.7500,54.5500|Lauenburg
+o Hopferau|10.6380,47.6110
+o Hünfeld|9.7667,50.6667
+o Haus Harkorten|7.4056,51.3471
+o Wetter|7.3869,51.3872|Wetter (Ruhr)
+o Essen|7.0131,51.4508
+o Wrocław|17.0325,51.1100|Breslau
+o Wojczyce|16.6842,51.1408|Polkendorf
+o Rheine|7.4333,52.2833
+o Kassel|9.4979,51.3158
+o Baden-Baden|8.2408,48.7619
+o Esslingen|9.3108,48.7406
+o Barr|7.4497,48.4081
+o Chemnitz|12.9189,50.8324
+o Eisleben|11.5500,51.5167
+o Oberzell|9.8790,49.8210
+o Dunningen|8.5072,48.2114
+o Bochum|7.2167,51.4833
+o Eschweiler|6.2833,50.8167
+o Mülheim|6.8830,51.4275|Mülheim an der Ruhr
+o Hamborn|6.7600,51.4900
+o Remscheid|7.1944,51.1799
+o Tangier|-5.8130,35.7767|Tanger
+o Sömmerda|11.1169,51.1617
+o Dillingen|10.4939,48.5769|Dillingen an der Donau
+o Kronstadt|29.7667,59.9950
+o Heidenheim|10.1544,48.6761
+o Friedrichshafen|9.4792,47.6542
+o Mannheim|8.4661,49.4878
+o Elbląg|19.4089,54.1522|Elbing
+o Holzhausen|7.9111,50.2208|Holzhausen an der Haide
+o Cologne|6.9578,50.9422|Köln
+o Schorndorf|9.5333,48.8000
+o Cannstatt|9.2141,48.8056
+o Heilbronn|9.2180,49.1404
+o Reutlingen|9.2042,48.4917
+o Ladenburg|8.6092,49.4719
+o Pforzheim|8.7030,48.8909
+o Augsburg|10.8986,48.3717
+o Berndorf|11.3831,50.0149
+o Rüsselsheim|8.4119,49.9950
+o Winningen|7.5214,50.3128
+o Zwickau|12.4961,50.7189
+o Liberec|15.0500,50.7667|Reichenberg
+o Vienna|16.3725,48.2083|Wien
+o Wiener Neustadt|16.2500,47.8167
+o Wolfsburg|10.7865,52.4231
+o Anklam|13.6833,53.8500
+o Stölln|12.3870,52.7440
+o Konstanz|9.1753,47.6633
+o Rheydt|6.4500,51.1667
+o Aachen|6.0839,50.7762
+o Dessau|12.2456,51.8308
+o Gauting|11.3739,48.0678
+o Kempten|10.3167,47.7333
+o Zug|8.5169,47.1681
+o Straubing|12.5758,48.8772
+o Benediktbeuern|11.4000,47.7070
+o Ribeauvillé|7.3183,48.1953|Rappoltsweiler
+o Weimar|11.3294,50.9811
+o Jena|11.5864,50.9272
+o Eisenach|10.3244,50.9747
+o Witten|7.3333,51.4333
+o Lynow|13.3914,52.0476
+o Wetzlar|8.5000,50.5556
+o Oranienburg|13.2369,52.7544
+o Ludwigshafen|8.4353,49.4811
+o Barmen|7.2000,51.2667
+o Elberfeld|7.1450,51.2560
+o Leverkusen|6.9840,51.0300
+o Ludwigsburg|9.1919,48.8975
+o Lausanne|6.6333,46.5333
+o Ypres|2.8850,50.8510|Ypern
+o Basel|7.5878,47.5581
+o Vöhl|8.9333,51.2000
+o Düsseldorf|6.7833,51.2250
+o Obernkirchen|9.1178,52.2664
+o Bielefeld|8.5333,52.0167
+o Świdwin|15.7767,53.7744|Schivelbein
+o Clausthal|10.3331,51.8036
+o Wolsztyn|16.1170,52.1170|Wollstein
+o Kolkata|88.3639,22.5726|Kalkutta
+o Alexandria|29.9187,31.2001
+o Ławice|19.6667,53.6000|Hansdorf
+o Strzelin|17.0667,50.7833|Strehlen
+o Giengen|10.2450,48.6217|Giengen an der Brenz
+o Minden|8.9167,52.2883
+o Zellhausen|8.9926,50.0140
+o Wolfsanger|9.5311,51.3328
+p wernersiemens E|1816 Lenthe; 1823 Menzendorf; 1832 Lübeck; 1835 Berlin; 1840 Wittenberg; 1842 Berlin; 1848 Kiel; 1849 Berlin|1847 Pointer telegraph by Siemens; 1847 Siemens and Halske build telegraphs; 1866 Dynamo principle; 1870 The telegraph line from London to Calcutta opens; 1879 Siemens's electric railway; 1880 Electric lift; 1881 First electric tram in Berlin; 1882 Electric trolley vehicle|ndb=118614088; Werner von Siemens (Lifelines), Siemens Historical Institute, 2016
+p williamsiemens E|1823 Lenthe; 1841 Magdeburg; 1843 Birmingham; 1844 London|1861 Regenerative furnace; 1874 The ship Faraday lays a cable across the Atlantic|ndb=117629499; Wolfgang König, Sir William Siemens, C.H. Beck, 2020
+p friedrichsiemens I|1826 Menzendorf; 1842 Berlin; 1848 London; 1864 Berlin; 1867 Dresden|1861 Regenerative furnace; 1877 Pressed hard glass; 1877 Crematory furnace of Friedrich Siemens; 1879 Regenerative gas lamp; 1886 Wired glass|ndb=117365882
+p carlsiemens E|1829 Menzendorf; 1845 Berlin; 1851 Paris; 1853 Saint Petersburg; 1864 Tbilisi; 1869 London; 1880 Saint Petersburg; 1892 Berlin; 1906 Menton|1853 Siemens builds the telegraph network of Russia; 1864 The Siemens brothers buy a copper mine in the Caucasus; 1870 The telegraph line from London to Calcutta opens|Martin Lutz, Carl von Siemens, C.H. Beck, 2013
+p halske E|1814 Hamburg; 1828 Berlin|1847 Siemens and Halske build telegraphs; 1847 Pointer telegraph by Siemens|ndb=116420979
+p hefner E|1845 Aschaffenburg; 1864 Munich; 1867 Berlin|1878 Differential arc lamp|ndb=118773615
+p rathenau E|1838 Berlin; 1859 Hanover; 1862 Zurich; 1865 Berlin|1883 Emil Rathenau founds the later AEG|ndb=118598422
+p miller E|1855 Munich; 1884 Berlin; 1890 Munich; 1891 Frankfurt; 1892 Munich|1882 Long-distance power line to Munich; 1891 Three-phase power to Frankfurt; 1903 Oskar von Miller founds the Deutsches Museum; 1924 The Walchensee power station supplies Bavaria|ndb=118582542
+p schuckert E|1846 Nuremberg; 1869 New York; 1873 Nuremberg|1873 Sigmund Schuckert opens a workshop in Nuremberg|ndb=118836951
+p dolivo E|1862 Gatchina; 1881 Darmstadt; 1887 Berlin; 1903 Lausanne; 1919 Heidelberg|1890 Three-phase transformer; 1891 Three-phase power to Frankfurt|ndb=124889379
+p reis E|1834 Gelnhausen; 1848 Frankfurt; 1858 Friedrichsdorf|1861 Philipp Reis transmits speech by wire|ndb=11874433X
+p hertz E|1857 Hamburg; 1877 Munich; 1878 Berlin; 1883 Kiel; 1886 Karlsruhe; 1889 Bonn|1886 Hertz produces radio waves|ndb=11855008X
+p braun E|1850 Fulda; 1868 Marburg; 1870 Berlin; 1874 Leipzig; 1883 Karlsruhe; 1895 Strasbourg; 1914 New York|1874 Rectifier effect in crystals; 1897 Cathode-ray tube; 1899 Coupled radio transmitter|ndb=118673424
+p berliner E|1851 Hanover; 1870 New York; 1877 Washington|1877 Berliner's microphone; 1887 Gramophone and disc record|ndb=116136146
+p bosch E|1861 Albeck; 1876 Stuttgart; 1884 New York; 1885 London; 1886 Stuttgart|1886 Robert Bosch opens his workshop in Stuttgart; 1902 High-voltage spark plug; 1906 Bosch introduces the eight-hour day; 1927 Bosch diesel injection pump|ndb=118513818
+p gauss O|1777 Braunschweig; 1795 Göttingen; 1798 Braunschweig; 1807 Göttingen|1801 Gauss's Disquisitiones Arithmeticae; 1821 Gauss's heliotrope; 1833 Telegraph of Gauss and Weber|ndb=104234644
+p weber O|1804 Wittenberg; 1831 Göttingen; 1843 Leipzig; 1849 Göttingen|1833 Telegraph of Gauss and Weber|ndb=11862976X
+p helmholtz O|1821 Potsdam; 1838 Berlin; 1843 Potsdam; 1849 Königsberg; 1855 Bonn; 1858 Heidelberg; 1871 Berlin|1851 Ophthalmoscope; 1887 The Imperial Institute for Physics and Technology|ndb=11854893X
+p roentgen O|1845 Lennep; 1865 Zurich; 1872 Strasbourg; 1879 Giessen; 1888 Würzburg; 1900 Munich|1895 Röntgen discovers X-rays|ndb=118745743
+p nipkow E|1860 Lębork; 1882 Berlin|1884 Nipkow disk|ndb=130688142
+p zuse E|1910 Berlin; 1945 Hopferau; 1957 Hünfeld|1938 Zuse Z1; 1941 Zuse Z3; 1945 Plankalkül programming language|ndb=118637436
+p harkort M|1793 Haus Harkorten; 1819 Wetter|1819 Friedrich Harkort builds steam engines at Wetter|ndb=118545973
+p friedrichkrupp I|1787 Essen|1811 Friedrich Krupp founds a cast steel works|ndb=118778129
+p alfredkrupp I|1812 Essen; 1838 Paris; 1839 Essen|1826 Alfred Krupp takes over the steelworks; 1847 Krupp's cast-steel gun; 1851 Seamless railway tyre|ndb=118567241; Historisches Archiv Krupp=https://krupp-stiftung.de/en/institutionen/historisches-archiv-krupp/ueber-das-archiv
+p borsig M|1804 Wrocław; 1823 Berlin|1841 Borsig builds his first locomotive|ndb=118661981
+p egells M|1788 Rheine; 1821 Berlin|1841 Borsig builds his first locomotive|ndb=140100741
+p henschel M|1780 Wolfsanger; 1817 Kassel|1837 Henschel turbine; 1848 Henschel’s first locomotive, the Drache|ndb=11671963X
+p oscarhenschel M|1837 Kassel|1848 Henschel’s first locomotive, the Drache|ndb=116719931
+p maffei M|1790 Munich|1841 Maffei’s first locomotive, the Münchner|ndb=12025302X
+p kessler M|1813 Baden-Baden; 1833 Karlsruhe; 1846 Esslingen|1846 Emil Kessler founds the engineering works at Esslingen|ndb=118722069
+p hartmann M|1809 Barr; 1832 Chemnitz|1837 Richard Hartmann starts in Chemnitz|ndb=117501581
+p koenig M|1774 Eisleben; 1790 Leipzig; 1806 London; 1817 Oberzell|1812 Koenig's cylinder press; 1817 Koenig and Bauer open a factory in a monastery|ndb=118564366
+p mayer I|1813 Dunningen; 1836 Cologne; 1842 Bochum|1842 Jacob Mayer founds a cast steel works in Bochum|ndb=130508632
+p thyssen I|1842 Eschweiler; 1859 Karlsruhe; 1871 Mülheim; 1891 Hamborn|1891 August Thyssen builds a steel empire at Hamborn|ndb=119092298
+p mannesmann I|1856 Remscheid; 1893 Chicago; 1906 Tangier; 1922 Remscheid|1885 Seamless steel tubes|ndb=116733950
+p gruson I|1821 Magdeburg; 1840 Berlin; 1851 Magdeburg|1873 Gruson's armoured turret|ndb=116901888
+p dreyse M|1787 Sömmerda; 1809 Paris; 1814 Sömmerda|1828 Needle gun|ndb=102461643
+p bauer M|1822 Dillingen; 1849 Kiel; 1852 London; 1855 Kronstadt; 1858 Munich|1851 Brandtaucher submarine|ndb=118507370
+p voith M|1840 Heidenheim|1881 Voith builds complete paper machines|Voith, company history=https://www.voith.com/corp-en/history.html
+p lanz M|1838 Friedrichshafen; 1859 Mannheim|1859 Heinrich Lanz brings machines to the fields|ndb=116731583
+p schichau M|1814 Elbląg; 1832 Berlin; 1837 Elbląg|1837 Ferdinand Schichau opens a workshop in Elbing|ndb=117621765
+p drais M|1785 Karlsruhe; 1817 Mannheim; 1845 Karlsruhe|1817 Running machine|ndb=118702459
+p otto V|1832 Holzhausen; 1861 Cologne|1864 Otto and Langen's atmospheric engine; 1876 Four-stroke engine|ndb=118590855
+p langen V|1833 Cologne|1864 Otto and Langen's atmospheric engine; 1901 Suspension railway|ndb=118726439
+p daimler V|1834 Schorndorf; 1857 Stuttgart; 1865 Reutlingen; 1869 Karlsruhe; 1872 Cologne; 1882 Cannstatt|1883 Daimler's light petrol engine; 1885 Daimler's motorcycle; 1896 Motor truck|ndb=118523422
+p maybach V|1846 Heilbronn; 1856 Reutlingen; 1869 Karlsruhe; 1872 Cologne; 1882 Cannstatt; 1909 Friedrichshafen; 1912 Cannstatt|1883 Daimler's light petrol engine; 1885 Daimler's motorcycle; 1893 Carburettor; 1901 First Mercedes; 1926 Maybach overdrive gearbox|ndb=118579517
+p benz V|1844 Karlsruhe; 1871 Mannheim; 1903 Ladenburg|1886 Benz presents a motor car; 1888 Bertha Benz drives to Pforzheim; 1926 Daimler and Benz become one company|ndb=118509225
+p berthabenz V|1849 Pforzheim; 1872 Mannheim; 1888 Pforzheim; 1889 Mannheim; 1905 Ladenburg|1886 Benz presents a motor car; 1888 Bertha Benz drives to Pforzheim|German Patent and Trade Mark Office=https://dpma.de/dpma/veroeffentlichungen/patentefrauen/berthabenz/index.html
+p diesel V|1858 Paris; 1870 Augsburg; 1875 Munich; 1880 Paris; 1890 Berlin; 1893 Augsburg; 1895 Munich|1893 Diesel engine; 1913 Rudolf Diesel vanishes from a ship|ndb=118525476
+p linde V|1842 Berndorf; 1861 Zurich; 1866 Munich; 1879 Wiesbaden; 1891 Munich|1876 Linde's ammonia refrigerator; 1895 Air liquefaction|ndb=11857311X
+p opel V|1837 Rüsselsheim; 1858 Paris; 1862 Rüsselsheim|1862 Adam Opel builds sewing machines|ndb=11931049X; Deutsches Historisches Museum=https://www.dhm.de/archiv/ausstellungen/gruenderzeit/biografien/opel_adam.html
+p horch V|1868 Winningen; 1896 Mannheim; 1899 Cologne; 1904 Zwickau|1909 August Horch founds Audi|ndb=118553577
+p porsche V|1875 Liberec; 1893 Vienna; 1906 Wiener Neustadt; 1923 Stuttgart; 1938 Wolfsburg; 1951 Stuttgart|1899 Lohner-Porsche electric car; 1938 Hitler lays the first stone of the Volkswagen works|ndb=118595881
+p lilienthal F|1848 Anklam; 1866 Potsdam; 1867 Berlin; 1891 Potsdam; 1893 Stölln; 1896 Berlin|1889 Lilienthal's book on bird flight; 1891 Lilienthal's gliding flights; 1896 Otto Lilienthal falls to his death|ndb=118572970
+p zeppelin F|1838 Konstanz; 1855 Ludwigsburg; 1863 Washington; 1898 Friedrichshafen; 1917 Berlin|1900 First Zeppelin airship; 1908 A burning airship opens purses|ndb=118636545
+p junkers F|1859 Rheydt; 1888 Dessau; 1897 Aachen; 1912 Dessau; 1933 Gauting|1892 Two-stroke gas engine with opposed pistons; 1910 Thick cantilever wing; 1915 Junkers J 1 all-metal aircraft; 1919 Junkers F 13 airliner; 1933 The Nazi regime takes the works of Hugo Junkers|ndb=118776525
+p dornier F|1884 Kempten; 1903 Munich; 1910 Friedrichshafen; 1948 Zug|1929 The flying boat Do X carries 169 people|ndb=118912550; Historical Dictionary of Switzerland=https://hls-dhs-dss.ch/de/articles/045486/
+p fraunhofer O|1787 Straubing; 1799 Munich; 1807 Benediktbeuern; 1819 Munich|1814 Fraunhofer finds dark lines in sunlight|ndb=116746599
+p steinheil O|1801 Ribeauvillé; 1824 Königsberg; 1830 Munich; 1849 Vienna; 1852 Munich|1838 Steinheil's telegraph and earth return; 1866 Aplanat camera lens|ndb=11900755X
+p zeiss O|1816 Weimar; 1834 Jena|1846 Carl Zeiss opens a workshop in Jena; 1872 Microscopes calculated by theory; 1886 Apochromatic objective|ndb=118772430
+p abbe O|1840 Eisenach; 1857 Jena; 1859 Göttingen; 1863 Jena|1872 Microscopes calculated by theory; 1886 Apochromatic objective; 1889 Ernst Abbe gives Zeiss to a foundation|ndb=118646419
+p schott O|1851 Witten; 1870 Aachen; 1882 Jena|1884 Jena optical glass|ndb=118978179
+p barnack O|1879 Lynow; 1902 Jena; 1911 Wetzlar|1914 Prototype of the Leica|ndb=122762436
+p liebig C|1803 Darmstadt; 1820 Bonn; 1822 Paris; 1824 Giessen; 1852 Munich|1835 Silver mirror reaction; 1840 Theory of artificial fertiliser|ndb=118572741
+p woehler C|1800 Frankfurt; 1820 Marburg; 1822 Heidelberg; 1825 Berlin; 1831 Kassel; 1836 Göttingen|1828 Wöhler makes urea|ndb=118634488
+p bunsen C|1811 Göttingen; 1836 Kassel; 1839 Marburg; 1851 Wrocław; 1852 Heidelberg|1841 Bunsen's carbon-zinc battery; 1855 Bunsen burner; 1859 Spectral analysis|ndb=118664999
+p runge C|1794 Hamburg; 1818 Jena; 1823 Wrocław; 1832 Oranienburg|1834 Runge finds aniline and carbolic acid in coal tar|ndb=118604147
+p hofmann C|1818 Giessen; 1845 London; 1865 Berlin|1863 Hofmann's violets|ndb=118552627
+p engelhorn C|1821 Mannheim; 1865 Ludwigshafen; 1883 Mannheim|1865 BASF is founded and moves across the Rhine|ndb=118684744
+p baeyer C|1835 Berlin; 1856 Heidelberg; 1860 Berlin; 1872 Strasbourg; 1875 Munich|1880 Synthetic indigo; 1897 Industrial indigo|ndb=118646346
+p duisberg C|1861 Barmen; 1883 Elberfeld; 1912 Leverkusen|1912 Bayer moves to Leverkusen; 1925 The chemical firms unite as IG Farben|ndb=118528009
+p hoffmann C|1868 Ludwigsburg; 1889 Munich; 1894 Elberfeld; 1928 Lausanne|1897 Aspirin|ndb=137596863
+p haber C|1868 Wrocław; 1894 Karlsruhe; 1911 Berlin; 1915 Ypres; 1919 Berlin; 1934 Basel|1909 Haber's ammonia synthesis; 1913 Haber-Bosch plant at Oppau; 1915 Poison gas at the Second Battle of Ypres|ndb=118699814
+p carlbosch C|1874 Cologne; 1896 Leipzig; 1899 Ludwigshafen; 1940 Heidelberg|1913 Haber-Bosch plant at Oppau; 1923 Industrial methanol; 1925 The chemical firms unite as IG Farben|ndb=11866204X
+p immerwahr C|1870 Wojczyce; 1890 Wrocław; 1901 Karlsruhe; 1911 Berlin|1900 Clara Immerwahr earns a doctorate in Breslau|Landeszentrale für politische Bildung Baden-Württemberg=https://www.lpb-bw.de/clara-immerwahr-frau-im-fokus
+p merck C|1794 Darmstadt; 1810 Berlin; 1816 Darmstadt|1827 Emanuel Merck makes morphine in quantity|ndb=116891270
+p henkel D|1848 Vöhl; 1865 Elberfeld; 1874 Aachen; 1878 Düsseldorf|1907 Persil washes by itself|ndb=136201814
+p oetker D|1862 Obernkirchen; 1888 Berlin; 1891 Bielefeld|1893 Oetker sells baking powder by the packet|ndb=118786822
+p virchow H|1821 Świdwin; 1839 Berlin; 1849 Würzburg; 1856 Berlin|1848 Virchow reports on the typhus in Upper Silesia; 1858 Virchow’s Cellular Pathology|ndb=118627198
+p koch H|1843 Clausthal; 1862 Göttingen; 1872 Wolsztyn; 1880 Berlin; 1883 Alexandria; 1884 Kolkata; 1885 Berlin; 1910 Baden-Baden|1876 Koch identifies the anthrax bacillus; 1882 Koch finds the cause of tuberculosis|ndb=118564064
+p behring H|1854 Ławice; 1874 Berlin; 1895 Marburg|1890 Diphtheria antitoxin; 1904 Behring founds his works in Marburg|ndb=118654918
+p ehrlich H|1854 Strzelin; 1872 Wrocław; 1878 Berlin; 1899 Frankfurt|1909 Salvarsan|ndb=118529358
+p steiff D|1847 Giengen|1902 Teddy bear|ndb=119330067
+p bentz D|1873 Dresden; 1929 Minden|1908 Paper coffee filter|ndb=133288153
+p paulus F|1868 Zellhausen; 1889 Frankfurt; 1912 Berlin|1893 Käthe Paulus jumps from a balloon|German Patent and Trade Mark Office=https://dpma.de/english/our_office/publications/ingeniouswomen/kaethepaulus/index.html
+o Chicago|-87.6278,41.8819
+o Wiesbaden|8.2400,50.0825
+w E 0 1847-1905|13.3812,52.5035|Siemens & Halske, Berlin|wernersiemens,halske,carlsiemens,hefner|Ten people build telegraphs in a back building in Schöneberger Strasse. In 1852 the firm moves to Markgrafenstrasse, where the dynamo and the first electric railway are made.|Zehn Leute bauen in einem Hinterhaus der Schöneberger Straße Telegrafen. 1852 zieht die Firma in die Markgrafenstraße, wo der Dynamo und die erste elektrische Bahn entstehen.|ndb:wernersiemens
+w E 1 1899-|13.2630,52.5370|Siemensstadt, Berlin|carlsiemens|New works for cables and machines rise on empty land between Charlottenburg and Spandau. A whole quarter grows around them and takes the name Siemensstadt in 1914. In the Second World War thousands of forced labourers work here.|Auf leerem Land zwischen Charlottenburg und Spandau entstehen neue Werke für Kabel und Maschinen. Um sie wächst ein ganzer Stadtteil, der 1914 den Namen Siemensstadt erhält. Im Zweiten Weltkrieg arbeiten hier Tausende Zwangsarbeiter.|ndb:wernersiemens
+w E 1 1863-1945|0.0330,51.4940|Siemens Brothers, Woolwich~Siemens Brothers, Woolwich|williamsiemens,carlsiemens|The cable works on the Thames. From here the ship Faraday sails to lay telegraph lines across the Atlantic.|Das Kabelwerk an der Themse. Von hier läuft das Schiff Faraday aus, um Telegrafenlinien durch den Atlantik zu legen.|ndb:williamsiemens
+w I 1 1869-1888|-3.9360,51.6440|Landore Siemens Steel Works~Siemens-Stahlwerk Landore|williamsiemens,friedrichsiemens|William makes steel in the open hearth here near Swansea on a large scale. The method wins, but the company loses money and closes in 1888.|Bei Swansea stellt William Stahl im offenen Herd in großem Maßstab her. Das Verfahren setzt sich durch, doch die Firma macht Verluste und schließt 1888.|ndb:williamsiemens
+w E 1 1853-1917|30.2750,59.9400|Siemens & Halske, St Petersburg~Siemens & Halske, Sankt Petersburg|carlsiemens|Carl’s office builds and maintains the telegraph lines of the empire, from Finland to the Crimea. Factories for cables and lamps follow. After the revolution they are taken over by the state.|Carls Büro baut und unterhält die Telegrafenlinien des Reiches, von Finnland bis zur Krim. Fabriken für Kabel und Lampen folgen. Nach der Revolution übernimmt sie der Staat.|ndb:wernersiemens
+w I 1 1864-1920|45.8160,40.5650|Copper works, Kedabeg~Kupferwerk Kedabeg|wernersiemens,carlsiemens|The brothers buy a copper mine in the mountains between Tbilisi and Baku. It gets a smelter, a railway of its own and a pipeline for oil as fuel.|Die Brüder kaufen eine Kupfermine in den Bergen zwischen Tiflis und Baku. Sie erhält eine Hütte, eine eigene Bahn und eine Rohrleitung für Öl als Brennstoff.|ndb:wernersiemens
+w I 1 1862-1945|13.7060,51.0400|Siemens glassworks, Dresden~Siemens-Glashütte, Dresden|friedrichsiemens|Founded by Hans Siemens. After his death Friedrich melts glass in tanks without a break and makes bottles, pressed hard glass and wired glass.|Gegründet von Hans Siemens. Nach dessen Tod schmilzt Friedrich Glas ohne Unterbrechung in Wannen und fertigt Flaschen, Presshartglas und Drahtglas.|ndb:friedrichsiemens
+w E 0 1887-|13.3860,52.5410|AEG, Berlin-Wedding~AEG, Berlin-Wedding|rathenau,dolivo|The former German Edison company builds motors, turbines and whole power stations. The turbine hall by Peter Behrens in Moabit of 1909 becomes a model for modern architecture.|Die frühere Deutsche Edison-Gesellschaft baut Motoren, Turbinen und ganze Kraftwerke. Die Turbinenhalle von Peter Behrens in Moabit von 1909 wird zum Vorbild moderner Architektur.|ndb:rathenau
+w E 1 1873-|11.0720,49.4400|Schuckert works, Nuremberg~Schuckertwerke, Nürnberg|schuckert|From a one-man workshop to thousands of workers. Schuckert lights towns and builds the strongest searchlights of the time. United with Siemens in 1903.|Von der Einmannwerkstatt zu Tausenden Beschäftigten. Schuckert beleuchtet Städte und baut die stärksten Scheinwerfer der Zeit. 1903 mit Siemens vereint.|ndb:schuckert
+w E 0 1886-|9.1650,48.7790|Bosch, Stuttgart|bosch|The workshop for precision mechanics and electrical engineering begins with two helpers in Rotebühlstrasse. In 1901 the first factory opens. Magnetos for engines go out to the whole world.|Die Werkstätte für Feinmechanik und Elektrotechnik beginnt mit zwei Helfern in der Rotebühlstraße. 1901 öffnet die erste Fabrik. Magnetzünder für Motoren gehen in die ganze Welt.|ndb:bosch
+w E 2 1898-|9.7280,52.4000|Deutsche Grammophon, Hanover~Deutsche Grammophon, Hannover|berliner|The brothers Emile and Joseph Berliner press gramophone records in their home town. It is one of the first record factories.|Die Brüder Emil und Joseph Berliner pressen in ihrer Heimatstadt Schallplatten. Es ist eines der ersten Schallplattenwerke.|ndb:berliner
+w E 2 1886-1889|8.4150,49.0098|Hertz’s lecture hall, Karlsruhe~Hörsaal von Hertz, Karlsruhe|hertz|Between coils and sheets of zinc sparks jump over without a wire. Hertz measures the length of the waves and shows that they behave like light.|Zwischen Spulen und Zinkblechen springen Funken ohne Draht über. Hertz misst die Länge der Wellen und zeigt, dass sie sich wie Licht verhalten.|ndb:hertz
+w O 1 1833-1845|9.9420,51.5290|Observatory, Göttingen~Sternwarte Göttingen|gauss,weber|A double wire of about a kilometre runs over the roofs to Weber’s physics cabinet in the town. The two professors send each other messages by needle.|Ein Doppeldraht von rund einem Kilometer führt über die Dächer zu Webers physikalischem Kabinett in der Stadt. Die beiden Professoren schicken sich Nachrichten mit der Nadel.|ndb:gauss
+w O 1 1887-|13.3210,52.5160|Imperial Institute for Physics and Technology, Berlin~Physikalisch-Technische Reichsanstalt, Berlin|helmholtz,wernersiemens|The first national institute for exact measurement in the world. Werner von Siemens gives the land and money, Helmholtz becomes president. Max Planck uses its measurements of heat radiation for his quantum theory.|Das erste staatliche Institut der Welt für genaues Messen. Werner von Siemens gibt Grundstück und Geld, Helmholtz wird Präsident. Max Planck nutzt ihre Messungen der Wärmestrahlung für seine Quantentheorie.|ndb:helmholtz
+w O 1 1879-|9.9330,49.8010|Röntgen’s laboratory, Würzburg~Röntgens Labor, Würzburg|roentgen|On 8 November 1895 a screen begins to glow although the tube is covered with black card. For weeks Röntgen eats and sleeps in the institute.|Am 8. November 1895 beginnt ein Schirm zu leuchten, obwohl die Röhre mit schwarzer Pappe verdeckt ist. Wochenlang isst und schläft Röntgen im Institut.|ndb:roentgen
+w E 1 1936-1945!|13.3850,52.4900|Zuse’s workshop, Berlin-Kreuzberg~Zuses Werkstatt, Berlin-Kreuzberg|zuse|The Z1 fills the living room of his parents in Methfesselstrasse. The Z3 of 1941 calculates across the street with 2,000 relays. Bombs destroy it in 1943. Zuse flees to the Allgäu with the Z4.|Die Z1 füllt das Wohnzimmer seiner Eltern in der Methfesselstraße. Die Z3 von 1941 rechnet mit 2.000 Relais gegenüber. Bomben zerstören sie 1943. Mit der Z4 flieht Zuse ins Allgäu.|ndb:zuse
+w M 1 1819-1834|7.3930,51.3880|Harkort’s works, Wetter~Harkorts Mechanische Werkstätte, Wetter|harkort|Steam engines and iron from a ruined castle above the Ruhr. In 1826 Harkort rolls iron here by the British method. The firm later becomes DEMAG.|Dampfmaschinen und Eisen aus einer Burgruine über der Ruhr. 1826 walzt Harkort hier Eisen nach britischem Verfahren. Aus der Firma wird später die DEMAG.|ndb:harkort
+w I 0 1811-|6.9930,51.4590|Krupp cast steel works, Essen~Gussstahlfabrik Krupp, Essen|friedrichkrupp,alfredkrupp|From a small smelting house to a town within the town. Railway tyres, springs and axles, then cannon for many armies. In both world wars it is a centre of arms production, in the second with tens of thousands of forced labourers. Largely destroyed by bombs and dismantled after 1945.|Vom kleinen Schmelzbau zu einer Stadt in der Stadt. Radreifen, Federn und Achsen, dann Kanonen für viele Armeen. In beiden Weltkriegen Zentrum der Rüstung, im zweiten mit Zehntausenden Zwangsarbeitern. Durch Bomben und Demontage nach 1945 weitgehend zerstört.|ndb:alfredkrupp
+w M 1 1821-1871|13.3850,52.5290|Egells iron foundry, Berlin~Eisengießerei Egells, Berlin|egells,borsig|The New Berlin Iron Foundry outside Oranienburg Gate. Around it so many forges rise that people call the place Fireland.|Die Neue Berliner Eisengießerei vor dem Oranienburger Tor. Um sie entstehen so viele Schmieden, dass die Leute die Gegend Feuerland nennen.|ndb:egells
+w M 0 1837-1887|13.3870,52.5270|Borsig, Berlin|borsig,gruson|The locomotive works at Oranienburg Gate. In 1854 it delivers its 500th engine, and soon only few builders in the world make more. New works open in Tegel in 1898.|Die Lokomotivfabrik am Oranienburger Tor. 1854 liefert sie die 500. Lokomotive, bald bauen nur wenige Werke der Welt mehr. 1898 öffnet das neue Werk in Tegel.|ndb:borsig
+w M 0 1810-|9.4930,51.3230|Henschel, Kassel|henschel,oscarhenschel|From bells and cannon to locomotives. Around 1900 it is one of the largest locomotive works in Europe. In the Second World War it builds Tiger tanks with forced labourers, and bombs destroy the works.|Von Glocken und Kanonen zu Lokomotiven. Um 1900 eine der größten Lokomotivfabriken Europas. Im Zweiten Weltkrieg baut sie mit Zwangsarbeitern Tiger-Panzer, Bomben zerstören das Werk.|ndb:oscarhenschel
+w M 1 1838-1930|11.6060,48.1640|Maffei, Hirschau near Munich~Maffei, Hirschau bei München|maffei|Locomotives from the edge of the English Garden. Horses have to pull them through the city to the railway. After the crisis of 1930 the firm joins its rival Krauss.|Lokomotiven vom Rand des Englischen Gartens. Pferde müssen sie durch die Stadt zur Bahn ziehen. Nach der Krise von 1930 geht die Firma mit dem Konkurrenten Krauss zusammen.|ndb:maffei
+w M 1 1846-|9.3040,48.7420|Engineering works, Esslingen~Maschinenfabrik Esslingen|kessler|Locomotives, bridges and machines for Württemberg. The state wants to build its railways with engines from home and helps with a loan.|Lokomotiven, Brücken und Maschinen für Württemberg. Der Staat will seine Bahnen mit eigenen Maschinen betreiben und hilft mit einem Darlehen.|ndb:kessler
+w M 1 1837-1930|12.9060,50.8370|Hartmann, Chemnitz|hartmann|Spinning machines, looms, machine tools and locomotives from what people call the Manchester of Saxony.|Spinnmaschinen, Webstühle, Werkzeugmaschinen und Lokomotiven aus dem sächsischen Manchester, wie man die Stadt nennt.|ndb:hartmann
+w M 1 1817-|9.8790,49.8210|Koenig & Bauer, Oberzell|koenig|The first factory for printing machines works in the rooms of a monastery closed in 1803. In 1901 it moves across the Main to Würzburg.|Die erste Fabrik für Druckmaschinen arbeitet in den Räumen eines 1803 aufgehobenen Klosters. 1901 zieht sie auf die andere Mainseite nach Würzburg.|ndb:koenig
+w I 1 1842-|7.1990,51.4830|Bochumer Verein, Bochum|mayer|Cast steel for bells, wheels and points. Next to Krupp it is the great steelworks of the Ruhr. In the Second World War prisoners of a concentration camp work here.|Stahlguss für Glocken, Räder und Weichen. Neben Krupp das große Stahlwerk des Ruhrgebiets. Im Zweiten Weltkrieg arbeiten hier Häftlinge eines Konzentrationslagers.|ndb:mayer
+w I 1 1871-|6.8640,51.4400|Thyssen & Co., Mülheim-Styrum|thyssen|The strip mill with which August Thyssen starts, with 70 workers. Later it makes sheet metal and tubes.|Das Bandeisenwalzwerk, mit dem August Thyssen anfängt, mit 70 Arbeitern. Später fertigt es Bleche und Rohre.|ndb:thyssen
+w I 0 1891-|6.7330,51.4960|Thyssen steelworks, Duisburg-Bruckhausen~Thyssen-Stahlwerk, Duisburg-Bruckhausen|thyssen|Coal, coke, iron and steel in one place on the Rhine. The first steel is tapped on 17 December 1891. Hamborn grows from villages to a city of 100,000 within twenty years.|Kohle, Koks, Eisen und Stahl an einem Ort am Rhein. Am 17. Dezember 1891 fließt der erste Stahl. Hamborn wächst in zwanzig Jahren von Dörfern zur Stadt mit 100.000 Menschen.|ndb:thyssen
+w I 1 1886-|7.1980,51.1760|Mannesmann, Remscheid|mannesmann|In the file factory of their father the brothers Reinhard and Max roll the first tubes without a seam. The company of 1890 moves its head office to Düsseldorf in 1893.|In der Feilenfabrik ihres Vaters walzen die Brüder Reinhard und Max die ersten Rohre ohne Naht. Die Gesellschaft von 1890 verlegt ihren Sitz 1893 nach Düsseldorf.|ndb:mannesmann
+w I 1 1855-|11.6200,52.1010|Grusonwerk, Magdeburg-Buckau|gruson|Chilled cast iron for railways, mills and armour. Owned by Krupp from 1893.|Hartguss für Eisenbahnen, Mühlen und Panzerungen. Ab 1893 im Besitz von Krupp.|ndb:gruson
+w M 1 1841-|11.1200,51.1620|Dreyse rifle factory, Sömmerda~Gewehrfabrik Dreyse, Sömmerda|dreyse|After Prussia orders 60,000 needle guns in 1840, the factory opens with state help and becomes the largest employer in the town.|Nachdem Preußen 1840 60.000 Zündnadelgewehre bestellt hat, öffnet die Fabrik mit staatlicher Hilfe und wird zum größten Arbeitgeber der Stadt.|ndb:dreyse
+w M 1 1867-|10.1500,48.6720|Voith, Heidenheim|voith|Paper machines and turbines from the Swabian Jura, for customers from Niagara Falls to China.|Papiermaschinen und Turbinen von der Schwäbischen Alb, für Kunden von den Niagarafällen bis China.|Voith, company history=https://www.voith.com/corp-en/history.html
+w M 1 1860-|8.4740,49.4700|Lanz, Mannheim-Lindenhof|lanz|Steam engines on wheels, threshing machines and from 1921 the Bulldog tractor. It becomes the largest maker of farm machines in Europe.|Lokomobile, Dreschmaschinen und ab 1921 der Ackerschlepper Bulldog. Es wird zum größten Hersteller von Landmaschinen in Europa.|ndb:lanz
+w M 1 1837-1945!|19.3960,54.1640|Schichau, Elbing|schichau|Engines, locomotives and ships in East Prussia. The yard at Danzig from 1891 builds large ships. In 1945 the Red Army takes the town, and the works end.|Maschinen, Lokomotiven und Schiffe in Preußens Osten. Ab 1891 baut die Werft in Danzig große Schiffe. 1945 erobert die Rote Armee die Stadt, und das Werk endet.|ndb:schichau
+w V 0 1869-|7.0050,50.9420|Gas engine works, Deutz~Gasmotoren-Fabrik Deutz|otto,langen,daimler,maybach|The first engine factory in the world starts in Cologne in 1864 and moves to Deutz in 1869. Daimler runs production from 1872, Maybach the drawing office. Here the four-stroke engine runs in 1876.|Die erste Motorenfabrik der Welt beginnt 1864 in Köln und zieht 1869 nach Deutz. Daimler leitet ab 1872 die Fertigung, Maybach das Konstruktionsbüro. Hier läuft 1876 der Viertaktmotor.|ndb:otto
+w V 0 1882-|9.2230,48.8040|Daimler, Cannstatt|daimler,maybach|A greenhouse in the garden becomes a secret workshop. The gardener suspects coiners and calls the police. The Daimler company of 1890 moves to Untertürkheim in 1904.|Ein Gewächshaus im Garten wird zur geheimen Werkstatt. Der Gärtner vermutet Falschmünzer und ruft die Polizei. Die Daimler-Motoren-Gesellschaft von 1890 zieht 1904 nach Untertürkheim.|ndb:daimler
+w V 0 1871-|8.4740,49.5000|Benz, Mannheim|benz,berthabenz,horch|A small workshop for ironwork and engines in square T 6. The patent car makes its first rounds in the yard in 1885. By 1899 the works build 572 cars a year.|Eine kleine Werkstatt für Eisenwaren und Motoren im Quadrat T 6. 1885 dreht der Patentwagen im Hof seine ersten Runden. 1899 baut das Werk 572 Wagen im Jahr.|ndb:benz
+w V 0 1893-|10.9010,48.3810|Engineering works, Augsburg~Maschinenfabrik Augsburg|diesel|In 1893 Diesel’s first test engine almost kills him when its gauge bursts. In February 1897 an engine uses a quarter of the heat in its fuel, twice as much as others. The works later become MAN.|1893 bringt Diesels erster Versuchsmotor ihn fast um, als ein Messgerät platzt. Im Februar 1897 nutzt ein Motor ein Viertel der Wärme im Treibstoff, doppelt so viel wie andere. Aus dem Werk wird später MAN.|ndb:diesel
+w V 1 1871-|11.5680,48.1490|Linde’s laboratory, Munich~Lindes Labor, München|linde,diesel|At the polytechnic Linde sets up the first machine laboratory in Germany. One of his students is Rudolf Diesel, who hears here how much heat steam engines waste.|Am Polytechnikum richtet Linde das erste Maschinenlaboratorium Deutschlands ein. Einer seiner Studenten ist Rudolf Diesel, der hier hört, wie viel Wärme Dampfmaschinen verschwenden.|ndb:linde
+w V 1 1862-|8.4120,49.9910|Opel, Rüsselsheim|opel|Sewing machines, then bicycles, from 1899 cars. In 1924 cars roll off a moving belt here, among the first in Germany. General Motors buys the firm in 1929.|Nähmaschinen, dann Fahrräder, ab 1899 Autos. 1924 laufen hier Wagen vom Fließband, mit als erste in Deutschland. 1929 kauft General Motors die Firma.|Deutsches Historisches Museum=https://www.dhm.de/archiv/ausstellungen/gruenderzeit/biografien/opel_adam.html
+w V 1 1904-|12.4830,50.7350|Horch and Audi, Zwickau~Horch und Audi, Zwickau|horch|Two rivals founded by the same man stand in one town. In 1932 they join with DKW and Wanderer. The four rings of Auto Union stand for the four.|Zwei Konkurrenten, vom selben Mann gegründet, stehen in einer Stadt. 1932 gehen sie mit DKW und Wanderer zusammen. Die vier Ringe der Auto Union stehen für die vier.|ndb:horch
+w V 1 1938-|10.7900,52.4340|Volkswagen works, Wolfsburg~Volkswagenwerk, Wolfsburg|porsche|Workers pay in advance for a car of their own, but no buyer gets one. In the war the works build arms, with about 20,000 forced labourers in all, among them prisoners of concentration camps.|Arbeiter sparen im Voraus für ein eigenes Auto, doch kein Sparer erhält eines. Im Krieg baut das Werk Rüstung, mit insgesamt rund 20.000 Zwangsarbeitern, darunter KZ-Häftlinge.|ndb:porsche
+w F 1 1894-1896|13.3170,52.4180|Lilienthal’s hill, Berlin-Lichterfelde~Fliegeberg, Berlin-Lichterfelde|lilienthal|A hill 15 metres high that Lilienthal has heaped up so that he can take off in any wind. On Sundays people come to watch.|Ein 15 Meter hoher Hügel, den Lilienthal aufschütten lässt, um bei jedem Wind starten zu können. Sonntags kommen Zuschauer.|ndb:lilienthal
+w F 0 1898-|9.4960,47.6550|Zeppelin works, Friedrichshafen~Luftschiffbau Zeppelin, Friedrichshafen|zeppelin,maybach,dornier|First a floating hangar on the lake at Manzell, then a whole industry with its own engines and gears. In the Second World War it makes parts for rockets, also with prisoners of concentration camps, and is bombed.|Zuerst eine schwimmende Halle auf dem See bei Manzell, dann eine ganze Industrie mit eigenen Motoren und Getrieben. Im Zweiten Weltkrieg baut sie Raketenteile, auch mit KZ-Häftlingen, und wird bombardiert.|ndb:zeppelin
+w F 0 1895-|12.2050,51.8230|Junkers, Dessau|junkers|Gas water heaters earn the money for flight research with a wind tunnel of its own. From 1933, without Junkers, the works build bombers for the air force.|Gasbadeöfen verdienen das Geld für die Flugforschung mit eigenem Windkanal. Ab 1933 bauen die Werke ohne Junkers Bomber für die Luftwaffe.|ndb:junkers
+w F 1 1922-|9.4280,47.6680|Dornier, Manzell|dornier|Flying boats of metal beside Lake Constance. The great Do X is built across the water in Altenrhein, because the peace treaty limits aircraft building in Germany.|Flugboote aus Metall am Bodensee. Die große Do X entsteht gegenüber in Altenrhein, weil der Friedensvertrag den Flugzeugbau in Deutschland beschränkt.|ndb:dornier
+w O 1 1807-1819|11.4000,47.7070|Optical glassworks, Benediktbeuern~Optisches Institut, Benediktbeuern|fraunhofer|In a dissolved monastery Fraunhofer learns to melt glass without streaks. The great telescope of Dorpat has a lens of his. In 1819 the workshops move to Munich.|In einem aufgelösten Kloster lernt Fraunhofer, Glas ohne Schlieren zu schmelzen. Das große Fernrohr von Dorpat trägt eine Linse von ihm. 1819 ziehen die Werkstätten nach München.|ndb:fraunhofer
+w O 0 1846-|11.5810,50.9270|Zeiss, Jena~Zeiss, Jena|zeiss,abbe,barnack|A workshop with one assistant becomes a factory whose workers have an eight-hour day by 1900. After 1945 American and then Soviet troops take away specialists and machines.|Aus einer Werkstatt mit einem Gehilfen wird eine Fabrik, deren Beschäftigte ab 1900 acht Stunden arbeiten. Nach 1945 nehmen erst amerikanische, dann sowjetische Truppen Fachleute und Maschinen mit.|ndb:zeiss
+w O 1 1884-|11.5690,50.9230|Schott, Jena|schott,abbe,zeiss|The glass laboratory of Schott and partners. It gives optics glasses with properties that Abbe calculates in advance.|Das Glastechnische Laboratorium Schott & Genossen. Es liefert der Optik Gläser mit Eigenschaften, die Abbe vorausberechnet.|ndb:schott
+w O 1 1849-|8.4960,50.5610|Leitz, Wetzlar|barnack|Microscopes for half the world, and from 1925 the Leica. In the Nazi years the owner Ernst Leitz helps Jewish employees to leave Germany.|Mikroskope für die halbe Welt und ab 1925 die Leica. In der NS-Zeit hilft der Besitzer Ernst Leitz jüdischen Mitarbeitern bei der Ausreise.|ndb:barnack
+w C 0 1824-1852|8.6710,50.5800|Liebig’s laboratory, Giessen~Liebigs Labor, Gießen|liebig,hofmann|In a former guardhouse students from many countries learn chemistry by doing it. Hundreds pass through, and many found laboratories at home.|In einem früheren Wachhaus lernen Studenten aus vielen Ländern Chemie, indem sie sie betreiben. Hunderte gehen hindurch, viele gründen zu Hause Labore.|ndb:liebig
+w C 1 1836-1882|9.9390,51.5340|Wöhler’s laboratory, Göttingen~Wöhlers Labor, Göttingen|woehler|Next to Giessen the great school of chemistry. Thousands of students hear Wöhler in his 46 years here.|Neben Gießen die große Schule der Chemie. Tausende Studenten hören Wöhler in seinen 46 Jahren hier.|ndb:woehler
+w C 1 1855-1889|8.6930,49.4110|Bunsen’s laboratory, Heidelberg~Bunsens Labor, Heidelberg|bunsen,baeyer|The town gets gas light, and Bunsen has gas laid to every bench. For it he and his mechanic Desaga develop the burner.|Die Stadt bekommt Gaslicht, und Bunsen lässt an jeden Arbeitsplatz eine Leitung legen. Dafür entwickelt er mit seinem Mechaniker Desaga den Brenner.|ndb:bunsen
+w C 1 1832-1852|13.2380,52.7550|Chemical works, Oranienburg~Chemische Produktenfabrik, Oranienburg|runge|The laboratory stands in the palace of Oranienburg. Runge makes colours, candles and artificial fertiliser from waste.|Das Labor steht im Schloss Oranienburg. Runge macht Farben, Kerzen und Kunstdünger aus Abfällen.|ndb:runge
+w C 0 1865-|8.4290,49.4970|BASF, Ludwigshafen|engelhorn,carlbosch,haber|Dyes from tar, then ammonia from air at Oppau from 1913. In 1921 a store of fertiliser explodes and kills more than 500 people. From 1925 part of IG Farben, which builds a works at Auschwitz in the war.|Farben aus Teer, ab 1913 in Oppau Ammoniak aus Luft. 1921 explodiert ein Düngerlager und tötet über 500 Menschen. Ab 1925 Teil der IG Farben, die im Krieg ein Werk in Auschwitz baut.|ndb:carlbosch
+w C 1 1863-1912|7.1330,51.2470|Bayer, Elberfeld|duisberg,hoffmann|A dye factory on the Wupper that also turns to medicines. In its laboratory Aspirin is made. When space runs out, the firm moves to the Rhine.|Eine Farbenfabrik an der Wupper, die sich auch Arzneien zuwendet. In ihrem Labor entsteht Aspirin. Als der Platz fehlt, zieht die Firma an den Rhein.|ndb:duisberg
+w C 0 1891-|6.9840,51.0170|Bayer, Leverkusen|duisberg|Duisberg plans the works in 1895 in blocks with rails and roads, a model for chemical plants. Head office from 1912. In the First World War poison gas is filled here.|Duisberg plant das Werk 1895 in Blöcken mit Gleisen und Straßen, ein Vorbild für Chemiewerke. Ab 1912 Firmensitz. Im Ersten Weltkrieg wird hier Giftgas abgefüllt.|ndb:duisberg
+w C 1 1911-1933|13.2830,52.4490|Haber’s institute, Berlin-Dahlem~Habers Institut, Berlin-Dahlem|haber,immerwahr|The Kaiser Wilhelm Institute for Physical Chemistry becomes the centre of gas warfare in 1915 and of world-class research after it. In 1933 the Nazi regime demands that Jewish staff be dismissed, and Haber resigns.|Das Kaiser-Wilhelm-Institut für Physikalische Chemie wird 1915 Zentrum des Gaskriegs und danach der Spitzenforschung. 1933 verlangt das NS-Regime die Entlassung jüdischer Mitarbeiter, und Haber tritt zurück.|ndb:haber
+w C 1 1827-|8.6500,49.8870|Merck, Darmstadt|merck|From the Engel pharmacy at the palace to a factory for pure plant substances. It is among the oldest chemical and pharmaceutical firms in the world.|Von der Engel-Apotheke am Schloss zur Fabrik für reine Pflanzenstoffe. Sie zählt zu den ältesten chemisch-pharmazeutischen Firmen der Welt.|ndb:merck
+w D 1 1878-|6.8380,51.1800|Henkel, Düsseldorf|henkel|Bleaching soda, then Persil from new works at Holthausen on the Rhine from 1900.|Bleichsoda, dann Persil aus dem neuen Werk in Holthausen am Rhein ab 1900.|ndb:henkel
+w D 1 1891-|8.5310,52.0220|Oetker, Bielefeld|oetker|The Aschoff pharmacy, where Oetker tries out baking powder in a back room. A factory follows in 1900.|Die Aschoffsche Apotheke, in deren Hinterzimmer Oetker Backpulver erprobt. 1900 folgt eine Fabrik.|ndb:oetker
+w H 0 1856-1902|13.3780,52.5250|Charité, Berlin|virchow,ehrlich,behring|Virchow’s Institute of Pathology collects more than 20,000 specimens. Some come from graves in the colonies, taken without consent. The university gives human remains back today.|Virchows Pathologisches Institut sammelt über 20.000 Präparate. Manche stammen aus Gräbern in den Kolonien, ohne Zustimmung entnommen. Die Universität gibt menschliche Überreste heute zurück.|ndb:virchow
+w H 1 1891-|13.3430,52.5410|Koch’s institute, Berlin~Kochs Institut, Berlin|koch,behring,ehrlich|The Royal Prussian Institute for Infectious Diseases. It opens in 1891, soon after Koch’s supposed cure for tuberculosis, tuberculin, has failed. In 1900 it moves to Wedding.|Das Königlich Preußische Institut für Infektionskrankheiten. Es öffnet 1891, kurz nachdem sich Kochs vermeintliches Heilmittel gegen Tuberkulose, das Tuberkulin, als wirkungslos erwiesen hat. 1900 zieht es in den Wedding.|ndb:koch
+w H 1 1904-|8.7380,50.8270|Behring works, Marburg~Behringwerke, Marburg|behring|With the money from his Nobel Prize Behring makes serum against diphtheria and tetanus, first from the blood of horses in the hills above the town.|Mit dem Geld seines Nobelpreises stellt Behring Serum gegen Diphtherie und Tetanus her, zuerst aus dem Blut von Pferden auf den Hügeln über der Stadt.|ndb:behring
+w H 1 1899-|8.6630,50.0960|Ehrlich’s institute, Frankfurt~Ehrlichs Institut, Frankfurt|ehrlich|The Institute for Experimental Therapy and the Georg-Speyer-Haus beside it, given by the widow Franziska Speyer. Compound number 606 becomes Salvarsan, made by Hoechst.|Das Institut für experimentelle Therapie und daneben das Georg-Speyer-Haus, gestiftet von der Witwe Franziska Speyer. Präparat Nummer 606 wird zum Salvarsan, hergestellt in Höchst.|ndb:ehrlich
+w D 1 1880-|10.2430,48.6240|Steiff, Giengen|steiff|A workshop for felt clothes becomes a toy factory. Its hall of glass and steel of 1903 is among the first of its kind.|Aus einem Geschäft für Filzkleider wird eine Spielwarenfabrik. Ihre Halle aus Glas und Stahl von 1903 gehört zu den ersten ihrer Art.|ndb:steiff
+w D 2 1908-1929|13.7400,51.0600|Melitta, Dresden|bentz|A room in the flat of the Bentz family is the first factory. Husband and sons deliver the filters by handcart. In 1929 the firm moves to Minden.|Ein Zimmer in der Wohnung der Familie Bentz ist die erste Fabrik. Mann und Söhne liefern die Filter mit dem Handwagen aus. 1929 zieht die Firma nach Minden.|ndb:bentz
+w F 2 1912-1918|13.3560,52.5680|Käthe Paulus’s workshop, Berlin~Werkstatt von Käthe Paulus, Berlin|paulus|In Reinickendorf Käthe Paulus and about 30 seamstresses make parachutes for the crews of observation balloons.|In Reinickendorf fertigen Käthe Paulus und etwa 30 Näherinnen Fallschirme für die Besatzungen von Beobachtungsballons.|German Patent and Trade Mark Office=https://dpma.de/english/our_office/publications/ingeniouswomen/kaethepaulus/index.html
+w E 1 1925-|11.5830,48.1300|Deutsches Museum, Munich~Deutsches Museum, München|miller,linde,roentgen|Oskar von Miller’s museum of science and technology opens on an island in the Isar on his 70th birthday. Visitors may press buttons and try things out.|Oskar von Millers Museum für Naturwissenschaft und Technik öffnet an seinem 70. Geburtstag auf einer Isarinsel. Besucher dürfen Knöpfe drücken und selbst probieren.|ndb:miller
+l wernersiemens williamsiemens b 1843|Brothers. Werner invents, William sells in Britain and invents himself.|Brüder. Werner erfindet, William verkauft in Großbritannien und erfindet selbst.
+l wernersiemens friedrichsiemens b 1842|Brothers. After the death of the parents Werner takes the younger ones to Berlin.|Brüder. Nach dem Tod der Eltern holt Werner die jüngeren nach Berlin.
+l wernersiemens carlsiemens b 1853|Brothers. Carl opens Russia for the firm and later heads it.|Brüder. Carl erschließt der Firma Russland und steht später an ihrer Spitze.
+l williamsiemens friedrichsiemens b 1856|Brothers. Together they turn the regenerative furnace into steel and glass.|Brüder. Gemeinsam machen sie aus dem Regenerativofen Stahl und Glas.
+l wernersiemens halske p 1847|Partners in Siemens & Halske.|Partner bei Siemens & Halske.
+l wernersiemens hefner t 1867|Hefner-Alteneck starts as a draughtsman and becomes chief designer.|Hefner-Alteneck beginnt als Zeichner und wird Chefkonstrukteur.
+l wernersiemens helmholtz p 1887|Together they create the Imperial Institute for Physics and Technology. Their children marry each other.|Gemeinsam schaffen sie die Physikalisch-Technische Reichsanstalt. Ihre Kinder heiraten einander.
+l wernersiemens rathenau r 1883|At first Siemens leaves lighting to Rathenau’s firm by contract, then the two compete.|Zuerst überlässt Siemens Rathenaus Firma per Vertrag die Beleuchtung, dann sind beide Konkurrenten.
+l rathenau miller p 1884|Miller is co-director of the German Edison company.|Miller ist Mitdirektor der Deutschen Edison-Gesellschaft.
+l rathenau dolivo t 1887|Dolivo-Dobrovolsky designs three-phase machines for the AEG.|Dolivo-Dobrowolski entwickelt für die AEG Drehstrommaschinen.
+l miller dolivo p 1891|Miller leads the exhibition in Frankfurt for which Dolivo-Dobrovolsky’s current comes from Lauffen.|Miller leitet die Ausstellung in Frankfurt, für die Dolivo-Dobrowolskis Strom aus Lauffen kommt.
+l schuckert wernersiemens r 1903|Rivals in Schuckert’s lifetime. In 1903 their firms join as Siemens-Schuckert.|Zu Schuckerts Lebzeiten Konkurrenten. 1903 vereinen sich ihre Firmen zu Siemens-Schuckert.
+l schuckert bosch t 1882|Bosch works for Schuckert in Nuremberg as a young mechanic.|Bosch arbeitet als junger Mechaniker bei Schuckert in Nürnberg.
+l helmholtz hertz t 1878|Teacher and favourite pupil in Berlin.|Lehrer und Lieblingsschüler in Berlin.
+l helmholtz nipkow t 1882|Nipkow hears his lectures in Berlin.|Nipkow hört seine Vorlesungen in Berlin.
+l hertz braun p 1886|Braun’s chair in Karlsruhe goes to Hertz. His waves lead Braun to radio.|Brauns Lehrstuhl in Karlsruhe geht an Hertz. Dessen Wellen führen Braun zum Funk.
+l gauss weber p 1831|Friends and colleagues in Göttingen, who build the telegraph together.|Freunde und Kollegen in Göttingen, die gemeinsam den Telegrafen bauen.
+l gauss steinheil t 1835|Gauss encourages Steinheil to develop the telegraph further.|Gauß regt Steinheil an, den Telegrafen weiterzuentwickeln.
+l bosch benz c 1900|Bosch’s magnetos and spark plugs make car engines reliable. Benz calls ignition the problem of problems.|Boschs Magnetzünder und Zündkerzen machen Automotoren zuverlässig. Benz nennt die Zündung das Problem der Probleme.
+l bosch daimler c 1897|Bosch fits a magneto to an engine of the Daimler company.|Bosch rüstet einen Motor der Daimler-Gesellschaft mit einem Magnetzünder aus.
+l bosch diesel c 1927|After Diesel’s death Bosch makes the injection pump that puts his engine into lorries and cars.|Nach Diesels Tod baut Bosch die Einspritzpumpe, die dessen Motor in Lastwagen und Autos bringt.
+l bosch carlbosch b 1874|Uncle and nephew.|Onkel und Neffe.
+l friedrichkrupp alfredkrupp b 1826|Father and son. Alfred is 14 when his father dies.|Vater und Sohn. Alfred ist 14, als sein Vater stirbt.
+l alfredkrupp mayer r 1855|Rivals on the Ruhr. In Paris Krupp doubts that Mayer’s bells are of cast steel.|Konkurrenten an der Ruhr. In Paris bezweifelt Krupp, dass Mayers Glocken aus Gussstahl sind.
+l alfredkrupp gruson r 1868|Rivals for the orders of the army. The Krupp company takes over Gruson’s works in 1893.|Konkurrenten um Aufträge des Heeres. Die Firma Krupp übernimmt 1893 Grusons Werk.
+l egells borsig t 1825|Borsig learns to build machines at Egells and runs his foundry.|Borsig lernt bei Egells den Maschinenbau und leitet dessen Gießerei.
+l borsig gruson t 1840|Gruson trains at Borsig as a machine builder.|Gruson lernt bei Borsig den Maschinenbau.
+l henschel oscarhenschel b 1837|Grandfather and grandson.|Großvater und Enkel.
+l maffei kessler r 1846|Both want to build the works for the railways of Württemberg. Kessler wins.|Beide wollen das Werk für Württembergs Bahnen bauen. Kessler erhält den Zuschlag.
+l borsig kessler r 1841|Their first locomotives are ready within the same half-year.|Ihre ersten Lokomotiven werden im selben Halbjahr fertig.
+l lanz zeppelin r 1909|The firm of Lanz, led by his son Karl, builds Schütte-Lanz airships in competition with Zeppelin.|Die Firma Lanz baut unter seinem Sohn Karl Schütte-Lanz-Luftschiffe als Konkurrenz zu Zeppelin.
+l otto langen p 1864|Langen’s money and training bring Otto’s engine to success.|Langens Geld und Ausbildung bringen Ottos Motor zum Erfolg.
+l otto daimler r 1872|Daimler runs production at Deutz. The two do not get on, and Daimler leaves.|Daimler leitet in Deutz die Fertigung. Die beiden verstehen sich nicht, und Daimler geht.
+l daimler maybach p 1865|A friendship for life that begins in the orphanage at Reutlingen.|Eine Freundschaft fürs Leben, die im Bruderhaus in Reutlingen beginnt.
+l daimler benz r 1886|They live about 100 kilometres apart and never speak with one another. Their firms unite in 1926.|Sie leben rund 100 Kilometer voneinander entfernt und sprechen nie miteinander. 1926 vereinen sich ihre Firmen.
+l benz berthabenz b 1872|Married. Her dowry saves the workshop, her journey makes the car known.|Ehepaar. Ihre Mitgift rettet die Werkstatt, ihre Fahrt macht den Wagen bekannt.
+l benz horch t 1896|Horch leads car production at Benz before he starts on his own.|Horch leitet bei Benz den Wagenbau, bevor er sich selbstständig macht.
+l daimler zeppelin c 1900|Daimler engines drive the first Zeppelin.|Daimler-Motoren treiben den ersten Zeppelin an.
+l maybach zeppelin p 1909|Maybach and his son Karl found an engine works for airships with Zeppelin.|Maybach und sein Sohn Karl gründen mit Zeppelin ein Motorenwerk für Luftschiffe.
+l zeppelin dornier t 1910|Zeppelin supports the young Dornier and gives him a department of his own.|Zeppelin fördert den jungen Dornier und gibt ihm eine eigene Abteilung.
+l linde diesel t 1878|Diesel hears Linde’s lectures in Munich and later sells Linde’s ice machines in Paris.|Diesel hört in München Lindes Vorlesungen und vertreibt später in Paris dessen Eismaschinen.
+l diesel alfredkrupp c 1893|Krupp’s company, under Alfred’s son Friedrich Alfred, pays for the development of the engine.|Krupps Firma bezahlt unter Alfreds Sohn Friedrich Alfred die Entwicklung des Motors mit.
+l daimler porsche t 1923|Porsche becomes technical director of the Daimler company in Stuttgart.|Porsche wird technischer Direktor der Daimler-Gesellschaft in Stuttgart.
+l fraunhofer bunsen p 1859|Bunsen and Kirchhoff explain the dark lines that Fraunhofer found in sunlight.|Bunsen und Kirchhoff erklären die dunklen Linien, die Fraunhofer im Sonnenlicht fand.
+l zeiss abbe p 1866|Zeiss asks Abbe for theory and makes him a partner in 1875.|Zeiss bittet Abbe um die Theorie und macht ihn 1875 zum Teilhaber.
+l abbe schott p 1881|Abbe brings Schott to Jena and tests his glass.|Abbe holt Schott nach Jena und prüft sein Glas.
+l zeiss barnack t 1902|Barnack works for the Zeiss company before he goes to Leitz.|Barnack arbeitet bei der Firma Zeiss, bevor er zu Leitz geht.
+l zeiss koch c 1878|With microscopes and lenses from Zeiss Koch sees his bacteria.|Mit Mikroskopen und Linsen von Zeiss sieht Koch seine Bakterien.
+l liebig woehler p 1825|A quarrel over a formula becomes a friendship of nearly fifty years.|Aus einem Streit um eine Formel wird eine Freundschaft von fast fünfzig Jahren.
+l liebig hofmann t 1843|Hofmann is Liebig’s student and assistant.|Hofmann ist Liebigs Schüler und Assistent.
+l liebig merck p 1831|Merck supplies pure substances and writes for Liebig’s journal.|Merck liefert reine Stoffe und schreibt für Liebigs Zeitschrift.
+l bunsen baeyer t 1856|Baeyer studies with Bunsen in Heidelberg.|Baeyer studiert bei Bunsen in Heidelberg.
+l runge hofmann p 1843|Hofmann shows that Runge’s substance from coal tar is aniline.|Hofmann zeigt, dass Runges Stoff aus dem Steinkohlenteer Anilin ist.
+l hofmann engelhorn c 1865|Dyes of the kind that Hofmann studies are BASF’s first business.|Farbstoffe, wie Hofmann sie erforscht, sind das erste Geschäft der BASF.
+l baeyer engelhorn c 1880|BASF buys Baeyer’s patents and needs 17 more years until indigo pays.|Die BASF kauft Baeyers Patente und braucht 17 weitere Jahre, bis sich Indigo lohnt.
+l baeyer duisberg t 1882|Duisberg works in Baeyer’s laboratory in Munich.|Duisberg arbeitet in Baeyers Labor in München.
+l baeyer hoffmann t 1890|Baeyer recommends his pupil Hoffmann to Bayer.|Baeyer empfiehlt seinen Schüler Hoffmann an Bayer.
+l duisberg hoffmann t 1894|Duisberg heads research when Hoffmann joins the firm.|Duisberg leitet die Forschung, als Hoffmann in die Firma eintritt.
+l duisberg carlbosch p 1925|Together they unite the chemical firms as IG Farben.|Gemeinsam vereinen sie die Chemiefirmen zur IG Farben.
+l haber carlbosch p 1909|Haber finds the synthesis of ammonia, Bosch turns it into an industry.|Haber findet die Ammoniaksynthese, Bosch macht daraus eine Industrie.
+l haber immerwahr b 1901|Married. She rejects gas warfare, he directs it.|Ehepaar. Sie lehnt den Gaskrieg ab, er leitet ihn.
+l bunsen haber t 1886|Haber studies in Heidelberg with Bunsen for some time.|Haber studiert einige Zeit bei Bunsen in Heidelberg.
+l virchow koch r 1882|Virchow doubts at first that bacteria alone cause disease.|Virchow bezweifelt anfangs, dass allein Bakterien Krankheiten verursachen.
+l virchow wernersiemens p 1861|Both sit in the Prussian parliament for the liberal Progress Party.|Beide sitzen für die liberale Fortschrittspartei im preußischen Abgeordnetenhaus.
+l koch behring t 1889|Behring is Koch’s assistant in Berlin.|Behring ist Kochs Assistent in Berlin.
+l koch ehrlich t 1882|Ehrlich improves the staining of Koch’s bacillus the day after hearing his lecture.|Ehrlich verbessert die Färbung von Kochs Bazillus, kaum dass er dessen Vortrag gehört hat.
+l behring ehrlich p 1894|Ehrlich finds out how to measure Behring’s serum. A quarrel over money ends the friendship.|Ehrlich findet heraus, wie man Behrings Serum misst. Ein Streit um Geld beendet die Freundschaft.
+l thyssen mannesmann r 1890|Both roll tubes, and Thyssen later copies the method without a seam.|Beide walzen Rohre, und Thyssen baut später das nahtlose Verfahren nach.
+l zuse oscarhenschel c 1935|Zuse works for the aircraft maker founded by Henschel’s family firm.|Zuse arbeitet für die Flugzeugwerke, die aus Henschels Familienfirma hervorgehen.
