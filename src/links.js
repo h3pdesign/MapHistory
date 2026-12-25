@@ -1,6 +1,6 @@
 import {battles} from './battles/index.js'
 
-export const links={start:'#start',history:'#history',expeditions:'#forster',battles:'#battles',maps:'#maps',research:'#research',questions:'#questions',genealogy:'#genealogy'}
+export const links={start:'#start',history:'#history',expeditions:'#forster',battles:'#battles',maps:'#maps',research:'#research',questions:'#questions',genealogy:'#genealogy',weimar:'#history?area=ŵ'}
 /** Opens a link of the app, also one that is in the address already. */
 export function openLink(hash){
   if(location.hash===hash)dispatchEvent(new HashChangeEvent('hashchange'))
@@ -16,5 +16,6 @@ export function sectionOf(hash){
   if(['forster','forster-globe','forster-map'].includes(id))return 'expeditions'
   if(battles.some(b=>id===b.id||id===b.id+'-3d'))return 'battles'
   if(cityOf(hash))return 'history'
-  return Object.hasOwn(links,id)?id:null
+  // Some links only open a theme of History.
+  return Object.hasOwn(links,id)?links[id].startsWith('#history')?'history':id:null
 }
