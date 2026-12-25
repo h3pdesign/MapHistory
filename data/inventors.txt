@@ -2,7 +2,8 @@
 # o town|longitude,latitude|German name if other
 # p person field|year town; ...|event of the history globe; ...|sources
 #   Fields: E electricity, M machines and railways, I iron and steel, V engines and cars, F flight, O optics and measuring, C chemistry, H medicine, D daily life.
-#   Sources: ndb for the entry in Neue Deutsche Biographie, or name=address, or a book without an address.
+#   Sources: ndb=GND for the entry in Neue Deutsche Biographie, or name=address, or a book without an address.
+#   ndb:key stands for the entry of that person.
 # w field rank first-last|longitude,latitude|English~German name|people|text|German text|source
 #   A workplace. Rank 0 shows from afar. Without a last year it goes on after 1945. ! after the last year: destroyed or taken away then.
 # l person person kind year|text|German text
@@ -140,90 +141,90 @@ o Giengen|10.2450,48.6217|Giengen an der Brenz
 o Minden|8.9167,52.2883
 o Zellhausen|8.9926,50.0140
 o Wolfsanger|9.5311,51.3328
-p wernersiemens E|1816 Lenthe; 1823 Menzendorf; 1832 Lübeck; 1835 Berlin; 1840 Wittenberg; 1842 Berlin; 1848 Kiel; 1849 Berlin|1847 Pointer telegraph by Siemens; 1847 Siemens and Halske build telegraphs; 1866 Dynamo principle; 1870 The telegraph line from London to Calcutta opens; 1879 Siemens's electric railway; 1880 Electric lift; 1881 First electric tram in Berlin; 1882 Electric trolley vehicle|ndb; Werner von Siemens (Lifelines), Siemens Historical Institute, 2016
-p williamsiemens E|1823 Lenthe; 1841 Magdeburg; 1843 Birmingham; 1844 London|1861 Regenerative furnace; 1874 The ship Faraday lays a cable across the Atlantic|ndb; Wolfgang König, Sir William Siemens, C.H. Beck, 2020
-p friedrichsiemens I|1826 Menzendorf; 1842 Berlin; 1848 London; 1864 Berlin; 1867 Dresden|1861 Regenerative furnace; 1877 Pressed hard glass; 1877 Crematory furnace of Friedrich Siemens; 1879 Regenerative gas lamp; 1886 Wired glass|ndb
+p wernersiemens E|1816 Lenthe; 1823 Menzendorf; 1832 Lübeck; 1835 Berlin; 1840 Wittenberg; 1842 Berlin; 1848 Kiel; 1849 Berlin|1847 Pointer telegraph by Siemens; 1847 Siemens and Halske build telegraphs; 1866 Dynamo principle; 1870 The telegraph line from London to Calcutta opens; 1879 Siemens's electric railway; 1880 Electric lift; 1881 First electric tram in Berlin; 1882 Electric trolley vehicle|ndb=118614088; Werner von Siemens (Lifelines), Siemens Historical Institute, 2016
+p williamsiemens E|1823 Lenthe; 1841 Magdeburg; 1843 Birmingham; 1844 London|1861 Regenerative furnace; 1874 The ship Faraday lays a cable across the Atlantic|ndb=117629499; Wolfgang König, Sir William Siemens, C.H. Beck, 2020
+p friedrichsiemens I|1826 Menzendorf; 1842 Berlin; 1848 London; 1864 Berlin; 1867 Dresden|1861 Regenerative furnace; 1877 Pressed hard glass; 1877 Crematory furnace of Friedrich Siemens; 1879 Regenerative gas lamp; 1886 Wired glass|ndb=117365882
 p carlsiemens E|1829 Menzendorf; 1845 Berlin; 1851 Paris; 1853 Saint Petersburg; 1864 Tbilisi; 1869 London; 1880 Saint Petersburg; 1892 Berlin; 1906 Menton|1853 Siemens builds the telegraph network of Russia; 1864 The Siemens brothers buy a copper mine in the Caucasus; 1870 The telegraph line from London to Calcutta opens|Martin Lutz, Carl von Siemens, C.H. Beck, 2013
-p halske E|1814 Hamburg; 1828 Berlin|1847 Siemens and Halske build telegraphs; 1847 Pointer telegraph by Siemens|ndb
-p hefner E|1845 Aschaffenburg; 1864 Munich; 1867 Berlin|1878 Differential arc lamp|ndb
-p rathenau E|1838 Berlin; 1859 Hanover; 1862 Zurich; 1865 Berlin|1883 Emil Rathenau founds the later AEG|ndb
-p miller E|1855 Munich; 1884 Berlin; 1890 Munich; 1891 Frankfurt; 1892 Munich|1882 Long-distance power line to Munich; 1891 Three-phase power to Frankfurt; 1903 Oskar von Miller founds the Deutsches Museum; 1924 The Walchensee power station supplies Bavaria|ndb
-p schuckert E|1846 Nuremberg; 1869 New York; 1873 Nuremberg|1873 Sigmund Schuckert opens a workshop in Nuremberg|ndb
-p dolivo E|1862 Gatchina; 1881 Darmstadt; 1887 Berlin; 1903 Lausanne; 1919 Heidelberg|1890 Three-phase transformer; 1891 Three-phase power to Frankfurt|ndb
-p reis E|1834 Gelnhausen; 1848 Frankfurt; 1858 Friedrichsdorf|1861 Philipp Reis transmits speech by wire|ndb
-p hertz E|1857 Hamburg; 1877 Munich; 1878 Berlin; 1883 Kiel; 1886 Karlsruhe; 1889 Bonn|1886 Hertz produces radio waves|ndb
-p braun E|1850 Fulda; 1868 Marburg; 1870 Berlin; 1874 Leipzig; 1883 Karlsruhe; 1895 Strasbourg; 1914 New York|1874 Rectifier effect in crystals; 1897 Cathode-ray tube; 1899 Coupled radio transmitter|ndb
-p berliner E|1851 Hanover; 1870 New York; 1877 Washington|1877 Berliner's microphone; 1887 Gramophone and disc record|ndb
-p bosch E|1861 Albeck; 1876 Stuttgart; 1884 New York; 1885 London; 1886 Stuttgart|1886 Robert Bosch opens his workshop in Stuttgart; 1902 High-voltage spark plug; 1906 Bosch introduces the eight-hour day; 1927 Bosch diesel injection pump|ndb
-p gauss O|1777 Braunschweig; 1795 Göttingen; 1798 Braunschweig; 1807 Göttingen|1801 Gauss's Disquisitiones Arithmeticae; 1821 Gauss's heliotrope; 1833 Telegraph of Gauss and Weber|ndb
-p weber O|1804 Wittenberg; 1831 Göttingen; 1843 Leipzig; 1849 Göttingen|1833 Telegraph of Gauss and Weber|ndb
-p helmholtz O|1821 Potsdam; 1838 Berlin; 1843 Potsdam; 1849 Königsberg; 1855 Bonn; 1858 Heidelberg; 1871 Berlin|1851 Ophthalmoscope; 1887 The Imperial Institute for Physics and Technology|ndb
-p roentgen O|1845 Lennep; 1865 Zurich; 1872 Strasbourg; 1879 Giessen; 1888 Würzburg; 1900 Munich|1895 Röntgen discovers X-rays|ndb
-p nipkow E|1860 Lębork; 1882 Berlin|1884 Nipkow disk|ndb
-p zuse E|1910 Berlin; 1945 Hopferau; 1957 Hünfeld|1938 Zuse Z1; 1941 Zuse Z3; 1945 Plankalkül programming language|ndb
-p harkort M|1793 Haus Harkorten; 1819 Wetter|1819 Friedrich Harkort builds steam engines at Wetter|ndb
-p friedrichkrupp I|1787 Essen|1811 Friedrich Krupp founds a cast steel works|ndb
-p alfredkrupp I|1812 Essen; 1838 Paris; 1839 Essen|1826 Alfred Krupp takes over the steelworks; 1847 Krupp's cast-steel gun; 1851 Seamless railway tyre|ndb; Historisches Archiv Krupp=https://krupp-stiftung.de/en/institutionen/historisches-archiv-krupp/ueber-das-archiv
-p borsig M|1804 Wrocław; 1823 Berlin|1841 Borsig builds his first locomotive|ndb
-p egells M|1788 Rheine; 1821 Berlin|1841 Borsig builds his first locomotive|ndb
-p henschel M|1780 Wolfsanger; 1817 Kassel|1837 Henschel turbine; 1848 Henschel’s first locomotive, the Drache|ndb
-p oscarhenschel M|1837 Kassel|1848 Henschel’s first locomotive, the Drache|ndb
-p maffei M|1790 Munich|1841 Maffei’s first locomotive, the Münchner|ndb
-p kessler M|1813 Baden-Baden; 1833 Karlsruhe; 1846 Esslingen|1846 Emil Kessler founds the engineering works at Esslingen|ndb
-p hartmann M|1809 Barr; 1832 Chemnitz|1837 Richard Hartmann starts in Chemnitz|ndb
-p koenig M|1774 Eisleben; 1790 Leipzig; 1806 London; 1817 Oberzell|1812 Koenig's cylinder press; 1817 Koenig and Bauer open a factory in a monastery|ndb
-p mayer I|1813 Dunningen; 1836 Cologne; 1842 Bochum|1842 Jacob Mayer founds a cast steel works in Bochum|ndb
-p thyssen I|1842 Eschweiler; 1859 Karlsruhe; 1871 Mülheim; 1891 Hamborn|1891 August Thyssen builds a steel empire at Hamborn|ndb
-p mannesmann I|1856 Remscheid; 1893 Chicago; 1906 Tangier; 1922 Remscheid|1885 Seamless steel tubes|ndb
-p gruson I|1821 Magdeburg; 1840 Berlin; 1851 Magdeburg|1873 Gruson's armoured turret|ndb
-p dreyse M|1787 Sömmerda; 1809 Paris; 1814 Sömmerda|1828 Needle gun|ndb
-p bauer M|1822 Dillingen; 1849 Kiel; 1852 London; 1855 Kronstadt; 1858 Munich|1851 Brandtaucher submarine|ndb
+p halske E|1814 Hamburg; 1828 Berlin|1847 Siemens and Halske build telegraphs; 1847 Pointer telegraph by Siemens|ndb=116420979
+p hefner E|1845 Aschaffenburg; 1864 Munich; 1867 Berlin|1878 Differential arc lamp|ndb=118773615
+p rathenau E|1838 Berlin; 1859 Hanover; 1862 Zurich; 1865 Berlin|1883 Emil Rathenau founds the later AEG|ndb=118598422
+p miller E|1855 Munich; 1884 Berlin; 1890 Munich; 1891 Frankfurt; 1892 Munich|1882 Long-distance power line to Munich; 1891 Three-phase power to Frankfurt; 1903 Oskar von Miller founds the Deutsches Museum; 1924 The Walchensee power station supplies Bavaria|ndb=118582542
+p schuckert E|1846 Nuremberg; 1869 New York; 1873 Nuremberg|1873 Sigmund Schuckert opens a workshop in Nuremberg|ndb=118836951
+p dolivo E|1862 Gatchina; 1881 Darmstadt; 1887 Berlin; 1903 Lausanne; 1919 Heidelberg|1890 Three-phase transformer; 1891 Three-phase power to Frankfurt|ndb=124889379
+p reis E|1834 Gelnhausen; 1848 Frankfurt; 1858 Friedrichsdorf|1861 Philipp Reis transmits speech by wire|ndb=11874433X
+p hertz E|1857 Hamburg; 1877 Munich; 1878 Berlin; 1883 Kiel; 1886 Karlsruhe; 1889 Bonn|1886 Hertz produces radio waves|ndb=11855008X
+p braun E|1850 Fulda; 1868 Marburg; 1870 Berlin; 1874 Leipzig; 1883 Karlsruhe; 1895 Strasbourg; 1914 New York|1874 Rectifier effect in crystals; 1897 Cathode-ray tube; 1899 Coupled radio transmitter|ndb=118673424
+p berliner E|1851 Hanover; 1870 New York; 1877 Washington|1877 Berliner's microphone; 1887 Gramophone and disc record|ndb=116136146
+p bosch E|1861 Albeck; 1876 Stuttgart; 1884 New York; 1885 London; 1886 Stuttgart|1886 Robert Bosch opens his workshop in Stuttgart; 1902 High-voltage spark plug; 1906 Bosch introduces the eight-hour day; 1927 Bosch diesel injection pump|ndb=118513818
+p gauss O|1777 Braunschweig; 1795 Göttingen; 1798 Braunschweig; 1807 Göttingen|1801 Gauss's Disquisitiones Arithmeticae; 1821 Gauss's heliotrope; 1833 Telegraph of Gauss and Weber|ndb=104234644
+p weber O|1804 Wittenberg; 1831 Göttingen; 1843 Leipzig; 1849 Göttingen|1833 Telegraph of Gauss and Weber|ndb=11862976X
+p helmholtz O|1821 Potsdam; 1838 Berlin; 1843 Potsdam; 1849 Königsberg; 1855 Bonn; 1858 Heidelberg; 1871 Berlin|1851 Ophthalmoscope; 1887 The Imperial Institute for Physics and Technology|ndb=11854893X
+p roentgen O|1845 Lennep; 1865 Zurich; 1872 Strasbourg; 1879 Giessen; 1888 Würzburg; 1900 Munich|1895 Röntgen discovers X-rays|ndb=118745743
+p nipkow E|1860 Lębork; 1882 Berlin|1884 Nipkow disk|ndb=130688142
+p zuse E|1910 Berlin; 1945 Hopferau; 1957 Hünfeld|1938 Zuse Z1; 1941 Zuse Z3; 1945 Plankalkül programming language|ndb=118637436
+p harkort M|1793 Haus Harkorten; 1819 Wetter|1819 Friedrich Harkort builds steam engines at Wetter|ndb=118545973
+p friedrichkrupp I|1787 Essen|1811 Friedrich Krupp founds a cast steel works|ndb=118778129
+p alfredkrupp I|1812 Essen; 1838 Paris; 1839 Essen|1826 Alfred Krupp takes over the steelworks; 1847 Krupp's cast-steel gun; 1851 Seamless railway tyre|ndb=118567241; Historisches Archiv Krupp=https://krupp-stiftung.de/en/institutionen/historisches-archiv-krupp/ueber-das-archiv
+p borsig M|1804 Wrocław; 1823 Berlin|1841 Borsig builds his first locomotive|ndb=118661981
+p egells M|1788 Rheine; 1821 Berlin|1841 Borsig builds his first locomotive|ndb=140100741
+p henschel M|1780 Wolfsanger; 1817 Kassel|1837 Henschel turbine; 1848 Henschel’s first locomotive, the Drache|ndb=11671963X
+p oscarhenschel M|1837 Kassel|1848 Henschel’s first locomotive, the Drache|ndb=116719931
+p maffei M|1790 Munich|1841 Maffei’s first locomotive, the Münchner|ndb=12025302X
+p kessler M|1813 Baden-Baden; 1833 Karlsruhe; 1846 Esslingen|1846 Emil Kessler founds the engineering works at Esslingen|ndb=118722069
+p hartmann M|1809 Barr; 1832 Chemnitz|1837 Richard Hartmann starts in Chemnitz|ndb=117501581
+p koenig M|1774 Eisleben; 1790 Leipzig; 1806 London; 1817 Oberzell|1812 Koenig's cylinder press; 1817 Koenig and Bauer open a factory in a monastery|ndb=118564366
+p mayer I|1813 Dunningen; 1836 Cologne; 1842 Bochum|1842 Jacob Mayer founds a cast steel works in Bochum|ndb=130508632
+p thyssen I|1842 Eschweiler; 1859 Karlsruhe; 1871 Mülheim; 1891 Hamborn|1891 August Thyssen builds a steel empire at Hamborn|ndb=119092298
+p mannesmann I|1856 Remscheid; 1893 Chicago; 1906 Tangier; 1922 Remscheid|1885 Seamless steel tubes|ndb=116733950
+p gruson I|1821 Magdeburg; 1840 Berlin; 1851 Magdeburg|1873 Gruson's armoured turret|ndb=116901888
+p dreyse M|1787 Sömmerda; 1809 Paris; 1814 Sömmerda|1828 Needle gun|ndb=102461643
+p bauer M|1822 Dillingen; 1849 Kiel; 1852 London; 1855 Kronstadt; 1858 Munich|1851 Brandtaucher submarine|ndb=118507370
 p voith M|1840 Heidenheim|1881 Voith builds complete paper machines|Voith, company history=https://www.voith.com/corp-en/history.html
-p lanz M|1838 Friedrichshafen; 1859 Mannheim|1859 Heinrich Lanz brings machines to the fields|ndb
-p schichau M|1814 Elbląg; 1832 Berlin; 1837 Elbląg|1837 Ferdinand Schichau opens a workshop in Elbing|ndb
-p drais M|1785 Karlsruhe; 1817 Mannheim; 1845 Karlsruhe|1817 Running machine|ndb
-p otto V|1832 Holzhausen; 1861 Cologne|1864 Otto and Langen's atmospheric engine; 1876 Four-stroke engine|ndb
-p langen V|1833 Cologne|1864 Otto and Langen's atmospheric engine; 1901 Suspension railway|ndb
-p daimler V|1834 Schorndorf; 1857 Stuttgart; 1865 Reutlingen; 1869 Karlsruhe; 1872 Cologne; 1882 Cannstatt|1883 Daimler's light petrol engine; 1885 Daimler's motorcycle; 1896 Motor truck|ndb
-p maybach V|1846 Heilbronn; 1856 Reutlingen; 1869 Karlsruhe; 1872 Cologne; 1882 Cannstatt; 1909 Friedrichshafen; 1912 Cannstatt|1883 Daimler's light petrol engine; 1885 Daimler's motorcycle; 1893 Carburettor; 1901 First Mercedes; 1926 Maybach overdrive gearbox|ndb
-p benz V|1844 Karlsruhe; 1871 Mannheim; 1903 Ladenburg|1886 Benz presents a motor car; 1888 Bertha Benz drives to Pforzheim; 1926 Daimler and Benz become one company|ndb
+p lanz M|1838 Friedrichshafen; 1859 Mannheim|1859 Heinrich Lanz brings machines to the fields|ndb=116731583
+p schichau M|1814 Elbląg; 1832 Berlin; 1837 Elbląg|1837 Ferdinand Schichau opens a workshop in Elbing|ndb=117621765
+p drais M|1785 Karlsruhe; 1817 Mannheim; 1845 Karlsruhe|1817 Running machine|ndb=118702459
+p otto V|1832 Holzhausen; 1861 Cologne|1864 Otto and Langen's atmospheric engine; 1876 Four-stroke engine|ndb=118590855
+p langen V|1833 Cologne|1864 Otto and Langen's atmospheric engine; 1901 Suspension railway|ndb=118726439
+p daimler V|1834 Schorndorf; 1857 Stuttgart; 1865 Reutlingen; 1869 Karlsruhe; 1872 Cologne; 1882 Cannstatt|1883 Daimler's light petrol engine; 1885 Daimler's motorcycle; 1896 Motor truck|ndb=118523422
+p maybach V|1846 Heilbronn; 1856 Reutlingen; 1869 Karlsruhe; 1872 Cologne; 1882 Cannstatt; 1909 Friedrichshafen; 1912 Cannstatt|1883 Daimler's light petrol engine; 1885 Daimler's motorcycle; 1893 Carburettor; 1901 First Mercedes; 1926 Maybach overdrive gearbox|ndb=118579517
+p benz V|1844 Karlsruhe; 1871 Mannheim; 1903 Ladenburg|1886 Benz presents a motor car; 1888 Bertha Benz drives to Pforzheim; 1926 Daimler and Benz become one company|ndb=118509225
 p berthabenz V|1849 Pforzheim; 1872 Mannheim; 1888 Pforzheim; 1889 Mannheim; 1905 Ladenburg|1886 Benz presents a motor car; 1888 Bertha Benz drives to Pforzheim|German Patent and Trade Mark Office=https://dpma.de/dpma/veroeffentlichungen/patentefrauen/berthabenz/index.html
-p diesel V|1858 Paris; 1870 Augsburg; 1875 Munich; 1880 Paris; 1890 Berlin; 1893 Augsburg; 1895 Munich|1893 Diesel engine; 1913 Rudolf Diesel vanishes from a ship|ndb
-p linde V|1842 Berndorf; 1861 Zurich; 1866 Munich; 1879 Wiesbaden; 1891 Munich|1876 Linde's ammonia refrigerator; 1895 Air liquefaction|ndb
-p opel V|1837 Rüsselsheim; 1858 Paris; 1862 Rüsselsheim|1862 Adam Opel builds sewing machines|ndb; Deutsches Historisches Museum=https://www.dhm.de/archiv/ausstellungen/gruenderzeit/biografien/opel_adam.html
-p horch V|1868 Winningen; 1896 Mannheim; 1899 Cologne; 1904 Zwickau|1909 August Horch founds Audi|ndb
-p porsche V|1875 Liberec; 1893 Vienna; 1906 Wiener Neustadt; 1923 Stuttgart; 1938 Wolfsburg; 1951 Stuttgart|1899 Lohner-Porsche electric car; 1938 Hitler lays the first stone of the Volkswagen works|ndb
-p lilienthal F|1848 Anklam; 1866 Potsdam; 1867 Berlin; 1891 Potsdam; 1893 Stölln; 1896 Berlin|1889 Lilienthal's book on bird flight; 1891 Lilienthal's gliding flights; 1896 Otto Lilienthal falls to his death|ndb
-p zeppelin F|1838 Konstanz; 1855 Ludwigsburg; 1863 Washington; 1898 Friedrichshafen; 1917 Berlin|1900 First Zeppelin airship; 1908 A burning airship opens purses|ndb
-p junkers F|1859 Rheydt; 1888 Dessau; 1897 Aachen; 1912 Dessau; 1933 Gauting|1892 Two-stroke gas engine with opposed pistons; 1910 Thick cantilever wing; 1915 Junkers J 1 all-metal aircraft; 1919 Junkers F 13 airliner; 1933 The Nazi regime takes the works of Hugo Junkers|ndb
-p dornier F|1884 Kempten; 1903 Munich; 1910 Friedrichshafen; 1948 Zug|1929 The flying boat Do X carries 169 people|ndb; Historical Dictionary of Switzerland=https://hls-dhs-dss.ch/de/articles/045486/
-p fraunhofer O|1787 Straubing; 1799 Munich; 1807 Benediktbeuern; 1819 Munich|1814 Fraunhofer finds dark lines in sunlight|ndb
-p steinheil O|1801 Ribeauvillé; 1824 Königsberg; 1830 Munich; 1849 Vienna; 1852 Munich|1838 Steinheil's telegraph and earth return; 1866 Aplanat camera lens|ndb
-p zeiss O|1816 Weimar; 1834 Jena|1846 Carl Zeiss opens a workshop in Jena; 1872 Microscopes calculated by theory; 1886 Apochromatic objective|ndb
-p abbe O|1840 Eisenach; 1857 Jena; 1859 Göttingen; 1863 Jena|1872 Microscopes calculated by theory; 1886 Apochromatic objective; 1889 Ernst Abbe gives Zeiss to a foundation|ndb
-p schott O|1851 Witten; 1870 Aachen; 1882 Jena|1884 Jena optical glass|ndb
-p barnack O|1879 Lynow; 1902 Jena; 1911 Wetzlar|1914 Prototype of the Leica|ndb
-p liebig C|1803 Darmstadt; 1820 Bonn; 1822 Paris; 1824 Giessen; 1852 Munich|1835 Silver mirror reaction; 1840 Theory of artificial fertiliser|ndb
-p woehler C|1800 Frankfurt; 1820 Marburg; 1822 Heidelberg; 1825 Berlin; 1831 Kassel; 1836 Göttingen|1828 Wöhler makes urea|ndb
-p bunsen C|1811 Göttingen; 1836 Kassel; 1839 Marburg; 1851 Wrocław; 1852 Heidelberg|1841 Bunsen's carbon-zinc battery; 1855 Bunsen burner; 1859 Spectral analysis|ndb
-p runge C|1794 Hamburg; 1818 Jena; 1823 Wrocław; 1832 Oranienburg|1834 Runge finds aniline and carbolic acid in coal tar|ndb
-p hofmann C|1818 Giessen; 1845 London; 1865 Berlin|1863 Hofmann's violets|ndb
-p engelhorn C|1821 Mannheim; 1865 Ludwigshafen; 1883 Mannheim|1865 BASF is founded and moves across the Rhine|ndb
-p baeyer C|1835 Berlin; 1856 Heidelberg; 1860 Berlin; 1872 Strasbourg; 1875 Munich|1880 Synthetic indigo; 1897 Industrial indigo|ndb
-p duisberg C|1861 Barmen; 1883 Elberfeld; 1912 Leverkusen|1912 Bayer moves to Leverkusen; 1925 The chemical firms unite as IG Farben|ndb
-p hoffmann C|1868 Ludwigsburg; 1889 Munich; 1894 Elberfeld; 1928 Lausanne|1897 Aspirin|ndb
-p haber C|1868 Wrocław; 1894 Karlsruhe; 1911 Berlin; 1915 Ypres; 1919 Berlin; 1934 Basel|1909 Haber's ammonia synthesis; 1913 Haber-Bosch plant at Oppau; 1915 Poison gas at the Second Battle of Ypres|ndb
-p carlbosch C|1874 Cologne; 1896 Leipzig; 1899 Ludwigshafen; 1940 Heidelberg|1913 Haber-Bosch plant at Oppau; 1923 Industrial methanol; 1925 The chemical firms unite as IG Farben|ndb
+p diesel V|1858 Paris; 1870 Augsburg; 1875 Munich; 1880 Paris; 1890 Berlin; 1893 Augsburg; 1895 Munich|1893 Diesel engine; 1913 Rudolf Diesel vanishes from a ship|ndb=118525476
+p linde V|1842 Berndorf; 1861 Zurich; 1866 Munich; 1879 Wiesbaden; 1891 Munich|1876 Linde's ammonia refrigerator; 1895 Air liquefaction|ndb=11857311X
+p opel V|1837 Rüsselsheim; 1858 Paris; 1862 Rüsselsheim|1862 Adam Opel builds sewing machines|ndb=11931049X; Deutsches Historisches Museum=https://www.dhm.de/archiv/ausstellungen/gruenderzeit/biografien/opel_adam.html
+p horch V|1868 Winningen; 1896 Mannheim; 1899 Cologne; 1904 Zwickau|1909 August Horch founds Audi|ndb=118553577
+p porsche V|1875 Liberec; 1893 Vienna; 1906 Wiener Neustadt; 1923 Stuttgart; 1938 Wolfsburg; 1951 Stuttgart|1899 Lohner-Porsche electric car; 1938 Hitler lays the first stone of the Volkswagen works|ndb=118595881
+p lilienthal F|1848 Anklam; 1866 Potsdam; 1867 Berlin; 1891 Potsdam; 1893 Stölln; 1896 Berlin|1889 Lilienthal's book on bird flight; 1891 Lilienthal's gliding flights; 1896 Otto Lilienthal falls to his death|ndb=118572970
+p zeppelin F|1838 Konstanz; 1855 Ludwigsburg; 1863 Washington; 1898 Friedrichshafen; 1917 Berlin|1900 First Zeppelin airship; 1908 A burning airship opens purses|ndb=118636545
+p junkers F|1859 Rheydt; 1888 Dessau; 1897 Aachen; 1912 Dessau; 1933 Gauting|1892 Two-stroke gas engine with opposed pistons; 1910 Thick cantilever wing; 1915 Junkers J 1 all-metal aircraft; 1919 Junkers F 13 airliner; 1933 The Nazi regime takes the works of Hugo Junkers|ndb=118776525
+p dornier F|1884 Kempten; 1903 Munich; 1910 Friedrichshafen; 1948 Zug|1929 The flying boat Do X carries 169 people|ndb=118912550; Historical Dictionary of Switzerland=https://hls-dhs-dss.ch/de/articles/045486/
+p fraunhofer O|1787 Straubing; 1799 Munich; 1807 Benediktbeuern; 1819 Munich|1814 Fraunhofer finds dark lines in sunlight|ndb=116746599
+p steinheil O|1801 Ribeauvillé; 1824 Königsberg; 1830 Munich; 1849 Vienna; 1852 Munich|1838 Steinheil's telegraph and earth return; 1866 Aplanat camera lens|ndb=11900755X
+p zeiss O|1816 Weimar; 1834 Jena|1846 Carl Zeiss opens a workshop in Jena; 1872 Microscopes calculated by theory; 1886 Apochromatic objective|ndb=118772430
+p abbe O|1840 Eisenach; 1857 Jena; 1859 Göttingen; 1863 Jena|1872 Microscopes calculated by theory; 1886 Apochromatic objective; 1889 Ernst Abbe gives Zeiss to a foundation|ndb=118646419
+p schott O|1851 Witten; 1870 Aachen; 1882 Jena|1884 Jena optical glass|ndb=118978179
+p barnack O|1879 Lynow; 1902 Jena; 1911 Wetzlar|1914 Prototype of the Leica|ndb=122762436
+p liebig C|1803 Darmstadt; 1820 Bonn; 1822 Paris; 1824 Giessen; 1852 Munich|1835 Silver mirror reaction; 1840 Theory of artificial fertiliser|ndb=118572741
+p woehler C|1800 Frankfurt; 1820 Marburg; 1822 Heidelberg; 1825 Berlin; 1831 Kassel; 1836 Göttingen|1828 Wöhler makes urea|ndb=118634488
+p bunsen C|1811 Göttingen; 1836 Kassel; 1839 Marburg; 1851 Wrocław; 1852 Heidelberg|1841 Bunsen's carbon-zinc battery; 1855 Bunsen burner; 1859 Spectral analysis|ndb=118664999
+p runge C|1794 Hamburg; 1818 Jena; 1823 Wrocław; 1832 Oranienburg|1834 Runge finds aniline and carbolic acid in coal tar|ndb=118604147
+p hofmann C|1818 Giessen; 1845 London; 1865 Berlin|1863 Hofmann's violets|ndb=118552627
+p engelhorn C|1821 Mannheim; 1865 Ludwigshafen; 1883 Mannheim|1865 BASF is founded and moves across the Rhine|ndb=118684744
+p baeyer C|1835 Berlin; 1856 Heidelberg; 1860 Berlin; 1872 Strasbourg; 1875 Munich|1880 Synthetic indigo; 1897 Industrial indigo|ndb=118646346
+p duisberg C|1861 Barmen; 1883 Elberfeld; 1912 Leverkusen|1912 Bayer moves to Leverkusen; 1925 The chemical firms unite as IG Farben|ndb=118528009
+p hoffmann C|1868 Ludwigsburg; 1889 Munich; 1894 Elberfeld; 1928 Lausanne|1897 Aspirin|ndb=137596863
+p haber C|1868 Wrocław; 1894 Karlsruhe; 1911 Berlin; 1915 Ypres; 1919 Berlin; 1934 Basel|1909 Haber's ammonia synthesis; 1913 Haber-Bosch plant at Oppau; 1915 Poison gas at the Second Battle of Ypres|ndb=118699814
+p carlbosch C|1874 Cologne; 1896 Leipzig; 1899 Ludwigshafen; 1940 Heidelberg|1913 Haber-Bosch plant at Oppau; 1923 Industrial methanol; 1925 The chemical firms unite as IG Farben|ndb=11866204X
 p immerwahr C|1870 Wrocław; 1901 Karlsruhe; 1911 Berlin|1900 Clara Immerwahr earns a doctorate in Breslau|Landeszentrale für politische Bildung Baden-Württemberg=https://www.lpb-bw.de/clara-immerwahr-frau-im-fokus
-p merck C|1794 Darmstadt; 1810 Berlin; 1816 Darmstadt|1827 Emanuel Merck makes morphine in quantity|ndb
-p henkel D|1848 Vöhl; 1865 Elberfeld; 1874 Aachen; 1878 Düsseldorf|1907 Persil washes by itself|ndb
-p oetker D|1862 Obernkirchen; 1888 Berlin; 1891 Bielefeld|1893 Oetker sells baking powder by the packet|ndb
-p virchow H|1821 Świdwin; 1839 Berlin; 1849 Würzburg; 1856 Berlin|1848 Virchow reports on the typhus in Upper Silesia; 1858 Virchow’s Cellular Pathology|ndb
-p koch H|1843 Clausthal; 1862 Göttingen; 1872 Wolsztyn; 1880 Berlin; 1883 Alexandria; 1884 Kolkata; 1885 Berlin; 1910 Baden-Baden|1876 Koch identifies the anthrax bacillus; 1882 Koch finds the cause of tuberculosis|ndb
-p behring H|1854 Ławice; 1874 Berlin; 1895 Marburg|1890 Diphtheria antitoxin; 1904 Behring founds his works in Marburg|ndb
-p ehrlich H|1854 Strzelin; 1872 Wrocław; 1878 Berlin; 1899 Frankfurt|1909 Salvarsan|ndb
-p steiff D|1847 Giengen|1902 Teddy bear|ndb
-p bentz D|1873 Dresden; 1929 Minden|1908 Paper coffee filter|ndb
+p merck C|1794 Darmstadt; 1810 Berlin; 1816 Darmstadt|1827 Emanuel Merck makes morphine in quantity|ndb=116891270
+p henkel D|1848 Vöhl; 1865 Elberfeld; 1874 Aachen; 1878 Düsseldorf|1907 Persil washes by itself|ndb=136201814
+p oetker D|1862 Obernkirchen; 1888 Berlin; 1891 Bielefeld|1893 Oetker sells baking powder by the packet|ndb=118786822
+p virchow H|1821 Świdwin; 1839 Berlin; 1849 Würzburg; 1856 Berlin|1848 Virchow reports on the typhus in Upper Silesia; 1858 Virchow’s Cellular Pathology|ndb=118627198
+p koch H|1843 Clausthal; 1862 Göttingen; 1872 Wolsztyn; 1880 Berlin; 1883 Alexandria; 1884 Kolkata; 1885 Berlin; 1910 Baden-Baden|1876 Koch identifies the anthrax bacillus; 1882 Koch finds the cause of tuberculosis|ndb=118564064
+p behring H|1854 Ławice; 1874 Berlin; 1895 Marburg|1890 Diphtheria antitoxin; 1904 Behring founds his works in Marburg|ndb=118654918
+p ehrlich H|1854 Strzelin; 1872 Wrocław; 1878 Berlin; 1899 Frankfurt|1909 Salvarsan|ndb=118529358
+p steiff D|1847 Giengen|1902 Teddy bear|ndb=119330067
+p bentz D|1873 Dresden; 1929 Minden|1908 Paper coffee filter|ndb=133288153
 p paulus F|1868 Zellhausen; 1889 Frankfurt; 1912 Berlin|1893 Käthe Paulus jumps from a balloon|German Patent and Trade Mark Office=https://dpma.de/english/our_office/publications/ingeniouswomen/kaethepaulus/index.html
 o Chicago|-87.6278,41.8819
 o Wiesbaden|8.2400,50.0825

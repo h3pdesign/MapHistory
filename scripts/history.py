@@ -29,8 +29,9 @@ INDEX,NOTES = 2048,64
 # ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy, è Republic of Venice, ï Gothic cathedrals, ì history of Switzerland, ã castles and palaces,
 # æ history of Australia, â Vietnam War with Laos and Cambodia,
 # ý National Socialism and Communism,
+# ŵ Goethe, Schiller and their circle,
 # ŝ German inventors and industrialists, ŷ world's fairs.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŝŷ'
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵŝŷ'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -498,6 +499,11 @@ assert of_both|passing<={r[9] for r in events}
 for i,r in enumerate(events):
     if 'ý' not in r[2] and 1917<=r[0]<=1991 and r[9] not in passing and r[3]!='x' and '9' not in r[2] and (r[9] in of_both or ideologies.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'ý',*r[3:])
+# Goethe, Schiller and their circle in all themes: events of 1749 to 1832 that name one of them.
+circle=re.compile(r"\bGoethe|\bSchiller\b|\bHerder\b|\bWieland\b|\bLessing\b|\bMoses Mendelssohn|\bImmanuel Kant|\bKant’s|\bLichtenberg\b|\bKlopstock|\bAnna Amalia|\bGeorg Forster|\bHumboldt\b|\bHegel\b|\bFichte\b|\bSchelling\b|\bSchlegel|\bSchleiermacher|\bNovalis|\bTieck\b|\bHölderlin|\bKleist\b|\bBrentano|\bvon Arnim|\bGrimms?\b|\bSchopenhauer|\bHeinrich Heine|\bWolzogen|\bSavigny|\bMadame de Staël")
+for i,r in enumerate(events):
+    if 'ŵ' not in r[2] and 1749<=r[0]<=1832 and r[3]!='x' and '9' not in r[2] and circle.search(r[9]+' '+r[11]):
+        events[i]=(*r[:2],r[2]+'ŵ',*r[3:])
 # European colonies in all themes: the expansion of Spain, Portugal, the Netherlands and Britain overseas, without the campaigns of the American War
 # of Independence, and events anywhere from 1415 that name colonies, their conquest or their end.
 settled=re.compile(r"\b[Cc]olon(?:y|ies|ial\w*|is\w+)\b|\b[Pp]rotectorate\b|\bNew France\b|\bNew Sweden\b|\bRussian America\b|\bSaint-Domingue\b|\bDanish West Indies\b|\bTranquebar\b|\bGerman (?:East|South West) Africa\b|\bIndochina\b")

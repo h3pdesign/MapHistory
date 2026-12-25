@@ -1,0 +1,6 @@
+# Portraits chosen by hand for people of data/art, see scripts/weimar.py: "use KEY File.jpg" or "skip KEY".
+skip arnim
+skip fouque
+use merck Heinrich-Emanuel-Merck-Lithographie.png
+use baeyer Adolf von Baeyer (1905).jpg
+skip bauer

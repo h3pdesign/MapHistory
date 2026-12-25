@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Rebuild public/weimar/map.json, the people around Goethe and Schiller, their homes and their meetings.
+
+python3 scripts/weimar.py [FOLDER]          with FOLDER also the portraits, needs Pillow
+
+Reads data/weimar.txt, which describes its own format, data/art/writers.txt and the chronologies. With FOLDER it asks
+Wikidata for the picture of each person and Wikimedia Commons for its licence, keeps only pictures in the public domain
+or under CC0, CC BY and CC BY-SA, and writes public/art/people/KEY.webp. Answers and downloads stay in FOLDER.
+data/art/portraits.txt holds choices made by hand: "use KEY File.jpg" or "skip KEY".
+Run scripts/campaigns.py for the journeys.
+"""
+import json,os,re,sys,urllib.parse
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(root/'scripts'))
+lines = lambda name:[line for line in (root/'data'/name).read_text().splitlines() if line.strip() and not line.startswith('#')]
+
+known = {}
+def person(line):
+    key,ident,en,de,born,died,english,german = line[1:].split('|')
+    assert key not in known and re.fullmatch(r'Q\d+',ident) and english and german,line
+    known[key] = dict(id=ident,name=[en,de or en],born=born,died=died,text=[english,german])
+for line in lines('art/writers.txt'):person(line)
+
+spots = {}
+for line in lines('history-places-weimar.txt'):
+    key,x,y,name = line.split(' ',3)
+    spots[key[3:]] = [float(x),float(y),name.split('~')[0],name.split('~')[-1]]
+# Events by year and English title. The first record of a title is the one that the globe shows.
+where = {}
+for file in sorted((root/'data').glob('history-places*.txt')):
+    for line in file.read_text().splitlines():
+        key,x,y,name = line.split(' ',3)
+        where[key] = [float(x),float(y)]
+events = {}
+for file in sorted((root/'data').glob('chronology*.txt')):
+    for line in file.read_text().splitlines():
+        if not line or line.startswith('#'):continue
+        head,en,de,english,german,credit,url = line.split('|')
+        year,_,place = head.split()[:3]
+        events.setdefault((year.strip('~'),en),[*where[place],en,de,english,german,credit,url])
+
+groups,people,places,order,meetings = {},[],[],{},[]
+def spot(key):
+    if key not in order:
+        order[key] = len(places)
+        places.append(spots[key])
+    return order[key]
+position = {}
+for line in lines('weimar.txt'):
+    try:
+        if line[0]=='@':person(line);continue
+        head,*rest = [part.strip() for part in line.split('|')]
+        kind,key,*more = head.split(None,2)
+        if kind=='group':
+            colour,en,de = rest
+            groups[key] = [colour,en,de]
+        elif kind=='live':
+            group,label = more[0].split(' ',1)
+            homes = []
+            for home in rest[0].split(';'):
+                place,years = home.split()
+                first,_,last = years.partition('-')
+                homes.append([spot(place),int(first),int(last or first)])
+            assert all(a<=b for _,a,b in homes) and all(p[2]<=q[1] for p,q in zip(homes,homes[1:])),'years'
+            p = known[key]
+            born,died = (int(re.search(r'\d{4}',p[k])[0]) for k in('born','died'))
+            assert born-1<=homes[0][1] and homes[-1][2]<=died,'outside the life'
+            en,_,de = label.partition('~')
+            position[key] = len(people)
+            people.append([key,list(groups).index(group),en,de or en,*p['name'],born,died,*p['text'],homes])
+        else:
+            assert kind=='meet'
+            meetings.append([int(key),[position[k] for k in rest[0].split()],*events[key,more[0]]])
+    except (AssertionError,ValueError,KeyError,TypeError) as error:
+        raise SystemExit(f'weimar.txt: {error!r}\n{line}')
+assert len(people)==len(known),set(known)-set(position)
+
+out = root/'public/weimar'
+out.mkdir(exist_ok=True)
+file = out/'map.json'
+pictures = json.loads(file.read_text())['pictures'] if file.exists() else {}
+
+def portraits(folder):
+    """Title on Commons, author, licence and its address for each person, and the pictures themselves."""
+    from PIL import Image
+    from genealogy import ask_all
+    from portraits import FREE,PICTURES,commons,fetch,plain
+    os.makedirs(folder,exist_ok=True)
+    chosen,skip = {},set()
+    for line in lines('art/portraits.txt'):
+        kind,key,*name = line.split(None,2)
+        if key not in known:continue
+        if kind=='skip':skip.add(key)
+        else:chosen[key] = name[0]
+    names = {p['id']:key for key,p in known.items()}
+    for row in sorted(ask_all(folder,sorted(names),PICTURES),key=lambda r:r['i']):
+        if 'FilePath/' in row['i']:chosen.setdefault(names[row['p']],urllib.parse.unquote(row['i'].split('FilePath/')[1]))
+    files = commons(folder,sorted(set(chosen.values())))
+    target = root/'public/art/people'
+    target.mkdir(parents=True,exist_ok=True)
+    found = {}
+    for key in known:
+        info = None if key in skip else files.get(chosen.get(key))
+        meta = {k:v['value'] for k,v in info['extmetadata'].items()} if info else {}
+        licence = meta.get('LicenseShortName','')
+        path = fetch(folder,info) if FREE.match(licence) else None
+        if not path:
+            print('no picture',key,chosen.get(key),licence)
+            continue
+        picture = Image.open(path).convert('RGB')
+        picture.thumbnail((320,420),1)
+        picture.save(target/(key+'.webp'),quality=72,method=6)
+        author = plain(meta.get('Artist',''))
+        found[key] = [info['title'],'' if 'uploader' in author else author,licence,meta.get('LicenseUrl','')]
+    return found
+
+if len(sys.argv)>1:pictures = portraits(sys.argv[1])
+data = dict(groups=list(groups.values()),people=people,places=places,meetings=meetings,pictures=pictures)
+text = json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
+file.write_text(text)
+print(len(people),'people,',len(places),'places,',len(meetings),'meetings,',len(pictures),'pictures,',len(text)//1024+1,'KB')
