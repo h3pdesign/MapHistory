@@ -1,0 +1,86 @@
+ChAarau 8.045 47.392 Aarau
+ChAgen 0.620 44.200 Agen
+ChAltdorf 8.639 46.881 Altdorf
+ChStoss 9.500 47.365 Stoss near Altstätten~Stoss bei Altstätten
+ChAppenzell 9.409 47.331 Appenzell
+ChArbedo 9.046 46.211 Arbedo
+ChAugst 7.722 47.533 Augst
+ChBaden 8.308 47.473 Baden
+ChBasel 7.592 47.557 Basel
+ChBern 7.447 46.948 Bern
+ChBozberg 8.150 47.490 Bözberg
+ChBrig 7.988 46.316 Brig
+ChChur 9.530 46.848 Chur
+ChDavos 9.830 46.800 Davos
+ChDelemont 7.347 47.365 Delémont~Delsberg
+ChEinsiedeln 8.751 47.127 Einsiedeln Abbey~Kloster Einsiedeln
+ChElm 9.173 46.919 Elm
+ChErstfeld 8.650 46.819 Erstfeld
+ChFaido 8.801 46.478 Faido, Leventina
+ChFraubrunnen 7.527 47.085 Fraubrunnen
+ChFrauenfeld 8.896 47.556 Frauenfeld
+ChFribourg 7.162 46.806 Fribourg~Freiburg im Üechtland
+ChFreiburg 7.852 47.995 Freiburg im Breisgau
+ChGeneva 6.148 46.201 Geneva~Genf
+ChGiornico 8.874 46.403 Giornico
+ChGisikon 8.403 47.126 Gisikon
+ChGlarus 9.067 47.040 Glarus
+ChCalven 10.500 46.650 Calven gorge~Calven
+ChGoeschenen 8.590 46.667 Göschenen
+ChGoldau 8.548 47.048 Goldau
+ChGrandeDixence 7.404 46.081 Grande Dixence
+ChGrandson 6.690 46.840 Grandson
+ChGruyeres 7.083 46.584 Gruyères~Greyerz
+ChIlanz 9.205 46.775 Ilanz
+ChJungfraujoch 7.980 46.547 Jungfraujoch
+ChKappel 8.530 47.232 Kappel am Albis
+ChKloten 8.549 47.458 Zurich Airport~Flughafen Zürich
+ChKonstanz 9.176 47.663 Konstanz
+ChKyburg 8.743 47.458 Kyburg Castle~Schloss Kyburg
+ChLaTene 7.016 47.005 La Tène
+ChLaupen 7.242 46.908 Laupen
+ChLausanne 6.635 46.522 Lausanne
+ChLesVerrieres 6.481 46.905 Les Verrières
+ChLiestal 7.735 47.484 Liestal
+ChLucerne 8.306 47.052 Lucerne~Luzern
+ChLugano 8.952 46.005 Lugano
+ChMalters 8.183 47.037 Malters
+ChMatterhorn 7.658 45.977 Matterhorn
+ChMattmark 7.960 46.055 Mattmark
+ChMontBlanc 6.865 45.833 Mont Blanc~Montblanc
+ChMoutier 7.371 47.280 Moutier
+ChMuri 8.338 47.275 Muri Abbey~Kloster Muri
+ChMurten 7.095 46.927 Murten
+ChNafels 9.062 47.101 Näfels
+ChLinth 9.080 47.135 Linth plain~Linthebene
+ChNeuchatel 6.929 46.992 Neuchâtel~Neuenburg
+ChOlten 7.905 47.351 Olten
+ChParisTuileries 2.330 48.864 Tuileries, Paris~Tuilerien, Paris
+ChPiuro 9.424 46.328 Piuro~Plurs
+ChPlanta 7.358 46.232 Planta, Sion~Planta, Sitten
+ChPorrentruy 7.076 47.417 Porrentruy~Pruntrut
+ChVatican 12.456 41.903 Vatican~Vatikan
+ChRutli 8.593 46.969 Rütli
+ChAbbeyMaurice 7.003 46.219 Saint-Maurice
+ChBirs 7.615 47.540 St. Jakob an der Birs
+ChSchaffhausen 8.635 47.697 Schaffhausen
+ChSchinznach 8.166 47.451 Schinznach-Bad
+ChSchnidejoch 7.388 46.392 Schnidejoch
+ChSchweizerhalle 7.668 47.533 Schweizerhalle
+ChSchwyz 8.653 47.021 Schwyz
+ChSihl 8.527 47.370 St. Jakob an der Sihl
+ChStaefa 8.724 47.241 Stäfa
+ChStans 8.366 46.958 Stans
+ChThayngen 8.693 47.745 Kesslerloch, Thayngen
+ChTirano 10.169 46.216 Tirano, Valtellina~Tirano, Veltlin
+ChUster 8.719 47.349 Uster
+ChMaienfeld 9.531 47.008 Maienfeld
+ChVillmergen 8.248 47.340 Villmergen
+ChWil 9.048 47.463 Wil
+ChWohlenschwil 8.259 47.412 Wohlenschwil
+ChYverdon 6.641 46.779 Yverdon
+ChZug 8.516 47.167 Zug
+ChZurich 8.542 47.372 Zurich~Zürich
+ChNationalPark 10.170 46.670 Swiss National Park~Schweizerischer Nationalpark
+ChLeLocle 6.749 47.057 Le Locle
+ChVevey 6.843 46.463 Vevey
