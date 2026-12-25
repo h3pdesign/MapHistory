@@ -37,7 +37,7 @@ const rows=[
   ['montpoupon','loire','Château de Montpoupon','Schloss Montpoupon',1200,1900,1.14124,47.25302,116,1.1325,47.2411,1.1529,47.2549],
   ['menars','loire','Château de Ménars','Schloss Ménars',1646,1900,1.41058,47.63872,110,1.396,47.6305,1.419,47.6461],
   ['richelieu','loire','Château de Richelieu','Schloss Richelieu',1631,1700,0.3235,47.008,330,0.31,46.999,0.342,47.021],
-  ['kronborg','castlesDenmark','Kronborg','Schloss Kronborg',1420,1900,12.62166,56.03899,150,12.6088,56.0321,12.6336,56.0459],
+  ['kronborg','castlesDenmark','Kronborg','Schloss Kronborg',1420,1750,12.62166,56.03899,150,12.6088,56.0321,12.6336,56.0459],
   ['frederiksborg','castlesDenmark','Frederiksborg Castle','Schloss Frederiksborg',1560,1900,12.30123,55.93505,200,12.285,55.926,12.316,55.943],
   ['rosenborg','castlesDenmark','Rosenborg Castle','Schloss Rosenborg',1606,1900,12.57744,55.68569,126,12.5709,55.6822,12.5837,55.6894],
   ['egeskov','castlesDenmark','Egeskov Castle','Schloss Egeskov',1554,1900,10.49021,55.1762,170,10.4779,55.1692,10.5021,55.183],
