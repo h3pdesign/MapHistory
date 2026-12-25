@@ -13,6 +13,7 @@ import shapely
 from shapely.geometry import LineString,Point,box,shape
 from shapely.ops import linemerge,polygonize,unary_union
 from shapely.strtree import STRtree
+from realms import coarse
 
 root=Path(__file__).resolve().parents[1]
 gpkg,pleiades,awmc,ne=map(Path,sys.argv[1:5])
@@ -425,7 +426,8 @@ save('map.json',{
     'places':[[p[1],round(p[2],4),round(p[3],4),p[4],p[5],int(p[0])] for p in places]})
 save('detail.json',{
     'provinces':[rings(area,.002,10000,.0001) for area in areas.values()],
-    'roads':[[style]+pack(l.simplify(.0008).coords,10000) for style,l in roads]})
+    # On a grid of about 20 m, which keeps the file well under its limit of 900 KB gzipped.
+    'roads':[[style]+coarse(pack(l.simplify(.0008).coords,10000),2) for style,l in roads]})
 # The Apple TV app reads the files above. On the web roads.py gives the roads, so its files have none.
 for name,short in ('map','land'),('detail','land-detail'):
     data=json.loads((out/f'{name}.json').read_text());del data['roads']
