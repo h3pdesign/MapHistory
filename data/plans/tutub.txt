@@ -1,0 +1,32 @@
+# Tutub, today Khafajah. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Walls measured on the plans of the Oriental Institute's excavation of 1930-1938: OIP 53 plate III (Temple Oval), OIP 58 plates 10, 12
+# and 16 (temples of Sin and Nintu), OIP 72 plate 93 (town), OIP 88 plates 9, 14 and 19 (houses) and OIP 98 figures 29-31 (mounds B
+# and D). They stand in drawn/tutub.json. The grid of the excavators was laid on the mounds in a Sentinel-2 picture, to about 15 m.
+g|9|-3000|-2200|~|-||poly:44.552198,33.358584 44.553062,33.358993 44.554529,33.359429 44.555344,33.358993 44.556322,33.358176 44.556974,33.356951 44.557789,33.356134 44.558768,33.355044 44.558605,33.353683 44.557626,33.352730 44.556159,33.351981 44.555344,33.353002 44.555214,33.353819 44.554937,33.354840 44.554888,33.355725 44.554040,33.356542 44.553062,33.357291 44.552165,33.357972
+g|9|-1950|-1700|~|-||poly:44.554594,33.349013 44.555507,33.350347 44.555703,33.350170 44.556208,33.350483 44.557007,33.349966 44.556567,33.349435 44.556648,33.348917 44.556127,33.348618 44.555295,33.348836
+g|9|-1730|-1600|~|-||poly:44.548823,33.350823 44.549801,33.351232 44.550616,33.351096 44.551432,33.350143 44.551921,33.349190 44.551921,33.348645 44.551105,33.348305 44.549801,33.348100 44.548986,33.348645 44.548579,33.349734
+f|0|-2800|-2250||City wall|Stadtmauer|drawn:wall,44.55329,33.3628,0|Only the western side was dug|Nur die Westseite wurde ausgegraben
+a|4|-2650|-2350|~|-||poly:44.555485,33.355090 44.555542,33.355083 44.555758,33.354950 44.555996,33.354803 44.556167,33.354675 44.556224,33.354551 44.556195,33.354428 44.556087,33.354295 44.555974,33.354233 44.555849,33.354212 44.555667,33.354248 44.555462,33.354324 44.555258,33.354428 44.555144,33.354513 44.555101,33.354618 44.555116,33.354694 44.555167,33.354808 44.555280,33.354936 44.555394,33.355045
+t|0|-2650|-2350||Temple Oval|Ovaler Tempel|drawn:oval,44.55329,33.3628,0|Two walls around a court with workshops and a platform for the temple. The ground was first dug out 8 m deep and filled with clean sand|Zwei Mauern um einen Hof mit Werkstätten und der Terrasse des Tempels. Der Grund wurde zuvor bis zu 8 m tief ausgehoben und mit reinem Sand gefüllt
+t|1|-2650|-2350||Temple platform|Tempelterrasse|poly:44.555870,33.354656 44.556092,33.354525 44.555877,33.354324 44.555657,33.354455+poly:44.555758,33.354644 44.555817,33.354599 44.555795,33.354582 44.555736,33.354627
+x|4|-2650|-2350|~|House of the priest|Haus des Priesters|l:44.555479,33.354969
+a|4|-2750|-2350|~|-||floor:sin8,44.55329,33.3628,0
+t|0|-2750|-2550||Temple of Sin|Tempel des Sin|drawn:sin8,44.55329,33.3628,0|Eighth of ten temples built one upon the other since about 3100 BCE. Its god is not certain|Achter von zehn Tempeln, die seit etwa 3100 v. Chr. übereinander entstanden. Die Zuweisung an Sin ist nicht sicher
+t|0|-2550|-2350||Temple of Sin|Tempel des Sin|drawn:sin10,44.55329,33.3628,0|Tenth and last temple at this place. Its god is not certain|Zehnter und letzter Tempel an dieser Stelle. Die Zuweisung an Sin ist nicht sicher
+a|4|-2750|-2350|~|-||floor:nintu,44.55329,33.3628,0
+t|1|-2750|-2350||Temple of Nintu|Tempel der Nintu|drawn:nintu,44.55329,33.3628,0
+a|4|-2700|-2500|~|-||floor:houses5,44.55329,33.3628,0
+x|1|-2700|-2500||Houses between the temples|Häuser zwischen den Tempeln|drawn:houses5,44.55329,33.3628,0
+x|2|-2500|-2400||Houses by the oval|Häuser am Oval|drawn:houses2,44.55329,33.3628,0
+a|4|-2400|-2250|~|-||floor:quarter,44.55329,33.3628,0
+x|1|-2400|-2250||Walled quarter|Ummauertes Viertel|drawn:quarter,44.55329,33.3628,0|Houses along straight lanes behind a wall of their own|Häuser an geraden Gassen hinter einer eigenen Mauer
+x|3|-2700|-2400||Houses by the city wall|Häuser an der Stadtmauer|drawn:soundg,44.55329,33.3628,0
+x|2|-2340|-2200|?|Foundations of a large building|Fundamente eines großen Gebäudes|drawn:akkad,44.55329,33.3628,0
+f|0|-1950|-1700||Citadel wall, mound D|Mauer der Zitadelle, Hügel D|drawn:citadel,44.55329,33.3628,0
+a|4|-1950|-1700|~|-||floor:sinD,44.55329,33.3628,0+floor:sinDh,44.55329,33.3628,0
+t|0|-1950|-1700||Temple of Sin, mound D|Tempel des Sin, Hügel D|drawn:sinD,44.55329,33.3628,0+drawn:sinDh,44.55329,33.3628,0|Its archive tells of loans that the high priest of Sin gave|Sein Archiv berichtet von Darlehen des Hohepriesters des Sin
+x|2|-1950|-1700||Houses in the citadel|Häuser in der Zitadelle|drawn:housesD,44.55329,33.3628,0
+f|0|-1726|-1600||Dur-Samsuiluna, fortress wall|Dur-Samsuiluna, Festungsmauer|drawn:wallB,44.55329,33.3628,0|Built by Samsuiluna, king of Babylon, in the 24th year of his reign|Von Samsuiluna, König von Babylon, in seinem 24. Regierungsjahr errichtet
+a|4|-1726|-1600|~|-||floor:dur,44.55329,33.3628,0
+b|1|-1726|-1600||Buildings in the fortress|Gebäude in der Festung|drawn:dur,44.55329,33.3628,0

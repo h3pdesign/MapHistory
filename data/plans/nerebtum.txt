@@ -1,0 +1,14 @@
+# Nerebtum, today Ishchali. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Walls measured on figure 2 of OIP 98 (Hill, Jacobsen and Delougaz, The Oriental Institute 1990); they stand in drawn/nerebtum.json.
+# The mound was placed by its point in the ANE Site Placemarks (Pedersén, CC BY 4.0), to about 100 m.
+g|9|-1950|-1700|?|-||poly:44.583036,33.304974 44.583414,33.305011 44.583647,33.304986 44.583822,33.304755 44.584026,33.304268 44.584288,33.303733 44.584346,33.303343 44.584346,33.302905 44.584288,33.302491 44.584201,33.302175 44.583735,33.302029 44.583036,33.301883 44.582511,33.301980 44.582278,33.302297 44.582249,33.302735 44.582307,33.303100 44.582366,33.303441 44.582424,33.303830 44.582395,33.304171 44.582570,33.304512 44.582803,33.304804
+f|0|-1950|-1700||City wall and gate|Stadtmauer und Stadttor|drawn:wall,44.57947,33.30953,0
+a|4|-1900|-1700|~|-||floor:kititum,44.57947,33.30953,0
+t|0|-1900|-1700||Temple of Ishtar Kititum|Tempel der Ischtar Kititum|drawn:kititum,44.57947,33.30953,0|About 100 by 67 m, with three shrines. The highest one looks down on two courts|Etwa 100 mal 67 m, mit drei Heiligtümern. Das höchste blickt auf zwei Höfe
+a|4|-1900|-1700|~|-||floor:shamash,44.57947,33.30953,0
+t|0|-1900|-1700||Gate Temple|Tortempel|drawn:shamash,44.57947,33.30953,0|Of Shamash or of Sin|Des Schamasch oder des Sin
+a|4|-1900|-1700|~|-||floor:serai,44.57947,33.30953,0
+b|1|-1900|-1700|~|Serai, large house|Serai, großes Haus|drawn:serai,44.57947,33.30953,0
+x|2|-1900|-1700||Houses by the Gate Temple|Häuser am Tortempel|drawn:houses,44.57947,33.30953,0
+f|3|-1900|-1700||Street walls|Straßenmauern|drawn:street,44.57947,33.30953,0

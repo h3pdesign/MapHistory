@@ -1,0 +1,34 @@
+# Eshnunna, today Tell Asmar. scripts/plans.py describes the columns:
+# kind | rank | first year | last year | certainty | English | German | shape
+# Walls measured on the plans of the Oriental Institute's excavation of 1930-1936: OIP 43 plate XII (palace and temple of Shu-Sin),
+# OIP 88 plates 23 and 26 (town and houses) and OIP 58 plates 22 and 23 (temple of Abu). They stand in drawn/eshnunna.json. The grid
+# of the excavators was laid on the hills in the Copernicus relief, to about 15 m; walls among each other to less than 1 m.
+g|9|-3000|-2100|~|-||poly:44.726067,33.487391 44.726855,33.487719 44.727318,33.487739 44.727689,33.487642 44.727874,33.487352 44.728152,33.487159 44.728523,33.486850 44.728755,33.486309 44.728801,33.485536 44.728431,33.485149 44.727643,33.484956 44.726948,33.485149 44.726577,33.485729 44.726253,33.486309 44.726067,33.486850
+g|9|-2100|-1700|~|-||poly:44.725905,33.487430 44.726484,33.487681 44.727087,33.487951 44.727550,33.487913 44.728152,33.487681 44.728801,33.487487 44.729496,33.487198 44.730562,33.486850 44.731535,33.486502 44.731582,33.485536 44.731350,33.484376 44.731118,33.483217 44.730748,33.482367 44.729728,33.482096 44.728338,33.482096 44.727411,33.482289 44.726948,33.482637 44.726484,33.482985 44.726113,33.483797 44.725974,33.485149 44.725882,33.486309
+f|0|-1950|-1700||City wall|Stadtmauer|drawn:wall,44.72586,33.49014,0|Built in the time of Isin and Larsa. Only parts were dug; it goes on to the south-east|Aus der Zeit von Isin und Larsa. Nur Teile sind ausgegraben, sie läuft nach Südosten weiter
+f|1|-2600|-2000||Older city wall|Ältere Stadtmauer|drawn:old,44.72586,33.49014,0
+a|4|-2750|-2600|~|-||floor:abusquare,44.72586,33.49014,0
+t|0|-2750|-2600||Square Temple of Abu|Quadratischer Tempel des Abu|drawn:abusquare,44.72586,33.49014,0|Three shrines around a court. The hoard of praying figures with large eyes was found here|Drei Heiligtümer um einen Hof. Hier lag der Hort der Beterfiguren mit den großen Augen
+a|4|-2600|-2200|~|-||floor:abusingle,44.72586,33.49014,0
+t|0|-2600|-2200||Temple of Abu|Tempel des Abu|drawn:abusingle,44.72586,33.49014,0
+a|4|-2340|-2150|~|-||floor:npalace,44.72586,33.49014,0+floor:nhouses,44.72586,33.49014,0
+b|0|-2340|-2150||Northern Palace|Nordpalast|drawn:npalace,44.72586,33.49014,0|Akkadian building with six toilets and bathrooms along a vaulted sewer|Akkadischer Bau mit Toiletten und Bädern an einem überwölbten Abwasserkanal
+x|3|-2340|-2150||Houses by the temple|Häuser am Tempel|drawn:nhouses,44.72586,33.49014,0
+a|4|-2340|-2100|~|-||floor:houses,44.72586,33.49014,0
+x|0|-2340|-2100||Private houses|Wohnhäuser|drawn:houses,44.72586,33.49014,0|Houses of the Akkadian time on both sides of a street, stratum Va|Häuser der akkadischen Zeit zu beiden Seiten einer Straße, Schicht Va
+a|4|-2030|-1700|~|-||floor:shusin,44.72586,33.49014,0
+t|0|-2030|-1850||Temple of the god-king Shu-Sin|Tempel des Gottkönigs Schu-Sin|drawn:shusin,44.72586,33.49014,0|Built by the governor Ituria for Shu-Sin, king of Ur, who was worshipped as a god in his lifetime. Later part of the palace|Vom Statthalter Ituria für Schu-Sin errichtet, den König von Ur, der schon zu Lebzeiten als Gott verehrt wurde. Später Teil des Palastes
+b|1|-1850|-1700||Former temple of Shu-Sin|Früherer Tempel des Schu-Sin|drawn:shusin,44.72586,33.49014,0
+a|4|-2030|-1700|~|-||floor:rulers,44.72586,33.49014,0+floor:east,44.72586,33.49014,0+floor:north,44.72586,33.49014,0
+b|0|-2030|-1700||Palace of the Rulers|Palast der Herrscher|drawn:rulers,44.72586,33.49014,0+drawn:east,44.72586,33.49014,0+drawn:north,44.72586,33.49014,0|Rebuilt by one ruler after another, among them Ibiqadad II. The plan joins several phases|Von einem Herrscher nach dem anderen umgebaut, darunter Ibiqadad II. Der Plan vereint mehrere Bauphasen
+a|4|-1830|-1700|~|-||floor:audience,44.72586,33.49014,0
+b|0|-1830|-1700||Audience Hall of Naram-Sin|Audienzhalle des Naram-Sin|drawn:audience,44.72586,33.49014,0|King of Eshnunna, not the ruler of Akkad with the same name|König von Eschnunna, nicht der gleichnamige Herrscher von Akkad
+a|4|-1850|-1700|~|-||floor:south,44.72586,33.49014,0
+b|0|-1850|-1700||Southern Building|Südbau|drawn:south,44.72586,33.49014,0|New palace of Ibiqadad II. Only its foundations are known, it may never have been finished|Neuer Palast des Ibiqadad II. Nur die Fundamente sind bekannt, vielleicht wurde er nie vollendet
+x|1|-1900|-1700|~|Unfinished building|Unvollendeter Bau|drawn:unfinished,44.72586,33.49014,0
+f|2|-1900|-1700||Walls of the street|Straßenmauern|drawn:street,44.72586,33.49014,0
+x|3|-2000|-1700||Houses by the palace|Häuser am Palast|drawn:west,44.72586,33.49014,0
+a|4|-1950|-1700|~|-||floor:azuzum,44.72586,33.49014,0
+b|1|-1950|-1700||Azuzum Building|Azuzum-Bau|drawn:azuzum,44.72586,33.49014,0|Named after Azuzum, a ruler of Eshnunna|Nach Azuzum benannt, einem Herrscher von Eschnunna
+t|2|-2000|-1700|~|Snake shrine|Schlangenheiligtum|drawn:snake,44.72586,33.49014,0
+x|3|-2000|-1700|~|Houses|Häuser|drawn:more,44.72586,33.49014,0
