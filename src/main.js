@@ -99,7 +99,7 @@ function editPin(p) {
     view.pins.splice(view.pins.indexOf(p),1)
   })
 }
-let start,atlas,battle,research,questions,genealogy
+let start,atlas,battle,research,questions,genealogy,art
 const query=link=>new URLSearchParams(link.split('?')[1])
 const openers={
   async start(){
@@ -157,7 +157,21 @@ const openers={
   async genealogy(link){
     genealogy??=adopt((await import('./genealogy.js')).createGenealogy(()=>go('history')),'header')
     await genealogy.start(link)
+  },
+  art:openArt,
+  music:openArt
+}
+async function openArt(link){
+  if(!art){
+    art=adopt((await import('./art.js')).createArt(()=>go('history')),'header')
+    // The buttons in the view lead from the artworks to the musicians and back.
+    art.addEventListener('sectionchange',({detail})=>{
+      if(section===detail)return
+      enter(detail)
+      setLink(links[detail])
+    })
   }
+  await art.start(link)
 }
 async function openAtlas(historyMode){
   if(!atlas){
@@ -176,7 +190,7 @@ const setLink=hash=>{
 }
 let section
 // History, expeditions and each battle choose their music themselves.
-const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500]}
+const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800]}
 resumeMusic()
 function enter(id){
   if(scenes[id]){
@@ -220,7 +234,7 @@ function adopt(el,bar){
   return el
 }
 let request=0,opening=0
-const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],maps:[]}
+const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],art:['art'],music:['art'],maps:[]}
 async function go(id,link=links[id]){
   const turn=++request,previous=section
   enter(id)
@@ -234,7 +248,7 @@ async function go(id,link=links[id]){
   }finally{ opening-- }
   if(turn!==request)return
   // The options in a link describe how a view opened, not what it shows later.
-  if(/^#(history|forster|maps)\?/.test(link))setLink(links[id])
+  if(/^#(history|forster|maps|art|music)\?/.test(link))setLink(links[id])
   for(const v of views())if(v.open&&!dialogs[id].includes(v.id))v.close()
 }
 addEventListener('hashchange',()=>{
@@ -271,7 +285,7 @@ const {settings}=view
 if(native){
   document.body.classList.add('native')
   window.mapAction=id=>{
-    const target={start:'start',historyWorld:'history',forster:'expeditions',waterloo:'battles',researchView:'research',questionsView:'questions',genealogyView:'genealogy'}[id]
+    const target={start:'start',historyWorld:'history',forster:'expeditions',waterloo:'battles',researchView:'research',questionsView:'questions',genealogyView:'genealogy',artView:'art'}[id]
     document.querySelector('.scanDialog[open]')?.close()
     const again=target&&target!=='start'&&dialogs[target][0]!=='atlas'&&views().some(v=>v.open&&dialogs[target].includes(v.id))
     const covered=views().some(v=>v.open)

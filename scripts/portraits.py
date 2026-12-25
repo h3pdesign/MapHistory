@@ -34,15 +34,15 @@ def choices():
         else:face[person]=[float(x) for x in rest[0].split()]
     return skip,use,face
 
-def commons(folder,names):
-    """Licence, author and address of each file, by the name that was asked for."""
+def commons(folder,names,width=330):
+    """Licence, author and address of each file, by the name that was asked for. A folder holds one width."""
     found={}
     for k in range(0,len(names),50):
         part=names[k:k+50]
         path=os.path.join(folder,'c'+hashlib.md5('|'.join(part).encode()).hexdigest())
         if not os.path.exists(path):
             args=['curl','-s','-m','60','-A','data-build/1.0','https://commons.wikimedia.org/w/api.php']
-            for a in('action=query','prop=imageinfo','iiprop=extmetadata|url|mime','iiurlwidth=330','iiextmetadatalanguage=en',
+            for a in('action=query','prop=imageinfo','iiprop=extmetadata|url|mime',f'iiurlwidth={width}','iiextmetadatalanguage=en',
                 'iiextmetadatafilter=LicenseShortName|LicenseUrl|Artist','format=json','redirects=1','titles='+'|'.join('File:'+n for n in part)):
                 args+=['--data-urlencode',a]
             for turn in range(6):
@@ -65,12 +65,13 @@ def plain(text):
     if re.match(r'(unknown|unidentified|anonym)',text,re.I):return ''
     return text if len(text)<=90 else text[:88].rsplit(' ',1)[0]+' …'
 
-def fetch(folder,info):
+def fetch(folder,info,whole=False):
     path=os.path.join(folder,'i'+hashlib.md5(info['title'].encode()).hexdigest())
     if not os.path.exists(path):
         # Commons asks scripts to load scaled pictures. Small ones have none at 330 pixels, but at 250.
         address=info['thumburl'].split('?')[0]
-        if '/thumb/' not in address:
+        # whole takes the file itself instead, which is then a small one.
+        if '/thumb/' not in address and not whole:
             address=address.replace('//upload.','//thumb.').replace('/commons/','/commons/thumb/')+'/250px-'+address.rsplit('/',1)[1]
         for turn in range(3):
             done=subprocess.run(['curl','-s','-m','60','-A','data-build/1.0','-o',path+'.part','-w','%{http_code}',address],capture_output=True,text=True).stdout
@@ -79,7 +80,7 @@ def fetch(folder,info):
         else:return None
     return path
 
-def square(picture,cascades,given):
+def square(picture,cascades,given,side=80):
     """The square around the largest upright face, otherwise the upper middle."""
     import cv2,numpy
     w,h=picture.size
@@ -96,7 +97,7 @@ def square(picture,cascades,given):
         else:size=min(w,h)*.8;x,y=w/2,min(h/2,size/2+h*.04)
     size=min(size,w,h)
     left=min(max(0,x-size/2),w-size);top=min(max(0,y-size/2),h-size)
-    return picture.crop((left,top,left+size,top+size)).resize((80,80),1)
+    return picture.crop((left,top,left+size,top+size)).resize((side,side),1)
 
 def save(job):
     import cv2

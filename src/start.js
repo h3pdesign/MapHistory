@@ -56,6 +56,12 @@ const sections=()=>[
   {id:'genealogy',row:'archive',name:t('Rulers and family trees','Herrscher und Stammbäume'),
     text:t('Who ruled Europe from 324 to today, with parents, marriages and children.','Wer Europa von 324 bis heute regierte, mit Eltern, Ehen und Kindern.'),
     rows:[['england','England'],['france','France','Frankreich'],['empire','Empire and Germany','Reich und Deutschland'],['russia','Russia','Russland']].map(([id,en,de=en])=>[t(en,de),'?throne='+id])},
+  {id:'art',row:'culture',name:t('Art','Kunst'),
+    text:t('Paintings, sculptures and their artists, from ancient Greece to 1860.','Gemälde, Skulpturen und ihre Künstler, vom antiken Griechenland bis 1860.'),
+    rows:[[t('Artworks','Kunstwerke'),''],[t('All artists','Alle Künstler'),'?show=artists'],['Leonardo da Vinci','?person=leonardo'],[t('Works on the map','Werke auf der Karte'),links.history+'?area=œ']]},
+  {id:'music',row:'culture',name:t('Music','Musik'),
+    text:t('Composers and musicians with portraits, main works and music to hear.','Komponisten und Musiker mit Bildnissen, Hauptwerken und Hörproben.'),
+    rows:[[t('All musicians','Alle Musiker'),''],['Johann Sebastian Bach','?person=bach'],['Wolfgang Amadeus Mozart','?person=mozart'],['Ludwig van Beethoven','?person=beethoven']]},
   {id:'weimar',row:'culture',name:t('Goethe, Schiller and their circle','Goethe, Schiller und ihr Kreis'),
     text:t('Who met whom, where and when: poets, thinkers and scholars, with their stories.','Wer wen wo und wann traf: Dichter, Denker und Gelehrte, mit ihren Geschichten.'),
     rows:[['1775-1788','The court of the Muses','Der Musenhof'],['1789-1795','Goethe finds Schiller','Goethe findet Schiller'],['1796-1805','Romantics in Jena','Romantiker in Jena'],['1816-1832','Visitors for old Goethe','Besuch beim alten Goethe']].map(([years,en,de])=>[t(en,de),links.weimar+'&years='+years])},
@@ -150,7 +156,7 @@ export function createStart(go){
     }
     // The apps leave out the beta link, because Apple allows no betas in the App Store.
     q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/MapHistory#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.</p>
-      <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain, Wikimedia Commons','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse, Wikimedia Commons')}</span>
+      <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain. Art: Raphael, The School of Athens. Music: Adolph Menzel, Frederick the Great playing the flute. All Wikimedia Commons','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse. Kunst: Raffael, Die Schule von Athen. Musik: Adolph Menzel, Das Flötenkonzert Friedrichs des Großen. Alle Wikimedia Commons')}</span>
       ${app?'':`<a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">${t('Mac and Apple TV beta','Beta für Mac und Apple TV')}</a>`}
       <a href="https://h3pdesign.github.io/MapHistory/privacy.html" target="_blank" rel="noopener">${t('Privacy','Datenschutz')}</a>`
   }

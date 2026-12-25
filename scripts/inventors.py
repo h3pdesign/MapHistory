@@ -17,7 +17,7 @@ the public domain or under CC0, CC BY and CC BY-SA, and writes public/art/people
 Answers and downloads stay in FOLDER. data/art/portraits.txt holds choices made by hand.
 Run it after scripts/history.py.
 """
-import json,os,re,sqlite3,sys,urllib.parse
+import json,os,re,sqlite3,sys,unicodedata,urllib.parse
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -168,7 +168,8 @@ def portraits(folder):
     target.mkdir(parents=True,exist_ok=True)
     return files(folder,{k:v for k,v in chosen.items() if k not in skip},(320,420),lambda key:target/(key+'.webp'),72)
 
-slug = lambda f:f'{f[0]}-'+re.sub(r'\W+','-',f[2].split(',')[0].rsplit(' ',1)[0].lower())
+plain_name = lambda name:unicodedata.normalize('NFD',name).encode('ascii','ignore').decode().lower()
+slug = lambda f:f'{f[0]}-'+re.sub(r'\W+','-',plain_name(f[2].split(',')[0].rsplit(' ',1)[0]))
 if len(sys.argv)>1:
     pictures = portraits(sys.argv[1])
     got = files(sys.argv[1],{slug(f):f[7].lstrip('<') for f in fairs if f[7]},(480,360),lambda key:out/(key+'.webp'),62,{slug(f) for f in fairs if f[7][:1]=='<'})

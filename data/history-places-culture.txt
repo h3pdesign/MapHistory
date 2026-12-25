@@ -1,0 +1,32 @@
+Artemision 23.25 39.02 Cape Artemision~Kap Artemision
+Bamberg 10.8825 49.8907 Bamberg
+Barbizon 2.607 48.445 Barbizon
+Bourges 2.396 47.084 Bourges
+Bremen 8.807 53.075 Bremen
+Cerveteri 12.1 41.998 Cerveteri
+Dijon 5.0174 47.3217 Dijon · Champmol
+Fayum 30.9 29.24 Hawara · Fayum~Hawara · Fayum
+Flatford 1.0206 51.9588 Flatford
+Gesualdo 15.07 41.006 Gesualdo
+Hertogenbosch 5.303 51.69 ’s-Hertogenbosch
+Innsbruck 11.393 47.268 Innsbruck
+Isenheim 7.272 47.903 Isenheim · Alsace~Isenheim · Elsass
+Kells -6.879 53.727 Kells
+Kothen 11.974 51.751 Köthen
+Leuven 4.701 50.879 Leuven~Löwen
+LondonRotherhithe -0.052 51.5 London · Rotherhithe
+Luneville 6.496 48.589 Lunéville
+Maidenhead -0.7018 51.521 Maidenhead
+Narni 12.516 42.5165 Narni
+Naumburg 11.8039 51.1547 Naumburg
+Ornans 6.143 47.106 Ornans
+Pistoia 10.9143 43.9355 Pistoia
+Pressburg 17.107 48.144 Pressburg · Bratislava
+Reggio 10.63 44.698 Reggio Emilia
+Riace 16.52 38.38 Riace
+Samothrace 25.53 40.5 Samothrace~Samothrake
+Sergiyev 38.131 56.31 Trinity Monastery, Sergiyev Posad~Dreifaltigkeitskloster, Sergijew Possad
+SudburySuffolk 0.731 52.039 Sudbury · Suffolk
+Valldemossa 2.6223 39.7107 Valldemossa · Mallorca
+Wentworth -1.404 53.475 Wentworth Woodhouse
+Wijk 5.343 51.973 Wijk bij Duurstede
