@@ -3,7 +3,7 @@ const S=0,I=1,MUSTER=['Killed, wounded and missing after the battle, from the th
 export default battle({
   id:'lutzen',title:['Battle of Lützen','Schlacht bei Lützen'],colours:['#1f4e8c','#a8402c'],commands:['Gustavus Adolphus','Wallenstein'],
   plan:{height:1000,alt:['Survey map of Lützen and its surroundings, about 1800','Topografische Karte von Lützen und Umgebung, um 1800'],source:[['Saxon survey sheets (Meilenblätter, Berlin copy), surveyed 1780–1806. Originals: Staatsbibliothek zu Berlin. Map service: HTW Dresden. It shows the ground, not the troops.','Sächsische Meilenblätter (Berliner Exemplar), aufgenommen 1780–1806. Originale: Staatsbibliothek zu Berlin. Kartendienst: HTW Dresden. Die Karte zeigt das Gelände, nicht die Truppen.'],'https://kosm.geoinformation.htw-dresden.de/']},
-  grid:{nx:300,ny:250,width:4800,depth:4000,gain:5},
+  grid:{nx:300,ny:250,width:4800,depth:4000,gain:4},
   armies:[['Swedish','Schweden'],['Imperial','Kaiserliche']],
   phases:[
     ['08:00',['Detour over the raft ditch','Umweg über den Floßgraben'],['Wallenstein has sent troops to winter quarters. Gustavus Adolphus hears of it and wants to strike at once. Musketeers in Lützen bar the direct road, so his army turns south and crosses the narrow, deep Floßgraben on makeshift bridges of raft wood.','Wallenstein hat Truppen in die Winterquartiere geschickt. Gustav Adolf erfährt davon und will sofort zuschlagen. Musketiere in Lützen sperren den direkten Weg. Sein Heer weicht nach Süden aus und überquert den schmalen, tiefen Floßgraben auf Behelfsbrücken aus Floßholz.']],
