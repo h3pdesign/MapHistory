@@ -105,7 +105,8 @@ def northern():
         for i, area in enumerate(areas):
             near = tree.query(area, predicate='intersects')
             if len(near): areas[i] = shapely.difference(area, shapely.union_all(lakes[near]))
-        found.append(areas)
+        # The source of Greenland holds parts of Canada and Iceland too. Land drawn twice would count as sea.
+        found.append(areas[shapely.intersects(shapely.point_on_surface(areas), shapely.Polygon(earth.NORTH[name]))])
     return np.concatenate(found), shapely.union_all([shapely.Polygon(ring) for ring in earth.NORTH.values()])
 
 def main():
