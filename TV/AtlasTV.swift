@@ -272,7 +272,7 @@ private struct EventLayout {
         guard !model.ranked.isEmpty else {return}
         let selected=model.selected,size=projection.size
         // Maps that tell who held the land by date write it at the top.
-        let k=DrawnPicture.points,date=["ww1","ww2","stuart","roses"].contains(model.chart.id) ? CGRect(x:size.width/2-135*k,y:0,width:270*k,height:58*k):CGRect.null
+        let k=DrawnPicture.points,date=["ww1","ww2","stuart","roses","vietnam"].contains(model.chart.id) ? CGRect(x:size.width/2-135*k,y:0,width:270*k,height:58*k):CGRect.null
         for group in model.groups(projection).reversed() {
             let active=selected.flatMap { s in group.items.first { $0.id==s.id } },event=active ?? group.items[0],count=group.items.count
             guard let p=projection.point(active?.position ?? group.point),projection.visible(p,margin:30) else {continue}

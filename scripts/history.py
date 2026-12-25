@@ -26,8 +26,9 @@ INDEX,NOTES = 2048,64
 # ø modern China, ê establishing of Christianity, ó Leonardo da Vinci and his time, ô European colonies worldwide,
 # ú Christian orders, î Habsburg Empire, ë history of the Netherlands,
 # û Hanseatic League, ß Peasants' War, á British civil wars, õ Wars of the Roses,
-# ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy, è Republic of Venice, ï Gothic cathedrals, ì history of Switzerland, ã castles and palaces.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìã'
+# ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy, è Republic of Venice, ï Gothic cathedrals, ì history of Switzerland, ã castles and palaces,
+# â Vietnam War with Laos and Cambodia.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãâ'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -458,6 +459,13 @@ for i,r in enumerate(events):
     if r[9] in passing or not 1945<=r[0]<=1991:continue
     if 'ç' not in r[2] and (r[9] in colder or r[3]!='x' and '9' not in r[2] and '2' not in r[2] and cold.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'ç',*r[3:])
+# The Vietnam War in all themes: events of 1945 to 1975 in Vietnam, Laos and Cambodia, and events elsewhere that name the war or its peace.
+indochina=re.compile(r"\bVietnam|\bIndochina\b|\bViet Minh|\bKhmer Rouge|\bHo Chi Minh|\bwar in Cambodia|\bHanoi\b|\bSaigon\b")
+passing={'The World Court awards Preah Vihear to Cambodia'} # in the area, but not of the war
+for i,r in enumerate(events):
+    near=99.5<=r[5]<=110 and 8<=r[6]<=23.5 and not (r[5]<105 and 14.4<r[6]<17.3 or r[5]<102.3 and r[6]<14.4)
+    if 'â' not in r[2] and 1945<=r[0]<=1975 and r[9] not in passing and r[3]!='x' and '9' not in r[2] and (near or indochina.search(r[9]+' '+r[11])):
+        events[i]=(*r[:2],r[2]+'â',*r[3:])
 # European colonies in all themes: the expansion of Spain, Portugal, the Netherlands and Britain overseas, without the campaigns of the American War
 # of Independence, and events anywhere from 1415 that name colonies, their conquest or their end.
 settled=re.compile(r"\b[Cc]olon(?:y|ies|ial\w*|is\w+)\b|\b[Pp]rotectorate\b|\bNew France\b|\bNew Sweden\b|\bRussian America\b|\bSaint-Domingue\b|\bDanish West Indies\b|\bTranquebar\b|\bGerman (?:East|South West) Africa\b|\bIndochina\b")

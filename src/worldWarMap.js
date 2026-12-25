@@ -10,7 +10,7 @@ import {begin,free,read,shape,strength,vector,write,veil} from './vectorMap.js'
 // scripts/worldwars.py builds the borders in public/<id>, scripts/campaigns.py the campaigns.
 // With dated, public/<id>/stages.json tells who held which land on certain days, see heldLand.js.
 // With home it is a war at home: voyages wait for a closer view. There a state of side c is a county with a thin border
-// and a small name that appears close up. map.json can hold places too, see warPlaces.js. scripts/roses.py is an example of both.
+// and a small name that appears close up. A state of side n is only a name, as for the halves of a parted country. map.json can hold places too, see warPlaces.js. scripts/roses.py is an example of both.
 const tints={C:'#a5714a',E:'#5b8bd0',R:'#58a874',X:'#8f7466',J:'#dc9438',W:'#5b8bd0',S:'#d5605c',N:'#6fae58'}
 const neutral='#efe6c6',ink={border:'#5d4034',text:'#4a2c20',halo:'#fbf5e4'}
 export function worldWarMap(draw,id,start,dated,home){
@@ -42,6 +42,7 @@ export function worldWarMap(draw,id,start,dated,home){
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
     if(fade)states.forEach((s,i)=>{
+      if(s.side==='n')return
       const rings=(fine?detail[i]:s.rings).filter(seen)
       if(!rings.length)return
       const outline=()=>rings.forEach(ring)

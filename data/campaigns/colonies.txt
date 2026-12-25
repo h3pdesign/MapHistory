@@ -151,6 +151,7 @@ N l 1948 | Paratroopers to Yogyakarta | Fallschirmjäger nach Yogyakarta | 19 De
 L j 1948-1949 | Sudirman’s guerrilla march | Sudirmans Guerillamarsch | December 1948 – July 1949 | Dezember 1948 – Juli 1949 | Yogyakarta 110.365,-7.8; Kediri 112.02,-7.82; Pacitan 111.1,-8.2; Yogyakarta 110.365,-7.8
 
 = indochina | 1946-1954 | 105.8,18.5,9 | 1946–54 War for Indochina | 1946–54 Indochinakrieg
+again
 F s 1946 | Leclerc returns to Tonkin | Leclerc kehrt nach Tonkin zurück | February–March 1946 | Februar–März 1946 | Saigon 106.7,10.777; off Cape Varella 109.6,12.9; Gulf of Tonkin 107.6,18.8; Haiphong 106.75,20.8; Hanoi 105.85,21.03
 L a 1950 | Việt Minh on Route 4 | Việt Minh an der Route 4 | September–October 1950 | September–Oktober 1950 | Cao Bằng 106.26,22.67; Đông Khê 106.43,22.43; Thất Khê 106.47,22.25; Lạng Sơn 106.76,21.85
 F l 1953-1954 | Airlift to Dien Bien Phu | Luftbrücke nach Dien Bien Phu | November 1953 – May 1954 | November 1953 – Mai 1954 | Hanoi 105.85,21.03; Dien Bien Phu 103.016,21.386
