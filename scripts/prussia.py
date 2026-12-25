@@ -73,7 +73,7 @@ Grand Duchy of Kraków|Kraków|Krakau
 Grand Duchy of Lithuania|Lithuania|Litauen
 Habsburg Monarchy|Habsburg lands|Habsburgische Länder
 Holy Roman Empire Minor States|Holy Roman Empire|Heiliges Römisches Reich
-House of Ascania|Ascanian lands|Askanische Länder
+House of Ascania|Wettin lands|Wettinische Länder
 House of Habsburg|Austria|Österreich
 House of Jagiellon|Poland and Lithuania|Polen und Litauen
 Iberian Union|Spanish Netherlands|Spanische Niederlande
@@ -279,6 +279,10 @@ def parts(area, kind='Polygon'):
     # Two rounds, because a collection can hold multipolygons.
     return [p for p in shapely.get_parts(shapely.get_parts(area)) if p.geom_type == kind and not p.is_empty]
 def solid(area): return shapely.set_precision(unary_union(parts(shapely.make_valid(area))), 1e-6)
+def without(area, others):
+    """An area less those of the others that touch it."""
+    near = [other for other in others if other.intersects(area)]
+    return solid(area - unary_union(near)) if near else solid(area)
 def feature_list(name): return json.load(open(source / f'{name}.geojson'))['features']
 def pack(points, unit):
     flat, x, y = [], 0, 0
@@ -416,12 +420,12 @@ def build(job):
             if new.area > .015: split += [[solid(r[0] - new), *r[1:]], [new, '', '', (0, 0), 1]]
             else: split.append(r)
         rows = split
-    wide, loose, taken = [], [], Polygon()
+    wide, loose, earlier = [], [], []
     coarse = year < 1807
     # Where the sources disagree, narrow strips go to the neighbour with the longest common border.
     for n, r in enumerate(rows):
-        area = solid(r[0] - taken)
-        taken = solid(taken | r[0])
+        area = without(r[0], earlier)
+        earlier.append(r[0])
         slim = .012 if not coarse else .03
         body = solid(shapely.make_valid(area.buffer(-slim).buffer(slim * 1.15, quad_segs=2)) & area)
         body = unary_union([p for p in parts(body) if p.area > .004])
@@ -436,17 +440,18 @@ def build(job):
         near = [n for n, body in enumerate(bodies) if body.intersects(rim)]
         if near: shares[max(near, key=lambda n: common(rim, bodies[n]))].append(piece.buffer(1e-4, quad_segs=1))
     for item, share in zip(wide, shares): item[1] = solid(unary_union(share))
-    taken = Polygon()
-    for item in wide:
-        item[1] = solid(item[1] - taken)
-        taken = solid(taken | item[1])
+    for n, item in enumerate(wide): item[1] = without(item[1], [other for _, other in wide[:n]])
+    taken = solid(unary_union([area for _, area in wide]))
     # Carry every state over the coast, so that the finer coast can cut it, and close gaps between the sources.
     free = solid(land.simplify(.02).buffer(.07, quad_segs=1)) - taken
     for reach in (.06, .15, .4) if coarse else (.03, .08, .2):
+        gaps = []
         for item in wide:
-            gap = solid(item[1].simplify(.01).buffer(reach, quad_segs=1)) & free
-            free = solid(free - gap)
+            near = solid(item[1].simplify(.01).buffer(reach, quad_segs=1))
+            gap = without(near & solid(shapely.clip_by_rect(free, *near.bounds)), gaps)
+            gaps.append(gap)
             item[1] = solid(item[1] | gap)
+        free = solid(free - unary_union(gaps))
     if coarse:
         owners = [area for _, area in wide]
         shapely.prepare(owners)

@@ -89,3 +89,7 @@ HabCattaro 18.690 42.450 Bay of Cattaro · Kotor~Bucht von Cattaro · Kotor
 HabFeldkirch 9.597 47.240 Feldkirch
 HabBudaors 18.958 47.461 Budaörs
 HabMadeira -16.907 32.676 Monte, Madeira
+HabTeschen 18.627 49.750 Teschen · Cieszyn
+HabKrakow 19.940 50.061 Kraków~Krakau · Kraków
+HabSaintGermain 2.096 48.898 Château de Saint-Germain-en-Laye~Schloss Saint-Germain-en-Laye
+HabTrianon 2.105 48.815 Grand Trianon, Versailles
