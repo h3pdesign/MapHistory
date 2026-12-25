@@ -1,8 +1,10 @@
 # Names and stations on the maps of the Arctic and Antarctica, built by scripts/polar.py.
 # label  map | kind | rank | longitude | latitude | first year | last year | English~Deutsch
-#   kinds: sea, land, people, shelf. Rank 0 shows first, 2 only close up. Years only where the name has limits.
+#   kinds: sea, land, people, shelf, ice. Rank 0 shows first, 2 only close up, 3 and 4 in the closest views. Years only where the name has limits.
 # place  map | kind | rank | longitude | latitude | founded | closed | English~Deutsch
-#   kinds: r research, w whaling, hunting or hut, t town, d drifting station (start)
+#   kinds: r research, w whaling, hunting or hut, t town, m mine, d drifting station (start)
+# Svalbard: names and positions of fjords, glaciers and settlements from Overture Maps (OpenStreetMap, ODbL) and the Cruise
+# Handbook for Svalbard of the Norwegian Polar Institute, which gives the years too.
 # claim  antarctica | west | east | year | latitude of the arc | English~Deutsch
 # Peoples stand near the middle of their homelands, not at borders. Prehistoric cultures: National Museum of Denmark.
 arctic|sea|0|-150|80|||Arctic Ocean~Nordpolarmeer
@@ -21,7 +23,57 @@ arctic|sea|2|104.5|78|||Vilkitsky Strait~Wilkizkistraße
 arctic|sea|1|0|68.5|||Norwegian Sea~Europäisches Nordmeer
 arctic|sea|1|-85|60|||Hudson Bay
 arctic|land|0|-41|74.5|||Greenland~Grönland
-arctic|land|0|18|79|1596||Svalbard · Spitsbergen~Svalbard · Spitzbergen
+arctic|land|0|18|79|1596||Svalbard~Svalbard
+arctic|land|1|16.2|78.95|1596||Spitsbergen~Spitzbergen
+arctic|land|1|23.5|79.95|1600||Nordaustlandet
+arctic|land|2|22.9|77.8|1616||Edgeøya
+arctic|land|2|21.4|78.5|1689||Barentsøya
+arctic|land|2|11.12|78.55|1596||Prins Karls Forland
+arctic|land|2|32.5|80.12|1707||Kvitøya
+arctic|land|2|28.4|78.9|1600||Kong Karls Land
+arctic|land|2|25.1|76.57|1613||Hopen
+arctic|land|3|10.75|79.77|1600||Amsterdamøya
+arctic|land|3|10.95|79.68|1600||Danskøya
+arctic|land|3|12.12|78.985|1900||Blomstrandhalvøya
+arctic|land|3|15|79.5|1900||Andrée Land
+arctic|land|3|15.2|78.0|1900||Nordenskiöld Land
+arctic|land|3|12.9|78.6|1900||Oscar II Land
+arctic|land|3|18.5|78.45|1900||Sabine Land
+arctic|land|3|16.4|76.75|1900||Sørkapp Land
+arctic|land|3|14.7|77.3|1900||Wedel Jarlsberg Land
+arctic|land|3|21|80.7|1700||Sjuøyane
+arctic|land|3|14.5|80.02|1700||Moffen
+arctic|sea|2|14.9|78.28|1610||Isfjorden
+arctic|sea|2|18.6|79.55|1600||Hinlopenstretet
+arctic|sea|2|19.6|77.6|1851||Storfjorden
+arctic|sea|2|15.6|79.45|1600||Wijdefjorden
+arctic|sea|3|11.7|79.02|1610||Kongsfjorden
+arctic|sea|3|11.75|79.2|1600||Krossfjorden
+arctic|sea|3|14.2|77.65|1610||Bellsund
+arctic|sea|3|15.6|77.8|1610||Van Mijenfjorden
+arctic|sea|3|15.5|77.55|1620||Van Keulenfjorden
+arctic|sea|3|15.6|76.98|1610||Hornsund
+arctic|sea|3|13.7|79.7|1600||Woodfjorden
+arctic|sea|3|13.1|79.62|1600||Liefdefjorden
+arctic|sea|3|12.05|79.78|1600||Raudfjorden
+arctic|sea|3|11.5|78.6|1600||Forlandsundet
+arctic|sea|3|20.7|79.72|1827||Wahlenbergfjorden
+arctic|sea|3|21.5|78.24|1700||Freemansundet
+arctic|sea|4|11.05|79.565|1600||Magdalenefjorden
+arctic|sea|4|14.2|78.03|1610||Grønfjorden
+arctic|sea|4|15.55|78.255|1650||Adventfjorden
+arctic|sea|4|16.4|78.55|1870||Billefjorden
+arctic|sea|4|16.8|78.4|1870||Tempelfjorden
+arctic|ice|2|23.5|79.65|||Austfonna
+arctic|ice|3|20.8|80.0|||Vestfonna
+arctic|ice|3|16.6|79.57|||Åsgardfonna
+arctic|ice|3|17.5|79.75|||Valhallfonna
+arctic|ice|3|18.4|78.72|||Negribreen
+arctic|ice|3|17.6|78.85|||Lomonosovfonna
+arctic|ice|3|13.1|78.82|||Kongsvegen
+arctic|ice|4|13.2|78.92|||Kronebreen
+arctic|ice|4|17.1|78.69|||Nordenskiöldbreen
+arctic|ice|4|16.3|77.39|||Nathorstbreen
 arctic|land|0|55|80.7|1873||Franz Josef Land~Franz-Josef-Land
 arctic|land|0|57|74.2|||Novaya Zemlya~Nowaja Semlja
 arctic|land|0|97|79.6|1913||Severnaya Zemlya~Sewernaja Semlja
@@ -73,7 +125,30 @@ arctic|place|r|1|-16.67|81.6|1952||Station Nord
 arctic|place|r|2|-38.45|72.58|1989||Summit
 arctic|place|t|0|15.63|78.22|1906||Longyearbyen
 arctic|place|r|1|11.93|78.925|1916||Ny-Ålesund
-arctic|place|t|2|14.22|78.065|1932||Barentsburg
+arctic|place|t|2|14.22|78.065|1920||Barentsburg
+arctic|place|m|2|16.33|78.656|1910|1998|Pyramiden
+arctic|place|m|2|16.723|77.899|1910|2023|Svea · Sveagruva
+arctic|place|m|3|15.113|78.176|1919|1961|Grumant
+arctic|place|m|4|15.699|78.251|1917|1940|Hiorthhamn
+arctic|place|m|3|12.046|78.963|1911|1920|London · Ny-London
+arctic|place|m|4|16.733|78.637|1919|1921|Brucebyen
+arctic|place|m|4|16.05|78.528|1918|1939|Skansbukta
+arctic|place|m|2|19.213|74.478|1916|1925|Tunheim
+arctic|place|w|2|10.92|79.72|1636|1671|Virgohamna · Harlinger Kokerij
+arctic|place|w|3|11.55|79.852|1620|1700|Ytre Norskøya
+arctic|place|w|3|11.02|79.557|1612|1623|Gravneset
+arctic|place|w|3|14.72|77.54|1612|1640|Lægerneset
+arctic|place|w|3|15.87|76.945|1618|1650|Gåshamna
+arctic|place|w|4|13.79|78.083|1700|1852|Russekeila
+arctic|place|w|3|16.926|78.354|1924|1963|Fredheim
+arctic|place|w|3|23.15|77.28|1898|1970|Bjørneborg · Halvmåneøya
+arctic|place|r|3|15.697|78.479|1872|1883|Svenskhuset · Kapp Thordsen
+arctic|place|r|2|15.54|77.002|1957||Polish Polar Station · Hornsund~Polnische Polarstation · Hornsund
+arctic|place|r|3|18.27|80.05|1957|1958|Kinnvika
+arctic|place|r|2|22.52|80.049|1944|1945|Haudegen
+arctic|place|r|3|13.62|78.062|1933||Isfjord Radio
+arctic|place|r|2|19|74.504|1947||Bjørnøya Radio
+arctic|place|r|3|25.013|76.509|1947||Hopen Radio
 arctic|place|t|0|33.08|68.97|1916||Murmansk
 arctic|place|t|1|18.96|69.65|1794||Tromsø
 arctic|place|t|0|40.54|64.54|1584||Arkhangelsk~Archangelsk
