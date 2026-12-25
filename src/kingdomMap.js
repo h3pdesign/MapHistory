@@ -258,6 +258,8 @@ export function kingdomMap(draw,folder,close=folder,most=1){
   function places(ctx,view,boxes=[]){
     if(!map)return
     const {size,place,seen}=begin(ctx,view),{globe,w,h,years}=view,taken=boxes,german=Number(language==='de'),{state:{current},coarse}=scene(years,size>70),calm=map.sheets.length?calmed(size):0
+    // The picture that turns with the globe is wider than the view, but its names stand as close as when the map rests.
+    const across=w-2*(view.mx||0),most=140*w*h/across/(h-2*(view.my||0))
     campaigns.places(ctx,view,taken)
     ctx.save()
     ctx.globalAlpha=strength(view.alpha)
@@ -267,7 +269,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       ctx.textAlign='center';ctx.font=`600 ${letters}px ${serif}`
       if('letterSpacing' in ctx)ctx.letterSpacing=letters*.12+'px'
       // Among many small lands the larger ones get their names first.
-      const lands=map.sheets.length?[...current].sort((a,b)=>reachOf(coarse,b[3])-reachOf(coarse,a[3])):current,edge=Math.min(22,w/50)*calm
+      const lands=map.sheets.length?[...current].sort((a,b)=>reachOf(coarse,b[3])-reachOf(coarse,a[3])):current,edge=Math.min(22,across/50)*calm
       for(const [,,,units,en,de,lon,lat] of lands){
         // Where another map already says Florida, Florida (Spain) stays away.
         if(!en||view.cover?.has({points:[lon,lat]})||view.together&&[[en,de][german],[en,de][german].replace(/ \(.*\)$/,'')].some(n=>taken.named?.has(n)))continue
@@ -286,7 +288,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
       if('letterSpacing' in ctx)ctx.letterSpacing='0px'
     }
     let count=0
-    const room=Math.min(ROOM,w/40)*calm
+    const room=Math.min(ROOM,across/40)*calm
     ctx.textAlign='left'
     function label(p,x,y,r,type,colour,mark){
       const name=p.names[german],wide=ctx.measureText(name).width
@@ -301,7 +303,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
     // Names on top come first where space is short.
     function row(items,steps,site){
       for(const p of items){
-        if(count>=140||size<steps[p.rank]||!visible(p,years)||crowded(view,p,size))continue
+        if(count>=most||size<steps[p.rank]||!visible(p,years)||crowded(view,p,size))continue
         place(vectors(p,globe),0,at)
         const [x,y,z]=at
         if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
