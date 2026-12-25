@@ -4,6 +4,9 @@
 Usage: python3 scripts/mideast.py SOURCES
 SOURCES holds the GeoJSON files of Natural Earth (public domain, https://github.com/nvkelso/natural-earth-vector)
   ne_10m_admin_0_countries, ne_10m_admin_0_disputed_areas, ne_10m_admin_1_states_provinces, ne_10m_land, ne_10m_populated_places
+and levant.parquet, the country areas between 34.1° and 36.6° E, 29.2° and 34.8° N from Overture Maps (theme divisions,
+type division_area, OpenStreetMap, ODbL). They give Israel, the West Bank, Gaza, the Golan Heights, Jordan and Lebanon
+finer borders, among them the lines of 1949.
 
 It writes public/mideast in the format of scripts/empires.py. The lands of today are cut into pieces that never
 change, and each period joins them to the states of its time. Lines that no source file holds are drawn by hand from
@@ -19,6 +22,9 @@ from shapely.ops import unary_union
 
 root=Path(__file__).resolve().parents[1]
 WINDOW=box(19,8,71,47)
+# Around Israel, borders come from OpenStreetMap and stay finer than elsewhere.
+LEVANT=box(33.9,29,39.4,34.8)
+UNIT=10000
 out=root/'public/mideast'
 
 # Hand-drawn areas, west to east or clockwise, as longitude and latitude.
@@ -326,10 +332,24 @@ def cut(folder):
     golan=unary_union([disputed[n] for n in ('Golan Heights','UNDOF Zone','Shebaa Farms') if n!='UNDOF Zone'])
     countries['PSX']=countries['PSX'].union(east);countries['SYR']=countries['SYR'].union(golan)
     countries['ISR']=countries['ISR'].difference(unary_union([east,golan]))
+    # The codes of Overture Maps: XG Gaza, XW West Bank, XZ the strips between the lines of 1949 at Latrun, XH Golan Heights.
+    import pyarrow.parquet as pq
+    rows=pq.read_table(folder/'levant.parquet',columns=['subtype','class','country','geometry']).to_pylist()
+    fine={r['country']:shapely.make_valid(shapely.from_wkb(r['geometry'])) for r in rows if r['subtype']=='country' and r['class']=='land'}
+    golan=fine['XH']
+    provinces['PSX','Gaza Strip']=fine['XG']
+    # Without the hole at Mount Scopus, as above.
+    west=unary_union([Polygon(p.exterior) for p in parts(unary_union([fine[c] for c in ('XG','XW','XZ')]))])
+    whole={'ISR':fine['IL'].difference(west),'PSX':west,'JOR':fine['JO'],'LBN':fine['LB']}
+    fresh=unary_union(list(whole.values()))
+    for code,own in (('SYR',unary_union([fine['SY'],golan])),('EGY',fine['EG']),('SAU',fine['SA'])):
+        whole[code]=unary_union([countries[code].difference(LEVANT),own.intersection(LEVANT)]).difference(fresh)
+    fresh=unary_union(list(whole.values()))
+    countries={k:whole.get(k) or v.difference(fresh) for k,v in countries.items()}
     countries['EGY']=unary_union([countries['EGY'],disputed['Halayib Triangle'],disputed['Tiran and Sanafir Is.']])
     sinai=box(32.2,27.5,35.2,31.5).intersection(Polygon([(32.3,31.6),(35.2,31.6),(35.2,27.4),(34,27.4),(32.6,29.6),(32.57,29.95),(32.55,30.2),(32.35,30.35),(32.31,30.7),(32.33,31.2)]))
     hand={k:Polygon(v).buffer(0) for k,v in HAND.items()}
-    hand|={'GOLAN':golan.buffer(.002),'SINAI':sinai,'canal&SINAI':hand['canal'].intersection(sinai),'west&SINAI':hand['west'].intersection(sinai)}
+    hand|={'GOLAN':golan,'SINAI':sinai,'canal&SINAI':hand['canal'].intersection(sinai),'west&SINAI':hand['west'].intersection(sinai)}
     found,used=[],Polygon()
     for name,codes,limit in PIECES:
         area=unary_union([countries[c] for c in codes.split() if c in countries])
@@ -349,7 +369,11 @@ def cut(folder):
             entry[1]=unary_union([entry[1],gain])
         used=unary_union([a for _,a in found])
     cover=[unary_union(parts(shapely.set_precision(a,1e-5))) for _,a in found]
-    cover=shapely.coverage_simplify(cover,.004)
+    # The two parts share the straight edges of the box, which do not change.
+    def side(areas,step):return shapely.coverage_simplify([shapely.MultiPolygon(parts(a)) for a in areas],step)
+    near=side([a.intersection(LEVANT) for a in cover],.0007)
+    far=side([a.difference(LEVANT) for a in cover],.004)
+    cover=[unary_union([a,b]) for a,b in zip(near,far)]
     return {name:area for (name,_),area in zip(found,cover)},land
 
 def middle(area,land):
@@ -380,7 +404,7 @@ def main(folder):
             taken=Counter(t for t,a in done if a.intersects(near))
             shade=min(range(4),key=lambda t:taken[t]);done.append((shade,area))
             spot=middle(area,rough)
-            shapes=[known.setdefault(tuple(r),len(known)) for r in rings(area,1000,1e-4)]
+            shapes=[known.setdefault(tuple(r),len(known)) for r in rings(area,UNIT,1e-4)]
             rows.append([en,de,round(spot[0],2),round(spot[1],2),kind,shade,shapes])
         # Held lands lie over the states.
         rows.sort(key=lambda r:(r[4]>3,r[4]))
@@ -394,7 +418,7 @@ def main(folder):
         x,y=map(float,at[0].split(',')) if at else towns[en]
         places.append([int(rank),round(x,3),round(y,3),en,'' if de==en else de,'','',kind])
     out.mkdir(exist_ok=True)
-    for name,data in (('map',dict(unit=1000,land=rings(rough,1000,.0015),shapes=[list(r) for r in known],periods=periods,places=places)),
+    for name,data in (('map',dict(unit=UNIT,land=rings(rough,UNIT,.0015),shapes=[list(r) for r in known],periods=periods,places=places)),
                       ('detail',dict(land=rings(land.simplify(.002),10000,.0001)))):
         text=json.dumps(data,ensure_ascii=False,separators=(',',':'))
         (out/(name+'.json')).write_text(text+'\n')
