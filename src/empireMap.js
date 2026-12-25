@@ -49,7 +49,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
       map={
         land:data.land.map(r=>shape(r,1000)),
         periods:data.periods.map(p=>({...p,
-          cover:p.cover?.length?{...area(p.cover.map(r=>shape(r,1000))),plain:true}:null,
+          cover:p.cover?.length?{...area(p.cover.map(r=>shape(r,100))),plain:true}:null,
           realms:p.realms.map(([en,de,lon,lat,kind,tint,rings])=>{
             const shapes=rings.map(r=>shared?shared[r]:shape(r,1000))
             return {name:[en,de],kind,tint,rings:shapes,points:[lon,lat],reach:Math.max(0,...shapes.map(r=>r.reach))}

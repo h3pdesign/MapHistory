@@ -102,6 +102,8 @@ Principality of Wallachia|Wallachia|Walachei|25.3,44.5
 Principality of Moldavia|Moldavia|Moldau|27.3,47
 Principality of Theodoro||
 Kingdom of Cyprus|Cyprus|Zypern|33.1,35.05
+Knights Hospitaller|Knights Hospitaller|Johanniterorden|28,36.25
+Duchy of the Archipelago|Naxos|Naxos|25.5,37
 Beylik of Menteshe|Menteshe|Mentesche|28.4,37.2
 Beylik of Aydin|Aydin|Aydın|27.8,37.9
 Beylik of Saruhan|Saruhan|Saruhan|27.9,38.7

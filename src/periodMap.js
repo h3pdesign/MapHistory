@@ -107,7 +107,7 @@ export function periodMap(draw,{maps,prepare,release}){
   }
   // Every map in view that has arrived, with its own view.
   function found(ctx,view){
-    const {seen,size}=begin(ctx,view),list=[]
+    const {seen,size:scale}=begin(ctx,view),list=[]
     for(const {map,whole,years} of shown){
       if(!inView(map,seen,view.globe))continue
       let layer

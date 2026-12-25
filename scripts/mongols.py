@@ -84,6 +84,8 @@ Durrani Empire|Afghans (Durrani)|Afghanen (Durrani)|9|
 Qara Qoyunlu|Qara Qoyunlu|Kara Koyunlu|7|
 Aq Qoyunlu|Aq Qoyunlu|Ak Koyunlu|9|
 Beylik of Karaman|Karaman|Karaman|5|
+Eretnids|Eretnids|Eretniden|8|
+Artuqids|Artuqids|Artuqiden|7|
 Mughal Empire|Mughal Empire|Mogulreich|6|
 Sur Empire|Sur Empire|Suriden|6|
 Maratha Empire|Marathas|Marathen|7|

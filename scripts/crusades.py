@@ -371,8 +371,6 @@ def period(job):
         if p['Name'] in CRUSADERS:lost.append(whole);continue
         for name,area in neighbour(p['Name'],whole,year):
             if area.is_empty:continue
-            # The source adds central and eastern Anatolia too early.
-            if name=='Ottoman Empire' and year<1395:area=area.intersection(box(20,34,33.2,46))
             label=OWN.get(name) or KNOWN.get(name) or next(((en,de,0) for pattern,en,de in JOIN if re.search(pattern,name)),(name,'',9))
             found[label if label[2]>3 and name in OWN else (*label[:2],9 if label[2]==9 else 0)].append(area)
     hole=unary_union(lost).difference(unary_union([a for shapes in found.values() for a in shapes])) if lost else Polygon()
