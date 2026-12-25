@@ -35,9 +35,9 @@ def degrees(v):
 def angle(a,b):
     return np.arctan2(np.linalg.norm(np.cross(a,b)),a@b)
 
-def arcs(points):
+def arcs(points,steps=8):
     """The great circles between points, as close points."""
-    t = np.linspace(0,1,9)[:-1,None]
+    t = np.linspace(0,1,steps+1)[:-1,None]
     line = np.concatenate([a+(b-a)*t for a,b in zip(points,points[1:])]+[points[-1:]])
     return degrees(line/np.linalg.norm(line,axis=1)[:,None])
 

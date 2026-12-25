@@ -45,7 +45,8 @@ export const during=(year,[first,last])=>first<=year&&year<=last
 export const holder=(owners,year)=>owners.find(([,first,last])=>during(year,[first,last]))?.[0]
 
 // leads is a box [west,south,east,north] in which the possessions lead over the neighbours of other maps, see cover.js.
-export function colonialMap(draw,folder,{leads}={}){
+// until gives the pixels per degree from which another map draws the posts, with their sites.
+export function colonialMap(draw,folder,{leads,until=Infinity}={}){
   const at=[0,0,0],hidden=new Set(),campaigns=campaignMap(draw,folder,MOST,hidden)
   const batches=new Map(),led={}
   let map,loading,note,noted,rows,fine
@@ -184,6 +185,7 @@ export function colonialMap(draw,folder,{leads}={}){
     ctx.textBaseline='middle';ctx.lineJoin='round'
     let named=0
     function posts(low,high){
+      if((view.together?size/4:size)>=until)return
       ctx.textAlign='left'
       for(const p of map.posts){
         if(p.rank<low||p.rank>high||size<steps[p.rank]||p.extra&&view.together||crowded(view,p,size))continue

@@ -18,7 +18,7 @@ O s 1791 | Keōua to Puʻukoholā | Keōua zum Puʻukoholā | 1791 | 1791 | Kaʻ
 = conquest | 1790-1795 | -156.8,20.7,42 | 1790–95 Conquest of the islands | 1790–95 Eroberung der Inseln
 K s 1790 | To Maui and Kepaniwai | Nach Maui und Kepaniwai | 1790 | 1790 | Kohala -155.9,20.25; Hāna -155.97,20.76; Hāmākualoa -156.3,20.95; Kahului -156.47,20.905
 K a 1790 | Into the ʻĪao valley | In das ʻĪao-Tal | 1790 | 1790 | Kahului -156.47,20.895; Wailuku -156.503,20.888; Kepaniwai -156.545,20.881
-O s 1791 | Fleet of Kahekili to Hawaii | Kahekilis Flotte nach Hawaii | 1791 | 1791 | Oʻahu -157.8,21.25; -156.95,20.8; Hāna -155.97,20.74; Waipiʻo -155.59,20.125; Waimanu -155.63,20.155
+O s 1791 | Fleet of Kahekili to Hawaii | Kahekilis Flotte nach Hawaii | 1791 | 1791 | Oʻahu -157.8,21.25; Hāna -155.97,20.74; Waipiʻo -155.585,20.14; Waimanu -155.615,20.17
 K s 1795 | The great fleet to Oʻahu | Die große Flotte nach Oʻahu | February–April 1795 | Februar–April 1795 | Kohala -155.92,20.23; -156.3,20.55; Lāhainā -156.69,20.87; Kaunakakai -157.03,21.07; -157.4,21.12; Waiʻalae -157.78,21.265
 K a 1795 | Up the Nuʻuanu valley | Das Nuʻuanu-Tal hinauf | April 1795 | April 1795 | Waiʻalae -157.78,21.27; Puʻuiwa -157.845,21.332; Laʻimi -157.832,21.345; Nuʻuanu Pali -157.793,21.367
 = kuamoo | 1819 | -155.95,19.57,900 | 1819 The last fight for the old gods | 1819 Der letzte Kampf für die alten Götter
@@ -30,4 +30,4 @@ R a 1824 | Humehume attacks the fort | Humehume greift das Fort an | 8 August 18
 M s 1819-1820 | The Thaddeus from Boston | Die Thaddeus aus Boston | 23 October 1819 – April 1820 | 23. Oktober 1819 – April 1820 | Boston -70.8,42.3; -40,20; -32,-15; -55,-48; Cape Horn -67.3,-56.8; -90,-45; -120,-10; Kailua -156.02,19.62
 W s 1852 | First contract workers from China | Erste Vertragsarbeiter aus China | 1852 | 1852 | Xiamen -241.8,24.4; -230,27; -200,28; Honolulu -157.87,21.27
 W s 1868 | The Scioto from Yokohama | Die Scioto aus Yokohama | May–June 1868 | Mai–Juni 1868 | Yokohama -220.3,35.2; -200,33; -175,28; Honolulu -157.87,21.27
-+ ww2/pacific1941:1 | 1941 | 180,33,2.2 | 1941 To Pearl Harbor | 1941 Nach Pearl Harbor
++ ww2/pacific1941:1,20 | 1941 | 180,33,2.2 | 1941 To Pearl Harbor | 1941 Nach Pearl Harbor
