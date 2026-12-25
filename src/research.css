@@ -1,4 +1,4 @@
-#research{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#fff;color:#191919;font-size:12.5px;--line:#d9dcde;--accent:#33506b}
+#research{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:var(--surface);color:var(--text);font-size:12.5px;--line:light-dark(#d9dcde,#32403c);--accent:light-dark(#33506b,#a9c4dd);--fill:light-dark(#33506b,#44688a)}
 #research[open]{display:grid;grid-template:52px minmax(0,1fr) 138px/232px minmax(0,1fr) 316px}
 #research [hidden]{display:none!important}
 #research header{grid-column:1/-1;height:auto;padding:0 14px;gap:10px;border-bottom:1px solid var(--line);display:flex}
@@ -9,11 +9,11 @@
 #research .tint{display:block;width:100%;height:auto;margin:2px 0 6px}
 #research .tonePicker{margin:0 0 8px}
 #research [data-id=locator] svg{display:block;width:100%;height:auto}
-#research button,#research summary,#research select,#research input[type=search]{border:1px solid #c6cbcf;border-radius:3px;height:30px;padding:0 10px;font-size:12.5px;font-weight:500;background-color:#fff;color:#191919}
-#research button:hover,#research summary:hover{background:#eef1f3;color:#191919}
+#research button,#research summary,#research select,#research input[type=search]{border:1px solid light-dark(#c6cbcf,var(--edge));border-radius:3px;height:30px;padding:0 10px;font-size:12.5px;font-weight:500;background-color:var(--surface);color:var(--text)}
+#research button:hover,#research summary:hover{background:light-dark(#eef1f3,var(--sunken));color:var(--text)}
 #research button:focus-visible,#research select:focus-visible,#research input:focus-visible,#research summary:focus-visible,#research svg:focus-visible{outline:2px solid #2a78d6;outline-offset:1px}
 #research button svg,#research summary svg{width:15px;height:15px}
-#research button[aria-pressed=true]{background:#e8edf1;border-color:var(--accent);color:var(--accent);font-weight:650}
+#research button[aria-pressed=true]{background:light-dark(#e8edf1,var(--sunken));border-color:var(--accent);color:var(--accent);font-weight:650}
 #research header button,#research summary{white-space:nowrap}
 #research header select{width:auto;max-width:360px;min-width:0}
 #research svg:focus:not(:focus-visible){outline:0}
@@ -24,59 +24,62 @@
 #research .menu{position:relative}
 #research summary{display:flex;align-items:center;gap:7px;cursor:pointer;list-style:none}
 #research summary::-webkit-details-marker{display:none}
-#research .menu>div{position:absolute;right:0;top:34px;z-index:5;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px #0002;display:grid;min-width:190px}
+#research .menu>div{position:absolute;right:0;top:34px;z-index:5;background:var(--surface);border:1px solid var(--line);box-shadow:0 4px 14px #0002;display:grid;min-width:190px}
 #research .menu>div button{border:0;border-radius:0;justify-content:flex-start;height:34px}
-#research aside{position:static;width:auto;max-height:none;overflow:auto;background:#fff;scrollbar-width:thin}
+#research aside{position:static;width:auto;max-height:none;overflow:auto;background:var(--surface);scrollbar-width:thin}
 #research .controls{border-right:1px solid var(--line)}
 #research .controls section{padding:14px;border:0;border-bottom:1px solid var(--line)}
-#research label{display:flex;align-items:center;gap:6px;min-height:0;margin:12px 0 5px;font-size:12px;font-weight:400;color:#444}
-#research label.check{margin:0;min-height:26px;font-size:12.5px;color:#191919}
-#research label.check span{margin-left:auto;color:#666;font-variant-numeric:tabular-nums}
+#research label{display:flex;align-items:center;gap:6px;min-height:0;margin:12px 0 5px;font-size:12px;font-weight:400;color:light-dark(#444,var(--muted))}
+#research label.check{margin:0;min-height:26px;font-size:12.5px;color:var(--text)}
+#research label.check span{margin-left:auto;color:light-dark(#666,var(--muted));font-variant-numeric:tabular-nums}
 #research input[type=checkbox]{appearance:auto;width:14px;height:14px;margin:0;padding:0;accent-color:var(--accent);background:none}
 #research input[type=checkbox]:before{display:none}
 #research input[type=range]{appearance:auto;background:none;height:18px;margin:0;accent-color:var(--accent)}
 #research .controls select{width:100%}
-#research output{background:none;color:#191919;padding:0;font-weight:500}
+#research output{background:none;color:var(--text);padding:0;font-weight:500}
 #research .glyph{width:auto;height:18px;flex:none;stroke-width:1}
 #research [data-id=weightKey] span,#research [data-id=edgeKey] span{display:flex;align-items:center;gap:7px;min-height:22px}
-#research p{color:#555;line-height:1.5;margin:10px 0 0;font-size:12px}
+#research p{color:light-dark(#555,var(--muted));line-height:1.5;margin:10px 0 0;font-size:12px}
 #research .stage{position:relative;overflow:hidden;min-width:0}
 #research .stage>canvas{position:absolute}
 #research .stage>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;cursor:grab;stroke-width:1}
 #research .stage>svg:active{cursor:grabbing}
 #research .zoom{position:absolute;right:26px;bottom:44px;display:grid}
 #research .zoom button{width:30px;padding:0;border-radius:0;margin-top:-1px}
-#research .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #9aa0a5;padding:7px 9px;max-width:260px;line-height:1.45;font-size:12px;z-index:2}
+#research .tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid light-dark(#9aa0a5,var(--edge));padding:7px 9px;max-width:260px;line-height:1.45;font-size:12px;z-index:2}
 #research .tip b{display:block;font-weight:600}
 #research .notice{position:absolute;left:50%;top:30px;transform:translateX(-50%);background:#191919;color:#fff;padding:9px 14px;border-radius:3px;max-width:80%;z-index:3}
 #research .inspector{border-left:1px solid var(--line)}
-#research .tabs{display:flex;position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:1}
+#research .tabs{display:flex;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);z-index:1}
 #research .tabs button{flex:1;border:0;border-radius:0;height:36px;padding:0 4px}
-#research [role=tab][aria-selected=true]{background:#fff;color:#191919;box-shadow:inset 0 -2px var(--accent);font-weight:650}
+#research [role=tab][aria-selected=true]{background:var(--surface);color:var(--text);box-shadow:inset 0 -2px var(--accent);font-weight:650}
 #research [role=tabpanel]{padding:14px}
 #research [role=tabpanel] h2:not(:first-child){margin-top:20px}
 #research [role=tabpanel] input{width:100%;margin-bottom:8px}
 #research table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.4}
-#research th,#research td{text-align:left;vertical-align:top;padding:5px 0;border-bottom:1px solid #eceeef;overflow-wrap:anywhere}
-#research th{font-weight:500;color:#666}
+#research th,#research td{text-align:left;vertical-align:top;padding:5px 0;border-bottom:1px solid light-dark(#eceeef,var(--line));overflow-wrap:anywhere}
+#research th{font-weight:500;color:light-dark(#666,var(--muted))}
 #research .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:10px}
 #research td button{border:0;height:auto;padding:0;font-size:12px;font-weight:400;text-align:left;justify-content:flex-start;gap:5px}
 #research td button:hover{background:none;text-decoration:underline}
 #research dl{margin:0;display:grid;grid-template-columns:86px 1fr;gap:6px 8px;line-height:1.45}
-#research dt{color:#666}
+#research dt{color:light-dark(#666,var(--muted))}
 #research dd{margin:0;overflow-wrap:anywhere}
-#research small{color:#666;font-size:11px}
+#research small{color:light-dark(#666,var(--muted));font-size:11px}
 #research ul{margin:0;padding-left:16px;line-height:1.5}
 #research li{margin-bottom:7px;overflow-wrap:anywhere}
-#research a{color:#1b5fa8}
+#research a{color:light-dark(#1b5fa8,#8fc0f2)}
 #research .close{float:right;width:26px;height:26px;padding:0}
 #research .spark{width:100%;height:auto}
 #research footer{grid-column:1/-1;border-top:1px solid var(--line);display:grid;grid-template-rows:42px 1fr;min-width:0}
 #research .time{display:flex;align-items:center;gap:6px;padding:0 14px}
 #research .time button{height:28px;padding:0 8px}
 #research .time strong{min-width:150px;margin-left:8px;font-weight:650;font-variant-numeric:tabular-nums}
-#research .time span{margin-left:auto;color:#666}
+#research .time span{margin-left:auto;color:light-dark(#666,var(--muted))}
 #research [data-id=chart]{width:100%;height:100%;cursor:pointer;stroke-width:1}
+/* Maps and diagrams are drawn in dark ink, as in print, and keep their white paper. */
+#research :is(.stage,.glyph,.range,.tint,.spark,[data-id=chart],[data-id=locator] svg){background:#fff}
+@media(prefers-color-scheme:dark){#research :is(.glyph,.range,.tint,.spark){border-radius:3px;padding:1px 3px}}
 @media(max-width:1050px){
   #research[open]{grid-template-columns:200px minmax(0,1fr) 260px}
 }

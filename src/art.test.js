@@ -29,3 +29,9 @@ test('recordings on the pages of musicians exist',async()=>{
   const known=new Set(JSON.parse(await readFile(new URL('./pieces.json',import.meta.url))).map(p=>p.id))
   for(const p of Object.values(people))for(const id of p.listen||[])assert.ok(known.has(id),id)
 })
+test('every person names a source, and teachers are people of the collection',()=>{
+  for(const [key,p] of Object.entries(people)){
+    if(!key.startsWith('anon-'))assert.match(p.src,/^https:\/\//,key)
+    assert.ok((p.by||[]).every(id=>people[id]&&id!==key),key)
+  }
+})

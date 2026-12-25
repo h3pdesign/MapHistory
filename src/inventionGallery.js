@@ -8,35 +8,54 @@ function withPictures(rows,inventions,normalize){
   const known=new Map(rows.filter(r=>r[2].includes('9')).map(row=>[row[0]+row[9],row]))
   return inventions.flatMap(([year,name,file,subject,names])=>{
     const row=known.get(year+name)
-    return row?[{row,subject,words:row.text+' '+normalize(names),src:'./inventions/'+(/^us\d/.test(file)?file:file.replace('.webp','.svg'))}]:[]
+    return row?[{row,subject,names:[row[7],row[8]],words:row.text+' '+normalize(names),src:'./inventions/'+(/^us\d/.test(file)?file:file.replace('.webp','.svg'))}]:[]
   })
 }
-// All inventions as a wall of drawings. One opens large, with its text, and leads to the next.
-export function inventionGallery(host,{records,t,make,title,date,place,normalize,note,show}){
+const json=name=>fetch('./'+name+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(name);return r.json()})
+const commons=file=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)
+// Titles of the three walls, and what stands beside their number.
+const walls={
+  inventions:['Inventions','Erfindungen','inventions','Erfindungen'],
+  inventors:['Inventors','Erfinder','inventors and industrialists','Erfinder und Industrielle'],
+  fairs:['World’s fairs','Weltausstellungen','world’s fairs','Weltausstellungen']
+}
+// Inventions as a wall of drawings, inventors as one of portraits and the world's fairs as one of views. An item opens
+// large, with its text, and leads to the next and to items of the other walls.
+export function inventionGallery(host,{records,t,make,title,date,place,line,normalize,note,show,person}){
   const el=make('dialog')
   el.className='inventionGallery'
   el.tabIndex=-1
   el.innerHTML=`<header><button data-all></button><h2></h2><span role="status"></span><button data-close></button></header>
+    <div class="campaigns galleryTabs" role="group"></div>
     <div class="galleryTools"><input type="search"><select></select><div class="campaigns" role="group"></div></div>
     <div class="galleryWall"></div>
     <div class="galleryOne placeBody" tabindex="-1" hidden><section></section></div>
     <footer hidden><button data-by="-1"></button><button data-map></button><button data-by="1"></button></footer>`
   host.append(el)
-  const q=s=>el.querySelector(s),wall=q('.galleryWall'),one=q('.galleryOne'),foot=q('footer'),search=q('input'),chips=q('.campaigns'),subject=q('select'),status=q('[role=status]')
-  let items,subjects,periods,found=[],current=null,period=null,language=null
+  const q=s=>el.querySelector(s),wall=q('.galleryWall'),one=q('.galleryOne'),foot=q('footer'),search=q('input'),tabs=q('.galleryTabs'),chips=q('.galleryTools .campaigns'),subject=q('select'),status=q('[role=status]')
+  let rows,wallOf='inventions',items,subjects,periods,found=[],current=null,period=null,language=null,ready={},trail=[]
   function filter(){
     const terms=normalize(search.value.trim()).split(/\s+/)
     found=items.filter(({row,tile,words,subject:id})=>!(tile.hidden=!((!period||row[0]>=(period[0]??-Infinity)&&row[0]<=(period[1]??Infinity))&&(!subject.value||id===subject.value)&&terms.every(w=>words.includes(w)))))
-    status.textContent=found.length+' '+t('inventions','Erfindungen')
+    status.textContent=found.length+' '+t(...walls[wallOf].slice(2))
   }
   function labels(){
-    q('h2').textContent=t('All inventions','Alle Erfindungen')
+    q('h2').textContent=t(...walls[wallOf])
+    tabs.setAttribute('aria-label',t('Inventions and inventors','Erfindungen und Erfinder'))
+    tabs.replaceChildren(...Object.entries(walls).map(([id,name])=>{
+      const b=make('button',t(...name))
+      b.setAttribute('aria-pressed',id===wallOf)
+      b.onclick=()=>enter(id).then(overview).catch(console.error)
+      return b
+    }))
     search.placeholder=t('Search','Suchen')
     search.setAttribute('aria-label',t('Invention, person or place','Erfindung, Person oder Ort'))
     const chosen=subject.value
     subject.setAttribute('aria-label',t('Subject','Gebiet'))
     subject.replaceChildren(new Option(t('All subjects','Alle Gebiete'),''),...subjects.map(([id,...names])=>new Option(t(...names)+' · '+items.filter(i=>i.subject===id).length,id)))
     subject.value=chosen
+    subject.hidden=!subjects.length
+    chips.hidden=!periods.length
     chips.setAttribute('aria-label',t('Period','Zeitraum'))
     chips.replaceChildren(...[null,...periods].map(p=>{
       const b=make('button',p?t(p[2],p[3]):t('All years','Alle Jahre'))
@@ -49,26 +68,142 @@ export function inventionGallery(host,{records,t,make,title,date,place,normalize
       }
       return b
     }))
-    q('[data-all]').replaceChildren(createElement(LayoutGrid),t('All','Alle'))
     q('[data-map]').replaceChildren(createElement(MapPin),t('Show on the map','Auf der Karte zeigen'))
     q('[data-by="-1"]').replaceChildren(createElement(ChevronLeft),t('Previous','Zurück'))
     q('[data-by="1"]').replaceChildren(t('Next','Weiter'),createElement(ChevronRight))
     q('[data-close]').replaceChildren(createElement(X))
     q('[data-close]').setAttribute('aria-label',t('Close','Schließen'))
     wall.replaceChildren(...items.map(item=>{
-      const b=item.tile=make('button'),img=Object.assign(new Image(),{loading:'lazy',decoding:'async',alt:'',width:240,height:150})
-      img.src=item.src
-      b.append(img,make('strong',title(item.row)),make('small',date(item.row)+' · '+place(item.row)))
-      b.onclick=()=>open(item)
+      const b=item.tile=make('button'),img=item.src?Object.assign(new Image(),{loading:'lazy',decoding:'async',alt:'',width:240,height:150}):make('span')
+      if(item.src)img.src=item.src
+      else img.className='noPicture'
+      b.append(img,make('strong',t(...item.names)),make('small',item.about?item.about():date(item.row)+' · '+place(item.row)))
+      b.onclick=()=>{trail=[];open(item)}
       return b
     }))
+    wall.className='galleryWall '+wallOf
     filter()
+  }
+  // The inventors with their life, and the fairs with their events. scripts/inventors.py builds both.
+  const load={
+    async inventions(){
+      const data=await json('inventions/browse')
+      return {subjects:data.subjects,periods:data.periods,items:withPictures(rows,data.inventions,normalize)}
+    },
+    async inventors(){
+      ready.inventions??=await load.inventions()
+      const data=await json('inventors/map'),list=data.people.map((p,i)=>({row:[p[6]],i,person:p,subject:String(p[1]),names:p.slice(4,6),
+        about:()=>p[6]+'–'+p[7]+' · '+t(...data.groups[p[1]].slice(1)),
+        src:data.pictures[p[0]]&&'./art/people/'+p[0]+'.webp',
+        words:normalize([...p.slice(4,10),...data.works.filter(w=>w[9].includes(i)).flatMap(w=>w.slice(7,9)),...p[10].flatMap(([at])=>data.places[at].slice(2))].join(' '))}))
+      return {data,subjects:data.groups.map(([,...names],i)=>[String(i),...names]),periods:[],items:list}
+    },
+    async fairs(){
+      const known=new Map(rows.map(row=>[row[0]+row[9],row]))
+      return {subjects:[],periods:[],items:(await json('inventors/fairs')).flatMap(([year,name,en,de,first,last,millions,picture])=>{
+        const row=known.get(year+name)
+        return row?[{row,names:[en,de],first,last,millions,picture,src:picture&&'./inventors/'+picture[0]+'.webp',words:row.text+' '+normalize(en+' '+de),
+          about:()=>millions?t(millions+' million visits',String(millions).replace('.',',')+' Mio. Besuche'):place(row)}]:[]
+      })}
+    }
+  }
+  async function enter(id){
+    rows??=await records()
+    const next=ready[id]??=await load[id]()
+    if(items===next.items)return
+    wallOf=id
+    ;({items,subjects,periods}=next)
+    period=null
+    search.value=''
+    labels()
+    subject.value=''
+    filter()
+    wall.scrollTop=0
+  }
+  const link=(text,href)=>Object.assign(make('a',text),{href,target:'_blank',rel:'noopener'})
+  function figure(src,credit,name){
+    const [file,author,licence,address]=credit,box=make('figure'),words=make('figcaption')
+    box.className='inventionDrawing galleryPhoto'
+    words.append(author?author+' · ':'',link(licence==='Public domain'?t(licence,'Gemeinfrei'):licence,address||commons(file)),' · ',link('Wikimedia Commons ↗︎',commons(file)))
+    box.append(Object.assign(new Image(),{alt:name,src}),words)
+    return box
+  }
+  // Leads to an item of any wall and remembers the way back, or shows an event without a picture on the map.
+  async function follow(id,find,row){
+    const from=[wallOf,current],back=trail
+    if(row&&!row[2].includes(id==='inventions'?'9':'ŷ'))return show(row)
+    await enter(id)
+    const item=items.find(find)
+    if(!item)return row&&show(row)
+    trail=[...back,from]
+    open(item)
+  }
+  const followRow=row=>follow(row[2].includes('9')?'inventions':'fairs',item=>item.row===row,row)
+  // The page of a person: portrait beside the life, the inventions with drawings, works, links and stations.
+  function life(section,{i,person:[key,group,,,en,de,born,died,english,german,homes]}){
+    const {data}=ready.inventors,name=t(en,de),known=new Map(rows.map(row=>[row[0]+row[9],row])),drawings=new Map(ready.inventions.items.map(item=>[item.row,item.src]))
+    const text=make('div'),side=make('div'),mine=data.meetings.filter(m=>m[1].includes(i))
+    const part=(host,head,className,children)=>{
+      if(!children.length)return
+      const box=make('section')
+      box.className=className
+      box.append(make('h3',head),...children)
+      host.append(box)
+    }
+    const action=(words,icon,act)=>{
+      const b=make('button')
+      b.append(createElement(icon),words)
+      b.onclick=act
+      return b
+    }
+    // One line of the life: year, picture, title, text and where it leads.
+    const entry=(when,heading,about,src,button)=>{
+      const box=make('div'),words=make('div')
+      words.append(make('strong',heading),make('p',about),button)
+      box.append(make('span',when),words)
+      if(src)box.append(Object.assign(new Image(),{loading:'lazy',alt:'',src}))
+      return box
+    }
+    section.className='lifePage'
+    section.style.setProperty('--tone',data.groups[group][0])
+    if(data.pictures[key])side.append(figure('./art/people/'+key+'.webp',data.pictures[key],name))
+    else side.append(make('small',t('No portrait with a clear licence was found.','Kein Bildnis mit klarer Lizenz gefunden.')))
+    part(side,t('Stations','Stationen'),'lifeStations',homes.map(([at,a,b])=>{
+      const line=make('div')
+      line.append(make('span',a===b?a:a+'–'+b),t(...data.places[at].slice(2)))
+      return line
+    }))
+    text.append(make('small',born+' – '+died+' · '+t(...data.groups[group].slice(1))),make('h2',name),make('p',t(english,german)))
+    part(text,t('Inventions and events','Erfindungen und Ereignisse'),'lifeEntries',mine.filter(m=>known.has(m[0]+m[4])).map(m=>{
+      const row=known.get(m[0]+m[4]),drawn=drawings.get(row)
+      return entry(m[0],t(m[4],m[5]),t(m[6],m[7]),drawn,drawn?action(t('About the invention','Zur Erfindung'),ChevronRight,()=>followRow(row)):action(t('Show on the map','Auf der Karte zeigen'),MapPin,()=>show(row)))
+    }))
+    part(text,t('Workshops, works and laboratories','Werkstätten, Werke und Labore'),'lifeEntries',data.works.filter(w=>w[9].includes(i)).map(w=>
+      entry(w[2]+(w[3]?'–'+w[3]:' –'),t(w[7],w[8]),t(w[10],w[11]),null,action(t('Show on the map','Auf der Karte zeigen'),MapPin,()=>person(key,w)))))
+    part(text,t('Linked with','Verbunden mit'),'lifeLinks',mine.filter(m=>!known.has(m[0]+m[4])).map(m=>{
+      const other=data.people[m[1].find(n=>n!==i)],b=make('button'),words=make('span'),src=data.pictures[other[0]]
+      words.append(make('strong',t(other[4],other[5])),make('small',t(m[4],m[5]).split(' · ').at(-1)+' · '+m[0]),make('small',t(m[6],m[7])))
+      b.append(src?Object.assign(new Image(),{loading:'lazy',alt:'',src:'./art/people/'+other[0]+'.webp'}):make('i'),words)
+      b.onclick=()=>follow('inventors',item=>item.person===other)
+      return b
+    }))
+    part(text,t('Sources','Quellen'),'lifeSources',data.sources[key].map(([words,url])=>url?link(words+' ↗︎',url):make('small',words)))
+    section.append(side,text)
+  }
+  async function fair(section,item){
+    await note(section,item.row,followRow)
+    if(!section.isConnected)return
+    const day=value=>new Date(value+'T12:00').toLocaleDateString(t('en-GB','de-DE'),{day:'numeric',month:'long',year:'numeric'})
+    section.querySelector('h2').after(make('small',day(item.first)+' – '+day(item.last)+(item.millions?' · '+item.about():'')))
+    if(item.picture)section.querySelector('p').before(figure(item.src,item.picture.slice(1),t(...item.names)))
   }
   function open(item){
     if(!item)return
     current=item
     const i=found.indexOf(item)
-    q('.galleryTools').hidden=wall.hidden=true
+    tabs.hidden=q('.galleryTools').hidden=wall.hidden=true
+    const before=trail.at(-1)?.[1]
+    q('[data-all]').replaceChildren(createElement(before?ChevronLeft:LayoutGrid),before?t(...before.names):t('All','Alle'))
     one.hidden=foot.hidden=q('[data-all]').hidden=false
     status.textContent=i+1+' / '+found.length
     q('[data-by="-1"]').disabled=!i
@@ -77,30 +212,42 @@ export function inventionGallery(host,{records,t,make,title,date,place,normalize
     // A fresh section, so that a slow answer for the one before cannot end up here.
     const section=make('section')
     one.replaceChildren(section)
-    note(section,item.row)
+    if(item.person)life(section,item)
+    else if(item.first)fair(section,item).catch(console.error)
+    else note(section,item.row,followRow)
     one.focus({preventScroll:true})
   }
   function overview(){
     const last=current?.tile
     current=null
-    q('.galleryTools').hidden=wall.hidden=false
+    trail=[]
+    tabs.hidden=q('.galleryTools').hidden=wall.hidden=false
     one.hidden=foot.hidden=q('[data-all]').hidden=true
     one.replaceChildren()
     filter()
     last?.scrollIntoView({block:'center'})
     last?.focus({preventScroll:true})
   }
+  // One step back, to the item that led here or to the wall.
+  async function back(){
+    const last=trail.at(-1)
+    if(!last)return overview()
+    const rest=trail.slice(0,-1)
+    await enter(last[0])
+    trail=rest
+    open(last[1])
+  }
   search.oninput=subject.onchange=()=>{filter();wall.scrollTop=0}
-  q('[data-all]').onclick=overview
+  q('[data-all]').onclick=back
   q('[data-close]').onclick=()=>el.close()
-  q('[data-map]').onclick=()=>show(current.row)
+  q('[data-map]').onclick=()=>current.person?person(current.person[0]):show(current.row)
   const step=by=>open(found[found.indexOf(current)+by])
   for(const b of el.querySelectorAll('[data-by]'))b.onclick=()=>step(+b.dataset.by)
   el.onkeydown=e=>{
     // Escape leads back to the wall first. Left to the browser, it can close the map behind as well.
     if(e.key==='Escape'){
       e.preventDefault()
-      if(current)overview()
+      if(current)back()
       else el.close()
       return
     }
@@ -112,22 +259,19 @@ export function inventionGallery(host,{records,t,make,title,date,place,normalize
   el.addEventListener('cancel',e=>{
     if(!current)return
     e.preventDefault()
-    overview()
+    back()
   })
   return {
     close:()=>el.close(),
-    async open(now){
-      if(!items){
-        const [rows,data]=await Promise.all([records(),fetch('./inventions/browse.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('inventions');return r.json()})])
-        ;({subjects,periods}=data)
-        items=withPictures(rows,data.inventions,normalize)
-      }
+    async open(now,id='inventions',key=''){
+      await enter(id)
       if(language!==now){language=now;labels()}
       if(!el.open)el.showModal()
       // The keys belong to the gallery now. A focus on the search would open the keyboard of a phone.
       el.focus()
       // Coming back from the map, the wall stands where it was.
       overview()
+      if(key)open(items.find(item=>item.person?.[0]===key))
     }
   }
 }

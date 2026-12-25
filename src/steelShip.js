@@ -1,14 +1,16 @@
 import * as T from 'three'
 import {common,shade,finish} from './seaLight.js'
-import {steel,gunTypes} from './steelClasses.js'
+import {steel as modern,gunTypes as modernGuns} from './steelClasses.js'
+import {ironclads,ironGuns} from './ironclads.js'
 
 // Steel warships, built from the lists in steelClasses.js. The bow points to +x, starboard is +z, the water lies at y 0.
-const rad=Math.PI/180
+const rad=Math.PI/180,steel={...modern,...ironclads},gunTypes={...modernGuns,...ironGuns}
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 const mix=(a,b,k)=>a+(b-a)*k
 export const isSteel=kind=>kind in steel
 /** Every mounting that trains: x, height, z, bearing and type. Guns of a battery stand in both sides. */
 function mounts(c){
+  if(c.mounts)return c.mounts
   const x=f=>(.5-f)*c.L,list=c.guns.map(([f,z,h,d,type])=>({x:x(f),y:h,z,dir:d,type}))
   for(const [f,h,d,type] of c.single||[])list.push({x:x(f),y:h,z:0,dir:d,type})
   if(c.battery)for(const [a,b,n,h,type] of c.battery)for(let i=0;i<n;i++)for(const side of [1,-1]){
@@ -84,6 +86,8 @@ function build(c,detail){
     for(let i=0;i<sides;i++){const k=first+i,m=k+sides+1;index.push(k,m,k+1,k+1,m,m+1)}
   }
   const line=(a,b,colour=dark)=>{rope.push(a[0],a[1],a[2]+pen.over,b[0],b[1],b[2]+pen.over);ropeCol.push(...colour,...colour)}
+  // Ships of the 1860s have forms of their own, see src/ironclads.js.
+  if(c.draw){c.draw({using,vertex,index,face,prism,box,ring,tube,spar,line},c,detail);return made()}
 
   // Hull and decks
   const stations=[],n=[18,34,64][detail]
@@ -336,6 +340,8 @@ function build(c,detail){
     }
   }
 
+  return made()
+  function made(){
   // Wind every triangle to match its normals.
   for(let i=0;i<index.length;i+=3){
     const p=k=>pos.slice(3*index[i+k],3*index[i+k]+3),f=cross(sub(p(1),p(0)),sub(p(2),p(0)));let same=0
@@ -348,6 +354,7 @@ function build(c,detail){
   mesh.setIndex(index)
   if(lines){lines.setAttribute('position',new T.BufferAttribute(new Float32Array(rope),3));lines.setAttribute('aColour',new T.BufferAttribute(bytes(ropeCol),3,true))}
   return {mesh,lines}
+  }
 }
 
 const vertexShader=lines=>`
@@ -417,6 +424,17 @@ void main(){
     vec3 r=reflect(-view,n);
     c=mix(c*(.9+.2*grain.z),vec3(.015)+.18*skyColour(vec3(r.x,abs(r.y),r.z)),pane*step(abs(n.y),.5));
   }else if(kind==0)c*=.88+.24*grain.z;
+  else if(kind==6){
+    // Rolled iron: one plate is one step of the pattern, with bolts along its edges. Shot leaves dents and bright scars.
+    vec2 g=abs(fract(q)-.5),b=vec2(abs(fract(q.x)-.5),abs(fract(q.y*6.)-.5));
+    float seam=max(smoothstep(.5-.03-w.x,.5-.01,g.x)*(1.-smoothstep(.2,.6,w.x)),smoothstep(.5-.03-w.y,.5-.01,g.y)*(1.-smoothstep(.2,.6,w.y)));
+    float bolt=(1.-smoothstep(.04,.07+w.x,abs(b.x-.36)))*(1.-smoothstep(.1,.16+w.y*6.,b.y))*(1.-smoothstep(.08,.25,max(w.x,w.y*4.)));
+    vec4 hit=texture2D(uNoise,vBody.xy*.031+vBody.z*.037);
+    c*=(.8+.35*grain.z)*(1.-.5*seam)*(1.+.5*bolt);
+    c=mix(c,vec3(.17,.075,.03),smoothstep(.6,.95,texture2D(uNoise,vBody.xz*.05+vBody.y*.21).w)*.35);
+    c=mix(c,vec3(.3,.29,.28)*(.6+.6*hit.x),smoothstep(.965-.1*damage,.99-.1*damage,hit.w)*step(.02,damage)*.7);
+    gloss=.55;
+  }
   // Shell holes and scorched paint
   if(kind<4){
     vec4 hit=texture2D(uNoise,vBody.xy*.028+vBody.z*.031+uLength*.017);
@@ -486,10 +504,12 @@ export function steelYard(scene,light,most,view,shadowView){
 
 /** Points on a steel ship in metres, for flags, guns, smoke and labels. */
 export function steelPoints(name){
-  const c=steel[name],{top}=hull(c),X=f=>(.5-f)*c.L,main=mounts(c).filter(m=>!m.battery||c.guns.length===0),fore=c.masts[0],aft=c.masts.at(-1),side=c.island||0
+  const c=steel[name],barrels=list=>list.map(m=>({x:m.x,y:m.y+gunTypes[m.type][2]*.55,z:m.z,dir:m.dir*rad,reach:gunTypes[m.type][6]*rad,out:gunTypes[m.type][0]*.42+gunTypes[m.type][4],size:gunTypes[m.type][5]*2}))
+  if(c.points)return {...c.points,length:c.L,beam:c.B,guns:barrels(c.mounts)}
+  const {top}=hull(c),X=f=>(.5-f)*c.L,main=mounts(c).filter(m=>!m.battery||c.guns.length===0),fore=c.masts[0],aft=c.masts.at(-1),side=c.island||0
   const heavy=main.filter(m=>c.guns.length?gunTypes[m.type][0]>5.5:true)
   return {length:c.L,beam:c.B,height:fore[1]*.72,deck:c.flight?.high||top(.5),small:!!c.small,german:!!c.german,
     masts:[fore,aft,aft].map(([f,h])=>[X(f),h]),ensign:[X(aft[0])-3,mix(aft[1],top(aft[0]),.35),side],staff:[X(1.004),top(.99)+(c.small?3:6)],jack:[[X(fore[0]),fore[1]*.8,side],[X(aft[0]),aft[1]*.8,side]],
     funnels:c.funnels.map(([f,l,w,h,over=0])=>[X(f),h,Math.max(l,w),side+over]),...c.flight&&{flight:[X(c.flight.from),X(c.flight.to),c.flight.high,c.flight.wide]},
-    guns:(heavy.length?heavy:main).map(m=>({x:m.x,y:m.y+gunTypes[m.type][2]*.55,z:m.z,dir:m.dir*rad,reach:gunTypes[m.type][6]*rad,out:gunTypes[m.type][0]*.42+gunTypes[m.type][4],size:gunTypes[m.type][5]*2}))}
+    guns:barrels(heavy.length?heavy:main)}
 }
