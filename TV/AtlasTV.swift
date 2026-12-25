@@ -138,12 +138,13 @@ private struct AtlasMap: View {
     @State private var harbour=Harbour()
     // Read here, so that a new size draws the map again.
     @AppStorage(ShipSize.key) private var shipSize=ShipSize.usual
+    @AppStorage(ShipSize.lookKey) private var shipLook=ShipSize.plain
     var body: some View {
         let frame=model.frame(size:size,scale:scale,german:de) { model.sail==nil ? EventLayout(model,$0,german:de,crosshair:crosshair).boxes:[] }
         let tour=model.tour,sample=tour.map { $0.track.sample($0.time) }
         let routes=model.visibleRoutes,colors=Dictionary(uniqueKeysWithValues:routes.map { ($0.id,model.color($0.id)) })
         // Read here, so that the map is drawn again when a ship arrives.
-        let _=(DrawnMap.shared.ships.count,shipSize)
+        let _=(DrawnMap.shared.ships.count,shipSize,shipLook)
         let history = !model.discovery,groups=model.sail==nil ? model.ranked.count:0,station=model.station
         WorldMap(camera:model.camera,chart:model.chart,opacity:model.opacity,gain:model.gain,tone:history ? .named(tone):nil,drawn:frame != nil) { ctx,projection in
             if projection.view.zoom>1.8,!model.chart.vector,model.chart.id.isEmpty || model.opacity<0.3 {
@@ -293,6 +294,9 @@ private struct AtlasMap: View {
 /// How large ships and stops are drawn. Port of src/shipSize.js, at one and a half times as everything on a television.
 @MainActor
 enum ShipSize {
+    /// From the side (drawn) or with depth from ahead (solid).
+    nonisolated static let lookKey="shipStyle",plain="drawn"
+    static var look:String {UserDefaults.standard.string(forKey:lookKey)=="solid" ? "solid":plain}
     nonisolated static let key="shipSize",usual=60.0,choices=[40.0,60,80,100,120,150,200]
     static var percent:Double {UserDefaults.standard.object(forKey:key)==nil ? usual:min(200,max(40,UserDefaults.standard.double(forKey:key)))}
     /// Both grow with the map, from small on the whole globe to about twice that close by.
@@ -469,6 +473,7 @@ private struct MapSettings: View {
     @AppStorage("languageDE") private var de=Lang.preferred
     @AppStorage("fullTime") private var timeline=true
     @AppStorage(ShipSize.key) private var shipSize=ShipSize.usual
+    @AppStorage(ShipSize.lookKey) private var shipLook=ShipSize.plain
     var body: some View {
         ScrollView {
             VStack(alignment:.leading,spacing:12) {
@@ -495,6 +500,7 @@ private struct MapSettings: View {
                     }
                 }
                 Choice(title:tr("Ships and stops","Schiffe und Stationen"),value:$shipSize,options:ShipSize.choices.map { ($0,"\(Int($0)) %") })
+                Choice(title:tr("Look of the ships","Aussehen der Schiffe"),value:$shipLook,options:[(ShipSize.plain,tr("From the side","Von der Seite")),("solid","3D")])
                 if model.iceYears != nil {
                     Switch(title:tr("Ice","Eis"),on:$model.ice)
                     if model.ice,let key=DrawnMap.shared.ice {MapPartView(part:key).padding(.horizontal,16)}

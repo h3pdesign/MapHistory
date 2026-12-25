@@ -22,7 +22,7 @@ import {highlight,nearby,routeCard} from '../routeCard.js'
 import {spotAt,townAt,townCard} from '../townCard.js'
 import {voyages} from '../voyages.js'
 import {shipPicture} from '../ships.js'
-import {sizeSlider} from '../shipSize.js'
+import {shipControls} from '../shipSize.js'
 import {begin,course,graticule,read} from '../vectorMap.js'
 
 const native=globalThis.native,make=(tag,text='',name='')=>Object.assign(document.createElement(tag),{textContent:text,className:name})
@@ -106,9 +106,9 @@ function outside([west,south,east,north,from=0],{projection,globe,lon,lat,w,h}){
   ctx.clip('evenodd')
 }
 
-// The app has the choice for the size of the ships.
-const size=sizeSlider().children[2]
-let sized
+// The app has the choices for the size and the look of the ships.
+const [{children:[,,size]},{children:[,look]}]=shipControls().children
+let sized,styled
 
 // Draws one view. Lengths are in points of the web page, dpr is their size in pixels.
 export function picture(next){
@@ -133,6 +133,7 @@ export function picture(next){
   const {w,h,dpr,globe,lon,lat,tilt,scale,alpha,noRoutes,noRoads,europeRoads,noSmall,rails,faiths,zoom,river,history,foot}=frame,cold=frame.ice?.length?frame.ice:null,years=history?frame.years:null,layer=layerOf(frame.chart)
   globalThis.devicePixelRatio=dpr
   if(next.shipSize!==sized){sized=size.value=next.shipSize;size.oninput()}
+  if(next.shipStyle!==styled){styled=look.value=next.shipStyle;look.onchange()}
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
   ctx.setTransform(dpr,0,0,dpr,0,0)
   showIce(cold)
@@ -182,12 +183,12 @@ export function picture(next){
 }
 
 // The picture of a vessel of the expeditions, drawn once. The app keeps it, so its canvases go at once.
-export function ship(name,wide,left){
+export function ship(name,wide,left,style){
   const make=document.createElement,made=[]
   document.createElement=tag=>{const e=make(tag);if(tag==='canvas')made.push(e);return e}
   try{
     // A width of its own, so that the maps never get a canvas that is gone.
-    const picture=shipPicture(name,wide-.001,left)
+    const picture=shipPicture(name,wide-.001,left,style)
     flush()
     native.keep(picture.canvas.id)
   }finally{document.createElement=make}

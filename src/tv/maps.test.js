@@ -97,9 +97,9 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
     assert.deepEqual(errors,[],id+' '+map)
   }
   // The ships of the expeditions, and those of a voyage that plays by day and hour.
-  for(const name in vessels)for(const left of [false,true])atlas.ship(name,256,left)
-  assert.equal(kept,2*Object.keys(vessels).length)
-  const hunt={...frame,chart:'ww2',lon:-20,lat:55,years:[1941,1941],extent:[1939,1945],heard:1,shipSize:60}
+  for(const name in vessels)for(const left of [false,true])for(const style of ['drawn','solid'])atlas.ship(name,256,left,style)
+  assert.equal(kept,4*Object.keys(vessels).length)
+  const hunt={...frame,chart:'ww2',lon:-20,lat:55,years:[1941,1941],extent:[1939,1945],heard:1,shipSize:60,shipStyle:'solid'}
   atlas.play('ww2','bismarck')
   let voyage
   for(let i=0;i<20;i++){

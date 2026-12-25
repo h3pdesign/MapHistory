@@ -93,13 +93,13 @@ final class DrawnMap {
     @ObservationIgnored private var ordered=Set<String>()
     /// A picture at least as wide as wanted, in pixels, or another one until that arrives.
     func ship(_ name:String,left:Bool,wide:Double)->CGImage? {
-        let sizes=[512,256,128],size=sizes.last { Double($0)>=wide } ?? 512
-        func key(_ size:Int)->String {name+(left ? "<":">")+String(size)}
+        let sizes=[512,256,128],size=sizes.last { Double($0)>=wide } ?? 512,look=ShipSize.look
+        func key(_ size:Int)->String {name+(left ? "<":">")+look+String(size)}
         let made=key(size)
         if let ready=ships[made] {return ready}
         // Nothing may change while a view is drawn.
         if ordered.insert(made).inserted {
-            engine.ship(name,wide:size,left:left) { image in Task { @MainActor in DrawnMap.shared.ships[made]=image } }
+            engine.ship(name,wide:size,left:left,style:look) { image in Task { @MainActor in DrawnMap.shared.ships[made]=image } }
         }
         return sizes.lazy.compactMap { self.ships[key($0)] }.first
     }
