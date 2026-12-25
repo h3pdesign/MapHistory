@@ -1,25 +1,29 @@
 """Build the map of the Phoenicians, Greeks and Carthage from 1100 to 146 BCE.
 
-Usage: python3 scripts/phoenicia.py LAND_GEOJSON   (needs Shapely 2.1)
+Usage: python3 scripts/phoenicia.py SOURCES   (needs Shapely 2.1)
 
-LAND_GEOJSON is ne_10m_land.geojson from https://github.com/nvkelso/natural-earth-vector
-(Natural Earth, public domain).
+SOURCES holds ne_10m_land.geojson from https://github.com/nvkelso/natural-earth-vector (Natural Earth,
+public domain) and ne_10m_rivers_lake_centerlines.geojson.
 
 Towns, their mother cities and years were listed by hand. The tinted coast is a belt around each
-town, not a border. The lands of Carthage and Rome are outlined by hand. Points count from the one
+town, not a border. The lands of Carthage and Rome are outlined by hand. Belts and lands end at the
+rivers and ridges next to these outlines, which is approximate too. Points count from the one
 before, in 1/1000 of a degree (detail: 1/10000), as in rome.py.
 """
 import json, sys
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 from pathlib import Path
 import shapely, shapely.affinity
 from shapely.geometry import MultiPoint, Point, Polygon, box, shape
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
+from course import course
 
-out = Path(__file__).parent.parent / 'public/phoenicia'
+source, out = Path(sys.argv[1]), Path(__file__).parent.parent / 'public/phoenicia'
 out.mkdir(exist_ok=True)
 FIRST = -1200
-land = unary_union([shape(f['geometry']).buffer(0) for f in json.load(open(sys.argv[1]))['features']]) & box(-12, 28, 45, 49)
+land = unary_union([shape(f['geometry']).buffer(0) for f in json.load(open(source / 'ne_10m_land.geojson'))['features']]) & box(-12, 28, 45, 49)
 
 # Kind (p Phoenician or Punic, g Greek, o other), rank, position, year of foundation (0 for older towns,
 # ~ for approximate or debated), English and German name, mother city in both languages, and the
@@ -213,12 +217,14 @@ for p in places:
 settled = [p for p in places if p[0] in 'pg']
 cells = shapely.voronoi_polygons(MultiPoint(sorted({(p[2], p[3]) for p in settled})), extend_to=box(-15, 25, 50, 52))
 near = {kind: unary_union([c for c in cells.geoms if any(p[0] == kind and c.covers(Point(p[2], p[3])) for p in settled)]) for kind in 'pg'}
-belts = [('g', FIRST, 0, greece & land)]
+belts = [('g', FIRST, 0, greece)]
 for kind, rank, x, y, year, _, end, *_ in settled:
     # Degrees of longitude are shorter than those of latitude.
     belt = shapely.affinity.scale(Point(x, y).buffer(.36 if rank < 2 else .27), 1.25, 1, origin=(x, y))
-    belts.append((kind, year or FIRST, end, belt & near[kind] & land))
-belts += [(kind, first, last, area & land) for kind, first, last, area in lands]
+    belts.append((kind, year or FIRST, end, belt & near[kind]))
+belts += lands
+def natural(area): return course(source, {0: area}, None, .9, 20)[0] & land
+with ProcessPoolExecutor(4, mp_context=get_context('fork')) as pool: belts = [(*belt[:3], area) for belt, area in zip(belts, pool.map(natural, [b[3] for b in belts]))]
 
 def rings(area, unit, tolerance, least):
     found = []
