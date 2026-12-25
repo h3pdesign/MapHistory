@@ -106,6 +106,7 @@ smk|Q671384|National Gallery of Denmark|Statens Museum for Kunst|Copenhagen|Kope
 thorvaldsens|Q1992413|Thorvaldsens Museum|Thorvaldsens Museum|Copenhagen|Kopenhagen
 hermitage|Q132783|Hermitage Museum|Eremitage|Saint Petersburg|Sankt Petersburg
 russian|Q211043|Russian Museum|Russisches Museum|Saint Petersburg|Sankt Petersburg
+lavra|Q211962|Trinity Lavra of St Sergius|Dreifaltigkeitskloster|Sergiyev Posad|Sergijew Possad
 tretyakov|Q183334|Tretyakov Gallery|Tretjakow-Galerie|Moscow|Moskau
 sophia|Q12506|Hagia Sophia|Hagia Sophia|Istanbul|Istanbul
 met|Q160236|Metropolitan Museum of Art|Metropolitan Museum of Art|New York|New York

@@ -1,4 +1,4 @@
-#genealogy{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:#fff}
+#genealogy{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--surface)}
 #genealogy[open]{display:grid;grid-template:var(--head) minmax(0,1fr)/292px minmax(0,1fr) auto}
 #genealogy [hidden]{display:none!important}
 #genealogy header{grid-column:1/-1}
@@ -17,7 +17,7 @@
 .rulerYear [data-map]{height:32px;padding:0 11px;border:1px solid var(--edge);font-size:12.5px;color:var(--accent)}
 .rulerYear [data-map] svg{width:15px;height:15px}
 .rulerYear [type=range]{display:block;width:100%;margin:0;accent-color:var(--accent)}
-.rulerList [type=search]{height:36px;margin:0 20px 10px;padding:0 11px;border:1px solid var(--edge);border-radius:8px;background:#fff;font-size:13px}
+.rulerList [type=search]{height:36px;margin:0 20px 10px;padding:0 11px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:13px}
 .rulerRows{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 10px 10px;scrollbar-width:thin}
 .rulerRows p{margin:4px 10px 6px;font-size:12px;color:var(--muted)}
 .rulerRow{position:relative;width:100%;min-height:46px;padding:6px 10px 6px 20px;justify-content:start;text-align:left}
@@ -29,15 +29,15 @@
 .rulerRow[aria-current=true]{background:var(--tint)}
 .rulerList>small{padding:10px 20px 12px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.5;color:var(--muted)}
 
-.treePane{position:relative;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);min-width:0;background:#f6f8f7}
-.treeTop{display:flex;align-items:center;gap:10px;padding:14px 20px 12px;background:#fff}
+.treePane{position:relative;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);min-width:0;background:light-dark(#f6f8f7,#121918)}
+.treeTop{display:flex;align-items:center;gap:10px;padding:14px 20px 12px;background:var(--surface)}
 .treeName{flex:1;min-width:0}
 #genealogy .treeName h2{font:normal 23px/1.2 var(--serif);letter-spacing:-.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .treeName p{margin:3px 0 0;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .treeTop select{flex:none;max-width:210px;height:36px;padding:0 28px 0 11px;border:1px solid var(--edge);border-radius:8px;font-size:13px;font-weight:550}
 .treeTop .icon{border:1px solid var(--edge)}
 #genealogy [data-list]{display:none}
-.houseRow{grid-row:2;display:flex;gap:6px;overflow-x:auto;padding:0 20px 12px;background:#fff;scrollbar-width:none}
+.houseRow{grid-row:2;display:flex;gap:6px;overflow-x:auto;padding:0 20px 12px;background:var(--surface);scrollbar-width:none}
 .houseRow button{flex:none;height:28px;padding:0 10px 0 8px;gap:6px;border:1px solid var(--line);border-radius:14px;font-size:12px;font-weight:550}
 .houseRow button:before{content:'';width:9px;height:9px;border-radius:50%;background:var(--tone)}
 .treeScroll{grid-row:3;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line);display:grid;cursor:grab;touch-action:pan-x pan-y;outline-offset:-2px}
@@ -48,29 +48,29 @@
 .treeDrawing svg{position:absolute;inset:0;width:auto;height:auto;overflow:visible;stroke-width:1.5}
 .treeDrawing path{fill:none;stroke:#9aaba4;stroke-linejoin:round}
 .treeDrawing .mother{stroke-dasharray:5 4}
-.treeDrawing :is(.partner,.bond){stroke:#b77500;stroke-width:2}
+.treeDrawing :is(.partner,.bond){stroke:light-dark(#b77500,#e0a63c);stroke-width:2}
 .treeDrawing .bond{stroke-dasharray:5 4}
-.person{position:absolute;justify-content:start;gap:9px;padding:0 9px 0 8px;border:1px solid var(--edge);border-radius:9px;background:#fff;text-align:left;line-height:1.2;overflow:hidden}
+.person{position:absolute;justify-content:start;gap:9px;padding:0 9px 0 8px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);text-align:left;line-height:1.2;overflow:hidden}
 .person>div{min-width:0;display:grid;gap:3px}
 .person .face{width:36px;height:44px}
-.face{flex:none;border-radius:6px;object-fit:cover;background:#e9edeb;pointer-events:none}
-.person span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;font-weight:500;color:#3d4a45}
+.face{flex:none;border-radius:6px;object-fit:cover;background:light-dark(#e9edeb,var(--sunken));pointer-events:none}
+.person span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;font-weight:500;color:light-dark(#3d4a45,var(--text))}
 .person small{display:flex;align-items:center;gap:4px;max-width:100%;font-size:11px;font-weight:450;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .person b{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:inherit}
-.person.ruler{padding-left:12px;border-color:color-mix(in srgb,var(--tone,#8a9691) 45%,#fff);background:linear-gradient(90deg,var(--tone,#8a9691) 5px,color-mix(in srgb,var(--tone,#8a9691) 9%,#fff) 5px);box-shadow:0 1px 2px #14282014}
+.person.ruler{padding-left:12px;border-color:color-mix(in srgb,var(--tone,#8a9691) 45%,var(--surface));background:linear-gradient(90deg,var(--tone,#8a9691) 5px,color-mix(in srgb,var(--tone,#8a9691) 9%,var(--surface)) 5px);box-shadow:0 1px 2px #14282014}
 .person.ruler span{font-weight:650;color:var(--text)}
-.person.ruler small{color:color-mix(in srgb,var(--tone,#5a6864) 80%,#000);font-weight:550}
+.person.ruler small{color:color-mix(in srgb,var(--tone,#5a6864) var(--depth),light-dark(#000,#fff));font-weight:550}
 #genealogy .person svg{position:static;width:12px;height:12px;stroke-width:2.2}
 .person:hover{border-color:var(--accent);box-shadow:var(--raised)}
-.person:not(.ruler):hover{background:#fff}
+.person:not(.ruler):hover{background:var(--surface)}
 .person[aria-current=true]{outline:3px solid var(--accent);outline-offset:1px}
-.treeKey{position:absolute;left:16px;bottom:16px;display:flex;gap:3px 15px;margin:0;padding:7px 11px;background:#ffffffeb;border:1px solid var(--line);border-radius:8px;font-size:11.5px;color:var(--muted);pointer-events:none}
+.treeKey{position:absolute;left:16px;bottom:16px;display:flex;gap:3px 15px;margin:0;padding:7px 11px;background:light-dark(#ffffffeb,#1c2624eb);border:1px solid var(--line);border-radius:8px;font-size:11.5px;color:var(--muted);pointer-events:none}
 .treeKey i{width:22px;border-top:2px solid #9aaba4}
 .treeKey span{display:flex;align-items:center;gap:7px}
 .treeKey .mother{border-top-style:dashed}
-.treeKey .partner{border-color:#b77500}
+.treeKey .partner{border-color:light-dark(#b77500,#e0a63c)}
 .treeKey .bond{border-top-style:dashed}
-.treeZoom{position:absolute;right:16px;bottom:16px;display:grid;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--raised);overflow:hidden}
+.treeZoom{position:absolute;right:16px;bottom:16px;display:grid;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--raised);overflow:hidden}
 .treeZoom button{width:38px;height:38px;border-radius:0}
 .treeZoom button+button{border-top:1px solid var(--line)}
 
@@ -90,11 +90,11 @@
 .relative .face{align-self:center;width:32px;height:32px;margin:-1px 0}
 .relative.pictured{gap:10px}
 .relative.pictured>span{flex:1}
-.rings{display:inline-block;margin-right:4px;color:#b77500}
+.rings{display:inline-block;margin-right:4px;color:light-dark(#b77500,#e0a63c)}
 #genealogy .rings svg{position:static;display:inline;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-3px}
 .treeKey .rings{margin:0 -3px 0 -2px}
 .personCard figure{margin:14px 0 0}
-.personCard figure img{display:block;max-width:100%;max-height:300px;border-radius:10px;background:#e9edeb}
+.personCard figure img{display:block;max-width:100%;max-height:300px;border-radius:10px;background:light-dark(#e9edeb,var(--sunken))}
 .personCard figcaption{margin-top:6px;font-size:11px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
 .personCard figcaption a{color:inherit}
 .children{margin-left:5px;padding-left:13px;border-left:2px solid var(--line)}
@@ -108,7 +108,7 @@
 .personCard .source{margin:20px 0 0;font-size:12px}
 @media(max-width:1180px){
   #genealogy[open]{grid-template-columns:260px minmax(0,1fr)}
-  .personCard{grid-row:auto;position:absolute;right:0;top:var(--head);bottom:0;background:#fff;box-shadow:var(--floating);z-index:2}
+  .personCard{grid-row:auto;position:absolute;right:0;top:var(--head);bottom:0;background:var(--surface);box-shadow:var(--floating);z-index:2}
   #genealogy .personCard{bottom:var(--tabs)}
 }
 @media(max-width:760px){
