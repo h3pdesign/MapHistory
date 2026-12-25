@@ -96,7 +96,7 @@ export function britainMap(draw){
       ctx.globalAlpha=solid*.85*fade;ctx.lineWidth=thick;ctx.stroke()
       // Borders between the countries of one state.
       ctx.beginPath();for(const l of course.inner)if(seen(l))line(l)
-      ctx.globalAlpha=solid*.6*fade;ctx.lineWidth=Math.max(.8,thick*.6);ctx.setLineDash([7,4]);ctx.stroke();ctx.setLineDash([])
+      ctx.globalAlpha=solid*.85*fade;ctx.lineWidth=Math.max(1.1,thick*.8);ctx.setLineDash([8,4]);ctx.stroke();ctx.setLineDash([])
       open()
       ctx.restore()
       ctx.beginPath();land.forEach(ring)
