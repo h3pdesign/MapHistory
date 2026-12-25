@@ -1,0 +1,27 @@
+WfBryantPark -73.9837 40.7538 Reservoir Square, New York City
+WfSouthKensington -0.1764 51.4967 South Kensington, London
+WfFairmount -75.2090 39.9790 Fairmount Park, Philadelphia
+WfGardenPalace 151.2145 -33.8655 Garden Palace, Sydney
+WfAntwerp 4.3890 51.2080 Antwerp~Antwerpen
+WfCiutadella 2.1870 41.3890 Parc de la Ciutadella, Barcelona
+WfFrankfurt 8.6650 50.1060 Frankfurt
+WfCinquantenaire 4.3920 50.8400 Cinquantenaire, Brussels~Jubelpark, Brüssel
+WfBuffalo -78.8720 42.9430 Buffalo
+WfForestPark -90.2850 38.6380 Forest Park, St. Louis
+WfBoverie 5.5780 50.6270 Liège~Lüttich
+WfSempione 9.1750 45.4730 Parco Sempione, Milan~Parco Sempione, Mailand
+WfSolbosch 4.3800 50.8120 Solbosch, Brussels~Solbosch, Brüssel
+WfValentino 7.6860 45.0540 Parco del Valentino, Turin
+WfGhent 3.7170 51.0350 Ghent~Gent
+WfMarina -122.4480 37.8030 Marina, San Francisco
+WfRio -43.1700 -22.9080 Rio de Janeiro
+WfWembley -0.2795 51.5560 Wembley, London
+WfInvalides 2.3130 48.8610 Esplanade des Invalides, Paris
+WfMontjuic 2.1520 41.3690 Montjuïc, Barcelona
+WfBurnham -87.6120 41.8600 Lakefront, Chicago~Seeufer, Chicago
+WfHeysel 4.3420 50.8960 Heysel, Brussels~Heysel, Brüssel
+WfTrocadero 2.2885 48.8620 Trocadéro, Paris
+WfFlushing -73.8448 40.7461 Flushing Meadows, New York City
+WfTreasure -122.3706 37.8236 Treasure Island, San Francisco
+WfDroixhe 5.6090 50.6600 Liège~Lüttich
+WfPortAuPrince -72.3450 18.5450 Port-au-Prince

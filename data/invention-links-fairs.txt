@@ -1,0 +1,44 @@
+# World's fairs and the inventions shown there. Format as in invention-links.txt.
+1851|The Great Exhibition|1836|Colt revolver|Samuel Colt shows hundreds of revolvers with parts that can be exchanged.|Samuel Colt zeigt Hunderte Revolver mit austauschbaren Teilen.
+1851|The Great Exhibition|1831|McCormick reaper|The American reaper beats its rivals in a field trial and wins a medal.|Die amerikanische Mähmaschine schlägt ihre Rivalen im Feldversuch und erhält eine Medaille.
+1851|The Great Exhibition|1837|Needle telegraph|The telegraph of Cooke and Wheatstone is on show.|Der Telegraf von Cooke und Wheatstone ist zu sehen.
+1853|New York builds a Crystal Palace|1853|Safety elevator|Otis has the rope cut above the crowd in 1854.|Otis lässt 1854 über der Menge das Seil durchtrennen.
+1855|First world’s fair in Paris|1855|Lambot's concrete boat|The boat of cement and iron is shown here.|Das Boot aus Zement und Eisen wird hier gezeigt.
+1862|Second great exhibition in London|1856|Bessemer process|Bessemer’s steel draws great attention.|Bessemers Stahl findet große Beachtung.
+1862|Second great exhibition in London|1855|Parkesine|Alexander Parkes wins a medal for the first plastic.|Alexander Parkes erhält eine Medaille für den ersten Kunststoff.
+1862|Second great exhibition in London|1861|Pozdech bell frame|The bell frame from Pest is shown here.|Der Glockenstuhl aus Pest wird hier gezeigt.
+1867|Paris shows dynamo and cannon side by side|1866|Dynamo principle|Siemens shows his new dynamo a few months after the discovery.|Siemens zeigt seinen neuen Dynamo wenige Monate nach der Entdeckung.
+1867|Paris shows dynamo and cannon side by side|1864|Otto and Langen's atmospheric engine|The engine uses far less gas than its rivals and wins the grand prize.|Der Motor braucht weit weniger Gas als die Konkurrenz und erhält den großen Preis.
+1867|Paris shows dynamo and cannon side by side|1847|Krupp's cast-steel gun|Twenty years after his first gun Krupp shows one of 50 tonnes.|Zwanzig Jahre nach seiner ersten Kanone zeigt Krupp eine von 50 Tonnen.
+1873|World’s Fair and stock market crash|1871|Gramme dynamo|One dynamo drives another as a motor through a long cable. Power can be sent by wire.|Ein Dynamo treibt über ein langes Kabel einen zweiten als Motor an. Kraft lässt sich durch Draht senden.
+1876|Centennial Exhibition in Philadelphia|1876|Bell's telephone|Bell shows the telephone to the judges on 25 June.|Bell führt das Telefon am 25. Juni den Preisrichtern vor.
+1876|Centennial Exhibition in Philadelphia|1849|Corliss steam engine|A giant Corliss engine drives the machinery hall.|Eine riesige Corliss-Maschine treibt die Maschinenhalle an.
+1876|Centennial Exhibition in Philadelphia|1868|Sholes typewriter|Remington types letters for visitors.|Remington tippt Briefe für Besucher.
+1876|Centennial Exhibition in Philadelphia|1841|Wire rope by Roebling|The Roebling works show cables for bridges.|Die Roebling-Werke zeigen Kabel für Brücken.
+1876|Centennial Exhibition in Philadelphia|1876|First book bound with wire|It is the catalogue of this fair.|Es ist der Katalog dieser Ausstellung.
+1878|Paris listens to Edison’s phonograph|1877|Phonograph|The talking machine is the sensation of the fair.|Die sprechende Maschine ist die Sensation der Ausstellung.
+1881|First international exhibition of electricity|1879|Edison's light bulb|Edison shows a whole system of lamps, wires and dynamos.|Edison zeigt ein ganzes System aus Lampen, Leitungen und Dynamos.
+1881|First international exhibition of electricity|1879|Swan's electric lamp|Swan’s lamps hang beside those of Edison.|Swans Lampen hängen neben denen von Edison.
+1889|The Eiffel Tower opens|1886|Benz presents a motor car|A Benz car is on view, but few people notice it.|Ein Wagen von Benz ist zu sehen, doch kaum jemand beachtet ihn.
+1889|The Eiffel Tower opens|1883|Daimler's light petrol engine|Daimler and Maybach show the engine in a car with steel wheels, in boats and for electric light.|Daimler und Maybach zeigen den Motor im Stahlradwagen, in Booten und für elektrisches Licht.
+1889|The Eiffel Tower opens|1877|Phonograph|Thousands listen to Edison’s improved machine every day.|Tausende hören täglich Edisons verbesserte Maschine.
+1891|International Electrotechnical Exhibition in Frankfurt|1891|Three-phase power to Frankfurt|The current from Lauffen arrives here.|Hier kommt der Strom aus Lauffen an.
+1893|World’s Columbian Exposition|1886|Dishwasher|Josephine Cochran’s machines wash the plates of the restaurants.|Josephine Cochrans Maschinen spülen das Geschirr der Restaurants.
+1893|World’s Columbian Exposition|1885|Seamless steel tubes|Reinhard Mannesmann travels to Chicago to show his tubes.|Reinhard Mannesmann reist nach Chicago, um seine Rohre vorzustellen.
+1900|World’s fair, Olympic Games and the first Métro line|1899|Escalator|The moving staircase wins a grand prize.|Die Rolltreppe gewinnt einen großen Preis.
+1900|World’s fair, Olympic Games and the first Métro line|1899|Lohner-Porsche electric car|The car with motors in its wheels makes young Porsche known.|Der Wagen mit Motoren in den Rädern macht den jungen Porsche bekannt.
+1900|World’s fair, Olympic Games and the first Métro line|1898|Telegraphone|Emperor Franz Joseph speaks into it here.|Kaiser Franz Joseph spricht hier hinein.
+1900|World’s fair, Olympic Games and the first Métro line|1897|Cinéorama|The round cinema is built here, but the heat of ten lamps keeps it from working.|Das Rundkino wird hier gebaut, doch die Hitze von zehn Lampen verhindert den Betrieb.
+1900|World’s fair, Olympic Games and the first Métro line|1895|Lumière brothers' public film screening|The Lumières project on a screen of 400 square metres for thousands at a time.|Die Lumières projizieren auf eine Leinwand von 400 Quadratmetern vor jeweils Tausenden.
+1900|World’s fair, Olympic Games and the first Métro line|1893|Diesel engine|A diesel engine that runs on peanut oil wins a prize.|Ein Dieselmotor, der mit Erdnussöl läuft, gewinnt einen Preis.
+1901|Pan-American Exposition in Buffalo|1895|Röntgen discovers X-rays|A machine is brought for the wounded president, but not used.|Ein Gerät wird für den verletzten Präsidenten gebracht, aber nicht benutzt.
+1904|World’s fair in St. Louis|1895|Röntgen discovers X-rays|Visitors see the bones of their own hands.|Besucher sehen die Knochen der eigenen Hand.
+1904|World’s fair in St. Louis|1898|Telegraphone|Poulsen’s recorder on steel wire is shown in America.|Poulsens Aufnahmegerät mit Stahldraht wird in Amerika gezeigt.
+1904|World’s fair in St. Louis|1903|Ice cream cone|The cone becomes popular at this fair.|Die Eistüte wird auf dieser Ausstellung beliebt.
+1911|Turin celebrates fifty years of Italy|1885|Rotating magnetic field|The city honours the discovery of Galileo Ferraris.|Die Stadt ehrt die Entdeckung von Galileo Ferraris.
+1915|San Francisco shows an assembly line|1913|Moving assembly line|Ford runs a line in the Palace of Transportation.|Ford betreibt ein Band im Palast des Verkehrs.
+1933|A Century of Progress in Chicago|1910|Neon light|Coloured tubes shape the look of the whole fair by night.|Farbige Röhren prägen nachts das Bild der ganzen Ausstellung.
+1939|The World of Tomorrow in New York|1927|Electronic television|Visitors see themselves on the screen in the RCA pavilion.|Besucher sehen sich im RCA-Pavillon selbst auf dem Bildschirm.
+1939|The World of Tomorrow in New York|1935|Nylon|DuPont shows the stockings also in New York.|DuPont zeigt die Strümpfe auch in New York.
+1939|Golden Gate Exposition on an artificial island|1935|Nylon|The first public show of nylon stockings, on 18 February 1939.|Die erste öffentliche Vorführung von Nylonstrümpfen, am 18. Februar 1939.
+1939|The World of Tomorrow in New York|1939|View-Master|The stereo viewer is sold at the fair as a souvenir.|Der Stereobetrachter wird auf der Ausstellung als Andenken verkauft.

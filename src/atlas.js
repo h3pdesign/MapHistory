@@ -392,8 +392,8 @@ export function createAtlas(){
   async function regionChart(){
     const wanted=()=>{
       const area=get('historyArea').value
-      // Inventions, naval battles and shipwrecks stand on the plain relief, where the routes of centuries would hide them.
-      return historical&&!'9nz'.includes(area)&&(maps.find(m=>m.area?.id===area)?.id||period)
+      // Inventions, world's fairs, naval battles and shipwrecks stand on the plain relief, where the routes of centuries would hide them.
+      return historical&&!'9ŷnz'.includes(area)&&(maps.find(m=>m.area?.id===area)?.id||period)
     },name=wanted()
     if(!name){
       if(!automatic)return
@@ -1669,7 +1669,7 @@ export function createAtlas(){
   return {
     get visible(){return el.open},
     close:()=>el.close(),
-    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},openEvent:key=>chronicle.openEvent(key),
+    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},openEvent:key=>chronicle.openEvent(key),openGallery:(...args)=>chronicle.openGallery(...args),
     async open(historyMode=false){
       requested=historyMode
       el.showModal()
