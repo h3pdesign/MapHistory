@@ -14,6 +14,7 @@ import {relatedTo} from './related.js'
 //   closeUps  boxes west, south, east, north with their closest zoom
 //   span      first and last year that the map describes, for the view of all maps of a period in
 //             periodMap.js. Without it the map counts for a century from its year
+//   remains   last year in which that view still shows its chief places, if later than its span
 //   plans     first and last year of the city plans that it offers, if its places are older or younger than its span
 //   box       west, south, east, north of what it draws. Maps outside the view do not load there
 //   aqueducts false hides their switch where the years touch Roman times only at the edge
