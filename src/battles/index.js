@@ -2,6 +2,8 @@
 // `sea` marks battles between ships, which have no terrain.
 // `at` is the battlefield, which ties events of History of the World to the battle.
 export const battles=[
+  {id:'lutzen',year:1632,at:[12.146,51.263],name:['Lützen','Lützen'],date:['16 November 1632','16. November 1632'],place:['Saxony-Anhalt, Germany','Sachsen-Anhalt, Deutschland'],
+    sides:['Sweden and its allies against the Emperor','Schweden und Verbündete gegen den Kaiser'],outcome:['Gustavus Adolphus is killed in the smoke. His army fights on until dark and keeps the field.','Gustav Adolf fällt im Pulverdampf. Sein Heer kämpft bis zur Dunkelheit weiter und behauptet das Feld.']},
   {id:'june',sea:true,year:1794,at:[-18.5,47.8],name:['First of June','Erster Juni'],date:['1 June 1794','1. Juni 1794'],place:['Atlantic, west of Brittany','Atlantik, westlich der Bretagne'],
     sides:['Britain against France','Großbritannien gegen Frankreich'],outcome:['Howe bears down in one broad front and takes six ships. The French grain convoy gets through.','Howe läuft in breiter Front an und erobert sechs Schiffe. Der französische Getreidekonvoi kommt durch.']},
   {id:'genoa',sea:true,year:1795,at:[8.9,43.9],name:['Genoa','Genua'],date:['13 and 14 March 1795','13. und 14. März 1795'],place:['Gulf of Genoa, Italy','Golf von Genua, Italien'],
