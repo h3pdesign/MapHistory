@@ -127,12 +127,12 @@ for line in lines('chronology*.txt'):
     events.append((year,int(when.startswith('~')),''.join(k for k in AREAS if k in groups),kind[0].lower(),level,*places[key],*text,url,credit,trip,None))
 # Each expedition starts at its first stop and keeps its route ID for the globe.
 trips=set()
-BRITISH='cabot willoughby frobisher drake hudson endeavour tupaia resolution discovery bounty bounty-launch bounty-pitcairn mackenzie park bungaree darwin franklin mcclure livingstone rae wallace burke kingsley jenkinson fitch coryat dampier anson vancouver stanhope lander burton-mecca burton-speke speke stuart baker challenger stanley blunt marsden bell johnson'.split()
-ARCTIC='pytheas viking-ottar viking-erik vinland frobisher barentsz hudson dezhnev bering franklin rae greenland gjoa willoughby baffin parry ross-boothia mcclure payer nares vega jeannette greely fram sverdrup toll vilkitsky maud st-roch norge nautilus'.split()
-ANTARCTIC='resolution mawson bellingshausen weddell biscoe durville wilkes ross-antarctic belgica borchgrevink scott-discovery drygalski nordenskjold scotia charcot charcot-2 nimrod shirase filchner ross-sea challenger'.split()
-AFRICAN='battuta bruce park livingstone caillie lander barth burton-speke speke baker tinne rohlfs nachtigal stanley brazza serpapinto teleki'.split()
-RUSSIAN='nikitin dezhnev bering russland bellingshausen toll vilkitsky hedin-1899 jenkinson olearius poyarkov milescu benyovszky krusenstern kotzebue przhevalsky marsden mannerheim'.split()
-SILKROAD='changchun carpini rubruck polo sauma polo-return battuta-steppe odoric schiltberger clavijo jenkinson'.split()
+BRITISH='cabot willoughby frobisher drake hudson endeavour tupaia resolution discovery bounty bounty-launch bounty-pitcairn mackenzie park bungaree darwin franklin mcclure livingstone rae wallace burke kingsley jenkinson fitch coryat dampier anson vancouver stanhope lander burton-mecca burton-speke speke stuart baker challenger stanley blunt marsden bell johnson hearne mackenzie-1789 thompson franklin-1819 clapperton sturt eyre livingstone-last cameron kinthup stein mallory chichester'.split()
+ARCTIC='pytheas viking-ottar viking-erik vinland frobisher barentsz hudson dezhnev bering franklin rae greenland gjoa willoughby baffin parry ross-boothia mcclure payer nares vega jeannette greely fram sverdrup toll vilkitsky maud st-roch norge nautilus hearne mackenzie-1789 franklin-1819 transglobe'.split()
+ANTARCTIC='resolution mawson bellingshausen weddell biscoe durville wilkes ross-antarctic belgica borchgrevink scott-discovery drygalski nordenskjold scotia charcot charcot-2 nimrod shirase filchner ross-sea challenger transglobe'.split()
+AFRICAN='battuta bruce park livingstone caillie lander barth burton-speke speke baker tinne rohlfs nachtigal stanley brazza serpapinto teleki musa pombeiros clapperton livingstone-last schweinfurth cameron'.split()
+RUSSIAN='nikitin dezhnev bering russland bellingshausen toll vilkitsky hedin-1899 jenkinson olearius poyarkov milescu benyovszky krusenstern kotzebue przhevalsky marsden mannerheim yermak kodayu'.split()
+SILKROAD='changchun carpini rubruck polo sauma polo-return battuta-steppe odoric schiltberger clavijo jenkinson battuta-china'.split()
 with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?mode=ro',uri=True) as archive:
     for key,year,dates,people,en,de,url,x,y,place,ort,note,detail in archive.execute("""
         SELECT id,start_year,dates,people,title_en,title_de,expeditions.source,longitude,latitude,name_en,name_de,description_en,description_de
@@ -143,8 +143,8 @@ with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?m
             +'b'*(key=='humboldt')\
             +'a'*(key in ARCTIC)+'s'*(key in ANTARCTIC)\
             +'r'*(key in RUSSIAN)+'K'*(key in SILKROAD or key.startswith('hedin-'))\
-            +'C'*(key in ('hedin-1893','hedin-1899','hedin-1905','odoric','gois','grueber','milescu','garnier','przhevalsky','mannerheim','maillart'))+'4J'*(key=='hedin-1905')\
-            +'J'*(key in ('fitch','coryat','dellavalle','andrade'))+'ö'*(key in ('champlain','vancouver'))+'î'*(key=='novara')
+            +'C'*(key in ('hedin-1893','hedin-1899','hedin-1905','odoric','gois','grueber','milescu','garnier','przhevalsky','mannerheim','maillart','yijing','ennin','battuta-china','xavier','stein','pekingparis','croisiere'))+'4J'*(key=='hedin-1905')\
+            +'J'*(key in ('fitch','coryat','dellavalle','andrade','ganying','yijing','battuta-china','xavier'))+'ö'*(key in ('champlain','vancouver','hearne','mackenzie-1789','thompson','franklin-1819'))+'î'*(key=='novara')
         events.append((year,int(dates.startswith('c.')),groups,'x',1,x,y,place,ort,people+' · '+en,people+' · '+de,note,detail,url,'',key,None))
 # The Napoleonic map covers Europe and the campaign in Egypt and Syria.
 for i,r in enumerate(events):
