@@ -1,0 +1,967 @@
+# Written by scripts/rapanui.py from open surveys; do not edit. Each line: mark as in TEXTS there | longitude,
+# latitude | English name | German name if it differs | number of the statue or grams of salt per litre
+a|-109.37103,-27.12458|Ahu Ra’e paoa||
+a|-109.36558,-27.16584|Ahu||
+a|-109.36551,-27.16337|Ahu||
+a|-109.36539,-27.16734|Ahu Tarakiu||
+a|-109.36424,-27.09871|Ahu Ava ranga uka||
+a|-109.36362,-27.16343|Ahu||
+a|-109.35705,-27.15821|Ahu||
+a|-109.35521,-27.16296|Ahu Manu mea||
+a|-109.35368,-27.16208|Ahu Paka Ia||
+a|-109.35049,-27.16368|Ahu||
+a|-109.34891,-27.15965|Ahu Hua Reva||
+a|-109.34723,-27.11445|Ahu Omo anga||
+a|-109.34625,-27.15659|Ahu||
+a|-109.34532,-27.15420|Ahu||
+a|-109.34343,-27.15409|Ahu O’Nero||
+a|-109.34016,-27.06874|Ahu||
+a|-109.33960,-27.06917|Ahu||
+a|-109.33722,-27.14851|Ahu||
+a|-109.33479,-27.14847|Ahu||
+a|-109.33386,-27.07601|Ahu Karava Viri||
+a|-109.33318,-27.06949|Ahu||
+a|-109.33115,-27.14647|Ahu Romo||
+a|-109.33065,-27.07394|Ahu Moai Kore||
+a|-109.33057,-27.14396|Ahu Hoa anga vaka o Tua Poi||
+a|-109.32920,-27.07073|Ahu Te Ipu Pu||
+a|-109.32794,-27.14240|Ahu Oroi||
+a|-109.32651,-27.07373|Ahu||
+a|-109.32627,-27.07105|Ahu||
+a|-109.32483,-27.07575|Ahu Niho Pou||
+a|-109.32478,-27.07974|Ahu Runga||
+a|-109.32458,-27.13894|Ahu||
+a|-109.32403,-27.07383|Ahu||
+a|-109.32345,-27.14115|Ahu Mahia||
+a|-109.32298,-27.14012|Ahu Tuta’e||
+a|-109.32130,-27.13665|Ahu||
+a|-109.32117,-27.09087|Ahu Te Ava o Kiri||
+a|-109.31950,-27.13376|Ahu||
+a|-109.31865,-27.14023|Ahu Runga Va’e||
+a|-109.31443,-27.07587|Ahu||
+a|-109.31384,-27.07686|Ahu Puna Rere Takatea||
+a|-109.31318,-27.13497|Ahu||
+a|-109.31145,-27.07769|Ahu||
+a|-109.31141,-27.10890|Ahu O Pape||
+a|-109.31105,-27.07821|Ahu||
+a|-109.30913,-27.08013|Ahu||
+a|-109.30702,-27.08052|Ahu||
+a|-109.30685,-27.13786|Ahu Koe Hoko||
+a|-109.30612,-27.08109|Ahu O Hae and Ava o Kiri||
+a|-109.30238,-27.14024|Ahu Te Ihu||
+a|-109.29832,-27.08857|Ahu Hanga Hoonu||
+a|-109.29671,-27.08838|Ahu Nune||
+a|-109.29581,-27.13863|Ahu Hanga Maihiku||
+a|-109.29563,-27.08874|Ahu||
+a|-109.29442,-27.08892|Ahu Tare||
+a|-109.29415,-27.09542|Ahu Mahina||
+a|-109.29312,-27.08853|Ahu Hanga o Miti||
+a|-109.29141,-27.12409|Ahu Orohina||
+a|-109.29004,-27.13352|Ahu Moai Tuu Tahi||
+a|-109.28999,-27.08850|Ahu Oho Tea||
+a|-109.28737,-27.08865|Ahu Hanga Papara||
+a|-109.28202,-27.09295|Ahu Hanga o Ao||
+a|-109.28152,-27.09308|Ahu||
+a|-109.28099,-27.09327|Ahu Hanga Tau Vaka||
+a|-109.28093,-27.09465|Ahu||
+a|-109.27942,-27.09368|Ahu Tanoa||
+a|-109.27839,-27.13225|Ahu Manau Nui||
+a|-109.27790,-27.09312|Ahu||
+a|-109.27742,-27.09304|Ahu||
+a|-109.27711,-27.09439|Ahu||
+a|-109.27631,-27.13082|Ahu Mata u’uri||
+a|-109.27350,-27.12342|Ahu Parangia||
+a|-109.27301,-27.12332|Ahu Te Pa Haha Tea||
+a|-109.27077,-27.09214|Ahu Tia Kava||
+a|-109.25410,-27.10327|Ahu Pu Aka Tiki||
+a|-109.25239,-27.09884|Ahu Vai a Heva||
+a|-109.24868,-27.09472|Ahu||
+a|-109.23835,-27.09736|Ahu||
+a|-109.23635,-27.09690|Ahu||
+c|-109.44826,-27.17226|Cave|Höhle|
+c|-109.44215,-27.16246|Cave|Höhle|
+c|-109.44181,-27.16103|Ana Kai Tangata||
+c|-109.44106,-27.16337|Cave|Höhle|
+c|-109.44098,-27.15878|Cave|Höhle|
+c|-109.42746,-27.13803|Cave|Höhle|
+c|-109.42686,-27.13747|Cave|Höhle|
+c|-109.42663,-27.13814|Cave|Höhle|
+c|-109.42663,-27.13532|Ana Koi Roa-Roa||
+c|-109.42415,-27.13777|Cave|Höhle|
+c|-109.42266,-27.12669|Cave|Höhle|
+c|-109.42122,-27.12525|Cave|Höhle|
+c|-109.42039,-27.12422|Cave|Höhle|
+c|-109.41915,-27.10574|Cave|Höhle|
+c|-109.41785,-27.12170|Cave|Höhle|
+c|-109.41154,-27.13472|Ana Ui-Hetuu||
+c|-109.41154,-27.10568|Caverna Ipu Maengo||
+c|-109.41062,-27.11727|Avanga||
+c|-109.41054,-27.09780|Ohara Cave||
+c|-109.41026,-27.11731|Cave|Höhle|
+c|-109.41018,-27.11733|Cave|Höhle|
+c|-109.40856,-27.10466|Cave|Höhle|
+c|-109.40831,-27.11755|Cave|Höhle|
+c|-109.40745,-27.11745|Cave|Höhle|
+c|-109.40707,-27.11744|Cave|Höhle|
+c|-109.40611,-27.11072|Ana Vai Bomba||
+c|-109.40543,-27.11044|Cave|Höhle|
+c|-109.40535,-27.11052|Cave|Höhle|
+c|-109.40443,-27.11588|Cave|Höhle|
+c|-109.40406,-27.11307|Cave|Höhle|
+c|-109.40388,-27.11340|Ana O-Hoka||
+c|-109.40360,-27.11404|Cave|Höhle|
+c|-109.40330,-27.11428|Cave|Höhle|
+c|-109.40316,-27.08128|Cave|Höhle|
+c|-109.40306,-27.11578|Cave|Höhle|
+c|-109.40294,-27.11230|Cave|Höhle|
+c|-109.40286,-27.11516|Cave|Höhle|
+c|-109.40147,-27.08429|Cave|Höhle|
+c|-109.40027,-27.08572|Cave|Höhle|
+c|-109.40000,-27.07681|Cave|Höhle|
+c|-109.39848,-27.07036|Cave|Höhle|
+c|-109.39590,-27.14494|Ana Haha Nau||
+c|-109.38876,-27.05990|Cave|Höhle|
+c|-109.38720,-27.05952|Make Make II||
+c|-109.38426,-27.05747|Ana Heu||
+c|-109.38259,-27.16744|Ana o Kahi||
+c|-109.37787,-27.05746|Cave|Höhle|
+c|-109.37670,-27.05642|Cave|Höhle|
+c|-109.37330,-27.09313|Cave|Höhle|
+c|-109.37024,-27.05655|Cave|Höhle|
+c|-109.36984,-27.10225|Cave|Höhle|
+c|-109.36954,-27.10272|Cave|Höhle|
+c|-109.36627,-27.15076|Cave|Höhle|
+c|-109.36546,-27.09108|Ana O Rona||
+c|-109.36236,-27.08036|Cave|Höhle|
+c|-109.36232,-27.10993|Cave|Höhle|
+c|-109.36231,-27.08038|Karava||
+c|-109.36193,-27.15267|Caverna Ra’a Kau||
+c|-109.35334,-27.07396|Ana Roa (entrance)||
+c|-109.35092,-27.07291|Ana Roa (exit)||
+c|-109.35062,-27.16134|Cave|Höhle|
+c|-109.34317,-27.07185|Cave|Höhle|
+c|-109.34094,-27.14816|Ana Ki Onga||
+c|-109.33809,-27.14890|Cave|Höhle|
+c|-109.33511,-27.14904|Ana Hopu Ariki||
+c|-109.32873,-27.11423|Cave|Höhle|
+c|-109.32692,-27.11479|Cave|Höhle|
+c|-109.32654,-27.14403|Cave|Höhle|
+c|-109.32235,-27.07163|Te Juro Hiro||
+c|-109.32172,-27.07311|Ana Kena||
+c|-109.32091,-27.11671|Cave|Höhle|
+c|-109.32054,-27.07085|Cave|Höhle|
+c|-109.32044,-27.11226|Cave|Höhle|
+c|-109.32036,-27.11227|Cave|Höhle|
+c|-109.31964,-27.11655|Cave|Höhle|
+c|-109.31853,-27.11676|Cave|Höhle|
+c|-109.31724,-27.11671|Cave|Höhle|
+c|-109.31646,-27.13926|Cave|Höhle|
+c|-109.31643,-27.13935|Cave|Höhle|
+c|-109.30530,-27.08169|Cave|Höhle|
+c|-109.30181,-27.14062|Cave|Höhle|
+c|-109.29396,-27.13953|Cave|Höhle|
+c|-109.28640,-27.09761|Cave|Höhle|
+c|-109.27728,-27.13181|Cave|Höhle|
+c|-109.27726,-27.12676|Cave|Höhle|
+c|-109.27662,-27.13169|Cave|Höhle|
+c|-109.27581,-27.12745|Cave|Höhle|
+c|-109.27548,-27.12732|Cave|Höhle|
+c|-109.27462,-27.12156|Ana Havea||
+c|-109.26989,-27.12222|Cave|Höhle|
+c|-109.25231,-27.09885|Cave|Höhle|
+c|-109.25221,-27.09878|Cave||
+c|-109.25219,-27.12079|Te Ava Nui||
+c|-109.25202,-27.09885|Cave|Höhle|
+c|-109.24168,-27.10001|Cave|Höhle|
+h|-109.41909,-27.17406|Ma’unga Te Manavai||
+h|-109.41149,-27.15456|Ma’unga Tararaina||
+h|-109.40788,-27.14489|Ma’unga Kai Heke||
+h|-109.40573,-27.12587|Ma’unga Vaka Kipo Te Poko||
+h|-109.40013,-27.14370|Ma’unga Tangaroa||
+h|-109.39970,-27.15169|Ma’unga Keto Keto||
+h|-109.39960,-27.12230|Ma’unga Hiva Hiva||
+h|-109.38858,-27.14759|Ma’unga Mataengo||
+h|-109.38473,-27.13425|Ma’unga Pu Mahaki||
+h|-109.38200,-27.09215|Ma’unga Kuma||
+h|-109.38112,-27.13729|Ma’unga Tu’u Tapu||
+h|-109.37925,-27.12368|Ma’unga Te Kauhanga o Varu||
+h|-109.37847,-27.13293|Ma’unga O Tu’u||
+h|-109.37211,-27.08997|Ma’unga Puka||
+h|-109.36559,-27.14536|Ma’unga Ori||
+h|-109.36463,-27.12231|Ma’unga Tari||
+h|-109.36262,-27.14653|Ma’unga Te Miro O’one||
+h|-109.34922,-27.10199|Ma’unga Te Honga (O Koro)||
+h|-109.33453,-27.10611|Ma’unga Pu’i||
+h|-109.33038,-27.13355|Ma’unga Kahu Rere (Kahu Rea)||
+h|-109.31671,-27.09585|Ma’unga Opipi||
+h|-109.31663,-27.07391|Ma’unga Puha||
+h|-109.31639,-27.11303|Ma’unga Ana Marama||
+h|-109.30078,-27.13280|Ma’unga To’ato’a||
+h|-109.28535,-27.10299|Ma’unga Kororau||
+h|-109.25261,-27.09825|Ma’unga Vai A Heva||
+h|-109.25124,-27.09641|Ma’unga Tea Tea||
+h|-109.25027,-27.09462|Ma’unga Perehe||
+i|-109.44876,-27.17211|Motu Kaviti||
+i|-109.44144,-27.15091|Motu Taka Rua||
+i|-109.42304,-27.10991|Motu Hepo||
+i|-109.42288,-27.12287|Motu Ihu o Pare||
+i|-109.42210,-27.19638|Motu Taka Taka||
+i|-109.42204,-27.10984|Motu Maihoru||
+i|-109.42138,-27.10939|Motu Tautara||
+i|-109.41180,-27.19112|Motu Tapu||
+i|-109.41101,-27.19124|Motu Hitara||
+i|-109.40403,-27.17695|Motu Ta Pu||
+i|-109.40379,-27.17660|Motu Hitara||
+i|-109.38453,-27.05575|Motu Ru||
+i|-109.36371,-27.16606|Motu Toe Toe||
+i|-109.34095,-27.15431|Motu O Pope||
+i|-109.33966,-27.06225|Motu Kau||
+i|-109.25194,-27.12341|Motu Maratiri||
+m|-109.41258,-27.10113|Moai of Ahu Te Peu|Moai von Ahu Te Peu|15-998-02
+m|-109.41258,-27.10110|Moai of Ahu Te Peu|Moai von Ahu Te Peu|15-998-03
+m|-109.41254,-27.10108|Moai of Ahu Te Peu|Moai von Ahu Te Peu|15-998-04
+m|-109.41253,-27.10118|Moai of Ahu Te Peu|Moai von Ahu Te Peu|15-998-01
+m|-109.41240,-27.10095|Moai of Ahu Te Peu|Moai von Ahu Te Peu|15-998-08
+m|-109.41239,-27.10091|Moai of Ahu Te Peu|Moai von Ahu Te Peu|15-998-05
+m|-109.41239,-27.10086|Moai of Ahu Te Peu|Moai von Ahu Te Peu|15-998-06
+m|-109.41237,-27.10083|Moai of Ahu Te Peu|Moai von Ahu Te Peu|15-998-07
+m|-109.40761,-27.08890|Moai of a platform|Moai einer Plattform|26-999-02
+m|-109.40751,-27.08882|Moai of a platform|Moai einer Plattform|26-999-03
+m|-109.40743,-27.08864|Moai of a platform|Moai einer Plattform|26-999-04
+m|-109.40741,-27.08896|Moai of a platform|Moai einer Plattform|26-999-01
+m|-109.40692,-27.17701|Moai of Ahu Vinapu|Moai von Ahu Vinapu|02-209-09
+m|-109.40677,-27.17718|Moai of Ahu Vinapu|Moai von Ahu Vinapu|02-209-05
+m|-109.40676,-27.17722|Moai of Ahu Vinapu|Moai von Ahu Vinapu|02-209-03
+m|-109.40676,-27.17720|Moai of Ahu Vinapu|Moai von Ahu Vinapu|02-209-04
+m|-109.40675,-27.17728|Moai of Ahu Vinapu|Moai von Ahu Vinapu|02-209-01
+m|-109.40675,-27.17724|Moai of Ahu Vinapu|Moai von Ahu Vinapu|02-209-02
+m|-109.40672,-27.17752|Moai of a platform|Moai einer Plattform|02-209-08
+m|-109.40668,-27.17716|Moai of Ahu Vinapu|Moai von Ahu Vinapu|02-209-06
+m|-109.40659,-27.17715|Moai of Ahu Vinapu|Moai von Ahu Vinapu|02-209-07
+m|-109.40645,-27.17648|Moai of Ahu Vinapu|Moai von Ahu Vinapu|02-210-01
+m|-109.40644,-27.17647|Moai of Ahu Vinapu|Moai von Ahu Vinapu|02-210-02
+m|-109.40644,-27.17647|Moai of Ahu Vinapu|Moai von Ahu Vinapu|02-210-03
+m|-109.40643,-27.17637|Moai of Ahu Vinapu|Moai von Ahu Vinapu|02-210-05
+m|-109.40642,-27.17642|Moai of Ahu Vinapu|Moai von Ahu Vinapu|02-210-04
+m|-109.40641,-27.17636|Moai of Ahu Vinapu|Moai von Ahu Vinapu|02-210-06
+m|-109.40634,-27.17643|Moai of Ahu Vinapu|Moai von Ahu Vinapu|02-210-07
+m|-109.39429,-27.06566|Moai of a platform|Moai einer Plattform|32-998-04
+m|-109.39419,-27.06560|Moai of a platform|Moai einer Plattform|32-998-03
+m|-109.39409,-27.06567|Moai of a platform|Moai einer Plattform|32-998-01
+m|-109.39404,-27.06560|Moai of a platform|Moai einer Plattform|32-998-02
+m|-109.38807,-27.15801|Moai of a platform|Moai einer Plattform|05-217-04
+m|-109.38793,-27.15815|Moai of a platform|Moai einer Plattform|05-217-03
+m|-109.38791,-27.15819|Moai of a platform|Moai einer Plattform|05-217-02
+m|-109.38791,-27.15818|Moai of a platform|Moai einer Plattform|05-217-01
+m|-109.38053,-27.16656|Moai of Ahu Hanga Poukura|Moai von Ahu Hanga Poukura|06-002-04
+m|-109.38049,-27.16667|Moai of Ahu Hanga Poukura|Moai von Ahu Hanga Poukura|06-002-03
+m|-109.38041,-27.16676|Moai of Ahu Hanga Poukura|Moai von Ahu Hanga Poukura|06-002-02
+m|-109.37994,-27.16699|Moai of Ahu Hanga Poukura|Moai von Ahu Hanga Poukura|06-002-01
+m|-109.37984,-27.16734|Moai of Ahu Hanga Poukura|Moai von Ahu Hanga Poukura|06-001-05
+m|-109.37981,-27.16724|Moai of Ahu Hanga Poukura|Moai von Ahu Hanga Poukura|06-001-03
+m|-109.37979,-27.16732|Moai of Ahu Hanga Poukura|Moai von Ahu Hanga Poukura|06-001-04
+m|-109.37956,-27.16717|Moai of Ahu Hanga Poukura|Moai von Ahu Hanga Poukura|06-001-02
+m|-109.37949,-27.16716|Moai of Ahu Hanga Poukura|Moai von Ahu Hanga Poukura|06-001-01
+m|-109.36552,-27.16738|Moai of Ahu Tarakiu|Moai von Ahu Tarakiu|06-191-04
+m|-109.36545,-27.16736|Moai of Ahu Tarakiu|Moai von Ahu Tarakiu|06-191-05
+m|-109.36542,-27.16732|Moai of Ahu Tarakiu|Moai von Ahu Tarakiu|06-191-06
+m|-109.36529,-27.16744|Moai of Ahu Tarakiu|Moai von Ahu Tarakiu|06-191-01
+m|-109.36525,-27.16743|Moai of Ahu Tarakiu|Moai von Ahu Tarakiu|06-191-02
+m|-109.36521,-27.16734|Moai of Ahu Tarakiu|Moai von Ahu Tarakiu|06-191-07
+m|-109.36488,-27.16733|Moai of Ahu Tarakiu|Moai von Ahu Tarakiu|06-191-03
+m|-109.36248,-27.16508|Moai of Ahu Hanga Te’e (Vaihu)|Moai von Ahu Hanga Te’e (Vaihu)|06-253-02
+m|-109.36233,-27.16586|Moai of Ahu Hanga Te’e (Vaihu)|Moai von Ahu Hanga Te’e (Vaihu)|06-255-09
+m|-109.36230,-27.16549|Moai of Ahu Hanga Te’e (Vaihu)|Moai von Ahu Hanga Te’e (Vaihu)|06-254-01
+m|-109.36228,-27.16591|Moai of Ahu Hanga Te’e (Vaihu)|Moai von Ahu Hanga Te’e (Vaihu)|06-255-10
+m|-109.36223,-27.16594|Moai of Ahu Hanga Te’e (Vaihu)|Moai von Ahu Hanga Te’e (Vaihu)|06-255-01
+m|-109.36220,-27.16594|Moai of Ahu Hanga Te’e (Vaihu)|Moai von Ahu Hanga Te’e (Vaihu)|06-255-02
+m|-109.36216,-27.16596|Moai of Ahu Hanga Te’e (Vaihu)|Moai von Ahu Hanga Te’e (Vaihu)|06-255-03
+m|-109.36213,-27.16596|Moai of Ahu Hanga Te’e (Vaihu)|Moai von Ahu Hanga Te’e (Vaihu)|06-255-04
+m|-109.36211,-27.16596|Moai of Ahu Hanga Te’e (Vaihu)|Moai von Ahu Hanga Te’e (Vaihu)|06-255-05
+m|-109.36207,-27.16598|Moai of Ahu Hanga Te’e (Vaihu)|Moai von Ahu Hanga Te’e (Vaihu)|06-255-06
+m|-109.36204,-27.16600|Moai of Ahu Hanga Te’e (Vaihu)|Moai von Ahu Hanga Te’e (Vaihu)|06-255-07
+m|-109.36201,-27.16601|Moai of Ahu Hanga Te’e (Vaihu)|Moai von Ahu Hanga Te’e (Vaihu)|06-255-08
+m|-109.34717,-27.06007|Moai of a platform|Moai einer Plattform|34-999-05
+m|-109.34706,-27.06020|Moai of a platform|Moai einer Plattform|34-999-01
+m|-109.34705,-27.06011|Moai of a platform|Moai einer Plattform|34-999-04
+m|-109.34701,-27.06012|Moai of a platform|Moai einer Plattform|34-999-03
+m|-109.34693,-27.06010|Moai of a platform|Moai einer Plattform|34-999-06
+m|-109.34692,-27.06010|Moai of a platform|Moai einer Plattform|34-999-02
+m|-109.34532,-27.15421|Moai of a platform|Moai einer Plattform|07-231-02
+m|-109.34525,-27.15422|Moai of a platform|Moai einer Plattform|07-231-01
+m|-109.33905,-27.15013|Moai of Ahu Ura Uranga te Mahina|Moai von Ahu Ura Uranga te Mahina|07-575-05
+m|-109.33902,-27.15013|Moai of Ahu Ura Uranga te Mahina|Moai von Ahu Ura Uranga te Mahina|07-575-06
+m|-109.33901,-27.15015|Moai of Ahu Ura Uranga te Mahina|Moai von Ahu Ura Uranga te Mahina|07-575-01
+m|-109.33899,-27.15012|Moai of Ahu Ura Uranga te Mahina|Moai von Ahu Ura Uranga te Mahina|07-575-07
+m|-109.33886,-27.15009|Moai of Ahu Ura Uranga te Mahina|Moai von Ahu Ura Uranga te Mahina|07-575-02
+m|-109.33884,-27.15004|Moai of Ahu Ura Uranga te Mahina|Moai von Ahu Ura Uranga te Mahina|07-575-03
+m|-109.33883,-27.15001|Moai of Ahu Ura Uranga te Mahina|Moai von Ahu Ura Uranga te Mahina|07-575-04
+m|-109.33738,-27.14854|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-581-01
+m|-109.33676,-27.14913|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-584-01
+m|-109.33673,-27.14910|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-584-14
+m|-109.33668,-27.14907|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-584-02
+m|-109.33660,-27.14909|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-584-03
+m|-109.33649,-27.14901|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-584-04
+m|-109.33644,-27.14900|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-584-05
+m|-109.33640,-27.14898|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-584-06
+m|-109.33634,-27.14899|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-584-07
+m|-109.33631,-27.14899|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-584-08
+m|-109.33626,-27.14899|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-584-09
+m|-109.33626,-27.14899|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-584-10
+m|-109.33625,-27.14902|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-584-13
+m|-109.33624,-27.14895|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-584-11
+m|-109.33624,-27.14885|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-584-16
+m|-109.33624,-27.14881|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-584-15
+m|-109.33623,-27.14934|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-585-01
+m|-109.33622,-27.14893|Moai of Ahu Akahanga|Moai von Ahu Akahanga|07-584-12
+m|-109.33148,-27.14349|Moai of Ahu Hoa anga vaka o Tua Poi|Moai von Ahu Hoa anga vaka o Tua Poi|12-452-01
+m|-109.33065,-27.14406|Moai of Ahu Hoa anga vaka o Tua Poi|Moai von Ahu Hoa anga vaka o Tua Poi|12-447-01
+m|-109.33054,-27.14400|Moai of Ahu Hoa anga vaka o Tua Poi|Moai von Ahu Hoa anga vaka o Tua Poi|12-447-04
+m|-109.33053,-27.14400|Moai of Ahu Hoa anga vaka o Tua Poi|Moai von Ahu Hoa anga vaka o Tua Poi|12-447-02
+m|-109.33047,-27.14397|Moai of Ahu Hoa anga vaka o Tua Poi|Moai von Ahu Hoa anga vaka o Tua Poi|12-447-03
+m|-109.33046,-27.14397|Moai of Ahu Hoa anga vaka o Tua Poi|Moai von Ahu Hoa anga vaka o Tua Poi|12-447-05
+m|-109.32793,-27.14246|Moai of Ahu Oroi|Moai von Ahu Oroi|12-460-03
+m|-109.32793,-27.14241|Moai of Ahu Oroi|Moai von Ahu Oroi|12-460-05
+m|-109.32791,-27.14241|Moai of Ahu Oroi|Moai von Ahu Oroi|12-460-04
+m|-109.32788,-27.14249|Moai of Ahu Oroi|Moai von Ahu Oroi|12-460-02
+m|-109.32781,-27.14241|Moai of Ahu Oroi|Moai von Ahu Oroi|12-460-01
+m|-109.32459,-27.13898|Moai of a platform|Moai einer Plattform|12-255-01
+m|-109.32458,-27.07972|Moai of Ahu Runga|Moai von Ahu Runga|35-995-02
+m|-109.32438,-27.07983|Moai of Ahu Runga|Moai von Ahu Runga|35-995-01
+m|-109.32131,-27.13672|Moai of a platform|Moai einer Plattform|12-220-01
+m|-109.31886,-27.14017|Moai of Ahu Runga Va’e|Moai von Ahu Runga Va’e|12-212-04
+m|-109.31877,-27.14035|Moai of Ahu Runga Va’e|Moai von Ahu Runga Va’e|12-212-01
+m|-109.31873,-27.14025|Moai of Ahu Runga Va’e|Moai von Ahu Runga Va’e|12-212-06
+m|-109.31869,-27.14025|Moai of Ahu Runga Va’e|Moai von Ahu Runga Va’e|12-212-07
+m|-109.31868,-27.14025|Moai of Ahu Runga Va’e|Moai von Ahu Runga Va’e|12-212-08
+m|-109.31866,-27.14031|Moai of Ahu Runga Va’e|Moai von Ahu Runga Va’e|12-212-02
+m|-109.31853,-27.14027|Moai of Ahu Runga Va’e|Moai von Ahu Runga Va’e|12-212-03
+m|-109.31837,-27.14003|Moai of Ahu Runga Va’e|Moai von Ahu Runga Va’e|12-212-09
+m|-109.31835,-27.14002|Moai of Ahu Runga Va’e|Moai von Ahu Runga Va’e|12-212-05
+m|-109.31377,-27.07686|Moai of Ahu Puna Rere Takatea|Moai von Ahu Puna Rere Takatea|35-997-01
+m|-109.31318,-27.13504|Moai of a platform|Moai einer Plattform|12-014-01
+m|-109.31308,-27.13779|Moai of Ahu Hanga Tetenga|Moai von Ahu Hanga Tetenga|12-003-01
+m|-109.31305,-27.13505|Moai of a platform|Moai einer Plattform|12-013-01
+m|-109.31283,-27.13783|Moai of Ahu Hanga Tetenga|Moai von Ahu Hanga Tetenga|12-003-02
+m|-109.31265,-27.13781|Moai of Ahu Hanga Tetenga|Moai von Ahu Hanga Tetenga|12-003-03
+m|-109.31154,-27.10887|Moai of Ahu O Pape|Moai von Ahu O Pape|20-998-08
+m|-109.31153,-27.10888|Moai of Ahu O Pape|Moai von Ahu O Pape|20-998-09
+m|-109.31151,-27.10896|Moai of Ahu O Pape|Moai von Ahu O Pape|20-998-05
+m|-109.31151,-27.10890|Moai of Ahu O Pape|Moai von Ahu O Pape|20-998-06
+m|-109.31149,-27.10888|Moai of Ahu O Pape|Moai von Ahu O Pape|20-998-07
+m|-109.31146,-27.10895|Moai of Ahu O Pape|Moai von Ahu O Pape|20-998-04
+m|-109.31143,-27.10893|Moai of Ahu O Pape|Moai von Ahu O Pape|20-998-02
+m|-109.31142,-27.10895|Moai of Ahu O Pape|Moai von Ahu O Pape|20-998-01
+m|-109.31140,-27.10886|Moai of Ahu O Pape|Moai von Ahu O Pape|20-998-03
+m|-109.30941,-27.08028|Moai of a platform|Moai einer Plattform|30-999-03
+m|-109.30915,-27.08013|Moai of a platform|Moai einer Plattform|30-999-01
+m|-109.30912,-27.08015|Moai of a platform|Moai einer Plattform|30-999-02
+m|-109.30685,-27.13790|Moai of Ahu Koe Hoko|Moai von Ahu Koe Hoko|13-033-01
+m|-109.30615,-27.08112|Moai of Ahu O Hae and Ava o Kiri|Moai von Ahu O Hae and Ava o Kiri|30-998-01
+m|-109.30066,-27.08785|Moai of Ahu Hekii 1|Moai von Ahu Hekii 1|31-997-01
+m|-109.29981,-27.08846|Moai of Ahu Heki’i|Moai von Ahu Heki’i|31-999-06
+m|-109.29980,-27.08839|Moai of Ahu Heki’i|Moai von Ahu Heki’i|31-999-08
+m|-109.29977,-27.08842|Moai of Ahu Heki’i|Moai von Ahu Heki’i|31-999-07
+m|-109.29974,-27.08848|Moai of Ahu Heki’i|Moai von Ahu Heki’i|31-999-05
+m|-109.29972,-27.08851|Moai of Ahu Heki’i|Moai von Ahu Heki’i|31-999-04
+m|-109.29969,-27.08854|Moai of Ahu Heki’i|Moai von Ahu Heki’i|31-999-03
+m|-109.29969,-27.08837|Moai of Ahu Heki’i|Moai von Ahu Heki’i|31-999-01
+m|-109.29967,-27.08820|Moai of Ahu Heki’i|Moai von Ahu Heki’i|31-999-02
+m|-109.29577,-27.13882|Moai of Ahu Hanga Maihiku|Moai von Ahu Hanga Maihiku|13-130-01
+m|-109.28333,-27.13832|Moai of Ahu One Makihi|Moai von Ahu One Makihi|14-021-01
+m|-109.28322,-27.13821|Moai of Ahu One Makihi|Moai von Ahu One Makihi|14-021-02
+m|-109.28316,-27.13821|Moai of Ahu One Makihi|Moai von Ahu One Makihi|14-021-03
+m|-109.28311,-27.13818|Moai of Ahu One Makihi|Moai von Ahu One Makihi|14-021-04
+m|-109.27835,-27.13218|Moai of Ahu Manau Nui|Moai von Ahu Manau Nui|14-159-01
+m|-109.27832,-27.13226|Moai of Ahu Manau Nui|Moai von Ahu Manau Nui|14-160-01
+m|-109.27366,-27.12336|Moai of Ahu Parangia|Moai von Ahu Parangia|-
+m|-109.27354,-27.12358|Moai of Ahu Parangia|Moai von Ahu Parangia|14-493-01
+m|-109.27308,-27.12350|Moai of Ahu Te Pa Haha Tea|Moai von Ahu Te Pa Haha Tea|14-493-02
+m|-109.27164,-27.09195|Moai of Ahu Mahatua|Moai von Ahu Mahatua|21-999-01
+m|-109.27162,-27.09199|Moai of Ahu Mahatua|Moai von Ahu Mahatua|21-999-02
+m|-109.25389,-27.10303|Moai of Ahu Pu Aka Tiki|Moai von Ahu Pu Aka Tiki|24-999-01
+m|-109.25229,-27.09886|Moai of Ahu Vai a Heva|Moai von Ahu Vai a Heva|24-998-01
+m|-109.25229,-27.09884|Moai of Ahu Vai a Heva|Moai von Ahu Vai a Heva|-
+m|-109.25227,-27.09876|Moai of Ahu Vai a Heva|Moai von Ahu Vai a Heva|24-998-02
+m|-109.24868,-27.09471|Moai of a platform|Moai einer Plattform|-
+m|-109.24150,-27.10440|Moai of a platform|Moai einer Plattform|25-999-01
+m|-109.24135,-27.10465|Moai of a platform|Moai einer Plattform|25-999-03
+m|-109.24131,-27.10465|Moai of a platform|Moai einer Plattform|25-999-04
+m|-109.24130,-27.10454|Moai of a platform|Moai einer Plattform|25-999-02
+m|-109.24128,-27.10442|Moai of a platform|Moai einer Plattform|25-999-14
+m|-109.24127,-27.10453|Moai of a platform|Moai einer Plattform|25-999-15
+m|-109.24126,-27.10444|Moai of a platform|Moai einer Plattform|25-999-13
+m|-109.24125,-27.10443|Moai of a platform|Moai einer Plattform|25-999-12
+m|-109.24123,-27.10480|Moai of a platform|Moai einer Plattform|25-999-05
+m|-109.24121,-27.10482|Moai of a platform|Moai einer Plattform|25-999-06
+m|-109.24109,-27.10443|Moai of a platform|Moai einer Plattform|25-999-11
+m|-109.24108,-27.10449|Moai of a platform|Moai einer Plattform|25-999-09
+m|-109.24107,-27.10444|Moai of a platform|Moai einer Plattform|25-999-10
+m|-109.24102,-27.10456|Moai of a platform|Moai einer Plattform|25-999-08
+m|-109.24101,-27.10459|Moai of a platform|Moai einer Plattform|25-999-07
+p|-109.36311,-27.16492|Well or pool|Brunnen oder Becken|0
+p|-109.35640,-27.09561|Well or pool|Brunnen oder Becken|0
+p|-109.35397,-27.09689|Well or pool|Brunnen oder Becken|0
+p|-109.35037,-27.09844|Well or pool|Brunnen oder Becken|0
+p|-109.34762,-27.15869|Well or pool|Brunnen oder Becken|0
+p|-109.34673,-27.09860|Well or pool|Brunnen oder Becken|0
+p|-109.34210,-27.06223|Well or pool|Brunnen oder Becken|0
+p|-109.34169,-27.15395|Well or pool|Brunnen oder Becken|0
+p|-109.33849,-27.14985|Well or pool|Brunnen oder Becken|0
+p|-109.33689,-27.09668|Well or pool|Brunnen oder Becken|0
+p|-109.33412,-27.14790|Well or pool|Brunnen oder Becken|0
+p|-109.33199,-27.09857|Well or pool|Brunnen oder Becken|0
+p|-109.32614,-27.07139|Well or pool|Brunnen oder Becken|0
+p|-109.31835,-27.13879|Well or pool|Brunnen oder Becken|0
+p|-109.31325,-27.13803|Well or pool|Brunnen oder Becken|0
+p|-109.31120,-27.07764|Well or pool|Brunnen oder Becken|0
+p|-109.30226,-27.08490|Well or pool|Brunnen oder Becken|0
+p|-109.30022,-27.08880|Well or pool|Brunnen oder Becken|0
+p|-109.29887,-27.08757|Well or pool|Brunnen oder Becken|0
+p|-109.29383,-27.08820|Well or pool|Brunnen oder Becken|0
+p|-109.29244,-27.08870|Well or pool|Brunnen oder Becken|0
+p|-109.28532,-27.08947|Well or pool|Brunnen oder Becken|0
+p|-109.28146,-27.09288|Well or pool|Brunnen oder Becken|0
+p|-109.27854,-27.13221|Well or pool|Brunnen oder Becken|0
+p|-109.27766,-27.09307|Well or pool|Brunnen oder Becken|0
+p|-109.27632,-27.12624|Well or pool|Brunnen oder Becken|0
+p|-109.27422,-27.12364|Well or pool|Brunnen oder Becken|0
+p|-109.27262,-27.09202|Well or pool|Brunnen oder Becken|0
+p|-109.24391,-27.09886|Well or pool|Brunnen oder Becken|0
+p|-109.24103,-27.10077|Well or pool|Brunnen oder Becken|0
+r|-109.29398,-27.12516|Moai RR-142||RR-142
+r|-109.29285,-27.12443|Moai RR-149||RR-149
+r|-109.29217,-27.12409|Moai RR-147||RR-147
+r|-109.29157,-27.12327|Moai RR-156||RR-156
+r|-109.29155,-27.12703|Moai RR-129||RR-129
+r|-109.29146,-27.12769|Moai RR-132||RR-132
+r|-109.29127,-27.12565|Moai RR-125||RR-125
+r|-109.29123,-27.12574|Moai RR-126||RR-126
+r|-109.29106,-27.12329|Moai RR-235||RR-235
+r|-109.29092,-27.12323|Moai RR-236||RR-236
+r|-109.29029,-27.12788|Moai RR-117||RR-117
+r|-109.29018,-27.12366|Moai RR-U-01||RR-U-01
+r|-109.29003,-27.12623|Moai RR-112||RR-112
+r|-109.29000,-27.12653|Moai RR-113||RR-113
+r|-109.28997,-27.12684|Moai RR-114||RR-114
+r|-109.28994,-27.12707|Moai RR-116||RR-116
+r|-109.28985,-27.12703|Moai RR-115||RR-115
+r|-109.28974,-27.12569|Moai RR-105||RR-105
+r|-109.28972,-27.12590|Moai RR-108||RR-108
+r|-109.28970,-27.12568|Moai RR-106||RR-106
+r|-109.28958,-27.12587|Moai RR-109||RR-109
+r|-109.28953,-27.12592|Moai RR-110||RR-110
+r|-109.28952,-27.12541|Moai RR-A-124||RR-A-124
+r|-109.28951,-27.12547|Moai RR-A-125||RR-A-125
+r|-109.28948,-27.12451|Moai RR-C-01||RR-C-01
+r|-109.28947,-27.12456|Moai RR-C-02||RR-C-02
+r|-109.28946,-27.12548|Moai RR-A-126||RR-A-126
+r|-109.28942,-27.12593|Moai RR-111||RR-111
+r|-109.28942,-27.12529|Moai RR-A-123||RR-A-123
+r|-109.28939,-27.12597|Moai RR-099||RR-099
+r|-109.28939,-27.12570|Moai RR-AU-02||RR-AU-02
+r|-109.28936,-27.12574|Moai RR-AU-01||RR-AU-01
+r|-109.28935,-27.12589|Moai RR-100||RR-100
+r|-109.28934,-27.12459|Moai RR-C-04||RR-C-04
+r|-109.28934,-27.12456|Moai RR-C-03||RR-C-03
+r|-109.28932,-27.12733|Moai RR-092||RR-092
+r|-109.28931,-27.12457|Moai RR-C-05||RR-C-05
+r|-109.28931,-27.12455|Moai RR-C-06||RR-C-06
+r|-109.28929,-27.12620|Moai RR-097||RR-097
+r|-109.28927,-27.12618|Moai RR-096||RR-096
+r|-109.28927,-27.12452|Moai RR-C-07||RR-C-07
+r|-109.28926,-27.12458|Moai RR-240||RR-240
+r|-109.28925,-27.12480|Moai RR-C-08||RR-C-08
+r|-109.28925,-27.12454|Moai RR-239||RR-239
+r|-109.28924,-27.12457|Moai RR-C-09||RR-C-09
+r|-109.28923,-27.12551|Moai RR-A-118||RR-A-118
+r|-109.28923,-27.12528|Moai RR-A-122||RR-A-122
+r|-109.28922,-27.12639|Moai RR-094||RR-094
+r|-109.28918,-27.12555|Moai RR-A-115||RR-A-115
+r|-109.28917,-27.12557|Moai RR-A-116||RR-A-116
+r|-109.28917,-27.12539|Moai RR-A-120||RR-A-120
+r|-109.28917,-27.12454|Moai RR-241||RR-241
+r|-109.28916,-27.12561|Moai RR-A-112||RR-A-112
+r|-109.28915,-27.12545|Moai RR-A-119||RR-A-119
+r|-109.28913,-27.12562|Moai RR-A-111||RR-A-111
+r|-109.28913,-27.12555|Moai RR-A-114||RR-A-114
+r|-109.28913,-27.12539|Moai RR-A-121||RR-A-121
+r|-109.28912,-27.12460|Moai RR-C-10||RR-C-10
+r|-109.28911,-27.12640|Moai RR-093||RR-093
+r|-109.28911,-27.12559|Moai RR-A-113||RR-A-113
+r|-109.28910,-27.12555|Moai RR-A-117||RR-A-117
+r|-109.28910,-27.12460|Moai RR-C-11||RR-C-11
+r|-109.28909,-27.12455|Moai RR-243||RR-243
+r|-109.28908,-27.12477|Moai RR-C-12||RR-C-12
+r|-109.28907,-27.12562|Moai RR-A-108||RR-A-108
+r|-109.28907,-27.12463|Moai RR-C-14||RR-C-14
+r|-109.28907,-27.12458|Moai RR-C-13||RR-C-13
+r|-109.28907,-27.12450|Moai RR-242||RR-242
+r|-109.28905,-27.12558|Moai RR-A-107||RR-A-107
+r|-109.28904,-27.12467|Moai RR-C-15||RR-C-15
+r|-109.28902,-27.12746|Moai RR-091||RR-091
+r|-109.28901,-27.12557|Moai RR-A-105||RR-A-105
+r|-109.28899,-27.12578|Moai RR-A-090||RR-A-090
+r|-109.28898,-27.12575|Moai RR-A-091||RR-A-091
+r|-109.28898,-27.12555|Moai RR-A-104||RR-A-104
+r|-109.28897,-27.12653|Moai RR-090||RR-090
+r|-109.28897,-27.12564|Moai RR-A-109||RR-A-109
+r|-109.28897,-27.12559|Moai RR-A-106||RR-A-106
+r|-109.28894,-27.12557|Moai RR-A-103||RR-A-103
+r|-109.28893,-27.12570|Moai RR-A-110||RR-A-110
+r|-109.28893,-27.12560|Moai RR-A-099||RR-A-099
+r|-109.28892,-27.12562|Moai RR-A-095||RR-A-095
+r|-109.28892,-27.12471|Moai RR-C-16||RR-C-16
+r|-109.28891,-27.12460|Moai RR-244||RR-244
+r|-109.28890,-27.12564|Moai RR-A-097||RR-A-097
+r|-109.28890,-27.12490|Moai RR-C-18||RR-C-18
+r|-109.28890,-27.12464|Moai RR-C-17||RR-C-17
+r|-109.28888,-27.12567|Moai RR-A-096||RR-A-096
+r|-109.28888,-27.12556|Moai RR-A-101||RR-A-101
+r|-109.28887,-27.12641|Moai RR-088||RR-088
+r|-109.28887,-27.12570|Moai RR-A-093||RR-A-093
+r|-109.28886,-27.12573|Moai RR-A-092||RR-A-092
+r|-109.28885,-27.12645|Moai RR-089||RR-089
+r|-109.28885,-27.12569|Moai RR-A-094||RR-A-094
+r|-109.28885,-27.12561|Moai RR-A-098||RR-A-098
+r|-109.28885,-27.12549|Moai RR-A-102||RR-A-102
+r|-109.28884,-27.12458|Moai RR-245||RR-245
+r|-109.28883,-27.12626|Moai RR-087||RR-087
+r|-109.28882,-27.12551|Moai RR-A-100||RR-A-100
+r|-109.28882,-27.12464|Moai RR-C-19||RR-C-19
+r|-109.28880,-27.12561|Moai RR-A-089||RR-A-089
+r|-109.28880,-27.12559|Moai RR-A-088||RR-A-088
+r|-109.28879,-27.12459|Moai RR-246||RR-246
+r|-109.28878,-27.12465|Moai RR-C-20||RR-C-20
+r|-109.28877,-27.12467|Moai RR-C-21||RR-C-21
+r|-109.28874,-27.12469|Moai RR-C-22||RR-C-22
+r|-109.28873,-27.12556|Moai RR-A-087||RR-A-087
+r|-109.28871,-27.12573|Moai RR-A-083||RR-A-083
+r|-109.28871,-27.12471|Moai RR-C-23||RR-C-23
+r|-109.28868,-27.12487|Moai RR-C-26||RR-C-26
+r|-109.28867,-27.12572|Moai RR-A-084||RR-A-084
+r|-109.28867,-27.12466|Moai RR-C-24||RR-C-24
+r|-109.28866,-27.12568|Moai RR-A-085||RR-A-085
+r|-109.28866,-27.12477|Moai RR-C-25||RR-C-25
+r|-109.28865,-27.12558|Moai RR-A-086||RR-A-086
+r|-109.28865,-27.12491|Moai RR-C-28||RR-C-28
+r|-109.28865,-27.12489|Moai RR-C-27||RR-C-27
+r|-109.28861,-27.12497|Moai RR-C-29||RR-C-29
+r|-109.28860,-27.12496|Moai RR-C-30||RR-C-30
+r|-109.28859,-27.12537|Moai RR-B-14||RR-B-14
+r|-109.28858,-27.12630|Moai RR-086||RR-086
+r|-109.28856,-27.12571|Moai RR-A-082||RR-A-082
+r|-109.28855,-27.12647|Moai RR-080||RR-080
+r|-109.28855,-27.12468|Moai RR-251||RR-251
+r|-109.28854,-27.12570|Moai RR-A-081||RR-A-081
+r|-109.28854,-27.12473|Moai RR-C-31||RR-C-31
+r|-109.28853,-27.12631|Moai RR-085||RR-085
+r|-109.28853,-27.12568|Moai RR-A-080||RR-A-080
+r|-109.28852,-27.12482|Moai RR-C-32||RR-C-32
+r|-109.28844,-27.12634|Moai RR-082||RR-082
+r|-109.28841,-27.12481|Moai RR-C-34||RR-C-34
+r|-109.28840,-27.12625|Moai RR-084||RR-084
+r|-109.28840,-27.12476|Moai RR-C-35||RR-C-35
+r|-109.28839,-27.12487|Moai RR-C-33||RR-C-33
+r|-109.28836,-27.12626|Moai RR-083||RR-083
+r|-109.28836,-27.12577|Moai RR-A-079||RR-A-079
+r|-109.28835,-27.12769|Moai RR-069||RR-069
+r|-109.28833,-27.12746|Moai RR-070||RR-070
+r|-109.28833,-27.12725|Moai RR-072||RR-072
+r|-109.28833,-27.12524|Moai RR-B-13||RR-B-13
+r|-109.28833,-27.12477|Moai RR-C-36||RR-C-36
+r|-109.28832,-27.12570|Moai RR-A-073||RR-A-073
+r|-109.28831,-27.12718|Moai RR-073||RR-073
+r|-109.28831,-27.12665|Moai RR-079||RR-079
+r|-109.28830,-27.12681|Moai RR-076||RR-076
+r|-109.28830,-27.12577|Moai RR-A-075/RR-A-076||RR-A-075/RR-A-076
+r|-109.28828,-27.12583|Moai RR-A-078||RR-A-078
+r|-109.28828,-27.12573|Moai RR-A-074||RR-A-074
+r|-109.28828,-27.12477|Moai RR-C-37||RR-C-37
+r|-109.28827,-27.12599|Moai RR-A-064||RR-A-064
+r|-109.28827,-27.12571|Moai RR-A-072||RR-A-072
+r|-109.28827,-27.12470|Moai RR-252||RR-252
+r|-109.28826,-27.12565|Moai RR-A-070||RR-A-070
+r|-109.28824,-27.12574|Moai RR-A-071||RR-A-071
+r|-109.28823,-27.12462|Moai RR-253||RR-253
+r|-109.28822,-27.12673|Moai RR-077||RR-077
+r|-109.28821,-27.12599|Moai RR-A-065||RR-A-065
+r|-109.28821,-27.12476|Moai RR-255||RR-255
+r|-109.28820,-27.12597|Moai RR-A-066||RR-A-066
+r|-109.28819,-27.12654|Moai RR-062||RR-062
+r|-109.28819,-27.12470|Moai RR-254||RR-254
+r|-109.28816,-27.12579|Moai RR-A-067||RR-A-067
+r|-109.28816,-27.12570|Moai RR-A-069||RR-A-069
+r|-109.28816,-27.12479|Moai RR-C-38||RR-C-38
+r|-109.28813,-27.12594|Moai RR-A-063||RR-A-063
+r|-109.28812,-27.12654|Moai RR-063||RR-063
+r|-109.28810,-27.12711|Moai RR-068||RR-068
+r|-109.28810,-27.12590|Moai RR-A-060||RR-A-060
+r|-109.28809,-27.12588|Moai RR-A-061||RR-A-061
+r|-109.28808,-27.12665|Moai RR-064||RR-064
+r|-109.28808,-27.12649|Moai RR-061||RR-061
+r|-109.28808,-27.12598|Moai RR-A-055||RR-A-055
+r|-109.28806,-27.12593|Moai RR-A-057||RR-A-057
+r|-109.28806,-27.12582|Moai RR-A-059||RR-A-059
+r|-109.28802,-27.12697|Moai RR-067||RR-067
+r|-109.28802,-27.12601|Moai RR-A-054||RR-A-054
+r|-109.28801,-27.12592|Moai RR-A-056||RR-A-056
+r|-109.28800,-27.12672|Moai RR-065||RR-065
+r|-109.28800,-27.12602|Moai RR-A-053||RR-A-053
+r|-109.28800,-27.12589|Moai RR-A-062||RR-A-062
+r|-109.28796,-27.12668|Moai RR-066||RR-066
+r|-109.28793,-27.12600|Moai RR-A-052||RR-A-052
+r|-109.28790,-27.12654|Moai RR-058||RR-058
+r|-109.28790,-27.12604|Moai RR-A-050||RR-A-050
+r|-109.28789,-27.12657|Moai RR-057||RR-057
+r|-109.28788,-27.12598|Moai RR-A-051||RR-A-051
+r|-109.28787,-27.12608|Moai RR-A-049||RR-A-049
+r|-109.28786,-27.12605|Moai RR-A-048||RR-A-048
+r|-109.28784,-27.12648|Moai RR-054||RR-054
+r|-109.28783,-27.12653|Moai RR-055||RR-055
+r|-109.28782,-27.12603|Moai RR-A-047||RR-A-047
+r|-109.28781,-27.12607|Moai RR-A-044/RR-A-045||RR-A-044/RR-A-045
+r|-109.28781,-27.12598|Moai RR-A-046||RR-A-046
+r|-109.28780,-27.12674|Moai RR-056||RR-056
+r|-109.28778,-27.12646|Moai RR-052||RR-052
+r|-109.28778,-27.12642|Moai RR-053||RR-053
+r|-109.28777,-27.12535|Moai RR-B-12||RR-B-12
+r|-109.28777,-27.12527|Moai RR-B-11||RR-B-11
+r|-109.28776,-27.12441|Moai RR-260||RR-260
+r|-109.28775,-27.12439|Moai RR-261||RR-261
+r|-109.28772,-27.12656|Moai RR-051||RR-051
+r|-109.28769,-27.12536|Moai RR-B-10||RR-B-10
+r|-109.28769,-27.12438|Moai RR-262||RR-262
+r|-109.28766,-27.12608|Moai RR-A-043||RR-A-043
+r|-109.28766,-27.12546|Moai RR-B-08||RR-B-08
+r|-109.28765,-27.12429|Moai RR-263||RR-263
+r|-109.28763,-27.12605|Moai RR-A-032||RR-A-032
+r|-109.28762,-27.12452|Moai RR-258||RR-258
+r|-109.28762,-27.12424|Moai RR-264||RR-264
+r|-109.28761,-27.12651|Moai RR-050||RR-050
+r|-109.28760,-27.12652|Moai RR-049||RR-049
+r|-109.28760,-27.12575|Moai RR-A-039||RR-A-039
+r|-109.28760,-27.12538|Moai RR-B-09||RR-B-09
+r|-109.28759,-27.12448|Moai RR-259||RR-259
+r|-109.28758,-27.12586|Moai RR-A-040||RR-A-040
+r|-109.28758,-27.12581|Moai RR-A-038||RR-A-038
+r|-109.28757,-27.12470|Moai RR-D-01||RR-D-01
+r|-109.28757,-27.12460|Moai RR-257||RR-257
+r|-109.28756,-27.12660|Moai RR-048||RR-048
+r|-109.28756,-27.12465|Moai RR-D-02||RR-D-02
+r|-109.28756,-27.12421|Moai RR-265||RR-265
+r|-109.28754,-27.12594|Moai RR-A-034||RR-A-034
+r|-109.28754,-27.12581|Moai RR-A-037||RR-A-037
+r|-109.28753,-27.12674|Moai RR-042||RR-042
+r|-109.28753,-27.12466|Moai RR-D-03||RR-D-03
+r|-109.28751,-27.12658|Moai RR-047||RR-047
+r|-109.28751,-27.12611|Moai RR-A-030||RR-A-030
+r|-109.28751,-27.12589|Moai RR-A-035||RR-A-035
+r|-109.28751,-27.12586|Moai RR-A-036||RR-A-036
+r|-109.28751,-27.12478|Moai RR-D-04||RR-D-04
+r|-109.28751,-27.12464|Moai RR-D-25||RR-D-25
+r|-109.28750,-27.12477|Moai RR-D-05||RR-D-05
+r|-109.28750,-27.12470|Moai RR-D-49||RR-D-49
+r|-109.28749,-27.12808|Moai RR-037||RR-037
+r|-109.28749,-27.12441|Moai RR-D-50||RR-D-50
+r|-109.28748,-27.12670|Moai RR-043||RR-043
+r|-109.28747,-27.12721|Moai RR-039||RR-039
+r|-109.28747,-27.12608|Moai RR-A-029||RR-A-029
+r|-109.28746,-27.12461|Moai RR-D-06||RR-D-06
+r|-109.28745,-27.12556|Moai RR-B-01||RR-B-01
+r|-109.28745,-27.12471|Moai RR-D-12||RR-D-12
+r|-109.28745,-27.12384|Moai RR-U-02||RR-U-02
+r|-109.28744,-27.12603|Moai RR-A-028||RR-A-028
+r|-109.28744,-27.12558|Moai RR-B-02||RR-B-02
+r|-109.28744,-27.12432|Moai RR-266||RR-266
+r|-109.28743,-27.12671|Moai RR-044||RR-044
+r|-109.28743,-27.12537|Moai RR-B-07||RR-B-07
+r|-109.28743,-27.12465|Moai RR-D-09||RR-D-09
+r|-109.28743,-27.12460|Moai RR-D-07||RR-D-07
+r|-109.28742,-27.12600|Moai RR-A-027||RR-A-027
+r|-109.28741,-27.12663|Moai RR-045||RR-045
+r|-109.28741,-27.12628|Moai RR-A-013||RR-A-013
+r|-109.28741,-27.12475|Moai RR-D-15||RR-D-15
+r|-109.28740,-27.12727|Moai RR-038||RR-038
+r|-109.28740,-27.12469|Moai RR-D-13||RR-D-13
+r|-109.28739,-27.12463|Moai RR-D-08||RR-D-08
+r|-109.28738,-27.12539|Moai RR-B-06||RR-B-06
+r|-109.28738,-27.12465|Moai RR-D-14||RR-D-14
+r|-109.28738,-27.12460|Moai RR-D-10||RR-D-10
+r|-109.28737,-27.12634|Moai RR-A-010||RR-A-010
+r|-109.28737,-27.12417|Moai RR-268||RR-268
+r|-109.28735,-27.12632|Moai RR-A-014||RR-A-014
+r|-109.28734,-27.12611|Moai RR-A-026||RR-A-026
+r|-109.28734,-27.12468|Moai RR-D-11||RR-D-11
+r|-109.28733,-27.12537|Moai RR-B-05||RR-B-05
+r|-109.28732,-27.12547|Moai RR-B-03||RR-B-03
+r|-109.28732,-27.12437|Moai RR-267||RR-267
+r|-109.28731,-27.12461|Moai RR-D-17||RR-D-17
+r|-109.28730,-27.12538|Moai RR-B-04||RR-B-04
+r|-109.28730,-27.12417|Moai RR-269||RR-269
+r|-109.28729,-27.12624|Moai RR-A-017||RR-A-017
+r|-109.28728,-27.12467|Moai RR-D-16||RR-D-16
+r|-109.28726,-27.12638|Moai RR-A-007||RR-A-007
+r|-109.28726,-27.12612|Moai RR-A-025||RR-A-025
+r|-109.28725,-27.12632|Moai RR-A-011||RR-A-011
+r|-109.28725,-27.12619|Moai RR-A-020||RR-A-020
+r|-109.28723,-27.12628|Moai RR-A-015||RR-A-015
+r|-109.28722,-27.12613|Moai RR-A-022||RR-A-022
+r|-109.28722,-27.12462|Moai RR-D-21||RR-D-21
+r|-109.28722,-27.12393|Moai RR-271||RR-271
+r|-109.28721,-27.12453|Moai RR-D-18||RR-D-18
+r|-109.28719,-27.12723|Moai RR-035||RR-035
+r|-109.28719,-27.12623|Moai RR-A-018||RR-A-018
+r|-109.28719,-27.12620|Moai RR-A-019||RR-A-019
+r|-109.28719,-27.12389|Moai RR-272||RR-272
+r|-109.28718,-27.12608|Moai RR-A-023||RR-A-023
+r|-109.28717,-27.12616|Moai RR-A-021||RR-A-021
+r|-109.28716,-27.12456|Moai RR-D-19||RR-D-19
+r|-109.28715,-27.12443|Moai RR-D-23||RR-D-23
+r|-109.28715,-27.12433|Moai RR-D-54||RR-D-54
+r|-109.28714,-27.12598|Moai RR-A-024||RR-A-024
+r|-109.28714,-27.12421|Moai RR-D-53||RR-D-53
+r|-109.28713,-27.12645|Moai RR-A-006||RR-A-006
+r|-109.28713,-27.12439|Moai RR-D-24||RR-D-24
+r|-109.28712,-27.12671|Moai RR-034||RR-034
+r|-109.28712,-27.12646|Moai RR-A-005||RR-A-005
+r|-109.28711,-27.12456|Moai RR-D-20||RR-D-20
+r|-109.28711,-27.12445|Moai RR-D-22||RR-D-22
+r|-109.28711,-27.12441|Moai RR-D-27||RR-D-27
+r|-109.28710,-27.12415|Moai RR-D-28||RR-D-28
+r|-109.28707,-27.12387|Moai RR-273||RR-273
+r|-109.28706,-27.12453|Moai RR-D-26||RR-D-26
+r|-109.28706,-27.12414|Moai RR-D-29||RR-D-29
+r|-109.28706,-27.12369|Moai RR-277||RR-277
+r|-109.28705,-27.12402|Moai RR-D-37||RR-D-37
+r|-109.28705,-27.12375|Moai RR-278||RR-278
+r|-109.28703,-27.12428|Moai RR-D-30||RR-D-30
+r|-109.28703,-27.12324|Moai RR-284||RR-284
+r|-109.28702,-27.12316|Moai RR-285||RR-285
+r|-109.28700,-27.12413|Moai RR-D-34||RR-D-34
+r|-109.28700,-27.12401|Moai RR-D-38||RR-D-38
+r|-109.28700,-27.12379|Moai RR-279||RR-279
+r|-109.28699,-27.12317|Moai RR-286||RR-286
+r|-109.28698,-27.12661|Moai RR-A-003||RR-A-003
+r|-109.28698,-27.12418|Moai RR-D-31||RR-D-31
+r|-109.28698,-27.12384|Moai RR-280||RR-280
+r|-109.28697,-27.12669|Moai RR-A-001||RR-A-001
+r|-109.28696,-27.12650|Moai RR-A-004||RR-A-004
+r|-109.28694,-27.12416|Moai RR-D-32||RR-D-32
+r|-109.28693,-27.12659|Moai RR-A-002||RR-A-002
+r|-109.28692,-27.12410|Moai RR-D-36||RR-D-36
+r|-109.28692,-27.12407|Moai RR-D-35||RR-D-35
+r|-109.28691,-27.12675|Moai RR-033||RR-033
+r|-109.28688,-27.12417|Moai RR-D-33||RR-D-33
+r|-109.28688,-27.12398|Moai RR-D-39||RR-D-39
+r|-109.28685,-27.12391|Moai RR-D-40||RR-D-40
+r|-109.28683,-27.12354|Moai RR-282||RR-282
+r|-109.28678,-27.12386|Moai RR-D-41||RR-D-41
+r|-109.28677,-27.12379|Moai RR-D-43||RR-D-43
+r|-109.28672,-27.12376|Moai RR-D-42||RR-D-42
+r|-109.28672,-27.12367|Moai RR-D-44||RR-D-44
+r|-109.28671,-27.12563|Moai RR-028||RR-028
+r|-109.28669,-27.12357|Moai RR-D-45||RR-D-45
+r|-109.28669,-27.12356|Moai RR-D-46||RR-D-46
+r|-109.28667,-27.12338|Moai RR-D-47||RR-D-47
+r|-109.28666,-27.12449|Moai RR-230||RR-230
+r|-109.28664,-27.12330|Moai RR-D-48||RR-D-48
+r|-109.28660,-27.12360|Moai RR-D-52||RR-D-52
+r|-109.28657,-27.12408|Moai RR-216||RR-216
+r|-109.28651,-27.12395|Moai RR-215||RR-215
+r|-109.28648,-27.12317|Moai RR-D-51||RR-D-51
+r|-109.28636,-27.12645|Moai RR-020||RR-020
+r|-109.28622,-27.12470|Moai RR-231||RR-231
+r|-109.28621,-27.12492|Moai RR-232||RR-232
+r|-109.28621,-27.12091|Moai RR-292||RR-292
+r|-109.28620,-27.12494|Moai RR-238||RR-238
+r|-109.28612,-27.12463|Moai RR-227||RR-227
+r|-109.28608,-27.12465|Moai RR-226||RR-226
+r|-109.28594,-27.12469|Moai RR-225||RR-225
+r|-109.28574,-27.12382|Moai RR-209||RR-209
+r|-109.28558,-27.12382|Moai RR-211||RR-211
+r|-109.28556,-27.12379|Moai RR-210||RR-210
+r|-109.28464,-27.12275|Moai RR-205||RR-205
+r|-109.28443,-27.12245|Moai RR-204||RR-204
+r|-109.28370,-27.12198|Moai RR-203||RR-203
+s|-109.37408,-27.09394|Freshwater seep|Süßwasserquelle|0
+s|-109.36359,-27.16530|Freshwater seep|Süßwasserquelle|6.01
+s|-109.36280,-27.10922|Freshwater seep|Süßwasserquelle|0
+s|-109.36266,-27.16582|Freshwater seep|Süßwasserquelle|27
+s|-109.36242,-27.16524|Freshwater seep|Süßwasserquelle|5.29
+s|-109.36098,-27.16629|Freshwater seep|Süßwasserquelle|7.73
+s|-109.35728,-27.16463|Freshwater seep|Süßwasserquelle|27.8
+s|-109.35659,-27.16398|Freshwater seep|Süßwasserquelle|4.63
+s|-109.35555,-27.16319|Freshwater seep|Süßwasserquelle|6.41
+s|-109.35500,-27.16252|Freshwater seep|Süßwasserquelle|19
+s|-109.35484,-27.16341|Freshwater seep|Süßwasserquelle|8.6
+s|-109.35013,-27.16069|Freshwater seep|Süßwasserquelle|7.5
+s|-109.34934,-27.16012|Freshwater seep|Süßwasserquelle|4.67
+s|-109.34822,-27.15972|Freshwater seep|Süßwasserquelle|4.99
+s|-109.34766,-27.15935|Freshwater seep|Süßwasserquelle|4.73
+s|-109.34665,-27.15811|Freshwater seep|Süßwasserquelle|17.9
+s|-109.34439,-27.15562|Freshwater seep|Süßwasserquelle|7.35
+s|-109.33266,-27.06898|Freshwater seep|Süßwasserquelle|0
+s|-109.32643,-27.14368|Freshwater seep|Süßwasserquelle|15.5
+s|-109.32531,-27.07178|Freshwater seep|Süßwasserquelle|0
+s|-109.32345,-27.07319|Freshwater seep|Süßwasserquelle|0
+s|-109.31445,-27.07421|Freshwater seep|Süßwasserquelle|14.4
+s|-109.31356,-27.07589|Freshwater seep|Süßwasserquelle|9.12
+s|-109.31298,-27.07640|Freshwater seep|Süßwasserquelle|4.95
+s|-109.31043,-27.07805|Freshwater seep|Süßwasserquelle|0
+s|-109.29882,-27.08688|Freshwater seep|Süßwasserquelle|15
+s|-109.29871,-27.08602|Freshwater seep|Süßwasserquelle|9.9
+s|-109.29835,-27.08845|Freshwater seep|Süßwasserquelle|0
+s|-109.29789,-27.13879|Freshwater seep|Süßwasserquelle|20.4
+s|-109.29765,-27.08828|Freshwater seep|Süßwasserquelle|26
+s|-109.29470,-27.08811|Freshwater seep|Süßwasserquelle|10.2
+s|-109.29160,-27.08815|Freshwater seep|Süßwasserquelle|22.6
+s|-109.29036,-27.08830|Freshwater seep|Süßwasserquelle|26.2
+s|-109.28902,-27.08785|Freshwater seep|Süßwasserquelle|27
+s|-109.28606,-27.14037|Freshwater seep|Süßwasserquelle|11.8
+s|-109.28300,-27.13845|Freshwater seep|Süßwasserquelle|25
+s|-109.28189,-27.13669|Freshwater seep|Süßwasserquelle|12.4
+s|-109.28145,-27.13518|Freshwater seep|Süßwasserquelle|10.9
+s|-109.28031,-27.13494|Freshwater seep|Süßwasserquelle|14.2
+s|-109.27981,-27.13443|Freshwater seep|Süßwasserquelle|7.63
+s|-109.27789,-27.13325|Freshwater seep|Süßwasserquelle|12.2
+s|-109.27741,-27.13199|Freshwater seep|Süßwasserquelle|16.2
+s|-109.27609,-27.13166|Freshwater seep|Süßwasserquelle|23.3
+s|-109.27578,-27.12733|Freshwater seep|Süßwasserquelle|23.5
+s|-109.27568,-27.12498|Freshwater seep|Süßwasserquelle|5.52
+s|-109.27565,-27.12553|Freshwater seep|Süßwasserquelle|4.52
+s|-109.27469,-27.12821|Freshwater seep|Süßwasserquelle|15.5
+s|-109.27437,-27.12912|Freshwater seep|Süßwasserquelle|26.5
+s|-109.27408,-27.12428|Freshwater seep|Süßwasserquelle|13.4
+s|-109.27400,-27.12486|Freshwater seep|Süßwasserquelle|21.8
+s|-109.27334,-27.12383|Freshwater seep|Süßwasserquelle|6.59
+s|-109.27228,-27.12338|Freshwater seep|Süßwasserquelle|6.25
+t|-109.42714,-27.13379|Moai of Ahu Hanga Kio’e|Moai von Ahu Hanga Kio’e|08-271-01
+t|-109.42706,-27.13408|Moai of Ahu Hanga Kio’e|Moai von Ahu Hanga Kio’e|08-268-01
+t|-109.42704,-27.14055|Moai of Ahu Vai Uri|Moai von Ahu Vai Uri|08-044-01
+t|-109.39504,-27.11498|Moai of Ahu Akivi|Moai von Ahu Akivi|16-999-02
+t|-109.32252,-27.07445|Moai of Ahu Nau Nau|Moai von Ahu Nau Nau|35-999-01
+t|-109.32249,-27.07444|Moai of Ahu Nau Nau|Moai von Ahu Nau Nau|35-999-02
+t|-109.32247,-27.07443|Moai of Ahu Nau Nau|Moai von Ahu Nau Nau|35-999-03
+t|-109.32244,-27.07442|Moai of Ahu Nau Nau|Moai von Ahu Nau Nau|35-999-04
+t|-109.32242,-27.07441|Moai of Ahu Nau Nau|Moai von Ahu Nau Nau|35-999-05
+t|-109.32239,-27.07441|Moai of Ahu Nau Nau|Moai von Ahu Nau Nau|35-999-06
+t|-109.32237,-27.07440|Moai of Ahu Nau Nau|Moai von Ahu Nau Nau|35-999-07
+t|-109.32224,-27.07449|Moai of Ahu Nau Nau|Moai von Ahu Nau Nau|35-999-08
+t|-109.32224,-27.07434|Moai of Ahu Nau Nau|Moai von Ahu Nau Nau|35-999-09
+t|-109.32211,-27.07368|Moai of Ahu Nau Nau|Moai von Ahu Nau Nau|35-998-01
+t|-109.32204,-27.07445|Moai of Ahu Nau Nau|Moai von Ahu Nau Nau|35-999-10
+t|-109.27785,-27.12538|Moai of Ahu Tongariki|Moai von Ahu Tongariki|14-548-17
+t|-109.27768,-27.12637|Moai of Ahu Tongariki|Moai von Ahu Tongariki|14-548-25
+t|-109.27768,-27.12635|Moai of Ahu Tongariki|Moai von Ahu Tongariki|14-548-26
+t|-109.27764,-27.12638|Moai of Ahu Tongariki|Moai von Ahu Tongariki|14-548-24
+t|-109.27763,-27.12638|Moai of Ahu Tongariki|Moai von Ahu Tongariki|14-548-23
+t|-109.27695,-27.12602|Moai of Ahu Tongariki|Moai von Ahu Tongariki|14-548-03
+t|-109.27666,-27.12559|Moai of Ahu Tongariki|Moai von Ahu Tongariki|14-548-15
+t|-109.27638,-27.12546|Moai of Ahu Tongariki|Moai von Ahu Tongariki|14-548-20
+t|-109.27638,-27.12545|Moai of Ahu Tongariki|Moai von Ahu Tongariki|14-548-21
+t|-109.27636,-27.12547|Moai of Ahu Tongariki|Moai von Ahu Tongariki|14-548-19
+t|-109.27633,-27.12545|Moai of Ahu Tongariki|Moai von Ahu Tongariki|14-548-18
+w|-109.43005,-27.15909|Moai||-
+w|-109.42487,-27.13799|Moai||08-998-02
+w|-109.42486,-27.13806|Moai||08-998-01
+w|-109.42138,-27.12359|Moai||15-999-01
+w|-109.42075,-27.12763|Moai||08-345-01
+w|-109.40929,-27.12998|Moai||08-999-01
+w|-109.40814,-27.15444|Moai||04-999-01
+w|-109.40652,-27.10753|Moai||-
+w|-109.40209,-27.11571|Moai||15-997-01
+w|-109.40039,-27.07423|Moai||32-999-02
+w|-109.40037,-27.07431|Moai||32-999-01
+w|-109.39988,-27.09204|Moai||26-997-01
+w|-109.39974,-27.09975|Moai||26-998-01
+w|-109.39969,-27.08744|Moai||-
+w|-109.39965,-27.08741|Moai||26-996-01
+w|-109.39900,-27.07044|Moai||32-995-01
+w|-109.39368,-27.06672|Moai||-
+w|-109.39366,-27.06685|Moai||32-997-01
+w|-109.39052,-27.16718|Moai||05-078-02
+w|-109.39035,-27.16718|Moai||05-078-01
+w|-109.39009,-27.16632|Moai||05-080-01
+w|-109.38738,-27.16662|Moai||05-109-01
+w|-109.38737,-27.16662|Moai||05-109-02
+w|-109.38737,-27.16660|Moai||05-109-03
+w|-109.38596,-27.06363|Moai||32-996-01
+w|-109.38499,-27.15531|Moai||05-999-01
+w|-109.38412,-27.12219|Moai||09-999-01
+w|-109.38188,-27.16595|Moai||05-998-01
+w|-109.38132,-27.11911|Moai||16-998-01
+w|-109.37545,-27.12846|Moai||10-999-01
+w|-109.36846,-27.05740|Moai||33-999-03
+w|-109.36840,-27.05735|Moai||33-999-01
+w|-109.36832,-27.05738|Moai||33-999-02
+w|-109.36372,-27.16464|Moai||06-204-01
+w|-109.35340,-27.15324|Moai||07-069-01
+w|-109.35044,-27.15221|Moai||07-200-01
+w|-109.34801,-27.10351|Moai||18-298-01
+w|-109.34793,-27.10307|Moai||18-299-01
+w|-109.34769,-27.10307|Moai||18-303-01
+w|-109.34764,-27.10296|Moai||18-302-01
+w|-109.34385,-27.12720|Moai||11-205-01
+w|-109.34183,-27.12710|Moai||11-226-01
+w|-109.34003,-27.14573|Moai||07-506-01
+w|-109.33990,-27.07564|Moai||34-998-01
+w|-109.33748,-27.11864|Moai||11-294-01
+w|-109.33577,-27.13507|Moai||11-136-01
+w|-109.33532,-27.11485|Moai||18-999-01
+w|-109.33332,-27.11483|Moai||-
+w|-109.33105,-27.11534|Moai||18-350-01
+w|-109.33104,-27.11533|Moai||-
+w|-109.32754,-27.14078|Moai||12-397-01
+w|-109.32630,-27.13562|Moai||12-323-01
+w|-109.32603,-27.12426|Moai||19-994-01
+w|-109.32600,-27.12084|Moai||19-996-01
+w|-109.32599,-27.12087|Moai||19-995-01
+w|-109.32337,-27.12222|Moai||19-997-01
+w|-109.32334,-27.13804|Moai||12-999-01
+w|-109.32215,-27.11705|Moai||-
+w|-109.32000,-27.12276|Moai||19-998-01
+w|-109.31866,-27.13659|Moai||12-172-01
+w|-109.31759,-27.12268|Moai||19-999-01
+w|-109.31378,-27.12446|Moai||12-076-01
+w|-109.31091,-27.13695|Moai||-
+w|-109.31070,-27.13701|Moai||12-030-01
+w|-109.30629,-27.12593|Moai||13-243-01
+w|-109.30609,-27.11346|Moai||20-997-01
+w|-109.30516,-27.11411|Moai||20-996-01
+w|-109.30511,-27.12400|Moai||13-332-01
+w|-109.30468,-27.13491|Moai||13-052-01
+w|-109.30443,-27.12386|Moai||13-331-01
+w|-109.30408,-27.12379|Moai||13-330-01
+w|-109.30329,-27.13421|Moai||13-096-01
+w|-109.30329,-27.11532|Moai||20-995-01
+w|-109.30144,-27.13389|Moai||-
+w|-109.29986,-27.11699|Moai||13-419-01
+w|-109.29865,-27.12363|Moai||13-319-01
+w|-109.29829,-27.12456|Moai||13-403-01
+w|-109.29828,-27.11477|Moai||20-999-03
+w|-109.29823,-27.11472|Moai||20-999-02
+w|-109.29822,-27.11475|Moai||20-999-01
+w|-109.29803,-27.11828|Moai||13-413-01
+w|-109.29716,-27.12246|Moai||13-396-01
+w|-109.29647,-27.13145|Moai||13-509-01
+w|-109.29480,-27.12106|Moai||13-431-01
+w|-109.29449,-27.13048|Moai||13-492-01
+w|-109.29446,-27.13043|Moai||13-490-01
+w|-109.29435,-27.13044|Moai||13-491-01
+w|-109.29348,-27.12996|Moai||13-488-01
+w|-109.29342,-27.13003|Moai||13-487-01
+w|-109.29328,-27.13005|Moai||13-486-01
+w|-109.29177,-27.12152|Moai||-
+w|-109.29141,-27.12899|Moai||13-485-01
+w|-109.29088,-27.12853|Moai||13-481-01
+w|-109.29059,-27.13746|Moai||13-593-01
+w|-109.29044,-27.12802|Moai||13-477-01
+w|-109.29042,-27.12838|Moai||13-478-01
+w|-109.27877,-27.12510|Moai||-
+w|-109.27810,-27.12466|Moai||-
+w|-109.27800,-27.12669|Moai||14-548-16
+w|-109.27208,-27.09288|Moai||-
+w|-109.27142,-27.12221|Moai||14-463-01
+w|-109.27139,-27.12215|Moai||14-463-02
+w|-109.25034,-27.09461|Moai||-

@@ -135,6 +135,7 @@ MORE = {
               4: [(10, 76.4, 34, 80.9), (-25, 63, -13, 67), (-54, 60, -42, 62.9), (-54.5, 62.5, -49, 71), (-57, 70.5, -50, 74), (-61, 74, -54, 76.4), (-73.5, 75.8, -60, 78.6),
                   (-28, 70, -17, 80), (-33, 67.5, -21.5, 70.5), (-42, 64.5, -33, 68), (-43.5, 60, -39.5, 65)],
               5: [(10, 76.4, 28.5, 80.9), (-24.6, 63.3, -13.4, 66.6)]},
+    'rapanui': {level: [(-109.46, -27.21, -109.22, -27.05)] for level in range(1, 8)},
 }
 # Reservoirs of the 20th century in Iraq and Iran that the shorelines show as lakes, by their middle:
 # Tharthar, Razazah, Dukan, Darbandikhan and Dez.
@@ -217,7 +218,7 @@ FINE = {'water': ((28.88, 29.08, 40.96, 41.1), [LANDFILL]), 'alexandria': ((29.8
         'kroton': ((17.05, 17.25, 39, 39.15), []), 'lokroi': ((16.15, 16.35, 38.15, 38.3), []), 'campania': ((14, 14.35, 40.76, 40.9), [PORT]),
         'metapontion': ((16.7, 16.95, 40.3, 40.45), []), 'rhegion': ((15.6, 15.7, 38.05, 38.15), []), 'elea': ((15.05, 15.25, 40.05, 40.2), []),
         'gela': ((14.1, 14.34, 37, 37.1), []), 'poseidonia': ((14.9, 14.999, 40.38, 40.46), []), 'selinous': ((12.7, 12.95, 37.54, 37.63), []),
-        'levant': ((34.25, 36.15, 31.25, 36.35), []), 'shanhaiguan': ((119.74, 119.86, 39.94, 40), [])}
+        'levant': ((34.25, 36.15, 31.25, 36.35), []), 'shanhaiguan': ((119.74, 119.86, 39.94, 40), []), 'rapanui': ((-109.6, -109.1, -27.35, -26.95), [])}
 
 
 # Cyprus with its two salt lakes comes from data/cyprus.json, see scripts/cyprus.py, from tiles of 4.5 degrees on. Reservoirs are left out.
@@ -236,7 +237,8 @@ def seas(name):
     rows = pq.read_table(source / f'ov/{name}.parquet', columns=['subtype', 'geometry']).to_pylist()
     clip = shapely.box(w - .01, s - .01, e + .01, n + .01)
     found = [clip.intersection(shapely.from_wkb(r['geometry'])) for r in rows if r['subtype'] in ('ocean', 'physical')]
-    return [np.array(p.exterior.coords) for g in found for p in getattr(g, 'geoms', [g]) if p.geom_type == 'Polygon' and not p.is_empty]
+    areas = [p for g in found for p in getattr(g, 'geoms', [g]) if p.geom_type == 'Polygon' and not p.is_empty]
+    return [np.array(p.exterior.coords) for p in areas], [np.array(ring.coords) for p in areas for ring in p.interiors]
 
 
 # The far north, where the shorelines are up to some kilometres off: each area is a ring on the sea around it.
@@ -348,14 +350,17 @@ def coast(west, north, step, nx, ny):
                     p = np.r_[p, [[p[-1, 0], foot], [p[0, 0], foot]]]
                 if len(p) > 2: cv2.fillPoly(canvas, [p.astype(np.int32)], fill)
     for name, ((w, e, s, n), filled) in FINE.items():
-        if step > .001 or west > e or east < w or south > n or north < s: continue
+        # At Easter Island the shorelines are kilometres off, so there all levels take the true coast.
+        if step > (.02 if name == 'rapanui' else .001) or west > e or east < w or south > n or north < s: continue
         # The shorelines above are some 200 m off at the Golden Horn.
         def fill(points, value):
             p = (np.array(points) - (west, north)) / (step, -step) * k
             cv2.fillPoly(canvas, [np.clip(p, -40000, 40000).round().astype(np.int32)], value)
         kept = canvas.copy()
         canvas[:] = 1
-        for ring in seas(name) + filled: fill(ring, 0)
+        water, islands = seas(name)
+        for ring in water + filled: fill(ring, 0)
+        for ring in islands: fill(ring, 1)
         x, y = west + (np.arange(nx * k) + .5) * step / k, north - (np.arange(ny * k) + .5) * step / k
         canvas = np.where(((y > s) & (y < n))[:, None] & ((x > w) & (x < e)), canvas, kept)
     w, e, s, n = CYPRUS

@@ -64,7 +64,8 @@ export function site({kinds,list,chunks},id,i){
     record:[lon,lat,name,first||last?[['u',first,last,0,'m']]:[],['',0,0,list.lands[list.land[n]]],[en,de],null,[page[ref[0]](ref.slice(1))]]}
 }
 
-const malta=([lon,lat])=>lon>14.17&&lon<14.6&&lat>35.78&&lat<36.1
+// Malta and Easter Island have maps of their own.
+const islands=([lon,lat])=>lon>14.17&&lon<14.6&&lat>35.78&&lat<36.1||lon>-109.47&&lon<-109.21&&lat>-27.22&&lat<-27.04
 
 export function megalithMap(draw){
   const at=[0,0,0],hidden=new Set(),pictures=new Map(),shapes={}
@@ -124,7 +125,7 @@ export function megalithMap(draw){
     }
     for(const item of map.best){
       item.at=null
-      if(hidden.has(item.group)||!alive(item.kind,years,together)||together&&size>=1200&&malta(item.place.points))continue
+      if(hidden.has(item.group)||!alive(item.kind,years,together)||together&&size>=1200&&islands(item.place.points))continue
       place(vectors(item.spot,view.globe),0,at)
       const [x,y,front]=at
       if(front<.05||x<-12||y<-12||x>w+12||y>h+12)continue
