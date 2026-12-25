@@ -1,0 +1,21 @@
+ShIsland -5.7125 -15.9245 St Helena~St. Helena
+ShLemon -5.7413 -15.9413 Lemon Valley, St Helena~Lemon Valley, St. Helena
+ShProsperous -5.647 -15.9415 Prosperous Bay, St Helena~Prosperous Bay, St. Helena
+ShHalley -5.6994 -15.9625 Halley’s Mount, St Helena~Halley’s Mount, St. Helena
+ShCastle -5.7179 -15.9243 The Castle, Jamestown~The Castle, Jamestown
+ShGreatWood -5.668 -15.943 Great Wood, St Helena~Great Wood, St. Helena
+ShSandyBay -5.718 -15.982 Sandy Bay, St Helena~Sandy Bay, St. Helena
+ShAlarm -5.7029 -15.9523 Alarm House, St Helena~Alarm House, St. Helena
+ShHighKnoll -5.7168 -15.944 High Knoll Fort, St Helena~High Knoll Fort, St. Helena
+ShBriars -5.7097 -15.9435 The Briars, St Helena~The Briars, St. Helena
+ShPlantation -5.7209 -15.9556 Plantation House, St Helena~Plantation House, St. Helena
+ShTomb -5.6982 -15.9592 Valley of the Tomb, St Helena~Tal des Grabes, St. Helena
+ShLadder -5.7193 -15.9257 Jacob’s Ladder, Jamestown~Jacob’s Ladder, Jamestown
+ShRupert -5.7115 -15.9205 Rupert’s Valley, St Helena~Rupert’s Valley, St. Helena
+ShBay -5.7215 -15.92 James Bay, St Helena~James Bay, St. Helena
+ShStPaul -5.7203 -15.9569 St Paul’s Cathedral, St Helena~St Paul’s Cathedral, St. Helena
+ShRosemary -5.7288 -15.9595 Rosemary Hall, St Helena~Rosemary Hall, St. Helena
+ShDeadwood -5.6825 -15.927 Deadwood Plain, St Helena~Deadwood Plain, St. Helena
+ShMunden -5.716 -15.9199 Munden’s, St Helena~Munden’s, St. Helena
+ShMill -5.687 -15.9505 Longwood flax mill, St Helena~Flachsmühle Longwood, St. Helena
+ShAirport -5.6461 -15.9586 St Helena Airport~Flughafen St. Helena
