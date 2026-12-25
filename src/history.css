@@ -16,13 +16,14 @@
 .introEvents{display:grid}
 #atlas .introEvents .historyRow{display:flex;width:100%;justify-content:start;align-items:start;gap:10px;padding:6px 0;line-height:1.35;text-align:left}
 #atlas .introEvents .historyRow>span:last-child{display:grid;gap:2px;min-width:0}
-.relatedThemes:not([hidden]){display:grid;gap:8px}
+.relatedThemes .campaigns{padding-top:10px}
 .relatedThemes button{display:inline-flex;align-items:center;gap:3px}
 .relatedThemes svg{width:13px;height:13px;flex:none;color:var(--accent)}
 .campaigns{display:flex;flex-wrap:wrap;gap:5px}
 #atlas .campaigns button{min-height:28px;padding:0 9px;border:1px solid var(--edge);font-size:12px}
 #atlas .campaigns [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-.planRegion{margin:4px 0}.planRegion .campaigns{padding:6px 0 4px}
+.planRegion{margin:0}.planRegion>summary{padding:4px 0}.planRegion .campaigns{padding:4px 0 8px}.planRegion .planRegion{margin-left:14px}
+#cityPlans:not([hidden]){gap:2px}#cityPlans>.campaigns{padding:4px 0 8px}
 .siege:not([hidden]){display:grid;gap:8px}.siegeText{margin:0;font-size:12px;line-height:1.45}
 .waterKey{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11px;color:var(--muted)}
 .waterKey span{display:inline-flex;align-items:center;gap:5px}
@@ -40,8 +41,35 @@
 #atlas .siegeNext{justify-self:start;min-height:28px;padding:0 9px;border:1px solid var(--edge);font-size:12px}
 .historyPanel label{display:flex;align-items:center;gap:8px;margin:2px 0}
 .historyPanel label input{order:1}
-.regionRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
-.lineSwitches{display:flex;flex-wrap:wrap;gap:4px 14px}
+/* One page at a time below the region. The bar of the pages stays in view. */
+.historyPanel>[data-pane]:not([hidden]){display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.historyTabs{position:sticky;top:calc(-1*var(--panelTop));z-index:1;display:flex;gap:2px;margin:0 calc(-1*var(--panelSide)) 4px;padding:6px var(--panelSide) 0;background:#fff;border-bottom:1px solid var(--line)}
+#atlas .historyTabs button{flex:1 1 auto;min-width:0;height:36px;padding:0 6px;border-radius:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--muted);font-size:13px;font-weight:550}
+#atlas .historyTabs button:hover{background:none;color:var(--accent)}
+#atlas .historyTabs [aria-selected=true]{border-color:var(--accent);color:var(--accent);font-weight:650}
+.atlasPanel{--panelTop:21px;--panelSide:20px}
+#layersPane:not([hidden]),#eventsPane:not([hidden]){gap:10px}
+#layersPane>.atlasHeading~.atlasHeading,#faithSwitches>.atlasHeading{margin-top:10px}
+:is(#mapLayers,#faithSwitches):not([hidden]){display:grid;gap:10px}
+#mapLayers:empty,.mapControls:empty,.layerBody:empty{display:none}
+.layerBody:not([hidden]){display:grid;gap:8px;padding:2px 0 8px 12px;border-left:2px solid var(--line)}
+/* The switch above already names the layer. */
+.layerBody .atlasHeading,.layerBody.unseen .waterKey,.noRoutes .routeKey{display:none}
+.short>button:nth-child(n+11):not([aria-pressed=true]){display:none}
+#atlas .moreButtons{justify-self:start;min-height:28px;padding:0;font-size:12px;color:var(--accent)}
+#atlas .moreButtons:hover{background:none;text-decoration:underline}
+:is(.siege,.relatedThemes)>details>summary,.relatedThemes>summary{color:var(--text);font-size:13px;font-weight:650}
+.siege>details[open]{display:grid;gap:8px}
+#noPlans,#noLayers{margin:0;line-height:1.5;color:var(--muted)}
+/* The base map stays at the lower edge below a short page. */
+.historical:not(.touring) .atlasPanel{display:flex;flex-direction:column}
+.historical:not(.touring) .atlasPanel>*{flex:none}
+#atlas.historical:not(.touring) .baseMap{margin-top:auto}
+/* Small screens keep their room for the page. The tab below or beside already names the section. */
+@media(max-width:760px),(max-height:480px) and (orientation:landscape){
+ #atlas.historical:not(.touring) .atlasPanel>.panelTitle,.historyPanel>.atlasHeading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .historyPanel{gap:4px}
+}
 .historyPanel small,#historyCount{font-size:11px;color:var(--muted);line-height:1.45}
 .linkTrips{display:flex;gap:6px}
 #historyRoutes{flex:1;border:1px solid var(--edge)}
@@ -49,7 +77,6 @@
 #atlas #historyDB{justify-self:start;padding:0;min-height:28px;font-size:12px;color:var(--accent)}
 #historyDB:hover{background:none;text-decoration:underline}
 #historyCount{border-top:1px solid var(--line);padding-top:12px}
-#historyResults{overflow:auto;max-height:34vh;position:relative;overscroll-behavior:contain}
 #historyResults button{width:100%;text-align:left}
 :is(#historyResults,#atlas .placeList) .historyRow{justify-content:start;align-items:start;gap:11px;padding:9px 8px;margin-bottom:2px;line-height:1.35}
 :is(#historyResults,#atlas .placeList) .historyRow>span:last-child{display:grid;gap:3px;min-width:0}
@@ -157,6 +184,7 @@
  .stageText,#atlas .stageText button{font-size:12px}
  #atlas[open].historical:not(.immersive){grid-template-rows:56px minmax(150px,42%) 146px minmax(0,1fr)}
  .historical .atlasPanel{grid-row:4}
+ .atlasPanel{--panelTop:14px;--panelSide:15px}
  .historyDock{grid-column:1;grid-row:3;padding:6px 10px}
  .eraRow strong{font-size:13px;white-space:nowrap}
  #eraChapter{color:transparent}
@@ -191,6 +219,8 @@
  #atlas[open]:not(.immersive):not(#_){grid-template-columns:230px minmax(0,1fr);grid-template-rows:var(--head) minmax(0,1fr) auto}
  #atlas:not(.immersive) .atlasMap{grid-column:2;grid-row:2}
  #atlas .atlasPanel{grid-column:1;grid-row:2/4;padding:10px 12px;border-top:0;border-right:1px solid var(--line)}
+ .atlasPanel{--panelTop:10px;--panelSide:12px}
+ #atlas .historyTabs button{padding:0 3px;font-size:12px}
  .baseMap{bottom:-10px;margin:18px -12px -10px;padding:0 12px}
  .historyDock{grid-column:2;grid-row:3;padding:4px 12px}
  #atlas:not(.immersive) .historyDock:not(.developing) #eraLanes{display:none}

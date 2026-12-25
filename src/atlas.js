@@ -18,12 +18,12 @@ import {closest,groups,maps} from './maps.js'
 import {cities,plans} from './plans.js'
 import {flow,still} from './flow.js'
 import {passage} from './stages.js'
-import {aqueducts} from './aqueducts.js'
-import {hadriansWall} from './hadriansWall.js'
-import {greatWall} from './greatWall.js'
+import {aqueducts,visible as aqueductsIn} from './aqueducts.js'
+import {hadriansWall,yearOf as wallIn} from './hadriansWall.js'
+import {greatWall,visible as greatWallIn} from './greatWall.js'
 import {confessions} from './confessions.js'
-import {roads} from './roads.js'
-import {railways} from './railways.js'
+import {roads,visible as roadsIn} from './roads.js'
+import {railways,yearOf as railsIn} from './railways.js'
 import {ice,iceSwitch} from './ice.js'
 import {hasEmpire,withEmpire} from './empireBorder.js'
 import {trail,writeAlong} from './routeLabels.js'
@@ -243,23 +243,17 @@ export function createAtlas(){
     const layer=historical&&blend&&drawn[selectedChart],key=layer?selectedChart+language:''
     if(key===controlled)return
     controlled=key
-    const box=el.querySelector('.mapControls')
     chronicle?.renewDays()
-    box.replaceChildren()
-    box.hidden=!key
-    if(!key)return
+    if(!key)return chronicle?.setMap(null)
     const api={setYears:chronicle.setYears,years:chronicle.years,camera:historyCamera,home:chronicle.home,showRoutes:chronicle.showRoutes,showRoads:chronicle.showRoads,playDays:chronicle.playDays,playable:chronicle.offerDays,openRelief}
-    // The plans keep their place while a map renews its own controls.
-    const own=Object.assign(document.createElement('div'),{className:'mapControls'})
-    tracks.controls(box,api,charts[selectedChart])
-    ground.controls(box,api,charts[selectedChart])
-    if(charts[selectedChart].aqueducts!==false)waters.controls(box,api,charts[selectedChart])
-    wall.controls(box,api,charts[selectedChart])
-    greatwall.controls(box,api,charts[selectedChart])
-    ways.controls(box,api,charts[selectedChart])
-    layer.controls?.(own,api)
-    if(layer.controls)box[layer.controlsFirst?'prepend':'append'](own)
-    box.hidden=!box.childElementCount
+    const chart=charts[selectedChart],part=(source,...more)=>{
+      const box=Object.assign(document.createElement('div'),{className:'mapControls'})
+      if(source)source.controls?.(box,api,...more)
+      return box
+    }
+    chronicle.setMap({theme:part(layer),plans:part(ground,chart),roads:part(ways,chart),rails:part(tracks,chart),
+      roadsShow:years=>roadsIn(years,chart),railsShow:years=>railsIn(years,chart)!==null,
+      monuments:[[part(chart.aqueducts!==false&&waters,chart),aqueductsIn],[part(wall,chart),years=>wallIn(years)!==null],[part(greatwall,chart),greatWallIn]]})
   }
   // The plan in view can change to 3D and back.
   let solid=null,reliefAsked=0
