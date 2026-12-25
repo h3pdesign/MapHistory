@@ -9,7 +9,7 @@ import {cities,plans,yearShown} from '../plans.js'
 import {aqueducts} from '../aqueducts.js'
 import {hadriansWall} from '../hadriansWall.js'
 import {greatWall} from '../greatWall.js'
-import {confessions} from '../confessions.js'
+import {confessions,keys as faithNames,tints} from '../confessions.js'
 import {railways} from '../railways.js'
 import {roads} from '../roads.js'
 import {periodMap} from '../periodMap.js'
@@ -34,7 +34,8 @@ export const info=()=>({
   })})),
   maps:Object.entries(groups).map(([id,name])=>({name,maps:maps.filter(m=>m.group===id).map(({id,label,credit})=>({id,label,credit}))})),
   closeUps:entries.flatMap(m=>m.closeUps||[]),
-  voyages:voyages.map(({file,id,area,year,words,label})=>({file,id,area,year,words:words.source,label}))
+  voyages:voyages.map(({file,id,area,year,words,label})=>({file,id,area,year,words:words.source,label})),
+  faiths:Object.entries(faithNames).map(([kind,name])=>({kind:Number(kind),name,tone:tints[kind]}))
 })
 
 const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
