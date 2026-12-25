@@ -55,3 +55,7 @@ N s 1102-1103 | To Dublin and Ulster | Nach Dublin und Ulster | 1102 – August 
 + christianity/rus955
 + byzantium/bulgaria971:1 | 971 | 27,42.7,8 | 971 John Tzimiskes against Sviatoslav | 971 Johannes Tzimiskes gegen Swjatoslaw
 + britain/conquest1066
++ normandy/seine841
++ normandy/loire843
++ normandy/rollo
++ normandy/nantes919

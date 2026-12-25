@@ -10,6 +10,7 @@ import {language} from './i18n.js'
 // whose colour the provinces take. most and lead are those of campaignMap. With fine, each period has a file of its own with exact borders.
 // shades gives a class several tints, so that neighbours of one class differ.
 // eras gives buttons for ages instead of dates, own the realms shown among other maps, and towns keeps the towns there even without realms.
+// fade says how long the colours stay as the map comes closer; 1.7 is usual, more keeps them longer. See src/maps/venice.js.
 // With faith the class of a realm changes within a period, see src/confessions.js.
 // marks explains the signs of its places, and dots are the steps from which they appear, before their names. See src/maps/russia.js and iran.js.
 const plain=['#d9c79c','#cdbd9d','#c9c3a2']
@@ -113,7 +114,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
     for(const r of size>45&&detail||map.land)if(seen(r))ring(r)
     ctx.clip('evenodd')
     // Close to the city the colour gives way to the plan.
-    const fade=Math.max(0,Math.min(1,1.7-near*.21))
+    const fade=Math.max(0,Math.min(1,(look.fade||1.7)-near*.21))
     const period=periodAt(map.periods,usual,view.years,look.eras),close=look.fine&&size>45
     if(close)sharpen(period)
     if(fade)for(const {kind,tint,rings,fine} of period.realms){
