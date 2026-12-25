@@ -65,7 +65,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   panel.className='historyPanel'
   dock.className='historyDock'
   panel.innerHTML=`
-    <div class="regionRow"><div class="atlasHeading"></div><div class="lineSwitches"><label><input id="allRoutes" type="checkbox" checked><span></span></label><label><input id="allRoads" type="checkbox" checked><span></span></label><label><input id="allRails" type="checkbox"><span></span></label></div></div>
+    <div class="regionRow"><div class="atlasHeading"></div><div class="lineSwitches"><label><input id="allRoutes" type="checkbox" checked><span></span></label><label><input id="allRoads" type="checkbox" checked><span></span></label><label><input id="allRails" type="checkbox"><span></span></label><label><input id="smallTowns" type="checkbox" checked><span></span></label></div></div>
     <select id="historyArea"></select>
     <details class="introduction" hidden></details>
     <div class="relatedThemes" hidden></div>
@@ -96,7 +96,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   card.innerHTML='<button id="hideEvent"></button><div class="placePicker"></div><div class="placeBody"></div><button class="aboutTown" hidden></button>'
   map.append(markers,tip,card)
   const q=id=>el.querySelector('#'+id)
-  const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents'),inventions=q('inventions'),allRoutes=q('allRoutes'),allRoads=q('allRoads'),allRails=q('allRails')
+  const area=q('historyArea'),topics=panel.querySelector('.topics'),search=q('historySearch'),major=q('majorEvents'),inventions=q('inventions'),allRoutes=q('allRoutes'),allRoads=q('allRoads'),allRails=q('allRails'),smallTowns=q('smallTowns')
   const scrub=q('eventScrub'),play=q('eraPlay'),results=q('historyResults'),count=q('historyCount')
   for(const [id,icon] of [['eraPrev',ChevronLeft],['eraNext',ChevronRight],['clearRoutes',X],['hideEvent',X]])q(id).append(createElement(icon))
   const lanes=q('eraLanes'),overview=q('eraOverview')
@@ -275,6 +275,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     allRoutes.nextElementSibling.textContent=t('Routes','Routen')
     allRoads.nextElementSibling.textContent=t('Roads','Straßen')
     allRails.nextElementSibling.textContent=t('Railways','Eisenbahnen')
+    smallTowns.nextElementSibling.textContent=t('Small towns','Kleine Orte')
     inventions.nextElementSibling.textContent=t('Inventions','Erfindungen')
     q('allInventions').replaceChildren(createElement(LayoutGrid),t('Browse all inventions','Alle Erfindungen durchblättern'))
     panel.querySelector(':scope>small').textContent=t('Selected events · approximate locations. Drag the timeline to move through the years. The lower strip chooses how many are visible.','Auswahl · ungefähre Orte. Ziehen Sie die Zeitleiste, um durch die Jahre zu gehen. Der untere Streifen bestimmt, wie viele sichtbar sind.')
@@ -1029,6 +1030,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(!e.target.checked&&routed?.found.some(({about})=>!about.place))closeCard()
     else draw()
   }
+  smallTowns.onchange=()=>draw()
   // Someone who chooses a campaign or an expedition wants to see it.
   function showRoutes(){
     allRoutes.checked=true
@@ -1107,6 +1109,6 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   return {render,openYears,openEvent,offerDays,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
-    renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,rails:()=>allRails.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
+    renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,rails:()=>allRails.checked,noSmall:()=>!smallTowns.checked,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     setYears,open(){visible=true;if(scope.length){home();filter()}else enter()},close(){stop();halt();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}
 }

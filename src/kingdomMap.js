@@ -289,8 +289,8 @@ export function kingdomMap(draw,folder,close=folder,most=1){
         if(z<.05||x<4||x>w-4||y<4||y>h-4)continue
         // Ring fortresses in their true size.
         const real=p.wide?p.wide/2/111195*size:0,r=real>7?real:site?3.4:[3.6,3,2.4][p.rank],type=site?11.5:[13,12,11.5][p.rank]
-        const mark=town(view,p,x,y,r)
-        if(r<7&&!free(taken,[x-r,y-r,x+r,y+r]))continue
+        const mark=town(view,p,x,y,r,p.kind==='x')
+        if(mark.hidden||r<7&&!free(taken,[x-r,y-r,x+r,y+r]))continue
         mark.drawn=true
         taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
         ctx.beginPath()
