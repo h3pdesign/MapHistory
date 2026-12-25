@@ -74,20 +74,23 @@ def ice(file,lat0,lon0,month,land,north):
     region=outline(*median_ice(file,lat0,lon0,month,north))
     region=shapely.unary_union([p for p in shapely.get_parts(region.simplify(.06)) if p.geom_type=='Polygon' and p.area>1.5])
     sea=region.difference(land)
-    fill,edge=[],[]
+    fill,edge,whole=[],[],[]
     for w in range(-180,180,30):
         part=sea.intersection(box(w,-90,w+30,90))
         # Meridians need points between their ends, or they would bend on the flat map.
         for p in shapely.get_parts(part):
             if p.geom_type=='Polygon' and p.area>small:
                 fill+=[packed(shapely.segmentize(r,5).coords[:-1],unit) for r in [p.exterior,*[h for h in p.interiors if Polygon(h).area>small]]]
+        # Close up the fine coast of public/shore cuts the ice, so there it goes on beneath the land.
+        for p in shapely.get_parts(region.intersection(box(w,-90,w+30,90))) if north else []:
+            if p.geom_type=='Polygon':whole+=[packed(shapely.segmentize(r,5).coords[:-1]) for r in [p.exterior,*p.interiors]]
         line=region.boundary.intersection(box(w+.01,-89.5,w+29.99,89.5)).difference(land.buffer(.15))
         for piece in shapely.get_parts(shapely.line_merge(line)):
             if piece.length>1:
                 c=piece.coords
                 edge+=[packed(c[i:i+25],unit) for i in range(0,len(c)-1,24)]
     print(file,month,len(fill),'areas',len(edge),'edges')
-    return [fill,edge]
+    return [fill,edge,whole]
 
 def dip_pole(start):
     track,at=[],start

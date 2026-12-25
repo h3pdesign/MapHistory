@@ -2,7 +2,7 @@ import {campaignMap} from './campaignMap.js'
 import {romanPhases} from './romanPhases.js'
 import {phoeniciaMap} from './phoeniciaMap.js'
 import {covers,latin} from './hadriansWall.js'
-import {begin,free as clear,read,shape,strength,vector,vectors,town,veil} from './vectorMap.js'
+import {begin,beyond,free as clear,read,shape,strength,vector,vectors,town,veil} from './vectorMap.js'
 
 // The Roman Empire around 200 CE as lines and labels, so it stays sharp at every zoom. When the visible
 // years end between 91 BCE and 395 CE, the map shows the territory of that time instead.
@@ -49,6 +49,7 @@ export function romanMap(draw){
     const fine=size>26&&detail
     ctx.save()
     ctx.lineJoin=ctx.lineCap='round'
+    const open=beyond(ctx,view)
     if(phase)phases.base(ctx,view)
     else map.provinces.forEach((p,i)=>{
       const rings=(fine?detail.provinces[i]:p.rings).filter(seen)
@@ -75,6 +76,7 @@ export function romanMap(draw){
     stroke(edge(2),ink.edge,thick,.9)
     if(size>18)stroke(edge(3),ink.wall,thick+.8,.9)
     ctx.setLineDash([])
+    open()
     ctx.restore()
     if(phase?.close)routes.base(ctx,view)
   }
@@ -96,7 +98,7 @@ export function romanMap(draw){
     for(const p of phase?.units||map.provinces){
       vector(...p.at,globe,spot,0);place(spot,0,at)
       const [x,y,z]=at,room=p.reach*size
-      if(z<.1||x<0||x>w||y<0||y>h)continue
+      if(z<.1||x<0||x>w||y<0||y>h||view.cover?.has(p))continue
       const words=ctx.measureText(p.name).width>room*.9?p.name.replace(' ET ',' ET\u00a0').split(' '):[p.name]
       const wide=Math.max(...words.map(word=>ctx.measureText(word).width)),tall=words.length*letters*1.15
       if(wide>room*1.25)continue
@@ -160,5 +162,5 @@ export function romanMap(draw){
     routes.controls(host,api,{guests:[[early.campaigns,punic]]})
     phases.key(host)
   }
-  return {load,base,places,controls}
+  return {load,base,places,controls,cover:phases.cover}
 }
