@@ -3,6 +3,7 @@
 // funnels [place, length, width, height]. masts [place, height, kind, height of the top]: t tripod with legs aft, f tripod with legs forward, p pole, s pole with short struts, h heavy mast with two tops.
 // houses [from, to, width, bottom, height]. battery [from, to, guns on a side, height, type]. bridge [place, bottom, levels]. boats [from, to, height].
 // Positive is to starboard.
+import {steel2,gunTypes2} from './steelClasses2.js'
 const at=(base,own)=>({...base,...own})
 const orion={L:177.1,B:27,deck:[[0,8.6],[.785,6]],ram:1,guns:[[.19,0,9.6,0,'b13'],[.265,0,12.4,0,'b13'],[.585,0,9.6,180,'b13'],[.75,0,9.8,180,'b13'],[.83,0,7,180,'b13']],
   funnels:[[.365,3.6,3.6,25],[.478,7.6,4.4,25]],masts:[[.405,47,'t',30]],houses:[[.31,.525,13,8.6,3],[.325,.38,9,11.6,3.2],[.62,.705,9,8.6,3.4]],bridge:[.335,14.8,2],
@@ -80,8 +81,8 @@ const bremen=at(stettin,{L:111.1,B:13.3}),frauenlob=at(stettin,{L:105,B:12.4,fun
 const v25={L:78.5,B:8.3,deck:[[0,4.8],[.25,2.7]],german:1,guns:[],funnels:[[.32,2.4,2,10],[.52,2.4,2.2,9.4]],masts:[[.235,22,'p',0],[.72,17,'p',0]],houses:[[.17,.225,3.6,4.8,2]],bridge:[.2,6.8,1],single:[[.1,4.9,0,'q3'],[.6,3.2,180,'q3'],[.88,2.9,180,'q3']],tubes:[.26,.66,.76],boats:[.42,.46,3.4],small:1}
 const v1=at(v25,{L:71,B:7.6,single:[[.1,4.9,0,'q3'],[.88,2.9,180,'q3']]})
 const g41=at(v25,{L:83,B:8.4})
-export const steel={orion,kgv,duke,belle,vincent,colossus,elizabeth,revenge,invincible,indefatigable,lion,mary,tiger,agincourt,erin,canada,minotaur,warrior,edinburgh,hampshire,town,arethusa,caroline,calliope,acasta,mclass,leader,engadine,
+export const steel={...steel2,orion,kgv,duke,belle,vincent,colossus,elizabeth,revenge,invincible,indefatigable,lion,mary,tiger,agincourt,erin,canada,minotaur,warrior,edinburgh,hampshire,town,arethusa,caroline,calliope,acasta,mclass,leader,engadine,
   konig,kaiser,helgoland,nassau,deutschland,braunschweig,tann,moltke,seydlitz,derfflinger,wiesbaden,pillau,rostock,regensburg,stettin,bremen,frauenlob,v25,v1,g41}
 // Gun houses: length, width, height, barrels, length and thickness of a barrel in front of the house, room to either side of its bearing in degrees.
-export const gunTypes={b15:[11.4,9.4,3.2,2,12.6,.52,140],b13:[10.6,8.6,3,2,11.6,.46,140],b12:[9.6,8.2,2.9,2,10.2,.42,140],g30:[10.6,8.6,2.9,2,11,.42,140],g28:[9.6,8.2,2.8,2,9.6,.4,140],
+export const gunTypes={...gunTypes2,b15:[11.4,9.4,3.2,2,12.6,.52,140],b13:[10.6,8.6,3,2,11.6,.46,140],b12:[9.6,8.2,2.9,2,10.2,.42,140],g30:[10.6,8.6,2.9,2,11,.42,140],g28:[9.6,8.2,2.8,2,9.6,.4,140],
   n2:[7.6,6,2.6,2,7.6,.3,130],n1:[6.2,4.6,2.5,1,7.4,.3,130],n7:[5,3.8,2.3,1,5.6,.24,110],s6:[2.4,2.8,2.1,1,5.2,.17,120],c6:[2.2,2.6,2.2,1,4.4,.17,60],q4:[1.4,1.8,1.7,1,3.6,.12,130],q3:[1,1.2,1.4,1,2.4,.09,130]}
