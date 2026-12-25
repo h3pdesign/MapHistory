@@ -23,6 +23,7 @@ import {shore} from './shore.js'
 //             First and last year can follow
 //   shore     optional 1: the shapes of detail.json reach out to sea, and the coast of src/shore.js cuts them
 //   cover     optional rings of the area in which this map leads over the others of the same years, see cover.js. It names all lands there
+//   tone      optional share of the usual strength of the colours, so that more of the ground shows
 //   key       optional [tint, English name, German name] for a key to the colours
 // scripts/northern.py is an example that builds these files.
 // Borders that follow the timeline: map.json has, in place of states, shapes and lands,
@@ -81,7 +82,7 @@ export function realmsMap(draw,folder,most,routes=true){
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(async([data])=>{
       const own={
-        shore:data.shore,cover:data.cover&&Object.assign(area(data.cover.map(r=>shape(r,1000))),{names:true}),tints:data.tints,key:data.key,stages:data.stages,usual:data.usual,own:data.own,
+        shore:data.shore,tone:data.tone??1,cover:data.cover&&Object.assign(area(data.cover.map(r=>shape(r,1000))),{names:true}),tints:data.tints,key:data.key,stages:data.stages,usual:data.usual,own:data.own,
         places:data.places.map(([rank,lon,lat,en,de,kind,since=-Infinity,until=Infinity])=>({rank,name:[en,de],kind,since,until,points:[lon,lat]}))
       }
       sheet=data.stages?await open(data.usual):Object.assign(unfold(data),{file:'detail'})
@@ -128,8 +129,8 @@ export function realmsMap(draw,folder,most,routes=true){
         if(!near.length)continue
         ctx.beginPath()
         near.forEach(ring)
-        ctx.globalAlpha=alpha*.3;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
-        ctx.globalAlpha=alpha*(pale?.36:.72);ctx.fillStyle=map.tints[sheet.states[state].tint];ctx.fill('evenodd')
+        ctx.globalAlpha=alpha*.3*map.tone;ctx.fillStyle='#f6ecd2';ctx.fill('evenodd')
+        ctx.globalAlpha=alpha*(pale?.36:.72)*map.tone;ctx.fillStyle=map.tints[sheet.states[state].tint];ctx.fill('evenodd')
         ctx.globalAlpha=solid*.55*fade;ctx.strokeStyle=ink.border;ctx.lineWidth=.8;ctx.stroke()
       }
     }

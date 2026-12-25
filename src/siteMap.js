@@ -13,6 +13,9 @@ import {begin,free,measured,tappable,read,rounded,shape,strength,vectors,town,wr
 // 0 for the main one and 1 for a neighbour, then one ring, units of the lakes), and close up walls and marks (1/1000000°).
 // A map with `ways` knows its roads and causeways by name: each line then starts with the number of its way. See
 // network() in scripts/americas.py for what a way holds.
+// more adds layers that follow the visible years, see mesopotamiaMap.js: load(map) can add places and regions, under(ctx,view)
+// draws over the plain, over(ctx,view) over rivers and roads, shows(item,view) says whether a place or region belongs to
+// the years, plain is the strength of its colour, and seat(place,view) whether a king lived there.
 const ink={plain:'#76964a',edge:'#4d6b2c',bank:'#cdbf8b',water:'#2c7178',shore:'#174a5a',text:'#33211a',region:'#6b3f20',halo:'#fbf5e4',wall:'#5d4034',canal:'#2f7f95',road:'#7a3b22',realm:'#c98a4a',edgeOfRealm:'#8c2f1c',neighbour:'#7d8f9a'}
 const fills={p:'#e0b04c',t:'#b9543a',n:'#8a6b4a',x:'#ad9268',c:'#fbf5e4',f:'#5d4034',q:'#7d7a74',h:'#2c7178',o:'#6f9440',z:'#e0b04c',b:'#8d5c7c'}
 // Kinds: c city, t temple, n cemetery, p pyramid, z ziggurat, b palace, f fortress, q quarry,
@@ -41,7 +44,7 @@ export function aboutWay([en,de,short,kurz,when,wann,fact,wissen,course,long]){
     text:[fact,wissen].map((words,i)=>[words,about[i],courses[course][i]].filter(Boolean).join(' '))}
 }
 
-export function siteMap(draw,folder){
+export function siteMap(draw,folder,more){
   const at=[0,0,0]
   let map,detail,loading,wanted=false
   // Banks and shores get curves once they are close, those in view alone.
@@ -60,8 +63,9 @@ export function siteMap(draw,folder){
         steps:data.steps||steps,
         ...layers(data,1),
         places:data.places.map(([rank,lon,lat,name,other,kind])=>({rank,name,names:[name,german(name)],others:[other,german(other)],kind,points:[lon,lat]})),
-        regions:data.regions.map(([rank,lon,lat,name,other])=>({rank,names:[name,german(name)].map(n=>n.toUpperCase()),others:[other,german(other)],points:[lon,lat]}))
+        regions:data.regions.map(([rank,lon,lat,name,other])=>({rank,name,names:[name,german(name)].map(n=>n.toUpperCase()),others:[other,german(other)],points:[lon,lat]}))
       })
+      return more?.load(map)
     }).catch(error=>{map=loading=null;throw error})
   }
   // The site that a single building belongs to.
@@ -118,7 +122,8 @@ export function siteMap(draw,folder){
       flood.filter(seen).forEach(ring)
       for(const [width,opacity] of [[14,.1],[7,.14]]){ctx.globalAlpha=solid*close*opacity;ctx.strokeStyle=ink.edge;ctx.lineWidth=width;ctx.stroke()}
     }
-    area(flood,ink.plain,ink.edge,.9-close*.2,view.alpha*(.85+close*.07))
+    area(flood,ink.plain,ink.edge,.9-close*.2,view.alpha*(more?.plain||.85+close*.07))
+    more?.under(ctx,view)
     area(lakes,ink.water,ink.shore,.7,solid)
     const lines=(shapes,colour,width,dash=[])=>{
       if(!shapes.length)return
@@ -157,6 +162,7 @@ export function siteMap(draw,folder){
     if(size>10&&!view.noRoads){lines(from.trails,ink.halo,Math.min(4.5,1.8+size/150));lines(from.trails,ink.edgeOfRealm,Math.min(2.6,.9+size/150))}
     if(size>25&&!view.noRoads){lines(from.causeways,ink.wall,Math.min(4.5,1.6+size/400));lines(from.causeways,ink.halo,Math.min(3,.8+size/500))}
     if(from.ramparts.length){lines(from.ramparts,ink.halo,Math.min(5,2.4+size/60));lines(from.ramparts,ink.wall,Math.min(3,1.2+size/100))}
+    more?.over(ctx,view)
     // Where a plan with dates is drawn, the undated remains of the same place would lie below it.
     const covered=at=>view.covers?.(at)
     if(detail&&size>1200){
@@ -218,7 +224,7 @@ export function siteMap(draw,folder){
       ctx.textAlign='center'
       for(const p of map.regions){
         const [least,most]=regions[p.rank]
-        if(p.rank<3!==high||size<least||size>most||!spot(p,0))continue
+        if(p.rank<3!==high||size<least||size>most||more&&!more.shows(p,view)||!spot(p,0))continue
         const [x,y]=at,letters=p.rank<3?Math.min(20,10+Math.log2(size/8)*1.8):12.5
         ctx.font=`600 ${letters}px Georgia,"Times New Roman",serif`
         if('letterSpacing' in ctx)ctx.letterSpacing=letters*.14+'px'
@@ -239,16 +245,19 @@ export function siteMap(draw,folder){
     area(true)
     area(false)
     for(const p of map.places){
-      if(size<map.steps[p.rank]||!spot(p,4))continue
+      const seat=more?.seat(p,view),rank=seat?0:p.rank
+      if(size<map.steps[rank]||more&&!more.shows(p,view)||!spot(p,4))continue
       // Ground plans replace the symbols of single monuments.
       if(size>9000&&'ptnzb'.includes(p.kind))continue
-      const [x,y]=at,r=[4,3.4,3,2.6,2.2][p.rank]
+      const [x,y]=at,r=[4,3.4,3,2.6,2.2][rank]
       const mark=town(view,p,x,y,r)
       if(mark.hidden||!free(taken,[x-r,y-r,x+r,y+r]))continue
       mark.drawn=true
       taken.push([x-r-1,y-r-1,x+r+1,y+r+1])
       symbol(ctx,p.kind,x,y,r)
-      if(named<160)tag(p,x,y,r,[13.5,12.5,12,11.5,11][p.rank],p.rank?500:700,mark)
+      // A second ring marks the seat of a king.
+      if(seat){ctx.beginPath();ctx.arc(x,y,r+3,0,7);ctx.strokeStyle=ink.halo;ctx.lineWidth=3;ctx.stroke();ctx.strokeStyle=ink.edgeOfRealm;ctx.lineWidth=1.6;ctx.stroke()}
+      if(named<160)tag(p,x,y,seat?r+3:r,[13.5,12.5,12,11.5,11][rank],rank?500:700,mark)
     }
     // Names along the roads come after the towns, where there is room.
     if(map.named&&!view.noRoads&&size>14&&size<monuments[0])for(const way of (size>45&&detail||map).named){
