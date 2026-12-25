@@ -329,7 +329,9 @@ From 962 to 1805 the maps of the other themes that show Central Europe draw the 
 
 Zoom in for more detail: 324 towns, castles, abbeys, brochs, Roman forts, Pictish sites and early works, the names of tribes, regions and Highland clans, 4,147 hillforts before the Romans, Roman roads, the roads of the late medieval Gough Map, the Highland military roads, the walls of Hadrian and Antoninus, Offa’s Dyke and the registered battlefields of England. The relief has cells of about 230 m, 120 m in the Highlands, Snowdonia and Wiltshire, and 60 m around Edinburgh, Stonehenge, Glencoe and Skara Brae. The region adds 201 events and shows 610 in all, including British events and expeditions of the other themes.
 
-- Shores: GSHHG (LGPL). Borders of today: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Older borders were drawn by hand and are listed in `scripts/britain.py`.
+- Shores: GSHHG (LGPL), kept to about 20 metres in close views.
+- Borders between England, Scotland and Wales, and the Irish border: © [OpenHistoricalMap](https://www.openhistoricalmap.org) contributors, state of 25 December 2026, CC0, mostly after OS Boundary-Line and, in Ireland, the LSIB of the US State Department. Close views keep them to about 20 metres. They are the lines of today. Small changes since 1707 are not shown. Dashed lines from 1707 to 1921 separate the countries within one state. Older borders were drawn by hand and are listed in `scripts/britain.py`.
+- The Channel Islands belong to this map from 1286 on. They and the Isle of Man have their own colour, because they belong to the crown and not to the United Kingdom.
 - Roman and medieval roads: see [Roads of Europe](#roads-of-europe).
 - Hillforts: [dataset after the Atlas of Hillforts](https://doi.org/10.5281/zenodo.23649936) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The points in `public/britain/detail.json` stay under this licence.
 - Battlefields: © Historic England, contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
