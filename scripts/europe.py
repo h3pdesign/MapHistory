@@ -203,12 +203,16 @@ def carry(year, names, outside, fixed):
     for n, (match, m) in sorted(exact.items(), key=lambda e: -e[1][0]):
         new[n] = solid(solid(shape(OHM[m][4])) - fixed - taken)
         taken = solid(taken | new[n])
+    # Its outline can hold lands that were states of their own, such as the Cossacks within Russia. They keep their land.
+    lost = {n: [m] for n, area in enumerate(outside) if n not in exact and area.area > .2 for m in exact if (new[m] & area).area > .5 * area.area}
+    apart = divide(lost, outside, new)
+    for n, (m,) in lost.items(): new[m] = solid(new[m] - apart[n])
     shapely.prepare(taken)
     slivers = []
     for n in range(len(names)):
         mine = unary_union(cells[owner == n]) if (owner == n).any() else Polygon()
         rest = solid(mine - taken)
-        if n not in exact: new[n] = rest
+        if n not in exact: new[n] = solid(rest | apart[n]) if n in apart else rest
         else: slivers += [(n, p) for p in parts(rest)]
     # What a state held beyond its finer border goes to the neighbour, larger pieces far from it stay.
     tree = [new[n] for n in range(len(names))]
@@ -226,6 +230,39 @@ def carry(year, names, outside, fixed):
         length, n = max(((rim(hole) & rim(new[n])).length, n) for n in new if new[n].intersects(hole))
         if length: new[n] = new[n] | hole
     return new, [(names[n], OHM[m][0], round(q, 2)) for n, (q, m) in exact.items()]
+def lands(names, areas):
+    """The states that lie mostly within larger ones, such as the Cossacks within Russia: {number: numbers of the larger ones}."""
+    size, shell = [a.area for a in areas], shapely.make_valid(shapely.simplify(areas, .02)) if areas else []
+    tree, inner = shapely.STRtree(shell), {}
+    for n, area in enumerate(shell):
+        over = [int(m) for m in tree.query(area, predicate='intersects') if size[m] > size[n] and (shell[m] & area).area > .6 * area.area]
+        if over: inner[n] = over
+    return inner
+def divide(inner, areas, new):
+    """The areas of these states: each basin of the larger state goes to the one that holds most of it there."""
+    done = {}
+    # A state within several larger ones belongs to the smallest of them.
+    within = {n: min((m for m in over if m not in inner), key=lambda m: areas[m].area, default=None) for n, over in inner.items()}
+    global SIZE
+    for m in {m for m in within.values() if m in new and new[m].area}:
+        # Where they overlap each other, the smaller one comes first.
+        mine = sorted((n for n in within if within[n] == m), key=lambda n: -areas[n].area)
+        # Only the basins around these states matter, the others stay with the larger one.
+        frame = shapely.box(*shapely.union_all([areas[n].envelope for n in mine]).buffer(.4).bounds)
+        whole = solid(new[m] & frame)
+        held = [solid((areas[m] & frame) - unary_union([areas[n] for n in mine])), *(areas[n] for n in mine)]
+        shapely.prepare(whole)
+        cells = CELLS[shapely.intersects(whole, CELLS)]
+        inside = shapely.contains_properly(whole, cells)
+        cells[~inside] = shapely.intersection(cells[~inside], whole)
+        SIZE = shapely.area(cells)
+        owner = np.array([max(h)[1] if h else -1 for h in shares(held, cells)], int)
+        loose = np.flatnonzero((owner < 0) & (SIZE > 0))
+        if len(loose):
+            near = shapely.STRtree(held).query_nearest(cells[loose], all_matches=False)
+            owner[loose[near[0]]] = near[1]
+        for i, n in enumerate(mine, 1): done[n] = solid(unary_union(cells[owner == i])) if (owner == i).any() else Polygon()
+    return done
 def improve(year):
     """The states of Cliopatria in a year, as {name: area}, for those that change."""
     old = defaultdict(list)
@@ -240,9 +277,13 @@ def improve(year):
     fixed = solid(shapely.union_all([ZONES, empire, *orders, *spain], grid_size=1e-5))
     names = [n for n in inner if n not in FIXED and not (inner[n] - fixed).area < 1e-4]
     outside = [solid(inner[n] - fixed) for n in names]
-    new, exact = carry(year, names, outside, fixed)
+    within = lands(names, outside)
+    free = [n for n in range(len(names)) if n not in within]
+    new, exact = carry(year, [names[n] for n in free], [outside[n] for n in free], fixed)
+    new = {free[i]: a for i, a in new.items()}
+    new |= divide(within, outside, new)
     out = {}
-    for n, name in enumerate(names): out[name] = solid(shapely.union_all([a for a in (new[n], inner[name] & fixed, old[name] - WINDOW) if not a.is_empty], grid_size=1e-5))
+    for n, name in enumerate(names): out[name] = solid(shapely.union_all([a for a in (new.get(n, outside[n]), inner[name] & fixed, old[name] - WINDOW) if not a.is_empty], grid_size=1e-5))
     return year, out, exact
 def prepare(source):
     global CELLS, GROUND, LAND, ROUGH, ZONES, STAGES, OHM, FEATURES
