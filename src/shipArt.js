@@ -443,6 +443,90 @@ export const warship=({kind='battleship',colour='#7d8a94',camouflage})=>c=>{
   c.restore()
   water(c,28,174)
 }
+// The Bismarck of the hunt: painted over in plain greys at Bergen on 21 May 1941, dark turret tops, silver funnel cap.
+export function bismarck(c){
+  const hullGrey='#78858b',light='#9aa5ab',top='#474a50',ink='#30383d'
+  const part=(points,colour=light)=>{fill(c,points,colour);line(c,points);c.closePath();shade(c,Math.min(...points.map(p=>p[0])),0,Math.max(...points.map(p=>p[0])),0,'#00000040','#ffffff4d');c.strokeStyle=ink;c.lineWidth=.9;c.stroke()}
+  // A turret with two long barrels. way is 1 towards the bow.
+  const turret=(x,y,way)=>{
+    for(const d of [3.2,5.4])stroke(c,[[x+way*7,y-d],[x+way*25,y-d-2.2]],ink,1.7)
+    block(c,x-5,y-1,10,7,light)
+    part([[x-way*9,y],[x+way*7,y],[x+way*9.5,y-3],[x+way*5,y-8],[x-way*9,y-8]],hullGrey)
+    fill(c,[[x+way*5,y-8],[x-way*9,y-8],[x-way*8,y-9.6],[x+way*4,y-9.6]],top)
+  }
+  const dome=(x,y,r)=>{c.beginPath();c.arc(x,y,r,Math.PI,0);c.closePath();c.fillStyle=light;c.fill();c.strokeStyle=ink;c.lineWidth=.9;c.stroke()}
+  stroke(c,[[88,112],[88,48]],ink,1.8);stroke(c,[[81,62],[95,62]],ink,1.2)
+  stroke(c,[[119,70],[119,46]],ink,1.6);stroke(c,[[112,54],[126,54]],ink,1.2)
+  smoke(c,99,88,.8)
+  // The after part with its director, the hangar and the crane.
+  part([[66,128],[68,112],[82,112],[84,104],[93,104],[95,128]])
+  part([[72,112],[73,103],[81,103],[82,112]]);dome(77,103,4)
+  // The funnel leans back a little and ends in a slanting cap.
+  part([[93,120],[95,92],[108,92],[111,120]]);fill(c,[[94,93],[95,87],[109,90],[109,94]],'#c3c6c7');line(c,[[94,93],[95,87],[109,90],[109,94]]);c.closePath();c.strokeStyle=ink;c.stroke()
+  stroke(c,[[92,116],[82,96]],ink,1.6)
+  // Bridge and foretop.
+  part([[104,128],[106,112],[113,110],[114,82],[124,82],[125,102],[131,104],[133,114],[139,116],[141,128]])
+  part([[111,82],[112,75],[126,75],[127,82]],hullGrey);dome(119,75,5.5)
+  part([[108,81],[108,78],[130,78],[130,81]],hullGrey)
+  dome(130,104,3.6)
+  for(const [y,a,b] of [[96,115,123],[106,117,129]])for(let x=a;x<b;x+=3)block(c,x,y,1.7,1.8,ink)
+  block(c,66,119,74,1,'#5d696f')
+  turret(150,125,1);turret(137,116,1);turret(48,126,-1);turret(61,117,-1)
+  // The clipper bow and the rounded stern.
+  const edge=()=>{c.beginPath();c.moveTo(8,130);c.quadraticCurveTo(90,133,150,128);c.quadraticCurveTo(176,125,197,117);c.quadraticCurveTo(188,134,182,SEA+4);c.lineTo(18,SEA+4);c.quadraticCurveTo(6,144,8,130);c.closePath()}
+  edge();c.fillStyle=hullGrey;c.fill()
+  c.save();edge();c.clip()
+  block(c,0,145,200,12,'#383e42')
+  c.beginPath();c.moveTo(20,139);c.quadraticCurveTo(100,141,172,137);c.strokeStyle='#5f6b71';c.lineWidth=2.2;c.stroke()
+  for(let x=26;x<176;x+=7)block(c,x,134.5,1.3,1.3,ink)
+  c.restore()
+  edge();shade(c,0,154,0,118,'#0000004d','#ffffff4d');c.strokeStyle='#22292d';c.lineWidth=1.5;c.stroke()
+  // The medium guns stand along the side.
+  for(const [x,way] of [[127,1],[111,1],[90,-1]]){stroke(c,[[x+way*4,126],[x+way*13,124.5]],ink,1.3);part([[x-5,130],[x+5,130],[x+4,123],[x-4,123]],light)}
+  stroke(c,[[178,124],[179,131]],ink,1.4);stroke(c,[[176.5,131],[181.5,130.5]],ink,1.2)
+  water(c,24,176)
+}
+// Three British ships after the real ones: varnished sides and black wales. The Endeavour and the Resolution were colliers
+// from Whitby with a bluff bow, a square stern and a white bottom. The Bounty was smaller, with a copper bottom.
+const british={
+  endeavour:{sprit:80,tops:[28,7,14],after:1,windows:3,ledge:'#d8b04c',
+    edge:[[26,97],[62,103],[63,110],[124,113],[126,108],[164,103]],bow:[180,126],stern:[7,132],colour:'#c08a48',sheer:[100,113,105],
+    bands:[[0,6,'#2f5f95'],[6,1.6,'#e8c65a'],[13,1.4,'#8a5a2c'],[21,7,'#1f1d1b'],[29,40,'#f1ecdf']],ports:{down:11,n:5,size:4.4,from:.3,to:.74}},
+  resolution:{sprit:74,tops:[20,2,9],after:2,windows:4,ledge:'#c9a24a',gallery:true,head:'#d8b04c',
+    edge:[[21,92],[60,98],[61,104],[126,108],[128,103],[168,98]],bow:[181,126],stern:[7,130],colour:'#c08f45',sheer:[96,108,100],
+    bands:[[0,6,'#1f1d1b'],[7,1.6,'#e8c65a'],[21,4,'#1f1d1b'],[28,6,'#1f1d1b'],[35,40,'#f1ecdf']],ports:{down:15.5,n:7,size:5,from:.27,to:.86}},
+  bounty:{sprit:86,tops:[34,13,20],after:2,windows:2,ledge:'#e8c65a',head:'#4f7fb0',lady:true,curve:true,
+    edge:[[28,104],[62,110],[120,113],[164,105]],bow:[172,136],stern:[2,136],colour:'#b98242',sheer:[105,116,106],
+    bands:[[0,5,'#24425f'],[5,1.4,'#e8c65a'],[18,6,'#1f1d1b'],[25,40,'#b5683c']],ports:{down:10,n:4,size:3.8,from:.36,to:.72}}
+}
+export function britishShip(name){
+  const {sprit,tops,after,windows,ledge,gallery,head,lady,...shape}=british[name]
+  const [aft,high]=shape.edge[0]
+  return sailing({build:'bluff',hull:{...shape,below:'#00000033'},rail:shape.curve?null:ledge,jibs:2,sprit:[198,sprit],
+    masts:[
+      {x:50,top:tops[0],wide:26,gaff:true,square:after,clear:after>1?42:48},
+      {x:94,top:tops[1],wide:55,square:3},{x:139,top:tops[2],wide:46,square:3}],
+    before:c=>{
+      // The red ensign as it was before 1801.
+      stroke(c,[[aft+3,high+4],[aft-6,high-28]],MAST,1.8)
+      const [x,y]=[2,high-28]
+      block(c,x,y,aft-8,13,'#c8202f');block(c,aft-14,y,8,7,'#23408e');block(c,aft-14,y+2.6,8,1.8,'#fff');block(c,aft-11,y,2,7,'#fff');block(c,aft-14,y+3,8,1,'#c8202f');block(c,aft-10.5,y,1,7,'#c8202f')
+    },
+    extra:(c,deck)=>{
+      // Windows of the great cabin and the figurehead.
+      const x=aft+(gallery?6:5),y=high+9,n=windows
+      fill(c,[[x-2,y-2],[x+n*5+1,y-1],[x+n*5-1,y+8],[x,y+8]],'#e8c65a')
+      for(let i=0;i<n;i++)block(c,x+i*5,y,3.6,5.6,'#24343f')
+      if(gallery)fill(c,[[x,y+8],[x+n*5-1,y+8],[x+n*5-6,y+12],[x+3,y+12]],'#1f1d1b')
+      if(head){fill(c,[[169,107],[178,99],[183,101],[180,109],[172,117]],head);if(lady)dot(c,182,97,2.8,'#e9c9a4')}
+      stroke(c,[[aft+1,high],[aft-1,high-7]],'#3a2a1a',1.2);dot(c,aft-1,high-9,2.6,'#e8c65a')
+      // Shrouds end at channels on the side.
+      for(const at of [50,94,139]){const d=deck(at)+7;stroke(c,[[at-11,d],[at+7,d]],'#1f1d1b',1.8);for(let i=-9;i<7;i+=4)stroke(c,[[at+i,d],[at+i+.6,d+6]],'#1f1d1b',.8)}
+      // The anchor at the bow.
+      const [p,q]=[161,deck(161)+7]
+      stroke(c,[[p,q],[p+1,q+13]],'#1a1a1c',1.7);stroke(c,[[p-4,q+1],[p+4,q+1]],'#6b4a2a',2);c.beginPath();c.arc(p+1,q+8,5,.3,Math.PI-.3);c.strokeStyle='#1a1a1c';c.lineWidth=1.7;c.stroke()
+    }})
+}
 export function submarine(c){
   c.beginPath();c.moveTo(6,136);c.quadraticCurveTo(24,120,60,120);c.lineTo(162,120);c.quadraticCurveTo(192,122,194,138);c.quadraticCurveTo(190,152,170,SEA+4);c.lineTo(30,SEA+4);c.closePath()
   c.fillStyle='#2c3338';c.fill();shade(c,0,154,0,116,'#0007','#ffffff59');c.strokeStyle='#0d1113';c.lineWidth=1.8;c.stroke()

@@ -1,5 +1,5 @@
 import {geoDistance,geoInterpolate} from 'd3-geo'
-import {SHEET,SEA,airship,balloon,bathyscaphe,boat,canoe,capsule,dhow,dinghy,doubleCanoe,egyptian,galley,junk,longship,marks,plane,raft,reed,sailing,steamer,submarine,warship} from './shipArt.js'
+import {SHEET,SEA,airship,balloon,bathyscaphe,bismarck,boat,britishShip,canoe,capsule,dhow,dinghy,doubleCanoe,egyptian,galley,junk,longship,marks,plane,raft,reed,sailing,steamer,submarine,warship} from './shipArt.js'
 
 // The vessels of the expeditions, drawn like the real ones where their look is known, otherwise like the type of their
 // time. docs/expeditions.md#ships tells which is which.
@@ -77,13 +77,13 @@ export const vessels={
   frederik:['Holstein ship on the Volga','Holsteinisches Schiff auf der Wolga',boat({sail:'#efe3c6',mast:2,colour:'#94652f',band:'#2b4b9b',crew:6})],
   lineship:['HMS Centurion','HMS Centurion',full({build:'galleon',colour:'#b07a35',bands:[[2,5,'#23211f'],[13,2,'#23211f'],[27,4,'#23211f']],ports:{down:19,n:11,size:5},sign:flags.navy,clear:16,tall:-2})],
   packet:['St Peter','St. Peter',twoMasts({colour:'#8a5a30',bands:[[2,5,'#23211f']],sign:flags.russia})],
-  endeavour:['HMS Endeavour','HMS Endeavour',full({build:'bluff',colour:'#b07b3c',bands:[[1,5,'#2f5d86'],[16,4,'#22180f']],sign:[['#c8202f','#c8202f','#c8202f'],{cross:'#fff'}],mizzen:1})],
-  resolution:['HMS Resolution','HMS Resolution',full({build:'bluff',colour:'#a8743a',bands:[[1,6,'#23211f'],[17,4,'#22180f']],ports:{down:12,n:6,size:4.4},sign:flags.navy})],
+  endeavour:['HMS Endeavour','HMS Endeavour',britishShip('endeavour')],
+  resolution:['HMS Resolution','HMS Resolution',britishShip('resolution')],
   frenchship:['French expedition ship','Französisches Expeditionsschiff',full({colour:'#8f5f30',bands:[[1,5,'#23408e'],[7,3,'#e0b545'],[20,4,'#22180f']],ports:{down:13,n:8,size:4.4},sign:flags.france})],
   etoile:['Étoile','Étoile',full({build:'bluff',colour:'#8a5a2e',bands:[[1,5,'#23211f']],sign:flags.france})],
   corvette:['French corvette','Französische Korvette',warship3({sign:flags.tricolore})],
   spanishship:['Spanish corvette','Spanische Korvette',full({colour:'#8f5a2c',bands:[[1,5,'#23211f'],[7,8,'#e0b545']],ports:{down:11,n:9,size:4.6},sign:[['#c8202f','#f2c230','#c8202f']]})],
-  bounty:['HMS Bounty','HMS Bounty',full({colour:'#b07b3c',bands:[[1,7,'#23211f'],[18,4,'#22180f']],sign:flags.navy})],
+  bounty:['HMS Bounty','HMS Bounty',britishShip('bounty')],
   investigator:['HMS Investigator','HMS Investigator',full({colour:'#23211f',bands:[[6,7,'#e0b545']],ports:{down:9,n:8,size:4.4},sign:flags.navy})],
   discoverer:['HMS Discovery','HMS Discovery',full({colour:'#a8743a',bands:[[1,6,'#23211f'],[17,4,'#22180f']],ports:{down:12,n:6,size:4.4},sign:flags.navy})],
   ship:['Three-masted sailing ship','Dreimaster',full({colour:'#23211f',bands:[[6,5,'#ece3ca']]})],
@@ -177,7 +177,7 @@ export const vessels={
   // Ships of the voyages that play by day and hour.
   titanic:['Titanic','Titanic',steamer({colour:'#17181a',stripe:'#d9b45a',decks:[[36,106,130,12],[46,95,108,10]],low:.74,funnels:[56,82,108,134].map((x,i)=>({x,y:96,h:44,w:12,colour:'#d8963e',rake:4,fume:i<3?.8:0})),masts:[26,172]})],
   carpathia:['Carpathia','Carpathia',steamer({low:.76,colour:'#17181a',decks:[[58,102,76,14]],funnels:[{x:96,y:103,h:52,w:11,colour:'#c8402a',band:'#17181a'}],masts:[34,60,136,164]})],
-  bismarck:['Bismarck','Bismarck',warship({camouflage:true})],
+  bismarck:['Bismarck','Bismarck',bismarck],
   battleship:['Battleship','Schlachtschiff',warship({colour:'#75818b'})],
   cruiser:['Cruiser','Kreuzer',warship({kind:'cruiser'})],
   carrier:['Aircraft carrier','Flugzeugträger',warship({kind:'carrier'})],
@@ -248,7 +248,7 @@ export function shipPicture(name,wide,left=false){
   return done
 }
 export function drawShip(ctx,name,x,y,wide,left,dpr=1){
-  const picture=shipPicture(name,Math.round(wide*dpr),left),tall=wide*SHIP[1]/SHIP[0],[u,v]=keel(name)
+  const picture=shipPicture(name,Math.ceil(wide*dpr/8)*8,left),tall=wide*SHIP[1]/SHIP[0],[u,v]=keel(name)
   ctx.drawImage(picture,x-wide*u,y-tall*v,wide,tall)
 }
 
