@@ -171,6 +171,8 @@ struct Heading: View {
 /// The page layout of the web app: a white column beside a map, with an optional dock below it.
 struct Workspace<Panel:View,Stage:View,Dock:View>: View {
     var full=false
+    /// Keeps the dock below the map in full screen, only to be looked at: the remote moves the map.
+    var docked=false
     @ViewBuilder let panel:Panel
     @ViewBuilder let stage:Stage
     @ViewBuilder let dock:Dock
@@ -186,7 +188,7 @@ struct Workspace<Panel:View,Stage:View,Dock:View>: View {
             }
             VStack(spacing:0) {
                 stage.frame(maxWidth:.infinity,maxHeight:.infinity).clipped()
-                if !full {
+                if !full || docked {
                     Rectangle().fill(Color.hairline).frame(height:1)
                     dock.padding(.horizontal,32).padding(.top,18).padding(.bottom,36)
                         .frame(maxWidth:.infinity).background(.white)

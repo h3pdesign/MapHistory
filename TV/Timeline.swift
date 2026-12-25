@@ -103,16 +103,18 @@ struct EraLanes: View {
     let ranked:[Event]
     let span:(Int,Int)
     let selected:Int?
+    /// Without the names of the topics the lanes may be low.
+    var named=true
     let tr:Lang
     var body: some View {
         Canvas { ctx,size in
-            let left=190.0,top=30.0,foot=26.0,kinds=EventKind.all
+            let left=named ? 190.0:0,top=30.0,foot=26.0,kinds=EventKind.all
             let lane=(size.height-top-foot)/Double(kinds.count),x=TimeScale(span.0,span.1,width:size.width-left-8)
             func at(_ y:Int)->Double {left+4+x(y)}
             for (i,kind) in kinds.enumerated() {
                 let y=top+Double(i)*lane
                 ctx.fill(Path(CGRect(x:left,y:y,width:size.width-left,height:lane)),with:.color(Color(hex:i%2==0 ? "#eef2f0":"#f6f8f7")))
-                ctx.draw(Text(tr(kind.name)).font(.system(size:16,weight:.medium)).foregroundStyle(kind.color),at:CGPoint(x:0,y:y+lane/2),anchor:.leading)
+                if named {ctx.draw(Text(tr(kind.name)).font(.system(size:16,weight:.medium)).foregroundStyle(kind.color),at:CGPoint(x:0,y:y+lane/2),anchor:.leading)}
             }
             for y in ranked.isEmpty ? []:x.ticks() {
                 ctx.fill(Path(CGRect(x:at(y),y:top,width:1,height:size.height-top-foot)),with:.color(.quiet.opacity(0.5)))
