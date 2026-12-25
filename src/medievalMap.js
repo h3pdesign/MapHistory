@@ -72,7 +72,7 @@ export function medievalMap(draw,style={folder:'medieval',year:1400,about,mark})
     }).catch(()=>{now.wanted=false})
   }
   // The named ways of the medieval map run on its roads, so either switch hides them.
-  const bare=view=>view.noRoutes||view.noRoads&&style.folder==='medieval'
+  const bare=view=>view.noRoutes||!view.europeRoads&&style.folder==='medieval'
   // Realms, borders and named routes. These lie below events.
   function base(screen,view){
     if(!map)return
