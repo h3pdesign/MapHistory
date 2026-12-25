@@ -324,6 +324,7 @@ private struct EventBrowser: View {
             ScrollView {
                 LazyVStack(alignment:.leading,spacing:10) {
                     Choice(title:tr("Region","Region"),value:$model.area,groups:AtlasData.groups.map { (tr($0.name),$0.areas.map { ($0.id,tr($0.name)) }) })
+                    if let text=Introduction.of(model.area) {IntroductionView(model:model,introduction:text,tr:tr)}
                     if let related=AtlasData.area(model.area)?.related,!related.isEmpty {
                         Heading(text:tr("Related themes","Verwandte Themen"))
                         Flow(spacing:10) {
@@ -355,22 +356,13 @@ private struct EventBrowser: View {
                     }
                     Text("\(tr.number(model.rows.count)) \(tr("events","Ereignisse")) · \(tr.number(model.placeCount)) \(tr("places","Orte"))").font(.small).foregroundStyle(Color.quiet).padding(.vertical,6)
                     ForEach(model.rows) { event in
-                        let kind=EventKind.named(event.category)
-                        Button {model.playing=false;model.choose(event)} label: {
-                            HStack(alignment:.top,spacing:16) {
-                                Badge(icon:kind.icon,color:kind.color)
-                                VStack(alignment:.leading,spacing:3) {
-                                    Text(tr(event.title))
-                                    Text(event.date(tr)+" · "+tr(event.place)).font(.small).opacity(0.75).lineLimit(1)
-                                }
-                                Spacer(minLength:0)
-                            }
-                        }.buttonStyle(.tv(.row,on:model.selected?.id==event.id)).id(event.id)
+                        Button {model.playing=false;model.choose(event)} label: {EventLine(event:event,tr:tr)}.buttonStyle(.tv(.row,on:model.selected?.id==event.id)).id(event.id)
                     }
                 }.padding(.vertical,8).padding(.horizontal,14).padding(.bottom,60)
             }.padding(.horizontal,-14)
             .onChange(of:model.selected?.id) { _,id in
-                if let id {proxy.scrollTo(id,anchor:.center)}
+                // An event of the introduction stands beside it already, where the focus is.
+                if let id,!model.chapterEvents.contains(where:{ $0.id==id }) {proxy.scrollTo(id,anchor:.center)}
             }
         }
     }
@@ -725,7 +717,10 @@ private struct EraDock: View {
     var body: some View {
         VStack(alignment:.leading,spacing:12) {
             HStack(spacing:12) {
-                Text(tr.year(model.span.0)+" – "+tr.year(model.span.1)).font(.system(size:28,weight:.semibold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
+                Text(tr.year(model.span.0)+" – "+tr.year(model.span.1)).font(.system(size:28,weight:.semibold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7).layoutPriority(1)
+                if let i=model.chapter,let text=Introduction.of(model.area) {
+                    Text(tr(text.chapters[i].name)).font(.small).foregroundStyle(Color.quiet).lineLimit(1).padding(.leading,10).accessibilityIdentifier("chapter")
+                }
                 Spacer(minLength:8)
                 if !quiet {
                     if model.range != nil {
