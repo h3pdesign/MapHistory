@@ -2,6 +2,7 @@ import {aside,begin,crowded,course,free,read,shape,strength,vectors,town,write} 
 import {area,outline} from './cover.js'
 import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
+import {byFaith} from './confessions.js'
 import {language} from './i18n.js'
 
 // Byzantium and the Ottoman Empire: borders that follow the visible years, towns and the campaigns.
@@ -10,6 +11,7 @@ import {language} from './i18n.js'
 // whose colour the provinces take. most and lead are those of campaignMap. With fine, each period has a file of its own with exact borders.
 // shades gives a class several tints, so that neighbours of one class differ.
 // eras gives buttons for ages instead of dates, own the realms shown among other maps, and towns keeps the towns there even without realms.
+// With faith the class of a realm changes within a period, see src/confessions.js.
 // marks explains the signs of its places, and dots are the steps from which they appear, before their names. See src/maps/russia.js and iran.js.
 const plain=['#d9c79c','#cdbd9d','#c9c3a2']
 // 1 Byzantium, 2 its successors, 3 crusader states, 4 Ottomans, 5 lands that paid them tribute.
@@ -48,7 +50,7 @@ export function empireMap(draw,folder,usual,look=byzantine){
       const shared=data.shapes?.map(r=>shape(r,data.unit||100))
       map={
         land:data.land.map(r=>shape(r,1000)),
-        periods:data.periods.map(p=>({...p,
+        periods:data.periods.flatMap(p=>look.faith?byFaith(p,r=>r[4],(r,kind)=>Object.assign([...r],{4:kind})):[p]).map(p=>({...p,
           cover:p.cover?.length?{...area(p.cover.map(r=>shape(r,100))),plain:true}:null,
           realms:p.realms.map(([en,de,lon,lat,kind,tint,rings])=>{
             const shapes=rings.map(r=>shared?shared[r]:shape(r,1000))
@@ -68,17 +70,22 @@ export function empireMap(draw,folder,usual,look=byzantine){
   }
   // Exact borders of one period. Neighbours share their lines, and ~n runs line n backwards.
   function sharpen(period){
+    // Periods that only differ in the classes of their realms share a file.
+    const same=map.periods.filter(p=>p.year===period.year)
     if(period.asked)return
-    period.asked=true
+    for(const p of same)p.asked=true
     read(folder+'/'+period.year).then(data=>{
       const lines=data.lines.map(line=>{
         let x=0,y=0
         return Array.from({length:line.length/2},(_,i)=>[(x+=line[i*2])/1000,(y+=line[i*2+1])/1000])
       })
       const back=lines.map(line=>[...line].reverse())
-      data.realms.forEach((rings,i)=>{period.realms[i].fine=rings.map(ring=>course(ring.flatMap(n=>n<0?back[~n]:lines[n])))})
+      data.realms.forEach((rings,i)=>{
+        const fine=rings.map(ring=>course(ring.flatMap(n=>n<0?back[~n]:lines[n])))
+        for(const p of same)p.realms[i].fine=fine
+      })
       draw()
-    }).catch(()=>{period.asked=false})
+    }).catch(()=>{for(const p of same)p.asked=false})
   }
   // Among other maps a country shows its own lands only, when look.own is set. As a function of the class and
   // the period it leaves out what another map of these years draws.
@@ -213,7 +220,8 @@ export function empireMap(draw,folder,usual,look=byzantine){
     if(size>7&&size<160)realms(false)
     if(towned)towns(2,3)
     // The year of the borders, because they stand for a longer time.
-    const text=(german?'Grenzen um ':'Borders around ')+dated(period.year,german)
+    const faith=look.faith?(german?'Kirchen ':'Churches in ')+Math.min(period.last,Math.max(period.first,view.years?.[1]??usual))+' · ':''
+    const text=faith+(german?'Grenzen um ':'Borders around ')+dated(period.year,german)
     ctx.font=`italic 13px ${serif}`;ctx.textAlign='left'
     const wide=ctx.measureText(text).width,box=[w/2-wide/2-4,h-30,w/2+wide/2+4,h-10]
     if(!view.together&&free(boxes,box)){boxes.push(box);write(ctx,text,w/2-wide/2,h-20,ink.text,ink.halo)}
