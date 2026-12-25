@@ -8,6 +8,7 @@ SOURCES holds
 
 Each realm has the years in which the map shows it. Realms that the source lacks were drawn by hand
 as approximate heartlands. Points count from the one before, in 1/1000 of a degree.
+detail.json has the rings of the realms for close views. They reach out to sea, where the coast of src/shore.js cuts them.
 """
 import json,sys
 from pathlib import Path
@@ -183,6 +184,7 @@ Hausa cities|Hausa-Städte|8,12.4|1000 1804
 '''
 
 land=unary_union([shape(f['geometry']).buffer(0).intersection(box(-19,-36,56,33)) for f in json.load(open(source/'ne_10m_land.geojson'))['features']])
+inland=shapely.simplify(land,.005).buffer(-.02)
 wanted={(n,int(y)) for line in realms.strip().splitlines() if '@' in line for n,y in [line.split('|')[6].split('@')]}
 found={}
 for f in json.load(open(source/'cliopatria.geojson'))['features']:
@@ -227,10 +229,13 @@ for line in realms.strip().splitlines():
         # Rough coasts of the source reach to the real shore.
         area=unary_union([area,area.buffer(.35).difference(area).intersection(land.boundary.buffer(.35))])
     else:area=curve(pairs(outline))
+    # The strip along the coast between this area and the open sea.
+    strip=area.buffer(.15).difference(inland)
     area=shapely.simplify(area.intersection(land),.02)
+    seaward=shapely.simplify(area.union(strip.intersection(area.buffer(.15))),.02)
     x,y=map(float,at.split(','))
     if not area.buffer(.3).contains(shapely.Point(x,y)):print('label outside',en,first)
-    data['realms'].append([en,de,int(first),int(last),x,y,int(tint),int(phase=='p'),rings(area)])
+    data['realms'].append([en,de,int(first),int(last),x,y,int(tint),int(phase=='p'),rings(area),rings(seaward)])
 # Every capital must lie in its realm.
 seats='''Kush:Napata,Meroë,Naqa
 Aksum:Aksum,Adulis,Yeha
@@ -286,6 +291,8 @@ for line in trade.strip().splitlines():
 for line in regions.strip().splitlines():
     en,de,at,years=line.split('|')
     data['regions'].append([en,de,*map(float,at.split(',')),*map(int,years.split())])
+detail=[r.pop() for r in data['realms']]
+(out/'detail.json').write_text(json.dumps(dict(realms=detail),separators=(',',':'))+'\n')
 text=json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
 (out/'map.json').write_text(text)
 print(*(f'{len(v)} {k}' for k,v in data.items()),len(text)//1024,'KB')

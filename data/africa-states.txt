@@ -1,0 +1,324 @@
+# States and colonies of Africa from 1800 to today, for scripts/africastates.py, which explains the areas.
+# first last|English|German|tint|longitude,latitude of the name or empty|area. A later line lies over the earlier ones.
+# Tint: B Britain, F France, P Portugal, S Spain, G Germany, I Italy, K Belgium, N Netherlands, O Ottoman Empire and Egypt, E African state, D disputed
+
+# African states before the partition
+1800 1849|Kingdom of Kongo|Königreich Kongo|E||#Kingdom_of_Kongo
+1800 1889|Lunda Empire|Lunda-Reich|E||~Kingdom_of_Lunda
+1800 1909|Wadai|Wadai|E||~Wadai_Empire
+1800 1893|Bornu|Bornu|E||~Bornu_Empire
+1805 1902|Sokoto Caliphate|Kalifat von Sokoto|E||~Sokoto_Caliphate
+1800 1874|Darfur|Darfur|E||~Sultanate_of_Darfur
+1800 1820|Funj Sultanate|Funj-Sultanat|E||~Funj_Sultanate
+1800 1835|Oyo|Oyo|E||~Oyo_Empire
+1800 1895|Asante|Asante|E||~Ashanti_Empire
+1800 1893|Dahomey|Dahomey|E||#Kingdom_of_Dahomey
+1800 1896|Benin|Benin|E|5.8,6.6|@benin
+1800 1818|Bamana Empire|Bambara-Reich|E||~Bamana_Empire
+1820 1861|Massina|Massina|E||~Massina_Empire
+1800 1859|Futa Toro|Futa Toro|E||#Imamate_of_Futa_Toro
+1800 1889|Jolof|Jolof|E||#Kingdom_of_Jolof
+1800 1854|Waalo|Waalo|E||#Kingdom_of_Waalo
+1800 1885|Cayor|Kajoor|E||#Kingdom_of_Cayor
+1800 1873|Baol|Baol|E||#Kingdom_of_Baol
+1800 1886|Sine|Sine|E||#Kingdom_of_Sine
+1800 1886|Saloum|Saloum|E||#Kingdom_of_Saloum
+1800 1884|Bundu|Bundu|E||#Bundu
+1800 1887|Wuli|Wuli|E||#Kingdom_of_Wuli
+1800 1889|Rwanda|Ruanda|E||#Kingdom_of_Rwanda
+1800 1889|Burundi|Burundi|E||#Kingdom_of_Burundi
+1800 1860|Shilluk Kingdom|Schilluk-Königreich|E||#Shilluk_Kingdom
+1830 1911|Dar al-Kuti|Dar al-Kuti|E||#Sultanate_of_Dar_al_Kuti
+1800 1895|Imerina|Imerina|E||~Merina_Kingdom
+1800 1888|Majeerteen Sultanate|Majerteen-Sultanat|E||#Majeerteen_Sultanate
+1878 1888|Sultanate of Hobyo|Sultanat Hobyo|E||#Sultanate_of_Hobyo
+1800 1889|Oman and Zanzibar|Oman und Sansibar|E|38.8,-5.2|~Sultanate_of_Oman ~Omani_Slave_Coast ~Sultanate_of_Zanzibar
+1800 1899|Ethiopia|Äthiopien|E|38.4,10.6|~Ethiopian_Empire
+1900 1907|Ethiopia|Äthiopien|E|39.2,8.6|#Ethiopian_Empire
+1908 1935|Ethiopia|Äthiopien|E|39.2,8.6|#Ethiopian_Empire ETH
+1800 1901|Morocco|Marokko|E|-6,31.8|~Sharifian_Empire&MAR
+1902 1911|Morocco|Marokko|E|-6,31.8|MAR -@sahara -@tarfaya
+1816 1819|Zulu Kingdom|Zulu-Königreich|E||~Zululand@1820
+1820 1886|Zulu Kingdom|Zulu-Königreich|E||~Zululand
+1822 1867|Basotho Kingdom|Königreich der Basotho|E||LSO
+1815 1893|Swazi Kingdom|Königreich der Swazi|E||SWZ
+1800 1884|Thembuland|Thembuland|E||#Thembuland
+1800 1884|Gcalekaland|Gcalekaland|E||#Galekaland
+1800 1893|Mpondoland|Mpondoland|E||#Mpondoland
+1800 1870|Griqualand West|Griqualand-West|E||#Griqualand_West
+1840 1892|Ndebele Kingdom|Königreich der Ndebele|E|28.6,-19.6|#Matabeleland_Protectorate
+
+# North Africa
+1800 1829|Regency of Algiers|Regentschaft Algier|O||~Regency_of_Algiers
+1800 1880|Beylik of Tunis|Beylik von Tunis|O||TUN
+1800 1911|Tripolitania|Tripolitanien|O|15,31|~Karamanli_Dynasty&LBY ~Ottoman_Tripolitania&LBY
+1800 1804|Ottoman Egypt|Osmanisches Ägypten|O|30,27|~Ottoman_Empire&EGY ~French_Consulate&EGY
+1805 1865|Egypt under Muhammad Ali’s dynasty|Ägypten unter der Dynastie Muhammad Alis|O|30,27|~Muhammad_Ali_Dynasty&EGY+SDN+SDS+ERI
+1866 1881|Khedivate of Egypt|Khedivat Ägypten|O|30,27|~Khedivate_of_Egypt&EGY+SDN+SDS+ERI+SOL+DJI EGY
+1882 1884|Egyptian Sudan|Ägyptischer Sudan|O|31.5,15|~Khedivate_of_Egypt&SDN+SDS+ERI+SOL+DJI
+1885 1889|Mahdist State|Mahdi-Staat|E|31.5,15|~Mahdist_State@1890&SDN+SDS
+1890 1898|Mahdist State|Mahdi-Staat|E|31.5,15|~Mahdist_State&SDN+SDS
+1882 1913|Egypt (British occupation)|Ägypten (britische Besatzung)|B|29.5,26.6|EGY
+1914 1921|Sultanate of Egypt|Sultanat Ägypten|B|29.5,26.6|#Sultanate_of_Egypt
+1922 1952|Kingdom of Egypt|Königreich Ägypten|E|29.5,26.6|#Kingdom_of_Egypt
+1953 2026|Egypt|Ägypten|E|29.5,26.6|EGY
+1967 1981|Sinai (Israeli occupation)|Sinai (israelisch besetzt)|D|33.8,29.6|#Sinai
+1899 1955|Anglo-Egyptian Sudan|Anglo-Ägyptischer Sudan|B|30.3,13.6|#Anglo-Egyptian_Sudan
+1899 1915|Darfur|Darfur|E|24.7,13.4|@darfur
+1956 2010|Sudan|Sudan|E|30,13.8|SDN SDS
+2011 2026|Sudan|Sudan|E|30,15.6|SDN
+2011 2026|South Sudan|Südsudan|E||SDS
+1830 1901|French Algeria|Französisch-Algerien|F|2.8,34.6|~French_Algeria&DZA ~French_Africa&DZA
+1902 1961|Algeria|Algerien|F|2.6,28.2|DZA
+1962 2026|Algeria|Algerien|E|2.6,28.2|DZA
+1881 1955|Tunisia|Tunesien|F||TUN
+1956 2026|Tunisia|Tunesien|E||TUN
+1912 1955|French Morocco|Französisch-Marokko|F|-6,31.8|MAR -@sahara -@tarfaya -@rif
+1956 1957|Morocco|Marokko|E|-6,31.8|MAR -@sahara -@tarfaya -@ifni
+1958 2026|Morocco|Marokko|E|-6,31.8|MAR -@sahara
+1912 1955|Spanish Morocco|Spanisch-Marokko|S||@rif
+1924 1955|Tangier|Tanger|D||@tangier
+1884 1903|Río de Oro|Río de Oro|S||#Colony_of_the_Rio_de_Oro&SAH+MRT+MAR
+1904 1975|Spanish Sahara|Spanisch-Sahara|S|-13,24.6|SAH
+1912 1957|Tarfaya Strip|Tarfaya-Streifen|S||@tarfaya
+1934 1968|Ifni|Ifni|S||@ifni
+1969 2026|Morocco|Marokko|E|-6,31.8|@ifni
+1976 2026|Western Sahara (disputed)|Westsahara (umstritten)|D|-13,24.6|SAH
+1976 1978|Tiris al-Gharbiyya (Mauritania)|Tiris al-Gharbiyya (Mauretanien)|D|-14.6,22.4|@tiris
+1912 1933|Italian Tripolitania and Cyrenaica|Italienisch-Tripolitanien und Cyrenaika|I|17.5,27.6|#Italian_Tripolitania #Italian_Cyrenaica
+1934 1942|Italian Libya|Italienisch-Libyen|I|17.5,27.6|#Italian_Libya
+1943 1950|Tripolitania and Cyrenaica (British)|Tripolitanien und Cyrenaika (britisch)|B|19.5,29.6|#Italian_Libya
+1943 1950|Fezzan (French)|Fessan (französisch)|F||#Fezzan-Ghadames_Military_Territory
+1951 2026|Libya|Libyen|E|17.5,27.2|LBY
+
+# West Africa
+1800 1816|Senegal posts|Handelsposten am Senegal|F||@saintlouis
+1817 1889|Senegal|Senegal|F|-15.6,16.2|@saintlouis ~French_Africa&SEN+MRT
+1890 1959|Senegal|Senegal|F||SEN
+1960 2026|Senegal|Senegal|E||SEN
+1816 1887|Gambia|Gambia|B||@bathurst
+1888 1964|Gambia|Gambia|B||GMB
+1965 2026|The Gambia|Gambia|E||GMB
+1800 1878|Portuguese Guinea|Portugiesisch-Guinea|P||~Portuguese_Empire&GNB ~Kingdom_of_Portugal&GNB
+1879 1973|Portuguese Guinea|Portugiesisch-Guinea|P||#Portuguese_Guinea&GNB+SEN+GIN
+1974 2026|Guinea-Bissau|Guinea-Bissau|E||GNB
+1800 1974|Cape Verde|Kap Verde|P||CPV
+1975 2026|Cape Verde|Kap Verde|E||CPV
+1882 1890|Southern Rivers|Rivières du Sud|F||#Southern_Rivers
+1891 1957|French Guinea|Französisch-Guinea|F||GIN
+1958 2026|Guinea|Guinea|E||GIN
+1800 1895|Sierra Leone Colony|Kolonie Sierra Leone|B||@freetown
+1896 1960|Sierra Leone|Sierra Leone|B||SLE
+1961 2026|Sierra Leone|Sierra Leone|E||SLE
+1822 1846|Liberia (American settlement)|Liberia (amerikanische Siedlung)|E||@monrovia
+1847 2026|Liberia|Liberia|E||LBR
+1880 1898|French Sudan|Französisch-Sudan|F||~French_Africa&MLI
+1899 1903|French Sudan|Französisch-Sudan|F|-4,16.4|MLI
+1893 1959|Ivory Coast|Elfenbeinküste|F|-5.6,7.6|CIV
+1960 2026|Ivory Coast|Elfenbeinküste|E|-5.6,7.6|CIV
+1896 1903|French Upper Volta|Französisch-Obervolta|F||BFA
+1904 1918|Upper Senegal and Niger|Obersenegal und Niger|F|-3.2,15.6|MLI BFA
+1919 1943|French Sudan|Französisch-Sudan|F|-3.6,16.6|#French_Sudan@1930 MLI
+1944 1959|French Sudan|Französisch-Sudan|F|-2,17.6|MLI
+1960 2026|Mali|Mali|E|-2,17.6|MLI
+1919 1931|Upper Volta|Obervolta|F||BFA
+1932 1946|Ivory Coast|Elfenbeinküste|F|-5.6,7.6|BFA
+1932 1946|French Sudan|Französisch-Sudan|F|-3.6,16.6|@volta-sudan
+1932 1946|Niger|Niger|F|9,17.2|@volta-niger
+1947 1959|Upper Volta|Obervolta|F||BFA
+1960 1983|Upper Volta|Obervolta|E||BFA
+1984 2026|Burkina Faso|Burkina Faso|E||BFA
+1904 1919|Mauritania|Mauretanien|F|-11.6,19.8|MRT -@hodh
+1920 1943|Mauritania|Mauretanien|F|-11.6,19.8|MRT -@hodh
+1904 1918|Upper Senegal and Niger|Obersenegal und Niger|F|-3.2,15.6|@hodh
+1919 1943|French Sudan|Französisch-Sudan|F|-3.6,16.6|@hodh
+1944 1959|Mauritania|Mauretanien|F|-10.4,19.8|MRT
+1960 2026|Mauritania|Mauretanien|E|-10.4,19.8|MRT
+1900 1910|Zinder Military Territory|Militärterritorium Zinder|F|9,17.2|~French_Africa&NER
+1911 1921|Niger Military Territory|Militärterritorium Niger|F|9,17.2|NER
+1922 1959|Niger|Niger|F|9,17.2|NER
+1960 2026|Niger|Niger|E|9,17.2|NER
+1800 1871|Dutch Gold Coast|Niederländische Goldküste|N||#Dutch_Gold_Coast
+1800 1849|Danish Gold Coast|Dänische Goldküste|D||#Danish_Gold_Coast
+1821 1900|Gold Coast|Goldküste|B||#Gold_Coast_Colony
+1896 1900|Asante (British)|Asante (britisch)|B||~Ashanti_Empire@1896
+1901 1956|Gold Coast|Goldküste|B||GHA -#British_Togoland
+1957 2026|Ghana|Ghana|E||GHA
+1884 1913|Togoland|Togo|G||#Togoland_Protectorate
+1914 1956|British Togoland|Britisch-Togoland|B||#British_Togoland
+1914 1959|French Togoland|Französisch-Togo|F||TGO
+1960 2026|Togo|Togo|E||TGO
+1894 1959|French Dahomey|Französisch-Dahomey|F||BEN
+1960 1974|Dahomey|Dahomey|E||BEN
+1975 2026|Benin|Benin|E||BEN
+1861 1899|Lagos Colony|Kolonie Lagos|B||#Lagos_Colony&NGA
+1884 1892|Oil Rivers Protectorate|Protektorat Ölflüsse|B||#Oil_Rivers_Protectorate&NGA
+1893 1899|Niger Coast Protectorate|Protektorat Nigerküste|B||#Niger_Coast_Protectorate&NGA
+1897 1899|Niger Coast Protectorate|Protektorat Nigerküste|B||@benin&NGA
+1900 1905|Lagos Colony|Kolonie Lagos|B||NGA
+1900 1913|Northern Nigeria|Nordnigeria|B|8.5,11|#Northern_Nigeria_Protectorate&NGA
+1900 1913|Southern Nigeria|Südnigeria|B|5.8,6.6|@calabar&NGA
+1900 1913|Southern Nigeria|Südnigeria|B|5.8,6.6|#Southern_Nigeria_Protectorate&NGA
+1906 1913|Southern Nigeria|Südnigeria|B|5.8,6.6|#Colony_and_Protectorate_of_Southern_Nigeria&NGA
+1914 1959|Nigeria|Nigeria|B|7.9,9.6|NGA -#British_Cameroons
+1960 1960|Nigeria|Nigeria|E|7.9,9.6|NGA -#British_Cameroons
+1961 2026|Nigeria|Nigeria|E|7.9,9.6|NGA
+1967 1969|Biafra|Biafra|D||#Biafra
+
+# Central Africa
+1884 1910|Kamerun|Kamerun|G|12.6,5.4|#German_Cameroon@1900
+1911 1915|Kamerun|Kamerun|G|12.6,5.4|#German_Cameroon@1913
+1916 1959|French Cameroon|Französisch-Kamerun|F|12.9,5.4|#French_Cameroon
+1916 1960|British Cameroons|Britisch-Kamerun|B|9.6,5.6|#British_Cameroons
+1960 1960|Cameroon|Kamerun|E|12.9,5.4|#French_Cameroon
+1961 2026|Cameroon|Kamerun|E|12.6,5.4|CMR
+1842 1845|French Gabon|Französisch-Gabun|F||~French_Africa@1846&GAB+COG
+1846 1884|French Gabon|Französisch-Gabun|F||~French_Africa&GAB+COG
+1882 1902|French Congo|Französisch-Kongo|F|14.6,-.6|COG GAB
+1894 1902|French Congo|Französisch-Kongo|F|14.6,-.6|CAF -#Sultanate_of_Dar_al_Kuti
+1903 1959|Gabon|Gabun|F||GAB -#German_Cameroon
+1916 1959|Gabon|Gabun|F||GAB
+1903 1910|Middle Congo|Mittelkongo|F|15.6,-.6|COG
+1911 1915|Middle Congo|Mittelkongo|F|15.6,-.6|COG -#German_Cameroon@1913
+1916 1959|Middle Congo|Mittelkongo|F|15.6,-.6|COG
+1903 1910|Ubangi-Shari|Ubangi-Schari|F||CAF -#Sultanate_of_Dar_al_Kuti
+1911 1915|Ubangi-Shari|Ubangi-Schari|F||CAF -#German_Cameroon@1913
+1916 1959|Ubangi-Shari|Ubangi-Schari|F||CAF
+1900 1909|Chad|Tschad|F|18.6,14.6|TCD -~Wadai_Empire
+1910 1910|Chad|Tschad|F|18.6,14.6|TCD
+1911 1915|Chad|Tschad|F|18.6,14.6|TCD #French_Territory_of_Chad@1913&CMR -#German_Cameroon@1913
+1916 1959|Chad|Tschad|F|18.6,14.6|TCD
+1960 2026|Gabon|Gabun|E||GAB
+1960 2026|Congo|Kongo|E|15.6,-.6|COG
+1960 2026|Central African Republic|Zentralafrikanische Republik|E||CAF
+1960 2026|Chad|Tschad|E|18.6,14.6|TCD
+1800 1899|Spanish Guinea|Spanisch-Guinea|S||#Spanish_Possessions_on_the_Gulf_of_Guinea #Spanish_Posessions_on_the_Gulf_of_Guinea
+1900 1967|Spanish Guinea|Spanisch-Guinea|S||GNQ
+1968 2026|Equatorial Guinea|Äquatorialguinea|E||GNQ
+1800 1974|São Tomé and Príncipe|São Tomé und Príncipe|P||STP
+1975 2026|São Tomé and Príncipe|São Tomé und Príncipe|E||STP
+1885 1893|Congo Free State|Kongo-Freistaat|K|23.6,-2.6|COD&~Belgian_Congo #Congo_Free_State@1890&COD
+1894 1907|Congo Free State|Kongo-Freistaat|K|23.6,-2.6|COD
+1908 1959|Belgian Congo|Belgisch-Kongo|K|23.6,-2.6|COD
+1894 1909|Lado Enclave|Lado-Enklave|K||#Lado_Enclave
+1960 1970|Congo (Léopoldville, later Kinshasa)|Kongo (Léopoldville, später Kinshasa)|E|23.6,-2.6|COD
+1971 1996|Zaire|Zaire|E|23.6,-2.6|COD
+1997 2026|Democratic Republic of the Congo|Demokratische Republik Kongo|E|23.6,-2.6|COD
+1800 1884|Portuguese Angola|Portugiesisch-Angola|P||~Portuguese_Empire&AGO+COG+COD ~Kingdom_of_Portugal&AGO
+1885 1904|Portuguese Angola|Portugiesisch-Angola|P|17.4,-12|~Kingdom_of_Portugal&AGO
+1905 1974|Portuguese Angola|Portugiesisch-Angola|P|17.4,-12|AGO
+1975 2026|Angola|Angola|E|17.4,-12|AGO
+
+# East Africa and the islands
+1890 1935|Eritrea|Eritrea|I|38.4,15.8|ERI
+1936 1940|Italian East Africa|Italienisch-Ostafrika|I|40,8.6|ETH ERI SOM
+1941 1951|Eritrea (British)|Eritrea (britisch)|B|38.4,15.8|ERI
+1941 1951|Ethiopia|Äthiopien|E|39.2,8.6|ETH
+1952 1961|Ethiopia with federated Eritrea|Äthiopien mit Eritrea in Föderation|E|39.2,8.6|ETH ERI
+1962 1992|Ethiopia|Äthiopien|E|39.2,8.6|ETH ERI
+1993 2026|Ethiopia|Äthiopien|E|39.2,8.6|ETH
+1993 2026|Eritrea|Eritrea|E|38.4,15.8|ERI
+1884 1895|Obock|Obock|F||#Obock_Colony #Obock_and_Protectorates_of_the_Somali_Coast_and_Dankils_Countries&DJI
+1896 1966|French Somaliland|Französisch-Somaliland|F||DJI
+1967 1976|French Afars and Issas|Französisches Afar- und Issa-Territorium|F||DJI
+1977 2026|Djibouti|Dschibuti|E||DJI
+1884 1959|British Somaliland|Britisch-Somaliland|B||SOL
+1889 1924|Italian Somaliland|Italienisch-Somaliland|I|46.4,4.6|SOM -#Trans-Juba
+1925 1935|Italian Somaliland|Italienisch-Somaliland|I|45.6,4|SOM
+1941 1949|Somalia (British)|Somalia (britisch)|B|45.6,4|SOM
+1950 1959|Somalia (Italian trust territory)|Somalia (italienisches Treuhandgebiet)|I|45.6,4|SOM
+1960 2026|Somalia|Somalia|E|45.6,4|SOM SOL
+1991 2026|Somaliland (not recognized)|Somaliland (nicht anerkannt)|D||SOL
+1888 1919|British East Africa|Britisch-Ostafrika|B|37.8,.8|KEN
+1888 1924|British East Africa|Britisch-Ostafrika|B|37.8,.8|#Trans-Juba
+1894 1961|Uganda|Uganda|B||UGA -#Lado_Enclave
+1902 1925|Uganda|Uganda|B||#Protectorate_of_Uganda@1920&KEN
+1914 1961|Uganda|Uganda|B||UGA
+1920 1962|Kenya|Kenia|B|37.8,.8|KEN -#Protectorate_of_Uganda@1920
+1926 1962|Kenya|Kenia|B|37.8,.8|KEN
+1962 2026|Uganda|Uganda|E||UGA
+1963 2026|Kenya|Kenia|E|37.8,.8|KEN
+1885 1915|German East Africa|Deutsch-Ostafrika|G|34.8,-6.2|TZA -@zanzibar
+1890 1915|German East Africa|Deutsch-Ostafrika|G|34.8,-6.2|RWA BDI
+1916 1961|Ruanda-Urundi|Ruanda-Urundi|K||RWA BDI
+1962 2026|Rwanda|Ruanda|E||RWA
+1962 2026|Burundi|Burundi|E||BDI
+1916 1919|German East Africa (British occupation)|Deutsch-Ostafrika (britisch besetzt)|B|34.8,-6.2|TZA -@zanzibar
+1920 1960|Tanganyika|Tanganjika|B|34.8,-6.2|TZA -@zanzibar
+1961 1963|Tanganyika|Tanganjika|E|34.8,-6.2|TZA -@zanzibar
+1890 1962|Zanzibar|Sansibar|B||@zanzibar
+1963 1963|Zanzibar|Sansibar|E||@zanzibar
+1964 2026|Tanzania|Tansania|E|34.8,-6.2|TZA
+1896 1959|Madagascar|Madagaskar|F|46.6,-19.4|MDG
+1960 2026|Madagascar|Madagaskar|E|46.6,-19.4|MDG
+1843 1885|Mayotte|Mayotte|F||MYT
+1886 1974|Comoros|Komoren|F||COM MYT
+1975 2026|Comoros|Komoren|E||COM
+1975 2026|Mayotte (France)|Mayotte (Frankreich)|F||MYT
+1800 2026|Réunion|Réunion|F||REU
+1800 1809|Isle de France|Isle de France|F||MUS
+1810 1967|Mauritius|Mauritius|B||MUS
+1968 2026|Mauritius|Mauritius|E||MUS
+1800 1813|Seychelles|Seychellen|F||SYC
+1814 1975|Seychelles|Seychellen|B||SYC
+1976 2026|Seychelles|Seychellen|E||SYC
+
+# Southern Africa
+1800 1885|Portuguese Mozambique|Portugiesisch-Mosambik|P||~Portuguese_Empire&MOZ ~Kingdom_of_Portugal&MOZ
+1886 1890|Portuguese Mozambique|Portugiesisch-Mosambik|P|37.6,-15|~Kingdom_of_Portugal&MOZ
+1891 1974|Portuguese Mozambique|Portugiesisch-Mosambik|P|37.6,-15|MOZ
+1975 2026|Mozambique|Mosambik|E|37.6,-15|MOZ
+1891 1906|British Central Africa|Britisch-Zentralafrika|B||MWI
+1907 1963|Nyasaland|Njassaland|B||MWI
+1964 2026|Malawi|Malawi|E||MWI
+1891 1899|Zambezia (British South Africa Company)|Sambesia (Britische Südafrika-Gesellschaft)|B|27.4,-13.8|ZMB
+1900 1910|Barotziland-North-Western Rhodesia|Barotseland-Nordwest-Rhodesien|B|25.4,-14.8|ZMB
+1900 1910|North-Eastern Rhodesia|Nordost-Rhodesien|B||#North_Eastern_Rhodesia&ZMB
+1911 1963|Northern Rhodesia|Nordrhodesien|B|27.4,-13.8|ZMB
+1964 2026|Zambia|Sambia|E|27.4,-13.8|ZMB
+1890 1892|Mashonaland|Maschonaland|B||#Mashonaland_Protectorate&ZWE
+1893 1894|Matabeleland and Mashonaland|Matabeleland und Maschonaland|B|29.8,-19|ZWE
+1895 1922|Southern Rhodesia (British South Africa Company)|Südrhodesien (Britische Südafrika-Gesellschaft)|B|29.8,-19|ZWE
+1923 1964|Southern Rhodesia|Südrhodesien|B|29.8,-19|ZWE
+1965 1979|Rhodesia (not recognized)|Rhodesien (nicht anerkannt)|D|29.8,-19|ZWE
+1980 2026|Zimbabwe|Simbabwe|E|29.8,-19|ZWE
+1885 1889|Bechuanaland Protectorate|Protektorat Betschuanaland|B|23.8,-23.4|#Bechuanaland_Protectorate@1886&BWA
+1890 1965|Bechuanaland|Betschuanaland|B|23.8,-22.2|BWA
+1966 2026|Botswana|Botswana|E|23.8,-22.2|BWA
+1884 1914|German South West Africa|Deutsch-Südwestafrika|G|17,-22.4|NAM -@walvis
+1915 1989|South West Africa (under South Africa)|Südwestafrika (unter Südafrika)|D|17,-22.4|NAM -@walvis
+1990 2026|Namibia|Namibia|E|17,-22.4|NAM
+1800 1802|Cape Colony|Kapkolonie|B||~British_Cape_Colony&ZAF+LSO
+1803 1805|Cape Colony (Batavian Republic)|Kapkolonie (Batavische Republik)|N||~British_Cape_Colony@1802&ZAF+LSO
+1806 1846|Cape Colony|Kapkolonie|B||~British_Cape_Colony&ZAF+LSO
+1847 1909|Cape Colony|Kapkolonie|B|22.6,-31.4|#Cape_Colony&ZAF
+1822 1867|Basotho Kingdom|Königreich der Basotho|E||LSO
+1836 1847|Winburg|Winburg|E||#Winburg&ZAF
+1839 1842|Natalia Republic|Republik Natalia|E||#Natalia_Republic&ZAF
+1843 1909|Natal|Natal|B||#Colony_of_Natal&ZAF
+1848 1853|Orange River Sovereignty|Oranjefluss-Souveränität|B||#Orange_River_Sovereignty&ZAF
+1854 1899|Orange Free State|Oranje-Freistaat|E||#Orange_Free_State&ZAF
+1852 1876|South African Republic|Südafrikanische Republik|E|28.6,-24.8|#South_African_Republic&ZAF
+1877 1880|Transvaal (British)|Transvaal (britisch)|B|28.6,-24.8|#Transvaal_Colony&ZAF
+1881 1899|South African Republic|Südafrikanische Republik|E|28.6,-24.8|#South_African_Republic&ZAF
+1871 1879|Griqualand West|Griqualand-West|B||#Griqualand_West&ZAF
+1882 1884|Stellaland and Goshen|Stellaland und Goosen|E||#Republic_of_Stellaland&ZAF #State_of_Goshen&ZAF
+1885 1894|British Bechuanaland|Britisch-Betschuanaland|B||#British_Bechuanaland&ZAF
+1884 1887|New Republic|Nieuwe Republiek|E||#Nieuwe_Republiek&ZAF
+1887 1896|Zululand (British)|Zululand (britisch)|B||~Zululand&ZAF
+1900 1909|Orange River Colony|Oranjefluss-Kolonie|B||#Orange_River_Colony&ZAF
+1900 1909|Transvaal|Transvaal|B|28.6,-24.8|#Transvaal_Colony&ZAF
+1910 1930|Union of South Africa|Südafrikanische Union|B|24,-30.4|ZAF
+1931 1960|Union of South Africa|Südafrikanische Union|E|24,-30.4|ZAF
+1961 2026|South Africa|Südafrika|E|24,-30.4|ZAF
+1868 1965|Basutoland|Basutoland|B||LSO
+1966 2026|Lesotho|Lesotho|E||LSO
+1894 1899|Swaziland (under the South African Republic)|Swasiland (unter der Südafrikanischen Republik)|D||SWZ
+1900 1967|Swaziland|Swasiland|B||SWZ
+1968 2017|Swaziland|Swasiland|E||SWZ
+2018 2026|Eswatini|Eswatini|E||SWZ
+1878 1909|Walvis Bay|Walfischbucht|B||@walvis
+1910 1913|Anglo-Egyptian Sudan|Anglo-Ägyptischer Sudan|B|30.3,13.6|#Lado_Enclave
+1910 1993|Walvis Bay (South Africa)|Walfischbucht (Südafrika)|D||@walvis
+1860 2026|Ceuta|Ceuta|S|-5.32,35.89|@ceuta
+1862 2026|Melilla|Melilla|S|-2.95,35.29|@melilla

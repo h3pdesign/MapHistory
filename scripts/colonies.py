@@ -10,7 +10,8 @@ SOURCES holds
 The map takes the British Empire from public/empire, and Spain, Portugal and the Netherlands until 1800 from
 public/expansion, see PARTS. src/colonialMap.js joins them. This script adds everything else.
 Lands that grew step by step follow Cliopatria for one year in each period of GROWTH. Elsewhere the borders of
-today stand for the colonies that became these countries, with the years in LANDS.
+today stand for the colonies that became these countries, with the years in LANDS. Africa since 1800 comes from
+public/africastates, so run africastates.py first.
 """
 import json
 import sys
@@ -19,7 +20,7 @@ import shapefile
 import shapely
 from shapely.geometry import Polygon,box,shape
 from shapely.ops import unary_union
-from colonial import build,fields,polities
+from colonial import africa,build,fields,polities
 from sealanes import way
 
 root=Path(__file__).resolve().parents[1]
@@ -51,14 +52,9 @@ F|Saint Pierre and Miquelon|1816|2026
 F|Saint Martin|1648|2026
 F|Saint Barthelemy|1648|1783
 F|Saint Barthelemy|1878|2026
-F|Reunion|1665|2026
-F|Mauritius|1715|1809
-F|Seychelles|1756|1813
-F|Mayotte|1843|2026
-F|Comoros|1886|1974
-F|Djibouti|1884|1976
-F|Madagascar|1895|1959
-F|Algeria|1960|1961
+F|Reunion|1665|1799
+F|Mauritius|1715|1799
+F|Seychelles|1756|1799
 F|Laos+Cambodia|1940|1952
 F|Vietnam|1940|1953
 F|Syria+Lebanon|1920|1942
@@ -71,12 +67,6 @@ G|Federated States of Micronesia+Palau+Northern Mariana Islands|1899|1913
 G|Marshall Islands|1885|1913
 G|Nauru|1888|1913
 G|Samoa|1900|1913
-K|Rwanda+Burundi|1916|1961
-K|Democratic Republic of the Congo|1911|1959
-I|Eritrea|1890|1940
-I|Ethiopia|1936|1940
-I|Somalia+Puntland|1905|1940
-I|Somalia+Puntland|1950|1959
 D|Greenland|1721|2026
 D|Iceland|1415|1943
 D|Faroe Islands|1415|2026
@@ -84,11 +74,6 @@ D|United States Virgin Islands|1672|1916
 W|Saint Barthelemy|1784|1877
 N|Suriname|1816|1974
 N|Aruba+Curaçao+Caribbean Netherlands+Sint Maarten|1816|2026
-S|Western Sahara|1932|1975
-S|Equatorial Guinea|1932|1967
-P|Angola+Mozambique|1912|1974
-P|Guinea-Bissau|1912|1973
-P|Cabo Verde+São Tomé and Principe|1912|1974
 '''
 states=[]
 for row in LANDS.strip().splitlines():
@@ -110,37 +95,30 @@ states.append(('I',1912,1946,dodecanese,True))
 # Power, name in Cliopatria, area, countries that are cut out, last year, and the years taken from the source.
 # Each holds until the next one.
 world=box(-180,-60,180,84)
-# Without Spain and Portugal and their nearest islands, which belong to HOME, and without Timor.
-abroad=world.difference(unary_union([box(123,-10.5,127.5,-8),box(-10,36,5,44),box(-32,27.7,-13.3,40)]))
-africa=box(-19,-36,52,37.6)
-islands='Madagascar+Djibouti+Comoros+Mayotte+Mauritius+Seychelles+Reunion+Guinea-Bissau'
+# Without Spain and Portugal and their nearest islands, which belong to HOME, without Africa and Timor.
+abroad=world.difference(unary_union([box(123,-10.5,127.5,-8),box(-10,36,5,44),box(-32,27.7,-13.3,40),box(-26,-36,52,37.6)]))
+gold_coast=box(-4,4,2,8)
 GROWTH=[
     ('F','New France',box(-100,24,-50,62),'',1762,[1609,1612,1636,1645,1670,1677,1687,1700,1713,1721,1734,1752]),
-    ('F','French Africa',africa,islands,1957,[1846,1849,1856,1860,1870,1880,1885,1890,1895,1898,1900,1905,1911,1912,1916,1920,1956]),
-    ('F','French Algeria',africa,'',1845,[1830,1834,1840,1842]),
-    ('F','French Fifth Republic',africa,islands,1959,[1958]),
     ('F','French Indochina',box(95,5,112,25),'',1939,[1860,1866,1885,1890,1895,1905,1908]),
-    ('G','German Africa',africa,'',1917,[1885,1890,1895,1905,1911,1915,1916,1917]),
-    ('K','Belgian Congo',africa,'Rwanda+Burundi',1910,[1890,1895,1900]),
-    ('I','Italian Africa',box(8,18,26,34),'',1942,[1912,1920,1926,1930]),
-    ('I','Italian Africa',box(40.9,-2,52,12.2),'',1904,[1890,1895]),
-    ('D','Danish Gold Coast',africa,'',1849,[1659,1662,1734,1744]),
+    ('D','Danish Gold Coast',gold_coast,'',1849,[1659,1662,1734,1744]),
     ('W','New Sweden',world,'',1654,[1640]),
     ('R','Russian Empire',box(-180,50,-129.9,71.6),'',1866,[1799,1805,1821,1840,1850,1860]),
     ('S','(Spanish Empire)',abroad,'',1931,[1801,1803,1805,1809,1810,1811,1812,1814,1815,1818,1820,1821,1822,1823,1825,1826,1830,1885,1898,1900,1912,1922,1924,1926]),
     ('P','(Portuguese Empire)',abroad,'',1907,[1801,1809,1811,1815,1820,1822,1836,1856,1885,1890,1895]),
     ('P','(Portuguese Empire)',abroad,'',1911,[1908]),
     ('N','Dutch East Indies',world,'East Timor',1941,[1801,1803,1805,1809,1811,1814,1822,1824,1828,1834,1846,1849,1853,1857,1860,1862,1866,1873,1890,1895,1898,1905,1908,1914]),
-    ('N','Dutch Gold Coast',africa,'',1871,[1801,1853,1861]),
 ]
 for power,name,area,out,end,years in GROWTH:
     if out:area=area.difference(lands(out).buffer(.2))
     for i,year in enumerate(years):
         last=years[i+1]-1 if i+1<len(years) else end
         states.append((power,year,last,polity(name,year).intersection(area)))
-early=polity('German Africa',1885)
-states+=[('G',1884,1884,early.intersection(box(-1,-30,20,14))),('K',1885,1889,polity('Belgian Congo',1890)),('W',1638,1639,polity('New Sweden',1640)),
+states+=[('W',1638,1639,polity('New Sweden',1640)),
     ('F',1682,1762,polity('New France',1752).intersection(box(-100,24,-80,40)).difference(polity('New France',1677)))]
+
+# Africa since 1800, by africastates.py. The British lands there come with public/empire.
+states+=[(power,first,last,area,close) for power,_,first,last,area,close in africa() if power in 'FPSGIKN']
 
 # The powers themselves, in their borders of today. src/colonialMap.js leaves them out of the view of all maps.
 HOME='''

@@ -4,6 +4,7 @@ import {softEdge} from './softEdge.js'
 import {campaignMap} from './campaignMap.js'
 import {language} from './i18n.js'
 import {shore} from './shore.js'
+import {area} from './kingdomMap.js'
 
 // The states of one year with their lands and towns, below the routes of the armies of a war.
 //   realmsMap(draw,'northern')
@@ -21,6 +22,7 @@ import {shore} from './shore.js'
 //   places    [rank 0-3, longitude, latitude, English name, German name, c town, f fort, p pirate haven or w wreck].
 //             First and last year can follow
 //   shore     optional 1: the shapes of detail.json reach out to sea, and the coast of src/shore.js cuts them
+//   cover     optional rings of the area in which this map leads over the others of the same years, see periodMap.js
 //   key       optional [tint, English name, German name] for a key to the colours
 // scripts/northern.py is an example that builds these files.
 // Borders that follow the timeline: map.json has, in place of states, shapes and lands,
@@ -38,9 +40,10 @@ export function stageAt(stages,usual,years){
   if(!years||years[0]<=stages[0][1]&&years[1]>=stages.at(-1)[1])return stages.find(s=>s[0]===usual)
   return stages.findLast(s=>s[1]<=years[1])||stages[0]
 }
-// Set most to hide the routes while more campaigns than that are visible, see campaignMap.
-export function realmsMap(draw,folder,most){
-  const at=[0,0,0],campaigns=campaignMap(draw,folder,most)
+// Set most to hide the routes while more campaigns than that are visible, see campaignMap. Without routes another
+// map draws the campaigns.
+export function realmsMap(draw,folder,most,routes=true){
+  const nothing=()=>{},at=[0,0,0],campaigns=routes?campaignMap(draw,folder,most):{load:nothing,base:nothing,places:nothing,controls:nothing}
   const sheets=new Map()
   let map,sheet,loading,buttons=[]
   function shapes(data,unit){
@@ -78,7 +81,7 @@ export function realmsMap(draw,folder,most){
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(async([data])=>{
       const own={
-        shore:data.shore,tints:data.tints,key:data.key,stages:data.stages,usual:data.usual,own:data.own,
+        shore:data.shore,cover:data.cover&&area(data.cover.map(r=>shape(r,1000))),tints:data.tints,key:data.key,stages:data.stages,usual:data.usual,own:data.own,
         places:data.places.map(([rank,lon,lat,en,de,kind,since=-Infinity,until=Infinity])=>({rank,name:[en,de],kind,since,until,points:[lon,lat]}))
       }
       sheet=data.stages?await open(data.usual):Object.assign(unfold(data),{file:'detail'})
@@ -235,5 +238,5 @@ export function realmsMap(draw,folder,most){
     }
     campaigns.controls(host,api)
   }
-  return {load,base,places,controls}
+  return {load,base,places,controls,cover:()=>map?.cover}
 }
