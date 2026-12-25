@@ -397,8 +397,8 @@ def period(job):
     for reach in (.12,.4):
         for entry in areas:
             if entry[0] in drawn and entry[0][2]:continue
-            gain=entry[1].buffer(reach,quad_segs=2).intersection(open_,grid_size=1e-6)
-            open_=open_.difference(gain,grid_size=1e-6)
+            gain=unary_union(parts(entry[1].buffer(reach,quad_segs=2).intersection(open_,grid_size=1e-6)))
+            open_=unary_union(parts(open_.difference(gain,grid_size=1e-6)))
             entry[1]=entry[1].union(gain).buffer(.003,quad_segs=1).buffer(-.003,quad_segs=1)
     # Slits between the drawn borders and the rounder ones of the source.
     own=unary_union([a for l in drawn.values() for a in l]) if drawn else Polygon()

@@ -468,7 +468,7 @@ def period(job):
         if owner is not None and cell.area>.004:cells[owner].append(cell)
     done,rows,led=[],[],[]
     kept=[(label,unary_union(c)) for (label,_),c in zip(areas,cells) if c]
-    exact,wide=[dict(zip(kept_keys,shapely.coverage_simplify(list(shapes),t))) for kept_keys,shapes in [zip(*kept)] for t in (.003,.07)]
+    exact,wide=[dict(zip(kept_keys,shapely.coverage_simplify(list(shapes),t))) for kept_keys,shapes in [zip(*kept)] for t in (.003,.085)]
     for label,area in kept:
         near=area.buffer(.08)
         taken=collections.Counter(t for t,a in done if a.intersects(near))

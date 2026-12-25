@@ -419,7 +419,7 @@ def build(job):
         if piece.area < 1e-5: continue
         rim = piece.buffer(.01, quad_segs=1)
         near = [n for n, body in enumerate(bodies) if body.intersects(rim)]
-        if near: shares[max(near, key=lambda n: rim.intersection(shapely.clip_by_rect(bodies[n], *rim.bounds)).area)].append(piece.buffer(1e-4, quad_segs=1))
+        if near: shares[max(near, key=lambda n: shapely.intersection(rim, shapely.make_valid(shapely.clip_by_rect(bodies[n], *rim.bounds)), grid_size=1e-6).area)].append(piece.buffer(1e-4, quad_segs=1))
     for item, share in zip(wide, shares): item[1] = solid(unary_union(share))
     taken = Polygon()
     for item in wide:
