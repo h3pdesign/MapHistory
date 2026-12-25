@@ -33,10 +33,13 @@ enum AtlasData {
             AtlasData.file.voyages.first { $0.year==event.year && event.title[0].range(of:$0.words,options:.regularExpression) != nil }
         }
     }
-    private struct File:Decodable {let groups:[Group];let maps:[MapGroup];let closeUps:[[Double]];let voyages:[Hunt]}
-    private static let file:File=CollectionFiles.read("atlas") ?? File(groups:[Group(name:["",""],areas:[])],maps:[],closeUps:[],voyages:[])
+    /// What a colour of the Protestant and Catholic areas means. Several churches side by side have stripes instead.
+    struct Faith:Decodable {let kind:Int;let name:[String];let tone:String?}
+    private struct File:Decodable {let groups:[Group];let maps:[MapGroup];let closeUps:[[Double]];let voyages:[Hunt];let faiths:[Faith]}
+    private static let file:File=CollectionFiles.read("atlas") ?? File(groups:[Group(name:["",""],areas:[])],maps:[],closeUps:[],voyages:[],faiths:[])
 
     static let groups=file.groups
+    static var faiths:[Faith] {file.faiths}
     static var hunts:[Hunt] {file.voyages}
     static let areas=groups.flatMap(\.areas)
     static func area(_ id:String)->Area? {areas.first { $0.id==id }}
