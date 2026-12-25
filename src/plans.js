@@ -19,7 +19,7 @@ import {moments,siege,year as siegeYear} from './dybbol.js'
 //   relief true if it opens in 3D, see src/cityView.js. Such a city also stands in `reliefs` of src/links.js
 //   also   more buttons within the plan, each a name and a view
 // A map that draws some parts of a city itself lists their English names in view.without.
-export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka'],siam:['Khmer Empire and Thailand','Khmer-Reich und Thailand'],monasteries:['Monasteries','Klöster']}
+export const regions={italy:['Italy','Italien'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka'],siam:['Khmer Empire and Thailand','Khmer-Reich und Thailand'],hansecoast:['Hanseatic towns: the coast','Hansestädte: Küste'],hansesaxony:['Hanseatic towns: Saxony to Silesia','Hansestädte: Sachsen bis Schlesien'],hansewest:['Hanseatic towns: Westphalia and Rhine','Hansestädte: Westfalen und Rhein'],hansenl:['Hanseatic towns: Netherlands and Meuse','Hansestädte: Niederlande und Maas'],monasteries:['Monasteries','Klöster']}
 export const cities=[
   {id:'rome',relief:true,region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,2026],usual:320},
   {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
@@ -165,6 +165,32 @@ export const cities=[
   {id:'riga',region:'eastern',name:['Riga','Riga'],view:[24.108,56.949,3000],box:[24.044,56.921,24.176,56.979],span:[1201,2026],usual:1650},
   {id:'tallinn',region:'eastern',name:['Tallinn','Tallinn'],old:[[1918,'Reval','Reval']],view:[24.745,59.438,3600],box:[24.677,59.413,24.819,59.463],span:[1050,2026],usual:1500},
   {id:'belgrade',region:'eastern',name:['Belgrade','Belgrad'],old:[[600,'Singidunum','Singidunum']],view:[20.456,44.821,2800],box:[20.407,44.788,20.509,44.846],span:[-279,2026],usual:1730},
+  {id:'flensburg',region:'nordic',name:['Flensburg','Flensburg'],view:[9.4365,54.7886,5700],box:[9.395,54.765,9.477,54.809],span:[1170,2026],usual:1600},
+  {id:'gdansk',region:'hansecoast',name:['Gdańsk','Gdańsk'],old:[[1945,'Danzig','Danzig']],view:[18.6531,54.3497,5000],box:[18.601,54.324,18.699,54.374],span:[980,2026],usual:1400},
+  {id:'bremen',region:'hansecoast',name:['Bremen','Bremen'],view:[8.8028,53.0773,7500],box:[8.759,53.051,8.855,53.101],span:[787,2026],usual:1400},
+  {id:'visby',region:'nordic',name:['Visby','Visby'],view:[18.2937,57.6408,6600],box:[18.242,57.617,18.35,57.667],span:[950,2026],usual:1400},
+  {id:'dortmund',region:'hansewest',name:['Dortmund','Dortmund'],view:[7.4643,51.5139,8500],box:[7.429,51.492,7.505,51.536],span:[880,2026],usual:1400},
+  {id:'muenster',region:'hansewest',name:['Münster','Münster'],view:[7.6254,51.9622,6800],box:[7.59,51.941,7.666,51.985],span:[793,2026],usual:1400},
+  {id:'osnabrueck',region:'hansewest',name:['Osnabrück','Osnabrück'],view:[8.0474,52.2744,5700],box:[8.003,52.255,8.079,52.299],span:[785,2026],usual:1400},
+  {id:'soest',region:'hansewest',name:['Soest','Soest'],view:[8.1083,51.5717,7100],box:[8.068,51.551,8.144,51.595],span:[836,2026],usual:1400},
+  {id:'dorpat',region:'hansecoast',name:['Tartu','Tartu'],old:[[1918,'Dorpat','Dorpat']],view:[26.7191,58.3809,8500],box:[26.678,58.358,26.768,58.402],span:[1030,2026],usual:1400},
+  {id:'greifswald',region:'hansecoast',name:['Greifswald','Greifswald'],view:[13.3792,54.0965,8500],box:[13.341,54.074,13.421,54.118],span:[1241,2026],usual:1400},
+  {id:'stettin',region:'hansecoast',name:['Szczecin','Szczecin'],old:[[1945,'Stettin','Stettin']],view:[14.5579,53.4249,8500],box:[14.521,53.402,14.599,53.446],span:[800,2026],usual:1700},
+  {id:'stralsund',region:'hansecoast',name:['Stralsund','Stralsund'],view:[13.0907,54.3135,8000],box:[13.05,54.294,13.13,54.338],span:[1234,2026],usual:1400},
+  {id:'deventer',region:'hansenl',name:['Deventer','Deventer'],view:[6.1579,52.2533,8500],box:[6.122,52.23,6.198,52.274],span:[768,2026],usual:1400},
+  {id:'kampen',region:'hansenl',name:['Kampen','Kampen'],view:[5.9169,52.5574,7200],box:[5.879,52.537,5.955,52.581],span:[1200,2026],usual:1400},
+  {id:'zwolle',region:'hansenl',name:['Zwolle','Zwolle'],view:[6.0934,52.5121,8500],box:[6.055,52.49,6.131,52.534],span:[1040,2026],usual:1400},
+  {id:'elblag',region:'hansecoast',name:['Elbląg','Elbląg'],old:[[1945,'Elbing','Elbing']],view:[19.3985,54.159,8500],box:[19.356,54.136,19.436,54.18],span:[1237,2026],usual:1400},
+  {id:'torun',region:'hansecoast',name:['Toruń','Toruń'],old:[[1920,'Thorn','Thorn']],view:[18.6086,53.0109,8500],box:[18.566,52.988,18.644,53.032],span:[1236,2026],usual:1400},
+  {id:'breslau',region:'hansesaxony',name:['Wrocław','Wrocław'],old:[[1945,'Breslau','Breslau']],view:[17.0349,51.1101,6200],box:[16.996,51.087,17.07,51.131],span:[940,2026],usual:1400},
+  {id:'kalmar',region:'nordic',name:['Kalmar','Kalmar'],view:[16.3605,56.6622,4600],box:[16.323,56.642,16.409,56.686],span:[1180,2026],usual:1680},
+  {id:'rostock',region:'hansecoast',name:['Rostock','Rostock'],view:[12.1385,54.0895,8500],box:[12.1,54.067,12.18,54.111],span:[1200,2026],usual:1400},
+  {id:'wismar',region:'hansecoast',name:['Wismar','Wismar'],view:[11.4636,53.8924,8500],box:[11.426,53.869,11.506,53.913],span:[1226,2026],usual:1400},
+  {id:'brunswick',region:'hansesaxony',name:['Brunswick','Braunschweig'],view:[10.522,52.2645,6400],box:[10.479,52.241,10.555,52.285],span:[1031,2026],usual:1400},
+  {id:'goslar',region:'hansesaxony',name:['Goslar','Goslar'],view:[10.428,51.9062,8500],box:[10.391,51.884,10.467,51.928],span:[922,2026],usual:1400},
+  {id:'lueneburg',region:'hansesaxony',name:['Lüneburg','Lüneburg'],view:[10.4052,53.2486,8500],box:[10.37,53.228,10.448,53.272],span:[956,2026],usual:1400},
+  {id:'magdeburg',region:'hansesaxony',name:['Magdeburg','Magdeburg'],view:[11.6405,52.1305,5000],box:[11.601,52.11,11.677,52.154],span:[805,2026],usual:1600},
+  {id:'bergen',region:'nordic',name:['Bergen','Bergen'],view:[5.319,60.3965,8000],box:[5.278,60.373,5.372,60.417],span:[1070,2026],usual:1400},
   {id:'beijing',region:'east',name:['Beijing','Peking'],old:[[1153,'Nanjing of the Liao','Nanjing der Liao'],[1215,'Zhongdu','Zhongdu'],[1267,'Yanjing','Yanjing'],[1369,'Dadu','Dadu'],[1403,'Beiping','Beiping']],view:[116.388,39.916,2300],box:[116.29,39.84,116.47,40],span:[938,2026],usual:1750},
   {id:'athens',relief:true,region:'greece',name:['Athens','Athen'],view:[23.725,37.9735,2300],box:[23.615,37.92,23.75,37.995],span:[-800,2026],usual:-410},
   {id:'sparta',region:'greece',name:['Sparta','Sparta'],view:[22.4285,37.079,2600],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:250},
