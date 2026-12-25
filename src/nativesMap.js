@@ -5,6 +5,7 @@ import {rounded} from './curve.js'
 import {dates} from './africaMap.js'
 import {softEdge} from './softEdge.js'
 import {language} from './i18n.js'
+import {CLOSE,shore} from './shore.js'
 
 // Native peoples of North America: the land that they had not yet lost, by culture area, in the last visible
 // year, above it early cultures and confederacies with soft borders, peoples with their own names, places, trade
@@ -45,11 +46,17 @@ const reserve=(name,lon,lat)=>({name,points:[lon,lat],record:[lon,lat,name,[],pl
 
 export function nativesMap(draw){
   const at=[0,0,0],campaigns=campaignMap(draw,'natives')
-  let map,loading,note,noted
+  let map,loading,note,noted,fine
+  const grounds=(data,unit)=>map.areas.map((id,n)=>({colour:areas[id][0],pieces:data.lands.filter(l=>l[0]===n).flatMap(([,year,open,rings])=>rings.map(r=>Object.assign(shape(r,unit),{year,open})))}))
+  function refine(){
+    if(fine)return
+    fine=[]
+    read('natives/detail').then(data=>{fine=grounds(data,10000);draw()}).catch(()=>{fine=null})
+  }
   function load(){
     return loading??=Promise.all([read('natives/map'),read('natives/today'),campaigns.load()]).then(([data,today])=>{
       map={
-        lands:data.areas.map((id,n)=>({colour:areas[id][0],pieces:data.lands.filter(l=>l[0]===n).flatMap(([,year,open,rings])=>rings.map(r=>Object.assign(shape(r,1000),{year,open})))})),
+        areas:data.areas,
         peoples:data.peoples.map(person),
         realms:data.realms.map(([en,de,first,last,lon,lat,tint,phase,ring])=>({en,de,years:[first,last],points:[lon,lat],tint,phase,ring:shape(ring,1000)})),
         trade:data.trade.map(([en,de,first,last,line])=>{
@@ -61,6 +68,7 @@ export function nativesMap(draw){
         small:today.small.map(row=>reserve(...row)),
         ceded:today.ceded.map(([name,year,lon,lat,wide])=>({name,year,wide,points:[lon,lat]}))
       }
+      map.lands=grounds(data,1000)
     }).catch(error=>{loading=null;throw error})
   }
   // Those of the visible years, but of a long view only the ones of its last year.
@@ -76,12 +84,13 @@ export function nativesMap(draw){
     if(!map)return
     const {size,seen,line}=begin(ctx,view),{years}=view,fade=veil(size),alpha=view.alpha*fade,solid=strength(view.alpha),year=stateYear(years,SPAN)
     if(!view.together)explain(year)
+    if(fade&&size>=CLOSE*.8)refine()
     if(fade&&year>=KNOWN){
-      const soft=year<1698?softEdge(ctx,view,'natives'):{ctx,finish(){}},{ring}=begin(soft.ctx,view)
+      const soft=year<1698?softEdge(ctx,view,'natives'):{ctx,finish(){}},{ring}=begin(soft.ctx,view),coast=fine?.length?shore(soft.ctx,view,draw):null
       soft.ctx.save()
       soft.ctx.lineJoin='round'
-      const lay=(pieces,colour,strong)=>{
-        const near=pieces.filter(seen)
+      const lay=(pieces,colour,strong,mine)=>{
+        const near=mine(pieces).filter(seen)
         if(!near.length)return
         soft.ctx.beginPath()
         near.forEach(ring)
@@ -90,10 +99,14 @@ export function nativesMap(draw){
         // The limits of the single cessions show close up, once the first of them were agreed.
         if(size>9&&year>=1784){soft.ctx.globalAlpha=solid*fade*Math.min(.45,(size-9)/40)*strong;soft.ctx.strokeStyle=ink.border;soft.ctx.lineWidth=.7;soft.ctx.stroke()}
       }
-      for(const {colour,pieces} of map.lands){
-        lay(pieces.filter(p=>year<p.year),colour,1)
-        lay(pieces.filter(p=>p.open&&year>=p.year),colour,.42)
+      const paint=mine=>{
+        for(const {colour,pieces} of coast?fine:map.lands){
+          lay(pieces.filter(p=>year<p.year),colour,1,mine)
+          lay(pieces.filter(p=>p.open&&year>=p.year),colour,.42,mine)
+        }
       }
+      if(coast)coast.on(paint)
+      else paint(rings=>rings)
       soft.ctx.restore()
       soft.finish()
     }
@@ -108,15 +121,17 @@ export function nativesMap(draw){
         ctx.globalAlpha=alpha*.5;ctx.fillStyle=ink.today;ctx.fill('evenodd')
         ctx.globalAlpha=solid*.7*fade;ctx.strokeStyle=ink.today;ctx.lineWidth=.9;ctx.stroke()
       }
-      for(const r of known(map.realms,years,year)){
-        if(!seen(r.ring))continue
+      const coast=shore(ctx,view,draw),realms=mine=>{for(const r of known(map.realms,years,year)){
+        if(!mine([r.ring]).length||!seen(r.ring))continue
         ctx.beginPath()
         ring(r.ring)
         ctx.globalAlpha=alpha*(year<KNOWN?.42:.26);ctx.fillStyle=tints[r.tint];ctx.fill()
         // Borders are only known roughly, so they are soft.
         ctx.globalAlpha=solid*.16*fade;ctx.strokeStyle=tints[r.tint];ctx.lineWidth=5;ctx.stroke()
         ctx.globalAlpha=solid*.65*fade;ctx.lineWidth=1;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([])
-      }
+      }}
+      if(coast)coast.on(realms)
+      else realms(rings=>rings)
     }
     const ways=size>5&&!view.noRoutes&&!campaigns.chosen()?known(map.trade,years,year).filter(r=>seen(r.line)):[]
     for(const r of ways)tappable(view,r.about,{lines:[r.line]})

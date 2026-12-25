@@ -1,13 +1,14 @@
 """Build the borders of Canada in twenty-six stages from before the colonies to Nunavut, and the towns of their map.
 
-Usage: python3 scripts/canada.py SOURCES   (needs NumPy and Shapely 2.1, takes half a minute)
+Usage: python3 scripts/canada.py SOURCES CELLS   (needs NumPy and Shapely 2.1, takes two minutes)
 
 SOURCES holds ne_10m_admin_1_states_provinces.geojson, ne_10m_admin_0_countries.geojson, ne_10m_lakes.geojson and
 ne_10m_rivers_lake_centerlines.geojson of https://github.com/nvkelso/natural-earth-vector (Natural Earth, public domain).
 
 The provinces, territories and states of today are put together or cut along parallels, meridians, rivers and watersheds.
-The dates and lines follow "Territorial Evolution" in The Canadian Encyclopedia. The watershed of Hudson Bay (Rupert's Land),
-the settled lands of New France and all claims are drawn by hand and approximate. Claims are pale, and lands that no
+The dates and lines follow "Territorial Evolution" in The Canadian Encyclopedia. The watershed of Hudson Bay (Rupert's Land)
+follows the catchments of scripts/catchments.py, which CELLS holds, to the south of 61 degrees. The settled lands of New France
+and all claims are drawn by hand along these catchments and approximate. Claims are pale, and lands that no
 colony held stay without colour. Writes public/canada, described in src/realmsMap.js.
 """
 import json, sys
@@ -16,9 +17,11 @@ from pathlib import Path
 import shapely
 from shapely.geometry import LineString, Polygon, box, shape
 from shapely.ops import polygonize, unary_union
+from natural import Natural
 from realms import pack
+from shore import offshore
 
-source, root = Path(sys.argv[1]), Path(__file__).resolve().parents[1]
+source, natural, root = Path(sys.argv[1]), Natural(sys.argv[2]), Path(__file__).resolve().parents[1]
 out = root / 'public/canada'
 out.mkdir(exist_ok=True)
 SOUTH = 37
@@ -97,27 +100,30 @@ def rounded(*points):
         ring = [q for a, b in zip(ring, ring[1:] + ring[:1]) for q in ((a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25), (a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75))]
     return shapely.make_valid(Polygon(ring))
 
-lakes = unary_union([shape(f['geometry']).buffer(0).simplify(.008) for f in features('ne_10m_lakes') if f['properties']['scalerank'] <= 1])
+lakes = unary_union([shape(f['geometry']).buffer(0).simplify(.003) for f in features('ne_10m_lakes') if f['properties']['scalerank'] <= 1])
 ca, us = {}, {}
 units = [f for f in features('ne_10m_admin_1_states_provinces') if f['properties']['adm0_a3'] in ('CAN', 'USA') and f['properties']['iso_3166_2'][3:] not in ('HI', 'DC')]
 # Points and islets too small for the closest view would only slow down the cutting.
-for f, area in zip(units, shapely.coverage_simplify([solid(shape(f['geometry'])) for f in units], .008)):
+for f, area in zip(units, shapely.coverage_simplify([solid(shape(f['geometry'])) for f in units], .003)):
     p = f['properties']
     area = join(*[q for q in parts(area) if q.area > 1.5e-3]) - lakes
     if p['adm0_a3'] == 'USA': area = area - box(100, -90, 180, 90)
     (ca if p['adm0_a3'] == 'CAN' else us)[p['iso_3166_2'][3:]] = area if p['adm0_a3'] == 'CAN' or p['iso_3166_2'] == 'US-AK' else solid(area & box(-130, SOUTH, -60, 60))
-country = {f['properties']['ADM0_A3']: solid(shape(f['geometry']).simplify(.008)) for f in features('ne_10m_admin_0_countries') if f['properties']['ADM0_A3'] in ('GRL', 'SPM')}
+country = {f['properties']['ADM0_A3']: solid(shape(f['geometry']).simplify(.003)) for f in features('ne_10m_admin_0_countries') if f['properties']['ADM0_A3'] in ('GRL', 'SPM')}
 canada = join(*ca.values())
 everything = join(canada, *us.values())
 def states(names): return join(*(us[n] for n in names.split()))
 def river(name):
     return unary_union([shape(f['geometry']) for f in features('ne_10m_rivers_lake_centerlines') if f['properties']['name'] == name and shape(f['geometry']).intersects(canada)])
 
+def along(*strips):
+    """The catchments beside lines or areas drawn by hand."""
+    return natural(unary_union(strips))
 mainland = max(parts(ca['NL']), key=lambda p: p.area)
 labrador = solid(join(*[p for p in parts(ca['NL']) if p.centroid.y > 51.7 and p.centroid.x < -55.3 or p.equals(mainland)]))
 island = solid(ca['NL'] - labrador)
 shoreline = LineString([(-57.1, 51.4), (-55.7, 52.2), (-55.8, 53.4), (-57.6, 54.6), (-59.6, 55.3), (-61.5, 56.6), (-62, 58), (-63.6, 59.4), (-64.5, 60.4)])
-coast = solid(labrador & shoreline.buffer(.8))
+coast = solid(labrador & along(shoreline.buffer(.8)))
 inland = solid(labrador - coast)
 breton = solid(ca['NS'] & rounded((-61.6, 47.3), (-59.4, 47.3), (-59.4, 45.3), (-61.05, 45.35), (-61.36, 45.6), (-61.5, 45.72)))
 nova = solid(ca['NS'] - breton)
@@ -129,6 +135,10 @@ rupert = rounded((-64.6, 61), (-64.6, 60.2), (-65.2, 58.8), (-64, 57.4), (-64.6,
     (-92, 47.6), (-94.8, 47.2), (-96, 45.7), (-97.8, 45.8), (-99.2, 47.6), (-101.4, 48), (-104, 48.9), (-107, 49.4), (-110, 49.7), (-111.8, 49.2), (-113.6, 48.9), (-114.3, 49.7), (-115.3, 50.7), (-116.6, 51.8),
     (-117.2, 52.3), (-116.3, 52.9), (-114.6, 53.8), (-112.6, 54.6), (-111.4, 55.5), (-109.7, 56.7), (-106.5, 57.4), (-103.4, 58.2), (-103, 59.6), (-104.6, 60.8), (-107.5, 61.6), (-109, 63.2), (-106.8, 64.6),
     (-102, 65.2), (-97, 66.1), (-91, 67), (-87, 67.7), (-85.5, 69.3), (-82, 70.2), (-76.5, 70), (-71, 68.8), (-68.6, 67), (-67.4, 64.8), (-66, 63), (-64.4, 62.2))
+north = box(-180, 61, 0, 85)
+# Some small rivers end in a hollow of the relief, so the middle of the drawn area counts as a whole.
+rupert = unary_union([rupert & north, rupert.buffer(-1), natural.basin((-97, 50.9, -64.7, 72)) - north]).buffer(.25, quad_segs=2).buffer(-.25, quad_segs=2)
+rupert = solid(unary_union([Polygon(p.exterior) for p in parts(rupert) if p.area > 1]) - box(-60, 0, 0, 90))
 hudson = solid(canada & rupert)
 border49 = box(-130, 49, -95.15, 60)
 
@@ -152,12 +162,13 @@ fraser = solid(ca['BC'] & Polygon([(-140, 48), (-113, 48), (-113, 53), (-120, 53
 vancouver = solid(ca['BC'] & rounded((-129, 51.2), (-126.5, 50.95), (-125.25, 50.32), (-124.6, 49.6), (-123.4, 49), (-123.1, 48.3), (-124.5, 48), (-129, 49.6)))
 
 # The United States and the colonies before them.
-new_england = join(states('MA CT RI NH'), us['ME'] & box(-72, 42, -69.6, 45), us['VT'] & box(-73.5, 42, -72, 43.6))
-middle = join(states('NJ DE'), us['MD'] & box(-77.6, 37, -74, 40), us['VA'] & box(-78, 37, -74, 40), us['PA'] & box(-77, 39, -74, 41.2), us['NY'] & box(-74.6, 40, -71, 43.1))
-thirteen = join(new_england, middle, states('ME VT NH'), us['NY'] & box(-76, 40, -71, 45.1), us['PA'] & box(-79, 39, -74, 42.1), states('MD'), us['VA'] & box(-80.5, 36, -74, 40))
+new_england = join(states('MA CT RI NH'), us['ME'] & along(box(-72, 42, -69.6, 45)), us['VT'] & along(box(-73.5, 42, -72, 43.6)))
+middle = join(states('NJ DE'), us['MD'] & along(box(-77.6, 37, -74, 40)), us['VA'] & along(box(-78, 37, -74, 40)), us['PA'] & along(box(-77, 39, -74, 41.2)), us['NY'] & along(box(-74.6, 40, -71, 43.1)))
+thirteen = join(new_england, middle, states('ME VT NH'), us['NY'] & along(box(-76, 40, -71, 45.1)), us['PA'] & along(box(-79, 39, -74, 42.1)), states('MD'), us['VA'] & along(box(-80.5, 36, -74, 40)))
 east = join(states('ME NH VT MA CT RI NY PA NJ DE MD VA WV OH IN IL MI WI KY'), us['MN'] & rounded((-95.3, 47.3), (-94.5, 46.4), (-94.2, 45.7), (-93.1, 44.8), (-91.2, 43.4), (-89, 43.4), (-89, 49.5), (-95.2, 49.5)))
 plains = solid(join(states('MN IA MO KS NE SD ND MT WY'), us['CO'] & box(-105.5, 37, -100, 42)) - east)
-divide = rounded((-118, 50), (-113.8, 49), (-113.2, 48), (-112.5, 46.4), (-113.5, 45.4), (-111, 44.5), (-109.8, 43), (-108.5, 42), (-108.5, 41), (-126, 41), (-126, 50))
+# West of the Continental Divide the rivers reach the Pacific.
+divide = solid(natural.basin((-180, 20, -108, 60)) & box(-126, 41, -106, 50))
 plains = solid(plains - divide)
 oregon = solid(join(states('WA OR ID'), join(us['MT'], us['WY']) & divide) & box(-130, 42, -100, 49.1))
 mexico = solid(join(states('CA NV UT CO'), us['WY'] & box(-112, 40, -108, 42)) - plains)
@@ -188,24 +199,24 @@ def colonies(year):
     def add(*row): rows.append(row)
     if year < 1604: return rows
     if year == 1650:
-        add('New France', 'Neufrankreich', 1, (-72.2, 47), solid(ca['QC'] & LineString([(-73.6, 45.5), (-72.6, 46.3), (-71.2, 46.8), (-69.8, 48)]).buffer(.35)), 0)
-        add('Acadia', 'Akadien', 1, (-65.3, 44.5), solid(join(nova, breton, ca['NB']) & unary_union([LineString([(-66, 44.3), (-64.3, 45.2)]).buffer(.35), LineString([(-60.9, 45.6), (-60.4, 46.2)]).buffer(.3)])), 0)
-        add('English shore', 'Englische Küste', 2, (-53.6, 48.1), solid(island & LineString([(-53, 46.8), (-52.9, 47.8), (-53.4, 48.6)]).buffer(.55)), 0)
+        add('New France', 'Neufrankreich', 1, (-72.2, 47), solid(ca['QC'] & along(LineString([(-73.6, 45.5), (-72.6, 46.3), (-71.2, 46.8), (-69.8, 48)]).buffer(.35))), 0)
+        add('Acadia', 'Akadien', 1, (-65.3, 44.5), solid(join(nova, breton, ca['NB']) & along(LineString([(-66, 44.3), (-64.3, 45.2)]).buffer(.35), LineString([(-60.9, 45.6), (-60.4, 46.2)]).buffer(.3))), 0)
+        add('English shore', 'Englische Küste', 2, (-53.6, 48.1), solid(island & along(LineString([(-53, 46.8), (-52.9, 47.8), (-53.4, 48.6)]).buffer(.55))), 0)
         return rows
     if year == 1700:
-        add('New France', 'Neufrankreich', 1, (-72.2, 47), solid(join(ca['QC'], ca['ON']) & unary_union([valley.buffer(.5), LineString([(-70.3, 47.3), (-68.5, 48.4), (-64.6, 49), (-64.4, 48.4)]).buffer(.3)])), 0)
-        add('Acadia', 'Akadien', 1, (-64.6, 45.1), solid(join(nova, breton, ca['NB'] & box(-68, 44, -63, 46.9), ca['PE'])), 0)
-        add('Plaisance', 'Plaisance', 1, (-55.6, 47.6), solid(island & LineString([(-54, 47.2), (-55.8, 47.1), (-56.6, 47.7), (-58.5, 47.8)]).buffer(.35)), 0)
-        add('English shore', 'Englische Küste', 2, (-53.6, 48.1), solid(island & LineString([(-53, 46.8), (-52.9, 47.8), (-53.4, 48.6), (-54, 49.4)]).buffer(.6)), 0)
-        add('', '', 1, '', solid(join(lower, upper, ohio, ca['NB'], us['ME'] & box(-69.6, 43, -66, 48))), 1)
+        add('New France', 'Neufrankreich', 1, (-72.2, 47), solid(join(ca['QC'], ca['ON']) & along(valley.buffer(.5), LineString([(-70.3, 47.3), (-68.5, 48.4), (-64.6, 49), (-64.4, 48.4)]).buffer(.3))), 0)
+        add('Acadia', 'Akadien', 1, (-64.6, 45.1), solid(join(nova, breton, ca['NB'] & along(box(-68, 44, -63, 46.9)), ca['PE'])), 0)
+        add('Plaisance', 'Plaisance', 1, (-55.6, 47.6), solid(island & along(LineString([(-54, 47.2), (-55.8, 47.1), (-56.6, 47.7), (-58.5, 47.8)]).buffer(.35))), 0)
+        add('English shore', 'Englische Küste', 2, (-53.6, 48.1), solid(island & along(LineString([(-53, 46.8), (-52.9, 47.8), (-53.4, 48.6), (-54, 49.4)]).buffer(.6))), 0)
+        add('', '', 1, '', solid(join(lower, upper, ohio, ca['NB'], us['ME'] & along(box(-69.6, 43, -66, 48)))), 1)
         add('Rupert’s Land', 'Ruperts Land', 3, (-88, 56), hudson, 1)
         return rows
     if year == 1740:
-        add('New France', 'Neufrankreich', 1, (-72.2, 47), solid(join(ca['QC'], ca['ON']) & unary_union([valley.buffer(.7), LineString([(-70.3, 47.3), (-68.5, 48.4), (-64.6, 49), (-64.4, 48.4)]).buffer(.45)])), 0)
+        add('New France', 'Neufrankreich', 1, (-72.2, 47), solid(join(ca['QC'], ca['ON']) & along(valley.buffer(.7), LineString([(-70.3, 47.3), (-68.5, 48.4), (-64.6, 49), (-64.4, 48.4)]).buffer(.45))), 0)
         add('Île Royale', 'Île Royale', 1, (-60.7, 46.4), join(breton, ca['PE']), 0)
         add('Nova Scotia', 'Neuschottland', 2, (-64.4, 44.9), nova, 0)
         add(*NF, 2, (-56, 48.6), island, 0)
-        add('', '', 1, '', solid(join(lower, upper, ohio, ca['NB'], plains & box(-97, 37, -88, 44)) - rupert), 1)
+        add('', '', 1, '', solid(join(lower, upper, ohio, ca['NB'], plains & along(box(-97, 37, -88, 44))) - rupert), 1)
         add('Rupert’s Land', 'Ruperts Land', 3, (-88, 56), hudson, 1)
         return rows
     if year < 1784:
@@ -336,7 +347,8 @@ cells = [solid(c) for c in cells]
 print(len(states), 'states,', len(areas), 'areas,', len(cells), 'cells', flush=True)
 def sheet(level):
     name, unit, tolerance, least = level
-    simple, rows = [solid(shapely.set_precision(c, 1 / unit)) for c in shapely.coverage_simplify(cells, tolerance)], []
+    close = name == 'detail'
+    simple, rows = [solid(shapely.set_precision(c, 1 / unit)) for c in shapely.coverage_simplify(offshore(cells) if close else cells, tolerance)], []
     joined = {}
     def ringed(group, small):
         if (group, small) not in joined:
@@ -354,11 +366,11 @@ def sheet(level):
             if same: same[4] = last
             else: rows.append([state, pale, item, first, last])
     shapes, table = arcs(rows, unit)
-    data = dict(arcs=table, shapes=shapes)
+    data = dict(shore=1, arcs=table, shapes=shapes)
     if name == 'map':
         data |= dict(tints=tints, key=key, own=5, states=states, periods=[[first, en, de] for _, first, _, en, de in stages],
             lands=[[en, de, *map(float, at.split(',')), *map(int, span.split())] for span, en, de, at in lands],
             places=[[int(rank), *map(float, at.split(',')), en, de, kind, int(since or -5000), *([int(until)] if until else [])] for rank, at, en, de, kind, since, until in towns])
     write(name, data)
     return f'{name}: {len(rows)} shapes, {len(table)} lines, {(out / f"{name}.json").stat().st_size // 1024} KB'
-with Pool(2) as pool: print(*pool.map(sheet, [('map', 1000, .035, 1.2e-2), ('detail', 10000, 0, 1.5e-3)], 1), sep='\n')
+with Pool(2) as pool: print(*pool.map(sheet, [('map', 1000, .035, 1.2e-2), ('detail', 10000, .0015, 1e-4)], 1), sep='\n')

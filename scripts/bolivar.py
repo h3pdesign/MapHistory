@@ -1,11 +1,12 @@
 """Build the map of the South American wars of independence, 1776 to 1830: whose land it was, year by year.
 
-Usage: python3 scripts/bolivar.py SOURCES   (needs Shapely 2.1)
+Usage: python3 scripts/bolivar.py SOURCES CELLS   (needs Shapely 2.1)
 
 SOURCES holds ne_10m_admin_0_countries.geojson and ne_10m_admin_1_states_provinces.geojson from
 https://github.com/nvkelso/natural-earth-vector (Natural Earth, public domain).
 
 Lands are put together from modern countries and provinces. Each has a list of owners with the first year of each.
+Where only part of a province counts, the edge follows the catchments of scripts/catchments.py, which CELLS holds.
 The owner of a year is the one at its end. Contested or only claimed lands are pale. Lands of one owner are joined.
 src/realmsMap.js describes the files.
 """
@@ -14,8 +15,10 @@ from pathlib import Path
 import shapely
 from shapely.geometry import box, shape
 from shapely.ops import unary_union
+from natural import Natural
+from shore import offshore
 
-source, out = Path(sys.argv[1]), Path(__file__).parent.parent / 'public/bolivar'
+source, natural, out = Path(sys.argv[1]), Natural(sys.argv[2]), Path(__file__).parent.parent / 'public/bolivar'
 out.mkdir(exist_ok=True)
 first, last = 1776, 1830
 window = box(-93, -57, -30, 24)
@@ -286,7 +289,7 @@ for name, text, _ in sorted(lands, key=lambda row: ' not ' in row[1]):
     area = shapely.Polygon()
     for part in text.split(';'):
         codes, _, limits = part.partition(' in ')
-        area |= unary_union([units[n] for n in codes.split(',')]) & (box(*at(limits)) if limits else window)
+        area |= unary_union([units[n] for n in codes.split(',')]) & (natural(box(*at(limits))) if limits else window)
     areas[name] = solid(area - areas[less] if less else area)
     assert not areas[name].is_empty, name
 names = [row[0] for row in lands]
@@ -338,9 +341,12 @@ def arcs(shapes, unit):
         result.append(found)
     return [[*s[:2], r, *s[3:]] for s, r in zip(shapes, result)], table
 
-def shapes(tolerance, unit, least):
+# The lands around that this map does not show, so that no area spreads into them.
+whole = unary_union(list(areas.values()))
+others = [rest for name, area in units.items() if len(name) == 3 and not (rest := solid(area - whole)).is_empty]
+def shapes(tolerance, unit, least, close=False):
     # Neighbours keep their common border.
-    simple = dict(zip(names, (solid(shapely.set_precision(a, 1 / unit)) for a in shapely.coverage_simplify([areas[n] for n in names], tolerance))))
+    simple = dict(zip(names, (solid(shapely.set_precision(a, 1 / unit)) for a in shapely.coverage_simplify(offshore([areas[n] for n in names], others) if close else [areas[n] for n in names], tolerance))))
     found = []
     for (key, pale), members, since, until in runs:
         whole = shapely.union_all([simple[n] for n in members], grid_size=1 / unit)
@@ -355,8 +361,8 @@ for row in places.split('\n'):
     rank, lon, lat, en, de, kind = row.split()
     towns.append([int(rank), float(lon), float(lat), words(en), words(de), kind])
 
-write('map', dict(tints=[o[1] for o in owners], key=[[i, *map(words, o[2:])] for i, o in enumerate(owners)], states=states, **shapes(.012, 1000, 1e-3),
+write('map', dict(shore=1, own=len(owners), tints=[o[1] for o in owners], key=[[i, *map(words, o[2:])] for i, o in enumerate(owners)], states=states, **shapes(.012, 1000, 1e-3),
     lands=[[en, de, *at(spot)] for en, de, spot in regions], places=towns,
     periods=[[int(y), en, de] for y, en, de in (row.split('|') for row in periods.split('\n'))]))
-write('detail', shapes(.0015, 10000, 1e-5))
+write('detail', shapes(.0015, 10000, 1e-4, True))
 print(len(lands), 'lands,', len(states), 'states,', len(runs), 'shapes,', len(towns), 'places')

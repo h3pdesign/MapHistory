@@ -27,12 +27,14 @@ import sys
 import time
 import warnings
 from pathlib import Path
+import numpy as np
 import shapefile
 import shapely
 from shapely import affinity
 from shapely.geometry import Polygon,box,shape
 from shapely.ops import unary_union
 from colonial import pack,parts
+from shore import offshore
 
 warnings.filterwarnings('ignore')
 root=Path(__file__).resolve().parents[1]
@@ -363,6 +365,18 @@ def main():
             marks.append([names,year,round(spot[0],2),round(spot[1],2),round(big.area**.5,1)])
         write('today',{'lands':large,'small':small,'ceded':marks})
     write('map',{**data,**texts})
+    close(data['lands'])
+def close(lands):
+    """The same lands reaching out to sea, for close views on the coast of src/shore.js."""
+    pieces=[]
+    for n,(_,_,_,rows) in enumerate(lands):
+        rows=[Polygon(np.cumsum(np.array(r).reshape(-1,2),axis=0)/1000) for r in rows]
+        # Holes were stored as rings of their own.
+        area=Polygon()
+        for r in sorted(rows,key=lambda r:-r.area):area=area.symmetric_difference(shapely.make_valid(r))
+        pieces+=[(n,p) for p in parts(area)]
+    grown=offshore([p for _,p in pieces])
+    write('detail',{'lands':[[*lands[n][:3],[pack(r.coords,10000) for i,g in zip((i for i,_ in pieces),grown) if i==n for p in parts(shapely.simplify(g,.002),1e-4) for r in (p.exterior,*p.interiors)]] for n in range(len(lands))]})
 def write(name,data):
     text=json.dumps(data,ensure_ascii=False,separators=(',',':'))
     (out/f'{name}.json').write_text(text)
