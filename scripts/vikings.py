@@ -14,7 +14,7 @@ import shapely
 from shapely.geometry import box,shape
 from shapely.ops import unary_union
 import crusades,empires
-from realms import share
+from realms import coarse,share
 from empires import KNOWN,at,rings,source
 
 # Europe to the Volga, the farms of Greenland, and Newfoundland with the south of Labrador.
@@ -136,5 +136,7 @@ if __name__=='__main__':
     with ProcessPoolExecutor(4,initializer=prepare) as pool:done=list(pool.map(crusades.period,PERIODS))
     prepare()
     land=empires.LAND.intersection(WINDOW)
-    save('map',dict(land=rings(land,.02,1000,.0015),**share(done),places=listed))
+    lands=share(done)
+    lands['shapes']=coarse(lands['shapes'],5)
+    save('map',dict(land=rings(land,.02,1000,.0015),**lands,places=listed))
     save('detail',dict(land=rings(land,.0012,10000,.00001)))
