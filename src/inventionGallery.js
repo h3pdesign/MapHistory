@@ -263,7 +263,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   })
   return {
     close:()=>el.close(),
-    async open(now,id='inventions'){
+    async open(now,id='inventions',key=''){
       await enter(id)
       if(language!==now){language=now;labels()}
       if(!el.open)el.showModal()
@@ -271,6 +271,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       el.focus()
       // Coming back from the map, the wall stands where it was.
       overview()
+      if(key)open(items.find(item=>item.person?.[0]===key))
     }
   }
 }

@@ -6,12 +6,12 @@ from Copernicus GLO-30 (https://copernicus-dem-30m.s3.amazonaws.com) for the box
 One unit of a chart is `metres`; x runs from `west`, y from `north`. Coast and hills are those of today, except where
 `sea` clears later harbours and `isles` (x, y, half width, half height, metres high) puts back what they swallowed. `shoals`
 are drawn on the chart and handed to the 3D view, `level` is the height of a lake, `marsh` joins scattered reeds to land, `lines` (a boom) on the chart only.
-Jutland covers a whole sea: `outline` takes its coast from ne_10m_land.geojson (Natural Earth, public domain) in the same
+Jutland and the later steam battles cover a whole sea: `outline` takes their coast from ne_10m_land.geojson (Natural Earth, public domain) in the same
 folder, `degree` gives the metres of a degree of longitude and latitude, and a net of degrees is drawn. `miles` is the length of the scale.
 """
 import json
 import sys
-from math import cos, sin, radians
+from math import ceil, cos, floor, sin, radians
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -110,8 +110,22 @@ CHARTS = {
                    isles=[(520, 690, 130, 34, 1.5), (330, 760, 90, 40, 1.5), (700, 790, 120, 26, 1.5)], names=[(830, 110, 'St Joseph Island'), (520, 740, 'Malheureux Islands')]),
     'penguin': dict(metres=10, height=860, west=-12.385, north=-37.02, ground=(-12.44, -37.14, -12.20, -36.98), title=['TRISTAN DA CUNHA', '23 March 1815'], at=(960, 80), rose=(170, 170), wind=202,
                     names=[(890, 700, 'Tristan da Cunha')]),
+    'hamptonroads': dict(metres=13.5, height=985, west=-76.465, north=37.02, ground=(-76.52, 36.86, -76.22, 37.06), title=['HAMPTON ROADS', '8 and 9 March 1862'], at=(170, 850), rose=(1110, 860), wind=225,
+                         sea=[[(40, 60), (60, 60), (92, 110), (88, 165), (100, 205), (126, 245), (150, 275), (176, 310), (196, 350), (212, 385), (240, 420), (270, 446), (300, 464), (345, 482), (352, 474), (372, 500), (300, 540), (40, 400)],
+                              [(385, 580), (420, 580), (420, 640), (385, 640)], [(940, 130), (984, 130), (984, 176), (940, 176)], [(1045, 280), (1066, 262), (1092, 262), (1092, 320), (1045, 320)],
+                              [(860, 440), (1086, 440), (1092, 585), (1060, 590), (1010, 578), (960, 552), (925, 538), (908, 548), (904, 600), (912, 700), (918, 800), (915, 900), (908, 1000), (850, 1000)],
+                              [(480, 760), (780, 760), (780, 1090), (480, 1090)]],
+                         isles=[(1079, 274, 11, 6, 4), (724, 1084, 14, 9, 3)], shoals=[
+                             [(296, 492), (382, 493), (495, 479), (534, 448), (610, 422), (688, 375), (751, 315), (844, 252), (943, 211), (1000, 181), (990, 100), (900, 50), (800, 60), (600, 140), (440, 280), (355, 440), (330, 470)],
+                             [(436, 598), (470, 582), (520, 576), (572, 583), (600, 600), (570, 616), (510, 622), (455, 616)],
+                             [(-58, 420), (13, 440), (100, 480), (146, 572), (188, 618), (254, 642), (260, 677), (332, 733), (519, 728), (610, 705), (681, 637), (760, 590), (776, 640), (762, 787), (755, 900), (740, 1060), (400, 1100), (120, 960), (-58, 960)],
+                             [(819, 1010), (819, 713), (825, 592), (852, 513), (904, 376), (951, 337), (1022, 300), (1120, 290), (1240, 270), (1240, 430), (1100, 440), (1090, 580), (960, 560), (905, 545), (905, 700), (912, 1010)]],
+                         names=[(250, 330, 'Newport News'), (330, 512, 'Newport News Point'), (1030, 60, 'Fort Monroe'), (1138, 262, 'Rip Raps'), (980, 620, 'Sewell’s Point'), (520, 600, 'Middle Ground'), (110, 440, 'James River'), (790, 930, 'Elizabeth R.'),
+                                (690, 60, 'Hampton'), (440, 860, 'Craney Island Flats'), (640, 330, 'Hampton Flats'), (1000, 510, 'Willoughby Bay')]),
     'jutland': dict(metres=245, height=1417, west=3.6, north=58.02, degree=(61200, 111300), outline=True, miles=20, title=['JUTLAND · SKAGERRAK', '31 May and 1 June 1916'], at=(180, 1290), rose=(150, 1080), wind=225,
                     note='North Sea, west of Denmark', names=[(1146, 760, 'Denmark'), (1035, 1150, 'Horns Reef'), (900, 380, 'Jutland Bank'), (1140, 1300, 'Sylt'), (150, 700, 'North Sea')]),
+    'tsushima': dict(metres=290, height=1420, west=128.9, north=37.7, degree=(90300, 111000), outline=True, miles=20, title=['TSUSHIMA', '27 and 28 May 1905'], at=(960, 600), rose=(1060, 400), wind=225,
+                     note='Strait of Korea and Sea of Japan', names=[(215, 1290, 'Tsushima'), (90, 700, 'Korea'), (690, 80, 'Ulleungdo'), (900, 1290, 'Japan'), (1010, 165, 'Takeshima · Liancourt Rocks'), (620, 760, 'Sea of Japan')]),
 }
 K, SEA, INK = 3, (226, 226, 211), (62, 56, 46)
 FONT = '/usr/share/fonts/truetype/liberation/LiberationSerif-%s.ttf'
@@ -226,11 +240,12 @@ def draw(name, c, folder):
         d.line([(x * K, y * K) for x, y in path], fill=(*INK, 230), width=2 * K)
     if 'degree' in c:
         for k in range(-1, 20):
-            for axis, at in ((0, spot((4 + k / 2, 0))[0]), (1, spot((0, 58 - k / 2))[1])):
+            east, north = ceil(c['west']) + k / 2, floor(c['north']) - k / 2
+            for axis, at in ((0, spot((east, 0))[0]), (1, spot((0, north))[1])):
                 if 9 * K < at < (W, H)[axis] - 9 * K:
                     d.line([(at, 9 * K), (at, H - 9 * K)] if axis == 0 else [(9 * K, at), (W - 9 * K, at)], fill=(*INK, 60 if k % 2 == 0 else 28), width=K)
                     if k % 2 == 0:
-                        d.text((at, 22 * K) if axis == 0 else (16 * K, at - 9 * K), f'{4 + k // 2}° E' if axis == 0 else f'{58 - k // 2}° N', font=font('Italic', 13), fill=INK, anchor='mm' if axis == 0 else 'lm')
+                        d.text((at, 22 * K) if axis == 0 else (16 * K, at - 9 * K), f'{abs(east):g}° {"W" if east < 0 else "E"}' if axis == 0 else f'{abs(north):g}° {"S" if north < 0 else "N"}', font=font('Italic', 13), fill=INK, anchor='mm' if axis == 0 else 'lm')
     # A net of lines at the eight winds from the compass rose
     rose = c.get('rose', (1090, 110))
     for k in range(16):

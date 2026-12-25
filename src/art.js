@@ -4,6 +4,7 @@ import {musicButton} from './musicSwitch.js'
 import {music,setMusic} from './music.js'
 import {openLink} from './links.js'
 import {creditOf,loadArt,yearText} from './artData.js'
+import {personPage} from './personPage.js'
 import recordings from './pieces.json'
 import './art.css'
 
@@ -188,14 +189,28 @@ export function createArt(leave){
     }
     return make('div','listen',make('strong','',t(...piece.name)),audio,make('small','',t(...piece.about)))
   }
-  function personPage(p){
-    const src=picture(p),shown=p.p||p.works[0]?.p
-    return [make('figure','portrait',src?image(src,nameOf(p)):initials(p),shown&&creditOf(shown,data.licences),!p.p&&make('small','artCredit',src?t('This picture shows a work, not the person.','Das Bild zeigt ein Werk, nicht die Person.'):t('No portrait in this collection.','Kein Bildnis in dieser Sammlung.'))),
-      make('div','artText',make('p','kicker',dates(p)),make('h2','',nameOf(p)),make('p','',t(...p.t)),
-        p.pieces.length&&make('section','pieces',make('h3','',t('Main works','Hauptwerke')),...p.pieces.map(x=>make('div','',make('span','year',yearText(x)),make('div','',make('strong','',nameOf(x)),make('p','',t(...x.t)),toMap(x))))),
-        p.listen&&make('section','',make('h3','',t('Listen','Anhören')),...p.listen.map(listen)),
-        make('div','artLinks',google(p))),
-      strip(t('Works','Werke'),p.works)]
+  // The people of either kind who lived closest to someone in time.
+  function company(p){
+    const middle=x=>(bornIn(x)+(+(/\d+/.exec(x.d[0])||[0])[0]*(/BCE/.test(x.d[0])?-1:1)||bornIn(x)))/2
+    return Object.values(data.people).filter(x=>x!==p&&x.b[0]&&p.b[0]).map(x=>[Math.abs(middle(x)-middle(p)),x]).filter(([gap])=>gap<=40).sort((a,b)=>a[0]-b[0]).slice(0,6).map(([,x])=>x)
+  }
+  const names=people=>people.flatMap((p,i)=>[i?', ':'',button('',()=>show(p),nameOf(p))])
+  function aboutPerson(p){
+    const src=picture(p),shown=p.p||p.works[0]?.p,pupils=Object.values(data.people).filter(x=>x.by?.includes(p.key)),near=company(p)
+    const life=(label,date,place)=>date[0]&&[label,t(...date)+(place?', '+t(...place):'')]
+    return [...personPage({
+      portrait:[src?image(src,nameOf(p)):initials(p),shown&&creditOf(shown,data.licences),!p.p&&make('small','artCredit',src?t('This picture shows a work, not the person.','Das Bild zeigt ein Werk, nicht die Person.'):t('No portrait in this collection.','Kein Bildnis in dieser Sammlung.'))],
+      dates:dates(p),name:nameOf(p),text:t(...p.t),
+      facts:[life(t('Born','Geboren'),p.b,p.from),life(t('Died','Gestorben'),p.d,p.to),
+        p.by&&[t('Learned from','Lernte bei'),...names(p.by.map(key=>data.people[key]))],
+        pupils.length&&[t('Taught','Unterrichtete'),...names(pupils)]].filter(Boolean),
+      works:[...[...p.works].sort((a,b)=>a.y-b.y).map(w=>{
+        const museum=data.museums[w.m]
+        return {year:yearText(w),title:nameOf(w),text:t(...w.t),image:image('works/'+w.id+'-s','',true),open:()=>show(w),note:museum&&t(...museum.n)+', '+t(...museum.c),links:[toMap(w)]}
+      }),...p.pieces.map(x=>({year:yearText(x),title:nameOf(x),text:t(...x.t),links:[toMap(x)]}))],
+      extra:[p.listen&&make('section','',make('h3','',t('Listen','Anhören')),...p.listen.map(listen))],
+      links:[google(p),p.src&&outward(t('Source: ','Quelle: ')+new URL(p.src).hostname.replace('www.',''),p.src)].filter(Boolean)
+    }),near.length&&make('section','more',make('h3','',t('From the same time','Aus derselben Zeit')),make('div','faces',...near.map(x=>tile({x}))))]
   }
   function show(x,returning){
     if(current&&!returning)trail.push(current)
@@ -208,7 +223,7 @@ export function createArt(leave){
       after.disabled=around===found.length-1
       bar.append(before,after)
     }
-    one.replaceChildren(bar,make('div','artPage',...x.kind?personPage(x):workPage(x)))
+    one.replaceChildren(bar,make('div',x.kind?'personPage':'artPage',...x.kind?aboutPerson(x):workPage(x)))
     wall.hidden=tools.hidden=true
     one.hidden=false
     one.scrollTop=0

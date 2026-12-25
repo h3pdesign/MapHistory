@@ -276,6 +276,8 @@ export async function packSea(out,battles,shaders){
       }else{
       const steps=Math.round((data.phases.length-1)/step)+1
       course=new Float32Array(steps*ships.length*3)
+      // A ship that arrives later waits where she will appear.
+      ships.forEach((s,i)=>{if(s.since){const at=fleet.at(s.since)[i];held[i]=[(at.x-600)*metres,(at.y-height/2)*metres,at.h]}})
       for(let s=0;s<steps;s++)fleet.at(start+s*step).forEach((at,i)=>{
         const was=held[i]
         // A ship that is gone keeps her last place. Headings run on without a jump at north.
@@ -298,15 +300,15 @@ export async function packSea(out,battles,shaders){
         ships:ships.map((s,i)=>{
           if(M.isSteel(s.kind)){
             const p=M.steelPoints(s.kind)
-            return {model:s.kind,steel:true,small:p.small,german:p.german,stands:!!s.stands,scale:1,army:s.army,look:0,big:false,schooner:false,hulk:false,wreck:false,bare:false,until:units[i][5]??null,masts:Array(7).fill(null),
+            return {model:s.kind,steel:true,small:p.small,german:ensigns[s.army]!=='white',low:p.low,stands:!!s.stands,scale:1,army:s.army,look:0,big:false,schooner:false,hulk:false,wreck:false,bare:false,until:units[i][5]??null,since:s.since??null,masts:Array(7).fill(null),
               struck:null,blast:s.blast??null,sinking:s.sinking??null,fire:s.fire??null,lead:s.flag?+(s.flag==='Admiral'):null,colours:s.flag?flagName(flags[s.code]||'george'):0,label:[s.label,data.de?.[s.label]||s.label],
               length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:[],tops:p.masts,ensign:p.ensign,staff:p.staff,jacks:p.jack,funnels:p.funnels,barrels:p.guns.map(g=>[g.x,g.y,g.z,g.dir,g.reach,g.out,g.size])}
           }
           const p=M.pointsOf(s.kind),[model,scale]=M.modelOf[s.kind],m=s.masts
-          return {model:s.kind==='fort'?null:model,scale,army:s.army,look:M.lookOf[s.look]??0,big:s.kind>=50,schooner:s.kind==='schooner'||s.kind==='gunboat',hulk:!!s.hulk,wreck:!!s.wreck,bare:!!s.bare,until:units[i][5]??null,
+          return {model:s.kind==='fort'?null:model,scale,army:s.army,look:M.lookOf[s.look]??0,big:s.kind>=50,schooner:s.kind==='schooner'||s.kind==='gunboat',hulk:!!s.hulk,wreck:!!s.wreck,bare:!!s.bare,until:units[i][5]??null,since:s.since??null,
             masts:['b','f','m','z','ft','mt','zt'].map(k=>m[k]??null),struck:s.struck??null,blast:s.blast??null,sinking:s.sinking??null,fire:s.fire??null,
             lead:s.flag?{Admiral:1,'Vice-Admiral':0,'Rear-Admiral':2}[s.flag]:null,colours:s.flag?flagName(flags[s.code]||'george'):0,label:[s.label,data.de?.[s.label]||s.label],
-            length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:p.ports,tops:p.masts,ensign:p.ensign,staff:p.staff,jacks:p.jack}
+            length:p.length,beam:p.beam,height:p.height,deck:p.deck,ports:p.ports,tops:p.masts,ensign:p.ensign,staff:p.staff,jacks:p.jack,funnels:p.funnels}
         }),
         guns:barrages.map(b=>[b[0],b[1],number[b[2]],number[b[3]]]),
         shots:sea.shots.map(([t,p,...rest])=>({t,...at(p),view:rest})),
