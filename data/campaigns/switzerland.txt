@@ -1,0 +1,108 @@
+# Campaigns and marches in Switzerland and of the Confederates abroad. The format is described in scripts/campaigns.py.
+# Places are towns and battlefields named in the accounts listed in docs/historical-maps.md. The lines between
+# them are schematic.
+title | Campaigns and marches | Feldzüge und Märsche
+side C | #a3231c | Swiss Confederates | Eidgenossen
+side Z | #2f6ea5 | Zurich and Reformed towns | Zürich und reformierte Städte
+side K | #7a3f8c | Catholic cantons | Katholische Orte
+side H | #a07a1e | Habsburg and Austria | Habsburg und Österreich
+side B | #a3415e | Burgundy | Burgund
+side S | #56707f | Savoy and Milan | Savoyen und Mailand
+side F | #1d4f9e | France | Frankreich
+side R | #b3261e | Rome | Rom
+side G | #2c7a47 | Helvetii and other Celts | Helvetier und andere Kelten
+side P | #6b7a2a | Peasants | Bauern
+side D | #353b45 | Federal army | Eidgenössische Armee
+
+= helvetii58 | -58 | 6.0,46.9,45 | 58 BCE Migration of the Helvetii | 58 v. Chr. Auszug der Helvetier
+G a | The Helvetii leave their land | Die Helvetier verlassen ihr Land | spring 58 BCE | Frühjahr 58 v. Chr. | Lake Neuchâtel 6.9,46.9; Lausanne 6.633,46.519; Geneva 6.148,46.201; Fort l'Écluse 5.88,46.12; Mâcon 4.83,46.31; Bibracte 4.037,46.923
+R a | Caesar pursues them | Caesar verfolgt sie | March–June 58 BCE | März–Juni 58 v. Chr. | Geneva 6.148,46.201; Lyon 4.834,45.764; Mâcon 4.83,46.31; Bibracte 4.037,46.923
+G r | The survivors go home | Die Überlebenden kehren heim | summer 58 BCE | Sommer 58 v. Chr. | Bibracte 4.037,46.923; Langres 5.334,47.862; Besançon 6.024,47.237; Lake Neuchâtel 6.9,46.9
+
++ habsburg/swiss1315:1,2,3,4 | C=C H=H | 1315-1386 | 8.4,47.2,90 | 1315–86 Morgarten and Sempach | 1315–86 Morgarten und Sempach
+
+= laupen1339 | 1339 | 7.4,46.9,150 | 1339 Laupen | 1339 Laupen
+C a | Bern and the valleys to Laupen | Bern und die Täler nach Laupen | June 1339 | Juni 1339 | Stans 8.366,46.958; Brünig Pass 8.138,46.757; Thun 7.63,46.759; Bern 7.447,46.948; Laupen 7.242,46.908
+H a | Fribourg and the nobles | Freiburg und der Adel | June 1339 | Juni 1339 | Fribourg 7.162,46.806; Laupen 7.242,46.908
+
+= gugler1375 | 1375 | 7.6,47.3,85 | 1375 The Gugler | 1375 Die Gugler
+F a | Enguerrand de Coucy | Enguerrand de Coucy | October–December 1375 | Oktober–Dezember 1375 | Mulhouse 7.339,47.75; Basel 7.592,47.557; Upper Hauenstein 7.76,47.34; Büren an der Aare 7.372,47.14; Fraubrunnen 7.527,47.085
+C a | Men of Bern | Die Berner | December 1375 | Dezember 1375 | Bern 7.447,46.948; Fraubrunnen 7.527,47.085
+
+= nafels1388 | 1388 | 9.0,47.2,160 | 1388 Näfels | 1388 Näfels
+H a | Habsburg army into Glarus | Heer Habsburgs nach Glarus | April 1388 | April 1388 | Rapperswil 8.818,47.227; Weesen 9.093,47.135; Näfels 9.062,47.101
+
+= appenzell1405 | 1403-1408 | 9.5,47.35,140 | 1403–08 Appenzell Wars | 1403–08 Appenzellerkriege
+P a 1405 | Appenzell to the Stoss | Appenzell zum Stoss | June 1405 | Juni 1405 | Appenzell 9.409,47.331; Gais 9.451,47.361; Stoss 9.5,47.365
+H a 1405 | Austrians from Altstätten | Österreicher von Altstätten | June 1405 | Juni 1405 | Altstätten 9.541,47.377; Stoss 9.5,47.365
+P a 1405-1408 | League above the Lake to Bregenz | Bund ob dem See nach Bregenz | 1405–1408 | 1405–1408 | Appenzell 9.409,47.331; Altstätten 9.541,47.377; Feldkirch 9.597,47.24; Bregenz 9.747,47.503
+
+= arbedo1422 | 1422 | 8.8,46.6,90 | 1422 Arbedo | 1422 Arbedo
+C a | Confederates over the Gotthard | Eidgenossen über den Gotthard | June 1422 | Juni 1422 | Lucerne 8.306,47.052; Flüelen 8.625,46.903; Gotthard Pass 8.567,46.559; Faido 8.801,46.478; Arbedo 9.046,46.211
+S a | Carmagnola from Milan | Carmagnola von Mailand | June 1422 | Juni 1422 | Milan 9.189,45.464; Como 9.085,45.81; Bellinzona 9.023,46.193; Arbedo 9.046,46.211
+
+= oldzurich1443 | 1443-1444 | 8.0,47.4,80 | 1443–44 Old Zurich War | 1443–44 Alter Zürichkrieg
+C a 1443 | Confederates to Zurich | Eidgenossen nach Zürich | July 1443 | Juli 1443 | Zug 8.516,47.167; Albis 8.52,47.28; St. Jakob an der Sihl 8.527,47.37
+F a 1444 | The dauphin and the Armagnacs | Der Dauphin und die Armagnaken | August 1444 | August 1444 | Langres 5.334,47.862; Montbéliard 6.798,47.51; Altkirch 7.24,47.624; Basel 7.592,47.557
+C a 1444 | Confederates to St. Jakob | Eidgenossen nach St. Jakob | August 1444 | August 1444 | Farnsburg 7.87,47.493; Liestal 7.735,47.484; Pratteln 7.693,47.519; St. Jakob an der Birs 7.615,47.54
+
+= burgundy1476 | 1474-1477 | 6.7,47.2,45 | 1474–77 Burgundian Wars | 1474–77 Burgunderkriege
+C a 1474 | Confederates to Héricourt | Eidgenossen nach Héricourt | November 1474 | November 1474 | Bern 7.447,46.948; Biel 7.247,47.137; Porrentruy 7.076,47.417; Héricourt 6.761,47.577
+B a 1476 | Charles the Bold to Grandson | Karl der Kühne nach Grandson | January–March 1476 | Januar–März 1476 | Nancy 6.184,48.692; Besançon 6.024,47.237; Jougne 6.39,46.763; Grandson 6.69,46.84
+C a 1476 | Confederates to Grandson | Eidgenossen nach Grandson | February–March 1476 | Februar–März 1476 | Bern 7.447,46.948; Murten 7.117,46.928; Neuchâtel 6.929,46.992; Grandson 6.69,46.84
+B a 1476 | Charles from Lausanne to Murten | Karl von Lausanne nach Murten | May–June 1476 | Mai–Juni 1476 | Lausanne 6.635,46.522; Moudon 6.797,46.669; Payerne 6.938,46.821; Murten 7.095,46.927
+C a 1476 | Relief of Murten | Entsatz von Murten | June 1476 | Juni 1476 | Zurich 8.542,47.372; Bern 7.447,46.948; Gümmenen 7.242,46.943; Murten 7.095,46.927
+C a 1477 | With the duke of Lorraine to Nancy | Mit dem Herzog von Lothringen nach Nancy | December 1476–January 1477 | Dezember 1476–Januar 1477 | Basel 7.592,47.557; Colmar 7.358,48.077; Lunéville 6.495,48.592; Nancy 6.184,48.692
+
+= giornico1478 | 1478 | 8.9,46.4,120 | 1478 Giornico | 1478 Giornico
+C a | Confederates over the Gotthard | Eidgenossen über den Gotthard | November–December 1478 | November–Dezember 1478 | Lucerne 8.306,47.052; Altdorf 8.639,46.881; Gotthard Pass 8.567,46.559; Giornico 8.874,46.403; Bellinzona 9.023,46.193
+S a | Army of Milan | Mailänder Heer | December 1478 | Dezember 1478 | Bellinzona 9.023,46.193; Biasca 8.967,46.35; Giornico 8.874,46.403
+
+= swabian1499 | 1499 | 9.0,47.1,50 | 1499 Swabian War | 1499 Schwabenkrieg
+C a | Men of the Three Leagues to the Calven | Drei Bünde an die Calven | May 1499 | Mai 1499 | Chur 9.53,46.848; Davos 9.83,46.8; Zernez 10.093,46.698; Müstair 10.448,46.629; Calven 10.5,46.65
+H a | Fürstenberg to Dornach | Fürstenberg nach Dornach | July 1499 | Juli 1499 | Altkirch 7.24,47.624; Dornach 7.618,47.48
+C a | Confederates to Dornach | Eidgenossen nach Dornach | July 1499 | Juli 1499 | Solothurn 7.537,47.208; Liestal 7.735,47.484; Dornach 7.618,47.48
+
+= pavia1512 | 1512-1513 | 9.0,46.0,38 | 1512–13 The Swiss in Milan | 1512–13 Die Schweizer in Mailand
+C a 1512 | Great march to Pavia | Großer Pavierzug | May–June 1512 | Mai–Juni 1512 | Chur 9.53,46.848; Trento 11.121,46.07; Verona 10.99,45.44; Cremona 10.024,45.133; Pavia 9.155,45.186; Milan 9.189,45.464
+C a 1513 | Relief of Novara | Entsatz von Novara | June 1513 | Juni 1513 | Altdorf 8.639,46.881; Gotthard Pass 8.567,46.559; Bellinzona 9.023,46.193; Arona 8.557,45.757; Novara 8.622,45.447
+
++ renaissance/marignano1515
+
+= kappel1531 | 1529-1531 | 8.5,47.2,170 | 1529–31 Kappel Wars | 1529–31 Kappelerkriege
+Z a 1531 | Zurich to Kappel | Zürich nach Kappel | October 1531 | Oktober 1531 | Zurich 8.542,47.372; Albis Pass 8.522,47.276; Kappel 8.53,47.232
+K a 1531 | Five Catholic cantons | Fünf katholische Orte | October 1531 | Oktober 1531 | Lucerne 8.306,47.052; Zug 8.516,47.167; Kappel 8.53,47.232
+
+= vaud1536 | 1536 | 6.8,46.6,75 | 1536 Bern takes Vaud | 1536 Bern erobert die Waadt
+Z a | Nägeli to Geneva and Chillon | Nägeli nach Genf und Chillon | January–March 1536 | Januar–März 1536 | Bern 7.447,46.948; Murten 7.117,46.928; Payerne 6.938,46.821; Morges 6.499,46.509; Geneva 6.148,46.201; Yverdon 6.641,46.779; Lausanne 6.635,46.522; Chillon 6.927,46.414
+
+= valtellina1620 | 1620-1637 | 9.8,46.5,60 | 1620–37 The Grisons at war | 1620–37 Bündner Wirren
+F a 1635 | The duke of Rohan | Der Herzog von Rohan | March–November 1635 | März–November 1635 | Basel 7.592,47.557; St. Gallen 9.377,47.423; Chur 9.53,46.848; Splügen Pass 9.33,46.505; Chiavenna 9.4,46.32; Morbegno 9.566,46.137; Tirano 10.169,46.216
+F r 1637 | Rohan leaves the Grisons | Rohan verlässt Graubünden | April–May 1637 | April–Mai 1637 | Chur 9.53,46.848; Zurich 8.542,47.372; Geneva 6.148,46.201
+
+= peasants1653 | 1653 | 7.9,47.1,90 | 1653 Peasants’ War | 1653 Bauernkrieg
+P a | Leuenberger before Bern | Leuenberger vor Bern | May 1653 | Mai 1653 | Huttwil 7.85,47.116; Langenthal 7.789,47.215; Bern 7.447,46.948
+P a | Peasants to Wohlenschwil | Bauern nach Wohlenschwil | June 1653 | Juni 1653 | Sursee 8.108,47.174; Lenzburg 8.18,47.388; Wohlenschwil 8.259,47.412
+Z a | Werdmüller’s army | Das Heer Werdmüllers | June 1653 | Juni 1653 | Zurich 8.542,47.372; Dietikon 8.4,47.404; Mellingen 8.276,47.419; Wohlenschwil 8.259,47.412
+
+= villmergen1656 | 1656-1712 | 8.4,47.3,110 | 1656 and 1712 Villmergen | 1656 und 1712 Villmergen
+Z a 1656 | Bern to Villmergen | Bern nach Villmergen | January 1656 | Januar 1656 | Bern 7.447,46.948; Langenthal 7.789,47.215; Aarau 8.045,47.392; Villmergen 8.248,47.34
+Z a 1656 | Zurich before Rapperswil | Zürich vor Rapperswil | January–February 1656 | Januar–Februar 1656 | Zurich 8.542,47.372; Rapperswil 8.818,47.227
+K a 1656 | Lucerne and the Freie Ämter | Luzern und die Freien Ämter | January 1656 | Januar 1656 | Lucerne 8.306,47.052; Muri 8.338,47.275; Villmergen 8.248,47.34
+Z a 1712 | Bern to Bremgarten and Villmergen | Bern nach Bremgarten und Villmergen | April–July 1712 | April–Juli 1712 | Lenzburg 8.18,47.388; Mellingen 8.276,47.419; Bremgarten 8.34,47.353; Villmergen 8.248,47.34
+Z a 1712 | Zurich to Wil and St. Gallen | Zürich nach Wil und St. Gallen | April–May 1712 | April–Mai 1712 | Zurich 8.542,47.372; Elgg 8.866,47.494; Wil 9.048,47.463; St. Gallen 9.377,47.423
+K a 1712 | Catholics to Villmergen | Katholiken nach Villmergen | July 1712 | Juli 1712 | Lucerne 8.306,47.052; Gisikon 8.403,47.126; Muri 8.338,47.275; Villmergen 8.248,47.34
+
++ france/republics1798:2,3 | F=F | 1798 | 7.2,46.9,75 | 1798 The fall of Bern | 1798 Der Untergang Berns
++ france/alps1799:3,4 | F=F | 1799 | 8.8,46.8,70 | 1799 Suvorov and Masséna | 1799 Suworow und Masséna
+
+= stick1802 | 1802 | 7.3,46.9,75 | 1802 Stick War | 1802 Stecklikrieg
+C a | Rebels chase the government | Aufständische vertreiben die Regierung | September–October 1802 | September–Oktober 1802 | Brugg 8.208,47.486; Solothurn 7.537,47.208; Bern 7.447,46.948; Murten 7.117,46.928; Lausanne 6.635,46.522
+
+= sonderbund1847 | 1847 | 8.0,46.9,75 | 1847 Sonderbund War | 1847 Sonderbundskrieg
+D a | Dufour takes Fribourg | Dufour nimmt Freiburg | November 1847 | November 1847 | Bern 7.447,46.948; Fribourg 7.162,46.806
+D a | Advance on Lucerne | Vormarsch auf Luzern | November 1847 | November 1847 | Aarau 8.045,47.392; Muri 8.338,47.275; Gisikon 8.403,47.126; Lucerne 8.306,47.052
+D a | Ochsenbein through the Entlebuch | Ochsenbein durch das Entlebuch | November 1847 | November 1847 | Langnau 7.785,46.943; Schüpfheim 8.017,46.952; Malters 8.183,47.037; Lucerne 8.306,47.052
+K a | Uri over the Gotthard | Uri über den Gotthard | November 1847 | November 1847 | Altdorf 8.639,46.881; Gotthard Pass 8.567,46.559; Airolo 8.611,46.528; Faido 8.801,46.478; Biasca 8.967,46.35
+
++ gallia/war1870:8 | F=F | 1871 | 6.6,47.1,60 | 1871 Bourbaki’s army | 1871 Die Bourbaki-Armee

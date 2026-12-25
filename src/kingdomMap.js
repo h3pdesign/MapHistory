@@ -32,10 +32,12 @@ export function territory(rows,[from,to],stages){
   return {year:to,owner,lost,current}
 }
 // Whether the line between two parts of the realm is a border: 0 none, 1 within the realm, 2 its outer border.
-export function division(owner,a,b){
+// Statuses in thin, optional in map.json, are lands around the country: its outer border runs between them and the rest.
+export function division(owner,a,b,thin=''){
   const x=owner.get(a),y=owner.get(b)
   if(!x&&!y||x===y)return 0
-  if(!x||!y)return 2
+  if(!x||!y)return thin.includes((x||y)[2])?1:2
+  if(thin.includes(x[2])!==thin.includes(y[2]))return 2
   // Capital letters mark lands of a ruler outside the realm, such as Prussia beyond the Holy Roman Empire.
   if((x[2]<'a')!==(y[2]<'a'))return 2
   return x[2]===y[2]&&(x[2]==='k'||!x[4]||!y[4])?0:1
@@ -89,7 +91,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
   function load(){
     return loading??=Promise.all([read(folder+'/map'),campaigns.load()]).then(([data])=>{
       map={
-        ...outline(data,1000),rows:data.rows,stages:data.stages,sheets:data.sheets||[],hint:data.hint,coastlines:data.coastlines||[],covers:(data.covers||[]).map(outlined(1000)),quiet:data.quiet||[],statuses:data.statuses,periods:data.periods,
+        ...outline(data,1000),rows:data.rows,stages:data.stages,sheets:data.sheets||[],hint:data.hint,thin:data.thin,coastlines:data.coastlines||[],covers:(data.covers||[]).map(outlined(1000)),quiet:data.quiet||[],statuses:data.statuses,periods:data.periods,
         towns:data.towns.map(([rank,first,last,lon,lat,en,de])=>point(lon,lat,{rank,years:[first,last],names:[en,de||en]})),
         sites:[
           ...data.sites.map(([kind,rank,first,last,lon,lat,en,de])=>point(lon,lat,{kind,rank,years:[first,last],names:[en,de||en]})),
@@ -195,7 +197,7 @@ export function kingdomMap(draw,folder,close=folder,most=1){
     // A border within the realm shows once the larger land beside it is wide enough on the screen, and the smaller one no speck.
     const calm=map.sheets.length?calmed(size):0,wide=unit=>reachOf(coarse,owner.get(unit)?.[3]||[])*size
     if(!quiet)for(const b of fine.borders){
-      const sort=division(owner,b.a,b.b)
+      const sort=division(owner,b.a,b.b,map.thin)
       if(sort===1&&calm){
         const x=wide(b.a),y=wide(b.b)
         if(Math.max(x,y)<45*calm||Math.min(x,y)<14*calm)continue

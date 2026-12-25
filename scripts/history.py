@@ -26,8 +26,8 @@ INDEX,NOTES = 2048,64
 # ø modern China, ê establishing of Christianity, ó Leonardo da Vinci and his time, ô European colonies worldwide,
 # ú Christian orders, î Habsburg Empire, ë history of the Netherlands,
 # û Hanseatic League, ß Peasants' War, á British civil wars, õ Wars of the Roses,
-# ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy, è Republic of Venice, ï Gothic cathedrals.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèï'
+# ò Normans in southern Italy and Sicily, í Reformation, à Malta, ù Normandy, è Republic of Venice, ï Gothic cathedrals, ì history of Switzerland.
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïì'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)
@@ -508,6 +508,18 @@ def in_low(x,y,rings):
 for i,r in enumerate(events):
     if 'ë' not in r[2] and r[3]!='x' and '9' not in r[2] and (in_low(r[5],r[6],today) or 1384<=r[0]<=1830 and in_low(r[5],r[6],united) or r[9] not in by_the_way and dutch.search(r[9]+' '+r[11])):
         events[i]=(*r[:2],r[2]+'ë',*r[3:])
+# Switzerland: events of all themes within today's borders and in allied or subject lands of the year, and elsewhere if they name the Swiss.
+swiss=re.compile(r'\bSwiss\b|\bSwitzerland\b|\bHelveti')
+alps=json.loads((root/'public/switzerland/map.json').read_text())
+fields=[[[(x/1000,y/1000) for x,y in zip(accumulate(r[::2]),accumulate(r[1::2]))] for r in area] for area in alps['areas']]
+def in_swiss(year,x,y):
+    if not(5.9<x<10.6 and 45.7<y<47.9):return False
+    units={u for first,last,status,own,*_ in alps['rows'] if last==9999 or first<=year<=last and status in 'otu' for u in own}
+    # Towns on a lake may lie just outside the simplified shore.
+    return any(sum(inside(a,b,r) for r in fields[u])%2 for u in units for a,b in ((x,y),(x-.004,y),(x+.004,y),(x,y-.004),(x,y+.004)))
+for i,r in enumerate(events):
+    if 'ì' not in r[2] and r[3]!='x' and '9' not in r[2] and (in_swiss(r[0],r[5],r[6]) or swiss.search(r[9]+' '+r[11])):
+        events[i]=(*r[:2],r[2]+'ì',*r[3:])
 events.sort(key=lambda r:r[0])
 assert {r[15] for r in events if r[15]}<=trips
 assert len({(r[0],r[9]) for r in events})==len(events)
