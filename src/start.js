@@ -6,8 +6,8 @@ import './battles/tones.js'
 import {regions,studyRegions} from './regions.js'
 import german from './research.de.json'
 import {areaGroups} from './maps.js'
-import {app,macApp,touchApp} from './app.js'
-import {links,sectionOf} from './links.js'
+import {app,touchApp} from './app.js'
+import {links} from './links.js'
 import {journeyGroups} from './startJourneys.js'
 import './start.css'
 import {fetch} from './files.js'
@@ -25,13 +25,14 @@ const inGerman=years=>language==='de'?years.replace('BCE','v. Chr.').replace('c.
 const atlasSheets=[['spruner500','c. 500','Spruner'],['janvier1762','1762','Janvier'],['europe1812','1812','Andriveau-Goujon'],['sduk1844','1844','SDUK'],['rand1912','1912','Rand McNally']]
 // Wars with few battles share a tab.
 const warTabs=()=>{
-  const groups=wars.map(({name,short,tone,fits})=>({name:short?t(...short):label(name),tone,rows:battles.filter(fits)})).filter(g=>g.rows.length)
+  const groups=wars.map(({name,short,tone,first,fits})=>({name:short?t(...short):label(name),tone,first,rows:battles.filter(fits)})).filter(g=>g.rows.length)
   const late=groups.filter(({rows})=>rows[0].year>1865),years=late.flatMap(g=>g.rows.map(b=>b.year))
   return [...groups.filter(g=>!late.includes(g)),...late.length?[{name:Math.min(...years)+'–'+Math.max(...years),tone:late[0].tone,rows:late.flatMap(g=>g.rows)}]:[]]
     .map(g=>({...g,rows:g.rows.map(b=>[b.name[language==='de'?1:0],yearText(b.year,language==='de'),'#'+b.id])}))
 }
 // Everything the app offers. Each entry opens its view directly. A section with tabs has a row of its own. Each tab is
-// {name,tone,rows} with rows of [name, years, address], where tone colours it. first is the tab open at the start and
+// {name,tone,rows} with rows of [name, years, address], where tone colours it. first is the tab open at the start, by its
+// number or as a mark on the tab, and
 // more holds links beside the title. The others are small cards of equal height with at most four links, [name, address],
 // and one short sentence. Cards of the same row stand side by side: 'archive' or 'culture' (art, music, people, inventions), at most four.
 // Their covers in public/start measure 1000 x 500 pixels.
@@ -49,7 +50,7 @@ const sections=()=>[
     tabs:journeyGroups.map(({name,tone,rows})=>({name:t(...name),tone,rows:rows.map(([id,years,en,de=en])=>[t(en,de),inGerman(years),'?route='+id])}))},
   {id:'battles',name:t('Battles','Schlachten'),
     text:t('Old plans, real terrain and the open sea, animated phase by phase.','Alte Pläne, echtes Gelände und offene See, Phase für Phase animiert.'),
-    more:[[t('All battles','Alle Schlachten'),'']],first:3,tabs:warTabs()},
+    more:[[t('All battles','Alle Schlachten'),'']],tabs:warTabs()},
   {id:'maps',row:'archive',name:t('Regional maps in 3D','Regionale Karten in 3D'),
     text:t('Old map sheets on terrain, archaeological sites, measuring, import and export.','Alte Kartenblätter auf Gelände, archäologische Fundorte, Messen, Import und Export.'),
     rows:regions.map(r=>[label(r.name),'?region='+r.id])},
@@ -132,7 +133,7 @@ export function createStart(go){
     const title=({id,name})=>`<h2><a href="${links[id]}">${name.replace(/\S+$/,word=>`<span>${word}${createElement(ArrowRight).outerHTML}</span>`)}</a></h2>`
     const cover=id=>`<a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true">${id==='history'?picture(covers[shown],true):picture(id)}</a>`
     const wide=section=>{
-      const {id,name,text,more,tabs}=section,open=Math.min(opened[id]??=section.first||0,tabs.length-1)
+      const {id,name,text,more,tabs}=section,open=Math.min(opened[id]??=section.first??Math.max(0,tabs.findIndex(tab=>tab.first)),tabs.length-1)
       return `<section class="wide ${id}">${cover(id)}
         <div class="head"><div>${title(section)}<p>${text}</p></div><nav aria-label="${name}">${more.map(([text,to])=>`<a href="${address(id,to)}">${text}</a>`).join('')}</nav></div>
         <div class="groupTabs" role="tablist" aria-label="${name}" data-section="${id}">${tabs.map(({name,tone,rows},i)=>`<button type="button" role="tab" id="${id}Tab${i}" aria-controls="${id}Group${i}" aria-selected="${i===open}" tabindex="${i===open?0:-1}" style="--tone:${tone}">${name}<span>${rows.length}</span></button>`).join('')}</div>
@@ -208,14 +209,6 @@ export function createStart(go){
     e.preventDefault()
     go('history','#history?area=A&q='+encodeURIComponent(input.value.trim()))
   }
-  // The Mac app keeps no address, so its links open the view themselves.
-  el.addEventListener('click',e=>{
-    const link=e.target.closest('a[href^="#"]')
-    if(!link||!macApp)return
-    e.preventDefault()
-    const hash=link.getAttribute('href')
-    go(sectionOf(hash),hash)
-  })
   // There is nothing behind the start page to return to.
   el.addEventListener('cancel',e=>e.preventDefault())
   return el

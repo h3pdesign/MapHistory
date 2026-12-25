@@ -3,6 +3,7 @@ import './inventionGallery.css'
 import {fetch} from './files.js'
 import {personPage} from './personPage.js'
 import {platesOf} from './plates.js'
+import {backButton,goBack,leaving} from './trail.js'
 import {specialHeads,specialItems,specialPage} from './specials.js'
 
 // Joins the events with public/inventions/browse.json by year and English title.
@@ -37,8 +38,9 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     <div class="galleryOne placeBody" tabindex="-1" hidden><section></section></div>
     <footer hidden><button data-by="-1"></button><button data-map></button><button data-by="1"></button></footer>`
   host.append(el)
+  el.querySelector('header').prepend(backButton())
   const q=s=>el.querySelector(s),wall=q('.galleryWall'),one=q('.galleryOne'),foot=q('footer'),search=q('input'),tabs=q('.galleryTabs'),chips=q('.galleryTools .campaigns'),subject=q('select'),status=q('[role=status]')
-  let rows,wallOf='inventions',items,subjects,periods,found=[],current=null,period=null,language=null,ready={},trail=[]
+  let rows,wallOf='inventions',items,subjects,periods,found=[],current=null,period=null,language=null,ready={}
   function filter(){
     const terms=normalize(search.value.trim()).split(/\s+/)
     found=items.filter(({row,tile,words,subject:id})=>!(tile.hidden=!((!period||row[0]>=(period[0]??-Infinity)&&row[0]<=(period[1]??Infinity))&&(!subject.value||id===subject.value)&&terms.every(w=>words.includes(w)))))
@@ -51,7 +53,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     tabs.replaceChildren(...Object.entries(walls).map(([id,name])=>{
       const b=make('button',t(...name))
       b.setAttribute('aria-pressed',id===wallOf)
-      b.onclick=()=>enter(id).then(overview).catch(console.error)
+      b.onclick=()=>{leaving();enter(id).then(overview).catch(console.error)}
       return b
     }))
     search.placeholder=t('Search','Suchen')
@@ -84,7 +86,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       if(item.src)img.src=item.src
       else img.className='noPicture'
       b.append(img,make('strong',t(...item.names)),make('small',item.about?item.about():date(item.row)+' · '+place(item.row)))
-      b.onclick=()=>{trail=[];open(item)}
+      b.onclick=()=>{leaving();open(item)}
       return b
     }))
     if(wallOf==='specials')for(const head of specialHeads(ready.specials.data,{t,make}))items.find(item=>item.subject===head.dataset.subject)?.tile.before(head)
@@ -139,14 +141,13 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     box.append(Object.assign(new Image(),{alt:name,src}),words)
     return box
   }
-  // Leads to an item of any wall and remembers the way back, or shows an event without a picture on the map.
+  // Leads to an item of any wall, or shows an event without a picture on the map.
   async function follow(id,find,row){
-    const from=[wallOf,current],back=trail
     if(row&&!row[2].includes(id==='inventions'?'9':'ŷ'))return show(row)
+    leaving()
     await enter(id)
     const item=items.find(find)
     if(!item)return row&&show(row)
-    trail=[...back,from]
     open(item)
   }
   const followRow=row=>follow(row[2].includes('9')?'inventions':'fairs',item=>item.row===row,row)
@@ -212,8 +213,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     current=item
     const i=found.indexOf(item)
     tabs.hidden=q('.galleryTools').hidden=wall.hidden=true
-    const before=trail.at(-1)?.[1]
-    q('[data-all]').replaceChildren(createElement(before?ChevronLeft:LayoutGrid),before?t(...before.names):t('All','Alle'))
+    q('[data-all]').replaceChildren(createElement(LayoutGrid),t('All','Alle'))
     one.hidden=foot.hidden=q('[data-all]').hidden=false
     status.textContent=i+1+' / '+found.length
     q('[data-by="-1"]').disabled=!i
@@ -231,7 +231,6 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   function overview(){
     const last=current?.tile
     current=null
-    trail=[]
     tabs.hidden=q('.galleryTools').hidden=wall.hidden=false
     one.hidden=foot.hidden=q('[data-all]').hidden=true
     one.replaceChildren()
@@ -239,27 +238,17 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     last?.scrollIntoView({block:'center'})
     last?.focus({preventScroll:true})
   }
-  // One step back, to the item that led here or to the wall.
-  async function back(){
-    const last=trail.at(-1)
-    if(!last)return overview()
-    const rest=trail.slice(0,-1)
-    await enter(last[0])
-    trail=rest
-    open(last[1])
-  }
   search.oninput=subject.onchange=()=>{filter();wall.scrollTop=0}
-  q('[data-all]').onclick=back
-  q('[data-close]').onclick=()=>el.close()
+  q('[data-all]').onclick=()=>{leaving();overview()}
+  q('[data-close]').onclick=()=>{leaving();el.close()}
   q('[data-map]').onclick=()=>current.person?person(current.person[0]):show(current.row)
   const step=by=>open(found[found.indexOf(current)+by])
   for(const b of el.querySelectorAll('[data-by]'))b.onclick=()=>step(+b.dataset.by)
   el.onkeydown=e=>{
-    // Escape leads back to the wall first. Left to the browser, it can close the map behind as well.
+    // Left to the browser, Escape can close the map behind as well.
     if(e.key==='Escape'){
       e.preventDefault()
-      if(current)back()
-      else el.close()
+      goBack()
       return
     }
     if(!current||!['ArrowLeft','ArrowRight'].includes(e.key))return
@@ -268,17 +257,35 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   }
   // So does the back button of a phone.
   el.addEventListener('cancel',e=>{
-    if(!current)return
     e.preventDefault()
-    back()
+    goBack()
   })
   return {
     close:()=>el.close(),
+    // The wall or item in view for the way back, or nothing while the gallery is closed.
+    place(){
+      if(!el.open)return
+      const was={wallOf,current,period,search:search.value,subject:subject.value}
+      return async()=>{
+        await enter(was.wallOf)
+        period=was.period
+        search.value=was.search
+        labels()
+        subject.value=was.subject
+        filter()
+        if(!el.open)el.showModal()
+        el.focus()
+        if(was.current)open(was.current)
+        else overview()
+      }
+    },
     // key is a person, a special or the event of a machine.
     async open(now,id='inventions',key=''){
       if(el.open&&current)return follow(id,item=>item.row===key)
       await enter(id)
       if(language!==now){language=now;labels()}
+      // The person may have left while it loaded.
+      if(!host.open||!host.classList.contains('historical'))return
       if(!el.open)el.showModal()
       // The keys belong to the gallery now. A focus on the search would open the keyboard of a phone.
       el.focus()
