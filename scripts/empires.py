@@ -486,7 +486,7 @@ def period(job):
     arcs,refs=cut([r for row in rows for r in row[7]])
     refs=iter(refs)
     save(folder,str(year),dict(lines=arcs,realms=[[next(refs) for _ in row.pop()] for row in rows]))
-    cover=unary_union(led).buffer(.06,quad_segs=2).simplify(.05) if led and (folder=='ottoman')==(year>1453) else shapely.Polygon()
+    cover=unary_union(led).buffer(.06,quad_segs=2).simplify(.05) if led and folder==('ottoman' if year>1453 else 'byzantium') else shapely.Polygon()
     print(folder,year,len(rows),'realms',flush=True)
     return dict(cover=rings(cover,0,100,.02),year=year,first=first,last=last,realms=rows,provinces=names)
 

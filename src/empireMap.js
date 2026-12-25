@@ -267,7 +267,12 @@ export function empireMap(draw,folder,usual,look=byzantine){
   function cover(years,size){
     const period=map&&periodAt(map.periods,usual,years,look.eras)
     if(!period)return
-    if(period.cover)return period.cover
+    if(period.cover&&!look.own){
+      // Close up the exact borders of its realms take the place of the outline, which reaches a little over them.
+      const led=size>45&&!period.sharp&&period.realms.filter(r=>r.fine&&period.cover.has(r))
+      if(led.length)period.sharp={...area(led.flatMap(r=>r.fine)),has:period.cover.has,plain:true}
+      return size>45&&period.sharp||period.cover
+    }
     const ours=period.realms.filter(r=>r.kind&&own(r.kind,period)),sharp=look.fine&&size>45&&ours.every(r=>r.fine)?'sharp':'rough'
     return outline((period.led??={})[sharp]??=ours.flatMap(r=>sharp==='sharp'?r.fine:r.rings))
   }

@@ -79,7 +79,8 @@ def prepare():
     empires.LAND=unary_union([shape(f['geometry']).buffer(0).intersection(WINDOW.buffer(1)) for f in json.load(open(source/'ne_10m_land.geojson'))['features']])
     crusades.WINDOW=WINDOW;crusades.OWN=REALMS;crusades.PROVINCES=PROVINCES
     # Neighbours are drawn more coarsely, to keep the file small.
-    crusades.rings=lambda area,within,unit,least:rings(area,.055 if within==.03 else .025,unit,max(least,.02 if within==.03 else .004))
+    crusades.LINE=.045
+    crusades.rings=lambda area,within,unit,least:rings(area,.02 if within==.03 else .01,unit,max(least,.02 if within==.03 else .004))
     KNOWN.update(NEIGHBOURS)
     old=lambda name,year:unary_union([shapely.make_valid(shape(g)) for p,g in empires.FEATURES if p['Name']==name and p['FromYear']<=year<=p['ToYear']])
     denmark,norway=old('Kingdom of Denmark',1005).buffer(.05),old('Old Kingdom of Norway',1005).buffer(.05)

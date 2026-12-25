@@ -20,7 +20,14 @@ root = Path(__file__).resolve().parents[1]
 STAGES = {'medieval': [1310, 1333, 1355, 1375, 1422, 1444, 1465], 'renaissance': [1517, 1530, 1550, 1575]}
 OWN = {'medieval': 1400, 'renaissance': 1494}
 WINDOW = box(-25, 33.8, 60, 71.4)
-NAMES = '''Ahi Republic|Ahis of Ankara|Achis von Ankara
+NAMES = '''Electorate of Trier|Trier|Trier
+Principality of Mingrelia|Mingrelia|Mingrelien
+County of Maine|Maine|Maine
+Duchy of Luxembourg|Luxembourg|Luxemburg
+Duchy of Głogów|Głogów|Glogau
+House of Wittelsbach|Wittelsbach|Wittelsbach
+Republic of Pisa|Pisa|Pisa
+Ahi Republic|Ahis of Ankara|Achis von Ankara
 County of Holland|Holland|Holland
 House of Ascania|Ascania|Askanien
 Kartids|Kartids|Kartiden
