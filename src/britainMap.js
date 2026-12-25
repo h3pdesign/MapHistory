@@ -104,7 +104,7 @@ export function britainMap(draw){
     }
     const width=Math.min(2.8,.4+near*.3)
     if(size>18)for(const [kind,colour,wide,dash] of [['m',ink.military,width,[6,3]],['d',ink.wall,width*1.2,[2,4]],['w',ink.wall,width*1.5]]){
-      if(kind==='m'&&view.noRoads)continue
+      if(kind==='m'&&!view.europeRoads)continue
       const lines=map.works.filter(w=>w.kind===kind&&within(w.years)&&!(kind==='w'&&covers(w,view.years))&&seen(w))
       for(const w of lines)tappable(view,w.about,{lines:[w]})
       stroke(lines,colour,wide,dash)
@@ -140,7 +140,7 @@ export function britainMap(draw){
       letters=type
       ctx.font=`${font} ${letters}px ${serif}`;ctx.textAlign='center';spread(true)
       for(const r of list){
-        if(font[0]==='6'&&view.cover?.has(r))continue
+        if(font[0]==='6'&&(view.cover?.has(r)||view.together&&taken.named?.has(r.names[german])))continue
         vector(...r.at,globe,spot,0);place(spot,0,at)
         const [x,y,z]=at,room=r.room*size
         if(z<.1||x<0||x>w||y<0||y>h)continue
@@ -152,6 +152,7 @@ export function britainMap(draw){
           if(!free(taken,box))continue
           taken.push(box)
           words.forEach((word,i)=>write(ctx,word,x,top+(i+.5)*letters*1.15,colour,ink.halo,2.6))
+          if(font[0]==='6'&&view.together)(taken.named??=new Set()).add(r.names[german])
           break
         }
       }
